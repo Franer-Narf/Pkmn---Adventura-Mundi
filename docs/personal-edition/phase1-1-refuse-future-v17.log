@@ -1,0 +1,15 @@
+case-dir: /mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/Refuse_future_v17-8f02cyrm
+case: Refuse_future_v17
+rom: 79A5BE01EB59E32DA2E8396E3E7B2BA5
+fixture: {'path': '/mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/derived/future-v17.sav', 'sha256': 'e0715fc90f32500c63e675f123773e767b509b11b79308949f25384731bd8d09', 'validation': 'sector checksums'}
+timeout: 300s
+  [PASS] main menu reached
+  [PASS] Continue unavailable
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] new game starts from refused fixture
+  [PASS] correct refusal reason -- reason=2
+  [PASS] new game stamps version 16
+  [PASS] new game stamps AMND -- AMND
+VERDICT Refuse_future_v17: 6/6 PASS
+case-result: passed Refuse_future_v17 assertions=6 elapsed=6.389s

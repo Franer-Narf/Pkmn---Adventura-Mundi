@@ -1,0 +1,14 @@
+tools/scaninc/scaninc -M build/emerald/src/save_dialog.d -g build/assets -I include -I tools/agbcc/include src/save_dialog.c
+tools/scaninc/scaninc -M build/emerald/src/start_menu.d -g build/assets -I include -I tools/agbcc/include src/start_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/save_dialog.o src/save_dialog.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/start_menu.o src/start_menu.c
+Memory region         Used Size  Region Size  %age Used
+           EWRAM:      239472 B       256 KB     91.35%
+           IWRAM:       28212 B        32 KB     86.10%
+             ROM:    23334008 B        32 MB     69.54%
+cd build/emerald && arm-none-eabi-ld -Map ../../pokemonworld.map --print-memory-usage --gc-sections -T ../../ld_script_modern.ld -o ../../pokemonworld.elf <objs> <libs> | cat
+tools/gbafix/gbafix pokemonworld.elf -t"POKEMON WRLD" -cBPEE -m01 -r0 --silent
+arm-none-eabi-objcopy -O binary pokemonworld.elf pokemonworld.gba
+tools/gbafix/gbafix pokemonworld.gba -p --silent
+python3 test/overworld/GenLuaSymbols.py pokemonworld.elf arm-none-eabi-nm > test/overworld/lua/symbols.lua.tmp && mv -f test/overworld/lua/symbols.lua.tmp test/overworld/lua/symbols.lua || { rm -f test/overworld/lua/symbols.lua.tmp; exit 1; }
+wrote test/overworld/lua/symbols.lua

@@ -1,0 +1,67 @@
+128372 symbols, 10730 constants, 1151 maps -> /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/lua
+offsets: {'bm_ability': 32, 'bm_hp': 42, 'bm_level': 44, 'bm_maxHP': 46, 'bm_moves': 12, 'bm_personality': 76, 'bm_pp': 37, 'bm_size': 140, 'bm_species': 0, 'bm_types': 34, 'box_size': 80, 'bs_expGetterMonId': 315, 'bs_monToSwitchIntoId': 330, 'bs_prevSelectedPartySlot': 374, 'mi_pp': 14, 'mi_size': 68, 'mon_attack': 90, 'mon_hp': 86, 'mon_level': 84, 'mon_maxHP': 88, 'mon_personality': 0, 'mon_size': 100, 'mon_spDefense': 98, 'oe_currentCoords': 16, 'oe_graphicsId': 4, 'oe_localId': 8, 'oe_mapGroup': 10, 'oe_mapNum': 9, 'oe_movementType': 6, 'oe_previousCoords': 20, 'oe_size': 36, 'oe_trainerType': 7, 'ote_size': 24, 'pa_flags': 0, 'pa_objectEventId': 5, 'ps_boxes': 4, 'rm_cursorPosX': 84, 'rm_cursorPosY': 86, 'roamer_active': 19, 'roamer_hp': 10, 'roamer_size': 28, 'roamer_species': 8, 'sb1_flags': 5524, 'sb1_money': 1168, 'sb1_roamer': 13792, 'sb1_vars': 6042, 'sb2_encryptionKey': 172, 'si_size': 264, 'si_types': 6, 'tbp_opponentA': 2, 'tbp_opponentB': 17, 'types_count': 21}
+campaign exports: /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/lua
+case-dir: /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/KantoPlay-x37h72ul
+case: KantoPlay
+rom: 8568D47315CA0297BB70A6A8E1B85D9C
+fixture: None
+timeout: 900.0s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] fresh save has empty party
+BEAT 1/55 to_kanto
+== to_kanto: PalletTown_PlayersHouse_2F_Frlg (6,6) party=0 lead=L0 0/0 steps=6 battles=0/0
+  shot KantoPlay_1_to_kanto
+  [PASS] beat to_kanto
+CHECKPOINT to_kanto -> /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/KantoPlay-x37h72ul/evidence/ckpt_to_kanto.ss (true) at PalletTown_PlayersHouse_2F_Frlg (6,6)
+BEAT 2/55 oak_lab
+  travel PalletTown_PlayersHouse_2F_Frlg -> PalletTown_Frlg via warp (10,2) to PalletTown_PlayersHouse_1F_Frlg
+  travel PalletTown_PlayersHouse_1F_Frlg -> PalletTown_Frlg via warp (4,8) to PalletTown_Frlg
+    msg: You’ve arrived in PALLET TOWN, KANTO. Why don’t you go see PROF. OAK? He gives new TRAINERS their first POKéMON.
+    msg: OAK: Hey! Wait! Don’t go out!
+    msg: OAK: It’s unsafe! Wild POKéMON live in tall grass! You need your own POKéMON for your protection. I know! Here, come with me!
+    msg: GARY: Gramps! I’m fed up with waiting!
+    msg: OAK: GARY? Let me think… Oh, that’s right, I told you to come! Just wait! Here, RALPH. There are three POKéMON here. Haha! The POKéMON are held inside these POKé BALLS. When I was young, I was a serious POKéMON TRAINER. But now, in my old age, I have only these three left. You can have one. Go on, choose!
+    msg: GARY: Hey! Gramps! No fair! What about me?
+    msg: OAK: Be patient, GARY. You can have one, too!
+== oak_lab: PalletTown_ProfessorOaksLab_Frlg (6,4) party=0 lead=L0 0/0 steps=39 battles=0/0
+  shot KantoPlay_2_oak_lab
+  [PASS] beat oak_lab
+CHECKPOINT oak_lab -> /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/KantoPlay-x37h72ul/evidence/ckpt_oak_lab.ss (true) at PalletTown_ProfessorOaksLab_Frlg (6,4)
+BEAT 3/55 starter
+    msg: I see! BULBASAUR is your choice. It’s very easy to raise. So, RALPH, you want to go with the GRASS POKéMON BULBASAUR?
+    yes/no -> yes
+    msg: This POKéMON is really quite energetic!
+    msg: RALPH received the Bulbasaur from PROF. OAK!
+    msg: Do you want to give a nickname to this Bulbasaur?
+    yes/no -> no
+    msg: GARY: I’ll take this one, then!
+    msg: GARY received the Charmander from PROF. OAK!
+== starter: PalletTown_ProfessorOaksLab_Frlg (8,5) party=1 lead=L5 20/20 steps=42 battles=0/0
+  shot KantoPlay_3_starter
+  [PASS] beat starter
+CHECKPOINT starter -> /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/KantoPlay-x37h72ul/evidence/ckpt_starter.ss (true) at PalletTown_ProfessorOaksLab_Frlg (8,5)
+BEAT 4/55 party
+  giveMon species=150 -> party 1 -> 2
+  giveMon species=384 -> party 2 -> 3
+  setMetLevel slot 1: met level 100 -> 5
+  setMetLevel slot 2: met level 100 -> 5
+== party: PalletTown_ProfessorOaksLab_Frlg (8,5) party=3 lead=L100 354/354 steps=42 battles=0/0
+  shot KantoPlay_4_party
+  [PASS] beat party
+CHECKPOINT party -> /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/KantoPlay-x37h72ul/evidence/ckpt_party.ss (true) at PalletTown_ProfessorOaksLab_Frlg (8,5)
+BEAT 5/55 rival_lab
+    msg: Move 3: 000Í -              Í Í ロ+1ワ        Í
+    msg: GARY: Wait, RALPH! Let’s check out our POKéMON! Come on, I’ll take you on!
+  battle TRAINER fight foe=4 L5 at PalletTown_ProfessorOaksLab_Frlg -> outcome=1 turns=1 lead hp=354/354
+    msg: WHAT? Unbelievable! I picked the wrong POKéMON!
+    msg: GARY: Okay! I’ll make my POKéMON battle to toughen it up! RALPH! Gramps! Smell you later!
+== rival_lab: PalletTown_ProfessorOaksLab_Frlg (6,8) party=3 lead=L100 354/354 steps=47 battles=1/0
+  shot KantoPlay_5_rival_lab
+  [PASS] beat rival_lab
+CHECKPOINT rival_lab -> /tmp/pkmn-phase0-resume/campaign/campaign-5i8no47m/KantoPlay-x37h72ul/evidence/ckpt_rival_lab.ss (true) at PalletTown_ProfessorOaksLab_Frlg (6,8)
+  [PASS] requested stop reached -- rival_lab
+  [PASS] at least one beat ran -- 5
+TOTAL steps=47 trainer battles=1 wild=0 heals=1 retries=0 
+VERDICT KantoPlay: 8/8 PASS
+case-result: passed KantoPlay assertions=8 elapsed=44.178s

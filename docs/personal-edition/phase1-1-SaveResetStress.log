@@ -1,0 +1,272 @@
+case-dir: /mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/SaveResetStress-zff7cj78
+case: SaveResetStress
+rom: 79A5BE01EB59E32DA2E8396E3E7B2BA5
+fixture: None
+timeout: 300s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] party of two -- n=2
+  [PASS] baseline save completed -- done
+  baseline money=10001 party=4806C835 n=2 at 100/0 (16,4)
+  [PASS] measured save completed -- done
+  the flash write spans 255 frames
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 0 frames into the write] status=1 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 0 frames into the write: the save loaded -- status=1
+  [PASS] power cut 0 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10003 party=BB9C0BF3 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 12 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 12 frames into the write: the save loaded -- status=255
+  [PASS] power cut 12 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10004 party=F566ADD2 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 24 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 24 frames into the write: the save loaded -- status=255
+  [PASS] power cut 24 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10005 party=2F314FB1 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 36 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 36 frames into the write: the save loaded -- status=255
+  [PASS] power cut 36 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10006 party=68FBF190 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 48 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 48 frames into the write: the save loaded -- status=255
+  [PASS] power cut 48 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10007 party=A2C6936F n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 60 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 60 frames into the write: the save loaded -- status=255
+  [PASS] power cut 60 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10008 party=DC91354E n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 72 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 72 frames into the write: the save loaded -- status=255
+  [PASS] power cut 72 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10009 party=165BD72D n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 84 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 84 frames into the write: the save loaded -- status=255
+  [PASS] power cut 84 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10010 party=5026790C n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 96 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 96 frames into the write: the save loaded -- status=255
+  [PASS] power cut 96 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10011 party=89F11AEB n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 108 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 108 frames into the write: the save loaded -- status=255
+  [PASS] power cut 108 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10012 party=C3BBBCCA n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 120 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 120 frames into the write: the save loaded -- status=255
+  [PASS] power cut 120 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10013 party=FD865EA9 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 132 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 132 frames into the write: the save loaded -- status=255
+  [PASS] power cut 132 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10014 party=37510088 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 144 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 144 frames into the write: the save loaded -- status=255
+  [PASS] power cut 144 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10015 party=711BA267 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 156 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 156 frames into the write: the save loaded -- status=255
+  [PASS] power cut 156 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10016 party=AAE64446 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 168 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 168 frames into the write: the save loaded -- status=255
+  [PASS] power cut 168 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10017 party=E4B0E625 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 180 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 180 frames into the write: the save loaded -- status=255
+  [PASS] power cut 180 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10018 party=1E7B8804 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 192 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 192 frames into the write: the save loaded -- status=255
+  [PASS] power cut 192 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10019 party=584629E3 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 204 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 204 frames into the write: the save loaded -- status=255
+  [PASS] power cut 204 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10020 party=9210CBC2 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 216 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 216 frames into the write: the save loaded -- status=255
+  [PASS] power cut 216 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10021 party=CBDB6DA1 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 228 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 228 frames into the write: the save loaded -- status=255
+  [PASS] power cut 228 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10022 party=05A60F80 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 240 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 240 frames into the write: the save loaded -- status=255
+  [PASS] power cut 240 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10023 party=3F70B15F n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 252 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 252 frames into the write: the save loaded -- status=255
+  [PASS] power cut 252 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10024 party=793B533E n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 252 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 252 frames into the write: the save loaded -- status=255
+  [PASS] power cut 252 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10025 party=B305F51D n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 253 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 253 frames into the write: the save loaded -- status=255
+  [PASS] power cut 253 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10026 party=0E3C2656 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 254 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 254 frames into the write: the save loaded -- status=255
+  [PASS] power cut 254 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10027 party=4806C835 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 255 frames into the write] status=255 loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) -> old
+  [PASS] power cut 255 frames into the write: the save loaded -- status=255
+  [PASS] power cut 255 frames into the write: the file is the old or the new save -- loaded money=10002 party=81D16A14 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10028 party=81D16A14 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 256 frames into the write] status=1 loaded money=10029 party=BB9C0BF3 n=2 at 100/0 (16,4) -> new
+  [PASS] power cut 256 frames into the write: the save loaded -- status=1
+  [PASS] power cut 256 frames into the write: the file is the old or the new save -- loaded money=10029 party=BB9C0BF3 n=2 at 100/0 (16,4) old money=10002 party=81D16A14 n=2 at 100/0 (16,4) new money=10029 party=BB9C0BF3 n=2 at 100/0 (16,4)
+BOOTED grp=100 map=0 pos=(16,4)
+  [power cut 257 frames into the write] status=1 loaded money=10030 party=F566ADD2 n=2 at 100/0 (16,4) -> new
+  [PASS] power cut 257 frames into the write: the save loaded -- status=1
+  [PASS] power cut 257 frames into the write: the file is the old or the new save -- loaded money=10030 party=F566ADD2 n=2 at 100/0 (16,4) old money=10029 party=BB9C0BF3 n=2 at 100/0 (16,4) new money=10030 party=F566ADD2 n=2 at 100/0 (16,4)
+  power cuts: old=26 new=2 neither=0
+  [PASS] a power cut early in the write keeps the old file
+  [PASS] a cut after the write completes keeps the new file
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset at the save prompt] status=1 loaded money=10030 party=F566ADD2 n=2 at 100/0 (16,4) -> old
+  [PASS] soft reset at the save prompt: the save loaded -- status=1
+  [PASS] soft reset at the save prompt: the file is the old or the new save -- loaded money=10030 party=F566ADD2 n=2 at 100/0 (16,4) old money=10030 party=F566ADD2 n=2 at 100/0 (16,4) new money=10031 party=2F314FB1 n=2 at 100/0 (16,4)
+  [PASS] soft reset at the prompt keeps the old file -- old
+  soft reset held from frame 0 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 0 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 0 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 0 of the write] status=1 loaded money=10032 party=68FBF190 n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 0 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 0 of the write: the file is the old or the new save -- loaded money=10032 party=68FBF190 n=2 at 100/0 (16,4) old money=10030 party=F566ADD2 n=2 at 100/0 (16,4) new money=10032 party=68FBF190 n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 0 of the write: the new file loads -- new
+  soft reset held from frame 31 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 31 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 31 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 31 of the write] status=1 loaded money=10033 party=A2C6936F n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 31 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 31 of the write: the file is the old or the new save -- loaded money=10033 party=A2C6936F n=2 at 100/0 (16,4) old money=10032 party=68FBF190 n=2 at 100/0 (16,4) new money=10033 party=A2C6936F n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 31 of the write: the new file loads -- new
+  soft reset held from frame 62 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 62 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 62 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 62 of the write] status=1 loaded money=10034 party=DC91354E n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 62 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 62 of the write: the file is the old or the new save -- loaded money=10034 party=DC91354E n=2 at 100/0 (16,4) old money=10033 party=A2C6936F n=2 at 100/0 (16,4) new money=10034 party=DC91354E n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 62 of the write: the new file loads -- new
+  soft reset held from frame 93 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 93 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 93 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 93 of the write] status=1 loaded money=10035 party=165BD72D n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 93 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 93 of the write: the file is the old or the new save -- loaded money=10035 party=165BD72D n=2 at 100/0 (16,4) old money=10034 party=DC91354E n=2 at 100/0 (16,4) new money=10035 party=165BD72D n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 93 of the write: the new file loads -- new
+  soft reset held from frame 124 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 124 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 124 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 124 of the write] status=1 loaded money=10036 party=5026790C n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 124 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 124 of the write: the file is the old or the new save -- loaded money=10036 party=5026790C n=2 at 100/0 (16,4) old money=10035 party=165BD72D n=2 at 100/0 (16,4) new money=10036 party=5026790C n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 124 of the write: the new file loads -- new
+  soft reset held from frame 155 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 155 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 155 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 155 of the write] status=1 loaded money=10037 party=89F11AEB n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 155 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 155 of the write: the file is the old or the new save -- loaded money=10037 party=89F11AEB n=2 at 100/0 (16,4) old money=10036 party=5026790C n=2 at 100/0 (16,4) new money=10037 party=89F11AEB n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 155 of the write: the new file loads -- new
+  soft reset held from frame 186 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 186 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 186 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 186 of the write] status=1 loaded money=10038 party=C3BBBCCA n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 186 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 186 of the write: the file is the old or the new save -- loaded money=10038 party=C3BBBCCA n=2 at 100/0 (16,4) old money=10037 party=89F11AEB n=2 at 100/0 (16,4) new money=10038 party=C3BBBCCA n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 186 of the write: the new file loads -- new
+  soft reset held from frame 217 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 217 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 217 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 217 of the write] status=1 loaded money=10039 party=FD865EA9 n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 217 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 217 of the write: the file is the old or the new save -- loaded money=10039 party=FD865EA9 n=2 at 100/0 (16,4) old money=10038 party=C3BBBCCA n=2 at 100/0 (16,4) new money=10039 party=FD865EA9 n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 217 of the write: the new file loads -- new
+  soft reset held from frame 248 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 248 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 248 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 248 of the write] status=1 loaded money=10040 party=37510088 n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 248 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 248 of the write: the file is the old or the new save -- loaded money=10040 party=37510088 n=2 at 100/0 (16,4) old money=10039 party=FD865EA9 n=2 at 100/0 (16,4) new money=10040 party=37510088 n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 248 of the write: the new file loads -- new
+  soft reset held from frame 256 of the write: the reset landed 267 frames after the write began (span 255)
+  [PASS] soft reset held from frame 256 of the write: the reset landed -- status=stopped
+  [PASS] soft reset held from frame 256 of the write: the reset waited for the write -- landed=267
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset held from frame 256 of the write] status=1 loaded money=10041 party=711BA267 n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset held from frame 256 of the write: the save loaded -- status=1
+  [PASS] soft reset held from frame 256 of the write: the file is the old or the new save -- loaded money=10041 party=711BA267 n=2 at 100/0 (16,4) old money=10040 party=37510088 n=2 at 100/0 (16,4) new money=10041 party=711BA267 n=2 at 100/0 (16,4)
+  [PASS] soft reset held from frame 256 of the write: the new file loads -- new
+  [PASS] hub save completed -- done
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset in the hub after a save] status=1 loaded money=10042 party=AAE64446 n=2 at 100/0 (16,4) -> new
+  [PASS] soft reset in the hub after a save: the save loaded -- status=1
+  [PASS] soft reset in the hub after a save: the file is the old or the new save -- loaded money=10042 party=AAE64446 n=2 at 100/0 (16,4) old money=10041 party=711BA267 n=2 at 100/0 (16,4) new money=10042 party=AAE64446 n=2 at 100/0 (16,4)
+  [PASS] hub reset keeps the fresh save -- new
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset 5 frames into a warp] status=1 loaded money=10043 party=E4B0E625 n=2 at 100/0 (16,4) -> old
+  [PASS] soft reset 5 frames into a warp: the save loaded -- status=1
+  [PASS] soft reset 5 frames into a warp: the file is the old or the new save -- loaded money=10043 party=E4B0E625 n=2 at 100/0 (16,4) old money=10043 party=E4B0E625 n=2 at 100/0 (16,4) new nil
+  [PASS] soft reset 5 frames into a warp: the pre-warp save loads -- old
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset 30 frames into a warp] status=1 loaded money=10044 party=1E7B8804 n=2 at 100/0 (16,4) -> old
+  [PASS] soft reset 30 frames into a warp: the save loaded -- status=1
+  [PASS] soft reset 30 frames into a warp: the file is the old or the new save -- loaded money=10044 party=1E7B8804 n=2 at 100/0 (16,4) old money=10044 party=1E7B8804 n=2 at 100/0 (16,4) new nil
+  [PASS] soft reset 30 frames into a warp: the pre-warp save loads -- old
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset 90 frames into a warp] status=1 loaded money=10045 party=584629E3 n=2 at 100/0 (16,4) -> old
+  [PASS] soft reset 90 frames into a warp: the save loaded -- status=1
+  [PASS] soft reset 90 frames into a warp: the file is the old or the new save -- loaded money=10045 party=584629E3 n=2 at 100/0 (16,4) old money=10045 party=584629E3 n=2 at 100/0 (16,4) new nil
+  [PASS] soft reset 90 frames into a warp: the pre-warp save loads -- old
+  [PASS] debug warp left the hub -- grp=3 map=0
+  [PASS] post-warp save completed -- done
+BOOTED grp=3 map=0 pos=(3,7)
+  [save after a warp] status=1 loaded money=10046 party=9210CBC2 n=2 at 3/0 (3,7) -> new
+  [PASS] save after a warp: the save loaded -- status=1
+  [PASS] save after a warp: the file is the old or the new save -- loaded money=10046 party=9210CBC2 n=2 at 3/0 (3,7) old money=10045 party=584629E3 n=2 at 100/0 (16,4) new money=10046 party=9210CBC2 n=2 at 3/0 (3,7)
+  [PASS] the post-warp save loads at the new map -- new
+  WARP hub ok (16,4)
+  soft reset 1 frames into a gate crossing: party boxed at frame 355, grp=100
+  [PASS] soft reset 1 frames into a gate crossing: the crossing boxed the party
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset 1 frames into a gate crossing] status=1 loaded money=10047 party=CBDB6DA1 n=2 at 100/0 (16,4) -> old
+  [PASS] soft reset 1 frames into a gate crossing: the save loaded -- status=1
+  [PASS] soft reset 1 frames into a gate crossing: the file is the old or the new save -- loaded money=10047 party=CBDB6DA1 n=2 at 100/0 (16,4) old money=10047 party=CBDB6DA1 n=2 at 100/0 (16,4) new nil
+  [PASS] soft reset 1 frames into a gate crossing: the hub save loads with its party -- old
+  soft reset 20 frames into a gate crossing: party boxed at frame 355, grp=100
+  [PASS] soft reset 20 frames into a gate crossing: the crossing boxed the party
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset 20 frames into a gate crossing] status=1 loaded money=10048 party=05A60F80 n=2 at 100/0 (16,4) -> old
+  [PASS] soft reset 20 frames into a gate crossing: the save loaded -- status=1
+  [PASS] soft reset 20 frames into a gate crossing: the file is the old or the new save -- loaded money=10048 party=05A60F80 n=2 at 100/0 (16,4) old money=10048 party=05A60F80 n=2 at 100/0 (16,4) new nil
+  [PASS] soft reset 20 frames into a gate crossing: the hub save loads with its party -- old
+  soft reset 60 frames into a gate crossing: party boxed at frame 355, grp=38
+  [PASS] soft reset 60 frames into a gate crossing: the crossing boxed the party
+BOOTED grp=100 map=0 pos=(16,4)
+  [soft reset 60 frames into a gate crossing] status=1 loaded money=10049 party=3F70B15F n=2 at 100/0 (16,4) -> old
+  [PASS] soft reset 60 frames into a gate crossing: the save loaded -- status=1
+  [PASS] soft reset 60 frames into a gate crossing: the file is the old or the new save -- loaded money=10049 party=3F70B15F n=2 at 100/0 (16,4) old money=10049 party=3F70B15F n=2 at 100/0 (16,4) new nil
+  [PASS] soft reset 60 frames into a gate crossing: the hub save loads with its party -- old
+  [PASS] the scripted wild battle ran and returned to the field
+  [PASS] post-battle save completed -- done
+BOOTED grp=100 map=0 pos=(16,4)
+  [save after a battle] status=1 loaded money=10050 party=793B533E n=2 at 100/0 (16,4) -> new
+  [PASS] save after a battle: the save loaded -- status=1
+  [PASS] save after a battle: the file is the old or the new save -- loaded money=10050 party=793B533E n=2 at 100/0 (16,4) old money=10049 party=3F70B15F n=2 at 100/0 (16,4) new money=10050 party=793B533E n=2 at 100/0 (16,4)
+  [PASS] the post-battle save loads -- new
+SUMMARY rounds=50 span=255 final money=10050 party=793B533E n=2 at 100/0 (16,4)
+VERDICT SaveResetStress: 149/149 PASS
+case-result: passed SaveResetStress assertions=149 elapsed=42.931s

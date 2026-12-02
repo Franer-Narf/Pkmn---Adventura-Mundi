@@ -1,0 +1,12 @@
+case-dir: /mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/RecoverAdventuraSlot-06bjjptj
+case: RecoverAdventuraSlot
+rom: 79A5BE01EB59E32DA2E8396E3E7B2BA5
+fixture: {'path': '/mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/derived/latest-corrupt-older-own.sav', 'sha256': '0114d3803d4520d34d4404f6a1dfcebdbd298b6d4216ddfe235284d0144f8ce9', 'validation': 'sector checksums'}
+timeout: 300s
+BOOTED grp=39 map=4 pos=(6,8)
+  [PASS] Continue loads previous intact slot
+  [PASS] no version refusal
+  [PASS] recovered version 16
+  [PASS] recovered AMND -- AMND
+VERDICT RecoverAdventuraSlot: 4/4 PASS
+case-result: passed RecoverAdventuraSlot assertions=4 elapsed=2.942s

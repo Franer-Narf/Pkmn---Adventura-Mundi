@@ -1,0 +1,18 @@
+case-dir: /mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/Refuse_options_restart-v5iy9mac
+case: Refuse_options_restart
+rom: 2B0626F0178C43E857ACDD0B96746AAD
+fixture: {'path': '/mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/original-v15-story.sav', 'sha256': 'b6b30cdf27966e16ac4859bb5f68a9484a5aaf3ee7996723c1ccf9a23dfad6b4', 'validation': 'pinned legacy SHA256'}
+timeout: 300s
+  [PASS] main menu reached
+  [PASS] Continue unavailable
+  [PASS] Options selected
+  [PASS] main menu after restart
+  [PASS] Continue still unavailable
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] new game starts from refused fixture
+  [PASS] correct refusal reason -- reason=1
+  [PASS] new game stamps version 16
+  [PASS] new game stamps AMND -- AMND
+VERDICT Refuse_options_restart: 9/9 PASS
+case-result: passed Refuse_options_restart assertions=9 elapsed=4.849s

@@ -1,0 +1,445 @@
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/event_object_lock.o src/event_object_lock.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/event_object_movement.o src/event_object_movement.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/evolution_graphics.o src/evolution_graphics.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/evolution_scene.o src/evolution_scene.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fake_rtc.o src/fake_rtc.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fame_checker.o src/fame_checker.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/faraway_island.o src/faraway_island.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_camera.o src/field_camera.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_control_avatar.o src/field_control_avatar.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_door.o src/field_door.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_effect.o src/field_effect.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_effect_helpers.o src/field_effect_helpers.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_message_box.o src/field_message_box.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_move.o src/field_move.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_name_box.o src/field_name_box.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_player_avatar.o src/field_player_avatar.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_poison.o src/field_poison.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_region_map.o src/field_region_map.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_screen_effect.o src/field_screen_effect.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_special_scene.o src/field_special_scene.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_specials.o src/field_specials.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_tasks.o src/field_tasks.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_weather.o src/field_weather.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/field_weather_effect.o src/field_weather_effect.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fieldmap.o src/fieldmap.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fishing.o src/fishing.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_cut.o src/fldeff_cut.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_defog.o src/fldeff_defog.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_dig.o src/fldeff_dig.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_escalator.o src/fldeff_escalator.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_flash.o src/fldeff_flash.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_misc.o src/fldeff_misc.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_rocksmash.o src/fldeff_rocksmash.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_softboiled.o src/fldeff_softboiled.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_strength.o src/fldeff_strength.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_sweetscent.o src/fldeff_sweetscent.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fldeff_teleport.o src/fldeff_teleport.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/follower_helper.o src/follower_helper.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/follower_npc.o src/follower_npc.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/fonts.o src/fonts.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/frontier_pass.o src/frontier_pass.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/frontier_util.o src/frontier_util.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/give_gift_ribbon_to_party.o src/give_gift_ribbon_to_party.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/gpu_regs.o src/gpu_regs.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/graphics.o src/graphics.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/gym_leader_rematch.o src/gym_leader_rematch.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/hall_of_fame.o src/hall_of_fame.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/hall_of_fame_frlg.o src/hall_of_fame_frlg.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/heal_location.o src/heal_location.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/hof_pc.o src/hof_pc.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/image_processing_effects.o src/image_processing_effects.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/international_string_util.o src/international_string_util.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/intro.o src/intro.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/intro_credits_graphics.o src/intro_credits_graphics.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/intro_frlg.o src/intro_frlg.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/io_reg.o src/io_reg.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/item.o src/item.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/item_ball.o src/item_ball.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/item_icon.o src/item_icon.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/item_menu_icons.o src/item_menu_icons.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/item_use.o src/item_use.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/landmark.o src/landmark.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/librfu_intr.o src/librfu_intr.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/librfu_rfu.o src/librfu_rfu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/librfu_sio32id.o src/librfu_sio32id.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/librfu_stwi.o src/librfu_stwi.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/lilycove_lady.o src/lilycove_lady.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/line_break.o src/line_break.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/link.o src/link.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/link_rfu_2.o src/link_rfu_2.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/link_rfu_3.o src/link_rfu_3.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/list_menu.o src/list_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/load_save.o src/load_save.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/lottery_corner.o src/lottery_corner.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/m4a.o src/m4a.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/mail.o src/mail.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/mail_data.o src/mail_data.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/main.o src/main.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/malloc.o src/malloc.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/map_name_popup.o src/map_name_popup.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/map_preview_screen.o src/map_preview_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/match_call.o src/match_call.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/math_util.o src/math_util.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/mauville_old_man.o src/mauville_old_man.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/menu.o src/menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/menu_helpers.o src/menu_helpers.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/menu_specialized.o src/menu_specialized.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/metatile_behavior.o src/metatile_behavior.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/mini_printf.o src/mini_printf.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/minigame_countdown.o src/minigame_countdown.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/mirage_tower.o src/mirage_tower.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/mon_markings.o src/mon_markings.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/money.o src/money.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/move.o src/move.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/move_relearner.o src/move_relearner.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/multiboot.o src/multiboot.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/mystery_gift.o src/mystery_gift.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/naming_screen.o src/naming_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/new_game.o src/new_game.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/oak_speech.o src/oak_speech.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/option_menu.o src/option_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/option_rates.o src/option_rates.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/oras_dowse.o src/oras_dowse.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/overworld.o src/overworld.c
+src/oak_speech.c:1576:13: warning: 'Task_OakSpeech_FadeInRivalPic' defined but not used [-Wunused-function]
+ 1576 | static void Task_OakSpeech_FadeInRivalPic(u8 taskId)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/oak_speech.c:1399:13: warning: 'Task_OakSpeech_MoveRivalDisplayNameOptions' defined but not used [-Wunused-function]
+ 1399 | static void Task_OakSpeech_MoveRivalDisplayNameOptions(u8 taskId)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/ow_abilities.o src/ow_abilities.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/palette.o src/palette.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/palette_swap.o src/palette_swap.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/palette_util.o src/palette_util.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/play_time.o src/play_time.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/player_outfit.o src/player_outfit.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/player_outfit_picker.o src/player_outfit_picker.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/player_pc.o src/player_pc.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokeball.o src/pokeball.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokeblock.o src/pokeblock.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokeblock_feed.o src/pokeblock_feed.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokedex.o src/pokedex.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokedex_area_region_map.o src/pokedex_area_region_map.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokedex_area_screen.o src/pokedex_area_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokedex_cry_screen.o src/pokedex_cry_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokedex_plus_hgss.o src/pokedex_plus_hgss.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon.o src/pokemon.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_animation.o src/pokemon_animation.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_icon.o src/pokemon_icon.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_jump.o src/pokemon_jump.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_size_record.o src/pokemon_size_record.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_spots.o src/pokemon_spots.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_sprite_visualizer.o src/pokemon_sprite_visualizer.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_storage_system.o src/pokemon_storage_system.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokemon_summary_screen.o src/pokemon_summary_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav.o src/pokenav.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_conditions.o src/pokenav_conditions.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_conditions_gfx.o src/pokenav_conditions_gfx.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_conditions_search_results.o src/pokenav_conditions_search_results.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_list.o src/pokenav_list.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_main_menu.o src/pokenav_main_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_match_call_data.o src/pokenav_match_call_data.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_match_call_gfx.o src/pokenav_match_call_gfx.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_match_call_list.o src/pokenav_match_call_list.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_menu_handler.o src/pokenav_menu_handler.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_menu_handler_gfx.o src/pokenav_menu_handler_gfx.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_region_map.o src/pokenav_region_map.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_ribbons_list.o src/pokenav_ribbons_list.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokenav_ribbons_summary.o src/pokenav_ribbons_summary.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokerus.o src/pokerus.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/pokevial.o src/pokevial.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/post_battle_event_funcs.o src/post_battle_event_funcs.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/random.o src/random.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/random_mon_generation.o src/random_mon_generation.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/rayquaza_scene.o src/rayquaza_scene.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/record_mixing.o src/record_mixing.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/recorded_battle.o src/recorded_battle.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/region_map.o src/region_map.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/region_switch.o src/region_switch.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/regional_centers.o src/regional_centers.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/regional_travel.o src/regional_travel.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/regions.o src/regions.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/reload_save.o src/reload_save.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/renewable_hidden_items.o src/renewable_hidden_items.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/reset_rtc_screen.o src/reset_rtc_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/reshow_battle_screen.o src/reshow_battle_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/ribbon_title.o src/ribbon_title.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/roamer.o src/roamer.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/rom_header_gf.o src/rom_header_gf.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/rom_header_rhh.o src/rom_header_rhh.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/rotating_gate.o src/rotating_gate.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/rotating_tile_puzzle.o src/rotating_tile_puzzle.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/roulette.o src/roulette.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/rtc.o src/rtc.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/safari_zone.o src/safari_zone.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/save.o src/save.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/save_dialog.o src/save_dialog.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/save_failed_screen.o src/save_failed_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/save_location.o src/save_location.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/scanline_effect.o src/scanline_effect.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/scrcmd.o src/scrcmd.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/scrcmd_johto_compat.o src/scrcmd_johto_compat.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/script.o src/script.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/script_menu.o src/script_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/script_movement.o src/script_movement.c
+src/scrcmd_johto_compat.c: In function 'CheckTogepi':
+src/scrcmd_johto_compat.c:73:5: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+   73 |     u16 species = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG, NULL);
+      |     ^~~
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/script_pokemon_util.o src/script_pokemon_util.c
+In file included from include/global.h:701,
+                 from src/scrcmd_johto_compat.c:1:
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+src/scrcmd_johto_compat.c: In function 'ScrCmd_remove5mons_Compat':
+src/scrcmd_johto_compat.c:442:5: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  442 |     if (GetMonData(&gPlayerParty[0], MON_DATA_HP, NULL) == 0)
+      |     ^~
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+src/scrcmd_johto_compat.c:448:5: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  448 |     if (GetMonData(&gPlayerParty[0], MON_DATA_SPECIES_OR_EGG, NULL) == SPECIES_EGG)
+      |     ^~
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+src/scrcmd_johto_compat.c:456:9: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  456 |         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) != SPECIES_NONE)
+      |         ^~
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+src/scrcmd_johto_compat.c:458:13: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  458 |             ZeroMonData(&gPlayerParty[i]);
+      |             ^~~~~~~~~~~
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+src/scrcmd_johto_compat.c: In function 'AppraisePartyMon':
+src/scrcmd_johto_compat.c:551:12: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  551 |     struct Pokemon *mon = &gPlayerParty[slot];
+      |            ^~~~~~~
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+src/scrcmd_johto_compat.c: In function 'ScrCmd_removegenericmon_Compat':
+src/scrcmd_johto_compat.c:585:9: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  585 |         TakeMailFromMon(&gPlayerParty[slot]);
+      |         ^~~~~~~~~~~~~~~
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+src/scrcmd_johto_compat.c:586:9: warning: 'gPlayerPartyPtr' is deprecated: Use gParties[B_TRAINER_PLAYER] for player and gParties[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  586 |         ZeroMonData(&gPlayerParty[slot]);
+      |         ^~~~~~~~~~~
+include/pokemon.h:708:31: note: declared here
+  708 | extern struct Pokemon (*const gPlayerPartyPtr)[6];
+      |                               ^~~~~~~~~~~~~~~
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/seagallop.o src/seagallop.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/secret_base.o src/secret_base.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/shop.o src/shop.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/shop_criteria.o src/shop_criteria.c
+src/scrcmd.c: In function 'ScrCmd_nop_u8':
+src/scrcmd.c:148:6: warning: value computed is not used [-Wunused-value]
+  148 |     ScriptReadByte(ctx);
+      |     ~^~~~~~~~~~~~~~~~~~~ 
+src/scrcmd.c: In function 'ScrCmd_nop_u8u8':
+src/scrcmd.c:155:6: warning: value computed is not used [-Wunused-value]
+  155 |     ScriptReadByte(ctx);
+      |     ~^~~~~~~~~~~~~~~~~~~ 
+src/scrcmd.c:156:6: warning: value computed is not used [-Wunused-value]
+  156 |     ScriptReadByte(ctx);
+      |     ~^~~~~~~~~~~~~~~~~~~ 
+src/scrcmd.c: In function 'ScrCmd_nop_u8u8u8':
+src/scrcmd.c:163:6: warning: value computed is not used [-Wunused-value]
+  163 |     ScriptReadByte(ctx);
+      |     ~^~~~~~~~~~~~~~~~~~~ 
+src/scrcmd.c:164:6: warning: value computed is not used [-Wunused-value]
+  164 |     ScriptReadByte(ctx);
+      |     ~^~~~~~~~~~~~~~~~~~~ 
+src/scrcmd.c:165:6: warning: value computed is not used [-Wunused-value]
+  165 |     ScriptReadByte(ctx);
+      |     ~^~~~~~~~~~~~~~~~~~~ 
+src/scrcmd.c: In function 'ScrCmd_nop_u8u16u16':
+src/scrcmd.c:172:6: warning: value computed is not used [-Wunused-value]
+  172 |     ScriptReadByte(ctx);
+      |     ~^~~~~~~~~~~~~~~~~~~ 
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/sliding_puzzle.o src/sliding_puzzle.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/slot_machine.o src/slot_machine.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/sound.o src/sound.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/special_pokemon.o src/special_pokemon.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/special_pokemon_menu.o src/special_pokemon_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/sprays.o src/sprays.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/sprite.o src/sprite.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/ss_anne.o src/ss_anne.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/start_menu.o src/start_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/starter_choose.o src/starter_choose.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/story_destination_map.o src/story_destination_map.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/story_progress.o src/story_progress.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/story_progress_menu.o src/story_progress_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/string_util.o src/string_util.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/strings.o src/strings.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/swsh_item_menu.o src/swsh_item_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/swsh_party_menu.o src/swsh_party_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/swsh_storage_system.o src/swsh_storage_system.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/swsh_summary_screen.o src/swsh_summary_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/task.o src/task.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/test_runner_stub.o src/test_runner_stub.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/text.o src/text.c
+src/swsh_item_menu.c:8124:13: warning: 'BagMenu_SwapFusionMonMoves' defined but not used [-Wunused-function]
+ 8124 | static void BagMenu_SwapFusionMonMoves(struct Pokemon *mon, const u16 moveTable[][2], u32 mode)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/text_input_strings.o src/text_input_strings.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/text_window.o src/text_window.c
+src/swsh_party_menu.c:8713:13: warning: 'SwapFusionMonMoves' defined but not used [-Wunused-function]
+ 8713 | static void SwapFusionMonMoves(struct Pokemon *mon, const u16 moveTable[][2], u32 mode)
+      |             ^~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/tileset_anims.o src/tileset_anims.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/tilesets.o src/tilesets.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/time_events.o src/time_events.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/title_screen.o src/title_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/title_screen_world.o src/title_screen_world.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trade.o src/trade.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trader.o src/trader.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer.o src/trainer.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_card.o src/trainer_card.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_fan_club.o src/trainer_fan_club.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_hill.o src/trainer_hill.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_pokemon_sprites.o src/trainer_pokemon_sprites.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_pools.o src/trainer_pools.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_see.o src/trainer_see.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_slide.o src/trainer_slide.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_tower.o src/trainer_tower.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trainer_tower_sets.o src/trainer_tower_sets.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/trig.o src/trig.c
+src/trainer_see.c: In function 'CheckForTrainersWantingBattle':
+src/trainer_see.c:449:5: warning: 'gPlayerPartyCountPtr' is deprecated: gPlayerPartyCount is deprecated. Use gPartiesCount[B_TRAINER_PLAYER] for player and gPartiesCount[B_TRAINER_PARTNER] for partner instead [-Wdeprecated-declarations]
+  449 |     if (gPlayerPartyCount == 0)
+      |     ^~
+In file included from include/global.h:701,
+                 from src/trainer_see.c:1:
+include/pokemon.h:711:19: note: declared here
+  711 | extern u8 (*const gPlayerPartyCountPtr);
+      |                   ^~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/tv.o src/tv.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/type_icons.o src/type_icons.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/unbound_start_menu.o src/unbound_start_menu.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/union_room.o src/union_room.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/union_room_chat.o src/union_room_chat.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/use_pokeblock.o src/use_pokeblock.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/util.o src/util.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/vs_seeker.o src/vs_seeker.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/walda_phrase.o src/walda_phrase.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/wallclock.o src/wallclock.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/wild_encounter.o src/wild_encounter.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/wild_encounter_ow.o src/wild_encounter_ow.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/window.o src/window.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/wireless_communication_status_screen.o src/wireless_communication_status_screen.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/wonder_news.o src/wonder_news.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/world_menu_theme.o src/world_menu_theme.c
+tools/preproc/preproc -s data/battle_anim_scripts.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/battle_anim_scripts.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/battle_anim_scripts.o
+tools/preproc/preproc -s data/battle_scripts_1.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/battle_scripts_1.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/battle_scripts_1.o
+tools/preproc/preproc -s data/battle_scripts_2.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/battle_scripts_2.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/battle_scripts_2.o
+tools/preproc/preproc -s data/contest_ai_scripts.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/contest_ai_scripts.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/contest_ai_scripts.o
+tools/preproc/preproc -s data/event_scripts.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/event_scripts.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/event_scripts.o
+tools/preproc/preproc -s data/map_events.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/map_events.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/map_events.o
+data/maps/JohtoVictoryRoad_1F/scripts.inc:97: warning: file doesn't end with newline
+Assembler messages:
+asm/macros/event.inc:181: Warning: copyvar with a value that is not a VAR_ constant; did you mean setvar instead?
+data/maps/RocketHideout_Elevator_Frlg/scripts.inc:9:  Info: macro invoked from here
+asm/macros/event.inc:181: Warning: copyvar with a value that is not a VAR_ constant; did you mean setvar instead?
+data/maps/SilphCo_Elevator_Frlg/scripts.inc:8:  Info: macro invoked from here
+asm/macros/event.inc:181: Warning: copyvar with a value that is not a VAR_ constant; did you mean setvar instead?
+data/maps/TrainerTower_Elevator_Frlg/scripts.inc:10:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/Route25_Frlg/scripts.inc:39:  Info: macro invoked from here
+asm/macros/event.inc:181: Warning: copyvar with a value that is not a VAR_ constant; did you mean setvar instead?
+data/maps/CeladonCity_DepartmentStore_Elevator_Frlg/scripts.inc:8:  Info: macro invoked from here
+asm/macros/event.inc:181: Warning: copyvar with a value that is not a VAR_ constant; did you mean setvar instead?
+data/maps/FiveIsland_ResortGorgeous_House_Frlg/scripts.inc:28:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/IlexForest/scripts.inc:339:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/IlexForest/scripts.inc:380:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/Route34_DayCare/scripts.inc:292:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/Route34_DayCare/scripts.inc:368:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/GoldenrodCity_House1/scripts.inc:30:  Info: macro invoked from here
+asm/macros/event.inc:181: Warning: copyvar with a value that is not a VAR_ constant; did you mean setvar instead?
+data/maps/GoldenrodCity_RadioTower_1F/scripts.inc:394:  Info: macro invoked from here
+asm/macros/event.inc:181: Warning: copyvar with a value that is not a VAR_ constant; did you mean setvar instead?
+data/maps/GoldenrodCity_RadioTower_1F/scripts.inc:395:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/GoldenrodCity_UndergroundTunnel/scripts.inc:226:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/GoldenrodCity_UndergroundTunnel/scripts.inc:289:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/TinTower_RoofDay/scripts.inc:194:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/TinTower_RoofDay/scripts.inc:221:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/WhirlIslands_LugiaChamber/scripts.inc:190:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/WhirlIslands_LugiaChamber/scripts.inc:217:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/EmbeddedTower/scripts.inc:44:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/EmbeddedTower/scripts.inc:75:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/EmbeddedTower/scripts.inc:104:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/LakeOfRage_House2/scripts.inc:32:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/MahoganyHideout_B2F/scripts.inc:323:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/BlackthornCity_House3/scripts.inc:21:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/BlackthornCity_House3/scripts.inc:133:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/BlackthornCity_House3/scripts.inc:145:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/SafariZoneGate_SafariZoneEntrance/scripts.inc:137:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/SafariZoneGate_SafariZoneEntrance/scripts.inc:160:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/SafariZoneGate_SafariZoneEntrance/scripts.inc:183:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/SafariZoneGate_SafariZoneEntrance/scripts.inc:206:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/MtSilver_1F_MoltresRoom/scripts.inc:15:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/MtSilver_SummitDay/scripts.inc:51:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/JohtoPokemonLeague_HallOfFame/scripts.inc:31:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/maps/JohtoPokemonLeague_HallOfFame/scripts.inc:53:  Info: macro invoked from here
+asm/macros/event.inc:322: Warning: explicit waitstate follows implicit waitstate, ignoring
+data/scripts/bug_contest.inc:24:  Info: macro invoked from here
+tools/preproc/preproc -s data/maps.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/maps.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/maps.o
+tools/preproc/preproc -s data/mystery_gift.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -DALL_REGIONS=1 -std=gnu17 -I include - | tools/preproc/preproc -ie data/mystery_gift.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 --defsym ALL_REGIONS=1 -o build/emerald/data/mystery_gift.o
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/data.o src/data.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/debug.o src/debug.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/easy_chat.o src/easy_chat.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/egg_hatch.o src/egg_hatch.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/ereader_helpers.o src/ereader_helpers.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/even_sprite.o src/even_sprite.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/event_data.o src/event_data.c
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/main_menu.o src/main_menu.c
+src/main_menu.c:1450:13: warning: 'Task_NewGameBirchSpeech_Init' defined but not used [-Wunused-function]
+ 1450 | static void Task_NewGameBirchSpeech_Init(u8 taskId)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Memory region         Used Size  Region Size  %age Used
+           EWRAM:      239472 B       256 KB     91.35%
+           IWRAM:       28212 B        32 KB     86.10%
+             ROM:    23333976 B        32 MB     69.54%
+cd build/emerald && arm-none-eabi-ld -Map ../../pokemonworld.map --print-memory-usage --gc-sections -T ../../ld_script_modern.ld -o ../../pokemonworld.elf <objs> <libs> | cat
+tools/gbafix/gbafix pokemonworld.elf -t"POKEMON WRLD" -cBPEE -m01 -r0 --silent
+arm-none-eabi-objcopy -O binary pokemonworld.elf pokemonworld.gba
+tools/gbafix/gbafix pokemonworld.gba -p --silent
+python3 test/overworld/GenLuaSymbols.py pokemonworld.elf arm-none-eabi-nm > test/overworld/lua/symbols.lua.tmp && mv -f test/overworld/lua/symbols.lua.tmp test/overworld/lua/symbols.lua || { rm -f test/overworld/lua/symbols.lua.tmp; exit 1; }
+wrote test/overworld/lua/symbols.lua

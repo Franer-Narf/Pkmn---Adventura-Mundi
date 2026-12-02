@@ -1,0 +1,793 @@
+HOST CHECK TestCaseInventory.py 
+PASS omitted required row
+PASS duplicate suite
+PASS vacuous clean fixture substitution
+PASS unclassified new regression
+PASS complete inventory
+Canonical inventory checks: 5/5 passed
+HOST CHECK TestVerificationModes.py 
+Traceback (most recent call last):
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\TestVerificationModes.py", line 118, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\TestVerificationModes.py", line 85, in main
+    assert result.returncode == 0, result.stdout + result.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: verification-dir: C:\Users\proto\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{c555e812-1dec-4252-8604-d2c74160bbdc}\Temp\pw-mode-test-iyo__aes\runs\build-s9ieownu
+Traceback (most recent call last):
+  File "C:\Users\proto\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{c555e812-1dec-4252-8604-d2c74160bbdc}\Temp\pw-mode-test-iyo__aes\source\test\verify.py", line 211, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\proto\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{c555e812-1dec-4252-8604-d2c74160bbdc}\Temp\pw-mode-test-iyo__aes\source\test\verify.py", line 207, in main
+    return execute(args)
+           ^^^^^^^^^^^^^
+  File "C:\Users\proto\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{c555e812-1dec-4252-8604-d2c74160bbdc}\Temp\pw-mode-test-iyo__aes\source\test\verify.py", line 98, in execute
+    raise ValueError('GNU make is required')
+ValueError: GNU make is required
+
+HOST CHECK ValidateGen13.py 
+families disabled: 339 | species mapped: 1571 (+1025 names) | wild entries: 7192
+OK — no disabled-species references in obtainable content; all Gen 4+ families stripped.
+HOST CHECK ValidateRegionalCenters.py 
+Regional Centers: 48 arrival/exit/recovery entries passed; {'REGION_HOENN': 16, 'REGION_KANTO': 19, 'REGION_JOHTO': 13}; 18 access rules
+Excluded MAP_REGION_HUB: Neutral transit. The regional recovery point remains authoritative.
+Excluded MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F: Neutral battle facility, not a campaign checkpoint.
+Upstairs link rooms, home recovery points, ships, and temporary healers are not Center checkpoints.
+HOST CHECK story-progress/run.py 
+Traceback (most recent call last):
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\story-progress\run.py", line 40, in <module>
+    subprocess.run([*compiler, "-DALL_REGIONS=1", "-std=gnu17", "-Wall", "-Wextra",
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+HOST CHECK ValidateScripts.py 
+macros parsed: 410 | pointer-taking: 95 | invocations scanned: 28801
+OK — 210 warp-family commands, every one either waits or cannot reach `end`.
+OK — every script pointer argument in data/ is a label, not a bare integer.
+HOST CHECK ValidateOwMonPlacements.py 
+OK - 827 overworld Pokemon across 149 maps: real species graphics, in bounds, reachable, elevation matches the tile, indoor ones scripted, none stacked.
+OK - graphics_id variants parsed: 1 shiny, 0 female (OBJ_EVENT_GFX_SPECIES[_SHINY][_FEMALE]).
+OK - 209 tilesets declare a derivable attribute width (65 FRLG u32, 144 Emerald u16), all via TILESET_METATILES.
+HOST CHECK ValidateMapEvents.py 
+FAIL - CROSS-REGION-STATE needs a host C preprocessor (cc): [WinError 2] The system cannot find the file specified
+HOST CHECK ValidateZoneStructure.py 
+{
+  "zones": {
+    "Hoenn": {
+      "registered_maps": 501,
+      "object_events": 2732,
+      "warp_events": 1245,
+      "dynamic_warps": 45,
+      "encounter_headers": 124,
+      "land_mons_tables": 95,
+      "hidden_mons_tables": 95,
+      "water_mons_tables": 55,
+      "fishing_mons_tables": 53,
+      "rock_smash_mons_tables": 6
+    },
+    "Kanto": {
+      "registered_maps": 399,
+      "object_events": 1628,
+      "warp_events": 1220,
+      "dynamic_warps": 19,
+      "encounter_headers": 132,
+      "land_mons_tables": 113,
+      "hidden_mons_tables": 113,
+      "water_mons_tables": 50,
+      "fishing_mons_tables": 50,
+      "rock_smash_mons_tables": 14
+    },
+    "Johto": {
+      "registered_maps": 249,
+      "object_events": 2184,
+      "warp_events": 820,
+      "dynamic_warps": 1,
+      "encounter_headers": 96,
+      "rock_smash_mons_tables": 39,
+      "land_mons_tables": 84,
+      "water_mons_tables": 56,
+      "fishing_mons_tables": 55,
+      "hidden_mons_tables": 84
+    },
+    "World hub": {
+      "registered_maps": 2,
+      "object_events": 19,
+      "warp_events": 3
+    }
+  },
+  "issues": []
+}
+HOST CHECK ValidateRoute41Surf.py 
+PASS: all nine Route 40 arrivals and their north neighbours are surfable
+HOST CHECK ValidateMetatileBounds.py 
+OK - 856637 blocks across 1044 layouts decoded against their own tilesets: every metatile id resolves inside the tileset it lands in, except the 1611 placement(s) in 5 allowlisted layout(s).
+REVIEW - 309 blank-metatile reference(s) across 28 layout(s), all at baseline (--report to list, --strict to fail on them).
+HOST CHECK ValidateBorderTerrain.py 
+known  AbandonedShip_Underwater1: land border beside sea, 288 cells x -7..14 y -3..12 (edge: 18 sea, 0 open, 10 blocked)
+known  AbandonedShip_Underwater2: land border beside sea, 393 cells x -7..27 y -4..11 (edge: 29 sea, 0 open, 23 blocked)
+known  Route121: land border beside sea, 100 cells x 60..79 y 20..24 (edge: 30 sea, 0 open, 0 blocked)
+PASS: border terrain (1152 maps, 3 known findings)
+HOST CHECK ValidateReachability.py 
+runtime  AzaleaTown_Gym, 6 subjects: coord events carry the player across the webs on Ariados carts (AzaleaTown_Gym_EventScript_Trigger_*)
+runtime  BattlePyramidSquare01, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare02, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare03, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare04, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare05, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare06, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare07, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare08, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare09, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare10, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare11, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare12, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare13, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare14, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare15, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BattlePyramidSquare16, 4 subjects: battle_pyramid.c builds each floor's layout and objects at runtime
+runtime  BlackthornCity_Gym, 6 subjects: 97 setmetatile
+runtime  CinnabarIsland_Gym_Frlg, 7 subjects: 38 setmetatile
+runtime  GoldenrodCity_UndergroundSwitches, 4 subjects: 66 setmetatile
+runtime  MauvilleCity_Gym, 1 subject: 26 setmetatile
+runtime  NewMauville_Inside, 5 subjects: 83 setmetatile
+runtime  PokemonMansion_1F_Frlg, 1 subject: 25 setmetatile
+runtime  PokemonMansion_B1F_Frlg, 2 subjects: 24 setmetatile
+runtime  Route110_TrickHousePuzzle2, 2 subjects: 8 setmetatile
+runtime  Route110_TrickHousePuzzle3, 1 subject: 156 setmetatile
+runtime  SSAqua_RoomNW, 2 subjects: setobjectxyperm
+runtime  ShoalCave_LowTideInnerRoom, 1 subject: 12 setmetatile and setmaplayoutindex LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM, LAYOUT_SHOAL_CAVE_LOW_TIDE_INNER_ROOM
+runtime  ThreeIsland_DunsparceTunnel_Frlg, 1 subject: setmaplayoutindex LAYOUT_THREE_ISLAND_DUNSPARCE_TUNNEL_DUG_OUT
+runtime  ThreeIsland_DunsparceTunnel_Frlg, 1 subject: setobjectxyperm
+runtime  VermilionCity_Gym_Frlg, 1 subject: 30 setmetatile
+checked 2305 (222 gift, 304 hidden item, 527 item ball, 1252 trainer): 2200 reachable, 105 on runtime-changing maps, 0 unreachable
+PASS: every item ball, hidden item, trainer and gift NPC is reachable
+HOST CHECK ValidateLandings.py 
+ESCAPE   MAP_ROUTE26                              MAP_RECEPTION_GATE via JohtoVictoryRoad_1F,JohtoVictoryRoad_B1F,JohtoVictoryRoad_B2F (12,3): collision
+235 landings, 1 findings, 1 known
+HOST CHECK ValidateAmbientBlockers.py 
+checked 397 scriptless moving objects: 0 can block an exit
+PASS: no scriptless object can stand where it cuts the player off from an exit
+HOST CHECK ../../tools/mapjson/GenObstacleTable.py --check
+OK — obstacle table current: 293 obstacles, hash 0xCF719B0B
+HOST CHECK ValidateDoorAnims.py --max 0
+==============================================================================
+DEAD ANIMATED DOOR REPORT
+repo root: C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game
+==============================================================================
+
+--- Derived constants (read from the tree, not assumed) ---
+  map-grid metatile id      : mask 0x03FF, shift 0  (include/global.fieldmap.h)
+  behavior, 2-byte attrs    : mask 0x000000FF, shift 0  (Emerald format)
+  behavior, 4-byte attrs    : mask 0x000001FF, shift 0  (FRLG format)
+  MB_ANIMATED_DOOR          : 105 (0x69)
+  NUM_METATILES_IN_PRIMARY  : 512 (Emerald layouts)
+  ..._IN_PRIMARY_FRLG       : 640 (FRLG + Johto layouts)
+  NUM_METATILES_TOTAL       : 1024
+  primary-count selection   : GetNumMetatilesInPrimary() = (isFrlg || isJohto) ? 640 : 512
+  layout_version -> flags    : frlg=isFrlg, johto=isJohto, everything else = neither (tools/mapjson/mapjson.cpp)
+
+--- Metatile-attribute format, detected PER TILESET ---
+  (src/fieldmap.c GetTilesetMetatileAttribute() keys off tileset->hasFrlgAttributes,
+   which TILESET_METATILES derives as sizeof(attrs) * 16 / sizeof(metatiles) == 4)
+    2 bytes/entry :  144 tilesets   (Emerald u16, behavior in bits 0-7)
+    4 bytes/entry :   65 tilesets   (FRLG u32, behavior in bits 0-8)
+
+--- Cross-check on known-good doors ---
+  OK    METATILE_General_Door            0x021 in gTileset_General           local  33 -> behavior 105 == MB_ANIMATED_DOOR
+  OK    METATILE_Johto_General_Door      0x03D in gTileset_Johto_General     local  61 -> behavior 105 == MB_ANIMATED_DOOR
+  OK    METATILE_GeneralFrlg_Door        0x03D in gTileset_General_Frlg      local  61 -> behavior 105 == MB_ANIMATED_DOOR
+
+--- Door table ---
+  usable rows in sDoorAnimGraphicsTable : 125
+  distinct metatile ids covered         : 88
+  distinct tilesets referenced          : 66
+  EXCLUDED row with NULL tileset        : 0x3B0 (0x3B0) -- a NULL tileset can never
+                                          equal a real layout's tileset pointer
+
+--- Scan totals ---
+  layouts parsed            : 1044
+  maps parsed               : 1152
+  warp events found         : 3288
+  warp events resolved      : 3280
+  warps out of map bounds   : 8
+  other unresolvable warps  : 0
+
+  ANIMATED-DOOR warps       : 413
+    LIVE  (table row match) : 413
+    DEAD  (no match)        : 0
+
+--- A few LIVE doors (proof the matching actually matches) ---
+  AbandonedShip_Corridors_1F             ( 14,  9)  metatile 0x22B  matched row tileset gTileset_InsideShip
+  AbandonedShip_HiddenFloorRooms         (  6,  1)  metatile 0x297  matched row tileset gTileset_InsideShip
+  AzaleaTown                             ( 19, 11)  metatile 0x03D  matched row tileset gTileset_Johto_South
+  AzaleaTown                             ( 31, 15)  metatile 0x062  matched row tileset gTileset_Johto_South
+  AzaleaTown                             ( 23, 24)  metatile 0x15B  matched row tileset gTileset_Johto_South
+  BattleFrontier_BattlePalaceCorridor    (  6,  3)  metatile 0x219  matched row tileset gTileset_BattlePalace
+  BattleFrontier_BattleTowerLobby        (  6,  1)  metatile 0x2C3  matched row tileset gTileset_BattleTowerInner
+  BattleFrontier_OutsideEast             ( 16, 14)  metatile 0x329  matched row tileset gTileset_BattleFrontierOutsideEast
+
+==============================================================================
+DEAD ANIMATED DOORS: 0
+==============================================================================
+TOTAL DEAD ANIMATED DOORS: 0
+TOTAL LIVE ANIMATED DOORS: 413
+TOTAL ANIMATED-DOOR WARPS: 413
+
+--- Warps outside their map's bounds (skipped, not counted) ---
+  BattleFrontier_BattleDomeCorridor      (  6,  8)  layout BattleFrontier_BattleDomeCorridor_Layout: out of bounds (map is 48x7)
+  BattleFrontier_BattleDomeCorridor      (  7,  8)  layout BattleFrontier_BattleDomeCorridor_Layout: out of bounds (map is 48x7)
+  BattleFrontier_BattleDomePreBattleRoom (  6,  8)  layout BattleFrontier_BattleDomePreBattleRoom_Layout: out of bounds (map is 9x8)
+  BattleFrontier_BattleDomePreBattleRoom (  7,  8)  layout BattleFrontier_BattleDomePreBattleRoom_Layout: out of bounds (map is 9x8)
+  SlateportCity                          ( 40,  7)  layout SlateportCity_Layout: out of bounds (map is 40x60)
+  SlateportCity_Harbor                   ( 19, 15)  layout Harbor_Layout: out of bounds (map is 24x15)
+  SlateportCity_Harbor                   ( 20, 15)  layout Harbor_Layout: out of bounds (map is 24x15)
+  TinTower_8F                            ( -1, 10)  layout TinTower_8F_Layout: out of bounds (map is 22x18)
+
+--- Map art vs the VRAM window the door animation borrows ---
+  window is 8 tiles at 1016, or 16 at 1008 for a size-2 row on a non-FRLG/Johto layout
+  maps with a live animated door : 146   widest window any of them opens: 1016-1023
+  none -- no metatile placed on a door map draws from that map's window
+
+HOST CHECK ValidateTilesetAnimBounds.py 
+Tileset animation bounds: 54 call sites, 52 frame tables, 226 frames, 0 problem(s)
+HOST CHECK ValidateTilesetPalettes.py 
+==============================================================================
+TILESET PALETTE ARRAY BOUNDS
+repo root: C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game
+==============================================================================
+
+--- Derived constants (read from the tree, not assumed) ---
+  NUM_PALS_IN_PRIMARY       : 6 (Emerald layouts)        include/fieldmap.h
+  NUM_PALS_IN_PRIMARY_FRLG  : 7 (FRLG + Johto layouts)   include/fieldmap.h
+  NUM_PALS_TOTAL            : 13                          include/fieldmap.h
+  PALETTES_MAP              : 0x00001FFF                include/palette.h
+  alt-palette index         : (i + 9) % 16               src/overworld.c UpdateAltBgPalettes
+  blend mask after ^(1<<0)  : 0x00001FFE -> palettes 1..12 may blend
+  primary-count selection   : GetNumPalsInPrimary() = (isFrlg || isJohto) ? 7 : 6
+  layout_version -> regime  : frlg/johto = FRLG regime, everything else = Emerald (tools/mapjson/mapjson.cpp)
+
+--- Bounds these imply ---
+  primary      : >= 7 rows -- the loader reads 0..6. Held at the FRLG/Johto
+                 count for EVERY primary, because pairing one into a Johto
+                 layout is a one-line layouts.json edit and that edit must
+                 not be able to create a silent overread.
+  secondary    : >= 13 rows -- the loader reads 6..12 (Emerald) or 7..12
+                 (FRLG/Johto). The START moves with the regime, the END does
+                 not, so 13 is the flat bound. NOT 16, and not row 15.
+  swapPalettes : whatever (i + 9) % 16 reaches for the bits actually set,
+                 up to all 16 rows. 0 tileset(s) set it today.
+
+--- Population ---
+  tilesets declared            : 209  (12 primary, 197 secondary)
+  distinct palette arrays      : 207
+  arrays reached by a tileset  : 206
+  tilesets with swapPalettes!=0: 0
+  tilesets on a 13-row array   : 59
+  tilesets on a 16-row array   : 150
+  arrays no tileset points at  : 1 -> gTilesetPalettes_Building
+
+==============================================================================
+PASS: all 209 tileset(s) declare enough palette rows
+==============================================================================
+  primaries checked at   >= 7 rows : 12 ok
+  secondaries checked at >= 13 rows : 197 ok
+  swapPalettes arms evaluated       : 0
+  (rows 13..15 exist only for the UpdateAltBgPalettes alternate-palette blend;
+   the loaders stop at row 12 -- see issue #94, whose premise that they copy
+   7..15 was wrong)
+HOST CHECK HnsMetatileBehaviors.py 
+PASS - 68 Johto tilesets carry this tree's behaviour numbers, none of HnS's
+HOST CHECK AuditHnsPortSymbols.py 
+OK: 718 names shared with the HnS originals, 43 known difference(s) explained
+HOST CHECK AuditHnsPortSymbols.py --source frlg
+OK: 1405 names shared with the FRLG originals, 81 known difference(s) explained
+HOST CHECK SavePatch.py --check
+HOST CHECK ValidateCelioGifts.py 
+OK — Celio first gifts: Meteorite is checked, later talk can re-offer, Sevii map flag is not set from the cutscene parent.
+HOST CHECK ValidateGreedyGifts.py 
+PASS: independent Eevee receipt flags; failed delivery and Goldenrod entry preserve eligibility
+OK — Dojo and Mt. Moon gifts are per-slot, Cinnabar/Fuchsia follow both fossils, starters stay exclusive.
+HOST CHECK AuditDupKeyGifts.py 
+Key-class give sites with another source
+| item | region | site | op | verdict | other sources |
+|---|---|---|---|---|---|
+| ITEM_ACRO_BIKE | Hoenn | data/maps/MauvilleCity_BikeShop/scripts.inc:50 MauvilleCity_BikeShop_EventScript_GetAcroBike | `giveitem` | allowlisted: FLAG_RECEIVED_BIKE is shared with the Goldenrod clerk; one shop bike across both regions | Hoenn MauvilleCity_BikeShop_EventScript_SwitchMachForAcro |
+| ITEM_ACRO_BIKE | Hoenn | data/maps/MauvilleCity_BikeShop/scripts.inc:95 MauvilleCity_BikeShop_EventScript_SwitchMachForAcro | `giveitem` | guarded | Hoenn MauvilleCity_BikeShop_EventScript_GetAcroBike |
+| ITEM_BASEMENT_KEY | Hoenn | data/maps/MauvilleCity/scripts.inc:423 MauvilleCity_EventScript_Wattson | `giveitem` | guarded | Johto GoldenrodCity_RadioTower_5F_EventScript_PetrelGiveBasementKey |
+| ITEM_BASEMENT_KEY | Johto | data/maps/GoldenrodCity_RadioTower_5F/scripts.inc:72 GoldenrodCity_RadioTower_5F_EventScript_PetrelGiveBasementKey | `giveitem` | guarded | Hoenn MauvilleCity_EventScript_Wattson |
+| ITEM_CARD_KEY | Johto | data/maps/GoldenrodCity_UndergroundStorage/scripts.inc:12 GoldenrodCity_UndergroundStorage_EventScript_Director | `giveitem` | guarded | Kanto SilphCo_5F_EventScript_ItemCardKey |
+| ITEM_CARD_KEY | Kanto | data/scripts/item_ball_scripts_frlg.inc:250 SilphCo_5F_EventScript_ItemCardKey | `finditem` | item ball | Johto GoldenrodCity_UndergroundStorage_EventScript_Director |
+| ITEM_COIN_CASE | Hoenn | data/maps/MauvilleCity_House2/scripts.inc:50 MauvilleCity_House2_EventScript_AcceptTrade | `giveitem` | guarded | Kanto CeladonCity_Restaurant_EventScript_CoinCaseMan; Johto GoldenrodCity_UndergroundTunnel_EventScript_Item_CoinCase |
+| ITEM_COIN_CASE | Kanto | data/maps/CeladonCity_Restaurant_Frlg/scripts.inc:19 CeladonCity_Restaurant_EventScript_CoinCaseMan | `giveitem` | guarded | Hoenn MauvilleCity_House2_EventScript_AcceptTrade; Johto GoldenrodCity_UndergroundTunnel_EventScript_Item_CoinCase |
+| ITEM_COIN_CASE | Johto | data/maps/GoldenrodCity_UndergroundTunnel/scripts.inc:377 GoldenrodCity_UndergroundTunnel_EventScript_Item_CoinCase | `finditem` | item ball | Hoenn MauvilleCity_House2_EventScript_AcceptTrade; Kanto CeladonCity_Restaurant_EventScript_CoinCaseMan |
+| ITEM_GOOD_ROD | Hoenn | data/maps/Route118/scripts.inc:36 Route118_EventScript_ReceiveGoodRod | `giveitem` | guarded | Kanto FuchsiaCity_House2_EventScript_GiveGoodRod; Johto OlivineCityHouse3_EventScriptFishingGuru |
+| ITEM_GOOD_ROD | Kanto | data/maps/FuchsiaCity_House2_Frlg/scripts.inc:23 FuchsiaCity_House2_EventScript_GiveGoodRod | `giveitem` | guarded | Hoenn Route118_EventScript_ReceiveGoodRod; Johto OlivineCityHouse3_EventScriptFishingGuru |
+| ITEM_GOOD_ROD | Johto | data/maps/OlivineCity_House3/scripts.inc:12 OlivineCityHouse3_EventScriptFishingGuru | `giveitem` | guarded | Hoenn Route118_EventScript_ReceiveGoodRod; Kanto FuchsiaCity_House2_EventScript_GiveGoodRod |
+| ITEM_GO_GOGGLES | Hoenn | data/maps/LavaridgeTown/scripts.inc:62 LavaridgeTown_EventScript_MayGiveGoGoggles | `giveitem` | allowlisted: rival branch by player gender; one of the two runs | Hoenn LavaridgeTown_EventScript_BrendanGiveGoGoggles |
+| ITEM_GO_GOGGLES | Hoenn | data/maps/LavaridgeTown/scripts.inc:70 LavaridgeTown_EventScript_BrendanGiveGoGoggles | `giveitem` | allowlisted: rival branch by player gender; one of the two runs | Hoenn LavaridgeTown_EventScript_MayGiveGoGoggles |
+| ITEM_GS_BALL | Johto | data/maps/RuinsOfAlph_B1F/scripts.inc:52 RuinsOfAlph_PuzzleAndRewardChambers_EventScript_GSBALL | `finditem` | item ball | Johto AzaleaTown_EventScript_GSBall |
+| ITEM_GS_BALL | Johto | data/maps/AzaleaTown/scripts.inc:251 AzaleaTown_EventScript_GSBall | `giveitem` | allowlisted: Kurt's house removeitem ITEM_GS_BALL runs before this return scene | Johto RuinsOfAlph_PuzzleAndRewardChambers_EventScript_GSBALL |
+| ITEM_HM01 | Hoenn | data/maps/RustboroCity_CuttersHouse/scripts.inc:9 RustboroCity_CuttersHouse_EventScript_Cutter | `givekeyitem` | giver line | Kanto SSAnne_CaptainsOffice_EventScript_Captain; Johto IlexForest_EventScript_Trigger |
+| ITEM_HM01 | Kanto | data/maps/SSAnne_CaptainsOffice_Frlg/scripts.inc:18 SSAnne_CaptainsOffice_EventScript_Captain | `givekeyitem` | giver line | Hoenn RustboroCity_CuttersHouse_EventScript_Cutter; Johto IlexForest_EventScript_Trigger |
+| ITEM_HM01 | Johto | data/maps/IlexForest/scripts.inc:253 IlexForest_EventScript_Trigger | `givekeyitem` | giver line | Hoenn RustboroCity_CuttersHouse_EventScript_Cutter; Kanto SSAnne_CaptainsOffice_EventScript_Captain |
+| ITEM_HM02 | Hoenn | data/maps/Route119/scripts.inc:131 Route119_EventScript_GiveFlyHM | `givekeyitem` | giver line | Kanto Route16_House_EventScript_Woman; Johto CianwoodCity_EventScript_Flytrigger; Johto CianwoodCity_EventScript_ChucksWifeGiveFly |
+| ITEM_HM02 | Kanto | data/maps/Route16_House_Frlg/scripts.inc:9 Route16_House_EventScript_Woman | `givekeyitem` | giver line | Hoenn Route119_EventScript_GiveFlyHM; Johto CianwoodCity_EventScript_Flytrigger; Johto CianwoodCity_EventScript_ChucksWifeGiveFly |
+| ITEM_HM02 | Johto | data/maps/CianwoodCity/scripts.inc:47 CianwoodCity_EventScript_Flytrigger | `givekeyitem` | giver line | Hoenn Route119_EventScript_GiveFlyHM; Kanto Route16_House_EventScript_Woman; Johto CianwoodCity_EventScript_ChucksWifeGiveFly |
+| ITEM_HM02 | Johto | data/maps/CianwoodCity/scripts.inc:79 CianwoodCity_EventScript_ChucksWifeGiveFly | `givekeyitem` | giver line | Hoenn Route119_EventScript_GiveFlyHM; Kanto Route16_House_EventScript_Woman; Johto CianwoodCity_EventScript_Flytrigger |
+| ITEM_HM03 | Hoenn | data/maps/PetalburgCity_WallysHouse/scripts.inc:22 PetalburgCity_WallysHouse_EventScript_GiveHMSurf | `givekeyitem` | giver line | Kanto SafariZone_SecretHouse_EventScript_Attendant; Johto EcruteakCity_Theater_EventScript_SurfGuy_GiveSurf; Johto EcruteakCity_Theater_EventScript_TriggerSurfGuy |
+| ITEM_HM03 | Kanto | data/maps/SafariZone_SecretHouse_Frlg/scripts.inc:9 SafariZone_SecretHouse_EventScript_Attendant | `givekeyitem` | giver line | Hoenn PetalburgCity_WallysHouse_EventScript_GiveHMSurf; Johto EcruteakCity_Theater_EventScript_SurfGuy_GiveSurf; Johto EcruteakCity_Theater_EventScript_TriggerSurfGuy |
+| ITEM_HM03 | Johto | data/maps/EcruteakCity_Theater/scripts.inc:299 EcruteakCity_Theater_EventScript_SurfGuy_GiveSurf | `givekeyitem` | giver line | Hoenn PetalburgCity_WallysHouse_EventScript_GiveHMSurf; Kanto SafariZone_SecretHouse_EventScript_Attendant; Johto EcruteakCity_Theater_EventScript_TriggerSurfGuy |
+| ITEM_HM03 | Johto | data/maps/EcruteakCity_Theater/scripts.inc:321 EcruteakCity_Theater_EventScript_TriggerSurfGuy | `givekeyitem` | giver line | Hoenn PetalburgCity_WallysHouse_EventScript_GiveHMSurf; Kanto SafariZone_SecretHouse_EventScript_Attendant; Johto EcruteakCity_Theater_EventScript_SurfGuy_GiveSurf |
+| ITEM_HM04 | Hoenn | data/maps/RusturfTunnel/scripts.inc:59 RusturfTunnel_EventScript_ClearTunnelScene | `givekeyitem` | giver line | Kanto FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth; Johto OlivineCity_EventScript_SailorA |
+| ITEM_HM04 | Kanto | data/maps/FuchsiaCity_WardensHouse_Frlg/scripts.inc:26 FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth | `givekeyitem` | giver line | Hoenn RusturfTunnel_EventScript_ClearTunnelScene; Johto OlivineCity_EventScript_SailorA |
+| ITEM_HM04 | Johto | data/maps/OlivineCity_Cafe/scripts.inc:33 OlivineCity_EventScript_SailorA | `givekeyitem` | giver line | Hoenn RusturfTunnel_EventScript_ClearTunnelScene; Kanto FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth |
+| ITEM_HM05 | Hoenn | data/maps/GraniteCave_1F/scripts.inc:9 GraniteCave_1F_EventScript_Hiker | `givekeyitem` | giver line | Kanto Route2_EastBuilding_EventScript_Aide; Johto SproutTower_3F_EventScript_SageLi_GiveFlash |
+| ITEM_HM05 | Kanto | data/maps/Route2_EastBuilding_Frlg/scripts.inc:19 Route2_EastBuilding_EventScript_Aide | `givekeyitem` | giver line | Hoenn GraniteCave_1F_EventScript_Hiker; Johto SproutTower_3F_EventScript_SageLi_GiveFlash |
+| ITEM_HM05 | Johto | data/maps/SproutTower_3F/scripts.inc:111 SproutTower_3F_EventScript_SageLi_GiveFlash | `givekeyitem` | giver line | Hoenn GraniteCave_1F_EventScript_Hiker; Kanto Route2_EastBuilding_EventScript_Aide |
+| ITEM_HM06 | Hoenn | data/maps/MauvilleCity_House1/scripts.inc:9 MauvilleCity_House1_EventScript_RockSmashDude | `givekeyitem` | giver line | Kanto OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan; Johto Route36_EventScript_RockSmashGuy2 |
+| ITEM_HM06 | Kanto | data/maps/OneIsland_KindleRoad_EmberSpa_Frlg/scripts.inc:33 OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan | `givekeyitem` | giver line | Hoenn MauvilleCity_House1_EventScript_RockSmashDude; Johto Route36_EventScript_RockSmashGuy2 |
+| ITEM_HM06 | Johto | data/maps/Route36/scripts.inc:18 Route36_EventScript_RockSmashGuy2 | `givekeyitem` | giver line | Hoenn MauvilleCity_House1_EventScript_RockSmashDude; Kanto OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan |
+| ITEM_HM07 | Hoenn | data/maps/SootopolisCity/scripts.inc:1285 SootopolisCity_EventScript_GiveWaterfall | `givekeyitem` | giver line | Johto IcePath_1F_EventScript_Item_HM_Waterfall; Kanto FourIsland_IcefallCave_1F_EventScript_ItemHM07 |
+| ITEM_HM07 | Johto | data/maps/IcePath_1F/scripts.inc:12 IcePath_1F_EventScript_Item_HM_Waterfall | `finditem` | item ball | Hoenn SootopolisCity_EventScript_GiveWaterfall; Kanto FourIsland_IcefallCave_1F_EventScript_ItemHM07 |
+| ITEM_HM07 | Kanto | data/scripts/item_ball_scripts_frlg.inc:618 FourIsland_IcefallCave_1F_EventScript_ItemHM07 | `finditem` | item ball | Hoenn SootopolisCity_EventScript_GiveWaterfall; Johto IcePath_1F_EventScript_Item_HM_Waterfall |
+| ITEM_HM08 | Hoenn | data/maps/MossdeepCity_StevensHouse/scripts.inc:40 MossdeepCity_StevensHouse_EventScript_StevenGivesDive | `givekeyitem` | giver line | Johto MahoganyHideout_B2F_EventScript_ElectrodeDone |
+| ITEM_HM08 | Johto | data/maps/MahoganyHideout_B2F/scripts.inc:508 MahoganyHideout_B2F_EventScript_ElectrodeDone | `givekeyitem` | giver line | Hoenn MossdeepCity_StevensHouse_EventScript_StevenGivesDive |
+| ITEM_HUB_RETURN | Hoenn | data/maps/RegionHub/scripts.inc:366 RegionHub_EventScript_TryGiveHubPass | `giveitem` | guarded | Hoenn RegionHub_EventScript_CharmCurator |
+| ITEM_HUB_RETURN | Hoenn | data/maps/RegionHub/scripts.inc:785 RegionHub_EventScript_CharmCurator | `giveitem` | guarded | Hoenn RegionHub_EventScript_TryGiveHubPass |
+| ITEM_MACH_BIKE | Hoenn | data/maps/MauvilleCity_BikeShop/scripts.inc:43 MauvilleCity_BikeShop_EventScript_GetMachBike | `giveitem` | allowlisted: FLAG_RECEIVED_BIKE is shared with the Goldenrod clerk; one shop bike across both regions | Hoenn MauvilleCity_BikeShop_EventScript_SwitchAcroForMach; Johto GoldenrodCity_BikeShop_EventScript_Clerk_BikeAgreed |
+| ITEM_MACH_BIKE | Hoenn | data/maps/MauvilleCity_BikeShop/scripts.inc:87 MauvilleCity_BikeShop_EventScript_SwitchAcroForMach | `giveitem` | allowlisted: trade-in: removeitem of the only shop bike runs first | Hoenn MauvilleCity_BikeShop_EventScript_GetMachBike; Johto GoldenrodCity_BikeShop_EventScript_Clerk_BikeAgreed |
+| ITEM_MACH_BIKE | Johto | data/maps/GoldenrodCity_BikeShop/scripts.inc:17 GoldenrodCity_BikeShop_EventScript_Clerk_BikeAgreed | `giveitem` | allowlisted: FLAG_RECEIVED_BIKE is shared with Rydel; one shop bike across both regions | Hoenn MauvilleCity_BikeShop_EventScript_GetMachBike; Hoenn MauvilleCity_BikeShop_EventScript_SwitchAcroForMach |
+| ITEM_OLD_ROD | Hoenn | data/maps/DewfordTown/scripts.inc:85 DewfordTown_EventScript_GiveOldRod | `giveitem` | guarded | Kanto VermilionCity_House1_EventScript_GiveOldRod; Johto Route32_PokemonCenter_EventScript_FishingGuru2 |
+| ITEM_OLD_ROD | Kanto | data/maps/VermilionCity_House1_Frlg/scripts.inc:23 VermilionCity_House1_EventScript_GiveOldRod | `giveitem` | guarded | Hoenn DewfordTown_EventScript_GiveOldRod; Johto Route32_PokemonCenter_EventScript_FishingGuru2 |
+| ITEM_OLD_ROD | Johto | data/maps/Route32_PokemonCenter/scripts.inc:32 Route32_PokemonCenter_EventScript_FishingGuru2 | `giveitem` | guarded | Hoenn DewfordTown_EventScript_GiveOldRod; Kanto VermilionCity_House1_EventScript_GiveOldRod |
+| ITEM_POKEBLOCK_CASE | Johto | data/maps/SafariZoneGate_SafariZoneEntrance/scripts.inc:112 SafariZoneGate_SafariZoneEntrance_EventScript_BaobaGivePokeblockCase | `giveitem` | guarded | Hoenn LilycoveCity_ContestLobby_EventScript_GivePokeblockCase |
+| ITEM_POKEBLOCK_CASE | Hoenn | data/scripts/contest_hall.inc:20 LilycoveCity_ContestLobby_EventScript_GivePokeblockCase | `giveitem` | guarded | Johto SafariZoneGate_SafariZoneEntrance_EventScript_BaobaGivePokeblockCase |
+| ITEM_SS_TICKET | Kanto | data/maps/Route25_SeaCottage_Frlg/scripts.inc:103 Route25_SeaCottage_EventScript_BillGiveSSTicket | `giveitem_msg` | guarded | Johto NewBarkTown_Lab_EventScript_ElmSSTicket; Hoenn PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV |
+| ITEM_SS_TICKET | Johto | data/maps/NewBarkTown_Lab/scripts.inc:446 NewBarkTown_Lab_EventScript_ElmSSTicket | `giveitem` | guarded | Kanto Route25_SeaCottage_EventScript_BillGiveSSTicket; Hoenn PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV |
+| ITEM_SS_TICKET | Hoenn | data/scripts/players_house.inc:462 PlayersHouse_1F_EventScript_GetSSTicketAndSeeLatiTV | `giveitem` | guarded | Kanto Route25_SeaCottage_EventScript_BillGiveSSTicket; Johto NewBarkTown_Lab_EventScript_ElmSSTicket |
+| ITEM_SUPER_ROD | Hoenn | data/maps/MossdeepCity_House3/scripts.inc:13 MossdeepCity_House3_EventScript_SuperRodFisherman | `giveitem` | guarded | Kanto Route12_FishingHouse_EventScript_GiveSuperRod |
+| ITEM_SUPER_ROD | Kanto | data/maps/Route12_FishingHouse_Frlg/scripts.inc:18 Route12_FishingHouse_EventScript_GiveSuperRod | `giveitem` | guarded | Hoenn MossdeepCity_House3_EventScript_SuperRodFisherman |
+| ITEM_TOWN_MAP | Kanto | data/maps/PalletTown_RivalsHouse_Frlg/scripts.inc:186 PalletTown_RivalsHouse_EventScript_GiveTownMap | `giveitem` | allowlisted: Celio's copy sets FLAG_HIDE_TOWN_MAP, which removes this one | Kanto OneIsland_PokemonCenter_1F_EventScript_ReceiveTownMap |
+| ITEM_TOWN_MAP | Kanto | data/maps/OneIsland_PokemonCenter_1F_Frlg/scripts.inc:153 OneIsland_PokemonCenter_1F_EventScript_ReceiveTownMap | `giveitem` | allowlisted: called only while VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE < 2 (Daisy never gave hers) or on a checkitem miss | Kanto PalletTown_RivalsHouse_EventScript_GiveTownMap |
+| ITEM_TRI_PASS | Kanto | data/maps/OneIsland_PokemonCenter_1F_Frlg/scripts.inc:111 OneIsland_PokemonCenter_1F_EventScript_MeetCelioScene | `additem` | allowlisted: first Celio scene; the retry below runs only when this one could not give | Kanto OneIsland_PokemonCenter_1F_EventScript_TryGiveMissedTriPass |
+| ITEM_TRI_PASS | Kanto | data/maps/OneIsland_PokemonCenter_1F_Frlg/scripts.inc:271 OneIsland_PokemonCenter_1F_EventScript_TryGiveMissedTriPass | `additem` | guarded | Kanto OneIsland_PokemonCenter_1F_EventScript_MeetCelioScene |
+| ITEM_WAILMER_PAIL | Hoenn | data/maps/Route104_PrettyPetalFlowerShop/scripts.inc:74 Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail | `giveitem` | guarded | Johto GoldenrodCity_FlowerShop_EventScript_GiveWailmerPail |
+| ITEM_WAILMER_PAIL | Johto | data/maps/GoldenrodCity_FlowerShop/scripts.inc:95 GoldenrodCity_FlowerShop_EventScript_GiveWailmerPail | `giveitem` | guarded | Hoenn Route104_PrettyPetalFlowerShop_EventScript_GiveWailmerPail |
+
+65 key-class items given by script, 24 of them from more than one site; exempt from the duplicate refusal: ITEM_METEORITE.
+HOST CHECK AuditLegends.py --check
+
+0 encounter scripts, 0 leads, 0 triaged
+STALE TRIAGED entry AquaHideout_B1F:UNRESOLVED-WRITES no longer fires; delete it
+STALE TRIAGED entry BattleFrontier_OutsideEast:UNRESOLVED-WRITES no longer fires; delete it
+STALE TRIAGED entry IlexForest:UNRESOLVED-WRITES no longer fires; delete it
+STALE TRIAGED entry NewMauville_Inside:UNRESOLVED-WRITES no longer fires; delete it
+STALE TRIAGED entry PowerPlant_Frlg:UNRESOLVED-WRITES no longer fires; delete it
+STALE TRIAGED entry Route120:UNRESOLVED-WRITES no longer fires; delete it
+STALE TRIAGED entry Route12_Frlg:PRE-BATTLE-WRITE no longer fires; delete it
+STALE TRIAGED entry Route16_Frlg:PRE-BATTLE-WRITE no longer fires; delete it
+STALE TRIAGED entry SkyPillar_Top:UNRESOLVED-WRITES no longer fires; delete it
+STALE TRIAGED entry ThreeIsland_BerryForest_Frlg:UNRESOLVED-WRITES no longer fires; delete it
+HOST CHECK AuditHideFlags.py 
+Traceback (most recent call last):
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\AuditHideFlags.py", line 844, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\AuditHideFlags.py", line 807, in main
+    findings, nobj, nlive, nreach = audit(args.root)
+                                    ^^^^^^^^^^^^^^^^
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\AuditHideFlags.py", line 475, in audit
+    ids = resolve_ids(root, names)
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\AuditHideFlags.py", line 227, in resolve_ids
+    out = subprocess.run([cc, "-E", "-P", "-w", "-DALL_REGIONS=1", "-DMODERN=1", "-iquote", stub,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+HOST CHECK TestChampionshipPrizes.py 
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.026s
+
+OK
+HOST CHECK special-pokemon/sources.py 
+PASS: all seven source flows, three task gates, retries, storage refusal, and 14 source placements
+Host script interpretation and tile checks only. Emulator behavior is separate evidence.
+HOST CHECK special-pokemon/mechanics_audit.py 
+Traceback (most recent call last):
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\special-pokemon\mechanics_audit.py", line 39, in <module>
+    main()
+  File "C:\Users\proto\Proyectos\Pkmn - Adventura Mundi\game\test\overworld\special-pokemon\mechanics_audit.py", line 13, in main
+    macros = subprocess.check_output(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\Inkscape\lib\python3.12\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+HOST CHECK ValidateRegionMap.py 
+region_map_layout.h: 2 mismatches
+region_map_layout_johto.h: 1 mismatches
+region_map_layout_kanto.h: 2 mismatches
+region_map_layout_sevii123.h: 1 mismatches
+region_map_layout_sevii45.h: 1 mismatches
+region_map_layout_sevii67.h: 0 mismatches
+HOST CHECK ValidateRegionText.py 
+OK: no line a Johto map can show names a Hoenn place
+HOST CHECK ValidateLanceMultiBattle.py 
+PASS: Rocket HQ uses explicit trainers and the standard multi-battle party lifecycle
+HOST CHECK ScanInputChords.py --check
+
+112 pairs, 35 conflicts in 11 functions, 0 allowlisted, 35 not allowlisted
+stale allowlist row (remove it): src/battle_debug.c	Task_DebugMenuProcessInput	*	*
+stale allowlist row (remove it): src/debug.c	DebugAction_ChooseTrainerID_Select	DPAD_ANY	A_BUTTON|B_BUTTON
+stale allowlist row (remove it): src/frontier_pass.c	Task_HandleFrontierPassInput	A_BUTTON	B_BUTTON
+stale allowlist row (remove it): src/link.c	LinkTestProcessKeyInput	*	*
+stale allowlist row (remove it): src/list_menu.c	DoMysteryGiftListMenu	A_BUTTON	B_BUTTON
+stale allowlist row (remove it): src/pokedex.c	Task_HandlePokedexStartMenuInput	A_BUTTON	B_BUTTON|START_BUTTON
+stale allowlist row (remove it): src/pokedex.c	Task_HandleSearchResultsStartMenuInput	A_BUTTON	B_BUTTON|START_BUTTON
+stale allowlist row (remove it): src/pokedex_plus_hgss.c	Task_HandleEvolutionScreenInput	*	*
+stale allowlist row (remove it): src/pokedex_plus_hgss.c	Task_HandleStatsScreenInput	*	*
+stale allowlist row (remove it): src/pokemon_sprite_visualizer.c	HandleInput_PokemonSpriteVisualizer	*	*
+stale allowlist row (remove it): src/slot_machine.c	SlotTask_HandleBetInput	A_BUTTON	B_BUTTON
+NOT ALLOWLISTED: src\battle_debug.c:1174 Task_DebugMenuProcessInput R_BUTTON then ListMenu_ProcessInput() at line 1190
+NOT ALLOWLISTED: src\battle_debug.c:1174 Task_DebugMenuProcessInput R_BUTTON then A_BUTTON at line 1193
+NOT ALLOWLISTED: src\battle_debug.c:1174 Task_DebugMenuProcessInput R_BUTTON then A_BUTTON at line 1198
+NOT ALLOWLISTED: src\battle_debug.c:1174 Task_DebugMenuProcessInput R_BUTTON then A_BUTTON at line 1203
+NOT ALLOWLISTED: src\battle_debug.c:1174 Task_DebugMenuProcessInput R_BUTTON then A_BUTTON at line 1208
+NOT ALLOWLISTED: src\battle_debug.c:1174 Task_DebugMenuProcessInput R_BUTTON then ListMenu_ProcessInput() at line 1226
+NOT ALLOWLISTED: src\battle_debug.c:1174 Task_DebugMenuProcessInput R_BUTTON then A_BUTTON|B_BUTTON at line 1249
+NOT ALLOWLISTED: src\battle_debug.c:1180 Task_DebugMenuProcessInput L_BUTTON then ListMenu_ProcessInput() at line 1190
+NOT ALLOWLISTED: src\battle_debug.c:1180 Task_DebugMenuProcessInput L_BUTTON then A_BUTTON at line 1193
+NOT ALLOWLISTED: src\battle_debug.c:1180 Task_DebugMenuProcessInput L_BUTTON then A_BUTTON at line 1198
+NOT ALLOWLISTED: src\battle_debug.c:1180 Task_DebugMenuProcessInput L_BUTTON then A_BUTTON at line 1203
+NOT ALLOWLISTED: src\battle_debug.c:1180 Task_DebugMenuProcessInput L_BUTTON then A_BUTTON at line 1208
+NOT ALLOWLISTED: src\battle_debug.c:1180 Task_DebugMenuProcessInput L_BUTTON then ListMenu_ProcessInput() at line 1226
+NOT ALLOWLISTED: src\battle_debug.c:1180 Task_DebugMenuProcessInput L_BUTTON then A_BUTTON|B_BUTTON at line 1249
+NOT ALLOWLISTED: src\debug.c:2020 DebugAction_ChooseTrainerID_Select DPAD_ANY then A_BUTTON|B_BUTTON at line 2052
+NOT ALLOWLISTED: src\frontier_pass.c:1012 Task_HandleFrontierPassInput A_BUTTON then B_BUTTON at line 1032
+NOT ALLOWLISTED: src\link.c:429 LinkTestProcessKeyInput A_BUTTON then L_BUTTON at line 437
+NOT ALLOWLISTED: src\link.c:429 LinkTestProcessKeyInput A_BUTTON then R_BUTTON at line 445
+NOT ALLOWLISTED: src\link.c:437 LinkTestProcessKeyInput L_BUTTON then R_BUTTON at line 445
+NOT ALLOWLISTED: src\list_menu.c:318 DoMysteryGiftListMenu A_BUTTON then B_BUTTON at line 322
+NOT ALLOWLISTED: src\pokedex.c:1748 Task_HandlePokedexStartMenuInput A_BUTTON then B_BUTTON|START_BUTTON at line 1779
+NOT ALLOWLISTED: src\pokedex.c:1948 Task_HandleSearchResultsStartMenuInput A_BUTTON then B_BUTTON|START_BUTTON at line 1984
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:5042 Task_HandleStatsScreenInput DPAD_LEFT|L_BUTTON|OPTIONS_BUTTON_MODE_LR then DPAD_RIGHT|OPTIONS_BUTTON_MODE_LR|R_BUTTON at line 5050
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6106 Task_HandleEvolutionScreenInput START_BUTTON then A_BUTTON at line 6147
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6106 Task_HandleEvolutionScreenInput START_BUTTON then B_BUTTON at line 6171
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6106 Task_HandleEvolutionScreenInput START_BUTTON then DPAD_LEFT|L_BUTTON|OPTIONS_BUTTON_MODE_LR at line 6180
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6106 Task_HandleEvolutionScreenInput START_BUTTON then DPAD_RIGHT|OPTIONS_BUTTON_MODE_LR|R_BUTTON at line 6188
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6147 Task_HandleEvolutionScreenInput A_BUTTON then B_BUTTON at line 6171
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6147 Task_HandleEvolutionScreenInput A_BUTTON then DPAD_LEFT|L_BUTTON|OPTIONS_BUTTON_MODE_LR at line 6180
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6147 Task_HandleEvolutionScreenInput A_BUTTON then DPAD_RIGHT|OPTIONS_BUTTON_MODE_LR|R_BUTTON at line 6188
+NOT ALLOWLISTED: src\pokedex_plus_hgss.c:6180 Task_HandleEvolutionScreenInput DPAD_LEFT|L_BUTTON|OPTIONS_BUTTON_MODE_LR then DPAD_RIGHT|OPTIONS_BUTTON_MODE_LR|R_BUTTON at line 6188
+NOT ALLOWLISTED: src\pokemon_sprite_visualizer.c:1711 HandleInput_PokemonSpriteVisualizer L_BUTTON then R_BUTTON at line 1716
+NOT ALLOWLISTED: src\pokemon_sprite_visualizer.c:1711 HandleInput_PokemonSpriteVisualizer L_BUTTON then B_BUTTON at line 1763
+NOT ALLOWLISTED: src\pokemon_sprite_visualizer.c:1716 HandleInput_PokemonSpriteVisualizer R_BUTTON then B_BUTTON at line 1763
+NOT ALLOWLISTED: src\slot_machine.c:1397 SlotTask_HandleBetInput A_BUTTON then B_BUTTON at line 1401
+HOST CHECK ValidateEllipsis.py 
+PASS: 0 lines with ASCII dots
+HOST CHECK ValidateTextWidth.py 
+stale baseline entry, the line fits now or is gone: MatchCall_BattleDomeText10: You won {STR_VAR_3} straight times at
+stale baseline entry, the line fits now or is gone: MatchCall_BattleDomeText13: They say you won {STR_VAR_3} events
+stale baseline entry, the line fits now or is gone: MatchCall_BattleDomeText2: They said you won {STR_VAR_3} titles
+stale baseline entry, the line fits now or is gone: MatchCall_BattleDomeText6: the champion {STR_VAR_3} times at
+stale baseline entry, the line fits now or is gone: MatchCall_BattleFrontierRecordStreakText11: You won, what, {STR_VAR_3} matches in
+stale baseline entry, the line fits now or is gone: MatchCall_BattleFrontierStreakText11: You won, what, {STR_VAR_3} matches in
+stale baseline entry, the line fits now or is gone: MatchCall_BattlePikeText13: They say you won in {STR_VAR_3} rooms
+stale baseline entry, the line fits now or is gone: MatchCall_BattlePyramidText1: You climbed {STR_VAR_3} floors inside
+stale baseline entry, the line fits now or is gone: MatchCall_BattlePyramidText10: You climbed {STR_VAR_3} floors inside
+stale baseline entry, the line fits now or is gone: MatchCall_BattlePyramidText4: I heard you scaled {STR_VAR_3} floors
+stale baseline entry, the line fits now or is gone: MatchCall_PersonalizedText18: Lala, {STR_VAR_2} and {STR_VAR_1},
+stale baseline entry, the line fits now or is gone: MatchCall_PersonalizedText28: It's {STR_VAR_1} from the FAN CLUB!
+stale baseline entry, the line fits now or is gone: MatchCall_PersonalizedText28: Oh, my sweet {STR_VAR_2} is begging
+stale baseline entry, the line fits now or is gone: MatchCall_PersonalizedText29: It's about my darling {STR_VAR_2}.
+stale baseline entry, the line fits now or is gone: MatchCall_PersonalizedText29: This is {STR_VAR_1}! I can't wait to
+stale baseline entry, the line fits now or is gone: MatchCall_PersonalizedText42: My {STR_VAR_2} has grown even more
+stale baseline entry, the line fits now or is gone: MatchCall_WildBattleText2: I tried to catch a nice {STR_VAR_2}
+stale baseline entry, the line fits now or is gone: MatchCall_WildBattleText3: this {STR_VAR_2}, but it took off.
+FAIL: 0 lines do not fit their window; 18 stale baseline entries. Reword or reflow the line (--fix), or rerun --write-baseline after an upstream-only change.
+HOST CHECK ValidateConfigRules.py 
+skip fog changes battles: B_OVERWORLD_FOG no longer diverges
+OK: 13 config rules, no script or text assumes the source game's rule
+HOST CHECK AuditEngineRegionText.py --check
+[OPEN] Landmark_LanettesHouse (src\landmark.c:45) names HOENN: ['LANETTE']
+    "LANETTE'S HOUSE"
+    any region: src\landmark.c:387 GetLandmarks() via sLandmarkLists via Landmarks_Route114_2
+    any region: src\landmark.c:389 GetLandmarks() via sLandmarkLists via Landmarks_Route114_2
+    any region: src\landmark.c:391 GetLandmarks() via sLandmarkLists via Landmarks_Route114_2
+    any region: src\landmark.c:395 GetLandmarks() via sLandmarkLists via Landmarks_Route114_2
+    any region: src\landmark.c:398 GetLandmarks() via sLandmarkLists via Landmarks_Route114_2
+    any region: src\landmark.c:400 GetLandmarks() via sLandmarkLists via Landmarks_Route114_2
+    any region: src\landmark.c:401 GetLandmarks() via sLandmarkLists via Landmarks_Route114_2
+[OPEN] Landmark_MrBrineysCottage (src\landmark.c:22) names HOENN: ['BRINEY']
+    "MR. BRINEY'S COTTAGE"
+    any region: src\landmark.c:387 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:389 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:391 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:395 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:398 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:400 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:401 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+[OPEN] Landmark_NewMauville (src\landmark.c:27) names HOENN: ['MAUVILLE']
+    "NEW MAUVILLE"
+    any region: src\landmark.c:387 GetLandmarks() via sLandmarkLists via Landmarks_Route110_0
+    any region: src\landmark.c:389 GetLandmarks() via sLandmarkLists via Landmarks_Route110_0
+    any region: src\landmark.c:391 GetLandmarks() via sLandmarkLists via Landmarks_Route110_0
+    any region: src\landmark.c:395 GetLandmarks() via sLandmarkLists via Landmarks_Route110_0
+    any region: src\landmark.c:398 GetLandmarks() via sLandmarkLists via Landmarks_Route110_0
+    any region: src\landmark.c:400 GetLandmarks() via sLandmarkLists via Landmarks_Route110_0
+    any region: src\landmark.c:401 GetLandmarks() via sLandmarkLists via Landmarks_Route110_0
+[OPEN] Landmark_PetalburgWoods (src\landmark.c:21) names HOENN: ['PETALBURG']
+    "PETALBURG WOODS"
+    any region: src\landmark.c:387 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:389 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:391 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:395 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:398 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:400 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+    any region: src\landmark.c:401 GetLandmarks() via sLandmarkLists via Landmarks_Route104_1
+[OPEN] Landmark_SlateportBeach (src\landmark.c:25) names HOENN: ['SLATEPORT']
+    "SLATEPORT BEACH"
+    any region: src\landmark.c:387 GetLandmarks() via sLandmarkLists via Landmarks_Route109_0
+    any region: src\landmark.c:389 GetLandmarks() via sLandmarkLists via Landmarks_Route109_0
+    any region: src\landmark.c:391 GetLandmarks() via sLandmarkLists via Landmarks_Route109_0
+    any region: src\landmark.c:395 GetLandmarks() via sLandmarkLists via Landmarks_Route109_0
+    any region: src\landmark.c:398 GetLandmarks() via sLandmarkLists via Landmarks_Route109_0
+    any region: src\landmark.c:400 GetLandmarks() via sLandmarkLists via Landmarks_Route109_0
+    any region: src\landmark.c:401 GetLandmarks() via sLandmarkLists via Landmarks_Route109_0
+[OPEN] gBattleFrontierTrainers (src\data\battle_frontier\battle_frontier_trainers.h:2432) names HOENN: ['STEVEN']
+    "STEVEN"
+    any region: src\battle_dome.c:5688 SetFacilityTrainerAndMonPtrs()
+    any region: src\battle_factory.c:246 GenerateOpponentMons()
+    any region: src\battle_factory.c:398 GenerateInitialRentalMons()
+    any region: src\battle_pike.c:1407 PrepareOneTrainer()
+    any region: src\battle_pike.c:1420 PrepareTwoTrainers()
+    any region: src\battle_pyramid.c:1045 SetPyramidFacilityTrainers()
+    any region: src\battle_tower.c:1935 SetTentPtrsGetLevel()
+    any region: src\frontier_util.c:990 SetFrontierTrainers()
+    ... 1 more uses
+[OPEN] gContestOpponents (src\data\contest_opponents.h:2285) names HOENN: ['DEVON']
+    "DEVON"
+    any region: src\contest.c:2917 SetContestants()
+    any region: src\contest.c:2919 SetContestants()
+    any region: src\contest.c:2923 SetContestants()
+    any region: src\contest.c:2928 SetContestants()
+    any region: src\contest.c:2931 SetContestants()
+    any region: src\contest.c:2933 SetContestants()
+    any region: src\contest.c:2935 SetContestants()
+    any region: src\contest.c:2937 SetContestants()
+    ... 12 more uses
+[OPEN] gEasyChatGroup_Status (src\data\easy_chat\easy_chat_group_status.h:568) names HOENN: ['MAGMA']
+    "MAGMA ARMOR"
+    any region: src\easy_chat.c:5132 EasyChat_GetNumWordsInGroup() via gEasyChatGroups
+    any region: src\easy_chat.c:5152 IsEasyChatWordInvalid() via gEasyChatGroups
+    any region: src\easy_chat.c:5159 IsEasyChatWordInvalid() via gEasyChatGroups
+    any region: src\easy_chat.c:5193 IsBardWordInvalid() via gEasyChatGroups
+    any region: src\easy_chat.c:5214 GetEasyChatWord() via gEasyChatGroups
+    any region: src\easy_chat.c:5357 GetRandomEasyChatWordFromGroup() via gEasyChatGroups
+    any region: src\easy_chat.c:5363 GetRandomEasyChatWordFromGroup() via gEasyChatGroups
+    any region: src\easy_chat.c:5545 GetRandomUnlockedEasyChatPokemon() via gEasyChatGroups
+    ... 9 more uses
+[OPEN] gEasyChatGroup_Trainer (src\data\easy_chat\easy_chat_group_trainer.h:82) names HOENN: ['POKéNAV']
+    "POKéNAV"
+    any region: src\easy_chat.c:5132 EasyChat_GetNumWordsInGroup() via gEasyChatGroups
+    any region: src\easy_chat.c:5152 IsEasyChatWordInvalid() via gEasyChatGroups
+    any region: src\easy_chat.c:5159 IsEasyChatWordInvalid() via gEasyChatGroups
+    any region: src\easy_chat.c:5193 IsBardWordInvalid() via gEasyChatGroups
+    any region: src\easy_chat.c:5214 GetEasyChatWord() via gEasyChatGroups
+    any region: src\easy_chat.c:5357 GetRandomEasyChatWordFromGroup() via gEasyChatGroups
+    any region: src\easy_chat.c:5363 GetRandomEasyChatWordFromGroup() via gEasyChatGroups
+    any region: src\easy_chat.c:5545 GetRandomUnlockedEasyChatPokemon() via gEasyChatGroups
+    ... 9 more uses
+[OPEN] gFollowerNPCStringsTable (src\debug.c:476) names HOENN: ['Steven', 'Wally']
+    "Steven" (+1 more)
+    any region: src\debug.c:600 in sDebugMenu_Actions_Utilities (unread) via sDebugMenu_Actions_FollowerNPCMenu via sDebugMenu_Actions_FollowerNPCMenu_Create
+    any region: src\debug.c:553 in sDebugMenu_Actions_FollowerNPCMenu_Create (unread)
+    any region: src\debug.c:554 in sDebugMenu_Actions_FollowerNPCMenu_Create (unread)
+    any region: src\debug.c:555 in sDebugMenu_Actions_FollowerNPCMenu_Create (unread)
+    any region: src\debug.c:556 in sDebugMenu_Actions_FollowerNPCMenu_Create (unread)
+    any region: src\debug.c:557 in sDebugMenu_Actions_FollowerNPCMenu_Create (unread)
+[OPEN] gItemsInfo (src\data\items.h:14271) names HOENN,JOHTO,KANTO: ['CIANWOOD', 'Cinnabar', 'Devon', 'ELM', 'KURT', 'Steven', 'Team Magma', 'Vermilion']
+    "An EGG entrusted\nby MR. POKéMON\nfor PROF. ELM." (+8 more)
+    any region: src\battle_hold_effects.c:1241 ItemBattleEffects()
+    any region: src\battle_script_commands.c:2638 SetMoveEffect()
+    any region: src\battle_util.c:9134 GetFlingPowerFromItemId()
+    any region: src\berry.c:2856 ObjectEventInteractionApplyMulch()
+    any region: src\field_specials.c:1833 BufferTMHMMoveName()
+    any region: src\item.c:863 SanitizeBagItemId()
+    any region: src\item.c:873 GetItemName()
+    any region: src\item.c:880 GetItemPrice()
+    ... 29 more uses
+[OPEN] sCenters (src\regional_centers.c:51) names HOENN,JOHTO,KANTO: ['AZALEA', 'BLACKTHORN', 'CELADON', 'CERULEAN', 'CHERRYGROVE', 'CIANWOOD', 'CINNABAR', 'DEWFORD', 'ECRUTEAK', 'EVER GRANDE', 'FALLARBOR', 'FORTREE', 'FUCHSIA', 'GOLDENROD', 'HOENN', 'JOHTO', 'KANTO', 'LAVARIDGE', 'LAVENDER', 'LILYCOVE', 'MAHOGANY', 'MAUVILLE', 'MOSSDEEP', 'OLDALE', 'OLIVINE', 'PACIFIDLOG', 'PETALBURG', 'PEWTER', 'RUSTBORO', 'SAFFRON', 'SLATEPORT', 'SOOTOPOLIS', 'VERDANTURF', 'VERMILION', 'VIOLET', 'VIRIDIAN']
+    "PETALBURG CITY" (+35 more)
+    any region: src\regional_centers.c:145 RegionalCenter_GetInfo()
+    any region: src\regional_centers.c:147 RegionalCenter_GetInfo()
+    any region: src\regional_centers.c:152 RegionalCenter_Count()
+    any region: src\regional_centers.c:159 RegionalCenter_ForMap()
+    any region: src\regional_centers.c:161 RegionalCenter_ForMap()
+    any region: src\regional_centers.c:162 RegionalCenter_ForMap()
+    any region: src\regional_centers.c:195 RegionalCenter_IsHoennWest()
+    any region: src\regional_centers.c:287 RegionalCenter_IsSafe()
+[OPEN] sDebugMenu_Actions_Flags (src\debug.c:726) names HOENN,JOHTO,KANTO: ['Hoenn', 'Johto', 'Kanto', 'PokéNav']
+    "Toggle {STR_VAR_1}PokéNav" (+3 more)
+    any region: src\debug.c:822 Debug_ShowMainMenu() via sDebugMenu_Actions_Main
+    any region: src\debug.c:1305 Debug_GenerateListFlagsMenu()
+    any region: src\debug.c:1314 Debug_GenerateListFlagsMenu()
+[OPEN] sDebugMenu_Actions_Utilities (src\debug.c:601) names HOENN: ['Steven', 'Wally']
+    "Wally Tutorial" (+1 more)
+    any region: src\debug.c:822 Debug_ShowMainMenu() via sDebugMenu_Actions_Main
+[OPEN] sHoenn (src\story_progress_menu.c:34) names HOENN: ['Hoenn']
+    "Hoenn"
+    any region: src\story_progress_menu.c:97 Draw() via sRegions
+    any region: src\story_progress_menu.c:111 Draw() via sRegions
+[OPEN] sJohto (src\story_progress_menu.c:33) names JOHTO: ['Johto']
+    "Johto"
+    any region: src\story_progress_menu.c:97 Draw() via sRegions
+    any region: src\story_progress_menu.c:111 Draw() via sRegions
+[OPEN] sKanto (src\story_progress_menu.c:32) names KANTO: ['Kanto']
+    "Kanto"
+    any region: src\story_progress_menu.c:97 Draw() via sRegions
+    any region: src\story_progress_menu.c:111 Draw() via sRegions
+[OPEN] sMrStoneMatchCallHeader (src\pokenav_match_call_data.c:186) names HOENN: ['DEVON']
+    "DEVON PRES"
+    any region: src\pokenav_match_call_data.c:755 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:757 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:802 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:804 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:846 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:848 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:893 MatchCall_HasCheckPage() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:895 MatchCall_HasCheckPage() via sMatchCallHeaders
+    ... 7 more uses
+[OPEN] sName_Hoenn (src\player_outfit.c:31) names HOENN: ['Hoenn']
+    "Hoenn Classic"
+    any region: src\player_outfit.c:72 ValidatePlayerOutfit() via sOutfitStyles
+    any region: src\player_outfit.c:72 ValidatePlayerOutfit() via sOutfitStyles
+    any region: src\player_outfit.c:84 GetOutfitStyleName() via sOutfitStyles
+    any region: src\player_outfit.c:112 GetOutfitTrainerPic() via sOutfitStyles
+    any region: src\player_outfit.c:122 GetOutfitPaletteTag() via sOutfitStyles
+    any region: src\player_outfit.c:130 LoadOutfitPalette() via sOutfitStyles
+[OPEN] sName_Johto (src\player_outfit.c:30) names JOHTO: ['Johto']
+    "Johto Classic"
+    any region: src\player_outfit.c:72 ValidatePlayerOutfit() via sOutfitStyles
+    any region: src\player_outfit.c:72 ValidatePlayerOutfit() via sOutfitStyles
+    any region: src\player_outfit.c:84 GetOutfitStyleName() via sOutfitStyles
+    any region: src\player_outfit.c:112 GetOutfitTrainerPic() via sOutfitStyles
+    any region: src\player_outfit.c:122 GetOutfitPaletteTag() via sOutfitStyles
+    any region: src\player_outfit.c:130 LoadOutfitPalette() via sOutfitStyles
+[OPEN] sName_Kanto (src\player_outfit.c:29) names KANTO: ['Kanto']
+    "Kanto Classic"
+    any region: src\player_outfit.c:72 ValidatePlayerOutfit() via sOutfitStyles
+    any region: src\player_outfit.c:72 ValidatePlayerOutfit() via sOutfitStyles
+    any region: src\player_outfit.c:84 GetOutfitStyleName() via sOutfitStyles
+    any region: src\player_outfit.c:112 GetOutfitTrainerPic() via sOutfitStyles
+    any region: src\player_outfit.c:122 GetOutfitPaletteTag() via sOutfitStyles
+    any region: src\player_outfit.c:130 LoadOutfitPalette() via sOutfitStyles
+[OPEN] sNormanMatchCallHeader (src\pokenav_match_call_data.c:211) names HOENN: ['DAD']
+    "DAD"
+    any region: src\pokenav_match_call_data.c:755 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:757 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:802 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:804 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:846 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:848 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:893 MatchCall_HasCheckPage() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:895 MatchCall_HasCheckPage() via sMatchCallHeaders
+    ... 7 more uses
+[OPEN] sProfBirchMatchCallHeader (src\pokenav_match_call_data.c:232) names HOENN: ['BIRCH']
+    "PROF. BIRCH"
+    any region: src\pokenav_match_call_data.c:755 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:757 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:802 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:804 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:846 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:848 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:893 MatchCall_HasCheckPage() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:895 MatchCall_HasCheckPage() via sMatchCallHeaders
+    ... 7 more uses
+[OPEN] sSpecialPokemon (src\special_pokemon.c:21) names JOHTO,KANTO: ['Azalea', 'Celadon', 'FUCHSIA', 'Goldenrod', 'Johto', 'Kanto', 'Olivine', 'Pallet', 'Vermilion']
+    "Kanto: Pallet Town" (+7 more)
+    any region: src\special_pokemon.c:90 SpecialPokemon_GetEntry()
+    any region: src\special_pokemon.c:92 SpecialPokemon_GetEntry()
+    any region: src\special_pokemon.c:97 SpecialPokemon_FindSpecies()
+    any region: src\special_pokemon.c:98 SpecialPokemon_FindSpecies()
+    any region: src\special_pokemon.c:118 SpecialPokemon_RecordReceived()
+[OPEN] sStevenMatchCallHeader (src\pokenav_match_call_data.c:277) names HOENN: ['STEVEN']
+    "STEVEN"
+    any region: src\pokenav_match_call_data.c:755 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:757 MatchCall_GetEnabled() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:802 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:804 MatchCall_GetMapSec() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:846 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:848 MatchCall_IsRematchable() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:893 MatchCall_HasCheckPage() via sMatchCallHeaders
+    any region: src\pokenav_match_call_data.c:895 MatchCall_HasCheckPage() via sMatchCallHeaders
+    ... 7 more uses
+[OPEN] sText_ForPetesSake (src\battle_controller_oak_old_man.c:55) names KANTO: ['OAK']
+    "OAK: Oh, for Pete's sake…\nSo pushy, as always.\p{B_PLAYER_NAME}.\pYou've never had a POKéMON battle\nbefore, "
+    any region: src\battle_controller_oak_old_man.c:439 PrintOakText_ForPetesSake()
+[OPEN] sText_HowDissapointing (src\battle_controller_oak_old_man.c:56) names KANTO: ['OAK']
+    "OAK: Hm…\nHow disappointing…\pIf you win, you earn prize money,\nand your POKéMON grow.\pBut if you lose, {B_P"
+    any region: src\battle_controller_oak_old_man.c:528 PrintOakText_HowDisappointing()
+[OPEN] sText_InflictingDamageIsKey (src\battle_controller_oak_old_man.c:57) names KANTO: ['OAK']
+    "OAK: Inflicting damage on the foe\nis the key to any battle.\p"
+    any region: src\battle_controller_oak_old_man.c:508 PrintOakText_InflictingDamageIsKey()
+[OPEN] sText_KeepAnEyeOnHP (src\battle_controller_oak_old_man.c:58) names KANTO: ['OAK']
+    "OAK: Keep your eyes on your\nPOKéMON's HP.\pIt will faint if the HP drops to\n“0.”\p"
+    any region: src\battle_controller_oak_old_man.c:630 PrintOakText_KeepAnEyeOnHP()
+[OPEN] sText_LoweringStats (src\battle_controller_oak_old_man.c:59) names KANTO: ['OAK']
+    "OAK: Lowering the foe's stats\nwill put you at an advantage.\p"
+    any region: src\battle_controller_oak_old_man.c:513 PrintOakText_LoweringStats()
+[OPEN] sText_OakNoRunningFromATrainer (src\battle_controller_oak_old_man.c:60) names KANTO: ['OAK']
+    "OAK: No! There's no running away\nfrom a TRAINER POKéMON battle!\p"
+    any region: src\battle_controller_oak_old_man.c:518 PrintOakText_OakNoRunningFromATrainer()
+[OPEN] sText_WinEarnsPrizeMoney (src\battle_controller_oak_old_man.c:63) names KANTO: ['OAK']
+    "OAK: Hm! Excellent!\pIf you win, you earn prize money,\nand your POKéMON will grow!\pBattle other TRAINERS and"
+    any region: src\battle_controller_oak_old_man.c:523 PrintOakText_WinEarnsPrizeMoney()
+[OPEN] src\map_name_popup.c:GetPopUpMapName:CELADON DEPT (src\map_name_popup.c:330) names KANTO: ['CELADON']
+    "CELADON DEPT"
+    any region: src\map_name_popup.c:330 GetPopUpMapName()
+93 flagged strings: 31 picked, 25 reviewed, 4 unused, 33 open
+STALE: REVIEWED['src/map_name_popup.c:GetPopUpMapName:CELADON DEPT'] matches no string with an unpicked use; delete the entry
+HOST CHECK ValidateDeadEvoItems.py 
+462 obtainable species; 54 evolution items, 15 live, 39 dead; 62 mart lists
+WARN data\maps\CeladonCity_DepartmentStore_4F_Frlg\scripts.inc:CeladonCity_DepartmentStore_4F_Items sells ITEM_RAZOR_CLAW: evolves nothing obtainable, but held it has HOLD_EFFECT_SCOPE_LENS
+WARN data\maps\CeladonCity_DepartmentStore_4F_Frlg\scripts.inc:CeladonCity_DepartmentStore_4F_Items sells ITEM_RAZOR_FANG: evolves nothing obtainable, but held it has HOLD_EFFECT_FLINCH
+WARN data\maps\LilycoveCity_DepartmentStore_2F\scripts.inc:LilycoveCity_DepartmentStore_2F_Pokemart1 sells ITEM_RAZOR_CLAW: evolves nothing obtainable, but held it has HOLD_EFFECT_SCOPE_LENS
+WARN data\maps\LilycoveCity_DepartmentStore_2F\scripts.inc:LilycoveCity_DepartmentStore_2F_Pokemart1 sells ITEM_RAZOR_FANG: evolves nothing obtainable, but held it has HOLD_EFFECT_FLINCH
+WARN data\maps\MahoganyTown_Shop\scripts.inc:MahoganyTown_Pokemart sells ITEM_RAZOR_CLAW: evolves nothing obtainable, but held it has HOLD_EFFECT_SCOPE_LENS
+WARN data\maps\MahoganyTown_Shop\scripts.inc:MahoganyTown_Pokemart sells ITEM_RAZOR_FANG: evolves nothing obtainable, but held it has HOLD_EFFECT_FLINCH
+OK: no mart sells an evolution item that evolves nothing obtainable
+HOST CHECK ValidateEvoRoutes.py 
+462 obtainable species, 184 evolutions between them over 205 routes; 15 evolution items
+NOTE place, clock or region route: SPECIES_CUBONE -> SPECIES_MAROWAK by EVO_LEVEL 28 when [('IF_NOT_REGION', 'REGION_ALOLA')]
+NOTE place, clock or region route: SPECIES_EXEGGCUTE -> SPECIES_EXEGGUTOR by EVO_ITEM ITEM_LEAF_STONE when [('IF_NOT_REGION', 'REGION_ALOLA')]
+NOTE place, clock or region route: SPECIES_KOFFING -> SPECIES_WEEZING by EVO_LEVEL 35 when [('IF_NOT_REGION', 'REGION_GALAR')]
+NOTE place, clock or region route: SPECIES_PIKACHU -> SPECIES_RAICHU by EVO_ITEM ITEM_THUNDER_STONE when [('IF_NOT_REGION', 'REGION_ALOLA')]
+NOTE place, clock or region route: SPECIES_QUILAVA -> SPECIES_TYPHLOSION by EVO_LEVEL 36 when [('IF_NOT_REGION', 'REGION_HISUI')]
+ITEM ITEM_DEEP_SEA_SCALE    marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 3  other: gift, wild held
+ITEM ITEM_DEEP_SEA_TOOTH    marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 3  other: gift, wild held
+ITEM ITEM_DRAGON_SCALE      marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 3  other: item ball, wild held
+ITEM ITEM_FIRE_STONE        marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 4  other: hidden item, item ball
+ITEM ITEM_KINGS_ROCK        marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 3  other: exchange, gift, item ball, wild held
+ITEM ITEM_LEAF_STONE        marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 4  other: hidden item, item ball
+ITEM ITEM_LINKING_CORD      marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 4  other: none
+ITEM ITEM_METAL_COAT        marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 3  other: gift, item ball, wild held
+ITEM ITEM_MOON_STONE        marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 4  other: gift, hidden item, item ball, wild held
+ITEM ITEM_POKE_BALL         marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 13  other: gift, hidden item, item ball
+ITEM ITEM_PRISM_SCALE       marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 3  other: none
+ITEM ITEM_SUN_STONE         marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 4  other: gift, item ball, wild held
+ITEM ITEM_THUNDER_STONE     marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 4  other: hidden item, item ball
+ITEM ITEM_UPGRADE           marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 3  other: item ball
+ITEM ITEM_WATER_STONE       marts: KANTO 0  JOHTO 0  HOENN 0  SHARED 4  other: hidden item, item ball
+OK: every evolution between obtainable species has a route this world can satisfy
+HOST CHECK ValidateBattleScenes.py 
+ValidateBattleScenes: PASS (1152 maps, 23 environments, 8 mapped scenes)
+HOST CHECK ValidateFrostyGrass.py 
+ValidateFrostyGrass: 3 frosty and 228 green grass metatiles placed, 1 frosted tileset(s), 59 Cut rule(s), 0 error(s)
+HOST CHECK ValidateCutGrass.py 
+ValidateCutGrass: 59 grass metatiles (18 Hoenn, 31 Johto, 10 Kanto), 59 rules, 0 layout placements without a rule (none), worst palette error 0, 0 error(s)
+Host validation: 35/44 passed in 278.3s
+Failed: TestVerificationModes.py, story-progress/run.py, ValidateMapEvents.py, AuditLegends.py, AuditHideFlags.py, special-pokemon/mechanics_audit.py, ScanInputChords.py, ValidateTextWidth.py, AuditEngineRegionText.py
+No game build, battle test, or emulator coverage was requested.

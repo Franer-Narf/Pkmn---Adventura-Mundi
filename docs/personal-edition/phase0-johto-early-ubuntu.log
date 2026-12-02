@@ -1,0 +1,141 @@
+128372 symbols, 10730 constants, 1151 maps -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/lua
+offsets: {'bm_ability': 32, 'bm_hp': 42, 'bm_level': 44, 'bm_maxHP': 46, 'bm_moves': 12, 'bm_personality': 76, 'bm_pp': 37, 'bm_size': 140, 'bm_species': 0, 'bm_types': 34, 'box_size': 80, 'bs_expGetterMonId': 315, 'bs_monToSwitchIntoId': 330, 'bs_prevSelectedPartySlot': 374, 'mi_pp': 14, 'mi_size': 68, 'mon_attack': 90, 'mon_hp': 86, 'mon_level': 84, 'mon_maxHP': 88, 'mon_personality': 0, 'mon_size': 100, 'mon_spDefense': 98, 'oe_currentCoords': 16, 'oe_graphicsId': 4, 'oe_localId': 8, 'oe_mapGroup': 10, 'oe_mapNum': 9, 'oe_movementType': 6, 'oe_previousCoords': 20, 'oe_size': 36, 'oe_trainerType': 7, 'ote_size': 24, 'pa_flags': 0, 'pa_objectEventId': 5, 'ps_boxes': 4, 'rm_cursorPosX': 84, 'rm_cursorPosY': 86, 'roamer_active': 19, 'roamer_hp': 10, 'roamer_size': 28, 'roamer_species': 8, 'sb1_flags': 5524, 'sb1_money': 1168, 'sb1_roamer': 13792, 'sb1_vars': 6042, 'sb2_encryptionKey': 172, 'si_size': 264, 'si_types': 6, 'tbp_opponentA': 2, 'tbp_opponentB': 17, 'types_count': 21}
+campaign exports: /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/lua
+case-dir: /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9
+case: JohtoPlay
+rom: 8568D47315CA0297BB70A6A8E1B85D9C
+fixture: None
+timeout: 900.0s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] fresh save has empty party
+BEAT 1/82 to_johto
+== to_johto: NewBarkTown_PlayersHouse_2F (1,6) party=0 lead=L0 0/0 steps=1 battles=0/0
+  shot JohtoPlay_1_to_johto
+  [PASS] beat to_johto
+CHECKPOINT to_johto -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_to_johto.ss (true) at NewBarkTown_PlayersHouse_2F (1,6)
+BEAT 2/82 party
+  giveMon species=150 -> party 0 -> 1
+  giveMon species=384 -> party 1 -> 2
+  setMetLevel slot 0: met level 100 -> 5
+  setMetLevel slot 1: met level 100 -> 5
+== party: NewBarkTown_PlayersHouse_2F (1,6) party=2 lead=L100 354/354 steps=1 battles=0/0
+  shot JohtoPlay_2_party
+  [PASS] beat party
+CHECKPOINT party -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_party.ss (true) at NewBarkTown_PlayersHouse_2F (1,6)
+BEAT 3/82 leave_home
+  travel NewBarkTown_PlayersHouse_2F -> NewBarkTown via warp (9,2) to NewBarkTown_PlayersHouse_1F
+    msg: Move 3: 000Í -              Í Í ロ+1ワ        Í
+    msg: The clock is stopped… Better set it and start it!
+  travel NewBarkTown_PlayersHouse_1F -> NewBarkTown via warp (9,8) to NewBarkTown
+    msg: Oh, RALPH…! Our neighbor, PROF.ELM, was looking for you. He said he wanted you to do something for him. Oh! I almost forgot! Your POKéNAV is back from the repair shop. Here you go!
+    msg: RALPH obtained the POKéNAV.
+    msg: MOM: Phone numbers are stored in memory. Just choose a name you want to call. Gee, isn’t that convenient?
+    msg: Oh, and don’t forget your RUNNING SHOES!
+    msg: RALPH switched shoes with the RUNNING SHOES.
+    msg: MOM: RALPH, press the B Button while wearing these to run fast!
+    msg: You’ve arrived in NEW BARK TOWN, JOHTO. PROF. ELM next door is looking for you - go see him about a POKéMON.
+== leave_home: NewBarkTown (20,12) party=2 lead=L100 354/354 steps=20 battles=0/0
+  shot JohtoPlay_3_leave_home
+  [PASS] beat leave_home
+CHECKPOINT leave_home -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_leave_home.ss (true) at NewBarkTown (20,12)
+BEAT 4/82 elm_intro
+  travel NewBarkTown -> NewBarkTown_Lab via warp (10,9) to NewBarkTown_Lab
+    msg: ELM: RALPH! There you are! I needed to ask you a favor. I’m conducting new POKéMON research right now. I was wondering if you could help me with it, RALPH. You see… I’m writing a paper that I want to present at a conference. But there are some things I don’t quite understand yet. So! I’d like you to raise a POKéMON that I recently caught.
+    yes/no -> yes
+    msg: Thanks, RALPH! You’re a great help!
+    msg: When I announce my findings, I’m sure we’ll delve deeper into the many mysteries of POKéMON. You can count on it!
+    msg: Oh, hey! I got an e-mail! … … … … … … … … Hm… Uh-huh… Okay…
+    msg: Hey, listen. I have an acquaintance called MR. POKéMON. He keeps finding weird things and raving about his discoveries. Anyway, I just got an e-mail from him saying that this time it’s real. It is intriguing, but we’re busy with our POKéMON research… Wait! I know! RALPH, can you go in our place?
+    msg: I want you to raise one of the POKéMON contained in these BALLS. You’ll be that POKéMON’s first partner, RALPH! Go on. Pick one!
+== elm_intro: NewBarkTown_Lab (6,4) party=2 lead=L100 354/354 steps=38 battles=0/0
+  shot JohtoPlay_4_elm_intro
+  [PASS] beat elm_intro
+CHECKPOINT elm_intro -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_elm_intro.ss (true) at NewBarkTown_Lab (6,4)
+BEAT 5/82 starter
+    msg: ELM: So, you like Chikorita, the Leaf POKéMON?
+    yes/no -> yes
+    msg: ELM: I think that’s a great POKéMON too!
+    msg: RALPH received Chikorita!
+    msg: Would you like to give your Chikorita a nickname?
+    yes/no -> no
+== starter: NewBarkTown_Lab (8,5) party=3 lead=L100 354/354 steps=41 battles=0/0
+  shot JohtoPlay_5_starter
+  [PASS] beat starter
+CHECKPOINT starter -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_starter.ss (true) at NewBarkTown_Lab (8,5)
+BEAT 6/82 elm_errand
+    msg: MR. POKéMON lives a little bit beyond CHERRYGROVE, the next city over. It’s almost a direct route there, so you can’t miss it.
+    msg: If a wild POKéMON appears, let your POKéMON battle it! If your POKéMON is hurt, you should heal it with the machine to my right, or at the POKéCENTER. I’m counting on you!
+  travel NewBarkTown_Lab -> NewBarkTown via warp (6,12) to NewBarkTown
+    msg: RALPH, I want you to have this for your errand.
+    msg: Obtained the Potion!
+    msg: RALPH put away the Potion in the ITEMS POCKET.
+== elm_errand: NewBarkTown (10,10) party=3 lead=L100 354/354 steps=52 battles=0/0
+  shot JohtoPlay_6_elm_errand
+  [PASS] beat elm_errand
+CHECKPOINT elm_errand -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_elm_errand.ss (true) at NewBarkTown (10,10)
+BEAT 7/82 mr_pokemon
+  travel NewBarkTown -> Route30_MrPokemonsHouse via conn (3,) to Route29
+  travel Route29 -> Route30_MrPokemonsHouse via conn (3,) to CherrygroveCity
+  battle WILD flee foe=163 L2 at Route29 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=158 L3 at Route29 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=158 L2 at Route29 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=187 L3 at Route29 -> outcome=4 turns=1 lead hp=354/354
+  travel CherrygroveCity -> Route30_MrPokemonsHouse via conn (2,) to Route30
+    msg: You’re a rookie trainer, aren’t you? I can tell! That’s OK! Everyone is a rookie at some point! If you’d like, I can teach you a few things.
+    yes/no -> no
+    msg: Oh… It’s something I enjoy doing… Fine. Come see me whenever you like.
+  travel Route30 -> Route30_MrPokemonsHouse via warp (35,4) to Route30_MrPokemonsHouse
+  battle WILD flee foe=10 L4 at Route30 -> outcome=4 turns=1 lead hp=354/354
+    msg: Hello, hello! You must be RALPH. PROF.ELM said that you would visit.
+    msg: This is what I want PROF.ELM to examine.
+    msg: Obtained the Mystery Egg!
+    msg: RALPH put away the Mystery Egg in the KEY ITEMS POCKET.
+    msg: I know a couple who run a POKéMON DAY-CARE service. They gave me that EGG. I was intrigued, so I sent mail to PROF.ELM. For POKéMON evolution, PROF.ELM is the authority.
+    msg: Even PROF.OAK here recognizes that.
+    msg: If my assumption is correct, PROF.ELM will know it.
+    msg: OAK: Aha! So you’re RALPH! I’m OAK! A POKéMON researcher. I was just visiting my old friend MR. POKéMON. I heard you were running an errand for PROF.ELM, so I waited here. Oh! What’s this? A rare POKéMON! Let’s see… Hm, I see! I understand why PROF.ELM gave you a POKéMON for this errand. To researchers like PROF.ELM and I, POKéMON are our friends. He saw that you would treat your POKéMON with love
+    msg: RALPH received POKéDEX!
+    msg: Go meet many kinds of POKéMON and complete that POKéDEX! Its DEXNAV will help you search for them. But I’ve stayed too long. I have to get to GOLDENROD for my usual radio show. RALPH, I’m counting on you!
+    msg: You are returning to PROF.ELM? Here. Your POKéMON should have some rest.
+    msg: I’m depending on you!
+== mr_pokemon: Route30_MrPokemonsHouse (7,6) party=3 lead=L100 354/354 steps=259 battles=0/5
+  shot JohtoPlay_7_mr_pokemon
+  [PASS] beat mr_pokemon
+CHECKPOINT mr_pokemon -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_mr_pokemon.ss (true) at Route30_MrPokemonsHouse (7,6)
+BEAT 8/82 rival_and_police
+  travel Route30_MrPokemonsHouse -> NewBarkTown_Lab via warp (5,8) to Route30
+    msg: PROF.ELM: H-hello? RALPH? It’s a disaster! Uh, um, it’s just terrible! What should I do? It… Oh, no… Please get back here now!
+  travel Route30 -> NewBarkTown_Lab via conn (1,) to CherrygroveCity
+  battle WILD flee foe=10 L4 at Route30 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=10 L4 at Route30 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=10 L4 at Route30 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=16 L3 at Route30 -> outcome=4 turns=1 lead hp=354/354
+  travel CherrygroveCity -> NewBarkTown_Lab via conn (4,) to Route29
+    msg: … … … … … … … … You got a POKéMON at the LAB. What a waste. A wimp like you. … … … … … … … … Don’t you get what I’m saying? Well, I too, have a good POKéMON. I’ll show you what I mean!
+  battle TRAINER fight foe=155 L5 at CherrygroveCity -> outcome=1 turns=1 lead hp=354/354
+    msg: Humph. Are you happy you won?
+    msg: … … … … … … … … Do you want to know who I am? I’m going to be the world’s greatest POKéMON trainer.
+    msg: Give it back! That’s my TRAINER CARD! Oh no! You saw my name…
+  travel Route29 -> NewBarkTown_Lab via conn (4,) to NewBarkTown
+  battle WILD flee foe=152 L3 at Route29 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=158 L3 at Route29 -> outcome=4 turns=1 lead hp=354/354
+  battle WILD flee foe=155 L2 at Route29 -> outcome=4 turns=1 lead hp=354/354
+  travel NewBarkTown -> NewBarkTown_Lab via warp (10,9) to NewBarkTown_Lab
+    msg: Start Debug Battle
+    msg: I heard a POKéMON was stolen here… I was just getting some information from PROF.ELM. Apparently, it was a young male with long, red hair… What? You battled a trainer like that?
+    msg: So GARY is the one who took it… Thanks, that’s a big help!
+    msg: Thanks for helping my investigation!
+    msg: ELM: RALPH, this is terrible… Oh, yes, what was MR. POKéMON’s big discovery?
+    msg: RALPH handed the MYSTERY EGG to PROF.ELM.
+    msg: ELM: This?
+    msg: But… Is it a POKéMON EGG? If it is, it is a great discovery! ELM: What?!? PROF.OAK gave you a POKéDEX? RALPH, is that true? Th-that’s incredible! He is superb at seeing the potential of people as trainers. Wow, RALPH. You may have what it takes to become the CHAMPION. You seem to be getting on great with POKéMON too. You should take the POKéMON GYM challenge. The closest GYM would be the one in VI
+== rival_and_police: NewBarkTown_Lab (6,4) party=3 lead=L100 354/354 steps=459 battles=1/12
+  shot JohtoPlay_8_rival_and_police
+  [PASS] beat rival_and_police
+CHECKPOINT rival_and_police -> /tmp/pkmn-phase0-resume/campaign/campaign-7671pb61/JohtoPlay-zn0ib4n9/evidence/ckpt_rival_and_police.ss (true) at NewBarkTown_Lab (6,4)
+  [PASS] requested stop reached -- rival_and_police
+  [PASS] at least one beat ran -- 8
+TOTAL steps=459 trainer battles=1 wild=12 heals=1 retries=0 
+VERDICT JohtoPlay: 11/11 PASS
+case-result: passed JohtoPlay assertions=11 elapsed=60.168s

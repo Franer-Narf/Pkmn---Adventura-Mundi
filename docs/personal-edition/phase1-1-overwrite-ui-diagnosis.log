@@ -1,0 +1,20 @@
+case-dir: /mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/DiagnoseOverwrite-bfbmdvbr
+case: DiagnoseOverwrite
+rom: 2B0626F0178C43E857ACDD0B96746AAD
+fixture: {'path': '/mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/original-v15-story.sav', 'sha256': 'b6b30cdf27966e16ac4859bb5f68a9484a5aaf3ee7996723c1ccf9a23dfad6b4', 'validation': 'pinned legacy SHA256'}
+timeout: 300s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] new game from incompatible fixture
+  [PASS] refusal stays recorded
+  [PASS] new game has a different file
+  [PASS] Save icon available
+  shot DiagnoseOverwrite_1_save_intro
+  shot DiagnoseOverwrite_2_after_initial_yes
+  [PASS] first Yes did not overwrite
+  shot DiagnoseOverwrite_3_dialog_step_1
+  shot DiagnoseOverwrite_4_dialog_step_2
+  shot DiagnoseOverwrite_5_dialog_step_3
+  shot DiagnoseOverwrite_6_dialog_step_4
+VERDICT DiagnoseOverwrite: 5/5 PASS
+case-result: passed DiagnoseOverwrite assertions=5 elapsed=4.647s

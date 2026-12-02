@@ -1,0 +1,52 @@
+# Presupuesto de memoria — build de referencia medido
+
+| Recurso | Capacidad aplicable verificada | Ocupación real | Margen | Evidencia |
+|---|---|---|---|---|
+| ROM | 32 MiB (33 554 432 B) | 23 333 768 B enlazados, 69,54 % | 10 220 664 B | `phase0-build-ubuntu.log`, `pokemonworld.map`, `ld_script_modern.ld`. El fichero `.gba` se rellenó a 33 554 432 B. |
+| EWRAM | 256 KiB (262 144 B) | 239 468 B estáticos, 91,35 % | 22 676 B | Informe de enlazador; incluye `gHeap` de 115 968 B reservado estáticamente. Pico dinámico no medido. |
+| Heap, muestra dinámica en hub/menú Inicio | Arena `gHeap` de 115 968 B, ya incluida en EWRAM | 11 520 B asignados al volver al hub; 15 068 B con menú abierto y máximo observado durante 420 fotogramas muestreados; 11 520 B al cerrar | 100 900 B libres dentro de la arena en la muestra máxima | Sonda de solo lectura `phase0_heap_probe.lua` conservada en `phase0-targeted-evidence.tgz`; `phase0-heap-observation-ubuntu.log`, 3/3 aserciones. No es pico global del juego. |
+| IWRAM | 32 KiB (32 768 B) | 28 212 B estáticos, 86,10 % | 4 556 B | Informe de enlazador. Pico de pila/interrupciones no medido. |
+| VRAM y recursos gráficos | Capacidad y ventana efectiva por modo aún no derivadas del build | No medida | No calculable | Auditar tiles, paletas, OAM y sprites simultáneos de monturas/residentes/ropa. |
+| Guardado total | 32 sectores × 4096 B = 128 KiB nominales | 54 188 B de estructuras de juego por slot; otros sectores/reservas aparte | 2 988 B repartidos en cuatro áreas no fungibles | `include/save.h:7-29`, símbolos ELF y `include/load_save.h:7-26`. |
+| SaveBlock3 por slot | 14 × 116 B = 1624 B | 1408 B (`gSaveblock3` = `0x580`) | 216 B | `arm-none-eabi-nm -S`; `RegionSave` = 1400 B por `STATIC_ASSERT`. |
+| SaveBlock1 por slot | 4 × 3968 = 15 872 B | 14 752 B | 1120 B | Símbolo `gSaveblock1` = 14 880 B menos 128 B ASLR de `include/load_save.h`. |
+| SaveBlock2 por slot | 3968 B | 3884 B | 84 B | Símbolo `gSaveblock2` = 4012 B menos 128 B ASLR; coincide con `STATIC_ASSERT` de `include/global.h:660`. |
+| PokemonStorage por slot | 9 × 3968 = 35 712 B | 34 144 B | 1568 B | Símbolo `gPokemonStorage` = 34 272 B menos 128 B ASLR. |
+
+Mediciones del build `2c690f10db1f39f1ca325109abee2d01911f8c59` con GNU Arm 14.2.1 en Ubuntu WSL2. `arm-none-eabi-size -A` y `nm -S` corroboran secciones y símbolos; para guardado se resta el margen ASLR de 128 B de los tres contenedores RAM, que **no** se escribe como parte de cada estructura. El total de 2988 B de guardado libre no puede asignarse a un único campo; SaveBlock2 está especialmente ajustado. `StoryProgress` comprobó guardas y restauración del heap; la sonda adicional recorrió la misma cadena del asignador cada fotograma en un escenario acotado y registró las cifras de la tabla. No se midió el máximo global de heap, pila, VRAM/OAM ni memoria gráfica durante las tres campañas. El margen observado dentro de `gHeap` no se suma al margen estático de EWRAM: esa arena ya está reservada en los 239 468 B. Impacto incremental funcional de Fase 0: 0 B.
+
+## Evaluación diferencial v3.3 (sin nueva compilación)
+
+Las cifras anteriores son **mediciones de la base original**, no ocupaciones previstas del juego modificado. Ningún byte se declara recuperado hasta editar, compilar y medir en una fase autorizada.
+
+| Área | Posibilidad v3.3 | Estado y verificación necesaria |
+|---|---|---|
+| ROM y gráficos | Reusar sprites, mapas, interfaces, equipos y animaciones; retirar monturas, vuelo libre, capas de ropa, estaciones, catálogo y generación individual de equipos | Ahorro cualitativo posible; assets compartidos pueden seguir referenciados. Medir ROM/VRAM/OAM tras cada cambio. |
+| EWRAM/IWRAM | Reusar controles existentes; evitar nuevos buffers permanentes | Margen estático actual 22 676/4556 B; no equivale a holgura dinámica global. Medir pila, heap y escenas exigentes. |
+| Equipos regionales | Una única plantilla de equipo global podría reducir `RegionalTravelSave.teams[3]` | Solo candidato: hay que comprobar guiones, referencias, checksums y compatibilidad de partidas propias. No contar como espacio libre. |
+| Residentes | Pokémon del equipo activo representados, sin almacén ni identidad adicional | Elimina necesidad propuesta de duplicar datos; aún requiere estado gráfico temporal y prueba de unicidad. |
+| Apariencias | Seis sprites completos, sin capas modulares | Reduce complejidad de composición, pero el coste ROM concreto de seis conjuntos está sin medir. |
+| Banco/propiedad/torneos | Saldo, apertura y fecha; dos banderas de propiedad; estado diario/cuadro compacto | Persistencia nueva necesaria. Tamaños, ubicación y migración de partidas propias sin diseñar ni medir. SaveBlock2 solo tiene 84 B propios; otros márgenes no son fungibles. |
+| Tiempo | No hay estaciones, entrenamiento EV temporal ni crianza doméstica | Elimina estados temporales propuestos; RTC diario para intereses, clima y torneos sigue siendo crítico. |
+
+La muestra de heap 11 520/15 068/11 520 B continúa siendo parcial. No se realizaron compilaciones ni mediciones nuevas en la integración v3.3.
+
+## 1.1 — ABI previo al build (no medición de ROM nueva)
+
+Sonda 44/44: `SaveBlock2` 3888 B, marca `AMND` en offset 3884 (`0xF2C`), límite sectorial 3968 B y margen aritmético 80 B. Baseline medido: 3884 B y margen 84 B. Aún no hay ELF/mapa propio validado; ROM/EWRAM/IWRAM, RAM de los cuatro contenedores y márgenes finales siguen pendientes. No sumar reservas ni atribuir espacio de `teams[3]`.
+
+## 1.1 — medición de la ROM propia final (vigente)
+
+Informe del enlazador en `phase1-1-build-confirmation-fix.log`, secciones en `phase1-1-size-final.log`, símbolos en `phase1-1-save-symbols-final.log`:
+
+| Recurso | Referencia original | 1.1 final medido | Diferencia / margen final |
+|---|---:|---:|---:|
+| ROM enlazada / 32 MiB | 23 333 768 B | 23 334 008 B | +240 B / 10 220 424 B |
+| EWRAM / 256 KiB | 239 468 B | 239 472 B | +4 B / 22 672 B |
+| IWRAM / 32 KiB | 28 212 B | 28 212 B | 0 B / 4556 B |
+| SaveBlock1 / 15 872 B | 14 752 B | 14 752 B | 0 B / 1120 B |
+| SaveBlock2 / 3968 B | 3884 B | 3888 B | +4 B / **80 B** |
+| SaveBlock3 / 1624 B | 1408 B | 1408 B | 0 B / 216 B |
+| PokemonStorage / 35 712 B | 34 144 B | 34 144 B | 0 B / 1568 B |
+
+El fichero `.gba` está relleno a 33 554 432 B. Se descuentan 128 B ASLR en los símbolos RAM de SaveBlock1/2 y PokemonStorage; no se suman márgenes de contenedores distintos. `RegionalTravelSave.teams[3]` sigue ocupado, sin reasignación. La medición dinámica de heap de Fase 0 es parcial y no se repitió; picos globales de heap, pila y VRAM/OAM siguen pendientes. Las líneas anteriores de este documento describen la base o un checkpoint previo, no las cifras finales de 1.1.

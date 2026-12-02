@@ -1,0 +1,15 @@
+case-dir: /mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/Refuse_synthetic_v14-bbr0qd9u
+case: Refuse_synthetic_v14
+rom: 79A5BE01EB59E32DA2E8396E3E7B2BA5
+fixture: {'path': '/mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/derived/synthetic-v14.sav', 'sha256': '95f012a99c49be9b8addf22f20bddb48ea8a6cb49e49c3cb29bcac91ec184948', 'validation': 'sector checksums'}
+timeout: 300s
+  [PASS] main menu reached
+  [PASS] Continue unavailable
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] new game starts from refused fixture
+  [PASS] correct refusal reason -- reason=1
+  [PASS] new game stamps version 16
+  [PASS] new game stamps AMND -- AMND
+VERDICT Refuse_synthetic_v14: 6/6 PASS
+case-result: passed Refuse_synthetic_v14 assertions=6 elapsed=6.277s

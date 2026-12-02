@@ -1,0 +1,21 @@
+case-dir: /mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/ConfirmAdventuraOverwrite-5wdb5cl0
+case: ConfirmAdventuraOverwrite
+rom: 2B0626F0178C43E857ACDD0B96746AAD
+fixture: {'path': '/mnt/c/Users/proto/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/original-v15-story.sav', 'sha256': 'b6b30cdf27966e16ac4859bb5f68a9484a5aaf3ee7996723c1ccf9a23dfad6b4', 'validation': 'pinned legacy SHA256'}
+timeout: 300s
+CASE FAILED: emulator exited 1
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] new game from incompatible fixture
+  [PASS] refusal stays recorded
+  [PASS] new game has a different file
+  [PASS] Save icon available
+  shot ConfirmAdventuraOverwrite_1_save_intro
+  shot ConfirmAdventuraOverwrite_2_after_initial_yes
+  [PASS] first Yes did not overwrite
+  shot ConfirmAdventuraOverwrite_3_overwrite_question
+  shot ConfirmAdventuraOverwrite_4_overwrite_yes_selected
+  shot ConfirmAdventuraOverwrite_5_after_overwrite_yes
+  [FAIL] explicit overwrite completed
+VERDICT ConfirmAdventuraOverwrite: 5/6 PASS
+case-result: failed ConfirmAdventuraOverwrite assertions=0 elapsed=4.974s

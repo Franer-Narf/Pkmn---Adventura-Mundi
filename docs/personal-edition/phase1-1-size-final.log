@@ -1,0 +1,22 @@
+pokemonworld.elf  :
+section                       size        addr
+.ewram                          12    33554432
+.ewram.sbss                 239460    33554444
+.iwram                        2204    50331648
+.iwram.bss                   26004    50333856
+.text                      2417296   134217728
+script_data                1938082   136635024
+.rodata.compound_string     290093   138573106
+.rodata                   18686320   138863200
+.data.iwram                   2204   157549520
+.data.ewram                     12   157551724
+.debug_aranges                 768           0
+.debug_info                   6060           0
+.debug_abbrev                 2533           0
+.debug_line                   5808           0
+.debug_frame                  1288           0
+.debug_str                    3373           0
+.debug_line_str                304           0
+Total                     23621821
+
+
