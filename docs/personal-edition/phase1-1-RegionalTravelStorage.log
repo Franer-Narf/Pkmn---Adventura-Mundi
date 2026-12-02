@@ -1,0 +1,106 @@
+case-dir: /mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/RegionalTravelStorage-0czf_hfj
+case: RegionalTravelStorage
+rom: 79A5BE01EB59E32DA2E8396E3E7B2BA5
+fixture: None
+timeout: 300s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  shot RegionalTravelStorage_1_first_keep_team
+  shot RegionalTravelStorage_2_first_keep_arrival
+  shot RegionalTravelStorage_3_first_keep_confirm
+  [PASS] setup reaches Hoenn with six distinct Pokemon and a Hub Pass -- 9/9 (11,14)
+  shot RegionalTravelStorage_4_depart_A_confirm
+  [PASS] Hoenn departure with a full party
+  [PASS] Hoenn remembers six -- count=6
+  [PASS] fixture fills party and every PC slot with distinct Pokemon -- n=426
+  shot RegionalTravelStorage_5_keep_B_full_pc_team
+  shot RegionalTravelStorage_6_keep_B_full_pc_arrival
+  shot RegionalTravelStorage_7_keep_B_full_pc_confirm
+  [PASS] keep-current B into Johto with a full PC
+  [PASS] full-PC keep does not move anyone -- 426 mons
+  [PASS] zero money survives the gate -- money=0
+  shot RegionalTravelStorage_8_depart_B_confirm
+  [PASS] Johto departure with a full PC
+  [PASS] max money survives the Hub Pass -- money=999999
+  [PASS] Johto remembers B
+  shot RegionalTravelStorage_9_recall_A_exact_team
+  shot RegionalTravelStorage_10_recall_A_exact_arrival
+  shot RegionalTravelStorage_11_recall_A_exact_confirm
+  [PASS] recall A into Hoenn with exactly six free slots from the swap
+  [PASS] recalled party is A in remembered order -- party=A0,A1,A2,A3,A4,A5
+  [PASS] exact swap keeps every Pokemon once -- 426 mons
+BOOTED grp=9 map=9 pos=(11,14)
+  [PASS] exact_swap census survives save and Continue -- 426 mons
+  [PASS] exact_swap remembered teams survive save and Continue
+  [PASS] exact_swap party order survives save and Continue -- party=A0,A1,A2,A3,A4,A5
+  shot RegionalTravelStorage_12_depart_A2_confirm
+  [PASS] Hoenn departure after exact swap
+  [PASS] B6 is in the PC
+  shot RegionalTravelStorage_13_recall_B_short_team
+  [PASS] one-short recall is refused and stays in the hub
+  [PASS] refused recall moves nobody -- 426 mons
+  [PASS] refused recall keeps A carried -- party=A0,A1,A2,A3,A4,A5
+  [PASS] refused recall keeps every memory
+BOOTED grp=100 map=0 pos=(16,3)
+  [PASS] refused_short census survives save and Continue -- 426 mons
+  [PASS] refused_short remembered teams survive save and Continue
+  [PASS] refused_short party order survives save and Continue -- party=A0,A1,A2,A3,A4,A5
+  shot RegionalTravelStorage_14_recall_B_partial_team
+  shot RegionalTravelStorage_15_recall_B_partial_arrival
+  shot RegionalTravelStorage_16_recall_B_partial_partial
+  shot RegionalTravelStorage_17_recall_B_partial_confirm
+  [PASS] partial recall of B with exactly enough room
+  [PASS] partial recall carries the five available B -- party=B0,B1,B2,B3,B4
+  [PASS] partial recall keeps every Pokemon once -- 425 mons
+BOOTED grp=84 map=23 pos=(16,26)
+  [PASS] partial_exact census survives save and Continue -- 425 mons
+  [PASS] partial_exact remembered teams survive save and Continue
+  [PASS] partial_exact party order survives save and Continue -- party=B0,B1,B2,B3,B4
+  shot RegionalTravelStorage_18_depart_B5_confirm
+  [PASS] Johto departure with five
+  [PASS] Johto now remembers five
+  [PASS] A3 is in the PC
+  [PASS] party of two holding a Hoenn member
+  shot RegionalTravelStorage_19_recall_A_with_member_team
+  shot RegionalTravelStorage_20_recall_A_with_member_arrival
+  shot RegionalTravelStorage_21_recall_A_with_member_confirm
+  [PASS] recall A while carrying A3
+  [PASS] recall retains the carried member in its remembered slot -- party=A0,A1,A2,A3,A4,A5
+  [PASS] shared-member recall keeps every Pokemon once -- 422 mons
+BOOTED grp=9 map=9 pos=(11,14)
+  [PASS] shared_member census survives save and Continue -- 422 mons
+  [PASS] shared_member remembered teams survive save and Continue
+  [PASS] shared_member party order survives save and Continue -- party=A0,A1,A2,A3,A4,A5
+  shot RegionalTravelStorage_22_depart_A3_confirm
+  [PASS] Hoenn departure with A
+  [PASS] egg written into party
+  shot RegionalTravelStorage_23_keep_egg_team
+  shot RegionalTravelStorage_24_keep_egg_arrival
+  shot RegionalTravelStorage_25_keep_egg_confirm
+  [PASS] keep-current with an egg into Kanto
+  shot RegionalTravelStorage_26_depart_egg_confirm
+  [PASS] Kanto departure with an egg
+  [PASS] Kanto remembers the egg
+  shot RegionalTravelStorage_27_keep_fainted_team
+  [PASS] all-fainted keep-current is refused
+  [PASS] refused fainted keep moves nobody -- 422 mons
+  [PASS] refused fainted keep keeps memory
+  shot RegionalTravelStorage_28_recall_B_egg_team
+  shot RegionalTravelStorage_29_recall_B_egg_arrival
+  shot RegionalTravelStorage_30_recall_B_egg_confirm
+  [PASS] recall Johto deposits the egg
+  [PASS] egg deposit keeps every Pokemon once -- 422 mons
+  shot RegionalTravelStorage_31_depart_B6_confirm
+  [PASS] Johto departure
+  shot RegionalTravelStorage_32_recall_egg_team
+  shot RegionalTravelStorage_33_recall_egg_arrival
+  shot RegionalTravelStorage_34_recall_egg_confirm
+  [PASS] recall Kanto withdraws the egg
+  [PASS] egg came back as an egg
+  [PASS] egg round trip keeps every Pokemon once -- 422 mons
+BOOTED grp=37 map=5 pos=(22,32)
+  [PASS] egg_round_trip census survives save and Continue -- 422 mons
+  [PASS] egg_round_trip remembered teams survive save and Continue
+  [PASS] egg_round_trip party order survives save and Continue -- party=A0,A1,A2,A3,A4,E66
+VERDICT RegionalTravelStorage: 58/58 PASS
+case-result: passed RegionalTravelStorage assertions=58 elapsed=26.486s

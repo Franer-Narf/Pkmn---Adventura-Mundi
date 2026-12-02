@@ -1,0 +1,4 @@
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald-test/src/main_menu.o src/main_menu.c
+src/main_menu.c:1444:13: warning: 'Task_NewGameBirchSpeech_Init' defined but not used [-Wunused-function]
+ 1444 | static void Task_NewGameBirchSpeech_Init(u8 taskId)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~

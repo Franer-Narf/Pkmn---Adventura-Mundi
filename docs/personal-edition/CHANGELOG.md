@@ -1,0 +1,49 @@
+# Registro de cambios
+
+## Preparación documental
+
+- Original v3.1 conservado literalmente en DESIGN_MASTER.md.
+- Bloques temáticos extraídos sin cambios; índice y comprobador incluidos.
+- AGENTS.md operativo, prompt de arranque y plantillas preparados.
+- Sin modificaciones al código del juego, sin compilación y sin auditoría técnica ejecutada.
+
+En cada fase registrar fecha, commit, requisitos, archivos afectados, atribuciones, pruebas, impacto, bloqueos y decisiones.
+
+## 2026-12-02 — Fase 0, inicialización y auditoría estática
+
+- Clonada la base en `game/`, commit `2c690f10db1f39f1ca325109abee2d01911f8c59`; creada rama local `phase0-audit`, historial intacto y sin push.
+- Copiados AGENTS.md, especificación íntegra, 32 extractos, auxiliares, prompt y verificador a la base sin sobrescribir archivos existentes. El `.gitignore` original mantiene AGENTS y `docs/*` locales/ignorados.
+- Documentados requisitos RF-01–RF-37 y subidentificadores, arquitectura, guardado, capacidad estática, referencias y roadmap propuesto. Añadido plan manual complementario. Sin cambios de código ni motor, sin recursos importados; créditos preexistentes preservados.
+- Pruebas: `verify_spec.py` pasó; `validate-host.py` informó 26/44 con cp1252 y 35/44 con UTF-8 (log guardado); `ValidateZoneStructure.py` y `ValidateConfigRules.py` pasaron directamente con UTF-8. `make modern -j8` no pudo iniciar: falta GNU Make. No hay ROM, hash ni medidas ELF; impacto incremental funcional/ROM/guardado: cero.
+- Bloqueos y riesgos: toolchain ausente, incompatibilidades del validador con Windows, inconsistencia documental de save v14/v15, equipos recordados y vuelo libre frente a v3.1, y permisos de referencias sin verificar. D-01–D-12 y P-01–P-11 sin resolución. Fase 1 no autorizada.
+
+## 2026-12-02 — Continuación de Fase 0 en Ubuntu
+
+- Ubuntu WSL2 aportó GNU Make 4.4.1, GNU Arm 14.2.1, GCC 15.2.0 y Python 3.14.4. Se compiló la base sin cambios funcionales mediante `make modern -j8`; salida 0 y log completo en `phase0-build-ubuntu.log`. Se conservó el historial y no hubo push ni actualización de motor.
+- ROM local de referencia `pokemonworld.gba`, 33 554 432 B, SHA-256 `cf832ddf361a8866ad4a7ff3a942d27e206d6ad8a4e6a5cf83f4825cf0f553eb`, commit `2c690f10db1f39f1ca325109abee2d01911f8c59`. No distribuida.
+- ELF y mapa midieron ROM ocupada 23 333 768 B, EWRAM 239 468 B e IWRAM 28 212 B; estructuras y márgenes de guardado detallados en `MEMORY_BUDGET.md` y `SAVE_COMPATIBILITY.md`. Medidas dinámicas de VRAM/pila/heap y prueba de compatibilidad real de partidas siguen pendientes.
+- `validate-host.py` pasó 44/44, `SavePatch.py --probe` 43/43 y paletas 4/4 en Ubuntu. `make check` compiló y ejecutó parcialmente, pero salió 15 (`Killed`); `verify.py smoke` compiló de nuevo en copia aislada y falló en bootstrap por CMake ausente. Ninguna de esas dos suites se declara superada; sus logs y punto de reanudación están en `BUILD.md`. Las pruebas manuales de campañas y guardado siguen pendientes.
+
+## 2026-12-02 — Reanudación optimizada de Fase 0
+
+- CMake 4.2.3 apareció en Ubuntu. Se identificó conversión CRLF del parche de mGBA en el clon Windows; una copia LF en `.cache/phase0-mgba-bootstrap/` permitió construir el emulador de pruebas fijado, sin modificar archivos rastreados ni recompilar la ROM.
+- El smoke Lua pasó 4/4 casos y 88 aserciones. Pasaron además casos dirigidos de viaje (225/225), guardado/Continue tras viaje (292/292), almacenamiento regional (58/58), 50 rondas de corte/reinicio de guardado (149/149), iniciales por región (25/25) y primeros hitos de Kanto/Johto/Hoenn (8/8, 11/11 y 10/10). Evidencia archivada sin duplicar ROM/ELF.
+- Una sonda de solo lectura registró 11 520 B asignados del heap en hub y 15 068 B con menú Inicio abierto, con retorno a 11 520 B. Sigue sin medirse el pico global de memoria gráfica/pila/heap.
+- El intento filtrado mediante Make agotó 480 s preparando dependencias; el caso `Front anims work` ejecutado directamente sobre el ELF quedó en 1/97 hasta un límite de 420 s. `make check` global permanece sin aprobar. No se corrigió el motor ni se inició Fase 1.
+- `AUDIT.md`, `BUILD.md`, `MEMORY_BUDGET.md`, `SAVE_COMPATIBILITY.md`, `PHASE0_MANUAL_TESTS.md`, `PROJECT_STATUS.md` y el roadmap se actualizaron para separar escenarios aprobados, limitaciones y recorridos completos pendientes de intervención humana. Las especificaciones literales siguen sin cambios.
+
+## 2026-12-02 — integración documental v3.3
+
+Verificado ZIP v3.3 (28 apartados, 32 bloques, 37 RF, SHA-256 42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0). Integrados maestro y extractos v3.3, históricos v3.1/v3.2 y AGENTS operativos en raíz y game. Reconciliados AUDIT, MEMORY_BUDGET, SAVE_COMPATIBILITY, ARCHITECTURE, DECISIONS, ROADMAP, PROJECT_STATUS, BUILD y plan manual sin reemplazar evidencias recientes. Sin código, compilaciones, pruebas nuevas ni publicación.
+
+## 2026-12-02 — subtarea 1.0 y planificación 1.1
+
+Retiradas del nivel documental activo las 33 copias idénticas v3.1; originales íntegros conservados en `historico/v3.1`. Archivos auxiliares de inicialización v3.1 comprobados, archivados y retirados de la raíz operativa. Corregidas rutas de `AGENTS.md` y referencias históricas de `AUDIT.md`; `ARCHITECTURE.md` etiqueta propuestas descartadas. `.gitignore` permite seguir solo instrucciones, Markdown y metadatos históricos explícitos, conservando evidencia binaria local ignorada. Roadmap aprobado como estructura y subdividido 1.0–1.4; contrato propio 1.1 planificado en `SAVE_COMPATIBILITY.md`. Sin código funcional, cambio de formato, build ni pruebas nuevas.
+
+## 2026-12-02 — 1.1, checkpoint incompleto
+
+Rama local de 1.1; v16 y marca `AMND` añadidas al final de SaveBlock2, verificación previa a admisión, aviso de formato ajeno y pines ABI/test actualizados. ABI previo 43/43 y posterior 44/44; build interrumpido por cuota durante compilación de objetos, sin ROM nueva. Makefile temporal restaurado. Código y logs conservados; no se inicia 1.2.
+
+## 2026-12-02 — 1.1, reanudación y checkpoint WIP de validación
+
+Build propio incremental terminado; `SavePatch.py --check`, pruebas de guardado/Continue, viajes, PC/huevo, cortes, rechazo de variantes incompatibles y recuperación de slot pasaron en los escenarios documentados. Se corrigieron `src/start_menu.c` y `src/save_dialog.c` para exigir aviso adicional de sobrescritura de partida rechazada, y se añadieron pruebas Lua de rechazo, recuperación y confirmación; `NativeRunner.py` fijó por hash una fixture v15 auténtica y otra v14 derivada. Build final código 0, ROM SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`; Makefile restaurado. Evidencia y artefactos conservados. 1.1 permanece WIP por pruebas imprescindibles pendientes; sin cambios de 1.2 ni publicación.

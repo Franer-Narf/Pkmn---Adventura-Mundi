@@ -1,0 +1,48 @@
+case-dir: /tmp/pkmn-phase0-resume/targeted/StarterIndexPerRegion-9_ll_0k3
+case: StarterIndexPerRegion
+rom: 8568D47315CA0297BB70A6A8E1B85D9C
+fixture: None
+timeout: 300s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  shot StarterIndexPerRegion_1_kanto1_yes
+  [PASS] first crossing: Kanto gate accepted
+  [PASS] land in the Pallet bedroom -- 38/1 (6,6)
+  [PASS] the first crossing gives the Hub Pass -- 38/1 (6,6)
+  WARP pallet ok (6,8)
+  [PASS] reach Pallet Town
+  [PASS] walk toward Route 1
+  [PASS] Oak's starter scene opens -- 38/3 (6,4) lab=2
+  [PASS] Oak's healing station is idle before the player's first starter
+  shot StarterIndexPerRegion_2_charmander_yes
+  shot StarterIndexPerRegion_3_charmander_nickname_no
+  [PASS] Oak's healing station lights without leaving the lab
+  shot StarterIndexPerRegion_4_kanto_after_pick
+  [PASS] Oak's lab: Charmander taken, Blue's battle still pending -- lab=3 lead=Charmander(4)
+  [PASS] Blue takes the Squirtle ball in front of the player
+  [PASS] Kanto pick recorded -- shared VAR_STARTER_MON=0
+  shot StarterIndexPerRegion_5_kanto_out_hub_pass
+  [PASS] Hub Pass out of Oak's lab -- 100/0 (16,4)
+  shot StarterIndexPerRegion_6_johto1_yes
+  [PASS] first Johto crossing accepted
+  [PASS] land in New Bark Town -- 76/4 (1,6)
+  WARP elm_lab ok (6,12)
+  [PASS] reach Elm's lab
+  shot StarterIndexPerRegion_7_elm_intro_yes
+  [PASS] Elm's intro offers the starters -- 76/0 (6,4) lab=1
+  shot StarterIndexPerRegion_8_cyndaquil_yes
+  [PASS] Elm's healing station is active after choosing Cyndaquil
+  shot StarterIndexPerRegion_9_johto_after_pick
+  [PASS] Elm's lab: Cyndaquil taken -- chosen=true lead=Cyndaquil(155)
+  [PASS] Johto pick recorded -- shared VAR_STARTER_MON=0
+  shot StarterIndexPerRegion_10_johto_out_hub_pass
+  [PASS] Hub Pass out of Johto -- 100/0 (16,4)
+  shot StarterIndexPerRegion_11_kanto2_yes
+  [PASS] Kanto gate accepted
+  [PASS] the gate returns to Oak's lab while Blue's battle is pending -- 38/3 (6,7)
+  [PASS] Kanto's team comes back -- lead=Charmander(4)
+  shot StarterIndexPerRegion_12_blue_battle
+  [PASS] Blue's lab battle starts -- 38/3 (6,8)
+  [PASS] Blue battles with the Squirtle he took -- rival lead=Squirtle(7)
+VERDICT StarterIndexPerRegion: 25/25 PASS
+case-result: passed StarterIndexPerRegion assertions=25 elapsed=43.001s

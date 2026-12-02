@@ -1,0 +1,13 @@
+case-dir: /tmp/pkmn-phase0-resume/targeted/Phase0Heap-5a9v75gn
+case: Phase0Heap
+rom: 8568D47315CA0297BB70A6A8E1B85D9C
+fixture: None
+timeout: 300s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] boots to hub
+table: 0x5d06ad2f75a0 PHASE0_HEAP boot=11520 menu=15068 after=11520 observed_max=15068 arena=115968
+  [PASS] observed allocation fits arena
+  [PASS] returned to field
+VERDICT Phase0Heap: 3/3 PASS
+case-result: passed Phase0Heap assertions=3 elapsed=35.449s

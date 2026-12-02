@@ -1,0 +1,31 @@
+# Arquitectura técnica propuesta — Fase 0
+
+**Actualización v3.3:** la tabla histórica inferior describe alternativas de la auditoría v3.1; sus propuestas de residentes independientes, EV temporal, estaciones, monturas y futuras regiones están retiradas. Rige la especificación `v3.3/DESIGN_MASTER.md` y el plan siguiente; ninguna arquitectura está implementada.
+
+| Contrato compartido propuesto | Reutilización mínima y límite |
+|---|---|
+| Región/equipo | Conservar `SaveBlock1.playerParty`, PC y tres campañas; adaptar `region_switch`/`regional_travel` al inicio Hoenn, desbloqueo y equipo continuo, sin infraestructura de regiones futuras. |
+| Guardado | Reusar dos slots, versión y checksum; definir estado mínimo propio para banco/propiedad/torneos. Auditar primero equipos regionales reservados; no contarlos como espacio libre. |
+| Combate | Reusar IA, equipos y Battle Net; una función común para nivel de entrenadores 85–115 % del máximo y otra ruta para media/distribución salvaje aprobada. Sin selector. |
+| Tiempo | Reusar RTC y clima actuales para interés, clima y competiciones; una política de fecha monotónica pendiente de aprobación técnica donde el diseño no la determina. Sin estaciones. |
+| Campo y UI | Reusar bicicleta, vuelo tradicional, movimientos de campo, seguidor, PC, Battle Dome, Pokédex y EV/IV Changer; retirar solo componentes incompatibles tras pruebas de regresión. |
+| Gráficos | Reusar mapas/sprites/interfaz; seis apariencias completas y chalet amueblado; medir combinaciones simultáneas antes de ampliar recursos. |
+
+La Fase 1 se limita a persistencia segura, equipo global y progresión regional. Su contrato de aceptación figura en `ROADMAP.md`; este documento no autoriza implementación.
+
+## Propuestas históricas v3.1 descartadas por v3.3
+
+**Todo lo que sigue en este documento hasta el final es el análisis histórico de Fase 0 sobre v3.1.** Sus alternativas de identidad residente, EV temporal, estaciones, monturas, ropa modular y expansión de regiones no son propuestas vigentes y no deben implementarse. Se conserva para trazabilidad de la auditoría original.
+
+Se identificó un único motor Emerald con tres campañas (`src/regions.c`, `src/region_switch.c`), viaje y equipos recordados (`src/regional_travel.c`), cajas globales (`src/pokemon_storage_system.c`), guardado v15 (`src/save.c`, `src/load_save.c`), RTC (`src/rtc.c`), campo/clima (`src/field_move.c`, `src/field_weather.c`), seguidores (`src/event_object_movement.c`), Battle Net (`src/battle_net.c`) y atuendos (`src/player_outfit.c`). Las interfaces concretas se revisan antes de cualquier edición. No se propone otro motor ni importar un repositorio completo.
+
+| Área | Reutilización y alternativa mínima para estudiar | Coste/riesgo y prueba de entrada |
+|---|---|---|
+| Persistencia/identidad | Mantener structs y versionado actuales; evaluar si `RegionalTravelSave` y la ID individual sirven para asignaciones de residentes/EV/crianza, o necesitan un identificador distinto. | Alto: 1624 B máximos para SaveBlock3; medir `sizeof`, plan de migración, invariantes de unicidad y recuperación ante corte. P-02/D-05. |
+| Equipo/viaje | Conservar `SaveBlock1.playerParty` y PC único; reconciliar opciones de equipos recordados y depósito de primera visita con RF-04 mediante cambios pequeños y pruebas de campaña. | Alto: pérdida/duplicación, iniciales y eventos. No alterar v3.1; diseñar transición antes de tocar código. |
+| Tiempo | Usar `src/rtc.c`/`src/clock.c` como fuente común; definir una sola lectura de fecha para banco, EV, cultivos, estaciones y torneos. Alternativa: ampliar funciones existentes antes de crear servicio nuevo. | Alto: RTC ausente/retroceso/avance, doble recompensa. P-03, D-07/08/09/12. |
+| Región | Extender `src/regions.c` y tablas regionales existentes, no una nueva jerarquía; aislar mapas, medallas, eventos y torneos frente a sistemas globales. | Medio/alto: `teams[3]` y otros arreglos limitan extensión; medir ROM antes de añadir regiones. |
+| Dificultad/encuentros | Centralizar solo parámetros aprobados y reutilizar `src/trainer.c`, `src/wild_encounter.c`, `src/battle_net.c`; semillas fijas para pruebas. | Alto: niveles/movimientos ilegales y progresión argumental; D-02 y pruebas estadísticas. |
+| Gráficos | Reutilizar sprites y paletas actuales de acompañantes/atuendos/montura; estudiar combinaciones precompiladas únicamente si se miden límites. | Alto: OAM/VRAM/ROM sin medición; D-10 condicional y permisos de arte. |
+
+Secuencia técnica **propuesta, no aprobada**: primero build y presupuesto real; después contratos de guardado/identidad y pruebas de viajes; luego sistemas compartidos y control de tiempo; por último mecánicas dependientes y expansión visual. Cada incremento debe compilar, pasar validadores y tener prueba manual de las tres campañas, sin tocar partidas del usuario. Mantener `include/config/` como punto de configuración cuando sea viable, evitando valores duplicados.

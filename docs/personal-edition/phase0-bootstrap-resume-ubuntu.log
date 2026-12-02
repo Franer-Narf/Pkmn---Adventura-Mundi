@@ -1,0 +1,50 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100 365.5k 100 365.5k   0      0 508.3k      0                              0
+100 365.5k 100 365.5k   0      0 508.3k      0                              0
+100 365.5k 100 365.5k   0      0 508.2k      0                              0
+gmake: Entering directory '/tmp/pkmn-phase0-cache/a0eb80fc7b05449b54643f49-bf7r2ceu/lua-5.4.8/src'
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lapi.o lapi.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX  -c lcode.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lctype.o lctype.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o ldebug.o ldebug.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o ldo.o ldo.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o ldump.o ldump.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lfunc.o lfunc.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lgc.o lgc.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX  -c llex.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lmem.o lmem.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lobject.o lobject.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lopcodes.o lopcodes.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX  -c lparser.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lstate.o lstate.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lstring.o lstring.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o ltable.o ltable.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o ltm.o ltm.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lundump.o lundump.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lvm.o lvm.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lzio.o lzio.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lauxlib.o lauxlib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lbaselib.o lbaselib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lcorolib.o lcorolib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o ldblib.o ldblib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o liolib.o liolib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lmathlib.o lmathlib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o loadlib.o loadlib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o loslib.o loslib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lstrlib.o lstrlib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o ltablib.o ltablib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o lutf8lib.o lutf8lib.c
+/usr/bin/cc -O2 -Wall -Wextra -DLUA_COMPAT_5_3  -fPIC -DLUA_USE_POSIX   -c -o linit.o linit.c
+ar rcu liblua.a lapi.o lcode.o lctype.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o lmem.o lobject.o lopcodes.o lparser.o lstate.o lstring.o ltable.o ltm.o lundump.o lvm.o lzio.o lauxlib.o lbaselib.o lcorolib.o ldblib.o liolib.o lmathlib.o loadlib.o loslib.o lstrlib.o ltablib.o lutf8lib.o linit.o 
+ar: `u' modifier ignored since `D' is the default (see `U')
+ranlib liblua.a
+gmake: Leaving directory '/tmp/pkmn-phase0-cache/a0eb80fc7b05449b54643f49-bf7r2ceu/lua-5.4.8/src'
+From https://github.com/mgba-emu/mgba
+ * branch            669817d03e4858e65d0b992bcd96d3009236cc1e -> FETCH_HEAD
+HEAD is now at 669817d GB MBC: More Coverity placating
+error: patch failed: src/platform/headless-main.c:37
+error: src/platform/headless-main.c: patch does not apply
+bootstrap failed: Command '['git', '-C', '/tmp/pkmn-phase0-cache/a0eb80fc7b05449b54643f49-bf7r2ceu/mgba', 'apply', '/mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game/test/overworld/mgba/0001-headless-video-buffer-save-and-rtc.patch']' returned non-zero exit status 1.

@@ -1,0 +1,472 @@
+case-dir: /mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/TravelSaveContinue-1nmm0zsq
+case: TravelSaveContinue
+rom: 79A5BE01EB59E32DA2E8396E3E7B2BA5
+fixture: None
+timeout: 300s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] setup: a lead with Teleport, Dig and Fly and a second Pokemon -- party=2
+== Kanto ==
+  shot TravelSaveContinue_1_Kanto_gate_team
+  shot TravelSaveContinue_2_Kanto_gate_arrival
+  shot TravelSaveContinue_3_Kanto_gate_confirm
+  Kanto: arrived at 37/5 (22,32) region=1 heal=37/0(6,8) escape=0/0(0,0)
+  [PASS] Kanto: crossed the gate -- 37/5 (22,32)
+  [PASS] Kanto: region set by the gate -- region=1
+  shot TravelSaveContinue_4_Kanto Teleport right after the gate_actions
+  [PASS] Kanto Teleport right after the gate: Teleport lands on the whiteout point's map -- 37/0 (6,8) heal=37/0(6,8)
+  [PASS] Kanto Teleport right after the gate: region is still 1 -- region=1
+  [PASS] Kanto Teleport right after the gate: whiteout point is still the arrival's -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Teleport right after the gate: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Kanto Teleport right after the gate: money unchanged -- money=123456
+  [PASS] Kanto Teleport right after the gate: saved -- done
+BOOTED grp=37 map=0 pos=(6,8)
+  [PASS] Kanto Teleport right after the gate: continued to the field
+  saved     37/0 (6,8) region=1 heal=37/0(6,8) escape=0/0(0,0) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  continued 37/0 (6,8) region=1 heal=37/0(6,8) escape=0/0(0,0) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Teleport right after the gate: same map and tile -- 37/0 (6,8) region=1 heal=37/0(6,8) escape=0/0(0,0) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Teleport right after the gate: same region -- 1 vs 1
+  [PASS] Kanto Teleport right after the gate: same whiteout point -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Teleport right after the gate: same escape warp -- 0/0(0,0) vs 0/0(0,0)
+  [PASS] Kanto Teleport right after the gate: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Kanto Teleport right after the gate: same regional memory
+  [PASS] Kanto Teleport right after the gate: control returns
+  WARP Kanto cave_door ok (6,8)
+  Kanto cave: in Diglett's Cave at 35/38 (4,6) escape=37/29(6,8)
+  [PASS] Kanto: walked into Diglett's Cave -- 35/38 (4,6)
+  [PASS] Kanto: the cave door set the escape warp outside it -- 37/29(6,8)
+  [PASS] Kanto inside the cave: saved -- done
+BOOTED grp=35 map=38 pos=(4,6)
+  [PASS] Kanto inside the cave: continued to the field
+  saved     35/38 (4,6) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  continued 35/38 (4,6) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto inside the cave: same map and tile -- 35/38 (4,6) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto inside the cave: same region -- 1 vs 1
+  [PASS] Kanto inside the cave: same whiteout point -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto inside the cave: same escape warp -- 37/29(6,8) vs 37/29(6,8)
+  [PASS] Kanto inside the cave: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Kanto inside the cave: same regional memory
+  [PASS] Kanto inside the cave: control returns
+  shot TravelSaveContinue_5_Kanto Escape Rope_bag
+  shot TravelSaveContinue_6_Kanto Escape Rope_actions
+  Kanto Escape Rope: landed at 37/29 (6,8) ropes 20->19
+  [PASS] Kanto Escape Rope: Escape Rope lands on the cave's escape warp -- 37/29 (6,8) escape=37/29(6,8)
+  [PASS] Kanto Escape Rope: one Escape Rope used -- 20->19
+  [PASS] Kanto Escape Rope: region is still 1 -- region=1
+  [PASS] Kanto Escape Rope: whiteout point is still the arrival's -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Escape Rope: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Kanto Escape Rope: money unchanged -- money=123456
+  [PASS] Kanto Escape Rope: saved -- done
+BOOTED grp=37 map=29 pos=(6,8)
+  [PASS] Kanto Escape Rope: continued to the field
+  saved     37/29 (6,8) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  continued 37/29 (6,8) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Escape Rope: same map and tile -- 37/29 (6,8) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Escape Rope: same region -- 1 vs 1
+  [PASS] Kanto Escape Rope: same whiteout point -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Escape Rope: same escape warp -- 37/29(6,8) vs 37/29(6,8)
+  [PASS] Kanto Escape Rope: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Kanto Escape Rope: same regional memory
+  [PASS] Kanto Escape Rope: control returns
+  Kanto cave again: in Diglett's Cave at 35/38 (4,6) escape=37/29(6,8)
+  shot TravelSaveContinue_7_Kanto Dig_actions
+  [PASS] Kanto Dig: Dig lands on the cave's escape warp -- 37/29 (6,8) escape=37/29(6,8)
+  [PASS] Kanto Dig: region is still 1 -- region=1
+  [PASS] Kanto Dig: whiteout point is still the arrival's -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Dig: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Kanto Dig: money unchanged -- money=123456
+  [PASS] Kanto Dig: saved -- done
+BOOTED grp=37 map=29 pos=(6,8)
+  [PASS] Kanto Dig: continued to the field
+  saved     37/29 (6,8) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  continued 37/29 (6,8) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Dig: same map and tile -- 37/29 (6,8) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Dig: same region -- 1 vs 1
+  [PASS] Kanto Dig: same whiteout point -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Dig: same escape warp -- 37/29(6,8) vs 37/29(6,8)
+  [PASS] Kanto Dig: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Kanto Dig: same regional memory
+  [PASS] Kanto Dig: control returns
+  shot TravelSaveContinue_8_Kanto Fly_actions
+  shot TravelSaveContinue_9_Kanto Fly_flymap
+  shot TravelSaveContinue_10_Kanto Fly_flypick
+  Kanto Fly: flying from mapsec 111 to 93
+  [PASS] Kanto Fly: Fly landed in another town -- 37/5 (15,7)
+  [PASS] Kanto Fly: Fly kept the region -- region=1
+  [PASS] Kanto Fly: region is still 1 -- region=1
+  [PASS] Kanto Fly: whiteout point is still the arrival's -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Fly: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Kanto Fly: money unchanged -- money=123456
+  [PASS] Kanto Fly: saved -- done
+BOOTED grp=37 map=5 pos=(15,7)
+  [PASS] Kanto Fly: continued to the field
+  saved     37/5 (15,7) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  continued 37/5 (15,7) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Fly: same map and tile -- 37/5 (15,7) region=1 heal=37/0(6,8) escape=37/29(6,8) party=2D79A26F pc=00000007 money=123456 mons=2 dupes=0 bank=E5416EC1
+  [PASS] Kanto Fly: same region -- 1 vs 1
+  [PASS] Kanto Fly: same whiteout point -- 37/0(6,8) vs 37/0(6,8)
+  [PASS] Kanto Fly: same escape warp -- 37/29(6,8) vs 37/29(6,8)
+  [PASS] Kanto Fly: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Kanto Fly: same regional memory
+  [PASS] Kanto Fly: control returns
+== Johto ==
+  shot TravelSaveContinue_11_Johto_pass_confirm1
+  shot TravelSaveContinue_12_Johto_gate_team
+  shot TravelSaveContinue_13_Johto_gate_arrival
+  shot TravelSaveContinue_14_Johto_gate_confirm
+  Johto: arrived at 84/23 (16,26) region=2 heal=75/0(20,12) escape=37/29(6,8)
+  [PASS] Johto: crossed the gate -- 84/23 (16,26)
+  [PASS] Johto: region set by the gate -- region=2
+  [PASS] Johto: walked out of the arrival building -- 83/0 (24,21)
+  shot TravelSaveContinue_15_Johto Fly right after the gate_actions
+  shot TravelSaveContinue_16_Johto Fly right after the gate_flymap
+  shot TravelSaveContinue_17_Johto Fly right after the gate_flypick
+  Johto Fly right after the gate: flying from mapsec 225 to 219
+  [PASS] Johto Fly right after the gate: Fly landed in another town -- 80/0 (31,16)
+  [PASS] Johto Fly right after the gate: Fly kept the region -- region=2
+  [PASS] Johto Fly right after the gate: region is still 2 -- region=2
+  [PASS] Johto Fly right after the gate: whiteout point is still the arrival's -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Fly right after the gate: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Johto Fly right after the gate: money unchanged -- money=123456
+  [PASS] Johto Fly right after the gate: saved -- done
+BOOTED grp=80 map=0 pos=(31,16)
+  [PASS] Johto Fly right after the gate: continued to the field
+  saved     80/0 (31,16) region=2 heal=75/0(20,12) escape=37/29(6,8) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  continued 80/0 (31,16) region=2 heal=75/0(20,12) escape=37/29(6,8) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Fly right after the gate: same map and tile -- 80/0 (31,16) region=2 heal=75/0(20,12) escape=37/29(6,8) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Fly right after the gate: same region -- 2 vs 2
+  [PASS] Johto Fly right after the gate: same whiteout point -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Fly right after the gate: same escape warp -- 37/29(6,8) vs 37/29(6,8)
+  [PASS] Johto Fly right after the gate: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Johto Fly right after the gate: same regional memory
+  [PASS] Johto Fly right after the gate: control returns
+  WARP Johto cave_door ok (27,18)
+  Johto cave: in Union Cave at 82/2 (32,45) escape=80/1(27,18)
+  [PASS] Johto: walked into Union Cave -- 82/2 (32,45)
+  [PASS] Johto: the cave door set the escape warp outside it -- 80/1(27,18)
+  [PASS] Johto inside the cave: saved -- done
+BOOTED grp=82 map=2 pos=(32,45)
+  [PASS] Johto inside the cave: continued to the field
+  saved     82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  continued 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto inside the cave: same map and tile -- 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto inside the cave: same region -- 2 vs 2
+  [PASS] Johto inside the cave: same whiteout point -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto inside the cave: same escape warp -- 80/1(27,18) vs 80/1(27,18)
+  [PASS] Johto inside the cave: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Johto inside the cave: same regional memory
+  [PASS] Johto inside the cave: control returns
+  shot TravelSaveContinue_18_Johto Escape Rope_bag
+  shot TravelSaveContinue_19_Johto Escape Rope_actions
+  Johto Escape Rope: landed at 80/1 (27,18) ropes 19->18
+  [PASS] Johto Escape Rope: Escape Rope lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+  [PASS] Johto Escape Rope: one Escape Rope used -- 19->18
+  [PASS] Johto Escape Rope: region is still 2 -- region=2
+  [PASS] Johto Escape Rope: whiteout point is still the arrival's -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Escape Rope: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Johto Escape Rope: money unchanged -- money=123456
+  [PASS] Johto Escape Rope: saved -- done
+BOOTED grp=80 map=1 pos=(27,18)
+  [PASS] Johto Escape Rope: continued to the field
+  saved     80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  continued 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Escape Rope: same map and tile -- 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Escape Rope: same region -- 2 vs 2
+  [PASS] Johto Escape Rope: same whiteout point -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Escape Rope: same escape warp -- 80/1(27,18) vs 80/1(27,18)
+  [PASS] Johto Escape Rope: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Johto Escape Rope: same regional memory
+  [PASS] Johto Escape Rope: control returns
+  Johto cave again: in Union Cave at 82/2 (32,45) escape=80/1(27,18)
+  shot TravelSaveContinue_20_Johto Dig_actions
+  [PASS] Johto Dig: Dig lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+  [PASS] Johto Dig: region is still 2 -- region=2
+  [PASS] Johto Dig: whiteout point is still the arrival's -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Dig: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Johto Dig: money unchanged -- money=123456
+  [PASS] Johto Dig: saved -- done
+BOOTED grp=80 map=1 pos=(27,18)
+  [PASS] Johto Dig: continued to the field
+  saved     80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  continued 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Dig: same map and tile -- 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Dig: same region -- 2 vs 2
+  [PASS] Johto Dig: same whiteout point -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Dig: same escape warp -- 80/1(27,18) vs 80/1(27,18)
+  [PASS] Johto Dig: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Johto Dig: same regional memory
+  [PASS] Johto Dig: control returns
+  shot TravelSaveContinue_21_Johto Teleport_actions
+  [PASS] Johto Teleport: Teleport lands on the whiteout point's map -- 75/0 (20,12) heal=75/0(20,12)
+  [PASS] Johto Teleport: region is still 2 -- region=2
+  [PASS] Johto Teleport: whiteout point is still the arrival's -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Teleport: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Johto Teleport: money unchanged -- money=123456
+  [PASS] Johto Teleport: saved -- done
+BOOTED grp=75 map=0 pos=(20,12)
+  [PASS] Johto Teleport: continued to the field
+  saved     75/0 (20,12) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  continued 75/0 (20,12) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Teleport: same map and tile -- 75/0 (20,12) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto Teleport: same region -- 2 vs 2
+  [PASS] Johto Teleport: same whiteout point -- 75/0(20,12) vs 75/0(20,12)
+  [PASS] Johto Teleport: same escape warp -- 80/1(27,18) vs 80/1(27,18)
+  [PASS] Johto Teleport: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Johto Teleport: same regional memory
+  [PASS] Johto Teleport: control returns
+  WARP Johto save write after Dig_measure_door ok (27,18)
+  Johto save write after Dig_measure: in Union Cave at 82/2 (32,45) escape=80/1(27,18)
+  [PASS] Johto save write after Dig: measured a save in the cave -- done
+  Johto save write after Dig: the flash write spans 249 frames
+  shot TravelSaveContinue_22_Johto save write after Dig_dig0_actions
+  [PASS] Johto save write after Dig_dig0: Dig lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+BOOTED grp=82 map=2 pos=(32,45)
+  Johto save write after Dig: power cut 0 frames into the write -> old: 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto save write after Dig: power cut 0 frames into the write: loads the cave save or the Dig save, whole -- got 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 old 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 new 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  shot TravelSaveContinue_23_Johto save write after Dig_dig62_actions
+  [PASS] Johto save write after Dig_dig62: Dig lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+BOOTED grp=82 map=2 pos=(32,45)
+  Johto save write after Dig: power cut 62 frames into the write -> old: 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto save write after Dig: power cut 62 frames into the write: loads the cave save or the Dig save, whole -- got 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 old 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 new 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  shot TravelSaveContinue_24_Johto save write after Dig_dig124_actions
+  [PASS] Johto save write after Dig_dig124: Dig lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+BOOTED grp=82 map=2 pos=(32,45)
+  Johto save write after Dig: power cut 124 frames into the write -> old: 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto save write after Dig: power cut 124 frames into the write: loads the cave save or the Dig save, whole -- got 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 old 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 new 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  shot TravelSaveContinue_25_Johto save write after Dig_dig186_actions
+  [PASS] Johto save write after Dig_dig186: Dig lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+BOOTED grp=82 map=2 pos=(32,45)
+  Johto save write after Dig: power cut 186 frames into the write -> old: 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto save write after Dig: power cut 186 frames into the write: loads the cave save or the Dig save, whole -- got 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 old 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 new 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  shot TravelSaveContinue_26_Johto save write after Dig_dig248_actions
+  [PASS] Johto save write after Dig_dig248: Dig lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+BOOTED grp=80 map=1 pos=(27,18)
+  Johto save write after Dig: power cut 248 frames into the write -> new: 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto save write after Dig: power cut 248 frames into the write: loads the cave save or the Dig save, whole -- got 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 old 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 new 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  Johto save write after Dig_reenter: in Union Cave at 82/2 (32,45) escape=80/1(27,18)
+  shot TravelSaveContinue_27_Johto save write after Dig_dig250_actions
+  [PASS] Johto save write after Dig_dig250: Dig lands on the cave's escape warp -- 80/1 (27,18) escape=80/1(27,18)
+BOOTED grp=80 map=1 pos=(27,18)
+  Johto save write after Dig: power cut 250 frames into the write -> new: 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  [PASS] Johto save write after Dig: power cut 250 frames into the write: loads the cave save or the Dig save, whole -- got 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 old 82/2 (32,45) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751 new 80/1 (27,18) region=2 heal=75/0(20,12) escape=80/1(27,18) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=1632D751
+  Johto save write after Dig: old=4 new=2 neither=0
+  [PASS] Johto save write after Dig: an early cut keeps the cave save
+  [PASS] Johto save write after Dig: a cut after the write keeps the Dig save
+== Hoenn ==
+  shot TravelSaveContinue_28_Hoenn_pass_confirm1
+  shot TravelSaveContinue_29_Hoenn_gate_team
+  shot TravelSaveContinue_30_Hoenn_gate_arrival
+  shot TravelSaveContinue_31_Hoenn_gate_confirm
+  Hoenn: arrived at 9/9 (11,14) region=3 heal=0/9(5,9) escape=0/1(28,13)
+  [PASS] Hoenn: crossed the gate -- 9/9 (11,14)
+  [PASS] Hoenn: region set by the gate -- region=3
+  [PASS] Hoenn: walked out of the arrival building -- 0/1 (28,12)
+  shot TravelSaveContinue_32_Hoenn Teleport right after the gate_actions
+  [PASS] Hoenn Teleport right after the gate: Teleport lands on the whiteout point's map -- 0/9 (5,9) heal=0/9(5,9)
+  [PASS] Hoenn Teleport right after the gate: region is still 3 -- region=3
+  [PASS] Hoenn Teleport right after the gate: whiteout point is still the arrival's -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Teleport right after the gate: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Hoenn Teleport right after the gate: money unchanged -- money=123456
+  [PASS] Hoenn Teleport right after the gate: saved -- done
+BOOTED grp=0 map=9 pos=(5,9)
+  [PASS] Hoenn Teleport right after the gate: continued to the field
+  saved     0/9 (5,9) region=3 heal=0/9(5,9) escape=0/1(28,13) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  continued 0/9 (5,9) region=3 heal=0/9(5,9) escape=0/1(28,13) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Teleport right after the gate: same map and tile -- 0/9 (5,9) region=3 heal=0/9(5,9) escape=0/1(28,13) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Teleport right after the gate: same region -- 3 vs 3
+  [PASS] Hoenn Teleport right after the gate: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Teleport right after the gate: same escape warp -- 0/1(28,13) vs 0/1(28,13)
+  [PASS] Hoenn Teleport right after the gate: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Hoenn Teleport right after the gate: same regional memory
+  [PASS] Hoenn Teleport right after the gate: control returns
+  WARP Hoenn cave_door ok (47,9)
+  Hoenn cave: in Rusturf Tunnel at 24/4 (4,10) escape=0/31(47,9)
+  [PASS] Hoenn: walked into Rusturf Tunnel -- 24/4 (4,10)
+  [PASS] Hoenn: the cave door set the escape warp outside it -- 0/31(47,9)
+  [PASS] Hoenn inside the cave: saved -- done
+BOOTED grp=24 map=4 pos=(4,10)
+  [PASS] Hoenn inside the cave: continued to the field
+  saved     24/4 (4,10) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  continued 24/4 (4,10) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn inside the cave: same map and tile -- 24/4 (4,10) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn inside the cave: same region -- 3 vs 3
+  [PASS] Hoenn inside the cave: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn inside the cave: same escape warp -- 0/31(47,9) vs 0/31(47,9)
+  [PASS] Hoenn inside the cave: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Hoenn inside the cave: same regional memory
+  [PASS] Hoenn inside the cave: control returns
+  shot TravelSaveContinue_33_Hoenn Escape Rope_bag
+  shot TravelSaveContinue_34_Hoenn Escape Rope_actions
+  Hoenn Escape Rope: landed at 0/31 (47,9) ropes 18->17
+  [PASS] Hoenn Escape Rope: Escape Rope lands on the cave's escape warp -- 0/31 (47,9) escape=0/31(47,9)
+  [PASS] Hoenn Escape Rope: one Escape Rope used -- 18->17
+  [PASS] Hoenn Escape Rope: region is still 3 -- region=3
+  [PASS] Hoenn Escape Rope: whiteout point is still the arrival's -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Escape Rope: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Hoenn Escape Rope: money unchanged -- money=123456
+  [PASS] Hoenn Escape Rope: saved -- done
+BOOTED grp=0 map=31 pos=(47,9)
+  [PASS] Hoenn Escape Rope: continued to the field
+  saved     0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  continued 0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Escape Rope: same map and tile -- 0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Escape Rope: same region -- 3 vs 3
+  [PASS] Hoenn Escape Rope: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Escape Rope: same escape warp -- 0/31(47,9) vs 0/31(47,9)
+  [PASS] Hoenn Escape Rope: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Hoenn Escape Rope: same regional memory
+  [PASS] Hoenn Escape Rope: control returns
+  Hoenn cave again: in Rusturf Tunnel at 24/4 (4,10) escape=0/31(47,9)
+  shot TravelSaveContinue_35_Hoenn Dig_actions
+  [PASS] Hoenn Dig: Dig lands on the cave's escape warp -- 0/31 (47,9) escape=0/31(47,9)
+  [PASS] Hoenn Dig: region is still 3 -- region=3
+  [PASS] Hoenn Dig: whiteout point is still the arrival's -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Dig: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Hoenn Dig: money unchanged -- money=123456
+  [PASS] Hoenn Dig: saved -- done
+BOOTED grp=0 map=31 pos=(47,9)
+  [PASS] Hoenn Dig: continued to the field
+  saved     0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  continued 0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Dig: same map and tile -- 0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Dig: same region -- 3 vs 3
+  [PASS] Hoenn Dig: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Dig: same escape warp -- 0/31(47,9) vs 0/31(47,9)
+  [PASS] Hoenn Dig: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Hoenn Dig: same regional memory
+  [PASS] Hoenn Dig: control returns
+  shot TravelSaveContinue_36_Hoenn Fly_actions
+  shot TravelSaveContinue_37_Hoenn Fly_flymap
+  shot TravelSaveContinue_38_Hoenn Fly_flypick
+  Hoenn Fly: flying from mapsec 31 to 5
+  [PASS] Hoenn Fly: Fly landed in another town -- 0/14 (16,4)
+  [PASS] Hoenn Fly: Fly kept the region -- region=3
+  [PASS] Hoenn Fly: region is still 3 -- region=3
+  [PASS] Hoenn Fly: whiteout point is still the arrival's -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Fly: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Hoenn Fly: money unchanged -- money=123456
+  [PASS] Hoenn Fly: saved -- done
+BOOTED grp=0 map=14 pos=(16,4)
+  [PASS] Hoenn Fly: continued to the field
+  saved     0/14 (16,4) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  continued 0/14 (16,4) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Fly: same map and tile -- 0/14 (16,4) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=B863173E
+  [PASS] Hoenn Fly: same region -- 3 vs 3
+  [PASS] Hoenn Fly: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Hoenn Fly: same escape warp -- 0/31(47,9) vs 0/31(47,9)
+  [PASS] Hoenn Fly: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Hoenn Fly: same regional memory
+  [PASS] Hoenn Fly: control returns
+== Frontier ==
+  shot TravelSaveContinue_39_Frontier kanto_pass_confirm1
+  shot TravelSaveContinue_40_Frontier kanto_gate_team
+  shot TravelSaveContinue_41_Frontier kanto_gate_arrival
+  shot TravelSaveContinue_42_Frontier kanto_gate_confirm
+  Frontier kanto: arrived at 37/5 (22,32) region=1 heal=37/0(6,8) escape=0/31(47,9)
+  [PASS] Frontier: crossed to Kanto first -- 37/5 (22,32)
+  shot TravelSaveContinue_43_Frontier pass_confirm1
+  [PASS] Frontier: Hub Pass back to the hub -- 100/0 (16,4)
+  shot TravelSaveContinue_44_Frontier gate_yes
+  [PASS] Frontier: walked out of the reception gate -- 26/4 (26,66)
+  [PASS] Frontier: still Kanto's campaign on arrival -- region=1
+  shot TravelSaveContinue_45_Frontier Fly to Hoenn_actions
+  shot TravelSaveContinue_46_Frontier Fly to Hoenn_flymap
+  shot TravelSaveContinue_47_Frontier Fly to Hoenn_flypick
+  Frontier Fly to Hoenn: flying from mapsec 58 to 5
+  [PASS] Frontier Fly to Hoenn: Fly landed in another town -- 0/14 (16,4)
+  [PASS] Frontier Fly to Hoenn: Fly kept the region -- region=3
+  [PASS] Frontier Fly to Hoenn: whiteout point re-armed in Littleroot -- 0/9(5,9)
+  [PASS] Frontier Fly to Hoenn: no departure recorded from the Frontier
+  [PASS] Frontier Fly to Hoenn: saved -- done
+BOOTED grp=0 map=14 pos=(16,4)
+  [PASS] Frontier Fly to Hoenn: continued to the field
+  saved     0/14 (16,4) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  continued 0/14 (16,4) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  [PASS] Frontier Fly to Hoenn: same map and tile -- 0/14 (16,4) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  [PASS] Frontier Fly to Hoenn: same region -- 3 vs 3
+  [PASS] Frontier Fly to Hoenn: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Frontier Fly to Hoenn: same escape warp -- 0/31(47,9) vs 0/31(47,9)
+  [PASS] Frontier Fly to Hoenn: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Frontier Fly to Hoenn: same regional memory
+  [PASS] Frontier Fly to Hoenn: control returns
+  shot TravelSaveContinue_48_Frontier pass2_confirm1
+  [PASS] Frontier: Hub Pass from Hoenn -- 100/0 (16,4)
+  shot TravelSaveContinue_49_Frontier gate2_yes
+  [PASS] Frontier: walked out of the reception gate again -- 26/4 (26,66)
+  shot TravelSaveContinue_50_Frontier Teleport_actions
+  [PASS] Frontier Teleport: Teleport lands on the whiteout point's map -- 0/9 (5,9) heal=0/9(5,9)
+  [PASS] Frontier Teleport: lands in Hoenn's campaign -- region=3
+  [PASS] Frontier Teleport: saved -- done
+BOOTED grp=0 map=9 pos=(5,9)
+  [PASS] Frontier Teleport: continued to the field
+  saved     0/9 (5,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  continued 0/9 (5,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  [PASS] Frontier Teleport: same map and tile -- 0/9 (5,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  [PASS] Frontier Teleport: same region -- 3 vs 3
+  [PASS] Frontier Teleport: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Frontier Teleport: same escape warp -- 0/31(47,9) vs 0/31(47,9)
+  [PASS] Frontier Teleport: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Frontier Teleport: same regional memory
+  [PASS] Frontier Teleport: control returns
+  Frontier: kanto bank 17087A31 after pass 17087A31
+== Select ==
+  shot TravelSaveContinue_51_Select pass_confirm1
+  shot TravelSaveContinue_52_Select_gate_team
+  shot TravelSaveContinue_53_Select_gate_arrival
+  shot TravelSaveContinue_54_Select_gate_confirm
+  Select: arrived at 9/9 (11,14) region=3 heal=0/9(5,9) escape=0/1(28,13)
+  [PASS] Select: crossed to Hoenn -- 9/9 (11,14)
+  [PASS] Select: walked out of the harbor -- 0/1 (28,12)
+  shot TravelSaveContinue_55_Select fly_actions
+  shot TravelSaveContinue_56_Select fly_flymap
+  shot TravelSaveContinue_57_Select fly_flypick
+  Select fly: flying from mapsec 8 to 5
+  Select through Fly: Hub Pass question up after the mash=true
+  [PASS] Select through Fly: Select reached the field only after the landing
+  Select through Fly: ended at 0/14 (16,4) hidden=0
+  [PASS] Select through Fly: no crash
+  [PASS] Select through Fly: control returns with the player shown -- 0/14 (16,4)
+  [PASS] Select through Fly: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Select through Fly: landed in another town, not the hub -- 0/14 (16,4)
+  shot TravelSaveContinue_58_Select teleport_actions
+  Select through Teleport: Hub Pass question up after the mash=true
+  [PASS] Select through Teleport: Select reached the field only after the landing
+  Select through Teleport: ended at 0/9 (5,9) hidden=0
+  [PASS] Select through Teleport: no crash
+  [PASS] Select through Teleport: control returns with the player shown -- 0/9 (5,9)
+  [PASS] Select through Teleport: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Select through Teleport: landed on the whiteout point's map -- 0/9 (5,9)
+  WARP Select cave_door ok (47,9)
+  Select cave: in Rusturf Tunnel at 24/4 (4,10) escape=0/31(47,9)
+  shot TravelSaveContinue_59_Select dig_actions
+  Select through Dig: Hub Pass question up after the mash=true
+  [PASS] Select through Dig: Select reached the field only after the landing
+  Select through Dig: ended at 0/31 (47,9) hidden=0
+  [PASS] Select through Dig: no crash
+  [PASS] Select through Dig: control returns with the player shown -- 0/31 (47,9)
+  [PASS] Select through Dig: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Select through Dig: landed outside the cave -- 0/31 (47,9)
+  Select cave2: in Rusturf Tunnel at 24/4 (4,10) escape=0/31(47,9)
+  shot TravelSaveContinue_60_Select rope_bag
+  shot TravelSaveContinue_61_Select rope_actions
+  Select through Escape Rope: Hub Pass question up after the mash=true
+  [PASS] Select through Escape Rope: Select reached the field only after the landing
+  Select through Escape Rope: ended at 0/31 (47,9) hidden=0
+  [PASS] Select through Escape Rope: no crash
+  [PASS] Select through Escape Rope: control returns with the player shown -- 0/31 (47,9)
+  [PASS] Select through Escape Rope: nobody lost or cloned -- mons=2 dupes=0
+  [PASS] Select through Escape Rope: landed outside the cave -- 0/31 (47,9)
+  [PASS] Select: saved -- done
+BOOTED grp=0 map=31 pos=(47,9)
+  [PASS] Select: continued to the field
+  saved     0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  continued 0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  [PASS] Select: same map and tile -- 0/31 (47,9) region=3 heal=0/9(5,9) escape=0/31(47,9) party=3E459E6F pc=00000007 money=123456 mons=2 dupes=0 bank=17087A31
+  [PASS] Select: same region -- 3 vs 3
+  [PASS] Select: same whiteout point -- 0/9(5,9) vs 0/9(5,9)
+  [PASS] Select: same escape warp -- 0/31(47,9) vs 0/31(47,9)
+  [PASS] Select: same party, PC and money -- mons=2 dupes=0 money=123456
+  [PASS] Select: same regional memory
+  [PASS] Select: control returns
+VERDICT TravelSaveContinue: 292/292 PASS
+case-result: passed TravelSaveContinue assertions=292 elapsed=48.655s

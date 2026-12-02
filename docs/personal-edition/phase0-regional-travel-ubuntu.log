@@ -1,0 +1,406 @@
+case-dir: /tmp/pkmn-phase0-resume/targeted/RegionalTravel-jz3gvf4a
+case: RegionalTravel
+rom: 8568D47315CA0297BB70A6A8E1B85D9C
+fixture: None
+timeout: 300s
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] debug prerequisite creates one live Pokemon
+  [PASS] no historical team or checkpoint on fresh save
+  shot RegionalTravel_1_first_keep_team
+  shot RegionalTravel_2_first_keep_arrival
+  shot RegionalTravel_3_first_keep_confirm
+  [PASS] no-memory current-party travel uses standard Hoenn arrival -- 9/9 (11,14)
+  [PASS] first mature travel supplies a Hub Pass
+  [PASS] keep-current travel does not heal -- hp=7
+BOOTED grp=9 map=9 pos=(11,14)
+  [PASS] keep_current_arrival remembered teams survive real save and Continue
+  [PASS] keep_current_arrival current party identity and condition survive independently
+  [PASS] keep_current_arrival storage survives real save and Continue
+  [PASS] keep_current_arrival active campaign survives
+  [PASS] keep_current_arrival recovery survives
+  [PASS] keep-current arrival save and reload
+  WARP seed_Kanto ok (6,8)
+  [PASS] Kanto exterior does not record a Center -- 37/1 (26,27)
+  [PASS] Kanto entered Center through its door -- 39/4 (7,8)
+  [PASS] Kanto entered Center is remembered without healing -- id=17
+  [PASS] Kanto entry did not heal the party -- hp=7
+  shot RegionalTravel_4_Kanto_entered_center
+BOOTED grp=39 map=4 pos=(7,8)
+  [PASS] center_without_healing remembered teams survive real save and Continue
+  [PASS] center_without_healing current party identity and condition survive independently
+  [PASS] center_without_healing storage survives real save and Continue
+  [PASS] center_without_healing active campaign survives
+  [PASS] center_without_healing recovery survives
+  [PASS] Center entry without healing save and reload
+  shot RegionalTravel_5_cancel_depart_1_confirm
+  [PASS] Kanto canceled Hub Pass stays put -- 39/4 (7,8)
+  [PASS] Kanto canceled departure leaves memory
+  [PASS] Kanto canceled departure leaves party
+  shot RegionalTravel_6_depart_1_confirm
+  [PASS] Kanto accepted Hub Pass reaches hub -- 100/0 (16,4)
+  [PASS] Kanto departure records actual ordered party
+  [PASS] Kanto Center survives hub arrival
+  WARP seed_Johto ok (7,8)
+  [PASS] Johto exterior does not record a Center -- 75/1 (47,8)
+  [PASS] Johto entered Center through its door -- 77/0 (7,8)
+  [PASS] Johto entered Center is remembered without healing -- id=36
+  [PASS] Johto entry did not heal the party -- hp=7
+  shot RegionalTravel_7_Johto_entered_center
+  shot RegionalTravel_8_cancel_depart_2_confirm
+  [PASS] Johto canceled Hub Pass stays put -- 77/0 (7,8)
+  [PASS] Johto canceled departure leaves memory
+  [PASS] Johto canceled departure leaves party
+  shot RegionalTravel_9_depart_2_confirm
+  [PASS] Johto accepted Hub Pass reaches hub -- 100/0 (16,4)
+  [PASS] Johto departure records actual ordered party
+  [PASS] Johto Center survives hub arrival
+  WARP seed_Hoenn ok (7,8)
+  [PASS] Hoenn exterior does not record a Center -- 0/10 (6,17)
+  [PASS] Hoenn entered Center through its door -- 2/2 (7,8)
+  [PASS] Hoenn entered Center is remembered without healing -- id=10
+  [PASS] Hoenn entry did not heal the party -- hp=7
+  shot RegionalTravel_10_Hoenn_entered_center
+  shot RegionalTravel_11_cancel_depart_3_confirm
+  [PASS] Hoenn canceled Hub Pass stays put -- 2/2 (7,8)
+  [PASS] Hoenn canceled departure leaves memory
+  [PASS] Hoenn canceled departure leaves party
+  shot RegionalTravel_12_depart_3_confirm
+  [PASS] Hoenn accepted Hub Pass reaches hub -- 100/0 (16,4)
+  [PASS] Hoenn departure records actual ordered party
+  [PASS] Hoenn Center survives hub arrival
+  [PASS] one actual Pokemon is shared by three memories
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] hub_departure remembered teams survive real save and Continue
+  [PASS] hub_departure current party identity and condition survive independently
+  [PASS] hub_departure storage survives real save and Continue
+  [PASS] hub_departure active campaign survives
+  [PASS] hub_departure recovery survives
+  [PASS] real hub save and reload preserves departure state
+  shot RegionalTravel_13_source_1_team
+  shot RegionalTravel_14_source_1_arrival
+  shot RegionalTravel_15_source_1_confirm
+  [PASS] enter source campaign 1 -- 37/5 (22,32)
+  shot RegionalTravel_16_source_out_1_confirm
+  [PASS] depart source campaign 1 -- 100/0 (16,4)
+  shot RegionalTravel_17_pair_1_1_team
+  shot RegionalTravel_18_pair_1_1_arrival
+  shot RegionalTravel_19_pair_1_1_confirm
+  [PASS] pair 1 to 1 uses selected arrival -- 37/5 (22,32)
+  [PASS] pair 1 to 1 claims destination campaign
+  [PASS] pair 1 to 1 preserves shared individual
+  [PASS] pair 1 to 1 does not heal
+  [PASS] pair 1 to 1 does not recapture hub party
+BOOTED grp=37 map=5 pos=(22,32)
+  [PASS] successful_recall remembered teams survive real save and Continue
+  [PASS] successful_recall current party identity and condition survive independently
+  [PASS] successful_recall storage survives real save and Continue
+  [PASS] successful_recall active campaign survives
+  [PASS] successful_recall recovery survives
+  [PASS] successful recall save and reload
+  shot RegionalTravel_20_pair_out_11_confirm
+  [PASS] pair 1 to 1 departs normally
+  shot RegionalTravel_21_pair_1_2_team
+  shot RegionalTravel_22_pair_1_2_arrival
+  shot RegionalTravel_23_pair_1_2_confirm
+  [PASS] pair 1 to 2 uses selected arrival -- 77/0 (7,7)
+  [PASS] pair 1 to 2 claims destination campaign
+  [PASS] pair 1 to 2 preserves shared individual
+  [PASS] pair 1 to 2 does not heal
+  [PASS] pair 1 to 2 does not recapture hub party
+  shot RegionalTravel_24_pair_out_12_confirm
+  [PASS] pair 1 to 2 departs normally
+  shot RegionalTravel_25_reset_source_13_team
+  shot RegionalTravel_26_reset_source_13_arrival
+  shot RegionalTravel_27_reset_source_13_confirm
+  [PASS] return to pair source 1 -- 37/5 (22,32)
+  shot RegionalTravel_28_reset_source_out_13_confirm
+  [PASS] capture pair source 1 -- 100/0 (16,4)
+  shot RegionalTravel_29_pair_1_3_team
+  shot RegionalTravel_30_pair_1_3_arrival
+  shot RegionalTravel_31_pair_1_3_confirm
+  [PASS] pair 1 to 3 uses selected arrival -- 9/9 (11,14)
+  [PASS] pair 1 to 3 claims destination campaign
+  [PASS] pair 1 to 3 preserves shared individual
+  [PASS] pair 1 to 3 does not heal
+  [PASS] pair 1 to 3 does not recapture hub party
+  shot RegionalTravel_32_pair_out_13_confirm
+  [PASS] pair 1 to 3 departs normally
+  shot RegionalTravel_33_source_2_team
+  shot RegionalTravel_34_source_2_arrival
+  shot RegionalTravel_35_source_2_confirm
+  [PASS] enter source campaign 2 -- 84/23 (16,26)
+  shot RegionalTravel_36_source_out_2_confirm
+  [PASS] depart source campaign 2 -- 100/0 (16,4)
+  shot RegionalTravel_37_pair_2_1_team
+  shot RegionalTravel_38_pair_2_1_arrival
+  shot RegionalTravel_39_pair_2_1_confirm
+  [PASS] pair 2 to 1 uses selected arrival -- 39/4 (6,7)
+  [PASS] pair 2 to 1 claims destination campaign
+  [PASS] pair 2 to 1 preserves shared individual
+  [PASS] pair 2 to 1 does not heal
+  [PASS] pair 2 to 1 does not recapture hub party
+  shot RegionalTravel_40_pair_out_21_confirm
+  [PASS] pair 2 to 1 departs normally
+  shot RegionalTravel_41_reset_source_22_team
+  shot RegionalTravel_42_reset_source_22_arrival
+  shot RegionalTravel_43_reset_source_22_confirm
+  [PASS] return to pair source 2 -- 84/23 (16,26)
+  shot RegionalTravel_44_reset_source_out_22_confirm
+  [PASS] capture pair source 2 -- 100/0 (16,4)
+  shot RegionalTravel_45_pair_2_2_team
+  shot RegionalTravel_46_pair_2_2_arrival
+  shot RegionalTravel_47_pair_2_2_confirm
+  [PASS] pair 2 to 2 uses selected arrival -- 84/23 (16,26)
+  [PASS] pair 2 to 2 claims destination campaign
+  [PASS] pair 2 to 2 preserves shared individual
+  [PASS] pair 2 to 2 does not heal
+  [PASS] pair 2 to 2 does not recapture hub party
+  shot RegionalTravel_48_pair_out_22_confirm
+  [PASS] pair 2 to 2 departs normally
+  shot RegionalTravel_49_pair_2_3_team
+  shot RegionalTravel_50_pair_2_3_arrival
+  shot RegionalTravel_51_pair_2_3_confirm
+  [PASS] pair 2 to 3 uses selected arrival -- 2/2 (7,7)
+  [PASS] pair 2 to 3 claims destination campaign
+  [PASS] pair 2 to 3 preserves shared individual
+  [PASS] pair 2 to 3 does not heal
+  [PASS] pair 2 to 3 does not recapture hub party
+  shot RegionalTravel_52_pair_out_23_confirm
+  [PASS] pair 2 to 3 departs normally
+  shot RegionalTravel_53_source_3_team
+  shot RegionalTravel_54_source_3_arrival
+  shot RegionalTravel_55_source_3_confirm
+  [PASS] enter source campaign 3 -- 9/9 (11,14)
+  shot RegionalTravel_56_source_out_3_confirm
+  [PASS] depart source campaign 3 -- 100/0 (16,4)
+  shot RegionalTravel_57_pair_3_1_team
+  shot RegionalTravel_58_pair_3_1_arrival
+  shot RegionalTravel_59_pair_3_1_confirm
+  [PASS] pair 3 to 1 uses selected arrival -- 37/5 (22,32)
+  [PASS] pair 3 to 1 claims destination campaign
+  [PASS] pair 3 to 1 preserves shared individual
+  [PASS] pair 3 to 1 does not heal
+  [PASS] pair 3 to 1 does not recapture hub party
+  shot RegionalTravel_60_pair_out_31_confirm
+  [PASS] pair 3 to 1 departs normally
+  shot RegionalTravel_61_reset_source_32_team
+  shot RegionalTravel_62_reset_source_32_arrival
+  shot RegionalTravel_63_reset_source_32_confirm
+  [PASS] return to pair source 3 -- 9/9 (11,14)
+  shot RegionalTravel_64_reset_source_out_32_confirm
+  [PASS] capture pair source 3 -- 100/0 (16,4)
+  shot RegionalTravel_65_pair_3_2_team
+  shot RegionalTravel_66_pair_3_2_arrival
+  shot RegionalTravel_67_pair_3_2_confirm
+  [PASS] pair 3 to 2 uses selected arrival -- 77/0 (7,7)
+  [PASS] pair 3 to 2 claims destination campaign
+  [PASS] pair 3 to 2 preserves shared individual
+  [PASS] pair 3 to 2 does not heal
+  [PASS] pair 3 to 2 does not recapture hub party
+  shot RegionalTravel_68_pair_out_32_confirm
+  [PASS] pair 3 to 2 departs normally
+  shot RegionalTravel_69_reset_source_33_team
+  shot RegionalTravel_70_reset_source_33_arrival
+  shot RegionalTravel_71_reset_source_33_confirm
+  [PASS] return to pair source 3 -- 9/9 (11,14)
+  shot RegionalTravel_72_reset_source_out_33_confirm
+  [PASS] capture pair source 3 -- 100/0 (16,4)
+  shot RegionalTravel_73_pair_3_3_team
+  shot RegionalTravel_74_pair_3_3_arrival
+  shot RegionalTravel_75_pair_3_3_confirm
+  [PASS] pair 3 to 3 uses selected arrival -- 9/9 (11,14)
+  [PASS] pair 3 to 3 claims destination campaign
+  [PASS] pair 3 to 3 preserves shared individual
+  [PASS] pair 3 to 3 does not heal
+  [PASS] pair 3 to 3 does not recapture hub party
+  shot RegionalTravel_76_pair_out_33_confirm
+  [PASS] pair 3 to 3 departs normally
+  [PASS] open mature gate for cancellation
+  shot RegionalTravel_77_cancel_team
+  [PASS] select regional team before cancel
+  shot RegionalTravel_78_cancel_destination
+  [PASS] cancel at destination choice
+  [PASS] canceled preview preserves party PC memory campaign destination and recovery -- unchanged
+BOOTED grp=100 map=0 pos=(16,3)
+  [PASS] canceled_preview remembered teams survive real save and Continue
+  [PASS] canceled_preview current party identity and condition survive independently
+  [PASS] canceled_preview storage survives real save and Continue
+  [PASS] canceled_preview active campaign survives
+  [PASS] canceled_preview recovery survives
+  [PASS] canceled preview save and reload
+  [PASS] fixture creates a distinct second current individual
+  shot RegionalTravel_79_two_members_team
+  shot RegionalTravel_80_two_members_arrival
+  shot RegionalTravel_81_two_members_confirm
+  [PASS] keep current two-member party into Johto
+  shot RegionalTravel_82_two_members_out_confirm
+  [PASS] actual departure remembers two members
+  [PASS] removed-member prerequisite does not edit remembered lineup
+  shot RegionalTravel_83_partial_recall_team
+  shot RegionalTravel_84_partial_recall_arrival
+  shot RegionalTravel_85_partial_recall_partial
+  shot RegionalTravel_86_partial_recall_confirm
+  [PASS] partial recall requires and accepts explicit confirmation -- 77/0 (7,7)
+  [PASS] partial recall carries only the available actual individual
+  [PASS] partial recall does not prematurely replace remembered lineup
+BOOTED grp=77 map=0 pos=(7,7)
+  [PASS] partial_recall remembered teams survive real save and Continue
+  [PASS] partial_recall current party identity and condition survive independently
+  [PASS] partial_recall storage survives real save and Continue
+  [PASS] partial_recall active campaign survives
+  [PASS] partial_recall recovery survives
+  [PASS] partial recall save and reload
+  [PASS] forced-loss battle started after resume
+  shot RegionalTravel_87_whiteout_after_resume
+  [PASS] forced loss returns to resumed region's Center -- 77/0 (7,4)
+  [PASS] forced whiteout after Center resume
+  [PASS] ferry prerequisite has S.S.TICKET
+  WARP maiden_port ok (8,10)
+  [PASS] maiden voyage setup reaches Olivine port
+  [PASS] walk to actual boarding sailor
+  shot RegionalTravel_88_maiden_accept
+  [PASS] accept maiden boarding confirmation
+  [PASS] maiden voyage boards the actual ship -- 95/0 (29,3)
+  [PASS] boarding captures Johto before onboard activity
+  [PASS] approach actual ship exit sailor
+  [PASS] actual disembark reaches Vermilion port -- 43/2 (8,15)
+  [PASS] disembark does not recapture changed onboard party
+  [PASS] ferry carries current party into Kanto
+  [PASS] walk to Vermilion return sailor
+  shot RegionalTravel_89_return_accept
+  [PASS] accept actual return ferry
+  [PASS] return ferry uses Olivine port -- 88/8 (8,16)
+  [PASS] return boarding records Kanto and carries party
+  [PASS] reach Olivine board after maiden voyage
+  shot RegionalTravel_90_frontier_board
+  [PASS] select real Frontier voyage
+  [PASS] Frontier ferry arrives at normal dock -- 26/4 (20,67)
+  [PASS] Johto departure is recorded before Frontier
+  [PASS] Frontier party change is distinct from departure memory
+  [PASS] walk to Frontier reception entrance
+  [PASS] enter actual Frontier reception -- 26/50 (4,13)
+  [PASS] walk through Frontier reception
+  [PASS] leave actual Frontier reception -- 26/4 (26,61)
+  [PASS] walk to actual Frontier hub shuttle
+  shot RegionalTravel_91_frontier_shuttle_accept
+  [PASS] accept neutral hub shuttle
+  [PASS] neutral shuttle reaches World Transit -- 100/0 (16,4)
+  [PASS] neutral shuttle does not overwrite Johto team
+  shot RegionalTravel_92_frontier_onward_hoenn_team
+  shot RegionalTravel_93_frontier_onward_hoenn_arrival
+  shot RegionalTravel_94_frontier_onward_hoenn_confirm
+  [PASS] Frontier to hub to Hoenn keeps the current party
+  [PASS] onward travel still preserves Johto source memory
+  [PASS] ferries and neutral Frontier isolation
+  shot RegionalTravel_95_special_gate_start_confirm
+  shot RegionalTravel_96_cianwood_wrong_campaign_badge_team
+  shot RegionalTravel_97_cianwood_wrong_campaign_badge_arrival
+  shot RegionalTravel_98_cianwood_wrong_campaign_badge_confirm
+  [PASS] cianwood_wrong_campaign_badge uses standard fallback -- 84/23 (16,26)
+  [PASS] cianwood_wrong_campaign_badge keeps historical checkpoint
+  shot RegionalTravel_99_cianwood_wrong_campaign_badge_out_confirm
+  shot RegionalTravel_100_cianwood_destination_badge_team
+  shot RegionalTravel_101_cianwood_destination_badge_arrival
+  shot RegionalTravel_102_cianwood_destination_badge_confirm
+  [PASS] cianwood_destination_badge uses remembered Center -- 90/4 (7,7)
+  [PASS] cianwood_destination_badge keeps historical checkpoint
+  shot RegionalTravel_103_cianwood_destination_badge_out_confirm
+  shot RegionalTravel_104_cianwood_current_party_cannot_escape_team
+  shot RegionalTravel_105_cianwood_current_party_cannot_escape_arrival
+  shot RegionalTravel_106_cianwood_current_party_cannot_escape_confirm
+  [PASS] cianwood_current_party_cannot_escape uses standard fallback -- 84/23 (16,26)
+  [PASS] cianwood_current_party_cannot_escape keeps historical checkpoint
+  shot RegionalTravel_107_cianwood_current_party_cannot_escape_out_confirm
+  shot RegionalTravel_108_cianwood_recalled_party_can_escape_team
+  shot RegionalTravel_109_cianwood_recalled_party_can_escape_arrival
+  shot RegionalTravel_110_cianwood_recalled_party_can_escape_confirm
+  [PASS] cianwood_recalled_party_can_escape uses remembered Center -- 90/4 (7,7)
+  [PASS] cianwood_recalled_party_can_escape keeps historical checkpoint
+  shot RegionalTravel_111_cianwood_recalled_party_can_escape_out_confirm
+  [PASS] checkpoint access used recalled individual
+  shot RegionalTravel_112_sootopolis_pending_scene_team
+  shot RegionalTravel_113_sootopolis_pending_scene_arrival
+  shot RegionalTravel_114_sootopolis_pending_scene_confirm
+  [PASS] sootopolis_pending_scene uses standard fallback -- 9/9 (11,14)
+  [PASS] sootopolis_pending_scene keeps historical checkpoint
+  shot RegionalTravel_115_sootopolis_pending_scene_out_confirm
+  shot RegionalTravel_116_sootopolis_completed_scene_team
+  shot RegionalTravel_117_sootopolis_completed_scene_arrival
+  shot RegionalTravel_118_sootopolis_completed_scene_confirm
+  [PASS] sootopolis_completed_scene uses remembered Center -- 15/2 (7,7)
+  [PASS] sootopolis_completed_scene keeps historical checkpoint
+  shot RegionalTravel_119_sootopolis_completed_scene_out_confirm
+  shot RegionalTravel_120_sevii_without_network_team
+  shot RegionalTravel_121_sevii_without_network_arrival
+  shot RegionalTravel_122_sevii_without_network_confirm
+  [PASS] sevii_without_network uses standard fallback -- 37/5 (22,32)
+  [PASS] sevii_without_network keeps historical checkpoint
+  shot RegionalTravel_123_sevii_without_network_out_confirm
+  shot RegionalTravel_124_sevii_network_ready_team
+  shot RegionalTravel_125_sevii_network_ready_arrival
+  shot RegionalTravel_126_sevii_network_ready_confirm
+  [PASS] sevii_network_ready uses remembered Center -- 65/2 (7,7)
+  [PASS] sevii_network_ready keeps historical checkpoint
+  shot RegionalTravel_127_sevii_network_ready_out_confirm
+  shot RegionalTravel_128_league_missing_badges_team
+  shot RegionalTravel_129_league_missing_badges_arrival
+  shot RegionalTravel_130_league_missing_badges_confirm
+  [PASS] league_missing_badges uses standard fallback -- 37/5 (22,32)
+  [PASS] league_missing_badges keeps historical checkpoint
+  shot RegionalTravel_131_league_missing_badges_out_confirm
+  shot RegionalTravel_132_league_admitted_team
+  shot RegionalTravel_133_league_admitted_arrival
+  shot RegionalTravel_134_league_admitted_confirm
+  [PASS] league_admitted uses remembered Center -- 47/0 (11,15)
+  [PASS] league_admitted keeps historical checkpoint
+  shot RegionalTravel_135_league_admitted_out_confirm
+  shot RegionalTravel_136_kanto_league_without_water_or_flight_team
+  shot RegionalTravel_137_kanto_league_without_water_or_flight_arrival
+  shot RegionalTravel_138_kanto_league_without_water_or_flight_confirm
+  [PASS] kanto_league_without_water_or_flight uses standard fallback -- 37/5 (22,32)
+  [PASS] kanto_league_without_water_or_flight keeps historical checkpoint
+  shot RegionalTravel_139_kanto_league_without_water_or_flight_out_confirm
+  shot RegionalTravel_140_hoenn_league_without_water_or_flight_team
+  shot RegionalTravel_141_hoenn_league_without_water_or_flight_arrival
+  shot RegionalTravel_142_hoenn_league_without_water_or_flight_confirm
+  [PASS] hoenn_league_without_water_or_flight uses standard fallback -- 9/9 (11,14)
+  [PASS] hoenn_league_without_water_or_flight keeps historical checkpoint
+  shot RegionalTravel_143_hoenn_league_without_water_or_flight_out_confirm
+  shot RegionalTravel_144_hoenn_league_with_flight_team
+  shot RegionalTravel_145_hoenn_league_with_flight_arrival
+  shot RegionalTravel_146_hoenn_league_with_flight_confirm
+  [PASS] hoenn_league_with_flight uses remembered Center -- 16/10 (9,10)
+  [PASS] hoenn_league_with_flight keeps historical checkpoint
+  shot RegionalTravel_147_hoenn_league_with_flight_out_confirm
+  [PASS] Hoenn League Hub Pass exit records party
+  shot RegionalTravel_148_silver_guard_closed_team
+  shot RegionalTravel_149_silver_guard_closed_arrival
+  shot RegionalTravel_150_silver_guard_closed_confirm
+  [PASS] silver_guard_closed uses standard fallback -- 84/23 (16,26)
+  [PASS] silver_guard_closed keeps historical checkpoint
+  shot RegionalTravel_151_silver_guard_closed_out_confirm
+  shot RegionalTravel_152_silver_guard_open_team
+  shot RegionalTravel_153_silver_guard_open_arrival
+  shot RegionalTravel_154_silver_guard_open_confirm
+  [PASS] silver_guard_open uses remembered Center -- 97/9 (7,7)
+  [PASS] silver_guard_open keeps historical checkpoint
+  shot RegionalTravel_155_silver_guard_open_out_confirm
+  [PASS] special checkpoint gates through actual hub choices
+  WARP tidal_direct_hub ok (11,14)
+  shot RegionalTravel_156_tidal_accept_direct_hub
+  [PASS] actual Slateport hub entry reaches World Transit -- 100/0 (16,4)
+  [PASS] actual Slateport hub entry captures Hoenn ordered party
+  WARP tidal_frontier_departure ok (11,14)
+  shot RegionalTravel_157_tidal_decline_hub
+  shot RegionalTravel_158_tidal_select_frontier
+  shot RegionalTravel_159_tidal_confirm_frontier
+  [PASS] actual S.S. Tidal voyage uses normal Frontier dock -- 26/4 (19,67)
+  [PASS] accepted S.S. Tidal boarding captures changed Hoenn party
+  [PASS] S.S. Tidal keeps Hoenn campaign ownership
+  shot RegionalTravel_160_tidal_neutral_departure_confirm
+  [PASS] Hub Pass from neutral Frontier returns normally
+  [PASS] neutral return cannot replace S.S. Tidal departure memory
+  [PASS] S.S. Tidal and direct harbor entry
+VERDICT RegionalTravel: 225/225 PASS
+case-result: passed RegionalTravel assertions=225 elapsed=121.938s

@@ -1,0 +1,15 @@
+case-dir: /mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/Refuse_original_v15-wrt3teq6
+case: Refuse_original_v15
+rom: 79A5BE01EB59E32DA2E8396E3E7B2BA5
+fixture: {'path': '/mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/original-v15-story.sav', 'sha256': 'b6b30cdf27966e16ac4859bb5f68a9484a5aaf3ee7996723c1ccf9a23dfad6b4', 'validation': 'pinned legacy SHA256'}
+timeout: 300s
+  [PASS] main menu reached
+  [PASS] Continue unavailable
+  boot: cleared an on-arrival scene in 24 B presses
+BOOTED grp=100 map=0 pos=(16,4)
+  [PASS] new game starts from refused fixture
+  [PASS] correct refusal reason -- reason=1
+  [PASS] new game stamps version 16
+  [PASS] new game stamps AMND -- AMND
+VERDICT Refuse_original_v15: 6/6 PASS
+case-result: passed Refuse_original_v15 assertions=6 elapsed=4.654s
