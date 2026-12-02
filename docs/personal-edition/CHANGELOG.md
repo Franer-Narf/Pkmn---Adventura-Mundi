@@ -47,3 +47,7 @@ Rama local de 1.1; v16 y marca `AMND` añadidas al final de SaveBlock2, verifica
 ## 2026-12-02 — 1.1, reanudación y checkpoint WIP de validación
 
 Build propio incremental terminado; `SavePatch.py --check`, pruebas de guardado/Continue, viajes, PC/huevo, cortes, rechazo de variantes incompatibles y recuperación de slot pasaron en los escenarios documentados. Se corrigieron `src/start_menu.c` y `src/save_dialog.c` para exigir aviso adicional de sobrescritura de partida rechazada, y se añadieron pruebas Lua de rechazo, recuperación y confirmación; `NativeRunner.py` fijó por hash una fixture v15 auténtica y otra v14 derivada. Build final código 0, ROM SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`; Makefile restaurado. Evidencia y artefactos conservados. 1.1 permanece WIP por pruebas imprescindibles pendientes; sin cambios de 1.2 ni publicación.
+
+## 2026-12-03 — 1.1, validaciones de persistencia (en curso)
+
+Se reparó únicamente el inspector de `SavePatch.py` añadiendo offsets de warps de SaveBlock1; `--check` e inspección v16/v15 pasaron. Se creó una fixture desechable con objetos, correo e identidades regionales no triviales y una prueba Lua dirigida: guardado, reinicio y Continue 13/13, con postflight de flash. El filtro `test/save.c` se interrumpió antes de ejecutar casos; sin resultado. Makefile restaurado y objetos conservados. No hay ROM nueva, modificación de structs, investigación de sistemas posteriores ni inicio de 1.2.

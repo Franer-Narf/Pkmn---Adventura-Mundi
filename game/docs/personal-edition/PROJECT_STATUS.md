@@ -1,5 +1,45 @@
 # Estado del proyecto — subtarea 1.1, checkpoint WIP de validación
 
+## Cierre prioritario WIP — 2026-12-03
+
+**1.1 sigue abierta.** Se interrumpieron de forma controlada los dos intentos filtrados de `make check TESTS=test/save.c` antes de ejecutar casos (código 2); el primero recompilaba todos los tests de combate, el segundo usó `TEST_SRCS` mínimo. Ambos logs y objetos útiles se conservan. No hay veredicto de `test/save.c`. El proceso terminó, Makefile fue restaurado byte a byte (`git diff -- game/Makefile` vacío); ROM/ELF/mapa y bundle siguen siendo los del build válido anterior, ROM SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`.
+
+**Conseguido desde el checkpoint:** `SavePatch.py --check` e inspector CLI v16/v15, código 0 tras añadir cinco offsets de warp; `SavePayloadPersistence.lua` 13/13 con Potion ×7 en PC, Potion ×9 en bolsa, correo no vacío y 11 identidades regionales, guardado en slot alterno y Continue tras reinicio. Postflight de flash confirma contador 5→6 y campos. Primer intento de guion 11/13 y ambas compilaciones interrumpidas se conservan, sin contarlos como aprobación. Fixture v14 auténtica ausente; la propuesta de aceptación alternativa en `SAVE_COMPATIBILITY.md` requiere autorización. No se repitieron builds de ROM, ABI, 50 cortes, recuperación ni rechazos ya pasados. No se inició 1.2.
+
+**Git:** repositorio integrado en la raíz, rama local `phase1-1-save-contract` desde `b30a4626dd10760b46f884047d74dcbd4b4e7962`; el commit del antiguo submódulo `25ceea8da3e9980a1944232bcab85c36e5e7e06f` consta como gitlink del commit raíz `55d625d9`. Etiqueta de entrada `adventura-1.1-wip-validation-20261202-integrated`; checkpoint de esta pasada: etiqueta local WIP `adventura-1.1-wip-20261203` (commit exacto: `git rev-parse adventura-1.1-wip-20261203`). Sin publicación. Código modificado: solo `game/test/overworld/SavePatch.py` y nueva prueba `game/test/overworld/lua/SavePayloadPersistence.lua`; documentos vivos actualizados en raíz y `game/`. Logs y fixtures nuevos permanecen locales, fuera del commit.
+
+**Reanudación concreta:** comprobar `git status --short --branch`, `git rev-parse HEAD`, `git tag --points-at HEAD` y el log `game/docs/personal-edition/phase1-1-test-save-directed-slim.log`. Continuar *solo* la compilación/ejecución filtrada de `test/save.c`, aprovechando `game/build/emerald-test/` sin `make clean`. Desde `game/` en PowerShell, guardar bytes de Makefile, cambiar temporalmente únicamente la línea `PW_VERSION := $(shell test ...` por `PW_VERSION := adventura-1.1`, ejecutar `wsl.exe -d Ubuntu -- bash -lc 'make check -j8 TESTS=test/save.c TEST_SRCS="test/save.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c" > docs/personal-edition/phase1-1-test-save-resume.log 2>&1'`, y restaurar siempre los bytes originales en `finally`. El comando completo se conserva inmediatamente debajo. Verificar código de salida, casos ejecutados y `git diff -- game/Makefile` vacío. No repetir pruebas exitosas. Luego decidir sobre la v14 auténtica o solicitar aprobación expresa de la cobertura alternativa; solo entonces valorar etiqueta estable.
+
+
+Desde `game/` en PowerShell, para reanudar el filtro pendiente sin limpiar objetos:
+
+```powershell
+$path = (Resolve-Path 'Makefile').Path
+$original = [System.IO.File]::ReadAllBytes($path)
+try {
+    $s = [System.Text.Encoding]::UTF8.GetString($original)
+    $m = [regex]::Matches($s, '(?m)^PW_VERSION := \$\(shell test [^\r\n]*(?:\r?\n)?')
+    if ($m.Count -ne 1) { throw "PW_VERSION lines=$($m.Count)" }
+    $patched = $s.Remove($m[0].Index, $m[0].Length).Insert($m[0].Index, "PW_VERSION := adventura-1.1`n")
+    [System.IO.File]::WriteAllText($path, $patched, [System.Text.UTF8Encoding]::new($false))
+    wsl.exe -d Ubuntu -- bash -lc 'make check -j8 TESTS=test/save.c TEST_SRCS="test/save.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c" > docs/personal-edition/phase1-1-test-save-resume.log 2>&1'
+    $testExit = $LASTEXITCODE
+} finally {
+    [System.IO.File]::WriteAllBytes($path, $original)
+}
+git -C .. diff -- game/Makefile
+Write-Output "DIRECTED_TEST_EXIT=$testExit"
+```
+
+## Reanudación vigente — 2026-12-03 (1.1 en validación)
+
+- El repositorio Git fue integrado en la raíz entre sesiones: `main`/`b30a4626dd10760b46f884047d74dcbd4b4e7962` contiene el árbol del antiguo submódulo fijado en `25ceea8da3e9980a1944232bcab85c36e5e7e06f` (gitlink del commit raíz `55d625d9`). La rama local `phase1-1-save-contract` y la etiqueta **WIP integrada** `adventura-1.1-wip-validation-20261202-integrated` parten de `b30a4626`; el objeto/tag del submódulo ya no está en `.git`. Sin publicación. Las afirmaciones antiguas sobre `game/.git` son históricas.
+- La v3.3 sigue vigente; solo 1.1 está autorizada. Código funcional, layout, ROM/ELF/mapa y bundle de la pasada anterior no se modificaron ni recompilaron en esta reanudación. `RegionalTravelSave.teams[3]` sigue intacto.
+- `test/overworld/SavePatch.py` recibió los cinco offsets `SaveBlock1` que faltaban para el inspector. `--check` e inspección CLI de una partida v16 y una v15 original terminaron con código 0; logs `phase1-1-savepatch-recheck.log` y `phase1-1-savepatch-inspector.log`. No se repitió la sonda ABI 44/44, pues no cambió ningún struct.
+- Prueba nueva `SavePayloadPersistence.lua`: fixture desechable derivada del guardado propio de `RegionalTravelStorage` con Potion ×7 en PC, Potion ×9 en bolsa, correo no vacío y 11 identidades regionales no nulas. Guardó en slot alterno y, tras reinicio/Continue, pasó **13/13** aserciones de persistencia (`phase1-1-save-payload-persistence2.log`). La clave de cifrado cambió al guardar; la cantidad de bolsa se comparó descifrada. El primer intento 11/13 no había completado el diálogo de guardar; log conservado, no se cuenta como aprobado. Base y variante están en `phase1-1-fixtures/`, con hashes en `TEST_PLAN.md`.
+- El primer `make check -j8 TESTS=test/save.c` se interrumpió controladamente (código 2) antes de ejecutar casos porque recompilaba todos los tests de combate; log `phase1-1-test-save-directed.log`, objetos útiles conservados y Makefile restaurado. El segundo intento con `TEST_SRCS` mínimo también se interrumpió por indicación del usuario (código 2) antes de ejecutar casos; log `phase1-1-test-save-directed-slim.log`. Makefile restaurado. **No hay veredicto.** No se lanzó la suite de combate.
+- No se encontró una fixture v14 auténtica en `docs/`, `game/test/overworld/lua/fixtures/` ni en los tres archivos de evidencia Fase 0. La fixture v14 derivada de una v15 auténtica comprueba el rechazo por versión y ausencia de escritura, pero no demuestra todas las diferencias de layout de un escritor v14 real. La propuesta de aceptación alternativa está en `SAVE_COMPATIBILITY.md`; no cerrar 1.1 sin autorización si continúa ausente.
+
 ## Estado vigente — 2026-12-02
 
 - **Norma:** v3.3 (`v3.3/DESIGN_MASTER.md`), sin cambios. Solo está autorizada la implementación 1.1; 1.2 no iniciada.
