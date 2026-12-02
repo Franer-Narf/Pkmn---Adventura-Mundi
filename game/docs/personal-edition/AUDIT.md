@@ -1,0 +1,160 @@
+# Auditoría y matriz de trazabilidad — Fase 0
+
+**Vigencia:** la matriz y los subrequisitos originales de este informe describen la auditoría histórica de v3.1 y el motor base. La especificación operativa es [v3.3](v3.3/DESIGN_MASTER.md); su texto RF-01–37 y la comparación literal están en [TRACEABILITY](v3.3/TRACEABILITY.md). Las pruebas de la base conservan su resultado, sin demostrar los requisitos nuevos.
+
+Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `phase0-audit`. Fuente de diseño: `DESIGN_MASTER.md` v3.1. Se inspeccionó código, se ejecutaron validadores de fuente y se compiló una ROM de referencia en Ubuntu. Aún no se ha probado manualmente ninguna campaña ni partida; ningún requisito se declara funcionalmente superado. La tabla siguiente conserva los 37 textos literales como índice; la evidencia, subidentificadores, riesgos y pruebas figuran a continuación.
+
+| ID | Requisito original | Bloque principal | Validación dinámica |
+|---|---|---|---|
+| RF-01 | Huevo inicial de Latios o Latias según el protagonista, con IV perfectos y EV máximos repartidos equitativamente. | [STARTER_EGG.md](historico/v3.1/STARTER_EGG.md) | Sin auditar |
+| RF-02 | Exclusión completa del contenido jugable y narrativo de Arceus. | [ARCEUS_EXCLUSION.md](historico/v3.1/ARCEUS_EXCLUSION.md) | Sin auditar |
+| RF-03 | Kanto, Johto y Hoenn completas. | [REGIONS.md](historico/v3.1/REGIONS.md) | Parcial: inicios de las tres campañas |
+| RF-04 | Conservar exactamente el mismo equipo al cambiar de región. | [GLOBAL_TEAM.md](historico/v3.1/GLOBAL_TEAM.md) | Base probada parcialmente; comportamiento divergente documentado |
+| RF-05 | Elegir cualquier Pokémon del equipo como acompañante. | [FOLLOWERS.md](historico/v3.1/FOLLOWERS.md) | Sin auditar |
+| RF-06 | Monturas terrestres, acuáticas y aéreas para todas las especies apropiadas. | [MOUNTS.md](historico/v3.1/MOUNTS.md) | Sin auditar |
+| RF-07 | Experiencia para todo el equipo. | [DIFFICULTY.md](historico/v3.1/DIFFICULTY.md) | Sin auditar |
+| RF-08 | Multiplicador de experiencia configurable. | [DIFFICULTY.md](historico/v3.1/DIFFICULTY.md) | Sin auditar |
+| RF-09 | Dificultad modificable durante la partida. | [DIFFICULTY.md](historico/v3.1/DIFFICULTY.md) | Sin auditar |
+| RF-10 | Escalado aleatorio de entrenadores. | [DIFFICULTY.md](historico/v3.1/DIFFICULTY.md) | Sin auditar |
+| RF-11 | Vivienda comprable, limitada a una propiedad residencial. | [HOUSING.md](historico/v3.1/HOUSING.md) | Sin auditar |
+| RF-12 | Bases secretas en cuevas y árboles. | [HOUSING.md](historico/v3.1/HOUSING.md) | Sin auditar |
+| RF-13 | Cama y PC en la vivienda. | [HOUSING.md](historico/v3.1/HOUSING.md) | Sin auditar |
+| RF-14 | Sprites personalizados del protagonista. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
+| RF-15 | Pokédex completamente obtenible sin ayuda externa. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Sin auditar |
+| RF-16 | Postgame con entrenadores generados proceduralmente. | [POSTGAME.md](historico/v3.1/POSTGAME.md) | Sin auditar |
+| RF-17 | Revanchas ilimitadas mediante Buscapelea. | [REMATCHES.md](historico/v3.1/REMATCHES.md) | Sin auditar |
+| RF-18 | Traducción completa al español. | [TRANSLATION.md](historico/v3.1/TRANSLATION.md) | Sin auditar |
+| RF-19 | Arquitectura preparada para futuras regiones. | [REGIONS.md](historico/v3.1/REGIONS.md) | Sin auditar |
+| RF-20 | Habilidades de campo independientes de los movimientos de combate. | [FIELD_MOVES.md](historico/v3.1/FIELD_MOVES.md) | Sin auditar |
+| RF-21 | Escalado salvaje según etapa evolutiva. | [WILD_ENCOUNTERS.md](historico/v3.1/WILD_ENCOUNTERS.md) | Sin auditar |
+| RF-22 | Acariciar y alimentar a los Pokémon. | [FOLLOWERS.md](historico/v3.1/FOLLOWERS.md) | Sin auditar |
+| RF-23 | Reacciones del acompañante según amistad y entorno. | [FOLLOWERS.md](historico/v3.1/FOLLOWERS.md) | Sin auditar |
+| RF-24 | Hasta seis Pokémon viviendo libremente dentro de la propiedad. | [RESIDENT_POKEMON.md](historico/v3.1/RESIDENT_POKEMON.md) | Sin auditar |
+| RF-25 | Jardín propio y cultivo de bayas. | [GARDENING.md](historico/v3.1/GARDENING.md) | Sin auditar |
+| RF-26 | Banco y cuenta de ahorros con intereses diarios. | [BANKING.md](historico/v3.1/BANKING.md) | Sin auditar |
+| RF-27 | Entrenamiento de EV en instalaciones propias mediante tiempo. | [EV_TRAINING.md](historico/v3.1/EV_TRAINING.md) | Sin auditar |
+| RF-28 | Ciclo de día y noche. | [TIME_SYSTEM.md](historico/v3.1/TIME_SYSTEM.md) | Sin auditar |
+| RF-29 | Estaciones del año de siete días reales. | [WEATHER_AND_SEASONS.md](historico/v3.1/WEATHER_AND_SEASONS.md) | Sin auditar |
+| RF-30 | Clima dinámico con efectos ambientales, de combate, cultivo y comportamiento. | [WEATHER_AND_SEASONS.md](historico/v3.1/WEATHER_AND_SEASONS.md) | Sin auditar |
+| RF-31 | Torneos regionales diarios. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Sin auditar |
+| RF-32 | Campeonato mundial diario. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Sin auditar |
+| RF-33 | MT reutilizables. | [REUSABLE_TMS.md](historico/v3.1/REUSABLE_TMS.md) | Sin auditar |
+| RF-34 | Acceso remoto al PC mediante un objeto especial. | [REMOTE_PC.md](historico/v3.1/REMOTE_PC.md) | Sin auditar |
+| RF-35 | Personalización de ropa, pelo y accesorios. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
+| RF-36 | Pokédex con hábitats y métodos de evolución. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Sin auditar |
+| RF-37 | Crianza Pokémon en la propiedad. | [BREEDING.md](historico/v3.1/BREEDING.md) | Sin auditar |
+
+Todas las filas anteriores quedan «Sin auditar» **en ejecución de ROM**. La clasificación estática detallada sigue debajo. «Existente» solo significa que se localizó código o configuración; el cumplimiento completo exige pruebas en emulador y campañas.
+
+## Clasificación estática y subrequisitos RF-01 a RF-19
+
+Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; **M** modificación/implementación necesaria; **D** decisión pendiente. Los subidentificadores son estables y remiten al detalle normativo íntegro del bloque principal y del maestro. En toda fila queda pendiente la prueba indicada.
+
+| ID | Subidentificadores auditados | Clase | Evidencia concreta | Dependencia, riesgo y prueba pendiente |
+|---|---|---|---|---|
+| RF-01 | RF-01.a entrega única adicional según sexo e inicial regional; RF-01.b 31 IV/85 EV por atributo, neutra, amistad 191 si 255, habilidad y shiny natural; RF-01.c 100 pasos válidos, persistencia, Pokédex y excepción solo para este huevo; RF-01.d equipo/PC lleno | M+D | `src/starter_choose.c`, `src/egg_hatch.c:311`, `src/pokemon.c` | D-01/P-04; guardado y viajes. Probar ambos protagonistas, reinicios, equipo lleno y huevos ordinarios. |
+| RF-02 | RF-02.a especie/formas/Pokédex; RF-02.b encuentros, regalos, crianza, entrenadores y generadores; RF-02.c objetos, eventos, diálogos y creación; RF-02.d símbolos internos necesarios | P | `include/config/species_enabled.h:304` desactiva familia; `src/data/items.h` conserva Placas; `ValidateGen13.py` pasó | La búsqueda de símbolos no demuestra inaccesibilidad. Probar todas las rutas de adquisición y auditar textos. |
+| RF-03 | RF-03.a Kanto; RF-03.b Johto; RF-03.c Hoenn; RF-03.d ligas, historias y regresión | E | `Makefile` exige `ALL_REGIONS=1`; `src/regions.c`; `ValidateZoneStructure.py` pasó con UTF-8: 399/249/501 mapas, más 2 del hub | Mapa registrado no acredita campaña completa. Recorrer las tres con partidas desechables. |
+| RF-04 | RF-04.a conservar todos los datos individuales; RF-04.b sin duplicación/pérdida; RF-04.c progreso regional independiente e iniciales originales | P | `src/regional_travel.c` guarda equipos por región y ofrece `REGIONAL_TEAM_RECALL`; `src/region_switch.c:291,441` deposita el equipo en primera entrada | Conflicto con «exactamente el mismo equipo». Probar PC lleno, correo, huevos, seguidor y viajes. |
+| RF-05 | RF-05.a cualquier miembro no huevo; RF-05.b selección persistente en mapa/viaje/guardado; RF-05.c especies/formas, colisiones y eventos | E | `include/config/overworld.h:62`, `src/swsh_party_menu.c`, `src/event_object_movement.c`; `SaveBlock2.followerSlot` fijado por aserción | Probar formas, reordenación, cambio regional y límite de sprites. |
+| RF-06 | RF-06.a terrestre/acuática/aérea y Latios/Latias; RF-06.b menú, velocidad y gráficos; RF-06.c Surf/Cascada/Buceo/Vuelo tradicional; RF-06.d prohibición vuelo libre y restricciones | P | `src/field_player_avatar.c`, `src/field_move.c`; `FEATURES.md:226-239` declara Sky Charm con vuelo libre | Conflicto expreso con §7. Auditar especies, terreno, escenas y VRAM. |
+| RF-07 | RF-07.a EXP para todo el equipo; RF-07.b configuración y persistencia | E | `include/config/item.h:33`, `include/config/battle.h:26`; `FEATURES.md:261-268` indica Shared Exp desactivado por defecto | Probar combate, huevos, debilitados y cambio de opción. |
+| RF-08 | RF-08.a multiplicador 0,5/1/1,5/2; RF-08.b efecto y persistencia | E | `FEATURES.md:270-289` enumera Exp Rate; opciones y `src/battle_script_commands.c` por verificar | Comparar EXP real con escenarios fijos y guardar/cargar. |
+| RF-09 | RF-09.a dificultad mutable; RF-09.b escalado conmutable; RF-09.c media excluye huevos e incluye debilitados; RF-09.d Fácil/Experto y jefes pendientes | M+D | `FEATURES.md:261-268` declara ausencia de Hard Mode; `src/region_switch.c:62` solo sincroniza revanchas HARD | D-02; progresión y persistencia. |
+| RF-10 | RF-10.a Normal 85–110 % y Difícil 95–120 %; RF-10.b redondeo, 1–100 y sorteo independiente uniforme; RF-10.c una vez por combate y nuevo en revancha; RF-10.d especies argumentales, movimientos legales y media vacía | M+D | `src/trainer.c`, `src/battle_setup.c`, `src/battle_net.c`; no se halló la distribución aprobada | D-02 para jefes; pruebas estadísticas con semillas y regresión narrativa. |
+| RF-11 | RF-11.a vivienda piloto comprable; RF-11.b propiedad única, persistencia y mudanza segura; RF-11.c casa, decoración, jardín, residentes e instalaciones | M+D | `src/secret_base.c` es base secreta, no vivienda convencional; no se localizó controlador de propiedad | D-04; mapa, objetos y guardado. Probar compras repetidas y pertenencias. |
+| RF-12 | RF-12.a bases en cuevas/árboles; RF-12.b coexistencia con vivienda; RF-12.c decoración, colisiones y persistencia regional | P | `src/secret_base.c`, `data/scripts/secret_base.inc`, `include/secret_base.h` | Sistema presente, recuperación/coexistencia sin probar. |
+| RF-13 | RF-13.a cama cura equipo; RF-13.b PC global; RF-13.c acceso desde vivienda | M | `src/pokemon_storage_system.c` y scripts de centros son componentes existentes | Depende de RF-11/04; probar estado de equipo y cajas. |
+| RF-14 | RF-14.a sprites completos y colores; RF-14.b persistencia; RF-14.c caminar, correr, bici, monturas, Surf, Vuelo, combate y campo | E | `src/player_outfit.c`, `src/data/player_outfits/`; `FEATURES.md:304-310` enumera cuatro estilos y seis colores | Recorrer animaciones, sexo, mapa, combate y coste gráfico. |
+| RF-15 | RF-15.a distinguir especies implementadas/obtenibles/requeridas; RF-15.b evolución/ítems sin intercambio; RF-15.c legendarios fallidos recuperables; RF-15.d Arceus excluido | P | `POKEDEX.md`, `src/pokedex.c`, `src/data/pokemon/`; `FEATURES.md` afirma 404 obtenibles | 404 es afirmación documental, no censo probado; revisar rutas de obtención. |
+| RF-16 | RF-16.a Battle Net indefinida; RF-16.b equipos coherentes/legales/variados; RF-16.c dificultad y nivel 100; RF-16.d RNG reproducible y exclusiones | P | `src/battle_net.c:425-814`, `data/scripts/battle_net.inc` | La selección existente no acredita todo §22. Revisar pools, movimientos y premios. |
+| RF-17 | RF-17.a recarga 100 pasos persistente; RF-17.b 50 % independiente/visible y consumo sin respuestas; RF-17.c interiores/cuevas/gimnasios y derrotados; RF-17.d sin premios únicos y niveles nuevos; RF-17.e obtención/solicitudes/jefes | P+D | `src/vs_seeker.c:233`, `FEATURES.md:162-173` describe solo Kanto y 85 grupos | D-03; cobertura y probabilidad no demostradas. Pruebas con semillas y todos los contextos. |
+| RF-18 | RF-18.a diálogos/menús/mapas/combate; RF-18.b objetos, movimientos, habilidades y Pokédex; RF-18.c caracteres/anchos y exclusión narrativa | M | `data/text/`, `charmap.txt`; cadenas y `FEATURES.md` en inglés | Recursos traducidos requieren permisos; P-09. Validar todas las pantallas. |
+| RF-19 | RF-19.a configuración regional separada; RF-19.b sistemas globales compartidos; RF-19.c límites reales sin ROM ampliada | P | `src/regions.c`, `src/region_switch.c`, `src/regional_travel.c`; `RegionalTravelSave.teams[3]` | No ampliar regiones antes de medir ROM/memoria; revisar arreglos fijados a tres. |
+
+## Clasificación estática y subrequisitos RF-20 a RF-37
+
+| ID | Subidentificadores auditados | Clase | Evidencia concreta | Dependencia, riesgo y prueba pendiente |
+|---|---|---|---|---|
+| RF-20 | RF-20.a independencia de movimientos/PP; RF-20.b trece habilidades, tabla especie/forma y excepciones; RF-20.c desbloqueo, medalla, equipo, salud, mapa y selección; RF-20.d ficha y animaciones; RF-20.e Teletransporte seguro | P | `include/config/qol_field_moves.h:6-11`, `src/field_move.c`; Treparrocas desactivado en `include/config/overworld.h:14`, Torbellino por colisión en `data/scripts/field_move_scripts.inc:513` | Falta cobertura §8. Probar cada habilidad, región y restricción argumental. |
+| RF-21 | RF-21.a límites por etapa/forma/rama; RF-21.b media ajustada y 14 % exacto; RF-21.c ±1…±20 y redistribución del 86 %; RF-21.d hábitats/métodos/exclusiones | M | `src/wild_encounter.c`, `src/dexnav.c`, `src/overworld.c` | Distribución aprobada no localizada. Pruebas estadísticas y cobertura de encuentros visibles, hierba, cuevas, Surf, pesca y DexNav. |
+| RF-22 | RF-22.a acariciar/alimentar/consultar/reaccionar; RF-22.b bayas y amistad limitada; RF-22.c sin hambre/sed/deterioro no aprobado | M | `src/event_object_movement.c`, `src/berry.c`, `src/pokemon.c` son bases reutilizables | Evitar EXP de amistad ilimitada y estados persistentes innecesarios. |
+| RF-23 | RF-23.a amistad/especie/lugar/clima/hora/salud/entorno/sucesos; RF-23.b textos/animaciones sin interrupción repetitiva; RF-23.c persistencia del acompañante | M | `src/event_object_movement.c`, `src/rtc.c`, `src/field_weather.c` | Depende RF-05/28/30; presupuesto de sprites y texto. |
+| RF-24 | RF-24.a máximo seis e identidad íntegra; RF-24.b exclusividad equipo/PC/EV/crianza; RF-24.c recuperación/movimiento/comportamiento; RF-24.d venta/mudanza y plazas | M+D | `RegionalTravelSave` ya identifica Pokémon para viaje, no residentes; `src/pokemon_storage_system.c` | D-05; no reutilizar identidad sin revisar semántica y guardado. Probar transferencias sin duplicación. |
+| RF-25 | RF-25.a plantar/regar/cosechar/replantar; RF-25.b persistencia regional; RF-25.c tiempo/estación/clima; RF-25.d sin pérdida prolongada no aprobada | M+D | `src/berry.c`, `include/global.berry.h` | D-06; propiedad/RTC/guardado. Probar cambios de hora y cierre. |
+| RF-26 | RF-26.a saldo global separado y operaciones seguras; RF-26.b interés diario sin duplicar; RF-26.c límites/redondeo/periodos/fecha; RF-26.d sin préstamos/comisiones | M+D | `include/global.h` contiene dinero; `src/money.c`; no se identificó cuenta bancaria | D-07; desbordamiento, retroceso RTC y persistencia. |
+| RF-27 | RF-27.a seleccionar Pokémon/atributo/objetivo e informar límites/tiempo; RF-27.b sumar/restar EV con topes; RF-27.c asignación exclusiva; RF-27.d ritmo/coste/simultaneidad/offline | M+D | `src/pokemon.c`, `src/data/items.h` contienen EV y bayas; no instalación propia localizada | D-08; identidad, reloj, guardado. Probar no duplicación y límites. |
+| RF-28 | RF-28.a reloj y paletas/eventos; RF-28.b cultivos/acompañantes; RF-28.c historia y fallo RTC | P | `src/rtc.c`, `src/clock.c`, `include/config/overworld.h:93-98`; `FEATURES.md:241-252` declara día/noche | RTC falso desactivado; fallback no probado. |
+| RF-29 | RF-29.a cuatro estaciones de 7 días reales y ciclo 28; RF-29.b coherencia regional/efectos; RF-29.c sin cambiar encuentros/evolución/accesos; RF-29.d fecha de referencia | M+D | `src/rtc.c`, `src/field_weather.c`; no controlador estacional localizado | D-09; persistencia, calendario, retrocesos y paletas. |
+| RF-30 | RF-30.a región/mapa/estación/tiempo; RF-30.b apariencia, combate, cultivos y conducta; RF-30.c interiores, scripts/eventos; RF-30.d sin alterar especies ni probabilidades | P | `src/field_weather.c`, `src/coord_event_weather.c`, `src/battle_main.c` | Clima de base no demuestra ciclo dinámico ni integraciones. Probar transiciones y combates. |
+| RF-31 | RF-31.a torneo diario en cada región; RF-31.b participantes/equipos/dificultad; RF-31.c recompensas y registro temporal | M+D | `src/battle_dome.c`, `src/battle_net.c` ofrecen instalaciones reutilizables | D-12; reloj y guardado antes de límites diarios. |
+| RF-32 | RF-32.a conservar/ampliar mundial; RF-32.b edición diaria y días posteriores; RF-32.c variantes/nivel 100/clasificación; RF-32.d recompensas seguras | P+D | `FEATURES.md:203-208` describe bracket fijo de 15; `src/battle_dome.c` | D-12; formato fijo no acredita renovación diaria. |
+| RF-33 | RF-33.a uso ilimitado tras adquirir; RF-33.b compatibilidad; RF-33.c sin venta/duplicación abusiva | E | `include/config/item.h:28` activa `I_REUSABLE_TMS`; `src/data/items.h` lo usa | Probar enseñar, conservar, vender/transferir y guardar. |
+| RF-34 | RF-34.a objeto y desbloqueo; RF-34.b depositar/retirar/organizar; RF-34.c contextos seguros y Pokémon utilizable; RF-34.d liberar asignaciones | M+D | `src/pokemon_storage_system.c`, `src/swsh_party_menu.c`; no objeto remoto específico acreditado | D-11; depende RF-24/27/37. Probar no duplicación y escenas. |
+| RF-35 | RF-35.a ampliar estilos/colores; RF-35.b ropa/pelo/accesorios y sprites de desarrollo; RF-35.c persistencia/animaciones; RF-35.d alternativa precompilada si capas no caben | P+D | `src/player_outfit.c`, `src/data/player_outfits/` cubren estilos/colores, no acreditan pelo/accesorios | D-10 condicional; medir VRAM/ROM antes de elegir diseño gráfico. |
+| RF-36 | RF-36.a hábitats/regiones/rutas/métodos captura; RF-36.b evolución/objetos/condiciones; RF-36.c habilidades campo/monturas; RF-36.d generar desde datos reales | P | `src/pokedex_plus_hgss.c`, `src/pokedex_area_screen.c`, `src/data/pokemon/species_info.h` | Auditar exactitud y campos faltantes; evitar duplicar datos. |
+| RF-37 | RF-37.a instalación y asignación segura; RF-37.b grupos/herencia/movimientos; RF-37.c identidad/no duplicación; RF-37.d 100 pasos solo huevo inicial y límites de legendarios | M | `src/daycare.c`, `src/egg_hatch.c`, `include/global.h` contiene `DayCare` | Depende RF-11/24/01 y D-05. Probar huevos normales/legendarios y recuperación. |
+
+## Restricciones transversales, conflictos y evidencia
+
+| ID | Hallazgo verificable | Riesgo / siguiente validación |
+|---|---|---|
+| T-01 campañas | Hay código y mapas de tres regiones; `ValidateZoneStructure.py` pasó y el build Ubuntu produjo ROM. `StoryProgress` ejercitó contextos regionales, guardado y Continue. `KantoPlay`, `JohtoPlay` y `HoennPlay` pasaron hasta sus primeros hitos (8/8, 11/11 y 10/10); `RegionalTravel` pasó 225/225. | Cobertura argumental y de viaje **parcial**. Ocho medallas, liga y retorno de cada campaña aún no recorridos. |
+| T-02 guardado | `include/constants/global.h:8-9` fija versión 15 y mínimo de layout 14; `FEATURES.md:42` aún indica 14. `src/save.c` usa dos slots de 14 sectores y comprueba versión/checksum. `RefuseV13`, `TravelSaveContinue`, `RegionalTravelStorage` y `SaveResetStress` pasaron en fixtures desechables. | Inconsistencia documental heredada. Migración v14→v15 y partidas completas aún sin validar; véase `SAVE_COMPATIBILITY.md`. |
+| T-03 memoria/gráficos | `ld_script_modern.ld:9-11` limita ROM a 32 MiB, EWRAM a 256 KiB e IWRAM a 32 KiB. ELF/mapa: ROM 23 333 768 B, EWRAM 239 468 B, IWRAM 28 212 B. Sonda dinámica de heap: 11 520 B en hub, 15 068 B con menú, 11 520 B al cerrar. | Máximo global de heap, pila, VRAM y sprites simultáneos sin medir. Véase `MEMORY_BUDGET.md`. |
+| T-04 tiempo | `OW_USE_FAKE_RTC FALSE`; `src/rtc.c` detecta errores. | Falta política aprobada para ausencia/retroceso/avance prolongado; P-03. |
+| T-05 regiones/equipo | Primera visita deposita equipo; visitas posteriores permiten memoria regional. | RF-04 requiere reconciliación técnica sin cambiar la regla v3.1. |
+| T-06 vuelo | Sky Charm ofrece vuelo libre según `FEATURES.md` y código de campo. | Contradice §7; no modificar en esta fase. |
+| T-07 Arceus | Familia desactivada, Placas conservadas internamente. `ValidateGen13.py` pasó. | No acredita ausencia narrativa ni todas las rutas de obtención. |
+| T-08 fuentes/créditos | `CREDITS.md` enumera procedencia; no se encontró licencia general inequívoca en la raíz. | Verificar permisos de cada componente y gráfico antes de copiar o publicar. |
+| T-09 instrucciones | La base no traía `AGENTS.md`; copia raíz y `game/AGENTS.md` iguales, sin otro AGENTS más específico. | `.gitignore` ignora `AGENTS.md` y `docs/*`: integración local invisible en `git status`. Respetar política privada existente. |
+
+`python tools/verify_spec.py` pasó: 32 bloques, 35 535 bytes, SHA-256 `63318ebcd7f46c499f540f8e336e8fc1c929e6c89807f76316a69034ceeb4cee`. En Windows, `python test/validate-host.py` informó 26/44 con cp1252 y **35/44** con UTF-8; los nueve fallos restantes se contrastaron en Ubuntu sin alterar fuentes ni baselines. Allí `validate-host.py` pasó **44/44**, `SavePatch.py --probe` **43/43** expresiones ABI y paletas **4/4**. `make modern -j8` produjo ROM/ELF/mapa con código 0; SHA-256 de ROM `cf832ddf361a8866ad4a7ff3a942d27e206d6ad8a4e6a5cf83f4825cf0f553eb`. El smoke Lua reanudado pasó **4/4 casos, 88 aserciones**; viajes, almacenamiento, guardado con reinicios y tres tramos iniciales de campaña pasaron los casos dirigidos detallados en `BUILD.md`. `make check` global sigue interrumpido (código 15, `Killed`); su caso de animación se estancó también al aislarlo, sin veredicto funcional. La auditoría técnica del motor original tiene evidencia reproducible para los escenarios probados; no acredita campañas completas ni todas las combinaciones de guardado.
+
+**§28 en Fase 0:** funcionalidad implementada y cambios de motor: no aplicables, porque esta fase solo inicializa/audita. Se generó una ROM de referencia sin cambios funcionales, identificada en `BUILD.md`. Impacto incremental de código en ROM/RAM/guardado: cero; ocupaciones de referencia medidas estáticamente en `MEMORY_BUDGET.md`. Este registro no autoriza la Fase 1.
+
+## Auditoría diferencial v3.1 → v3.3 (2026-12-02)
+
+La columna «base» remite a la clasificación y evidencia de código de las tablas anteriores; las pruebas dinámicas únicamente cubren los escenarios enumerados arriba. «Reutilizar» designa un candidato técnico, no cumplimiento probado. Los subidentificadores `.a`–`.e` de las tablas anteriores son **históricos** cuando su regla fue sustituida; el detalle vigente está en cada bloque v3.3.
+
+| RF | Base y evidencia reutilizable | Diferencia v3.3 y acción mínima propuesta | Dependencia, riesgo y prueba pendiente |
+|---|---|---|---|
+| RF-01 | `starter_choose`, `egg_hatch`; sin prueba del huevo especial | Sin cambio sustancial; adaptar entrega/pasos, añadir parámetros especiales | D-01/P-04; sexo, equipo lleno, reinicio y eclosión |
+| RF-02 | Especie desactivada; validador 44/44 parcial | Excluir juego y narrativa; conservar símbolos internos útiles | Rutas de adquisición, textos y regresión de scripts |
+| RF-03 | Tres campañas; solo tramos iniciales probados | Nuevo origen Hoenn y umbral Liga+50 %; adaptar viaje e introducciones | Denominador capturable, scripts, recorridos completos |
+| RF-04 | Viaje/PC/guardado dirigidos pasaron; equipo regional divergente | Reutilizar equipo y PC globales; adaptar transición para continuidad íntegra | Persistencia y duplicación; PC lleno, huevos, Continue |
+| RF-05 | Seguidor presente, sin cobertura completa | Mantener elección de equipo; adaptar persistencia/contextos | Sprites, formas, viaje y guardado |
+| RF-06 | Bici/campo presentes; Sky Charm divergente | Retirar monturas/vuelo libre; adaptar bici universal y vuelo tradicional | Scripts, mapas, gráficos y habilidades |
+| RF-07 | EXP compartida configurable existente, no probada | Reutilizar y activar conforme al requisito | Combates, huevos, debilitados y persistencia |
+| RF-08 | Opciones EXP existentes, no probadas | Reutilizar multiplicador aprobado | Fórmulas y persistencia con combates fijos |
+| RF-09 | Opciones originales, sin prueba específica | Retirar selector y apagado de escalado; dificultad única | Regresión de menús, guardado y scripts |
+| RF-10 | `trainer`/`battle_setup`; fórmula no acreditada | Adaptar 85–115 % del máximo, excluyendo huevos e incluyendo debilitados; IA/equipos existentes | Semillas, límites, movimientos y suite de combate abierta |
+| RF-11 | Base secreta, sin propiedad isleña | Isla y dos compras bancarias nuevas; chalet amueblado; eliminar catálogo | Banco/guardado/mapa; doble compra y saldo |
+| RF-12 | Base secreta existente, sin prueba funcional | Conservar sistema; comprobar coexistencia con chalet | Regresión de decoración/guardado |
+| RF-13 | Cama/PC de motor reutilizables | Adaptar al chalet; sin interfaz nueva si la existente sirve | Curación, cajas, retorno y guardado |
+| RF-14 | Atuendos existentes; recursos completos no acreditados | Adaptar seis apariencias completas; sin capas modulares | ROM/VRAM, sexo, animaciones, licencia de sprites |
+| RF-15 | Pokédex existente; obtención total no probada | Conservar interfaz; resolver solo rutas faltantes | Censo capturable, evolución y Arceus |
+| RF-16 | Battle Net existente; equipos no validados | Reusar equipos completos, clases, nombres y sprites; retirar generación individual | Legalidad de equipos, variedad y combate |
+| RF-17 | Buscapelea existente con cobertura parcial | Ampliar a todos los derrotados; reusar variantes o equipo original | D-03; persistencia, jefes/eventos únicos, niveles |
+| RF-18 | Texto mayoritariamente inglés | Traducción nueva sobre interfaces actuales | Fuentes, anchura, licencia y regresión textual |
+| RF-19 | Tres regiones y tablas de tres presentes | Retirar expansión futura; conservar configuración compartida | No añadir infraestructura, regresión regional |
+| RF-20 | Motor de campo parcial | Adaptar habilidades por aprendizaje, sin movimiento equipado | Medallas, mapas, excepciones, PP y submenú |
+| RF-21 | Encuentros existentes, distribución no acreditada | Conservar fórmula salvaje original v3.3; centralizar ajuste | Media, etapa, pesos, todos los métodos; simulación |
+| RF-22 | Bayas/amistad/seguidor reutilizables | Interacciones básicas; retirar estados adicionales | Límites de amistad, texto y animaciones |
+| RF-23 | Seguidor/RTC/clima reutilizables | Reacciones genéricas; retirar lógica granular | RF-05, hora/clima y presupuesto gráfico |
+| RF-24 | Equipo activo y sprites reutilizables | Mostrar hasta seis en parcela; eliminar almacén/identidad residente | RF-11; sprites simultáneos, sin duplicación |
+| RF-25 | Sistema de bayas existente | Adaptar huerto isleño sin reglas estacionales | RTC, guardado, crecimiento y retroceso |
+| RF-26 | Dinero/PC existentes; banco no acreditado | Banco solo en PC, ahorro 25 %, interés 2 %; saldo nuevo mínimo | D-07/P-03; 999.999.999 ₽, redondeo, duplicación |
+| RF-27 | EV/IV Changer existente según auditoría | Reutilizar editor desde consola; retirar instalación temporal | Límites legales, acceso, persistencia |
+| RF-28 | RTC/día-noche existentes | Conservar fuente de tiempo; adaptar política de fallo | P-03, RTC ausente y retrocesos |
+| RF-29 | Sin estaciones acreditadas | Requisito estacional eliminado; paletas opcionales al final | No reservar estado ni recursos de estaciones |
+| RF-30 | Clima y combate existentes | Clima día/noche simplificado en mapas libres; adaptar efecto de combate | Clima fijo, porcentajes y transición temporal |
+| RF-31 | Battle Dome/Net reutilizables | Ocho participantes, cuadro ligero y 10 M ₽; nuevo estado diario compacto | D-12, RTC, banco, reintento y premio único |
+| RF-32 | Cuadro fijo de 15 documentado | 32 participantes, cuadro ligero y 20 M ₽; adaptar motor | Tres ligas, límite diario, banco y guardado |
+| RF-33 | MT reutilizables activadas en configuración | Conservar sistema | Enseñar, consumir, guardar/cargar |
+| RF-34 | PC existente; objeto remoto no acreditado | Acceso en menú tras Liga Hoenn, sin objeto | Contextos seguros, equipo utilizable, banco remoto |
+| RF-35 | Estilos/colores existentes | Limitar a RF-14; retirar ropa/pelo/accesorios modulares | Seis sprites completos, memoria gráfica |
+| RF-36 | Pokédex Plus/área existentes | Conservar páginas; retirar ampliación de hábitats | Exactitud de localización/evolución, censo |
+| RF-37 | Guardería y eclosión existentes | Crianza tradicional; retirar instalación doméstica | Huevo RF-01, viajes, guardado |
+
+Las diferencias v3.2→v3.3 concretas (RF-09/10/11/16/17/26/31/32/34) y las simplificaciones ya aprobadas en v3.2 constan literalmente en `v3.3/TRACEABILITY.md`. La clasificación anterior no sustituye una prueba. `Front anims work` quedó en 1/97, `make check` terminó con código 15, y las campañas completas y picos globales de memoria siguen abiertos.

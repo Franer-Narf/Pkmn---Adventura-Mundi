@@ -1,0 +1,132 @@
+*.exe
+*.o
+*.i
+*.elf
+*.gba
+!data/*.gba
+*.sgm
+*.sa1
+*.ss[0-9]
+*.sg1
+*.sav
+*.1bpp
+*.4bpp
+*.8bpp
+*.gbapal
+*.lz
+*.smol
+*.fastSmol
+*.smolTM
+*.rl
+*.latfont
+*.hwjpnfont
+*.fwjpnfont
+sound/**/*.bin
+sound/songs/midi/*.s
+tools/agbcc
+tools/compresSmol/
+*.map
+*.bat
+*.dump
+*.sa*
+Thumbs.db
+build/
+/build*.log
+.DS_Store
+*.ddump
+.idea/
+porymap.user.cfg
+prefabs.json
+.vscode/
+
+# Private / dev-only — never commit to the public repo
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.omc/
+.env
+*.local
+*.a
+.fuse_hidden*
+*.sna
+*.diff
+*.sym
+*.js
+/pokeemerald-*.png
+/pokefirered-*.png
+/pokeleafgreen-*.png
+src/data/map_group_count.h
+include/constants/heal_locations.h
+include/constants/script_commands.h
+tools/trainerproc/trainerproc
+src/data/battle_partners.h
+src/data/pokemon/teachable_learnsets.h
+src/data/trainers.h
+src/data/trainers_frlg.h
+src/data/debug_trainers.h
+src/data/tutor_moves.h
+test/battle/trainer_control.h
+test/battle/partner_control.h
+tools/compresSmol/compresSmol
+tools/compresSmol/compresSmolTilemap
+tools/aif2pcm/aif2pcm
+*.Identifier
+*.smol
+*.fastSmol
+*.smolTM
+__pycache__
+.map_version
+
+# Pokemon World working plans (reviews/features/done) — kept local, not tracked
+.plans/
+
+# Engineering audit/budget records (E5/E6/E7) and SDD scratch — kept local, not tracked
+docs/*
+!docs/story-progress/
+!docs/verification/
+docs/verification/*
+!docs/verification/ambient-pokemon-placement.md
+!docs/verification/regional-travel-review.md
+
+# Adventura Mundi: track operating instructions and Markdown documentation only.
+# Keep phase0 logs, ROMs, saves, build products, and other local evidence ignored.
+!AGENTS.md
+!docs/personal-edition/
+docs/personal-edition/**
+!docs/personal-edition/**/
+!docs/personal-edition/*.md
+!docs/personal-edition/**/*.md
+!docs/personal-edition/historico/v3.1/verify_spec_original.py
+!docs/personal-edition/historico/v3.2/MANIFEST.json
+!docs/personal-edition/historico/v3.2/verify_v32_original.py
+!docs/verification/ribbon-titles.md
+.superpowers/
+
+# Local dev/migration tooling — renamed with a leading dot and kept local, not tracked
+# (not part of the build; libagbsyscall/ is build-critical and stays tracked)
+.dev_scripts/
+.migration_scripts/
+
+# Generated per build from pokemonworld.elf by `make symbols` (addresses move each rebuild).
+# The generator (test/overworld/GenLuaSymbols.py) is tracked; its output is not.
+test/overworld/lua/symbols.lua
+test/overworld/lua/symbols.lua.tmp
+
+# PRECIOUS local-only files (never run `git clean -fdx` in this repo — it would
+# delete these and the player save; plain `clean -fd` skips ignored entries)
+_pwtest/
+
+# Run output from the overworld suites. Results are summarized in each suite README.
+test/overworld/**/evidence/
+test/overworld/**/review/
+fixes.md
+
+# Local stress-pass tooling, briefs, trails and run logs (one folder, never tracked)
+/test/stress/
+
+# clangd index cache (generated from compile_flags.txt; never tracked)
+.cache/
+
+# Codex plugin scratch (hook leases, local hook config); never tracked
+.codex/
