@@ -1,0 +1,101 @@
+# Compilación y validación de referencia — Fase 0
+
+Fecha: 2026-12-02. Fuente clonado en `game/` desde `https://github.com/evilchinesefood/PKMN-World.git`, historial conservado. Commit exacto `2c690f10db1f39f1ca325109abee2d01911f8c59`; `git describe --tags --always --dirty` antes de integrar documentos: `v1.8-227-g2c690f10`. Rama creada: `phase0-audit` desde `master`. Motor declarado por `FEATURES.md`: pokeemerald-expansion 1.16.4; no se actualizó.
+
+## Herramientas y entorno
+
+Windows, PowerShell; Git 2.56.1, Python 3.12.12. `INSTALL.md` requiere GNU Make, compilador/binutils `arm-none-eabi`, newlib, compilador C de host, cabeceras libpng, Python 3 y, para `make check`, libelf1. La compilación recomendada es WSL2/Linux/macOS con `make modern -j8`. En este entorno no se encontraron `make`, `arm-none-eabi-gcc` ni `cc/gcc` de host. `wsl --list --quiet` mostró únicamente `docker-desktop`; el motor Docker no estaba disponible (pipe `dockerDesktopLinuxEngine` inexistente). No se instaló ni actualizó herramienta/dependencia.
+
+## Comandos ejecutados y resultados reales
+
+| Comando | Resultado | Salida relevante |
+|---|---|---|
+| `python tools/verify_spec.py` | 0, satisfactorio | 32 bloques, 35 535 bytes; SHA-256 `63318ebcd7f46c499f540f8e336e8fc1c929e6c89807f76316a69034ceeb4cee`. |
+| `make modern -j8` | 1, sin iniciar compilación | PowerShell: «The term 'make' is not recognized». |
+| `python test/validate-host.py` | Informe final 26/44; sesión terminada manualmente después del informe | 18 comprobaciones fallidas en codificación cp1252; no equivale a validación global. |
+| `$env:PYTHONUTF8='1'; python test/validate-host.py *> docs/personal-edition/phase0-host-validation.log` | 1; informe final 35/44 | Nueve fallos; log íntegro conservado. La sesión PowerShell requirió cierre tras imprimir el código de salida. |
+| `python -X utf8 test/overworld/ValidateZoneStructure.py` | 0, satisfactorio | 501 mapas Hoenn, 399 Kanto, 249 Johto, 2 hub; `issues: []`. |
+| `python -X utf8 test/overworld/ValidateConfigRules.py` | 0, satisfactorio | 13 reglas de configuración comprobadas. |
+
+El segundo informe en `phase0-host-validation.log` nombra como fallidos: `TestVerificationModes.py` (GNU Make ausente), `story-progress/run.py`, `ValidateMapEvents.py`, `AuditHideFlags.py` y `special-pokemon/mechanics_audit.py` (compilador/preprocesador C de host ausente); `AuditLegends.py --check` (seis entradas triaged obsoletas en la salida de Windows); `ScanInputChords.py --check` (35 conflictos detectados, 0 allowlisted y rutas Windows que no coinciden con baseline); `ValidateTextWidth.py` (18 entradas de baseline obsoletas); `AuditEngineRegionText.py --check` (33 hallazgos abiertos y una entrada revisada obsoleta). Estos cuatro últimos informes requieren revisión en plataforma soportada antes de atribuirlos al código o modificar baselines. `ValidateMetatileBounds.py` advirtió 309 referencias a metatile en blanco, declaradas baseline, no superadas en modo estricto. Entre los 35 resultados satisfactorios están `ValidateGen13.py`, `ValidateRegionalCenters.py`, `ValidateScripts.py`, `ValidateOwMonPlacements.py`, `ValidateZoneStructure.py`, `ValidateConfigRules.py`, `ValidateEvoRoutes.py`, `TestChampionshipPrizes.py` y `ValidateBattleScenes.py`.
+
+En la primera ejecución Windows no se ejecutaron `make check`, `python test/verify.py build/smoke/full`, Lua/mGBA ni pruebas de partidas. Tampoco se obtuvo ROM/ELF/mapa allí. La instalación posterior de Ubuntu permitió continuar la Fase 0, como se registra abajo. La advertencia RWX descrita en `INSTALL.md` no apareció en este build.
+
+## Continuación con Ubuntu WSL2
+
+Ubuntu WSL2 `6.18.33.2-microsoft-standard-WSL2`; GNU Make 4.4.1, GNU Arm `arm-none-eabi-gcc` 14.2.1, `arm-none-eabi-ld` 2.45.50, GCC de host 15.2.0, Python 3.14.4, libpng 1.6.57. No se instaló ni actualizó nada durante esta continuación. El clon está en `/mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game`.
+
+El primer `wsl -d Ubuntu -- make modern -j8` terminó con código 2 antes de compilar el juego: Git en Ubuntu rechazó por «dubious ownership» el clon creado desde Windows, y `check_history.sh` informó erróneamente historial ausente. Se comprobó `git rev-parse --is-inside-work-tree = true` con una excepción temporal y específica, pasada mediante `GIT_CONFIG_COUNT/KEY_0/VALUE_0` solo al proceso. No se cambió la configuración global de Git ni el historial.
+
+Con esa excepción temporal, `make modern -j8` terminó con código **0** y produjo `pokemonworld.gba`, `pokemonworld.elf` y `pokemonworld.map`. Log: `phase0-build-ubuntu.log`. El enlazador informó ROM 23 333 768/33 554 432 B (69,54 %), EWRAM 239 468/262 144 B (91,35 %) e IWRAM 28 212/32 768 B (86,10 %). La ROM propia mide 33 554 432 B por relleno; SHA-256 `cf832ddf361a8866ad4a7ff3a942d27e206d6ad8a4e6a5cf83f4825cf0f553eb`. Identificación: base `v1.8-227-g2c690f10`, commit `2c690f10db1f39f1ca325109abee2d01911f8c59`, sin cambios funcionales. No se distribuye.
+
+El log contiene 264 líneas con «warning:», entre ellas 202 avisos de libpng (`bKGD: invalid index`), 13 referencias a símbolos obsoletos y 12 avisos de funciones sin uso. No hay líneas `error:` ni advertencia RWX observada. Son avisos de la base original; no se corrigieron automáticamente. `arm-none-eabi-size -A` y `arm-none-eabi-nm -S` se ejecutaron para los presupuestos en `MEMORY_BUDGET.md`.
+
+`python3 test/overworld/SavePatch.py --probe` terminó con código 0: **43/43 expresiones de ABI de guardado coinciden con el build**. No equivale a probar una partida ni una migración.
+
+`python3 test/validate-host.py` en Ubuntu WSL2 terminó con código **0**: **44/44 comprobaciones pasaron** en 2318,6 s. Log íntegro: `phase0-host-validation-ubuntu.log`. Esto contrasta los nueve fallos observados en Windows como dependientes del entorno; no se cambiaron baselines ni fuentes para hacerlos pasar. El propio validador indica que no cubre ejecución del juego, pruebas de combate ni emulador.
+
+`TestPaletteDependencies.py` falló inicialmente al ejecutarse desde el clon `/mnt/c/.../Pkmn - Adventura Mundi/game` porque su Makefile temporal no citó una ruta con espacios. Una copia fuente aislada carecía aún del ejecutable generado `scaninc`. Repetida desde el build aislado creado por `test/verify.py smoke` en `/tmp/pkmn-phase0-verification/smoke-yn9u6exs/default`, terminó con código **0, 4/4 PASS**. No se modificó el validador.
+
+## Pruebas de combate y smoke: estado exacto
+
+`make check -j8` compiló el ELF de pruebas y empezó a ejecutar casos con el mGBA incluido. Terminó con código **15** y última línea `make: *** [Makefile:390: check] Killed` durante `Front anims work 1/97`. El log `phase0-make-check-ubuntu.log` contiene 4575 líneas con `PASS`, siete `KNOWN_FAILING` y seis `EXPECTED_FAIL`, sin línea de fallo inesperado detectada; **la suite global está interrumpida, no superada**. No se atribuye causa al cierre del proceso sin evidencia. No se repitió la suite.
+
+`python3 test/verify.py smoke --out /tmp/pkmn-phase0-verification --cache /tmp/pkmn-phase0-cache` terminó con código **1**. Su etapa `build-default` **pasó** en copia aislada (418,477 s) y produjo la misma ROM SHA-256 `cf832ddf361a8866ad4a7ff3a942d27e206d6ad8a4e6a5cf83f4825cf0f553eb`. `bootstrap` falló antes de descargar o abrir mGBA Lua por ausencia de `cmake`; `bind-inputs` y `lua-smoke` no se ejecutaron. Resumen y logs persistidos: `phase0-smoke-ubuntu.log`, `phase0-smoke-summary-ubuntu.json`, `phase0-smoke-summary.txt`, `phase0-smoke-bootstrap.log`, `phase0-smoke-build-default.log`. El árbol aislado permanece temporalmente en `/tmp/pkmn-phase0-verification/smoke-yn9u6exs/`; la copia documental guarda su evidencia si `/tmp` se borra.
+
+En la ejecución anterior se comprobó `cmake` local en Windows y Ubuntu, sin hallarlo. La instalación estándar en Ubuntu es `sudo apt-get update` y `sudo apt-get install cmake`; el intento `sudo -n apt-get install -y cmake` no instaló nada porque requería autenticación interactiva. La continuación posterior figura abajo. `test/verify.py full` no se ejecutó.
+
+## Reanudación de Fase 0 con CMake disponible
+
+Ubuntu mostró `cmake version 4.2.3`. La copia aislada de `/tmp` registrada arriba ya no existía, pero permanecían `pokemonworld.gba`, `pokemonworld.elf` y `pokemonworld.map` del build aprobado. El primer bootstrap de mGBA/Lua descargó y compiló Lua y obtuvo mGBA `669817d03e4858e65d0b992bcd96d3009236cc1e`, pero `git apply` falló en `src/platform/headless-main.c:37`. `git ls-files --eol` mostró el parche rastreado como `i/lf w/crlf` debido a `core.autocrlf=true` del clon Windows. Se copió `bootstrap.py` y el mismo parche con finales LF a `.cache/phase0-mgba-bootstrap/` (caché ignorada; ningún archivo rastreado modificado). El bootstrap repetido desde esa copia terminó con código **0** y generó `mgba-headless 0.11.0` en `/tmp/pkmn-phase0-cache/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless`. Logs: `phase0-bootstrap-resume-ubuntu.log` y `phase0-bootstrap-lf-ubuntu.log`.
+
+`NativeRunner.py bundle` preparó con código **0** la ROM/ELF originales en `/tmp/pkmn-phase0-resume/bundle`. `run-all.sh --profile smoke` terminó con código **0**: **4/4 casos, 88 aserciones** (`SmokeBoot` 10, `WorldTitle` 37, `StoryProgress` 31, `RefuseV13` 10). `StoryProgress` probó cambios de contexto regional, guardado real desde menú, reinicio y Continue, más restauración del heap en el mismo mapa; `RefuseV13` probó rechazo seguro de una fixture v13. No equivalen a completar las tres campañas ni a probar migración v14→v15. Log y evidencia completa: `phase0-lua-smoke-resume-ubuntu.log` y `phase0-lua-smoke-evidence.tgz`.
+
+El intento `make check TESTS='Front anims work'` con límite de 480 s terminó **124 antes de ejecutar el caso**, durante preparación/compilación en `/mnt/c`; `phase0-front-anim-ubuntu.log`. Se copió el ELF de pruebas ya compilado a `/tmp`, se aplicó allí el filtro con `patchelf` y se ejecutó solo ese caso con `mgba-rom-test-hydra`. Este intento directo terminó **124** tras 420 s, repitiendo `still running: Front anims work 1/97` sin avanzar. Log: `phase0-front-direct-ubuntu.log`. La causa precisa y el veredicto funcional de las 97 parametrizaciones siguen sin determinarse; la suite global `make check` permanece **no superada**. El ELF original y el motor no se modificaron.
+
+## Cobertura dirigida del motor original, sin recompilar
+
+Todas las filas siguientes utilizaron el mismo bundle ROM/ELF y partidas desechables en mGBA 0.11.0 fijado al commit `669817d03e4858e65d0b992bcd96d3009236cc1e` con parche de pruebas. Los resultados detallados, capturas y checkpoints están en `phase0-targeted-evidence.tgz` y `phase0-campaign-early-evidence.tgz`; los logs individuales `phase0-*-ubuntu.log` conservan comandos y salidas.
+
+| Caso | Resultado real | Alcance |
+|---|---|---|
+| `RegionalTravel` | 225/225, código 0 | Viajes, equipos recordados y propiedad de progreso de la base. |
+| `TravelSaveContinue` | 292/292, código 0 | Guardar/continuar tras viaje; mapa, región, equipo, PC, dinero y memoria. |
+| `RegionalTravelStorage` | 58/58, código 0 | Almacenamiento, huevo, censo y Continue en escenario de estrés. |
+| `SaveResetStress` | 149/149, código 0 | 50 rondas de corte/reinicio, incluidos escritura, viaje y combate. |
+| `StarterIndexPerRegion` | 25/25, código 0 | Iniciales y regreso entre regiones. |
+| `Phase0Heap` (sonda de solo lectura) | 3/3, código 0 | Heap observado: 11 520 B en hub, 15 068 B en menú, 11 520 B al cerrar; límite del escenario en `MEMORY_BUDGET.md`. |
+| `KantoPlay --to rival_lab` | 8/8, código 0 | Primer combate rival y checkpoint; no campaña completa. |
+| `JohtoPlay --to rival_and_police` | 11/11, código 0 | Rival/policía y checkpoint; no campaña completa. |
+| `HoennPlay --to route103` | 10/10, código 0 | Route 103 y checkpoint; no campaña completa. |
+
+El primer intento dirigido de `RegionalTravel` pasó por error el literal `fresh` como ruta de fixture y falló con **0 aserciones** antes de entrar al juego; se corrigió omitiendo ese argumento según `selected.tsv`. Su repetición correcta figura en la tabla. Los resultados automatizados muestran funcionamiento parcial de las tres campañas, nunca sus ocho medallas, liga y retorno completos.
+
+## Punto de reanudación de la validación abierta
+
+No repetir `make modern`, `validate-host`, `SavePatch --probe`, `smoke` ni los casos aprobados de la tabla. Los artefactos base siguen en `game/pokemonworld.gba`, `game/pokemonworld.elf` y `game/pokemonworld.map`; sus hashes constan arriba. En la sesión Ubuntu actual están además el bundle `/tmp/pkmn-phase0-resume/bundle`, el emulador `/tmp/pkmn-phase0-cache/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless` y checkpoints de campañas en `/tmp/pkmn-phase0-resume/campaign`. Los archivos temporales pueden desaparecer tras reiniciar WSL; las evidencias importantes están archivadas en `docs/personal-edition/`.
+
+1. Para continuar casos Lua nuevos desde este estado: en Ubuntu, situarse en `/mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game` y ejecutar `export MGBA_HEADLESS=/tmp/pkmn-phase0-cache/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless`. Usar `bash test/overworld/mgba-run.sh <suite.lua> /tmp/pkmn-phase0-resume/bundle/pokemonworld.gba --bundle /tmp/pkmn-phase0-resume/bundle --out /tmp/pkmn-phase0-resume/targeted --case-name <Nombre>`. Para fixture nueva **omitir** el argumento, sin pasar el literal `fresh`.
+2. Si `/tmp` se pierde, reconstruir solo herramientas/bundle: `python3 .cache/phase0-mgba-bootstrap/bootstrap.py --prefix /tmp/pkmn-phase0-cache --jobs 8` (copia LF del parche), seguido de `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out /tmp/pkmn-phase0-resume/bundle`. No recompilar ROM/ELF salvo pérdida o cambio de su hash. Registrar nueva ruta del emulador si cambia la clave de caché.
+3. La suite global `make check` conserva 4575 líneas con `PASS` pero no tuvo cierre. La ejecución filtrada directa de `Front anims work` quedó en `1/97` durante 420 s. Antes de decidir repetir otras pruebas, diagnosticar ese estancamiento del corredor/mGBA con la copia temporal del ELF y contrastar el inventario no ejecutado; no atribuirlo a un fallo del juego sin evidencia. No hay un resultado global aprobado.
+4. Completar manualmente las campañas y la carga/guardado según `PHASE0_MANUAL_TESTS.md`, usando únicamente partidas desechables. La migración v14→v15 requiere una fixture propia representativa, actualmente no disponible. El perfil `full` no se ejecutó: reconstruiría varias configuraciones ya cubiertas parcialmente y queda fuera de este cierre optimizado.
+
+## Reproducción completa en otro clon, si se requiere
+
+En un clon nuevo con herramientas según `INSTALL.md`: comprobar versiones, verificar SHA-256 de `docs/personal-edition/v3.3/DESIGN_MASTER.md` contra `v3.3/INDEX.md`, ejecutar `python3 test/validate-host.py`, `make modern -j8`, `make check` y `python3 test/verify.py smoke`; conservar código de salida, logs, ROM/ELF/mapa, hashes y guardados de prueba. El comando histórico `python3 tools/verify_spec.py` de la tabla anterior corresponde exclusivamente a v3.1; su fuente se conserva en `historico/v3.1/verify_spec_original.py` y no es una instrucción operativa actual. En el clon actual usar el punto de reanudación anterior para evitar duplicar trabajo. Nunca usar partidas del usuario ni distribuir ROM comerciales.
+
+## Integración documental v3.3 — 2026-12-02
+
+No se ejecutaron nuevos builds ni pruebas del juego. Los resultados y comandos de reanudación anteriores siguen siendo la evidencia del motor original. `make check` y `Front anims work` continúan sin veredicto global; ver `PROJECT_STATUS.md`.
+
+## 1.1 — build interrumpido por cuota (2026-12-02)
+
+ABI antes 43/43 y después 44/44, logs `phase1-1-abi-before.log` y `phase1-1-abi-after.log`. `make modern -j8` se interrumpió durante compilación de objetos; log `phase1-1-build.log`, sin ROM/ELF/mapa nuevos validados. ROM existente: hash base `cf832ddf361a8866ad4a7ff3a942d27e206d6ad8a4e6a5cf83f4825cf0f553eb`. Makefile temporal restaurado. Comandos de reanudación en `PROJECT_STATUS.md`.
+
+## 1.1 — build propio y pruebas dirigidas (estado vigente, 2026-12-02)
+
+`make modern -j8` incremental pasó dos veces: primer enlace propio `phase1-1-build-resume.log`, corrección de confirmación `phase1-1-build-confirmation-fix.log` (código 0). La asignación CLI de `PW_VERSION` no evitó `git describe --dirty`; se usó el cambio temporal documentado bajo `try/finally` y Makefile quedó idéntico a HEAD. No hubo `make clean`. GNU Arm 14.2.1, Ubuntu WSL; advertencias heredadas en build original, ninguna nueva en el build final dirigido. ROM final SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`; ELF `333dec07c2af5423fc831110632de0b0fad1b2b61ccc51b632f0c9a1decf646e`; mapa `5535e516449de9838048aa1713090eec877086054e302bfbff1a13033413f06`. ROM base original `cf832ddf361a8866ad4a7ff3a942d27e206d6ad8a4e6a5cf83f4825cf0f553eb`. Se conservan ambos builds y sus logs. Bundle final verificado en `.cache/phase1-1-bundle-confirmation`.
+
+`python3 test/overworld/SavePatch.py --check` pasó (código 0, `phase1-1-savepatch-check.log`). Con primera ROM propia: StoryProgress 31/31, TravelSaveContinue 292/292, RegionalTravelStorage 58/58, SaveResetStress 149/149, cinco rechazos 6/6 cada uno, mezcla futuro/anterior 6/6 y corrupción/anterior 4/4. Con ROM final: v17 con layout alterado 6/6, Opciones/reinicio 9/9, cancelación 7/7, confirmación 7/7, Continue posterior 4/4. Las copias desechables y hashes están en `phase1-1-fixtures/` y `phase1-1-flash-hashes.tsv`; los intentos fallidos de navegación del diálogo (`phase1-1-confirm-overwrite.log`, `-rerun.log`) se preservan pero no se cuentan. La suite completa `make check` y Front anims no se ejecutaron.
+
+Comando de caso dirigido desde `game/` en Ubuntu: `GIT_DIR=/dev/null MGBA_HEADLESS=.cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless bash test/overworld/mgba-run.sh test/overworld/lua/RefuseAdventuraSave.lua .cache/phase1-1-bundle-confirmation/pokemonworld.gba docs/personal-edition/phase1-1-fixtures/original-v15-story.sav --bundle .cache/phase1-1-bundle-confirmation --out .cache/phase1-1-cases --case-name Refuse_original_v15 --env PW_EXPECT_REASON=1`. Usar nombre de caso nuevo si se repite por cambio técnico; no sobrescribir la evidencia anterior.

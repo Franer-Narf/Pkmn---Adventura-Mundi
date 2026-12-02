@@ -1,0 +1,61 @@
+# Registro de decisiones — v3.2
+
+Fecha de consolidación: 2 de diciembre de 2026. Fuente: aprobaciones del usuario en la conversación de optimización; la última modifica el premio mundial a 20.000.000 ₽ y aprueba las propuestas anteriores. Las decisiones aprobadas son normativas y están incorporadas en los bloques; las cuestiones técnicas pendientes no autorizan inventar soluciones de diseño.
+
+## Resoluciones aprobadas
+
+| ID | RF | Resolución |
+|---|---|---|
+| V32-01 | 06,20 | Eliminar vuelo libre y monturas; viaje rápido tradicional a destinos importantes descubiertos, bicicleta universal, ferri entre regiones y vuelo interregional opcional si viable. |
+| V32-02 | 20 | Todas las habilidades de campo que pueda aprender el Pokémon, incluso sin movimiento aprendido; medallas cuando corresponda; submenú, sin PP ni restricciones adicionales de salud/objeto. Conservar excepciones v3.1 y ampliar inventario. |
+| V32-03 | 14,35 | Seis apariencias completas; sin editor modular; armario doméstico. |
+| V32-04 | 03,04,19 | Único origen en Hoenn, introducción normal y familia de Norman; acceso internacional tras Liga Hoenn + ≥50 % capturado de su Pokédex regional; Abedul como enlace; Johto/Kanto conectadas sin nuevas introducciones; equipo intacto e iniciales regionales disponibles. |
+| V32-05 | 11–13,25 | Isla privada con playa, roca, pradera y embarcadero, disponible para compra tras Liga Hoenn. Isla 50.000.000 ₽, chalet 50.000.000 ₽ posterior, construcción instantánea; pagos bancarios. Chalet dos plantas, salón/cocina, dormitorio con cama matrimonial, PC, armario y consola, parcela trasera amplia e independiente con bayas. Muebles de catálogo con posiciones fijas; conservar base secreta. |
+| V32-06 | 05,22–24 | Solo equipo activo visible en parcela; reacciones/animaciones básicas; sin copia, almacén ni asignaciones de residentes. |
+| V32-07 | 27 | Editor de IV y EV gratuito, ilimitado e instantáneo desde consola; reutilizar EV/IV Changer. |
+| V32-08 | 37 | Crianza básica tradicional en guardería; no instalación propia. |
+| V32-09 | 26 | Banco global en ciudades principales, alternativa PC online; apertura explícita, ahorro automático 25 % de ganancias ordinarias, depósitos/retiros por PC; interés compuesto 2 % diario; saldo máximo objetivo 999.999.999 ₽; premios íntegros al banco. |
+| V32-10 | 28–30 | Sin estaciones; considerar paletas solo al final. Clima por periodo día/noche, en mapas sin clima fijo: día 60/15/15/10, noche 70/0/20/10 (normal/sol/lluvia/nieve); trasladar al combate. |
+| V32-11 | 16 | Battle Net ilimitado, conservar modalidades existentes; adversarios conocidos y generados mediante nombres, clases, sprites y plantillas existentes, sin crear historias ni gráficos por adversario. |
+| V32-12 | 31,32 | Torneos regionales diarios 8 participantes, desbloqueo por Liga, 10.000.000 ₽; mundial diario 32 participantes, tres Ligas, 20.000.000 ₽. Reutilizar motor eliminatorio. |
+| V32-13 | 15,36 | Pokédex existente, sin páginas nuevas; localización, evolución y descripción; obtención en solitario y exclusión de Arceus intactas. |
+
+## Revisión de decisiones D-01–D-12
+
+| ID | Estado y asunto residual |
+|---|---|
+| D-01 | Pendiente: naturaleza neutra concreta del huevo. |
+| D-02 | Pendiente: parámetros Fácil/Experto y modificadores especiales de líderes, rivales, campeones. Normal/Difícil permanecen intactos. |
+| D-03 | Pendiente: obtención del Buscapelea, persistencia de solicitudes y aplicación a jefes. |
+| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; dimensiones, punto exacto de conexión, catálogo y precios de muebles pendientes. Mudanzas retiradas. |
+| D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
+| D-06 | Pendiente solo si se requieren fórmulas nuevas de cultivo; reutilizar las originales. |
+| D-07 | Parcialmente resuelta por V32-09: tipo/tasa/límite aprobados; redondeo, abonos offline, hora exacta y tratamiento de saturación de saldo pendientes. |
+| D-08 | Cerrada por sustitución: editor IV/EV gratuito e instantáneo, sin entrenamiento temporal. |
+| D-09 | Cerrada por eliminación de estaciones. Paletas opcionales al final, no requisito. |
+| D-10 | Cerrada por seis apariencias; recursos concretos de Johto/compatibilidad a auditar. |
+| D-11 | Pendiente: nombre, obtención y zonas especiales del PC remoto. |
+| D-12 | Parcialmente resuelta por V32-12: formato, tamaños, desbloqueos, frecuencia y premios aprobados; reglas de reintento tras derrota el mismo día, hora de renovación, restricciones detalladas y premios secundarios pendientes. |
+
+## Cuestiones P-01–P-11 y comprobaciones nuevas
+
+| ID | Estado |
+|---|---|
+| P-01 | Pendiente: plantel definitivo y alcance de formas/evoluciones; no ampliar por iniciativa propia. |
+| P-02 | Pendiente: compatibilidad con partidas originales y versiones propias. |
+| P-03 | Pendiente: política sin RTC, avance prolongado y retroceso; evitar duplicaciones. |
+| P-04 | Pendiente: definición de paso válido y huevo inicial en PC. |
+| P-05 | Pendiente: escalado de combates argumentales y niveles inferiores a evolución. |
+| P-06 | Parcialmente resuelta: medallas solo cuando corresponden; auditar equivalencias regionales. |
+| P-07 | No aplica: monturas retiradas. |
+| P-08 | No aplica: residentes son equipo activo con datos originales. |
+| P-09 | Pendiente: variante de español. |
+| P-10 | Se utiliza Pokémon Adventura Mundi como nombre de trabajo; no se solicita cambio de marca. |
+| P-11 | Roadmap actualizado como planificación técnica; ninguna fase posterior autorizada. |
+| V32-P01 | Auditar scripts de campaña y denominador de Pokédex Hoenn; demostrar umbral alcanzable; no cambiar criterio por suposición. |
+| V32-P02 | Comprobar capacidades reales de bicicleta, sprites de Johto, submenú y movimientos de campo adicionales. |
+| V32-P03 | Comprobar semántica nieve/granizo y duración de día/noche del motor; respetar clima fijo. |
+| V32-P04 | Definir acreditación de premios si no hay cuenta abierta o saldo al máximo; impedir pérdida/doble abono. |
+| V32-P05 | Verificar aritmética, representación y capacidad segura para 999.999.999 ₽; no reducir precios sin autorización. |
+
+No trasladar a v3.2 las propuestas obsoletas de la auditoría v3.1. Consultar al usuario únicamente por decisiones que afecten a la tarea autorizada; mientras tanto avanzar con tareas independientes permitidas.

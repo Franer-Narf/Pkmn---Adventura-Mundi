@@ -1,0 +1,72 @@
+#ifndef GUARD_CONSTANTS_JOHTO_COMPAT_H
+#define GUARD_CONSTANTS_JOHTO_COMPAT_H
+
+#define MON_UNSATISFACTORY   1
+#define MON_SATISFACTORY     2
+#define MON_LAST_HEALTHY     3  // removegenericmon refused: no other healthy non-Egg party member
+
+#define MON_OFFER_WALLET_LIMIT 4
+#define MAGIKARP_REGULAR_PRICE 2000
+#define MAGIKARP_PREMIUM_PRICE 100000
+
+// Region merge (Johto port): aliases for HnS symbols the expansion lacks, mapped to
+// the nearest target equivalents so Johto scripts link. Cosmetic remaps (movement
+// labels, multichoice) — refine in the Stage-4 content pass.
+// NOTE: the berry-tree aliases are GONE (issue #163). They mapped BERRY_TREE_<berry>_<n>
+// straight onto BERRY_TREE_JOHTO_<berry>_<n>, so a map object naming the short form and
+// one naming the long form wrote the SAME berryTrees[] index - two trees, one save slot,
+// and harvesting either emptied the other. Every Johto tree now names its own
+// BERRY_TREE_JOHTO_* id from constants/berry.h directly. Do not reintroduce a short-form
+// alias: one id is one save slot, and the symptom is invisible until someone harvests.
+#define Common_Movement_WalkLeft1   Common_Movement_WalkLeft
+
+// === Azalea area aliases ===
+#define Common_Movement_WalkRight1  Common_Movement_WalkRight
+#define Common_Movement_JumpDown1   Common_Movement_WalkDown
+#define Common_Movement_JumpUp1     Common_Movement_WalkUp
+
+// === Goldenrod area aliases ===
+
+#define Common_Movement_WalkUp1        Common_Movement_WalkUp
+#define Common_Movement_WalkDown1      Common_Movement_WalkDown
+
+// === Ecruteak area aliases ===
+
+// === Olivine area aliases ===
+
+// === Cianwood area aliases ===
+
+// === Mahogany area aliases ===
+// Rocket HQ uses multi_2_vs_2 with explicit opponents and PARTNER_LANCE.
+// Mahogany-area berry trees borrow real suffixed Hoenn slots (own slots in Stage 4).
+
+// === Blackthorn area aliases ===
+// Dragon's Den elder quiz: HnS bespoke multichoice sets have no target equivalents;
+// (Stage-4) The 5 Dragon's-Den elder quizzes are now REAL 3-option multichoice lists
+// (MULTI_ELDERQUIIZ1-5, defined in include/constants/script_menu.h + src/data/script_menu.h).
+// The YESNO aliases were removed so Quiz5's correct answer (option 2 = "Both") is reachable
+// and the Rising Badge (8th) is obtainable.
+
+// Blackthorn-area berry trees -> Hoenn slots (Stage-4 own slots)
+
+// === removenamedmon result codes ===
+// Written to gSpecialVar_Result by ScrCmd_removenamedmon_Compat (src/scrcmd_johto_compat.c) and
+// read by data/maps/Route31/scripts.inc (Kenya) and data/maps/CianwoodHouse3/scripts.inc (Shuckie).
+//
+// 0 and 2 deliberately alias the engine's MON_GIVEN_TO_PARTY / MON_CANT_GIVE so the pre-existing
+// `goto_if_eq VAR_RESULT, MON_CANT_GIVE` branches keep meaning "he didn't take it".
+//
+// 3 is RESERVED, not free: CianwoodHouse3 already branched on a bare `3` (now spelled
+// REMOVE_NAMED_MON_KEPT) into CianwoodCity_EventScript_KirkKeepShuckie ("SHUCKLE likes you — keep
+// it"), HnS's high-friendship outcome for returning Shuckie. Gift 2 emits 3 when friendship
+// is in the FRIENDSHIP_150_TO_199 band or higher (the same cutoff Goldenrod Return / Route 27
+// Sandstorm use). Numbering a new reason 3 would collide with that path. The extra refusals
+// therefore start at 4.
+#define REMOVE_NAMED_MON_REMOVED     0
+#define REMOVE_NAMED_MON_NOT_FOUND   2
+#define REMOVE_NAMED_MON_KEPT        3  // HnS: Kirk lets the player keep Shuckie (FRIENDSHIP_150_TO_199+)
+#define REMOVE_NAMED_MON_NO_MAIL     4
+#define REMOVE_NAMED_MON_WRONG_MAIL  5
+#define REMOVE_NAMED_MON_LAST_MON    6
+
+#endif

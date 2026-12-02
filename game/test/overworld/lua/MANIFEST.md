@@ -1,0 +1,5143 @@
+# Tracked overworld Lua suites
+
+The [canonical case list](../cases.tsv) classifies fresh-game and fixture cases as `required` or `manual`.
+`run-all.sh` selects required rows for Full and their marked subset for Smoke. Host validation
+rejects missing rows, unclassified new suites, and changes to mandatory fixture mappings. This document describes
+coverage; historical assertion counts below are observations, not the current required count.
+
+The suites run under pinned, patched headless mGBA on Linux and macOS. See the
+[native verification guide](../mgba/README.md) for setup and explicit Build, Smoke, and Full modes.
+[README.md](../README.md) documents boot signals, the debug menu, warp byte order,
+and collision checks used by the suites.
+
+## Coverage and shared files
+
+Most cases start a fresh game. Refusal cases use tracked historical saves.
+These scenarios are debug-assisted and can modify RAM or use debug travel. They are not a
+natural playthrough or complete campaign-balance test.
+
+Smoke selects SmokeBoot, WorldTitle, StoryProgress, and RefuseV13.
+StoryProgress reads all three campaign reminders while travelling between Kanto, Johto,
+Hoenn, and the hub, then saves, reboots, and Continues. Its companion host checks live in
+[story-progress](../story-progress/).
+
+| File | Role |
+|---|---|
+| `lib.lua` | Shared boot, input, navigation, assertion, screenshot, and verdict helpers. |
+| `symbols.lua` | Generated build addresses, ABI offsets, and ROM identity. Never committed. |
+| `mgba_shim.lua` | mGBA compatibility entry point. Loads the selected suite and immutable symbols. |
+
+## Run a focused suite or sweep
+
+```sh
+make modern -j8
+test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua pokemonworld.gba
+test/overworld/mgba-run.sh test/overworld/lua/RefuseOldSave.lua pokemonworld.gba test/overworld/lua/fixtures/v13.srm
+test/overworld/run-all.sh pokemonworld.gba
+```
+
+Use GNU make on macOS, normally `gmake`. The mode command `python3 test/verify.py smoke`
+selects GNU make and handles the build/bootstrap automatically.
+
+The focused arguments are `<suite.lua> [rom.gba] [save.srm]`. Explicit `--elf`, `--symbols`,
+and `--out` options select build inputs and an output parent. Each invocation creates a unique
+run/case directory for logs, screenshots, and sentinels. No command clears sibling evidence.
+Missing fixture arguments mean a fresh game; inherited `PW_SAVE` is not a fixture selection.
+
+Both focused and batch runs use the same verdict check. Process exit zero alone is insufficient.
+A selected suite must write a fresh PASS with its name, matching ROM hash, and positive equal
+passed/total assertion counts. A FAIL, crash, timeout, missing verdict, or bad binding fails.
+Missing or corrupt required fixtures fail the sweep. The summary lists selected, passed,
+failed, and excluded coverage and the exact input identities.
+
+No runner automatically selects a personal save.
+
+## Explicit controls and input guards
+
+Use `--rtc` to select the console epoch and `--timeout` for a focused wall-clock limit.
+The default RTC is `1704110400`, or 2024-01-01 12:00 UTC, advancing with emulated frames.
+`MGBA_HEADLESS` selects the emulator executable. Profiles ignore inherited case selectors.
+Suite-specific controls use explicit `--env KEY=VALUE` arguments. For example, an owner-save
+check can pass `--env PW_EXPECT_GRP=75 --env PW_EXPECT_MAP=6` deliberately.
+
+The runner reconstructs the ROM from the selected ELF with the normal build recipe and
+compares it before generating symbols. It then uses immutable copies of the ROM and symbols.
+The Lua helper also checks their ROM hash. This rejects an unrelated ELF even if a new symbols
+file could otherwise be stamped with the selected ROM's hash.
+
+The emulator receives a disposable `Verify1.gba` with a copied fixture beside it. The name
+satisfies the helper's ROM allowlist, and game writes cannot alter the input fixture or a
+personal save.
+
+## Never call `bit.*`
+
+Use the native Lua operators — `&`, `|`, `~` (binary XOR and unary NOT), `<<`, `>>`. The BizHawk Lua
+host printed a deprecation warning on **every** `bit.band` / `bit.bxor` / `bit.lshift` call: harmless
+once, catastrophic inside a per-frame loop. A suite that read one bitfield per frame emitted roughly
+60 warnings a second for an hour, filled the console and took the host machine down with it. The
+current mGBA host does not even provide `bit`, so a stray call is now a hard error instead. `lib.lua`
+is clean; keep it that way.
+
+---
+
+## The suites
+
+| Suite | Needs | What it covers |
+|---|---|---|
+| [`SmokeBoot.lua`](#smokebootlua) | fresh new game | Harness self-test: symbols + lib load, boot to the hub, party / step / object dump all read correctly. |
+| `WorldTitle.lua` | fresh boot, ALL_REGIONS | Native title tiles/maps/palette and layer registers; World wordmark's four-pixel offset; centered PRESS START; scrolling fog and wrap; Start/A, service-chord guard, clear-save cancel, music-end intro loop; SELECT quickstart and its badge disabled. Screenshots at each transition. Release/LTO symbols: `GenLuaSymbols.py pokemonworld-release.elf [nm] --title`, then set `PW_TITLE_SYMBOLS` to that generated file. |
+| [`HubIntroTour.lua`](#hubintrotourlua) | fresh new game | The World Transit intro tour — all five reachable paths on one fresh game. |
+| [`HubIntroTourFollower.lua`](#hubintrotourfollowerlua) | fresh new game | The same escort with a follower out, at the exact sprite budget. |
+| [`EscortStress.lua`](#escortstresslua) | fresh new game | Cherrygrove guide gent, Violet Earl and Pewter gym guide escorts run from every reachable start and mashed through: no freeze, no menu, right final tile, flags landed. |
+| [`HubStairsGate.lua`](#hubstairsgatelua) | fresh new game | The champion-gated hub escalator: refusal, admission, and the ride back down. |
+| [`DebugParty.lua`](#debugpartylua) | fresh new game | Debug Set/Clear Party writes the party count and spawns the follower. |
+| [`VerifyBagLayout.lua`](#verifybaglayoutlua) | fresh new game | The expanded bag + item PC really shipped, and survives a save + core reboot. |
+| [`VerifyBedroomPC.lua`](#verifybedroompclua) | fresh new game | All four bedroom PCs, and the table-*pointer* test that distinguishes them. |
+| [`VerifyPCScreen.lua`](#verifypcscreenlua) | fresh new game | Building-PC screen animation on the two layouts that were broken. |
+| [`OwMonSprites.lua`](#owmonspriteslua) | fresh new game | Map-placed overworld Pokémon carry the `OBJ_EVENT_MON` bit, on seven Johto maps. |
+| [`VioletMart.lua`](#violetmartlua) | fresh new game | Violet City's mart clerk stocks both tiers instead of blue-screening. |
+| [`JohtoDayNightWorld.lua`](#johtodaynightworldlua) | fresh new game | The remaining day/night layout swaps, and three NPCs that had never spawned. |
+| [`JohtoDayNightLive.lua`](#johtodaynightlivelua) | fresh new game | Johto's day/night world updates with no map reload, both directions, and on Continue. |
+| [`NationalParkTiles.lua`](#nationalparktileslua) | fresh new game | Metatile-attribute width: the two arrow warps and the encounter band. |
+| [`TinTowerRoof.lua`](#tintowerrooflua) | fresh new game | The Tin Tower roof after the night map's deletion, driven by the real clock. |
+| [`JohtoNightLights.lua`](#johtonightlightslua) | fresh new game | Johto street lamps, the Olivine beacon and Whirl Islands glow lichen draw their own lights, not Poke Mart signs. |
+| [`OlivineHarborBoard.lua`](#olivineharborboardlua) | fresh new game | The OLIVINE board's BATTLE FRONTIER row now demands the S.S. TICKET. |
+| [`OlivineSeaBorder.lua`](#olivineseaborderlua) | fresh new game | Olivine's south-west and south-east sea corners, which no connection covers, draw sea rather than the old forest border, including after swimming in from Route 40. |
+| [`JohtoSealedSea.lua`](#johtosealedsealua) | fresh new game | The uncovered sea corners of Cherrygrove, Route 26 and Route 34 stay off screen: the rocks and fences that seal them block real input, and no reachable view holds an undefined cell. |
+| [`AlteringCaveResidents.lua`](#alteringcaveresidentslua) | fresh new game | Habitat traces and wild encounters in both Altering Caves. |
+| [`CinnabarFerryMooring.lua`](#cinnabarferrymooringlua) | fresh new game | Cinnabar and Route 20 share one ferry after either Sevii pass. |
+| [`SSAquaKantoCrossing.lua`](#ssaquakantocrossinglua) | fresh new game | The S.S. Aqua Kanto crossing in both directions, plus the persisted ferry departure record. |
+| [`BnetTerminal1F.lua`](#bnetterminal1flua) | fresh new game | The Battle Net wall terminal on one map per placement row, and the BP payout invariants. |
+| [`LevelUpSummary.lua`](#levelupsummarylua) | fresh new game | The post-battle "Your team grew stronger!" box, which `make check` cannot reach by construction. |
+| [`CatchSummaryStress.lua`](#catchsummarystresslua) | fresh new game | The catch flow into the level-up summary with real input: Pokedex page, nickname, naming screen, full-party swap of every kind, PC with one free slot, evolutions, doubles, 23 ball types and seeded mashes, with party and PC decoded every case. |
+| [`BattleYesNoFrames.lua`](#battleyesnoframeslua) | fresh new game | The framed battle Yes/No box at every offline site (learn move and its summary round trip, evolution after battle and from a Rare Candy, nickname, full-party swap, a wild double, Shift switch, forfeit), read out of VRAM under any Options frame and mashed. |
+| [`EvolutionMashStress.lua`](#evolutionmashstresslua) | fresh new game | Every evolution path (after battle, cancel, forget-move prompt, Shedinja, chains, whiteout, stone, Rare Candy, soft reset) mashed without a crash, strand or corrupt party. |
+| [`EconomyStress.lua`](#economystresslua) | fresh new game | The wallet at 0 and at the cap: mart buys and sells at their edges, buy-list mashing, trainer prizes, whiteouts at every Money Loss rate, and the Game Corner coin desk. |
+| [`DoorAnimsRegistered.lua`](#dooranimsregisteredlua) | fresh new game | Animated doors really resolve a `sDoorAnimGraphicsTable` row on the seventeen maps whose tilesets borrow another tileset's door metatile. |
+| [`JohtoVictoryRoadTiles.lua`](#johtovictoryroadtileslua) | fresh new game | The three Johto Victory Road floors draw as a cave, not as a secret base, after the `layout_version` retag. |
+| [`JohtoTilesetArt.lua`](#johtotilesetartlua) | fresh new game | The Johto League rooms, Hall of Fame and Cianwood shop draw pokemonHnS's art, not the same-named FRLG or Emerald tileset's. |
+| [`JohtoHeadbuttTutor.lua`](#johtoheadbutttutorlua) | fresh new game | The Ilex Forest Headbutt tutor can teach Headbutt (his menu marked every Pokemon NOT ABLE) and sets `FLAG_GET_HEADBUTT`. |
+| [`JohtoGiftReceipts.lua`](#johtogiftreceiptslua) | fresh new game | Bill's Eevee, Kirk's Shuckie, Randy's Kenya, the Karate King's Tyrogue and both Dragon's Den Dratini print "received", and a gift a full party sends to a box says which PC. |
+| [`AlphFossilLab.lua`](#alphfossillablua) | fresh new game | The Ruins of Alph lab and Devon's lab revive fossils on separate machines; a pre-split save's pending Johto fossil still comes back at Alph. |
+| [`JohtoPortedMenus.lua`](#johtoportedmenuslua) | fresh new game | The weekday siblings take their own day and the Alph researcher offers all five fossils: the HnS scripts' `MULTI_*` rows mean the same choice here. |
+| [`KantoPortedScenes.lua`](#kantoportedsceneslua) | fresh new game | The Viridian school whiteboard explains the condition its cell names, the Pewter gym guide and Jigglypuff scenes play FRLG's songs, and the Route 12 fishing guru's brother calls the record Magikarp the same size: the pokefirered scripts' names mean the same thing here. |
+| [`JohtoPlaceNames.lua`](#johtoplacenameslua) | fresh new game | Goldenrod's coin clerk, the Johto Safari Zone's welcome attendant and Victory Road's Owen name Johto places, not Mauville, Hoenn and Petalburg. |
+| [`GoldenrodPrizeClerk.lua`](#goldenrodprizeclerklua) | fresh new game | Goldenrod's Pokemon prize clerk: her own no-Coin-Case line, refusals at 0 and 119 coins, Abra at exactly 120, no charge for a NO, and a full-party Dratini to box 1 with the PC notice. |
+| [`GoldenrodNameRaterShelves.lua`](#goldenrodnameratershelveslua) | fresh new game | The Name Rater house shelves read as bookshelves and no longer offer a Unique Shiny Colors setting or a Challenge Viewer, neither of which exists. |
+| [`GoldenrodElevatorRides.lua`](#goldenrodelevatorrideslua) | fresh new game | The Goldenrod Department Store elevator to every floor and the basement, the current floor, both cancels, and seeded mashes through the doors and fades. |
+| [`AlphSlidingPuzzles.lua`](#alphslidingpuzzleslua) | fresh new game | All four Ruins of Alph sliding puzzles solved with real input: quit-and-retry, the floor drop to B1F, each reward picked up, and the Kabuto sensor and reward-room door. |
+| [`JohtoHeadbuttTrees.lua`](#johtoheadbutttreeslua) | fresh new game | A Johto tree answers A: the small-tree refusal without the Headbutt flag or a Pokemon that could know Headbutt, then "used Headbutt!" and a wild battle from the map's Headbutt table. |
+| [`JohtoViridianIndigoTiles.lua`](#johtoviridianindigotileslua) | fresh new game | Route 28, Route 26 North and the Johto Indigo Plateau draw pokemonHnS's art, and their window glass is blue by day and amber at night. |
+| [`JohtoBerrySlots.lua`](#johtoberryslotslua) | fresh new game | Nine Johto berry trees no longer share save slots with nine other Johto trees. |
+| [`KantoBerryOldSaves.lua`](#kantoberryoldsaveslua) | fresh new game | A save made beside a Kanto berry tree before the 5fac7e7f4d revision, resumed by Continue: every moved tree answers on its new tile and nothing stays on the old one, the added Route 6 and Route 25 plots appear, each harvest empties only its own slot, and a second save, reload and map change agree. |
+| [`AzaleaGymRide.lua`](#azaleagymridelua) | fresh new game | Azalea Gym Ariados ride carriers are species graphics, not a generic Lass. |
+| [`DayCareFlowers.lua`](#daycareflowerslua) | fresh new game | Route 34 Day Care and Goldenrod Flower Shop flower tiles actually animate. |
+| [`DaycareFullPartyEgg.lua`](#daycarefullpartyegglua) | fresh new game | A Route 34 daycare egg with a full party of 6 does not overwrite slot 5. |
+| [`JohtoTradeOddEgg.lua`](#johtotradeoddegglua) | fresh new game | Blackthorn's Emy trades her own Mr. Mime for a Dodrio; the Route 34 Odd Egg goes only to one of the seven answers, and the answer picks the baby. |
+| [`EncountersIncenseLink.lua`](#encountersincenselinklua) | fresh new game | Flat wild tables, Route 123 Roselia, Rose Incense mart, quest compile-out, Center 2F sealed. |
+| [`EncountersIncenseLink_MainMenu.lua`](#encountersincenselink_mainmenulua) | fresh new game | Mystery Gift is compiled out of the title/main menu even with the flag set. |
+| [`FollowerOutdoors.lua`](#followeroutdoorslua) | fresh new game | Grass/Bug followers comment on the outdoors (sniff / breeze / deep breath). |
+| [`FrontierMidSave.lua`](#frontiermidsavelua) | fresh new game | A paused Battle Tower SAVE_LINK persists SaveBlock3 past the old 5-sector window. |
+| [`HubNurseMonitor.lua`](#hubnursemonitorlua) | fresh new game | World Transit hub nurse heal spawns the FRLG 32x16 monitor, not Hoenn 24x16. |
+| [`JohtoFlyTeleport.lua`](#johtoflyteleportlua) | fresh new game | Fly and Teleport land on Johto heal aprons, not Center doors. |
+| [`IcePathDoor.lua`](#icepathdoorlua) | fresh new game | Route 44's Ice Path door can be walked into: nothing stands on (68,13), its only approach tile. |
+| [`AmbientWanderBlockers.lua`](#ambientwanderblockerslua) | fresh new game | Wandering Pokemon in Ecruteak, Blackthorn, Mt. Silver and Route 26 never stand on a door, its approach tile or the Burned Tower stair corridor. |
+| [`JohtoHofLegendaries.lua`](#johtohoflegendarieslua) | fresh new game | Johto HOF rematch does not re-arm already-caught Mew/Deoxys. |
+| [`JohtoMusicPass.lua`](#johtomusicpasslua) | fresh new game | Johto outdoor maps, cycling, and Radio Tower occupation play MUS_HG_*. |
+| [`JohtoWhirlpool.lua`](#johtowhirlpoollua) | fresh new game | Whirlpool without the Glacier Badge refuses; with it, the slide walks over the blockers. |
+| [`JohtoBadgeFieldMoves.lua`](#johtobadgefieldmoveslua) | fresh new game | Johto Flash and Rock Smash work from the Zephyr Badge, Cut from Hive, Strength from Plain, Fly from Storm, as the gym leaders, the HM givers and pokemonHnS say. |
+| [`JohtoWhiteoutHeal.lua`](#johtowhiteoutheallua) | fresh new game | Johto whiteout lands on the Violet apron, Center heals store aprons, FRLG monitor. |
+| [`KenyaMail.lua`](#kenyamaillua) | fresh new game | Randy's Kenya gift carries RetroMail; Route 31 sleeper removes her; TM41 bag-full is first. |
+| [`FamilyOptions.lua`](#familyoptionslua) | fresh new game | Four choices on every rate control and Text Speed, staged writes, reopen, real save/Continue, and global regional travel. |
+| [`FamilyOptionsFieldStress.lua`](#familyoptionsfieldstresslua) | fresh new game | Options from the main menu (before New Game and Continue) and from the Start menu with a follower, a Repel, rain and Surf, restoring the field each time. |
+| [`InstantTextStress.lua`](#instanttextstresslua) | fresh new game | Instant text mashed through nurses in all three regions, building PCs, the Pokedex, Trainer Card, PokeNav, Name Raters, Move Relearners, a Day Care, TV, a catch with nickname, Cut, Rock Smash, Strength and Flash, Safari Zone time's up and Bug-Catching Contest judging. |
+| [`StartOptionsStateStress.lua`](#startoptionsstatestresslua) | fresh new game | Start-menu Options during a DexNav search, in a Flash-dark cave before and after Flash, on both bikes, mid fishing chain, in both Safari Zones, in the Bug-Catching Contest and a Frontier lobby, restoring each state. |
+| [`ContinueOddMoments.lua`](#continueoddmomentslua) | fresh new game | Save then Continue (soft reset or power cut) while surfing with a follower, underwater, next to a visible wild Pokemon, aboard the S.S. Anne and S.S. Aqua, and in the hub after a Hub Pass fired from Surf: same map, tile, party, region, whiteout point and avatar state, and control returns. |
+| [`FishingAcrossRegions.lua`](#fishingacrossregionslua) | fresh new game | Old, Good and Super Rod through SELECT in New Bark, Vermilion and Route 104 (a battle against a species from the map's fishing table), "Not even a nibble" on three maps with fishable water and no table, seeded mash casts, casts while surfing, and the region's own adviser (Oak, Elm, Dad) for a rod facing land. |
+| [`WaterFieldMoves.lua`](#waterfieldmoveslua) | fresh new game | Surf on and off ten times with a follower (sprite slots, tile VRAM and palette tags stay flat), Waterfall up and back down in all three regions, no Dive on Route 41's deep water, and Dive and emerge on Route 124. |
+| [`ContinueDarkCave.lua`](#continuedarkcavelua) | fresh new game | Save then Continue in Flash-dark Dark Cave on the arrow warp the player arrived on, and again after FLASH: tile, facing, song, follower and flash state come back, and the warp still leaves. |
+| [`ItemBallFullPocket.lua`](#itemballfullpocketlua) | fresh new game | An item ball with a full Items pocket and 999 Potions: refused and left alone; with one free slot, taken onto a new stack. |
+| [`MauvilleGymFollowerBarrier.lua`](#mauvillegymfollowerbarrierlua) | fresh new game | Mauville Gym switch 2 pressed from the tiles its barriers cover: the follower goes into its ball instead of standing in the beam, and comes back out on the next step. |
+| [`CianwoodFlyGate.lua`](#cianwoodflygatelua) | fresh new game | Chuck's wife follows `VAR_GETFLY`, not a held HM02: no "lost to you" before Chuck, the already-have line on the give, then the repeat line. |
+| [`CardKeyDescription.lua`](#cardkeydescriptionlua) | fresh new game | The Radio Tower Director's CARD KEY obtain box names no Silph Co.; Bag shots of the CARD KEY and BASEMENT KEY descriptions. |
+| [`TextWidthTour.lua`](#textwidthtourlua) | fresh new game | One fixed-input pass over 211 screenshots of the screens that centre or size text with `GetStringWidth`, for pixel-diffing two builds; the BW battle action labels (normal, Hoenn Safari, Kanto Safari) are centred in their buttons. |
+| [`AlphSlidingPuzzleMash.lua`](#alphslidingpuzzlemashlua) | fresh new game | Seeded mashes on all four Ruins of Alph sliding puzzles keep every board invariant; B beats A on one frame; a final placement with A and L leaves the cursor upright and the board solved. |
+| [`RevisedHintLines.lua`](#revisedhintlineslua) | fresh new game | The six rewritten NPC and sign lines (Elm, both Goldenrod bike clerks, the 2F youngster, the Radio Tower quiz, the Pallet notice, the Six Island old man) through their real triggers, with the bike gift's refuse, bag-full and accept branches. |
+| [`HatchMetLocation.lua`](#hatchmetlocationlua) | fresh new game | Eggs hatched in Ecruteak and in four Johto sections at or past 0xFD record the right met location, summary memo and Protein friendship bonus; no bonus for a special area, even in the Hub 2F; gifts there read SPECIAL AREA; an OT that is a prefix of a seven-letter player name is an outsider (EXP, obedience, memo). |
+| [`RelearnerLongLearnset.lua`](#relearnerlonglearnsetlua) | fresh new game | Fallarbor's relearner lists all 29 of Gallade's and 24 of Zangoose's relearnable moves, scrolls to both ends, survives a mash and teaches the last one into a full moveset. |
+| [`CapacityArrivals.lua`](#capacityarrivalslua) | fresh new game | Nineteen Pokémon givers in three regions with the party and every PC box full, accepted and mashed at Instant and Mid text: nothing given or moved, control back; with one free slot the gift lands there once and takes the typed nickname. |
+| [`BattleNetShardEdges.lua`](#battlenetshardedgeslua) | fresh new game | The Battle Net BP clerk, stone vendor and Director at short, exact and full-pocket balances, and menu mashes that must conserve BP and shards. |
+| [`IndigoVictoryRoadExits.lua`](#indigovictoryroadexitslua) | fresh new game | Victory Road's top exit and the league town above it join both ways on foot in Johto, Kanto and Hoenn; the Johto Indigo Plateau's south stairs lead down Route 23 to the cave mouth. |
+| [`PromptSafetyEvIv.lua`](#promptsafetyevivlua) | fresh new game | Intro skips difficulty selection; outfit B stays on the picker; EV/IV START flips page. |
+| [`RedGyarados.lua`](#redgyaradoslua) | fresh new game | Lake of Rage Red Gyarados is MON\|SHINY\|GYARADOS in the overworld and in battle. |
+| [`Route41SeaReturn.lua`](#route41seareturnlua) | fresh new game | The Route 40/41 strait is two-way: surf north from a Route 41 sea arrival onto Route 40 past its arrow row. |
+| [`Route41SurfBgm.lua`](#route41surfbgmlua) | fresh new game | FldEff_UseSurf on Route 41 plays MUS_HG_SURF, not Hoenn MUS_SURF. |
+| [`Route41SurfArrival.lua`](#route41surfarrivallua) | fresh new game | Each Route 41 sea arrival starts the player surfing on its tile, and the player can surf south from it. |
+| [`LanceMultiBattle.lua`](#lancemultibattlelua) | fresh new game | The Rocket HQ multi battle starts with four battlers (Ariana, Lance, the Grunt) and its trainer intro does not assert. |
+| [`LanceMultiOutcome.lua`](#lancemultioutcomelua) | fresh new game | Lance's Rocket HQ multi battle, reached through Ariana's trigger: a forfeit (Normal and Hard) whites out and re-arms the ambush, a win runs the generator cutscene. |
+| [`Route37CrossingProbe.lua`](#route37crossingprobelua) | fresh new game | Walking the Route 36/37 connection both ways with a follower does not crash. |
+| [`DayNightCrossingProbe.lua`](#daynightcrossingprobelua) | fresh new game | The Johto day/night flip at every alignment with the Route 36/37 crossing, both ways. |
+| [`SlowpokeWellRescue.lua`](#slowpokewellrescuelua) | fresh new game | Slowpoke Well Jessie/James gate, Kurt no longer seals Proton, Rocket walk-out. |
+| [`TohjoCelebi.lua`](#tohjocelebilua) | fresh new game | A full-HP Celebi follower arms the Tohjo Falls Giovanni scene. |
+| [`ExpansionHealthboxes.lua`](#expansionhealthboxeslua) | fresh new game | Issue #120 A: Safari leftover-ball text (FillSpriteRect left=55), singles nick/HP numbers, doubles healthboxes. |
+| [`CatchTutorial.lua`](#catchtutoriallua) | fresh new game | Issue #120 B: Viridian Old Man tutorial does not say WALLY; Petalburg Wally control still does. |
+| [`DayNightTint.lua`](#daynighttintlua) | fresh new game | Issue #120 C: day/night palette tint on Hoenn/Kanto/Johto routes, cave control, night fade-in. |
+| [`RainPaletteSlots.lua`](#rainpaletteslotslua) | fresh new game | Object palettes loaded mid-rain take exactly the rain colour map, and every slot returns to its unfaded colours when rain stops in place. |
+| [`DroughtNightTint.lua`](#droughtnighttintlua) | fresh new game | Drought keeps the day/night tint: Sootopolis's abnormal weather at 22:30 is darker than at 14:30 at every drought stage, and the drought fade-in never outshines the settled night palette. |
+| [`HubPassReCross.lua`](#hubpassrecrosslua) | fresh new game | The Hoenn hub gate seeds Littleroot ONCE on **both** gender branches; re-crossing does not rewind; `hoennIntroDone` only latches arrival narration, while the Stone Badge alone unlocks Slateport. |
+| [`HoennHofHome.lua`](#hoennhofhomelua) | fresh new game | After the Hoenn Hall of Fame, Continue lands outside Brendan's or May's own door; Birch's scene, Mom calling the champion home once, then the S.S. Ticket scene from the front door, the stairs or a whiteout, never in the rival's house. |
+| [`MomCallFromRoute101.lua`](#momcallfromroute101lua) | fresh new game | After the first Hoenn Hall of Fame, a champion who leaves the lab some other way and walks back in from Route 101 still gets Mom's call: she appears once at their own door, the current map stays Littleroot and the camera inside it, and the camera ends on the player. |
+| [`HofCreditsMash.lua`](#hofcreditsmashlua) | fresh new game | The Hall of Fame in all three regions mashed to the title (no credits roll by design), Continue lands on each region's respawn with control, and soft resets during the Hoenn ceremony's save. |
+| [`FrontEndSoftReset.lua`](#frontendsoftresetlua) | fresh boot | A+B+Start+Select on the copyright screen, intro, title, main menu, new-game speech, gender choice, naming screen, field and between CONTINUE and the field; every Continue lands on the saved tile. |
+| [`MapPopupStress.lua`](#mappopupstresslua) | fresh new game | Gen 8 map-name pop-ups thrashed across seams in all three regions, a door warp mid pop-up and pop-ups over rain, thunder and ash; the window registers return to the field's. |
+| [`FrostyGrassFieldEffect.lua`](#frostygrassfieldeffectlua) | fresh new game | The grass rustle, the overworld wild encounter grass hop and DexNav's shaking grass on Mt. Silver's frosty grass take the frosted palette by day and under the night tint; Route 101 keeps the green one. Cut on that grass throws frosted clippings and leaves snow, and Cut on Route 101 and Route 30 changes nothing outside its reach. |
+| [`CutGrassKantoJohto.lua`](#cutgrasskantojohtolua) | fresh new game | CUT from the party screen clears tall grass, long grass and wheat in Kanto (Viridian Forest, Route 13) and Johto (Routes 29, 33 and 39, National Park) to stubble on the ground under it, changes nothing outside its reach, and the grass grows back when the map reloads; Route 101 is the control. |
+| [`CutGrassStubble.lua`](#cutgrassstubblelua) | fresh new game | CUT leaves stubble (the ground with short stalks of its own grass) in Hoenn, Kanto and Johto, including Fortree's long grass roots, the wheat and Mt. Silver's frosty grass; no step on stubble starts a wild battle while steps on the grass beside it do; the stubble survives a battle and a save and Continue on the same map (also with the cut on the saved view's last row, where Continue must cut the roots below again), crosses a map seam while on screen, and the grass grows back after leaving and returning. |
+| [`LinkEraRemnants.lua`](#linkeraremnantslua) | fresh new game | No reachable tile, NPC or daily line still offers the retired link features (the Johto gym-sign doorsteps, the Frontier Maniac's daily rotation, the Route 114 berry man), and the kept records boards open and close. |
+| [`RefuseOldSave.lua`](#refuseoldsavelua) | `fixtures/v3.srm`, `fixtures/v13.srm` | The historical v3 and outgoing v13 saves are refused at load. |
+| [`TrimmedJohtoScenes.lua`](#trimmedjohtosceneslua) | fresh new game | The hub Curator, Mr. Pokemon's egg scene, Olivine's ticket woman, the S.S. Aqua cabin bed and the Safari Zone Gate incense clerk under seeded mashes, after 5ac8745870 cut their dead branches. |
+| [`SaveGateStress.lua`](#savegatestresslua) | fresh new game | Forged flash images (older, newer, damaged) each get their own main menu verdict, and NEW GAME over a refused cart replaces it cleanly, power cuts included. |
+| [`RelearnerHeartsMash.lua`](#relearnerheartsmashlua) | fresh new game | The move relearner's contest hearts checked every frame under seeded mashes of the summary relearner (both pages, the forget-move screen) and the Fallarbor, Blackthorn and Two Island relearners: none on the battle page or under a Yes/No, all 16 for a contest-page move, never stale; two Bs leave the summary relearner, B at a scripted give-up keeps the list. |
+| [`DexNavHudFrames.lua`](#dexnavhudframeslua) | fresh new game | DexNav's search HUD on a Hoenn, Kanto and Johto route with five Options frame types and four weathers: its frame tiles (0x223..) and palette 13 hold the ROM art, the message box and selected-frame tiles and palettes 14/15 stay untouched, and a sign, a walk and the Start menu leave BG0 clean. |
+| [`HofKantoFrames.lua`](#hofkantoframeslua) | fresh new game | The Kanto Hall of Fame trainer panel with all 20 Options frame types (three under a mash): the frame tiles and palette 14 in VRAM are that frame's ROM art, the panel uses them with its text on palette 15; then the Viridian PC's Hall of Fame viewer. |
+| [`BagPartyStates.lua`](#bagpartystateslua) | fresh new game | The SwSh Bag's party slot art with a held item, a fainted Pokemon, an Egg, poison, paralysis and sleep at three and six members, through Potion > Use and Give target walks: every slot's BG2 pixels and palettes read back exact. |
+| [`DexNavFogGrass.lua`](#dexnavfoggrasslua) | fresh new game | DexNav's shaking grass under clear weather, horizontal fog and diagonal fog, by day and by night: the drawn 16x16 target cell's mean colour stays within 20 of the same cell with the sprite hidden (#739). |
+
+Every entry below is **`evidence`**: it asserts a real, load-bearing contract, and where a
+discrimination check was run it is recorded in the entry. (The other tier the harness
+recognises is `probe` — exploratory or diagnostic, where a failure may be a harness quirk.
+There are no probe suites in the tree right now.)
+
+### `SmokeBoot.lua`
+
+symbols + lib load on a fresh build; boot to hub, empty party, step + object dump read correctly. The harness self-test.
+
+### `HubIntroTour.lua`
+
+A fresh game offers the tour on arrival. Declining releases the player on the crest. The Curator offers a replay before handing out the Hub Pass and Pokévial. The suite accepts the replay from two different adjacent tiles, checks all nine stops in order, then reloads the map and checks the guide's position, facing and movement state.
+
+### `HubIntroTourFollower.lua`
+
+The player brings a follower to the Curator and accepts his replay. All nine stops must run in order. The suite samples follower visibility and distance during the walk, then checks the guide is home after the tour and the player has control.
+
+### `EscortStress.lua`
+
+Every escort the hack ships outside the hub tour, started from its real trigger and then mashed: A, B, Start, Select, L, R and all four directions cycle every few frames from the moment the guide moves until the script context shuts down. Cherrygrove guide gent: decline at a coord trigger (state 1, gent stays), the talk re-offer from (57,9), and the Top / Mid / Bottom triggers, each ending on (41,16) with the gent removed, `FLAG_HIDE_GUIDE_GENT_CHERRYGROVE` set, the house copy shown and `VAR_CHERRYGROVE_CITY_STATE` 1. Violet Earl, talked to from the south and from the east (the only two open sides, and the two `VAR_FACING` cases the script switches on), both ending on (38,38) with Earl hidden. Pewter gym guide via the coord trigger, from the west, and from the Route 3 side, where `VAR_FACING` is WEST and the script skips the walk by design. Every run asserts no vblank stall or crash screen, Start never opened the menu mid-walk (so a mid-escort save is unreachable), the field callback never changed, the final tile, and that a real step lands afterwards. **The guide's removal is read at script end:** Pewter's script clears `FLAG_HIDE_PEWTER_CITY_GYM_GUIDE`, so he respawns home on the next camera update by design.
+
+### `HubStairsGate.lua`
+
+Issue #59 part C, the full staircase cycle live: a non-champion stepping onto the (2,14) apron is bounced back with the ACCESS DENIED message and control returns; a champion (flag set + map re-entered, so ON_TRANSITION disarms the gate) walks the same path, boards the escalator and rides to RegionHub_2F; the descent lands on (1,14) and `EscalatorWarpIn_End` auto-walks the player east onto the apron with control returned — the D1 guard behaviour on the new warp pair. ★ Two traps this suite paid for: a coord-event script that merely `end`s leaves the field controls LOCKED (script startup locks them and only a release path unlocks), so the admitted case must make the event stop MATCHING (the ON_TRANSITION var-arm idiom) rather than run a no-op branch; and `ensureFree()` beside an escalator RIDES it — prove control away from the tile.
+
+### `DebugParty.lua`
+
+Issue #44's debug party actions, in a real ROM. `DebugAction_Party_SetParty` filled `gParties` and never wrote `gPartiesCount`, so the game saw an empty party and the action failed **silently** — the menu just closed. This suite is the half `make check` structurally cannot cover: `battle_main.c` recomputes every party count from the array under `#if TESTING`, so the value self-corrects in a test build and the bug is only observable in a shipped ROM. Asserts the count on Set Party, that the follower spawns **on the same frame with no map reload** and is the party's lead (`graphicsId & 0x8FFF` == Wobbuffet), that Clear Party removes both count and follower, that Set → Clear → Set round-trips without leaving the map, and that a debug battle runs with a published player count. **★ Two traps this suite paid for:** the follower spawns *invisible under the player* and emerges on the first step, so sampling it after any `drain()` (which steps via `ensureFree()`) cannot tell "spawned hidden then stepped out" from "spawned visible" — sample before the drain; and Down + A pressed during the battle's send-out text is silently eaten, so the first run "opened" a party menu that was really still `Go! Buffie!` and the count assertion passed for the wrong reason. The menu is now proven open by `gMain.callback2` moving to `CB2_UpdatePartyMenu` and back, which a screenshot cannot establish — and closing it again is the anti-lockup check, since `maxMonIndex = count - 1` underflows to 255 at count 0.
+
+### `VerifyBagLayout.lua`
+
+Issue #24's expanded bag + item PC really shipped (Items 60 / Key Items 99 / PC 150), and a slot past the old 30-slot cap survives a save + core reboot.
+
+> **Why pointer gaps and not just capacities:** `gBagPockets[p].capacity` is assigned from
+> `BAG_*_COUNT` at runtime, so reading it back only proves the *constant* changed. What #24
+> actually did was resize `struct Bag` inside SaveBlock1. Consecutive pockets are contiguous
+> fields, so the gap between two pocket pointers **is** the earlier pocket's real slot count × 4 —
+> that distinguishes "the header says 99" from "the save block genuinely holds 99". The suite also
+> pins `bag` at `+0x6F8`, which is the runtime check on the `include/global.h` offset comments
+> (they were stale for the whole life of the expansion and read `0x568`, a pre-expansion value).
+
+> **Occupancy is seeded by a direct RAM write, deliberately.** Driving `PC/Bag → Fill…` was
+> tried first and is not usable as evidence: debug submenu cursor state is documented to persist
+> between opens, so a run where the fill silently never fires reports `occupied=0` — which is
+> indistinguishable from a real defect. It produced exactly that false negative once.
+
+### `VerifyBedroomPC.lua`
+
+Issue #55's playtest checklist — all four bedroom PCs on one fresh new game. `6d86b3c2` stopped New Bark and Pallet offering a DECORATION entry the decoration system was never adapted to, by adding a third top-menu table selected on `gMapHeader.mapLayoutId`, and shipped without ever being run. **★ The load-bearing assertion is the table POINTER, not the count:** `sBedroomPC_NoDecorOptionOrder` and `sPlayerPC_OptionOrder` have identical contents *and* an identical count (both `{ITEMSTORAGE, MAILBOX, TURNOFF}`), so only the pointer distinguishes them — which is why `PlayerPC_TurnOff` (`src/player_pc.c:518`) must compare pointers while `InitPlayerPCMenu` (`:423`) must stay a row-count test (the two window templates differ in nothing but `.height` 6 vs 8). The two tests genuinely go in opposite directions and the suite checks both keys independently, plus `gWindows[sMenu.windowId].window.height == 2 × rows` for the "snug box" — which is assertable in RAM, not screenshot-only, because `AddWindow` copies the template verbatim. TURN OFF is verified by watching `sGlobalScriptContext.scriptPtr` enter the map's own shutdown script: if the pointer test were ever converted to a count test, both 3-option bedrooms would fall through to `ScriptContext_Enable()` and no script would run, which is exactly what that watch catches. **★ Both Littleroot bedrooms are gender-gated** (Brendan's MALE-only, May's FEMALE-only), so one run covers all four by seeding `SaveBlock2.playerGender` (+8). **★ Two pre-existing New Bark defects it had to be written around, neither caused by the fix:** #57 — its PC reuses Littleroot Brendan's gender-gated script, so a female player can never open it (the suite asserts the bug's *presence*, so it turns red the day #57 is fixed); #58 — its PC tile is metatile 648, behaviour `MB_NORMAL`, and the map holds no `MB_PC` tile, so the screen never animates and a `tileAt` "screen turned off" assert would pass on a build where the shutdown script never ran. New Bark asserts the tile is *inert* instead. **★ Use New Bark warp 1, never warp 0** — from (9,2) every southward route crosses the `coord_event` wall-clock triggers at (9,3)/(10,3), which hijack the run. **★ Never `F.pick`/`F.menuLive` on the 3-option menu** — they press Down to probe, and `Menu_ProcessInputNoWrap` *clamps* instead of wrapping, so a cursor driven past row 0 can never return. Full doll *placement* is deliberately not claimed: the shipped change cannot reach it, so the suite asserts the boundary of the changed code (DECORATION is present and really enters `DoPlayerRoomDecorationMenu`).
+
+### `VerifyPCScreen.lua`
+
+Issue #47's building-PC screen animation, on the two layouts that were broken. Johto centres picked their PC metatile by **region**, so "not Kanto" fell through to Hoenn's `METATILE_Building_PC_On` (5) — and mt 5 in `gTileset_Johto_Building` is a plain `MB_NORMAL` wall, which is why the reported symptom was both "the screen looks wrong" *and* "I couldn't use it again until I left and came back": the tile stopped being a PC, and only a map reload restored the blockdata. `RegionHub`'s PC had a second, unrelated failure — `IsBuildingPCTile` hardcoded `isFrlg = FALSE`, so the hub's **u32** attributes were read as u16 and its PC reported behaviour `0x5A` instead of `MB_PC`, so neither detector fired and it never animated at all. The suite reads the **live map grid** (`gBackupMapLayout`) across the whole 5-flicker cadence rather than screenshotting, because the wrong metatile still draws *something* — a screenshot assert would pass on the broken build. The load-bearing checks are the ones that fail on the old ROM: mt 4/5 must **never** appear at a Johto PC tile, the tile must still read 98 after the PC closes, and the PC must **re-open without leaving the map**, which is the user-visible regression itself.
+
+### `OwMonSprites.lua`
+
+Issue #49's map-placed overworld Pokémon, on seven Johto maps (Route 35, Route 36, National Park, Ecruteak City, Bellchime Trail, Route 46 and the Whirl Islands' Lugia chamber). All 741 were authored with `OBJ_EVENT_GFX_OW_MON`, which has no `OBJ_EVENT_MON` bit, so `GetObjectEventGraphicsInfo` skipped `SpeciesToGraphicsInfo` and indexed `gObjectEventGraphicsInfoPointers[]` onto `gObjectEventGraphicsInfo_Follower` — `TAG_NONE` tiles, `OBJ_EVENT_PAL_TAG_DYNAMIC` palette, no `.images` — and nothing fills those slots for a map-placed object, so the sprite drew whatever was resident. The assertion is on the **bit**: pre-fix every one of these objects reads `graphicsId == 240` with bit 14 clear, so the suite fails against the old ROM instead of passing on nothing. It then checks the masked species against the exact set each `map.json` places, because `OW_SUBSTITUTE_PLACEHOLDER = TRUE` makes a *wrong* species a silent Substitute doll rather than a crash. Counts are deliberately not asserted exactly: only the nearest objects spawn (`OBJECT_EVENTS_COUNT` 16 against up to 64 templates — BellchimeTrail sits at exactly 64) and the whole `FLAG_NIGHT_POKEMON` half is hidden, so an exact count would be flaky by construction; ≥1 spawned plus "every spawned one is legitimate" is the honest pair. Screenshots per map cover the visual half of the acceptance.
+
+### `VioletMart.lua`
+
+Issue #48's Violet City mart clerk. The clerk ran `pokemart 0`, so `SetShopItemsForSale(NULL)` tripped its `assertf` and blue-screened right after "How may I serve you?" — a runtime-only failure that built, linked and booted clean, which is why a playtest was the only thing that ever found it. Asserts on `sMartInfo`, not on a screenshot: the assert's own recovery block leaves `itemCount` at 0 with the dummy list, so requiring a specific non-zero count and the exact item ids fails against the old build instead of passing vacuously. Covers **both** stock tiers, including the one normal play cannot reach — the shared Cherrygrove script branches on `VAR_NEWBARK_TOWN_STATE >= 5`, and New Bark's only land exit is gated on Mom's farewell (the sole writer of 5), so the 2-item tier is dead data in a real playthrough. A debug warp arrives with the var still 0 and gets it for free; the run then writes 5 and re-opens to check the 4-item list players actually see, which is also what proves the region-var write reached `GetVarPointer`'s SaveBlock3 branch rather than agreeing with itself. **★ Two traps this suite paid for:** `sMartInfo` is a `static` that KEEPS the last shop's list after it closes, so a second read returns the first shop's stock unless it is cleared first; and `gText_HowMayIServeYou` is `"Welcome!\pHow may I serve you?"` — the `\p` is a page break that waits for a button, so a single A press opens the conversation but never reaches `pokemart`.
+
+### `JohtoDayNightWorld.lua`
+
+The rest of issue #52's playtest checklist, which #56 inherited and which nobody had ever run. Covers the two remaining `setmaplayoutindex` swaps (`MtSilver_SummitDay`, `GoldenrodCity_DepartmentStore_7F` — TinTowerRoof.lua has the third) in both directions, and three human NPCs that had never once spawned for any player: Route 35's Policeman Dirk (local id 8, three tiles from warp 2, so no navigation), and the Goldenrod Underground haircut brothers — a genuine day/night **pair** on one column, which is the strongest available shape because the negative half is asserted too. **★ Every warp deliberately targets a different map than the current one**, because `warpTo`'s success test is group+map only: called while already on the target it returns true having warped nobody *and* leaves the debug menu open, which then silently eats every later step. That is why the day and night passes are interleaved instead of run map-by-map. The Underground needs exactly one step down before sampling: from warp 2 at (12,10) the spawn window (`y in [py-7, py+9]`) reaches the night brother at y=16 but misses the day one at y=20 by a single row. `TRAINER_KEITH` (Route 34) and `TRAINER_JAMIE` (Route 39) are deliberately **not** covered — both sit ~30 tiles from their nearest warp, which is navigation cost behind no new mechanism.
+
+### `JohtoDayNightLive.lua`
+
+Issue #56 item 1: Johto's day/night world updates **without a map reload**. #52 shipped `UpdateJohtoDayNightFlags()` into the two map loaders only, so crossing 19:59 → 20:00 while standing still changed nothing on screen. Route 37 is the bed because it is unusually clean: local id 5 (VULPIX, `FLAG_NIGHT_POKEMON`) and local id 11 (PIDGEY, `FLAG_DAY_POKEMON`) sit on adjacent tiles three rows above warp 0, and only four of the map's 18 templates fall in `TrySpawnObjectEvents`' window from there — two of which are `LIGHT_SPRITE`s that take no `gObjectEvents` slot — so there is no slot pressure to confound a "did it spawn" check. **The "no map reload" clause is proved by polling `gMain.callback2` on every frame of the wait**, because every reload path in the engine (`CB2_LoadMap`, `CB2_ReturnToField`, a battle) swaps it away from `CB2_Overworld`; no positional check could establish it, since the player never moves either way. The flip is driven **both** directions, which rules out a one-shot latch that fires once and never re-arms, and it carries the **polarity** check that no compile-time gate can: an inverted build compiles, boots, tints correctly and inverts the whole world. A final phase covers item 3 — Continue — where the discriminating assertion is that the stale **day** mon is *gone*: `SpawnObjectEventsOnReturnToField` replays the saved `gObjectEvents` array verbatim and never re-reads the hide flags, and the camera update only ever ADDS objects, so nothing but the latched refresh can remove one that is in view. That phase must call `boot(group, keepScene = true)`: the default cleanup runs `ensureFree()`, which **steps the player**, and a step runs the camera update's own `TrySpawnObjectEvents` — spawning the night mon for a reason unrelated to the fix and making the check vacuous. **★ Two clock levers, and you need BOTH — this suite failed once for getting it wrong.** `SaveBlock2.localTimeOffset` (`+0x98`) is the only lever that survives a warp, because `LoadMapFromWarp` zeroes `sHoursOverride` at `src/overworld.c:989`, eighteen lines *before* the day/night hook at `:1007`; `gLocalTime = sRtc - localTimeOffset`, so winding the offset forward winds the clock back. But the offset **is save data**, so winding it after saving is undone by the reload — the first run of the Continue phase duly reported `resumed: clock 14:30`. Building "a save whose flags disagree with its own clock" (which in real play comes from the RTC advancing while the game is off) therefore needs `sHoursOverride`, which lives in **EWRAM and is not saved**: wind the offset to night, override the displayed hour back to day, save, then `client.reboot_core()` clears the override and the reloaded save reads night against day flags and day objects. **★ The TOD tick is not once a minute:** `gTimeUpdateCounter` is `3600 / FakeRtc_GetSecondsRatio()`, measured at **180 frames (~3 s)** on this config, which is why the suite's waits complete in ~150 frames rather than ~3600. Zero the counter to force a tick on the next frame, which is what `SetTimeOfDay` itself does.
+
+### `NationalParkTiles.lua`
+
+Issue #53's metatile-attribute width, on the worst-affected layout. `MapGridGetMetatileAttributeAt` took the width from `mapLayout->isFrlg`, but the width belongs to the **blob**: National Park is a `"johto"` layout whose primary is `gTileset_General_Frlg`, natively u32, so it was read at u16 stride — metatile `m` landing on byte `2m` made even ids return another metatile's behaviour and odd ids return ~0 = `MB_NORMAL`. 455 of the map's 2688 tiles were wrong. The load-bearing checks are the two **arrow warps**, because they are deterministic and they were a softlock: `TryArrowWarp` needs `IsArrowWarpMetatileBehavior` and `TryStartWarpEventScript` needs `IsWarpMetatileBehavior` — which does not include arrow warps — so with (12,49)/(13,49)/(40,19) all reading `MB_NORMAL` none of the park's five warp events could fire by either route, and entering it was a one-way trip. The grass half covers the acceptance clause: 207 walkable encounter tiles became 412, and the suite walks the 22-tile band at y=29 that the fix creates, after a 35-step control walk over tiles that are non-encounter under **both** reads — so the first battle of the run cannot be "a battle happened after walking about". **★ Four traps this suite paid for, three of which made a correct fix look broken:** the Bug Contest layout's four south-gate tiles carry a `coord_event` (the attendant's retire prompt) and `TryStartStepBasedScript` runs coord events *before* the arrow-warp check, so `MB_SOUTH_ARROW_WARP` is unreachable there by design and asserting it fails on a working build — that phase now checks the retire prompt instead, as a regression test; an alternating two-tile grass probe spends half its steps on bare ground and duly reported a battle starting on the bare tile, hence the contiguous band; **there is no `BATTLE_TYPE_WILD` bit** — a wild single battle is exactly `BATTLE_TYPE_IS_MASTER`, so `flags == 0` is not the test; and `gBattlersCount` is still 0 the frame the overworld callback drops, so it must be sampled after the transition settles or a real battle reads as none. Also: the park places 15 overworld Pokémon and walking into one starts a wild battle from any tile, so the suite dumps its neighbours at battle start and refuses the attribution if a map-placed mon was in bump range — **excluding the follower by local id (254), because the debug party's Wobbuffet lead makes the player's own pet carry `OBJ_EVENT_MON` too.**
+
+### `TinTowerRoof.lua`
+
+Issue #50's deletion of `MAP_TIN_TOWER_ROOF_NIGHT`, driven at **both** day/night states on one fresh new game — **and, since issue #56 item 2, driven by the real clock rather than by hand-seeded flags.** #52's map-load hook recomputes both flags from the RTC before `ON_TRANSITION` runs, so the old seed was overwritten in flight and whichever pass disagreed with the wall clock had to fail, at every hour; it was BizHawk-only, so CI could not see it. The suite now winds `SaveBlock2.localTimeOffset` and asserts the flags as an **outcome**, which is strictly stronger and is what #52's acceptance actually asked for. It asserts the player still lands on `MAP_TIN_TOWER_ROOF_DAY`, the map that owns the Ho-Oh scripts. It then proves the roof still *works*: the layout swaps to the now **map-less** `LAYOUT_TIN_TOWER_ROOF_NIGHT` (which is why its `layouts.json` entry had to stay), `ON_TRANSITION` clears `FLAG_HIDE_HO_OH`, the kimono coord event fires, and Ho-Oh descends to (10,6) on both layouts — the descent being pure Day-map script, i.e. exactly what the deleted twin could never have run. Also pins the D3 weather fix (`WEATHER_SUNNY` by day, `WEATHER_NONE` by night), which `setmaplayoutindex` cannot do on its own. The Ho-Oh **battle** is deliberately not driven: a fresh save has an empty party and `BattleSetup_StartLegendaryBattle` has no 0-party guard. **★ Three traps this suite paid for:** `warpTo` checks group+map only, so calling it while already on the target map returns true having warped nobody *and* leaves the debug menu open, silently eating every later step; TinTower_8F **has wild encounters**, so a step along the only westward corridor is intermittently eaten (the stationary `MOVEMENT_TYPE_TOWER_BEAM` Rayquaza is a red herring — that constant is `#define`d to `MOVEMENT_TYPE_NONE`); and Ho-Oh reaching (10,6) is the *middle* of the cutscene, not the end, so asserting there catches the player still under `lockall` — with kimono girls on three sides, `ensureFree()` can never report free, so an actual northward step is the release test.
+
+### `OlivineHarborBoard.lua`
+
+Issue #79's credential on the OLIVINE harbour board's BATTLE FRONTIER row. `OlivinePort_EventScript_ChoseBattleFrontier` was the one row of the six with no gate at all — the three island rows each do `checkitem` + `goto_if_unset FLAG_ENABLE_SHIP_*` and this one went straight to `call OlivinePort_EventScript_EnterShip` — so anyone who could open the board (`VAR_SSAQUA_STATE >= 7`) sailed to the Frontier for free. It now checks `ITEM_SS_TICKET` in the siblings' exact shape (`checkitem`, then `bufferitemname` because `OlivinePort_EventScript_Sailor_NoCredentials` prints `{STR_VAR_1}` three times, then the branch). One fresh new game, one seeding of the board state (`VAR_SSAQUA_STATE = 7`, `VAR_NEWBARKTOWN_LABSTATE = 11`, `FLAG_HIDE_OLIVINE_PORT_OAK` because PROF. OAK stands on the *exact* tile the player must occupy), two passes: **with** the ticket — put in the bag through the debug give-item spinner before anything moves — the row still boards and still lands on `MAP_BATTLE_FRONTIER_OUTSIDE_WEST`, which is the no-regression half a refuse-everybody gate would fail; **without** it the same row refuses, the player is still standing in `MAP_OLIVINE_CITY_PORT_INSIDE`, a box opened, and the box *names the ticket* — `bufferitemname`'s effect is asserted, not assumed, by seeding `EOS` into `gStringVar1[0]` beforehand so the check cannot pass on a stale buffer (which branch ran and what it printed are two different claims, and `OlivinePort_Text_NoPass` prints `{STR_VAR_1}` three times) — and control comes back. Segment A also carries the two guards this file's own header comment demands of anything near its `warpsilent`s: `gMain.vblankCounter1` still ticking (the only reliable assert-screen detector — `AssertfCrashScreen` busy-loops *inside* `CB2_Overworld`, so `F.ow()` reads green with the crash screen up), and the persisted region **unchanged**, which is issue #69's "this row makes no region claim" decision made assertable. Stash-verified: with the `scripts.inc` hunk removed and the ROM rebuilt the suite scores **18/20**, both failures in segment B and both naming the defect — `gStringVar1[0]=0xFF` (the seeded EOS survived, so `bufferitemname` never ran) and `grp=26 map=4 pos=(20,67)` (the ticketless player standing on the Frontier dock). **★ The gate deliberately omits `FLAG_HOENN_CHAMPION`**, which the Hoenn-side `BattleFrontier_OutsideWest_EventScript_FerryAttendant` demands on top of the ticket: that is Hoenn's champion bit (`FLAG_SYS_GAME_CLEAR` is the any-region first-HOF bit; GameClear sets it from Johto too), and a Johto champion is given `FLAG_IS_CHAMPION` / `FLAG_JOHTO_CHAMPION` instead (`JohtoPokemonLeague_HallOfFame/scripts.inc:61-62`), so a literal mirror would shut the row for precisely the players the board exists for — which is why this suite sets no Hoenn champion flag and still expects the first pass to sail. **★ Four traps it paid for.** The one that mattered: **`F.step()` is a coordinate-CHANGE detector, and `OlivinePort_EventScript_EnterShip` walks the player two tiles onto the boat with `applymovement`** — so a "press B until a step lands, then read the map" loop breaks out mid-cutscene, samples the map hundreds of frames before the `warpsilent`, and reports OLIVINE. The first version of this suite scored a full 17/17 against the *pre-fix* ROM for exactly that reason (the tell was `pos=(8,18)`, the boat tile, in its own detail string); the refusal is now settled on a fixed B-press budget that only stops early if the player really leaves the map. Then: `sMenu` is a **static that keeps the last menu's fields**, and this suite opens the same six-row board twice with only debug-menu (ListMenu) traffic in between, so the second wait returns true on its first probe against the *first* pass's `maxCursorPos` unless both it and `cursorPos` are zeroed first — the same trap `VioletMart.lua` pays for with `sMartInfo`; `lib`'s `menuLive()`/`pick()` are unusable on this board at all, because it is `message` + `waitmessage` + `multichoice` and their Down-probe lands mid-typewriter, letting the A press behind it select row 0 = VERMILION; and the berth corridor is one tile wide, so `ensureFree()`'s Left/Right always reports stuck and a vertical step is the freedom probe. The ticket is taken back by a direct write of `0` over the key-item slot's **id** (`{u16 id, u16 quantity}`, only the quantity is XORed against the encryption key, `src/item.c:66`), there being no debug remove-item action.
+
+### `OlivineSeaBorder.lua`
+
+Olivine City (52x72) connects to Route 40 on the left (covering x < 0), Olivine Port Outside below at offset 5 (x 5..36) and Route 39 above, so nothing covers x 0..4 or x >= 37 below the city or x >= 52 beside it, and the camera draws Olivine's own border there. That border was four tree metatiles (inherited unchanged from pokemonHnS), so surfing into either sea corner showed a hard-edged block of forest in open water. Route 40, the port and Route 41 all use deep-sea metatile 0x051 as their border, and Olivine now does too. The suite gives a level-100 Lapras, holds `VAR_REPEL_STEP_COUNT`, and reaches each corner with a debug warp to a coordinate (`sWarpDestination` held at `WARP_ID_NONE` so `SetPlayerCoordsFromWarp` takes its x,y; arriving on water starts Surf), then takes the last steps with real input so the camera draws the corner as it scrolls. **Oracle:** for every uncovered cell on screen (`gBackupMapLayout` holds `MAPGRID_UNDEFINED`), the eight tile entries `DrawMetatile` wrote to `gOverworldTilemapBuffer_Bg1/2/3` (at the slot `MapPosToBgTilemapOffset` derives from `sFieldCameraOffset`) must equal those of an open sea cell on the same screen, meaning a covered cell whose metatile behaviour is `MB_OCEAN_WATER` and whose collision is clear. It also requires the uncovered cells to lie only in the expected corner, which pins the premise that the port connection covers x >= 5. **Three segments.** South-west warp-in at (8,69), walked to (4,71): 30 gap cells. The crossing: from Route 40 (31,39), swim east across the connection to (4,71), then a Bag round trip to force `DrawWholeMapView`. This is how the worldB2 campaign saw a block seven tiles wide: `CameraMove`'s `MoveMapViewToBackup` copies Route 40's view into Olivine's grid, `MAPGRID_UNDEFINED` cells included, so x 5..6 lose the port connection and also draw the border (42 cells). South-east warp-in at (46,68), walked to (46,71): 100 cells. **Discrimination:** unfixed 12/15 (all three draw checks; trees signature `0013.018A.0001.019A...`), fixed 15/15. `ValidateBorderTerrain.py` (`make validate`) is the host-side scan for the same class across every map.
+
+### `JohtoSealedSea.lua`
+
+Cherrygrove City, Route 26 and Route 34 (pokemonHnS layouts) each have sea that runs off an edge no connection covers, so the camera would draw the map's tree or rock border there. Screenshots of forest or rock squares in open sea came from debug warps into that water, which no player can reach: Cherrygrove's west channel sits behind rocks at x 2..7 and its outer bay behind the rock line at y 25; Route 26's south-east bay and bottom rows sit behind two diagonal rock staircases and the rock line at y 74..76, and Route 27's rock line at y 33 seals the sea that leads into them; Route 34's strip at y 0..1 sits behind the fence at x 24 and Goldenrod's harbour wall. `ValidateBorderTerrain.py` floods every map from its warps and reaches the same verdict on the data; this suite checks it on the engine. It gives a level-100 Lapras, holds `VAR_REPEL_STEP_COUNT`, warps to a reachable coordinate and walks or surfs to the reachable cell nearest each corner with real input. **Oracle:** each step past the seal is refused (position unchanged), and no cell on screen (15 columns, 4.5 rows either side, half rows included) holds `MAPGRID_UNDEFINED` before or after the probes, so the border is never drawn where the player can look. Six segments: Cherrygrove west (7,10) and south (8,24), Route 26 bay seam (28,60) and beach seam (15,73), Route 27 rock line (100,32), Route 34 fence (25,0). **Discrimination:** no game data changed, so the suite passes on both sides (27/27). A tamper run that clears the collision of the one rock at Route 26 (29,60) at runtime lets the player through: the seal check fails, and at (38,80) the screen holds 117 undefined cells that draw the rock border (1/3).
+
+### `OlivineShockWave.lua`
+
+Olivine City's TM Shock Wave ball (object 21) stood at (48,69), open sea in a pocket (x 31..48, y 67..71) that rock walls seal: x 29..30 on the west, row 66 on the north and the port's rocks below. pokemonHnS gives Shock Wave from the Olivine Lighthouse ball and parks this second ball, on the same flag, at (53,47), off the east edge of the 52-wide map; #177 rewired the lighthouse ball to TM Bulk Up, and 74416d2c4d moved this one into the pocket to make Shock Wave obtainable. `ValidateReachability.py` found the pocket unreached: only a Sky Charm landing on the pocket's one mis-tagged sea tile (36,70), metatile 0x050 tagged `MB_NORMAL`, gets in, and the player then walks on the water. The ball now stands at (43,50), the reachable cell nearest the HnS position, at the east end of the lighthouse yard. The suite gives a level-100 Lapras, holds `VAR_REPEL_STEP_COUNT`, and starts each segment with a debug warp to a coordinate (arriving on water starts Surf). **West seam:** surf down the channel beside the pier to (28,69); three presses east into the pocket leave the player at (28,69). **North seam:** surf to (35,65); three presses south leave the player at (35,65). **Collect:** walk from (39,52) up and east to (42,50), face east, press A. **Oracle:** the TM Shock Wave slot count goes from 0 to 1. **Discrimination:** unfixed 9/10 (`tm_shock_wave_picked_up`, slots 0 -> 0), fixed 10/10.
+
+### `SSAquaKantoCrossing.lua`
+
+Issue #65's S.S. Aqua Kanto disembark, both directions, on one fresh new game. **It boards for real first** (issue #70): from a pre-voyage save — `VAR_NEWBARKTOWN_LABSTATE = 11` for the A1 gate (below it the sailor takes the `NotSailingYet` branch and nothing is tested), `VAR_SSAQUA_STATE = 0`, and `FLAG_HIDE_OLIVINE_PORT_OAK` set because PROF. OAK stands on the *exact* tile the player must occupy — it puts `ITEM_SS_TICKET` in the bag through the debug give-item spinner and walks `OlivinePort_EventScript_Sailor` → `..._Sailor_MaidenVoyage` aboard the S.S.AQUA. That is the site #67's `warpsilent`-without-`waitstate` assert actually shipped on: five of that file's six warps were unreachable dead code and this is the one on the live post-League path every new Johto champion is sent down, and until now the fix was proved only **by shape** — the repeat crossing below runs the identical `call`/`warpsilent`/`waitstate` sequence — never by executing the site. Then, from a state 6 restart: seeds `VAR_SSAQUA_STATE = 6` (a finished maiden voyage), boards at the cabin door and walks the corridor to the 1F door sailor; he lands the player in `MAP_VERMILION_CITY_PORT_INSIDE` — a map this issue created — whose `ON_FRAME` arrival scene advances the var to 7. The terminal exit lands at (34,32) on the eastern ferry pier. The player walks into the city, visits the pier sailor for directions, and follows the south arrow back into the terminal. The berth sailor takes them to Olivine, and finally through the `>= 7` harbour menu (asserted as six rows via `sMenu.maxCursorPos`, which was unreachable dead code before) picking VERMILION for a second crossing that must NOT re-run the arrival scene. Three more legs cover what the crossing dragged in: `MAP_LILYCOVE_CITY_HARBOR`'s new `ON_TRANSITION` region claim, entered with `gCurrentRegion` **and** `SaveBlock2.currentRegion` both forged to JOHTO (both, or the warp restores the one you did not write); the terminal's own boarding cutscene driven with a **follower** out, which is a fresh copy of Olivine's and had never run in a shipped ROM in either place, while the cutscene does `removeobject OBJ_EVENT_ID_PLAYER` + `SpawnCameraObject` with a second object tethered to the player; and the event islands' new two-homes return, driven from Birth Island's harbor in **both** directions — Johto-booked sails home to Olivine, Hoenn-booked still sails to Lilycove, which is the no-regression half. The flagheap decision — the riskiest judgement in the change — is asserted rather than argued: the whole SaveBlock1 flag array and the whole SaveBlock3 region-var array are snapshotted across the disembark (with Kanto's badge bytes pre-seeded so a mis-based write cannot land on zeroes and hide) and diffed byte for byte; the flag array must not move at all and the only region-var bytes allowed to move are `VAR_SSAQUA_STATE`'s. **The load-bearing assertion is `SaveBlock2.currentRegion` on every leg**: `src/region_switch.c`'s INVARIANT requires each cross-region entry to pass through `SetCurrentRegion`, `ResyncCurrentRegionFromMap` prefers the PERSISTED region so nothing would ever repair it, and the symptom — a Johto champion's HARD `VAR_DIFFICULTY` tier applied to first-run Kanto gyms — is invisible on screen. **★ Four traps this suite paid for:** warping to SSAqua_1F **warp 0** materialises the player on the ship's exit arrow-warp at (29,1), sharing the tile with the door sailor who is the only thing keeping players off it — the first Up press then rides it back to Olivine and the test proves nothing; use warp 1 (the cabin door) and walk. `lib`'s `dismiss()`/`ensureFree()` prove control with a Left/Right step and **both** port berths are one tile wide, so they always report stuck — step vertically instead. Every boarding cutscene contains a blocking `MSGBOX_DEFAULT`, so a poll loop that presses nothing waits forever in front of "We're departing soon" — and PROF. OAK stands in Olivine's berth corridor until his National-Dex scene runs, so a fresh save must set `FLAG_HIDE_OLIVINE_PORT_OAK` *before* the warp that rebuilds the object set. The suite is also what caught the `warpsilent`-without-`waitstate` assert (`src/script.c`'s "leaving script while a warp is in progress") on all six Olivine harbour warps — including the live maiden voyage — which blue-screens in the **shipped** ROM, not just a debug build. **★ Three more traps, all paid for by the maiden-voyage leg:** `F.spin(h, t, o)` does **not** mean `100h + 10t + o` on the item-id field. It floors the digit with six Downs before building the value back up and `Debug_HandleInput_Numeric` clamps at `min`; the warp spinners pass `min = 0`, but the item-id field passes `min = 1` and starts at 1 (`src/debug.c:2698`, `:2667`), so it yields `1 + 100h + 10t + o` — `ITEM_SS_TICKET` (727) needs `spin(7, 2, 6)`, and `spin(7, 2, 7)` silently hands over item 728 and gets `OlivinePort_Text_NoTicket` instead of a voyage. **`gMain.callback2` is not an assert-screen detector**, which is the trap that would have made the whole leg vacuous: `AssertfCrashScreen` (`src/assertf.c:436`) sets `REG_IME = 0` and busy-loops on `REG_VCOUNT` waiting for START *inside* `CB2_Overworld`'s own call stack, so `F.ow()` still reads `CB2_Overworld` with the crash screen up and would **pass** against exactly the build the leg exists to fail. What stops is the main loop — interrupts off means `VBlankIntr` never runs and `gMain.vblankCounter1` freezes — so that is what the suite samples, and nothing in the leg may press Start until its final park-ashore warp, because the screen is resumable and Start dismisses it. One precondition worth stating outright, since the leg's whole discriminating power rests on it: `assertf` compiles to `(void)0` under `#if RELEASE` (`include/assertf.h`) and `RELEASE` is set only by `make release`/`tidyrelease`, so this catches the regression against the `make modern` builds `_pwtest` actually drives — against a true `RELEASE` build the assert is absent and the leg would go green. And the voyage leaves the player **on** `MAP_SSAQUA_1F`, where `warpTo`'s group+map-only success test (`lib.lua:245`) would report a no-op warp as a success *and* leave the debug menu open to eat the next segment's input — so the leg parks back at Olivine (whose map-script table is empty, so parking there runs nothing) before handing over. The item *id* needs no decryption either: only `quantity` is XORed against `SaveBlock2.encryptionKey` (`src/item.c:66`), so `F.keyItemSlot` reads the same plaintext id `checkitem` compares. **★ Issue #80 — the persisted departure record, and what it did to segment H.** `Common_EventScript_FerrySailHomeFromIsland` now prefers `VAR_FERRY_DEPARTURE` (the reclaimed `VAR_UNUSED_0x40FA`) over the active-region probe, because a save whose `SaveBlock2.currentRegion` is still `REGION_NONE` cannot be read: `ResyncCurrentRegionFromMap` derives `REGION_HOENN` from the island's own mapsec on the warp in, so by the time the script runs a legacy Johto player is byte-identical to a genuine Hoenn one. Segment 0 asserts the record is `FERRY_DEPART_UNSET` on a fresh save (the only untouched one the suite ever sees — that is the state *every* pre-#80 save is in, and the reason the change needs no migration) and that the real `OlivinePort_EventScript_EnterShip` writes `OLIVINE`. Segment I proves the read side **by contradiction**: each leg sets the record to one harbour and the active region to a *different* one, so the two decision paths give different answers and the landing map says which ran — a leg whose record merely agreed with its region would pass on the pre-#80 ROM and prove nothing. It also drives the LILYCOVE write site *for real* (`FLAG_HOENN_CHAMPION` + `FLAG_ENABLE_SHIP_BIRTH_ISLAND` + an AURORA TICKET, with `FLAG_SHOWN_AURORA_TICKET` clear so the attendant takes the **first-time** branch, which is the only island path with no multichoice to steer) and sails the resulting trip home, so write and read are proved as one journey. That leg deliberately targets `LilycoveCity_Harbor_EventScript_BoardFerryWithSailor`, a *separate* helper from `BoardFerry` rather than a wrapper — a fix that patched only the obvious one would leave every first-time event ticket recordless. A second Lilycove leg drives the **Old Sea Map** row, the fourth and last write site, which calls *neither* named helper and boards inline with Briney's cutscene: every other assertion in the suite would still pass if that one `setvar` were dropped, which makes it precisely the line a refactor deletes unnoticed. It is not a rare alternative either — the attendant tests `VAR_TEMP_C == 2` at `scripts.inc:44` *before* the `VAR_TEMP_B == 4` at `:47`, so `:47` is unreachable and this is the only route a first Faraway Island trip ever takes (pre-existing, left alone). Note `ITEM_OLD_SEA_MAP` (731) needs `spin(7, 3, 0)`, not `(7, 3, 1)` — the `1 + 100h + 10t + o` rule again. Each arm also **consumes** the record on arrival, asserted after the round trip: nothing today depends on it (every route to the reader passes a writer), but it means a future island route added without a boarding write degrades to the region probe rather than reading a stale harbour — which would be *worse* than the pre-#80 answer, since a stale non-zero record suppresses the probe entirely. **The trap it paid for:** `new_game.inc:188` SETS `FLAG_HIDE_LILYCOVE_HARBOR_SSTIDAL` and only `hall_of_fame.inc:17` clears it, so on a fresh save the ferry object `Common_EventScript_FerryDepart` applymovements (via `VAR_0x8004`) is not spawned — it has to be cleared alongside `FLAG_HOENN_CHAMPION`, which is the same Hoenn post-game state anyway. **And segment H changed meaning:** it is now the *fallback* proof and each of its legs explicitly clears the record first, because segment 0's real boarding has already written `OLIVINE` into it — without the clear all eight of its legs would sail to Olivine on the record and the region argument would never be consulted, quietly collapsing eight assertions into one. Segment I also asserts the LANDING COORDINATE, not just the map: the Olivine arm moved from `(8,9)`, the terminal's north **door**, to `(8,16)`, its **berth**, matching Vermilion's arm and both S.S.AQUA arrivals — both port-inside maps are the same 18×28 layout with a one-tile corridor at x=8 running y=15..17, verified in the blockdata. **Discrimination measured, not assumed:** against a build with only the three `goto_if_eq VAR_FERRY_DEPARTURE` lines and the `(8,16)` coordinate reverted, this suite drops 94/94 → 86/94, and all eight failures are #80 read-side assertions.
+
+### `BnetTerminal1F.lua`
+
+The Battle Net wall terminal (issue #59), on one map per distinct row of the issue's placement table — all six 1F layouts, both League lobbies, One Island and the hub. Per map: standing on the pedestal facing the screen opens the combined menu (cursor read from menu.c's `sMenu`, never counted blind), EXIT closes it, and control returns with no orphaned lock — the `lock`/`release` pairing the sign form depends on. Once, on the hub: holding Up into the screen for 60 frames opens nothing, because the terminal's metatile behaviour is 0, not signpost-family — only the bg_event answers. The payout invariants carry forward from the retired `BnetCounter2F.lua` (whose 2F counter slots lost their staircase): a real Scaling win pays 1 BP through `ScalingRun`'s call-across-a-battle, and a Leader Sim win pays 2 BP and NOTHING else — whole-bag snapshot either side, quantities decrypted against the roaming encryption key. New here: the 0x24 bytes at `gObjectEvents[16]` are snapshotted around the whole Leader Sim launch and must come back identical — the sign form runs with `VAR_LAST_TALKED = LOCALID_NONE`, which is exactly the out-of-bounds recipe the no-reveal battle entry (D3) exists to prevent, so any regression writes precisely there.
+
+### `LevelUpSummary.lua`
+
+The post-battle level-up box. Level-ups are silent during a fight now — `Cmd_getexp` calls `BattleScript_LevelUpQuiet`, which drops the `MUS_LEVEL_UP` fanfare, `STRINGID_PKMNGREWTOLV` and `drawlvlupbox` (three button presses and an ~80-frame unskippable stall per mon per level, because `STRINGID_PKMNGREWTOLV` ends in `{WAIT_SE}` and `sound.c:42` gives that fanfare 80 frames) — so this box is the *only* thing that now reports what happened. If it fails to appear, every level-up in the game becomes invisible. **`make check` cannot cover this, by construction:** `ShouldShowLevelUpSummary()` returns FALSE when `gTestRunnerEnabled`, because the box waits on `gMain.newKeys` and would otherwise hang every one of the ~5500 battle tests forever. An emulator is the only thing that can execute this path. **What discriminates:** `sLevelUpSummaryState` (exported for this suite) only reaches `WAIT_PRESS` if the gate passed *and* the window drew *and* the DMA copy finished *and* BG1 scrolled into view, so asserting it fails against a build where the hook never runs rather than passing vacuously — and the run then fights the **same battle again with nothing levelled** and requires the box does NOT appear, which a stubbed-TRUE implementation would fail. Levels are **seeded** into `gLevelUpStartLevels[]` rather than earned: that array is written by `Cmd_getexp` when a slot first levels and read only at the end of the battle, so poking it mid-battle exercises the identical path without having to out-level a debug trainer — that the EXP maths fills it is `test/battle/exp.c`'s job, not this one. The suite also **clones party slot 0 across all six slots** with differing `Pokemon.level` bytes before the first battle, because the debug trainer's player party is a single Pokémon and a one-row box cannot show a column drifting, a row running off the bottom, or a nickname colliding with the numbers. **★ Three traps it paid for:** the box was first placed at rows 8–17 and B_WIN_MSG lives at rows 15–18 — BG1 sits above BG0 while the box is up, so the frame silently covered the "Your team grew stronger!" line; it now stops at row 14. And screenshotting the frame `WAIT_PRESS` is first observed catches the message window mid-typewriter and makes a correct box look truncated, so the shot idles 90 frames first. And the third is what the suite's last three assertions now guard: `AddTextPrinter` bakes the printer's colours into one **global** table, `sFontHalfRowLookupTable` (`src/text.c:496`), and `RenderText` regenerates it only for an in-string colour code — never when it resumes a printer. `B_WIN_MSG` types a character per frame out of `RunTextPrinters`, so drawing the box *after* starting the message repainted every glyph but the first in the box's colours: background `TEXT_DYNAMIC_COLOR_5` = 14, which is the box's own dark fill in palette 5 but a **red** in `B_WIN_MSG`'s palette 0. The box is therefore drawn first and the message printed last. The assertions read the message window's tiles **straight out of VRAM** — bg, width, height and `baseBlock` off `gWindows[0].window`, char base off that BG's own `BGxCNT`, nothing assumed. **The vacuity hole this had to be shaped around, found in review and then measured:** `B_WIN_MSG` is never blank at that moment, because the battle-end script has just printed into it — so a build with `BattlePutTextOnWindow` **deleted outright** still shows foreground glyphs and legal colours, and an earlier version of this check (index 14 absent, index 15 present) passed against exactly that ROM. Presence of text proves nothing here. The fix is a **baseline**: the window is digested at the frame the state machine leaves `INIT` — box up, summary not yet printed, which the new ordering guarantees — and again once the line has typed out, and the two must differ. That is why the watch loop polls every frame instead of every sixteenth: `DRAW` is one frame wide. The colour half then rejects **every** index outside 1/6/15 rather than 14 alone, because the pre-fix build stained the glyphs themselves with 13 as well. **Discrimination measured against two deliberately broken ROMs, each caught by a different assertion:** with the ordering reverted → `illegal idx13=269 idx14=1184` fails while the other two pass; with the `BattlePutTextOnWindow` call removed → `baseline=0xB7E524D1 final=0xB7E524D1` fails while the other two pass. The box borrows the VRAM (`baseBlock 0x100` on BG1) that `B_WIN_LEVEL_UP_BOX` and `B_WIN_LEVEL_UP_BANNER` used to hold — 146 tiles that are provably free precisely *because* `drawlvlupbox` is no longer called.
+
+### `CatchSummaryStress.lua`
+
+Stress pass 11 on `5fac7e7f4d`'s catch changes: `Cmd_givecaughtmon` recording a boxed levelled Pokemon in `gBattleStruct->boxedLevelUp` and clearing its `gLeveledUpInBattle` bit, `DrawLevelUpSummaryWindow` printing that record, `Cmd_trygivecaughtmonnick` rebuilding the screen when the party is full or anything levelled, the naming screen returning to its own callback, and `Pokedex_CreateCaughtMonSprite` repointing `gBattlerSpriteIds[GetCatchingBattler()]` at the registration sprite whose priority `RunLevelUpSummary` lowers. Every case starts a real wild battle from an EWRAM script and throws with the R last-ball shortcut; setup only builds the party, the PC, the bag and option bits, and the catch EXP, prompts, naming screen and party screen are all real input. The prompts are told apart by the battle-script command under `gBattlescriptCurrInstr` (found through `gBattleScriptingCommandsTable`), so the nickname and swap answers are independent. Each case checks: the summary's row count from the window buffer (a row prints when its 13-pixel band holds ink, and only palette indices 1 to 3 may appear); for swaps, each row byte for byte against a control case with the same party that answered No (so a boxed Pokemon prints its own name and levels and the catch never appears with the wrong level); the caught battler's sprite slot at the summary is free or still a `gMultiuseSpriteTemplate` picture, and after a Pokedex page or a rebuilt screen it is the one visible sprite at the centre with priority at least 1; evolutions run (Magikarp 19 to 20 with a non-levelled member swapped) and do not run for a catch dropped into a boxed evolver's slot (a level-60 Pidgey stays Pidgey); field control returns; every party slot decodes with a valid checksum; and a census of every party and PC personality grows by exactly the catch, with no duplicate and no lost member. Cases cover a party below six and full, one, two and six members levelled (`FLAG_QOL_SHARED_EXP`), new and owned species, nickname yes and no, swapping the lead, a middle slot, the last slot, a levelled and a non-levelled member, No, a PC with one free slot both ways, the lead switched out first so battle order differs from party order at the swap (party menu slot 0 is party slot 3), a move-learn prompt during the catch EXP, wild doubles (left knocked out, right caught, including a full-party swap), 22 other ball types on owned species with no Pokedex page and no rebuilt screen (the path where the sprite slot is stale), Instant text, several window frames, and six seeded mashes with free outcomes. Measured against the parent `5fac7e7f4d^`, it fails the boxed rows (rows 0, 2 and 5 differ), the boxed evolver (`species=17`, the caught Pidgey evolved), the missing window after naming with a party below six, and a sprite slot reused by a leftover naming-screen sprite; it passes 410/410 on `5fac7e7f4d` in about 141,000 frames. Safari Zone and Bug-Catching Contest catches grant no EXP, so the summary never runs there and their naming callback is unchanged; `BATTLE_TYPE_RECORDED` skips the catch commands. `PW_CATCH_ONLY=<text>` runs a subset, `PW_CATCH_SEED=<n>` reseeds the mashes and `PW_CATCH_TRACE=<n>` logs the driver every n frames.
+### `BattleYesNoFrames.lua`
+
+The battle Yes/No box that 5fac7e7f4d rebuilt as a framed window (`B_WIN_YESNO` on BG0 at tile
+0x3C9 in palette 14, the selected Options frame at 0x3C0 in palette 15; `BattleShowYesNoMenu`,
+`BattleSetYesNoCursor`, `BattleHideYesNoMenu`). Every prompt is reached through the game's own flow
+from a fresh game: a Bulbasaur levelled by a real Swift KO of a wild Lv. 30 Chansey (Poison Powder,
+Sleep Powder and Seed Bomb in battle, then Seed Bomb again in the after-battle evolution scene),
+Master Ball catches of the same Chansey (catch EXP prompts, then the nickname prompt, then with a
+full party the add-to-party prompt and the party screen, answered both ways), a scripted wild
+double with two learners, the hub leader simulation in Shift style (each "Will you switch?" prompt,
+including Yes into the party screen and back) and forfeited from Run with A and B on the same frame
+on Yes (`PlayerHandleYesNoBox`), and Rare Candies from the bag that evolve an Ivysaur into a Venusaur
+asking for Petal Blizzard. Whenever the box is on screen the suite reads it out of VRAM: the 6x6
+tilemap block (frame tiles and palette 15, window tiles and palette 14, no flips), the nine frame
+tiles and palette 15 against the selected frame's art, palette 14 against `gMessageBox_Pal`, the
+window pixels (only colours 1 to 3, both answers inked, exactly one cursor on the row the game's
+state holds, and the same pixels every time a row is shown again), no other BG0 cell on tiles
+0x3C0-0x3D8, no BG1 or BG2 cell on the same VRAM through char block 1, nothing else on screen in
+palettes 14 or 15, and `B_WIN_MSG` holding only its own colours. The frame art must be in VRAM on
+the first frame the tilemap shows the box, and after the answer the block must go blank on some
+frame before anything else is drawn there (every frame is sampled, since with Instant text the next
+prompt is up a few frames later). Up and Down are mashed on every box, one press possibly on the
+frame it first shows. **Two harness traps:** a blind A that pages text answers a box drawn that
+frame, before its tilemap reaches VRAM, so the driver also checks the window's pixel buffer (filled
+when drawn, zeroed when hidden) before pressing A; and a box that reopens within a few frames of
+closing has to be told apart by the blank frame between them. `P_ASK_MOVE_CONFIRMATION` is FALSE,
+so `Cmd_yesnoboxstoplearningmove` and the evolution scene's "stop learning?" are never reached; the
+Frontier Pass record prompt (`AskRecordBattle`) ends a link battle only and the Kanto tutorial
+window set differs from the standard one only by `B_WIN_OAK_OLD_MAN`, so neither is played here.
+`PW_YN_FRAME=<0..19>` picks the Options frame, `PW_YN_SEED=<n>` the mash (and, unless
+`PW_YN_TEXT=<0..3>` is given, the text speed), `PW_YN_ONLY=<text>` the scenarios, `PW_YN_TRACE=1`
+logs the drive, and `PW_YN_TAMPER=1` is the control: it plants a stray BG0 cell on a box tile, a
+wrong frame colour and a foreign colour in `B_WIN_MSG` before each inspection, and every inspection
+fails (measured: `frame pal color 3 BG0 (0,0) uses box tile 3C5 B_WIN_MSG recoloured idx2=8`).
+All twenty frames pass on 5fac7e7f4d, 239 to 264 checks each.
+
+### `EvolutionMashStress.lua`
+
+Adversarial mashing through the evolution flow. Each scenario arms a real evolution and drives the scene with a seeded pseudo-random mash of A, B, Start, Select, L, R and the D-pad, then requires that the scene ran (one `sEvoStructPtr` lifetime per evolution), no crash screen came up, the field came back walkable, every party slot still decrypts with a valid checksum, the count covers exactly the occupied slots, and the follower shows the lead's current species. **Arming:** the debug Give menu builds each mon at its level with matching EXP (the end-of-battle `CalculateMonStats` re-derives level from EXP, so a poked level byte would be undone); the suite keeps those raw bytes and writes them into the party once a debug battle is running, mirrors slot 0 into the player's battler (the battle writes the battler's moves and PP back into slot 0, so a mismatch would graft the debug Wobbuffet's moveset onto the evolving mon), then sets the slot's bit in `gLeveledUpInBattle` and forces `gBattleOutcome`. **Scenarios:** Bulbasaur 16 mashed (must become Ivysaur, never cancelling) and the same evolution held on B (must stay Bulbasaur, through the CANCEL branch); Ivysaur 32 into Venusaur with a full moveset, mashed and B-declined (forget-move prompt reached, moveset unique, PP sane, the learned Petal Blizzard at base PP with its slot's PP bonus cleared); Nincada with a full party, with five and a Poke Ball, and with five and none (never a seventh slot, Shedinja only when a ball was there to spend); three evolutions back to back behind the level-up summary box, and again with B allowed alone; an evolution followed by a whiteout; a Thunder Stone from the bag with an Egg Pikachu in front of a real one (the Egg is refused and never evolves, one stone spent); three Rare Candies across a move prompt into an evolution, one candy into Venusaur's evolution-move prompt from a bag-started scene, and one candy that adds Shedinja under the bag; and the A+B+Start+Select soft reset during the sprite cycle, then Continue (the saved party loads byte for byte). **Why B is never alone in the evolving mashes:** `Task_EvolutionScene` cancels when `gMain.heldKeys == B_BUTTON` exactly, so a lone B would make "the species changed" a coin toss; the B-held scenario is the control. `PW_EVO_SEED=<n>` reseeds the mash and `PW_EVO_ONLY=<text>` runs only matching scenarios.
+
+### `EconomyStress.lua`
+
+Money and items at their edges, every amount read from RAM. **Mart (hub front desk):** one short of a Great Ball is refused before the quantity window and changes nothing; exactly 600 buys one with a spinner capped at 1 (Up, Down and Right stay put); 999,999 caps the spinner at 999, Down from 1 wraps to 999 and Up wraps back, 999 cost 599,400 with 99 bonus Premier Balls, and a 1,000th ball spills into a new slot; a Balls pocket full of 999-stacks refuses the purchase without taking money. **Selling (the shop's SwSh bag):** every Nugget that leaves the bag must be paid in full and the sale is limited to what the wallet can absorb, from 0, 990,000, 997,000 and 999,999. **Mashing:** a seeded mash of the shop at Instant text (Start included, so it can leave and come back) with an empty bag and 0, 19 and 50,000 must not crash, must hand control back, and a wallet under the cheapest price (the 20 Premier Ball) buys nothing. **Prizes:** a debug trainer win at 999,999, 999,990 and 0 must add the prize up to the cap, and the "You got" line must print the prize (`gBattleTextBuff1`). **Whiteouts:** a debug-battle defeat at every Money Loss rate with wallets 0, 1, 2, 3 and 50,000 must take `min(wallet, 8 x top level x rate)` and print exactly that amount. **Coins:** the Mauville desk with 9,998, 9,990 and 9,999 coins and with exactly or one short of 100,000. **Discrimination measured:** with the sell clamp reverted the three over-the-cap sell scenarios fail (ten Nuggets for 9,999, three Nuggets for nothing at the cap); with `BuyGameCornerCoins` reverted, a near-full case pays 100,000 for one coin. `PW_ECON_ONLY=<text>` runs matching scenarios, `PW_ECON_SEED=<n>` reseeds the mash and `PW_ECON_TRACE=1` logs the battle text.
+
+### `DoorAnimsRegistered.lua`
+
+Issue #92. `GetDoorGraphics` (`src/field_door.c`) matches a door on the metatile id **and** the
+tileset *pointer*, so a tileset that reuses another tileset's door metatile needs its own row in
+`sDoorAnimGraphicsTable`. With no row the lookup returns NULL, `FieldAnimateDoorOpen` returns `-1`,
+and `Task_DoDoorWarp` reads `-1` as "the animation already finished" — the player warps through a
+door that never opened, with no crash, no build warning, and *still with a door sound*, because
+`GetDoorSoundEffect` falls through to `SE_DOOR` when the lookup fails. **How it is asserted:** not by
+timing the warp — frame parity is exactly the thing this project has been burned by. The suite
+evaluates `GetDoorGraphics`' own condition on the live ROM: it warps to the map, reads
+`gMapHeader.mapLayout->primaryTileset` / `->secondaryTileset` (the two pointers the game itself
+compares), reads the metatile id actually present at the door's *(x,y)* out of the live map grid
+`gBackupMapLayout`, then walks `sDoorAnimGraphicsTable` to its terminator applying the identical
+rule. Comparing pointer values means no per-tileset symbol is needed and nothing is assumed about
+which tileset *ought* to match. **The decode is proved before it is trusted:** `struct DoorGraphics`
+hand-sums to 18 bytes but its real stride is 20 (alignment padding after the `u16`), and a wrong
+stride fails *silently* — it reads garbage that happens not to match, i.e. it reports the bug as
+present or absent at random. So row 0 must reproduce the source table's first entry exactly,
+`METATILE_General_Door` `0x021` paired with `&gTileset_General` (address from the ELF), and the walk
+terminates on `tiles == NULL` like the game does, not on an all-zero row — one live row (the cut
+Battle Frontier door `0x3B0`) has a NULL *tileset* and must still be walked past. Each door
+coordinate is also required to read `MB_ANIMATED_DOOR`, computed the way
+`GetAttributeByMetatileIdAndMapLayout` computes it (640/512 primary split by `isFrlg || isJohto`,
+attribute width from the *tileset's* `hasFrlgAttributes` — issue #53's trap), so the suite is
+anchored to real doors and not to bare numbers. **What discriminates:** the eighteen positives are
+every dead warp in #92's census, spanning eleven repaired maps — Battle Frontier Outside East's six
+doors (`0x396` at (5,8) (4,44) (14,51),
+`0x3FC` at (10,28) (22,51) (65,31) — the West tileset's ids, registered for the West tileset only);
+Bellchime Trail's Tin Tower door (`0x333` at (35,41), registered for Ecruteak City's tileset only);
+Dragon's Den's shrine entrance (`0x2FF` at (31,46), which is the *only* warp into
+`MAP_DRAGONS_DEN_SHRINE`); the Johto Safari Zone gate (its physical `0x2D2` door plus a check that the Safari
+tileset has its own registration for the hut id `0x2BF` shared with Fuchsia City); the four Mahogany-tileset doors that one row
+repairs across two maps (`0x2A2` at Mahogany Town (15,10) (27,10) and Lake of Rage (15,4) (39,41),
+an id registered for Lavender Town's tileset only); and the five S.S. Aqua doors that a second row
+repairs across five maps (`0x281` at SSAqua 1F (29,1) and at (2,1) in each of the Player's Room,
+Room NW, Room NE and Room NNE — an id registered for S.S. Anne's tileset only). **The
+negative controls** are what stop it being "a door exists": `bf_battle_tower_door` is `0x329` on the
+*same* East map and already had its own row; Ecruteak City's four `0x333` warps are the *same
+metatile id* as Bellchime's broken door behind a different tileset pointer; a plain walkable
+metatile beside each door must match no row; and `*_foreign_tileset_door_id_has_no_row` looks up an
+id that **is** in the table but only for tilesets this map does not use (`0x021` on Bellchime,
+`0x333` on Battle Frontier East and the Safari Zone gate, `0x32B` on Dragon's Den, `0x2D2` on Mahogany
+Town) — if the id half alone decided the match, those would resolve. Three more shapes were added
+with the later groups. **Cross-map twins**, the Ecruteak pattern repeated: Violet City's two `0x32B`
+dojo doors carry the artwork Dragon's Den's row borrows, and Lavender Town's three doors carry the
+very *same* id as Mahogany's, `0x2A2`, behind a different tileset pointer — each paired with an
+assertion that the two maps share **no** tileset, so the comparison cannot be vacuous.
+The Safari Zone gate now exercises its own physical `0x2D2` animated door and looks up the
+retired hut's `0x2BF` registration against the same live tileset. **`*_door_id_also_has_a_foreign_row`**, the form `checkNoDoorRow` cannot express:
+on Mahogany Town `0x2A2` *does* resolve after the fix, correctly, so "must not match" is the wrong
+assertion — what must hold is that a row carrying that id is bound to a tileset this map does not
+use (`&gTileset_LavenderTown`). That is what makes the positive read "the `&gTileset_MahoganyTown`
+row is present" rather than "`0x2A2` is a known door metatile": on the pre-fix ROM the id was in the
+table and the doors still never opened. The Safari Zone gate checks the same condition against Fuchsia's `0x2BF` row.
+**Supplementary, clearly labelled:** `*_live_door_animation_runs` walks into one repaired door per
+map and watches `gTasks` for `Task_AnimateDoor`, whose only creator (`StartDoorAnimationTask`) is
+reached only after `GetDoorGraphics` returns non-NULL; it screenshots the door twelve frames in, on
+the last and widest of the four `DoorAnimFrame`s. It deliberately does *not* call `F.face("Up")`
+first: the door tile is impassable, so that press is itself what fires `TryDoorWarp`, and the
+animation could start and finish inside `face()`'s trailing idle before the poll ever looked.
+**The S.S. Aqua group, and the claim it overturns.** `ssaqua` `0x281` is byte-equal to
+`METATILE_SSAnne_Door`, and issue #92 read that as a trap rather than a gift: it reported
+`ss_anne_frlg`'s art as "a solid door with a frame" against `ssaqua`'s "sparse alternating lattice
+(every other pixel column transparent), with **no** top metatile layer at all", and concluded the
+metatile had been copied from S.S. Anne without its art — that the fix was to *un*-animate it. There
+is no lattice. `ssaqua`'s `tiles.png` is **8bpp**; decoding it as packed 4bpp splits each byte into
+two nibbles and blanks alternate pixel columns, which manufactures exactly that pattern. The frames
+are genuinely shared, so the row is S.S. Anne's own tiles and palettes at S.S. Anne's `size` of
+**2** — `size 1` would draw the frames' upper half over the door itself. The suite covers all five
+warps (1F's gangway plus the four northern cabins), and
+`DoorAnimsRegistered_19_ssaqua_room_nne_door_door_animation.png` is the visual half of the
+retraction: a solid panelled door, mid-open. That screenshot is also what caught the group's one
+real defect. `size 2` means the animation redraws the metatile **above** the door too, and while
+every S.S. Anne placement and SSAqua 1F carry `0x3BF` there (wall + ledge + door-top), the four
+cabins carried `0x28C`, flat panelling — so opening the door conjured a lintel out of blank wall
+and shutting it wiped the lintel away. Diffing the arrival frame against the animating frame showed
+it immediately: rows 48–63, a whole tile above the door, changing. Four words of map data now match
+every other placement, and the same diff shows only the door leaf moving. The cabins carry the group's sharpest control —
+`0x03D` (`METATILE_Johto_General_Door`) **resolves** on SSAqua 1F, whose primary is
+`gTileset_Johto_General`, and **must not** in a cabin, whose primary is `gTileset_Johto_Building`
+and carries no door row at all. Same secondary, same matcher, same walk; only the primary pointer
+differs. `MAP_SSANNE_1F_ROOM1` is the cross-map twin, the same `0x281` behind
+`&gTileset_SSAnne` on a map sharing no tileset with any S.S. Aqua map — and the map whose art the
+new row borrows.
+
+**Discrimination run (2026-08-18):** the first two groups scored **38/38** on the fixed tree and
+**29/38** against a ROM built with their rows removed, with exactly the nine fix-specific assertions
+flipping (the six `bf_*_has_a_door_anim_row`, `bellchime_tin_tower_door_has_a_door_anim_row`, and
+both live-animation checks). Re-run after the Dragon's Den, Johto Safari Zone and Mahogany rows were
+added and covered: **86/86** on the fixed tree, **79/86** against a ROM built from the same tree with
+*only* those three rows deleted — the seven that flipped being
+`dragons_den_shrine_door_has_a_door_anim_row`, `safari_johto_town_door_has_a_door_anim_row`,
+`mahogany_door_{1,2}_has_a_door_anim_row`, `lake_of_rage_door_{1,2}_has_a_door_anim_row` and the
+supplementary `mahogany_door_live_door_animation_runs`. **Re-run once more (2026-08-19)** with the
+S.S. Aqua group added and *every* row the fix introduced reverted — the strongest control of the
+three, because it removes all seven rows at once rather than a subset: **114/114** on the fixed
+tree, **92/114** on the unfixed one. The 22 that flipped are exactly **one
+`*_has_a_door_anim_row` per repaired warp — all eighteen — plus the four supplementary
+`*_live_door_animation_runs`**, which is the whole of #92's census expressed as a runtime failure
+list. Every negative control stayed green on the unfixed ROM, including all eighteen
+`*_is_an_animated_door` halves of the flipped pairs (the tiles are doors on both builds; only the
+table lookup changes), the same-tileset `0x2D2` control, all three
+`*_door_id_also_has_a_foreign_row` controls, the SSAqua-1F-vs-cabin `0x03D` pair, and Violet City's,
+Lavender Town's and S.S. Anne's cross-map twins.
+
+### `JohtoVictoryRoadTiles.lua`
+
+`JohtoVictoryRoad_1F` / `_B1F` / `_B2F` were tagged `layout_version: "johto"` while their primary
+tileset is the 512-metatile `gTileset_General`. `GetNumMetatilesInPrimary` returns **640** for a
+layout whose `isFrlg` or `isJohto` byte is set, so the id space was split at 640 over a 512-entry
+primary and every id in 512..639 indexed 128 entries past the end of `gMetatiles_General` — into
+`gMetatiles_SecretBaseSecondary`. Nothing bounds-checks that, in either
+`GetAttributeByMetatileIdAndMapLayout` or `DrawMetatileAt`, so it corrupted what was **drawn** as
+well as the behaviour byte: 1989 of 1F's 2070 tiles sit in that band, and `_1F` and `_B1F` use no id
+below 512 at all — about 96% of the first floor was rendering someone's secret base. The fix retags
+all three to `"emerald"`, moving the split back to 512. **What needs a running ROM** (the host-side
+validators can only re-derive the same spreadsheet the fix was reasoned from): that the retag
+reached the binary (`MapLayout.isJohto` is 0), that the split the game will use fits the tileset it
+splits (512 <= 512, both read live), and that the floor **draws** as a cave — the suite
+reconstructs *both* candidate resolutions for the 16x16 metatile window the camera is showing from
+live ROM pointers, reads the three overworld BG tilemaps straight out of VRAM, and asks which model
+explains them. On the pre-fix ROM the answer flips and both halves fail, which is what keeps it from
+degenerating into "the screen has tiles on it". **The control** is the Hoenn twin: `VictoryRoad_1F`
+/`_B1F` pair the identical `gTileset_General` + `gTileset_Cave` at identical dimensions and were
+always `"emerald"`, and the Johto floors are copies of them down to the warp coordinates — so the
+Hoenn floor is read first and the Johto floors must report the same pointers and the same split.
+No trainer suppression: one step per floor, onto a tile picked to sit outside every sight cone, so
+the suite carries no hard-coded defeat flags to go stale.
+
+### `JohtoBerrySlots.lua`
+
+Issue #163: nine Johto berry trees shared save slots with nine other Johto berry trees, because
+`johto_compat.h` aliased `BERRY_TREE_<berry>_<n>` onto `BERRY_TREE_JOHTO_<berry>_<n>`. The suite
+reads `SaveBlock1.berryTrees[]` after a new game: slots 113-121 hold the right berry at
+`BERRY_STAGE_BERRIES` (those indices were never written on the pre-fix ROM), and the total number
+of seeded slots equals the number of `setberrytree` lines — so a future collision anywhere, not
+just these nine, drops the count.
+
+### `KantoBerryOldSaves.lua`
+
+Commit 5fac7e7f4d moved ten Kanto berry trees, retired the Route 1 and Route 5 plots and added a
+second plot on Routes 6 and 25. A Continue replays the saved object templates and live objects, so
+a save made on one of those routes before the revision still carries the old tiles until the map
+reloads. For each moved route the suite warps to the tile a player of the parent ROM most likely
+saved on (the one they picked the old tree from, which is the new tree's own tile on Routes 6, 7,
+8 and 24), writes the parent ROM's layout with the game's own `setobjectxyperm`/`setobjectxy`
+(old tile in the template and the live object; no template, object, slot or init flag for an
+added plot), saves from the Start menu, soft resets and continues. After the Continue the template
+and live object must sit on the revised tile with nothing on the old one, A from each approach tile
+must talk to the tree, harvesting must change only that tree's slot, and the same must hold after a
+second save and Continue and after leaving and re-entering the map. Before the Route 4, 7, 8, 16 and
+24 hooks the tree stayed in the tree wall on its old tile and A at the new plot did nothing until
+the player changed maps (issue #737). `PW_CASE=<map>` runs one route; `PW_MAP=<map>` with a save
+argument resumes a real parent-ROM save instead (`PW_PATHS`, `PW_HARVEST` as in the case table).
+
+### `AzaleaGymRide.lua`
+
+Issue #89: Azalea Gym Ariados ride carriers. Templates must be `OBJ_EVENT_GFX_SPECIES(ARIADOS)`,
+not a generic Lass. Warps into the gym, checks spawned graphicsIds, then walks onto trigger 2 and
+requires the ride to finish at trigger 6.
+
+### `DayCareFlowers.lua`
+
+Issue #165: Route 34 Day Care and Goldenrod Flower Shop have no flower object events — animation
+is a tileset callback (`TilesetAnim_JohtoDayCare`) copying red/yellow flower sheets into VRAM.
+The suite asserts that callback is hooked and that the flower tiles' VRAM signatures change over
+an idle, rather than staying stuck on frame 0.
+
+### `DaycareFullPartyEgg.lua`
+
+A Route 34 daycare egg with a full party of 6 must not overwrite party slot 5: the overworld
+"no room" branch has to actually run. Fresh new game, Debug Set Party, clone slot 0 across six
+slots, RAM-stuff two compatible parents into the daycare, then talk to the Route 34 man. Slot 5's
+pid/species stay put, the egg stays pending, and a message box opens.
+
+### `EncountersIncenseLink.lua`
+
+v1.5 wild-encounter / incense / link compile-outs on a fresh game: `gWildMonHeaders` is a flat
+table (no time-of-day pointer fan-out), Route 123's land table can roll Roselia, Goldenrod 4F
+stocks Rose Incense, the start-menu QUEST row is compiled out, and Oldale Pokémon Center 2F is
+sealed. Title-screen Mystery Gift absence is the sibling suite.
+
+### `EncountersIncenseLink_MainMenu.lua`
+
+Issue #59: Mystery Gift compiled out of the title/main menu. Boots a fresh game, sets
+`FLAG_SYS_MYSTERY_GIFT_ENABLE`, saves from the Start wheel, reboots, and waits for
+`CB2_InitMainMenu` without `F.boot()` mash (that would Continue). `tMenuType` stays
+`HAS_SAVED_GAME` with 3 rows; a compile-in would promote to 4. Never presses A on a menu item.
+
+### `FollowerOutdoors.lua`
+
+Issue #167: Grass/Bug followers comment on the outdoors. `COND_MSG_OUTDOORS` is
+`MATCH_OUTDOORS + MATCH_TYPES(GRASS, BUG)` with `sOutdoorsTexts` { sniffing, breeze, deep breath }.
+The suite puts an Oddish out on Route 29 and talks repeatedly until those three `sCondMsg51/52/53`
+strings appear; the "happy to see what's outdoors" day-pool line is a negative control.
+
+### `FrontierMidSave.lua`
+
+A paused Battle Tower challenge saves through `SaveGameFrontier` → `TrySavingData(SAVE_LINK)`.
+Unique SaveBlock3 bytes past the old 5-sector window (SB3[0..579]) must survive a core reboot
+and Continue. Discriminates a save that only flushed the first five sectors.
+
+### `HubNurseMonitor.lua`
+
+World Transit hub nurse heal must spawn the FRLG 32×16 monitor, not Hoenn's 24×16. Fresh new
+game, Debug Set Party, stand on (13,12) facing the desk (not Chansey's column), mash A through
+the heal, and classify the sprite by OAM shape/size plus the live secondary tileset pointer.
+
+### `JohtoFlyTeleport.lua`
+
+v1.5 Fly and Teleport land on Johto heal **aprons**, not Center doors. Teleport copies
+`lastHealLocation`; Fly uses the town-map picker / `HEAL_LOCATION_AZALEA_TOWN`. Both must be
+Azalea (31,16), one tile south of the door (31,15).
+
+### `JohtoHofUnchosenBirdReach.lua`
+
+The Johto Hall of Fame's first clear offers the bird the player did not pick, and must clear what
+blocks it: the Whirl Islands Tentacruel on a GOLD save and the Tin Tower sage on a SILVER save. The
+suite seeds the branch the campaign doesn't play and runs the real ceremony script.
+
+### `JohtoHofLegendaries.lua`
+
+Johto HOF rematch must not re-arm already-caught Mew/Deoxys.
+`JohtoPokemonLeague_HallOfFame_EventScript_SetGameClearFlags` clears `FLAG_DEFEATED_MEW` /
+`FLAG_DEFEATED_DEOXYS` (unresolved retries) and must leave `FLAG_CAUGHT_MEW` and
+`FLAG_BATTLED_DEOXYS` (the caught markers) and the hide flags set.
+
+### `JohtoMusicPass.lua`
+
+Issue #173: Johto outdoor maps, cycling, and Radio Tower occupation play `MUS_HG_*` rather
+than Hoenn/Kanto themes. Reads `gMPlayInfo_BGM` against `gSongTable` after each warp / bike /
+occupation flag.
+
+### `JohtoWhirlpool.lua`
+
+Issue #160: Whirlpool / Glacier Badge. Without `FLAG_JOHTO_BADGE_7` the tile refuses with the
+swirling-water message; with it, `applymovement` slides three tiles in the facing direction and
+walks over the 2×2 invisible Archer blockers. Dragon's Den Cavern, from the dock, is the bed.
+
+### `JohtoWhiteoutHeal.lua`
+
+Johto whiteout / heal-tile landings plus Center monitor sprite. Fresh new game: Debug Set Party,
+write `lastHealLocation` to the Violet apron (39,46), force a debug-battle whiteout, and require
+the landing is that apron rather than the old Sprout Tower door (30,18). Azalea / Goldenrod /
+Safari Gate heals store the apron, not the door; Johto Center heal animation is the FRLG 32×16
+monitor keyed off tileset, including the hub (`MAPSEC_DYNAMIC`).
+
+### `KenyaMail.lua`
+
+Issue #66: Randy's Kenya gift carries RetroMail, the Route 31 sleeper actually removes her, and
+TM41 bag-full is checked before the take. Talks Randy in the Goldenrod/Route 35 gate, then the
+sleeper on Route 31, with a full TM pocket as the bag-full discriminator.
+
+### `PromptSafetyEvIv.lua`
+
+The introduction completes without a permanent difficulty prompt. Outfit B stays on the picker,
+Hub Pass confirmation rests on NO, and EV/IV Changer START flips pages. The driver reads tasks
+and windows before advancing the introduction. After checking the Mid default, it selects Instant
+for the field confirmation and EV/IV controls. The picker opens with no message before it, so the
+driver watches for it on every frame while it advances text, and the run fails if the intro never
+offered it. Before that guard an A pressed blind confirmed Original Red two frames after the picker
+opened, and the seven outfit checks never ran while the suite still scored 25/25; it now scores
+33/33.
+
+### `IcePathDoor.lua`
+
+The Ice Path door on Route 44, warp 0 at (68,12), is entered only from (68,13). A scenery Pidgeotto
+(object 24, flag 0) sat on that tile after the July re-pointing of static overworld Pokemon (its upstream
+tile, (68,9), is inside the cliff), sealing the only land route to Blackthorn. Arrives by debug warp,
+steps back and walks into the door. Found by `test/overworld/johto-playthrough/`.
+
+### `AmbientWanderBlockers.lua`
+
+Ecruteak's Pidgey (object 13) and Vulpix (object 14) wandered a 9x9 box that took in the one-tile
+stair corridor to the Burned Tower, (22,15) to (22,18), and the door warp at (22,14); a world campaign
+sat below the stairs for 17 plans while the Pidgey stood on the door. `ValidateAmbientBlockers.py`
+lists every scriptless moving object that can stand where it cuts the player off from an exit. This
+suite watches the four daylight cases with a warp nearby (Ecruteak's pair, Blackthorn's Dratini at
+the Ice Path entrance, Mt. Silver's Venusaur at the cave, Route 26's Charmander at house 1) for 15,000
+frames each after parking the player with real input, and fails if one stands on a cell the audit
+names. Ecruteak then walks up the stairs into the Burned Tower. 14/19 on the unfixed ROM, 19/19 fixed.
+
+### `RedGyarados.lua`
+
+Issue #66: "The Red Gyarados is red". Lake of Rage template + spawned `graphicsId` is
+`MON|SHINY|GYARADOS`; then Set Party, start the scripted fight, and read opponent shininess.
+Dragon's Den elder Dratini (perfect-quiz shiny) is attempted only if a cheap warp works.
+
+### `Route41SeaReturn.lua`
+
+Route 40's water-arrow row is the way to Cianwood, and Route 41 row 11 / Route 40 row 61 used to be
+ocean tiles with the collision bit set, so nothing led back: a Cianwood softlock until Jasmine's badge
+unlocked Fly, which itself needs the Secret Potion from Cianwood. Warps to a sea arrival (41,12) and
+surfs north through both former walls to Route 40 y<=59. Found by `test/overworld/johto-playthrough/`.
+
+### `Route41SurfArrival.lua`
+
+Issue #289. Warps to Route 41 sea arrivals 4, 8 and 9 through real field initialization, checks the
+player starts surfing on the arrival tile, then surfs one tile south. Passed 15/15 at three RTC
+values, about 7 s each.
+
+### `LanceMultiBattle.lua`
+
+Starts `MahoganyHideout_B2F_EventScript_DoLanceMultiBattle` from the seam after party selection,
+with three seeded party slots and no fake trainer data, then checks the four opening battlers and that
+the trainer intro does not assert. `ValidateLanceMultiBattle.py` checks the script host-side. Passed
+7/7 at three RTC values, under 11 s each.
+
+### `LanceMultiOutcome.lua`
+
+Reaches Lance's Rocket HQ multi battle the way a player does: B2F at `VAR_MAHOGANY_TOWN_STATE` 12
+with the Murkrow gate open, a walk from warp 0 onto Ariana's trigger at (14,18), her and Lance's
+lines, and three Pokemon picked on the half-party screen (A, A per slot, Start to confirm). The
+battle is driven with real input. A forfeit (RUN, Yes) must white the player out of B2F with the
+state still 12 and Ariana hidden again; a second visit does the same at Hard (set after the warp,
+since the field load re-syncs `VAR_DIFFICULTY`); a third is fought to a win (opponents assisted to
+1 HP) and must run the generator cutscene to state 13 with the player free at (12,17).
+`AreMultiPartiesFullTeams` read the Hard trainer entry with no Normal fallback, so at Hard it called
+Ariana's half-team battle full-team, and on that path `HandleSpecialTrainerBattleEnd` called it
+again after the battle and overwrote the outcome in `VAR_RESULT` with TRUE: the forfeit ran
+Ariana's retreat and the generator cutscene. Normal play does not reach Hard before Johto's title
+(the hub gate syncs the tier); a debug warp from a Hoenn champion save does. **Discrimination:**
+unfixed 11/14 (Hard forfeit at state 13 beside Lance), fixed 18/18.
+
+### `Route41SurfBgm.lua`
+
+`FldEff_UseSurf` on Route 41 itself must play `MUS_HG_SURF` (670), not Hoenn `MUS_SURF` (365).
+Does not surf across the Route 40 y=60 `warp_def` row — that `LoadMapFromWarp` drops SURFING
+and never re-runs `FldEff`. Warps to Route 41 land, stands on an elev-3 beach, A → Surf Yes.
+
+### `SlowpokeWellRescue.lua`
+
+Issue #89: Slowpoke Well Jessie/James corridor gate, Kurt no longer seals Proton's chamber,
+and beating Rocket walks you to Kurt's house. Coords from `SlowpokeWell_B1F/map.json`.
+
+### `TohjoCelebi.lua`
+
+Tohjo Falls Celebi gate. Arriving with a full-HP Celebi follower arms
+`VAR_TOHJO_FALLS_GIOVANNI_STATE`. `CheckCelebi` requires lead SPECIES_CELEBI, HP==maxHP, and a
+visible follower; `ON_TRANSITION` runs before `ResetObjectEvents`, so it sees the leftover
+follower from the previous map. The suite then watches `sGlobalScriptContext` enter the
+Giovanni scene.
+
+### `ExpansionHealthboxes.lua`
+
+Issue #120 playtest A, which `make check` cannot see: `FillSpriteRect` healthbox text. Safari leftover-ball text is the only `FillSpriteRectColor(..., left=55, ...)` caller (`src/battle_interface.c:1963`, `55%8=7`, the unaligned case). The suite warps to Safari Zone South, sets `FLAG_SYS_SAFARI_MODE` and `gNumSafariBalls=30`, walks grass until `gBattleTypeFlags` has `BATTLE_TYPE_SAFARI`, screenshots the "Safari Balls / Left: $N" box at 30, throws, and requires `gNumSafariBalls` 30→29 with a second screenshot. Singles is Start Debug Battle: trainer flag, in-battle, an HP word in `gBattleMons` actually changed (so a clean HP *bar* from `MoveBattleBar` cannot pass it), player and foe healthbox sprites live. Doubles cannot use the debug trainer (`Battle Type: Singles`); the Trainers debug menu's Try Battle with trainer 1 + trainer 2 sets `BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS`. If that battle is not reached, `doubles_healthbox_reached` FAILs rather than skipping. **★ Set Party before any battle.** Safari step counter must be written too: 0 fires the times-up script on the first step.
+
+### `CatchTutorial.lua`
+
+Issue #120 playtest B. `GetCurrentRegion()==REGION_KANTO` chooses "The old man" / `SetControllerToOakOrOldMan`; otherwise "WALLY" / `SetControllerToWally`. The pre-fix `IS_FRLG` arm was hard-0 in ALL_REGIONS, so every catch tutorial printed WALLY — including Viridian. **The load-bearing assert is `kanto_text_has_no_WALLY`:** pokeStr of `gDisplayedStringBattle` during `StartOldManTutorialBattle` (WEEDLE) must contain OLD MAN / WEEDLE and must not contain WALLY. The Petalburg control (`StartWallyTutorialBattle`, region Hoenn via a warp first) must contain WALLY / RALTS and must not contain OLD MAN, so a suite that never printed anything cannot go green. Do not use debug Cheat start: `IS_FRLG` is hard-0 and it always runs Hoenn CheatStart.
+
+### `DayNightTint.lua`
+
+Issue #120 playtest C. This is palette tint, **not** Johto object swap — `JohtoDayNightLive.lua` already crosses 19:59→20:00 on Route 37 and asserts flags/objects. Standing still, no warp during the tick: outdoor Hoenn Route 101, Kanto Route 1, Johto Route 37, plus Granite Cave 1F as the indoor control (`MapHasNaturalLight` is false for `MAP_TYPE_UNDERGROUND`, so `ApplyWeatherColorMapIfIdle` is skipped). Clock lever is `SaveBlock2.localTimeOffset` (survives a warp); `gTimeUpdateCounter=0` forces the tick. Outdoors: after 20:00, `gTimeOfDay` is night AND (`gTimeBlend` words changed). Cave: `gTimeOfDay` may still advance but map pals in `gPlttBufferFaded` must not take the night tint. Fade-in at night warps into Route 101 with a night clock (the `field_weather.c` TRUE path).
+
+
+### `RainPaletteSlots.lua`
+
+Recomputes every in-use, non-blend-immune object palette from `gPlttBufferUnfaded` and the ROM colour maps (`sDarkenedContrastColorMaps`, `sContrastColorMaps` for the weather palette slot, indexed `colorMapIndex - 1`, exactly as `ApplyColorMap` picks them) and compares to `gPlttBufferFaded`. The clock is pinned to 14:30 and a clear Route 101 audit proves the day blend is the identity first. Then Olivine City (`WEATHER_RAIN`): slots loaded during the warp fade-in, the follower, and Tentacool / Tentacruel / NPC palettes loaded by camera spawns into previously free slots after the fade-in. Then rain stops in place (the three fields `SetNextWeather` writes) and every slot, mid-rain loads included, must equal its unfaded colours, then rain restarts. **Discrimination:** with `LoadDynamicFollowerPalette`'s weather call disabled the suite fails on the follower and both spawned Pokémon slots (18/20).
+
+### `DroughtNightTint.lua`
+
+Drought ignored the clock. `ApplyColorMap`'s negative-index branch and `ApplyDroughtColorMapWithBlend` (`src/field_weather.c`) looked drought colours up straight from `gPlttBufferUnfaded`, so at night the drought half of `WEATHER_ABNORMAL` drew Sootopolis at full daylight while the downpour half and every neighbouring route were tinted. State is seeded as the game leaves it after Seafloor Cavern and the legendaries scene (`FLAG_SYS_WEATHER_CTRL`, `FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN`, `VAR_SOOTOPOLIS_CITY_STATE` 2), so Sootopolis's own `ON_TRANSITION` picks the abnormal weather and `Task_DoAbnormalWeather` flips it to drought. Clock lever is `SaveBlock2.localTimeOffset`, as in `DayNightTint.lua`. Within one drought phase it samples map palettes 1..12 and the in-use, non-blend-immune object slots at every drought stage (`gWeather.colorMapIndex` -2..-6) at 22:30 and at 14:30: night must be below 80% of day at every stage (unfixed they are identical). It then confirms a debug warp to Route 126 only once drought is current, samples every frame of `FadeInScreen_Drought`, and requires no fade-in frame to be brighter than the settled night drought. **Discrimination:** unfixed 9/11 (both day/night comparisons); with only `ApplyColorMap` fixed 10/11 (the fade-in check, `fadeMax` 9334 against a settled 5370).
+### `UnderfootHiddenItem.lua`
+
+FRLG marks six hidden items underfoot: the Leftovers on both Snorlax spots (Routes 12 and 16), Mr. Fuji's Soothe Bell (Pokemon Tower 7F), Giovanni's Macho Brace (Viridian Gym), the Navel Rock summit's Sacred Ash and Cape Brink's PP Max. Facing one does nothing (`GetInteractedBackgroundEventScript` returns NULL for them); pokefirered's Itemfinder digs one up when the player stands on it (`itemfinder.c` `SetUnderfootHiddenItem`, `EventScript_ItemfinderDigUpUnderfootItem`). This tree runs Emerald's Itemfinder, which spun the player on the spot, printed "The ITEMFINDER's shaking wildly!" and gave nothing, so all six were lost. `Task_StandingOnHiddenItem` now hands an unflagged underfoot item under the player to `EventScript_HiddenItemScript`, the same script facing a normal hidden item runs. The suite warps onto Cape Brink's PP Max cell (16,28), the one with no object standing on it, gives the Itemfinder with an injected `additem`, registers it on Select and presses Select, then advances the messages until control returns. **Oracle:** PP Max (72) is in the bag, the hidden-item flag 0x1011 is set, the player is still on (16,28) and has control. **Discrimination:** unfixed 5/7 (`pp_max_dug_up` slots 0, `hidden_item_flag_set` false), fixed 7/7.
+
+### `HubPassReCross.lua`
+
+Issue #195's five scenarios on one fresh new game, driven end to end through the real scripts —
+no `warpTo` anywhere in the journey. `hoennIntroDone` (`SaveBlock2 +0x92` bit 2) is written by
+**one** site, `region_intro_done_hook` on Littleroot Town's `ON_FRAME`, so a player who takes the
+HUB PASS back out of the bedroom before ever stepping outside still reads as a first visit, and
+`RegionHub_EventScript_AttendantHoennBoard` re-ran its whole seed on the next cross. **S2** — a
+genuine first visit still seeds (intro state 5, because 2F's `ON_TRANSITION` turns the seeded 4
+into 5 before anything can read it; houses state 1; the six hide flags; `setrespawn` overriding the
+arrival respawn). **S1** — reach state 6 through the clock-already-set branch, stage a houses state
+of 2 and an OLDALE POKéMON CENTER respawn, SELECT the HUB PASS out of the bedroom, re-cross, and
+assert nothing rewound. **S3** — walk 2F → 1F → outdoors, catch `VAR_REGION_ARRIVAL` at 1 while the
+arrival box is still up, then assert the hook latched the bit and cleared the var. **S3b** proves
+that latch is not the travel unlock: with `hoennIntroDone` set but the Stone Badge clear, the same
+attendant returns the player to Brendan's 2F. **S3c** changes only `FLAG_BADGE01_GET`, crosses
+again, and requires SLATEPORT HARBOR (`RegionHub_EventScript_ReturnHoenn`).
+
+**S4/S5 are the same fix on the FEMALE branch,** added as a second segment rather than a sibling
+suite. S1–S3 pin `playerGender == MALE`, so every one of their assertions walks straight past
+`goto_if_eq VAR_RESULT, FEMALE` and `RegionHub_EventScript_FirstVisitHoennFemale` — which got the
+identical `call_if_eq VAR_LITTLEROOT_INTRO_STATE, 0` guard — had **no coverage at all**. It is not a
+copy of the male script either: it writes `VAR_LITTLEROOT_HOUSES_STATE_MAY` (`0x4082`, *not*
+`..._BRENDAN + 1`), a different six hide flags, `HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F` and a
+warp to May's 2F, so a regression there is invisible to S1/S2/S3. **S4** rewrites the persisted
+facts that define a Hoenn first-timer (`playerGender`, the intro state, the houses state,
+`hoennIntroDone`, and the Stone Badge) and clears the six female seed flags, then HUB PASSes
+back to the hub and crosses for real — landing in `MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F` `(1,3)` is by
+itself proof the gender branch was taken, since only `goto_if_eq VAR_RESULT, FEMALE` reaches that
+map. **S5** repeats S1 on that branch: clock → 6, stage houses(MAY) = 2 and an OLDALE respawn, HUB
+PASS out, re-cross, assert nothing rewound. Nothing about the *journey* is forged — the pass is used
+from the field and the gate's own scripts pick the branch, seed the state and place the warp.
+
+**Discrimination measured, not assumed.** Against a ROM built at `549ff1400f` without the guard the
+suite drops **67/67 → 52/57**, and every failure names the defect: `intro=5 houses=1` after the male
+re-cross and the downstream mom-bounce that puts the player back on 2F, then `intro=5 housesMay=1`
+after the female one. Three fixed and three unfixed runs were byte-identical, ~10 s each.
+
+**★ Two traps the May segment paid for.** May's house is the horizontal **mirror** of Brendan's
+(`x → 8−x` on the 9-wide 2F layout), so the male coordinates do **not** carry over — except the two
+that sit on the mirror axis, which is why the gate warps both genders to `4, 4` and both heal
+locations are `(4,2)`. The wall clock sign is at `(3,1)` — stand on `(3,2)` facing Up, against the
+male `(5,1)`/`(5,2)` — and the stairs are at `(1,1)`, not `(7,1)`. And the route to the clock needs an explicit waypoint up the `x=4` column:
+`leg()` walks x before y, so a bare route from the arrival tile `(4,4)` hops through `(3,4)`, which
+is where May's 2F parks its PICHU DOLL (Brendan's has an ITEM BALL there, which is why the male
+segment never met it). Separately, **both `FLAG_HIDE_..._TRUCK` flags are in both seed lists** — the
+hub hides both trucks whichever gender crosses — so S4 clears all six female seed flags before its
+cross, or two of its six flag assertions would pass on S2's leftovers no matter what the female
+script did.
+
+**★ The respawn is a CONTRACT check, not a discriminator, and the suite says so in its own
+assertion name.** `setrespawn` deliberately stays *outside* the guard — the gate warps the player to
+2F on every PRE-BADGE visit, so 2F is the right respawn on those visits — so it reads `(1,1)@(4,2)` on both
+ROMs — and `(1,3)@(4,2)` for the female twin. An earlier draft asserted "the respawn was not
+stomped back to the bedroom" and failed on the **fixed** ROM; the bytecode at `RegionHub_EventScript_AttendantHoennBoard` (`setrespawn` at
+`0x083AFEC4`, *before* the `compare`/`call_if`) is what settled it. Assert the fix's scope, not the
+issue title's.
+
+**★ Four more traps this suite paid for.** `lib`'s `pick()` cannot drive a YES/NO: both
+`ScriptMenu_YesNo` and the field item confirm run `Menu_ProcessInputNoWrapClearOnChoose`, so Down at
+the bottom row does **not** wrap and `pick()`'s Down-only walk burns its whole budget — and the HUB
+PASS confirm rests on **NO** by design (`item_use.c`), so a suite that only presses Down/A declines
+the warp. The local `yesNo()` probes with Down *then* Up and then drives the cursor by reading
+`sMenu`. The HUB PASS item id is **derived**, not hardcoded: `ITEM_HUB_RETURN` is the one key item
+that appears across the first cross, so an `ITEMS_COUNT` shift cannot make the suite drive the wrong
+item. `"downstairs is 1F"` must be re-read **after** the arrival scene, not on the frame the warp
+lands: at the rewound state 5, 1F's `ON_TRANSITION` parks Mom on the stairs and
+`GoUpstairsToSetClock` warps you straight back to 2F, so the on-arrival sample reports 1F for a run
+that got bounced — that is the single assertion that turned S3 from a cascade into a diagnosis. And
+1F's `PetalburgGymReport` cutscene applymovements the player to the TV at (4,5), where both Right
+*and* Down are furniture: walk back out the way the cutscene walked you in (east to (8,5)), then
+south onto the door mat.
+
+**Symbols added for it:** `SaveBlock2.introDoneBits = 0x92` (the table used to jump `0x91 → 0x93`,
+so #195's only persisted observable was unreadable) and `SaveBlock1.registeredItem = 0x496`, both in
+`test/overworld/GenLuaSymbols.py`. Regenerating `symbols.lua` from the same ELF is otherwise byte-identical.
+
+### `RefuseOldSave.lua`
+
+The sweep runs this suite against two raw 128 KiB flash images. Each must reach New Game with the TOO_OLD reason, the current version stamp and clean region banks.
+
+- `v3.srm` exercises the historical incompatible layout.
+- `v13.srm` exercises the exact boundary. A fresh game on the outgoing v13 ROM (MD5 `dc182bb9fe4a366175c701234d440c20`) saved once from the Start menu at the World Transit hub. The fixture contains its flash bytes without mGBA's RTC trailer. The smoke profile includes this case.
+
+When a release requires a clean save, raise the layout floor and capture a refusal fixture on the outgoing build before changing it. Preserve the historical fixture hashes in NativeRunner.
+
+### `SaveGateStress.lua`
+
+Save format v14's load gate, played through the main menu. A fresh game saves twice in the hub and
+its own flash bytes are forged into images, which the suite swaps into the cartridge with
+`client.loadsave` (a `mgba_shim.lua` wrapper for mGBA's `loadSaveFile`) before a reset. Each
+image must get its own load status, version refusal, error window and menu rows: intact (OK), the
+newest slot with a bad checksum, a cleared signature, the wrong counter parity, a duplicated sector
+or a damaged PC sector (the previous save loads), both slots damaged (erased), all 0x00 and all
+0xFF (blank), a damaged Hall of Fame (OK), the version byte above `SAVE_FORMAT_VERSION` (newer), a
+v13 slot newer than the v14 one (older) or older than it (OK), and the tracked v3 and v13 images
+(older). Alternate cases page the error window with screenshots; the rest mash it with A, B,
+Start and Select. Surviving slots Continue onto their own tile. Then NEW GAME over refused carts:
+text speed set on the title Options of a refused v13 cart reaches the new game, whose first save
+loads cleanly; a v3 cart saved twice; a v3 cart saved once with its first save cut between each
+pair of sectors; and a power cut in a normal v14 save, which must load the save before it.
+
+Two bugs. A v3 cart saved twice kept its other slot through the new game's first save, and that
+old layout fails today's chunk checksums, so the next boot said "The save file is corrupted. The
+previous save file will be loaded." A v3 cart saved once has counter 1 at rotation 1, and a cart
+refused through `IsIntactOlderSlot` restarts at counter 0, so the new game's first save used the
+same counter and rotation: a cut after sector 4 left a slot that validated with the old PC
+sectors, loaded as OK, and Continue showed the old cartridge's box wallpaper. The first save of a
+new game now erases both slots when the cartridge was refused. A reset at a frame edge reaches the
+gap between two sectors only when the sector timing lines up (a probe reproduced it at frames 90,
+91, 109, 127, ..., 235 of a 253-frame write), so the suite rebuilds each such cut from the
+cartridge's own flash: the image at the write's first frame plus the sectors written before the
+cut. Measured **52/52** fixed and **49/52** on the unfixed ROM (the twice-saved reboot, and cuts
+after sectors 4 to 12 loading with the old wallpaper).
+
+The refusal messages also lost their warning. "will erase this save file." was a third row in the
+two-row window, so it never drew; `ValidateTextWidth.py` now checks the main menu's save-error
+strings and caught both.
+
+## Host-side validators
+
+`python3 test/validate-host.py` directly runs the current Python/content validators and the
+native Story resolver checks. The [script](../../validate-host.py) owns that command inventory.
+It needs no ROM, ARM compiler, or emulator and does not evaluate the game Makefile.
+
+[Check.yml](../../../.github/workflows/Check.yml) invokes this command for every PR and master
+push, including documentation-only changes. Its stable result is `Content validation (host-side)`.
+The optional local [pre-push hook](../hooks/pre-push) also runs direct content checks.
+Do not use `make validate` for automatic host-only validation because Makefile parsing can
+start game build setup.
+
+[`ScanInputChords.py`](../ScanInputChords.py) `--check` is one of those checks. It lists input
+handlers where one button's branch changes state (task func, main callback, fade, destroyed menu or
+window, state variable) and a later, non-`else` button read can still run on the same frame, the
+shape behind `DexMenuChord.lua`, `EvoMoveLearnChord.lua` and `BagSortChord.lua`. It fails on a
+conflict that [`input_chord_allowlist.tsv`](../reference/input_chord_allowlist.tsv) does not name; each row
+there records why that site is safe or which PR fixes it. A fixed site's row is reported as stale
+rather than failing, so the row can be removed after the fix lands. Reproduce a new site with the
+two buttons in one `joypad.set` before allowlisting it.
+
+[`ValidateMapEvents.py`](../ValidateMapEvents.py)'s `CROSS-REGION-STATE` check lists every flag or var
+id that scripts of two regions touch with at least one of them writing it: the pattern behind the
+shared starter var (#577), Goldenrod clearing Rydel's bike flag (#602), the PokeGear setting Hoenn's
+PokeNav flag (#604) and the shared lottery counters (#611). Region comes from each map's
+`region_map_section`; a shared script belongs to every region whose maps reach it; names resolve to
+ids through the real headers (a host `cc -E`, `HOSTCC` overrides), so aliases count as one id.
+Temporary flags and vars, EWRAM special flags and 0x8000 script vars are skipped. Every deliberate
+world-wide id is named in `SHARED_STATE_OK` with its reason (one legendary per world, one Bag, the
+wall clock, the event-island ferries, and so on), and an entry that stops firing fails as stale. Ids
+an open PR fixes sit in `SHARED_STATE_PENDING`, printed as notes and never failed; delete each once
+its fix is on master.
+
+[`AuditLegends.py`](../AuditLegends.py) `--check` lists every map script that starts a scripted wild
+battle: species, level, the object and its hide flag, the flags written before the battle and on each
+outcome, and every other script, map or C file that touches them, by region (run it without `--check`
+for that census). It fails on three shapes: running or a player's Roar setting a fought/caught flag or
+an unrestored hide flag; a Pokemon whose default moves (Gen 9 learnsets at its encounter level) include
+Teleport, Roar, Whirlwind, Dragon Tail or Circle Throw while `B_OUTCOME_MON_TELEPORTED` falls through to
+the catch path; and a twin site in another region (sharing the object's hide flag) that reads nothing a
+catch here sets, directly or through the script that writes what its entry script reads. Leads read
+against pokeemerald, pokefirered or pokemonHnS and kept as designed sit in `TRIAGED` with the reason
+(fleeing an Electrode counts as beating it, the Route 12 Snorlax leaves before its battle, and so on); a
+stale entry fails. Before `LegendWorldGuards.lua`'s fixes it printed the seven leads behind them.
+
+[`ValidateTilesetAnimBounds.py`](../ValidateTilesetAnimBounds.py) checks every
+`AppendTilesetAnimToBuffer` call in `src/tileset_anims.c` against the frames its table can select:
+the copy's offset plus size must fit in each frame, whose size comes from its PNG header (or the PNGs
+behind an `INCBIN_U16` of `.4bpp` files). Until #636 a 15.6 KB zero fill sat after the Battle Pyramid
+statue-shadow frames, so an over-read there drew blank tiles; without it an over-read draws the next
+frame set. A call it cannot parse fails rather than passing unchecked.
+
+[`ValidateConfigRules.py`](../ValidateConfigRules.py) pairs each `include/config` toggle that
+diverges from a source game with the script and text shapes that assume the old rule: TMs called
+single-use or a "learned only once" prompt with its flag compiled out (`I_REUSABLE_TMS`), a sellable
+fossil taken without `checkitem` (`I_KEY_FOSSILS`), badge stat boosts (`B_BADGE_BOOST`), obedience
+levels against `GetAttackerObedienceForAction`, field-poison damage (`OW_POISON_DAMAGE`), unforgettable
+HM moves (`P_CAN_FORGET_HIDDEN_MOVE`), a field move that must be known (`QOL_FIELD_MOVES_NO_TEACH`),
+Gen 1-3 evolutions with no route that works without a link cable, and NPC claims about evolution
+levels and held items against the species table. A rule runs only while its toggle still diverges.
+`--list` prints the audited toggles and the ones checked and cleared.
+
+[`AuditEngineRegionText.py`](../AuditEngineRegionText.py) `--check` reads every string literal under
+`src/` that names one region's character, place or device (DAD, BIRCH, OAK, ELM, LANETTE, POKéNAV, a
+town, a region) and every use of it, following tables up to the code that reads them. A use picks by
+region when its function calls `GetCurrentRegion()` or a friend, calls a helper that does
+(`GetPcCreator()`), or the string sits in a table indexed by `REGION_*`. It fails on a string with an
+unpicked use that `REVIEWED` or a `SCOPED` file does not explain; each entry says why the line is right
+in every region that shows it, checked against pokeemerald, pokefirered and pokemonHnS. An entry that
+stops matching fails as stale. It found the item refusal's "DAD's advice" (#695) and the Kanto diploma's
+"HOENN" (`DiplomaRegionName.lua`). Run it without `--check` for the full report.
+
+Builds, Lua suites, battle checks, and feature-off builds run only through explicit local
+commands or [Verify on demand](../../../.github/workflows/Verify.yml). Smoke and Full can run
+on Linux CI or local macOS. There are no schedules and no build-output uploads. The
+[release checklist](../../../RELEASING.md) still requires deliberate complete candidate checks.
+
+---
+
+## Not promoted
+
+`_pwtest/` is gitignored scratch and, by design, nothing in it is a durable artifact. The v1.5
+playtests that had a PASS on a fresh (or freshly-seeded) game now live in this directory. What
+remains in `_pwtest/` is run output (logs, screenshots, sentinels) plus one-offs that still
+cannot satisfy the "runs on a fresh build" bar — including `Route41Whirlpool.lua`, which has no
+PASS. Do not send anyone to a `_pwtest/*.lua` path; the durable techniques all live in `lib.lua`
+and [`../README.md`](../README.md), and the suites in this directory are the
+reference implementations.
+
+## Instrumentation probes (Route 37 red crash — open, unreproduced)
+
+`Route37CrossingProbe` and `DayNightCrossingProbe` run in the full profile. Each takes about
+5 to 17 s and passed at six RTC values (00:00 to 23:00 local) after their follower was raised to
+level 100. At level 10 both failed at RTC `1704150000`: a night wild battle on Route 37 knocked
+out the follower, and the whiteout warped the player to Petalburg before the crossing.
+Two manual leak probes, the owner-save probe and the sustained-walk probe, were removed on
+2026-11-16. The first needed one specific save (`bak-prev8.sav`) that is no longer on disk. The
+second passed 6/6 in about 130 s, and the hypothesis it was written for is closed. Their
+findings stay below because the Route 37 crash is still open. Git history has the scripts.
+
+The report: a red (`fatalf`) crash walking Route 37 shortly after entering from the bottom (from
+Route 36), follower out, 2026-08-04, on the v8 save. Still **unreproduced**. Previously eliminated by
+measurement: sprite pool, OBJ palettes, heap (all via a *warp* into Route 37 — see the asymmetry
+below, which is why those numbers did not cover the crossing).
+
+### `Route37CrossingProbe.lua`
+Exercises the Route36 <-> Route37 map **connection** on foot rather than by warp, follower out,
+sampling `gObjectEvents`/`gSprites` every step. A host-side collision scan of both `map.bin`s
+establishes the connection is walkable at exactly one place — Route37 x=12..19 / Route36 x=34..41 —
+so this is complete coverage of the crossing, not a sample. Result: both directions plus a deep walk
+into Route 37's object cluster peaked at **8/16 objects, 23/64 sprites**. 41 slots of headroom kills
+slot pressure at the crossing, and the crossing itself completes cleanly.
+**Why a warp is not a substitute:** `ResumeMap()` calls `ResetSpriteData()` on the warp path, but
+`LoadMapFromCameraTransition` deliberately does not (it must preserve on-screen sprites). Every
+measurement taken after a warp is therefore measuring a pool that was just wiped.
+
+### Owner-save leak probe (script removed 2026-11-16)
+Aimed at H5 — was the pool already elevated by a long real session, with the crossing merely tipping
+it over? Loads a real save with `keepScene=true` so nothing moves the player before the first sample.
+Measured on the v8 save (`bak-prev8.sav`; player Dave, 6h30m06s, counter 20, `saveVersion 8`,
+verified by parsing the flash image rather than trusting mtime): **3/16 objects, 7/64 sprites** before
+any movement.
+
+**★ Read this before citing that number: it does NOT disconfirm H5, and the probe as designed
+cannot.** Sprite-pool occupancy is RAM, not save data. Loading a save therefore always begins from a
+freshly initialised pool, so the accumulated state H5 posits is destroyed by the very act of loading
+the save — the 3/16, 7/64 figure describes a fresh boot, not the machine state the owner was in after
+hours of play. It is evidence about this save's *resume-position object density* and nothing more.
+The intended extended walk was also never achieved: a reproducible movement/input anomaly on this
+particular `keepScene=true` boot path reduced the movement evidence to a single confirmed 3-tile
+sample, which is far too short to show or exclude accumulation.
+
+**H5 was therefore reopened after this probe, and settled by the sustained-walk probe below** —
+which needs no real save at all, because the hypothesis is about accumulation during ordinary
+non-warp play. Keep this section as the worked example of a measurement that cannot bear the
+conclusion drawn from it.
+
+### Sustained-walk leak probe (script removed 2026-11-16)
+The probe H5 actually needed. Fresh save, follower out, **one** warp at the very start and never
+again, then 60 laps / **3,820 steps**: cross south over the Route37<->Route36 connection, dip into
+Route36 and back, cross north, walk up through Route 37's object-dense stretch (4 `LIGHT_SPRITE`s,
+day/night VULPIX/PIDGEY) and back. Sampled every tile.
+
+**The signal is the per-lap FLOOR, not the peak** — a pool oscillating high and low forever is
+healthy; a rising *minimum* is the leak. Reading only the peak is what made earlier numbers look
+reassuring. Result: the floor sat at 10, blipping to 12 three times in 60 laps, longest
+consecutive-rising run **1 lap**. Object floor flat at 2-3. Run-max 9/16 and 27/64, consistent with
+every other probe. Warp-free by construction and by assertion.
+
+**★ Methodology hazard this probe hit, worth reusing:** the follower lost a wild battle mid-run and
+the whiteout teleported it to Petalburg — a whiteout is a warp-style load, i.e. exactly the
+`ResetSpriteData()` this probe exists to avoid, and it would have voided the invariant silently.
+Fixed by leveling the follower to 100 and asserting `grp() == 83` after every battle settle. Any
+long-walk probe needs that guard, or it can quietly measure nothing.
+
+Why this closes H5 rather than merely failing to reproduce: every warp AND every battle init calls
+`ResetSpriteData()` (`src/battle_main.c:609`), so the only window in which sprites can accumulate at
+all is a walking stretch between resets. 3,820 steps far exceeds any window real play can produce.
+
+Static audit done alongside it: `TrySetupObjectEventSprite` -> `RemoveObjectEventInternal` ->
+`DestroySprite` is paired; `SpawnLightSprite` dedups and self-cleans via `UpdateLightSprite`;
+`GetAvailableObjectEventId` dedups by localId+map so repeated walk-bys cannot double-spawn a
+template. One genuine asymmetry, **masked today and not an explanation for anything here**:
+`DespawnOWEOnBattleStart()` (`src/wild_encounter_ow.c:1551`) calls `ClearObjectEvent()` rather than
+`RemoveObjectEvent()`, so it never `DestroySprite()`s — harmless only because battle init resets the
+whole pool moments later. A refactor that reorders or skips that reset would turn it into a real
+leak.
+
+Also worth knowing, since it sets the failure mode for the whole investigation: the defensive
+`>= MAX_SPRITES` bailouts in `TrySetupObjectEventSprite` and `SpawnLightSprite` are dead code,
+because `CreateSprite()` (`src/sprite.c:433`) `fatal_assertf`s before it could return that sentinel.
+True pool exhaustion red-crashes rather than degrading gracefully — so the crash shape is consistent
+with exhaustion, it is just that nothing tested across four rounds got past 27/64.
+**★ Harness trap this probe found:** `mgba-headless` autoload chokes on the 16-byte mGBA RTC
+trailer. A 131,088-byte `.sav` does not fail loudly — it silently boots to **NEW GAME**, so a probe
+that believes it is driving a real save is driving a fresh file. Truncate to the raw 131,072-byte
+flash image before using it as a fixture.
+
+### `DayNightCrossingProbe.lua`
+Drives the Johto day/night flip across the crossing: 3 alignments (flip before / on / after the
+boundary step) x 2 directions x 2 polarities = 12 scenarios, 40 checks, follower out. All passed;
+occupancy peaked at 10/16, 27/64 and fluctuated both ways as day/night mons swapped in and out of
+view — not a climb. Both clock levers matter here; see the `JohtoDayNightLive` notes above for why
+`SaveBlock2.localTimeOffset` and `sHoursOverride` are not interchangeable and why the TOD tick is
+180 frames, not a minute.
+
+**Status: all five hypotheses disconfirmed by measurement** — slot pressure at the crossing, loader
+divergence, follower teardown, the day/night race, and the accumulated leak. Note the leak took two
+attempts: the real-save baseline could never have tested it (see the ★ above), and only the 3,820-step
+warp-free walk actually did. If you are tempted to retire a hypothesis on a single number, check
+first that the measurement can physically exhibit the thing you are ruling out.
+
+The next move is not another probe. It is the crash screenshot, which names its own assert site:
+`F.crashScreen()` decodes `FILE.C:LINE` straight out of VRAM. Never key off the screen's colour;
+that palette is broken (see [`../README.md`](../README.md)).
+
+
+### `RegionalTravel.lua`
+
+Issue #377 controller acceptance, fresh save. Drives the actual hub choices for all six
+directed campaign pairs and three same-region returns; both team and arrival choices,
+Hub Pass cancellation/departure, three physical Center entries without healing, real
+save/Continue after keep-current arrival, Center entry without healing, hub departure,
+successful recall, cancellation and partial recall, explicit partial confirmation and
+forced whiteout recovery. Drives maiden SS Aqua boarding, disembark, return ferry,
+Olivine–Frontier voyage, the reception gate and neutral hub shuttle; checks departure
+ownership with a changed onboard/neutral party. Seeds checkpoint/progress prerequisites
+for actual safe/fallback menu travel at Cianwood, Sootopolis, Sevii, Kanto League and
+Mt Silver; Cianwood distinguishes outgoing versus recalled party and source versus
+destination badges. Hoenn League resumes with a non-water/non-flight party and exits
+through the actual Hub Pass. Also drives direct Slateport harbor-to-hub capture and
+S.S. Tidal Slateport-to-Frontier boarding/capture with its normal (19,67) dock arrival,
+then proves a changed neutral party cannot overwrite the Hoenn departure on Hub Pass
+return. The ordinary intra-Hoenn Slateport–Lilycove cruise is not a campaign departure.
+Expanded standalone measured **221/221**, ROM MD5
+`30B28AF582B8B400855381A27E3C79FA`. The complete sweep passed 56/56 suites and
+1,589 assertions with the prior 189-assertion version on the same unchanged ROM.
+Prerequisite setup is not evidence of natural acquisition, and the forced battle outcome
+is not a gameplay balance test. The dock-to-shuttle route must pass through reception:
+there is no walkable north path from the dock across the building wall.
+
+### `FamilyOptions.lua`
+
+Exercises every rate and text selection in both directions, including wraparound. Verifies staged
+values, unchanged adjacent settings, real save/Continue, and global settings across Kanto, Johto,
+and Hoenn travel. Captures each row for native label review. Target C tests verify the option layout.
+
+### `FamilyOptionsFieldStress.lua`
+
+Opens Options from the main menu before New Game and checks the choices reach the new game, then
+from the Start menu in the hub with a follower, during a Repel, twice in Cianwood's rain, and twice
+while surfing in Dragon's Den. Each visit moves every row Right and Left, then leaves Text Speed and
+the four rates on a different column, so every value is written from the field. Each return is
+compared with a snapshot taken before Start: map, tile, facing, avatar flags, object events and
+the follower, the playing song, the Repel count, the map's BG palettes, each OBJ palette by its
+tag, and that no sprite draws from a freed palette slot. Ends with a save, reboot, main menu
+Options without changes, and Continue. Free OBJ slots and BG 13-15 are excluded on purpose: the
+fade into a menu copies weather-tinted colours into them and nothing on the field reads them.
+Passed 167/167. It found no field-restore defect; the whiteout badge defect it was written beside
+is pinned by the `Family money loss counts the campaign region's badges` C test.
+
+### `InstantTextStress.lua`
+
+Sets Text Speed to Instant, then starts each message-heavy flow the way a player does (warping to
+the tile in front of the NPC, sign or obstacle and pressing A, or running the shared script a bg
+event runs) and mashes a seeded A/B mix (Start too where a naming screen opens) until the player
+has control again. Covers the nurse in a Johto, a Hoenn and a Kanto Center (A and B mashing), the
+building PC and Hall of Fame PC, the Pokedex, Trainer Card and PokeNav, the Hoenn, Johto and Kanto
+Name Raters, two Move Relearners, the Route 34 Day Care, TV, a scripted wild catch thrown with the
+R last-ball shortcut through the Pokedex page, nickname prompt and naming screen, Cut and Rock
+Smash in each region, Flash in Dark Cave, Strength twice (the Mt Mortar boulder must then move),
+both Safari Zones' last step (pay to continue, and decline back to the gate), and the
+Bug-Catching Contest's time limit through judging and the prize. Each case fails on a crash screen,
+a stopped vblank counter, no control inside its budget, the wrong map afterwards, or a field
+message-box pixel in palette indices 10-15 (the shared half-row colour table leaking from another
+window). The log lists the screens (CB2) each case passed through. `PW_ITS_ONLY=<text>` runs the
+matching cases. Passed **199/199**. Against a build from before `eed10e7a7d` the contest case
+stopped on the `overworld.c` "no object event template for localId 255" assert screen (**8/11** for
+that case alone); that defect was fixed on master while this suite was written. No Instant-specific
+defect was found.
+
+### `StartOptionsStateStress.lua`
+
+FamilyOptionsFieldStress's field-restore comparison applied to states whose data lives outside the
+map header: a DexNav search on Route 29 (the Start menu ends it by design; afterwards no search
+window, sprite or palette may remain, and R must start a new search), a fishing chain streak, the
+Mach and Acro Bikes (cycling music, avatar flags, riding afterwards), Dark Cave before and after
+Flash (the lit width on the middle scanline from `gScanlineEffectRegBuffers`), the Hoenn and Kanto
+Safari Zones entered through `EnterSafariMode` (balls, steps, mode, then one step costs one step),
+the Bug-Catching Contest entered through the attendant (timer start, timer running, mode) and the
+Battle Tower lobby. Each visit moves every Options row and leaves Text Speed and the rates on a new
+column. A 400-frame control snapshot with no visit names what changes on its own (the map name
+popup, the bike music fading in), and those keys are logged and skipped; BG colours with bit 15 set
+are night lights the day/night blend rewrites, and OBJ palettes are compared only for tags loaded
+both before and after. `PW_SOS_ONLY=<text>` runs the matching states. Passed **178/178**; it found
+no restore defect.
+
+### `FamilyBattleOptions.lua`
+
+Native controller coverage for issue #383. On an old-Hard-bit save with Instant text, opens
+the trainer-battle Bag and uses a Potion, defeats an opponent to compare the actual Shift
+and Set flows, and checks free leader-simulation defeat and unchanged simulation-win money
+at 2x Money Loss. Confirms the existing leader-simulation forfeit deducts and displays
+1,600 instead of the baseline 800. Uses disposable debug-created parties and controlled HP for deterministic
+battle transitions. Passed 27/27; this is targeted acceptance, not a natural campaign run.
+
+### `DoubleBattleStress.lua`
+
+Wild and trainer doubles played adversarially from a fresh game. No encounter table in this build
+rolls a wild double (`WE_DOUBLE_WILD_CHANCE` 0, no force flag, NPC followers compiled out), so the
+suite calls the shipped entry `BattleSetup_StartDoubleWildBattle` through a three-command EWRAM
+script (`setwildbattle` with two species, `callnative`, `end`), and the scripted entry through
+`dowildbattle`. Trainer doubles come from the debug Trainers menu. Covers seeded every-button
+mashing (wild, trainer, with balls, with an Egg), one usable Pokemon with Eggs or fainted members,
+an Egg-only party refusing both wild-double entries, catching with both targets up, with one down
+on either side, by the right-hand Pokemon, with one ball, with a Master Ball, with a full party and
+full PC, into the PC, and with the swap-into-party prompt, the R shortcut after its display fell
+back, the Bag from both battlers (with and without items), a Potion refunded by cancel-partner,
+both player Pokemon fainting in one turn, running (the right-hand Pokemon is
+refused and B cancels back), the instant B run shortcut, whiting out, and a trainer double that
+faints down to one with voluntary and forced switches (B refused on the forced menu), then levels
+up (summary box) and evolves while the end is mashed; the same level-up and evolution on the
+right-hand Pokemon with the left slot empty, and a benched four-move Pokemon learning a move
+through SHARED EXP. Party, PC and Bag are checked by decoding every slot (checksum, species,
+HP, count) and counting personality values. `PW_DBL_ONLY=<text>` runs a subset,
+`PW_DBL_SEED=<n>` reseeds the mash cases and `PW_DBL_TRACE=1` logs every input decision. Two checks discriminate against fixes made with the
+suite: the Egg-only scripted refusal failed (script left waiting, controls locked) before the
+deferred release in `RefuseScriptedWildBattleIfPartyless`, and "R shortcut after the display fell
+back" failed (no throw, display stuck on a ball the Bag no longer held) before
+`TryAddLastUsedBallItemSprites` re-pointed the display at the last thrown ball.
+
+Forced switch from the fainted Pokemon's box (stress pass 9). The suite's forced-switch key steered
+`gPartyMenu.slotId` with Down alone, the strand `SinglesBattleMashStress` hit at seed 65537. The
+scenario faints the left Magikarp of a wild double and presses A on the slot the party menu opens
+on, which opens the Send Out / Summary / Cancel box over the fainted Magikarp (screenshot checked),
+then hands the menu to the key. With Down alone the box's cursor moved and the slot stayed 0 for
+the 6,000-frame limit, **8/12**. Both suites now use `lib.lua`'s `forcedSwitchKeys`, which steers
+the slot to the first live non-Egg member off the field, then A and A, and presses B only while the
+box (`Task_HandleSelectionMenuInput`) is open: the bench Pokemon went out 118 frames after the box
+opened, **12/12** for the scenario. Alternating B with Down, as the Singles finisher did, cancelled
+the voluntary switch in "trainer double down to one" (B is refused only on a forced switch) and
+failed its 13 checks on every seed.
+
+Mash finisher (stress pass 9). `PW_DBL_SEED` 1, 48879 and 65537 left "mash debug" and "mash past
+intro" at their 40,000-frame budget, four of five in the Bag (`CB2_BagMenuRun`), which ignores B
+while a pocket switch animates. An exhausted mash now hands over to steered keys (B in the Bag,
+the forced-switch key on the party screen, RUN where running is an allowed outcome, else the fight
+keys) and logs how long they took: 167 to 240 frames to the field each time. A first try with fight
+keys alone left a level 50 debug party pressing A on whatever move the mash had selected, never
+damaging the 1 HP foe. Measured **331/331** at `PW_DBL_SEED` 0, 1, 777, 48879 and 65537.
+
+Potion foes (stress pass 10). At `PW_DBL_SEED` 2718281 "potion then cancel partner" scored 326/331.
+The refund had passed (Bag at 3 after the partner's B). The left Zigzagoon is held at 5 HP through
+the FIGHT turn after the cancel, and the wild Wurmple and Zigzagoon fainted it there, so it never
+got the menu to pick the Potion again. The trace shows the battle still turning: Magikarp Splashed
+until its 40 PP ran out, then Struggled, until the 20,000-frame budget ended. The wild pair are now
+level 3 Magikarp, which know only Splash, so no damage roll decides the scenario, and the heal is
+asserted exact (5 to 25 HP). Two game mutations in the partner-cancel refund
+(`HandleInputChooseAction`) each fail two potion checks, 329/331 at seed 2718281: refunding two
+Potions (Bag 4 after the cancel, 3 at the end) and refunding none (2, then 1). Measured **331/331** at `PW_DBL_SEED`
+2718281, 7919, 104729, 4242, 65537 and 1618033.
+
+Fixed-turn faints (stress pass 10). At `PW_DBL_SEED` 8675309 on the integrated build "both faint in
+one turn" scored 327/331. A per-turn HP trace showed a suite fault. In the first turn the wild
+Zigzagoon used Growl, so only one Magikarp fell. The game asked for its replacement, as it did after
+each later faint while a bench Pokemon remained. HP top-ups do not undo Howl and Tail Whip, so after eight turns a
+Tackle knocked out a full-HP bench Pokemon and the battle was lost. Both Magikarp now faint
+themselves with Final Gambit in the first turn against Magikarp that only Splash, and the refill
+check wants two different bench slots. The same audit took four more scenarios off a wild Pokemon's
+move choice: the left Pokemon faints itself with Final Gambit in "forced switch from the fainted
+Pokemon's box" and "right-hand Pokemon levels and evolves alone" (both against Splash-only
+Magikarp), "catch by the right-hand Pokemon" and the second half of "instant run shortcut in a
+double". In scenario-only runs each fails under a game mutation of what it guards: no replacement
+when both player battlers are down (`HasNoMonsToSwitch`), 7/12; Cancel on the forced-switch box
+leaving input on the closed box (`CursorCb_Cancel1`), 8/12; the R ball shortcut throwing only from
+the left battler, 6/11; B on the right-hand menu always cancelling to the absent left battler, 14/17;
+the EXP update dropped while battler 0 is absent (`Cmd_getexp`), 10/13. Unmutated they score 12/12,
+12/12, 11/11, 17/17 and 13/13. Left as they were: the mashes (seeded on purpose, every outcome
+allowed), the Poke Ball catches (each shake result is an allowed outcome), "white out in a double"
+(Beldum knows only Tackle, so both 1 HP Magikarp fall within two turns), the one-usable, Bag and run
+scenarios (a wild Sand Attack only delays a win the held HP guarantees, and the runner always
+outspeeds the foe it runs from) and "trainer double down to one" (with Geodude forced onto Rollout,
+Caterpie still survived, 21/21). Measured **331/331** at `PW_DBL_SEED` 8675309, 2718281, 104729,
+31415, 7919, 4242, 65537, 1618033 and the default.
+
+### `BugContestFullPC.lua`
+
+The Bug-Catching Contest's judging with every PC box full, which no earlier suite reached: the
+other contest suites retire without a catch and take the "didn't catch" branch. Setup fills the
+party and the boxes through the debug menu, frees one slot for the attendant's storage check, gives
+a Pokemon inside the contest as the catch and refills the freed slot in RAM as a later catch that
+landed in the PC. The attendant, retiring at the exit, choosing the kept Pokemon, judging, the
+make-room PC (Withdraw, then Move Pokemon and Release) and the walk back to the gate are real
+input. Every Pokemon is fingerprinted by its first 30 bytes before entry and after the contest, so
+a lost or cloned Pokemon shows up by identity, not only by count. Two checks discriminate against
+fixes made with the suite: the judging scene raised `overworld.c` "no object event template for
+localId 255" (its `setobjectmovementtype OBJ_EVENT_ID_PLAYER` targets the player, who has no
+template) before that line was removed, and a Pokemon withdrawn in the make-room PC was deleted by
+the closing `LoadPlayerParty` before `BugContest_EventScript_NeedBoxSpace` restored the parked
+party around the PC.
+
+### `BugContestPodium.lua`
+
+The player's kept Pokémon on the judging podium at (20,29). Two contests run back to back, one
+with a Weedle and one with a Growlithe (a non-bug, as a DexNav catch would be), each given through
+the debug menu inside the contest; the attendant, retiring, choosing the kept Pokémon, judging and
+the return to the gate are real input. Each contest checks that the podium object (appended local
+id 44, drawn through `VAR_OBJ_GFX_ID_0`) is absent while the contest runs, stands visible at
+(20,29) during judging with `OBJ_EVENT_MON` set and the chosen species in its graphics id, is gone
+back at the gate, and that no assert screen came up. Measured **20/20** fixed and **16/20**
+without the change, where the four failures read "no podium object" for both species: the old
+`ShowBugContestChosenMon` returned local ids 22-31 of stand-ins deleted in c85504af39.
+
+### `RegionalSequenceBreaks.lua`
+
+Sequence breaks through the World Transit gate's Center resume. Before Surf, Mr. Briney's boat is
+the only way back to Dewford, and a Hub Pass used on Dewford leaves him docked there. The standard
+Hoenn arrival already moved him to Route 109, but resuming at a remembered mainland Center
+(Slateport, Mauville) skipped that, so a player who had not beaten Brawly could not reach Dewford.
+From a fresh game the suite seeds the Stone Badge, Briney's Dewford dock and the remembered Center,
+then drives the Hoenn gate's team, arrival and confirm choices and the Hub Pass with real input.
+It checks the standard arrival, Slateport and Mauville resumes (Briney moved to Route 109),
+Dewford's own Center (Briney stays) and a post-Norman resume (Briney stays, Surf reaches Dewford).
+Briney's position is read from the same hide flags and `VAR_BRINEY_LOCATION` the gate writes; the
+suite does not walk to Route 109. Measured **16/16** fixed and **14/16** without the
+`RegionalTravel_Commit` change, where both failures read `dewford=true/true route109=false/false var=2`.
+
+### `BugContestPrizeBagFull.lua`
+
+The Bug-Catching Contest prize with a full bag. `giveitem` prints nothing when `additem` fails, so
+a full Items or Berries pocket dropped the stone or berry without a word. Setup gives a party
+through the debug menu, fills both pockets in RAM with non-prize items and gives a Pokemon inside
+the contest as the catch. The attendant, retiring, choosing the kept Pokemon, judging and the walk
+back to the gate are real input. It checks that a reward-table item reached the item PC, that
+`gStringVar4` carried the "sent to your PC" line, and that the full pockets were left alone.
+Measured **10/10** fixed and **8/10** without the `bug_contest.inc` change, where the prize is in
+neither the bag nor the PC and the PC line never prints. `--env PW_PRIZE_PC_FULL=1` also fills the item PC
+as a control: the prize is then forfeited and the suite requires the "Too bad! The BAG is full"
+line instead (**9/9** fixed).
+
+### `StorageItemToBagFull.lua`
+
+PC storage, Move Items, "Bag" on a boxed Pokemon's held item while the Items pocket is full. Setup
+gives a party and fills the boxes through the debug menu, writes a held Potion onto box 1 slot 1 and
+fills the Items pocket in RAM. Opening the PC (debug Access PC), Move Items, the item menu and the
+key press are real input. The message window's sprites (`sMessageWindowSpriteIds`, the storage
+screen's 6-byte array, picked by size in `GenLuaSymbols.py`) must exist while the message is up and
+be gone after a key press. Measured **12/12** fixed and **11/12** without the `Task_ItemToBag`
+change, where the sprite is still allocated after the key and the key moved the cursor instead.
+
+### `FollowerPartyReorder.lua`
+
+The Pokemon chosen with the party menu's Follow must keep following when the party reorders.
+`followerSlot` is a party index, and a Switch or a PC deposit used to hand the follow to whichever
+Pokemon landed in that slot. Setup gives a three-Pokemon party through the debug menu; Follow,
+Switch (L), debug Access PC, Deposit and Withdraw are real input, and a warp to the hub respawns
+the follower before each read of its graphics id. It checks a Switch of the chosen Pokemon, a
+deposit of a Pokemon ahead of it, and that once the chosen Pokemon is boxed the lead follows and a
+later withdrawal does not take over. Measured **15/15** fixed and **12/15** without the
+`GetFollowerSlot` change; each failure names the Pokemon that followed instead.
+
+### `GateRecallStress.lua`
+
+World Transit gate recall after the remembered team changed, plus input abuse. Every Pokémon has a
+distinct personality, and the party, all PC boxes and the Day Care are counted before and after each
+step. A Hoenn team leaves with one Egg; in the hub one member evolves, the Egg hatches, one goes to
+the Day Care and one is released. The partial recall must carry the four reachable members in
+remembered order, the evolved species and the hatched Pokémon, and leave the Day Care member where
+it is. A remembered team of only Eggs must be refused in the hub while keep-current still travels.
+It then mashes six A/B/Start/Select/D-pad patterns through each of the three gates at Instant text,
+holds Select (the registered Hub Pass) through the gate's warp and the Hub Pass's own warp, and
+soft resets on 13 frame offsets between the final Yes and the arrival, each of which must Continue
+in the hub with the saved party, PC and memories. The reset helper holds the buttons until the game
+resets, because the commit's PC scan stalls the main loop for about eight frames. Measured
+**121/121**; no defect found.
+
+### `HubPassVesselBreaks.lua`
+
+A Hub Pass used aboard a ship whose story scene finishes on the way off it. On the S.S. Anne after
+the captain's Cut, the departure scene must still play, and release the player in Vermilion, when
+they return through the gate and walk back down the pier from the town side. Mid maiden voyage on
+the S.S. Aqua, the Olivine sailor must offer the voyage again from state 1 and the restarted voyage
+must reach Vermilion. Measured **28/28**; no defect found.
+
+### `NortheastHoennResume.lua`
+
+Fortree and Lilycove sit north and east of Route 118's river, and every land route off that block
+crosses it, so leaving needs Surf or Fly. The gate offered both Centers as resume points to a party
+that could do neither. The suite drives the real gate with a carried Caterpie, Squirtle with Surf
+and Charizard with Fly, before and after the Feather Badge. Measured **17/17** fixed and **13/17**
+on the unfixed ROM, where the four failures land the Caterpie or the badgeless Charizard in the
+Fortree (`12/2`) or Lilycove (`13/6`) Center instead of Slateport Harbor.
+The champion case adds a Caterpie after all eight badges. Lilycove Harbor sails a Hoenn champion to
+Slateport, which the suite proves by boarding the S.S. Tidal, so the gate must resume a champion at
+Lilycove. Measured **22/22** fixed and **21/22** without the `LILYCOVE` rule, where the champion
+lands at Slateport Harbor (`9/9`).
+
+### `BrineyRespawnShore.lua`
+
+Before Surf, Mr. Briney's boat is the only link between the west mainland, Dewford and Route 109. A
+whiteout or Teleport moves him to `VAR_BRINEY_LOCATION`, which each Center visit records, but the
+gate sets the respawn without one. The suite drives the standard Hoenn arrival, a Teleport from
+Dewford with Abra and a Petalburg Center resume, each with Briney docked at Dewford, and reads his
+hide flags and the variable. Measured **12/12** fixed and **8/12** unfixed: the Teleport lands in
+Littleroot with Briney at Route 109 (`docked=route109 var=3`), and the Petalburg resume docks him at
+Route 109 across the uncut Rusturf Tunnel.
+
+### `RegionalRecallMail.lua`
+
+Gate recall with held Mail and a chosen follower. A kept member and a deposited stranger both hold
+Mail; the suite chooses Follow on the kept member and moves it with a party-menu Switch right before
+the gate, then checks the recalled party, both messages byte for byte, the mailbox, the follower
+index and a save and Continue. It also refuses a full-PC and a full-mailbox recall and checks no
+Mail record changed. Measured **24/24** before and after the travel fixes. A tamper build that drops
+the mailbox copy and the follower remap scores **21/24**, so the checks bite.
+
+### `BrineyEastArrival.lua`
+
+Before Surf, Slateport is cut off from the west mainland until Rusturf Tunnel opens, which takes Rock
+Smash and Wattson's badge. Mr. Briney's boat is the only other way. The suite crosses the Hoenn gate
+four times with Roxanne's badge: the standard arrival before his first voyage, the standard arrival
+and a Slateport Center resume after Slateport is reached with Briney at his house, and the standard
+arrival after a Dewford visit but before Slateport. It reads the landing map, his hide flags and
+`VAR_BRINEY_LOCATION`. Measured **18/18** fixed and **12/18** unfixed: the first arrival lands at
+Slateport Harbor with Briney at his house, both later east arrivals leave him there
+(`docked=house var=1`), and the Dewford case lands at the harbor too.
+
+### `JohtoGoldenrodArrival.lua`
+
+Goldenrod station sits north of Ilex Forest's Cut tree and east of Route 36's Sudowoodo. The
+standard Johto arrival used to land there after Falkner alone, before the player could walk back
+to Azalea: Cut needs the Hive Badge and the Ilex gift, Sudowoodo needs the Plain Badge. The suite
+drives the real gate after Falkner only, after Bugsy with Ilex unfinished, with Farfetch'd home
+but no Cut gift, after the Cut gift, and with Whitney's badge. Measured **11/11** fixed and
+**8/11** on the unfixed ROM, where the first three land at Goldenrod station (`84/23`) instead
+of New Bark (`76/4`). A sixth case holds the Cut gift without the Hive Badge (the charcoal
+master can give it before Bugsy, and Cut needs Bugsy's badge): it must land at New Bark too.
+
+### `SSAnnePierHeal.lua`
+
+A party at 1 HP walks the Vermilion ticket check and pier, boards the S.S. Anne, Hub Passes off
+the ship, returns through the Kanto gate and walks the pier into the departure scene. HP stays
+at 1 through departure. After the ship leaves, holding Down reaches the tip of the empty pier
+and holding Up returns to Vermilion. The original healing interaction is in 1F Room 6.
+### `HubPassEliteFour.lua`
+
+The Hub Pass used mid Elite Four run. Each region's rooms reopen their exits on load when the
+previous member is already beaten, and Hoenn and Kanto clear that progress only on whiteout or the
+Hall of Fame (Johto's reset in the Indigo Plateau Center is bypassed by the outdoor E4 door). The
+suite debug-warps into Phoebe's, Kanto Bruno's and Koga's rooms with the previous member beaten and
+presses Select with the Hub Pass registered. Each room must refuse it and keep the player there;
+the League lobby must still allow it. Measured **12/12** fixed and **6/12** on the unfixed ROM,
+where all three rooms warped to the hub with the beaten flag or League state intact. The same check runs in
+Hoenn's four corridors between rooms (Hall 1 to Hall 4), entered with the members before each one
+beaten: they are indoor maps with no escape either. Leaving from a corridor kept the beaten flags
+and `VAR_ELITE_4_STATE`, and on the way back in Sidney's room `ON_LOAD` shuts the entry door on
+the arrival tile, so the player stood boxed in at (6,13) with no move in any direction and the
+Hub Pass refused in that room (measured with a debug warp in with all four beaten and state 4). Measured **24/24** fixed and
+**16/24** before the corridors joined the refusal list, where all four halls warped to the hub.
+
+### `PayDayMoneyText.lua`
+
+Pay Day's "picked up" line against the wallet delta. A level 100 Meowth holding an Amulet Coin uses
+Pay Day on a level 2 wild Pidgey with the u16 pot seeded to 40000 after battle start, so the
+doubled payout is 81000. Measured **7/7** fixed and **6/7** on the unfixed ROM, which printed
+15464 (81000 truncated to 16 bits) while paying 81000.
+
+### `HiddenCoinsCase.lua`
+
+Hidden coins on the Celadon Game Corner floor against a nearly full Coin Case. The Coin Case comes
+from the real restaurant NPC, whose `giveitem` leaves `VAR_0x8006` at 718; only the coin balance is
+seeded. Ten coins into 9,300 must land (9,310), twenty into 9,979 must fill the case exactly, ten
+into 9,995 are refused with nothing lost, the refused spot still pays out once the case has room,
+and a collected spot stays empty. Measured **20/20** fixed and **18/20** on the unfixed ROM, where
+`CheckAddCoins` added `VAR_0x8006` instead of the found amount in `VAR_0x8009` and refused both
+pickups as a full case.
+### `ElmLabFullParty.lua`
+
+Elm's starter when the party already holds Pokemon. The first Johto crossing boxes the team, but
+the Hub Pass and the same-region Johto gate keep a team withdrawn at the hub PC, so the player can
+reach Elm's balls with a full party. The suite crosses, Hub Passes back, restores the team in
+memory as the hub PC would, crosses again and plays Elm's introduction and the ball picks. The
+starter must go to the PC exactly once, count as the Johto starter, and leave no second ball to
+take. Measured **17/17** fixed and **15/17** on the unfixed ROM, where Chikorita went to the PC
+behind a "no more room" line with the starter flag unset, and Cyndaquil could then be taken too.
+`--env PW_ELM_PARTY=5` runs a partial party and types one letter at the nickname prompt: **19/19**
+fixed, **18/19** unfixed, where the name went to the party's lead instead of the starter.
+With the full party the suite then fills every box through the debug menu and picks Chikorita: with
+nowhere to put a Pokemon the pick must be refused, nothing given, no starter recorded and the ball
+left on the table (`FLAG_HIDE_CHIKORITABALL` clear and the object drawn). One boxed Pokemon is then
+released in memory and the rest of the run picks the same ball. Measured **15/16** on the unfixed
+ROM, where `removeobject VAR_LAST_TALKED` ran before `givemon` failed and the ball was gone for good.
+
+### `OaksLabFullParty.lua`
+
+Oak's starter when a Johto champion sails the S.S. Aqua to Vermilion with a full party, then keeps it
+through the Hub Pass and the same-region Kanto gate. Before the first pick the suite fills every box
+through the debug menu: the Bulbasaur pick must be refused, nothing given, the choice left open
+(`VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB` still 2) and the ball left on the table
+(`FLAG_HIDE_BULBASAUR_BALL` clear and the object drawn). One boxed Pokemon is then released in memory
+and the same ball must give exactly one starter, to the PC. Measured **24/25** on the unfixed ROM,
+where the ball was hidden before `givemon` reported `MON_CANT_GIVE`.
+### `PikeRoomSave.lua`
+
+A Start-menu save inside a Battle Pike room. The challenge carries the three chosen Pokémon while
+the other three wait in SaveBlock1's party copy, which a normal save overwrites. The suite gives six
+Pokémon, takes the real Lv. 50 challenge (party screen, save before entering), tries Save in the
+three-path room, then cuts the power and continues. Measured **10/10** fixed and **8/10** on the
+unfixed ROM, where Save is offered and Continue resumes in the room (`26/36`) with three Pokémon
+and the other three gone from the party and the PC.
+
+It also holds the Pike menu to the vanilla one's missing Bag. The lead enters holding Leftovers
+with one Potion in the bag, the suite tries Bag > Give of the Potion to the lead in the room, then
+ends the challenge the way a lost battle does (challenge status `LOST`, warp to the lobby, whose
+script reloads the saved party and restores held items). Measured **15/15** fixed and **12/15**
+with Save hidden but the Bag still offered: the lead comes back holding Leftovers while the
+swapped-out Leftovers stays in the bag (two) and the Potion is gone.
+
+### `TowerMultiRoomMenu.lua`
+
+The Battle Tower multi partner room's Start menu against the vanilla one (no Save, no Bag). The
+challenge carries the two chosen Pokémon while the other four wait in SaveBlock1's party copy. The
+suite gives six Pokémon, takes the real Lv. 50 multi challenge, rides to the partner room, tries
+Save and looks for the Bag, quits at the room attendant, then cuts the power and continues.
+Measured **13/13** fixed. An earlier cut of the suite (same flow, plus a Bag > Give) scored
+**12/16** on the unfixed ROM: Save and Bag offered, the lobby handed back two Pokémon, and four
+were gone from the party and the PC after Continue. The Give itself did no harm there, because
+the room's `pyramid_resetparty` on resume writes the live challenge Pokémon back into the copy.
+### `LedgeSelectStress.lua`
+
+Start, and Select with each field item registered, pressed once on every frame offset of a ledge
+jump (Route 102, 25 offsets) and of walking into a door (Petalburg's west house, 24 offsets from
+before the door opens through the fade). Items: Mach Bike, Acro Bike, Hub Pass (prompt declined
+with B) and Sky Charm. Every run must return control with no script running, leave the player
+object on the saved tile, and end on the north tile, the south tile, outside on the approach or
+inside on the house entry. A run that ends on the ledge row on foot fails; a flight may hover over
+the ledge or the door only when it took off before the move began. When the key stopped the jump,
+a second jump must still land. Measured **864/864** on the build of
+`061127921d`; no defect found.
+### `SkyCharmLanding.lua`
+
+`StartOverworldFlight` sets the player to `ELEVATION_TRANSITION` so `CanLandOverworldFlight` accepts ground at any height, and landing left it there. That elevation matches every tile, so the first step off a shore went onto the water on foot, the water's elevation then stuck, and the player walked across the sea without Surf. Landing now takes the tile's elevation, and `CanLandOverworldFlight` refuses transition (0), surf-level (1) and bridge (15) tiles, which give no ground level; Olivine's (36,70) is metatile 0x050, a sea tile tagged `MB_NORMAL` at elevation 1. The suite works in Olivine City with the Storm Badge (Johto badge 5) set and the Sky Charm given by an injected `additem` and registered on Select. **Shore:** take off on the pier at (19,66), fly north one tile, land on (19,65), step west. **Sea tile:** fly to (36,70) and press Select. **Yard (control):** fly to the lighthouse yard (39,52), land, step north. **Oracle:** the step west leaves the player on (19,65); at (36,70) the player is still flying; the yard landing and the step north on land both work. **Discrimination:** unfixed 8/10 (the player walks onto the sea at (18,65), and lands on (36,70)), fixed 10/10. `LedgeSelectStress` (864/864), `AutosaveStress` (220/220) and `RegionalTravelBoundaries` (103/103) pass on the fixed build.
+
+### `SafariStress.lua`
+
+Every way out of the Kanto, Johto and Hoenn Safari Zones, through the real attendants and exits.
+Setup gives one Pokemon, a Pokeblock case and the wallet; the step that ends the clock, the
+pay-to-continue prompt, a real wild battle down to the last ball, the walk back through the
+entrance and the start menu's RETIRE are real input. The clock and ball count are lowered in RAM
+to one left. Each zone checks paying 500 (30 balls and the region's 600 or 500 steps again),
+declining, 499 in the wallet, leaving early and staying, RETIRE declined then accepted, and (Kanto
+and Hoenn) the last ball thrown in battle, which misses in Kanto and catches in Hoenn on the pinned
+clock. Every exit must land in the entrance with Safari mode and the Kanto exit scene cleared and
+the field free. Declining RETIRE reopens the start menu from inside the prompt script, and the
+script's end then unlocked the field under it: the player could walk with the menu drawn, Start
+stacked a second menu, and the next RETIRE hung with no message box. Measured **130/130** fixed
+and **37/52** on the unfixed ROM, which hangs at the Kanto RETIRE and fails every later warp.
+`--env PW_SAFARI_ONLY=<zone_scenario>` runs matching scenarios (`kanto_retire`, `hoenn_balls`).
+
+### `BugContestEggOnly.lua`
+
+The Bug-Catching Contest with an Egg as the only party member, the state a Hub gate leaves when a
+gift Egg follows the boxed party. The Egg comes from the debug Give Egg (`ScriptGiveEgg`, the call
+gift scripts use); talking to the Route 35 and Route 36 gate attendants is real input. Each must
+refuse with "can't battle", hand out no contest balls and leave the Egg and the field alone. The
+one-Pokemon branch skipped the `remove5mons` lead check, so the Egg went in with 30 balls to a
+contest where every wild battle is refused. Measured **12/12** fixed and **4/7** on the unfixed
+ROM, which entered the contest at the Route 35 attendant. `--env PW_EGG_GATE=east` runs only the
+Route 36 attendant: **7/7** fixed, **5/7** unfixed.
+
+### `StartMenuSpriteLoad.lua`
+
+The Start menu wheel opened on a crowded rainy route. Rain keeps 24 sprites alive, every object
+event carries a shadow sprite, and visible wild Pokemon, the follower, footprints and reflections
+add more; the wheel then needs six icons and two arrows. A level 100 Lapras follower runs along
+Route 40's beach with the encounter spawn countdown zeroed until the field holds 58 sprites, then
+Start is pressed, five times. Each opening must show no crash screen, put the menu up and hand
+control back on B, and at least one opening must meet the menu with 57 or more sprites already in
+use. Found by `OweSurfLedgeFuzz` (seed 777). Measured **33/33** fixed and **17/18** on the
+unfixed ROM, which stopped on the `sprite.c` "Out of sprite slots" assert screen at 58 sprites.
+
+### `OweSurfLedgeFuzz.lua`
+
+`OweStressFuzz` taken onto water, ledges and trainer routes, with one usable Pokemon. The party is
+a level 100 Lapras (Surf, Ice Beam) in front of two Eggs. Route 41 is surfed from its Route 40
+arrival (water encounters spawn only while surfing), Route 40 is entered on the beach and surfed
+from the shallows, and Route 45's ledges are walked; all three have trainers who battle on sight,
+so an encounter's approach can overlap a ledge jump, a Surf mount or dismount and a trainer's
+approach. The spawn countdown is zeroed before each of 250 seeded actions per map (walk, run,
+A presses that accept a Surf prompt, Start, wait). Every action must return to a free field with
+no crash screen, and the party must come out as Lapras and the two Togepi (a long run hatches them). The run must also see water
+encounters while surfing and at least one Surf mount or dismount. Battles pin the action cursor to
+FIGHT (a wrapped Pokemon that keeps choosing RUN is refused forever) and the lead's met level is
+lowered to 5 (at met level 100 it disobeys and naps through every battle). `PW_FUZZ_SEED` and
+`PW_FUZZ_ACTIONS` reseed and lengthen it (pass them with `--env`). Seed 777 found the Start menu
+sprite exhaustion pinned by `StartMenuSpriteLoad`.
+
+Seed 31337 (stress pass 8) failed all six Route 40 warps, a harness fault. The last Route 41 action
+handed back control while the player was still finishing a step, so R+Start opened nothing, and
+`F.warpTo` typed its spinner keys into the field: the player surfed onto the beach, walked, and
+accepted a Surf prompt, and each later attempt's R+Start landed inside that Surf mount. Each mount
+and dismount handed control back, so a player is never stranded there. `F.warpTo` now waits for a
+standing player and types only into an open debug menu. Seeds 31337, 9101, 271828 and the default
+measured 18/18 each on ROM 755E3B58, where seed 31337 was 13/15 before.
+
+### `DoubleKoWhiteout.lua`
+
+Battles that end with both sides down, with one Pokemon in front of two Eggs, at Instant text and
+2x Money Loss. A level 50 Electrode's Explosion and a level 50 Misdreavus's Perish Song each knock
+out a wild Magikarp and themselves on the same turn through a real `setwildbattle`/`dowildbattle`.
+Each must end as a draw (`gBattleOutcome` 3), white out to the field with control back, charge
+exactly 800 (8 x level 50, doubled), and leave the party as the same Pokemon, healed, and two Eggs.
+A Struggle case empties a Mewtwo's PP mid-battle against a foe left with only Splash and requires
+a win with recoil damage. Measured **23/23**; no defect found.
+
+### `DomeRegistrarWalk.lua`
+
+The World Championship registrar must send the player through the singles door the way the singles
+attendant does. A party of three level 50 Pokemon is built, the three champion flags are set, and
+the singles attendant flow is driven once through Lv50, three entries and the save to record the
+reference walk: (5,11) to the door at (5,4), facing north. The registrar is then talked to from
+below, left, right and above (it wanders around (8,14)), the offer is accepted, and the same menus
+and save are driven. Every tile the player occupies from the save to the warp must match the
+reference, end on the door facing north, and never be a tile with collision (other than the door)
+or another object's tile. Accepting and then pressing B at the challenge menu must leave the player
+on a free tile with control and the championship mode clear. On the unfixed ROM the player walked
+five tiles north from beside the registrar, through the counter, and warped from (6..9,6..8).
+
+### `SafariFullStorage.lua`
+
+The Kanto and Hoenn Safari Zones' pay-to-continue prompt with the party and every PC box full.
+The entrances refuse a player with no room, since no Safari Ball can be thrown then, but a catch
+into the last free box slot fills the storage mid-game. Setup fills the party and the boxes through
+the debug menu and frees one slot so the real attendant lets the player in; inside, the slot is
+refilled (the storage that catch leaves), the clock is lowered to one step and the times-up prompt
+is answered Yes with 5000 in the wallet. The wallet must be untouched and the player must land in
+the entrance with Safari mode off and the field free. The unfixed ROM took 500 and refilled 30
+balls the player could not throw. Measured **18/18** fixed and **14/18** on the unfixed ROM.
+### `RegionMapAnywhereStress.lua`
+
+Opens the Story destination map, the Fly map and the PokeNav map from places the regional maps
+were never drawn for: World Transit, Pallet, Cerulean Cave, the Safari Zone, One Island, New Bark,
+Ice Path, Littleroot, Granite Cave, the Battle Frontier, Faraway Island and Navel Rock. Each Story
+visit first opens the map cleanly for a screenshot of the marker and its details page, then reopens
+it with every button mashed through the fades in and out. Each map must return to a settled field
+(script idle, Start menu closed) with no crash screen and the heap as it was. Repel stays on so
+cave encounters do not interrupt. Measured **48/48**; no defect found. The S.S. Tidal is left out:
+a debug warp onto its corridor outside a voyage loops the arrival dialogue, a state play never reaches.
+
+### `OutfitTransitionMash.lua`
+
+Mashes every button at the World Transit wardrobe for eight rounds of 1200 frames with a follower
+out, so presses land on the wardrobe message, the picker's first frame, Apply, Cancel and the field
+reload after it. After each round the field must settle with the picker closed, the committed
+outfit must be a valid selection, the follower must still be out and the task and sprite counts
+must match the field before the mash. Measured **52/52**; no defect found.
+
+### `FlowerCrownQuestStorage.lua`
+
+Drives the Celadon florist's real quest (florist, both residents, florist) with a full party. The
+Flower Crown Eevee must land in the first free PC slot and set its collection mark, a repeat gift
+must take the next slot without touching the first, and both must survive a save and Continue
+byte for byte with the party and flags intact. Measured **13/13**; no defect found.
+### `ContinueOddMoments.lua`
+
+Each case saves from the Start menu, then soft resets (A+B+Start+Select) or cuts the power, continues
+the file, and compares the map, tile, party bytes, saved region, whiteout point and Surf/Dive avatar
+bits against the snapshot taken before the save, then waits for control. Cases: surfing on Route 41
+with a Lapras follower (soft and power), underwater on Route 124, next to a visible wild Pokemon on
+Route 29 (after Continue the player walks into it, and the battle must start and return to the
+field), aboard the S.S. Anne and the S.S. Aqua, and the Hub Pass fired from Select while surfing
+(the hub arrival must be on foot) followed by a hub save. The debug warp lands underwater on a
+walled tile, so that case checks state and control, not a step. `PW_CONT_ONLY=<text>` runs the
+matching cases. Measured clean on its first runs; no defect found.
+
+### `InputSpamStress.lua` transition scenarios
+
+Added to the mash battery: the real Fly map with every Hoenn town visited (no B, so the mash
+must pick a town and fly), an Escape Rope used from the Bag in Granite Cave, Dig and Teleport from
+a lead Abra's party menu (Dig in Granite Cave, Teleport in Petalburg), the Hub Pass registered to
+Select and mashed through its Yes/No, and a lost trainer battle mashed through the whiteout and the
+respawn. Fly and Dig assert the mash actually left the map. Measured clean; no defect found.
+
+Persona and clock knobs (stress pass 5): `PW_SPAM_GENDER=1` plays as the girl, `PW_SPAM_OUTFIT=<n>`
+sets `VAR_PLAYER_PALETTE`, and `PW_SPAM_TEXT=<0..3>` mashes at that text speed (backing out stays
+at Instant); each takes effect from the first warp. Ten runs with new seeds crossed them with the
+runner's `--rtc` at 23:58:30 (the midnight rollover), 02:30, 12:00 and 19:59: the girl with
+outfits 4, 13 and 19, outfits 10 and 22, and Slow, Mid and Fast text. No run crashed or stranded
+the field. Six scored 88/88. Four missed goal checks that depend on the seed (the Fly map, Dig or
+Hub Pass mash closed the screen before using it); one of them, a Mid-text run at midnight, also
+left the Tate and Liza double battle running past the recovery budget: the recovery's Run cannot
+forfeit a battle the mash failed to win, and the state cycled through the party menu and action
+menu without hanging (replayed from the kept savestate).
+
+Tag battle and whiteout (stress pass 6). With per-scenario seeds two scenarios failed on chance,
+not on the game. The tag battle started Lance's Rocket HQ battle script straight after a debug warp,
+so the player stood at warp 0 instead of where Ariana's trigger leaves them; a won battle's cutscene
+then walked the player by fixed steps to (-1,17), off the map, where no direction is walkable. The
+debug warp also kept the Hoenn champion's Hard tier. The scenario now sets B2F as the Murkrow gate
+scene leaves it, restores Johto's Normal tier, walks onto Ariana's trigger, advances the lines,
+picks the first three Pokemon that can battle on the half-party screen, and mashes from there
+through the battle and whichever ending follows. The whiteout scenario's lead could still win when
+a mash committed a move, or the mash spent all 15,000 frames in the Bag, party and summary screens;
+the lead's attacking stats are now held at 1, and after 8,000 frames without a defeat the battle
+keys back out and forfeit. Both scenarios now pass on the integ2 and integ3 builds at the default
+base and at `PW_SPAM_BASE` 1 to 4.
+
+Hub Pass at Mid text (stress pass 8). "The mash reached the hub" failed at Mid text with either
+gender, alone or in the battery, and passed at Slow, Fast and Instant. The arming pressed Select,
+A, A and Up on fixed frame counts, and at Mid text all of them landed while the confirm was still
+printing, so the Yes/No came up on its default NO. Over 3,000 frames the mash fired the pass 12
+times and answered every Yes/No with A or B within five frames, always NO, and control came back
+each time. The pass was never refused, used up or unregistered, and a NO default is the intended
+guard against a mashed one-way warp. The arming now presses A until the Yes/No task is live,
+checks that Up put the cursor on YES, and confirms; the mash rides the announcement, the warp and
+the arrival. The suite also refuses a `PW_SPAM_*` number that does not parse, `PW_SPAM_SEED`
+without `PW_SPAM_LOAD`, and a `PW_SPAM_SAVE` directory it cannot write. The reseed that found this
+passed `PW_SPAM_SEED`, which only the replay path reads, so its three seeds were one run. Its
+"alone" runs passed `PW_SPAM_GENDER=1 PW_SPAM_TEXT=1` as one value, so they ran as the boy at
+Instant.
+
+A real reseed (the girl at Mid text, `PW_SPAM_BASE` 9101, 31337 and 271828) then missed two more
+goal checks, both harness. At base 271828 the Dig arming left the cursor on Dig, but the mash's
+first key was Down, and its A picked Flash ("Can't use that here.") and then Ivysaur's Cut; the
+arming now checks the cursor and confirms Dig itself. At base 9101 the whiteout's forfeit keys ran
+an identical 360-frame loop 13 times: A on POKéMON, the party screen, back out, A on POKéMON again.
+Each trip took 15 keys, and the action menu's key was picked by count, so it came round to A every
+time. The battle keys now steer the action menu and the Yes/No by their cursors, as
+`LanceMultiOutcome` does.
+
+Tate and Liza at Fast text (stress pass 9). `PW_SPAM_BASE=1618033 PW_SPAM_TEXT=3` stranded the trainer
+double in the in-battle Bag (`CB2_BagMenuRun`, `Task_BagMenu_HandleInput`), 90/91, on every replay.
+From the kept savestate one B closes the Bag, so the game was fine. The battle keys read only battler
+0's controller, and battler 0 had already chosen, so they pressed A on battler 2's action menu,
+whose cursor sat on BAG; the Bag's back-out keys closed it and the next A opened it again, a
+120-frame loop for the whole recovery budget. The pass 5 Mid-text strand of the same battle was
+this loop. The keys now steer whichever player battler holds the menu, and on battler 2's menu
+press B to hand the choice back to battler 0, which can forfeit (battler 2 steers to RUN only when
+battler 0 is gone). Measured **91/91** at base 1618033 Fast text, **90/91** before.
+### `OakPokeBallsFullPocket.lua`
+
+Oak's five POKé BALLS when the 16-slot POKé BALLS pocket is full. A player who starts Kanto after
+Johto and Hoenn can already hold 16 other ball types (12 from the Hub clerk, 7 from Kurt), and the
+POKéDEX scene used `giveitem_msg`, which has no space check. It printed "received five POKé BALLS"
+and the bag stayed unchanged. Setup boots a new game, crosses the Kanto gate and plays Oak's
+starter scene with real input, writes what `EndRivalBattle` writes instead of fighting the rival,
+and lets the Viridian clerk's real scene hand over the PARCEL. The pocket is then filled in RAM
+with 16 real ball ids, none a POKé BALL. Delivering the PARCEL and three more talks to Oak use real
+input. It checks that the scene still ends (lab scene 6, POKéDEX received), that `gStringVar4`
+carried Oak's "no room for these" line instead of "received five", that Oak keeps them while the
+pocket is full, gives exactly five once a slot is free, and gives them only once. Measured
+**24/24** fixed and **18/24** without the `PalletTown_ProfessorOaksLab_Frlg` change, where the
+scene prints "received five POKé BALLS" with no POKé BALL in the bag and no later talk gives any.
+### `BagRareCandyMoves.lua`
+
+A Rare Candy used from the Bag must offer every move the new level teaches. Bulbasaur learns
+Poison Powder and Sleep Powder at level 15, and the Bag runs its own candy flow
+(`BagMenu_RareCandyDoLearnMoveStep`, `src/swsh_item_menu.c`). Four cases give a real Bulbasaur
+through the debug Give menu and use candies from the Bag with real input while recording every
+`gMoveToLearn` the game offers: one candy with two free move slots (both powders learned), one
+candy with four moves and every prompt accepted (both offered, in order), one candy with every
+prompt cancelled with B (both offered, old moveset untouched), and three candies from level 13
+that cross 15 and evolve into Ivysaur at 16 (both learned, three candies spent). Before the fix
+the step moved to the next level after any learned move, so Sleep Powder was never offered:
+**16/22** on the unfixed ROM, **22/22** with the fix. A fifth case uses eight candies at once on a
+level 40 Cradily with four moves and accepts every prompt: the jump crosses level 43, which teaches
+three moves, and level 48, so Stockpile, Spit Up, Swallow and Energy Ball must be offered in that
+order, Energy Ball must end in the first slot and the other three moves must be untouched (5/5, no
+defect found).
+### `BagGiveOverMail.lua`
+
+Giving an item from the Bag to a Pokemon that holds Mail must be refused, as the party menu's
+Give refuses it. A Bulbasaur is handed Orange Mail the way `GiveMailToMonByItemId` leaves it
+(letter in mailbox slot 0, held item, mail index), then the Bag, Give, the party select and the
+switch prompt run with real input: a Potion onto the Mail holder must leave the Mail, the letter
+and its link in place and the Potion in the Bag; a Potion onto an Oran Berry holder (control)
+must switch the items. Before the fix `BagMenu_GiveItem` switched the Mail into the Bag without
+`TakeMailFromMon`, orphaning the letter and its mailbox slot: **5/8** on the unfixed ROM,
+**8/8** with the fix.
+### `BagCheckMail.lua`
+
+Checking a Mail item from the Bag must open the blank letter and come back without a crash. Each
+case puts one Mail (Orange, Harbor, Bead, Dream, Retro) in the Items pocket, opens the Bag with
+real input, picks Check, holds the letter open, closes it with B, and requires no crash screen
+throughout, the Bag back with the Mail still in it, and the field back. Before the fix
+`CB2_CheckMail` handed `ReadMail` a pointer to a stack `struct Mail` that the screen read on later
+frames, and the icon step asserted on a garbage species (`pokemon.c:6551: disabled species: 768`)
+for every Mail: **10/20** on the unfixed ROM, **15/15** with the fix (the recovery checks only run
+after a failure).
+### `BagFluteReusable.lua`
+
+A Blue Flute used from the Bag on a sleeping Pokemon must wake it and stay in the Bag, as the
+vanilla and SwSh party menus keep the reusable flutes (`IsItemFlute`). A Bulbasaur from the debug
+Give menu is put to sleep, then the Bag, Use, the party select and the message run with real
+input: the Blue Flute must clear the sleep and leave one flute in the Bag; an Awakening (control)
+must clear the sleep and be used up. Before the fix `BagMenu_UseMedicine` removed every medicine it
+used, flutes included: **5/6** on the unfixed ROM, **6/6** with the fix.
+### `PartyGiveSwitchDecline.lua`
+
+Declining the party menu's "switch the two items?" prompt must leave the Bag and the held item
+alone. A Bulbasaur from the debug Give menu holds an Oran Berry and the Items pocket holds one
+Potion; then the party menu, Item, Give, the Bag pick and the prompt run with real input. Answering
+No must leave one Potion in the Bag and the Oran Berry held; answering Yes (control) must switch
+them. Before the fix the SwSh No branch called `AddBagItem` for an item the prompt had never
+removed, so every decline added a copy: **7/8** on the unfixed ROM, **8/8** with the fix.
+### `PartyMoveItemOntoMail.lua`
+
+The party menu's Item, Move must refuse a target that holds Mail, as Give does. Two Bulbasaur come
+from the debug Give menu; the first holds a Potion, then the party menu, Item, Move and the target
+pick run with real input. Onto a Mail holder (letter in mailbox slot 0, linked the way
+`GiveMailToMonByItemId` leaves it) nothing may move and the letter must stay linked; onto an Oran
+Berry holder (control) the items must switch. Before the fix `CursorCb_MoveItemCallback` swapped
+the held items alone, so the first Bulbasaur held the Mail with no mail index (Read showed a blank
+letter from `mail[255]`) and the second kept the letter's link while holding the Potion:
+**3/5** on the unfixed ROM, **5/5** with the fix.
+### `SelectWheelStaleSlot.lua`
+
+SELECT with one usable registered key item must use it, even when an earlier key item wheel slot
+names a key item that has left the Bag. At Petalburg City a Mach Bike is added with `additem` and
+the wheel slots are written the way `ItemMenu_Register` leaves them; SELECT runs with real input.
+With only the Mach Bike registered (control) SELECT must mount it; with Devon Parts (not in the
+Bag) in slot 0 and the Mach Bike in slot 1 SELECT must mount it too. Before the fix
+`UseRegisteredKeyItemOnField` took the first registered slot, found it missing, cleared it and
+showed "An item in the BAG can be registered..." instead: **7/8** on the unfixed ROM, **8/8** with
+the fix.
+### `BagRepelFlow.lua`
+
+Repels from the Bag and the Repel expiry prompt (`EventScript_SprayWoreOff`, with
+`I_REPEL_LURE_MENU`) behave as the item rules say. From a free hub, with real input: a Repel from
+the Bag with none active sets 100 steps and uses one; a Repel while one is active lingers and uses
+nothing; at expiry with only Repels, Yes uses one and restarts the count; with a Repel and a Max
+Repel the menu's second row uses the Max Repel (250 steps); cancelling the menu uses nothing; with
+none left only the message shows. Coverage for a flow the third stress pass found clean:
+**22/22**.
+### `ArtisanCaveDeparture.lua`
+
+Artisan Cave is part of the Battle Frontier island: both entrances open off the Frontier and no
+route reaches it from mainland Hoenn. A Hoenn team leaves through the Hub Pass, another team
+boards the hub's Frontier attendant, and the suite debug-warps onto the beach below the cave's
+west entrance (reached by Surf), walks in and uses the Hub Pass from the cave. The Frontier
+outdoors (control) and the cave must both leave Hoenn's remembered team alone, and the Hoenn
+gate's recall must bring that team back, with the party and every PC box counted. Before the fix
+`RegionalTravel_PhysicalRegion` read the cave's Hoenn map section as mainland Hoenn, so the Hub
+Pass replaced the remembered team with the carried one (`count=3`) and the recall brought the
+carried team (`party=B0,B1,B2`): **14/16** on the unfixed ROM, **16/16** with the fix.
+### `BnetMenuOverlap.lua`
+
+Battle Net lists taller than six rows open with the message box closed. A static multichoice at
+(0,0) with seven or more rows reaches the message band (tile rows 14 to 19), so the list hid the
+start of each text line and its border cut through the first one. From a free hub, with real
+input: the hub terminal's three Type Trainer pages (eight rows), the 2F director's starter-stone
+offer on two visits (eight rows) and the stone vendor's two pages (seven rows). With each list
+open the BG0 screen map must hold nothing in that band outside the list's own frame, and control
+must return afterwards. The unfixed ROM left the terminal, director and vendor text on screen
+behind every one of the seven lists.
+### `SpecialWellHelperApproach.lua`
+
+The Firefighter Squirtle quest's well helper must answer from the tile she faces. The kiln helper
+starts the quest with real input; the suite then walks to the tile the well helper faces (read from
+her live object and facing), presses A, and returns to the kiln for the reward. She stood on the
+elevation-2 platform beside Slowpoke Well facing down onto an elevation-3 tile, and an object only
+answers a player on its own elevation, so A in front of her did nothing and the quest could only be
+finished by finding the side approach from the stairs: **5/8** on the unfixed ROM, **8/8** with the
+fix.
+### `SpecialDexFormsNav.lua`
+
+The Pokédex Forms page must keep its button hint on screen on every page. With every Pokédex flag
+set, real input opens Pikachu's Forms page (18 forms, two pages) and the suite reads BG2's tilemap
+where the navigation window lives: on arrival, in form mode, after paging to page 2, after leaving
+form mode there, and after a trip to Evos and back. `Task_HandleFormsScreenInput` (exported for
+this suite) proves the page is open before each read. #394's paged `PrintForms` put the full-screen
+info window's tilemap after the navigation window was drawn, so the "Form Mode / Evos" hint was
+blank on arrival and vanished on every page change: **6/9** on the unfixed ROM, **9/9** with the fix.
+### `AzaleaGsBallExit.lua`
+
+Kurt's GS Ball scene waits outside his door: once he has taken the ball the player walks out, is
+walked three tiles south, and Kurt runs out after them. A Hub Pass out of Kurt's house leaves without
+that door. Kurt's own script takes the ball with real input and the Hub Pass is real; the suite then
+debug-warps into the Ilex Forest gate and into a house so the player walks into Azalea from
+elsewhere. The player must be free with the scene still waiting, and walking in and out of Kurt's
+door must play it, return the ball and leave the player at (19,15). Before the fix the scene ran on
+any arrival and walked the player into the trees below the Ilex gate (`80/0 (8,19) dirs=`) and onto
+the ledge below the house (`(38,27)`), with no step possible in any direction: **11/18** on the
+unfixed ROM, **18/18** with the fix.
+### `DexMenuChord.lua`
+
+A Pokedex START-menu row that changes screens must not be undone by B or START pressed on the same
+frame. Both START menus handled A and then, on the same frame, START/B as "close the menu", so a
+chord on Special Pokemon, Close Pokedex or (in search results) Back to Pokedex let the fade finish
+on a black screen while the invisible list kept taking input. From the field, with real input
+(and a real search for the search-results cases), the cursor is put on the row and A is pressed
+with B or START for the same two frames. Each case must reach its own destination (the Special
+Pokemon checklist, the full list, or the field), must not leave every palette colour black, and
+must hand control back. Unfixed ROM **15/28** (all six cases on a black screen), fixed **28/28**.
+### `StoryOverviewLine.lua`
+
+The Story overview row shows only the first line of a region's next action, so that line must read
+as a whole instruction. A fresh game is taken into Pallet, New Bark and Littleroot, Story is opened
+from the Start menu with real input, and the action each of the three rows prints is read from the
+live resolver results: its first line must end in `.`, `!` or `?`. The unfixed ROM printed
+"Meet Prof. Oak and choose" for Kanto on every visit. `test/overworld/story-progress/run.py`
+applies the same rule to all 164 authored objectives. Unfixed ROM **22/25** (the Kanto row on all
+three visits), fixed **25/25**.
+### `HubPassContexts.lua`
+
+The Hub Pass in each self-contained session it must refuse and in the facilities where it must
+work. Each context is entered the way its entry script leaves it (session flag or var, then a debug
+warp) and the Hub Pass is SELECT with real input. Refused, with the player left in place and in
+control: Safari Zone, Bug-Catching Contest, a live Trainer Hill challenge, a Battle Pike room, the
+Battle Pyramid, a live Frontier challenge, underwater. Allowed: the Slateport Battle Tent lobby, the
+Trainer Hill lobby, the S.S. Tidal mid-cruise (the corridor's own script starts the cruise, and the
+cruise flag and `VAR_SS_TIDAL_STATE` must not outlive the warp) and the Lilycove contest lobby. Only
+the contest lobby, which is mainland Hoenn, may rewrite Hoenn's remembered team. Coverage for a
+predicate set the fourth stress pass found clean: **37/37**. A tamper build without the Bug Contest
+and underwater refusals scores **31/37**, naming both.
+### `SpecialPokemonCatchRecovery.lua`
+
+Every recovery path of the two visible special catches, Surfboard Pikachu on Route 19 and Pirate
+Totodile at Olivine, with real input. A level 100 Mewtwo from the debug Give menu leads (met level
+set to 1 so it obeys without badges). For each source: the target offers no battle before its intro
+NPC speaks, the offer can be declined, running and knocking the target out leave it uncollected and
+available, a battle with no Poké Balls hides the ball shortcut and R throws nothing, and Poké Balls
+are thrown until one holds (break-outs included, one ball spent per throw); the catch must set the
+collection mark and deliver the catalog level, the themed move, no held item and a non-shiny
+Pokémon. On Pirate Totodile the suite also loses on purpose (whiteout keeps the source unlocked and
+the next talk starts a battle again) and fights with a full party and a full PC (the ball is refused
+and not spent). Coverage the capture evidence for #394 listed as missing: **42/42**.
+### `SpecialPokemonRules.lua`
+
+The special Pokémon rules with real input. From the Bag, a Thunder Stone on each special Pikachu
+and every Eevee stone (Fire, Water, Thunder, Leaf, Ice, Sun, Moon, Shiny) on Flower Crown Eevee do
+nothing and keep the stone; Rare Candies take Squad and Firefighter Squirtle to 16 and Pirate
+Totodile to 18 with no evolution scene. A won Pirate Totodile battle with shared EXP levels Squad
+Squirtle and Pirate Totodile past their evolution levels without evolving them. Each path has an
+ordinary control that evolves (Pikachu with a Thunder Stone, Squirtle with a candy, Squirtle in the
+battle). The Move Reminder offers Classic Cap Pikachu its forgotten Thunderbolt and teaches it. At
+the Route 34 Day Care, Classic Cap Pikachu with a traded Ditto gets the "prefer to play with other
+POKéMON" verdict and no Egg in 1600 steps, while ordinary Pikachu with the same Ditto gets an Egg.
+`PW_RULES_ONLY=<text>` runs matching scenarios. Coverage; no defect found: **33/33**.
+### `MoneySinkEdges.lua`
+
+Script money sinks at the wallet's edges, driven with real input: walking, talking, Yes/No, menus
+and the Day Care deposit picker. Each sink runs with 0, one short of the price and exactly the
+price (plus a comfortable wallet where it is cheap). A short wallet must be refused with the money
+unchanged and nothing handed over; the exact wallet must end at 0 with one delivery; the field
+must come back. Money, items, Pokemon, flags, vars and Safari state are read from RAM. Sinks: the
+Day Care withdrawal at Route 117, Route 5, Four Island and Route 34, after a real deposit and a
+walk until the fee reaches 400 (`VAR_0x8005` and the printed fee must both equal 100 plus 100 per
+level, modelled from the Rattata's Exp and step count), and the Route 117 level menu's second slot
+with two Pokemon in care, where that slot asks 100 and the first asks 300; the Route 4 Magikarp
+salesman (500); Safari Zone entry in Kanto, Hoenn and Johto (500 for Safari mode, 30 balls and the
+zone); every drink in the Lilycove and Celadon vending machines (200, 300, 350); the Route 109
+Seashore House Soda Pop (300); the Mt. Chimney Lava Cookie (200); the Slateport and Pewter museum
+fees (50); the Mahogany RageCandyBar merchant when talked to and when he stops the player (300);
+Route 39 Moomoo Milk (500, where a second bottle meets the emptied wallet); all three Celadon coin
+desk rows (1,000, 10,000, 100,000), with the COIN CASE in the Bag; and the Goldenrod haircut
+brothers by day and by night (500, 300). The Route 43 toll, the Hub mart and the Mauville coin desk
+are covered by `Route43Toll` and `EconomyStress`. The Celadon photo printer is out of order
+(`KantoTrainerCardExtras`). Measured **389/389** (405/405 while the printer still charged); no defect found. With the
+Magikarp salesman's `checkmoney` lowered to 499 the suite failed on that sink alone, **402/405**:
+499 bought a Magikarp and left 0, and that extra Magikarp filled the party so the comfortable
+purchase went to the PC. `--env PW_SINK_ONLY=<text>` runs matching sinks (`daycare`, `safari`).
+
+### `BirchBagFullParty.lua`
+
+Birch's bag on Route 101 when a Johto champion arrives with a full party (Frontier ferry, then the
+same-region gate). The starter goes to the PC, and the lab scene must name the starter, say it went
+to the PC and nickname it rather than the party's lead. Before the bag, the full-party run fills
+every box through the debug menu: the starter is given inside `CB2_GiveStarter`, where nothing can
+refuse it, so the bag itself must stay shut, the rescue unfinished (`VAR_ROUTE101_STATE` 2,
+`FLAG_RESCUED_BIRCH` clear) and the party and boxes unchanged. One boxed Pokemon is then released in
+memory and the rest of the run uses the bag. Measured **4/6** on the unfixed ROM, where the picker
+opened with no room anywhere; played on from there, the first battle and the lab scene ran, Birch
+said "I'd like you to have the POKéMON you used earlier" with `STR_VAR_1` naming it, and the chosen
+starter was in neither the party nor a box. `--env PW_BIRCH_PARTY=0` runs the empty-party control.
+
+### `NamedGiftFullParty.lua`
+
+Johto's named gift Pokemon with six in the party and empty boxes. `givenamedmon` (Randy's Kenya,
+Kirk's Shuckie, Bill's Eevee, the Dragon's Den Dratini) places its Pokemon in the party only, so a
+full party makes it report `MON_CANT_GIVE` however much room the PC has. For Randy, Kirk and Bill
+(seeded present the way the Ecruteak Pokemon Center scene leaves him) the suite talks, answers Yes
+and reads every message from `gStringVar4`: the refusal must say the party is full and must not
+claim the boxes are, and nothing may be given or recorded. With one party slot freed in memory the
+same talk must give the Pokemon. Measured **20/26** on the unfixed ROM, where all three refusals
+printed "There's no more room for POKéMON! The POKéMON BOXES are full and can't accept any more!"
+with every box empty.
+### `JohtoNightLights.lua`
+
+The Johto maps came from pokemonHnS, which has six light types; this engine had three and
+`SpawnLightSprite` clamped every larger type to the Poke Mart sign. Goldenrod, Route 34, both
+National Park maps and Olivine use type 3 (street lamp) and every Whirl Islands floor plus the
+Olivine lighthouse use type 4 (glow), so 120 lamps drew a teal "MART" sign beside the post at night.
+At 22:30 the suite walks Goldenrod from the Game Corner door to the campaign's (32,43) viewpoint,
+crosses into Route 34 (playing through the first-visit Elm call at y=5), and visits the National
+Park east gate, Olivine (walking east until the lighthouse beacon is in view) and two Whirl Islands
+floors. For every lamp in view it finds the `UpdateLightSprite` sprite at the lamp's coordinates
+and asserts the picture table of its template (street lamp: `SmallLight`; glow: `BallLight`) and
+that it is lit. A day pass at 14:30 asserts that Whirl Islands glow lichen stays lit (HnS keeps
+type 4 on by day) and that Goldenrod's street lamps go dark, the control that a day light switches
+off. `make validate` also gained `LIGHT-TYPE` in `ValidateMapEvents.py`: every light sprite's type
+must index `gFieldEffectLightTemplates` (120 violations on the unfixed tree, 0 now).
+**47/81** on the unfixed ROM, **81/81** with the fix.
+### `EvoMoveLearnChord.lua`
+
+A and B pressed on the same frame at the evolution scene's "forget a move?" prompt must act once.
+A Rare Candy from the Bag levels a debug-given Ivysaur 31 with four moves to 32, it evolves into
+Venusaur, and Venusaur tries to learn Petal Blizzard; with the cursor on YES, A and B go down
+together for one frame with real input. The move-select summary must open, the screen must not be
+left black, and choosing the first move there must teach Petal Blizzard over it (one candy spent).
+Before the fix `Task_EvolutionScene` took YES (state to the move-select screen, fade to black) and
+then, in a separate `if`, NO on the same frame, so "did not learn" waited for a press on a black
+screen and the move was never learned: **7/10** on the unfixed ROM, **10/10** with the fix.
+### `BagSortChord.lua`
+
+START and A pressed on the same frame in a one-item Bag pocket must do one thing. Three Potions are
+the only Items stack; the Bag opens from the start menu and START and A go down together for one
+frame with real input. The "There's nothing to sort!" message must come up without the item's
+context menu, A must dismiss it back to the item list, and the Potions must be untouched. Before
+the fix that START path in `Task_BagMenu_HandleInput` (`src/swsh_item_menu.c`) used `break` and
+fell into the list input below it, so the same A opened the context menu over the half-started
+message and its blank box stayed over the item description until the Bag closed: **3/6** on the
+unfixed ROM, **6/6** with the fix.
+### `JohtoTilesetArt.lua`
+
+The five Johto League rooms, the Johto Hall of Fame and Cianwood's shop were ported from pokemonHnS
+with layouts naming `gTileset_PokemonLeague`, `gTileset_HallOfFame` and `gTileset_BikeShop`, which
+here are the FRLG and Emerald tilesets of those names. The Champion's room drew black void squares
+beside its stairs (the 15 blank references `ValidateMetatileBounds.py` had pinned as legitimate),
+Koga's and Karen's rooms drew FRLG ice pillars and fangs, and the Hall of Fame entrance was a void
+square. For each sampled cell the suite builds the picture the running game draws: the metatile id
+from `gBackupMapLayout`, its eight tile entries from the live layout's tilesets, and each tile's
+pixels from BG VRAM, hashed as palette-slot and colour indices. The expected ids and hashes are
+pokemonHnS's, produced by `test/overworld/JohtoTilesetArtExpect.py <HnS clone>` (it prints the
+suite's table). Every room has a control cell the port always drew right, which passes on both
+ROMs. With `VAR_LEAGUE_STATE` seeded to 2, as Will's defeat script leaves it, the suite also walks
+Will's opened north exit into Koga's room. **15/30** on the unfixed ROM, **30/30** with the fix.
+### `MtSilverEscape.lua`
+
+Escape Rope and Dig on Mt. Silver's outdoor map. `MtSilver_Outside` was the only city or town map
+that allowed escaping, and nothing there sets the escape warp: the player walks out of the
+Mt. Silver Pokemon Center or in from Route 28, so the warp still names the last building or cave
+entered from outdoors, in any region. The World Transit gate resumes a Johto trip at that Center.
+The suite visits the Center for real, walks into Diglett's Cave from Route 11 in Kanto, resumes
+Johto at Mt. Silver through the gate, walks out, and uses an Escape Rope from the Bag and Dig from
+the party menu, then checks both still work in Diglett's Cave. Before the fix both carried the
+player to Kanto's Route 11 with Johto still the saved region (`37/29 (6,8) region=2`): **18/21**
+on the unfixed ROM, **21/21** with the fix.
+### `TravelSaveContinue.lua`
+
+Save and Continue after Dig, Escape Rope, Teleport and Fly in Kanto, Johto and Hoenn, each straight
+after a World Transit gate crossing: Teleport or Fly as the first move after the arrival, then a cave
+door walked into, a save inside it, an Escape Rope and a Dig out of it, and the other of Teleport and
+Fly. Every landing is saved from the Start menu and soft reset or power cut; the Continue must
+restore the map, tile, saved region, whiteout point, escape warp, party, PC, money and regional
+memory. After a Dig in Johto a power cut on six frames of the 247-frame flash write must load the
+cave save or the Dig save whole. From the Battle Frontier, reached from Kanto, Fly to a Hoenn town
+must claim Hoenn and re-arm the whiteout point in Littleroot without recording a departure, and a
+later Teleport from the Frontier must land there. Select with the Hub Pass registered is held
+through each move's warp and landing: the Hub Pass only answers after the landing. Setup seeds
+badges, visited towns and a lead with Teleport, Dig and Fly; a debug warp only puts the player on
+each cave door's outdoor tile. `PW_TSC_ONLY=<text>` runs the matching cases. Measured **292/292**;
+no defect found. A tamper build that stops `UpdateEscapeWarp` refreshing the escape warp scores
+**268/292**.
+
+### `GateRecallTrades.lua`
+
+Gate recall after the remembered team changed through the game's own flows. Johto remembers six:
+a Caterpie, Squad Squirtle from `SpecialPokemon_Give`, a Spearow, a Pidgey, an Egg and an Abra. In
+Kanto, with real input, the Abra is traded for Mr. Mime in the Route 2 house, the Pidgey goes to the
+Route 5 Day Care, the Egg hatches through the hatch scene and a Rare Candy evolves the Caterpie. The
+Johto recall must name the Day Care and the missing Abra in its preview, carry the four reachable
+members in remembered order as Metapod and Togepi, keep Squad Squirtle's form, box Mr. Mime and
+leave the Pidgey in the Day Care. The Kanto recall must bring the Kanto-traded Mr. Mime back out of
+the PC. Every Pokemon is counted by personality across the party, the PC and both Day Cares, then a
+save and Continue closes the run. Measured **34/34**; no defect found. A tamper build that drops
+the regional identity in `CreateHatchedMon` scores **32/34**: the hatched Togepi is left behind,
+which `GateRecallStress` (it clears the Egg bit in memory) cannot see.
+### `StorageItemMailMenu.lua`
+
+PC storage, Move Items, A on a party Pokemon that holds Mail. The PC cannot take, bag or switch
+Mail, so the item menu has no row for it and must not open. Three Bulbasaur come from the debug
+Give menu; the first holds a Potion and the second Orange Mail (letter in mailbox slot 0, linked
+the way `GiveMailToMonByItemId` leaves it). Opening the PC, Move Items, the cursor and every menu
+choice are real input. Case one takes the Potion, gives it to the third Bulbasaur and presses A, A
+on the Mail holder; case two, in a fresh PC session, opens and closes the first Bulbasaur's Give
+menu and presses A, A on the Mail holder. The Mail and its letter must stay linked, no Potion may
+be copied and the Bag must not open. Before the fix `SetMenuTexts_Item` built a menu with zero
+rows and A ran the row left over from the previous menu: a stale Give copied the Potion over the
+Mail, and a stale Give from the Bag opened the Bag.
+### `StorageMailIntoBox.lua`
+
+PC storage, Move Pokemon: a party Pokemon that holds Mail must never reach a box, where its letter
+would be orphaned in the mailbox. Three Bulbasaur come from the debug Give menu; the second holds
+Orange Mail (letter in mailbox slot 0, linked the way `GiveMailToMonByItemId` leaves it). Opening
+the PC, Move Pokemon, the cursor and every menu choice are real input. A control Bulbasaur without
+Mail moves Right into the box and goes down with B; the Mail holder, picked up with Move and again
+by a Shift with the boxed Bulbasaur, is pushed Right each time. Right must keep the cursor in the
+party with "Please remove the mail." up, and the Mail holder must end in the party with its letter
+linked. The SwSh PC keeps the party on screen, so nothing produced the vanilla `INPUT_HIDE_PARTY`
+refusal and the Mail holder walked into the box: **13/21** on the unfixed ROM (it landed in box 1
+slot 1 both times), **23/23** with the fix.
+### `CatchSwapMailHolder.lua`
+
+A catch with a full party, answering Yes to "add it to your party?": the party Pokemon sent to the
+PC in its place must not hold Mail, or its letter is orphaned in the mailbox. Six Bulbasaur come
+from the debug Give menu, the third holding Orange Mail (letter in mailbox slot 0, linked the way
+`GiveMailToMonByItemId` leaves it); one Master Ball comes from `additem` and a wild Pidgey from
+`setwildbattle` + `dowildbattle`. The throw (R shortcut), the nickname prompt and naming screen,
+"add to party?", the party pick and "send to the PC?" are real input. Picking the Mail holder must
+be refused with the party menu still choosing; picking the fourth Bulbasaur (control) must box it.
+The Mail holder must end in the party with its letter linked, Pidgey in the party and exactly one
+Pokemon boxed. The SwSh party menu's `PARTY_ACTION_SEND_MON_TO_BOX` refused only partner Pokemon
+and HM users: **7/10** on the unfixed ROM (the Mail holder went to box 1 slot 1), **12/12** with
+the fix.
+### `StorageReleaseHeldItem.lua`
+
+PC storage, Move Pokemon, Release on a Pokemon that holds an item. `OW_PC_RELEASE_ITEM` sends a
+released Pokemon's held item to the Bag. Five Bulbasaur come from the debug Give menu, three of
+them holding a Potion (a release needs three Pokemon left over). Opening the PC, Move Pokemon, the
+cursor, the menus, the release prompt and its messages are real input. One Bulbasaur is picked up
+with Move and released from the hand, and one is released from its party slot (control): each
+Potion must reach the Bag. Then, in a fresh PC session with the Items pocket filled with other
+items in RAM, a third release must be refused with "The bag is full." and leave the Pokemon and
+its Potion alone. Before the fix `ReleaseMon` skipped the item of the Pokemon in hand, and a Bag
+with no room let the release go ahead and dropped the item: **17/20** on the unfixed ROM,
+**20/20** with the fix.
+### `NormaTangelaTrade.lua`
+
+Norma's in-game trade in the Cinnabar Pokemon Lab lounge (a Venonat for her Tangela, TANGENY). The
+trade specials read the trade id from `VAR_0x8005` and the party slot from `VAR_0x8004`, and every
+other in-game trade goes through the shared `EventScript_*InGameTrade*` wrappers; Norma's script kept
+FRLG's order. One Venonat comes from the debug Give menu and the suite warps into the lounge.
+Declining Clifton's trade (which leaves his trade id in `VAR_0x8005`, as in normal play), talking to
+Norma, Yes, the party pick and the trade scene are real input. The party's only Pokemon must become
+Tangela and `FLAG_DID_TANGENY_TRADE` must be set. On the unfixed ROM Norma asked for Clifton's
+Raichu: **6/9**, where the Venonat was refused; a probe that offered a Raichu instead kept it, got
+nothing and still used up the trade. **9/9** with the fix.
+### `DefaultBoxCatchMessages.lua`
+
+The box names in the "sent to the PC" lines when a default deposit box is set (the PC box menu's
+"Make Default", `VAR_DEFAULT_PC_BOX`). Six Bulbasaur come from the debug Give menu, and BOX3 is made
+the default with real input (box title, R, Make Default, back to BOX1, out). With BOX3 filled in RAM,
+the Celadon Condominiums Eevee is taken (nickname declined): the box-full line must name BOX3, then
+BOX4. With BOX4 filled too (the line shows once per landing box), a wild Pidgey from
+`setwildbattle` + `dowildbattle` is caught with a Master Ball, answering No to "add it to your
+party?": BOX3, then BOX5. With BOX3 emptied, a second Pidgey is caught answering Yes and sending
+the sixth Bulbasaur: the line must name BOX3, where it lands. Names are read from the battle text
+and `gStringVar4`. Before the fix the box-full lines named the box of the previous transfer and the
+swap line the box from before the transfer: **12/15** on the unfixed ROM (BOX1, BOX4 and BOX5),
+**15/15** with the fix.
+### `PCStorageMashStress.lua`
+
+The PC storage screen under seeded random input. Four Bulbasaur come from the debug Give menu (two
+holding a Potion), debug Fill PC Boxes Fast fills every box, part of BOX1 and BOX2 is emptied, five
+boxed Pokemon get a Potion and the Bag gets five more. Sixteen sessions each open the PC (debug Access
+PC), take Move Pokemon, Deposit, Withdraw and Move Items in turn and mash A, B, the D-pad, L/R paging,
+Select (cursor modes, multi-select moves) and Start for 3,000 frames, going back in whenever the mash
+leaves; a session ends by putting down whatever is in hand and leaving the PC. On the field the suite
+counts every Pokemon by personality and every Potion held or in the Bag: only a release (each counted
+from `Task_ReleaseMon` as it runs) may remove a Pokemon, nothing may be copied, and no Potion may be
+lost. In the summary screen L, R and Select are skipped, because they open the move relearner and the
+debug sprite visualizer. `--env PW_SEED=<n>` picks another input stream. Coverage for the area the
+fourth stress pass fixed by hand: **4/4** on seeds 4242, 1, 2, 3, 5, 7, 8, 9 and 10 with the pass's
+fixes, and on 4242, 1 and 2 on the earlier tree.
+### `LakeOfRageMagikarpSale.lua`
+
+The Lake of Rage fisherman's Magikarp sale (`removegenericmon`, after the Rocket event) must follow
+the rules every other removal follows. The party comes from the debug Give menu and `giveegg`,
+`VAR_MAHOGANY_TOWN_STATE` is set to 14 and the suite warps into the house; talking, Yes, the party
+pick and every message are real input. Selling the Magikarp of a Magikarp-and-Egg party must be
+refused ("don't let me take your last POKéMON"); a Magikarp Egg must be refused as not a Magikarp;
+a Magikarp next to a healthy Bulbasaur (control) sells for 2,000; and a second Magikarp holding
+Orange Mail (letter in mailbox slot 0, linked) sells and frees its letter. Before the fix the script
+refused only a party of one, the species check read through Eggs and the slot was zeroed with the
+letter still allocated: **18/23** on the unfixed ROM, **23/23** with the fix.
+### `ResortGorgeousRequest.lua`
+
+Selphy's wish at Resort Gorgeous must name a Pokemon the player can show. With every Gen 1 to 3
+species seen (written to the Pokedex) and Selphy at home, the suite talks to her five times with
+real input: each request must be a seen, enabled base species, and showing that species (from the
+debug Give menu) must earn the butler's reward; leaving and re-entering the house clears her
+"just fulfilled" flag between rounds.
+
+### `SpecialChecklistPaging.lua`
+
+Right on the Special Pokémon checklist's first page must turn to page 2 from every row. Real input
+opens the checklist from the Pokédex START menu, then presses Right from each first-page row,
+Right again on page 2, and Left back, reading the selected row (`sSpecialPokemonMenu`, exported for
+this suite) and the icons drawn. #394 wrote the jump for a ten-entry catalog and it only moved when
+an entry sat exactly five rows down, so on the five-row list Right did nothing from rows 3 to 5:
+**17/23** on the unfixed ROM, **23/23** with the fix. The list now shows four rows a page so the
+32-pixel icons have room (Balloon Pikachu's balloons covered Surfboard Pikachu's board on 23-pixel
+rows); page 2 holds three of the seven entries and row 4 lands on the last one, as the Pokédex
+list clamps.
+### `SpecialQuestRegionSwitch.lua`
+
+The Vermilion Fan Club's Squad Squirtle task must survive a Hub Pass and two region switches in the
+middle. With real input the suite crosses to Kanto, starts the task with the organizer, finds the
+first Squirtle (chasing its live position), Hub Passes to the hub, crosses to Johto, Hub Passes
+back and crosses to Kanto again, checking `gCurrentRegion` and the task flags after each switch.
+It then finds the second Squirtle, accepts the organizer's gift and declines the repeat offer:
+exactly one Squad Squirtle must arrive. Setup writes travel flags only; every task flag comes from
+the NPC scripts. Coverage, no defect found: **17/17**. A tamper build that clears the first
+Squirtle's flag on entering Johto scores **12/17**.
+### `FrlgStepCounters.lua`
+
+Two FRLG timers that count the player's steps, walked with real input. Selphy at Resort Gorgeous
+makes a wish (every Pokédex flag set from the debug menu); after 200 steps the wish must stand,
+after 260 it must have expired, and talking to her then must give a new wish ("tired of waiting").
+Daisy in Pallet Town, with the game cleared, grooms the debug party's Pokémon, and after 500 steps
+she must offer grooming again instead of only rating friendship. Crash screens are dismissed so the
+timers are tested even where Selphy's sampler trips an assert. The port never called
+`IncrementResortGorgeousStepCounter` or `RunMassageCooldownStepCounter` on a step, so the wish
+never expired and Daisy groomed once per save: **15/19** on the unfixed ROM, **19/19** with the fix.
+### `RegisteredItemDecline.lua`
+
+Answering NO to a key item's YES/NO on the field must give the field back with every object free.
+At Petalburg City a lead Pokemon follows the player; the item use, its message, the NO and a talk
+to the follower all run with real input. Four cases from one savestate: the Hub Pass from SELECT
+with the follower already out walking, the Hub Pass from SELECT straight off a warp (the follower
+still hidden on the player's tile, so one step must bring it out), the Pokevial from SELECT, and
+the Hub Pass from the Bag followed by one step. `UseRegisteredKeyItemOnField` and the Start menu
+freeze every object first, and both NO handlers released only the field controls
+(`ScriptContext_Enable`). The follower stayed frozen where the player left it. Frozen mid-animation
+(the SELECT cases), talking to it started `EventScript_Follower`, whose `lock` waited forever in
+`Task_FreezeSelectedObjectAndPlayer` with nothing on screen. This is the lock `InputSpamStress`'s
+registered Hub Pass mash reached on the stress pass 4 integration build: **20/26** on the unfixed
+ROM, **26/26** with the fix.
+### `RenewableHiddenItems.lua`
+
+FRLG's renewable hidden items on the Sevii Islands, walked and picked up with real input. Every step
+counts toward `VAR_RENEWABLE_ITEM_STEP_COUNTER`, which stops at 1500; entering a map from FRLG's
+table at the cap restarts the count, hides every renewable item and shows one sampled tier on every
+table map. The suite uses Treasure Beach's Ultra Ball, which is in all three tiers, and Trainer
+Tower's Nanab Berry, which is not in the table. A new game finds no Ultra Ball; the Nanab Berry is
+picked up; 1500 steps cap the count; walking back into the Trainer Tower area from Seven Island
+restarts it, the Nanab Berry stays gone and the Ultra Ball is then on the beach; after 1000 more
+steps a warp back in finds nothing; after 500 more the warp in restarts the count and the Ultra Ball
+is back. The port defined the counter (on a raw id that is Hoenn's `VAR_STARTER_MON`) and never
+counted a step or regenerated anything, so a renewable item taken once was gone for good:
+**27/32** on the unfixed ROM, **32/32** with the fix.
+
+### `JohtoHeadbuttTutor.lua`
+
+The Ilex Forest Headbutt tutor offered `TUTOR_MOVE_HEADBUTT`, an HnS alias of `MOVE_HEADBUTT` that
+`tools/learnset_helpers/make_tutors.py` does not recognise (it reads `setvar VAR_0x8005, MOVE_*`),
+so Headbutt was never a tutor move, no teachable learnset held it, and his party menu showed every
+Pokemon NOT ABLE. With real input from the Route 34 entrance the suite walks 94 tiles to the tutor
+at (42,26), says YES and picks a level 5 Pidgey (a level 100 Lapras leads so the Repel holds), then
+checks Pidgey knows Headbutt and that the script set `FLAG_GET_HEADBUTT`. **7/9** on the unfixed
+ROM, **9/9** with the fix.
+
+### `JohtoHeadbuttTrees.lua`
+
+The Johto tilesets came from pokemonHnS with HnS's metatile behaviour numbers, and HnS numbers 45
+behaviours differently. Its 0xA1, `MB_HEADBUTT_TREE`, read here as `MB_INDIGO_PLATEAU_SIGN_1`,
+which only answers in Kanto, so the 1,317 Headbutt-tree cells on Johto maps did nothing, while the
+Ilex Forest tutor and the Route 39 sign tell the player to Headbutt trees and 35 maps keep HnS's
+Headbutt table as `rock_smash_mons` with no rock to smash. Azalea Town is the bed: its only wild
+table is that one (rate 60) and it has no grass. With real input the suite walks to (28,13) under
+the small tree at (28,12). A at the wall beside it runs no script (control). A Magikarp, which can
+never learn Headbutt, gets "It's a small tree..." and no battle, without and then with
+`FLAG_GET_HEADBUTT` (Bugsy's win and the Ilex tutor set it). A Pidgey that does not know Headbutt
+but can be taught it is refused without the flag; with it the tree says "Pidgey used Headbutt!"
+and a wild battle against a species from Azalea's table starts within 30 tries (HnS accepts a
+Pokemon the tutor could teach). `HnsMetatileBehaviors.py` (host check) keeps HnS numbers out of
+the Johto tilesets. **11/18** on the unfixed ROM, **18/18** with the fix.
+
+### `JohtoViridianIndigoTiles.lua`
+
+Route 28, Route 26 North and the Johto Indigo Plateau came from pokemonHnS with layouts naming
+`gTileset_ViridianCity` and `gTileset_IndigoPlateau`, which here are FRLG's tilesets: the Route 28
+house roof and door, the reception gates' tree bases and the Indigo statues and doorway drew
+speckled garbage (two blockdata patches had papered over the worst of it). Four camera views (the
+Route 28 house, both reception gates, the Indigo building) are checked at 14:30 and 22:30. By day
+each sampled cell must hash to HnS's picture (`test/overworld/JohtoTilesetArtExpect.py <HnS>
+JohtoViridianIndigoTiles` prints the table, and the last cell of each view is a control the port
+always drew right), and the window glass must be blue. At night the same glass colours must be warm
+in `gPlttBufferFaded`: the amber treatment `night-lighting/johto_glass.py` authors for HnS's masked
+glass. **9/22** on the unfixed ROM; **19/22** on a build without the amber alternates (HnS's own
+mask glows pale grey-green); **22/22** with the fix.
+### `SummaryMoveCancelRace.lua`
+
+Up pressed while the SwSh summary's move panel is still sliding in must not show a move past the
+list. On the moves page A starts move select, and `Task_ShowEffectTilemap` slides the details
+panel in over six frames before it prints the move under the cursor. Move select takes input
+during the slide, and Up from the first move lands on the Cancel row (index `MAX_MON_MOVES`). The
+panel's last step read `summary.moves[4]`, one past the array: the first two PP bytes as a move id
+(2580 for this Abra's Teleport and Dig). The debug build stops on `INCLUDE/MOVE.H:232: INVALID
+MOVE: 2580`; Start resumes into placeholder text, a category icon and a garbage accuracy on Cancel,
+or, where the entry past `gMovesInfo` has a NULL description, a CPU crash (InputSpamStress's dig
+mash found it that way). A debug-made Abra leads and the summary opens from the party menu with
+real input. Controls: after a finished slide Teleport shows its Status icon and Up to Cancel
+clears it. Then Up one, three and five frames after A: the game must keep running, Cancel must
+show no category icon, Down must wrap to Teleport, B must leave move select, and B must close the
+summary to the party menu and the field. **6/20** on the unfixed ROM, **20/20** with the fix.
+### `OweContactCoordEvent.lua`
+
+A visible wild Pokemon that walks into the player mid-step must not swallow the coord event on the
+tile the player arrives on. Victory Road 1F's Wally battle is the coord event pair at (2,23) and
+(3,23), the only corridor to the B1F ladder. The player stands at (2,22) facing the trigger with a
+generated encounter moved beside the corridor (west of the trigger, or west of the tile the player
+leaves), and each trial loads that state, waits 0 to 127 frames and steps down with real input. The
+encounter's wandering, contact and battle are the game's own; battles are won by pressing A with a
+debug-given Mewtwo. A contact before the step ends the trial untested. Sweep A has the trigger live:
+every trial that takes the step must start Wally's scene (the script pointer inside
+`VictoryRoad_1F_EventScript_WallyBattleTrigger1` to `WallyEntranceBattle`) before the player leaves
+(2,23). Sweep B sets `VAR_VICTORY_ROAD_1F_STATE` to 1, the value Wally's scene leaves, so the same
+step lands on a plain tile, and requires contacts made during the step to still start their battle by
+the frame after it. The encounter's step is checked from its sprite callback and started its script
+there, so on 16 consecutive offsets per placement the script held the field controls through the next
+`ProcessPlayerFieldInput`, the one that runs the arrival's coord event; after the battle the player
+stood on the trigger and walked past Wally, as a world campaign did on the stress pass 4 integration
+ROM. Measured **8/8** fixed and **6/8** on the unfixed ROM (32 of 256 sweep A trials walked past,
+and sweep B shows the same 32 contacts locking before the walk ended); on the fixed ROM those
+contacts start their battle on the frame after the walk on a plain tile and yield to Wally on the
+trigger. `PW_OWE_OFFSETS` (pass with `--env`) changes the offsets per sweep.
+
+### `OweApproachLatency.lua`
+
+A visible wild Pokemon that touches the player must start its battle promptly. From its first
+command, `InteractWithOverworldWildEncounter` holds the field lock through `lock`, the approach
+(`Task_OWEApproachForBattle`), the exclamation mark and the cry, so every frame of it is a frame the
+player cannot move. The suite times each contact from the frame the script takes the lock to the
+frame the battle transition takes the overworld callback, and fails any over 600 frames.
+`OweStressFuzz` would only notice a field still locked after its 3600-frame settle budget. The
+player is driven with real input on Pokemon Tower 3F and 5F (channelers, ghost battles, the stairs
+between floors), Hoenn Victory Road 1F (raised walkways on another elevation, trainers) and Granite
+Cave 1F (narrow corridors), with a debug-given level 100 Mewtwo leading so its follower is out and
+the spawn countdown zeroed before every action. A seeded sequence walks, runs, walks at the nearest
+encounter, stands still for encounters to come, presses A and opens the Start menu. Wild battles are
+run from and trainer battles won. It also asserts that the player walks after each wild battle. The
+script ends in `waitstate` and the battle returns to the field without resuming it, so the context is
+left WAITING at the script's `end` (the byte before `InteractWithOverworldWildEncounter_NoParty`)
+with the controls unlocked. That is a free field, not a lock. A suite that waits for
+`CONTEXT_SHUTDOWN` there waits for the next script, which is how the stress pass 7 fog suite read a
+47-second "lock" in Pokemon Tower. **Measured:** 54 contacts, contact to battle p50 25, max 45
+frames, 79 walks after wild battles. **Tamper control:** with the adjacent case of the approach
+walking in place for 60 stalled steps instead of ending, the latency check fails (p50 980 frames)
+while every free-field check still passes. `--env PW_LATENCY_ACTIONS=<n>` and
+`--env PW_LATENCY_SEED=<n>` lengthen and reseed it (raise `PW_MAX_FRAMES` above about 600 actions).
+### `TowerMultiRoomBoxes.lua`
+
+The SwSh party menu's R (Boxes, `SWSH_PARTY_MENU_PC_ACCESS`) must not open the PC in the Battle
+Tower multi partner room. The lobby parks the full party in SaveBlock1 and the challenge's end
+reloads it, so a Pokémon moved through the PC from the two-member stand-in party is cloned
+(deposited) or deleted (withdrawn). The suite gives six Pokémon, takes the real Lv. 50 multi
+challenge, rides to the partner room, opens the party from the Start menu and presses R; if the PC
+opens it moves the second Pokémon into Box 1 with real input. It quits at the room attendant and
+counts each Pokémon's copies across the party and the boxes. Control: in the lobby afterwards the
+same R opens the PC. Measured **14/14** fixed and **12/14** on the unfixed ROM (the PC opened and
+the deposited Charmeleon existed twice after the challenge).
+### `UsmOrderSpecialContext.lua`
+
+Closing the graphical Start menu in a context that hides icons must not drop them from the
+player's saved icon order (`SaveBlock3.usmSaved`). The suite moves Save to the front of the wheel
+with real SELECT and D-pad input, enters the Bug-Catching Contest at the National Park gate
+(which hides Save), moves the Bag ahead of the Party in the contest menu, retires at the exit and
+opens the menu again. Save must still lead and the contest's Bag move must be kept. Before the fix
+`Usm_SaveItems` wrote back only the icons the contest showed, so Save fell out of the order and
+returned at its default slot. Measured **9/9** fixed and **6/9** on the unfixed ROM.
+
+### `HoldBStaticEncounter.lua`
+
+Holding B at the start of a wild battle auto-runs, and B is also the overworld run button, so a
+player who runs up to a placed encounter and presses A is still holding B when its battle starts.
+Auto-run is for ordinary random and visible encounters; a scripted static battle treats RAN as
+resolved (the Power Plant's Electrode is removed, Snorlax returns to the mountains), so fleeing it
+on a held B lost the encounter for good. A debug party enters the Power Plant and walks to
+Electrode 1 with real input (random encounters on the way are fled by holding B, which must still
+work: the last check counts them). Holding B, A is pressed on the Electrode "item ball" and then
+tapped only to page the battle intro. The fixed game reaches the action menu and stays there with
+B held; the suite then picks RUN. **7/8** on the unfixed ROM (the battle ends on its own),
+**8/8** with the fix.
+### `BagTMCancelMessage.lua`
+
+Cancelling a TM's in-bag party select must take its "Teach ... to a POKéMON?" prompt down. The
+prompt stays up over the party select (`SWSH_ITEM_MENU_ACTION_IN_BAG`), and `BagMenu_ClosePartySelect`
+returned to the list without removing it, so the message box covered the TM description, followed
+the player into the Items pocket and was cut through by the next Give's description. A debug-made
+Pokémon leads; with real input the suite Uses TM01, answers Yes, presses B, switches to Items and
+starts a Give of a Revive. It counts windows with the item message template in `gWindows` (the main
+list keeps an identical always-allocated `WIN_MESSAGE`, so two means the prompt is up). Control: the
+prompt is up during the select on both ROMs. Measured **7/7** fixed and **4/7** on the unfixed ROM.
+
+### `SkyCharmBikeAloft.lua`
+
+The Mach Bike and the Acro Bike pressed on Select while the Sky Charm flight is airborne. The Sky
+Charm only takes off on foot, but the bike accepted the reverse order: in mid-air it set the bike
+avatar flag, swapped the rider's sprite and started the region's cycling theme as the saved music.
+Landing put the player on foot with the cycling theme still playing, and the saved music brought it
+back after battles and menus until the next map change. `IsBikingDisallowedByPlayer` now refuses
+while flying. In Olivine City with the Storm Badge (Johto badge 5) and the Sky Charm and both bikes given by an
+injected `additem`, each bike case takes off on the pier, flies over the sea at (18,65), presses
+Select with the bike (refused: still flying, on foot, the same sprite, the map music and no saved
+music), lands on the pier and checks the music on foot, then mounts and dismounts the bike on the
+pier as a control. Measured **19/19** fixed and **11/19** on the unfixed ROM, where both bikes
+mounted aloft and `MUS_HG_CYCLING` (669) kept playing on foot after landing.
+### `BagCallbackGiveStress.lua`
+
+The Bag's in-place party select serves Use and Give, with Use's callback left in `gItemUseCB` and
+Give's mode in the static `sPartyGiveMode`. For each party-callback item (Potion, Revive, Max
+Revive, Rare Candy, Fire Stone, Ether, PP Up, Sacred Ash with and without an effect, TM01) the
+suite Uses it with real input, backs out (B at the select; A then B B for the PP items; No-effect
+or real Sacred Ash; Yes then B for the TM), then Gives a Revive to the lead: exactly one Revive
+must move, no Pokémon's HP may change and the backed-out item must stay. Then Orange Mail onto a
+holder (refused) and onto a non-holder (letter opened, quit with Yes), then Use Potion on the hurt
+lead in the reopened Bag must heal it, not give it. Measured **64/64** on master and **58/64** with
+`0829014ec0`'s `swsh_item_menu.c` hunks reverted (one Revive revived the fainted Charmander through
+the stale Sacred Ash callback, and the Potion after the Mail give was given instead of used).
+`PW_ONLY=<plan name>` (pass with `--env`) runs one plan.
+### `IconRowStacking.lua`
+
+A Pokemon icon must draw in front of the icon in the row below it in the party menu, the PC's party
+column and the PC's box grid. Icons are 32 pixels tall on 24-pixel rows in all three, and sprites
+with equal subpriority sort the lower one in front; the party menu and the PC's party column gave
+every icon one subpriority and box icons differed only by column, so Balloon Pikachu's balloons hid
+Surfboard Pikachu's board whenever Balloon sat below it (the overlap #529 fixed on the Special
+Pokemon checklist). Classic Cap, Surfboard and Balloon Pikachu come from the debug Give menu. With
+real input the party menu opens and switches its first and third Pokemon, then the PC (Move Pokemon)
+moves Surfboard to box row 1 and Balloon to the slot below it. The suite compares the OAM sort keys
+`BuildOamBuffer` builds for each upper and lower icon: in the party menu before and after the switch,
+the PC's party column, the box after the moves, after reopening the PC, after Surfboard is picked up
+and put back (a re-created box icon took OAM priority 2 while the box's first icons have 1, so the
+lower icon won on priority alone) and after scrolling to the next box and back. **20/30** on the
+unfixed ROM (all ten pairs), **30/30** with the fix.
+### `UsmOpenCloseStress.lua`
+
+The graphical Start menu opened and closed 125 times with real input while the icon set changes
+between opens (Pokédex, PokéNav and DexNav flags toggled as setup). Cycles vary the D-pad walk,
+hold past the auto-repeat delay and reorder with SELECT. After every close the in-use sprites,
+sprite-VRAM tiles (`sSpriteTileAllocBitmap`) and OAM matrices (`gOamMatrixAllocBitmap`) must equal
+the field baseline, and every open must put the cursor on a real icon. Every 12th cycle opens
+Options from the last icon, removes three icons while Options is up and returns: the restored
+cursor must be in range and A must open the icon it shows. Options returns through a field reload
+that can respawn the follower, so the baseline is re-taken there and every reload must settle on
+the same counts. Measured **7/7** on master and **4/7** with `0829014ec0`'s
+`unbound_start_menu.c` hunks reverted (16 tiles leaked per close, the restored offset 3 exceeded
+the 6-icon list and A on it opened nothing). `PW_USM_CYCLES` (pass with `--env`) sets the count.
+### `SpecialChecklistStress.lua`
+
+The Special Pokémon checklist under real input with 0, 1 and all 7 collected (the collection marks
+come from `SpecialPokemon_ReconcileOwned` finding debug-given Pokémon). On each list page the suite
+reads every in-use sprite: page 1 must draw four icons and page 2 exactly three, each on its row's y
+(36 plus 32 a row, so neighbouring 32-pixel icons never overlap; on #529's 29-pixel rows Balloon
+Pikachu's balloons covered the bottom of Surfboard Pikachu's board) with nothing on page 2's fourth
+row, and each icon at a lower subpriority than the one below it (#529's draw order). Up on the first entry, Left on page 1, Down on the last entry
+and Right on page 2 must clamp; Up from entry 5 crosses back to page 1. Held Down, Up, Right and
+Left (key repeat) must run to the ends and stop. B pressed during the opening fade is ignored and a
+second B closes; three fast open and close rounds; every detail page with one icon, Right clamped on
+the last, B back to the right page, held Left through the details; an A/B mash. Unfixed (29-pixel
+rows) **39/51**, fixed **51/51**.
+### `SpecialFormsIdentity.lua`
+
+The seven special forms keep their themed types (#528) wherever the game uses them. Six come from
+the debug Give menu (the seventh goes to the PC). Each leads a wild battle (`setwildbattle`) against
+the next form, and `gBattleMons` must hold the lead's and the wild Pokémon's themed types; Fight
+shows the move menu's effectiveness marks (screenshots: Take Down on Pirate Totodile reads immune,
+Discharge on Squad Squirtle super effective). Each summary's three pages, each form's Pokédex form
+info page (national dex on) and the PC with Pirate Totodile boxed are opened with real input and
+screenshotted. `--env PW_ID_ONLY=dex` skips to the Pokédex and PC part. Coverage, no defect found:
+**58/58**.
+
+### `RoamerParkRelease.lua`
+
+`ROAMER_COUNT` is 2 and the regions run in either order, so a Hoenn Lati can already roam when
+Burned Tower releases Entei and Raikou. 0829014ec0 keeps the Lati and parks the beast that finds
+no slot (always Raikou: Entei goes first) until a slot frees. Its release re-ran the League
+respawn for both beasts into the first free slot, so defeating Entei brought Entei straight back
+with a fresh personality and shiny roll (outside this case a defeated beast returns only at the
+Johto Hall of Fame) and Raikou never left. Setup gives a level 100 Arena Trap Dugtrio (a roamer
+flees on its first turn and running beats any move), runs the Lati TV special as the Littleroot
+scene does, and arms the Burned Tower scene, which then plays on real input. After the Hub and back
+only Latias and Entei roam. Entei's EWRAM map is moved onto Route 31 (a roamer's map is re-rolled
+on every map change), the Dugtrio walks the grass by the Dark Cave until Entei appears and
+defeats it with Earthquake. On the next map load Raikou must roam, Entei must not, the Latias must
+be the same Pokemon, and nothing may be duplicated after more loads and the Hub. **12/14** on the
+unfixed ROM (Entei back with a new personality, Raikou still parked), **14/14** with the fix.
+`test/roamer.c` covers the same release and the League respawn parking a beast with no free slot.
+
+### `EggOnlyStaticRefusal.lua`
+
+0829014ec0 refuses scripted wild battles for an empty or Egg-only party with "You don't have a
+single POKéMON" and replaces the encounter script, so the encounter must be left exactly as it
+was. Scripts that change state before reaching the battle undo that promise: Ilex Forest's GS
+Ball shrine cleared Celebi's hide flag and walked Celebi in, so after the refusal a scriptless
+Celebi stood by the shrine and, at Azalea state 9 where nothing re-hides it, came back on every
+visit. An Egg is given with `giveegg` and the walks are real input (visible wild Pokemon spawns
+are held off in Ilex Forest's one-tile passages). The Power Plant's Electrode 1, refused inside
+the battle starter, is the control: no battle, control back, Electrode still there, its flags
+clear. At the shrine, answered YES with A and Start mashed: no battle, control back,
+`FLAG_HIDE_CELEBI` still set, the event still armed, and after leaving and returning no Celebi
+at (24,33). **13/15** on the unfixed ROM, **15/15** with the fix. The same pre-scene refusal
+also guards the Southern Island Lati and both Birth Island Deoxys scripts (untested here; their
+state resets on a map reload, but the refused scene left the Pokemon standing for the visit).
+
+### `GoldenrodSceneStress.lua`
+
+Coverage for three Goldenrod changes in 0829014ec0, each driven on real input with A, B and Start
+mashed through it. The Hub's Johto gate (Zephyr and Hive Badges, Ilex Forest done) lands the
+player in the Train Station at `VAR_GOLDENROD_CITY_STATE` 0; walking out of the station's door
+must run the city's new ON_FRAME first-visit setup (Elm's PokeNav call, state 1, visited flag,
+Rockets and Bill hidden, nobody beside the door) and hand control back, and going back in and
+out must play nothing. The Name Rater's TV news, which used to end in a `waitstate` NameRival
+never resumed, must hand control back, and its text (read from `gStringVar4`) must name the boy
+("His name is GARY") instead of ending on HnS's "Do YOU know his name?" for the removed naming
+screen. The Radio Tower quiz won at state 5 (after the Plain Badge) must enable the radio and leave
+the state at 5 instead of rewinding it to 2. Unfixed TV text **16/17**, fixed **17/17**.
+
+### `HubPassLeagueRooms.lua`
+
+Coverage for dcd1570afe's Hub Pass refusal in the champion rooms. The Johto Champion's Room is the
+one that hands the player control before the champion (Hoenn's and Kanto's walk straight into the
+battle on entry), so it is the room where the refusal matters. The pass is given with `additem`,
+registered, and fired from Select in the Johto Champion's Room, Karen's Room and Ever Grande's
+Hall 4 after each room's entry scene, with A, B and Start pressed through the message: refused,
+the player stays on the same tile, and control returns. In the Johto Indigo Plateau Pokemon
+Center the same Select reaches the hub (control). **12/12** on the master ROM it was written
+against.
+
+### `FrontierSavePowerCut.lua`
+
+A power cut during a Battle Frontier save (`SaveGameFrontier`, `TrySavingData(SAVE_LINK)`). The
+link save rewrote the current slot in place, so a cut anywhere in its write tore the newest save
+and the next boot fell back to the save before it; near the end of the write no sector of the torn
+slot carried a valid signature yet, so the slot read as empty and the main menu did not even say a
+save was lost. `SAVE_LINK` now writes the other slot, as `SAVE_NORMAL` does. Each trial saves twice
+from the Start menu in the hub with distinct markers (the seventh player-name byte in SaveBlock2,
+the registered-item word and the tile in SaveBlock1, the last Johto flag byte in the SaveBlock3
+chunk and the last box's wallpaper in the PC), writes a third marking, seeds a paused Battle Tower
+challenge the way `tower_save` leaves it and warps into the lobby, where the attendant's
+ResumeChallenge script saves. The first trial completes the Frontier save and must load it; the
+others cut the power at eight offsets spread over the measured write plus its last frame and must
+load the second Start-menu save or the Frontier save, whole. Measured **23/23** fixed and **14/23**
+on the unfixed ROM, where all nine cuts (frames 0 to 336 of a 337-frame write) loaded the first
+save. `PW_FSP_OFFSETS=<n>` changes the number of spread offsets.
+
+### `SaveWritePowerCut.lua`
+
+A power cut on every frame of a Start-menu save's flash write. Each trial marks four places in
+different sectors (the seventh player-name byte in SaveBlock2, the registered-item word and the
+tile in SaveBlock1, the last Johto flag byte in the SaveBlock3 chunk and the last box's wallpaper
+in the PC), saves, writes the other marking on a neighbouring tile, saves again and cuts the power
+when that write has run `off` frames, then boots and Continues. Every marker must come back from
+the same save, a new save must load with a clean status, and every eighth trial saves once more
+after the recovery and must reboot into that save with a clean status. Coverage: with
+`PW_CUT_STEP=1` (and `PW_MAX_FRAMES=1500000`) all 254 offsets of a 252-frame write ran **576/576**:
+the cut on frame 0 loads the previous save with status OK, every cut from frame 1 to the last write
+frame loads it with the "previous save loaded" status, and only the completed write loads the new
+save. The registered default samples every third frame plus the frame after the write and scores
+**198/198**. No defect found.
+
+### `SaveResetStress.lua`
+
+A save interrupted by a reset must load as the old save or the new one. Each round marks the money
+and the lead's nickname, saves from the Start menu and resets at a chosen moment: a power cut on
+frames spread over the measured flash write (253 frames), the soft reset at the save prompt, during
+the write, in the hub after a save, during a warp's fade, mid gate crossing (the party already
+boxed) and after a battle. The reboot continues the file and compares money, party bytes and
+location against the two snapshots the round straddles.
+
+The soft reset during the write used to press A+B+Start+Select for 20 frames from the write's
+first frame. The Start-menu save writes every sector inside one pass of the main loop, which reads
+the keys only after the write returns, so that chord was released before it could be seen: a probe
+on the eighth pass measured no reset at all (`vblankCounter1` never fell, the game went on to
+"saved the game"), and the check passed because the session that made the save was still running.
+The round now presses the chord on ten frames spread over the write and holds it until
+`vblankCounter1` falls, and requires that the reset landed, that it landed after the write's last
+frame and that the new file loads. Every reset landed 264 or 265 frames after the write began.
+Measured **149/149**; no defect found.
+### `HubWardrobeSprite.lua`
+
+The World Transit wardrobe (`OBJ_EVENT_GFX_WARDROBE`, local id 15 at (7,7)) drew only its shadow.
+The graphics info has no tile tag, so the frame reaches VRAM only when an animation command sets a
+frame, and it used `gDummySpriteAnimTable`, which has none: the object's OBJ tiles stayed blank,
+the hub showed bare floor with a stray medium shadow, and a player standing at the wardrobe hid the
+shadow, so the wardrobe suites' screens looked right. It now uses `sAnimTable_Inanimate`, like every
+other inanimate object. From a fresh hub boot the player walks to (8,8), beside the wardrobe; its
+sprite must be active with non-blank tiles that match the start of `gObjectEventPic_Wardrobe`
+(added to `GenLuaSymbols.py`). As a control, A at (7,8) facing up opens the outfit picker and B
+closes it. Measured **9/9** fixed and **7/9** on the unfixed ROM (both tile checks fail on blank
+tiles). `OutfitPickerStress` 18/18, `OutfitTransitionMash` 52/52 and `SmokeBoot` 10/10 pass on the
+fixed build.
+### `SummaryDexNumberNoDex.lua`
+
+Before the National Pokédex, the summary's info page must print a dex number only for a species in
+the current region's dex. Johto has no regional dex here and borrowed the Hoenn order, whose lookup
+returns 0 outside that dex, and 0 passed `<= REGIONAL_DEX_COUNT`: a Johto starter showed "000" and a
+Zubat its Hoenn number until Elm's Pokédex. The suite gives each Pokémon with the debug Give menu,
+warps to a map of the region (the region is map-derived), opens the summary from the Start menu
+with real input and counts lit pixels where the number prints in the species window (12 with no
+number, over 100 with three digits). Johto (National Park gate): Chikorita and Zubat show no
+number. Control: Kanto (Viridian City) Bulbasaur shows its Kanto number. Measured **9/9** fixed and
+**7/9** on the unfixed ROM.
+### `PokedexAreaAfterBattle.lua`
+
+The Pokédex area page must mark the same places before and after a battle, in Johto as well as
+Kanto. The wild-header region index used to be cached on the heap across visits, and battles and
+field returns re-init the heap; Johto maps sit in their own map groups, which the old group switch
+dropped. With every dex flag set and the Pokédex held, the suite opens the Pokédex from the Start
+menu with real input on a Johto map (National Park gate) and reads the area page's species, glow
+count and marker count for Pidgey (routes) and Zubat (caves). It wins a wild battle
+(`setwildbattle`/`dowildbattle`, Psychic from a level 100 lead) and reads both again, then repeats
+for Pidgey in Viridian City. Counts must be non-zero and unchanged. Measured **13/13** on master and
+**10/13** with `0829014ec0`'s `pokedex_area_screen.c` hunks reverted (no Johto glow or markers, and
+Kanto Pidgey's 13 routes read 0 through the stale index).
+### `MultiHalfTeamSummary.lua`
+
+In a half-team multi battle, Summary from the party menu must open the Pokémon under the cursor and
+B must return the cursor to it. The party menu draws the player's three in rows 0-2 and the
+partner's in rows 3-5, while the summary uses the interleaved order `[P0, Partner0, P1, P2,
+Partner1, Partner2]`. The real Rocket HQ multi with Lance runs from its post-selection seam with
+three distinct debug-made Pokémon; real input opens POKéMON, then Summary and B on each of the
+player's rows. Rows 0, 1, 2 must leave summary indices 0, 2, 3 in `gLastViewedMonIndex` (the
+screenshots show Bulbasaur, Charmander, Squirtle) and the party cursor back on the row. Measured
+**10/10** on master and **8/10** with the two `0829014ec0` call-site translations reverted (rows 1
+and 2 opened indices 1 and 2: Lance's Dragonite and the wrong own Pokémon).
+### `SummaryEggPages.lua`
+
+An Egg's summary must not leak what hatching reveals. A shiny Bulbasaur leads (control: star and
+friendship heart show) and a shiny Togepi Egg from the debug Give Egg menu follows (shininess set
+through the unencrypted `shinyModifier` bit). With real input the suite opens Bulbasaur's summary
+from the Start menu's party, scrolls onto the Egg, tries Left and Right, and reads the shiny star
+and friendship heart sprites by their fixed positions in `gSprites`; then from each of Bulbasaur's
+other pages Down must skip the Egg (the party cursor returns to the lead on close). Measured
+**15/15** on master and **11/15** with `0829014ec0`'s Egg checks in `SetShinySprite` and
+`SetFriendshipSprite` reverted (star and heart shown on the Egg).
+### `LastBallBounceHide.lua`
+
+The BW battle UI's last-used-ball icon must not be recreated after its window hides mid-bounce.
+A wild Pidgey battle starts by `setwildbattle`/`dowildbattle` with three ball types in the Bag. At
+the action menu, with real input, the suite holds R, taps Right (the cycle bounce starts), releases
+R and presses A on FIGHT 0 to 12 frames later, then B back. The in-use sprite count in move
+selection must equal a plain A's, and the action menu's count must return to its baseline each
+round. Measured **7/7** on master and **6/7** with `0829014ec0`'s `bw_battle_ui.c` hunk reverted
+(at 0 and 1 frames an extra ball icon stayed up in move selection).
+### `UsmDarkPopupIcons.lua`
+
+The graphical Start menu opened in a dark place while the map-name pop-up is still up must show its
+icons. In Flash caves and the Battle Pyramid the icons draw through the OBJ window
+(`DISPCNT_OBJWIN_ON` plus `WINOUT_WINOBJ_OBJ`), and `Usm_InitStartMenu` called
+`HideMapNamePopUpWindow` after setting them; hiding a GEN_8 pop-up rewrites WINOUT to the field
+default, so only the banner and label showed. The suite warps into Dark Cave, presses Start with
+real input while the arrival pop-up task runs, reads `REG_WINOUT` and screenshots the menu.
+Control: the same after the pop-up has gone. Measured **7/7** fixed and **6/7** on the unfixed ROM.
+The Pyramid shows the same on its first floor (its "Floor" pop-up is up when control returns).
+Since `DarkPopupDarkness.lua` dark places start no pop-up, so the suite now requires none on arrival
+and the menu opened right after the arrival must still show its icons.
+
+### `DarkPopupDarkness.lua`
+
+A GEN_8 map-name pop-up clips its slide with WIN0 and sets WINOUT to show BG1-3 and sprites outside
+it. In a dark place the light circle owns WIN0 through a per-scanline effect, so the banner never
+showed and the whole dark map was lit (WINOUT `0x001E` instead of `0x0101`) for the three seconds the
+pop-up ran. `ShowMapNamePopup` now starts no GEN_8 pop-up when the flash level is above 0 or on a
+Battle Pyramid floor. With real input the player climbs down Granite Cave B1F's ladder into dark
+B2F (stepping off the ladder to the side a wandering Pokémon leaves free); for 200 frames no pop-up
+task may run and WINOUT must keep BG1-3 out. Control: a debug warp onto lit Route 106 still starts
+the pop-up. Unfixed **5/7** (186 of 200 frames lit), fixed **7/7**.
+### `PyramidRestUsm.lua`
+
+Rest in the Battle Pyramid from the graphical Start menu must quit to the title like the classic
+menu's Rest. The suite gives six Pokémon, takes the real Lv. 50 Pyramid challenge at the lobby
+attendant with real input, waits for control on floor 1 (field locks, not a step probe: the floor
+is dark and walled), picks Rest and answers Yes. The game must not hand control back on the floor,
+and Continue must load the Rest save and resume on the floor with the three chosen Pokémon.
+Measured **13/13** on master and **11/13** with `0829014ec0`'s `save_dialog.c` hunk reverted (after
+Rest the player walked on the floor holding all six Pokémon).
+### `BugContestPartyLock.lua`
+
+While the Bug-Catching Contest parks the team, the party menu must not open the PC (R, Boxes) or
+offer the lead's held-item, Follow and Nickname rows, which the contest's end would undo or double.
+The suite gives a team, enters the contest through the real attendant, opens the party from the
+Start menu, presses R, and counts the lead's action rows through `sMenu` (Summary and Cancel only).
+Control: after retiring at the exit, the same R opens the PC. Measured **8/8** on master and **6/8**
+with `0829014ec0`'s contest gates reverted (the PC opened and the lead had five rows).
+
+### `BugContestLeadKeeps.lua`
+
+The Bug-Catching Contest's lead is the player's own Pokemon, so what the Bag does to it during the
+contest must survive the contest's end. The attendant parks the team with `SavePlayerParty` and every
+end restores it with `LoadPlayerParty`, while the contest start menu keeps the Bag: a Rare Candy or an
+evolution stone used on the lead was spent and its level or evolution undone (HGSS keeps both). Each
+scenario gives a lead and a Pidgey with the debug Give menu and one item, enters through the real
+attendant, opens the Bag, picks Use and the lead, drives the evolution with A, then retires at the
+exit. **Oracle:** back at the gate the team has its old size, the lead is the evolved species at its
+new level (Bulbasaur 15 with a Rare Candy into Ivysaur 16, Growlithe 20 with a Fire Stone into
+Arcanine), the Pidgey is byte-identical in species, personality and level, the item is spent and
+contest mode is off. **Fix:** `KeepBugContestLead` writes the contest lead over the parked slot 0
+before every restore (the end and the full-box PC detour). **Discrimination:** unfixed **20/23** (both
+leads came back unevolved), fixed **23/23**.
+Three more scenarios level a Nincada 19 lead into Ninjask with a Bag Rare Candy and one Poke Ball,
+stand a debug-given Caterpie in for the catch and pick it in the judging party menu. **Oracle:** the
+Shedinja the evolution makes is owned exactly once after the end, in the team when it has room (team
+of 2 becomes 3) and in the PC when the team is full; with a full team and full boxes no Shedinja is
+made and the Poke Ball stays; the judged Caterpie reaches the PC once and the team is otherwise
+untouched. **Fix:** `CreateShedinja` hands a contest-born Shedinja to `KeepBugContestNewMon`, which
+puts it in the parked team or the PC, and skips it when neither has room. **Discrimination:** unfixed
+**59/67** (the Shedinja vanished with its Poke Ball spent; full boxes stalled the judging in the PC
+detour), fixed **67/67**.
+`--env PW_LEAD_ONLY=<text>` runs matching scenarios.
+
+### `EggSummaryPageTabs.lua`
+
+An Egg's summary cannot turn pages (`ChangePage` returns for an Egg), but its header still drew the
+four page tabs and both page arrows. The suite gives a debug party and a debug Egg, opens the Egg's
+summary from the party menu with real input and reads BG2's screen block in VRAM: header rows 1 and 2,
+columns 0 to 9, must all be the plain header tile 0x33. Right and Left must leave the Egg on its page
+with the header still plain; Up to the Pokémon above must bring the tabs back (tile 0x01 at column 1,
+the control) and Down to the Egg must clear them again. Unfixed **3/7**, fixed **7/7**.
+
+### `NewGameOverSave.lua`
+
+New Game over a played save, without a power cycle. A fresh new game is dumped twice (the second
+after a soft reset and 173 extra title frames, so the RNG-drawn bytes differ). The second file is
+then played: two Pokemon, money, items, three badges, Shared Exp, a non-default outfit, every
+Pokedex flag, the opening flags of all three regions and a real World Transit gate crossing into
+Johto, saved from the Start menu. After a soft reset the title menu's NEW GAME (read from the main
+menu task's cursor) starts over that loaded save. SaveBlock1, SaveBlock2, SaveBlock3 and the PC are
+compared bit by bit, with money, coins, game stats, Berry Powder and bag quantities decrypted first
+(the key rerolls on every map load; `gameStats` and `berryPowder` were added to
+`GenLuaSymbols.py`, with a `load_save.c` pin for the first). A bit leaks when both fresh games agree
+on it, the played file changed it and the new game still holds the played value. Kept by design
+and masked: the name and gender, the title-menu options, the RTC offset and berry clock, the region
+checksum (restamped by every save) and the Shared Exp flag. The new game must also have an empty
+party, 3000 money, no region, the intro's outfit and a free field. Measured **19/19**; no defect
+found. A tamper build that skips the `johtoIntroDone` reset in `NewGameInitData` scores **18/19**.
+
+### `EggOnlyIslandLegends.lua`
+
+The Southern Island Lati and both Birth Island Deoxys scenes (Hoenn's, and Kanto's reached by the
+Seagallop) with an Egg as the whole party, on real input. Each Birth Island puzzle is solved rock by
+rock with real steps inside every rock's step limit; Southern Island is the sign under the Eon
+stone. The refusal must print "You don't have a single POKéMON", start no battle, leave no
+legendary object, keep the map's music (Birth Island is MUS_NONE) and free the field. A level 100
+Mewtwo then joins on the same visit, as when the Egg hatches there, and the scene must play: the
+Lati battle and the Deoxys battle start, and RUN leaves each. `DoDeoxysRockInteraction` marks the
+puzzle complete before the script's party check, so the refused stone answered nothing for the rest
+of the visit. Measured **35/35** fixed and **31/33** on the unfixed ROM (both Deoxys replays fail with
+`FLAG_DEOXYS_ROCK_COMPLETE` still set).
+
+### `BirthIslandRockReset.lua`
+
+Leaving Birth Island mid-puzzle must start the Deoxys puzzle over on the next visit. With a real
+Pokemon in the party the player walks in from the harbor, touches the stone once (level 1), walks
+out to the harbor and back in. `VAR_DEOXYS_ROCK_LEVEL` and `VAR_DEOXYS_ROCK_STEP_COUNT` must read 0
+and the first touch of the new visit must climb to level 1. Kanto's Birth Island script reset FRLG's
+rebased `VAR_DEOXYS_INTERACTION_*` copies, which nothing reads, so the stone kept its old level and
+the first touch failed on the steps walked since. Hoenn's island is the control. Measured **23/23**
+fixed and **20/23** on the unfixed ROM.
+
+### `LegendWorldGuards.lua`
+
+The legendaries with a twin in another region, and two battle endings the scripts did not route,
+played with real input. Deoxys knows Teleport at level 30 under the Gen 9 learnsets, so it often
+teleports away (`B_OUTCOME_MON_TELEPORTED`), which both Birth Islands treated as a catch: Deoxys stayed
+on screen, the caught marker was set and the puzzle never came back. Faraway Island already routes
+that outcome for Mew. A Roar from the player ends a wild battle with `B_OUTCOME_PLAYER_TELEPORTED`,
+which Mt. Silver's Moltres treated as a catch and set `FLAG_FOUGHT_MOLTRES`, so Moltres was gone from
+both Mt. Silver and Mt. Ember with no Hall of Fame return; Mt. Ember treats it as running. And the
+one-legendary-per-world guards ran one way: a Kanto Navel Rock catch set only Kanto's
+`FLAG_FOUGHT_HO_OH`/`FLAG_FOUGHT_LUGIA`, which neither Hoenn's Navel Rock nor the Johto Hall of Fame
+respawn reads, and the two Birth Islands read only their own caught flag, so one Mystic or Aurora
+Ticket gave two of each. The suite roars a level 50 Moltres away and walks out and back; on each
+Birth Island it solves the puzzle rock by rock, celebrates until Deoxys teleports (2 to 8 turns
+measured), walks out and back, solves it again, catches Deoxys with the R-button Master Ball and
+visits the other region's island; it catches Kanto's Ho-Oh and Lugia with a full party (the catch
+goes to the PC) and visits Hoenn's Navel Rock summit and bottom, walking onto the Ho-Oh trigger.
+**Oracle:** after the Roar or the teleport the Pokemon is unmarked and offered again on the next visit,
+and after a catch the twin offers nothing. **Discrimination:** unfixed 49/65 (all 16 failures are the
+four defects or follow from them), fixed 65/65, and 65/65 again with `--rtc 1795000000`.
+[`AuditLegends.py`](../AuditLegends.py) is the static side.
+
+### `BirthIslandRockPalette.lua`
+
+The Deoxys puzzle stone's colours on both Birth Islands. With a real Pokemon in the party the
+player touches the stone, follows it to its second tile and touches it again, then opens and
+closes the party menu (the map's return-to-field reload). The stone sprite's unfaded palette, read
+through its OAM slot, must hold each level's colours: Kanto's from `meteorite.pal` and
+`graphics/field_specials/deoxys_rock_N.pal`, Hoenn's from `field_effects/palettes`. The 32 bytes that
+palette slot 0xFF addresses past each palette buffer are set to a sentinel around every action and
+must survive. With `FLAG_BATTLED_DEOXYS` or `FLAG_FOUGHT_DEOXYS` set the stone is hidden, and a party
+menu round trip there must stay in bounds too. The rock code looked up Hoenn's palette tag on Kanto's
+island (it uses the meteorite tag), got 0xFF, never recoloured the stone and wrote each palette into
+`sSpeciesPreEvolution`; the hidden stone did the same on both islands. Measured **35/35** fixed and
+**28/35** on the unfixed ROM.
+### `CyclingRoadSaveContinue.lua`
+
+Kanto's Cycling Road on real input. With a Bicycle registered and every Kanto trainer already
+beaten (the road's bikers would otherwise cut the ride short), the player walks across the Route 16
+gate on foot, and the gate's warp puts them on the bike with `MUS_RG_CYCLING`. Select must answer
+"You can't dismount your BIKE here." and leave the player on the bike, as on Route 110 and in FRLG:
+the Bicycle's use checked only Route 110's `FLAG_SYS_CYCLING_ROAD`, never Kanto's
+`FLAG_SYS_ON_CYCLING_ROAD`. The bike then rides onto Route 17, the slope carries it down (Start is
+ignored while it does), the game is saved at the foot, soft reset and continued: same tile, still on
+the bike, the same music, control back. The Hub Pass then leaves the road, and Fly's reset must clear
+`FLAG_SYS_ON_CYCLING_ROAD` so the player can get off the bike elsewhere (also cleared now after
+Teleport, Dig, Escape Rope and a whiteout). Measured **16/16** fixed and **14/16** on the unfixed ROM.
+### `PokenavRegionNames.lua`
+
+The PokéNav's map option, its help line and the region map's left header said HOENN MAP in every
+region. They now name the region the map shows (`GetCurrentRegion()`, as `region_map.c` picks the
+map): JOHTO MAP and KANTO MAP labels are drawn from the Hoenn art by
+`tools/graphics/generate-pokenav-region-labels.py` and appended to the options sheet. With the PokéNav flag set,
+the suite opens the PokéNav from the Start menu with real input on Route 106, in Goldenrod City and
+in Pallet Town and reads the map option's sprite tile relative to the Condition option's (Hoenn
+0x000, Johto 0x1A0, Kanto 0x1C0); it screenshots the menu with its help line and the full and zoomed
+maps with their headers. Unfixed **10/12** (Johto and Kanto read 0x000), fixed **12/12**.
+### `LittleCupRules.lua`
+
+The Battle Net Little Cup room at the Hub 2F streak attendant, with real input. Each case builds a
+party (script `createmon` at a level, or the debug Give Egg), talks to the attendant and picks
+LITTLE CUP. A refusal must print the Little Cup rule (read from `gStringVar4`) and return to the
+menu with the party and BP untouched; an accepted party must start a sim battle against three level
+5 opponents, and a win (forced through `gBattleOutcome`) must print the award line and pay 2 BP.
+Accepted: Bulbasaur, Pichu, Azurill and Eevee at level 5, and an Egg with a level 5 Bulbasaur.
+Refused: Bulbasaur at 4 and 6, Ivysaur, Pikachu, Chansey, Roselia, Marill and Ditto at 5, a
+Flower Crown Eevee (a special form that cannot evolve), Bulbasaur with Ivysaur, and an Egg alone.
+Measured **82/82**, and **74/82** with `0829014ec0`'s `BnetMarkPreEvos` bound reverted to #386,
+where Chansey (Happiny) and Roselia (Budew) were let in and won BP. `--env PW_LC_ONLY=<text>` runs
+matching cases.
+### `BugContestDayChange.lua`
+
+The Bug-Catching Contest's once-a-day limit and clock across day changes, on the emulator's running
+RTC. The suite sets the clock the way New Bark's wall clock does (`FLAG_SYS_CLOCK_SET`, `VAR_DAYS`
+and a local time of 23:38 through `localTimeOffset`), then plays three contests through the real
+attendant: one retired with a catch before midnight; one after saving in the gate, waiting there
+until the RTC passes midnight and continuing the pre-midnight save; and one started at 23:57 on a
+clock wound two days on, so midnight rolls over while it runs. The last two walk until "Time's up",
+which must ring at 8 minutes of frames. Each contest must return the parked party (the same members
+by personality, OT id and nickname; the lead keeps the friendship its contest walk earned), put
+one prize in the bag, take the Safari Balls, set the day's flag and leave the attendant refusing a
+second contest; Continue on the new day must clear the flag and record the day. Measured **37/37**,
+and **9/13** with `0829014ec0`'s `setflag FLAG_DAILY_BUG_CONTEST_COMPLETED` removed (a second
+contest started the same day). The catch is a debug-given Weedle inside the contest.
+### `FrontierLobbyContinue.lua`
+
+Save and Continue inside the seven Battle Frontier lobbies, the Fallarbor, Verdanturf and Slateport
+Battle Tents and the Trainer Tower lobby, plus a soft reset inside the Hoenn Safari Zone. Each lobby
+case walks in from the door with a debug Set Party follower out, saves from the Start menu, soft
+resets and continues; the map, tile and facing, the playing song (`gMPlayInfo_BGM` against
+`gSongTable`), the follower (shown beside the player) and control must come back as they were, and
+the player must walk. The Safari case saves in the entrance, enters through the attendant (a
+Pokeblock case is put in the bag), walks until the step counter moves, requires that the Safari
+Start menu offers no SAVE, then soft resets: Continue must land on the entrance save with Safari mode
+off and no Safari Balls. Measured **111/111**; no defect found. `--env PW_LOBBY_ONLY=<text>` runs
+matching cases.
+### `MoneyCapPayouts.lua`
+
+Money payouts at the 999,999 cap that `EconomyStress` and `MoneySinkEdges` do not reach. The Lake
+of Rage fisherman (after the Rocket event; talk, Yes and the party pick are real input) pays 100,000
+for a level 100 Magikarp and 2,000 for a smaller one: from 950,000 the big payout must stop at
+999,999, and at 999,999 both must leave it there, with the money box drawing all six digits
+(screenshots). Pay Day with an Amulet Coin, the pot seeded to 40,000 after the battle starts, from
+999,000 and from 999,999: the wallet must end at 999,999 and the line must print the doubled
+81,000, as trainer prize lines print the prize at the cap. Measured **28/28**; no defect found.
+### `JohtoGiftReceipts.lua`
+
+The pokemonHnS port replaced HnS's `Common_EventScript_GiftMon` / `GiftMonNamed` calls with only the
+full-party branch at six Johto gifts, so Bill's Eevee, Kirk's Shuckie, Randy's Kenya and the Dragon's
+Den elder's Dratini joined the party with no fanfare and no "received" line, and the Karate King's
+Tyrogue and the elder's basic Dratini went to a PC box without a word when the party was full. With
+real input the suite talks to each giver (YES to the offer, NO to the nickname question) and records
+every line the game prints into `gStringVar4`: the four party-room gifts must print "received" and
+grow the party; then, with a full party of six, Kiyo (after `FLAG_BEAT_KIYO`) and the elder (after a
+quiz with a wrong answer) must print "received" and the "transferred to" PC notice, and the Pokemon
+must be in box 1. **23/30** on the unfixed ROM, **30/30** with the fix. `AuditCapacity.py` now also
+flags a `givemon` whose box outcome reaches no PC notice (it named exactly Tyrogue and the basic
+Dratini before the fix).
+
+### `BattleXItemBenchLead.lua`
+
+X items and Dire Hit from the in-battle Bag in a single battle must work on the Pokemon on the field
+whichever party slot it came from. Each case builds a party with createmon, starts a wild Magikarp
+battle (`setwildbattle` + `dowildbattle`) and uses the item with real input: BAG, A on the item, A on
+USE. The field Pokemon's stat stage must rise (Dire Hit: the Bag must accept and spend it) and one
+item must leave the Bag. Cases: the lead in slot 0 (control); slots 0 and 1 fainted so slot 2 leads,
+as a lost fight leaves the party (X Attack, X Speed, Dire Hit); and a real in-battle switch to slot 4
+(POKEMON, Shift) before the item. Before the fix `ItemUseInBattle_BagMenu` set `gPartyMenu.slotId` to
+the party index, which `CannotUseItemsInBattle` reads as the field slot, so every stat item was
+refused with "It won't have any effect." for a Pokemon from slot 2 or later: **35/46** on the
+unfixed ROM, **46/46** with the fix.
+
+### `TrainerDoubleBallRefund.lua`
+
+Cancelling the left Pokemon's Bag choice with B on the right Pokemon's action menu must give back
+only what the Bag took. A trainer double comes from the debug Trainers menu (Trainer 1 + Trainer 2,
+one Pokemon each) with two createmon Mewtwo. Turn 1 is real input (Psychic and Splash) so one foe
+faints and a ball may be thrown. Then three rounds of BAG, Balls pocket, Poke Ball, USE, and B on the
+right Pokemon's menu: the ball count must not change. Controls: a Potion on the hurt left Pokemon is
+taken and the cancel gives it back, and a ball thrown for real is blocked by the trainer and stays in
+the Bag. Before the fix the refund in `HandleInputChooseAction` added any consumable item back, but a
+ball aimed at a trainer's Pokemon is never taken (`B_TRY_CATCH_TRAINER_BALL`), so each round made a
+ball (Master Balls too): **26/27** on the unfixed ROM (10 balls became 11, 12, 13), **27/27** with
+the fix. `IsBattleItemTakenFromBag` (`src/item_use.c`) is now the one rule for taking and refunding.
+### `AlphFossilLab.lua`
+
+The Ruins of Alph lab came from pokemonHnS reading and writing Hoenn's `VAR_FOSSIL_RESURRECTION_STATE`
+and `VAR_WHICH_FOSSIL_REVIVED`, so the two regions shared one regenerator. A Helix Fossil handed in at
+Alph left Devon's fossil scientist mute (his script knows only Lileep and Anorith and fell through to
+`end`), and a Root Fossil handed in at Devon came back as a Lileep from the Johto researcher. With
+real input the suite hands a Helix Fossil in at Alph, talks to Devon's scientist (greeting, nothing
+handed out), collects the Omanyte at Alph, hands a Root Fossil in at Devon, checks the Alph researcher
+greets and hands out nothing, and collects the Lileep at Devon.
+
+### `JohtoPortedMenus.lua`
+
+Two Johto menus whose scripts came from pokemonHnS resolved `MULTI_*` to this tree's list. The weekday
+siblings ("Can you guess my favorite day?") branch on HnS's `MULTI_DAYS_OF_WEEK` rows, which start on
+SUNDAY; this tree's list started on MONDAY, so the right day was refused ("WESLEY: Not exactly...")
+and the day after won. The Ruins of Alph researcher, offered two fossils, branches Claw, Root, Helix,
+Dome, Old Amber, Exit over `MULTI_FOSSIL`, which here is Devon's CLAW / ROOT / Exit list: Helix, Dome
+and Old Amber could not be chosen and Exit handed the Helix Fossil over. The suite reads the open
+menu's labels from `sMultichoiceLists` and steers the cursor to the row by label: WEDNESDAY to Wesley
+(Black Belt), SATURDAY to Santos (Spell Tag), then with a Helix Fossil and Old Amber in the bag, EXIT
+(both kept) and OLD AMBER (the Amber handed in, the Helix kept). Setup is a warp and the two items;
+talks, the Yes/No and the menus are real input. Found by `AuditHnsPortSymbols.py`. **Discrimination:**
+unfixed 11/16, fixed 16/16.
+
+### `KantoPortedScenes.lua`
+
+Kanto scenes whose pokefirered scripts name a list or song that means something else here. The Viridian
+school whiteboard branches Sleep, Poison, Paralysis, Burn, Freeze on FRLG's rows (SLP first) but showed
+this tree's `MULTI_STATUS_INFO` (Rustboro's PSN, PAR, SLP list), so the PSN cell explained sleep, SLP
+explained paralysis and PAR explained poison. `MUS_FOLLOW_ME` and `MUS_POKE_CENTER` are Emerald's songs
+here, so the Pewter gym guide led the way to Hoenn's guide theme and Jigglypuff's song in the Pewter
+Pokemon Center handed back to Hoenn's Center theme. The Route 12 fishing guru's brother branches
+not-a-Magikarp, smaller, new record and tie (1 to 4) on FRLG's `CompareMagikarpSize`, which here
+returned Emerald's three results, so the record Magikarp shown again "doesn't measure up to the 2'00"
+one you brought before". The suite picks whiteboard cells by the label the grid shows (the list id read
+from the script, the labels from `sMultichoiceLists`) and checks the line the board prints; it talks
+to the guide and Jigglypuff and records every song on the BGM and SE2 players until control returns;
+with a lone Magikarp in the party it takes the Super Rod, sets the record and shows the same Magikarp
+again, reading every line the message box prints. Setup is warps and the Magikarp; the grid, the
+talks, the Yes/No and the party menu are real input. Found by `AuditHnsPortSymbols.py --source frlg`
+and its special triage. **Discrimination:** unfixed 30/39, fixed 39/39.
+
+### `LabHealingStations.lua`
+
+Checks both front tiles at Oak, Elm, Birch and the Ruins of Alph. On a fresh game it stages one damaged, paralyzed companion and walks up to each station with the first-Pokémon flag clear and set. It checks the display tile and its collision, HP, status and returned control. Each run captures the idle and lit states in all four labs.
+
+### `StarterIndexPerRegion.lua`
+
+Oak's lab, Elm's lab and Birch's bag all wrote one shared `VAR_STARTER_MON`, and each region's rival
+scripts read it, so a starter chosen in a second region changed the first region's rival team. The
+suite takes Charmander in Oak's lab (Blue takes the Squirtle ball in front of the player), leaves by
+Hub Pass before Blue's lab battle, plays Elm's intro and takes Cyndaquil, then crosses back: the
+Kanto gate returns to the lab and Blue's trigger starts the battle. **Oracle:** the lead of Blue's
+battle party (`gParties[B_TRAINER_OPPONENT_A][0]`, decrypted) is Squirtle (7). Setup is two debug
+warps (Pallet Town, Elm's lab); the gate crossings, Oak's trigger, Elm's intro, both ball picks, the
+Hub Pass and Blue's trigger are real input. **Discrimination:** unfixed 21/22 (Blue leads with
+Bulbasaur, the team for a Squirtle player, because the Cyndaquil pick wrote 1), fixed 22/22.
+### `TrainerCardRegionPages.lua`
+
+Open the Trainer Card from the Start menu in the Hub, Viridian, Cherrygrove and Slateport.
+Flip between Hoenn, Kanto and Johto with L, R and Down, including rapid input. Flip the card
+over and back, then close it. The suite stages badge flags, regional League wins and Hall of
+Fame entry counts. It checks the rendered badge tiles, the Champion stamp in the text layer,
+and the global card stars on each page. The two-win case has all eight badges in each region.
+Only Hoenn and Kanto have earned the stamp.
+
+### `BagSortTwoItems.lua`
+
+A Bag pocket with two stacks must offer to sort them. Super Potion and Potion (out of name order) are
+the Items pocket; the real Bag opens from the start menu and START is pressed. The sort menu must
+come up, A on "name" must put Potion first, and both quantities must be kept. A one-stack pocket must
+still print "There's nothing to sort!". Before the fix the START handler in `Task_BagMenu_HandleInput`
+refused when `numItemStacks - 1 <= 1`, counting a Close Bag row this Bag never shows
+(`hideCloseBagText` is set at every open), so two stacks were refused like one: **6/8** on the
+unfixed ROM, **8/8** with the fix. `BagSortChord` stays 6/6.
+### `RelearnerDeclineHeartScale.lua`
+
+Declining a move at the Move Relearner's "Teach X?" prompt took the Heart Scale anyway. Every
+relearner script runs `Special_HasMoveToRelearn` first, which leaves `VAR_RESULT` TRUE, and
+`LearnMove`'s No/B branch at the confirmation prompt (`src/chooseboxmon.c`) returned without
+clearing it, so the relearner closed as if a move was learned and the script printed "handed over
+one HEART SCALE" and removed it. With real input in the Fallarbor relearner's house the suite says
+YES, picks the debug Wobbuffet in the storage chooser, answers NO (cursor-verified) and then B at the
+prompt for Safeguard, and gives up from the list. The list must stay open after each decline, the
+Heart Scale must stay in the bag and the Wobbuffet's bytes must not change. Measured **9/13** on the
+unfixed ROM, **13/13** with the fix.
+
+### `SinglesBattleMashStress.lua`
+
+Single battles, and a trainer double, mashed with a Bag that has something in every pocket
+(X Attack, Dire Hit, Potion, Revive, Ether, Full Heal, Poke Doll, Poke and Great Balls, Oran Berry, a
+TM). The party is three createmon Machop (Guts, so no Pickup items), an Egg and a fainted Machop.
+Battles: wild Magikarp at Instant and at Slow text, wild Magikarp with the party and all PC boxes
+full, the debug single trainer and the debug trainer double, twice each with fresh seeds. A seeded
+mash of A, B, Start, L, R and the D-pad (never Select) runs, then a finisher wins or runs (it backs
+out of the Bag, answers Bag messages, and confirms the nickname screen). After each battle: no crash
+screen, the field and control are back, every party slot decrypts with a valid checksum, no Egg was
+ever on the field, the PC/party census gained no duplicate personality, nothing was caught with the
+party and boxes full, and no item quantity grew. Measured **82/82** with the default seed and with
+`PW_SMASH_SEED=0xA11CE` and `0xBEEF7`; the mash found the two-stack sort refusal fixed in
+`BagSortTwoItems`. `PW_SMASH_SEED=<n>` reseeds, `PW_SMASH_ONLY=<text>` runs matching scenarios and
+`PW_SMASH_SAVE=<dir>` keeps a savestate of a battle that does not end.
+
+Forced switch in the double (stress pass 9). `PW_SMASH_SEED=65537` left `trainer_double_2` on the
+in-battle party screen (`CB2_UpdatePartyMenu`, battler 0 in `WaitForMonSelection`) after the left
+Machop fainted: **80/82**. The menu had opened on the fainted Machop with its Send Out / Summary /
+Cancel box up, and the finisher's B, B, Start, A cycle never moves the cursor, while the forced
+switch rightly refuses B. From the kept savestate, B, Down, Down, A, A sends out the healthy Machop
+and the battle resumes. The finisher now steers `gPartyMenu.slotId` to the first live non-Egg member
+off the field, alternating B (closes the box) with Down, then A and A. From that savestate the old
+finisher was still on the party screen after 12,000 frames and the new one won the battle in 5,514.
+Measured **82/82** at seed 65537. The key now lives in `lib.lua` as `forcedSwitchKeys`, shared with
+`DoubleBattleStress`.
+### `JohtoPlaceNames.lua`
+
+Three Johto lines named Hoenn places. Goldenrod Game Corner's coin clerk runs Mauville's script and
+greeted "This is MAUVILLE GAME CORNER.", the Johto Safari Zone gate's welcome attendant runs Route
+121's and promised Pokemon "rarely seen in HOENN.", and Johto Victory Road's Owen said the tough kid
+"is from PETALBURG CITY." pokemonHnS had reworded the first two in its copies; the merge kept
+Emerald's. With real input (a Lapras in the party, Owen's defeat flag set as the battle leaves it) the
+suite talks to all three and reads the printed line: no Hoenn name, and the Johto one in its place.
+**6/12** on the unfixed ROM, **12/12** with the fix. `ValidateRegionText.py` (in `make validate`) now
+reads every string a Johto map can reach and failed on exactly these three.
+### `SecretBaseMoveStress.lua`
+
+Secret Power on all three Hoenn entrance types and moving the base twice, which no suite touched.
+With every decoration given (an `adddecoration` script per id) and Secret Power written into the
+debug Wobbuffet's last slot, the suite makes a base in the Route 116 blue cave, opens its PC and the
+Decorate category list, then moves to the Route 110 tree and the Route 119 shrub. Each move must
+name the route of the base being left ("near ROUTE 116", then "near ROUTE 110"), land in the right
+base map in front of its PC (25/2, 25/16, 25/17), and the live map grid must show the Route 116
+indent open while the base is there and closed after the move, and the Route 110 vines gone. Talks,
+YES answers and the PC menus are real input; the warps are debug warps. Coverage, no defect found:
+**23/23**.
+### `SeafoamCurrents.lua`
+
+Seafoam Islands' falls and currents (FRLG), which no campaign beat or suite reached before. The
+player passes Route 20 (whose map script resets the boulder puzzle), then each case writes only the
+boulder hide flags the falls leave and warps next to a hole; the step into the hole and everything
+after it are real input and the maps' own scripts, with a seeded mash of every button but the
+soft-reset chord through each fall and ride (`PW_SEAFOAM_SEED=<n>`). **B2F hole, current running:**
+the fall lands on B3F water and the current carries the player into B4F on Surf, where control
+returns in the east pool. **B2F hole, both B3F boulders in:** B3F records the stopped current and
+the player stays afloat with control. **B3F hole, current running:** the B4F current carries the
+player to the stairs and puts them ashore. **B3F hole, both B4F boulders in:** B4F records the
+stopped current and the player stays afloat. Measured **19/19** with seeds 7 and 99; no defect found.
+### `WorldChampionshipFinal.lua`
+
+The World Championship must end with RED in the final. `InitDomeTrainers` swaps RED into the bracket
+slot opposite the player, but the NPC matches between the player's battles scored RED like any
+other trainer, so he could fall in round 2 or the semifinal and the player won the championship
+without meeting him. A three-region champion takes the championship from the registrar with real
+input three times (each run starts a different number of frames after one savestate, so the match
+rolls differ), wins each Dome battle (opponents held at 1 HP), and reads the bracket
+(`frontier.domeTrainers`, 4-byte entries) at every battle start: RED must never be knocked out and
+the fourth battle must leave RED as the only other trainer standing. The win must set
+`FLAG_WORLD_CHAMPION` and clear `VAR_WORLD_CHAMPIONSHIP_MODE`. Measured **26/26** fixed and
+**20/26** on the unfixed ROM (RED out in round 2, 2 and 3 of the three runs).
+### `StoryMapIslandTitles.lua`
+
+The Kanto islands were renamed the ORANGE ISLANDS in every player-facing string (b1af7bc9a3), but
+the Story destination map still titled their three regional maps "Sevii 1-3", "Sevii 4-5" and
+"Sevii 6-7". The suite writes Celio's quest state the way his scripts leave it (scene 4, scene 5,
+and scene 5 with Icefall Cave's back room done), so the optional Kanto objective pins Kindle Road,
+Four Island and Ruin Valley, and opens Story, its optional page and the map with real input.
+**Oracle:** with the map on screen, the title for that island map (`sTitles` indexed by its
+`enum RegionMapType`) names the Orange Islands and the island range, and never "Sevii"; each map is
+screenshot. **Discrimination:** unfixed 6/9 (`title=Sevii 1-3`, `Sevii 4-5`, `Sevii 6-7`), fixed 9/9.
+### `FrontierIneligibleText.lua`
+
+The Battle Frontier lobby refusal must spell "ineligible". `CheckPartyIneligibility` builds the end
+of every lobby attendant's "not enough eligible Pokemon" message in `gStringVar1` from two strings
+that read "inelegible". Two parties are refused at the Battle Arena attendant with real input
+(Challenge, Lv. 50), each from the same post-boot savestate: Mewtwo, Lugia and a duplicate pair
+(the "species you caught are ineligible" sentence) and two duplicate pairs (the short "are
+ineligible" ending). `gStringVar1` is poisoned before the level choice and decoded while the refusal
+is on screen. Measured **13/13** fixed and **9/13** on the unfixed ROM.
+### `GoldenrodPrizeClerk.lua`
+
+Goldenrod Game Corner's Pokemon prize clerk, which no suite drove. Without a Coin Case she ran
+Mauville's coin-desk refusal ("Okay, you wanted some COINS for the games?..."), while her own
+"Oh? You don't have a COIN CASE." sat unused. With real input the suite asks her with no Coin Case,
+then with one: 0 and 119 coins must refuse Abra and keep the coins, exactly 120 must buy it, a NO at
+"is what you want?" must charge nothing, and with a full party a Dratini must cost 5,500 and go to
+box 1 with the PC notice. **28/30** on the unfixed ROM, **30/30** with the fix.
+### `GoldenrodNameRaterShelves.lua`
+
+The two bookshelves in Goldenrod's Name Rater house asked "Would you like to toggle the Unique Shiny
+Colors setting?" and on YES said "Shiny Colors Toggled! View your setting at the CHALLENGE VIEWER at
+any PC." pokemonHnS wired them to its randomizer's `ToggleShinyColors`; this game has neither the
+setting nor a Challenge Viewer, the special was a no-op stub, and the legacy-content removal deleted
+the call but kept the offer. With real input the suite reads each shelf from the floor below it,
+answers YES to any Yes/No box, reads the right shelf again at Instant text, and requires every line
+to be the shared bookshelf text with control returned. Measured **5/14** on the unfixed ROM (and on
+the pre-removal ROM), **14/14** with the fix.
+### `GoldenrodElevatorRides.lua`
+
+The Goldenrod Department Store elevator, which no suite rode. Every floor's (9,5) trigger and the
+basement's (10,7) run one shared script, and each floor's ON_FRAME table walks the player out while
+`VAR_ELEVATOR` is 1. With real input the suite rides from 1F to 6F, the basement and back up, picks
+the floor it is on, cancels from the list and with B, and mashes seeded keys (`PW_SEED`) through the
+doors and the warp fade. Each ride must open the floor list, land on the chosen floor below its door
+(the basement's is at (10,8)) and return control with no crash screen. A plain warp onto 4F
+afterwards must leave the player where it put them. No defect found: **62/62** on the current ROM
+for seeds 1 to 3 and on the pre-removal ROM. **Discrimination:** with the exit script's
+`setvar VAR_ELEVATOR, 0` deleted, the exit walk re-runs every time it ends, the first ride stops 66
+tiles below the 6F door, and the suite scores **6/18**.
+### `HofSharedCap.lua`
+
+The Hall of Fame records are one save buffer that two induction screens and two PC viewers share:
+Hoenn and Johto champions go through `hall_of_fame.c`, Kanto champions through
+`hall_of_fame_frlg.c`, and the PC viewer is the Kanto one in Kanto and the Emerald one elsewhere.
+The files capped the buffer at 30 and 50 teams, so past 30 records a Hoenn induction dropped the
+oldest team and wrote at index 29, ahead of the later Kanto teams, and the two viewers opened on
+different "latest" teams. Every record is made by a real induction: the suite warps onto each Hall
+of Fame room's arrival tile, the room's script runs the induction, the screen saves and soft
+resets, and Continue returns to the field; the lead's level is set to the induction number first so
+each record names its place in the order. After 32 Kanto inductions and one Hoenn induction it
+opens HALL OF FAME at the Viridian and Oldale Center PCs with real input, then inducts in Kanto
+once more and opens the Oldale viewer again. Each viewer must open on the latest induction and the
+loaded records must be every induction, oldest first (screenshots of each first page). Unfixed
+**48/53** (the Kanto viewer opens on Lv32 under "No. 33", the records read `2..30,33,31,32`, and
+after the next Kanto induction the Hoenn viewer still opens on Lv33), fixed **53/53**.
+### `CeladonSlotsPrizes.lua`
+
+The Celadon Game Corner's slot machines and Pokemon prize counter at their coin edges; no suite had
+played a slot machine. The Coin Case comes from the real restaurant NPC and only the coin balance
+(and, for the last prize case, the party and boxes) is seeded; machines, prompts and counters are
+real input. **Slots:** no coins (betting refused, "run out of COINS"), exactly 3 (one max bet and
+three stops), 9,998 (a one-coin bet), a full case (the machine refuses to start) and a seeded mash of
+every button but the soft-reset chord (`PW_SLOTS_SEED=<n>`); each must hand control back with a
+balance from 0 to 9,999, unchanged where no spin happened. **Prizes:** Abra one coin short (refused,
+coins kept), exactly 180 (Abra joins, 0 coins), a full party (Abra goes to a box, coins paid) and a
+full party with every box full (refused, coins kept). Measured **36/36** with seeds 11 and 4242; no
+defect found.
+### `AlphSlidingPuzzles.lua`
+
+The Ruins of Alph's four sliding puzzles and the Kabuto reward chamber, which no suite drove. Setup
+sets the four B1F item hide flags as Violet City's first-visit heap does. For each chamber the suite
+reads the sign and, on the puzzle screen, moves the cursor, picks up, rotates (R) and places tiles
+with real input until `sSlidingPuzzle` reads solved, then presses A. The completion flag must be set,
+the floor must drop the player to B1F on the same tile, and the reward (Dome Fossil, Helix Fossil, Old
+Amber, GS Ball) must stand one tile north and go into the bag on A. Before the Kabuto solve, B with a
+tile in hand must return control with the flag clear and a fresh board on the next visit, and the
+Kabuto drop must show B1F's "strange presence" line. Last, the Kabuto chamber's sensor must refuse a
+Lapras lead and react to a Kabuto lead (swapped to the front in RAM), and its door must lead into the
+reward room. Measured **40/40**; no defect found.
+### `CapeBrinkUltimateMoves.lua`
+
+The Cape Brink tutor offers a fully friendly Venusaur, Charizard or Blastoise its ultimate move. The
+move is chosen in C (`CapeBrinkGetMoveToTeachLeadPokemon`), and `tools/learnset_helpers/make_tutors.py`
+only reads `setvar VAR_0x8005, MOVE_*` from scripts, so Frenzy Plant, Blast Burn and Hydro Cannon were
+never tutor moves, no teachable learnset held them, and the party menu showed the starter NOT ABLE
+("Buffie and Frenzy Plant are not compatible"). They are now listed in `extraTutors`
+(`src/data/pokemon/special_movesets.json`), the helper's input for tutors defined outside scripts.
+The suite turns the debug party's lead into each starter at 255 friendship with three moves, then
+the talk, both Yes answers and the party pick are real input. **Oracle:** the lead knows the
+ultimate move afterwards and the tutor's flag is set. **Discrimination:** unfixed 3/12 (all three
+refused as not compatible), fixed 12/12. Every tutor later became reusable, so a fourth case talks to
+him again after all three moves and expects Frenzy Plant on a Venusaur again: one-time tutor 15/16
+(he said he felt rejuvenated and taught nothing), reusable 16/16.
+### `OddSaveSpots.lua`
+
+Save and Continue on spots `ContinueOddMoments`, `TravelSaveContinue` and `CyclingRoadSaveContinue`
+do not stand on: the middle of Route 119's bridge over the river, on foot (soft reset) and riding
+the Mach Bike with the cycling music playing (power cut); Cianwood City in the rain; and the
+Sootopolis Gym's first ice field with three tiles cracked. Each case walks there with real input
+from a debug warp onto a door (the Route 119 Aqua grunts and rival are hidden, as after the
+Weather Institute), saves from the Start menu, and continues. The map, tile, facing, the player's
+elevation (4 on the bridge) and avatar flags, the playing song, the weather, the follower, the
+cracked ice metatiles and the `VAR_TEMP_8`..`A` ice rows must come back, and the player must move
+on: off the bridge both ways but not down into the river, riding across and dismounting, and onto
+the next ice tile. Measured **57/57**; no defect found. `--env PW_OSS_ONLY=<text>` runs matching
+cases.
+
+The eighth stress pass added the region (`gCurrentRegion`) to every comparison and nine more
+cases, each reached the same way. **Ledge landing** (Route 2, soft reset): Start is pressed from
+the frame the player lands below the ledge, so the save holds the Lapras follower still on the
+ledge top two tiles back; after Continue the ledge stays one-way and two steps on the follower has
+jumped down and walks right behind. **Ash** (Route 113, power cut): three walked ash tiles stay
+cleared, the ash keeps falling, and the next step still clears ash (the ON_RESUME step callback
+came back). **Desert** (Route 111, soft reset): in through the Go-Goggles trigger and the sandstorm
+trigger, with the sandstorm and `MUS_DESERT` restored. **Sevii fog** (Five Island's Lost Cave Room
+2), the **Trainer Hill lobby** (power cut) and **Mahogany Gym ice**: saved at rest against the wall
+after a slide, the next step north still slides to the far wall. **Two saves in a row** move
+`gSaveCounter` by two and Continue loads the second; then eight seeded mashes of A (weighted),
+B, Up, Down and nothing through the save prompt, the overwrite prompt and the saved message end in
+a save (3) or a cancel (5), leave the field free, and every second one resets and must Continue
+into the last completed save. **Bug-Catching Contest**: saved beside the attendant, in through her,
+the park's Start menu has no SAVE, and a soft reset inside continues in the gate on the saved tile
+with the whole team, contest mode off, the gate's contest state and no Safari Balls, after which
+the attendant runs the contest again. Measured **201/201**; no defect found.
+### `TrickHouseRewards.lua`
+
+The Trick House loop for all eight levels. Each level walks in from Route 110, finds the Trick
+Master at that level's hiding spot (desk, tree, dresser, window, planter, cupboard, window,
+cushion) with real input, watches him leave, opens the scroll door and enters that level's puzzle
+room. The puzzle itself is skipped by warping onto the end room's arrival tile; the Trick Master is
+talked to for the reward, and the player walks out through the corridor and the front door, so
+every entrance state comes from the game's own scripts. Level 1 is taken with a full Items pocket:
+the Rare Candy must wait (`VAR_TRICK_HOUSE_PRIZE_PICKUP`) and the Trick Master must hand it over at
+the entrance once there is room. Level 8 takes the RED TENT. Measured **89/89**; no defect found.
+### `MirageTowerCollapse.lua`
+
+Mirage Tower's collapse with a follower out. The player talks to the Root Fossil on 4F, answers
+YES and mashes A/B through the ceiling crumble, the warp to Route 111, the fall, the tower's
+disintegration and the fossil message. The fossil must be in the bag, the fossil flags and
+`VAR_MIRAGE_TOWER_STATE` must advance, the player must land on (19,59) with control, the follower
+must never stand visible while the player is hidden and must come back beside them after a step,
+and re-entering Route 111 must leave the tower gone (state 3). Measured **14/14**; no defect found.
+### `HoennRegiPuzzles.lua`
+
+The Regi chain with real input. The Sealed Chamber's back wall is read with the wrong party order
+(nothing opens) and then with Wailord first and Relicanth last (the tombs open). In the Desert
+Ruins Rock Smash, and in the Ancient Tomb Flash, is picked from the field party menu, first one
+tile off the braille spot (nothing opens) and then on it (the inner wall opens). The player walks
+through, talks to the Regi and runs from the battle by reading the action cursor: the Regi must fly
+away with its defeated flag clear and be back when the tomb is entered again. Measured **28/28**;
+no defect found.
+### `AbandonedShipScanner.lua`
+
+The Abandoned Ship's Storage Key and Capt. Stern's Scanner trade. The storage door is tried
+without the key and then with it: the key is used up, the door stays unlocked after the map
+reloads, and the player walks into the storage room. At the Slateport harbor Stern is offered the
+Scanner with a full Items pocket (refused, Scanner kept), then with room (DEEP SEA TOOTH received,
+Scanner gone), then talked to again (nothing traded twice). Measured **13/13**; no defect found.
+### `AlteringCaveResidents.lua`
+
+Stages each Mystery Gift encounter index and the fallback, examines the rock at each cave entrance, and uses Sweet Scent to identify the resident in battle.
+
+### `CinnabarFerryMooring.lua`
+
+After Bill’s first trip, the suite walks across the dock in both directions with neither pass, the Tri-Pass alone, and the Rainbow Pass alone. It counts every active and visible Seagallop and checks the original Cinnabar object identity at the berth on each map. A constructed pre-dock save places the hidden ferry template at its original (23,7) coordinates with the Tri-Pass in the bag. The suite saves in-game, reboots, and checks the restored mooring immediately after Continue.
+
+### `CinnabarFossilNeedsFossil.lua`
+
+The Cinnabar Lab scientist must revive only a fossil the player still carries. `I_KEY_FOSSILS` is
+`GEN_LATEST`, so the Helix Fossil, Dome Fossil and Old Amber are Items-pocket goods a mart buys, and
+the Ruins of Alph lab revives them from the bag. The Cinnabar script came from pokefirered and chose
+what to offer from Mt. Moon's and the Pewter Museum's "got it" flags, so a sold fossil (or one
+already revived at Alph) was still offered, `removeitem` failed silently and the Pokemon came back
+anyway. The suite seeds Mt. Moon's result (an injected `setflag FLAG_GOT_HELIX_FOSSIL` and `additem`),
+sells the fossil at the Cinnabar Mart with real input, then asks the scientist, leaves the room and
+asks again. **Oracle:** no revival starts (revive state 0), `FLAG_REVIVED_HELIX` stays clear and the
+party stays empty. Control: an Old Amber in the bag is still taken, and after the leave-and-return
+Aerodactyl joins. The scientist wanders, so the suite talks to him only when he stands next to the
+player (his object, local id 2, not the follower). **Discrimination:** unfixed 18/20 (revive state 1;
+party 0 -> 1 with `FLAG_REVIVED_HELIX` set), fixed 20/20.
+### `PcOwnerName.lua`
+
+The storage PC's owner name in all three regions. Each region keeps its source game's owner and
+unlock: Lanette in Hoenn (`FLAG_SYS_PC_LANETTE`), Bill in Johto (`FLAG_SYS_PC_BILL`, set when he
+leaves the Ecruteak Pokemon Center) and Bill in Kanto (FireRed names his PC in the script that hands
+over the S.S. Ticket, so `FLAG_GOT_SS_TICKET`). Every unlock is the region's own script with real
+input: Ecruteak Bill, Sea Cottage Bill (with the flags the cell separator cutscene leaves) and
+Lanette in her house. At Pokemon Center PCs in all three regions, before and after each unlock, the
+menu is opened with real input, "Accessed ...'s PC." is read from `gStringVar4`, and the menu's first
+row is fingerprinted from the window tile data; each name must keep one fingerprint. With a full
+party, the Celadon Eevee gift line (`gStringVar4`) and a Master Ball catch of a wild Pidgey (battle
+text) must name Bill's PC. Measured **28/28**, and **21/28** before the fix: Johto said SOMEONE'S
+PC after Bill, Kanto's Bill set Lanette's flag so Hoenn said LANETTE'S PC, the Kanto gift said
+LANETTE'S PC, and the Johto access line said LANETTE's while its menu row said BILL'S.
+### `FrontierFacilityStress.lua`
+
+Full Lv. 50 singles challenges at the Battle Arena, Palace and Dome with real input, on the shared
+driver `frontier_facility.lua`. Each case starts from one post-boot savestate with four Pokemon
+(Charizard leads and follows), walks to the singles attendant and takes the challenge through the
+real menus, party pick and save; battles are won on the real move menu with the opponents held at
+1 HP. The Dome picks two Pokemon before each round and opens the tourney tree once. A Rest after the
+first win must save and return to the title, and Continue must land in the lobby with the challenge
+paused; the challenge then runs to the end. The player must end in the lobby with control, the
+party byte-identical to the one that entered, the frontier status cleared, the win streak at 7 (1
+for the Dome), the first Battle Point award (Arena 1, Palace 4, Dome 1) added and the follower
+walking behind again. A soft reset on the Dome tourney tree with no save must come back to the
+"didn't save" ending: streak 0, status cleared, party unchanged, no BP. Measured **45/45**; no
+defect found. `--env PW_CASE=<text>` runs matching cases.
+### `FactoryRentalStress.lua`
+
+The Battle Factory on the `FrontierFacilityStress` driver (split out for the 300,000-frame cap).
+The rental screen rents the first three Pokemon, the first win is followed by a Rest, Continue and
+a swap of the first rental for the opponent's first Pokemon, and all seven battles are won. Three
+rentals must replace the party, the swap must change the first party slot by the next battle, and
+the challenge must end with the party byte-identical, streak 7, 3 BP and the follower back. A soft
+reset on the swap screen with no save must end the streak with the party restored and no BP.
+Measured **26/26**; no defect found.
+### `FactoryModesStress.lua`
+
+The Battle Factory's other modes on the `FrontierFacilityStress` driver: a Lv. 50 doubles challenge
+that answers NO to every swap offer until the one before the seventh battle, and an Open Level
+singles challenge with a Rest and Continue after the first win. Both rent three Pokemon and win all
+seven battles with real input (the driver now steers both of the player's battlers in a double).
+Each must end in the lobby with the party byte-identical, the frontier status cleared, the mode's
+own streak at 7 (doubles `factoryWinStreaks[1][0]`, Open `[0][1]`), its first Battle Point award
+(doubles 4, singles 3) and the follower back; the doubles swap must land after battle 6 and change
+the first party slot by battle 7. Measured **27/27**; no defect found.
+
+### `ArenaJudgeStress.lua`
+
+Battle Arena Lv. 50 challenges on the `FrontierFacilityStress` driver where matchups run their
+three turns to the referee. In judge mode every battler is held at full HP instead of putting the
+foes at 1 HP, so Mind, Skill and Body decide; the judgments fall where the AI and the referee put
+them, and the challenge ends at the first lost battle or the seventh win. The second case runs at
+Instant text speed. The third (`judge = "weak"`) holds only the foes, so the player's Pokemon take
+damage, lose judgments, faint and are replaced through the in-battle party screen. Judgments are
+counted from `gBattlescriptCurrInstr` inside `BattleScript_ArenaDoJudgment` and its two losing
+branches, and the judgment window and the text box after `erasearenareftextbox` are screenshotted.
+Each case must end in the lobby with the party byte-identical, the status cleared, the streak equal
+to the battles won, Battle Points only for a won challenge, the follower back, and at least one
+judgment per battle on average. Measured **29/29** (one run: 7 wins with 12 judgments and 4 draws;
+7 wins at Instant text; a weak run of 3 wins, one lost judgment, then a lost battle); no defect
+found, and the screenshots show the SwSh referee box and the restored battle box intact.
+`PW_FRAME=<0..19>` (read by `frontier_facility.lua`) sets the Options frame before the challenge and
+compares the referee's judgment frame with that frame's art; frames 0 and 7 at Instant text, 12/12
+each.
+
+### `FrontierFollowerChoice.lua`
+
+The Pokemon the player chose with the party menu's Follow must still follow after a Battle Arena or
+Battle Factory challenge. `SaveBlock2.followerSlot` names a party slot and `GetFollowerSlot` tracks
+the chosen Pokemon's identity, but it treated the Frontier's stand-in party (the three entered
+Pokemon, or the rentals) as the real one: the chosen Pokemon was missing from it, so the choice was
+cleared, and the lobby's restored party then followed its lead. Setup writes `followerSlot = 4`
+(Pikachu, as after a Continue) on the shared driver's base party; the challenge enters Charizard,
+Blastoise and Venusaur (or rents three), wins one battle and retires through the real menus.
+After the lobby restores the party, Pikachu must walk behind the player and `followerSlot` must
+still be 4. Measured **15/19** unfixed (both cases: Charizard follows, `followerSlot=0`) and
+**19/19** fixed.
+
+### `PikeFollowerChoice.lua`
+
+The same follower choice through Battle Pike challenges, on the shared driver `pike_challenge.lua`
+(see `PikeChallengeStress.lua`). `open_follower` does not enter the chosen Pikachu, so it is missing
+from the party for the whole Open Level challenge. `pause_resume` picks Pikachu first, so the
+stand-in party holds it in slot 1 and `GetFollowerSlot` moved the index there; after the second room
+the three-path attendant's save and quit loads the real party and writes it, and the saved index
+then named the real party's slot 1. Continue must resume the challenge in the three-path room with
+the paused save holding all six Pokemon. Both cases then play all seven rooms and must end with
+Pikachu following and `followerSlot` back at 4. Measured **24/28** unfixed (`open_follower`:
+`followerSlot=0`; `pause_resume`: `followerSlot=1`, Charizard follows) and **28/28** fixed. A tamper
+build without `SyncFollowerSlotForSave` fails only `pause_resume` (26/28).
+
+### `PikeChallengeStress.lua`
+
+Full Battle Pike challenges with real input, on the shared driver `pike_challenge.lua`. Setup gives
+six distinct Lv. 50 Pokemon with distinct held items on the entered three (Leftovers, Quick Claw,
+Shell Bell, and a Lum Berry on the fourth). Each case takes the challenge at the lobby attendant
+(party screen steered by `gPartyMenu.slotId`, save), then walks a seeded door in each three-path
+room by a breadth-first path over the layout walls and the live object tiles, and lets each room's
+own script run: single, double and hard battles, the full and partial heal rooms (the partial one is
+talked to), the status room, the wild grass and the Pike Queen. The entry rows whose coord events
+turn the player back are walkable only before the room is entered, and the field counts as free
+when the script context is not running (a grass battle leaves it waiting). Battles are won on the
+real move menu with the foes at 1 HP. `lv50_doors` plays seven rooms; `queen` starts from the streak
+one won challenge leaves (14, streak flag set), so the seventh room is Lucy's; `reset_in_room` soft
+resets with no save after the second room, with the chosen follower entered second. A played-out
+case must end in the lobby with control, seven rooms played, the party byte-identical (held items
+included), the status cleared, the streak up by 14, the record and total updated, the award added
+(1 BP, or 11 with the Queen) and the follower back; the Queen must give the silver symbol. The reset
+must Continue in the lobby, whose attendant ends the challenge as unsaved: party byte-identical,
+streak 0, record, total and Battle Points unchanged, and the chosen follower still chosen.
+Measured **38/38**; no defect found. `--env PW_PIKE_SEED=<n>` reseeds the doors and `--env PW_PIKE_TRACE=1` logs the field
+state every 2,000 frames.
+
+### `HofDexNumbers.lua`
+
+The "No." line in both Hall of Fame PC viewers. The National Pokedex is switched on by the special
+the professors' scripts run. Two records come from real Kanto inductions with a one-Pokemon team,
+Wobbuffet (no Kanto dex number) and then Nidoqueen. Each record is viewed at the Viridian PC (Kanto
+viewer, `hall_of_fame_frlg.c`) and the Oldale PC (Emerald viewer, `hall_of_fame.c`) with real
+input, and the "No." line is read from window 0's tile data as a colour-blind pixel mask at the same
+screen position. Both viewers must draw the same pixels for one record, and the records must
+differ. Before the fix the Kanto viewer printed three digits ("No. 202") where the Emerald viewer
+and the Pokedex print four ("No. 0202"): **17/19** unfixed, **19/19** fixed.
+### `KurtBallFullBag.lua`
+
+Kurt's BALL making with a full POKé BALLS pocket. Setup puts Azalea past the Slowpoke Well
+(`VAR_AZALEA_TOWN_STATE` 4, the crafting Kurt shown), gives five Pecha Berries and fills the 16-slot
+pocket in RAM with 16 ball types that are not a Love Ball. Talking to Kurt and picking LOVE BALL is
+real input, and every line he prints is read from `gStringVar4`. With the pocket full he must say
+the bag has no room before he starts, never "I'll get started" or "I just finished your BALL", and
+keep the berries. With one slot freed the same talk must turn five berries into five Love Balls.
+Before the fix he hammered, said he had finished the BALL, and then "The BAG is full": **7/10**
+unfixed, **10/10** fixed.
+### `KantoTutorRepeatPrompt.lua`
+
+A Kanto move tutor that teaches again must not warn that its move can be learned only once.
+`I_REUSABLE_TMS` is `TRUE`, so `move_tutors_frlg.inc` compiled out the fifteen FRLG tutors' "taught"
+flags and each tutor offered its move on every visit, yet each still asked "This move can be learned
+only once. Is that okay?" before the party menu. The warning was compiled out with the flags, and
+later every tutor became reusable by rule: the flag gates and the warning are gone from the source,
+and Cape Brink's ultimate-move tutor teaches again as well (see `HoennTutorRepeat.lua`).
+The suite gives two level 5 Mew, enters the Pewter Museum by its back door and asks the Seismic
+Toss tutor twice with real input, answering YES to every Yes/No box and picking the other Mew the
+second time. **Oracle:** each visit raises exactly one Yes/No box (`Task_HandleYesNoInput` going
+live) before the party menu, and both Mew learn Seismic Toss. **Discrimination:** unfixed 7/9
+(`boxes=2` on both visits; the screenshots show the warning), fixed 9/9.
+### `HoennTutorRepeat.lua`
+
+A Hoenn move tutor must teach its move again, with no "learned only once" warning. Emerald's
+`move_tutor` macro set a `FLAG_MOVE_TUTOR_TAUGHT_*` flag after the first lesson, asked "This move can
+be learned only once. Is that okay?" first, and on every later visit jumped straight to the farewell
+line. Every tutor in all three regions is now reusable; `ValidateConfigRules.py` fails on a
+one-time tutor line or a flag that a lesson sets and the offer tests. The suite gives two level 5
+Mew, sets the region to Hoenn, stands before the Verdanturf Pokemon Center Fury Cutter tutor and
+asks him twice with real input, answering YES to every Yes/No box and picking the other Mew in the
+storage chooser the second time. **Oracle:** each visit raises exactly one Yes/No box before the
+chooser opens, and both Mew learn Fury Cutter. **Discrimination:** unfixed 6/10 (`boxes=2` on the
+first visit; on the second no box, no chooser and the second Mew never learns), fixed 10/10.
+### `MartEvoStock.lua`
+
+The marts that stocked evolution items must not sell one that evolves nothing obtainable. Gen 4+
+families are stripped, so 37 evolution items (Dusk Stone, Electirizer, Oval Stone, the Galarica and
+Sweet items and more) evolve no species the player can own, yet Celadon Dept. Store 4F, Lilycove
+Dept. Store 2F, the Mahogany shop and the Hub Battle Depot sold them. `ValidateDeadEvoItems.py`
+derives the dead list from the species table and fails on a mart that sells one; this suite reads the
+stock the game shows. For each mart it stands at the clerk's counter, presses A until the shop opens
+and reads `sMartInfo`'s item list (Mahogany needs `VAR_MAHOGANY_TOWN_STATE` 14, which the Rocket
+hideout leaves). **Oracle:** no dead item is for sale, while the Fire Stone, the Linking Cord and,
+where it was sold, the Razor Claw (kept for its held critical-hit boost) still are.
+**Discrimination:** unfixed 12/16 (24, 24, 28 and 4 dead items for sale), fixed 16/16.
+
+[`ValidateEvoRoutes.py`](../ValidateEvoRoutes.py) (in `validate-host.py`) requires every evolution
+between two obtainable species to have a route this world can satisfy: no link trade, every region a
+condition names is Kanto, Johto or Hoenn (the Hub and the Frontier report one of the three), every
+named map, map section and weather exists, every named party species is obtainable, and every item the
+route needs is sold, hidden, given or held by a wild Pokemon somewhere (item aliases such as
+`ITEM_UP_GRADE` resolved). It lists the routes that depend on the clock, a place or the region (today
+only five `IF_NOT_REGION` Alola, Galar and Hisui rows, true everywhere here) and tabulates each
+evolution item's shops per region. On master it finds 184 evolutions over 205 routes and 15 items, all
+satisfiable. Changing Pikachu's Thunder Stone row to `IF_REGION, REGION_ALOLA` makes it fail.
+### `TmAdviceReusable.lua`
+
+TM advice must match reusable TMs. `I_REUSABLE_TMS` is `TRUE`, so every TM keeps teaching its move,
+yet three explanations still called a TM single-use: Brock's TM39 speech ("A TM is good for only one
+use"), Roxanne's Rock Tomb speech ("a TM can be used only once") and the Route 104 boy who gives
+the Bullet Seed TM ("good only for one-time use ... Once you use it, it's gone."). All three now say
+a TM never wears out. The suite drives the Route 104 boy with real input: the first talk gives the
+TM, the second prints his advice. **Oracle:** the advice, decoded from `gStringVar4` (where the field
+message is expanded), names the TECHNICAL MACHINE and neither calls it one-time nor says it is gone.
+**Discrimination:** unfixed 4/6 (the old line quoted in both failures), fixed 6/6. Brock's and
+Roxanne's new lines were rendered with an injected `msgbox` and checked by eye for fit.
+### `FrontierRecordedBattle.lua`
+
+A Battle Frontier battle recorded on the Frontier Pass must play back with the Pokemon that fought.
+The lobby's "record your last match" prompt comes after the facility has put the player's party back
+and cleared the opponent's, and `MoveRecordedBattleToSaveData` copied the live `gParties`, so the
+record held the player's own party in its own order and an empty opponent party. The suite takes the
+Battle Arena Lv. 50 challenge with real input, picking Venusaur, Blastoise, Charizard (the party
+leads with Charizard); six battles are won with the opponents held at 1 HP and the seventh is fought
+straight so its record replays faithfully. Both leads and their max HP are noted at the seventh
+battle's start and the prompt is answered Yes. The Frontier Pass is opened from the Start menu, the
+cursor moved onto Battle Record and the record played: both leads must match, and playback must
+return to the pass. Measured **11/11** fixed and **9/11** on the unfixed ROM (playback led with
+Charizard against species 0 with 0 HP).
+
+The suite also compares both sides' HP, species and battle outcome throughout playback.
+Pass `--env PW_CASE=palace` to compare autonomous move choices and inability-to-move flags.
+Pass `--env PW_CASE=factory` to trade the first rental for the first opponent and record the
+second battle. The Factory case compares both trainers' chosen moves on every turn.
+
+Stress pass 8 added cases for the turn-seeded recordings (`ce646ce30b`). Every case also leaves the
+pass for the field and checks the party bytes against the ones from before playback. On the fixed ROM
+the earlier cases still pass: Arena **15/15**, Palace **16/16**, Factory **16/16**.
+
+- `tower`: the first Battle Tower singles battle. The lobby's record prompt is saved as a savestate
+  and replayed with a soft reset 0, 1, 2, 4, 8, 16, 40 and 90 frames after Yes and with two seeded
+  mashes; each Continue must land in a walkable lobby. Playback is mashed with every button but B,
+  then watched again and quit with B after two turns. **26/26** fixed.
+- `dome`: the first round of a Battle Dome tourney. **15/15** fixed.
+- `encore`: Battle Tower doubles. Clefable Encores its ally Jolteon on turn 1; on turn 2 Clefable's
+  action menu is cancelled with B after Jolteon chose. Gen 5+ Encore still sends Jolteon through
+  move and target selection, so three bytes were recorded, but the partner cancel cleared one. The
+  record shifted by two bytes and playback quit on turn 3. Measured **13/17** on master
+  (`turn 2 cancel: Jolteon's record 6 -> 5 bytes`), **17/17** fixed.
+- `seminar`: Tower singles led by Snorlax, whose Body Slam is not very effective against the
+  default seed's Geodude. The effectiveness message makes Battle TV's seminar estimate four damage
+  calcs; `CalculateMoveDamage` rolled a crit for each one (and could roll the endure check), but
+  only the live player controller updates TV data, so the recording spent four RNG values playback
+  never did. Geodude's damage roll that turn differed (Snorlax at 125 HP recorded, 97 replayed) and
+  playback quit. Measured **13/15** on master, **15/15** fixed.
+- `batonpass`: the seminar battle with the opponent's lead rewritten during the battle transition
+  to know only Baton Pass, so the trainer AI picks a replacement mid-turn after Snorlax moved.
+  **15/15** fixed.
+- `batonslow`: the same, but Snorlax uses Vital Throw (priority -1), so Geodude's Baton Pass and the
+  AI's replacement choice come first. The live opponent controller's `GetMostSuitableMonToSwitchInto`
+  and `SetBattlerAiData` draw battle RNG (`AI_DecideKnownAbilityForTurn`, `RandomRollDmg`, found
+  with a GDB watchpoint on `gRngValue`), but playback replays the choice from the record without
+  the AI, so Vital Throw's damage roll differed (Taillow at 44 HP recorded, 39 replayed). Measured
+  **14/15** with the encore and seminar fixes only, **15/15** fixed.
+- `overflow`: Tower singles at Instant text with the battle scene off. Battle 1 is recorded from the
+  battle room's Record option. Battle 2 is stretched past the 388-byte buffer with both sides' HP
+  held, a cancelled move menu every turn, a cancelled switch every sixth turn and a real switch every
+  eleventh, then finished with the foes held at 1 HP. Every cancel must remove exactly one byte (stored
+  or dropped), the battle room must drop its Record option, the lobby must not offer a record, and
+  the pass must still play battle 1 turn for turn. A held foe can still KO a held Pokemon in one hit,
+  so battle 2 may be lost; the room check is then skipped and logged. Fixed ROM: **19/19** (record
+  full on turn 134, 149 cancels, battle 2 won, room menu Go On/Rest/Retire). On `3557e2bab6`, before
+  `ce646ce30b`, the revision before this one's party-menu handling scored **10/19**: the room
+  offered Record, the lobby offered it, the overflowed record replaced battle 1's, and its playback
+  stopped on `battle_script_commands.c:4995` (`IsValidSwitchIn`).
+- `legacy`: continues a save whose Palace record was made by the ROM before turn seeding
+  (`fixtures/palace_legacy_record.srm`) and plays it. The fixture was recorded by this suite's
+  `palace` case on `3557e2bab6`, whose own playback already drifted from the battle and quit after
+  turn 5; the turn trace and Palace choices must match that playback exactly (**5/5** fixed). Run it with
+  `mgba-run.sh test/overworld/lua/FrontierRecordedBattle.lua pokemonworld.gba
+  test/overworld/lua/fixtures/palace_legacy_record.srm --env PW_CASE=legacy`.
+- `multi`: Battle Tower multi beside partner 5 from the partner room, the suite's first recording
+  with an AI partner. Playback replays the partner (battler 2) from the record, while the recording
+  runs the partner AI live. During the battle transition the partner's lead is rewritten to know
+  only Baton Pass and hold a Lum Berry (without it, Duskull's Confuse Ray made the pass fail until
+  turn 3), so on turn 1 the partner's AI chooses the Pokemon it passes to in the middle of the turn.
+  Snorlax's turn 1 Vital Throw (priority -1) is aimed at the partner's slot; Snorlax then fights the
+  foes and takes its next move when one is refused (Disable, no PP). `PlayerPartnerHandleChoosePokemon`
+  runs `GetMostSuitableMonToSwitchInto`, whose switch-in damage simulation rolls `RandomRollDmg` on the
+  battle RNG, so the rest of turn 1 rolled differently in the battle and in the replay. Measured on
+  rec8 without the partner fix **16/19**: at turn 2 the battle had Snorlax at 201 HP and Wooper at 148,
+  the replay Snorlax at 227 and Wooper at 89 (Vital Throw's 59), and playback quit after turn 5.
+  **19/19** fixed. At `PW_TEXT=3` the challenge draws another battle (Hoothoot passing to Hoppip):
+  rec8 **16/19** (Hoppip at 35 HP recorded, 55 replayed), fixed **19/19**. The battle also covers
+  the partner's second choice (Spheal back in for Wooper on turn 2) and both opponents' replacements.
+  Faint replacements run at `ENDTURN_FAINTED_MON_ACTIONS`, after every end-turn effect, so the
+  partner's draws there reach only a replacement's switch-in ability.
+
+### `KantoPropsStress.lua`
+
+Kanto story props with a level 50 Venusaur follower out, real input after the setup warps. **Draw
+order:** the follower walks a seeded 60-step path in the Cape Brink house and three Three Island
+houses; every frame the engine's OAM sort key (`sprite.c` `BuildOamBuffer`: priority, subpriority,
+159 minus the top y, sprite index) is rebuilt for the player and the follower, and the follower may
+sort in front only when its feet are not above the player's (12,152 frames). A follower directly
+south of the player covers the player's legs, which is correct depth, not a defect. **Celadon
+elevator:** every floor in a scrambled order, with A, B, Start, Select, L, R and the D-pad spammed
+until the ride hands control back; the dynamic warp must open on the chosen floor. **S.S. Anne
+departure:** from `VAR_MAP_SCENE_VERMILION_CITY` 1 (the captain's state) the cutscene runs, the player
+lands in Vermilion and walks, and the follower comes back out beside the player. **Silph Co. 5F**
+after Giovanni (`FLAG_HIDE_SILPH_ROCKETS`): the Card Key opens door 1, the player saves beyond it,
+soft resets and continues, walks back through, opens door 2 and takes the west pad to 3F, where the
+follower comes out beside the player. Measured **68/68**; no defect found. Control:
+`--env PW_TAMPER_SUBPRIORITY=1` zeroes the follower's subpriority each frame, the follower visibly
+draws over the player's shoulder and a resident, and the draw-order check fails (3,352 frames, 67/68).
+
+### `BikeShopsAcrossRegions.lua`
+
+Rydel's Cycles in Mauville and the Goldenrod bike shop share `FLAG_RECEIVED_BIKE`, so one shop bike
+across Hoenn and Johto is the rule: Rydel swaps the bike the player holds and the Goldenrod clerk
+gives nothing to a player who has one. Goldenrod's first-visit setup cleared that flag with the rest
+of its HnS reset list. The suite talks to Rydel for the Mach Bike and again to switch it for the Acro
+Bike, walks into Goldenrod for the first time, talks to the Goldenrod clerk, then to Rydel, and reads
+the Bag after each talk (quantities decoded with the encryption key). **Oracle:** the flag survives
+the Goldenrod visit and the Bag never holds more than one bike. **Discrimination:** unfixed 16/18
+(flag cleared; the clerk gives a Mach Bike beside the Acro Bike), fixed 18/18.
+### `CyclingRoadAnyBike.lua`
+
+Kanto's Cycling Road gates (Route 16 north entrance and Route 18 east entrance) let only
+`FLAG_GOT_BICYCLE` through, so a player carrying a Mach or Acro Bike from Hoenn or Johto in the shared
+Bag was stopped as a pedestrian. With only a Mach Bike (Route 16 gate), only an Acro Bike (Route 18
+gate) and no bike (Route 16 gate), the suite walks west across each gate on foot. **Oracle:** with a
+bike the player reaches the road on that bike (`gPlayerAvatar` Mach or Acro flag); with none the guard
+still turns them back. **Discrimination:** unfixed 6/10 (both bike owners stopped at the counter),
+fixed 10/10. Screenshots show the Mach and Acro riders on Routes 16 and 18.
+
+### `PokegearKeepsHoennPokenav.lua`
+
+Johto's mother gave the PokeGear by setting `FLAG_RECEIVED_POKENAV`, Hoenn's flag for Devon's PokeNav
+scene. Every Hoenn Pokemon Center then ran `Common_EventScript_UpdateBrineyLocation` early, and the
+next Hoenn arrival docked Mr. Briney and Peeko at the cottage while Peeko was still missing. The suite
+crosses the hub's Johto gate, gets out of bed, sets the wall clock and walks downstairs for the
+mother's scene; then, with the first Hoenn badge and a party, enters the Rustboro Pokemon Center,
+leaves by Hub Pass and comes back through the Hoenn gate (team prompt: keep the party), and visits the
+cottage. **Oracle:** the PokeGear works (`FLAG_SYS_POKENAV_GET`), `FLAG_RECEIVED_POKENAV` stays clear,
+`VAR_BRINEY_LOCATION` stays 0, and the cottage holds nobody but the player. **Discrimination:** unfixed
+14/18 (Briney's shore recorded as 1, Briney and Peeko home at (2,6) and (6,3)), fixed 18/18.
+### `SkyCharmMahoganySetup.lua`
+
+Mahogany Town's first-visit setup (`MahoganyTown_EventScript_TownTrigger`: Lake of Rage Lance, the Rocket
+hideout and Dragon's Den actors, Blackthorn's story state) ran only from coord events on Route 42's
+east edge. The Sky Charm, unlocked in Johto at the sixth badge with Mahogany the next gym, flies over
+coord events. With Johto badges 1 to 6 and the Sky Charm registered, the suite takes off outside Mt.
+Mortar's east door on Route 42, flies east into Mahogany, lands at (10,9), then warps to the Lake of
+Rage. **Oracle:** `VAR_MAHOGANY_TOWN_STATE` reaches 1, `FLAG_VISITED_MAHOGANY_TOWN`,
+`FLAG_HIDE_LAKE_OF_RAGE_LANCE` and `FLAG_HIDE_DRAGONS_DEN_CAVERN_LANCE` are set, `VAR_BLACKTHORN_CITY_STATE`
+reaches 1, and no object stands on Lance's tiles (30,37)/(31,37). **Discrimination:** unfixed 6/12
+(state 0, Lance and his Dragonite spawned at the lake), fixed 12/12.
+
+### `LotteryCountersPerRegion.lua`
+
+The Goldenrod Radio Tower lottery reused Lilycove's `FLAG_DAILY_PICKED_LOTO_TICKET` and its held-prize
+vars `VAR_POKELOT_PRIZE_ITEM`/`_PLACE`, so a draw in one region closed the other counter for the day
+and a prize held for a full Bag in one was handed out by the other. The suite talks to the Radio Tower
+clerk and draws (Yes), then talks to the Lilycove clerk. **Oracle:** the Radio Tower draw leaves
+Lilycove's flag clear, and the Lilycove clerk still offers a draw (a Yes/No prompt appears) and records
+it. **Discrimination:** unfixed 6/8 (Lilycove answers "come back tomorrow"), fixed 8/8.
+### `SkyCharmLockedGymDoors.lua`
+
+Cinnabar's and Viridian's gym doors are locked only by a coord trigger on the tile in front of them
+(the Secret Key at Cinnabar, the seventh badge at Viridian). The Sky Charm, unlocked in Kanto at the
+third badge, skips coord events while airborne and could land on that tile, so one press of Up walked
+into the gym. `CanLandOverworldFlight` now refuses a tile whose coord script would start on a step
+there (`IsCoordScriptPendingAt`, which runs nothing). With Kanto's third badge and the Sky Charm
+registered, the suite flies to each lock tile and presses Select, then lands beside it (south at
+Cinnabar, west at Viridian, whose south tile is a ledge) and walks in. **Oracle:** the landing on the
+lock tile is refused (still flying), and walking in never reaches the gym map. **Discrimination:**
+unfixed 6/10 (landed on both lock tiles and walked into Cinnabar Gym and Viridian Gym), fixed 12/12.
+`SkyCharmLanding` 10/10, `SkyCharmBikeAloft` 19/19 and `SkyCharmMahoganySetup` 12/12 on the fixed ROM.
+### `HeldItemTradeEvolution.lua`
+
+The trade evolutions that need a held item must work from the Bag. Link trade is compiled out and
+the stores sell the Metal Coat, King's Rock, Dragon Scale, Up-Grade and both Deep Sea items to be
+used like stones, but `I_USE_EVO_HELD_ITEMS_FROM_BAG` left them on `ItemUseOutOfBattle_CannotUse`.
+Eight cases (Scyther and Onix with a Metal Coat, Seadra, Porygon, Slowpoke and Poliwhirl, Clamperl
+with each Deep Sea item) give the base species through the debug Give menu and one item, then open
+the Bag, pick Use and the party slot and drive the evolution with A; Kadabra with a Linking Cord is
+the control. Each must arm an evolution-stone use, evolve into its trade evolution and spend the
+item. Measured **13/45** on the unfixed ROM (Use printed Dad's advice; only the control evolved)
+and **45/45** fixed. `--env PW_EVO_ONLY=<text>` runs matching cases.
+### `SageLiAfterHoennFlash.lua`
+
+HM Flash is one item in the shared Bag, so `FLAG_RECEIVED_HM_FLASH` is one per world (Granite Cave in
+Hoenn, Sprout Tower in Johto). Sprout Tower's Sage Li checked that flag before his battle, so a player
+who already had Flash from Hoenn got his after-battle line and never fought him. The suite sets the
+flag as Granite Cave leaves it, gives a level 50 party member, debug-warps to (11,4) in front of Li,
+faces him and presses A. **Oracle:** a trainer battle starts (`gBattlersCount` > 0 with
+`BATTLE_TYPE_TRAINER`). **Discrimination:** unfixed 1/2 (no battle), fixed 2/2.
+### `BadgeSpeechRules.lua`
+
+Badge speeches must state this build's badge rules: `B_BADGE_BOOST` is `GEN_LATEST`, so no badge
+raises a stat, and `GetAttackerObedienceForAction` raises the obedience cap by 10 with every badge of
+the active region. The Cerulean badge describer is talked to four times with real input and its
+BOULDER, THUNDER, SOUL and VOLCANO rows must quote obedience up to level 20, 40, 60 and 80 and no
+stat; Roxanne is talked to and battled (the win is forced once the battle starts, her gym trainers'
+flags are set) and her STONE BADGE speech must quote level 20 and no ATTACK boost. Text is read
+from `gStringVar4`. Measured **11/21** on the unfixed ROM (every row promised a stat boost) and
+**21/21** fixed. `ValidateConfigRules.py` covers the other leaders' lines.
+### `DiplomaRegionName.lua`
+
+The Pokedex diploma must name the Pokedex of the region that awards it. Celadon's game designer
+(Kanto, after `HasAllKantoMons`) and Lilycove's (Hoenn, after `HasAllHoennMons`) both call
+`Special_ShowDiploma`, and `DisplayDiplomaText` printed Emerald's "HOENN" for both; pokefirered prints
+"KANTO" there. Each designer is talked to with real input with every species caught but one from
+outside the region (Chikorita, Bulbasaur), so the region completes and the National Dex does not; the
+diploma text is read from `gStringVar4` and each diploma is shot, then a step proves control. Measured
+**9/10** on the unfixed ROM (Celadon certified a HOENN POKéDEX) and **10/10** fixed.
+`AuditEngineRegionText.py` lists the other engine strings that name a region.
+### `FieldPoisonText.lua`
+
+Field-poison advice must match `OW_POISON_DAMAGE` (`GEN_LATEST`: no damage outside battle). A party
+POKéMON is poisoned the way a battle leaves it and walks 40 steps in the Petalburg Mart with real
+input: its HP and poison must be unchanged. Then the Petalburg Mart man, the Vermilion Pokemon Center
+man (chased along his wander row) and the Cherrygrove Mart boy are talked to with real input; their
+lines, read from `gStringVar4`, must name poison and claim no HP loss or fainting while walking.
+Measured **13/16** on the unfixed ROM (all three said it) and **16/16** fixed. The Rustboro school
+notebook line is covered by `ValidateConfigRules.py`.
+### `HmTmRulesText.lua`
+
+The Rustboro Cutter's HM speech must match this build's move rules: TMs are reusable
+(`I_REUSABLE_TMS`) and a POKéMON that can learn CUT may use it untaught
+(`QOL_FIELD_MOVES_NO_TEACH`). The Cutter is talked to twice with real input (the HM gift, then the
+repeat explanation); the explanation, read from `gStringVar4`, must not say "unlike a TM" and must
+name "can learn CUT". Measured **4/8** on the unfixed ROM and **8/8** fixed. Route 14's Carter
+(HM moves "can't" be forgotten, against `P_CAN_FORGET_HIDDEN_MOVE`) has no warp to reach him;
+`ValidateConfigRules.py` covers his line.
+
+### `RibbonTitles.lua`
+
+Preview, cancel, equip, and clear an earned ribbon title in the party summary. A wild double battle checks both equipped titles, including a 12-character nickname with the Artist Ribbon.
+
+### `SummaryNoDynamaxRow.lua`
+
+Dynamax and Terastal are off in this Gen 1-3 game (`B_FLAG_DYNAMAX_BATTLE 0`, no Dynamax Band,
+Dynamax Candy, Max Soup or Tera Orb anywhere a player can reach), so the SwSh summary must not draw
+a "Dmax Lv." row, a Tera type badge or the Gigantamax icon. With real input the suite opens a
+Pokemon's summary from the Start menu party, from a PC box (Withdraw mode, Summary) and in the
+Rocket HQ multi battle with Lance, where it also scrolls onto his Dragonite. The player's party and
+the opened box carry the Gigantamax factor, seeded into their encrypted data. On each info page no
+sprite may sit visible at the Tera badge position; on the seeded Pokemon's info and skills pages none
+may sit at the Gigantamax icon position (114, 17); on each skills page BG2's tilemap row 11 must start with the
+Ability label (tiles `0x7B`-`0x7E` of `page_skills.bin`, not the Dmax label `0x84`-`0x87`) and the
+ability window must sit at tilemap row 11, directly under the stats. Measured **17/17**, and
+**6/17** with `SWSH_SUMMARY_SHOW_DYNAMAX_LEVEL` and `SWSH_SUMMARY_SHOW_TERA_TYPE` back on. With the
+Gigantamax checks: **25/25**, and **19/25** with `SWSH_SUMMARY_SHOW_GIGANTAMAX` back on (the icon on
+the party, box and multi info and skills pages).
+### `ExchangeCornerPurchases.lua`
+
+The Battle Frontier Exchange Service Corner at the edges, all four clerks with real input (the two
+side clerks across their side counters). From one savestate: 1 BP buys a Protein (1 BP) and 0 BP is
+refused with the list coming back; 47 BP is refused for Leftovers (48) and 48 BP buys it; a full Items
+pocket (debug Fill Pocket Items) refuses Leftovers, keeps the BP and ends the conversation; 16 BP buys
+a Kiss Poster and a full poster inventory refuses it the same way; 255 BP is refused for the Blastoise
+Doll (256) and 256 buys it. BP, bag counts and `gDecorationInventories` are the verdict. Measured
+**42/42**; no defect found.
+### `GymPuzzleSaveContinue.lua`
+
+Start-menu save, soft reset and Continue in the middle of gym puzzles. Continue runs ON_LOAD but not
+ON_TRANSITION, so state must come back from saved vars, flags and temp vars. Blackthorn: coord
+trigger 1 builds bridge 1, save, Continue, walk it, trigger 2 builds bridge 2, save, Continue, walk
+it. Vermilion: the first switch's trash can (`VAR_TEMP_0`) half-opens the beam, save, Continue, the
+second can (`VAR_TEMP_1`) opens both beams (the walk re-plans around trainers who stepped in).
+Cinnabar: quiz 1 answered Yes opens its door. Saffron: after a warp tile. Ecruteak: on the invisible
+floor. Goldenrod, Azalea, Olivine, Cianwood: a few steps in. Map, tile and puzzle metatiles must match
+across Continue. Trainer battles on the way are won by setting the foe's HP to 1. Measured **53/53**,
+and the Vermilion case 10/10 at seven RTC values (seven different switch pairs); no defect found.
+`--env PW_GYM=<name>` runs one gym.
+### `BoxRenameStress.lua`
+
+The SwSh PC box rename. An empty name (Backspace past the start, then OK) keeps `BOX1`; the Select
+page cycle returns to upper case; eight W's fill the name and the ninth A press saves exactly eight
+(screenshots of the title bar and the Jump view); four seeded mash sessions across the naming and
+storage screens leave all 14 names terminated within nine bytes; the names survive a Start-menu save,
+soft reset and Continue byte for byte. Measured **13/13**; no defect found.
+### `FrontierPassStress.lua`
+
+The Frontier Pass with five symbol states seeded through `FLAG_SYS_<FACILITY>_SILVER/GOLD` (none, all
+silver, all gold, mixed, gold without silver) and 0 to 9,999 BP. Each case opens the pass from the
+Start menu, zooms and flips the Trainer Card, zooms the Frontier map and walks its facility list both
+ways, points at Battle Record with no record, then mashes 2,500 seeded presses; the pass must return to
+the field with no crash. Hover descriptions, symbol placement and colours were checked by eye.
+Measured **11/11**; no defect found.
+### `MasterRankMuseum.lua`
+
+Manual (about 160 seconds, needs `--timeout 1200 --env PW_MAX_FRAMES=1500000`). A Master Rank win in
+all five contest categories through the real contest flow. Setup maxes a Milotic's conditions and
+sheen, gives it each category's Hyper ribbon (substructs re-encrypted with a fresh checksum) and leaves
+`FLAG_HIDE_LILYCOVE_MUSEUM_CURATOR` and `VAR_LILYCOVE_MUSEUM_2F_STATE` as following the 1F curator does.
+Each category: receptionist, Enter, Master Rank, category, Milotic, a different move each turn, accept
+the artist. A category is retried until a win scores the artist's 800 points; each must leave the
+Master ribbon and the painting flag. The museum 2F must then hang five different paintings and the
+curator must give the Glass Ornament. Measured **27/27**; no defect found.
+
+### `RelearnerFanfareMusic.lua`
+
+Teaching a move left the music paused, and the next door to a map with other music held the screen
+black forever. `LearnMove` (`src/chooseboxmon.c`) played the level-up fanfare and handed input back
+at once. `PlayFanfare` pauses the BGM, and `Task_Fanfare` resumes it 80 frames later. Forgetting a
+move for a second one inside those frames goes through the summary and back into the relearner, and
+`CB2_InitLearnMoveReturnFromSelectMove` calls `ResetTasks`. That killed `Task_Fanfare` and left the
+BGM paused. A door then waits in `FadeOutMapMusic` for a paused song to stop, so `Task_WarpAndLoadMap`
+never warps. Same-music doors un-pause it, which is why it hides indoors. `LearnMove` now holds until
+the fanfare ends, as Emerald's relearner did. With real input in Fallarbor below the Pokemon Center
+door the suite opens Start, POKeMON, the lead Charizard (three moves), Summary, the battle moves page
+and the relearner (Start). It teaches the first move, mashes A at Instant text through a second
+teach that forgets a move, backs out and walks into the Center. **Discrimination:** unfixed 9/11
+(BGM status `0x800001FF`, black screen at the Center door), fixed 11/11. Found by
+`InputSpamStress`'s dig mash at `PW_SPAM_BASE=1` on the stress-6 integ3 build.
+
+### `FanfareResetTasksMusic.lua`
+
+A fanfare cut short by a menu left the music paused, and the next door to a map with other music held
+the screen black forever. `PlayFanfare` pauses the BGM and `Task_Fanfare` resumes it when the fanfare
+ends, but every menu and field return calls `ResetTasks`, which killed the task. `RelearnerFanfareMusic`
+covers the one caller that handed control back early (#624); this suite covers the class at the sound
+layer. `MapMusicMain` (`src/sound.c`) now finishes the count of a fanfare whose task is gone and
+resumes the BGM itself. In Fallarbor below the Pokemon Center door a script plays the 710-frame
+`MUS_AWAKEN_LEGEND` fanfare and ends without `waitfanfare`, standing in for such a caller. With real
+input the suite opens Start and POKeMON (the party menu's init calls `ResetTasks`), backs out, waits
+out the fanfare and walks into the Center. **Discrimination:** unfixed 7/9 (BGM status `0x800001FF`,
+black screen at the Center door), fixed 9/9.
+
+### `BattleBgFloors.lua`
+
+Kanto Gym Leaders fought on the plain Gym building floor while Hoenn and Johto Leaders got the
+Leader stadium floor from #634. `GetBattleEnvironmentOverride` (`src/battle_bg.c`) picks
+`BATTLE_ENVIRONMENT_LEADER` from the opponent's trainer class and listed `TRAINER_CLASS_LEADER` and
+`TRAINER_CLASS_LEADER_JOHTO` but not `TRAINER_CLASS_LEADER_FRLG`, so Brock and the other Kanto
+Leaders fell through to the Gym map scene. The suite gives one Pokemon, warps beside Roxanne,
+Bugsy, Camper Liam and Brock, faces them and presses A, then reads BG palette banks 2-4 against the
+authored palette in ROM: the Leader stadium palette for each Leader, the Gym building palette for
+Liam as the control. Liam goes before Brock because beating Brock marks him beaten.
+**Discrimination:** unfixed 17/18 (Brock's field is `BuildingGym`), fixed 18/18.
+### `RelearnerPaymentRegions.lua`
+
+The Johto and Kanto move relearners charged for the wrong lessons. Blackthorn's relearner (one Heart
+Scale) and the Two Island Move Maniac (two Tiny Mushrooms or a Big Mushroom) came from decomps whose
+relearner zeroed `VAR_0x8004` on a give-up and put the number of relearnable moves in `VAR_0x8005`.
+This build's relearner reports the lesson in `VAR_RESULT`, leaves `VAR_0x8004` as the chosen party slot
+and sets `VAR_0x8005` nowhere. Giving up on any Pokemon but the first took the payment, a lesson for
+the first Pokemon was free and reopened the chooser, and a Pokemon with nothing to relearn opened an
+empty list that charged on the way out. Both scripts now set the level-up list, ask
+`Special_HasMoveToRelearn` and branch on `VAR_RESULT`, as Fallarbor's does; `ValidateConfigRules.py`
+fails on any script that tests `VAR_0x8004` after `TeachMoveRelearnerMove` or `VAR_0x8005` after
+`ChooseMonForMoveRelearner`. With real input in each house (two Charizard knowing three moves and a
+level 5 Magikarp) the suite gives up from the second Charizard's list, picks the Magikarp, then
+teaches the first Charizard a move. **Discrimination:** unfixed 13/25 (the give-up and the Magikarp
+each took a payment, the lesson was free in Blackthorn and unaffordable in Two Island), fixed 25/25.
+### `FanfareInterruptStress.lua`
+
+Coverage for #627 across the interruptions a player can cause. In Fallarbor below the Pokemon Center
+door a script plays the 710-frame `MUS_AWAKEN_LEGEND` fanfare and ends without `waitfanfare`, and the
+suite interrupts it with real input: walking straight into the door, the lead's Summary from the party
+menu, the Bag, a Save from the Start menu, a three-page message mashed with A and B, a wild battle
+started and fled, a debug warp away and back, and (after a save) a soft reset that continues. After
+each one the player walks into the Center, whose music differs from the town's. Each case fails on a
+crash screen, a door that never loads the Center, a BGM still paused once the fanfare's length has
+passed, the town's song still playing, or the fanfare's music player (`gMPlayInfo_SE2`, now exported
+by `GenLuaSymbols.py`) still playing. `PW_FANFARE_ONLY=<text>` runs matching cases. Measured
+**58/58**. With #627's `src/sound.c` change reverted, the Summary case stuck at the door with BGM
+status `0x800001FF` and the run stopped at **11/15**.
+
+### `FrontierTutorPayment.lua`
+
+The Battle Frontier move tutors must take Battle Points exactly when a move is learned. #628 made
+every tutor reusable; the Lounge 7 tutors already were, but no suite drove their payment. With real
+input at the left tutor (Soft-Boiled, 16 BP) the suite tries one point short (refused before the
+chooser), exactly 16 with B in the storage chooser, a Magikarp that cannot learn it, a four-move Mew
+that declines to forget a move, a one-move Mew that learns it (16 BP taken, once), and a second visit
+at 0 BP. Every way out but the lesson must leave the balance alone. Battle Points are written to
+`SaveBlock2` at the `frontier.battlePoints` offset from an `offsetof` probe (3768), which the suite
+first checks against the debug menu's Max Battle Points. Measured **17/17**; no defect found.
+### `BattleBgMultiIntro.lua`
+
+The Battle Tower multi battle beside an NPC partner opened with garbage: orange and white stripes
+over the player half and smeared platform pieces over the opponent half. `BattleIntroSlidePartner`
+draws its intro on BG1 and BG2 with char base 2, the Frontier background's tiles, from
+`gMultiBattleIntroBg_Opponent/Player_Tilemap`. Those tilemaps are crops of the building background
+tilemap (opponent: rows 0-9; player: rows 10-13 lowered six rows, row 2 as filler), and #634
+replaced the building art with a 48-tile set, so crops of the old tilemap named tiles up to 98.
+`ValidateBattleScenes.py` now derives both intro tilemaps from the Frontier background and fails
+when they differ (`--write` regenerates them); the rule reproduces the vanilla files from the old
+art exactly. The suite takes the real Lv. 50 multi challenge, accepts partner 5 in the partner
+room and rides to the battle room. While BG1 and BG2 use char base 2 it reads VRAM: BG1 rows 0-9
+must equal BG3 (screen 26), BG2 rows 16-19 must equal BG3 rows 10-13, and no intro entry may name
+a tile past the 48-tile set. **Discrimination:** unfixed 10/13 (635 opponent and 256 player
+entries differ, max tile 98), fixed 13/13.
+### `BattleBgSpecialScenes.lua`
+
+Coverage for the backgrounds #634 only rendered offline: the Champion stadium and the Groudon,
+Kyogre and Rayquaza fields. Each battle starts through its real trigger: the Terra and Marine Cave
+coord events (both caves' ON_TRANSITION scripts show the undefeated legendary), a talk to the
+resting Rayquaza with Sky Pillar state 2 and the cry done, a walk in from the door and a talk to
+Johto's Lance, and the Hoenn and Kanto Champion rooms' entry scenes after a warp through the door.
+Each case compares BG palette banks 2-4 with the authored palette in ROM and takes a screenshot;
+legendaries are beaten and Champions are lost on purpose, so no Hall of Fame runs between cases.
+Measured **26/26** on master. No defect found.
+### `HofCreditsMash.lua`
+
+The Hall of Fame and what follows it in all three regions, after #636 deleted the FRLG title screen
+and credits. The endgame credits themselves were dropped on purpose in f167155ff9, so every region
+soft resets to the title after the induction screen: Hoenn and Johto through `GameClear` and the
+Emerald Hall of Fame (`StartCredits`), Kanto through `EnterHallOfFame` and the FRLG Hall of Fame
+(`SetWarpsToRollCredits`). Each case enters the room through a debug warp, lets the room's own
+ON_FRAME script start the ceremony and mashes a seeded stream of single buttons until the copyright
+screen, intro, title or main menu. It then continues from the title with real input and checks the
+landing (outside Brendan's or May's door in Littleroot, New Bark at (20,12), Pallet at (6,8)), the
+runtime region, the party, that control returns and holds for 30 frames and that the player can walk.
+Kanto plays its post-league Oak rating scene on the Continue, about 1,100 frames; the first Hoenn
+induction plays Birch's doorstep scene, which ends in his lab. Three Hoenn cases soft reset 2, 40 and 400 frames into the Hall of
+Fame screen, holding the chord through the save, which disables the reset. Continue then loads the
+hub save made beforehand (the reset beat the save) or the respawn. `SaveBlock2.currentRegion` stays
+`REGION_NONE` until the first hub gate-cross, which a debug warp never makes, so the suite reads
+`gCurrentRegion`. `PW_HOF_ONLY=<text>` runs matching cases; `PW_HOF_SEED=<n>` reseeds the mash.
+Measured **56/56**. Master before the Hoenn landing moved outside scores **52/56** (the four Hoenn
+landings are in the bedroom).
+
+### `FrontEndSoftReset.lua`
+
+Soft reset at every stage of the front end after #636 removed the FRLG title, the expansion intro and
+the quickstart. With no save it resets on the copyright screen, inside the intro (no mash there,
+because Select skips it), on the World title, the main menu, the new-game speech, the gender choice
+and the naming screen. Each reset must reach the front end and the title with no crash screen, and
+the main menu must still open on NEW GAME afterwards (`gSaveFileStatus` unchanged). A seeded mash of
+B, Select, L, R and the D-pad runs on the intro and title before each stage. Then a new game reaches
+the hub, Set Party gives a team, the game saves from the Start menu, and the reset is pressed in the
+field, on the main menu with a save and 1, 20, 45, 90 and 150 frames after CONTINUE. Every Continue
+must land on the saved tile with the saved party hash and give control back. Measured **74/74**; no
+defect found.
+
+### `MapPopupStress.lua`
+
+Map-name pop-ups after #636 left `src/map_name_popup.c` Gen 8 only. In each region the player walks
+across an outdoor seam and back, then crosses it ten more times one step at a time, so each pop-up
+arrives while the last is still sliding: Oldale and Route 103, Lavender and Route 10, New Bark and
+Route 29. Route 101 and Pallet are avoided because their own scripts get in the way on a fresh game
+(Route 101's ON_FRAME sets `FLAG_HIDE_MAP_NAME_POPUP` until Birch's rescue; Pallet's north exit runs
+Oak's lab scene). Then the player leaves Oldale's first house, steps back into its door while OLDALE
+TOWN slides in and comes out again, and debug warps land in Olivine (rain), the Lake of Rage
+(thunderstorm) and Mt Chimney (ash). After every burst the pop-up task must end by itself and leave
+WINOUT `0x0101`, WIN0H `0x00FF` and BG0HOFS 0 as the map loader set them, and each new outdoor map
+must start a pop-up (watched from the warp itself, because `F.warpTo` idles past it). Measured
+**52/52** at the runner's default 07:00 in-game and at 22:00 in-game (`--rtc 1704164400`; the
+game clock runs five hours behind the RTC); no defect found.
+### `BattleBgMoveAnims.lua`
+
+Coverage for #634's backgrounds under move animations, weather and terrain. Real battles across the
+new art: tall grass by day (20 moves) and night, Ice Path, snowy Mt. Silver at night (snow weather),
+Rusturf Tunnel (fog is scenery since #646, so no terrain), a Route 41 thunderstorm while surfing (rain and
+Electric Terrain) at night, underwater, the Route 111 desert at night (sandstorm), long grass,
+Pokemon Tower's ghost battle, the Kanto, Johto and Hoenn Safari Zones, a plain-ground trainer at
+night, the Route 104 twins double, and Roxanne's and Bugsy's stadiums. Wild battles start by walking
+encounter tiles, trainer battles by talking. Each turn the suite writes the move into the battler's
+four slots and makes both sides sturdy (No Guard, 1 Atk, a Focus Sash on the foe, Splash in the foe's
+four slots so it can neither faint nor confuse the player), then picks it with real input. After every turn BG palette banks 2-4 (unfaded and faded), the BG3 tilemap, every tile it
+names, the BG3 scroll and BG3CNT must equal the first action menu's; the moves that fade to their own
+background (Psychic, Night Shade, Shadow Ball, Crunch, Sky Attack, Cosmic Power, Fissure) must have
+drawn it; the battlefield holds one state through the intro unless overworld weather sets a terrain;
+and after the battle the field's BG banks 0-12 equal those it left, both read between lightning bolts
+(skipped on Route 111, whose sandstorm coord events start a weather fade the battle interrupts).
+`BGS_CASE=name,...` runs a subset. Measured **274/274** on master. Before Splash and the bolt wait the
+result hung on the RNG's phase: Route 41's return read a lightning flash (`@0 0000->2104`), Pineco's
+Bullet Seed fainted Marshtomp in Bugsy's gym, and Tentacool's Supersonic stopped Fissure or Sky Attack. Control: a build whose `LoadDefaultBg` drops the captured
+presentation before redrawing scored 228/262 (every night, Ice Path and Mt. Silver restore failed).
+No defect found.
+### `OverworldFogBattle.lua`
+
+Every battle on a fog map started under Misty Terrain for the whole fight, on the pink Misty Terrain
+background. `B_OVERWORLD_FOG` (`include/config/battle.h`) was the expansion default `GEN_LATEST`, so
+`FIELD_EFFECT_OVERWORLD_TERRAIN` (`src/battle_util.c`) turned the map's fog into Misty Terrain. Gen 3
+fog was scenery, so Flannery's burns failed against grounded Pokemon, and so did status moves at
+Groudon, Kyogre, Mt. Pyre, Rusturf Tunnel, Pokemon Tower, Lost Cave, Seafloor Cavern, Cave of Origin
+and the Lugia chamber. The toggle is now `GEN_3`, and `ValidateConfigRules.py` lists every fog map
+while it diverges. With real input the suite walks into wild battles in Rusturf Tunnel and on
+Pokemon Tower 3F (the ghost) and talks to Flannery in the Lavaridge Gym. At the first action menu it
+checks the map's fog is up, then that `gFieldStatuses` holds no terrain, `gBattleWeather` no fog,
+and BG palette banks 2-4 equal the day palette the battle's captured presentation points at.
+**Discrimination:** unfixed 22/31 (`gFieldStatuses=0x80`, the Misty Terrain palette), fixed 31/31.
+### `SafariActionMenu.lua`
+
+Kanto's Safari battle menu offered POKeBLOCK and GO NEAR, then threw bait and a rock. The engine
+already plays FireRed's Safari in Kanto (`HandleAction_ThrowPokeblock` and `HandleAction_GoNear` in
+`src/battle_util.c` throw bait and a rock there, and `gText_SafariZoneMenuFrlg` names them), but the
+BW battle UI (#339) drew its action box from one Safari row in every region
+(`BattleUI_PopulateActionBox`, `src/bw_battle_ui.c`). Kanto now draws BALL, BAIT, ROCK, RUN. Johto
+keeps Emerald's POKeBLOCK and GO NEAR on purpose: pokemonHnS's Safari Zone gate lends a Pokeblock
+case and refuses entry without one. The suite gives one Pokemon, the Safari state `EnterSafariMode`
+leaves, and the Pokeblock case in Johto and Hoenn only. With real input it starts a wild battle in
+each zone, reads the action box's label tiles per choice, and picks the second and third choices.
+Kanto's second throws BAIT with no case opened and its third throws a ROCK; Johto's and Hoenn's
+second opens the Pokeblock case (B returns to the menu) and their third creeps closer. BALL and RUN
+match across regions, Johto's labels match Hoenn's, and Kanto's middle two differ.
+**Discrimination:** unfixed 27/29 (Kanto's middle labels are Hoenn's), fixed 29/29.
+### `SpinTileFollowerMenu.lua`
+
+A Start menu opened on the frame a spin tile stops the player, with a Pokemon following, froze the
+game once the menu closed. `PlayerGoSpin` (the FRLG spin tiles in Rocket Hideout and Viridian Gym)
+leaves `COPY_MOVE_WALK_FAST` as the player's copyable movement, and the follower's handler for it
+(like those for WALK_FASTER, SLIDE, JUMP and JUMP_IN_PLACE) was a copy-the-player NPC routine that
+took its direction from `GetCopyDirection` with the follower's `directionSequenceIndex`, which is 0
+for a follower. The direction came back `DIR_NONE` and `GetCollisionAtCoords` called
+`gOppositeDirectionBlockedMetatileFuncs[-1]`, the word 7 in front of the table. The follower now
+uses its trail-following `Step` handler for those movements (`Idle` for jump in place). The player's
+next step normally replaces the copyable movement first, and the follower stays hidden while the
+forced-move flag is up, so it takes the menu on the landing frame plus a screen that rebuilds the
+field. With a Lapras following, the suite rides from Rocket Hideout B2F (16,6) through six spinners
+to the stop tile (1,4), presses Start on alternate frames once on it (both phases) until the menu
+opens with the spin's copyable movement still set, then either closes the menu (control) or opens
+the Trainer Card, backs out and closes it. The play-time counter must keep advancing, the player
+must step off the tile and the follower must come back beside the player. **Discrimination:**
+unfixed 11/14 (play time frozen, the frame still showing the menu icons), fixed 14/14. Found by
+`ChaosWalk` in the hideout.
+### `EggHatchMash.lua`
+
+Egg hatches started by a real step and mashed through. Each scenario gives Eggs with `giveegg`,
+sets their remaining cycles to 0 in the encrypted party data (checksum kept) and the Day Care step
+counter one short of a cycle, so the next step runs the game's own hatch check. A seeded mash of A,
+B, Start, Select, L, R and the D-pad drives the step and the whole scene, nickname prompt and naming
+screen included. Scenarios: an Egg leading on foot in Ecruteak with a Lapras behind, two Eggs on
+the next two cycles, a hatch while surfing in Sootopolis and one on the Mach Bike on Route 119.
+After each: no crash, control returns, the party count is unchanged, every hatched slot decrypts to
+the Egg's species with a valid checksum and no Egg bit, surfing stays surfing, and a shown follower
+shows the lead. Measured **36/36**; no defect found. `PW_EGG_ONLY=<text>` runs matching scenarios
+and `PW_EGG_BASE=<n>` reseeds.
+
+### `HofMash.lua`
+
+Every region's Hall of Fame mashed from the room's arrival script to Continue. Each case warps onto
+the room's arrival tile (as the Champion's room leaves the player) with a six-Pokemon party and a
+follower and mashes A, B, Start, Select, L, R and the D-pad through the walk in, the speech, the
+record machine, the induction screen, its save and the soft reset that replaced the credits. The
+mash stops when the intro or title comes up, so it never reaches New Game; the run then boots and
+Continues. Checks: no crash, the induction ended in the soft reset, control after Continue at the
+region's home (Pallet Town, Littleroot Town outside the player's house, New Bark Town), read before
+any input because Hoenn's first induction then plays Birch's doorstep scene, and the same party in
+the same order (the first induction adds the Champion Ribbon, so the check compares personality, OT
+and level). Measured **16/16**; master before the Hoenn landing moved outside scores **15/16**. `PW_HOF_ONLY=<text>` runs matching regions.
+
+### `ChaosWalk.lua` (manual)
+
+Seeded, goal-directed play through transition-dense places, with button noise on every frame. A Lv100
+party (Lapras leads with Surf and Ice Beam) under a long Repel, every badge, the HM tools and a Mach
+Bike or the Sky Charm on Select. In each of 27 locations (Johto, Kanto and Hoenn towns, caves, spinner
+and warp-pad gyms, Sky Pillar, and nine Sky Charm flights) a walker reads the live map grid and the
+header's warps, plans a path to a random warp or open tile and holds each step, while the noise taps
+A, B, Start, Select, L and R. After every map change, walk and landing it waits for the field and
+checks: the game keeps running (play time advances), the player object sits on the saved tile and a
+passable block, and a shown follower stands next to the player on a passable block. It found the
+spin-tile follower freeze (`SpinTileFollowerMenu`, #645): master `d3b55bb` scores **26/27** (the
+game frozen in Viridian Gym) and the battery stops there; with the fix it scores **82/82**. It also
+found a follower left standing in a Mauville Gym barrier that a switch turned on behind the player
+(`MauvilleGymFollowerBarrier`); that case now fails like any other walled follower. Each location
+ends by waiting up to 30,000 frames for the field with control. It presses B to close what is open
+and presses A only after three B presses have changed nothing. The old wait (8,000 frames, A on every
+fourth press) failed games that were still running. With `PW_CHAOS_BASE=104729` the walk met Rose and
+Deandre's double on Route 118 on its last step, and the battle needed 8,477 frames to hand back the
+field. The old wait ran out in Rose's defeat text (**81/82**, the pre-removal ROM too). The longer
+wait alone scores **82/82**, and freezing the text printers once that battle is won still fails the
+check. Elsewhere the A cadence locked into a 120-frame loop: A opened the Bag from the start menu, B
+closed it, and the next B fell in the fade before the start menu came back. The default seed scored
+**81/82** (Silph Co) and `PW_CHAOS_BASE=31337` **78/82**. With both changes the default seed, 104729,
+7 and 31337 all score **82/82** on master `ab414c43dd`. On the pass-10 integration ROM
+`PW_CHAOS_BASE=1618033` scored **81/84**: the walk left Sky Pillar 1F onto the outside door at (14,5)
+while the door was still closed (`MB_SKY_PILLAR_CLOSED_DOOR`, a solid block), because the debug warp
+into the pillar skipped `FLAG_WALLACE_GOES_TO_SKY_PILLAR`. In the game the Cave of Origin sets that
+flag before anyone can enter, and the door opens on load from then on, so the setup now sets it.
+Replayed from its savestate with only that flag set, the location walks out through the open door and
+passes. `PW_CHAOS_BASE=99991` scored **81/83**: the walk ended on Route 6 just after a ledge jump,
+with the follower on the ledge top two tiles back. The follower waits there until the player's next
+step and then jumps the ledge, as in pokeemerald-expansion, so the check now accepts a follower two
+tiles straight back across a ledge that jumps toward the player. From that frame it still fails a
+follower frozen there through the next step, one on the ledge tile, one two tiles along the row and
+one three tiles back. With both changes the default seed, 104729, 7, 31337, 1618033, 99991 and
+8675309 all score **82/82** on that ROM. Manual because the noise makes the route a function of
+every frame count, so any
+build change re-rolls it. `PW_CHAOS_ONLY`, `PW_CHAOS_BASE`, `PW_CHAOS_HOPS`, `PW_CHAOS_FRAMES`,
+`PW_CHAOS_SAVE` (a savestate before each location) and `PW_CHAOS_LOAD` (replay one location from
+one) are documented in the file. The whole battery needs `--env PW_MAX_FRAMES=900000`.
+### `JohtoBadgeFieldMoves.lua`
+
+Johto's field moves unlocked on Hoenn's badge order: Cut at the Zephyr Badge, Flash at Hive, Rock
+Smash at Plain, Strength at Fog and Fly at Mineral. Falkner and Sage Li say the ZEPHYRBADGE lets
+FLASH work, Bugsy and the Ilex charcoal master say CUT needs Azalea's badge, Whitney's gym guide
+says the PLAINBADGE unlocks STRENGTH, and Chuck's wife says FLY needs Cianwood's badge; pokemonHnS
+gates the same way and also allows ROCK SMASH from the ZEPHYRBADGE. `sFieldMoveBadges`
+(`src/field_move.c`) is now the one table of badge per HM per region, read by the field-move gates
+and the regional Center reachability rules (`src/regional_centers.c`). A Mew that knows FLASH, ROCK
+SMASH, STRENGTH and FLY is driven with real input: FLASH from the party menu in Dark Cave (refused
+with no badge, lights the cave with the Zephyr Badge), A on a Cianwood rock (described with no
+badge, smashed with Zephyr), A on Violet's Cut tree (described with Zephyr only, cut with Hive),
+FLY from the party menu with five badges (the fly map opens), and A on a Union Cave boulder with
+three badges (STRENGTH turns on). Messages are read from `gStringVar4`. **Discrimination:**
+unfixed 14/22, fixed 22/22. `JohtoGoldenrodArrival` gained a case: the Cut gift before Bugsy no
+longer counts as past Ilex Forest, so that arrival lands at New Bark, not at Goldenrod north of a
+tree the player cannot cut (unfixed 12/13, fixed 13/13).
+### `RoamerContinue.lua`
+
+A roaming Latias across Save and Continue. Continue moves every roamer to a new location set
+(`UpdateMiscOverworldStates`, as in Emerald) but the save also restores the roamer's overworld
+object, so the Latias the player saved next to was still on screen while the roamer was elsewhere.
+Talking to it ran `StartWildBattleWithOWE`, whose roamer branch needs the roamer on this map, so it fell
+through to an ordinary wild battle: a fresh Latias at full HP, unparalysed and catchable, while the real
+one kept roaming. Walking into it took the other path, which removed the object. Both paths now call
+`MeetRoamerOWE` (`src/wild_encounter_ow.c`): the object the player meets is the roamer, so the roamer is
+brought to this map, and an object whose roamer no longer roams (or whose slot holds another species)
+leaves. Setup gives a level 100 Jolteon that knows only Nuzzle, runs the Lati TV special and beats
+Route 117's trainers by flag. With real input on Route 117 the suite meets the roamer in the grass
+(Nuzzle chips and paralyses it, then it flees), then: saves with the roamer pinned to Route 117,
+continues after a soft reset and meets it again; and twice (soft reset, power cut) saves with the
+overworld Latias in view, continues and talks to the restored Latias. Every meeting must be a roamer
+battle on the saved HP and paralysis, and Latias must keep roaming. The roamer's EWRAM map is pinned
+to Route 117 while seeking (its map is random and re-rolled on every map change), never after a
+Continue that is under test. **Discrimination:** unfixed 23/24 (the power-cut case talks to a fresh
+level 40 Latias, `gBattleTypeFlags` 0x4, full HP, no status), fixed 24/24. Whether the soft-reset case
+also fails on the unfixed build depends on where Continue sends the roamer. `PW_ROAM_ONLY=<text>` runs
+matching scenarios.
+### `PokeblockFeedScene.lua`
+
+The Pokeblock feeding scene (`src/pokeblock_feed.c`), which #634 gave a private copy of the old
+building tiles and Frontier palette, had not been seen running since. Setup gives a Zigzagoon and a
+Torchic, the Pokeblock Case (registered on Select) and seven Pokeblocks written into
+`SaveBlock1.pokeblocks` the way `AddPokeblock` leaves them. With real input on Route 117 the suite
+opens the case with Select, picks the block, USE, the Pokemon and YES, and watches the scene by its
+callbacks: a red block to Zigzagoon at normal pace, a blue block to Torchic and three gold blocks to
+Zigzagoon under a seeded mash of A, B and Start. Each feed must run the scene, take exactly one block,
+raise the condition by the block's flavour and the sheen by its feel (decrypted from the EV
+substruct), show the condition results and return to the case and the field. The third gold block
+takes Zigzagoon's sheen to 255, and a fourth must get "It won't eat anymore..." with no scene and the
+block kept. Screenshots of the background, the toss, the results and the case are kept; the
+background matches the pre-#634 assets byte for byte (`feeding_bg.pal` differs only in line
+endings). `PW_PB_SEED=<n>` reseeds the mash. Coverage; no defect found: **30/30**.
+
+### `BlenderFullCase.lua`
+
+The Berry Blender in Lilycove's Contest Lobby against a full or nearly full Pokeblock Case. Setup
+gives a Pokemon, the Pokeblock Case and five Cheri and five Pecha Berries, and writes the case's
+blocks into `SaveBlock1.pokeblocks`. Talking to the two-person blender, every Yes/No, the Berry from
+the Bag, the blending (A taps) and the "blend another?" prompt are real input. With 40 blocks the
+script must refuse before the blender starts ("Oh, but wait a second here... Your POKeBLOCK CASE is
+full"): no Berry taken, the case unchanged. With 39 one blend must take exactly one Berry and put the
+new block in the last slot, and blending again must print "Your POKeBLOCK CASE is full." and return to
+the field. With 38 two blends must take two Berries and fill the case. Coverage; no defect found:
+**14/14**.
+
+### `DaycareFullWithdraw.lua`
+
+Day Care withdrawal with a full party and a full PC at Route 117, Route 5, Four Island and Route 34.
+Each Day Care takes a real deposit through its own script and the storage picker (two Pidgey and a
+Rattata, since Hoenn's lady refuses to leave one battler). Then the party is filled to six, debug Fill
+PC Boxes Fast fills all 420 box slots and the wallet holds 50,000. Asking for the Rattata back must
+give the no-room line with no money taken, the Rattata still in the Day Care, the party and the PC
+unchanged and control back. As a control, with the party cleared to one Pokemon the same answers take
+the Rattata back for a fee, which also empties the Day Care for the next counter: Route 117, Four
+Island and Route 34 share `SaveBlock1.daycare`. The suite reads each message from `gStringVar4`,
+line breaks included: Route 117, Four Island and Route 34 run the same script and must print the same
+"raise one more?" offer, greeting and "Your POKéMON team is full." refusal; Route 5 must print its
+own no-room line. Four Island said "party" and broke three other lines differently, so master scores
+**51/54** and the aligned text **54/54**. `PW_DCFULL_ONLY=<text>` runs matching Day Cares.
+
+### `BerryDecorFull.lua`
+
+Full storage at harvest and gift time. Berry trees in all three regions (Hoenn Route 117's Wepear,
+Kanto Route 11's Persim, Johto Route 30's Lum, all seeded ripe by the new game) with the Berries pocket
+filled by debug Fill Pocket Berries (46 stacks of 999). Each tree is talked to and YES picked three
+times: with the tree's Berry as a full stack, with that slot holding a Rowap Berry so the pocket has
+no room for it, and (control) with the stack at 990. The first two must print "The BAG's BERRIES
+POCKET is full." and leave the pocket and the tree's berry, stage and count unchanged (talking clears
+the sparkle bit, as designed); the control must add the tree's count and empty it. Then Lanette's
+house on Route 114 with every decoration category full: her Lotad Doll must be refused ("There's no
+room left for another LOTAD DOLL") with no doll and `FLAG_RECEIVED_DOLL_LANETTE` clear, and after one
+doll slot is freed the next visit gives it and sets the flag. `PW_FULL_ONLY=<text>` runs matching
+scenarios. Coverage; no defect found: **41/41**.
+
+### `WhiteoutSaveContinue.lua`
+
+Whiteout, then Save and Continue, in Hoenn, Kanto and Johto. The respawn is set by warping into the
+region's Pokemon Center (Oldale, Viridian, Cherrygrove); outside in the town a real scripted wild
+battle against a level 50 Raticate knocks out a lone level 5 Magikarp that knows only Splash. After
+the whiteout the field must be back at that Center with control, the party healed, 40 taken from the
+10,000 wallet, and the map's music playing unpaused. Then a Start-menu save, a soft reset and
+Continue must restore the map, tile, money, party HP, follower state and music, the player must be
+able to walk, and the follower (hidden while the nurse heals) must come out on the first step.
+`PW_WOSC_ONLY=<text>` runs matching regions. Coverage; no defect found: **49/49**.
+### `ContinueDarkCave.lua`
+
+Save and Continue in a Flash-dark cave, standing on an arrow warp. Dark Cave's Route 31 mouth
+(14,20) is an arrow warp: the player lands on it and leaves by pressing Down on it. A Mew that knows
+FLASH leads, with the Zephyr and Hive Badges. **Dark, on the warp tile (soft reset):** the map,
+tile, facing, song, follower, saved region and the dark flash level come back, control returns,
+and Down on the tile still leaves for Route 31. **Lit (power cut):** FLASH is used from the party
+menu with real input, the player steps off the mouth and saves; `FLAG_SYS_USE_FLASH` and the lit
+flash level come back, the player walks, and leaving for Route 31 (outdoors) turns Flash off.
+Measured **30/30**; no defect found.
+
+### `ItemBallFullPocket.lua`
+
+An item ball walked into with the Items pocket full. Sprout Tower 3F's Potion ball (7,16) is
+reached on foot from the 2F stairs; every Items slot is filled in RAM and the Potion slot holds 999.
+A on the ball must print the bag-full line, give control back and leave the ball and the
+999 Potions alone. With one slot emptied, the same A takes the Potion: the 999 stack stays, a new
+stack of 1 appears and the ball goes. The full-bag line is the vanilla pair "Obtained the Potion!"
+then "Too bad! The BAG is full". Measured **12/12**; no defect found.
+
+### `BattleBgFrostGrass.lua`
+
+Wild battles in snowy Mt. Silver's frosty grass drew the ordinary green grass background. The map
+(`MAP_MT_SILVER_SNOW`) draws its tall grass white and pale blue, but `ResolveBattlePresentation`
+(`src/battle_presentation.c`) restyled only its plain ground (rock art, `rock/mt_silver_snow.pal`)
+and left `BATTLE_ENVIRONMENT_GRASS` on the green palette. The map-specific looks are now one table,
+`sMapBattlePresentations`, and frosty grass draws the same grass art in
+`tall_grass/mt_silver_snow.pal`, derived from the five colors the frosty grass metatiles use
+(`palette-sources.json`). `ValidateBattleScenes.py` now rebuilds every palette in
+`palette-sources.json` from its recipe and fails when a map's grass tiles are drawn frosty without a
+grass row, or a grass row restyles green grass; only `MAP_MT_SILVER_SNOW` has frosty grass. With real
+input the suite walks into wild battles in the frosty grass at noon and 22:00, in Route 101's grass
+at both hours (control) and in Ice Path (the cave look the owner kept). At the first action menu the
+palette the presentation names must equal the authored `.pal` file read from the repository, and BG
+palette banks 2-4 must equal it after the presentation's own time tint, recomputed with
+`TimeMixPalettes`' arithmetic (identity by noon, tinted at night). `FROST_CASE=<text>` runs matching
+cases. **Discrimination:** unfixed 41/46 (both frosty grass battles drew `tall_grass/palette.pal`),
+fixed 46/46.
+### `MauvilleGymFollowerBarrier.lua`
+
+A Mauville Gym switch turns electric barriers on, and stepping onto switch 2 from a tile one of them
+covers left the following Pokemon standing on that tile, drawn inside the beam, until the next step.
+Any metatile write that makes a tile solid now goes through `ReturnFollowerFromSolidTile`
+(`fieldmap.c` setters): if a shown follower stands there in the live field, it plays its Poke Ball
+return and comes back out behind the player on the next step. With a Pikachu following and the gym
+trainers' flags set, the suite walks in from a fresh Hoenn state and presses switch 2 from (3,12)
+(the red vertical beam), then switch 1 to restore the barriers, then switch 2 from (4,11) (the red
+horizontal beam). After each press the barrier must be on over the approach tile, the follower must
+not be shown on a solid tile, and one step later it must be back next to the player on a passable
+tile. Unfixed master `5ff5cf7` scores **20/22** (both "not shown inside the barrier" checks fail);
+the fix scores **22/22**.
+### `HoennHofHome.lua`
+
+The Hoenn Hall of Fame returns the champion outside their own house, as Kanto (Pallet (6,8)) and Johto
+(New Bark (20,12)) do. For each gender, Littleroot is seeded as the intro leaves it (Mom, rival-family
+and moving-day hide flags, intro state 7, the player's house state 2), the Hall of Fame room's
+ON_FRAME runs the ceremony with plain A presses and the title's Continue must land on that gender's
+doorstep (Brendan (5,9), May (14,9)) facing down, with the whiteout point on the same doorstep and
+only the player's own house state armed, at 6 (Mom's call pending). Birch's doorstep scene must then end in the lab with the
+player able to walk. Walking out of the lab, Mom must call the player home exactly once from their own
+door (the camera pans there), the house state must become 3 and the player must keep control; into the
+lab and out again must not call twice. A second induction with the ticket still waiting must re-arm the
+call: Continue lands on the doorstep and Mom calls from the doorway behind the player, who stays put
+facing the door. The rival's house must start no scene and show no Norman. The player's own house,
+entered by the front door, must run the S.S. Ticket and Lati TV scene with the player inside the room
+on every frame, end below the TV facing Mom, give the ticket and the roamer and return control, and
+walking out of the front door afterwards must not call again. The scene is re-armed twice more: down the stairs from the bedroom (a save from before this change, with
+both house states at 3) and after a whiteout, which respawns the player beside Mom.
+`PW_HOME_ONLY=male|female` runs one gender. Master scored **44/65** on the first version of this suite
+(two checks that need an earlier step are skipped): it lands in the bedroom, and entering by the door
+walks the player off the bottom of the map. With the doorstep landing alone (`1343e33`) the current
+suite scores **77/91**: no call, and the Hall of Fame arms state 3. With Mom's call **91/91**.
+### `MomCallFromRoute101.lua`
+
+Mom's call after the Hoenn Hall of Fame (house state 6) fires the first time the champion has
+control in Littleroot. Birch's scene takes them from the doorstep straight into the lab, so the call
+can wait while they leave another way (the Hub Pass works indoors) and walk back in from Route 101.
+`LittlerootTown_EventScript_MomCallsFromAcrossTown` panned the camera along a fixed path written for
+the lab's door (seven tiles up, then along to the door). From Route 101's entrance at the top of town
+those seven tiles crossed the seam: Route 101 became the current map mid-scene, `addobject` and
+`removeobject` acted on Route 101's local id 4, the camera object (spawned in Littleroot) was no longer
+found so the pan back never ran, and `RemoveCameraObject` left the camera on Route 101 seven rows above
+the player until the next warp. The pan now moves one tile at a time from wherever the player stands,
+along their column to the row below the doors and along that row, and back the same way, so it never
+leaves Littleroot (it costs two frames per tile over the old single movement).
+
+For each gender the suite seeds Littleroot as the intro leaves it, runs the Hall of Fame room's
+ceremony with A presses, continues, lets Birch's scene end in the lab with the call pending, and uses
+a debug warp to Route 101 as the stand-in for leaving through the Hub. The player walks down into town
+(Brendan at x 10, May at x 11). Through the call the current map must stay Littleroot and the camera
+inside it; Mom must appear once at the player's own door; afterwards the house state is 3, the player
+has control and the camera is on the player, and still is one step later. `PW_HOME_ONLY=male|female`
+runs one gender. **Discrimination:** master **15/23** (both genders: the map became Route 101 on the
+21st frame, Mom was never shown, the camera stayed seven rows above the player), fixed **23/23**.
+`HoennHofHome.lua` (the lab's door) stays **91/91**.
+### `FrostyGrassFieldEffect.lua`
+
+Mt. Silver's snowy map (`MAP_MT_SILVER_SNOW`) draws its tall grass white and pale blue, but the rustle
+over a walker's feet, the hop an overworld wild encounter makes when it spawns in grass and DexNav's
+shaking grass drew the green `general_1` palette. Grass effects now take `frosty_grass.pal` on grass drawn from a secondary
+tileset in `sFrostyGrassTilesets` (`src/field_effect_helpers.c`). Each case sets the clock to 12:00 or
+22:00, warps beside the grass and walks one step into it with real input. On the frames after the step
+begins, every `TallGrass` sprite must sit in an OBJ palette slot tagged with the expected palette, the
+slot must hold the authored `.pal` colours read from the repository, and the drawn colours must equal
+them after the overworld time tint, recomputed from `gTimeBlend` with `TimeMixPalettes`' arithmetic.
+The player then stands still until an overworld wild encounter spawns in the grass, and its
+`JumpTallGrass` hop is checked the same way. Last, R starts a DexNav search for a species of the map
+(searching again until one hides in grass) and its shaking grass is checked the same way. Each sprite
+is read two frames after it first appears, since a long field frame can end inside `CreateSprite`
+before the palette is set. Route 101's green grass at both hours is the control.
+`FROST_CASE=<text>` runs matching cases. `ValidateFrostyGrass.py` (host) fails when a map places frosty
+grass whose effects stay green, or green grass that would be frosted, and rebuilds the palette from its
+recipe. **53/74** on the unfixed ROM (every Mt. Silver sprite drew tag 0x1005), **74/74** with the fix.
+
+The Cut cases give the lead Pokemon CUT (`setmonmove`) and the Cut tool, warp the player into reach of
+the grass and use CUT from the Start menu's party screen with real input. The 3x3 around the player
+must turn each grass metatile into the tile its case names and leave every other tile, inside and in
+the ring around it, unchanged; the clippings (`sSpriteTemplate_CutGrass`) must share one slot holding
+the expected palette, checked like the grass effects. Mt. Silver at 12:00 and 22:00 expects
+`frosty_cut_grass.pal` and its frosty grass cut to frosty stubble on the snow beside it (642 to 0x2C9,
+895 to 0x326; 895 went to the cave snow 646, which has wild encounters, until `CutGrassKantoJohto.lua`'s
+change, and to bare snow until `CutGrassStubble.lua`'s); Route 101 and Route 30 expect `cut_grass.pal`
+and tall grass cut to its stubble (0x02A in Hoenn's General, 0x27D in Johto_General). Before the fix, `SetCutGrassMetatile`
+matched secondary metatile ids without their tileset, so Mt. Silver's 642 (Fortree's secret base long
+grass id) became the green and yellow primary metatile 634, and `SetCutGrassMetatiles` ran Fortree's
+long grass root repair on every map, so Route 30's flower border under freshly cut grass became sand
+(633). `ValidateFrostyGrass.py` also fails when Cut leaves placed frosty grass standing or cuts it to a
+tile that is grass, outside its tileset, or not frosty. The whole suite scores **96/105** on the
+unfixed ROM (the clippings drew tag 0x1000, Mt. Silver's grass became 634 or stayed, Route 30 lost three
+flower tiles) and **105/105** with the fix.
+
+### `CutGrassKantoJohto.lua`
+
+Cut cut only grass that `sCutGrassMetatiles` (`src/fldeff_cut.c`) has a rule for, keyed on the tileset
+that holds the metatile. Kanto and Johto had none, so CUT played its animation and left the grass
+standing; only their plain tall grass (primary id 0x00D) was cut, because Hoenn's primary rule matched
+the same number. The Kanto and Johto rules are now generated into
+`src/data/field_effects/cut_grass_metatiles.h` by `test/overworld/ValidateCutGrass.py --write`, which
+also adds a plain ground metatile where a tileset had none (Route 38's bare field, two grass tiles under
+Route 37's pink apricorn tree). Each case gives the lead Pokemon CUT and the Cut tool, warps beside the
+grass and uses CUT from the Start menu's party screen with real input. Every grass metatile in the 3x3
+must become the literal tile its case names and nothing else in the 5x5 may change; a second warp to
+the same spot must bring the grass back, as in Hoenn. Since `CutGrassStubble.lua` every case expects the
+grass's stubble, not bare ground (the ground metatiles this suite's change added are gone again).
+Cases: Viridian Forest (ViridianForest tree-top grass 0x284), Route 13 (`General_FrlgNight`
+0x00B/0x00C/0x00D), Route 29 (`Johto_General`), Route 33 (`Johto_South`), National Park (long grass and
+its south edges), Route 39 (the wheat) and Route 101 (control). `CUT_CASE=<text>` runs matching cases.
+`ValidateCutGrass.py` (host) fails when a placed grass metatile has no rule keyed on its tileset, when a
+cut tile is still grass, has wild encounters, has the wrong behaviour or changes the layer the grass
+does not draw on, and when the generated header differs from what it derives. **51/57** on the unfixed
+ROM (every Kanto and Johto case left grass standing; Route 101 passed), **57/57** with the fix.
+
+### `CutGrassStubble.lua`
+
+The owner asked for Cut to leave "a different type of ground clutter ... almost like grass stubble", and
+for the grass to come back. `test/overworld/ValidateCutGrass.py --write` now generates every row of
+`sCutGrassMetatiles` (Hoenn's included) and the stubble each one names: the ground the grass grows on
+with tufts of that grass's own pixels left at its blade bases (straw stubble on Route 38/39's field,
+frosty stubble on Mt. Silver), the other layer kept exactly, `MB_NORMAL` (or the cycling road slope).
+Stalks go on the bottom layer when one palette holds their colours, else on the empty top layer drawn
+under sprites (Lavaridge's grass on lava rock, the wheat). The validator fails when a placed grass (or
+Fallarbor's run-time ash-free grass) has no stubble rule, when a stubble tile differs from the recipe or
+shows no stubble, and checks behaviour, encounters and the kept layer as before. Fortree's long grass
+root repair (`SetCutGrassMetatiles`) now keys on the stubble the table names.
+
+Each case gives the lead Pokemon CUT and uses it from the party screen with real input. Every grass
+metatile in the 3x3 must become the literal stubble its case names and nothing else in the 5x5 may
+change (Route 120 also expects the roots: uncut long grass above gets its root row back, and the roots
+below the cut grass become their stubble). The player then walks between a stubble tile and the uncut
+grass beside it: no step onto stubble may start a wild battle (battles an overworld Pokemon starts by
+walking up or bumping into the player are counted apart: they start from a script or without a step),
+and a step onto the grass must start one. The first such battle, fled with real input, must leave the
+stubble in place (the field returns without reloading the map, as in vanilla Hoenn). So must a save and
+Continue on the same map (the save's map view snapshot restores the tiles around the player, as in
+vanilla). A warp to the hub and back must grow the grass back. The seam case cuts Mt. Silver's outside
+grass beside Route 28, steps across the seam and back: the stubble on screen must cross into Route 28's
+grid (`MoveMapViewToBackup`) and still be there on return. Cases: Route 101 and Route 120 (Hoenn),
+Viridian Forest and Route 13 (Kanto), Route 29, National Park, Route 39's wheat, Route 37's pink apricorn
+tree and Mt. Silver (Johto), and the seam. `--env PW_CUT_CASE=<text>` runs matching cases. **118/138** on
+the unfixed ROM (#664's head: every case cut to bare ground, so no stubble lay beside grass and the
+encounter walk could not run), **183/183** with the change. Tamper control: with Route 101's stubble
+0x02A given `MB_TALL_GRASS` in the ROM, the walk fails "no step on the stubble starts a wild battle"
+(2 battles).
+
+The view edge case (`route120_view_edge`) cuts Route 120's long grass at (25,86), walks with real input
+to (20,81) so the cut's bottom row is the last row of the saved map view, then saves, soft resets and
+continues. Continue reloads the row below the view from the layout and `LoadSavedMapView` repairs it
+with `FixLongGrassMetatilesWindowBottom` (`src/fldeff_cut.c`). That repair still keyed on
+`METATILE_General_Grass`, what Cut left before stubble, so the long grass roots under the cut came back
+(0x208 under the stubble 0x05C, long grass tips hanging under cut ground). It now cuts them again
+exactly as `SetCutGrassMetatiles` does. Every tile in the view and the row below must be what the
+player left. **Discrimination:** the case alone scores 14/15 on master (24..26,88 came back 0x2A9 to
+0x208); the whole suite scores **197/197** with the fix.
+
+### `DupKeyGiftScenes.lua`
+
+A key item the player already owns from another region must not break the scene that gives it.
+One bag serves all three regions and `IsDuplicateKeyClassItem` refuses a second copy, so
+`Std_ObtainItem` printed "But {PLAYER} already has one ..." in the middle of the speaker's lines
+(seen in a world campaign: Dad's S.S. TICKET after the Hoenn Hall of Fame, with Bill's ticket held).
+Four real scenes, each seeded the way the other region's give leaves the bag: Dad's ticket scene
+started on the real stairs from 2F (Lati TV color picked with A), the Mossdeep SUPER ROD fisherman
+with Kanto's rod, the Vermilion OLD ROD guru with a Hoenn or Johto rod, and the Rustboro Cutter's HM01
+(`givekeyitem`) with the S.S. Anne captain's HM01. Each must never show the refusal, must say the
+speaker's own already-have line, must play the rest of the scene, set the give's flags, leave one
+copy in the bag and give control back. Text is read from `gStringVar4`. Measured **30/38** on the
+unfixed ROM (all four refusals) and **38/38** fixed. `AuditDupKeyGifts.py` (host check) lists every
+key-class give with another source and fails on one that is not guarded, `givekeyitem`, an item
+ball, or allowlisted with a reason.
+### `RadioDirectorCardKey.lua`
+
+The Radio Tower Director's rescue talk in the Goldenrod Underground Storage, with and without
+Silph Co.'s Kanto CARD KEY held. `ITEM_CARD_KEY` is one item for both regions, and his script used
+`checkitem ITEM_CARD_KEY` to spot a repeat talk, so a Silph key skipped his rescue lines and the
+"open the shutters on 3F" hint. Setup writes `VAR_GOLDENROD_CITY_STATE` 9 (as the Underground
+Switches leave it), shows the Rockets and marks Eto beaten (his sight covers the only way in); the
+Silph key is seeded as the 5F ball leaves it (`FLAG_HIDE_SILPH_CO_5F_CARD_KEY` and one key in the
+pocket). The player walks in from the Department Store door and talks with A twice per case. First
+talk: the rescue lines, the shutter hint, "Oh, you already have a CARD KEY?" (Silph case) or
+"Obtained the Card Key!" (plain case), never the duplicate refusal. Second talk: the repeat plea
+only. Both end with one CARD KEY of quantity 1. Between cases the key is removed and
+`FLAG_GOT_RADIO_TOWER_CARD_KEY` cleared, back to new-game state. Unfixed **22/26**, fixed **26/26**.
+
+### `CianwoodFlyGate.lua`
+
+Chuck's wife (Cianwood City) must follow her own HM02 state. One bag serves three regions, so HM02 can
+already be held from Hoenn or Kanto, and her repeat line was picked with `checkitem ITEM_HM_FLY`: a
+player who had not beaten Chuck heard "My husband lost to you". With HM02 seeded the way an HM gift
+leaves it (TM/HM pocket, one copy), the player walks up to the wandering NPC and talks with real
+input: before Chuck she must say the easier-to-fly and beat-the-leader lines and never the "lost to
+you" line; after Chuck's victory state is written in the city (badge 5, the gym flag, the badge count,
+`VAR_GETFLY` 1) she must offer the HM, say the `givekeyitem` already-have line and the Fly speech, and
+set `VAR_GETFLY` to 2 with one HM02 in the bag; then her repeat line. A control without HM02 runs the
+same three talks with a real give. Text is read from `gStringVar4`. Measured **32/40** on the unfixed
+ROM and **40/40** fixed.
+
+### `CardKeyDescription.lua`
+
+ITEM_CARD_KEY is one item for Kanto's Silph Co. and Johto's Radio Tower Director, and its description
+named Silph Co.'s office in the obtain box over the Director's give. With the Director revealed and the
+basement grunts beaten, the player walks to him and talks with real input; the obtain box text
+(`gStringVar1`, where `ScriptShowItemDescription` formats it) must name no Silph Co. and read as a door
+key. The Bag's Key Items pocket is then opened on the CARD KEY and on a BASEMENT KEY (Wattson in Hoenn,
+Petrel in Johto; it named New Mauville) for screenshots; the Bag formats into a stack buffer, so those
+two are visual proof only. Measured **12/13** on the unfixed ROM and **13/13** fixed.
+
+### `TextWidthTour.lua`
+
+The lever for text measurement changes (ce646ce30b refactored `GetStringWidth` and `PrintGlyph`). Every input
+is a fixed frame count, so two builds that differ only in text code screenshot the same frames under the same
+names: title and main menu, both Options screens, the graphical and classic Start menus, every Bag pocket, the
+hub mart at 999,999 and at 7 money, the party menu and six summary pages, the Pokedex list and pages, both
+Trainer Card sides, Story pages, the PC menus and box, the naming screen, the Move Relearner, a field message
+with keypad icons, the BW battle UI (singles with Intimidate, doubles with Intimidate and Drizzle pop-ups,
+move grids, Hoenn and Kanto Safari), the Frontier Pass and the Hall of Fame. Compare two runs with
+`python3 test/overworld/TextWidthDiff.py <run-a> <run-b> --out <dir>`; it lists each differing pair with
+its pixel count and bounding box and writes before, after and change mask side by side.
+
+On its own the suite asserts each scene opens and returns to the field with no crash screen, and that every
+BW action-box label is centred in its button: the label's pixels are wherever `B_WIN_ACTION_MENU` differs
+from `sBWBattleUI_ActionBox`, and its left and right margins in the 48 px cell must agree within 1 px.
+ce646ce30b stopped subtracting the outline pixel from 16 px glyphs, which exposed `CHAR_BLOCK_1` claiming 16 px
+for 11 px of art: the Hoenn Safari POKeBLOCK label measured 48 instead of 42 and sat flush left (`left=0
+right=5`). Measured **79/80** on master at ce646ce30b, **80/80** with the glyph width fixed, and **80/80**
+on master with `src/text.c` reverted to ce646ce30b^. Diffing the reverted build against master over 211
+pairs changed only the Hoenn Safari action box and the main menu's version string.
+
+
+### `AlphSlidingPuzzleMash.lua`
+
+The Ruins of Alph sliding puzzles under seeded input mashes, on all four boards. After every input of
+a 700-input mash of the D-pad, A, L, R and same-frame chords (A+R, A+L, L+R, Start, Select), the live
+board must hold each of the 16 tile sprites exactly once on the board or in hand, the held tile must
+ride the cursor, the immovable tiles (found by trying to lift each tile with A) must not move, the
+cursor sprite must never carry a tile id or a rotation, and `sSlidingPuzzle->solved` must agree with
+an independent read of the board. A second mash adds B and B+A; when the puzzle closes, the completion
+flag must match the board it left. Then B and A on one frame over a tile must quit with nothing lifted.
+A seeded solver that turns tiles through either direction (sometimes a full extra turn) and swaps
+tiles onto occupied slots brings each board to its last tile; A and B on that frame must quit with
+the flag clear. On a fresh board the last tile goes down with A and L on one frame: the board must
+read solved with the cursor upright, 70 frames of A+B and chords through the glow must not close it,
+and the floor must drop the player to B1F with the flag set. Last, the Kabuto sign shows the solved
+picture (no cursor sprite) and closes. `PW_SEED=<n>` reseeds every mash. Measured **100/100** on
+seeds 1, 2 and 3; no defect found. Against a ROM with `src/sliding_puzzle.c` reverted to before
+ce646ce30b it scores **76/100**: all four boards rotate the cursor sprite on an A+R or A+L placement
+(found at inputs 63 to 121 of seed 1), and all four count the last tile placed with A+B as solved.
+
+The solver drops a tile knocked out by a swap on a free edge slot, and on any free slot when the
+edges are full. The Ho-Oh board starts with all eight edge slots taken. Before that fallback, a solve
+whose first pick was slot (3,2) lifted tile 14 from (0,2), swapped it for tile 5 and had nowhere to
+put 5, so the solve and its four follow-on checks failed at 95/100. That hit about one seed in five
+(seeds 7, 27 and 104729 among them), on master and on the pre-removal tree `5ac8745870^` alike. A
+board dump at seed 104729 showed a consistent game, with 15 tiles placed, tile 5 in hand and nine
+middle slots empty. With the fallback, seeds 1, 2, 3, 7, 27, 7919, 104729 and 2718281 score
+**100/100**. Against the same reverted ROM, seeds 1 and 104729 still score **76/100**.
+
+### `RevisedHintLines.lua`
+
+The six NPC and sign scripts whose lines ce646ce30b rewrote, each driven through its real trigger
+with a seeded A/B mash, Yes/No answers steered by the menu cursor. Elm's first directions after the
+starter must promise no phone number and leave `FLAG_ENABLE_PROF_BIRCH_MATCH_CALL` clear (the owner
+removed Johto's PROF. BIRCH contact); later visits repeat them, and after Togepi he asks about the
+POKeDEX without sending the player to a phone (unfixed 57/62, fixed 62/62). The Goldenrod bike clerk is refused (no bike, flag
+clear), accepted with a full Key Items pocket (the debug fill leaves 7 of 99 slots free, so the suite
+tops them up and swaps out any Mach Bike stack: the BAG is full line, no bike, flag clear) and accepted
+with room (one Mach Bike, flag set); his thanks and the second clerk's line must name the Mach Bike
+and SELECT. The 2F clerk's live `sMartInfo` stock must hold `ITEM_LUM_BERRY`, which is what makes YES
+the true answer to the quiz's new question 2; NO there must be a wrong answer that enables nothing,
+and YES must reach question 3 and a win that sets `FLAG_ENABLE_RADIO`. The Pallet notice and the Six
+Island old man repeat twice. Every talk must hand control back, and every line read from
+`gStringVar4` must carry the new wording and none of the old. `PW_SEED=<n>` reseeds the mash and
+`PW_TEXT=instant|fast|mid` picks the text speed. Measured **53/53** at Instant (seed 1), Fast (seed
+31) and Mid (seed 7); no defect found. Against a ROM with the six `scripts.inc` files reverted it
+scores **39/53**, every failure a line still carrying the old wording.
+
+### `HatchMetLocation.lua`
+
+Where a Pokemon was met, as hatching, gifts and OT names record it. Met location is a u8, but
+Johto's map sections run past 255 and three of them sit on the special met codes: Route 46 is 0xFD
+(`METLOC_SPECIAL_EGG`), Ice Path 0xFE (`METLOC_IN_GAME_TRADE`) and Dragon's Den 0xFF
+(`METLOC_FATEFUL_ENCOUNTER`). `CreateBoxMon` stores `MAPSEC_SPECIAL_AREA` for any section from 0xFD
+up, and the hatch takes its met location from that call. Five hatch cases (Ecruteak, Route 46, Ice
+Path, Dragon's Den, Mt. Silver) give a Togepi Egg with the `giveegg` command, leave it no cycles and
+the Day Care step counter one short, take one real step on the map and drive the scene with B. The
+Togepi must record the section (or `MAPSEC_SPECIAL_AREA`), met level 0 and 120 friendship; its SwSh
+summary memo (`gStringVar3` while the memo page is up) must say it hatched there; and a Protein used
+from the Bag on the spot must add 3 friendship plus the met-location bonus only where the stored
+location is the player's section and neither a special code nor `MAPSEC_SPECIAL_AREA`. A sixth Togepi
+hatches in Ice Path and gets its Protein in the Region Hub 2F, whose own section is
+`MAPSEC_SPECIAL_AREA`: `CalculateFriendshipBonuses` counted it as met there and added the bonus
+(120 -> 124), so the sentinel for every unrepresentable section matched the Hub 2F and the link rooms. Two gift cases (`createmon`, the command
+`givemon` runs) on Mt. Silver and in Dragon's Den must record `MAPSEC_SPECIAL_AREA` at the gift's
+level, and the memo must read "Met when it was Lv. 15 / Location: SPECIAL AREA". The OT case sets a
+seven-letter player name and gives Lapras whose OT name is a four-letter prefix of it with the
+player's ID: in a scripted wild battle it must gain 1.5 times an identical own Lapras's EXP; at
+level 100 with a met level of 5 the own Lapras must knock its foe out on the first turn three times
+while the prefix one must disobey under the no-badge cap (obedience here is the Gen 8+ rule, met level
+for one's own Pokemon); and its memo must say it only "seems to have met" there. Measured **65/66** on
+ce646ce30b (the Hub 2F bonus) and **66/66** with the fix. Against the parent of ce646ce30b, before the
+met-location and `IsOtherTrainer` changes, it scores **51/66**: Route 46, Ice Path and Dragon's Den store their raw sections (0xFD, 0xFE,
+0xFF, the special met codes), the memos name those places, the Protein adds the bonus on a special
+code, and the prefix Lapras gets no EXP boost and obeys.
+
+### `RelearnerLongLearnset.lua`
+
+The Move Relearner must list the whole level-up learnset of the longest learnsets.
+`MAX_LEVEL_UP_MOVES` caps how far `GetRelearnerLevelUpMoves` walks a learnset; it was 20, which hid
+the tail of 33 enabled species' learnsets, and is 33 now (Gallade's, the longest). Each case
+gives the Pokemon with its default moveset, warps into the Fallarbor relearner's house with Heart
+Scales and drives the real script: talk, YES, pick the lead in the chooser. The list read from
+`sMoveRelearnerStruct` must hold exactly the expected moves in learnset order, then Cancel (Gallade
+100: 29 ending in Swords Dance and Psycho Cut; Zangoose 50: 24 ending in Switcheroo and Detect). The
+cursor is driven to Cancel and back to the top, the list is mashed for 900 frames with a seeded mix of
+B, L, R, Select and the D-pad (no A), and then the last move is taught with A into the full moveset:
+it must replace the first slot at full PP, leave the other three alone and spend one Heart Scale,
+and the field must come back. Measured **24/24**; no defect found. Against the parent of ce646ce30b
+it scores **18/24**: both lists stop at 20 moves, so Psycho Cut and Detect are never offered. `PW_RELEARN_ONLY` and `PW_RELEARN_SEED` select cases and reseed the mash.
+
+### `SkyCharmLeagueGate.lua`
+
+The Hoenn League's door guards checked only the Feather Badge. Emerald could rely on the map for the
+rest: Ever Grande sits above a waterfall that needs the Rain Badge, and Juan's gym needs Dive, which
+needs the Mind Badge. The Sky Charm needs only the Feather Badge in Hoenn and flies over the waterfall,
+so a six-badge player could land at the League door and walk in. Once that player is champion, Tate
+and Liza hand over Calm Mind and offer only rematches, so the Mind Badge, the Space Center scene,
+Steven's Dive and the rest of Hoenn's story are gone for good. With Hoenn badges 1 to 6 and the Sky
+Charm registered, the suite takes off in Mossdeep, flies south through Route 127 into Route 128 and
+east into Ever Grande below the waterfall, lands at (18,6) in front of the League, walks in and talks
+to the left guard from (9,3); then it adds badges 7 and 8 and talks again. **Oracle:** the six-badge
+talk leaves `FLAG_ENTERED_ELITE_FOUR` clear and both guards on (9,2)/(10,2); the eight-badge talk sets
+the flag and moves them aside. **Discrimination:** unfixed 14/16 (admitted at six badges, guards on
+(8,2)/(11,2), so the eight-badge talk finds no guard in front), fixed 16/16.
+
+### `CapacityArrivals.lua`
+
+Pokémon arrivals with six in the party and all 420 box slots full, through each giver's own script:
+Castform, Beldum, Devon's Lileep, Birch's Cyndaquil, the Lavaridge Egg, the Silph Lapras, the Route 4
+Magikarp sale, the Celadon Eevee, the Dojo Hitmonlee, the Cianwood Tentacool, Kiyo's Tyrogue, the Ruins
+of Alph Kabuto, the Goldenrod Abra prize, Elm's aide's Togepi Egg, Devon's Anorith, the Ruins of Alph
+Aerodactyl, the Cinnabar Lab's Omanyte, the Dragon's Den elder's plain Dratini (a missed quiz answer)
+and the Five Island Water Labyrinth Togepi Egg. `AuditCapacity.py` proves each
+script tests its result; this plays the path it cannot see. Setup gives six Pokémon with `createmon`,
+fills the boxes with debug Fill PC Boxes Fast, seeds the story state each giver waits on and warps next
+to the giver; facing the giver, every press is real input. Each giver is talked to with A answering
+every prompt and under a seeded mash (only while the script runs), at Instant and Mid text: the giver
+must say there is no room, give nothing, record nothing, leave its ball on the table, take no money or
+coins, hand control back with a walkable field, and leave every party and box slot byte for byte. The
+Cinnabar scientist wanders, so he is talked to whenever he stands next to the player; the Water
+Labyrinth gentleman starts from `FLAG_NO_ROOM_FOR_TOGEPI_EGG`, the state his own refusal leaves, so
+the lead's friendship check is skipped. Then
+one box slot (a party slot for the Eggs) is freed and the gift taken with YES to the nickname and one
+letter typed: it must land in that slot, once, as the right species, with the letter in its nickname
+and no other slot changed. Before the Magikarp, the Route 4 Center's PC is switched on and off, which
+leaves `VAR_0x8004` at `PC_LOCATION_OTHER`. The Magikarp's PC branch opened the nickname screen without
+naming its target, so it renamed party slot `VAR_0x8004` ("Pidgey's nickname?") and the boxed Magikarp
+kept its name; with any other leftover above 5 it wrote the name past the party. **492/494** on the
+unfixed ROM (both Magikarp naming checks), **494/494** fixed. With the five later givers the suite runs
+**663/663** on the v14 ROM (no defect found). A mutant build that drops each new giver's refusal branch
+(the `NoMoreRoomForPokemon` jump, or the Water Labyrinth party-size test) fails 33 of their 189 checks:
+the gift recorded with storage full and no refusal line, in every accept and mash run. `ValidateConfigRules.py` now fails a
+script that opens the nickname screen without setting `VAR_0x8004`. `PW_CAP_ONLY=<text>` runs matching
+givers, `PW_CAP_SEED=<n>` reseeds the mashes.
+
+### `BattleNetShardEdges.lua`
+
+The Battle Net floor's currencies at their edges, through the real BP clerk, stone vendor and Director
+(`TryBuyBattleNetShard`, `GetBattleNetShardCount` and `DeductBattleNetShards` were only reviewed by hand
+in `AuditCapacity.py`). BP and the Items pocket are written in RAM and the counter reached by warp; every
+row, Yes/No and mash is real input. The clerk refuses 3 BP, turns exactly 4 into one shard, refuses a
+full pocket and a full 999 stack with the BP kept, and tops a 998 stack. The vendor refuses 34 mixed
+shards for a 35-shard stone, takes exactly 35 across four colours, sells the second page's 20-shard
+Pinsirite, buys nothing through Back then Exit, and refuses a full pocket with the shards kept. The
+Director gives the Mega Ring once, keeps the starter stone claimable when the pocket is full, gives it
+once with room and never again. Three seeded mashes each of the clerk and the vendor must conserve
+value: BP spent is 4 per shard, shards spent are each stone's listed price. Measured **85/85** with the
+default seed and `PW_BNET_SEED=777`; no defect found. `PW_BNET_ONLY=<text>` runs matching scenarios.
+
+### `SkyCharmReceptionGate.lua`
+
+Route 27's first-steps trigger at (25,24)/(25,25) was the only writer of `VAR_ROUTE27_STATE` 1. That
+value arms the Reception Gate's eight-badge trigger (it matches only 1), and the Indigo Plateau Center
+hides the Black Belt standing on (32,3), the one tile in front of Will's door, once the state is at
+least 1. Route 27 is open water east of New Bark Town and the Sky Charm (Johto's Storm Badge) flies
+over coord events, so a flier reached Route 26 with the state at 0: five badges walked through the gate
+to Victory Road, and with all eight the League stayed shut. `SkyCharmGaps.py` lists this trigger as a
+gate a flier skips. The Reception Gate now runs the first-steps state on entry while it is 0. With
+Johto badges 1-5 and the Sky Charm registered, the suite takes off in New Bark Town, flies across
+Route 27 over the trigger, east onto Route 26 and north to (12,7) on Route 26 North, lands, and walks
+into the gate and north. Then badges 6-8 and theater state 8 are written, the gate is walked again,
+and a debug warp to the Plateau Center is followed by a real walk to Will's door. A control re-arms
+the trigger and walks onto it from Tohjo Falls' mouth. **Oracle:** five badges are turned back at
+(11,14) and never reach Victory Road; eight pass; nobody stands on Silver's (32,8) and the door at
+(32,2) leads into Will's room; the walker still meets the fisherman and the state becomes 1.
+**Discrimination:** unfixed 16/20 (five badges reach Johto Victory Road, Silver waits in the Center,
+the Black Belt blocks Will's door), fixed 20/20.
+
+### `SkyCharmBlackthornSetup.lua`
+
+Eastern Johto's first-visit setup (`MahoganyTown_EventScript_TownTrigger`) hides Clair, Lance and Silver
+in Dragon's Den until their scenes, sets `VAR_BLACKTHORN_CITY_STATE` 1 (which arms the elder's trigger in
+front of the Den), and resets Santos's Spell Tag, the Ice Path Kimono scene and other gifts to their
+starting state. It ran from Route 42's east edge and Mahogany's transition only. Route 46 meets Route 29
+and climbs to Route 45 over one-way ledges, so walkers always reach Mahogany first, but the Sky Charm
+(Johto's Storm Badge) flies up them into Blackthorn City. A flier found the Den open, Clair waiting in
+it, and anything taken in Blackthorn was handed out again at the first Mahogany visit. Blackthorn's
+transition now runs the setup while Mahogany is unvisited, and Mahogany's own transition sets
+`FLAG_VISITED_MAHOGANY_TOWN`, so a Blackthorn entry does not unlock flying to it. With Johto badges 1-5
+and the Sky Charm registered, the suite takes off on Route 46, flies up it and Route 45 into Blackthorn,
+lands at (26,14) and walks north to the Den door; a debug warp then looks inside the Den. It takes
+Santos's gift (row 6, Saturday), warps to Mahogany for its first visit, and asks Santos again. **Oracle:**
+the elder stops the player before the Den, nobody stands on Clair's (29,14), and the bag holds one Spell
+Tag after the second talk. **Discrimination:** unfixed 13/16 (walks into the Den, Clair present, a second
+Spell Tag), fixed 16/16.
+
+### `MessageBoxFit.lua`
+
+Message lines must fit the SwSh message box. `SWSH_MESSAGE_BOX` narrowed every 27-tile message window
+to 26 tiles (208 px) and draws the "more text" arrow in the window's bottom-right 8x16 corner, filling
+that corner with the background first, so a line that waits on `\p` or `\l` from the bottom row loses
+whatever it printed past x = 200. `test/overworld/ValidateTextWidth.py` (a host check) measures every
+line; this suite plays four lines it caught with real input, a seven-letter player name (every
+naming-screen glyph is 6 px, so "MMMMMMM" is the widest name) and Instant text: the Hub's Frontier
+attendant (a Hub line), the Route 116 tunneler (Emerald), the Rustboro Gym guide (Emerald) and the
+Safari Zone gate Pokemon Center caretaker (a pokemonHnS line). At every prompt it reads the field
+text printer's `currentX`/`currentY` (+15/+16 on this build; the suite first asserts the font, x and y
+bytes beside them read 1, 0, 1, so a layout change fails instead of passing) and screenshots the box.
+Oracle: no bottom-row prompt line inks past 200 px and none past 208 px. On the unfixed ROM the lines
+end at 201, 207, 204 and 203 px (the tunneler's "machinery." shows as "machiner" under the arrow).
+Measured **16/20** on the unfixed ROM and **20/20** fixed.
+
+### `IndigoVictoryRoadExits.lua`
+
+Johto Victory Road 1F's top exit (39,5) put the player on the Johto Indigo Plateau's south stairs at
+(11,18). That cell is `MB_ROCK_STAIRS`, which fires no warp, and the stairs end one row lower at a map
+edge with no connection, so no walk led back into the cave. pokemonHnS joins the plateau's south edge
+to Route 23, which holds the cave mouth; the Johto League port left Route 23 out. A debug warp sets the
+player on Victory Road's top exit and everything after is real input: Down leaves the cave, the player
+walks on to the plateau and to the stair foot, then walks down the stairs and on to the cave mouth, Up
+enters Victory Road (it must land on the top exit), and Down leaves again (it must land on the first
+landing). The first landing, Route 23's path at (20,12) and the stair foot are shot at 14:30 and 22:30. Kanto (the plateau's stairs
+onto Route 23, Victory Road 2F's exit and the cave mouth back) and Hoenn (Victory Road 1F's top exit
+into Ever Grande City and back) are controls that pass on both ROMs. Measured **15/20** on the unfixed
+ROM, stuck at (11,19), and **20/20** fixed.
+
+### `SkyCharmSeams.lua`
+
+The Sky Charm crossed two map seams that walkers never reach. Route 28 joins Route 26 North by a seam
+behind cliffs, and the Reception Gate's guard (obj 2, shown until the Johto Hall of Fame sets
+`FLAG_INDIGOJUNCTION_HIDE_SILVER_GUARD`, the flag the Hub's Mt. Silver arrival also reads) is the only way
+in on foot. With Johto's Storm Badge a flier reached Route 28, Mt. Silver, its Center and the summit,
+where Red's first win runs `GameClear`: the Hall of Fame save, champion ribbons, `FLAG_SYS_GAME_CLEAR` and
+the DexNav detector, with no League beaten. Routes 5 to 8 connect to `SaffronCity_Connection_Frlg`, the
+real city's middle without its gatehouse rim, drawn so the routes can see Saffron. It has no people,
+doors or warps. A flier entered it, and so did a walker stepping off the sealed pockets those routes keep
+beside each seam; every way out on foot ends in a pocket or a wall, and Route 6's seam is offset 0 one way
+and 12 the other, so going north and back moved the player 12 tiles west. A player may no longer cross
+into the stand-in, or from Route 26 North into Route 28 while the guard stands, flying or on foot
+(`IsConnectionClosedAt` in `src/field_player_avatar.c`). With Johto badges 1-5 and the Sky Charm
+registered, the suite flies west from Route 26 North, lands below the gate and flies south into Route 26
+(an open seam). From Mt. Silver Outside it flies east over Route 28 into Route 26 North, the way home for a
+save that flew in before. With Kanto's third badge it flies at the stand-in from Routes 5, 6, 7 and 8,
+lands in the Route 5, 7 and 8 pockets and walks at the seam. Last it runs the Hall of Fame's own
+first-clear subroutine and flies into Route 28, Mt. Silver and its Center. **Oracle:** each closed flight
+stops on the edge row or column it took off toward, in the same column on Route 6; each pocket walk ends
+on its route; the Route 26 seam, the flight home and the champion's flight cross. **Discrimination:**
+unfixed 24/33 (each of the five closed flights and the three pocket walks entered Route 28 or the
+stand-in; Route 6 came back at (0,0)), fixed 33/33.
+
+### `EscapeRopeExits.lua`
+
+Escape Rope and Dig out of Viridian Forest, Ilex Forest and Mt. Silver. `UpdateEscapeWarp` kept
+Emerald's rule, the warp cell plus one row south. pokefirered adds the row only when the player is
+not facing south, since an arrow warp entered facing south leaves the player on the warp cell with
+the wall below, and it skips Viridian Forest, an outdoor map that allows escaping, so walking out of
+the forest into a gate never names the forest as the way out. The port dropped both. Entering
+Viridian Forest from Route 2 put the rope's landing on the gate roof at (5,14); leaving the forest
+north and walking back in made the rope land inside the forest at (5,10); Route 34's gate put Ilex
+Forest's rope and Dig in the cliff at (31,68); and Mt. Silver 2F entered from the snowfield's south
+arrow landed in the snowfield's rock at (24,18). The rule now follows pokefirered and skips any map
+that allows escaping (Ilex Forest and Mt. Silver's slopes have the same shape as Viridian Forest).
+Each case debug-warps beside a real entrance, walks through it and uses the Bag or the party menu;
+each landing must be the expected cell and the player must be able to step off it and back.
+**Discrimination:** unfixed 13/22 (all five landings and four walkability checks), fixed 22/22.
+`MtSilverEscape` 21/21, `TravelSaveContinue` 292/292 and `RegionMapAnywhereStress` 48/48 pass on
+the fixed build.
+
+### `OneIslandWhiteout.lua`
+
+A whiteout after healing at One Island must land in front of the nurse. One Island's Center is the
+one FRLG Center whose nurse stands at x=5, and pokefirered's `SetWhiteoutRespawnWarpAndHealerNpc`
+puts the player at (5,4) there. `heal_locations.json` carried pokefirered's Indigo Plateau and Pallet
+cells but not One Island's, so the default (7,4) put the player on the Battle Girl standing there,
+two cells right of the nurse, and the first step off could not come back. The suite walks into the
+Center through its door (its `ON_TRANSITION` sets the respawn point), loses a debug battle on One
+Island and follows the whiteout. The player must stand on (5,4), share the cell with no object,
+regain control, be healed and walk. **Discrimination:** unfixed 7/10 (`64/0 (7,4)`, sharing
+`localId=6`, the step back blocked), fixed 10/10. `JohtoWhiteoutHeal` 56/56 passes on the fixed build.
+
+`test/overworld/ValidateLandings.py` (host check) lists every cell Fly, Teleport, a whiteout, an
+Escape Rope or Dig can put the player on: each heal location, each whiteout cell and each escape
+point `UpdateEscapeWarp` can record before an escape-allowing map. A cell with collision, a ledge,
+no walkable step off it, or an object standing on it fails, and water fails for heal and whiteout
+cells only. Escape points follow the fixed `UpdateEscapeWarp` rule. It flagged this whiteout cell;
+the one KNOWN entry is a dead Route 26 warp no walk reaches.
+
+### `JohtoTradeOddEgg.lua`
+
+Two Johto gifts ported from pokemonHnS, with real input. **Blackthorn House 2:** Emy's script names
+`INGAME_TRADE_MR_MIME`, which is also FRLG's Route 2 trade, so she asked for an Abra and handed over a
+second copy of REYLEY's Kanto Mr. Mime. HnS has her trade MIMIEN (OT EMY, Smoke Ball) for a Dodrio, now
+`INGAME_TRADE_MR_MIME_EMY`. With an Abra and a Dodrio in the party, talking, Yes and the box chooser pick
+the Dodrio: it must become a Mr. Mime with trainer ID 10283, the Abra must stay, her flag must be set and a
+second talk must not trade. **Route 34 Day Care:** the couple's son gives the Odd Egg only for one of seven
+four-word answers (BABE POKEMON, then a type word and an ability word from the bookshelves), and the answer
+picks the baby. HnS's matcher was never ported, so any changed phrase gave a Pichu Egg; the answer now uses
+its own Easy Chat type (`EASY_CHAT_TYPE_ODD_EGG`, matched like the Berry Master's wife) and no longer writes
+into TV show slot 0. A one-word answer picked on the real word screen (A on the first slot, first group,
+first word) must be refused with no Egg; the Elekid answer, written into the open screen's phrase as the
+word picker would and confirmed with Start and Yes, must give an Elekid Egg knowing Dizzy Punch; a third
+talk gives nothing. **Discrimination:** unfixed 13/19 (Emy asked for an Abra and traded nothing; the one-word
+answer got a Pichu Egg, so the Elekid answer never ran), fixed 20/20.
+### `IndigoSilverDaily.lua`
+
+Silver's once-a-day rematch in the Johto Indigo Plateau Pokemon Center, which no suite reached. Route 27's
+first steps hide him (`FLAG_HIDE_INDIGO_PLATEAU_SILVER`); upstream pokemonHnS shows him again after a
+post-League battle in its own Mt. Moon, which this game's FRLG Kanto does not have, so the object, its
+`TRAINER_RIVAL_*_7` teams and the rematch were unreachable. His script records the win in
+`FLAG_DAILY_BEAT_SILVER`, which lives in the Johto flag bank outside the window `ClearDailyFlags` wipes
+(the haircut brothers and the Bug-Catching Contest were added there by hand), so a shown Silver would also
+have refused every rematch after the first. From a fresh game the suite leaves Silver hidden as Route 27
+does and sets the wall clock as New Bark's does, checks he is absent before the League, then plays the
+Johto Hall of Fame from its own ON_FRAME scene to the title and continues at New Bark. In the Center,
+looking from (32,12) because (32,8) is outside the spawn window from the door, Silver must stand at (32,8).
+Talking to him with real input starts a battle (the foe's HP is zeroed until it ends; the battle is not under
+test), the win sets the daily flag, and a second talk the same day starts none. With the clock wound to
+23:56 the emulator's RTC runs five minutes past midnight, the player leaves the Center
+(`DoTimeBasedEvents` never runs inside one) and returns: `VAR_DAYS` must record the new day, the flag must
+be clear and Silver must battle again. The Center's ON_TRANSITION now shows Silver for a Johto champion, so a
+save that became champion before the change sees him too. **Discrimination:** unfixed 8/9 (no Silver
+object at (32,8), hide flag still set), with only `FLAG_DAILY_BEAT_SILVER` left out of `ClearDailyFlags`
+22/25 (the flag stayed set the next day and Silver started no battle), fixed 25/25.
+
+### `PhoneRayquazaCallStory.lua`
+
+May's or Brendan's Rayquaza call rings 250 steps after the Space Center battle (`ShouldDoRivalRayquazaCall`)
+and clears `FLAG_DEFEATED_MAGMA_SPACE_CENTER`, which Emerald sets only to arm that call. The Story resolver
+read the same flag as proof the Space Center was saved, so after the phone rang Story said "Help Steven
+against Magma" again until the Seafloor Cavern crisis. The suite leaves the state the Space Center's
+victory script leaves (`VAR_MOSSDEEP_SPACE_CENTER_STATE` 3, the flag, Steven's house 1) over seven Hoenn
+badges and Surf, then walks real steps until the call rings: once in Mossdeep with A answering it, once in
+Johto's Violet City with a seeded mash of every button under the call (`PW_PHONE_SEED`, default 9101).
+**Oracle:** Story reads `hoenn.dive` before the call; the call rings on its step count, clears its flag,
+returns control to a walkable field with party and money unchanged; Story still reads `hoenn.dive` after
+it, opened from the Start menu. `test/overworld/story-progress/hoenn_cases.inc` checks the same case
+natively. **Discrimination:** unfixed 30/32 (Story read `hoenn.space_center` after both calls), fixed 32/32.
+
+### `PhoneMatchCallRegions.lua`
+
+Manual (it walks thousands of steps): `test/overworld/mgba-run.sh test/overworld/lua/PhoneMatchCallRegions.lua
+pokemonworld.gba --env PW_MAX_FRAMES=2000000 --timeout 3000`. Random Match Calls from Hoenn trainers
+(`TryStartMatchCall`: every tenth step, once per ten RTC minutes, a 30% roll or 60% behind Lightning Rod)
+ring in every region, and no suite had let one ring. The suite leaves the state the Rustboro PokeNav scene
+and five registrations leave (`FLAG_HAS_MATCH_CALL`, registered-trainer flags 0 to 4) over five Hoenn
+badges, leads with a Lightning Rod Rhyhorn, takes the first call in Mossdeep, then paces Violet City and
+Viridian City until a timed call rings in each, with a seeded mash of every button under the Violet call
+(`PW_PHONE_SEED`, default 9101). **Oracle:** each call rings, returns control to a walkable field on the
+same map, and leaves the party (compared from the ring), money and registrations unchanged, with no crash
+screen. **Result:** no defect found. 24/24 at the default clock and at a night clock (`--rtc 1704171600`,
+seed 31337); the Johto and Kanto calls came after 1,546 to 7,026 steps.
+
+### `FishingAcrossRegions.lua`
+
+Fishing in all three regions through the SELECT key-item path. Each cast warps to a shore cell, faces
+the water, registers one rod and presses SELECT; the suite reads `Task_Fishing`'s step and presses A on
+"Oh! A bite!" (step 9: `I_FISHING_MINIGAME` is `GEN_2`, so the rod waits for A with no timeout) and on
+"A POKéMON's on the hook!", then flees with a level-100 Lapras. **Oracle:** a cast ends in a battle whose
+foe (`gBattleMons[1]`) is in that map's `fishing_mons`, or in "Not even a nibble"; the rod is put away
+(player graphics restored), the field unlocks, a step away from the shore lands and the follower walks
+out beside the player. New Bark Town, Vermilion City and Route 104 must start at least one fishing
+battle across the three rods; Kanto Route 18, Johto's Bellchime Trail and the Battle
+Frontier's west side have fishable water and no fishing table (the same in pokefirered, pokemonHnS and
+pokeemerald), so every rod there says "Not even a nibble". Eight seeded mash casts (`PW_FISH_SEED`,
+default 9001) press A, B, Start, Select, L, R and the D-pad through each cast, and four Super Rod casts
+run while surfing. Last, a rod used facing land must show the region's own line and give control back:
+the "time and place" message was Emerald's "DAD's advice…" everywhere, while pokefirered says "OAK:
+{PLAYER}! This isn't the time to use that!" and pokemonHnS "ELM's advice…". `DisplayDadsAdviceCannotUseItemMessage`
+now picks the line by `GetCurrentRegion()`. **Discrimination:** unfixed 164/166 (New Bark and
+Vermilion read `DAD's`), fixed 166/166. Needs `--timeout 1800`.
+
+### `WaterFieldMoves.lua`
+
+Surf, Waterfall and Dive with a follower, by real input after a debug warp to a coordinate. **Surf
+cycles:** on Route 32's pier, A and YES ten times, stepping back onto land each time; the follower must
+come out beside the player after one step, and the live sprite count, `sSpriteTileAllocBitmap` and
+`sSpritePaletteTags` must match the first cycle (the Surf mount is the party mon's own overworld sprite
+since #9, loaded through the follower graphics path). **Waterfall:** Johto Route 47, Kanto Cape Brink and
+Hoenn Route 119: A and YES below the falls carries the player to the top still surfing, and surfing south
+lands back in the pool. Route 47's row under its falls (metatile 0x137) is `MB_NORMAL` at elevation 1 in
+pokemonHnS too, so the case starts one row lower. **Dive:** A on Route 41's deep water (no dive connection)
+must not dive; on Route 124, A and YES dives and B and YES emerges on the same tile. No defect found:
+71/71 on the pass 9 build. `AuditWaterEncounters.py` is the static half: it floods every map with
+`ValidateReachability`'s rules and lists maps where the player can surf, fish, smash or headbutt with no
+matching table, tables no reachable terrain uses, and (with `--hns DIR`) Johto tables that differ from
+pokemonHnS. On the pass 9 tree every missing table matched its source game and every Johto difference was
+a deliberate species swap.
+
+
+### `JohtoPostgameCameos.lua`
+
+Eight Johto objects that pokemonHnS hides at new game (its `data/scripts/new_game.inc`) stood in the world
+from turn one, because the port never registered their hide flags and nothing outside each object's own
+script sets them. Prof. Oak filled the one-tile corridor to the sailor in Olivine's port hall, and talking
+to him handed over the National Pokedex before the League. Seven gym-leader cameos with post-League lines
+stood in Goldenrod's Department Store 6F (Whitney), Bellchime Trail (Morty), the Olivine Cafe (Jasmine,
+while the story has her at the Lighthouse), Olivine's pier (Sabrina), the Lake of Rage (Pryce), Dragon's
+Den (a second Clair) and the Reception Gate (Janine). HnS shows Oak when Elm hands over the S.S. Ticket and
+the seven when the S.S. Aqua lands in Vermilion, its only way to Kanto. Here the Region Hub reaches Kanto
+too and the boat is optional, so a Johto champion who never boarded never met them: the Johto Hall of Fame
+shows them instead. Every line also sent the player to the FIGHTING DOJO, whose gym-leader roster was cut
+(#101); they now name each leader's own GYM, where a Johto champion gets a rematch, and Janine (no battle
+anywhere) just runs her errand. `test/overworld/AuditHideFlags.py --source ...` found the eight
+(UNREGISTERED).
+
+The suite enters Johto through the Hub's JOHTO gate (the HUB PASS), checks the seven cameo flags are set at
+new game and that Whitney, Jasmine, Sabrina and Janine (the cameos within a warp's spawn window) are absent,
+then walks the port corridor to Oak's tile with real input and asserts no National Pokedex. Oak's flag
+stays clear at new game (the port's ON_TRANSITION hides him until `VAR_NEWBARKTOWN_LABSTATE` 11), so this
+fresh game is also the state of a save made before the change. It then plays Lance's Hall of Fame ceremony
+(`VAR_LEAGUE_STATE` 6) to the title, continues the file in New Bark, takes the HUB PASS to the Hub, crosses
+the KANTO gate, comes back with the HUB PASS and the JOHTO gate's defaults (the remembered team), and the
+seven flags must be clear. Each of the four cameos in reach must stand on her tile, her line (read from
+`gStringVar4`) must name her GYM (Janine: her lunch errand) and never the DOJO, and she must leave. It then
+leaves `VAR_NEWBARKTOWN_LABSTATE` 10 as Elm's League call does, talks to Elm for the ticket, and Oak must
+stand at (8,16) and give the dex. Last it leaves `VAR_SSAQUA_STATE` 5 as the voyage's Metal Coat scene does
+and takes the S.S. Aqua door sailor's YES from (28,2): the landing must leave the three unmet cameos shown
+and must not bring back the four already met (Whitney stays out of the 6F).
+
+**Discrimination.** The first version (no Hall of Fame or Hub legs): before the new-game hide 31/45 (the
+seven flags clear, all four cameos and Oak visible, Oak blocking (8,15) and his scene setting
+`FLAG_SYS_NATIONAL_DEX`), with it 45/45. This version on stress9/hide9 c5902380c9 (cameos shown only by the
+boat landing) 61/77: after the Hall of Fame and the Hub round trip all seven flags are still set and all
+four cameos absent, then the landing brings the four back (Whitney visible at (20,9)). With the Hall of
+Fame reveal and the reworded lines 101/101.
+
+### `BaobaMatchCall.lua`
+
+Warden Baoba's Route 39 scene says "{PLAYER} registered BAOBA in the POKéNAV!" and sets
+`FLAG_ENABLE_BAOBA_MATCH_CALL`, but no Match Call contact read that flag, so the number he gave could
+not be seen or called. pokemonHnS defines the contact (an NPC header, "SAFARI WARDEN", Safari Zone
+Gate, two call lines with the second gated on `FLAG_AMPHAROS_HEALED`), and `MC_HEADER_BAOBA` now
+carries it. With the PokeGear, Match Call and MOM's flag set (so the list opens before Baoba), the suite warps to Route 39 and opens the Match Call list from the Start menu with real
+input, then walks into the shadow trigger and plays the scene with a seeded mash of A, B and Down
+(B at the Gold/Silver choice asks again). It opens the list again and calls every contact, then
+calls once more after Ampharos is healed. **Oracle:** the contact list read from the live Match Call
+menu and each call's text from `gStringVar4`: no BAOBA before the scene, exactly one after, the list
+one longer, his call says the Safari Zone is nearly ready and later that it is open, MOM still
+answers, and no PROF. BIRCH is listed (Elm no longer registers him). Every call ends back on the list and the field is walkable after each visit.
+**Discrimination:** unfixed 29/33 (the list stays at three contacts and no call answers as BAOBA),
+fixed 35/35 (29/29 once Elm stopped registering PROF. BIRCH, one call fewer per visit). Seeds 1, 3, 7 and 11, and seed 5 with Instant text, pass. `PW_SEED=<n>` reseeds the
+mash, `PW_INSTANT=1` sets Instant text.
+
+### `PyramidSummaryRelearn.lua`
+
+The Summary's move relearner while a Battle Pyramid challenge or the Battle Tower multi partner room
+holds the party. Both keep the real party in SaveBlock1's copy, and every resume of the field (closing
+the party screen included) runs `RestorePyramidPlayerParty`, which writes each challenge Pokemon back
+over its saved copy after replacing any move the copy did not know with Sketch: vanilla has no way to
+change moves there, so a new move is treated as a cheat. The party screen opens the Summary in
+`SUMMARY_MODE_NORMAL`, whose moves page offered the relearner (Start). The suite gives six level 50
+Pokemon, takes each real Lv. 50 challenge with real input (the Pyramid's first floor, the multi partner
+room), opens the lead's Summary from the Start menu's party screen and presses Start on the moves page;
+if the relearner opens it teaches the first move over the first slot. **Oracle:** the relearner does not
+open, the lead and its saved copy know no Sketch back on the field, and after Retire (Pyramid) or quitting
+at the room attendant (multi) the lead has exactly the four moves it entered with. **Discrimination:**
+unfixed 17/25 (in both rooms the relearner taught Vine Whip over Synthesis, the field turned it into
+Sketch in the challenge party and the saved copy, and the player's Ivysaur left with Sketch), fixed 25/25.
+A control opens the relearner the same way in the hub first.
+### `MrStoneMatchCallGate.lua`
+
+Johto's PokeGear is Emerald's PokeNav, and Emerald lists MR. STONE with no flag because he hands the
+device over. A Johto-first player found Devon's president in the PokeGear the moment their mother gave
+it to them, talking about a letter for STEVEN in DEWFORD, and calling him set
+`FLAG_ENABLE_MR_STONE_POKENAV`; once Elm registered his number, MR. STONE still headed the list. Gating
+MR. STONE alone left a Match Call list with nobody in it, which draws stray tiles and calls whatever
+the unwritten first entry holds. The suite crosses the hub's Johto gate and plays the clock and the
+mother's PokeGear scene with real input, steps outdoors and opens the PokeNav from the Start menu (and,
+if Match Call is offered, the list, mashing A, Up and Down). Then Elm's first directions play out:
+he gives no number, so the PokeGear still offers no Match Call while its main menu cursor is mashed.
+Then Devon's 3F scene gives the PokeNav, and Birch's Route 110 scene registers PROF. BIRCH. From a fresh-boot savestate,
+a Hoenn-first player plays Devon's scene and the Rustboro scientist's tutorial (pick POKeNAV, call MR.
+STONE), then calls him from the list and plays Birch's Route 110 scene. **Oracle:** the live main menu type and Match Call list; the
+PokeGear lists no MR. STONE and offers Match Call only with a contact; after Elm's directions
+`FLAG_ENABLE_PROF_BIRCH_MATCH_CALL` is clear and the cursor never reaches Match Call; Birch's Route 110
+scene registers him in both orders and his call answers as PROF. BIRCH; MR. STONE appears once Devon's scene sets `FLAG_RECEIVED_POKENAV`; the Hoenn
+tutorial call is his first line and the next is the letter errand. **Discrimination:** unfixed 45/51
+(MR. STONE listed and called from New Bark, listed above Elm, and Elm's slot answered as MR. STONE),
+MR. STONE gated without the menu change 50/51 (Match Call offered with 0 contacts), fixed 51/51.
+### `PalaceLobbyCancel.lua`
+
+Every cancel at the Battle Palace lobby attendants, singles and doubles, with a follower out. The
+party-restoring cancel (`LoadPartyAndCancelChallenge`) is reached by backing out of the party pick
+with none chosen and with three chosen (B, then YES), and by NO and B at the save prompt; the plain
+cancel by CANCEL and B at the first menu and at the level menu. The pick chooses slots 3, 2, 1, so a
+party reordered to the pick would put Venusaur ahead of the Charizard follower. The base saves the
+game from the Start menu, which also writes the party copy `SavePlayerParty` keeps in
+`SaveBlock1.playerParty`; the "stale" cases then gain a fifth Pokemon without saving, so that copy lags
+the live party the way it does after any earlier save or challenge, and the suite asserts it is the old
+four before cancelling at the save prompt and at the pick. **Oracle:** control returns in the lobby,
+the player walks, the party is byte-identical to the one that walked in, the frontier status is 0, and
+the follower is the lead on release and walks behind the player. **Discrimination:** this guards the
+cancel path's line, which read `callnative LoadPlayerParty` (a typo in the 2022 follower port, still on
+upstream expansion) where every other lobby runs `callnative UpdateFollowingPokemon`. No defect was
+observable: the second load copies the same buffer again, the Attendant's `SavePlayerParty` refreshes
+that buffer before any cancel, and returning from the party screen respawns the follower
+(`ReturnToFieldLocal`), so the unfixed ROM passes 172/172 and the fixed ROM 172/172. A tamper control
+that drops the Attendant's `SavePlayerParty` and removes the follower on that cancel fails 144/172:
+both stale cases in each mode drop the fifth Pokemon, and all 24 follower checks on the
+party-restoring cancels fail.
+Johto's PROF. BIRCH contact removed: unfixed 65/69 (Elm set the flag, the PokeGear offered Match Call
+with the cursor on it, and the Johto player arrived in Hoenn already registered), fixed 69/69.
+### `TrimmedJohtoScenes.lua`
+
+The reachable Johto and hub scripts whose bodies 5ac8745870 rewrote and that no other suite plays.
+`test/overworld/ScriptRemovalDiff.py 5ac8745870^ 5ac8745870` lists every surviving label whose body
+changed, every removed label, macro, flag, special and opcode with its uses in scripts the old tree
+could reach, and the map event changes by index; with `--elf` it resolves `gScriptCmdTable` and
+`gSpecials` by index on two builds. Each cut branch sat behind a stub that returned FALSE, a flag
+nothing sets, or state a new game cannot hold. The suite plays what is left with real input and a
+seeded mash (`PW_TRIM_SEED`): the Curator twice after the declined arrival tour (control returns,
+one Hub Pass unless the mash replays the tour, the guide is home at (22,7), the tour flag stays set);
+walking into Mr. Pokemon's house with `VAR_CHERRYGROVE_CITY_STATE` 1 (one Mystery Egg, the egg and
+Pokedex flags, Cherrygrove 2 and lab 4); Olivine's ticket woman for a Kanto champion (one Aurora
+Ticket and the Birth Island ship flag, nothing more on a second talk); the S.S. Aqua cabin bed (a
+Pokemon at 1 HP is healed); the Safari Zone Gate incense clerk (the BUY list opens, B leaves, money
+unchanged). Every scene ends with a walkable field. **Discrimination:** no defect was found, so
+there is no unfixed build. The same suite on the pre-removal ROM (run from a worktree at
+`5ac8745870^`, whose own `GenLuaSymbols.py` matches its SaveBlock3 layout) and on master scored
+32/32, 35/35 and 35/35 for seeds 1, 77 and 31337 on both builds; seed 1 replays the tour on both.
+### `LinkEraRemnants.lua`
+
+Link-era features retired by the single-player merge, reached through every entry point the player
+still has. The floor tile in front of the Olivine, Cianwood, Mahogany and Blackthorn gym signs is a
+pokemonHnS metatile tagged `MB_CABLE_BOX_RESULTS_1`, the Cable Club's results monitor, so pressing A
+at it opened the LINK BATTLE RESULTS table on the street. The suite walks up to each tile and presses
+A, then steps onto it and reads the sign as the positive control. The Frontier Maniac in Lounge 2
+names one Battle Tower mode or facility per day; nine real `UpdatePerDay` runs (VAR_DAYS one behind
+the clock at each map load) and nine talks follow his rotation from Battle Tower MULTI. The Route 114
+berry man gives his daily berry. The records boards kept for the retired minigames and link modes
+(Pokemon Jump and Dodrio Berry Picking at Mossdeep, the Berry Crush rankings at Slateport and
+Cerulean, the Lilycove blender speed and link contest boards) each open from their sign; their
+viewers were cut down in 5ac8745870 and their specials wait on the window task. **Oracle:** `gStringVar4` across each talk: no WIN/LOSE/DRAW table at
+the doorsteps and the sign text behind them; no MULTI-LINK day and every other mode named once in nine
+days; a berry and no BERRY CRUSH; each board takes control and gives it back. Every talk hands control back, the field is walkable and no crash
+screen appears. PW_SEED reseeds the mash and PW_TEXT picks the text speed. **Discrimination:**
+unfixed 109/116 (four link tables, the MULTI-LINK day and its missing rotation slot, the BERRY CRUSH
+line), fixed 116/116. The doorstep, maniac and berry man checks also measured 92/92 fixed at seeds 7,
+31337 and 99 across mid, fast and instant text and three clocks. The board checks pass on both builds; a
+tamper control that empties `ShowPokemonJumpRecords` leaves the Mossdeep board's script waiting and
+fails 114/116.
+
+### `TrainerTowerLobby.lua`
+
+The Sevii Trainer Tower lobby, closed for renovations. Its time board ran `ShowTrainerHillRecords`
+with `VAR_0x8004` 1, and that special's Trainer Tower branch (`PrintTrainerTowerRecords`) is
+compiled out, so reading the board faded to an empty records frame. The board's sign event, its
+script and the dead branch are gone; Route 111's Trainer Hill board keeps the records screen. The
+suite walks in through the Seven Island door with a fainted lead and 0 money and plays every lobby
+event with real input under a seeded mash of A, B, Start, L, R and the D-pad (never Select): the
+board must open no blank records screen (window 0's ink after the fade), the entry trigger must
+walk the player back below the counter, the nurse must heal across her counter, the clerk's mart
+must take nothing from an empty wallet, the floors stay sealed and the door returns to Seven Island.
+Control: the Trainer Hill board still prints its TIME BOARD (6,373 inked pixels). Unfixed **27/28**
+(the blank board, also on the pre-removal ROM), fixed **28/28**. `PW_TOWER_BASE=<n>` reseeds.
+
+### `HofEggRecord.lua`
+
+A Hall of Fame team with an Egg and a fainted Pokemon, after 5ac8745870 retired the loader that
+rewrote an older build's Egg value (Classic Cap Pikachu) and folded both induction screens' record
+loading into one condition. The party is a level 70 Mewtwo, a Togepi Egg from `giveegg` and a level
+30 Pidgey at 0 HP. Each region's room script inducts it under a seeded mash until the soft reset;
+Continue must return the same three members, the Egg still an Egg, and the game clear heals Pidgey
+as in Emerald (it is knocked out again before the next induction). HALL OF FAME is then opened at
+the Viridian PC (Kanto viewer) and the Oldale PC (Emerald viewer) with real input: three records of
+Mewtwo, the Egg and Pidgey, the Egg recorded as `SPECIES_EGG` rather than Togepi, and on every
+record's Egg page window 0's "No." line is blank while Mewtwo's and Pidgey's print one. A soft reset
+inside the viewer must Continue at the last save (New Bark Town) with the party intact. Coverage; no
+defect found: **48/48** on master and on the pre-removal ROM. A tamper build of the pre-removal tree
+(its induction code matches master) whose inductions store
+`MON_DATA_SPECIES` instead of `MON_DATA_SPECIES_OR_EGG` scores **41/48**: the Egg is recorded as
+Togepi and all six Egg pages print a "No." line.
+`PW_HOFEGG_BASE=<n>` reseeds.
+
+### `InGameTradeSweep.lua`
+
+Every in-game trade through its own NPC: four in Hoenn, nine in Kanto (the table 5ac8745870 trimmed
+to the FireRed rows) and four in Johto. Each case warps beside the trader with Magikarp, an Egg of
+the requested species, two Magikarp, the requested species and a Magikarp. With real input it
+declines once, offers the Egg, offers a Magikarp, then offers the requested Pokemon and mashes A, B,
+Start, L, R and the D-pad through the trade scene. Kanto's traders pick from the party menu; the
+`ingame_trade` macro's pick from the storage screen's party column (`OW_CHOOSE_FROM_PC_AND_PARTY`),
+steered by `sCursorArea` and `sCursorPosition`. Declining and both wrong offers must leave the party
+and the trade flag untouched; the trade must put the promised species in slot 5 with a valid
+checksum, keep the other five members (the Egg still an Egg), set the flag and return control; a
+second talk must open no picker. Coverage; no defect found: **324/324** on master (the
+pre-removal ROM passed all 307 checks the suite had before its per-case control check). A tamper build of the pre-removal tree (its trade code matches master) without
+`GetTradeSpecies`'s Egg check scores **8/27**: Seedot's
+trader takes the Egg, control does not come back within 600 B presses, and the later cases
+cannot start.
+`PW_TRADE_ONLY=<text>` runs matching trades; run it with `--env PW_MAX_FRAMES=2000000`.
+
+### `CeladonCoinCaseRegions.lua`
+
+The Celadon Game Corner with a COIN CASE from another region. The player finds the case in the
+Goldenrod Underground with real input and never meets the Celadon restaurant man; only the wallet
+and the coin balance are seeded. The coin clerk must sell 50 coins for 1,000, refuse an empty wallet,
+fill a 9,990-coin case charging only for the 9 coins that fit (180), refuse a full case and a wallet
+one short of 5,000 coins' price, and survive a seeded mash (`PW_COIN_SEED`, default 10) in which
+every coin gained costs exactly 20. A hidden coin spot must pay 10, the fisher 10, slot machine 5 must
+start, and the Pokemon, TM and item prize clerks must open their lists (Abra is bought for 180).
+Every talk hands control back with no crash and a walkable field. Every Celadon coin service checked
+`FLAG_GOT_COIN_CASE`, which only the restaurant man sets, so a Hoenn or Johto COIN CASE was told
+"You don't have a COIN CASE." **Measured:** unfixed **24/32** (clerk, edge fill, hidden coins, fisher,
+slots and all three prize clerks refused); fixed **32/32** at seeds 10 and 31337, and at seed 4242
+with a night clock (`--rtc 1704171600`).
+
+### `GameCornerOwnedTms.lua`
+
+TM prizes the player already owns at the Mauville, Goldenrod and Celadon TM counters. TMs are
+reusable and important here, so a second copy can never be used, sold or tossed, and the Poke Mart
+already marks an owned TM SOLD OUT. With the Coin Case seeded (and the restaurant flag set) and real
+menu input, each counter's first purchase must take the coins and add the TM, a second request for
+the same TM must keep the coins and the count, and a seeded mash with a full case (`PW_TM_SEED`,
+default 7) may spend coins only on TMs the bag did not hold, at their prices, one copy each.
+**Measured:** unfixed **19/25** (each counter charged 1,500, 3,500 or 4,000 coins for a second copy,
+and the mash bought duplicates); fixed **25/25** at seeds 7, 31337 and 99 (seed 99 bought a new
+TM35 in Mauville for 4,000).
+
+### `KantoTrainerCardExtras.lua`
+
+The two Kanto NPCs that promised something on the Trainer Card. This game's card is always the
+Emerald card, which draws neither FRLG's party photo icons nor its stickers, yet Celadon's POKéMON
+PRINTER charged 50 for "a print of your POKéMON on the back of your TRAINER CARD" and Four Island's
+sticker man said "The HALL OF FAME STICKER was applied to the TRAINER CARD." Each is played with real
+input (one Hall of Fame entry seeded for the brag), then the card is opened from the Start menu and
+flipped. **Oracle:** the printer may charge only if the card back draws icon tiles (BG3 224 to 319),
+and the sticker man may announce a sticker only if the back draws one (BG3 320 to 331); both talks
+must hand control back. **Measured:** unfixed **6/8** (charged 50 with 0 icon cells; the sticker
+line printed with 0 sticker cells); fixed **8/8**, also with a night clock.
+
+### `ServiceNpcStress.lua`
+
+The service NPCs that inspect and change a Pokemon, in all three regions, with real input at Instant
+text: Hoenn's Fury Cutter and Rollout tutors and Kanto's Seismic Toss tutor, the Lilycove, Fuchsia and
+Blackthorn Move Deleters, the Fallarbor, Two Island and Blackthorn Move Relearners, and the Slateport,
+Lavender and Goldenrod Name Raters. Mew comes from the debug Give menu with its moves, PP, PP Ups, OT
+and nickname written into the party or a PC box; fees come from an additem script. **Tutors** teach
+into a full moveset over a Psychic with three PP Ups (16 PP), over a Metronome with no PP left, and
+for a boxed Mew picked in the storage chooser; **relearners** over the same Psychic. **Deleters:** NO at
+the offer, B in the chooser, an Egg, a one-move Mew, B mashed on the move list, NO at the final
+question, deleting the second move, deleting Surf (an HM: all three source games and
+`P_CAN_FORGET_HIDDEN_MOVE` allow it), and in Lilycove a boxed Mew. **Name Raters:** the Egg, NO to a
+better name, a twelve-letter nickname, an empty one, and a Mew traded in from another OT, which
+Slateport and Lavender refuse and Goldenrod offers to rename (pokemonHnS commented that check out).
+**Oracle:** the new move has its base PP and that slot's PP Ups are cleared; a deleted move's
+followers move up with their own PP and PP Ups; the nickname bytes, all twelve, are the typed ones and
+an empty entry keeps them; exactly one fee is taken; every other slot keeps its moves, PP, PP Ups,
+nickname, OT and checksum; the NPC printed the expected lines; no crash; control returns.
+**Discrimination:** the Hoenn tutors resume their learning task after the summary screen
+(`Task_ReturnToFieldWhileLearningMove`, `src/field_specials.c`), and the resumed task lost
+`tRecoverPp`, so `LearnMove` kept the forgotten move's PP whenever it was not above the new move's
+base PP. Unfixed 411/414 (Fury Cutter 16/20, Rollout 0/20, the boxed Mew's Fury Cutter 16/20), fixed
+414/414. The Kanto tutor (party menu, `SetMonMoveSlot`) and the relearners (which set the bit on every
+init) are the controls and pass both ways.
+### `SecretBaseTerrains.lua`
+
+Secret bases in the red, brown and yellow caves (SecretBaseMoveStress covers the blue cave, the tree
+and the shrub), with the debug lead out as a follower throughout. The Route 118 red cave base is made
+with SECRET POWER chosen from the SwSh party menu, a path no suite drove; the PC's top menu must hold
+three rows (no REGISTRY: other players' bases came only from record mixing, which the removal commit
+deleted); a SMALL DESK is placed through PC > Decoration > Decorate, then the game is saved inside, soft
+reset and continued. The desk must still be drawn, the player must stand on the saved tile with
+control and the follower beside them, and the exit's south arrow warp must use the saved dynamic warp
+to put the player back below the entrance. A SELECT-registered HUB PASS then leaves from inside the
+base; the open entrance must lead back into the same base with the desk. The base then moves to the
+Route 114 brown cave (the party-menu SECRET POWER is refused first, as `SetUpFieldMove_SecretPower`
+does once a base exists) and the Route 111 yellow cave, and ends with PACK UP. On every route visited
+only the player's own entrance may draw differently from the layout's own block
+(`gMapHeader.mapLayout`), so a phantom base would show as an extra open entrance. Setup is the debug
+party, `setmonmove`, `additem` and `adddecoration` scripts and debug warps onto the approach tiles;
+every talk, YES, menu choice, save and walk is real input. `PW_SB_GENDER=1` plays May,
+`PW_SB_TEXT=<0..3>` sets the text speed. Coverage, no defect found: **63/63** (Brendan at the default
+clock, and May with instant text at `--rtc 1704157200`).
+### `TrickHouseOddPaths.lua`
+
+The Trick House by odd paths, with a Machop follower out. **1:** level 8 with all 30 ORNAMENT slots
+full, reaching the end room through puzzle 8's scroll, door and stairs: the end room says there is no
+room, the 'mechadoll' waits at the entrance (state 6, kept across a save and Continue), a talk with
+the slots still full keeps the tent pending, and once a slot is freed it hands over the tent exactly
+once. **2:** puzzle 3 (a rock smashed with real input) and puzzle 4 (a boulder pushed with Strength):
+out through the start door, back in, then save, soft reset and Continue in the room. The rock stays
+gone (this tree persists cleared obstacles), the boulder is wherever the game restores it, the
+follower is clear of every obstacle and the room is walkable; puzzle 3's first button raises a door on
+the follower's tile and the follower returns to its ball and comes back out. **3:** Dig and Teleport
+from the party menu and an Escape Rope from the Bag in puzzle 8 and the end room are refused with
+nothing changed. **4:** puzzle 8's slippery floor and puzzle 6's rotating gates walked with the
+follower (it hides while sliding, as upstream's `IsFollowerVisible` does). **5:** a seeded mash of
+every button through a hiding-spot discovery, the reward text and the exit spin (`PW_TRICK_SEED`).
+**6:** save and Continue with the Trick Master hiding and in the end room before and after the
+reward. **7:** the gates between puzzles, walked into without and then with the next gate's flag:
+badge 3 before puzzle 2, and the Hoenn championship before puzzle 8 with `FLAG_SYS_GAME_CLEAR` set
+(this tree's gate; upstream reads game clear, which another region's Hall of Fame sets).
+`PW_TRICK_ONLY=<n>` runs one scenario, `PW_TRICK_TEXT` sets the text speed. Coverage, no defect found:
+**207/207** (seed 1109, instant text); scenarios 1 to 6 also measured 187/187 at seed 31337 with slow
+text, and a scratch copy that freed a slot before the reward failed 13 checks.
+### `MirageOddPaths.lua`
+
+Mirage Island and Mirage Tower by odd paths, with the lead following. **island:**
+`VAR_MIRAGE_RND_H` is set to the lead's personality low half, then the player surfs from Route 129
+across the connection so ON_TRANSITION picks the layout; the island, its beach and the berry tree must
+be there and walkable, a save and Continue on it keeps it, and after the matching Pokemon is deposited
+through the PC (another save and Continue) a surf out and back leaves only surfable water where it
+stood. The island persisting across Continue until the next map load matches upstream (Continue does
+not rerun ON_TRANSITION). **tower_escape:** Dig from 4F (party menu) and an Escape Rope from 2F (Bag)
+land on (19,59) with control, the tower still drawn and the follower beside the player; then a save
+and Continue on Route 111 and a walk back into the tower. **tower_floor:** the follower smashes the 3F
+rock, the player falls through 3F and 2F cracked floors with a save and Continue on each floor.
+**fossil:** with a full party, full boxes and a full Items pocket both fossils are refused and the
+tower stays; with a slot free the collapse runs. `island_save` then `nextday` (opt-in, see the file
+header) measure a day change through `--rtc`: 13/13, and the same save on the same day fails 5.
+`PW_MIRAGE_SEED`, `PW_MIRAGE_TEXT`, `PW_MIRAGE_FEMALE=1` and `PW_MIRAGE_ONLY` are knobs. Coverage, no
+defect found: **106/106** at seed 0x5EED; 105/105 at seeds 24301, 7, 99991 and 31337 (the last as the
+female character with slow text at 22:00) before the final tower check was added.
+### `VsSeekerRematch.lua`
+
+Kanto VS Seeker rematches, which no suite had used. The Vermilion Pokemon Center woman gives the
+seeker (a second talk gives none). On Route 3, with its trainers beaten and three Kanto badges, SELECT
+uses it: uncharged first (no offer, count untouched), charged by 100 Kanto steps, used at the east end
+with nobody in range (charge kept), then among Ben, Colton and Janice with a seeded mash of every
+button under the animation (`PW_SEED`, default 4207). Ben and Colton are talked into rematches: the
+stage-1 parties (`BEN_2`, `COLTON_2`), paid once, only that trainer's offer cleared, the party recorded
+beaten, and a second talk starts nothing. 100 steps after the use the charge runs out, control returns
+and Janice's untouched offer lapses. The charged seeker then walks three steps in the World Transit hub
+and three on Hoenn's Route 104 and must still be charged back on Route 3. With an empty party (what the
+Hub Pass leaves) a talk to Janice is refused and keeps her offer; with the party back she battles
+`JANICE_2`. Without a Repel the seeker is charged among the wild Pokemon (battles fled) and used under a
+mash with an overworld wild Pokemon within three tiles and the follower out. A Hoenn champion stays on
+Kanto's Normal tier; as Kanto champion (Hard tier) Ben's next rematch is `BEN_3`. Last, a Start-menu
+save with Colton's and Janice's offers pending, a soft reset in the middle of Colton's approach and
+Continue: the offers and charging window are cleared (as on any map load), the saved charge is kept,
+and 100 steps later both are offered again. `PW_INSTANT=1` sets Instant text.
+**Discrimination:** unfixed 53/55 (the hub's steps pushed the shared rematch byte past 100 and the
+next map load zeroed it, so the seeker said "The battery isn't charged enough" and found nobody; the
+empty-party block needs that offer and is skipped), fixed 60/60, and 60/60 at Instant text, seed
+31337 and a night clock (`--rtc 1704171600`).
+
+### `MatchCallRematch.lua`
+
+Hoenn Match Call rematches, which no suite had fought. With five Hoenn badges, the PokeNav and Match
+Call, and Calvin beaten and registered, 150 steps on Route 104 and a walk across the connection into
+Petalburg must keep Emerald's rematch step count. Petalburg fills it to 255 and each crossing into
+Route 102 rolls for Calvin while each crossing back keeps the full count. Once Calvin asks (by the
+roll or a Match Call), talking to him fields `CALVIN_2`, pays once, consumes the request and keeps him
+registered; a second talk starts nothing. As Hoenn champion, with Roxanne's PokeNav call asking for a
+rematch (the state `UpdateGymLeaderRematch` leaves), she is refused once (NO: no battle, no money) and
+then fought: `ROXANNE_1`'s Hard team (level 59), control back, and her request consumed so the PokeNav
+call no longer says the gym is ready. Last, all 64 Hoenn trainers and 8 leaders are registered and the
+72-contact list is walked with a seeded mash (`PW_SEED`, default 5113). `PW_INSTANT=1` sets Instant
+text. **Discrimination:** unfixed 29/32 (the step count read 1 after Petalburg's map load; Roxanne's
+request stayed set and her call still said "My GYM is ready!" after the champion rematch), 30/32 with
+only the step count fixed, fixed 32/32 (her call goes back to "I need some more time"), and 32/32 at
+Instant text, seed 31337 and a night clock.
+
+### `LeaderRematchRegions.lua`
+
+Champion gym rematches in all three regions, each gated on its own region's championship. Brock,
+Falkner and Roxanne are left beaten with their TMs given. As Hoenn champion only, Brock and Falkner
+offer nothing and start no battle (their regions on the Normal tier), while Roxanne offers her
+rematch: refused once (NO: no battle, no money), then fought on the Hard team and paid, and offered
+again on the next talk. The Kanto championship opens Brock's Hard rematch (refused once, then fought)
+and still not Falkner's; the Johto championship opens Falkner's, and Roxanne's still works for a
+three-region champion. Prompts are answered explicitly and texts paged with a seeded mix of A and B
+(`PW_SEED`, default 6151); `PW_INSTANT=1` sets Instant text. Coverage, no defect found: 43/43 on the
+unfixed and fixed ROMs, and 43/43 at Instant text, seed 31337 and a night clock.
+
+### `RelearnerHeartsMash.lua`
+
+The move relearner hides its contest hearts while a Yes/No is up, because the box (BG0 22..26 x
+8..11 plus its frame) sits over the heart sprites (x 200..232, y 52..76), and shows them again on the
+list (5fac7e7f4d). `SummaryRelearnPrompts.lua` walks each prompt once from the summary pages; this
+suite holds the rule on every frame (`monitor()`, called from its own frame stepper) while seeded
+streams of A, B, Start, Select, L, R and the D-pad run through the list, the teach prompt, the
+replacement and stop-learning prompts, the give-up prompt and the forget-move summary, from the
+summary relearner and from the scripted relearners in Fallarbor (storage chooser), Blackthorn and Two
+Island (party chooser), talking to them again after each lesson until six visits. Oracle, read from
+the relearner's main task: no visible heart on the battle page in any state; none while the give-up
+task runs or `LearnMove` waits on `PROMPT_BEFORE_LEARNING_2`, `ASK_REPLACEMENT_3` or
+`REFUSE_REPLACE_3`; on the list all 16 for a move on the contest page and none on Cancel; and the 16
+heart animations for a move are the same every time the list shows it. Deterministic steps first:
+two Bs leave the summary relearner for the summary, a Magikarp with nothing to relearn opens no
+relearner from its moves page, B at a scripted give-up prompt answers No and keeps the list, and the
+stop-learning prompt after B in the forget-move screen hides the hearts. Every section also checks no
+crash screen, a running frame counter, control back in the field and the same Pokemon in the party.
+Against the parent ROM (`5fac7e7f4d^`) it scores 35/50 (`hearts under a Yes/No -- vis=16 state=3
+cat=1`, and the give-up, teach, replacement and stop prompts in all three houses). `PW_RHM_SEED`,
+`PW_RHM_ONLY`, `PW_RHM_FRAMES` and `PW_RHM_TRACE` tune it.
+
+### `DexNavHudFrames.lua`
+
+DexNav's search HUD draws its frame at `STD_WINDOW_BASE_TILE_NUM + 9` (0x223..0x22B) with BG palette
+13 (5fac7e7f4d); before, it used the selected frame's tiles and palette 14. On Hoenn Route 101, Kanto
+Route 1 and Johto Route 29, with frame types 0, 1, 7, 13 and 19 and no weather, rain, horizontal fog,
+sandstorm and snow, R starts a search with real input (retrying when the search bails) and the suite
+reads VRAM and palette RAM: the HUD's corners are tile 0x223/0x225 on palette 13, those nine tiles and
+palette 13 are `gTextWindowFrame1_Gfx` and `sTextWindowDexNavFrame`, the message box tiles, the
+selected frame's tiles and palettes 14 and 15 are byte-for-byte what they were before the search, and
+the selected frame still matches `sWindowFrames[type]`. The search then meets the sign above the
+start tile, read 1 to 90 frames after R (the search ends, the HUD is gone and BG0 matches its
+pre-search tilemap, tile 0 counting as empty whatever its palette), a two-step walk (the HUD holds)
+and the Start menu (the search ends, BG0 clean). The Start menu leaves its own colours in palettes 14
+and 15 and a sign reloads them, so each comparison uses a snapshot taken after the same last window.
+Run it again with `--rtc` at night: palette 13 is outside `PALETTES_MAP`, so the HUD keeps its colours
+under the tint. Against the parent ROM the frame, tile and palette 13 checks fail (118/157 on Hoenn).
+`PW_DNH_ONLY=<text>` picks routes.
+
+### `HofKantoFrames.lua`
+
+The Kanto Hall of Fame's trainer panel now draws `SetStandardWindowBorderStyle` (tiles 0x21A, palette
+14) with its text on `DLG_WINDOW_PALETTE_NUM`, relying on `InitTextBoxGfxAndPrinters` to have loaded
+the player's frame (5fac7e7f4d). `HofCreditsMash.lua` checks one tilemap entry for the default frame.
+Here a savestate taken in the hub with the debug party is reloaded for each of the 20 frame types; the
+room's own script runs the induction (frame types 3, 11 and 17 under a seeded mash), and when the
+panel appears BG0 tiles 0x21A..0x222 and palette 14 must equal `sWindowFrames[type]`, the corners and
+edges must use them on palette 14 and the interior palette 15. After the last induction it continues
+and opens HALL OF FAME at the Viridian Center PC with real input. Against the parent ROM it scores
+24/33 (the panel used tiles 0x21D on palette 13). `PW_HKF_TYPES=a,b,...` and `PW_HKF_SEED` tune it.
+
+### `BagPartyStates.lua`
+
+The SwSh Bag's party slot art (`graphics/bag/swsh/party_slots.bin`, `tiles.png`, changed in
+5fac7e7f4d) under the states the panel decorates: a Pikachu holding an Oran Berry, a fainted
+Bulbasaur, a Charmander Egg, then a poisoned, a paralysed and a sleeping member holding a Potion. At
+three and at six members it opens the Bag with real input, then Potion > Use and Potion > Give, walks
+the target down and back up through every slot and cancels. At each stop BG2 is read back from VRAM
+as in `BagPartyFrames.lua`: occupied slots are the rounded silhouette on palette 0, the target on
+palette 2, everything else the untouched diagonal. Each stop is screenshotted for the HP bar, status,
+held-item and egg icons.
+
+### `DexNavFogGrass.lua`
+
+A DexNav search shakes one grass tile with an opaque 16x16 sprite (`FLDEFF_SHAKING_GRASS`). Fog is drawn
+by full-screen sprites, opaque everywhere, that the hardware blends with the background; field sprites
+draw in front of them, so the fog never reaches the shaking grass. Before #739 it was palette-blended
+toward a fixed pale green (12/16 by evening and night) in horizontal fog and not at all in diagonal fog,
+and it shared general_1 with the tall grass rustle, which loads it unfogged. On Route 101's grass, with
+clear weather, horizontal fog and diagonal fog at 12:30, 18:30 (horizontal only) and 22:30, R starts a
+search (retried until the grass shakes on screen clear of the HUD and the player), the suite reads the
+target cell's mean colour from the framebuffer (`client.screenshotImage`), moves the sprite off screen
+for three frames and reads the same cell again, which then shows the grass metatile under the weather.
+Each channel must agree within 20 (8-bit units). Clear weather is the control (worst 4). Against the
+parent ROM the five fog cases fail: horizontal fog by day 27, evening 34, night 112 (the pale square),
+diagonal fog by day 104 and night 42 (an unfogged dark tile); with the fix the worst is 12.
+`PW_DFG_ONLY=<text>` picks cases.
+
+### `BoxRibbonTitles.lua`
+
+Opens the Viridian, Violet, and Oldale Pokémon Center PCs and uses Withdraw → Summary to clear and equip a boxed Pokémon's earned Champion title. Checks the boxed record, party lead, and Hoenn PokéNav and Match Call flags in each region.

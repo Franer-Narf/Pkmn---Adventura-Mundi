@@ -1,0 +1,7 @@
+CeladonCity_GameCorner_EventScript_PhotoPrinter::
+	msgbox CeladonCity_GameCorner_Text_PrinterOutOfOrder, MSGBOX_SIGN
+	end
+
+FourIsland_House2_EventScript_StickerMan::
+	msgbox FourIsland_House2_Text_WishICouldShowOffStickers, MSGBOX_NPC
+	end
