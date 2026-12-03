@@ -1,5 +1,9 @@
 ## 27. Validación
 
+## 1.3 — ejecución dirigida y pendientes de regresión
+
+Resultados finales: C internacional 4/4 (checkpoint previo), masculino hasta Norman 17/17 (previo), femenino hasta Norman 20/20, inicial/primer combate/guardado/Continue 44/44, Abedul/ferri/persistencia 33/33 y cierre de bypass del Frente Batalla 5/5. `HoennInternational.lua` prueba 107 sin Liga, Liga+106, Liga+107, ferry bloqueado y habilitado, flag y equipo tras Continue antes/después de viajar. `HoennStarter.lua` recorre escenas reales, no solo banderas. Ver logs y comandos en `BUILD.md`. Las pruebas de nombres y apariencias ampliadas, recorridos completos de campañas, rutas alternativas postgame exhaustivas, suite de combate y picos dinámicos no se declaran superadas. En 1.4 validar entradas conectadas de Kanto/Johto y viaje desde hub sin eludir la progresión; conservar los resultados 1.3 salvo modificación que los invalide.
+
 ## 1.2 — validación dirigida completada
 
 ROM propia de 1.2: C `test/global_team.c` 4/4; Lua `GlobalTeamTravel.lua` 65/65; `GlobalTeamCenters.lua` 57/57; `GlobalTeamOpenings.lua` 12/12. Se probaron seis sentidos regionales, cancelación, equipo 1/6, debilitado, huevo, correo, PC lleno, orden/censo, guardado/Continue, centros y retornos seguros. Whiteout: combate real con derrota forzada en la fixture; reaparición en centro de Johto, identidad individual y cajas conservadas, guardado/Continue posterior. Entradas originales: llegada a cada región y conservación inmediata del equipo/PC; **no** elección de inicial ni recorrido completo de introducciones. Estas escenas corresponden a 1.3/1.4. Logs/comandos en `BUILD.md`; no repetir sin cambio relevante.

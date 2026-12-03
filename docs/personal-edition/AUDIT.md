@@ -1,5 +1,9 @@
 # Auditoría y matriz de trazabilidad — Fase 0
 
+## Actualización dirigida RF-03/RF-04 — 1.3, 2026-12-03
+
+Motor propio: nueva partida solo Hoenn, presentación de Abedul y familia original; masculino 17/17 hasta Norman, femenino 20/20 hasta Norman, masculino 44/44 hasta inicial Torchic, primer combate y Continue. Pokédex regional efectiva 214; 107 capturas requeridas; alcance estático conservador 105 encuentros de Hoenn + dos evoluciones. Abedul y ferri 33/33 con bloqueo por Liga ausente o 106 capturas, autorización real a Liga+107 y persistencia de equipo/flag; Frente Batalla bloqueado 5/5 antes de autorización. La selección de apariencias adicional, las campañas completas y las introducciones conectadas de Johto/Kanto no están probadas ni implementadas aquí (1.4 y fase de apariencia). Esto actualiza la evidencia de RF-03 y RF-04 sin alterar su texto v3.3 ni equiparar código con prueba integral. `BUILD.md` conserva logs, comandos y límites.
+
 ## RF-04 — subtarea 1.2 completada
 
 La evidencia específica del equipo global es: C 4/4; Lua viajes 65/65; centros y whiteout 57/57; entradas originales hasta la llegada 12/12. En los casos probados, los cambios de región no depositan ni recuperan equipos, mantienen el equipo/cajas y conservan centros y retorno seguro. El whiteout real se provocó forzando derrota dentro de un combate de depuración sin sustituir el Pokémon original de la fixture. La selección de iniciales y los recorridos completos de las introducciones permanecen para 1.3/1.4; RF-04 completo sigue sujeto a las demás subtareas. No se infiere que todo el RF esté probado por la aceptación de 1.2.

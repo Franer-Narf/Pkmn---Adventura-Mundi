@@ -1,5 +1,9 @@
 # Presupuesto de memoria — build de referencia medido
 
+## 1.3 — última medición estática válida, 2026-12-03
+
+Build final tras cerrar el bypass del Frente Batalla: ROM enlazada **23.323.568/33.554.432 B (69,51 %)**, EWRAM **239.468/262.144 B (91,35 %)**, IWRAM **28.212/32.768 B (86,10 %)**; log `phase1-3-build-frontier-gate.log`, hashes en `BUILD.md`. Frente al build 1.2 enlazado, ROM −8.512 B, EWRAM −4 B, IWRAM 0 B. Archivo ROM rellenado a 32 MiB. No se editaron estructuras persistentes: medición ABI 1.1 de SaveBlock1 14.752 B, SaveBlock2 3.888 B (**80 B sectoriales libres**), SaveBlock3 1.408 B y PokemonStorage 34.144 B permanece aplicable, pero no se repitió. `RegionalTravelSave.teams[3]` mantiene 156 B ocupados y dependencias heredadas: **0 B liberados**. Picos globales de heap, pila y memoria gráfica no medidos en 1.3.
+
 ## 1.2 — cierre sin cambio de medición
 
 Se reutilizó el build 1.2 medido: ROM 23.332.080 B enlazados, EWRAM 239.472 B, IWRAM 28.212 B. Ningún cambio funcional ni rebuild en el cierre. Los tamaños persistentes v16 son los de 1.1: SaveBlock1 14.752 B, SaveBlock2 3.888 B (80 B sectoriales libres), SaveBlock3 1.408 B, PokemonStorage 34.144 B. `teams[3]` continúa ocupando 156 B y 0 B se acreditan como recuperados. No se midieron nuevos picos dinámicos.

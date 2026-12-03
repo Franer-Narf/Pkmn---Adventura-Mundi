@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-03 — cierre de 1.3
+
+Se preservó el inicio Hoenn/Abedul y el desbloqueo internacional del checkpoint WIP; se corrigió únicamente el bypass del shuttle del Frente Batalla con el gate compartido. Pruebas nuevas: introducción femenina 20/20, inicial/primer combate 44/44, Abedul/ferri/persistencia 33/33, shuttle bloqueado 5/5. Build incremental final código 0, ROM SHA-256 `33d8178573bda63830377e3f5f8091f3cd3e9deb7f78e0b2c4a454c62ef385fb`; v16/AMND y guardado intactos. C 4/4, masculino 17/17 y alcanzabilidad 214/107 previos conservados. Evidencia y límites en `BUILD.md`; no se inició 1.4.
+
 ## 2026-12-03 — cierre de 1.2
 
 Sin cambios funcionales ni nuevo build. Añadidas pruebas dirigidas `GlobalTeamCenters.lua` (57/57) y `GlobalTeamOpenings.lua` (12/12). Se verificaron whiteout, centros y entradas originales hasta la llegada, conservando el equipo global y las cajas. El error inicial de identidad fue causado por la fixture de combate de depuración y se corrigió en la prueba. Documentados límites de 1.3/1.4 y conservadas evidencias. Commit y etiqueta local `adventura-1.2-stable`; `main` sincronizada con el remoto privado autorizado.

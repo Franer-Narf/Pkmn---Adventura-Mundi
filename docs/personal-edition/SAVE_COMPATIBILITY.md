@@ -1,5 +1,9 @@
 # Guardado y compatibilidad — contrato propio v16
 
+## 1.3 — progreso internacional en partida propia
+
+Formato v16 y marca AMND intactos; ninguna estructura persistente, offset, slot o checksum modificado. `FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED` usa una bandera persistente previamente libre. `HoennInternational.lua` 33/33 verifica que autorización de Abedul, 107 capturas y equipo persisten tras guardar, reiniciar y Continue antes y después del ferri; el primer viaje asigna al Pokémon de fixture su identidad regional faltante y recalcula su checksum, y luego lo preserva byte a byte. SaveBlock2 conserva el margen medido de 80 B. Sin pruebas de formatos Pokémon World, excluidos por decisión vigente. Ver `BUILD.md`.
+
 ## 1.2 — cierre de persistencia regional
 
 La ROM 1.2 conserva v16/`AMND`, slots y checksums. C 4/4, viaje Lua 65/65 y centros/whiteout Lua 57/57 acreditan persistencia del equipo global, centros visitados y guardado/Continue en los escenarios dirigidos; las entradas originales 12/12 conservan equipo y PC hasta la llegada. El whiteout de prueba se produjo en combate real con resultado y PS forzados; la fixture preservó el Pokémon que el menú de depuración reemplaza antes del combate. No hay migración de formato ni ABI nuevo: SaveBlock2 mantiene la medición 1.1 de 80 B libres. `teams[3]` conserva 156 B asignados, con dependencias heredadas, y no es memoria liberada. Campañas completas e introducciones posteriores quedan fuera de la aceptación de 1.2. No se probaron formatos históricos ajenos al proyecto.

@@ -12,6 +12,8 @@ BattleFrontier_OutsideWest_OnTransition:
 BattleFrontier_OutsideWest_EventScript_HubShuttle::
 	lock
 	faceplayer
+	callnative Adventura_ScrInternationalTravelUnlocked
+	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_OutsideWest_EventScript_HubShuttleLocked
 	msgbox BattleFrontier_OutsideWest_Text_HubShuttle, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, BattleFrontier_OutsideWest_EventScript_HubShuttleDecline
 	closemessage
@@ -23,6 +25,15 @@ BattleFrontier_OutsideWest_EventScript_HubShuttle::
 BattleFrontier_OutsideWest_EventScript_HubShuttleDecline::
 	release
 	end
+
+BattleFrontier_OutsideWest_EventScript_HubShuttleLocked::
+	msgbox BattleFrontier_OutsideWest_Text_HubShuttleLocked, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_OutsideWest_Text_HubShuttleLocked:
+	.string "PROF. BIRCH has not cleared your\n"
+	.string "international research trip yet.$"
 
 BattleFrontier_OutsideWest_Text_HubShuttle:
 	.string "Ready to head back to the WORLD\n"

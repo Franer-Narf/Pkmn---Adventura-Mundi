@@ -1,5 +1,9 @@
 # Roadmap optimizado — v3.3 (plan técnico)
 
+## Estado vigente de subtareas — 2026-12-03
+
+1.0 preparación documental/Git, 1.1 contrato de guardado propio, 1.2 equipo global y **1.3 inicio Hoenn/desbloqueo internacional: completadas con pruebas dirigidas**. 1.3 quedó marcada `adventura-1.3-stable`; detalle y límites en `PROJECT_STATUS.md` y `BUILD.md`. **1.4 conexión de Johto/Kanto no iniciada; requiere autorización individual.** Su trabajo incluye enlazar campañas conservando el equipo global, retirar introducciones familiares redundantes, gestionar iniciales regionales y validar salidas/regresos desde el hub. La suite general de combate, campañas completas y picos dinámicos permanecen pendientes en sus ámbitos. RF-01–37 y fases posteriores no cambian. Las filas inferiores WIP son planificación histórica.
+
 ## Estado vigente — 1.2 completada
 
 1.0, 1.1 y 1.2 completadas. Build propio, C 4/4 y Lua 65/65 + 57/57 + 12/12 aprobados para el alcance de 1.2. Las introducciones originales conservan equipo/PC hasta la llegada; sus elecciones de inicial y continuidad narrativa se transfieren a **1.3 y 1.4**, sin anticipar implementación. Los 156 B de equipos regionales siguen ocupados. 1.3 y posteriores requieren autorización individual; Fase 0 mantiene sus pendientes propios.
