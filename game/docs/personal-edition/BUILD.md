@@ -99,3 +99,28 @@ ABI antes 43/43 y después 44/44, logs `phase1-1-abi-before.log` y `phase1-1-abi
 `python3 test/overworld/SavePatch.py --check` pasó (código 0, `phase1-1-savepatch-check.log`). Con primera ROM propia: StoryProgress 31/31, TravelSaveContinue 292/292, RegionalTravelStorage 58/58, SaveResetStress 149/149, cinco rechazos 6/6 cada uno, mezcla futuro/anterior 6/6 y corrupción/anterior 4/4. Con ROM final: v17 con layout alterado 6/6, Opciones/reinicio 9/9, cancelación 7/7, confirmación 7/7, Continue posterior 4/4. Las copias desechables y hashes están en `phase1-1-fixtures/` y `phase1-1-flash-hashes.tsv`; los intentos fallidos de navegación del diálogo (`phase1-1-confirm-overwrite.log`, `-rerun.log`) se preservan pero no se cuentan. La suite completa `make check` y Front anims no se ejecutaron.
 
 Comando de caso dirigido desde `game/` en Ubuntu: `GIT_DIR=/dev/null MGBA_HEADLESS=.cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless bash test/overworld/mgba-run.sh test/overworld/lua/RefuseAdventuraSave.lua .cache/phase1-1-bundle-confirmation/pokemonworld.gba docs/personal-edition/phase1-1-fixtures/original-v15-story.sav --bundle .cache/phase1-1-bundle-confirmation --out .cache/phase1-1-cases --case-name Refuse_original_v15 --env PW_EXPECT_REASON=1`. Usar nombre de caso nuevo si se repite por cambio técnico; no sobrescribir la evidencia anterior.
+
+## 1.1 — validaciones acotadas del 2026-12-03 (en curso)
+
+Se conservan sin repetir la ROM propia `74f228d5…303`, el bundle `.cache/phase1-1-bundle-confirmation`, ABI 44/44, SaveResetStress 149/149 y los rechazos ya aprobados. No se recompiló el juego. La corrección de los cinco offsets de warp en `SavePatch.py` pasó `python test/overworld/SavePatch.py --check` (código 0) y el inspector CLI sobre `own-v16-story.sav` y `original-v15-story.sav` (código 0); logs `phase1-1-savepatch-recheck.log`, `phase1-1-savepatch-inspector.log`. La inspección v16 muestra slot 1 íntegro 14/14, versión 16, checksum regional coincidente y cinco warps legibles; la v15 se identifica como formato antiguo rechazado. No se repitió la sonda ABI.
+
+`SavePayloadPersistence.lua` sobre `own-v16-items-mail-id.raw.sav` pasó **13/13**: PC Potion ×7, bolsa Potion ×9, registro de correo no vacío, 11 identidades regionales no nulas, guardado en slot alterno y conservación después de reinicio/Continue. `phase1-1-save-payload-persistence2.log` y `phase1-1-save-payload-postflight.log` muestran slot activo 1 contador 5 antes y slot activo 0 contador 6 después, versión 16 y `AMND`; la cantidad de bolsa se comparó descifrada porque la clave pasó de `C165F2D1` a `F4B266E0`. El primer intento `phase1-1-save-payload-persistence.log` terminó 11/13 por no completar el diálogo de guardar; se corrigió el guion, no el motor.
+
+El primer `timeout 900s make check -j8 TESTS=test/save.c` se detuvo controladamente (código 2) antes de ejecutar casos: recompilaba también todos los tests de combate tras la integración Git. Log y objetos conservados. El segundo intento con `TEST_SRCS` mínimo se interrumpió controladamente por indicación del usuario (código 2) antes de ejecutar casos; log `phase1-1-test-save-directed-slim.log`. Makefile restaurado, objetos conservados. **`test/save.c` no tiene veredicto.** No se inició la suite completa ni Front anims.
+
+## 1.1 — resultado definitivo del filtro `test/save.c` (2026-12-03)
+
+Comando: `make check -j8 TESTS=test/save.c TEST_SRCS="test/save.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c"`, tras la asignación temporal documentada de `PW_VERSION`. Código de salida **0**; **8/8 PASS**, sin casos omitidos ni fallo informado. Makefile restaurado byte a byte; los objetos anteriores se aprovecharon. Log `phase1-1-test-save-resume.log` SHA-256 `3de5b4bc9e3ed557b35d1b1c1e13b8cd24f434397b4139b6cb7172c3af324a82`; ELF de pruebas SHA-256 `d2a5dfee43007fa74036ced479d437c5e10802c73f411dfdeb6096f2ad8a708d`. Advertencia heredada: `src/main_menu.c:1450`, función estática sin uso.
+
+| Caso ejecutado (`test/save.c`) | Resultado |
+|---|---|
+| SaveBlock3 is backwards compatible | PASS |
+| SaveBlock1 is backwards compatible | PASS |
+| SaveBlock2 has the Adventura Mundi marker tail | PASS |
+| PokemonStorage is backwards compatible | PASS |
+| Original v14 saves are refused without migration | PASS |
+| LoadGameSave ignores flash sectors with out-of-range ids | PASS |
+| Ribbon titles set and clear on a boxed Pokemon across a flash reload | PASS |
+| Save version refusal distinguishes intact older layouts from damaged slots | PASS |
+
+El caso denominado «Original v14» construye datos de prueba en el layout actual con `saveVersion=14`; **no** es una fixture capturada de un ejecutable v14. La ROM jugable, ABI y demás suites aprobadas no se repitieron. Las anotaciones previas de «sin veredicto» son checkpoints históricos.
