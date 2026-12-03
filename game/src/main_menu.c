@@ -1235,15 +1235,13 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         {
         case ACTION_NEW_GAME:
         default:
-            // Region-switch: one region-agnostic Oak intro for every new game. The region is
-            // chosen later by walking a hub gate (WarpToTruck lands the player in MAP_REGION_HUB).
-            // The old 3-way region picker is removed.
+            // Adventura Mundi begins with Emerald's original Birch presentation.
+            // The existing task handles gender and name before the Hoenn truck sequence.
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
-            DestroyTask(taskId);
             FreeAllWindowBuffers();
             sCurrItemAndOptionMenuCheck = 0;
-            StartNewGameSceneFrlg();
+            gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
             return;
         case ACTION_CONTINUE:
             gPlttBufferUnfaded[0] = RGB_BLACK;

@@ -157,8 +157,19 @@ SlateportCity_Harbor_Movement_PlayerWalkUp:
 SlateportCity_Harbor_EventScript_FerryAttendant::
 	lock
 	faceplayer
-	goto_if_set FLAG_MET_TEAM_AQUA_HARBOR, SlateportCity_Harbor_EventScript_HubShuttle
+	goto_if_unset FLAG_MET_TEAM_AQUA_HARBOR, SlateportCity_Harbor_EventScript_FerryUnavailable
+	callnative Adventura_ScrInternationalTravelUnlocked
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_Harbor_EventScript_DomesticOnly
+	goto SlateportCity_Harbor_EventScript_HubShuttle
+
+SlateportCity_Harbor_EventScript_FerryUnavailable::
 	msgbox SlateportCity_Harbor_Text_FerryServiceUnavailable, MSGBOX_DEFAULT
+	release
+	end
+
+SlateportCity_Harbor_EventScript_DomesticOnly::
+	msgbox SlateportCity_Harbor_Text_InternationalLocked, MSGBOX_DEFAULT
+	goto_if_set FLAG_HOENN_CHAMPION, SlateportCity_Harbor_EventScript_AskForTicket
 	release
 	end
 
@@ -180,6 +191,10 @@ SlateportCity_Harbor_EventScript_HubDeclined::
 	goto_if_set FLAG_HOENN_CHAMPION, SlateportCity_Harbor_EventScript_AskForTicket
 	release
 	end
+
+SlateportCity_Harbor_Text_InternationalLocked:
+	.string "PROF. BIRCH has not cleared your\n"
+	.string "international research trip yet.$"
 
 SlateportCity_Harbor_Text_FerryToHub:
 	.string "The S.S. TIDAL can ferry you to the\n"

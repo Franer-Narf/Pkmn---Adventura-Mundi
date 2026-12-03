@@ -256,7 +256,7 @@ WANT = [
     "sCurrItemAndOptionMenuCheck", "sGpuRegBuffer",
     "MainCB2_WorldTitleScreen", "gBattle_BG1_Y", "gScanlineEffect",
     "CB2_InitClearSaveDataScreen", "CB2_InitResetRtcScreen",
-    "CB2_NewGameScene",
+    "CB2_NewGameScene", "Task_NewGameBirchSpeech_ChooseGender",
     "CB2_NamingScreen", "CB2_BagMenuRun", "CB2_ShowPartyMenuForItemUse",
     "CB2_PartyMenuFromStartMenu", "CB2_UpdatePartyMenu", "CB2_FlyMap", "CB2_OpenFlyMap", "CB2_MoveRelearnerMain",
     "Task_OakSpeech_HandleGenderInput",
@@ -396,6 +396,10 @@ RENDERER_PROBES = {
 # failing the ROM (symbols.lua is a prerequisite of `make`). Suites that need
 # these already range-check the pointer and fail closed at 0.
 OPTIONAL = {
+    "CB2_NewGameScene",  # Oak intro is absent when Birch is the only new-game route
+    "Task_OakSpeech_HandleGenderInput",  # same conditional intro
+    "Task_OakSpeech_LetsGo",  # absent with the Oak new-game path
+    "Task_OakSpeech_HandleConfirmNameInput",  # absent with the Oak new-game path
     "MainCB2_WorldTitleScreen",  # ALL_REGIONS title screen
     "sUsmState",  # PW_GRAPHICAL_START_MENU
     "sUsmMemory",  # PW_GRAPHICAL_START_MENU

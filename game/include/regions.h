@@ -41,6 +41,11 @@ bool8 IsNRegionChampion(u8 n);
 void SyncDifficultyForRegion(enum Region region);
 void RegionHub_ClaimRegionForFlyDestination(u32 mapSec);
 bool8 IsRegionChampion(enum Region region);
+// One eligibility rule shared by Birch, ferries, Hub Pass and regional gates.
+bool8 Adventura_InternationalRequirementsMet(void);
+bool8 Adventura_InternationalTravelUnlocked(void);
+void Adventura_ScrInternationalRequirementsMet(struct ScriptContext *ctx);
+void Adventura_ScrInternationalTravelUnlocked(struct ScriptContext *ctx);
 // Re-seed the volatile EWRAM gCurrentRegion from the current map on field load (skips the hub).
 void ResyncCurrentRegionFromMap(void);
 // Hub attendant destination gate: the target region's first badge alone unlocks its later

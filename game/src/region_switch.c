@@ -59,6 +59,30 @@ bool8 IsRegionChampion(enum Region region)
     }
 }
 
+// HOENN_DEX_COUNT includes the zero sentinel; integer division yields
+// ceil((HOENN_DEX_COUNT - 1) / 2). The Pokédex routine counts caught, not seen.
+bool8 Adventura_InternationalRequirementsMet(void)
+{
+    return FlagGet(FLAG_HOENN_CHAMPION)
+        && GetHoennPokedexCount(FLAG_GET_CAUGHT) >= HOENN_DEX_COUNT / 2;
+}
+
+bool8 Adventura_InternationalTravelUnlocked(void)
+{
+    return FlagGet(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED)
+        && Adventura_InternationalRequirementsMet();
+}
+
+void Adventura_ScrInternationalRequirementsMet(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = Adventura_InternationalRequirementsMet();
+}
+
+void Adventura_ScrInternationalTravelUnlocked(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = Adventura_InternationalTravelUnlocked();
+}
+
 void SyncDifficultyForRegion(enum Region region)
 {
     VarSet(VAR_DIFFICULTY, IsRegionChampion(region) ? DIFFICULTY_HARD : DIFFICULTY_NORMAL);

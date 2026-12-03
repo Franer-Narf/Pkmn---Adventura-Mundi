@@ -118,6 +118,7 @@ static const u8 sText_SkyCharmOnlyOutdoors[] = _("The SKY CHARM only responds\nu
 static const u8 sText_SkyCharmNoBadge[] = _("The SKY CHARM won't respond without\nthis region's BADGE that commands\lthe skies.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_SkyCharmCantLand[] = _("You can't land here!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_HubPassCantUseHere[] = _("The HUB PASS won't respond here.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_HubPassNotUnlocked[] = _("PROF. BIRCH has not cleared\nyour international trip yet.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderNothing[] = _("… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}");
@@ -553,6 +554,11 @@ static bool32 CannotUseHubReturnHere(void)
 
 void ItemUseOutOfBattle_HubReturn(u8 taskId)
 {
+    if (!Adventura_InternationalTravelUnlocked())
+    {
+        DisplayCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem, sText_HubPassNotUnlocked);
+        return;
+    }
     if (CannotUseHubReturnHere())
     {
         DisplayCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem, sText_HubPassCantUseHere);
