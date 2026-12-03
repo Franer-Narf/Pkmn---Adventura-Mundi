@@ -1,97 +1,43 @@
-# Roadmap optimizado — v3.3 (plan técnico)
+# Roadmap rector — Pokémon Adventura Mundi v3.3
 
-## Estado vigente de subtareas — 2026-12-03
+## Autoridad, estado y reglas de avance
 
-1.0 preparación documental/Git, 1.1 contrato de guardado propio, 1.2 equipo global y **1.3 inicio Hoenn/desbloqueo internacional: completadas con pruebas dirigidas**. 1.3 quedó marcada `adventura-1.3-stable`; detalle y límites en `PROJECT_STATUS.md` y `BUILD.md`. **1.4 conexión de Johto/Kanto no iniciada; requiere autorización individual.** Su trabajo incluye enlazar campañas conservando el equipo global, retirar introducciones familiares redundantes, gestionar iniciales regionales y validar salidas/regresos desde el hub. La suite general de combate, campañas completas y picos dinámicos permanecen pendientes en sus ámbitos. RF-01–37 y fases posteriores no cambian. Las filas inferiores WIP son planificación histórica.
+La fuente funcional normativa es [DESIGN_MASTER.md](v3.3/DESIGN_MASTER.md), con sus 32 extractos en [INDEX.md](v3.3/INDEX.md). [REQUIREMENTS.md](v3.3/REQUIREMENTS.md) conserva RF-01–RF-37 y [TRACEABILITY.md](v3.3/TRACEABILITY.md) los vincula con los bloques; [DECISIONS.md](DECISIONS.md) registra decisiones posteriores aprobadas y pendientes. **Este roadmap es la secuencia técnica, las dependencias y los criterios de aceptación; no altera el diseño ni concede autorización para implementar.** [AGENTS.md](../../AGENTS.md) fija las instrucciones permanentes. Los informes técnicos son evidencia de ejecución.
 
-## Estado vigente — 1.2 completada
+Estado al 2026-12-03: 1.0–1.3 **completadas**; próximo paso 1.4 **pendiente de autorización expresa, no iniciado**. Ninguna fase 2–10 está autorizada por esta consolidación. Trabajar solo en `main`, por cambios pequeños y verificables, con partidas propias desechables, build y pruebas pertinentes tras cambios funcionales. No repetir pruebas aprobadas sin cambio que invalide su evidencia. Guardado propio v16/AMND; sin compatibilidad ni migraciones de Pokémon World. La cobertura RF indica **planificación**, no funcionamiento probado.
 
-1.0, 1.1 y 1.2 completadas. Build propio, C 4/4 y Lua 65/65 + 57/57 + 12/12 aprobados para el alcance de 1.2. Las introducciones originales conservan equipo/PC hasta la llegada; sus elecciones de inicial y continuidad narrativa se transfieren a **1.3 y 1.4**, sin anticipar implementación. Los 156 B de equipos regionales siguen ocupados. 1.3 y posteriores requieren autorización individual; Fase 0 mantiene sus pendientes propios.
+## Fases y dependencias
 
-## 1.2 — build y pruebas parciales (checkpoint histórico)
+| Fase | RF principales | Secuencia propuesta y dependencia | Criterio de aceptación de la fase |
+|---|---|---|---|
+| 0. Referencia técnica | Transversal | Auditoría del motor original y evidencias conservadas; pendientes de suite de combate, campañas completas y picos dinámicos se trasladan a las fases afectadas y estabilización. | Resultados realmente ejecutados identificados; pendientes sin declarar superados. |
+| 1. Persistencia y campañas | RF-03, RF-04, RF-19 | 1.0–1.3 cerradas; 1.4 enlaza Johto/Kanto sobre guardado propio, equipo global e inicio Hoenn. | Tres campañas conectadas sin pérdidas/duplicaciones, progreso regional independiente y pruebas dirigidas de ida/vuelta/Continue. |
+| 2. Tiempo y clima | RF-28–30 | Reutilizar RTC y día/noche; resolver política temporal pendiente; aplicar clima simplificado sin estaciones, respetar climas fijos y efecto en combate. Depende de persistencia 1.1. | Día/noche y clima reproducibles, sin doble aplicación por reinicio/retroceso; pruebas de mapa y combate. |
+| 3. Huevo especial y exclusión | RF-01, RF-02 | Sobre el inicio Hoenn 1.3, añadir entrega única y eclosión aprobada; mantener exclusión jugable/narrativa de Arceus transversal. Decisión D-01 pendiente. | Huevo, datos, 100 pasos, equipo/PC y guardado validados; ausencia de contenido prohibido en rutas afectadas. |
+| 4. Combate y progresión Pokémon | RF-07–10, RF-17, RF-21, RF-33 | Reutilizar EXP/IA/equipos, escalado obligatorio 85–115 %, media salvaje y fórmulas aprobadas, MT y Buscapelea; resolver D-03. | Límites, huevos, debilitados, sorteos, revanchas, movimientos y regresiones dirigidas; suite de combate afectada evaluada. |
+| 5. Exploración y acompañante | RF-05, RF-06, RF-20, RF-22–23 | Bicicleta universal, vuelo tradicional, habilidades de campo por aprendizaje; retirar rutas de monturas/vuelo libre; seguidor e interacciones. Depende de viajes 1.4. | Sin saltos de historia, bloqueo o pérdida de equipo; sprites, medallas, colisiones y habilidades probados. |
+| 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Establecer primero contrato y operaciones seguras del banco online; después compras de isla y chalet, vivienda amueblada y base secreta original. Depende de guardado/RTC según cada operación. | Compra de 50 M ₽ cada una, propiedad única, salón/dormitorio/PC/cama, transacciones y reinicios sin pérdidas ni doble cobro. |
+| 7. Servicios domésticos | RF-24–27, RF-37 | Representación del equipo activo en parcela sin almacén, bayas, editor IV/EV existente, intereses/ahorro, guardería tradicional. Depende de fase 6 y tiempo de fase 2 para interés. | Persistencia y unicidad de equipo, crecimiento, editor legal, 2 % diario/25 % ahorro y crianza sin duplicaciones. |
+| 8. Postgame y competiciones | RF-16, RF-31–32 | Reutilizar equipos completos existentes y cuadros ligeros; integrar banco y reloj antes de premios/torneos. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/20 M ₽ sin doble abono. |
+| 9. Colección, PC y apariencia | RF-14–15, RF-34–36 | Conservar Pokédex existente, validar obtención en solitario, PC remoto en menú tras Liga Hoenn, seis apariencias completas; sin editor modular. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |
+| 10. Idioma y estabilización | RF-18; regresión transversal de RF-02–04, RF-19 | Traducción completa, campañas enteras, guardado, memoria y gráficos, integración de todas las fases. | Recorridos completos y regresiones de las tres regiones; límites ROM/RAM/VRAM/guardado medidos; pendientes de la base cerrados o documentados honestamente. |
 
-El entorno operativo pasó a Ubuntu nativo. Build 1.2 aprobado, C 4/4 y Lua 65/65. 1.2 sigue WIP por whiteout real, centros visitados y regresión de introducciones; 1.3 y 1.4 no autorizadas ni iniciadas. Los 156 B regionales no están liberados.
+RF-02 (Arceus), RF-03 (tres campañas), RF-04 (equipo global) y RF-19 (tres regiones/plantel) son además **restricciones transversales**. RF-08 (multiplicador de EXP) se planifica separadamente de RF-09 (dificultad única); no se reintroduce selector de dificultad. RF-29 exige ausencia de estaciones, no construir un sistema nuevo. Las fases 2–10 requieren autorización independiente y pueden subdividirse según dependencias reales sin alterar el diseño aprobado.
 
+## Fase 1: puntos de control
 
-## 1.2 — implementación iniciada, sin aceptación
-
-1.2 está autorizada y tiene un cambio mínimo WIP en rutas de viaje, pero no tiene build ni pruebas aprobadas. 1.3 y 1.4 no autorizadas. Las introducciones originales y su entrega de iniciales requieren evaluación en sus subtareas; aislar viajes con introducciones ya completadas.
-
-
-# Estado vigente — cierre 1.1, 2026-12-03
-
-**1.0 y 1.1 completadas.** El usuario aprobó el contrato de guardado propio v16/`AMND` con las pruebas documentadas y excluyó toda compatibilidad/migración de partidas originales de Pokémon World. Una fixture v14 auténtica no se probó y queda fuera de alcance; las menciones inferiores que la tratan como bloqueo son checkpoints históricos, no tareas activas. El plan de fases y RF-01–37 permanece. **1.2 no está autorizada**: esperar autorización individual antes de modificar equipos regionales o estructuras persistentes. Para 1.2, tomar la fixture propia v16 como base y probar integridad y evolución segura de partidas propias, sin reabrir formatos históricos.
-
-
-Se mantienen las 11 fases 0–10 y su numeración para no perder trazabilidad. El usuario aprobó este roadmap **como estructura de trabajo**; cada subtarea de implementación requiere autorización individual. La traducción y exclusión de Arceus son transversales. Reutilizar código y evitar repetir auditorías completas.
-
-| Fase | Objetivo | Entregable / dependencia |
+| Subtarea | Estado | Dependencia y aceptación documentada |
 |---|---|---|
-| 0 | Cerrar validación de referencia | Build ya aprobado; pruebas interrumpidas/bloqueadas, campañas y guardado originales; actualizar matriz por diferencias v3.3 sin reiniciar auditoría. |
-| 1 | Persistencia, equipo global y progresión regional | Subtareas 1.0–1.4, cada una con entrada y aceptación independientes según la tabla siguiente. |
-| 2 | Tiempo común y clima simplificado | Reutilizar RTC/día-noche, política segura, distribución día/noche y combate. Sin estaciones. |
-| 3 | Huevo inicial, iniciales y colección | Entrega única, 100 pasos, exclusión Arceus, acceso a iniciales. |
-| 4 | EXP, dificultad, salvajes, MT y Buscapelea | Dificultad única 85–115 % del máximo; salvajes con media y fórmulas originales; revanchas de todos los derrotados, variantes existentes, pruebas estadísticas y regresiones. |
-| 5 | Exploración y acompañantes | Habilidades de campo, bicicleta universal, desactivar vuelo libre/monturas, interacciones genéricas. |
-| 6 | Isla, vivienda y banco básico | Banco antes de compras; operaciones seguras, dos compras, chalet, mapa parcela, PC/cama, chalet amueblado sin catálogo, banco online y base secreta. |
-| 7 | Servicios domésticos | Sprites de equipo en parcela, jardín, editor IV/EV existente, intereses/ahorro, guarderías tradicionales. Sin almacenes adicionales. |
-| 8 | Postgame y competiciones | Battle Net por equipos completos existentes y cuadro ligero de resultados NPC, torneos regionales de 8 y mundial de 32, premios bancarios y límites diarios. |
-| 9 | Colección, PC remoto y apariencia | Conservar Pokédex existente, obtención en solitario, PC remoto en menú tras Liga Hoenn, seis apariencias; no ampliar interfaces innecesariamente. |
-| 10 | Traducción integral, optimización, regresiones | Tres campañas completas, guardado, recursos GBA y postgame; evaluar paletas opcionales solo al final. |
+| 1.0 Preparación documental y Git | Completada | Normativa vigente separada de históricos, seguimiento local y checkpoint. |
+| 1.1 Contrato de guardado propio | Completada, `adventura-1.1-stable` | Formato v16/AMND, integridad, rechazo seguro y fixture propia; sin migración original. |
+| 1.2 Equipo global persistente | Completada, `adventura-1.2-stable` | Un equipo/PC global, viajes, guardado y retornos dirigidos. `teams[3]` sigue ocupado; 0 B liberados acreditados. |
+| 1.3 Inicio Hoenn y desbloqueo | Completada, `adventura-1.3-stable` | Inicio original, Liga+107/214 capturas, Abedul, ferri y persistencia dirigidos; límites en `PROJECT_STATUS.md`. |
+| **1.4 Conexión Johto/Kanto** | **Pendiente de autorización; no iniciada** | Requiere 1.1–1.3. Conectar ambas campañas sin introducciones familiares redundantes, conservar equipo y progresos, permitir iniciales conforme a v3.3 y validar viajes, reinicio/Continue, retornos y rutas alternativas. |
 
-Las dependencias entre banco/propiedad/torneos pueden requerir subdividir fases o validar primero servicios mínimos; no saltar autorizaciones. No implementar nuevas regiones, estaciones ni monturas. Registrar presupuesto incremental real. No fijar previsiones de tokens o tiempo sin mediciones.
+Cuando se autorice 1.4, dividirla en comprobaciones pequeñas: (1) inventario acotado de scripts de primera entrada y rutas de viaje; (2) conexión de Johto y su inicial sin reiniciar identidad/familia; (3) conexión de Kanto y su inicial bajo la misma regla; (4) regresión de viajes y guardado en ambos sentidos, progreso separado y ausencia de pérdida/duplicación. Cada cambio funcional exige ROM y pruebas dirigidas. La validación completa de las campañas sigue siendo de fase 10 e intervención humana; no se declara superada por pruebas de entrada.
 
-## Subtareas de Fase 1 y autorizaciones
+## Cobertura de requisitos y decisiones pendientes
 
-| Subtarea | Alcance y dependencia | Estado / salida verificable |
-|---|---|---|
-| 1.0 Preparación documental y Git | Separar v3.3, históricos y técnica viva; seguir documentos en `game/`; punto de restauración | **Autorizada en esta tarea**; sin código funcional. |
-| 1.1 Contrato de guardado propio | Identificación, rechazo seguro, compatibilidad propia, invariantes, fixture y referencias a equipos regionales; entrada de 1.2–1.4 | **Solo planificación autorizada**. Implementación pendiente de aprobación; propuesta en `SAVE_COMPATIBILITY.md`. |
-| 1.2 Equipo global persistente | Depende de contrato 1.1 y medición real; adaptar viaje/PC sin pérdida ni duplicación | No autorizada; pruebas de transición, reinicio, huevos, correo y PC lleno. |
-| 1.3 Inicio Hoenn y desbloqueo internacional | Depende de 1.1–1.2; Liga Hoenn y ≥50 % capturado; familia original y Abedul | No autorizada; prueba de bordes del umbral y accesibilidad real. |
-| 1.4 Conexión Johto/Kanto | Depende de 1.2–1.3; conservar campañas e iniciales, retirar introducciones redundantes | No autorizada; regresión por transición y campañas. |
+La columna «RF principales» distribuye **RF-01–RF-37 sin huecos**; [TRACEABILITY.md](v3.3/TRACEABILITY.md) mantiene el vínculo detallado con la norma. Estado de evidencia, código y pruebas en `AUDIT.md`, `BUILD.md` y `TEST_PLAN.md`, sin duplicarlos aquí. El índice de decisiones pendientes por fase está en [DECISIONS.md](DECISIONS.md); las decisiones aprobadas no se reinterpretan para cerrar huecos técnicos.
 
-Las fases 2–10 y RF-01–37 permanecen sin cambio de alcance. Las pruebas pendientes de Fase 0 conservan la clasificación inferior; `make check`, `Front anims work` y recorridos completos no se repiten en 1.0.
-
-## Validaciones pendientes de Fase 0 y puerta de Fase 1
-
-| Categoría | Validación | Motivo / estado |
-|---|---|---|
-| Imprescindible antes de editar guardado/viaje en Fase 1 | Criterios de integridad de partida propia, fixture nueva, inventario de referencias a equipos regionales y contrato de migración/rechazo | El margen de SaveBlock2 es 84 B y el viaje original deposita equipo; comprobar antes de cambiar persistencia. Es trabajo de entrada de Fase 1, no prueba ya superada. |
-| Durante primeras fases | `make check` y suite de combate, incluido `Front anims work` 1/97; picos de heap/pila/VRAM durante escenas afectadas | Suite global interrumpida con código 15, aislada estancada; reevaluar con filtros cuando se toque combate/gráficos. No afirmar éxito. |
-| Estabilización final e intervención humana | Recorridos completos de Kanto, Johto y Hoenn; combinaciones extremas de viaje/PC/correo | Solo tramos iniciales y escenarios dirigidos pasaron; es regresión integral, con seguimiento manual desde Fase 0. No cerrar validación. |
-| Dependiente de fixture, no exigible para v3.3 | Migración original v14→v15 | Sin fixture representativa; O-02 la retira como requisito de Adventura Mundi. Conservar su estado heredado sin extrapolarlo a partidas propias. |
-
-La auditoría técnica de referencia es suficiente para **planificar** Fase 1, pero las validaciones abiertas siguen registradas. Las implementaciones de 1.1–1.4 exigen autorización expresa; los cambios de persistencia requieren además el contrato y las pruebas de entrada indicadas.
-
-## Secuencia técnica de Fase 1 (implementación aún no autorizada)
-
-1. Congelar fixture de partida **propia nueva** y definir invariantes: equipo, cajas, identidad, progreso regional, dinero y recuperación tras corte. Revisar `include/global.h`, `include/load_save.h`, `src/save.c`, `src/load_save.c` y `src/regional_travel.c`. Aceptación: tabla de campos y tamaños, plan de compatibilidad/rechazo, sin guardar en estructura distinta sin medir.
-2. Inventariar lecturas/escrituras de `RegionalTravelSave.teams[3]` y guiones de primera entrada; decidir reutilización mínima y medir espacio tras el cambio. Aceptación: ninguna referencia huérfana, sin pérdida/duplicación en pruebas con huevos, PC lleno, viaje y Continue.
-3. Configurar origen único Hoenn y desbloqueo tras Liga más ≥50 % de especies regionales capturadas; confirmar denominador y accesibilidad. Revisar `src/regions.c`, `src/region_switch.c`, scripts de introducción y Pokédex. Aceptación: bloqueo/desbloqueo en los bordes 49/50 %, familia original y enlace de Abedul, sin introducciones redundantes.
-4. Conectar rutas Johto/Kanto conservando sus campañas e iniciales y equipo íntegro; construir pruebas pequeñas por transición, reinicio y regreso. Aceptación: progresos regionales separados, mismo Pokémon/PP/objeto/estado, cero duplicados; tramos originales continúan.
-5. Ejecutar build, validadores pertinentes, pruebas de guardado y regresión regional **tras cada cambio relevante**; registrar ROM/RAM/guardado reales y riesgos residuales. Sin introducir banco, clima ni combate en esta fase.
-
-Decisiones pendientes que pueden bloquear comportamientos concretos: D-03/04/07/11/12, D-01, P-03/04/06/09 y V32-P01–P05 en `DECISIONS.md`. Para Fase 1, V32-P01 (denominador alcanzable) y la política de partidas propias son las inmediatas.
-
-## Valoración relativa de la optimización (estimación, no medición)
-
-Escala cualitativa: **alta** = desaparece un sistema completo o su persistencia; **media** = se conserva motor/interfaz y se adapta comportamiento; **baja** = el requisito sigue casi íntegro. La carga de guardado y campañas pesa más en riesgo que una pantalla aislada; sin horas ni cambios de código no existe porcentaje global defendible.
-
-| Sistema | Reducción estimada respecto a v3.1 | Fundamento y riesgo restante |
-|---|---|---|
-| Monturas, estaciones, residentes autónomos, ropa modular, EV temporal, crianza doméstica, regiones futuras | Alta en código, sprites, estados y pruebas propios de esos sistemas | Se eliminan o sustituyen; aún se requiere bici, clima, parcela y seis apariencias. |
-| Battle Net y torneos | Media-alta en generación y memoria temporal | Equipos completos y cuadros ligeros existentes; siguen faltando reglas diarias, premios y persistencia. |
-| Pokédex, campo, EXP, MT, acompañante | Media | Se reutilizan interfaces/motores, pero cobertura funcional completa no está probada. |
-| Campañas, equipo global, guardado, RTC, banco, escalado de combate | Baja o nula | Son cambios críticos y nuevas pruebas; la simplificación no elimina integridad ni regresiones. |
-| Gráficos adicionales | Media-alta probable | Sin monturas/capas/catálogo; seis sprites completos e isla siguen sin coste medido. |
-
-No se estiman bytes, líneas de código ni porcentaje total. Los riesgos eliminados corresponden a estados autónomos retirados; permanecen presión EWRAM/SaveBlock2, calendario, integridad de equipo, compatibilidad propia, campañas y suite de combate.
-
-## Estado provisional 1.1
-
-La implementación de 1.1 comenzó con autorización y quedó interrumpida por cuota. ABI 44/44 pasó; build y pruebas dirigidas pendientes. La subtarea **no está superada**. 1.2–1.4 no autorizadas ni iniciadas. Reanudar desde `PROJECT_STATUS.md`.
-
-## Estado de 1.1 tras validación dirigida — 2026-12-02
-
-La implementación v16/`AMND` y la confirmación de sobrescritura están construidas y cuentan con pruebas dirigidas; **1.1 sigue abierta** por la fixture auténtica v14 y las invariantes de objetos/correo/identidad aún no ejercitadas con datos no triviales, además del caso `test/save.c` dirigido. El siguiente paso sigue siendo cerrar y revisar 1.1; no se autoriza ni inicia 1.2. Las fases y los 37 RF no cambian. La anotación anterior de «build pendiente» es un checkpoint histórico.
+Contradicciones documentales resueltas en esta consolidación: el roadmap anterior mezclaba títulos «estado vigente» de checkpoints 1.1/1.2 con el cierre 1.3, llamaba «no autorizada» a subtareas ya completadas, citaba 84 B antiguos de SaveBlock2 frente a los **80 B medidos para v16**, y mantenía la migración original v14→v15 como pendiente activa. Aquí solo figura el estado actual; los checkpoints y las medidas permanecen en `PROJECT_STATUS.md`, `BUILD.md`, `MEMORY_BUDGET.md` y el historial de Git. La v3.3 normativa, sus 37 requisitos y sus 32 bloques no se modificaron.

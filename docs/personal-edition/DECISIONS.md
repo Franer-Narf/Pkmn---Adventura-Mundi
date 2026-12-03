@@ -2,6 +2,24 @@
 
 Fecha de consolidación: 2 de diciembre de 2026. Fuente: aprobaciones del usuario en la conversación de optimización; incluidas las aprobaciones de v3.2 y la última aprobación integral de v3.3 con dificultad 85–115 % del mayor nivel del equipo. Las decisiones aprobadas son normativas y están incorporadas en los bloques; las cuestiones técnicas pendientes no autorizan inventar soluciones de diseño.
 
+## Índice de decisiones y comprobaciones pendientes por fase — 2026-12-03
+
+Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nuevas. En 1.4 no se identifica una decisión de diseño abierta imprescindible: si al conectar campañas surge ambigüedad, detener solo ese comportamiento y registrarlo antes de resolverlo. V32-P01 (denominador/alcanzabilidad) tiene evidencia técnica estática 214/107 en 1.3; no requiere nueva decisión de umbral.
+
+| Fase prevista | Pendientes de diseño o política | Comprobaciones técnicas, sin decisión nueva |
+|---|---|---|
+| 1.4 campañas | Ninguna identificada con la norma vigente; cualquier nueva ambigüedad se consulta. | Scripts de entradas Johto/Kanto, iniciales, rutas alternativas y regresión regional. |
+| 2 tiempo/clima | P-03: RTC ausente, avance largo y retroceso; D-07: momento exacto del abono cuando aplique. | V32-P03: semántica nieve/granizo y duración día/noche. |
+| 3 huevo | D-01: naturaleza neutra concreta; P-04: paso válido y huevo en PC. | Datos y eclosión sobre inicio Hoenn. |
+| 4 combate/EXP | D-03: acceso/persistencia de revanchas contra jefes. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
+| 5 exploración | Ninguna decisión de diseño adicional registrada. | P-06: equivalencias regionales de medallas; V32-P02: bicicleta, sprites Johto y submenú de campo. |
+| 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
+| 8 postgame | D-12: reintento tras derrota, hora de renovación, restricciones detalladas y premios secundarios. | Validar límites diarios y premios íntegros con banco. |
+| 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
+| 10 localización/estabilización | P-09: variante de español; P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
+
+D-02, D-05, D-08 y D-09 están cerradas o no aplican; P-02, P-07 y P-08 no reabren compatibilidad histórica, monturas ni residentes autónomos. P-11 es planificación y no autorización. Las resoluciones O-01–O-13 y V32 aprobadas conservan su autoridad.
+
 ## Decisión de guardado y cierre 1.1 — 3 de diciembre de 2026
 
 El usuario descartó definitivamente toda compatibilidad y migración de partidas originales de Pokémon World. La fixture auténtica v14 deja de ser criterio de aceptación; su ausencia queda como escenario histórico no probado y fuera de alcance. No buscar ni generar fixtures históricas adicionales. Conservar formato propio v16 y marca `AMND`, slots alternos, firmas, contadores, checksums, recuperación y confirmación de sobrescritura. Las validaciones futuras se centran en partidas propias y compatibilidad segura entre sus versiones cuando sea viable. No retirar código heredado solo para eliminar compatibilidades históricas si ello añade trabajo innecesario. Con esta decisión, el usuario aprobó el cierre definitivo de 1.1; no autorizó iniciar 1.2.
@@ -74,7 +92,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | P-09 | Pendiente: variante de español. |
 | P-10 | Se utiliza Pokémon Adventura Mundi como nombre de trabajo; no se solicita cambio de marca. |
 | P-11 | Roadmap actualizado como planificación técnica; ninguna fase posterior autorizada. |
-| V32-P01 | Auditar scripts de campaña y denominador de Pokédex Hoenn; demostrar umbral alcanzable; no cambiar criterio por suposición. |
+| V32-P01 | Comprobación técnica 1.3 realizada: 214 especies, umbral 107 y límite inferior estático de 105 encuentros directos de Hoenn más dos evoluciones; no sustituye un recorrido completo. |
 | V32-P02 | Comprobar capacidades reales de bicicleta, sprites de Johto, submenú y movimientos de campo adicionales. |
 | V32-P03 | Comprobar semántica nieve/granizo y duración de día/noche del motor; respetar clima fijo. |
 | V32-P04 | Definir acreditación de premios si no hay cuenta abierta o saldo al máximo; impedir pérdida/doble abono. |

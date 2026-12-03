@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 2026-12-03 — consolidación documental del roadmap v3.3
+
+`ROADMAP.md` se establece como plan rector técnico de fases 0–10, con 1.0–1.3 cerradas y 1.4 pendiente de autorización. `AGENTS.md` explicita responsabilidades documentales; `DECISIONS.md` clasifica pendientes por fase; `PROJECT_STATUS.md` distingue el estado actual de checkpoints históricos. Se verificó cobertura RF-01–RF-37 y sincronización raíz/`game/`. Sin cambios de especificación normativa, código, build ni pruebas funcionales.
+
 ## 2026-12-03 — cierre de 1.3
 
 Se preservó el inicio Hoenn/Abedul y el desbloqueo internacional del checkpoint WIP; se corrigió únicamente el bypass del shuttle del Frente Batalla con el gate compartido. Pruebas nuevas: introducción femenina 20/20, inicial/primer combate 44/44, Abedul/ferri/persistencia 33/33, shuttle bloqueado 5/5. Build incremental final código 0, ROM SHA-256 `33d8178573bda63830377e3f5f8091f3cd3e9deb7f78e0b2c4a454c62ef385fb`; v16/AMND y guardado intactos. C 4/4, masculino 17/17 y alcanzabilidad 214/107 previos conservados. Evidencia y límites en `BUILD.md`; no se inició 1.4.
