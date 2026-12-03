@@ -1,0 +1,28 @@
+=== own-v16-story.sav ===
+  file           131088 bytes (16-byte trailer: mGBA RTC state)
+  slot 0         EMPTY  counter=0      sectors ok=0/14
+  slot 1         OK     counter=1      sectors ok=14/14
+  overall        OK, reading slot 1 (gSaveCounter=1)
+  saveVersion    16 (current)   currentRegion=1
+  trainer        'RALPH' id=64161 M
+  play time      0h 3m 49s   saves=1
+  regionChecksum stored=0x068A computed=0x068A match
+  money          $3000
+  party          0: 
+  pokedex        owned=0 seen=0
+  badges         Hoenn=0 Johto=0 Kanto=0   champion H=0 J=0 K=0
+  location           39/4 warpId=0 (-1,-1)
+  continueGameWarp   0/0 warpId=0 (0,0)
+  dynamicWarp        0/0 warpId=0 (0,0)
+  lastHealLocation   37/1 warpId=255 (26,27)
+  escapeWarp         0/0 warpId=0 (0,0)
+  johtoTrainerFlags  0/32 non-zero bytes
+  obstacleTableHash  0xCF719B0B (matches the build)
+
+=== original-v15-story.sav ===
+  file           131072 bytes (raw flash)
+  slot 0         EMPTY  counter=0      sectors ok=0/14
+  slot 1         OK     counter=1      sectors ok=14/14
+  overall        OK, reading slot 1 (gSaveCounter=1)
+  saveVersion    15 (refused: older than supported format 16)
+

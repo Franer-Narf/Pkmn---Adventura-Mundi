@@ -1,0 +1,3 @@
+game\docs\personal-edition\phase1-1-fixtures\regional-storage-base-v16.raw.sav: sha256=160d9d93eb4d5f7815a77b865e913b88a66a8c06485761cb716608016862fd0c status=OK active=1 counter=5 version=16 magic=b'AMND' pc=(28, 1) bag=(0,0) mailword=65535 mailitem=0
+game\docs\personal-edition\phase1-1-fixtures\own-v16-items-mail-id.raw.sav: sha256=69e2c05f3bff5401b04671ad9b6dac84ffd320730a81bf81a89927624140e853 status=OK active=1 counter=5 version=16 magic=b'AMND' pc=(28, 7) bag=(28,9) mailword=1 mailitem=200
+game\.cache\phase1-1-cases\SavePayloadPersistence2-d3px778r\emulator\Verify1.sav: sha256=60c294953c974f902e2d199415513334685955a7044c95cb47394b77d9385c81 status=OK active=0 counter=6 version=16 magic=b'AMND' pc=(28, 7) bag=(28,9) mailword=1 mailitem=200

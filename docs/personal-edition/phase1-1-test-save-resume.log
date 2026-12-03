@@ -1,0 +1,21 @@
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald-test/src/main_menu.o src/main_menu.c
+src/main_menu.c:1450:13: warning: 'Task_NewGameBirchSpeech_Init' defined but not used [-Wunused-function]
+ 1450 | static void Task_NewGameBirchSpeech_Init(u8 taskId)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cd build/emerald-test && arm-none-eabi-ld -T ld_script_test.ld -o ../../pokemonworld-test.elf <objects> <test-objects> <lib>
+tools/gbafix/gbafix pokemonworld-test.elf -t"POKEMON WRLD" -cBPEE -m01 -r0 -d0 --silent
+tools/patchelf/patchelf pokemonworld-test.elf gTestRunnerArgv "test/save.c\0"
+tools/patchelf/patchelf pokemonworld-test-headless.elf gTestRunnerHeadless '\x01' gTestRunnerSkipIsFail "\x00"
+tools/mgba-rom-test-hydra/mgba-rom-test-hydra tools/mgba/mgba-rom-test arm-none-eabi-objcopy pokemonworld-test-headless.elf
+[5] SaveBlock3 is backwards compatible: [32mPASS[0m
+[7] SaveBlock1 is backwards compatible: [32mPASS[0m
+[6] SaveBlock2 has the Adventura Mundi marker tail: [32mPASS[0m
+[4] PokemonStorage is backwards compatible: [32mPASS[0m
+[1] Original v14 saves are refused without migration: [32mPASS[0m
+[3] LoadGameSave ignores flash sectors with out-of-range ids: [32mPASS[0m
+[0] Ribbon titles set and clear on a boxed Pokemon across a flash reload: [32mPASS[0m
+[2] Save version refusal distinguishes intact older layouts from damaged slots: [32mPASS[0m
+
+- Tests [32mPASSED[0m:          8
+- Tests [34mTOTAL[0m:           8
+

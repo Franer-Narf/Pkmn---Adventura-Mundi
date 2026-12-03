@@ -1,0 +1,23 @@
+case-dir: /mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game/.cache/phase1-1-cases/SavePayloadPersistence-p7zovt93
+case: SavePayloadPersistence
+rom: 2B0626F0178C43E857ACDD0B96746AAD
+fixture: {'path': '/mnt/c/Users/censurado/Proyectos/Pkmn - Adventura Mundi/game/docs/personal-edition/phase1-1-fixtures/own-v16-items-mail-id.raw.sav', 'sha256': '69e2c05f3bff5401b04671ad9b6dac84ffd320730a81bf81a89927624140e853', 'validation': 'sector checksums'}
+timeout: 300s
+CASE FAILED: emulator exited 1
+BOOTED grp=37 map=5 pos=(22,32)
+  [PASS] own fixture loads
+  [PASS] PC Potion x7 populated
+  [PASS] bag Potion x9 populated
+  [PASS] mail record populated
+  [PASS] regional identities nonzero -- count=11
+  [PASS] Save icon available
+  [FAIL] save wrote alternate slot
+BOOTED grp=37 map=5 pos=(22,32)
+  [PASS] Continue loads after reset
+  [PASS] PC items preserved
+  [FAIL] bag items preserved
+  [PASS] mail preserved
+  [PASS] party preserved
+  [PASS] regional identities preserved -- before=11 after=11
+VERDICT SavePayloadPersistence: 11/13 PASS
+case-result: failed SavePayloadPersistence assertions=0 elapsed=4.3s
