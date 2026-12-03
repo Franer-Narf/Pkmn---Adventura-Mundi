@@ -147,13 +147,9 @@ static void ClearFrontierRecord(void)
 
 static void WarpToTruck(void)
 {
-    // Region-switch: every new game lands in the World Transit hub; the destination region is
-    // chosen by talking to a gate attendant (data/maps/RegionHub). startRegion stays
-    // REGION_NONE until then. Spawn on the departure-concourse crest at (16,4) via
-    // WARP_ID_NONE + explicit coords (the FRLG new-game pattern above) - same tile as hub
-    // warp 0, a plain floor anchor with no warp behavior, so the fade-in can never
-    // re-trigger a warp.
-    SetWarpDestination(MAP_GROUP(MAP_REGION_HUB), MAP_NUM(MAP_REGION_HUB), WARP_ID_NONE, 16, 4);
+    // Begin in Hoenn's original moving truck; the international hub unlocks later.
+    SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK),
+                       WARP_ID_NONE, 2, 2);
     WarpIntoMap();
 }
 
@@ -201,22 +197,20 @@ void NewGameInitData(void)
     ClearAllMail();
     gSaveBlock2Ptr->specialSaveWarpFlags = 0;
     gSaveBlock2Ptr->gcnLinkFlags = 0;
-    // Region merge: stamp the save format; travel-pass / other intro bits and the
-    // per-region var/flag banks default clear (SaveBlock3 zeroed by ClearSav3 above).
-    // hoennIntroDone stays FALSE: ALL_REGIONS WarpToTruck() lands in the hub, not the
-    // truck, so the Hoenn first-visit bedroom path must still run (issue #174).
+    // Keep the own save contract and separate regional progress banks.
+    // The truck script marks the Hoenn arrival complete when the player exits it.
     gSaveBlock2Ptr->saveVersion = SAVE_FORMAT_VERSION;
     memcpy(gSaveBlock2Ptr->adventuraMagic, ADVENTURA_SAVE_MAGIC, ADVENTURA_SAVE_MAGIC_SIZE);
     // New Game over a loaded save keeps SaveBlock2 (options, by design), but these bytes belong
     // to the old file: its campaign region, its first-visit intros and its follower choice. Left
     // in place they skip the arrival scenes and route the hub as if the regions were visited.
-    gSaveBlock2Ptr->currentRegion = REGION_NONE;
+    gSaveBlock2Ptr->currentRegion = REGION_HOENN;
     gSaveBlock2Ptr->kantoIntroDone = FALSE;
     gSaveBlock2Ptr->johtoIntroDone = FALSE;
     gSaveBlock2Ptr->hoennIntroDone = FALSE;
     gSaveBlock2Ptr->regionBitsUnused = 0;
     gSaveBlock2Ptr->followerSlot = 0;
-    gCurrentRegion = REGION_NONE;
+    gCurrentRegion = REGION_HOENN;
     // Stamp the obstacle table hash NOW, not on the first load. ClearSav3() just zeroed it, and
     // the hash check only runs on load — so without this, every tree cut and rock smashed during
     // the FIRST session would be wiped the first time the player reloads, as the 0 hash read as
@@ -261,11 +255,8 @@ void NewGameInitData(void)
     UpdateDailySeed();
     SetAllRenewableItemFlags();
     WarpToTruck();
-    // The hub flow leaves startRegion REGION_NONE at new game (a region is only chosen at
-    // a hub attendant), so the old region-conditional resets never ran: Kanto's FRLG hide
-    // flags stayed clear and its scene NPCs (Oak in Pallet, Bill, the rivals, ...) were
-    // visible from the start. All three regions coexist in one save - run every region's
-    // new-game reset unconditionally.
+    // All three regional banks coexist in one save, so initialize their map flags
+    // even though the playable opening now starts only in Hoenn.
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     // Fixed per-region rival name (set above); restore for all regions (empty = Hoenn fallback).

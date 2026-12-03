@@ -15,6 +15,8 @@ InsideOfTruck_OnResume:
 
 InsideOfTruck_EventScript_SetIntroFlags::
 	lockall
+	@ The truck is the Hoenn arrival; suppress the hub-only arrival scene.
+	callnative RegionHub_ScrSetIntroDone
 	setflag FLAG_HIDE_MAP_NAME_POPUP
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, InsideOfTruck_EventScript_SetIntroFlagsMale

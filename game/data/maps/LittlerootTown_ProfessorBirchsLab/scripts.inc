@@ -484,6 +484,15 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	lock
 	faceplayer
+	goto_if_set FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED, LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular
+	callnative Adventura_ScrInternationalRequirementsMet
+	goto_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_InternationalResearch, MSGBOX_DEFAULT
+	setflag FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular::
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GrassyPatchWaiting
 	goto_if_unset FLAG_HAS_MATCH_CALL, LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister
@@ -1016,3 +1025,11 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_InternationalResearch:
+	.string "You've conquered the HOENN LEAGUE\n"
+	.string "and caught half our regional DEX!\p"
+	.string "Continue your research overseas.\n"
+	.string "The S.S. TIDAL will take you to\l"
+	.string "WORLD TRANSIT. Good luck!$"

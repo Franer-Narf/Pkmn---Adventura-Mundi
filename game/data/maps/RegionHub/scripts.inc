@@ -102,6 +102,8 @@ RegionHub_EventScript_Nurse::
 RegionHub_EventScript_AttendantKanto::
 	lock
 	faceplayer
+	callnative Adventura_ScrInternationalTravelUnlocked
+	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_InternationalLocked
 	@ Same-region round trips keep the party (RegionHub_ScrEnterRegion only boxes on a real
 	@ cross) - show honest text instead of the boxing warning that will not apply.
 	setvar VAR_0x8008, 0
@@ -149,6 +151,8 @@ RegionHub_EventScript_ReturnKanto::
 RegionHub_EventScript_AttendantJohto::
 	lock
 	faceplayer
+	callnative Adventura_ScrInternationalTravelUnlocked
+	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_InternationalLocked
 	setvar VAR_0x8008, 1
 	callnative RegionalTravel_ScrOpeningComplete
 	goto_if_eq VAR_RESULT, TRUE, RegionHub_EventScript_RegionalTravel
@@ -319,6 +323,15 @@ RegionHub_EventScript_FrontierLocked::
 	msgbox RegionHub_Text_FrontierLocked, MSGBOX_DEFAULT
 	release
 	end
+
+RegionHub_EventScript_InternationalLocked::
+	msgbox RegionHub_Text_InternationalLocked, MSGBOX_DEFAULT
+	release
+	end
+
+RegionHub_Text_InternationalLocked:
+	.string "PROF. BIRCH must clear your\n"
+	.string "international research first.$"
 
 RegionHub_EventScript_TravelDeclined::
 	closemessage

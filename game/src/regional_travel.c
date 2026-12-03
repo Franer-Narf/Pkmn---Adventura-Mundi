@@ -507,6 +507,8 @@ enum RegionalTravelResult RegionalTravel_Preview(const struct RegionalTravelRequ
     u32 i;
     memset(&sPlan, 0, sizeof(sPlan));
     memset(preview, 0, sizeof(*preview));
+    if (request->destination != REGION_HOENN && !Adventura_InternationalTravelUnlocked())
+        return preview->result = REGIONAL_TRAVEL_INTERNATIONAL_LOCKED;
     if (!IsCampaign(request->destination) || !RegionalTravel_IsOpeningComplete(request->destination))
         return preview->result = REGIONAL_TRAVEL_OPENING;
     if (request->team == REGIONAL_TEAM_KEEP)
@@ -695,6 +697,9 @@ static void BufferPreview(const struct RegionalTravelRequest *request)
         break;
     case REGIONAL_TRAVEL_OPENING:
         StringCopy(text, COMPOUND_STRING("\pFinish this region's opening first."));
+        break;
+    case REGIONAL_TRAVEL_INTERNATIONAL_LOCKED:
+        StringCopy(text, COMPOUND_STRING("\pAsk PROF. BIRCH to clear your\ninternational research first."));
         break;
     default:
         break;

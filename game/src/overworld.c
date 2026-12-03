@@ -2249,13 +2249,9 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    // Region merge (D2): every new game now lands in the World Transit hub (new_game.c
-    // WarpToTruck -> MAP_REGION_HUB), NOT MAP_INSIDE_OF_TRUCK, so just fade in from black.
-    // ExecuteTruckSequence would run the truck-exit animation (screen shake / camera pan) on
-    // the hub map, which has no truck -> soft-lock on the fade-to-black after the Oak intro.
-    // (A prior version keyed this on the start region, which always resolved to Hoenn on a new
-    // game and so fired the truck path every time - hence the unconditional hub fade-in here.)
-    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    // Emerald's original truck motion is safe again because NewGameInitData
+    // now warps to MAP_INSIDE_OF_TRUCK.
+    gFieldCallback = ExecuteTruckSequence;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();

@@ -1,5 +1,22 @@
 # Compilación y validación de referencia — Fase 0
 
+## Subtarea 1.3 — checkpoint WIP interrumpido, 2026-12-03
+
+Ubuntu nativo, `cd /home/censurado/Proyectos/Pkmn-Adventura-Mundi/game`. Build incremental `make modern -j8 > docs/personal-edition/phase1-3-build-gate.log 2>&1`: código 0; advertencias heredadas `explicit waitstate follows implicit waitstate`. No `make clean` ni Makefile temporal. ROM 23.323.480 B / 32 MiB (69,51 %), EWRAM 239.468 B, IWRAM 28.212 B; SaveBlock1/2/3 y Storage sin cambio de estructura. SHA-256 ROM `61661b35e07afc9d5efb21fdda969439b9fb85daaaec9033d492e5c37478b08a`, ELF `161fd1b44a454f773264e67da2d4967419203e6be11177450dfe11155eed0a87`, mapa `27a70066f03eb7009dda11bec87d8378be2cb9a6680fb9fb6ee834c6b442fc56`. ROM WIP, no versión estable.
+
+Comandos ya ejecutados (no repetir sin necesidad):
+```sh
+python3 test/hoenn_dex_reachability.py
+make check -j8 TESTS=test/international_unlock.c TEST_SRCS="test/international_unlock.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c" > docs/personal-edition/phase1-3-test-international.log 2>&1
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase1-3-bundle
+python3 test/overworld/NativeRunner.py run --bundle .cache/phase1-3-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/phase1-3-hoenn-start-v13 test/overworld/lua/HoennStart.lua > docs/personal-edition/phase1-3-hoenn-start-v13.log 2>&1
+python3 test/overworld/NativeRunner.py run --bundle .cache/phase1-3-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/phase1-3-international-v2 test/overworld/lua/HoennInternational.lua > docs/personal-edition/phase1-3-international-v2.log 2>&1
+```
+
+Resultados: alcance estático de 107/214 PASS; C 4/4 PASS; Lua HoennStart 17/17 PASS; Lua HoennInternational **7/10 FAIL**. El runner puede devolver código 0 con veredicto Lua fallido: leer `VERDICT` y `case-result` en cada log. Los logs `phase1-3-hoenn-start-v2` a `v12` y `phase1-3-international-v1` son diagnósticos, conservados. No se ejecutó prueba de inicial, femenina, persistencia de desbloqueo ni ferri exitoso.
+
+Reanudar primero el caso fallido, después nuevos casos dirigidos con `--out .cache/<nombre-nuevo>` y log nuevo; comprobar veredicto Lua. No repetir build/ABI/1.1/1.2 aprobados salvo invalidez por corrección posterior.
+
 ## Cierre dirigido de 1.2 — 2026-12-03
 
 Sin nuevo build de ROM: se reutilizaron ROM, objetos, bundle y emulador del build 1.2 indicado abajo. Desde `/home/censurado/Proyectos/Pkmn-Adventura-Mundi/game`:
