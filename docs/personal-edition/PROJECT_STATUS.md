@@ -1,6 +1,12 @@
 # Estado del proyecto — subtarea 1.3 completada
 
-## Estado vigente — subtarea 1.3 completada, 2026-12-03
+## Estado vigente — consolidación del roadmap rector, 2026-12-03
+
+Sesión **exclusivamente documental**. La norma v3.3 y decisiones posteriores aprobadas permanecen intactas. `ROADMAP.md` vivo es ahora el plan rector con fases 0–10, dependencias, aceptación y cobertura RF-01–RF-37; `DECISIONS.md` clasifica pendientes por fase. `AGENTS.md` explicita la autoridad de maestro/requisitos/decisiones/trazabilidad/roadmap. **1.0–1.3 completadas; 1.4 es la siguiente subtarea pendiente de autorización, no iniciada ni autorizada.** No hay código funcional, build ni pruebas funcionales nuevos; el último build válido y sus hashes siguen en el bloque de cierre 1.3 y `BUILD.md`. Las entradas históricas inferiores no son instrucciones vigentes.
+
+Contradicciones aclaradas: múltiples estados WIP de 1.1/1.2 en el antiguo roadmap; 84 B históricos frente a 80 B medidos de SaveBlock2 v16; migración v14→v15 ajena al alcance. Las evidencias y los checkpoints permanecen en documentos técnicos e historial Git. Commit y etiqueta documentales: `adventura-roadmap-v3.3-consolidated` (resolver hash con `git rev-parse`). Rama única `main`, copia operativa Ubuntu nativa; sincronizar solo con remoto privado `adventura`. Siguiente acción: esperar autorización expresa para 1.4.
+
+## Histórico — cierre de subtarea 1.3, 2026-12-03
 
 Especificación v3.3; rama única `main` en Ubuntu nativo. 1.0–1.3 completadas; **1.4 no iniciada ni autorizada**. Punto de partida de esta pasada: `3e84938cad53d2271d9f505d4432b23f80ee0ece` / `adventura-1.3-wip-interrupted-20261203`. Las entradas inferiores WIP son fotografías históricas, no el estado vigente. Cierre identificado por `adventura-1.3-stable` (resolver commit con `git rev-parse adventura-1.3-stable`). Copia Windows inactiva; única copia operativa `/home/nc-0310/Proyectos/Pkmn-Adventura-Mundi`.
 
@@ -16,7 +22,7 @@ Especificación v3.3; rama única `main` en Ubuntu nativo. 1.0–1.3 completadas
 
 **Siguiente acción:** esperar autorización expresa para 1.4; desde `game/`, verificar `git status --short --branch`, `git rev-parse adventura-1.3-stable`, `sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map`. Comandos/resultados dirigidos en `BUILD.md`. No repetir los aprobados sin cambio que los invalide.
 
-## Estado vigente — checkpoint 1.3 interrumpido, 2026-12-03
+## Histórico — checkpoint 1.3 interrumpido, 2026-12-03
 
 Especificación v3.3 vigente. Subtareas 1.0–1.2 cerradas; **1.3 autorizada, implementada parcialmente y NO validada ni completada**. 1.4 no iniciada. Única rama activa `main`, repositorio operativo /home/nc-0310/Proyectos/Pkmn-Adventura-Mundi (Ubuntu nativo); base `45d764ae4147eba1e2819ebdef14a2105668fae2` / `adventura-1.2-stable`. Este checkpoint se identifica mediante `adventura-1.3-wip-interrupted-20261203`; el commit exacto se obtiene con `git rev-parse adventura-1.3-wip-interrupted-20261203`. La copia Windows sigue inactiva. No se modificó Makefile, formato de guardado v16/AMND ni `RegionalTravelSave.teams[3]`.
 
@@ -66,7 +72,7 @@ Límite de alcance: se probaron accesos a las introducciones y conservación inm
 **Reanudación:** comprobar `git status --short`, `git diff -- game/Makefile` y el log. Completar build incremental desde `game/` con la sustitución temporal de `PW_VERSION` bajo `try/finally` documentada en `BUILD.md`; no usar `make clean`. Después ejecutar pruebas dirigidas de equipo global y viajes con fixtures propias, incluida regresión de scripts, PC lleno, correo, huevos, guardado/Continue y reinicios. Adaptar los tests de `test/regional_travel.c` que siguen exigiendo equipos recordados; no contarlos como veredicto actual. Medir ROM/RAM/guardado solo tras build válido. Las introducciones originales pueden alterar el equipo antes de terminarse: usar fixtures con introducciones completadas y registrar dependencia para 1.3/1.4. No iniciar 1.3.
 
 
-## Estado vigente — cierre aprobado, 2026-12-03
+## Histórico — cierre aprobado, 2026-12-03
 
 La especificación v3.3 sigue vigente. El usuario aprobó el cierre definitivo de **1.1** y excluyó toda compatibilidad o migración con partidas originales de Pokémon World. La fixture v14 auténtica no existe en la evidencia: **escenario histórico no probado y fuera de alcance**, ya no bloqueo. Los apartados WIP inferiores son históricos. El formato propio v16/`AMND`, la protección de escritura y los mecanismos originales de integridad permanecen; futuras pruebas de compatibilidad se limitan a versiones propias. **1.2 no está autorizada ni iniciada.**
 
@@ -124,7 +130,7 @@ Write-Output "DIRECTED_TEST_EXIT=$testExit"
 - El primer `make check -j8 TESTS=test/save.c` se interrumpió controladamente (código 2) antes de ejecutar casos porque recompilaba todos los tests de combate; log `phase1-1-test-save-directed.log`, objetos útiles conservados y Makefile restaurado. El segundo intento con `TEST_SRCS` mínimo también se interrumpió por indicación del usuario (código 2) antes de ejecutar casos; log `phase1-1-test-save-directed-slim.log`. Makefile restaurado. **No hay veredicto.** No se lanzó la suite de combate.
 - No se encontró una fixture v14 auténtica en `docs/`, `game/test/overworld/lua/fixtures/` ni en los tres archivos de evidencia Fase 0. La fixture v14 derivada de una v15 auténtica comprueba el rechazo por versión y ausencia de escritura, pero no demuestra todas las diferencias de layout de un escritor v14 real. La propuesta de aceptación alternativa está en `SAVE_COMPATIBILITY.md`; no cerrar 1.1 sin autorización si continúa ausente.
 
-## Estado vigente — 2026-12-02
+## Histórico — 2026-12-02
 
 - **Norma:** v3.3 (`v3.3/DESIGN_MASTER.md`), sin cambios. Solo está autorizada la implementación 1.1; 1.2 no iniciada.
 - **Git:** `game/`, rama `phase1-1-save-contract`; punto anterior `adventura-1.1-wip-20261202` en `a285c5f1ad97aec73890f2c1008a3f53a4eb0396`. Nuevo punto WIP de esta pasada: `adventura-1.1-wip-validation-20261202` (etiqueta local tras consolidar). Base original auditada `2c690f10db1f39f1ca325109abee2d01911f8c59`. No publicado.
