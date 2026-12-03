@@ -1,6 +1,16 @@
 # Estado del proyecto — subtarea 1.1, checkpoint WIP de validación
 
-## Cierre prioritario WIP — 2026-12-03
+## Resultado vigente — filtro de guardado, 2026-12-03
+
+`make check -j8 TESTS=test/save.c TEST_SRCS="test/save.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c"` terminó con **código 0** y **8/8 casos PASS**; ver `phase1-1-test-save-resume.log` y tabla de `BUILD.md`. Makefile temporal quedó restaurado (`git diff -- game/Makefile` vacío). El nuevo ELF de pruebas SHA-256 es `d2a5dfee43007fa74036ced479d437c5e10802c73f411dfdeb6096f2ad8a708d`; ELF headless `370c5d7f088fabb4bbafcc37a6595a35378769e56626b79a3e850422dbc5f9b0`. La ROM jugable no se recompiló: SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`. Advertencia de compilación heredada: `Task_NewGameBirchSpeech_Init` sin uso. No se ejecutó la suite de combate.
+
+**Git de cierre:** rama `phase1-1-save-contract`, etiqueta local WIP `adventura-1.1-wip-tests-passed-20261203` (resolver commit exacto con `git rev-parse adventura-1.1-wip-tests-passed-20261203`). No se crea etiqueta estable ni se publica.
+
+**Estado 1.1:** todas las validaciones técnicas dirigidas disponibles han pasado; falta exclusivamente la aprobación del usuario para aceptar la cobertura alternativa de v14. No existe fixture v14 auténtica ni se afirma haberla probado. Las pruebas sobre v14 derivada, v15 original, marca errónea y versión futura conservaron el hash de flash; `test/save.c` complementa la distinción entre layout antiguo íntegro y sector dañado. Riesgo residual y propuesta concreta en `SAVE_COMPATIBILITY.md`. Hasta la decisión del usuario, conservar checkpoint **WIP**, sin etiqueta estable y sin iniciar 1.2.
+
+**Reanudación:** consultar este resultado, `BUILD.md` y `SAVE_COMPATIBILITY.md`; comprobar `git status --short --branch`, `git rev-parse HEAD` y la etiqueta WIP actual. No repetir ROM build, ABI, SavePatch, payload 13/13, reinicios/cortes 149/149, rechazos, recuperación ni `test/save.c` 8/8 sin cambio técnico. Siguiente acción: obtener autorización expresa sobre la limitación v14; si se concede, cerrar 1.1 documentalmente y crear etiqueta local estable. No implementar migración ni 1.2.
+
+## Checkpoint histórico de interrupción — 2026-12-03
 
 **1.1 sigue abierta.** Se interrumpieron de forma controlada los dos intentos filtrados de `make check TESTS=test/save.c` antes de ejecutar casos (código 2); el primero recompilaba todos los tests de combate, el segundo usó `TEST_SRCS` mínimo. Ambos logs y objetos útiles se conservan. No hay veredicto de `test/save.c`. El proceso terminó, Makefile fue restaurado byte a byte (`git diff -- game/Makefile` vacío); ROM/ELF/mapa y bundle siguen siendo los del build válido anterior, ROM SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`.
 
