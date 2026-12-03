@@ -1,6 +1,10 @@
 # Auditoría y matriz de trazabilidad — Fase 0
 
-## RF-04 — avance probado de 1.2
+## RF-04 — subtarea 1.2 completada
+
+La evidencia específica del equipo global es: C 4/4; Lua viajes 65/65; centros y whiteout 57/57; entradas originales hasta la llegada 12/12. En los casos probados, los cambios de región no depositan ni recuperan equipos, mantienen el equipo/cajas y conservan centros y retorno seguro. El whiteout real se provocó forzando derrota dentro de un combate de depuración sin sustituir el Pokémon original de la fixture. La selección de iniciales y los recorridos completos de las introducciones permanecen para 1.3/1.4; RF-04 completo sigue sujeto a las demás subtareas. No se infiere que todo el RF esté probado por la aceptación de 1.2.
+
+## RF-04 — avance probado de 1.2 (checkpoint histórico)
 
 Build propio 1.2 y pruebas dirigidas C 4/4 + Lua 65/65 aprobados: equipo global en cruces observados, orden, censo, PC lleno, guardado/Continue. La prueba C incluye debilitado, huevo, correo, acompañante y comparación byte a byte; las dinámicas no cubren todos esos estados simultáneamente. RF-04 no se cierra aún: faltan reaparición/centros, cortes y regresión de introducciones. Ver `PROJECT_STATUS.md`.
 

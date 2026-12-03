@@ -1,6 +1,10 @@
 # Registro de cambios
 
-## 2026-12-03 — 1.2, entorno y validación parcial
+## 2026-12-03 — cierre de 1.2
+
+Sin cambios funcionales ni nuevo build. Añadidas pruebas dirigidas `GlobalTeamCenters.lua` (57/57) y `GlobalTeamOpenings.lua` (12/12). Se verificaron whiteout, centros y entradas originales hasta la llegada, conservando el equipo global y las cajas. El error inicial de identidad fue causado por la fixture de combate de depuración y se corrigió en la prueba. Documentados límites de 1.3/1.4 y conservadas evidencias. Commit y etiqueta local `adventura-1.2-stable`; `main` sincronizada con el remoto privado autorizado.
+
+## 2026-12-03 — 1.2, entorno y validación parcial (histórico)
 
 Copia operativa Ubuntu nativa completa; Git normalizado localmente y acceso al remoto privado verificado. Build incremental 1.2 aprobado; pruebas C 4/4 y Lua 65/65. No se modificó formato de guardado ni se inició 1.3. 1.2 permanece WIP.
 

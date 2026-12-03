@@ -1,6 +1,10 @@
 # Guardado y compatibilidad — contrato propio v16
 
-## 1.2 — formato propio intacto
+## 1.2 — cierre de persistencia regional
+
+La ROM 1.2 conserva v16/`AMND`, slots y checksums. C 4/4, viaje Lua 65/65 y centros/whiteout Lua 57/57 acreditan persistencia del equipo global, centros visitados y guardado/Continue en los escenarios dirigidos; las entradas originales 12/12 conservan equipo y PC hasta la llegada. El whiteout de prueba se produjo en combate real con resultado y PS forzados; la fixture preservó el Pokémon que el menú de depuración reemplaza antes del combate. No hay migración de formato ni ABI nuevo: SaveBlock2 mantiene la medición 1.1 de 80 B libres. `teams[3]` conserva 156 B asignados, con dependencias heredadas, y no es memoria liberada. Campañas completas e introducciones posteriores quedan fuera de la aceptación de 1.2. No se probaron formatos históricos ajenos al proyecto.
+
+## 1.2 — formato propio intacto (checkpoint histórico)
 
 El build 1.2 conserva las definiciones persistentes v16/`AMND`; no se alteraron offsets ni tamaños en código. Las pruebas C 4/4 y Lua 21/21 acreditan equipo/cajas y guardado/Continue en sus escenarios. La referencia de 80 B de margen en SaveBlock2 procede de la medición 1.1; no se repitió la ABI porque no se editaron structs. `teams[3]` sigue asignado (156 B) y no es espacio libre. Cortes durante viaje y transiciones futuras de partidas propias permanecen pendientes.
 

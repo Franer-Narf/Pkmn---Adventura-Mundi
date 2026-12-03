@@ -1,5 +1,16 @@
 # Compilación y validación de referencia — Fase 0
 
+## Cierre dirigido de 1.2 — 2026-12-03
+
+Sin nuevo build de ROM: se reutilizaron ROM, objetos, bundle y emulador del build 1.2 indicado abajo. Desde `/home/censurado/Proyectos/Pkmn-Adventura-Mundi/game`:
+
+```sh
+python3 test/overworld/NativeRunner.py run --bundle .cache/phase1-2-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/phase1-2-centers-run test/overworld/lua/GlobalTeamCenters.lua > docs/personal-edition/phase1-2-centers-whiteout.log 2>&1
+python3 test/overworld/NativeRunner.py run --bundle .cache/phase1-2-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/phase1-2-openings-run test/overworld/lua/GlobalTeamOpenings.lua > docs/personal-edition/phase1-2-openings.log 2>&1
+```
+
+Ambos casos finales terminaron con código 0 y veredicto propio PASS: `GlobalTeamCenters` **57/57**, `GlobalTeamOpenings` **12/12**. El runner puede devolver código 0 aunque el caso Lua haya fallado; el veredicto del log y `case-result` son obligatorios. Centro Johto `77/0` tras whiteout real de combate con derrota forzada; identidad, personalidad, OT, censo y cajas preservados, más guardado/Continue posterior. Centros de las tres regiones registrados y persistentes; llegadas originales Kanto `37/5`, Johto `76/4`, Hoenn `1/1`, sin cambio de equipo ni PC. El combate de depuración sustituía el equipo en el primer intento (52/54); se corrigió la fixture restaurando el Pokémon antes de la derrota. El primer intento de entradas falló 1/2 por no elegir YES; corregida la interacción de prueba. Logs diagnósticos y capturas locales conservados. No se ejecutaron campañas completas ni suite general.
+
 ## 1.2 — build nativo válido y pruebas dirigidas
 
 Ubuntu WSL en `/home/censurado/Proyectos/Pkmn-Adventura-Mundi/game`: `make modern -j8 > docs/personal-edition/phase1-2-build-native.log 2>&1`, código 0. Se aprovecharon 2.996 objetos existentes; no se usó `make clean` ni se cambió Makefile. ROM SHA-256 `6d09fe6c5a7ce4dc22da9227ca24e9d82d57c2da0506684e22c805d746b4030d`; ELF `2c0bbdf4c40fc97e909f459614c778ec8e5ee44c64cdea762359f417fd4dc878`; mapa `9c722257580de413d7d900ef795763bd9a4b59454c9e918278c426cba638f093`. Enlace: ROM 23.332.080/33.554.432 B, EWRAM 239.472/262.144 B, IWRAM 28.212/32.768 B. Frente a 1.1: ROM enlazada −1.928 B; EWRAM/IWRAM sin cambio medido. Avisos de ensamblador heredados de `waitstate`; no se declaró limpio de advertencias.

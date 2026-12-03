@@ -42,4 +42,4 @@ La especificación vigente es `docs/personal-edition/v3.3/DESIGN_MASTER.md` (v3.
 
 ## Fase autorizada
 
-El roadmap técnico v3.3 está aprobado como estructura. Las subtareas 1.0 y 1.1 están completadas; 1.2 está autorizada y sigue WIP; 1.3–1.4 requieren autorización individual. Fase 0 conserva las validaciones abiertas indicadas en `PROJECT_STATUS.md` y `BUILD.md`. No repetir pruebas superadas sin cambio técnico relevante. La estabilidad de Adventura Mundi y sus propias partidas tiene prioridad sobre cualquier compatibilidad con Pokémon World. La publicación requiere autorización específica del usuario.
+El roadmap técnico v3.3 está aprobado como estructura. Las subtareas 1.0, 1.1 y 1.2 están completadas; 1.3–1.4 requieren autorización individual. Fase 0 conserva las validaciones abiertas indicadas en `PROJECT_STATUS.md` y `BUILD.md`. No repetir pruebas superadas sin cambio técnico relevante. La estabilidad de Adventura Mundi y sus propias partidas tiene prioridad sobre cualquier compatibilidad con Pokémon World. La publicación requiere autorización específica del usuario.
