@@ -117,10 +117,6 @@ RegionHub_EventScript_AttendantKantoBoard::
 	goto_if_eq VAR_RESULT, NO, RegionHub_EventScript_TravelDeclined
 	call RegionHub_EventScript_TryGiveHubPass
 	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_TravelBlocked
-	@ A real cross must be able to bank the WHOLE team and its mail; DepositPartyToPC
-	@ degrades silently on a full PC/mailbox, so refuse up front (VAR_0x8008 = target).
-	callnative RegionHub_ScrCanDepositParty
-	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_TravelNoRoom
 	setvar VAR_RESULT, 0
 	callnative RegionHub_ScrEnterRegion
 	callnative RegionHub_ScrTargetHasFirstBadge
@@ -166,10 +162,6 @@ RegionHub_EventScript_AttendantJohtoBoard::
 	goto_if_eq VAR_RESULT, NO, RegionHub_EventScript_TravelDeclined
 	call RegionHub_EventScript_TryGiveHubPass
 	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_TravelBlocked
-	@ A real cross must be able to bank the WHOLE team and its mail; DepositPartyToPC
-	@ degrades silently on a full PC/mailbox, so refuse up front (VAR_0x8008 = target).
-	callnative RegionHub_ScrCanDepositParty
-	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_TravelNoRoom
 	setvar VAR_RESULT, 1
 	callnative RegionHub_ScrEnterRegion
 	callnative RegionHub_ScrTargetHasFirstBadge
@@ -202,10 +194,6 @@ RegionHub_EventScript_AttendantHoennBoard::
 	goto_if_eq VAR_RESULT, NO, RegionHub_EventScript_TravelDeclined
 	call RegionHub_EventScript_TryGiveHubPass
 	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_TravelBlocked
-	@ A real cross must be able to bank the WHOLE team and its mail; DepositPartyToPC
-	@ degrades silently on a full PC/mailbox, so refuse up front (VAR_0x8008 = target).
-	callnative RegionHub_ScrCanDepositParty
-	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_TravelNoRoom
 	setvar VAR_RESULT, 2
 	callnative RegionHub_ScrEnterRegion
 	callnative RegionHub_ScrTargetHasFirstBadge
@@ -1843,24 +1831,13 @@ RegionHub_Text_StairsLocked:
 	.string "LEAGUE first.$"
 
 RegionHub_EventScript_RegionalTravel::
-	callnative RegionalTravel_ScrPrepare
-	copyvar VAR_TEMP_E, VAR_RESULT
-	msgbox gStringVar4, MSGBOX_DEFAULT
-	goto_if_eq VAR_TEMP_E, FALSE, RegionHub_EventScript_RegionalTravelNoMemory
-	multichoicedefault 0, 0, MULTI_REGIONAL_TEAM, 0, FALSE
-	goto RegionHub_EventScript_RegionalTravelTeamChosen
-RegionHub_EventScript_RegionalTravelNoMemory::
-	multichoicedefault 0, 0, MULTI_REGIONAL_TEAM, 1, FALSE
-RegionHub_EventScript_RegionalTravelTeamChosen::
-	goto_if_ge VAR_RESULT, 2, RegionHub_EventScript_TravelDeclined
-	copyvar VAR_0x8009, VAR_RESULT
+	setvar VAR_0x8009, 1 @ REGIONAL_TEAM_KEEP: one global party
 	setvar VAR_0x800A, 0
 	setvar VAR_0x800B, 0
 	callnative RegionalTravel_ScrPreview
 	copyvar VAR_TEMP_E, VAR_RESULT
 	msgbox gStringVar4, MSGBOX_DEFAULT
-	goto_if_eq VAR_TEMP_E, 0, RegionHub_EventScript_RegionalTravelDestination
-	goto_if_ne VAR_TEMP_E, 6, RegionHub_EventScript_TravelDeclined
+	goto_if_ne VAR_TEMP_E, 0, RegionHub_EventScript_TravelDeclined
 RegionHub_EventScript_RegionalTravelDestination::
 	multichoicedefault 0, 0, MULTI_REGIONAL_ARRIVAL, 0, FALSE
 	goto_if_ge VAR_RESULT, 2, RegionHub_EventScript_TravelDeclined

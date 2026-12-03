@@ -1,5 +1,10 @@
 # Auditoría y matriz de trazabilidad — Fase 0
 
+## RF-04 — avance 1.2 no validado
+
+La ruta activa del hub ya no deposita equipo y los viajes completados seleccionan KEEP; la asignación de identidad individual se mantiene. Faltan build y pruebas dirigidas de las tres regiones, datos individuales, PC lleno y persistencia propia. No se acredita aún RF-04.
+
+
 # Estado vigente de guardado — cierre 1.1, 2026-12-03
 
 El usuario aprobó el cierre de 1.1 y excluyó compatibilidad/migración con partidas originales de Pokémon World. Los hallazgos de v14/v15 en la matriz inferior son evidencia histórica del motor, no tareas activas ni requisitos de Adventura Mundi. La fixture auténtica v14 no se probó y queda fuera de alcance. El contrato propio v16/`AMND` y sus pruebas figuran en `SAVE_COMPATIBILITY.md` y `BUILD.md`; mantener como riesgo activo solo la integridad y evolución segura de partidas propias. La auditoría general no se repitió.

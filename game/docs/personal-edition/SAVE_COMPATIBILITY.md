@@ -1,5 +1,10 @@
 # Guardado y compatibilidad — contrato propio v16
 
+## 1.2 WIP — equipo global
+
+El cambio previsto mantiene el layout propio v16/`AMND`: `RegionalTravelSave.teams[3]` sigue ocupando 156 B. La ruta activa propuesta deja de escribir equipos regionales, pero aún hay referencias heredadas, por lo que esos bytes no se declaran reserva recuperada. La integridad de partidas propias tras viajes, guardado y reinicio permanece **sin validar** en 1.2.
+
+
 ## Estado vigente — decisión de cierre 1.1, 2026-12-03
 
 El usuario aprobó el cierre de 1.1 y descartó definitivamente la compatibilidad/migración de partidas originales de Pokémon World. La ausencia de una fixture v14 auténtica es un escenario histórico **no probado y fuera de alcance**, no un bloqueo. No se buscarán ni generarán fixtures históricas adicionales. Los párrafos inferiores sobre pruebas históricas pendientes y propuesta de aceptación son fotografías previas, no tareas activas. Mantener v16/`AMND`, rechazo sin escritura de formatos no admitidos, dos slots, firmas, contadores, checksums, recuperación y confirmación de sobrescritura. La evolución futura de partidas **propias** exige migraciones explícitas y verificadas cuando sean viables o rechazo seguro sin escritura. Evidencia técnica detallada en `BUILD.md` y `PROJECT_STATUS.md`.
