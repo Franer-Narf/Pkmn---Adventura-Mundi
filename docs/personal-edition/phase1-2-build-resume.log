@@ -1,0 +1,1 @@
+/usr/lib/gcc/arm-none-eabi/14.2.1/cc1 -quiet <flags> -o build/emerald/src/move_relearner.o src/move_relearner.c

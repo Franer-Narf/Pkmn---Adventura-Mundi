@@ -2,6 +2,10 @@
 
 ## Estado vigente — 1.2 WIP, 2026-12-03
 
+**Segundo intento de build:** `make modern -j8` se reanudó desde objetos existentes pero `make` quedó en estado D de E/S más de dos minutos antes de escribir salida; se terminó Ubuntu controladamente, código 1. Log vacío `phase1-2-build-resume.log`, Makefile restaurado. No se repitió ninguna prueba ni hay ROM 1.2 válida. Próxima acción concreta: diagnosticar la E/S de WSL sobre `/mnt/c` y completar el build incremental; después adaptar y ejecutar pruebas dirigidas. No reutilizar el hash de ROM 1.1 como validación 1.2.
+
+
+
 1.2 está autorizada pero **no validada**. Rama local `codex/phase1-2-global-team` desde `adventura-1.1-stable` (`b06cfd42526907333ece77463d2090a379dd898e`). Se cambiaron `game/src/regional_travel.c`, `game/src/region_switch.c` y `game/data/maps/RegionHub/scripts.inc`: el hub ya no deposita equipo ni exige espacio de PC, los viajes completados eligen KEEP y la captura de salida conserva identidades sin escribir `teams[3]`. Funciones heredadas de recuperación siguen en el binario pero no en las rutas activas; no se ha demostrado aún ausencia total de dependencias, por lo que los 156 B no están recuperados. No se modificó el layout v16.
 
 `make modern -j8` incremental en Ubuntu WSL no terminó: permaneció varios minutos en generación de dependencias y se detuvo de forma controlada (salida 1), log `phase1-2-build.log`. `Makefile` se restauró, su diff está vacío. La ROM existente conserva SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303` y es de **1.1**, no de 1.2. No hay ROM, medición ni prueba dinámica válidas de 1.2. Objetos existentes y log se conservan.

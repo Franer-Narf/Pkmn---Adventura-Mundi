@@ -2,6 +2,10 @@
 
 ## 1.2 — intento incremental interrumpido, 2026-12-03
 
+Segundo intento incremental con el mismo comando, desde objetos existentes: `make` quedó en estado D de E/S en WSL por más de dos minutos antes de producir salida. Se detuvo controladamente, código 1; `phase1-2-build-resume.log` vacío y Makefile restaurado. El problema de E/S requiere resolución antes de validar 1.2.
+
+
+
 `wsl.exe -d Ubuntu -- bash -lc 'make modern -j8 > docs/personal-edition/phase1-2-build.log 2>&1'` con `PW_VERSION := adventura-1.2` temporal y restauración en `finally`. El proceso avanzó por `scaninc` y comenzó un objeto, pero quedó sin avance durante varios minutos y se terminó controladamente: código 1. Log conservado. `Makefile` restaurado sin diff. La ROM SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303` sigue siendo de 1.1. No declarar compilación ni mediciones de 1.2 aprobadas. Reanudar el mismo build incremental sin `make clean` y registrar salida final, hashes y mapa.
 
 
