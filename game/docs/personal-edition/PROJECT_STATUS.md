@@ -1,5 +1,18 @@
 # Estado del proyecto — subtarea 1.1 completada
 
+## Estado vigente — 1.2 en Ubuntu nativo, 2026-12-03
+
+**Git:** `main` desde merge `510c41355c4e4c16e95db9f16eaa9bf4655d87b9`; commit de esta pasada identificado por `adventura-1.2-wip-native-validation-20261203`. Ramas/etiquetas anteriores conservadas, sin reescritura.
+
+**Ubicación operativa única:** `/home/censurado/Proyectos/Pkmn-Adventura-Mundi` (Ubuntu WSL); la copia Windows en `C:\Users\censurado\Proyectos\Pkmn - Adventura Mundi` se conserva como respaldo inactivo. Acceso desde Windows: `wsl.exe -d Ubuntu --cd /home/censurado/Proyectos/Pkmn-Adventura-Mundi -- bash`. Copia `rsync -aH` de 80.204 archivos, 1.744.681.009 bytes, con Git/ramas/etiquetas, objetos, ROM/ELF/mapa, cachés, emulador, fixtures y logs. ROM/ELF/mapa de 1.1 conservaron hashes. Git Ubuntu configurado localmente con `core.autocrlf=input`; `git ls-remote adventura main` pasó mediante gestor de credenciales Windows. Sin cambios globales.
+
+**Build 1.2:** `cd game && make modern -j8` en Ubuntu nativo pasó, sin cambio temporal de Makefile ni `make clean`. ROM SHA-256 `6d09fe6c5a7ce4dc22da9227ca24e9d82d57c2da0506684e22c805d746b4030d`; ELF `2c0bbdf4c40fc97e909f459614c778ec8e5ee44c64cdea762359f417fd4dc878`; mapa `9c722257580de413d7d900ef795763bd9a4b59454c9e918278c426cba638f093`. ROM enlazada 23.332.080 B, EWRAM 239.472 B, IWRAM 28.212 B. Detalle y advertencias en `BUILD.md`; no confundir con ROM 1.1.
+
+**Pruebas dirigidas:** `test/global_team.c` 3/3 PASS (cruces, equipo de seis con debilitado/huevo/correo y acompañante, PC lleno con uno, vista previa/cancelación y hub); Lua `GlobalTeamTravel.lua` 52/52 PASS con ROM 1.2 (los seis sentidos regionales, cancelación, orden/censo, guardado/Continue y PC 420/420). El primer intento Lua produjo 21/21 pero el runner lo marcó fallido por nombre de caso distinto; se corrigió el identificador y la repetición terminó con código 0. No se repitieron pruebas 1.1 ajenas al cambio.
+
+**1.2 permanece WIP:** faltan reaparición tras derrota/centros, cortes relevantes durante viaje, datos individuales en variantes dinámicas con huevo/correo y regresión de introducciones originales. Las introducciones pueden otorgar iniciales sobre el equipo existente: dependencia de 1.3/1.4, sin modificar aún su código. `teams[3]` sigue ocupando 156 B y contiene referencias heredadas; no se declara recuperado. Checkpoint local WIP `adventura-1.2-wip-native-validation-20261203` (resolver commit con `git rev-parse`); sin etiqueta estable ni inicio de 1.3. Próximo paso: ampliar el caso Lua dirigido para reaparición/centros y cortes, medir o verificar contenedores/offsets sin cambiar layout, y decidir si queda algún riesgo funcional antes del cierre.
+
+
 ## Estado vigente — 1.2 WIP, 2026-12-03
 
 **Segundo intento de build:** `make modern -j8` se reanudó desde objetos existentes pero `make` quedó en estado D de E/S más de dos minutos antes de escribir salida; se terminó Ubuntu controladamente, código 1. Log vacío `phase1-2-build-resume.log`, Makefile restaurado. No se repitió ninguna prueba ni hay ROM 1.2 válida. Próxima acción concreta: diagnosticar la E/S de WSL sobre `/mnt/c` y completar el build incremental; después adaptar y ejecutar pruebas dirigidas. No reutilizar el hash de ROM 1.1 como validación 1.2.

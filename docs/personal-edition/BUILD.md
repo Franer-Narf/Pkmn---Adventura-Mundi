@@ -1,5 +1,12 @@
 # Compilación y validación de referencia — Fase 0
 
+## 1.2 — build nativo válido y pruebas dirigidas
+
+Ubuntu WSL en `/home/censurado/Proyectos/Pkmn-Adventura-Mundi/game`: `make modern -j8 > docs/personal-edition/phase1-2-build-native.log 2>&1`, código 0. Se aprovecharon 2.996 objetos existentes; no se usó `make clean` ni se cambió Makefile. ROM SHA-256 `6d09fe6c5a7ce4dc22da9227ca24e9d82d57c2da0506684e22c805d746b4030d`; ELF `2c0bbdf4c40fc97e909f459614c778ec8e5ee44c64cdea762359f417fd4dc878`; mapa `9c722257580de413d7d900ef795763bd9a4b59454c9e918278c426cba638f093`. Enlace: ROM 23.332.080/33.554.432 B, EWRAM 239.472/262.144 B, IWRAM 28.212/32.768 B. Frente a 1.1: ROM enlazada −1.928 B; EWRAM/IWRAM sin cambio medido. Avisos de ensamblador heredados de `waitstate`; no se declaró limpio de advertencias.
+
+`make check -j8 TESTS=test/global_team.c TEST_SRCS="test/global_team.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c"`: código 0, 3/3 casos PASS, log `phase1-2-global-team-unit.log`. `NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase1-2-bundle` pasó. `NativeRunner.py run --bundle .cache/phase1-2-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/phase1-2-global-team-run test/overworld/lua/GlobalTeamTravel.lua`: código 0, 52/52 PASS; log `phase1-2-global-team-lua.log`. El intento inicial del mismo recorrido tuvo 21/21 aserciones pero código 1 por nombre de caso incorrecto; evidencia conservada en el directorio de resultados y se corrigió el identificador.
+
+
 ## 1.2 — intento incremental interrumpido, 2026-12-03
 
 Segundo intento incremental con el mismo comando, desde objetos existentes: `make` quedó en estado D de E/S en WSL por más de dos minutos antes de producir salida. Se detuvo controladamente, código 1; `phase1-2-build-resume.log` vacío y Makefile restaurado. El problema de E/S requiere resolución antes de validar 1.2.

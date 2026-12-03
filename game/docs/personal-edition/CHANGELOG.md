@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-03 — 1.2, entorno y validación parcial
+
+Copia operativa Ubuntu nativa completa; Git normalizado localmente y acceso al remoto privado verificado. Build incremental 1.2 aprobado; pruebas C 3/3 y Lua 52/52. No se modificó formato de guardado ni se inició 1.3. 1.2 permanece WIP.
+
+
 ## 2026-12-03 — 1.2 WIP
 
 Rutas activas del hub y viaje adaptadas para conservar el equipo global y no depender de espacio libre en PC. Captura de salida mantiene identidades sin registrar equipos regionales. Build incremental interrumpido y pruebas pendientes; sin cambios de layout ni etiqueta estable.
