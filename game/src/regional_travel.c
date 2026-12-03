@@ -133,7 +133,6 @@ static bool32 IdentityIsReferenced(u32 identity)
 
 bool32 RegionalTravel_RecordDeparture(enum Region source)
 {
-    struct RegionalTeamMemory memory = {0};
     u32 next = TravelSave()->nextIdentity;
     u32 identities[PARTY_SIZE] = {0};
     u32 i;
@@ -145,7 +144,6 @@ bool32 RegionalTravel_RecordDeparture(enum Region source)
     for (i = 0; i < PARTY_SIZE; i++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
-        struct RegionalTeamMember *member;
         struct RegionalMonLocation location;
         if (!HasMon(&mon->box))
             continue;
@@ -171,14 +169,11 @@ bool32 RegionalTravel_RecordDeparture(enum Region source)
                 return FALSE;
             identities[i] = next++;
         }
-        member = &memory.members[memory.count++];
-        member->identity = identities[i];
-        member->lastSpecies = ReadMonData(mon, MON_DATA_SPECIES);
     }
     for (i = 0; i < PARTY_SIZE; i++)
         if (identities[i])
             SetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_REGIONAL_ID, &identities[i]);
-    TravelSave()->teams[source - REGION_KANTO] = memory;
+    // The party is global; retain individual identities without recording a regional team.
     TravelSave()->nextIdentity = next;
     return TRUE;
 }
@@ -514,9 +509,7 @@ enum RegionalTravelResult RegionalTravel_Preview(const struct RegionalTravelRequ
     memset(preview, 0, sizeof(*preview));
     if (!IsCampaign(request->destination) || !RegionalTravel_IsOpeningComplete(request->destination))
         return preview->result = REGIONAL_TRAVEL_OPENING;
-    if (request->team == REGIONAL_TEAM_RECALL)
-        result = PlanExchange(request, preview);
-    else if (request->team == REGIONAL_TEAM_KEEP)
+    if (request->team == REGIONAL_TEAM_KEEP)
     {
         for (i = 0; i < PARTY_SIZE; i++)
         {
@@ -616,17 +609,12 @@ void RegionalTravel_ScrPrepare(struct ScriptContext *ctx)
 {
     struct RegionalTravelRequest request = {
         .destination = REGION_KANTO + gSpecialVar_0x8008,
-        .team = REGIONAL_TEAM_RECALL,
+        .team = REGIONAL_TEAM_KEEP,
         .resume = TRUE,
     };
     enum RegionalTravelResult result = RegionalTravel_Preview(&request, &sPreview);
-    gSpecialVar_Result = result != REGIONAL_TRAVEL_NO_MEMORY && result != REGIONAL_TRAVEL_NO_USABLE_MON;
-    if (result == REGIONAL_TRAVEL_NO_MEMORY)
-        StringCopy(gStringVar4, COMPOUND_STRING("No team has been remembered here.\nKeep your current party, or cancel\land prepare a team at the PC."));
-    else if (result == REGIONAL_TRAVEL_NO_USABLE_MON)
-        StringCopy(gStringVar4, COMPOUND_STRING("This region's remembered team has\nno usable POKéMON available.\lKeep your party or prepare at the PC."));
-    else
-        StringCopy(gStringVar4, COMPOUND_STRING("Use this region's remembered team,\nor keep the party you carry?"));
+    gSpecialVar_Result = result == REGIONAL_TRAVEL_OK;
+    StringCopy(gStringVar4, COMPOUND_STRING("Your current party will travel with you."));
 }
 
 static void BufferPreview(const struct RegionalTravelRequest *request)
