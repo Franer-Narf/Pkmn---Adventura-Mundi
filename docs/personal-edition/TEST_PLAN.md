@@ -2,7 +2,7 @@
 
 ## 1.2 — ejecución dirigida en Ubuntu nativo
 
-`test/global_team.c`: 3/3 PASS (seis con debilitado/huevo/correo, uno con PC lleno, preview/hub). `GlobalTeamTravel.lua`: 52/52 PASS en ROM 1.2 (los seis sentidos entre Hoenn/Johto/Kanto, cancelación real, orden/censo, guardar/Continue y PC 420/420). Pendiente: centros y whiteout, cortes durante viaje, variantes dinámicas con huevo/correo/estados, introducciones originales y regresión de scripts. No ejecutar pruebas de formatos Pokémon World. Logs y comandos en `BUILD.md`.
+`test/global_team.c`: 4/4 PASS (seis con debilitado/huevo/correo, uno con PC lleno, preview/hub). `GlobalTeamTravel.lua`: 65/65 PASS en ROM 1.2 (los seis sentidos entre Hoenn/Johto/Kanto, cancelación real, orden/censo, guardar/Continue y PC 420/420). Pendiente: whiteout real tras derrota, centros visitados e introducciones originales. El reinicio tras viaje no guardado pasó; la escritura interrumpida de partidas propias ya se cubrió en 1.1 y no se repitió. No ejecutar pruebas de formatos Pokémon World. Logs y comandos en `BUILD.md`.
 
 
 ## 1.2 — plan inicial (histórico; estado vigente arriba)
