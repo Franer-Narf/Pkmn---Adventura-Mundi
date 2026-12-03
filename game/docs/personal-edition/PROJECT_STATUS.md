@@ -1,4 +1,20 @@
-# Estado del proyecto — subtarea 1.3 WIP (interrupción solicitada)
+# Estado del proyecto — subtarea 1.3 completada
+
+## Estado vigente — subtarea 1.3 completada, 2026-12-03
+
+Especificación v3.3; rama única `main` en Ubuntu nativo. 1.0–1.3 completadas; **1.4 no iniciada ni autorizada**. Punto de partida de esta pasada: `3e84938cad53d2271d9f505d4432b23f80ee0ece` / `adventura-1.3-wip-interrupted-20261203`. Las entradas inferiores WIP son fotografías históricas, no el estado vigente. Cierre identificado por `adventura-1.3-stable` (resolver commit con `git rev-parse adventura-1.3-stable`). Copia Windows inactiva; única copia operativa `/home/nc-0310/Proyectos/Pkmn-Adventura-Mundi`.
+
+**Resultado:** partida nueva arranca por presentación de Abedul, sexo/nombre y camión de Hoenn, sin selección regional ni hub inicial. Introducción femenina 20/20 y masculina 17/17; continuación masculina hasta elección real de Torchic, combate inicial, entrega en laboratorio, guardado/reinicio/Continue 44/44. Familia y Norman se verificaron en las escenas originales. El selector adicional de apariencias no se amplió en 1.3; las seis apariencias siguen en su fase futura. No se recorrió la campaña íntegra.
+
+**Desbloqueo:** lista real de Hoenn 214 especies, `ceil(214/2)=107` capturadas; `test/hoenn_dex_reachability.py` acredita un límite inferior estático de 105 encuentros directos en mapas ordinarios de Hoenn más Silcoon→Beautifly y Cascoon→Dustox al nivel 10, sin viajes internacionales. C 4/4; Lua internacional 33/33: Abedul rechaza 107 sin Liga y Liga con 106, autoriza Liga+107 tras diálogo real, ferri rechaza ambos casos incompletos y lleva al hub tras autorización. Equipo global, bandera y 107 capturas persisten tras guardar/reiniciar/Continue antes y después del ferri. La asignación inicial del ID regional al Pokémon de fixture modifica únicamente ese campo y su checksum; tras ello se conserva byte a byte. Hoenn doméstico conserva el ramal S.S. Tidal; no se ejecutó un recorrido humano completo de todos sus destinos.
+
+**Ruta alternativa:** revisión acotada de cuatro scripts con warp al hub: Slateport, Frente Batalla, Goldenrod y Vermilion. Se encontró un bypass desde el Frente Batalla tras la Liga pero antes de 107 capturas; se añadió la misma comprobación compartida de autorización en `game/data/maps/BattleFrontier_OutsideWest/scripts.inc`, con rechazo dirigido 5/5. Hub Pass tiene gate en `item_use.c`; asistentes Kanto/Johto y núcleo RegionalTravel ya lo tenían. Goldenrod/Vermilion requieren acceso previo a sus regiones y corresponden a la continuidad de 1.4. No se probaron dinámicamente todas las rutas postgame.
+
+**Build final incremental:** `make modern -j8` código 0, log `phase1-3-build-frontier-gate.log`, advertencias heredadas de waitstate; no `make clean`. ROM enlazada 23.323.568 B (69,51 %), EWRAM 239.468 B (91,35 %), IWRAM 28.212 B (86,10 %). SHA-256 ROM `33d8178573bda63830377e3f5f8091f3cd3e9deb7f78e0b2c4a454c62ef385fb`; ELF `00fbdff35c624c7b57fad76751b7d78c8ffafdb4c1c5c76a045312c13c0a76e1`; mapa `76b3a60971078acb1d8da15f3e8831f0a7cf0156aa7e90d2e4ab8906e7b71404`. Bundle `game/.cache/phase1-3-frontier-bundle`, logs y artefactos locales conservados. v16/AMND y tamaños/offsets de guardado sin cambios; `teams[3]` mantiene 156 B asignados, 0 B recuperados.
+
+**Pruebas que no se repitieron:** C 4/4, inicio masculino 17/17, cómputo/alcanzabilidad 214/107, pruebas 1.1/1.2 y ABI sin cambios de layout. Lua 7/10 del checkpoint WIP se diagnosticó: la fixture interactuaba con Abedul antes de liberar el script y manejaba el menú del ferri prematuramente; final 33/33. Se conservan todos los logs diagnósticos. Pendientes fuera de 1.3: adaptación de introducciones Johto/Kanto y entrega regional de iniciales (1.4), campañas completas, suite de combate y picos dinámicos globales. La ruta internacional a campañas ajenas se validará en 1.4. No interpretar pruebas dirigidas como campañas completas.
+
+**Siguiente acción:** esperar autorización expresa para 1.4; desde `game/`, verificar `git status --short --branch`, `git rev-parse adventura-1.3-stable`, `sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map`. Comandos/resultados dirigidos en `BUILD.md`. No repetir los aprobados sin cambio que los invalide.
 
 ## Estado vigente — checkpoint 1.3 interrumpido, 2026-12-03
 
