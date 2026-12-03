@@ -43,6 +43,11 @@ PROBED = {
 
     'SB1.playerPartyCount': ('offsetof(struct SaveBlock1, playerPartyCount)', 564),
     'SB1.playerParty':     ('offsetof(struct SaveBlock1, playerParty)', 568),
+    'SB1.location':        ('offsetof(struct SaveBlock1, location)', 4),
+    'SB1.continueGameWarp': ('offsetof(struct SaveBlock1, continueGameWarp)', 12),
+    'SB1.dynamicWarp':     ('offsetof(struct SaveBlock1, dynamicWarp)', 20),
+    'SB1.lastHealLocation': ('offsetof(struct SaveBlock1, lastHealLocation)', 28),
+    'SB1.escapeWarp':      ('offsetof(struct SaveBlock1, escapeWarp)', 36),
     'PARTY_SIZE':          ('PARTY_SIZE', 6),
     'DAYCARE_MON_COUNT':   ('DAYCARE_MON_COUNT', 2),
     'MAX_FUSION_STORAGE':  ('MAX_FUSION_STORAGE', 4),

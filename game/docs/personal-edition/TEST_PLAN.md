@@ -54,3 +54,13 @@ La cobertura automatizada de Fase 0 del motor original y los recorridos humanos 
 | v14 auténtica; objetos/correo/identidad con datos no triviales; `test/save.c` dirigido | **Pendiente** | Imprescindible para aceptación de 1.1 |
 
 Los intentos `phase1-1-confirm-overwrite.log` y `-rerun.log` no alcanzaron el último menú y fallaron; el guion se corrigió tras capturas de UI, sin ocultar esos resultados. La suite completa `make check`, Front anims y campañas completas permanecen fuera de este caso dirigido, con estado anterior intacto.
+
+## 1.1 — prueba de payload y reproducción de fixture (2026-12-03)
+
+`SavePayloadPersistence.lua` pasó 13/13 en una copia desechable del bundle ya validado. La base inmutable `phase1-1-fixtures/regional-storage-base-v16.raw.sav` es la flash de 131 072 B del caso `RegionalTravelStorage-0czf_hfj`, SHA-256 `160d9d93eb4d5f7815a77b865e913b88a66a8c06485761cb716608016862fd0c`. La variante `own-v16-items-mail-id.raw.sav` tiene SHA-256 `69e2c05f3bff5401b04671ad9b6dac84ffd320730a81bf81a89927624140e853`. Se reproduce sobre una **copia** de la base con `SavePatch.Save`: fijar `pcItems[0]` en offset SB1 `0x4A0` a `(ITEM_POTION=28,7)`; `bag.items[0]` en `0x6F8` a `(28,9 XOR low16(encryptionKey))`; `mail[0].words[0]=1` en `0x2FE4`, `species=113` en `0x2FE4+0x1E`, `itemId=200` en `0x2FE4+0x20`; llamar `writeback()` y guardar `flash`. La variante conserva los 422 registros de Pokémon, incluido un huevo, creados por la prueba regional; no es una partida personal. La fixture original no se modifica.
+
+El caso comprueba valores no nulos, guarda por el menú real, reinicia el emulador, entra por Continue y compara PC, cantidad descifrada en bolsa, correo, bytes del equipo e identidades regionales de equipo/cajas. El postflight inspecciona el nuevo slot de flash y sus checksums. Los 13 casos pasaron; el intento previo 11/13 no emitió un guardado. La prueba dirigida `make check TESTS=test/save.c` se interrumpió antes de ejecutar casos; sin veredicto. Objetos y logs conservados. Fixture v14 auténtica pendiente; ver `SAVE_COMPATIBILITY.md` para propuesta de aceptación.
+
+## 1.1 — filtro `test/save.c` concluido
+
+Los ocho casos de `test/save.c` pasaron con código 0 en `phase1-1-test-save-resume.log`; nombres y resultados individuales en `BUILD.md`. La fixture v14 auténtica sigue ausente y su limitación requiere decisión del usuario. No repetir el filtro sin cambio técnico.
