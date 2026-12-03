@@ -1,5 +1,10 @@
 # Auditoría y matriz de trazabilidad — Fase 0
 
+# Estado vigente de guardado — cierre 1.1, 2026-12-03
+
+El usuario aprobó el cierre de 1.1 y excluyó compatibilidad/migración con partidas originales de Pokémon World. Los hallazgos de v14/v15 en la matriz inferior son evidencia histórica del motor, no tareas activas ni requisitos de Adventura Mundi. La fixture auténtica v14 no se probó y queda fuera de alcance. El contrato propio v16/`AMND` y sus pruebas figuran en `SAVE_COMPATIBILITY.md` y `BUILD.md`; mantener como riesgo activo solo la integridad y evolución segura de partidas propias. La auditoría general no se repitió.
+
+
 **Vigencia:** la matriz y los subrequisitos originales de este informe describen la auditoría histórica de v3.1 y el motor base. La especificación operativa es [v3.3](v3.3/DESIGN_MASTER.md); su texto RF-01–37 y la comparación literal están en [TRACEABILITY](v3.3/TRACEABILITY.md). Las pruebas de la base conservan su resultado, sin demostrar los requisitos nuevos.
 
 Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `phase0-audit`. Fuente de diseño: `DESIGN_MASTER.md` v3.1. Se inspeccionó código, se ejecutaron validadores de fuente y se compiló una ROM de referencia en Ubuntu. Aún no se ha probado manualmente ninguna campaña ni partida; ningún requisito se declara funcionalmente superado. La tabla siguiente conserva los 37 textos literales como índice; la evidencia, subidentificadores, riesgos y pruebas figuran a continuación.

@@ -1,5 +1,10 @@
 # Roadmap optimizado — v3.3 (plan técnico)
 
+# Estado vigente — cierre 1.1, 2026-12-03
+
+**1.0 y 1.1 completadas.** El usuario aprobó el contrato de guardado propio v16/`AMND` con las pruebas documentadas y excluyó toda compatibilidad/migración de partidas originales de Pokémon World. Una fixture v14 auténtica no se probó y queda fuera de alcance; las menciones inferiores que la tratan como bloqueo son checkpoints históricos, no tareas activas. El plan de fases y RF-01–37 permanece. **1.2 no está autorizada**: esperar autorización individual antes de modificar equipos regionales o estructuras persistentes. Para 1.2, tomar la fixture propia v16 como base y probar integridad y evolución segura de partidas propias, sin reabrir formatos históricos.
+
+
 Se mantienen las 11 fases 0–10 y su numeración para no perder trazabilidad. El usuario aprobó este roadmap **como estructura de trabajo**; cada subtarea de implementación requiere autorización individual. La traducción y exclusión de Arceus son transversales. Reutilizar código y evitar repetir auditorías completas.
 
 | Fase | Objetivo | Entregable / dependencia |

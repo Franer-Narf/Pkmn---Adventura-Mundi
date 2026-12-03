@@ -17,7 +17,7 @@ La especificación vigente es `docs/personal-edition/v3.3/DESIGN_MASTER.md` (v3.
 - No modificar los repositorios de referencia.
 - Trabajar por fases, mediante cambios pequeños y reversibles.
 - Compilar y ejecutar pruebas después de cada cambio relevante.
-- No modificar innecesariamente el formato de guardado. No exigir migración desde Pokémon World; proteger partidas propias y mantener compatibilidad cuando viable.
+- No modificar innecesariamente el formato de guardado. La compatibilidad con partidas históricas de Pokémon World está fuera de alcance: no investigar, implementar ni validar migraciones o fixtures históricas. Proteger partidas propias de Adventura Mundi y su evolución segura cuando sea viable.
 - No descargar ni distribuir ROM comerciales.
 - No publicar cambios sin autorización del usuario.
 - No declarar una funcionalidad terminada sin pruebas suficientes.
@@ -38,4 +38,4 @@ La especificación vigente es `docs/personal-edition/v3.3/DESIGN_MASTER.md` (v3.
 
 ## Fase autorizada
 
-El roadmap técnico v3.3 está aprobado como estructura. Solo están autorizadas la preparación documental/Git 1.0 y la **planificación** de 1.1; ninguna implementación de 1.1–1.4 está autorizada. Fase 0 conserva validaciones abiertas en `PROJECT_STATUS.md` y `BUILD.md`; no repetir pruebas superadas ni declarar cerradas las pendientes. No publicar ni cambiar código funcional o estructuras persistentes en esta tarea. Confirmar autorización expresa antes de cada subtarea de implementación.
+El roadmap técnico v3.3 está aprobado como estructura. Las subtareas 1.0 y 1.1 están completadas; 1.2–1.4 requieren autorización individual y no deben iniciarse por el cierre de 1.1. Fase 0 conserva las validaciones abiertas indicadas en `PROJECT_STATUS.md` y `BUILD.md`. No repetir pruebas superadas sin cambio técnico relevante. La estabilidad de Adventura Mundi y sus propias partidas tiene prioridad sobre cualquier compatibilidad con Pokémon World. La publicación requiere autorización específica del usuario.

@@ -1,4 +1,8 @@
-# Guardado y compatibilidad — auditoría de Fase 0
+# Guardado y compatibilidad — contrato propio v16
+
+## Estado vigente — decisión de cierre 1.1, 2026-12-03
+
+El usuario aprobó el cierre de 1.1 y descartó definitivamente la compatibilidad/migración de partidas originales de Pokémon World. La ausencia de una fixture v14 auténtica es un escenario histórico **no probado y fuera de alcance**, no un bloqueo. No se buscarán ni generarán fixtures históricas adicionales. Los párrafos inferiores sobre pruebas históricas pendientes y propuesta de aceptación son fotografías previas, no tareas activas. Mantener v16/`AMND`, rechazo sin escritura de formatos no admitidos, dos slots, firmas, contadores, checksums, recuperación y confirmación de sobrescritura. La evolución futura de partidas **propias** exige migraciones explícitas y verificadas cuando sean viables o rechazo seguro sin escritura. Evidencia técnica detallada en `BUILD.md` y `PROJECT_STATUS.md`.
 
 Base `2c690f10`. `include/constants/global.h:8-9` declara `SAVE_FORMAT_VERSION 15` y `SAVE_FORMAT_LAYOUT_MIN 14`. `FEATURES.md:42` aún dice «Save format 14»: discrepancia documental heredada. `src/load_save.c:436-441` inicializa v15 y contiene ruta v14→v15 para títulos de cintas; no se probó. `src/save.c:880-941` rechaza versiones menores que 14 o mayores que 15 antes de cargar layout. Compatibilidad con guardados de otras versiones/proyectos no aprobada ni demostrada; corresponde a P-02.
 

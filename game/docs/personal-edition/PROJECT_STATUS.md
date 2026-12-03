@@ -1,4 +1,12 @@
-# Estado del proyecto — subtarea 1.1, checkpoint WIP de validación
+# Estado del proyecto — subtarea 1.1 completada
+
+## Estado vigente — cierre aprobado, 2026-12-03
+
+La especificación v3.3 sigue vigente. El usuario aprobó el cierre definitivo de **1.1** y excluyó toda compatibilidad o migración con partidas originales de Pokémon World. La fixture v14 auténtica no existe en la evidencia: **escenario histórico no probado y fuera de alcance**, ya no bloqueo. Los apartados WIP inferiores son históricos. El formato propio v16/`AMND`, la protección de escritura y los mecanismos originales de integridad permanecen; futuras pruebas de compatibilidad se limitan a versiones propias. **1.2 no está autorizada ni iniciada.**
+
+Validación conservada: ROM propia y ABI 44/44 aprobadas; `SavePatch.py --check` e inspector aprobados; persistencia de objetos, correo e identidad regional 13/13; prueba dirigida `test/save.c` 8/8; rechazos sin escritura, slots y 50 rondas de corte/reinicio según `BUILD.md` y `SAVE_COMPATIBILITY.md`. No se repitieron builds ni pruebas para este cierre documental. ROM propia SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`. Conservados los checkpoints WIP, fixtures y logs. Fase 0 mantiene pendientes la suite de combate, `Front anims work`, recorridos completos y picos globales de memoria. El punto estable local es la etiqueta `adventura-1.1-stable` en el commit de cierre (consultar `git rev-parse adventura-1.1-stable`); no se publica como parte de esta tarea.
+
+**Siguiente acción:** esperar autorización individual para 1.2; consultar `ROADMAP.md` y validar transiciones de partidas propias antes de cualquier cambio persistente.
 
 ## Resultado vigente — filtro de guardado, 2026-12-03
 
