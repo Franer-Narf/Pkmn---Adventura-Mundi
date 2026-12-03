@@ -1,5 +1,10 @@
 # Guardado y compatibilidad — contrato propio v16
 
+## 1.2 — formato propio intacto
+
+El build 1.2 conserva las definiciones persistentes v16/`AMND`; no se alteraron offsets ni tamaños en código. Las pruebas C 3/3 y Lua 21/21 acreditan equipo/cajas y guardado/Continue en sus escenarios. La referencia de 80 B de margen en SaveBlock2 procede de la medición 1.1; no se repitió la ABI porque no se editaron structs. `teams[3]` sigue asignado (156 B) y no es espacio libre. Cortes durante viaje y transiciones futuras de partidas propias permanecen pendientes.
+
+
 ## 1.2 WIP — equipo global
 
 El cambio previsto mantiene el layout propio v16/`AMND`: `RegionalTravelSave.teams[3]` sigue ocupando 156 B. La ruta activa propuesta deja de escribir equipos regionales, pero aún hay referencias heredadas, por lo que esos bytes no se declaran reserva recuperada. La integridad de partidas propias tras viajes, guardado y reinicio permanece **sin validar** en 1.2.

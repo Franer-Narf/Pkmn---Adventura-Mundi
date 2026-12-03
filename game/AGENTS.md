@@ -29,6 +29,10 @@ La especificación vigente es `docs/personal-edition/v3.3/DESIGN_MASTER.md` (v3.
 
 ## Flujo y optimización de recursos
 
+**Git y entorno permanentes:** usar `main` como única rama activa; no crear ramas sin autorización expresa. Conservar ramas y etiquetas históricas. Crear commits y etiquetas locales para restauración: `WIP` si una subtarea está incompleta y `stable` solo tras validarla. Sincronizar `main` con el repositorio privado `adventura` al cerrar cada sesión autorizada, sin force push ni reescribir historial. No publicar ROM, partidas, ejecutables, cachés ni artefactos de compilación. Mantener una única copia operativa; priorizar el sistema de archivos nativo de Ubuntu para builds cuando rinda mejor. La copia Windows se conserva como respaldo inactivo tras verificar la copia Ubuntu. No reorganizar el historial por estas reglas.
+
+**Ubicación operativa y build:** trabajar en Ubuntu en `/home/nc-0310/Proyectos/Pkmn-Adventura-Mundi`; la copia `C:\Users\proto\Proyectos\Pkmn - Adventura Mundi` es respaldo inactivo. Desde Windows: `wsl.exe -d Ubuntu --cd /home/nc-0310/Proyectos/Pkmn-Adventura-Mundi -- bash`. Compilar desde `game/` con `make modern -j8`, sin editar Makefile ni ejecutar `make clean` salvo justificación. Git Ubuntu usa normalización local `core.autocrlf=input` y el gestor de credenciales de Windows para el remoto privado. No añadir ROM/ELF/mapa/partidas/cachés al índice.
+
 1. Leer primero `docs/personal-edition/PROJECT_STATUS.md` vivo. `docs/personal-edition/v3.3/PHASE0_CONTINUACION.md` refleja una fotografía anterior: ante diferencias prevalecen `PROJECT_STATUS.md` y `BUILD.md` vivos. Comprobar Git y tarea autorizada. No sobrescribir cambios ajenos.
 2. Para cada tarea consultar únicamente INDEX, REQUIREMENTS, DECISIONS, ROADMAP y bloques relevantes de v3.3; leer el maestro íntegro cuando haya conflicto o auditoría de alcance, no en cada tarea pequeña. Consultar TRACEABILITY para identificar diferencias. Evitar reauditar código ya documentado sin razón.
 3. Antes de importar código consultar REFERENCES e INTEGRATIONS; preferir activar/configurar/reutilizar lo existente; adaptar módulos concretos con licencia y atribución verificadas, no fusionar repositorios.
@@ -38,4 +42,4 @@ La especificación vigente es `docs/personal-edition/v3.3/DESIGN_MASTER.md` (v3.
 
 ## Fase autorizada
 
-El roadmap técnico v3.3 está aprobado como estructura. Las subtareas 1.0 y 1.1 están completadas; 1.2–1.4 requieren autorización individual y no deben iniciarse por el cierre de 1.1. Fase 0 conserva las validaciones abiertas indicadas en `PROJECT_STATUS.md` y `BUILD.md`. No repetir pruebas superadas sin cambio técnico relevante. La estabilidad de Adventura Mundi y sus propias partidas tiene prioridad sobre cualquier compatibilidad con Pokémon World. La publicación requiere autorización específica del usuario.
+El roadmap técnico v3.3 está aprobado como estructura. Las subtareas 1.0 y 1.1 están completadas; 1.2 está autorizada y sigue WIP; 1.3–1.4 requieren autorización individual. Fase 0 conserva las validaciones abiertas indicadas en `PROJECT_STATUS.md` y `BUILD.md`. No repetir pruebas superadas sin cambio técnico relevante. La estabilidad de Adventura Mundi y sus propias partidas tiene prioridad sobre cualquier compatibilidad con Pokémon World. La publicación requiere autorización específica del usuario.

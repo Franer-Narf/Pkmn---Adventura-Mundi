@@ -1,5 +1,10 @@
 # Presupuesto de memoria — build de referencia medido
 
+## 1.2 — medición de enlace válida
+
+ROM enlazada 23.332.080/33.554.432 B (69,54 %), EWRAM 239.472/262.144 B (91,35 %), IWRAM 28.212/32.768 B (86,10 %). Respecto a 1.1: −1.928 B ROM enlazada, EWRAM/IWRAM sin variación. El formato v16 y los structs persistentes no se editaron; SaveBlock1 14.752 B, SaveBlock2 3.888 B con 80 B de margen sectorial, SaveBlock3 1.408 B y PokemonStorage 34.144 B son mediciones de 1.1 no repetidas aquí. `RegionalTravelSave.teams[3]` conserva sus 156 B y referencias heredadas: **0 B recuperados acreditados**. Medición dinámica global de pila/heap/VRAM sigue pendiente.
+
+
 ## 1.2 WIP — medición pendiente
 
 Sin build 1.2 válido no hay nueva medición de ROM, EWRAM ni IWRAM. SaveBlock1/2/3 y PokemonStorage no cambiaron de layout en el código editado; confirmar ABI/offsets tras compilación. Los 156 B de `teams[3]` permanecen asignados y no se contabilizan como espacio libre.

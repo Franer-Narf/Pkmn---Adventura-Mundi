@@ -1,6 +1,11 @@
 ## 27. Validación
 
-## 1.2 — pruebas pendientes
+## 1.2 — ejecución dirigida en Ubuntu nativo
+
+`test/global_team.c`: 3/3 PASS (seis con debilitado/huevo/correo, uno con PC lleno, preview/hub). `GlobalTeamTravel.lua`: 52/52 PASS en ROM 1.2 (los seis sentidos entre Hoenn/Johto/Kanto, cancelación real, orden/censo, guardar/Continue y PC 420/420). Pendiente: centros y whiteout, cortes durante viaje, variantes dinámicas con huevo/correo/estados, introducciones originales y regresión de scripts. No ejecutar pruebas de formatos Pokémon World. Logs y comandos en `BUILD.md`.
+
+
+## 1.2 — plan inicial (histórico; estado vigente arriba)
 
 No se ejecutó ninguna prueba dinámica de 1.2. Tras build válido: adaptar `test/regional_travel.c` al equipo global; probar tres regiones en ambos sentidos, cancelación, equipo 1/6, debilitados, huevos, objetos/correo, PC lleno, orden y datos de Pokémon, censo global, guardado/Continue/reinicio, cortes, progreso regional, centros y reaparición. Usar solo fixtures propias v16. Las pruebas históricas de recuperación regional no son criterio del nuevo comportamiento.
 

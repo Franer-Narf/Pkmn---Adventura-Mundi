@@ -1,5 +1,10 @@
 # Roadmap optimizado — v3.3 (plan técnico)
 
+## 1.2 — build y pruebas parciales
+
+El entorno operativo pasó a Ubuntu nativo. Build 1.2 aprobado, C 3/3 y Lua 52/52. 1.2 sigue WIP por pruebas de centros/whiteout, cortes y regresión de introducciones; 1.3 y 1.4 no autorizadas ni iniciadas. Los 156 B regionales no están liberados.
+
+
 ## 1.2 — implementación iniciada, sin aceptación
 
 1.2 está autorizada y tiene un cambio mínimo WIP en rutas de viaje, pero no tiene build ni pruebas aprobadas. 1.3 y 1.4 no autorizadas. Las introducciones originales y su entrega de iniciales requieren evaluación en sus subtareas; aislar viajes con introducciones ya completadas.
