@@ -2,7 +2,7 @@
 
 ## 2026-12-03 — 1.2, entorno y validación parcial
 
-Copia operativa Ubuntu nativa completa; Git normalizado localmente y acceso al remoto privado verificado. Build incremental 1.2 aprobado; pruebas C 3/3 y Lua 52/52. No se modificó formato de guardado ni se inició 1.3. 1.2 permanece WIP.
+Copia operativa Ubuntu nativa completa; Git normalizado localmente y acceso al remoto privado verificado. Build incremental 1.2 aprobado; pruebas C 4/4 y Lua 65/65. No se modificó formato de guardado ni se inició 1.3. 1.2 permanece WIP.
 
 
 ## 2026-12-03 — 1.2 WIP

@@ -1,4 +1,4 @@
-# Estado del proyecto — subtarea 1.1 completada
+# Estado del proyecto — subtarea 1.2 WIP
 
 ## Estado vigente — 1.2 en Ubuntu nativo, 2026-12-03
 
@@ -8,12 +8,12 @@
 
 **Build 1.2:** `cd game && make modern -j8` en Ubuntu nativo pasó, sin cambio temporal de Makefile ni `make clean`. ROM SHA-256 `6d09fe6c5a7ce4dc22da9227ca24e9d82d57c2da0506684e22c805d746b4030d`; ELF `2c0bbdf4c40fc97e909f459614c778ec8e5ee44c64cdea762359f417fd4dc878`; mapa `9c722257580de413d7d900ef795763bd9a4b59454c9e918278c426cba638f093`. ROM enlazada 23.332.080 B, EWRAM 239.472 B, IWRAM 28.212 B. Detalle y advertencias en `BUILD.md`; no confundir con ROM 1.1.
 
-**Pruebas dirigidas:** `test/global_team.c` 3/3 PASS (cruces, equipo de seis con debilitado/huevo/correo y acompañante, PC lleno con uno, vista previa/cancelación y hub); Lua `GlobalTeamTravel.lua` 52/52 PASS con ROM 1.2 (los seis sentidos regionales, cancelación, orden/censo, guardado/Continue y PC 420/420). El primer intento Lua produjo 21/21 pero el runner lo marcó fallido por nombre de caso distinto; se corrigió el identificador y la repetición terminó con código 0. No se repitieron pruebas 1.1 ajenas al cambio.
+**Pruebas dirigidas:** `test/global_team.c` 4/4 PASS (cruces, equipo de seis con debilitado/huevo/correo y acompañante, PC lleno con uno, vista previa/cancelación y hub); Lua `GlobalTeamTravel.lua` 65/65 PASS con ROM 1.2 (los seis sentidos regionales, cancelación, orden/censo, guardado/Continue y PC 420/420). El primer intento Lua produjo 21/21 pero el runner lo marcó fallido por nombre de caso distinto; se corrigió el identificador y la repetición terminó con código 0. No se repitieron pruebas 1.1 ajenas al cambio. El recorrido final enriquecido pasó 65/65 y el filtro C final 4/4; detalles diagnósticos en `BUILD.md`. El reinicio tras viaje no guardado conservó el último slot propio confirmado.
 
-**1.2 permanece WIP:** faltan reaparición tras derrota/centros, cortes relevantes durante viaje, datos individuales en variantes dinámicas con huevo/correo y regresión de introducciones originales. Las introducciones pueden otorgar iniciales sobre el equipo existente: dependencia de 1.3/1.4, sin modificar aún su código. `teams[3]` sigue ocupando 156 B y contiene referencias heredadas; no se declara recuperado. Checkpoint local WIP `adventura-1.2-wip-native-validation-20261203` (resolver commit con `git rev-parse`); sin etiqueta estable ni inicio de 1.3. Próximo paso: ampliar el caso Lua dirigido para reaparición/centros y cortes, medir o verificar contenedores/offsets sin cambiar layout, y decidir si queda algún riesgo funcional antes del cierre.
+**1.2 permanece WIP:** faltan whiteout real tras derrota, pruebas específicas de centros visitados y regresión de introducciones originales. Las introducciones pueden otorgar iniciales sobre el equipo existente: dependencia de 1.3/1.4, sin modificar aún su código. `teams[3]` sigue ocupando 156 B y contiene referencias heredadas; no se declara recuperado. Checkpoint anterior `adventura-1.2-wip-native-validation-20261203` y nuevo WIP `adventura-1.2-wip-expanded-validation-20261203` (resolver commits con `git rev-parse`); sin etiqueta estable ni inicio de 1.3. Próximo paso: probar whiteout real, centros visitados y regresión de introducciones con fixtures propias; después decidir si queda algún riesgo funcional antes del cierre.
 
 
-## Estado vigente — 1.2 WIP, 2026-12-03
+## Checkpoint histórico de bloqueo E/S — 1.2, 2026-12-03
 
 **Segundo intento de build:** `make modern -j8` se reanudó desde objetos existentes pero `make` quedó en estado D de E/S más de dos minutos antes de escribir salida; se terminó Ubuntu controladamente, código 1. Log vacío `phase1-2-build-resume.log`, Makefile restaurado. No se repitió ninguna prueba ni hay ROM 1.2 válida. Próxima acción concreta: diagnosticar la E/S de WSL sobre `/mnt/c` y completar el build incremental; después adaptar y ejecutar pruebas dirigidas. No reutilizar el hash de ROM 1.1 como validación 1.2.
 

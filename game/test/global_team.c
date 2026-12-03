@@ -120,3 +120,22 @@ TEST("Global team hub gate and canceled preview do not box the party")
     EXPECT_EQ(memcmp(&before, &gParties[B_TRAINER_PLAYER][0], sizeof(before)), 0);
     EXPECT_EQ(HashData(gPokemonStoragePtr, sizeof(*gPokemonStoragePtr)), storageHash);
 }
+
+TEST("Global team hub gate arms each regional whiteout destination")
+{
+    struct Pokemon before;
+    ResetGlobalTravel();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_PIKACHU, 20, 12345, OTID_STRUCT_PRESET(54321));
+    CalculateMonStats(&gParties[B_TRAINER_PLAYER][0]);
+    CalculatePlayerPartyCount();
+    before = gParties[B_TRAINER_PLAYER][0];
+    VarSet(VAR_RESULT, 0);
+    RegionHub_ScrEnterRegion(NULL);
+    EXPECT_EQ(gSaveBlock1Ptr->lastHealLocation.mapGroup, MAP_GROUP(MAP_PALLET_TOWN));
+    EXPECT_EQ(gSaveBlock1Ptr->lastHealLocation.mapNum, MAP_NUM(MAP_PALLET_TOWN));
+    VarSet(VAR_RESULT, 1);
+    RegionHub_ScrEnterRegion(NULL);
+    EXPECT_EQ(gSaveBlock1Ptr->lastHealLocation.mapGroup, MAP_GROUP(MAP_NEW_BARK_TOWN));
+    EXPECT_EQ(gSaveBlock1Ptr->lastHealLocation.mapNum, MAP_NUM(MAP_NEW_BARK_TOWN));
+    EXPECT_EQ(memcmp(&before, &gParties[B_TRAINER_PLAYER][0], sizeof(before)), 0);
+}

@@ -274,6 +274,20 @@ local function setup()
   return hubPass~=nil
 end
 
+local function firstDiff(a,b)
+  for i=1,math.max(#a,#b) do
+    if a:byte(i)~=b:byte(i) then
+      return string.format("offset=%d before=%s after=%s",i-1,tostring(a:byte(i)),tostring(b:byte(i)))
+    end
+  end
+  return "identical"
+end
+
+local function letter(seed,item)
+  local w={}
+  for i=0,8 do w[#w+1]=string.char((seed+i)&255,(seed>>8)&255) end
+  return table.concat(w).."PLAYER\255\255\0\0\0\0"..string.char(25,0,item&255,item>>8,0,0)
+end
 F.run(function()
   local ok=setup()
   F.check("setup reaches Hoenn with six distinct Pokemon and Hub Pass",ok,where())
@@ -281,6 +295,22 @@ F.run(function()
   local A=seq(0xA0,6)
   local base=census()
   F.check("Hoenn party departs intact",passToHub("depart_hoenn"))
+  -- Fixture-only changes after first departure assigned persistent identities.
+  F.w16(party(2)+S.Pokemon.hp,0) -- fainted member remains in the party
+  local egg=decode(party(3))
+  egg[3][2]=egg[3][2]|0x40000000
+  encode(party(3),egg)
+  F.w8(party(3)+19,F.r8(party(3)+19)|4)
+  local held=decode(party(1))
+  held[0][1]=(held[0][1]&~(0x3FF<<16))|(199<<16)
+  encode(party(1),held)
+  F.w8(party(1)+85,0)
+  local function mailAddr() return F.sb1()+S.SaveBlock1.mail end
+  putBytes(mailAddr(),letter(0x1100,199))
+  F.w8(F.sb2()+S.SaveBlock2.followerSlot,2)
+  local enrichedParty=bytes(party(),600)
+  local enrichedMail=bytes(mailAddr(),36)
+  F.check("mail fixture populated",F.r16(mailAddr()+32)==199 and F.r8(party(1)+85)==0)
   local canceledParty=bytes(party(),600)
   local canceledCensus=census()
   local canceled=talkGate(2,"cancel_johto") and menu(1,"cancel_johto_arrival") and menu(1,"cancel_johto_confirm")
@@ -291,15 +321,37 @@ F.run(function()
   F.check("Johto arrival with same party",cross(2,1,"johto"))
   partyIs(A,"Johto keeps team order")
   F.check("Johto census unchanged",select(1,sameCensus(base,census())))
+  F.check("mail after Johto",bytes(mailAddr(),36)==enrichedMail,firstDiff(enrichedMail,bytes(mailAddr(),36)))
   F.check("Johto party departs intact",passToHub("depart_johto"))
   F.check("Kanto arrival with same party",cross(1,1,"kanto"))
   partyIs(A,"Kanto keeps team order")
   F.check("Kanto census unchanged",select(1,sameCensus(base,census())))
+  F.check("mail after Kanto",bytes(mailAddr(),36)==enrichedMail,firstDiff(enrichedMail,bytes(mailAddr(),36)))
   F.check("Kanto party departs intact",passToHub("depart_kanto"))
   F.check("Hoenn return with same party",cross(3,1,"hoenn_return"))
   partyIs(A,"Hoenn return keeps team order")
   F.check("Hoenn return census unchanged",select(1,sameCensus(base,census())))
+  F.check("mail after Hoenn",bytes(mailAddr(),36)==enrichedMail,firstDiff(enrichedMail,bytes(mailAddr(),36)))
+  F.check("egg, fainted, mail and follower party bytes survive travel",bytes(party(),600)==enrichedParty and F.r8(F.sb2()+S.SaveBlock2.followerSlot)==2)
+  F.check("mail record survives travel",bytes(mailAddr(),36)==enrichedMail,firstDiff(enrichedMail,bytes(mailAddr(),36)))
   saveReload("global_team")
+  local loadedParty=bytes(party(),600)
+  local expectedParty=enrichedParty:sub(1,230)..loadedParty:sub(231,232)..enrichedParty:sub(233)
+  local faintHp=F.r16(party(2)+S.Pokemon.hp)
+  local faintMax=F.r16(party(2)+S.Pokemon.maxHP)
+  local hpLost=F.r16(party(2)+30)&0xFFF
+  F.check("enriched party survives Continue except recalculated hpLost",loadedParty==expectedParty and faintHp==0 and hpLost==faintMax-faintHp,
+    firstDiff(expectedParty,loadedParty)..string.format(" hp=%d max=%d hpLost=%d",faintHp,faintMax,hpLost))
+  F.check("mail record survives Continue",bytes(mailAddr(),36)==enrichedMail,firstDiff(enrichedMail,bytes(mailAddr(),36)))
+  local committedParty=bytes(party(),600)
+  local committedCensus=census()
+  F.check("unsaved travel reaches hub",passToHub("cut_depart"))
+  F.check("unsaved travel reaches Kanto",cross(1,1,"cut_kanto"))
+  client.reboot_core(); F.idle(240)
+  F.check("restart after unsaved travel loads committed slot",F.boot(nil,true))
+  drain()
+  F.check("restart after unsaved travel preserves committed party",bytes(party(),600)==committedParty)
+  F.check("restart after unsaved travel preserves committed census",select(1,sameCensus(committedCensus,census())))
   F.check("full-PC setup returns to hub",passToHub("full_pc_depart"))
   for i=0,SLOTS-1 do boxMon(i,0x10000+i) end
   local full=census()

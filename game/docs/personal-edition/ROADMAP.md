@@ -2,7 +2,7 @@
 
 ## 1.2 — build y pruebas parciales
 
-El entorno operativo pasó a Ubuntu nativo. Build 1.2 aprobado, C 3/3 y Lua 52/52. 1.2 sigue WIP por pruebas de centros/whiteout, cortes y regresión de introducciones; 1.3 y 1.4 no autorizadas ni iniciadas. Los 156 B regionales no están liberados.
+El entorno operativo pasó a Ubuntu nativo. Build 1.2 aprobado, C 4/4 y Lua 65/65. 1.2 sigue WIP por whiteout real, centros visitados y regresión de introducciones; 1.3 y 1.4 no autorizadas ni iniciadas. Los 156 B regionales no están liberados.
 
 
 ## 1.2 — implementación iniciada, sin aceptación

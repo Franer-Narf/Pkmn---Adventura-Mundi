@@ -2,7 +2,7 @@
 
 ## 1.2 — formato propio intacto
 
-El build 1.2 conserva las definiciones persistentes v16/`AMND`; no se alteraron offsets ni tamaños en código. Las pruebas C 3/3 y Lua 21/21 acreditan equipo/cajas y guardado/Continue en sus escenarios. La referencia de 80 B de margen en SaveBlock2 procede de la medición 1.1; no se repitió la ABI porque no se editaron structs. `teams[3]` sigue asignado (156 B) y no es espacio libre. Cortes durante viaje y transiciones futuras de partidas propias permanecen pendientes.
+El build 1.2 conserva las definiciones persistentes v16/`AMND`; no se alteraron offsets ni tamaños en código. Las pruebas C 4/4 y Lua 21/21 acreditan equipo/cajas y guardado/Continue en sus escenarios. La referencia de 80 B de margen en SaveBlock2 procede de la medición 1.1; no se repitió la ABI porque no se editaron structs. `teams[3]` sigue asignado (156 B) y no es espacio libre. Cortes durante viaje y transiciones futuras de partidas propias permanecen pendientes.
 
 
 ## 1.2 WIP — equipo global

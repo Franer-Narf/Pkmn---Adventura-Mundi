@@ -2,7 +2,7 @@
 
 ## RF-04 — avance probado de 1.2
 
-Build propio 1.2 y pruebas dirigidas C 3/3 + Lua 52/52 aprobados: equipo global en cruces observados, orden, censo, PC lleno, guardado/Continue. La prueba C incluye debilitado, huevo, correo, acompañante y comparación byte a byte; las dinámicas no cubren todos esos estados simultáneamente. RF-04 no se cierra aún: faltan reaparición/centros, cortes y regresión de introducciones. Ver `PROJECT_STATUS.md`.
+Build propio 1.2 y pruebas dirigidas C 4/4 + Lua 65/65 aprobados: equipo global en cruces observados, orden, censo, PC lleno, guardado/Continue. La prueba C incluye debilitado, huevo, correo, acompañante y comparación byte a byte; las dinámicas no cubren todos esos estados simultáneamente. RF-04 no se cierra aún: faltan reaparición/centros, cortes y regresión de introducciones. Ver `PROJECT_STATUS.md`.
 
 
 ## RF-04 — avance 1.2 no validado
