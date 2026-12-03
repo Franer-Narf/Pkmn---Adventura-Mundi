@@ -1,6 +1,16 @@
-# Estado del proyecto — subtarea 1.2 WIP
+# Estado del proyecto — subtarea 1.2 completada
 
-## Estado vigente — 1.2 en Ubuntu nativo, 2026-12-03
+## Estado vigente — cierre de 1.2, 2026-12-03
+
+Especificación v3.3; rama operativa única `main` en `/home/nc-0310/Proyectos/Pkmn-Adventura-Mundi`. Subtareas 1.0, 1.1 y 1.2 completadas. Etiqueta local de cierre `adventura-1.2-stable` (commit exacto: `git rev-parse adventura-1.2-stable`); checkpoints WIP conservados. 1.3 y 1.4 no autorizadas ni iniciadas.
+
+ROM propia 1.2 conservada, SHA-256 `6d09fe6c5a7ce4dc22da9227ca24e9d82d57c2da0506684e22c805d746b4030d`. Build incremental anterior aprobado; C 4/4 y Lua `GlobalTeamTravel.lua` 65/65 ya aprobados, sin repetición. En esta pasada: `GlobalTeamCenters.lua` 57/57 PASS, con visita y persistencia de centros en Kanto, Johto y Hoenn, destinos seguros, guardado/Continue y whiteout real de Johto tras derrota forzada en un combate de depuración; el equipo global conserva cantidad, ID regional, personalidad y entrenador original, y el PC no cambia. `GlobalTeamOpenings.lua` 12/12 PASS: las entradas originales de las tres regiones conservan equipo y cajas hasta la llegada inicial. Evidencia y comandos exactos en `BUILD.md`; logs locales ignorados en `game/docs/personal-edition/`.
+
+El primer intento de whiteout acusó ID 1→0 por una **fixture defectuosa**: «Start Debug Battle» reemplaza el equipo antes del combate. La prueba final restauró el Pokémon original antes de forzar la derrota; no se modificó código funcional ni se atribuye aquel fallo al motor. El primer intento de entradas originales no aceptó el diálogo YES; la selección de menú se corrigió en la fixture. Se conservan ambos diagnósticos. No se hicieron nuevas compilaciones ni se repitieron ABI, pruebas 1.1 o suites generales.
+
+Límite de alcance: se probaron accesos a las introducciones y conservación inmediata; la elección de iniciales y continuidad completa de sus escenas quedan para 1.3/1.4. Las campañas completas, suite de combate y picos globales de memoria siguen pendientes en sus ámbitos originales. `RegionalTravelSave.teams[3]` mantiene 156 B ocupados y dependencias heredadas; 0 B recuperados acreditados. v16/`AMND` intacto. Siguiente acción: esperar autorización expresa para 1.3; no comenzar otra subtarea por este cierre.
+
+## Checkpoint histórico — 1.2 en Ubuntu nativo, 2026-12-03
 
 **Git:** `main` desde merge `510c41355c4e4c16e95db9f16eaa9bf4655d87b9`; commit de esta pasada identificado por `adventura-1.2-wip-native-validation-20261203`. Ramas/etiquetas anteriores conservadas, sin reescritura.
 

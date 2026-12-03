@@ -1,6 +1,10 @@
 ## 27. Validación
 
-## 1.2 — ejecución dirigida en Ubuntu nativo
+## 1.2 — validación dirigida completada
+
+ROM propia de 1.2: C `test/global_team.c` 4/4; Lua `GlobalTeamTravel.lua` 65/65; `GlobalTeamCenters.lua` 57/57; `GlobalTeamOpenings.lua` 12/12. Se probaron seis sentidos regionales, cancelación, equipo 1/6, debilitado, huevo, correo, PC lleno, orden/censo, guardado/Continue, centros y retornos seguros. Whiteout: combate real con derrota forzada en la fixture; reaparición en centro de Johto, identidad individual y cajas conservadas, guardado/Continue posterior. Entradas originales: llegada a cada región y conservación inmediata del equipo/PC; **no** elección de inicial ni recorrido completo de introducciones. Estas escenas corresponden a 1.3/1.4. Logs/comandos en `BUILD.md`; no repetir sin cambio relevante.
+
+## 1.2 — ejecución dirigida en Ubuntu nativo (checkpoint histórico)
 
 `test/global_team.c`: 4/4 PASS (seis con debilitado/huevo/correo, uno con PC lleno, preview/hub). `GlobalTeamTravel.lua`: 65/65 PASS en ROM 1.2 (los seis sentidos entre Hoenn/Johto/Kanto, cancelación real, orden/censo, guardar/Continue y PC 420/420). Pendiente: whiteout real tras derrota, centros visitados e introducciones originales. El reinicio tras viaje no guardado pasó; la escritura interrumpida de partidas propias ya se cubrió en 1.1 y no se repitió. No ejecutar pruebas de formatos Pokémon World. Logs y comandos en `BUILD.md`.
 

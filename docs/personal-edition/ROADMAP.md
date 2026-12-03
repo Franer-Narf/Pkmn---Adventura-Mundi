@@ -1,6 +1,10 @@
 # Roadmap optimizado — v3.3 (plan técnico)
 
-## 1.2 — build y pruebas parciales
+## Estado vigente — 1.2 completada
+
+1.0, 1.1 y 1.2 completadas. Build propio, C 4/4 y Lua 65/65 + 57/57 + 12/12 aprobados para el alcance de 1.2. Las introducciones originales conservan equipo/PC hasta la llegada; sus elecciones de inicial y continuidad narrativa se transfieren a **1.3 y 1.4**, sin anticipar implementación. Los 156 B de equipos regionales siguen ocupados. 1.3 y posteriores requieren autorización individual; Fase 0 mantiene sus pendientes propios.
+
+## 1.2 — build y pruebas parciales (checkpoint histórico)
 
 El entorno operativo pasó a Ubuntu nativo. Build 1.2 aprobado, C 4/4 y Lua 65/65. 1.2 sigue WIP por whiteout real, centros visitados y regresión de introducciones; 1.3 y 1.4 no autorizadas ni iniciadas. Los 156 B regionales no están liberados.
 
