@@ -1,5 +1,10 @@
 # Presupuesto de memoria — build de referencia medido
 
+## 1.2 WIP — medición pendiente
+
+Sin build 1.2 válido no hay nueva medición de ROM, EWRAM ni IWRAM. SaveBlock1/2/3 y PokemonStorage no cambiaron de layout en el código editado; confirmar ABI/offsets tras compilación. Los 156 B de `teams[3]` permanecen asignados y no se contabilizan como espacio libre.
+
+
 | Recurso | Capacidad aplicable verificada | Ocupación real | Margen | Evidencia |
 |---|---|---|---|---|
 | ROM | 32 MiB (33 554 432 B) | 23 333 768 B enlazados, 69,54 % | 10 220 664 B | `phase0-build-ubuntu.log`, `pokemonworld.map`, `ld_script_modern.ld`. El fichero `.gba` se rellenó a 33 554 432 B. |

@@ -1,4 +1,25 @@
-# Estado del proyecto — subtarea 1.1, checkpoint WIP de validación
+# Estado del proyecto — subtarea 1.1 completada
+
+## Estado vigente — 1.2 WIP, 2026-12-03
+
+**Segundo intento de build:** `make modern -j8` se reanudó desde objetos existentes pero `make` quedó en estado D de E/S más de dos minutos antes de escribir salida; se terminó Ubuntu controladamente, código 1. Log vacío `phase1-2-build-resume.log`, Makefile restaurado. No se repitió ninguna prueba ni hay ROM 1.2 válida. Próxima acción concreta: diagnosticar la E/S de WSL sobre `/mnt/c` y completar el build incremental; después adaptar y ejecutar pruebas dirigidas. No reutilizar el hash de ROM 1.1 como validación 1.2.
+
+
+
+1.2 está autorizada pero **no validada**. Rama local `codex/phase1-2-global-team` desde `adventura-1.1-stable` (`b06cfd42526907333ece77463d2090a379dd898e`). Se cambiaron `game/src/regional_travel.c`, `game/src/region_switch.c` y `game/data/maps/RegionHub/scripts.inc`: el hub ya no deposita equipo ni exige espacio de PC, los viajes completados eligen KEEP y la captura de salida conserva identidades sin escribir `teams[3]`. Funciones heredadas de recuperación siguen en el binario pero no en las rutas activas; no se ha demostrado aún ausencia total de dependencias, por lo que los 156 B no están recuperados. No se modificó el layout v16.
+
+`make modern -j8` incremental en Ubuntu WSL no terminó: permaneció varios minutos en generación de dependencias y se detuvo de forma controlada (salida 1), log `phase1-2-build.log`. `Makefile` se restauró, su diff está vacío. La ROM existente conserva SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303` y es de **1.1**, no de 1.2. No hay ROM, medición ni prueba dinámica válidas de 1.2. Objetos existentes y log se conservan.
+
+**Reanudación:** comprobar `git status --short`, `git diff -- game/Makefile` y el log. Completar build incremental desde `game/` con la sustitución temporal de `PW_VERSION` bajo `try/finally` documentada en `BUILD.md`; no usar `make clean`. Después ejecutar pruebas dirigidas de equipo global y viajes con fixtures propias, incluida regresión de scripts, PC lleno, correo, huevos, guardado/Continue y reinicios. Adaptar los tests de `test/regional_travel.c` que siguen exigiendo equipos recordados; no contarlos como veredicto actual. Medir ROM/RAM/guardado solo tras build válido. Las introducciones originales pueden alterar el equipo antes de terminarse: usar fixtures con introducciones completadas y registrar dependencia para 1.3/1.4. No iniciar 1.3.
+
+
+## Estado vigente — cierre aprobado, 2026-12-03
+
+La especificación v3.3 sigue vigente. El usuario aprobó el cierre definitivo de **1.1** y excluyó toda compatibilidad o migración con partidas originales de Pokémon World. La fixture v14 auténtica no existe en la evidencia: **escenario histórico no probado y fuera de alcance**, ya no bloqueo. Los apartados WIP inferiores son históricos. El formato propio v16/`AMND`, la protección de escritura y los mecanismos originales de integridad permanecen; futuras pruebas de compatibilidad se limitan a versiones propias. **1.2 no está autorizada ni iniciada.**
+
+Validación conservada: ROM propia y ABI 44/44 aprobadas; `SavePatch.py --check` e inspector aprobados; persistencia de objetos, correo e identidad regional 13/13; prueba dirigida `test/save.c` 8/8; rechazos sin escritura, slots y 50 rondas de corte/reinicio según `BUILD.md` y `SAVE_COMPATIBILITY.md`. No se repitieron builds ni pruebas para este cierre documental. ROM propia SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303`. Conservados los checkpoints WIP, fixtures y logs. Fase 0 mantiene pendientes la suite de combate, `Front anims work`, recorridos completos y picos globales de memoria. El punto estable local es la etiqueta `adventura-1.1-stable` en el commit de cierre (consultar `git rev-parse adventura-1.1-stable`); no se publica como parte de esta tarea.
+
+**Siguiente acción:** esperar autorización individual para 1.2; consultar `ROADMAP.md` y validar transiciones de partidas propias antes de cualquier cambio persistente.
 
 ## Resultado vigente — filtro de guardado, 2026-12-03
 
