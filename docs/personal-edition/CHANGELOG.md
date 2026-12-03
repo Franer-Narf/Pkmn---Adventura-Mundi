@@ -51,3 +51,7 @@ Build propio incremental terminado; `SavePatch.py --check`, pruebas de guardado/
 ## 2026-12-03 — 1.1, validaciones de persistencia (en curso)
 
 Se reparó únicamente el inspector de `SavePatch.py` añadiendo offsets de warps de SaveBlock1; `--check` e inspección v16/v15 pasaron. Se creó una fixture desechable con objetos, correo e identidades regionales no triviales y una prueba Lua dirigida: guardado, reinicio y Continue 13/13, con postflight de flash. El filtro `test/save.c` se interrumpió antes de ejecutar casos; sin resultado. Makefile restaurado y objetos conservados. No hay ROM nueva, modificación de structs, investigación de sistemas posteriores ni inicio de 1.2.
+
+## 2026-12-03 — filtro de guardado dirigido
+
+`test/save.c` completó 8/8 casos PASS, código 0; Makefile restaurado. La ROM propia no se recompiló. La única decisión abierta para cerrar 1.1 es la aceptación de la cobertura alternativa ante la ausencia de fixture v14 auténtica. Se mantiene checkpoint WIP y no se inicia 1.2.
