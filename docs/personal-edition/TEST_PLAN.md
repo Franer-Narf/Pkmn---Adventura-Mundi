@@ -1,5 +1,10 @@
 ## 27. Validación
 
+# Estado vigente de guardado 1.1 — 2026-12-03
+
+La subtarea 1.1 está completada por aprobación del usuario. La prueba dirigida `test/save.c` pasó 8/8; persistencia con objetos, correo e identidad regional no triviales pasó 13/13; el resto de pruebas dirigidas y evidencia se conserva en `BUILD.md`. Las filas inferiores que reclaman una fixture v14 auténtica o migración v14→v15 son históricas y **no forman parte del plan activo**. La fixture v14 auténtica no se probó. En futuras fases, validar únicamente creación, integridad, rechazo seguro y evolución de partidas propias v16/`AMND` y posteriores. No repetir pruebas ya superadas sin cambios que las afecten.
+
+
 Pruebas automatizadas y manuales, con semillas reproducibles y logs/códigos de salida. Fase 0: caracterizar motor original, compilar y validar campañas, guardado y recursos; registrar diferencias respecto a v3.3 como no implementadas, no como regresiones nuevas. No ejecutar casos de funcionalidades inexistentes ni declararlos superados. No repetir pruebas exitosas sin razón.
 
 Para fases de implementación, comprobar:
