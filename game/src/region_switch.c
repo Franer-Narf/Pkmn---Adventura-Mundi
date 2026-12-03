@@ -292,11 +292,7 @@ void RegionHub_ScrEnterRegion(struct ScriptContext *ctx)
 {
     enum Region target = (enum Region)(REGION_KANTO + VarGet(VAR_RESULT));
 
-    if (target != gCurrentRegion)
-    {
-        DepositPartyToPC();
-        RegionalTravel_RestoreOpeningTeam(target);
-    }
+    // The active party is global. A gate changes only the regional context and arrival.
     // Re-arm the respawn on EVERY cross, not only region changes: a same-region round trip
     // through the hub after a Frontier visit otherwise keeps the respawn at the Frontier
     // nurse, and the next whiteout teleports the player across regions.

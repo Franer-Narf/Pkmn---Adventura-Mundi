@@ -2,6 +2,10 @@
 
 Fecha de consolidación: 2 de diciembre de 2026. Fuente: aprobaciones del usuario en la conversación de optimización; incluidas las aprobaciones de v3.2 y la última aprobación integral de v3.3 con dificultad 85–115 % del mayor nivel del equipo. Las decisiones aprobadas son normativas y están incorporadas en los bloques; las cuestiones técnicas pendientes no autorizan inventar soluciones de diseño.
 
+## Decisión de guardado y cierre 1.1 — 3 de diciembre de 2026
+
+El usuario descartó definitivamente toda compatibilidad y migración de partidas originales de Pokémon World. La fixture auténtica v14 deja de ser criterio de aceptación; su ausencia queda como escenario histórico no probado y fuera de alcance. No buscar ni generar fixtures históricas adicionales. Conservar formato propio v16 y marca `AMND`, slots alternos, firmas, contadores, checksums, recuperación y confirmación de sobrescritura. Las validaciones futuras se centran en partidas propias y compatibilidad segura entre sus versiones cuando sea viable. No retirar código heredado solo para eliminar compatibilidades históricas si ello añade trabajo innecesario. Con esta decisión, el usuario aprobó el cierre definitivo de 1.1; no autorizó iniciar 1.2.
+
 ## Resoluciones v3.2 (histórico de decisiones; las sustituciones v3.3 prevalecen)
 
 | ID | RF | Resolución |

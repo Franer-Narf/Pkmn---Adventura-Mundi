@@ -1,5 +1,14 @@
 # Compilación y validación de referencia — Fase 0
 
+## 1.2 — intento incremental interrumpido, 2026-12-03
+
+Segundo intento incremental con el mismo comando, desde objetos existentes: `make` quedó en estado D de E/S en WSL por más de dos minutos antes de producir salida. Se detuvo controladamente, código 1; `phase1-2-build-resume.log` vacío y Makefile restaurado. El problema de E/S requiere resolución antes de validar 1.2.
+
+
+
+`wsl.exe -d Ubuntu -- bash -lc 'make modern -j8 > docs/personal-edition/phase1-2-build.log 2>&1'` con `PW_VERSION := adventura-1.2` temporal y restauración en `finally`. El proceso avanzó por `scaninc` y comenzó un objeto, pero quedó sin avance durante varios minutos y se terminó controladamente: código 1. Log conservado. `Makefile` restaurado sin diff. La ROM SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303` sigue siendo de 1.1. No declarar compilación ni mediciones de 1.2 aprobadas. Reanudar el mismo build incremental sin `make clean` y registrar salida final, hashes y mapa.
+
+
 Fecha: 2026-12-02. Fuente clonado en `game/` desde `https://github.com/evilchinesefood/PKMN-World.git`, historial conservado. Commit exacto `2c690f10db1f39f1ca325109abee2d01911f8c59`; `git describe --tags --always --dirty` antes de integrar documentos: `v1.8-227-g2c690f10`. Rama creada: `phase0-audit` desde `master`. Motor declarado por `FEATURES.md`: pokeemerald-expansion 1.16.4; no se actualizó.
 
 ## Herramientas y entorno

@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-03 — 1.2 WIP
+
+Rutas activas del hub y viaje adaptadas para conservar el equipo global y no depender de espacio libre en PC. Captura de salida mantiene identidades sin registrar equipos regionales. Build incremental interrumpido y pruebas pendientes; sin cambios de layout ni etiqueta estable.
+
+
 ## Preparación documental
 
 - Original v3.1 conservado literalmente en DESIGN_MASTER.md.
