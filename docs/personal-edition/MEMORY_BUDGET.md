@@ -1,3 +1,7 @@
+## 1.4 — medición estática final, 2026-12-04
+
+ROM enlazada **23.323.304/33.554.432 B (69,51 %)**, EWRAM **239.468/262.144 B (91,35 %)**, IWRAM **28.212/32.768 B (86,10 %)**. ROM +8 B frente al build 1.4 de entrada; RAM sin cambio. ROM en disco rellena a 32 MiB. Log y hashes en `BUILD.md`. Sin cambio de estructuras persistentes: ABI 1.1 de SaveBlock1 14.752 B, SaveBlock2 3.888 B (**80 B de margen sectorial**), SaveBlock3 1.408 B y PokemonStorage 34.144 B se reutiliza sin nueva sonda. `RegionalTravelSave.teams[3]` 156 B ocupados; **0 B liberados**. Picos dinámicos globales no medidos.
+
 # Presupuesto de memoria — build de referencia medido
 
 ## 1.3 — última medición estática válida, 2026-12-03

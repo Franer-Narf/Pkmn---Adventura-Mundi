@@ -1,3 +1,7 @@
+## 1.4 — estado vigente del guardado propio
+
+La conexión de Johto/Kanto y el texto final del tour mantienen formato **v16/AMND** y el layout propio; no se modificaron estructuras persistentes. Los casos dirigidos de 1.4 prueban Continue, equipo/PC y progreso regional en los escenarios de `BUILD.md`; las garantías de slots, checksum y rechazo seguro de 1.1 permanecen como evidencia previa, sin repetición. `teams[3]` sigue asignado (156 B), no se ha reutilizado. Campañas completas y futuras migraciones entre versiones propias quedan fuera de la aceptación dirigida de 1.4.
+
 # Guardado y compatibilidad — contrato propio v16
 
 ## 1.3 — progreso internacional en partida propia

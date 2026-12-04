@@ -1,6 +1,10 @@
+## Estado vigente de 1.4 — cierre dirigido, 2026-12-04
+
+Los siete casos existentes suman **161/161** en la ROM anterior al texto final del tour. El cambio exclusivamente textual se compiló y se comprobó con `AdventuraTourClosing.lua` **13/13**, `VERDICT` y `case-result` aprobados, más captura legible del texto Johto/Kanto y liberación del control. Ver `BUILD.md` para hashes, comandos y logs. No repetir los siete casos si no cambia su código. El regalo posterior de inicial Johto por Abedul usa `VAR_DEX_UPGRADE_JOHTO_STARTER_STATE` tras la mejora de Pokédex, separado del flujo inicial de Elm. Probar ambas oportunidades juntas durante estabilización de campañas; no bloquea la continuidad inicial comprobada ni autoriza retirar regalos. Centros/whiteout 57/57 son evidencia conservada de 1.2. Permanecen pendientes recorridos completos de campañas, suite general de combate y picos dinámicos globales.
+
 ## 27. Validación
 
-## 1.4 — resultados dirigidos y pendiente tras interrupción
+## Histórico — 1.4 antes del último build
 
 En la ROM 1.4 anterior al último texto del tour: entrada 11/11; Johto/Elm/Mr. Pokémon/Silver 31/31; Kanto/Oak/rival 21/21; capacidad, cancelación, PC lleno, regalo único y Continue Johto 26/26 y Kanto 24/24; retornos/casas/progreso/Continue 35/35; tren magnético 13/13. Casos, logs y precondiciones exactas en `BUILD.md`. La elección regional se hizo mediante profesores y scripts originales; las fixtures no marcaron como superados los sucesos comprobados. Regalos en equipo de un miembro y equipo de seis con PC lleno/reintento están cubiertos; no se recorrieron campañas completas. El solapamiento con el regalo Johto posterior de Abedul permanece sin prueba integral.
 
