@@ -64,11 +64,27 @@ local function gate(x,tag,eg,em)
   F.shot(tag.."_failed")
   return false
 end
+local function menuNo()
+  for _=1,65 do
+    for i=0,S.Task.count-1 do
+      local a=S.gTasks+i*S.Task.stride
+      local fn=F.r32(a+S.Task.func)&0xFFFFFFFE
+      if F.r8(a+S.Task.isActive)~=0 and
+         (fn==S.Task_HandleYesNoInput or fn==S.Task_HandleMultichoiceInput or fn==S.Task_CallYesOrNoCallback) then
+        F.press("Down",2);F.idle(12)
+        if F.mcur()==1 then F.press("A",2);F.idle(45);return true end
+      end
+    end
+    F.press("B",2);F.idle(30)
+  end
+  return false
+end
 F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
   flag(0xDCF);flag(0xDD6);flag(0xA4A);caught(107)
   F.check("controlled Hoenn party",givePartyMon())
+  F.w8(S.gParties+S.Pokemon.level,5) -- disposable fixture remains obedient without Kanto badges
   local original=bytes(S.gParties,100)
   local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)
   F.check("hub fixture prepared",F.warpTo(1,0,0,0,0,0,0,0,0,100,0,"hub_oak"))
@@ -107,5 +123,50 @@ F.run(function()
   F.check("Oak adds starter without replacing Hoenn mon",
     F.r8(S.gPartiesCount)==2 and bytes(S.gParties,100)==original,
     "count="..F.r8(S.gPartiesCount))
+  F.check("decline nickname and complete Oak gift",menuNo())
+  for _=1,120 do
+    if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==3 then break end
+    F.press("B",2);F.idle(35)
+  end
+  F.check("Kanto starter choice consumed once",
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==3)
+  local giftParty=bytes(S.gParties,200)
+  F.press("Start",2);F.idle(60)
+  F.check("save available after Oak gift",F.selectStartIcon(7))
+  for _=1,8 do F.press("A",2);F.idle(90) end
+  F.idle(300)
+  client.reboot_core();F.idle(240)
+  F.check("Continue returns to Oak lab",F.boot(38,true) and F.grp()==38 and F.mapn()==3)
+  F.check("Kanto starter and Hoenn mon persist",
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==3 and F.r8(S.gPartiesCount)==2 and
+    bytes(S.gParties,200)==giftParty)
+  -- Fixture-only lead selection: use Oak's level-5 starter for the tutorial battle.
+  local hoennMon=bytes(S.gParties,100)
+  local regionalMon=bytes(S.gParties+100,100)
+  for i=0,99 do
+    F.w8(S.gParties+i,regionalMon:byte(i+1))
+    F.w8(S.gParties+100+i,hoennMon:byte(i+1))
+  end
+  local originalPid=F.r32(S.gParties+100)
+  local starterPid=F.r32(S.gParties)
+  local fought=false
+  F.check("approach rival trigger after Continue",F.leg(7,7))
+  local rx,ry=F.pos();F.L("before rival step="..rx..","..ry)
+  F.step("Down");F.idle(120)
+  for i=1,900 do
+    if i==200 or i==500 then F.shot("rival_"..i) end
+    if not F.ow() then fought=true end
+    if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==4 and F.ow() then break end
+    if F.reportCrash("oak_rival_battle") then break end
+    F.press(F.ow() and "B" or "A",2);F.idle(14)
+  end
+  local rx2,ry2=F.pos();F.L("after rival loop="..rx2..","..ry2.." scene="..F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2).." ow="..tostring(F.ow()).." outcome="..F.outcome())
+  F.shot("rival_loop_end")
+  F.check("walking out triggers Oak rival battle",fought)
+  F.check("Oak rival battle concludes before exit",
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==4)
+  F.check("battle retains Hoenn mon and regional starter",
+    F.r8(S.gPartiesCount)==2 and F.r32(S.gParties+100)==originalPid and
+    F.r32(S.gParties)==starterPid)
   F.finish()
 end)

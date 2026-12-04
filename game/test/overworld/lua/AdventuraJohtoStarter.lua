@@ -64,6 +64,25 @@ local function gate(x,tag,eg,em)
   F.shot(tag.."_failed")
   return false
 end
+local function menuNo()
+  for _=1,65 do
+    for i=0,S.Task.count-1 do
+      local a=S.gTasks+i*S.Task.stride
+      local fn=F.r32(a+S.Task.func)&0xFFFFFFFE
+      if F.r8(a+S.Task.isActive)~=0 and
+         (fn==S.Task_HandleYesNoInput or fn==S.Task_HandleMultichoiceInput or fn==S.Task_CallYesOrNoCallback) then
+        F.press("Down",2);F.idle(12)
+        if F.mcur()==1 then F.press("A",2);F.idle(45);return true end
+      end
+    end
+    F.press("B",2);F.idle(30)
+  end
+  return false
+end
+local function johtoFlag(id)
+  local a=F.sb3()+S.SaveBlock3.johtoFlags+id//8
+  return F.r8(a)&(1<<(id%8))~=0
+end
 F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
@@ -101,5 +120,76 @@ F.run(function()
   F.check("Elm adds starter without replacing Hoenn mon",
     F.r8(S.gPartiesCount)==2 and bytes(S.gParties,100)==original,
     "count="..F.r8(S.gPartiesCount))
+  F.check("decline nickname and complete gift dialogue",menuNo())
+  drain()
+  F.check("Johto starter chosen once",johtoFlag(0x38))
+  local giftParty=bytes(S.gParties,200)
+  F.press("Start",2);F.idle(60)
+  F.check("save available after Elm gift",F.selectStartIcon(7))
+  for _=1,8 do F.press("A",2);F.idle(90) end
+  F.idle(300)
+  client.reboot_core();F.idle(240)
+  F.check("Continue returns to Elm lab",F.boot(76,true) and F.grp()==76 and F.mapn()==0)
+  F.check("Johto gift and Hoenn mon persist",johtoFlag(0x38) and F.r8(S.gPartiesCount)==2 and bytes(S.gParties,200)==giftParty)
+  F.check("approach Elm after starter",F.leg(6,4))
+  F.face("Up");F.press("A",2);F.idle(80)
+  for _=1,130 do
+    if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x81*2)==2 then break end
+    F.press("B",2);F.idle(35)
+  end
+  F.check("Elm advances real Mr Pokemon errand",
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x81*2)==2)
+  -- Cherrygrove guide tour is an unrelated prerequisite for the house's on-frame scene.
+  F.w16(F.sb3()+S.SaveBlock3.regionVars+0x82*2,1)
+  F.check("reach Mr Pokemon house fixture",
+    F.warpTo(0,9,8,0,0,7,0,0,0,98,7,"mr_pokemon"))
+  for _=1,260 do
+    if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==2 then break end
+    F.press("B",2);F.idle(35)
+  end
+  F.check("Mr Pokemon and Oak's Johto story scene progresses",
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==2 and
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x81*2)==4)
+  drain()
+  local hx,hy=F.pos();F.L("Mr Pokemon house end="..hx..","..hy)
+  F.check("walk to Mr Pokemon house door",F.leg(5,7))
+  F.step("Down");F.idle(160)
+  local tx,ty=F.pos();F.L("after house door="..F.grp().."/"..F.mapn().." at "..tx..","..ty)
+  F.step("Down");F.idle(80)
+  for _=1,130 do
+    if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==3 then break end
+    F.press("B",2);F.idle(35)
+  end
+  F.check("leave Mr Pokemon house into Route30",F.grp()==75 and F.mapn()==3)
+  F.check("Elm's real Route30 call arms Silver's encounter",
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==3)
+  -- Fixture-only lead selection: use Elm's starter for the first rival encounter.
+  local hoennMon=bytes(S.gParties,100)
+  local regionalMon=bytes(S.gParties+100,100)
+  for i=0,99 do
+    F.w8(S.gParties+i,regionalMon:byte(i+1))
+    F.w8(S.gParties+100+i,hoennMon:byte(i+1))
+  end
+  local hoennPid=F.r32(S.gParties+100)
+  local starterPid=F.r32(S.gParties)
+  F.check("Cherrygrove route fixture",
+    F.warpTo(0,7,5,0,0,1,0,0,0,75,1,"cherrygrove"))
+  local cx,cy=F.pos();F.L("Cherrygrove entry="..cx..","..cy)
+  F.check("approach Silver trigger",F.route({{41,11},{55,11}},"silver_approach"))
+  F.step("Right");F.idle(120)
+  local battled=false
+  for i=1,900 do
+    if i==200 or i==500 then F.shot("silver_"..i) end
+    if not F.ow() then battled=true end
+    if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==4 and F.ow() then break end
+    if F.reportCrash("silver_battle") then break end
+    F.press(F.ow() and "B" or "A",2);F.idle(14)
+  end
+  F.check("Silver encounter starts a real battle",battled)
+  F.check("Silver's first scene completes",
+    F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==4)
+  F.check("Silver encounter retains both Pokemon",
+    F.r8(S.gPartiesCount)==2 and F.r32(S.gParties+100)==hoennPid and
+    F.r32(S.gParties)==starterPid)
   F.finish()
 end)

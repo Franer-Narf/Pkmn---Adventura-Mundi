@@ -249,8 +249,8 @@ NewBarkTown_Lab_EventScript_DeclinedStarter::
 NewBarkTown_Lab_EventScript_ChoseStarter::
 	hidemonpic
 	msgbox NewBarkTown_Lab_Text_ChoseStarter, MSGBOX_DEFAULT
-	@ The Hub Pass and the same-region Johto gate keep a party withdrawn at the hub PC, so the party
-	@ can already hold Pokemon here. A full party sends the starter to the PC, and that is still the starter.
+	@ The single global team may already be full. Send the regional starter to the shared PC
+	@ when it has space.
 	@ With the boxes full too nothing is given, so the ball stays on the table for another try.
 	givemon PLAYER_STARTER_SPECIES, 5
 	copyvar VAR_TEMP_6, VAR_RESULT

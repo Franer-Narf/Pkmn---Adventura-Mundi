@@ -1,5 +1,12 @@
 ## 27. Validación
 
+## 1.4 — resultados dirigidos y pendiente tras interrupción
+
+En la ROM 1.4 anterior al último texto del tour: entrada 11/11; Johto/Elm/Mr. Pokémon/Silver 31/31; Kanto/Oak/rival 21/21; capacidad, cancelación, PC lleno, regalo único y Continue Johto 26/26 y Kanto 24/24; retornos/casas/progreso/Continue 35/35; tren magnético 13/13. Casos, logs y precondiciones exactas en `BUILD.md`. La elección regional se hizo mediante profesores y scripts originales; las fixtures no marcaron como superados los sucesos comprobados. Regalos en equipo de un miembro y equipo de seis con PC lleno/reintento están cubiertos; no se recorrieron campañas completas. El solapamiento con el regalo Johto posterior de Abedul permanece sin prueba integral.
+
+Pendiente antes de aceptar 1.4: compilar el cambio posterior de `RegionHub_Text_TourClosing`, comprobar su diálogo y revisar regresiones estrictamente afectadas. Reutilizar resultados 1.2 de centros/whiteout y 1.3 de desbloqueo internacional cuando el código afectado no cambió; no contarlos como nuevos ensayos de 1.4. Campañas completas, suite de combate y picos dinámicos globales siguen fuera de la prueba dirigida. No declarar aprobadas las verificaciones pendientes.
+
+
 ## 1.3 — ejecución dirigida y pendientes de regresión
 
 Resultados finales: C internacional 4/4 (checkpoint previo), masculino hasta Norman 17/17 (previo), femenino hasta Norman 20/20, inicial/primer combate/guardado/Continue 44/44, Abedul/ferri/persistencia 33/33 y cierre de bypass del Frente Batalla 5/5. `HoennInternational.lua` prueba 107 sin Liga, Liga+106, Liga+107, ferry bloqueado y habilitado, flag y equipo tras Continue antes/después de viajar. `HoennStarter.lua` recorre escenas reales, no solo banderas. Ver logs y comandos en `BUILD.md`. Las pruebas de nombres y apariencias ampliadas, recorridos completos de campañas, rutas alternativas postgame exhaustivas, suite de combate y picos dinámicos no se declaran superadas. En 1.4 validar entradas conectadas de Kanto/Johto y viaje desde hub sin eludir la progresión; conservar los resultados 1.3 salvo modificación que los invalide.
