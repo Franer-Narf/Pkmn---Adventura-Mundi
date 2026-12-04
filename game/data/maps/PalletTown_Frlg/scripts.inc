@@ -53,11 +53,11 @@ PalletTown_EventScript_KantoArrival::
 
 @ #195: narration, not MOM -- she has no sprite here. See LittlerootTown_Text_MomNewHome.
 PalletTown_Text_MomNewHome:
-	.string "You've arrived in PALLET TOWN,\n"
+	.string "Welcome to PALLET TOWN,\n"
 	.string "KANTO.\p"
-	.string "Why don't you go see PROF. OAK?\n"
-	.string "He gives new TRAINERS their first\l"
-	.string "POKéMON.$"
+	.string "PROF. OAK is expecting a\n"
+	.string "TRAINER from HOENN. His LAB\l"
+	.string "is just to the east.$"
 
 
 @ Oak approaches player after exiting their house post Elite Four to check if they should receieve the National Dex
@@ -475,12 +475,10 @@ PalletTown_Text_OakDontGoOut::
 	.string "Don't go out!$"
 
 PalletTown_Text_OakGrassUnsafeNeedMon::
-	.string "OAK: It's unsafe!\n"
-	.string "Wild POKéMON live in tall grass!\p"
-	.string "You need your own POKéMON for\n"
-	.string "your protection.\p"
-	.string "I know!\n"
-	.string "Here, come with me!$"
+	.string "OAK: Wait, {PLAYER}!\n"
+	.string "PROF. BIRCH told me about you.\p"
+	.string "I have a KANTO POKéMON for\n"
+	.string "your travels. Come to my LAB!$"
 
 PalletTown_Text_RaisingMonsToo::
 	.string "I'm raising POKéMON, too.\p"
@@ -496,7 +494,7 @@ PalletTown_Text_OakPokemonResearchLab::
 	.string "OAK POKéMON RESEARCH LAB$"
 
 PalletTown_Text_PlayersHouse::
-	.string "{PLAYER}'s house$"
+	.string "Visitors' house$"
 
 PalletTown_Text_RivalsHouse::
 	.string "{RIVAL}'s house$"

@@ -4,7 +4,7 @@
 
 La fuente funcional normativa es [DESIGN_MASTER.md](v3.3/DESIGN_MASTER.md), con sus 32 extractos en [INDEX.md](v3.3/INDEX.md). [REQUIREMENTS.md](v3.3/REQUIREMENTS.md) conserva RF-01–RF-37 y [TRACEABILITY.md](v3.3/TRACEABILITY.md) los vincula con los bloques; [DECISIONS.md](DECISIONS.md) registra decisiones posteriores aprobadas y pendientes. **Este roadmap es la secuencia técnica, las dependencias y los criterios de aceptación; no altera el diseño ni concede autorización para implementar.** [AGENTS.md](../../AGENTS.md) fija las instrucciones permanentes. Los informes técnicos son evidencia de ejecución.
 
-Estado al 2026-12-03: 1.0–1.3 **completadas**; próximo paso 1.4 **pendiente de autorización expresa, no iniciado**. Ninguna fase 2–10 está autorizada por esta consolidación. Trabajar solo en `main`, por cambios pequeños y verificables, con partidas propias desechables, build y pruebas pertinentes tras cambios funcionales. No repetir pruebas aprobadas sin cambio que invalide su evidencia. Guardado propio v16/AMND; sin compatibilidad ni migraciones de Pokémon World. La cobertura RF indica **planificación**, no funcionamiento probado.
+Estado al 2026-12-04: 1.0–1.3 **completadas**; 1.4 **autorizada y en ejecución, todavía no validada**. Ninguna fase 2–10 está autorizada por esta consolidación. Trabajar solo en `main`, por cambios pequeños y verificables, con partidas propias desechables, build y pruebas pertinentes tras cambios funcionales. No repetir pruebas aprobadas sin cambio que invalide su evidencia. Guardado propio v16/AMND; sin compatibilidad ni migraciones de Pokémon World. La cobertura RF indica **planificación**, no funcionamiento probado.
 
 ## Fases y dependencias
 
@@ -32,9 +32,9 @@ RF-02 (Arceus), RF-03 (tres campañas), RF-04 (equipo global) y RF-19 (tres regi
 | 1.1 Contrato de guardado propio | Completada, `adventura-1.1-stable` | Formato v16/AMND, integridad, rechazo seguro y fixture propia; sin migración original. |
 | 1.2 Equipo global persistente | Completada, `adventura-1.2-stable` | Un equipo/PC global, viajes, guardado y retornos dirigidos. `teams[3]` sigue ocupado; 0 B liberados acreditados. |
 | 1.3 Inicio Hoenn y desbloqueo | Completada, `adventura-1.3-stable` | Inicio original, Liga+107/214 capturas, Abedul, ferri y persistencia dirigidos; límites en `PROJECT_STATUS.md`. |
-| **1.4 Conexión Johto/Kanto** | **Pendiente de autorización; no iniciada** | Requiere 1.1–1.3. Conectar ambas campañas sin introducciones familiares redundantes, conservar equipo y progresos, permitir iniciales conforme a v3.3 y validar viajes, reinicio/Continue, retornos y rutas alternativas. |
+| **1.4 Conexión Johto/Kanto** | **Autorizada y en ejecución; no validada** | Requiere 1.1–1.3. Conectar ambas campañas sin introducciones familiares redundantes, conservar equipo y progresos, permitir iniciales conforme a v3.3 y validar viajes, reinicio/Continue, retornos y rutas alternativas. |
 
-Cuando se autorice 1.4, dividirla en comprobaciones pequeñas: (1) inventario acotado de scripts de primera entrada y rutas de viaje; (2) conexión de Johto y su inicial sin reiniciar identidad/familia; (3) conexión de Kanto y su inicial bajo la misma regla; (4) regresión de viajes y guardado en ambos sentidos, progreso separado y ausencia de pérdida/duplicación. Cada cambio funcional exige ROM y pruebas dirigidas. La validación completa de las campañas sigue siendo de fase 10 e intervención humana; no se declara superada por pruebas de entrada.
+Para la 1.4 autorizada, dividirla en comprobaciones pequeñas: (1) inventario acotado de scripts de primera entrada y rutas de viaje; (2) conexión de Johto y su inicial sin reiniciar identidad/familia; (3) conexión de Kanto y su inicial bajo la misma regla; (4) regresión de viajes y guardado en ambos sentidos, progreso separado y ausencia de pérdida/duplicación. Cada cambio funcional exige ROM y pruebas dirigidas. La validación completa de las campañas sigue siendo de fase 10 e intervención humana; no se declara superada por pruebas de entrada.
 
 ## Cobertura de requisitos y decisiones pendientes
 

@@ -23,10 +23,10 @@ NewBarkTown_EventScript_JohtoArrival::
 
 @ #195: narration, not MOM -- she has no sprite here. See LittlerootTown_Text_MomNewHome.
 NewBarkTown_Text_MomNewHome:
-	.string "You've arrived in NEW BARK TOWN,\n"
+	.string "Welcome to NEW BARK TOWN,\n"
 	.string "JOHTO.\p"
-	.string "PROF. ELM next door is looking for\n"
-	.string "you - go see him about a POKéMON.$"
+	.string "PROF. ELM is expecting the\n"
+	.string "TRAINER from HOENN at his LAB.$"
 
 
 NewBarkTown_EventScript_ElmCallAfterLeague::
@@ -245,12 +245,12 @@ NewBarkTown_Text_LassState3:
 
 NewBarkTown_Text_LassState4:
 	.string "Hi, {PLAYER}! Leaving again?\p"
-	.string "You should tell your mom if\n"
-	.string "you are leaving.$"
+	.string "PROF. ELM may have more news\n"
+	.string "before you go.$"
 
 NewBarkTown_Text_LassState5:
-	.string "Visit your mom now and then\n"
-	.string "to let her know how you're doing.$"
+	.string "Visit PROF. ELM now and then\n"
+	.string "to share your discoveries.$"
 
 NewBarkTown_Text_Silver1:
 	.string ". . .\p"
@@ -274,7 +274,7 @@ NewBarkTown_EventScript_ElmsHouseMailbox::
 	end
 
 NewBarkTown_Text_PlayersHouse:
-	.string "{PLAYER}'S HOUSE$"
+	.string "VISITORS' HOUSE$"
 
 NewBarkTown_Text_ElmsHouse:
 	.string "PROF.ELM'S HOUSE$"

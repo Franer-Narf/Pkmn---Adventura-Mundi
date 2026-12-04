@@ -39,7 +39,7 @@ NewBarkTown_PlayersHouse_2F_Script_ClockSetupTrigger2::
 	end
 
 NewBarkTown_PlayersHouse_2F_Script_ClockAlreadySet::
-	setvar VAR_NEWBARK_TOWN_STATE, 1
+	@ The Hoenn clock is already set; do not arm the old Johto family introduction.
 	releaseall
 	end
 

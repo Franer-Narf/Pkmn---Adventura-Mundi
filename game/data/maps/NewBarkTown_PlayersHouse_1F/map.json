@@ -15,7 +15,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_NEW_BARK_MOM",
-      "graphics_id": "OBJ_EVENT_GFX_MOM",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
       "x": 2,
       "y": 2,
       "elevation": 0,
