@@ -1,6 +1,14 @@
-# Estado del proyecto — subtarea 1.3 completada
+# Estado del proyecto — subtarea 1.4 en ejecución
 
-## Estado vigente — consolidación del roadmap rector, 2026-12-03
+## Estado vigente — 1.4 autorizada, 2026-12-04
+
+El usuario autorizó exclusivamente conectar Johto y Kanto. Base limpia `main` en `a2b95031126671162be1ff7a3f0e4bc58f6430b5` / `adventura-roadmap-v3.3-consolidated`; última ROM funcional validada de 1.3, sin build 1.4 todavía. Se conserva v16/AMND, equipo global y desbloqueo Hoenn 107/214. Primera acción: inventario acotado de entradas, profesores, iniciales y rutas; después cambios pequeños y pruebas dirigidas. **1.4 en ejecución, aún no validada**. No iniciar Fase 2.
+
+**Checkpoint de validación inicial:** llegada del hub directa a New Bark y Pallet, sin pasar por las habitaciones familiares; alojamientos de visitantes y diálogos activos del hub adaptados. Build incremental `make modern -j8` código 0, log `phase1-4-build-entry-v1.log`, ROM SHA-256 `9b1416b5fe3587c4cc435e2582ac56d4147422a6d5e5307e85e5c583af027116`, ELF `04e3a492c2bd276562b36dc4bfd781faf87d393338de73528f50a8c06123ac90`, mapa `a73d364c560ebd000e09fc1e6d080f6239902696dfe9da8406ae9e6d6764a022`; ROM enlazada 23.323.296 B, EWRAM 239.468 B, IWRAM 28.212 B. Bundle local `game/.cache/phase1-4-entry-bundle`. Lua `AdventuraRegionalEntry` 11/11, `AdventuraJohtoStarter` 14/14 y `AdventuraKantoStarter` 12/12, con `VERDICT` y `case-result` aprobados. Pruebas iniciales diagnosticaron dos offsets incorrectos de fixture; los logs fallidos se conservaron. No se repitieron 1.1–1.3.
+
+**Pendiente imprescindible:** regalos con seis Pokémon y PC lleno, cancelación/reintento/entrega única, completar escenas y combates argumentales, retornos reales e introducción incompleta, guardado/Continue y progreso regional. Scripts de Abedul de regalo Johto postgame se conservan; evaluar solapamiento sin quitar oportunidades. v16/AMND y `teams[3]` sin cambios. No declarar 1.4 completada. El estado de cierre anterior queda histórico debajo.
+
+## Histórico — consolidación del roadmap rector, 2026-12-03
 
 Sesión **exclusivamente documental**. La norma v3.3 y decisiones posteriores aprobadas permanecen intactas. `ROADMAP.md` vivo es ahora el plan rector con fases 0–10, dependencias, aceptación y cobertura RF-01–RF-37; `DECISIONS.md` clasifica pendientes por fase. `AGENTS.md` explicita la autoridad de maestro/requisitos/decisiones/trazabilidad/roadmap. **1.0–1.3 completadas; 1.4 es la siguiente subtarea pendiente de autorización, no iniciada ni autorizada.** No hay código funcional, build ni pruebas funcionales nuevos; el último build válido y sus hashes siguen en el bloque de cierre 1.3 y `BUILD.md`. Las entradas históricas inferiores no son instrucciones vigentes.
 

@@ -1,5 +1,11 @@
 # Compilación y validación de referencia — Fase 0
 
+## 1.4 — build y pruebas iniciales WIP, 2026-12-04
+
+Desde `game/`: `make modern -j8 > docs/personal-edition/phase1-4-build-entry-v1.log 2>&1` pasó, código 0; advertencias heredadas de waitstate, sin `make clean` ni Makefile temporal. ROM enlazada 23.323.296 B (69,51 %), EWRAM 239.468 B (91,35 %), IWRAM 28.212 B (86,10 %). SHA-256 ROM `9b1416b5fe3587c4cc435e2582ac56d4147422a6d5e5307e85e5c583af027116`; ELF `04e3a492c2bd276562b36dc4bfd781faf87d393338de73528f50a8c06123ac90`; mapa `a73d364c560ebd000e09fc1e6d080f6239902696dfe9da8406ae9e6d6764a022`. Bundle: `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase1-4-entry-bundle`.
+
+Ejecutar caso dirigido: `python3 test/overworld/NativeRunner.py run --bundle .cache/phase1-4-entry-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/RESULTADO test/overworld/lua/CASO.lua > docs/personal-edition/RESULTADO.log 2>&1`. Resultados finales hasta ahora: `AdventuraRegionalEntry.lua` 11/11 (`phase1-4-entry-v3.log`), `AdventuraJohtoStarter.lua` 14/14 (`phase1-4-johto-starter-v3.log`), `AdventuraKantoStarter.lua` 12/12 (`phase1-4-kanto-starter-v6.log`). Veredictos Lua y `case-result` aprobados; el runner puede salir 0 con fallo de caso. Logs de diagnósticos v1/v2 y Kanto v1–v5 conservados; sus fallos de fixture/offset no cuentan como prueba superada. El resto de criterios de 1.4 permanece pendiente en `PROJECT_STATUS.md`.
+
 ## Subtarea 1.3 — build final y validaciones dirigidas, 2026-12-03
 
 Desde `/home/nc-0310/Proyectos/Pkmn-Adventura-Mundi/game`, `make modern -j8 > docs/personal-edition/phase1-3-build-frontier-gate.log 2>&1` pasó (código 0; waitstate heredados). Nuevo bundle local `.cache/phase1-3-frontier-bundle`, construido con `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase1-3-frontier-bundle`. ROM enlazada 23.323.568 B; EWRAM 239.468 B; IWRAM 28.212 B. SHA-256 ROM `33d8178573bda63830377e3f5f8091f3cd3e9deb7f78e0b2c4a454c62ef385fb`, ELF `00fbdff35c624c7b57fad76751b7d78c8ffafdb4c1c5c76a045312c13c0a76e1`, mapa `76b3a60971078acb1d8da15f3e8831f0a7cf0156aa7e90d2e4ab8906e7b71404`. El archivo ROM está rellenado a 32 MiB. No hubo cambio de Makefile ni `make clean`.

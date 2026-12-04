@@ -23,13 +23,14 @@ NewBarkTown_PlayersHouse_1F_SetMomStandingAtTable::
 NewBarkTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
-	goto_if_set FLAG_MOM_VISITED, NewBarkTown_PlayersHouse_1F_EventScript_Mom_Regular
-	goto_if_set FLAG_JOHTO_ADVENTURE_STARTED, NewBarkTown_PlayersHouse_1F_MomEventScript_GoodLuck
-	msgbox NewBarkTown_PlayersHouse_1F_Text_MomHurryUpElmIsWaiting, MSGBOX_DEFAULT
-	applymovement LOCALID_MOM, NewBarkTown_PlayersHouse_1F_MovementFaceLeft
-	waitmovement 0
+	msgbox NewBarkTown_PlayersHouse_1F_Text_VisitorHost, MSGBOX_DEFAULT
 	release
 	end
+
+NewBarkTown_PlayersHouse_1F_Text_VisitorHost:
+	.string "Welcome, TRAINER from HOENN!\n"
+	.string "You can rest here while visiting\l"
+	.string "JOHTO. PROF. ELM is nearby.$"
 
 NewBarkTown_PlayersHouse_1F_EventScript_MomsFriend::
 	lock
@@ -55,17 +56,16 @@ NewBarkTown_PlayersHouse_1F_EventScript_Mom_Regular::
 	end
 
 NewBarkTown_PlayersHouse_1F_EventScript_MomsIntroTrigger1::
+	@ A pre-1.4 own save may still have the clock state armed. Skip the redundant family scene.
 	lock
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_PlayersHouse_1F_PlayerIntroMovement1
-	waitmovement 0
-	goto NewBarkTown_PlayersHouse_1F_EventScript_MomsIntro
+	setvar VAR_NEWBARK_TOWN_STATE, 2
+	release
 	end
 
 NewBarkTown_PlayersHouse_1F_EventScript_MomsIntroTrigger2::
 	lock
-	applymovement OBJ_EVENT_ID_PLAYER, NewBarkTown_PlayersHouse_1F_PlayerIntroMovement2
-	waitmovement 0
-	goto NewBarkTown_PlayersHouse_1F_EventScript_MomsIntro
+	setvar VAR_NEWBARK_TOWN_STATE, 2
+	release
 	end
 
 

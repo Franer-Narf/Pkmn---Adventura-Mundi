@@ -4,15 +4,14 @@ PalletTown_PlayersHouse_1F_Frlg_MapScripts::
 PalletTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
-	goto_if_set FLAG_BEAT_RIVAL_IN_OAKS_LAB, PalletTown_PlayersHouse_1F_EventScript_MomHeal
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale
-	call_if_eq VAR_RESULT, FEMALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouFemale
-	closemessage
-	applymovement LOCALID_PLAYERS_HOUSE_1F_MOM, Common_Movement_FaceOriginalDirection
-	waitmovement 0
+	msgbox PalletTown_PlayersHouse_1F_Text_VisitorHost, MSGBOX_DEFAULT
 	release
 	end
+
+PalletTown_PlayersHouse_1F_Text_VisitorHost::
+	.string "Welcome to PALLET TOWN.\p"
+	.string "Visitors may rest here.\n"
+	.string "PROF. OAK'S LAB is nearby.$"
 
 PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale::
 	msgbox PalletTown_PlayersHouse_1F_Text_AllBoysLeaveOakLookingForYou

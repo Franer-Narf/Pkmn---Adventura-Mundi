@@ -126,7 +126,7 @@ RegionHub_EventScript_AttendantKantoBoard::
 	goto_if_eq VAR_RESULT, 1, RegionHub_EventScript_ReturnKanto
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, RegionHub_EventScript_ReturnToOaksLab
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, RegionHub_EventScript_ReturnToOaksLab
-	warp MAP_PALLET_TOWN_PLAYERS_HOUSE_2F, 6, 6
+	warp MAP_PALLET_TOWN, 12, 8
 	waitstate
 	release
 	end
@@ -171,7 +171,7 @@ RegionHub_EventScript_AttendantJohtoBoard::
 	callnative RegionHub_ScrTargetHasFirstBadge
 	closemessage
 	goto_if_eq VAR_RESULT, 1, RegionHub_EventScript_ReturnJohto
-	warp MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F, 1
+	warp MAP_NEW_BARK_TOWN, 10, 11
 	waitstate
 	release
 	end
@@ -385,10 +385,8 @@ RegionHub_EventScript_HubPassBagFull::
 @ decision that does not actually matter. The question goes LAST so it sits above the YES/NO box.
 RegionHub_Text_TravelKanto:
 	.string "This gate is bound for KANTO.\p"
-	.string "Your current team will be sent to\n"
-	.string "the PC BOXES when you switch\l"
-	.string "regions, and any MAIL they hold\l"
-	.string "moves to your PC mailbox.\p"
+	.string "Your current team and their MAIL\n"
+	.string "travel with you unchanged.\p"
 	.string "POKéMON you withdraw here obey\n"
 	.string "your KANTO badges, not the ones\l"
 	.string "you earned in other regions.\p"
@@ -398,10 +396,8 @@ RegionHub_Text_TravelKanto:
 
 RegionHub_Text_TravelJohto:
 	.string "This gate is bound for JOHTO.\p"
-	.string "Your current team will be sent to\n"
-	.string "the PC BOXES when you switch\l"
-	.string "regions, and any MAIL they hold\l"
-	.string "moves to your PC mailbox.\p"
+	.string "Your current team and their MAIL\n"
+	.string "travel with you unchanged.\p"
 	.string "POKéMON you withdraw here obey\n"
 	.string "your JOHTO badges, not the ones\l"
 	.string "you earned in other regions.\p"
@@ -411,10 +407,8 @@ RegionHub_Text_TravelJohto:
 
 RegionHub_Text_TravelHoenn:
 	.string "This gate is bound for HOENN.\p"
-	.string "Your current team will be sent to\n"
-	.string "the PC BOXES when you switch\l"
-	.string "regions, and any MAIL they hold\l"
-	.string "moves to your PC mailbox.\p"
+	.string "Your current team and their MAIL\n"
+	.string "travel with you unchanged.\p"
 	.string "POKéMON you withdraw here obey\n"
 	.string "your HOENN badges, not the ones\l"
 	.string "you earned in other regions.\p"
@@ -423,12 +417,9 @@ RegionHub_Text_TravelHoenn:
 	.string "Travel to HOENN?$"
 
 RegionHub_Text_TravelNoRoom:
-	.string "Hold on - your PC BOXES or PC\n"
-	.string "mailbox can't take your whole\l"
-	.string "team right now.\p"
-	.string "Make some room, then come see\n"
-	.string "me again and we'll get you\l"
-	.string "boarded.$"
+	.string "The journey cannot begin yet.\p"
+	.string "Please check your team and try\n"
+	.string "again.$"
 
 @ Same-region round trips (RegionHub_ScrTargetIsCurrent): no boxing happens, so no warning.
 RegionHub_Text_TravelKantoSame:
@@ -1682,8 +1673,8 @@ RegionHub_Text_TourOffer:
 	.string "I'm the CHARM CURATOR. I've watched\n"
 	.string "every TRAINER who ever passed\l"
 	.string "through this hall.\p"
-	.string "Shall I show you around before you\n"
-	.string "choose a region?$"
+	.string "Shall I show you around before\n"
+	.string "you continue your journey?$"
 
 RegionHub_Text_TourDeclined:
 	.string "Of course. You'll find your way.\p"
@@ -1700,21 +1691,18 @@ RegionHub_Text_TourHoenn:
 RegionHub_Text_TourJohto:
 	.string "JOHTO, through this one.\p"
 	.string "Two things every traveler must know.\p"
-	.string "Your team is sent to the PC BOXES\n"
-	.string "whenever you switch regions. The\l"
-	.string "BOXES are shared, so nothing is\l"
-	.string "ever lost.\p"
+	.string "Your team stays with you when\n"
+	.string "you switch regions. The PC BOXES\l"
+	.string "are shared across all three.\p"
 	.string "And BADGES count per region. A\n"
 	.string "POKéMON obeys the BADGES of the\l"
 	.string "region you're standing in.$"
 
 RegionHub_Text_TourKanto:
 	.string "And KANTO.\p"
-	.string "If you're asking me where to\n"
-	.string "begin - begin here.\p"
-	.string "KANTO is the gentlest road of the\n"
-	.string "three, and its GYM LEADERS will\l"
-	.string "teach you the game properly.$"
+	.string "Your journey began in HOENN.\p"
+	.string "KANTO offers another campaign,\n"
+	.string "with PROF. OAK and its own GYMS.$"
 
 RegionHub_Text_TourFrontier:
 	.string "This gate stays shut for now.\p"
