@@ -1,4 +1,5 @@
 #include "global.h"
+#include "play_time.h"
 #include "reset_rtc_screen.h"
 #include "event_data.h"
 #include "fake_rtc.h"
@@ -679,10 +680,10 @@ static void Task_ShowResetRtcPrompt(u8 taskId)
             WIN_TIME,
             0,
             49,
-            gSaveBlock2Ptr->lastBerryTreeUpdate.days,
-            gSaveBlock2Ptr->lastBerryTreeUpdate.hours,
-            gSaveBlock2Ptr->lastBerryTreeUpdate.minutes,
-            gSaveBlock2Ptr->lastBerryTreeUpdate.seconds);
+            gLocalTime.days,
+            gLocalTime.hours,
+            gLocalTime.minutes,
+            gLocalTime.seconds);
 
         ShowMessage(gText_ResetRTCConfirmCancel);
         CopyWindowToVram(WIN_TIME, COPYWIN_GFX);
@@ -754,7 +755,7 @@ static void Task_ResetRtcScreen(u8 taskId)
         {
             ClearStdWindowAndFrameToTransparent(WIN_TIME, FALSE);
             ShowMessage(gText_PleaseResetTime);
-            gLocalTime = gSaveBlock2Ptr->lastBerryTreeUpdate;
+            RtcCalcLocalTime();
             tSubTaskId = CreateTask(Task_ResetRtc_Init, 80);
             tState = MAINSTATE_WAIT_SET_TIME;
         }
@@ -778,7 +779,7 @@ static void Task_ResetRtcScreen(u8 taskId)
                     gLocalTime.hours,
                     gLocalTime.minutes,
                     gLocalTime.seconds);
-                gSaveBlock2Ptr->lastBerryTreeUpdate = gLocalTime;
+                gSaveBlock2Ptr->adventuraLastBerryMinute = AdventuraTime_GetElapsedSeconds() / 60;
                 VarSet(VAR_DAYS, gLocalTime.days);
                 DisableResetRTC();
                 ShowMessage(gText_ClockHasBeenReset);

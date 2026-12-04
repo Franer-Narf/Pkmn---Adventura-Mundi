@@ -1989,84 +1989,22 @@ const struct BlendSettings gTimeOfDayBlend[] =
 };
 
 #define DEFAULT_WEIGHT 256
-#define TIME_BLEND_WEIGHT(begin, end) (DEFAULT_WEIGHT - SAFE_DIV((DEFAULT_WEIGHT * ((hours - begin) * MINUTES_PER_HOUR + minutes)), ((end - begin) * MINUTES_PER_HOUR)))
-
-#define MORNING_HOUR_MIDDLE (MORNING_HOUR_BEGIN + ((MORNING_HOUR_END - MORNING_HOUR_BEGIN) / 2))
 
 void UpdateTimeOfDay(bool32 updateBlend)
 {
-    s32 hours, minutes;
+    // One 30-minute play-time cycle: 20 minutes day, then 10 minutes night.
+    // Called only by the existing overworld update path, never from battle.
     RtcCalcLocalTime();
-    hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
-    minutes = sHoursOverride ? 0 : gLocalTime.minutes;
-
-    if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
+    gTimeOfDay = (sHoursOverride ? IsBetweenHours(sHoursOverride, 6, 20) : AdventuraTime_IsDay()) ? TIME_DAY : TIME_NIGHT;
+    if (updateBlend)
     {
-        if (updateBlend)
-        {
-            gTimeBlend.startBlend = gTimeOfDayBlend[TIME_NIGHT];
-            gTimeBlend.endBlend = gTimeOfDayBlend[TIME_MORNING];
-            gTimeBlend.weight = TIME_BLEND_WEIGHT(MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE);
-            gTimeBlend.altWeight = (DEFAULT_WEIGHT - gTimeBlend.weight) / 2;
-        }
-        gTimeOfDay = TIME_MORNING;
-    }
-    else if (IsBetweenHours(hours, MORNING_HOUR_MIDDLE, MORNING_HOUR_END)) // morning->day
-    {
-        if (updateBlend)
-        {
-            gTimeBlend.startBlend = gTimeOfDayBlend[TIME_MORNING];
-            gTimeBlend.endBlend = gTimeOfDayBlend[TIME_DAY];
-            gTimeBlend.weight = TIME_BLEND_WEIGHT(MORNING_HOUR_MIDDLE, MORNING_HOUR_END);
-            gTimeBlend.altWeight = (DEFAULT_WEIGHT - gTimeBlend.weight) / 2 + (DEFAULT_WEIGHT / 2);
-        }
-        gTimeOfDay = TIME_MORNING;
-    }
-    else if (IsBetweenHours(hours, EVENING_HOUR_BEGIN, EVENING_HOUR_END)) // evening
-    {
-        if (updateBlend)
-        {
-            gTimeBlend.startBlend = gTimeOfDayBlend[TIME_DAY];
-            gTimeBlend.endBlend = gTimeOfDayBlend[TIME_EVENING];
-            gTimeBlend.weight = TIME_BLEND_WEIGHT(EVENING_HOUR_BEGIN, EVENING_HOUR_END);
-            gTimeBlend.altWeight = gTimeBlend.weight / 2 + (DEFAULT_WEIGHT / 2);
-        }
-        gTimeOfDay = TIME_EVENING;
-    }
-    else if (IsBetweenHours(hours, NIGHT_HOUR_BEGIN, NIGHT_HOUR_BEGIN + 1)) // evening->night
-    {
-        if (updateBlend)
-        {
-            gTimeBlend.startBlend = gTimeOfDayBlend[TIME_EVENING];
-            gTimeBlend.endBlend = gTimeOfDayBlend[TIME_NIGHT];
-            gTimeBlend.weight = TIME_BLEND_WEIGHT(NIGHT_HOUR_BEGIN, NIGHT_HOUR_BEGIN + 1);
-            gTimeBlend.altWeight = gTimeBlend.weight / 2;
-        }
-        gTimeOfDay = TIME_NIGHT;
-    }
-    else if (IsBetweenHours(hours, NIGHT_HOUR_BEGIN, NIGHT_HOUR_END)) // night
-    {
-        if (updateBlend)
-        {
-            gTimeBlend.weight = DEFAULT_WEIGHT;
-            gTimeBlend.altWeight = 0;
-            gTimeBlend.startBlend = gTimeBlend.endBlend = gTimeOfDayBlend[TIME_NIGHT];
-        }
-        gTimeOfDay = TIME_NIGHT;
-    }
-    else // day
-    {
-        if (updateBlend)
-        {
-            gTimeBlend.weight = gTimeBlend.altWeight = DEFAULT_WEIGHT;
-            gTimeBlend.startBlend = gTimeBlend.endBlend = gTimeOfDayBlend[TIME_DAY];
-        }
-        gTimeOfDay = TIME_DAY;
+        gTimeBlend.startBlend = gTimeOfDayBlend[gTimeOfDay];
+        gTimeBlend.endBlend = gTimeOfDayBlend[gTimeOfDay];
+        gTimeBlend.weight = DEFAULT_WEIGHT;
+        gTimeBlend.altWeight = 0;
     }
 }
 
-#undef MORNING_HOUR_MIDDLE
-#undef TIME_BLEND_WEIGHT
 #undef DEFAULT_WEIGHT
 
 // Whether a map type is naturally lit/outside

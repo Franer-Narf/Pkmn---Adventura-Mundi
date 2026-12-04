@@ -1,6 +1,7 @@
 #include "global.h"
 #include "berry.h"
 #include "clock.h"
+#include "play_time.h"
 #include "dewford_trend.h"
 #include "event_data.h"
 #include "field_specials.h"
@@ -24,8 +25,8 @@ void InitTimeBasedEvents(void)
 {
     FlagSet(FLAG_SYS_CLOCK_SET);
     RtcCalcLocalTime();
-    gSaveBlock2Ptr->lastBerryTreeUpdate = gLocalTime;
-    VarSet(VAR_DAYS, gLocalTime.days);
+    gSaveBlock2Ptr->adventuraLastBerryMinute = AdventuraTime_GetElapsedSeconds() / 60;
+    VarSet(VAR_DAYS, (u16)AdventuraTime_GetDay());
 }
 
 void DoTimeBasedEvents(void)
@@ -47,10 +48,11 @@ static void UpdatePerDay(struct Time *localTime)
 {
     u16 *days = GetVarPointer(VAR_DAYS);
     u16 daysSince;
+    u16 currentDay = (u16)AdventuraTime_GetDay();
 
-    if (*days != localTime->days && *days <= localTime->days)
+    if (*days != currentDay)
     {
-        daysSince = localTime->days - *days;
+        daysSince = currentDay - *days;
         ClearDailyFlags();
         UpdateDailySeed();
         UpdateDewfordTrendPerDay(daysSince);
@@ -65,24 +67,21 @@ static void UpdatePerDay(struct Time *localTime)
         SetRandomLotteryNumber(daysSince);
         UpdateDaysPassedSinceFormChange(daysSince);
         DailyResetApricornTrees();
-        *days = localTime->days;
+        *days = currentDay;
     }
 }
 
 static void UpdatePerMinute(struct Time *localTime)
 {
-    struct Time difference;
-    int minutes;
+    u32 now = AdventuraTime_GetElapsedSeconds() / 60;
+    u32 elapsed = now - gSaveBlock2Ptr->adventuraLastBerryMinute;
 
-    CalcTimeDifference(&difference, &gSaveBlock2Ptr->lastBerryTreeUpdate, localTime);
-    minutes = 24 * 60 * difference.days + 60 * difference.hours + difference.minutes;
-    if (minutes != 0)
+    // Berry growth keeps its original minute-of-play pacing. The virtual day
+    // governs daily events, not a 48x acceleration of existing crops.
+    if (elapsed != 0)
     {
-        if (minutes >= 0)
-        {
-            BerryTreeTimeUpdate(minutes);
-            gSaveBlock2Ptr->lastBerryTreeUpdate = *localTime;
-        }
+        BerryTreeTimeUpdate(elapsed > 0x7FFFFFFF ? 0x7FFFFFFF : elapsed);
+        gSaveBlock2Ptr->adventuraLastBerryMinute = now;
     }
 }
 

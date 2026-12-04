@@ -1,3 +1,11 @@
+## 2.1 — pruebas dirigidas realizadas; aceptación WIP, 2026-12-04
+
+ABI 53/53, `SavePatch --check`, build incremental, partida nueva, fixture propia v16 anterior, fixture rica, guardado/Continue, ausencia de avance offline, independencia del RTC, límites 20/30 min, combate, escena inicial, continuidad entre tres regiones, reajustes sucesivos 998→620, día 65535→0, no repetición del evento diario y conservación de slot anterior íntegro tras corrupción reciente: aprobados en los casos y ROM identificados en `BUILD.md`. La transición del TM semanal ya reclamado se probó con fixture propia desechable. El contador visible conserva el ciclo; el día u64 debe emplearse para consumidores nuevos. Los registros heredados `VAR_DAYS` y temporizadores de fans/TM son vistas u16 modulares; verificar cualquier consumidor nuevo con su propio marcador antes de conceder recompensas. Cultivos conservan minuto real jugado; banco, torneos, clima y paletas nuevas quedan fuera de 2.1. No se probaron campañas completas, suite general de combate ni picos dinámicos globales.
+
+**Pendiente imprescindible:** fixture de 65.536 días virtuales sin `DoTimeBasedEvents`, corrección del registro diario en u32 y repetición de ABI, build, guardar/Continue y recuperación afectados. Ver `PROJECT_STATUS.md`.
+
+## Histórico — plan previo de 2.1
+
 ## 2.1 — pruebas pendientes; ninguna ejecutada
 
 Antes de aceptar el servicio: ABI y fixture propia v16 anterior; fuente independiente del RTC, 30 min/día, día 20 y noche 10, fronteras exactas, continuidad regional, combate y escenas, guardado/Continue sin avance offline, reajuste 998→620 y múltiples reajustes, no duplicación diaria, consumidores heredados de horas visibles, eventos diferidos a contexto seguro, límite de desbordamiento y memoria estática. Usar fixtures de tiempo controladas; no esperar horas reales. No se han ejecutado build ni pruebas 2.1. Mantener evidencia de Fase 1 sin repetirla.

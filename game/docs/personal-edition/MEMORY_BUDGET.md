@@ -1,3 +1,7 @@
+## 2.1 — medición estática final, 2026-12-04
+
+ROM enlazada **23.323.080/33.554.432 B (69,51 %)**, EWRAM **239.468/262.144 B (91,35 %)**, IWRAM **28.204/32.768 B (86,07 %)**; log y hashes en `BUILD.md`. Diferencia frente a 1.4: ROM −224 B, EWRAM 0 B, IWRAM −8 B. SaveBlock1 **14.752 B**, SaveBlock2 **3.888 B** y margen sectorial **80 B**, SaveBlock3 **1.408 B**, PokemonStorage **34.144 B**: sonda ABI 53/53 y asserts del build. Se reutilizan 18 B ya ocupados de SaveBlock2 sin ampliar estructura: marcador 2 B en 0x96, acumulador 8 B en 0x98, último minuto de bayas 4 B en 0xA0; 4 B reservados en 0xA4. No se liberaron ni reasignaron los 156 B de `teams[3]`; no se consumió margen sectorial. Picos globales dinámicos no medidos; la sonda parcial histórica de heap no equivale a pico global.
+
 ## 1.4 — medición estática final, 2026-12-04
 
 ROM enlazada **23.323.304/33.554.432 B (69,51 %)**, EWRAM **239.468/262.144 B (91,35 %)**, IWRAM **28.212/32.768 B (86,10 %)**. ROM +8 B frente al build 1.4 de entrada; RAM sin cambio. ROM en disco rellena a 32 MiB. Log y hashes en `BUILD.md`. Sin cambio de estructuras persistentes: ABI 1.1 de SaveBlock1 14.752 B, SaveBlock2 3.888 B (**80 B de margen sectorial**), SaveBlock3 1.408 B y PokemonStorage 34.144 B se reutiliza sin nueva sonda. `RegionalTravelSave.teams[3]` 156 B ocupados; **0 B liberados**. Picos dinámicos globales no medidos.

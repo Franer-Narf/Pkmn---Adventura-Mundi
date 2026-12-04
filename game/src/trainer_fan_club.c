@@ -1,4 +1,5 @@
 #include "global.h"
+#include "play_time.h"
 #include "battle.h"
 #include "event_data.h"
 #include "event_scripts.h"
@@ -53,7 +54,7 @@ static void TryLoseFansFromPlayTimeAfterLinkBattle(struct TrainerFanClub *fanClu
     if (DidPlayerGetFirstFans(fanClub))
     {
         TryLoseFansFromPlayTime(fanClub);
-        VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
+        VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, AdventuraTime_GetElapsedHours16());
     }
 }
 
@@ -68,7 +69,7 @@ static void UpdateTrainerFanClubGameClear(struct TrainerFanClub *fanClub)
     {
         SetPlayerGotFirstFans(fanClub);
         SetInitialFansOfPlayer(fanClub);
-        VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
+        VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, AdventuraTime_GetElapsedHours16());
         FlagClear(FLAG_HIDE_SAFFRON_FAN_CLUB_BLACKBELT);
         FlagClear(FLAG_HIDE_SAFFRON_FAN_CLUB_ROCKER);
         FlagClear(FLAG_HIDE_SAFFRON_FAN_CLUB_WOMAN);
@@ -202,27 +203,24 @@ static void TryLoseFansFromPlayTime(struct TrainerFanClub *fanClub)
     u8 i = 0;
     u16 timer;
 
-    if (gSaveBlock2Ptr->playTimeHours < 999)
+    while (1)
     {
-        while (1)
+        if (GetNumFansOfPlayerInTrainerFanClub(fanClub) < 5)
         {
-            if (GetNumFansOfPlayerInTrainerFanClub(fanClub) < 5)
-            {
-                VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, gSaveBlock2Ptr->playTimeHours);
-                break;
-            }
-            if (i == NUM_TRAINER_FAN_CLUB_MEMBERS)
-                break;
-
-            timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
-            if (gSaveBlock2Ptr->playTimeHours - timer < 12)
-                break;
-
-            PlayerLoseRandomTrainerFan(fanClub);
-            timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
-            VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, timer + 12);
-            i++;
+            VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, AdventuraTime_GetElapsedHours16());
+            break;
         }
+        if (i == NUM_TRAINER_FAN_CLUB_MEMBERS)
+            break;
+
+        timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
+        if ((u16)(AdventuraTime_GetElapsedHours16() - timer) < 12)
+            break;
+
+        PlayerLoseRandomTrainerFan(fanClub);
+        timer = VarGet(VAR_FANCLUB_LOSE_FAN_TIMER);
+        VarSet(VAR_FANCLUB_LOSE_FAN_TIMER, timer + 12);
+        i++;
     }
 }
 

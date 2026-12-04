@@ -1,3 +1,11 @@
+## 2.1 — límite de aceptación abierto
+
+La evidencia dirigida de RF-28 se conserva, pero el caso 65.536 días sin procesar eventos puede omitir una transición con `VAR_DAYS` u16. 2.1 permanece WIP hasta corregir y validar ese límite. La descripción de pruebas abajo no equivale a cierre estable.
+
+## Actualización dirigida RF-28 — 2.1, 2026-12-04
+
+RF-28 dispone de servicio temporal único por tiempo de juego: día virtual de 30 min (20 día, 10 noche), reajuste visible 998→620 con día lógico u64, sin RTC ni avance offline. Evidencia: build final, ABI 53/53 y casos dirigidos de `BUILD.md`; se probaron límites, combate, escena inicial, tres regiones, guardar/Continue y eventos diarios sin duplicar en el reajuste y cruce u16. RF-29 sigue sin estaciones según v3.3 y decisión posterior; RF-30 (clima dinámico/combate) no está implementado por 2.1. Paletas nuevas de 2.2 y consumidores de banco/torneos/clima no se declaran probados. Las filas históricas inferiores RF-28/29 de la auditoría v3.1 no son estado operativo.
+
 ## Evidencia vigente de Fase 1 — 1.4 cerrada en alcance dirigido
 
 **RF-03:** Johto y Kanto conectados a la aventura única de Hoenn; primeras entradas, laboratorios, iniciales, Mr. Pokémon/Silver y rival de Oak, retornos y Continue probados en siete casos **161/161** sobre la ROM de entrada de 1.4. Las campañas completas siguen pendientes de estabilización. **RF-04:** equipo/cajas y progreso regional preservados en esos recorridos, incluidos regalos con equipo y PC completos, cancelación y reintento; evidencia previa de centros/whiteout 57/57 de 1.2. **RF-19:** tres regiones y conexiones existentes; no se añadió infraestructura de expansión ni se liberaron `teams[3]`. El texto final del tour se compiló y pasó caso específico **13/13** en la ROM final; captura legible acredita recomendación Johto y Kanto opcional. Se mantiene la oportunidad posterior de inicial Johto por Abedul, gobernada por `VAR_DEX_UPGRADE_JOHTO_STARTER_STATE` tras mejora de Pokédex y separada del flujo inicial de Elm; interacción integral pendiente de estabilización. Estos son resultados dirigidos, no acreditación de campañas completas ni de toda la suite de combate. Logs y hashes en `BUILD.md`.

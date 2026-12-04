@@ -1,17 +1,17 @@
 # Arquitectura técnica propuesta — Fase 0
 
-**Actualización v3.3:** la tabla histórica inferior describe alternativas de la auditoría v3.1; sus propuestas de residentes independientes, EV temporal, estaciones, monturas y futuras regiones están retiradas. Rige la especificación `v3.3/DESIGN_MASTER.md` y el plan siguiente; ninguna arquitectura está implementada.
+**Estado vigente 2.1:** Fase 1 cerrada en alcance dirigido; servicio temporal común de 2.1 implementado y probado parcialmente, WIP por límite diario de 16 bits. La tabla histórica inferior describe alternativas de v3.1 descartadas; no es arquitectura operativa. Rige `v3.3/DESIGN_MASTER.md` más `DECISIONS.md` vivo.
 
 | Contrato compartido propuesto | Reutilización mínima y límite |
 |---|---|
 | Región/equipo | Conservar `SaveBlock1.playerParty`, PC y tres campañas; adaptar `region_switch`/`regional_travel` al inicio Hoenn, desbloqueo y equipo continuo, sin infraestructura de regiones futuras. |
 | Guardado | Reusar dos slots, versión y checksum; definir estado mínimo propio para banco/propiedad/torneos. Auditar primero equipos regionales reservados; no contarlos como espacio libre. |
 | Combate | Reusar IA, equipos y Battle Net; una función común para nivel de entrenadores 85–115 % del máximo y otra ruta para media/distribución salvaje aprobada. Sin selector. |
-| Tiempo | Reusar RTC y clima actuales para interés, clima y competiciones; una política de fecha monotónica pendiente de aprobación técnica donde el diseño no la determina. Sin estaciones. |
+| Tiempo | Servicio implementado en `play_time.c` con tiempo jugado y día lógico u64; `rtc.c` expone fecha sintética a consumidores heredados. Banco, clima y competiciones usarán la misma referencia al implementarse en sus fases; sin RTC real ni estaciones. |
 | Campo y UI | Reusar bicicleta, vuelo tradicional, movimientos de campo, seguidor, PC, Battle Dome, Pokédex y EV/IV Changer; retirar solo componentes incompatibles tras pruebas de regresión. |
 | Gráficos | Reusar mapas/sprites/interfaz; seis apariencias completas y chalet amueblado; medir combinaciones simultáneas antes de ampliar recursos. |
 
-La Fase 1 se limita a persistencia segura, equipo global y progresión regional. Su contrato de aceptación figura en `ROADMAP.md`; este documento no autoriza implementación.
+La Fase 1 está cerrada en pruebas dirigidas; 2.1 sigue WIP por el límite documentado en PROJECT_STATUS.md. La implementación de 2.2 y fases posteriores requiere autorización independiente; este documento no la concede.
 
 ## Propuestas históricas v3.1 descartadas por v3.3
 

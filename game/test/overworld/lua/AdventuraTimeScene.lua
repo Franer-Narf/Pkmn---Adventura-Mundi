@@ -1,0 +1,15 @@
+local here=(debug.getinfo(1,"S").source:sub(2)):match("^(.*[/\\])") or ""
+package.path=here.."?.lua;"..package.path
+local S=require("symbols")
+local F=require("lib").new(S,"AdventuraTimeScene")
+F.run(function()
+ F.check("fresh Hoenn arrival starts",F.boot(25,true) and F.grp()==25 and F.mapn()==40)
+ local b=F.sb2()
+ F.w16(b+14,0);F.w8(b+16,19);F.w8(b+17,59);F.w8(b+18,59)
+ local lock=F.r8(S.sLockFieldControls)
+ F.idle(120)
+ F.check("clock advances during arrival scene",F.r8(b+16)==20 and F.r8(b+17)>=1)
+ F.check("arrival scene remains on its map",F.grp()==25 and F.mapn()==40)
+ F.check("scene control state unchanged by time transition",F.r8(S.sLockFieldControls)==lock)
+ F.finish()
+end)

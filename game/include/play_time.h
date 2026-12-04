@@ -7,4 +7,11 @@ void PlayTimeCounter_Stop(void);
 void PlayTimeCounter_Update(void);
 void PlayTimeCounter_SetToMax(void);
 
+// The visible counter wraps at 998h; these accessors retain its logical elapsed time.
+u64 AdventuraTime_GetElapsedSeconds(void);
+u64 AdventuraTime_GetDay(void);
+u16 AdventuraTime_GetElapsedHours16(void);
+u16 AdventuraTime_GetCycleSecond(void);
+bool8 AdventuraTime_IsDay(void);
+
 #endif // GUARD_PLAY_TIME_H

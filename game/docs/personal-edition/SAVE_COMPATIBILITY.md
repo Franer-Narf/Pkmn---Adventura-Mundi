@@ -1,3 +1,13 @@
+## 2.1 — límite pendiente antes de cierre estable
+
+El layout v16/AMND, checksums y slots se conservaron y pasaron las pruebas dirigidas indicadas abajo, pero el registro diario `VAR_DAYS` u16 puede omitir una transición tras exactamente 65.536 días virtuales sin procesamiento. Los 4 B de 0xA4 siguen reservados; convertirlos en último día procesado u32 y verificar migración de partidas propias v16 y recuperación de slots antes de declarar estable. No se ha modificado ese campo todavía.
+
+## 2.1 — evolución interna compatible de partidas propias v16, 2026-12-04
+
+Se conserva `AMND`/v16, SaveBlock2 de **3.888 B** y sus offsets previos, ambos slots, checksums y contador. La sonda `SavePatch.py --probe` pasó **53/53** y `--check` código 0. `adventuraTimeMarker` (u16, 0x96) ocupa los dos bytes antes reservados; la pareja u32 de reajustes ocupa los 8 B del antiguo `localTimeOffset` (0x98); el minuto acumulado de bayas ocupa 4 B del antiguo `lastBerryTreeUpdate` (0xA0), más 4 B reservados en 0xA4. El marcador ausente en una partida propia v16 previa activa inicialización única al cargar: contador de reajustes cero, día `VAR_DAYS` sincronizado con tiempo jugado y último minuto de bayas actual; se evita progreso ficticio. Si el TM semanal ya estaba reclamado, su fecha se mueve al día virtual actual para mantener el cooldown. La fixture propia v16 previa, una variante con offset antiguo no nulo y otra con flag de premio semanal se cargaron satisfactoriamente; fixture rica con seis Pokémon, cajas, correo, identidad y progreso pasó guardar/Continue 14/14. Slots anterior íntegro/reciente corrupto y recuperación previa se probaron en casos dirigidos; ver `BUILD.md`. No se ensayaron todas las combinaciones posibles de corrupción ni se alteró la política de rechazo de 1.1. `OW_USE_FAKE_RTC` permanece desactivado; SaveBlock3 y `teams[3]` intactos. Las partidas históricas ajenas al proyecto siguen fuera de alcance.
+
+## Histórico — revisión previa de viabilidad 2.1
+
 ## 2.1 WIP — sin cambio de contrato
 
 La decisión de reloj interno **no** ha alterado v16/AMND, tamaños, offsets ni checksum. Antes de usar `localTimeOffset` o `filler_96[2]` de SaveBlock2 como acumulador/marcador se requieren sonda ABI, verificación de referencias y carga de fixture propia v16 anterior. `struct Time.days` tiene 16 bits con signo; `VAR_DAYS` 16 bits. Activar `OW_USE_FAKE_RTC` desplaza SaveBlock3 y no está autorizado sin transición segura. `teams[3]` 156 B permanece asignado. No se ha compilado ni probado 2.1.

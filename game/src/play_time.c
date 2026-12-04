@@ -1,7 +1,9 @@
 #include "global.h"
 #include "play_time.h"
-#include "fake_rtc.h"
 #include "field_player_avatar.h"
+#include "event_data.h"
+#include "rtc.h"
+#include "constants/vars.h"
 
 enum
 {
@@ -12,6 +14,69 @@ enum
 
 static u8 sPlayTimeCounterState;
 
+#define ADVENTURA_TIME_MARKER 0x4D41
+#define ADVENTURA_ROLLOVER_HOURS 378
+#define ADVENTURA_DAY_SECONDS 1800
+
+static void AdventuraTime_Init(void)
+{
+    if (gSaveBlock2Ptr->adventuraTimeMarker == ADVENTURA_TIME_MARKER)
+        return;
+
+    // Earlier own v16 saves have no rollovers: their visible hours are their total hours.
+    // The marker is in previously unused checksummed bytes and remains distinct from zero.
+    gSaveBlock2Ptr->adventuraTime.rollovers = 0;
+    gSaveBlock2Ptr->adventuraTime.rolloverHigh = 0;
+    gSaveBlock2Ptr->adventuraTimeMarker = ADVENTURA_TIME_MARKER;
+    RtcCalcLocalTime();
+    VarSet(VAR_DAYS, (u16)AdventuraTime_GetDay());
+    // A previously claimed weekly TM keeps its cooldown; do not turn an old
+    // RTC date into an immediate repeat reward under the new virtual calendar.
+    if (FlagGet(FLAG_RECEIVED_FANCLUB_TM_THIS_WEEK))
+        VarSet(VAR_PACIFIDLOG_TM_RECEIVED_DAY, (u16)AdventuraTime_GetDay());
+    gSaveBlock2Ptr->adventuraLastBerryMinute = AdventuraTime_GetElapsedSeconds() / 60;
+    gSaveBlock2Ptr->adventuraTimeReserved = 0;
+}
+
+u64 AdventuraTime_GetElapsedSeconds(void)
+{
+    const u64 rollovers = ((u64)gSaveBlock2Ptr->adventuraTime.rolloverHigh << 32)
+                        | gSaveBlock2Ptr->adventuraTime.rollovers;
+    const u64 hours = rollovers * ADVENTURA_ROLLOVER_HOURS + gSaveBlock2Ptr->playTimeHours;
+    return (hours * 60 + gSaveBlock2Ptr->playTimeMinutes) * 60 + gSaveBlock2Ptr->playTimeSeconds;
+}
+
+u16 AdventuraTime_GetElapsedHours16(void)
+{
+    return (u16)(AdventuraTime_GetElapsedSeconds() / 3600);
+}
+
+u64 AdventuraTime_GetDay(void)
+{
+    return AdventuraTime_GetElapsedSeconds() / ADVENTURA_DAY_SECONDS;
+}
+
+u16 AdventuraTime_GetCycleSecond(void)
+{
+    return AdventuraTime_GetElapsedSeconds() % ADVENTURA_DAY_SECONDS;
+}
+
+bool8 AdventuraTime_IsDay(void)
+{
+    return AdventuraTime_GetCycleSecond() < 1200;
+}
+
+static void AdventuraTime_WrapVisibleHours(void)
+{
+    if (gSaveBlock2Ptr->playTimeHours < 998)
+        return;
+
+    gSaveBlock2Ptr->playTimeHours -= ADVENTURA_ROLLOVER_HOURS;
+    if (++gSaveBlock2Ptr->adventuraTime.rollovers == 0)
+        gSaveBlock2Ptr->adventuraTime.rolloverHigh++;
+}
+
+
 void PlayTimeCounter_Reset(void)
 {
     sPlayTimeCounterState = STOPPED;
@@ -20,14 +85,19 @@ void PlayTimeCounter_Reset(void)
     gSaveBlock2Ptr->playTimeMinutes = 0;
     gSaveBlock2Ptr->playTimeSeconds = 0;
     gSaveBlock2Ptr->playTimeVBlanks = 0;
+    gSaveBlock2Ptr->adventuraTime.rollovers = 0;
+    gSaveBlock2Ptr->adventuraTime.rolloverHigh = 0;
+    gSaveBlock2Ptr->adventuraTimeMarker = ADVENTURA_TIME_MARKER;
+    gSaveBlock2Ptr->adventuraLastBerryMinute = 0;
+    gSaveBlock2Ptr->adventuraTimeReserved = 0;
 }
 
 void PlayTimeCounter_Start(void)
 {
     sPlayTimeCounterState = RUNNING;
 
-    if (gSaveBlock2Ptr->playTimeHours > 999)
-        PlayTimeCounter_SetToMax();
+    AdventuraTime_Init();
+    AdventuraTime_WrapVisibleHours();
 }
 
 void PlayTimeCounter_Stop(void)
@@ -48,7 +118,6 @@ void PlayTimeCounter_Update(void)
 
     gSaveBlock2Ptr->playTimeVBlanks = 0;
     gSaveBlock2Ptr->playTimeSeconds++;
-    FakeRtc_TickTimeForward();
 
     if (gSaveBlock2Ptr->playTimeSeconds < 60)
         return;
@@ -62,8 +131,7 @@ void PlayTimeCounter_Update(void)
     gSaveBlock2Ptr->playTimeMinutes = 0;
     gSaveBlock2Ptr->playTimeHours++;
 
-    if (gSaveBlock2Ptr->playTimeHours > 999)
-        PlayTimeCounter_SetToMax();
+    AdventuraTime_WrapVisibleHours();
 }
 
 void PlayTimeCounter_SetToMax(void)

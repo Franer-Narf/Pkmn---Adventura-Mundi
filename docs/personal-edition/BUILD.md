@@ -1,3 +1,28 @@
+## 2.1 — nota de checkpoint WIP
+
+El último build `phase2-1-build-final-cleanup.log` terminó código 0 y produjo artefactos byte idénticos a los hashes de la sección siguiente. Es build válido, **no aceptación completa de 2.1**: falta corregir y probar el caso de 65.536 días sin procesamiento de eventos, detallado en `PROJECT_STATUS.md`. Bundle, ROM, ELF, mapa, objetos y logs quedan locales.
+
+## 2.1 — build incremental y pruebas dirigidas, 2026-12-04
+
+Desde Ubuntu nativo `game/`: `make modern -j8 > docs/personal-edition/phase2-1-build-final.log 2>&1` terminó código 0, sin `make clean` ni cambio de Makefile. ROM SHA-256 `5867a19f3d7379b887bb968ee381024797cb6396e49f335af2bc1da214638ad3`, ELF `c959a75df00c9bcef9234767674d89aeeecf70b197299b2e9f8d6cb6b67fd2ef`, mapa `ca6fc8a19793f14bda0aea9ca6e9643932f135f90b3aaa4e01d1b6a318f91f1a`. Enlace: ROM 23.323.080/33.554.432 B, EWRAM 239.468/262.144 B, IWRAM 28.204/32.768 B. Frente a 1.4: ROM −224 B, EWRAM 0 B, IWRAM −8 B. ROM en disco rellena a 32 MiB. No hubo error ni advertencia nueva en el build final. `python3 test/overworld/SavePatch.py --probe` 53/53 y `--check` código 0; tamaños y offsets en `SAVE_COMPATIBILITY.md`. La última edición de `src/main.c` corrigió la interpretación binaria de la fecha sintética; el build final y sus pruebas de partida nueva/escena la incluyen.
+
+Bundle final: `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase2-1-bundle-stable`. Emulador `.cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless`. Comando de caso: `python3 test/overworld/NativeRunner.py run --bundle .cache/phase2-1-bundle-stable --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/<salida-nueva> test/overworld/lua/<Caso>.lua [ROM-del-bundle] [fixture-propia-desechable] > docs/personal-edition/<log-nuevo>.log 2>&1`. Omitir los dos argumentos finales para partida nueva. Verificar `VERDICT`, `case-result` y código de salida; el runner puede devolver 0 en preparación fallida. No repetir sin razón las pruebas previas.
+
+| ROM | Caso | Resultado | Log |
+|---|---|---:|---|
+| Final `5867a19f…638ad3` | Partida nueva y reajustes (`AdventuraTimeMigration`) | 9/9 | `phase2-1-stable-newgame.log` |
+| Final | Transición durante escena Hoenn (`AdventuraTimeScene`) | 4/4 | `phase2-1-stable-scene.log` |
+| Previa `bf9ad3aa…6a621dfa2e2f` | Partida propia v16 anterior y dos reajustes | 9/9 | `phase2-1-final-migration-v4.log` |
+| Previa | Premio semanal previo preservado (fixture propia derivada) | 10/10 | `phase2-1-final-weekly-v1.log` |
+| Previa | Día/noche 20/30, guardado/Continue, equipo/cajas/identidad/progreso, sin avance offline | 14/14 | `phase2-1-final-rich-v2.log` |
+| Previa | Evento diario único, reajuste y día de 16 bits 65535→0 | 14/14 | `phase2-1-final-daily-v4.log` |
+| Previa | Combate activo al cruzar 20 min | 4/4 | `phase2-1-final-battle.log` |
+| Previa | Continuidad Hoenn/Johto/Kanto | 9/9 | `phase2-1-world-v2.log` |
+| Previa | RTC emulado en año 2100, sin cambio de fuente | 9/9 | `phase2-1-time-cycle-rtc2100.log` |
+| Previa | Slot anterior válido/reciente corrupto; antiguo offset no nulo; recuperación v16 anterior | 8/8 cada uno | `phase2-1-older-slot-v1.log`, `phase2-1-old-offset-v1.log`, `phase2-1-recover-old-v2.log` |
+
+Intentos diagnósticos anteriores (ciclo v2/v3 con comparación excesiva, diario v1 en Centro, recuperación v1 con tráiler mGBA, invocación inicial de migración errónea) se preservan como fallos de fixture/runner, no fallos funcionales. Las mediciones dinámicas globales no se realizaron. `RegionalTravelSave.teams[3]` no se liberó.
+
 ## 1.4 — build final del tour y cierre dirigido, 2026-12-04
 
 Desde `game/`: `make modern -j8 > docs/personal-edition/phase1-4-build-tour-final.log 2>&1` terminó con código **0** sin `make clean` ni edición de Makefile. SHA-256: ROM `1c0efc742bdf9ba8d675083d8721013bbf42837325af1857b9a892cc0f125640`; ELF `eb650cff199c8f3fab5ea844ff9c924025795754e3fedd1e5772ed3a8ae66893`; mapa `c9976816f52a02b32f04b294800b8a5e3632dffbb20b11371da9a276edf70dbd`. Mapa del enlazador: ROM **23.323.304 B / 33.554.432 B (69,51 %)**, EWRAM **239.468 / 262.144 B (91,35 %)**, IWRAM **28.212 / 32.768 B (86,10 %)**. Respecto a la ROM probada de entrada: ROM +8 B, RAM igual. Binario `pokemonworld.gba` rellenado a 33.554.432 B. Aviso heredado de newline en `JohtoVictoryRoad_1F/scripts.inc` y avisos de waitstate de macros; build aprobado.

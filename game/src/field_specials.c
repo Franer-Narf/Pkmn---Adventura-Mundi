@@ -1,4 +1,5 @@
 #include "global.h"
+#include "play_time.h"
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
@@ -996,7 +997,7 @@ void SetHiddenItemFlag(void)
 
 u16 GetWeekCount(void)
 {
-    u16 weekCount = gLocalTime.days / 7;
+    u64 weekCount = AdventuraTime_GetDay() / 7;
     if (weekCount > 9999)
         weekCount = 9999;
 
@@ -1747,18 +1748,15 @@ void TryInitBattleTowerAwardManObjectEvent(void)
 u16 GetDaysUntilPacifidlogTMAvailable(void)
 {
     u16 tmReceivedDay = VarGet(VAR_PACIFIDLOG_TM_RECEIVED_DAY);
-    if (gLocalTime.days - tmReceivedDay >= 7)
-        return 0;
-    else if (gLocalTime.days < 0)
-        return 8;
-
-    return 7 - (gLocalTime.days - tmReceivedDay);
+    u16 daysSince = (u16)((u16)AdventuraTime_GetDay() - tmReceivedDay);
+    return daysSince >= 7 ? 0 : 7 - daysSince;
 }
 
 u16 SetPacifidlogTMReceivedDay(void)
 {
-    VarSet(VAR_PACIFIDLOG_TM_RECEIVED_DAY, gLocalTime.days);
-    return gLocalTime.days;
+    u16 day = (u16)AdventuraTime_GetDay();
+    VarSet(VAR_PACIFIDLOG_TM_RECEIVED_DAY, day);
+    return day;
 }
 
 bool8 MonOTNameNotPlayer(void)
@@ -4237,7 +4235,7 @@ void TryLoseFansFromPlayTimeAfterLinkBattle(void)
     if (DidPlayerGetFirstFans())
     {
         TryLoseFansFromPlayTime();
-        gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] = gSaveBlock2Ptr->playTimeHours;
+        gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] = AdventuraTime_GetElapsedHours16();
     }
 }
 
@@ -4247,7 +4245,7 @@ void UpdateTrainerFanClubGameClear(void)
     {
         SetPlayerGotFirstFans();
         SetInitialFansOfPlayer();
-        gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] = gSaveBlock2Ptr->playTimeHours;
+        gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] = AdventuraTime_GetElapsedHours16();
         FlagClear(FLAG_HIDE_FANCLUB_OLD_LADY);
         FlagClear(FLAG_HIDE_FANCLUB_BOY);
         FlagClear(FLAG_HIDE_FANCLUB_LITTLE_BOY);
@@ -4391,27 +4389,24 @@ u16 GetNumFansOfPlayerInTrainerFanClub(void)
 void TryLoseFansFromPlayTime(void)
 {
     u8 i = 0;
-    if (gSaveBlock2Ptr->playTimeHours < 999)
+    while (TRUE)
     {
-        while (TRUE)
+        if (GetNumFansOfPlayerInTrainerFanClub() < 5)
         {
-            if (GetNumFansOfPlayerInTrainerFanClub() < 5)
-            {
-                gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] = gSaveBlock2Ptr->playTimeHours;
-                break;
-            }
-            else if (i == NUM_TRAINER_FAN_CLUB_MEMBERS)
-            {
-                break;
-            }
-            else if (gSaveBlock2Ptr->playTimeHours - gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] < 12)
-            {
-                return;
-            }
-            PlayerLoseRandomTrainerFan();
-            gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] += 12;
-            i++;
+            gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] = AdventuraTime_GetElapsedHours16();
+            break;
         }
+        else if (i == NUM_TRAINER_FAN_CLUB_MEMBERS)
+        {
+            break;
+        }
+        else if ((u16)(AdventuraTime_GetElapsedHours16() - gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START]) < 12)
+        {
+            return;
+        }
+        PlayerLoseRandomTrainerFan();
+        gSaveBlock1Ptr->vars[VAR_FANCLUB_LOSE_FAN_TIMER - VARS_START] += 12;
+        i++;
     }
 }
 
