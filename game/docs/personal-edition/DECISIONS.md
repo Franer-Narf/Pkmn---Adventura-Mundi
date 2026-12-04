@@ -1,3 +1,7 @@
+## Decisión aprobada posterior a v3.3 — tiempo interno, 2026-12-04
+
+Sustituye la preferencia del maestro v3.3 por RTC real: **única fuente temporal basada en tiempo de juego**. Día virtual de 30 minutos jugados: día 20 minutos, noche 10; dos días por hora. Sin avance offline ni dependencia/conciliación RTC; combate sí cuenta, pero los cambios de mapa/escena se difieren hasta contexto seguro. Banco: 2 % compuesto por día virtual; torneos: renovación por día virtual (implementación de esos consumidores en fases posteriores). Sin estaciones; probabilidades climáticas aprobadas intactas. Al alcanzar 998 horas visibles, reducir a 620: restar 378 horas equivale a 756 días virtuales y exige continuidad lógica sin duplicación. Mantener v16/AMND e integridad de partidas propias. P-03 (política RTC ausente/retroceso/avance) queda **sustituida** por esta decisión; V32-P03 conserva solo la comprobación técnica de nieve/granizo cuando corresponda a 2.3/2.4. No modificar el maestro histórico.
+
 # Registro de decisiones — v3.3
 
 Fecha de consolidación: 2 de diciembre de 2026. Fuente: aprobaciones del usuario en la conversación de optimización; incluidas las aprobaciones de v3.2 y la última aprobación integral de v3.3 con dificultad 85–115 % del mayor nivel del equipo. Las decisiones aprobadas son normativas y están incorporadas en los bloques; las cuestiones técnicas pendientes no autorizan inventar soluciones de diseño.

@@ -1,3 +1,7 @@
+## 2.1 WIP — sin cambio de contrato
+
+La decisión de reloj interno **no** ha alterado v16/AMND, tamaños, offsets ni checksum. Antes de usar `localTimeOffset` o `filler_96[2]` de SaveBlock2 como acumulador/marcador se requieren sonda ABI, verificación de referencias y carga de fixture propia v16 anterior. `struct Time.days` tiene 16 bits con signo; `VAR_DAYS` 16 bits. Activar `OW_USE_FAKE_RTC` desplaza SaveBlock3 y no está autorizado sin transición segura. `teams[3]` 156 B permanece asignado. No se ha compilado ni probado 2.1.
+
 ## 1.4 — estado vigente del guardado propio
 
 La conexión de Johto/Kanto y el texto final del tour mantienen formato **v16/AMND** y el layout propio; no se modificaron estructuras persistentes. Los casos dirigidos de 1.4 prueban Continue, equipo/PC y progreso regional en los escenarios de `BUILD.md`; las garantías de slots, checksum y rechazo seguro de 1.1 permanecen como evidencia previa, sin repetición. `teams[3]` sigue asignado (156 B), no se ha reutilizado. Campañas completas y futuras migraciones entre versiones propias quedan fuera de la aceptación dirigida de 1.4.
