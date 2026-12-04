@@ -1,3 +1,7 @@
+## Evidencia vigente de Fase 1 — 1.4 cerrada en alcance dirigido
+
+**RF-03:** Johto y Kanto conectados a la aventura única de Hoenn; primeras entradas, laboratorios, iniciales, Mr. Pokémon/Silver y rival de Oak, retornos y Continue probados en siete casos **161/161** sobre la ROM de entrada de 1.4. Las campañas completas siguen pendientes de estabilización. **RF-04:** equipo/cajas y progreso regional preservados en esos recorridos, incluidos regalos con equipo y PC completos, cancelación y reintento; evidencia previa de centros/whiteout 57/57 de 1.2. **RF-19:** tres regiones y conexiones existentes; no se añadió infraestructura de expansión ni se liberaron `teams[3]`. El texto final del tour se compiló y pasó caso específico **13/13** en la ROM final; captura legible acredita recomendación Johto y Kanto opcional. Se mantiene la oportunidad posterior de inicial Johto por Abedul, gobernada por `VAR_DEX_UPGRADE_JOHTO_STARTER_STATE` tras mejora de Pokédex y separada del flujo inicial de Elm; interacción integral pendiente de estabilización. Estos son resultados dirigidos, no acreditación de campañas completas ni de toda la suite de combate. Logs y hashes en `BUILD.md`.
+
 # Auditoría y matriz de trazabilidad — Fase 0
 
 ## Actualización dirigida RF-03/RF-04 — 1.3, 2026-12-03

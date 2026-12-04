@@ -1,4 +1,14 @@
-## 1.4 — checkpoint interrumpido, 2026-12-04
+## 1.4 — build final del tour y cierre dirigido, 2026-12-04
+
+Desde `game/`: `make modern -j8 > docs/personal-edition/phase1-4-build-tour-final.log 2>&1` terminó con código **0** sin `make clean` ni edición de Makefile. SHA-256: ROM `1c0efc742bdf9ba8d675083d8721013bbf42837325af1857b9a892cc0f125640`; ELF `eb650cff199c8f3fab5ea844ff9c924025795754e3fedd1e5772ed3a8ae66893`; mapa `c9976816f52a02b32f04b294800b8a5e3632dffbb20b11371da9a276edf70dbd`. Mapa del enlazador: ROM **23.323.304 B / 33.554.432 B (69,51 %)**, EWRAM **239.468 / 262.144 B (91,35 %)**, IWRAM **28.212 / 32.768 B (86,10 %)**. Respecto a la ROM probada de entrada: ROM +8 B, RAM igual. Binario `pokemonworld.gba` rellenado a 33.554.432 B. Aviso heredado de newline en `JohtoVictoryRoad_1F/scripts.inc` y avisos de waitstate de macros; build aprobado.
+
+Bundle: `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase1-4-tour-final-bundle` (0). Caso final:
+```sh
+python3 test/overworld/NativeRunner.py run --bundle .cache/phase1-4-tour-final-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/phase1-4-tour-final-run-v4 test/overworld/lua/AdventuraTourClosing.lua > docs/personal-edition/phase1-4-tour-final-v4.log 2>&1
+```
+Código 0, **VERDICT 13/13 PASS**, **case-result passed**. Captura `.cache/phase1-4-tour-final-run-v4/AdventuraTourClosing-m09za76f/evidence/AdventuraTourClosing_13_tour_page_12.png` muestra Johto recomendado y Kanto opcional; captura final y aserciones verifican finalización, control y ausencia de cambios en datos. Intento v1 10/13: la fixture aceptaba la opción equivocada; v2/v3 13/13 pero capturas tomadas antes de completar la línea; v4 corrige solo la sincronización de captura. Logs y capturas previos conservados. Los siete casos 161/161 se ejecutaron con la ROM anterior; su código funcional no cambió, solo texto del cierre y comentarios. No se repitieron.
+
+## Histórico — checkpoint 1.4 interrumpido, 2026-12-04
 
 La ROM 1.4 válida sigue siendo la del build `phase1-4-build-entry-v1.log` (código 0; hashes y 23.323.296/239.468/28.212 B en `PROJECT_STATUS.md`). **El cambio posterior de texto `RegionHub_Text_TourClosing` no está compilado**; no atribuirle los resultados siguientes. Todos los casos usaron `.cache/phase1-4-entry-bundle` y el emulador `.cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless`; `VERDICT` y `case-result` aprobados:
 
