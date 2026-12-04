@@ -40,10 +40,8 @@ PalletTown_OnFrame::
 	map_script_2 VAR_REGION_ARRIVAL, 1, PalletTown_EventScript_KantoArrival
 	.2byte 0
 
-@ Region-switch (D3): first-visit "Mom moves into a new house" welcome. Fires once when the
-@ player arrives in KANTO with kantoIntroDone unset (armed by RegionHub_ScrArmArrival in
-@ OnTransition). The canonical PROF. OAK lab flow still gives the region-aware starter.
-@ PLAYTEST: confirm it fires once and Oak's lab opening still works after a hub arrival.
+@ First Kanto visit: brief arrival narration for the Hoenn traveler. Oak's lab
+@ retains the starter scene; no second family introduction.
 PalletTown_EventScript_KantoArrival::
 	lockall
 	msgbox PalletTown_Text_MomNewHome, MSGBOX_DEFAULT
@@ -51,7 +49,7 @@ PalletTown_EventScript_KantoArrival::
 	releaseall
 	end
 
-@ #195: narration, not MOM -- she has no sprite here. See LittlerootTown_Text_MomNewHome.
+@ Arrival narration does not introduce another parent.
 PalletTown_Text_MomNewHome:
 	.string "Welcome to PALLET TOWN,\n"
 	.string "KANTO.\p"

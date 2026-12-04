@@ -1,3 +1,21 @@
+## 1.4 — checkpoint interrumpido, 2026-12-04
+
+La ROM 1.4 válida sigue siendo la del build `phase1-4-build-entry-v1.log` (código 0; hashes y 23.323.296/239.468/28.212 B en `PROJECT_STATUS.md`). **El cambio posterior de texto `RegionHub_Text_TourClosing` no está compilado**; no atribuirle los resultados siguientes. Todos los casos usaron `.cache/phase1-4-entry-bundle` y el emulador `.cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless`; `VERDICT` y `case-result` aprobados:
+
+| Caso | Resultado final | Log local |
+|---|---:|---|
+| `AdventuraRegionalEntry.lua` | 11/11 | `phase1-4-entry-v3.log` |
+| `AdventuraJohtoStarter.lua` | 31/31 | `phase1-4-johto-starter-v10.log` |
+| `AdventuraKantoStarter.lua` | 21/21 | `phase1-4-kanto-starter-v13.log` |
+| `AdventuraJohtoCapacity.lua` | 26/26 | `phase1-4-johto-capacity-v7.log` |
+| `AdventuraKantoCapacity.lua` | 24/24 | `phase1-4-kanto-capacity-v3.log` |
+| `AdventuraRegionalReturn.lua` | 35/35 | `phase1-4-regional-return-v12.log` |
+| `AdventuraMagnetTrain.lua` | 13/13 | `phase1-4-magnet-train-v2.log` |
+
+Los intentos diagnósticos anteriores y sus capturas se conservaron; no sustituir sus fallos por éxito no ejecutado. Elm: oferta, regalo, misión, escena real de Mr. Pokémon/Oak y llamada real de Ruta 30; Silver: primer combate y avance de escena. Kanto: Oak, regalo, Continue y combate inicial real. Ninguna campaña completa se recorrió. Las fixtures establecieron Liga/107 capturas, estados previos y líder del equipo; las interacciones y combates afirmados se ejecutaron en ROM. El cambio inicial de identidad regional de Pokémon al salir por primera vez del hub fue observado; después el equipo se mantuvo byte a byte. El test de tren fijó Radio Tower completada como precondición, y usó el embarque real.
+
+**Reanudar sin limpieza:** `cd /home/censurado/Proyectos/Pkmn-Adventura-Mundi/game`; `make modern -j8 > docs/personal-edition/phase1-4-build-tour-final.log 2>&1`; `sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map`; `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase1-4-tour-final-bundle`. Para un caso dirigido afectado: `python3 test/overworld/NativeRunner.py run --bundle .cache/phase1-4-tour-final-bundle --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/phase1-4-tour-check test/overworld/lua/AdventuraRegionalEntry.lua > docs/personal-edition/phase1-4-tour-check.log 2>&1`; verificar explícitamente `VERDICT` y `case-result`. Preparar o adaptar una comprobación del cierre del tour si ningún caso existente cubre esa línea. No repetir los siete casos aprobados por un cambio de texto ajeno a sus rutas.
+
 # Compilación y validación de referencia — Fase 0
 
 ## 1.4 — build y pruebas iniciales WIP, 2026-12-04

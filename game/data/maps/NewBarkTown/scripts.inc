@@ -11,9 +11,8 @@ NewBarkTown_OnFrame::
 	map_script_2 VAR_REGION_ARRIVAL, 1, NewBarkTown_EventScript_JohtoArrival
 	.2byte 0
 
-@ Region-switch (D3): first-visit "Mom moves into a new house" welcome (JOHTO). Fires once
-@ when johtoIntroDone is unset; the canonical PROF. ELM flow still gives the region starter
-@ and the lab errand quest. PLAYTEST: confirm Elm's errand still starts after a hub arrival.
+@ First Johto visit: brief arrival narration for the Hoenn traveler. Elm's lab
+@ retains the starter and research errand; no second family introduction.
 NewBarkTown_EventScript_JohtoArrival::
 	lockall
 	msgbox NewBarkTown_Text_MomNewHome, MSGBOX_DEFAULT
@@ -21,7 +20,7 @@ NewBarkTown_EventScript_JohtoArrival::
 	releaseall
 	end
 
-@ #195: narration, not MOM -- she has no sprite here. See LittlerootTown_Text_MomNewHome.
+@ Arrival narration does not introduce another parent.
 NewBarkTown_Text_MomNewHome:
 	.string "Welcome to NEW BARK TOWN,\n"
 	.string "JOHTO.\p"

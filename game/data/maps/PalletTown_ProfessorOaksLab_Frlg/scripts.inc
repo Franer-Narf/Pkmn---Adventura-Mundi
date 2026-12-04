@@ -1162,8 +1162,8 @@ PalletTown_ProfessorOaksLab_EventScript_ChoseStarter::
 	hidemonpic
 	msgbox PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic
 	call EventScript_RestorePrevTextColor
-	@ The S.S. Aqua and the same-region Kanto gate both keep a Johto party, so the party can already
-	@ hold Pokemon here. A full party sends the starter to the PC, and that is still a received starter.
+	@ The single global team may already be full. Send the regional starter to the shared PC
+	@ when it has space.
 	@ With the boxes full too nothing is given, so the ball stays on the table for another try.
 	givemon PLAYER_STARTER_SPECIES, 5
 	copyvar VAR_TEMP_6, VAR_RESULT

@@ -10,19 +10,11 @@ RegionHub_MapScripts::
 	.byte 0
 
 @ World Transit hub - region-switch terminal rebuilt in the Indigo Plateau Pokemon Center
-@ style (LAYOUT_REGION_HUB, an edited copy of the FRLG Indigo Plateau lobby). Travel is by
-@ TALKING to a platform attendant and confirming; the old walk-on gate pads are gone. Each
-@ region attendant sets the active region and boxes the carried party ONLY when crossing
-@ regions (callnative RegionHub_ScrEnterRegion), then warps to the player's BEDROOM in that
-@ region until its first badge is earned (the region's new-game opening then plays out from home,
-@ like a fresh start; Hoenn picks Brendan's/May's house by gender) or to its World Transit access
-@ point after that badge (RegionHub_ScrTargetHasFirstBadge). The Frontier attendant blocks the
-@ old league door, is region-agnostic and never boxes
-@ the party. Also here: the healing nurse (FRLG pattern; whiteout respawn is REGIONAL now - see task 5a below),
-@ a storage PC (MB_PC metatile at (17,9)), the front-desk GENERAL MART on the west wall (all
-@ balls + heals + the one-per-save TOWN MAP, see RegionHub_Items), the east-counter
-@ specialist trio - TM vendor / Training vendor (vitamins-PP-feathers-mints) / Battle Depot
-@ (evo stones + Linking Cord + held items) -
+@ style. Talking to a platform attendant and confirming keeps the single global party and
+@ shared PC intact. First Johto/Kanto arrivals go to New Bark/Pallet for their original
+@ professor quests; later arrivals use the regional travel access points. Hoenn remains
+@ the only new-game origin. The Frontier attendant is region-agnostic.
+@ Also here: a healing nurse, storage PC, front-desk mart, specialist vendors,
 @ and the read-only world-tour scoreboard (R8) by the Frontier gate. Key-item
 @ givers (KeyItemAvailabilityAudit S3): the Sky Charm keeper (F1), the Harbor Master in the
 @ south hall (championship-gated event tickets + enable-ship flags) and the Charm Curator
@@ -47,7 +39,7 @@ RegionHub_MapScripts::
 @ whiteout must never route back to it. The regional respawn is armed on gate-cross instead
 @ (RegionHub_ScrEnterRegion -> SetRegionArrivalRespawn). No wild/trainer battles occur in the
 @ hub, so it never needs to be a respawn target itself.
-@ New games arrive on the crest. Arm the tour on entry so it runs before the first step.
+@ International arrivals land on the crest. Arm the tour on entry before the first step.
 @ VAR_TEMP_C is the arm: ClearTempFieldEventData() zeroes the temp var block on every map load and
 @ runs BEFORE RunOnTransitionMapScript(), so the arm cannot survive into a later visit. It is also
 @ the only temp var this map touches -- data/scripts/battle_net.inc borrows VAR_TEMP_1 for its
@@ -104,8 +96,7 @@ RegionHub_EventScript_AttendantKanto::
 	faceplayer
 	callnative Adventura_ScrInternationalTravelUnlocked
 	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_InternationalLocked
-	@ Same-region round trips keep the party (RegionHub_ScrEnterRegion only boxes on a real
-	@ cross) - show honest text instead of the boxing warning that will not apply.
+	@ Same-region round trips also keep the party; all regions share one team.
 	setvar VAR_0x8008, 0
 	callnative RegionalTravel_ScrOpeningComplete
 	goto_if_eq VAR_RESULT, TRUE, RegionHub_EventScript_RegionalTravel
@@ -140,7 +131,7 @@ RegionHub_EventScript_ReturnToOaksLab::
 	release
 	end
 
-@ After the first Kanto badge, land at the region's World Transit access point instead of home.
+@ After the first Kanto badge, land at the region's World Transit access point.
 @ Lands north of the S.S. Anne ticket check: the harbor warp tile would let Down board the ship.
 RegionHub_EventScript_ReturnKanto::
 	warp MAP_VERMILION_CITY, 22, 32
@@ -220,11 +211,9 @@ RegionHub_EventScript_AttendantHoennBoard::
 	@ setvars were not, and they are the whole bug.
 	@
 	@ Premise of the == 0 test: every other writer of the var is unreachable before the first hub
-	@ cross. WarpToTruck (src/new_game.c:146) sends every ALL_REGIONS new game to MAP_REGION_HUB,
-	@ never MAP_INSIDE_OF_TRUCK, so the truck's setvar 1/2 is dead; GoInsideWithMom needs the
-	@ truck; players_house.inc needs to already be in the house. Only debug.inc:33's setvar 7 can
-	@ violate it, and a debug user who then hub-crosses gets an unseeded Littleroot. This is also
-	@ load_save.c:388's v9->v10 predicate -- keep the two in sync if either moves.
+	@ cross. Adventura Mundi starts in Hoenn's truck, so the old hub-first new-game
+	@ premise no longer applies. Keep this first-visit guard for unusual own-save return
+	@ states; normal Hoenn progression has already initialized the family scene.
 	@
 	@ setrespawn stays OUTSIDE the guard, exactly as before this change: the player is warped to
 	@ 2F on every PRE-BADGE visit (ReturnHoenn is the post-badge path), so the 2F bedroom is the
@@ -348,15 +337,14 @@ RegionHub_EventScript_TravelBlocked::
 	release
 	end
 
-@ Deep-review task 21/22: the PC boxes (or PC mailbox) can't take the whole team, so the
-@ cross is refused instead of silently half-boxing the party / destroying held mail.
+@ A failed travel preview leaves the party untouched; no regional team transfer occurs.
 RegionHub_EventScript_TravelNoRoom::
 	msgbox RegionHub_Text_TravelNoRoom, MSGBOX_DEFAULT
 	release
 	end
 
-@ Issue #22 Part 2: force-give the HUB PASS on any gate-cross confirm, BEFORE the party is
-@ boxed (runs ahead of the setvar + RegionHub_ScrEnterRegion because giveitem clobbers
+@ Issue #22 Part 2: give the HUB PASS on any gate-cross confirm, before the
+@ region switch (giveitem clobbers
 @ VAR_RESULT). checkitem-deduped. Reports through VAR_RESULT: TRUE = the player holds a pass
 @ and the caller may cross, FALSE = a full KEY ITEMS pocket ate the give and the caller MUST
 @ route to TravelBlocked instead. Callers read VAR_RESULT before their own setvar.
@@ -1234,7 +1222,7 @@ RegionHub_Items_Vitamins::
 @ map that is entirely this fork's invention, so a player has no genre knowledge to fall back
 @ on: before this it was an unexplained empty lobby.
 @
-@ New games start the tour on arrival at (16,4). Talking to the Curator replays
+@ The first international visit starts the tour at (16,4). Talking to the Curator replays
 @ it from his post and first walks the player back to the crest.
 @
 @ The Charm Curator already gives new travelers the HUB PASS and POKeVIAL, so the tour
@@ -1761,8 +1749,8 @@ RegionHub_Text_TourClosing:
 	.string "counter before you board.\l"
 	.string "Every traveler gets a HUB PASS\l"
 	.string "and a POKéVIAL from me.\p"
-	.string "Take the KANTO gate first - trust\n"
-	.string "an old man on that.\p"
+	.string "JOHTO makes a natural next stop,\n"
+	.string "or you can explore KANTO.\p"
 	.string "Safe travels, TRAINER.$"
 
 @ ONE page on purpose: the menu must appear after the first text page, matching the
