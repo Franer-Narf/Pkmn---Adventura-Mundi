@@ -2,6 +2,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "datetime.h"
+#include "play_time.h"
 #include "rtc.h"
 #include "string_util.h"
 #include "strings.h"
@@ -53,16 +54,8 @@ void RtcRestoreInterrupts(void)
 
 u32 ConvertBcdToBinary(u8 bcd)
 {
-    if (OW_USE_FAKE_RTC)
-        return bcd;
-
-    if (bcd > 0x9F)
-        return 0xFF;
-
-    if ((bcd & 0xF) <= 9)
-        return (10 * ((bcd >> 4) & 0xF)) + (bcd & 0xF);
-    else
-        return 0xFF;
+    // All RTC-facing reads now receive synthetic binary fields.
+    return bcd;
 }
 
 bool8 IsLeapYear(u32 year)
@@ -109,44 +102,35 @@ u16 RtcGetDayCount(struct SiiRtcInfo *rtc)
 
 void RtcInit(void)
 {
-    if (OW_USE_FAKE_RTC)
-        return;
-
+    // Adventura Mundi's sole source is saved play time, not the cartridge RTC.
     sErrorStatus = 0;
-
-    RtcDisableInterrupts();
-    SiiRtcUnprotect();
-    sProbeResult = SiiRtcProbe();
-    RtcRestoreInterrupts();
-
-    if ((sProbeResult & 0xF) != 1)
-    {
-        sErrorStatus = RTC_INIT_ERROR;
-        return;
-    }
-
-    if (sProbeResult & 0xF0)
-        sErrorStatus = RTC_INIT_WARNING;
-    else
-        sErrorStatus = 0;
-
-    RtcGetRawInfo(&sRtc);
-    sErrorStatus = RtcCheckInfo(&sRtc);
 }
 
 u16 RtcGetErrorStatus(void)
 {
-    return (OW_USE_FAKE_RTC) ? 0 : sErrorStatus;
+    return 0;
 }
 
 void RtcGetInfo(struct SiiRtcInfo *rtc)
 {
-    if (OW_USE_FAKE_RTC)
-        FakeRtc_GetRawInfo(rtc);
-    else if (sErrorStatus & RTC_ERR_FLAG_MASK)
+    struct DateTime dateTime = gGen3Epoch;
+    u32 virtualSecond;
+
+    if (gSaveBlock2Ptr == NULL)
+    {
         *rtc = sRtcDummy;
-    else
-        RtcGetRawInfo(rtc);
+        return;
+    }
+
+    // Only calendar-facing legacy APIs use the bounded civil date. Logical day IDs
+    // are 64-bit and come directly from AdventuraTime_GetDay().
+    DateTime_AddDays(&dateTime, AdventuraTime_GetDay() % 36525);
+    dateTime.dayOfWeek = (gGen3Epoch.dayOfWeek + AdventuraTime_GetDay() % WEEKDAY_COUNT) % WEEKDAY_COUNT;
+    virtualSecond = AdventuraTime_GetCycleSecond() * 48;
+    dateTime.hour = virtualSecond / 3600;
+    dateTime.minute = (virtualSecond / 60) % 60;
+    dateTime.second = virtualSecond % 60;
+    ConvertDateTimeToRtc(rtc, &dateTime);
 }
 
 void RtcGetDateTime(struct SiiRtcInfo *rtc)
@@ -316,8 +300,11 @@ void RtcCalcTimeDifference(struct SiiRtcInfo *rtc, struct Time *result, struct T
 
 void RtcCalcLocalTime(void)
 {
-    RtcGetInfo(&sRtc);
-    RtcCalcTimeDifference(&sRtc, &gLocalTime, &gSaveBlock2Ptr->localTimeOffset);
+    u32 virtualSecond = AdventuraTime_GetCycleSecond() * 48;
+    gLocalTime.days = 1 + (AdventuraTime_GetDay() % 30000);
+    gLocalTime.hours = virtualSecond / 3600;
+    gLocalTime.minutes = (virtualSecond / 60) % 60;
+    gLocalTime.seconds = virtualSecond % 60;
 }
 
 bool8 IsBetweenHours(s32 hours, s32 begin, s32 end)
@@ -347,14 +334,9 @@ void RtcInitLocalTimeOffset(s32 hour, s32 minute)
 
 void RtcCalcLocalTimeOffset(s32 days, s32 hours, s32 minutes, s32 seconds)
 {
-    gLocalTime.days = days;
-    gLocalTime.hours = hours;
-    gLocalTime.minutes = minutes;
-    gLocalTime.seconds = seconds;
-    if (OW_USE_FAKE_RTC)
-        FakeRtc_ManuallySetTime(gLocalTime.days, gLocalTime.hours, gLocalTime.minutes, seconds);
-    RtcGetInfo(&sRtc);
-    RtcCalcTimeDifference(&sRtc, &gSaveBlock2Ptr->localTimeOffset, &gLocalTime);
+    // The old wall clock may still call this interface. It cannot change the
+    // approved play-time source or the cumulative logical day.
+    RtcCalcLocalTime();
 }
 
 void CalcTimeDifference(struct Time *result, struct Time *t1, struct Time *t2)
@@ -391,7 +373,7 @@ u32 RtcGetMinuteCount(void)
 
 u32 RtcGetLocalDayCount(void)
 {
-    return RtcGetDayCount(&sRtc);
+    return (u32)AdventuraTime_GetDay();
 }
 
 void FormatDecimalTimeWithoutSeconds(u8 *txtPtr, s8 hour, s8 minute, bool32 is24Hour)

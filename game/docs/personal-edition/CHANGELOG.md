@@ -1,3 +1,7 @@
+## 2026-12-04 — checkpoint WIP de 2.1
+
+Servicio temporal de tiempo jugado, día virtual 30 min (20/10), reajuste visible 998→620 con continuidad lógica, fecha sintética sin RTC y adaptación de eventos diarios, bayas, fans y TM semanal. Layout propio v16/AMND invariable; ABI 53/53, build final y pruebas dirigidas documentadas en `BUILD.md`. Pendiente: resolver el límite de 65.536 días sin eventos; 2.1 no está cerrada. No se iniciaron 2.2 ni sistemas consumidores futuros.
+
 ## 2026-12-04 — 2.1 WIP, decisión temporal y viabilidad
 
 Registrada la decisión posterior a v3.3 de tiempo de juego (30 min/día, 20/10, reajuste 998→620). Inspección dirigida detectó dependencia del layout v16, campos temporales de 16 bits y lectores directos de horas visibles. Sin cambios funcionales, build ni pruebas; `PROJECT_STATUS.md` conserva el punto de reanudación. Fase 1 y su evidencia intactas.
