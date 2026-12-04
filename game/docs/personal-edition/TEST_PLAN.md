@@ -1,3 +1,7 @@
+## 2.1 — pruebas pendientes; ninguna ejecutada
+
+Antes de aceptar el servicio: ABI y fixture propia v16 anterior; fuente independiente del RTC, 30 min/día, día 20 y noche 10, fronteras exactas, continuidad regional, combate y escenas, guardado/Continue sin avance offline, reajuste 998→620 y múltiples reajustes, no duplicación diaria, consumidores heredados de horas visibles, eventos diferidos a contexto seguro, límite de desbordamiento y memoria estática. Usar fixtures de tiempo controladas; no esperar horas reales. No se han ejecutado build ni pruebas 2.1. Mantener evidencia de Fase 1 sin repetirla.
+
 ## Estado vigente de 1.4 — cierre dirigido, 2026-12-04
 
 Los siete casos existentes suman **161/161** en la ROM anterior al texto final del tour. El cambio exclusivamente textual se compiló y se comprobó con `AdventuraTourClosing.lua` **13/13**, `VERDICT` y `case-result` aprobados, más captura legible del texto Johto/Kanto y liberación del control. Ver `BUILD.md` para hashes, comandos y logs. No repetir los siete casos si no cambia su código. El regalo posterior de inicial Johto por Abedul usa `VAR_DEX_UPGRADE_JOHTO_STARTER_STATE` tras la mejora de Pokédex, separado del flujo inicial de Elm. Probar ambas oportunidades juntas durante estabilización de campañas; no bloquea la continuidad inicial comprobada ni autoriza retirar regalos. Centros/whiteout 57/57 son evidencia conservada de 1.2. Permanecen pendientes recorridos completos de campañas, suite general de combate y picos dinámicos globales.

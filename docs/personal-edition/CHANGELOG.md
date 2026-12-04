@@ -1,3 +1,7 @@
+## 2026-12-04 — 2.1 WIP, decisión temporal y viabilidad
+
+Registrada la decisión posterior a v3.3 de tiempo de juego (30 min/día, 20/10, reajuste 998→620). Inspección dirigida detectó dependencia del layout v16, campos temporales de 16 bits y lectores directos de horas visibles. Sin cambios funcionales, build ni pruebas; `PROJECT_STATUS.md` conserva el punto de reanudación. Fase 1 y su evidencia intactas.
+
 ## 2026-12-04 — cierre dirigido de 1.4
 
 Conexiones Johto/Kanto, alojamientos de visitante y diálogos del hub del checkpoint WIP conservados; texto final del tour compilado y probado. Siete casos anteriores 161/161 en su ROM; caso de tour 13/13 en ROM final, con captura del texto. ROM final SHA-256 `1c0efc742bdf9ba8d675083d8721013bbf42837325af1857b9a892cc0f125640`, memoria estática en `BUILD.md`. Fase 1 cerrada solo para pruebas dirigidas; campañas completas y suite general pendientes. Sin cambio de diseño normativo ni formato de guardado.
