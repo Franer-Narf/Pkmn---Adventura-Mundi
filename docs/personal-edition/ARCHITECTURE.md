@@ -1,3 +1,7 @@
+## 2.4 — correspondencia ambiental y de combate, 2026-12-05
+
+Se conserva la selección y aplicación meteorológica de 2.3. La única configuración funcional nueva es `B_OVERWORLD_SNOW=GEN_8`; `battle_util.c` reutiliza `FIELD_EFFECT_OVERWORLD_WEATHER` para iniciar sin clima, sol, lluvia o granizo a partir del campo. Los movimientos y habilidades mantienen sus rutas propias, incluida nieve moderna de otros orígenes. `follower_helper.c` consulta lluvia ambiental para reacciones existentes; bayas mantienen su temporizador de 2.1 sin dependencia meteorológica directa. Sin campos de guardado ni buffers nuevos. La política de bicicletas aprobada se planifica en 5.2, sin implementación ni inventario técnico en 2.4.
+
 ## 2.3 — selección meteorológica, 2026-12-05
 
 `SetSavedWeatherFromCurrMapHeader()` elige clima de un hash CRC32 local de día lógico, región y periodo solo para mapas exteriores naturales con cabecera sin clima fijo, excluyendo secciones con clima argumental. Un `setweather` explícito desactiva el ciclo hasta `resetweather` o nueva carga de mapa. `TryUpdateAdventuraWeather()` difiere el cambio en scripts, control bloqueado o fades y llama a la transición del motor solo si cambia el clima. Cache EWRAM volátil de día/periodo, sin RNG general ni estado persistente adicional. La integración de efectos de batalla queda en 2.4.
@@ -15,7 +19,7 @@
 | Campo y UI | Reusar bicicleta, vuelo tradicional, movimientos de campo, seguidor, PC, Battle Dome, Pokédex y EV/IV Changer; retirar solo componentes incompatibles tras pruebas de regresión. |
 | Gráficos | Reusar mapas/sprites/interfaz; seis apariencias completas y chalet amueblado; medir combinaciones simultáneas antes de ampliar recursos. |
 
-La Fase 1 está cerrada en pruebas dirigidas; 2.1 está cerrada en pruebas dirigidas; 2.2 y fases posteriores requieren autorización individual. La implementación de 2.2 y fases posteriores requiere autorización independiente; este documento no la concede.
+La Fase 1 y las subtareas 2.1–2.4 están cerradas en pruebas dirigidas. La Fase 3 y las fases posteriores requieren autorización independiente; este documento no la concede.
 
 ## Propuestas históricas v3.1 descartadas por v3.3
 

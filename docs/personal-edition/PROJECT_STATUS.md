@@ -1,3 +1,17 @@
+# Estado vigente — 2.4 y Fase 2 completadas en alcance dirigido, 2026-12-05
+
+**Punto:** `main`, base `5da7bcce5fc8bad71269f60ac905e87b9ba5dd6c` / `adventura-2.3-stable`; cierre `adventura-2.4-stable`. La especificación maestra v3.3 permanece intacta. Fase 3 no iniciada ni autorizada. Código funcional modificado únicamente en `game/include/config/battle.h`: `B_OVERWORLD_SNOW=GEN_8`. `src/battle_util.c` ya traduce nieve exterior a granizo con esa configuración; no se cambió. Pruebas nuevas: `game/test/adventura_weather_battle.c` y `game/test/overworld/lua/AdventuraWeatherCombat.lua`.
+
+**Build:** `make modern -j8` incremental, código 0, log `game/docs/personal-edition/phase2-4-build-v1.log`, con advertencias heredadas en módulos ajenos. ROM SHA-256 `aaaab2afa01c062c572fc4e8acc1f281956a5245eb1fc62e568e23faf33dd445`; ELF `622112200e2e0eb6d1a19964530aa3086455cd645bf2657c6ca46459d759ae05`; mapa `32a18d2dd4169ef5d4179c6976bc1341cb876b922107b56df9bd74a87e90eef8`. ROM enlazada 23.323.368 B, EWRAM 239.480 B, IWRAM 28.204 B: sin delta frente a 2.3. Guardado v16/AMND, offsets, tamaños y `teams[3]` intactos; `SavePatch.py --check` código 0. No se repitió ABI sin cambio de estructura. Bundle local `game/.cache/phase2-4-bundle-v1`; ROM, ELF, mapa, objetos, logs, fixture propia y capturas permanecen locales.
+
+**Pruebas dirigidas sobre ROM 2.4:** seis casos Lua `AdventuraWeatherCombat` **60/60**: normal 10/10, sol 12/12, lluvia 10/10, granizo 10/10, entrenador 8/8 y lluvia impuesta por script 10/10. Se comprobaron `VERDICT` y `case-result`. Combates reales: WEATHER_NONE→0, DROUGHT→sol 0x8, RAIN→lluvia 0x1, SNOW→granizo 0x40; sol permanece durante el cruce 20 min y el mapa adopta el periodo nuevo al volver. El cambio por script se conserva al salir del combate; no se propagan cambios exclusivos del combate al mapa. Casos C filtrados **28/28**: granizo 6, lluvia 3, sol 3, propios 2 (sin bono defensivo de nieve y Danza Lluvia sustituye granizo), Aviso Nieve 5, Sequía 3, Llovizna 4, nieve moderna de otros orígenes 2. El primer filtro con tres rutas devolvió «No tests found»; no cuenta como prueba. Logs exactos en `BUILD.md`. Pruebas 2.1–2.3 no repetidas.
+
+**Recursos dinámicos puntuales de combate:** máximo observado 16/64 sprites, 18/128 OAM, 441/1024 tiles OBJ y 97.876/115.968 B de payload heap en seis escenarios. No son picos globales. `follower_helper.c` conserva reacciones originales a lluvia al leer clima ambiental; `berry.c` no consume directamente WEATHER_RAIN/SNOW, y su ritmo de 2.1 no se modificó. No se implementaron sistemas nuevos de seguidores ni cultivos.
+
+**Pendientes de estabilización:** campañas completas, suite general de combate y máximos dinámicos globales; combates especiales exhaustivos y combinaciones raras de habilidades/objetos fuera del alcance dirigido. Primera acción futura: esperar autorización expresa para Fase 3. No repetir los casos aprobados sin cambio que invalide sus resultados.
+
+## Histórico — cierre de 2.3
+
 # Estado vigente — 2.3 completada en pruebas dirigidas, 2026-12-05
 
 **2.3 cerrada en alcance dirigido.** Rama única `main`, base `eadd02051650ed1b53625c94059f88d75d737e6f` / `adventura-2.2-stable`; nuevo punto `adventura-2.3-stable`. La v3.3 y la decisión posterior de tiempo jugado permanecen intactas. 2.4 no se inició ni está autorizada.
