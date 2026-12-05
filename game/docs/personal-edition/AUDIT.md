@@ -1,3 +1,11 @@
+## Cierre dirigido RF-01 y RF-02 — Fase 3, 2026-12-06
+
+**RF-01 validado en alcance dirigido:** ROM de 3.1, nueve ejecuciones **149/149**; ambos sexos/especies, IV31/EV85, naturaleza Seria, primer combate e inicial Hoenn, eclosión original con amistad191, huevo ordinario, Save/Continue y partida propia anterior. No se repitieron pruebas en 3.3. La frecuencia variocolor no se midió estadísticamente; `GetMonPersonality`/`CreateBoxMon` conservan la ruta natural sin forzado.
+
+**RF-02 acreditado en auditoría dirigida:** cinco PASS de `verify_arceus_exclusion.py`; 18/18 entradas de Arceus/formas deshabilitadas en ROM y sin acceso normal identificado en los datos revisados. Identificadores, Pokédex interna y objetos compartidos se conservan; `TESTING=1` pertenece a pruebas de host. Sin modificación funcional después de 3.1. La exclusión es transversal y exige revisión al añadir generadores, torneos, traducciones, código externo o regiones.
+
+`phase3-3-integrity.log` verificó hashes ROM/ELF/mapa, diferencia funcional vacía y veredictos previos. **Fase 3 cerrada solo en este alcance**; campañas completas, suite general y picos dinámicos globales permanecen pendientes. Los apartados 3.1 y 3.2 siguientes contienen la evidencia detallada.
+
 ## RF-02 — auditoría dirigida de exclusión de Arceus, 2026-12-05
 
 **Estado 3.2: completada en el alcance acreditado, sin modificación funcional.** La ROM de 3.1 se reutilizó; `tools/verify_arceus_exclusion.py` y el log local `phase3-2-exclusion-check.log` comprobaron configuración de juego, correspondencia ROM/símbolos, 18 entradas compiladas deshabilitadas y ausencia de referencias en datos jugables. SHA-256 ROM `058927d2e46fd5535b928fff705f880f504bdb41e97d3a9fbde5ec05fd96cc2e`. No se recompiló ni se inyectó Arceus en una partida.

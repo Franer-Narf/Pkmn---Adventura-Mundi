@@ -1,3 +1,17 @@
+# Estado vigente — 3.3 y Fase 3 completadas en alcance dirigido, 2026-12-06
+
+**Punto:** `main` desde `ef0d5dec6c38eb05e414490dce8e5304190d9eaa` / `adventura-3.2-stable`; cierre de esta sesión `adventura-3.3-stable`. Maestro v3.3 intacto. 3.1, 3.2 y 3.3 completadas en el alcance acreditado; **Fase 4 pendiente de autorización, no iniciada**. No hubo cambio funcional, build ni prueba funcional nueva en 3.3.
+
+**Integridad:** `game/docs/personal-edition/phase3-3-integrity.log` confirma SHA-256 ROM `058927d2e46fd5535b928fff705f880f504bdb41e97d3a9fbde5ec05fd96cc2e`, ELF `23eeca4b08d5240fc9c4a22db8f2cf3f3cf113db139225c870ef0743e9ad43aa` y mapa `ec506aacba5168fabdc3c596d99abfeab7f86578eab6bd3781984d3f51c6db89`. Diferencia funcional 3.1→3.2 vacía. Presupuesto enlazado vigente: ROM 23.323.688 B, EWRAM 239.480 B, IWRAM 28.204 B. Guardado propio v16/AMND intacto; `teams[3]` no reasignado.
+
+**Evidencia consolidada:** RF-01: nueve ejecuciones de 3.1 y **149/149 aserciones**, con `VERDICT` y `case-result`; Latios/Latias, inicial Hoenn, eclosión original, datos especiales, amistad 191, huevo ordinario, Save/Continue y carga propia previa sin huevo añadido. RF-02: prueba estática de 3.2 con cinco PASS, Arceus y 17 formas deshabilitados **18/18** en la ROM, sin vía jugable/narrativa normal detectada en los datos revisados. La revisión de 3.3 comprobó los logs, no repitió las ejecuciones. Detalles en `AUDIT.md`, `TEST_PLAN.md` y `BUILD.md`.
+
+**Límites y siguiente acción:** frecuencia variocolor natural inferida de las rutinas existentes, **no medida estadísticamente**. Campañas completas, suite general de combate, máximos dinámicos globales y examen exhaustivo de todos los menús siguen pendientes. Mantener RF-02 transversal: futuros pools explícitos, generadores, torneos, traducciones o código importado deben filtrar `IsSpeciesEnabled` y repetir la comprobación. Esperar autorización expresa para Fase 4.
+
+## Histórico — cierre de 3.2
+
+Las secciones siguientes son checkpoints anteriores; prevalece el estado de Fase 3 de la cabecera.
+
 # Estado vigente — 3.2 completada en auditoría dirigida, 2026-12-05
 
 **Punto:** `main` desde `5181b93a44a4830edf277b9e14dc55c1d7692000` / `adventura-3.1-stable`; cierre de esta sesión `adventura-3.2-stable`. Maestro v3.3 intacto. 3.1 y 3.2 completadas en alcance dirigido; **3.3 pendiente de autorización, no iniciada**. No hubo modificación funcional ni build nuevo. Se añadió únicamente `game/tools/verify_arceus_exclusion.py` como comprobación reproducible.
