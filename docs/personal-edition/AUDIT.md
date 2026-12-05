@@ -1,3 +1,7 @@
+## Actualización dirigida RF-30 — 2.3, 2026-12-05
+
+Meteorología dinámica implementada para exteriores naturales sin clima fijo/especial, con selección por día lógico u64, región y periodo, intervalos enteros de 60/15/15/10 de día y 70/0/20/10 de noche. Se preservan climas de scripts, ciclos y cabeceras fijas; Mt. Pyre, Sky Pillar y Jagged Pass quedan excluidos por evidencia de scripts/eventos. Sol intenso usa `WEATHER_DROUGHT` (el `WEATHER_SUNNY` del motor es claridad), lluvia `WEATHER_RAIN`, nieve visual `WEATHER_SNOW`. 104/104 aserciones nuevas y regresión visual 22/22; mediciones y capturas en `BUILD.md`. La transferencia ambiental a combate ya existe para Drought/Rain/Snow en `src/battle_util.c`, pero la integración y semántica nieve/granizo no se declaran validadas hasta 2.4.
+
 ## Actualización dirigida RF-28 — 2.2, 2026-12-05
 
 Ciclo visual validado en alcance dirigido sobre la ROM de 2.1, sin cambios funcionales: `AdventuraVisualCycle` 22/22 y `AdventuraVisualBattle` 11/11. Tinte día/noche y restauración en exploración, interiores/cuevas sin tinte, tres regiones, Continue y retorno tras combate. La prueba de escena temporal 4/4 de 2.1 sigue vigente. Capturas, hashes y límites en `BUILD.md`. RF-30 meteorología y regresiones generales pendientes.

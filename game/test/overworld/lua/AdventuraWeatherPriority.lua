@@ -1,0 +1,47 @@
+local here=(debug.getinfo(1,"S").source:sub(2)):match("^(.*[/\\])") or ""
+package.path=here.."?.lua;"..package.path
+local S=require("symbols")
+local F=require("lib").new(S,"AdventuraWeatherPriority")
+local function clock(day,minute)
+ local total=day*30+minute
+ local b=F.sb2();F.w16(b+14,total//60);F.w8(b+16,total%60);F.w8(b+17,0);F.w8(b+18,0)
+end
+local function saved()return F.r8(F.sb1()+0x2E)end
+local function script(bytes)
+ local ptr=S.gStringVar4+900
+ for i,v in ipairs(bytes) do F.w8(ptr+i-1,v) end
+ F.w8(S.sGlobalScriptContext,0);F.w8(S.sGlobalScriptContext+1,1)
+ F.w32(S.sGlobalScriptContext+4,0)
+ F.w32(S.sGlobalScriptContext+S.ScriptCtx.scriptPtr,ptr)
+ F.w8(S.sGlobalScriptContextStatus,0)
+ F.idle(240)
+end
+F.run(function()
+ F.check("own save boots",F.boot())
+ clock(0,10)
+ F.check("Johto dynamic route reached",F.warpTo(0,8,3,0,0,3,0,0,0,83,3,"priority_route37"))
+ F.check("dynamic intense sun before script",saved()==12,"weather="..saved())
+ script({0xA4,5,0,0xA5,0x02})
+ F.check("script imposes thunderstorm",saved()==5,"weather="..saved())
+ clock(0,20);F.idle(360)
+ F.check("period change respects script override",saved()==5,"weather="..saved())
+ script({0xA3,0xA5,0x02})
+ F.check("resetweather restores deterministic night",saved()==0,"weather="..saved())
+ clock(0,10)
+ F.check("Mt Pyre special exterior reached",F.warpTo(0,2,4,0,2,1,0,0,0,24,21,"priority_mtpyre"))
+ local special=saved()
+ clock(0,20);F.idle(360)
+ F.check("Mt Pyre script weather persists",saved()==special,"before="..special.." after="..saved())
+ clock(0,10)
+ F.check("Route119 fixed-cycle area reached",F.warpTo(0,0,0,0,3,4,0,0,0,0,34,"priority_route119"))
+ local fixed=saved()
+ clock(0,20);F.idle(360)
+ F.check("Route119 fixed or cycle weather persists",saved()==fixed,"before="..fixed.." after="..saved())
+ clock(0,10)
+ F.check("Hoenn eligible exterior reached",F.warpTo(0,2,6,0,0,3,0,0,0,26,3,"priority_hoenn"))
+ F.check("Hoenn day0 region seed selects rain",saved()==3,"weather="..saved())
+ clock(0,10)
+ F.check("Kanto eligible exterior reached",F.warpTo(0,3,5,0,6,5,0,0,0,35,65,"priority_kanto"))
+ F.check("Kanto day0 region seed selects normal",saved()==0,"weather="..saved())
+ F.finish()
+end)
