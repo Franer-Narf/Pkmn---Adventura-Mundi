@@ -6,7 +6,8 @@
 #include "battle_frontier.h"
 #include "battle_transition.h"
 #include "event_data.h"
-#include "difficulty.h"
+#include "regions.h"
+#include "trainer_scaling.h"
 #include "item.h"
 #include "main.h"
 #include "overworld.h"
@@ -24,7 +25,7 @@
 // Elite Four / Champion rematch wins. Reached from data/scripts/battle_net.inc, which is called
 // by the 41 rematch victory sites, each setting VAR_0x8004 to the defeated trainer id.
 //
-//  - Gated on DIFFICULTY_HARD: the 5 Hoenn league sites also fire on first clears.
+//  - Requires the active region’s Champion flag: the 5 Hoenn league sites also fire on first clears.
 //  - Shards pay out on every HARD rematch win (repeatable), colored by the leader's type line.
 //  - A signature stone drops ONCE per leader (guarded by FLAG_BNET_STONE_BASE + n); the script
 //    sets the guard flag only after a confirmed give, so a full bag stays reclaimable.
@@ -44,19 +45,6 @@
 //      unused_DC4) and battleNetBestStreak (was unused_EFA). Reusing bytes that were already
 //      allocated and never read is precisely why these needed no SAVE_FORMAT_VERSION bump.
 //   3. Two file-scope statics (sPendingStoneFlag1/2) — per-battle, deliberately not persisted.
-//   4. Borrowed script vars: VAR_DIFFICULTY (tier swap around a sim) and VAR_TEMP_1.
-//
-// Consolidating would COST bytes, not save them: a flag is 1 bit inside an already-allocated
-// bank, and moving the two counters out of their dead-field slots would need real new SaveBlock2
-// space — of which there is 84 bytes total. The four homes are the cheap arrangement; this block
-// exists so the next reader does not "fix" it.
-//
-// VAR_DIFFICULTY has a SECOND writer: data/scripts/battle_net.inc push/pops the tier through
-// VAR_TEMP_1 around a sim, while src/region_switch.c claims ownership of it. That works today —
-// the restore is on both the win and the loss path, and ResyncCurrentRegionFromMap ->
-// SyncDifficultyForRegion() self-heals a stranded tier on the next Continue. The risk is
-// precedent: the next feature needing a temporary tier will copy this pattern and one of them
-// will miss a path. If you add one, go through that self-heal rather than a third ad-hoc push.
 
 #define STONE(n)  (FLAG_BNET_STONE_BASE + (n))
 #define BEATEN(n) (FLAG_BNET_BEATEN_BASE + (n))
@@ -160,7 +148,7 @@ void TryBattleNetRematchReward(void)
     gSpecialVar_0x8008 = ITEM_NONE;
     gSpecialVar_0x8009 = ITEM_NONE;
 
-    if (GetCurrentDifficultyLevel() != DIFFICULTY_HARD)
+    if (!IsRegionChampion(GetActiveRegion()))
     {
         gSpecialVar_Result = 0;
         return;
@@ -499,35 +487,6 @@ static bool32 BnetPoolAccept(u32 species, u32 mode, u32 type, const u8 *preEvoMa
     return TRUE;
 }
 
-static u32 BnetCountUsableMons(void)
-{
-    u32 i, usable = 0;
-
-    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
-    {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
-         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
-            usable++;
-    }
-    return usable;
-}
-
-static u32 BnetAvgPartyLevel(void)
-{
-    u32 i, total = 0, mons = 0;
-
-    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
-    {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
-         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
-        {
-            total += GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
-            mons++;
-        }
-    }
-    return mons != 0 ? total / mons : 5;
-}
-
 static void BnetHandleBattleEnd(void)
 {
     // Clear the sim marker (0xFF = battle_special.c's "no special battle" idiom). The engine
@@ -571,11 +530,12 @@ void DoBattleNetSimBattle(void)
 {
     u32 mode = gSpecialVar_0x8004;
     u32 type = TYPE_NONE;
-    u32 i, s, count, level, pool, idx, otID;
+    u32 i, s, count, pool, idx, otID;
+    u32 reference = GetTrainerLevelReference();
     u16 picked[4];
     u8 preEvoMark[SPECIES_DEOXYS / 8 + 1] = {0};
 
-    if (BnetCountUsableMons() == 0)
+    if (reference == 0)
     {
         gSpecialVar_Result = 0;
         return;
@@ -598,28 +558,8 @@ void DoBattleNetSimBattle(void)
     else if (mode == BNET_MODE_STREAK)
         type = sBnetTypes[Random() % ARRAY_COUNT(sBnetTypes)];
 
-    switch (mode)
-    {
-    case BNET_MODE_LV50:
-        level = 50;
-        break;
-    case BNET_MODE_LC:
-        level = 5;
+    if (mode == BNET_MODE_LC)
         BnetMarkPreEvos(preEvoMark);
-        break;
-    default: // SCALING / STREAK / MONOTYPE: a few levels below the party average
-    {
-        // Guard BEFORE subtracting: level is unsigned, and an early party (average <= 4)
-        // would wrap past zero, dodge the < 5 clamp, and field Lv100 opponents.
-        u32 sub = 2 + Random() % 4;
-
-        level = BnetAvgPartyLevel();
-        level = (level > sub + 5) ? level - sub : 5;
-        if (level > MAX_LEVEL)
-            level = MAX_LEVEL;
-        break;
-    }
-    }
 
     if (mode == BNET_MODE_SCALING || mode == BNET_MODE_STREAK)
         count = 2 + Random() % 3;
@@ -695,6 +635,14 @@ void DoBattleNetSimBattle(void)
     for (i = 0; i < count; i++)
     {
         struct TrainerMon fmon = {0};
+        u32 level;
+
+        if (mode == BNET_MODE_LV50)
+            level = 50;
+        else if (mode == BNET_MODE_LC)
+            level = 5;
+        else
+            level = RollTrainerLevel(reference);
 
         fmon.species = picked[i] & 0x7FFF;
         fmon.heldItem = ITEM_NONE;

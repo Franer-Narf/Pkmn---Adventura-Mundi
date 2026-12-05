@@ -146,6 +146,8 @@ WANT = [
     # VsSeekerRematch.lua / MatchCallRematch.lua: the trainer a battle was set up for, the Kanto
     # rematch states held in EWRAM (table ids >= MAX_REMATCH_ENTRIES), and the seeker's tasks.
     "gTrainerBattleParameter", "sKantoRematches", "sMatchCallState",
+    "gAiThinkingStruct", "gRngValue", "DoBattleNetSimBattle", "DoFacilityTrainerBattle",
+    "BattleNet_EventScript_SimRoxanne",
     "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_VsSeeker_ShowResponseToPlayer",
     "EventScript_VsSeekerChargingDone",
     # MoneySinkEdges.lua: the Day Care withdrawal fee GetDaycareCostAndPrepareString leaves for
@@ -431,6 +433,7 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
   ProtectStruct= { size = 12, palaceUnableToUseMove = 0x4000 },
   BattlePokemon= { size = 140, attack = 2, spAttack = 8, moves = 12, pp = 37, hp = 42, maxHP = 46, status1 = 80 },
   BattleScripting = { battleStyle = 29 },
+  AiThinkingStruct = { aiFlags = 20 },
   BattlePresentation = { dayPalette = 16, tintWithTime = 22, time = 24 },
                                                             -- include/battle_presentation.h, offsetof
                                                             --   probe with the modern CFLAGS.

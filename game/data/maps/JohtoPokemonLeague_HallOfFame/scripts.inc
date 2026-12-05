@@ -59,12 +59,11 @@ JohtoPokemonLeague_HallOfFame_EventScript_SetFirstGameClearFlags::
 	@ the only tile from which the door to Will's Room at (32,2) can be entered, and his line
 	@ is the pre-League "not taking new challengers" gatekeeper. Clearing his hide flag walled
 	@ off the Elite Four again the moment you became Champion, which contradicts the HARD
-	@ rematches set up a few lines below (VAR_DIFFICULTY and VAR_LEAGUE_STATE, 1).
+	@ rematches set up a few lines below (VAR_LEAGUE_STATE, 1).
 	setflag FLAG_INDIGOJUNCTION_HIDE_SILVER_GUARD
 	setflag FLAG_INDIGOJUNCTION_HIDE_KANTO_GUARD
 	setflag FLAG_IS_CHAMPION
 	setflag FLAG_JOHTO_CHAMPION
-	setvar VAR_DIFFICULTY, DIFFICULTY_HARD @ Feature C: Johto gym/E4 rematches go HARD
 	setflag FLAG_HIDE_BATTLEFRONTIER_ENGINEER
 	setvar VAR_LEAGUE_STATE, 1
 	setvar VAR_NEWBARK_TOWN_STATE, 6
@@ -108,7 +107,6 @@ JohtoPokemonLeague_HallOfFame_EventScript_SetGameClearFlags::
 	@ of another region first would clear Johto via this branch and never record it (breaking
 	@ IsNRegionChampion and the 2/3-region hub rewards).
 	setflag FLAG_JOHTO_CHAMPION
-	setvar VAR_DIFFICULTY, DIFFICULTY_HARD @ Feature C: Johto gym/E4 rematches go HARD
 	call_if_unset FLAG_CAUGHT_LUGIA, JohtoHoF_RespawnLugia
 	call_if_unset FLAG_CAUGHT_HO_OH, JohtoHoF_RespawnHoOh
 	call JohtoPokemonLeague_HallOfFame_EventScript_SpawnRoamers

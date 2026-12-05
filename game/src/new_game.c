@@ -51,7 +51,6 @@
 #include "union_room_chat.h"
 #include "constants/map_groups.h"
 #include "constants/items.h"
-#include "difficulty.h"
 #include "follower_npc.h"
 #include "regions.h"
 #include "constants/johto_flags.h"
@@ -319,7 +318,6 @@ void NewGameInitData(void)
     ResetTrainerHillResults();
     ResetTrainerTowerResults();
     ResetContestLinkResults();
-    SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();

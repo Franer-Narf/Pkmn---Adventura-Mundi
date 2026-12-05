@@ -1,3 +1,7 @@
+## 2026-12-06 — dificultad única y escalado 4.2
+
+Los entrenadores de combates abiertos sortean una vez los niveles de cada rival alrededor del Pokémon de mayor nivel del equipo. Los formatos fijos, los equipos de revancha, la IA y el guardado propio conservan sus reglas. Se reservó la opción antigua y se redujo el espacio ocupado por las tablas de entrenadores. Se corrigió el recuento documental de 4.1 a 17/17 casos C y 32/32 aserciones Lua.
+
 ## 2026-12-06 — reparto de experiencia 4.1
 
 Cada adversario concede la base completa a los participantes aptos y tres cuartos a los observadores aptos del equipo. Se retira el selector Shared Exp y el objeto Repartir Exp se conserva como coleccionable. Los multiplicadores, bonos, escalado individual y persistencia de Exp Rate conservan sus reglas. Validación dirigida de combates, juego nuevo, evolución y Continue en `TEST_PLAN.md`.

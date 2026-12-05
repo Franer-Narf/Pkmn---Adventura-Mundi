@@ -5,7 +5,6 @@
 #include "constants/regions.h"
 #include "constants/region_map_sections.h"
 #include "constants/vars.h"
-#include "constants/difficulty.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "constants/battle.h"
@@ -44,10 +43,6 @@ EWRAM_DATA enum Region gCurrentRegion = REGION_NONE;
 //
 // So the routine records the explicit active-region intent (the seam region-aware systems
 // and the deferred arrival-quest work hook into) and leaves the rest to the warp.
-// Feature C: gym-leader HARD rematches unlock per region. The difficulty tier follows the
-// ACTIVE region's champion status so a champion of one region still fights NORMAL first-run
-// teams in a region they haven't cleared (VAR_DIFFICULTY is global; HARD parties exist for
-// gym leaders in all three regions, so it must never leak across regions).
 bool8 IsRegionChampion(enum Region region)
 {
     switch (region)
@@ -83,23 +78,12 @@ void Adventura_ScrInternationalTravelUnlocked(struct ScriptContext *ctx)
     gSpecialVar_Result = Adventura_InternationalTravelUnlocked();
 }
 
-void SyncDifficultyForRegion(enum Region region)
-{
-    VarSet(VAR_DIFFICULTY, IsRegionChampion(region) ? DIFFICULTY_HARD : DIFFICULTY_NORMAL);
-}
-
-// INVARIANT (difficulty containment): every cross-region entry MUST pass through
-// SetCurrentRegion (hub gate) or ResyncCurrentRegionFromMap (warp/continue load).
-// A future cross-region warp that bypasses both would carry the previous region's
-// VAR_DIFFICULTY tier with it unnoticed - route new entry points through here.
 void SetCurrentRegion(enum Region region)
 {
     gCurrentRegion = region;
     gSaveBlock2Ptr->currentRegion = region; // persist so a reset / hub trip keeps the context (task 21)
-    SyncDifficultyForRegion(region);
 
     // Hub entry points set the destination respawn via SetRegionArrivalRespawn.
-    // Keep the region mirror/difficulty update independent of that arrival policy.
 }
 
 // Field-load re-sync for the EWRAM active-region mirror. gCurrentRegion lives only in EWRAM and
@@ -127,7 +111,6 @@ void ResyncCurrentRegionFromMap(void)
     if (gSaveBlock2Ptr->currentRegion != REGION_NONE)
     {
         gCurrentRegion = gSaveBlock2Ptr->currentRegion;
-        SyncDifficultyForRegion(gCurrentRegion);
         return;
     }
 
@@ -136,7 +119,6 @@ void ResyncCurrentRegionFromMap(void)
         return;
 
     gCurrentRegion = GetCurrentRegion();
-    SyncDifficultyForRegion(gCurrentRegion);
 }
 
 // Johto's day/night object pairs are gated on two HIDE flags, so the flag named for a time
@@ -284,7 +266,7 @@ static void SetRegionArrivalRespawn(enum Region region)
 // Fly is a cross-region entry too. The Battle Frontier and the event islands sit on Hoenn's region
 // map, so a player who reached them from Kanto or Johto (the Hub gate, the Olivine board) can Fly
 // to a mainland Hoenn city without passing either kind of crossing above. Like the Frontier dock
-// ferry it keeps the party, but it must not keep the previous region's difficulty, obedience badges
+// ferry it keeps the party, but it must not keep the previous region's obedience badges
 // or whiteout respawn. Flying to the Frontier claims nothing: it is region-agnostic.
 void RegionHub_ClaimRegionForFlyDestination(u32 mapSec)
 {

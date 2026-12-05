@@ -57,7 +57,7 @@ Transit hub**.
   teams once you are that region's Champion.
 - **Battle Net.** Simulated battles at a wall terminal in 50 Pokémon Center lobbies, plus a
   flagship floor in the hub with streak and rule rooms.
-- **Mega Evolution.** 39 Megas. Stones come from HARD rematch wins and a Shard vendor.
+- **Mega Evolution.** 39 Megas. Stones come from leader rematch wins and a Shard vendor.
 - **World Championship.** A 15-trainer bracket of champions, open after all three Leagues.
 - **Team Rocket ambushes.** Five one-against-two battles with Jessie and James.
 - **Costume Pokémon.** Seven one-off costume Pikachu, Squirtle, Eevee and Totodile to collect.

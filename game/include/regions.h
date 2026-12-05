@@ -38,7 +38,6 @@ void SetCurrentRegion(enum Region region);
 // IsNRegionChampion: TRUE once the player has cleared at least n regions' leagues.
 void DepositPartyToPC(void);
 bool8 IsNRegionChampion(u8 n);
-void SyncDifficultyForRegion(enum Region region);
 void RegionHub_ClaimRegionForFlyDestination(u32 mapSec);
 bool8 IsRegionChampion(enum Region region);
 // One eligibility rule shared by Birch, ferries, Hub Pass and regional gates.

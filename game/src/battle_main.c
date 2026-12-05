@@ -13,6 +13,7 @@
 #include "battle_pyramid.h"
 #include "battle_scripts.h"
 #include "battle_net.h"
+#include "trainer_scaling.h"
 #include "battle_setup.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
@@ -638,6 +639,19 @@ static void CB2_InitBattleInternal(void)
         }
         if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
             CalculatePartnerPartyCount();
+    }
+
+    // Scale generated NPC parties before send-out and before any battle recording
+    // snapshots the teams. Battle Net's generated rooms are prepared separately.
+    if (!gTestRunnerEnabled && (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED))
+     && !IsBattleNetSimBattle()
+     && (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER) || gSaveBlock2Ptr->frontier.lvlMode == FRONTIER_LVL_OPEN))
+    {
+        u32 reference = GetTrainerLevelReference();
+        ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_A], reference);
+        if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && !BATTLE_TWO_VS_ONE_OPPONENT)
+            ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_B], reference);
     }
 
     gMain.inBattle = TRUE;

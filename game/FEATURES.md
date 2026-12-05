@@ -161,12 +161,10 @@ Press A to show the destination on the map. Details are in
 
 ## Rematches
 
-- **Gym leaders.** Once you are a region's Champion, all eight of its leaders offer unlimited
-  rematches against a HARD team at Lv. 58 to 65 with held items. 19 of the 24 leaders Mega Evolve.
-- **Leagues.** The Elite Four and Champion also switch to HARD teams: Hoenn at Lv. 62 to 68, the
-  Kanto Elite Four at 70 to 76, the Kanto Champion at 77 to 80 and Johto at 70 to 78. Steven has a
-  HARD team at Lv. 78 to 82.
-- **Per region.** Being Champion of one region does not raise the difficulty of another.
+- **Gym leaders.** Once you are a region's Champion, all eight leaders offer rematches with their
+  existing post-League teams. Nineteen of the 24 leaders can Mega Evolve.
+- **Leagues.** The Elite Four and Champions retain their regional rematch teams. Steven retains
+  his post-League team.
 - **Hoenn Match Call.** Leaders still phone for rematches, and the champion rematch answers them.
 - **Kanto VS Seeker.** 85 trainer groups, with teams that step up at 3, 5 and 7 badges and again
   after the League. It recharges in 100 steps.
@@ -178,8 +176,8 @@ out, and no prize money changes hands.
 
 | Mode | Where | Pays |
 |---|---|---|
-| Scaling Type Trainer: two to four Pokémon of a type you pick, a few levels below your party | Any terminal | 1 BP and a 30% chance of a Shard |
-| Leader Sim: replays a gym leader's HARD team, unlocked by that region's championship | Any terminal | 2 BP |
+| Scaling Type Trainer: two to four Pokémon of a type you pick, scaled to your party's highest level | Any terminal | 1 BP and a 30% chance of a Shard |
+| Leader Sim: replays a gym leader's rematch team, unlocked by that region's championship | Any terminal | 2 BP |
 | Tower Streak: seven sims in a row | Flagship floor | 1 BP a win, 5 more for clearing all seven |
 | Lv. 50, Monotype and Little Cup rooms: three-Pokémon sims with a party rule | Flagship floor | 2 BP a win |
 
@@ -264,7 +262,8 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
   the battle lists every level gained.
 - **Automatic EXP sharing.** Eligible participants earn 100% of base EXP and eligible bench
   members earn 75%, before individual adjustments.
-- **No level caps and no Hard Mode.** HARD teams appear only in champion rematches.
+- **Trainer levels** are rolled at battle entry between 85% and 115% of the highest level in the
+  active party, including fainted Pokémon. Fixed-level formats such as Lv. 50 retain their rules.
 - **Exp. Share** remains a collectible held item.
 - **Shiny Charm** adds two extra shiny rolls.
 

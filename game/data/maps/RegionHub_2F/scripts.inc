@@ -290,7 +290,7 @@ BattleNet_Text_DirectorStoneOffer:
 	.string "POKéMON line - on the house!$"
 BattleNet_Text_DirectorDone:
 	.string "Shards buy the rest at our vendor.\n"
-	.string "Leaders on HARD rematches drop their\l"
+	.string "Leaders in rematches drop their\l"
 	.string "signature stones - go collect them all!$"
 BattleNet_Text_DirectorStoneLater:
 	.string "Changed your mind? Come back anytime\n"
@@ -303,14 +303,14 @@ BattleNet_Text_DirectorRingBagFull:
 	.string "I can hand you the MEGA RING.$"
 BattleNet_Text_DirectorRepeat:
 	.string "How's the MEGA RING treating you?\p"
-	.string "HARD rematch wins pay shards, and\n"
+	.string "Rematch wins pay shards, and\n"
 	.string "each leader's first drops a stone.$"
 BattleNet_Text_VendorIntro:
 	.string "MEGA STONES for SHARDS - any color\n"
 	.string "spends the same here.$"
 BattleNet_Text_VendorPoor:
 	.string "Not enough SHARDS, sorry.\p"
-	.string "HARD rematches, the sim terminals,\n"
+	.string "Rematches, the sim terminals,\n"
 	.string "and cave corners all pay out.$"
 BattleNet_Text_VendorBagFull:
 	.string "No BAG space for it!$"
@@ -331,9 +331,9 @@ BattleNet_Text_BpClerkBye:
 @ stones + the champion trio's MEWTWONITE pair. Opaque "/39" and "/30" read as noise.
 BattleNet_Text_Records:
 	.string "BATTLE NET RECORDS\p"
-	.string "Total HARD rematch wins: {STR_VAR_1}\p"
+	.string "Leader rematch wins: {STR_VAR_1}\p"
 	.string "Leaders, ELITE FOUR and champions\n"
-	.string "bested on HARD: {STR_VAR_2}/39\p"
+	.string "bested: {STR_VAR_2}/39\p"
 	.string "Signature MEGA STONES claimed:\n"
 	.string "{STR_VAR_3}/30$"
 BattleNet_Text_Records2:

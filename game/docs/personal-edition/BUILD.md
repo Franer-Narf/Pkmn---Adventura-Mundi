@@ -1,3 +1,48 @@
+## 4.2 — dificultad y escalado de entrenadores, 2026-12-06
+
+Base local y remota `632b74ec674bc335c07092110e3d91be7f8a28a7` (`adventura-4.1-stable`). GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5, Debian 13 de Codex Cloud y mGBA 0.11.0 con su parche Lua. Build incremental `make modern -j8`, código 0, con objetos y herramientas reutilizados. Logs de compilación y casos bajo `game/.cache/phase4-2/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `52668b65dff24174299d0bbfe9a2ef00b3ba82374b6d8dce6c7fc1d9f33f18b9` |
+| ELF | `a5a5f8c4f236b9fdbad9143505d7c5ead5c6dbb9ce5ef924ce7a61e2f40d4b1c` |
+| Mapa | `ec6aba74c9ea20f825915cc74d06bfa3ce46885457d8c5ab072440f00d95963c` |
+
+ROM enlazada **23.144.544 B** (**−178.160 B** frente a 4.1 en el mismo entorno). EWRAM **239.480 B** e IWRAM **28.204 B**, sin variación. El ahorro procede principalmente de sustituir las filas vacías por una tabla base y punteros a las 42 variantes existentes. El archivo ROM sigue rellenado a 32 MiB. En el primer menú de acción se observaron hasta **97.876 B** de payload de heap y **25 sprites** en los casos muestreados. Son muestras de inicio, no máximos de toda la animación o campaña. Se conserva v16/AMND, incluidos slots, bitfields, `VAR_DIFFICULTY` y `teams[3]`, sin campos añadidos.
+
+Desde `game/` en el entorno preparado:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+make check -j4 TESTS=test/battle/trainer_scaling.c \
+  TEST_SRCS="test/battle/trainer_scaling.c test/battle/exp.c test/battle/trainer_control.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+mkdir -p .cache
+work=$(mktemp -d .cache/phase4-2-run.XXXXXX)
+for filter in exp trainer_control; do
+  cp pokemonworld-test-headless.elf "$work/$filter.elf"
+  tools/patchelf/patchelf "$work/$filter.elf" gTestRunnerArgv "test/battle/$filter.c\0"
+  tools/mgba-rom-test-hydra/mgba-rom-test-hydra /workspace/.adventura-tools/mgba-rom-test \
+    arm-none-eabi-objcopy "$work/$filter.elf"
+done
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/bundle"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/bundle" --out "$work/runs" "$@"
+}
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+run_lua test/overworld/lua/AdventuraTrainerScaling.lua pokemonworld.gba "$fixture"
+run_lua test/overworld/lua/HoennStarter.lua
+run_lua --case-name AdventuraExperienceFresh test/overworld/lua/AdventuraExperience.lua
+run_lua --case-name AdventuraExperienceContinue --env PW_EXP_PRIOR_SAVE=1 \
+  test/overworld/lua/AdventuraExperience.lua pokemonworld.gba "$fixture"
+python3 test/overworld/SavePatch.py --check
+python3 tools/verify_arceus_exclusion.py
+```
+
+C: **4/4** de escalado, **20/20** de control de entrenadores y **16/16** de regresión EXP sobre el motor final. Lua: **70/70** escalado, **45/45** primer combate de Hoenn y **32/32** EXP nueva/Continue en la ROM publicada. Se comprobaron `VERDICT` y `case-result`. La fixture anterior conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. Validaciones de guardado y Arceus código 0, con 18/18 entradas deshabilitadas. El primer intento C usó la RNG interceptada por el runner, y los primeros Lua aislaron errores de preparación de región y entrada al menú de combate. Los intentos diagnósticos quedan fuera del total. El control de anchura pasó tras abreviar dos líneas del registro de Battle Net.
+
 ## 4.1 — experiencia y multiplicadores, 2026-12-06
 
 Base autorizada `fd1199df0063b2cbede9ebac2bc46625ebc27cd6` (`adventura-3.3-stable`). Compilación incremental `make modern -j8` desde `game/`, código 0, con GNU Arm 14.2.1, newlib 4.5 y binutils 2.44 en Debian 13 de Codex Cloud. Se reutilizaron los objetos disponibles y se recompilaron dependencias de las cabeceras tocadas. Evidencias locales bajo `game/.cache/phase4-1/`.
@@ -33,7 +78,7 @@ python3 test/overworld/SavePatch.py --check
 python3 tools/verify_arceus_exclusion.py
 ```
 
-C: **16/16** de EXP (`exp-c-v2.log`) y **1/1** sobre copias de Repartir Exp (`item-c.log`). El primer enlace de pruebas omitió `test/test_test_runner.c` y terminó antes de ejecutar casos. Lua: **16/16** partida nueva (`fresh-final.log`) y **16/16** partida propia anterior con Save/Continue (`continue-final.log`). En ambos constan `VERDICT` y `case-result` aprobados. La fixture conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. `SavePatch.py --check` código 0, exclusión de Arceus cinco PASS y 18/18 entradas deshabilitadas, `ValidateConfigRules.py` 13 reglas comprobadas. Los casos Lua usan encuentros guionizados y equipos desechables, sin sesiones completas de campaña. La suite general no se ejecutó.
+C: **17/17 en total**, 16/16 de EXP (`exp-c-v2.log`) y 1/1 sobre copias de Repartir Exp (`item-c.log`). El primer enlace de pruebas omitió `test/test_test_runner.c` y terminó antes de ejecutar casos. Lua: **16/16** partida nueva (`fresh-final.log`) y **16/16** partida propia anterior con Save/Continue (`continue-final.log`). En ambos constan `VERDICT` y `case-result` aprobados. La fixture conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. `SavePatch.py --check` código 0, exclusión de Arceus cinco PASS y 18/18 entradas deshabilitadas, `ValidateConfigRules.py` 13 reglas comprobadas. Los casos Lua usan encuentros guionizados y equipos desechables, sin sesiones completas de campaña. La suite general no se ejecutó.
 
 ## 3.3 — integridad y reutilización de ROM, 2026-12-06
 

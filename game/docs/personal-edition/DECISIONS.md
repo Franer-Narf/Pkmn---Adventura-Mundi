@@ -1,3 +1,9 @@
+## Confirmación para 4.2 — 2026-12-06
+
+La dificultad es única. En combates abiertos de entrenadores, cada rival sortea una vez su nivel de forma independiente, entre el 85 % redondeado hacia arriba y el 115 % redondeado hacia abajo del mayor nivel válido del equipo activo. Se incluyen los debilitados. Los huevos, huecos, especies inválidas y el PC quedan fuera de la referencia. Los equipos Normal son la referencia de primera vuelta. Las variantes existentes de posliga, revanchas y simulación de líderes conservan sus rosters e IA mediante los desbloqueos originales. `VAR_DIFFICULTY` queda reservado en las partidas propias.
+
+El usuario confirmó la conservación de los formatos de nivel fijo y el escalado en los abiertos. Battle Net y Frente Batalla de nivel 50 mantienen sus reglas. Little Cup y las tiendas de combate mantienen sus formatos preexistentes. El rescate de Abedul inicia un combate salvaje de tutorial a nivel 2. Los combates contra otros jugadores y la reproducción de videos conservan sus equipos originales. El maestro v3.3 permanece intacto.
+
 ## Decisión aprobada para 4.1 — 2026-12-06
 
 La experiencia se reparte automáticamente desde la partida nueva. Por adversario, cada participante apto recibe el **100 %** de la base y cada observador apto del equipo recibe el **75 %**, truncado con aritmética entera. Se conserva el mínimo original del reparto y de los ajustes. Cada Pokémon recibe una sola recompensa, independiente del tamaño del equipo. Los huevos, espacios vacíos, debilitados, Pokémon del PC y Pokémon de nivel 100 quedan excluidos de la experiencia. Se mantienen los combates que no conceden experiencia.
