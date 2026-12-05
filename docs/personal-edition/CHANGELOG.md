@@ -1,3 +1,7 @@
+## 2026-12-05 — integración climática de combate 2.4
+
+Configurado `B_OVERWORLD_SNOW=GEN_8` para que nieve ambiental produzca granizo en combate mediante la ruta existente, conservando nieve moderna de otros orígenes. Sin cambios de reloj, probabilidades, mapas, guardado ni mecánicas globales de hielo. Nuevas pruebas C y Lua: 28/28 y 60/60. Decisiones de granizo y futura unificación funcional de bicicletas registradas; bicicletas sin implementación en esta sesión. Fase 2 cerrada solo en alcance dirigido; límites en `PROJECT_STATUS.md`.
+
 ## 2026-12-05 — meteorología dinámica 2.3
 
 Selección determinista por día lógico, región y periodo para exteriores elegibles; reutilización de Drought, lluvia, nieve y transiciones existentes. Prioridad de climas fijos/argumentales, diferimiento seguro en escenas y combate, sin cambios de guardado ni reloj. Build incremental, 104/104 pruebas nuevas y 22/22 de regresión visual; mediciones y hashes en `BUILD.md`. 2.4 no iniciada.

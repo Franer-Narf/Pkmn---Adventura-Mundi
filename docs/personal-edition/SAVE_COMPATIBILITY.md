@@ -1,3 +1,7 @@
+## 2.4 — sin cambio de guardado, 2026-12-05
+
+Se cambió solo `B_OVERWORLD_SNOW` en configuración de combate. El clima sigue derivado del día lógico, región y periodo, sin campo persistente propio. Formato v16/AMND, SaveBlock1/2/3, PokemonStorage, offsets, checksums y dos slots intactos; `teams[3]` no reasignado. `SavePatch.py --check` código 0. Las pruebas de Continue y recuperación de 2.1–2.3 permanecen aplicables porque no se tocó el guardado; no se repitió la sonda ABI.
+
 ## 2.3 — meteorología sin cambio de contrato, 2026-12-05
 
 La previsión es función determinista de día lógico propio, región y periodo; no se guarda un nuevo campo ni se usa RTC real. El cache de mapa es volátil y se reconstruye desde la partida v16/AMND al cargar. SaveBlock1/2/3, PokemonStorage, offsets, checksums y slots alternos no se modificaron; `SavePatch.py --check` código 0. `AdventuraWeather` 31/31 y `AdventuraWeatherRollover` 10/10 verificaron guardado, Continue y reajuste visible con meteorología reproducible. No se repitió la sonda ABI 53/53 por ausencia de cambios estructurales.

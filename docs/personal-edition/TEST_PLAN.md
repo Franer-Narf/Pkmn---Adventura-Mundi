@@ -1,3 +1,9 @@
+## 2.4 — resultados dirigidos y pendientes de estabilización, 2026-12-05
+
+Sobre ROM `aaaab2af…3faf33dd445`: `AdventuraWeatherCombat.lua` pasó normal 10/10, sol 12/12, lluvia 10/10, granizo 10/10, entrenador 8/8 y clima de script 10/10. Comprueba clima de combate real, retorno al campo, cruce 20 min y recursos muestreados. Los ocho filtros C pasaron 28/28: daño Fuego/Agua, daño residual e inmunidad de granizo, Cloud Nine, ausencia de bono defensivo de nieve bajo granizo, Danza Lluvia, Aviso Nieve, Sequía, Llovizna, duración y nieve de otros orígenes. Ver logs y comandos de `BUILD.md`. Filtro inicial sin casos encontrado: no cuenta. El servicio temporal, probabilidades, climas de mapa, Save/Continue y visuales 2.1–2.3 conservan evidencia previa; no se repitieron.
+
+Pendientes de estabilización: suite general de combate, campañas completas, combinaciones exhaustivas de combates especiales y máximos dinámicos globales. No atribuir a los casos C aislados la comprobación de todas las rutas del overworld, ni a las muestras del primer menú los picos de animaciones.
+
 ## 2.3 — validación dirigida, 2026-12-05
 
 Final ROM `83630801…81314`: `AdventuraWeather` 31/31 (20/30 min, estabilidad, mapas, interiores/cueva, cuatro efectos, Save/Continue); `AdventuraWeatherPriority` 14/14 (script, climas fijos/especiales, semillas por región); `AdventuraWeatherDistribution` 6/6 (1.000 días y noches: día 592/162/148/98, noche 712/0/195/93 en normal/sol/lluvia/nieve); `AdventuraWeatherRollover` 10/10; `AdventuraWeatherResources` 24/24; `AdventuraWeatherScene` 7/7 (diferimiento y aplicación al liberar control); `AdventuraWeatherBattle` 12/12 (combate salvaje y retorno). Regresión visual 2.2 22/22 sobre ROM final. Log, bundle, comandos y capturas en `BUILD.md` y `PROJECT_STATUS.md`. En 2.4 validar efectos climáticos en combate, incluidas reglas nieve/granizo, sin declararlos probados aquí. Suite general y picos dinámicos globales pendientes.
