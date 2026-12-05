@@ -1,3 +1,7 @@
+## 2026-12-05 — huevo inicial 3.1
+
+Huevo Latios/Latias directo al equipo de partida nueva según sexo, naturaleza Seria, IV31/EV85; eclosión original conserva los datos y fija amistad191. Sin entrega ni regla especial de 100 pasos. Build incremental y 149/149 aserciones dirigidas, incluida partida propia anterior sin añadido retroactivo. Contrato v16/AMND y memoria persistente sin cambios; decisiones y pruebas registradas. 3.2 no iniciada.
+
 ## 2026-12-05 — integración climática de combate 2.4
 
 Configurado `B_OVERWORLD_SNOW=GEN_8` para que nieve ambiental produzca granizo en combate mediante la ruta existente, conservando nieve moderna de otros orígenes. Sin cambios de reloj, probabilidades, mapas, guardado ni mecánicas globales de hielo. Nuevas pruebas C y Lua: 28/28 y 60/60. Decisiones de granizo y futura unificación funcional de bicicletas registradas; bicicletas sin implementación en esta sesión. Fase 2 cerrada solo en alcance dirigido; límites en `PROJECT_STATUS.md`.

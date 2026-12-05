@@ -23,6 +23,7 @@ u8 GetNumLevelsGainedFromDaycare(void);
 void TriggerPendingDaycareEgg(void);
 void RejectEggFromDayCare(void);
 void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation);
+void CreateEggWithPersonalityAndIVs(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation, u32 personality, u8 fixedIV);
 void GiveEggFromDaycare(void);
 bool8 ShouldEggHatch(void);
 enum Species GetSelectedMonNicknameAndSpecies(void);

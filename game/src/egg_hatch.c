@@ -1,6 +1,7 @@
 #include "global.h"
 #include "pokemon.h"
 #include "egg_hatch.h"
+#include "new_game.h"
 #include "pokedex.h"
 #include "constants/items.h"
 #include "constants/region_map_sections.h" // task 18a: MAPSEC_SPECIAL_AREA sentinel
@@ -315,10 +316,14 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
     enum PokeBall ball;
     u8 i, friendship, language, gameMet, markings, isModernFatefulEncounter;
     bool32 isShiny;
+    bool8 isAdventuraStarterEgg;
     enum Move moves[MAX_MON_MOVES];
     u32 ivs[NUM_STATS];
+    u8 evs[NUM_STATS];
 
     species = GetMonData(egg, MON_DATA_SPECIES);
+    isAdventuraStarterEgg = (species == SPECIES_LATIOS || species == SPECIES_LATIAS)
+                         && GetNature(egg) == NATURE_SERIOUS;
     regionalIdentity = GetMonData(egg, MON_DATA_REGIONAL_ID);
 
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -327,7 +332,12 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
     personality = GetMonData(egg, MON_DATA_PERSONALITY);
 
     for (i = 0; i < NUM_STATS; i++)
+    {
         ivs[i] = GetMonData(egg, MON_DATA_HP_IV + i);
+        evs[i] = GetMonData(egg, MON_DATA_HP_EV + i);
+        if (ivs[i] != ADVENTURA_STARTER_EGG_IV || evs[i] != ADVENTURA_STARTER_EGG_EV)
+            isAdventuraStarterEgg = FALSE;
+    }
 
     // The language is initially read from the Egg but is later overwritten below
     language = GetMonData(egg, MON_DATA_LANGUAGE);
@@ -345,14 +355,18 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
         SetMonData(temp, MON_DATA_MOVE1 + i,  &moves[i]);
 
     for (i = 0; i < NUM_STATS; i++)
-        SetMonData(temp, MON_DATA_HP_IV + i,  &ivs[i]);
+    {
+        SetMonData(temp, MON_DATA_HP_IV + i, &ivs[i]);
+        if (isAdventuraStarterEgg)
+            SetMonData(temp, MON_DATA_HP_EV + i, &evs[i]);
+    }
 
     language = GAME_LANGUAGE;
     SetMonData(temp, MON_DATA_LANGUAGE, &language);
     SetMonData(temp, MON_DATA_MET_GAME, &gameMet);
     SetMonData(temp, MON_DATA_MARKINGS, &markings);
 
-    friendship = 120;
+    friendship = isAdventuraStarterEgg ? ADVENTURA_STARTER_HATCH_FRIENDSHIP : 120;
     SetMonData(temp, MON_DATA_FRIENDSHIP, &friendship);
     SetMonData(temp, MON_DATA_POKERUS, &pokerus);
     SetMonData(temp, MON_DATA_MODERN_FATEFUL_ENCOUNTER, &isModernFatefulEncounter);

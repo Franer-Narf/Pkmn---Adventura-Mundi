@@ -1,3 +1,7 @@
+## Medición 3.1 — 2026-12-05
+
+ROM enlazada **23.323.688/33.554.432 B** (+320 B respecto a 2.4); EWRAM **239.480/262.144 B**, IWRAM **28.204/32.768 B** (ambas sin cambio). Hashes y log en `BUILD.md`. SaveBlock1 14.752 B, SaveBlock2 3.888 B (80 B sectoriales), SaveBlock3 1.408 B y PokemonStorage 34.144 B conservan tamaños y offsets de ABI 53/53; sin campos nuevos, no se repitió sonda. `RegionalTravelSave.teams[3]` sigue ocupado (156 B), 0 B recuperados. No se midieron máximos dinámicos globales en 3.1.
+
 ## Medición 2.4 — 2026-12-05
 
 ROM enlazada 23.323.368/33.554.432 B, EWRAM 239.480/262.144 B, IWRAM 28.204/32.768 B: **0 B de variación** frente a 2.3. El SHA-256 de ROM/ELF cambió; el mapa enlazado conserva hash y tamaños. Sin campos persistentes nuevos: SaveBlock1 14.752 B, SaveBlock2 3.888 B (80 B sectoriales), SaveBlock3 1.408 B, PokemonStorage 34.144 B, reutilizados de ABI 53/53 sin cambio de layout. `teams[3]` 156 B ocupados y 0 B recuperados. Muestras en combate: normal 13 sprites/17 OAM/433 tiles OBJ; sol 16/18/441; lluvia, granizo, entrenador y lluvia por script 14/18/441; payload heap 97.876 B en todos. Máximos observados 16/64 sprites, 18/128 OAM, 441/1024 tiles OBJ, 97.876/115.968 B heap. Son muestras del primer menú de acción, no máximos globales ni mediciones de todas las animaciones. Los recursos de campo medidos en 2.3 conservan su evidencia.

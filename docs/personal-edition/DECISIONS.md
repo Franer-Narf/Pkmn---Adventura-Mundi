@@ -1,3 +1,7 @@
+## Decisión aprobada para 3.1 — 2026-12-05
+
+El huevo especial se incorpora **directamente en la primera posición del equipo al crear una partida nueva**, sin evento de entrega, madre ni diálogo adicional. Masculino: Latios; femenino: Latias; naturaleza **Seria**. Se conservan seis IV de 31, seis EV de 85, habilidad natural, probabilidad variocolor natural, nivel y movimientos originales; amistad **191 tras eclosionar**. La eclosión usa íntegramente el mecanismo original, sin regla de 100 pasos, contador ni restricción especial. No se añade retroactivamente a partidas propias existentes. Esta decisión posterior sustituye los pasajes incompatibles del maestro v3.3, que permanece íntegro. **D-01 resuelta; P-04 sustituida y sin cuestión activa de paso/PC.** Fase 3: 3.1 huevo; 3.2 Arceus; 3.3 regresión y cierre. Cada subtarea requiere autorización individual.
+
 ## Decisiones posteriores aprobadas — 2.4 y futura 5.2, 2026-12-05
 
 **Clima:** la nieve ambiental se traduce en granizo al iniciar el combate. Se usa `B_OVERWORLD_SNOW=GEN_8`; las mecánicas de nieve moderna de otros orígenes permanecen. La comprobación V32-P03 queda resuelta junto con el ciclo de 20/10 minutos ya validado. No se alteran probabilidades, climas fijos ni reglas generales de hielo.
@@ -20,7 +24,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 |---|---|---|
 | 1.4 campañas | Ninguna identificada con la norma vigente; cualquier nueva ambigüedad se consulta. | Scripts de entradas Johto/Kanto, iniciales, rutas alternativas y regresión regional. |
 | 2 tiempo/clima | D-07: momento exacto del abono cuando aplique; P-03 sustituida por el reloj de tiempo jugado. | V32-P03 resuelta en 2.1–2.4: ciclo 20/10 y nieve exterior → granizo de combate. |
-| 3 huevo | D-01: naturaleza neutra concreta; P-04: paso válido y huevo en PC. | Datos y eclosión sobre inicio Hoenn. |
+| 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 regresión, pendientes de autorización. |
 | 4 combate/EXP | D-03: acceso/persistencia de revanchas contra jefes. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | Bicicletas funcionalmente unificadas aprobadas para 5.2; sin objeto nuevo. | P-06: medallas; V32-P02: capacidades, sprites Johto y submenú aún por comprobar en 5.2. |
 | 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
@@ -28,7 +32,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
 | 10 localización/estabilización | P-09: variante de español; P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
 
-D-02, D-05, D-08 y D-09 están cerradas o no aplican; P-02, P-07 y P-08 no reabren compatibilidad histórica, monturas ni residentes autónomos. P-11 es planificación y no autorización. Las resoluciones O-01–O-13 y V32 aprobadas conservan su autoridad.
+D-02, D-05, D-08 y D-09 están cerradas o no aplican; P-02, P-07 y P-08 no reabren compatibilidad histórica, monturas ni residentes autónomos. P-11 es planificación y no autorización. Las resoluciones O-01–O-12 y V32 aprobadas conservan su autoridad; O-13 fue sustituida por la decisión posterior de 3.1.
 
 ## Decisión de guardado y cierre 1.1 — 3 de diciembre de 2026
 
@@ -68,13 +72,13 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | O-10 | Exclusión jugable/narrativa de Arceus, conservar componentes internos necesarios. |
 | O-11 | PC remoto en menú principal tras Liga de Hoenn; sin objeto. |
 | O-12 | Solo tres regiones y plantel existente; no infraestructura específica para ampliaciones. |
-| O-13 | Huevo inicial v3.2 intacto; naturaleza neutra concreta sigue pendiente. |
+| O-13 | Resolución histórica sustituida en 3.1: huevo directo al equipo, naturaleza Seria y eclosión original. |
 
 ## Revisión de decisiones D-01–D-12
 
 | ID | Estado y asunto residual |
 |---|---|
-| D-01 | Pendiente: naturaleza neutra concreta del huevo. |
+| D-01 | Resuelta en 3.1: naturaleza Seria. |
 | D-02 | Cerrada por O-03: dificultad única 85–115 % del máximo; sin otros modos ni modificadores especiales. |
 | D-03 | Parcialmente resuelta por O-05: inclusión de todos, variantes existentes. Pendientes obtención, persistencia de solicitudes y acceso seguro a jefes. |
 | D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; dimensiones y punto exacto de conexión pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
@@ -94,7 +98,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | P-01 | Resuelta en alcance por O-12: plantel existente, sin ampliación. Auditar especies habilitadas, obtenibles y formas/evoluciones incluidas. |
 | P-02 | Resuelta por O-02: no migrar originales; compatibilidad propia cuando viable. |
 | P-03 | Sustituida por decisión posterior de tiempo jugado, implementada y validada en 2.1. |
-| P-04 | Pendiente: definición de paso válido y huevo inicial en PC. |
+| P-04 | Sustituida en 3.1: huevo directo al equipo y eclosión original, sin regla de 100 pasos. |
 | P-05 | Resuelta en alcance por O-03: todos los entrenadores; pendiente verificar incompatibilidades de scripts y legalidad de movimientos a niveles generados. |
 | P-06 | Parcialmente resuelta: medallas solo cuando corresponden; auditar equivalencias regionales. |
 | P-07 | No aplica: monturas retiradas. |

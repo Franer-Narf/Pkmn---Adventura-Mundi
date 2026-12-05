@@ -9,7 +9,7 @@ F.run(function()
     "map="..F.grp().."/"..F.mapn())
   if not reached then F.finish(); return end
   F.check("new game records Hoenn active region", F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3)
-  F.check("new game begins with empty party", F.r8(S.gPartiesCount)==0)
+  F.check("new game begins with only the special egg", F.r8(S.gPartiesCount)==1 and (F.r8(S.gParties+19)&4)~=0)
   F.shot("hoenn_truck")
   F.idle(1100)
   F.check("truck introduction releases player", F.ensureFree())
@@ -135,7 +135,7 @@ F.run(function()
   F.L(string.format("after choosing starter cb2=%08X party=%d battlers=%d battleSpecies=%d",
     F.cb2(),F.r8(S.gPartiesCount),F.battlers(),F.r16(S.gBattleMons)))
   F.check("traditional starter is Torchic in first battle",
-    F.r8(S.gPartiesCount)==1 and F.r16(S.gBattleMons)==255)
+    F.r8(S.gPartiesCount)==2 and F.r16(S.gBattleMons)==255)
   for _=1,220 do
     if F.grp()==1 and F.mapn()==4 then break end
     F.press("A",2);F.idle(25)
@@ -144,7 +144,7 @@ F.run(function()
     F.grp(),F.mapn(),F.outcome(),F.r8(S.gPartiesCount)))
   F.check("first battle is won",F.outcome()==1)
   F.check("first rescue battle leads to Birch lab",F.grp()==1 and F.mapn()==4)
-  F.check("starter remains in the global party",F.r8(S.gPartiesCount)==1)
+  F.check("egg and starter remain in global party",F.r8(S.gPartiesCount)==2 and (F.r8(S.gParties+19)&4)~=0 and (F.r8(S.gParties+100+19)&4)==0)
   local yesno=0
   for _=1,160 do
     local labState=F.r16(F.sb1()+S.SaveBlock1.vars+(0x4084-0x4000)*2)
@@ -162,9 +162,9 @@ F.run(function()
   local labState=F.r16(F.sb1()+S.SaveBlock1.vars+(0x4084-0x4000)*2)
   F.L(string.format("lab state=%d yesno=%d lock=%d",labState,yesno,F.r8(S.sLockFieldControls)))
   F.check("Birch gives starter and directs first Hoenn campaign",labState>=3 and F.r8(S.sLockFieldControls)==0)
-  F.check("starter stays in party after delivery",F.r8(S.gPartiesCount)==1)
+  F.check("egg and starter stay in party after delivery",F.r8(S.gPartiesCount)==2 and (F.r8(S.gParties+19)&4)~=0)
   local before={}
-  for i=0,99 do before[i]=F.r8(S.gParties+i) end
+  for i=0,199 do before[i]=F.r8(S.gParties+i) end
   F.press("Start",2);F.idle(60)
   local saveIcon=F.selectStartIcon(7)
   F.check("Save action available in Hoenn introduction",saveIcon)
@@ -178,9 +178,9 @@ F.run(function()
       and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16
       and F.r8(F.sb2()+0xF2C)==65 and F.r8(F.sb2()+0xF2D)==77
       and F.r8(F.sb2()+0xF2E)==78 and F.r8(F.sb2()+0xF2F)==68)
-    local same=F.r8(S.gPartiesCount)==1
-    for i=0,99 do if before[i]~=F.r8(S.gParties+i) then same=false;break end end
-    F.check("Continue preserves first starter byte-for-byte",same)
+    local same=F.r8(S.gPartiesCount)==2
+    for i=0,199 do if before[i]~=F.r8(S.gParties+i) then same=false;break end end
+    F.check("Continue preserves egg and starter byte-for-byte",same)
   end
   F.shot("starter_continue")
   F.finish()

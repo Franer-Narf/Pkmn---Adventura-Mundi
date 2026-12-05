@@ -1,3 +1,19 @@
+## 3.1 — ROM propia y pruebas dirigidas, 2026-12-05
+
+Desde `game/`: `make modern -j8 > docs/personal-edition/phase3-1-build-v1.log 2>&1`, código 0, sin `make clean` ni cambio de Makefile. Advertencias de deprecación heredadas; ningún error de enlace. SHA-256 ROM `058927d2e46fd5535b928fff705f880f504bdb41e97d3a9fbde5ec05fd96cc2e`, ELF `23eeca4b08d5240fc9c4a22db8f2cf3f3cf113db139225c870ef0743e9ad43aa`, mapa `ec506aacba5168fabdc3c596d99abfeab7f86578eab6bd3781984d3f51c6db89`. ROM enlazada 23.323.688 B (+320 frente a 2.4), EWRAM 239.480 B e IWRAM 28.204 B (sin cambio). `python3 test/overworld/SavePatch.py --check > docs/personal-edition/phase3-1-save-check.log 2>&1` código 0. Bundle local: `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase3-1-bundle-v1`.
+
+Comando base desde `game/`: `python3 test/overworld/NativeRunner.py run --bundle .cache/phase3-1-bundle-v1 --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/<salida> test/overworld/lua/<Caso>.lua > docs/personal-edition/<log>.log 2>&1`. Para casos especiales anteponer `--env PW_EGG_FEMALE=1` o `--env PW_EGG_ORDINARY=1` antes de `--out`. Para partida propia anterior, añadir los argumentos finales `.cache/phase3-1-bundle-v1/pokemonworld.gba docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav`. Comprobar `VERDICT` y `case-result` además del código de salida; solo partidas desechables.
+
+| Caso / condición | Resultado | Log final |
+|---|---:|---|
+| `AdventuraStarterEgg`, masculino / femenino | 10/10; 11/11 | `phase3-1-male.log`; `phase3-1-female.log` |
+| `HoennStarter`, huevo + Torchic + primer combate + Continue | 44/44 | `phase3-1-starter-final.log` |
+| `AdventuraEggHatch`, Latios / Latias / Togepi ordinario | 14/14; 15/15; 15/15 | `phase3-1-hatch-final.log`; `phase3-1-female-hatch-final.log`; `phase3-1-ordinary-final.log` |
+| `HoennStart`, `HoennStartFemale` | 17/17; 20/20 | `phase3-1-male-intro-final.log`; `phase3-1-female_intro-final.log` |
+| `AdventuraOwnSaveNoEgg`, propia anterior v16/AMND | 3/3 | `phase3-1-old-save.log` |
+
+Nueve ejecuciones: **149/149**. Fixture anterior `own-v16-story.raw.sav` SHA-256 antes/después `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. La prueba de eclosión puso ciclos a cero y contador de pasos cerca del límite solo en memoria de emulador; ejecutó un paso y la escena de eclosión reales. Capturas y SaveRAM desechable en `.cache/phase3-1-*`. Intentos previos conservados como diagnóstico, sin sumarlos. No se repitió ABI ni suite general por no cambiar layout ni haber dependencia directa.
+
 ## 2.4 — build y pruebas climáticas dirigidas, 2026-12-05
 
 Desde `game/`: `make modern -j8 > docs/personal-edition/phase2-4-build-v1.log 2>&1`, código 0, sin `make clean` ni cambio de Makefile. Advertencias heredadas de `bug_contest`, `oak_speech`, `regional_travel`, `rtc` y `scrcmd`; ningún error. SHA-256 ROM `aaaab2afa01c062c572fc4e8acc1f281956a5245eb1fc62e568e23faf33dd445`; ELF `622112200e2e0eb6d1a19964530aa3086455cd645bf2657c6ca46459d759ae05`; mapa `32a18d2dd4169ef5d4179c6976bc1341cb876b922107b56df9bd74a87e90eef8`. Enlace: ROM 23.323.368 B, EWRAM 239.480 B, IWRAM 28.204 B; sin delta respecto a 2.3. El cambio de bytes del binario sin cambio de tamaño es la configuración `B_OVERWORLD_SNOW=GEN_8`. `python3 test/overworld/SavePatch.py --check` código 0. Bundle: `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase2-4-bundle-v1`.
