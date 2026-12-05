@@ -9837,11 +9837,10 @@ bool32 IsSleepClauseEnabled(void)
 }
 
 #if !TESTING
-// A trainer's half-team setting comes from the same difficulty entry its party does, so a tier
-// with no party of its own falls back to Normal here too.
+// A trainer's half-team setting follows the selected roster.
 static bool32 IsHalfTeamTrainer(u16 trainerId)
 {
-    return gTrainers[GetTrainerDifficultyLevel(trainerId)][trainerId].multiTeamSize == MULTI_TEAM_SIZE_HALF;
+    return GetTrainerRoster(SanitizeTrainerId(trainerId))->multiTeamSize == MULTI_TEAM_SIZE_HALF;
 }
 #endif
 

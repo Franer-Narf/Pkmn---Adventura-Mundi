@@ -227,14 +227,27 @@ const union AnimCmd *const gAnims_Trainer[] ={
 };
 
 #if !TESTING
-const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
+#define TRAINERPROC_ROSTER_NORMAL 1
+#define TRAINERPROC_ROSTER_HARD 2
+
+#define TRAINERPROC_ROSTER TRAINERPROC_ROSTER_NORMAL
+const struct Trainer gTrainers[TRAINERS_COUNT] =
 {
 #include "data/trainers.h"
-// Region merge (E5-1): Kanto (FRLG) parties resident at the id block after Johto -
-// opponents_frlg.h rebases every TRAINER_* by KANTO_TRAINER_ID_OFFSET, so these
-// designated initializers land at ids 1097..1719.
 #include "data/trainers_frlg.h"
 };
+#undef TRAINERPROC_ROSTER
+
+// Only trainers with an authored rematch need a second Trainer struct.
+#define TRAINERPROC_ROSTER TRAINERPROC_ROSTER_HARD
+const struct Trainer *const gTrainerRematches[TRAINERS_COUNT] =
+{
+#include "data/trainers.h"
+#include "data/trainers_frlg.h"
+};
+#undef TRAINERPROC_ROSTER
+#undef TRAINERPROC_ROSTER_HARD
+#undef TRAINERPROC_ROSTER_NORMAL
 #endif
 
 // Compile-time invariants for the merged trainer table (deep-review tasks 17 + 19).

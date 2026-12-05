@@ -3,7 +3,7 @@
 @ sites; do NOT rely on post-battle globals -- ResetTrainerOpponentIds() makes them unreliable).
 @
 @ Issue #5 (Battle Net + Mega Economy P1) attaches the rewards HERE, not at the 41 sites:
-@   - TryBattleNetRematchReward self-gates on DIFFICULTY_HARD (the 5 Hoenn league sites also fire
+@   - TryBattleNetRematchReward checks champion status in the active region (the 5 Hoenn league sites also fire
 @     on FIRST clears) and looks the trainer up in sBattleNetRewards (src/battle_net.c).
 @   - Shards pay out on every qualifying win: VAR_0x8006 = shard item, VAR_0x8007 = count.
 @   - A signature mega stone drops once per leader: VAR_0x8008 (and VAR_0x8009 for the Kanto
@@ -121,8 +121,8 @@ BattleNet_EventScript_PickTypeCancel:
 	setvar VAR_RESULT, 0
 	return
 
-@ Scaling Type Trainer: pick a type, fight 2-4 of it a few levels below the party
-@ average. Win: 1 BP + a 30% shard drop (checkitemspace-guarded like the rematch payout).
+@ Scaling Type Trainer: pick a type and fight 2–4 opponents scaled to the party maximum.
+@ Win: 1 BP plus a 30% shard drop, guarded by checkitemspace.
 @ Entry from the combined menu, so a cancelled type pick goes back to that menu.
 BattleNet_EventScript_Scaling::
 	call BattleNet_EventScript_PickType
@@ -173,7 +173,7 @@ BattleNet_EventScript_SimCantStart:
 	release
 	end
 
-@ Leader Sim: rerun any gym leader's HARD rematch as a simulation. BP only -- the
+@ Leader Sim: rerun any gym leader's rematch as a simulation. BP only -- the
 @ shard/stone economy stays on the real gym visits (no couch-farming). Gated per
 @ region on that region's championship. The 24 per-leader stubs exist because a
 @ trainerbattle target is a compile-time constant.
@@ -256,20 +256,15 @@ BattleNet_EventScript_LeaderNotChampion:
 	msgbox BattleNet_Text_LeaderNotChampion, MSGBOX_DEFAULT
 	goto BattleNet_EventScript_LeaderRegion
 
-@ Pre-battle setup shared by all 24 stubs. VAR_TEMP_1 holds the difficulty to
-@ restore; safe because nothing else runs between setup and SimBattleResult
-@ (FLAG_BNET_NO_WHITEOUT keeps a loss from whiting out and reloading the map).
+@ The Leader Sim flag selects the existing rematch roster and prevents whiteout.
 BattleNet_EventScript_SimBattleSetup::
-	copyvar VAR_TEMP_1, VAR_DIFFICULTY
-	setvar VAR_DIFFICULTY, DIFFICULTY_HARD
 	setflag FLAG_BNET_NO_WHITEOUT
 	special HealPlayerParty
 	return
 
 @ Both win AND loss land here: with FLAG_BNET_NO_WHITEOUT set, a defeat returns to
-@ this script instead of whiting out, so the difficulty restore always runs.
+@ this script instead of whiting out.
 BattleNet_EventScript_SimBattleResult::
-	copyvar VAR_DIFFICULTY, VAR_TEMP_1
 	clearflag FLAG_BNET_NO_WHITEOUT
 	special HealPlayerParty
 	specialvar VAR_RESULT, GetBattleOutcome

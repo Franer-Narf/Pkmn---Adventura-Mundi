@@ -379,3 +379,4 @@ BattleYesNoFrames	lua/BattleYesNoFrames.lua	fresh	0	required
 DexNavFogGrass	lua/DexNavFogGrass.lua	fresh	0	required
 BoxRibbonTitles	lua/BoxRibbonTitles.lua	fresh	0	required
 AdventuraExperience	lua/AdventuraExperience.lua	fresh	0	required
+AdventuraTrainerScaling	lua/AdventuraTrainerScaling.lua	fresh	0	manual

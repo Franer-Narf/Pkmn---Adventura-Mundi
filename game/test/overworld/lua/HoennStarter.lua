@@ -136,6 +136,9 @@ F.run(function()
     F.cb2(),F.r8(S.gPartiesCount),F.battlers(),F.r16(S.gBattleMons)))
   F.check("traditional starter is Torchic in first battle",
     F.r8(S.gPartiesCount)==2 and F.r16(S.gBattleMons)==255)
+  F.check("Birch rescue stays a wild tutorial with a level 2 Zigzagoon",
+    F.battleFlags() & (1 << 4) ~= 0 and F.battleFlags() & (1 << 3) == 0
+    and F.r8(S.gParties + 6 * S.Pokemon.size + S.Pokemon.level) == 2)
   for _=1,220 do
     if F.grp()==1 and F.mapn()==4 then break end
     F.press("A",2);F.idle(25)

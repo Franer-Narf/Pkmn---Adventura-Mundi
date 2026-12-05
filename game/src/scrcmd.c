@@ -1,6 +1,7 @@
 #include "global.h"
 #include "frontier_util.h"
 #include "battle_setup.h"
+#include "trainer_scaling.h"
 #include "battle_util.h"
 #include "berry.h"
 #include "clock.h"
@@ -2547,14 +2548,14 @@ bool8 ScrCmd_trainerbattle(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_TRAINERBATTLE);
 
+    if (GetTrainerLevelReference() == 0)
+    {
+        ctx->scriptPtr = EventScript_NoMonsForTrainerBattle;
+        return FALSE;
+    }
+
     TrainerBattleLoadArgs(ctx->scriptPtr);
     ctx->scriptPtr = BattleSetup_ConfigureTrainerBattle(ctx->scriptPtr);
-    // Region-switch boxes the whole party to the PC (see CheckForTrainersWantingBattle); a
-    // scripted battle with 0 usable mons would send out SPECIES_NONE. Eggs count toward
-    // party size but cannot battle, so an egg-only party (gift egg into an emptied party)
-    // must be swallowed the same way.
-    if (CountPartyNonEggMons() == 0)
-        ctx->scriptPtr = EventScript_NoMonsForTrainerBattle;
     return FALSE;
 }
 

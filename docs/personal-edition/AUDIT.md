@@ -1,3 +1,11 @@
+## 4.2 — rosters, rutas y formatos de nivel, 2026-12-06
+
+Las dos fuentes `trainers.party` y `trainers_frlg.party` contienen 27 y 15 variantes `Hard`, respectivamente. Las 42 difieren de sus filas Normal en composición, equipamiento u orden y contienen estrategias originales. No hay filas jugables Easy ni Expert. Las variantes se conservaron como rosters de posliga y simulación de líder, con los mismos IDs, datos, IA, recompensas y activadores regionales. El generador emite una tabla Normal y una tabla de punteros de revancha en juego. Las tablas de test siguen usando el formato original. Se retiraron las escrituras de `VAR_DIFFICULTY` de la nueva partida, Hall de Fama, cambios de región y Battle Net. El bytecode y el ID del campo se conservan por compatibilidad.
+
+`CB2_InitBattleInternal` recibe tanto las parties estándar como las ya preparadas por instalaciones de combate y guiones. Escala una vez antes de la salida y del registro del combate. Las dos parties enemigas comparten la misma referencia de jugador sin compartir sorteos. Battle Net genera directamente sus niveles abiertos con la misma función. Quedan fuera las reproducciones y el enlace: cambiar equipos ya recibidos o sortearlos localmente haría divergir el registro o los participantes. Los circuitos fijos de Frente Batalla y Battle Net mantienen niveles por decisión explícita. El rescate original de Abedul usa `BATTLE_TYPE_FIRST_BATTLE` sin `BATTLE_TYPE_TRAINER` y quedó probado con Zigzagoon salvaje nivel 2. Los guiones estándar rechazan la ausencia de niveles válidos con el aviso existente.
+
+La adaptación de movimientos utiliza learnsets de la especie y preevoluciones, MT/tutor, crianza y movimientos temáticos. Cuando se identifica una restricción de nivel que el nuevo nivel incumple, busca una alternativa ya aprendible y prioriza categoría y tipo. Los datos de los equipos originales no se reescriben.
+
 ## Cierre dirigido RF-01 y RF-02 — Fase 3, 2026-12-06
 
 **RF-01 validado en alcance dirigido:** ROM de 3.1, nueve ejecuciones **149/149**; ambos sexos/especies, IV31/EV85, naturaleza Seria, primer combate e inicial Hoenn, eclosión original con amistad191, huevo ordinario, Save/Continue y partida propia anterior. No se repitieron pruebas en 3.3. La frecuencia variocolor no se midió estadísticamente; `GetMonPersonality`/`CreateBoxMon` conservan la ruta natural sin forzado.

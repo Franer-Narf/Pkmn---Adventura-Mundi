@@ -1,8 +1,14 @@
+# Estado vigente — 4.2 completada en alcance dirigido, 2026-12-06
+
+Base `main` en `632b74ec674bc335c07092110e3d91be7f8a28a7`, `adventura-4.1-stable`. La dificultad de entrenadores es única. Los combates abiertos sortean el 85–115 % del máximo del equipo una vez por combate. Se conservan las 42 variantes existentes de posliga y revancha ligadas a sus desbloqueos. Las modalidades de nivel fijo mantienen sus reglas por confirmación del usuario.
+
+Build incremental código 0. ROM enlazada **23.144.544 B** (−178.160 B respecto a 4.1), EWRAM 239.480 B e IWRAM 28.204 B. Validación C **40/40** y Lua **147/147**, incluida la regresión de 4.1. Se comprobó que una subida real a nivel 51 no vuelve a sortear a los oponentes pendientes. Guardado v16/AMND, `teams[3]` y exclusión de Arceus verificados. Comandos, hashes y límites en `BUILD.md` y `TEST_PLAN.md`. 4.3–4.6 requieren autorización individual.
+
 # Estado vigente — 4.1 completada en alcance dirigido, 2026-12-06
 
 Base `main` en `fd1199df0063b2cbede9ebac2bc46625ebc27cd6`, `adventura-3.3-stable`. Reparto permanente del 100 % a participantes aptos y del 75 % a observadores aptos, por adversario y antes de ajustes individuales. Se retiró el selector Shared Exp, se conservó el objeto sin efecto sobre el reparto y el bit antiguo quedó reservado. Exp Rate mantiene ×0,5, ×1, ×1,5 y ×2. La estructura de v16/AMND y `teams[3]` permanecen intactas.
 
-Build incremental código 0. ROM enlazada 23.322.704 B (−896 B frente a la base compilada en el mismo entorno), EWRAM 239.480 B, IWRAM 28.204 B. C **16/16** y Lua **32/32** con veredictos y resultados auditados. Una partida nueva midió 65/48 puntos y la partida previa propia, tras Save/Continue con ×2, midió 129/96. Se verificaron el aprendizaje, una evolución de observador y la exclusión de Arceus 18/18. Hashes y reproducción en `BUILD.md`. El alcance de 4.2–4.6 queda pendiente de autorización individual.
+Build incremental código 0. ROM enlazada 23.322.704 B (−896 B frente a la base compilada en el mismo entorno), EWRAM 239.480 B, IWRAM 28.204 B. C **17/17** (16 de EXP y 1 de Repartir Exp) y Lua **32/32** con veredictos y resultados auditados. Una partida nueva midió 65/48 puntos y la partida previa propia, tras Save/Continue con ×2, midió 129/96. Se verificaron el aprendizaje, una evolución de observador y la exclusión de Arceus 18/18. Hashes y reproducción en `BUILD.md`. El alcance de 4.2–4.6 queda pendiente de autorización individual.
 
 # Estado vigente — 3.3 y Fase 3 completadas en alcance dirigido, 2026-12-06
 

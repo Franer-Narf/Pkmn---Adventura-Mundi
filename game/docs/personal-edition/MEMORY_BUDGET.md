@@ -1,3 +1,7 @@
+## Medición 4.2 — 2026-12-06
+
+ROM enlazada **23.144.544/33.554.432 B** (−178.160 B frente a 4.1 en Debian 13). EWRAM **239.480/262.144 B** e IWRAM **28.204/32.768 B**, sin variación. Primer menú de acción en los escenarios Lua: hasta **97.876 B** de heap y **25 sprites**. Muestras dirigidas, no máximos globales. Guardado v16/AMND y `teams[3]` sin variación. Hashes y mediciones en `BUILD.md`.
+
 ## Medición 4.1 — 2026-12-06
 
 ROM enlazada **23.322.704/33.554.432 B** (−984 B frente a la ROM documentada de 3.3, −896 B comparando builds en el mismo entorno). EWRAM **239.480/262.144 B** e IWRAM **28.204/32.768 B**, ambas sin variación. Sin campos ni bytes nuevos en v16/AMND. `teams[3]` sigue ocupado. Comandos y hashes en `BUILD.md`. Sin mediciones dinámicas globales.

@@ -1817,12 +1817,16 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
             trainer->difficulty = literal_string("Normal");
         else
             fprintf(f, "#line %d\n", trainer->difficulty_line);
-        fprint_constant(f, "    [DIFFICULTY",trainer->difficulty);
-        fprintf(f, "]");
-
-        fprintf(f, "[");
+        fprintf(f, "#if !defined(TRAINERPROC_ROSTER) || TRAINERPROC_ROSTER == ");
+        fprint_constant(f, "TRAINERPROC_ROSTER", trainer->difficulty);
+        fprintf(f, "\n#ifdef TRAINERPROC_ROSTER\n    [");
         fprint_string(f, trainer->id);
-        fprintf(f, "] =\n");
+        fprintf(f, "] =\n#if TRAINERPROC_ROSTER == TRAINERPROC_ROSTER_HARD\n");
+        fprintf(f, "    &(const struct Trainer)\n#endif\n#else\n");
+        fprint_constant(f, "    [DIFFICULTY", trainer->difficulty);
+        fprintf(f, "][");
+        fprint_string(f, trainer->id);
+        fprintf(f, "] =\n#endif\n");
         fprintf(f, "    {\n");
 
         if (!is_empty_string(trainer->name))
@@ -2164,7 +2168,7 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
         }
         if (is_empty_string(trainer->copy_pool))
             fprintf(f, "        },\n");
-        fprintf(f, "    },\n");
+        fprintf(f, "    },\n#endif\n");
     }
 }
 
