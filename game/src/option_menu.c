@@ -2,7 +2,6 @@
 #include "world_menu_theme.h"
 #include "option_menu.h"
 #include "bg.h"
-#include "event_data.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "list_menu.h"
@@ -54,7 +53,6 @@ enum
     MENUITEM_CATCHMULT,
     MENUITEM_ENCOUNTER_RATE,
     MENUITEM_MONEY_LOSS,
-    MENUITEM_SHAREDEXP,
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
 };
@@ -95,8 +93,6 @@ static u8 Rate_ProcessInput(u8 selection, const u8 *savedByColumn);
 static void Rate_DrawChoices(u8 menuItem, u8 selection, const u8 *savedByColumn, s16 scrollOffset);
 static u8 Nicknames_ProcessInput(u8 selection);
 static void Nicknames_DrawChoices(u8 selection, s16 scrollOffset);
-static u8 SharedExp_ProcessInput(u8 selection);
-static void SharedExp_DrawChoices(u8 selection, s16 scrollOffset);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(s16 scrollOffset);
 static void DrawBgWindowFrames(void);
@@ -148,7 +144,6 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_CATCHMULT]   = COMPOUND_STRING("Catch Rate"),
     [MENUITEM_ENCOUNTER_RATE] = COMPOUND_STRING("Encounter Rate"),
     [MENUITEM_MONEY_LOSS]   = COMPOUND_STRING("Money Loss"),
-    [MENUITEM_SHAREDEXP]   = COMPOUND_STRING("Shared Exp"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("Cancel"),
 };
 
@@ -446,21 +441,6 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tNicknames)
                 Nicknames_DrawChoices(gTasks[taskId].tNicknames, gTasks[taskId].tScrollOffset);
             break;
-        case MENUITEM_SHAREDEXP:
-        {
-            u8 prev = FlagGet(FLAG_QOL_SHARED_EXP) ? 1 : 0;
-            u8 cur = SharedExp_ProcessInput(prev);
-
-            if (cur != prev)
-            {
-                if (cur)
-                    FlagSet(FLAG_QOL_SHARED_EXP);
-                else
-                    FlagClear(FLAG_QOL_SHARED_EXP);
-                SharedExp_DrawChoices(cur, gTasks[taskId].tScrollOffset);
-            }
-            break;
-        }
         default:
             return;
         }
@@ -600,7 +580,6 @@ static void RedrawVisibleOptionsPage(u8 taskId)
     Rate_DrawChoices(MENUITEM_ENCOUNTER_RATE, gTasks[taskId].tEncounterRate, sOptionRateByColumn, scrollOffset);
     Rate_DrawChoices(MENUITEM_MONEY_LOSS, gTasks[taskId].tMoneyLoss, sOptionRateByColumn, scrollOffset);
     Nicknames_DrawChoices(gTasks[taskId].tNicknames, scrollOffset);
-    SharedExp_DrawChoices(FlagGet(FLAG_QOL_SHARED_EXP) ? 1 : 0, scrollOffset);
     HighlightOptionMenuItem(gTasks[taskId].tMenuSelection - scrollOffset);
 
     // Scroll repaint is a full window copy, unlike the single-row COPYWIN_GFX
@@ -984,33 +963,6 @@ static void Nicknames_DrawChoices(u8 selection, s16 scrollOffset)
     // (value 1 = OPTIONS_NICKNAMES_OFF = prompts skipped, default species name kept).
     DrawOptionMenuChoice(gText_BattleSceneOn, 104, y, styles[0]);
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_SMALL, gText_BattleSceneOff, 198), y, styles[1]);
-}
-
-static u8 SharedExp_ProcessInput(u8 selection)
-{
-    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
-    {
-        selection ^= 1;
-        sArrowPressed = TRUE;
-    }
-
-    return selection;
-}
-
-static void SharedExp_DrawChoices(u8 selection, s16 scrollOffset)
-{
-    u8 styles[2];
-    u8 y;
-
-    if (!GetOptionMenuItemY(MENUITEM_SHAREDEXP, scrollOffset, &y))
-        return;
-
-    styles[0] = 0;
-    styles[1] = 0;
-    styles[selection] = 1;
-
-    DrawOptionMenuChoice(gText_BattleSceneOff, 104, y, styles[0]);
-    DrawOptionMenuChoice(gText_BattleSceneOn, GetStringRightAlignXOffset(FONT_SMALL, gText_BattleSceneOn, 198), y, styles[1]);
 }
 
 static void DrawHeaderText(void)

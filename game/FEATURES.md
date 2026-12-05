@@ -262,9 +262,10 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
   you choose an action.
 - **Quiet level-ups.** No mid-battle level-up box. One "Your team grew stronger!" summary after
   the battle lists every level gained.
-- **Shared Exp** gives every party member the same base EXP as the one that fought.
+- **Automatic EXP sharing.** Eligible participants earn 100% of base EXP and eligible bench
+  members earn 75%, before individual adjustments.
 - **No level caps and no Hard Mode.** HARD teams appear only in champion rematches.
-- **Exp. Share** is an ordinary held item.
+- **Exp. Share** remains a collectible held item.
 - **Shiny Charm** adds two extra shiny rolls.
 
 ## Options
@@ -283,7 +284,6 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
 | Catch Rate | 0.5x, 1x, 1.5x, 2x | 1x |
 | Encounter Rate | 0.5x, 1x, 1.5x, 2x | 1x |
 | Money Loss | 0.5x, 1x, 1.5x, 2x | 1x |
-| Shared Exp | Off, On | Off |
 
 Encounter Rate covers ordinary walking and surfing encounters. Money Loss scales what you pay
 after a defeat.

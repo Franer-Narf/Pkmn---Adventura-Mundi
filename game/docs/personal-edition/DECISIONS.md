@@ -1,3 +1,9 @@
+## Decisión aprobada para 4.1 — 2026-12-06
+
+La experiencia se reparte automáticamente desde la partida nueva. Por adversario, cada participante apto recibe el **100 %** de la base y cada observador apto del equipo recibe el **75 %**, truncado con aritmética entera. Se conserva el mínimo original del reparto y de los ajustes. Cada Pokémon recibe una sola recompensa, independiente del tamaño del equipo. Los huevos, espacios vacíos, debilitados, Pokémon del PC y Pokémon de nivel 100 quedan excluidos de la experiencia. Se mantienen los combates que no conceden experiencia.
+
+El multiplicador conserva ×0,5, ×1 (predeterminado), ×1,5 y ×2. Los ajustes individuales conservan su orden, bonus, escalado por diferencia de nivel y redondeos. Se mantienen curvas, aprendizaje, evoluciones y reglas de EV para los receptores aptos, incluidos los de nivel 100 cuando corresponde. El objeto Repartir Exp conserva su ID, bolsillo e historial de obtención. La opción de activar o desactivar el reparto se retira y el bit antiguo queda reservado en v16/AMND. Esta decisión sustituye la política de reparto anterior del §9. El maestro histórico v3.3 permanece íntegro. Solo se autoriza 4.1.
+
 ## Decisión aprobada para 3.1 — 2026-12-05
 
 El huevo especial se incorpora **directamente en la primera posición del equipo al crear una partida nueva**, sin evento de entrega, madre ni diálogo adicional. Masculino: Latios; femenino: Latias; naturaleza **Seria**. Se conservan seis IV de 31, seis EV de 85, habilidad natural, probabilidad variocolor natural, nivel y movimientos originales; amistad **191 tras eclosionar**. La eclosión usa íntegramente el mecanismo original, sin regla de 100 pasos, contador ni restricción especial. No se añade retroactivamente a partidas propias existentes. Esta decisión posterior sustituye los pasajes incompatibles del maestro v3.3, que permanece íntegro. **D-01 resuelta; P-04 sustituida y sin cuestión activa de paso/PC.** Fase 3: 3.1 huevo; 3.2 Arceus; 3.3 regresión y cierre. Cada subtarea requiere autorización individual.
@@ -24,7 +30,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 |---|---|---|
 | 1.4 campañas | Ninguna identificada con la norma vigente; cualquier nueva ambigüedad se consulta. | Scripts de entradas Johto/Kanto, iniciales, rutas alternativas y regresión regional. |
 | 2 tiempo/clima | D-07: momento exacto del abono cuando aplique; P-03 sustituida por el reloj de tiempo jugado. | V32-P03 resuelta en 2.1–2.4: ciclo 20/10 y nieve exterior → granizo de combate. |
-| 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 consolidación completadas en alcance dirigido; Fase 3 cerrada; Fase 4 pendiente de autorización. |
+| 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 consolidación completadas en alcance dirigido; Fase 3 cerrada; 4.1 autorizada posteriormente. |
 | 4 combate/EXP | D-03: acceso/persistencia de revanchas contra jefes. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | Bicicletas funcionalmente unificadas aprobadas para 5.2; sin objeto nuevo. | P-06: medallas; V32-P02: capacidades, sprites Johto y submenú aún por comprobar en 5.2. |
 | 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |

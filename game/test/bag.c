@@ -252,9 +252,9 @@ TEST("Multiple Exp. Shares stay obtainable - it is deliberately not key-class")
 {
     // Six scripted sources across three regions hand out an Exp. Share (Devon Corp, Kanto
     // Route 15, Mr. Pokemon's House, the Violet City aide, the Goldenrod basement ball, and
-    // either lottery - the lotteries being repeatable). With I_EXP_SHARE_ITEM == GEN_5 the
-    // Exp. Share is an ordinary POCKET_ITEMS held item that only boosts the Pokemon carrying
-    // it, so owning several is legitimate and every giver must hand over a real copy. This
+    // either lottery - the lotteries being repeatable). Exp. Share remains an ordinary
+    // POCKET_ITEMS held item, so owning several is legitimate and every giver must hand
+    // over a real copy. This
     // test exists to stop it being re-classified as key-class - see issue #130, where that
     // cap was tried and then deliberately reverted. Note ITEM_EXP_SHARE_SMALL, used by the
     // Johto scripts, is a compat alias for the same id (include/constants/johto_compat_ids.h).

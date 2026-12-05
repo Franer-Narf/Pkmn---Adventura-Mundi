@@ -67,7 +67,7 @@ Transit hub**.
   friendship, move and partner evolutions also happen at a set level.
 - **Exploration.** Follower Pokémon, visible wild Pokémon, DexNav with hidden encounters on every
   land route, catchable starters, and wild tables that ignore the time of day.
-- **Options.** Exp, Catch, Encounter and Money Loss rates, Shared Exp, Instant text, Autosave, Auto
+- **Options.** Exp, Catch, Encounter and Money Loss rates, Instant text, Autosave, Auto
   Run and a Run shortcut.
 - **Presentation.** Black/White-style battle screen, Sword/Shield-style party, Bag, summary and PC,
   an icon Start menu, an HGSS-style Pokédex, a key-item wheel and a three-page trainer card.

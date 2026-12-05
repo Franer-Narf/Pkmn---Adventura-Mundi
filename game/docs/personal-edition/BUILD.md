@@ -1,3 +1,40 @@
+## 4.1 — experiencia y multiplicadores, 2026-12-06
+
+Base autorizada `fd1199df0063b2cbede9ebac2bc46625ebc27cd6` (`adventura-3.3-stable`). Compilación incremental `make modern -j8` desde `game/`, código 0, con GNU Arm 14.2.1, newlib 4.5 y binutils 2.44 en Debian 13 de Codex Cloud. Se reutilizaron los objetos disponibles y se recompilaron dependencias de las cabeceras tocadas. Evidencias locales bajo `game/.cache/phase4-1/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `b8dc9ada4fda0cafd50f251939932666b177b979e24d3176df223b5b05afe0d8` |
+| ELF | `9692ad15ab17426202a17f9f3944903ffc59fb8726a77386cdb0f002af22480e` |
+| Mapa | `b59935e5f305b65021ce93dad947aa00bce928a579684a708164b5b7cd869bbc` |
+
+ROM enlazada **23.322.704 B**, EWRAM **239.480 B**, IWRAM **28.204 B**. ROM −984 B frente al artefacto documentado de 3.3 y **−896 B** frente al build base en el mismo entorno (23.323.600 B). EWRAM e IWRAM sin variación. ROM en disco 33.554.432 B por relleno. Sin cambios de ABI persistente ni bytes recuperados en el guardado. `teams[3]` intacto.
+
+Reproducción desde `game/` en el entorno preparado:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+install -m 755 tools/mgba/mgba-rom-test /workspace/.adventura-tools/mgba-rom-test
+make modern -j8
+make check -j4 TESTS=test/battle/exp.c \
+  TEST_SRCS="test/battle/exp.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+mkdir -p .cache
+work=$(mktemp -d .cache/phase4-1-run.XXXXXX)
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/bundle"
+python3 test/overworld/NativeRunner.py run --bundle "$work/bundle" --out "$work/runs" \
+  --case-name AdventuraExperienceFresh test/overworld/lua/AdventuraExperience.lua
+python3 test/overworld/NativeRunner.py run --bundle "$work/bundle" --out "$work/runs" \
+  --case-name AdventuraExperienceContinue --env PW_EXP_PRIOR_SAVE=1 \
+  test/overworld/lua/AdventuraExperience.lua pokemonworld.gba \
+  ../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+python3 test/overworld/SavePatch.py --check
+python3 tools/verify_arceus_exclusion.py
+```
+
+C: **16/16** de EXP (`exp-c-v2.log`) y **1/1** sobre copias de Repartir Exp (`item-c.log`). El primer enlace de pruebas omitió `test/test_test_runner.c` y terminó antes de ejecutar casos. Lua: **16/16** partida nueva (`fresh-final.log`) y **16/16** partida propia anterior con Save/Continue (`continue-final.log`). En ambos constan `VERDICT` y `case-result` aprobados. La fixture conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. `SavePatch.py --check` código 0, exclusión de Arceus cinco PASS y 18/18 entradas deshabilitadas, `ValidateConfigRules.py` 13 reglas comprobadas. Los casos Lua usan encuentros guionizados y equipos desechables, sin sesiones completas de campaña. La suite general no se ejecutó.
+
 ## 3.3 — integridad y reutilización de ROM, 2026-12-06
 
 No hubo build ni cambio funcional. `phase3-3-integrity.log` local contrastó los tres artefactos con sus SHA-256 documentados: ROM `058927d2e46fd5535b928fff705f880f504bdb41e97d3a9fbde5ec05fd96cc2e`, ELF `23eeca4b08d5240fc9c4a22db8f2cf3f3cf113db139225c870ef0743e9ad43aa`, mapa `ec506aacba5168fabdc3c596d99abfeab7f86578eab6bd3781984d3f51c6db89`. Verificó diferencia funcional vacía entre `adventura-3.1-stable` y `adventura-3.2-stable`, nueve veredictos/case-result de 3.1 (149/149), cinco PASS de 3.2 y presupuesto del log de enlace: ROM 23.323.688 B, EWRAM 239.480 B, IWRAM 28.204 B. Guardado v16/AMND sin cambio. No se repitieron pruebas ni `make modern`.

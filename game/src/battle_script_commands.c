@@ -3823,8 +3823,6 @@ static void Cmd_jumpbasedontype(void)
     }
 }
 
-FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag);
-
 static bool32 BattleTypeAllowsExp(void)
 {
     if (RECORDED_WILD_BATTLE)
@@ -3878,8 +3876,7 @@ static void Cmd_getexp(void)
 {
     CMD_ARGS(u8 battler);
 
-    enum HoldEffect holdEffect;
-    s32 i; // also used as stringId
+    s32 i;
     u8 *expMonId = &gBattleStruct->expGetterMonId;
     u32 currLvl;
 
@@ -3915,40 +3912,33 @@ static void Cmd_getexp(void)
     case 1: // calculate experience points to redistribute
         {
             u32 orderId = 0;
-            u32 calculatedExp = 0;
-            u32 *exp = &gBattleStruct->expValue;
-            u32 sentInBits = gSentPokesToOpponent[(gBattlerFainted & 2) >> 1];
-            u32 expShareBits = 0;
-            s32 viaSentIn = 0;
-            s32 viaExpShare = 0;
+            u32 calculatedExp;
+            u32 sentInBits = gSentPokesToOpponent[(gBattlerFainted & BIT_FLANK) >> 1];
+            u32 eligibleBits = 0;
 
             for (i = 0; i < PARTY_SIZE; i++)
             {
-                if (!IsValidForBattle(&gParties[B_TRAINER_PLAYER][i]))
-                    continue;
-                if ((1u << i) & sentInBits)
-                    viaSentIn++;
-
-                holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][i]);
-                if (holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
-                {
-                    expShareBits |= 1u << i;
-                    viaExpShare++;
-                }
+                if (IsValidForBattle(&gParties[B_TRAINER_PLAYER][i]))
+                    eligibleBits |= 1u << i;
             }
-            // Get order of mons getting exp: 1. all mons via sent in, 2. all mons via exp share
+            // Process participants first, then the eligible members on the bench.
             for (i = 0; i < PARTY_SIZE; i++)
             {
-                if ((1u << i) & sentInBits)
+                if ((1u << i) & eligibleBits & sentInBits)
                     gBattleStruct->expGettersOrder[orderId++] = i;
             }
             for (i = 0; i < PARTY_SIZE; i++)
             {
-                if (!((1u << i) & sentInBits) && (1u << i) & expShareBits)
+                if ((1u << i) & eligibleBits & ~sentInBits)
                     gBattleStruct->expGettersOrder[orderId++] = i;
             }
             if (orderId < PARTY_SIZE)
                 gBattleStruct->expGettersOrder[orderId] = PARTY_SIZE;
+            if (orderId == 0)
+            {
+                gBattleScripting.getexpState = 6;
+                break;
+            }
 
             calculatedExp = gSpeciesInfo[faintedSpecies].expYield * gBattleMons[gBattlerFainted].level;
             if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
@@ -3959,38 +3949,8 @@ static void Cmd_getexp(void)
             if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                 calculatedExp = (calculatedExp * 150) / 100;
 
-            if (GetConfig(B_SPLIT_EXP) < GEN_6)
-            {
-                if (viaExpShare) // at least one mon is getting exp via exp share
-                {
-                    *exp = SAFE_DIV(calculatedExp / 2, viaSentIn);
-                    if (*exp == 0)
-                        *exp = 1;
-
-                    gBattleStruct->expShareExpValue = calculatedExp / 2 / viaExpShare;
-                    if (gBattleStruct->expShareExpValue == 0)
-                        gBattleStruct->expShareExpValue = 1;
-                }
-                else
-                {
-                    *exp = SAFE_DIV(calculatedExp, viaSentIn);
-                    if (*exp == 0)
-                        *exp = 1;
-                    gBattleStruct->expShareExpValue = 0;
-                }
-            }
-            else
-            {
-                // Participation is binary here, not fractional: everyone who was sent out takes
-                // the whole pot, and B_EXP_SHARE_DIVISOR decides what the bench takes. At the
-                // Gen6+ value of 2 the mon that fought always earned exactly twice what the rest
-                // of the party did; at 1 the share is even. The sent-out mon never double-dips
-                // either way -- case 2 below only adds the share when its own reward came out 0.
-                *exp = calculatedExp;
-                gBattleStruct->expShareExpValue = calculatedExp / B_EXP_SHARE_DIVISOR;
-                if (gBattleStruct->expShareExpValue == 0)
-                    gBattleStruct->expShareExpValue = 1;
-            }
+            gBattleStruct->expValue = calculatedExp;
+            gBattleStruct->expShareExpValue = max(1, (calculatedExp * 3) / 4);
 
             gBattleScripting.getexpState++;
             gBattleStruct->expOrderId = 0;
@@ -4002,20 +3962,14 @@ static void Cmd_getexp(void)
         if (gBattleControllerExecFlags == 0)
         {
             bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
-            holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][*expMonId]);
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][*expMonId];
 
-            if ((holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
-             || GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
-            {
-                gBattleScripting.getexpState = 5;
-                gBattleStruct->battlerExpReward = 0;
-            }
-            else if (GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_LEVEL) == MAX_LEVEL)
+            if (mon->level == MAX_LEVEL)
             {
                 gBattleScripting.getexpState = 5;
                 gBattleStruct->battlerExpReward = 0;
                 if (B_MAX_LEVEL_EV_GAINS >= GEN_5)
-                    MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
+                    MonGainEVs(mon, faintedSpecies);
             }
             else
             {
@@ -4031,72 +3985,23 @@ static void Cmd_getexp(void)
                     gBattleStruct->wildVictorySong++;
                 }
 
-                if (IsValidForBattle(&gParties[B_TRAINER_PLAYER][*expMonId]))
+                u32 baseExp = wasSentOut ? gBattleStruct->expValue : gBattleStruct->expShareExpValue;
+                gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(mon->level, baseExp);
+                ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
+
+                if (gBattleStruct->battlerExpReward != 0)
                 {
-                    if (wasSentOut)
-                        gBattleStruct->battlerExpReward = GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expValue);
-                    else
-                        gBattleStruct->battlerExpReward = 0;
+                    enum GrowthRate growthRate = gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate;
+                    u32 currentExp = GetMonData(mon, MON_DATA_EXP);
+                    u32 maxExp = gExperienceTables[growthRate][MAX_LEVEL];
 
-                    if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
-                        && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
-                    {
-                        gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expShareExpValue);
-                    }
-
-                    ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
-
-                    if (gBattleStruct->battlerExpReward != 0)
-                    {
-                        enum GrowthRate growthRate = gSpeciesInfo[GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_SPECIES)].growthRate;
-                        u32 currentExp = GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_EXP);
-                        u32 levelCap = MAX_LEVEL;
-
-                        if (GetMonData(&gParties[B_TRAINER_PLAYER][*expMonId], MON_DATA_LEVEL) >= levelCap)
-                            gBattleStruct->battlerExpReward = 0;
-                        else if (gExperienceTables[growthRate][levelCap] < currentExp + gBattleStruct->battlerExpReward)
-                            gBattleStruct->battlerExpReward = gExperienceTables[growthRate][levelCap] - currentExp;
-                    }
-
-                    if (IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
-                    {
-                        i = STRINGID_ABOOSTED;
-                    }
-                    else
-                    {
-                        i = STRINGID_EMPTYSTRING4;
-                    }
-
-                    PREPARE_MON_NICK_WITH_PREFIX_BUFFER(gBattleTextBuff1, 0, *expMonId);
-                    // buffer 'gained' or 'gained a boosted'
-                    PREPARE_STRING_BUFFER(gBattleTextBuff2, i);
-                    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
-
-                    // QoL: the EXP-gain lines are deliberately not printed. Both of them end in
-                    // \p, which is a hard wait on an A press (src/text.c:1294), so every KO cost
-                    // two button presses to tell the player a number they can read off the EXP bar
-                    // anyway. Restoring them is just un-commenting the two PrepareStringBattle
-                    // calls below.
-                    //
-                    // Nothing waits on these strings. Case 3 gates on gBattleControllerExecFlags
-                    // == 0, which is already true when no controller command was emitted, so it
-                    // runs on the next frame exactly as before; Controller_WaitForString completes
-                    // immediately when no text printer is active (src/battle_controllers.c:2221).
-                    // The EXP bar is driven by BtlController_EmitExpUpdate in case 3, and level-ups
-                    // by RET_VALUE_LEVELED_UP in case 4 -- neither reads a string.
-                    //
-                    //   if (wasSentOut || holdEffect == HOLD_EFFECT_EXP_SHARE)
-                    //       PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
-                    //   else if (IsGen6ExpShareEnabled() && !gBattleStruct->teamGotExpMsgPrinted)
-                    //       ... STRINGID_TEAMGAINEDEXP, once per fainted opponent ...
-
-                    // NOT part of the message: EVs are awarded here for every eligible party
-                    // member, and always were. Keep this outside any message branch.
-                    // faintedSpecies, not gBattleMons[...].species: upstream's fix so a Transformed
-                    // opponent yields its REAL species' EVs. Taking "ours" wholesale here
-                    // reverts that silently (issue #120 hazard 1).
-                    MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
+                    if (maxExp < currentExp + gBattleStruct->battlerExpReward)
+                        gBattleStruct->battlerExpReward = maxExp - currentExp;
                 }
+
+                // EXP messages stay suppressed. The controller still updates the EXP bar
+                // and handles level-ups, and eligible party members receive the opponent's EVs.
+                MonGainEVs(mon, faintedSpecies);
                 gBattleScripting.getexpState++;
             }
         }
