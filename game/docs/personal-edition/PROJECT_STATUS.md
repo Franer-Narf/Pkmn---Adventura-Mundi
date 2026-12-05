@@ -1,4 +1,16 @@
-# Estado vigente — 2.1 completada en pruebas dirigidas, 2026-12-05
+# Estado vigente — 2.2 completada en pruebas dirigidas, 2026-12-05
+
+**2.2 cerrada.** Rama `main`, base `83cac1e225799221ac579c89f206d7aba19fe563` / `adventura-2.1-stable`. La ROM de 2.1 ya enlazaba `UpdateTimeOfDay()` con la iluminación; no se modificó código funcional ni se compiló. La v3.3 y la decisión posterior de tiempo jugado siguen intactas. 2.3 no iniciada ni autorizada.
+
+**Validación nueva:** `AdventuraVisualCycle.lua` 22/22 PASS: día y noche, límites 20/30 min, paleta diurna restaurada, casa y cueva sin tinte, Johto/Kanto/Hoenn, guardado y Continue nocturno. `AdventuraVisualBattle.lua` 11/11 PASS: combate salvaje real cruza el minuto 20, sigue activo, retorno a Ruta 101 con tinte nocturno. Capturas y logs locales en `game/.cache/phase2-2-visual-v2`, `game/.cache/phase2-2-visual-battle-v7` y `game/docs/personal-edition/phase2-2-visual*.log`. `AdventuraTimeScene.lua` 4/4 de 2.1 sigue vigente para no interrupción de escena Hoenn. No se repitieron 99 aserciones de 2.1. Intentos de batalla v1-v6 fallaron por preparación del caso y fixture sin equipo; v7 añadió un Pokémon desechable y pasó sin corrección del motor.
+
+**Artefacto validado, sin nueva ROM:** SHA-256 ROM `4f693e873ff47c7ca919b8f1b2d4a1b58f8532b64b8eda17730bf9225b5f66be`, ELF `bef3b6551ccd3d7b278ce5cf020a8025c645c7d0ea103791d6d61198dd444bd1`, mapa `44a6790ecefaffa866e2f981f667a2ee17d3bfdda64093c114850d792d34278c`. Mediciones estáticas de 2.1 aplicables: ROM enlazada 23.323.064 B, EWRAM 239.468 B, IWRAM 28.204 B. v16/AMND y layouts intactos. Capturas, logs y bundle permanecen locales, excluidos de Git.
+
+**Reanudación/reproducción:** desde `game/`, `python3 test/overworld/NativeRunner.py run --bundle .cache/phase2-1-bundle-day32 --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/<salida-nueva> test/overworld/lua/<AdventuraVisualCycle.lua|AdventuraVisualBattle.lua> .cache/phase2-1-bundle-day32/pokemonworld.gba docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav`. Comprobar `VERDICT` y `case-result`. Siguiente subtarea: 2.3 solo tras autorización. Campañas completas, suite general de combate, inspección frame a frame exhaustiva y picos dinámicos globales no se declaran superados.
+
+## Histórico — cierre de 2.1
+
+# Estado histórico — 2.1 completada en pruebas dirigidas, 2026-12-05
 
 **2.1 cerrada.** Rama operativa `main`; checkpoint anterior `fa61348ff3959015e3814f77e5ad6da3d3af268e` y etiqueta WIP conservados. Nuevo punto estable `adventura-2.1-stable` (hash: `git rev-parse adventura-2.1-stable`). La especificación v3.3 permanece intacta y rige además la decisión posterior de tiempo jugado de `DECISIONS.md`. 2.2–2.4 no autorizadas; no se inició meteorología.
 

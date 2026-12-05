@@ -1,3 +1,7 @@
+## 2026-12-05 — cierre visual dirigido de 2.2
+
+El tintado ya funcionaba en la ROM estable 2.1. Sin cambios funcionales ni build; dos casos Lua nuevos pasaron 22/22 y 11/11, con capturas locales. v16/AMND y diseño normativo intactos. 2.3 no iniciada.
+
 ## 2026-12-05 — cierre dirigido de 2.1
 
 Último día procesado u32 en 0xA4, marcador interno 0x4D42 para migrar v16 propia anterior y WIP sin interpretar bytes reservados, `VAR_DAYS` como vista de 16 bits y procesamiento por tramos de consumidores heredados. Build incremental, ABI 53/53 y pruebas dirigidas aprobadas; hashes y límites en `BUILD.md`. 2.2 no iniciada.

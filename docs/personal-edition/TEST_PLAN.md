@@ -1,3 +1,7 @@
+## 2.2 — resultado dirigido, 2026-12-05
+
+`AdventuraVisualCycle.lua`: 22/22 PASS, capturas de Johto día/noche, casa/cueva, Kanto/Hoenn, Continue. `AdventuraVisualBattle.lua`: 11/11 PASS, cruce 20 min durante combate salvaje y actualización al volver al campo. `AdventuraTimeScene.lua` 4/4 de 2.1 acredita escena no interrumpida. Sin inspección frame a frame exhaustiva de todas las escenas. Logs y reproducción en `BUILD.md` y `PROJECT_STATUS.md`.
+
 El límite de 65.536 días sin eventos quedó cubierto por `AdventuraTimeDaily` **27/27**: transición ordinaria, 65535→65536, salto completo y superior, ciclos heredados, no duplicación y Save/Continue. Migraciones v16 propia previa/WIP, slot anterior, ABI y presupuesto: resultados y logs en `BUILD.md`. La lista de “pendiente imprescindible” inferior pertenece al checkpoint WIP de 2026-12-04 y está resuelta; no se declaran campañas completas, suite general ni memoria dinámica global.
 ## 2.1 — pruebas dirigidas y cierre, 2026-12-05
 
