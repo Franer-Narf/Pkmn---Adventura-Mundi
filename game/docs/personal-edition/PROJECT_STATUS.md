@@ -1,3 +1,17 @@
+# Estado vigente — 3.2 completada en auditoría dirigida, 2026-12-05
+
+**Punto:** `main` desde `5181b93a44a4830edf277b9e14dc55c1d7692000` / `adventura-3.1-stable`; cierre de esta sesión `adventura-3.2-stable`. Maestro v3.3 intacto. 3.1 y 3.2 completadas en alcance dirigido; **3.3 pendiente de autorización, no iniciada**. No hubo modificación funcional ni build nuevo. Se añadió únicamente `game/tools/verify_arceus_exclusion.py` como comprobación reproducible.
+
+**Resultado RF-02:** `P_FAMILY_ARCEUS=FALSE`; ROM de 3.1 con 18/18 entradas de Arceus y formas sin HP ni número Pokédex; cero referencias directas en datos de mapas, entrenadores, Frente Batalla y encuentros; sin diálogo accesible de Arceus identificado. La Pokédex no resuelve el n.º 493 a especie habilitada. Placas, IDs, gráficos y texto Pokédex internos se conservan por sus usos compartidos o por evitar cambios innecesarios. `TESTING=1` puede activar Arceus solo en pruebas de host, no en la ROM de juego. Detalle, rutas y límites en `AUDIT.md`.
+
+**Prueba:** `cd game && python3 tools/verify_arceus_exclusion.py > docs/personal-edition/phase3-2-exclusion-check.log 2>&1`, código 0, cinco PASS. ROM/ELF/mapa siguen con los hashes de 3.1 en `BUILD.md`. v16/AMND, memoria y `teams[3]` sin cambio. No se ejecutaron pruebas Lua ni se repitieron fases anteriores. Campañas completas, suite general y picos dinámicos globales siguen pendientes.
+
+**Riesgo futuro:** el generador genérico no tiene uso en scripts actuales, pero los pools explícitos futuros deberán validar `IsSpeciesEnabled`. Repetir exclusión cuando se añadan generadores, torneos, traducciones, código externo o regiones. No adelantar 3.3.
+
+## Histórico — cierre de 3.1
+
+Las secciones siguientes son checkpoints anteriores; prevalece el estado 3.2 de la cabecera.
+
 # Estado vigente — 3.1 completada en pruebas dirigidas, 2026-12-05
 
 **Punto de cierre:** etiqueta local `adventura-3.1-stable` sobre el commit de esta sesión; publicar solo main y esa etiqueta en adventura.

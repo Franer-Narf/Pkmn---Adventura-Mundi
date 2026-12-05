@@ -24,7 +24,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 |---|---|---|
 | 1.4 campañas | Ninguna identificada con la norma vigente; cualquier nueva ambigüedad se consulta. | Scripts de entradas Johto/Kanto, iniciales, rutas alternativas y regresión regional. |
 | 2 tiempo/clima | D-07: momento exacto del abono cuando aplique; P-03 sustituida por el reloj de tiempo jugado. | V32-P03 resuelta en 2.1–2.4: ciclo 20/10 y nieve exterior → granizo de combate. |
-| 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 regresión, pendientes de autorización. |
+| 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus completada en auditoría dirigida; 3.3 regresión pendiente de autorización. |
 | 4 combate/EXP | D-03: acceso/persistencia de revanchas contra jefes. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | Bicicletas funcionalmente unificadas aprobadas para 5.2; sin objeto nuevo. | P-06: medallas; V32-P02: capacidades, sprites Johto y submenú aún por comprobar en 5.2. |
 | 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
