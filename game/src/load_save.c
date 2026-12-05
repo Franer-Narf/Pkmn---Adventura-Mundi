@@ -147,7 +147,7 @@ STATIC_ASSERT(offsetof(struct SaveBlock2, adventuraMagic) == 0xF2C, AdventuraMag
 STATIC_ASSERT(offsetof(struct SaveBlock2, adventuraTimeMarker) == 0x96, AdventuraTimeMarkerOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock2, adventuraTime) == 0x98, AdventuraTimeAccumulatorOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock2, adventuraLastBerryMinute) == 0xA0, AdventuraBerryMinuteOffset);
-STATIC_ASSERT(offsetof(struct SaveBlock2, adventuraTimeReserved) == 0xA4, AdventuraTimeReservedOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock2, adventuraLastDailyDay) == 0xA4, AdventuraLastDailyDayOffset);
 // The party-menu "Follow" chooser (e0d958f1) carved followerSlot from the SAME 0x90-0x97 filler as
 // the region bytes above. Pin its offset so a later edit to those bytes - e.g. a 9th intro bit
 // spilling the 0x92 bitfield into 0x93 - can't silently relocate/collide it and lose the chosen

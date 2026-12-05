@@ -74,7 +74,7 @@ PROBED = {
     'SB2.adventuraTimeMarker': ('offsetof(struct SaveBlock2, adventuraTimeMarker)', 150),
     'SB2.adventuraTime': ('offsetof(struct SaveBlock2, adventuraTime)', 152),
     'SB2.adventuraLastBerryMinute': ('offsetof(struct SaveBlock2, adventuraLastBerryMinute)', 160),
-    'SB2.adventuraTimeReserved': ('offsetof(struct SaveBlock2, adventuraTimeReserved)', 164),
+    'SB2.adventuraLastDailyDay': ('offsetof(struct SaveBlock2, adventuraLastDailyDay)', 164),
 
     'SB3.region':          ('offsetof(struct SaveBlock3, region)', 8),
     'RS.size':             ('sizeof(struct RegionSave)', 1400),

@@ -1,6 +1,6 @@
 # Arquitectura técnica propuesta — Fase 0
 
-**Estado vigente 2.1:** Fase 1 cerrada en alcance dirigido; servicio temporal común de 2.1 implementado y probado parcialmente, WIP por límite diario de 16 bits. La tabla histórica inferior describe alternativas de v3.1 descartadas; no es arquitectura operativa. Rige `v3.3/DESIGN_MASTER.md` más `DECISIONS.md` vivo.
+**Estado vigente 2.1:** Fase 1 cerrada en alcance dirigido; servicio temporal común de 2.1 implementado y validado en alcance dirigido, con último día procesado u32 en SaveBlock2. La tabla histórica inferior describe alternativas de v3.1 descartadas; no es arquitectura operativa. Rige `v3.3/DESIGN_MASTER.md` más `DECISIONS.md` vivo.
 
 | Contrato compartido propuesto | Reutilización mínima y límite |
 |---|---|
@@ -11,7 +11,7 @@
 | Campo y UI | Reusar bicicleta, vuelo tradicional, movimientos de campo, seguidor, PC, Battle Dome, Pokédex y EV/IV Changer; retirar solo componentes incompatibles tras pruebas de regresión. |
 | Gráficos | Reusar mapas/sprites/interfaz; seis apariencias completas y chalet amueblado; medir combinaciones simultáneas antes de ampliar recursos. |
 
-La Fase 1 está cerrada en pruebas dirigidas; 2.1 sigue WIP por el límite documentado en PROJECT_STATUS.md. La implementación de 2.2 y fases posteriores requiere autorización independiente; este documento no la concede.
+La Fase 1 está cerrada en pruebas dirigidas; 2.1 está cerrada en pruebas dirigidas; 2.2 y fases posteriores requieren autorización individual. La implementación de 2.2 y fases posteriores requiere autorización independiente; este documento no la concede.
 
 ## Propuestas históricas v3.1 descartadas por v3.3
 
