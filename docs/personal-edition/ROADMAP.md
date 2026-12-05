@@ -3,7 +3,7 @@
 | Subtarea | Estado |
 |---|---|
 | 3.1 Huevo especial en equipo inicial | Completada en pruebas dirigidas; evidencia en BUILD.md. |
-| 3.2 Exclusión jugable y narrativa de Arceus | Pendiente de autorización; no iniciada. |
+| 3.2 Exclusión jugable y narrativa de Arceus | Completada en auditoría y prueba estática dirigida, sin cambio funcional; evidencia en AUDIT.md. |
 | 3.3 Regresión dirigida y cierre de Fase 3 | Pendiente de autorización; no iniciada. |
 
 # Roadmap rector — Pokémon Adventura Mundi v3.3
@@ -21,7 +21,7 @@ Estado al 2026-12-05: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 0. Referencia técnica | Transversal | Auditoría del motor original y evidencias conservadas; pendientes de suite de combate, campañas completas y picos dinámicos se trasladan a las fases afectadas y estabilización. | Resultados realmente ejecutados identificados; pendientes sin declarar superados. |
 | 1. Persistencia y campañas | RF-03, RF-04, RF-19 | 1.0–1.4 cerradas en pruebas dirigidas: Johto/Kanto enlazados sobre guardado propio, equipo global e inicio Hoenn. | Tres campañas conectadas sin pérdidas/duplicaciones, progreso regional independiente y pruebas dirigidas de ida/vuelta/Continue. |
 | 2. Tiempo y clima | RF-28–30 | 2.1 completada: servicio único de tiempo jugado, último día diario u32 en 0xA4 y `VAR_DAYS` u16 como vista; límites, migración y guardado dirigidos aprobados. 2.2 completada: ciclo visual reutilizado y validado; 2.3 completada: clima dinámico determinista y climas fijos/especiales protegidos; 2.4 completada: nieve exterior→granizo, clima ambiental a combate y efectos originales validados en pruebas dirigidas. Depende de persistencia 1.1. | Día/noche y clima reproducibles, sin doble aplicación por reinicio/retroceso; pruebas de mapa y combate. |
-| 3. Huevo especial y exclusión | RF-01, RF-02 | 3.1 huevo directo al equipo inicial y eclosión original, completada en pruebas dirigidas; 3.2 exclusión de Arceus y 3.3 regresión/cierre, pendientes de autorización. | Huevo y datos probados en 3.1; exclusión y regresión de fase pendientes. |
+| 3. Huevo especial y exclusión | RF-01, RF-02 | 3.1 huevo completada en pruebas dirigidas; 3.2 Arceus completada en auditoría dirigida; 3.3 regresión/cierre pendiente de autorización. | Huevo y exclusión acreditados en sus alcances; regresión y cierre de fase pendientes. |
 | 4. Combate y progresión Pokémon | RF-07–10, RF-17, RF-21, RF-33 | Reutilizar EXP/IA/equipos, escalado obligatorio 85–115 %, media salvaje y fórmulas aprobadas, MT y Buscapelea; resolver D-03. | Límites, huevos, debilitados, sorteos, revanchas, movimientos y regresiones dirigidas; suite de combate afectada evaluada. |
 | 5. Exploración y acompañante | RF-05, RF-06, RF-20, RF-22–23 | 5.2 bicicletas funcionalmente unificadas según decisión posterior aprobada, conservando objetos y recursos originales; vuelo tradicional, habilidades de campo por aprendizaje; retirar rutas de monturas/vuelo libre; seguidor e interacciones. Depende de viajes 1.4. | Sin saltos de historia, bloqueo o pérdida de equipo; sprites, medallas, colisiones y habilidades probados. |
 | 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Establecer primero contrato y operaciones seguras del banco online; después compras de isla y chalet, vivienda amueblada y base secreta original. Depende de guardado/RTC según cada operación. | Compra de 50 M ₽ cada una, propiedad única, salón/dormitorio/PC/cama, transacciones y reinicios sin pérdidas ni doble cobro. |

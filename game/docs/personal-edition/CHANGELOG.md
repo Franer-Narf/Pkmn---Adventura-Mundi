@@ -1,3 +1,9 @@
+## 2026-12-05 — exclusión de Arceus 3.2
+
+Auditoría dirigida y verificación reproducible sobre la ROM 3.1: 18/18 entradas de Arceus/formas deshabilitadas, sin referencias en datos jugables; rutas Pokédex, generación, Frente Batalla, objetos y narrativa clasificadas en `AUDIT.md`. No hubo cambio funcional ni build. Recursos e identificadores internos conservados. 3.3 pendiente de autorización.
+
+
+
 ## 2026-12-05 — huevo inicial 3.1
 
 Huevo Latios/Latias directo al equipo de partida nueva según sexo, naturaleza Seria, IV31/EV85; eclosión original conserva los datos y fija amistad191. Sin entrega ni regla especial de 100 pasos. Build incremental y 149/149 aserciones dirigidas, incluida partida propia anterior sin añadido retroactivo. Contrato v16/AMND y memoria persistente sin cambios; decisiones y pruebas registradas. 3.2 no iniciada.

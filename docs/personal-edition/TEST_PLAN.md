@@ -1,3 +1,9 @@
+## 3.2 — validación dirigida de exclusión, 2026-12-05
+
+`python3 tools/verify_arceus_exclusion.py`: código 0 y cinco comprobaciones PASS en `phase3-2-exclusion-check.log`. Confirma `P_FAMILY_ARCEUS=FALSE` en configuración de juego, `TEST=0` predeterminado, hash ROM/símbolos coincidente, 18/18 entradas de Arceus y formas sin HP ni número nacional en la ROM, especies de control habilitadas y ausencia de referencias directas en datos de mapas, entrenadores, Frente Batalla y encuentros. Inspección de rutas Pokédex, generador y objetos en `AUDIT.md`. No se ejecutó prueba dinámica ni suite general: ningún código funcional cambió y no se encontró acceso normal que requiriese reproducción. En 3.3 y tras importaciones, traducciones o nuevos pools/torneos, repetir la verificación y revisar narración accesible; campañas completas siguen pendientes de estabilización.
+
+
+
 ## 3.1 — pruebas dirigidas vigentes, 2026-12-05
 
 ROM y comandos en `BUILD.md`. Partida nueva masculino Latios 10/10, femenino Latias 11/11; primer combate e inicial Hoenn, Save/Continue 44/44; eclosión original Latios 14/14 y Latias 15/15; huevo ordinario 15/15; introducción masculina/femenina 17/17 y 20/20; partida propia v16 anterior sin huevo retroactivo 3/3. **149/149** aserciones efectivas, `VERDICT` y `case-result` aprobados. Se aceleró solo la fixture en memoria para eclosionar; no se alteraron ciclos en la ROM. Comprobación estadística de variocolor, recorridos completos y regresión global no realizados.
