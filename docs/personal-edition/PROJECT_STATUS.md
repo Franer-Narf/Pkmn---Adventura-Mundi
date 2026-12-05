@@ -1,4 +1,20 @@
-# Estado vigente — 2.2 completada en pruebas dirigidas, 2026-12-05
+# Estado vigente — 2.3 completada en pruebas dirigidas, 2026-12-05
+
+**2.3 cerrada en alcance dirigido.** Rama única `main`, base `eadd02051650ed1b53625c94059f88d75d737e6f` / `adventura-2.2-stable`; nuevo punto `adventura-2.3-stable`. La v3.3 y la decisión posterior de tiempo jugado permanecen intactas. 2.4 no se inició ni está autorizada.
+
+**Implementación:** `src/field_weather_effect.c`, `src/overworld.c` y `include/field_weather.h`. Exteriores naturales con cabecera `WEATHER_NONE` o `WEATHER_DYNAMIC` reciben un clima determinista por día lógico u64, región y periodo de 20/10 min. De 68 mapas `WEATHER_NONE` exteriores candidatos, 64 quedan elegibles; se protegen Mt. Pyre exterior, Sky Pillar exterior/cima y Jagged Pass por sus scripts/eventos meteorológicos. Los climas fijos y las imposiciones explícitas de scripts mantienen prioridad. El cambio de periodo se difiere mientras hay escena, control bloqueado o fade; si el resultado no cambia no se reinicia el efecto. Aritmética entera/CRC32 local, sin sorteo RNG general ni nuevo estado de guardado. `WEATHER_DROUGHT` representa sol intenso, `WEATHER_RAIN` lluvia y `WEATHER_SNOW` nieve; sus efectos originales se reutilizan. Combate climático y semántica nieve/granizo se validarán en 2.4, sin alterar sus reglas aquí.
+
+**Build final:** `make modern -j8 > docs/personal-edition/phase2-3-build-final.log 2>&1`, código 0, sin `make clean`. SHA-256 ROM `83630801eeb484777770e51f37d7456753051f418c50c9f8a38ca97294481314`; ELF `fdac4906a754ea45945f51b32efcf408713a7c9cb7745569b5e24b4f8ad771e9`; mapa `32a18d2dd4169ef5d4179c6976bc1341cb876b922107b56df9bd74a87e90eef8`. Enlace: ROM 23.323.368 B (+304 frente a 2.2), EWRAM 239.480 B (+12), IWRAM 28.204 B (sin cambio). v16/AMND, offsets y tamaños persistentes intactos; `teams[3]` sin reasignar. `SavePatch.py --check` código 0. Bundle `game/.cache/phase2-3-bundle-final`; ROM, ELF, mapa, objetos, fixtures, logs y capturas locales excluidos de Git.
+
+**Veredictos de la ROM final:** `AdventuraWeather` 31/31; `AdventuraWeatherPriority` 14/14; `AdventuraWeatherDistribution` 6/6 (1.000 días y noches, sol nocturno 0); `AdventuraWeatherRollover` 10/10; `AdventuraWeatherResources` 24/24; `AdventuraWeatherScene` 7/7; `AdventuraWeatherBattle` 12/12. Total nuevo 2.3 **104/104**. Regresión visual 2.2 `AdventuraVisualCycle` **22/22** sobre ROM final, con clima despejado fijado por script para aislar el tinte horario. `VERDICT` y `case-result` comprobados, además del código del runner. Capturas revisadas de normal, sol intenso, lluvia, nieve y retorno del combate. Los primeros intentos de build, selección de sol y fixtures de recursos/combate quedan en logs locales como histórico; los fallos de preparación fueron corregidos sin afectar campañas ni guardado.
+
+**Recursos dinámicos medidos en los escenarios:** Ruta 37 normal 12 sprites/5 OAM/74 tiles OBJ/11.520 B de heap; lluvia 36/10/122/11.520; nieve 28/22/90/11.520. Ecruteak lluvia 34 sprites y Bellchime Trail lluvia 36; máximo observado 36/64 sprites, 22/128 OAM, 122/1024 tiles OBJ y 11.520/115.968 B heap. Son muestras de mapas concretos, no picos globales.
+
+**Reproducción:** desde `game/`, `python3 test/overworld/NativeRunner.py run --bundle .cache/phase2-3-bundle-final --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/<salida-nueva> test/overworld/lua/<Caso>.lua .cache/phase2-3-bundle-final/pokemonworld.gba docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav`. Casos y logs exactos en `BUILD.md`. No repetir los aprobados sin cambio que invalide evidencia. Próximo trabajo: 2.4 solo con autorización; recorridos completos, suite general de combate y máximos dinámicos globales siguen pendientes.
+
+## Histórico — cierre de 2.2
+
+# Estado histórico — 2.2 completada en pruebas dirigidas, 2026-12-05
 
 **2.2 cerrada.** Rama `main`, base `83cac1e225799221ac579c89f206d7aba19fe563` / `adventura-2.1-stable`. La ROM de 2.1 ya enlazaba `UpdateTimeOfDay()` con la iluminación; no se modificó código funcional ni se compiló. La v3.3 y la decisión posterior de tiempo jugado siguen intactas. 2.3 no iniciada ni autorizada.
 

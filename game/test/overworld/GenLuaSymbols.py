@@ -47,7 +47,7 @@ WANT = [
     # The 64-sprite pool and the 16 OBJ palette tags. CreateSprite/CreateSpriteAtEnd FATAL on
     # exhaustion (src/sprite.c:436/452), so "how close does this map get to the cap" is a
     # measurable quantity rather than something to argue about from object counts.
-    "gSprites", "sSpritePaletteTags",
+    "gSprites", "sSpritePaletteTags", "sOamDummyIndex",
     # The heap. Alloc/AllocZeroed FATAL on exhaustion (src/malloc.c:209/226) and InitWindows
     # fatals at window.c:51 when its buffer alloc fails, so "is the heap draining as you play"
     # is the measurable form of the most plausible overworld red screen.

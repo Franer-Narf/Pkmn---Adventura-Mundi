@@ -4,6 +4,9 @@
 #include "fieldmap.h"
 #include "field_weather.h"
 #include "overworld.h"
+#include "play_time.h"
+#include "regions.h"
+#include "field_player_avatar.h"
 #include "random.h"
 #include "script.h"
 #include "constants/region_map_sections.h"
@@ -18,6 +21,10 @@
 #include "palette.h"
 
 EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
+// Map-local only: no new save state. Map loads reconstruct the same weather.
+EWRAM_DATA static bool8 sAdventuraWeatherActive;
+EWRAM_DATA static bool8 sAdventuraWeatherDaytime;
+EWRAM_DATA static u64 sAdventuraWeatherDay;
 
 const u16 gCloudsWeatherPalette[] = INCGFX_U16("graphics/weather/cloud.png", ".gbapal");
 const u16 gSandstormWeatherPalette[] = INCGFX_U16("graphics/weather/sandstorm.png", ".gbapal");
@@ -2527,10 +2534,12 @@ static void CreateAbnormalWeatherTask(void)
 static u8 TranslateWeatherNum(u8);
 static void UpdateRainCounter(u8, u8);
 static u8 GetDynamicWeather(void);
+static bool8 IsAdventuraDynamicWeatherMap(void);
 
 void SetSavedWeather(u32 weather)
 {
     u8 oldWeather = gSaveBlock1Ptr->weather;
+    sAdventuraWeatherActive = FALSE; // An explicit script/event weather overrides the cycle.
     gSaveBlock1Ptr->weather = TranslateWeatherNum(weather);
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
@@ -2543,7 +2552,15 @@ u8 GetSavedWeather(void)
 void SetSavedWeatherFromCurrMapHeader(void)
 {
     u8 oldWeather = gSaveBlock1Ptr->weather;
-    gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
+    sAdventuraWeatherActive = IsAdventuraDynamicWeatherMap();
+    sAdventuraWeatherDay = AdventuraTime_GetDay();
+    sAdventuraWeatherDaytime = AdventuraTime_IsDay();
+    if (sAdventuraWeatherActive)
+        gSaveBlock1Ptr->weather = GetDynamicWeather();
+    else if (gMapHeader.weather == WEATHER_DYNAMIC)
+        gSaveBlock1Ptr->weather = WEATHER_NONE;
+    else
+        gSaveBlock1Ptr->weather = TranslateWeatherNum(gMapHeader.weather);
     UpdateRainCounter(gSaveBlock1Ptr->weather, oldWeather);
 }
 
@@ -2614,74 +2631,83 @@ static const u8 sWeatherCycleRoute123[WEATHER_CYCLE_LENGTH] =
     WEATHER_SUNNY,
 };
 
-#define DYNAMIC_WEATHER_POOL(pool) pool, ARRAY_COUNT(pool)
-
-struct DynamicWeatherPool
+// These three WEATHER_NONE outdoor areas run their own weather scripts or
+// coordinate weather events. Their story effects must keep precedence.
+static bool8 IsAdventuraDynamicWeatherMap(void)
 {
-    mapsec_u16_t mapSec;
-    const u8 *weathers;
-    u8 count;
-};
+    if (!MapHasNaturalLight(gMapHeader.mapType)
+     || (gMapHeader.weather != WEATHER_NONE && gMapHeader.weather != WEATHER_DYNAMIC))
+        return FALSE;
 
-static const u8 sDefaultDynamicWeathers[] =
-{
-    WEATHER_SUNNY,
-    WEATHER_RAIN,
-    WEATHER_SNOW,
-    WEATHER_SANDSTORM,
-    WEATHER_VOLCANIC_ASH,
-    WEATHER_RAIN_THUNDERSTORM,
-    WEATHER_DROUGHT,
-};
-
-/*static const u8 sDynamicWeathers_DewfordTown[] =
-{
-    WEATHER_SUNNY,
-    WEATHER_RAIN,
-    WEATHER_RAIN_THUNDERSTORM,
-};*/
-
-static const struct DynamicWeatherPool sDynamicWeatherPools[] =
-{
-    /*{ MAPSEC_DEWFORD_TOWN, DYNAMIC_WEATHER_POOL(sDynamicWeathers_DewfordTown) },*/
-};
-
-static const u8 *GetDynamicWeatherPool(u8 *count)
-{
-    u16 mapSec = gMapHeader.regionMapSectionId;
-
-    for (u32 i = 0; i < ARRAY_COUNT(sDynamicWeatherPools); i++)
+    switch (gMapHeader.regionMapSectionId)
     {
-        if (sDynamicWeatherPools[i].mapSec == mapSec && sDynamicWeatherPools[i].count != 0)
-        {
-            *count = sDynamicWeatherPools[i].count;
-            return sDynamicWeatherPools[i].weathers;
-        }
+    case MAPSEC_MT_PYRE:
+    case MAPSEC_SKY_PILLAR:
+    case MAPSEC_JAGGED_PASS:
+    case MAPSEC_JAGGED_PASS2:
+        return FALSE;
+    default:
+        return TRUE;
     }
-
-    *count = ARRAY_COUNT(sDefaultDynamicWeathers);
-    return sDefaultDynamicWeathers;
 }
 
 static u8 GetDynamicWeather(void)
 {
-    u8 count;
-    const u8 *weathers = GetDynamicWeatherPool(&count);
-    rng_value_t localRngState;
-    const u32 hashPieces[] =
+    u64 day = AdventuraTime_GetDay();
+    bool8 daytime = AdventuraTime_IsDay();
+    const u32 seedParts[] =
     {
-        gSaveBlock1Ptr->dailySeed,
-        gSaveBlock1Ptr->location.mapGroup,
-        gSaveBlock1Ptr->location.mapNum,
-        gMapHeader.mapLayoutId,
-        gMapHeader.regionMapSectionId,
+        (u32)day,
+        (u32)(day >> 32),
+        GetCurrentRegion(),
+        daytime ? 0 : 1,
     };
+    u8 roll = Crc32B((const u8 *)seedParts, sizeof(seedParts)) % 100;
 
-    if (count == 0)
-        return WEATHER_NONE;
+    if (daytime)
+    {
+        if (roll < 60) return WEATHER_NONE;
+        if (roll < 75) return WEATHER_DROUGHT;
+        if (roll < 90) return WEATHER_RAIN;
+    }
+    else
+    {
+        if (roll < 70) return WEATHER_NONE;
+        if (roll < 90) return WEATHER_RAIN;
+    }
+    return WEATHER_SNOW;
+}
 
-    localRngState = LocalRandomSeed(Crc32B((const u8 *)hashPieces, sizeof(hashPieces)));
-    return weathers[LocalRandom32(&localRngState) % count];
+// Called from the field loop. A pending period change stays pending until the
+// player is safely back in control; scripts can explicitly override the map.
+void TryUpdateAdventuraWeather(void)
+{
+    u64 day;
+    bool8 daytime;
+    u8 weather, oldWeather;
+
+    if (!sAdventuraWeatherActive)
+        return;
+
+    day = AdventuraTime_GetDay();
+    daytime = AdventuraTime_IsDay();
+    if (day == sAdventuraWeatherDay && daytime == sAdventuraWeatherDaytime)
+        return;
+
+    if (gPaletteFade.active || !IsWeatherNotFadingIn()
+     || ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked())
+        return;
+
+    weather = GetDynamicWeather();
+    sAdventuraWeatherDay = day;
+    sAdventuraWeatherDaytime = daytime;
+    oldWeather = gSaveBlock1Ptr->weather;
+    if (weather == oldWeather)
+        return;
+
+    gSaveBlock1Ptr->weather = weather;
+    UpdateRainCounter(weather, oldWeather);
+    SetNextWeather(weather);
 }
 
 static u8 TranslateWeatherNum(u8 weather)

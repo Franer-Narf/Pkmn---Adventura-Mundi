@@ -1,3 +1,22 @@
+## 2.3 — build final y pruebas dirigidas, 2026-12-05
+
+`make modern -j8 > docs/personal-edition/phase2-3-build-final.log 2>&1`: código 0, incremental, sin `make clean` ni cambio de Makefile. ROM SHA-256 `83630801eeb484777770e51f37d7456753051f418c50c9f8a38ca97294481314`; ELF `fdac4906a754ea45945f51b32efcf408713a7c9cb7745569b5e24b4f8ad771e9`; mapa `32a18d2dd4169ef5d4179c6976bc1341cb876b922107b56df9bd74a87e90eef8`. Enlace ROM 23.323.368 B, EWRAM 239.480 B, IWRAM 28.204 B. El primer build falló por declaración adelantada omitida; `phase2-3-build-v2.log` pasó con `WEATHER_SUNNY` provisional; el build final corrigió la correspondencia a `WEATHER_DROUGHT`. Las advertencias de `oak_speech`, `scrcmd`, `swsh_party_menu` y `trainer_see` de v2 son heredadas; no se modificaron esos módulos. `SavePatch.py --check` código 0 (`phase2-3-save-check.log`).
+
+Bundle: `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase2-3-bundle-final`. Desde `game/`: `python3 test/overworld/NativeRunner.py run --bundle .cache/phase2-3-bundle-final --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/<salida-nueva> test/overworld/lua/<Caso>.lua .cache/phase2-3-bundle-final/pokemonworld.gba docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav > docs/personal-edition/<log-nuevo>.log 2>&1`. Confirmar `VERDICT` y `case-result`; el runner puede devolver 0 pese a aserciones fallidas.
+
+| Caso / log final | Resultado |
+|---|---:|
+| `AdventuraWeather` / `phase2-3-final-weather-v2.log` | 31/31 PASS |
+| `AdventuraWeatherPriority` / `phase2-3-final-AdventuraWeatherPriority.log` | 14/14 PASS |
+| `AdventuraWeatherDistribution` / `phase2-3-final-AdventuraWeatherDistribution.log` | 6/6 PASS |
+| `AdventuraWeatherRollover` / `phase2-3-final-AdventuraWeatherRollover.log` | 10/10 PASS |
+| `AdventuraWeatherResources` / `phase2-3-final-resources-v2.log` | 24/24 PASS |
+| `AdventuraWeatherScene` / `phase2-3-scene-v1.log` | 7/7 PASS |
+| `AdventuraWeatherBattle` / `phase2-3-battle-v2.log` | 12/12 PASS |
+| Regresión `AdventuraVisualCycle` / `phase2-3-final-visual-v2.log` | 22/22 PASS |
+
+Los intentos previos `phase2-3-weather-v1`, `phase2-3-priority-v1`, `phase2-3-distribution-v1`, `phase2-3-rollover-v1`, `phase2-3-resources-v1/v2/v3`, `phase2-3-battle-v1` y `phase2-3-final-visual-v1` se conservan localmente con su ROM y veredicto; no sustituyen los resultados finales. Capturas y Save/Continue desechable bajo `.cache/phase2-3-*`.
+
 ## 2.2 — ciclo visual dirigido, 2026-12-05
 
 Sin cambios funcionales ni build. Se verificaron los hashes de ROM/ELF/mapa de 2.1: `4f693e873ff47c7ca919b8f1b2d4a1b58f8532b64b8eda17730bf9225b5f66be`, `bef3b6551ccd3d7b278ce5cf020a8025c645c7d0ea103791d6d61198dd444bd1`, `44a6790ecefaffa866e2f981f667a2ee17d3bfdda64093c114850d792d34278c`. Enlace sin delta: ROM 23.323.064 B, EWRAM 239.468 B, IWRAM 28.204 B. `AdventuraVisualCycle` 22/22 PASS (`phase2-2-visual-v2.log`) y `AdventuraVisualBattle` 11/11 PASS (`phase2-2-visual-battle-v7.log`), verificados `VERDICT` y `case-result`. Comando exacto en `PROJECT_STATUS.md`; capturas en los respectivos directorios `.cache/phase2-2-visual-*`. Los intentos fallidos `phase2-2-visual-battle[-v2..v6].log` se conservan como evidencia de preparación. Formato v16/AMND y ABI sin cambio; ABI y build no repetidos.

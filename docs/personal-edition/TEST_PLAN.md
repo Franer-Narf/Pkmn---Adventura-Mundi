@@ -1,3 +1,7 @@
+## 2.3 — validación dirigida, 2026-12-05
+
+Final ROM `83630801…81314`: `AdventuraWeather` 31/31 (20/30 min, estabilidad, mapas, interiores/cueva, cuatro efectos, Save/Continue); `AdventuraWeatherPriority` 14/14 (script, climas fijos/especiales, semillas por región); `AdventuraWeatherDistribution` 6/6 (1.000 días y noches: día 592/162/148/98, noche 712/0/195/93 en normal/sol/lluvia/nieve); `AdventuraWeatherRollover` 10/10; `AdventuraWeatherResources` 24/24; `AdventuraWeatherScene` 7/7 (diferimiento y aplicación al liberar control); `AdventuraWeatherBattle` 12/12 (combate salvaje y retorno). Regresión visual 2.2 22/22 sobre ROM final. Log, bundle, comandos y capturas en `BUILD.md` y `PROJECT_STATUS.md`. En 2.4 validar efectos climáticos en combate, incluidas reglas nieve/granizo, sin declararlos probados aquí. Suite general y picos dinámicos globales pendientes.
+
 ## 2.2 — resultado dirigido, 2026-12-05
 
 `AdventuraVisualCycle.lua`: 22/22 PASS, capturas de Johto día/noche, casa/cueva, Kanto/Hoenn, Continue. `AdventuraVisualBattle.lua`: 11/11 PASS, cruce 20 min durante combate salvaje y actualización al volver al campo. `AdventuraTimeScene.lua` 4/4 de 2.1 acredita escena no interrumpida. Sin inspección frame a frame exhaustiva de todas las escenas. Logs y reproducción en `BUILD.md` y `PROJECT_STATUS.md`.

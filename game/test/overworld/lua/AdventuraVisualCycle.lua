@@ -21,6 +21,16 @@ local function route37(tag)return F.warpTo(0,8,3,0,0,3,0,0,0,83,3,tag)end
 F.run(function()
  F.check("own save boots",F.boot())
  F.check("Johto outdoor route reached",route37("visual_route37"))
+ -- Hold clear weather through both TOD boundaries so the palette comparison
+ -- isolates lighting rather than the independently changing 2.3 forecast.
+ local ptr=S.gStringVar4+900
+ local bytes={0xA4,0,0,0xA5,0x02}
+ for i,v in ipairs(bytes) do F.w8(ptr+i-1,v) end
+ F.w8(S.sGlobalScriptContext,0);F.w8(S.sGlobalScriptContext+1,1)
+ F.w32(S.sGlobalScriptContext+4,0)
+ F.w32(S.sGlobalScriptContext+S.ScriptCtx.scriptPtr,ptr)
+ F.w8(S.sGlobalScriptContextStatus,0)
+ F.idle(240)
  clock(10,0);F.idle(240)
  F.check("daytime on outdoor route",tod()==1,"tod="..tod())
  local day=faded()

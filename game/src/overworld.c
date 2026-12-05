@@ -2117,6 +2117,7 @@ static void OverworldBasic(void)
     // (That tick is 3600 / FakeRtc_GetSecondsRatio() frames — measured at 180, i.e. ~3s, on this
     // config, not the 60s its "every minute" comment implies.)
     TryRefreshJohtoDayNightObjects();
+    TryUpdateAdventuraWeather();
     UpdateOverworldWildEncounter();
 }
 

@@ -1,3 +1,7 @@
+## Medición 2.3 — 2026-12-05
+
+ROM enlazada 23.323.368/33.554.432 B (+304 B frente a 2.2); EWRAM 239.480/262.144 B (+12 B por cache de periodo/día de mapa); IWRAM 28.204/32.768 B (sin cambio). No hay bytes persistentes nuevos. Efectos gráficos existentes: muestra Ruta37 normal 12 sprites, 5 OAM, 74 tiles OBJ, heap 11.520 B; lluvia 36/10/122/11.520; nieve 28/22/90/11.520. Ecruteak lluvia 34 sprites; Bellchime Trail lluvia 36. Máximos observados: 36/64 sprites, 22/128 OAM, 122/1024 tiles OBJ, heap 11.520/115.968 B. Son mediciones puntuales de emulador, no máximos de todas las escenas; captura y procedimiento en `BUILD.md`. `teams[3]` sigue ocupado y no se reutiliza.
+
 ## 2.1 — medición estática del cierre, 2026-12-05
 
 ROM enlazada **23.323.064/33.554.432 B (69,51 %)**, EWRAM **239.468/262.144 B (91,35 %)**, IWRAM **28.204/32.768 B (86,07 %)**; hashes y log en `BUILD.md`. Frente a WIP 2.1: ROM −16 B, RAM sin cambio. SaveBlock1 **14.752 B**, SaveBlock2 **3.888 B** y margen **80 B**, SaveBlock3 **1.408 B**, PokemonStorage **34.144 B**; ABI 53/53. Los 4 B de 0xA4 se reutilizan dentro de SaveBlock2 sin consumir margen sectorial. `teams[3]` 156 B ocupados, **0 B liberados**. Picos dinámicos globales no medidos en 2.1.

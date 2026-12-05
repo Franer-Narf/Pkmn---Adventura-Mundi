@@ -1,3 +1,7 @@
+## 2026-12-05 — meteorología dinámica 2.3
+
+Selección determinista por día lógico, región y periodo para exteriores elegibles; reutilización de Drought, lluvia, nieve y transiciones existentes. Prioridad de climas fijos/argumentales, diferimiento seguro en escenas y combate, sin cambios de guardado ni reloj. Build incremental, 104/104 pruebas nuevas y 22/22 de regresión visual; mediciones y hashes en `BUILD.md`. 2.4 no iniciada.
+
 ## 2026-12-05 — cierre visual dirigido de 2.2
 
 El tintado ya funcionaba en la ROM estable 2.1. Sin cambios funcionales ni build; dos casos Lua nuevos pasaron 22/22 y 11/11, con capturas locales. v16/AMND y diseño normativo intactos. 2.3 no iniciada.

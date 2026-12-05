@@ -1,3 +1,7 @@
+## 2.3 — selección meteorológica, 2026-12-05
+
+`SetSavedWeatherFromCurrMapHeader()` elige clima de un hash CRC32 local de día lógico, región y periodo solo para mapas exteriores naturales con cabecera sin clima fijo, excluyendo secciones con clima argumental. Un `setweather` explícito desactiva el ciclo hasta `resetweather` o nueva carga de mapa. `TryUpdateAdventuraWeather()` difiere el cambio en scripts, control bloqueado o fades y llama a la transición del motor solo si cambia el clima. Cache EWRAM volátil de día/periodo, sin RNG general ni estado persistente adicional. La integración de efectos de batalla queda en 2.4.
+
 # Arquitectura técnica propuesta — Fase 0
 
 **Estado vigente 2.1:** Fase 1 cerrada en alcance dirigido; servicio temporal común de 2.1 implementado y validado en alcance dirigido, con último día procesado u32 en SaveBlock2. La tabla histórica inferior describe alternativas de v3.1 descartadas; no es arquitectura operativa. Rige `v3.3/DESIGN_MASTER.md` más `DECISIONS.md` vivo.
