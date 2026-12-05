@@ -1,3 +1,9 @@
+## 2026-12-06 — cierre dirigido de 3.3 y Fase 3
+
+Consolidadas RF-01 (149/149 aserciones previas) y RF-02 (cinco comprobaciones estáticas PASS; 18/18 entradas deshabilitadas) sobre la misma ROM de 3.1. Hashes ROM/ELF/mapa y presupuesto contrastados; sin código funcional, build ni prueba funcional nueva. Fase 3 completada solo en su alcance dirigido; límites y obligación transversal de Arceus en `PROJECT_STATUS.md`. Fase 4 no iniciada.
+
+
+
 ## 2026-12-05 — exclusión de Arceus 3.2
 
 Auditoría dirigida y verificación reproducible sobre la ROM 3.1: 18/18 entradas de Arceus/formas deshabilitadas, sin referencias en datos jugables; rutas Pokédex, generación, Frente Batalla, objetos y narrativa clasificadas en `AUDIT.md`. No hubo cambio funcional ni build. Recursos e identificadores internos conservados. 3.3 pendiente de autorización.

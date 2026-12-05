@@ -1,3 +1,9 @@
+## 3.3 — consolidación y cierre de Fase 3, 2026-12-06
+
+La verificación de integridad de `phase3-3-integrity.log` pasó: hashes ROM/ELF/mapa coincidentes; sin diferencias funcionales desde 3.1; nueve `VERDICT` y `case-result` de 3.1, **149/149**; cinco PASS de 3.2 y **18/18** entradas de Arceus/formas deshabilitadas. 3.3 no ejecutó nuevas pruebas funcionales porque la ROM es la misma y no se detectó una carencia material. RF-01 y RF-02 se cierran **en alcance dirigido**, sin atribuirles regresión integral. Pendientes: campañas completas, suite general de combate, máximos dinámicos globales, examen exhaustivo de menús y revisión transversal de Arceus al incorporar futuros generadores, torneos, textos o código externo. La frecuencia variocolor no fue medida estadísticamente.
+
+
+
 ## 3.2 — validación dirigida de exclusión, 2026-12-05
 
 `python3 tools/verify_arceus_exclusion.py`: código 0 y cinco comprobaciones PASS en `phase3-2-exclusion-check.log`. Confirma `P_FAMILY_ARCEUS=FALSE` en configuración de juego, `TEST=0` predeterminado, hash ROM/símbolos coincidente, 18/18 entradas de Arceus y formas sin HP ni número nacional en la ROM, especies de control habilitadas y ausencia de referencias directas en datos de mapas, entrenadores, Frente Batalla y encuentros. Inspección de rutas Pokédex, generador y objetos en `AUDIT.md`. No se ejecutó prueba dinámica ni suite general: ningún código funcional cambió y no se encontró acceso normal que requiriese reproducción. En 3.3 y tras importaciones, traducciones o nuevos pools/torneos, repetir la verificación y revisar narración accesible; campañas completas siguen pendientes de estabilización.
