@@ -1105,13 +1105,19 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
 
 void CreateEgg(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation)
 {
+    CreateEggWithPersonalityAndIVs(mon, species, setHotSpringsLocation, Random32(), USE_RANDOM_IVS);
+}
+
+void CreateEggWithPersonalityAndIVs(struct Pokemon *mon, enum Species species, bool8 setHotSpringsLocation, u32 personality, u8 fixedIV)
+{
     u8 metLevel;
     enum PokeBall ball;
     enum Language language;
     metloc_u8_t metLocation;
     u8 isEgg;
 
-    CreateRandomMonWithIVs(mon, species, EGG_HATCH_LEVEL, USE_RANDOM_IVS);
+    CreateMonWithIVs(mon, species, EGG_HATCH_LEVEL, personality, OTID_STRUCT_PLAYER_ID, fixedIV);
+    GiveMonInitialMoveset(mon);
     metLevel = 0;
     ball = BALL_POKE;
     language = LANGUAGE_JAPANESE;

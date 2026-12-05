@@ -1,3 +1,19 @@
+# Estado vigente — 3.1 completada en pruebas dirigidas, 2026-12-05
+
+**Punto de cierre:** etiqueta local `adventura-3.1-stable` sobre el commit de esta sesión; publicar solo main y esa etiqueta en adventura.
+
+**Base:** `main` / `5fbca813d321c7e40a3b794a41ba97280e62ab25` / `adventura-2.4-stable`. Maestro v3.3 intacto; decisión posterior aprobada de huevo directo al equipo, naturaleza Seria y eclosión original en `DECISIONS.md`. 3.2 no iniciada ni autorizada. Código: `game/src/new_game.c`, `daycare.c`, `egg_hatch.c` y cabeceras `new_game.h`, `daycare.h`. Creación única al final de NewGameInitData; eclosión del patrón propio conserva EV y fija amistad 191. Sin estructura, bandera ni contador persistente nuevos.
+
+**Build:** `game/docs/personal-edition/phase3-1-build-v1.log`, `make modern -j8` incremental, código 0. ROM SHA-256 `058927d2e46fd5535b928fff705f880f504bdb41e97d3a9fbde5ec05fd96cc2e`; ELF `23eeca4b08d5240fc9c4a22db8f2cf3f3cf113db139225c870ef0743e9ad43aa`; mapa `ec506aacba5168fabdc3c596d99abfeab7f86578eab6bd3781984d3f51c6db89`. ROM enlazada 23.323.688 B (+320); EWRAM 239.480 B, IWRAM 28.204 B (sin cambio). `SavePatch.py --check` código 0; ABI sin cambio estructural, no repetida. ROM/ELF/mapa/objetos, bundle y capturas locales conservados.
+
+**Pruebas dirigidas sobre ROM 3.1:** huevo inicial masculino 10/10 y femenino 11/11; Hoenn inicial/primer combate/Save/Continue 44/44; eclosión Latios 14/14 y Latias 15/15; huevo ordinario 15/15; introducción masculina 17/17 y femenina 20/20; partida propia v16 anterior sin huevo retroactivo 3/3 y fixture inmutable. Total **149/149 aserciones** en nueve ejecuciones, `VERDICT` y `case-result` aprobados. Comandos y logs en BUILD.md. La aceleración de ciclos solo existe en fixtures en memoria. Shiny natural acreditado por `GetMonPersonality`/`CreateBoxMon`, sin prueba estadística; movimientos comparados antes/después de eclosión.
+
+**Pendiente:** 3.2 Arceus y 3.3 regresión/cierre de Fase 3 requieren autorización. Campañas completas, suite general de combate y máximos dinámicos globales no están superados. No repetir pruebas de 1.1–2.4 sin cambio que afecte su evidencia. Próxima acción: esperar autorización para 3.2.
+
+## Histórico — cierre de 2.4
+
+Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3.1 de la cabecera.
+
 # Estado vigente — 2.4 y Fase 2 completadas en alcance dirigido, 2026-12-05
 
 **Punto:** `main`, base `5da7bcce5fc8bad71269f60ac905e87b9ba5dd6c` / `adventura-2.3-stable`; cierre `adventura-2.4-stable`. La especificación maestra v3.3 permanece intacta. Fase 3 no iniciada ni autorizada. Código funcional modificado únicamente en `game/include/config/battle.h`: `B_OVERWORLD_SNOW=GEN_8`. `src/battle_util.c` ya traduce nieve exterior a granizo con esa configuración; no se cambió. Pruebas nuevas: `game/test/adventura_weather_battle.c` y `game/test/overworld/lua/AdventuraWeatherCombat.lua`.

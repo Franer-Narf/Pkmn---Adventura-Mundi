@@ -1,3 +1,7 @@
+## 3.1 — pruebas dirigidas vigentes, 2026-12-05
+
+ROM y comandos en `BUILD.md`. Partida nueva masculino Latios 10/10, femenino Latias 11/11; primer combate e inicial Hoenn, Save/Continue 44/44; eclosión original Latios 14/14 y Latias 15/15; huevo ordinario 15/15; introducción masculina/femenina 17/17 y 20/20; partida propia v16 anterior sin huevo retroactivo 3/3. **149/149** aserciones efectivas, `VERDICT` y `case-result` aprobados. Se aceleró solo la fixture en memoria para eclosionar; no se alteraron ciclos en la ROM. Comprobación estadística de variocolor, recorridos completos y regresión global no realizados.
+
 ## 2.4 — resultados dirigidos y pendientes de estabilización, 2026-12-05
 
 Sobre ROM `aaaab2af…3faf33dd445`: `AdventuraWeatherCombat.lua` pasó normal 10/10, sol 12/12, lluvia 10/10, granizo 10/10, entrenador 8/8 y clima de script 10/10. Comprueba clima de combate real, retorno al campo, cruce 20 min y recursos muestreados. Los ocho filtros C pasaron 28/28: daño Fuego/Agua, daño residual e inmunidad de granizo, Cloud Nine, ausencia de bono defensivo de nieve bajo granizo, Danza Lluvia, Aviso Nieve, Sequía, Llovizna, duración y nieve de otros orígenes. Ver logs y comandos de `BUILD.md`. Filtro inicial sin casos encontrado: no cuenta. El servicio temporal, probabilidades, climas de mapa, Save/Continue y visuales 2.1–2.3 conservan evidencia previa; no se repitieron.
@@ -66,7 +70,7 @@ Pruebas automatizadas y manuales, con semillas reproducibles y logs/códigos de 
 Para fases de implementación, comprobar:
 
 - Inicio Hoenn único; Liga y umbral del 50 % capturado; bloqueo antes de ambas condiciones, enlace Abedul/ferri, continuidad Johto/Kanto, tres campañas completas, iniciales disponibles, datos globales intactos y guardado/carga durante transiciones.
-- Huevo único, eclosión exactamente 100 pasos, IV/EV, naturaleza, amistad, shiny natural, equipo lleno y huevos normales; exclusión de Arceus transversal.
+- Huevo único directo al equipo inicial, eclosión original sin regla de 100 pasos, IV/EV, naturaleza Seria, amistad 191 tras eclosión, shiny natural y huevos normales; Arceus pendiente de 3.2.
 - Experiencia, multiplicadores, dificultad única sin selector ni desactivación; entrenadores 85–115 % del máximo del equipo, huevos/vacíos excluidos y debilitados incluidos; ejemplos N=5,50,80,100, equipo desequilibrado y equipo con huevos, sorteos independientes y límites 1–100. Salvajes: media aritmética y tabla original intacta; validar límites evolutivos, redistribución, semillas, sumas de probabilidades y movimientos legales.
 - Todas las habilidades de campo según aprendizaje y excepciones, medallas cuando procedan, PP intacto, contexto; bicicleta universal, animaciones, no monturas ni vuelo libre; no saltos de historia.
 - Acompañante, interacciones, amistad, colisiones y seis apariencias; Buscapelea 100 pasos, 50 % independiente, carga consumida aunque no acepte nadie, revanchas ilimitadas contra todos los derrotados; equipos originales o variantes progresivas existentes, niveles recalculados y no repetir eventos únicos.

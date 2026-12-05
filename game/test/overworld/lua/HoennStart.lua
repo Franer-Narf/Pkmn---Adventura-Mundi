@@ -9,7 +9,7 @@ F.run(function()
     "map="..F.grp().."/"..F.mapn())
   if not reached then F.finish(); return end
   F.check("new game records Hoenn active region", F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3)
-  F.check("new game begins with empty party", F.r8(S.gPartiesCount)==0)
+  F.check("new game begins with special egg", F.r8(S.gPartiesCount)==1 and (F.r8(S.gParties+19)&4)~=0)
   F.shot("hoenn_truck")
   F.idle(1100)
   F.check("truck introduction releases player", F.ensureFree())

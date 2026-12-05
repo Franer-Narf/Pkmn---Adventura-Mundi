@@ -4,6 +4,7 @@
 #include "random.h"
 #include "renewable_hidden_items.h"
 #include "pokemon.h"
+#include "daycare.h"
 #include "roamer.h"
 #include "pokemon_size_record.h"
 #include "script.h"
@@ -63,6 +64,7 @@ static void WarpToTruck(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
+static void CreateAdventuraStarterEgg(void);
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
 EWRAM_DATA bool8 gEnableContestDebugging = FALSE;
@@ -326,6 +328,22 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    CreateAdventuraStarterEgg();
+}
+
+static void CreateAdventuraStarterEgg(void)
+{
+    enum Species species = gSaveBlock2Ptr->playerGender == FEMALE ? SPECIES_LATIAS : SPECIES_LATIOS;
+    struct Pokemon *egg = &gParties[B_TRAINER_PLAYER][0];
+    u32 personality = GetMonPersonality(species, MON_GENDER_RANDOM, NATURE_SERIOUS, RANDOM_UNOWN_LETTER);
+    u8 ev = ADVENTURA_STARTER_EGG_EV;
+    u8 i;
+
+    CreateEggWithPersonalityAndIVs(egg, species, FALSE, personality, ADVENTURA_STARTER_EGG_IV);
+    for (i = 0; i < NUM_STATS; i++)
+        SetMonData(egg, MON_DATA_HP_EV + i, &ev);
+    CalculateMonStats(egg);
+    gPartiesCount[B_TRAINER_PLAYER] = 1;
 }
 
 static void ResetMiniGamesRecords(void)
