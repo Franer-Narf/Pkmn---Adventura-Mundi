@@ -1,3 +1,7 @@
+## Actualización dirigida RF-28 — 2.2, 2026-12-05
+
+Ciclo visual validado en alcance dirigido sobre la ROM de 2.1, sin cambios funcionales: `AdventuraVisualCycle` 22/22 y `AdventuraVisualBattle` 11/11. Tinte día/noche y restauración en exploración, interiores/cuevas sin tinte, tres regiones, Continue y retorno tras combate. La prueba de escena temporal 4/4 de 2.1 sigue vigente. Capturas, hashes y límites en `BUILD.md`. RF-30 meteorología y regresiones generales pendientes.
+
 ## Actualización dirigida RF-28 — cierre de 2.1, 2026-12-05
 
 Servicio temporal por tiempo jugado y día virtual de 30 min implementado; día lógico continuo, último día procesado u32 persistente en 0xA4, `VAR_DAYS` u16 como vista. El salto de 65.536 días sin eventos se procesa una vez y conserva ciclos heredados (27/27), con migración propia y slots verificados. Evidencia por ROM/fixture en `BUILD.md`; RF-28 visual de 2.2 y clima RF-30 permanecen fuera del alcance de 2.1. La nota WIP inferior es histórica y su límite está resuelto. No se modifica la especificación v3.3.
