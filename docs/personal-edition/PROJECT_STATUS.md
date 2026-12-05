@@ -1,3 +1,9 @@
+# Estado vigente — 4.1 completada en alcance dirigido, 2026-12-06
+
+Base `main` en `fd1199df0063b2cbede9ebac2bc46625ebc27cd6`, `adventura-3.3-stable`. Reparto permanente del 100 % a participantes aptos y del 75 % a observadores aptos, por adversario y antes de ajustes individuales. Se retiró el selector Shared Exp, se conservó el objeto sin efecto sobre el reparto y el bit antiguo quedó reservado. Exp Rate mantiene ×0,5, ×1, ×1,5 y ×2. La estructura de v16/AMND y `teams[3]` permanecen intactas.
+
+Build incremental código 0. ROM enlazada 23.322.704 B (−896 B frente a la base compilada en el mismo entorno), EWRAM 239.480 B, IWRAM 28.204 B. C **16/16** y Lua **32/32** con veredictos y resultados auditados. Una partida nueva midió 65/48 puntos y la partida previa propia, tras Save/Continue con ×2, midió 129/96. Se verificaron el aprendizaje, una evolución de observador y la exclusión de Arceus 18/18. Hashes y reproducción en `BUILD.md`. El alcance de 4.2–4.6 queda pendiente de autorización individual.
+
 # Estado vigente — 3.3 y Fase 3 completadas en alcance dirigido, 2026-12-06
 
 **Punto:** `main` desde `ef0d5dec6c38eb05e414490dce8e5304190d9eaa` / `adventura-3.2-stable`; cierre de esta sesión `adventura-3.3-stable`. Maestro v3.3 intacto. 3.1, 3.2 y 3.3 completadas en el alcance acreditado; **Fase 4 pendiente de autorización, no iniciada**. No hubo cambio funcional, build ni prueba funcional nueva en 3.3.

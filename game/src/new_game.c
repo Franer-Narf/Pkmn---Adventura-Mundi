@@ -178,9 +178,6 @@ void NewGameInitData(void)
     // SaveBlock1 vars. Carry the pick across (like rivalName) so the chosen outfit actually
     // reaches the overworld/battle player sprites.
     u16 playerOutfit = VarGet(VAR_PLAYER_PALETTE);
-    // The title Options screen's Shared Exp toggle is a SaveBlock1 flag (the other options live in
-    // SaveBlock2, which New Game keeps), so ClearSav1() below would silently turn it back off.
-    bool8 sharedExp = FlagGet(FLAG_QOL_SHARED_EXP);
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
         RtcReset();
 
@@ -223,8 +220,6 @@ void NewGameInitData(void)
     ClearPokedexFlags();
     InitEventData();
     VarSet(VAR_PLAYER_PALETTE, playerOutfit); // restore the intro outfit pick wiped by ClearSav1
-    if (sharedExp)
-        FlagSet(FLAG_QOL_SHARED_EXP);
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();

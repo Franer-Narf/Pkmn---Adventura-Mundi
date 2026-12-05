@@ -229,11 +229,8 @@ end
 
 -- Bytes New Game keeps from the loaded file by design, as {first, last, mask}: the player's name and
 -- gender (the intro rewrites them), the options the title menu sets (0x13..0x17), the RTC offset
--- and berry clock, the region checksum (restamped by every save before it is written), and the
--- Shared Exp flag, a title-menu option that lives in SaveBlock1 (src/new_game.c).
+-- and berry clock, and the region checksum (restamped by every save before it is written).
 local KEPT = {
-  SaveBlock1 = { { S.SaveBlock1.flags + FLAG_QOL_SHARED_EXP // 8, S.SaveBlock1.flags + FLAG_QOL_SHARED_EXP // 8,
-                   1 << (FLAG_QOL_SHARED_EXP % 8) } },
   SaveBlock2 = { { 0x00, 0x09, 0xFF }, { 0x13, 0x17, 0xFF }, { 0x94, 0x95, 0xFF }, { 0x98, 0xA7, 0xFF } },
 }
 local function keptMask(name, off)
@@ -333,8 +330,8 @@ F.run(function()
 
   local leaks, total = compare(fresh1, fresh2, prog, over)
   F.L(string.format("  %d differing run(s), %d of them hold the played save's bytes", total, leaks))
-  F.check("over: Shared Exp, a title-menu option, carries over", (F.r8(F.sb1() + S.SaveBlock1.flags
-    + FLAG_QOL_SHARED_EXP // 8) >> (FLAG_QOL_SHARED_EXP % 8)) & 1 == 1)
+  F.check("over: the legacy Shared Exp flag is cleared", (F.r8(F.sb1() + S.SaveBlock1.flags
+    + FLAG_QOL_SHARED_EXP // 8) >> (FLAG_QOL_SHARED_EXP % 8)) & 1 == 0)
   F.check("over: the outfit is the intro's pick, not the played file's", F.r16(F.sb1() + S.SaveBlock1.vars
     + (VAR_PLAYER_PALETTE - 0x4000) * 2) == 0)
   F.check("over: party is empty", F.r8(S.gPartiesCount) == 0, "count=" .. F.r8(S.gPartiesCount))

@@ -1,3 +1,7 @@
+## 2026-12-06 — reparto de experiencia 4.1
+
+Cada adversario concede la base completa a los participantes aptos y tres cuartos a los observadores aptos del equipo. Se retira el selector Shared Exp y el objeto Repartir Exp se conserva como coleccionable. Los multiplicadores, bonos, escalado individual y persistencia de Exp Rate conservan sus reglas. Validación dirigida de combates, juego nuevo, evolución y Continue en `TEST_PLAN.md`.
+
 ## 2026-12-06 — cierre dirigido de 3.3 y Fase 3
 
 Consolidadas RF-01 (149/149 aserciones previas) y RF-02 (cinco comprobaciones estáticas PASS; 18/18 entradas deshabilitadas) sobre la misma ROM de 3.1. Hashes ROM/ELF/mapa y presupuesto contrastados; sin código funcional, build ni prueba funcional nueva. Fase 3 completada solo en su alcance dirigido; límites y obligación transversal de Arceus en `PROJECT_STATUS.md`. Fase 4 no iniciada.

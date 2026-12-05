@@ -261,10 +261,8 @@ static bool32 IsItemHeldByPlayerMon(enum Item itemId)
 //
 // ITEM_EXP_SHARE is deliberately NOT key-class, though six scripted sources across three regions
 // hand one out (Rustboro Devon Corp 3F, Kanto Route 15's aide, Mr. Pokemon's House, the Violet
-// City PC aide, the Goldenrod dept. store basement ball, and either lottery). With
-// I_EXP_SHARE_ITEM == GEN_5 (include/config/item.h) it is an ordinary POCKET_ITEMS held item that
-// only boosts the mon carrying it, so accumulating several is legitimate and intended here — see
-// issue #130. Do not "fix" this by classing it key-class; that caps the player at one copy.
+// City PC aide, the Goldenrod dept. store basement ball, and either lottery). It remains an
+// ordinary held item so existing bags and repeatable rewards retain their behavior.
 bool32 IsDuplicateKeyClassItem(enum Item itemId)
 {
     if (itemId == ITEM_METEORITE)

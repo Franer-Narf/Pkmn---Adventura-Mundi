@@ -9682,26 +9682,15 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_EXP_SHARE] =
     {
         .name = ITEM_NAME("Exp. Share"),
-        .holdEffect = HOLD_EFFECT_EXP_SHARE,
-    #if I_EXP_SHARE_ITEM >= GEN_6
-        .price = 0,
-        .importance = 1,
-        .description = COMPOUND_STRING(
-            "This device gives\n"
-            "exp. to other\n"
-            "party members."),
-        .pocket = POCKET_KEY_ITEMS,
-    #else
         .price = (I_PRICE == GEN_1) ? 1 : 3000,
         .description = COMPOUND_STRING(
-            "A hold item that\n"
-            "gets Exp. points\n"
-            "from battles."),
+            "A keepsake. The\n"
+            "team shares Exp.\n"
+            "automatically."),
         .pocket = POCKET_ITEMS,
-    #endif
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_FIELD,
-        .fieldUseFunc = ItemUseOutOfBattle_ExpShare,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 30,
         .iconPic = gItemIcon_ExpShare,
         .iconPalette = gItemIconPalette_ExpShare,

@@ -48,7 +48,7 @@
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
 #define FLAG_SYS_VS_SEEKER_CHARGING 0x20 // Kanto VS Seeker recharge window (assigned to I_VS_SEEKER_CHARGING, config/item.h). Same name as the IS_FRLG branch. Was FLAG_UNUSED_0x020.
-#define FLAG_QOL_SHARED_EXP  0x21 // Party-wide Exp Share toggle (SHARED EXP options entry; read via I_EXP_SHARE_FLAG). Was FLAG_UNUSED_0x021. NOTE: distinct from the Johto FLAG_EXP_SHARE (johto_flags.h).
+#define FLAG_QOL_SHARED_EXP  0x21 // Reserved legacy Shared Exp setting in existing saves.
 #define FLAG_LATI_ROAMER_PENDING         0x22 // Lati TV event found no free roamer slot; released when one frees (roamer.c)
 #define FLAG_RAIKOU_ROAMER_PENDING       0x23 // Raikou found no free roamer slot; released when one frees (roamer.c). Was the shared beast flag, which only Raikou could set.
 #define FLAG_ENTEI_ROAMER_PENDING        0x24 // Entei found no free roamer slot; released when one frees (roamer.c)

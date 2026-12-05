@@ -636,7 +636,6 @@ end
 
 -- ---- scenario helpers ---------------------------------------------------------------------------
 
-local FLAG_QOL_SHARED_EXP = 0x21
 local function setFlag(id, on)
   local a = F.sb1() + S.SaveBlock1.flags + (id // 8)
   local bit = 1 << (id % 8)
@@ -1702,8 +1701,7 @@ F.run(function()
         tostring(monAt(partyAddr(1)).species)))
   end)
 
-  -- With the SHARED EXP option on (FLAG_QOL_SHARED_EXP, I_EXP_SHARE_FLAG), a benched Pokemon with
-  -- four moves levels through the shared EXP and is offered a fifth at the
+  -- A benched Pokemon with four moves levels through the automatic EXP share and is offered a fifth at the
   -- end of a double, while A and the D-pad are mashed through the forget-a-move prompt and the
   -- move summary screen. Whatever the mash chose, the moves must stay four valid, distinct ones.
   scenario("move learning at the end of a double", function()
@@ -1713,7 +1711,6 @@ F.run(function()
       scriptGiveMon(SPECIES_MAGIKARP, 14, { MOVE_SPLASH, MOVE_CELEBRATE, MOVE_FLAMETHROWER, MOVE_PROTECT })
     end)
     fastBattles(true)
-    setFlag(FLAG_QOL_SHARED_EXP, true)
     local lv0 = F.r8(partyAddr(2) + S.Pokemon.level)
     if not F.check("learn: a wild double started", startWildDouble("learn", SPECIES_POOCHYENA, 45, SPECIES_ZIGZAGOON, 45)) then return end
     local live = false
@@ -1732,7 +1729,6 @@ F.run(function()
       end,
     })
     checkBattleEnd("learn", res, at, { OUT_WON })
-    setFlag(FLAG_QOL_SHARED_EXP, false)
     local lv1 = F.r8(partyAddr(2) + S.Pokemon.level)
     local mv = monMoves(partyAddr(2))
     local distinct, valid = true, true

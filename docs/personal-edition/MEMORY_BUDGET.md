@@ -1,3 +1,7 @@
+## Medición 4.1 — 2026-12-06
+
+ROM enlazada **23.322.704/33.554.432 B** (−984 B frente a la ROM documentada de 3.3, −896 B comparando builds en el mismo entorno). EWRAM **239.480/262.144 B** e IWRAM **28.204/32.768 B**, ambas sin variación. Sin campos ni bytes nuevos en v16/AMND. `teams[3]` sigue ocupado. Comandos y hashes en `BUILD.md`. Sin mediciones dinámicas globales.
+
 ## Medición 3.1 — 2026-12-05
 
 ROM enlazada **23.323.688/33.554.432 B** (+320 B respecto a 2.4); EWRAM **239.480/262.144 B**, IWRAM **28.204/32.768 B** (ambas sin cambio). Hashes y log en `BUILD.md`. SaveBlock1 14.752 B, SaveBlock2 3.888 B (80 B sectoriales), SaveBlock3 1.408 B y PokemonStorage 34.144 B conservan tamaños y offsets de ABI 53/53; sin campos nuevos, no se repitió sonda. `RegionalTravelSave.teams[3]` sigue ocupado (156 B), 0 B recuperados. No se midieron máximos dinámicos globales en 3.1.

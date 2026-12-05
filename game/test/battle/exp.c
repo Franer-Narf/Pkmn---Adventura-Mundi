@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_data.h"
 #include "test/battle.h"
 
 WILD_BATTLE_TEST("Pokemon gain experience after catching a Pokemon (Gen6+)")
@@ -154,74 +155,134 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     }
 }
 
-#if I_EXP_SHARE_ITEM < GEN_6
-
-WILD_BATTLE_TEST("Exp Share(held) gives Experience to mons which did not participate in battle")
+static u32 WobbuffetExpAtLevel(u32 level)
 {
+    return gExperienceTables[gSpeciesInfo[SPECIES_WOBBUFFET].growthRate][level];
+}
+
+WILD_BATTLE_TEST("Party EXP awards one full share and five three-quarter shares regardless of the old flag or item")
+{
+    bool32 legacyFlag = FALSE;
     enum Item item = ITEM_NONE;
+    u32 partySize = 1;
 
-    PARAMETRIZE { item = ITEM_NONE; }
-    PARAMETRIZE { item = ITEM_EXP_SHARE; }
+    PARAMETRIZE { }
+    PARAMETRIZE { partySize = PARTY_SIZE; }
+    PARAMETRIZE { partySize = PARTY_SIZE; legacyFlag = TRUE; item = ITEM_EXP_SHARE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET);
-        PLAYER(SPECIES_WYNAUT) { Level(40); Item(item); }
-        OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
+        WITH_CONFIG(B_SCALED_EXP, GEN_3);
+        if (legacyFlag)
+            FlagSet(FLAG_QOL_SHARED_EXP);
+        else
+            FlagClear(FLAG_QOL_SHARED_EXP);
+        PLAYER(SPECIES_WOBBUFFET) { Level(25); Item(item); }
+        for (u32 slot = 1; slot < partySize; slot++)
+            PLAYER(SPECIES_WOBBUFFET) { Level(25); Item(item); }
+        OPPONENT(SPECIES_CATERPIE) { Level(9); HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
-    } SCENE {
-        MESSAGE("Wobbuffet used Scratch!");
-        MESSAGE("The wild Caterpie fainted!");
-        // This message should appear only for gen6> exp share.
-        NOT MESSAGE("The rest of your team gained EXP. Points thanks to the Exp. Share!");
     } THEN {
-        if (item == ITEM_EXP_SHARE)
-            EXPECT_GT(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), gExperienceTables[gSpeciesInfo[SPECIES_WYNAUT].growthRate][40]);
-        else
-            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), gExperienceTables[gSpeciesInfo[SPECIES_WYNAUT].growthRate][40]);
+        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(25) + baseExp);
+        for (u32 slot = 1; slot < partySize; slot++)
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_EXP), WobbuffetExpAtLevel(25) + baseExp * 3 / 4);
+        for (u32 slot = partySize; slot < PARTY_SIZE; slot++)
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_EXP), 0);
+        FlagClear(FLAG_QOL_SHARED_EXP);
     }
 }
 
-// B_EXP_SHARE_DIVISOR is the knob behind "the first Pokemon always gets the most EXP". Gen6+ hands
-// a non-participant calculatedExp / 2, so the mon that fought visibly out-earned the rest of the
-// party no matter what the player did; at 1 the share is even.
-//
-// WHAT MAKES THIS DISCRIMINATE: it reads MON_DATA_EXP off BOTH party slots and compares them.
-// EXPERIENCE_BAR() cannot see this — TestRunner_Battle_RecordExp is only reached from the ACTIVE
-// battler's bar (src/battle_controller_player.c), so party members 2-6 are invisible to it. The
-// comparison is against the mon that fought rather than a hardcoded number, so it stays honest if
-// the base EXP formula or the scaling factors are ever retuned.
-//
-// BOTH MONS ARE THE SAME SPECIES AND LEVEL ON PURPOSE. ApplyExperienceMultipliers weights per mon:
-// B_SCALED_EXP divides by the recipient's own level, and B_UNEVOLVED_EXP_MULTIPLIER gives a ~1.2x
-// bonus to a mon sitting past its evolution level. A Wynaut in slot 2 would collect that bonus and
-// a Wobbuffet in slot 1 would not, so an equal split would still read as unequal EXP.
-WILD_BATTLE_TEST("Exp Share splits EXP evenly with the Pokemon that fought")
+AI_SINGLE_BATTLE_TEST("Party EXP keeps both participants after a trainer battle switch and excludes fainted and level 100 mons")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Level(25); }
-        PLAYER(SPECIES_WOBBUFFET) { Level(25); Item(ITEM_EXP_SHARE); }
-        OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
+        WITH_CONFIG(B_SCALED_EXP, GEN_3);
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); HP(0); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(MAX_LEVEL); }
+        OPPONENT(SPECIES_CATERPIE) { Level(9); HP(1); Moves(MOVE_CELEBRATE); }
     } WHEN {
+        TURN { SWITCH(player, 1); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } THEN {
-        u32 startExp = gExperienceTables[gSpeciesInfo[SPECIES_WOBBUFFET].growthRate][25];
-        u32 fought  = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP) - startExp;
-        u32 benched = GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP) - startExp;
-
-        EXPECT_GT(fought, 0);
-        EXPECT_GT(benched, 0);
-        // A runtime branch on the compile-time constant, deliberately: an #if here would silently
-        // compile the assertion away if the divisor were ever changed back, which reads as a green
-        // build with no coverage.
-        if (B_EXP_SHARE_DIVISOR == 1)
-            EXPECT_EQ(benched, fought);
-        else
-            EXPECT_LT(benched, fought);
+        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
+        const u32 startExp = WobbuffetExpAtLevel(20);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + baseExp);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + baseExp * 3 / 4);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), startExp);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_EXP), WobbuffetExpAtLevel(MAX_LEVEL));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_HP_EV), gSpeciesInfo[SPECIES_CATERPIE].evYield_HP);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_HP_EV), 0);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_HP_EV), gSpeciesInfo[SPECIES_CATERPIE].evYield_HP);
     }
 }
 
-#endif // I_EXP_SHARE_ITEM
+WILD_BATTLE_TEST("Party EXP applies each Exp Rate after rounding the base share and applying individual bonuses")
+{
+    u32 rate = OPTIONS_EXP_MULT_1X;
+    u32 numerator = 2;
+
+    PARAMETRIZE { rate = OPTIONS_EXP_MULT_0_5X; numerator = 1; }
+    PARAMETRIZE { }
+    PARAMETRIZE { rate = OPTIONS_EXP_MULT_1_5X; numerator = 3; }
+    PARAMETRIZE { rate = OPTIONS_EXP_MULT_2X; numerator = 4; }
+
+    GIVEN {
+        gSaveBlock2Ptr->optionsExpMultiplier = rate;
+        WITH_CONFIG(B_SCALED_EXP, GEN_3);
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(ITEM_LUCKY_EGG); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); OTName("Trade"); }
+        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield / 7;
+        const u32 sharedExp = baseExp * 3 / 4;
+        const u32 startExp = WobbuffetExpAtLevel(20);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp * numerator / 2);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + sharedExp * numerator / 2);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + (sharedExp * 3 / 2) * numerator / 2);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), startExp + (sharedExp * 3 / 2) * numerator / 2);
+        gSaveBlock2Ptr->optionsExpMultiplier = OPTIONS_EXP_MULT_1X;
+    }
+}
+
+WILD_BATTLE_TEST("Party EXP preserves the minimum award after level scaling and the half rate")
+{
+    GIVEN {
+        gSaveBlock2Ptr->optionsExpMultiplier = OPTIONS_EXP_MULT_0_5X;
+        PLAYER(SPECIES_WOBBUFFET) { Level(99); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(99); }
+        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(99) + 1);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), WobbuffetExpAtLevel(99) + 1);
+        gSaveBlock2Ptr->optionsExpMultiplier = OPTIONS_EXP_MULT_1X;
+    }
+}
+
+WILD_BATTLE_TEST("Party EXP is disabled in the Bug-Catching Contest")
+{
+    GIVEN {
+        FlagSet(FLAG_SYS_BUG_CONTEST_MODE);
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        OPPONENT(SPECIES_CATERPIE) { Level(9); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(20));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), WobbuffetExpAtLevel(20));
+        FlagClear(FLAG_SYS_BUG_CONTEST_MODE);
+    }
+}
 
 static bool32 TestMonKnowsMove(struct Pokemon *mon, enum Move move)
 {
@@ -300,18 +361,23 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches both moves learned at
     }
 }
 
-AI_DOUBLE_BATTLE_TEST("Both player Pokemon gain experience in double battles")
+AI_DOUBLE_BATTLE_TEST("Party EXP gives both active Pokemon full experience in a double battle")
 {
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Level(99); }
-        PLAYER(SPECIES_DITTO) { Level(1); }
-        OPPONENT(SPECIES_BRELOOM) { Moves(MOVE_MEMENTO); }
-        OPPONENT(SPECIES_BRELOOM) { Moves(MOVE_CELEBRATE); }
+        WITH_CONFIG(B_SCALED_EXP, GEN_3);
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        OPPONENT(SPECIES_CATERPIE) { Level(9); Moves(MOVE_MEMENTO); }
+        OPPONENT(SPECIES_CATERPIE) { Level(9); Moves(MOVE_CELEBRATE); }
     } WHEN {
         TURN { }
     } THEN {
-        EXPECT(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP) > gExperienceTables[gSpeciesInfo[SPECIES_WOBBUFFET].growthRate][99]);
-        EXPECT(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_LEVEL) > 1);
+        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
+        const u32 startExp = WobbuffetExpAtLevel(20);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + baseExp);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + baseExp * 3 / 4);
     }
 }
 

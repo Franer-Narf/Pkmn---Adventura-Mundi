@@ -1216,7 +1216,10 @@ void ResetSentPokesToOpponentValue(void)
     gSentPokesToOpponent[1] = 0;
 
     for (i = 0; i < gBattlersCount; i += 2)
-        bits |= 1u << gBattlerPartyIndexes[i];
+    {
+        if (BattlerIsPlayer(i) && !(gAbsentBattlerFlags & (1u << i)))
+            bits |= 1u << gBattlerPartyIndexes[i];
+    }
 
     for (i = 1; i < gBattlersCount; i += 2)
         gSentPokesToOpponent[(i & BIT_FLANK) >> 1] = bits;
@@ -1234,7 +1237,7 @@ void OpponentSwitchInResetSentPokesToOpponentValue(enum BattlerId battler)
 
         for (i = 0; i < gBattlersCount; i += 2)
         {
-            if (!(gAbsentBattlerFlags & (1u << i)))
+            if (BattlerIsPlayer(i) && !(gAbsentBattlerFlags & (1u << i)))
                 bits |= 1u << gBattlerPartyIndexes[i];
         }
         gSentPokesToOpponent[flank] = bits;
@@ -1247,10 +1250,10 @@ void UpdateSentPokesToOpponentValue(enum BattlerId battler)
     {
         OpponentSwitchInResetSentPokesToOpponentValue(battler);
     }
-    else
+    else if (BattlerIsPlayer(battler))
     {
         s32 i;
-        for (i = 1; i < gBattlersCount; i++)
+        for (i = 1; i < gBattlersCount; i += 2)
             gSentPokesToOpponent[(i & BIT_FLANK) >> 1] |= 1u << gBattlerPartyIndexes[battler];
     }
 }
@@ -9549,15 +9552,6 @@ bool32 MoveEffectIsGuaranteed(enum BattlerId battler, enum Ability battlerAbilit
 {
     return additionalEffect->chance == 0 || CalcSecondaryEffectChance(battler, battlerAbility, additionalEffect) >= 100;
 }
-
-bool32 IsGen6ExpShareEnabled(void)
-{
-    if (I_EXP_SHARE_FLAG <= TEMP_FLAGS_END)
-        return FALSE;
-
-    return FlagGet(I_EXP_SHARE_FLAG);
-}
-
 
 bool32 MoveHasAdditionalEffect(enum Move move, enum MoveEffect moveEffect)
 {
