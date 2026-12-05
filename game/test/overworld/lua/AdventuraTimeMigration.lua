@@ -10,8 +10,11 @@ local function setClock(h,m,s,v)
 end
 F.run(function()
  F.check("own v16 fixture loads",F.boot())
- F.check("time marker initialized on load",marker()==0x4D41,string.format("%04X",marker()))
+ F.check("time marker initialized on load",marker()==0x4D42,string.format("%04X",marker()))
  F.check("legacy fixture begins at zero wraps",wraps()==0,tostring(wraps()))
+ local expectedDay=(wraps()*378+F.r16(sb2()+14))*2+(F.r8(sb2()+16)>=30 and 1 or 0)
+ F.check("old reserved bytes initialized as current day",F.r32(sb2()+0xA4)==expectedDay,
+  string.format("stored=%d expected=%d",F.r32(sb2()+0xA4),expectedDay))
  local flagByte=F.r8(F.sb1()+S.SaveBlock1.flags+0x12B//8)
  if (flagByte & (1<<(0x12B%8)))~=0 then
   local receipt=F.r16(F.sb1()+S.SaveBlock1.vars+(0x40C2-0x4000)*2)

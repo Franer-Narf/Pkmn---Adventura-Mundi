@@ -1,3 +1,10 @@
+## 2.1 — estado vigente del guardado propio, 2026-12-05
+
+`AMND`/v16, SaveBlock2 **3.888 B**, 80 B de margen sectorial, offsets, dos slots, contadores y checksums sin cambios. El offset 0xA4 antes reservado ahora es `u32 adventuraLastDailyDay`; sonda ABI **53/53** y `SavePatch --check` pasaron. Marcador interno 0x4D42 distingue el estado nuevo de 0x4D41 WIP y de partidas propias v16 anteriores sin marcador. La migración de ambas clases inicializa el último día procesado al día lógico actual, sin interpretar los bytes antiguos de 0xA4 ni otorgar progreso diario ficticio; en WIP se conservan reajustes y minuto de bayas. El cooldown semanal anterior se preserva. Guardado/Continue tras día 65.537 mostró slots 2/1 íntegros, marcador y día persistentes; el guardado rico conservó equipo, PC, identidad y progreso. Recuperación del slot anterior válido tras corrupción del reciente pasó 10/10. Fixtures propias desechables y hashes en `BUILD.md`. `RegionalTravelSave.teams[3]` mantiene 156 B ocupados. La garantía se limita a escenarios probados; no se investigaron partidas ajenas a Adventura Mundi.
+
+## Histórico — límite de 2.1 resuelto
+
+
 ## 2.1 — límite pendiente antes de cierre estable
 
 El layout v16/AMND, checksums y slots se conservaron y pasaron las pruebas dirigidas indicadas abajo, pero el registro diario `VAR_DAYS` u16 puede omitir una transición tras exactamente 65.536 días virtuales sin procesamiento. Los 4 B de 0xA4 siguen reservados; convertirlos en último día procesado u32 y verificar migración de partidas propias v16 y recuperación de slots antes de declarar estable. No se ha modificado ese campo todavía.

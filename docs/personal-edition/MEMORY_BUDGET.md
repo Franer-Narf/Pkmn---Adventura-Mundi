@@ -1,3 +1,7 @@
+## 2.1 — medición estática del cierre, 2026-12-05
+
+ROM enlazada **23.323.064/33.554.432 B (69,51 %)**, EWRAM **239.468/262.144 B (91,35 %)**, IWRAM **28.204/32.768 B (86,07 %)**; hashes y log en `BUILD.md`. Frente a WIP 2.1: ROM −16 B, RAM sin cambio. SaveBlock1 **14.752 B**, SaveBlock2 **3.888 B** y margen **80 B**, SaveBlock3 **1.408 B**, PokemonStorage **34.144 B**; ABI 53/53. Los 4 B de 0xA4 se reutilizan dentro de SaveBlock2 sin consumir margen sectorial. `teams[3]` 156 B ocupados, **0 B liberados**. Picos dinámicos globales no medidos en 2.1.
+
 ## 2.1 — medición estática final, 2026-12-04
 
 ROM enlazada **23.323.080/33.554.432 B (69,51 %)**, EWRAM **239.468/262.144 B (91,35 %)**, IWRAM **28.204/32.768 B (86,07 %)**; log y hashes en `BUILD.md`. Diferencia frente a 1.4: ROM −224 B, EWRAM 0 B, IWRAM −8 B. SaveBlock1 **14.752 B**, SaveBlock2 **3.888 B** y margen sectorial **80 B**, SaveBlock3 **1.408 B**, PokemonStorage **34.144 B**: sonda ABI 53/53 y asserts del build. Se reutilizan 18 B ya ocupados de SaveBlock2 sin ampliar estructura: marcador 2 B en 0x96, acumulador 8 B en 0x98, último minuto de bayas 4 B en 0xA0; 4 B reservados en 0xA4. No se liberaron ni reasignaron los 156 B de `teams[3]`; no se consumió margen sectorial. Picos globales dinámicos no medidos; la sonda parcial histórica de heap no equivale a pico global.

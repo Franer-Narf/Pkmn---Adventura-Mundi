@@ -1,8 +1,9 @@
-## 2.1 — pruebas dirigidas realizadas; aceptación WIP, 2026-12-04
+El límite de 65.536 días sin eventos quedó cubierto por `AdventuraTimeDaily` **27/27**: transición ordinaria, 65535→65536, salto completo y superior, ciclos heredados, no duplicación y Save/Continue. Migraciones v16 propia previa/WIP, slot anterior, ABI y presupuesto: resultados y logs en `BUILD.md`. La lista de “pendiente imprescindible” inferior pertenece al checkpoint WIP de 2026-12-04 y está resuelta; no se declaran campañas completas, suite general ni memoria dinámica global.
+## 2.1 — pruebas dirigidas y cierre, 2026-12-05
 
 ABI 53/53, `SavePatch --check`, build incremental, partida nueva, fixture propia v16 anterior, fixture rica, guardado/Continue, ausencia de avance offline, independencia del RTC, límites 20/30 min, combate, escena inicial, continuidad entre tres regiones, reajustes sucesivos 998→620, día 65535→0, no repetición del evento diario y conservación de slot anterior íntegro tras corrupción reciente: aprobados en los casos y ROM identificados en `BUILD.md`. La transición del TM semanal ya reclamado se probó con fixture propia desechable. El contador visible conserva el ciclo; el día u64 debe emplearse para consumidores nuevos. Los registros heredados `VAR_DAYS` y temporizadores de fans/TM son vistas u16 modulares; verificar cualquier consumidor nuevo con su propio marcador antes de conceder recompensas. Cultivos conservan minuto real jugado; banco, torneos, clima y paletas nuevas quedan fuera de 2.1. No se probaron campañas completas, suite general de combate ni picos dinámicos globales.
 
-**Pendiente imprescindible:** fixture de 65.536 días virtuales sin `DoTimeBasedEvents`, corrección del registro diario en u32 y repetición de ABI, build, guardar/Continue y recuperación afectados. Ver `PROJECT_STATUS.md`.
+**Pendiente del checkpoint WIP, resuelto el 2026-12-05:** fixture de 65.536 días virtuales sin `DoTimeBasedEvents`, corrección del registro diario en u32 y repetición de ABI, build, guardar/Continue y recuperación afectados. Ver `PROJECT_STATUS.md`.
 
 ## Histórico — plan previo de 2.1
 

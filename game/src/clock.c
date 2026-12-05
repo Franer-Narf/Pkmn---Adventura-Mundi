@@ -27,6 +27,7 @@ void InitTimeBasedEvents(void)
     RtcCalcLocalTime();
     gSaveBlock2Ptr->adventuraLastBerryMinute = AdventuraTime_GetElapsedSeconds() / 60;
     VarSet(VAR_DAYS, (u16)AdventuraTime_GetDay());
+    gSaveBlock2Ptr->adventuraLastDailyDay = (u32)AdventuraTime_GetDay();
 }
 
 void DoTimeBasedEvents(void)
@@ -47,28 +48,36 @@ void UpdateDailySeed(void)
 static void UpdatePerDay(struct Time *localTime)
 {
     u16 *days = GetVarPointer(VAR_DAYS);
-    u16 daysSince;
-    u16 currentDay = (u16)AdventuraTime_GetDay();
+    u32 currentDay = (u32)AdventuraTime_GetDay();
+    u32 remaining = currentDay - gSaveBlock2Ptr->adventuraLastDailyDay;
 
-    if (*days != currentDay)
+    if (remaining != 0)
     {
-        daysSince = currentDay - *days;
         ClearDailyFlags();
         UpdateDailySeed();
-        UpdateDewfordTrendPerDay(daysSince);
-        UpdateTVShowsPerDay(daysSince);
-        UpdateWeatherPerDay(daysSince);
-        UpdatePartyPokerusTime(daysSince);
-        UpdateMirageRnd(daysSince);
-        UpdateBirchState(daysSince);
-        UpdateFrontierManiac(daysSince);
-        UpdateFrontierGambler(daysSince);
-        SetShoalItemFlag(daysSince);
-        SetRandomLotteryNumber(daysSince);
-        UpdateDaysPassedSinceFormChange(daysSince);
+        // The inherited consumers accept u16. Feed the entire elapsed span in
+        // bounded chunks: saturation at 65535 changes cyclic weather, Birch,
+        // Mirage and Frontier state, while truncation can suppress the event.
+        while (remaining != 0)
+        {
+            u16 span = remaining > 1000 ? 1000 : remaining;
+            UpdateDewfordTrendPerDay(span);
+            UpdateTVShowsPerDay(span);
+            UpdateWeatherPerDay(span);
+            UpdatePartyPokerusTime(span);
+            UpdateMirageRnd(span);
+            UpdateBirchState(span);
+            UpdateFrontierManiac(span);
+            UpdateFrontierGambler(span);
+            UpdateDaysPassedSinceFormChange(span);
+            SetRandomLotteryNumber(span);
+            remaining -= span;
+        }
+        SetShoalItemFlag(1);
         DailyResetApricornTrees();
-        *days = currentDay;
+        gSaveBlock2Ptr->adventuraLastDailyDay = currentDay;
     }
+    *days = (u16)currentDay;
 }
 
 static void UpdatePerMinute(struct Time *localTime)

@@ -637,10 +637,10 @@ struct SaveBlock2
     // is not: HandleWriteSector() checksums the SaveBlock1/2/storage chunk only, never the
     // saveBlock3Chunk riding in the same sector. A trustworthy reference for an untrusted block.
     /*0x94*/ u16 regionChecksum;
-    /*0x96*/ u16 adventuraTimeMarker; // Own v16 save: 0 means pre-2.1; initialized explicitly.
+    /*0x96*/ u16 adventuraTimeMarker; // Own v16 time-state revision; older saves initialize explicitly.
     /*0x98*/ struct { u32 rollovers; u32 rolloverHigh; } adventuraTime; // Same 8 bytes as old RTC offset.
     /*0xA0*/ u32 adventuraLastBerryMinute; // Real played minutes, not accelerated virtual minutes.
-    u32 adventuraTimeReserved;
+    /*0xA4*/ u32 adventuraLastDailyDay; // Full processed virtual day; VAR_DAYS remains a u16 view.
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD
     /*0xAC*/ u32 encryptionKey;
     /*0xB0*/ struct PlayersApprentice playerApprentice;

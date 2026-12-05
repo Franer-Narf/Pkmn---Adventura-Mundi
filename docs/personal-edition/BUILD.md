@@ -1,3 +1,22 @@
+## 2.1 — cierre de registro diario u32, 2026-12-05
+
+`make modern -j8 > docs/personal-edition/phase2-1-build-day32.log 2>&1` desde `game/` en Ubuntu nativo: código **0**, sin `make clean`, sin cambio de Makefile. ROM SHA-256 `4f693e873ff47c7ca919b8f1b2d4a1b58f8532b64b8eda17730bf9225b5f66be`; ELF `bef3b6551ccd3d7b278ce5cf020a8025c645c7d0ea103791d6d61198dd444bd1`; mapa `44a6790ecefaffa866e2f981f667a2ee17d3bfdda64093c114850d792d34278c`. Enlace: ROM 23.323.064/33.554.432 B, EWRAM 239.468/262.144 B, IWRAM 28.204/32.768 B. Frente al WIP: ROM −16 B, RAM sin cambio. `SavePatch.py --probe` **53/53**, `--check` código 0; `game/docs/personal-edition/phase2-1-abi-resume.log`. Bundle: `python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase2-1-bundle-day32`.
+
+Comando dirigido desde `game/`: `python3 test/overworld/NativeRunner.py run --bundle .cache/phase2-1-bundle-day32 --emulator .cache/phase1-1-mgba/93ba07e7c75df08cfccfb8ae/mgba/build/mgba-headless --out .cache/<salida-nueva> test/overworld/lua/<Caso>.lua [ROM-del-bundle] [fixture-propia] > docs/personal-edition/<log-nuevo>.log 2>&1`. Omitir ROM/fixture para partida nueva. Confirmar `VERDICT` y `case-result`, no solo exit code.
+
+| Caso afectado / fixture | Veredicto | Log |
+|---|---:|---|
+| `AdventuraTimeDaily`, v16 propia: día ordinario, 65535→65536, saltos 65.536/65.537, ciclos de clima/Abedul, Save/Continue y no duplicación | 27/27 PASS | `phase2-1-day32-daily-v5.log` |
+| `AdventuraTimeMigration`, partida nueva | 10/10 PASS | `phase2-1-day32-newgame-v2.log` |
+| `AdventuraTimeMigration`, propia v16 anterior | 10/10 PASS | `phase2-1-day32-own-v16-v2.log` |
+| `AdventuraTimeMigration`, slot anterior íntegro/reciente corrupto | 10/10 PASS | `phase2-1-day32-slot-recovery.log` |
+| `AdventuraTimeWipLoad`, guardado auténtico WIP | 8/8 PASS | `phase2-1-day32-wip-auth-v2.log` |
+| `AdventuraTimeWipLoad`, variante WIP con 0xA4 no nulo, semilla y Continue | 9/9 PASS | `phase2-1-day32-wip-v3.log` |
+| `AdventuraTimeMigration`, premio semanal reclamado en v16 anterior | 11/11 PASS | `phase2-1-day32-weekly.log` |
+| `AdventuraTimeCycle`, seis Pokémon/PC/identidad/progreso, Save/Continue | 14/14 PASS | `phase2-1-day32-rich.log` |
+
+Fixture WIP auténtica: copia sin tráiler mGBA de `phase2-1-final-rich/.../Verify1.sav`, SHA-256 `3d054778f6256dccabb6b2e46c19349346c1881bc759edfc47914d0d9d8fffdd`; variante con 0xA4=`DEADBEEF`, checksum recalculado, SHA-256 `51873d7657fb19077e22673347130c36291b8a26a8fc6096ce0c8e57a62f08ad`. Ambas locales en `.cache/phase2-1-fixtures/`. El guardado del caso diario final mostró dos slots `OK`, contadores 2/1, marcador 0x4D42 y día 65.537. Los intentos `daily-v1/v2` fallaron por usar un puntero SaveBlock2 antiguo tras warp; `v3` pasó 21/21, `v4` 25/25 y `v5` 27/27 tras ampliar aserciones de fixture. No hubo corrección funcional posterior al build. Las pruebas previas de RTC, combate, regiones y escenas de la ROM WIP siguen como evidencia sin repetición por no cambiar esos caminos.
+
 ## 2.1 — nota de checkpoint WIP
 
 El último build `phase2-1-build-final-cleanup.log` terminó código 0 y produjo artefactos byte idénticos a los hashes de la sección siguiente. Es build válido, **no aceptación completa de 2.1**: falta corregir y probar el caso de 65.536 días sin procesamiento de eventos, detallado en `PROJECT_STATUS.md`. Bundle, ROM, ELF, mapa, objetos y logs quedan locales.

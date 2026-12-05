@@ -14,28 +14,37 @@ enum
 
 static u8 sPlayTimeCounterState;
 
-#define ADVENTURA_TIME_MARKER 0x4D41
+#define ADVENTURA_TIME_MARKER_WIP 0x4D41
+#define ADVENTURA_TIME_MARKER 0x4D42
 #define ADVENTURA_ROLLOVER_HOURS 378
 #define ADVENTURA_DAY_SECONDS 1800
 
 static void AdventuraTime_Init(void)
 {
-    if (gSaveBlock2Ptr->adventuraTimeMarker == ADVENTURA_TIME_MARKER)
+    u16 oldMarker = gSaveBlock2Ptr->adventuraTimeMarker;
+
+    if (oldMarker == ADVENTURA_TIME_MARKER)
         return;
 
-    // Earlier own v16 saves have no rollovers: their visible hours are their total hours.
-    // The marker is in previously unused checksummed bytes and remains distinct from zero.
-    gSaveBlock2Ptr->adventuraTime.rollovers = 0;
-    gSaveBlock2Ptr->adventuraTime.rolloverHigh = 0;
-    gSaveBlock2Ptr->adventuraTimeMarker = ADVENTURA_TIME_MARKER;
-    RtcCalcLocalTime();
+    if (oldMarker != ADVENTURA_TIME_MARKER_WIP)
+    {
+        // Pre-2.1 own v16 saves have no rollovers. The former RTC offset and
+        // berry timestamp cannot be interpreted as Adventura time state.
+        gSaveBlock2Ptr->adventuraTime.rollovers = 0;
+        gSaveBlock2Ptr->adventuraTime.rolloverHigh = 0;
+        gSaveBlock2Ptr->adventuraLastBerryMinute = AdventuraTime_GetElapsedSeconds() / 60;
+        // A claimed weekly TM retains its cooldown in the new virtual calendar.
+        if (FlagGet(FLAG_RECEIVED_FANCLUB_TM_THIS_WEEK))
+            VarSet(VAR_PACIFIDLOG_TM_RECEIVED_DAY, (u16)AdventuraTime_GetDay());
+    }
+
+    // WIP 2.1 used marker 0x4D41 and left 0xA4 reserved. Never read its
+    // contents as a processed day. Anchor both old variants without awarding
+    // daily progress that their old calendar cannot determine safely.
+    gSaveBlock2Ptr->adventuraLastDailyDay = (u32)AdventuraTime_GetDay();
     VarSet(VAR_DAYS, (u16)AdventuraTime_GetDay());
-    // A previously claimed weekly TM keeps its cooldown; do not turn an old
-    // RTC date into an immediate repeat reward under the new virtual calendar.
-    if (FlagGet(FLAG_RECEIVED_FANCLUB_TM_THIS_WEEK))
-        VarSet(VAR_PACIFIDLOG_TM_RECEIVED_DAY, (u16)AdventuraTime_GetDay());
-    gSaveBlock2Ptr->adventuraLastBerryMinute = AdventuraTime_GetElapsedSeconds() / 60;
-    gSaveBlock2Ptr->adventuraTimeReserved = 0;
+    RtcCalcLocalTime();
+    gSaveBlock2Ptr->adventuraTimeMarker = ADVENTURA_TIME_MARKER;
 }
 
 u64 AdventuraTime_GetElapsedSeconds(void)
@@ -89,7 +98,7 @@ void PlayTimeCounter_Reset(void)
     gSaveBlock2Ptr->adventuraTime.rolloverHigh = 0;
     gSaveBlock2Ptr->adventuraTimeMarker = ADVENTURA_TIME_MARKER;
     gSaveBlock2Ptr->adventuraLastBerryMinute = 0;
-    gSaveBlock2Ptr->adventuraTimeReserved = 0;
+    gSaveBlock2Ptr->adventuraLastDailyDay = 0;
 }
 
 void PlayTimeCounter_Start(void)

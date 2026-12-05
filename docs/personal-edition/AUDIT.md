@@ -1,3 +1,6 @@
+## Actualización dirigida RF-28 — cierre de 2.1, 2026-12-05
+
+Servicio temporal por tiempo jugado y día virtual de 30 min implementado; día lógico continuo, último día procesado u32 persistente en 0xA4, `VAR_DAYS` u16 como vista. El salto de 65.536 días sin eventos se procesa una vez y conserva ciclos heredados (27/27), con migración propia y slots verificados. Evidencia por ROM/fixture en `BUILD.md`; RF-28 visual de 2.2 y clima RF-30 permanecen fuera del alcance de 2.1. La nota WIP inferior es histórica y su límite está resuelto. No se modifica la especificación v3.3.
 ## 2.1 — límite de aceptación abierto
 
 La evidencia dirigida de RF-28 se conserva, pero el caso 65.536 días sin procesar eventos puede omitir una transición con `VAR_DAYS` u16. 2.1 permanece WIP hasta corregir y validar ese límite. La descripción de pruebas abajo no equivale a cierre estable.
