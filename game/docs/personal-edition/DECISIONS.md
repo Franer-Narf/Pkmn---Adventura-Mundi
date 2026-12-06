@@ -1,3 +1,9 @@
+## Ampliación opcional tras finalizar Adventura Mundi — vuelo libre con Sky Charm, 2026-12-06
+
+Tras finalizar Adventura Mundi, podrá evaluarse la recuperación del vuelo libre mediante Sky Charm reutilizando la implementación histórica conservada en `adventura-4.6-stable`. La evaluación queda aplazada hasta entonces y deberá comprobar la viabilidad técnica, el consumo de recursos y la compatibilidad con los sistemas definitivos.
+
+La propuesta queda fuera de los requisitos del proyecto principal. El cierre de 5.1 sigue vigente. Cualquier implementación requerirá autorización específica posterior.
+
 ## Decisiones aprobadas para 4.5 — 2026-12-06
 
 RF-17 y D-03 quedan definidos en diseño. La partida nueva empieza con un único Buscapelea cargado en objetos clave, sin escena de entrega. Las partidas propias anteriores conservan el inventario y la carga. El dispositivo admite revanchas ilimitadas de entrenadores derrotados, visibles y accesibles en contextos compatibles de las tres regiones. Cada activación válida consume la carga y ofrece a cada entrenador elegible una aceptación independiente del 50 %. La carga se guarda y se recupera con 100 pasos válidos. Las solicitudes son temporales y caducan al cambiar de mapa, reiniciar o completar la recarga. Una revancha completada consume su propia solicitud. Se reutilizan las variantes desbloqueadas y, al agotarlas, el último equipo disponible. Los combates usan el escalado y las recompensas habituales, sin repetir efectos únicos de historia.

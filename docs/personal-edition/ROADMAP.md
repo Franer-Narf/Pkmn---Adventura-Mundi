@@ -74,3 +74,7 @@ La 1.4 se ejecutó en comprobaciones pequeñas: (1) inventario acotado de script
 La columna «RF principales» distribuye **RF-01–RF-37 sin huecos**; [TRACEABILITY.md](v3.3/TRACEABILITY.md) mantiene el vínculo detallado con la norma. Estado de evidencia, código y pruebas en `AUDIT.md`, `BUILD.md` y `TEST_PLAN.md`, sin duplicarlos aquí. El índice de decisiones pendientes por fase está en [DECISIONS.md](DECISIONS.md); las decisiones aprobadas no se reinterpretan para cerrar huecos técnicos.
 
 Contradicciones documentales resueltas en esta consolidación: el roadmap anterior mezclaba títulos «estado vigente» de checkpoints 1.1/1.2 con el cierre 1.3, llamaba «no autorizada» a subtareas ya completadas, citaba 84 B antiguos de SaveBlock2 frente a los **80 B medidos para v16**, y mantenía la migración original v14→v15 como pendiente activa. Aquí solo figura el estado actual; los checkpoints y las medidas permanecen en `PROJECT_STATUS.md`, `BUILD.md`, `MEMORY_BUDGET.md` y el historial de Git. La v3.3 normativa, sus 37 requisitos y sus 32 bloques no se modificaron.
+
+## Ampliación opcional tras finalizar Adventura Mundi
+
+Una vez finalizado el proyecto principal, podrá evaluarse la recuperación del vuelo libre mediante Sky Charm a partir de `adventura-4.6-stable`, conforme a [DECISIONS.md](DECISIONS.md#ampliación-opcional-tras-finalizar-adventura-mundi--vuelo-libre-con-sky-charm-2026-12-06).
