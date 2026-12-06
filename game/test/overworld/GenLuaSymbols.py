@@ -145,10 +145,11 @@ WANT = [
     "gSpecialVar_Result", "gSpecialVar_0x8004",
     # VsSeekerRematch.lua / MatchCallRematch.lua: the trainer a battle was set up for, the Kanto
     # rematch states held in EWRAM (table ids >= MAX_REMATCH_ENTRIES), and the seeker's tasks.
-    "gTrainerBattleParameter", "sKantoRematches", "sMatchCallState",
+    "gTrainerBattleParameter", "sMatchCallState",
     "gAiThinkingStruct", "gRngValue", "DoBattleNetSimBattle", "DoFacilityTrainerBattle",
     "BattleNet_EventScript_SimRoxanne",
-    "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_VsSeeker_ShowResponseToPlayer",
+    "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_ShowVsSeekerResponses",
+    "Task_PollVsSeekerEffect", "sOffers", "sOfferCount", "EventScript_VsSeekerRematch",
     "EventScript_VsSeekerChargingDone",
     # MoneySinkEdges.lua: the Day Care withdrawal fee GetDaycareCostAndPrepareString leaves for
     # IsEnoughForCostInVar0x8005 and SubtractMoneyFromVar0x8005.

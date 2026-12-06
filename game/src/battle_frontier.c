@@ -43,11 +43,7 @@ static void HandleFacilityTrainerBattleEnd(void)
     case FACILITY_BATTLE_PIKE_DOUBLE:
     case FACILITY_BATTLE_PYRAMID:
         if (gSaveBlock2Ptr->frontier.battlesCount < 0xFFFFFF)
-        {
             gSaveBlock2Ptr->frontier.battlesCount++;
-            if (gSaveBlock2Ptr->frontier.battlesCount % 20 == 0)
-                UpdateGymLeaderRematch();
-        }
         else
         {
             gSaveBlock2Ptr->frontier.battlesCount = 0xFFFFFF;

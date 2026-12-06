@@ -32,7 +32,6 @@
 #include "overworld.h"
 #include "field_weather.h"
 #include "battle_tower.h"
-#include "gym_leader_rematch.h"
 #include "battle_frontier.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -76,8 +75,6 @@ static void DoStandardWildBattle(bool32 isDouble);
 static void CB2_EndWildBattle(void);
 static void CB2_EndScriptedWildBattle(void);
 static void CB2_EndMarowakBattle(void);
-static void TryUpdateGymLeaderRematchFromWild(void);
-static void TryUpdateGymLeaderRematchFromTrainer(void);
 static void CB2_GiveStarter(void);
 static void CB2_StartFirstBattle(void);
 static void CB2_EndFirstBattle(void);
@@ -89,7 +86,6 @@ static bool32 IsPlayerDefeated(u32 battleOutcome);
 static u16 GetRematchTrainerId(u16 trainerId);
 #endif //FREE_MATCH_CALL
 static void RegisterTrainerInMatchCall(void);
-static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16 firstBattleTrainerId);
 static void HandleRematchVarsOnBattleEnd(void);
 static const u8 *GetIntroSpeechOfApproachingTrainer(void);
 static const u8 *GetTrainerCantBattleSpeech(void);
@@ -337,35 +333,18 @@ STATIC_ASSERT(REMATCH_KANTO_START == 78, KantoRematchBlockMustStartAfterWallace)
 STATIC_ASSERT(REMATCH_WALLACE == REMATCH_KANTO_START - 1, HoennRematchEnumMustStayFrozen);
 STATIC_ASSERT(MAX_REMATCH_ENTRIES == 100, SavedRematchArrayMustStayUnchanged);
 STATIC_ASSERT(REMATCH_TABLE_ENTRIES - REMATCH_KANTO_START == 85, KantoRematchFamilyCount);
-STATIC_ASSERT(REMATCH_TABLE_ENTRIES > MAX_REMATCH_ENTRIES, KantoEwramOverlayMustBeNonEmpty);
 STATIC_ASSERT(REMATCH_KANTO_START <= MAX_REMATCH_ENTRIES, RegisteredFlagWindowMustCoverHoenn);
-
-// Rematch-wanted state shim (Option 2): table ids below MAX_REMATCH_ENTRIES keep their
-// saved slot in gSaveBlock1Ptr->trainerRematches[] (the first 22 Kanto ids, 78..99, use
-// the slots Hoenn never allocated); ids at/above MAX_REMATCH_ENTRIES overlay into EWRAM
-// and are NOT saved - a pending "!!" offer evaporates on save+quit, while the seeker's
-// charge itself (trainerRematchStepCounter + I_VS_SEEKER_CHARGING flag) stays saved.
-// EWRAM_DATA must stay zero-initialized (the arm runtime clears EWRAM); the block is
-// also cleared explicitly by ClearAllTrainerRematchStates() on map load/warp/recharge.
-static EWRAM_DATA u8 sKantoRematches[REMATCH_TABLE_ENTRIES - MAX_REMATCH_ENTRIES] = {0};
 
 u8 GetTrainerRematchState(u32 tableId)
 {
     if (tableId >= REMATCH_TABLE_ENTRIES)
         return 0;
-    if (tableId >= MAX_REMATCH_ENTRIES)
-        return sKantoRematches[tableId - MAX_REMATCH_ENTRIES];
-    return gSaveBlock1Ptr->trainerRematches[tableId];
+    return VsSeekerHasTrainerOffer(gRematchTable[tableId].trainerIds[0]);
 }
 
 void SetTrainerRematchState(u32 tableId, u8 state)
 {
-    if (tableId >= REMATCH_TABLE_ENTRIES)
-        return;
-    if (tableId >= MAX_REMATCH_ENTRIES)
-        sKantoRematches[tableId - MAX_REMATCH_ENTRIES] = state;
-    else
-        gSaveBlock1Ptr->trainerRematches[tableId] = state;
+    // Reserved save slots and legacy debug API. Offers only exist on the current map.
 }
 
 #define tState data[0]
@@ -512,7 +491,6 @@ static void DoStandardWildBattle(bool32 isDouble)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 void DoStandardWildBattle_Debug(void)
@@ -531,7 +509,6 @@ void DoStandardWildBattle_Debug(void)
     //IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     //IncrementGameStat(GAME_STAT_WILD_BATTLES);
     //IncrementDailyWildBattles();
-    //TryUpdateGymLeaderRematchFromWild();
 }
 
 void BattleSetup_StartRoamerBattle(void)
@@ -545,7 +522,6 @@ void BattleSetup_StartRoamerBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 static void DoSafariBattle(void)
@@ -595,7 +571,6 @@ static void DoBattlePikeWildBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 static void DoTrainerBattle(void)
@@ -603,7 +578,6 @@ static void DoTrainerBattle(void)
     CreateBattleStartTask(GetTrainerBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
-    TryUpdateGymLeaderRematchFromTrainer();
 }
 
 static void DoBattlePyramidTrainerHillBattle(void)
@@ -615,7 +589,6 @@ static void DoBattlePyramidTrainerHillBattle(void)
 
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
-    TryUpdateGymLeaderRematchFromTrainer();
 }
 
 // Initiates battle where Wally catches Ralts
@@ -689,7 +662,6 @@ void BattleSetup_StartScriptedWildBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 void BattleSetup_StartScriptedDoubleWildBattle(void)
@@ -703,7 +675,6 @@ void BattleSetup_StartScriptedDoubleWildBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 void StartMarowakBattle(void)
@@ -738,7 +709,6 @@ void BattleSetup_StartLatiBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 void BattleSetup_StartLegendaryBattle(void)
@@ -786,7 +756,6 @@ void BattleSetup_StartLegendaryBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 void StartGroudonKyogreBattle(void)
@@ -805,7 +774,6 @@ void StartGroudonKyogreBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 void StartRegiBattle(void)
@@ -840,7 +808,6 @@ void StartRegiBattle(void)
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
-    TryUpdateGymLeaderRematchFromWild();
 }
 
 static void DowngradeBadPoison(void)
@@ -1210,7 +1177,6 @@ static void CB2_StartFirstBattle(void)
         IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
         IncrementGameStat(GAME_STAT_WILD_BATTLES);
         IncrementDailyWildBattles();
-        TryUpdateGymLeaderRematchFromWild();
     }
 }
 
@@ -1219,18 +1185,6 @@ static void CB2_EndFirstBattle(void)
     Overworld_ClearSavedMusic();
     DowngradeBadPoison();
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-}
-
-static void TryUpdateGymLeaderRematchFromWild(void)
-{
-    if (GetGameStat(GAME_STAT_WILD_BATTLES) % 60 == 0)
-        UpdateGymLeaderRematch();
-}
-
-static void TryUpdateGymLeaderRematchFromTrainer(void)
-{
-    if (GetGameStat(GAME_STAT_TRAINER_BATTLES) % 20 == 0)
-        UpdateGymLeaderRematch();
 }
 
 // Region merge (E5-1): Kanto trainer ids sit above the frozen inline defeat-flag window
@@ -1738,11 +1692,41 @@ static void CB2_EndTrainerBattle(void)
         {
             RegisterTrainerInMatchCall();
             SetBattledTrainersFlags();
-            // A champion's gym rematch is an ordinary battle against the leader's first team,
-            // and it answers the request UpdateGymLeaderRematch posted to the PokeNav.
-            ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
         }
     }
+}
+
+static void CB2_EndVsSeekerBattle(void)
+{
+    VsSeekerFinishBattle(TRAINER_BATTLE_PARAM.objEventLocalIdA);
+    HandleBattleVariantEndParty();
+    if (IsPlayerDefeated(gBattleOutcome) && !FlagGet(B_FLAG_NO_WHITEOUT))
+    {
+        SetMainCallback2(CB2_WhiteOut);
+        return;
+    }
+    if (gBattleOutcome == B_OUTCOME_WON)
+    {
+        VsSeekerRecordVariantDefeated(TRAINER_BATTLE_PARAM.opponentA);
+        VsSeekerRecordVariantDefeated(TRAINER_BATTLE_PARAM.opponentB);
+    }
+    DowngradeBadPoison();
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void BattleSetup_StartVsSeekerBattle(void)
+{
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE)
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS;
+    else if (TRAINER_BATTLE_PARAM.isDoubleBattle
+          || GetTrainerBattleType(TRAINER_BATTLE_PARAM.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES)
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+
+    gNoOfApproachingTrainers = 0;
+    gMain.savedCallback = CB2_EndVsSeekerBattle;
+    DoTrainerBattle();
+    ScriptContext_Stop();
 }
 
 static void CB2_EndRematchBattle(void)
@@ -2020,85 +2004,9 @@ s32 TrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)
     return -1;
 }
 
-// Returns TRUE if the given trainer (by their entry in the rematch table) is not allowed to have rematches.
-// This applies to the Elite Four and Victory Road Wally (if he's not been defeated yet).
-// The appended Kanto block (>= REMATCH_KANTO_START) is normal trainers again; only the
-// [REMATCH_ELITE_FOUR_ENTRIES, REMATCH_KANTO_START) Hoenn E4/Champion window is forbidden.
-static inline bool32 IsRematchForbidden(s32 rematchTableId)
-{
-    if (rematchTableId >= REMATCH_ELITE_FOUR_ENTRIES && rematchTableId < REMATCH_KANTO_START)
-        return TRUE;
-    else if (rematchTableId == REMATCH_WALLY_VR)
-        return !FlagGet(FLAG_DEFEATED_WALLY_VICTORY_ROAD);
-    else
-        return FALSE;
-}
-
-static void SetRematchIdForTrainer(const struct RematchTrainer *table, u32 tableId)
-{
-#if FREE_MATCH_CALL == FALSE
-    s32 i;
-
-    for (i = 1; i < REMATCHES_COUNT; i++)
-    {
-        u16 trainerId = table[tableId].trainerIds[i];
-
-        if (trainerId == 0)
-            break;
-        if (!HasTrainerBeenFought(trainerId))
-            break;
-    }
-
-    SetTrainerRematchState(tableId, i);
-#endif //FREE_MATCH_CALL
-}
-
-static inline bool32 DoesCurrentMapMatchRematchTrainerMap(s32 i, const struct RematchTrainer *table, u16 mapGroup, u16 mapNum)
-{
-    return table[i].mapGroup == mapGroup && table[i].mapNum == mapNum;
-}
-
 bool32 TrainerIsMatchCallRegistered(s32 i)
 {
     return FlagGet(TRAINER_REGISTERED_FLAGS_START + i);
-}
-
-#if FREE_MATCH_CALL == FALSE
-static bool32 UpdateRandomTrainerRematches(const struct RematchTrainer *table, u16 mapGroup, u16 mapNum)
-{
-    s32 i;
-
-    // Owning the VS Seeker only suppresses Match Call generation on Kanto (FRLG) maps;
-    // Hoenn/Johto Match Call keeps generating rematches with the seeker in the bag.
-    if (CheckBagHasItem(ITEM_VS_SEEKER, 1) && I_VS_SEEKER_CHARGING != 0 && GetCurrentRegion() == REGION_KANTO)
-        return FALSE;
-
-    for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
-    {
-        if (!DoesCurrentMapMatchRematchTrainerMap(i,table,mapGroup,mapNum) || IsRematchForbidden(i))
-            continue; // Only check permitted trainers within the current map.
-
-        if (GetTrainerRematchState(i) != 0)
-        {
-            // Trainer already wants a rematch. Don't bother updating it.
-            return TRUE;
-        }
-        else if (TrainerIsMatchCallRegistered(i) && ((Random() % 100) <= 30))
-            // 31% chance of getting a rematch.
-        {
-            SetRematchIdForTrainer(table, i);
-            return TRUE;
-        }
-    }
-
-    return FALSE;
-}
-#endif //FREE_MATCH_CALL
-
-void UpdateRematchIfDefeated(s32 rematchTableId)
-{
-    if (HasTrainerBeenFought(gRematchTable[rematchTableId].trainerIds[0]) == TRUE)
-        SetRematchIdForTrainer(gRematchTable, rematchTableId);
 }
 
 static bool32 DoesSomeoneWantRematchIn_(const struct RematchTrainer *table, u16 mapGroup, u16 mapNum)
@@ -2129,21 +2037,6 @@ static bool32 IsRematchTrainerIn_(const struct RematchTrainer *table, u16 mapGro
     return FALSE;
 }
 
-static bool8 IsFirstTrainerIdReadyForRematch(const struct RematchTrainer *table, u16 firstBattleTrainerId)
-{
-    s32 tableId = FirstBattleTrainerIdToRematchTableId(table, firstBattleTrainerId);
-
-    if (tableId == -1)
-        return FALSE;
-    if (tableId >= REMATCH_TABLE_ENTRIES)
-        return FALSE;
-#if FREE_MATCH_CALL == FALSE
-    if (GetTrainerRematchState(tableId) == 0)
-        return FALSE;
-#endif //FREE_MATCH_CALL
-
-    return TRUE;
-}
 
 static bool8 IsTrainerReadyForRematch_(const struct RematchTrainer *table, u16 trainerId)
 {
@@ -2203,35 +2096,6 @@ static u16 GetLastBeatenRematchTrainerIdFromTable(const struct RematchTrainer *t
     return trainerEntry->trainerIds[REMATCHES_COUNT - 1]; // already beaten at max stage
 }
 
-static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16 firstBattleTrainerId)
-{
-#if FREE_MATCH_CALL == FALSE
-    s32 tableId = TrainerIdToRematchTableId(table, firstBattleTrainerId);
-
-    if (tableId != -1)
-        SetTrainerRematchState(tableId, 0);
-#endif //FREE_MATCH_CALL
-}
-
-void ClearCurrentTrainerWantRematchVsSeeker(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
-    {
-        for (u32 i = 0; i < REMATCH_TABLE_ENTRIES; i++)
-        {
-            u8 state = GetTrainerRematchState(i);
-            // VS Seeker states store the (u8-truncated) rematch trainer id, so the Kanto
-            // block (ids >= 1097 truncate) must compare truncated; Hoenn Match Call
-            // states store a stage (1..4), keep the exact compare to avoid collateral.
-            if (i >= REMATCH_KANTO_START ? state == (u8)TRAINER_BATTLE_PARAM.opponentA
-                                         : state == TRAINER_BATTLE_PARAM.opponentA)
-                SetTrainerRematchState(i, 0);
-        }
-    }
-#endif //FREE_MATCH_CALL
-}
-
 static u32 GetTrainerMatchCallFlag(u32 trainerId)
 {
     s32 i;
@@ -2257,84 +2121,6 @@ static void RegisterTrainerInMatchCall(void)
     }
 }
 
-static bool8 WasSecondRematchWon(const struct RematchTrainer *table, u16 firstBattleTrainerId)
-{
-    s32 tableId = FirstBattleTrainerIdToRematchTableId(table, firstBattleTrainerId);
-
-    if (tableId == -1)
-        return FALSE;
-    if (!HasTrainerBeenFought(table[tableId].trainerIds[1]))
-        return FALSE;
-#if FREE_MATCH_CALL == FALSE
-    if (I_VS_SEEKER_CHARGING)
-    {
-        if (GetTrainerRematchState(tableId) == 0)
-            return FALSE;
-    }
-#endif
-    return TRUE;
-}
-
-#if FREE_MATCH_CALL == FALSE
-static bool32 HasEnoughBadgesForRematch(void)
-{
-    s32 i, count;
-
-    for (count = 0, i = 0; i < ARRAY_COUNT(gBadgeFlags); i++)
-    {
-        if (FlagGet(gBadgeFlags[i]) == TRUE)
-        {
-            if (++count >= OW_REMATCH_BADGE_COUNT)
-                return TRUE;
-        }
-    }
-
-    return FALSE;
-}
-#endif //FREE_MATCH_CALL
-
-#define STEP_COUNTER_MAX 255
-
-// trainerRematchStepCounter dual encoding (region-gated): Hoenn/Johto Match Call ticks
-// only the LOW byte (0..255) here; the Kanto VS Seeker owns the HIGH byte (recharge,
-// 0..VSSEEKER_RECHARGE_STEPS) and reuses the low byte as its in-bag charge steps
-// (0..VSSEEKER_RECHARGE_STEPS) in UpdateVsSeekerStepCounter(). The two tickers never
-// advance on the same step because each is gated to its region - crossing regions
-// simply pauses the other side's counter. The seeker reads a low byte past
-// VSSEEKER_RECHARGE_STEPS as fully charged (vs_seeker.c), so neither side clears it.
-void IncrementRematchStepCounter(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    u16 steps;
-
-    if (!HasEnoughBadgesForRematch())
-        return;
-
-    // Seeker-in-bag suppression applies only on Kanto (FRLG) maps.
-    if (IsVsSeekerEnabled() && GetCurrentRegion() == REGION_KANTO)
-        return;
-
-    steps = gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF;
-    if (steps < STEP_COUNTER_MAX)
-        gSaveBlock1Ptr->trainerRematchStepCounter = (gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF00) | (steps + 1);
-#endif //FREE_MATCH_CALL
-}
-
-#if FREE_MATCH_CALL == FALSE
-static bool32 IsRematchStepCounterMaxed(void)
-{
-    if (HasEnoughBadgesForRematch() && (gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF) >= STEP_COUNTER_MAX)
-        return TRUE;
-    else
-        return FALSE;
-}
-
-void TryUpdateRandomTrainerRematches(u16 mapGroup, u16 mapNum)
-{
-    if (IsRematchStepCounterMaxed() && UpdateRandomTrainerRematches(gRematchTable, mapGroup, mapNum) == TRUE)
-        gSaveBlock1Ptr->trainerRematchStepCounter &= 0xFF00; // preserve the seeker's recharge byte
-}
-#endif //FREE_MATCH_CALL
 
 bool32 DoesSomeoneWantRematchIn(u16 mapGroup, u16 mapNum)
 {
@@ -2349,13 +2135,7 @@ bool32 IsRematchTrainerIn(u16 mapGroup, u16 mapNum)
 #if FREE_MATCH_CALL == FALSE
 static u16 GetRematchTrainerId(u16 trainerId)
 {
-    // The VS Seeker's progress-staged party pick only applies on Kanto (FRLG) maps;
-    // a Hoenn trainerbattle_rematch fired during a Kanto seeker cooldown must keep
-    // the Match Call next-unfought staging.
-    if (FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0) && GetCurrentRegion() == REGION_KANTO)
-        return GetRematchTrainerIdVSSeeker(trainerId);
-    else
-        return GetRematchTrainerIdFromTable(gRematchTable, trainerId);
+    return GetRematchTrainerIdVSSeeker(trainerId);
 }
 #endif //FREE_MATCH_CALL
 
@@ -2371,10 +2151,7 @@ bool8 ShouldTryRematchBattle(void)
 
 bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId)
 {
-    if (IsFirstTrainerIdReadyForRematch(gRematchTable, trainerId))
-        return TRUE;
-
-    return WasSecondRematchWon(gRematchTable, trainerId);
+    return VsSeekerHasTrainerOffer(trainerId);
 }
 
 bool8 IsTrainerReadyForRematch(void)
@@ -2384,10 +2161,6 @@ bool8 IsTrainerReadyForRematch(void)
 
 static void HandleRematchVarsOnBattleEnd(void)
 {
-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && (I_VS_SEEKER_CHARGING != 0))
-        ClearRematchMovementByTrainerId();
-
-    ClearTrainerWantRematchState(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
     SetBattledTrainersFlags();
 }
 
