@@ -1,4 +1,12 @@
-## 4.5 — checkpoint interrumpido, 2026-12-06
+# Estado vigente — 4.5 completada en alcance dirigido, 2026-12-06
+
+RF-17 queda cerrado en el alcance acreditado. Buscapelea inicial cargado, recarga de 100 pasos, aceptación independiente del 50 % para entrenadores visibles y vencidos, revanchas ilimitadas en las tres regiones y solicitudes temporales. Los equipos, el escalado, la EXP, las recompensas normales y la progresión conservan sus reglas. Las tres Ligas mantienen sus secuencias originales. Las ubicaciones de campo de Lorelei y Koga y las excepciones de Liga están documentadas en `AUDIT.md`.
+
+Build incremental código 0. ROM enlazada **23.143.448 B**, EWRAM **239.484 B**, IWRAM **28.204 B**. C **24/24** y Lua **230/230** en el candidato final. Se verificaron v16/AMND, Continue, exclusión de Arceus y conservación de las 42 variantes. Reproducción y hashes en `BUILD.md` y `TEST_PLAN.md`.
+
+Campañas completas, suite general de combate y máximos dinámicos globales siguen pendientes. 4.6 requiere autorización individual.
+
+## Histórico de 4.5 — checkpoint interrumpido, 2026-12-06
 
 4.5 quedó en WIP por orden de parada al 4 %. Base verificada en `adventura` al comienzo, `a7efe0ead05e405f396d1c342fc419b3084259e4` y `adventura-4.4-stable`. El checkpoint incorpora el Buscapelea inicial cargado, contador universal, solicitudes temporales de 64 B más control de mapa, asociación de entrenadores a partir de sus scripts, selección de variantes y retorno independiente del combate. Las lecturas de PokéNav y Match Call pasan por las solicitudes temporales. Los campos binarios de v16/AMND conservan su disposición.
 

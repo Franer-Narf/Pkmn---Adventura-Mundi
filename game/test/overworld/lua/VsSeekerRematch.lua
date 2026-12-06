@@ -5,7 +5,7 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "VsSeekerRematch")
 
-local mode = os.getenv("PW_SEEKER_CASE") or "hoenn"
+local mode = os.getenv("PW_SEEKER_CASE") or "fresh"
 local seeker = 714
 local buffer = S.gStringVar4 + 960
 
@@ -28,14 +28,22 @@ local function script(bytes)
   F.w8(S.sGlobalScriptContextStatus, 0)
 end
 
-local function setRecords(trainers, flags)
+local function setRecords(trainers, flags, clearFlags, clearTrainers)
   local bytes = {}
   for _, trainer in ipairs(trainers) do
     bytes[#bytes + 1] = 0x61
     le16(bytes, trainer)
   end
+  for _, trainer in ipairs(clearTrainers or {}) do
+    bytes[#bytes + 1] = 0x62
+    le16(bytes, trainer)
+  end
   for _, flag in ipairs(flags or {}) do
     bytes[#bytes + 1] = 0x29
+    le16(bytes, flag)
+  end
+  for _, flag in ipairs(clearFlags or {}) do
+    bytes[#bytes + 1] = 0x2A
     le16(bytes, flag)
   end
   bytes[#bytes + 1] = 0x02
@@ -55,7 +63,7 @@ local function waitFor(predicate, key, limit)
   return predicate()
 end
 
-local function warp(group, map, x, y)
+local function warp(group, map, x, y, allowMovement)
   local bytes = {0x39, group, map, 255}
   le16(bytes, x)
   le16(bytes, y)
@@ -63,7 +71,7 @@ local function warp(group, map, x, y)
   script(bytes)
   return waitFor(function()
     local px, py = F.pos()
-    return awake() and F.grp() == group and F.mapn() == map and px == x and py == y
+    return awake() and F.grp() == group and F.mapn() == map and (allowMovement or (px == x and py == y))
   end, "B", 900)
 end
 
@@ -84,12 +92,19 @@ local function offer(localId)
   end
 end
 
+local readResources
 local function useSeeker()
   local registered = F.sb1() + S.SaveBlock1.registeredItem
   F.w16(registered, seeker)
   for i = 1, 7 do F.w16(registered + i * 2, 0) end
   F.press("Select", 2)
-  F.idle(100)
+  local heap, sprites = 0, 0
+  for _ = 1, 25 do
+    F.idle(4)
+    local h, n = readResources()
+    heap, sprites = math.max(heap, h), math.max(sprites, n)
+  end
+  F.L(string.format("RESOURCES activation samples heap=%d sprites=%d", heap, sprites))
   return waitFor(awake, "B", 900)
 end
 
@@ -103,12 +118,12 @@ local function seedRng(seed)
   for i, value in ipairs({a, b, c, n}) do F.w32(S.gRngValue + (i - 1) * 4, value) end
 end
 
-local function request(localId)
+local function request(localId, extraId, seedOffset)
   for attempt = 1, 18 do
     fixtureCharge(100)
-    seedRng(0x4510 + attempt)
+    seedRng(0x4510 + attempt + (seedOffset or 0))
     if not useSeeker() or charge() ~= 0 then return false end
-    if offer(localId) then return true end
+    if offer(localId) and (not extraId or offer(extraId)) then return true end
   end
   return false
 end
@@ -134,8 +149,9 @@ local function prepare()
   -- Four badges in each active campaign allow this level-50 party to obey.
   setRecords({}, {0x94F, 0x950, 0x951, 0x952, 0xA4B, 0xA4C, 0xA4D, 0xA4E,
                   0x63F8, 0x63F9, 0x63FA, 0x63FB})
-  createMon(150, 50, 585)
-  createMon(150, 45, 585)
+  local attack = mode == "double" and 605 or 585 -- Dazzling Gleam hits both foes.
+  createMon(150, 50, attack)
+  createMon(150, 50, attack)
   for slot = 0, 1 do
     F.w16(mon(slot) + 86, 700)
     F.w16(mon(slot) + 88, 700)
@@ -145,7 +161,7 @@ local function prepare()
   if F.itemCount(seeker) == 0 then script({0x44, 202, 2, 1, 0, 0x02}); F.idle(25) end
 end
 
-local function resources(label)
+readResources = function()
   local heap, sprites, address = 0, 0, S.gHeap
   for _ = 1, 1024 do
     if F.r16(address) & 1 ~= 0 then heap = heap + (F.r32(address + S.MemBlock.size) & S.MemBlock.sizeMask) end
@@ -155,6 +171,11 @@ local function resources(label)
   for i = 0, S.Sprite.count - 1 do
     if F.r8(S.gSprites + i * S.Sprite.stride + S.Sprite.inUse) & 1 ~= 0 then sprites = sprites + 1 end
   end
+  return heap, sprites
+end
+
+local function resources(label)
+  local heap, sprites = readResources()
   F.L(string.format("RESOURCES %s heap=%d sprites=%d", label, heap, sprites))
 end
 
@@ -188,28 +209,46 @@ local function getBattleState()
     F.r8(S.gBattleMons + S.BattlePokemon.pp), F.r8(S.gActionSelectionCursor), F.r8(S.gMoveSelectionCursor))
 end
 
-local function finishBattle()
-  local lastTurn = -1
-  for frame = 1, 12500 do
-    if awake() then return true end
+local function finishBattle(originalLevels)
+  local lastTurn, stable = -1, true
+  for frame = 1, (mode == "story" and 22000 or 12500) do
+    if awake() then return true, stable end
     local turn = F.r16(S.gBattleTurnCounter)
     if activeBattle() and turn ~= lastTurn then
       lastTurn = turn
+      stable = stable and table.concat(foeLevels(), ",") == originalLevels
       F.L(getBattleState())
       if turn <= 1 then F.shot("turn_" .. turn) end
     end
     if frame % 16 == 1 then
-      if activeBattle() and F.r8(S.gActionSelectionCursor) ~= 0 then F.press("Left", 2) else F.press("A", 2) end
+      if F.cb2() == S.CB2_UpdatePartyMenu then
+        F.press("B", 2) -- Decline the normal Shift-mode switch.
+      elseif activeBattle() and F.r8(S.gActionSelectionCursor) ~= 0 then
+        F.press("Left", 2)
+      else
+        F.press("A", 2)
+      end
     else
       F.idle(1)
     end
   end
   F.shot("battle_timeout")
-  return false
+  return false, stable
+end
+
+local function experience(slot)
+  local address = mon(slot)
+  local growthOffset = 32 + F.r8(S.sSubstructOffsets + F.r32(address) % 24) * 12
+  return (F.r32(address + growthOffset + 4) ~ F.r32(address) ~ F.r32(address + 4)) & 0x1FFFFF
+end
+
+local function localFlag(flag)
+  return F.r8(F.sb1() + S.SaveBlock1.flags + flag // 8) & (1 << (flag % 8)) ~= 0
 end
 
 local function battle(localId, direction, expected, doubles)
-  local money = F.money()
+  local money, lead, bench = F.money(), experience(0), experience(1)
+  local group, map = F.grp(), F.mapn()
   F.face(direction)
   F.press("A", 2)
   if not F.check(mode .. " real battle starts", waitFor(activeBattle, "A", 2400),
@@ -225,10 +264,24 @@ local function battle(localId, direction, expected, doubles)
       and F.battlers() == (doubles and 4 or 2), "trainer=" .. F.r16(S.gTrainerBattleParameter + 2))
   F.check("scaled enemy levels are within 43–57", bounded, table.concat(levels, ","))
   resources("battle")
-  F.check("battle returns safely to same field", finishBattle() and F.outcome() == 1, getBattleState())
+  local levelList = table.concat(levels, ",")
+  local returned, stable = finishBattle(levelList)
+  F.check("battle returns safely to same field", returned and F.outcome() == 1 and F.grp() == group and F.mapn() == map,
+    getBattleState())
+  F.check("opponent levels stay fixed during battle", stable)
+  if not doubles then
+    local deltaLead, deltaBench = experience(0) - lead, experience(1) - bench
+    local totals = deltaLead .. "/" .. deltaBench
+    if F.r8(mon(0) + S.Pokemon.level) ~= F.r8(mon(1) + S.Pokemon.level) then
+      F.check("both earn EXP even when the participant levels up first", deltaLead > deltaBench and deltaBench > 0, totals)
+    else
+      F.check("participant and observer earn the expected EXP proportions", deltaLead > 0
+        and math.abs(deltaBench - deltaLead * 3 / 4) <= #levels * 3, totals)
+    end
+  end
   F.check("normal money reward is paid", F.money() > money, money .. " -> " .. F.money())
   F.check("completed offer is removed", offer(localId) == nil)
-  return table.concat(levels, ",")
+  return levelList
 end
 
 local function saveContinue()
@@ -243,33 +296,58 @@ end
 
 local locations = {
   hoenn = {0, 17, 33, 15, 2, "Up", 318, 328, {615, 0x953}},
-  kanto = {37, 21, 17, 5, 9, "Up", 1097, 1109, {1113, 1123, 1124, 1114, 1098, 1115, 1125, 0xA4B, 0xA4C, 0xA4D}, 7},
+  kanto = {37, 21, 17, 5, 9, "Up", 1097, 1109, {1113, 1123, 1124, 1114, 1098, 1115, 1125}},
+  last = {37, 21, 17, 5, 9, "Up", 1097, 1481, {1113, 1123, 1124, 1114, 1098, 1115, 1125,
+      1109, 1480, 1481, 0xA4F, 0xA50, 0xA51}},
   cave = {24, 43, 33, 23, 1, "Up", 79, 79, {}},
   johto = {78, 8, 11, 4, 4, "Up", 860, 860, {}},
-  gym = {11, 3, 5, 3, 1, "Up", 265, 265, {320,321}, 5},
-  elite = {16, 0, 6, 6, 1, "Up", 261, 261, {0x4FB}, 0},
+  gym = {11, 3, 5, 3, 1, "Up", 265, 265, {320, 321}},
+  lorelei = {67, 4, 7, 5, 1, "Up", 1406, 1712, {0xA48}},
+  koga = {45, 3, 7, 14, 7, "Up", 1088, 1414, {0xA49}},
+  double = {0, 32, 43, 7, 19, "Up", 287, 287, {}},
+  rival = {24, 43, 2, 25, 4, "Up", 519, 519, {}},
+  story = {24, 107, 19, 4, 1, "Up", 804, 804, {}},
 }
 
 local function testBattle()
   local l = locations[mode]
   local trainers, flags = {l[7]}, {}
   for _, value in ipairs(l[9]) do
-    if value >= 0x948 or mode == "elite" then flags[#flags + 1] = value
+    if value >= 0x948 then flags[#flags + 1] = value
     else trainers[#trainers + 1] = value end
   end
-  setRecords(trainers, flags)
-  if mode == "elite" then
-    F.w16(F.sb1() + S.SaveBlock1.vars + (0x409C - 0x4000) * 2, 1)
+  if mode == "gym" then flags[#flags + 1] = 0xA5 end
+  if mode == "story" then flags[#flags + 1] = 0x4F8 end
+  if mode == "rival" then
+    flags[#flags + 1] = 0x7E
+    F.w16(F.sb1() + S.SaveBlock1.vars + (0x40C3 - 0x4000) * 2, 1)
   end
+  local clear = ({lorelei = {0xACC, 0xD14}, rival = {0x35A}, koga = {0xA4F}})[mode]
+  setRecords(trainers, flags, clear)
   if not F.check("warp to original trainer", warp(l[1], l[2], l[3], l[4])) then return end
   F.idle(50)
   if not F.check("loaded party and Buscapelea available", F.r8(S.gPartiesCount) == 2 and F.itemCount(seeker) == 1) then return end
 
-  if not F.check("normal use obtains the defeated trainer's offer", request(l[5]),
+  if not F.check("normal use obtains the defeated trainer's offer", request(l[5], mode == "kanto" and 7 or nil),
       "charge=" .. charge() .. " offers=" .. offerCount()) then return end
   F.check("activation consumes charge", charge() == 0)
   resources("field after activation")
-  battle(l[5], l[6], l[8], false)
+  if mode == "double" then F.check("the two objects share one offer", offer(20) == nil) end
+  local first = battle(l[5], l[6], l[8], mode == "double")
+  if mode == "kanto" then F.check("the other accepted offer survives", offer(7) ~= nil) end
+  if mode == "gym" then F.check("badge and unique TM flags remain set", localFlag(0x94F) and localFlag(0xA5)) end
+  if mode == "lorelei" then F.check("original house dialogue state is untouched", not localFlag(0xD14)) end
+  if mode == "koga" then F.check("the League rematch grants no Fuchsia badge", not localFlag(0xA4F)) end
+  if mode == "rival" then
+    F.check("Wally's story state stays at 1", F.r16(F.sb1() + S.SaveBlock1.vars + (0x40C3 - 0x4000) * 2) == 1)
+  end
+  if (mode == "hoenn" or mode == "last") and first then
+    prepare()
+    if F.check("an offer can be obtained again", request(l[5], nil, mode == "last" and 0x71 or 0)) then
+      local second = battle(l[5], l[6], mode == "last" and 1481 or 329, false)
+      F.check("the next rematch rolls new levels", second and first ~= second, first .. " -> " .. tostring(second))
+    end
+  end
 end
 
 local function fresh()
@@ -300,6 +378,47 @@ local function chargeTest()
   F.check("normal Save and Continue preserve charge", saveContinue() and charge() == 75 and F.itemCount(seeker) == 1, charge())
 end
 
+local function leagueTest()
+  setRecords({261, 1086, 1406}, {0x4FB, 0xA48, 0xA49, 0xA4A})
+  F.w16(F.sb1() + S.SaveBlock1.vars + (0x409C - 0x4000) * 2, 1)
+  for _, location in ipairs({{16, 0, 6, 6}, {99, 5, 6, 16}, {35, 75, 6, 15}}) do
+    if F.check("enter the League circuit " .. location[1], warp(location[1], location[2], location[3], location[4], true)) then
+      fixtureCharge(100)
+      F.check("the League refuses activation and preserves charge", useSeeker() and charge() == 100 and offerCount() == 0)
+    end
+  end
+end
+
+local function giftTest()
+  F.check("one Buscapelea before the original gift", F.itemCount(seeker) == 1)
+  if not F.check("enter Vermilion Pokémon Center", warp(43, 1, 6, 5)) then return end
+  for _ = 1, 2 do
+    F.face("Up"); F.press("A", 2); F.idle(60)
+    F.check("original giver responds and keeps one copy", not awake()
+      and waitFor(awake, "A", 1500) and F.itemCount(seeker) == 1)
+  end
+end
+
+local function pendingTest()
+  setRecords({1097, 1123, 1124, 1114, 1098, 1115, 1125}, {}, {}, {1113})
+  if not F.check("enter Route 3 with distinct eligibility", warp(37, 21, 17, 5)) then return end
+  if not F.check("two trainers can accept independently in one activation", request(9, 7)) then return end
+  F.check("visible unfought Colton receives no offer", offer(8) == nil)
+  F.check("defeated trainers beyond the screen receive no offer", offer(2) == nil and offer(4) == nil)
+  local steps = 0
+  for i = 1, 100 do
+    if not F.step(i % 2 == 1 and "Down" or "Up") then break end
+    steps = steps + 1
+    if i == 99 then F.check("offers survive step 99", charge() == 99 and offer(9) and offer(7)) end
+  end
+  F.check("step 100 clears the offers", steps == 100 and charge() == 100 and offerCount() == 0)
+  if not F.check("can accept again after expiry", request(9)) then return end
+  if not F.check("leaving map clears offers and preserves charge", warp(37, 0, 9, 8) and offerCount() == 0 and charge() == 0) then return end
+  if not F.check("return to Route 3 keeps the offers expired", warp(37, 21, 17, 5) and offerCount() == 0) then return end
+  if not F.check("obtain an offer before saving", request(9)) then return end
+  F.check("Save, reboot and Continue clear offers and preserve charge", saveContinue() and charge() == 0 and offerCount() == 0)
+end
+
 F.run(function()
   if not F.check("boot to field", mode == "fresh" and F.boot(25, true) or mode ~= "fresh" and F.boot()) then
     F.finish(); return
@@ -309,7 +428,11 @@ F.run(function()
   else
     F.check("older own v16/AMND save loads", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and F.r32(F.sb2() + 0xF2C) == 0x444E4D41)
     prepare()
-    if mode == "charge" then chargeTest() else testBattle() end
+    if mode == "charge" then chargeTest()
+    elseif mode == "league" then leagueTest()
+    elseif mode == "gift" then giftTest()
+    elseif mode == "pending" then pendingTest()
+    else testBattle() end
   end
   F.finish()
 end)

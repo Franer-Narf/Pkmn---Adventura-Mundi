@@ -40,7 +40,7 @@ def battle(opcode, args):
         return None
     if opcode == "trainerbattle_two_trainers":
         return args[0], args[2], "TRUE"
-    return args[0], "TRAINER_NONE", "TRUE" if opcode == "trainerbattle_double" else "FALSE"
+    return args[0], "TRAINER_NONE", "TRUE" if opcode in ("trainerbattle_double", "trainerbattle_rematch_double") else "FALSE"
 
 
 def walk(labels, label, visited):
@@ -62,20 +62,23 @@ def main():
     labels = load_labels()
     objects = set()
     for path in sorted(Path("data/maps").glob("*/map.json")):
+        map_name = path.parent.name
+        if map_name.startswith(("JohtoPokemonLeague_", "PokemonLeague_")) or (
+            map_name.startswith("EverGrandeCity_") and ("Room" in map_name or "Hall" in map_name)
+        ):
+            continue  # The League circuit has its own battle and story sequence.
         for obj in json.loads(path.read_text()).get("object_events") or []:
             script = obj.get("script")
             if script in labels and labels[script] and not battle(*labels[script][0]):
                 objects.add(script)
 
-    # These are actual participants in map or coordinate events. Their object
-    # script can be empty because the original encounter does not start with A.
-    aliases = (
-        "EverGrandeCity_ChampionsRoom_EventScript_Wallace",
-        "PokemonLeague_ChampionsRoom_EventScript_EnterRoom",
-    )
+    # The original object uses dialogue here. Link it to the original battle
+    # without running its storyline or changing when the object appears.
+    aliases = {
+        "FourIsland_LoreleisHouse_EventScript_Lorelei": "TRAINER_ELITE_FOUR_LORELEI",
+        "VictoryRoad_1F_EventScript_EntranceWally": "TRAINER_WALLY_VR_1",
+    }
     objects.update(aliases)
-    entrance_wally = "VictoryRoad_1F_EventScript_EntranceWally"
-    objects.add(entrance_wally)
     # Stern starts a scene, but the two Aqua objects are the actual combatants.
     objects.discard("SlateportCity_OceanicMuseum_2F_EventScript_CaptStern")
 
@@ -87,8 +90,8 @@ def main():
         for first, second, doubles in walk(labels, script, set()):
             if first.startswith("TRAINER_") and first not in ("TRAINER_NONE", "TRAINER_SECRET_BASE"):
                 options.setdefault((first, second), doubles)
-        if script == entrance_wally:
-            options = {("TRAINER_WALLY_VR_1", "TRAINER_NONE"): "FALSE"}
+        if script in aliases:
+            options = {(aliases[script], "TRAINER_NONE"): "FALSE"}
         if script == "Route111_EventScript_Victor":
             options = {pair: mode for pair, mode in options.items() if pair[0] == "TRAINER_VICTOR"}
 

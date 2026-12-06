@@ -55,7 +55,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 1.4 campañas | Ninguna identificada con la norma vigente; cualquier nueva ambigüedad se consulta. | Scripts de entradas Johto/Kanto, iniciales, rutas alternativas y regresión regional. |
 | 2 tiempo/clima | D-07: momento exacto del abono cuando aplique; P-03 sustituida por el reloj de tiempo jugado. | V32-P03 resuelta en 2.1–2.4: ciclo 20/10 y nieve exterior → granizo de combate. |
 | 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 consolidación completadas en alcance dirigido; Fase 3 cerrada; 4.1 autorizada posteriormente. |
-| 4 combate/EXP | D-03: acceso/persistencia de revanchas contra jefes. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
+| 4 combate/EXP | D-03 resuelta en 4.5 según la decisión de Liga. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | Bicicletas funcionalmente unificadas aprobadas para 5.2; sin objeto nuevo. | P-06: medallas; V32-P02: capacidades, sprites Johto y submenú aún por comprobar en 5.2. |
 | 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
 | 8 postgame | D-12: reintento tras derrota, hora de renovación, restricciones detalladas y premios secundarios. | Validar límites diarios y premios íntegros con banco. |
@@ -110,7 +110,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 |---|---|
 | D-01 | Resuelta en 3.1: naturaleza Seria. |
 | D-02 | Cerrada por O-03: dificultad única 85–115 % del máximo; sin otros modos ni modificadores especiales. |
-| D-03 | Parcialmente resuelta por O-05: inclusión de todos, variantes existentes. Pendientes obtención, persistencia de solicitudes y acceso seguro a jefes. |
+| D-03 | Resuelta en 4.5. Obtención inicial, carga persistente y solicitudes temporales. Las Ligas conservan sus secuencias. Los jefes accesibles en el campo usan sus apariciones originales según la auditoría RF-17. |
 | D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; dimensiones y punto exacto de conexión pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
 | D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
 | D-06 | Pendiente solo si se requieren fórmulas nuevas de cultivo; reutilizar las originales. |

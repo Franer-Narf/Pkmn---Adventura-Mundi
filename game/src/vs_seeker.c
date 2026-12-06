@@ -76,39 +76,19 @@ static bool32 ValidTrainer(u32 trainer)
     return trainer != TRAINER_NONE && trainer < TRAINERS_COUNT && GetTrainerPartySizeFromId(trainer) != 0;
 }
 
-static u16 GetLeagueChampionFlag(u16 trainer)
-{
-    if ((trainer >= TRAINER_SIDNEY && trainer <= TRAINER_DRAKE) || trainer == TRAINER_WALLACE)
-        return FLAG_HOENN_CHAMPION;
-    if (trainer >= TRAINER_WILL_1 && trainer <= TRAINER_LANCE_2)
-        return FLAG_JOHTO_CHAMPION;
-    if ((trainer >= TRAINER_ELITE_FOUR_LORELEI && trainer <= TRAINER_ELITE_FOUR_LANCE)
-     || (trainer >= TRAINER_CHAMPION_FIRST_SQUIRTLE && trainer <= TRAINER_CHAMPION_FIRST_CHARMANDER)
-     || (trainer >= TRAINER_ELITE_FOUR_LORELEI_2 && trainer <= TRAINER_CHAMPION_REMATCH_CHARMANDER))
-        return FLAG_KANTO_CHAMPION;
-    return 0;
-}
-
 static bool32 WasTrainerDefeated(u16 trainer)
 {
-    u16 flag = GetLeagueChampionFlag(trainer);
-    return HasTrainerBeenFought(trainer) || (flag != 0 && FlagGet(flag));
-}
+    if (HasTrainerBeenFought(trainer))
+        return TRUE;
 
-static bool32 IsPreferredLeagueTeam(u16 trainer)
-{
-    u16 flag = GetLeagueChampionFlag(trainer);
-    if (flag == 0 || !FlagGet(flag))
-        return FALSE;
-    if (flag == FLAG_JOHTO_CHAMPION)
-        return (trainer - TRAINER_WILL_1) % 2 == 1;
-    if (flag == FLAG_KANTO_CHAMPION)
-    {
-        if (trainer >= TRAINER_CHAMPION_REMATCH_SQUIRTLE)
-            return trainer == TRAINER_CHAMPION_REMATCH_CHARMANDER - min(VarGet(VAR_STARTER_MON_FRLG), 2);
-        return trainer >= TRAINER_ELITE_FOUR_LORELEI_2;
-    }
-    return TRUE;
+    // Lorelei’s League can reset individual results. The Kanto title still proves
+    // her defeat when the original house event makes her available in the field.
+    if (trainer == TRAINER_ELITE_FOUR_LORELEI)
+        return HasTrainerBeenFought(TRAINER_ELITE_FOUR_LORELEI_2) || FlagGet(FLAG_KANTO_CHAMPION);
+    if (trainer == TRAINER_LEADER_KOGA)
+        return HasTrainerBeenFought(TRAINER_KOGA_1) || HasTrainerBeenFought(TRAINER_KOGA_2)
+            || FlagGet(FLAG_JOHTO_CHAMPION);
+    return FALSE;
 }
 
 static bool32 ResolveTrainer(const u8 *script, struct RematchOffer *offer)
@@ -127,8 +107,6 @@ static bool32 ResolveTrainer(const u8 *script, struct RematchOffer *offer)
 
     // Only the original battle arguments are read. Never run dialogue or story code to
     // identify a trainer: branches may already be past the original battle on this save.
-    struct RematchOffer first = *offer;
-    bool32 foundDefeated = FALSE;
     for (const struct ScriptedRematch *entry = gVsSeekerScriptedRematches; entry->script != NULL; entry++)
     {
         if (entry->script == script && ValidTrainer(entry->trainerA))
@@ -136,23 +114,11 @@ static bool32 ResolveTrainer(const u8 *script, struct RematchOffer *offer)
             offer->trainerA = entry->trainerA;
             offer->trainerB = entry->trainerBAndFormat & ~DOUBLE_REMATCH;
             offer->doubles = (entry->trainerBAndFormat & DOUBLE_REMATCH) != 0;
-            if (IsPreferredLeagueTeam(entry->trainerA))
-                return TRUE;
-            if (WasTrainerDefeated(entry->trainerA)
+            if (WasTrainerDefeated(offer->trainerA)
              && (offer->trainerB == TRAINER_NONE || WasTrainerDefeated(offer->trainerB)))
-            {
-                if (GetLeagueChampionFlag(entry->trainerA) == 0)
-                    return TRUE;
-                if (!foundDefeated)
-                {
-                    first = *offer;
-                    foundDefeated = TRUE;
-                }
-            }
+                return TRUE;
         }
     }
-    if (foundDefeated)
-        *offer = first;
     return ValidTrainer(offer->trainerA);
 }
 
@@ -176,7 +142,10 @@ static u32 CountRegionBadges(enum Region region)
 
 u16 GetRematchTrainerIdVSSeeker(u16 trainer)
 {
-    s32 family = FirstBattleTrainerIdToRematchTableId(gRematchTable, GetOriginalTrainer(trainer));
+    if (trainer == TRAINER_ELITE_FOUR_LORELEI && FlagGet(FLAG_KANTO_CHAMPION))
+        return TRAINER_ELITE_FOUR_LORELEI_2;
+
+    s32 family = TrainerIdToRematchTableId(gRematchTable, trainer);
     if (family < 0)
         return trainer;
 
@@ -200,7 +169,7 @@ u16 GetRematchTrainerIdVSSeeker(u16 trainer)
         unlocked = 0;
 
     u16 team = teams[0];
-    for (u32 i = 1; i <= unlocked && ValidTrainer(teams[i]); i++)
+    for (u32 i = 1; i <= unlocked && teams[i] != TRAINER_NONE; i++)
     {
         if (!HasTrainerBeenFought(team))
             break;
@@ -258,9 +227,18 @@ void MapResetTrainerRematches(u16 mapGroup, u16 mapNum)
         ClearVsSeekerOffers();
 }
 
+static bool32 InPokemonLeague(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    return (map >= MAP_EVER_GRANDE_CITY_SIDNEYS_ROOM && map <= MAP_EVER_GRANDE_CITY_HALL5)
+        || map == MAP_EVER_GRANDE_CITY_HALL_OF_FAME
+        || (map >= MAP_JOHTO_POKEMON_LEAGUE_WILLS_ROOM && map <= MAP_JOHTO_POKEMON_LEAGUE_HALL_OF_FAME)
+        || (map >= MAP_POKEMON_LEAGUE_LORELEIS_ROOM && map <= MAP_POKEMON_LEAGUE_HALL_OF_FAME);
+}
+
 bool32 IsValidLocationForVsSeeker(void)
 {
-    return I_VS_SEEKER_CHARGING != 0 && !InUnionRoom() && !InTrainerHillChallenge()
+    return I_VS_SEEKER_CHARGING != 0 && !InPokemonLeague() && !InUnionRoom() && !InTrainerHillChallenge()
         && !InBattlePike() && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE
         && !GetSafariZoneFlag() && !GetBugContestFlag();
 }
@@ -334,7 +312,7 @@ static void CollectResponses(void)
 {
     // Keep rejected candidates in a local list too, so another object representing the
     // same combat never gets a second roll.
-    u16 seen[OBJECT_EVENTS_COUNT];
+    u32 seen[OBJECT_EVENTS_COUNT];
     u32 count = 0;
 
     for (u8 i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -346,8 +324,8 @@ static void CollectResponses(void)
             continue;
 
         u16 first = GetOriginalTrainer(offer.trainerA);
-        u16 second = offer.trainerB;
-        if (!WasTrainerDefeated(first) || (second != TRAINER_NONE && !WasTrainerDefeated(GetOriginalTrainer(second))))
+        u16 second = offer.trainerB == TRAINER_NONE ? TRAINER_NONE : GetOriginalTrainer(offer.trainerB);
+        if (!WasTrainerDefeated(first) || (second != TRAINER_NONE && !WasTrainerDefeated(second)))
         {
             UnfreezeObjectEvent(&gObjectEvents[i]);
             PlayResponse(offer.localId, sUnfought);
@@ -356,7 +334,7 @@ static void CollectResponses(void)
         if (!CanFightOffer(&offer))
             continue;
 
-        u16 key = second != TRAINER_NONE ? min(first, GetOriginalTrainer(second)) : first;
+        u32 key = (min(first, second) << 11) | max(first, second);
         u32 index;
         for (index = 0; index < count && seen[index] != key; index++)
             ;
@@ -447,7 +425,7 @@ void VsSeekerRecordVariantDefeated(u16 trainer)
     // The League uses its own flags to track the active run. A standalone replay
     // must not advance that run or cause its script to skip the original battle.
     if (trainer != TRAINER_NONE && trainer != GetOriginalTrainer(trainer)
-     && TrainerIdToRematchTableId(gRematchTable, trainer) >= 0 && GetLeagueChampionFlag(trainer) == 0)
+     && TrainerIdToRematchTableId(gRematchTable, trainer) >= 0)
         SetTrainerFlag(trainer);
 }
 

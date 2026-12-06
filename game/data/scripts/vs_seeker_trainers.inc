@@ -25,16 +25,8 @@ gVsSeekerScriptedRematches::
 	.2byte TRAINER_GRUNT_33, TRAINER_NONE | (FALSE << 15)
 	.4byte EcruteakCity_Theater_EventScript_Zuki
 	.2byte TRAINER_ZUKI, TRAINER_NONE | (FALSE << 15)
-	.4byte EverGrandeCity_ChampionsRoom_EventScript_Wallace
-	.2byte TRAINER_WALLACE, TRAINER_NONE | (FALSE << 15)
-	.4byte EverGrandeCity_DrakesRoom_EventScript_Drake
-	.2byte TRAINER_DRAKE, TRAINER_NONE | (FALSE << 15)
-	.4byte EverGrandeCity_GlaciasRoom_EventScript_Glacia
-	.2byte TRAINER_GLACIA, TRAINER_NONE | (FALSE << 15)
-	.4byte EverGrandeCity_PhoebesRoom_EventScript_Phoebe
-	.2byte TRAINER_PHOEBE, TRAINER_NONE | (FALSE << 15)
-	.4byte EverGrandeCity_SidneysRoom_EventScript_Sidney
-	.2byte TRAINER_SIDNEY, TRAINER_NONE | (FALSE << 15)
+	.4byte FourIsland_LoreleisHouse_EventScript_Lorelei
+	.2byte TRAINER_ELITE_FOUR_LORELEI, TRAINER_NONE | (FALSE << 15)
 	.4byte FuchsiaCity_Gym_EventScript_Koga
 	.2byte TRAINER_LEADER_KOGA, TRAINER_NONE | (FALSE << 15)
 	.4byte GoldenrodCity_Gym_EventScript_Whitney
@@ -51,26 +43,6 @@ gVsSeekerScriptedRematches::
 	.2byte TRAINER_RIVAL_TOTODILE_7, TRAINER_NONE | (FALSE << 15)
 	.4byte JohtoIndigoPlateau_EventScript_Silver
 	.2byte TRAINER_RIVAL_CHIKORITA_7, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_BrunosRoom_EventScript_Bruno
-	.2byte TRAINER_BRUNO_2, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_BrunosRoom_EventScript_Bruno
-	.2byte TRAINER_BRUNO_1, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_KarensRoom_EventScript_Karen
-	.2byte TRAINER_KAREN_2_JT, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_KarensRoom_EventScript_Karen
-	.2byte TRAINER_KAREN_1_JT, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_KogasRoom_EventScript_Koga
-	.2byte TRAINER_KOGA_2, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_KogasRoom_EventScript_Koga
-	.2byte TRAINER_KOGA_1, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_WillsRoom_EventScript_Lance
-	.2byte TRAINER_LANCE_2, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_WillsRoom_EventScript_Lance
-	.2byte TRAINER_LANCE_1, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_WillsRoom_EventScript_Will
-	.2byte TRAINER_WILL_2, TRAINER_NONE | (FALSE << 15)
-	.4byte JohtoPokemonLeague_WillsRoom_EventScript_Will
-	.2byte TRAINER_WILL_1, TRAINER_NONE | (FALSE << 15)
 	.4byte LilycoveCity_EventScript_Rival
 	.2byte TRAINER_MAY_LILYCOVE_TREECKO, TRAINER_NONE | (FALSE << 15)
 	.4byte LilycoveCity_EventScript_Rival
@@ -125,34 +97,6 @@ gVsSeekerScriptedRematches::
 	.2byte TRAINER_NORMAN_1, TRAINER_NONE | (FALSE << 15)
 	.4byte PewterCity_Gym_EventScript_Brock
 	.2byte TRAINER_LEADER_BROCK, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_AgathasRoom_EventScript_Agatha
-	.2byte TRAINER_ELITE_FOUR_AGATHA, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_AgathasRoom_EventScript_Agatha
-	.2byte TRAINER_ELITE_FOUR_AGATHA_2, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_BrunosRoom_EventScript_Bruno
-	.2byte TRAINER_ELITE_FOUR_BRUNO, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_BrunosRoom_EventScript_Bruno
-	.2byte TRAINER_ELITE_FOUR_BRUNO_2, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_ChampionsRoom_EventScript_EnterRoom
-	.2byte TRAINER_CHAMPION_FIRST_SQUIRTLE, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_ChampionsRoom_EventScript_EnterRoom
-	.2byte TRAINER_CHAMPION_FIRST_BULBASAUR, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_ChampionsRoom_EventScript_EnterRoom
-	.2byte TRAINER_CHAMPION_FIRST_CHARMANDER, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_ChampionsRoom_EventScript_EnterRoom
-	.2byte TRAINER_CHAMPION_REMATCH_SQUIRTLE, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_ChampionsRoom_EventScript_EnterRoom
-	.2byte TRAINER_CHAMPION_REMATCH_BULBASAUR, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_ChampionsRoom_EventScript_EnterRoom
-	.2byte TRAINER_CHAMPION_REMATCH_CHARMANDER, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_LancesRoom_EventScript_Lance
-	.2byte TRAINER_ELITE_FOUR_LANCE, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_LancesRoom_EventScript_Lance
-	.2byte TRAINER_ELITE_FOUR_LANCE_2, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_LoreleisRoom_EventScript_Lorelei
-	.2byte TRAINER_ELITE_FOUR_LORELEI, TRAINER_NONE | (FALSE << 15)
-	.4byte PokemonLeague_LoreleisRoom_EventScript_Lorelei
-	.2byte TRAINER_ELITE_FOUR_LORELEI_2, TRAINER_NONE | (FALSE << 15)
 	.4byte RadioTower1F_EventScript_Grunt
 	.2byte TRAINER_GRUNT_2, TRAINER_NONE | (FALSE << 15)
 	.4byte RadioTower1F_EventScript_JessieJames
