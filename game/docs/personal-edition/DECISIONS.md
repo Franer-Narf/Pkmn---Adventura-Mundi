@@ -1,3 +1,15 @@
+## Decisión aprobada para 4.3 — 2026-12-06
+
+La referencia salvaje es la media aritmética de los niveles válidos del equipo activo, redondeada al entero más cercano con los medios hacia arriba. Incluye Pokémon debilitados y excluye huevos, espacios vacíos, especies y entradas inválidas y Pokémon almacenados en el PC. Se ajusta la referencia a los límites evolutivos aprobados antes de sortear el nivel. Si no quedan miembros válidos se usa la alternativa segura original.
+
+| Diferencia respecto a la referencia ajustada | Probabilidad individual con todas las alternativas disponibles |
+|---|---:|
+| 0 | 2 % |
+| ±1 a ±9 | 3 % por nivel y dirección |
+| ±10 a ±20 | 2 % por nivel y dirección |
+
+Cuando los límites evolutivos eliminan alternativas, se conserva exactamente el **2 %** para la referencia y se redistribuye proporcionalmente el **98 %** entre las alternativas válidas. Si no existe ninguna alternativa válida, la referencia tiene probabilidad del **100 %**. Esta decisión sustituye la distribución del §10.3 de v3.3. Se conservan el maestro histórico, los límites evolutivos, las especies, los pesos de especie, los hábitats y las exclusiones aprobadas.
+
 ## Confirmación para 4.2 — 2026-12-06
 
 La dificultad es única. En combates abiertos de entrenadores, cada rival sortea una vez su nivel de forma independiente, entre el 85 % redondeado hacia arriba y el 115 % redondeado hacia abajo del mayor nivel válido del equipo activo. Se incluyen los debilitados. Los huevos, huecos, especies inválidas y el PC quedan fuera de la referencia. Los equipos Normal son la referencia de primera vuelta. Las variantes existentes de posliga, revanchas y simulación de líderes conservan sus rosters e IA mediante los desbloqueos originales. `VAR_DIFFICULTY` queda reservado en las partidas propias.
@@ -75,7 +87,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | O-01 | Battle Net: combinar nombres, clases y sprites existentes con equipos completos existentes; no generar individualmente los integrantes. |
 | O-02 | Partida nueva; no migración ni compatibilidad obligatoria con partidas originales de Pokémon World; compatibilidad propia cuando viable. |
 | O-03 | Dificultad única, escalado siempre activo 85–115 % del mayor nivel del equipo, excluyendo huevos/vacíos e incluyendo debilitados; IA original. La aprobación global se interpreta como aceptación de retirar también la opción de desactivar escalado. |
-| O-04 | Salvajes: media aritmética, pesos y límites originales; implementación centralizada. |
+| O-04 | Salvajes con media aritmética y límites evolutivos. La distribución vigente consta en la decisión 4.3. |
 | O-05 | Todos los entrenadores derrotados ofrecen revanchas; usar variantes progresivas originales o el equipo original, con niveles recalculados; no repetir eventos únicos. |
 | O-06 | Cuadro ligero de nombres/resultados, NPC aleatorios sin simular batallas; cargar equipo solo al combatir contra jugador. Mantener tamaños, desbloqueos, frecuencia y premios. |
 | O-07 | Chalet completamente amueblado; eliminar catálogo de muebles. Mantener bases secretas. |

@@ -363,6 +363,8 @@ WANT = [
     # FishingAcrossRegions.lua reads the rod task's step (data[0]) to reel in on the bite.
     "Task_Fishing",
     "sDexNavSearchDataPtr", "gChainFishingDexNavStreak", "EnterSafariMode",
+    # AdventuraWildScaling.lua uses existing field and event entry points.
+    "SweetScentWildEncounter", "SkyPillar_Top_EventScript_Rayquaza",
     "gScanlineEffectRegBuffers", "sBugContestStartTime", "sBugContestTimerActive",
     # PC storage screen state (src/swsh_storage_system.c): the cursor, the Pokemon or item in hand.
     "sStorage", "sCursorArea", "sCursorPosition", "sIsMonBeingMoved", "sMovingItemId",
@@ -429,6 +431,7 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
   SpecialPokemonMenu = { selected = 2056, detail = 2057 },
                                                             -- src/special_pokemon_menu.c, offsetof probe
                                                             --   with the modern CFLAGS.
+  DexNavSearch = { monLevel = 15, tileX = 18, tileY = 20 },
   BoxPokemon   = { size = 80 },
   ProtectStruct= { size = 12, palaceUnableToUseMove = 0x4000 },
   BattlePokemon= { size = 140, attack = 2, spAttack = 8, moves = 12, pp = 37, hp = 42, maxHP = 46, status1 = 80 },
@@ -458,7 +461,7 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
   PaletteFade  = { activeWord = 12 },                       -- gPaletteFade.active is bit 31 of the
                                                             --   u32 at +12 (include/palette.h)
   ObjectEvent  = { stride = 0x24, x = 0x10, y = 0x12, localId = 0x08, facing = 0x18, flags1 = 0x01,
-                   graphicsId = 0x04 },
+                   graphicsId = 0x04, encounterLevel = 0x1D, encounterCategory = 0x1B },
                                                             -- graphicsId is u16; for a follower it is
                                                             --   species + OBJ_EVENT_MON (0x4000), so the
                                                             --   species is (graphicsId & 0x8FFF)
@@ -469,7 +472,9 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
                                                             --   this bit set, so an active-only check reads it as still on the map.
                                                             -- facing: low nibble of the u16 at 0x18 (DIR_SOUTH 1 / NORTH 2 / WEST 3 / EAST 4)
   SaveBlock1   = { x = 0, y = 2, mapGroup = 4, mapNum = 5, lastHealLocation = 0x1C,
-                   coins = 0x494, registeredItem = 0x496, @SB1@ },
+                   coins = 0x494, registeredItem = 0x496, @SB1@,
+                   outbreakSpecies = 0x2F90, outbreakMapNum = 0x2F92, outbreakMapGroup = 0x2F93,
+                   outbreakLevel = 0x2F94, outbreakMoves = 0x2F98, outbreakProbability = 0x2FA1 },
                                                             -- lastHealLocation is the BASE of a
                                                             --   struct WarpData (global.h:710):
                                                             --   +0 s8 mapGroup, +1 s8 mapNum,

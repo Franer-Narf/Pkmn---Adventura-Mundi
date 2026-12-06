@@ -5,15 +5,6 @@
 #include "random.h"
 #include "trainer_scaling.h"
 
-static enum Species GetValidTrainerScaleSpecies(struct Pokemon *mon)
-{
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
-
-    if (species > SPECIES_NONE && species < NUM_SPECIES && species != SPECIES_EGG && IsSpeciesEnabled(species))
-        return species;
-    return SPECIES_NONE;
-}
-
 u32 GetTrainerLevelReference(void)
 {
     u32 reference = 0;
@@ -21,7 +12,7 @@ u32 GetTrainerLevelReference(void)
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
-        if (mon->level > reference && mon->level <= MAX_LEVEL && GetValidTrainerScaleSpecies(mon) != SPECIES_NONE)
+        if (mon->level > reference && mon->level <= MAX_LEVEL && GetValidBattlePartySpecies(mon) != SPECIES_NONE)
             reference = mon->level;
     }
     return reference;
@@ -153,7 +144,7 @@ void ScaleTrainerParty(struct Pokemon *party, u32 reference)
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
         struct Pokemon *mon = &party[slot];
-        enum Species species = GetValidTrainerScaleSpecies(mon);
+        enum Species species = GetValidBattlePartySpecies(mon);
         if (species == SPECIES_NONE)
             continue;
 
