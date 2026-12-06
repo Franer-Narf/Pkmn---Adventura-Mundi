@@ -1,880 +1,490 @@
 #include "global.h"
-#include "task.h"
-#include "event_object_movement.h"
-#include "item_use.h"
-#include "event_scripts.h"
-#include "event_data.h"
-#include "script.h"
-#include "event_object_lock.h"
-#include "field_specials.h"
-#include "item.h"
-#include "item_menu.h"
-#include "field_effect.h"
-#include "script_movement.h"
 #include "battle.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "battle_setup.h"
-#include "random.h"
+#include "bug_contest.h"
+#include "data.h"
+#include "event_data.h"
+#include "event_object_lock.h"
+#include "event_object_movement.h"
+#include "event_scripts.h"
+#include "field_effect.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
-#include "vs_seeker.h"
-#include "regions.h"
+#include "item.h"
+#include "item_menu.h"
+#include "item_use.h"
+#include "link.h"
 #include "menu.h"
-#include "string_util.h"
-#include "tv.h"
-#include "malloc.h"
-#include "field_screen_effect.h"
-#include "gym_leader_rematch.h"
+#include "random.h"
+#include "regions.h"
+#include "safari_zone.h"
+#include "script.h"
+#include "script_movement.h"
 #include "sound.h"
+#include "string_util.h"
+#include "task.h"
+#include "trainer_hill.h"
+#include "vs_seeker.h"
+#include "constants/battle_setup.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
-#include "constants/items.h"
-#include "constants/maps.h"
-#include "constants/songs.h"
-#include "constants/script_commands.h"
-#include "constants/trainer_types.h"
 #include "constants/field_effects.h"
 #include "constants/region_flags.h"
+#include "constants/script_commands.h"
+#include "constants/songs.h"
 
-// Documentation for the Vs. Seeker can be found in docs/tutorials/vs_seeker.md.
+#define DOUBLE_REMATCH (1 << 15)
 
-enum
-{
-   VSSEEKER_NOT_CHARGED,
-   VSSEEKER_NO_ONE_IN_RANGE,
-   VSSEEKER_CAN_USE,
-};
-
-typedef enum
-{
-    VSSEEKER_SINGLE_RESP_RAND,
-    VSSEEKER_SINGLE_RESP_NO,
-    VSSEEKER_SINGLE_RESP_YES
-} VsSeekerSingleRespCode;
-
-typedef enum
-{
-    VSSEEKER_RESPONSE_NO_RESPONSE,
-    VSSEEKER_RESPONSE_UNFOUGHT_TRAINERS,
-    VSSEEKER_RESPONSE_FOUND_REMATCHES
-} VsSeekerResponseCode;
-
-struct VsSeekerTrainerInfo
+struct ScriptedRematch
 {
     const u8 *script;
-    u16 trainerIdx;
-    u8 localId;
-    u8 objectEventId;
-    s16 xCoord;
-    s16 yCoord;
-    u16 graphicsId; // ObjectEventTemplate.graphicsId is u16; FRLG gfx ids exceed 255
+    u16 trainerA;
+    u16 trainerBAndFormat;
 };
 
-struct VsSeekerStruct
+struct RematchOffer
 {
-    struct VsSeekerTrainerInfo trainerInfo[OBJECT_EVENTS_COUNT];
-    u8 trainerIdxArray[OBJECT_EVENTS_COUNT];
-    u8 runningBehaviourEtcArray[OBJECT_EVENTS_COUNT];
-    u8 numRematchableTrainers;
+    u32 trainerA:11;
+    u32 trainerB:11;
+    u32 localId:8;
+    u32 doubles:1;
 };
 
-#define END_TRAINER_INFO 0xFF
-// static declarations
-static EWRAM_DATA struct VsSeekerStruct *sVsSeeker = NULL;
+STATIC_ASSERT(TRAINERS_COUNT <= (1 << 11), TrainersMustFitInRematchOffer);
+STATIC_ASSERT(sizeof(struct RematchOffer) == 4, RematchOfferMustStayCompact);
 
-static void VsSeekerResetInBagStepCounter(void);
-static void VsSeekerResetChargingStepCounter(void);
-static void Task_ResetObjectsRematchWantedState(u8 taskId);
-static void ResetMovementOfRematchableTrainers(void);
-static void Task_VsSeekerFrameCountdown(u8 taskId);
-static void Task_VsSeeker_PlaySoundAndGetResponseCode(u8 taskId);
-static void GatherNearbyTrainerInfo(void);
-static void Task_VsSeeker_ShowResponseToPlayer(u8 taskId);
-static bool8 CanUseVsSeeker(void);
-static u8 GetVsSeekerResponseInArea(void);
-#if FREE_MATCH_CALL == FALSE
-static u8 GetResponseMovementTypeFromTrainerGraphicsId(u16 graphicsId);
-#endif //FREE_MATCH_CALL
-static u16 GetTrainerFlagFromScript(const u8 * script);
-static void ClearAllTrainerRematchStates(void);
-#if FREE_MATCH_CALL == FALSE
-static bool8 IsTrainerVisibleOnScreen(struct VsSeekerTrainerInfo * trainerInfo);
-static bool32 HasFightableTrainers(void);
-static void StartTrainerObjectMovementScript(struct VsSeekerTrainerInfo * trainerInfo, const u8 * script);
-#endif //FREE_MATCH_CALL
-static void StartAllRespondantIdleMovements(void);
-static bool8 ObjectEventIdIsSane(u8 objectEventId);
-static u8 GetRandomFaceDirectionMovementType();
+extern const struct ScriptedRematch gVsSeekerScriptedRematches[];
 
-static const u8 sMovementScript_Wait48[] = {
+static EWRAM_DATA struct RematchOffer sOffers[OBJECT_EVENTS_COUNT];
+static EWRAM_DATA u8 sOfferCount;
+static EWRAM_DATA u16 sOfferMap;
+
+static const u8 sWaitForResponses[] = {
     MOVEMENT_ACTION_DELAY_16,
     MOVEMENT_ACTION_DELAY_16,
     MOVEMENT_ACTION_DELAY_16,
     MOVEMENT_ACTION_STEP_END
 };
+static const u8 sAccept[] = {MOVEMENT_ACTION_EMOTE_DOUBLE_EXCL_MARK, MOVEMENT_ACTION_STEP_END};
+static const u8 sDecline[] = {MOVEMENT_ACTION_EMOTE_X, MOVEMENT_ACTION_STEP_END};
+static const u8 sUnfought[] = {MOVEMENT_ACTION_EMOTE_EXCLAMATION_MARK, MOVEMENT_ACTION_STEP_END};
 
-static const u8 sMovementScript_TrainerUnfought[] = {
-    MOVEMENT_ACTION_EMOTE_EXCLAMATION_MARK,
-    MOVEMENT_ACTION_STEP_END
-};
-
-static const u8 sMovementScript_TrainerUnknown[] = {
-    MOVEMENT_ACTION_EMOTE_QUESTION_MARK,
-    MOVEMENT_ACTION_STEP_END
-};
-
-static const u8 sMovementScript_TrainerNoRematch[] = {
-    MOVEMENT_ACTION_EMOTE_X,
-    MOVEMENT_ACTION_STEP_END
-};
-
-static const u8 sMovementScript_TrainerRematch[] = {
-    MOVEMENT_ACTION_WALK_IN_PLACE_FASTER_DOWN,
-    MOVEMENT_ACTION_EMOTE_DOUBLE_EXCL_MARK,
-    MOVEMENT_ACTION_STEP_END
-};
-
-static const u8 sFaceDirectionMovementTypeByFacingDirection[] = {
-    MOVEMENT_TYPE_FACE_DOWN,
-    MOVEMENT_TYPE_FACE_DOWN,
-    MOVEMENT_TYPE_FACE_UP,
-    MOVEMENT_TYPE_FACE_LEFT,
-    MOVEMENT_TYPE_FACE_RIGHT
-};
-
-void VsSeekerFreezeObjectsAfterChargeComplete(void)
+static bool32 ValidTrainer(u32 trainer)
 {
-    CreateTask(Task_ResetObjectsRematchWantedState, 80);
+    return trainer != TRAINER_NONE && trainer < TRAINERS_COUNT && GetTrainerPartySizeFromId(trainer) != 0;
 }
 
-#define tIsPlayerFrozen data[0]
-#define tAreObjectsFrozen data[1]
-
-static void Task_ResetObjectsRematchWantedState(u8 taskId)
+static u16 GetLeagueChampionFlag(u16 trainer)
 {
-    struct Task *task = &gTasks[taskId];
-    u32 i;
+    if ((trainer >= TRAINER_SIDNEY && trainer <= TRAINER_DRAKE) || trainer == TRAINER_WALLACE)
+        return FLAG_HOENN_CHAMPION;
+    if (trainer >= TRAINER_WILL_1 && trainer <= TRAINER_LANCE_2)
+        return FLAG_JOHTO_CHAMPION;
+    if ((trainer >= TRAINER_ELITE_FOUR_LORELEI && trainer <= TRAINER_ELITE_FOUR_LANCE)
+     || (trainer >= TRAINER_CHAMPION_FIRST_SQUIRTLE && trainer <= TRAINER_CHAMPION_FIRST_CHARMANDER)
+     || (trainer >= TRAINER_ELITE_FOUR_LORELEI_2 && trainer <= TRAINER_CHAMPION_REMATCH_CHARMANDER))
+        return FLAG_KANTO_CHAMPION;
+    return 0;
+}
 
-    if ((!task->tIsPlayerFrozen) && IsPlayerStandingStill())
+static bool32 WasTrainerDefeated(u16 trainer)
+{
+    u16 flag = GetLeagueChampionFlag(trainer);
+    return HasTrainerBeenFought(trainer) || (flag != 0 && FlagGet(flag));
+}
+
+static bool32 IsPreferredLeagueTeam(u16 trainer)
+{
+    u16 flag = GetLeagueChampionFlag(trainer);
+    if (flag == 0 || !FlagGet(flag))
+        return FALSE;
+    if (flag == FLAG_JOHTO_CHAMPION)
+        return (trainer - TRAINER_WILL_1) % 2 == 1;
+    if (flag == FLAG_KANTO_CHAMPION)
     {
-        PlayerFreeze();
-        task->tIsPlayerFrozen = TRUE;
+        if (trainer >= TRAINER_CHAMPION_REMATCH_SQUIRTLE)
+            return trainer == TRAINER_CHAMPION_REMATCH_CHARMANDER - min(VarGet(VAR_STARTER_MON_FRLG), 2);
+        return trainer >= TRAINER_ELITE_FOUR_LORELEI_2;
+    }
+    return TRUE;
+}
+
+static bool32 ResolveTrainer(const u8 *script, struct RematchOffer *offer)
+{
+    if (script == NULL)
+        return FALSE;
+
+    if (*script == SCR_OP_TRAINERBATTLE)
+    {
+        const TrainerBattleParameter *battle = (const TrainerBattleParameter *)(script + 1);
+        offer->trainerA = battle->params.opponentA;
+        offer->trainerB = battle->params.opponentB;
+        offer->doubles = battle->params.isDoubleBattle || battle->params.mode == TRAINER_BATTLE_REMATCH_DOUBLE;
+        return ValidTrainer(offer->trainerA);
     }
 
-    if (!task->tAreObjectsFrozen)
+    // Only the original battle arguments are read. Never run dialogue or story code to
+    // identify a trainer: branches may already be past the original battle on this save.
+    struct RematchOffer first = *offer;
+    bool32 foundDefeated = FALSE;
+    for (const struct ScriptedRematch *entry = gVsSeekerScriptedRematches; entry->script != NULL; entry++)
     {
-        for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+        if (entry->script == script && ValidTrainer(entry->trainerA))
         {
-            if (!ObjectEventIdIsSane(i))
-                continue;
-
-            if (gObjectEvents[i].singleMovementActive)
-                return;
-
-            FreezeObjectEvent(&gObjectEvents[i]);
+            offer->trainerA = entry->trainerA;
+            offer->trainerB = entry->trainerBAndFormat & ~DOUBLE_REMATCH;
+            offer->doubles = (entry->trainerBAndFormat & DOUBLE_REMATCH) != 0;
+            if (IsPreferredLeagueTeam(entry->trainerA))
+                return TRUE;
+            if (WasTrainerDefeated(entry->trainerA)
+             && (offer->trainerB == TRAINER_NONE || WasTrainerDefeated(offer->trainerB)))
+            {
+                if (GetLeagueChampionFlag(entry->trainerA) == 0)
+                    return TRUE;
+                if (!foundDefeated)
+                {
+                    first = *offer;
+                    foundDefeated = TRUE;
+                }
+            }
         }
     }
-
-    task->tAreObjectsFrozen = TRUE;
-    if (task->tIsPlayerFrozen)
-    {
-        DestroyTask(taskId);
-        StopPlayerAvatar();
-        ScriptContext_Enable();
-    }
-}
-#undef tIsPlayerFrozen
-#undef tAreObjectsFrozen
-
-u16 VsSeekerConvertLocalIdToTableId(u16 localId)
-{
-    u32 localIdIndex = 0;
-    u32 trainerId = 0;
-
-    for (localIdIndex = 0; localIdIndex < OBJECT_EVENTS_COUNT ; localIdIndex++)
-    {
-        if (sVsSeeker->trainerInfo[localIdIndex].localId == localId)
-        {
-            trainerId = sVsSeeker->trainerInfo[localIdIndex].trainerIdx;
-            return TrainerIdToRematchTableId(gRematchTable,trainerId);
-        }
-    }
-    return -1;
+    if (foundDefeated)
+        *offer = first;
+    return ValidTrainer(offer->trainerA);
 }
 
-void VsSeekerResetObjectMovementAfterChargeComplete(void)
+static u16 GetOriginalTrainer(u16 trainer)
 {
-    struct ObjectEventTemplate * templates = gSaveBlock1Ptr->objectEventTemplates;
-    u32 i;
-    u32 movementType;
-    u8 objEventId;
-    struct ObjectEvent * objectEvent;
+    // The same interviewers rotate through six original rosters and three routes.
+    if (trainer >= TRAINER_GABBY_AND_TY_1 && trainer <= TRAINER_GABBY_AND_TY_6)
+        return TRAINER_GABBY_AND_TY_1;
 
-    for (i = 0; i < gMapHeader.events->objectEventCount; i++)
+    s32 family = TrainerIdToRematchTableId(gRematchTable, trainer);
+    return family >= 0 ? gRematchTable[family].trainerIds[0] : trainer;
+}
+
+static u32 CountRegionBadges(enum Region region)
+{
+    u32 badges = 0;
+    for (u32 i = 0; i < NUM_BADGES; i++)
+        badges += HasBadge(region, i) != FALSE;
+    return badges;
+}
+
+u16 GetRematchTrainerIdVSSeeker(u16 trainer)
+{
+    s32 family = FirstBattleTrainerIdToRematchTableId(gRematchTable, GetOriginalTrainer(trainer));
+    if (family < 0)
+        return trainer;
+
+    const u16 *teams = gRematchTable[family].trainerIds;
+    u32 unlocked = REMATCHES_COUNT - 1;
+    if (family >= REMATCH_KANTO_START)
     {
-        if (templates[i].trainerType != TRAINER_TYPE_NORMAL
-        && templates[i].trainerType != TRAINER_TYPE_BURIED)
-            continue;
-
-        if (templates[i].movementType != MOVEMENT_TYPE_ROTATE_CLOCKWISE)
-            continue;
-
-        movementType = GetRandomFaceDirectionMovementType();
-        TryGetObjectEventIdByLocalIdAndMap(templates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
-        objectEvent = &gObjectEvents[objEventId];
-
-        if (!ObjectEventIdIsSane(objEventId))
-            continue;
-
-        SetTrainerMovementType(objectEvent, movementType);
-        templates[i].movementType = movementType;
+        u32 badges = CountRegionBadges(REGION_KANTO);
+        unlocked = (badges >= 3) + (badges >= 5) + (badges >= 7) + (FlagGet(FLAG_KANTO_CHAMPION) != FALSE);
     }
+    else if (family < REMATCH_SPECIAL_TRAINER_START && CountRegionBadges(REGION_HOENN) < OW_REMATCH_BADGE_COUNT)
+        unlocked = 0;
+    else if (family >= REMATCH_SPECIAL_TRAINER_START && family < REMATCH_ELITE_FOUR_ENTRIES)
+    {
+        if (!FlagGet(FLAG_HOENN_CHAMPION) || (family == REMATCH_WATTSON && !FlagGet(FLAG_WATTSON_REMATCH_AVAILABLE)))
+            unlocked = 0;
+        else if (!FlagGet(FLAG_WATTSON_REMATCH_AVAILABLE))
+            unlocked = 1;
+    }
+    else if (family == REMATCH_WALLY_VR && !FlagGet(FLAG_DEFEATED_WALLY_VICTORY_ROAD))
+        unlocked = 0;
+
+    u16 team = teams[0];
+    for (u32 i = 1; i <= unlocked && ValidTrainer(teams[i]); i++)
+    {
+        if (!HasTrainerBeenFought(team))
+            break;
+        team = teams[i];
+    }
+    return team;
+}
+
+bool32 IsVsSeekerEnabled(void)
+{
+    return I_VS_SEEKER_CHARGING != 0 && CheckBagHasItem(ITEM_VS_SEEKER, 1);
+}
+
+void InitVsSeekerCharge(void)
+{
+#if FREE_MATCH_CALL == FALSE
+    gSaveBlock1Ptr->trainerRematchStepCounter = VSSEEKER_RECHARGE_STEPS;
+#endif
+}
+
+static u32 GetCharge(void)
+{
+#if FREE_MATCH_CALL == FALSE
+    return (u8)gSaveBlock1Ptr->trainerRematchStepCounter;
+#else
+    return 0;
+#endif
+}
+
+void ClearVsSeekerOffers(void)
+{
+    sOfferCount = 0;
 }
 
 bool8 UpdateVsSeekerStepCounter(void)
 {
 #if FREE_MATCH_CALL == FALSE
-    u8 x = 0;
-
-    if (!I_VS_SEEKER_CHARGING) return FALSE;
-
-    // Kanto-only ticker: outside the FRLG maps the Match Call ticker owns the low
-    // byte (IncrementRematchStepCounter) and the seeker's recharge simply pauses.
-    if (GetCurrentRegion() != REGION_KANTO) return FALSE;
-
-    if (CheckBagHasItem(ITEM_VS_SEEKER, 1))
+    u32 charge = GetCharge();
+    if (charge != VSSEEKER_RECHARGE_STEPS && IsVsSeekerEnabled())
     {
-        if ((gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF) < VSSEEKER_RECHARGE_STEPS)
-            gSaveBlock1Ptr->trainerRematchStepCounter++;
-    }
-
-    if (FlagGet(I_VS_SEEKER_CHARGING))
-    {
-        if (((gSaveBlock1Ptr->trainerRematchStepCounter >> 8) & 0xFF) < VSSEEKER_RECHARGE_STEPS)
+        gSaveBlock1Ptr->trainerRematchStepCounter = min(charge + 1, VSSEEKER_RECHARGE_STEPS);
+        if (charge < VSSEEKER_RECHARGE_STEPS && charge + 1 == VSSEEKER_RECHARGE_STEPS)
         {
-            x = (((gSaveBlock1Ptr->trainerRematchStepCounter >> 8) & 0xFF) + 1);
-            gSaveBlock1Ptr->trainerRematchStepCounter = (gSaveBlock1Ptr->trainerRematchStepCounter & 0xFF) | (x << 8);
-        }
-        if (((gSaveBlock1Ptr->trainerRematchStepCounter >> 8) & 0xFF) == VSSEEKER_RECHARGE_STEPS)
-        {
-            FlagClear(I_VS_SEEKER_CHARGING);
-            VsSeekerResetChargingStepCounter();
-            ClearAllTrainerRematchStates();
+            ClearVsSeekerOffers();
             return TRUE;
         }
     }
-#endif //FREE_MATCH_CALL
-
+#endif
     return FALSE;
 }
 
 void MapResetTrainerRematches(u16 mapGroup, u16 mapNum)
 {
-    if (!I_VS_SEEKER_CHARGING) return;
-
-    FlagClear(I_VS_SEEKER_CHARGING);
-    VsSeekerResetChargingStepCounter();
-    ClearAllTrainerRematchStates();
-    ResetMovementOfRematchableTrainers();
+    if (((mapGroup << 8) | mapNum) != sOfferMap)
+        ClearVsSeekerOffers();
 }
 
-static void ResetMovementOfRematchableTrainers(void)
+bool32 IsValidLocationForVsSeeker(void)
 {
-    u32 i;
-    u8 movementType = 0;
+    return I_VS_SEEKER_CHARGING != 0 && !InUnionRoom() && !InTrainerHillChallenge()
+        && !InBattlePike() && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE
+        && !GetSafariZoneFlag() && !GetBugContestFlag();
+}
 
-    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+static bool32 OnScreen(const struct ObjectEvent *object)
+{
+    if (!object->active || object->isPlayer || object->invisible || object->offScreen
+     || object->mapGroup != gSaveBlock1Ptr->location.mapGroup || object->mapNum != gSaveBlock1Ptr->location.mapNum
+     || object->spriteId >= MAX_SPRITES)
+        return FALSE;
+
+    s16 x, y;
+    PlayerGetDestCoords(&x, &y);
+    return abs(x - object->currentCoords.x) <= 7 && abs(y - object->currentCoords.y) <= 5
+        && gSprites[object->spriteId].inUse && !gSprites[object->spriteId].invisible
+        && gSprites[object->spriteId].data[0] == object - gObjectEvents;
+}
+
+static const struct RematchOffer *FindOffer(u32 localId)
+{
+    for (u32 i = 0; i < sOfferCount; i++)
+        if (sOffers[i].localId == localId)
+            return &sOffers[i];
+    return NULL;
+}
+
+bool32 VsSeekerHasTrainerOffer(u16 trainer)
+{
+    if (trainer == TRAINER_NONE || sOfferCount == 0)
+        return FALSE;
+
+    trainer = GetOriginalTrainer(trainer);
+    for (u32 i = 0; i < sOfferCount; i++)
     {
-        struct ObjectEvent * objectEvent = &gObjectEvents[i];
-        if (objectEvent->movementType != MOVEMENT_TYPE_ROTATE_CLOCKWISE)
+        if (GetOriginalTrainer(sOffers[i].trainerA) == trainer
+         || GetOriginalTrainer(sOffers[i].trainerB) == trainer)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 CanFightOffer(const struct RematchOffer *offer)
+{
+    u32 usable = 0;
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+        if (mon->hp != 0 && GetValidBattlePartySpecies(mon) != SPECIES_NONE)
+            usable++;
+    }
+    bool32 doubles = offer->doubles || offer->trainerB != TRAINER_NONE
+        || GetTrainerBattleType(GetRematchTrainerIdVSSeeker(offer->trainerA)) == TRAINER_BATTLE_TYPE_DOUBLES;
+    return usable >= (doubles ? 2 : 1);
+}
+
+static void PlayResponse(u8 localId, const u8 *movement)
+{
+    ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum,
+                                             gSaveBlock1Ptr->location.mapGroup, movement);
+}
+
+#if !TESTING
+static
+#endif
+bool32 RollVsSeekerResponse(void)
+{
+    return Random() & 1;
+}
+
+static void CollectResponses(void)
+{
+    // Keep rejected candidates in a local list too, so another object representing the
+    // same combat never gets a second roll.
+    u16 seen[OBJECT_EVENTS_COUNT];
+    u32 count = 0;
+
+    for (u8 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        const struct ObjectEvent *object = &gObjectEvents[i];
+        struct RematchOffer offer = {.localId = object->localId};
+
+        if (!OnScreen(object) || !ResolveTrainer(GetObjectEventScriptPointerByObjectEventId(i), &offer))
             continue;
 
-        movementType = GetRandomFaceDirectionMovementType();
-
-        if (!objectEvent->active || gSprites[objectEvent->spriteId].data[0] != i)
+        u16 first = GetOriginalTrainer(offer.trainerA);
+        u16 second = offer.trainerB;
+        if (!WasTrainerDefeated(first) || (second != TRAINER_NONE && !WasTrainerDefeated(GetOriginalTrainer(second))))
+        {
+            UnfreezeObjectEvent(&gObjectEvents[i]);
+            PlayResponse(offer.localId, sUnfought);
+            continue;
+        }
+        if (!CanFightOffer(&offer))
             continue;
 
-        gSprites[objectEvent->spriteId].x2 = 0;
-        gSprites[objectEvent->spriteId].y2 = 0;
-        SetTrainerMovementType(objectEvent, movementType);
+        u16 key = second != TRAINER_NONE ? min(first, GetOriginalTrainer(second)) : first;
+        u32 index;
+        for (index = 0; index < count && seen[index] != key; index++)
+            ;
+        if (index != count)
+            continue;
+        seen[count++] = key;
+        UnfreezeObjectEvent(&gObjectEvents[i]);
+
+        if (RollVsSeekerResponse())
+        {
+            sOffers[sOfferCount++] = offer;
+            PlayResponse(offer.localId, sAccept);
+        }
+        else
+        {
+            PlayResponse(offer.localId, sDecline);
+        }
     }
 }
 
-static void VsSeekerResetInBagStepCounter(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    gSaveBlock1Ptr->trainerRematchStepCounter &= 0xFF00;
-#endif //FREE_MATCH_CALL
-}
-
-static void VsSeekerResetChargingStepCounter(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    gSaveBlock1Ptr->trainerRematchStepCounter &= 0x00FF;
-#endif //FREE_MATCH_CALL
-}
-
-#define tCountdown      data[0]
-#define tBeepDelay      data[1]
-#define tNumBeeps       data[2]
-#define tResponseCode   data[3]
-
-void Task_InitVsSeekerAndCheckForTrainersOnScreen(u8 taskId)
-{
-    u32 i;
-    u32 respval;
-
-    if (!I_VS_SEEKER_CHARGING) return;
-
-    for (i = 0; i < 16; i++)
-        gTasks[taskId].data[i] = 0;
-
-    // The VS Seeker is a Kanto (FRLG) mechanic; Hoenn/Johto keep Match Call. Outside
-    // Kanto the item politely reports no trainers rather than writing offer state
-    // into the Hoenn Match Call slots.
-    if (GetCurrentRegion() != REGION_KANTO)
-    {
-        DisplayItemMessageOnField(taskId, VSSeeker_Text_NoTrainersWithinRange, Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker);
-        return;
-    }
-
-    sVsSeeker = AllocZeroed(sizeof(struct VsSeekerStruct));
-    GatherNearbyTrainerInfo();
-    respval = CanUseVsSeeker();
-    if (respval == VSSEEKER_NOT_CHARGED)
-    {
-        Free(sVsSeeker);
-        DisplayItemMessageOnField(taskId, VSSeeker_Text_BatteryNotChargedNeedXSteps, Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker);
-    }
-    else if (respval == VSSEEKER_NO_ONE_IN_RANGE)
-    {
-        Free(sVsSeeker);
-        DisplayItemMessageOnField(taskId, VSSeeker_Text_NoTrainersWithinRange, Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker);
-    }
-    else if (respval == VSSEEKER_CAN_USE)
-    {
-        FieldEffectStart(FLDEFF_USE_VS_SEEKER);
-        gTasks[taskId].func = Task_VsSeekerFrameCountdown;
-        gTasks[taskId].tCountdown = 15;
-    }
-}
-
-
-
-static void Task_VsSeekerFrameCountdown(u8 taskId)
-{
-    if (--gTasks[taskId].tCountdown == 0)
-    {
-        gTasks[taskId].func = Task_VsSeeker_PlaySoundAndGetResponseCode;
-        gTasks[taskId].tBeepDelay = 16;
-    }
-}
-
-static void Task_VsSeeker_PlaySoundAndGetResponseCode(u8 taskId)
-{
-    s16 * data = gTasks[taskId].data;
-
-    if (tNumBeeps != 2 && --tBeepDelay == 0)
-    {
-        PlaySE(SE_CONTEST_MONS_TURN);
-        tBeepDelay = 11;
-        tNumBeeps++;
-    }
-
-    if (!FieldEffectActiveListContains(FLDEFF_USE_VS_SEEKER))
-    {
-        VsSeekerResetInBagStepCounter();
-        tResponseCode = GetVsSeekerResponseInArea();
-        ScriptMovement_StartObjectMovementScript(LOCALID_PLAYER, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, sMovementScript_Wait48);
-        gTasks[taskId].func = Task_VsSeeker_ShowResponseToPlayer;
-    }
-}
-
-static void Task_VsSeeker_ShowResponseToPlayer(u8 taskId)
+static void Task_ShowVsSeekerResponses(u8 taskId)
 {
     if (!ScriptMovement_IsObjectMovementFinished(LOCALID_PLAYER, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup))
         return;
 
-    if (gTasks[taskId].tResponseCode == VSSEEKER_RESPONSE_NO_RESPONSE)
+    if (sOfferCount == 0)
     {
         DisplayItemMessageOnField(taskId, VSSeeker_Text_TrainersNotReady, Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker);
     }
     else
     {
-        if (gTasks[taskId].tResponseCode == VSSEEKER_RESPONSE_FOUND_REMATCHES)
-            StartAllRespondantIdleMovements();
-
         ClearDialogWindowAndFrame(0, TRUE);
         ScriptUnfreezeObjectEvents();
         UnlockPlayerFieldControls();
         DestroyTask(taskId);
     }
-    Free(sVsSeeker);
 }
 
-#undef tCountdown
-#undef tBeepDelay
-#undef tNumBeeps
-#undef tResponseCode
-
-static void GatherNearbyTrainerInfo(void)
+static void Task_PollVsSeekerEffect(u8 taskId)
 {
-    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
-    u8 objectEventId = 0;
-    u8 vsSeekerObjectIdx = 0;
-    s32 objectEventIdx;
+    if (++gTasks[taskId].data[0] == 31 || gTasks[taskId].data[0] == 42)
+        PlaySE(SE_CONTEST_MONS_TURN);
 
-    for (objectEventIdx = 0; objectEventIdx < gMapHeader.events->objectEventCount; objectEventIdx++)
-    {
-        u16 trainerIdx = GetTrainerFlagFromScript(templates[objectEventIdx].script);
-        if (trainerIdx == TRAINER_NONE && (!I_SHOW_NO_ID_TRAINER || templates[objectEventIdx].trainerType == TRAINER_TYPE_NONE))
-            continue;
-        if (trainerIdx == TRAINER_NONE && templates[objectEventIdx].trainerType != TRAINER_TYPE_NONE)
-            DebugPrintf("Object event with local id %d is not TRAINER_TYPE_NONE but doesn't have a visible trainerID", templates[objectEventIdx].localId);
-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].script = templates[objectEventIdx].script;
-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].trainerIdx = trainerIdx;
-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].localId = templates[objectEventIdx].localId;
-        TryGetObjectEventIdByLocalIdAndMap(templates[objectEventIdx].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId);
-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].objectEventId = objectEventId;
-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].xCoord = gObjectEvents[objectEventId].currentCoords.x - MAP_OFFSET;
-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].yCoord = gObjectEvents[objectEventId].currentCoords.y - MAP_OFFSET;
-        sVsSeeker->trainerInfo[vsSeekerObjectIdx].graphicsId = templates[objectEventIdx].graphicsId;
-        vsSeekerObjectIdx++;
-    }
-    sVsSeeker->trainerInfo[vsSeekerObjectIdx].localId = END_TRAINER_INFO;
-}
-
-static u8 CanUseVsSeeker(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    // Match Call counts the same byte to 255 outside Kanto, so anything past the
-    // recharge mark is a full charge.
-    u8 vsSeekerChargeSteps = gSaveBlock1Ptr->trainerRematchStepCounter;
-
-    if ((vsSeekerChargeSteps >= VSSEEKER_RECHARGE_STEPS) && !HasFightableTrainers())
-        return VSSEEKER_NO_ONE_IN_RANGE;
-
-    if (vsSeekerChargeSteps >= VSSEEKER_RECHARGE_STEPS)
-        return VSSEEKER_CAN_USE;
-
-    ConvertIntToDecimalStringN(gStringVar1, (VSSEEKER_RECHARGE_STEPS - vsSeekerChargeSteps), STR_CONV_MODE_LEFT_ALIGN, 3);
-    return VSSEEKER_NOT_CHARGED;
-#else
-    return VSSEEKER_NO_ONE_IN_RANGE;
-#endif //FREE_MATCH_CALL
-}
-
-static u8 GetVsSeekerResponseInArea(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    u32 trainerIdx, rematchTrainerIdx;
-    s32 vsSeekerIdx = 0;
-    bool32 trainerHasNotYetBeenFought = FALSE;
-    bool32 trainerWantsRematch = FALSE;
-    for (vsSeekerIdx = 0; sVsSeeker->trainerInfo[vsSeekerIdx].localId != END_TRAINER_INFO; vsSeekerIdx++)
-    {
-        if (!IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[vsSeekerIdx]))
-            continue;
-
-        trainerIdx = sVsSeeker->trainerInfo[vsSeekerIdx].trainerIdx;
-        if (trainerIdx == TRAINER_NONE)
-        {
-            StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerUnknown);
-            continue;
-        }
-
-        if (!HasTrainerBeenFought(trainerIdx))
-        {
-            StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerUnfought);
-            trainerHasNotYetBeenFought = TRUE;
-            continue;
-        }
-
-        rematchTrainerIdx = GetRematchTrainerIdVSSeeker(trainerIdx);
-        if (rematchTrainerIdx == 0)
-        {
-            StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerNoRematch);
-            continue;
-        }
-
-        SetTrainerRematchState(VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[vsSeekerIdx].localId), rematchTrainerIdx);
-        ShiftStillObjectEventCoords(&gObjectEvents[sVsSeeker->trainerInfo[vsSeekerIdx].objectEventId]);
-        StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerRematch);
-        sVsSeeker->trainerIdxArray[sVsSeeker->numRematchableTrainers] = vsSeekerIdx;
-        sVsSeeker->runningBehaviourEtcArray[sVsSeeker->numRematchableTrainers] = GetResponseMovementTypeFromTrainerGraphicsId(sVsSeeker->trainerInfo[vsSeekerIdx].graphicsId);
-        sVsSeeker->numRematchableTrainers++;
-        trainerWantsRematch = TRUE;
-    }
-
-    if (trainerWantsRematch)
-    {
-        PlaySE(SE_PIN);
-        FlagSet(I_VS_SEEKER_CHARGING);
-        VsSeekerResetChargingStepCounter();
-        return VSSEEKER_RESPONSE_FOUND_REMATCHES;
-    }
-
-    if (trainerHasNotYetBeenFought)
-        return VSSEEKER_RESPONSE_UNFOUGHT_TRAINERS;
-#endif //FREE_MATCH_CALL
-
-    return VSSEEKER_RESPONSE_NO_RESPONSE;
-}
-
-static bool32 ShouldChangeMovementForTrainerType(u32 trainerType)
-{
-    if (trainerType == TRAINER_TYPE_NORMAL)
-        return TRUE;
-    return (trainerType == TRAINER_TYPE_BURIED);
-}
-
-void ClearRematchMovementByTrainerId(void)
-{
-    s32 i;
-    u8 objEventId = 0;
-    struct ObjectEventTemplate *objectEventTemplates = gSaveBlock1Ptr->objectEventTemplates;
-    struct ObjectEvent *objectEvent;
-
-    int vsSeekerDataIdx = TrainerIdToRematchTableId(gRematchTable, TRAINER_BATTLE_PARAM.opponentA);
-
-    if (!I_VS_SEEKER_CHARGING) return;
-
-    if (vsSeekerDataIdx == -1)
+    if (FieldEffectActiveListContains(FLDEFF_USE_VS_SEEKER))
         return;
 
-    for (i = 0; i < gMapHeader.events->objectEventCount; i++)
+    CollectResponses();
+    if (sOfferCount != 0)
+        PlaySE(SE_PIN);
+    PlayResponse(LOCALID_PLAYER, sWaitForResponses);
+    gTasks[taskId].func = Task_ShowVsSeekerResponses;
+}
+
+void Task_InitVsSeekerAndCheckForTrainersOnScreen(u8 taskId)
+{
+    u32 charge = GetCharge();
+    if (charge < VSSEEKER_RECHARGE_STEPS)
     {
-        if (!ShouldChangeMovementForTrainerType(objectEventTemplates[i].trainerType)
-        || vsSeekerDataIdx != TrainerIdToRematchTableId(gRematchTable, GetTrainerFlagFromScript(objectEventTemplates[i].script)))
-            continue;
-
-        TryGetObjectEventIdByLocalIdAndMap(objectEventTemplates[i].localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objEventId);
-        objectEvent = &gObjectEvents[objEventId];
-        TryOverrideTemplateCoordsForObjectEvent(objectEvent, sFaceDirectionMovementTypeByFacingDirection[objectEvent->facingDirection]);
-
-        if (gSelectedObjectEvent == objEventId)
-            objectEvent->movementType = sFaceDirectionMovementTypeByFacingDirection[objectEvent->facingDirection];
-        else
-            objectEvent->movementType = MOVEMENT_TYPE_FACE_DOWN;
+        ConvertIntToDecimalStringN(gStringVar1, VSSEEKER_RECHARGE_STEPS - charge, STR_CONV_MODE_LEFT_ALIGN, 3);
+        DisplayItemMessageOnField(taskId, VSSeeker_Text_BatteryNotChargedNeedXSteps, Task_ItemUse_CloseMessageBoxAndReturnToField_VsSeeker);
+        return;
     }
-}
-
-static u32 GetGameProgressFlags()
-{
-    // Merged-campaign stage curve. The vanilla port counted 4 Hoenn story flags,
-    // which pins every Kanto-first save at stage 0; instead mirror FRLG's pacing
-    // gates (Celadon / Fuchsia / game clear / post-game) with Kanto-side milestones:
-    // 3, 5 and 7 Kanto badges, then the Kanto championship. The result stays 0..4
-    // and indexes trainerIds[] exactly like the original 4-flag count did.
-    u32 i, badges = 0, progress = 0;
-
-    for (i = 0; i < NUM_BADGES; i++)
-    {
-        if (HasBadge(REGION_KANTO, i))
-            badges++;
-    }
-
-    if (badges >= 3)
-        progress++;
-    if (badges >= 5)
-        progress++;
-    if (badges >= 7)
-        progress++;
-    if (FlagGet(FLAG_KANTO_CHAMPION))
-        progress++;
-
-    return progress;
-}
-
-u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
-{
-    u32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
-    u32 rematchTrainerIdx = GetGameProgressFlags();
-
-    if (!I_VS_SEEKER_CHARGING)
-        return 0;
-    if (tableId == -1)
-        return 0;
-    // [REMATCH_ELITE_FOUR_ENTRIES, REMATCH_KANTO_START) is the Hoenn E4/Champion
-    // window: forbidden. The appended Kanto block (>= REMATCH_KANTO_START) is normal
-    // trainers again and falls through to the stage walk-back below.
-    if (tableId >= REMATCH_ELITE_FOUR_ENTRIES && tableId < REMATCH_KANTO_START)
-        return 0;
-    if (tableId >= REMATCH_SPECIAL_TRAINER_START && tableId < REMATCH_ELITE_FOUR_ENTRIES)
-        return GetCurrentGymLeaderRematchLevel();
-
-    // Walk back to the highest stage whose previous party is already beaten. The
-    // idx != 0 guard runs first so stage 0 never reads trainerIds[-1].
-    while (rematchTrainerIdx != 0 && !HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx - 1]))
-        rematchTrainerIdx--;
-
-    return gRematchTable[tableId].trainerIds[rematchTrainerIdx];
-}
-
-bool32 IsVsSeekerEnabled(void)
-{
-    if (I_VS_SEEKER_CHARGING == 0)
-        return FALSE;
-
-    return (CheckBagHasItem(ITEM_VS_SEEKER, 1));
-}
-
-static bool8 ObjectEventIdIsSane(u8 objectEventId)
-{
-    struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
-
-    if (objectEvent->active && gMapHeader.events->objectEventCount >= objectEvent->localId && gSprites[objectEvent->spriteId].data[0] == objectEventId)
-        return TRUE;
-    return FALSE;
-}
-
-static u8 GetRandomFaceDirectionMovementType()
-{
-    u16 randomFacingDirection = Random() % 4;
-
-    switch (randomFacingDirection)
-    {
-    case 0:
-        return MOVEMENT_TYPE_FACE_UP;
-    case 1:
-        return MOVEMENT_TYPE_FACE_DOWN;
-    case 2:
-        return MOVEMENT_TYPE_FACE_LEFT;
-    case 3:
-        return MOVEMENT_TYPE_FACE_RIGHT;
-    default:
-        return MOVEMENT_TYPE_FACE_DOWN;
-    }
-}
 
 #if FREE_MATCH_CALL == FALSE
-static bool32 IsRegularLandTrainer(u16 graphicsId)
-{
-    u32 i;
-    u16 regularTrainersOnLand[] =
-    {
-        OBJ_EVENT_GFX_AQUA_MEMBER_F,
-        OBJ_EVENT_GFX_AQUA_MEMBER_M,
-        OBJ_EVENT_GFX_BEAUTY,
-        OBJ_EVENT_GFX_BLACK_BELT,
-        OBJ_EVENT_GFX_BOY_1,
-        OBJ_EVENT_GFX_BOY_2,
-        OBJ_EVENT_GFX_BOY_3,
-        OBJ_EVENT_GFX_BUG_CATCHER,
-        OBJ_EVENT_GFX_CAMPER,
-        OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F,
-        OBJ_EVENT_GFX_CYCLING_TRIATHLETE_M,
-        OBJ_EVENT_GFX_EXPERT_F,
-        OBJ_EVENT_GFX_EXPERT_M,
-        OBJ_EVENT_GFX_FAT_MAN,
-        OBJ_EVENT_GFX_FISHERMAN,
-        OBJ_EVENT_GFX_GENTLEMAN,
-        OBJ_EVENT_GFX_GIRL_1,
-        OBJ_EVENT_GFX_GIRL_2,
-        OBJ_EVENT_GFX_GIRL_3,
-        OBJ_EVENT_GFX_HEX_MANIAC,
-        OBJ_EVENT_GFX_HIKER,
-        OBJ_EVENT_GFX_LASS,
-        OBJ_EVENT_GFX_LITTLE_BOY,
-        OBJ_EVENT_GFX_LITTLE_GIRL,
-        OBJ_EVENT_GFX_MAGMA_MEMBER_F,
-        OBJ_EVENT_GFX_MAGMA_MEMBER_M,
-        OBJ_EVENT_GFX_MAN_3,
-        OBJ_EVENT_GFX_MAN_4,
-        OBJ_EVENT_GFX_MAN_5,
-        OBJ_EVENT_GFX_MANIAC,
-        OBJ_EVENT_GFX_NINJA_BOY,
-        OBJ_EVENT_GFX_PICNICKER,
-        OBJ_EVENT_GFX_POKEFAN_F,
-        OBJ_EVENT_GFX_POKEFAN_M,
-        OBJ_EVENT_GFX_PSYCHIC_M,
-        OBJ_EVENT_GFX_RICH_BOY,
-        OBJ_EVENT_GFX_RUNNING_TRIATHLETE_F,
-        OBJ_EVENT_GFX_RUNNING_TRIATHLETE_M,
-        OBJ_EVENT_GFX_SAILOR,
-        OBJ_EVENT_GFX_SCHOOL_KID_M,
-        OBJ_EVENT_GFX_TUBER_F,
-        OBJ_EVENT_GFX_TUBER_M,
-        OBJ_EVENT_GFX_TWIN,
-        OBJ_EVENT_GFX_WOMAN_1,
-        OBJ_EVENT_GFX_WOMAN_2,
-        OBJ_EVENT_GFX_WOMAN_4,
-        OBJ_EVENT_GFX_WOMAN_5,
-        OBJ_EVENT_GFX_YOUNGSTER,
-        OBJ_EVENT_GFX_TUBER_F_FRLG,
-        OBJ_EVENT_GFX_SAILOR_FRLG,
-        OBJ_EVENT_GFX_HIKER_FRLG,
-        OBJ_EVENT_GFX_PICNICKER_FRLG,
-        OBJ_EVENT_GFX_CAMPER_FRLG,
-        OBJ_EVENT_GFX_BEAUTY_FRLG,
-        OBJ_EVENT_GFX_WOMAN_2_FRLG,
-        OBJ_EVENT_GFX_FAT_MAN_FRLG,
-        OBJ_EVENT_GFX_BUG_CATCHER_FRLG,
-        OBJ_EVENT_GFX_WOMAN_1_FRLG,
-        OBJ_EVENT_GFX_YOUNGSTER_FRLG,
-        OBJ_EVENT_GFX_LASS_FRLG,
-        OBJ_EVENT_GFX_LITTLE_GIRL_FRLG,
-        OBJ_EVENT_GFX_LITTLE_BOY_FRLG,
-        // FRLG classes used by the Kanto rematch families (whitelist audit): these
-        // trainers spin in place when they want a rematch instead of facing down.
-        OBJ_EVENT_GFX_BALDING_MAN,
-        OBJ_EVENT_GFX_BIKER,
-        OBJ_EVENT_GFX_BLACK_BELT_FRLG,
-        OBJ_EVENT_GFX_BOY,
-        OBJ_EVENT_GFX_COOLTRAINER_F,
-        OBJ_EVENT_GFX_COOLTRAINER_M,
-        OBJ_EVENT_GFX_CRUSH_GIRL,
-        OBJ_EVENT_GFX_FISHER,
-        OBJ_EVENT_GFX_MAN,
-        OBJ_EVENT_GFX_OLD_MAN_1,
-        OBJ_EVENT_GFX_POKE_MANIAC_FRLG,
-        OBJ_EVENT_GFX_ROCKER,
-        OBJ_EVENT_GFX_SCIENTIST,
-    };
-
-    for (i = 0; i < ARRAY_COUNT(regularTrainersOnLand); i++)
-    {
-        if (graphicsId == regularTrainersOnLand[i])
-            return TRUE;
-    }
-    return FALSE;
+    gSaveBlock1Ptr->trainerRematchStepCounter = 0;
+#endif
+    ClearVsSeekerOffers();
+    sOfferMap = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    FieldEffectStart(FLDEFF_USE_VS_SEEKER);
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].func = Task_PollVsSeekerEffect;
 }
 
-static bool32 IsRegularWaterTrainer(u16 graphicsId)
+bool32 VsSeekerCanTalkForRematch(u8 localId)
 {
-    u32 i;
-    u16 regularTrainersInWater[] =
-    {
-        OBJ_EVENT_GFX_SWIMMER_F,
-        OBJ_EVENT_GFX_SWIMMER_M,
-        OBJ_EVENT_GFX_TUBER_M_SWIMMING,
-        // FRLG surf-sprite classes used by the Kanto rematch families.
-        OBJ_EVENT_GFX_SWIMMER_M_WATER,
-        OBJ_EVENT_GFX_SWIMMER_F_WATER,
-        OBJ_EVENT_GFX_TUBER_M_WATER,
-    };
-
-    for (i = 0; i < ARRAY_COUNT(regularTrainersInWater); i++)
-    {
-        if (graphicsId == regularTrainersInWater[i])
-            return TRUE;
-    }
-    return FALSE;
+    return sOfferCount != 0 && FindOffer(localId) != NULL && IsValidLocationForVsSeeker();
 }
 
-static u8 GetResponseMovementTypeFromTrainerGraphicsId(u16 graphicsId)
+void VsSeekerFinishBattle(u8 localId)
 {
-    if (IsRegularLandTrainer(graphicsId) || IsRegularWaterTrainer(graphicsId))
-        return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
-
-    return MOVEMENT_TYPE_FACE_DOWN;
-}
-#endif //FREE_MATCH_CALL
-
-static u16 GetTrainerFlagFromScript(const u8 *script)
-{
-    // The trainer flag is located 3 bytes (command + flags + localIdA) from the script pointer, assuming the trainerbattle command is first in the script.
-    // Because scripts are unaligned, and because the ARM processor requires shorts to be 16-bit aligned, this function needs to perform explicit bitwise operations to get the correct flag.
-    u16 trainerFlag = TRAINER_NONE;
-    struct ScriptContext *ctx = AllocZeroed(sizeof(struct ScriptContext));
-    if (script[0] == SCR_OP_TRAINERBATTLE)
-    {
-        ctx->scriptPtr = script + 3;
-        trainerFlag = ScriptPeekHalfword(ctx);
-    }
-    else if (Script_MatchesCallNative(script, NativeVsSeekerRematchId, TRUE))
-    {
-        ctx->scriptPtr = script + 5;
-        trainerFlag = ScriptPeekHalfword(ctx);
-    }
-    Free(ctx);
-    return trainerFlag;
+    const struct RematchOffer *offer = FindOffer(localId);
+    if (offer != NULL)
+        sOffers[offer - sOffers] = sOffers[--sOfferCount];
 }
 
-static void ClearAllTrainerRematchStates(void)
+void VsSeekerRecordVariantDefeated(u16 trainer)
 {
-#if FREE_MATCH_CALL == FALSE
-    u32 i;
-
-    // Kanto block only: Hoenn Match Call offers (ids < REMATCH_KANTO_START) persist
-    // across maps and seeker recharges by design - the seeker machinery must never
-    // wipe them (this replaces the old whole-array clear, which broke Match Call
-    // whenever the seeker was in the bag). Also clears the non-saved EWRAM overlay
-    // (ids >= MAX_REMATCH_ENTRIES), so stale offers cannot leak across warps or
-    // mid-session save loads.
-    for (i = REMATCH_KANTO_START; i < REMATCH_TABLE_ENTRIES; i++)
-        SetTrainerRematchState(i, 0);
-#endif //FREE_MATCH_CALL
+    // The League uses its own flags to track the active run. A standalone replay
+    // must not advance that run or cause its script to skip the original battle.
+    if (trainer != TRAINER_NONE && trainer != GetOriginalTrainer(trainer)
+     && TrainerIdToRematchTableId(gRematchTable, trainer) >= 0 && GetLeagueChampionFlag(trainer) == 0)
+        SetTrainerFlag(trainer);
 }
 
-#if FREE_MATCH_CALL == FALSE
-static bool8 IsTrainerVisibleOnScreen(struct VsSeekerTrainerInfo * trainerInfo)
+void StartVsSeekerRematch(struct ScriptContext *ctx)
 {
-    s16 x;
-    s16 y;
+    const struct RematchOffer *offer = FindOffer(gSpecialVar_LastTalked);
+    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
+    gSpecialVar_Result = FALSE;
 
-    PlayerGetDestCoords(&x, &y);
-    x -= MAP_OFFSET;
-    y -= MAP_OFFSET;
+    if (offer == NULL || !CanFightOffer(offer))
+        return;
 
-    if (   x - 7 <= trainerInfo->xCoord
-        && x + 7 >= trainerInfo->xCoord
-        && y - 5 <= trainerInfo->yCoord
-        && y + 5 >= trainerInfo->yCoord
-        && ObjectEventIdIsSane(trainerInfo->objectEventId))
-        return TRUE;
-    return FALSE;
+    InitTrainerBattleParameter();
+    TRAINER_BATTLE_PARAM.objEventLocalIdA = offer->localId;
+    TRAINER_BATTLE_PARAM.opponentA = GetRematchTrainerIdVSSeeker(offer->trainerA);
+    u16 second = offer->trainerB;
+    if (second != TRAINER_NONE)
+        TRAINER_BATTLE_PARAM.opponentB = GetRematchTrainerIdVSSeeker(second);
+    TRAINER_BATTLE_PARAM.isDoubleBattle = offer->doubles;
+    gSpecialVar_Result = TRUE;
+    BattleSetup_StartVsSeekerBattle();
+    ctx->waitAfterCallNative = TRUE;
 }
 
-static bool32 HasFightableTrainers(void)
+// Retain special ids used by the original charging script.
+void VsSeekerFreezeObjectsAfterChargeComplete(void)
 {
-    u32 i;
-
-    for (i = 0; sVsSeeker->trainerInfo[i].localId != END_TRAINER_INFO; i++)
-    {
-        if (IsTrainerVisibleOnScreen(&sVsSeeker->trainerInfo[i]))
-        {
-            if (!HasTrainerBeenFought(sVsSeeker->trainerInfo[i].trainerIdx) || GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[i].trainerIdx))
-                return TRUE;
-        }
-    }
-
-    return FALSE;
+    ScriptContext_Enable();
 }
 
-static void StartTrainerObjectMovementScript(struct VsSeekerTrainerInfo * trainerInfo, const u8 * script)
+void VsSeekerResetObjectMovementAfterChargeComplete(void)
 {
-    UnfreezeObjectEvent(&gObjectEvents[trainerInfo->objectEventId]);
-    ScriptMovement_StartObjectMovementScript(trainerInfo->localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, script);
 }
-
-#endif //FREE_MATCH_CALL
 
 void NativeVsSeekerRematchId(struct ScriptContext *ctx)
 {
-    u16 trainerId = ScriptReadHalfword(ctx);
-    if (ctx->breakOnTrainerBattle && HasTrainerBeenFought(trainerId) && !ShouldTryRematchBattleForTrainerId(trainerId))
+    u16 trainer = ScriptReadHalfword(ctx);
+    if (ctx->breakOnTrainerBattle && HasTrainerBeenFought(trainer))
         StopScript(ctx);
-}
-
-
-static void StartAllRespondantIdleMovements(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    s32 i;
-    s32 j;
-
-    for (i = 0; i < sVsSeeker->numRematchableTrainers; i++)
-    {
-        j = sVsSeeker->trainerIdxArray[i];
-        struct ObjectEvent *objectEvent = &gObjectEvents[sVsSeeker->trainerInfo[j].objectEventId];
-
-        if (ShouldChangeMovementForTrainerType(objectEvent->trainerType))
-        {
-            if (ObjectEventIdIsSane(sVsSeeker->trainerInfo[j].objectEventId))
-                SetTrainerMovementType(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
-            TryOverrideTemplateCoordsForObjectEvent(objectEvent, sVsSeeker->runningBehaviourEtcArray[i]);
-        }
-        SetTrainerRematchState(VsSeekerConvertLocalIdToTableId(sVsSeeker->trainerInfo[j].localId), GetRematchTrainerIdVSSeeker(sVsSeeker->trainerInfo[j].trainerIdx));
-    }
-#endif //FREE_MATCH_CALL
 }

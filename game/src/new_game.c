@@ -1,4 +1,5 @@
 #include "global.h"
+#include "vs_seeker.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -240,6 +241,8 @@ void NewGameInitData(void)
     memset(gSaveBlock1Ptr->registeredItemsExtra, 0, sizeof(gSaveBlock1Ptr->registeredItemsExtra));
 #endif //I_KEY_ITEM_WHEEL
     ClearBag();
+    AddBagItem(ITEM_VS_SEEKER, 1);
+    InitVsSeekerCharge();
     NewGameInitPCItems();
     ClearPokeblocks();
     ClearDecorationInventories();
@@ -255,6 +258,7 @@ void NewGameInitData(void)
     // even though the playable opening now starts only in Hoenn.
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
+    FlagSet(FLAG_GOT_VS_SEEKER);
     // Fixed per-region rival name (set above); restore for all regions (empty = Hoenn fallback).
     StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
     // Initialize the reserved decor bit. The maps no longer contain those objects.

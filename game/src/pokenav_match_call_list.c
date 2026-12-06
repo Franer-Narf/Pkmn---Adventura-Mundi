@@ -264,8 +264,7 @@ bool32 IsRematchEntryRegistered(int rematchIndex)
 {
     // Hoenn entries only: the 0x15C registered-flag window is not sized for the
     // appended Kanto block (>= REMATCH_KANTO_START), which is VS-Seeker-only and
-    // must never surface as a PokeNav Match Call contact. This bound also guards
-    // the trainerRematches[] reads that callers short-circuit behind it.
+    // must never surface as a PokeNav Match Call contact.
     if (rematchIndex < REMATCH_KANTO_START)
         return FlagGet(TRAINER_REGISTERED_FLAGS_START + rematchIndex);
 
@@ -348,7 +347,7 @@ bool32 ShouldDrawRematchPokeballIcon(int index)
     if (index == REMATCH_TABLE_ENTRIES)
         return FALSE;
 
-    return gSaveBlock1Ptr->trainerRematches[index] != 0;
+    return GetTrainerRematchState(index) != 0;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -500,7 +499,7 @@ static bool32 UNUSED HasRematchEntry(void)
 
     for (i = 0; i < REMATCH_TABLE_ENTRIES; i++)
     {
-        if (IsRematchEntryRegistered(i) && gSaveBlock1Ptr->trainerRematches[i])
+        if (IsRematchEntryRegistered(i) && GetTrainerRematchState(i))
             return TRUE;
     }
 
@@ -509,7 +508,7 @@ static bool32 UNUSED HasRematchEntry(void)
         if (MatchCall_GetEnabled(i))
         {
             int index = MatchCall_GetRematchTableIdx(i);
-            if (gSaveBlock1Ptr->trainerRematches[index])
+            if (GetTrainerRematchState(index))
                 return TRUE;
         }
     }
@@ -527,7 +526,7 @@ static bool32 ShouldDoNearbyMessage(void)
     {
         if (GetMatchCallMapSec(selection) == gMapHeader.regionMapSectionId)
         {
-            if (!gSaveBlock1Ptr->trainerRematches[state->matchCallEntries[selection].headerId])
+            if (!GetTrainerRematchState(state->matchCallEntries[selection].headerId))
                 return TRUE;
         }
     }

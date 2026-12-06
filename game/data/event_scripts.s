@@ -2022,6 +2022,19 @@ Common_EventScript_LegendaryFlewAway::
 	release
 	end
 
+EventScript_VsSeekerRematch::
+    lock
+    faceplayer
+    callnative StartVsSeekerRematch, requests_effects=1
+    goto_if_eq VAR_RESULT, FALSE, EventScript_VsSeekerCannotBattle
+    releaseall
+    end
+
+EventScript_VsSeekerCannotBattle:
+    msgbox VSSeeker_Text_TrainersNotReady
+    releaseall
+    end
+
 EventScript_VsSeekerChargingDone::
 	special VsSeekerFreezeObjectsAfterChargeComplete
 	waitstate
@@ -2173,3 +2186,5 @@ Common_Text_RegionalDepartureRefused:
 	.string "This team cannot be remembered safely.\nCheck your party and PC before travel.$"
 
 	.include "data/scripts/special_pokemon.inc"
+
+	.include "data/scripts/vs_seeker_trainers.inc"

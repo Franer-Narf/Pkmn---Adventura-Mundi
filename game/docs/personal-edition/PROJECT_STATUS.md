@@ -1,3 +1,32 @@
+## 4.5 — checkpoint interrumpido, 2026-12-06
+
+4.5 quedó en WIP por orden de parada al 4 %. Base verificada en `adventura` al comienzo, `a7efe0ead05e405f396d1c342fc419b3084259e4` y `adventura-4.4-stable`. El checkpoint incorpora el Buscapelea inicial cargado, contador universal, solicitudes temporales de 64 B más control de mapa, asociación de entrenadores a partir de sus scripts, selección de variantes y retorno independiente del combate. Las lecturas de PokéNav y Match Call pasan por las solicitudes temporales. Los campos binarios de v16/AMND conservan su disposición.
+
+En candidatos anteriores se superaron 2/2 casos C y las ejecuciones Lua `VsSeeker-fresh` (2/2), `VsSeeker-charge` (14/14) y `VsSeeker-hoenn-obey` (12/12). La última comprobó una revancha real y escalada, victoria, vuelta al campo, dinero y retirada de la solicitud. Hubo entradas reales a combates en Johto, Kanto, cueva y gimnasio, con la resolución aún sin certificar. La última compilación incremental terminó con 23.144.552 B de ROM enlazada, 239.484 B de EWRAM y 28.204 B de IWRAM. El checkpoint incluye ediciones posteriores a esa compilación y está pendiente de compilar y validar. Las evidencias locales existentes están en `game/.cache/phase4-5/`.
+
+Reanudar en `adventura-4.5-wip-interrupted-20261206` sobre `main`. Primero incorporar la decisión de Liga en `src/vs_seeker.c` y retirar los enlaces internos de Liga de `tools/gen_vs_seeker_trainers.py`. Lorelei tiene una aparición original en su casa de Isla Quarta (`FourIsland_LoreleisHouse_Frlg`), sujeta a los estados originales de Cueva Glaciada y Almacén Rocket. Koga tiene su combate original en el gimnasio de Fucsia. Wallace sale de Sootopolis al progresar por el gimnasio, y varias apariciones de Lance y Azul forman parte de escenas cerradas. Falta certificar cada caso y documentar las restantes excepciones. Continuar con dobles, rivales, entrenadores argumentales, progresión de variantes, caducidad de ofertas, exclusión de la Liga y regresiones dirigidas. Campañas completas, suite general de combate y máximos dinámicos globales siguen pendientes.
+
+Desde `game/`, para reanudar después de incorporar la decisión aprobada:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+python3 tools/gen_vs_seeker_trainers.py > data/scripts/vs_seeker_trainers.inc
+make modern -j8
+make check -j4 TESTS=test/battle/vs_seeker.c \
+  TEST_SRCS="test/battle/vs_seeker.c test/battle/trainer_scaling.c test/battle/exp.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+mkdir -p .cache
+work=$(mktemp -d .cache/phase4-5-resume.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/bundle"
+for mode in charge hoenn kanto cave johto gym; do
+  python3 test/overworld/NativeRunner.py run --bundle "$work/bundle" --out "$work/runs" \
+    --case-name "VsSeeker-$mode" --env "PW_SEEKER_CASE=$mode" \
+    test/overworld/lua/VsSeekerRematch.lua pokemonworld.gba "$fixture"
+done
+```
+
 # Estado vigente — 4.4 completada en alcance dirigido, 2026-12-06
 
 RF-33 conserva la enseñanza reutilizable de las MT y evita duplicados en entregas repetidas. La validación cubre enseñanza a dos especies, reaprendizaje, incompatibilidad, cancelación, compras, ventas, PC, MO, consumibles y guardado v16/AMND.

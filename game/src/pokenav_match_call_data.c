@@ -860,7 +860,7 @@ static bool32 MatchCall_IsRematchable_Trainer(match_call_t matchCall)
 #if FREE_MATCH_CALL == FALSE
     if (matchCall.trainer->rematchTableIdx >= REMATCH_ELITE_FOUR_ENTRIES)
         return FALSE;
-    return gSaveBlock1Ptr->trainerRematches[matchCall.trainer->rematchTableIdx] ? TRUE : FALSE;
+    return GetTrainerRematchState(matchCall.trainer->rematchTableIdx) ? TRUE : FALSE;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -869,7 +869,7 @@ static bool32 MatchCall_IsRematchable_Trainer(match_call_t matchCall)
 static bool32 MatchCall_IsRematchable_Wally(match_call_t matchCall)
 {
 #if FREE_MATCH_CALL == FALSE
-    return gSaveBlock1Ptr->trainerRematches[matchCall.wally->rematchTableIdx] ? TRUE : FALSE;
+    return GetTrainerRematchState(matchCall.wally->rematchTableIdx) ? TRUE : FALSE;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -1051,7 +1051,7 @@ static void MatchCall_BufferCallMessageTextByRematchTeam(const match_call_text_d
             do
             {
                 // If the rematch is ready, advance to the rematch call.
-                if (gSaveBlock1Ptr->trainerRematches[idx]) i += 2;
+                if (GetTrainerRematchState(idx)) i += 2;
                 // No rematch ready, but if the player has defeated them in
                 // a rematch before, advance to the final call.
                 // Note: The 2 "rematch" teams battled includes the first non-rematch battle.

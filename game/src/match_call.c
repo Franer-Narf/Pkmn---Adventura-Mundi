@@ -145,10 +145,8 @@ static void Task_SpinPokenavIcon(u8);
 static void InitMatchCallTextPrinter(int, const u8 *);
 static bool32 RunMatchCallTextPrinter(int);
 static const struct MatchCallText *GetSameRouteMatchCallText(int, u8 *);
-static const struct MatchCallText *GetDifferentRouteMatchCallText(int, u8 *);
 static const struct MatchCallText *GetBattleMatchCallText(int, u8 *);
 static const struct MatchCallText *GetGeneralMatchCallText(int, u8 *);
-static bool32 ShouldTrainerRequestBattle(int);
 static void BuildMatchCallString(int, const struct MatchCallText *, u8 *);
 static u16 GetFrontierStreakInfo(u16, u32 *);
 static void PopulateMatchCallStringVars(int, const s8 *);
@@ -1494,7 +1492,7 @@ static void Task_SpinPokenavIcon(u8 taskId)
 static bool32 TrainerIsEligibleForRematch(int matchCallId)
 {
 #if FREE_MATCH_CALL == FALSE
-    return gSaveBlock1Ptr->trainerRematches[matchCallId] > 0;
+    return GetTrainerRematchState(matchCallId) > 0;
 #else
     return FALSE;
 #endif //FREE_MATCH_CALL
@@ -1506,65 +1504,18 @@ static mapsec_u16_t GetRematchTrainerLocation(int matchCallId)
     return mapHeader->regionMapSectionId;
 }
 
-static u32 GetNumRematchTrainersFought(void)
-{
-    u32 i, count;
-    for (i = 0, count = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
-    {
-        if (HasTrainerBeenFought(gRematchTable[i].trainerIds[0]))
-            count++;
-    }
-
-    return count;
-}
-
-// Look through the rematch table for trainers that have been defeated once before.
-// Return the index into the rematch table of the nth defeated trainer,
-// or REMATCH_TABLE_ENTRIES if fewer than n rematch trainers have been defeated.
-static u32 GetNthRematchTrainerFought(int n)
-{
-    u32 i, count;
-
-    // Hoenn entries only: the appended Kanto block (>= REMATCH_KANTO_START) is
-    // VS-Seeker-only and must stay invisible to Match Call.
-    for (i = 0, count = 0; i < REMATCH_KANTO_START; i++)
-    {
-        if (HasTrainerBeenFought(gRematchTable[i].trainerIds[0]))
-        {
-            if (count == n)
-                return i;
-
-            count++;
-        }
-    }
-
-    return REMATCH_TABLE_ENTRIES;
-}
-
 bool32 SelectMatchCallMessage(int trainerId, u8 *str)
 {
     u32 matchCallId;
     const struct MatchCallText *matchCallText;
-    bool32 newRematchRequest = FALSE;
 
     matchCallId = GetTrainerMatchCallId(trainerId);
     sBattleFrontierStreakInfo.facilityId = 0;
 
-    // If the player is on the same route as the trainer
-    // and they can be rematched, they will always request a battle
     if (TrainerIsEligibleForRematch(matchCallId)
      && GetRematchTrainerLocation(matchCallId) == gMapHeader.regionMapSectionId)
     {
         matchCallText = GetSameRouteMatchCallText(matchCallId, str);
-    }
-    // If the player is not on the same route as the trainer
-    // and they can be rematched, there is a random chance for
-    // the trainer to request a battle
-    else if (ShouldTrainerRequestBattle(matchCallId))
-    {
-        matchCallText = GetDifferentRouteMatchCallText(matchCallId, str);
-        newRematchRequest = TRUE;
-        UpdateRematchIfDefeated(matchCallId);
     }
     else if (Random() % 3)
     {
@@ -1578,7 +1529,7 @@ bool32 SelectMatchCallMessage(int trainerId, u8 *str)
     }
 
     BuildMatchCallString(matchCallId, matchCallText, str);
-    return newRematchRequest;
+    return FALSE;
 }
 
 static int GetTrainerMatchCallId(int trainerId)
@@ -1602,14 +1553,6 @@ static const struct MatchCallText *GetSameRouteMatchCallText(int matchCallId, u8
     return &sMatchCallBattleRequestTopics[topic][id];
 }
 
-static const struct MatchCallText *GetDifferentRouteMatchCallText(int matchCallId, u8 *str)
-{
-    u16 textId = sMatchCallTrainers[matchCallId].differentRouteMatchCallTextId;
-    int mask = 0xFF;
-    u32 topic = (textId >> 8) - 1;
-    u32 id = (textId & mask) - 1;
-    return &sMatchCallBattleRequestTopics[topic][id];
-}
 
 static const struct MatchCallText *GetBattleMatchCallText(int matchCallId, u8 *str)
 {
@@ -1832,48 +1775,6 @@ static void PopulateBattleFrontierStreak(int matchCallId, u8 *destStr)
     ConvertIntToDecimalStringN(destStr, sBattleFrontierStreakInfo.streak, STR_CONV_MODE_LEFT_ALIGN, i);
 }
 
-static int GetNumOwnedBadges(void)
-{
-    u32 i;
-
-    for (i = 0; i < NUM_BADGES; i++)
-    {
-        if (!FlagGet(gBadgeFlags[i]))
-            break;
-    }
-
-    return i;
-}
-
-// Whether or not a trainer calling the player from a different route should request a battle
-static bool32 ShouldTrainerRequestBattle(int matchCallId)
-{
-    int dayCount;
-    int otId;
-    u16 dewfordRand;
-    int numRematchTrainersFought;
-    int max, rand, n;
-
-    if (GetNumOwnedBadges() < 5)
-        return FALSE;
-
-    dayCount = RtcGetLocalDayCount();
-    otId = GetTrainerId(gSaveBlock2Ptr->playerTrainerId) & 0xFFFF;
-
-    dewfordRand = gSaveBlock1Ptr->dewfordTrends[0].rand;
-    numRematchTrainersFought = GetNumRematchTrainersFought();
-    max = (numRematchTrainersFought * 13) / 10;
-    rand = ((dayCount ^ dewfordRand) + (dewfordRand ^ GetGameStat(GAME_STAT_TRAINER_BATTLES))) ^ otId;
-    n = rand % max;
-    if (n < numRematchTrainersFought)
-    {
-        if (GetNthRematchTrainerFought(n) == matchCallId)
-            return TRUE;
-    }
-
-    return FALSE;
-}
-
 static u16 GetFrontierStreakInfo(u16 facilityId, u32 *topicTextId)
 {
     int i;
@@ -2022,8 +1923,7 @@ void SetTrainerRematchStepCounter(u32 value)
 u32 GetActiveTrainerRematches(u32 matchCallId)
 {
 #if FREE_MATCH_CALL == FALSE
-    // Routed through the rematch state shim: the debug menu passes arbitrary rematch
-    // table ids, and the appended Kanto block (>= MAX_REMATCH_ENTRIES) lives in EWRAM.
+    // The debug menu can pass any table id.
     return GetTrainerRematchState(matchCallId);
 #else
     return 0;
