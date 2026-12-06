@@ -1,3 +1,24 @@
+## 4.5 — RF-17, Buscapelea universal y alcance de Liga, 2026-12-06
+
+RF-17 reutiliza el objeto, las animaciones, el contador y los equipos originales. El motor identifica los combates directos desde el comando de eventos. Los scripts indirectos se vinculan a sus entrenadores originales con `tools/gen_vs_seeker_trainers.py`. Al hablar con un entrenador que aceptó se ejecuta un combate normal independiente del script de historia. Conserva composición, IA, variantes, dinero, escalado y EXP. La victoria solo registra las variantes que avanzan una familia de revanchas y retira su solicitud. Los efectos únicos siguen en los scripts originales.
+
+Match Call y PokéNav conservan contactos y diálogos. Las solicitudes se originan en el Buscapelea y las interfaces consultan el estado temporal. Los desafíos de posliga ligados al simulador de Battle Net y sus desbloqueos originales conservan sus rutas propias. Las revanchas del Buscapelea prescinden de sus guiones de premios. Los formatos de competición y las 42 variantes preservadas en 4.2 conservan sus datos.
+
+| Personaje o grupo | Disponibilidad fuera de la competición y evidencia |
+|---|---|
+| Lorelei | `FourIsland_LoreleisHouse_Frlg` conserva una aparición original accesible tras la Cueva Glaciada, hasta que el avance de las Islas la oculta. La revancha usa su variante de Liga desbloqueada. `FourIsland_IcefallCave_Back_Frlg` y `OneIsland_PokemonCenter_1F_Frlg` conservan las banderas originales de aparición. |
+| Koga | Disponible en el gimnasio de Fucsia con el equipo original de ese lugar. Un registro de derrota en Johto o Kanto basta para reconocerlo. Una victoria con Buscapelea conserva el estado de la medalla y del premio del gimnasio. |
+| Sidney, Phoebe, Glacia y Drake | Sus combates y objetos de entrenador pertenecen al circuito `EverGrandeCity_*Room`. Quedan como excepciones de Liga sin ubicación de campo original compatible. |
+| Wallace | `SootopolisCity`, `CaveOfOrigin_B1F` y `SkyPillar_Outside` lo usan en la historia. `SootopolisCity_Gym_1F` lo oculta al avanzar por el gimnasio. Sus apariciones después de ese avance están en la competición y el Salón de la Fama. |
+| Will, Bruno y Karen de Johto | Sus objetos de combate están en `JohtoPokemonLeague_*Room`. Sin ubicación de campo original compatible. |
+| Lance | Las apariciones de `LakeOfRage`, `MahoganyTown_Shop`, `MahoganyHideout_B2F`, `MahoganyHideout_B3F` y `DragonsDen_Cavern` son de historia. El guion del escondite retira el objeto y Mahogany oculta la aparición de la Guarida Dragón al progresar. Las salas de Kanto y Johto conservan sus secuencias de competición. |
+| Bruno y Agatha de Kanto | Sus apariciones de entrenador corresponden a `PokemonLeague_BrunosRoom_Frlg` y `PokemonLeague_AgathasRoom_Frlg`. Sin ubicación de campo original compatible. |
+| Azul | `Route22_Frlg`, `SSAnne_2F_Corridor_Frlg`, `PokemonTower_2F_Frlg` y `SilphCo_7F_Frlg` lo retiran al terminar sus secuencias. `FourIsland_Frlg` y `SixIsland_PokemonCenter_1F_Frlg` lo retiran al finalizar sus escenas de visita. `IndigoPlateau_Exterior_Frlg` lo usa en créditos. |
+| Wally y Steven | Wally conserva su posición original de Calle Victoria tras el duelo de entrada. Steven conserva su aparición en `MeteorFalls_StevensCave` tras perder. Las revanchas de campo de ambos se completaron en Lua. |
+| Giovanni de Cataratas Tohjo | `TohjoFalls_GiovanniRoom` lo añade y retira dentro de la escena única con Celebi. La ubicación original conserva esa condición. |
+
+Se comprobó la ausencia de diferencias desde 4.4 en los mapas, guiones de circuito y Salón de la Fama. Las tres Ligas rechazan el Buscapelea sin gastar carga. Continúa habilitado en las ubicaciones originales de exploración compatibles. La verificación cubre casos representativos y los accesos anteriores. Campañas completas, suite general de combate y máximos dinámicos globales pendientes.
+
 ## 4.4 — RF-33 máquinas técnicas reutilizables, 2026-12-06
 
 | Criterio | Evidencia dirigida |

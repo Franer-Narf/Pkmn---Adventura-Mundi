@@ -5009,43 +5009,17 @@ defect found: **106/106** at seed 0x5EED; 105/105 at seeds 24301, 7, 99991 and 3
 female character with slow text at 22:00) before the final tower check was added.
 ### `VsSeekerRematch.lua`
 
-Kanto VS Seeker rematches, which no suite had used. The Vermilion Pokemon Center woman gives the
-seeker (a second talk gives none). On Route 3, with its trainers beaten and three Kanto badges, SELECT
-uses it: uncharged first (no offer, count untouched), charged by 100 Kanto steps, used at the east end
-with nobody in range (charge kept), then among Ben, Colton and Janice with a seeded mash of every
-button under the animation (`PW_SEED`, default 4207). Ben and Colton are talked into rematches: the
-stage-1 parties (`BEN_2`, `COLTON_2`), paid once, only that trainer's offer cleared, the party recorded
-beaten, and a second talk starts nothing. 100 steps after the use the charge runs out, control returns
-and Janice's untouched offer lapses. The charged seeker then walks three steps in the World Transit hub
-and three on Hoenn's Route 104 and must still be charged back on Route 3. With an empty party (what the
-Hub Pass leaves) a talk to Janice is refused and keeps her offer; with the party back she battles
-`JANICE_2`. Without a Repel the seeker is charged among the wild Pokemon (battles fled) and used under a
-mash with an overworld wild Pokemon within three tiles and the follower out. A Hoenn champion stays on
-Kanto's Normal tier; as Kanto champion (Hard tier) Ben's next rematch is `BEN_3`. Last, a Start-menu
-save with Colton's and Janice's offers pending, a soft reset in the middle of Colton's approach and
-Continue: the offers and charging window are cleared (as on any map load), the saved charge is kept,
-and 100 steps later both are offered again. `PW_INSTANT=1` sets Instant text.
-**Discrimination:** unfixed 53/55 (the hub's steps pushed the shared rematch byte past 100 and the
-next map load zeroed it, so the seeker said "The battery isn't charged enough" and found nobody; the
-empty-party block needs that offer and is skipped), fixed 60/60, and 60/60 at Instant text, seed
-31337 and a night clock (`--rtc 1704171600`).
+RF-17 checks the initial Buscapelea, real activation and steps, progressive rosters, regular
+trainer wins, doubles, the three regions, Lorelei and Koga outside the League, request expiry,
+and Save/Continue. `PW_SEEKER_CASE` selects `fresh` (default), `charge`, `hoenn`, `johto`,
+`kanto`, `last`, `cave`, `gym`, `double`, `rival`, `story`, `lorelei`, `koga`, `league`, `gift` or `pending`.
+The directed case commands and results are in `docs/personal-edition/BUILD.md`.
 
 ### `MatchCallRematch.lua`
 
-Hoenn Match Call rematches, which no suite had fought. With five Hoenn badges, the PokeNav and Match
-Call, and Calvin beaten and registered, 150 steps on Route 104 and a walk across the connection into
-Petalburg must keep Emerald's rematch step count. Petalburg fills it to 255 and each crossing into
-Route 102 rolls for Calvin while each crossing back keeps the full count. Once Calvin asks (by the
-roll or a Match Call), talking to him fields `CALVIN_2`, pays once, consumes the request and keeps him
-registered; a second talk starts nothing. As Hoenn champion, with Roxanne's PokeNav call asking for a
-rematch (the state `UpdateGymLeaderRematch` leaves), she is refused once (NO: no battle, no money) and
-then fought: `ROXANNE_1`'s Hard team (level 59), control back, and her request consumed so the PokeNav
-call no longer says the gym is ready. Last, all 64 Hoenn trainers and 8 leaders are registered and the
-72-contact list is walked with a seeded mash (`PW_SEED`, default 5113). `PW_INSTANT=1` sets Instant
-text. **Discrimination:** unfixed 29/32 (the step count read 1 after Petalburg's map load; Roxanne's
-request stayed set and her call still said "My GYM is ready!" after the champion rematch), 30/32 with
-only the step count fixed, fixed 32/32 (her call goes back to "I need some more time"), and 32/32 at
-Instant text, seed 31337 and a night clock.
+Checks that Roxanne and a registered field trainer still answer on the PokéNav. Legacy
+saved rematch entries leave temporary Buscapelea offers empty and do not make Roxanne
+claim the gym is ready. The 100-step counter and real rematches are exercised separately.
 
 ### `LeaderRematchRegions.lua`
 

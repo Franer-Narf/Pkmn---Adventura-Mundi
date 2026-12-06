@@ -1,3 +1,58 @@
+## 4.5 — Buscapelea universal, 2026-12-06
+
+Reanudación en el checkpoint local y remoto `a1ff3a3743ec7b7221d889f010b986e33d069ecb`. Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron cachés y las herramientas, objetos y fixtures de 4.4. Los avisos del ensamblador corresponden a guiones preexistentes. Evidencias locales en `game/.cache/phase4-5/resume/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `19983fe22efbf5a482f4d89a5a702d7abdaff1741514544e93079b0e4fa99580` |
+| ELF | `6b91ca218ca67ffb6bd263ac472814322fce0036f10b0b7211c4cc7f59865dda` |
+| Mapa | `5c9c747f1e91fe0510879e3eece964dc78616ceed00e26cb6005f30be64020d8` |
+
+| Memoria | 4.4 | 4.5 | Variación |
+|---|---:|---:|---:|
+| ROM enlazada | 23.145.576 B | 23.143.448 B | −2.128 B |
+| EWRAM | 239.480 B | 239.484 B | +4 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+El archivo ROM permanece rellenado a 32 MiB. El estado utiliza 16 solicitudes de 4 B, un contador de 1 B y un identificador de mapa de 2 B. Sustituye la extensión regional anterior y elimina la asignación propia de heap del buscador. El catálogo enlazado de enlaces indirectos ocupa 672 B incluido su terminador. La activación examina hasta 16 objetos y usa hasta 64 B de pila para deduplicar parejas. Los muestreos cada cuatro fotogramas durante la activación observaron hasta 11.568 B de payload de heap y 32 sprites. Al primer menú de acción se observaron hasta 97.876 B y 25 sprites. Quedan pendientes los máximos dinámicos globales y la medición de ciclos.
+
+Desde `game/` en el entorno preparado:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+mkdir -p .cache
+work=$(mktemp -d .cache/phase4-5-verify.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+python3 tools/gen_vs_seeker_trainers.py > "$work/catalog.inc"
+cmp "$work/catalog.inc" data/scripts/vs_seeker_trainers.inc
+make modern -j8
+make check -j4 TESTS=test/battle/vs_seeker.c \
+  TEST_SRCS="test/battle/vs_seeker.c test/battle/trainer_scaling.c test/battle/exp.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+for filter in trainer_scaling exp; do
+  cp pokemonworld-test-headless.elf "$work/$filter.elf"
+  tools/patchelf/patchelf "$work/$filter.elf" gTestRunnerArgv "test/battle/$filter.c\0"
+  tools/mgba-rom-test-hydra/mgba-rom-test-hydra /workspace/.adventura-tools/mgba-rom-test \
+    arm-none-eabi-objcopy "$work/$filter.elf"
+done
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/bundle"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/bundle" --out "$work/runs" "$@"
+}
+run_lua --case-name VsSeeker-fresh test/overworld/lua/VsSeekerRematch.lua pokemonworld.gba
+for mode in charge hoenn kanto last cave johto gym lorelei koga double rival story league gift pending; do
+  run_lua --case-name "VsSeeker-$mode" --env "PW_SEEKER_CASE=$mode" \
+    test/overworld/lua/VsSeekerRematch.lua pokemonworld.gba "$fixture"
+done
+run_lua --case-name MatchCallRematch test/overworld/lua/MatchCallRematch.lua pokemonworld.gba
+python3 test/overworld/SavePatch.py --check
+python3 tools/verify_arceus_exclusion.py
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map "$fixture"
+```
+
+Resultado final 24/24 C y 230/230 Lua, con `VERDICT` y `case-result`. Se conserva v16/AMND y la fixture propia conserva el SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. Las campañas completas y la suite general de combate siguen pendientes.
+
 ## 4.4 — máquinas técnicas reutilizables, 2026-12-06
 
 Base local y remota `ff1a1ea5190c31a6ef26dfc7a5cf03b98562222f` (`adventura-4.3-stable`). Los hashes de la ROM, ELF y mapa de 4.3 coincidieron con el registro y se reutilizaron para reproducir la entrega duplicada de Semilladora. El cambio funcional requirió un build incremental `make modern -j8` desde `game/`, código 0, con las herramientas de 4.3. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron objetos y fixtures. Evidencias locales en `game/.cache/phase4-4/`.

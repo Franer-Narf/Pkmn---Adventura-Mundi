@@ -1,3 +1,7 @@
+## 2026-12-06 — Buscapelea universal 4.5
+
+El Buscapelea está disponible y cargado al empezar una partida nueva. Los entrenadores derrotados de las tres regiones pueden aceptar revanchas en el campo. Los equipos y premios normales usan las reglas existentes. Las solicitudes caducan y la carga se conserva al guardar. Las tres Ligas mantienen sus recorridos originales. Lorelei y Koga pueden aceptar revanchas en sus ubicaciones de campo originales.
+
 ## 2026-12-06 — máquinas técnicas reutilizables 4.4
 
 Las MT siguen enseñando sus movimientos sin consumirse. Los regalos repetidos conservan una sola copia y los casinos comprueban la posesión antes de cobrar. Las copias antiguas guardadas en el PC siguen siendo recuperables.

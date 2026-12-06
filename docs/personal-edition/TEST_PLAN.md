@@ -1,3 +1,12 @@
+## 4.5 — RF-17 en el candidato final, 2026-12-06
+
+- C **4/4** del Buscapelea. Recarga, saturación y transición, exclusión de las salas y pasillos de las tres Ligas, desbloqueo por medallas y última variante de Ben. La prueba Bernoulli usa 8.192 pares con semilla fija. Cada pareja esperada tiene frecuencia media de 2.048 y tolerancia de ±240, aproximadamente seis desviaciones típicas binomiales.
+- C **20/20** de regresión dirigida. Escalado de entrenadores 4/4 y EXP 16/16, que comprueba el 100/75 y los ajustes individuales. Lua también mide las cantidades reales en los combates. En el caso de Steven, el participante sube de nivel antes que el observador y cambia el ajuste individual. Los niveles rivales permanecen fijos durante la pelea.
+- Lua **222/222** del Buscapelea. Partida nueva 2/2, carga y Continue 14/14, Hoenn y siguiente variante 24/24, Kanto 15/15, última variante de Ben en dos revanchas 24/24, cueva 14/14, Johto 14/14, Roxanne 15/15, Lorelei 15/15, Koga 15/15, dobles y deduplicación 14/14, Wally 15/15, Steven 14/14, rechazo durante Liga 8/8, entrega original en Ciudad Carmín 6/6 y vida útil de solicitudes 13/13. Se condujeron el objeto, los pasos, el combate y el guardado reales. Las fixtures preparan requisitos de acceso, equipos del jugador y semillas.
+- Lua **8/8** de Match Call. Roxanne y Calvin continúan atendiendo en PokéNav. Los bytes antiguos permanecen disponibles para lectura de guardado y carecen de efecto sobre las solicitudes y el aviso de disponibilidad.
+
+Todas las ejecuciones finales aceptadas produjeron `VERDICT`, `case-result` y código 0. `SavePatch.py --check` devolvió 0. La exclusión de Arceus confirmó 18/18 entradas deshabilitadas. Campañas completas, suite general y máximos dinámicos globales siguen pendientes.
+
 ## 4.4 — máquinas técnicas reutilizables y RF-33, 2026-12-06
 
 - **C 8/8** en `test/bag.c`. Se reutilizaron los casos de inventario. El caso de objetos únicos incluye entrega repetida, alta directa de varias unidades, posesión en el PC, retirada y conservación de las MO y objetos ordinarios.

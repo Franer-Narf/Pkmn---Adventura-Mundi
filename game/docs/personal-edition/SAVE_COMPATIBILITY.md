@@ -1,3 +1,7 @@
+## 4.5 — carga del Buscapelea en v16/AMND, 2026-12-06
+
+La carga reutiliza el byte inferior de `trainerRematchStepCounter`. El byte superior antiguo y `trainerRematches[]` conservan sus offsets. Las solicitudes nuevas son volátiles y los datos de solicitud antiguos quedan reservados. Un valor legado superior a 100 permite una activación y se satura en el siguiente paso válido. La partida nueva empieza con una copia totalmente cargada. Una partida propia existente conserva su inventario. Si carece del objeto y la entrega original sigue disponible, puede obtenerlo en Ciudad Carmín. Se comprobó guardado, Continue y descarte de solicitudes con una partida propia v16/AMND. `SavePatch.py --check` devolvió 0. Los tamaños, slots, checksums y `teams[3]` conservan el contrato original.
+
 ## 3.1 — huevo inicial sin cambio de contrato, 2026-12-05
 
 El huevo reside en el primer miembro del equipo y utiliza el guardado Pokémon ya existente. Se crea únicamente en `NewGameInitData`; no se añade al cargar. Formato v16/AMND, SaveBlock1/2/3, PokemonStorage, offsets, checksums y dos slots intactos; `teams[3]` no reasignado. `SavePatch.py --check` código 0. `HoennStarter` 44/44 guardó y continuó con huevo e inicial iguales byte a byte; fixture propia v16 anterior cargó sin huevo retroactivo 3/3 y mantuvo SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. ABI 53/53 previa aplicable porque no cambió ningún struct persistente.
