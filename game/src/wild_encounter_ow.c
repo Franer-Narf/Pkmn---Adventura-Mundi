@@ -1063,9 +1063,6 @@ static void StartContact(struct ObjectEvent *wildMon)
 
 void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct ObjectEvent *collider)
 {
-    if (IsPlayerFlying())
-        return; // F1 guardrail 4: no overworld-encounter contact while airborne
-
     // Whatever holds the controls (a running script, a Strength push) unlocks them when it ends,
     // which would hand the player back mid-encounter and clear VAR_LAST_TALKED under the script.
     if (ArePlayerFieldControlsLocked())

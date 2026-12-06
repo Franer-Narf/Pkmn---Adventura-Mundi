@@ -281,7 +281,7 @@ F.run(function()
   ok=mapIs(26,60);F.check("actual Trainer Hill door entered",ok,where())
   if ok then verdict(3,"hill") end
  end
- for _,mode in ipairs({"foot","bike","flight","sidejump"}) do
+ for _,mode in ipairs({"foot","bike","sidejump"}) do
   local tag="tower_"..mode
   if seed(1,37,17,tag) then
    local ok=checkedRoute({{8,10},{8,5},{9,5},{9,0}},tag.."_walk")
@@ -308,11 +308,6 @@ F.run(function()
      giveItem(item);F.w16(F.sb1()+S.SaveBlock1.registeredItem,item)
      F.press("Select",2);F.idle(100)
      F.check(tag.." mounted",(F.r8(S.gPlayerAvatar)&6)~=0)
-    elseif mode=="flight" then
-     giveItem(891);flag(0xA4D,true) -- all Kanto sky access progression is fixture setup
-     F.w16(F.sb1()+S.SaveBlock1.registeredItem,891)
-     F.press("Select",2);F.idle(100);drain()
-     F.check(tag.." free-flight active",F.r8(S.sFlightActive)==1)
     end
     F.check(tag.." approach preserves mainland memory A",F.r8(team(1)+48)==2)
     setActive(2) -- deliberately disagree with the physical Kanto source

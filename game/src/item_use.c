@@ -113,9 +113,6 @@ static void PokevialPrintNoDosesMessage(bool32 isPlayerUsingRegisteredKeyItem, u
 #endif
 
 static const u8 sText_CantDismountBike[] = _("You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_SkyCharmOnlyOutdoors[] = _("The SKY CHARM only responds\nunder the open sky.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_SkyCharmNoBadge[] = _("The SKY CHARM won't respond without\nthis region's BADGE that commands\lthe skies.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_SkyCharmCantLand[] = _("You can't land here!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_HubPassCantUseHere[] = _("The HUB PASS won't respond here.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_HubPassNotUnlocked[] = _("PROF. BIRCH has not cleared\nyour international trip yet.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
@@ -352,66 +349,6 @@ static void ItemUseOnFieldCB_Bike(u8 taskId)
     DestroyTask(taskId);
 }
 
-// F1 Sky Charm: toggles overworld free-flight (see field_player_avatar.c).
-static void ItemUseOnFieldCB_SkyCharm(u8 taskId)
-{
-    // Re-verify: the bag path defers this callback until the field returns.
-    if (IsPlayerFlying())
-    {
-        if (CanLandOverworldFlight())
-            EndOverworldFlight();
-    }
-    else if (CanUseOverworldFlight())
-    {
-        StartOverworldFlight();
-    }
-    ScriptUnfreezeObjectEvents();
-    UnlockPlayerFieldControls();
-    DestroyTask(taskId);
-}
-
-void ItemUseOutOfBattle_SkyCharm(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    if (IsPlayerFlying())
-    {
-        if (CanLandOverworldFlight())
-        {
-            sItemUseOnFieldCB = ItemUseOnFieldCB_SkyCharm;
-            SetUpItemUseOnFieldCallback(taskId);
-        }
-        else
-        {
-            PlaySE(SE_BOO);
-            DisplayCannotUseItemMessage(taskId, tUsingRegisteredKeyItem, sText_SkyCharmCantLand);
-        }
-    }
-    else if (CanUseOverworldFlight())
-    {
-        sItemUseOnFieldCB = ItemUseOnFieldCB_SkyCharm;
-        SetUpItemUseOnFieldCallback(taskId);
-    }
-    else
-    {
-        switch (gMapHeader.mapType)
-        {
-        case MAP_TYPE_TOWN:
-        case MAP_TYPE_CITY:
-        case MAP_TYPE_ROUTE:
-        case MAP_TYPE_OCEAN_ROUTE:
-            if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ON_FOOT) || PlayerHasFollowerNPC())
-                DisplayDadsAdviceCannotUseItemMessage(taskId, tUsingRegisteredKeyItem);
-            else
-                DisplayCannotUseItemMessage(taskId, tUsingRegisteredKeyItem, sText_SkyCharmNoBadge);
-            break;
-        default: // guardrail 5: indoors/caves/underwater/secret bases
-            DisplayCannotUseItemMessage(taskId, tUsingRegisteredKeyItem, sText_SkyCharmOnlyOutdoors);
-            break;
-        }
-    }
-}
-
 // Task 6: fixed one-way warp to the World Transit hub (same call sequence as the
 // `warp` script command). No warp-back-out exists by design - the player re-enters
 // a region only through the hub attendants.
@@ -519,8 +456,7 @@ static bool32 CannotUseHubReturnHere(void)
         // Underwater: the raw DoWarp would skip the surfacing path entirely (the vanilla
         // escape items all special-case this state). Surface first, then warp.
         || gMapHeader.mapType == MAP_TYPE_UNDERWATER
-        // Escort/follow-me NPC: warping strands the escorted NPC's script state (same
-        // predicate the Sky Charm uses). Compiles to FALSE with FNPC followers off.
+        // Warping would strand the escorted NPC's script state.
         || PlayerHasFollowerNPC();
 }
 

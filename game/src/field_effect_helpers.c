@@ -398,10 +398,6 @@ static bool32 TryCreateShadowFieldEffect(void)
             return FALSE;
     }
     objectEventId = GetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
-    // The overworld-flight pair carries its own dedicated ground shadow; the
-    // standard object shadow would double it (ground effects re-arm it every step).
-    if (gObjectEvents[objectEventId].isPlayer && IsPlayerFlying())
-        return FALSE;
     graphicsInfo = GetObjectEventGraphicsInfo(gObjectEvents[objectEventId].graphicsId);
     if (graphicsInfo->shadowSize == SHADOW_SIZE_NONE) // don't create a shadow at all
         return FALSE;
@@ -456,7 +452,6 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
          || objectEvent->inHotSprings
          || objectEvent->inSandPile
          || gWeatherPtr->noShadows
-         || (objectEvent->isPlayer && IsPlayerFlying()) // flight has its own dedicated shadow
          || MetatileBehavior_IsPokeGrass(objectEvent->currentMetatileBehavior)
          || MetatileBehavior_IsPuddle(objectEvent->currentMetatileBehavior)
          || MetatileBehavior_IsSurfableWaterOrUnderwater(objectEvent->currentMetatileBehavior)
@@ -1396,7 +1391,7 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #define sPrevX        data[6]
 #define sPrevY        data[7]
 
-// Mount overlay (surf + overworld flight), after the dynamic_surf_ows reference:
+// Surf overlay, after the dynamic_surf_ows reference:
 // the mount's base sprite stays BEHIND the rider, and the bottom half of the
 // mount's current frame is drawn a second time just in FRONT of the rider, so
 // the player sits IN the mount instead of perched wholly on top of it. The
@@ -1528,10 +1523,8 @@ u32 FldEff_SurfBlob(void)
     u16 monGfxId = OBJ_EVENT_GFX_SPECIES(NONE);
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    // Dynamic surf mount is for the player's blob only: NPC-follower blobs stay
-    // generic, and Sky Charm flight reuses the surf pose without ever starting
-    // this effect (the IsPlayerFlying check is belt-and-braces).
-    if (gFieldEffectArguments[2] == gPlayerAvatar.objectEventId && !IsPlayerFlying())
+    // NPC followers keep the generic Surf effect.
+    if (gFieldEffectArguments[2] == gPlayerAvatar.objectEventId)
         monGfxId = GetSurfMountGraphicsId(); // follower-first, knows-or-can-learn (see event_object_movement.c)
 
     if (monGfxId != OBJ_EVENT_GFX_SPECIES(NONE))

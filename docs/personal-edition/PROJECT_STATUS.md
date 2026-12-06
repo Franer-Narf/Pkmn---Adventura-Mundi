@@ -1,3 +1,11 @@
+## 5.1 — monturas independientes y vuelo libre, 2026-12-06
+
+**Completada en alcance dirigido.** La única ruta jugable independiente localizada en 4.6 era el vuelo libre de Sky Charm. Se retiraron su entrega opcional, sus controles y sus efectos exclusivos. En partidas propias anteriores, Sky Charm queda como objeto clave inerte y Continue despeja solo sus accesos de Select. El guía del hub conserva su posición y orienta sobre las rutas normales. Se conservan las bicicletas, el Vuelo tradicional, Teletransporte, las habilidades acuáticas, el acompañante, los ferris y los accesos regionales.
+
+La compilación incremental desde `0a463566086eb750ac67e9ccfb7beddf06f39f55` terminó con código 0. ROM enlazada **23.139.512 B** (−3.936 B), EWRAM **239.476 B** (−8 B), IWRAM **28.204 B** (igual). `TEST_PLAN.md` registra **236/236 aserciones Lua** en nueve ejecuciones sobre 5.1 y seis aserciones de preparación sobre 4.6. `BUILD.md` recoge hashes, comandos y mediciones. Guardado propio v16/AMND verificado con partida nueva y Continue de una partida anterior guardada con Sky Charm. Exclusión de Arceus 18/18.
+
+RF-06 queda acreditado parcialmente. La unificación funcional de bicicletas se reserva a 5.2 y cada subtarea posterior requiere autorización. Siguen pendientes las campañas completas, la suite general de combate y los máximos dinámicos globales.
+
 # Estado vigente — Fase 4 cerrada en alcance dirigido, 2026-12-06
 
 4.6 consolida RF-07, RF-08, RF-09, RF-10, RF-17, RF-21 y RF-33. Se reutilizó sin recompilar la ROM de `adventura-4.5-stable` (`5b8109cd26f18d17538d74733077991357daf29c`). El cierre consta de documentación y validación de integridad. Las pruebas dirigidas no reprodujeron ninguna regresión material y no se aplicaron correcciones funcionales.

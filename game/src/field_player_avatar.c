@@ -8,9 +8,7 @@
 #include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
-#include "field_move.h"
 #include "field_screen_effect.h"
-#include "field_weather.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
@@ -22,7 +20,6 @@
 #include "random.h"
 #include "rotating_gate.h"
 #include "rtc.h"
-#include "safari_zone.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
@@ -71,21 +68,6 @@ EWRAM_DATA struct ObjectEvent gObjectEvents[OBJECT_EVENTS_COUNT] = {};
 EWRAM_DATA struct PlayerAvatar gPlayerAvatar = {};
 EWRAM_DATA struct SpinData gPlayerSpinData = {};
 
-// F1 overworld free-flight (Sky Charm). Runtime-only state, deliberately kept
-// OUTSIDE gPlayerAvatar: that struct is memset on every return to field
-// (SpawnObjectEventsOnReturnToField) and on every warp, while flight must
-// survive menu round-trips and end on warps (handled in InitPlayerAvatar).
-static EWRAM_DATA bool8 sFlightActive = FALSE;
-// EWRAM demands zero init; ResetOverworldFlight (InitPlayerAvatar) arms the MAX_SPRITES sentinel before any use
-static EWRAM_DATA u8 sFlightMountSpriteId = 0;
-static EWRAM_DATA u8 sFlightShadowSpriteId = 0;
-static EWRAM_DATA u8 sFlightOverlaySpriteId = 0;
-static EWRAM_DATA u8 sFlightWindSpriteId = 0;
-
-#define FLIGHT_MOUNT_GFX      OBJ_EVENT_GFX_SPECIES(FLYGON)  // ridden flying-mon sprite
-#define FLIGHT_HOVER_OFFSET   (-16)                          // px the rider+mount rise (y2 only; logical tile unmoved)
-#define FLIGHT_WIND_FLDEFFOBJ FLDEFFOBJ_GROUND_IMPACT_DUST   // reused gust puff, no new art
-
 // static declarations
 static u8 ObjectEventCB2_NoMovement2(void);
 static bool8 TryUpdatePlayerSpinDirection(void);
@@ -118,12 +100,6 @@ static bool8 ForcedMovement_SpinLeft(void);
 static bool8 ForcedMovement_SpinUp(void);
 static bool8 ForcedMovement_SpinDown(void);
 static void PlaySpinSound(void);
-
-static void MovePlayerFlying(enum Direction);
-static enum Collision CheckForPlayerAvatarFlyingCollision(enum Direction);
-static void CreateFlightMountSprite(void);
-static void DestroyFlightMountSprite(void);
-static void SpriteCB_FlightMount(struct Sprite *);
 
 static void MovePlayerNotOnBike(enum Direction, u16);
 static u8 CheckMovementInputNotOnBike(enum Direction);
@@ -473,9 +449,7 @@ static void npc_clear_strange_bits(struct ObjectEvent *objEvent)
 
 static void MovePlayerAvatarUsingKeypadInput(enum Direction direction, u16 newKeys, u16 heldKeys)
 {
-    if (sFlightActive)
-        MovePlayerFlying(direction);
-    else if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
         MovePlayerOnBike(direction, newKeys, heldKeys);
     else
         MovePlayerNotOnBike(direction, heldKeys);
@@ -518,9 +492,6 @@ bool8 TryDoMetatileBehaviorForcedMovement(void)
 static u8 GetForcedMovementByMetatileBehavior(void)
 {
     u8 i;
-
-    if (sFlightActive)
-        return 0; // airborne: ice, currents, slopes and spin tiles don't grip
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_CONTROLLABLE))
     {
@@ -992,291 +963,8 @@ static enum Collision CheckForPlayerAvatarStaticCollision(enum Direction directi
     return CheckForObjectEventStaticCollision(playerObjEvent, x, y, direction, MapGridGetMetatileBehaviorAt(x, y));
 }
 
-// ---------------------------------------------------------------------------
-// F1 overworld free-flight (Sky Charm)
-// ---------------------------------------------------------------------------
-
-bool32 IsPlayerFlying(void)
-{
-    return sFlightActive;
-}
-
-// F1 use gate - the single tunable choke point for takeoff.
-bool32 CanUseOverworldFlight(void)
-{
-    switch (gMapHeader.mapType)
-    {
-    // Outdoor surface maps only; INDOOR, UNDERGROUND (caves), UNDERWATER and
-    // SECRET_BASE all refuse (guardrail 5).
-    case MAP_TYPE_TOWN:
-    case MAP_TYPE_CITY:
-    case MAP_TYPE_ROUTE:
-    case MAP_TYPE_OCEAN_ROUTE:
-        break;
-    default:
-        return FALSE;
-    }
-    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ON_FOOT)
-     || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_FORCED_MOVE))
-        return FALSE;
-    if (PlayerHasFollowerNPC())
-        return FALSE; // a scripted companion can't follow into the air
-    if (GetSafariZoneFlag())
-        return FALSE; // safari sessions stay on foot - no flying over the fences
-    // Guardrail 7 (no toggling mid-script/cutscene) needs no probe here: the bag
-    // and the registered SELECT item are unreachable while a script has the field
-    // input locked, and forced movement blocks button input at the source.
-    // Same per-region badge as the HM Fly field-move gate (IsFieldMoveUnlocked_Fly),
-    // so overworld flight and Fly unlock at the same moment in each region.
-    return IsFieldMoveUnlocked(FIELD_MOVE_FLY);
-}
-
-// Guardrail 2: land only where a normal step could stand at ground level.
-bool32 CanLandOverworldFlight(void)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    s16 x = playerObjEvent->currentCoords.x;
-    s16 y = playerObjEvent->currentCoords.y;
-    u8 behavior = MapGridGetMetatileBehaviorAt(x, y);
-    u8 elevation = MapGridGetElevationAt(x, y);
-
-    // EndOverworldFlight takes the player's elevation from this tile. A transition or bridge
-    // tile gives no ground level, and a surf-level tile would let the player walk onto water.
-    if (elevation == ELEVATION_TRANSITION || elevation == ELEVATION_SURF || elevation == ELEVATION_MULTI_LEVEL
-     || MetatileBehavior_IsSurfableWaterOrUnderwater(behavior)
-     || MetatileBehavior_IsWaterfall(behavior)
-     || MetatileBehavior_IsJumpSouth(behavior)
-     || MetatileBehavior_IsJumpNorth(behavior)
-     || MetatileBehavior_IsJumpEast(behavior)
-     || MetatileBehavior_IsJumpWest(behavior))
-        return FALSE;
-    // Flight skips coord events, so a landing on a live trigger would put the player past it without
-    // the step that fires it. Cinnabar's and Viridian's gym doors are locked by exactly such a tile.
-    if (IsCoordScriptPendingAt(x, y, elevation))
-        return FALSE;
-    // Same test a normal step onto this tile would run: walls, elevation
-    // mismatch, and any object event underneath.
-    return GetCollisionAtCoords(playerObjEvent, x, y, playerObjEvent->facingDirection) == COLLISION_NONE;
-}
-
-void StartOverworldFlight(void)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-
-    sFlightActive = TRUE;
-    // Airborne: drop the takeoff elevation so the player has no fixed ground level (same as a
-    // fresh spawn, InitPlayerAvatar). Otherwise CanLandOverworldFlight -> IsElevationMismatchAt
-    // keeps comparing against the takeoff elevation, so you could only land back on ground at
-    // that same height - landing on a lower (or any different-elevation) area was refused. With
-    // ELEVATION_TRANSITION there is no mismatch, so you can land on any walkable tile, and
-    // EndOverworldFlight takes the landing tile's elevation.
-    playerObjEvent->currentElevation = ELEVATION_TRANSITION;
-    ObjectEventSetGraphicsId(playerObjEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
-    ObjectEventTurn(playerObjEvent, playerObjEvent->movementDirection);
-    SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
-    // Pin the rider's oam priority for the whole flight: each step otherwise re-asserts
-    // elevation-driven priority, and whether the mount callback re-wins that same frame
-    // depends on sprite slot order - lose the race and the mon draws over the player
-    // (most blatant pointed north, where the mount's back-view frame covers the rider).
-    playerObjEvent->fixedPriority = TRUE;
-    CreateFlightMountSprite();
-    PlaySE(SE_M_FLY);
-}
-
-void EndOverworldFlight(void)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-
-    sFlightActive = FALSE;
-    DestroyFlightMountSprite();
-    gSprites[playerObjEvent->spriteId].y2 = 0;
-    playerObjEvent->fixedPriority = FALSE;
-    // Flight left the player at ELEVATION_TRANSITION, which matches every tile, so the first
-    // step off a shore would go onto the water on foot.
-    playerObjEvent->currentElevation = MapGridGetElevationAt(playerObjEvent->currentCoords.x, playerObjEvent->currentCoords.y);
-    playerObjEvent->previousElevation = playerObjEvent->currentElevation;
-    gSprites[playerObjEvent->spriteId].oam.priority = ElevationToPriority(playerObjEvent->previousElevation);
-    ObjectEventSetGraphicsId(playerObjEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
-    ObjectEventTurn(playerObjEvent, playerObjEvent->movementDirection);
-    SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
-    // Standard object shadow back immediately (ground effects would only
-    // re-arm it on the next step).
-    SetUpShadow(playerObjEvent);
-    PlaySE(SE_LEDGE);
-}
-
-// Map (re)load path: sprites are torn down wholesale, so only drop the state.
-// Flight never survives a warp; every warp destination stands on solid ground.
-void ResetOverworldFlight(void)
-{
-    sFlightActive = FALSE;
-    sFlightMountSpriteId = MAX_SPRITES;
-    sFlightShadowSpriteId = MAX_SPRITES;
-    sFlightWindSpriteId = MAX_SPRITES;
-    sFlightOverlaySpriteId = MAX_SPRITES;
-}
-
-static void CreateFlightMountSprite(void)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    struct Sprite *playerSprite = &gSprites[playerObjEvent->spriteId];
-
-    sFlightMountSpriteId = CreateObjectGraphicsSpriteUnchecked(GetFlightMountGraphicsId(), SpriteCB_FlightMount,
-                                                      playerSprite->x, playerSprite->y + 8, 150);
-    sFlightOverlaySpriteId = MAX_SPRITES;
-    if (sFlightMountSpriteId != MAX_SPRITES)
-    {
-        gSprites[sFlightMountSpriteId].coordOffsetEnabled = TRUE;
-        // Rider-in-front strip of the mount (see CreateMountOverlaySprite);
-        // synced every frame by SpriteCB_FlightMount.
-        sFlightOverlaySpriteId = CreateMountOverlaySprite(sFlightMountSpriteId);
-    }
-    else
-    {
-        // No mount callback to pin the rider above the map layers; fixedPriority keeps this.
-        playerSprite->oam.priority = 0;
-        playerSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
-    }
-    // Dedicated ground shadow. FLDEFF_SHADOW is unusable here: UpdateShadowFieldEffect
-    // stops it the moment the flyer crosses water/puddles/grass and it never respawns.
-    // This one is driven directly by SpriteCB_FlightMount and lives for the whole flight.
-    // Normal (walking) shadow size - the large one read as a dark slab under the pair.
-    LoadSpriteSheetByTemplate(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SHADOW_M], 0, 0);
-    sFlightShadowSpriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SHADOW_M],
-                                              playerSprite->x, playerSprite->y + 14, 0xFF);
-    if (sFlightShadowSpriteId != MAX_SPRITES)
-    {
-        gSprites[sFlightShadowSpriteId].callback = SpriteCallbackDummy;
-        gSprites[sFlightShadowSpriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        gSprites[sFlightShadowSpriteId].oam.priority = ElevationToPriority(playerObjEvent->previousElevation);
-        gSprites[sFlightShadowSpriteId].coordOffsetEnabled = TRUE;
-    }
-    // Wind/gust puff (reuses the ground-impact dust art) trailing under the airborne
-    // pair to sell motion. Like the shadow it is driven by SpriteCB_FlightMount and
-    // looped for the whole flight; its own template callback is parked with Dummy.
-    // (No LoadSpriteSheetByTemplate: this template's tileTag is TAG_NONE, so it loads via the
-    // per-frame image path - a sheet load would be a no-op.)
-    sFlightWindSpriteId = CreateSpriteAtEndUnchecked(gFieldEffectObjectTemplatePointers[FLIGHT_WIND_FLDEFFOBJ],
-                                            playerSprite->x, playerSprite->y + 8, 0xFF);
-    if (sFlightWindSpriteId != MAX_SPRITES)
-    {
-        struct Sprite *wind = &gSprites[sFlightWindSpriteId];
-
-        wind->callback = SpriteCallbackDummy;
-        // FLDEFFOBJ_GROUND_IMPACT_DUST's paletteTag is a field-effect tag, not an object-event
-        // one, so LoadObjectEventPalette can't find it (returns 0xFF -> truncates to OBJ slot 15,
-        // drawing the gust with a garbage palette). Load the general field-effect palette the way
-        // the rest of the codebase does (see wild_encounter_ow.c / faraway_island.c).
-        wind->oam.paletteNum = LoadSpritePalette(&gSpritePalette_GeneralFieldEffect0);
-        UpdateSpritePaletteWithWeather(wind->oam.paletteNum, FALSE);
-        wind->coordOffsetEnabled = TRUE;
-    }
-}
-
-static void DestroyFlightMountSprite(void)
-{
-    // Overlay first: it aliases the mount's palette, so the mount's
-    // FieldEffectFreePaletteIfUnused below sees the true refcount.
-    if (sFlightOverlaySpriteId != MAX_SPRITES)
-    {
-        DestroySprite(&gSprites[sFlightOverlaySpriteId]);
-        sFlightOverlaySpriteId = MAX_SPRITES;
-    }
-    if (sFlightMountSpriteId != MAX_SPRITES)
-    {
-        u8 paletteNum = gSprites[sFlightMountSpriteId].oam.paletteNum;
-
-        DestroySprite(&gSprites[sFlightMountSpriteId]);
-        FieldEffectFreePaletteIfUnused(paletteNum);
-        sFlightMountSpriteId = MAX_SPRITES;
-    }
-    if (sFlightShadowSpriteId != MAX_SPRITES)
-    {
-        DestroySprite(&gSprites[sFlightShadowSpriteId]);
-        sFlightShadowSpriteId = MAX_SPRITES;
-    }
-    if (sFlightWindSpriteId != MAX_SPRITES)
-    {
-        DestroySprite(&gSprites[sFlightWindSpriteId]);
-        sFlightWindSpriteId = MAX_SPRITES;
-    }
-}
-
-#define sBobTimer data[0]
-
-static void SpriteCB_FlightMount(struct Sprite *sprite)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    struct Sprite *playerSprite = &gSprites[playerObjEvent->spriteId];
-    s16 bobY = FLIGHT_HOVER_OFFSET + ((++sprite->sBobTimer & 0x10) ? 2 : 0);
-
-    // Wings stay in motion: always run the directional GO anim.
-    StartSpriteAnimIfDifferent(sprite, GetMoveDirectionAnimNum(playerObjEvent->facingDirection));
-    sprite->x = playerSprite->x;
-    sprite->y = playerSprite->y + 8;
-    sprite->y2 = bobY;
-    playerSprite->y2 = bobY;
-    // Airborne: both rider and mount draw above every map layer, so tree-tops and
-    // wall tiles never clip over them (the player's elevation-driven re-assert is
-    // parked via fixedPriority for the flight).
-    sprite->oam.priority = 0;
-    playerSprite->oam.priority = 0;
-    // Anim frame changes reset subsprite mode to SUBSPRITES_ON, which makes the mon's
-    // pieces render at their table priority (2) instead of the pair's 0 - re-pin it.
-    sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
-    // The player's pieces have the same trap: left at SUBSPRITES_ON their table
-    // priority (2) overrides the pinned 0, so map layers (treetops) cover the
-    // rider while the mount stays on top - punch-through that shifted with facing.
-    playerSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
-    // Reference (dynamic_surf_ows) draw model, same as surf: the mount base is
-    // ALWAYS behind the rider in all four facings, and the mount's bottom half
-    // is re-drawn in front of the rider by the overlay strip, so the player
-    // sits IN the mount. No per-direction whole-sprite swaps.
-    playerSprite->subpriority = 24;
-    sprite->subpriority = 28;
-    sprite->invisible = playerSprite->invisible;
-    if (sFlightOverlaySpriteId != MAX_SPRITES)
-        SyncMountOverlaySprite(&gSprites[sFlightOverlaySpriteId], sprite, playerSprite);
-    if (sFlightShadowSpriteId != MAX_SPRITES)
-    {
-        struct Sprite *shadow = &gSprites[sFlightShadowSpriteId];
-
-        // The shadow holds the ground (no bob) while the pair hovers above it.
-        shadow->x = playerSprite->x;
-        shadow->y = playerSprite->y + 14;
-        shadow->y2 = 0;
-        // Ground priority must follow the tile under the flyer: a fixed 2 vanishes
-        // behind bridge BG layers (priority 1) while the pair stays visible above.
-        shadow->oam.priority = ElevationToPriority(playerObjEvent->previousElevation);
-        // noShadows (battle transitions, fog): a BLEND sprite left visible gets
-        // composited with the transition's blend program as a garbage slab.
-        shadow->invisible = playerSprite->invisible || gWeatherPtr->noShadows;
-    }
-    if (sFlightWindSpriteId != MAX_SPRITES)
-    {
-        struct Sprite *wind = &gSprites[sFlightWindSpriteId];
-        // Gust sits in the airspace between the lifted pair and the grounded shadow
-        // (near the true tile, NOT riding the full lift) so the vertical gap reads as
-        // altitude, swaying side to side with a small flutter. Drawn above the map but
-        // behind the rider/mount (subpriority 30 vs 20/24) so it never covers the rider.
-        wind->x = playerSprite->x + ((sprite->sBobTimer & 0x8) ? 3 : -3);
-        wind->y = playerSprite->y + 10;
-        wind->y2 = (sprite->sBobTimer & 0x8) ? -2 : 0;
-        wind->oam.priority = 0;
-        wind->subpriority = 30;
-        wind->invisible = playerSprite->invisible;
-        // Loop the one-shot dust anim so the gust keeps puffing for the whole flight.
-        if (wind->animEnded)
-            StartSpriteAnim(wind, 0);
-    }
-}
-
-#undef sBobTimer
-
-// Seams walkers never reach. The Sky Charm flies over the walls in front of them, and the Saffron
-// routes keep sealed pockets beside theirs that a flier can land in. Saffron's stand-in is scenery
-// the routes draw in place of the walled city, with no people, doors or warps. Route 28 lies past
-// the Reception Gate's guard, who stands until the Johto Hall of Fame; Route 26 North is his side.
+// Keep the scenery-only Saffron seam closed and preserve the original guard
+// between Route 26 North and Route 28 until Johto's Hall of Fame.
 static bool32 IsConnectionClosedAt(s16 x, s16 y)
 {
     const struct MapConnection *connection = GetMapConnectionAtPos(x, y);
@@ -1292,48 +980,6 @@ static bool32 IsConnectionClosedAt(s16 x, s16 y)
         return here == MAP_ROUTE26NORTH && !FlagGet(FLAG_INDIGOJUNCTION_HIDE_SILVER_GUARD);
     default:
         return FALSE;
-    }
-}
-
-// Guardrail 1: only the map border and a closed seam stop flight - stepping where
-// there is no connection is blocked exactly as on foot (GetCollisionAtCoords uses
-// the same GetMapBorderIdAt test); everything else (walls, ledges, water, elevation,
-// object events) is passed over.
-static enum Collision CheckForPlayerAvatarFlyingCollision(enum Direction direction)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    s16 x = playerObjEvent->currentCoords.x;
-    s16 y = playerObjEvent->currentCoords.y;
-
-    MoveCoords(direction, &x, &y);
-    if (GetMapBorderIdAt(x, y) == CONNECTION_INVALID || !CanCameraMoveInDirection(direction)
-     || IsConnectionClosedAt(x, y))
-        return COLLISION_IMPASSABLE;
-    return COLLISION_NONE;
-}
-
-static void MovePlayerFlying(enum Direction direction)
-{
-    switch (CheckMovementInputNotOnBike(direction))
-    {
-    case NOT_MOVING:
-        PlayerFaceDirection(GetPlayerFacingDirection());
-        break;
-    case TURN_DIRECTION:
-        PlayerTurnInPlace(direction);
-        break;
-    case MOVING:
-        if (CheckForPlayerAvatarFlyingCollision(direction) != COLLISION_NONE)
-        {
-            PlayerNotOnBikeCollide(direction);
-        }
-        else
-        {
-            PlayerWalkFaster(direction); // Mach Bike top speed, no ramp-up
-            // The dedicated flight shadow (SHADOW_L in SpriteCB_FlightMount) is
-            // the ONLY shadow airborne; FldEff_Shadow rejects the flying player.
-        }
-        break;
     }
 }
 
@@ -2104,21 +1750,6 @@ void SetPlayerAvatarExtraStateTransition(u16 graphicsId, u8 transitionFlag)
 {
     u8 stateFlag = GetPlayerAvatarStateTransitionByGraphicsId(graphicsId, gPlayerAvatar.gender);
 
-    if (sFlightActive)
-    {
-        // Mid-flight return to field (menu teardown rebuilt all sprites): the
-        // surf-pose gfx must not be read back as surfing (would spawn a surf
-        // blob on land) - stay on foot and reattach the flight mount instead.
-        gPlayerAvatar.transitionFlags |= transitionFlag;
-        DoPlayerAvatarTransition();
-        gPlayerAvatar.flags |= PLAYER_AVATAR_FLAG_ON_FOOT;
-        ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId],
-                                 GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_SURFING));
-        sFlightMountSpriteId = MAX_SPRITES; // old mount died with the sprite reset
-        CreateFlightMountSprite();
-        return;
-    }
-
     gPlayerAvatar.transitionFlags |= stateFlag | transitionFlag;
     DoPlayerAvatarTransition();
 }
@@ -2147,7 +1778,6 @@ void InitPlayerAvatar(s16 x, s16 y, enum Direction direction, enum Gender gender
     objectEvent->warpArrowSpriteId = CreateWarpArrowSprite();
     ObjectEventTurn(objectEvent, direction);
     ClearPlayerAvatarInfo();
-    ResetOverworldFlight(); // flight never survives a warp
     gPlayerAvatar.runningState = NOT_MOVING;
     gPlayerAvatar.tileTransitionState = T_NOT_MOVING;
     gPlayerAvatar.objectEventId = objectEventId;

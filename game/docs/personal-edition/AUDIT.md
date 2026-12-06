@@ -1,3 +1,16 @@
+## 5.1 — cobertura parcial de RF-06, 2026-12-06
+
+| Ruta auditada en 4.6 | Resultado en 5.1 |
+|---|---|
+| Monturas terrestres y acuáticas independientes | La base carecía de menús, tablas de compatibilidad y activadores propios para estas monturas. Se conservaron los controles de bicicleta y los gráficos de Surf que elige el motor de campo. |
+| Monturas aéreas y movimiento libre | Se retiraron `ItemUseOutOfBattle_SkyCharm`, los puntos de entrada y salida de vuelo libre, la ruta de movimiento sobre terreno, los recursos programáticos de vuelo y sus cinco bytes de estado temporal. El examen de código, scripts y símbolos enlazados confirmó su ausencia. La opción de compilación `OW_FLAG_POKE_RIDER` ya estaba desactivada y correspondía al atajo del mapa de Vuelo tradicional. |
+| Recepción, bolsa y Select | El viajero opcional de RegionHub conserva su posición. Su acción ahora da indicaciones sin otorgar el objeto. `ITEM_SKY_CHARM` conserva ID 891, bolsillo e icono. En una partida anterior su menú ofrece solo Cancelar. Continue libera sus atajos y el manipulador genérico rechaza cualquier llamada restante. |
+| Animaciones y recursos compartidos | Se eliminaron la lógica específica de sombra, superposición y viento de vuelo libre. El icono compartido, los gráficos de especies y efectos de campo permanecen para Surf, Vuelo, escenas y acompañantes. Se conservaron los archivos de recursos gráficos. |
+| Reglas de mapa y argumentos | Se mantienen las comprobaciones normales de conexiones, límites, puertas, medallas y eventos, incluidos los ajustes de Mahogany, Reception Gate, Blackthorn, Saffron, Viridian, Cinnabar y Ever Grande. El ferri internacional sigue condicionado por la Liga y el registro de Hoenn. |
+| Guardado y pasos | El estado de vuelo era temporal y la versión 4.6 impedía guardar mientras estaba activo. En 5.1 los pasos vuelven por la ruta normal en todos los contextos de exploración. Se verificaron carga del Buscapelea, eclosión e inicio de combate por contacto con un salvaje visible. Los módulos de fecha y clima conservan su código. |
+
+La columna RF-06 de la auditoría histórica inferior describe la base. El cierre de 5.1 acredita la retirada de monturas independientes y vuelo libre. RF-06 conserva pendiente la unificación de bicicletas de 5.2.
+
 ## 4.6 — trazabilidad y regresión dirigida de la Fase 4, 2026-12-06
 
 Las reglas de aceptación se contrastaron con los apartados 9–11 y 21.1 del maestro v3.3 y con `DECISIONS.md`. La trazabilidad histórica permanece en `v3.3/TRACEABILITY.md`. Esta matriz registra el resultado vigente sin editar la especificación histórica.

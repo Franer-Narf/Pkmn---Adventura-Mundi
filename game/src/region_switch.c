@@ -382,20 +382,6 @@ void RegionHub_ScrCountWorldTourBadges(struct ScriptContext *ctx)
     gSpecialVar_0x8003 = johto;
 }
 
-// Sky Charm give-gate (F1). The World Transit keeper only hands over the overworld
-// free-flight charm once the player can actually FLY: they must hold the Fly HM AND
-// have earned a region's Fly badge. The badge check mirrors the USE gate exactly
-// (IsFieldMoveUnlocked_Fly in field_move.c: Kanto Thunder = idx 2, Johto Mineral /
-// Hoenn Feather = idx 5). VAR_RESULT = TRUE only when both conditions hold.
-void RegionHub_ScrCanFly(struct ScriptContext *ctx)
-{
-    bool32 hasFlyBadge = HasBadge(REGION_KANTO, 2)   // FLAG_KANTO_BADGE_3
-                      || HasBadge(REGION_JOHTO, 5)   // FLAG_JOHTO_BADGE_6
-                      || HasBadge(REGION_HOENN, 5);  // FLAG_BADGE06_GET
-
-    gSpecialVar_Result = (CheckBagHasItem(ITEM_HM_FLY, 1) && hasFlyBadge) ? TRUE : FALSE;
-}
-
 // Region-switch: box the player's entire party into the global PC. The party is fully
 // retrievable later; obedience while it is out is enforced by the CURRENT region's badges
 // (see battle_util.c). Each present mon is copied via CopyMonToPC then cleared; if the PC

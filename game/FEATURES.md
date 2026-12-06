@@ -81,7 +81,6 @@ Four staff members give rewards:
 | Who | Reward |
 |---|---|
 | Charm Curator | Hub Pass and Pokévial on first contact. Then by total badges: 4 Catching Charm, 8 Exp. Charm, 12 Oval Charm, 16 Shiny Charm, 24 EV/IV Changer. |
-| Sky Charm keeper | The Sky Charm, once you hold HM Fly and a Fly badge from any region. |
 | Harbor Master | Eon Ticket after one championship, Old Sea Map after two, Mystic Ticket after all three. |
 | Dex researcher | PP Max at 150 caught, a Master Ball at 300, and 10 Rare Candies for a complete Pokédex. |
 
@@ -231,8 +230,7 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
 - **Cut trees and smashed rocks stay cleared** after you leave the map.
 - **Whirlpool** works by walking into a whirlpool after the seventh Johto badge.
 - **Surfing** shows your own Pokémon carrying you.
-- **Sky Charm.** A key item that toggles free flight outdoors, in any region where you hold the
-  Fly badge.
+- **Fly.** Use the field move to travel to destinations already available on the regional map.
 - **Pokévial.** A key item that fully heals the party twice per charge. Any Pokémon Center nurse
   refills it.
 

@@ -1,3 +1,21 @@
+## 5.1 — regresión dirigida de exploración, 2026-12-06
+
+| Ejecución en el candidato 5.1 | Aserciones | Evidencia |
+|---|---:|---|
+| `NoFreeFlight-Fresh` | 14/14 | Partida nueva con el huevo original, acceso al antiguo NPC con la medalla y MO exigidas por el guion anterior, ausencia de entrega, paseo, carrera y movimiento real en Mach y Acro. |
+| `NoFreeFlight-Legacy` | 14/14 | Continue de un guardado real de 4.6 con Sky Charm, comprobación del bolsillo y de Cancelar como acción, limpieza selectiva de atajos, rechazo de Select, paseo y nuevo Save/Continue con equipo, medalla e inventario conservados. |
+| `WaterFieldMoves` | 72/72 | Surf tradicional, diez ciclos de salida y regreso del acompañante, Cascada en las tres regiones, Buceo, reemergencia y rechazo en superficie inválida. |
+| `JohtoFlyTeleport` | 31/31 | Teletransporte al último centro, Vuelo tradicional con selección real de Azalea y aterrizaje, puertas y recorridos de Johto. |
+| `HoennInternational` | 33/33 | Autorización argumental de Abedul, rechazo anterior al umbral, ferri real al hub y Save/Continue. |
+| `AdventuraRegionalReturn` | 35/35 | Entradas y salidas, viajes efectivos entre regiones, progreso y equipo/PC globales con Continue. |
+| `VsSeeker-charge` | 14/14 | Pasos 99/100, saturación, carga en las tres regiones y preservación mediante Continue. |
+| `AdventuraEggHatch` | 14/14 | Eclosión por pasos del huevo especial y conservación de Latios. |
+| `WildScaling-OWE` | 9/9 | Repelente y encuentro visible real. Conserva especie y nivel del objeto al contacto e inicio de combate. |
+
+Se verificaron los **236/236** resultados con `VERDICT`, `case-result` y código 0, vinculados a la ROM candidata. Aparte, `NoFreeFlight-LegacyWrite` obtuvo **6/6** sobre la ROM de 4.6. Comprobó despegue, aterrizaje y guardado anterior antes de transferir una copia desechable. Se comprobó estáticamente la retirada de las rutas exclusivas, la permanencia de las restricciones de mapas, la estructura del guardado y la exclusión de Arceus 18/18. Reloj, clima y Teletransporte conservan sus rutas. Teletransporte se ejercitó también en emulador.
+
+Los ocho escenarios exclusivos de vuelo libre conservan su historial en `adventura-4.6-stable`. El inventario global de pruebas arrastra suites antiguas sin clasificar desde 4.6. Se usaron ejecuciones directas auditadas y continúa pendiente la validación del inventario completo. Los escenarios no recorren las campañas completas, la suite general de combate ni los máximos dinámicos globales.
+
 ## 4.6 — consolidación y regresión dirigida de la Fase 4, 2026-12-06
 
 | Subtarea | C | Lua | Procedencia de la evidencia |

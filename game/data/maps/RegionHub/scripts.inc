@@ -16,7 +16,7 @@ RegionHub_MapScripts::
 @ the only new-game origin. The Frontier attendant is region-agnostic.
 @ Also here: a healing nurse, storage PC, front-desk mart, specialist vendors,
 @ and the read-only world-tour scoreboard (R8) by the Frontier gate. Key-item
-@ givers (KeyItemAvailabilityAudit S3): the Sky Charm keeper (F1), the Harbor Master in the
+@ givers (KeyItemAvailabilityAudit S3): the Harbor Master in the
 @ south hall (championship-gated event tickets + enable-ship flags) and the Charm Curator
 @ north of the east counter (badge-tiered charms). The four gates line the NORTH DEPARTURE
 @ CONCOURSE (west->east: Frontier at the old league door, then Kanto/Johto/Hoenn league-style
@@ -453,62 +453,13 @@ RegionHub_Text_FrontierLocked:
 	.string "region's POKéMON LEAGUE.\p"
 	.string "Become a CHAMPION, then return.$"
 
-@ F1: Sky Charm giver. Hands out the overworld free-flight key item once the player
-@ can actually FLY -- i.e. holds the Fly HM AND has earned a region's Fly badge
-@ (RegionHub_ScrCanFly mirrors the USE gate in field_move.c: IsFieldMoveUnlocked_Fly).
-@ checkitem is the one-time gate: key items can't be tossed, so no dedicated flag is
-@ needed.
-RegionHub_EventScript_SkyCharmKeeper::
-	lock
-	faceplayer
-	checkitem ITEM_SKY_CHARM
-	goto_if_eq VAR_RESULT, TRUE, RegionHub_EventScript_SkyCharmAlreadyGiven
-	callnative RegionHub_ScrCanFly
-	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_SkyCharmNoBadge
-	msgbox RegionHub_Text_SkyCharmGive, MSGBOX_DEFAULT
-	giveitem ITEM_SKY_CHARM
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox RegionHub_Text_SkyCharmExplain, MSGBOX_DEFAULT
-	closemessage
-	release
+RegionHub_EventScript_Traveler::
+	msgbox RegionHub_Text_Traveler, MSGBOX_NPC
 	end
 
-RegionHub_EventScript_SkyCharmNoBadge::
-	msgbox RegionHub_Text_SkyCharmComeBack, MSGBOX_DEFAULT
-	release
-	end
-
-RegionHub_EventScript_SkyCharmAlreadyGiven::
-	msgbox RegionHub_Text_SkyCharmEnjoy, MSGBOX_DEFAULT
-	release
-	end
-
-RegionHub_Text_SkyCharmGive:
-	.string "Well now! I can tell by your eyes -\n"
-	.string "you've earned a GYM BADGE!\p"
-	.string "A TRAINER the wild flyers respect\n"
-	.string "deserves this.$"
-
-RegionHub_Text_SkyCharmExplain:
-	.string "That's the SKY CHARM.\p"
-	.string "Use it under the open sky and a\n"
-	.string "wild POKéMON will carry you over\l"
-	.string "anything - once you hold the local\l"
-	.string "BADGE that commands the skies.\p"
-	.string "Use it again on solid ground\n"
-	.string "to land.$"
-
-RegionHub_Text_SkyCharmComeBack:
-	.string "The wild flyers won't heed you yet.\p"
-	.string "Come back once you've learned to\n"
-	.string "FLY and earned the BADGE to\l"
-	.string "command it.$"
-
-RegionHub_Text_SkyCharmEnjoy:
-	.string "How's the view from up there?\p"
-	.string "Remember - the flyers won't carry\n"
-	.string "you where you haven't won the\l"
-	.string "BADGE that commands the skies.$"
+RegionHub_Text_Traveler:
+	.string "The attendants at the gates can\n"
+	.string "help you reach another region.$"
 
 @ World-tour board (R8): reads the three per-region badge banks (K9) and shows the running
 @ 24-badge count + per-region breakdown. The grand 24-badge tournament is a future item;
@@ -738,7 +689,7 @@ RegionHub_Text_HarborAllGiven:
 
 @ Charm Curator (KeyItemAudit S3b): badge-tiered charm ladder off the world-tour badge
 @ count (all three regions): 4 CATCHING CHARM / 8 EXP. CHARM / 12 OVAL CHARM /
-@ 16 SHINY CHARM / 24 EV/IV CHANGER. Sky-Charm-keeper clone: checkitem one-time gates,
+@ 16 SHINY CHARM / 24 EV/IV CHANGER. checkitem one-time gates,
 @ one reward per chat, lowest tier first. VAR_0x8000 (badge total) is read before any
 @ giveitem, which clobbers VAR_0x8000/0x8001.
 @ S3b addendum: ahead of the ladder he also hands out the POKEVIAL, unconditionally (no

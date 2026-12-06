@@ -14322,13 +14322,12 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sky Charm"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A charm that calls\n"
-            "a wild POKéMON to\n"
-            "carry you skyward."),
+            "A keepsake from\n"
+            "WORLD TRANSIT."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
-        .type = ITEM_USE_FIELD,
-        .fieldUseFunc = ItemUseOutOfBattle_SkyCharm,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_ShinyCharm,
         .iconPalette = gItemIconPalette_ShinyCharm,
     },

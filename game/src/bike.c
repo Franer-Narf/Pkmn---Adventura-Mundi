@@ -1263,10 +1263,6 @@ bool8 IsBikingDisallowedByPlayer(void)
     s16 x, y;
     u8 tileBehavior;
 
-    // The Sky Charm only takes off on foot. Mounting in mid-air started the cycling theme as the
-    // saved music, and landing put the player on foot with it still playing.
-    if (IsPlayerFlying())
-        return TRUE;
     if (!(gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER)))
     {
         PlayerGetDestCoords(&x, &y);
@@ -1340,10 +1336,6 @@ enum PlayerSpeed GetPlayerSpeed(void)
 
     memcpy(machSpeeds, sMachBikeSpeeds, sizeof(machSpeeds));
 
-    // Sky Charm flight glides at Mach top speed; report NORMAL while hovering
-    // in place so buttons (bag/menu, i.e. landing) still register.
-    if (IsPlayerFlying())
-        return (gPlayerAvatar.runningState == MOVING) ? PLAYER_SPEED_FASTEST : PLAYER_SPEED_NORMAL;
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
         return machSpeeds[gPlayerAvatar.bikeFrameCounter];
     else if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)

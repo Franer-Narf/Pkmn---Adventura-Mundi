@@ -354,26 +354,8 @@ static void ShowSaveInfoWindow(void)
     CopyWindowToVram(sSaveInfoWindowId, COPYWIN_GFX);
 }
 
-static const u8 sText_CantSaveWhileFlying[] = _("Let's land somewhere safe\nbefore saving!");
-
-static u8 SaveCancelWhileFlyingCallback(void)
-{
-    if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON)) {
-        HideSaveMessageWindow();
-        return USM_SAVE_CANCELED;
-    }
-    return USM_SAVE_IN_PROGRESS;
-}
-
 static u8 SaveConfirmSaveCallback(void)
 {
-    // F1 guardrail 6: saving mid-air could reload the player stranded over an
-    // unlandable tile, so refuse politely (mirrors start_menu.c).
-    if (IsPlayerFlying()) {
-        ShowSaveMessage(sText_CantSaveWhileFlying, SaveCancelWhileFlyingCallback);
-        return USM_SAVE_IN_PROGRESS;
-    }
-
     ShowSaveInfoWindow();
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE) {

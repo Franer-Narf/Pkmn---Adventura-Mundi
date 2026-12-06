@@ -34,6 +34,7 @@
 #include "heal_location.h"
 #include "io_reg.h"
 #include "item.h"
+#include "item_menu.h"
 #include "item_icon.h"
 #include "line_break.h"
 #include "link.h"
@@ -1770,8 +1771,7 @@ static const struct WindowTemplate sAutosaveWindowTemplate = {
 // Contexts that must never autosave. Mirrors BuildStartMenuActions' SAVE-hiding branches
 // (link, Union Room, multi partner room, Safari Zone, Bug Contest, Battle Pike, Battle
 // Pyramid) and adds: Trainer Hill + live frontier challenges (both own their save mode -
-// SAVE_LINK/special sectors, resumed via challengeStatus on load), Sky Charm flight
-// (same IsPlayerFlying() guardrail as the manual save dialogs), pending region
+// SAVE_LINK/special sectors, resumed via challengeStatus on load), pending region
 // first-visit arrival scenes (VAR_REGION_ARRIVAL, armed while the party-boxing intro
 // hasn't finished), and a different-file save that must go through the manual overwrite
 // confirmation first.
@@ -1790,8 +1790,7 @@ static bool32 IsAutosaveBlocked(void)
         || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE
         || gSaveBlock2Ptr->frontier.challengeStatus == CHALLENGE_STATUS_SAVING
         || gSaveBlock2Ptr->frontier.challengeStatus == CHALLENGE_STATUS_PAUSED
-        || VarGet(VAR_REGION_ARRIVAL) != 0
-        || IsPlayerFlying();
+        || VarGet(VAR_REGION_ARRIVAL) != 0;
 }
 
 #define tWindowId  data[0]
@@ -2479,6 +2478,16 @@ void CB2_ContinueSavedGame(void)
     ResyncCurrentRegionFromMap(); // re-seed gCurrentRegion on Continue (EWRAM zeroed on reset)
 
     ClearVsSeekerOffers();
+
+    // Keep the retired item in the bag, and free only its old shortcuts.
+#if I_KEY_ITEM_WHEEL
+    for (u32 slot = 0; slot < MAX_REGISTERED_ITEMS; slot++)
+        if (GetRegisteredItem(slot) == ITEM_SKY_CHARM)
+            SetRegisteredItem(slot, ITEM_NONE);
+#else
+    if (gSaveBlock1Ptr->registeredItem == ITEM_SKY_CHARM)
+        gSaveBlock1Ptr->registeredItem = ITEM_NONE;
+#endif
 
     PlayTimeCounter_Start();
     ScriptContext_Init();
