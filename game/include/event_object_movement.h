@@ -280,7 +280,7 @@ const struct ObjectEventTemplate *GetObjectEventTemplateByLocalIdAndMap(u8 local
 u16 LoadSheetGraphicsInfo(const struct ObjectEventGraphicsInfo *info, u16 uuid, struct Sprite *sprite);
 u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemplate, u8 mapNum, u8 mapGroup, s16 cameraX, s16 cameraY);
 bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female);
-u16 GetSurfMountGraphicsId(void);
+u16 GetSurfMountGraphicsId(u8 partyId);
 u16 GetFlightMountGraphicsId(void);
 u16 GetFlightMountGraphicsIdForMon(u8 partyId);
 u16 GetOverworldGraphicsIdForMon(struct Pokemon *mon);

@@ -7,7 +7,7 @@
 -- field_move_scripts.inc). The gates here used Hoenn's order for Johto: Cut at Zephyr, Flash at
 -- Hive, Rock Smash at Plain, Strength at Fog and Fly at Mineral.
 --
--- Mew (it can learn every HM) knows FLASH, ROCK SMASH, STRENGTH and FLY. Each case writes only the
+-- Mew has unrelated combat moves. Each case writes only the
 -- badges a player would hold at that point and drives the move with real input:
 --   1. Dark Cave, Zephyr only: FLASH from the party menu lights the cave. Cianwood City, Zephyr
 --      only: A on a rock offers ROCK SMASH and breaks it (no Zephyr-era rock is reachable on foot,
@@ -41,7 +41,7 @@ local VARS_START = 0x4000
 
 local SPECIES_MEW = 151
 local MOVE_FLASH, MOVE_ROCK_SMASH, MOVE_STRENGTH, MOVE_FLY = 148, 249, 70, 19
-local ROW_FLASH, ROW_FLY = 1, 4          -- SUMMARY, then the known field moves in move-slot order
+local ROW_FLASH, ROW_FLY = 31, 35       -- Field action IDs in the party submenu.
 
 local DARK_CAVE = { g = 94, m = 16, w = 0 }     -- DarkCave_SouthSide, warp 0 from Route 31 (14,20)
 local UNION_B1F = { g = 82, m = 3, w = 3 }      -- UnionCave_B1F, warp 3 from Ruins of Alph (3,13)
@@ -249,7 +249,7 @@ end
 local function useFieldMove(row, tag)
   if not openParty(tag) then return "noparty" end
   F.press("A", 3); F.idle(50)
-  for _ = 1, row do F.press("Down", 2); F.idle(12) end
+  if not F.selectPartyAction(row) then return "noaction" end
   F.shot(tag .. "_row")
   F.press("A", 3)
   for t = 1, 300 do
@@ -272,13 +272,13 @@ local function leaveFlyMap()
 end
 
 F.run(function()
-  if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  if not F.boot() then F.check("boot to the hub", false); F.finish(); return end
   instantText()
   F.check("Mew joins the party", giveMon(SPECIES_MEW, 50), "count " .. F.r8(S.gPartiesCount))
-  writeMoves(S.gParties, { MOVE_FLASH, MOVE_ROCK_SMASH, MOVE_STRENGTH, MOVE_FLY })
+  writeMoves(S.gParties, { 33, 45, 98, 129 })
   local mv = readMoves(S.gParties)
-  F.check("Mew knows FLASH, ROCK SMASH, STRENGTH and FLY",
-    mv[1] == MOVE_FLASH and mv[2] == MOVE_ROCK_SMASH and mv[3] == MOVE_STRENGTH and mv[4] == MOVE_FLY,
+  F.check("Mew has four unrelated combat moves",
+    mv[1] == 33 and mv[2] == 45 and mv[3] == 98 and mv[4] == 129,
     table.concat(mv, ","))
   setFlag(FLAG_SYS_POKEMON_GET, true)
 

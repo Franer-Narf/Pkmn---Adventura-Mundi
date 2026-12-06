@@ -1525,7 +1525,7 @@ u32 FldEff_SurfBlob(void)
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
     // NPC followers keep the generic Surf effect.
     if (gFieldEffectArguments[2] == gPlayerAvatar.objectEventId)
-        monGfxId = GetSurfMountGraphicsId(); // follower-first, knows-or-can-learn (see event_object_movement.c)
+        monGfxId = GetSurfMountGraphicsId(gFieldEffectArguments[3]);
 
     if (monGfxId != OBJ_EVENT_GFX_SPECIES(NONE))
     {

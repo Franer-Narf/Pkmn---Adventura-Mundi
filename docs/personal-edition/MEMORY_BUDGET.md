@@ -1,3 +1,17 @@
+## Medición de 5.4 — habilidades de campo, 2026-12-06
+
+| Región | 5.3 Debian | 5.4 Debian | Delta 5.3 | Delta histórico Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.138.168 B | 23.138.232 B | +64 B | −195.536 B |
+| EWRAM | 239.476 B | 239.476 B | 0 B | +8 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B | −8 B |
+
+La comparación histórica usa otro entorno y no aísla únicamente cambios de código. La ROM de cartucho se rellena hasta 33.554.432 B. La tabla `gFieldMoveInfo` pasa de 256 a 144 B (−112 B) al retirar funciones de desbloqueo e IDs de herramienta por entrada y ampliar de 16 a 18 habilidades. Se reutilizan las tablas de aprendizaje y la caché evolutiva. Las consultas de compatibilidad carecen de asignación de heap propia.
+
+El búfer del submenú añade 16 B al bloque temporal de la interfaz, admite el repertorio entero más las seis acciones ordinarias y reaprovecha la ventana de nueve filas. En el máximo probado, Smeargle con 18 habilidades, se observaron 46.732 B de heap total, 21 sprites, 9 entradas OAM, 9 paletas OBJ, 350 tiles OBJ y 180 tiles BG (5.760 B) para la ventana de acciones. Las muestras se mantuvieron durante el desplazamiento y reapertura. Se revisó la presentación de ambos extremos de la lista. Son muestras del escenario, con medición global de pila y recursos dinámicos pendiente.
+
+El formato v16/AMND y `teams[3]` conservan representación y offsets. Se rederivó la ABI ARM y se comprobó el guardado real tras el uso de habilidades.
+
 ## Medición de 5.3 — Vuelo tradicional, 2026-12-06
 
 | Región de enlace | 5.2 | 5.3 | Delta |

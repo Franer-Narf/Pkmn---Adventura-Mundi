@@ -1,3 +1,13 @@
+## 5.4 — habilidades de campo independientes, 2026-12-06
+
+**Completada en alcance dirigido.** Las 18 habilidades auditadas se ejecutan sin equipar el movimiento, gastar PP ni poseer MT o MO. El submenú original muestra todo el repertorio con desplazamiento vertical. Smeargle alcanza el máximo de 18 mediante Esquema y conserva las seis acciones ordinarias. Las excepciones de Latios, Latias, Diglett y Abra se suman a las capacidades propias de cada forma.
+
+Se comprobó la ejecución de las 18 habilidades. Treparrocas se probó sobre dos casillas temporales en el emulador, según la decisión aprobada para los mapas publicados. Se conservaron los requisitos de medalla, la carta de origen de Vuelo y Teletransporte al último punto de cura. RF-20 queda acreditado para independencia, repertorio y ejecución. Las equivalencias generales de medallas de P-06 siguen en 5.5. V32-P02 incorpora la evidencia del submenú y las habilidades.
+
+Compilación incremental desde `d4b46b49b004137aea3efed62b218675ed20a513`, código 0. ROM enlazada **23.138.232 B** (+64 B), EWRAM **239.476 B**, IWRAM **28.204 B**. Pasaron **15/15 casos C** y **320/320 aserciones Lua** en 16 ejecuciones. Se verificaron v16/AMND, `teams[3]`, Continue, la exclusión de Arceus y los 32 extractos del maestro histórico. Consultar `AUDIT.md`, `TEST_PLAN.md`, `BUILD.md` y `MEMORY_BUDGET.md`.
+
+Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar. Las subtareas 5.5–5.9 requieren autorización individual.
+
 ## 5.3 — Vuelo tradicional y destinos descubiertos, 2026-12-06
 
 **Completada en alcance dirigido.** Se reutilizaron el mapa, el selector, las animaciones y los puntos de aterrizaje originales. El selector confirma el descubrimiento y un punto válido antes de preparar el viaje. Se conservaron los destinos de las tres regiones y las cartas de las Islas Sete, las dos llegadas de Ciudad Colosalia según descubrimiento y el Frente Batalla cuando ya se ha visitado.

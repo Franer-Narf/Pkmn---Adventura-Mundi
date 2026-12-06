@@ -104,7 +104,7 @@ local function useFly()
   if F.cb2() ~= S.CB2_UpdatePartyMenu then return false end
   for _ = 1, flySlot do tap("Down") end
   tap("A", 50)
-  tap("Down") -- Summary, Fly. Pidgeot has no other field move in the fixture.
+  if not F.selectPartyAction(30 + 5) then return false end -- Fly
   tap("A", 65)
   return flyMap() or waitFor(flyMap, 45), true
 end

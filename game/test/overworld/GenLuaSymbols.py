@@ -26,6 +26,7 @@ WANT = [
     "CB2_Credits", "CB2_InitCopyrightScreenAfterBootup",
     "CB2_Story", "sStoryRegion", "sStoryPage", "sStoryDetail", "sStoryProgress",
     "sUsmMemory",
+    "sPartyMenuInternal", "gFieldEffectArguments", "Task_HandleSelectionMenuInput",
     # UsmOpenCloseStress.lua: the restored Start-menu cursor, and the sprite VRAM and OAM matrix
     # allocators, whose popcounts must return to the field baseline after every close.
     "sUsmSavedIcon", "sUsmSavedOffset", "sSpriteTileAllocBitmap", "gOamMatrixAllocBitmap",
@@ -413,6 +414,7 @@ OPTIONAL = {
     "MainCB2_WorldTitleScreen",  # ALL_REGIONS title screen
     "sUsmState",  # PW_GRAPHICAL_START_MENU
     "sUsmMemory",  # PW_GRAPHICAL_START_MENU
+    "sPartyMenuInternal", "gFieldEffectArguments", "Task_HandleSelectionMenuInput",  # present in 5.4 and later
     "gFieldEffectObjectPicTable_SmallLight",  # absent before the street-lamp light existed
     "sDroppedRecordBytes",  # absent before Frontier recordings counted overflow
 }

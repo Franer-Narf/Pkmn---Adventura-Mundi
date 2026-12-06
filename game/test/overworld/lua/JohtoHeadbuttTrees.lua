@@ -20,7 +20,6 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "JohtoHeadbuttTrees")
 
-local GRP_HUB, MAP_HUB = 100, 0
 local GRP_AZALEA, MAP_AZALEA_TOWN = 80, 0
 
 local FLAG_JOHTO_BASE = 0x6000
@@ -101,16 +100,22 @@ local function knows(mon, move)
   return false
 end
 
-local function givePokemon(sh, st, so, lh, lt, lo)
-  F.dbg(); F.idle(60)
-  for _ = 1, 3 do F.press("Down", 3); F.idle(16) end
-  F.press("A", 3); F.idle(60)
-  F.press("Down", 3); F.idle(16)
-  F.press("A", 3); F.idle(60)
-  F.spin(sh, st, so)
-  F.spin(lh, lt, lo)
-  F.idle(90)
-  F.bOut(4); F.idle(60)
+-- Prepare the party using the engine's create-mon script command.
+local function givePokemon(species)
+  local command = S.ScrCmd_createmon | 1
+  local bytes = {
+    0x23, command & 255, (command >> 8) & 255, (command >> 16) & 255, command >> 24,
+    0, 6, species & 255, species >> 8, 5, 0, 0, 0, 0, 0, 2,
+  }
+  local buffer = S.gStringVar4 + 960
+  for i, byte in ipairs(bytes) do F.w8(buffer + i - 1, byte) end
+  local context = S.sGlobalScriptContext
+  F.w8(context, 0)
+  F.w8(context + 1, 1)
+  F.w32(context + 4, 0)
+  F.w32(context + S.ScriptCtx.scriptPtr, buffer)
+  F.w8(S.sGlobalScriptContextStatus, 0)
+  F.idle(30)
 end
 
 local function toAzalea(tag)
@@ -156,9 +161,12 @@ local function said(texts, needle)
 end
 
 F.run(function()
-  if not F.boot(GRP_HUB) then F.check("boot", false); F.finish(); return end
+  if not F.boot() then F.check("boot", false); F.finish(); return end
+  -- Fresh Adventura saves already have the special egg. Use only the test party.
+  for offset = 0, 6 * S.Pokemon.size - 4, 4 do F.w32(S.gParties + offset, 0) end
+  F.w8(S.gPartiesCount, 0)
 
-  givePokemon(1, 2, 8, 0, 0, 4)
+  givePokemon(SPECIES_MAGIKARP)
   local lead = partyMon(0)
   F.check("party lead is a Magikarp without Headbutt",
     F.r8(S.gPartiesCount) == 1 and lead.species == SPECIES_MAGIKARP and not knows(lead, MOVE_HEADBUTT),
@@ -190,16 +198,12 @@ F.run(function()
     ran and said(texts, "small tree") and not said(texts, "used Headbutt!"), table.concat(texts, " / "))
   F.check("flag but only a Magikarp: no battle starts", not battle and F.ow(), where())
 
-  F.check("warp back to the hub", F.warpTo(1, 0, 0, 0, 0, 0, 0, 0, 0, GRP_HUB, MAP_HUB, "hub"), where())
-  givePokemon(0, 1, 5, 0, 0, 4)
+  givePokemon(SPECIES_PIDGEY)
   local pidgey = partyMon(1)
   F.check("party gains a Pidgey that does not know Headbutt",
     F.r8(S.gPartiesCount) == 2 and pidgey.species == SPECIES_PIDGEY and not knows(pidgey, MOVE_HEADBUTT),
     string.format("count=%d species=%d moves=%d,%d,%d,%d", F.r8(S.gPartiesCount), pidgey.species,
       pidgey.moves[1], pidgey.moves[2], pidgey.moves[3], pidgey.moves[4]))
-
-  F.check("warp to Azalea Town again", toAzalea("azalea2"), where())
-  F.check("walk back to (28,13)", toTree("tree2"), where())
 
   johtoFlagSet(FLAG_GET_HEADBUTT, false)
   ran, texts, battle = pressAt("pidgey_noflag")

@@ -219,8 +219,9 @@ struct PartyMenuInternal
 
     u8 windowId[3];
     u8 promptWindowId;
-    u8 actions[9];
+    u8 actions[FIELD_MOVES_COUNT + 6];
     u8 numActions;
+    u8 actionOffset;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
     // It is likely that the 0x160 value used below is a constant defined by
@@ -587,7 +588,7 @@ static void CursorCb_Register(u8);
 static void CursorCb_Trade1(u8);
 static void CursorCb_Trade2(u8);
 static void CursorCb_Toss(u8);
-static void CursorCb_FieldMove(u8);
+static void CursorCb_FieldMove(u8, enum FieldMove);
 static void CursorCb_CatalogBulb(u8);
 static void CursorCb_CatalogOven(u8);
 static void CursorCb_CatalogWashing(u8);
@@ -3642,18 +3643,49 @@ static bool8 ShouldUseChooseMonText(void)
     return FALSE;
 }
 
+// The original window fits nine 16-pixel rows within both the screen and its tile allotment.
+#define PARTY_SELECTION_VISIBLE_ROWS 9
+
+static u8 GetVisibleSelectionRows(void)
+{
+    return min(sPartyMenuInternal->numActions, PARTY_SELECTION_VISIBLE_ROWS);
+}
+
+static void DrawSelectionActions(u8 cursor)
+{
+    u8 windowId = sPartyMenuInternal->windowId[0];
+    u8 rows = GetVisibleSelectionRows();
+    u8 cursorWidth = GetMenuCursorDimensionByFont(FONT_NORMAL, 0);
+    u8 spacing = GetFontAttribute(FONT_NORMAL, FONTATTR_LETTER_SPACING);
+
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+    for (u32 row = 0; row < rows; row++)
+    {
+        u8 action = sPartyMenuInternal->actions[sPartyMenuInternal->actionOffset + row];
+        const u8 *text = action >= MENU_FIELD_MOVES
+                       ? GetMoveName(FieldMove_GetMoveId(action - MENU_FIELD_MOVES))
+                       : sCursorOptions[action].text;
+        u8 colors = action >= MENU_FIELD_MOVES ? 4 : 3;
+
+        AddTextPrinterParameterized4(windowId, FONT_NORMAL, cursorWidth, row * 16 + 1,
+                                     spacing, 0, sFontColorTable[colors], TEXT_SKIP_DRAW, text);
+    }
+    InitMenuInUpperLeftCorner(windowId, rows, cursor, TRUE);
+}
+
 static u8 DisplaySelectionWindow(u8 windowType)
 {
     struct WindowTemplate window;
-    u8 cursorDimension;
-    u8 letterSpacing;
-    u8 i;
+    sPartyMenuInternal->actionOffset = 0;
 
     switch (windowType)
     {
     case SELECTWINDOW_ACTIONS:
-        SetWindowTemplateFields(&window, 0, 19, 19 - (sPartyMenuInternal->numActions * 2), 10, sPartyMenuInternal->numActions * 2, 14, 0x2E9);
+    {
+        u8 rows = GetVisibleSelectionRows();
+        SetWindowTemplateFields(&window, 0, 19, 19 - rows * 2, 10, rows * 2, 14, 0x2E9);
         break;
+    }
     case SELECTWINDOW_ITEM:
         window = sItemGiveTakeWindowTemplate;
         break;
@@ -3673,32 +3705,11 @@ static u8 DisplaySelectionWindow(u8 windowType)
 
     sPartyMenuInternal->windowId[0] = AddWindow(&window);
     DrawStdFrameWithCustomTileAndPalette(sPartyMenuInternal->windowId[0], FALSE, 0x63, 13);
-    if (windowType == SELECTWINDOW_MOVES)
-        return sPartyMenuInternal->windowId[0];
-    cursorDimension = GetMenuCursorDimensionByFont(FONT_NORMAL, 0);
-    letterSpacing = GetFontAttribute(FONT_NORMAL, FONTATTR_LETTER_SPACING);
-
-    for (i = 0; i < sPartyMenuInternal->numActions; i++)
+    if (windowType != SELECTWINDOW_MOVES)
     {
-        const u8 *text;
-        u8 fontColorsId = 3;
-
-        if (sPartyMenuInternal->actions[i] >= MENU_FIELD_MOVES)
-        {
-            fontColorsId = 4;
-            text = GetMoveName(FieldMove_GetMoveId(sPartyMenuInternal->actions[i] - MENU_FIELD_MOVES));
-        }
-        else
-        {
-            text = sCursorOptions[sPartyMenuInternal->actions[i]].text;
-        }
-
-        AddTextPrinterParameterized4(sPartyMenuInternal->windowId[0], FONT_NORMAL, cursorDimension, (i * 16) + 1, letterSpacing, 0, sFontColorTable[fontColorsId], 0, text);
+        DrawSelectionActions(0);
+        ScheduleBgCopyTilemapToVram(0);
     }
-
-    InitMenuInUpperLeftCorner(sPartyMenuInternal->windowId[0], sPartyMenuInternal->numActions, 0, TRUE);
-    ScheduleBgCopyTilemapToVram(0);
-
     return sPartyMenuInternal->windowId[0];
 }
 
@@ -3748,45 +3759,17 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
     }
 }
 
-// IsTeachableHMFieldMove now lives in include/field_move.h (shared with ScrCmd_checkfieldmove).
-
 static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 {
-    u8 i, j;
+    enum Species species = GetValidBattlePartySpecies(&mons[slotId]);
 
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
-
-    // Add field moves to action list
-    for (i = 0; i < MAX_MON_MOVES; i++)
+    for (u32 move = 0; move < FIELD_MOVES_COUNT; move++)
     {
-        for (j = 0; j != FIELD_MOVES_COUNT; j++)
-        {
-            if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == FieldMove_GetMoveId(j))
-            {
-                AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
-                break;
-            }
-        }
+        if (FieldMove_SpeciesCanUse(species, move))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FIELD_MOVES + move);
     }
-
-#if QOL_FIELD_MOVES_NO_TEACH
-    // Also offer HM field moves this mon CAN LEARN (badge-unlocked) but hasn't been
-    // taught. Cap at 4 total field moves to fit the action buffer / on-screen rows.
-    if (!GetMonData(&mons[slotId], MON_DATA_IS_EGG))
-    {
-        enum Species species = GetMonData(&mons[slotId], MON_DATA_SPECIES);
-        for (j = 0; j != FIELD_MOVES_COUNT && sPartyMenuInternal->numActions < 5; j++)
-        {
-            if (!IsTeachableHMFieldMove(j) || !IsFieldMoveUnlocked(j))
-                continue;
-            if (MonKnowsMove(&mons[slotId], FieldMove_GetMoveId(j)))
-                continue;
-            if (CanLearnTeachableMove(species, FieldMove_GetMoveId(j)))
-                AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
-        }
-    }
-#endif
 
     if (!IsPartyOrderLocked())
     {
@@ -3798,10 +3781,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_ITEM);
         if (OW_FOLLOWERS_ENABLED)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_FOLLOW);
-        // 10 rows would push the window off-screen (top = 19 - rows*2), so skip
-        // Nickname for a 4-field-move mon; summary screen rename still covers it.
-        if (sPartyMenuInternal->numActions < 8)
-            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_NICKNAME);
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_NICKNAME);
     }
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);
 }
@@ -3908,38 +3888,46 @@ static void Task_TryCreateSelectionWindow(u8 taskId)
 
 static void Task_HandleSelectionMenuInput(u8 taskId)
 {
-    if (!gPaletteFade.active && MenuHelpers_ShouldWaitForLinkRecv() != TRUE)
+    if (gPaletteFade.active || MenuHelpers_ShouldWaitForLinkRecv())
+        return;
+
+    u8 count = sPartyMenuInternal->numActions;
+    u8 rows = GetVisibleSelectionRows();
+    u8 cursor = Menu_GetCursorPos();
+    u8 *offset = &sPartyMenuInternal->actionOffset;
+    if (count > rows && !JOY_NEW(A_BUTTON | B_BUTTON))
     {
-        s8 input;
-        s16 *data = gTasks[taskId].data;
-
-        if (sPartyMenuInternal->numActions <= 3)
-            input = Menu_ProcessInputNoWrapAround_other();
-        else
-            input = ProcessMenuInput_other();
-
-        data[0] = Menu_GetCursorPos();
-        switch (input)
+        if (JOY_REPEAT(DPAD_ANY) == DPAD_UP && cursor == 0 && *offset > 0)
         {
-        case MENU_NOTHING_CHOSEN:
-            break;
-        case MENU_B_PRESSED:
+            --*offset;
+            DrawSelectionActions(cursor);
             PlaySE(SE_SELECT);
-            PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[2]);
-            if (sPartyMenuInternal->actions[sPartyMenuInternal->numActions - 1] >= MENU_FIELD_MOVES)
-                CursorCb_FieldMove(taskId);
-            else
-                sCursorOptions[sPartyMenuInternal->actions[sPartyMenuInternal->numActions - 1]].func(taskId);
-            break;
-        default:
-            PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[2]);
-            if (sPartyMenuInternal->actions[input] >= MENU_FIELD_MOVES)
-                CursorCb_FieldMove(taskId);
-            else
-                sCursorOptions[sPartyMenuInternal->actions[input]].func(taskId);
-            break;
+            return;
+        }
+        if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN && cursor == rows - 1 && *offset + rows < count)
+        {
+            ++*offset;
+            DrawSelectionActions(cursor);
+            PlaySE(SE_SELECT);
+            return;
         }
     }
+
+    s8 input = count <= 3 || count > rows
+             ? Menu_ProcessInputNoWrapAround_other() : ProcessMenuInput_other();
+    gTasks[taskId].data[0] = *offset + Menu_GetCursorPos();
+    if (input == MENU_NOTHING_CHOSEN)
+        return;
+
+    u8 index = input == MENU_B_PRESSED ? count - 1 : *offset + input;
+    u8 action = sPartyMenuInternal->actions[index];
+    if (input == MENU_B_PRESSED)
+        PlaySE(SE_SELECT);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[2]);
+    if (action >= MENU_FIELD_MOVES)
+        CursorCb_FieldMove(taskId, action - MENU_FIELD_MOVES);
+    else
+        sCursorOptions[action].func(taskId);
 }
 
 // The Bug-Catching Contest, Battle Pike, Battle Pyramid and the Battle Tower multi partner room
@@ -5297,15 +5285,11 @@ static void Task_HandleSpinTradeYesNoInput(u8 taskId)
     }
 }
 
-static void CursorCb_FieldMove(u8 taskId)
+static void CursorCb_FieldMove(u8 taskId, enum FieldMove fieldMove)
 {
-    u8 fieldMove = sPartyMenuInternal->actions[Menu_GetCursorPos()] - MENU_FIELD_MOVES;
     const struct MapHeader *mapHeader;
 
     PlaySE(SE_SELECT);
-    if (gFieldMoveInfo[fieldMove].fieldMoveFunc == NULL)
-        return;
-
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
     if (MenuHelpers_IsLinkActive() == TRUE || InUnionRoom() == TRUE)
@@ -5324,8 +5308,12 @@ static void CursorCb_FieldMove(u8 taskId)
     }
     else
     {
-        // All field moves before WATERFALL are HMs.
-        if (!IsFieldMoveUnlocked(fieldMove))
+        if (!FieldMove_MonCanUse(GetPartyMonFromPartyMenuId(gPartyMenu.slotId), fieldMove))
+        {
+            DisplayPartyMenuMessage(gText_CantUseHere, TRUE);
+            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        }
+        else if (!IsFieldMoveUnlocked(fieldMove))
         {
             DisplayPartyMenuMessage(gText_CantUseUntilNewBadge, TRUE);
             gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
@@ -5516,16 +5504,18 @@ static void FieldCallback_Surf(void)
 
 bool32 SetUpFieldMove_Surf(void)
 {
-    if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF))
+    s16 x, y;
+
+    if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_SURF) || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
         return FALSE;
 
-    if (PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
-    {
-        gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
-        gPostMenuFieldCallback = FieldCallback_Surf;
-        return TRUE;
-    }
-    return FALSE;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (MetatileBehavior_IsFastWater(MapGridGetMetatileBehaviorAt(x, y)) || !IsPlayerFacingSurfableFishableWater())
+        return FALSE;
+
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_Surf;
+    return TRUE;
 }
 
 static void DisplayCantUseSurfMessage(void)
@@ -5581,7 +5571,7 @@ bool32 SetUpFieldMove_RockClimb(void)
     s16 x, y;
 
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    if (MetatileBehavior_IsRockClimbable(MapGridGetMetatileBehaviorAt(x, y)))
+    if (!IsRockClimbActive() && MetatileBehavior_IsRockClimbable(MapGridGetMetatileBehaviorAt(x, y)))
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
         gPostMenuFieldCallback = FieldCallback_RockClimb;

@@ -1,3 +1,9 @@
+## 2026-12-06 — repertorio completo de habilidades de campo (5.4)
+
+- Dieciocho habilidades disponibles por especie y forma, con excepciones aditivas y uso independiente de movimientos equipados, PP y MT/MO.
+- El submenú original desplaza el repertorio completo. Smeargle alcanza las 18 habilidades mediante Esquema. Torbellino y Cabezazo comparten la comprobación central con sus interacciones originales.
+- Se comprobó el efecto real de las 18 habilidades. Treparrocas usó terreno temporal autorizado. Pasaron 15/15 casos C y 320/320 aserciones Lua con v16/AMND.
+
 ## 2026-12-06 — Vuelo tradicional y destinos descubiertos (5.3)
 
 - El mapa y la confirmación de Vuelo usan los puntos originales y las condiciones de descubrimiento. Se conservan los aterrizajes y las animaciones, con protección para Safari activo y llegadas pendientes.

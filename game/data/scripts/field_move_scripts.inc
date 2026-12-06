@@ -225,10 +225,10 @@ Text_CantSmash:
 
 @ pokemonHnS's Headbutt tree. The Johto maps keep their Headbutt Pokemon in rock_smash_mons.
 EventScript_Headbutt::
-	lockall
-	goto_if_unset FLAG_GET_HEADBUTT, EventScript_CantHeadbutt
-	checkpartycanusemove MOVE_HEADBUTT
+	checkfieldmove FIELD_MOVE_HEADBUTT, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantHeadbutt
+EventScript_HeadbuttSelected::
+	lockall
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	buffermovename STR_VAR_2, MOVE_HEADBUTT
 	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
@@ -242,6 +242,7 @@ EventScript_Headbutt::
 	end
 
 EventScript_CantHeadbutt:
+	lockall
 	msgbox Text_CantHeadbutt, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -312,7 +313,7 @@ Text_StrengthActivated:
 
 EventScript_UseWaterfall::
 	lockall
-	checkfieldmove FIELD_MOVE_WATERFALL
+	checkfieldmove FIELD_MOVE_WATERFALL, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWaterfall
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
@@ -347,7 +348,7 @@ Text_MonUsedWaterfall:
 
 EventScript_UseDive::
 	lockall
-	checkfieldmove FIELD_MOVE_DIVE
+	checkfieldmove FIELD_MOVE_DIVE, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantDive
 	copyvar 0x8004 VAR_RESULT
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
@@ -374,7 +375,7 @@ EventScript_EndDive::
 
 EventScript_UseDiveUnderwater::
 	lockall
-	checkfieldmove FIELD_MOVE_DIVE
+	checkfieldmove FIELD_MOVE_DIVE, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSurface
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
@@ -473,7 +474,7 @@ EventScript_UseDefog::
 
 EventScript_UseRockClimb::
 	lockall
-	checkfieldmove FIELD_MOVE_ROCK_CLIMB
+	checkfieldmove FIELD_MOVE_ROCK_CLIMB, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantRockClimb
 	bufferpartymonnick STR_VAR_1, VAR_RESULT
 	setfieldeffectargument 0, VAR_RESULT
@@ -510,13 +511,18 @@ Text_CantRockClimb:
 @ at every elevation, so they were permanent invisible walls. They sealed all four Whirl Islands
 @ entrances (Lugia unreachable) and the only warp to the Dragon's Den Shrine.
 @
-@ Deliberately NOT a field move: there is no FIELD_MOVE_WHIRLPOOL, no party-menu entry and no
-@ tool item. Upstream HnS implements it exactly this way -- bump the object, press A, badge check,
-@ slide three tiles -- and its own party-move check is commented out because checkpartymove cannot
-@ reach the 8th HM's learnset bit. The whirlpool is never removed; it is re-crossed every time.
+@ Both A and the party menu use the same field capability and retain the original crossing.
 EventScript_Whirlpool::
+	callnative FieldMove_ScrCheckWhirlpoolContext
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantWhirlpool
+	checkfieldmove FIELD_MOVE_WHIRLPOOL, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantWhirlpool
+EventScript_WhirlpoolSelected::
 	lockall
-	goto_if_unset FLAG_JOHTO_BADGE_7, EventScript_CantWhirlpool
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	buffermovename STR_VAR_2, MOVE_WHIRLPOOL
+	msgbox Text_MonUsedFieldMove, MSGBOX_DEFAULT
+	closemessage
 	playse SE_M_WHIRLPOOL
 	goto_if_eq VAR_FACING, DIR_NORTH, EventScript_WhirlpoolGoNorth
 	goto_if_eq VAR_FACING, DIR_SOUTH, EventScript_WhirlpoolGoSouth
@@ -550,6 +556,7 @@ EventScript_WhirlpoolGoWest::
 	end
 
 EventScript_CantWhirlpool::
+	lockall
 	msgbox Text_CantWhirlpool, MSGBOX_DEFAULT
 	closemessage
 	releaseall

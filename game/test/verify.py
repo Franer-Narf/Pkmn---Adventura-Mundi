@@ -18,7 +18,6 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = (
     ('POKEVIAL_FEATURE', 'include/config/pokevial.h'),
-    ('QOL_FIELD_MOVES_ITEM_GATE', 'include/config/qol_field_moves.h'),
     ('PW_GRAPHICAL_START_MENU', 'include/config/start_menu.h'),
 )
 LOSSES = (('kanto', 'rival_lab'), ('johto', 'rival_and_police'), ('hoenn', 'route103'))

@@ -454,6 +454,28 @@ function M.new(S, name, opts)
   -- cursor-verified multichoice: read menu.c's sMenu.cursorPos instead of counting blind Downs
   local function mcur() return rs8(S.sMenu + 2) end
   self.mcur = mcur
+  -- PartyMenuInternal: actions then numActions and actionOffset.
+  local function partyActions()
+    local ptr = r32(S.sPartyMenuInternal)
+    local actions = {}
+    local count = r8(ptr + 43)
+    for i = 1, count do actions[i] = r8(ptr + 18 + i) end
+    return actions, r8(ptr + 44)
+  end
+  self.partyActions = partyActions
+  self.selectPartyAction = function(action)
+    local actions, offset = partyActions()
+    local current = offset + mcur() + 1
+    for target, candidate in ipairs(actions) do
+      if candidate == action then
+        local direction = current < target and "Down" or "Up"
+        for _ = 1, math.abs(target - current) do press(direction, 2); idle(12) end
+        local _, finalOffset = partyActions()
+        return finalOffset + mcur() + 1 == target
+      end
+    end
+    return false
+  end
   local function menuLive()
     local c0 = mcur(); press("Down", 2); idle(10)
     if mcur() ~= c0 then return true end

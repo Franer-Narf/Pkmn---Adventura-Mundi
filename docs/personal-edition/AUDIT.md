@@ -1,3 +1,32 @@
+## 5.4 — auditoría dirigida RF-20 y V32-P02, 2026-12-06
+
+El registro pasa de 16 a 18 entradas y conserva sus índices originales. `FieldMove_SpeciesCanUse` consulta las tablas de nivel de la forma actual, MT/MO/tutor y los movimientos temáticos, Esquema según las reglas del motor y movimientos huevo de la forma y de la etapa base usada por el recordador. Se reutiliza su caché evolutiva. La configuración actual del recordador mantiene desactivada la enseñanza de movimientos por nivel exclusivos de una preevolución. El huevo promocional de Pichu con Surf es la vía de regalo localizada en los scripts. Las cuatro excepciones aprobadas son adicionales. El ámbito de consulta son los datos de aprendizaje del motor y los regalos registrados, sin inferencias a partir de tipos, evoluciones futuras o transferencias externas.
+
+La selección manual revalida la compatibilidad del Pokémon elegido. `checkfieldmove` y los accesos del campo usan la misma comprobación. Se mantienen la disponibilidad territorial y los filtros de guion, las comprobaciones de medalla por región y las condiciones intrínsecas de transferencia de PS. El cálculo de acceso de los centros usa el equipo propuesto y la medalla de destino. Las antiguas herramientas mantienen sus IDs y dejan de participar en el desbloqueo. Un acompañante puede representar al usuario en la animación existente. La acción parte de A o del propio submenú.
+
+| Habilidad | Ruta reutilizada y comprobación dinámica |
+|---|---|
+| Corte | Árbol de Ciudad Malva, con rechazo inicial y corte tras la medalla Colmena. |
+| Vuelo | Selección y aterrizaje originales en Hoenn, Johto y Kanto. Rechazo en Safari e interiores. |
+| Surf | Entrada y salida desde el muelle de Ruta 32, con retorno del acompañante y sin movimiento aprendido ni herramienta. Al iniciar se usa la representación del usuario elegido si dispone de sprite. Tras cargar o cambiar de mapa se conserva el criterio de representación original. |
+| Fuerza | Roca de Cueva Unión y activación con medalla Planicie. |
+| Destello | Oscuridad de Cueva Oscura y encendido solo tras la medalla Céfiro. |
+| Golpe Roca | Roca original de Ciudad Orquídea, rechazo previo y rotura tras la medalla Céfiro. |
+| Cascada | Subida y regreso por la caída en Ruta 47, Cabo Extremo y Ruta 119. |
+| Buceo | Inmersión y salida a la casilla de origen en Ruta 124, y rechazo en la Ruta 41 sin mapa submarino. |
+| Excavar | Entrada a pie en Túnel Fervergal y retorno real a la Ruta 116. |
+| Teletransporte | Abra debilitado y sin el movimiento aprendido viaja al último punto de cura. |
+| Dulce Aroma | Encuentro salvaje real en hierba de la Ruta 101. |
+| Torbellino | Las barreras originales de Ruta 41 y Guarida Dragón pasan por compatibilidad y medalla Glaciar. En Guarida Dragón se comprobó rechazo, cruce con A, cruce desde el submenú y acceso al santuario. |
+| Treparrocas | Reutiliza el efecto de ascenso. En el censo de 1.044 layouts se encontraron cero casillas `MB_ROCK_CLIMB` y 1.317 casillas de árbol de Cabezazo. La única tabla sin secundaria resoluble corresponde a `LAYOUT_UNUSED_OUTDOOR_AREA`. La prueba temporal aprobada recorrió dos casillas de ascenso y devolvió el control. |
+| Daño Secreto | Apertura y creación de una Base Secreta en la cueva original de la Ruta 118. |
+| Cabezazo | Árbol de Pueblo Azalea, acceso original mediante marca de Cabezazo o medalla Colmena. Se probó rechazo con Magikarp y encuentro de la tabla local tras usarlo con Pidgey sin aprenderlo. |
+| Despejar | Selección al final del submenú y retirada de la niebla original del gimnasio de Pueblo Lavacalda. |
+| Amortiguador | Chansey transfiere un quinto de sus PS máximos al compañero mediante el efecto original. |
+| Batido | Miltank transfiere un quinto de sus PS máximos y conserva su registro de combate. |
+
+Se excluye la grabación de Cháchara. Las utilidades de combate que carecen de efecto de campo quedaron fuera del registro. RF-20 acredita independencia, repertorio y ejecución. Los resultados corresponden a los contextos indicados. La auditoría general de equivalencias regionales queda en 5.5.
+
 ## 5.3 — Vuelo tradicional y auditoría interregional, 2026-12-06
 
 | Ruta | Resultado |

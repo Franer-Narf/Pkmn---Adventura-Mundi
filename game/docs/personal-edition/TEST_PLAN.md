@@ -1,3 +1,19 @@
+## 5.4 — validación dirigida de habilidades de campo, 2026-12-06
+
+| Grupo | Resultado | Evidencia |
+|---|---:|---|
+| C, `test/field_move.c` | 4/4 | Formas, compatibilidad de las vías originales, excepciones aditivas, 18 entradas distintas, Esquema, exclusión de huevos y vacíos, PS y PP a cero. |
+| C, `test/regional_centers.c` | 11/11 | Equipo propuesto y ruta de destino, medalla original y rechazo del atajo con herramienta. |
+| Lua, `AdventuraFieldAbilities` | 98/98 | Repertorio 27/27 en partida nueva y 37/37 en partida propia con Continue y transferencias. Treparrocas 5/5, Despejar 6/6, Excavar 6/6, Teletransporte 6/6, Dulce Aroma 5/5 y Daño Secreto 6/6. |
+| Lua, obstáculos y medallas | 125/125 | `JohtoBadgeFieldMoves` 22/22, `JohtoHeadbuttTrees` 15/15, `JohtoWhirlpool` 16/16 y `WaterFieldMoves` 72/72. |
+| Lua, regresiones de Vuelo e inventario | 97/97 | Vuelo en Hoenn 48/48, Johto 11/11 y Kanto 20/20. Enseñanza efectiva con MT reutilizables 18/18. |
+
+Los 16 casos Lua pasaron sobre el artefacto final, con `VERDICT`, `case-result` y códigos 0. La cifra de 320 corresponde a aserciones y agrupa comprobaciones repetidas de preparación, control y retorno. Las pruebas usan el menú y los efectos reales con partidas desechables. `AUDIT.md` detalla la evidencia de cada habilidad. Los intentos intermedios de ajuste de fixtures se conservan localmente y quedan fuera del recuento final.
+
+Las rutas de conservación de Destello, Fuerza, Torbellino y demás barreras se revisaron sin alterar scripts de progresión. Se ejecutaron solo los grupos de campo, guardado e inventario indicados. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar.
+
+Las cuatro suites de obstáculos y agua sumaron otras **125/125 aserciones** al ejecutar sus entradas de partida nueva. Son regresiones repetidas con preparación distinta.
+
 ## 5.3 — validación dirigida de Vuelo, 2026-12-06
 
 | Ejecución | Aserciones | Evidencia |

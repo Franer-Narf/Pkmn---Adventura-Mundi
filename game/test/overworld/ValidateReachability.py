@@ -14,7 +14,7 @@ player's elevation and whether the player walks, surfs or dives. From a state th
   * climb a waterfall north, dive on deep water and emerge where emerging is allowed;
   * cross a map connection, or take a warp from its cell or from the cell south of it.
 
-Every field move is assumed unlocked (QOL_FIELD_MOVES_ITEM_GATE), and Cut trees, Rock Smash
+Every field move is assumed unlocked, and Cut trees, Rock Smash
 rocks, Strength boulders and NPCs are never obstacles, so the search over-approximates. The
 seeds are every warp event, heal location, scripted warp target and literal C warp.
 

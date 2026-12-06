@@ -375,3 +375,4 @@ AdventuraTrainerScaling	lua/AdventuraTrainerScaling.lua	fresh	0	manual
 AdventuraNoFreeFlight	lua/AdventuraNoFreeFlight.lua	fresh	0	required
 AdventuraBikes	lua/AdventuraBikes.lua	../../../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav	0	manual
 AdventuraFlyDestinations	lua/AdventuraFlyDestinations.lua	../../../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav	0	manual
+AdventuraFieldAbilities	lua/AdventuraFieldAbilities.lua	../../../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav	0	manual
