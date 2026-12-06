@@ -1,3 +1,54 @@
+## 5.3 — compilación de Vuelo tradicional, 2026-12-06
+
+`main` y `adventura-5.2-stable` coincidían localmente y en el remoto privado `adventura` en `fc8542746f71329ccf11a7128d6500da7dd270a9`. Compilación incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.2, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-3/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `65e7e29cf7ffe643489a620f6c9944f7d7f41702b2488160e5192586e5549b42` |
+| ELF | `43b1f86a32406de98ed8a2b993139ee52135dc7924372b7b9afc3642cc97ff35` |
+| Mapa | `3ba1afe64c01568022fc80a744d5672eb7580418dfc06c3fc3f242aa519a4485` |
+
+| Región de enlace | 5.2 | 5.3 | Delta |
+|---|---:|---:|---:|
+| ROM | 23.138.552 B | 23.138.168 B | −384 B |
+| EWRAM | 239.476 B | 239.476 B | 0 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+El archivo `.gba` se rellena hasta 33.554.432 B. La tabla de puntos originales sustituyó las entradas redundantes de mapas y marcadores. Las muestras del selector registraron 7.924 B de heap y hasta 19 sprites. Durante despegue y aterrizaje se observaron hasta 45.156 B de heap en las pruebas de Kanto e Islas Sete y 35 sprites en el Frente Batalla. Los máximos dinámicos globales quedan pendientes.
+
+`SavePatch.py --check -v` confirmó 26/26 constantes y `--probe` rederivó 53/53 comprobaciones de tamaño, offsets y ABI ARM. El guardado real tras volar presentó dos slots con 14/14 sectores, contadores 2 y 1 y checksum regional coincidente. Se conserva `teams[3]` y el formato v16/AMND. La fixture original mantiene el SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. La exclusión de Arceus alcanzó 18/18 y se validaron 50/50 puntos de destino.
+
+Reproducción desde `game/`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map
+work=$(mktemp -d .cache/phase5-3-verify.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba \
+  --elf pokemonworld.elf --out "$work/final"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/final" --out "$work/runs" "$@"
+}
+for mode in hoenn johto kanto shared offers; do
+  run_lua --case-name "Fly-$mode" --env "PW_FLY_CASE=$mode" \
+    "$lua/AdventuraFlyDestinations.lua" pokemonworld.gba "$fixture"
+done
+run_lua --case-name Fly-fresh --env PW_FLY_CASE=fresh "$lua/AdventuraFlyDestinations.lua"
+run_lua --env PW_FLY_OWN_SAVE=1 "$lua/JohtoFlyTeleport.lua" pokemonworld.gba "$fixture"
+run_lua "$lua/HoennInternational.lua"
+python3 test/overworld/VerifyFlyDestinations.py
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py "$fixture" "$work"/runs/Fly-hoenn-*/emulator/Verify1.sav
+python3 tools/verify_arceus_exclusion.py
+```
+
+Pasaron 190/190 aserciones Lua sobre 5.3 con `VERDICT`, `case-result` y código 0. Artefactos, logs y partidas de ejecución quedan fuera de Git.
+
 ## 5.2 — compilación de bicicletas, 2026-12-06
 
 Se verificó `4d89f57005f999db37467b516c91865d0d2d82c9` como base de `adventura-5.1-stable` y de `main` en el remoto privado `adventura`. El `main` local incorporaba además `aaf8e525`, un registro documental que se conservó. Build incremental `make modern -j8` con código 0 en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.1, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-2/`.

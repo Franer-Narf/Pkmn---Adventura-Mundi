@@ -1,3 +1,13 @@
+## Medición de 5.3 — Vuelo tradicional, 2026-12-06
+
+| Región de enlace | 5.2 | 5.3 | Delta |
+|---|---:|---:|---:|
+| ROM | 23.138.552 B | 23.138.168 B | −384 B |
+| EWRAM | 239.476 B | 239.476 B | 0 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+Los 384 B de ROM enlazada se recuperaron al unificar los marcadores y los puntos de Vuelo en la misma tabla. El selector muestreado usó 7.924 B de heap y hasta 19 sprites. Durante despegue y aterrizaje se observaron hasta 45.156 B de heap en las pruebas de Kanto e Islas Sete y 35 sprites en el Frente Batalla. El muestreo de heap excluyó los fotogramas de transición sin una cadena válida del asignador. Son muestras de esos escenarios. Los máximos dinámicos globales siguen pendientes.
+
 ## Medición de 5.2 — bicicletas, 2026-12-06
 
 | Región de enlace | 5.1 | 5.2 | Delta |

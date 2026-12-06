@@ -77,6 +77,28 @@ local function partyBytes()
   for i=0,99 do t[#t+1]=string.char(F.r8(S.gParties+i)) end
   return table.concat(t)
 end
+-- Secure substructures are shuffled by personality. Compare every bit outside
+-- the regional ID and the checksum, and validate both checksums independently.
+local function partyExceptIdentity(raw)
+  local pid, ot = string.unpack("<I4I4", raw)
+  local masks = {}
+  local function at(sub)
+    return F.r8(S.sSubstructOffsets + sub * 24 + pid % 24) * 3
+  end
+  local growth = at(0)
+  masks[growth], masks[growth + 1], masks[growth + 2] = 0xFC000000, 0xE0000000, 0xC0000000
+  masks[at(1) + 1], masks[at(3) + 2] = 0x3800F800, 0x10000000
+  local masked, checksum, hasIdentity = {}, 0, false
+  for word = 0, 11 do
+    local value = string.unpack("<I4", raw, 33 + word * 4) ~ pid ~ ot
+    local mask = masks[word] or 0
+    hasIdentity = hasIdentity or value & mask ~= 0
+    checksum = (checksum + (value & 65535) + (value >> 16)) & 65535
+    masked[#masked + 1] = string.pack("<I4", value & ~mask)
+  end
+  return raw:sub(1, 28) .. table.concat(masked) .. raw:sub(81),
+    checksum == string.unpack("<I2", raw, 29), hasIdentity
+end
 local function giveOnePartyMon()
   F.dbg();F.idle(50);F.sel(2);F.idle(50)
   for _=1,9 do F.press("Down",3);F.idle(16) end
@@ -151,11 +173,10 @@ F.run(function()
   local diff={}
   for i=1,100 do if atFerry:byte(i)~=after:byte(i) then diff[#diff+1]=string.format("%d:%02X>%02X",i-1,atFerry:byte(i),after:byte(i)) end end
   F.L("ferry party count="..F.r8(S.gPartiesCount).." changed="..table.concat(diff,","))
-  -- A newly created test mon has no regional ID. RecordDeparture assigns one on
-  -- its first departure, changing one encrypted ID byte and its checksum byte.
-  local onlyIdentity = #diff==2 and diff[1]:match("^29:") and diff[2]:match("^59:")
-  F.check("first ferry only initializes mon identity and checksum",
-    F.r8(S.gPartiesCount)==1 and onlyIdentity)
+  local beforeMasked, beforeValid, beforeIdentity = partyExceptIdentity(atFerry)
+  local afterMasked, afterValid, afterIdentity = partyExceptIdentity(after)
+  F.check("first ferry only initializes mon identity and checksum", F.r8(S.gPartiesCount) == 1
+    and beforeValid and afterValid and not beforeIdentity and afterIdentity and beforeMasked == afterMasked)
   F.check("hub arrival keeps international authorization",flag(UNLOCK) and countSeededCaught()==107)
   F.check("hub arrival remains Hoenn active campaign",F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3)
   local hubParty=partyBytes()

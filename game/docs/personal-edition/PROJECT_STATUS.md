@@ -1,3 +1,13 @@
+## 5.3 — Vuelo tradicional y destinos descubiertos, 2026-12-06
+
+**Completada en alcance dirigido.** Se reutilizaron el mapa, el selector, las animaciones y los puntos de aterrizaje originales. El selector confirma el descubrimiento y un punto válido antes de preparar el viaje. Se conservaron los destinos de las tres regiones y las cartas de las Islas Sete, las dos llegadas de Ciudad Colosalia según descubrimiento y el Frente Batalla cuando ya se ha visitado.
+
+El selector sigue limitado a la carta de origen. El visor de objetivos basta para mostrar una carta específica, pero la auditoría identificó trabajo adicional de interfaz y de progresión para viajar entre campañas. Se conserva la salida original del Frente Batalla hacia Hoenn cuando el acceso internacional ya está autorizado. El desbloqueo inicial de Abedul y los ferris y el hub conservan sus rutas. RF-20 queda pendiente para 5.4 y 5.5. RF-06 conserva su cierre dirigido.
+
+Build incremental desde `fc8542746f71329ccf11a7128d6500da7dd270a9`, código 0. ROM enlazada **23.138.168 B** (−384 B), EWRAM **239.476 B**, IWRAM **28.204 B**. Pasaron **190/190 aserciones Lua** en ocho ejecuciones, la auditoría de aterrizajes **50/50** y la exclusión de Arceus **18/18**. Dos slots válidos tras guardar después del Vuelo, v16/AMND y `teams[3]` verificados. Los comandos, hashes y muestras de memoria están en `BUILD.md` y `MEMORY_BUDGET.md`.
+
+5.4–5.9 requieren autorización individual. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar.
+
 ## 5.2 — unificación funcional de bicicletas, 2026-12-06
 
 **Completada en alcance dirigido.** La Bicicleta, la Bici Mach y la Bici Acro comparten la aceleración Mach y las acrobacias Acro. Se conservaron los objetos, accesos, apariencias y reglas de los carriles originales de las tres regiones. RF-06 queda cerrado en el alcance acreditado conjuntamente con 5.1. V32-P02 acredita bicicletas y sprites de Johto. Submenús y habilidades de campo quedan pendientes para sus subtareas correspondientes.

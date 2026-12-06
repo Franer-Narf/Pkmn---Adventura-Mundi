@@ -1,3 +1,9 @@
+## 2026-12-06 — Vuelo tradicional y destinos descubiertos (5.3)
+
+- El mapa y la confirmación de Vuelo usan los puntos originales y las condiciones de descubrimiento. Se conservan los aterrizajes y las animaciones, con protección para Safari activo y llegadas pendientes.
+- La auditoría mantiene el Vuelo limitado a la carta de origen y documenta el acceso existente desde el Frente Batalla tras la autorización internacional. Los ferris y el hub conservan sus rutas.
+- Validación dirigida de 190/190 aserciones Lua y 50/50 puntos de aterrizaje. Ahorro de 384 B de ROM enlazada y guardado v16/AMND verificado.
+
 ## 2026-12-06 — unificación funcional de bicicletas (5.2)
 
 - La Bicicleta, la Bici Mach y la Bici Acro comparten la aceleración original Mach y las maniobras Acro mediante B y dirección. Conservan inventario, obtención, apariencias y reglas de acceso.
