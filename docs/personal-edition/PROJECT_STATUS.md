@@ -1,3 +1,11 @@
+## 5.5 — equivalencias regionales y desbloqueo global de Vuelo, 2026-12-06
+
+**Completada en alcance dirigido.** La Medalla Pluma de Hoenn, la Medalla Tormenta de Johto o la Medalla Trueno de Kanto habilitan Vuelo en las tres regiones. Es el único permiso de campo global. La confirmación conserva la carta de origen y comprueba destino descubierto, contexto y Pokémon compatible. Se mantienen los 24 gimnasios y sus requisitos de campaña, las Ligas y el acceso internacional. RF-20 y P-06 quedan cerrados en alcance dirigido. RF-06 y V32-P02 conservan su acreditación.
+
+Build incremental desde `21fbd2eb022e4a8561eda582d9d182c91a4846bc`, código 0. ROM enlazada **23.138.312 B** (+80 B), EWRAM **239.476 B** e IWRAM **28.204 B**. Pasaron **20/20 C** y **380/380 aserciones Lua** en 13 ejecuciones. Se verificaron viajes por ferri y hub, Continue en Kanto con la medalla de Hoenn, reconocimiento de una partida guardada por 5.4, guardado v16/AMND y exclusión de Arceus. La matriz de 18 habilidades está en `AUDIT.md`. Resultados y comandos en `TEST_PLAN.md` y `BUILD.md`.
+
+Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar. Las subtareas 5.6–5.9 requieren autorización individual.
+
 ## 5.4 — habilidades de campo independientes, 2026-12-06
 
 **Completada en alcance dirigido.** Las 18 habilidades auditadas se ejecutan sin equipar el movimiento, gastar PP ni poseer MT o MO. El submenú original muestra todo el repertorio con desplazamiento vertical. Smeargle alcanza el máximo de 18 mediante Esquema y conserva las seis acciones ordinarias. Las excepciones de Latios, Latias, Diglett y Abra se suman a las capacidades propias de cada forma.

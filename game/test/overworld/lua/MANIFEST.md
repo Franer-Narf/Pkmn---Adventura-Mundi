@@ -3467,7 +3467,9 @@ draws over the player's shoulder and a resident, and the draw-order check fails 
 
 Exercises the original Fly menu and animations in Hoenn, Johto, Kanto and the Sevii Islands.
 Checks discovery, confirmation revalidation, League variants, shared-site clearance, Safari,
-Save/Continue and rematch offer expiry. The case modes and the static landing check are in BUILD.md.
+Save/Continue and rematch offer expiry. The `global` mode uses the original ferry, hub gates and
+arrivals to exercise the Feather Badge in all three regions. The `existing` mode reads that badge
+from a 5.4 save. The case modes and the static landing check are in BUILD.md.
 
 ### `AdventuraBikes.lua`
 

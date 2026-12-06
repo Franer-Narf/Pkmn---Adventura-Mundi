@@ -1,3 +1,63 @@
+## 5.5 — compilación de medallas regionales y Vuelo, 2026-12-06
+
+La rama `main`, la etiqueta `adventura-5.4-stable` y ambas referencias en el remoto privado `adventura` partían de `21fbd2eb022e4a8561eda582d9d182c91a4846bc`. Build incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos y herramientas de 5.4 con GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-5/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `ac90a42dae1349a0c1dff6cc374afc955d0b764b57cadf2f688f5266e0945d32` |
+| ELF | `5d0398f52cbb19996ec16aaea04cf088e7b359085e8d4e4024b9d9e6ae342125` |
+| Mapa | `b9ca57567e97b663364c3178f81609c5bab5875cfb8e994646afcdfb77b10bd6` |
+
+ROM enlazada **23.138.312 B** (+80 B frente a 5.4), EWRAM **239.476 B** (0 B), IWRAM **28.204 B** (0 B). La ROM de cartucho se rellena hasta **33.554.432 B**. La comparación histórica con Fase 0 en Ubuntu da −195.456 B ROM, +8 B EWRAM y −8 B IWRAM. La consulta de las tres medallas reutiliza la tabla existente de 32 B. El coste de la consulta y sus contextos es +60 B enlazados. La confirmación central suma +20 B. Las muestras dinámicas están en `MEMORY_BUDGET.md`.
+
+Pasaron **20/20 C** y **380/380 aserciones Lua** en 13 ejecuciones con `VERDICT`, `case-result` y código 0. El registro de casos y evidencias reutilizadas está en `TEST_PLAN.md`. Se verificaron **26/26** constantes y **53/53** comprobaciones de ABI. El guardado original conserva v16/AMND y `teams[3]`. El guardado de regresión de la partida anterior contiene dos slots válidos, ambos con 14/14 sectores, contadores 2 y 1 y checksum regional coincidente. En el caso nuevo se comprobó Continue después de guardar en Kanto con la medalla de Hoenn. Su primer slot registrado pasó los 14/14 sectores y el checksum regional. La fixture original conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. Exclusión de Arceus y sus 17 formas confirmada. Maestro v3.3 y 32 extractos idénticos a 5.4 y entre copias del repositorio.
+
+Reproducción desde `game/`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map
+work=$(mktemp -d .cache/phase5-5-verify.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua
+make check -j4 TESTS=test/field_move.c \
+  TEST_SRCS="test/field_move.c test/regional_centers.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+cp pokemonworld-test-headless.elf "$work/centers.elf"
+tools/patchelf/patchelf "$work/centers.elf" gTestRunnerArgv 'test/regional_centers.c\0'
+tools/mgba-rom-test-hydra/mgba-rom-test-hydra /workspace/.adventura-tools/mgba-rom-test \
+  arm-none-eabi-objcopy "$work/centers.elf"
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba \
+  --elf pokemonworld.elf --out "$work/final"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/final" --out "$work/runs" "$@"
+}
+for mode in hoenn johto kanto shared; do
+  run_lua --case-name "Fly-$mode" --env "PW_FLY_CASE=$mode" \
+    "$lua/AdventuraFlyDestinations.lua" pokemonworld.gba "$fixture"
+done
+run_lua --case-name Fly-global --env PW_FLY_CASE=global "$lua/AdventuraFlyDestinations.lua"
+# A partir de un guardado desechable del caso Fly-hoenn del build 5.4.
+prior=$(find .cache/phase5-4/final-runs -path '*/Fly-hoenn-*/emulator/Verify1.sav' | tail -1)
+head -c 131072 "$prior" > "$work/previous.raw.sav"
+python3 test/overworld/SavePatch.py "$work/previous.raw.sav"
+run_lua --case-name Fly-existing --env PW_FLY_CASE=existing \
+  "$lua/AdventuraFlyDestinations.lua" pokemonworld.gba "$work/previous.raw.sav"
+for suite in JohtoBadgeFieldMoves JohtoHeadbuttTrees JohtoWhirlpool WaterFieldMoves \
+             HoennInternational AdventuraRegionalReturn; do
+  run_lua "$lua/$suite.lua"
+done
+run_lua "$lua/AdventuraFieldAbilities.lua" pokemonworld.gba "$fixture"
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py "$work"/runs/{AdventuraFieldAbilities,Fly-global}-*/emulator/Verify1.sav
+python3 tools/verify_arceus_exclusion.py
+```
+
+La copia extraída del guardado 5.4 descarta el sufijo RTC que añade mGBA. La ROM, el mapa, el ELF, los guardados y los logs de prueba quedan en los directorios locales del entorno. Las campañas completas, la suite general, los máximos dinámicos globales y las suites heredadas aún sin clasificar siguen pendientes.
+
 ## 5.4 — compilación de habilidades de campo, 2026-12-06
 
 La rama `main`, la etiqueta `adventura-5.3-stable` y ambas referencias en el remoto privado `adventura` partían de `d4b46b49b004137aea3efed62b218675ed20a513`. Build incremental `make modern -j8` desde `game/`, código 0, con objetos y cachés existentes en Debian 13.7 de Codex Cloud. Se usaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias de ejecución se conservan localmente en `game/.cache/phase5-4/`.

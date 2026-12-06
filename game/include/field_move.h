@@ -23,7 +23,7 @@ bool32 FieldMove_MonCanUse(struct Pokemon *mon, enum FieldMove fieldMove);
 u32 FieldMove_FindUser(enum FieldMove fieldMove);
 void FieldMove_ScrCheckWhirlpoolContext(struct ScriptContext *ctx);
 
-bool32 HasFieldMoveBadge(enum Region region, enum FieldMove fieldMove);
+bool32 IsFieldMoveUnlockedInRegion(enum Region region, enum FieldMove fieldMove);
 
 static inline bool32 SetUpFieldMove(enum FieldMove fieldMove)
 {

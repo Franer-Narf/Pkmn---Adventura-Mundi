@@ -1,3 +1,9 @@
+## 2026-12-06 — equivalencias regionales de medallas y Vuelo global (5.5)
+
+- Una de las medallas Pluma, Tormenta o Trueno habilita Vuelo en las tres regiones. La confirmación conserva las cartas, destinos y requisitos de progresión originales.
+- Las otras habilidades conservan sus equivalencias locales y condiciones de contexto. RF-20 y P-06 quedan cerrados en alcance dirigido.
+- Pasaron 20/20 casos C y 380/380 aserciones Lua. La ROM enlazada añade 80 B con la misma RAM y el mismo formato v16/AMND.
+
 ## 2026-12-06 — repertorio completo de habilidades de campo (5.4)
 
 - Dieciocho habilidades disponibles por especie y forma, con excepciones aditivas y uso independiente de movimientos equipados, PP y MT/MO.

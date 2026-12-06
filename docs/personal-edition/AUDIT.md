@@ -1,3 +1,50 @@
+## 5.5 — equivalencias regionales de las 18 habilidades (RF-20 y P-06), 2026-12-06
+
+La matriz usa el orden de las medallas de la campaña. Los números son ordinales. La tabla del motor usa índices desde cero. Los tres valores de Vuelo son fuentes independientes de un único permiso. «Libre» conserva las condiciones de mapa, equipo y guion. «N/A» indica que el censo de mapas carece de un uso de ese tipo.
+
+| Habilidad | Hoenn | Johto | Kanto, incluidas las Islas Sete | Contexto y evidencia dirigida |
+|---|---|---|---|---|
+| Corte | 1 Piedra | 2 Colmena | 2 Cascada | Árboles y usos de hierba compatibles. Malva y sus medallas en Lua. Corte del Valle Ruinas consulta la misma función regional. |
+| Vuelo | 6 Pluma → global | 5 Tormenta → global | 3 Trueno → global | Equipo compatible y carta de origen. Destino descubierto, disponible y con aterrizaje válido. C cubre nueve combinaciones y Lua ejecuta el selector y ambas animaciones. |
+| Surf | 5 Equilibrio | 4 Niebla | 5 Alma | Desde orilla válida, agua apta y control de acompañante. Las corrientes conservan su restricción. Lua prueba el muelle de Ruta 32. |
+| Fuerza | 4 Calor | 3 Planicie | 4 Arcoíris | Rocas originales. Lua prueba Cueva Unión con su medalla concreta. |
+| Destello | 2 Puño | 1 Céfiro | 1 Roca | Oscuridad original y rompecabezas de Registeel. Cueva Oscura en Lua. |
+| Golpe Roca | 3 Dinamo | 1 Céfiro | 6 Pantano | Rocas rompibles. Ciudad Orquídea en Lua. |
+| Cascada | 8 Lluvia | 8 Dragón | 7 Volcán | Ascenso por una cascada en Surf y sentido válido. Ruta 119, Ruta 47 y Cabo Extremo en Lua. |
+| Buceo | 7 Mente | N/A (regla latente 7 Glaciar) | N/A (regla latente 7 Volcán) | Las 14 conexiones de inmersión y emersión están en Hoenn. Lua prueba ida y vuelta en Ruta 124 y rechazo en agua profunda de Ruta 41. |
+| Excavar | Libre si el mapa permite escapar | Igual | Igual | Conexión de escape válida. Se conserva la prueba de Túnel Fervergal de 5.4. |
+| Teletransporte | Libre | Libre | Libre | Último punto de cura con las restricciones de viaje existentes. Evidencia de Abra debilitado en 5.4. |
+| Dulce Aroma | Libre | Libre | Libre | Encuentro solo donde lo admiten el terreno y las reglas originales. Evidencia de Ruta 101 en 5.4. |
+| Torbellino | N/A | 7 Glaciar | N/A | 30 objetos de Ruta 41 y 10 de Guarida Dragón. Requiere Surf junto a la barrera. Lua cruza con A y desde el submenú y conserva el acceso al santuario. |
+| Treparrocas | N/A | N/A | N/A | Libre en terreno compatible. El censo vuelve a dar cero casillas `MB_ROCK_CLIMB`. Se reutiliza la prueba temporal aprobada de 5.4. |
+| Daño Secreto | Libre en una entrada original | N/A | N/A | Los 13 mapas con entradas de bases están en Hoenn. Evidencia de creación en Ruta 118 en 5.4. |
+| Cabezazo | N/A | 2 Colmena o `FLAG_GET_HEADBUTT` | N/A | 40 mapas con árboles de Cabezazo, todos de Johto. Lua comprueba Azalea. |
+| Despejar | Libre | Libre | Libre | Efecto solo ante niebla compatible. Lua de Lavacalda de 5.4 reutilizado. |
+| Amortiguador | Libre | Libre | Libre | Transferencia original de PS y coste del donante. Revalidado en 5.5. |
+| Batido | Libre | Libre | Libre | Transferencia original de PS y coste del donante. Revalidado en 5.5. |
+
+### Medallas y autoridades de campaña
+
+| Orden | Hoenn, `FLAG_BADGE01_GET` a `FLAG_BADGE08_GET` | Johto, `FLAG_JOHTO_BADGE_1` a `FLAG_JOHTO_BADGE_8` | Kanto, `FLAG_KANTO_BADGE_1` a `FLAG_KANTO_BADGE_8` |
+|---:|---|---|---|
+| 1 | Piedra · Roxanne · Férrica | Céfiro · Falkner · Malva | Roca · Brock · Plateada |
+| 2 | Puño · Brawly · Azuliza | Colmena · Bugsy · Azalea | Cascada · Misty · Celeste |
+| 3 | Dinamo · Wattson · Malvalona | Planicie · Whitney · Trigal | Trueno · Lt. Surge · Carmín |
+| 4 | Calor · Flannery · Lavacalda | Niebla · Morty · Iris | Arcoíris · Erika · Azulona |
+| 5 | Equilibrio · Norman · Petalia | Tormenta · Chuck · Orquídea | Alma · Koga · Fucsia |
+| 6 | Pluma · Winona · Arborada | Mineral · Jasmine · Olivo | Pantano · Sabrina · Azafrán |
+| 7 | Mente · Tate y Liza · Algaria | Glaciar · Pryce · Caoba | Volcán · Blaine · Isla Canela |
+| 8 | Lluvia · Juan · Arrecípolis | Dragón · Clair · Endrino, entrega en el santuario | Tierra · Giovanni · Verde |
+
+Las 24 banderas se contrastaron con `GetBadgeFlag`, los guiones de entrega de cada gimnasio y `DragonsDen_Shrine` para la octava de Johto. Sus rangos son `0x94F–0x956`, `0x63F8–0x63FF` y `0xA4B–0xA52`, respectivamente. Las equivalencias se contrastaron con las instrucciones de los líderes de Hoenn, la casa de medallas de Ciudad Celeste, el Maestro de Ilex, la esposa de Chuck y los guiones de Ciudad Iris, Pueblo Caoba y el santuario. La entrega de MO de Steven, el Camino Helado y los demás repartos de objetos conservan su función original. Las comprobaciones de admisión de las Ligas y de eventos como Scott en Colosalia mantienen sus propios requisitos de bandera.
+
+### Contextos y rutas
+
+- `IsFieldMoveUnlockedInRegion` unifica menú, comandos, obstáculos y salida segura de los centros. La confirmación de Vuelo vuelve a comprobar medalla y equipo compatible. Los atajos viejos de PokéNav y del mapa de campo permanecen inactivos en la configuración publicada y comparten la confirmación final.
+- Los permisos locales del campo usan `GetCurrentRegion()` y la sección del mapa. Los centros comprueban la región de destino y su equipo propuesto. Los casos con contexto previo de Hoenn en Cataratas Tohjo e Islas Sete se verificaron en C. Las Islas Sete usan Kanto, y Tohjo, Johto. Frente Batalla conserva su mapa de Hoenn y su salida original condicionada. El hub es interior. `RegionalTravel_PhysicalRegion` conserva su clasificación de instalaciones compartidas para registrar viajes y no cambia la tabla de medallas.
+- La bandera de Cabezazo tiene dos productores originales. Bugsy la concede con Colmena, con independencia del aprendizaje. El tutor de Ilex también la activa al completar su enseñanza opcional. Se conserva esa ruta heredada y ningún consumidor exige que el Pokémon seleccionado conserve el movimiento. La barrera de Ilex usa Corte. Los remolinos del museo de Ciudad Portual son un diálogo de exposición.
+- La escena de visitante de Pueblo Primavera conserva sus propias banderas. El aterrizaje de Vuelo mantiene la condición de descubrimiento histórica. La prueba parte de una llegada real por el hub y usa el descubrimiento original de Ciudad Cerezo para un aterrizaje permitido. En Kanto, Pueblo Paleta se registra por su guion de entrada.
+
 ## 5.4 — auditoría dirigida RF-20 y V32-P02, 2026-12-06
 
 El registro pasa de 16 a 18 entradas y conserva sus índices originales. `FieldMove_SpeciesCanUse` consulta las tablas de nivel de la forma actual, MT/MO/tutor y los movimientos temáticos, Esquema según las reglas del motor y movimientos huevo de la forma y de la etapa base usada por el recordador. Se reutiliza su caché evolutiva. La configuración actual del recordador mantiene desactivada la enseñanza de movimientos por nivel exclusivos de una preevolución. El huevo promocional de Pichu con Surf es la vía de regalo localizada en los scripts. Las cuatro excepciones aprobadas son adicionales. El ámbito de consulta son los datos de aprendizaje del motor y los regalos registrados, sin inferencias a partir de tipos, evoluciones futuras o transferencias externas.
