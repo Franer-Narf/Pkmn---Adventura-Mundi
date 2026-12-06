@@ -1,3 +1,17 @@
+## 5.3 — validación dirigida de Vuelo, 2026-12-06
+
+| Ejecución | Aserciones | Evidencia |
+|---|---:|---|
+| `Fly-hoenn` | 48/48 | Descubrimiento, N/S de Colosalia, Frente Batalla, Isla del Sur reservada, ruta ordinaria, icono obsoleto tras revocar una bandera en la copia, cancelación, interiores y Safari, vuelo desde bicicleta, clima, equipo/HP/PC/inventario/dinero, medalla, reloj y Continue. |
+| `Fly-fresh` | 26/26 | Partida nueva de Hoenn con requisitos de Vuelo preparados en emulador, selección y viaje real a Pueblo Villa Raíz. |
+| `Fly-johto` y `Fly-kanto` | 11/11 y 20/20 | Pueblo Primavera, Pueblo Paleta y ambas Mesetas Añil. Rechazo de Segunda Isla sin visita y aterrizaje tras prepararla como descubierta en la copia. |
+| `Fly-shared` | 12/12 | Rechazo de salida del Frente al continente sin autorización y salida original a Hoenn con la autorización y los requisitos completos. |
+| `Fly-offers` | 9/9 | Se obtuvo una solicitud real en Ruta 102 y expiró al aterrizar en otro mapa. La carga se conservó. |
+| `JohtoFlyTeleport` | 31/31 | Regresión de Teletransporte y Vuelo real al acceso exterior del Centro de Azalea. |
+| `HoennInternational` | 33/33 | Apertura de Abedul mediante Liga y 107 capturas, ferri real al hub y Continue. Se corrigió la prueba de identidad para validar las subestructuras cifradas con la permutación de cada Pokémon. |
+
+Las ocho ejecuciones pasaron **190/190 aserciones** sobre el candidato final con `VERDICT`, `case-result`, código 0 y hash coincidente. `VerifyFlyDestinations.py` comprobó **50/50** puntos en sus cartas y metatiles libres. Las pruebas usaron el selector mediante pulsaciones y observaron ambas tareas originales de animación, con copias descartables para preparar requisitos. Las cartas de Islas 4–5 y 6–7 se comprobaron por datos. El viaje general entre cartas queda fuera del alcance acreditado. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar.
+
 ## 5.2 — validación dirigida de bicicletas, 2026-12-06
 
 | Ejecución sobre 5.2 | Aserciones | Evidencia |

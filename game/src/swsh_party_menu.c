@@ -16,6 +16,7 @@
 #include "decompress.h"
 #include "easy_chat.h"
 #include "event_data.h"
+#include "safari_zone.h"
 #include "event_object_movement.h"
 #include "evolution_scene.h"
 #include "field_control_avatar.h"
@@ -5541,13 +5542,10 @@ static void DisplayCantUseSurfMessage(void)
 
 bool32 SetUpFieldMove_Fly(void)
 {
-    if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
-        return FALSE;
-
-    if (Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType) == TRUE)
-        return TRUE;
-    else
-        return FALSE;
+    return CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE)
+        && !GetSafariZoneFlag()
+        && VarGet(VAR_REGION_ARRIVAL) == 0
+        && Overworld_MapTypeAllowsTeleportAndFly(gMapHeader.mapType);
 }
 
 void CB2_ReturnToPartyMenuFromFlyMap(void)

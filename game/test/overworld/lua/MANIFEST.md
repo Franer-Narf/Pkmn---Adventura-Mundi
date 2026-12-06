@@ -3463,6 +3463,12 @@ follower comes out beside the player. Measured **68/68**; no defect found. Contr
 `--env PW_TAMPER_SUBPRIORITY=1` zeroes the follower's subpriority each frame, the follower visibly
 draws over the player's shoulder and a resident, and the draw-order check fails (3,352 frames, 67/68).
 
+### `AdventuraFlyDestinations.lua`
+
+Exercises the original Fly menu and animations in Hoenn, Johto, Kanto and the Sevii Islands.
+Checks discovery, confirmation revalidation, League variants, shared-site clearance, Safari,
+Save/Continue and rematch offer expiry. The case modes and the static landing check are in BUILD.md.
+
 ### `AdventuraBikes.lua`
 
 Uses a disposable own v16 save. Measures tile timings, Mach and Acro slopes, wheelies, hops,

@@ -1,0 +1,368 @@
+-- RF-20. Fixtures position the player and prepare prerequisites. Menus, cursor,
+-- acceptance, takeoff, landing, Save and Continue run through real game input.
+local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
+package.path = here .. "?.lua;" .. package.path
+local S = require("symbols")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraFlyDestinations")
+local scenario = os.getenv("PW_FLY_CASE") or "hoenn"
+local fresh = scenario == "fresh"
+local buf = S.gStringVar4 + 960
+local flySlot
+local locations = {
+  oldale = {5, 11, 0, 0, 6, 17}, littleroot = {5, 13, 0, 9, 5, 9},
+  everGrandeSouth = {28, 11, 0, 8, 27, 49}, everGrandeNorth = {28, 10, 0, 8, 18, 6},
+  frontier = {23, 14, 26, 14, 3, 52}, southern = {13, 16},
+  newBark = {20, 12, 75, 0, 20, 12}, johtoIndigo = {25, 5, 99, 3, 11, 7},
+  pallet = {5, 13, 37, 0, 6, 8}, kantoIndigo = {3, 5, 37, 9, 11, 7},
+  oneIsland = {2, 10, 37, 12, 14, 6}, twoIsland = {10, 11, 37, 13, 21, 8},
+}
+
+local function waitFor(test, limit, key)
+  for i = 1, limit or 500 do
+    if test() then return true end
+    if key and i % 20 == 0 then F.press(key, 2) else F.idle(1) end
+  end
+  return test()
+end
+
+local function awake()
+  return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) ~= 0
+end
+
+local function tap(key, settle)
+  F.press(key, 2); F.idle(settle or 14)
+end
+
+local function put16(bytes, value)
+  bytes[#bytes + 1] = value & 255
+  bytes[#bytes + 1] = value >> 8
+end
+
+local function script(bytes)
+  for i, byte in ipairs(bytes) do F.w8(buf + i - 1, byte) end
+  F.w8(S.sGlobalScriptContext, 0)
+  F.w8(S.sGlobalScriptContext + 1, 1)
+  F.w32(S.sGlobalScriptContext + 4, 0)
+  F.w32(S.sGlobalScriptContext + S.ScriptCtx.scriptPtr, buf)
+  F.w8(S.sGlobalScriptContextStatus, 0)
+  F.idle(20)
+end
+
+local function flag(id, value)
+  local addr = id >= 0x6000 and F.sb3() + S.SaveBlock3.johtoFlags + (id - 0x6000) // 8
+                                or F.sb1() + S.SaveBlock1.flags + id // 8
+  local mask = 1 << (id % 8)
+  if value ~= nil then F.w8(addr, value and F.r8(addr) | mask or F.r8(addr) & ~mask) end
+  return F.r8(addr) & mask ~= 0
+end
+
+local function give(id)
+  local bytes = {0x44}; put16(bytes, id); put16(bytes, 1); bytes[#bytes + 1] = 2
+  script(bytes)
+end
+
+local function createFlyMon()
+  flySlot = F.r8(S.gPartiesCount)
+  local fn = S.ScrCmd_createmon | 1
+  local bytes = {0x23}; put16(bytes, fn & 0xFFFF); put16(bytes, fn >> 16)
+  bytes[#bytes + 1], bytes[#bytes + 2] = 0, 6
+  put16(bytes, 18); put16(bytes, 32)
+  put16(bytes, 0); put16(bytes, 2) -- optional moves (createmon bit 17)
+  put16(bytes, 19)
+  bytes[#bytes + 1] = 2
+  script(bytes)
+  flag(0x948, true) -- The party icon is available once a Pokémon has been received.
+  local addr = S.gParties + flySlot * S.Pokemon.size
+  local preFlyHp = F.r16(addr + S.Pokemon.maxHP) - 7
+  F.w16(addr + S.Pokemon.hp, preFlyHp)
+  F.w8(F.sb2() + S.SaveBlock2.followerSlot, flySlot)
+  F.check("legal flyer prepared with non-full HP", F.r8(S.gPartiesCount) == flySlot + 1 and preFlyHp > 0)
+end
+
+local function warp(group, map, x, y)
+  local bytes = {0x39, group, map, 255}; put16(bytes, x); put16(bytes, y)
+  bytes[#bytes + 1], bytes[#bytes + 2] = 0x27, 2
+  script(bytes)
+  local ok = waitFor(function() return F.grp() == group and F.mapn() == map and awake() end, 1000, "B")
+  F.idle(100)
+  return ok
+end
+
+local function region(value)
+  F.w32(S.gCurrentRegion, value)
+  F.w8(F.sb2() + S.SaveBlock2.currentRegion, value)
+end
+
+local function flyMap()
+  return F.cb2() == S.CB2_FlyMap
+end
+
+local function useFly()
+  tap("Start", 60)
+  if not F.selectStartIcon(1) then return false end
+  tap("A", 65)
+  if F.cb2() ~= S.CB2_UpdatePartyMenu then return false end
+  for _ = 1, flySlot do tap("Down") end
+  tap("A", 50)
+  tap("Down") -- Summary, Fly. Pidgeot has no other field move in the fixture.
+  tap("A", 65)
+  return flyMap() or waitFor(flyMap, 45), true
+end
+
+local function cursor()
+  local p = F.r32(S.sRegionMap)
+  return F.r16(p + 0x54), F.r16(p + 0x56), F.r8(p + 2), F.r8(p + 0x84)
+end
+
+local function selectTile(location)
+  for _ = 1, 65 do
+    if not flyMap() then return false end
+    local x, y = cursor()
+    if x == location[1] and y == location[2] then return true end
+    local key = x ~= location[1] and (x < location[1] and "Right" or "Left")
+                          or (y < location[2] and "Down" or "Up")
+    tap(key, 7)
+  end
+  return false
+end
+
+local function readBytes(addr, size)
+  local bytes = {}
+  for i = 0, size - 1 do bytes[#bytes + 1] = string.char(F.r8(addr + i)) end
+  return table.concat(bytes)
+end
+
+local function spriteCount()
+  local count = 0
+  for i = 0, S.Sprite.count - 1 do
+    count = count + (F.r8(S.gSprites + i * S.Sprite.stride + S.Sprite.inUse) & 1)
+  end
+  return count
+end
+
+local function heapUsed()
+  -- The field loader can temporarily repurpose EWRAM. Sample only a complete allocator chain.
+  local bytes, addr = 0, S.gHeap
+  local heapEnd = S.gHeap + 0x1C500
+  for _ = 1, 512 do
+    if F.r16(addr + 2) ~= 0xA3A3 then return nil end
+    local size = F.r32(addr + S.MemBlock.size) & S.MemBlock.sizeMask
+    local blockEnd = addr + S.MemBlock.header + size
+    if blockEnd > heapEnd then return nil end
+    if F.r16(addr) & 1 ~= 0 then bytes = bytes + size end
+    local nextBlock = F.r32(addr + S.MemBlock.next)
+    if nextBlock == S.gHeap then return blockEnd == heapEnd and bytes or nil end
+    if nextBlock ~= blockEnd or nextBlock + S.MemBlock.header > heapEnd then return nil end
+    addr = nextBlock
+  end
+end
+
+local function shownFollowers()
+  local count = 0
+  for i = 0, 15 do
+    local obj = S.gObjectEvents + i * S.ObjectEvent.stride
+    if F.r8(obj) & 1 ~= 0 and F.r8(obj + S.ObjectEvent.localId) == 0xFE
+      and F.r8(obj + S.ObjectEvent.flags1) & 32 == 0 then
+      count = count + 1
+    end
+  end
+  return count
+end
+
+local function cancel()
+  tap("B", 75)
+  local returned = F.cb2() == S.CB2_UpdatePartyMenu
+  for _ = 1, 3 do tap("B", 45) end
+  return returned and awake()
+end
+
+local function rejected(tag, location, mapType)
+  if not F.check(tag .. ": cursor reaches the real map cell", selectTile(location)) then return end
+  local _, _, typ = cursor()
+  tap("A", 60)
+  F.check(tag .. ": remains on the map", flyMap() and (mapType == nil or typ == mapType), "style=" .. typ)
+end
+
+local function land(tag, loc)
+  if not F.check(tag .. ": cursor reaches the real map cell", selectTile(loc)) then return false end
+  local mapSprites, mapHeap = spriteCount(), heapUsed()
+  local out, into, maxSprites, maxHeap = false, false, 0, 0
+  F.press("A", 2)
+  for frame = 1, 1000 do
+    out = out or F.taskLive(S.Task_UseFly)
+    into = into or F.taskLive(S.Task_FlyIntoMap)
+    if out and not flyMap() and frame % 4 == 0 then
+      maxSprites = math.max(maxSprites, spriteCount())
+      maxHeap = math.max(maxHeap, heapUsed() or 0)
+    end
+    if into and not F.taskLive(S.Task_FlyIntoMap) and awake() then break end
+    F.idle(1)
+  end
+  local x, y = F.pos()
+  F.L(string.format("RESOURCES %s selector heap=%d sprites=%d field heap=%d sprites=%d",
+    tag, mapHeap, mapSprites, maxHeap, maxSprites))
+  F.check(tag .. ": both original flight tasks run", out and into)
+  return F.check(tag .. ": lands with control at the original point", awake() and F.grp() == loc[3] and
+    F.mapn() == loc[4] and x == loc[5] and y == loc[6] and F.r8(S.gPlayerAvatar) & 31 == 1,
+    string.format("%d/%d (%d,%d), map=%s", F.grp(), F.mapn(), x, y, tostring(flyMap())))
+end
+
+local function begin(tag, page)
+  return F.check(tag .. ": opens the traditional Fly menu", useFly() and select(4, cursor()) == page)
+end
+
+local function saveContinue()
+  F.w16(S.gSaveAttemptStatus, 0xFFFF)
+  tap("Start", 60)
+  if not F.selectStartIcon(7) or not waitFor(function() return F.r16(S.gSaveAttemptStatus) == 1 end, 1000, "A") then return false end
+  F.idle(100)
+  client.reboot_core(); F.idle(240)
+  return F.boot(nil, true) and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16
+    and F.r32(F.sb2() + 0xF2C) == 0x444E4D41
+end
+
+local function hoenn()
+  region(3)
+  flag(0x954, true) -- Feather Badge, only for controlled Fly tests.
+  local sourceMap, sourceX, sourceY = 16, 8, 10
+  if fresh then sourceMap, sourceX, sourceY = 25, 15, 16 end
+  F.check("reaches an outdoor Hoenn map", warp(0, sourceMap, sourceX, sourceY))
+  flag(0x957, true); flag(0x958, false); flag(0x990, false)
+  flag(0x991, true) -- The event island has been seen but does not permit Fly arrivals.
+  give(707); give(714)
+  F.w16(F.sb1() + S.SaveBlock1.registeredItem, 707)
+  tap("Select", 95)
+  F.check("player is riding before opening Fly", F.r8(S.gPlayerAvatar) & 6 ~= 0)
+  if not begin("Hoenn", 0) then return end
+  rejected("unvisited Oldale", locations.oldale, 3)
+  rejected("undiscovered Battle Frontier", locations.frontier, 0)
+  rejected("Southern Island requires its event ferry", locations.southern, 1)
+  rejected("ordinary Route 101", {5, 12}, 1)
+  tap("L"); tap("R")
+  F.check("page buttons do not open another region", flyMap() and select(4, cursor()) == 0)
+  F.check("B returns without flying", cancel() and F.grp() == 0 and F.mapn() == sourceMap)
+  if not fresh then
+    flag(0x958, true)
+    if not begin("flag revalidation", 0) then return end
+    F.check("Oldale was available when drawn", selectTile(locations.oldale) and select(3, cursor()) == 2)
+    flag(0x958, false)
+    rejected("Oldale with a stale available marker", locations.oldale, 2)
+    F.check("cancelling the stale choice leaves the origin intact", cancel() and F.grp() == 0 and F.mapn() == sourceMap)
+  end
+  F.w8(F.sb1() + S.SaveBlock1.trainerRematchStepCounter, 61)
+  local party = readBytes(S.gParties, (flySlot + 1) * S.Pokemon.size)
+  local box = readBytes(F.r32(S.gPokemonStoragePtr), 34144)
+  local money = F.r32(F.sb1() + S.SaveBlock1.money) ~ F.r32(F.sb2() + S.SaveBlock2.encryptionKey)
+  local clock = F.r32(F.sb2() + S.SaveBlock2.localTimeOffset)
+  local regional = readBytes(F.sb3() + S.SaveBlock3.regionalTravel, 168)
+  if not begin("Littleroot", 0) then return end
+  if not land("Littleroot", locations.littleroot) then return end
+  F.check("destination weather matches the active field", F.r8(F.sb1() + 0x2E) == F.r8(S.gWeather + 0x210))
+  F.check("keeps party bytes and HP", readBytes(S.gParties, (flySlot + 1) * S.Pokemon.size) == party)
+  F.check("keeps global storage and the three travel teams", readBytes(F.r32(S.gPokemonStoragePtr), 34144) == box
+    and readBytes(F.sb3() + S.SaveBlock3.regionalTravel, 168) == regional)
+  F.check("keeps items, money and Feather Badge", F.itemCount(707) == 1 and F.itemCount(714) == 1
+    and (F.r32(F.sb1() + S.SaveBlock1.money) ~ F.r32(F.sb2() + S.SaveBlock2.encryptionKey)) == money and flag(0x954),
+    string.format("Mach=%d Seeker=%d", F.itemCount(707), F.itemCount(714)))
+  F.check("keeps time offset, Buscapelea charge and selected follower", F.r32(F.sb2() + S.SaveBlock2.localTimeOffset) == clock
+    and F.r8(F.sb1() + S.SaveBlock1.trainerRematchStepCounter) == 61
+    and F.r8(F.sb2() + S.SaveBlock2.followerSlot) == flySlot)
+  if fresh then return end
+  F.check("save and Continue keep the discovered destinations and charge", saveContinue()
+    and F.grp() == 0 and F.mapn() == 9 and flag(0x957) and not flag(0x958)
+    and F.r8(F.sb1() + S.SaveBlock1.trainerRematchStepCounter) == 61)
+  F.check("walking after landing restores one visible follower", F.step("Down")
+    and waitFor(function() return shownFollowers() == 1 end, 100))
+  F.check("Fly origin is an ordinary Hoenn route", warp(0, 16, 8, 10))
+  flag(0x966, true); flag(0x99C, false)
+  if not begin("Ever Grande before League discovery", 0) then return end
+  if not land("Ever Grande north cell falls back to southern Center", {28, 10, 0, 8, 27, 49}) then return end
+  flag(0x99C, true)
+  if begin("Ever Grande after League discovery", 0) then land("Ever Grande League apron", locations.everGrandeNorth) end
+  flag(0x990, true)
+  if begin("known Battle Frontier", 0) then land("Battle Frontier", locations.frontier) end
+  F.check("reaches an indoor Fly restriction", warp(2, 3, 5, 6))
+  local opened, attempted = useFly()
+  F.check("real Fly action indoors is rejected", attempted and not opened and F.cb2() == S.CB2_UpdatePartyMenu)
+  for _ = 1, 5 do tap("B", 45) end
+  F.check("reaches Safari outdoors for the Fly restriction", warp(26, 1, 22, 24))
+  flag(0x974, true)
+  opened, attempted = useFly()
+  F.check("real Fly action during Safari is rejected", attempted and not opened and F.cb2() == S.CB2_UpdatePartyMenu)
+end
+
+local function johto()
+  region(2); flag(0x63FC, true); flag(0x6025, true); flag(0x61F0, true)
+  F.check("reaches Johto", warp(75, 2, 10, 8))
+  if not begin("Johto", 5) or not land("New Bark", locations.newBark) then return end
+  if begin("Johto League", 5) then land("Johto Indigo Plateau", locations.johtoIndigo) end
+end
+
+local function kanto()
+  region(1); flag(0xA4D, true); flag(0xD40, true); flag(0xD49, true)
+  F.check("reaches Kanto", warp(37, 1, 13, 20))
+  if not begin("Kanto", 1) or not land("Pallet", locations.pallet) then return end
+  if not begin("Indigo", 1) or not land("Kanto Indigo Plateau", locations.kantoIndigo) then return end
+  F.check("reaches the Islands 1–3 map", warp(37, 12, 13, 7))
+  flag(0xD4C, false)
+  if not begin("Sevii 1–3", 2) then return end
+  rejected("unvisited Two Island", locations.twoIsland, 3)
+  if not F.check("cancel returns to One Island", cancel() and F.grp() == 37 and F.mapn() == 12) then return end
+  flag(0xD4C, true)
+  if not begin("Two Island discovered", 2) then return end
+  land("Two Island", locations.twoIsland)
+end
+
+local function shared()
+  region(2); flag(0x954, true); flag(0x957, true); flag(0xDD6, false)
+  F.check("shared Battle Frontier fixture retains Johto context", warp(26, 14, 3, 52)
+    and F.r32(S.gCurrentRegion) == 2)
+  if not begin("Frontier", 0) then return end
+  rejected("mainland Hoenn before international clearance", locations.littleroot)
+  F.check("cancel keeps the active campaign", cancel() and F.r32(S.gCurrentRegion) == 2)
+  flag(0xDD6, true); flag(0xA4A, true)
+  for i = 0, 128 do F.w8(F.sb1() + S.SaveBlock1.dexCaught + i, 255) end
+  if begin("Frontier with international clearance", 0) then
+    F.check("existing mainland exit claims Hoenn", land("Frontier to Littleroot", locations.littleroot)
+      and F.r32(S.gCurrentRegion) == 3 and F.r8(F.sb2() + S.SaveBlock2.currentRegion) == 3)
+  end
+end
+
+local function offers()
+  region(3)
+  flag(0x954, true); flag(0x957, true); flag(0x953, true)
+  -- Route 102, in view of Youngster Calvin. Seed only defeated status and charge.
+  script({0x61, 62, 1, 0x61, 103, 2, 0x02}) -- Trainers 318 and 615.
+  F.check("reaches Route 102 and the defeated trainer", warp(0, 17, 33, 15))
+  give(714)
+  F.w16(F.sb1() + S.SaveBlock1.registeredItem, 714)
+  local charge = F.sb1() + S.SaveBlock1.trainerRematchStepCounter
+  for _ = 1, 18 do
+    F.w8(charge, 100)
+    tap("Select", 140)
+    if not waitFor(awake, 600, "B") then break end
+    if F.r8(S.sOfferCount) ~= 0 then break end
+  end
+  if not F.check("the real Buscapelea has a pending offer", F.r8(S.sOfferCount) ~= 0 and F.r8(charge) == 0) then return end
+  if begin("Fly with a pending offer", 0) and land("leave the rematch map", locations.littleroot) then
+    F.check("map change expires only the offer and retains charge", F.r8(S.sOfferCount) == 0
+      and F.r8(F.sb1() + S.SaveBlock1.trainerRematchStepCounter) == 0)
+  end
+end
+
+F.run(function()
+  if not F.check("boots the scenario", F.boot(fresh and 25 or nil, true)) then F.finish(); return end
+  if fresh then
+    F.idle(1100)
+    F.check("fresh Hoenn file has no discovered Kanto cities", not flag(0xD40) and not flag(0xDD6))
+    F.check("positions the fresh fixture at Birch's lab", F.warpTo(0,0,1,0,0,4,0,0,0,1,4,"fresh_lab"))
+    F.idle(100)
+  end
+  createFlyMon()
+  if scenario == "johto" then johto()
+  elseif scenario == "kanto" then kanto()
+  elseif scenario == "shared" then shared()
+  elseif scenario == "offers" then offers()
+  else hoenn() end
+  F.finish()
+end)
