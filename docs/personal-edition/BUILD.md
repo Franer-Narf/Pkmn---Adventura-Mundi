@@ -1,3 +1,57 @@
+## 4.6 — integridad y cierre dirigido de la Fase 4, 2026-12-06
+
+Se verificó `5b8109cd26f18d17538d74733077991357daf29c` en `main`, `adventura-4.5-stable` y el remoto privado `adventura`. Debian 13.7 de Codex Cloud. Se reutilizaron la ROM y el paquete Lua finales de 4.5, compilados con GNU Arm GCC 14.2.1, binutils 2.44 y newlib 4.5.0. Las reejecuciones usan mGBA 0.11.0 con Lua. 4.6 no necesitó compilar ni enlazar el juego.
+
+| Artefacto 4.5 reutilizado en 4.6 | SHA-256 verificado |
+|---|---|
+| ROM | `19983fe22efbf5a482f4d89a5a702d7abdaff1741514544e93079b0e4fa99580` |
+| ELF | `6b91ca218ca67ffb6bd263ac472814322fce0036f10b0b7211c4cc7f59865dda` |
+| Mapa | `5c9c747f1e91fe0510879e3eece964dc78616ceed00e26cb6005f30be64020d8` |
+
+| Recurso enlazado | Inicio de Fase 4 en el mismo entorno | Final de Fase 4 | Variación |
+|---|---:|---:|---:|
+| ROM | 23.323.600 B | 23.143.448 B | −180.152 B |
+| EWRAM | 239.480 B | 239.484 B | +4 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+El archivo de cartucho mide **33.554.432 B** por relleno a 32 MiB. El inicio de fase se tomó de `game/.cache/phase4-1/cloud-baseline-build.log`. El final se tomó de `game/.cache/phase4-5/resume/build-final.log`. Las observaciones por escenario fueron de hasta 14.284 B de payload de heap y 20 sprites en campo en 4.3 y de 11.568 B y 32 sprites durante la activación del Buscapelea en 4.5. En los menús iniciales de combate de 4.2 y 4.5 se observaron hasta 97.876 B y 25 sprites. En las reejecuciones salvajes de 4.6 se observaron 14.284 B y 17 sprites en el HUD de DexNav, y 97.876 B y 13 sprites al abrir los combates muestreados. Estas cifras corresponden a muestras dirigidas.
+
+`SavePatch.py --check -v` confirmó 26/26 constantes y `--probe` rederivó 53/53 tamaños, offsets y otros valores de la ABI ARM sin construir la ROM. La fixture propia v16/AMND conservó el SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`, su slot íntegro original y el checksum regional. Las copias desechables de EXP y MT tras guardar y continuar tenían ambos slots válidos, 14/14 sectores por slot, contadores 2 y 1, versión 16 y checksum regional coincidente. `teams[3]` conserva su representación. Exclusión de Arceus 18/18 en la ROM reutilizada. El maestro histórico conserva su SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Los 32 extractos de `v3.3/INDEX.md`, concatenados en orden, reproducen el maestro byte a byte. Los 38 archivos de v3.3 coinciden entre raíz y `game/`.
+
+Reproducción desde `game/`. Los resultados de la sesión quedan en `.cache/phase4-6/`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+bundle=.cache/phase4-5/resume/bundle-final
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+work=$(mktemp -d .cache/phase4-6-verify.XXXXXX)
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map "$bundle"/pokemonworld.{gba,elf} "$fixture"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$bundle" --out "$work/runs" "$@"
+}
+for mode in grass owe dexnav legendary; do
+  run_lua --case-name "WildScaling-$mode" --env "PW_WILD_CASE=$mode" \
+    test/overworld/lua/AdventuraWildScaling.lua pokemonworld.gba "$fixture"
+done
+for mode in teach storage; do
+  run_lua --case-name "ReusableTm-$mode" --env "PW_TM_CASE=$mode" \
+    test/overworld/lua/AdventuraReusableTms.lua pokemonworld.gba "$fixture"
+done
+run_lua --case-name AdventuraExperienceContinue --env PW_EXP_PRIOR_SAVE=1 \
+  test/overworld/lua/AdventuraExperience.lua pokemonworld.gba "$fixture"
+run_lua test/overworld/lua/AdventuraEggHatch.lua
+run_lua test/overworld/lua/AdventuraRegionalReturn.lua
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py "$fixture" \
+  "$work"/runs/AdventuraExperienceContinue-*/emulator/Verify1.sav \
+  "$work"/runs/ReusableTm-teach-*/emulator/Verify1.sav
+python3 tools/verify_arceus_exclusion.py
+```
+
+La validación de 4.6 registró **123/123 aserciones Lua** en 9 ejecuciones aceptadas. Las campañas completas, la suite general de combate y los máximos dinámicos globales siguen pendientes. Los artefactos, fixtures de ejecución y logs locales quedan fuera de Git.
+
 ## 4.5 — Buscapelea universal, 2026-12-06
 
 Reanudación en el checkpoint local y remoto `a1ff3a3743ec7b7221d889f010b986e33d069ecb`. Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron cachés y las herramientas, objetos y fixtures de 4.4. Los avisos del ensamblador corresponden a guiones preexistentes. Evidencias locales en `game/.cache/phase4-5/resume/`.

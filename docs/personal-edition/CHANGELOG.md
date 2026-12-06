@@ -1,3 +1,7 @@
+## 2026-12-06 — cierre dirigido de la Fase 4 (4.6)
+
+Se consolidaron experiencia, dificultad única, escalado de entrenadores y salvajes, MT reutilizables y revanchas. Se verificaron la ROM de 4.5, el contrato de guardado v16/AMND, las secuencias de Liga y la exclusión de Arceus. Pasaron 123 aserciones Lua de regresión dirigida. El cierre es documental y mantiene el mismo binario de juego.
+
 ## 2026-12-06 — Buscapelea universal 4.5
 
 El Buscapelea está disponible y cargado al empezar una partida nueva. Los entrenadores derrotados de las tres regiones pueden aceptar revanchas en el campo. Los equipos y premios normales usan las reglas existentes. Las solicitudes caducan y la carga se conserva al guardar. Las tres Ligas mantienen sus recorridos originales. Lorelei y Koga pueden aceptar revanchas en sus ubicaciones de campo originales.
