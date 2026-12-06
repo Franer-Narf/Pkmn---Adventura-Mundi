@@ -1,3 +1,11 @@
+# Estado vigente — 4.4 completada en alcance dirigido, 2026-12-06
+
+RF-33 conserva la enseñanza reutilizable de las MT y evita duplicados en entregas repetidas. La validación cubre enseñanza a dos especies, reaprendizaje, incompatibilidad, cancelación, compras, ventas, PC, MO, consumibles y guardado v16/AMND.
+
+Build incremental código 0. ROM enlazada **23.145.576 B** (+168 B frente a 4.3), EWRAM **239.480 B**, IWRAM **28.204 B**. C **8/8** y Lua **76/76** aprobados. Comandos, hashes y evidencias en `BUILD.md` y `TEST_PLAN.md`.
+
+Campañas completas, suite general de combate y máximos dinámicos globales pendientes. Las subtareas 4.5–4.6 requieren autorización individual.
+
 # Estado vigente — 4.3 completada en alcance dirigido, 2026-12-06
 
 RF-21 usa la media válida del equipo y los límites por etapa permanente. La referencia ajustada recibe el 2 % y el resto se sortea entre niveles válidos con pesos 3 y 2 hasta ±20. Se conserva el nivel del encuentro al entrar en combate desde un objeto visible o una búsqueda DexNav.

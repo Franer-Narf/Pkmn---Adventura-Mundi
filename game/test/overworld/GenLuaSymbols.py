@@ -351,6 +351,11 @@ WANT = [
     # spinner and the post-purchase wait apart; sShopData holds the spinner's cap and running cost.
     # Task_ChooseHowManyToSell is the SwSh bag's sell spinner. gBattleTextBuff1 carries the money
     # number the prize and defeat lines print.
+    # AdventuraReusableTms.lua exercises two original grants and the bedroom item PC.
+    "Route104_EventScript_Boy2", "AzaleaTown_Gym_EventScript_GiveTM",
+    "Task_BagMenu_PartyInput", "PlayerPCProcessMenuInput", "BedroomPC",
+    "ItemStorageMenuProcessInput", "ItemStorage_ProcessInput", "WaitDepositErrorMessage",
+    "LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight",
     "sShopData", "CB2_BuyMenu", "Task_ShopMenu", "Task_BuyMenu", "Task_BuyHowManyDialogueHandleInput",
     "Task_ReturnToItemListAfterItemPurchase", "Task_ReturnToShopMenu", "Task_ChooseHowManyToSell",
     "gBattleTextBuff1",

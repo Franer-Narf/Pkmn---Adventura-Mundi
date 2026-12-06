@@ -288,7 +288,7 @@ TEST("Multiple Exp. Shares stay obtainable - it is deliberately not key-class")
     ClearAllItemOwnership();
 }
 
-TEST("Key-class dedup still covers HMs and key items, and leaves ordinary items alone")
+TEST("Key-class dedup covers HMs, key items and reusable TMs while ordinary items stack")
 {
     ASSUME(GetItemPocket(ITEM_HM01) == POCKET_TM_HM);
     ASSUME(GetItemPocket(ITEM_TM01) == POCKET_TM_HM);
@@ -310,8 +310,7 @@ TEST("Key-class dedup still covers HMs and key items, and leaves ordinary items 
     );
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_SS_TICKET), 1);
 
-    // ...while TMs and ordinary held items are still stackable, and a Pokemon holding
-    // one does not block a second.
+    // Ordinary held items are still stackable, even if a Pokemon already holds one.
     GiveTestMonHeldItem(0, ITEM_LEFTOVERS);
     EXPECT_EQ(IsDuplicateKeyClassItem(ITEM_LEFTOVERS), FALSE);
     RUN_OVERWORLD_SCRIPT(
@@ -321,7 +320,24 @@ TEST("Key-class dedup still covers HMs and key items, and leaves ordinary items 
         additem ITEM_TM01;
     );
     EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_LEFTOVERS), 2);
-    EXPECT_GE(CountTotalItemQuantityInBag(ITEM_TM01), 1);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_TM01), 1);
+    EXPECT_EQ(IsDuplicateKeyClassItem(ITEM_TM01), TRUE);
+
+    ClearAllItemOwnership();
+    EXPECT_EQ(AddBagItem(ITEM_TM01, 3), TRUE);
+    EXPECT_EQ(AddBagItem(ITEM_TM01, 1), TRUE);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_TM01), 1);
+
+    // A copy in an old item PC remains owned and can still be transferred to the bag.
+    EXPECT_EQ(RemoveBagItem(ITEM_TM01, 1), TRUE);
+    EXPECT_EQ(AddPCItem(ITEM_TM01, 1), TRUE);
+    EXPECT_EQ(IsDuplicateKeyClassItem(ITEM_TM01), TRUE);
+    RUN_OVERWORLD_SCRIPT(additem ITEM_TM01;);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_TM01), 0);
+    EXPECT_EQ(AddBagItem(ITEM_TM01, 1), TRUE);
+    RemovePCItem(0, 1);
+    EXPECT_EQ(CheckPCHasItem(ITEM_TM01, 1), FALSE);
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_TM01), 1);
 
     // The Meteorite exemption survives: Cozmo and Two Island each give their own copy.
     RUN_OVERWORLD_SCRIPT(

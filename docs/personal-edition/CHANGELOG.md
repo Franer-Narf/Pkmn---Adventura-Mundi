@@ -1,3 +1,7 @@
+## 2026-12-06 — máquinas técnicas reutilizables 4.4
+
+Las MT siguen enseñando sus movimientos sin consumirse. Los regalos repetidos conservan una sola copia y los casinos comprueban la posesión antes de cobrar. Las copias antiguas guardadas en el PC siguen siendo recuperables.
+
 ## 2026-12-06 — escalado de Pokémon salvajes 4.3
 
 Los encuentros ordinarios ajustan su nivel a la media válida del equipo y a los límites por etapa evolutiva. El 2 % corresponde a la referencia ajustada. Las demás alternativas reciben pesos proporcionales hasta veinte niveles de diferencia. Los encuentros visibles, enjambres y búsquedas DexNav conservan su nivel al comenzar el combate. Se mantienen las tablas de especies, los filtros compatibles y los niveles especiales.
