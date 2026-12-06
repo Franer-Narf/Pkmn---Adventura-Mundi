@@ -274,7 +274,8 @@ MauvilleCity_GameCorner_EventScript_TMIceBeam::
 	goto MauvilleCity_GameCorner_EventScript_ConfirmTMPrize
 
 MauvilleCity_GameCorner_EventScript_ConfirmTMPrize::
-	checkitem VAR_0x8004
+	copyvar VAR_0x8006, VAR_0x8004
+	specialvar VAR_RESULT, ObtainWouldDupeKeyItem
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_GameCorner_EventScript_AlreadyHaveTM
 	special BufferTMHMMoveName
 	msgbox MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX, MSGBOX_YESNO

@@ -253,25 +253,19 @@ static bool32 IsItemHeldByPlayerMon(enum Item itemId)
     return FALSE;
 }
 
-// Region merge (A1): with one global bag, key-class items (Key Items pocket + HMs) must never
-// land twice across regions. TRUE if itemId is key-class and the player already owns one.
-//
-// ITEM_METEORITE is exempt: the Hoenn (Cozmo) and Sevii (Two Island) delivery quests each give
-// and consume their own copy of the same id.
-//
-// ITEM_EXP_SHARE is deliberately NOT key-class, though six scripted sources across three regions
-// hand one out (Rustboro Devon Corp 3F, Kanto Route 15's aide, Mr. Pokemon's House, the Violet
-// City PC aide, the Goldenrod dept. store basement ball, and either lottery). It remains an
-// ordinary held item so existing bags and repeatable rewards retain their behavior.
+static bool32 IsReusableTM(enum Item itemId)
+{
+    return itemId >= ITEM_TM01 && itemId <= ITEM_TM100 && GetItemImportance(itemId);
+}
+
+// The three regions share ownership of Key Items, HMs and reusable TMs.
+// Meteorite deliveries and the ordinary held Exp. Share keep their original rules.
 bool32 IsDuplicateKeyClassItem(enum Item itemId)
 {
     if (itemId == ITEM_METEORITE)
         return FALSE;
-    if (GetItemPocket(itemId) != POCKET_KEY_ITEMS && !(itemId >= ITEM_HM01 && itemId <= ITEM_HM08))
+    if (GetItemPocket(itemId) != POCKET_KEY_ITEMS && !(itemId >= ITEM_HM01 && itemId <= ITEM_HM08) && !IsReusableTM(itemId))
         return FALSE;
-    // The item PC accepts key-class items too — a copy parked there must still block the
-    // second give, or the A1 "never receive a second one" guarantee is one deposit deep.
-    // Same reasoning for a copy attached to a party or boxed Pokemon.
     return CheckBagHasItem(itemId, 1) || CheckPCHasItem(itemId, 1) || IsItemHeldByPlayerMon(itemId);
 }
 
@@ -411,6 +405,13 @@ bool32 AddBagItem(enum Item itemId, u16 count)
     // check Battle Pyramid Bag
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG) == TRUE)
         return AddPyramidBagItem(itemId, count);
+
+    if (count != 0 && IsReusableTM(itemId))
+    {
+        if (CheckBagHasItem(itemId, 1))
+            return TRUE;
+        count = 1;
+    }
 
     return BagPocket_AddItem(&gBagPockets[GetItemPocket(itemId)], itemId, count);
 }

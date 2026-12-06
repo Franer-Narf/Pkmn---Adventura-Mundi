@@ -1,3 +1,7 @@
+## Medición 4.4 — 2026-12-06
+
+ROM enlazada **23.145.576/33.554.432 B** (+168 B frente a 4.3 con las mismas herramientas), EWRAM **239.480/262.144 B** e IWRAM **28.204/32.768 B** (0 B de variación). Se reutiliza el inventario existente. El formato v16/AMND y `teams[3]` conservan su tamaño y disposición. Campañas, suite general de combate y máximos dinámicos globales pendientes. Hashes y reproducción en `BUILD.md`.
+
 ## Medición 4.3 — 2026-12-06
 
 ROM enlazada **23.145.408/33.554.432 B** (+864 B frente a 4.2 con las mismas herramientas). EWRAM **239.480/262.144 B** e IWRAM **28.204/32.768 B**, ambas con 0 B de variación. La elección de nivel de DexNav ocupa 148 B menos de código enlazado. El cálculo común reutiliza la caché de evoluciones y carece de tablas de probabilidades o asignaciones de heap propias. Las muestras Lua de 4.3 registraron hasta **14.284 B** de payload y **20 sprites** en campo, y **97.876 B** y **13 sprites** al entrar en combate. Campañas, animaciones completas y máximos dinámicos globales pendientes. Guardado v16/AMND y espacio de `teams[3]` sin variación. Hashes y reproducción en `BUILD.md`.

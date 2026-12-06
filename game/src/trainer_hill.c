@@ -452,7 +452,7 @@ static void GiveChallengePrize(void)
     {
         gSpecialVar_Result = 2;
     }
-    else if (AddBagItem(itemId, 1) == TRUE)
+    else if (IsDuplicateKeyClassItem(itemId) || AddBagItem(itemId, 1) == TRUE)
     {
         CopyItemName(itemId, gStringVar2);
         gSaveBlock1Ptr->trainerHill.receivedPrize = TRUE;

@@ -238,7 +238,8 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_TM35::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeTM::
-	checkitem VAR_TEMP_1
+	copyvar VAR_0x8006, VAR_TEMP_1
+	specialvar VAR_RESULT, ObtainWouldDupeKeyItem
 	goto_if_eq VAR_RESULT, TRUE, CeladonCity_GameCorner_PrizeRoom_EventScript_AlreadyHaveTM
 	msgbox CeladonCity_GameCorner_PrizeRoom_Text_YouWantTM, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange

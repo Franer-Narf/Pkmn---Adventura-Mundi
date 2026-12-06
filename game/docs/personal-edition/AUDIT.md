@@ -1,3 +1,13 @@
+## 4.4 — RF-33 máquinas técnicas reutilizables, 2026-12-06
+
+| Criterio | Evidencia dirigida |
+|---|---|
+| RF-33.a Reutilización y persistencia | Ruta 104 entrega una MT de Semilladora. Treecko y Bulbasaur la aprenden con la misma copia. Treecko la aprende de nuevo tras olvidarla. El cartucho conserva la MT, la MO y los movimientos después de guardar y usar Continue sobre la partida propia anterior. |
+| RF-33.b Compatibilidad y cancelación | El intento con Magikarp y la cancelación dejan intactos el inventario y los movimientos. Las comprobaciones de compatibilidad y las rutinas de enseñanza son las de 4.3. |
+| RF-33.c Obtención, economía y almacenamiento | En 4.3, reclamar después la recompensa original de Bugsy elevaba la cantidad de Semilladora a dos. En 4.4, ambas entregas completan su flujo normal con una sola copia. La tienda de Lilycove cobra una vez y rechaza dos ventas. Los casinos de Malvalona, Ciudad Trigal y Ciudad Azulona respetan la posesión en la bolsa y el PC. El PC impide depositar una MT importante y permite retirar una copia antigua. |
+
+Se amplió la comprobación de propiedad de objetos únicos a las MT marcadas como importantes. Se aplica a entregas por guion y a premios de la Colina Desafío. Los casinos comprueban la propiedad antes de cobrar y la bolsa limita las nuevas altas a una copia. Las partidas propias conservan su contenido previo y su formato. La Colina Desafío y el inventario temporal de la Pirámide se revisaron por código. Quedan fuera las campañas completas y la matriz exhaustiva de MT por especie.
+
 ## 4.3 — RF-21 escalado de Pokémon salvajes, 2026-12-06
 
 | Criterio | Evidencia dirigida |
@@ -189,7 +199,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-30 | RF-30.a región/mapa/estación/tiempo; RF-30.b apariencia, combate, cultivos y conducta; RF-30.c interiores, scripts/eventos; RF-30.d sin alterar especies ni probabilidades | P | `src/field_weather.c`, `src/coord_event_weather.c`, `src/battle_main.c` | Clima de base no demuestra ciclo dinámico ni integraciones. Probar transiciones y combates. |
 | RF-31 | RF-31.a torneo diario en cada región; RF-31.b participantes/equipos/dificultad; RF-31.c recompensas y registro temporal | M+D | `src/battle_dome.c`, `src/battle_net.c` ofrecen instalaciones reutilizables | D-12; reloj y guardado antes de límites diarios. |
 | RF-32 | RF-32.a conservar/ampliar mundial; RF-32.b edición diaria y días posteriores; RF-32.c variantes/nivel 100/clasificación; RF-32.d recompensas seguras | P+D | `FEATURES.md:203-208` describe bracket fijo de 15; `src/battle_dome.c` | D-12; formato fijo no acredita renovación diaria. |
-| RF-33 | RF-33.a uso ilimitado tras adquirir; RF-33.b compatibilidad; RF-33.c sin venta/duplicación abusiva | E | `include/config/item.h:28` activa `I_REUSABLE_TMS`; `src/data/items.h` lo usa | Probar enseñar, conservar, vender/transferir y guardar. |
+| RF-33 | RF-33.a uso ilimitado y persistencia, RF-33.b compatibilidad, RF-33.c propiedad única y economía | V | `src/item.c`, `src/swsh_item_menu.c`, `src/shop.c` y guiones de obtención | Validación dirigida de 4.4. Ver tabla de evidencias y límites al comienzo de este documento. |
 | RF-34 | RF-34.a objeto y desbloqueo; RF-34.b depositar/retirar/organizar; RF-34.c contextos seguros y Pokémon utilizable; RF-34.d liberar asignaciones | M+D | `src/pokemon_storage_system.c`, `src/swsh_party_menu.c`; no objeto remoto específico acreditado | D-11; depende RF-24/27/37. Probar no duplicación y escenas. |
 | RF-35 | RF-35.a ampliar estilos/colores; RF-35.b ropa/pelo/accesorios y sprites de desarrollo; RF-35.c persistencia/animaciones; RF-35.d alternativa precompilada si capas no caben | P+D | `src/player_outfit.c`, `src/data/player_outfits/` cubren estilos/colores, no acreditan pelo/accesorios | D-10 condicional; medir VRAM/ROM antes de elegir diseño gráfico. |
 | RF-36 | RF-36.a hábitats/regiones/rutas/métodos captura; RF-36.b evolución/objetos/condiciones; RF-36.c habilidades campo/monturas; RF-36.d generar desde datos reales | P | `src/pokedex_plus_hgss.c`, `src/pokedex_area_screen.c`, `src/data/pokemon/species_info.h` | Auditar exactitud y campos faltantes; evitar duplicar datos. |
@@ -251,7 +261,7 @@ La columna «base» remite a la clasificación y evidencia de código de las tab
 | RF-30 | Clima y combate existentes | Clima día/noche simplificado en mapas libres; adaptar efecto de combate | Clima fijo, porcentajes y transición temporal |
 | RF-31 | Battle Dome/Net reutilizables | Ocho participantes, cuadro ligero y 10 M ₽; nuevo estado diario compacto | D-12, RTC, banco, reintento y premio único |
 | RF-32 | Cuadro fijo de 15 documentado | 32 participantes, cuadro ligero y 20 M ₽; adaptar motor | Tres ligas, límite diario, banco y guardado |
-| RF-33 | MT reutilizables activadas en configuración | Conservar sistema | Enseñar, consumir, guardar/cargar |
+| RF-33 | MT reutilizables acreditadas en 4.4 | Unicidad en entregas y compras mediante la propiedad global | Enseñanza, economía y persistencia en `TEST_PLAN.md` |
 | RF-34 | PC existente; objeto remoto no acreditado | Acceso en menú tras Liga Hoenn, sin objeto | Contextos seguros, equipo utilizable, banco remoto |
 | RF-35 | Estilos/colores existentes | Limitar a RF-14; retirar ropa/pelo/accesorios modulares | Seis sprites completos, memoria gráfica |
 | RF-36 | Pokédex Plus/área existentes | Conservar páginas; retirar ampliación de hábitats | Exactitud de localización/evolución, censo |

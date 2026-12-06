@@ -1,3 +1,11 @@
+## 4.4 — máquinas técnicas reutilizables y RF-33, 2026-12-06
+
+- **C 8/8** en `test/bag.c`. Se reutilizaron los casos de inventario. El caso de objetos únicos incluye entrega repetida, alta directa de varias unidades, posesión en el PC, retirada y conservación de las MO y objetos ordinarios.
+- **Lua 76/76**. Enseñanza 18/18, compra y venta en Lilycove 10/10, PC 10/10, compras de casino 25/25 y posesión en el PC ante esos mismos casinos 13/13. Se condujeron los menús reales. La fixture usa el comando de eventos para retirar Semilladora antes de volver a enseñarla y para preparar la copia antigua del PC. Se verificaron `VERDICT`, `case-result` y códigos de salida.
+- La ROM base de 4.3 reprodujo dos copias de Semilladora al ejecutar las entregas originales de Ruta 104 y Bugsy. El mismo recorrido dejó una copia en 4.4. La prueba de partida propia anterior usa una copia desechable y guarda antes de probar Continue.
+
+Las pruebas de combate de 4.1–4.3 conservan su evidencia previa. Siguen pendientes las campañas completas, la suite general de combate y los máximos dinámicos globales. La Colina Desafío se revisó por código.
+
 ## 4.3 — nivel de Pokémon salvajes y RF-21, 2026-12-06
 
 - **C 4/4 de RF-21.** Media redondeada y exclusiones del equipo, 19 especies o formas muestreadas para cada referencia de 1 a 100, tablas de nivel completas y truncadas, alternativa de nivel único, porcentajes de especie, fallback de mapas, rutas de instalación, Repelente y Señuelo. El ensayo usa cuatro escenarios de 24.000 sorteos con semillas fijas. Evalúa cada frecuencia frente a la esperanza, con tolerancia de seis veces la raíz de la esperanza más margen de redondeo. La causa matemática de la exactitud es el sorteo uniforme por rechazo, independientemente de las tolerancias empíricas.

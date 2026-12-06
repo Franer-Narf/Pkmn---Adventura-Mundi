@@ -1,3 +1,51 @@
+## 4.4 — máquinas técnicas reutilizables, 2026-12-06
+
+Base local y remota `ff1a1ea5190c31a6ef26dfc7a5cf03b98562222f` (`adventura-4.3-stable`). Los hashes de la ROM, ELF y mapa de 4.3 coincidieron con el registro y se reutilizaron para reproducir la entrega duplicada de Semilladora. El cambio funcional requirió un build incremental `make modern -j8` desde `game/`, código 0, con las herramientas de 4.3. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron objetos y fixtures. Evidencias locales en `game/.cache/phase4-4/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `9dac30153eecccbe55cee6136d649cecb10da825e7f14a57a43e86cb187ba2eb` |
+| ELF | `73ea587a137f764cb87876cc5e60e97ed57e3b227c9f668153bacd98f1bbb434` |
+| Mapa | `3dbb03ef16aa6d95ae6379f4714235cb1ca63af55edcb2f78630d7aa6e7dacc0` |
+
+| Memoria | 4.3 | 4.4 | Variación |
+|---|---:|---:|---:|
+| ROM enlazada | 23.145.408 B | 23.145.576 B | +168 B |
+| EWRAM | 239.480 B | 239.480 B | 0 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+Se conserva el relleno de 32 MiB del cartucho. Se corrigió la unicidad reutilizando la comprobación de propiedad y los menús existentes. Las ramas genéricas para objetos consumibles siguen sirviendo a sus llamadores. Se conserva v16/AMND, incluida la disposición de `teams[3]`. El control se aplica a nuevas entregas y compras. Las partidas se cargan con las cantidades guardadas, incluidas las antiguas existencias del PC. Campañas completas, suite general de combate y máximos dinámicos globales pendientes.
+
+Desde `game/` en el entorno preparado:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+make check -j4 TESTS=test/bag.c \
+  TEST_SRCS="test/bag.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+mkdir -p .cache
+work=$(mktemp -d .cache/phase4-4-run.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/bundle"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/bundle" --out "$work/runs" "$@"
+}
+for mode in teach shop storage; do
+  run_lua --case-name "ReusableTm-$mode" --env "PW_TM_CASE=$mode" \
+    test/overworld/lua/AdventuraReusableTms.lua pokemonworld.gba "$fixture"
+done
+run_lua --env PW_TM_OWN_SAVE=1 test/overworld/lua/GameCornerOwnedTms.lua pokemonworld.gba "$fixture"
+run_lua --case-name GameCornerStoredTms --env PW_TM_OWN_SAVE=1 --env PW_TM_PC_OWNED=1 \
+  test/overworld/lua/GameCornerOwnedTms.lua pokemonworld.gba "$fixture"
+python3 test/overworld/SavePatch.py --check
+python3 tools/verify_arceus_exclusion.py
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map "$fixture"
+```
+
+Pasaron 8/8 casos C y 76/76 aserciones Lua, con `VERDICT`, `case-result` y códigos 0. Se verificaron guardado y exclusión de Arceus 18/18. La fixture conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. La prueba de reproducción en 4.3 y los ajustes de preparación quedan fuera del recuento final.
+
 ## 4.3 — escalado de Pokémon salvajes, 2026-12-06
 
 Base local y remota `ac03b82a16250fd9cb6b881e44afeecc4ae2b300` (`adventura-4.2-stable`). Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron herramientas, objetos, emulador y fixtures. La compilación de fuentes registró advertencias conocidas de scripts sin cambios. Evidencias locales en `game/.cache/phase4-3/`.

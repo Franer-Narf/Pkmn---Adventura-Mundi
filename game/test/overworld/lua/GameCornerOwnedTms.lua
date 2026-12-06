@@ -13,7 +13,9 @@
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "GameCornerOwnedTms")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "GameCornerOwnedTms")
+local ownSave = os.getenv("PW_TM_OWN_SAVE") == "1"
+local pcOwned = os.getenv("PW_TM_PC_OWNED") == "1"
 
 local ITEM_COIN_CASE = 718
 local FLAG_GOT_COIN_CASE = 0xA40 + 0x243
@@ -152,14 +154,17 @@ local function mash(c, tag)
     string.format("seed=%d coins %d -> %d, bought %s, duplicated %d", SEED, c0, coins(), table.concat(bought, ","), dupes)
 end
 
-local function warp(g, n, x, y)
-  local bytes = { 0x39, g, n, 0xFF, x & 0xFF, x >> 8, y & 0xFF, y >> 8, 0x27, 0x02 }
+local function runScript(bytes)
   for i, v in ipairs(bytes) do F.w8(BUF + i - 1, v) end
   F.w8(S.sGlobalScriptContext, 0)
   F.w8(S.sGlobalScriptContext + 1, 1)
   F.w32(S.sGlobalScriptContext + 4, 0)
   F.w32(S.sGlobalScriptContext + S.ScriptCtx.scriptPtr, BUF)
   F.w8(S.sGlobalScriptContextStatus, 0)
+end
+
+local function warp(g, n, x, y)
+  runScript({0x39, g, n, 0xFF, x & 0xFF, x >> 8, y & 0xFF, y >> 8, 0x27, 0x02})
   for _ = 1, 600 do
     F.idle(4)
     local px, py = F.pos()
@@ -169,9 +174,11 @@ local function warp(g, n, x, y)
 end
 
 F.run(function()
-  if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
+  local booted = ownSave and F.boot() or (not ownSave and F.boot(100))
+  if not booted then F.check("boot to the field", false); F.finish(); return end
   instantText()
-  F.check("setup: Coin Case in the bag", giveKeyItem(ITEM_COIN_CASE) and F.itemCount(ITEM_COIN_CASE) == 1)
+  if F.itemCount(ITEM_COIN_CASE) == 0 then giveKeyItem(ITEM_COIN_CASE) end
+  F.check("setup: Coin Case in the bag", F.itemCount(ITEM_COIN_CASE) == 1)
   setFlag(FLAG_GOT_COIN_CASE)
 
   for _, c in ipairs(COUNTERS) do
@@ -179,21 +186,30 @@ F.run(function()
     if F.check(tag .. ": warp to the TM counter", warp(c.g, c.n, c.x, c.y), where()) then
       local start = c.price * 2
       setCoins(start)
-      F.check(tag .. ": first purchase hands control back", shop(c, tag .. "_first"), where())
-      F.shot(tag .. "_first")
-      F.check(tag .. ": first purchase takes the coins and adds the TM",
-        coins() == start - c.price and quantity(c.item) == 1,
-        string.format("coins=%d tm=%d", coins(), quantity(c.item)))
-      F.check(tag .. ": second request hands control back", shop(c, tag .. "_again"), where())
-      F.shot(tag .. "_again")
-      F.check(tag .. ": an owned TM keeps the coins and the count",
-        coins() == start - c.price and quantity(c.item) == 1,
-        string.format("coins=%d tm=%d", coins(), quantity(c.item)))
-      setCoins(9999)
-      local ok, why = mash(c, tag .. "_mash")
-      F.check(tag .. ": mash hands control back", hasControl(), where())
-      F.check(tag .. ": mash spends coins only on TMs it adds, one copy each", ok, why)
-      F.check(tag .. ": field walkable", walkable(tag), where())
+      if pcOwned then
+        runScript({0x49, c.item & 255, c.item >> 8, 1, 0, 0x02}) -- addpcitem for legacy storage
+        F.idle(25)
+        F.check(tag .. ": legacy copy stored in the item PC", F.r16(S.gSpecialVar_Result) == 1 and quantity(c.item) == 0)
+        F.check(tag .. ": attempted exchange returns control", shop(c, tag .. "_pc_owned"), where())
+        F.check(tag .. ": PC ownership prevents spending coins or adding a bag copy",
+          coins() == start and quantity(c.item) == 0, string.format("coins=%d tm=%d", coins(), quantity(c.item)))
+      else
+        F.check(tag .. ": first purchase hands control back", shop(c, tag .. "_first"), where())
+        F.shot(tag .. "_first")
+        F.check(tag .. ": first purchase takes the coins and adds the TM",
+          coins() == start - c.price and quantity(c.item) == 1,
+          string.format("coins=%d tm=%d", coins(), quantity(c.item)))
+        F.check(tag .. ": second request hands control back", shop(c, tag .. "_again"), where())
+        F.shot(tag .. "_again")
+        F.check(tag .. ": an owned TM keeps the coins and the count",
+          coins() == start - c.price and quantity(c.item) == 1,
+          string.format("coins=%d tm=%d", coins(), quantity(c.item)))
+        setCoins(9999)
+        local ok, why = mash(c, tag .. "_mash")
+        F.check(tag .. ": mash hands control back", hasControl(), where())
+        F.check(tag .. ": mash spends coins only on TMs it adds, one copy each", ok, why)
+        F.check(tag .. ": field walkable", walkable(tag), where())
+      end
     end
   end
   F.finish()
