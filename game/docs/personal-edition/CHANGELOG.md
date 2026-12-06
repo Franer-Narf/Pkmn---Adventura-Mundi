@@ -1,3 +1,9 @@
+## 2026-12-06 — eliminación de monturas independientes y vuelo libre (5.1)
+
+- Se retiraron el vuelo libre, su entrega opcional y sus controles, estados y efectos exclusivos. Las partidas anteriores conservan Sky Charm como objeto clave inerte y liberan sus antiguos accesos de Select al continuar.
+- Se verificaron las bicicletas originales, Surf, Cascada, Buceo, Vuelo tradicional, Teletransporte, acompañantes y conexiones regionales. Se acreditó la parte de RF-06 relativa a monturas y vuelo libre.
+- La compilación enlaza 3.936 B menos de ROM y 8 B menos de EWRAM. IWRAM y el formato v16/AMND conservan sus tamaños. Evidencia dirigida de 236/236 aserciones Lua sobre 5.1.
+
 ## 2026-12-06 — cierre dirigido de la Fase 4 (4.6)
 
 Se consolidaron experiencia, dificultad única, escalado de entrenadores y salvajes, MT reutilizables y revanchas. Se verificaron la ROM de 4.5, el contrato de guardado v16/AMND, las secuencias de Liga y la exclusión de Arceus. Pasaron 123 aserciones Lua de regresión dirigida. El cierre es documental y mantiene el mismo binario de juego.

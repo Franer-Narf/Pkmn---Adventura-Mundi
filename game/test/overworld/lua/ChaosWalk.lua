@@ -4,12 +4,11 @@
 -- Each location starts from a debug warp onto one of its warps with a Lv100 party (Lapras leads
 -- with Surf and Ice Beam, so a mashed A ends a fight) under a long Repel, every badge and the HM
 -- tools, the Sky Pillar door open (as after the Cave of Origin, the only way into the pillar), and
--- the Mach Bike on Select (or the Sky Charm for the "sky" locations). A walker reads
--- the live map grid and the map header's warps, picks a random warp or open tile (any tile while
--- flying), plans a path and holds each step's direction, while a seeded noise source taps A, B,
+-- the Mach Bike on Select. A walker reads the live map grid and the map header's warps, picks
+-- a random warp or open tile, plans a path and holds each step's direction. Seeded noise taps A, B,
 -- Start, Select, L and R. It goes through doors, ladders, stairs, ice, spinners, warp pads and cave
--- mouths with menus, the bike and the flight toggling over the fades. After every map change,
--- walk and landing it waits for the field and checks: no crash screen, the game keeps running
+-- mouths with menus and the bike toggling over the fades. After every map change
+-- and walk it waits for the field and checks: no crash screen, the game keeps running
 -- (play time advances), the player object sits on the saved tile and on a passable block, and a
 -- shown follower stands next to the player on a passable block, or waits on the ledge top two
 -- tiles back after the player jumped down. Battles the walk starts are ended by the mash (foes at
@@ -34,7 +33,6 @@ local FRAMES = tonumber(os.getenv("PW_CHAOS_FRAMES") or "") or 12000
 local OBJ_EVENT_ID_FOLLOWER = 0xFE
 local VAR_REPEL_STEP_COUNT = 0x4021
 local ITEM_MACH_BIKE = 707
-local ITEM_SKY_CHARM = 891
 local AVATAR_BIKES = 0x06
 local FLAG_WALLACE_GOES_TO_SKY_PILLAR = 0x137
 local MB_JUMP = { [0x38] = { 1, 0 }, [0x39] = { -1, 0 }, [0x3A] = { 0, -1 }, [0x3B] = { 0, 1 } }  -- MB_JUMP_EAST..SOUTH
@@ -127,10 +125,9 @@ local function assistBattle(i)
   end
 end
 
-local frame, airFrames = 0, 0
+local frame = 0
 local function noisyFrame(dir)
   frame = frame + 1
-  if F.r8(S.sFlightActive) ~= 0 then airFrames = airFrames + 1 end
   local t = {}
   if dir then t[dir] = true end
   if inBattle() then
@@ -186,7 +183,6 @@ local function waitsOnLedgeTop(fx, fy, x, y)
   local jump = MB_JUMP[behaviorAt(fx + dx // 2, fy + dy // 2)]
   return jump ~= nil and jump[1] == dx // 2 and jump[2] == dy // 2
 end
-local function flying() return F.r8(S.sFlightActive) ~= 0 end
 
 local function warps()
   local ev = F.r32(S.gMapHeader + 4)
@@ -201,7 +197,7 @@ end
 
 local STEP = { Up = { 0, -1 }, Down = { 0, 1 }, Left = { -1, 0 }, Right = { 1, 0 } }
 local ORDER = { "Up", "Down", "Left", "Right" }
-local function plan(tx, ty, anywhere)
+local function plan(tx, ty)
   local w, h = grid()
   local sx, sy = F.pos()
   local function key(x, y) return (y + 7) * w + (x + 7) end
@@ -219,7 +215,7 @@ local function plan(tx, ty, anywhere)
       local nx, ny = x + STEP[d][1], y + STEP[d][2]
       local k = key(nx, ny)
       local inside = nx >= -7 and ny >= -7 and nx < w - 7 and ny < h - 7
-      if prev[k] == nil and inside and (passable(nx, ny) or (anywhere and blockAt(nx, ny) >= 0) or (nx == tx and ny == ty)) then
+      if prev[k] == nil and inside and (passable(nx, ny) or (nx == tx and ny == ty)) then
         prev[k] = { from = key(x, y), dir = d }
         q[#q + 1] = { nx, ny }
       end
@@ -258,7 +254,7 @@ local function settleAndCheck(tag)
     frozen = true
     return
   end
-  if not hasControl() or flying() then return end
+  if not hasControl() then return end
   local x, y = F.pos()
   local b = blockAt(x, y)
   local p = playerObj()
@@ -288,14 +284,13 @@ local function settleAndCheck(tag)
   end
 end
 
-local function location(tag, g, m, w, sky)
+local function location(tag, g, m, w)
   if frozen or (ONLY and not tag:find(ONLY, 1, true)) then return end
   seed = seedFor(tag)
   F.L(string.format("== %s == seed=%d", tag, seed))
-  F.w16(F.sb1() + S.SaveBlock1.registeredItem, sky and ITEM_SKY_CHARM or ITEM_MACH_BIKE)
+  F.w16(F.sb1() + S.SaveBlock1.registeredItem, ITEM_MACH_BIKE)
   if os.getenv("PW_CHAOS_SAVE") then client.savestate(os.getenv("PW_CHAOS_SAVE") .. "/" .. tag:gsub("%W", "_") .. "_pre.ss") end
   if not warp(g, m, w, tag) then F.check(tag .. ": warped in", false); return end
-  local landings, wasFlying = 0, false
   setVar(VAR_REPEL_STEP_COUNT, 0x7FFF)
   local startIssues = issues
   local maps, hops, start = { string.format("%d/%d", F.grp(), F.mapn()) }, 0, frame
@@ -308,24 +303,17 @@ local function location(tag, g, m, w, sky)
     else
       local x, y = F.pos()
       local cands = {}
-      local air = flying()
-      if air then
+      for _, wp in ipairs(warps()) do if wp.x ~= x or wp.y ~= y then cands[#cands + 1] = wp end end
+      -- Wander to open tiles too, crossing spinners, ice and currents between warps.
+      if #cands == 0 or rnd() % 2 == 0 then
         local gw, gh = grid()
-        for _ = 1, 4 do cands[#cands + 1] = { x = rnd() % (gw - 14), y = rnd() % (gh - 14) } end
-      else
-        for _, wp in ipairs(warps()) do if wp.x ~= x or wp.y ~= y then cands[#cands + 1] = wp end end
-        -- Half the time wander to a random open tile instead, so spinners, ice and currents
-        -- between the warps get ridden too.
-        if #cands == 0 or rnd() % 2 == 0 then
-          local gw, gh = grid()
-          for _ = 1, 30 do
-            local tx, ty = rnd() % (gw - 14), rnd() % (gh - 14)
-            if passable(tx, ty) then cands = { { x = tx, y = ty } }; break end
-          end
+        for _ = 1, 30 do
+          local tx, ty = rnd() % (gw - 14), rnd() % (gh - 14)
+          if passable(tx, ty) then cands = { { x = tx, y = ty } }; break end
         end
       end
       local target = #cands > 0 and cands[rnd() % #cands + 1] or nil
-      local path = target and plan(target.x, target.y, air) or nil
+      local path = target and plan(target.x, target.y) or nil
       if not path then
         for _ = 1, 20 do noisyFrame(ORDER[rnd() % 4 + 1]) end
       else
@@ -334,25 +322,15 @@ local function location(tag, g, m, w, sky)
           local moved = false
           for _ = 1, 24 do
             noisyFrame(dir)
-            local fl = flying()
-            if wasFlying and not fl then landings = landings + 1; settleAndCheck(tag .. " landing") end
-            wasFlying = fl
             if F.grp() * 256 + F.mapn() ~= cur then break end
             local nx, ny = F.pos()
             if nx ~= x0 or ny ~= y0 then moved = true; break end
           end
           if F.grp() * 256 + F.mapn() ~= cur or not moved then break end
           for _ = 1, 10 do noisyFrame(dir) end
-          if air and rnd() % 100 < 8 then break end
         end
-        if not flying() and F.grp() * 256 + F.mapn() == cur then settleAndCheck(tag .. " walk") end
-        if flying() then
-          -- Try to land where the walk stopped; the charm refuses unlandable tiles.
-          for _ = 1, 6 do noisyFrame(nil) end
-          joypad.set({ Select = true }); emu.frameadvance(); frame = frame + 1
-          for _ = 1, 40 do noisyFrame(nil) end
-          if not flying() then landings = landings + 1; wasFlying = false; settleAndCheck(tag .. " landing") end
-        elseif air == false and rnd() % 100 < 30 and F.ow() then
+        if F.grp() * 256 + F.mapn() == cur then settleAndCheck(tag .. " walk") end
+        if rnd() % 100 < 30 and F.ow() then
           joypad.set({ Select = true }); emu.frameadvance(); frame = frame + 1
         end
       end
@@ -365,8 +343,7 @@ local function location(tag, g, m, w, sky)
       if hops % 3 == 0 then F.shot(tag .. "_hop" .. hops) end
     end
   end
-  F.L("  maps " .. table.concat(maps, " ") .. string.format(" hops=%d frames=%d landings=%d air=%d", hops, frame - start, landings, airFrames))
-  airFrames = 0
+  F.L("  maps " .. table.concat(maps, " ") .. string.format(" hops=%d frames=%d", hops, frame - start))
   F.check(tag .. ": no crash", not crashed, state())
   if frozen then return end
   F.check(tag .. ": no field invariant broke", issues == startIssues, (issues - startIssues) .. " issue(s)")
@@ -415,15 +392,6 @@ local LOCATIONS = {
   { "hoenn mossdeep gym", 14, 0, 0 },
   { "hoenn sky pillar", 24, 80, 0 },
   { "hoenn mauville gym", 10, 0, 0 },
-  { "sky johto olivine", 87, 0, 0, true },
-  { "sky johto goldenrod", 83, 0, 0, true },
-  { "sky johto ecruteak", 85, 0, 11, true },
-  { "sky kanto vermilion", 37, 5, 0, true },
-  { "sky kanto celadon", 37, 6, 0, true },
-  { "sky kanto cinnabar", 37, 8, 0, true },
-  { "sky hoenn route119", 0, 34, 0, true },
-  { "sky hoenn sootopolis", 0, 7, 0, true },
-  { "sky hoenn lilycove", 0, 5, 0, true },
 }
 
 F.run(function()
@@ -431,18 +399,17 @@ F.run(function()
   if os.getenv("PW_CHAOS_LOAD") then
     -- Replay the PW_CHAOS_ONLY location from the state a battery run saved before it.
     client.loadstate(os.getenv("PW_CHAOS_LOAD"))
-    for _, l in ipairs(LOCATIONS) do location(l[1], l[2], l[3], l[4], l[5]) end
+    for _, l in ipairs(LOCATIONS) do location(l[1], l[2], l[3], l[4]) end
     F.finish(); return
   end
   for i = 0, 7 do setFlag(0x94F + i); setFlag(0xA40 + 0x0B + i); setFlag(0x6000 + 0x3F8 + i) end
   setFlag(FLAG_WALLACE_GOES_TO_SKY_PILLAR)
   for id = 875, 880 do addItem(id, 1) end
   addItem(ITEM_MACH_BIKE, 1)
-  addItem(ITEM_SKY_CHARM, 1)
   createMon(131, 100, { 57, 58, 0, 0 })
   for _, sp in ipairs({ 130, 18, 68, 63, 260 }) do createMon(sp, 100) end
   F.check("party of six", F.r8(S.gPartiesCount) == 6, "n=" .. F.r8(S.gPartiesCount))
 
-  for _, l in ipairs(LOCATIONS) do location(l[1], l[2], l[3], l[4], l[5]) end
+  for _, l in ipairs(LOCATIONS) do location(l[1], l[2], l[3], l[4]) end
   F.finish()
 end)

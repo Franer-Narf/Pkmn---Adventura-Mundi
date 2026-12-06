@@ -1,3 +1,7 @@
+## 5.1 — Sky Charm de partidas anteriores, 2026-12-06
+
+El formato propio sigue siendo v16/AMND. Se conservan tamaños, offsets, slots, checksums y `teams[3]`. El vuelo libre usaba solo memoria temporal y la versión anterior impedía guardar en pleno vuelo. Un guardado de 4.6 con `ITEM_SKY_CHARM` conserva el objeto en la bolsa como recuerdo inerte. Continue borra exclusivamente sus registros de Select, con los demás atajos intactos. Se comprobó con una copia desechable creada desde una partida v16 mediante el menú de guardado de 4.6 y un nuevo Save/Continue en 5.1. Ambos slots conservaron 14/14 sectores válidos y el checksum regional coincidió antes y después. Los contadores pasaron de 2/1 a 2/3. La fixture propia original conserva su SHA-256.
+
 ## 4.5 — carga del Buscapelea en v16/AMND, 2026-12-06
 
 La carga reutiliza el byte inferior de `trainerRematchStepCounter`. El byte superior antiguo y `trainerRematches[]` conservan sus offsets. Las solicitudes nuevas son volátiles y los datos de solicitud antiguos quedan reservados. Un valor legado superior a 100 permite una activación y se satura en el siguiente paso válido. La partida nueva empieza con una copia totalmente cargada. Una partida propia existente conserva su inventario. Si carece del objeto y la entrega original sigue disponible, puede obtenerlo en Ciudad Carmín. Se comprobó guardado, Continue y descarte de solicitudes con una partida propia v16/AMND. `SavePatch.py --check` devolvió 0. Los tamaños, slots, checksums y `teams[3]` conservan el contrato original.

@@ -556,8 +556,8 @@ local function assertApronLanding(tag)
 end
 
 F.run(function()
-  if not F.boot(100) then
-    F.check("boot to the hub (fresh new game)", false)
+  if not F.boot(nil, os.getenv("PW_FLY_OWN_SAVE") == "1") then
+    F.check("boot to exploration", false)
     F.finish(); return
   end
   assertAlive("boot")

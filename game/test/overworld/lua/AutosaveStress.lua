@@ -15,7 +15,7 @@
 -- frame, mashing every button across the warp and inside the SAVING window, power cuts on every
 -- frame of the flash write and soft resets around it, the flash write failing, a real door walk,
 -- Safari Zone, Bug Contest, Battle Pike, Battle Pyramid, Trainer Hill, a live or paused Frontier
--- challenge, region first-visit arrival, flight, an on-frame arrival script, a trainer whose
+-- challenge, region first-visit arrival, an on-frame arrival script, a trainer whose
 -- sight covers the warp exit, and a hub gate crossing that boxes the party.
 --
 -- PW_AUTOSAVE_ONLY=<text> (runner --env) runs the base controls plus the matching scenarios.
@@ -786,18 +786,6 @@ local function scenarioContexts()
     if not F.ensureFree() then F.dismiss(10) end
     reposition(HOUSE_B)
   end
-
-  -- Flight: IsPlayerFlying() during the settle window.
-  local poked = false
-  r = warpWatch("flying", HOUSE_A, { beforeGo = dueNow, onFrame = function()
-    if not poked and F.grp() == HOUSE_A[1] and F.mapn() == HOUSE_A[2] and timer() > 0 and timer() < SETTLE then
-      F.w8(S.sFlightActive, 1); poked = true
-    end
-  end })
-  F.w8(S.sFlightActive, 0)
-  F.check("flying: flight was set inside the settle window", poked)
-  F.check("flying: no autosave", r.saves == 0 and r.tasks == 0, "saves=" .. r.saves)
-  if not F.ensureFree() then F.dismiss(10) end
 
   -- On-frame arrival script: the hub intro tour runs on the first unlocked frame. Declining it
   -- ends the script and frees the field; the forfeited autosave must stay forfeited.

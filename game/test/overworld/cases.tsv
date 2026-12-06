@@ -124,7 +124,6 @@ ElmLabFullParty	lua/ElmLabFullParty.lua	fresh	0	required
 PikeRoomSave	lua/PikeRoomSave.lua	fresh	0	required
 TowerMultiRoomMenu	lua/TowerMultiRoomMenu.lua	fresh	0	required
 LedgeSelectStress	lua/LedgeSelectStress.lua	fresh	0	required
-SkyCharmLanding	lua/SkyCharmLanding.lua	fresh	0	required
 SafariStress	lua/SafariStress.lua	fresh	0	required
 BugContestEggOnly	lua/BugContestEggOnly.lua	fresh	0	required
 StartMenuSpriteLoad	lua/StartMenuSpriteLoad.lua	fresh	0	required
@@ -188,7 +187,6 @@ TowerMultiRoomBoxes	lua/TowerMultiRoomBoxes.lua	fresh	0	required
 UsmOrderSpecialContext	lua/UsmOrderSpecialContext.lua	fresh	0	required
 HoldBStaticEncounter	lua/HoldBStaticEncounter.lua	fresh	0	required
 BagTMCancelMessage	lua/BagTMCancelMessage.lua	fresh	0	required
-SkyCharmBikeAloft	lua/SkyCharmBikeAloft.lua	fresh	0	required
 BagCallbackGiveStress	lua/BagCallbackGiveStress.lua	fresh	0	required
 IconRowStacking	lua/IconRowStacking.lua	fresh	0	required
 UsmOpenCloseStress	lua/UsmOpenCloseStress.lua	fresh	0	required
@@ -272,9 +270,7 @@ KantoPropsStress	lua/KantoPropsStress.lua	fresh	0	required
 BikeShopsAcrossRegions	lua/BikeShopsAcrossRegions.lua	fresh	0	required
 CyclingRoadAnyBike	lua/CyclingRoadAnyBike.lua	fresh	0	required
 PokegearKeepsHoennPokenav	lua/PokegearKeepsHoennPokenav.lua	fresh	0	required
-SkyCharmMahoganySetup	lua/SkyCharmMahoganySetup.lua	fresh	0	required
 LotteryCountersPerRegion	lua/LotteryCountersPerRegion.lua	fresh	0	required
-SkyCharmLockedGymDoors	lua/SkyCharmLockedGymDoors.lua	fresh	0	required
 HeldItemTradeEvolution	lua/HeldItemTradeEvolution.lua	fresh	0	required
 SageLiAfterHoennFlash	lua/SageLiAfterHoennFlash.lua	fresh	0	required
 BadgeSpeechRules	lua/BadgeSpeechRules.lua	fresh	0	required
@@ -330,14 +326,10 @@ AlphSlidingPuzzleMash	lua/AlphSlidingPuzzleMash.lua	fresh	0	required
 RevisedHintLines	lua/RevisedHintLines.lua	fresh	0	required
 HatchMetLocation	lua/HatchMetLocation.lua	fresh	0	required
 RelearnerLongLearnset	lua/RelearnerLongLearnset.lua	fresh	0	required
-SkyCharmLeagueGate	lua/SkyCharmLeagueGate.lua	fresh	0	required
 CapacityArrivals	lua/CapacityArrivals.lua	fresh	0	required
 BattleNetShardEdges	lua/BattleNetShardEdges.lua	fresh	0	required
-SkyCharmReceptionGate	lua/SkyCharmReceptionGate.lua	fresh	0	required
-SkyCharmBlackthornSetup	lua/SkyCharmBlackthornSetup.lua	fresh	0	required
 MessageBoxFit	lua/MessageBoxFit.lua	fresh	0	required
 IndigoVictoryRoadExits	lua/IndigoVictoryRoadExits.lua	fresh	0	required
-SkyCharmSeams	lua/SkyCharmSeams.lua	fresh	0	required
 EscapeRopeExits	lua/EscapeRopeExits.lua	fresh	0	required
 OneIslandWhiteout	lua/OneIslandWhiteout.lua	fresh	0	required
 JohtoTradeOddEgg	lua/JohtoTradeOddEgg.lua	fresh	0	required
@@ -380,3 +372,4 @@ DexNavFogGrass	lua/DexNavFogGrass.lua	fresh	0	required
 BoxRibbonTitles	lua/BoxRibbonTitles.lua	fresh	0	required
 AdventuraExperience	lua/AdventuraExperience.lua	fresh	0	required
 AdventuraTrainerScaling	lua/AdventuraTrainerScaling.lua	fresh	0	manual
+AdventuraNoFreeFlight	lua/AdventuraNoFreeFlight.lua	fresh	0	required

@@ -1,3 +1,13 @@
+## Medición de 5.1 — campo, 2026-12-06
+
+| Región de enlace | 4.6 | 5.1 | Delta |
+|---|---:|---:|---:|
+| ROM | 23.143.448 B | 23.139.512 B | −3.936 B |
+| EWRAM | 239.484 B | 239.476 B | −8 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+Los cinco bytes de estado temporal del vuelo libre y el ajuste de alineación explican la reducción de EWRAM. La reducción de ROM corresponde a código, datos y textos enlazados. Los recursos de campo compartidos permanecen. La muestra anterior de despegue pasó de 18 a 23 sprites. El rechazo en 5.1 pasó de 26 a 24 en la escena muestreada y no dejó sprites adicionales. Tras cada uno de diez ciclos de Surf regresaron los mismos 8 sprites, 44 tiles y 4 paletas. Un encuentro visible muestreó 11.520 B de heap y 16 sprites en campo, y 97.876 B y 13 sprites al abrir su combate. Los máximos dinámicos globales siguen pendientes.
+
 ## Medición 4.5 — 2026-12-06
 
 ROM enlazada **23.143.448/33.554.432 B** (−2.128 B frente a 4.4 con las mismas herramientas), EWRAM **239.484/262.144 B** (+4 B) e IWRAM **28.204/32.768 B** (0 B de variación). Las solicitudes usan 64 B temporales más 3 B de control y alineación. El Buscapelea prescinde de una asignación de heap propia para identificar entrenadores. Muestras dirigidas de 11.568 B y 32 sprites durante la activación, y 97.876 B y 25 sprites al comenzar el combate. Los máximos dinámicos globales siguen pendientes. Hashes y reproducción en `BUILD.md`.

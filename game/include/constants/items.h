@@ -1094,7 +1094,7 @@ enum __attribute__((packed)) Item
     ITEM_SILVER_WING,   // Lugia lore gift (Radio Tower Director)
     ITEM_RAINBOW_WING,  // Ho-Oh lore gift (Radio Tower Director)
 
-    ITEM_SKY_CHARM,     // F1: toggles overworld free-flight (World Transit hub, needs 1+ badge)
+    ITEM_SKY_CHARM,     // Inert keepsake retained for existing saves.
 
     ITEM_EV_IV_CHANGER, // issue #3: reusable key item to freely tune a party mon's EVs and IVs (party menu)
 

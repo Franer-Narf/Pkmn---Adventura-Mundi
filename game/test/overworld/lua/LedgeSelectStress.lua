@@ -6,7 +6,7 @@
 -- ledge row), with the player object on the saved tile, controls unlocked, no script running,
 -- no crash, and one step south working afterwards when the player is still north.
 -- Covered: the Mach and Acro Bikes (getting on mid-jump), the Hub Pass (confirm declined),
--- the Sky Charm (takeoff mid-jump), and Start. Setup uses a script warp, a script giveitem and
+-- and Start. Setup uses a script warp, a script giveitem and
 -- RAM writes for the registered item and a badge; the jumps use real input.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -16,7 +16,7 @@ local F = require("lib").new(S, "LedgeSelectStress")
 local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
 local ROUTE102 = { 0, 17 }
 local NORTH, LEDGE_Y, SOUTH = { 21, 5 }, 6, { 21, 7 }
-local ITEM_MACH_BIKE, ITEM_ACRO_BIKE, ITEM_SKY_CHARM, ITEM_HUB_RETURN = 707, 708, 891, 893
+local ITEM_MACH_BIKE, ITEM_ACRO_BIKE, ITEM_HUB_RETURN = 707, 708, 893
 local FLAG_BADGE06_GET = 0x948 + 0xC
 local ONLY = os.getenv and os.getenv("PW_LEDGE_ONLY") or nil
 local OFFSETS = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 26, 28, 32, 36 }
@@ -65,7 +65,6 @@ local function addItem(id)
 end
 
 local function avatarFlags() return F.r8(S.gPlayerAvatar) end
-local function flying() return F.r8(S.sFlightActive) ~= 0 end
 local function playerObj()
   local id = F.r8(S.gPlayerAvatar + 5)
   local a = S.gObjectEvents + id * 0x24
@@ -74,11 +73,11 @@ end
 local function where()
   local x, y = F.pos()
   local ox, oy = playerObj()
-  return string.format("%d/%d (%d,%d) obj=(%d,%d) avatar=%02X flying=%s lock=%d ctx=%d", F.grp(), F.mapn(), x, y,
-    ox, oy, avatarFlags(), tostring(flying()), F.r8(S.sLockFieldControls), F.r8(S.sGlobalScriptContextStatus))
+  return string.format("%d/%d (%d,%d) obj=(%d,%d) avatar=%02X lock=%d ctx=%d", F.grp(), F.mapn(), x, y,
+    ox, oy, avatarFlags(), F.r8(S.sLockFieldControls), F.r8(S.sGlobalScriptContextStatus))
 end
 
--- Back to the north tile on foot: Select gets off a bike, and the warp ends a flight.
+-- Back to the north tile on foot: Select gets off a bike, and the warp starts on foot.
 local function reset()
   if (avatarFlags() & 6) ~= 0 then F.press("Select", 2); settle() end
   if not warp(ROUTE102[1], ROUTE102[2], NORTH[1], NORTH[2]) then return false end
@@ -110,14 +109,6 @@ local function run(name, key, k)
   local x, y = F.pos()
   local ox, oy = playerObj()
   F.check(tag .. ": still on Route 102", F.grp() == ROUTE102[1] and F.mapn() == ROUTE102[2], where())
-  if flying() then
-    -- A takeoff before the jump hovers over the ledge, which a flight may cross but not land on;
-    -- one after the landing stays on the south tile. No takeoff may happen in the air.
-    F.check(tag .. ": a flight begins only on the ground", x == NORTH[1]
-      and (y == NORTH[2] or y == SOUTH[2] or (y == LEDGE_Y and k == 0)), where())
-    F.check(tag .. ": object on the saved tile", ox == x and oy == y, where())
-    return
-  end
   F.check(tag .. ": not left on the ledge row", y ~= LEDGE_Y and x == NORTH[1]
     and (y == NORTH[2] or y == SOUTH[2]), where())
   F.check(tag .. ": object on the saved tile", ox == x and oy == y, where())
@@ -163,7 +154,7 @@ local function door(name, key, k)
   local ox, oy = playerObj()
   local outside = F.grp() == PETALBURG[1] and F.mapn() == PETALBURG[2] and x == APPROACH[1] and y == APPROACH[2]
   local inside = F.grp() == HOUSE1[1] and F.mapn() == HOUSE1[2] and x == ENTRY[1] and y == ENTRY[2]
-  F.check(tag .. ": outside on the approach or inside on the entry", outside or inside or (flying() and k == 0), where())
+  F.check(tag .. ": outside on the approach or inside on the entry", outside or inside, where())
   F.check(tag .. ": object on the saved tile", ox == x and oy == y, where())
 end
 
@@ -172,7 +163,6 @@ local CASES = {
   { name = "Mach Bike", key = "Select", item = ITEM_MACH_BIKE },
   { name = "Acro Bike", key = "Select", item = ITEM_ACRO_BIKE },
   { name = "Hub Pass", key = "Select", item = ITEM_HUB_RETURN },
-  { name = "Sky Charm", key = "Select", item = ITEM_SKY_CHARM },
 }
 
 F.run(function()

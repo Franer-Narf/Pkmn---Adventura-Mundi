@@ -23,7 +23,7 @@ Estado al 2026-12-06: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 2. Tiempo y clima | RF-28–30 | 2.1 completada: servicio único de tiempo jugado, último día diario u32 en 0xA4 y `VAR_DAYS` u16 como vista; límites, migración y guardado dirigidos aprobados. 2.2 completada: ciclo visual reutilizado y validado; 2.3 completada: clima dinámico determinista y climas fijos/especiales protegidos; 2.4 completada: nieve exterior→granizo, clima ambiental a combate y efectos originales validados en pruebas dirigidas. Depende de persistencia 1.1. | Día/noche y clima reproducibles, sin doble aplicación por reinicio/retroceso; pruebas de mapa y combate. |
 | 3. Huevo especial y exclusión | RF-01, RF-02 | 3.1–3.3 completadas en alcance dirigido: huevo, exclusión y consolidación de integridad; RF-02 sigue transversal. | Huevo y exclusión acreditados con límites documentados; regresión integral reservada para estabilización. |
 | 4. Combate y progresión Pokémon | RF-07–10, RF-17, RF-21, RF-33 | 4.1–4.6 completadas. Fase 4 cerrada en alcance dirigido, incluida D-03 según la decisión de Liga. | Límites, huevos, debilitados, sorteos, revanchas, movimientos y regresiones dirigidas; suite de combate afectada evaluada. |
-| 5. Exploración y acompañante | RF-05, RF-06, RF-20, RF-22–23 | 5.2 bicicletas funcionalmente unificadas según decisión posterior aprobada, conservando objetos y recursos originales; vuelo tradicional, habilidades de campo por aprendizaje; retirar rutas de monturas/vuelo libre; seguidor e interacciones. Depende de viajes 1.4. | Sin saltos de historia, bloqueo o pérdida de equipo; sprites, medallas, colisiones y habilidades probados. |
+| 5. Exploración y acompañante | RF-05, RF-06, RF-20, RF-22–23 | 5.1 completada en alcance dirigido. Las subtareas 5.2–5.9 siguen el orden de la tabla de Fase 5 y requieren autorización individual. Depende de viajes 1.4. | Sin saltos de historia, bloqueo o pérdida de equipo; sprites, medallas, colisiones y habilidades probados. |
 | 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Establecer primero contrato y operaciones seguras del banco online; después compras de isla y chalet, vivienda amueblada y base secreta original. Depende de guardado/RTC según cada operación. | Compra de 50 M ₽ cada una, propiedad única, salón/dormitorio/PC/cama, transacciones y reinicios sin pérdidas ni doble cobro. |
 | 7. Servicios domésticos | RF-24–27, RF-37 | Representación del equipo activo en parcela sin almacén, bayas, editor IV/EV existente, intereses/ahorro, guardería tradicional. Depende de fase 6 y tiempo de fase 2 para interés. | Persistencia y unicidad de equipo, crecimiento, editor legal, 2 % diario/25 % ahorro y crianza sin duplicaciones. |
 | 8. Postgame y competiciones | RF-16, RF-31–32 | Reutilizar equipos completos existentes y cuadros ligeros; integrar banco y reloj antes de premios/torneos. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/20 M ₽ sin doble abono. |
@@ -31,6 +31,20 @@ Estado al 2026-12-06: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 10. Idioma y estabilización | RF-18; regresión transversal de RF-02–04, RF-19 | Traducción completa, campañas enteras, guardado, memoria y gráficos, integración de todas las fases. | Recorridos completos y regresiones de las tres regiones; límites ROM/RAM/VRAM/guardado medidos; pendientes de la base cerrados o documentados honestamente. |
 
 RF-02 (Arceus), RF-03 (tres campañas), RF-04 (equipo global) y RF-19 (tres regiones/plantel) son además **restricciones transversales**. RF-08 (multiplicador de EXP) se planifica separadamente de RF-09 (dificultad única); no se reintroduce selector de dificultad. RF-29 exige ausencia de estaciones, no construir un sistema nuevo. Las fases 2–10 requieren autorización independiente y pueden subdividirse según dependencias reales sin alterar el diseño aprobado.
+
+## Fase 5 — organización aprobada
+
+| Subtarea | Estado |
+|---|---|
+| 5.1 Eliminación de monturas y vuelo libre | Completada en alcance dirigido. Cubierta la parte de RF-06 correspondiente a monturas y vuelo libre. |
+| 5.2 Unificación funcional de bicicletas | Pendiente de autorización. Conserva los objetos y recursos originales según la decisión aprobada. |
+| 5.3 Vuelo tradicional y destinos descubiertos | Pendiente de autorización. |
+| 5.4 Habilidades de campo | Pendiente de autorización. |
+| 5.5 Equivalencia regional de medallas y restricciones | Pendiente de autorización. |
+| 5.6 Elección y persistencia del acompañante | Pendiente de autorización. |
+| 5.7 Interacciones básicas | Pendiente de autorización. |
+| 5.8 Reacciones y amistad | Pendiente de autorización. |
+| 5.9 Regresión dirigida y cierre | Pendiente de autorización. |
 
 ## Fase 4 — organización aprobada
 

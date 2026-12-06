@@ -16,9 +16,9 @@
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "WaterFieldMoves")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "WaterFieldMoves")
 
-local HUB_GROUP = 100
+local priorSave = os.getenv("PW_WATER_OWN_SAVE") == "1"
 local CONTEXT_RUNNING = 0
 local PARTY_SIZE = 6
 local SPECIES_LAPRAS = 131
@@ -162,7 +162,10 @@ local function followerBeside(tag, dir)
 end
 
 F.run(function()
-  if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  if not F.check("boot to exploration", F.boot(nil, priorSave)) then F.finish(); return end
+  -- This case supplies its own lead irrespective of the opening on this ROM.
+  for offset = 0, S.Pokemon.size * PARTY_SIZE - 4, 4 do F.w32(S.gParties + offset, 0) end
+  F.w8(S.gPartiesCount, 0)
   F.w8(F.sb2() + 0x14, (F.r8(F.sb2() + 0x14) & ~7) | 3)
   F.check("a Lapras leads", createMon(SPECIES_LAPRAS, 100, { MOVE_SURF, MOVE_WATERFALL, MOVE_DIVE }) == 1)
   for _, id in ipairs(TOOLS) do addItem(id, 1) end

@@ -1,3 +1,65 @@
+## 5.1 — compilación de campo, 2026-12-06
+
+La base local y remota de `main` y `adventura-4.6-stable` coincidía en `0a463566086eb750ac67e9ccfb7beddf06f39f55`. Compilación incremental desde `game/` con `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron cachés y objetos de 4.6, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-1/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `3b36c9ddfd2eab7c0882d05d03d61b54445e822a39ffed3c788fa34ae448370b` |
+| ELF | `8b0e732a8e668decc373a3987deec74b5d12646058daa050dbc1fd5ea0782608` |
+| Mapa | `34da4d366b9e0490fbc079898ea460d23bd31f5310f1314ca94bb92dd1168ea7` |
+
+| Región de enlace | 4.6 | 5.1 | Delta |
+|---|---:|---:|---:|
+| ROM | 23.143.448 B | 23.139.512 B | −3.936 B |
+| EWRAM | 239.484 B | 239.476 B | −8 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+El archivo `.gba` se rellena hasta 33.554.432 B. Se retiraron el código de vuelo libre, sus textos, sus efectos específicos, el guardia de aterrizaje y cinco bytes de estado temporal. El desglose de recursos compartidos está en `AUDIT.md`. Las muestras dinámicas de vuelo anterior, rechazo de Sky Charm, Surf y salvaje visible están en `MEMORY_BUDGET.md`.
+
+`SavePatch.py --check -v` confirmó 26/26 constantes y `--probe` rederivó 53/53 comprobaciones de tamaño, offsets y ABI ARM. Las partidas anterior y posterior al guardado real de prueba conservan ambos slots con 14/14 sectores y checksum regional válido. Continue comprobó la marca AMND. La fixture inicial conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. La exclusión de Arceus alcanzó 18/18. El maestro histórico y sus extractos coinciden con 4.6.
+
+Reproducción desde `game/`, con el bundle local de 4.6 conservado del cierre anterior.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map
+work=$(mktemp -d .cache/phase5-1-verify.XXXXXX)
+old=.cache/phase4-5/resume/bundle-final
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba \
+  --elf pokemonworld.elf --out "$work/candidate"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/candidate" --out "$work/runs" "$@"
+}
+run_lua --case-name NoFreeFlight-Fresh "$lua/AdventuraNoFreeFlight.lua"
+python3 test/overworld/NativeRunner.py run --bundle "$old" --out "$work/runs" \
+  --case-name NoFreeFlight-LegacyWrite --env PW_FLIGHT_CASE=legacy-write \
+  "$lua/AdventuraNoFreeFlight.lua" "$old/pokemonworld.gba" "$fixture"
+# Copy the flash portion of the disposable mGBA save, omitting its RTC trailer.
+head -c 131072 "$work"/runs/NoFreeFlight-LegacyWrite-*/emulator/Verify1.sav > "$work/legacy.raw.sav"
+run_lua --case-name NoFreeFlight-Legacy --env PW_FLIGHT_CASE=legacy \
+  "$lua/AdventuraNoFreeFlight.lua" pokemonworld.gba "$work/legacy.raw.sav"
+run_lua --env PW_WATER_OWN_SAVE=1 "$lua/WaterFieldMoves.lua" pokemonworld.gba "$fixture"
+run_lua --env PW_FLY_OWN_SAVE=1 "$lua/JohtoFlyTeleport.lua" pokemonworld.gba "$fixture"
+run_lua "$lua/HoennInternational.lua"
+run_lua "$lua/AdventuraRegionalReturn.lua"
+run_lua "$lua/AdventuraEggHatch.lua"
+run_lua --case-name VsSeeker-charge --env PW_SEEKER_CASE=charge \
+  "$lua/VsSeekerRematch.lua" pokemonworld.gba "$fixture"
+run_lua --case-name WildScaling-OWE --env PW_WILD_CASE=owe \
+  "$lua/AdventuraWildScaling.lua" pokemonworld.gba "$fixture"
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py "$fixture" "$work/legacy.raw.sav" \
+  "$work"/runs/NoFreeFlight-Legacy-*/emulator/Verify1.sav
+python3 tools/verify_arceus_exclusion.py
+```
+
+Pasaron las nueve ejecuciones dirigidas de 5.1 con **236/236 aserciones** y el escenario de preparación de 4.6 con **6/6**. Los logs, las partidas de ejecución y los artefactos quedan fuera de Git.
+
 ## 4.6 — integridad y cierre dirigido de la Fase 4, 2026-12-06
 
 Se verificó `5b8109cd26f18d17538d74733077991357daf29c` en `main`, `adventura-4.5-stable` y el remoto privado `adventura`. Debian 13.7 de Codex Cloud. Se reutilizaron la ROM y el paquete Lua finales de 4.5, compilados con GNU Arm GCC 14.2.1, binutils 2.44 y newlib 4.5.0. Las reejecuciones usan mGBA 0.11.0 con Lua. 4.6 no necesitó compilar ni enlazar el juego.

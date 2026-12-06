@@ -5,6 +5,11 @@ The [canonical case list](../cases.tsv) classifies fresh-game and fixture cases 
 rejects missing rows, unclassified new suites, and changes to mandatory fixture mappings. This document describes
 coverage; historical assertion counts below are observations, not the current required count.
 
+`AdventuraNoFreeFlight.lua` covers the new game, the former Sky Charm giver, walking, running
+and both bikes. Its `legacy-write` and `legacy` modes prepare a save with the stable 4.6 ROM
+and exercise its key item, former shortcut, and Save/Continue on 5.1. The eight flight-only
+`SkyCharm*.lua` suites described below are historical and remain available at `adventura-4.6-stable`.
+
 The suites run under pinned, patched headless mGBA on Linux and macOS. See the
 [native verification guide](../mgba/README.md) for setup and explicit Build, Smoke, and Full modes.
 [README.md](../README.md) documents boot signals, the debug menu, warp byte order,
