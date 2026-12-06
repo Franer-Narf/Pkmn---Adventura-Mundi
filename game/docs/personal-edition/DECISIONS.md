@@ -1,3 +1,9 @@
+## Decisión aprobada para 5.5 — alcance global de la medalla de Vuelo, 2026-12-06
+
+Vuelo es la única habilidad de campo cuyo desbloqueo mediante medalla se conserva globalmente entre Hoenn, Johto y Kanto. Basta con obtener legítimamente la Medalla Pluma de Hoenn, la Medalla Tormenta de Johto o la Medalla Trueno de Kanto. La consulta se deriva de las tres banderas existentes y se aplica también a partidas anteriores. Se mantienen los requisitos de Pokémon compatible, mapa, escena, destino y descubrimiento.
+
+Las 24 medallas conservan su independencia para gimnasios, Ligas y progresión. El selector mantiene la carta de origen y la salida existente del Frente Batalla hacia Hoenn sigue sujeta al acceso internacional. Se conservan las conexiones mediante ferri y hub. Esta decisión precisa RF-20 y P-06. La matriz regional registrada en la auditoría mantiene las equivalencias de las demás habilidades.
+
 ## Decisión aprobada para 5.4 — repertorio completo de campo, 2026-12-06
 
 Cada Pokémon apto del equipo activo dispone de la unión, sin duplicados, de todas las habilidades que su especie y forma pueden aprender por vías legítimas en el motor y sus compatibilidades adicionales aprobadas. El listado ocupa el submenú original con desplazamiento y carece de un máximo artificial por Pokémon. La compatibilidad es independiente de los cuatro movimientos de combate, del nivel de aprendizaje, de los PP, de la posesión de MT o MO y de los PS actuales. Se excluyen huevos, entradas inválidas o vacías, especies deshabilitadas y Pokémon fuera del equipo activo. Amortiguador y Batido conservan sus costes y requisitos intrínsecos de transferencia.
@@ -70,7 +76,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 2 tiempo/clima | D-07: momento exacto del abono cuando aplique; P-03 sustituida por el reloj de tiempo jugado. | V32-P03 resuelta en 2.1–2.4: ciclo 20/10 y nieve exterior → granizo de combate. |
 | 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 consolidación completadas en alcance dirigido; Fase 3 cerrada; 4.1 autorizada posteriormente. |
 | 4 combate/EXP | D-03 resuelta en 4.5 según la decisión de Liga. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
-| 5 exploración | 5.2 acredita las capacidades comunes y los sprites de bicicleta de Johto. 5.4 acredita el submenú y las 18 habilidades de campo. | Equivalencias de medallas de P-06 pendientes en 5.5. |
+| 5 exploración | 5.2 acredita las capacidades comunes y los sprites de bicicleta de Johto. 5.4 acredita el submenú y las 18 habilidades de campo. | 5.5 acredita las equivalencias de P-06 y el único permiso global, Vuelo. |
 | 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
 | 8 postgame | D-12: reintento tras derrota, hora de renovación, restricciones detalladas y premios secundarios. | Validar límites diarios y premios íntegros con banco. |
 | 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
@@ -144,7 +150,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | P-03 | Sustituida por decisión posterior de tiempo jugado, implementada y validada en 2.1. |
 | P-04 | Sustituida en 3.1: huevo directo al equipo y eclosión original, sin regla de 100 pasos. |
 | P-05 | Resuelta en alcance por O-03: todos los entrenadores; pendiente verificar incompatibilidades de scripts y legalidad de movimientos a niveles generados. |
-| P-06 | Parcialmente resuelta: medallas solo cuando corresponden; auditar equivalencias regionales. |
+| P-06 | Resuelta en 5.5 en alcance dirigido. Medallas específicas de la región y acción salvo Vuelo, cuyo permiso se conserva globalmente con cualquiera de las tres medallas habilitantes. |
 | P-07 | No aplica: monturas retiradas. |
 | P-08 | No aplica: residentes son equipo activo con datos originales. |
 | P-09 | Pendiente: variante de español. |

@@ -6,13 +6,14 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraFlyDestinations")
 local scenario = os.getenv("PW_FLY_CASE") or "hoenn"
 local fresh = scenario == "fresh"
+local newFile = fresh or scenario == "global"
 local buf = S.gStringVar4 + 960
 local flySlot
 local locations = {
   oldale = {5, 11, 0, 0, 6, 17}, littleroot = {5, 13, 0, 9, 5, 9},
   everGrandeSouth = {28, 11, 0, 8, 27, 49}, everGrandeNorth = {28, 10, 0, 8, 18, 6},
   frontier = {23, 14, 26, 14, 3, 52}, southern = {13, 16},
-  newBark = {20, 12, 75, 0, 20, 12}, johtoIndigo = {25, 5, 99, 3, 11, 7},
+  newBark = {20, 12, 75, 0, 20, 12}, cherrygrove = {15, 12, 75, 1, 47, 8}, johtoIndigo = {25, 5, 99, 3, 11, 7},
   pallet = {5, 13, 37, 0, 6, 8}, kantoIndigo = {3, 5, 37, 9, 11, 7},
   oneIsland = {2, 10, 37, 12, 14, 6}, twoIsland = {10, 11, 37, 13, 21, 8},
 }
@@ -68,7 +69,7 @@ local function createFlyMon()
   bytes[#bytes + 1], bytes[#bytes + 2] = 0, 6
   put16(bytes, 18); put16(bytes, 32)
   put16(bytes, 0); put16(bytes, 2) -- optional moves (createmon bit 17)
-  put16(bytes, 19)
+  put16(bytes, 33) -- Tackle, deliberately no Fly
   bytes[#bytes + 1] = 2
   script(bytes)
   flag(0x948, true) -- The party icon is available once a Pokémon has been received.
@@ -102,7 +103,12 @@ local function useFly()
   if not F.selectStartIcon(1) then return false end
   tap("A", 65)
   if F.cb2() ~= S.CB2_UpdatePartyMenu then return false end
-  for _ = 1, flySlot do tap("Down") end
+  for _ = 1, 8 do
+    local current = F.r8(S.gPartyMenu + 9)
+    if current == flySlot then break end
+    tap(current > flySlot and "Up" or "Down")
+  end
+  if F.r8(S.gPartyMenu + 9) ~= flySlot then return false end
   tap("A", 50)
   if not F.selectPartyAction(30 + 5) then return false end -- Fly
   tap("A", 65)
@@ -328,6 +334,145 @@ local function shared()
   end
 end
 
+-- Exercise real ferries, gates and the Hub Pass. Only the campaign prerequisites
+-- for the ferry and the three controls for the badge query are prepared.
+local function selectTravelOption(row)
+  if not waitFor(function()
+    return F.taskLive(S.Task_HandleMultichoiceInput) or F.taskLive(S.Task_HandleYesNoInput)
+      or F.taskLive(S.Task_CallYesOrNoCallback)
+  end, 1000, "A") then return false end
+  for _ = 1, 8 do
+    local current = F.mcur()
+    if current == row then tap("A", 45); return true end
+    tap(current > row and "Up" or "Down")
+  end
+  return false
+end
+
+local function atMap(group, map)
+  return F.grp() == group and F.mapn() == map and F.ow()
+end
+
+local function leaveMenus()
+  for _ = 1, 4 do tap("B", 45) end
+end
+
+local function allForeignBadgesClear()
+  for badge = 0, 7 do
+    if flag(0x63F8 + badge) or flag(0xA4B + badge) then return false end
+  end
+  return true
+end
+
+local function globalTravel()
+  region(3)
+  for badge = 0, 7 do
+    flag(0x94F + badge, false)
+    flag(0x63F8 + badge, false)
+    flag(0xA4B + badge, false)
+  end
+  if not F.check("reaches Route 101 in Hoenn", warp(0, 16, 8, 10)) then return end
+  flag(0x957, true)
+  local opened, attempted = useFly()
+  F.check("Fly is refused before any of the three badges", attempted and not opened)
+  leaveMenus()
+  flag(0x955, true) -- Mind Badge alone does not qualify.
+  opened, attempted = useFly()
+  F.check("an unrelated Hoenn badge does not unlock Fly", attempted and not opened)
+  leaveMenus()
+
+  flag(0x954, true)
+  if not begin("Feather Badge on the Hoenn chart", 0) then return end
+  F.check("select a discovered landing before removing the badge in the fixture", selectTile(locations.littleroot))
+  flag(0x954, false)
+  tap("A", 90)
+  F.check("confirmation rechecks the badge and returns to the party", F.cb2() == S.CB2_UpdatePartyMenu
+    and F.grp() == 0 and F.mapn() == 16)
+  leaveMenus()
+  flag(0x954, true)
+  if not begin("Feather Badge restored", 0) or not land("Hoenn before the ferry", locations.littleroot) then return end
+
+  -- A post-League file eligible for Birch's travel permission. The separate
+  -- HoennInternational suite exercises Birch and the exact caught threshold.
+  for badge = 0, 7 do flag(0x94F + badge, true) end
+  flag(0xDCF, true); flag(0xA4A, true); flag(0xDD6, true); flag(0x61, true)
+  flag(0x95F, true) -- Slateport already visited in this post-League fixture.
+  for i = 0, 128 do F.w8(F.sb1() + S.SaveBlock1.dexCaught + i, 255) end
+  if not F.check("reach the Slateport harbor through its original arrival point",
+    F.warpTo(0,0,9,0,0,9,0,0,0,9,9,"global_slateport") and F.leg(8,11)) then return end
+  F.face("Up"); tap("A", 90)
+  if not F.check("boards the original ferry to the international hub", selectTravelOption(0)
+    and waitFor(function() return atMap(100, 0) and awake() end, 1500, "A"),
+    string.format("at %d/%d, script %d", F.grp(), F.mapn(), F.r8(S.sGlobalScriptContextStatus))) then return end
+
+  for _, stop in ipairs({
+    {name = "Johto", x = 16, chart = 5, town = locations.newBark},
+    {name = "Kanto", x = 11, chart = 1, town = locations.pallet},
+  }) do
+    local x = stop.x
+    if not F.check("walk to the original " .. stop.name .. " gate",
+      F.route({{16,4},{x,4},{x,3}}, stop.name .. "_gate")) then return end
+    F.face("Up"); tap("A", 60)
+    if not F.check("gate and arrival scene reach " .. stop.name, selectTravelOption(0)
+      and waitFor(function()
+        local arrival = F.r16(F.sb1() + S.SaveBlock1.vars + 0xFD * 2)
+        return atMap(stop.town[3], 0) and awake() and arrival == 0
+      end, 2400, "A")) then return end
+    F.idle(90)
+    F.check(stop.name .. " arrival preserves Hoenn's badge and awards no local badges",
+      flag(0x954) and allForeignBadgesClear())
+    if not begin(stop.name .. " with just the Feather Badge as the Fly badge", stop.chart) then return end
+    tap("L"); tap("R")
+    F.check(stop.name .. " selector remains on its local chart", flyMap() and select(4, cursor()) == stop.chart)
+    if stop.name == "Johto" then
+      -- The visitor arrival is separate from the original Mom script that
+      -- marks New Bark as a Fly destination. Discover the next city normally.
+      rejected("Johto New Bark remains undiscovered after the visitor scene", locations.newBark, 3)
+      if not F.check("cancel returns to New Bark", cancel() and atMap(75, 0)) then return end
+      if not F.check("reach the Cherrygrove approach for its original discovery trigger",
+        warp(75, 1, 58, 10)) then return end
+      F.step("Left")
+      if not F.check("Cherrygrove guide discovery runs through real movement",
+        waitFor(function() return flag(0x6026) and awake() end, 1000, "B")) then return end
+      if not begin("Johto after Cherrygrove discovery", stop.chart) then return end
+    end
+    local destination = stop.name == "Johto" and locations.cherrygrove or stop.town
+    if not land(stop.name .. " original town landing", destination) then return end
+    if stop.name == "Kanto" then
+      if not F.check("Continue keeps the foreign Fly unlock via the existing badge", saveContinue()
+        and flag(0x954) and allForeignBadgesClear()) then return end
+      if not begin("Kanto after Continue", stop.chart) then return end
+      F.check("cancelling after Continue returns to Kanto", cancel() and atMap(37, 0))
+    end
+    F.w16(F.sb1() + S.SaveBlock1.registeredItem, 893)
+    tap("Select", 90)
+    if not F.check(stop.name .. " Hub Pass returns to the hub", selectTravelOption(0)
+      and waitFor(function() return atMap(100, 0) and awake() end, 2000, "A")) then return end
+  end
+
+  if not F.check("walk to the original Hoenn gate", F.route({{16,4},{21,4},{21,3}},"hoenn_gate")) then return end
+  F.face("Up"); tap("A", 60)
+  if not F.check("original hub route returns to Slateport", selectTravelOption(1) and selectTravelOption(0)
+    and waitFor(function() return atMap(9, 9) and awake() end, 2400, "A"),
+    string.format("at %d/%d", F.grp(), F.mapn())) then return end
+  F.check("return retains the Feather Badge and regional independence", flag(0x954) and allForeignBadgesClear())
+  tap("Down", 90)
+  if not F.check("leave the ferry terminal through its original door", waitFor(function() return atMap(0, 1) and awake() end, 400)) then return end
+  if begin("Hoenn again after the return", 0) then land("Hoenn after the ferry", locations.littleroot) end
+end
+
+local function existingSave()
+  if not F.check("the 5.4 save already contains only the Hoenn Fly badge",
+    F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and flag(0x954)
+    and not flag(0xA4D) and not flag(0x63FC)) then return end
+  -- Controlled Kanto origin; preserve the saved badges.
+  F.check("positions the existing file at a Kanto outdoor location", warp(37, 1, 13, 20))
+  flag(0xD40, true)
+  if begin("the previous save unlocks Fly immediately in Kanto", 1) then
+    land("previous save to Pallet", locations.pallet)
+  end
+end
+
 local function offers()
   region(3)
   flag(0x954, true); flag(0x957, true); flag(0x953, true)
@@ -351,15 +496,17 @@ local function offers()
 end
 
 F.run(function()
-  if not F.check("boots the scenario", F.boot(fresh and 25 or nil, true)) then F.finish(); return end
-  if fresh then
+  if not F.check("boots the scenario", F.boot(newFile and 25 or nil, true)) then F.finish(); return end
+  if newFile then
     F.idle(1100)
     F.check("fresh Hoenn file has no discovered Kanto cities", not flag(0xD40) and not flag(0xDD6))
     F.check("positions the fresh fixture at Birch's lab", F.warpTo(0,0,1,0,0,4,0,0,0,1,4,"fresh_lab"))
     F.idle(100)
   end
   createFlyMon()
-  if scenario == "johto" then johto()
+  if scenario == "global" then globalTravel()
+  elseif scenario == "existing" then existingSave()
+  elseif scenario == "johto" then johto()
   elseif scenario == "kanto" then kanto()
   elseif scenario == "shared" then shared()
   elseif scenario == "offers" then offers()

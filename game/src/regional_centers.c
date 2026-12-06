@@ -197,7 +197,7 @@ bool32 RegionalCenter_IsHoennWest(u16 id)
 
 static bool32 PartyCanUseFieldMove(enum Region region, struct Pokemon *party, u8 count, enum FieldMove fieldMove)
 {
-    if (!HasFieldMoveBadge(region, fieldMove))
+    if (!IsFieldMoveUnlockedInRegion(region, fieldMove))
         return FALSE;
     for (u32 slot = 0; slot < count; slot++)
     {

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_move.h"
 #include "regional_travel.h"
 #include "main.h"
 #include "text.h"
@@ -2331,7 +2332,8 @@ bool32 SetFlyDestination(struct RegionMap *regionMap)
     const struct HealLocation *landing = FilterFlyDestination(regionMap);
     enum Region source, destination;
 
-    if (landing == NULL || !SetUpFieldMove_Fly())
+    if (landing == NULL || !SetUpFieldMove_Fly()
+     || !IsFieldMoveUnlocked(FIELD_MOVE_FLY) || FieldMove_FindUser(FIELD_MOVE_FLY) == PARTY_SIZE)
         return FALSE;
 
     source = RegionalTravel_PhysicalRegion();

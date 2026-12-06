@@ -126,6 +126,24 @@ TEST("Regional Center Surf tools cannot replace the badge or species capability"
     EXPECT(!RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
 }
 
+TEST("Regional centers accept a global Fly badge with a capable proposed party")
+{
+    struct Pokemon party[PARTY_SIZE] = {0};
+    u16 cianwood = RegionalCenter_ForMap(MAP_GROUP(MAP_CIANWOOD_POKECENTER), MAP_NUM(MAP_CIANWOOD_POKECENTER));
+
+    FlagClear(FLAG_BADGE06_GET);
+    FlagClear(FLAG_JOHTO_BADGE_4);
+    FlagClear(FLAG_JOHTO_BADGE_5);
+    FlagClear(FLAG_KANTO_BADGE_3);
+    CreateMon(&party[0], SPECIES_PIDGEOT, 20, 1, OTID_STRUCT_PLAYER_ID);
+    EXPECT(!RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
+    FlagSet(FLAG_BADGE06_GET);
+    EXPECT(RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
+    EXPECT(!FlagGet(FLAG_JOHTO_BADGE_5));
+    CreateMon(&party[0], SPECIES_CATERPIE, 5, 2, OTID_STRUCT_PLAYER_ID);
+    EXPECT(!RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
+}
+
 TEST("Regional Centers reject pending Sevii arrival scenes without advancing them")
 {
     struct Pokemon party[PARTY_SIZE] = {0};

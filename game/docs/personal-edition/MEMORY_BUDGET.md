@@ -1,3 +1,15 @@
+## Medición de 5.5 — medallas y Vuelo, 2026-12-06
+
+| Región | 5.4 Debian | 5.5 Debian | Delta 5.4 | Delta histórico Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.138.232 B | 23.138.312 B | +80 B | −195.456 B |
+| EWRAM | 239.476 B | 239.476 B | 0 B | +8 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B | −8 B |
+
+La ROM de cartucho se rellena hasta 33.554.432 B. La comparación histórica entre Ubuntu y Debian no permite atribuir todo el delta al código. Medido con los símbolos ARM, las consultas de desbloqueo y su wrapper suman 60 B más y la confirmación central de Vuelo suma 20 B. La comprobación de los centros conserva el tamaño de su rutina y usa la misma tabla existente de 32 B. El coste persistente es 0 B. Se conservan la ABI de v16/AMND y `teams[3]`.
+
+Se muestrearon el selector y los dos efectos de Vuelo. El selector usó 7.924 B de heap y hasta 19 sprites. Durante el vuelo y la llegada se observaron hasta 45.156 B de heap y hasta 35 sprites en las rutas de regresión. Los máximos dinámicos globales quedan pendientes.
+
 ## Medición de 5.4 — habilidades de campo, 2026-12-06
 
 | Región | 5.3 Debian | 5.4 Debian | Delta 5.3 | Delta histórico Fase 0 Ubuntu |

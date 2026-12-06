@@ -1,3 +1,18 @@
+## 5.5 — validación de medallas regionales y Vuelo, 2026-12-06
+
+| Grupo | Resultado | Evidencia |
+|---|---:|---|
+| C, `field_move.c` | 8/8 | Cuatro pruebas de compatibilidad de 5.4 más cuatro casos nuevos. Siete MO locales por tres regiones, medallas equivocadas y exactas, nueve combinaciones de Vuelo, habilidades libres, alcance de las dos acciones de Johto y contextos de mapas con campaña residual. |
+| C, `regional_centers.c` | 12/12 | Once regresiones de entrega y seguridad más un caso nuevo. Ciudad Orquídea reconoce Vuelo por una medalla de otra región si el equipo propuesto puede usarlo. Se conservan las comprobaciones de medalla, herramientas, Ligas y escenas. |
+| Lua nuevos, `Fly-global` y `Fly-existing` | 59/59 | 51/51 desde archivo nuevo y 8/8 desde uno guardado por 5.4. Rechazo inicial y ante otra medalla, comprobación al confirmar, uso real en las tres cartas, ferri, dos llegadas, descubrimiento real en Ciudad Cerezo, aterrizajes, dos regresos al hub y retorno a Hoenn. Continue en Kanto verifica la medalla de Hoenn y las dos series de ocho medallas extranjeras vacías. |
+| Lua, cartas y restricciones de Vuelo | 91/91 | Hoenn 48/48, Johto 11/11, Kanto 20/20, Frente Batalla 12/12. Se vuelven a ejercer descubrimiento, cancelación, Isla del Sur, Islas Sete, Safari, interiores y condiciones de retorno del Frente. |
+| Lua, medallas y obstáculos | 125/125 | `JohtoBadgeFieldMoves` 22/22, `JohtoHeadbuttTrees` 15/15, `JohtoWhirlpool` 16/16 y `WaterFieldMoves` 72/72. |
+| Lua, viajes y repertorio | 105/105 | `HoennInternational` 33/33 con Abedul, Liga y frontera 106/107 especies, `AdventuraRegionalReturn` 35/35 y `AdventuraFieldAbilities` 37/37. |
+
+Las 13 ejecuciones Lua sobre la ROM final pasaron con `VERDICT`, `case-result` y código 0. Se prepararon las medallas y los requisitos de viaje en copias desechables. La travesía parte del ferri real, usa a los encargados de las puertas del hub y ejecuta las escenas de llegada. La posición para probar el guía de Ciudad Cerezo se preparó dentro de Johto. Se recorrió a pie su disparador original. La prueba de partida 5.4 usa un origen controlado en Kanto y conserva las banderas del guardado anterior.
+
+Se reutiliza la evidencia de 5.4 de Excavar, Teletransporte, Dulce Aroma, Treparrocas, Daño Secreto y Despejar. El código de sus efectos conserva su base y la prueba unitaria de 5.5 confirma que esas acciones carecen de medalla. Sus aserciones previas quedan fuera de las 380 ejecutadas. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar.
+
 ## 5.4 — validación dirigida de habilidades de campo, 2026-12-06
 
 | Grupo | Resultado | Evidencia |

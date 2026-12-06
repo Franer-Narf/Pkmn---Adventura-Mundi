@@ -40,24 +40,29 @@ static const u8 sFieldMoveBadges[][FIELD_MOVE_WATERFALL + 1] =
     },
 };
 
-bool32 HasFieldMoveBadge(enum Region region, enum FieldMove fieldMove)
+bool32 IsFieldMoveUnlockedInRegion(enum Region region, enum FieldMove fieldMove)
 {
-    if ((u32)fieldMove > FIELD_MOVE_WATERFALL)
+    if (region != REGION_HOENN && region != REGION_JOHTO && region != REGION_KANTO)
         return FALSE;
-    if (region != REGION_KANTO && region != REGION_JOHTO)
-        region = REGION_HOENN;
-    return HasBadge(region, sFieldMoveBadges[region][fieldMove]);
+
+    if (fieldMove == FIELD_MOVE_FLY)
+        return HasBadge(REGION_HOENN, sFieldMoveBadges[REGION_HOENN][FIELD_MOVE_FLY])
+            || HasBadge(REGION_JOHTO, sFieldMoveBadges[REGION_JOHTO][FIELD_MOVE_FLY])
+            || HasBadge(REGION_KANTO, sFieldMoveBadges[REGION_KANTO][FIELD_MOVE_FLY]);
+    if ((u32)fieldMove <= FIELD_MOVE_WATERFALL)
+        return HasBadge(region, sFieldMoveBadges[region][fieldMove]);
+    if (fieldMove == FIELD_MOVE_WHIRLPOOL)
+        return region == REGION_JOHTO && FlagGet(FLAG_JOHTO_BADGE_7);
+    if (fieldMove == FIELD_MOVE_HEADBUTT)
+        return region == REGION_JOHTO && (FlagGet(FLAG_JOHTO_BADGE_2) || FlagGet(FLAG_GET_HEADBUTT));
+    return (u32)fieldMove < FIELD_MOVES_COUNT;
 }
 
 bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
 {
-    if ((u32)fieldMove <= FIELD_MOVE_WATERFALL)
-        return HasFieldMoveBadge(GetCurrentRegion(), fieldMove);
-    if (fieldMove == FIELD_MOVE_WHIRLPOOL)
-        return HasBadge(REGION_JOHTO, 6);
-    if (fieldMove == FIELD_MOVE_HEADBUTT)
-        return HasBadge(REGION_JOHTO, 1) || FlagGet(FLAG_GET_HEADBUTT);
-    return (u32)fieldMove < FIELD_MOVES_COUNT;
+    // Use the map's region. Shared facilities retain their existing map-section
+    // policy; the campaign selected at the hub can differ from the current map.
+    return IsFieldMoveUnlockedInRegion(GetCurrentRegion(), fieldMove);
 }
 
 bool32 FieldMove_SpeciesCanUse(enum Species species, enum FieldMove fieldMove)
