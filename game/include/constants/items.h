@@ -1060,11 +1060,7 @@ enum __attribute__((packed)) Item
     // empty and unobtainable.
     ITEM_POKEVIAL = 874, // Pokevial
 
-    // Unconditional for the same reason as ITEM_POKEVIAL directly above: these six were
-    // guarded AND unnumbered, so QOL_FIELD_MOVES_ITEM_GATE=FALSE built clean and slid every
-    // later item ID (the entire Johto key-item block below) down by six — silently remapping
-    // saved bag contents. The gItems[] rows in src/data/items.h stay guarded; with the
-    // feature off the slots are simply empty and unobtainable.
+    // Legacy tool items keep their original IDs for existing inventories.
     ITEM_CUT_TOOL,
     ITEM_SURF_TOOL,
     ITEM_ROCK_SMASH_TOOL,

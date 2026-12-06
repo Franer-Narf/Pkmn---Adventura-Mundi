@@ -1,3 +1,64 @@
+## 5.4 — compilación de habilidades de campo, 2026-12-06
+
+La rama `main`, la etiqueta `adventura-5.3-stable` y ambas referencias en el remoto privado `adventura` partían de `d4b46b49b004137aea3efed62b218675ed20a513`. Build incremental `make modern -j8` desde `game/`, código 0, con objetos y cachés existentes en Debian 13.7 de Codex Cloud. Se usaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias de ejecución se conservan localmente en `game/.cache/phase5-4/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `7fe3635166fce1af55de17339d454ddd2737ee463f20aad2d5eff6f2f79ba13b` |
+| ELF | `ad7570c18516af982be51c7fced1d0f5660d542ba191ddf96491257e05184308` |
+| Mapa | `d1b626ad373224d0ea67f20b6a6df2e83e8be6ceae28ba399a63a3706bc7b912` |
+
+ROM enlazada **23.138.232 B** (+64 B frente a 5.3), EWRAM **239.476 B** (0 B), IWRAM **28.204 B** (0 B). El cartucho se rellena hasta **33.554.432 B**. Frente al registro inicial de Fase 0 en Ubuntu, el delta histórico es −195.536 B ROM, +8 B EWRAM y −8 B IWRAM. Se ahorran 112 B en la tabla de habilidades. El submenú usa 16 B adicionales de heap para sus acciones, con una ventana de 180 tiles BG y sin añadir recursos gráficos. Las mediciones dinámicas dirigidas están en `MEMORY_BUDGET.md`.
+
+Pasaron **15/15 C**, **320/320 aserciones Lua** con `VERDICT`, `case-result` y códigos 0. Los 16 casos corresponden al candidato con consulta de movimientos huevo de la etapa base. Se comprobaron 13 reglas de configuración y tres modos instrumentados del verificador, aparte de los casos jugables. Se rederivaron **53/53** comprobaciones ABI ARM y **26/26** constantes del guardado. Continue verificó el equipo e inventario en v16/AMND. La copia guardada contiene dos slots válidos, ambos con 14/14 sectores, contadores 2 y 1 y checksum regional coincidente. La fixture conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. Arceus y sus 17 formas permanecen deshabilitados. El maestro histórico tiene SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Sus 32 extractos concatenados lo reproducen byte a byte y las dos copias coinciden.
+
+Reproducción desde `game/`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map
+work=$(mktemp -d .cache/phase5-4-verify.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua
+make check -j4 TESTS=test/field_move.c \
+  TEST_SRCS="test/field_move.c test/regional_centers.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+cp pokemonworld-test-headless.elf "$work/centers.elf"
+tools/patchelf/patchelf "$work/centers.elf" gTestRunnerArgv 'test/regional_centers.c\0'
+tools/mgba-rom-test-hydra/mgba-rom-test-hydra /workspace/.adventura-tools/mgba-rom-test \
+  arm-none-eabi-objcopy "$work/centers.elf"
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba \
+  --elf pokemonworld.elf --out "$work/final"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/final" --out "$work/runs" "$@"
+}
+for mode in own rock fog dig teleport scent secret; do
+  run_lua --case-name "$mode" --env "PW_FIELD_CASE=$mode" \
+    "$lua/AdventuraFieldAbilities.lua" pokemonworld.gba "$fixture"
+done
+run_lua --case-name fresh --env PW_FIELD_CASE=fresh "$lua/AdventuraFieldAbilities.lua"
+for suite in JohtoBadgeFieldMoves JohtoHeadbuttTrees JohtoWhirlpool AdventuraReusableTms; do
+  run_lua "$lua/$suite.lua" pokemonworld.gba "$fixture"
+done
+run_lua --env PW_WATER_OWN_SAVE=1 "$lua/WaterFieldMoves.lua" pokemonworld.gba "$fixture"
+for mode in hoenn johto kanto; do
+  run_lua --case-name "Fly-$mode" --env "PW_FLY_CASE=$mode" \
+    "$lua/AdventuraFlyDestinations.lua" pokemonworld.gba "$fixture"
+done
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py "$fixture" "$work"/runs/own-*/emulator/Verify1.sav
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/ValidateConfigRules.py
+python3 test/overworld/TestVerificationModes.py
+```
+
+Treparrocas usa terreno temporal aprobado. La comprobación de Daño Secreto cubre la creación de la base original. Las campañas completas, la suite general y los máximos dinámicos globales siguen pendientes.
+
+Las entradas de partida nueva de `JohtoBadgeFieldMoves`, `JohtoHeadbuttTrees`, `JohtoWhirlpool` y `WaterFieldMoves` pasaron otras **125/125 aserciones**. Para reproducirlas, usar `run_lua "$lua/$suite.lua"` sin parámetros de ROM o partida.
+
 ## 5.3 — compilación de Vuelo tradicional, 2026-12-06
 
 `main` y `adventura-5.2-stable` coincidían localmente y en el remoto privado `adventura` en `fc8542746f71329ccf11a7128d6500da7dd270a9`. Compilación incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.2, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-3/`.

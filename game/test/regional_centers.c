@@ -109,7 +109,7 @@ TEST("Regional Center water access uses the destination campaign and proposed pa
     EXPECT(!RegionalCenter_IsSafe(cianwood, REGION_JOHTO, proposed, 1));
 }
 
-TEST("Regional Center Surf tools retain the configured party capability rule")
+TEST("Regional Center Surf tools cannot replace the badge or species capability")
 {
     struct Pokemon party[PARTY_SIZE] = {0};
     u16 cianwood = RegionalCenter_ForMap(MAP_GROUP(MAP_CIANWOOD_POKECENTER), MAP_NUM(MAP_CIANWOOD_POKECENTER));
@@ -117,13 +117,11 @@ TEST("Regional Center Surf tools retain the configured party capability rule")
     SetBagItemsPointers();
     ClearBag();
     CreateMon(&party[0], SPECIES_SQUIRTLE, 20, 1, OTID_STRUCT_PLAYER_ID);
-    SetMonMoveSlot(&party[0], MOVE_SURF, 0);
     EXPECT(AddBagItem(ITEM_SURF_TOOL, 1));
-#if QOL_FIELD_MOVES_ITEM_GATE
-    EXPECT(RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
-#else
+    FlagClear(GetBadgeFlag(REGION_JOHTO, 3));
     EXPECT(!RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
-#endif
+    FlagSet(GetBadgeFlag(REGION_JOHTO, 3));
+    EXPECT(RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
     CreateMon(&party[0], SPECIES_CATERPIE, 5, 2, OTID_STRUCT_PLAYER_ID);
     EXPECT(!RegionalCenter_IsSafe(cianwood, REGION_JOHTO, party, 1));
 }

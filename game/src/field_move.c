@@ -1,13 +1,22 @@
 #include "global.h"
+#include "daycare.h"
 #include "event_data.h"
 #include "field_move.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
-#include "item.h"
+#include "event_scripts.h"
+#include "field_control_avatar.h"
+#include "fieldmap.h"
+#include "field_player_avatar.h"
+#include "metatile_behavior.h"
+#include "move.h"
+#include "overworld.h"
+#include "pokemon.h"
+#include "script.h"
 #include "party_menu.h"
 #include "regions.h"
 #include "constants/field_move.h"
-#include "constants/items.h"
+#include "constants/flags.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 
@@ -33,113 +42,128 @@ static const u8 sFieldMoveBadges[][FIELD_MOVE_WATERFALL + 1] =
 
 bool32 HasFieldMoveBadge(enum Region region, enum FieldMove fieldMove)
 {
+    if ((u32)fieldMove > FIELD_MOVE_WATERFALL)
+        return FALSE;
     if (region != REGION_KANTO && region != REGION_JOHTO)
         region = REGION_HOENN;
     return HasBadge(region, sFieldMoveBadges[region][fieldMove]);
 }
 
-static bool32 IsFieldMoveUnlocked_Cut(void)
+bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
 {
-#if QOL_FIELD_MOVES_ITEM_GATE
-    if (CheckBagHasItem(gFieldMoveInfo[FIELD_MOVE_CUT].toolItemId, 1))
+    if ((u32)fieldMove <= FIELD_MOVE_WATERFALL)
+        return HasFieldMoveBadge(GetCurrentRegion(), fieldMove);
+    if (fieldMove == FIELD_MOVE_WHIRLPOOL)
+        return HasBadge(REGION_JOHTO, 6);
+    if (fieldMove == FIELD_MOVE_HEADBUTT)
+        return HasBadge(REGION_JOHTO, 1) || FlagGet(FLAG_GET_HEADBUTT);
+    return (u32)fieldMove < FIELD_MOVES_COUNT;
+}
+
+bool32 FieldMove_SpeciesCanUse(enum Species species, enum FieldMove fieldMove)
+{
+    if ((u32)fieldMove >= FIELD_MOVES_COUNT || (u32)species >= NUM_SPECIES
+     || species == SPECIES_NONE || !IsSpeciesEnabled(species))
+        return FALSE;
+
+    // Field-only exceptions and the engine's Surf Pichu gift.
+    if ((species == SPECIES_LATIOS || species == SPECIES_LATIAS)
+     && (fieldMove == FIELD_MOVE_FLY || fieldMove == FIELD_MOVE_SURF || fieldMove == FIELD_MOVE_WATERFALL))
         return TRUE;
-#endif
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_CUT);
-}
-
-static bool32 IsFieldMoveUnlocked_Flash(void)
-{
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_FLASH);
-}
-
-static bool32 IsFieldMoveUnlocked_RockSmash(void)
-{
-#if QOL_FIELD_MOVES_ITEM_GATE
-    if (CheckBagHasItem(gFieldMoveInfo[FIELD_MOVE_ROCK_SMASH].toolItemId, 1))
+    if ((species == SPECIES_DIGLETT && fieldMove == FIELD_MOVE_DIG)
+     || (species == SPECIES_ABRA && fieldMove == FIELD_MOVE_TELEPORT)
+     || (species == SPECIES_PICHU && fieldMove == FIELD_MOVE_SURF))
         return TRUE;
-#endif
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_ROCK_SMASH);
-}
 
-static bool32 IsFieldMoveUnlocked_Strength(void)
-{
-#if QOL_FIELD_MOVES_ITEM_GATE
-    if (CheckBagHasItem(gFieldMoveInfo[FIELD_MOVE_STRENGTH].toolItemId, 1))
+    enum Move move = FieldMove_GetMoveId(fieldMove);
+    if (CanLearnTeachableMove(species, move))
         return TRUE;
-#endif
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_STRENGTH);
-}
 
-static bool32 IsFieldMoveUnlocked_Surf(void)
-{
-#if QOL_FIELD_MOVES_ITEM_GATE
-    if (CheckBagHasItem(gFieldMoveInfo[FIELD_MOVE_SURF].toolItemId, 1))
+    if (SpeciesCanLearnEggMove(species, move))
         return TRUE;
-#endif
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_SURF);
-}
 
-static bool32 IsFieldMoveUnlocked_Fly(void)
-{
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_FLY);
-}
-
-static bool32 IsFieldMoveUnlocked_Dive(void)
-{
-#if QOL_FIELD_MOVES_ITEM_GATE
-    if (CheckBagHasItem(gFieldMoveInfo[FIELD_MOVE_DIVE].toolItemId, 1))
+    // The relearner also offers egg moves from the original breeding stage.
+    enum Species base = species;
+    enum Species previous = GetSpeciesPreEvolution(base);
+    while (previous != SPECIES_NONE)
+    {
+        base = previous;
+        previous = GetSpeciesPreEvolution(base);
+    }
+    if (base != species && SpeciesCanLearnEggMove(base, move))
         return TRUE;
-#endif
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_DIVE);
+
+    do
+    {
+        const struct LevelUpMove *levelMoves = GetSpeciesLevelUpLearnset(species);
+        for (; levelMoves->move != LEVEL_UP_MOVE_END; levelMoves++)
+        {
+            if (levelMoves->move == move || (levelMoves->move == MOVE_SKETCH && !IsMoveSketchBanned(move)))
+                return TRUE;
+        }
+        species = P_PRE_EVO_MOVES ? GetSpeciesPreEvolution(species) : SPECIES_NONE;
+    } while (species != SPECIES_NONE);
+
+    return FALSE;
 }
 
-static bool32 IsFieldMoveUnlocked_Waterfall(void)
+bool32 FieldMove_MonCanUse(struct Pokemon *mon, enum FieldMove fieldMove)
 {
-#if QOL_FIELD_MOVES_ITEM_GATE
-    if (CheckBagHasItem(gFieldMoveInfo[FIELD_MOVE_WATERFALL].toolItemId, 1))
-        return TRUE;
-#endif
-    return HasFieldMoveBadge(GetCurrentRegion(), FIELD_MOVE_WATERFALL);
+    return FieldMove_SpeciesCanUse(GetValidBattlePartySpecies(mon), fieldMove);
 }
 
-static bool32 IsFieldMoveUnlocked_RockClimb(void)
+u32 FieldMove_FindUser(enum FieldMove fieldMove)
 {
-    return OW_ROCK_CLIMB_FIELD_MOVE;
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        if (FieldMove_MonCanUse(&gParties[B_TRAINER_PLAYER][slot], fieldMove))
+            return slot;
+    }
+    return PARTY_SIZE;
 }
 
-static bool32 IsFieldMoveUnlocked_Teleport(void)
+static bool32 IsFacingWhirlpool(void)
 {
+    return TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
+        && GetObjectEventScriptPointerPlayerFacing() == EventScript_Whirlpool;
+}
+
+void FieldMove_ScrCheckWhirlpoolContext(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = IsFacingWhirlpool();
+}
+
+static void FieldCallback_Whirlpool(void)
+{
+    gSpecialVar_Facing = GetPlayerFacingDirection();
+    gSpecialVar_Result = GetCursorSelectionMonId();
+    ScriptContext_SetupScript(EventScript_WhirlpoolSelected);
+}
+
+static bool32 SetUpFieldMove_Whirlpool(void)
+{
+    if (!IsFacingWhirlpool())
+        return FALSE;
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_Whirlpool;
     return TRUE;
 }
 
-static bool32 IsFieldMoveUnlocked_Dig(void)
+static void FieldCallback_Headbutt(void)
 {
-    return TRUE;
+    gSpecialVar_Result = GetCursorSelectionMonId();
+    ScriptContext_SetupScript(EventScript_HeadbuttSelected);
 }
 
-static bool32 IsFieldMoveUnlocked_SecretPower(void)
+static bool32 SetUpFieldMove_Headbutt(void)
 {
+    s16 x, y;
+    GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
+    if (!MetatileBehavior_IsHeadbuttTree(MapGridGetMetatileBehaviorAt(x, y)))
+        return FALSE;
+    gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
+    gPostMenuFieldCallback = FieldCallback_Headbutt;
     return TRUE;
-}
-
-static bool32 IsFieldMoveUnlocked_MilkDrink(void)
-{
-    return TRUE;
-}
-
-static bool32 IsFieldMoveUnlocked_SoftBoiled(void)
-{
-    return TRUE;
-}
-
-static bool32 IsFieldMoveUnlocked_SweetScent(void)
-{
-    return TRUE;
-}
-
-static bool32 IsFieldMoveUnlocked_Defog(void)
-{
-    return OW_DEFOG_FIELD_MOVE;
 }
 
 const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
@@ -147,18 +171,13 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_CUT] =
     {
         .fieldMoveFunc = SetUpFieldMove_Cut,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Cut,
         .moveID = MOVE_CUT,
         .partyMsgID = PARTY_MSG_NOTHING_TO_CUT,
-#if QOL_FIELD_MOVES_ITEM_GATE
-        .toolItemId = ITEM_CUT_TOOL,
-#endif
     },
 
     [FIELD_MOVE_FLASH] =
     {
         .fieldMoveFunc = SetUpFieldMove_Flash,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Flash,
         .moveID = MOVE_FLASH,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -166,40 +185,27 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_ROCK_SMASH] =
     {
         .fieldMoveFunc = SetUpFieldMove_RockSmash,
-        .isUnlockedFunc = IsFieldMoveUnlocked_RockSmash,
         .moveID = MOVE_ROCK_SMASH,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-#if QOL_FIELD_MOVES_ITEM_GATE
-        .toolItemId = ITEM_ROCK_SMASH_TOOL,
-#endif
     },
 
     [FIELD_MOVE_STRENGTH] =
     {
         .fieldMoveFunc = SetUpFieldMove_Strength,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Strength,
         .moveID = MOVE_STRENGTH,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-#if QOL_FIELD_MOVES_ITEM_GATE
-        .toolItemId = ITEM_STRENGTH_TOOL,
-#endif
     },
 
     [FIELD_MOVE_SURF] =
     {
         .fieldMoveFunc = SetUpFieldMove_Surf,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Surf,
         .moveID = MOVE_SURF,
         .partyMsgID = PARTY_MSG_CANT_SURF_HERE,
-#if QOL_FIELD_MOVES_ITEM_GATE
-        .toolItemId = ITEM_SURF_TOOL,
-#endif
     },
 
     [FIELD_MOVE_FLY] =
     {
         .fieldMoveFunc = SetUpFieldMove_Fly,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Fly,
         .moveID = MOVE_FLY,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -207,29 +213,20 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_DIVE] =
     {
         .fieldMoveFunc = SetUpFieldMove_Dive,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Dive,
         .moveID = MOVE_DIVE,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-#if QOL_FIELD_MOVES_ITEM_GATE
-        .toolItemId = ITEM_DIVE_TOOL,
-#endif
     },
 
     [FIELD_MOVE_WATERFALL] =
     {
         .fieldMoveFunc = SetUpFieldMove_Waterfall,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Waterfall,
         .moveID = MOVE_WATERFALL,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
-#if QOL_FIELD_MOVES_ITEM_GATE
-        .toolItemId = ITEM_WATERFALL_TOOL,
-#endif
     },
 
     [FIELD_MOVE_TELEPORT] =
     {
         .fieldMoveFunc = SetUpFieldMove_Teleport,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Teleport,
         .moveID = MOVE_TELEPORT,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -237,7 +234,6 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_DIG] =
     {
         .fieldMoveFunc = SetUpFieldMove_Dig,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Dig,
         .moveID = MOVE_DIG,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -245,7 +241,6 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_SECRET_POWER] =
     {
         .fieldMoveFunc = SetUpFieldMove_SecretPower,
-        .isUnlockedFunc = IsFieldMoveUnlocked_SecretPower,
         .moveID = MOVE_SECRET_POWER,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
@@ -253,7 +248,6 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_MILK_DRINK] =
     {
         .fieldMoveFunc = SetUpFieldMove_SoftBoiled,
-        .isUnlockedFunc = IsFieldMoveUnlocked_MilkDrink,
         .moveID = MOVE_MILK_DRINK,
         .partyMsgID = PARTY_MSG_NOT_ENOUGH_HP,
     },
@@ -261,7 +255,6 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_SOFT_BOILED] =
     {
         .fieldMoveFunc = SetUpFieldMove_SoftBoiled,
-        .isUnlockedFunc = IsFieldMoveUnlocked_SoftBoiled,
         .moveID = MOVE_SOFT_BOILED,
         .partyMsgID = PARTY_MSG_NOT_ENOUGH_HP,
     },
@@ -269,22 +262,31 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
     [FIELD_MOVE_SWEET_SCENT] =
     {
         .fieldMoveFunc = SetUpFieldMove_SweetScent,
-        .isUnlockedFunc = IsFieldMoveUnlocked_SweetScent,
         .moveID = MOVE_SWEET_SCENT,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
     [FIELD_MOVE_ROCK_CLIMB] =
     {
         .fieldMoveFunc = SetUpFieldMove_RockClimb,
-        .isUnlockedFunc = IsFieldMoveUnlocked_RockClimb,
         .moveID = MOVE_ROCK_CLIMB,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
     [FIELD_MOVE_DEFOG] =
     {
         .fieldMoveFunc = SetUpFieldMove_Defog,
-        .isUnlockedFunc = IsFieldMoveUnlocked_Defog,
         .moveID = MOVE_DEFOG,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+    },
+    [FIELD_MOVE_WHIRLPOOL] =
+    {
+        .fieldMoveFunc = SetUpFieldMove_Whirlpool,
+        .moveID = MOVE_WHIRLPOOL,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+    },
+    [FIELD_MOVE_HEADBUTT] =
+    {
+        .fieldMoveFunc = SetUpFieldMove_Headbutt,
+        .moveID = MOVE_HEADBUTT,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
 };

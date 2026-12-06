@@ -195,59 +195,16 @@ bool32 RegionalCenter_IsHoennWest(u16 id)
     return RegionalCenter_GetInfo(id) != NULL && sCenters[id].rule == HOENN_WEST;
 }
 
-static bool32 PartyCanUseMove(struct Pokemon *party, u8 count, enum Move move)
+static bool32 PartyCanUseFieldMove(enum Region region, struct Pokemon *party, u8 count, enum FieldMove fieldMove)
 {
-    u32 i;
-
-    for (i = 0; i < count; i++)
+    if (!HasFieldMoveBadge(region, fieldMove))
+        return FALSE;
+    for (u32 slot = 0; slot < count; slot++)
     {
-        enum Species species = GetMonData(&party[i], MON_DATA_SPECIES);
-
-        if (species == SPECIES_NONE || GetMonData(&party[i], MON_DATA_IS_EGG))
-            continue;
-        if (MonKnowsMove(&party[i], move))
+        if (FieldMove_MonCanUse(&party[slot], fieldMove))
             return TRUE;
-#if QOL_FIELD_MOVES_NO_TEACH
-        if (CanLearnTeachableMove(species, move))
-            return TRUE;
-#endif
     }
     return FALSE;
-}
-
-static bool32 CanSurf(enum Region region, struct Pokemon *party, u8 count)
-{
-    bool32 unlocked = HasFieldMoveBadge(region, FIELD_MOVE_SURF);
-
-#if QOL_FIELD_MOVES_ITEM_GATE
-    unlocked |= CheckBagHasItem(ITEM_SURF_TOOL, 1);
-#endif
-    return unlocked && PartyCanUseMove(party, count, MOVE_SURF);
-}
-
-static bool32 CanFly(enum Region region, struct Pokemon *party, u8 count)
-{
-    return HasFieldMoveBadge(region, FIELD_MOVE_FLY) && PartyCanUseMove(party, count, MOVE_FLY);
-}
-
-static bool32 CanDive(enum Region region, struct Pokemon *party, u8 count)
-{
-    bool32 unlocked = HasFieldMoveBadge(region, FIELD_MOVE_DIVE);
-
-#if QOL_FIELD_MOVES_ITEM_GATE
-    unlocked |= CheckBagHasItem(ITEM_DIVE_TOOL, 1);
-#endif
-    return unlocked && PartyCanUseMove(party, count, MOVE_DIVE);
-}
-
-static bool32 CanWaterfall(enum Region region, struct Pokemon *party, u8 count)
-{
-    bool32 unlocked = HasFieldMoveBadge(region, FIELD_MOVE_WATERFALL);
-
-#if QOL_FIELD_MOVES_ITEM_GATE
-    unlocked |= CheckBagHasItem(ITEM_WATERFALL_TOOL, 1);
-#endif
-    return unlocked && PartyCanUseMove(party, count, MOVE_WATERFALL);
 }
 
 static bool32 HasAllBadges(enum Region region)
@@ -283,38 +240,38 @@ bool32 RegionalCenter_IsSafe(u16 id, enum Region destination, struct Pokemon *pa
     if (HasPendingExitScene(id))
         return FALSE;
 
-    canFly = CanFly(destination, party, count);
+    canFly = PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_FLY);
     switch (sCenters[id].rule)
     {
     case OPEN:
         return TRUE;
     case WATER:
-        return canFly || CanSurf(destination, party, count);
+        return canFly || PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF);
     case LILYCOVE:
-        return FlagGet(FLAG_HOENN_CHAMPION) || canFly || CanSurf(destination, party, count);
+        return FlagGet(FLAG_HOENN_CHAMPION) || canFly || PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF);
     case DEWFORD:
         return (!FlagGet(FLAG_HIDE_MR_BRINEY_DEWFORD_TOWN)
              && !FlagGet(FLAG_HIDE_MR_BRINEY_BOAT_DEWFORD_TOWN))
-            || canFly || CanSurf(destination, party, count);
+            || canFly || PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF);
     case HOENN_WEST:
         // Rusturf Tunnel and water are the only ways off the west shore while Mr. Briney is away.
         return VarGet(VAR_BRINEY_LOCATION) < 2 || FlagGet(FLAG_RUSTURF_TUNNEL_OPENED)
-            || canFly || CanSurf(destination, party, count);
+            || canFly || PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF);
     case SOOTOPOLIS:
         if ((VarGet(VAR_SOOTOPOLIS_CITY_STATE) > 0 && VarGet(VAR_SOOTOPOLIS_CITY_STATE) < 6)
          || VarGet(VAR_SKY_PILLAR_STATE) == 1)
             return FALSE;
-        return canFly || (CanSurf(destination, party, count) && CanDive(destination, party, count));
+        return canFly || (PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF) && PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_DIVE));
     case EVER_GRANDE:
-        return canFly || (CanSurf(destination, party, count) && CanWaterfall(destination, party, count));
+        return canFly || (PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF) && PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_WATERFALL));
     // The League Centers sit past Victory Road with no land route back (and, unlike Johto's,
     // no teleporting NPC), so the outer-shore terrain rules apply; otherwise the standard
     // regional arrival is used.
     case HOENN_LEAGUE:
         return HasAllBadges(destination)
-            && (canFly || (CanSurf(destination, party, count) && CanWaterfall(destination, party, count)));
+            && (canFly || (PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF) && PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_WATERFALL)));
     case KANTO_LEAGUE:
-        return HasAllBadges(destination) && (canFly || CanSurf(destination, party, count));
+        return HasAllBadges(destination) && (canFly || PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF));
     case JOHTO_LEAGUE:
         return HasAllBadges(destination) && VarGet(VAR_ECRUTEAK_CITY_THEATER) >= 8
             && VarGet(VAR_LEAGUE_STATE) == 1;
@@ -327,7 +284,7 @@ bool32 RegionalCenter_IsSafe(u16 id, enum Region destination, struct Pokemon *pa
          || VarGet(VAR_MAP_SCENE_CINNABAR_ISLAND) == 3
          || VarGet(VAR_MAP_SCENE_CINNABAR_ISLAND_2) == 1)
             return FALSE;
-        return canFly || CanSurf(destination, party, count);
+        return canFly || PartyCanUseFieldMove(destination, party, count, FIELD_MOVE_SURF);
     case SEVII_FIRST:
         return CanUseSeviiFerry(FALSE);
     case ONE_ISLAND:

@@ -13,6 +13,7 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
+#include "field_move.h"
 #include "faraway_island.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -32,7 +33,6 @@
 #include "palette_swap.h"
 #include "party_menu.h"
 #include "pokemon.h"
-#include "config/qol_field_moves.h"
 #include "pokeball.h"
 #include "random.h"
 #include "region_map.h"
@@ -2647,23 +2647,6 @@ bool8 GetFollowerInfo(u32 *species, bool32 *shiny, bool32 *female)
     return GetMonInfo(GetFirstLiveMon(), species, shiny, female);
 }
 
-// "Capable" for mount selection, matching the field-move gate: the mon knows
-// the move, or (with no-teach HMs) could learn it.
-static bool32 MonCanUseFieldHm(struct Pokemon *mon, u16 move)
-{
-    u32 speciesOrEgg = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
-
-    if (speciesOrEgg == SPECIES_NONE || speciesOrEgg == SPECIES_EGG)
-        return FALSE;
-    if (MonKnowsMove(mon, move))
-        return TRUE;
-#if QOL_FIELD_MOVES_NO_TEACH
-    if (CanLearnTeachableMove(speciesOrEgg, move))
-        return TRUE;
-#endif
-    return FALSE;
-}
-
 // The mon that follows the player, or NULL when followers are off. Checks the
 // follower SETTING, not the live object: on map load the surf blob is created
 // before UpdateFollowingPokemon respawns the object, and the mount must not
@@ -2705,13 +2688,13 @@ u16 GetOverworldGraphicsIdForMon(struct Pokemon *mon)
 
 // Mount pick order (both surf and flight): the ACTIVE follower first if it is
 // capable, then the first capable party mon by slot order.
-static u16 GetMountGraphicsId(u16 move, bool32 checkIndoorSize)
+static u16 GetMountGraphicsId(enum FieldMove fieldMove, bool32 checkIndoorSize)
 {
     u32 i;
     u16 gfxId;
     struct Pokemon *follower = GetActiveFollowerMon();
 
-    if (follower != NULL && MonCanUseFieldHm(follower, move))
+    if (follower != NULL && FieldMove_MonCanUse(follower, fieldMove))
     {
         gfxId = GetMountGraphicsIdForMon(follower, checkIndoorSize);
         if (gfxId != OBJ_EVENT_GFX_SPECIES(NONE))
@@ -2721,7 +2704,7 @@ static u16 GetMountGraphicsId(u16 move, bool32 checkIndoorSize)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
 
-        if (mon == follower || !MonCanUseFieldHm(mon, move))
+        if (mon == follower || !FieldMove_MonCanUse(mon, fieldMove))
             continue;
         gfxId = GetMountGraphicsIdForMon(mon, checkIndoorSize);
         if (gfxId != OBJ_EVENT_GFX_SPECIES(NONE))
@@ -2730,15 +2713,15 @@ static u16 GetMountGraphicsId(u16 move, bool32 checkIndoorSize)
     return OBJ_EVENT_GFX_SPECIES(NONE);
 }
 
-// OW gfx id for the surf mount. Follower rides first, else the first capable
-// party mon. Returns OBJ_EVENT_GFX_SPECIES(NONE) when the generic surf blob
-// should be used instead: no capable mon, no usable OW gfx, or oversized gfx
-// indoors (same rule as the follower system).
-u16 GetSurfMountGraphicsId(void)
+// A deliberate Surf selects its own rider. After a reload there is no chosen
+// slot, so keep the engine's follower-first fallback without persisting it.
+u16 GetSurfMountGraphicsId(u8 partyId)
 {
     if (!OW_POKEMON_OBJECT_EVENTS || !OW_SURF_USES_MON_SPRITE)
         return OBJ_EVENT_GFX_SPECIES(NONE);
-    return GetMountGraphicsId(MOVE_SURF, TRUE);
+    if (partyId < PARTY_SIZE)
+        return GetMountGraphicsIdForMon(&gParties[B_TRAINER_PLAYER][partyId], TRUE);
+    return GetMountGraphicsId(FIELD_MOVE_SURF, TRUE);
 }
 
 // Graphics for the Fly field-move animation: follower rides first, else the
@@ -2746,7 +2729,7 @@ u16 GetSurfMountGraphicsId(void)
 // Falls back to Flygon when nobody can carry the player.
 u16 GetFlightMountGraphicsId(void)
 {
-    u16 gfxId = GetMountGraphicsId(MOVE_FLY, FALSE);
+    u16 gfxId = GetMountGraphicsId(FIELD_MOVE_FLY, FALSE);
 
     if (gfxId != OBJ_EVENT_GFX_SPECIES(NONE))
         return gfxId;

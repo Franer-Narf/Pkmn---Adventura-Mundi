@@ -586,8 +586,8 @@ RULES = [
              r"(can't|cannot|can not|won't|unable to) (easily )?(forget|be forgotten|erase|delete)[^.!?]{0,20}(those|HM|hidden) moves",
              r"(HM|hidden) moves?[^.!?]{0,30}(can't|cannot|can not|won't) be (forgotten|erased|deleted)",
          ], scope=r"\bHMs?\b|HIDDEN MACHINE|hidden move")),
-    Rule("field move must be known", "QOL_FIELD_MOVES_NO_TEACH", lambda c: c.value("QOL_FIELD_MOVES_NO_TEACH"),
-         "a party POKéMON that can learn an HM move may use it untaught", "only a POKéMON that knows the move can use it",
+    Rule("field move must be known", "Independent field abilities", lambda c: True,
+         "a compatible party POKéMON may use its field ability untaught", "only a POKéMON that knows the move can use it",
          text_rule("field move must be known", [
              r"must know the move (CUT|FLASH|SURF|STRENGTH|ROCK SMASH|WATERFALL|DIVE|FLY) to use it",
          ])),
@@ -612,7 +612,6 @@ CLEARED = [
      "Johto's day and night overworld POKéMON (FLAG_DAY_POKEMON) keep the 'only at night' hints partly true"),
     ("OW_RUNNING_INDOORS", "running works indoors", "no line forbids it"),
     ("P_FRIENDSHIP_EVO_THRESHOLD", "friendship evolutions happen at a set level", "no friendship hint remains"),
-    ("QOL_FIELD_MOVES_ITEM_GATE", "a tool item or the badge unlocks a field move", "a badge still allows its move"),
 ]
 
 

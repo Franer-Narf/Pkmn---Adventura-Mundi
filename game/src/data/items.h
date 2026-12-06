@@ -16071,7 +16071,6 @@ const struct ItemInfo gItemsInfo[] =
     },
 #endif // POKEVIAL_FEATURE
 
-#if QOL_FIELD_MOVES_ITEM_GATE
     [ITEM_CUT_TOOL] =
     {
         .name = ITEM_NAME("Cut Tool"),
@@ -16167,7 +16166,6 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_SecretKey,
         .iconPalette = gItemIconPalette_SecretKey,
     },
-#endif // QOL_FIELD_MOVES_ITEM_GATE
 };
 
 #undef ITEM_NAME

@@ -22,8 +22,6 @@ local priorSave = os.getenv("PW_WATER_OWN_SAVE") == "1"
 local CONTEXT_RUNNING = 0
 local PARTY_SIZE = 6
 local SPECIES_LAPRAS = 131
-local MOVE_SURF, MOVE_WATERFALL, MOVE_DIVE = 57, 127, 291
-local TOOLS = { 876, 879, 880 } -- ITEM_SURF_TOOL, ITEM_WATERFALL_TOOL, ITEM_DIVE_TOOL
 local AVATAR_SURFING, AVATAR_UNDERWATER = 1 << 3, 1 << 4
 local OBJ_EVENT_ID_FOLLOWER = 0xFE
 local VAR_REPEL_STEP_COUNT = 0x4021
@@ -167,8 +165,16 @@ F.run(function()
   for offset = 0, S.Pokemon.size * PARTY_SIZE - 4, 4 do F.w32(S.gParties + offset, 0) end
   F.w8(S.gPartiesCount, 0)
   F.w8(F.sb2() + 0x14, (F.r8(F.sb2() + 0x14) & ~7) | 3)
-  F.check("a Lapras leads", createMon(SPECIES_LAPRAS, 100, { MOVE_SURF, MOVE_WATERFALL, MOVE_DIVE }) == 1)
-  for _, id in ipairs(TOOLS) do addItem(id, 1) end
+  F.check("a Lapras with no learned field moves leads", createMon(SPECIES_LAPRAS, 100, {33, 45, 98, 129}) == 1)
+  -- Original regional badges, no field tool or HM is supplied.
+  for offset = 0, 7 do
+    for _, first in ipairs({0x94F, 0xA4B}) do
+      local id = first + offset
+      local addr = F.sb1() + S.SaveBlock1.flags + id // 8
+      F.w8(addr, F.r8(addr) | (1 << (id % 8)))
+    end
+  end
+  F.w8(F.sb3() + S.SaveBlock3.johtoFlags + 0x3F8 // 8, 255)
   F.w16(F.sb1() + S.SaveBlock1.vars + (VAR_REPEL_STEP_COUNT - 0x4000) * 2, 9999)
 
   case("surf cycles", function()

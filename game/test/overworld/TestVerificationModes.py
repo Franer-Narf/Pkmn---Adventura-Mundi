@@ -8,8 +8,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-FLAGS = ('POKEVIAL_FEATURE', 'QOL_FIELD_MOVES_ITEM_GATE', 'PW_GRAPHICAL_START_MENU')
-HEADERS = ('pokevial.h', 'qol_field_moves.h', 'start_menu.h')
+FLAGS = ('POKEVIAL_FEATURE', 'PW_GRAPHICAL_START_MENU')
+HEADERS = ('pokevial.h', 'start_menu.h')
 
 
 def main():
@@ -76,7 +76,7 @@ note('loss', region=region, beat=beat)
         expected = {
             'build': ['build'],
             'smoke': ['build', 'bootstrap', 'bind', 'lua'],
-            'full': ['build', 'bootstrap', 'bind', 'lua', 'boundary', 'loss', 'loss', 'loss', 'host', 'abi', 'palette', 'build', 'build', 'build', 'build'],
+            'full': ['build', 'bootstrap', 'bind', 'lua', 'boundary', 'loss', 'loss', 'loss', 'host', 'abi', 'palette', 'build', 'build', 'build'],
         }
         env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ['PATH'], TEST='1', RELEASE='1', GAME_VERSION='FIRERED', MAKEFLAGS='-e', CFLAGS='bad', PW_SAVE='personal.sav')
         for mode in ('build', 'smoke', 'full'):

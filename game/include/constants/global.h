@@ -49,7 +49,6 @@
 #include "config/overworld.h"
 #include "config/pokemon.h"
 #include "config/pokevial.h"
-#include "config/qol_field_moves.h"
 #include "config/start_menu.h"
 #include "config/summary_screen.h"
 #include "config/swsh_item_menu.h"

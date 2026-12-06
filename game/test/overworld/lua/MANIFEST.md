@@ -5133,3 +5133,11 @@ diagonal fog by day 104 and night 42 (an unfogged dark tile); with the fix the w
 ### `BoxRibbonTitles.lua`
 
 Opens the Viridian, Violet, and Oldale Pokémon Center PCs and uses Withdraw → Summary to clear and equip a boxed Pokémon's earned Champion title. Checks the boxed record, party lead, and Hoenn PokéNav and Match Call flags in each region.
+
+
+### AdventuraFieldAbilities (5.4)
+The real party submenu exposes all 18 compatible actions for Smeargle, six ordinary actions,
+and a nine-row scrolling window. The optional modes exercise a new file, Rock Climb on two
+temporary map tiles, Defog in Lavaridge Gym, Dig out of Rusturf Tunnel, Teleport with an untaught
+Abra, Sweet Scent in wild grass and Secret Power at the Route 118 cave. The default own-save case
+also uses both HP transfers and saves before Continue. See `docs/personal-edition/BUILD.md`.

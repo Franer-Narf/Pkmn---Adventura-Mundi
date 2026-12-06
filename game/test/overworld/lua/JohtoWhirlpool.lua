@@ -36,9 +36,6 @@ local VAR_REPEL_STEP_COUNT = 0x4021
 local REGION_VARS_START = 0xA000
 local VAR_BLACKTHORN_CITY_STATE = 0xA080 + 0x2B        -- VAR_JOHTO_SLICE(0x2B)
 
--- ITEM_POKEVIAL=874, then CUT_TOOL, SURF_TOOL. Give-item spinner min=1 so
--- spin(h,t,o) yields 1+100h+10t+o; 876 = 1+800+70+5.
-local ITEM_SURF_TOOL = 876
 local PLAYER_AVATAR_FLAG_SURFING = 1 << 3
 local OBJ_EVENT_MON = 1 << 14
 local ID_PLAYER, ID_FOLLOWER = 255, 254
@@ -282,15 +279,6 @@ local function tapDown(n)
   for _ = 1, n do F.press("Down", 3); F.idle(16) end
 end
 
-local function giveSurfTool()
-  F.dbg(); F.idle(60)
-  tapDown(3); F.press("A", 3); F.idle(60)               -- root row 3 = Give X…
-  F.press("A", 3); F.idle(60)                           -- row 0 = Give item XYZ…
-  F.spin(8, 7, 5)                                      -- 1+800+70+5 = 876
-  F.press("A", 2); F.idle(60)
-  F.bOut(4); F.idle(60)
-end
-
 local function giveLapras()
   F.dbg(); F.idle(60)
   tapDown(3); F.press("A", 3); F.idle(60)               -- Give X…
@@ -303,26 +291,20 @@ end
 
 -- ---- main ------------------------------------------------------------------------------------
 F.run(function()
-  if not F.boot(100) then F.check("boot", false); F.finish(); return end
+  if not F.boot() then F.check("boot", false); F.finish(); return end
   if crash("post_boot") then F.check("boot survived", false); F.finish(); return end
 
-  -- Party + Surf tool at the hub, where a missed debug press only walks the crest.
+  -- Discard the special egg on this disposable fixture. Lapras is the only test user.
+  for offset = 0, 6 * S.Pokemon.size - 4, 4 do F.w32(S.gParties + offset, 0) end
+  F.w8(S.gPartiesCount, 0)
   giveLapras()
+  sb1FlagSet(0x948, true) -- enable the ordinary party icon in a fresh file
   local nParty = F.r8(S.gPartiesCount)
-  F.check("Lapras reached the party (QOL_FIELD_MOVES_NO_TEACH can then Surf)",
+  F.check("Lapras reached the party (Surf and Whirlpool compatible)",
     nParty >= 1, "gPartiesCount=" .. nParty)
   if nParty < 1 then F.shot("no_party"); F.finish(); return end
 
-  local toolSlot = -1
-  for _ = 1, 3 do
-    giveSurfTool()
-    toolSlot = F.keyItemSlot(ITEM_SURF_TOOL)
-    if toolSlot >= 0 then break end
-    F.bOut(6); F.idle(60)
-  end
-  F.check("ITEM_SURF_TOOL is in KEY ITEMS (unlocks Surf without Fog Badge)",
-    toolSlot >= 0, "slot=" .. tostring(toolSlot))
-  if toolSlot < 0 then F.shot("no_surf_tool"); F.finish(); return end
+  johtoFlagSet(FLAG_JOHTO_BASE + 0x3F8 + 3, true) -- Fog Badge for the approach by Surf
 
   -- Hide the story NPCs BEFORE the warp -- object visibility is sampled at map load.
   johtoFlagSet(FLAG_HIDE_DRAGONS_DEN_CAVERN_CLAIR, true)
@@ -430,7 +412,8 @@ F.run(function()
   F.idle(20)
   xBefore, yBefore = F.pos()
   F.press("A", 2)
-  for i = 1, 12 do
+  for i = 1, 32 do
+    if i % 2 == 0 then F.press("A", 2) end
     F.idle(20)
     if crash("slide_" .. i) then break end
     local x, y = F.pos()
@@ -472,8 +455,14 @@ F.run(function()
     F.face("Down")
     F.idle(20)
     local a0x, a0y = F.pos()
-    F.press("A", 2)
-    for i = 1, 12 do
+    F.press("Start", 2); F.idle(60)
+    if F.selectStartIcon(1) then F.press("A", 2); F.idle(60) end
+    if F.cb2() == S.CB2_UpdatePartyMenu then F.press("A", 2); F.idle(45) end
+    local selected = F.taskLive(S.Task_HandleSelectionMenuInput) and F.selectPartyAction(46)
+    F.check("select Whirlpool from Lapras's party submenu", selected)
+    if selected then F.press("A", 2) end
+    for i = 1, 32 do
+      if i % 2 == 0 then F.press("A", 2) end
       F.idle(20)
       if crash("wp2_slide_" .. i) then break end
       local x, y = F.pos()

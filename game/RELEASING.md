@@ -53,8 +53,7 @@ Every required check must pass:
    selected loss and stop beat, prove recovery or scripted continuation, and disable retries.
 5. The complete battle-engine suite from `make check` in its isolated TEST configuration.
 6. The palette-sidecar dependency regression and target save-layout probe.
-7. Separate compile checks with `POKEVIAL_FEATURE`, `QOL_FIELD_MOVES_ITEM_GATE`, and
-   `PW_GRAPHICAL_START_MENU` set to `FALSE`, one at a time.
+7. Separate compile checks with `POKEVIAL_FEATURE` and `PW_GRAPHICAL_START_MENU` set to `FALSE`, one at a time.
 
 Full is broad debug-assisted regression coverage. Add complete-campaign, postgame, natural-team,
 or travel-route checks when the changes warrant them. It does not claim those checks ran by
