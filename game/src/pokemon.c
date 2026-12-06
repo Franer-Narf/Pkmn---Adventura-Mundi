@@ -6579,6 +6579,15 @@ bool32 IsSpeciesEnabled(enum Species species)
     return gSpeciesInfo[species].baseHP > 0 || species == SPECIES_EGG;
 }
 
+enum Species GetValidBattlePartySpecies(struct Pokemon *mon)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+
+    if (species > SPECIES_NONE && species < NUM_SPECIES && species != SPECIES_EGG && IsSpeciesEnabled(species))
+        return species;
+    return SPECIES_NONE;
+}
+
 void TryToSetBattleFormChangeMoves(struct Pokemon *mon, enum FormChanges method)
 {
     int i, j;

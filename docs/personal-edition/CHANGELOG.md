@@ -1,3 +1,7 @@
+## 2026-12-06 — escalado de Pokémon salvajes 4.3
+
+Los encuentros ordinarios ajustan su nivel a la media válida del equipo y a los límites por etapa evolutiva. El 2 % corresponde a la referencia ajustada. Las demás alternativas reciben pesos proporcionales hasta veinte niveles de diferencia. Los encuentros visibles, enjambres y búsquedas DexNav conservan su nivel al comenzar el combate. Se mantienen las tablas de especies, los filtros compatibles y los niveles especiales.
+
 ## 2026-12-06 — dificultad única y escalado 4.2
 
 Los entrenadores de combates abiertos sortean una vez los niveles de cada rival alrededor del Pokémon de mayor nivel del equipo. Los formatos fijos, los equipos de revancha, la IA y el guardado propio conservan sus reglas. Se reservó la opción antigua y se redujo el espacio ocupado por las tablas de entrenadores. Se corrigió el recuento documental de 4.1 a 17/17 casos C y 32/32 aserciones Lua.

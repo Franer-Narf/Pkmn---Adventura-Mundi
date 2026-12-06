@@ -38,7 +38,7 @@ RF-02 (Arceus), RF-03 (tres campañas), RF-04 (equipo global) y RF-19 (tres regi
 |---|---|
 | 4.1 Reparto de experiencia y multiplicadores | Completada en validación dirigida. Evidencia en `BUILD.md` y `TEST_PLAN.md`. |
 | 4.2 Dificultad única y escalado de entrenadores | Completada en validación dirigida. Evidencia en `BUILD.md` y `TEST_PLAN.md`. |
-| 4.3 Escalado de Pokémon salvajes | Pendiente de autorización. |
+| 4.3 Escalado de Pokémon salvajes | Completada en validación dirigida de RF-21. Distribución aprobada en `DECISIONS.md` y evidencias en `TEST_PLAN.md`. |
 | 4.4 MT reutilizables | Pendiente de autorización. |
 | 4.5 Buscapelea y revanchas ilimitadas | Pendiente de autorización. |
 | 4.6 Regresión dirigida y cierre | Pendiente de autorización. |

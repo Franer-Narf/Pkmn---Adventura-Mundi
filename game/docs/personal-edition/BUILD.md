@@ -1,3 +1,61 @@
+## 4.3 — escalado de Pokémon salvajes, 2026-12-06
+
+Base local y remota `ac03b82a16250fd9cb6b881e44afeecc4ae2b300` (`adventura-4.2-stable`). Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron herramientas, objetos, emulador y fixtures. La compilación de fuentes registró advertencias conocidas de scripts sin cambios. Evidencias locales en `game/.cache/phase4-3/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `6505a3b2e8114e8134e09384af3555f30d1bb4f9edb50123d4e892b37745b128` |
+| ELF | `bafb55d0acbf9d7f2798ac9da16ff73793de1d3bb23de3885b015cb68e2b368c` |
+| Mapa | `681ad6fcd4ba01a68ac387fc16331cb5dc935de585f1cf7cd04271b627d47df6` |
+
+| Memoria | 4.2 | 4.3 | Variación en el mismo entorno |
+|---|---:|---:|---:|
+| ROM enlazada | 23.144.544 B | 23.145.408 B | +864 B |
+| EWRAM | 239.480 B | 239.480 B | 0 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+El archivo ROM permanece rellenado a 32 MiB. `arm-none-eabi-nm -S` mide la selección de nivel DexNav en 264 B frente a 412 B en 4.2, un ahorro local de **148 B**. El cálculo nuevo recorre hasta seis integrantes y consulta las relaciones de evolución existentes. La primera consulta puede inicializar la caché existente de preevoluciones. La ponderación calcula dos sumas por lado y convierte el índice sorteado directamente en distancia. Consume un sorteo uniforme para la referencia y un segundo para las alternativas cuando corresponde, con reintentos de rechazo de probabilidad inferior al 0,15 % por extracción. La ruta de intervalo unitario prescinde de RNG. El cálculo carece de tablas de probabilidades, asignaciones propias de heap y campos persistentes. Se conserva v16/AMND, incluidos tamaños, offsets, slots y `teams[3]`.
+
+En las muestras Lua se observaron hasta 14.284 B de payload de heap y 20 sprites en campo, y 97.876 B y 13 sprites al comenzar combate. Las pruebas dirigidas no miden máximos dinámicos globales ni ciclos de CPU. Campañas completas y suite general de combate pendientes.
+
+Desde `game/` en el entorno preparado:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+mkdir -p .cache
+work=$(mktemp -d .cache/phase4-3-run.XXXXXX)
+make check -j4 TESTS=test/battle/wild_scaling.c \
+  TEST_SRCS="test/battle/wild_scaling.c test/battle/trainer_scaling.c test/battle/exp.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+for filter in trainer_scaling exp; do
+  cp pokemonworld-test-headless.elf "$work/$filter.elf"
+  tools/patchelf/patchelf "$work/$filter.elf" gTestRunnerArgv "test/battle/$filter.c\0"
+  tools/mgba-rom-test-hydra/mgba-rom-test-hydra /workspace/.adventura-tools/mgba-rom-test \
+    arm-none-eabi-objcopy "$work/$filter.elf"
+done
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/bundle"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/bundle" --out "$work/runs" "$@"
+}
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+for mode in grass cave surf fishing owe swarm dexnav legendary; do
+  run_lua --case-name "WildScaling-$mode" --env "PW_WILD_CASE=$mode" \
+    test/overworld/lua/AdventuraWildScaling.lua pokemonworld.gba "$fixture"
+done
+run_lua test/overworld/lua/HoennStarter.lua
+run_lua test/overworld/lua/AdventuraTrainerScaling.lua pokemonworld.gba "$fixture"
+run_lua --case-name AdventuraExperienceFresh test/overworld/lua/AdventuraExperience.lua
+run_lua --case-name AdventuraExperienceContinue --env PW_EXP_PRIOR_SAVE=1 \
+  test/overworld/lua/AdventuraExperience.lua pokemonworld.gba "$fixture"
+python3 test/overworld/SavePatch.py --check
+python3 tools/verify_arceus_exclusion.py
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map "$fixture"
+```
+
+Pasaron los cuatro casos C de 4.3, los cuatro de entrenadores y los dieciséis de EXP. Lua verificó **62/62** aserciones nuevas de RF-21 y **147/147** de regresión, con `VERDICT`, `case-result` y códigos 0. El guardado y la exclusión de Arceus 18/18 pasaron sus comprobaciones. La fixture conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. Los intentos de ajuste de las pruebas quedan fuera del recuento final.
+
 ## 4.2 — dificultad y escalado de entrenadores, 2026-12-06
 
 Base local y remota `632b74ec674bc335c07092110e3d91be7f8a28a7` (`adventura-4.1-stable`). GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5, Debian 13 de Codex Cloud y mGBA 0.11.0 con su parche Lua. Build incremental `make modern -j8`, código 0, con objetos y herramientas reutilizados. Logs de compilación y casos bajo `game/.cache/phase4-2/`.

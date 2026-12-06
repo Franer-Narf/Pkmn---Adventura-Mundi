@@ -49,6 +49,7 @@
 #include "text.h"
 #include "text_window.h"
 #include "wild_encounter.h"
+#include "wild_scaling.h"
 #include "window.h"
 #include "constants/species.h"
 #include "constants/maps.h"
@@ -149,7 +150,6 @@ static u16 DexNavGenerateHeldItem(enum Species species, u8 searchLevel);
 static u8 DexNavGetAbilityNum(enum Species species, u8 searchLevel);
 static u8 DexNavGeneratePotential(u8 searchLevel);
 static u8 DexNavTryGenerateMonLevel(enum Species species, enum EncounterType environment);
-static u8 GetEncounterLevelFromMapData(enum Species species, enum EncounterType environment);
 static void CreateDexNavWildMon(enum Species species, u8 potential, u8 level, u8 abilityNum, enum Item item, enum Move *moves);
 static u8 GetPlayerDistance(s16 x, s16 y);
 static u8 DexNavPickTile(enum EncounterType environment, u8 xSize, u8 ySize, bool8 smallScan);
@@ -1244,25 +1244,6 @@ static void CreateDexNavWildMon(enum Species species, u8 potential, u8 level, u8
     CalculateMonStats(mon);
 }
 
-// gets a random level of the species based on map data.
-//if it was a hidden encounter, updates the environment it is to be found from the wildheader encounterRate
-static u8 DexNavTryGenerateMonLevel(enum Species species, enum EncounterType environment)
-{
-    u8 levelBase = GetEncounterLevelFromMapData(species, environment);
-    u8 levelBonus = gSaveBlock3Ptr->dexNavChain / 5;
-
-    if (levelBase == MON_LEVEL_NONEXISTENT)
-        return MON_LEVEL_NONEXISTENT;   //species not found in the area
-
-    if (Random() % 100 < 4)
-        levelBonus += 10; //4% chance of having a +10 level
-
-    if (levelBase + levelBonus > MAX_LEVEL)
-        return MAX_LEVEL;
-    else
-        return levelBase + levelBonus;
-}
-
 static void DexNavGenerateMoveset(enum Species species, u8 searchLevel, u8 encounterLevel, u16 *moveDst)
 {
     bool8 genMove = FALSE;
@@ -1507,81 +1488,58 @@ static u8 DexNavGeneratePotential(u8 searchLevel)
     return 0;   // No potential
 }
 
-static u8 GetEncounterLevelFromMapData(enum Species species, enum EncounterType environment)
+// Verify that the species is available to search here before rolling its level.
+static u8 DexNavTryGenerateMonLevel(enum Species species, enum EncounterType environment)
 {
     u32 headerId = GetCurrentMapWildMonHeaderId();
-    enum TimeOfDay timeOfDay;
-    u8 min = MAX_LEVEL;
-    u8 max = 0;
-    u8 i;
+    const struct WildPokemonInfo *info;
+    u32 slots;
+    u8 lowest = MAX_LEVEL;
+    u8 highest = 0;
 
     if (headerId == HEADER_NONE)
         return MON_LEVEL_NONEXISTENT;
 
     switch (environment)
     {
-    case ENCOUNTER_TYPE_LAND:    // grass
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-        const struct WildPokemonInfo *landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
-
-        if (landMonsInfo == NULL)
-            return MON_LEVEL_NONEXISTENT; //Hidden Pokémon should only appear on walkable tiles or surf tiles
-
-        for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
-        {
-            if (landMonsInfo->wildPokemon[i].species == species)
-            {
-                min = (min < landMonsInfo->wildPokemon[i].minLevel) ? min : landMonsInfo->wildPokemon[i].minLevel;
-                max = (max > landMonsInfo->wildPokemon[i].maxLevel) ? max : landMonsInfo->wildPokemon[i].maxLevel;
-            }
-        }
+    case ENCOUNTER_TYPE_LAND:
+        info = gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND)].landMonsInfo;
+        slots = NUM_LAND_MONS_ENCOUNTER_SLOTS;
         break;
-    case ENCOUNTER_TYPE_WATER:    //water
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
-        const struct WildPokemonInfo *waterMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
-
-        if (waterMonsInfo == NULL)
-            return MON_LEVEL_NONEXISTENT; //Hidden Pokémon should only appear on walkable tiles or surf tiles
-
-        for (i = 0; i < NUM_WATER_MONS_ENCOUNTER_SLOTS; i++)
-        {
-            if (waterMonsInfo->wildPokemon[i].species == species)
-            {
-                min = (min < waterMonsInfo->wildPokemon[i].minLevel) ? min : waterMonsInfo->wildPokemon[i].minLevel;
-                max = (max > waterMonsInfo->wildPokemon[i].maxLevel) ? max : waterMonsInfo->wildPokemon[i].maxLevel;
-            }
-        }
+    case ENCOUNTER_TYPE_WATER:
+        info = gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER)].waterMonsInfo;
+        slots = NUM_WATER_MONS_ENCOUNTER_SLOTS;
         break;
     case ENCOUNTER_TYPE_HIDDEN:
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
-        const struct WildPokemonInfo *hiddenMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].hiddenMonsInfo;
-
-        if (hiddenMonsInfo == NULL)
-            return MON_LEVEL_NONEXISTENT;
-
-        for (i = 0; i < NUM_HIDDEN_MONS_ENCOUNTER_SLOTS; i++)
-        {
-            if (hiddenMonsInfo->wildPokemon[i].species == species)
-            {
-                min = (min < hiddenMonsInfo->wildPokemon[i].minLevel) ? min : hiddenMonsInfo->wildPokemon[i].minLevel;
-                max = (max > hiddenMonsInfo->wildPokemon[i].maxLevel) ? max : hiddenMonsInfo->wildPokemon[i].maxLevel;
-            }
-        }
-
-        // use encounter rate to signify is hidden Pokémon are on land or in water
-        if (hiddenMonsInfo->encounterRate == 1)
-            sDexNavSearchDataPtr->environment = ENCOUNTER_TYPE_WATER;
-        else
-            sDexNavSearchDataPtr->environment = ENCOUNTER_TYPE_LAND;
+        info = gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN)].hiddenMonsInfo;
+        slots = NUM_HIDDEN_MONS_ENCOUNTER_SLOTS;
+        if (info != NULL)
+            sDexNavSearchDataPtr->environment = info->encounterRate == 1 ? ENCOUNTER_TYPE_WATER : ENCOUNTER_TYPE_LAND;
         break;
     default:
         return MON_LEVEL_NONEXISTENT;
     }
 
-    if (max == 0)
+    if (info == NULL)
         return MON_LEVEL_NONEXISTENT;
 
-    return RandomUniform(RNG_DEXNAV_ENCOUNTER_LEVEL, min, max);
+    u32 reference = GetWildLevelReference();
+    for (u32 slot = 0; slot < slots; slot++)
+    {
+        const struct WildPokemon *wild = &info->wildPokemon[slot];
+        if (wild->species == species)
+        {
+            if (reference != 0)
+                return RollScaledWildLevel(species, reference);
+
+            lowest = min(lowest, wild->minLevel);
+            highest = max(highest, wild->maxLevel);
+        }
+    }
+
+    if (highest == 0)
+        return MON_LEVEL_NONEXISTENT;
+    return RandomUniform(RNG_DEXNAV_ENCOUNTER_LEVEL, lowest, highest);
 }
 
 

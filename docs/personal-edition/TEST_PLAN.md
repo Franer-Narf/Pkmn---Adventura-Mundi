@@ -1,3 +1,11 @@
+## 4.3 — nivel de Pokémon salvajes y RF-21, 2026-12-06
+
+- **C 4/4 de RF-21.** Media redondeada y exclusiones del equipo, 19 especies o formas muestreadas para cada referencia de 1 a 100, tablas de nivel completas y truncadas, alternativa de nivel único, porcentajes de especie, fallback de mapas, rutas de instalación, Repelente y Señuelo. El ensayo usa cuatro escenarios de 24.000 sorteos con semillas fijas. Evalúa cada frecuencia frente a la esperanza, con tolerancia de seis veces la raíz de la esperanza más margen de redondeo. La causa matemática de la exactitud es el sorteo uniforme por rechazo, independientemente de las tolerancias empíricas.
+- **Lua 62/62 de RF-21.** Hierba 7/7, cueva 7/7, Surf 8/8, pesca 7/7, visible con Repelente 9/9, enjambre visible 10/10, DexNav 8/8 y Rayquaza 6/6. Se observaron niveles efectivos en combates reales. Las fixtures preparan el equipo, mapa, posición y datos del enjambre. Los niveles se generan en el motor y se leen al aparecer y al comenzar el combate. La captura del HUD de DexNav muestra a Zigzagoon de nivel 12 y el combate registra nivel 12.
+- **Regresiones dirigidas.** C escalado de entrenadores 4/4 y EXP 16/16. Lua entrenadores 70/70, rescate inicial de Abedul a nivel 2 y nuevo guardado/Continue 45/45, EXP nueva 16/16 y desde partida propia anterior con Save/Continue 16/16. Arceus y sus 17 formas siguen deshabilitados en la ROM de juego. Validación de guardado y hashes en `BUILD.md`.
+
+Los casos de C y Lua tienen código de salida 0. Se verificaron `VERDICT` y `case-result` en cada ejecución Lua aceptada. Golpe Roca, Safari, Parque Nacional, Feebas específico y las rutas salvajes especiales del Frente se inspeccionaron estáticamente. Siguen pendientes las campañas completas, la suite general de combate y los máximos dinámicos globales.
+
 ## 4.2 — dificultad única y niveles de entrenadores, 2026-12-06
 
 - **C 4/4** específicos. Se probaron 512 muestras para cada N de 1–100 y 3.072 pares consecutivos a N=50, con semillas fijas. Los extremos se alcanzaron en cada intervalo y las 225 combinaciones ordenadas de 43–57 aparecieron. También se probaron equipo, PC, huevo y huecos, mayor nivel debilitado, referencia cero, reducción de una especie evolucionada, conservación de MT e ítem, sustitución de un movimiento por nivel y recálculo de PS.

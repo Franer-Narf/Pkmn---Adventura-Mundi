@@ -1,3 +1,16 @@
+## 4.3 — RF-21 escalado de Pokémon salvajes, 2026-12-06
+
+| Criterio | Evidencia dirigida |
+|---|---|
+| RF-21.a Límites por etapa, rama y forma | Prueba C de las cinco categorías, ramas de Eevee y Nincada, bebé, línea de Alola, tótem, mega y Unown. Se reutilizan las evoluciones y la caché de preevoluciones de especies habilitadas. `EVO_NONE` identifica parentesco para cría. Una forma cosmética, temporal o marcada solo para cría sin etapa propia usa la etapa de su forma habitual. Las formas regionales con rama propia usan sus vínculos. |
+| RF-21.b Media y referencia ajustada | C con tamaños de equipo distintos, inclusión del debilitado, redondeo de 25,5 a 26, huevos, huecos, especies inválidas y ausencia de equipo válido. Lua usa miembros de nivel 30 y 60, con el de 60 debilitado. El PC queda fuera de la lectura. |
+| RF-21.c Distribución | C con 24.000 sorteos por escenario y semillas fijas. El 2 % se reserva a la referencia y el 98 % se reparte entre los niveles válidos con peso 3 hasta ±9 y 2 de ±10 a ±20. Se comprobaron los dos extremos, el intervalo completo, los límites parciales y el caso de un solo nivel. |
+| RF-21.d Métodos y continuidad | Combates en hierba de Ruta 101, Cueva Granito, Surf y Supercaña de Ruta 104. El visible de Ruta 101, el Nuzleaf del enjambre de Ruta 114 y Zigzagoon del DexNav conservaron el nivel hasta el combate. Nuzleaf mantuvo sus cuatro movimientos. Se conservan tablas, elección de casilla, hábitats, pesos y filtros. |
+
+Las rutas ordinarias eligen especie antes que nivel. Se mantienen los efectos de Señuelo sobre frecuencia y casilla, las habilidades que favorecen tipos, las ventajas de búsqueda de DexNav y la cadena de pesca. Presión, Entusiasmo y Espíritu Vital dejan de alterar el nivel ordinario. La cadena DexNav y su bonificación aleatoria de +10 dejan de elevarlo. Repelente y los filtros de habilidad compatibles se aplican después de generar el nivel en las rutas que ya los usaban. Esto puede alterar las frecuencias observadas y la composición de los encuentros que llegan al combate. Las probabilidades documentadas corresponden al generador.
+
+El rescate de Abedul y Rayquaza se probaron en sus batallas originales a niveles 2 y 70. Regalos, huevos, iniciales entregados, legendarios guionizados, errantes y eventos con nivel explícito quedan en sus rutas originales. La Pirámide usa el índice de casilla para seleccionar el conjunto y la Sierpe aplica los niveles de su propia modalidad. Se conservaron ambas rutas del Frente, incluida su generación para objetos visibles. Safari, Parque Nacional, Golpe Roca y Feebas se revisaron por flujo de llamadas. Safari y Parque Nacional mantienen la generación ordinaria y sus reglas de captura y puntuación, respectivamente. La opción de Feebas visible permanece desactivada en la configuración existente.
+
 ## 4.2 — rosters, rutas y formatos de nivel, 2026-12-06
 
 Las dos fuentes `trainers.party` y `trainers_frlg.party` contienen 27 y 15 variantes `Hard`, respectivamente. Las 42 difieren de sus filas Normal en composición, equipamiento u orden y contienen estrategias originales. No hay filas jugables Easy ni Expert. Las variantes se conservaron como rosters de posliga y simulación de líder, con los mismos IDs, datos, IA, recompensas y activadores regionales. El generador emite una tabla Normal y una tabla de punteros de revancha en juego. Las tablas de test siguen usando el formato original. Se retiraron las escrituras de `VAR_DIFFICULTY` de la nueva partida, Hall de Fama, cambios de región y Battle Net. El bytecode y el ID del campo se conservan por compatibilidad.
@@ -159,10 +172,12 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 
 ## Clasificación estática y subrequisitos RF-20 a RF-37
 
+**V** indica validación dirigida posterior con alcance registrado en este documento.
+
 | ID | Subidentificadores auditados | Clase | Evidencia concreta | Dependencia, riesgo y prueba pendiente |
 |---|---|---|---|---|
 | RF-20 | RF-20.a independencia de movimientos/PP; RF-20.b trece habilidades, tabla especie/forma y excepciones; RF-20.c desbloqueo, medalla, equipo, salud, mapa y selección; RF-20.d ficha y animaciones; RF-20.e Teletransporte seguro | P | `include/config/qol_field_moves.h:6-11`, `src/field_move.c`; Treparrocas desactivado en `include/config/overworld.h:14`, Torbellino por colisión en `data/scripts/field_move_scripts.inc:513` | Falta cobertura §8. Probar cada habilidad, región y restricción argumental. |
-| RF-21 | RF-21.a límites por etapa/forma/rama; RF-21.b media ajustada y 14 % exacto; RF-21.c ±1…±20 y redistribución del 86 %; RF-21.d hábitats/métodos/exclusiones | M | `src/wild_encounter.c`, `src/dexnav.c`, `src/overworld.c` | Distribución aprobada no localizada. Pruebas estadísticas y cobertura de encuentros visibles, hierba, cuevas, Surf, pesca y DexNav. |
+| RF-21 | Límites por etapa y forma, media ajustada, 2 % en la referencia y 98 % proporcional hasta ±20 | V | `src/wild_scaling.c`, `src/wild_encounter.c`, `src/wild_encounter_ow.c`, `src/dexnav.c` | Validación dirigida de 4.3. Ver tabla de evidencias y límites al comienzo de este documento. |
 | RF-22 | RF-22.a acariciar/alimentar/consultar/reaccionar; RF-22.b bayas y amistad limitada; RF-22.c sin hambre/sed/deterioro no aprobado | M | `src/event_object_movement.c`, `src/berry.c`, `src/pokemon.c` son bases reutilizables | Evitar EXP de amistad ilimitada y estados persistentes innecesarios. |
 | RF-23 | RF-23.a amistad/especie/lugar/clima/hora/salud/entorno/sucesos; RF-23.b textos/animaciones sin interrupción repetitiva; RF-23.c persistencia del acompañante | M | `src/event_object_movement.c`, `src/rtc.c`, `src/field_weather.c` | Depende RF-05/28/30; presupuesto de sprites y texto. |
 | RF-24 | RF-24.a máximo seis e identidad íntegra; RF-24.b exclusividad equipo/PC/EV/crianza; RF-24.c recuperación/movimiento/comportamiento; RF-24.d venta/mudanza y plazas | M+D | `RegionalTravelSave` ya identifica Pokémon para viaje, no residentes; `src/pokemon_storage_system.c` | D-05; no reutilizar identidad sin revisar semántica y guardado. Probar transferencias sin duplicación. |
@@ -224,7 +239,7 @@ La columna «base» remite a la clasificación y evidencia de código de las tab
 | RF-18 | Texto mayoritariamente inglés | Traducción nueva sobre interfaces actuales | Fuentes, anchura, licencia y regresión textual |
 | RF-19 | Tres regiones y tablas de tres presentes | Retirar expansión futura; conservar configuración compartida | No añadir infraestructura, regresión regional |
 | RF-20 | Motor de campo parcial | Adaptar habilidades por aprendizaje, sin movimiento equipado | Medallas, mapas, excepciones, PP y submenú |
-| RF-21 | Encuentros existentes, distribución no acreditada | Conservar fórmula salvaje original v3.3; centralizar ajuste | Media, etapa, pesos, todos los métodos; simulación |
+| RF-21 | Distribución aprobada acreditada en 4.3 | Generador común con 2 % para la referencia y 98 % proporcional | Media, etapa, pesos, simulación y métodos dirigidos en `TEST_PLAN.md` |
 | RF-22 | Bayas/amistad/seguidor reutilizables | Interacciones básicas; retirar estados adicionales | Límites de amistad, texto y animaciones |
 | RF-23 | Seguidor/RTC/clima reutilizables | Reacciones genéricas; retirar lógica granular | RF-05, hora/clima y presupuesto gráfico |
 | RF-24 | Equipo activo y sprites reutilizables | Mostrar hasta seis en parcela; eliminar almacén/identidad residente | RF-11; sprites simultáneos, sin duplicación |
