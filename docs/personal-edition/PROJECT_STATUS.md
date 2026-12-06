@@ -1,3 +1,13 @@
+# Estado vigente — Fase 4 cerrada en alcance dirigido, 2026-12-06
+
+4.6 consolida RF-07, RF-08, RF-09, RF-10, RF-17, RF-21 y RF-33. Se reutilizó sin recompilar la ROM de `adventura-4.5-stable` (`5b8109cd26f18d17538d74733077991357daf29c`). El cierre consta de documentación y validación de integridad. Las pruebas dirigidas no reprodujeron ninguna regresión material y no se aplicaron correcciones funcionales.
+
+En 4.6 pasaron 9 ejecuciones Lua con **123/123 aserciones** sobre esa ROM. Se reutilizaron los **24/24 casos C y 230/230 aserciones Lua** de 4.5 y las evidencias históricas aplicables de 4.1–4.4. `TEST_PLAN.md` identifica sus candidatos y el solapamiento entre fases. Se comprobó el contrato v16/AMND, incluida la lectura de los dos slots y sus checksums tras guardar, además del maestro v3.3 y sus 32 extractos.
+
+La ROM enlazada ocupa **23.143.448 B** (−180.152 B desde el inicio de la Fase 4 en el mismo entorno). EWRAM **239.484 B** (+4 B) e IWRAM **28.204 B** (sin variación). Hashes, pruebas y límites en `BUILD.md` y `AUDIT.md`.
+
+Siguen pendientes las campañas completas, la suite general de combate y los máximos dinámicos globales. La Fase 5 y 5.1 requieren autorización individual.
+
 # Estado vigente — 4.5 completada en alcance dirigido, 2026-12-06
 
 RF-17 queda cerrado en el alcance acreditado. Buscapelea inicial cargado, recarga de 100 pasos, aceptación independiente del 50 % para entrenadores visibles y vencidos, revanchas ilimitadas en las tres regiones y solicitudes temporales. Los equipos, el escalado, la EXP, las recompensas normales y la progresión conservan sus reglas. Las tres Ligas mantienen sus secuencias originales. Las ubicaciones de campo de Lorelei y Koga y las excepciones de Liga están documentadas en `AUDIT.md`.

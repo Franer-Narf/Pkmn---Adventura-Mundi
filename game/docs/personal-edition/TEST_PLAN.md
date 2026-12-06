@@ -1,3 +1,31 @@
+## 4.6 — consolidación y regresión dirigida de la Fase 4, 2026-12-06
+
+| Subtarea | C | Lua | Procedencia de la evidencia |
+|---|---:|---:|---|
+| 4.1 | 17/17 | 32/32 | EXP 16 y objeto Repartir Exp 1. Partida nueva y Continue con 16 aserciones cada una. |
+| 4.2 | 40/40 | 147/147 | C específicos 4, control de entrenadores 20 y EXP repetida 16. Lua escalado 70 y regresiones de inicio 45 y EXP 32. |
+| 4.3 | 24/24 | 209/209 | C salvajes 4 y regresión 20. Lua salvajes 62 y 147 regresiones que incluyen los casos de 4.2. |
+| 4.4 | 8/8 | 76/76 | Casos de inventario y unicidad. Lua de enseñanza, compra y venta, PC y casino. |
+| 4.5 | 24/24 | 230/230 | C Buscapelea 4 y regresión 20 sobre el motor final. Lua Buscapelea 222 y Match Call 8 sobre la ROM final. |
+
+Se cotejaron los resúmenes C y los estados finales disponibles. Cada resultado Lua de la tabla tiene `VERDICT`, `case-result`, resultado estructurado y sello `.PASS` concordantes con el MD5 del paquete publicado para su subtarea. `NativeRunner.py` solo marca un caso como aprobado después de la salida 0 del emulador. Se excluyeron los candidatos de diagnóstico y se conservaron los totales históricos por separado. Los casos C de EXP y escalado y las reejecuciones Lua entre fases se solapan.
+
+**Ejecutado en 4.6 sobre la ROM final de 4.5.** Se reutilizaron guiones existentes. Pasaron 9 ejecuciones Lua con **123/123 aserciones**, `VERDICT`, `case-result` y código 0.
+
+| Ejecución | Aserciones | Riesgo cubierto |
+|---|---:|---|
+| WildScaling-grass, -owe, -dexnav y -legendary | 7/7, 9/9, 8/8 y 6/6 | Paso o interacción de campo, Repelente, nivel visible conservado al entrar en combate y Rayquaza. |
+| ReusableTm-teach y -storage | 18/18 y 10/10 | Entregas repetidas, enseñanza, incompatibilidad, MO, consumibles, bolsa, PC y Continue. |
+| AdventuraEggHatch | 14/14 | Eclosión original de Latios por movimiento y conservación de sus datos. |
+| AdventuraExperienceContinue | 16/16 | Guardado propio anterior, EXP real a ×1 y ×2, persistencia de la opción y exclusiones. |
+| AdventuraRegionalReturn | 35/35 | Acceso y retorno de las tres regiones, equipo y PC globales, y progreso regional tras Save/Continue. |
+
+Un intento con `GlobalTeamTravel` terminó antes de preparar el escenario porque el script antiguo espera arrancar en el hub y la partida nueva vigente arranca en Hoenn. Se conservó su `case-result` fallido y se usó `AdventuraRegionalReturn`, preparado para el inicio vigente. El intento antiguo queda fuera de las 123 aserciones.
+
+**Reutilizado o revisado por código.** En 4.6 no se reejecutaron grupos C. Se reutilizaron los resultados de entrenador y EXP del motor final de 4.5, su rechazo del Buscapelea en las Ligas y sus combates y cargas reales. Se conservaron los ensayos estadísticos de salvajes, los métodos sin cambios, la economía de MT y las modalidades de nivel fijo de sus candidatos originales. Se comparó el orden de pasos del Buscapelea y la eclosión y se comprobó la ausencia de cambios en las secuencias de Liga desde 4.4. No se reprodujeron regresiones materiales.
+
+El análisis de guardado y exclusión de Arceus consta en `BUILD.md`. Campañas completas, suite general de combate y máximos dinámicos globales pendientes.
+
 ## 4.5 — RF-17 en el candidato final, 2026-12-06
 
 - C **4/4** del Buscapelea. Recarga, saturación y transición, exclusión de las salas y pasillos de las tres Ligas, desbloqueo por medallas y última variante de Ben. La prueba Bernoulli usa 8.192 pares con semilla fija. Cada pareja esperada tiene frecuencia media de 2.048 y tolerancia de ±240, aproximadamente seis desviaciones típicas binomiales.
