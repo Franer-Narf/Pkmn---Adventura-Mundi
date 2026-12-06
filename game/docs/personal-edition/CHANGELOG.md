@@ -1,3 +1,9 @@
+## 2026-12-06 — unificación funcional de bicicletas (5.2)
+
+- La Bicicleta, la Bici Mach y la Bici Acro comparten la aceleración original Mach y las maniobras Acro mediante B y dirección. Conservan inventario, obtención, apariencias y reglas de acceso.
+- RF-06 cerrado en alcance dirigido con 5.1 y 5.2. V32-P02 acredita las bicicletas y sprites de Johto. Los submenús y las habilidades de campo siguen en sus subtareas correspondientes.
+- La compilación enlaza 960 B menos de ROM con la misma EWRAM e IWRAM. Validación dirigida de 306/306 aserciones en la ROM de 5.2 y guardado v16/AMND verificado.
+
 ## 2026-12-06 — eliminación de monturas independientes y vuelo libre (5.1)
 
 - Se retiraron el vuelo libre, su entrega opcional y sus controles, estados y efectos exclusivos. Las partidas anteriores conservan Sky Charm como objeto clave inerte y liberan sus antiguos accesos de Select al continuar.

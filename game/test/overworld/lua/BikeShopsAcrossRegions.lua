@@ -70,7 +70,8 @@ local function talk(dir, tag)
 end
 
 F.run(function()
-  if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
+  local priorSave = os.getenv("PW_BIKE_OWN_SAVE") == "1"
+  if not F.boot(not priorSave and HUB or nil, priorSave) then F.check("boot", false); F.finish(); return end
 
   F.check("rydel: warped into Rydel's Cycles", warp(MAUVILLE_BIKE_SHOP, 0, "rydel"), where())
   F.idle(30)

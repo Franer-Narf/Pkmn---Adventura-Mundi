@@ -24,20 +24,6 @@ enum PlayerSpeed
     PLAYER_SPEED_FASTEST,
 };
 
-enum {
-    BIKE_TRANS_FACE_DIRECTION,
-    BIKE_TRANS_TURNING,
-    BIKE_TRANS_MOVE,
-    BIKE_TRANS_DOWNHILL,
-    BIKE_TRANS_UPHILL
-};
-
-enum {
-    BIKE_STATE_NORMAL,
-    BIKE_STATE_TURNING,
-    BIKE_STATE_SLOPE
-};
-
 // mach bike transitions enum
 enum MachTransition
 {
@@ -56,8 +42,7 @@ enum AcroState
     ACRO_STATE_BUNNY_HOP,
     ACRO_STATE_WHEELIE_MOVING,
     ACRO_STATE_SIDE_JUMP,
-    ACRO_STATE_TURN_JUMP,
-    ACRO_STATE_SLOPE
+    ACRO_STATE_TURN_JUMP
 };
 
 // Acro bike transitions

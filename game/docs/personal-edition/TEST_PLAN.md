@@ -1,3 +1,17 @@
+## 5.2 — validación dirigida de bicicletas, 2026-12-06
+
+| Ejecución sobre 5.2 | Aserciones | Evidencia |
+|---|---:|---|
+| `AdventuraBikes` | 82/82 | Los tres objetos aceleran a 16, 8, 4 y 4 fotogramas entre casillas sucesivas, como la Mach de 5.1. Caballito fijo y en movimiento, saltos, pendientes Mach y Acro, raíles, salto lateral, frenado, gráficos, acompañante y avance de carga por casilla. |
+| `Bikes-regional` | 48/48 | Gráficos masculino y femenino y música de las tres regiones, acciones por Bolsa y Select, entrada y salida de la tienda de Goldenrod con restricción de montaje, paso real por el carril de Hoenn, guardado y Continue. |
+| `Bikes-legacy` | 3/3 | Continue de un guardado escrito por 5.1 con los tres IDs originales, equipo y atajo Mach. La bicicleta registrada hace un caballito en 5.2. |
+| `CyclingRoadAnyBike` y `CyclingRoadSaveContinue` | 10/10 y 19/19 | Entrada real de Kanto, montaje por guion, rechazo sin bicicleta o de desmontar, descenso y frenado, Save/Continue y salida por Hub Pass. |
+| `BikeShopsAcrossRegions` | 18/18 | Entrega e intercambio de Rydel y comprobación de unicidad en la tienda de Goldenrod. |
+| `SurfFromBike` y `EggHatchBike` | 53/53 y 15/15 | Transición a Surf desde bicicleta con el acompañante, y eclosión real iniciada por un paso en bici en una partida nueva. |
+| `AdventuraRegionalReturn`, `WildScaling-OWE` y `NoFreeFlight-Fresh` | 35/35, 9/9 y 14/14 | Viajes regionales y progreso, encuentro visible con Repelente y combate, juego nuevo sin Sky Charm y usos originales de Select. |
+
+Las 11 ejecuciones suman **306/306 aserciones** de 5.2. Se verificaron `VERDICT`, `case-result`, código 0 y hash del candidato. Aparte, la referencia `Bikes-baseline` y la preparación `Bikes-legacy-write` registraron **6/6 y 3/3 en 5.1**. Las pruebas estáticas incluyeron el contrato ARM del guardado y la exclusión de Arceus 18/18. Las rutas de tiempo y clima se revisaron estáticamente. Continúan pendientes las 42 suites heredadas sin clasificar, las campañas completas, la suite general de combate y los máximos dinámicos globales.
+
 ## 5.1 — regresión dirigida de exploración, 2026-12-06
 
 | Ejecución en el candidato 5.1 | Aserciones | Evidencia |

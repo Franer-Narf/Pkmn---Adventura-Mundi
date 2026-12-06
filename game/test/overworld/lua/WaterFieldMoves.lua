@@ -175,11 +175,20 @@ F.run(function()
     -- Route 32, standing on the pier edge facing the sea to the east
     if not warpToCoords(75, 5, 25, 44, "surf_cycles") then F.check("surf cycles: warp", false); return end
     F.face("Right"); F.idle(30)
+    if os.getenv("PW_SURF_FROM_BIKE") == "1" then
+      addItem(707, 1)
+      F.w16(F.sb1() + S.SaveBlock1.registeredItem, 707)
+      F.press("Select", 2); F.idle(90)
+      F.check("ride on the pier before Surf", avatar() & 6 ~= 0)
+    end
     local base
     for n = 1, 10 do
       local tag = "surf cycle " .. n
       local mounted = fieldMoveAhead(function() return surfing() and hasControl() end)
       F.check(tag .. ": Surf from the shore", mounted)
+      if n == 1 and os.getenv("PW_SURF_FROM_BIKE") == "1" then
+        F.check("Surf clears both bike flags", avatar() & 6 == 0)
+      end
       if not mounted then F.shot("surf_cycle_" .. n .. "_mount"); return end
       local off = move("Left")
       local px, py = F.pos()

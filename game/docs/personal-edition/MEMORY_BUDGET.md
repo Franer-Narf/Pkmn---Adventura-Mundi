@@ -1,3 +1,13 @@
+## Medición de 5.2 — bicicletas, 2026-12-06
+
+| Región de enlace | 5.1 | 5.2 | Delta |
+|---|---:|---:|---:|
+| ROM | 23.139.512 B | 23.138.552 B | −960 B |
+| EWRAM | 239.476 B | 239.476 B | 0 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+Se recuperaron 960 B de ROM enlazada principalmente al retirar el modelo de movimiento Standard y el avance ordinario duplicado de Acro. Permanecen los gráficos, iconos y animaciones originales. La muestra en Ruta 101 registró **16 sprites, 83 tiles OBJ y 7 paletas OBJ** antes, durante y después de los saltos sobre la rueda trasera para los tres objetos. Son mediciones del escenario indicado. Los máximos dinámicos globales quedan pendientes.
+
 ## Medición de 5.1 — campo, 2026-12-06
 
 | Región de enlace | 4.6 | 5.1 | Delta |

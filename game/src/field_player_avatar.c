@@ -1160,6 +1160,7 @@ static void PlayerAvatarTransition_MachBike(struct ObjectEvent *objEvent)
     ObjectEventTurn(objEvent, objEvent->movementDirection);
     SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_MACH_BIKE);
     BikeClearState(0, 0);
+    Bike_HandleBumpySlopeJump();
 }
 
 static void PlayerAvatarTransition_AcroBike(struct ObjectEvent *objEvent)
@@ -1809,9 +1810,20 @@ void SetPlayerAvatarFishing(enum Direction direction)
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingDirectionAnimNum(direction));
 }
 
+void PlayerSetBikeTrickGraphics(bool32 trick)
+{
+    struct ObjectEvent *objEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u8 state = (trick || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE))
+             ? PLAYER_AVATAR_STATE_ACRO_BIKE : PLAYER_AVATAR_STATE_MACH_BIKE;
+    u16 graphicsId = GetPlayerAvatarGraphicsIdByStateId(state);
+
+    if (objEvent->graphicsId != graphicsId)
+        ObjectEventSetGraphicsId(objEvent, graphicsId);
+}
+
 void PlayerUseAcroBikeOnBumpySlope(enum Direction direction)
 {
-    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_ACRO_BIKE));
+    PlayerSetBikeTrickGraphics(TRUE);
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetAcroWheelieDirectionAnimNum(direction));
     SeekSpriteAnim(&gSprites[gPlayerAvatar.spriteId], 1);
 }

@@ -65,7 +65,8 @@ local function crossGate(gate, route, entryWarp, row, tag)
 end
 
 F.run(function()
-  if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
+  local priorSave = os.getenv("PW_BIKE_OWN_SAVE") == "1"
+  if not F.boot(not priorSave and HUB or nil, priorSave) then F.check("boot", false); F.finish(); return end
   F.check("setup: no Kanto Bicycle", not flagGet(FLAG_GOT_BICYCLE) and F.itemCount(ITEM_BICYCLE) == 0)
 
   addItem(ITEM_MACH_BIKE)

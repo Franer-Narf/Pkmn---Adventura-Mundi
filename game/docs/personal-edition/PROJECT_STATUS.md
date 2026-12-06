@@ -1,3 +1,11 @@
+## 5.2 — unificación funcional de bicicletas, 2026-12-06
+
+**Completada en alcance dirigido.** La Bicicleta, la Bici Mach y la Bici Acro comparten la aceleración Mach y las acrobacias Acro. Se conservaron los objetos, accesos, apariencias y reglas de los carriles originales de las tres regiones. RF-06 queda cerrado en el alcance acreditado conjuntamente con 5.1. V32-P02 acredita bicicletas y sprites de Johto. Submenús y habilidades de campo quedan pendientes para sus subtareas correspondientes.
+
+La compilación incremental desde la base `4d89f57005f999db37467b516c91865d0d2d82c9`, conservando el commit documental posterior `aaf8e525`, terminó con código 0. ROM enlazada **23.138.552 B** (−960 B respecto a 5.1), EWRAM **239.476 B** e IWRAM **28.204 B** (iguales). Pasaron **306/306 aserciones** en 11 ejecuciones Lua sobre 5.2 y 9/9 en dos controles sobre 5.1. Se verificaron v16/AMND, Continue de una partida con las tres bicicletas originales y exclusión de Arceus 18/18. Evidencias y comandos en `TEST_PLAN.md` y `BUILD.md`.
+
+5.3–5.9 requieren autorización individual. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar.
+
 ## 5.1 — monturas independientes y vuelo libre, 2026-12-06
 
 **Completada en alcance dirigido.** La única ruta jugable independiente localizada en 4.6 era el vuelo libre de Sky Charm. Se retiraron su entrega opcional, sus controles y sus efectos exclusivos. En partidas propias anteriores, Sky Charm queda como objeto clave inerte y Continue despeja solo sus accesos de Select. El guía del hub conserva su posición y orienta sobre las rutas normales. Se conservan las bicicletas, el Vuelo tradicional, Teletransporte, las habilidades acuáticas, el acompañante, los ferris y los accesos regionales.

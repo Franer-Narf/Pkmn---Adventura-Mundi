@@ -14,13 +14,12 @@
 #include "constants/songs.h"
 
 // this file's functions
-static void MovePlayerOnMachBike(enum Direction, u16, u16);
+static void MovePlayerOnMachBike(enum Direction);
 static enum MachTransition GetMachBikeTransition(enum Direction *);
 static void MachBikeTransition_FaceDirection(enum Direction);
 static void MachBikeTransition_TurnDirection(enum Direction);
 static void MachBikeTransition_TrySpeedUp(enum Direction);
 static void MachBikeTransition_TrySlowDown(enum Direction);
-static void MovePlayerOnAcroBike(enum Direction, u16, u16);
 static enum AcroTransition CheckMovementInputAcroBike(enum Direction *, u16, u16);
 static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *, u16, u16);
 static enum AcroTransition AcroBikeHandleInputTurning(enum Direction *, u16, u16);
@@ -29,10 +28,8 @@ static enum AcroTransition AcroBikeHandleInputBunnyHop(enum Direction *, u16, u1
 static enum AcroTransition AcroBikeHandleInputWheelieMoving(enum Direction *, u16, u16);
 static enum AcroTransition AcroBikeHandleInputSidewaysJump(enum Direction *, u16, u16);
 static enum AcroTransition AcroBikeHandleInputTurnJump(enum Direction *, u16, u16);
-static enum AcroTransition AcroBikeHandleInput_Slope(enum Direction *, u16, u16);
 static void AcroBikeTransition_FaceDirection(enum Direction);
 static void AcroBikeTransition_TurnDirection(enum Direction);
-static void AcroBikeTransition_Moving(enum Direction);
 static void AcroBikeTransition_NormalToWheelie(enum Direction);
 static void AcroBikeTransition_WheelieToNormal(enum Direction);
 static void AcroBikeTransition_WheelieIdle(enum Direction);
@@ -57,44 +54,7 @@ static void Bike_TryAdvanceCyclingRoadCollisions();
 static u8 CanBikeFaceDirOnMetatile(enum Direction, u8);
 static bool8 WillPlayerCollideWithCollision(enum Collision, enum Direction);
 static void Bike_SetBikeStill(void);
-static void MovePlayerOnStandardBike(u8 direction, u16 newKeys, u16 heldKeys);
-static void StandardBikeTransition_FaceDirection(u8);
-static void StandardBikeTransition_TurnDirection(u8);
-static void StandardBikeTransition_MoveDirection(u8);
-static void StandardBikeTransition_Downhill(u8);
-static void StandardBikeTransition_Uphill(u8);
-static u8 GetStandardBikeTransitionId(u8 *, u16, u16);
-static u8 StandardBikeInputHandler_Normal(u8 *, u16, u16);
-static u8 StandardBikeInputHandler_Turning(u8 *, u16, u16);
-static u8 StandardBikeInputHandler_Slope(u8 *, u16, u16);
-
-// const rom data
-
-/*
-    A bike transition is a type of callback for the bike that actually
-    modifies the bicycle's direction or momentum or otherwise movement.
-    Alternatively, a bike may also have input handlers which process the
-    bike transition to call: the acro bike has input handlers while the mach
-    bike does not. This is because the Acro needs to know the button inputs
-    for its complex tricks and actions.
-*/
-
-static void (*const sStandardBikeTransitions[])(u8) =
-{
-    [BIKE_TRANS_FACE_DIRECTION] = StandardBikeTransition_FaceDirection,
-    [BIKE_TRANS_TURNING]        = StandardBikeTransition_TurnDirection,
-    [BIKE_TRANS_MOVE]           = StandardBikeTransition_MoveDirection,
-    [BIKE_TRANS_DOWNHILL]       = StandardBikeTransition_Downhill,
-    [BIKE_TRANS_UPHILL]         = StandardBikeTransition_Uphill,
-};
-
-static u8 (*const sStandardBikeInputHandlers[])(u8 *, u16, u16) =
-{
-    [BIKE_STATE_NORMAL]  = StandardBikeInputHandler_Normal,
-    [BIKE_STATE_TURNING] = StandardBikeInputHandler_Turning,
-    [BIKE_STATE_SLOPE]   = StandardBikeInputHandler_Slope,
-};
-
+// Movement callbacks for straight riding, tricks and Cycling Road terrain.
 static void (*const sMachBikeTransitions[])(enum Direction) =
 {
     MachBikeTransition_FaceDirection, // Face vs Turn: Face has no anim while Turn does. Turn checks for collision because if you turn right as opposed to face right, if there is a wall there, turn will make a bonk sound effect while face will not.
@@ -115,7 +75,7 @@ static void (*const sAcroBikeTransitions[])(enum Direction) =
 {
     [ACRO_TRANS_FACE_DIRECTION]           = AcroBikeTransition_FaceDirection,
     [ACRO_TRANS_TURN_DIRECTION]           = AcroBikeTransition_TurnDirection,
-    [ACRO_TRANS_MOVING]                   = AcroBikeTransition_Moving,
+    [ACRO_TRANS_MOVING]                   = MovePlayerOnMachBike,
     [ACRO_TRANS_NORMAL_TO_WHEELIE]        = AcroBikeTransition_NormalToWheelie,
     [ACRO_TRANS_WHEELIE_TO_NORMAL]        = AcroBikeTransition_WheelieToNormal,
     [ACRO_TRANS_WHEELIE_IDLE]             = AcroBikeTransition_WheelieIdle,
@@ -139,7 +99,6 @@ static enum AcroTransition (*const sAcroBikeInputHandlers[])(enum Direction *, u
     [ACRO_STATE_WHEELIE_MOVING]   = AcroBikeHandleInputWheelieMoving,
     [ACRO_STATE_SIDE_JUMP]        = AcroBikeHandleInputSidewaysJump,
     [ACRO_STATE_TURN_JUMP]        = AcroBikeHandleInputTurnJump,
-    [ACRO_STATE_SLOPE]            = AcroBikeHandleInput_Slope,
 };
 
 // used with bikeFrameCounter from mach bike
@@ -161,195 +120,18 @@ static const struct BikeHistoryInputInfo sAcroBikeTricksList[] =
 // code
 void MovePlayerOnBike(enum Direction direction, u16 newKeys, u16 heldKeys)
 {
-    if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE) && (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE))
-        MovePlayerOnStandardBike(direction, newKeys, heldKeys);
-    else if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
-        MovePlayerOnMachBike(direction, newKeys, heldKeys);
-    else
-        MovePlayerOnAcroBike(direction, newKeys, heldKeys);
+    enum AcroTransition transition = CheckMovementInputAcroBike(&direction, newKeys, heldKeys);
+
+    PlayerSetBikeTrickGraphics(transition >= ACRO_TRANS_NORMAL_TO_WHEELIE
+                               && transition <= ACRO_TRANS_WHEELIE_LOWERING_MOVING);
+    sAcroBikeTransitions[transition](direction);
 }
 
-static void MovePlayerOnStandardBike(u8 direction, u16 newKeys, u16 heldKeys)
+static void MovePlayerOnMachBike(enum Direction direction)
 {
-    sStandardBikeTransitions[GetStandardBikeTransitionId(&direction, newKeys, heldKeys)](direction);
-}
+    enum MachTransition transition = GetMachBikeTransition(&direction);
 
-static u8 GetStandardBikeTransitionId(u8 *direction, u16 newKeys, u16 heldKeys)
-{
-    return sStandardBikeInputHandlers[gPlayerAvatar.acroBikeState](direction, newKeys, heldKeys);
-}
-
-static u8 StandardBikeInputHandler_Normal(u8 *direction_p, u16 newKeys, u16 heldKeys)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-    u8 direction = GetPlayerMovementDirection();
-
-    // fix direction when moving on sideways stairs
-    switch (direction)
-    {
-    case DIR_SOUTHWEST:
-    case DIR_NORTHWEST:
-        direction = DIR_WEST;
-        break;
-    case DIR_SOUTHEAST:
-    case DIR_NORTHEAST:
-        direction = DIR_EAST;
-        break;
-    }
-
-    gPlayerAvatar.bikeFrameCounter = 0;
-    if (MetatileBehavior_IsCyclingRoadPullDownTile(playerObjEvent->currentMetatileBehavior) == TRUE)
-    {
-        if (!JOY_HELD(B_BUTTON))
-        {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
-            gPlayerAvatar.runningState = MOVING;
-            if (*direction_p < DIR_NORTH)
-                return BIKE_TRANS_DOWNHILL;
-            else
-                return BIKE_TRANS_UPHILL;
-        }
-        else
-        {
-            if (*direction_p != DIR_NONE)
-            {
-                gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
-                gPlayerAvatar.runningState = MOVING;
-                return BIKE_TRANS_UPHILL;
-            }
-        }
-    }
-    if (*direction_p == DIR_NONE)
-    {
-        *direction_p = direction;
-        gPlayerAvatar.runningState = NOT_MOVING;
-        return BIKE_TRANS_FACE_DIRECTION;
-    }
-    else
-    {
-        if (*direction_p != direction && gPlayerAvatar.runningState != MOVING)
-        {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_TURNING;
-            gPlayerAvatar.newDirBackup = *direction_p;
-            gPlayerAvatar.runningState = NOT_MOVING;
-            return GetStandardBikeTransitionId(direction_p, newKeys, heldKeys);
-        }
-        else
-        {
-            gPlayerAvatar.runningState = MOVING;
-            return BIKE_TRANS_MOVE;
-        }
-    }
-}
-
-static u8 StandardBikeInputHandler_Turning(u8 *direction_p, u16 newKeys, u16 heldKeys)
-{
-    *direction_p = gPlayerAvatar.newDirBackup;
-    gPlayerAvatar.runningState = TURN_DIRECTION;
-    gPlayerAvatar.acroBikeState = BIKE_STATE_NORMAL;
-    Bike_SetBikeStill();
-    return BIKE_TRANS_TURNING;
-}
-
-static u8 StandardBikeInputHandler_Slope(u8 *direction_p, u16 newKeys, u16 heldKeys)
-{
-    u8 direction = GetPlayerMovementDirection();
-    u8 playerObjEventId = gPlayerAvatar.objectEventId;
-    if (MetatileBehavior_IsCyclingRoadPullDownTile(playerObjEventId[gObjectEvents].currentMetatileBehavior) == TRUE)
-    {
-        if (*direction_p != direction)
-        {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_TURNING;
-            gPlayerAvatar.newDirBackup = *direction_p;
-            gPlayerAvatar.runningState = NOT_MOVING;
-            return GetStandardBikeTransitionId(direction_p, newKeys, heldKeys);
-        }
-        else
-        {
-            gPlayerAvatar.runningState = MOVING;
-            gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
-            if (*direction_p < DIR_NORTH)
-                return BIKE_TRANS_DOWNHILL;
-            else
-                return BIKE_TRANS_UPHILL;
-        }
-    }
-    gPlayerAvatar.acroBikeState = BIKE_STATE_NORMAL;
-    if (*direction_p == DIR_NONE)
-    {
-        *direction_p = direction;
-        gPlayerAvatar.runningState = NOT_MOVING;
-        return BIKE_TRANS_FACE_DIRECTION;
-    }
-    else
-    {
-        gPlayerAvatar.runningState = MOVING;
-        return BIKE_TRANS_MOVE;
-    }
-}
-
-static void StandardBikeTransition_FaceDirection(u8 direction)
-{
-    PlayerFaceDirection(direction);
-}
-
-static void StandardBikeTransition_TurnDirection(u8 direction)
-{
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-
-    if (!CanBikeFaceDirOnMetatile(direction, playerObjEvent->currentMetatileBehavior))
-        direction = playerObjEvent->movementDirection;
-    PlayerFaceDirection(direction);
-}
-
-static void StandardBikeTransition_MoveDirection(u8 direction)
-{
-    u8 collision;
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-
-    if (CanBikeFaceDirOnMetatile(direction, playerObjEvent->currentMetatileBehavior) == 0)
-    {
-        AcroBikeTransition_FaceDirection(playerObjEvent->movementDirection);
-        return;
-    }
-    collision = GetBikeCollision(direction);
-    if (collision > 0 && collision < COLLISION_VERTICAL_RAIL)
-    {
-        if (collision == COLLISION_LEDGE_JUMP)
-            PlayerJumpLedge(direction);
-        else if (collision == COLLISION_OBJECT_EVENT && IsPlayerCollidingWithFarawayIslandMew(direction))
-            PlayerOnBikeCollideWithFarawayIslandMew(direction);
-        else if (collision < COLLISION_STOP_SURFING || collision > COLLISION_ROTATING_GATE)
-            PlayerOnBikeCollide(direction);
-    }
-    else
-    {
-        if (ObjectMovingOnRockStairs(playerObjEvent, direction))
-            PlayerWalkFast(direction);
-        else
-            PlayerRideWaterCurrent(direction);
-    }
-}
-
-static void StandardBikeTransition_Downhill(u8 v)
-{
-    u8 collision = GetBikeCollision(DIR_SOUTH);
-
-    if (collision == COLLISION_NONE)
-        PlayerWalkFaster(DIR_SOUTH);
-    else if (collision == COLLISION_LEDGE_JUMP)
-        PlayerJumpLedge(DIR_SOUTH);
-}
-
-static void StandardBikeTransition_Uphill(u8 direction)
-{
-    if (GetBikeCollision(direction) == COLLISION_NONE)
-        PlayerWalkNormal(direction);
-}
-
-static void MovePlayerOnMachBike(enum Direction direction, u16 newKeys, u16 heldKeys)
-{
-    sMachBikeTransitions[GetMachBikeTransition(&direction)](direction);
+    sMachBikeTransitions[transition](direction);
 }
 
 // dirTraveling is a variable that is DIR_NONE when the player is standing still.
@@ -505,12 +287,6 @@ static void MachBikeTransition_TrySlowDown(enum Direction direction)
     }
 }
 
-// the acro bike requires the input handler to be executed before the transition can.
-static void MovePlayerOnAcroBike(enum Direction newDirection, u16 newKeys, u16 heldKeys)
-{
-    sAcroBikeTransitions[CheckMovementInputAcroBike(&newDirection, newKeys, heldKeys)](newDirection);
-}
-
 static enum AcroTransition CheckMovementInputAcroBike(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
     return sAcroBikeInputHandlers[gPlayerAvatar.acroBikeState](newDirection, newKeys, heldKeys);
@@ -518,63 +294,55 @@ static enum AcroTransition CheckMovementInputAcroBike(enum Direction *newDirecti
 
 static enum AcroTransition AcroBikeHandleInputNormal(enum Direction *newDirection, u16 newKeys, u16 heldKeys)
 {
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     enum Direction direction = GetPlayerMovementDirection();
+    u8 tile = gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior;
 
-    gPlayerAvatar.bikeFrameCounter = 0;
-    if (MetatileBehavior_IsCyclingRoadPullDownTile(playerObjEvent->currentMetatileBehavior) == TRUE)
+    if (MetatileBehavior_IsCyclingRoadPullDownTile(tile))
     {
-        if (!JOY_HELD(B_BUTTON))
+        Bike_SetBikeStill();
+        if (heldKeys & B_BUTTON)
         {
-            gPlayerAvatar.acroBikeState = ACRO_STATE_SLOPE;
+            if (*newDirection == DIR_NONE)
+                return ACRO_TRANS_MOVING;
+        }
+        else if (*newDirection < DIR_NORTH)
+        {
             gPlayerAvatar.runningState = MOVING;
-            if (*newDirection < DIR_NORTH)
-                return ACRO_TRANS_DOWNHILL;
-            else
-                return ACRO_TRANS_UPHILL;
+            return ACRO_TRANS_DOWNHILL;
         }
-        else
-        {
-            if (*newDirection != DIR_NONE)
-            {
-                gPlayerAvatar.acroBikeState = ACRO_STATE_SLOPE;
-                gPlayerAvatar.runningState = MOVING;
-                return ACRO_TRANS_UPHILL;
-            }
-        }
+        gPlayerAvatar.runningState = MOVING;
+        return ACRO_TRANS_UPHILL;
     }
-    if (*newDirection == DIR_NONE)
+
+    if (heldKeys & B_BUTTON)
     {
-        if (newKeys & B_BUTTON)
+        // Enter a trick at the tile boundary with no Mach momentum.
+        Bike_SetBikeStill();
+        if (*newDirection == DIR_NONE)
         {
-            //We're standing still with the B button held.
-            //Do a wheelie.
             *newDirection = direction;
             gPlayerAvatar.runningState = NOT_MOVING;
             gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_STANDING;
             return ACRO_TRANS_NORMAL_TO_WHEELIE;
         }
-        else
+        if (*newDirection == direction)
         {
-            *newDirection = direction;
-            gPlayerAvatar.runningState = NOT_MOVING;
-            return ACRO_TRANS_FACE_DIRECTION;
+            gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_MOVING;
+            return ACRO_TRANS_WHEELIE_RISING_MOVING;
         }
     }
-    if (*newDirection == direction && (heldKeys & B_BUTTON) && gPlayerAvatar.bikeSpeed == PLAYER_SPEED_STANDING)
+
+    // Preserve the original window for directional input just before B on a turn.
+    if (*newDirection != DIR_NONE && *newDirection != direction
+     && ((heldKeys & B_BUTTON) || (gPlayerAvatar.runningState != MOVING
+                                  && gPlayerAvatar.bikeSpeed == PLAYER_SPEED_STANDING)))
     {
-        gPlayerAvatar.bikeSpeed++;
-        gPlayerAvatar.acroBikeState = ACRO_STATE_WHEELIE_MOVING;
-        return ACRO_TRANS_WHEELIE_RISING_MOVING;
-    }
-    if (*newDirection != direction && gPlayerAvatar.runningState != MOVING)
-    {
+        Bike_SetBikeStill();
         gPlayerAvatar.acroBikeState = ACRO_STATE_TURNING;
         gPlayerAvatar.newDirBackup = *newDirection;
         gPlayerAvatar.runningState = NOT_MOVING;
-        return CheckMovementInputAcroBike(newDirection, newKeys, heldKeys);
+        return AcroBikeHandleInputTurning(newDirection, newKeys, heldKeys);
     }
-    gPlayerAvatar.runningState = MOVING;
     return ACRO_TRANS_MOVING;
 }
 
@@ -596,8 +364,7 @@ static enum AcroTransition AcroBikeHandleInputTurning(enum Direction *newDirecti
     direction = GetPlayerMovementDirection();
     if (*newDirection == AcroBike_GetJumpDirection())
     {
-        Bike_SetBikeStill(); // Bike_SetBikeStill sets speed to standing, but the next line immediately overrides it. could have just reset acroBikeState to 0 here instead of wasting a jump.
-        gPlayerAvatar.bikeSpeed = PLAYER_SPEED_NORMAL;
+        Bike_SetBikeStill();
         if (*newDirection == GetOppositeDirection(direction))
         {
             // do a turn jump.
@@ -785,43 +552,6 @@ static enum AcroTransition AcroBikeHandleInputTurnJump(enum Direction *ptr, u16 
     return CheckMovementInputAcroBike(ptr, newKeys, heldKeys);
 }
 
-static enum AcroTransition AcroBikeHandleInput_Slope(enum Direction *direction_p, u16 newKeys, u16 heldKeys)
-{
-    u8 direction = GetPlayerMovementDirection();
-    u8 playerObjEventId = gPlayerAvatar.objectEventId;
-    if (MetatileBehavior_IsCyclingRoadPullDownTile(playerObjEventId[gObjectEvents].currentMetatileBehavior) == TRUE)
-    {
-        if (*direction_p != direction && gPlayerAvatar.runningState != MOVING)
-        {
-            gPlayerAvatar.acroBikeState = ACRO_STATE_TURNING;
-            gPlayerAvatar.newDirBackup = *direction_p;
-            gPlayerAvatar.runningState = NOT_MOVING;
-            return CheckMovementInputAcroBike(direction_p, newKeys, heldKeys);
-        }
-        else
-        {
-            gPlayerAvatar.runningState = MOVING;
-            gPlayerAvatar.acroBikeState = ACRO_STATE_SLOPE;
-            if (*direction_p < DIR_NORTH)
-                return ACRO_TRANS_DOWNHILL;
-            else
-                return ACRO_TRANS_UPHILL;
-        }
-    }
-    gPlayerAvatar.acroBikeState = ACRO_STATE_NORMAL;
-    if (*direction_p == DIR_NONE)
-    {
-        *direction_p = direction;
-        gPlayerAvatar.runningState = NOT_MOVING;
-        return ACRO_TRANS_FACE_DIRECTION;
-    }
-    else
-    {
-        gPlayerAvatar.runningState = MOVING;
-        return ACRO_TRANS_MOVING;
-    }
-}
-
 static void AcroBikeTransition_FaceDirection(enum Direction direction)
 {
     PlayerFaceDirection(direction);
@@ -834,35 +564,6 @@ static void AcroBikeTransition_TurnDirection(enum Direction direction)
     if (CanBikeFaceDirOnMetatile(direction, playerObjEvent->currentMetatileBehavior) == 0)
         direction = playerObjEvent->movementDirection;
     PlayerFaceDirection(direction);
-}
-
-static void AcroBikeTransition_Moving(enum Direction direction)
-{
-    enum Collision collision;
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
-
-    if (CanBikeFaceDirOnMetatile(direction, playerObjEvent->currentMetatileBehavior) == 0)
-    {
-        AcroBikeTransition_FaceDirection(playerObjEvent->movementDirection);
-        return;
-    }
-    collision = GetBikeCollision(direction);
-    if (collision > COLLISION_NONE && collision < COLLISION_VERTICAL_RAIL)
-    {
-        if (collision == COLLISION_LEDGE_JUMP)
-            PlayerJumpLedge(direction);
-        else if (collision == COLLISION_OBJECT_EVENT && IsPlayerCollidingWithFarawayIslandMew(direction))
-            PlayerOnBikeCollideWithFarawayIslandMew(direction);
-        else if (collision < COLLISION_STOP_SURFING || collision > COLLISION_ROTATING_GATE)
-            PlayerOnBikeCollide(direction);
-    }
-    else
-    {
-        if (ObjectMovingOnRockStairs(playerObjEvent, direction))
-            PlayerWalkFast(direction);
-        else
-            PlayerRideWaterCurrent(direction);
-    }
 }
 
 static void AcroBikeTransition_NormalToWheelie(enum Direction direction)
@@ -1055,7 +756,7 @@ static void AcroBikeTransition_WheelieLoweringMoving(enum Direction direction)
 
 void Bike_TryAcroBikeHistoryUpdate(u16 newKeys, u16 heldKeys)
 {
-    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_BIKE)
         AcroBike_TryHistoryUpdate(newKeys, heldKeys);
 }
 
@@ -1070,10 +771,7 @@ static void AcroBike_TryHistoryUpdate(u16 newKeys, u16 heldKeys) // newKeys is u
             gPlayerAvatar.dirTimerHistory[0]++;
     }
     else
-    {
         Bike_UpdateDirTimerHistory(direction);
-        gPlayerAvatar.bikeSpeed = PLAYER_SPEED_STANDING;
-    }
 
     direction = heldKeys & (A_BUTTON | B_BUTTON | SELECT_BUTTON | START_BUTTON); // directions is reused for some reason.
     if (direction == (gPlayerAvatar.abStartSelectHistory & 0xF))
@@ -1082,10 +780,7 @@ static void AcroBike_TryHistoryUpdate(u16 newKeys, u16 heldKeys) // newKeys is u
             gPlayerAvatar.abStartSelectTimerHistory[0]++;
     }
     else
-    {
         Bike_UpdateABStartSelectHistory(direction);
-        gPlayerAvatar.bikeSpeed = PLAYER_SPEED_STANDING;
-    }
 }
 
 static bool8 HasPlayerInputTakenLongerThanList(const u8 *dirTimerList, const u8 *abStartSelectTimerList)
@@ -1275,7 +970,7 @@ bool8 IsBikingDisallowedByPlayer(void)
 
 bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void)
 {
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE)
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE)
         && MetatileBehavior_IsBumpySlope(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior))
         return FALSE;
     else
@@ -1284,7 +979,7 @@ bool8 IsPlayerNotUsingAcroBikeOnBumpySlope(void)
 
 void GetOnOffBike(u8 transitionFlags)
 {
-    if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_BIKE)
     {
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
         Overworld_ClearSavedMusic();
@@ -1331,15 +1026,12 @@ static void Bike_SetBikeStill(void)
 
 enum PlayerSpeed GetPlayerSpeed(void)
 {
-    // because the player pressed a direction, it won't ever return a speed of 0 since this function returns the player's current speed.
-    enum PlayerSpeed machSpeeds[3];
-
-    memcpy(machSpeeds, sMachBikeSpeeds, sizeof(machSpeeds));
-
-    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE)
-        return machSpeeds[gPlayerAvatar.bikeFrameCounter];
-    else if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
-        return PLAYER_SPEED_FASTER;
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_BIKE)
+    {
+        if (gPlayerAvatar.acroBikeState != ACRO_STATE_NORMAL)
+            return PLAYER_SPEED_FASTER;
+        return sMachBikeSpeeds[gPlayerAvatar.bikeFrameCounter];
+    }
     else if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_DASH))
         return PLAYER_SPEED_FAST;
     else
@@ -1351,7 +1043,7 @@ void Bike_HandleBumpySlopeJump(void)
     s16 x, y;
     u8 tileBehavior;
 
-    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_BIKE)
     {
         PlayerGetDestCoords(&x, &y);
         tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
