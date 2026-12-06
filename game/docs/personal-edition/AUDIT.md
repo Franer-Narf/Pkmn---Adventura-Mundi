@@ -1,3 +1,15 @@
+## 5.2 — cierre dirigido de RF-06 y comprobación parcial de V32-P02, 2026-12-06
+
+| Ruta auditada | Resultado |
+|---|---|
+| `MovePlayerOnBike` | La ruta ordinaria usa la aceleración y el frenado Mach. La máquina Acro conserva el uso de B, el margen original para combinar B y dirección durante un giro y las transiciones de maniobras. Se limpia la velocidad al entrar en una maniobra. Se retiraron el modelo Standard y el avance normal duplicado de Acro. |
+| Terreno y colisiones | Conserva los filtros de raíles y pendientes. El carril de Kanto conserva su descenso automático y permite frenar con B. Las pendientes Mach y Acro y el paso entre raíles se comprobaron en sus mapas originales con los tres objetos. |
+| Objetos y guiones | Se conservaron IDs, iconos, inventario, obtención y guiones. Las banderas Mach y Acro siguen identificando el aspecto y los contratos de los guiones, incluido el cronometraje original de Hoenn. Kanto monta por guion y Hoenn conserva el acceso condicionado a llegar montado. |
+| Sprites y acompañantes | Las poses Mach y Acro originales se conservan. La animación de una maniobra usa el gráfico Acro del mismo conjunto y al terminar se recupera el del objeto. Se verificaron los gráficos de Hoenn, Johto y Kanto en ambos géneros. Se comprobó la ocultación y recuperación del Pokémon acompañante y se revisaron las comprobaciones de velocidad y salto para acompañantes NPC. |
+| Pasos, guardado y regresiones | Se observó un incremento del Buscapelea por casilla y cero al hacer maniobras en el sitio. Eclosión en bici y transición a Surf verificadas. Se comprobaron los encuentros visibles en campo y la conservación de la retirada de vuelo libre. Los módulos de tiempo y clima se revisaron por dependencia y conservan sus rutas. |
+
+RF-06 queda cerrado en alcance dirigido con 5.1 y 5.2. En V32-P02 se acreditan las bicicletas y los sprites de Johto. Los submenús y las comprobaciones de otras habilidades de campo quedan pendientes.
+
 ## 5.1 — cobertura parcial de RF-06, 2026-12-06
 
 | Ruta auditada en 4.6 | Resultado en 5.1 |

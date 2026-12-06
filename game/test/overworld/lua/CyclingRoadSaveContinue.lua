@@ -79,8 +79,8 @@ local function ride(dir, n)
       local x, y = F.pos()
       if x ~= x0 or y ~= y0 then break end
     end
+    F.idle(25) -- Let Mach momentum settle before counting the next tile.
   end
-  F.idle(20)
 end
 local function driveSave(holdB)
   F.w16(S.gSaveAttemptStatus, SENTINEL)
@@ -116,12 +116,19 @@ local function slopePulls(tag)
 end
 
 F.run(function()
-  if not F.boot(HUB[1]) then F.check("boot", false); F.finish(); return end
+  local priorSave = os.getenv("PW_BIKE_OWN_SAVE") == "1"
+  if not F.boot(not priorSave and HUB[1] or nil, priorSave) then F.check("boot", false); F.finish(); return end
   createMon(25, 30)
   runScript({ 0x44, ITEM_BICYCLE & 0xFF, ITEM_BICYCLE >> 8, 1, 0, 0x02 })
   runScript({ 0x44, ITEM_HUB_PASS & 0xFF, ITEM_HUB_PASS >> 8, 1, 0, 0x02 })
   F.w8(F.sb1() + S.SaveBlock1.flags + FLAG_GOT_BICYCLE // 8,
     F.r8(F.sb1() + S.SaveBlock1.flags + FLAG_GOT_BICYCLE // 8) | (1 << (FLAG_GOT_BICYCLE % 8)))
+  -- Prepare the existing post-League travel requirements for the real Hub Pass action.
+  runScript({0x29, 0x4A, 0x0A, 0x29, 0xD6, 0x0D, 0x29, 0xCF, 0x0D, 0x02})
+  for i = 0, 128 do
+    F.w8(F.sb1() + S.SaveBlock1.dexCaught + i, 0xFF)
+    F.w8(F.sb1() + S.SaveBlock1.dexSeen + i, 0xFF)
+  end
   F.w16(F.sb1() + S.SaveBlock1.registeredItem, ITEM_BICYCLE)
   -- Every Kanto trainer already beaten, so the road's bikers stand still and the ride is not cut
   -- short by a challenge.
@@ -150,7 +157,11 @@ F.run(function()
   ride("Left", 7); ride("Down", 7)
   for _ = 1, 600 do if mapIs(ROUTE17) then break end; joypad.set({ Down = true }); emu.frameadvance() end
   F.check("route17: rode onto the slope", mapIs(ROUTE17), where())
-  F.idle(10)
+  local holdBefore = select(2, F.pos())
+  for _ = 1, 50 do joypad.set({ B = true }); emu.frameadvance() end
+  local holdAfter = select(2, F.pos())
+  F.check("route17: B brakes the automatic descent", holdAfter - holdBefore <= 1,
+    string.format("y %d -> %d", holdBefore, holdAfter))
   slopePulls("route17")
   -- Start is ignored while the slope carries the bike, so the save is made where it stops.
   for _ = 1, 300 do if hasControl() then break end; F.idle(1) end

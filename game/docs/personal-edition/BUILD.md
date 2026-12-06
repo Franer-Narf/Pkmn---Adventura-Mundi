@@ -1,3 +1,70 @@
+## 5.2 — compilación de bicicletas, 2026-12-06
+
+Se verificó `4d89f57005f999db37467b516c91865d0d2d82c9` como base de `adventura-5.1-stable` y de `main` en el remoto privado `adventura`. El `main` local incorporaba además `aaf8e525`, un registro documental que se conservó. Build incremental `make modern -j8` con código 0 en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.1, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-2/`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `60426441b8a548bda107c0e56b9e37ad89971666fedadd7ec1701795f6a5ac11` |
+| ELF | `f2aa5298bb8bf44e5787a3bde9c3914b2d1384d3794be0fdb6b9ce6154613143` |
+| Mapa | `d06a6693897e1365bd4be4576b6f0cc24bb5efb8eca061d17a62ef3f2783ee92` |
+
+| Región de enlace | 5.1 | 5.2 | Delta |
+|---|---:|---:|---:|
+| ROM | 23.139.512 B | 23.138.552 B | −960 B |
+| EWRAM | 239.476 B | 239.476 B | 0 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B |
+
+El archivo `.gba` se rellena hasta 33.554.432 B. Se retiraron los estados, tablas y funciones de avance ordinario de Standard y las rutinas ordinarias duplicadas en Acro. Los gráficos y objetos de ambas bicicletas se conservaron. Los tres objetos de prueba igualaron la Mach 5.1 con **16, 8, 4 y 4 fotogramas** entre casillas sucesivas. En Ruta 101, los saltos sobre la rueda trasera conservaron **16 sprites, 83 tiles OBJ y 7 paletas OBJ**. Los valores corresponden al escenario muestreado.
+
+`SavePatch.py --check -v` confirmó 26/26 constantes y `--probe` rederivó 53/53 tamaños, offsets y otros valores de la ABI ARM. Los guardados desechables escritos por 5.1 y 5.2 conservaron dos slots válidos de 14/14 sectores, contadores 2 y 1 y checksum regional coincidente. En Continue se verificaron la marca AMND, el equipo, los tres IDs originales y el atajo. El formato v16, `teams[3]` y la fixture original se conservaron. Se verificó la exclusión de Arceus 18/18.
+
+Reproducción desde `game/`, con el bundle local de 5.1 conservado del cierre anterior.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map
+work=$(mktemp -d .cache/phase5-2-verify.XXXXXX)
+old=.cache/phase5-1/candidate
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba \
+  --elf pokemonworld.elf --out "$work/final"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/final" --out "$work/runs" "$@"
+}
+run_lua "$lua/AdventuraBikes.lua" pokemonworld.gba "$fixture"
+run_lua --case-name Bikes-regional --env PW_BIKE_CASE=regional \
+  "$lua/AdventuraBikes.lua" pokemonworld.gba "$fixture"
+for mode in baseline legacy-write; do
+  python3 test/overworld/NativeRunner.py run --bundle "$old" --out "$work/runs" \
+    --case-name "Bikes-$mode" --env "PW_BIKE_CASE=$mode" \
+    "$lua/AdventuraBikes.lua" "$old/pokemonworld.gba" "$fixture"
+done
+head -c 131072 "$work"/runs/Bikes-legacy-write-*/emulator/Verify1.sav > "$work/legacy-bikes.raw.sav"
+run_lua --case-name Bikes-legacy --env PW_BIKE_CASE=legacy \
+  "$lua/AdventuraBikes.lua" pokemonworld.gba "$work/legacy-bikes.raw.sav"
+for suite in CyclingRoadAnyBike CyclingRoadSaveContinue BikeShopsAcrossRegions; do
+  run_lua --env PW_BIKE_OWN_SAVE=1 "$lua/$suite.lua" pokemonworld.gba "$fixture"
+done
+run_lua --case-name SurfFromBike --env PW_WATER_OWN_SAVE=1 --env PW_WATER_ONLY='surf cycles' \
+  --env PW_SURF_FROM_BIKE=1 "$lua/WaterFieldMoves.lua" pokemonworld.gba "$fixture"
+run_lua --case-name EggHatchBike --env PW_EGG_BIKE=1 "$lua/AdventuraEggHatch.lua"
+run_lua "$lua/AdventuraRegionalReturn.lua"
+run_lua --case-name WildScaling-OWE --env PW_WILD_CASE=owe \
+  "$lua/AdventuraWildScaling.lua" pokemonworld.gba "$fixture"
+run_lua --case-name NoFreeFlight-Fresh "$lua/AdventuraNoFreeFlight.lua"
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py "$fixture" "$work/legacy-bikes.raw.sav" \
+  "$work"/runs/Bikes-regional-*/emulator/Verify1.sav \
+  "$work"/runs/CyclingRoadSaveContinue-*/emulator/Verify1.sav
+python3 tools/verify_arceus_exclusion.py
+```
+
+Pasaron 306/306 aserciones Lua sobre 5.2 con `VERDICT`, `case-result` y código 0. Los dos controles sobre 5.1 sumaron 9/9. Las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar siguen pendientes. Los artefactos, logs y partidas de ejecución quedan fuera de Git.
+
 ## 5.1 — compilación de campo, 2026-12-06
 
 La base local y remota de `main` y `adventura-4.6-stable` coincidía en `0a463566086eb750ac67e9ccfb7beddf06f39f55`. Compilación incremental desde `game/` con `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron cachés y objetos de 4.6, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-1/`.

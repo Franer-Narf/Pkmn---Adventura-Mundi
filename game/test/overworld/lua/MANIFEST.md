@@ -3463,6 +3463,13 @@ follower comes out beside the player. Measured **68/68**; no defect found. Contr
 `--env PW_TAMPER_SUBPRIORITY=1` zeroes the follower's subpriority each frame, the follower visibly
 draws over the player's shoulder and a resident, and the draw-order check fails (3,352 frames, 67/68).
 
+### `AdventuraBikes.lua`
+
+Uses a disposable own v16 save. Measures tile timings, Mach and Acro slopes, wheelies, hops,
+rail restrictions, side jumps, follower recovery and VS Seeker steps with all original bikes.
+Its `regional` mode checks both graphics sets in each region, the Bag, Cycling Road and Save/Continue.
+The `baseline`, `legacy-write` and `legacy` modes compare 5.1 timing and verify old bike saves.
+
 ### `BikeShopsAcrossRegions.lua`
 
 Rydel's Cycles in Mauville and the Goldenrod bike shop share `FLAG_RECEIVED_BIKE`, so one shop bike

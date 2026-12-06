@@ -1,7 +1,7 @@
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "AdventuraEggHatch")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraEggHatch")
 local BASE = 0xE66
 local ordinary = os.getenv("PW_EGG_ORDINARY") == "1"
 local female = os.getenv("PW_EGG_FEMALE") == "1"
@@ -208,6 +208,12 @@ F.run(function()
   setVar(VAR_REPEL_STEP_COUNT,0x7FFF)
   setCycles(0,0)
   F.check("fixture preserves valid egg checksum",checksumOk(0) and isEgg(0))
+  if os.getenv("PW_EGG_BIKE") == "1" then
+    addItem(ITEM_MACH_BIKE, 1)
+    F.w16(F.sb1() + S.SaveBlock1.registeredItem, ITEM_MACH_BIKE)
+    F.press("Select", 2); F.idle(90)
+    F.check("ride before the hatching step", F.r8(S.gPlayerAvatar) & 6 ~= 0)
+  end
   armCycle()
   local saw,crashed=hatchMash("starter egg","Down",3000)
   F.check("original hatch scene runs",saw and not crashed)

@@ -58,6 +58,7 @@ u16 GetRSAvatarGraphicsIdByGender(enum Gender gender);
 void PlayerWheelieInPlace(enum Direction direction);
 void PlayerWheelieMove(enum Direction direction);
 void PlayerPopWheelieWhileMoving(enum Direction direction);
+void PlayerSetBikeTrickGraphics(bool32 trick);
 void PlayerUseAcroBikeOnBumpySlope(enum Direction direction);
 void PlayerEndWheelieWhileMoving(enum Direction direction);
 void DoPlayerSpinEntrance(void);

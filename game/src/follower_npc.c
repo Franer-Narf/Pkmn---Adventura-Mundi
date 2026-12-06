@@ -932,7 +932,7 @@ u32 DetermineFollowerNPCState(struct ObjectEvent *follower, u32 state, enum Dire
     newPlayerMB = MapGridGetMetatileBehaviorAt(playerDestX, playerDestY);
 
     if (IsPlayerForcedOntoSameTile(newPlayerMB, playerMoveDirection)
-     && !(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE && playerMoveDirection == DIR_NORTH && newPlayerMB == MB_MUDDY_SLOPE && GetPlayerSpeed() >= PLAYER_SPEED_FAST))
+     && !(TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE) && playerMoveDirection == DIR_NORTH && newPlayerMB == MB_MUDDY_SLOPE && GetPlayerSpeed() >= PLAYER_SPEED_FAST))
     {
         SetFollowerNPCData(FNPC_DATA_FORCED_MOVEMENT, FNPC_FORCED_STAY);
         SetFollowerNPCData(FNPC_DATA_DELAYED_STATE, 0);
@@ -945,7 +945,7 @@ u32 DetermineFollowerNPCState(struct ObjectEvent *follower, u32 state, enum Dire
     if (IsStateMovement(state) && delayedState)
     {
         // Lock face direction for Acro side jump.
-        if (delayedState == MOVEMENT_ACTION_JUMP_DOWN && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE))
+        if (delayedState == MOVEMENT_ACTION_JUMP_DOWN && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE))
             follower->facingDirectionLocked = TRUE;
 
         newState = delayedState + (direction -1);
@@ -1111,7 +1111,7 @@ u32 DetermineFollowerNPCState(struct ObjectEvent *follower, u32 state, enum Dire
         // Acro side hop.
         if (delayedState == MOVEMENT_ACTION_JUMP_DOWN)
         {
-            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE))
+            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE))
                 follower->facingDirectionLocked = TRUE;
 
             return newState;

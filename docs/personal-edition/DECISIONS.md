@@ -62,7 +62,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 2 tiempo/clima | D-07: momento exacto del abono cuando aplique; P-03 sustituida por el reloj de tiempo jugado. | V32-P03 resuelta en 2.1–2.4: ciclo 20/10 y nieve exterior → granizo de combate. |
 | 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 consolidación completadas en alcance dirigido; Fase 3 cerrada; 4.1 autorizada posteriormente. |
 | 4 combate/EXP | D-03 resuelta en 4.5 según la decisión de Liga. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
-| 5 exploración | Bicicletas funcionalmente unificadas aprobadas para 5.2; sin objeto nuevo. | P-06: medallas; V32-P02: capacidades, sprites Johto y submenú aún por comprobar en 5.2. |
+| 5 exploración | 5.2 acredita las capacidades comunes y los sprites de bicicleta de Johto. | Pendientes las medallas de P-06 y las comprobaciones de V32-P02 sobre submenús y habilidades de campo. |
 | 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
 | 8 postgame | D-12: reintento tras derrota, hora de renovación, restricciones detalladas y premios secundarios. | Validar límites diarios y premios íntegros con banco. |
 | 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
@@ -143,7 +143,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | P-10 | Se utiliza Pokémon Adventura Mundi como nombre de trabajo; no se solicita cambio de marca. |
 | P-11 | Roadmap actualizado como planificación técnica; ninguna fase posterior autorizada. |
 | V32-P01 | Comprobación técnica 1.3 realizada: 214 especies, umbral 107 y límite inferior estático de 105 encuentros directos de Hoenn más dos evoluciones; no sustituye un recorrido completo. |
-| V32-P02 | Comprobar capacidades reales de bicicleta, sprites de Johto, submenú y movimientos de campo adicionales. |
+| V32-P02 | 5.2 comprobó las capacidades de bicicleta y los sprites Mach y Acro de Johto en ambos géneros. El submenú y las habilidades de campo adicionales quedan pendientes en sus subtareas correspondientes. |
 | V32-P03 | Resuelta: 20/10 minutos en 2.1–2.2; nieve exterior produce granizo de combate en 2.4. Climas fijos protegidos. |
 | V32-P04 | Definir acreditación de premios si no hay cuenta abierta o saldo al máximo; impedir pérdida/doble abono. |
 | V32-P05 | Verificar aritmética, representación y capacidad segura para 999.999.999 ₽; no reducir precios sin autorización. |
