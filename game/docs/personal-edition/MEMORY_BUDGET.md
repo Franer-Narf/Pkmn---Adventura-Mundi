@@ -1,3 +1,27 @@
+## Medición de 5.6 — elección del acompañante, 2026-12-07
+
+| Región | 5.5 Debian | 5.6 Debian | Delta 5.5 | Delta histórico Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.138.312 B | 23.138.832 B | +520 B | −194.936 B |
+| EWRAM | 239.476 B | 239.476 B | 0 B | +8 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B | −8 B |
+
+La consulta enlazada `GetFollowerSlot` sigue midiendo 228 B y verifica primero la posición ya seguida. La caché temporal sigue midiendo 12 B, con un byte de relleno usado para señalizar el equipo sustituto. El PC añade un byte temporal para el cursor, absorbido por la alineación de EWRAM. El índice persistente ya ocupaba un byte y el incremento de guardado es 0 B. Se reutilizan las tablas y los recursos gráficos originales.
+
+| Escenario medido con la ROM de 5.6 | Heap (B) | Sprites | OAM | Paletas OBJ | Tiles OBJ |
+|---|---:|---:|---:|---:|---:|
+| Latios variocolor, Ruta 101 | 11.520 | 18 | 11 | 9 | 95 |
+| Latios variocolor, Pueblo Villa Raíz | 12.288 | 14 | 32 | 5 | 118 |
+| Vulpix de Alola, mismo pueblo | 12.288 | 14 | 30 | 5 | 118 |
+| Wailord al aire libre, mismo pueblo | 12.288 | 14 | 30 | 5 | 166 |
+| Centro Pokémon, Wailord oculto | 11.520 | 16 | 12 | 6 | 70 |
+| Latios, tras repetir cambios y volver al mismo punto | 12.288 | 14 | 30 | 5 | 118 |
+| Lluvia controlada con Latios | 11.520 | 38 | 37 | 5 | 166 |
+| Nieve controlada con Latios | 11.520 | 16 | 34 | 5 | 120 |
+| Bicicleta Mach, acompañante oculto | 11.520 | 20 | 34 | 5 | 132 |
+
+Los rellenos, los sprites ambientales, las animaciones y el recorte de OAM varían por fotograma. Las muestras del mapa, el clima y la bicicleta incluyen todos sus objetos activos. Wailord y Latios en el mismo pueblo muestran una diferencia de 48 tiles OBJ entre la imagen grande y la normal. El retorno a Latios restaura las mismas asignaciones de heap, sprites, paletas y tiles. Estas muestras dejan pendientes los máximos dinámicos globales.
+
 ## Medición de 5.5 — medallas y Vuelo, 2026-12-06
 
 | Región | 5.4 Debian | 5.5 Debian | Delta 5.4 | Delta histórico Fase 0 Ubuntu |

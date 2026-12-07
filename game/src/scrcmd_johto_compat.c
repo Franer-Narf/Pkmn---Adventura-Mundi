@@ -227,13 +227,9 @@ void ScrCmd_removenamedmon_Compat(struct ScriptContext *ctx)
     // burning one of the six party mail slots for the rest of the save.
     TakeMailFromMon(target);
     ZeroMonData(target);
-    // CompactPartySlots shuffles and zeroes but does NOT maintain gPlayerPartyCount (same trap
-    // remove5mons documents below), and a follower chosen from a now-reshuffled slot would keep
-    // pointing at the wrong mon - Route 31 calls UpdateFollowingPokemon right after us, which
-    // re-reads the slot, so it has to be reset before that runs.
+    // CompactPartySlots follows the chosen slot but leaves the party count to the caller.
     CompactPartySlots();
     CalculatePlayerPartyCount();
-    gSaveBlock2Ptr->followerSlot = 0;
 
     gSpecialVar_Result = REMOVE_NAMED_MON_REMOVED;
 }
@@ -451,6 +447,8 @@ void ScrCmd_remove5mons_Compat(struct ScriptContext *ctx)
         return;
     }
 
+    GetFollowerSlot();
+    SetFollowerPartyTemporary(TRUE);
     for (i = 1; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES, NULL) != SPECIES_NONE)
@@ -468,9 +466,6 @@ void ScrCmd_remove5mons_Compat(struct ScriptContext *ctx)
     {
         CompactPartySlots();
         CalculatePlayerPartyCount();
-        // Same hazard DepositPartyToPC (region_switch.c) documents: a follower chosen from
-        // slots 2-6 would keep pointing into a now-emptied/reshuffled slot for the contest.
-        gSaveBlock2Ptr->followerSlot = 0;
     }
 
     gSpecialVar_Result = MON_GIVEN_TO_PARTY;

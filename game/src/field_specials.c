@@ -4588,6 +4588,8 @@ void PreparePartyForSkyBattle(void)
 
     FlagSet(B_FLAG_SKY_BATTLE);
     SavePlayerParty();
+    GetFollowerSlot();
+    SetFollowerPartyTemporary(TRUE);
 
     for (i = 0; i < partyCount; i++)
     {

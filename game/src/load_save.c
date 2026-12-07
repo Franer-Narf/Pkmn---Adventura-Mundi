@@ -339,6 +339,7 @@ void LoadPlayerParty(void)
 {
     int i;
 
+    SetFollowerPartyTemporary(FALSE);
     gPartiesCount[B_TRAINER_PLAYER] = *GetSavedPlayerPartyCount();
     // Checksummed but not validated: a crafted/corrupt save can carry up to 255 here, and
     // every fork loop that trusts the count (battle_net, pokevial) walks past the party row.
@@ -412,8 +413,12 @@ void LoadObjectEvents(void)
 
 void CopyPartyAndObjectsToSave(void)
 {
-    SyncFollowerSlotForSave();
-    SavePlayerParty();
+    // A temporary team already has the real party, and its follower slot, parked in the save.
+    if (!IsFollowerPartyTemporary())
+    {
+        GetFollowerSlot();
+        SavePlayerParty();
+    }
     SaveObjectEvents();
     // Every save path in src/save.c funnels through here, which makes it the one place a
     // SaveBlock3 checksum can be stamped without chasing each write entry point individually.
@@ -446,6 +451,7 @@ void CopyPartyAndObjectsFromSave(void)
     if (gSaveBlock2Ptr->saveVersion == 14)
         MigrateV14RibbonTitles();
     LoadPlayerParty();
+    SetFollowerSlot(gSaveBlock2Ptr->followerSlot);
     LoadObjectEvents();
 }
 

@@ -262,6 +262,7 @@ local function runCase(c, base, seed)
   assert(F.warpTo(0, 2, 6, 0, 3, 4, 0, 0, 0, FRONTIER, LOBBY, tag), "lobby warp failed")
   F.idle(60)
   local party0 = partyBytes()
+  local personalities0 = personalities()
   local follower0 = follower()
   local bp0 = F.r16(F.sb2() + BP)
   local lv = c.open and 1 or 0
@@ -281,7 +282,7 @@ local function runCase(c, base, seed)
   local doors, rooms, pauseDone, resumed, ended = 0, {}, false, false, false
   local answers = {}
   local lastMap, talked, door, inB, battles, wilds, lastNum = -1, false, nil, false, 0, 0, -1
-  local resumeParty = nil
+  local resumeParty, retirementAsked = nil, false
   for f = 1, 160000 do
     if F.reportCrash(tag .. "_" .. f) then break end
     if TRACE and f % 2000 == 0 then
@@ -335,6 +336,13 @@ local function runCase(c, base, seed)
               pauseDone = true
               F.press("A", 2); F.idle(30)
             end
+          elseif c.retireAfterResume and resumed and not retirementAsked then
+            if walkTo(GRID[THREE], 4, 9) then
+              F.face("Down")
+              answers = { 1, 1, 0 } -- Stop, decline a second save, retire.
+              retirementAsked = true
+              F.press("A", 2); F.idle(30)
+            end
           else
             door = door or DOORS[roll() % 3 + 1]
             walkTo(GRID[THREE], door[1], door[2])
@@ -365,8 +373,13 @@ local function runCase(c, base, seed)
   local streak, record, total = sb2u16(PIKE_STREAK + lvSuffix), sb2u16(PIKE_RECORD + lvSuffix), sb2u16(PIKE_TOTAL + lvSuffix)
   local bp = F.r16(F.sb2() + BP)
   F.check(tag .. ": back in the lobby with control", ended and F.grp() == FRONTIER and F.mapn() == LOBBY, where())
-  F.check(tag .. ": the party is byte-identical to the one that walked in", partyBytes() == party0,
-    "now " .. personalities())
+  if c.retireAfterResume then
+    F.check(tag .. ": the same Pokémon return in the original order", personalities() == personalities0,
+      "now " .. personalities())
+  else
+    F.check(tag .. ": the party is byte-identical to the one that walked in", partyBytes() == party0,
+      "now " .. personalities())
+  end
   F.check(tag .. ": frontier status cleared", F.r8(F.sb2() + STATUS) == 0, "status=" .. F.r8(F.sb2() + STATUS))
   if c.resetAfter then
     -- The last save is the lobby's, so Continue lands there and the attendant ends the challenge
@@ -377,6 +390,9 @@ local function runCase(c, base, seed)
     F.check(tag .. ": the record and the total are unchanged", record == record0 and total == total0,
       string.format("record %d -> %d, total %d -> %d", record0, record, total0, total))
     F.check(tag .. ": no Battle Points for the unsaved challenge", bp == bp0, string.format("%d -> %d", bp0, bp))
+  elseif c.retireAfterResume then
+    F.check(tag .. ": continued and retired using the attendant", resumed and retirementAsked and ended)
+    F.check(tag .. ": retiring after Continue does not award Battle Points", bp == bp0)
   else
     F.check(tag .. ": seven rooms were played", doors == 7, "doors=" .. doors)
     F.check(tag .. ": the streak counts the fourteen rooms", streak == streak0 + 14, string.format("%d -> %d", streak0, streak))
@@ -405,7 +421,7 @@ local function runCase(c, base, seed)
 end
 
 F.run(function()
-  assert(F.boot(100), "Fresh game did not boot")
+  assert(F.boot(), "Game did not boot")
   for i, sp in ipairs(SPECIES) do giveMon(sp, MOVES[i]) end
   F.check("six Pokemon in the party", F.r8(S.gPartiesCount) == 6, "n=" .. F.r8(S.gPartiesCount))
   for i, item in ipairs(ITEMS) do setHeldItem(party(i - 1), item) end

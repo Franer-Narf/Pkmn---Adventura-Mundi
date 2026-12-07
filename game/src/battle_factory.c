@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_object_movement.h"
 #include "battle.h"
 #include "battle_factory.h"
 #include "battle_factory_screen.h"
@@ -218,6 +219,8 @@ static void FactoryDummy2(void)
 
 static void SelectInitialRentalMons(void)
 {
+    GetFollowerSlot();
+    SetFollowerPartyTemporary(TRUE);
     ZeroPlayerPartyMons();
     DoBattleFactorySelectScreen();
 }
@@ -355,6 +358,8 @@ static void SetPlayerAndOpponentParties(void)
 
     if (gSpecialVar_0x8005 < 2)
     {
+        GetFollowerSlot();
+        SetFollowerPartyTemporary(TRUE);
         ZeroPlayerPartyMons();
         for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
         {

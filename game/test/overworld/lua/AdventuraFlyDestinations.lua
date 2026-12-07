@@ -62,21 +62,25 @@ local function give(id)
   script(bytes)
 end
 
-local function createFlyMon()
-  flySlot = F.r8(S.gPartiesCount)
+local function giveMon(species)
   local fn = S.ScrCmd_createmon | 1
   local bytes = {0x23}; put16(bytes, fn & 0xFFFF); put16(bytes, fn >> 16)
   bytes[#bytes + 1], bytes[#bytes + 2] = 0, 6
-  put16(bytes, 18); put16(bytes, 32)
+  put16(bytes, species); put16(bytes, 32)
   put16(bytes, 0); put16(bytes, 2) -- optional moves (createmon bit 17)
   put16(bytes, 33) -- Tackle, deliberately no Fly
   bytes[#bytes + 1] = 2
   script(bytes)
+end
+
+local function createFlyMon()
+  flySlot = F.r8(S.gPartiesCount)
+  giveMon(18)
   flag(0x948, true) -- The party icon is available once a Pokémon has been received.
   local addr = S.gParties + flySlot * S.Pokemon.size
   local preFlyHp = F.r16(addr + S.Pokemon.maxHP) - 7
   F.w16(addr + S.Pokemon.hp, preFlyHp)
-  F.w8(F.sb2() + S.SaveBlock2.followerSlot, flySlot)
+  if scenario ~= "global" then F.w8(F.sb2() + S.SaveBlock2.followerSlot, flySlot) end
   F.check("legal flyer prepared with non-full HP", F.r8(S.gPartiesCount) == flySlot + 1 and preFlyHp > 0)
 end
 
@@ -98,20 +102,25 @@ local function flyMap()
   return F.cb2() == S.CB2_FlyMap
 end
 
-local function useFly()
+local function usePartyAction(slot, action)
   tap("Start", 60)
   if not F.selectStartIcon(1) then return false end
   tap("A", 65)
   if F.cb2() ~= S.CB2_UpdatePartyMenu then return false end
   for _ = 1, 8 do
     local current = F.r8(S.gPartyMenu + 9)
-    if current == flySlot then break end
-    tap(current > flySlot and "Up" or "Down")
+    if current == slot then break end
+    tap(current > slot and "Up" or "Down")
   end
-  if F.r8(S.gPartyMenu + 9) ~= flySlot then return false end
+  if F.r8(S.gPartyMenu + 9) ~= slot then return false end
   tap("A", 50)
-  if not F.selectPartyAction(30 + 5) then return false end -- Fly
+  if not F.selectPartyAction(action) then return false end
   tap("A", 65)
+  return true
+end
+
+local function useFly()
+  if not usePartyAction(flySlot, 30 + 5) then return false end
   return flyMap() or waitFor(flyMap, 45), true
 end
 
@@ -372,6 +381,22 @@ local function globalTravel()
     flag(0xA4B + badge, false)
   end
   if not F.check("reaches Route 101 in Hoenn", warp(0, 16, 8, 10)) then return end
+  F.check("the starter egg has no Follow action", not usePartyAction(0, 28))
+  leaveMenus()
+  local companionSlot = flySlot - 1
+  local companion = S.gParties + companionSlot * S.Pokemon.size
+  local chose = usePartyAction(companionSlot, 28)
+  if chose then tap("A", 50) end
+  leaveMenus()
+  F.check("selects a companion other than the Pokémon that will Fly", chose,
+    string.format("fly slot %d, party %d, follower %d", flySlot, F.r8(S.gPartiesCount),
+      F.r8(F.sb2() + S.SaveBlock2.followerSlot)))
+  local followerPid, followerOt = F.r32(companion), F.r32(companion + 4)
+  local function followerStillChosen()
+    return F.r8(F.sb2() + S.SaveBlock2.followerSlot) == companionSlot + 1
+      and F.r32(companion) == followerPid and F.r32(companion + 4) == followerOt
+  end
+  F.check("the chosen Pokémon has its own party identity", followerStillChosen() and flySlot ~= 0)
   flag(0x957, true)
   local opened, attempted = useFly()
   F.check("Fly is refused before any of the three badges", attempted and not opened)
@@ -438,9 +463,11 @@ local function globalTravel()
     end
     local destination = stop.name == "Johto" and locations.cherrygrove or stop.town
     if not land(stop.name .. " original town landing", destination) then return end
+    F.check(stop.name .. " keeps the original companion through ferry, gate and flight", followerStillChosen())
     if stop.name == "Kanto" then
       if not F.check("Continue keeps the foreign Fly unlock via the existing badge", saveContinue()
         and flag(0x954) and allForeignBadgesClear()) then return end
+      F.check("Continue in Kanto restores the companion's identity", followerStillChosen())
       if not begin("Kanto after Continue", stop.chart) then return end
       F.check("cancelling after Continue returns to Kanto", cancel() and atMap(37, 0))
     end
@@ -455,6 +482,7 @@ local function globalTravel()
   if not F.check("original hub route returns to Slateport", selectTravelOption(1) and selectTravelOption(0)
     and waitFor(function() return atMap(9, 9) and awake() end, 2400, "A"),
     string.format("at %d/%d", F.grp(), F.mapn())) then return end
+  F.check("the round trip retains the same companion in Hoenn", followerStillChosen())
   F.check("return retains the Feather Badge and regional independence", flag(0x954) and allForeignBadgesClear())
   tap("Down", 90)
   if not F.check("leave the ferry terminal through its original door", waitFor(function() return atMap(0, 1) and awake() end, 400)) then return end
@@ -503,6 +531,7 @@ F.run(function()
     F.check("positions the fresh fixture at Birch's lab", F.warpTo(0,0,1,0,0,4,0,0,0,1,4,"fresh_lab"))
     F.idle(100)
   end
+  if scenario == "global" then giveMon(1) end
   createFlyMon()
   if scenario == "global" then globalTravel()
   elseif scenario == "existing" then existingSave()

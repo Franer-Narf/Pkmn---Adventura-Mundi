@@ -1,3 +1,9 @@
+## Decisión aprobada para 5.6 — elección del individuo, 2026-12-07
+
+La elección manual se aplica al Pokémon concreto del equipo activo. Una ocultación, un debilitamiento o un equipo temporal conserva la elección. La salida definitiva vuelve a la selección automática. Al recuperarse, el elegido reaparece cuando el contexto lo permite. Elegir otra vez al mismo Pokémon devuelve el control al primer integrante elegible.
+
+Se conserva `SaveBlock2.followerSlot` en 0x93 con su representación original, 0 para el modo automático y 1–6 para el integrante. Las operaciones que cambian el orden siguen el índice de origen y conservan la identificación temporal por personalidad e ID del entrenador original para las demás consultas. Se conservan las restricciones de aparición y el sprite sustituto del motor. El diseño visual, el seguimiento original y el maestro v3.3 se preservan.
+
 ## Decisión aprobada para 5.5 — alcance global de la medalla de Vuelo, 2026-12-06
 
 Vuelo es la única habilidad de campo cuyo desbloqueo mediante medalla se conserva globalmente entre Hoenn, Johto y Kanto. Basta con obtener legítimamente la Medalla Pluma de Hoenn, la Medalla Tormenta de Johto o la Medalla Trueno de Kanto. La consulta se deriva de las tres banderas existentes y se aplica también a partidas anteriores. Se mantienen los requisitos de Pokémon compatible, mapa, escena, destino y descubrimiento.

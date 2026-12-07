@@ -580,6 +580,7 @@ EWRAM_DATA static s8 sCursorArea = 0;
 EWRAM_DATA static s8 sCursorPosition = 0;
 EWRAM_DATA static u8 sLastBoxColumn = 0;
 EWRAM_DATA static bool8 sIsMonBeingMoved = 0;
+EWRAM_DATA static bool8 sMovingMonWasFollower = FALSE;
 EWRAM_DATA static u8 sMovingMonOrigBoxId = 0;
 EWRAM_DATA static u8 sMovingMonOrigBoxPos = 0;
 EWRAM_DATA static u8 sCursorMode = 0;
@@ -6580,11 +6581,13 @@ static void RefreshDisplayMon(void)
 
 static void SetMovingMonData(u8 boxId, u8 position)
 {
+    sMovingMonWasFollower = FALSE;
     if (boxId == TOTAL_BOXES_COUNT)
     {
-        sStorage->movingMon = gParties[B_TRAINER_PLAYER][sCursorPosition];
-        if (&gParties[B_TRAINER_PLAYER][sCursorPosition] == GetFirstLiveMon())
+        sStorage->movingMon = gParties[B_TRAINER_PLAYER][position];
+        if (&gParties[B_TRAINER_PLAYER][position] == GetFirstLiveMon())
             gFollowerSteps = 0;
+        sMovingMonWasFollower = DetachFollowerFromPartySlot(position);
     }
     else
     {
@@ -6605,6 +6608,8 @@ static void SetPlacedMonData(u8 boxId, u8 position)
     {
         gParties[B_TRAINER_PLAYER][position] = sStorage->movingMon;
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][position];
+        if (sMovingMonWasFollower)
+            SetFollowerSlot(position + 1);
         if (mon == GetFirstLiveMon())
             gFollowerSteps = 0;
         SetMonFormPSS(&mon->box, FORM_CHANGE_WITHDRAW);
@@ -6614,6 +6619,7 @@ static void SetPlacedMonData(u8 boxId, u8 position)
         SetBoxMonAt(boxId, position, &sStorage->movingMon.box);
         SetMonFormPSS(&gPokemonStoragePtr->boxes[boxId][position], FORM_CHANGE_DEPOSIT);
     }
+    sMovingMonWasFollower = FALSE;
 }
 
 static void PurgeMonOrBoxMon(u8 boxId, u8 position)
@@ -6626,8 +6632,12 @@ static void PurgeMonOrBoxMon(u8 boxId, u8 position)
 
 static void SetShiftedMonData(u8 boxId, u8 position)
 {
+    bool32 shiftedFollower = FALSE;
     if (boxId == TOTAL_BOXES_COUNT)
+    {
+        shiftedFollower = DetachFollowerFromPartySlot(position);
         sStorage->tempMon = gParties[B_TRAINER_PLAYER][position];
+    }
     else
         BoxMonAtToMon(boxId, position, &sStorage->tempMon);
 
@@ -6639,6 +6649,7 @@ static void SetShiftedMonData(u8 boxId, u8 position)
         UpdateSpeciesSpritePSS(&gPokemonStoragePtr->boxes[boxId][position]);
     
     sStorage->movingMon = sStorage->tempMon;
+    sMovingMonWasFollower = shiftedFollower;
     SetDisplayMonData(&sStorage->movingMon, MODE_PARTY);
     sMovingMonOrigBoxId = boxId;
     sMovingMonOrigBoxPos = position;
@@ -6699,6 +6710,8 @@ static void ReleaseMon(void)
                 item = GetBoxMonDataAt(boxId, sCursorPosition, MON_DATA_HELD_ITEM);
         }
 
+        if (boxId == TOTAL_BOXES_COUNT)
+            DetachFollowerFromPartySlot(sCursorPosition);
         PurgeMonOrBoxMon(boxId, sCursorPosition);
     }
     if (item != ITEM_NONE)

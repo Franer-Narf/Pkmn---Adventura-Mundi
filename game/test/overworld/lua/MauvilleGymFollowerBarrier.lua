@@ -17,7 +17,6 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "MauvilleGymFollowerBarrier")
 
-local HUB_GROUP = 100
 local OBJ_EVENT_ID_FOLLOWER = 0xFE
 local SPECIES_PIKACHU = 25
 local VAR_REPEL_STEP_COUNT = 0x4021
@@ -112,7 +111,7 @@ local function pressFrom(tag, fromX, fromY, dir, barrier, nextDir)
 end
 
 F.run(function()
-  if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  if not F.boot() then F.check("boot to the field", false); F.finish(); return end
   createMon(SPECIES_PIKACHU, 30)
   F.check("a Pikachu leads the party", F.r8(S.gPartiesCount) >= 1)
   for _, id in ipairs(GYM_TRAINERS) do setFlag(TRAINER_FLAGS_START + id) end

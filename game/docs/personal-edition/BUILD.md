@@ -1,3 +1,61 @@
+## 5.6 — compilación de la elección del acompañante, 2026-12-07
+
+Se compararon `main`, la etiqueta `adventura-5.5-stable` y ambas referencias en el remoto privado `adventura`. Las cuatro identificaban `c8160f5a6315d43edb558b91bf93010a53a2238c`. Build incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se conservaron los objetos y las cachés. El build emitió los avisos heredados de API de equipo obsoleta y funciones de fusión sin consumidor.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `1715d9512772247b710e5d9df177c58592aa0358ed78bb9a94144c3626a51ad7` |
+| ELF | `6b957d2116f63b4732bd67be879d94550a6ec845f755fb4e4c19fa5a8195639b` |
+| Mapa | `7753f8c154d1a791e07f08a93f11594af169c20bb5c3732cf25568fead1fafa0` |
+
+ROM enlazada **23.138.832 B** (+520 B frente a 5.5), EWRAM **239.476 B** e IWRAM **28.204 B** (ambas sin variación). El cartucho contiene 33.554.432 B tras el relleno. Frente a la medición histórica de Fase 0 en Ubuntu, el delta es −194.936 B, +8 B y −8 B, respectivamente. El desglose de identificación y las muestras dinámicas se registran en `MEMORY_BUDGET.md`.
+
+Pruebas **6/6 C** y **338/338 Lua**, con código 0, `VERDICT` y `case-result` en las ejecuciones aprobadas del candidato. Fuente del guardado 26/26, ABI 53/53 y exclusión de Arceus 18/18. El guardado de reordenación contiene ambos slots válidos, contadores 2/1 y checksum regional coincidente. La Sierpe guardó ambos slots y continuó con sus seis integrantes. El archivo de Vuelo en Kanto tiene su primer slot válido. El offset 0x93 y `teams[3]` se conservan. La fixture original sigue en SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. Maestro v3.3, índice y 32 extractos idénticos a 5.5 y a sus copias.
+
+Reproducción desde `game/`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=$(mktemp -d .cache/phase5-6-verify.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua
+make modern -j8 > "$work/build.log" 2>&1
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map
+make check -j4 TESTS=test/follower_choice.c \
+  TEST_SRCS="test/follower_choice.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+python3 test/overworld/FollowerGraphics.py
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba \
+  --elf pokemonworld.elf --out "$work/final"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/final" --out "$work/runs" "$@"
+}
+for suite in FollowerPartyReorder FrontierFollowerChoice PikeFollowerChoice BugContestPartyLock \
+             WaterFieldMoves AdventuraFieldAbilities MauvilleGymFollowerBarrier; do
+  run_lua "$lua/$suite.lua" pokemonworld.gba "$fixture"
+done
+run_lua --case-name FollowerBattle --env PW_FOLLOW_CASE=battle \
+  "$lua/FollowerPartyReorder.lua" pokemonworld.gba "$fixture"
+run_lua --env 'PW_EVO_ONLY=stone evolution from the bag' \
+  "$lua/EvolutionMashStress.lua" pokemonworld.gba "$fixture"
+run_lua --case-name Fly-global --env PW_FLY_CASE=global "$lua/AdventuraFlyDestinations.lua"
+run_lua "$lua/AdventuraRegionalReturn.lua"
+python3 test/overworld/NativeRunner.py run --bundle .cache/phase5-5/final --out "$work/runs" \
+  --case-name FollowerPriorWrite --env PW_FOLLOW_CASE=save-prior \
+  "$lua/FollowerPartyReorder.lua" .cache/phase5-5/final/pokemonworld.gba "$fixture"
+head -c 131072 "$work"/runs/FollowerPriorWrite-*/emulator/Verify1.sav > "$work/previous.raw.sav"
+python3 test/overworld/SavePatch.py "$work/previous.raw.sav"
+run_lua --case-name FollowerPriorLoad --env PW_FOLLOW_CASE=verify-prior \
+  "$lua/FollowerPartyReorder.lua" pokemonworld.gba "$work/previous.raw.sav"
+python3 test/overworld/SavePatch.py "$work"/runs/{FollowerPartyReorder,Fly-global,PikeFollowerChoice}-*/emulator/Verify1.sav
+```
+
+Los logs, guardados, objetos, ROM y ELF se conservan localmente en `game/.cache/phase5-6/`. El catálogo de pruebas y sus límites se describen en `TEST_PLAN.md`.
+
 ## 5.5 — compilación de medallas regionales y Vuelo, 2026-12-06
 
 La rama `main`, la etiqueta `adventura-5.4-stable` y ambas referencias en el remoto privado `adventura` partían de `21fbd2eb022e4a8561eda582d9d182c91a4846bc`. Build incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos y herramientas de 5.4 con GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-5/`.

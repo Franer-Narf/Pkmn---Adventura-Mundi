@@ -126,11 +126,13 @@ local function leaveMenus()
 end
 
 F.run(function()
-  if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
+  if not F.boot() then F.check("boot the own v16 fixture", false); F.finish(); return end
   setJohto()
   sb1Flag(FLAG_SYS_POKEMON_GET, true)
   for _, sp in ipairs(TEAM) do give(sp) end
   F.check("setup: a team of three", count() == 3, "count=" .. count())
+  local followerPid = F.r32(S.gParties + 2 * S.Pokemon.size)
+  F.w8(F.sb2() + S.SaveBlock2.followerSlot, 3)
 
   if not F.warpTo(0, 8, 3, 0, 0, 7, 0, 0, 0, GATE_G, GATE_M, "gate") then
     F.check("warp to the National Park gate", false, where()); F.finish(); return
@@ -150,6 +152,7 @@ F.run(function()
   F.check("the attendant sends the player into the contest", inContest() and sb1Flag(FLAG_SYS_BUG_CONTEST_MODE),
     string.format("at %s state=%d", where(), contestState()))
   F.check("only the lead enters the contest", count() == 1, "count=" .. count())
+  F.check("the parked follower slot survives entering the contest", F.r8(F.sb2() + S.SaveBlock2.followerSlot) == 3)
 
   if not openParty() then F.check("open the party menu in the contest", false, where()); F.finish(); return end
   F.shot("contest_party")
@@ -163,10 +166,14 @@ F.run(function()
   if inPartyMenu() then
     F.press("A", 3); F.idle(50)
     F.shot("contest_lead_actions")
-    -- The action menu is a standard menu (sMenu): rows = maxCursorPos + 1. Outside the contest the
-    -- lead's list is Summary, Switch-free Item, Follow, Nickname, Cancel; parked, Summary and Cancel.
-    local rows = F.rs8(S.sMenu + S.Menu.maxCursorPos) + 1
-    F.check("the parked lead's action menu has no held-item, Follow or Nickname rows", rows == 2, "rows=" .. rows)
+    local actions = F.partyActions()
+    local allowed = #actions > 0
+    for _, action in ipairs(actions) do
+      -- Summary, Cancel and field abilities remain available.
+      allowed = allowed and (action == 0 or action == 2 or action >= 30)
+    end
+    F.check("the parked lead's action menu has no held-item, Follow or Nickname rows", allowed,
+      table.concat(actions, ","))
   end
   leaveMenus()
 
@@ -180,6 +187,8 @@ F.run(function()
     drain(30)
   end
   F.check("retired with the team back", F.grp() == GATE_G and F.mapn() == GATE_M and count() == 3, where())
+  F.check("restoring the party keeps the original follower's identity",
+    F.r8(F.sb2() + S.SaveBlock2.followerSlot) == 3 and F.r32(S.gParties + 2 * S.Pokemon.size) == followerPid)
   local ctl = openParty() and pcOpened()
   F.shot("gate_after_R")
   F.check("control: after the contest R opens the PC", ctl, string.format("cb2=%08X", F.cb2()))
