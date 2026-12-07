@@ -1,3 +1,24 @@
+## Medición de 5.7 — interacciones naturales
+
+| Región | 5.6 Debian | 5.7 Debian | Delta 5.6 | Delta histórico Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.138.832 B | 23.139.408 B | +576 B | −194.360 B |
+| EWRAM | 239.476 B | 239.480 B | +4 B | +12 B |
+| IWRAM | 28.204 B | 28.204 B | 0 B | −8 B |
+
+Las funciones enlazadas del regalo ocupan 140 B en conjunto y la lista tiene 12 B. El contador tiene 1 B efectivo en EWRAM. El delta de enlace incluye alineación. La entrada ampliada de interacción crece de 994 B a 1.344 B e integra la selección de la reacción, el grito del ejemplar y la validación del objeto. Los iconos, textos originales, saltos y diálogo conservan sus recursos. Coste persistente de 0 B.
+
+| Muestra de interacción | Heap (B) | Sprites | OAM | Tiles OBJ | Paletas OBJ | Tareas |
+|---|---:|---:|---:|---:|---:|---:|
+| Diálogo original | 11.568 | 14 | 30 | 118 | 5 | 5 |
+| Caricia | 11.568 | 14 | 30 | 118 | 5 | 5 |
+| Regalo | 11.568 | 14 | 32 | 118 | 5 | 5 |
+| Lluvia | 11.568 | 38 | 38 | 166 | 5 | 5 |
+| Nieve | 11.568 | 20 | 38 | 124 | 5 | 5 |
+| Campo tras varias interacciones | 11.520 | 14 | 30 | 118 | 5 | 4 |
+
+La muestra de campo tras la caricia y tras las conversaciones repetidas conserva las mismas asignaciones. Los 48 B y la tarea del diálogo se recuperan al terminar. Las muestras incluyen los recursos ambientales del mapa. Los máximos dinámicos globales quedan pendientes.
+
 ## Medición de 5.6 — elección del acompañante, 2026-12-07
 
 | Región | 5.5 Debian | 5.6 Debian | Delta 5.5 | Delta histórico Fase 0 Ubuntu |

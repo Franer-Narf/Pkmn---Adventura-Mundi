@@ -288,7 +288,7 @@ WANT = [
     "gReadWriteSector", "gDamagedSaveSectors", "gLastWrittenSector",
     "sGlobalScriptContextStatus",
     "sSecondaryTilesetAnimCallback", "sSecondaryTilesetAnimCounter",
-    "sCondMsg43", "EventScript_Follower",
+    "sCondMsg43", "EventScript_Follower", "sFollowerGiftSteps",
     "CB2_InitPartyMenu", "CB2_Bag",
     # BagSortChord.lua tells the bag's list, its context menu and its message apart by task func.
     "Task_BagMenu_HandleInput", "Task_ItemContext_MultipleRows", "Task_ContinueTaskAfterMessagePrints",

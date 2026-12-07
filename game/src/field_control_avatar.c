@@ -7,6 +7,7 @@
 #include "dexnav.h"
 #include "faraway_island.h"
 #include "follower_npc.h"
+#include "follower_helper.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -433,7 +434,8 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
     else if (IsOverworldWildEncounter(&gObjectEvents[objectEventId], OWE_ANY))
         script = GetOverworlWildEncounterScript(objectEventId);
     else if (gObjectEvents[objectEventId].localId == OBJ_EVENT_ID_FOLLOWER)
-        script = EventScript_Follower;
+        return gObjectEvents[objectEventId].invisible || gObjectEvents[objectEventId].offScreen || !IsFollowerVisible()
+            ? NULL : EventScript_Follower;
     else if (InTrainerHill() == TRUE)
         script = GetTrainerHillTrainerScript();
     else
@@ -777,7 +779,11 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
+    {
         UpdateVsSeekerStepCounter();
+        if (OW_FOLLOWERS_ENABLED && gPartiesCount[B_TRAINER_PLAYER] != 0 && !IsFollowerPartyTemporary())
+            Follower_CountGiftStep();
+    }
     UpdateFriendshipStepCounter();
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();

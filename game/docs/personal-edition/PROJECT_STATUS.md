@@ -1,3 +1,9 @@
+## 5.7 — interacciones naturales con el acompañante
+
+**Completada en alcance dirigido.** RF-22 acredita la interacción original con A, caricias aleatorias, reacciones contextuales y entrega ocasional de bayas. El Pokémon representado aporta el mote, el grito y los datos que condicionan la reacción, incluido un sustituto consciente. Una oportunidad por 128 pasos permite un único sorteo al 5 %, 10 % o 15 %, según la amistad. Se consume incluso ante un fallo o una bolsa llena. Continue vuelve a empezar el intervalo sin oportunidad gratuita. La elección del acompañante y el inventario persisten.
+
+La decisión sustituye el modelo anterior de cuidados y se aplica a la futura parcela cuando se autorice. Se conservan RF-05, RF-06, RF-20, P-06 y V32-P02. RF-23 queda pendiente de 5.8. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales, SpinTileFollowerMenu y las suites heredadas sin clasificar.
+
 ## 5.6 — elección y persistencia del acompañante, 2026-12-07
 
 **Completada en alcance dirigido.** RF-05 conserva el submenú, el objeto de campo, las animaciones y el guardado originales. Se puede elegir cualquiera de los seis integrantes válidos, incluido uno debilitado. El cambio de orden acompaña al individuo aunque otro comparta personalidad e ID de entrenador original. Si el elegido se debilita aparece temporalmente un aliado consciente. El PC, la guardería y las entregas definitivas cancelan solo la elección del miembro que sale. Los equipos temporales conservan el índice del equipo real, incluido el guardado tras pausar la Sierpe Batalla.

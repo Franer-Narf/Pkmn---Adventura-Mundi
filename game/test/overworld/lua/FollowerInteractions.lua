@@ -1,0 +1,375 @@
+-- Exercise the normal A interaction, never invoke the gift or reaction functions directly.
+local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
+package.path = here .. "?.lua;" .. package.path
+local S = require("symbols")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "FollowerInteractions")
+local fresh = os.getenv("PW_FOLLOW_FRESH") == "1"
+local stepAddress = S.sFollowerGiftSteps
+local berries = {514, 515, 516, 517, 518, 520}
+local function mon(slot) return S.gParties + slot * S.Pokemon.size end
+local function slotAddress() return F.sb2() + S.SaveBlock2.followerSlot end
+local function standing()
+  return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) == 2
+end
+local function tap(key, settle)
+  F.press(key, 2); F.idle(settle or 14)
+end
+
+local function halfword(t, n)
+  t[#t + 1], t[#t + 2] = n & 255, (n >> 8) & 255
+end
+local function script(t)
+  local buf, context = S.gStringVar4 + 960, S.sGlobalScriptContext
+  for i, b in ipairs(t) do F.w8(buf + i - 1, b) end
+  F.w8(context, 0)
+  F.w8(context + 1, 1)
+  F.w32(context + 4, 0)
+  F.w32(context + S.ScriptCtx.scriptPtr, buf)
+  F.w8(S.sGlobalScriptContextStatus, 0)
+  F.idle(25)
+end
+local function give(species)
+  local t = {0x23}
+  halfword(t, S.ScrCmd_createmon | 1); halfword(t, S.ScrCmd_createmon >> 16)
+  t[#t + 1], t[#t + 2] = 0, 6
+  halfword(t, species); halfword(t, 25); halfword(t, 0); halfword(t, 0)
+  t[#t + 1] = 2
+  script(t)
+end
+local function warp(group, map, x, y)
+  local t = {0x39, group, map, 255}
+  halfword(t, x); halfword(t, y)
+  t[#t + 1], t[#t + 2] = 0x27, 2
+  script(t)
+  F.idle(160)
+  return standing() and F.grp() == group and F.mapn() == map
+end
+local function displayed()
+  for i = 0, 15 do
+    local obj = S.gObjectEvents + i * S.ObjectEvent.stride
+    if F.r8(obj) & 1 ~= 0 and F.r8(obj + S.ObjectEvent.localId) == 0xFE
+      and F.r8(obj + S.ObjectEvent.flags1) & 96 == 0 then return obj end
+  end
+end
+local function turnToFollower()
+  local obj = displayed()
+  if not obj then return false end
+  local x,y = F.pos()
+  local dx,dy = F.rs16(obj + S.ObjectEvent.x) - 7 - x, F.rs16(obj + S.ObjectEvent.y) - 7 - y
+  if math.abs(dx) + math.abs(dy) ~= 1 then return false end
+  local dirs = {Up=2,Down=1,Left=3,Right=4}
+  local dir = dx == 0 and (dy < 0 and "Up" or "Down") or (dx < 0 and "Left" or "Right")
+  local player = S.gObjectEvents + F.r8(S.gPlayerAvatar + 5) * S.ObjectEvent.stride
+  if F.r8(player + S.ObjectEvent.facing) & 15 ~= dirs[dir] then F.face(dir) end
+  return displayed() ~= nil and F.pos() == x and select(2,F.pos()) == y
+end
+
+local function rawString(address)
+  local t = {}
+  for i = 0, 127 do
+    local v = F.r8(address + i)
+    if v == 255 then break end
+    if v >= 187 and v <= 212 then t[#t + 1] = string.char(65 + v - 187)
+    elseif v >= 213 and v <= 238 then t[#t + 1] = string.char(97 + v - 213)
+    else t[#t + 1] = " " end
+  end
+  return table.concat(t)
+end
+local function berriesHeld()
+  local ptr = F.r32(S.gBagPockets + 3 * S.BagPocket.stride)
+  local key = F.r16(F.sb2() + S.SaveBlock2.encryptionKey)
+  local items = {}
+  for i = 0, F.pocketCap(3) - 1 do
+    local at = ptr + 4 * i
+    local id = F.r16(at)
+    if id ~= 0 then items[id] = (items[id] or 0) + (F.r16(at + 2) ~ key) end
+  end
+  return items
+end
+local function count(items)
+  local n = 0
+  for _, q in pairs(items) do n = n + q end
+  return n
+end
+local function seed(n)
+  F.w32(S.gRngValue, n)
+  F.w32(S.gRngValue + 4, 0)
+  F.w32(S.gRngValue + 8, 0)
+  F.w32(S.gRngValue + 12, 0)
+end
+local function resources(label)
+  local heap, sprites, tiles, palettes, tasks = 0, 0, 0, 0, 0
+  local addr = S.gHeap
+  for _ = 1, 512 do
+    if addr < S.gHeap or addr >= S.gHeap + 0x1C500 or F.r16(addr + 2) ~= 0xA3A3 then break end
+    if F.r16(addr) & 1 ~= 0 then heap = heap + (F.r32(addr + S.MemBlock.size) & S.MemBlock.sizeMask) end
+    addr = F.r32(addr + S.MemBlock.next)
+    if addr == S.gHeap then break end
+  end
+  for i = 0, 63 do sprites = sprites + (F.r8(S.gSprites + i * S.Sprite.stride + S.Sprite.inUse) & 1) end
+  for i = 0, 15 do
+    if F.r16(S.sSpritePaletteTags + 2 * i) ~= 0xFFFF then palettes = palettes + 1 end
+    if F.r8(S.gTasks + S.Task.stride * i + S.Task.isActive) ~= 0 then tasks = tasks + 1 end
+  end
+  for i = 0, 127 do
+    local bits = F.r8(S.sSpriteTileAllocBitmap + i)
+    for j = 0, 7 do tiles = tiles + ((bits >> j) & 1) end
+  end
+  F.L(string.format("RESOURCES %s heap=%d sprites=%d oam=%d obj_tiles=%d palettes=%d tasks=%d",
+    label, heap, sprites, F.r8(S.sOamDummyIndex), tiles, palettes, tasks))
+  return string.format("%d/%d/%d/%d/%d", heap, sprites, tiles, palettes, tasks)
+end
+local function talk(random, sample)
+  if not standing() or not turnToFollower() then return nil end
+  F.w8(S.gStringVar4, 255)
+  if random then seed(random) end
+  F.press("A", 2)
+  local message, locked = "", false
+  for _ = 1, 150 do
+    locked = locked or not standing()
+    message = rawString(S.gStringVar4)
+    if message ~= "" and locked then break end
+    F.idle(1)
+  end
+  local nickname = rawString(S.gStringVar1)
+  if sample == "petting" then
+    if message:find("You pet",1,true) then resources(sample) end
+  elseif sample then
+    resources(sample)
+  end
+  F.idle(70)
+  for _ = 1, 20 do
+    if standing() then return locked and message or nil, nickname end
+    tap("B", 25)
+  end
+  return nil, nickname
+end
+
+local function fieldAt(g,m,x,y,dir)
+  return warp(g,m,x,y) and F.step(dir) and turnToFollower()
+end
+
+local function monBytes(slot)
+  local parts = {}
+  for i = 0, S.Pokemon.size - 1 do parts[#parts + 1] = string.char(F.r8(mon(slot) + i)) end
+  return table.concat(parts)
+end
+
+local function chooseFollower(slot)
+  tap("Start", 55)
+  if not F.selectStartIcon(1) then return false end
+  tap("A", 65)
+  for _ = 1, 10 do
+    local cursor = F.r8(S.gPartyMenu + 9)
+    if cursor == slot then break end
+    tap(cursor > slot and "Up" or "Down")
+  end
+  if F.r8(S.gPartyMenu + 9) ~= slot then return false end
+  tap("A", 40)
+  if not F.selectPartyAction(28) then return false end
+  tap("A", 65); tap("A", 45)
+  for _ = 1, 5 do
+    if standing() then return F.r8(slotAddress()) == slot + 1 end
+    tap("B", 45)
+  end
+  return false
+end
+local function saveContinue()
+  F.w16(S.gSaveAttemptStatus, 0xFFFF)
+  tap("Start", 55)
+  if not F.selectStartIcon(7) then return false end
+  for _ = 1, 70 do
+    tap("A", 17)
+    if F.r16(S.gSaveAttemptStatus) == 1 then
+      F.idle(130); client.reboot_core(); F.idle(245)
+      return F.boot(nil, true)
+    end
+  end
+  return false
+end
+
+F.run(function()
+  if not F.check("boots an own game", F.boot(fresh and 25 or nil, true)) then F.finish(); return end
+  if fresh then
+    F.idle(1100)
+    if not F.check("fresh game reaches a field fixture", warp(1, 4, 6, 12)) then F.finish(); return end
+  end
+  local first = F.r8(S.gPartiesCount)
+  give(1)
+  for _ = first + 2, 5 do give(1) end
+  give(25)
+  if not F.check("real team contains the intended sixth member", F.r8(S.gPartiesCount) == 6) then F.finish(); return end
+  local flags = F.sb1() + S.SaveBlock1.flags + (0x948 // 8)
+  F.w8(flags, F.r8(flags) | 1)
+  F.w8(slotAddress(), 6)
+  if fresh then
+    local reached = fieldAt(0, 16, 7, 6, "Down")
+    local line, nick
+    if reached then line, nick = talk() end
+    F.check("a fresh file can talk to its chosen companion", line and nick:upper() == "PIKACHU",
+      string.format("map=%d/%d standing=%s", F.grp(), F.mapn(), tostring(standing())))
+    F.check("a fresh file has zero free gifts and retains the original egg",
+      count(berriesHeld()) == 0 and F.r8(stepAddress) < 128 and F.r8(mon(0) + 19) & 4 ~= 0)
+    F.finish()
+    return
+  end
+  if not F.check("the sixth Pokémon appears and can be approached", warp(0, 9, 5, 9)
+    and F.step("Down") and turnToFollower()) then F.finish(); return end
+  local before = count(berriesHeld())
+  local progress = F.r8(stepAddress)
+  local unchanged = monBytes(5)
+  local msg, name = talk(nil, "conversation")
+  F.check("A talks directly to Pikachu and returns control", msg ~= nil and name:upper() == "PIKACHU" and standing(),
+    tostring(msg) .. " / " .. tostring(name))
+  F.check("talking does not build gift credit or grant a berry below 128",
+    count(berriesHeld()) == before and F.r8(stepAddress) == progress)
+  local unique, petted, stable = {}, false, true
+  for _ = 1, 28 do
+    local line, nick = talk(nil, not petted and "petting" or nil)
+    stable = stable and line ~= nil and nick:upper() == "PIKACHU"
+    if line then
+      unique[line] = true
+      if not petted and line:find("You pet",1,true) then
+        petted = true
+        resources("field after petting")
+      end
+    end
+  end
+  local lines = 0
+  for _ in pairs(unique) do lines = lines + 1 end
+  F.check("repeated A runs varied reactions and petting with no menu or lockup", stable and petted and lines >= 4, "texts=" .. lines)
+  F.check("standing still yields no gifts", count(berriesHeld()) == before and F.r8(stepAddress) == progress)
+  F.check("talk and petting preserve all Pokémon data and friendship", unchanged == monBytes(5))
+  resources("field after repeated reactions")
+
+  local x,y = F.pos()
+  local seeker = {0x44}; halfword(seeker,714); halfword(seeker,1); seeker[#seeker+1] = 2
+  script(seeker)
+  local charge = F.sb1() + S.SaveBlock1.trainerRematchStepCounter
+  F.w8(charge,0)
+  local friendshipSteps = F.sb1() + S.SaveBlock1.vars + 0x2A * 2
+  local friendshipBefore = F.r16(friendshipSteps)
+  local walked = true
+  for _ = 1, 70 do
+    local _, py = F.pos()
+    walked = F.step(py == y and "Down" or "Up") and walked
+  end
+  F.check("70 completed steps add exactly 70 credits", walked and F.r8(stepAddress) == progress + 70,
+    "from "..progress.." to "..F.r8(stepAddress))
+  F.check("walking also advances the VS Seeker exactly once per legal step", F.r8(charge) == 70)
+  F.check("the original friendship interval still counts its own steps", F.r16(friendshipSteps) == (friendshipBefore + 70) % 128)
+  for _ = 1, 65 do
+    local _, py = F.pos()
+    F.step(py == y and "Down" or "Up")
+  end
+  F.check("the gift opportunity saturates at 128 valid steps", F.r8(stepAddress) == 128 and count(berriesHeld()) == before)
+  talk(0xFFFFFFFF)
+  F.check("a missed chance spends the full opportunity", count(berriesHeld()) == before and F.r8(stepAddress) == 0)
+  talk(0)
+  F.check("another press after a miss cannot roll again", count(berriesHeld()) == before and F.r8(stepAddress) == 0)
+
+  for _ = 1, 64 do
+    local _, py = F.pos()
+    F.step(py == y and "Down" or "Up")
+    _, py = F.pos()
+    F.step(py == y and "Down" or "Up")
+  end
+  local gift, who = talk(0, "berry handover")
+  local received = berriesHeld()
+  local legal = false
+  for _, id in ipairs(berries) do legal = legal or received[id] == 1 end
+  F.check("a real A interaction gives one common berry and confirms it in text", count(received) == before + 1
+    and legal and gift and gift:find("found a",1,true) ~= nil and who:upper() == "PIKACHU" and F.r8(stepAddress) == 0,
+    tostring(gift) .. " count=" .. count(received))
+  talk(0)
+  F.check("the successful gift cannot repeat without walking", count(berriesHeld()) == before + 1)
+
+  local address, key = F.r32(S.gBagPockets + 3 * S.BagPocket.stride), F.r16(F.sb2() + S.SaveBlock2.encryptionKey)
+  local stock = {}
+  for i,id in ipairs(berries) do
+    local a = address + (i - 1) * 4
+    stock[i] = {F.r16(a), F.r16(a + 2)}
+    F.w16(a, id); F.w16(a + 2, 999 ~ key)
+  end
+  F.w8(stepAddress, 128)
+  local full = talk(0)
+  F.check("at stack limit it consumes the roll and displays a normal reaction",
+    full and not full:find("found a",1,true) and count(berriesHeld()) == 5994 and F.r8(stepAddress) == 0)
+  for i,v in ipairs(stock) do
+    F.w16(address + (i - 1) * 4, v[1]); F.w16(address + (i - 1) * 4 + 2, v[2])
+  end
+  stock = {}
+  local cap = F.pocketCap(3)
+  for i = 0, cap - 1 do
+    stock[i] = F.r32(address + i * 4)
+    F.w16(address + i * 4, 521 + i)
+    F.w16(address + i * 4 + 2, 1 ~ key)
+  end
+  F.w8(stepAddress, 128)
+  full = talk(0)
+  F.check("a full berry pocket keeps its original contents and spends the opportunity",
+    full and not full:find("found a",1,true) and count(berriesHeld()) == cap and F.r8(stepAddress) == 0)
+  for i,v in pairs(stock) do F.w32(address + i * 4, v) end
+  local pid = F.r32(mon(5))
+  F.w8(stepAddress, 128)
+  F.check("Save/Continue keeps the berry and the chosen individual, with zero free chances",
+    saveContinue() and F.r8(stepAddress) == 0 and F.r8(slotAddress()) == 6 and F.r32(mon(5)) == pid
+      and count(berriesHeld()) == before + 1 and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16)
+  F.check("walking and acting remain available after Continue", F.step("Down") and talk() ~= nil)
+  local cap = F.r16(mon(5) + S.Pokemon.maxHP)
+  F.w16(mon(5) + S.Pokemon.hp, 0)
+  F.check("the conscious Bulbasaur takes over visually after a reload of the map", warp(0, 9, 5, 9) and F.step("Down")
+    and displayed() ~= nil)
+  local fallback, fallbackName = talk()
+  F.check("the visible substitute receives the interaction without changing the saved choice",
+    fallback and fallbackName:upper() == "BULBASAUR" and F.r8(slotAddress()) == 6)
+  F.w16(mon(5) + S.Pokemon.hp, cap)
+  F.check("the original companion can interact in a compatible interior with NPCs",
+    fieldAt(2, 2, 7, 7, "Up") and tostring(select(2,talk())):upper() == "PIKACHU")
+  F.check("a map change and Start menu preserve a consumed reward", count(berriesHeld()) == before + 1
+    and (function()
+      local credit = F.r8(stepAddress)
+      tap("Start", 55); tap("B", 55)
+      return F.r8(stepAddress) == credit and credit < 128
+    end)())
+  for _, point in ipairs({{75,0,20,12,"Down","Johto"},{37,0,6,8,"Down","Kanto"}}) do
+    local reached = fieldAt(point[1],point[2],point[3],point[4],point[5])
+    local line, nick
+    if reached then line, nick = talk() end
+    F.check(point[6] .. " field dialogue uses the same chosen Pokémon", line and nick:upper() == "PIKACHU")
+  end
+  if F.check("returns to the Hoenn weather fixture", fieldAt(0,9,5,9,"Down")) then
+    local credit = F.r8(stepAddress)
+    F.check("the party submenu changes the companion without adding gift credit", chooseFollower(first)
+      and F.r8(stepAddress) == credit)
+    F.check("A speaks to the newly selected Bulbasaur", fieldAt(0,9,5,9,"Down")
+      and tostring(select(2,talk())):upper() == "BULBASAUR")
+    F.check("selecting Pikachu again preserves the current walking interval", chooseFollower(5)
+      and F.r8(stepAddress) == credit + 1 and fieldAt(0,9,5,9,"Down"))
+    for _,weather in ipairs({{3,"rain"},{4,"snow"}}) do
+      script({0xA4,weather[1],0,0xA5,2}); F.idle(200)
+      local line = talk(nil,weather[2])
+      F.check("a direct reaction works in " .. weather[2], line and F.r8(S.gWeather + 0x210) == weather[1])
+    end
+    F.w16(mon(5) + S.Pokemon.hp, 5)
+    F.w32(mon(5) + 80, 8)
+    local snapshot, sick = monBytes(5), false
+    for _ = 1, 10 do
+      local line = talk()
+      if line and line:find("being poisoned",1,true) then sick = true; break end
+    end
+    F.check("the original low-health poison reaction leaves the Pokémon intact", sick and monBytes(5) == snapshot)
+    F.w32(mon(5) + 80, 0)
+    local bike = {0x44}; halfword(bike,707); halfword(bike,1); bike[#bike+1] = 2
+    script(bike)
+    F.w16(F.sb1() + S.SaveBlock1.registeredItem,707)
+    tap("Select", 70)
+    local mounted = F.r8(S.gPlayerAvatar) & 6 ~= 0
+    local ready = F.r8(stepAddress)
+    tap("A", 50)
+    F.check("A cannot interact with the pocketed companion while cycling", mounted and not displayed()
+      and standing() and F.r8(stepAddress) == ready and count(berriesHeld()) == before + 1)
+  end
+  F.check("no crash", not F.crashScreen())
+  F.finish()
+end)

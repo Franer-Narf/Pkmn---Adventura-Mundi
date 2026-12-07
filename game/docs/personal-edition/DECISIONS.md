@@ -1,3 +1,9 @@
+## Decisión aprobada para 5.7 — interacción natural con Pokémon
+
+Las interacciones con los Pokémon acompañantes siguen un modelo sencillo inspirado en Pokémon HeartGold y SoulSilver. Al pulsar A empieza directamente una interacción aleatoria condicionada por la amistad y el contexto, que puede incluir una caricia, una reacción o un regalo ocasional. Se descartan los menús independientes de cuidados, alimentación y consulta específica de estado, así como los sistemas de necesidades y los datos persistentes adicionales. Esta decisión sustituye para RF-22 los requisitos incompatibles del diseño anterior. El maestro histórico v3.3 y sus extractos conservan su contenido.
+
+La futura convivencia en la parcela privada aplicará este mismo criterio. Cada interacción actuará sobre el Pokémon real del equipo activo. RF-23 queda pendiente de la revisión de variedad, contexto y equilibrio de 5.8.
+
 ## Decisión aprobada para 5.6 — elección del individuo, 2026-12-07
 
 La elección manual se aplica al Pokémon concreto del equipo activo. Una ocultación, un debilitamiento o un equipo temporal conserva la elección. La salida definitiva vuelve a la selección automática. Al recuperarse, el elegido reaparece cuando el contexto lo permite. Elegir otra vez al mismo Pokémon devuelve el control al primer integrante elegible.

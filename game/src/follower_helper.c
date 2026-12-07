@@ -2,10 +2,13 @@
 #include "data.h"
 #include "event_scripts.h"
 #include "follower_helper.h"
+#include "item.h"
 #include "overworld.h"
+#include "random.h"
 #include "rtc.h"
 #include "constants/battle.h"
 #include "constants/followers.h"
+#include "constants/items.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/pokemon.h"
 #include "constants/region_map_sections.h"
@@ -13,6 +16,39 @@
 #include "constants/weather.h"
 
 #define TYPE_NOT_TYPE1 NUMBER_OF_MON_TYPES
+
+#define FOLLOWER_GIFT_INTERVAL 128
+
+// Shared by the party. The evolution counter belongs to the individual follower.
+static EWRAM_DATA u8 sFollowerGiftSteps = 0;
+
+void Follower_CountGiftStep(void)
+{
+    if (sFollowerGiftSteps < FOLLOWER_GIFT_INTERVAL)
+        sFollowerGiftSteps++;
+}
+
+enum Item Follower_TryGiveGift(u32 friendship)
+{
+    static const u16 items[] = {
+        ITEM_CHERI_BERRY, ITEM_CHESTO_BERRY, ITEM_PECHA_BERRY,
+        ITEM_RAWST_BERRY, ITEM_ASPEAR_BERRY, ITEM_ORAN_BERRY,
+    };
+    u32 chance = 5 + 5 * (friendship > 80) + 5 * (friendship > 170);
+    enum Item item;
+
+    if (sFollowerGiftSteps < FOLLOWER_GIFT_INTERVAL)
+        return ITEM_NONE;
+    sFollowerGiftSteps = 0;
+    if (RandomUniformDefault(RNG_NONE, 1, 100) > chance)
+        return ITEM_NONE;
+
+    item = items[RandomUniformDefault(RNG_NONE, 0, ARRAY_COUNT(items) - 1)];
+    if (CountTotalItemQuantityInBag(item) >= MAX_BAG_ITEM_CAPACITY
+     || !CheckBagHasSpace(item, 1) || !AddBagItem(item, 1))
+        return ITEM_NONE;
+    return item;
+}
 
 // difficult conditional messages follow
 static const u8 sCondMsg00[] = _("{STR_VAR_1} danced happily.");

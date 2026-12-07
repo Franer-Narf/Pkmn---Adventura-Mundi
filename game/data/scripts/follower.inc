@@ -7,16 +7,12 @@ gText_FollowerLostInThought::
 gText_FollowerDefault::
 	.string "ERROR 404: Script not found.$"
 
-gText_WantsToFly::
-	.string "{STR_VAR_1} looks up at the\nsky restlessly.\pWould you like to use FLY?$"
-
 EventScript_Follower::
 	lock
-	bufferlivemonnickname STR_VAR_1
-	playfirstmoncry
 	getfolloweraction
 EventScript_FollowerEnd::
 	waitfieldeffect FLDEFF_EMOTE
+	waitmoncry
 	release
 	end
 

@@ -2418,7 +2418,7 @@
 
 	@ Executes Follower actions
 	.macro getfolloweraction
-	callnative GetFollowerAction
+	callnative GetFollowerAction, requests_effects=1
 	.endm
 
 	@ Checks if Field move is being used by the current follower.
