@@ -1,3 +1,9 @@
+## 2026-12-07 — elección y persistencia del acompañante (5.6)
+
+- El submenú permite elegir cualquier Pokémon válido del equipo activo y volver al modo automático. La selección conserva su identidad al reordenar dos miembros con personalidad e ID de entrenador original coincidentes.
+- El PC, las fusiones, los intercambios y las retiradas reales aplican la elección al integrante correspondiente. El Frente Batalla y el Concurso de Captura de Bichos preservan el índice de la plantilla original al usar equipos temporales.
+- Se acota la consulta de gráficos fuera del plantel. Se utilizan los gráficos y el sustituto originales. Guardado v16/AMND y espacio persistente conservados.
+
 ## 2026-12-06 — equivalencias regionales de medallas y Vuelo global (5.5)
 
 - Una de las medallas Pluma, Tormenta o Trueno habilita Vuelo en las tres regiones. La confirmación conserva las cartas, destinos y requisitos de progresión originales.

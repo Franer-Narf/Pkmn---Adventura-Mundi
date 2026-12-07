@@ -546,7 +546,7 @@ end
 
 -- ---- main ---------------------------------------------------------------------------------------
 F.run(function()
-  if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  if not F.boot() then F.check("boot to the field", false); F.finish(); return end
   instantText()
 
   local made = true
@@ -706,8 +706,10 @@ F.run(function()
   -- 6. Thunder Stone from the bag, with an Egg Pikachu in front of a real Pikachu.
   scenario("stone evolution from the bag", function()
     local tag = "stone evolution from the bag"
-    writeParty({ templates.pika20, templates.pika20 })
+    writeParty({ templates.pika20, templates.pika20, templates.bulba15 })
     makeEgg(0)
+    local pid, ot = F.r32(slotAddr(1)), F.r32(slotAddr(1) + 4)
+    F.w8(F.sb2() + S.SaveBlock2.followerSlot, 2)
     setPocket(POCKET_ITEMS, ITEM_THUNDER_STONE, 3)
     local e0 = decode(slotAddr(0))
     F.check(tag .. ": slot 0 is an Egg Pikachu before the stone", e0.egg and e0.headerEgg and e0.checksumOk
@@ -751,6 +753,8 @@ F.run(function()
       describe(0))
     F.check(tag .. ": exactly one stone was spent", countItem(ITEM_THUNDER_STONE) == 2,
       "stones=" .. countItem(ITEM_THUNDER_STONE))
+    F.check(tag .. ": the evolved Pokémon is still the selected individual",
+      F.r8(F.sb2() + S.SaveBlock2.followerSlot) == 2 and F.r32(slotAddr(1)) == pid and F.r32(slotAddr(1) + 4) == ot)
   end)
 
   -- 6b. Rare Candies from the bag: a multi-use that crosses a move prompt and then evolves, and a

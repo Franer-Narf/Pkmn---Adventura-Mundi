@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_object_movement.h"
 #include "frontier_util.h"
 #include "easy_chat.h"
 #include "event_data.h"
@@ -2571,6 +2572,7 @@ void ClearRankingHallRecords(void)
 void SaveGameFrontier(void)
 {
     s32 i;
+    bool32 temporaryParty = IsFollowerPartyTemporary();
     struct Pokemon *monsParty = AllocZeroed(sizeof(struct Pokemon) * PARTY_SIZE);
 
     for (i = 0; i < PARTY_SIZE; i++)
@@ -2585,6 +2587,7 @@ void SaveGameFrontier(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
         gParties[B_TRAINER_PLAYER][i] = monsParty[i];
+    SetFollowerPartyTemporary(temporaryParty);
 
     Free(monsParty);
 }

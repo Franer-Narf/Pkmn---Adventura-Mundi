@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_object_movement.h"
 #include "regional_travel.h"
 #include "regional_centers.h"
 #include "pokemon.h"
@@ -576,7 +577,7 @@ enum RegionalTravelResult RegionalTravel_Commit(const struct RegionalTravelReque
         memcpy(gParties[B_TRAINER_PLAYER], sPlan.party, sizeof(sPlan.party));
         gPartiesCount[B_TRAINER_PLAYER] = sPlan.partyCount;
         memcpy(gSaveBlock1Ptr->mail, sPlan.mail, sizeof(sPlan.mail));
-        gSaveBlock2Ptr->followerSlot = sPlan.followerSlot;
+        SetFollowerSlot(sPlan.followerSlot);
     }
     SetCurrentRegion(request->destination);
     SetLastHealLocationWarp(sPlan.healLocation);

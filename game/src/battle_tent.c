@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_object_movement.h"
 #include "battle_tent.h"
 #include "overworld.h"
 #include "event_data.h"
@@ -274,6 +275,8 @@ static void GiveSlateportTentPrize(void)
 
 static void SelectInitialRentalMons(void)
 {
+    GetFollowerSlot();
+    SetFollowerPartyTemporary(TRUE);
     ZeroPlayerPartyMons();
     DoBattleFactorySelectScreen();
 }

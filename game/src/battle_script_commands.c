@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_object_movement.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
 #include "battle_message.h"
@@ -10154,6 +10155,7 @@ static void Cmd_givecaughtmon(void)
                         StringCopy(gBattleStruct->boxedLevelUp.nickname, gStringVar2);
                     }
                     gLeveledUpInBattle &= ~(1u << gSelectedMonPartyId);
+                    DetachFollowerFromPartySlot(gSelectedMonPartyId);
                     ZeroMonData(&gParties[B_TRAINER_PLAYER][gSelectedMonPartyId]);
                     gBattleStruct->itemLost[B_TRAINER_PLAYER][gSelectedMonPartyId].originalItem = ITEM_NONE;
                     gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWAPPED_INTO_PARTY;

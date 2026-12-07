@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_object_movement.h"
 #include "battle.h"
 #include "battle_gfx_sfx_util.h"
 #include "berry.h"
@@ -228,6 +229,8 @@ void ReducePlayerPartyToSelectedMons(void)
     struct Pokemon party[MAX_FRONTIER_PARTY_SIZE];
     int i;
 
+    GetFollowerSlot();
+    SetFollowerPartyTemporary(TRUE);
     CpuFill32(0, party, sizeof party);
 
     // copy the selected Pokémon according to the order.

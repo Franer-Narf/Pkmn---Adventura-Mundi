@@ -20,5 +20,5 @@ package.path = here .. "?.lua;" .. package.path
 
 require("pike_challenge")("PikeFollowerChoice", {
   { name = "open_follower", open = true, follow = 4 },
-  { name = "pause_resume", follow = 4, picks = { 4, 1, 2 }, pauseAfter = 2 },
+  { name = "pause_resume", follow = 4, picks = { 4, 1, 2 }, pauseAfter = 2, retireAfterResume = true },
 })

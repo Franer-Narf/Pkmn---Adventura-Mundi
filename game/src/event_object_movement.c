@@ -2271,7 +2271,7 @@ u8 CreateVirtualObject(u16 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevati
 
 static bool32 IsEligibleFollowerMon(struct Pokemon *mon)
 {
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    enum Species species = GetValidBattlePartySpecies(mon);
     if (species == SPECIES_NONE)
         return FALSE;
 
@@ -2280,23 +2280,23 @@ static bool32 IsEligibleFollowerMon(struct Pokemon *mon)
      || (OW_FOLLOWERS_ALLOWED_MET_LOC && GetMonData(mon, MON_DATA_MET_LOCATION) != VarGet(OW_FOLLOWERS_ALLOWED_MET_LOC)))
         return FALSE;
 
-    return mon->hp > 0 && !(mon->box.isEgg || mon->box.isBadEgg);
+    return mon->hp > 0;
 }
 
-// followerSlot is a party index, so a Switch, a PC deposit or anything else that reorders the
-// party would hand the follow to whichever Pokemon lands in that slot. Remember who was chosen
-// and move the index with them; once they leave the party, the lead follows again.
+// The saved slot follows explicit party edits, including indistinguishable PID/OT pairs.
+// Keep the identity check as a fallback for other callers that replace the active party.
 static EWRAM_DATA struct {
     u32 personality;
     u32 otId;
     bool8 known;
+    bool8 temporaryParty;
 } sFollowerChoice = {0};
 
 static bool32 IsFollowerChoice(struct Pokemon *mon)
 {
-    return GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
-        && mon->box.personality == sFollowerChoice.personality
-        && mon->box.otId == sFollowerChoice.otId;
+    return mon->box.personality == sFollowerChoice.personality
+        && mon->box.otId == sFollowerChoice.otId
+        && GetValidBattlePartySpecies(mon) != SPECIES_NONE;
 }
 
 static void RememberFollowerChoice(u32 slot)
@@ -2305,22 +2305,31 @@ static void RememberFollowerChoice(u32 slot)
 
     sFollowerChoice.personality = mon->box.personality;
     sFollowerChoice.otId = mon->box.otId;
-    sFollowerChoice.known = GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE;
+    sFollowerChoice.known = TRUE;
 }
 
-// Frontier challenges and the Bug-Catching Contest stand a temporary party in for the real one,
-// which waits in SaveBlock1 until they end, so a chosen Pokemon missing from it has not left.
-static bool32 IsPartyStandingIn(void)
+// A subset or rental party is live; the player's real party is parked in SaveBlock1.
+bool32 IsFollowerPartyTemporary(void)
 {
-    return gSaveBlock2Ptr->frontier.challengeStatus != 0 || GetBugContestFlag();
+    return sFollowerChoice.temporaryParty;
+}
+
+void SetFollowerPartyTemporary(bool32 temporary)
+{
+    sFollowerChoice.temporaryParty = temporary;
 }
 
 // slot is a party index + 1, or 0 for the lead.
 void SetFollowerSlot(u32 slot)
 {
+    if (IsFollowerPartyTemporary())
+        return;
+    if (slot > PARTY_SIZE
+     || (slot != 0 && GetValidBattlePartySpecies(&gParties[B_TRAINER_PLAYER][slot - 1]) == SPECIES_NONE))
+        slot = 0;
     gSaveBlock2Ptr->followerSlot = slot;
     sFollowerChoice.known = FALSE;
-    if (slot != 0 && slot <= PARTY_SIZE)
+    if (slot != 0)
         RememberFollowerChoice(slot);
 }
 
@@ -2329,13 +2338,18 @@ u32 GetFollowerSlot(void)
 {
     u32 i, chosen = gSaveBlock2Ptr->followerSlot;
 
-    if (chosen == 0 || chosen > PARTY_SIZE)
-        return chosen;
+    if (chosen == 0 || IsFollowerPartyTemporary())
+        return 0;
+    if (chosen > PARTY_SIZE)
+    {
+        SetFollowerSlot(0);
+        return 0;
+    }
     // After a load the choice is whoever the saved slot names.
     if (!sFollowerChoice.known)
     {
-        RememberFollowerChoice(chosen);
-        return chosen;
+        SetFollowerSlot(chosen);
+        return gSaveBlock2Ptr->followerSlot;
     }
     if (IsFollowerChoice(&gParties[B_TRAINER_PLAYER][chosen - 1]))
         return chosen;
@@ -2347,17 +2361,17 @@ u32 GetFollowerSlot(void)
             return i + 1;
         }
     }
-    if (!IsPartyStandingIn())
-        SetFollowerSlot(0);
+    SetFollowerSlot(0);
     return 0;
 }
 
-// A save stores only the slot, so it must name the chosen Pokemon in the party being written,
-// not a stand-in's slot. Frontier and contest saves load the real party before writing it.
-void SyncFollowerSlotForSave(void)
+// slot is zero-based here. Call before replacing the Pokémon.
+bool32 DetachFollowerFromPartySlot(u32 slot)
 {
-    if (GetFollowerSlot() == 0)
-        SetFollowerSlot(0);
+    if (GetFollowerSlot() != slot + 1)
+        return FALSE;
+    SetFollowerSlot(0);
+    return TRUE;
 }
 
 // Return address of the chosen follower party mon if eligible,
@@ -2395,6 +2409,9 @@ const struct ObjectEventGraphicsInfo *SpeciesToGraphicsInfo(enum Species species
 {
     const struct ObjectEventGraphicsInfo *graphicsInfo = NULL;
 #if OW_POKEMON_OBJECT_EVENTS
+    // The species table includes the Egg as its final entry for other consumers.
+    if (species > NUM_SPECIES)
+        return OW_SUBSTITUTE_PLACEHOLDER ? &gSpeciesInfo[SPECIES_NONE].overworldData : NULL;
     switch (species)
     {
     case SPECIES_UNOWN: // Deal with Unown forms later

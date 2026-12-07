@@ -460,12 +460,6 @@ void DepositPartyToPC(void)
     }
     CompactPartySlots();
     CalculatePlayerPartyCount();
-    // followerSlot is a party index + 1 (set in src/swsh_party_menu.c, consumed in
-    // src/event_object_movement.c). The party this function just emptied is exactly the party
-    // that index pointed into, so leaving it set silently re-designates whatever mon later lands
-    // in that slot as the follower. GetFirstLiveMon degrades safely today, which is the only
-    // reason this was latent rather than visible.
-    gSaveBlock2Ptr->followerSlot = 0;
 }
 
 // TRUE once the player has cleared at least n regions' leagues. Per-region champion flags are

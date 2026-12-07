@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_object_movement.h"
 #include "special_pokemon.h"
 #include "malloc.h"
 #include "battle_anim.h"
@@ -3091,7 +3092,10 @@ static void TradeMons(u8 playerPartyIdx, u8 partnerPartyIdx)
     if (playerPartyIdx == PC_MON_CHOSEN)
         playerMon = &gParties[B_TRAINER_OPPONENT_A][TRADEMON_FROM_PC];
     else
+    {
+        DetachFollowerFromPartySlot(playerPartyIdx);
         playerMon = &gParties[B_TRAINER_PLAYER][playerPartyIdx];
+    }
 
     u16 playerMail = GetMonData(playerMon, MON_DATA_MAIL);
     partnerMon = &gParties[B_TRAINER_OPPONENT_A][partnerPartyIdx];

@@ -1,3 +1,11 @@
+## 5.6 — elección y persistencia del acompañante, 2026-12-07
+
+**Completada en alcance dirigido.** RF-05 conserva el submenú, el objeto de campo, las animaciones y el guardado originales. Se puede elegir cualquiera de los seis integrantes válidos, incluido uno debilitado. El cambio de orden acompaña al individuo aunque otro comparta personalidad e ID de entrenador original. Si el elegido se debilita aparece temporalmente un aliado consciente. El PC, la guardería y las entregas definitivas cancelan solo la elección del miembro que sale. Los equipos temporales conservan el índice del equipo real, incluido el guardado tras pausar la Sierpe Batalla.
+
+Se validaron el submenú real, reordenación seguida inmediatamente de guardar, PC, evolución y cambio de forma, curación, paso por puertas y obstáculos, bicicleta, habilidades de campo, ferri y hub, Continue en Kanto y carga de una partida escrita por 5.5. ROM enlazada **23.138.832 B** (+520 B frente a 5.5), EWRAM **239.476 B** e IWRAM **28.204 B**. La auditoría encontró 565 entradas con gráficos de campo directos y 26 variantes con el sustituto original. El guardado v16/AMND, el offset 0x93, ambos slots y `teams[3]` conservan su integridad. Se mantiene la exclusión de Arceus.
+
+`AUDIT.md` identifica los contextos auditados, los límites gráficos y el código reutilizable para RF-22 y RF-23. Ambos requisitos siguen pendientes. `TEST_PLAN.md` distingue pruebas nuevas, regresiones y evidencias reutilizadas. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las suites heredadas sin clasificar. Las subtareas 5.7–5.9 requieren autorización individual.
+
 ## 5.5 — equivalencias regionales y desbloqueo global de Vuelo, 2026-12-06
 
 **Completada en alcance dirigido.** La Medalla Pluma de Hoenn, la Medalla Tormenta de Johto o la Medalla Trueno de Kanto habilitan Vuelo en las tres regiones. Es el único permiso de campo global. La confirmación conserva la carta de origen y comprueba destino descubierto, contexto y Pokémon compatible. Se mantienen los 24 gimnasios y sus requisitos de campaña, las Ligas y el acceso internacional. RF-20 y P-06 quedan cerrados en alcance dirigido. RF-06 y V32-P02 conservan su acreditación.

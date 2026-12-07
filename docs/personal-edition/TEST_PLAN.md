@@ -1,3 +1,19 @@
+## 5.6 — validación dirigida de la elección del acompañante, 2026-12-07
+
+| Validación y procedencia | Resultado | Evidencia |
+|---|---:|---|
+| C, `follower_choice.c` | 6/6 | Pruebas nuevas de seis posiciones, elegibilidad, ausencia de integrantes conscientes, colisión PID/OT, compactación, guardado de plantilla temporal, cambio real de forma con Meteorito y mote, y consulta gráfica segura. |
+| Lua, `FollowerPartyReorder` y `FollowerBattle` | 38/38 y 4/4 | Ampliación dirigida de la prueba de menú, intercambio, gemelos, PC, Save/Continue y recuperación en Centro Pokémon. Desplazamiento, recursos, tamaño, Vulpix de Alola, lluvia, nieve y bicicleta. Se añade un combate real en que el elegido se debilita por retroceso y su aliado le sustituye en el campo. |
+| Lua, `FollowerPriorLoad` | 2/2 | Carga de una copia desechable escrita por 5.5 con Latias elegida desde el menú. La preparación `FollowerPriorWrite` hizo 4/4 sobre la ROM de 5.5. |
+| Lua, `FrontierFollowerChoice`, `PikeFollowerChoice` y `BugContestPartyLock` | 19/19, 25/25 y 10/10 | Pruebas reutilizadas de Arena y Fábrica con batalla y retirada, Sierpe con reto terminado y pausa/Continue/retirada, y Concurso de Bichos con elección intacta al volver a la plantilla real. |
+| Lua, `EvolutionMashStress` | 16/16 | Caso dirigido de Piedra Trueno desde Bolsa, no consume una piedra en un huevo y conserva los datos de identidad del Raichu elegido. |
+| Lua, `Fly-global` y `AdventuraRegionalReturn` | 58/58 y 35/35 | Pruebas de 5.5 y regionales repetidas. Ahora `Fly-global` también selecciona a un acompañante distinto del usuario de Vuelo. Ida y regreso por ferri y hub, esperas y escenas regionales, persistencia en Kanto y exclusión del huevo en el menú. |
+| Lua, `MauvilleGymFollowerBarrier`, `WaterFieldMoves` y `AdventuraFieldAbilities` | 22/22, 72/72 y 37/37 | Regresiones dirigidas de dos ciclos de barreras con colisión, Surf/Cascada/Buceo con acompañante en las tres regiones y repertorio/Continue de 5.4. |
+
+Los veredictos de las doce ejecuciones del candidato final suman **338/338 aserciones Lua**. El recuento incluye aserciones de regresión repetidas. La partida de 5.5 se preparó en una ejecución aparte. El diagnóstico heredado `SpinTileFollowerMenu`, con arranque adaptado localmente, quedó en 1/3 en ambos binarios. La ruta de preparación se detiene en (20,5) antes de llegar al tapiz, por lo que queda pendiente y fuera de la cobertura aprobada.
+
+Se reutilizan pruebas de 5.1–5.5 para monturas retiradas, controles y sprites de las tres bicicletas, el resto de habilidades y medallas, transiciones de Buscapelea y eclosión. La lógica de temporización, clima, contadores, obstáculos y generación de encuentros conserva sus rutas. Guardería, liberación, intercambios, fusiones, sustituciones argumentales, Isla Sete y demás equipos temporales se inspeccionaron según sus rutas compartidas. Las pruebas nuevas no sustituyen campañas completas, la suite general de combate, el inventario de suites heredadas ni máximos dinámicos globales.
+
 ## 5.5 — validación de medallas regionales y Vuelo, 2026-12-06
 
 | Grupo | Resultado | Evidencia |
