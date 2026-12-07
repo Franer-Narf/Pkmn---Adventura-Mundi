@@ -1,3 +1,14 @@
+## 5.7 — validación dirigida de interacción natural
+
+| Grupo | Resultado | Cobertura |
+|---|---:|---|
+| C, `follower_interaction.c` | 2/2 | Saturación, consumo y fronteras de amistad. Mil oportunidades por cada amistad 0, 80, 81, 170, 171 y 255, con semilla fija y tolerancias del orden de cuatro desviaciones estándar. |
+| Lua, `FollowerInteractions` | 35/35 | A real, caricia y textos variados, identidad del sexto integrante, cambio desde menú, sustituto consciente, conservación de bytes, 128 pasos efectivos, acierto y fallo, bolsa llena y pila máxima, recarga y Continue. Interacción en las tres regiones en posiciones controladas, interior con NPC, lluvia, nieve, veneno, bicicleta y contadores de pasos. |
+| Lua, `FollowerInteractionsFresh` | 5/5 | Nuevo archivo, aparición e interacción con el elegido y comienzo sin regalos gratuitos con el huevo inicial presente. |
+| Lua, regresión dirigida | 205/205 | `FollowerPartyReorder` 38/38, `WaterFieldMoves` 72/72, `MauvilleGymFollowerBarrier` 22/22, `EggHatchBike` 15/15 y `Fly-global` 58/58, sobre la ROM de cierre. |
+
+Se acreditan **245/245 aserciones Lua** en siete ejecuciones. Las pruebas de comparación de especies idénticas, PID/OT coincidentes, evolución, contextos de competición y guardados anteriores se apoyan además en la evidencia de 5.6. La cobertura de acciones incluye el menú original de elección, bicicletas, habilidades acuáticas, viaje efectivo en ferri/hub y Vuelo. Son muestras de campo y regresión. Las campañas completas, la suite general de combate, SpinTileFollowerMenu y las otras suites heredadas siguen pendientes. Las comprobaciones de identidad para todas las combinaciones y diálogos se limitan a las rutas originales compartidas y los casos representativos.
+
 ## 5.6 — validación dirigida de la elección del acompañante, 2026-12-07
 
 | Validación y procedencia | Resultado | Evidencia |

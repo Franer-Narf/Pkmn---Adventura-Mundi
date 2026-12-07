@@ -1,3 +1,8 @@
+## Interacciones naturales con el Pokémon acompañante (5.7)
+
+- Pulsar A frente al Pokémon visible conserva el diálogo original y puede provocar una caricia o la entrega ocasional de una baya. El mote, el grito y la reacción pertenecen al Pokémon representado.
+- El regalo usa una oportunidad temporal cada 128 pasos válidos. El sorteo consume la oportunidad y la Bolsa confirma una sola unidad. El guardado v16/AMND conserva su disposición.
+
 ## 2026-12-07 — elección y persistencia del acompañante (5.6)
 
 - El submenú permite elegir cualquier Pokémon válido del equipo activo y volver al modo automático. La selección conserva su identidad al reordenar dos miembros con personalidad e ID de entrenador original coincidentes.

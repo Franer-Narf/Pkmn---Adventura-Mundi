@@ -40,6 +40,7 @@
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
+#include "string_util.h"
 #include "task.h"
 #include "trainer_see.h"
 #include "trainer_hill.h"
@@ -57,6 +58,7 @@
 #include "constants/rgb.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
+#include "constants/sound.h"
 #include "constants/species.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/trainer_types.h"
@@ -2990,16 +2992,31 @@ bool32 CheckMsgInfo(const struct FollowerMsgInfoExtended *info, struct Pokemon *
     }
 }
 
-// Call an applicable follower message script
-void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch for follower messages
+static struct Pokemon *GetFollowerInteractionMon(struct ObjectEvent *obj)
+{
+    struct Pokemon *mon;
+    u32 species;
+    bool32 shiny, female;
+
+    if (obj == NULL || obj->invisible || obj->offScreen || obj->spriteId >= MAX_SPRITES
+     || !gSprites[obj->spriteId].inUse || !IsFollowerVisible() || PlayerHasFollowerNPC()
+     || FlagGet(B_FLAG_FOLLOWERS_DISABLED) || FlagGet(FLAG_TEMP_HIDE_FOLLOWER))
+        return NULL;
+    mon = GetFirstLiveMon();
+    if (!GetMonInfo(mon, &species, &shiny, &female)
+     || obj->graphicsId != GetGraphicsIdForMon(species, shiny, female))
+        return NULL;
+    return mon;
+}
+
+// Choose a reaction for the Pokémon and object resolved by the interaction entry point.
+static void ChooseFollowerAction(struct ScriptContext *ctx, struct Pokemon *mon, struct ObjectEvent *objEvent)
 {
     u32 species;
     s32 multi;
     struct SpecialEmote condEmotes[16] = {0};
     u32 condCount = 0;
     u32 emotion;
-    struct ObjectEvent *objEvent = GetFollowerObject();
-    struct Pokemon *mon = GetFirstLiveMon();
     u8 emotion_weight[FOLLOWER_EMOTION_LENGTH] =
     {
         [FOLLOWER_EMOTION_HAPPY] = 10,
@@ -3016,16 +3033,21 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
     };
     u32 i, j;
     bool32 pickedCondition = FALSE;
-    if (mon == NULL) // failsafe
+    u32 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    enum Item gift = ITEM_NONE;
+
+    if (!IsFollowerPartyTemporary())
+        gift = Follower_TryGiveGift(friendship);
+    if (gift != ITEM_NONE)
     {
-        ScriptCall(ctx, EventScript_FollowerLovesYou);
+        CopyItemName(gift, gStringVar2);
+        ObjectEventEmote(objEvent, FOLLOWER_EMOTION_HAPPY);
+        ctx->data[0] = (u32) COMPOUND_STRING("{STR_VAR_1} found a {STR_VAR_2}\nand gave it to you!");
+        ScriptCall(ctx, EventScript_FollowerGeneric);
         return;
     }
-    // Set the script to the very end; we'll be calling another script dynamically
-    ScriptJump(ctx, EventScript_FollowerEnd);
     species = GetMonData(mon, MON_DATA_SPECIES);
-    multi = GetMonData(mon, MON_DATA_FRIENDSHIP);
-    if (multi > 80)
+    if (friendship > 80)
     {
         emotion_weight[FOLLOWER_EMOTION_HAPPY] = 20;
         emotion_weight[FOLLOWER_EMOTION_UPSET] = 5;
@@ -3033,7 +3055,7 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
         emotion_weight[FOLLOWER_EMOTION_LOVE] = 20;
         emotion_weight[FOLLOWER_EMOTION_MUSIC] = 20;
     }
-    if (multi > 170)
+    if (friendship > 170)
     {
         emotion_weight[FOLLOWER_EMOTION_HAPPY] = 30;
         emotion_weight[FOLLOWER_EMOTION_LOVE] = 30;
@@ -3160,10 +3182,37 @@ void GetFollowerAction(struct ScriptContext *ctx) // Essentially a big switch fo
     }
     // otherwise, a basic or C-based message was picked
     ObjectEventEmote(objEvent, emotion);
+    if (emotion != FOLLOWER_EMOTION_POISONED && RandomUniform(RNG_NONE, 1, 5) == 1)
+    {
+        bool32 pleased = emotion == FOLLOWER_EMOTION_LOVE || emotion == FOLLOWER_EMOTION_HAPPY;
+
+        ctx->data[0] = (u32) (pleased
+            ? COMPOUND_STRING("You pet {STR_VAR_1}.\nIt looks delighted!")
+            : COMPOUND_STRING("You pet {STR_VAR_1}.\nIt watches you quietly."));
+        ScriptCall(ctx, pleased ? EventScript_FollowerHopping : EventScript_FollowerGeneric);
+        return;
+    }
     ctx->data[0] = (u32) gFollowerBasicMessages[emotion].messages[multi].text; // Load message text
     ScriptCall(ctx, gFollowerBasicMessages[emotion].messages[multi].script ?
                         gFollowerBasicMessages[emotion].messages[multi].script :
                         gFollowerBasicMessages[emotion].script);
+}
+
+void GetFollowerAction(struct ScriptContext *ctx)
+{
+    struct ObjectEvent *obj;
+    struct Pokemon *mon;
+
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
+    ScriptJump(ctx, EventScript_FollowerEnd);
+    obj = GetFollowerObject();
+    mon = GetFollowerInteractionMon(obj);
+    if (mon == NULL)
+        return;
+
+    GetMonNickname(mon, gStringVar1);
+    PlayCry_Script(GetMonData(mon, MON_DATA_SPECIES), CRY_MODE_NORMAL);
+    ChooseFollowerAction(ctx, mon, obj);
 }
 
 #define sLightType data[5]

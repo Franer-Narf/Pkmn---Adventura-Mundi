@@ -1,3 +1,16 @@
+## 5.7 — interpretación vigente y auditoría de RF-22
+
+| Ruta | Resultado |
+|---|---|
+| A y seguridad de campo | `EventScript_Follower` conserva el bloqueo, la ejecución de un único diálogo y la liberación. La entrada descarta al objeto oculto, fuera de pantalla o en un contexto incompatible. Se valida el sprite y se resuelve el integrante representado con el sistema de 5.6. El mismo ejemplar proporciona el mote, el grito y el contexto. Los acompañantes NPC conservan su ruta. |
+| Variedad y amistad | Se conservan los grupos de mensajes, los casos de especie/tipo, PS, estado, ubicación, terreno, clima, música y hora, y las ponderaciones de emoción en los límites 80/81 y 170/171. Cuando la selección llega al mensaje básico y la emoción es apta, una tirada de 1 entre 5 puede convertirlo en caricia. El mismo sorteo de emoción decide si responde con alegría/cariño o con reserva, y se reutilizan iconos, salto y grito. La amistad y los datos del Pokémon se leen. |
+| Regalos | La auditoría del diálogo original encontró reacciones y animaciones. Se incorpora una entrega en Bolsa para seis bayas existentes, con verificación de capacidad y confirmación de alta. Los equipos temporales conservan el diálogo y quedan fuera de la acumulación y entrega. |
+| Pasos | `gFollowerSteps` se usa para la evolución por seguimiento de una criatura y se reinicia al cambiarla. El regalo usa el mismo punto de pasos válidos que Buscapelea con un byte temporal propio, saturado a 128, que conserva su valor al cambiar de mapa o acompañante. El sorteo lo consume y Continue parte de cero. Se conservan las reglas de evolución, amistad al caminar y eclosión. |
+| Rutas heredadas | La oferta textual de Vuelo carecía de consumidores. Su retirada deja todas las habilidades en sus entradas deliberadas. La interacción mantiene las restricciones visuales, los tamaños y el sustituto gráfico que acreditó 5.6. |
+| Reutilización | `ChooseFollowerAction` recibe explícitamente el Pokémon y el objeto de campo. La futura parcela puede aportar ambos desde su propia resolución. Los guiones que actualmente usan la constante del acompañante deberán emplear el objeto del residente al adaptarse. Esta separación permite a 5.8 revisar ponderaciones y frecuencia con las mismas rutinas. |
+
+Las bayas elegibles son Zreza, Atania, Meloc, Safre, Perasi y Aranja. Cada entrega contiene una unidad. Son Cheri, Chesto, Pecha, Rawst, Aspear y Oran en los datos originales. El umbral es 128 pasos válidos. Las probabilidades nominales por oportunidad son 5 % con amistad 0–80, 10 % con 81–170 y 15 % con 171–255. El artículo se elige uniformemente entre las seis bayas una vez superado el sorteo.
+
 ## 5.6 — auditoría dirigida del acompañante (RF-05), 2026-12-07
 
 | Ruta | Resultado |

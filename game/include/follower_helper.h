@@ -1,6 +1,8 @@
 #ifndef GUARD_FOLLOWER_HELPER_H
 #define GUARD_FOLLOWER_HELPER_H
 
+#include "data.h"
+
 enum FollowerEmotion
 {
     FOLLOWER_EMOTION_HAPPY = 0,
@@ -129,5 +131,8 @@ enum ConditionalMessage
 
 extern const struct FollowerMsgInfoExtended gFollowerConditionalMessages[COND_MSG_COUNT];
 extern const struct FollowerMessagePool gFollowerBasicMessages[FOLLOWER_EMOTION_LENGTH];
+
+void Follower_CountGiftStep(void);
+enum Item Follower_TryGiveGift(u32 friendship);
 
 #endif //GUARD_FOLLOWER_HELPER_H

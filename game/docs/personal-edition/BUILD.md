@@ -1,3 +1,44 @@
+## 5.7 — compilación de interacciones naturales
+
+La rama, la etiqueta y el remoto privado `adventura` partían de `cd2c261c9d52d679d4a629454307825f2df23786`. Compilación incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. GCC Arm 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron los objetos y las cachés. El ensamblador repitió los avisos heredados de `waitstate`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `e6d4f4a1470a4505d2fc619084884850a582d6c49e40e168124944c317e92dc0` |
+| ELF | `4642e1105925ced9c5495534b942685989db07a2b4b19e617b7ca293174587d0` |
+| Mapa | `397afe0ccfd4966c55f21c170d96e8e7d0ab4f62f74d78d0170e7dd5208392eb` |
+
+ROM enlazada **23.139.408 B**, +576 B frente a 5.6. El cartucho rellenado mide 33.554.432 B. EWRAM **239.480 B**, +4 B, e IWRAM **28.204 B**, sin variación. El desglose histórico y las muestras dinámicas están en `MEMORY_BUDGET.md`. Pasaron 2/2 C y 245/245 aserciones Lua con `VERDICT`, `case-result` y código 0. Se verificaron 26/26 constantes, ABI 53/53, v16/AMND, `teams[3]` y exclusión de Arceus 18/18. La partida de interacción conserva ambos slots válidos, con 14/14 sectores por slot, contadores 2/1 y el checksum regional coincidente. La fixture original conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. El maestro histórico y sus 32 extractos conservan su integridad.
+
+Reproducción desde `game/`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=$(mktemp -d .cache/phase5-7-verify.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+make check -j4 TESTS=test/follower_interaction.c TEST_SRCS="test/follower_interaction.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/final"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/final" --out "$work/runs" "$@"
+}
+for suite in FollowerInteractions FollowerPartyReorder WaterFieldMoves MauvilleGymFollowerBarrier; do
+  run_lua "$lua/$suite.lua" pokemonworld.gba "$fixture"
+done
+run_lua --case-name FollowerInteractionsFresh --env PW_FOLLOW_FRESH=1 "$lua/FollowerInteractions.lua"
+run_lua --case-name EggHatchBike --env PW_EGG_BIKE=1 "$lua/AdventuraEggHatch.lua"
+run_lua --case-name Fly-global --env PW_FLY_CASE=global "$lua/AdventuraFlyDestinations.lua"
+python3 test/overworld/SavePatch.py "$work"/runs/FollowerInteractions-*/emulator/Verify1.sav
+```
+
+La ROM, el mapa, el ELF, los guardados y los logs de evidencia quedan en el entorno local. Los resultados se conservan en `game/.cache/phase5-7/`.
+
 ## 5.6 — compilación de la elección del acompañante, 2026-12-07
 
 Se compararon `main`, la etiqueta `adventura-5.5-stable` y ambas referencias en el remoto privado `adventura`. Las cuatro identificaban `c8160f5a6315d43edb558b91bf93010a53a2238c`. Build incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se conservaron los objetos y las cachés. El build emitió los avisos heredados de API de equipo obsoleta y funciones de fusión sin consumidor.
