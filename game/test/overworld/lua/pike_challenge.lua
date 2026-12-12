@@ -315,6 +315,10 @@ local function runCase(c, base, seed)
       resumeParty = F.r8(S.gPartiesCount)
       F.L(string.format("  %s: continued at %s status=%d party=%d", tag, where(), status, resumeParty))
       resumed = booted and F.grp() == FRONTIER and F.mapn() == THREE
+      if c.pauseBankBalance then
+        F.check(tag .. ": the temporary team save keeps the exact account word",
+          resumed and F.r32(F.sb2() + S.SaveBlock2.bankAccount) == (0x80000000 | c.pauseBankBalance))
+      end
       lastMap = F.mapn()
     else
       if inB and F.ow() then inB = false end
@@ -332,6 +336,10 @@ local function runCase(c, base, seed)
           elseif c.pauseAfter and doors == c.pauseAfter and not pauseDone then
             if walkTo(GRID[THREE], 4, 9) then
               F.face("Down"); F.shot(tag .. "_attendant")
+              if c.pauseBankBalance then
+                -- Seed after the entrance save so only the pause can persist this value.
+                F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0x80000000 | c.pauseBankBalance)
+              end
               answers = { 1, 0 } -- "Continue?" NO, then "Save and quit?" YES
               pauseDone = true
               F.press("A", 2); F.idle(30)

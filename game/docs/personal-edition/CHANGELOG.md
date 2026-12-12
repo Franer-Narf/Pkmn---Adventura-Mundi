@@ -1,3 +1,9 @@
+## 6.1 — contrato y persistencia de cuenta bancaria
+
+- Cuenta global cerrada a cero al iniciar o cargar partidas propias anteriores. Saldo máximo de 999.999.999 y validación de abonos y débitos completos.
+- SaveBlock2 conserva el estado en cuatro bytes incluidos en su checksum, dentro del guardado v16/AMND. La cartera conserva su límite y comportamiento.
+- El conversor del motor representa las nueve cifras. Quedan pendientes el acceso desde PC, las transferencias y los demás servicios económicos.
+
 ## Cierre dirigido de la Fase 5 (5.9)
 
 - Se consolidaron la exploración, las 18 habilidades, las medallas y el acompañante con pruebas integradas de tierra, agua, viaje y guardado.

@@ -37,7 +37,7 @@ SAVE_FORMAT_LAYOUT_MIN = 16
 # value here without its expression; an unprobeable entry is an unverifiable one.
 PROBED = {
     'SB1_SIZE':            ('sizeof(struct SaveBlock1)', 14752),
-    'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3888),
+    'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3892),
     'SB3_SIZE':            ('sizeof(struct SaveBlock3)', 1408),
     'PK_SIZE':             ('sizeof(struct PokemonStorage)', 34144),
 
@@ -70,6 +70,9 @@ PROBED = {
     'SB2.currentRegion':   ('offsetof(struct SaveBlock2, currentRegion)', 144),
     'SB2.saveVersion':     ('offsetof(struct SaveBlock2, saveVersion)', 145),
     'SB2.adventuraMagic':  ('offsetof(struct SaveBlock2, adventuraMagic)', 3884),
+    'SB2.bankAccount':      ('offsetof(struct SaveBlock2, bankAccount)', 3888),
+    'SB2.bankAccountSize':  ('sizeof(((struct SaveBlock2 *)0)->bankAccount)', 4),
+    'MAX_BANK_BALANCE':     ('MAX_BANK_BALANCE', 999999999),
     'SB2.regionChecksum':  ('offsetof(struct SaveBlock2, regionChecksum)', 148),
     'SB2.adventuraTimeMarker': ('offsetof(struct SaveBlock2, adventuraTimeMarker)', 150),
     'SB2.adventuraTime': ('offsetof(struct SaveBlock2, adventuraTime)', 152),
@@ -223,7 +226,7 @@ def probe():
         return 2
 
     names = list(PROBED)
-    src = ('#include "global.h"\n#include "save.h"\n#include "constants/global.h"\n'
+    src = ('#include "global.h"\n#include "bank.h"\n#include "save.h"\n#include "constants/global.h"\n'
            '#include "pokemon_storage_system.h"\n#include "constants/flags.h"\n'
            '#include "constants/region_flags.h"\n#include "constants/cleared_obstacles.h"\n'
            '#include "constants/items.h"\n#include "constants/vars.h"\n'
@@ -540,6 +543,14 @@ def describe(sv):
         p(f'  saveVersion    {ver} (refused: wrong Adventura Mundi marker {marker!r})')
         return '\n'.join(out)
     p(f'  saveVersion    {ver} (current)   currentRegion={sv.sb2[V["SB2.currentRegion"]]}')
+    account = sv.u32(sv.sb2, V['SB2.bankAccount'])
+    balance = account & 0x7FFFFFFF
+    if account == 0:
+        p('  bank account   closed (0)')
+    elif account & 0x80000000 and balance <= V['MAX_BANK_BALANCE']:
+        p(f'  bank account   open ({balance})')
+    else:
+        p(f'  bank account   INVALID (0x{account:08X})')
     p(f'  trainer        {sv.name()!r} id={sv.u16(sv.sb2, V["SB2.playerTrainerId"]):05d} '
       f'{"F" if sv.sb2[V["SB2.playerGender"]] else "M"}')
     p(f'  play time      {sv.u16(sv.sb2, V["SB2.playTimeHours"])}h '

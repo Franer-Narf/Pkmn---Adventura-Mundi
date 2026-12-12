@@ -1,3 +1,16 @@
+## 6.1 — cuenta interna y persistencia
+
+| Ejecución | Resultado | Alcance |
+|---|---:|---|
+| C, `test/bank.c` | 5/5 | Cuenta cerrada, apertura idempotente, separación del efectivo, operaciones parametrizadas sobre los doce importes solicitados, créditos y débitos íntegros, rechazo seguro de palabras inválidas y conversión a nueve cifras. |
+| C, `test/save.c` | 8/8 | Regresión de tamaños, rechazo de formatos fuera del contrato, sectores malformados y recarga de datos de Pokémon. |
+| Lua, `BankPersistence` | 15/15 | Continue de un archivo escrito durante 5.9. Tres guardados consecutivos con cuenta abierta a 0, 50.000.000 y 999.999.999. Comprueba alternancia, equipo y PC, efectivo e inventario, medallas, región, `teams[3]`, acumulador de reloj y acompañante. |
+| Lua, `BankRecovery` | 3/3 | Un byte alterado en la palabra bancaria del sector 0 del slot reciente invalida su checksum. Continue lee el slot anterior con 50.000.000 y conserva efectivo y acompañante. |
+| Lua, `BankRegional` | 40/40 | Cuenta cerrada en partida nueva. Tras preparar un saldo, usa las puertas y el pase reales en Johto, Kanto y Hoenn, con guardado y Continue en Ciudad Portual. |
+| Lua, `BankFrontier` | 14/14 | Guarda y continúa una pausa real con equipo temporal en la Sierpe Batalla. El saldo preparado tras el guardado de entrada solo puede recuperarse desde el nuevo slot de pausa. Después restaura el equipo y conserva el acompañante. |
+
+Los casos Lua instrumentan únicamente el registro bancario para preparar su estado y ejercitan los guardados y Continue reales. Los resultados acreditan la ruta de persistencia y el banco interno. Se excluyeron un intento C diagnóstico que agotó tiempo en un segundo guardado de competición dentro del arnés y una primera ejecución regional cuyo nombre de salida no coincidía con el solicitado. La ruta de competición definitiva se comprobó con los guiones reales de la Sierpe sobre la ROM de cierre. Se reutilizaron la fixture propia y el resultado de 5.9 como entrada de compatibilidad; los casos Lua de 6.1 se ejecutaron sobre el candidato nuevo. No se repitieron campañas completas, suite general ni suites de base secreta.
+
 ## 5.9 — regresión integrada sobre la ROM de 5.8
 
 | Escenario | Caso y resultado | Evidencia nueva o repetida |

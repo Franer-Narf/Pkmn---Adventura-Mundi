@@ -1,3 +1,24 @@
+## 6.1 — contrato bancario y trazabilidad
+
+| Requisito | Acreditación y dependencia |
+|---|---|
+| RF-26, cuenta | Cuenta global separada del efectivo. `bank.c` valida apertura, lectura, capacidad, fondos, abonos y débitos. La activación desde PC, las transferencias y los servicios posteriores siguen pendientes. |
+| V32-P05 | `u32` capaz de conservar y operar con 999.999.999. Se verifican nueve cifras con el conversor del motor. El ancho final, teclado y ventanas quedan para 6.2. |
+| RF-11 a RF-13 y torneos | El contrato permite débitos directos de 50.000.000 y créditos de 10.000.000 o 20.000.000 sin pasar por la cartera. Esta entrega no incorpora sus consumidores. |
+| D-07, V32-P04 y D-11 | Interés y su política de límites, premios sin cuenta o con capacidad insuficiente y acceso por el futuro PC remoto continúan pendientes. |
+
+Se revisaron la cartera cifrada de SaveBlock1, las rutinas saturantes de `money.c`, las ventanas de tiendas, recompensas de combate, script y PC, el guardado regional, el almacenamiento Pokémon y las tablas de banderas. El efectivo conserva su límite y su código. Una bandera que pareciera libre tendría que garantizar ausencia de significado en partidas anteriores y coherencia con el saldo. Un único campo de SaveBlock2 resuelve ambas condiciones con una escritura, sin ocupar banderas. SaveBlock3 tenía más espacio, pero sus fragmentos quedan fuera del checksum sectorial. Su checksum regional existente cubre solo `RegionSave`. Usarlo habría requerido ampliar el esquema de integridad o incorporar un verificador adicional.
+
+### Contrato para consumidores
+
+- `Bank_GetAccount` devuelve cerrada, abierta o inválida. Cerrada informa 0; abierta puede informar 0. Si la palabra es inválida, deja intacta la salida. Los consumidores deben tratarla como un error explícito y conservar la palabra guardada.
+- `Bank_OpenAccount` abre explícitamente a cero o confirma una cuenta existente sin tocar su saldo. Ante datos inválidos devuelve fallo. `Bank_CanCredit` y `Bank_CanDebit` permiten comprobar capacidad y fondos. `Bank_Credit` y `Bank_Debit` vuelven a validar antes de actualizar la palabra. No hay saturación ni operación parcial. El importe cero es un éxito sin efecto para una cuenta abierta válida. En los demás estados se rechaza.
+- Las cantidades son `u32`. El crédito compara con `MAX_BANK_BALANCE - saldo` y el débito con el saldo disponible, antes de sumar o restar. En cerrado o inválido la comprobación corta antes de evaluar la aritmética. Las operaciones no cambian efectivo, clave, hora, región o ningún otro campo.
+- `Bank_FormatBalance` escribe hasta nueve dígitos, más el terminador del motor, en un búfer local de al menos diez bytes. El consumidor podrá aplicar posición, símbolo o separadores en su propia ventana. Un valor fuera de rango deja intacto el búfer.
+- Las operaciones solo garantizan atomicidad en RAM. La persistencia llega con el guardado ordinario. Las operaciones futuras de cartera, premios y propiedad deberán validar todos sus efectos antes de modificar el estado y conservar sus efectos relacionados en una misma generación de guardado. La prueba de recuperación descarga la generación anterior completa, sin reaplicar operaciones.
+
+El reloj compartido sigue usando solo tiempo jugado, un día por 30 minutos y sin avance offline. Para el interés del 2 % se necesitará el último día acreditado y reglas aprobadas para redondeo, momento, reinicio, periodos largos y tope. El ahorro automático del 25 % de ganancias ordinarias requiere su ajuste y política de capacidad. La propiedad requiere estado propio y un débito junto al cambio de propiedad; la isla se habilita tras la Liga de Hoenn con independencia de la Pokédex internacional. Los premios requieren identidad de edición y estado de acreditación. Estos campos y políticas se decidirán en sus subtareas.
+
 ## 5.9 — trazabilidad y auditoría de la Fase 5
 
 | Requisito y versión | Implementación y dependencias revisadas | Evidencia conservada, actualizada y límites |

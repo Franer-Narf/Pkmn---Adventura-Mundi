@@ -18,7 +18,8 @@
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 
-require("pike_challenge")("PikeFollowerChoice", {
+require("pike_challenge")(os.getenv("PW_CASE_NAME") or "PikeFollowerChoice", {
   { name = "open_follower", open = true, follow = 4 },
-  { name = "pause_resume", follow = 4, picks = { 4, 1, 2 }, pauseAfter = 2, retireAfterResume = true },
+  { name = "pause_resume", follow = 4, picks = { 4, 1, 2 }, pauseAfter = 2, retireAfterResume = true,
+    pauseBankBalance = os.getenv("PW_PIKE_BANK") == "1" and 20000000 or nil },
 })
