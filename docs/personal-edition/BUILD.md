@@ -1,3 +1,42 @@
+## 5.8 — compilación de la corrección direccional
+
+Base verificada en `main`, etiqueta `adventura-5.7-stable` y remoto privado `adventura` en `5a82ccab1851695b794e5a030c63a26f2358be6b`. Los tres hashes de 5.7 coincidieron antes del cambio. Compilación incremental `make modern -j8`, código 0, reutilizando Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `1682bf908bb33ffe746378352e87455aa87851be88a6316fc59a255f99c14325` |
+| ELF | `bccc24627bf47fcb02dbe7deb7b8c18a2a0381ecad709b7d9eecf1d2218af772` |
+| Mapa | `f8bab9921475cf93719330ff2bf2431ef635145fcd0d430ca5458432671e1445` |
+
+ROM enlazada 23.139.416 B (+8 B). Archivo rellenado a 33.554.432 B. EWRAM 239.480 B e IWRAM 28.204 B. Pasaron 3/3 C y 53/53 aserciones Lua con `VERDICT`, `case-result` y código 0. El guardado de interacción conserva ambos slots válidos, 14/14 sectores por slot, contadores 2/1 y checksum regional coincidente. Se verificaron 26/26 constantes, ABI 53/53, v16/AMND, `teams[3]` y exclusión de Arceus 18/18. El maestro histórico y sus 32 extractos permanecen idénticos.
+
+Reproducción desde `game/`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=$(mktemp -d .cache/phase5-8-verify.XXXXXX)
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+lua=test/overworld/lua/FollowerInteractions.lua
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+python3 test/overworld/AuditFollowerReactions.py
+make check -j4 TESTS=test/follower_interaction.c TEST_SRCS="test/follower_interaction.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c" ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/release"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/release" --out "$work/runs" "$@"
+}
+run_lua --case-name FollowerContext --env PW_FOLLOW_AUDIT=1 "$lua" pokemonworld.gba "$fixture"
+run_lua "$lua" pokemonworld.gba "$fixture"
+run_lua --case-name FollowerInteractionsFresh --env PW_FOLLOW_FRESH=1 "$lua"
+python3 test/overworld/SavePatch.py "$work"/runs/FollowerInteractions-*/emulator/Verify1.sav
+```
+
+Los artefactos y los resultados de la sesión se conservan localmente en `game/.cache/phase5-8/`.
+
 ## 5.7 — compilación de interacciones naturales
 
 La rama, la etiqueta y el remoto privado `adventura` partían de `cd2c261c9d52d679d4a629454307825f2df23786`. Compilación incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. GCC Arm 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron los objetos y las cachés. El ensamblador repitió los avisos heredados de `waitstate`.

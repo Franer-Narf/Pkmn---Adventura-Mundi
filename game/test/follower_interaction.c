@@ -61,3 +61,40 @@ TEST("Follower gift rates at both friendship thresholds match the walking odds")
         EXPECT_LE(gifts, expected[band] + tolerance);
     }
 }
+
+TEST("The six berries have equal gift weights and the same low resale value")
+{
+    static const enum Item berries[] = {
+        ITEM_CHERI_BERRY, ITEM_CHESTO_BERRY, ITEM_PECHA_BERRY,
+        ITEM_RAWST_BERRY, ITEM_ASPEAR_BERRY, ITEM_ORAN_BERRY,
+    };
+    u16 counts[ARRAY_COUNT(berries)] = {0};
+    u32 gifts = 0;
+
+    SetBagItemsPointers();
+    SeedRng(0x5EED191);
+    for (u32 sample = 0; sample < 8192; sample++)
+    {
+        Walk(128);
+        enum Item item = Follower_TryGiveGift(191);
+        if (item == ITEM_NONE)
+            continue;
+        EXPECT_EQ(IsFollowerBerry(item), TRUE);
+        for (u32 i = 0; i < ARRAY_COUNT(berries); i++)
+            if (item == berries[i])
+                counts[i]++;
+        EXPECT_EQ(RemoveBagItem(item, 1), TRUE);
+        gifts++;
+    }
+
+    EXPECT_GE(gifts, 1090);
+    EXPECT_LE(gifts, 1370);
+    for (u32 i = 0; i < ARRAY_COUNT(berries); i++)
+    {
+        // More than four standard deviations around the conditional uniform mean.
+        EXPECT_GE(counts[i], gifts / ARRAY_COUNT(berries) - 65);
+        EXPECT_LE(counts[i], gifts / ARRAY_COUNT(berries) + 65);
+        EXPECT_EQ(GetItemPrice(berries[i]), 20);
+        EXPECT_EQ(GetItemSellPrice(berries[i]), 5);
+    }
+}

@@ -4,6 +4,7 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "FollowerInteractions")
 local fresh = os.getenv("PW_FOLLOW_FRESH") == "1"
+local audit = os.getenv("PW_FOLLOW_AUDIT") == "1"
 local stepAddress = S.sFollowerGiftSteps
 local berries = {514, 515, 516, 517, 518, 520}
 local function mon(slot) return S.gParties + slot * S.Pokemon.size end
@@ -155,6 +156,81 @@ local function monBytes(slot)
   return table.concat(parts)
 end
 
+local function setFriendship(slot, value)
+  local addr = mon(slot)
+  local pid = F.r32(addr)
+  local key = pid ~ F.r32(addr + 4)
+  local word = addr + 32 + F.r8(S.sSubstructOffsets + pid % 24) * 12 + 8
+  local before = F.r32(word) ~ key
+  local after = (before & ~0xFF00) | (value << 8)
+  F.w16(addr + 28, (F.r16(addr + 28) + (after & 65535) - (before & 65535)) & 65535)
+  F.w32(word, after ~ key)
+end
+
+local function auditContext()
+  F.w8(stepAddress, 0)
+  local obj = displayed()
+  local x, y = F.rs16(obj + S.ObjectEvent.x), F.rs16(obj + S.ObjectEvent.y)
+  local width, map = F.r32(S.gBackupMapLayout), F.r32(S.gBackupMapLayout + 8)
+  local ocean, pond = map + 2 * (y * width + x + 2), map + 2 * (y * width + x - 1)
+  local originalOcean, originalPond = F.r16(ocean), F.r16(pond)
+  F.w16(ocean, (originalOcean & ~0x3FF) | 44) -- GeneralNight ocean, east.
+  F.w16(pond, (originalPond & ~0x3FF) | 45) -- GeneralNight pond, west.
+  local seen, facing, result = false
+  for i = 1, 48 do
+    local line = talk(i * 0x791234)
+    if line and (line:find("waves",1,true) or line:find("sea",1,true)) then
+      seen, facing, result = true, F.r8(obj + S.ObjectEvent.facing) & 15, F.r16(S.gSpecialVar_Result)
+      break
+    end
+  end
+  F.w16(ocean, originalOcean); F.w16(pond, originalPond)
+  F.check("a seaside reaction was selected while both terrain conditions matched", seen)
+  F.check("the selected seaside script faces the ocean to the east", seen and facing == 4 and result == 4,
+    string.format("facing=%s result=%s", tostring(facing), tostring(result)))
+
+  for _, friendship in ipairs({0, 255}) do
+    setFriendship(5, friendship)
+    local before = monBytes(5)
+    local positive, reserved, delivered = false, false, 0
+    seed(0xB68C9285)
+    for _ = 1, 80 do
+      local line = talk()
+      if line then
+        delivered = delivered + 1
+        positive = positive or line:find("looks delighted",1,true) ~= nil
+        reserved = reserved or line:find("watches you quietly",1,true) ~= nil
+      end
+      if reserved and (friendship == 0 or positive) and delivered >= 24 then break end
+    end
+    F.check("friendship " .. friendship .. " permits reserved petting", reserved and delivered >= 24,
+      string.format("reserved=%s delivered=%d control=%s", tostring(reserved), delivered, tostring(standing())))
+    if friendship == 255 then F.check("maximum friendship also permits delighted petting", positive) end
+    F.check("dialogue preserves the selected individual at friendship " .. friendship, before == monBytes(5))
+  end
+
+  local function healthReaction(hp, status, expected)
+    F.w16(mon(5) + S.Pokemon.hp, hp)
+    F.w32(mon(5) + 80, status)
+    local before = monBytes(5)
+    for _ = 1, 60 do
+      local line = talk()
+      if line and expected(line) then return standing() and before == monBytes(5) end
+    end
+    return false
+  end
+  local max = F.r16(mon(5) + S.Pokemon.maxHP)
+  local function strained(line) return line:find("trying very hard", 1, true) end
+  F.check("HP below 20 percent can select the original imminent-fall reaction",
+    healthReaction(max * 19 // 100, 0, function(line)
+      return line:find("fall down", 1, true) or line:find("fall over", 1, true)
+    end))
+  F.check("HP between 20 and 50 percent can select the original strained reaction",
+    healthReaction(max * 45 // 100, 0, strained))
+  F.check("paralysis at full HP can select the same strained reaction",
+    healthReaction(max, 64, strained))
+end
+
 local function chooseFollower(slot)
   tap("Start", 55)
   if not F.selectStartIcon(1) then return false end
@@ -215,6 +291,11 @@ F.run(function()
   end
   if not F.check("the sixth Pokémon appears and can be approached", warp(0, 9, 5, 9)
     and F.step("Down") and turnToFollower()) then F.finish(); return end
+  if audit then
+    auditContext()
+    F.finish()
+    return
+  end
   local before = count(berriesHeld())
   local progress = F.r8(stepAddress)
   local unchanged = monBytes(5)
