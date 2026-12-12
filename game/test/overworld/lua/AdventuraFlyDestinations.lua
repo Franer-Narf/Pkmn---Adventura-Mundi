@@ -391,6 +391,14 @@ local function globalTravel()
   F.check("selects a companion other than the Pokémon that will Fly", chose,
     string.format("fly slot %d, party %d, follower %d", flySlot, F.r8(S.gPartiesCount),
       F.r8(F.sb2() + S.SaveBlock2.followerSlot)))
+  local function partyIdentities()
+    local identities = {}
+    for i = 0, F.r8(S.gPartiesCount) - 1 do
+      identities[#identities + 1] = readBytes(S.gParties + i * S.Pokemon.size, 8)
+    end
+    return table.concat(identities)
+  end
+  local departureParty = partyIdentities()
   local followerPid, followerOt = F.r32(companion), F.r32(companion + 4)
   local function followerStillChosen()
     return F.r8(F.sb2() + S.SaveBlock2.followerSlot) == companionSlot + 1
@@ -464,10 +472,19 @@ local function globalTravel()
     local destination = stop.name == "Johto" and locations.cherrygrove or stop.town
     if not land(stop.name .. " original town landing", destination) then return end
     F.check(stop.name .. " keeps the original companion through ferry, gate and flight", followerStillChosen())
+    local interaction = require("follower_interaction_lib")(F, S, awake)
+    local ready = F.step("Down") and waitFor(function() return shownFollowers() == 1 end, 150)
+    F.check(stop.name .. " landing restores one visible companion", ready)
+    local line, nick
+    if ready then line, nick = interaction.talk(nil, stop.name .. " after flight") end
+    F.check(stop.name .. " A interacts with the chosen Bulbasaur after landing",
+      line and nick:upper() == "BULBASAUR" and followerStillChosen() and partyIdentities() == departureParty,
+      tostring(nick))
     if stop.name == "Kanto" then
       if not F.check("Continue keeps the foreign Fly unlock via the existing badge", saveContinue()
         and flag(0x954) and allForeignBadgesClear()) then return end
-      F.check("Continue in Kanto restores the companion's identity", followerStillChosen())
+      F.check("Continue in Kanto restores the party and companion identities",
+        followerStillChosen() and partyIdentities() == departureParty)
       if not begin("Kanto after Continue", stop.chart) then return end
       F.check("cancelling after Continue returns to Kanto", cancel() and atMap(37, 0))
     end

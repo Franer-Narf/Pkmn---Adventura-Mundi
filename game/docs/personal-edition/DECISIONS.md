@@ -2,7 +2,7 @@
 
 Las interacciones con los Pokémon acompañantes siguen un modelo sencillo inspirado en Pokémon HeartGold y SoulSilver. Al pulsar A empieza directamente una interacción aleatoria condicionada por la amistad y el contexto, que puede incluir una caricia, una reacción o un regalo ocasional. Se descartan los menús independientes de cuidados, alimentación y consulta específica de estado, así como los sistemas de necesidades y los datos persistentes adicionales. Esta decisión sustituye para RF-22 los requisitos incompatibles del diseño anterior. El maestro histórico v3.3 y sus extractos conservan su contenido.
 
-La futura convivencia en la parcela privada aplicará este mismo criterio. Cada interacción actuará sobre el Pokémon real del equipo activo. RF-23 queda acreditado en alcance dirigido por la revisión de 5.8. La futura parcela mantendrá una oportunidad de regalo compartida incluso con varios Pokémon visibles.
+La futura convivencia en la parcela privada aplicará este mismo criterio. Cada interacción actuará sobre el Pokémon real del equipo activo. RF-23 queda acreditado en alcance dirigido por la revisión de 5.8. La futura parcela mantendrá una oportunidad de regalo compartida por jugador, incluso con seis Pokémon visibles. El cierre de 5.9 documenta en `AUDIT.md` el punto de reutilización sobre el ejemplar real, el objeto visual y las referencias de guion que deberán adaptarse cuando se autorice la parcela.
 
 ## Decisión aprobada para 5.6 — elección del individuo, 2026-12-07
 

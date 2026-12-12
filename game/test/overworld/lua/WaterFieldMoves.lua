@@ -166,6 +166,13 @@ F.run(function()
   F.w8(S.gPartiesCount, 0)
   F.w8(F.sb2() + 0x14, (F.r8(F.sb2() + 0x14) & ~7) | 3)
   F.check("a Lapras with no learned field moves leads", createMon(SPECIES_LAPRAS, 100, {33, 45, 98, 129}) == 1)
+  local integrated = os.getenv("PW_SURF_COMPANION") == "1"
+  local interaction = require("follower_interaction_lib")(F, S, hasControl)
+  if integrated then
+    F.check("a second, non-Surf-compatible Pokémon is the companion",
+      createMon(25, 30, {33, 45, 98, 129}) == 2)
+    F.w8(F.sb2() + S.SaveBlock2.followerSlot, 2)
+  end
   -- Original regional badges, no field tool or HM is supplied.
   for offset = 0, 7 do
     for _, first in ipairs({0x94F, 0xA4B}) do
@@ -195,12 +202,23 @@ F.run(function()
       if n == 1 and os.getenv("PW_SURF_FROM_BIKE") == "1" then
         F.check("Surf clears both bike flags", avatar() & 6 == 0)
       end
+      if n == 1 and integrated then
+        F.check("Lapras takes the player surfing while Pikachu is tucked away",
+          mounted and not interaction.displayed() and F.r8(F.sb2() + S.SaveBlock2.followerSlot) == 2)
+        interaction.resources("surf mounted")
+      end
       if not mounted then F.shot("surf_cycle_" .. n .. "_mount"); return end
       local off = move("Left")
       local px, py = F.pos()
       F.check(tag .. ": step back onto land", off and not surfing() and awaitControl(600),
         string.format("(%d,%d) surfing=%s", px, py, tostring(surfing())))
       followerBeside(tag, "Left")
+      if n == 1 and integrated then
+        local line, nick = interaction.talk(nil, "conversation after coming ashore")
+        F.check("A talks to the same Pikachu after dismounting Surf",
+          line and nick:upper() == "PIKACHU" and F.r8(F.sb2() + S.SaveBlock2.followerSlot) == 2, tostring(nick))
+        interaction.resources("ashore after conversation")
+      end
       F.step("Right"); F.face("Right"); F.idle(20)
       local u = spriteUse()
       F.L(string.format("  %s sprites=%d tiles=%d pals=%d", tag, u.sprites, u.tiles, u.pals))

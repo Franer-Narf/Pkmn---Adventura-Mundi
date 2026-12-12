@@ -1,3 +1,11 @@
+## 5.9 — Fase 5 cerrada en alcance dirigido
+
+5.9 completa la revisión conjunta de RF-05, RF-06, RF-20, RF-22, RF-23, P-06 y V32-P02. Las pruebas de tierra, agua, viajes y persistencia pasaron sobre el artefacto exacto de `adventura-5.8-stable`. Se recuperó `SpinTileFollowerMenu` con **14/14** al corregir la preparación del recluta Rocket. Las ocho ejecuciones de cierre registraron **306/306 aserciones**. Solo cambiaron pruebas y documentación.
+
+ROM enlazada **23.139.416 B**, EWRAM **239.480 B**, IWRAM **28.204 B**. Guardado v16/AMND, ambos slots, checksums y `teams[3]` verificados. Exclusión de Arceus **18/18** y maestro histórico con sus 32 extractos íntegros. Consultar `AUDIT.md` para la trazabilidad y los puntos futuros, y `TEST_PLAN.md` para distinguir las ejecuciones, evidencias reutilizadas y limitaciones.
+
+Punto estable `adventura-5.9-stable`. Las campañas completas, la suite general de combate, los máximos dinámicos globales y la clasificación general de las 42 suites heredadas siguen pendientes. La Fase 6 requiere autorización expresa.
+
 ## 5.8 — reacciones, amistad y equilibrio del acompañante
 
 **Completada en alcance dirigido.** RF-23 acredita la variedad, el efecto de la amistad y la salud, las caricias y el equilibrio de los regalos de 5.7. Se reprodujo un error de orientación al coincidir dos terrenos. El guion conserva ahora la dirección correspondiente al mensaje sorteado. RF-05, RF-06, RF-20, RF-22, P-06 y V32-P02 conservan su acreditación.

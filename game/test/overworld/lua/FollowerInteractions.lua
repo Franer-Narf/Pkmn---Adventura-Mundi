@@ -45,37 +45,9 @@ local function warp(group, map, x, y)
   F.idle(160)
   return standing() and F.grp() == group and F.mapn() == map
 end
-local function displayed()
-  for i = 0, 15 do
-    local obj = S.gObjectEvents + i * S.ObjectEvent.stride
-    if F.r8(obj) & 1 ~= 0 and F.r8(obj + S.ObjectEvent.localId) == 0xFE
-      and F.r8(obj + S.ObjectEvent.flags1) & 96 == 0 then return obj end
-  end
-end
-local function turnToFollower()
-  local obj = displayed()
-  if not obj then return false end
-  local x,y = F.pos()
-  local dx,dy = F.rs16(obj + S.ObjectEvent.x) - 7 - x, F.rs16(obj + S.ObjectEvent.y) - 7 - y
-  if math.abs(dx) + math.abs(dy) ~= 1 then return false end
-  local dirs = {Up=2,Down=1,Left=3,Right=4}
-  local dir = dx == 0 and (dy < 0 and "Up" or "Down") or (dx < 0 and "Left" or "Right")
-  local player = S.gObjectEvents + F.r8(S.gPlayerAvatar + 5) * S.ObjectEvent.stride
-  if F.r8(player + S.ObjectEvent.facing) & 15 ~= dirs[dir] then F.face(dir) end
-  return displayed() ~= nil and F.pos() == x and select(2,F.pos()) == y
-end
+local interaction = require("follower_interaction_lib")(F, S, standing)
+local displayed, turnToFollower, resources = interaction.displayed, interaction.turnToFollower, interaction.resources
 
-local function rawString(address)
-  local t = {}
-  for i = 0, 127 do
-    local v = F.r8(address + i)
-    if v == 255 then break end
-    if v >= 187 and v <= 212 then t[#t + 1] = string.char(65 + v - 187)
-    elseif v >= 213 and v <= 238 then t[#t + 1] = string.char(97 + v - 213)
-    else t[#t + 1] = " " end
-  end
-  return table.concat(t)
-end
 local function berriesHeld()
   local ptr = F.r32(S.gBagPockets + 3 * S.BagPocket.stride)
   local key = F.r16(F.sb2() + S.SaveBlock2.encryptionKey)
@@ -98,52 +70,8 @@ local function seed(n)
   F.w32(S.gRngValue + 8, 0)
   F.w32(S.gRngValue + 12, 0)
 end
-local function resources(label)
-  local heap, sprites, tiles, palettes, tasks = 0, 0, 0, 0, 0
-  local addr = S.gHeap
-  for _ = 1, 512 do
-    if addr < S.gHeap or addr >= S.gHeap + 0x1C500 or F.r16(addr + 2) ~= 0xA3A3 then break end
-    if F.r16(addr) & 1 ~= 0 then heap = heap + (F.r32(addr + S.MemBlock.size) & S.MemBlock.sizeMask) end
-    addr = F.r32(addr + S.MemBlock.next)
-    if addr == S.gHeap then break end
-  end
-  for i = 0, 63 do sprites = sprites + (F.r8(S.gSprites + i * S.Sprite.stride + S.Sprite.inUse) & 1) end
-  for i = 0, 15 do
-    if F.r16(S.sSpritePaletteTags + 2 * i) ~= 0xFFFF then palettes = palettes + 1 end
-    if F.r8(S.gTasks + S.Task.stride * i + S.Task.isActive) ~= 0 then tasks = tasks + 1 end
-  end
-  for i = 0, 127 do
-    local bits = F.r8(S.sSpriteTileAllocBitmap + i)
-    for j = 0, 7 do tiles = tiles + ((bits >> j) & 1) end
-  end
-  F.L(string.format("RESOURCES %s heap=%d sprites=%d oam=%d obj_tiles=%d palettes=%d tasks=%d",
-    label, heap, sprites, F.r8(S.sOamDummyIndex), tiles, palettes, tasks))
-  return string.format("%d/%d/%d/%d/%d", heap, sprites, tiles, palettes, tasks)
-end
 local function talk(random, sample)
-  if not standing() or not turnToFollower() then return nil end
-  F.w8(S.gStringVar4, 255)
-  if random then seed(random) end
-  F.press("A", 2)
-  local message, locked = "", false
-  for _ = 1, 150 do
-    locked = locked or not standing()
-    message = rawString(S.gStringVar4)
-    if message ~= "" and locked then break end
-    F.idle(1)
-  end
-  local nickname = rawString(S.gStringVar1)
-  if sample == "petting" then
-    if message:find("You pet",1,true) then resources(sample) end
-  elseif sample then
-    resources(sample)
-  end
-  F.idle(70)
-  for _ = 1, 20 do
-    if standing() then return locked and message or nil, nickname end
-    tap("B", 25)
-  end
-  return nil, nickname
+  return interaction.talk(random and function() seed(random) end, sample)
 end
 
 local function fieldAt(g,m,x,y,dir)
@@ -231,7 +159,7 @@ local function auditContext()
     healthReaction(max, 64, strained))
 end
 
-local function chooseFollower(slot)
+local function partyAction(slot, action)
   tap("Start", 55)
   if not F.selectStartIcon(1) then return false end
   tap("A", 65)
@@ -242,14 +170,31 @@ local function chooseFollower(slot)
   end
   if F.r8(S.gPartyMenu + 9) ~= slot then return false end
   tap("A", 40)
-  if not F.selectPartyAction(28) then return false end
-  tap("A", 65); tap("A", 45)
+  return F.selectPartyAction(action)
+end
+
+local function closeParty()
   for _ = 1, 5 do
-    if standing() then return F.r8(slotAddress()) == slot + 1 end
+    if standing() then return true end
     tap("B", 45)
   end
-  return false
+  return standing()
 end
+
+local function chooseFollower(slot)
+  if not partyAction(slot, 28) then return false end
+  tap("A", 65); tap("A", 45)
+  return closeParty() and F.r8(slotAddress()) == slot + 1
+end
+
+local function swapAdjacent(a, b)
+  if not partyAction(a, 1) then return false end
+  tap("A", 40)
+  tap(b < a and "Up" or "Down")
+  tap("A", 100)
+  return closeParty()
+end
+
 local function saveContinue()
   F.w16(S.gSaveAttemptStatus, 0xFFFF)
   tap("Start", 55)
@@ -272,7 +217,7 @@ F.run(function()
   end
   local first = F.r8(S.gPartiesCount)
   give(1)
-  for _ = first + 2, 5 do give(1) end
+  for slot = first + 1, 4 do give(slot == 4 and 63 or 1) end
   give(25)
   if not F.check("real team contains the intended sixth member", F.r8(S.gPartiesCount) == 6) then F.finish(); return end
   local flags = F.sb1() + S.SaveBlock1.flags + (0x948 // 8)
@@ -355,6 +300,10 @@ F.run(function()
     _, py = F.pos()
     F.step(py == y and "Down" or "Up")
   end
+  local pid, ot = F.r32(mon(5)), F.r32(mon(5) + 4)
+  F.check("Switch before the gift moves the chosen Pokémon and preserves its ready opportunity",
+    swapAdjacent(5, 4) and F.r8(slotAddress()) == 5 and F.r32(mon(4)) == pid and F.r32(mon(4) + 4) == ot
+      and F.r32(mon(5)) ~= pid and F.r8(stepAddress) == 128 and count(berriesHeld()) == before)
   local gift, who = talk(0, "berry handover")
   local received = berriesHeld()
   local legal = false
@@ -391,12 +340,18 @@ F.run(function()
   F.check("a full berry pocket keeps its original contents and spends the opportunity",
     full and not full:find("found a",1,true) and count(berriesHeld()) == cap and F.r8(stepAddress) == 0)
   for i,v in pairs(stock) do F.w32(address + i * 4, v) end
-  local pid = F.r32(mon(5))
   F.w8(stepAddress, 128)
   F.check("Save/Continue keeps the berry and the chosen individual, with zero free chances",
-    saveContinue() and F.r8(stepAddress) == 0 and F.r8(slotAddress()) == 6 and F.r32(mon(5)) == pid
+    saveContinue() and F.r8(stepAddress) == 0 and F.r8(slotAddress()) == 5 and F.r32(mon(4)) == pid and F.r32(mon(4) + 4) == ot
       and count(berriesHeld()) == before + 1 and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16)
-  F.check("walking and acting remain available after Continue", F.step("Down") and talk() ~= nil)
+  local moved = F.step("Down")
+  local line, nick
+  if moved then line, nick = talk(0) end
+  F.check("one companion greets the player after Continue without duplicating the gift",
+    line and nick:upper() == "PIKACHU" and interaction.visibleCount() == 1
+      and F.r8(S.gPartiesCount) == 6 and F.r32(mon(5)) ~= pid and count(berriesHeld()) == before + 1)
+  F.check("the chosen individual can be switched back via the party menu",
+    swapAdjacent(4, 5) and F.r8(slotAddress()) == 6 and F.r32(mon(5)) == pid and F.r32(mon(5) + 4) == ot)
   local cap = F.r16(mon(5) + S.Pokemon.maxHP)
   F.w16(mon(5) + S.Pokemon.hp, 0)
   F.check("the conscious Bulbasaur takes over visually after a reload of the map", warp(0, 9, 5, 9) and F.step("Down")
@@ -450,6 +405,52 @@ F.run(function()
     tap("A", 50)
     F.check("A cannot interact with the pocketed companion while cycling", mounted and not displayed()
       and standing() and F.r8(stepAddress) == ready and count(berriesHeld()) == before + 1)
+  end
+  if os.getenv("PW_FOLLOW_TRAVEL") == "1" then
+    if F.r8(S.gPlayerAvatar) & 6 ~= 0 then tap("Select", 70) end
+    F.check("reaches an ordinary corridor for walking, running and cycling", warp(0, 16, 7, 6))
+    F.check("selects the non-lead Pikachu with the actual party submenu",
+      chooseFollower(first) and chooseFollower(5))
+    F.check("walks to the next tile", F.step("Down"))
+    local x, y = F.pos()
+    joypad.set({Down=true, B=true})
+    for _ = 1, 24 do emu.frameadvance() end
+    F.idle(24)
+    F.check("running on foot moves further down the route", F.pos() == x and select(2,F.pos()) >= y + 2)
+    F.check("A speaks to Pikachu on foot before cycling", tostring(select(2,talk())):upper() == "PIKACHU")
+    F.check("starts the cycling segment on the same route", warp(0, 16, 7, 6))
+    tap("Select", 70)
+    local timings, py, previous = {}, 6, nil
+    for frame = 1, 90 do
+      joypad.set({Down=true}); emu.frameadvance()
+      local now = select(2,F.pos())
+      if now > py then
+        if previous then timings[#timings+1] = frame - previous end
+        py, previous = now, frame
+        if #timings == 4 then break end
+      end
+    end
+    F.idle(50)
+    F.check("the bike attains the original Mach speed", F.r8(S.gPlayerAvatar) & 6 ~= 0
+      and table.concat(timings,",") == "16,8,4,4", table.concat(timings,","))
+    for _ = 1, 58 do joypad.set({B=true}); emu.frameadvance() end
+    F.check("the same ride switches to Acro hopping", F.r8(S.gPlayerAvatar + 8) == 3)
+    resources("land Acro hopping")
+    F.idle(65); tap("Select", 70)
+    F.check("walking after dismount restores the chosen Pikachu",
+      F.r8(S.gPlayerAvatar) & 6 == 0 and F.step("Up") and tostring(select(2,talk())):upper() == "PIKACHU")
+    local heal = F.sb1() + S.SaveBlock1.lastHealLocation
+    local g,m = F.r8(heal), F.r8(heal+1)
+    local chosen, selected = monBytes(5), partyAction(4, 38)
+    if selected then tap("A", 70) end
+    for _ = 1, 90 do
+      if standing() and F.grp() == g and F.mapn() == m then break end
+      tap("A", 15)
+    end
+    F.check("Abra uses Teleport and leaves Pikachu chosen and intact", selected and standing()
+      and F.grp() == g and F.mapn() == m and F.r8(slotAddress()) == 6 and monBytes(5) == chosen,
+      string.format("at %d/%d expected %d/%d", F.grp(), F.mapn(), g, m))
+    resources("field after Teleport")
   end
   F.check("no crash", not F.crashScreen())
   F.finish()
