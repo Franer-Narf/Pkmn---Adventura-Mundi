@@ -118,12 +118,33 @@ local function checkBalance(tag)
   if checkBank then F.check(tag .. " retains the global bank balance", accountWord() == bankWord) end
 end
 
+local playBank = os.getenv("PW_REGIONAL_BANK_UI") == "1"
+local bankPC = playBank and require("bank_pc_lib")(F, S)
+local initialCash
+local function bankVisit(group, map, x, direction, expectedCash, expectedBank, open)
+  local sourceGroup, sourceMap = F.grp(), F.mapn()
+  local sx, sy = F.pos()
+  local B = bankPC
+  if not B.warp(group, map, x, 2) or not B.openBank(false) then return false end
+  if open and not (B.await(B.opening) and B.choose(0)) then return false end
+  if not (B.await(B.bank) and B.choose(direction) and B.await(B.selecting)) then return false end
+  B.tap(open and "Select" or "Up")
+  B.tap("A")
+  return B.await(B.confirming) and B.choose(0) and B.await(B.bank) and B.amounts(expectedCash, expectedBank)
+    and B.leaveBank(false) and B.warp(sourceGroup, sourceMap, sx, sy)
+end
+
 F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
   if checkBank then
     F.check("a new game starts with the account closed and zero money in the bank", accountWord() == 0)
     F.w32(F.sb2() + S.SaveBlock2.bankAccount, bankWord)
+  end
+  if playBank then
+    initialCash = F.money()
+    if not F.check("Hoenn opens and deposits all cash at a real PC before League flags",
+      initialCash > 0 and accountWord() == 0 and bankVisit(2, 2, 10, 0, 0, initialCash, true)) then F.finish(); return end
   end
   flag(0xDCF);flag(0xDD6);flag(0xA4A);flag(0x94F);flag(0x95F);caught(107)
   F.check("controlled Hoenn party",givePartyMon())
@@ -142,6 +163,8 @@ F.run(function()
   F.check("Hub Pass granted by real gate",pass~=nil,"item="..tostring(pass))
   if not pass then F.finish();return end
   F.idle(200);drain()
+  if playBank and not F.check("Johto uses the same account and withdraws a unit at its PC",
+    bankVisit(77, 0, 11, 1, 1, initialCash - 1)) then F.finish(); return end
   party=bytes(S.gParties,100) -- first crossing may assign the persistent regional identity
   F.check("Johto introduction incomplete",F.r16(F.sb3()+S.SaveBlock3.regionVars+0x81*2)==0)
   F.check("approach Johto visitor home",F.route({{10,13},{20,13},{20,12}},"johto_home"))
@@ -168,6 +191,8 @@ F.run(function()
   F.check("first Kanto gate",gate(11,"kanto_first",37,0))
   checkBalance("Kanto")
   F.idle(200);drain()
+  if playBank and not F.check("Kanto deposits that unit back into the same account at its PC",
+    bankVisit(39, 4, 11, 0, 0, initialCash)) then F.finish(); return end
   F.check("Kanto introduction incomplete",F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==0)
   F.check("approach Kanto visitor home",F.leg(6,8))
   F.step("Up");F.idle(160);drain()
@@ -225,5 +250,6 @@ F.run(function()
     bytes(F.sb3()+S.SaveBlock3.regionVars,512)==bank and
     bytes(S.gParties,100)==keepParty and bytes(F.r32(S.gPokemonStoragePtr),34144)==boxes)
   checkBalance("Continue after regional travel")
+  if playBank then F.check("Continue after the trip retains the Hoenn wallet and shared balance", bankPC.amounts(0, initialCash)) end
   F.finish()
 end)

@@ -133,3 +133,82 @@ TEST("Bank formats nine decimal digits with the engine converter")
     EXPECT(!Bank_FormatBalance(output, UINT32_MAX));
     EXPECT_EQ(StringCompare(output, COMPOUND_STRING("999999999")), 0);
 }
+
+TEST("Bank transfers reject stale or excessive amounts without touching either end")
+{
+    enum BankTransfer direction;
+    u32 cash, balance, amount, limit, expectedLimit;
+    enum BankTransferResult expected, expectedLimitResult;
+    PARAMETRIZE { direction = BANK_DEPOSIT; cash = 0; balance = 75000000; amount = 1; expectedLimit = 0; expected = BANK_TRANSFER_NO_FUNDS; }
+    PARAMETRIZE { direction = BANK_WITHDRAW; cash = 200; balance = 0; amount = 1; expectedLimit = 0; expected = BANK_TRANSFER_NO_FUNDS; }
+    PARAMETRIZE { direction = BANK_DEPOSIT; cash = 999999; balance = MAX_BANK_BALANCE; amount = 1; expectedLimit = 0; expected = BANK_TRANSFER_DEST_FULL; }
+    PARAMETRIZE { direction = BANK_WITHDRAW; cash = MAX_MONEY; balance = 1; amount = 1; expectedLimit = 0; expected = BANK_TRANSFER_DEST_FULL; }
+    PARAMETRIZE { direction = BANK_DEPOSIT; cash = 3; balance = 100000000; amount = 4; expectedLimit = 3; expected = BANK_TRANSFER_INVALID_AMOUNT; }
+    PARAMETRIZE { direction = BANK_WITHDRAW; cash = 1; balance = 3; amount = 4; expectedLimit = 3; expected = BANK_TRANSFER_INVALID_AMOUNT; }
+    PARAMETRIZE { direction = BANK_WITHDRAW; cash = MAX_MONEY - 1; balance = MAX_BANK_BALANCE; amount = UINT32_MAX; expectedLimit = 1; expected = BANK_TRANSFER_INVALID_AMOUNT; }
+    PARAMETRIZE { direction = BANK_DEPOSIT; cash = MAX_MONEY; balance = MAX_BANK_BALANCE - 1; amount = 2; expectedLimit = 1; expected = BANK_TRANSFER_INVALID_AMOUNT; }
+    PARAMETRIZE { direction = BANK_DEPOSIT; cash = 2; balance = 5; amount = 0; expectedLimit = 2; expected = BANK_TRANSFER_INVALID_AMOUNT; }
+
+    ClearSav2();
+    ASSUME(Bank_OpenAccount());
+    ASSUME(Bank_Credit(balance));
+    gSaveBlock2Ptr->encryptionKey = 0x10F632AA;
+    SetMoney(&gSaveBlock1Ptr->money, cash);
+    expectedLimitResult = expected == BANK_TRANSFER_INVALID_AMOUNT ? BANK_TRANSFER_OK : expected;
+
+    EXPECT_EQ(Bank_GetTransferLimit(direction, &limit), expectedLimitResult);
+    EXPECT_EQ(limit, expectedLimit);
+    EXPECT_EQ(Bank_Transfer(direction, amount), expected);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), cash);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, 0x80000000u | balance);
+}
+
+TEST("Bank transfers conserve the total at both monetary caps")
+{
+    u32 balance, limit;
+    u32 *wallet = &gSaveBlock1Ptr->money;
+    ClearSav2();
+    SetMoney(wallet, 999999);
+    EXPECT_EQ(Bank_Transfer(BANK_DEPOSIT, 1), BANK_TRANSFER_UNAVAILABLE);
+    gSaveBlock2Ptr->bankAccount = UINT32_MAX;
+    EXPECT_EQ(Bank_Transfer(BANK_WITHDRAW, 1), BANK_TRANSFER_UNAVAILABLE);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, UINT32_MAX);
+    EXPECT_EQ(GetMoney(wallet), 999999);
+
+    ClearSav2();
+    ASSUME(Bank_OpenAccount());
+    ASSUME(Bank_Credit(MAX_BANK_BALANCE - 1));
+    EXPECT_EQ(Bank_GetTransferLimit(BANK_DEPOSIT, &limit), BANK_TRANSFER_OK);
+    EXPECT_EQ(limit, 1);
+    EXPECT_EQ(Bank_Transfer(BANK_DEPOSIT, 1), BANK_TRANSFER_OK);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, MAX_BANK_BALANCE);
+    EXPECT_EQ(GetMoney(wallet), 999998);
+
+    EXPECT_EQ(Bank_Transfer(BANK_WITHDRAW, 1), BANK_TRANSFER_OK);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, MAX_BANK_BALANCE - 1);
+    EXPECT_EQ(GetMoney(wallet), MAX_MONEY);
+    EXPECT_EQ(Bank_Transfer(BANK_DEPOSIT, MAX_MONEY), BANK_TRANSFER_INVALID_AMOUNT);
+    EXPECT_EQ(GetMoney(wallet) + balance, 1000999997u);
+}
+
+TEST("Bank transfers a full wallet and later withdraws its maximum")
+{
+    u32 balance;
+    u32 *wallet = &gSaveBlock1Ptr->money;
+    ClearSav2();
+    gSaveBlock2Ptr->encryptionKey = 0xA148FBCC;
+    SetMoney(wallet, MAX_MONEY);
+    ASSUME(Bank_OpenAccount());
+    ASSUME(Bank_Credit(75000000));
+
+    EXPECT_EQ(Bank_Transfer(BANK_DEPOSIT, MAX_MONEY), BANK_TRANSFER_OK);
+    EXPECT_EQ(GetMoney(wallet), 0);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, 75999999);
+    EXPECT_EQ(Bank_Transfer(BANK_WITHDRAW, MAX_MONEY), BANK_TRANSFER_OK);
+    EXPECT_EQ(GetMoney(wallet), MAX_MONEY);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, 75000000);
+}

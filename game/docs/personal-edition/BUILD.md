@@ -1,3 +1,64 @@
+## 6.2 — compilación y reproducción bancaria
+
+Se verificó la base `30259ef287ec181e8130668998f21a2b3a205ca1` en la rama, la etiqueta y el remoto, y los tres hashes publicados de 6.1. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. `make modern -j8` incremental, código 0.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `2aaa5dca0839564340db32facb3a0bf81f654c1d2d24f6108d7a994e154ce62f` |
+| ELF | `1adcbf29edde86d0bc142c358ed71eec4fc0b10fb2229d3338921d7d974620fc` |
+| Mapa | `78b80e8c0f643a6eb374ddf15b2c1c285534bf39fe345a6538ed8e250fac4444` |
+
+ROM enlazada 23.142.368 B, EWRAM 239.484 B e IWRAM 28.204 B. Se verificaron `VERDICT`, `case-result`, código de salida 0 y hashes de ROM y ELF para los casos finales. ABI 56/56, constantes 26/26, Arceus 18/18, todos los sectores de ambos slots y checksums regionales coincidentes. Se cotejaron las copias del maestro histórico, sus 32 extractos y la fixture propia original.
+
+Desde `game/`:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-2
+prior=.cache/phase6-1
+lua=test/overworld/lua
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+mkdir -p "$work"
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+make check -j4 TESTS=test/bank.c   TEST_SRCS='test/bank.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c'   ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/v3"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/v3" --out "$work/runs" "$@"
+}
+python3 test/overworld/NativeRunner.py run --bundle "$prior/release" --out "$work/runs"   --case-name BankPCWrite61 --env PW_BANK_PC=write-6.1 "$lua/BankPC.lua"   "$prior/release/pokemonworld.gba" "$prior/own-5.9.raw.sav" > "$work/write-61.log"
+closed=$(sed -n 's/^case-dir: //p' "$work/write-61.log")
+head -c 131072 "$closed/emulator/Verify1.sav" > "$work/closed-6.1.raw.sav"
+run_lua "$lua/BankPC.lua" pokemonworld.gba "$fixture"
+run_lua --case-name BankPCServices --env PW_BANK_PC=services "$lua/BankPC.lua" pokemonworld.gba "$fixture"
+run_lua "$lua/VerifyBedroomPC.lua" pokemonworld.gba "$fixture"
+run_lua "$lua/FollowerPartyReorder.lua" pokemonworld.gba "$fixture"
+run_lua --case-name BankPCRegional --env PW_REGIONAL_BANK_UI=1 "$lua/AdventuraRegionalReturn.lua"
+run_lua --case-name BankPCLegacy --env PW_BANK_PC=legacy "$lua/BankPC.lua" pokemonworld.gba "$prior/own-5.9.raw.sav"
+run_lua --case-name BankPCClosed61 --env PW_BANK_PC=closed61 "$lua/BankPC.lua" pokemonworld.gba "$work/closed-6.1.raw.sav"
+run_lua --case-name BankPCPersistence --env PW_BANK_PC=persist "$lua/BankPC.lua"   pokemonworld.gba "$prior/own-5.9.raw.sav" > "$work/persistence-v3.log"
+saved="$(sed -n 's/^case-dir: //p' "$work/persistence-v3.log")/emulator/Verify1.sav"
+python3 test/overworld/SavePatch.py --slot 0 "$saved"
+python3 test/overworld/SavePatch.py --slot 1 "$saved"
+PYTHONPATH=test/overworld python3 - "$saved" "$work/damaged-6.2.raw.sav" <<'PY'
+from pathlib import Path
+import sys
+from SavePatch import Save, V, SECTOR_SIZE
+
+save = Save(sys.argv[1])
+assert save.save_counter == 5 and all(slot['status'] == 'OK' for slot in save.slots)
+save.flash[save.holder[0] * SECTOR_SIZE + V['SB2.bankAccount']] ^= 1
+Path(sys.argv[2]).write_bytes(save.flash)
+PY
+run_lua --case-name BankPCRecovery --env PW_BANK_PC=recovery --env PW_BANK_COUNTER=4   "$lua/BankPC.lua" pokemonworld.gba "$work/damaged-6.2.raw.sav"
+```
+
+Logs, resultados estructurados y capturas se conservan localmente en `game/.cache/phase6-2/`. La suma de resultados y el estado de la evidencia previa figuran en `TEST_PLAN.md`.
+
 ## 6.1 — artefactos, ejecución y guardado
 
 Debian 13.7 de Codex Cloud. Se reutilizaron GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Se verificaron los tres hashes de 5.9 antes del build incremental `make modern -j8`, código 0. Artefacto final:

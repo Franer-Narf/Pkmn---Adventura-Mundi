@@ -1,3 +1,21 @@
+## 6.2 — banco desde los PC y trazabilidad
+
+| Ruta | Integración y alcance validado |
+|---|---|
+| PC convencional de Hoenn, Johto y Kanto | `EventScript_PC` conserva su menú, los índices originales, el visor del Hall de la Fama y su cierre. Banco está en el menú personal, entre Correo y Apagar. Se probó antes y después del indicador de Liga, y se completó el viaje con operaciones de las tres regiones. |
+| PC domésticos | `BedroomPC` mantiene las tablas regionales. En Hoenn, Decoración sigue antes de Banco. Pueblo Primavera y Pueblo Paleta comparten el repertorio personal de cuatro filas y mantienen sus propios guiones de apagado. Se probaron los cuatro dormitorios y la variante femenina de Johto. |
+| PC especiales | Las bases secretas conservan los menús especializados de decoración, traslado, registro y mezcla. No son PC personales. Los accesos directos al almacenamiento, las terminales de intercambio o competición y los guiones ajenos a `PlayerPC` y `BedroomPC` mantienen sus funciones. |
+| RF-26 y O-08 | Apertura gratuita y explícita con Sí/No, consulta continua, ingreso y retirada desde la cartera. Cuenta global, sin requisitos previos y sin servicios físicos. RF-26 sigue parcial hasta los servicios de Fase 7. |
+| V32-P05 | Se completa la acreditación dirigida de la interfaz. Capturas GBA de 240×160 muestran 999999999 con el símbolo monetario y el efectivo en la misma ventana, un importe de seis cifras y la confirmación. |
+
+Se eligió el menú personal porque es la ruta común a los PC de centro, domésticos y alojamientos con servicios personales. La altura sale del número real de filas. La tabla de acciones mantiene los índices originales de almacenamiento, correo y decoración, y el apagado doméstico sigue identificado por la tabla y el mapa. El banco vuelve al menú personal usando la misma tarea, y el guion existente restaura el menú principal o apaga el PC. Los menús, fuentes, marcos, efectos y Sí/No son los del motor.
+
+La ventana muestra efectivo y saldo con `Bank_FormatBalance`, el símbolo existente y sin separadores de miles. El selector usa ←/→ para elegir la posición y ↑/↓ para cambiar por su potencia de diez. SELECT lleva al máximo de la operación. El usuario ve la cantidad y el límite. A con cero vuelve al menú, B cancela la edición y B o No en la confirmación vuelve a la edición. Sí/No comienza en No. Los selectores de tienda e inventario usan cantidades de 16 bits y saltos de diez. Se reutilizó su patrón de dirección y repetición con estado `u32` para seis cifras. El coste persistente sigue siendo el de 6.1.
+
+`Bank_GetTransferLimit` calcula `min(efectivo, máximo bancario − saldo)` al ingresar y `min(saldo, máximo de efectivo − efectivo)` al retirar. `Bank_Transfer` revalida ambos extremos y el importe en la confirmación. Usa `Bank_Credit` o `Bank_Debit` y `SetMoney` en la misma llamada síncrona. El resultado solo se anuncia después de los dos cambios. Un importe cero, un importe superior al límite actual o datos inválidos no alteran las cantidades. El guardado es el ordinario. La apertura y los movimientos que están solo en RAM se pierden al salir sin guardar.
+
+Los próximos consumidores pueden usar el débito directo de 6.1 para cada compra residencial de 50.000.000. D-07, la capacidad del ahorro automático, V32-P04 y D-11 conservan su estado pendiente. No se asignaron offsets, menús ni mapas a esos servicios.
+
 ## 6.1 — contrato bancario y trazabilidad
 
 | Requisito | Acreditación y dependencia |

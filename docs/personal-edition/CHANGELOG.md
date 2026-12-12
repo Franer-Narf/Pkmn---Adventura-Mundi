@@ -1,3 +1,9 @@
+## 6.2 — banco desde el PC
+
+- Añadida la opción Banco en los menús personales y domésticos, con apertura gratuita, consulta de efectivo y saldo, ingresos y retiradas.
+- Selector de seis cifras y saldo visible de nueve cifras, con confirmación y cancelación, sin alterar los límites monetarios.
+- Validada la recuperación conjunta de cartera y banco, y el acceso en las tres regiones sobre una misma partida.
+
 ## 6.1 — contrato y persistencia de cuenta bancaria
 
 - Cuenta global cerrada a cero al iniciar o cargar partidas propias anteriores. Saldo máximo de 999.999.999 y validación de abonos y débitos completos.

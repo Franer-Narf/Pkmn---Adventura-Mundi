@@ -1,3 +1,18 @@
+## 6.2 — banco, PC y guardados
+
+| Ejecución | Resultado | Evidencia |
+|---|---:|---|
+| C, `test/bank.c` | 8/8 | Cinco grupos de 6.1 y tres nuevos de transferencias. Extremos, ambos límites, importes cero y excesivos, fondos insuficientes, datos inválidos y conservación del patrimonio. |
+| `BankPC` | 34/34 | Menú real, cancelaciones, apertura gratuita, cantidades por posición, depósitos y retiradas exactos, máximo mediante SELECT, datos inválidos, cambio de límite antes de confirmar y liberación de recursos. Capturas del selector, la confirmación y los nueve dígitos. |
+| `BankPCServices` | 14/14 | Filas originales antes y después de Liga, entradas y retorno de almacenamiento Pokémon, objetos, correo, menú personal, Hall de la Fama y apagado. |
+| `VerifyBedroomPC` | 77/77 | Acceso al banco, altura e índices, encendido/apagado y guion de salida en los cuatro dormitorios más Johto femenino. Entrada original a Decoración en los cuartos de Hoenn. |
+| `BankPCLegacy`, `BankPCClosed61` | 6/6 cada una | Apertura gratuita desde guardados cerrados escritos con las ROM de 5.9 y 6.1. La escritura de la segunda fixture se validó aparte en `BankPCWrite61` 2/2 sobre la ROM de referencia. |
+| `BankPCRegional` | 39/39 | Partida nueva cerrada. Abre e ingresa en Hoenn, retira una unidad en Johto y la vuelve a ingresar en Kanto. Se usan las puertas y el pase reales con posiciones controladas dentro de cada región. Retorno y Continue en Hoenn. |
+| `BankPCPersistence`, `BankPCRecovery` | 14/14 y 3/3 | Guardado tras apertura, ingreso y retirada por mando, y recuperación coherente del par de saldos. Equipo, PC, bolsa, medallas, reloj, acompañante y `teams[3]` conservados. |
+| `FollowerPartyReorder` | 38/38 | Depósito y retirada originales de Pokémon, orden e identidad del acompañante, combate, clima y bicicleta. |
+
+Las nueve ejecuciones Lua sobre la ROM final suman **231/231 aserciones**. Se reutilizan la preparación de viajes, las fixtures desechables y la evidencia de `BankFrontier` de 6.1 para el escritor de competición, cuya ruta no se modificó. La instrucción de posicionamiento de las pruebas no abre la cuenta ni efectúa las transferencias. Las operaciones jugables se hacen con menú y mando. Los diagnósticos durante el ajuste de índices, selección y capturas no se cuentan. Pendientes las pruebas completas de bases secretas, las campañas, la suite general, la clasificación heredada y los máximos dinámicos globales.
+
 ## 6.1 — cuenta interna y persistencia
 
 | Ejecución | Resultado | Alcance |

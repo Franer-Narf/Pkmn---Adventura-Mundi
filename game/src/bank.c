@@ -1,5 +1,6 @@
 #include "global.h"
 #include "bank.h"
+#include "money.h"
 #include "string_util.h"
 
 // A zero word is closed, including the zero-filled tail of older AMND sectors.
@@ -61,6 +62,64 @@ bool32 Bank_Debit(u32 amount)
         return FALSE;
     gSaveBlock2Ptr->bankAccount -= amount;
     return TRUE;
+}
+
+enum BankTransferResult Bank_GetTransferLimit(enum BankTransfer direction, u32 *limit)
+{
+    u32 balance, funds, room;
+    u32 cash = GetMoney(&gSaveBlock1Ptr->money);
+
+    if (Bank_GetAccount(&balance) != BANK_ACCOUNT_OPEN || cash > MAX_MONEY)
+        return BANK_TRANSFER_UNAVAILABLE;
+
+    switch (direction)
+    {
+    case BANK_DEPOSIT:
+        funds = cash;
+        room = MAX_BANK_BALANCE - balance;
+        break;
+    case BANK_WITHDRAW:
+        funds = balance;
+        room = MAX_MONEY - cash;
+        break;
+    default:
+        return BANK_TRANSFER_UNAVAILABLE;
+    }
+
+    *limit = min(funds, room);
+    if (funds == 0)
+        return BANK_TRANSFER_NO_FUNDS;
+    if (room == 0)
+        return BANK_TRANSFER_DEST_FULL;
+    return BANK_TRANSFER_OK;
+}
+
+enum BankTransferResult Bank_Transfer(enum BankTransfer direction, u32 amount)
+{
+    u32 limit;
+    u32 *wallet = &gSaveBlock1Ptr->money;
+    enum BankTransferResult result = Bank_GetTransferLimit(direction, &limit);
+
+    if (result != BANK_TRANSFER_OK)
+        return result;
+    if (amount == 0 || amount > limit)
+        return BANK_TRANSFER_INVALID_AMOUNT;
+
+    // The limit validates both ends. Nothing yields or saves between the two writes.
+    u32 cash = GetMoney(wallet);
+    if (direction == BANK_DEPOSIT)
+    {
+        if (!Bank_Credit(amount))
+            return BANK_TRANSFER_UNAVAILABLE;
+        SetMoney(wallet, cash - amount);
+    }
+    else
+    {
+        if (!Bank_Debit(amount))
+            return BANK_TRANSFER_UNAVAILABLE;
+        SetMoney(wallet, cash + amount);
+    }
+    return BANK_TRANSFER_OK;
 }
 
 bool32 Bank_FormatBalance(u8 *dest, u32 balance)

@@ -356,7 +356,9 @@ WANT = [
     # AdventuraReusableTms.lua exercises two original grants and the bedroom item PC.
     "Route104_EventScript_Boy2", "AzaleaTown_Gym_EventScript_GiveTM",
     "Task_BagMenu_PartyInput", "PlayerPCProcessMenuInput", "BedroomPC",
+    "BankMenu_ProcessInput", "BankMenu_SelectAmount", "BankMenu_OpenInput", "BankMenu_ConfirmInput",
     "ItemStorageMenuProcessInput", "ItemStorage_ProcessInput", "WaitDepositErrorMessage",
+    "Task_PCMainMenu", "CB2_DoHallOfFamePC",
     "LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight",
     "sShopData", "CB2_BuyMenu", "Task_ShopMenu", "Task_BuyMenu", "Task_BuyHowManyDialogueHandleInput",
     "Task_ReturnToItemListAfterItemPurchase", "Task_ReturnToShopMenu", "Task_ChooseHowManyToSell",
@@ -407,6 +409,7 @@ RENDERER_PROBES = {
 # failing the ROM (symbols.lua is a prerequisite of `make`). Suites that need
 # these already range-check the pointer and fail closed at 0.
 OPTIONAL = {
+    "BankMenu_ProcessInput", "BankMenu_SelectAmount", "BankMenu_OpenInput", "BankMenu_ConfirmInput",
     "CB2_NewGameScene",  # Oak intro is absent when Birch is the only new-game route
     "Task_OakSpeech_HandleGenderInput",  # same conditional intro
     "Task_OakSpeech_LetsGo",  # absent with the Oak new-game path

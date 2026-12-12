@@ -36,6 +36,7 @@ enum {
     MENU_ITEMSTORAGE,
     MENU_MAILBOX,
     MENU_DECORATION,
+    MENU_BANK,
     MENU_TURNOFF
 };
 
@@ -51,7 +52,6 @@ enum {
 // Windows for the main menus (top level menu, and item storage menu)
 enum {
     WIN_MAIN_MENU,
-    WIN_MAIN_MENU_BEDROOM,
     WIN_ITEM_STORAGE_MENU,
 };
 
@@ -196,6 +196,7 @@ static const struct MenuAction sPlayerPCMenuActions[] =
     [MENU_ITEMSTORAGE] = { COMPOUND_STRING("Item Storage"), {PlayerPC_ItemStorage} },
     [MENU_MAILBOX]     = { sText_Mailbox,                   {PlayerPC_Mailbox} },
     [MENU_DECORATION]  = { COMPOUND_STRING("Decoration"),   {PlayerPC_Decoration} },
+    [MENU_BANK]        = { COMPOUND_STRING("Bank"),         {PlayerPC_Bank} },
     [MENU_TURNOFF]     = { COMPOUND_STRING("Turn Off"),     {PlayerPC_TurnOff} }
 };
 
@@ -204,6 +205,7 @@ static const u8 sBedroomPC_OptionOrder[] =
     MENU_ITEMSTORAGE,
     MENU_MAILBOX,
     MENU_DECORATION,
+    MENU_BANK,
     MENU_TURNOFF
 };
 #define NUM_BEDROOM_PC_OPTIONS ARRAY_COUNT(sBedroomPC_OptionOrder)
@@ -212,6 +214,7 @@ static const u8 sBedroomPC_NoDecorOptionOrder[] =
 {
     MENU_ITEMSTORAGE,
     MENU_MAILBOX,
+    MENU_BANK,
     MENU_TURNOFF
 };
 #define NUM_BEDROOM_PC_NO_DECOR_OPTIONS ARRAY_COUNT(sBedroomPC_NoDecorOptionOrder)
@@ -220,6 +223,7 @@ static const u8 sPlayerPC_OptionOrder[] =
 {
     MENU_ITEMSTORAGE,
     MENU_MAILBOX,
+    MENU_BANK,
     MENU_TURNOFF
 };
 #define NUM_PLAYER_PC_OPTIONS ARRAY_COUNT(sPlayerPC_OptionOrder)
@@ -255,15 +259,6 @@ static const struct WindowTemplate sWindowTemplates_MainMenus[] =
         .tilemapTop = 1,
         .width = 9,
         .height = 6,
-        .paletteNum = 15,
-        .baseBlock = 1
-    },
-    [WIN_MAIN_MENU_BEDROOM] = {
-        .bg = 0,
-        .tilemapLeft = 1,
-        .tilemapTop = 1,
-        .width = 9,
-        .height = 8,
         .paletteNum = 15,
         .baseBlock = 1
     },
@@ -417,14 +412,8 @@ static void InitPlayerPCMenu(u8 taskId)
     struct WindowTemplate windowTemplate;
     data = gTasks[taskId].data;
 
-    // These two templates differ only in height, and height is 2 rows per option: 6 fits three,
-    // 8 fits four. So it is the row count that picks the box, not which PC is open - the
-    // no-decoration bedroom menu is three rows and wants the shorter one.
-    if (sTopMenuNumOptions > NUM_PLAYER_PC_OPTIONS)
-        windowTemplate = sWindowTemplates_MainMenus[WIN_MAIN_MENU_BEDROOM];
-    else
-        windowTemplate = sWindowTemplates_MainMenus[WIN_MAIN_MENU];
-
+    windowTemplate = sWindowTemplates_MainMenus[WIN_MAIN_MENU];
+    windowTemplate.height = 2 * sTopMenuNumOptions;
     windowTemplate.width = GetMaxWidthInSubsetOfMenuTable(sPlayerPCMenuActions, sTopMenuOptionOrder, sTopMenuNumOptions);
     tWindowId = AddWindow(&windowTemplate);
     SetStandardWindowBorderStyle(tWindowId, FALSE);
@@ -440,7 +429,7 @@ static void PlayerPCProcessMenuInput(u8 taskId)
     s8 inputOptionId;
 
     data = gTasks[taskId].data;
-    if (sTopMenuNumOptions > 3)
+    if (sTopMenuOptionOrder == sBedroomPC_OptionOrder)
         inputOptionId = Menu_ProcessInput();
     else
         inputOptionId = Menu_ProcessInputNoWrap();

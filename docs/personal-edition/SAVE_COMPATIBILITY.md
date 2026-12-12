@@ -1,3 +1,7 @@
+## 6.2 — persistencia conjunta de efectivo y saldo
+
+Conserva v16/AMND, SaveBlock2 de 3.892 B, offset 0xF30 y margen 76 B. Sin cambios en los otros tamaños, `teams[3]`, los sectores o sus checksums. La cartera y la cuenta se escriben en la misma generación de 14 sectores. La prueba jugable crea dos slots válidos, el 4 con 0 de efectivo y 5.000 en el banco tras un ingreso, y el 5 con 5.000 de efectivo y 0 en el banco tras una retirada. Dañar únicamente la palabra bancaria más reciente recupera ambas cantidades del slot 4 sin reaplicar la transferencia. La compatibilidad comprobada es hacia adelante desde v16/AMND propio. La limitación de volver a ROM anteriores a 6.1 con la cuenta abierta sigue vigente.
+
 ## 6.1 — extensión compatible del guardado propio v16/AMND
 
 `SaveBlock2.bankAccount` es un `u32` global a **0xF30**, después de AMND (0xF2C). El bloque pasa de **3.888 a 3.892 B**. La palabra cero significa cerrada; el bit 31 identifica abierta y los bits 0–30 codifican un saldo de hasta 999.999.999. La apertura ocupa un bit dentro de esos cuatro bytes. El coste de alineación añadido es 0 B. Se conservan todos los offsets anteriores, `SaveBlock1`, `SaveBlock3`, `PokemonStorage`, `RegionSave`, `teams[3]` y las capacidades sectoriales.
