@@ -1,3 +1,11 @@
+## 6.1 — contrato bancario completado en alcance dirigido
+
+Base `adventura-5.9-stable`, commit `e0d13c3a7e3d85b36da80921be0b0c306d7daf25`. La cuenta global se representa con un `u32` al final de SaveBlock2, en 0xF30. Comienza cerrada y con saldo cero. La capacidad acreditada es de 999.999.999. El efectivo conserva su límite de 999.999.
+
+Build incremental y 13/13 casos C, 72/72 aserciones Lua, ABI 56/56 y exclusión de Arceus 18/18. Los guardados propios previos cargan como v16/AMND. La nueva palabra se incluye en el checksum habitual, que permitió recuperar el otro slot después de invalidar el reciente. Se validó la ruta de pausa de la Sierpe Batalla. El contrato detallado está en `AUDIT.md` y `SAVE_COMPATIBILITY.md`.
+
+Punto de cierre `adventura-6.1-stable`. RF-26 queda parcialmente acreditado. V32-P05 acredita almacenamiento, operaciones y nueve cifras; la interfaz bancaria está pendiente. D-07, V32-P04 y D-11 siguen pendientes en lo que corresponde al banco. 6.2 y las demás subtareas requieren autorización expresa. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas.
+
 ## 5.9 — Fase 5 cerrada en alcance dirigido
 
 5.9 completa la revisión conjunta de RF-05, RF-06, RF-20, RF-22, RF-23, P-06 y V32-P02. Las pruebas de tierra, agua, viajes y persistencia pasaron sobre el artefacto exacto de `adventura-5.8-stable`. Se recuperó `SpinTileFollowerMenu` con **14/14** al corregir la preparación del recluta Rocket. Las ocho ejecuciones de cierre registraron **306/306 aserciones**. Solo cambiaron pruebas y documentación.

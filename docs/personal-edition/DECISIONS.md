@@ -1,3 +1,11 @@
+## 6.1 — decisiones vigentes y contrato de representación
+
+El banco es global y de acceso exclusivamente virtual desde los PC del juego. La apertura es explícita, sin fondos iniciales. Se separa de la cartera, con máximo de 999.999.999 frente a 999.999 de efectivo. No hay oficinas, empleados, préstamos, comisiones ni compras automáticas. Para 6.1 el estado cabe en un `u32` de SaveBlock2, con un bit de apertura y representación cero para partidas nuevas y anteriores. Se conserva v16/AMND. V32-P05 acredita almacenamiento, aritmética y representación de nueve cifras. La prueba de interfaz queda en 6.2.
+
+Cada compra residencial cuesta 50.000.000 directamente del banco. Primero se habilita la isla al superar la Liga de Hoenn, sin requisito de Pokédex internacional. El chalet puede comprarse después de la isla y se construye al instante. Se conservan el interés del 2 % por día virtual, el ahorro configurable del 25 % y los premios de 10.000.000 y 20.000.000 como decisiones para sus subtareas.
+
+Para D-07 el reloj avanza solo con tiempo jugado, a razón de un día por 30 minutos. Quedan pendientes redondeo, instante de abono, tratamiento del máximo, reinicio y periodos prolongados. V32-P04 conserva la política de premios sin cuenta o sin capacidad por decidir. D-11 conserva el acceso bancario desde el futuro PC remoto como cuestión pendiente.
+
 ## Decisión aprobada para 5.7 — interacción natural con Pokémon
 
 Las interacciones con los Pokémon acompañantes siguen un modelo sencillo inspirado en Pokémon HeartGold y SoulSilver. Al pulsar A empieza directamente una interacción aleatoria condicionada por la amistad y el contexto, que puede incluir una caricia, una reacción o un regalo ocasional. Se descartan los menús independientes de cuidados, alimentación y consulta específica de estado, así como los sistemas de necesidades y los datos persistentes adicionales. Esta decisión sustituye para RF-22 los requisitos incompatibles del diseño anterior. El maestro histórico v3.3 y sus extractos conservan su contenido.

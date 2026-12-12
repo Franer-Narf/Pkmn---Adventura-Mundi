@@ -1,3 +1,68 @@
+## 6.1 — artefactos, ejecución y guardado
+
+Debian 13.7 de Codex Cloud. Se reutilizaron GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Se verificaron los tres hashes de 5.9 antes del build incremental `make modern -j8`, código 0. Artefacto final:
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `5b8016a485332f8e9888b6295d49fa077da9041434329c4283b268d1238c822f` |
+| ELF | `33319f4192cfd80c26879c15ce908c0a84413e9cec6138627037b1ab4cea8885` |
+| Mapa | `a79957b4ad4b2b48df405972df685ea8792fbedce35759e1b87b6c70f032f8cb` |
+
+ROM enlazada 23.139.408 B, EWRAM 239.484 B e IWRAM 28.204 B. El fichero de cartucho está rellenado a 32 MiB. Se verificaron `VERDICT`, `case-result`, hashes de ROM y ELF y código 0 de los casos Lua finales. ABI 56/56, constantes 26/26, Arceus 18/18. Los dos slots del guardado de persistencia validaron 14/14 sectores y checksum regional coincidente, con contadores 4 y 5 y saldos de 50.000.000 y 999.999.999 respectivamente. El original de 5.9 conserva su archivo y ambos slots; su copia raw para la prueba tiene SHA-256 `3c70ba74aee2ea6a353817e38fc69e3fdaf236a43e36648ab1e8dd1750820108`.
+
+Desde `game/`, con archivos locales en `.cache/phase6-1/`:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-1
+lua=test/overworld/lua
+mkdir -p "$work"
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+testsrc='test/bank.c test/save.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c'
+for suite in bank save; do
+  make check -j4 TESTS="test/$suite.c" TEST_SRCS="$testsrc" ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+done
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/release"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/release" --out "$work/runs" "$@"
+}
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+# Ver el case-dir de FollowerInteractions del cierre de 5.9 en .cache/phase5-9/interactions-final.log.
+prior=$(sed -n 's/^case-dir: //p' .cache/phase5-9/interactions-final.log)
+head -c 131072 "$prior/emulator/Verify1.sav" > "$work/own-5.9.raw.sav"
+run_lua "$lua/BankPersistence.lua" pokemonworld.gba "$work/own-5.9.raw.sav" | tee "$work/persistence.log"
+run_lua --case-name BankRegional --env PW_REGIONAL_BANK=1 "$lua/AdventuraRegionalReturn.lua"
+run_lua --case-name BankFrontier --env PW_CASE=pause_resume --env PW_PIKE_BANK=1   "$lua/PikeFollowerChoice.lua" pokemonworld.gba "$fixture"
+```
+
+Para reproducir el archivo con daño, seleccionar la salida desechable de `BankPersistence` y alterar únicamente la palabra bancaria de su slot reciente:
+
+```bash
+current=$(sed -n 's/^case-dir: //p' "$work/persistence.log")
+saved="$current/emulator/Verify1.sav"
+python3 test/overworld/SavePatch.py --slot 0 "$saved"
+python3 test/overworld/SavePatch.py --slot 1 "$saved"
+PYTHONPATH=test/overworld python3 - "$saved" "$work/own-damaged-bank.raw.sav" <<'PY'
+import sys
+from pathlib import Path
+from SavePatch import Save, V, SECTOR_SIZE
+
+save = Save(sys.argv[1])
+assert save.save_counter == 5 and all(slot['status'] == 'OK' for slot in save.slots)
+save.flash[save.holder[0] * SECTOR_SIZE + V['SB2.bankAccount']] ^= 1
+Path(sys.argv[2]).write_bytes(save.flash)
+PY
+run_lua --case-name BankRecovery --env PW_BANK_RECOVERY=1 "$lua/BankPersistence.lua" \
+  pokemonworld.gba "$work/own-damaged-bank.raw.sav"
+```
+
+El maestro histórico y sus 32 extractos conservan su integridad. Los artefactos, partidas, cachés y logs quedan locales.
+
 ## 5.9 — cierre de la Fase 5 sobre el artefacto de 5.8
 
 Base `988d90f750565e424847167185fb6794aa41ba81`, `main` y `adventura-5.8-stable` verificados también en el remoto privado `adventura`. Debian 13.7 de Codex Cloud y mGBA 0.11.0 con Lua. Se reutilizaron ROM, ELF, mapa, herramientas y fixtures. La compilación de 5.8, GNU Arm GCC 14.2.1, fue la última del artefacto. El cierre solo modifica pruebas y documentación.

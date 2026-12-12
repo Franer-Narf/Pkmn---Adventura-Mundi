@@ -658,9 +658,12 @@ struct SaveBlock2
     /*0x64C*/ struct BattleFrontier frontier;
     // Appended: preserve every existing field offset. Covered by the SB2 sector checksum.
     u8 adventuraMagic[ADVENTURA_SAVE_MAGIC_SIZE];
-}; // sizeof=0xF30
+    // Prior v16 writers zeroed this word in sector 0's unused data. See bank.c.
+    u32 bankAccount;
+}; // sizeof=0xF34
 
-STATIC_ASSERT(sizeof(struct SaveBlock2) == 0xF30, SaveBlock2AdventuraSize);
+STATIC_ASSERT(sizeof(struct SaveBlock2) == 0xF34, SaveBlock2AdventuraSize);
+STATIC_ASSERT(offsetof(struct SaveBlock2, bankAccount) == 0xF30, SaveBlock2BankAccountOffset);
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 

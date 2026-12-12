@@ -1,3 +1,17 @@
+## Fase 6 — propuesta de trabajo
+
+| Subtarea | Estado |
+|---|---|
+| 6.1 Contrato, representación y persistencia bancaria | Completada en alcance dirigido. RF-26 parcial y V32-P05 acreditado para almacenamiento, aritmética y conversión. |
+| 6.2 Banco desde PC, ingresos y retiradas | Pendiente de autorización. |
+| 6.3 Diseño, ubicación y acceso a la isla | Pendiente de autorización. |
+| 6.4 Compra de la isla | Pendiente de autorización. |
+| 6.5 Compra y construcción instantánea del chalet | Pendiente de autorización. |
+| 6.6 Chalet amueblado de dos plantas | Pendiente de autorización. |
+| 6.7 Cama matrimonial y PC doméstico | Pendiente de autorización. |
+| 6.8 Bases secretas originales y coexistencia con la vivienda | Pendiente de autorización. |
+| 6.9 Regresión dirigida y cierre | Pendiente de autorización. |
+
 ## Estado de Fase 3 — cierre dirigido 2026-12-06
 
 | Subtarea | Estado |
@@ -24,7 +38,7 @@ Estado al 2026-12-06: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 3. Huevo especial y exclusión | RF-01, RF-02 | 3.1–3.3 completadas en alcance dirigido: huevo, exclusión y consolidación de integridad; RF-02 sigue transversal. | Huevo y exclusión acreditados con límites documentados; regresión integral reservada para estabilización. |
 | 4. Combate y progresión Pokémon | RF-07–10, RF-17, RF-21, RF-33 | 4.1–4.6 completadas. Fase 4 cerrada en alcance dirigido, incluida D-03 según la decisión de Liga. | Límites, huevos, debilitados, sorteos, revanchas, movimientos y regresiones dirigidas; suite de combate afectada evaluada. |
 | 5. Exploración y acompañante | RF-05, RF-06, RF-20, RF-22–23 | 5.1–5.9 completadas en alcance dirigido. RF-05, RF-06, RF-20, RF-22, RF-23, P-06 y V32-P02 quedan acreditados en ese alcance. Depende de viajes 1.4. | Sin saltos de historia, bloqueo o pérdida de equipo; sprites, medallas, colisiones y habilidades probados. |
-| 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Establecer primero contrato y operaciones seguras del banco online; después compras de isla y chalet, vivienda amueblada y base secreta original. Depende de guardado/RTC según cada operación. | Compra de 50 M ₽ cada una, propiedad única, salón/dormitorio/PC/cama, transacciones y reinicios sin pérdidas ni doble cobro. |
+| 6. Isla, chalet y banco básico | RF-11–13, RF-26 | 6.1 establece contrato, guardado y límite. Las operaciones jugables, la isla, el chalet y las bases secretas siguen la propuesta inferior. El tiempo virtual se rige por la Fase 2. | Compra de 50 M ₽ cada una, propiedad única, salón/dormitorio/PC/cama, transacciones y reinicios sin pérdidas ni doble cobro. |
 | 7. Servicios domésticos | RF-24–27, RF-37 | Representación del equipo activo en parcela sin almacén, bayas, editor IV/EV existente, intereses/ahorro, guardería tradicional. Depende de fase 6 y tiempo de fase 2 para interés. | Persistencia y unicidad de equipo, crecimiento, editor legal, 2 % diario/25 % ahorro y crianza sin duplicaciones. |
 | 8. Postgame y competiciones | RF-16, RF-31–32 | Reutilizar equipos completos existentes y cuadros ligeros; integrar banco y reloj antes de premios/torneos. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/20 M ₽ sin doble abono. |
 | 9. Colección, PC y apariencia | RF-14–15, RF-34–36 | Conservar Pokédex existente, validar obtención en solitario, PC remoto en menú tras Liga Hoenn, seis apariencias completas; sin editor modular. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |

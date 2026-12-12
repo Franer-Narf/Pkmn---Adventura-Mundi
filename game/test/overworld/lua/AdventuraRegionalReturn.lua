@@ -1,7 +1,7 @@
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "AdventuraRegionalReturn")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraRegionalReturn")
 local caughtNational = {252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 862, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 475, 283, 284, 285, 286, 287, 288, 289, 63, 64, 65, 290, 291, 292, 293, 294, 295, 296, 297, 118, 119, 129, 130, 298, 183, 184, 74, 75, 76, 299, 476, 300, 301, 41, 42, 169, 72, 73, 302, 303, 304, 305, 306, 66, 67, 68, 307, 308, 309, 310, 311, 312, 81, 82, 462, 100, 101, 313, 314, 43, 44, 45, 182, 84, 85, 406, 315, 407, 316, 317, 318, 319, 320, 321, 322}
 local function flag(id)
   local a=F.sb1()+S.SaveBlock1.flags+id//8
@@ -110,9 +110,21 @@ local function passToHub(pass,tag)
   F.shot(tag.."_failed")
   return false
 end
+-- 6.1 runs this existing trip with a populated global bank word.
+local checkBank = os.getenv("PW_REGIONAL_BANK") == "1"
+local bankWord = 0x80000000 | 100000000
+local function accountWord() return F.r32(F.sb2() + S.SaveBlock2.bankAccount) end
+local function checkBalance(tag)
+  if checkBank then F.check(tag .. " retains the global bank balance", accountWord() == bankWord) end
+end
+
 F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
+  if checkBank then
+    F.check("a new game starts with the account closed and zero money in the bank", accountWord() == 0)
+    F.w32(F.sb2() + S.SaveBlock2.bankAccount, bankWord)
+  end
   flag(0xDCF);flag(0xDD6);flag(0xA4A);flag(0x94F);flag(0x95F);caught(107)
   F.check("controlled Hoenn party",givePartyMon())
   local party=bytes(S.gParties,100)
@@ -124,6 +136,7 @@ F.run(function()
   for _,id in ipairs(oldItems) do seen[id]=true end
   F.check("hub fixture prepared",F.warpTo(1,0,0,0,0,0,0,0,0,100,0,"hub_return"))
   F.check("first Johto gate",gate(16,"johto_first",75,0))
+  checkBalance("Johto")
   local pass
   for _,id in ipairs(select(2,F.keyItemSlot(0xFFFF))) do if not seen[id] then pass=id end end
   F.check("Hub Pass granted by real gate",pass~=nil,"item="..tostring(pass))
@@ -153,6 +166,7 @@ F.run(function()
   F.check("Hub Pass returns again",passToHub(pass,"johto_to_hub_2"))
   F.L("party after second pass "..firstDiff(party,bytes(S.gParties,100)))
   F.check("first Kanto gate",gate(11,"kanto_first",37,0))
+  checkBalance("Kanto")
   F.idle(200);drain()
   F.check("Kanto introduction incomplete",F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==0)
   F.check("approach Kanto visitor home",F.leg(6,8))
@@ -191,6 +205,7 @@ F.run(function()
   F.check("cancel Hoenn gate stays in hub",hoennGate(2))
   F.check("cancel Hoenn gate leaves party unchanged",bytes(S.gParties,100)==beforeCancel)
   F.check("Hoenn return reaches Slateport",hoennGate(1))
+  checkBalance("Hoenn")
   F.idle(150);drain()
   F.check("return keeps Johto and Kanto introductions independent",
     F.r16(F.sb3()+S.SaveBlock3.regionVars+0x81*2)==0 and
@@ -209,5 +224,6 @@ F.run(function()
   F.check("regional progress and party persist after Continue",
     bytes(F.sb3()+S.SaveBlock3.regionVars,512)==bank and
     bytes(S.gParties,100)==keepParty and bytes(F.r32(S.gPokemonStoragePtr),34144)==boxes)
+  checkBalance("Continue after regional travel")
   F.finish()
 end)

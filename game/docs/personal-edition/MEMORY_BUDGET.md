@@ -1,3 +1,22 @@
+## 6.1 — representación bancaria
+
+| Región | 6.1 (B) | Margen físico (B) | Δ vs. 5.9 Debian | Δ vs. Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.139.408 | 10.415.024 | −8 | −194.360 |
+| EWRAM | 239.484 | 22.660 | +4 | +16 |
+| IWRAM | 28.204 | 4.564 | 0 | −8 |
+
+El cartucho rellenado mide 33.554.432 B. La variación de ROM es la del enlace del candidato, con el nuevo tamaño de SaveBlock2; las funciones bancarias se enlazan en el binario de pruebas y se descartan en producción mientras no tengan consumidores. La comparación con Fase 0 cruza Ubuntu y Debian. El margen estático de EWRAM incluye el heap como asignación existente.
+
+| Estructura | Tamaño / capacidad (B) | Margen (B) |
+|---|---:|---:|
+| SaveBlock1 | 14.752 / 15.872 | 1.120 |
+| SaveBlock2 | 3.892 / 3.968 | 76 |
+| SaveBlock3 | 1.408 / 1.624 | 216 |
+| PokemonStorage | 34.144 / 35.712 | 1.568 |
+
+Coste persistente y RAM estática: **4 B**. El bit de apertura comparte palabra con el saldo, sin relleno adicional. Los 156 B de `teams[3]` permanecen ocupados. La copia temporal que mueve los bloques dentro de `gHeap` aumenta 4 B. No hay buffers globales de texto, tareas, ventanas o gráficos bancarios.
+
 ## 5.9 — balance y márgenes de la Fase 5
 
 | Región | Usado / capacidad (B) | Ocupación | Margen (B) | Delta frente a 4.6, mismo entorno | Delta histórico frente a Fase 0, Ubuntu |
