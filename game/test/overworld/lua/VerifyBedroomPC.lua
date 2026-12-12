@@ -1,44 +1,13 @@
--- VerifyBedroomPC.lua — issue #55's playtest checklist, all four bedroom PCs on one fresh new game.
---
--- 6d86b3c2 stopped the two non-Hoenn bedrooms (New Bark, Pallet) offering a DECORATION entry the
--- decoration system was never adapted to, by adding a THIRD top-menu table without it, selected on
--- gMapHeader.mapLayoutId. That shipped without ever being run in game, which is why #55 stayed open.
---
--- ★ WHY THE TABLE POINTER IS THE LOAD-BEARING ASSERTION, not the count. The new table and the
--- regular player-PC table have IDENTICAL contents AND an identical count — both are
--- {ITEMSTORAGE, MAILBOX, TURNOFF} (src/player_pc.c:202-224). So:
---   * PlayerPC_TurnOff (:518) MUST compare `sTopMenuOptionOrder != sPlayerPC_OptionOrder`; no count
---     can distinguish them, and getting this wrong sends a bedroom to the regular-PC branch, which
---     never runs the shutdown script.
---   * InitPlayerPCMenu (:423) MUST stay a ROW-COUNT test (`sTopMenuNumOptions > NUM_PLAYER_PC_OPTIONS`);
---     the two window templates differ in nothing but .height (6 vs 8, :252-269), so "which PC" is
---     the wrong question there and only "how many rows" is the right one.
--- The two tests genuinely go in opposite directions. This suite asserts both keys independently.
---
--- ★ Both Littleroot bedrooms are GENDER-GATED — Brendan's 2F is MALE-only and May's 2F FEMALE-only
--- (scripts.inc:236 and :282). One run covers all four by seeding SaveBlock2.playerGender.
---
--- ★ This suite originally asserted two New Bark bugs were PRESENT; both are fixed now (#57, which
--- #58 was folded into), so it asserts the fixed behaviour instead:
---   #57a New Bark's PC reused LittlerootTown_BrendansHouse_2F_EventScript_PC and inherited its
---        checkplayergender gate, so a FEMALE player could never open it. New Bark now has its own
---        ungated script pair and appears TWICE in the table below, once per gender.
---   #57b New Bark's PC tile (1,1) is metatile 648 with behaviour 0 = MB_NORMAL, and the map has no
---        MB_PC tile at all, so all three arms of IsPlayerInFrontOfPC failed and the screen never
---        animated. A fourth arm (IsPlayerHousePCTileJohto) plus PC_LOCATION_NEW_BARK now cycle it
---        648 <-> 650. The scriptPtr watch remains the independent shutdown evidence: a tileAt-only
---        "screen turned off" assert PASSES on a build where the shutdown script never ran, which is
---        the vacuous-green failure MANIFEST.md warns about and is exactly how New Bark used to look.
---
--- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/VerifyBedroomPC.lua pokemonworld.gba
+-- Exercise the regional bedroom PC tables, their dynamically fitted windows, and shutdown scripts.
+-- Johto and Kanto use the no-decoration table. Its contents match the ordinary personal PC,
+-- so only the table identity distinguishes their shutdown path.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(require("symbols"), "VerifyBedroomPC")
 
 -- ---- constants (compiler-probed / read from the generated headers, never hand-counted) ---------
-local MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_DECORATION, MENU_TURNOFF = 0, 1, 2, 3
+local MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_DECORATION, MENU_BANK, MENU_TURNOFF = 0, 1, 2, 3, 4
 local MALE, FEMALE = 0, 1
 local DECOR_MENU_ROWS = 4   -- DECORATE / PUT AWAY / TOSS / CANCEL (src/decoration.c:222)
 
@@ -55,8 +24,8 @@ local BEDROOMS = {
     land = { 1, 6 },
     route = { { "Left", 0, 6 }, { "Up", 0, 5 }, { "Up", 0, 4 }, { "Up", 0, 3 },
               { "Right", 1, 3 }, { "Up", 1, 2 } },
-    pc = { 1, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_TURNOFF },
-    table_ = "sBedroomPC_NoDecorOptionOrder", winH = 6,
+    pc = { 1, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_BANK, MENU_TURNOFF },
+    table_ = "sBedroomPC_NoDecorOptionOrder", winH = 8,
     offScript = "NewBarkTown_PlayersHouse_2F_EventScript_TurnOffPlayerPC",
   },
   {
@@ -69,8 +38,8 @@ local BEDROOMS = {
               { "Left", 7, 4 }, { "Up", 7, 3 }, { "Left", 6, 3 }, { "Left", 5, 3 },
               { "Left", 4, 3 }, { "Left", 3, 3 }, { "Left", 2, 3 }, { "Left", 1, 3 },
               { "Up", 1, 2 } },
-    pc = { 1, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_TURNOFF },
-    table_ = "sBedroomPC_NoDecorOptionOrder", winH = 6,
+    pc = { 1, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_BANK, MENU_TURNOFF },
+    table_ = "sBedroomPC_NoDecorOptionOrder", winH = 8,
     offScript = "EventScript_PalletTown_PlayersHouse_2F_ShutDownPC",
   },
   {
@@ -80,8 +49,8 @@ local BEDROOMS = {
     land = { 7, 2 },
     route = { { "Left", 6, 2 }, { "Left", 5, 2 }, { "Left", 4, 2 }, { "Left", 3, 2 },
               { "Left", 2, 2 }, { "Left", 1, 2 }, { "Left", 0, 2 } },
-    pc = { 0, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_DECORATION, MENU_TURNOFF },
-    table_ = "sBedroomPC_OptionOrder", winH = 8,
+    pc = { 0, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_DECORATION, MENU_BANK, MENU_TURNOFF },
+    table_ = "sBedroomPC_OptionOrder", winH = 10,
     offScript = "LittlerootTown_BrendansHouse_2F_EventScript_TurnOffPlayerPC",
   },
   {
@@ -90,8 +59,8 @@ local BEDROOMS = {
     land = { 1, 2 },
     route = { { "Right", 2, 2 }, { "Right", 3, 2 }, { "Right", 4, 2 }, { "Right", 5, 2 },
               { "Right", 6, 2 }, { "Right", 7, 2 }, { "Right", 8, 2 } },
-    pc = { 8, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_DECORATION, MENU_TURNOFF },
-    table_ = "sBedroomPC_OptionOrder", winH = 8,
+    pc = { 8, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_DECORATION, MENU_BANK, MENU_TURNOFF },
+    table_ = "sBedroomPC_OptionOrder", winH = 10,
     offScript = "LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC",
   },
   {
@@ -107,8 +76,8 @@ local BEDROOMS = {
     land = { 1, 6 },
     route = { { "Left", 0, 6 }, { "Up", 0, 5 }, { "Up", 0, 4 }, { "Up", 0, 3 },
               { "Right", 1, 3 }, { "Up", 1, 2 } },
-    pc = { 1, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_TURNOFF },
-    table_ = "sBedroomPC_NoDecorOptionOrder", winH = 6,
+    pc = { 1, 1 }, options = { MENU_ITEMSTORAGE, MENU_MAILBOX, MENU_BANK, MENU_TURNOFF },
+    table_ = "sBedroomPC_NoDecorOptionOrder", winH = 8,
     offScript = "NewBarkTown_PlayersHouse_2F_EventScript_TurnOffPlayerPC",
   },
 }
@@ -199,7 +168,7 @@ local function drainToField()
   return free
 end
 
--- ★ Do NOT use F.pick / F.menuLive here. menuLive() presses Down to probe, and the 3-option menu
+-- ★ Do NOT use F.pick / F.menuLive here. menuLive() presses Down to probe, and the 4-option menu
 -- runs Menu_ProcessInputNoWrap (src/player_pc.c:442), which CLAMPS at maxCursorPos instead of
 -- wrapping — so a cursor driven past row 0 can never come back. Drive it explicitly downward only,
 -- reading sMenu.cursorPos, and never assume a starting row.
@@ -292,10 +261,25 @@ local function bedroom(b)
     ("height=%d want %d (=2*%d rows)"):format(h, b.winH, #want))
   F.shot(tag .. "_menu")
 
+  local B = require("bank_pc_lib")(F, S)
+  local before = B.word()
+  F.check(tag .. "_bank_entry_from_bedroom_pc", cursorTo(#want - 2) and (function()
+    B.tap("A")
+    if before == 0 then
+      if not B.await(B.opening) then return false end
+      B.tap("B")
+    elseif not B.await(B.bank) then
+      return false
+    else
+      B.tap("B")
+    end
+    return B.await(B.personal) and B.word() == before
+  end)())
+
   -- ---- TURN OFF ------------------------------------------------------------------------------
   -- The one place the table-pointer key is observable from outside: PlayerPC_TurnOff only runs a
   -- shutdown script when sTopMenuOptionOrder is NOT sPlayerPC_OptionOrder. If that test were a
-  -- count test, both bedrooms with 3 options would fall to ScriptContext_Enable() and no script
+  -- count test, both bedrooms with four options would fall to ScriptContext_Enable() and no script
   -- would run at all — which is exactly what this watch would catch.
   local turnOffRow = #want - 1
   if F.check(tag .. "_turnoff_cursor", cursorTo(turnOffRow),
@@ -364,8 +348,7 @@ end
 
 -- ---- main --------------------------------------------------------------------------------------
 F.run(function()
-  if not F.boot(100) then F.check("boot to overworld", false); F.finish(); return end
-  F.check("booted to the RegionHub (map group 100)", F.grp() == 100, "grp=" .. F.grp())
+  if not F.check("boots into a disposable own game", F.boot(nil, true)) then F.finish(); return end
 
   -- Order matters: warpTo's success test is group+map only, so no warp may target the map the
   -- player is already standing on. The list is ordered so no two consecutive phases share a map —

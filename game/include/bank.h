@@ -20,6 +20,25 @@ bool32 Bank_CanCredit(u32 amount);
 bool32 Bank_CanDebit(u32 amount);
 bool32 Bank_Credit(u32 amount);
 bool32 Bank_Debit(u32 amount);
+enum BankTransfer
+{
+    BANK_DEPOSIT,
+    BANK_WITHDRAW,
+};
+
+enum BankTransferResult
+{
+    BANK_TRANSFER_OK,
+    BANK_TRANSFER_UNAVAILABLE,
+    BANK_TRANSFER_NO_FUNDS,
+    BANK_TRANSFER_DEST_FULL,
+    BANK_TRANSFER_INVALID_AMOUNT,
+};
+
+// For a valid transfer, limit receives the current maximum. Zero is not a transfer.
+enum BankTransferResult Bank_GetTransferLimit(enum BankTransfer direction, u32 *limit);
+enum BankTransferResult Bank_Transfer(enum BankTransfer direction, u32 amount);
+
 // Engine text, without a currency symbol or padding. dest needs BANK_BALANCE_DIGITS + 1 bytes.
 bool32 Bank_FormatBalance(u8 *dest, u32 balance);
 

@@ -1,3 +1,11 @@
+## 6.2 — banco desde PC completado en alcance dirigido
+
+Base `adventura-6.1-stable`, commit `30259ef287ec181e8130668998f21a2b3a205ca1`. Desde un PC convencional o doméstico, Banco permite abrir la cuenta, consultar ambos saldos y transferir dinero con confirmación. Las operaciones usan el guardado ordinario v16/AMND. La palabra de 6.1 y todos los offsets mantienen su representación.
+
+Build incremental, 8/8 casos C y 231/231 aserciones Lua sobre el candidato final. Incluyen partida nueva, guardados propios de 5.9 y 6.1, ingreso y retirada en tres regiones, PC personales y domésticos, capacidades máximas y recuperación coherente de ambos saldos. ABI 56/56 y Arceus excluido 18/18. ROM enlazada 23.142.368 B, EWRAM 239.484 B e IWRAM 28.204 B.
+
+Punto estable `adventura-6.2-stable`. O-08 y V32-P05 quedan acreditados en alcance dirigido. RF-26 sigue parcial hasta los servicios de Fase 7. D-07, la capacidad del ahorro automático, V32-P04 y D-11 siguen pendientes. 6.3 requiere autorización expresa. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas.
+
 ## 6.1 — contrato bancario completado en alcance dirigido
 
 Base `adventura-5.9-stable`, commit `e0d13c3a7e3d85b36da80921be0b0c306d7daf25`. La cuenta global se representa con un `u32` al final de SaveBlock2, en 0xF30. Comienza cerrada y con saldo cero. La capacidad acreditada es de 999.999.999. El efectivo conserva su límite de 999.999.

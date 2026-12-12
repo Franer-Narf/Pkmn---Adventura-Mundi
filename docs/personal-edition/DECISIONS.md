@@ -1,3 +1,7 @@
+## 6.2 — acceso bancario desde el menú personal
+
+O-08 se acredita integrando Banco en el menú personal de los PC convencionales y domésticos. Apertura explícita y gratuita, cuenta global, visualización conjunta, transferencias completas y guardado ordinario. Las terminales de decoración y registro de bases secretas conservan su propósito. V32-P05 queda acreditado para almacenamiento, aritmética e interfaz de nueve cifras. El ahorro automático, los intereses, los premios y el acceso bancario remoto conservan sus decisiones pendientes.
+
 ## 6.1 — decisiones vigentes y contrato de representación
 
 El banco es global y de acceso exclusivamente virtual desde los PC del juego. La apertura es explícita, sin fondos iniciales. Se separa de la cartera, con máximo de 999.999.999 frente a 999.999 de efectivo. No hay oficinas, empleados, préstamos, comisiones ni compras automáticas. Para 6.1 el estado cabe en un `u32` de SaveBlock2, con un bit de apertura y representación cero para partidas nuevas y anteriores. Se conserva v16/AMND. V32-P05 acredita almacenamiento, aritmética y representación de nueve cifras. La prueba de interfaz queda en 6.2.

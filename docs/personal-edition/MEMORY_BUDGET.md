@@ -1,3 +1,22 @@
+## 6.2 — coste del banco en el PC
+
+| Región | Usado (B) | Margen (B) | Δ vs. 6.1 Debian | Δ vs. Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.142.368 | 10.412.064 | +2.960 | −191.400 |
+| EWRAM | 239.484 | 22.660 | 0 | +16 |
+| IWRAM | 28.204 | 4.564 | 0 | −8 |
+
+`bank_menu.o` mide 2.254 B de texto y constantes, sin datos ni BSS. `BankMenu_DrawAmount` y `BankMenu_SelectAmount` suman 556 B dentro del objeto. `Bank_GetTransferLimit` y `Bank_Transfer` suman 324 B. El saldo y las funciones de 6.1 pasan al enlace jugable. La ROM de archivo sigue en 32 MiB. La comparación histórica cruza entornos y sus toolchains.
+
+| Muestra en Oldale | Heap (B) | Ventanas | Tiles BG de ventana | Tareas |
+|---|---:|---:|---:|---:|
+| Apertura Sí/No | 12.160 | 2 | 124 | 5 |
+| Menú, selector y retorno tras ingreso o retirada | 17.280 | 2 | 284 | 5 |
+| Confirmación de transferencia | 17.920 | 3 | 304 | 5 |
+| Campo tras salir o tras tres reaperturas | 11.520 | 1 | 104 | 4 |
+
+La ventana bancaria reutilizable mide 18×10 tiles y requiere 5.760 B de píxeles. La confirmación añade temporalmente 20 tiles y 640 B. Se observaron 16 sprites, 12 entradas OAM, 70 tiles OBJ y 6 paletas OBJ en las muestras del mismo caso. Tras salir se recuperó la asignación inicial. Son muestras locales de las rutas probadas. Margen sectorial de SaveBlock1, SaveBlock2, SaveBlock3 y PC de **1.120, 76, 216 y 1.568 B** respectivamente. Coste persistente adicional de 6.2 **0 B**.
+
 ## 6.1 — representación bancaria
 
 | Región | 6.1 (B) | Margen físico (B) | Δ vs. 5.9 Debian | Δ vs. Fase 0 Ubuntu |

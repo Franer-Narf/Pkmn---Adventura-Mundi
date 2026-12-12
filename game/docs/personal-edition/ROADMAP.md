@@ -3,7 +3,7 @@
 | Subtarea | Estado |
 |---|---|
 | 6.1 Contrato, representación y persistencia bancaria | Completada en alcance dirigido. RF-26 parcial y V32-P05 acreditado para almacenamiento, aritmética y conversión. |
-| 6.2 Banco desde PC, ingresos y retiradas | Pendiente de autorización. |
+| 6.2 Banco desde PC, ingresos y retiradas | Completada en alcance dirigido. O-08 y V32-P05 acreditados. RF-26 parcial. |
 | 6.3 Diseño, ubicación y acceso a la isla | Pendiente de autorización. |
 | 6.4 Compra de la isla | Pendiente de autorización. |
 | 6.5 Compra y construcción instantánea del chalet | Pendiente de autorización. |
