@@ -2082,6 +2082,17 @@
       "y": 3,
       "width": 1,
       "height": 2
+    },
+    {
+      "id": "MAPSEC_NONE",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "id": "MAPSEC_PRIVATE_ISLAND",
+      "name": "ISLA PRIVADA",
+      "width": 0,
+      "height": 0
     }
   ]
 }

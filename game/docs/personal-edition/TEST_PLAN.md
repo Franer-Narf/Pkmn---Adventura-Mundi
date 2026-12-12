@@ -1,3 +1,17 @@
+## 6.3 — mapa, ferri y persistencia de Isla Privada
+
+| Evidencia sobre el candidato final | Resultado y cobertura |
+|---|---|
+| `VerifyPrivateIsland.py` | Numeración 6.2 conservada, colisiones y dimensiones, sitios alcanzables, ausencia de referencia de entrada, destino de Vuelo, encuentro y punto de cura. |
+| `PrivateIsland` | 36/36. Carga real de 6.2, llegada instrumental, caminata, interacción con Pikachu, bicicleta, apariencia diurna y nocturna, agua animada, Surf y límites, pesca, Save/Continue, cancelación, animación de retorno y atraque en Calagua. |
+| `PrivateIslandFerry` | 10/10. Embarque denegado antes de la Liga. Tablero original con sus destinos ordinarios y cancelación. Viaje y regreso reales a Isla del Sur con el Ticket Eón preparado en copia desechable. |
+| `Fly-global` | 62/62. Selector, destinos, animaciones, guardado y viaje entre regiones por los transportes existentes. |
+| Guardado y exclusión | `SavePatch.py --check -v` 26/26, `--probe` 56/56, 14/14 sectores por slot, checksums regionales coincidentes y Arceus 18/18. |
+
+Las tres ejecuciones Lua comprobaron `VERDICT`, `case-result` y código 0. Se conserva la evidencia de 6.2 de ingresos, retiradas y recuperación monetaria, porque sus rutas de banco y guardado son las mismas. La prueba nueva compara la cartera, el banco, el equipo, el PC, la elección del acompañante y los datos regionales al continuar y regresar. También comprueba que la isla ignora un registro anterior de embarque a una isla legendaria. Se reutilizan las pruebas independientes de clima, ciclos largos, habilidades, encuentros y Teletransporte de entregas anteriores. Las capturas son de escenas del candidato. La llegada y los permisos de prueba se prepararon mediante el emulador. El movimiento, las interacciones, el cambio de medio, el guardado y los regresos se ejecutan por sus rutas de juego.
+
+Se compararon los validadores de eventos y carta con sus salidas sobre 6.2. Los comprobadores de metatiles, terreno de bordes y scripts superaron la ejecución, con los avisos o excepciones ya inventariados. `ValidateLandings` informó el caso conocido de Ruta 26. Las meteorologías extremas, las campañas completas, `SecretBaseTerrains`, la suite general de combate, los máximos dinámicos globales y las suites heredadas sin clasificar conservan sus pendientes.
+
 ## 6.2 — banco, PC y guardados
 
 | Ejecución | Resultado | Evidencia |

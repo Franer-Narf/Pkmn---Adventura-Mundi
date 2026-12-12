@@ -1,3 +1,54 @@
+## 6.3 — compilación y reproducción de Isla Privada
+
+Base `c24a178c3fcaec044f66c8a0f258a6d1506796db`, comprobada en `main`, `adventura-6.2-stable` y el remoto privado `adventura`. Los hashes iniciales de ROM, ELF y mapa coincidieron con 6.2. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. `make modern -j8` incremental, código 0. El primer enlace detectó la referencia al script aún sin incluir en `data/event_scripts.s`. El enlace final incorpora esa inclusión, con las advertencias heredadas de macros.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `4832070af506535dabf69825515d3e06ef01dac9ba84de5ece14ac04704ed996` |
+| ELF | `089f8e426f8129e38ee3b619837d640b223639a1036aa4cfbbd67b4d42c21328` |
+| Mapa | `d465087be258eb27a1021d34418e0b3739b05d4b610742e188b2e2dee7bec2a6` |
+
+ROM enlazada 23.145.196 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3/`.
+
+Desde `game/`, para reproducir con la partida propia de 6.2:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-3
+prior=.cache/phase6-2
+lua=test/overworld/lua
+mkdir -p "$work"
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+saved="$(sed -n 's/^case-dir: //p' "$prior/persistence-v3.log")/emulator/Verify1.sav"
+head -c 131072 "$saved" > "$work/own-6.2.raw.sav"
+sha256sum "$work/own-6.2.raw.sav"
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/VerifyPrivateIsland.py
+for check in ValidateScripts ValidateMetatileBounds ValidateBorderTerrain ValidateLandings ValidateRegionMap ValidateMapEvents; do
+  python3 "test/overworld/$check.py"
+  printf '%s exit=%s\n' "$check" "$?"
+done
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/v1"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/v1" --out "$work/runs" --timeout 300 "$@"
+}
+run_lua "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.2.raw.sav" > "$work/island-final.log"
+run_lua --case-name PrivateIslandFerry --env PW_ISLAND_CASE=original-ferry "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.2.raw.sav" > "$work/ferry-final.log"
+run_lua --case-name Fly-global --env PW_FLY_CASE=global "$lua/AdventuraFlyDestinations.lua" > "$work/fly-global.log"
+grep -E 'VERDICT|case-result' "$work"/{island-final,ferry-final,fly-global}.log
+after="$(sed -n 's/^case-dir: //p' "$work/island-final.log")/emulator/Verify1.sav"
+for slot in 0 1; do
+  python3 test/overworld/SavePatch.py --slot "$slot" "$work/own-6.2.raw.sav"
+  python3 test/overworld/SavePatch.py --slot "$slot" "$after"
+done
+```
+
+La preparación propia de 6.2 tiene SHA-256 `67ce5759787ee442c95a3d865e9e6d8f24fc20f294cfae74a1a08f1fae606449`. Sus slots tienen contadores 4/5. Tras el nuevo guardado los contadores quedan 6/5 y ambos slots y checksums son válidos. La fixture histórica conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. El maestro conserva SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Los 32 extractos reproducen su contenido byte a byte y los 38 archivos de v3.3 coinciden en ambas copias. `AUDIT.md` identifica el resultado heredado del validador de eventos, reproducido con código 1 también en 6.2.
+
 ## 6.2 — compilación y reproducción bancaria
 
 Se verificó la base `30259ef287ec181e8130668998f21a2b3a205ca1` en la rama, la etiqueta y el remoto, y los tres hashes publicados de 6.1. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. `make modern -j8` incremental, código 0.

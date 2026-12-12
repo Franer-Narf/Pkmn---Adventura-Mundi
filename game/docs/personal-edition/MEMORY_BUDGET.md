@@ -1,3 +1,22 @@
+## 6.3 — coste del exterior de Isla Privada
+
+| Región | Usado (B) | Margen (B) | Δ vs. 6.2 Debian | Δ vs. Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.145.196 | 10.409.236 | +2.828 | −188.572 |
+| EWRAM | 239.484 | 22.660 | 0 | +16 |
+| IWRAM | 28.204 | 4.564 | 0 | −8 |
+
+El archivo de cartucho mide 32 MiB. La comparación histórica cruza entornos y sus toolchains. Los símbolos enlazados sitúan el blockdata en 2.560 B, los bordes en 8 B, el layout en 28 B, la cabecera en 32 B con alineación, los eventos en 68 B y los scripts con texto en 79 B. El saldo del incremento enlazado incluye referencias de registro, sección, nombre y alineación. El mapa añade 0 B en tilesets, paletas o gráficos propios y 0 B persistentes. Márgenes sectoriales de SaveBlock1, SaveBlock2, SaveBlock3 y PC de 1.120, 76, 216 y 1.568 B.
+
+| Muestra de campo | Heap (B) | Sprites | OAM | Tiles OBJ | Paletas OBJ | Tiles BG referenciados | Tareas | Objetos de campo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Muelle de día con rótulo | 12.288 | 35 | 22 | 154 | 5 | 55 | 5 | 4 |
+| Pradera nocturna | 11.520 | 8 | 4 | 38 | 3 | 56 | 4 | 2 |
+| Surf | 11.520 | 26 | 20 | 78 | 3 | 34 | 4 | 2 |
+| Puerto continental después del regreso | 11.520 | 12 | 8 | 54 | 5 | 42 | 4 | 4 |
+
+Los tiles BG son referencias distintas de los mapas de pantalla del campo, incluidas las celdas que rodean la vista. Los sprites, tiles OBJ, paletas y objetos reflejan la escena completa. Estas muestras locales no establecen máximos dinámicos globales.
+
 ## 6.2 — coste del banco en el PC
 
 | Región | Usado (B) | Margen (B) | Δ vs. 6.1 Debian | Δ vs. Fase 0 Ubuntu |

@@ -100,7 +100,8 @@
     "gMapGroup_MtSilver",
     "gMapGroup_JohtoFinal",
     "gMapGroup_JohtoLeague",
-    "gMapGroup_RegionHub"
+    "gMapGroup_RegionHub",
+    "gMapGroup_PrivateIsland"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1454,5 +1455,8 @@
   "gMapGroup_RegionHub": [
     "RegionHub",
     "RegionHub_2F"
+  ],
+  "gMapGroup_PrivateIsland": [
+    "PrivateIsland_Exterior"
   ]
 }
