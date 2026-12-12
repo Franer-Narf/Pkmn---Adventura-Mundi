@@ -1,3 +1,11 @@
+## 6.3 — exterior de Isla Privada completado en alcance dirigido
+
+Base `adventura-6.2-stable`, commit `c24a178c3fcaec044f66c8a0f258a6d1506796db`. Isla de Hoenn de 40 × 32 metatiles, con muelle, playa, rocas, pradera y espacio para el chalet. La llegada se preparó en el emulador. El regreso jugable desde el muelle conserva el guardado y utiliza el ferri y el atraque originales de Ciudad Calagua. La conexión de ida queda prevista para la compra autorizada en 6.4.
+
+Build incremental, `PrivateIsland` 36/36, `PrivateIslandFerry` 10/10 y `Fly-global` 62/62 sobre el candidato final. ABI 56/56, constantes 26/26, dos slots de 14 sectores válidos y exclusión de Arceus 18/18. ROM enlazada 23.145.196 B, EWRAM 239.484 B e IWRAM 28.204 B. Capturas revisables en `/workspace/shared/Adventura-6.3/` en el entorno de trabajo.
+
+Punto estable `adventura-6.3-stable`. RF-11 acredita el exterior, el retorno y la preparación del enlace marítimo. D-04 sigue parcialmente resuelta hasta definir las dimensiones y la distribución de la parcela independiente. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas. 6.4 requiere autorización expresa.
+
 ## 6.2 — banco desde PC completado en alcance dirigido
 
 Base `adventura-6.1-stable`, commit `30259ef287ec181e8130668998f21a2b3a205ca1`. Desde un PC convencional o doméstico, Banco permite abrir la cuenta, consultar ambos saldos y transferir dinero con confirmación. Las operaciones usan el guardado ordinario v16/AMND. La palabra de 6.1 y todos los offsets mantienen su representación.

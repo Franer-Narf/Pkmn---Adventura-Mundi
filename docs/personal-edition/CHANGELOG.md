@@ -1,3 +1,9 @@
+## 6.3 — exterior de Isla Privada
+
+- Añadido el exterior de Hoenn de 40 × 32 con muelle, playa, rocas, pradera y solar reservado para el chalet. Utiliza tilesets originales y conserva los identificadores anteriores.
+- Añadido el retorno desde la isla al atraque de Calagua con la animación original del ferri. La llegada jugable queda pendiente de la adquisición en 6.4.
+- Validados acompañante, bicicleta, campo, entorno, guardado y regreso. Documentado el emplazamiento y el punto de integración marítima.
+
 ## 6.2 — banco desde el PC
 
 - Añadida la opción Banco en los menús personales y domésticos, con apertura gratuita, consulta de efectivo y saldo, ingresos y retiradas.

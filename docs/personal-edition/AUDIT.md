@@ -1,3 +1,24 @@
+## 6.3 — RF-11, V32-05, O-07 y D-04 en alcance dirigido
+
+**Mapa e identificadores.** `MAP_PRIVATE_ISLAND_EXTERIOR` ocupa el grupo 101, índice 0 (`0x6500`). `LAYOUT_PRIVATE_ISLAND_EXTERIOR` es 1045. `MAPSEC_PRIVATE_ISLAND` es 267, detrás de `MAPSEC_NONE` (266), con ancho y alto cero en la carta. Se conservan los números anteriores de mapa, layout y sección. El generador declara el antiguo centinela en su posición explícita. `GetMapName` reconoce la sección nueva para el rótulo en el campo. Los límites de la carta y del selector conservan sus comprobaciones.
+
+**Exterior.** `GeneralNight` y `Rustboro`, combinación oficial de Isla del Sur, aportan costa y agua animada, arena, suelo verde, árboles, rocas, muelle, paletas y bordes. `MAP_TYPE_ROUTE` aplica el reloj, las paletas y la política ambiental exterior. La pradera utiliza suelo ordinario, sin cabecera de encuentros, y el perímetro marino tiene colisión sin conexiones de mapas. Se puede explorar el agua interior con Surf y pescar con sus comprobaciones originales. El exterior tiene dos NPC gráficos, marinero y ferri, y carece de objetos de recompensa y eventos de entrenamiento.
+
+| Lugar | Referencia en metatiles (x, y) |
+|---|---|
+| Llegada desde ferri | (19,26), en el centro del muelle |
+| Marinero de retorno y ferri | (19,27) y (19,30) |
+| Sendero, playa este y jardín rocoso oeste | (19,23), (32,23) y (11,13) |
+| Pradera y solar del chalet | (20,13) y rectángulo x18–25 / y7–12 |
+| Puerta principal futura | Referencia (21,13), sujeta a la fachada |
+| Atraque continental de regreso | `MAP_LILYCOVE_CITY_HARBOR` (8,11) |
+
+**Conexión para 6.4.** `LilycoveCity_Harbor_EventScript_FerryAttendant` ya exige `FLAG_HOENN_CHAMPION`. Después de ese control, la ruta regular pasa por `LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect`, `ScriptMenu_CreateLilycoveSSTidalMultichoice` y `GetLilycoveSSTidalSelection`. Integrar allí una opción filtrada por propiedad adquirida o un acceso separado dentro del mismo guion. Preservar los casos 0–6, la rama de primera presentación de billetes y la condición original de Scott para el Frente Batalla. Para embarcar, reutilizar la animación común a partir de `LilycoveCity_Harbor_EventScript_BoardFerry`, evitando su escritura de `VAR_FERRY_DEPARTURE` para el viaje residencial. La llegada tendrá como destino (19,26). En 6.3 el puerto continental conserva todas sus rutas. El marinero insular confirma la vuelta y fija directamente el puerto de origen. El caso real conserva el marcador de un viaje de evento y el punto de reaparición de Hoenn, con el acceso internacional cerrado.
+
+**Destinos residenciales futuros.** Referencia de aterrizaje (19,23) en suelo transitable, separada del marinero. La sección de la isla está reservada solo para identificación. Para incorporarla a la carta de Hoenn habrá que seleccionar una celda válida, revisar las comparaciones de `RegionMap_SetDestination` y de la inicialización de la carta que excluyen las secciones a partir del centinela 266, y conectar la propiedad y el descubrimiento tras el primer ferri con `FilterFlyDestination`. `SetWarpDestinationForTeleport` puede evaluar en su futura integración el acceso legítimo y el destino residencial, preservando la curación y el whiteout originales. El futuro chalet enlazará desde su puerta trasera con una parcela independiente. `ChooseFollowerAction`, el individuo real y la oportunidad compartida de regalo son los puntos de reutilización para sus residentes.
+
+**Validación de alcance.** Se añadió una comprobación específica de numeración, colisión, conectividad y referencias. El aviso general de `ValidateMapEvents` sobre la excepción obsoleta de `VAR_DIFFICULTY` es idéntico en 6.2 y 6.3. `ValidateRegionMap` conserva los siete ajustes de cartas ya esperados. `ValidateLandings` conserva el único escape conocido en Ruta 26. Los resultados nuevos y la reutilización de evidencias están en `TEST_PLAN.md`.
+
 ## 6.2 — banco desde los PC y trazabilidad
 
 | Ruta | Integración y alcance validado |

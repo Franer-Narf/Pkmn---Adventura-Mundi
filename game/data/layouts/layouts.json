@@ -13572,6 +13572,19 @@
       "border_filepath": "data/layouts/JohtoRoute23/border.bin",
       "blockdata_filepath": "data/layouts/JohtoRoute23/map.bin",
       "layout_version": "johto"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_EXTERIOR",
+      "name": "PrivateIsland_Exterior_Layout",
+      "width": 40,
+      "height": 32,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_GeneralNight",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/PrivateIsland_Exterior/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Exterior/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

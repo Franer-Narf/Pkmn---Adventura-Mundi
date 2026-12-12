@@ -1255,6 +1255,7 @@ gStdScripts_End::
 	.include "data/maps/TohjoFalls_GiovanniRoom/scripts.inc"
 	.include "data/maps/ReceptionGate/scripts.inc"
 	.include "data/maps/RegionHub/scripts.inc"
+	.include "data/maps/PrivateIsland_Exterior/scripts.inc"
 	.include "data/maps/RegionHub_2F/scripts.inc"
 
 	.include "data/scripts/trainer_tower.inc"
