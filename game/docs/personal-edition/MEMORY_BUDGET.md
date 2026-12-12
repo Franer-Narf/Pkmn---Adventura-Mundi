@@ -1,3 +1,37 @@
+## 5.9 — balance y márgenes de la Fase 5
+
+| Región | Usado / capacidad (B) | Ocupación | Margen (B) | Delta frente a 4.6, mismo entorno | Delta histórico frente a Fase 0, Ubuntu |
+|---|---:|---:|---:|---:|---:|
+| ROM enlazada | 23.139.416 / 33.554.432 | 68,96 % | 10.415.016 | −4.032 B | −194.352 B |
+| EWRAM | 239.480 / 262.144 | 91,35 % | 22.664 | −4 B | +12 B |
+| IWRAM | 28.204 / 32.768 | 86,07 % | 4.564 | 0 B | −8 B |
+
+La ROM de 5.8 se reutilizó byte a byte. El cartucho rellenado mide 33.554.432 B. La comparación histórica cruza entornos Ubuntu y Debian, y sirve de referencia de ocupación. El margen estático de EWRAM se calcula contra el enlazado, que ya incluye `gHeap`. El espacio libre interno de ese heap es parte de su asignación. IWRAM conserva las exigencias de pila y del motor.
+
+| Estructura por slot | Usado / capacidad sectorial (B) | Ocupación | Margen (B) |
+|---|---:|---:|---:|
+| SaveBlock1 | 14.752 / 15.872 | 92,94 % | 1.120 |
+| SaveBlock2 | 3.888 / 3.968 | 97,98 % | 80 |
+| SaveBlock3 | 1.408 / 1.624 | 86,70 % | 216 |
+| PokemonStorage | 34.144 / 35.712 | 95,61 % | 1.568 |
+
+Capacidades tomadas de `sSaveSlotLayout` y de 14 fragmentos de 116 B para SaveBlock3. Los márgenes pertenecen a sus estructuras y están sujetos a preservar ABI y offsets. Los 156 B de `teams[3]` permanecen ocupados. La Fase 5 mantiene v16/AMND y el byte existente de acompañante en 0x93.
+
+| Muestra de 5.9 | Heap (B) | Sprites | OAM | Tiles OBJ | Paletas OBJ | Tareas |
+|---|---:|---:|---:|---:|---:|---:|
+| Saltos Acro | 11.520 | 18 | 10 | 103 | 9 | 4 |
+| Campo tras Teletransporte | 11.520 | 14 | 6 | 62 | 6 | 4 |
+| Surf activo | 11.520 | 10 | 5 | 66 | 5 | 4 |
+| Diálogo al volver a tierra | 11.568 | 8 | 4 | 44 | 4 | 5 |
+| Campo tras el diálogo anterior | 11.520 | 8 | 4 | 44 | 4 | 4 |
+| Diálogo tras vuelo en Johto | 11.568 | 14 | 8 | 62 | 6 | 6 |
+| Diálogo tras vuelo en Kanto | 11.568 | 12 | 6 | 54 | 5 | 5 |
+| Entrega de una baya | 11.568 | 14 | 32 | 118 | 5 | 5 |
+| Diálogo con lluvia | 11.568 | 38 | 38 | 166 | 5 | 5 |
+| Diálogo con nieve | 11.568 | 20 | 36 | 124 | 5 | 6 |
+
+Las fases del viaje medidas aparte alcanzaron 45.156 B de heap durante el Vuelo a Pueblo Paleta. El selector usó 7.924 B y hasta 18 sprites; en la fase de campo de los vuelos se observaron hasta 19 sprites. Entre las muestras completas de la tabla se observaron hasta 38 sprites, 38 entradas OAM, 166 tiles OBJ, 9 paletas y 6 tareas. El diálogo y la entrega liberaron sus recursos de heap al volver al campo y diez ciclos de Surf conservaron las asignaciones al regresar a tierra. Son valores de escenarios concretos, con OAM y ocupación variando por fotograma y mapa.
+
 ## Medición de 5.8 — RF-23
 
 | Región | 5.8 Debian | Delta 5.7 Debian | Delta histórico Fase 0 Ubuntu |

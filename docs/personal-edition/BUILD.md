@@ -1,3 +1,44 @@
+## 5.9 — cierre de la Fase 5 sobre el artefacto de 5.8
+
+Base `988d90f750565e424847167185fb6794aa41ba81`, `main` y `adventura-5.8-stable` verificados también en el remoto privado `adventura`. Debian 13.7 de Codex Cloud y mGBA 0.11.0 con Lua. Se reutilizaron ROM, ELF, mapa, herramientas y fixtures. La compilación de 5.8, GNU Arm GCC 14.2.1, fue la última del artefacto. El cierre solo modifica pruebas y documentación.
+
+| Artefacto | SHA-256 verificado |
+|---|---|
+| ROM | `1682bf908bb33ffe746378352e87455aa87851be88a6316fc59a255f99c14325` |
+| ELF | `bccc24627bf47fcb02dbe7deb7b8c18a2a0381ecad709b7d9eecf1d2218af772` |
+| Mapa | `f8bab9921475cf93719330ff2bf2431ef635145fcd0d430ca5458432671e1445` |
+
+ROM enlazada 23.139.416 B, EWRAM 239.480 B, IWRAM 28.204 B. El cartucho rellenado ocupa 32 MiB. Las ocho ejecuciones comprobaron `VERDICT`, `case-result`, código 0 y hash del artefacto en los resultados estructurados. No se recompiló. El guardado del regalo contiene ambos slots válidos, 14/14 sectores por slot, contadores 2/1 y checksum regional coincidente. La partida iniciada para el viaje conserva su primer slot válido tras guardar en Kanto y pasar por Continue. ABI 53/53, constantes 26/26, `teams[3]` intacto y Arceus excluido 18/18. La fixture conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. Los 32 extractos concatenan exactamente al maestro SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Los 38 archivos de v3.3 coinciden en ambas copias.
+
+Desde `game/`:
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+sha256sum pokemonworld.{gba,elf,map}
+bundle=.cache/phase5-8/release
+work=.cache/phase5-9/runs
+lua=test/overworld/lua
+fixture=../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$bundle" --out "$work" "$@"
+}
+run_lua --env PW_FOLLOW_TRAVEL=1 "$lua/FollowerInteractions.lua" pokemonworld.gba "$fixture"
+run_lua "$lua/AdventuraBikes.lua" pokemonworld.gba "$fixture"
+run_lua --case-name WaterFieldMoves-final --env PW_SURF_FROM_BIKE=1 --env PW_SURF_COMPANION=1 \
+  "$lua/WaterFieldMoves.lua" pokemonworld.gba "$fixture"
+run_lua --case-name Fly-global --env PW_FLY_CASE=global "$lua/AdventuraFlyDestinations.lua"
+run_lua --case-name FollowerContext --env PW_FOLLOW_AUDIT=1 "$lua/FollowerInteractions.lua" pokemonworld.gba "$fixture"
+run_lua --case-name FollowerInteractionsFresh --env PW_FOLLOW_FRESH=1 "$lua/FollowerInteractions.lua"
+run_lua "$lua/SpinTileFollowerMenu.lua" pokemonworld.gba "$fixture"
+run_lua --case-name secret --env PW_FIELD_CASE=secret "$lua/AdventuraFieldAbilities.lua" pokemonworld.gba "$fixture"
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+```
+
+Para verificar ambos guardados, pasar a `SavePatch.py` el `emulator/Verify1.sav` del directorio `case-dir` de `FollowerInteractions` y el de `Fly-global`. Evidencias y artefactos en `game/.cache/phase5-9/` y el paquete reutilizado en `game/.cache/phase5-8/release/`. Los resultados publicados aquí distinguen regresiones nuevas, repetidas e históricas en `TEST_PLAN.md`.
+
 ## 5.8 — compilación de la corrección direccional
 
 Base verificada en `main`, etiqueta `adventura-5.7-stable` y remoto privado `adventura` en `5a82ccab1851695b794e5a030c63a26f2358be6b`. Los tres hashes de 5.7 coincidieron antes del cambio. Compilación incremental `make modern -j8`, código 0, reutilizando Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua.

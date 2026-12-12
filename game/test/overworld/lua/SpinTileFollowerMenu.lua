@@ -27,7 +27,7 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "SpinTileFollowerMenu")
 
-local HUB_GROUP = 100
+local GRUNT_DEFEATED_FLAG = 0x6400 + (1359 - 1096)
 local OBJ_EVENT_ID_FOLLOWER = 0xFE
 local SPECIES_LAPRAS = 131
 local COPY_MOVE_WALK_FAST = 3
@@ -147,7 +147,10 @@ local function case(tag, inMenu)
 end
 
 F.run(function()
-  if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  if not F.boot() then F.check("boot to exploration", false); F.finish(); return end
+  -- The original route crosses the B2F Grunt's sight at (20,5). Start after his defeat.
+  local defeat = {0x29}; le16(defeat, GRUNT_DEFEATED_FLAG); defeat[#defeat + 1] = 0x02
+  runScript(defeat)
   createMon(SPECIES_LAPRAS, 50)
   F.check("a Lapras is in the party", F.r8(S.gPartiesCount) >= 1)
 

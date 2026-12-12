@@ -1,3 +1,23 @@
+## 5.9 — regresión integrada sobre la ROM de 5.8
+
+| Escenario | Caso y resultado | Evidencia nueva o repetida |
+|---|---|---|
+| A, exploración terrestre | `FollowerInteractions` 47/47, incluidos A y D. `AdventuraBikes` 82/82. | Elección del sexto Pokémon desde el submenú, caminar, correr, dialogar con A, acelerar en 16/8/4/4 fotogramas, pasar a saltos Acro, desmontar y recuperar al elegido. Abra usa Teletransporte y Pikachu conserva su posición y datos. La segunda suite repite restricciones y maniobras de los tres objetos. |
+| B, exploración acuática | `WaterFieldMoves-final` 77/77. | Bicicleta a Surf con Lapras mientras Pikachu está oculto, regreso a tierra y diálogo con Pikachu. Diez ciclos de recuperación de sprites, tiles y paletas, Cascada en las tres regiones y Buceo con reemergencia desde el agua. Las Cascadas y la zona de Buceo usan puntos de partida controlados independientes del muelle de Surf. |
+| C, viajes y Vuelo | `Fly-global` 62/62. | Ferri y puertas del hub ejecutados desde el perfil post-Liga de prueba. Aterrizajes con Pluma en Johto y Kanto, cartas locales, rechazo de destino no descubierto, validación final de medalla, reanudación en Kanto y retorno a Hoenn. Se añadió A tras cada aterrizaje extranjero y comprobación de las identidades del equipo. Las pruebas del umbral de Abedul y otros destinos bloqueados se reutilizan. |
+| D, persistencia y recompensas | `FollowerInteractions` 47/47, compartido con A. | Reordenar mediante Cambio con la oportunidad ya cargada por pasos, regalo real desde el quinto puesto, un solo objeto, agotamiento, Save/Continue, mismo individuo, un solo acompañante visible y comienzo conservador del intervalo. Se repiten conversación, caricia, sustituto, límites de bolsa y clima. |
+| Contexto y partida nueva | `FollowerContext` 13/13 y `FollowerInteractionsFresh` 5/5. | Regresiones repetidas de orientación cuando coinciden terrenos, salud, amistades límite y conversación inicial sin regalo gratuito. |
+| Tapices giratorios | `SpinTileFollowerMenu` 14/14. | Prueba heredada recuperada. Se mantiene la apertura de Start en el fotograma de llegada a (1,4) con movimiento copiable 3. Se cierra directamente o tras entrar y salir de la Tarjeta de Entrenador. En ambos casos avanzó el reloj, se recuperaron controles y el acompañante reapareció junto al jugador. |
+| Daño Secreto | `secret` 6/6. | Se repitió la creación real en una entrada de cueva desde el submenú sin MT ni movimiento aprendido. |
+
+Las ocho ejecuciones del candidato de cierre registran **306/306 aserciones**. Son aserciones de escenario, con comprobaciones repetidas. El caso A/D se cuenta una vez. No hubo ejecución C nueva de jugabilidad. Se reutilizan las pruebas C ligadas a los módulos sin cambios y se volvió a comprobar la ABI ARM.
+
+**Diagnóstico del tapiz.** En 5.5 y 5.6 la ruta de preparación falló en (20,5). El recluta Rocket del B2F está en (20,6), tiene alcance 2 y su batalla abre el guion en ese punto. La copia de prueba propia continúa en campo y marca su derrota con la bandera normal de Kanto (0x6400 + 1359 − 1096). Se recorren después la ruta y los tapices reales. La adaptación se limita a la fixture y preserva los dos casos de apertura y todas sus expectativas. La corrección es de preparación; los mapas, guiones y controles conservan su comportamiento.
+
+**Procedencia de las cifras históricas.** 5.1 a 5.8 registraron respectivamente 236, 306, 190, 320, 380, 338, 245 y 53 aserciones Lua de cierre. Se contrastaron los casos con la ROM de cada versión, incluyendo los resultados finales de C (5.4 a 5.8: 15, 20, 6, 2 y 3). En 5.4 el intento de 18 de `JohtoHeadbuttTrees` comparte ROM con el cierre, pero la evidencia final de ese caso usa 15 aserciones tras corregir la preparación. Las regresiones históricas repetidas y los controles en candidatos anteriores conservan su procedencia y quedan fuera de las cifras de 5.9.
+
+Se conservan las evidencias de `FollowerPartyReorder`, `FollowerBattle`, las competiciones temporales, `MauvilleGymFollowerBarrier`, `EggHatchBike`, `JohtoBadgeFieldMoves`, `JohtoHeadbuttTrees`, `JohtoWhirlpool` y el progreso de `AdventuraRegionalReturn`. No se acredita la suite heredada `SecretBaseTerrains`: un intento previo de 5.4 conserva 9/26 y asumía una fila fija de Daño Secreto anterior al repertorio completo. En 5.9 se acredita solo la creación dirigida de una base. Quedan pendientes sus decoraciones, mudanzas y el resto de las 42 suites heredadas sin clasificar, las campañas completas, la suite general de combate y los máximos dinámicos globales.
+
 ## 5.8 — validación de RF-23
 
 | Prueba | Resultado | Evidencia |

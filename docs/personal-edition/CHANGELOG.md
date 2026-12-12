@@ -1,3 +1,9 @@
+## Cierre dirigido de la Fase 5 (5.9)
+
+- Se consolidaron la exploración, las 18 habilidades, las medallas y el acompañante con pruebas integradas de tierra, agua, viaje y guardado.
+- Se corrigió la preparación heredada de `SpinTileFollowerMenu`. Los dos casos reales pasan sobre la ROM de 5.8, que se reutilizó sin cambios de juego.
+- Se registraron la trazabilidad, los márgenes de recursos y los puntos de reutilización futuros. RF-05, RF-06, RF-20, RF-22, RF-23, P-06 y V32-P02 conservan su acreditación dirigida.
+
 ## Reacciones, amistad y equilibrio del acompañante (5.8)
 
 - La reacción contextual orienta al acompañante hacia el terreno del mensaje seleccionado cuando coinciden varios destinos posibles.
