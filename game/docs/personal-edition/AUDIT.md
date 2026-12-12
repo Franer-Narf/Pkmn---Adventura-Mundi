@@ -1,3 +1,31 @@
+## 5.8 — auditoría dirigida de RF-23
+
+| Emoción | Peso 0–80 | Peso 81–170 | Peso 171–255 | Textos básicos / entradas del grupo |
+|---|---:|---:|---:|---:|
+| Alegría | 10 | 20 | 30 | 31/33 |
+| Neutral | 15 | 15 | 15 | 14/14 |
+| Tristeza | 5 | 5 | 5 | 3/8 |
+| Malestar | 15 | 5 | 5 | 3/4 |
+| Enfado | 15 | 5 | 5 | 5/5 |
+| Pensativa | 15 | 15 | 15 | 20/20 |
+| Cariño | 0 | 20 | 30 | 10/10 |
+| Sorpresa | 10 | 10 | 10 | 20/21 |
+| Curiosidad | 10 | 10 | 10 | 7/7 |
+| Musical | 15 | 20 | 20 | 14/15 |
+| Envenenada | 0 | 0 | 0 | 1/1 |
+
+Las sumas iniciales son 110, 125 y 145. Cada probabilidad inicial por categoría se aproxima al peso dividido por la suma. `AuditFollowerReactions.py` calcula la probabilidad exacta sobre las 65.536 salidas, incluido el sesgo pequeño del módulo. Alegría más cariño suman **9,0942 %** con 0 y 80, **32,0129 %** con 81 y 170 y **41,3818 %** con 171, 191 y 255. Si tristeza sube a 30, las mismas sumas son **7,4158 %**, **26,6724 %** y **35,2936 %**. Son probabilidades del sorteo de emoción antes del veneno y de las sustituciones de texto.
+
+**Orden efectivo.** Primero se intenta el regalo si el intervalo está listo y el equipo es real. Después se sortean las emociones con las ponderaciones de amistad y salud. Tristeza pasa a 30 con menos del 50 % de PS o con parálisis. Por debajo del 20 % también entran las dos líneas de peligro de caída. El veneno fija inicialmente la categoría de envenenamiento salvo con Antídoto. Las líneas especiales de C, cuando se sortean, dependen de la emoción ya elegida. El sorteo de condiciones de guion tiene su propia puerta del 50 % y puede elegir otra emoción, incluso después de una reacción inicial de salud. La caricia tiene una probabilidad de 1 entre 5 cuando no gana el guion condicional y la emoción resultante es apta. Alegría y cariño producen la respuesta entusiasta. Las demás emociones aptas producen una respuesta reservada. Las conversaciones leen amistad, PS y estado. El incremento original al caminar, las evoluciones de amistad y los 191 puntos del huevo especial conservan sus rutas.
+
+**Casos ambientales y seguridad.** Los predicados comprueban especie, tipos, estado, ubicación, terreno, clima, hora y música. La hora se dice con luz natural y cielo compatible, la lluvia diferencia a Pokémon de fuego y los gimnasios comparan tipos en la tabla de sedes original. La nieve conserva las reacciones generales y las condiciones específicas de hielo donde corresponden. Se verificaron los once grupos, sus cantidades positivas, los seis índices adicionales, las 32 entradas de guion y las 13 listas alternativas de dos a cuatro textos. El array de candidatos de C tiene 16 entradas para un máximo simultáneo de cinco. Todos los pesos condicionales efectivos son 1. Los scripts de reacción vuelven al epílogo original que espera el icono y el grito y libera al jugador. El efecto de icono retira su marca si el pool de sprites está lleno.
+
+**Corrección demostrada.** Antes, al evaluar un segundo terreno coincidente, el predicado podía sobrescribir la dirección global del primer mensaje aun si el sorteo elegía conservarlo. En Littleroot, el texto del mar al este se mostró mirando al estanque al oeste. La evaluación conserva una dirección local por candidato y publica la del ganador. La corrección mantiene los textos, pesos y sorteos.
+
+**Economía.** Las seis bayas se mantienen con igual peso, precio 20 y reventa 5 según `GetItemSellPrice` y la configuración del motor. Con espacio y conversación puntual, la espera nominal es 2.560, 1.280 y aproximadamente 853 pasos. La reventa esperada por 128 pasos es 0,25, 0,50 y 0,75 unidades monetarias. El valor esperado del regalo en el tramo alto es aproximadamente 5,86 por 1.000 pasos a precio de reventa. El techo por oportunidad individual es una baya de reventa 5. El sorteo nominal usa rangos de 16 bits, con cuantización inferior a una salida sobre 65.536 por frontera. El contador satura en 128, consume la oportunidad al intentar y se reinicia en Continue. Conserva el valor al cambiar de mapa, compañero, orden o menú. Los equipos temporales no acumulan ni entregan. Cada alta confirma una sola unidad tras los controles de capacidad y cantidad máxima. Los contadores originales de Buscapelea, amistad, eclosión y evolución por seguimiento siguen separados.
+
+**Parcela futura.** `ChooseFollowerAction(ctx, mon, objEvent)` recibe el individuo y su objeto de campo. La entrada futura deberá resolver el miembro real del equipo activo y adaptar los comandos de `data/scripts/follower.inc` con `OBJ_EVENT_ID_FOLLOWER` fijo, entre ellos los de movimiento y espera. La oportunidad de regalo debe seguir siendo compartida por el jugador, también si hay seis objetos Pokémon visibles.
+
 ## 5.7 — interpretación vigente y auditoría de RF-22
 
 | Ruta | Resultado |

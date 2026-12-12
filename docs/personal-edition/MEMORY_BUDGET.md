@@ -1,3 +1,13 @@
+## Medición de 5.8 — RF-23
+
+| Región | 5.8 Debian | Delta 5.7 Debian | Delta histórico Fase 0 Ubuntu |
+|---|---:|---:|---:|
+| ROM enlazada | 23.139.416 B | +8 B | −194.352 B |
+| EWRAM | 239.480 B | 0 B | +12 B |
+| IWRAM | 28.204 B | 0 B | −8 B |
+
+La dirección ganadora se mantiene durante la llamada y añade 0 B persistentes. Se conserva el único byte temporal del intervalo de regalos. En el caso Lua de cierre, diálogo y caricia usaron 11.568 B de heap, 14 sprites, 30 entradas OAM, 118 tiles OBJ, 5 paletas y 5 tareas. La entrega mantuvo esas asignaciones con 32 entradas OAM. Tras las interacciones, el campo volvió a 11.520 B de heap y 4 tareas. Son muestras del escenario y su entorno.
+
 ## Medición de 5.7 — interacciones naturales
 
 | Región | 5.6 Debian | 5.7 Debian | Delta 5.6 | Delta histórico Fase 0 Ubuntu |

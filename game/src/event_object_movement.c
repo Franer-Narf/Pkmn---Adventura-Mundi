@@ -2898,7 +2898,7 @@ static enum Direction FindMetatileBehaviorWithinRange(s32 x, s32 y, u32 mb, u8 d
 }
 
 // Check a single follower message condition
-bool32 CheckMsgCondition(const struct MsgCondition *cond, struct Pokemon *mon, enum Species species, struct ObjectEvent *obj)
+static bool32 CheckMsgCondition(const struct MsgCondition *cond, struct Pokemon *mon, enum Species species, struct ObjectEvent *obj, enum Direction *direction)
 {
     u32 multi;
     if (species == SPECIES_NONE)
@@ -2953,7 +2953,7 @@ bool32 CheckMsgCondition(const struct MsgCondition *cond, struct Pokemon *mon, e
                                                 cond->data.bytes[0],
                                                 cond->data.bytes[1]);
         if (multi)
-            gSpecialVar_Result = multi;
+            *direction = multi;
         return multi;
     case MSG_COND_OUTDOORS:
         return IsMapTypeOutdoors(gMapHeader.mapType);
@@ -2966,7 +2966,7 @@ bool32 CheckMsgCondition(const struct MsgCondition *cond, struct Pokemon *mon, e
 
 // Check if follower info can be displayed in the current situation;
 // i.e, if all its conditions match
-bool32 CheckMsgInfo(const struct FollowerMsgInfoExtended *info, struct Pokemon *mon, enum Species species, struct ObjectEvent *obj)
+static bool32 CheckMsgInfo(const struct FollowerMsgInfoExtended *info, struct Pokemon *mon, enum Species species, struct ObjectEvent *obj, enum Direction *direction)
 {
     u32 i;
 
@@ -2975,7 +2975,7 @@ bool32 CheckMsgInfo(const struct FollowerMsgInfoExtended *info, struct Pokemon *
         // any condition matches
         for (i = 0; i < ARRAY_COUNT(info->conditions) && info->conditions[i].type; i++)
         {
-            if (CheckMsgCondition(&info->conditions[i], mon, species, obj))
+            if (CheckMsgCondition(&info->conditions[i], mon, species, obj, direction))
                 return TRUE;
         }
         return FALSE;
@@ -2985,7 +2985,7 @@ bool32 CheckMsgInfo(const struct FollowerMsgInfoExtended *info, struct Pokemon *
         // all conditions must match
         for (i = 0; i < ARRAY_COUNT(info->conditions) && info->conditions[i].type; i++)
         {
-            if (!CheckMsgCondition(&info->conditions[i], mon, species, obj))
+            if (!CheckMsgCondition(&info->conditions[i], mon, species, obj, direction))
                 return FALSE;
         }
         return TRUE;
@@ -3033,6 +3033,7 @@ static void ChooseFollowerAction(struct ScriptContext *ctx, struct Pokemon *mon,
     };
     u32 i, j;
     bool32 pickedCondition = FALSE;
+    enum Direction pickedDirection = DIR_NONE;
     u32 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
     enum Item gift = ITEM_NONE;
 
@@ -3151,7 +3152,9 @@ static void ChooseFollowerAction(struct ScriptContext *ctx, struct Pokemon *mon,
     for (i = (Random() & 1) ? COND_MSG_COUNT : 0, j = 1; i < COND_MSG_COUNT; i++)
     {
         const struct FollowerMsgInfoExtended *info = &gFollowerConditionalMessages[i];
-        if (!CheckMsgInfo(info, mon, species, objEvent))
+        enum Direction direction = DIR_NONE;
+
+        if (!CheckMsgInfo(info, mon, species, objEvent, &direction))
             continue;
 
         // replace choice with weight/j chance
@@ -3159,11 +3162,14 @@ static void ChooseFollowerAction(struct ScriptContext *ctx, struct Pokemon *mon,
         {
             multi = i;
             pickedCondition = TRUE;
+            pickedDirection = direction;
         }
     }
     // condition message was chosen
     if (pickedCondition)
     {
+        if (pickedDirection != DIR_NONE)
+            gSpecialVar_Result = pickedDirection;
         emotion = gFollowerConditionalMessages[multi].emotion;
         ObjectEventEmote(objEvent, emotion);
         ctx->data[0] = (u32) gFollowerConditionalMessages[multi].text;

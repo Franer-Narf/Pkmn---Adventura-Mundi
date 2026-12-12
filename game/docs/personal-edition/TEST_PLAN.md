@@ -1,3 +1,16 @@
+## 5.8 — validación de RF-23
+
+| Prueba | Resultado | Evidencia |
+|---|---:|---|
+| Auditoría reproducible | Aprobada | Once emociones en los siete valores de amistad exigidos, once grupos, seis índices especiales, 32 entradas condicionales y 13 listas de textos alternativos. |
+| C de regalos | 3/3 | Dos casos de 5.7 repetidos en el mismo binario de prueba y uno nuevo de 8.192 oportunidades con amistad 191 y semilla fija. Tolerancia mayor de cuatro desviaciones estándar alrededor de la media por baya y reventa verificada. |
+| Lua `FollowerContext` | 13/13 | Entrada A con dos terrenos simultáneos, dirección del diálogo seleccionado, caricias reservadas y entusiastas, datos intactos, poca salud y parálisis. |
+| Lua `FollowerInteractions` / `FollowerInteractionsFresh` | 35/35 y 5/5 | Regresión de la entrada de diálogo cambiada. Incluye sustituto, estado de veneno, regiones, clima, regalo, límites de inventario, contadores y Save/Continue. |
+
+La prueba regional dirigida modifica solo dos metatiles en memoria de la copia de prueba y los restaura. El caso fallaba sobre 5.7. Las pruebas nuevas de frecuencias C acreditan la uniformidad del catálogo, y los casos Lua acreditan que las respuestas aparecen. Las conversaciones manuales no se emplean para estimar probabilidades.
+
+Se conserva la evidencia de 5.6 y 5.7 sobre identidad con PID/OT coincidentes, equipos temporales y sus guardados, obstáculos, Vuelo, habilidades acuáticas, bicicletas, desplazamientos regionales y eclosión, porque sus rutas permanecen intactas. La exclusión de regalos en equipos temporales y Antídoto se comprobaron por código. Quedan fuera del alcance dirigido las campañas completas, la suite general, `SpinTileFollowerMenu`, los máximos dinámicos globales y la clasificación de las 42 suites heredadas.
+
 ## 5.7 — validación dirigida de interacción natural
 
 | Grupo | Resultado | Cobertura |

@@ -1,3 +1,8 @@
+## Reacciones, amistad y equilibrio del acompañante (5.8)
+
+- La reacción contextual orienta al acompañante hacia el terreno del mensaje seleccionado cuando coinciden varios destinos posibles.
+- Se auditaron las emociones, la amistad y las caricias, así como la frecuencia, el catálogo y la integridad de los regalos. RF-23 queda cerrado en alcance dirigido.
+
 ## Interacciones naturales con el Pokémon acompañante (5.7)
 
 - Pulsar A frente al Pokémon visible conserva el diálogo original y puede provocar una caricia o la entrega ocasional de una baya. El mote, el grito y la reacción pertenecen al Pokémon representado.

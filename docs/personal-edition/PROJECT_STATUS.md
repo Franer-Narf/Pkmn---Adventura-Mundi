@@ -1,3 +1,9 @@
+## 5.8 — reacciones, amistad y equilibrio del acompañante
+
+**Completada en alcance dirigido.** RF-23 acredita la variedad, el efecto de la amistad y la salud, las caricias y el equilibrio de los regalos de 5.7. Se reprodujo un error de orientación al coincidir dos terrenos. El guion conserva ahora la dirección correspondiente al mensaje sorteado. RF-05, RF-06, RF-20, RF-22, P-06 y V32-P02 conservan su acreditación.
+
+Se mantienen los umbrales de amistad y la oportunidad de regalo cada 128 pasos con probabilidades nominales del 5 %, 10 % y 15 %. El guardado v16/AMND, `teams[3]` y la exclusión de Arceus se verificaron. Pendientes: 5.9, campañas completas, suite general de combate, máximos dinámicos globales, `SpinTileFollowerMenu` y la clasificación de las 42 suites heredadas.
+
 ## 5.7 — interacciones naturales con el acompañante
 
 **Completada en alcance dirigido.** RF-22 acredita la interacción original con A, caricias aleatorias, reacciones contextuales y entrega ocasional de bayas. El Pokémon representado aporta el mote, el grito y los datos que condicionan la reacción, incluido un sustituto consciente. Una oportunidad por 128 pasos permite un único sorteo al 5 %, 10 % o 15 %, según la amistad. Se consume incluso ante un fallo o una bolsa llena. Continue vuelve a empezar el intervalo sin oportunidad gratuita. La elección del acompañante y el inventario persisten.
