@@ -12,6 +12,7 @@ from ValidateBorderTerrain import World, behaviour_values
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
+TRANSITIONS = "a180920d64a34c05e789ecc3099fc95d887638e4"
 NAME = "PrivateIsland_Exterior"
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
@@ -96,6 +97,18 @@ def check_transitions(world, layout, blocks):
                 for dx in range(2):
                     assert blocks[top + dy * layout["width"] + dx] & 0x3FF == base + 16 * dy + dx, cell
     assert trees == 113
+    polished = struct.unpack(f"<{len(blocks)}H", snapshot(TRANSITIONS, layout["blockdata_filepath"]))
+    width = layout["width"]
+    tiles = [block & 0x3FF for block in blocks]
+    assert not {0x135, 0xCE}.intersection(tiles)  # Canopy pieces without their tree bases.
+    assert tiles.count(0xE) == tiles.count(0x16) == 43
+    for i, tile in enumerate(tiles):
+        assert (blocks[i] ^ polished[i]) & 0xFC00 == 0, divmod(i, width)
+        if tile == 0xE:
+            roots = i + width
+            if tiles[roots] == 0xC6:
+                roots += width
+            assert tiles[roots] == 0x16, divmod(i, width)
     print(f"PASS: {len(blocks)} collisions and elevations preserved, same routes, {trees} complete trees, "
           f"{len(definitions) - first} island-only compositions using original tiles and palettes")
     return ocean
