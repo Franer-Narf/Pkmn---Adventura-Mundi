@@ -1,21 +1,21 @@
 ## 6.3 — reproducción del rediseño en revisión
 
-Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo del diseño.
+Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo y ambas tablas de Rustboro, incluidas las transiciones.
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM | `c0ea9b793b28511eef331f226074aea2471443c174190bf3cbe7e5e5db6d1e50` |
-| ELF | `110d8ad328bf4164b27c3211dfb60792b6000da5afc93296ef5c12ecc5fce403` |
-| Mapa | `273ab5cb723697f924b602e514a6cc0ead1d24200e5294ee5d51b0f764f33675` |
+| ROM | `a12082e0cadf6e01e599eeb60d9a0dc317f3667ed07a116f171a78ef85885e4b` |
+| ELF | `dd6f551c5ceb0a8460889bf293b2b7894c2a504d834e86b1a5b37c88fcb81ec7` |
+| Mapa | `26b9a5b212290e5bf10e882da349ee7482dc6a157b371492b68ba4319cbb2b84` |
 
-ROM enlazada 23.157.356 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/redesign/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3-redesign/`.
+ROM enlazada 23.157.772 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/polish/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3-transiciones/`.
 
 Desde `game/`, para reproducir con la partida propia de 6.2:
 
 ```bash
 source /workspace/.adventura-tools/activate.sh
 export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
-work=.cache/phase6-3/redesign
+work=.cache/phase6-3/polish
 prior=.cache/phase6-2
 lua=test/overworld/lua
 mkdir -p "$work"
@@ -49,7 +49,7 @@ done
 
 La preparación propia de 6.2 tiene SHA-256 `67ce5759787ee442c95a3d865e9e6d8f24fc20f294cfae74a1a08f1fae606449`. Sus slots tienen contadores 4/5. Tras el nuevo guardado los contadores quedan 6/5 y ambos slots y checksums son válidos. La fixture histórica conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. El maestro conserva SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Los 32 extractos reproducen su contenido byte a byte y los 38 archivos de v3.3 coinciden en ambas copias. `AUDIT.md` identifica el resultado heredado del validador de eventos, reproducido con código 1 también en 6.2.
 
-El renderizador lee el layout, las dos capas de cada metatile y sus paletas originales. Usa el fotograma 3 de ambos bordes de agua y el 0 de flores, agua y cascada. El PNG completo de terreno sin actores ni clima mide 1.472 × 1.280 px. Las 17 imágenes de juego proceden del directorio `evidence/` del caso `PrivateIsland`, a 240 × 160 px. Se conservan fuera de Git.
+El renderizador lee el layout, las dos capas de cada metatile y sus paletas originales. Usa el fotograma 3 de ambos bordes de agua y el 0 de flores, agua y cascada. El PNG completo de terreno sin actores ni clima mide 1.472 × 1.280 px. El SHA-256 de `mapa.png` es `cea951e3c3c2eeb012c035faa6c3fca0b9f8debf6c3bbf979422a14a3c722b5a`. Las 21 imágenes de juego proceden del directorio `evidence/` del caso `PrivateIsland`, a 240 × 160 px. Se conservan fuera de Git.
 
 ## 6.2 — compilación y reproducción bancaria
 

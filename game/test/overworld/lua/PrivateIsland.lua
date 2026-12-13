@@ -160,7 +160,7 @@ local function travel(tx, ty)
       if not previous[nextCell] then
         local block = F.r16(map + nextCell*2)
         local tile = block & 1023
-        local falls = tile == 0xB9 or tile == 0xB3 or tile == 0xBB
+        local falls = tile == 0xB9 or tile == 0xB3 or tile == 0xBB or tile == 0xBC
         if block & 0xC00 == 0 and not falls and (block >> 12 == 1) == sailing
           and nextCell ~= index(45,69) then
           queue[#queue+1] = nextCell
@@ -258,7 +258,9 @@ local function explore()
   B.tap("Select",65)
   if not F.check("dismount and lower meadow",travel(47,56) and follower.visibleCount()==1) then return end
   F.shot("lower_meadow")
-  if not F.check("ascends first stairs and crosses the terrace",travel(47,52) and travel(40,45)) then return end
+  if not F.check("ascends first stairs",travel(47,52)) then return end
+  F.shot("steps_meadow")
+  if not F.check("crosses the terrace",travel(40,45)) then return end
   F.shot("terrace")
   if not F.check("uses the central staircase to the upper meadow",travel(45,43) and travel(45,38)
     and follower.visibleCount()==1) then return end
@@ -283,8 +285,9 @@ local function explore()
   F.shot("lake")
   if not F.check("Surf crosses inland pond",travel(56,46) and launch("Right") and travel(65,45)) then return end
   F.shot("lake_surf")
-  if not F.check("lands on the south bank and takes east steps",travel(68,47) and ashore("Down",68,48)
-    and travel(66,53) and follower.visibleCount()==1) then return end
+  if not F.check("lands on the south bank",travel(68,47) and ashore("Down",68,48)) then return end
+  F.shot("lake_shore")
+  if not F.check("takes east steps",travel(66,53) and follower.visibleCount()==1) then return end
   if not F.check("western steps lead up to the waterfall",travel(47,56) and travel(25,52) and travel(25,47)
     and travel(24,42)) then return end
   F.shot("falls_bank")
@@ -302,6 +305,7 @@ local function explore()
   if not F.check("leaves the stream on the eastern bank",travel(23,42) and ashore("Right",24,42)) then return end
   if not F.check("walks to western cove with the same follower",travel(25,53) and travel(36,65)
     and follower.visibleCount()==1) then return end
+  F.shot("cove")
   F.face("Down")
   F.w16(F.sb1()+S.SaveBlock1.registeredItem,709)
   B.tap("Select",20)
@@ -316,6 +320,8 @@ local function explore()
   if not F.check("cannot land on the northwest ridge",travel(18,19) and not waterStep("Right")
     and at(18,19) and surf() and follower.visibleCount()==0) then return end
   F.shot("mountain_forest")
+  if not F.check("follows the northwest turn of the outer ocean",travel(19,4) and surf()) then return end
+  F.shot("ocean_turn")
   if not F.check("north shore blocks access from sea",travel(45,5) and not waterStep("Down") and surf()) then return end
   F.shot("summit_from_sea")
   F.check("east coast to second cove",travel(86,38) and travel(84,55) and travel(54,67))
