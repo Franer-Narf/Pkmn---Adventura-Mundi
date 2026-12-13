@@ -11,15 +11,19 @@ from ValidateBorderTerrain import World, behaviour_values
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
+REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NAME = "PrivateIsland_Exterior"
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
 SECTION = "MAPSEC_PRIVATE_ISLAND"
 
 
+def snapshot(revision, file):
+    return subprocess.check_output(["git", "show", f"{revision}:game/{file}"], cwd=ROOT)
+
+
 def registries(file):
-    old = subprocess.check_output(["git", "show", f"{BASE}:game/{file}"], cwd=ROOT)
-    return json.loads(old), json.loads((ROOT / file).read_bytes())
+    return json.loads(snapshot(BASE, file)), json.loads((ROOT / file).read_bytes())
 
 
 def neighbors(cell):
@@ -39,21 +43,78 @@ def reachable(start, cells):
     return seen
 
 
+def check_transitions(world, layout, blocks):
+    """The visual pass cannot move a collision, change a route or retile another map."""
+    path = "data/tilesets/secondary/rustboro"
+    primary = (ROOT / "data/tilesets/primary/general/night_metatiles.bin").read_bytes()
+    secondary = (ROOT / path / "metatiles.bin").read_bytes()
+    attrs = (ROOT / path / "metatile_attributes.bin").read_bytes()
+    original = snapshot(BASE, f"{path}/metatiles.bin")
+    old_attrs = snapshot(BASE, f"{path}/metatile_attributes.bin")
+    assert secondary.startswith(original) and attrs.startswith(old_attrs)
+    assert len(secondary) == len(attrs) * 8 <= 512 * 16
+    # Ignore the horizontal and vertical flip bits only. Keep the original palette.
+    refs = {ref & ~0xC00 for ref, in struct.iter_unpack("<H", primary + original)}
+    assert all(ref & ~0xC00 in refs for ref, in struct.iter_unpack("<H", secondary[len(original):]))
+    first = (len(primary) + len(original)) // 16
+    definitions = list(struct.iter_unpack("<8H", primary + secondary))
+    assert set(range(first, len(definitions))) <= {b & 0x3FF for b in blocks}
+    for other in world.layouts.values():
+        if other["secondary_tileset"] == "gTileset_Rustboro" and other["id"] != LAYOUT:
+            assert all(b & 0x3FF < first for b in world.blocks(other)[2]), other["id"]
+
+    # Compare against the original 92x80 design, before the edge corrections.
+    prev = snapshot(REDESIGN, layout["blockdata_filepath"])
+    before = struct.unpack(f"<{len(blocks)}H", prev)
+    dark = set(definitions[0x171][:4])
+    light = set(definitions[0x170][:4])
+    ocean = set()
+    trees = 0
+    for i, (a, b) in enumerate(zip(before, blocks)):
+        cell = i % layout["width"], i // layout["width"]
+        assert (a ^ b) & 0xFC00 == 0, cell
+        if not b & 0xC00:
+            assert world.behaviour(layout, a) == world.behaviour(layout, b), cell
+        tile = b & 0x3FF
+        # Only one corner of a boundary cell can switch water tones. The pier
+        # can use the same graphic as deep water, but has a different behavior.
+        deep = (a & 0x3FF) == 0x171
+        parts = definitions[tile]
+        if deep or ((a & 0x3FF) == 0x170 and not any(parts[4:])):
+            assert not any(parts[4:]) and set(parts[:4]) <= dark | light, cell
+            assert sum(ref in (dark if deep else light) for ref in parts[:4]) >= 3, cell
+            if deep:
+                assert b & 0xC00 and world.behaviour(layout, a) == world.behaviour(layout, b), cell
+                ocean.add(cell)
+        if tile in (0x1D4, 0x1D5, 0x1D6, 0x1D7, 0x1E4, 0x1E5, 0x1E6, 0x1E7):
+            lower = tile >= 0x1E4
+            trees += not lower and tile % 2 == 0
+            base = (tile & ~1) - 16 * lower
+            top = i - (tile & 1) - layout["width"] * lower
+            assert top >= 0 and top % layout["width"] < layout["width"] - 1, cell
+            for dy in range(2):
+                for dx in range(2):
+                    assert blocks[top + dy * layout["width"] + dx] & 0x3FF == base + 16 * dy + dx, cell
+    assert trees == 113
+    print(f"PASS: {len(blocks)} collisions and elevations preserved, same routes, {trees} complete trees, "
+          f"{len(definitions) - first} island-only compositions using original tiles and palettes")
+    return ocean
+
+
 def check_terrain(world, layout, blocks):
     width, height = layout["width"], layout["height"]
     # src/fieldmap.c expands the layout by MAP_OFFSET_W and MAP_OFFSET_H.
     assert (width + 15) * (height + 14) <= 10240
     behavior = behaviour_values(str(ROOT))
-    land, water, falls, ocean = set(), set(), set(), set()
+    land, water, falls = set(), set(), set()
     heights = {}
+    ocean = check_transitions(world, layout, blocks)
     for index, block in enumerate(blocks):
         cell = x, y = index % width, index // width
         tile = block & 0x3FF
         if min(x, y, width - x - 1, height - y - 1) == 0:
             assert block == 0x1571, cell
         if block & 0xC00:
-            if tile == 0x171:
-                ocean.add(cell)
             continue
         elevation = heights[cell] = block >> 12
         terrain = world.behaviour(layout, block)

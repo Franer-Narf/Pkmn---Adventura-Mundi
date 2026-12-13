@@ -4,7 +4,7 @@
 |---|---|
 | 6.1 Contrato, representación y persistencia bancaria | Completada en alcance dirigido. RF-26 parcial y V32-P05 acreditado para almacenamiento, aritmética y conversión. |
 | 6.2 Banco desde PC, ingresos y retiradas | Completada en alcance dirigido. O-08 y V32-P05 acreditados. RF-26 parcial. |
-| 6.3 Diseño, ubicación y acceso a la isla | Reabierta para rediseño. Exterior 92 × 80 y retorno probados. Pendiente de aprobación visual. RF-11 y D-04 parciales. |
+| 6.3 Diseño, ubicación y acceso a la isla | Reabierta para rediseño. Exterior 92 × 80 con transiciones revisadas, navegación y retorno probados. Pendiente de aprobación visual. RF-11 y D-04 parciales. |
 | 6.4 Compra de la isla | Pendiente de autorización. |
 | 6.5 Compra y construcción instantánea del chalet | Pendiente de autorización. |
 | 6.6 Chalet amueblado de dos plantas | Pendiente de autorización. |

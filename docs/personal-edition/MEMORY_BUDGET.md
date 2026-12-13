@@ -2,20 +2,20 @@
 
 | Región | Usado (B) | Margen (B) | Δ vs. 6.2 Debian | Δ vs. Fase 0 Ubuntu |
 |---|---:|---:|---:|---:|
-| ROM enlazada | 23.157.356 | 10.397.076 | +14.988 | −176.412 |
+| ROM enlazada | 23.157.772 | 10.396.660 | +15.404 | −175.996 |
 | EWRAM | 239.484 | 22.660 | 0 | +16 |
 | IWRAM | 28.204 | 4.564 | 0 | −8 |
 
-El rediseño añade 12.160 B respecto a `dc4517d6`, exactamente la diferencia de blockdata. La anchura permite dos recorridos laterales, estanque y cascada, y la altura separa costa, terrazas, bosque y montaña. Con los márgenes de cámara, 96 × 80 ocuparía 10.434 celdas frente al tope de 10.240 de `sBackupMapData`. El mapa elegido de 92 × 80 utiliza (92 + 15) × (80 + 14) = 10.058 celdas, 20.116 B en el búfer existente de 20.480 B. Quedan 182 celdas, equivalentes a 364 B dentro del búfer.
+El rediseño añade 12.576 B respecto a `dc4517d6`. El blockdata creció en 12.160 B al ampliar el mapa. El retoque gráfico posterior a `33c4d6da` añade 416 B enlazados, con 368 B de definiciones, 46 B de atributos y 2 B netos de alineación. La anchura permite dos recorridos laterales, estanque y cascada, y la altura separa costa, terrazas, bosque y montaña. Con los márgenes de cámara, 96 × 80 ocuparía 10.434 celdas frente al tope de 10.240 de `sBackupMapData`. El mapa elegido de 92 × 80 utiliza (92 + 15) × (80 + 14) = 10.058 celdas, 20.116 B en el búfer existente de 20.480 B. Quedan 182 celdas, equivalentes a 364 B dentro del búfer.
 
-El archivo de cartucho mide 32 MiB. La comparación histórica cruza entornos y sus toolchains. Los símbolos enlazados sitúan el blockdata en 14.720 B, los bordes en 8 B, el layout en 28 B, la cabecera en 32 B con alineación, los eventos en 68 B y los scripts con texto en 79 B. El saldo del incremento enlazado incluye referencias de registro, sección, nombre y alineación. El mapa añade 0 B en tilesets, paletas o gráficos propios y 0 B persistentes. Márgenes sectoriales de SaveBlock1, SaveBlock2, SaveBlock3 y PC de 1.120, 76, 216 y 1.568 B.
+El archivo de cartucho mide 32 MiB. La comparación histórica cruza entornos y sus toolchains. Los símbolos enlazados sitúan el blockdata en 14.720 B, los bordes en 8 B, el layout en 28 B, la cabecera en 32 B con alineación, los eventos en 68 B y los scripts con texto en 79 B. El saldo del incremento enlazado incluye referencias de registro, sección, nombre y alineación. El mapa añade 0 B en píxeles, paletas o animaciones y 0 B persistentes. Márgenes sectoriales de SaveBlock1, SaveBlock2, SaveBlock3 y PC de 1.120, 76, 216 y 1.568 B.
 
 | Muestra de campo | Heap (B) | Sprites | OAM | Tiles OBJ | Paletas OBJ | Tiles BG referenciados | Tareas | Objetos de campo |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Muelle de día con rótulo | 12.288 | 35 | 22 | 154 | 5 | 42 | 5 | 4 |
-| Bosque diurno | 11.520 | 32 | 11 | 86 | 3 | 73 | 4 | 2 |
-| Pradera nocturna | 11.520 | 8 | 4 | 38 | 3 | 73 | 4 | 2 |
-| Surf | 11.520 | 27 | 21 | 78 | 4 | 49 | 4 | 2 |
+| Bosque diurno | 11.520 | 32 | 11 | 86 | 3 | 78 | 4 | 2 |
+| Pradera nocturna | 11.520 | 8 | 4 | 38 | 3 | 78 | 4 | 2 |
+| Surf | 11.520 | 27 | 21 | 78 | 4 | 46 | 4 | 2 |
 | Puerto continental después del regreso | 11.520 | 12 | 8 | 54 | 5 | 42 | 4 | 4 |
 
 Los tiles BG son referencias distintas de los mapas de pantalla del campo, incluidas las celdas que rodean la vista. Los sprites, tiles OBJ, paletas y objetos reflejan la escena completa. Estas muestras locales no establecen máximos dinámicos globales.

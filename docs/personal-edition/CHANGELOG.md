@@ -3,6 +3,7 @@
 - Ampliado el exterior de Hoenn de 40 × 32 a 92 × 80. La costa sur da paso a praderas, cinco escaleras, un curso de agua occidental con cascada, un estanque oriental y un bosque al pie de la montaña.
 - Conservados los identificadores, tilesets, actores y retorno a Calagua. Navegación costera limitada por agua oscura con colisión. Corregidos los metatiles que animaban espuma en arena seca durante la revisión.
 - Ampliados el análisis de conectividad y la prueba real de exploración y persistencia. Añadida la reproducción de la vista completa desde el mapa. Sin acceso continental de ida, compra, vivienda ni cambios de guardado.
+- Revisadas las transiciones de arena, césped, roca, caminos, agua y paredes con 23 combinaciones de piezas existentes. Verificadas las rutas contra el diseño previo y ampliada la revisión visual a 21 capturas de mGBA.
 
 ## 6.2 — banco desde el PC
 
