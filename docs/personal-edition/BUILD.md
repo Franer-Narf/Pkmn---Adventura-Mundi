@@ -1,6 +1,6 @@
-## 6.3 — reproducción del rediseño en revisión
+## 6.3 — reproducción del rediseño aprobado
 
-Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo y ambas tablas de Rustboro, incluidas las transiciones.
+Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. El cierre `adventura-6.3-redisenio-stable` conserva el contenido jugable aprobado de `d8f3288b`. Se cotejaron los tres hashes y la comprobación estática del mapa. La ejecución de mGBA se reutilizó por identidad de la ROM. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo y ambas tablas de Rustboro, incluidas las transiciones.
 
 | Artefacto | SHA-256 |
 |---|---|
