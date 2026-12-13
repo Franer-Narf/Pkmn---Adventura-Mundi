@@ -1,21 +1,21 @@
-## 6.3 — compilación y reproducción de Isla Privada
+## 6.3 — reproducción del rediseño en revisión
 
-Base `c24a178c3fcaec044f66c8a0f258a6d1506796db`, comprobada en `main`, `adventura-6.2-stable` y el remoto privado `adventura`. Los hashes iniciales de ROM, ELF y mapa coincidieron con 6.2. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. `make modern -j8` incremental, código 0. El primer enlace detectó la referencia al script aún sin incluir en `data/event_scripts.s`. El enlace final incorpora esa inclusión, con las advertencias heredadas de macros.
+Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo del diseño.
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM | `4832070af506535dabf69825515d3e06ef01dac9ba84de5ece14ac04704ed996` |
-| ELF | `089f8e426f8129e38ee3b619837d640b223639a1036aa4cfbbd67b4d42c21328` |
-| Mapa | `d465087be258eb27a1021d34418e0b3739b05d4b610742e188b2e2dee7bec2a6` |
+| ROM | `c0ea9b793b28511eef331f226074aea2471443c174190bf3cbe7e5e5db6d1e50` |
+| ELF | `110d8ad328bf4164b27c3211dfb60792b6000da5afc93296ef5c12ecc5fce403` |
+| Mapa | `273ab5cb723697f924b602e514a6cc0ead1d24200e5294ee5d51b0f764f33675` |
 
-ROM enlazada 23.145.196 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3/`.
+ROM enlazada 23.157.356 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/redesign/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3-redesign/`.
 
 Desde `game/`, para reproducir con la partida propia de 6.2:
 
 ```bash
 source /workspace/.adventura-tools/activate.sh
 export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
-work=.cache/phase6-3
+work=.cache/phase6-3/redesign
 prior=.cache/phase6-2
 lua=test/overworld/lua
 mkdir -p "$work"
@@ -28,18 +28,18 @@ python3 test/overworld/SavePatch.py --check -v
 python3 test/overworld/SavePatch.py --probe
 python3 tools/verify_arceus_exclusion.py
 python3 test/overworld/VerifyPrivateIsland.py
+python3 test/overworld/RenderPrivateIsland.py "$work/mapa.png"  # Pillow
 for check in ValidateScripts ValidateMetatileBounds ValidateBorderTerrain ValidateLandings ValidateRegionMap ValidateMapEvents; do
   python3 "test/overworld/$check.py"
   printf '%s exit=%s\n' "$check" "$?"
 done
-python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/v1"
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/v2"
 run_lua() {
-  python3 test/overworld/NativeRunner.py run --bundle "$work/v1" --out "$work/runs" --timeout 300 "$@"
+  python3 test/overworld/NativeRunner.py run --bundle "$work/v2" --out "$work/runs" --timeout 300 "$@"
 }
 run_lua "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.2.raw.sav" > "$work/island-final.log"
 run_lua --case-name PrivateIslandFerry --env PW_ISLAND_CASE=original-ferry "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.2.raw.sav" > "$work/ferry-final.log"
-run_lua --case-name Fly-global --env PW_FLY_CASE=global "$lua/AdventuraFlyDestinations.lua" > "$work/fly-global.log"
-grep -E 'VERDICT|case-result' "$work"/{island-final,ferry-final,fly-global}.log
+grep -E 'VERDICT|case-result' "$work"/{island-final,ferry-final}.log
 after="$(sed -n 's/^case-dir: //p' "$work/island-final.log")/emulator/Verify1.sav"
 for slot in 0 1; do
   python3 test/overworld/SavePatch.py --slot "$slot" "$work/own-6.2.raw.sav"
@@ -48,6 +48,8 @@ done
 ```
 
 La preparación propia de 6.2 tiene SHA-256 `67ce5759787ee442c95a3d865e9e6d8f24fc20f294cfae74a1a08f1fae606449`. Sus slots tienen contadores 4/5. Tras el nuevo guardado los contadores quedan 6/5 y ambos slots y checksums son válidos. La fixture histórica conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. El maestro conserva SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Los 32 extractos reproducen su contenido byte a byte y los 38 archivos de v3.3 coinciden en ambas copias. `AUDIT.md` identifica el resultado heredado del validador de eventos, reproducido con código 1 también en 6.2.
+
+El renderizador lee el layout, las dos capas de cada metatile y sus paletas originales. Usa el fotograma 3 de ambos bordes de agua y el 0 de flores, agua y cascada. El PNG completo de terreno sin actores ni clima mide 1.472 × 1.280 px. Las 17 imágenes de juego proceden del directorio `evidence/` del caso `PrivateIsland`, a 240 × 160 px. Se conservan fuera de Git.
 
 ## 6.2 — compilación y reproducción bancaria
 

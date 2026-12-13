@@ -1,8 +1,8 @@
-## 6.3 — exterior de Isla Privada
+## 6.3 — rediseño pendiente de aprobación visual
 
-- Añadido el exterior de Hoenn de 40 × 32 con muelle, playa, rocas, pradera y solar reservado para el chalet. Utiliza tilesets originales y conserva los identificadores anteriores.
-- Añadido el retorno desde la isla al atraque de Calagua con la animación original del ferri. La llegada jugable queda pendiente de la adquisición en 6.4.
-- Validados acompañante, bicicleta, campo, entorno, guardado y regreso. Documentado el emplazamiento y el punto de integración marítima.
+- Ampliado el exterior de Hoenn de 40 × 32 a 92 × 80. La costa sur da paso a praderas, cinco escaleras, un curso de agua occidental con cascada, un estanque oriental y un bosque al pie de la montaña.
+- Conservados los identificadores, tilesets, actores y retorno a Calagua. Navegación costera limitada por agua oscura con colisión. Corregidos los metatiles que animaban espuma en arena seca durante la revisión.
+- Ampliados el análisis de conectividad y la prueba real de exploración y persistencia. Añadida la reproducción de la vista completa desde el mapa. Sin acceso continental de ida, compra, vivienda ni cambios de guardado.
 
 ## 6.2 — banco desde el PC
 

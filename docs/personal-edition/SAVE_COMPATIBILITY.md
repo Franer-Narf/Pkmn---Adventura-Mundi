@@ -4,6 +4,8 @@ El mapa `0x6500` y el layout 1045 se añaden al final de sus registros. La nueva
 
 La copia de 6.2 cargó con dos slots válidos. Un ingreso instrumental a la isla permitió guardar y continuar con la posición del muelle, el acompañante, el equipo, las cajas, ambos saldos y el progreso regional. Inspección posterior de ambos slots con 14/14 sectores y checksums regionales coincidentes. El slot que contiene el mapa nuevo es un estado exclusivo de pruebas de 6.3. El guardado habitual del jugador sigue cargando los destinos existentes.
 
+El rediseño conserva esos identificadores. Se probó el muelle (45,68) desde una copia continental de 6.2. No reutilizar como fixture de entrada un guardado instrumental del antiguo muelle (19,26), ya que sus coordenadas pertenecen a la distribución anterior. Ninguna partida de progresión normal podía haberse guardado en la isla. No hay migración ni acceso de depuración en ROM.
+
 ## 6.2 — persistencia conjunta de efectivo y saldo
 
 Conserva v16/AMND, SaveBlock2 de 3.892 B, offset 0xF30 y margen 76 B. Sin cambios en los otros tamaños, `teams[3]`, los sectores o sus checksums. La cartera y la cuenta se escriben en la misma generación de 14 sectores. La prueba jugable crea dos slots válidos, el 4 con 0 de efectivo y 5.000 en el banco tras un ingreso, y el 5 con 5.000 de efectivo y 0 en el banco tras una retirada. Dañar únicamente la palabra bancaria más reciente recupera ambas cantidades del slot 4 sin reaplicar la transferencia. La compatibilidad comprobada es hacia adelante desde v16/AMND propio. La limitación de volver a ROM anteriores a 6.1 con la cuenta abierta sigue vigente.

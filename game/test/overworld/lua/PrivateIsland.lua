@@ -140,11 +140,79 @@ local function originalFerry()
     B.choose(0) and B.await(function() return arrived(port,harbor) end,"A",2200) and at(8,11))
 end
 
+-- Read the live collision grid to plan a walk. Every edge is driven by the D-pad.
+local function travel(tx, ty)
+  local layout = S.BackupMapLayout
+  local width = F.r32(S.gBackupMapLayout + layout.width)
+  local map = F.r32(S.gBackupMapLayout + layout.map)
+  local function index(x,y) return (y + layout.mapOffset)*width + x + layout.mapOffset end
+  local start = index(F.pos())
+  local goal = index(tx,ty)
+  local sailing = surf()
+  local directions = {{-width,"Up"},{width,"Down"},{1,"Right"},{-1,"Left"}}
+  local queue, previous, keys = {start}, {[start]=start}, {}
+  local head = 1
+  while head <= #queue and not previous[goal] do
+    local current = queue[head]
+    head = head + 1
+    for _, step in ipairs(directions) do
+      local nextCell = current + step[1]
+      if not previous[nextCell] then
+        local block = F.r16(map + nextCell*2)
+        local tile = block & 1023
+        local falls = tile == 0xB9 or tile == 0xB3 or tile == 0xBB
+        if block & 0xC00 == 0 and not falls and (block >> 12 == 1) == sailing
+          and nextCell ~= index(45,69) then
+          queue[#queue+1] = nextCell
+          previous[nextCell], keys[nextCell] = current, step[2]
+        end
+      end
+    end
+  end
+  if not previous[goal] then
+    F.L(string.format("No path to (%d,%d) from (%d,%d)",tx,ty,F.pos()))
+    return false
+  end
+  local path = {}
+  while goal ~= start do
+    path[#path+1] = keys[goal]
+    goal = previous[goal]
+  end
+  for i = #path,1,-1 do
+    if not waterStep(path[i]) or surf() ~= sailing then
+      F.L(string.format("Blocked %s towards (%d,%d) at (%d,%d)",path[i],tx,ty,F.pos()))
+      F.shot("route_stopped")
+      return false
+    end
+  end
+  F.idle(24)
+  return at(tx,ty) and arrived(island,0)
+end
+
+local function launch(direction)
+  F.face(direction)
+  B.tap("A")
+  return B.await(function()return surf() and B.unlocked()end,"A",1200)
+    and follower.visibleCount()==0
+end
+
+local function ashore(direction, x, y)
+  waterStep(direction)
+  return B.await(function() return at(x,y) and not surf() and B.unlocked() end)
+end
+
+local function identities()
+  local ids = {}
+  for i=0,5 do ids[i+1] = bytes(S.gParties+i*S.Pokemon.size,8) end
+  return table.concat(ids)
+end
+
 local function explore()
   if not F.check("the 6.2 save loads in Oldale with its real wallet and open bank", arrived(2,2)
     and B.amounts(5000,0) and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16) then return end
   F.check("original follower is chosen in slot 5",F.r8(F.sb2()+S.SaveBlock2.followerSlot)==5)
   F.check("fixture has Lapras, Mach Bike and Old Rod", giveLapras() and give(707) and give(709))
+  flag(0x956,true) -- Hoenn Waterfall
   flag(0x953,true)  -- Hoenn Surf permission in an otherwise local save.
   flag(0xDD6,false)
   flag(0xA4A,false)
@@ -153,7 +221,8 @@ local function explore()
   F.w8(F.sb2()+S.SaveBlock2.currentRegion,3)
   B.put(7123,543210987)
   clock(10)
-  local team=bytes(S.gParties,6*S.Pokemon.size)
+  local originalIds = identities()
+  local team
   local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)
   local region=bytes(F.sb3()+S.SaveBlock3.regionalTravel,168)
   local function protected()
@@ -161,13 +230,13 @@ local function explore()
       and bytes(F.sb3()+S.SaveBlock3.regionalTravel,168)==region
       and F.r8(F.sb2()+S.SaveBlock2.followerSlot)==5 and B.amounts(7123,543210987)
       and F.r8(S.gCurrentRegion)==3 and F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3
-      and F.r16(voyage())==2 and not flag(0xDD6) and not flag(0xA4A) and flag(0x953)
+      and F.r16(voyage())==2 and not flag(0xDD6) and not flag(0xA4A) and flag(0x953) and flag(0x956)
   end
 
   F.check("starts from the continental Hoenn harbor",B.warp(port,harbor,8,11))
   local heal=bytes(F.sb1()+S.SaveBlock1.lastHealLocation,8)
-  if not F.check("instrumented arrival on the new Hoenn dock, layout 1045",B.warp(island,0,19,26)
-    and at(19,26) and F.r16(S.gMapHeader+S.MapHeader.mapLayoutId)==1045
+  if not F.check("instrumented arrival on the new Hoenn dock, layout 1045",B.warp(island,0,45,68)
+    and at(45,68) and F.r16(S.gMapHeader+S.MapHeader.mapLayoutId)==1045
     and F.r16(S.gMapHeader+S.MapHeader.regionMapSectionId)==267 and F.r8(S.gCurrentRegion)==3) then return end
   F.shot("day_dock")
   reportResources("day dock")
@@ -175,68 +244,95 @@ local function explore()
   F.idle(17)
   F.check("original sea animations change the loaded BG tile data",
     bytes(0x06000000+432*32,30*32)~=firstWater)
-  F.check("walks to beach and grass from the dock",F.route({{19,23},{19,17},{20,16},{20,13}},"meadow"))
+  F.check("camera buffer fits the original map allocation",
+    F.r32(S.gBackupMapLayout+S.BackupMapLayout.width)==107 and F.r32(S.gBackupMapLayout+S.BackupMapLayout.height)==94)
+  if not F.check("walks to the south beach",travel(45,63)) then return end
+  F.shot("south_beach")
   F.check("chosen companion follows on real movements",follower.visibleCount()==1 and follower.turnToFollower())
   local line, nick = follower.talk()
   F.check("A talks to the chosen Pikachu with controls restored",line and nick:upper()=="PIKACHU" and B.unlocked(),tostring(nick))
-  F.check("walks into the clear northern residential site",F.route({{20,9}},"site"))
-  F.shot("day_meadow")
+  F.w16(F.sb1()+S.SaveBlock1.registeredItem,707)
+  B.tap("Select",65)
+  F.check("mounts the bicycle and hides the follower",F.r8(S.gPlayerAvatar)&6~=0 and follower.visibleCount()==0)
+  F.check("the bike moves across the beach",waterStep("Up"))
+  B.tap("Select",65)
+  if not F.check("dismount and lower meadow",travel(47,56) and follower.visibleCount()==1) then return end
+  F.shot("lower_meadow")
+  if not F.check("ascends first stairs and crosses the terrace",travel(47,52) and travel(40,45)) then return end
+  F.shot("terrace")
+  if not F.check("uses the central staircase to the upper meadow",travel(45,43) and travel(45,38)
+    and follower.visibleCount()==1) then return end
+  F.shot("upper_meadow")
+  F.check("climbs to the chalet site",travel(48,31) and follower.visibleCount()==1)
+  F.shot("site")
+  F.check("forest blocks further ascent",travel(45,25) and not waterStep("Up") and at(45,25))
+  F.shot("forest")
+  reportResources("forest")
   local dayPalette=bytes(S.gPlttBufferFaded,192)
   clock(21); F.idle(360)
   F.check("night changes outdoor palette and preserves the map weather",
     F.r8(S.gTimeOfDay)==3 and bytes(S.gPlttBufferFaded,192)~=dayPalette and F.r8(F.sb1()+0x2E)==F.r8(S.gWeather+0x210))
   local nightPalette = bytes(S.gPlttBufferFaded,192)
-  F.shot("night_meadow")
+  F.shot("night_forest")
   reportResources("night meadow")
-  clock(30);F.idle(360)
-  F.check("night returns to natural daylight",bytes(S.gPlttBufferFaded,192)~=nightPalette and F.r8(S.gTimeOfDay)==1)
-  F.check("west rock garden is reachable",F.route({{20,16},{11,16},{11,13}},"rocks"))
-  F.face("Left"); B.tap("Left",45)
-  F.check("a rock blocks the adjacent boulder tile",at(11,13))
-  F.shot("rock_garden")
+  clock(30); F.idle(360)
+  F.check("night returns to daylight",bytes(S.gPlttBufferFaded,192)~=nightPalette and F.r8(S.gTimeOfDay)==1)
 
-  F.check("mounts the original bicycle and hides the follower", (function()
-    F.w16(F.sb1()+S.SaveBlock1.registeredItem,707)
-    B.tap("Select",65)
-    return F.r8(S.gPlayerAvatar)&6~=0 and follower.visibleCount()==0
-  end)())
-  F.check("the bicycle actually crosses the rock garden path",waterStep("Down"))
-  B.tap("Select",65)
-  F.step("Down"); F.idle(40)
-  F.check("dismount restores the same visible choice",follower.visibleCount()==1 and F.r8(F.sb2()+S.SaveBlock2.followerSlot)==5)
-
-  if not F.check("reaches the east beach with its sandy shoreline",
-    F.route({{11,21},{18,21},{18,23},{32,23}},"east_beach")) then return end
-  F.shot("day_beach")
-  F.face("Right")
+  if not F.check("descends east stairs to lake with one companion",
+    travel(62,36) and travel(62,40) and follower.visibleCount()==1) then return end
+  F.shot("lake")
+  if not F.check("Surf crosses inland pond",travel(56,46) and launch("Right") and travel(65,45)) then return end
+  F.shot("lake_surf")
+  if not F.check("lands on the south bank and takes east steps",travel(68,47) and ashore("Down",68,48)
+    and travel(66,53) and follower.visibleCount()==1) then return end
+  if not F.check("western steps lead up to the waterfall",travel(47,56) and travel(25,52) and travel(25,47)
+    and travel(24,42)) then return end
+  F.shot("falls_bank")
+  if not F.check("navigates the stream to the falls",launch("Left") and travel(20,40)) then return end
+  F.shot("falls")
+  F.face("Up")
+  B.tap("A")
+  if not F.check("Waterfall climbs to upper basin", B.await(function()
+    return surf() and at(20,35) and B.unlocked()
+  end,"A",1500)) then return end
+  F.shot("waterfall_top")
+  F.check("upper pool blocks mountain access",travel(20,30) and not waterStep("Up") and surf())
+  F.check("descends Waterfall",travel(20,35) and waterStep("Down")
+    and B.await(function()return at(20,40) and surf() and B.unlocked()end,nil,600))
+  if not F.check("leaves the stream on the eastern bank",travel(23,42) and ashore("Right",24,42)) then return end
+  if not F.check("walks to western cove with the same follower",travel(25,53) and travel(36,65)
+    and follower.visibleCount()==1) then return end
+  F.face("Down")
   F.w16(F.sb1()+S.SaveBlock1.registeredItem,709)
   B.tap("Select",20)
   F.check("original fishing starts on the beach",B.await(function()return F.taskLive(S.Task_Fishing)end))
   F.check("fishing clears without encounters",B.await(B.unlocked,"A",1800) and arrived(island,0))
-  F.face("Right")
-  B.tap("A")
-  if not F.check("Surf mounts across the beach edge with Lapras",B.await(function()return surf() and B.unlocked()end,"A",1000)) then return end
-  F.check("surfing hides the selected land companion", follower.visibleCount()==0)
+  if not F.check("Surf out from the beach, companion hidden",launch("Down") and travel(32,69)) then return end
   reportResources("water")
-  F.shot("day_surf")
-  F.check("takes the open channel around the beach rock",waterStep("Right") and waterStep("Up"))
-  for _ = 1, 12 do if not waterStep("Right") then break end end
-  F.check("water collar blocks the player inside the map",at(38,22) and arrived(island,0) and surf(),
-    string.format("at (%d,%d)",F.pos()))
-  for _ = 1, 12 do if not surf() or not waterStep("Left") then break end end
-  F.check("returns to sand with an ordinary Surf dismount",not surf() and at(33,22))
-  F.step("Left");F.idle(50)
-  F.check("Surf dismount restores one companion",follower.visibleCount()==1)
-
-  if not F.check("walks back to the dock without an automatic warp",F.route({{32,23},{19,23},{19,26}},"dock_return")) then return end
-  F.check("instrumental arrival is saved and continues on the dock",B.saveContinue() and arrived(island,0) and at(19,26))
+  F.shot("south_surf")
+  F.check("west coast to dark ocean",travel(8,55) and travel(5,38) and travel(2,38))
+  F.check("outside ocean rejects Surf movement",not waterStep("Left") and at(2,38) and surf())
+  F.shot("ocean_boundary")
+  if not F.check("cannot land on the northwest ridge",travel(18,19) and not waterStep("Right")
+    and at(18,19) and surf() and follower.visibleCount()==0) then return end
+  F.shot("mountain_forest")
+  if not F.check("north shore blocks access from sea",travel(45,5) and not waterStep("Down") and surf()) then return end
+  F.shot("summit_from_sea")
+  F.check("east coast to second cove",travel(86,38) and travel(84,55) and travel(54,67))
+  if not F.check("lands away from the original embarkation",ashore("Up",54,66) and travel(47,65)
+    and follower.visibleCount()==1) then return end
+  if not F.check("walks back to the dock",travel(45,68)) then return end
+  F.check("party identities survive walking and field moves",identities()==originalIds)
+  -- Walking can legitimately increase friendship. Compare full records from here.
+  team=bytes(S.gParties,6*S.Pokemon.size)
+  F.check("instrumental arrival is saved and continues on the dock",B.saveContinue() and arrived(island,0) and at(45,68))
   F.check("Continue preserves team, bank, regional progress and original respawn",protected()
     and bytes(F.sb1()+S.SaveBlock1.lastHealLocation,8)==heal)
   F.face("Down")
   if not F.check("return sailor prompts before boarding",B.await(yesNo,"A")) then return end
   F.idle(8)
   B.tap("B")
-  F.check("canceling the return does not consume any state",B.await(B.unlocked) and at(19,26) and protected())
+  F.check("canceling the return does not consume any state",B.await(B.unlocked) and at(45,68) and protected())
   F.face("Down")
   local returning = B.await(yesNo,"A")
   F.idle(8)

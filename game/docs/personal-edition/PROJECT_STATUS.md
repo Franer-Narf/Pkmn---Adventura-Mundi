@@ -1,10 +1,10 @@
-## 6.3 — exterior de Isla Privada completado en alcance dirigido
+## 6.3 — rediseño de Isla Privada en revisión visual
 
-Base `adventura-6.2-stable`, commit `c24a178c3fcaec044f66c8a0f258a6d1506796db`. Isla de Hoenn de 40 × 32 metatiles, con muelle, playa, rocas, pradera y espacio para el chalet. La llegada se preparó en el emulador. El regreso jugable desde el muelle conserva el guardado y utiliza el ferri y el atraque originales de Ciudad Calagua. La conexión de ida queda prevista para la compra autorizada en 6.4.
+Base de referencia `adventura-6.2-stable` (`c24a178c3fcaec044f66c8a0f258a6d1506796db`). Al reabrir la tarea, `main` y la etiqueta ya publicada `adventura-6.3-stable` coincidían con el remoto privado `adventura` en `dc4517d608c1ced1203a00ed3800c31b926db866`. Esa versión conserva el exterior anterior de 40 × 32 y su evidencia. El nuevo checkpoint local `adventura-6.3-redesign-WIP` conserva la integración y sustituye la distribución.
 
-Build incremental, `PrivateIsland` 36/36, `PrivateIslandFerry` 10/10 y `Fly-global` 62/62 sobre el candidato final. ABI 56/56, constantes 26/26, dos slots de 14 sectores válidos y exclusión de Arceus 18/18. ROM enlazada 23.145.196 B, EWRAM 239.484 B e IWRAM 28.204 B. Capturas revisables en `/workspace/shared/Adventura-6.3/` en el entorno de trabajo.
+Isla Privada pertenece a Hoenn. Su exterior de 92 × 80 incluye cinco escaleras, un solar elevado de 13 × 8, bosque, montaña inaccesible, estanque, cascada occidental y costa navegable. Llegada instrumental y regreso real a Calagua. En la compilación incremental se verificaron `PrivateIsland` 49/49, `PrivateIslandFerry` 10/10, ABI 56/56, constantes 26/26, ambos slots y exclusión de Arceus 18/18. ROM enlazada 23.157.356 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
-Punto estable `adventura-6.3-stable`. RF-11 acredita el exterior, el retorno y la preparación del enlace marítimo. D-04 sigue parcialmente resuelta hasta definir las dimensiones y la distribución de la parcela independiente. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas. 6.4 requiere autorización expresa.
+**Reanudación.** Revisar el mapa y 17 capturas en `/workspace/shared/Adventura-6.3-redesign/`. Esperar aprobación visual expresa y acordar un nombre estable distinto para conservar la etiqueta anterior antes de cerrar y publicar. Si se piden ajustes, editar el mismo layout y repetir las pruebas afectadas. RF-11 y D-04 son parciales. La compra, el acceso normal y la parcela siguen pendientes. No se inició 6.4. Continúan pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y clasificación de 42 suites heredadas.
 
 ## 6.2 — banco desde PC completado en alcance dirigido
 
