@@ -267,6 +267,12 @@ local function explore()
   F.shot("upper_meadow")
   F.check("climbs to the chalet site",travel(48,31) and follower.visibleCount()==1)
   F.shot("site")
+  if not F.check("the west foothill remains bounded by the woodland",travel(34,25)
+    and not waterStep("Up") and at(34,25)) then return end
+  F.shot("west_foothill")
+  if not F.check("the east foothill remains bounded by the woodland",travel(62,25)
+    and not waterStep("Up") and at(62,25)) then return end
+  F.shot("east_foothill")
   F.check("forest blocks further ascent",travel(45,25) and not waterStep("Up") and at(45,25))
   F.shot("forest")
   reportResources("forest")

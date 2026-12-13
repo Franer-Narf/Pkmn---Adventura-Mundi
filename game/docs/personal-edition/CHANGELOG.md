@@ -5,6 +5,7 @@
 - Ampliados el análisis de conectividad y la prueba real de exploración y persistencia. Añadida la reproducción de la vista completa desde el mapa. Sin acceso continental de ida, compra, vivienda ni cambios de guardado.
 - Revisadas las transiciones de arena, césped, roca, caminos, agua y paredes con 23 combinaciones de piezas existentes. Verificadas las rutas contra el diseño previo y ampliada la revisión visual a 21 capturas de mGBA.
 - Completadas las copas con sus bases y sombras. Ajustados los remates de roca y escaleras, las paredes y la espuma de Cascada y las uniones de la playa con las costas laterales. El mapa y las capturas quedan en revisión visual.
+- Recompuesto el pie de monte con grupos de árboles, arbustos, rocas pequeñas y remates de pared. Las 302 casillas modificadas pertenecen a la barrera existente.
 
 ## 6.2 — banco desde el PC
 

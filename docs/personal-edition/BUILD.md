@@ -4,18 +4,18 @@ Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. Debian 13.7 de
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM | `ab43dc0340a99a322c3408a57a8ad20d48f070d1bab00dd2eabb3ec24f3f28b4` |
-| ELF | `863d42ccf19bfcc410ee149988eb8d367e79fc9aa2a0ca720d80a28f05fd2de6` |
+| ROM | `c7ff6ff1c18a9aad9b859face5212e34a3c177daf7c920ef85e17ea9f98617f3` |
+| ELF | `c499d6d462e1dd891bf6515a67fc60ffcb3ded1320261f02359d3f6546539d83` |
 | Mapa | `eae4a6e856d88c86752803fa3ff4edd3680331dd9a3a292872cf2137c38ee9e2` |
 
-ROM enlazada 23.157.876 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/final/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3-revision-grafica/`.
+ROM enlazada 23.157.876 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/foothills/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3-piedemonte/`.
 
 Desde `game/`, para reproducir con la partida propia de 6.2:
 
 ```bash
 source /workspace/.adventura-tools/activate.sh
 export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
-work=.cache/phase6-3/final
+work=.cache/phase6-3/foothills
 prior=.cache/phase6-2
 lua=test/overworld/lua
 mkdir -p "$work"
@@ -38,8 +38,7 @@ run_lua() {
   python3 test/overworld/NativeRunner.py run --bundle "$work/v3" --out "$work/runs" --timeout 300 "$@"
 }
 run_lua "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.2.raw.sav" > "$work/island-final.log"
-run_lua --case-name PrivateIslandFerry --env PW_ISLAND_CASE=original-ferry "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.2.raw.sav" > "$work/ferry-final.log"
-grep -E 'VERDICT|case-result' "$work"/{island-final,ferry-final}.log
+rg 'VERDICT|case-result' "$work/island-final.log"
 after="$(sed -n 's/^case-dir: //p' "$work/island-final.log")/emulator/Verify1.sav"
 for slot in 0 1; do
   python3 test/overworld/SavePatch.py --slot "$slot" "$work/own-6.2.raw.sav"
@@ -49,7 +48,7 @@ done
 
 La preparación propia de 6.2 tiene SHA-256 `67ce5759787ee442c95a3d865e9e6d8f24fc20f294cfae74a1a08f1fae606449`. Sus slots tienen contadores 4/5. Tras el nuevo guardado los contadores quedan 6/5 y ambos slots y checksums son válidos. La fixture histórica conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. El maestro conserva SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Los 32 extractos reproducen su contenido byte a byte y los 38 archivos de v3.3 coinciden en ambas copias. `AUDIT.md` identifica el resultado heredado del validador de eventos, reproducido con código 1 también en 6.2.
 
-El renderizador lee el layout, las dos capas de cada metatile y sus paletas originales. Usa el fotograma 3 de ambos bordes de agua y el 0 de flores, agua y cascada. El PNG completo de terreno sin actores ni clima mide 1.472 × 1.280 px. El SHA-256 de `mapa.png` es `1610733563ea606faf467b7179fb48a631f8fd99637fd001eed882190d7f52c1`. Las 23 imágenes de juego proceden del directorio `evidence/` del caso `PrivateIsland`, a 240 × 160 px. Se conservan fuera de Git.
+El renderizador lee el layout, las dos capas de cada metatile y sus paletas originales. Usa el fotograma 3 de ambos bordes de agua y el 0 de flores, agua y cascada. El PNG completo de terreno sin actores ni clima mide 1.472 × 1.280 px. El SHA-256 de `mapa.png` es `fb1084fa1a43ebb82a1f3f44af414ba1a266c3e5ebcbb0d66813733176810d54`. Las 25 imágenes de juego proceden del directorio `evidence/` del caso `PrivateIsland`, a 240 × 160 px. Se conservan fuera de Git.
 
 ## 6.2 — compilación y reproducción bancaria
 

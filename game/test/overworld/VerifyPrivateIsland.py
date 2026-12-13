@@ -12,7 +12,6 @@ from ValidateBorderTerrain import World, behaviour_values
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
-TRANSITIONS = "a180920d64a34c05e789ecc3099fc95d887638e4"
 NAME = "PrivateIsland_Exterior"
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
@@ -96,14 +95,20 @@ def check_transitions(world, layout, blocks):
             for dy in range(2):
                 for dx in range(2):
                     assert blocks[top + dy * layout["width"] + dx] & 0x3FF == base + 16 * dy + dx, cell
-    assert trees == 113
-    polished = struct.unpack(f"<{len(blocks)}H", snapshot(TRANSITIONS, layout["blockdata_filepath"]))
+    assert trees == 72
+    # The foothill pass only retiled existing blocked cells in the woodland.
+    # This also protects the pond, coastal water, stairs and residential site.
     width = layout["width"]
+    previous_art = snapshot("5cb74bb666fdfa78ef37d19cccb7f84529d4c5b7", layout["blockdata_filepath"])
+    previous_blocks = struct.unpack(f"<{len(blocks)}H", previous_art)
     tiles = [block & 0x3FF for block in blocks]
     assert not {0x135, 0xCE}.intersection(tiles)  # Canopy pieces without their tree bases.
-    assert tiles.count(0xE) == tiles.count(0x16) == 43
+    assert tiles.count(0xE) == tiles.count(0x16) == 50
     for i, tile in enumerate(tiles):
-        assert (blocks[i] ^ polished[i]) & 0xFC00 == 0, divmod(i, width)
+        if blocks[i] != previous_blocks[i]:
+            y, x = divmod(i, width)
+            assert 18 <= x <= 76 and 17 <= y <= 26, (x, y)
+            assert blocks[i] & 0xC00 and (blocks[i] ^ previous_blocks[i]) & 0xFC00 == 0, (x, y)
         if tile == 0xE:
             roots = i + width
             if tiles[roots] == 0xC6:
