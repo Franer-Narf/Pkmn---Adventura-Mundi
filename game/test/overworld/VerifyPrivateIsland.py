@@ -12,7 +12,8 @@ from ValidateBorderTerrain import World, behaviour_values
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
-REVIEW_V3 = "ef688d0dc987e4f00238a8230c38b1774d008b43"
+NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
+DECORATIVE_CAVE = 0x383
 NAME = "PrivateIsland_Exterior"
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
@@ -51,8 +52,10 @@ def check_transitions(world, layout, blocks):
     secondary = (ROOT / path / "metatiles.bin").read_bytes()
     attrs = (ROOT / path / "metatile_attributes.bin").read_bytes()
     original = snapshot(BASE, f"{path}/metatiles.bin")
-    assert secondary == snapshot(REVIEW_V3, f"{path}/metatiles.bin")
-    assert attrs == snapshot(REVIEW_V3, f"{path}/metatile_attributes.bin")
+    previous_secondary = snapshot(NORTH_STRIP, f"{path}/metatiles.bin")
+    previous_attrs = snapshot(NORTH_STRIP, f"{path}/metatile_attributes.bin")
+    assert secondary.startswith(previous_secondary) and len(secondary) == len(previous_secondary) + 16
+    assert attrs == previous_attrs + b"\0\0"
     assert len(secondary) == len(attrs) * 8 <= 512 * 16
     # Ignore the horizontal and vertical flip bits only. Keep the original palette.
     refs = {ref & ~0xC00 for ref, in struct.iter_unpack("<H", primary + original)}
@@ -96,12 +99,18 @@ def check_transitions(world, layout, blocks):
             for dy in range(2):
                 for dx in range(2):
                     assert blocks[top + dy * layout["width"] + dx] & 0x3FF == base + 16 * dy + dx, cell
-    assert trees == 68
-    # Compare against v3 to guard the new, land-only north strip, in addition
-    # to the original 92 x 80 layout comparison above.
+    assert trees == 70
+    # The mixed tree row and decorative cave are the only map changes here.
     width = layout["width"]
-    previous_art = snapshot(REVIEW_V3, layout["blockdata_filepath"])
+    previous_art = snapshot(NORTH_STRIP, layout["blockdata_filepath"])
     previous_blocks = struct.unpack(f"<{len(blocks)}H", previous_art)
+    blue_row = {(x, 25) for x in range(34, 50)}
+    cave = blocks[21 * width + 31]
+    assert cave & 0x3FF == DECORATIVE_CAVE and cave & 0xC00
+    assert blocks[20 * width + 31] & 0x3FF == 0x64
+    assert definitions[DECORATIVE_CAVE] == definitions[0xA7]
+    assert world.behaviour(layout, cave) == behaviour_values(str(ROOT))["MB_NORMAL"]
+    assert all(blocks[y * width + x] & 0x3FF == 0x375 for x, y in blue_row)
     tiles = [block & 0x3FF for block in blocks]
     assert not {0x135, 0xCE}.intersection(tiles)
     assert tiles.count(0xE) == tiles.count(0x16) == 37
@@ -109,8 +118,8 @@ def check_transitions(world, layout, blocks):
         current, previous = blocks[i], previous_blocks[i]
         if current != previous:
             y, x = divmod(i, width)
-            assert 17 <= x <= 76 and 16 <= y <= 26, (x, y)
-            assert previous >> 12 > 1 and previous & 0xC00, (x, y)
+            assert 17 <= x <= 76 and 20 <= y <= 26, (x, y)
+            assert previous >> 12 > 1 and (previous & 0xC00 or (x, y) in blue_row), (x, y)
             assert (current ^ previous) & 0xFC00 == 0, (x, y)
         if tile == 0xE:
             roots = i + width

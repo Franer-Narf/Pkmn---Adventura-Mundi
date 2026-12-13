@@ -8,6 +8,7 @@
 - Recompuesto el pie de monte con grupos de árboles, arbustos, rocas pequeñas y remates de pared. Las 302 casillas modificadas pertenecen a la barrera existente.
 - Corregidos los nueve montículos marcados y dos repeticiones. Continúan los frentes y las bases en los sectores de montaña y detalles A–D. Recuperados ocho árboles grandes en el pie de monte.
 - Rehecha la franja norte como una masa rocosa continua y un bosque al pie, separados por terreno verde. Los bloques de colisión, la costa y el resto de recorridos se conservan.
+- Aplicada la tercera propuesta anotada. Se añadió una cueva decorativa y quedaron dos hileras, de árboles grandes y compactos, con las colisiones previas.
 
 ## 6.2 — banco desde el PC
 
