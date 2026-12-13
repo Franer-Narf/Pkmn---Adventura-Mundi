@@ -258,7 +258,9 @@ local function explore()
   B.tap("Select",65)
   if not F.check("dismount and lower meadow",travel(47,56) and follower.visibleCount()==1) then return end
   F.shot("lower_meadow")
-  if not F.check("ascends first stairs",travel(47,52)) then return end
+  if not F.check("walks alongside the two low outcrops",travel(40,57) and travel(55,57)) then return end
+  F.shot("rock_south")
+  if not F.check("ascends first stairs",travel(47,56) and travel(47,52)) then return end
   F.shot("steps_meadow")
   if not F.check("crosses the terrace",travel(40,45)) then return end
   F.shot("terrace")
@@ -285,6 +287,12 @@ local function explore()
   reportResources("night meadow")
   clock(30); F.idle(360)
   F.check("night returns to daylight",bytes(S.gPlttBufferFaded,192)~=nightPalette and F.r8(S.gTimeOfDay)==1)
+  if not F.check("walks to the west outcrop beside the pool",travel(32,34)) then return end
+  F.shot("rock_west")
+  if not F.check("walks past the central outcrop",travel(51,35)) then return end
+  F.shot("rock_center")
+  if not F.check("walks along the eastern terrace outcrop",travel(65,33)) then return end
+  F.shot("rock_east")
 
   if not F.check("descends east stairs to lake with one companion",
     travel(62,36) and travel(62,40) and follower.visibleCount()==1) then return end
@@ -293,6 +301,8 @@ local function explore()
   F.shot("lake_surf")
   if not F.check("lands on the south bank",travel(68,47) and ashore("Down",68,48)) then return end
   F.shot("lake_shore")
+  if not F.check("reaches the rocky bank east of the pond",travel(73,44)) then return end
+  F.shot("rock_pond")
   if not F.check("takes east steps",travel(66,53) and follower.visibleCount()==1) then return end
   if not F.check("western steps lead up to the waterfall",travel(47,56) and travel(25,52) and travel(25,47)
     and travel(24,42)) then return end

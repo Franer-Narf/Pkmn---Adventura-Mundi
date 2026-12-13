@@ -6,6 +6,7 @@
 - Revisadas las transiciones de arena, césped, roca, caminos, agua y paredes con 23 combinaciones de piezas existentes. Verificadas las rutas contra el diseño previo y ampliada la revisión visual a 21 capturas de mGBA.
 - Completadas las copas con sus bases y sombras. Ajustados los remates de roca y escaleras, las paredes y la espuma de Cascada y las uniones de la playa con las costas laterales. El mapa y las capturas quedan en revisión visual.
 - Recompuesto el pie de monte con grupos de árboles, arbustos, rocas pequeñas y remates de pared. Las 302 casillas modificadas pertenecen a la barrera existente.
+- Corregidos los nueve montículos marcados y dos repeticiones. Continúan los frentes y las bases en los sectores de montaña y detalles A–D. Recuperados ocho árboles grandes en el pie de monte.
 
 ## 6.2 — banco desde el PC
 
