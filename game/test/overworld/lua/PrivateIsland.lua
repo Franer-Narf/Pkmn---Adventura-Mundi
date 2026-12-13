@@ -314,7 +314,9 @@ local function explore()
   if not F.check("Surf out from the beach, companion hidden",launch("Down") and travel(32,69)) then return end
   reportResources("water")
   F.shot("south_surf")
-  F.check("west coast to dark ocean",travel(8,55) and travel(5,38) and travel(2,38))
+  if not F.check("surfs to the west beach and its junction with the rocky shore",travel(8,51)) then return end
+  F.shot("west_beach_foam")
+  F.check("west coast to dark ocean",travel(5,38) and travel(2,38))
   F.check("outside ocean rejects Surf movement",not waterStep("Left") and at(2,38) and surf())
   F.shot("ocean_boundary")
   if not F.check("cannot land on the northwest ridge",travel(18,19) and not waterStep("Right")
@@ -324,7 +326,9 @@ local function explore()
   F.shot("ocean_turn")
   if not F.check("north shore blocks access from sea",travel(45,5) and not waterStep("Down") and surf()) then return end
   F.shot("summit_from_sea")
-  F.check("east coast to second cove",travel(86,38) and travel(84,55) and travel(54,67))
+  if not F.check("surfs past the east transition from rock to sand",travel(84,49)) then return end
+  F.shot("east_beach_foam")
+  F.check("east coast to second cove",travel(84,55) and travel(54,67))
   if not F.check("lands away from the original embarkation",ashore("Up",54,66) and travel(47,65)
     and follower.visibleCount()==1) then return end
   if not F.check("walks back to the dock",travel(45,68)) then return end
