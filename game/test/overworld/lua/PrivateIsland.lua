@@ -117,8 +117,8 @@ local function originalFerry()
   B.tap("A",85)
   local menu = B.await(ferryMenu,"A",1800)
   if not menu then F.shot("ferry_menu_missing") end
-  if not F.check("post-League regular board has only Slateport, Frontier and Exit",
-    menu and F.r8(S.sMenu+S.Menu.maxCursorPos)==2,
+  if not F.check("post-League board has Slateport, Frontier, purchase service and Exit",
+    menu and F.r8(S.sMenu+S.Menu.maxCursorPos)==3,
     string.format("menu=%s last row=%d result=%d pos=(%d,%d)",tostring(menu),
       F.r8(S.sMenu+S.Menu.maxCursorPos),F.r16(S.gSpecialVar_Result),F.pos())) then return end
   B.tap("B")
@@ -129,7 +129,7 @@ local function originalFerry()
   flag(0x1AE,true) -- repeat visit menu; no story presentation required
   F.face("Up")
   if not F.check("the existing Eon Ticket adds Southern Island to that same board",
-    B.await(ferryMenu,"A",1800) and F.r8(S.sMenu+S.Menu.maxCursorPos)==3) then return end
+    B.await(ferryMenu,"A",1800) and F.r8(S.sMenu+S.Menu.maxCursorPos)==4) then return end
   if not F.check("original ferry sails to Southern Island with the authentic script",
     B.choose(2) and B.await(function()return arrived(26,9)end,"A",2200) and at(13,22)) then return end
   F.face("Down")
@@ -138,6 +138,26 @@ local function originalFerry()
   F.idle(8)
   F.check("event-island return still uses Lilycove's original berth",
     B.choose(0) and B.await(function() return arrived(port,harbor) end,"A",2200) and at(8,11))
+
+  for _, ticket in ipairs({{729,0x9C8,0x1DB},{730,0x9BD,0x1AF},{731,0x9BE,0x1B0}}) do
+    give(ticket[1])
+    flag(ticket[2],true)
+    flag(ticket[3],true)
+  end
+  F.face("Up")
+  local scrolling = B.await(function() return F.taskLive(S.ScrollableMultichoice_ProcessInput) end,"A",1800)
+  F.check("the full eight-row manifest scrolls in the original order with purchase before Exit",
+    scrolling and bytes(S.sLilycoveSSTidalSelections,8) == string.char(0,1,2,3,4,5,7,6))
+  F.check("the scrolling manifest cancels without boarding", B.await(B.unlocked,"B") and arrived(port,harbor))
+
+  flag(0x1AE,false)
+  flag(0x1DB,false)
+  F.face("Up")
+  local presentation = B.await(ferryMenu,"A",1800)
+  F.check("the original first-time ticket presentation offers only the two new destinations and Exit",
+    presentation and F.r8(S.sMenu+S.Menu.maxCursorPos)==2
+    and bytes(S.sLilycoveSSTidalSelections,3)==string.char(2,3,6))
+  F.check("ticket presentation can still be cancelled", B.await(B.unlocked,"B",1800) and arrived(port,harbor))
 end
 
 -- Read the live collision grid to plan a walk. Every edge is driven by the D-pad.

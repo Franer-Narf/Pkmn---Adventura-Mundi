@@ -270,6 +270,7 @@ WANT = [
     # BaobaMatchCall.lua reads the PokeNav Match Call list and waits for a call to end.
     "gPokenavResources", "CB2_HandleMatchCallInput",
     "Task_CallYesOrNoCallback", "Task_HandleYesNoInput", "Task_HandleMultichoiceInput",
+    "ScrollableMultichoice_ProcessInput", "sLilycoveSSTidalSelections",
     # InputSpamStress confirms Dig's "Escape from here?" before its mash.
     "Task_HandleFieldMoveExitAreaYesNoInput",
     "Task_HandleDaycareLevelMenuInput",

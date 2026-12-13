@@ -1,3 +1,15 @@
+## 6.4 — compra, embarque y persistencia de Isla Privada
+
+| Evidencia | Resultado y cobertura |
+|---|---|
+| `test/private_island.c` | 2/2 grupos, diez parametrizaciones. Liga incluso con propiedad preexistente, cuenta cerrada e inválida, saldo a una unidad del precio, saldo exacto, una unidad de excedente y saldo máximo. Rechazo íntegro, segundo intento sin cobro y cartera intacta. |
+| `PrivateIslandPurchase` / `PrivateIslandExact` | 20/20 cada una. Desde la partida propia de 6.2, servicio real sin billete, cancelación, cotización con saldo de hasta nueve cifras, revalidación ante saldo cambiado, compra confirmada, embarque separado, acompañante, partida guardada antes y después, regreso y repetición gratuita. |
+| `PrivateIslandFresh` / `PrivateIslandRecovery` | 2/2 y 4/4. Nueva partida sin cuenta ni propiedad. Continue restaura la generación anterior al dañar el slot reciente y permite cancelar la nueva cotización. |
+| `PrivateIslandFerry` | 14/14. Viaje y regreso originales de Isla del Sur, tablero de ocho filas y su cancelación, primera presentación de varios tickets en su ruta original. |
+| Estática y ABI | `ValidateScripts.py` código 0, mapa aprobado y única llegada autorizada, constantes 26/26, ABI 56/56, slots 14/14 antes del daño, checksums regionales coincidentes y Arceus 18/18. |
+
+Las 60 aserciones Lua finales tienen `VERDICT`, `case-result` y código 0. La posición inicial, Liga, estado del barco, tickets y saldos de partida se preparan en copias desechables. La compra, el embarque, el desplazamiento, la vuelta y Save/Continue se ejecutan por el flujo de juego. Se reutilizan las 61/61 comprobaciones de `PrivateIsland` para el exterior, Surf, Cascada, las cinco escaleras, el acompañante, el reloj y el retorno, dado que sus datos y rutinas siguen intactos. Se conservaron las evidencias del banco y la Carta regional de entregas anteriores. Las campañas completas, `SecretBaseTerrains`, la suite general y los máximos dinámicos globales siguen pendientes.
+
 ## 6.3 — mapa, ferri y persistencia de Isla Privada
 
 | Evidencia sobre el rediseño aprobado | Resultado y cobertura |

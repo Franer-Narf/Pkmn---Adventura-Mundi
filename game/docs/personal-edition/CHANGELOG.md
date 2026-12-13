@@ -1,3 +1,9 @@
+## 6.4 — adquisición y acceso de Isla Privada
+
+- Integrada la compra por 50.000.000 ₽ en el puerto de Ciudad Calagua, después de la Liga de Hoenn y con confirmación bancaria explícita.
+- Registrada la propiedad mediante una bandera persistente dentro de v16/AMND. La transacción conserva la cartera. El guardado ordinario y la recuperación conservan juntos el pago y la propiedad.
+- Añadido el ferri gratuito de ida para propietarios. Se conservan el regreso a Calagua, los billetes y destinos originales y el mapa exterior aprobado.
+
 ## 6.3 — rediseño aprobado de Isla Privada
 
 - Ampliado el exterior de Hoenn de 40 × 32 a 92 × 80. La costa sur da paso a praderas, cinco escaleras, un curso de agua occidental con cascada, un estanque oriental y un bosque al pie de la montaña.

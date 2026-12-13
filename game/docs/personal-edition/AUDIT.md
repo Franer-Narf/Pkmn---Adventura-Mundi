@@ -1,3 +1,13 @@
+## 6.4 — RF-11, adquisición y acceso de Isla Privada
+
+**Transacción.** `PrivateIsland_TryPurchase` revalida la Liga de Hoenn, la ausencia de propiedad, el estado de la cuenta y la capacidad de débito. `Bank_Debit` vuelve a comprobar la operación. Tras el débito, `FlagSet` actualiza la propiedad en la misma llamada síncrona. La confirmación previa es del jugador. La cotización usa `Bank_GetAccount` y `Bank_FormatBalance`. El efectivo y las reglas bancarias conservan sus rutas.
+
+**Bandera existente.** `FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED` ocupa el bit 0 del byte 443 de `SaveBlock1.flags` (0x174F de SaveBlock1). El valor 0xDD8 estaba identificado como libre. Se revisaron sus referencias directas y las asignaciones del banco regional, el borrado inicial de SaveBlock1 y los rangos de reinicio temporal y diario. El bit pertenece al banco persistente común fuera de esos rangos y del almacenamiento de equipos regionales. La partida propia de 6.2 y la nueva comienzan con el bit apagado. El débito y el bit se escriben conjuntamente al guardar por la vía ordinaria.
+
+**Rutas.** El tablero regular conserva los códigos originales 0–6 y añade el servicio 7. El mismo listado alimenta la ventana corta y la desplazable de hasta ocho destinos. Las ramas de primera presentación mantienen sus códigos y filtros. Tras validar propiedad y Liga, la rama residencial reutiliza `PlayBoarding` y su warp exclusivo a (45,68). La escritura de `VAR_FERRY_DEPARTURE` se mantiene en las ramas originales. Calagua y la isla conservan el contexto Hoenn y el retorno existente. La sección de la isla sigue excluida de destinos de Vuelo y Teletransporte.
+
+`VerifyPrivateIsland.py` verifica la única entrada por ferri con guardia, el retorno, la conectividad y la igualdad del mapa, el borde y el blockdata con el rediseño aprobado. Los tilesets y los registros de mapas permanecen intactos. `TEST_PLAN.md` identifica la cobertura real y la reutilizada. RF-11 acredita compra y acceso. El chalet y la parcela quedan pendientes.
+
 ## 6.3 — RF-11, V32-05, O-07 y D-04 en alcance dirigido
 
 **Mapa e identificadores.** `MAP_PRIVATE_ISLAND_EXTERIOR` ocupa el grupo 101, índice 0 (`0x6500`). `LAYOUT_PRIVATE_ISLAND_EXTERIOR` es 1045. `MAPSEC_PRIVATE_ISLAND` es 267, detrás de `MAPSEC_NONE` (266), con ancho y alto cero en la carta. Se conservan los números anteriores de mapa, layout y sección. El generador declara el antiguo centinela en su posición explícita. `GetMapName` reconoce la sección nueva para el rótulo en el campo. Los límites de la carta y del selector conservan sus comprobaciones.

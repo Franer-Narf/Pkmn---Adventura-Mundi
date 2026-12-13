@@ -1,3 +1,13 @@
+## 6.4 — compra y acceso a Isla Privada completados en alcance dirigido
+
+Base `e6a1442e59d5a55c9ddb63f0b1e878b77f645737`, `main` y `adventura-6.3-redisenio-stable` cotejados con el remoto privado `adventura`. La etiqueta histórica `adventura-6.3-stable` permanece en `dc4517d6`.
+
+Tras la Liga de Hoenn, el tablero regular del puerto de Ciudad Calagua ofrece comprar Isla Privada por 50.000.000 ₽ desde el banco. Al confirmar, el débito exacto y el registro de propiedad se completan juntos sin tocar el efectivo. La opción pasa a ofrecer viajes gratuitos al muelle de la isla en (45,68). El marinero insular regresa al puerto en (8,11). El exterior aprobado y su navegación conservan sus datos.
+
+Comprobadas 2/2 pruebas C con diez parametrizaciones y 60/60 aserciones Lua sobre la ROM final. Incluyen partidas nuevas y de 6.2, cancelación, saldo insuficiente, pago exacto, embarque, retorno y repetición, Save/Continue y recuperación anterior con saldo y propiedad coherentes. ABI 56/56, constantes 26/26, ambos slots y checksums, Arceus excluido 18/18. Reutilizadas las 61/61 comprobaciones de exploración de 6.3. La ROM enlazada ocupa 23.159.124 B, EWRAM 239.484 B e IWRAM 28.204 B.
+
+Referencia estable `adventura-6.4-stable`. RF-11 acredita adquisición y acceso. D-04 sigue parcial por la futura parcela. El chalet queda pendiente y 6.5 requiere autorización expresa. Continúan pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y clasificación de 42 suites heredadas.
+
 ## 6.3 — rediseño de Isla Privada completado
 
 Base de referencia `adventura-6.2-stable` (`c24a178c3fcaec044f66c8a0f258a6d1506796db`). Al reabrir la tarea, `main` y la etiqueta ya publicada `adventura-6.3-stable` coincidían con el remoto privado `adventura` en `dc4517d608c1ced1203a00ed3800c31b926db866`. Esa versión conserva el exterior anterior de 40 × 32 y su evidencia. El checkpoint local `adventura-6.3-redesign-WIP` conserva la integración y sustituye la distribución. Sobre él, `adventura-6.3-transiciones-WIP` corrige las uniones de terreno y conserva las 7.360 colisiones y elevaciones. La etiqueta local `adventura-6.3-revision-grafica-WIP` registra el acabado sobre ese checkpoint. Corrige el relieve, completa los árboles pequeños y remata la cascada y las orillas. Sobre ese punto, `adventura-6.3-piedemonte-WIP` recompone el contacto entre el bosque y las paredes de la montaña en 302 casillas bloqueadas. El checkpoint local `adventura-6.3-revision-v3-WIP` incorpora las anotaciones del documento v3 sobre los volúmenes de roca y el arbolado. El apartado 2 señala nueve montículos. Se corrigieron también las dos repeticiones del mismo montaje, los tres sectores de montaña y las incidencias A–D. La indicación posterior sustituye esa mezcla de roca y árboles en la banda marcada por una pared rocosa sobre un bosque separado. El cambio queda en `adventura-6.3-franja-norte-WIP`. Sobre ese WIP se aplicó la elección de la tercera propuesta y sus marcas con la etiqueta `adventura-6.3-fila-mixta-WIP`. El frente de roca incorpora una cueva decorativa, la línea amarilla lleva árboles grandes y la azul, compactos. Se conserva la rejilla de colisiones.
@@ -6,7 +16,7 @@ Isla Privada pertenece a Hoenn. Su exterior de 92 × 80 incluye cinco escaleras,
 
 **Cierre.** Aprobación visual expresa del 13 de diciembre de 2026 sobre `d8f3288b`. La etiqueta `adventura-6.3-redisenio-stable` identifica el exterior aprobado. La etiqueta histórica `adventura-6.3-stable` conserva el exterior de 40 × 32. El cierre es documental y reutiliza la ROM validada de la fila mixta. El mapa y las capturas se conservan en `/workspace/shared/Adventura-6.3-fila-mixta/`.
 
-RF-11 y D-04 quedan parciales. La compra, el acceso normal y la parcela siguen pendientes. 6.4 requiere autorización expresa. Continúan pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y clasificación de 42 suites heredadas.
+En el cierre de 6.3, RF-11 y D-04 quedaban parciales. La compra y el acceso normal correspondían a 6.4. Continúan pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y clasificación de 42 suites heredadas.
 
 ## 6.2 — banco desde PC completado en alcance dirigido
 
