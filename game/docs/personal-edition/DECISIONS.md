@@ -4,7 +4,7 @@ Isla Privada es una isla exterior de Hoenn. Su conexión residencial parte del p
 
 El usuario sustituye la distribución anterior por un enclave amplio, montañoso y de carácter mítico. La playa meridional conduce a praderas elevadas entre formaciones rocosas. Un bosque septentrional protege la montaña inaccesible. Surf permite explorar la costa, el estanque y el curso de agua con Cascada. Los límites marítimos utilizan agua exterior oscura con colisión local, sin cinturón perimetral de rocas. Se conservan las comprobaciones normales de especie, forma y medalla.
 
-D-04 queda parcialmente resuelta. La propuesta de 92 × 80 reserva un solar de 13 × 8 y mantiene el muelle al sur. El diseño visual concreto requiere aprobación expresa. La parcela trasera será un mapa independiente conectado por la puerta trasera del chalet. Sus dimensiones, distribución y coordenadas se decidirán en la subtarea correspondiente. Se conservan las bases secretas originales. Los destinos residenciales de Vuelo y Teletransporte corresponden a su futura integración.
+D-04 queda parcialmente resuelta. La propuesta de 92 × 80 reserva un solar de 13 × 8 y mantiene el muelle al sur. El usuario aprobó expresamente el exterior el 13 de diciembre de 2026 sobre la revisión `d8f3288b`, con la cueva decorativa y las hileras de árboles grandes y compactos al norte. La parcela trasera será un mapa independiente conectado por la puerta trasera del chalet. Sus dimensiones, distribución y coordenadas se decidirán en la subtarea correspondiente. Se conservan las bases secretas originales. Los destinos residenciales de Vuelo y Teletransporte corresponden a su futura integración.
 
 ## 6.2 — acceso bancario desde el menú personal
 
