@@ -4,18 +4,18 @@ Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. Debian 13.7 de
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM | `1e3e84b1453fa428c69083c0a662fb69469f53e55330bbc757d4ed99a03c9e19` |
-| ELF | `f1db9b1e74e1e64353a8458de789f177abe03e2cef2f2c9812e8c0e341b5662f` |
-| Mapa | `ccf78e951a59d209367cb6fa8d572b4fb1f04da328e70bd2038b87382c3b9825` |
+| ROM | `293a31aab7a24be534b38da8bc64e20b827f4136e21d1743c3ef1f7d36e2fdc3` |
+| ELF | `6d114f16b780a6896d880d0a17c20c160e5ea282dcc56b28ba7607684cb35e45` |
+| Mapa | `1b9bd809d4791c8e9034641dc4b1a3093f97ad5c64065ce3924420ff229bd465` |
 
-ROM enlazada 23.158.020 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/norte/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3-franja-norte/`.
+ROM enlazada 23.158.036 B y archivo de cartucho 33.554.432 B. EWRAM 239.484 B, IWRAM 28.204 B. `MEMORY_BUDGET.md` desglosa márgenes, componentes y muestras. Los logs, las partidas instrumentales y los paquetes se conservan en `game/.cache/phase6-3/fila-mixta/`. Las imágenes revisables están también en `/workspace/shared/Adventura-6.3-fila-mixta/`.
 
 Desde `game/`, para reproducir con la partida propia de 6.2:
 
 ```bash
 source /workspace/.adventura-tools/activate.sh
 export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
-work=.cache/phase6-3/norte
+work=.cache/phase6-3/fila-mixta
 prior=.cache/phase6-2
 lua=test/overworld/lua
 mkdir -p "$work"
@@ -48,7 +48,7 @@ done
 
 La preparación propia de 6.2 tiene SHA-256 `67ce5759787ee442c95a3d865e9e6d8f24fc20f294cfae74a1a08f1fae606449`. Sus slots tienen contadores 4/5. Tras el nuevo guardado los contadores quedan 6/5 y ambos slots y checksums son válidos. La fixture histórica conserva SHA-256 `aac96ac15b830ceea6e7d17a05f356643d7f66e201b76a70398b03eb901261ea`. El maestro conserva SHA-256 `42bffe81515ae80fa2512b630140f9872a18a7b6ff7992a433825cde49a9a4a0`. Los 32 extractos reproducen su contenido byte a byte y los 38 archivos de v3.3 coinciden en ambas copias. `AUDIT.md` identifica el resultado heredado del validador de eventos, reproducido con código 1 también en 6.2.
 
-El renderizador lee el layout, las dos capas de cada metatile y sus paletas originales. Usa el fotograma 3 de ambos bordes de agua y el 0 de flores, agua y cascada. El PNG completo de terreno sin actores ni clima mide 1.472 × 1.280 px. El SHA-256 de `mapa.png` es `40d13a4319ff768a6512a951ddbe9724773d62927806e3b0f372c64e00c758ab`. Las 30 imágenes de juego proceden del directorio `evidence/` del caso `PrivateIsland`, a 240 × 160 px. Se conservan fuera de Git.
+El renderizador lee el layout, las dos capas de cada metatile y sus paletas originales. Usa el fotograma 3 de ambos bordes de agua y el 0 de flores, agua y cascada. El PNG completo de terreno sin actores ni clima mide 1.472 × 1.280 px. El SHA-256 de `mapa.png` es `b0ef3a96870de81c49dbcff245bd47c1731a904a0c4a04ef665e3743474ff471`. Las 30 imágenes de juego proceden del directorio `evidence/` del caso `PrivateIsland`, a 240 × 160 px. Se conservan fuera de Git.
 
 ## 6.2 — compilación y reproducción bancaria
 
