@@ -12,7 +12,7 @@ from ValidateBorderTerrain import World, behaviour_values
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
-FOOTHILLS = "af3a5b75d7d723533d5219d781fe6fc2782cbab4"
+REVIEW_V3 = "ef688d0dc987e4f00238a8230c38b1774d008b43"
 NAME = "PrivateIsland_Exterior"
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
@@ -51,8 +51,8 @@ def check_transitions(world, layout, blocks):
     secondary = (ROOT / path / "metatiles.bin").read_bytes()
     attrs = (ROOT / path / "metatile_attributes.bin").read_bytes()
     original = snapshot(BASE, f"{path}/metatiles.bin")
-    assert secondary.startswith(snapshot(FOOTHILLS, f"{path}/metatiles.bin"))
-    assert attrs.startswith(snapshot(FOOTHILLS, f"{path}/metatile_attributes.bin"))
+    assert secondary == snapshot(REVIEW_V3, f"{path}/metatiles.bin")
+    assert attrs == snapshot(REVIEW_V3, f"{path}/metatile_attributes.bin")
     assert len(secondary) == len(attrs) * 8 <= 512 * 16
     # Ignore the horizontal and vertical flip bits only. Keep the original palette.
     refs = {ref & ~0xC00 for ref, in struct.iter_unpack("<H", primary + original)}
@@ -96,31 +96,22 @@ def check_transitions(world, layout, blocks):
             for dy in range(2):
                 for dx in range(2):
                     assert blocks[top + dy * layout["width"] + dx] & 0x3FF == base + 16 * dy + dx, cell
-    assert trees == 80
-    # Compare with the last visual checkpoint as well as the first 92 x 80 map.
-    # Only the northern relief and the footprints of the eleven outcrops change.
+    assert trees == 68
+    # Compare against v3 to guard the new, land-only north strip, in addition
+    # to the original 92 x 80 layout comparison above.
     width = layout["width"]
-    previous_art = snapshot(FOOTHILLS, layout["blockdata_filepath"])
+    previous_art = snapshot(REVIEW_V3, layout["blockdata_filepath"])
     previous_blocks = struct.unpack(f"<{len(blocks)}H", previous_art)
-    rock_bounds = (
-        (11, 25, 16, 30), (24, 30, 28, 34), (29, 40, 35, 46),
-        (54, 33, 58, 37), (68, 30, 73, 35), (74, 24, 79, 30),
-        (74, 41, 78, 45), (34, 55, 38, 58), (57, 54, 62, 57),
-        (12, 33, 15, 36), (17, 53, 20, 56),
-    )
     tiles = [block & 0x3FF for block in blocks]
     assert not {0x135, 0xCE}.intersection(tiles)
-    assert tiles.count(0xE) == tiles.count(0x16) == 50
+    assert tiles.count(0xE) == tiles.count(0x16) == 37
     for i, tile in enumerate(tiles):
         current, previous = blocks[i], previous_blocks[i]
         if current != previous:
             y, x = divmod(i, width)
-            assert 18 <= x <= 73 and 12 <= y <= 26 or any(
-                x1 <= x <= x2 and y1 <= y <= y2 for x1, y1, x2, y2 in rock_bounds
-            ), (x, y)
+            assert 17 <= x <= 76 and 16 <= y <= 26, (x, y)
+            assert previous >> 12 > 1 and previous & 0xC00, (x, y)
             assert (current ^ previous) & 0xFC00 == 0, (x, y)
-            if not current & 0xC00:
-                assert world.behaviour(layout, current) == world.behaviour(layout, previous), (x, y)
         if tile == 0xE:
             roots = i + width
             if tiles[roots] == 0xC6:

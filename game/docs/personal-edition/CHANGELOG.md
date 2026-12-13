@@ -7,6 +7,7 @@
 - Completadas las copas con sus bases y sombras. Ajustados los remates de roca y escaleras, las paredes y la espuma de Cascada y las uniones de la playa con las costas laterales. El mapa y las capturas quedan en revisión visual.
 - Recompuesto el pie de monte con grupos de árboles, arbustos, rocas pequeñas y remates de pared. Las 302 casillas modificadas pertenecen a la barrera existente.
 - Corregidos los nueve montículos marcados y dos repeticiones. Continúan los frentes y las bases en los sectores de montaña y detalles A–D. Recuperados ocho árboles grandes en el pie de monte.
+- Rehecha la franja norte como una masa rocosa continua y un bosque al pie, separados por terreno verde. Los bloques de colisión, la costa y el resto de recorridos se conservan.
 
 ## 6.2 — banco desde el PC
 
