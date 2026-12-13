@@ -1,14 +1,25 @@
 ## 6.3 — mapa, ferri y persistencia de Isla Privada
 
-| Evidencia sobre el candidato final | Resultado y cobertura |
+| Evidencia sobre el rediseño en revisión | Resultado y cobertura |
 |---|---|
 | `VerifyPrivateIsland.py` | Numeración 6.2 conservada, colisiones y dimensiones, sitios alcanzables, ausencia de referencia de entrada, destino de Vuelo, encuentro y punto de cura. |
-| `PrivateIsland` | 36/36. Carga real de 6.2, llegada instrumental, caminata, interacción con Pikachu, bicicleta, apariencia diurna y nocturna, agua animada, Surf y límites, pesca, Save/Continue, cancelación, animación de retorno y atraque en Calagua. |
+| `PrivateIsland` | 49/49. Carga real de 6.2, llegada instrumental, caminata, interacción con Pikachu, bicicleta, apariencia diurna y nocturna, agua animada, cinco escaleras, bosque, Surf en el estanque, el arroyo y toda la costa, ascenso y descenso por Cascada, límites oceánicos y montaña, pesca, Save/Continue, cancelación, animación de retorno y atraque en Calagua. |
 | `PrivateIslandFerry` | 10/10. Embarque denegado antes de la Liga. Tablero original con sus destinos ordinarios y cancelación. Viaje y regreso reales a Isla del Sur con el Ticket Eón preparado en copia desechable. |
-| `Fly-global` | 62/62. Selector, destinos, animaciones, guardado y viaje entre regiones por los transportes existentes. |
+| `Fly-global` | 62/62 reutilizadas de dc4517d6. El rediseño no cambia las secciones, los scripts del puerto ni el selector. Selector, destinos, animaciones, guardado y viaje entre regiones por los transportes existentes. |
 | Guardado y exclusión | `SavePatch.py --check -v` 26/26, `--probe` 56/56, 14/14 sectores por slot, checksums regionales coincidentes y Arceus 18/18. |
 
-Las tres ejecuciones Lua comprobaron `VERDICT`, `case-result` y código 0. Se conserva la evidencia de 6.2 de ingresos, retiradas y recuperación monetaria, porque sus rutas de banco y guardado son las mismas. La prueba nueva compara la cartera, el banco, el equipo, el PC, la elección del acompañante y los datos regionales al continuar y regresar. También comprueba que la isla ignora un registro anterior de embarque a una isla legendaria. Se reutilizan las pruebas independientes de clima, ciclos largos, habilidades, encuentros y Teletransporte de entregas anteriores. Las capturas son de escenas del candidato. La llegada y los permisos de prueba se prepararon mediante el emulador. El movimiento, las interacciones, el cambio de medio, el guardado y los regresos se ejecutan por sus rutas de juego.
+Las dos ejecuciones Lua nuevas comprobaron `VERDICT`, `case-result` y código 0. Se conserva la evidencia de 6.2 de ingresos, retiradas y recuperación monetaria, porque sus rutas de banco y guardado son las mismas. La prueba nueva compara la cartera, el banco, el equipo, el PC, la elección del acompañante y los datos regionales al continuar y regresar. También comprueba que la isla ignora un registro anterior de embarque a una isla legendaria. Se reutilizan las pruebas independientes de clima, ciclos largos, habilidades, encuentros y Teletransporte de entregas anteriores. Las capturas son de escenas del candidato. La entrada, Lapras, medallas, objetos, valores del reloj y saldos de prueba se prepararon en el emulador. Se conservaron los 543.210.987 ₽ bancarios y 7.123 ₽ de efectivo al guardar, continuar y volver al puerto. La comprobación de identidad antes y después del recorrido permite las variaciones normales de amistad por pasos. La comparación completa del equipo empieza al volver al muelle. El movimiento, las interacciones, el cambio de medio, el guardado y los regresos se ejecutan por sus rutas de juego.
+
+**Cobertura de conectividad.** El recorrido estático parte del muelle y alcanza 1.547 casillas terrestres tras descontar al marinero. Se verifican las cinco escaleras, las elevaciones compatibles y el solar libre. El análisis separa los 12 bloques de Cascada del resto del agua y cuenta casillas de frontera y puntos de tierra adyacentes aptos por elevación y colisión.
+
+| Zona | Agua navegable | Frontera | Casillas de tierra adyacentes |
+|---|---:|---:|---:|
+| Costa | 2.277 | 580 | 89 |
+| Estanque oriental | 84 | 41 | 37 |
+| Arroyo | 38 | 26 | 10 |
+| Poza superior | 32 | 20 | 0, salida por Cascada |
+
+La prueba Lua planifica sobre la cuadrícula cargada y ejecuta los pasos mediante cruceta. Comprueba en juego puntos representativos de la frontera y varios desembarcos. El censo completo es estático. El acompañante vuelve a seguir al jugador tras cambiar de medio. Se registraron objetos, paletas, tareas, tiles, sprites y OAM en el muelle, el bosque, la noche, Surf y Calagua.
 
 Se compararon los validadores de eventos y carta con sus salidas sobre 6.2. Los comprobadores de metatiles, terreno de bordes y scripts superaron la ejecución, con los avisos o excepciones ya inventariados. `ValidateLandings` informó el caso conocido de Ruta 26. Las meteorologías extremas, las campañas completas, `SecretBaseTerrains`, la suite general de combate, los máximos dinámicos globales y las suites heredadas sin clasificar conservan sus pendientes.
 

@@ -13576,8 +13576,8 @@
     {
       "id": "LAYOUT_PRIVATE_ISLAND_EXTERIOR",
       "name": "PrivateIsland_Exterior_Layout",
-      "width": 40,
-      "height": 32,
+      "width": 92,
+      "height": 80,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_GeneralNight",

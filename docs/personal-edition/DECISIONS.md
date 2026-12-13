@@ -2,7 +2,9 @@
 
 Isla Privada es una isla exterior de Hoenn. Su conexión residencial parte del puerto de Ciudad Calagua y abre tras la Liga de Hoenn y la adquisición legítima prevista en 6.4. La adquisición y el viaje son independientes de la autorización internacional de Abedul y del umbral de Pokédex. La primera llegada ordinaria será por ferri. Se conserva el retorno directo a Calagua y la implantación de una propiedad única según V32-05 y O-07.
 
-D-04 acredita un exterior de 40 × 32, el muelle al sur y el solar de 8 × 6 al norte. La parcela trasera será un mapa independiente conectado por la puerta trasera del chalet. Sus dimensiones, distribución y coordenadas se decidirán en la subtarea correspondiente. Se conservan las bases secretas originales. Los destinos residenciales de Vuelo y Teletransporte corresponden a su futura integración.
+El usuario sustituye la distribución anterior por un enclave amplio, montañoso y de carácter mítico. La playa meridional conduce a praderas elevadas entre formaciones rocosas. Un bosque septentrional protege la montaña inaccesible. Surf permite explorar la costa, el estanque y el curso de agua con Cascada. Los límites marítimos utilizan agua exterior oscura con colisión local, sin cinturón perimetral de rocas. Se conservan las comprobaciones normales de especie, forma y medalla.
+
+D-04 queda parcialmente resuelta. La propuesta de 92 × 80 reserva un solar de 13 × 8 y mantiene el muelle al sur. El diseño visual concreto requiere aprobación expresa. La parcela trasera será un mapa independiente conectado por la puerta trasera del chalet. Sus dimensiones, distribución y coordenadas se decidirán en la subtarea correspondiente. Se conservan las bases secretas originales. Los destinos residenciales de Vuelo y Teletransporte corresponden a su futura integración.
 
 ## 6.2 — acceso bancario desde el menú personal
 
@@ -161,7 +163,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-01 | Resuelta en 3.1: naturaleza Seria. |
 | D-02 | Cerrada por O-03: dificultad única 85–115 % del máximo; sin otros modos ni modificadores especiales. |
 | D-03 | Resuelta en 4.5. Obtención inicial, carga persistente y solicitudes temporales. Las Ligas conservan sus secuencias. Los jefes accesibles en el campo usan sus apariciones originales según la auditoría RF-17. |
-| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; exterior, muelle y solar acreditados en 6.3. Dimensiones y punto exacto de conexión de la parcela pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
+| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; exterior, muelle y solar probados en 6.3, a la espera de aprobación visual del rediseño. Dimensiones y punto exacto de conexión de la parcela pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
 | D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
 | D-06 | Pendiente solo si se requieren fórmulas nuevas de cultivo; reutilizar las originales. |
 | D-07 | Parcialmente resuelta por V32-09: tipo/tasa/límite aprobados; redondeo, abonos offline, hora exacta y tratamiento de saturación de saldo pendientes. |
