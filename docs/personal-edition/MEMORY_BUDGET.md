@@ -1,3 +1,13 @@
+## 6.4 — coste de adquisición y embarque residencial
+
+| Región | Usado (B) | Margen (B) | Δ vs. 6.3 Debian | Δ vs. Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.159.124 | 10.395.308 | +1.088 | −174.644 |
+| EWRAM | 239.484 | 22.660 | 0 | +16 |
+| IWRAM | 28.204 | 4.564 | 0 | −8 |
+
+El cartucho rellenado conserva 33.554.432 B. La columna histórica cruza entornos y toolchains. Los 1.088 B enlazados incluyen el contrato de compra, guion y textos del puerto y adaptación del menú compartido. Se usa 1 bit persistente previamente libre, con 0 B adicionales de guardado y sin nuevos recursos gráficos. Se conservan los márgenes sectoriales de 1.120, 76, 216 y 1.568 B para SaveBlock1, SaveBlock2, SaveBlock3 y PC. El tablero ampliado reutiliza el menú desplazable existente, con hasta ocho filas. Los máximos dinámicos globales siguen pendientes.
+
 ## 6.3 — coste del exterior de Isla Privada
 
 | Región | Usado (B) | Margen (B) | Δ vs. 6.2 Debian | Δ vs. Fase 0 Ubuntu |

@@ -1,3 +1,11 @@
+## 6.4 — propiedad y pago coherentes entre slots
+
+La propiedad usa la bandera `0xDD8` del banco persistente de SaveBlock1. Su bit reside en un byte ya cubierto por el checksum del sector. Las partidas propias anteriores conservan el bit libre y la inicialización de partida nueva deja el banco cerrado y la propiedad desactivada.
+
+El guardado ordinario escribe el saldo y la propiedad en la misma generación de 14 sectores. La prueba guardó en Calagua antes de comprar, generación 6, con 999.999.999 ₽ de banco y 5.000 ₽ de efectivo. Guardó después en el muelle, generación 7, con la propiedad activa, 949.999.999 ₽ de banco y 5.000 ₽ de efectivo. Ambas generaciones conservaron 14/14 sectores y el checksum regional. Cambiar un byte del saldo del slot reciente sin recalcular el checksum recuperó la generación 6, con el saldo completo y la isla sin adquirir.
+
+Se mantienen v16/AMND, SaveBlock1 14.752 B, SaveBlock2 3.892 B, SaveBlock3 1.408 B, PokemonStorage 34.144 B, `bankAccount` en 0xF30, `followerSlot` en 0x93 y `teams[3]`. El pago se hace persistente con el siguiente guardado del jugador. La compatibilidad comprobada es carga de partidas propias anteriores con la ROM 6.4.
+
 ## 6.3 — identificadores y guardado de Isla Privada
 
 El mapa `0x6500` y el layout 1045 se añaden al final de sus registros. La nueva sección 267 conserva `MAPSEC_NONE` en 266. SaveBlock1, SaveBlock2, SaveBlock3 y PokemonStorage se mantienen en 14.752, 3.892, 1.408 y 34.144 B. Se conservan `bankAccount` en 0xF30, `followerSlot` en 0x93, `teams[3]` y ambos slots v16/AMND. No hay estado persistente de propiedad.

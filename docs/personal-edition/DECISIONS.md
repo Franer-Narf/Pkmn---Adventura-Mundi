@@ -1,3 +1,9 @@
+## 6.4 — adquisición y ferri residencial
+
+El puerto de Ciudad Calagua presenta «Comprar isla» tras la Liga de Hoenn. Su personal muestra el precio de 50.000.000 ₽ y el saldo de la cuenta para la confirmación. Solo se puede comprar una vez. Una cuenta cerrada remite al PC. Las cuentas inválidas, la falta de saldo y la cancelación conservan los datos.
+
+La compra se registra en un bit global de SaveBlock1. Tras adquirirla, el mismo tablero regular muestra «Isla Privada» y permite viajar gratuitamente sin tickets ni permiso internacional. El puerto confirma cada embarque como una acción separada. Se respeta la primera presentación de tickets de evento y el acceso original al Frente Batalla. La salida de Calagua llega a (45,68) y la vuelta fija atraca en (8,11). D-04 sigue parcial por la conexión y distribución de la futura parcela.
+
 ## 6.3 — emplazamiento y conexión de Isla Privada
 
 Isla Privada es una isla exterior de Hoenn. Su conexión residencial parte del puerto de Ciudad Calagua y abre tras la Liga de Hoenn y la adquisición legítima prevista en 6.4. La adquisición y el viaje son independientes de la autorización internacional de Abedul y del umbral de Pokédex. La primera llegada ordinaria será por ferri. Se conserva el retorno directo a Calagua y la implantación de una propiedad única según V32-05 y O-07.
@@ -163,7 +169,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-01 | Resuelta en 3.1: naturaleza Seria. |
 | D-02 | Cerrada por O-03: dificultad única 85–115 % del máximo; sin otros modos ni modificadores especiales. |
 | D-03 | Resuelta en 4.5. Obtención inicial, carga persistente y solicitudes temporales. Las Ligas conservan sus secuencias. Los jefes accesibles en el campo usan sus apariciones originales según la auditoría RF-17. |
-| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; exterior, muelle y solar probados en 6.3, a la espera de aprobación visual del rediseño. Dimensiones y punto exacto de conexión de la parcela pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
+| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; exterior, muelle y solar probados y aprobados en 6.3, compra y ferri residencial acreditados en 6.4. Dimensiones y punto exacto de conexión de la parcela pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
 | D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
 | D-06 | Pendiente solo si se requieren fórmulas nuevas de cultivo; reutilizar las originales. |
 | D-07 | Parcialmente resuelta por V32-09: tipo/tasa/límite aprobados; redondeo, abonos offline, hora exacta y tratamiento de saturación de saldo pendientes. |

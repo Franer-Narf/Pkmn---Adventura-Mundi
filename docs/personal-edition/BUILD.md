@@ -1,3 +1,63 @@
+## 6.4 — reproducción de compra, ferri y recuperación
+
+Base `e6a1442e59d5a55c9ddb63f0b1e878b77f645737`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental final desde `game/`, código 0, con reutilización de objetos. ROM enlazada 23.159.124 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `620ea15981ddfe88579e65f6c6e1925bf0e24f5d2f3e4d535c28f0d34563a8b9` |
+| ELF | `ee37c8ba3a11a4b1b79c6f15b3eb1672bd7afc897fec62a811d017ef15920ccb` |
+| Mapa | `275a760ab3c5b375fddadc9f34f6375d596203d94d583e3bfdb5543dd1629333` |
+
+Desde `game/`, reutilizar la partida propia de 6.2 de la reproducción de 6.3. Su SHA-256 es `67ce5759787ee442c95a3d865e9e6d8f24fc20f294cfae74a1a08f1fae606449`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-4
+fixture=.cache/phase6-3/own-6.2.raw.sav
+lua=test/overworld/lua
+mkdir -p "$work"
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map} "$fixture"
+make check -j4 TESTS=test/private_island.c \
+  TEST_SRCS='test/private_island.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c' \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+python3 test/overworld/VerifyPrivateIsland.py
+python3 test/overworld/ValidateScripts.py
+python3 test/overworld/SavePatch.py --check -v
+python3 test/overworld/SavePatch.py --probe
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/release"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/release" --out "$work/runs" --timeout 300 "$@"
+}
+run_lua "$lua/PrivateIslandPurchase.lua" pokemonworld.gba "$fixture" > "$work/purchase-final.log"
+run_lua --case-name PrivateIslandExact --env PW_ISLAND_PURCHASE=exact \
+  "$lua/PrivateIslandPurchase.lua" pokemonworld.gba "$fixture"
+run_lua --case-name PrivateIslandFresh --env PW_ISLAND_PURCHASE=fresh "$lua/PrivateIslandPurchase.lua"
+run_lua --case-name PrivateIslandFerry --env PW_ISLAND_CASE=original-ferry \
+  "$lua/PrivateIsland.lua" pokemonworld.gba "$fixture"
+saved="$(sed -n 's/^case-dir: //p' "$work/purchase-final.log")/emulator/Verify1.sav"
+for slot in 0 1; do
+  python3 test/overworld/SavePatch.py --slot "$slot" "$saved"
+done
+PYTHONPATH=test/overworld python3 - "$saved" "$work/damaged.raw.sav" <<'PY'
+import sys
+from pathlib import Path
+from SavePatch import ID_SB2, SECTOR_SIZE, Save, V
+
+save = Save(sys.argv[1])
+assert save.save_counter == 7 and all(slot['status'] == 'OK' for slot in save.slots)
+save.flash[save.holder[ID_SB2] * SECTOR_SIZE + V['SB2.bankAccount']] ^= 1
+Path(sys.argv[2]).write_bytes(save.flash)
+assert Save(sys.argv[2]).save_counter == 6
+PY
+run_lua --case-name PrivateIslandRecovery --env PW_ISLAND_PURCHASE=recovery \
+  "$lua/PrivateIslandPurchase.lua" pokemonworld.gba "$work/damaged.raw.sav"
+```
+
+Los cinco casos finales suman 60/60 aserciones Lua y salida 0. El registro local conserva `purchase-v2.log`, `exact-v2.log`, `fresh.log`, `ferry.log`, `recovery.log`, `unit.log`, `static.log`, `scripts.log` y `save-check.log`. Las partidas, capturas y artefactos quedan fuera de Git. Se conserva el maestro histórico y sus 32 extractos.
+
 ## 6.3 — reproducción del rediseño aprobado
 
 Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. El cierre `adventura-6.3-redisenio-stable` conserva el contenido jugable aprobado de `d8f3288b`. Se cotejaron los tres hashes y la comprobación estática del mapa. La ejecución de mGBA se reutilizó por identidad de la ROM. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo y ambas tablas de Rustboro, incluidas las transiciones.

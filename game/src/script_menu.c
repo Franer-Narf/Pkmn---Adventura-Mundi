@@ -19,6 +19,7 @@
 #include "item_icon.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
+#include "constants/region_flags.h"
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/songs.h"
@@ -776,34 +777,42 @@ bool8 ScriptMenu_CreateLilycoveSSTidalMultichoice(void)
     }
 }
 
+const u8 *ScriptMenu_GetLilycoveSSTidalText(u8 row)
+{
+    u8 selection = sLilycoveSSTidalSelections[row];
+
+    if (selection == SSTIDAL_SELECTION_PRIVATE_ISLAND)
+    {
+        if (FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED))
+            return COMPOUND_STRING("Isla Privada");
+        return COMPOUND_STRING("Comprar isla");
+    }
+
+    return sLilycoveSSTidalDestinations[selection];
+}
+
 // gSpecialVar_0x8004 is 1 if the Sailor was shown multiple event tickets at the same time
 // otherwise gSpecialVar_0x8004 is 0
 static void CreateLilycoveSSTidalMultichoice(void)
 {
-    u8 selectionCount = 0;
-    u8 count;
+    u8 count = 0;
     u32 pixelWidth;
     u8 width;
     u8 windowId;
     u8 i;
-    u32 j;
 
     for (i = 0; i < SSTIDAL_SELECTION_COUNT; i++)
     {
         sLilycoveSSTidalSelections[i] = 0xFF;
     }
 
-    GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_WIDTH);
-
     if (gSpecialVar_0x8004 == 0)
     {
-        sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_SLATEPORT;
-        selectionCount++;
+        sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_SLATEPORT;
 
         if (FlagGet(FLAG_MET_SCOTT_ON_SS_TIDAL) == TRUE)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_BATTLE_FRONTIER;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_BATTLE_FRONTIER;
         }
     }
 
@@ -811,14 +820,12 @@ static void CreateLilycoveSSTidalMultichoice(void)
     {
         if (gSpecialVar_0x8004 == 0)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_SOUTHERN_ISLAND;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_SOUTHERN_ISLAND;
         }
 
         if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_EON_TICKET) == FALSE)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_SOUTHERN_ISLAND;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_SOUTHERN_ISLAND;
             FlagSet(FLAG_SHOWN_EON_TICKET);
         }
     }
@@ -827,14 +834,12 @@ static void CreateLilycoveSSTidalMultichoice(void)
     {
         if (gSpecialVar_0x8004 == 0)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_NAVEL_ROCK;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_NAVEL_ROCK;
         }
 
         if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_MYSTIC_TICKET) == FALSE)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_NAVEL_ROCK;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_NAVEL_ROCK;
             FlagSet(FLAG_SHOWN_MYSTIC_TICKET);
         }
     }
@@ -843,14 +848,12 @@ static void CreateLilycoveSSTidalMultichoice(void)
     {
         if (gSpecialVar_0x8004 == 0)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_BIRTH_ISLAND;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_BIRTH_ISLAND;
         }
 
         if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_AURORA_TICKET) == FALSE)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_BIRTH_ISLAND;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_BIRTH_ISLAND;
             FlagSet(FLAG_SHOWN_AURORA_TICKET);
         }
     }
@@ -859,57 +862,39 @@ static void CreateLilycoveSSTidalMultichoice(void)
     {
         if (gSpecialVar_0x8004 == 0)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_FARAWAY_ISLAND;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_FARAWAY_ISLAND;
         }
 
         if (gSpecialVar_0x8004 == 1 && FlagGet(FLAG_SHOWN_OLD_SEA_MAP) == FALSE)
         {
-            sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_FARAWAY_ISLAND;
-            selectionCount++;
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_FARAWAY_ISLAND;
             FlagSet(FLAG_SHOWN_OLD_SEA_MAP);
         }
     }
 
-    sLilycoveSSTidalSelections[selectionCount] = SSTIDAL_SELECTION_EXIT;
-    selectionCount++;
+    if (gSpecialVar_0x8004 == 0 && FlagGet(FLAG_HOENN_CHAMPION))
+        sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_PRIVATE_ISLAND;
+    sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_EXIT;
 
-    if (gSpecialVar_0x8004 == 0 && FlagGet(FLAG_MET_SCOTT_ON_SS_TIDAL) == TRUE)
-    {
-        count = selectionCount;
-    }
-
-    count = selectionCount;
-    if (count == SSTIDAL_SELECTION_COUNT)
+    if (count > 6)
     {
         gSpecialVar_0x8004 = SCROLL_MULTI_SS_TIDAL_DESTINATION;
+        gSpecialVar_0x8005 = count;
         ShowScrollableMultichoice();
     }
     else
     {
         pixelWidth = 0;
 
-        for (j = 0; j < SSTIDAL_SELECTION_COUNT; j++)
-        {
-            u8 selection = sLilycoveSSTidalSelections[j];
-            if (selection != 0xFF)
-            {
-                pixelWidth = DisplayTextAndGetWidth(sLilycoveSSTidalDestinations[selection], pixelWidth);
-            }
-        }
+        for (i = 0; i < count; i++)
+            pixelWidth = DisplayTextAndGetWidth(ScriptMenu_GetLilycoveSSTidalText(i), pixelWidth);
 
         width = ConvertPixelWidthToTileWidth(pixelWidth);
         windowId = CreateWindowFromRect(MAX_MULTICHOICE_WIDTH - width, (6 - count) * 2, width, count * 2);
         SetStandardWindowBorderStyle(windowId, FALSE);
 
-        for (selectionCount = 0, i = 0; i < SSTIDAL_SELECTION_COUNT; i++)
-        {
-            if (sLilycoveSSTidalSelections[i] != 0xFF)
-            {
-                AddTextPrinterParameterized(windowId, FONT_NORMAL, sLilycoveSSTidalDestinations[sLilycoveSSTidalSelections[i]], 8, selectionCount * 16 + 1, TEXT_SKIP_DRAW, NULL);
-                selectionCount++;
-            }
-        }
+        for (i = 0; i < count; i++)
+            AddTextPrinterParameterized(windowId, FONT_NORMAL, ScriptMenu_GetLilycoveSSTidalText(i), 8, i * 16 + 1, TEXT_SKIP_DRAW, NULL);
 
         InitMenuInUpperLeftCornerNormal(windowId, count, count - 1);
         CopyWindowToVram(windowId, COPYWIN_FULL);
@@ -919,10 +904,8 @@ static void CreateLilycoveSSTidalMultichoice(void)
 
 void GetLilycoveSSTidalSelection(void)
 {
-    if (gSpecialVar_Result != MULTI_B_PRESSED)
-    {
+    if (gSpecialVar_Result < SSTIDAL_SELECTION_COUNT)
         gSpecialVar_Result = sLilycoveSSTidalSelections[gSpecialVar_Result];
-    }
 }
 
 #define tState       data[0]

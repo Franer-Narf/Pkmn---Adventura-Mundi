@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the staged, one-way 6.3 island against the published 6.2 map registries."""
+"""Check the approved island, map registries and sole incoming ferry route."""
 from collections import deque
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ from ValidateBorderTerrain import World, behaviour_values
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
+APPROVED = "adventura-6.3-redisenio-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
 DECORATIVE_CAVE = 0x383
@@ -248,15 +249,28 @@ def main():
     for path in (ROOT / "data/maps").glob("*/map.json"):
         if path.parent.name != NAME:
             assert MAP not in path.read_text(), path
+    harbor = ROOT / "data/maps/LilycoveCity_Harbor/scripts.inc"
     for path in (ROOT / "data").rglob("*.inc"):
-        if path.parent.name != NAME:
+        if path.parent.name != NAME and path != harbor:
             assert MAP not in path.read_text(), path
+    ferry = harbor.read_text()
+    assert ferry.count(MAP) == 1
+    assert ("callnative PrivateIsland_ScrCanTravel\n"
+            "\tgoto_if_ne VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_FerryUnavailable\n"
+            "\tcall LilycoveCity_Harbor_EventScript_PlayBoarding\n"
+            f"\twarp {MAP}, 45, 68") in ferry
     assert MAP not in (ROOT / "data/event_scripts.s").read_text()
     assert MAP not in (ROOT / "src/data/heal_locations.h").read_text()
     assert SECTION not in (ROOT / "src/region_map.c").read_text()
     assert MAP not in (ROOT / "src/data/wild_encounters.json").read_text()
     assert 'warp MAP_LILYCOVE_CITY_HARBOR, 8, 11' in (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
-    print("PASS: no incoming field warp, connection, Fly, heal point or encounters; one fixed Lilycove return")
+    for file in ("map.json", "scripts.inc"):
+        path = f"data/maps/{NAME}/{file}"
+        assert (ROOT / path).read_bytes() == snapshot(APPROVED, path), path
+    for key in ("blockdata_filepath", "border_filepath"):
+        assert (ROOT / layout[key]).read_bytes() == snapshot(APPROVED, layout[key])
+    print("PASS: approved island unchanged; single guarded incoming ferry and one fixed Lilycove return")
+    print("PASS: no other field warp, connection, Fly, heal point or encounters")
 
 
 if __name__ == "__main__":

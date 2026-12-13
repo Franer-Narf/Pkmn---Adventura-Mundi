@@ -64,14 +64,65 @@ LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect::
 	special ScriptMenu_CreateLilycoveSSTidalMultichoice
 	special GetLilycoveSSTidalSelection
 	switch VAR_RESULT
-	case 0, LilycoveCity_Harbor_EventScript_GoToSlateport
-	case 1, LilycoveCity_Harbor_EventScript_GoToBattleFrontier
-	case 2, LilycoveCity_Harbor_EventScript_GoToSouthernIsland
-	case 3, LilycoveCity_Harbor_EventScript_GoToNavelRock
-	case 4, LilycoveCity_Harbor_EventScript_GoToBirthIsland
-	case 5, LilycoveCity_Harbor_EventScript_GoToFarawayIsland
-	case 6, LilycoveCity_Harbor_EventScript_ExitSailSelect
-	case MULTI_B_PRESSED, LilycoveCity_Harbor_EventScript_ExitSailSelect
+	case SSTIDAL_SELECTION_SLATEPORT, LilycoveCity_Harbor_EventScript_GoToSlateport
+	case SSTIDAL_SELECTION_BATTLE_FRONTIER, LilycoveCity_Harbor_EventScript_GoToBattleFrontier
+	case SSTIDAL_SELECTION_SOUTHERN_ISLAND, LilycoveCity_Harbor_EventScript_GoToSouthernIsland
+	case SSTIDAL_SELECTION_NAVEL_ROCK, LilycoveCity_Harbor_EventScript_GoToNavelRock
+	case SSTIDAL_SELECTION_BIRTH_ISLAND, LilycoveCity_Harbor_EventScript_GoToBirthIsland
+	case SSTIDAL_SELECTION_FARAWAY_ISLAND, LilycoveCity_Harbor_EventScript_GoToFarawayIsland
+	case SSTIDAL_SELECTION_PRIVATE_ISLAND, LilycoveCity_Harbor_EventScript_PrivateIsland
+	goto LilycoveCity_Harbor_EventScript_ExitSailSelect
+	end
+
+LilycoveCity_Harbor_EventScript_PrivateIsland:
+	callnative PrivateIsland_ScrCanTravel
+	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_ConfirmPrivateIslandTrip
+	callnative PrivateIsland_ScrQuote
+	goto_if_ne VAR_RESULT, PRIVATE_ISLAND_PURCHASE_READY, LilycoveCity_Harbor_EventScript_PrivateIslandPurchaseRefused
+	msgbox LilycoveCity_Harbor_Text_PrivateIslandQuote, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LilycoveCity_Harbor_EventScript_PrivateIslandDone
+	callnative PrivateIsland_ScrPurchase
+	goto_if_ne VAR_RESULT, PRIVATE_ISLAND_PURCHASE_COMPLETE, LilycoveCity_Harbor_EventScript_PrivateIslandPurchaseRefused
+	msgbox LilycoveCity_Harbor_Text_PrivateIslandPurchased, MSGBOX_DEFAULT
+	goto LilycoveCity_Harbor_EventScript_PrivateIslandDone
+	end
+
+LilycoveCity_Harbor_EventScript_PrivateIslandPurchaseRefused:
+	switch VAR_RESULT
+	case PRIVATE_ISLAND_PURCHASE_BANK_CLOSED, LilycoveCity_Harbor_EventScript_PrivateIslandBankClosed
+	case PRIVATE_ISLAND_PURCHASE_BANK_INVALID, LilycoveCity_Harbor_EventScript_PrivateIslandBankInvalid
+	case PRIVATE_ISLAND_PURCHASE_NO_FUNDS, LilycoveCity_Harbor_EventScript_PrivateIslandNoFunds
+	goto LilycoveCity_Harbor_EventScript_FerryUnavailable
+	end
+
+LilycoveCity_Harbor_EventScript_PrivateIslandBankClosed:
+	msgbox LilycoveCity_Harbor_Text_PrivateIslandBankClosed, MSGBOX_DEFAULT
+	goto LilycoveCity_Harbor_EventScript_PrivateIslandDone
+	end
+
+LilycoveCity_Harbor_EventScript_PrivateIslandBankInvalid:
+	msgbox LilycoveCity_Harbor_Text_PrivateIslandBankInvalid, MSGBOX_DEFAULT
+	goto LilycoveCity_Harbor_EventScript_PrivateIslandDone
+	end
+
+LilycoveCity_Harbor_EventScript_PrivateIslandNoFunds:
+	msgbox LilycoveCity_Harbor_Text_PrivateIslandNoFunds, MSGBOX_DEFAULT
+	goto LilycoveCity_Harbor_EventScript_PrivateIslandDone
+	end
+
+LilycoveCity_Harbor_EventScript_PrivateIslandDone:
+	release
+	end
+
+LilycoveCity_Harbor_EventScript_ConfirmPrivateIslandTrip:
+	msgbox LilycoveCity_Harbor_Text_PrivateIslandTrip, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind
+	callnative PrivateIsland_ScrCanTravel
+	goto_if_ne VAR_RESULT, TRUE, LilycoveCity_Harbor_EventScript_FerryUnavailable
+	call LilycoveCity_Harbor_EventScript_PlayBoarding
+	warp MAP_PRIVATE_ISLAND_EXTERIOR, 45, 68
+	waitstate
+	release
 	end
 
 LilycoveCity_Harbor_EventScript_GoToSouthernIsland::
@@ -451,6 +502,7 @@ LilycoveCity_Harbor_EventScript_FerryDestinationChangeMind::
 @ why the active region could not serve as this record.
 LilycoveCity_Harbor_EventScript_BoardFerry::
 	setvar VAR_FERRY_DEPARTURE, FERRY_DEPART_LILYCOVE
+LilycoveCity_Harbor_EventScript_PlayBoarding:
 	msgbox LilycoveCity_Harbor_Text_PleaseBoard, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterUp
@@ -636,6 +688,31 @@ LilycoveCity_Harbor_Text_BattleFrontierItIs:
 LilycoveCity_Harbor_Text_PleaseBoard:
 	.string "Please board the ferry and wait for\n"
 	.string "departure.$"
+
+LilycoveCity_Harbor_Text_PrivateIslandQuote:
+	.string "Precio: ¥{STR_VAR_1}\n"
+	.string "Saldo bancario: ¥{STR_VAR_2}\p"
+	.string "¿Quieres comprar Isla Privada?$"
+
+LilycoveCity_Harbor_Text_PrivateIslandPurchased:
+	.string "¡Isla Privada ya es tuya!\p"
+	.string "Puedes viajar desde este puerto\n"
+	.string "sin pagar por el trayecto.$"
+
+LilycoveCity_Harbor_Text_PrivateIslandBankClosed:
+	.string "Abre una cuenta bancaria en un PC\n"
+	.string "para comprar Isla Privada.$"
+
+LilycoveCity_Harbor_Text_PrivateIslandBankInvalid:
+	.string "No se puede utilizar tu cuenta\n"
+	.string "bancaria. No se ha hecho el cobro.$"
+
+LilycoveCity_Harbor_Text_PrivateIslandNoFunds:
+	.string "No hay saldo suficiente en tu\n"
+	.string "cuenta para comprar Isla Privada.$"
+
+LilycoveCity_Harbor_Text_PrivateIslandTrip:
+	.string "¿Embarcas hacia Isla Privada?$"
 
 LilycoveCity_Harbor_Text_WhereWouldYouLikeToGo:
 	.string "Then, where would you like to go?$"

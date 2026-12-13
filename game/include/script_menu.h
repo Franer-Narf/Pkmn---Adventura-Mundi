@@ -1,6 +1,8 @@
 #ifndef GUARD_SCRIPT_MENU_H
 #define GUARD_SCRIPT_MENU_H
 
+const u8 *ScriptMenu_GetLilycoveSSTidalText(u8 row);
+
 #include "list_menu.h"
 #include "constants/script_menu.h"
 #include "menu.h"
