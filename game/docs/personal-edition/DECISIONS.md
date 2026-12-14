@@ -1,3 +1,9 @@
+## 6.6 — acabado gráfico y puertas de los interiores
+
+Se conserva la distribución de los planos aprobados y se representa con madera cálida, zócalos y cierres sur con ventanas. El acceso principal de un metatile combina el umbral con el felpudo al pie del paso existente. Para las puertas entre plantas se adapta la hoja de madera de Ciudad Calagua al marco residencial y se reutiliza el ciclo nativo de apertura y cierre. La puerta central trasera queda cerrada para la futura parcela.
+
+Los muebles se dibujan con piezas de 8 × 8 que comparten materiales y paletas. Se adaptan las proporciones al espacio ya transitable, incluido el paso del PC. Los dos mapas cargan los metatiles del layout fijo al continuar una partida para que el caché del primer candidato no sustituya las piezas revisadas.
+
 ## 6.6 — distribución y conexiones del candidato interior
 
 Las dos láminas aprobadas se adaptan a mapas de 13 × 10 con una superficie interior útil de 11 × 7, por el espesor de las paredes y el paso accesible del PC. Se adopta la puerta norte derecha de un metatile autorizada en lugar de la escalera visible. La planta baja conserva la puerta sur al exterior y la puerta trasera norte central, cerrada hasta Fase 7. La planta alta retorna por su puerta norte derecha. El mobiliario se entrega fijo desde la construcción del chalet.

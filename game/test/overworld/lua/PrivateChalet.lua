@@ -55,6 +55,40 @@ local function useDoor(dir,map,x,y,orientation)
   return B.await(function()return at(map,x,y)end,nil,1200) and face()==orientation
 end
 
+local function useAnimatedDoor(from,to,label)
+  F.shot(label.."-closed")
+  local openingFrames, closingFrames = 0, 0
+  for i=1,1200 do
+    joypad.set({Up = i <= 18})
+    emu.frameadvance()
+    if F.grp()==101 and F.taskLive(S.Task_AnimateDoor) then
+      if F.mapn()==from then
+        openingFrames = openingFrames+1
+        if openingFrames==10 then F.shot(label.."-opening") end
+      elseif F.mapn()==to then
+        closingFrames = closingFrames+1
+        if closingFrames==4 then F.shot(label.."-closing") end
+      end
+    end
+    if i>18 and at(to,10,2) then
+      return face()==1 and openingFrames>=10 and closingFrames>=4
+    end
+  end
+  return false
+end
+
+local function roomMatchesLayout()
+  local layout = F.r32(S.gMapHeader+S.MapHeader.mapLayout)
+  local base = F.r32(layout+S.MapLayout.map)
+  local grid = F.r32(S.gBackupMapLayout+S.BackupMapLayout.map)
+  local stride = F.r32(S.gBackupMapLayout+S.BackupMapLayout.width)
+  for y=0,9 do
+    local start = grid+2*((y+7)*stride+7)
+    if bytes(start,26)~=bytes(base+26*y,26) then return false end
+  end
+  return true
+end
+
 local function clock()
   local t=S.gLocalTime
   return F.r16(t)*86400+F.r8(t+2)*3600+F.r8(t+3)*60+F.r8(t+4)
@@ -104,8 +138,8 @@ local function tour()
   F.shot("closed-garden-door")
   if not F.check("Save/Continue on 1F preserves position, ownership, wallet, bank and global data",
     B.saveContinue() and at(ground,6,2) and F.r32(S.gSaveCounter)==10 and recordsIntact()) then return end
-  if not F.check("the northeast doorway links 1F to the safe 2F landing facing south",
-    F.leg(10,2) and useDoor("Up",upstairs,10,2,1)) then F.shot("stairs-failed"); return end
+  if not F.check("the northeast door opens and closes, linking 1F to the safe 2F landing facing south",
+    F.leg(10,2) and useAnimatedDoor(ground,upstairs,"upstairs-door")) then F.shot("stairs-failed"); return end
   F.shot("upstairs-landing")
   if not F.check("walks to the center of the furnished bedroom with exactly one companion",
     waypoint({{9,3},{6,3},{6,5}}) and followers()==1 and follower.visibleCount()==1) then return end
@@ -117,8 +151,8 @@ local function tour()
   F.check("the wardrobe has solid collision",at(upstairs,1,2))
   if not F.check("Save/Continue on 2F preserves position and all residential and regional data",
     B.saveContinue() and at(upstairs,1,2) and recordsIntact() and F.r32(S.gSaveCounter)==11) then return end
-  if not F.check("the upstairs door takes the player back to the safe 1F landing facing south",
-    F.leg(10,2) and useDoor("Up",ground,10,2,1)) then return end
+  if not F.check("the upstairs door opens and closes on the return to 1F, facing south",
+    F.leg(10,2) and useAnimatedDoor(upstairs,ground,"downstairs-door")) then return end
   F.shot("ground-landing")
   if not F.check("the original south path leads back to the field and the same outdoor approach",
     waypoint({{6,2},{6,8},{6,9}}) and useDoor("Down",outside,48,34,1)) then return end
@@ -138,6 +172,11 @@ F.run(function()
         at(ground,6,2) and F.r32(S.gSaveCounter)==10 and protected())
       F.check("the restored 1F player can still enter 2F",
         F.leg(10,2) and useDoor("Up",upstairs,10,2,1))
+    elseif mode=="art-legacy" then
+      F.check("a saved room from the previous WIP loads the revised graphics with position, funds and ownership intact",
+        at(upstairs,1,2) and F.r32(S.gSaveCounter)==11 and protected() and roomMatchesLayout())
+      F.check("the revised animated door works on a save transferred from the prior WIP",
+        F.leg(10,2) and useAnimatedDoor(upstairs,ground,"legacy-door") and roomMatchesLayout())
     else
       tour()
     end

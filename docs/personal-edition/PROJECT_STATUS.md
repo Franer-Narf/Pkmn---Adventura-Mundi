@@ -1,4 +1,12 @@
-## 6.6 — candidato de chalet amueblado pendiente de aprobación visual
+## 6.6 — revisión gráfica de los interiores pendiente de aprobación
+
+Se revisan los dos interiores de 13 × 10 del candidato inicial 3c9cde2f. La planta baja tiene cierre sur, umbral en (6,9), cocina con electrodomésticos diferenciados, comedor con cuatro sillas, salón tapizado y PC sobre escritorio. En la planta alta se distinguen la cama matrimonial, dos almohadas, mesillas, armario, estanterías, escritorios y cómoda. El paso de un metatile junto al PC sigue siendo transitable.
+
+Las puertas de madera entre plantas reutilizan la animación del motor en ambos sentidos. Conservan (10,1) y las llegadas en (10,2). La puerta trasera del jardín sigue cerrada. La fachada y el mapa exterior conservan exactamente los recursos aprobados. Los dos layouts interiores mantienen las colisiones y elevaciones de sus 260 casillas.
+
+La compilación enlaza 23.170.796 B en ROM, 239.484 B en EWRAM y 28.204 B en IWRAM. El delta respecto al candidato inicial es +2.664 B en ROM y 0 B en RAM y guardado. mGBA acredita 24/24 en el recorrido, la carga de un guardado interior del candidato inicial y la recuperación del slot anterior. El checkpoint local **adventura-6.6-revision-grafica-WIP** queda pendiente de aprobación visual. 6.7 queda pendiente de autorización.
+
+## 6.6 — candidato inicial de chalet amueblado
 
 Base estable `046d3bb77d65b444873d371ffc02c721843e9397`, publicada junto con `adventura-6.5-stable` en el remoto privado `adventura`. La fachada aprobada de `5a6891d6` conserva su huella, gráficos y dimensiones.
 

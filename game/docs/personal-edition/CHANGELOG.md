@@ -1,3 +1,10 @@
+## 6.6 — revisión gráfica para aprobación visual
+
+- Cerradas las paredes bajas de ambas estancias y señalado el acceso principal con un umbral de un metatile y felpudo.
+- Representadas las puertas entre plantas como puertas de madera con el ciclo original de apertura y cierre.
+- Detallados los electrodomésticos y el comedor, el salón tapizado, el PC con escritorio, y la cama, mesillas, armario, mesas y consola del dormitorio.
+- Verificadas las 260 casillas, el recorrido con acompañante, el acceso al PC, el guardado del candidato anterior y la recuperación del slot previo.
+
 ## 6.6 — candidato interior para revisión visual
 
 - Añadidas la planta baja con cocina, comedor y salón, y la planta alta con dormitorio matrimonial.
