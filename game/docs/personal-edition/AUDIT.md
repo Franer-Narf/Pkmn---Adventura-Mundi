@@ -1,5 +1,7 @@
 ## 6.6 — auditoría de la revisión gráfica
 
+Cierre dirigido de la vivienda amueblada y accesible de RF-11, conforme a V32-05 y O-07. El usuario aprobó el candidato `94260dc9`. D-04 conserva pendiente la parcela. RF-13 conserva pendientes las funciones de cama y PC.
+
 Las dos habitaciones conservan 13 × 10, IDs 0x6501 y 0x6502, layouts 1046 y 1047, coordenadas, warps y colisiones y elevaciones de las 260 casillas. La puerta de un metatile de cada planta está en (10,1). Pisarla lleva a (10,2) de la otra planta mirando al sur. El umbral sur conserva el warp (6,9). La puerta trasera (6,1) sigue cerrada y el pasillo del PC es transitable con acompañante. El exterior, la compra bancaria, el ferri y los gráficos compartidos conservan sus fuentes.
 
 Los interiores reutilizan el fondo primario de edificios, cuatro piezas de estantería de GenericBuilding y el mecanismo de las puertas de madera de Ciudad Calagua. Las piezas residenciales nuevas diferencian cocina, mesa y sillas, salón, PC sobre escritorio, dormitorio y consola. La revisión de ambas imágenes completas y las capturas nativas cubrió las paredes bajas, los umbrales, el mobiliario y la animación de las dos puertas. Las capturas de revisión se conservan localmente en /workspace/shared/Adventura-6.6-Revision/.
