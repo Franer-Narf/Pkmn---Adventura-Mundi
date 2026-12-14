@@ -1,5 +1,30 @@
 # 7.1 — Parcela trasera del chalet
 
+## Revisión gráfica del candidato
+
+Candidato local `adventura-7.1-parcela-revision-WIP`, sobre `e5e6cc92`. Reutiliza el dibujo de las tejas, las contraventanas, los cristales y la hoja de la fachada principal aprobada en 6.5. La piedra trasera forma hiladas continuas con esquinas y zócalo. Las cuatro jardineras se dibujan en una capa sobre la piedra, conservando el color de los cristales. La puerta de un metatile conserva su comportamiento, coordenadas y animación de campo. Su imagen cerrada coincide píxel a píxel con el primer fotograma.
+
+Los bancales usan seis combinaciones de cuadrantes de tierra y césped de los metatiles 0x14B–0x14D de GeneralNight. 0x14C es el metatile de tierra fértil que usa la Ruta 104. El gráfico original forma las superficies de 3 × 2 y 4 × 2, con bordes invertidos al sur. Las seis combinaciones son decorativas y las 28 casillas siguen siendo sólidas y accesibles desde sus aproximaciones. El mapa mantiene 20 × 16 y su pozo conserva los mismos metatiles y píxeles.
+
+Una partida guardada en la primera versión de 7.1 restauraba su antigua vista cacheada sobre las combinaciones nuevas. La revisión extiende a la parcela el tratamiento ya existente de los interiores fijos. Al continuar usa la disposición gráfica de la ROM y recupera la posición y demás datos del guardado. La prueba `art-legacy` reprodujo el defecto antes del ajuste y pasó después.
+
+- Pruebas sobre la ROM revisada: recorrido dirigido de la parcela 18/18 y Continuar desde el primer candidato 3/3. Slots 14/14 + 14/14 y ABI 63/63. Se comprobaron las colisiones y elevaciones de las 320 casillas, el aislamiento de las dos zonas editadas y la equivalencia del primer fotograma con la puerta cerrada. Pasaron los comprobadores de isla, metatiles y puertas, y la exclusión de Arceus.
+- Se reutilizan las demás evidencias del primer candidato: 3/3 de acceso restringido, 5/5 de recuperación en mGBA y 17/17 de regresión del chalet. El recorrido 18/18 se repitió para verificar la animación, las colisiones, el acompañante, el ciclo día/noche y la carga del mapa con los nuevos recursos.
+- Rustboro pasa de 485 a 488 metatiles, 3 más y 54 B de definiciones y atributos. Las posiciones de tiles que ocupa la parcela desde la base 6.9 bajan de 88 a 71. La animación conserva tres fotogramas de 16 × 32 y las paletas no cambian.
+- ROM enlazada 23.174.988 B (−336 B respecto al primer candidato) por la compresión y el mayor uso de piezas existentes. EWRAM 239.484 B, IWRAM 28.204 B y guardado v16/AMND sin incremento. La muestra de lluvia en la pradera registró 11.520 B de heap, 32 sprites, 10 entradas OAM, 86 tiles OBJ, 3 paletas OBJ y 4 tareas, igual que el primer candidato.
+
+Compilación incremental con `make modern -j8`. Los comandos de la sección de reproducción siguen siendo válidos. Para la prueba adicional, copiar los primeros 131.072 B del Verify1.sav final de PrivateGarden del primer candidato y ejecutar el mismo Lua con `PW_GARDEN_CASE=art-legacy`. SHA-256 de la copia usada `66be440fb732065819a3cd78987742a3e229117d61b3465515c494f22b5ceccf`.
+
+| Artefacto revisado | SHA-256 |
+|---|---|
+| ROM | `b96b8e7ae96f59b85448ea86aafced60ec64c6e6028a4f7274d76b2b135930a1` |
+| ELF | `565dd115dd8afc2e1e5f451186dda6dc23425632800239cf78b4fc24fc3c479c` |
+| Mapa de enlace | `6b4362a07b5cecb034c3b565cbfdc67f0e3a49b736732e755f85313435beea17` |
+
+Mapa, comparativas y capturas reales en `/workspace/shared/Adventura-7.1-Revision/`. La aprobación visual y D-04 quedan pendientes.
+
+## Primer candidato — referencia histórica
+
 Candidato para aprobación visual sobre `e4099e67` (`adventura-6.9-stable`). Hoenn, Isla Privada. La parcela forma parte del chalet adquirido y reutiliza sus dos banderas de propiedad. El mapa es explorable y conserva al acompañante ordinario.
 
 ## Mapa y accesos

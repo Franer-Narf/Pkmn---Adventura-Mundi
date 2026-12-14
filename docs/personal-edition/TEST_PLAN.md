@@ -1,3 +1,7 @@
+## 7.1 — validación de la revisión gráfica
+
+Se repitieron 18/18 comprobaciones del recorrido en la parcela y se añadieron 3/3 de Continuar desde el candidato anterior. Los 28 emplazamientos, el pozo, los metatiles exteriores al cambio y todas las colisiones conservan su verificación. Se reutilizan el acceso restringido, la recuperación en mGBA y las 17/17 comprobaciones del chalet del primer candidato. [Detalle de la revisión](PHASE7_1.md#revisión-gráfica-del-candidato)
+
 ## 7.1 — validación dirigida
 
 26/26 aserciones mGBA de parcela, acceso protegido y recuperación, más 17/17 de regresión del chalet. Comprobaciones de conectividad, colisiones, aislamiento del mosaico, ABI 63/63, constantes 26/26 y exclusión de Arceus 18/18. Ambos slots verifican 14/14 sectores. Las pruebas de ferri, adquisición y base secreta conservan las dependencias de la Fase 6. [Casos, evidencias y reproducción](PHASE7_1.md#resultados).

@@ -151,10 +151,11 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    // Chalet interiors are fixed. Their cached view can still contain metatile IDs from an
-    // earlier artwork set, so keep the room just loaded from ROM.
+    // The furnished rooms and the garden use fixed layouts. Older save views
+    // can still contain metatile IDs from previous artwork, so keep the ROM layout.
     if (gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET1F
-     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET2F)
+     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET2F
+     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_GARDEN)
         LoadSavedMapView();
     RunOnLoadMapScript();
     UpdateHarvestMarkers();

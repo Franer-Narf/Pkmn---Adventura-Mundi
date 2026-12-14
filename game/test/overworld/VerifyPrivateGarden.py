@@ -12,6 +12,74 @@ from VerifyPrivateIsland import (
 )
 
 
+ART_BASE = "adventura-7.1-parcela-WIP"
+
+
+def check_art(layout, blocks, fields):
+    old_blocks = struct.unpack(f"<{len(blocks)}H", snapshot(ART_BASE, layout["blockdata_filepath"]))
+    w = layout["width"]
+    edited = fields | {(x, y) for x in range(6, 15) for y in range(4)}
+    assert all((old ^ new) & 0xFC00 == 0 for old, new in zip(old_blocks, blocks))
+    rustboro = "data/tilesets/secondary/rustboro"
+    before = snapshot(ART_BASE, f"{rustboro}/metatiles.bin")
+    after = (ROOT / rustboro / "metatiles.bin").read_bytes()
+    old_attrs = snapshot(ART_BASE, f"{rustboro}/metatile_attributes.bin")
+    new_attrs = (ROOT / rustboro / "metatile_attributes.bin").read_bytes()
+    old_tiles = list(tiles(io.BytesIO(snapshot(ART_BASE, f"{rustboro}/tiles.png"))))
+    new_tiles = list(tiles(ROOT / rustboro / "tiles.png"))
+    primary = (ROOT / "data/tilesets/primary/general/night_metatiles.bin").read_bytes()
+
+    def refs(data, tile):
+        return struct.unpack_from("<8H", data, (tile - 512) * 16)
+
+    for i, block in enumerate(blocks):
+        if (i % w, i // w) in edited:
+            continue
+        assert block == old_blocks[i]
+        index = block & 1023
+        if index < 512:
+            continue
+        assert (index - 512) * 2 + 2 <= len(old_attrs)
+        pos = (index - 512) * 2
+        assert new_attrs[pos:pos + 2] == old_attrs[pos:pos + 2]
+        assert refs(before, index) == refs(after, index)
+        for ref in refs(after, index):
+            tile = (ref & 1023) - 512
+            if tile >= 0:
+                assert old_tiles[tile].tobytes() == new_tiles[tile].tobytes()
+
+    # Each interior of a bed uses the original Route 104 berry-soil quadrants.
+    # All six pieces must use only these native soil and edge tiles, with no top layer.
+    soil_refs = {ref & ~0xC00 for i in (0x14B, 0x14C, 0x14D)
+                 for ref in struct.unpack_from("<4H", primary, i * 16)}
+    soil_ids = {blocks[y * w + x] & 1023 for x, y in fields}
+    assert len(soil_ids) == 6
+    for tile in soil_ids:
+        parts = refs(after, tile)
+        assert not any(parts[4:]) and {ref & ~0xC00 for ref in parts[:4]} <= soil_refs
+        assert struct.unpack_from("<H", new_attrs, (tile - 512) * 2)[0] == 0
+    assert {(i % w, i // w) for i, block in enumerate(blocks) if (block & 1023) in soil_ids} == fields
+    assert refs(after, blocks[5 * w + 4] & 1023)[:4] == struct.unpack_from("<4H", primary, 0x14C * 16)
+
+    door = blocks[3 * w + 10] & 1023
+    assert door == old_blocks[3 * w + 10] & 1023
+    still = Image.new("P", (16, 32))
+    for row in (2, 3):
+        for i, ref in enumerate(refs(after, blocks[row * w + 10] & 1023)[4:]):
+            assert ref >> 12 == 6
+            art = new_tiles[(ref & 1023) - 512]
+            if ref & 0x400:
+                art = art.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            if ref & 0x800:
+                art = art.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+            still.paste(art, (8 * (i % 2), 8 * (i // 2) + 16 * (row - 2)))
+    with Image.open(ROOT / "graphics/door_anims/private_garden.png") as animation:
+        assert animation.size == (16, 96)
+        assert animation.crop((0, 0, 16, 32)).tobytes() == still.tobytes()
+        assert len({animation.crop((0, y, 16, y + 32)).tobytes() for y in (0, 32, 64)}) == 3
+    print("PASS: facade and six native soil transitions are isolated, the closed door matches frame zero")
+
+
 def check_graphics(world):
     path = ROOT / "data/tilesets/secondary/rustboro"
 
@@ -82,8 +150,8 @@ def main():
 
     plots = [(3, 5, 3), (14, 5, 3), (2, 9, 4), (14, 9, 4)]
     fields = {(x + dx, y + dy) for x, y, size in plots for dx in range(size) for dy in (0, 1)}
-    soil = cells[3, 5] & 1023
-    assert len(fields) == 28 and {cell for cell, block in cells.items() if block & 1023 == soil} == fields
+    assert len(fields) == 28
+    check_art(layout, blocks, fields)
     assert all(cell not in walk and set(neighbors(cell)) & walk for cell in fields)
     assert {(x, y) for x in range(7, 13) for y in range(8, 12)} <= walk
     assert all((x, y) not in walk for x in (16, 17) for y in (2, 3))
