@@ -1,3 +1,7 @@
+## 7.1 — persistencia de la posición en la parcela
+
+El mapa 0x6503 se añade sin renumerar IDs existentes. Las banderas 0xDD8 y 0xDD9 protegen el acceso. Coste de persistencia 0 B, SaveBlock2 3.892 B con cuenta en 0xF30 y margen 76 B. El candidato carga partidas propias de 6.9. Verificación de ambos slots, checksums y recuperación de la generación anterior con la posición, el reloj, ambos saldos y todo el estado de la misma generación. [Pruebas de guardado](PHASE7_1.md#resultados).
+
 ## 6.9 — recuperación integrada banco, chalet y base secreta
 
 Dos generaciones sobre una copia de 6.8. Continue recupera la generación 15 anterior a las compras tras invalidar el sector bancario de la 16. Se conserva la combinación de posición, propietario, efectivo, banco, equipo activo, cajas, equipos regionales, base, decoraciones, acompañante y reloj de la misma generación. El comprobador compara los cuatro bloques de la recuperación con el slot anterior válido. Se conservan v16/AMND, bankAccount en 0xF30, 0xDD8 y 0xDD9 y los tamaños de 6.8. [Detalle de ambas generaciones](PHASE6_CLOSE.md)

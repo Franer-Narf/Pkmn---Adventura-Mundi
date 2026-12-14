@@ -1,3 +1,20 @@
+## 7.1 — recursos de la parcela
+
+| Recurso | Usado (B) | Margen (B) | Δ vs. 6.9 (Debian) |
+|---|---:|---:|---:|
+| ROM enlazada | 23.175.324 | 10.379.108 | +4.264 |
+| EWRAM | 239.484 | 22.660 | 0 |
+| IWRAM | 28.204 | 4.564 | 0 |
+| SaveBlock2 | 3.892 | 76 | 0 |
+
+| Fotograma muestreado | Heap (B) | Sprites | OAM | Tiles OBJ | Paletas OBJ | Tareas |
+|---|---:|---:|---:|---:|---:|---:|
+| Llegada diurna | 11.520 | 32 | 8 | 86 | 3 | 4 |
+| Pradera de día | 11.520 | 32 | 10 | 86 | 3 | 4 |
+| Pradera de noche | 11.520 | 8 | 4 | 38 | 3 | 4 |
+
+La lluvia diurna estaba activa en el escenario de prueba. Las cifras son muestras de mGBA. La ocupación al representar simultáneamente plantas maduras y seis Pokémon es una validación pendiente. [Previsión de capacidad](PHASE7_1.md#gráficos-y-capacidad).
+
 ## 6.9 — balance de recursos de la Fase 6
 
 | Recurso | Usado (B) | Margen (B) | Δ vs. 6.8 | Δ vs. 5.9 (Debian) | Δ histórico vs. Fase 0 (Ubuntu) |

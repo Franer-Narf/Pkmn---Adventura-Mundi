@@ -1,3 +1,7 @@
+## 7.1 — parcela trasera en revisión visual
+
+Candidato local `adventura-7.1-parcela-WIP`. Parcela Hoenn de 20 × 16, accesible desde la puerta norte del chalet adquirido. Fachada posterior, pozo lateral, pradera y 28 posiciones preparadas. Guardar/Continuar y recuperación de slot verificados. Aprobación visual y cierre estable pendientes. La siguiente subtarea requiere autorización. [Ficha y pruebas](PHASE7_1.md)
+
 ## 6.9 — Fase 6 completada en alcance dirigido
 
 Cierre `adventura-6.9-stable` sobre la ROM de 6.7 y 6.8. Se acreditan RF-11 en adquisición, construcción y acceso residencial, RF-12, RF-13, V32-P05, O-07 y O-08 en el alcance de la fase. RF-26 y D-04 conservan los pendientes de economía y parcela. Pasaron 21/21 comprobaciones mGBA nuevas y se reutilizan las evidencias de 6.1–6.8. La Fase 7 requiere autorización expresa. [Informe consolidado](PHASE6_CLOSE.md)

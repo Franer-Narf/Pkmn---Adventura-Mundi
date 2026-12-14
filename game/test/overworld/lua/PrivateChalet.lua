@@ -130,11 +130,9 @@ local function tour()
     waypoint({{6,8},{6,5}})) then return end
   follower.resources("chalet ground floor")
   F.shot("ground-room")
-  if not F.check("the rear door is reachable and stays closed",
-    F.leg(6,2)) then return end
-  F.press("Up",18);F.idle(20)
-  F.check("walking into the rear door cannot leave the room",at(ground,6,2) and face()==2)
-  F.shot("closed-garden-door")
+  -- PrivateGarden exercises this door and its separate ownership gate.
+  if not F.check("the rear door approach is reachable without an unintended warp",
+    F.leg(6,2) and at(ground,6,2)) then return end
   if not F.check("Save/Continue on 1F preserves position, ownership, wallet, bank and global data",
     B.saveContinue() and at(ground,6,2) and F.r32(S.gSaveCounter)==10 and recordsIntact()) then return end
   if not F.check("the northeast door opens and closes, linking 1F to the safe 2F landing facing south",

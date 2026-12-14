@@ -1,3 +1,7 @@
+## Parcela de Isla Privada
+
+`PrivateIsland_Garden` es un mapa exterior de Hoenn. Su conexión bidireccional usa los warps animados de puerta. El metatile de entrada de la planta baja se habilita al cargar el mapa mediante el predicado compartido de propiedad del chalet. Los bancales y el pozo son metatiles sólidos. [Mapa y presupuesto](PHASE7_1.md).
+
 ## 2.4 — correspondencia ambiental y de combate, 2026-12-05
 
 Se conserva la selección y aplicación meteorológica de 2.3. La única configuración funcional nueva es `B_OVERWORLD_SNOW=GEN_8`; `battle_util.c` reutiliza `FIELD_EFFECT_OVERWORLD_WEATHER` para iniciar sin clima, sol, lluvia o granizo a partir del campo. Los movimientos y habilidades mantienen sus rutas propias, incluida nieve moderna de otros orígenes. `follower_helper.c` consulta lluvia ambiental para reacciones existentes; bayas mantienen su temporizador de 2.1 sin dependencia meteorológica directa. Sin campos de guardado ni buffers nuevos. La política de bicicletas aprobada se planifica en 5.2, sin implementación ni inventario técnico en 2.4.

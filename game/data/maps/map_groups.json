@@ -1459,6 +1459,7 @@
   "gMapGroup_PrivateIsland": [
     "PrivateIsland_Exterior",
     "PrivateIsland_Chalet1F",
-    "PrivateIsland_Chalet2F"
+    "PrivateIsland_Chalet2F",
+    "PrivateIsland_Garden"
   ]
 }

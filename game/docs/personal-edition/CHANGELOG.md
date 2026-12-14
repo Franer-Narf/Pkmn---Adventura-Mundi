@@ -1,3 +1,7 @@
+## 7.1 — candidato de parcela trasera
+
+Añadida la parcela de 20 × 16 con una fachada posterior, pozo lateral, cuatro bancales y pradera. La puerta norte se habilita con la propiedad residencial y enlaza en ambos sentidos con animación. Candidato local pendiente de aprobación visual. [Evidencia y reproducción](PHASE7_1.md).
+
 ## 6.9 — cierre dirigido de la Fase 6
 
 - Acreditado el recorrido integrado entre el banco convencional, las dos compras, el chalet y el ferri con una base secreta decorada.
