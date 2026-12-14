@@ -1,3 +1,11 @@
+## 6.6 — candidato de chalet amueblado pendiente de aprobación visual
+
+Base estable `046d3bb77d65b444873d371ffc02c721843e9397`, publicada junto con `adventura-6.5-stable` en el remoto privado `adventura`. La fachada aprobada de `5a6891d6` conserva su huella, gráficos y dimensiones.
+
+Las dos plantas tienen 13 × 10 metatiles cada una, con una zona interior útil de 11 × 7. La puerta de la isla en (48,33) abre solo para propietarios del conjunto. La planta baja reúne cocina, comedor y salón, con pasillo de un metatile y acceso frontal al PC. La planta alta ofrece el dormitorio con cama matrimonial, armario y consola. La conexión noreste utiliza puertas de un metatile y warps originales. La puerta norte central queda cerrada hasta la parcela.
+
+La validación dirigida acredita acceso y navegación con acompañante, el reloj interior, Save/Continue en ambos pisos y recuperación coherente de la planta baja al dañar el slot de la alta. El candidato conserva v16/AMND y excluye Arceus. ROM enlazada 23.168.132 B, EWRAM 239.484 B e IWRAM 28.204 B. El checkpoint local `adventura-6.6-interiores-WIP` queda para aprobación visual. 6.7 sigue pendiente. Material visual en `/workspace/shared/Adventura-6.6/`.
+
 ## 6.5 — compra y construcción exterior del chalet completadas
 
 Base `175a0267a999adc40d947d5cdd7321945fd241b9` y `adventura-6.4-stable`, coincidentes con `main` en el remoto privado `adventura`. Las dos referencias de 6.3 se conservan.

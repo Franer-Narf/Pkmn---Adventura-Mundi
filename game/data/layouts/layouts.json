@@ -13585,6 +13585,32 @@
       "border_filepath": "data/layouts/PrivateIsland_Exterior/border.bin",
       "blockdata_filepath": "data/layouts/PrivateIsland_Exterior/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_CHALET1F",
+      "name": "PrivateIsland_Chalet1F_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrivateChalet",
+      "border_filepath": "data/layouts/PrivateIsland_Chalet1F/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Chalet1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_CHALET2F",
+      "name": "PrivateIsland_Chalet2F_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrivateChalet",
+      "border_filepath": "data/layouts/PrivateIsland_Chalet2F/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Chalet2F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

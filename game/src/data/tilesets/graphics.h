@@ -4381,3 +4381,16 @@ const u16 gTilesetPalettes_JohtoIndigoPlateau[][16] =
     INCGFX_U16("data/tilesets/secondary/johto_indigo_plateau/palettes/11.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/johto_indigo_plateau/palettes/12.pal", ".gbapal"),
 };
+
+// Compact secondary tileset used only by the two chalet interiors.
+const u32 gTilesetTiles_PrivateChalet[] = INCGFX_U32("data/tilesets/secondary/private_chalet/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_PrivateChalet[][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/06.pal", ".gbapal"),
+    [7] = INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/07.pal", ".gbapal"),
+    [8] = INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/08.pal", ".gbapal"),
+    [9] = INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/09.pal", ".gbapal"),
+    [10] = INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/10.pal", ".gbapal"),
+    [11] = INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/11.pal", ".gbapal"),
+    [12] = INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/12.pal", ".gbapal"),
+};

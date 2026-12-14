@@ -44,7 +44,15 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 48,
+      "y": 33,
+      "elevation": 4,
+      "dest_map": "MAP_PRIVATE_ISLAND_CHALET1F",
+      "dest_warp_id": "0"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

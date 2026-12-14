@@ -1,3 +1,15 @@
+## 6.6 — validación dirigida del candidato interior
+
+| Evidencia | Resultado y cobertura |
+|---|---|
+| `PrivateChalet` | 18/18. Entrada desde guardado propio de 6.5, salida y vueltas entre plantas, paso completo del PC, puerta trasera cerrada, mobiliario sólido, reloj, acompañante único, acceso a cama/armario/consola y Continue por piso. Se conservan banco, efectivo, equipo, PC, equipos regionales y posición de curación. |
+| `PrivateChaletDenied` | 3/3. El guardado con isla y sin chalet puede pisar el solar y permanece en el exterior. |
+| `PrivateChaletRecovery` | 3/3. Recupera planta baja, saldo y dos propiedades al invalidar el slot de la superior. La puerta interior sigue operativa. |
+| `PrivateIslandChalet` | 23/23, regresión dirigida sobre la puerta ahora transitable. Compra por el menú real, ida y vuelta por ferri, economía, huella, día/noche y Continue. |
+| Estática y ABI | `VerifyPrivateIsland.py`, límites de metatiles, scripts y desembarcos. `ValidateLandings.py` conserva el único hallazgo conocido de Ruta 26. ABI 56/56, constantes 26/26, ambos slots 14/14, Arceus excluido 18/18. |
+
+47/47 aserciones Lua con `VERDICT`, `case-result` y salida 0. Se conservan las 5/5 pruebas C de transacción de 6.5 porque esa ruta y la API bancaria siguen iguales. No se añadieron tests C para el uso de warps originales. Se reutiliza la evidencia de Surf, Cascada y límites exteriores de las fases anteriores. Las capturas son de mGBA en los dos mapas del candidato.
+
 ## 6.5 — cobertura dirigida del candidato de chalet
 
 | Evidencia | Resultado y cobertura |

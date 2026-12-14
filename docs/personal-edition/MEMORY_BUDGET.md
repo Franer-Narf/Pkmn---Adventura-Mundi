@@ -1,3 +1,15 @@
+## 6.6 — coste del candidato de interiores
+
+| Región | Usado (B) | Margen (B) | Δ vs. 6.5 Debian | Δ vs. Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.168.132 | 10.386.300 | +4.880 | −165.636 |
+| EWRAM | 239.484 | 22.660 | 0 | +16 |
+| IWRAM | 28.204 | 4.564 | 0 | −8 |
+
+Cada mapa aporta 260 B de blockdata, 8 B de borde y 28 B de layout. El secundario compartido ocupa 2.412 B de tiles comprimidos, 1.088 B de definiciones, 136 B de atributos, 416 B de tabla de paletas y 24 B de descriptor. Usa 123 slots gráficos de 8 × 8, 16 de piezas originales y 107 nuevos. Incluye siete paletas secundarias, tres adaptadas al chalet y cuatro reutilizadas. El resto del incremento recoge cabeceras, warps, registros y el cambio en la carga de la puerta. No añade campos ni bits de guardado y SaveBlock2 conserva 3.892 B con margen de 76 B.
+
+Muestras Lua en ambas plantas con el acompañante presente. Heap 11.520 B de payload, 8 sprites activos, 4 OAM, 38 tiles OBJ, 3 paletas OBJ y 4 tareas por planta en las posiciones capturadas. Se conserva la carga BG del motor. Las muestras no constituyen máximos dinámicos globales. La comparación histórica cruza entornos y toolchains.
+
 ## 6.5 — coste del candidato exterior
 
 | Región | Usado (B) | Margen (B) | Δ vs. 6.4 Debian | Δ vs. Fase 0 Ubuntu |

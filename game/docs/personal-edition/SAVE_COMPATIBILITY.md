@@ -1,3 +1,9 @@
+## 6.6 — persistencia dentro del chalet
+
+El candidato carga una partida propia de 6.5 guardada delante del chalet. Save/Continue verifica (6,2) en la planta baja y (1,2) en la planta alta, con formato v16/AMND, propiedades, selección del acompañante, fondos, equipo y PC intactos. Los nuevos mapas usan IDs añadidos en 0x6501 y 0x6502 y los layouts 1046 y 1047.
+
+La generación 10 guarda la planta baja y la 11 la planta alta. Ambos slots conservan 14/14 sectores y checksums regionales válidos. Al dañar un byte del banco del slot 11, Continue selecciona la generación 10. Se comprueba que 5.000 ₽ de efectivo, 899.999.999 ₽ de banco y las dos propiedades permanecen juntos y se puede subir de nuevo. La vivienda no cambia el punto de curación. Guardar dentro de una planta requiere una versión que reconozca su nuevo mapa.
+
 ## 6.5 — chalet y recuperación anterior
 
 `FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET` (0xDD9) usa el bit contiguo a la propiedad de la isla en el byte ya cubierto de SaveBlock1. Mantiene v16/AMND, el tamaño de los bloques, `bankAccount` en 0xF30, los equipos regionales y los checksums. Una partida propia de 6.4 con la isla adquirida carga el solar vacío.

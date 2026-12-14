@@ -1,3 +1,65 @@
+## 6.6 — reproducción del candidato amueblado
+
+Base `046d3bb77d65b444873d371ffc02c721843e9397` (`adventura-6.5-stable`). Los hashes y recursos de referencia coinciden con el candidato aprobado de 6.5. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.168.132 B, cartucho de 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `fd12884b59193b1b5391540cbc115b91441779bba0e5dadf17b226e78481d512` |
+| ELF | `d036c763aa302cf9794bf85857610b77d1feae8f0e5d6462b40c2422fa5c794d` |
+| Mapa | `cd73e61305cdd0a153f905008e2b437dc56b3a3c4fe341fef208c5cc126f201e` |
+
+Desde `game/`, la partida de entrada se toma del caso de compra de 6.5, generación 9 en el exterior. La copia de 131.072 B tiene SHA-256 `80cae31f7bf7d1e307af496251e7034013ae7dc8e6431df78eed7d2eefddacd1`. El caso sin chalet reutiliza la copia de recuperación de 6.5.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-6
+lua=test/overworld/lua
+mkdir -p "$work"
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+python3 test/overworld/VerifyPrivateIsland.py
+python3 test/overworld/ValidateScripts.py
+python3 test/overworld/ValidateMetatileBounds.py
+python3 test/overworld/ValidateLandings.py
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py --check -v
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/RenderPrivateIsland.py "$work/planta-baja.png" --floor 1
+python3 test/overworld/RenderPrivateIsland.py "$work/planta-superior.png" --floor 2
+prior="$(sed -n 's/^case-dir: //p' .cache/phase6-5/PrivateIslandChalet.log)"
+head -c 131072 "$prior/emulator/Verify1.sav" > "$work/own-6.5.raw.sav"
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/release"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/release" --out "$work/runs" --timeout 220 "$@"
+}
+run_lua "$lua/PrivateChalet.lua" pokemonworld.gba "$work/own-6.5.raw.sav" > "$work/PrivateChalet.log"
+run_lua --case-name PrivateChaletDenied --env PW_CHALET_CASE=denied \
+  "$lua/PrivateChalet.lua" pokemonworld.gba .cache/phase6-5/damaged.raw.sav
+run_lua --case-name PrivateIslandChalet --env PW_ISLAND_CASE=chalet \
+  "$lua/PrivateIsland.lua" pokemonworld.gba .cache/phase6-5/own-6.4.raw.sav
+
+saved="$(sed -n 's/^case-dir: //p' "$work/PrivateChalet.log")/emulator/Verify1.sav"
+for slot in 0 1; do
+  python3 test/overworld/SavePatch.py --slot "$slot" "$saved"
+done
+PYTHONPATH=test/overworld python3 - "$saved" "$work/regression.raw.sav" <<'PY'
+import sys
+from pathlib import Path
+from SavePatch import ID_SB2, SECTOR_SIZE, Save, V
+
+save = Save(sys.argv[1])
+assert save.save_counter == 11 and all(slot['status'] == 'OK' for slot in save.slots)
+save.flash[save.holder[ID_SB2] * SECTOR_SIZE + V['SB2.bankAccount']] ^= 1
+Path(sys.argv[2]).write_bytes(save.flash)
+assert Save(sys.argv[2]).save_counter == 10
+PY
+run_lua --case-name PrivateChaletRecovery --env PW_CHALET_CASE=restore \
+  "$lua/PrivateChalet.lua" pokemonworld.gba "$work/regression.raw.sav"
+```
+
+Los cuatro casos suman 47/47 aserciones Lua y salida 0. Los PNG completos reproducen la rejilla y sus capas, y las capturas de mGBA muestran los recorridos y posiciones reales. Permanecen fuera de Git las capturas, partidas y artefactos. Se conserva el maestro histórico y sus 32 extractos.
+
 ## 6.5 — reproducción del chalet aprobado
 
 Base `175a0267a999adc40d947d5cdd7321945fd241b9`. El cierre de 6.5 es documental. Los hashes de la ROM, ELF y mapa coinciden con la compilación validada del candidato aprobado `5a6891d6`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.163.252 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.

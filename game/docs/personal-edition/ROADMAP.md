@@ -7,7 +7,7 @@
 | 6.3 Diseño, ubicación y acceso a la isla | Completada en alcance dirigido con aprobación visual expresa. Exterior de 92 × 80, navegación y retorno probados. Referencia `adventura-6.3-redisenio-stable`. RF-11 y D-04 parciales. |
 | 6.4 Compra y acceso a la isla | Completada en alcance dirigido. Adquisición atómica por 50.000.000 ₽, ferri gratuito desde Calagua para propietarios y guardado v16/AMND. RF-11 parcial hasta el chalet. |
 | 6.5 Compra y construcción instantánea del chalet | Completada en alcance dirigido. Fachada de `5a6891d6` aprobada expresamente, con cierre en `adventura-6.5-stable`. |
-| 6.6 Chalet amueblado de dos plantas | Pendiente de autorización. |
+| 6.6 Chalet amueblado de dos plantas | Candidato de los dos interiores amueblados y conectados. Validado en alcance dirigido y pendiente de aprobación visual. |
 | 6.7 Cama matrimonial y PC doméstico | Pendiente de autorización. |
 | 6.8 Bases secretas originales y coexistencia con la vivienda | Pendiente de autorización. |
 | 6.9 Regresión dirigida y cierre | Pendiente de autorización. |
