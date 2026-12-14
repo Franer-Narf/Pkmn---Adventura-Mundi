@@ -1,6 +1,6 @@
-## Fase 7 — 7.1 en revisión visual
+## Fase 7 — 7.1 cerrada en alcance dirigido
 
-7.1 dispone de un candidato local que conecta la parcela con la puerta norte del chalet. Se mantiene la pradera central, los cuatro bancales y el pozo previstos. Su aprobación visual y el cierre de D-04 quedan pendientes. 7.2–7.9 siguen pendientes. [Alcance del candidato](PHASE7_1.md)
+`adventura-7.1-stable` identifica la parcela aprobada de 20 × 16, conectada por la puerta norte del chalet, con patio, 28 posiciones de cultivo y pozo ornamental. D-04 se resuelve en dimensiones, distribución y conexión. 7.2–7.9 quedan pendientes. [Cierre de 7.1](PHASE7_1.md#cierre-estable)
 
 ## Fase 6 — completada en alcance dirigido
 

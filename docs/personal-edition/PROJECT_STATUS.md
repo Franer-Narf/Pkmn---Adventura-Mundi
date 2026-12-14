@@ -1,3 +1,9 @@
+## 7.1 — parcela trasera aprobada y cerrada
+
+Aprobación visual expresa del 2026-12-14 para `acbbd6ad`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.2–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)
+
+## Historial de candidatos de 7.1
+
 ## Sombreado lateral de 7.1 en revisión
 
 El candidato local `adventura-7.1-parcela-sombras-WIP` aclara los bordes de la fachada trasera. La altura y la accesibilidad de los bancales conservan el diseño del candidato anterior. El cierre sigue pendiente de aprobación visual. [Detalle](PHASE7_1.md#sombreado-de-la-fachada-posterior)
