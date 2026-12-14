@@ -1,3 +1,7 @@
+## 6.9 — alcance del cierre y referencia de la parcela
+
+Se cierra la Fase 6 en alcance dirigido. RF-26 mantiene pendientes los servicios de interés, ahorro y premios. D-04 deja pendiente la parcela y la puesta en uso de su conexión definitiva desde la puerta norte de la planta baja (6,1), todavía cerrada. La referencia de 20 × 15 mantiene la fachada posterior arriba, puerta de un metatile, 28 posiciones de cultivo, pradera central para seis Pokémon no huevo, árboles completos y límite montañoso inaccesible. El pozo lateral de piedra de unos 2 × 2 conserva pendiente la decisión sobre riego. [Referencia y exclusiones](PHASE6_CLOSE.md)
+
 ## 6.8 — alcance de las bases secretas originales
 
 RF-12 conserva una base secreta propia y sus traslados por separado de la vivienda fija. El PC de la base conserva Decoración, Recoger y Apagar. La decoración de la base y la de la habitación del jugador tienen listas de colocación independientes y comparten el inventario original. La cueva decorativa de Isla Privada conserva su colisión, su comportamiento normal y la ausencia de evento de base secreta.

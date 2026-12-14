@@ -1,3 +1,27 @@
+## 6.9 — balance de recursos de la Fase 6
+
+| Recurso | Usado (B) | Margen (B) | Δ vs. 6.8 | Δ vs. 5.9 (Debian) | Δ histórico vs. Fase 0 (Ubuntu) |
+|---|---:|---:|---:|---:|---:|
+| ROM enlazada | 23.171.060 | 10.383.372 | 0 | +31.644 | −162.708 |
+| EWRAM | 239.484 | 22.660 | 0 | +4 | +16 |
+| IWRAM | 28.204 | 4.564 | 0 | 0 | −8 |
+
+El cartucho permanece en 33.554.432 B. La comparación histórica cruza entornos y toolchains. SaveBlock1, SaveBlock2, SaveBlock3 y Pokémon Storage conservan 14.752, 3.892, 1.408 y 34.144 B, con márgenes de 1.120, 76, 216 y 1.568 B. Frente a 5.9, la fase añade los 4 B del registro bancario en SaveBlock2. Las banderas residenciales usan dos bits existentes de SaveBlock1. 6.9 añade 0 B en todos los bloques.
+
+Se reutilizaron GeneralNight y Rustboro para el exterior. La isla usa 14.720 B de blockdata y el búfer expandido existente. La fachada añade 50 metatiles a Rustboro y aplica 54 casillas del solar de 13 × 8. Los interiores reutilizan el primario Building y cuentan con un tileset secundario propio de 197 piezas de 8 × 8 y 79 metatiles. La puerta se adapta de Ciudad Calagua y el monitor usa dos metatiles contiguos para la animación original.
+
+| Escenario medido previamente | Heap (B) | Sprites | OAM | Tiles OBJ | Paletas OBJ | Tareas |
+|---|---:|---:|---:|---:|---:|---:|
+| Confirmación bancaria convencional, 6.2 | 17.920 | 16 | 12 | 70 | 6 | 5 |
+| Muelle diurno, 6.3 | 12.288 | 35 | 22 | 154 | 5 | 5 |
+| Surf, 6.3 | 11.520 | 26 | 20 | 78 | 3 | 4 |
+| Pradera nocturna, 6.3 | 11.520 | 8 | 4 | 38 | 3 | 4 |
+| Menú del PC del chalet, 6.7 | 13.440 | 8 | 4 | 38 | 3 | 5 |
+| Banco del chalet, 6.7 | 17.280 | 8 | 4 | 38 | 3 | 5 |
+| Base con escritorio, neumático y muñeco, 6.8 | 11.520 | 10 | 4 | 43 | 4 | 4 |
+
+La confirmación bancaria convencional registró 3 ventanas y 304 tiles de ventana BG. Las cifras son muestras de los escenarios citados. Los máximos dinámicos globales siguen pendientes.
+
 ## 6.8 — recursos de las bases secretas y la vivienda
 
 Δ respecto a 6.7 de 0 B en ROM, EWRAM, IWRAM y guardado. ROM enlazada 23.171.060 B, EWRAM 239.484 B e IWRAM 28.204 B. SaveBlock2 3.892 B con 76 B de margen.

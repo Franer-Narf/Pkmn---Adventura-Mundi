@@ -547,7 +547,12 @@ end
 F.run(function()
   local mode = os.getenv("PW_ISLAND_CASE") or ""
   if F.check("boots the disposable own save through Continue",F.boot(nil,true)) then
-    if mode=="secret-base-coexistence" then
+    if mode=="phase6-residential" or mode=="phase6-recovery" then
+      require("phase6_residential")(F,S,B,{
+        arrived=arrived, bytes=bytes, flag=flag, terms=terms, confirmPrompt=confirmPrompt,
+        travel=travel, visitDock=visitDock, visitHarbor=visitHarbor,
+      },mode=="phase6-recovery")
+    elseif mode=="secret-base-coexistence" then
       local function data()
         -- Original SecretBase slot, bedroom decorations and inventories. SavePatch verifies the ABI.
         return bytes(F.sb1()+0x1E9C,160)..bytes(F.sb1()+0x2B1C,176)

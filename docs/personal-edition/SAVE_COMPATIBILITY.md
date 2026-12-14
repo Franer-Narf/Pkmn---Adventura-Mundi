@@ -1,3 +1,7 @@
+## 6.9 — recuperación integrada banco, chalet y base secreta
+
+Dos generaciones sobre una copia de 6.8. Continue recupera la generación 15 anterior a las compras tras invalidar el sector bancario de la 16. Se conserva la combinación de posición, propietario, efectivo, banco, equipo activo, cajas, equipos regionales, base, decoraciones, acompañante y reloj de la misma generación. El comprobador compara los cuatro bloques de la recuperación con el slot anterior válido. Se conservan v16/AMND, bankAccount en 0xF30, 0xDD8 y 0xDD9 y los tamaños de 6.8. [Detalle de ambas generaciones](PHASE6_CLOSE.md)
+
 ## 6.8 — guardado de bases secretas y propiedades
 
 Se conservan v16/AMND y todos los offsets. SavePatch acredita el comienzo de las bases en SaveBlock1 (0x1E9C), los 160 B de la entrada, los arrays de muebles y posiciones, y las ubicaciones de la habitación y su inventario. La única entrada propia sigue siendo la primera.

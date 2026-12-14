@@ -1,3 +1,44 @@
+## 6.9 — reproducción del cierre de la Fase 6
+
+Base `0c8335fa` (`adventura-6.8-stable`). Se verificó la identidad de los tres artefactos de 6.7 y 6.8. Se usó Debian 13.7 de Codex Cloud y el paquete mGBA existente. No se recompiló.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `7a873a8d849453d57ca19c06832d3c860e34b254dcdc22013d369378cdcaef2f` |
+| ELF | `4447d5d4948dad9d9f4825c294f0156b2fc612adf5879a86470c3aad99b8df9f` |
+| Mapa | `96b47b4afb203104596f25cce97cdac3b492a0dea31781fc41bbfb0e79d07202` |
+
+La entrada es la flash de 131.072 B de SecretBaseDecoratedFixture de 6.8, generada con los pasos de la sección siguiente. La copia usada tenía SHA-256 `6a205cb1a08091ca1d9b18e371c2421d71cc2786bec18c3a11ef2811558c0cf0`. Ejecutar desde game/ en un directorio de trabajo nuevo. Se puede reutilizar un paquete existente si conserva los hashes de referencia.
+
+~~~bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-9
+mkdir -p "$work"
+sha256sum pokemonworld.{gba,elf,map}
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py --check -v
+python3 tools/verify_arceus_exclusion.py
+for check in VerifyPrivateIsland ValidateMetatileBounds ValidateScripts ValidateDoorAnims; do
+  python3 "test/overworld/$check.py"
+done
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/release"
+run_lua() {
+  local name=$1
+  shift
+  python3 test/overworld/NativeRunner.py run --bundle "$work/release" --out "$work/runs" \
+    --timeout 150 --case-name "$name" "$@" > "$work/$name.log"
+}
+lua=test/overworld/lua/PrivateIsland.lua
+run_lua Phase6Residential --env PW_ISLAND_CASE=phase6-residential "$lua" pokemonworld.gba .cache/phase6-8/decorated.raw.sav
+saved="$(sed -n 's/^case-dir: //p' "$work/Phase6Residential.log")/emulator/Verify1.sav"
+python3 test/overworld/VerifyPhase6Save.py "$saved" "$work/damaged.raw.sav"
+oracle="$(sed -n 's/^RECOVERY_ORACLE=//p' "$work/Phase6Residential.log")"
+run_lua Phase6Recovery --env PW_ISLAND_CASE=phase6-recovery --env "PW_PHASE6_ORACLE=$oracle" "$lua" pokemonworld.gba "$work/damaged.raw.sav"
+~~~
+
+Las capturas de la ejecución se conservan en /workspace/shared/Adventura-6.9/. La [validación dirigida](TEST_PLAN.md) distingue resultados nuevos de evidencias reutilizadas.
+
 ## 6.8 — artefactos conservados y reproducción
 
 Base `90b535df` (`adventura-6.7-stable`). Los cambios se limitan a pruebas y documentación. Se reutilizan la ROM, el ELF y el mapa de 6.7 con identidad SHA-256 verificada.

@@ -1,3 +1,9 @@
+## 6.9 — cierre dirigido de la Fase 6
+
+- Acreditado el recorrido integrado entre el banco convencional, las dos compras, el chalet y el ferri con una base secreta decorada.
+- Verificada la recuperación del slot anterior a las compras con el conjunto de datos coherente.
+- Conservados los artefactos de juego de 6.7 y 6.8. Publicación de pruebas y documentación.
+
 ## 6.8 — bases secretas originales validadas
 
 - Recuperadas las dos suites de bases secretas sobre la ROM de publicación. El repertorio se selecciona por acción y los viajes se prueban con la autorización internacional preparada.

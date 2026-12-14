@@ -4965,6 +4965,14 @@ nickname, OT and checksum; the NPC printed the expected lines; no crash; control
 base PP. Unfixed 411/414 (Fury Cutter 16/20, Rollout 0/20, the boxed Mew's Fury Cutter 16/20), fixed
 414/414. The Kanto tutor (party menu, `SetMonMoveSlot`) and the relearners (which set the bit on every
 init) are the controls and pass both ways.
+### Phase 6 residential integration (`PrivateIsland.lua`)
+
+PW_ISLAND_CASE=phase6-residential uses a disposable decorated 6.8 save for conventional banking,
+both purchases, ferry round trip, bed, global storage, domestic banking and Continue. The
+phase6-recovery mode validates the preceding generation after sector damage. VerifyPhase6Save.py
+checks both generations before creating the damaged copy. Results 16/16 and 5/5 respectively.
+Build documentation gives the fixture and commands.
+
 ### `SecretBaseTerrains.lua`
 
 Creates and moves an owned base across the red, brown and yellow caves. The current party
