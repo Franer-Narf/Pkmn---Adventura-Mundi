@@ -1,3 +1,7 @@
+## 6.9 — trazabilidad y regresión de la Fase 6
+
+El [informe de cierre](PHASE6_CLOSE.md) inventaría la evidencia de 6.1–6.8 y distingue los resultados nuevos. La transición de PC convencional a las dos compras y a los servicios del chalet acredita la integración económica y residencial con la base secreta decorada. Los informes estáticos reproducen las excepciones heredadas. El cierre conserva los recursos, el código jugable y el maestro v3.3.
+
 ## 6.8 — diagnóstico de las suites de bases secretas
 
 El 9/26 de SecretBaseTerrains de 5.4 combinaba una fila fija del viejo menú de equipo, la dependencia del menú de depuración y pruebas posteriores abortadas o mal preparadas. El repertorio actual obtiene Daño Secreto por compatibilidad y su acción se elige por identificador 40. Las dos suites parten ahora de Continue en una copia propia y llegan instrumentalmente a las aproximaciones originales. Los diálogos, animaciones, decisiones, muebles, puertas, traslados y guardados se prueban con el mando. El primer fallo del Pase del Hub correspondía a una partida con chalet pero sin la autorización internacional de Abedul ni la Pokédex exigida. Se preparan esos requisitos para probar el viaje.

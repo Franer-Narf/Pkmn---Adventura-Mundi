@@ -1,3 +1,7 @@
+## 6.9 — Fase 6 completada en alcance dirigido
+
+Cierre `adventura-6.9-stable` sobre la ROM de 6.7 y 6.8. Se acreditan RF-11 en adquisición, construcción y acceso residencial, RF-12, RF-13, V32-P05, O-07 y O-08 en el alcance de la fase. RF-26 y D-04 conservan los pendientes de economía y parcela. Pasaron 21/21 comprobaciones mGBA nuevas y se reutilizan las evidencias de 6.1–6.8. La Fase 7 requiere autorización expresa. [Informe consolidado](PHASE6_CLOSE.md)
+
 ## 6.8 — bases secretas originales y coexistencia con el chalet
 
 RF-12 queda acreditado en alcance dirigido. Se comprobaron las cuatro cuevas, el árbol y el arbusto mediante Daño Secreto, y el ciclo de decorar, retirar, trasladar y desmantelar. La base decorada se conserva durante las compras de Isla Privada y del chalet, las visitas a la vivienda y el viaje por Johto, Kanto y Hoenn. Guardar y Continuar y la recuperación del slot anterior mantienen coherentes ubicación, decoración, propiedades y saldos.

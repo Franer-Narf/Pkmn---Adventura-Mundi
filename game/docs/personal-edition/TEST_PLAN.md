@@ -1,3 +1,12 @@
+## 6.9 — regresión integrada sobre la ROM estable
+
+| Caso nuevo | Resultado |
+|---|---|
+| Phase6Residential | 16/16. PC convencional y depósito, compras consecutivas, ferri gratuito, dos plantas, cama, depósito Pokémon, banco doméstico, Continue y ferri de vuelta. |
+| Phase6Recovery | 5/5. Continue tras invalidar el sector bancario de la generación 16. Comprueba los datos de la generación 15 por posición, estado, contenido del equipo y de las cajas, reloj y opciones del puerto. |
+
+Ambos casos terminaron con VERDICT PASS, case-result passed y código 0. VerifyPhase6Save verificó 14/14 sectores por slot, checksum regional y la identidad de los cuatro bloques recuperados. ABI 63/63, constantes 26/26 y Arceus 18/18. Los análisis de mapa, metatiles, scripts y puertas se ejecutaron de nuevo. Se reutilizan las 91/91 comprobaciones de 6.7 y las 178/178 de 6.8 en la misma ROM, además de casos de fases anteriores donde se conservan las dependencias. [Inventario y límites de la validación](PHASE6_CLOSE.md)
+
 ## 6.8 — validación de RF-12
 
 | Caso en mGBA | Comprobaciones |
