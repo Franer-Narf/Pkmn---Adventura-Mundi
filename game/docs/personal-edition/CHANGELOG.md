@@ -1,3 +1,9 @@
+## 6.8 — bases secretas originales validadas
+
+- Recuperadas las dos suites de bases secretas sobre la ROM de publicación. El repertorio se selecciona por acción y los viajes se prueban con la autorización internacional preparada.
+- Validadas las seis modalidades, la decoración, los traslados y el desmantelamiento junto con la propiedad residencial.
+- Cierre dirigido de RF-12 con los mismos artefactos de juego que 6.7.
+
 ## 6.7 — cama matrimonial y PC doméstico
 
 - La cama recupera PS, PP y estados del equipo activo tras confirmar el descanso.

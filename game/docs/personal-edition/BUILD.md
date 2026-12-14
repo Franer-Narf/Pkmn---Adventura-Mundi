@@ -1,3 +1,55 @@
+## 6.8 — artefactos conservados y reproducción
+
+Base `90b535df` (`adventura-6.7-stable`). Los cambios se limitan a pruebas y documentación. Se reutilizan la ROM, el ELF y el mapa de 6.7 con identidad SHA-256 verificada.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `7a873a8d849453d57ca19c06832d3c860e34b254dcdc22013d369378cdcaef2f` |
+| ELF | `4447d5d4948dad9d9f4825c294f0156b2fc612adf5879a86470c3aad99b8df9f` |
+| Mapa | `96b47b4afb203104596f25cce97cdac3b492a0dea31781fc41bbfb0e79d07202` |
+
+Desde game/, conservar una copia de flash de 131.072 B del Verify1.sav final de PrivateChaletServices de 6.7. La copia de entrada usada tuvo SHA-256 `1a615f10686c4cca4f52a9fb2655fa77a0bd01472b20a7dbf956f5ac605d7da9`. Cada caso recibe una copia desechable que gestiona NativeRunner. Las capturas se conservan en /workspace/shared/Adventura-6.8/.
+
+~~~bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-8
+mkdir -p "$work"
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py --check -v
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/VerifyPrivateIsland.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/release"
+run_lua() {
+  local name=$1
+  shift
+  python3 test/overworld/NativeRunner.py run --bundle "$work/release" --out "$work/runs" \
+    --timeout 150 --case-name "$name" "$@" > "$work/$name.log"
+}
+fixture="$work/own-6.7.raw.sav"
+run_lua SecretBaseTerrains --env PW_SB_TEXT=3 test/overworld/lua/SecretBaseTerrains.lua pokemonworld.gba "$fixture"
+run_lua SecretBaseMoveStress test/overworld/lua/SecretBaseMoveStress.lua pokemonworld.gba "$fixture"
+run_lua SecretBaseHousingPurchase --env PW_SB_CASE=buy --env PW_SB_TEXT=3 test/overworld/lua/SecretBaseTerrains.lua pokemonworld.gba "$fixture"
+run_lua SecretBaseDecoratedFixture --env PW_SB_CASE=decorated --env PW_SB_TEXT=3 test/overworld/lua/SecretBaseTerrains.lua pokemonworld.gba "$fixture"
+decor="$(sed -n 's/^case-dir: //p' "$work/SecretBaseDecoratedFixture.log")"
+head -c 131072 "$decor/emulator/Verify1.sav" > "$work/decorated.raw.sav"
+run_lua SecretBaseChaletVisit --env PW_ISLAND_CASE=secret-base-coexistence test/overworld/lua/PrivateIsland.lua pokemonworld.gba "$work/decorated.raw.sav"
+moved="$(sed -n 's/^case-dir: //p' "$work/SecretBaseTerrains.log")"
+for slot in 0 1; do python3 test/overworld/SavePatch.py --slot "$slot" "$moved/emulator/Verify1.sav"; done
+PYTHONPATH=test/overworld python3 - "$moved/emulator/Verify1.sav" "$work/damaged.raw.sav" <<'PYCODE'
+import sys
+from pathlib import Path
+from SavePatch import ID_SB2, SECTOR_SIZE, Save, V
+
+save = Save(sys.argv[1])
+assert save.save_counter == 15 and all(slot["status"] == "OK" for slot in save.slots)
+save.flash[save.holder[ID_SB2] * SECTOR_SIZE + V["SB2.bankAccount"]] ^= 1
+Path(sys.argv[2]).write_bytes(save.flash)
+assert Save(sys.argv[2]).save_counter == 14
+PYCODE
+run_lua SecretBaseSlotRecovery --env PW_SB_CASE=restore test/overworld/lua/SecretBaseTerrains.lua pokemonworld.gba "$work/damaged.raw.sav"
+~~~
+
 ## 6.7 — compilación de los servicios del chalet
 
 Base `adventura-6.6-stable` (`e71eff0a`), Debian 13.7 de Codex Cloud. Desde game/, ejecutar la compilación incremental con las herramientas del proyecto.

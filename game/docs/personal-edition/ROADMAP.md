@@ -9,7 +9,7 @@
 | 6.5 Compra y construcción instantánea del chalet | Completada en alcance dirigido. Fachada de `5a6891d6` aprobada expresamente, con cierre en `adventura-6.5-stable`. |
 | 6.6 Chalet amueblado de dos plantas | Completada en alcance dirigido y aprobada visualmente en `adventura-6.6-stable`. Dos plantas amuebladas y conectadas mediante puertas animadas. |
 | 6.7 Cama matrimonial y PC doméstico | Completada en alcance dirigido en `adventura-6.7-stable`. RF-13 acreditado. RF-26 incluye el acceso doméstico. |
-| 6.8 Bases secretas originales y coexistencia con la vivienda | Pendiente de autorización. |
+| 6.8 Bases secretas originales y coexistencia con la vivienda | Completada en alcance dirigido en `adventura-6.8-stable`. RF-12 acreditado en la ROM de 6.7. |
 | 6.9 Regresión dirigida y cierre | Pendiente de autorización. |
 
 ## Estado de Fase 3 — cierre dirigido 2026-12-06

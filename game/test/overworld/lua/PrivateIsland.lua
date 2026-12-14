@@ -547,7 +547,38 @@ end
 F.run(function()
   local mode = os.getenv("PW_ISLAND_CASE") or ""
   if F.check("boots the disposable own save through Continue",F.boot(nil,true)) then
-    if mode=="after-chalet-services" then
+    if mode=="secret-base-coexistence" then
+      local function data()
+        -- Original SecretBase slot, bedroom decorations and inventories. SavePatch verifies the ABI.
+        return bytes(F.sb1()+0x1E9C,160)..bytes(F.sb1()+0x2B1C,176)
+          ..bytes(F.r32(S.gPokemonStoragePtr),34144)
+      end
+      local function companion()
+        local slot = F.r8(F.sb2()+S.SaveBlock2.followerSlot)
+        return slot>0 and bytes(S.gParties+(slot-1)*S.Pokemon.size,8)
+      end
+      local starting, selected = data(), companion()
+      local function retained()
+        return flag(0xDD8) and flag(0xDD9) and B.amounts(5001,899999998)
+          and data()==starting and companion()==selected
+      end
+      if F.check("a saved decorated red cave loads alongside the occupied chalet",arrived(25,0)
+        and F.r8(F.sb1()+0x1E9C+18)==1 and retained())
+        and F.check("takes the residential ferry with the secret base intact",
+          B.warp(port,harbor,8,11) and visitDock() and retained())
+        and F.check("walks to the chalet with the same follower",travel(48,34)
+          and follower.visibleCount()==1 and retained()) then
+        F.press("Up",18)
+        if F.check("enters the chalet while keeping the secret base and furniture",
+          B.await(function()return arrived(island,1)end,nil,1200) and at(6,9) and retained()) then
+          F.shot("chalet_with_decorated_base")
+          F.press("Down",18)
+          F.check("leaves the chalet and returns by ferry without touching the secret base",
+            B.await(function()return arrived(island,0)end,nil,1200) and at(48,34)
+            and travel(45,68) and visitHarbor() and retained())
+        end
+      end
+    elseif mode=="after-chalet-services" then
       local function partyRecords()
         local records = {}
         for i=0,5 do

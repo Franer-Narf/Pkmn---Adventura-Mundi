@@ -1,3 +1,9 @@
+## 6.8 — bases secretas originales y coexistencia con el chalet
+
+RF-12 queda acreditado en alcance dirigido. Se comprobaron las cuatro cuevas, el árbol y el arbusto mediante Daño Secreto, y el ciclo de decorar, retirar, trasladar y desmantelar. La base decorada se conserva durante las compras de Isla Privada y del chalet, las visitas a la vivienda y el viaje por Johto, Kanto y Hoenn. Guardar y Continuar y la recuperación del slot anterior mantienen coherentes ubicación, decoración, propiedades y saldos.
+
+Se recuperan las suites heredadas con preparación de partida y navegación de menú compatibles con la ROM de publicación. La ROM, el ELF y el mapa conservan los hashes de `adventura-6.7-stable`. Cierre dirigido `adventura-6.8-stable` con 178/178 comprobaciones mGBA. 6.9 y la Fase 7 quedan pendientes de autorización.
+
 ## 6.7 — cama matrimonial y PC doméstico completados
 
 La cama de la planta alta se usa con A desde el pie de la cama (3,6) o (4,6). Aplica la curación original de PS, PP y estados al equipo activo, permite cancelar y actualiza al acompañante. El PC en (2,7) abre el menú convencional desde (2,8), con cajas globales, PC personal, objetos, correo, Hall de la Fama bajo su condición original y banco. Conservan los accesos, el resto del arte, v16/AMND y las dos propiedades.

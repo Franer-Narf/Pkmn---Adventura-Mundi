@@ -6,16 +6,15 @@
 -- the base being left, land in the right base map in front of its PC, and close the old entrance
 -- again: the Route 116 indent (open while the base is there) and the Route 110 vines are read back
 -- from the live map grid.
--- Setup is the debug party (Secret Power written into its last move slot by setmonmove), the
--- decorations and the debug warps; every talk, YES and menu choice is real input.
+-- Setup uses a release save, a compatible party member without Secret Power learned and
+-- the original decoration inventory. Creation, moving, PC menus and exits use real input.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "SecretBaseMoveStress")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "SecretBaseMoveStress")
+local Base = require("secret_base_test_lib")(F,S)
 
-local HUB = 100
 local REGION_HOENN = 3
-local MOVE_SECRET_POWER = 290
 local DECORATION_IDS = 120
 local SECRET_BASE_GROUP = 25
 local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
@@ -24,14 +23,13 @@ local METATILE_TREE_LEFT, METATILE_VINE_LEFT = 0x026, 0x036
 
 local SPOTS = {
   { tag = "cave", group = 0, map = 31, x = 71, y = 5, base = 2, bx = 1, by = 3,
-    found = "DISCOVERED A SMALL CAVERN" },
+    found = "DISCOVERED A SMALL CAVERN", exit = {{5,3},{5,6}} },
   { tag = "tree", group = 0, map = 25, x = 16, y = 26, base = 16, bx = 15, by = 3,
-    found = "A THICK VINE DROPPED DOWN", leaving = "NEAR ROUTE 116" },
+    found = "A THICK VINE DROPPED DOWN", leaving = "NEAR ROUTE 116", exit = {{11,3},{11,1},{8,1},{8,5}} },
   { tag = "shrub", group = 0, map = 34, x = 34, y = 25, base = 17, bx = 7, by = 8,
-    found = "DISCOVERED A SMALL ENTRANCE", leaving = "NEAR ROUTE 110" },
+    found = "DISCOVERED A SMALL ENTRANCE", leaving = "NEAR ROUTE 110", exit = {{6,8}} },
 }
 
-local function d(n) return (n // 100) % 10, (n // 10) % 10, n % 10 end
 local function where() local x, y = F.pos(); return string.format("%d/%d (%d,%d)", F.grp(), F.mapn(), x, y) end
 
 local function hasControl()
@@ -51,25 +49,9 @@ local function runScript(bytes)
 end
 
 local function warpToCoords(grp, map, x, y, tag)
-  for _ = 1, 4 do
-    F.dbg(); F.sel(0); F.sel(1); F.idle(20)
-    F.spin(d(grp)); F.spin(d(map))
-    F.press("A", 2)
-    for _ = 1, 400 do
-      F.w8(S.sWarpDestination + 2, 0xFF)
-      F.w16(S.sWarpDestination + 4, x)
-      F.w16(S.sWarpDestination + 6, y)
-      F.idle(1)
-      local px, py = F.pos()
-      if F.ow() and F.grp() == grp and F.mapn() == map and px == x and py == y then
-        F.idle(120)
-        return true
-      end
-    end
-    F.bOut(5)
-  end
-  F.shot(tag .. "_warpfail")
-  return false
+  local ok = Base.warp(grp,map,x,y)
+  if not ok then F.shot(tag .. "_warpfail") end
+  return ok
 end
 
 local function metatileAt(x, y)
@@ -123,12 +105,23 @@ local function talkYes(tag)
 end
 
 F.run(function()
-  if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
-  F.dbg(); F.sel(2); F.sel(9); F.idle(120); F.bOut(3)    -- Party > Set Party: the debug Wobbuffet
+  if not F.boot(nil,true) then F.check("boot",false); F.finish(); return end
+  local userSlot = Base.setupUser(runScript)
+  if not F.check("prepare a compatible party member without Secret Power learned",userSlot~=nil) then F.finish(); return end
   F.w8(F.sb2() + S.SaveBlock2.currentRegion, REGION_HOENN)
   F.w32(S.gCurrentRegion, REGION_HOENN)
-  runScript({ 0x7B, 0, 3, MOVE_SECRET_POWER & 0xFF, MOVE_SECRET_POWER >> 8, 0x02 })   -- setmonmove 0, 3
-  for id = 1, DECORATION_IDS do runScript({ 0x4B, id & 0xFF, id >> 8, 0x02 }) end       -- adddecoration
+  for id = 1, DECORATION_IDS do runScript({ 0x4B, id & 0xFF, id >> 8, 0x02 }) end
+  local unique={}
+  for category=0,7 do
+    local entry = S.gDecorationInventories+category*8
+    for index=0,F.r8(entry+4)-1 do
+      local item=F.r8(F.r32(entry)+index)
+      if item~=0 then unique[item]=true end
+    end
+  end
+  local count=0
+  for _ in pairs(unique) do count=count+1 end
+  F.check("all original decoration IDs are available",count==DECORATION_IDS,"count="..count)
 
   for i, sp in ipairs(SPOTS) do
     if not F.check(sp.tag .. ": reach the entrance", warpToCoords(sp.group, sp.map, sp.x, sp.y, sp.tag)) then break end
@@ -160,7 +153,15 @@ F.run(function()
       for _ = 1, 12 do F.press("B", 2); F.idle(30); if hasControl() then break end end
       F.check("cave: control returns after backing out of the PC", hasControl(), where())
     end
-    if not F.check(sp.tag .. ": leave the base", warpToCoords(0, 9, 10, 10, sp.tag .. "_out")) then break end
+    local function exits()
+      if not F.route(sp.exit,sp.tag .. "_exit") then return false end
+      F.press("Down",34)
+      return Base.input.await(function()
+        local ex,ey=F.pos()
+        return hasControl() and F.grp()==sp.group and F.mapn()==sp.map and ex==sp.x and ey==sp.y
+      end,nil,1200)
+    end
+    if not F.check(sp.tag .. ": the real exit returns below the opening",exits(),where()) then break end
     if i == 1 and F.check("cave: back outside the new base", warpToCoords(sp.group, sp.map, sp.x, sp.y, "cave_open")) then
       F.check("cave: the occupied indent draws open", metatileAt(71, 4) == METATILE_BLUE_CAVE_OPEN,
         string.format("metatile=0x%03X", metatileAt(71, 4)))

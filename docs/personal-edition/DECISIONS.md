@@ -1,3 +1,7 @@
+## 6.8 — alcance de las bases secretas originales
+
+RF-12 conserva una base secreta propia y sus traslados por separado de la vivienda fija. El PC de la base conserva Decoración, Recoger y Apagar. La decoración de la base y la de la habitación del jugador tienen listas de colocación independientes y comparten el inventario original. La cueva decorativa de Isla Privada conserva su colisión, su comportamiento normal y la ausencia de evento de base secreta.
+
 ## 6.7 — servicios domésticos con los sistemas originales
 
 La cama aplica la curación original a cada miembro del equipo activo. Preserva las cajas, el punto de reaparición y el reloj ordinario. La fanfarria y el fundido son los del motor. El PC del chalet usa el flujo convencional completo y la misma cuenta bancaria global. Un par de metatiles contiguos reutiliza la animación original de encendido y apagado en el tileset privado.
