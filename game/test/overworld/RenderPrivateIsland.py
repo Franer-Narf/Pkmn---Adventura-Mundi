@@ -39,6 +39,23 @@ def chalet_overlay(blocks, width):
     return result
 
 
+def garden_roof_overlay(blocks, width, border):
+    header = (ROOT / "include/constants/private_island.h").read_text()
+    constants = dict(line.split()[1:] for line in header.splitlines()
+                     if line.startswith(("#define PRIVATE_ISLAND_CHALET_WIDTH",
+                                         "#define PRIVATE_ISLAND_GARDEN_ROOF_")))
+    x = int(constants["PRIVATE_ISLAND_GARDEN_ROOF_X"])
+    rows = int(constants["PRIVATE_ISLAND_GARDEN_ROOF_ROWS"])
+    roof_width = int(constants["PRIVATE_ISLAND_CHALET_WIDTH"])
+    data = ROOT / "data/layouts/PrivateIsland_Garden/roof.bin"
+    roof = struct.unpack(f"<{rows * roof_width}H", data.read_bytes())
+    north = [border[(row % 2) * 2 + col % 2] for row in range(rows) for col in range(width)]
+    for row in range(rows):
+        offset = row * width + x
+        north[offset:offset + roof_width] = roof[row * roof_width:(row + 1) * roof_width]
+    return [*north, *blocks]
+
+
 def render(output, built=False, floor=None, garden=False):
     layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
     if floor is None:
@@ -86,6 +103,10 @@ def render(output, built=False, floor=None, garden=False):
     blocks = struct.unpack(f"<{width*height}H", blocks)
     if built:
         blocks = chalet_overlay(blocks, width)
+    if garden:
+        border = struct.unpack("<4H", (ROOT / layout["border_filepath"]).read_bytes())
+        blocks = garden_roof_overlay(blocks, width, border)
+        height = len(blocks) // width
     image = Image.new("RGB", (16 * width, 16 * height))
     for i, block in enumerate(blocks):
         image.paste(metatile(block & 0x3FF), (16 * (i % width), 16 * (i // width)))
