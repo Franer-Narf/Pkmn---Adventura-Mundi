@@ -1,5 +1,11 @@
 # 7.1 — Parcela trasera del chalet
 
+## Sombreado de la fachada posterior
+
+Candidato local `adventura-7.1-parcela-sombras-WIP`, sobre `bc5ff89b`. En ambos laterales se usaron tonos de teja y piedra de la propia paleta para aclarar el contorno oscuro. La comparación del mapa renderizado limita los cambios a 488 píxeles de los dos bordes. Se conservan la huella gráfica de seis filas, el mapa jugable, los accesos del huerto y las paletas. Se reutilizan las definiciones de metatiles existentes.
+
+Compilación incremental. ROM enlazada 23.175.580 B (+96 B), EWRAM 239.484 B e IWRAM 28.204 B. El coste de guardado y la cantidad de metatiles se mantienen. Verificadores de la isla y la parcela superados y 24/24 comprobaciones del recorrido en mGBA. Comparativa, mapa y captura real en `/workspace/shared/Adventura-7.1-Sombras/`. Pendiente de aprobación visual.
+
 ## Altura de la fachada y acceso a los bancales
 
 Candidato local `adventura-7.1-parcela-altura-WIP`, sobre `6fab1251`. La fachada posterior recupera la huella gráfica de **9 × 6 metatiles** de la principal aprobada. El tejado gana dos filas y conserva la inclinación, los aleros de teja y la chimenea de piedra. La chimenea queda a la izquierda al mirar la cara opuesta del chalet. El mapa jugable sigue en **20 × 16**. Las dos filas añadidas solo se dibujan en el margen norte, que es intransitable. Por eso el plano completo con el margen mide 320 × 288 px. La puerta, el pozo y las cuatro superficies de cultivo conservan los metatiles y coordenadas del candidato anterior.

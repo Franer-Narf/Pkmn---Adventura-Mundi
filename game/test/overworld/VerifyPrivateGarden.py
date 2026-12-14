@@ -25,7 +25,8 @@ def check_art(layout, blocks, fields, perimeter, grass):
     w = layout["width"]
     flank = {(x, y) for x in (0, 1, 18, 19) for y in range(8, 12)}
     roof_base = {(x, y) for x in range(6, 15) for y in range(2)}
-    edited = perimeter | flank | roof_base
+    facade_edges = {(x, y) for x in (6, 14) for y in (2, 3)}
+    edited = perimeter | flank | roof_base | facade_edges
     for i, (old, new) in enumerate(zip(old_blocks, blocks)):
         cell = i % w, i // w
         assert (old ^ new) & 0xF000 == 0
