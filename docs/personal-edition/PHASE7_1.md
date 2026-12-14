@@ -1,5 +1,13 @@
 # 7.1 — Parcela trasera del chalet
 
+## Cierre estable
+
+El usuario aprobó visualmente `acbbd6ad` el 2026-12-14. `adventura-7.1-stable` conserva el código, los datos, los gráficos y los artefactos de ese candidato. El cierre añade el registro de aprobación y reutiliza la compilación validada. D-04 queda resuelta en dimensiones, distribución y conexión de la parcela. La función del pozo y las subtareas 7.2–7.9 siguen pendientes.
+
+- Verificación final de la ROM sobre los archivos de salida. SHA-256 `8d2b79f0227e3ea38263b96ec85f955bfdbb6e1bf9abf195503922ca85df739e`. ELF `8f52bc1ea39d391337f1d2d4dcdc2a268f8116c30951aa0bb185739962f80d78`. Mapa de enlace `d0ba6d573d5e5188b5877152cdcf2e91a6aa1d949b5f4eba419283ddce7d0897`.
+- ROM enlazada 23.175.580 B, EWRAM 239.484 B e IWRAM 28.204 B. Guardado v16/AMND sin bytes añadidos. Se verificaron 28 posiciones accesibles, la puerta y el tejado, 24/24 comprobaciones del recorrido en mGBA, ABI 63/63 y exclusión de Arceus 18/18. Se reutilizan las comprobaciones de recuperación y de compatibilidad de las revisiones anteriores.
+- Plano y capturas aprobados en `/workspace/shared/Adventura-7.1-Sombras/`. Las etiquetas WIP históricas se conservan.
+
 ## Sombreado de la fachada posterior
 
 Candidato local `adventura-7.1-parcela-sombras-WIP`, sobre `bc5ff89b`. En ambos laterales se usaron tonos de teja y piedra de la propia paleta para aclarar el contorno oscuro. La comparación del mapa renderizado limita los cambios a 488 píxeles de los dos bordes. Se conservan la huella gráfica de seis filas, el mapa jugable, los accesos del huerto y las paletas. Se reutilizan las definiciones de metatiles existentes.

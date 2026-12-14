@@ -1,6 +1,6 @@
-## 7.1 — D-04, candidato de parcela trasera
+## 7.1 — D-04, parcela trasera aprobada
 
-El candidato de D-04 fija 20 × 16 para completar el remate de roca conservando libres las aproximaciones a los bancales. Mantiene la fachada posterior arriba y el límite de bosque y montaña abajo. La puerta norte (6,1) de la planta baja comunica con (10,3) de la parcela. Cuatro bancales suman 28 posiciones y el pozo ornamental de 2 × 2 queda a la derecha. La aprobación visual cerrará la dimensión, distribución y conexión definitivas. Una posible función del pozo se mantiene para la decisión de cultivo. [Plano implementado](PHASE7_1.md)
+La aprobación visual de `acbbd6ad` fija las dimensiones de 20 × 16, la distribución y la conexión definitiva de la parcela. La puerta norte (6,1) de la planta baja comunica con (10,3) de la parcela. La fachada posterior de seis filas, los cuatro bancales con 28 posiciones accesibles y el pozo ornamental de 2 × 2 quedan en `adventura-7.1-stable`. La función del pozo corresponde a la decisión de cultivo. [Plano aprobado](PHASE7_1.md#cierre-estable)
 
 ## 6.9 — alcance del cierre y referencia de la parcela
 
@@ -155,7 +155,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 consolidación completadas en alcance dirigido; Fase 3 cerrada; 4.1 autorizada posteriormente. |
 | 4 combate/EXP | D-03 resuelta en 4.5 según la decisión de Liga. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | 5.2 acredita las capacidades comunes y los sprites de bicicleta de Johto. 5.4 acredita el submenú y las 18 habilidades de campo. | 5.5 acredita las equivalencias de P-06 y el único permiso global, Vuelo. |
-| 6–7 propiedad/banco | D-04: dimensiones y conexión de parcela; D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
+| 6–7 propiedad/banco | D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
 | 8 postgame | D-12: reintento tras derrota, hora de renovación, restricciones detalladas y premios secundarios. | Validar límites diarios y premios íntegros con banco. |
 | 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
 | 10 localización/estabilización | P-09: variante de español; P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
@@ -209,7 +209,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-01 | Resuelta en 3.1: naturaleza Seria. |
 | D-02 | Cerrada por O-03: dificultad única 85–115 % del máximo; sin otros modos ni modificadores especiales. |
 | D-03 | Resuelta en 4.5. Obtención inicial, carga persistente y solicitudes temporales. Las Ligas conservan sus secuencias. Los jefes accesibles en el campo usan sus apariciones originales según la auditoría RF-17. |
-| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; exterior, muelle y solar probados y aprobados en 6.3, compra y ferri residencial acreditados en 6.4. Chalet construido en 6.5 e interiores amueblados aprobados en 6.6. Dimensiones definitivas y conexión de la parcela pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
+| D-04 | Resuelta en el alcance de ubicación, dimensiones, distribución y conexión de la vivienda y la parcela. V32-05 fija el acceso y la propiedad única. El exterior se acredita en 6.3, la compra y el ferri en 6.4, la construcción en 6.5, los interiores en 6.6 y la parcela trasera en `adventura-7.1-stable`. |
 | D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
 | D-06 | Pendiente solo si se requieren fórmulas nuevas de cultivo; reutilizar las originales. |
 | D-07 | Parcialmente resuelta por V32-09: tipo/tasa/límite aprobados; redondeo, abonos offline, hora exacta y tratamiento de saturación de saldo pendientes. |

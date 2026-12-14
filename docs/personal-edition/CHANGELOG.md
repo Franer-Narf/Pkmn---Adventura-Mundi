@@ -1,6 +1,6 @@
-## 7.1 — candidato de parcela trasera
+## 7.1 — parcela trasera estable
 
-Añadida la parcela de 20 × 16 con una fachada posterior, pozo lateral, cuatro bancales y pradera. La puerta norte se habilita con la propiedad residencial y enlaza en ambos sentidos con animación. Candidato local pendiente de aprobación visual. [Evidencia y reproducción](PHASE7_1.md).
+Aprobación visual del 2026-12-14 sobre `acbbd6ad`. Parcela de 20 × 16, fachada posterior de seis filas con sombras laterales suavizadas, pozo ornamental y cuatro bancales con las 28 posiciones accesibles. La puerta norte se habilita con la propiedad residencial y enlaza en ambos sentidos con animación. `adventura-7.1-stable` cierra la integración física de la parcela. [Evidencia y reproducción](PHASE7_1.md#cierre-estable).
 
 ## 6.9 — cierre dirigido de la Fase 6
 
