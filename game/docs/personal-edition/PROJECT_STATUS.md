@@ -1,3 +1,7 @@
+## Sombreado lateral de 7.1 en revisión
+
+El candidato local `adventura-7.1-parcela-sombras-WIP` aclara los bordes de la fachada trasera. La altura y la accesibilidad de los bancales conservan el diseño del candidato anterior. El cierre sigue pendiente de aprobación visual. [Detalle](PHASE7_1.md#sombreado-de-la-fachada-posterior)
+
 ## Altura y accesos de 7.1 en revisión
 
 El candidato local `adventura-7.1-parcela-altura-WIP` iguala las seis filas gráficas de la fachada principal y despeja un paso continuo alrededor de cada bancal. Se validaron los recorridos y la persistencia. Los checkpoints previos se conservan. [Detalle](PHASE7_1.md#altura-de-la-fachada-y-acceso-a-los-bancales)
