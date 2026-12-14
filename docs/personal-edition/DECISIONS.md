@@ -1,3 +1,7 @@
+## 6.7 — servicios domésticos con los sistemas originales
+
+La cama aplica la curación original a cada miembro del equipo activo. Preserva las cajas, el punto de reaparición y el reloj ordinario. La fanfarria y el fundido son los del motor. El PC del chalet usa el flujo convencional completo y la misma cuenta bancaria global. Un par de metatiles contiguos reutiliza la animación original de encendido y apagado en el tileset privado.
+
 ## 6.6 — acabado gráfico y puertas de los interiores aprobados
 
 La aprobación visual expresa de 2026-12-14 corresponde a `94260dc9`, base gráfica y jugable de `adventura-6.6-stable`.

@@ -36,11 +36,15 @@ static void CB2_ReturnFromChooseHalfParty(void);
 static void CB2_ReturnFromChooseBattleFrontierParty(void);
 static void HealPlayerBoxes(void);
 
+void HealActiveParty(void)
+{
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+        HealPokemon(&gParties[B_TRAINER_PLAYER][i]);
+}
+
 void HealPlayerParty(void)
 {
-    u32 i;
-    for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
-        HealPokemon(&gParties[B_TRAINER_PLAYER][i]);
+    HealActiveParty();
     if (OW_PC_HEAL >= GEN_8)
         HealPlayerBoxes();
 

@@ -1,3 +1,7 @@
+## 6.7 — alcance de RF-13 y RF-26
+
+RF-13 acredita cama matrimonial y PC global. La configuración GEN_LATEST del Centro Pokémon también permitiría curar las cajas y recargar la teracristalización. La cama llama únicamente al bucle compartido de curación del equipo activo, con la actualización original del acompañante. El PC se identifica con MB_PC, enlaza con EventScript_PC y hereda las condiciones de Hall de la Fama, cajas, objetos, correo y las operaciones bancarias de RF-26. La validación conserva la huella y paletas del mobiliario, la fachada, los warps y las 260 colisiones y elevaciones.
+
 ## 6.6 — auditoría de la revisión gráfica
 
 Cierre dirigido de la vivienda amueblada y accesible de RF-11, conforme a V32-05 y O-07. El usuario aprobó el candidato `94260dc9`. D-04 conserva pendiente la parcela. RF-13 conserva pendientes las funciones de cama y PC.

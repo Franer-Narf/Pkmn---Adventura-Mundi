@@ -1,3 +1,9 @@
+## 6.7 — cama matrimonial y PC doméstico completados
+
+La cama de la planta alta se usa con A desde el pie de la cama (3,6) o (4,6). Aplica la curación original de PS, PP y estados al equipo activo, permite cancelar y actualiza al acompañante. El PC en (2,7) abre el menú convencional desde (2,8), con cajas globales, PC personal, objetos, correo, Hall de la Fama bajo su condición original y banco. Conservan los accesos, el resto del arte, v16/AMND y las dos propiedades.
+
+RF-13 acredita la curación y el acceso doméstico al PC. RF-26 acredita su acceso adicional desde el chalet. Intereses, ahorro y premios siguen pendientes. Cierre dirigido `adventura-6.7-stable` con 91/91 comprobaciones mGBA, +264 B de ROM y 0 B adicionales de RAM o guardado. 6.8 queda pendiente de autorización.
+
 ## 6.6 — chalet amueblado de dos plantas completado
 
 El usuario aprobó expresamente los dos interiores de 13 × 10 de `94260dc9` el 2026-12-14. `adventura-6.6-stable` cierra la subtarea en alcance dirigido con los gráficos y el comportamiento aprobados. La planta baja tiene cierre sur, umbral en (6,9), cocina con electrodomésticos diferenciados, comedor con cuatro sillas, salón tapizado y PC sobre escritorio. En la planta alta se distinguen la cama matrimonial, dos almohadas, mesillas, armario, estanterías, escritorios y cómoda. El paso de un metatile junto al PC sigue siendo transitable.

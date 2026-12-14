@@ -18,6 +18,7 @@ BASE = "adventura-6.2-stable"
 APPROVED = "adventura-6.3-redisenio-stable"
 APPROVED_CHALET = "adventura-6.5-stable"
 PREVIOUS_INTERIORS = "3c9cde2f3f4bc5a58065a5c2286783cd51fcd942"
+APPROVED_INTERIORS = "adventura-6.6-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
 DECORATIVE_CAVE = 0x383
@@ -278,10 +279,23 @@ def check_interiors(world):
     use_positions = [{(6, 2), (2, 8), (1, 6), (1, 7), (1, 8)}, {(3, 6), (1, 2), (10, 5)}]
     furniture_positions = [{(6, 1), (2, 7), (3, 7)}, {(3, 3), (4, 5), (1, 1), (10, 4)}]
     behavior = behaviour_values(str(ROOT))
+    asset_dir = Path("data/tilesets/secondary/private_chalet")
+    baseline_metatiles = snapshot(APPROVED_INTERIORS, asset_dir / "metatiles.bin")
+    metatiles = (ROOT / asset_dir / "metatiles.bin").read_bytes()
+    assert metatiles[:-32] == baseline_metatiles
+    assert metatiles[-32:-16] == baseline_metatiles[39*16:40*16]
+    original_sheet = Image.open(io.BytesIO(snapshot(APPROVED_INTERIORS, asset_dir / "tiles.png")))
+    updated_sheet = Image.open(ROOT / asset_dir / "tiles.png")
+    assert original_sheet.getpalette() == updated_sheet.getpalette()
+    for i, updated_tile in enumerate(tiles(ROOT / asset_dir / "tiles.png")):
+        if i >= 195:
+            break
+        x, y = (i % 16) * 8, (i // 16) * 8
+        assert updated_tile.tobytes() == original_sheet.crop((x, y, x + 8, y + 8)).tobytes()
     for floor, map_id in enumerate(maps):
         room = world.maps[map_id]
         assert room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_INDOOR"
-        assert not any(room[key] for key in ("connections", "object_events", "coord_events", "bg_events"))
+        assert not any(room[key] for key in ("connections", "object_events", "coord_events"))
         actual = [(w["x"], w["y"], w["dest_map"], w["dest_warp_id"]) for w in room["warp_events"]]
         assert actual == expected_warps[floor]
         layout = world.layouts[room["layout"]]
@@ -290,7 +304,17 @@ def check_interiors(world):
         previous_blocks = struct.unpack(f"<{width * height}H", previous)
         assert (width, height) == (13, 10)
         assert all((a ^ b) & 0xFC00 == 0 for a, b in zip(previous_blocks, blocks))
-        assert json.loads(snapshot(PREVIOUS_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json")) == room
+        approved_room = json.loads(snapshot(APPROVED_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json"))
+        assert dict(room, bg_events=[]) == approved_room
+        bed_events = [
+            {"type": "sign", "x": x, "y": 5, "elevation": 0,
+             "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+             "script": "PrivateIsland_Chalet2F_EventScript_Rest"}
+            for x in (3, 4)
+        ]
+        assert room["bg_events"] == (bed_events if floor else [])
+        approved_blocks = struct.unpack(f"<{width * height}H", snapshot(APPROVED_INTERIORS, layout["blockdata_filepath"]))
+        assert [i for i, (a, b) in enumerate(zip(approved_blocks, blocks)) if a != b] == ([] if floor else [7 * width + 2])
         assert layout["primary_tileset"] == "gTileset_Building"
         assert layout["secondary_tileset"] == "gTileset_PrivateChalet"
         land = {(i % width, i // width) for i, block in enumerate(blocks) if not block & 0xC00}
@@ -302,6 +326,9 @@ def check_interiors(world):
         for i, block in enumerate(blocks):
             x, y = i % width, i // width
             expected = "MB_NORMAL"
+            if floor == 0 and (x, y) == (2, 7):
+                expected = "MB_PC"
+                assert world.behaviour(layout, block + 1) == behavior[expected]
             if (x, y) in doorways:
                 expected = "MB_SOUTH_ARROW_WARP" if y == height-1 else "MB_ANIMATED_DOOR"
                 assert (x, y) in land

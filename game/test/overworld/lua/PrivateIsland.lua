@@ -547,7 +547,57 @@ end
 F.run(function()
   local mode = os.getenv("PW_ISLAND_CASE") or ""
   if F.check("boots the disposable own save through Continue",F.boot(nil,true)) then
-    if mode=="original-ferry" then
+    if mode=="after-chalet-services" then
+      local function partyRecords()
+        local records = {}
+        for i=0,5 do
+          local mon = S.gParties+i*S.Pokemon.size
+          local personality = F.r32(mon)
+          local key = personality ~ F.r32(mon+4)
+          local growth = F.r8(S.sSubstructOffsets+personality%24)*3
+          local sum, record = 0, {bytes(mon,28),bytes(mon+30,2),bytes(mon+80,20)}
+          for j=0,11 do
+            local word = F.r32(mon+32+j*4) ~ key
+            sum = (sum + (word & 65535) + (word >> 16)) & 65535
+            -- Walking may increase friendship. Its checksum must still be valid.
+            if j==growth+2 then word = word & 0xFFFF00FF end
+            record[#record+1] = string.pack("<I4",word)
+          end
+          if sum~=F.r16(mon+28) then return nil end
+          records[#records+1]=table.concat(record)
+        end
+        return table.concat(records)
+      end
+      local party = partyRecords()
+      local function retained()
+        return flag(0xDD8) and flag(0xDD9) and B.amounts(5001,899999998)
+          and party~=nil and partyRecords()==party
+      end
+      if F.check("loads the chalet after using both domestic services",arrived(island,1) and at(2,8) and retained())
+        and F.check("leaves through the original chalet door",F.leg(6,8)
+          and (function() F.press("Down",35); return B.await(function()return arrived(island,0)end,nil,1200) end)()
+          and at(48,34)) then
+        if F.check("walks to the island dock after using the domestic services",travel(45,68))
+          and F.check("returns to the mainland on the original ferry",visitHarbor()) then
+          F.face("Up")
+          if F.check("opens the harbor destinations on returning",B.await(ferryMenu,"A",1200)) then
+            local privateRow
+            for row=0,F.r8(S.sMenu+S.Menu.maxCursorPos) do
+              if F.r8(S.sLilycoveSSTidalSelections+row)==7 then privateRow=row; break end
+            end
+            F.idle(25)
+            F.shot("harbor-destinations")
+            if F.check("selecting the private ferry opens a confirmation",
+              privateRow~=nil and B.choose(privateRow) and confirmPrompt(), "row=" .. tostring(privateRow)) then
+              F.check("boards again and reaches the free ferry landing",
+                B.choose(0) and B.await(function()return arrived(island,0)end,"A",2200) and at(45,68),
+                F.grp() .. "/" .. F.mapn())
+              F.check("ferry round trip keeps party data, ownership and both balances",retained())
+            end
+          end
+        end
+      end
+    elseif mode=="original-ferry" then
       originalFerry()
     elseif mode:match("^chalet") then
       chalet(mode)

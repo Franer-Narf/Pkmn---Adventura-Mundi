@@ -1,3 +1,16 @@
+## 6.7 — validación dirigida de la cama y el PC
+
+| Caso mGBA | Comprobaciones |
+|---|---|
+| PrivateChaletServices | 35/35. Partida de 6.6, cancelación, curación de seis, PS, PP, estados, debilitado, acompañante, reloj y reaparición. Save/Continue tras descansar. PC con monitor encendido y apagado, depósito y retirada con registros idénticos, objetos, correo, Hall de la Fama, banco con cancelación y transferencias, y Save/Continue. |
+| PrivateChaletEgg | 13/13. Huevo preparado con los indicadores originales en una copia de la partida. Se conservan su identidad y ambos indicadores al curar, repetir y continuar. |
+| PrivateChaletTour | 18/18. Regresión de 6.6 desde el guardado de 6.5 con puertas animadas, pasillo, acompañante, exterior y las dos plantas. |
+| StandardPCServices | 14/14. PC convencional de Hoenn con cajas, objetos, correo, banco y Hall de la Fama. |
+| PrivateChaletSlotRecovery | 2/2. Al invalidar la generación 13, Continue recupera la 12 con el equipo descansado, las propiedades y los saldos anteriores. |
+| PrivateChaletFerry | 9/9. Después de usar ambos servicios, salida del chalet, recorrido a pie, ferri a Calagua y viaje gratuito de vuelta. Se conservan equipo, propiedades y saldos, con los incrementos de amistad normales por caminar. |
+
+Los seis casos dieron VERDICT PASS, case-result passed y código 0. ABI 56/56, constantes 26/26, exclusión de Arceus 18/18, checksums regionales y 14/14 sectores de cada slot. Los identificadores, las 260 elevaciones y colisiones y los gráficos aprobados pasan los controles estáticos. Se reutilizan las evidencias de las operaciones bancarias y PC regionales de 6.2 y de la compra y el transporte de 6.5.
+
 ## 6.6 — regresión dirigida de la revisión gráfica
 
 | Prueba | Resultado |
