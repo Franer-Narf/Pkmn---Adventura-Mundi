@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bank.h"
 #include "event_data.h"
+#include "fieldmap.h"
 #include "private_island.h"
 #include "string_util.h"
 #include "constants/flags.h"
@@ -11,11 +12,18 @@ bool32 PrivateIsland_CanTravel(void)
     return FlagGet(FLAG_HOENN_CHAMPION) && FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED);
 }
 
-static u16 GetPurchaseStatus(u32 *balance)
+bool32 PrivateIsland_HasChalet(void)
+{
+    return FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED) && FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+}
+
+static u16 GetPurchaseStatus(u16 propertyFlag, u32 price, u32 *balance)
 {
     if (!FlagGet(FLAG_HOENN_CHAMPION))
         return PRIVATE_ISLAND_PURCHASE_LEAGUE_NEEDED;
-    if (FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED))
+    if (propertyFlag == FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET && !FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED))
+        return PRIVATE_ISLAND_PURCHASE_ISLAND_NEEDED;
+    if (FlagGet(propertyFlag))
         return PRIVATE_ISLAND_PURCHASE_OWNED;
 
     switch (Bank_GetAccount(balance))
@@ -25,35 +33,58 @@ static u16 GetPurchaseStatus(u32 *balance)
     case BANK_ACCOUNT_INVALID:
         return PRIVATE_ISLAND_PURCHASE_BANK_INVALID;
     case BANK_ACCOUNT_OPEN:
-        return Bank_CanDebit(PRIVATE_ISLAND_PRICE) ? PRIVATE_ISLAND_PURCHASE_READY : PRIVATE_ISLAND_PURCHASE_NO_FUNDS;
+        return Bank_CanDebit(price) ? PRIVATE_ISLAND_PURCHASE_READY : PRIVATE_ISLAND_PURCHASE_NO_FUNDS;
     }
 
     return PRIVATE_ISLAND_PURCHASE_BANK_INVALID;
 }
 
-u16 PrivateIsland_TryPurchase(void)
+static u16 TryPurchase(u16 propertyFlag, u32 price)
 {
-    u16 status = GetPurchaseStatus(NULL);
+    u16 status = GetPurchaseStatus(propertyFlag, price, NULL);
 
     if (status != PRIVATE_ISLAND_PURCHASE_READY)
         return status;
-    if (!Bank_Debit(PRIVATE_ISLAND_PRICE))
+    if (!Bank_Debit(price))
         return PRIVATE_ISLAND_PURCHASE_NO_FUNDS;
 
-    FlagSet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED);
+    // A newly acquired island cannot already have a paid chalet.
+    if (propertyFlag == FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED)
+        FlagClear(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+    FlagSet(propertyFlag);
     return PRIVATE_ISLAND_PURCHASE_COMPLETE;
+}
+
+u16 PrivateIsland_TryPurchase(void)
+{
+    return TryPurchase(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED, PRIVATE_ISLAND_PRICE);
+}
+
+u16 PrivateIsland_TryPurchaseChalet(void)
+{
+    return TryPurchase(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET, PRIVATE_ISLAND_CHALET_PRICE);
+}
+
+static void Quote(u16 propertyFlag, u32 price)
+{
+    u32 balance;
+
+    gSpecialVar_Result = GetPurchaseStatus(propertyFlag, price, &balance);
+    if (gSpecialVar_Result == PRIVATE_ISLAND_PURCHASE_READY || gSpecialVar_Result == PRIVATE_ISLAND_PURCHASE_NO_FUNDS)
+    {
+        Bank_FormatBalance(gStringVar1, price);
+        Bank_FormatBalance(gStringVar2, balance);
+    }
 }
 
 void PrivateIsland_ScrQuote(void)
 {
-    u32 balance;
+    Quote(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED, PRIVATE_ISLAND_PRICE);
+}
 
-    gSpecialVar_Result = GetPurchaseStatus(&balance);
-    if (gSpecialVar_Result == PRIVATE_ISLAND_PURCHASE_READY || gSpecialVar_Result == PRIVATE_ISLAND_PURCHASE_NO_FUNDS)
-    {
-        Bank_FormatBalance(gStringVar1, PRIVATE_ISLAND_PRICE);
-        Bank_FormatBalance(gStringVar2, balance);
-    }
+void PrivateIsland_ScrQuoteChalet(void)
+{
+    Quote(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET, PRIVATE_ISLAND_CHALET_PRICE);
 }
 
 void PrivateIsland_ScrPurchase(void)
@@ -61,7 +92,35 @@ void PrivateIsland_ScrPurchase(void)
     gSpecialVar_Result = PrivateIsland_TryPurchase();
 }
 
+void PrivateIsland_ScrPurchaseChalet(void)
+{
+    gSpecialVar_Result = PrivateIsland_TryPurchaseChalet();
+}
+
 void PrivateIsland_ScrCanTravel(void)
 {
     gSpecialVar_Result = PrivateIsland_CanTravel();
+}
+
+static const u16 sChaletMetatiles[] = INCBIN_U16("data/maps/PrivateIsland_Exterior/chalet.bin");
+STATIC_ASSERT(ARRAY_COUNT(sChaletMetatiles) == PRIVATE_ISLAND_CHALET_WIDTH * PRIVATE_ISLAND_CHALET_HEIGHT, ChaletFootprint);
+
+void PrivateIsland_ScrDrawChalet(void)
+{
+    s32 x, y;
+
+    if (!PrivateIsland_HasChalet())
+        return;
+
+    for (y = 0; y < PRIVATE_ISLAND_CHALET_HEIGHT; y++)
+    {
+        for (x = 0; x < PRIVATE_ISLAND_CHALET_WIDTH; x++)
+        {
+            u16 tile = sChaletMetatiles[x + y * PRIVATE_ISLAND_CHALET_WIDTH];
+            if (tile != 0)
+                MapGridSetMetatileIdAt(MAP_OFFSET + PRIVATE_ISLAND_CHALET_X + x,
+                                      MAP_OFFSET + PRIVATE_ISLAND_CHALET_Y + y,
+                                      tile | MAPGRID_IMPASSABLE);
+        }
+    }
 }

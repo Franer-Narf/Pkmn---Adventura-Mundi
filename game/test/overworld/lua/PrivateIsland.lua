@@ -150,6 +150,13 @@ local function originalFerry()
     scrolling and bytes(S.sLilycoveSSTidalSelections,8) == string.char(0,1,2,3,4,5,7,6))
   F.check("the scrolling manifest cancels without boarding", B.await(B.unlocked,"B") and arrived(port,harbor))
 
+  flag(0xDD8,true) -- Exercise the largest manifest with an owned island and an empty lot.
+  F.face("Up")
+  scrolling = B.await(function()return F.taskLive(S.ScrollableMultichoice_ProcessInput) end,"A",1800)
+  F.check("all nine rows scroll with the two distinct residential actions before Exit",
+    scrolling and bytes(S.sLilycoveSSTidalSelections,9)==string.char(0,1,2,3,4,5,7,8,6))
+  F.check("the nine-row manifest still cancels safely", B.await(B.unlocked,"B") and arrived(port,harbor))
+
   flag(0x1AE,false)
   flag(0x1DB,false)
   F.face("Up")
@@ -397,9 +404,156 @@ local function explore()
   reportResources("continental port")
 end
 
+local function confirmPrompt()
+  local visible = B.await(yesNo,"A")
+  F.idle(8)
+  return visible
+end
+
+local function terms(address, expected)
+  for i = 1, #expected do
+    if F.r8(address+i-1) ~= 0xA1+tonumber(expected:sub(i,i)) then return false end
+  end
+  return F.r8(address+#expected)==0xFF
+end
+
+local function grid(x,y)
+  local layout = S.BackupMapLayout
+  local width = F.r32(S.gBackupMapLayout+layout.width)
+  local map = F.r32(S.gBackupMapLayout+layout.map)
+  return map+2*((y+layout.mapOffset)*width+x+layout.mapOffset)
+end
+
+local function visitDock()
+  F.face("Up")
+  return B.await(ferryMenu,"A",1200) and B.choose(1) and confirmPrompt()
+    and B.choose(0) and B.await(function()return arrived(island,0)end,"A",2200) and at(45,68)
+end
+
+local function visitHarbor()
+  F.face("Down")
+  return confirmPrompt() and B.choose(0)
+    and B.await(function()return arrived(port,harbor)end,"A",2200) and at(8,11)
+end
+
+local function buyChalet()
+  F.face("Up")
+  return B.await(ferryMenu,"A",1200) and bytes(S.sLilycoveSSTidalSelections,4)==string.char(0,7,8,6)
+    and B.choose(2)
+end
+
+local function chalet(mode)
+  local price = 50000000
+  local funds = mode=="chalet-exact" and price or 949999999
+  local sb2 = S.SaveBlock2
+  local function protected(balance, built)
+    return flag(0xDD8) and flag(0xDD9)==built and flag(0xA4A) and not flag(0xDD6)
+      and B.amounts(5000,balance) and F.r8(F.sb2()+sb2.saveVersion)==16 and F.r8(F.sb2()+sb2.followerSlot)==5
+  end
+  if not F.check("the 6.4 slot loads with island ownership and without a built chalet",
+    arrived(island,0) and protected(949999999,false) and F.r8(S.gCurrentRegion)==3) then return end
+  F.check("the 6.4 lot is empty and walkable", F.r16(grid(48,33))==0x4001)
+  if mode=="chalet-recovery" then
+    F.check("Continue after invalidating the paid slot restores the previous generation at the empty lot",
+      at(48,34) and F.r32(S.gSaveCounter)==8 and protected(funds,false))
+    F.check("the door tile is still walkable after recovery", waterStep("Up") and at(48,33))
+    F.shot("recovered-empty")
+    return
+  end
+
+  local team = identities()
+  flag(0x1D0,false)
+  B.put(5000,funds)
+  clock(10)
+  if not F.check("walks to the empty lot from the real berth with the existing follower",travel(48,34)
+    and follower.visibleCount()==1 and identities()==team) then return end
+  F.face("Up")
+  if not at(48,34) then travel(48,34) end
+  F.shot("empty-lot-day")
+  local empty = {}
+  for y = 0,79 do empty[y] = bytes(grid(0,y),92*2) end
+  local original = F.r32(S.gSaveCounter)
+  if not F.check("Save/Continue before construction preserves the empty lot and funds",
+    B.saveContinue() and arrived(island,0) and at(48,34)
+    and F.r32(S.gSaveCounter)==original+1 and protected(funds,false)) then return end
+  if not F.check("walks back to the sailor and takes the original ferry to Lilycove",
+    travel(45,68) and visitHarbor()) then return end
+  local bank = function()return F.sb2()+sb2.bankAccount end
+  for _, rejection in ipairs({{0,"closed account"},{1,"invalid account"},{0x80000000 | (price-1),"one unit short"}}) do
+    F.w32(bank(),rejection[1])
+    F.check(rejection[2].." is refused by the clerk",
+      buyChalet() and not yesNo() and B.await(B.unlocked,"A")
+      and flag(0xDD8) and not flag(0xDD9) and F.money()==5000 and B.word()==rejection[1])
+  end
+  B.put(5000,funds)
+  if not F.check("the harbor offers the chalet separately and the quote shows price and bank balance",
+    buyChalet()) then return end
+  F.idle(240)
+  F.shot("price-and-balance")
+  if not F.check("the confirmation uses the bank's full decimal values", confirmPrompt()
+    and terms(S.gStringVar1,"50000000") and terms(S.gStringVar2,tostring(funds))) then return end
+  F.shot("confirmation")
+  B.tap("B")
+  F.check("cancelling the purchase keeps the property and wallet intact", B.await(B.unlocked) and protected(funds,false))
+
+  if not F.check("the quote may be opened again", buyChalet() and confirmPrompt()) then return end
+  B.put(5000,price-1)
+  F.check("the confirmation revalidates the bank before building", B.choose(0) and B.await(B.unlocked,"A")
+    and protected(price-1,false))
+  B.put(5000,funds)
+
+  if not F.check("confirming the purchase charges the exact price and builds without boarding",
+    buyChalet() and confirmPrompt() and B.choose(0) and B.await(B.unlocked,"A")
+    and arrived(port,harbor) and at(8,11) and protected(funds-price,true)
+    and F.r32(S.gSaveCounter)==original+1) then return end
+  F.face("Up")
+  F.check("the purchased chalet row disappears and the private ferry remains",
+    B.await(ferryMenu,"A",1200) and bytes(S.sLilycoveSSTidalSelections,3)==string.char(0,7,6)
+    and B.await(B.unlocked,"B") and protected(funds-price,true))
+  if not F.check("the separate ferry trip still lands at the original dock",visitDock()) then return end
+
+  local changes, inside = 0, true
+  for y = 0,79 do
+    for x = 0,91 do
+      local old = string.unpack("<I2",empty[y],2*x+1)
+      local new = F.r16(grid(x,y))
+      if old ~= new then
+        changes = changes+1
+        inside = inside and x>=42 and x<=54 and y>=26 and y<=33
+          and new & 0xC00==0xC00 and old >> 12==new >> 12
+      end
+    end
+  end
+  F.check("map loads the colliding facade immediately and changes only the lot",inside and changes==54,tostring(changes))
+  clock(10); F.idle(360)
+  if not F.check("walks up the original stairs and path to the single front door",travel(48,34)
+    and follower.visibleCount()==1 and identities()==team) then return end
+  F.face("Up")
+  F.shot("chalet-day")
+  F.check("the closed front door blocks movement without a warp",
+    not waterStep("Up") and at(48,34) and B.unlocked() and F.grp()==island)
+  local dayPalette = bytes(S.gPlttBufferFaded+6*32,32)
+  clock(21); F.idle(360)
+  F.check("the facade's palette darkens at night", F.r8(S.gTimeOfDay)==3 and bytes(S.gPlttBufferFaded+6*32,32)~=dayPalette)
+  F.shot("chalet-night")
+  F.check("Continue retains the facade, door collision, both properties and balance",
+    B.saveContinue() and at(48,34) and arrived(island,0) and identities()==team
+    and F.r32(S.gSaveCounter)==original+2 and protected(funds-price,true)
+    and F.r16(grid(48,33)) & 0xC00==0xC00)
+  F.check("the ferry still returns and boards for free after building", travel(45,68) and visitHarbor()
+    and visitDock() and protected(funds-price,true) and identities()==team)
+end
+
 F.run(function()
-  if F.check("boots the disposable real 6.2 save",F.boot(nil,true)) then
-    if os.getenv("PW_ISLAND_CASE")=="original-ferry" then originalFerry() else explore() end
+  local mode = os.getenv("PW_ISLAND_CASE") or ""
+  if F.check("boots the disposable own save through Continue",F.boot(nil,true)) then
+    if mode=="original-ferry" then
+      originalFerry()
+    elseif mode:match("^chalet") then
+      chalet(mode)
+    else
+      explore()
+    end
   end
   F.finish()
 end)

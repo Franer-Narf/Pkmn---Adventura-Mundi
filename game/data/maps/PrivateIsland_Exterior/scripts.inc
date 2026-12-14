@@ -1,5 +1,10 @@
 PrivateIsland_Exterior_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, PrivateIsland_Exterior_OnLoad
 	.byte 0
+
+PrivateIsland_Exterior_OnLoad:
+	callnative PrivateIsland_ScrDrawChalet
+	end
 
 PrivateIsland_Exterior_EventScript_Sailor::
 	lock

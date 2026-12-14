@@ -1,3 +1,13 @@
+## 6.5 — transacción, fachada y planos aprobados
+
+El precio del chalet es de 50.000.000 ₽. Tras superar la Liga de Hoenn y adquirir Isla Privada, el tablero de Calagua ofrece «Comprar chalet» al lado de «Isla Privada». Se elimina la fila de compra al construirlo y se mantiene el viaje gratuito. El inmueble queda terminado al confirmar y efectuar el débito. Al cargar la isla, una bandera global hace visible la fachada.
+
+El plano exterior conserva las dos plantas, piedra, tejado rojo, chimenea, contraventanas y jardineras. El candidato adapta las texturas a píxel GBA con una fachada de 9 × 6 en (44,28)–(52,33) y puerta centrada en (48,33). El camino original llega a su frente en (48,34). Hasta 6.6, la puerta permanece cerrada.
+
+Los otros planos quedan vinculados a su alcance futuro. En la planta baja, cocina y comedor al oeste y salón al este. El PC suroeste exige un pasillo de un metatile y una silla que permita interactuar. Las conexiones son al exterior por la puerta sur, a la parcela por la puerta norte central y a la planta superior por la esquina noreste, con preferencia por una puerta norte de un metatile. La planta alta conserva su puerta norte derecha de retorno al piso inferior, con la cama, los muebles y la consola según la lámina.
+
+Fase 7 conectará la parcela independiente mediante la puerta **trasera norte** de la planta baja, corrección de la ficha del plano 4. Quedan previstas 28 posiciones de cultivo en dos grupos de 3 × 2 y dos de 4 × 2, la pradera central y el bosque al sur. El pozo rural de piedra se prevé en un lateral, cerca de las zonas de cultivo y fuera de sus posiciones y de la pradera. Su posible interacción para regar se evaluará con el sistema original. D-04 sigue pendiente de implementación de la parcela.
+
 ## 6.4 — adquisición y ferri residencial
 
 El puerto de Ciudad Calagua presenta «Comprar isla» tras la Liga de Hoenn. Su personal muestra el precio de 50.000.000 ₽ y el saldo de la cuenta para la confirmación. Solo se puede comprar una vez. Una cuenta cerrada remite al PC. Las cuentas inválidas, la falta de saldo y la cancelación conservan los datos.

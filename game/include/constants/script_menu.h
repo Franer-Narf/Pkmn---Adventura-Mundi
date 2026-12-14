@@ -224,7 +224,8 @@ enum
 #define SSTIDAL_SELECTION_FARAWAY_ISLAND   5
 #define SSTIDAL_SELECTION_EXIT             6
 #define SSTIDAL_SELECTION_PRIVATE_ISLAND   7
-#define SSTIDAL_SELECTION_COUNT            8
+#define SSTIDAL_SELECTION_CHALET           8
+#define SSTIDAL_SELECTION_COUNT            9
 
 // Std String Ids
 #define STDSTRING_COOL             0

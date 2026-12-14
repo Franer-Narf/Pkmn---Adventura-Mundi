@@ -1,3 +1,13 @@
+## 6.5 — compra y construcción exterior del chalet
+
+**Transacción.** Isla y chalet usan el mismo flujo de cotización, comprobación y débito. La compra adicional requiere la Liga de Hoenn, la bandera de Isla Privada y un banco abierto con fondos suficientes. El débito y `FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET` se actualizan en una llamada síncrona. La fila 8 se añade solo al tablero regular de propietarios mientras el chalet siga pendiente. Los códigos de los destinos anteriores y la fila de Isla Privada conservan su significado. El máximo de nueve filas usa el tablero desplazable original.
+
+**Guardado.** 0xDD9 corresponde al bit 1 del byte 443 de `SaveBlock1.flags` (0x174F de SaveBlock1). La revisión de referencias directas y desplazamientos del banco confirmó que estaba libre en 6.4, fuera del rango temporal y diario y de los bloques de equipos regionales. `PrivateIsland_HasChalet` exige también la bandera de Isla Privada. Un bit de chalet huérfano no permite construir y se limpia si se compra por primera vez la isla.
+
+**Fachada.** La carga del mapa aplica 54 entradas al búfer existente en (44,28)–(52,33). El blockdata, el layout, el relieve y los scripts de retorno de la isla original se conservan. Se conserva la elevación 4, se añade colisión al edificio y se llega a (48,34) desde el camino y las escaleras. La puerta en (48,33) es sólida y de comportamiento normal hasta disponer del interior. El estado se aplica también tras restaurar la vista guardada en Continue.
+
+**Gráficos compartidos.** Se reutilizan el suelo y el camino de GeneralNight, su paleta floral y las capas, carga y animaciones de GeneralNight/Rustboro. Para conservar la silueta y detalles del plano se añadieron piezas de piedra, teja, ventanas, madera, chimenea y jardineras, con 133 tiles únicos de 8 × 8 tras reutilizar reflejos y repeticiones. Se ocuparon posiciones libres de referencias previas y animaciones en Rustboro, una paleta secundaria vacante y 50 metatiles al final de las dos tablas. Las referencias de los nueve layouts que comparten Rustboro se mantienen. La prueba estática compara sus recursos originales y la prueba Lua compara las 7.360 casillas en juego entre ambos estados.
+
 ## 6.4 — RF-11, adquisición y acceso de Isla Privada
 
 **Transacción.** `PrivateIsland_TryPurchase` revalida la Liga de Hoenn, la ausencia de propiedad, el estado de la cuenta y la capacidad de débito. `Bank_Debit` vuelve a comprobar la operación. Tras el débito, `FlagSet` actualiza la propiedad en la misma llamada síncrona. La confirmación previa es del jugador. La cotización usa `Bank_GetAccount` y `Bank_FormatBalance`. El efectivo y las reglas bancarias conservan sus rutas.

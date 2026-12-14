@@ -1,3 +1,15 @@
+## 6.5 — cobertura dirigida del candidato de chalet
+
+| Evidencia | Resultado y cobertura |
+|---|---|
+| `test/private_island.c` | 5/5 grupos, veinte parametrizaciones/casos. Cuenta cerrada e inválida, Liga, isla previa, bit huérfano, precio menos una unidad, precio exacto, exceso, saldo y cartera intactos ante rechazos, compra única. Incluye los dos grupos de 6.4. |
+| `PrivateIslandChalet` y `PrivateIslandChaletExact` | 23/23 cada uno. Partida de 6.4, solar vacío, compra real desde el puerto, cancelación, saldo cambiado durante la confirmación, precio exacto o saldo superior, viajes separados, solo 54 casillas modificadas, acceso por escaleras, puerta cerrada, acompañante, luz diurna y nocturna, Save/Continue y vuelta al puerto. |
+| `PrivateIslandChaletRecovery` | 5/5. Continue tras invalidar el sector bancario más reciente. Restaura la isla, el saldo anterior, el solar vacío y el paso por la casilla de la futura puerta. |
+| `PrivateIslandFerry` y `PrivateIslandPurchase` | 16/16 y 20/20. Isla del Sur, primera presentación y tablero desplazable de hasta nueve filas. Compra de la isla y ferri de 6.4 con el nuevo menú. |
+| Estática y ABI | `VerifyPrivateIsland.py` valida colisiones, conectividad, tile IDs, posiciones gráficas disponibles y paletas de los mapas que comparten Rustboro. Scripts, límites, ABI 56/56 y constantes 26/26. Arceus excluido 18/18. |
+
+Las 87 aserciones Lua registraron `VERDICT`, `case-result` y salida 0. Se prepararon saldos y reloj en copias desechables. Compra, recorridos, ferri y guardado se ejecutaron con entrada real. Se conservan las 61/61 comprobaciones de emplazamiento, Surf y Cascada de 6.3 porque el estado base y la navegación son los mismos. Interiores y servicios quedan fuera de esta validación.
+
 ## 6.4 — compra, embarque y persistencia de Isla Privada
 
 | Evidencia | Resultado y cobertura |

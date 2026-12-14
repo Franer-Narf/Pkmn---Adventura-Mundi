@@ -45,7 +45,7 @@ end
 local function service()
   F.face("Up")
   return B.await(B.main,"A",1200)
-    and F.r8(S.sMenu+S.Menu.maxCursorPos)==2
+    and F.r8(S.sMenu+S.Menu.maxCursorPos)==(flag(ownership) and 3 or 2)
     and F.r8(S.sLilycoveSSTidalSelections+1)==7
     and B.choose(1)
 end

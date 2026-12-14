@@ -6,6 +6,7 @@
 #include "item.h"
 #include "menu.h"
 #include "palette.h"
+#include "private_island.h"
 #include "script.h"
 #include "script_menu.h"
 #include "sound.h"
@@ -781,6 +782,9 @@ const u8 *ScriptMenu_GetLilycoveSSTidalText(u8 row)
 {
     u8 selection = sLilycoveSSTidalSelections[row];
 
+    if (selection == SSTIDAL_SELECTION_CHALET)
+        return COMPOUND_STRING("Comprar chalet");
+
     if (selection == SSTIDAL_SELECTION_PRIVATE_ISLAND)
     {
         if (FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED))
@@ -873,7 +877,11 @@ static void CreateLilycoveSSTidalMultichoice(void)
     }
 
     if (gSpecialVar_0x8004 == 0 && FlagGet(FLAG_HOENN_CHAMPION))
+    {
         sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_PRIVATE_ISLAND;
+        if (PrivateIsland_CanTravel() && !PrivateIsland_HasChalet())
+            sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_CHALET;
+    }
     sLilycoveSSTidalSelections[count++] = SSTIDAL_SELECTION_EXIT;
 
     if (count > 6)

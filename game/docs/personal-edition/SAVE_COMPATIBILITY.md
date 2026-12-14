@@ -1,3 +1,11 @@
+## 6.5 — chalet y recuperación anterior
+
+`FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET` (0xDD9) usa el bit contiguo a la propiedad de la isla en el byte ya cubierto de SaveBlock1. Mantiene v16/AMND, el tamaño de los bloques, `bankAccount` en 0xF30, los equipos regionales y los checksums. Una partida propia de 6.4 con la isla adquirida carga el solar vacío.
+
+El guardado anterior a la compra conserva la isla y el banco de 949.999.999 ₽. El posterior conserva isla y chalet y 899.999.999 ₽. Los dos tienen 14/14 sectores y checksum regional válido, con 5.000 ₽ de efectivo. Al modificar un byte del saldo del slot 9 sin actualizar su checksum, Continue recupera la generación 8 y reconstruye el estado vacío. La compra solo se hace persistente con el siguiente guardado del jugador.
+
+La comprobación de compatibilidad cubre cargar partidas anteriores con el candidato. El caché de vista de un guardado 6.5 junto al chalet puede incluir metatiles incorporados en 6.5, por lo que la prueba de recuperación usa ambos slots en la ROM nueva.
+
 ## 6.4 — propiedad y pago coherentes entre slots
 
 La propiedad usa la bandera `0xDD8` del banco persistente de SaveBlock1. Su bit reside en un byte ya cubierto por el checksum del sector. Las partidas propias anteriores conservan el bit libre y la inicialización de partida nueva deja el banco cerrado y la propiedad desactivada.

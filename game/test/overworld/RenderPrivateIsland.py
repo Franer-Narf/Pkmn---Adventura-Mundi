@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the 6.3 terrain from its real blockdata, without field sprites or weather."""
+"""Render the exterior from its real blockdata, without field sprites or weather."""
 import argparse
 from functools import cache
 import json
@@ -22,7 +22,23 @@ def tiles(sheet):
                 yield image.crop((x, y, x + 8, y + 8))
 
 
-def render(output):
+def chalet_overlay(blocks, width):
+    """Apply the same ROM footprint as the island's load script."""
+    header = (ROOT / "include/constants/private_island.h").read_text()
+    dimensions = dict(line.split()[1:] for line in header.splitlines()
+                      if line.startswith("#define PRIVATE_ISLAND_CHALET_"))
+    x, y, w, h = (int(dimensions[f"PRIVATE_ISLAND_CHALET_{key}"]) for key in ("X", "Y", "WIDTH", "HEIGHT"))
+    footprint = (ROOT / "data/maps/PrivateIsland_Exterior/chalet.bin").read_bytes()
+    tiles = struct.unpack(f"<{w*h}H", footprint)
+    result = list(blocks)
+    for i, tile in enumerate(tiles):
+        if tile:
+            cell = (y + i // w)*width + x + i % w
+            result[cell] = (result[cell] & 0xF000) | 0xC00 | tile
+    return result
+
+
+def render(output, built=False):
     layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
     layout = next(row for row in layouts if row and row["id"] == "LAYOUT_PRIVATE_ISLAND_EXTERIOR")
     assert layout["primary_tileset"] == "gTileset_GeneralNight"
@@ -56,8 +72,11 @@ def render(output):
 
     width, height = layout["width"], layout["height"]
     assert len(blocks) == 2 * width * height
+    blocks = struct.unpack(f"<{width*height}H", blocks)
+    if built:
+        blocks = chalet_overlay(blocks, width)
     image = Image.new("RGB", (16 * width, 16 * height))
-    for i, (block,) in enumerate(struct.iter_unpack("<H", blocks)):
+    for i, block in enumerate(blocks):
         image.paste(metatile(block & 0x3FF), (16 * (i % width), 16 * (i // width)))
     image.save(output, "PNG")
 
@@ -65,4 +84,6 @@ def render(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    render(parser.parse_args().output)
+    parser.add_argument("--chalet", action="store_true", help="show the constructed facade")
+    args = parser.parse_args()
+    render(args.output, args.chalet)
