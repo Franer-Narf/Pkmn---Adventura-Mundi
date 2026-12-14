@@ -590,3 +590,6 @@ const u16 gMetatileAttributes_JohtoViridianCity[] = INCBIN_U16("data/tilesets/se
 
 const u16 gMetatiles_JohtoIndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/johto_indigo_plateau/metatiles.bin");
 const u16 gMetatileAttributes_JohtoIndigoPlateau[] = INCBIN_U16("data/tilesets/secondary/johto_indigo_plateau/metatile_attributes.bin");
+
+const u16 gMetatiles_PrivateChalet[] = INCBIN_U16("data/tilesets/secondary/private_chalet/metatiles.bin");
+const u16 gMetatileAttributes_PrivateChalet[] = INCBIN_U16("data/tilesets/secondary/private_chalet/metatile_attributes.bin");

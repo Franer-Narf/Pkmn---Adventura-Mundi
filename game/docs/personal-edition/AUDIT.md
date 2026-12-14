@@ -1,3 +1,19 @@
+## 6.6 — accesos, mobiliario y recursos del candidato
+
+| Puerta o posición | Mapa y coordenadas | Destino o uso |
+|---|---|---|
+| Entrada desde el camino (48,34) | Isla `0x6500`, puerta (48,33) | Planta baja (6,9), mirando norte |
+| Puerta sur | Planta baja `0x6501`, (6,9), warp 0 | Puerta de la isla (48,33), con salida a (48,34) mirando sur |
+| Puerta noreste | Planta baja (10,1), warp 1 | Planta alta (10,1), con salida a (10,2) mirando sur |
+| Puerta noreste | Planta alta `0x6502`, (10,1), warp 0 | Planta baja (10,1), con salida a (10,2) mirando sur |
+| Puerta trasera | Planta baja (6,1), aproximación (6,2) | Cerrada hasta Fase 7 |
+| PC | Planta baja (2,7), aproximación (2,8) | Pasillo libre en x=1, y=6–8 |
+| Cama, armario y consola | Planta alta | Aproximaciones (3,6), (1,2) y (10,5), respectivamente |
+
+Layouts añadidos al final en 1046 y 1047. Mapas añadidos al grupo residencial tras el exterior. Se usa `MB_NON_ANIMATED_DOOR` en la puerta exterior y la conexión entre plantas. La salida sur conserva el comportamiento original de flecha. La carga del exterior abre únicamente (48,33) al comprobar las dos banderas de propiedad. Con la isla sin chalet, ese punto vuelve al terreno base incluso después de cargar la vista guardada. No se toca el blockdata del exterior, el binario de 54 casillas, los píxeles, las paletas, el banco ni el ferri.
+
+Las dos estancias usan el primario original Building y un secundario propio compartido entre ambas. El secundario adapta piezas del original GenericBuilding para electrodomésticos y estanterías, y aporta suelo de tablones, carpintería, puertas, cama con dos almohadas, tapicería y otros detalles a escala GBA. Los mapas originales conservan sus gráficos. La comprobación de límites valida el secundario y los dos bordes. Los cuatro servicios conservan sus superficies sólidas y zonas de aproximación. La pareja de warps se probó en ambos sentidos, con seguimiento y sin duplicación del objeto acompañante.
+
 ## 6.5 — compra y construcción exterior del chalet
 
 **Transacción.** Isla y chalet usan el mismo flujo de cotización, comprobación y débito. La compra adicional requiere la Liga de Hoenn, la bandera de Isla Privada y un banco abierto con fondos suficientes. El débito y `FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET` se actualizan en una llamada síncrona. La fila 8 se añade solo al tablero regular de propietarios mientras el chalet siga pendiente. Los códigos de los destinos anteriores y la fila de Isla Privada conservan su significado. El máximo de nueve filas usa el tablero desplazable original.

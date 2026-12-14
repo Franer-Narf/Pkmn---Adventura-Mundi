@@ -519,8 +519,9 @@ local function chalet(mode)
       local new = F.r16(grid(x,y))
       if old ~= new then
         changes = changes+1
+        local expectedCollision = (x==48 and y==33) and 0 or 0xC00
         inside = inside and x>=42 and x<=54 and y>=26 and y<=33
-          and new & 0xC00==0xC00 and old >> 12==new >> 12
+          and new & 0xC00==expectedCollision and old >> 12==new >> 12
       end
     end
   end
@@ -528,18 +529,17 @@ local function chalet(mode)
   clock(10); F.idle(360)
   if not F.check("walks up the original stairs and path to the single front door",travel(48,34)
     and follower.visibleCount()==1 and identities()==team) then return end
-  F.face("Up")
   F.shot("chalet-day")
-  F.check("the closed front door blocks movement without a warp",
-    not waterStep("Up") and at(48,34) and B.unlocked() and F.grp()==island)
+  F.check("only the front door tile is walkable across the facade",
+    at(48,34) and F.r16(grid(48,33)) & 0xC00==0 and F.r16(grid(47,33)) & 0xC00==0xC00)
   local dayPalette = bytes(S.gPlttBufferFaded+6*32,32)
   clock(21); F.idle(360)
   F.check("the facade's palette darkens at night", F.r8(S.gTimeOfDay)==3 and bytes(S.gPlttBufferFaded+6*32,32)~=dayPalette)
   F.shot("chalet-night")
-  F.check("Continue retains the facade, door collision, both properties and balance",
+  F.check("Continue retains the facade, walkable doorway, both properties and balance",
     B.saveContinue() and at(48,34) and arrived(island,0) and identities()==team
     and F.r32(S.gSaveCounter)==original+2 and protected(funds-price,true)
-    and F.r16(grid(48,33)) & 0xC00==0xC00)
+    and F.r16(grid(48,33)) & 0xC00==0)
   F.check("the ferry still returns and boards for free after building", travel(45,68) and visitHarbor()
     and visitDock() and protected(funds-price,true) and identities()==team)
 end

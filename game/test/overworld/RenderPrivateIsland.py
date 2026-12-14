@@ -34,26 +34,37 @@ def chalet_overlay(blocks, width):
     for i, tile in enumerate(tiles):
         if tile:
             cell = (y + i // w)*width + x + i % w
-            result[cell] = (result[cell] & 0xF000) | 0xC00 | tile
+            collision = 0 if i == (h-1)*w + w//2 else 0xC00
+            result[cell] = (result[cell] & 0xF000) | collision | tile
     return result
 
 
-def render(output, built=False):
+def render(output, built=False, floor=None):
     layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
-    layout = next(row for row in layouts if row and row["id"] == "LAYOUT_PRIVATE_ISLAND_EXTERIOR")
-    assert layout["primary_tileset"] == "gTileset_GeneralNight"
-    assert layout["secondary_tileset"] == "gTileset_Rustboro"
+    if floor is None:
+        layout_id = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
+        primary, secondary = GENERAL, RUSTBORO
+        primary_metatiles = "night_metatiles.bin"
+    else:
+        layout_id = f"LAYOUT_PRIVATE_ISLAND_CHALET{floor}F"
+        primary = ROOT / "data/tilesets/primary/building"
+        secondary = ROOT / "data/tilesets/secondary/private_chalet"
+        primary_metatiles = "metatiles.bin"
+    layout = next(row for row in layouts if row and row["id"] == layout_id)
     blocks = (ROOT / layout["blockdata_filepath"]).read_bytes()
-    definitions = [(GENERAL / "night_metatiles.bin").read_bytes(), (RUSTBORO / "metatiles.bin").read_bytes()]
-    graphics = list(tiles(GENERAL / "tiles.png")) + list(tiles(RUSTBORO / "tiles.png"))
-    # Tile destinations from src/tileset_anims.c. Show the surf at the shoreline.
-    for offset, name, frame in ((432, "water", 0), (464, "sand_water_edge", 3),
-                                (480, "land_water_edge", 3), (496, "waterfall", 0), (508, "flower", 0)):
-        for i, tile in enumerate(tiles(GENERAL / "anim" / name / f"{frame}.png")):
-            graphics[offset + i] = tile
+    definitions = [(primary / primary_metatiles).read_bytes(), (secondary / "metatiles.bin").read_bytes()]
+    graphics = list(tiles(primary / "tiles.png"))
+    graphics.extend([Image.new("P", (8, 8))] * (512 - len(graphics)))
+    graphics.extend(tiles(secondary / "tiles.png"))
+    if floor is None:
+        # Tile destinations from src/tileset_anims.c. Show the surf at the shoreline.
+        for offset, name, frame in ((432, "water", 0), (464, "sand_water_edge", 3),
+                                    (480, "land_water_edge", 3), (496, "waterfall", 0), (508, "flower", 0)):
+            for i, tile in enumerate(tiles(GENERAL / "anim" / name / f"{frame}.png")):
+                graphics[offset + i] = tile
     palettes = []
     for i in range(13):
-        path = (GENERAL if i < 6 else RUSTBORO) / "palettes" / f"{i:02}.pal"
+        path = (primary if i < 6 else secondary) / "palettes" / f"{i:02}.pal"
         palettes.append([tuple(map(int, row.split())) for row in path.read_text().splitlines()[3:]])
 
     @cache
@@ -85,5 +96,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--chalet", action="store_true", help="show the constructed facade")
+    parser.add_argument("--floor", type=int, choices=(1, 2), help="render the selected chalet floor")
     args = parser.parse_args()
-    render(args.output, args.chalet)
+    if args.chalet and args.floor:
+        parser.error("--chalet and --floor are mutually exclusive")
+    render(args.output, args.chalet, args.floor)

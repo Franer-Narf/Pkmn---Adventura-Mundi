@@ -16,10 +16,12 @@ from ValidateBorderTerrain import World, behaviour_values
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
 APPROVED = "adventura-6.3-redisenio-stable"
+APPROVED_CHALET = "adventura-6.5-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
 DECORATIVE_CAVE = 0x383
 NAME = "PrivateIsland_Exterior"
+FLOORS = ("PrivateIsland_Chalet1F", "PrivateIsland_Chalet2F")
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
 SECTION = "MAPSEC_PRIVATE_ISLAND"
@@ -143,20 +145,27 @@ def check_chalet(world, layout, blocks, empty_land):
     changed = {divmod(i, width) for i, (a, b) in enumerate(zip(blocks, built)) if a != b}
     assert changed and all(26 <= y <= 33 and 42 <= x <= 54 for y, x in changed)
     assert all((a ^ b) & 0xF000 == 0 for a, b in zip(blocks, built))
-    assert all(built[y * width + x] & 0xC00 for y, x in changed)
+    doorway = (33, 48)
+    assert all(bool(built[y * width + x] & 0xC00) == ((y, x) != doorway) for y, x in changed)
     assert (33, 48) in changed and (34, 48) not in changed
-    land = empty_land - {(x, y) for y, x in changed}
+    land = empty_land - {(x, y) for y, x in changed - {doorway}}
     assert (48, 34) in reachable((45, 68), land) == land
-    assert all(built[33 * width + x] & 0xC00 for x in range(44, 53))
-    assert all(world.behaviour(layout, built[y * width + x]) == behaviour_values(str(ROOT))["MB_NORMAL"]
-               for y, x in changed)
+    behavior = behaviour_values(str(ROOT))
+    for y, x in changed:
+        expected = "MB_NON_ANIMATED_DOOR" if (y, x) == doorway else "MB_NORMAL"
+        assert world.behaviour(layout, built[y * width + x]) == behavior[expected], (x, y)
 
     original = snapshot(APPROVED, f"{path}/metatiles.bin")
     current = (ROOT / path / "metatiles.bin").read_bytes()
     attrs = (ROOT / path / "metatile_attributes.bin").read_bytes()
     first, end = 512 + len(original)//16, 512 + len(current)//16
     assert current.startswith(original) and end <= 1024
-    assert attrs == snapshot(APPROVED, f"{path}/metatile_attributes.bin") + bytes(2 * (end - first))
+    approved_attrs = bytearray(snapshot(APPROVED_CHALET, f"{path}/metatile_attributes.bin"))
+    door_id = built[33 * width + 48] & 0x3FF
+    struct.pack_into("<H", approved_attrs, (door_id - 512)*2, behavior["MB_NON_ANIMATED_DOOR"])
+    assert attrs == approved_attrs
+    for file in ("metatiles.bin", "tiles.png"):
+        assert (ROOT / path / file).read_bytes() == snapshot(APPROVED_CHALET, f"{path}/{file}")
     assert {built[y * width + x] & 0x3FF for y, x in changed} == set(range(first, end))
 
     old_graphics = list(tiles(io.BytesIO(snapshot(APPROVED, f"{path}/tiles.png"))))
@@ -180,7 +189,7 @@ def check_chalet(world, layout, blocks, empty_land):
         pal = f"{path}/palettes/{i:02}.pal"
         if i != 6:
             assert (ROOT / pal).read_text().splitlines() == snapshot(APPROVED, pal).decode().splitlines()
-    print(f"PASS: {len(changed)} chalet cells, path to the single-tile closed door, unchanged elevation and remaining routes")
+    print(f"PASS: {len(changed)} chalet cells, access through a single-tile doorway, unchanged elevation and remaining routes")
     print(f"PASS: {end-first} appended metatiles; {len(changed_tiles)} unused art slots and one unused palette")
 
 
@@ -259,17 +268,58 @@ def check_terrain(world, layout, blocks):
     return land
 
 
+def check_interiors(world):
+    maps = ["MAP_PRIVATE_ISLAND_CHALET1F", "MAP_PRIVATE_ISLAND_CHALET2F"]
+    expected_warps = [
+        [(6, 9, MAP, "0"), (10, 1, maps[1], "0")],
+        [(10, 1, maps[0], "1")],
+    ]
+    use_positions = [{(6, 2), (2, 8), (1, 6), (1, 7), (1, 8)}, {(3, 6), (1, 2), (10, 5)}]
+    furniture_positions = [{(6, 1), (2, 7), (3, 7)}, {(3, 3), (4, 5), (1, 1), (10, 4)}]
+    behavior = behaviour_values(str(ROOT))
+    for floor, map_id in enumerate(maps):
+        room = world.maps[map_id]
+        assert room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_INDOOR"
+        assert not any(room[key] for key in ("connections", "object_events", "coord_events", "bg_events"))
+        actual = [(w["x"], w["y"], w["dest_map"], w["dest_warp_id"]) for w in room["warp_events"]]
+        assert actual == expected_warps[floor]
+        layout = world.layouts[room["layout"]]
+        width, height, blocks = world.blocks(layout)
+        assert (width, height) == (13, 10)
+        assert layout["primary_tileset"] == "gTileset_Building"
+        assert layout["secondary_tileset"] == "gTileset_PrivateChalet"
+        land = {(i % width, i // width) for i, block in enumerate(blocks) if not block & 0xC00}
+        assert (10, 2) in land
+        assert reachable((10, 2), land) == land
+        assert use_positions[floor] <= land
+        assert furniture_positions[floor].isdisjoint(land)
+        doorways = {(x, y) for x, y, _, _ in actual}
+        for i, block in enumerate(blocks):
+            x, y = i % width, i // width
+            expected = "MB_NORMAL"
+            if (x, y) in doorways:
+                expected = "MB_SOUTH_ARROW_WARP" if y == height-1 else "MB_NON_ANIMATED_DOOR"
+                assert (x, y) in land
+            assert world.behaviour(layout, block) == behavior[expected], (floor, x, y)
+
+    for map_id, room in world.maps.items():
+        for warp in room.get("warp_events", []):
+            if warp["dest_map"] in maps:
+                assert map_id in {MAP, *maps}
+    print("PASS: both furnished interiors are connected, service approaches are accessible, and all doors have valid destinations")
+
+
 def main():
     old, new = registries("data/maps/map_groups.json")
     assert new["group_order"] == old["group_order"] + ["gMapGroup_PrivateIsland"]
     for group in old["group_order"]:
         assert old[group] == new[group], group
-    assert new["gMapGroup_PrivateIsland"] == [NAME]
+    assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS]
     names = [name for group in new["group_order"] for name in new[group]]
     assert len(set(names)) == len(names)
     old, new = registries("data/layouts/layouts.json")
-    assert new["layouts"][:-1] == old["layouts"]
-    assert new["layouts"][-1]["id"] == LAYOUT
+    assert new["layouts"][:-3] == old["layouts"]
+    assert [row["id"] for row in new["layouts"][-3:]] == [LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F"]
     ids = [row["id"] for row in new["layouts"] if row]
     assert len(set(ids)) == len(ids)
     old, new = registries("src/data/region_map/region_map_sections.json")
@@ -283,7 +333,9 @@ def main():
     layout = world.layouts[LAYOUT]
     assert entry["region"] == "REGION_HOENN" and entry["region_map_section"] == SECTION
     assert entry["map_type"] == "MAP_TYPE_ROUTE" and entry["weather"] == "WEATHER_NONE"
-    assert not any(entry[key] for key in ("connections", "warp_events", "coord_events", "bg_events"))
+    assert not any(entry[key] for key in ("connections", "coord_events", "bg_events"))
+    assert entry["warp_events"] == [{"x": 48, "y": 33, "elevation": 4,
+                                    "dest_map": "MAP_PRIVATE_ISLAND_CHALET1F", "dest_warp_id": "0"}]
     assert [entry["object_events"][i]["trainer_type"] for i in range(2)] == ["TRAINER_TYPE_NONE"] * 2
     assert {obj["graphics_id"] for obj in entry["object_events"]} == {"OBJ_EVENT_GFX_SAILOR", "OBJ_EVENT_GFX_SS_TIDAL"}
     dims = layout["width"], layout["height"]
@@ -299,13 +351,15 @@ def main():
     assert [(obj["x"], obj["y"]) for obj in entry["object_events"]] == [(45, 69), (45, 72)]
     land = check_terrain(world, layout, blocks)
     check_chalet(world, layout, blocks, land)
+    check_interiors(world)
 
     for path in (ROOT / "data/maps").glob("*/map.json"):
-        if path.parent.name != NAME:
+        if path.parent.name not in (NAME, FLOORS[0]):
             assert MAP not in path.read_text(), path
     harbor = ROOT / "data/maps/LilycoveCity_Harbor/scripts.inc"
+    chalet_return = ROOT / "data/maps" / FLOORS[0] / "events.inc"
     for path in (ROOT / "data").rglob("*.inc"):
-        if path.parent.name != NAME and path != harbor:
+        if path.parent.name != NAME and path not in (harbor, chalet_return):
             assert MAP not in path.read_text(), path
     ferry = harbor.read_text()
     assert ferry.count(MAP) == 1
@@ -319,14 +373,14 @@ def main():
     assert MAP not in (ROOT / "src/data/wild_encounters.json").read_text()
     assert 'warp MAP_LILYCOVE_CITY_HARBOR, 8, 11' in (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
     path = f"data/maps/{NAME}/map.json"
-    assert (ROOT / path).read_bytes() == snapshot(APPROVED, path), path
+    assert {**entry, "warp_events": []} == json.loads(snapshot(APPROVED, path)), path
     path = f"data/maps/{NAME}/scripts.inc"
     assert (ROOT / path).read_text().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1] == (
         snapshot(APPROVED, path).decode().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1])
     for key in ("blockdata_filepath", "border_filepath"):
         assert (ROOT / layout[key]).read_bytes() == snapshot(APPROVED, layout[key])
     print("PASS: original island blockdata unchanged; single guarded incoming ferry and one fixed Lilycove return")
-    print("PASS: no other field warp, connection, Fly, heal point or encounters")
+    print("PASS: only the connected residential doorway is new; no Fly, heal point or encounters")
 
 
 if __name__ == "__main__":

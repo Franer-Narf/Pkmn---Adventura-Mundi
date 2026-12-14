@@ -1,3 +1,9 @@
+## 6.6 — candidato interior para revisión visual
+
+- Añadidas la planta baja con cocina, comedor y salón, y la planta alta con dormitorio matrimonial.
+- Conectadas la fachada aprobada y ambas plantas con warps del motor. El PC tiene acceso físico y la puerta de la futura parcela permanece cerrada.
+- Verificados el acompañante, el reloj y Save/Continue dentro de los dos pisos, incluido el respaldo del slot anterior.
+
 ## 6.5 — adquisición y fachada aprobadas
 
 - Añadida la compra bancaria del chalet por 50.000.000 ₽ después de adquirir Isla Privada.

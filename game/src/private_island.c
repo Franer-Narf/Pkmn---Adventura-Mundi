@@ -108,9 +108,16 @@ STATIC_ASSERT(ARRAY_COUNT(sChaletMetatiles) == PRIVATE_ISLAND_CHALET_WIDTH * PRI
 void PrivateIsland_ScrDrawChalet(void)
 {
     s32 x, y;
+    const s32 doorX = MAP_OFFSET + PRIVATE_ISLAND_CHALET_X + PRIVATE_ISLAND_CHALET_WIDTH / 2;
+    const s32 doorY = MAP_OFFSET + PRIVATE_ISLAND_CHALET_Y + PRIVATE_ISLAND_CHALET_HEIGHT - 1;
 
     if (!PrivateIsland_HasChalet())
+    {
+        // Continue can reload a cached view before this script. Only ownership opens the door.
+        const struct MapLayout *layout = gMapHeader.mapLayout;
+        MapGridSetMetatileIdAt(doorX, doorY, layout->map[(doorY - MAP_OFFSET) * layout->width + doorX - MAP_OFFSET]);
         return;
+    }
 
     for (y = 0; y < PRIVATE_ISLAND_CHALET_HEIGHT; y++)
     {
@@ -118,9 +125,13 @@ void PrivateIsland_ScrDrawChalet(void)
         {
             u16 tile = sChaletMetatiles[x + y * PRIVATE_ISLAND_CHALET_WIDTH];
             if (tile != 0)
-                MapGridSetMetatileIdAt(MAP_OFFSET + PRIVATE_ISLAND_CHALET_X + x,
-                                      MAP_OFFSET + PRIVATE_ISLAND_CHALET_Y + y,
-                                      tile | MAPGRID_IMPASSABLE);
+            {
+                s32 mapX = MAP_OFFSET + PRIVATE_ISLAND_CHALET_X + x;
+                s32 mapY = MAP_OFFSET + PRIVATE_ISLAND_CHALET_Y + y;
+                if (mapX != doorX || mapY != doorY)
+                    tile |= MAPGRID_IMPASSABLE;
+                MapGridSetMetatileIdAt(mapX, mapY, tile);
+            }
         }
     }
 }

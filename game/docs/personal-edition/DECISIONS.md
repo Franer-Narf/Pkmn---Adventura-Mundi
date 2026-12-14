@@ -1,3 +1,9 @@
+## 6.6 — distribución y conexiones del candidato interior
+
+Las dos láminas aprobadas se adaptan a mapas de 13 × 10 con una superficie interior útil de 11 × 7, por el espesor de las paredes y el paso accesible del PC. Se adopta la puerta norte derecha de un metatile autorizada en lugar de la escalera visible. La planta baja conserva la puerta sur al exterior y la puerta trasera norte central, cerrada hasta Fase 7. La planta alta retorna por su puerta norte derecha. El mobiliario se entrega fijo desde la construcción del chalet.
+
+Las posiciones de uso quedan accesibles desde el suelo transitable. La cama, el PC, el armario y la consola carecen de scripts de servicio en este candidato. La parcela independiente y su pozo lateral conservan las especificaciones de 6.5. La aprobación visual se aplica a la implementación real y queda pendiente.
+
 ## 6.5 — transacción, fachada y planos aprobados
 
 El precio del chalet es de 50.000.000 ₽. Tras superar la Liga de Hoenn y adquirir Isla Privada, el tablero de Calagua ofrece «Comprar chalet» al lado de «Isla Privada». Se elimina la fila de compra al construirlo y se mantiene el viaje gratuito. El inmueble queda terminado al confirmar y efectuar el débito. Al cargar la isla, una bandera global hace visible la fachada.

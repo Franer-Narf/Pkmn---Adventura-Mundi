@@ -2151,3 +2151,12 @@ const struct Tileset gTileset_JohtoIndigoPlateau =
     TILESET_METATILES(gMetatiles_JohtoIndigoPlateau, gMetatileAttributes_JohtoIndigoPlateau),
     .callback = NULL,
 };
+
+const struct Tileset gTileset_PrivateChalet =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateChalet,
+    .palettes = gTilesetPalettes_PrivateChalet,
+    TILESET_METATILES(gMetatiles_PrivateChalet, gMetatileAttributes_PrivateChalet),
+};
