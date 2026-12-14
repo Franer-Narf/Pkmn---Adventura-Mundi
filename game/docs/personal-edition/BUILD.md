@@ -1,6 +1,6 @@
-## 6.5 — reproducción del candidato de chalet
+## 6.5 — reproducción del chalet aprobado
 
-Base `175a0267a999adc40d947d5cdd7321945fd241b9`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.163.252 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
+Base `175a0267a999adc40d947d5cdd7321945fd241b9`. El cierre de 6.5 es documental. Los hashes de la ROM, ELF y mapa coinciden con la compilación validada del candidato aprobado `5a6891d6`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.163.252 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
 | Artefacto | SHA-256 |
 |---|---|

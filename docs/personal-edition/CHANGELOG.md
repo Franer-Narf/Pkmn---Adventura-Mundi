@@ -1,4 +1,4 @@
-## 6.5 — candidato para revisión visual
+## 6.5 — adquisición y fachada aprobadas
 
 - Añadida la compra bancaria del chalet por 50.000.000 ₽ después de adquirir Isla Privada.
 - Integrada la fachada de dos plantas dentro del solar reservado. Se puede llegar a su puerta sur, que seguirá cerrada hasta la implementación de la planta baja.

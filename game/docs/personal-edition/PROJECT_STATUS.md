@@ -1,4 +1,4 @@
-## 6.5 — candidato de chalet pendiente de aprobación visual
+## 6.5 — compra y construcción exterior del chalet completadas
 
 Base `175a0267a999adc40d947d5cdd7321945fd241b9` y `adventura-6.4-stable`, coincidentes con `main` en el remoto privado `adventura`. Las dos referencias de 6.3 se conservan.
 
@@ -6,7 +6,7 @@ El puerto de Ciudad Calagua permite comprar el chalet por 50.000.000 ₽ desde e
 
 El candidato acredita 5/5 grupos C y 87/87 aserciones Lua, incluida la recuperación de la generación anterior con la isla adquirida, el solar vacío y los 50.000.000 ₽ restituidos al saldo anterior. Se reutilizan las 61/61 comprobaciones de exploración de 6.3. ABI 56/56, constantes 26/26, ambos slots, checksums y Arceus excluido 18/18. ROM enlazada 23.163.252 B, EWRAM 239.484 B e IWRAM 28.204 B. El guardado conserva v16/AMND y sus dimensiones.
 
-El checkpoint local `adventura-6.5-chalet-WIP` queda para aprobación visual. RF-11 acredita adquisición, acceso y construcción exterior en el candidato. El interior y el mobiliario corresponden a 6.6. D-04 sigue parcial hasta la parcela. Las imágenes se conservan en `/workspace/shared/Adventura-6.5/`.
+El usuario aprobó expresamente la fachada de `5a6891d6`. El cierre documental `adventura-6.5-stable` conserva su ROM y todos los recursos aprobados. RF-11 acredita adquisición, acceso a la isla y construcción exterior. El interior y el mobiliario corresponden a 6.6. D-04 sigue parcial hasta la parcela. Las imágenes se conservan en `/workspace/shared/Adventura-6.5/`.
 
 ## 6.4 — compra y acceso a Isla Privada completados en alcance dirigido
 
