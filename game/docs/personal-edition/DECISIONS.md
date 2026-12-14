@@ -2,7 +2,7 @@
 
 El precio del chalet es de 50.000.000 ₽. Tras superar la Liga de Hoenn y adquirir Isla Privada, el tablero de Calagua ofrece «Comprar chalet» al lado de «Isla Privada». Se elimina la fila de compra al construirlo y se mantiene el viaje gratuito. El inmueble queda terminado al confirmar y efectuar el débito. Al cargar la isla, una bandera global hace visible la fachada.
 
-El plano exterior conserva las dos plantas, piedra, tejado rojo, chimenea, contraventanas y jardineras. El candidato adapta las texturas a píxel GBA con una fachada de 9 × 6 en (44,28)–(52,33) y puerta centrada en (48,33). El camino original llega a su frente en (48,34). Hasta 6.6, la puerta permanece cerrada.
+El plano exterior conserva las dos plantas, piedra, tejado rojo, chimenea, contraventanas y jardineras. La fachada de `5a6891d6`, aprobada expresamente, adapta las texturas a píxel GBA con una fachada de 9 × 6 en (44,28)–(52,33) y puerta centrada en (48,33). El camino original llega a su frente en (48,34). Hasta 6.6, la puerta permanece cerrada.
 
 Los otros planos quedan vinculados a su alcance futuro. En la planta baja, cocina y comedor al oeste y salón al este. El PC suroeste exige un pasillo de un metatile y una silla que permita interactuar. Las conexiones son al exterior por la puerta sur, a la parcela por la puerta norte central y a la planta superior por la esquina noreste, con preferencia por una puerta norte de un metatile. La planta alta conserva su puerta norte derecha de retorno al piso inferior, con la cama, los muebles y la consola según la lámina.
 
