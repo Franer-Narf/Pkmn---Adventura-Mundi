@@ -63,3 +63,78 @@ TEST("Private Island charges the bank exactly once without an international perm
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 12345);
     EXPECT(!FlagGet(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED));
 }
+
+TEST("Chalet requires the League, owned island, valid account and full funds")
+{
+    bool32 champion, island, chalet;
+    u32 bank;
+    u16 result;
+
+    PARAMETRIZE { champion = FALSE; island = TRUE; chalet = FALSE; bank = 0x80000000u | PRIVATE_ISLAND_CHALET_PRICE; result = PRIVATE_ISLAND_PURCHASE_LEAGUE_NEEDED; }
+    PARAMETRIZE { champion = TRUE; island = FALSE; chalet = FALSE; bank = 0x80000000u | PRIVATE_ISLAND_CHALET_PRICE; result = PRIVATE_ISLAND_PURCHASE_ISLAND_NEEDED; }
+    PARAMETRIZE { champion = TRUE; island = FALSE; chalet = TRUE; bank = 0x80000000u | PRIVATE_ISLAND_CHALET_PRICE; result = PRIVATE_ISLAND_PURCHASE_ISLAND_NEEDED; }
+    PARAMETRIZE { champion = TRUE; island = TRUE; chalet = FALSE; bank = 0; result = PRIVATE_ISLAND_PURCHASE_BANK_CLOSED; }
+    PARAMETRIZE { champion = TRUE; island = TRUE; chalet = FALSE; bank = 1; result = PRIVATE_ISLAND_PURCHASE_BANK_INVALID; }
+    PARAMETRIZE { champion = TRUE; island = TRUE; chalet = FALSE; bank = 0x80000000u | (PRIVATE_ISLAND_CHALET_PRICE - 1); result = PRIVATE_ISLAND_PURCHASE_NO_FUNDS; }
+    PARAMETRIZE { champion = TRUE; island = TRUE; chalet = TRUE; bank = 0x80000000u | PRIVATE_ISLAND_CHALET_PRICE; result = PRIVATE_ISLAND_PURCHASE_OWNED; }
+
+    if (champion)
+        FlagSet(FLAG_HOENN_CHAMPION);
+    else
+        FlagClear(FLAG_HOENN_CHAMPION);
+    if (island)
+        FlagSet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED);
+    else
+        FlagClear(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED);
+    if (chalet)
+        FlagSet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+    else
+        FlagClear(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+
+    gSaveBlock2Ptr->bankAccount = bank;
+    SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY);
+    EXPECT_EQ(PrivateIsland_TryPurchaseChalet(), result);
+    EXPECT_EQ(PrivateIsland_HasChalet(), island && chalet);
+    EXPECT_EQ(FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED), island);
+    EXPECT_EQ(FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET), chalet);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, bank);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), MAX_MONEY);
+}
+
+TEST("Chalet is paid exactly once and keeps island ownership and cash")
+{
+    u32 funds, balance;
+    PARAMETRIZE { funds = PRIVATE_ISLAND_CHALET_PRICE; }
+    PARAMETRIZE { funds = MAX_BANK_BALANCE; }
+
+    FlagSet(FLAG_HOENN_CHAMPION);
+    FlagSet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED);
+    FlagClear(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED);
+    FlagClear(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+    gSaveBlock2Ptr->bankAccount = 0;
+    ASSUME(Bank_OpenAccount());
+    ASSUME(Bank_Credit(funds));
+    SetMoney(&gSaveBlock1Ptr->money, 12345);
+
+    EXPECT_EQ(PrivateIsland_TryPurchaseChalet(), PRIVATE_ISLAND_PURCHASE_COMPLETE);
+    EXPECT(PrivateIsland_HasChalet());
+    EXPECT(PrivateIsland_CanTravel());
+    EXPECT_EQ(PrivateIsland_TryPurchaseChalet(), PRIVATE_ISLAND_PURCHASE_OWNED);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, funds - PRIVATE_ISLAND_CHALET_PRICE);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 12345);
+    EXPECT(!FlagGet(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED));
+}
+
+TEST("Buying the island cannot grandfather an orphaned chalet flag")
+{
+    FlagSet(FLAG_HOENN_CHAMPION);
+    FlagClear(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED);
+    FlagSet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+    gSaveBlock2Ptr->bankAccount = 0x80000000u | PRIVATE_ISLAND_PRICE;
+    EXPECT(!PrivateIsland_HasChalet());
+    EXPECT_EQ(PrivateIsland_TryPurchase(), PRIVATE_ISLAND_PURCHASE_COMPLETE);
+    EXPECT(PrivateIsland_CanTravel());
+    EXPECT(!PrivateIsland_HasChalet());
+    EXPECT(!FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET));
+}

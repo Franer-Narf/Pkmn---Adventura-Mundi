@@ -1,3 +1,13 @@
+## 6.5 — coste del candidato exterior
+
+| Región | Usado (B) | Margen (B) | Δ vs. 6.4 Debian | Δ vs. Fase 0 Ubuntu |
+|---|---:|---:|---:|---:|
+| ROM enlazada | 23.163.252 | 10.391.180 | +4.128 | −170.516 |
+| EWRAM | 239.484 | 22.660 | 0 | +16 |
+| IWRAM | 28.204 | 4.564 | 0 | −8 |
+
+El cartucho permanece en 33.554.432 B. La comparación histórica cruza entornos y toolchains. Los gráficos comprimidos de Rustboro crecen 2.404 B. Las tablas de metatiles y atributos crecen 800 y 100 B, y la huella ocupa 108 B. La paleta reutiliza una ranura de 32 B ya enlazada y los 133 tiles usan ranuras VRAM existentes. El resto de la diferencia incluye la compra, los textos, el menú y la aplicación de la huella. Se reutiliza el búfer de mapa de 20.480 B. El guardado usa 1 bit disponible y crece 0 B. SaveBlock2 conserva 3.892 B con 76 B de margen.
+
 ## 6.4 — coste de adquisición y embarque residencial
 
 | Región | Usado (B) | Margen (B) | Δ vs. 6.3 Debian | Δ vs. Fase 0 Ubuntu |

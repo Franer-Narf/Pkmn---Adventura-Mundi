@@ -71,6 +71,7 @@ LilycoveCity_Harbor_EventScript_FerryRegularLocationSelect::
 	case SSTIDAL_SELECTION_BIRTH_ISLAND, LilycoveCity_Harbor_EventScript_GoToBirthIsland
 	case SSTIDAL_SELECTION_FARAWAY_ISLAND, LilycoveCity_Harbor_EventScript_GoToFarawayIsland
 	case SSTIDAL_SELECTION_PRIVATE_ISLAND, LilycoveCity_Harbor_EventScript_PrivateIsland
+	case SSTIDAL_SELECTION_CHALET, LilycoveCity_Harbor_EventScript_BuyChalet
 	goto LilycoveCity_Harbor_EventScript_ExitSailSelect
 	end
 
@@ -84,6 +85,17 @@ LilycoveCity_Harbor_EventScript_PrivateIsland:
 	callnative PrivateIsland_ScrPurchase
 	goto_if_ne VAR_RESULT, PRIVATE_ISLAND_PURCHASE_COMPLETE, LilycoveCity_Harbor_EventScript_PrivateIslandPurchaseRefused
 	msgbox LilycoveCity_Harbor_Text_PrivateIslandPurchased, MSGBOX_DEFAULT
+	goto LilycoveCity_Harbor_EventScript_PrivateIslandDone
+	end
+
+LilycoveCity_Harbor_EventScript_BuyChalet:
+	callnative PrivateIsland_ScrQuoteChalet
+	goto_if_ne VAR_RESULT, PRIVATE_ISLAND_PURCHASE_READY, LilycoveCity_Harbor_EventScript_PrivateIslandPurchaseRefused
+	msgbox LilycoveCity_Harbor_Text_ChaletQuote, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, LilycoveCity_Harbor_EventScript_PrivateIslandDone
+	callnative PrivateIsland_ScrPurchaseChalet
+	goto_if_ne VAR_RESULT, PRIVATE_ISLAND_PURCHASE_COMPLETE, LilycoveCity_Harbor_EventScript_PrivateIslandPurchaseRefused
+	msgbox LilycoveCity_Harbor_Text_ChaletPurchased, MSGBOX_DEFAULT
 	goto LilycoveCity_Harbor_EventScript_PrivateIslandDone
 	end
 
@@ -701,7 +713,7 @@ LilycoveCity_Harbor_Text_PrivateIslandPurchased:
 
 LilycoveCity_Harbor_Text_PrivateIslandBankClosed:
 	.string "Abre una cuenta bancaria en un PC\n"
-	.string "para comprar Isla Privada.$"
+	.string "para realizar la compra.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandBankInvalid:
 	.string "No se puede utilizar tu cuenta\n"
@@ -709,7 +721,17 @@ LilycoveCity_Harbor_Text_PrivateIslandBankInvalid:
 
 LilycoveCity_Harbor_Text_PrivateIslandNoFunds:
 	.string "No hay saldo suficiente en tu\n"
-	.string "cuenta para comprar Isla Privada.$"
+	.string "cuenta para realizar la compra.$"
+
+LilycoveCity_Harbor_Text_ChaletQuote:
+	.string "Precio: ¥{STR_VAR_1}\n"
+	.string "Saldo bancario: ¥{STR_VAR_2}\p"
+	.string "¿Quieres comprar el chalet?$"
+
+LilycoveCity_Harbor_Text_ChaletPurchased:
+	.string "¡El chalet ya está construido!\p"
+	.string "Puedes ver el exterior cuando\n"
+	.string "viajes a Isla Privada.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandTrip:
 	.string "¿Embarcas hacia Isla Privada?$"

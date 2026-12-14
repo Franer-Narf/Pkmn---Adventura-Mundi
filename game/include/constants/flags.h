@@ -4206,7 +4206,8 @@
 #define FLAG_SPECIAL_FLOWERS_ONE                0xDEA
 #define FLAG_SPECIAL_FLOWERS_TWO                0xDEB
 #define FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED    0xDD8
-// Free in the world-map window: 0xDD9, 0xDE0, 0xDE2-0xDE3, and 0xDEC onward.
+#define FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET   0xDD9
+// Free in the world-map window: 0xDE0, 0xDE2-0xDE3, and 0xDEC onward.
 
 #undef FLAGS_COUNT
 #define FLAGS_COUNT 0x1030

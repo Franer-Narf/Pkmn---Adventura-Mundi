@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Check the approved island, map registries and sole incoming ferry route."""
 from collections import deque
+import io
 import json
 from pathlib import Path
 import struct
 import subprocess
 
+from PIL import Image
+
+from RenderPrivateIsland import chalet_overlay, tiles
 from ValidateBorderTerrain import World, behaviour_values
 
 
@@ -50,8 +54,8 @@ def check_transitions(world, layout, blocks):
     """The visual pass cannot move a collision, change a route or retile another map."""
     path = "data/tilesets/secondary/rustboro"
     primary = (ROOT / "data/tilesets/primary/general/night_metatiles.bin").read_bytes()
-    secondary = (ROOT / path / "metatiles.bin").read_bytes()
-    attrs = (ROOT / path / "metatile_attributes.bin").read_bytes()
+    secondary = snapshot(APPROVED, f"{path}/metatiles.bin")
+    attrs = snapshot(APPROVED, f"{path}/metatile_attributes.bin")
     original = snapshot(BASE, f"{path}/metatiles.bin")
     previous_secondary = snapshot(NORTH_STRIP, f"{path}/metatiles.bin")
     previous_attrs = snapshot(NORTH_STRIP, f"{path}/metatile_attributes.bin")
@@ -132,6 +136,54 @@ def check_transitions(world, layout, blocks):
     return ocean
 
 
+def check_chalet(world, layout, blocks, empty_land):
+    path = "data/tilesets/secondary/rustboro"
+    width = layout["width"]
+    built = chalet_overlay(blocks, width)
+    changed = {divmod(i, width) for i, (a, b) in enumerate(zip(blocks, built)) if a != b}
+    assert changed and all(26 <= y <= 33 and 42 <= x <= 54 for y, x in changed)
+    assert all((a ^ b) & 0xF000 == 0 for a, b in zip(blocks, built))
+    assert all(built[y * width + x] & 0xC00 for y, x in changed)
+    assert (33, 48) in changed and (34, 48) not in changed
+    land = empty_land - {(x, y) for y, x in changed}
+    assert (48, 34) in reachable((45, 68), land) == land
+    assert all(built[33 * width + x] & 0xC00 for x in range(44, 53))
+    assert all(world.behaviour(layout, built[y * width + x]) == behaviour_values(str(ROOT))["MB_NORMAL"]
+               for y, x in changed)
+
+    original = snapshot(APPROVED, f"{path}/metatiles.bin")
+    current = (ROOT / path / "metatiles.bin").read_bytes()
+    attrs = (ROOT / path / "metatile_attributes.bin").read_bytes()
+    first, end = 512 + len(original)//16, 512 + len(current)//16
+    assert current.startswith(original) and end <= 1024
+    assert attrs == snapshot(APPROVED, f"{path}/metatile_attributes.bin") + bytes(2 * (end - first))
+    assert {built[y * width + x] & 0x3FF for y, x in changed} == set(range(first, end))
+
+    old_graphics = list(tiles(io.BytesIO(snapshot(APPROVED, f"{path}/tiles.png"))))
+    new_graphics = list(tiles(ROOT / path / "tiles.png"))
+    assert len(old_graphics) == len(new_graphics) == 512
+    changed_tiles = {512 + i for i, (a, b) in enumerate(zip(old_graphics, new_graphics))
+                     if a.tobytes() != b.tobytes()}
+    animated = set(range(640, 672)) | set(range(960, 964))
+    assert changed_tiles and max(changed_tiles) < min(512 + 498, 1024 - 16)
+    assert changed_tiles.isdisjoint(animated)
+    for other in world.layouts.values():
+        if other["secondary_tileset"] != "gTileset_Rustboro":
+            continue
+        assert other["primary_tileset"] == "gTileset_GeneralNight"
+        assert all((b & 0x3FF) < first for b in world.blocks(other)[2]), other["id"]
+    primary = (ROOT / "data/tilesets/primary/general/night_metatiles.bin").read_bytes()
+    refs = {ref for ref, in struct.iter_unpack("<H", primary + original)}
+    assert changed_tiles.isdisjoint({ref & 0x3FF for ref in refs})
+    assert 6 not in {ref >> 12 for ref in refs}
+    for i in range(16):
+        pal = f"{path}/palettes/{i:02}.pal"
+        if i != 6:
+            assert (ROOT / pal).read_text().splitlines() == snapshot(APPROVED, pal).decode().splitlines()
+    print(f"PASS: {len(changed)} chalet cells, path to the single-tile closed door, unchanged elevation and remaining routes")
+    print(f"PASS: {end-first} appended metatiles; {len(changed_tiles)} unused art slots and one unused palette")
+
+
 def check_terrain(world, layout, blocks):
     width, height = layout["width"], layout["height"]
     # src/fieldmap.c expands the layout by MAP_OFFSET_W and MAP_OFFSET_H.
@@ -204,6 +256,7 @@ def check_terrain(world, layout, blocks):
             assert len(shore) >= 2
         boundary = {cell for cell in area if not set(neighbors(cell)) <= area}
         print(f"PASS: {len(area)} water cells, {len(boundary)} boundary cells, {len(shore)} safe landings")
+    return land
 
 
 def main():
@@ -244,7 +297,8 @@ def main():
     blocks = [word for word, in struct.iter_unpack("<H", tilemap)]
     assert all(word == 0x1571 for word, in struct.iter_unpack("<H", border))
     assert [(obj["x"], obj["y"]) for obj in entry["object_events"]] == [(45, 69), (45, 72)]
-    check_terrain(world, layout, blocks)
+    land = check_terrain(world, layout, blocks)
+    check_chalet(world, layout, blocks, land)
 
     for path in (ROOT / "data/maps").glob("*/map.json"):
         if path.parent.name != NAME:
@@ -264,12 +318,14 @@ def main():
     assert SECTION not in (ROOT / "src/region_map.c").read_text()
     assert MAP not in (ROOT / "src/data/wild_encounters.json").read_text()
     assert 'warp MAP_LILYCOVE_CITY_HARBOR, 8, 11' in (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
-    for file in ("map.json", "scripts.inc"):
-        path = f"data/maps/{NAME}/{file}"
-        assert (ROOT / path).read_bytes() == snapshot(APPROVED, path), path
+    path = f"data/maps/{NAME}/map.json"
+    assert (ROOT / path).read_bytes() == snapshot(APPROVED, path), path
+    path = f"data/maps/{NAME}/scripts.inc"
+    assert (ROOT / path).read_text().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1] == (
+        snapshot(APPROVED, path).decode().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1])
     for key in ("blockdata_filepath", "border_filepath"):
         assert (ROOT / layout[key]).read_bytes() == snapshot(APPROVED, layout[key])
-    print("PASS: approved island unchanged; single guarded incoming ferry and one fixed Lilycove return")
+    print("PASS: original island blockdata unchanged; single guarded incoming ferry and one fixed Lilycove return")
     print("PASS: no other field warp, connection, Fly, heal point or encounters")
 
 

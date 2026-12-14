@@ -1,3 +1,9 @@
+## 6.5 — candidato para revisión visual
+
+- Añadida la compra bancaria del chalet por 50.000.000 ₽ después de adquirir Isla Privada.
+- Integrada la fachada de dos plantas dentro del solar reservado. Se puede llegar a su puerta sur, que seguirá cerrada hasta la implementación de la planta baja.
+- Verificados el guardado y la recuperación de ambos inmuebles y del saldo. Los planos interiores y de parcela, incluido el pozo lateral, quedan documentados para sus tareas futuras.
+
 ## 6.4 — adquisición y acceso de Isla Privada
 
 - Integrada la compra por 50.000.000 ₽ en el puerto de Ciudad Calagua, después de la Liga de Hoenn y con confirmación bancaria explícita.

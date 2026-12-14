@@ -1,3 +1,70 @@
+## 6.5 — reproducción del candidato de chalet
+
+Base `175a0267a999adc40d947d5cdd7321945fd241b9`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.163.252 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `342745c6099216f6b0f4fd04b3b6471c261241f1ae6adb0447d2316760dd9ffe` |
+| ELF | `a17ca9abfa873e80db20e7d9adbd9d97ada8567dc7b9890be5aeedfea8f5e7a7` |
+| Mapa | `73b3fbc8cb3c5b5be819e7759bea098b65141643f83a2917b13a09c8d329345b` |
+
+Desde `game/`, la partida de entrada es la del muelle guardada en la generación 7 durante el caso de compra de 6.4. La copia de 131.072 B tiene SHA-256 `b912e467e5945c65d5eb4969364f0c25bb452e8c614ecc37d9d21ee33dc8fb1c`.
+
+```bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+work=.cache/phase6-5
+lua=test/overworld/lua
+mkdir -p "$work"
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+make check -j4 TESTS=test/private_island.c \
+  TEST_SRCS='test/private_island.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c test/test_test_runner.c' \
+  ROMTEST=/workspace/.adventura-tools/mgba-rom-test
+python3 test/overworld/VerifyPrivateIsland.py
+python3 test/overworld/ValidateScripts.py
+python3 test/overworld/ValidateMetatileBounds.py
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py --check -v
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/RenderPrivateIsland.py "$work/isla-vacia.png"
+python3 test/overworld/RenderPrivateIsland.py "$work/isla-con-chalet.png" --chalet
+
+prior="$(sed -n 's/^case-dir: //p' .cache/phase6-4/purchase-v2.log)"
+head -c 131072 "$prior/emulator/Verify1.sav" > "$work/own-6.4.raw.sav"
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/release"
+run_lua() {
+  python3 test/overworld/NativeRunner.py run --bundle "$work/release" --out "$work/runs" --timeout 300 "$@"
+}
+run_lua --case-name PrivateIslandChalet --env PW_ISLAND_CASE=chalet \
+  "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.4.raw.sav" > "$work/PrivateIslandChalet.log"
+run_lua --case-name PrivateIslandChaletExact --env PW_ISLAND_CASE=chalet-exact \
+  "$lua/PrivateIsland.lua" pokemonworld.gba "$work/own-6.4.raw.sav"
+run_lua --case-name PrivateIslandFerry --env PW_ISLAND_CASE=original-ferry \
+  "$lua/PrivateIsland.lua" pokemonworld.gba .cache/phase6-3/own-6.2.raw.sav
+run_lua "$lua/PrivateIslandPurchase.lua" pokemonworld.gba .cache/phase6-3/own-6.2.raw.sav
+
+saved="$(sed -n 's/^case-dir: //p' "$work/PrivateIslandChalet.log")/emulator/Verify1.sav"
+for slot in 0 1; do
+  python3 test/overworld/SavePatch.py --slot "$slot" "$saved"
+done
+PYTHONPATH=test/overworld python3 - "$saved" "$work/damaged.raw.sav" <<'PY'
+import sys
+from pathlib import Path
+from SavePatch import ID_SB2, SECTOR_SIZE, Save, V
+
+save = Save(sys.argv[1])
+assert save.save_counter == 9 and all(slot['status'] == 'OK' for slot in save.slots)
+save.flash[save.holder[ID_SB2] * SECTOR_SIZE + V['SB2.bankAccount']] ^= 1
+Path(sys.argv[2]).write_bytes(save.flash)
+assert Save(sys.argv[2]).save_counter == 8
+PY
+run_lua --case-name PrivateIslandChaletRecovery --env PW_ISLAND_CASE=chalet-recovery \
+  "$lua/PrivateIsland.lua" pokemonworld.gba "$work/damaged.raw.sav"
+```
+
+Los cinco casos finales suman 87/87 aserciones Lua y salida 0. Las capturas provienen de mGBA con el reloj de la copia de prueba ajustado a día y noche. El render completo de 1.472 × 1.280 px aplica la misma huella ROM que el script de carga. Las capturas, partidas y artefactos quedan fuera de Git. Se conserva el maestro histórico y sus 32 extractos.
+
 ## 6.4 — reproducción de compra, ferri y recuperación
 
 Base `e6a1442e59d5a55c9ddb63f0b1e878b77f645737`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental final desde `game/`, código 0, con reutilización de objetos. ROM enlazada 23.159.124 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
