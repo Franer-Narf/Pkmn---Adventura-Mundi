@@ -1,3 +1,9 @@
+## 6.7 — cama matrimonial y PC doméstico
+
+- La cama recupera PS, PP y estados del equipo activo tras confirmar el descanso.
+- El PC del chalet abre las cajas globales, el PC personal, los servicios habituales y el banco de la cuenta existente.
+- El monitor se enciende y apaga mediante la animación original. Las operaciones se conservan con el guardado ordinario.
+
 ## 6.6 — chalet amueblado de dos plantas estable
 
 Aprobación visual expresa del 2026-12-14 para `94260dc9`. Cierre en `adventura-6.6-stable`.

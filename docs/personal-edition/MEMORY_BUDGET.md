@@ -1,3 +1,14 @@
+## 6.7 — recursos de cama y PC
+
+| Región | Usado (B) | Margen (B) | Delta vs. 6.6 (Debian) |
+|---|---:|---:|---:|
+| ROM enlazada | 23.171.060 | 10.383.372 | +264 |
+| EWRAM | 239.484 | 22.660 | 0 |
+| IWRAM | 28.204 | 4.564 | 0 |
+| SaveBlock2 | 3.892 | 76 | 0 |
+
+El PC añade dos metatiles y dos piezas de 8 × 8 para su estado encendido, con las paletas existentes. Muestras con el menú del PC y del banco abiertos, respectivamente, de 13.440 y 17.280 B de heap, 8 sprites, 4 OAM, 38 tiles OBJ, 3 paletas y 5 tareas. Los valores dinámicos corresponden a esos dos escenarios.
+
 ## 6.6 — coste de la revisión gráfica
 
 | Región | Usado (B) | Margen (B) | Delta vs. candidato inicial (Debian) |

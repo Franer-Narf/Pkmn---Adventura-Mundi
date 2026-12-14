@@ -359,7 +359,7 @@ WANT = [
     "Task_BagMenu_PartyInput", "PlayerPCProcessMenuInput", "BedroomPC",
     "BankMenu_ProcessInput", "BankMenu_SelectAmount", "BankMenu_OpenInput", "BankMenu_ConfirmInput",
     "ItemStorageMenuProcessInput", "ItemStorage_ProcessInput", "WaitDepositErrorMessage",
-    "Task_PCMainMenu", "CB2_DoHallOfFamePC",
+    "Task_PCMainMenu", "CB2_DoHallOfFamePC", "Mailbox_ProcessInput",
     "LilycoveCity_DepartmentStore_4F_EventScript_ClerkRight",
     "sShopData", "CB2_BuyMenu", "Task_ShopMenu", "Task_BuyMenu", "Task_BuyHowManyDialogueHandleInput",
     "Task_ReturnToItemListAfterItemPurchase", "Task_ReturnToShopMenu", "Task_ChooseHowManyToSell",

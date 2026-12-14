@@ -125,8 +125,7 @@ local function tour()
   F.face("Up")
   F.shot("pc-approach")
   F.press("Up",16);F.idle(12)
-  F.check("the PC desk is solid and touching or pressing A does not activate a service",
-    at(ground,2,8) and (function()B.tap("A"); return at(ground,2,8)end)())
+  F.check("the PC desk retains solid collision",at(ground,2,8))
   if not F.check("the central corridor is open to the rear door",
     waypoint({{6,8},{6,5}})) then return end
   follower.resources("chalet ground floor")

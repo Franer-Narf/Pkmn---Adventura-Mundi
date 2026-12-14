@@ -1,3 +1,7 @@
+## 6.7 — persistencia de los servicios domésticos
+
+Sin campos, banderas ni guardado automático adicionales. Se conserva v16/AMND, bankAccount en 0xF30 y las banderas 0xDD8 y 0xDD9. Se verifica la carga del dormitorio desde 6.6. Ambas generaciones nuevas tienen 14/14 sectores y checksum regional válido. El slot 12 guarda en el dormitorio el equipo recuperado y los 5.000 ₽ de efectivo y 899.999.999 ₽ de banco. El slot 13 guarda el resultado desde el PC con 5.001 ₽ de efectivo y 899.999.998 ₽ de banco. Al invalidar su sector bancario en una copia, Continue recupera la generación 12 con sus dos propiedades y saldos coherentes.
+
 ## 6.6 — carga de partidas con los interiores revisados
 
 Al continuar dentro de las dos estancias se reconstruye la vista con su layout fijo en lugar de aplicar la copia de metatiles de la sesión guardada. Así se carga correctamente una partida del candidato inicial, aun cuando sus índices gráficos correspondan al mobiliario anterior. El cambio se limita a los layouts 1046 y 1047. Partida, coordenadas, v16/AMND, bloques, indicadores de propiedad, bankAccount y procedimiento de guardado conservan el formato y sus offsets.

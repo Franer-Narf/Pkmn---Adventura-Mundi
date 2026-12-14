@@ -1,3 +1,30 @@
+## 6.7 — compilación de los servicios del chalet
+
+Base `adventura-6.6-stable` (`e71eff0a`), Debian 13.7 de Codex Cloud. Desde game/, ejecutar la compilación incremental con las herramientas del proyecto.
+
+~~~bash
+source /workspace/.adventura-tools/activate.sh
+export MGBA_HEADLESS="$(cat /workspace/.adventura-tools/mgba-headless.path)"
+make modern -j8
+sha256sum pokemonworld.{gba,elf,map}
+python3 test/overworld/VerifyPrivateIsland.py
+python3 test/overworld/ValidateScripts.py
+python3 test/overworld/ValidateMetatileBounds.py
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py --check -v
+python3 tools/verify_arceus_exclusion.py
+~~~
+
+El build terminó con código 0. ROM enlazada 23.171.060 B, EWRAM 239.484 B, IWRAM 28.204 B.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `7a873a8d849453d57ca19c06832d3c860e34b254dcdc22013d369378cdcaef2f` |
+| ELF | `4447d5d4948dad9d9f4825c294f0156b2fc612adf5879a86470c3aad99b8df9f` |
+| Mapa | `96b47b4afb203104596f25cce97cdac3b492a0dea31781fc41bbfb0e79d07202` |
+
+Para la prueba doméstica, extraer la flash de 131.072 B del Verify1.sav final de PrivateChalet de 6.6 (SHA-256 `b3fed2cfe78f8ab32596bae5bb0198b7350df5f285f567374c6b74727bb460ce`). Empaquetar ROM y ELF con NativeRunner.py bundle en un directorio nuevo. Usar NativeRunner.py run con PrivateChaletServices.lua (PW_CHALET_SERVICES=main y egg). Para el escenario de respaldo, invertir un byte del banco del slot más reciente sin recalcular el checksum, como en 6.6, y usar PW_CHALET_SERVICES=restore. Para el viaje posterior, alimentar la flash final del escenario main a PrivateIsland.lua con PW_ISLAND_CASE=after-chalet-services. Las capturas son de mGBA en /workspace/shared/Adventura-6.7/.
+
 ## 6.6 — compilación de la revisión gráfica aprobada
 
 Cierre documental de `94260dc9` en `adventura-6.6-stable`. Se cotejaron los tres hashes del artefacto validado. Los archivos del juego son idénticos a los del candidato aprobado.

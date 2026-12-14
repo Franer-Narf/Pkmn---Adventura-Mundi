@@ -1,2 +1,26 @@
 PrivateIsland_Chalet2F_MapScripts::
 	.byte 0
+
+PrivateIsland_Chalet2F_EventScript_Rest::
+	lockall
+	msgbox PrivateIsland_Chalet2F_Text_Rest, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, PrivateIsland_Chalet2F_EventScript_EndRest
+	closemessage
+	fadescreen FADE_TO_BLACK
+	callnative HealActiveParty
+	callnative UpdateFollowingPokemon
+	playfanfare MUS_HEAL
+	waitfanfare
+	fadescreen FADE_FROM_BLACK
+	msgbox PrivateIsland_Chalet2F_Text_Rested, MSGBOX_DEFAULT
+PrivateIsland_Chalet2F_EventScript_EndRest:
+	closemessage
+	releaseall
+	end
+
+PrivateIsland_Chalet2F_Text_Rest:
+	.string "Would you like to rest and heal\n"
+	.string "your POKéMON?$"
+
+PrivateIsland_Chalet2F_Text_Rested:
+	.string "Your POKéMON are fully rested!$"
