@@ -27,6 +27,19 @@ local function at(map, x, y)
   return B.unlocked() and F.grp() == 101 and F.mapn() == map and px == x and py == y
 end
 
+local function gardenGraphicsMatchLayout()
+  local layout = F.r32(S.gMapHeader + S.MapHeader.mapLayout)
+  local source = F.r32(layout + S.MapLayout.map)
+  local grid = F.r32(S.gBackupMapLayout + S.BackupMapLayout.map)
+  local stride = F.r32(S.gBackupMapLayout + S.BackupMapLayout.width)
+  local offset = S.BackupMapLayout.mapOffset
+  for y = 0, 15 do
+    local start = grid + 2 * ((y + offset) * stride + offset)
+    if bytes(start, 40) ~= bytes(source + 40 * y, 40) then return false end
+  end
+  return true
+end
+
 local function facing()
   local obj = S.gObjectEvents + F.r8(S.gPlayerAvatar + 5) * S.ObjectEvent.stride
   return F.r8(obj + S.ObjectEvent.facing) & 15
@@ -97,7 +110,7 @@ local function door(from, to, x, y, label)
     if F.grp() == 101 and F.taskLive(S.Task_AnimateDoor) then
       if F.mapn() == from then
         opening = opening + 1
-        if opening == 10 then F.shot(label .. "-opening") end
+        if opening == 17 then F.shot(label .. "-opening") end
       elseif F.mapn() == to then
         closing = closing + 1
         if closing == 4 then F.shot(label .. "-closing") end
@@ -132,6 +145,13 @@ local function run()
         B.warp(101, ground, 6, 2) and blocked("Up", ground, 6, 2) and not flag(id)
         and B.amounts(5001, 799999998))
     end
+    return
+  elseif mode == "art-legacy" then
+    F.check("Continue from the first 7.1 candidate restores the same position, properties and balances",
+      at(garden, 10, 8) and compatible(5002, 799999997, 18))
+    F.check("Continue resolves the facade and beds from the current map even with the earlier cached view",
+      gardenGraphicsMatchLayout())
+    F.shot("legacy-garden")
     return
   elseif mode == "recovery" then
     local hash, seconds = (os.getenv("PW_GARDEN_ORACLE") or ""):match("^(%x+),(%d+)$")

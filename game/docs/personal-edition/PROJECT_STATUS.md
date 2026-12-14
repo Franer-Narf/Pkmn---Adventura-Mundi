@@ -1,3 +1,7 @@
+## Revisión gráfica de 7.1 en evaluación
+
+El candidato local `adventura-7.1-parcela-revision-WIP` recompone la fachada posterior con las piezas de 6.5 y usa la tierra original de Ruta 104 en los 28 emplazamientos. 21/21 aserciones mGBA de la revisión. El primer checkpoint se conserva y el cierre estable sigue pendiente de aprobación visual. [Detalle de la revisión](PHASE7_1.md#revisión-gráfica-del-candidato)
+
 ## 7.1 — parcela trasera en revisión visual
 
 Candidato local `adventura-7.1-parcela-WIP`. Parcela Hoenn de 20 × 16, accesible desde la puerta norte del chalet adquirido. Fachada posterior, pozo lateral, pradera y 28 posiciones preparadas. Guardar/Continuar y recuperación de slot verificados. Aprobación visual y cierre estable pendientes. La siguiente subtarea requiere autorización. [Ficha y pruebas](PHASE7_1.md)
