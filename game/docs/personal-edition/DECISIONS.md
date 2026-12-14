@@ -1,3 +1,7 @@
+## 7.1 — D-04, candidato de parcela trasera
+
+El candidato de D-04 fija 20 × 16 para completar el remate de roca conservando libres las aproximaciones a los bancales. Mantiene la fachada posterior arriba y el límite de bosque y montaña abajo. La puerta norte (6,1) de la planta baja comunica con (10,3) de la parcela. Cuatro bancales suman 28 posiciones y el pozo ornamental de 2 × 2 queda a la derecha. La aprobación visual cerrará la dimensión, distribución y conexión definitivas. Una posible función del pozo se mantiene para la decisión de cultivo. [Plano implementado](PHASE7_1.md)
+
 ## 6.9 — alcance del cierre y referencia de la parcela
 
 Se cierra la Fase 6 en alcance dirigido. RF-26 mantiene pendientes los servicios de interés, ahorro y premios. D-04 deja pendiente la parcela y la puesta en uso de su conexión definitiva desde la puerta norte de la planta baja (6,1), todavía cerrada. La referencia de 20 × 15 mantiene la fachada posterior arriba, puerta de un metatile, 28 posiciones de cultivo, pradera central para seis Pokémon no huevo, árboles completos y límite montañoso inaccesible. El pozo lateral de piedra de unos 2 × 2 conserva pendiente la decisión sobre riego. [Referencia y exclusiones](PHASE6_CLOSE.md)

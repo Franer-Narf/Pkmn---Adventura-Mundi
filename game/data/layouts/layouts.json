@@ -13611,6 +13611,19 @@
       "border_filepath": "data/layouts/PrivateIsland_Chalet2F/border.bin",
       "blockdata_filepath": "data/layouts/PrivateIsland_Chalet2F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_GARDEN",
+      "name": "PrivateIsland_Garden_Layout",
+      "width": 20,
+      "height": 16,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_GeneralNight",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/PrivateIsland_Garden/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Garden/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

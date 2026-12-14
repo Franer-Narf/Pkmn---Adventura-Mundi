@@ -1,3 +1,7 @@
+## 7.1 — compilación incremental y evidencia
+
+Candidato creado en Debian con el entorno compartido y `make modern -j8`. [Comandos reproducibles, partidas instrumentales y hashes](PHASE7_1.md#reproducción).
+
 ## 6.9 — reproducción del cierre de la Fase 6
 
 Base `0c8335fa` (`adventura-6.8-stable`). Se verificó la identidad de los tres artefactos de 6.7 y 6.8. Se usó Debian 13.7 de Codex Cloud y el paquete mGBA existente. No se recompiló.

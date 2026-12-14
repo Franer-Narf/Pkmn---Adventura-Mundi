@@ -39,10 +39,10 @@ def chalet_overlay(blocks, width):
     return result
 
 
-def render(output, built=False, floor=None):
+def render(output, built=False, floor=None, garden=False):
     layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
     if floor is None:
-        layout_id = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
+        layout_id = "LAYOUT_PRIVATE_ISLAND_GARDEN" if garden else "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
         primary, secondary = GENERAL, RUSTBORO
         primary_metatiles = "night_metatiles.bin"
     else:
@@ -95,9 +95,9 @@ def render(output, built=False, floor=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--chalet", action="store_true", help="show the constructed facade")
-    parser.add_argument("--floor", type=int, choices=(1, 2), help="render the selected chalet floor")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--chalet", action="store_true", help="show the constructed facade")
+    modes.add_argument("--floor", type=int, choices=(1, 2), help="render the selected chalet floor")
+    modes.add_argument("--garden", action="store_true", help="render the rear garden")
     args = parser.parse_args()
-    if args.chalet and args.floor:
-        parser.error("--chalet and --floor are mutually exclusive")
-    render(args.output, args.chalet, args.floor)
+    render(args.output, args.chalet, args.floor, args.garden)

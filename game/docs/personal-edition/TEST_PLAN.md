@@ -1,3 +1,7 @@
+## 7.1 — validación dirigida
+
+26/26 aserciones mGBA de parcela, acceso protegido y recuperación, más 17/17 de regresión del chalet. Comprobaciones de conectividad, colisiones, aislamiento del mosaico, ABI 63/63, constantes 26/26 y exclusión de Arceus 18/18. Ambos slots verifican 14/14 sectores. Las pruebas de ferri, adquisición y base secreta conservan las dependencias de la Fase 6. [Casos, evidencias y reproducción](PHASE7_1.md#resultados).
+
 ## 6.9 — regresión integrada sobre la ROM estable
 
 | Caso nuevo | Resultado |

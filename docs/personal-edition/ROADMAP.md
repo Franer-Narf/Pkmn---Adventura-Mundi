@@ -1,3 +1,7 @@
+## Fase 7 — 7.1 en revisión visual
+
+7.1 dispone de un candidato local que conecta la parcela con la puerta norte del chalet. Se mantiene la pradera central, los cuatro bancales y el pozo previstos. Su aprobación visual y el cierre de D-04 quedan pendientes. 7.2–7.9 siguen pendientes. [Alcance del candidato](PHASE7_1.md)
+
 ## Fase 6 — completada en alcance dirigido
 
 | Subtarea | Estado |

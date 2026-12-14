@@ -102,6 +102,11 @@ void PrivateIsland_ScrCanTravel(void)
     gSpecialVar_Result = PrivateIsland_CanTravel();
 }
 
+void PrivateIsland_ScrHasChalet(void)
+{
+    gSpecialVar_Result = PrivateIsland_HasChalet();
+}
+
 static const u16 sChaletMetatiles[] = INCBIN_U16("data/maps/PrivateIsland_Exterior/chalet.bin");
 STATIC_ASSERT(ARRAY_COUNT(sChaletMetatiles) == PRIVATE_ISLAND_CHALET_WIDTH * PRIVATE_ISLAND_CHALET_HEIGHT, ChaletFootprint);
 

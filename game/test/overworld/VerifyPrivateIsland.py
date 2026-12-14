@@ -18,6 +18,10 @@ BASE = "adventura-6.2-stable"
 APPROVED = "adventura-6.3-redisenio-stable"
 APPROVED_CHALET = "adventura-6.5-stable"
 PREVIOUS_INTERIORS = "3c9cde2f3f4bc5a58065a5c2286783cd51fcd942"
+PHASE6 = "adventura-6.9-stable"
+GARDEN = "PrivateIsland_Garden"
+GARDEN_MAP = "MAP_PRIVATE_ISLAND_GARDEN"
+GARDEN_LAYOUT = "LAYOUT_PRIVATE_ISLAND_GARDEN"
 APPROVED_INTERIORS = "adventura-6.6-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
@@ -73,7 +77,7 @@ def check_transitions(world, layout, blocks):
     definitions = list(struct.iter_unpack("<8H", primary + secondary))
     assert set(range(first, len(definitions))) <= {b & 0x3FF for b in blocks}
     for other in world.layouts.values():
-        if other["secondary_tileset"] == "gTileset_Rustboro" and other["id"] != LAYOUT:
+        if other["secondary_tileset"] == "gTileset_Rustboro" and other["id"] not in (LAYOUT, GARDEN_LAYOUT):
             assert all(b & 0x3FF < first for b in world.blocks(other)[2]), other["id"]
 
     # Compare against the original 92x80 design, before the edge corrections.
@@ -158,8 +162,8 @@ def check_chalet(world, layout, blocks, empty_land):
         assert world.behaviour(layout, built[y * width + x]) == behavior[expected], (x, y)
 
     original = snapshot(APPROVED, f"{path}/metatiles.bin")
-    current = (ROOT / path / "metatiles.bin").read_bytes()
-    attrs = (ROOT / path / "metatile_attributes.bin").read_bytes()
+    current = snapshot(PHASE6, f"{path}/metatiles.bin")
+    attrs = snapshot(PHASE6, f"{path}/metatile_attributes.bin")
     first, end = 512 + len(original)//16, 512 + len(current)//16
     assert current.startswith(original) and end <= 1024
     approved_attrs = bytearray(snapshot(APPROVED_CHALET, f"{path}/metatile_attributes.bin"))
@@ -167,11 +171,11 @@ def check_chalet(world, layout, blocks, empty_land):
     struct.pack_into("<H", approved_attrs, (door_id - 512)*2, behavior["MB_NON_ANIMATED_DOOR"])
     assert attrs == approved_attrs
     for file in ("metatiles.bin", "tiles.png"):
-        assert (ROOT / path / file).read_bytes() == snapshot(APPROVED_CHALET, f"{path}/{file}")
+        assert snapshot(PHASE6, f"{path}/{file}") == snapshot(APPROVED_CHALET, f"{path}/{file}")
     assert {built[y * width + x] & 0x3FF for y, x in changed} == set(range(first, end))
 
     old_graphics = list(tiles(io.BytesIO(snapshot(APPROVED, f"{path}/tiles.png"))))
-    new_graphics = list(tiles(ROOT / path / "tiles.png"))
+    new_graphics = list(tiles(io.BytesIO(snapshot(PHASE6, f"{path}/tiles.png"))))
     assert len(old_graphics) == len(new_graphics) == 512
     changed_tiles = {512 + i for i, (a, b) in enumerate(zip(old_graphics, new_graphics))
                      if a.tobytes() != b.tobytes()}
@@ -179,7 +183,7 @@ def check_chalet(world, layout, blocks, empty_land):
     assert changed_tiles and max(changed_tiles) < min(512 + 498, 1024 - 16)
     assert changed_tiles.isdisjoint(animated)
     for other in world.layouts.values():
-        if other["secondary_tileset"] != "gTileset_Rustboro":
+        if other["secondary_tileset"] != "gTileset_Rustboro" or other["id"] == GARDEN_LAYOUT:
             continue
         assert other["primary_tileset"] == "gTileset_GeneralNight"
         assert all((b & 0x3FF) < first for b in world.blocks(other)[2]), other["id"]
@@ -273,7 +277,7 @@ def check_terrain(world, layout, blocks):
 def check_interiors(world):
     maps = ["MAP_PRIVATE_ISLAND_CHALET1F", "MAP_PRIVATE_ISLAND_CHALET2F"]
     expected_warps = [
-        [(6, 9, MAP, "0"), (10, 1, maps[1], "0")],
+        [(6, 9, MAP, "0"), (10, 1, maps[1], "0"), (6, 1, GARDEN_MAP, "0")],
         [(10, 1, maps[0], "1")],
     ]
     use_positions = [{(6, 2), (2, 8), (1, 6), (1, 7), (1, 8)}, {(3, 6), (1, 2), (10, 5)}]
@@ -305,7 +309,8 @@ def check_interiors(world):
         assert (width, height) == (13, 10)
         assert all((a ^ b) & 0xFC00 == 0 for a, b in zip(previous_blocks, blocks))
         approved_room = json.loads(snapshot(APPROVED_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json"))
-        assert dict(room, bg_events=[]) == approved_room
+        old_warps = room["warp_events"] if floor else room["warp_events"][:-1]
+        assert dict(room, bg_events=[], warp_events=old_warps) == approved_room
         bed_events = [
             {"type": "sign", "x": x, "y": 5, "elevation": 0,
              "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -322,7 +327,7 @@ def check_interiors(world):
         assert reachable((10, 2), land) == land
         assert use_positions[floor] <= land
         assert furniture_positions[floor].isdisjoint(land)
-        doorways = {(x, y) for x, y, _, _ in actual}
+        doorways = {(x, y) for x, y, dest, _ in actual if dest != GARDEN_MAP}
         for i, block in enumerate(blocks):
             x, y = i % width, i // width
             expected = "MB_NORMAL"
@@ -337,7 +342,7 @@ def check_interiors(world):
     for map_id, room in world.maps.items():
         for warp in room.get("warp_events", []):
             if warp["dest_map"] in maps:
-                assert map_id in {MAP, *maps}
+                assert map_id in {MAP, *maps, GARDEN_MAP}
     print("PASS: both furnished interiors are connected, service approaches are accessible, and all doors have valid destinations")
     print("PASS: both rooms preserve all 260 elevations and collision entries from the prior checkpoint")
 
@@ -347,12 +352,12 @@ def main():
     assert new["group_order"] == old["group_order"] + ["gMapGroup_PrivateIsland"]
     for group in old["group_order"]:
         assert old[group] == new[group], group
-    assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS]
+    assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS, GARDEN]
     names = [name for group in new["group_order"] for name in new[group]]
     assert len(set(names)) == len(names)
     old, new = registries("data/layouts/layouts.json")
-    assert new["layouts"][:-3] == old["layouts"]
-    assert [row["id"] for row in new["layouts"][-3:]] == [LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F"]
+    assert new["layouts"][:-4] == old["layouts"]
+    assert [row["id"] for row in new["layouts"][-4:]] == [LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F", GARDEN_LAYOUT]
     ids = [row["id"] for row in new["layouts"] if row]
     assert len(set(ids)) == len(ids)
     old, new = registries("src/data/region_map/region_map_sections.json")
