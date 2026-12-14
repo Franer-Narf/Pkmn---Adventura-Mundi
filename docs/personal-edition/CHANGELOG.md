@@ -1,4 +1,6 @@
-## 6.6 — revisión gráfica para aprobación visual
+## 6.6 — chalet amueblado de dos plantas estable
+
+Aprobación visual expresa del 2026-12-14 para `94260dc9`. Cierre en `adventura-6.6-stable`.
 
 - Cerradas las paredes bajas de ambas estancias y señalado el acceso principal con un umbral de un metatile y felpudo.
 - Representadas las puertas entre plantas como puertas de madera con el ciclo original de apertura y cierre.

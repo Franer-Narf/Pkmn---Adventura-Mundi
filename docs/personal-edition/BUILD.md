@@ -1,4 +1,6 @@
-## 6.6 — compilación de la revisión gráfica
+## 6.6 — compilación de la revisión gráfica aprobada
+
+Cierre documental de `94260dc9` en `adventura-6.6-stable`. Se cotejaron los tres hashes del artefacto validado. Los archivos del juego son idénticos a los del candidato aprobado.
 
 Base 3c9cde2f (adventura-6.6-interiores-WIP). Debian 13.7 de Codex Cloud. **make modern -j8** incremental desde game/ terminó con código 0 y reutilizó objetos. ROM enlazada de 23.170.796 B, EWRAM de 239.484 B e IWRAM de 28.204 B. Los mapas completos de 208 × 160 se reproducen con el renderizador de las habitaciones.
 

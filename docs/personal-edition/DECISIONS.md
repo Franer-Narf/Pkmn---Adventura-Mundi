@@ -1,4 +1,6 @@
-## 6.6 — acabado gráfico y puertas de los interiores
+## 6.6 — acabado gráfico y puertas de los interiores aprobados
+
+La aprobación visual expresa de 2026-12-14 corresponde a `94260dc9`, base gráfica y jugable de `adventura-6.6-stable`.
 
 Se conserva la distribución de los planos aprobados y se representa con madera cálida, zócalos y cierres sur con ventanas. El acceso principal de un metatile combina el umbral con el felpudo al pie del paso existente. Para las puertas entre plantas se adapta la hoja de madera de Ciudad Calagua al marco residencial y se reutiliza el ciclo nativo de apertura y cierre. La puerta central trasera queda cerrada para la futura parcela.
 
@@ -191,7 +193,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-01 | Resuelta en 3.1: naturaleza Seria. |
 | D-02 | Cerrada por O-03: dificultad única 85–115 % del máximo; sin otros modos ni modificadores especiales. |
 | D-03 | Resuelta en 4.5. Obtención inicial, carga persistente y solicitudes temporales. Las Ligas conservan sus secuencias. Los jefes accesibles en el campo usan sus apariciones originales según la auditoría RF-17. |
-| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; exterior, muelle y solar probados y aprobados en 6.3, compra y ferri residencial acreditados en 6.4. Dimensiones y punto exacto de conexión de la parcela pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
+| D-04 | Parcialmente resuelta por V32-05: precios, acceso y propiedad única aprobados; exterior, muelle y solar probados y aprobados en 6.3, compra y ferri residencial acreditados en 6.4. Chalet construido en 6.5 e interiores amueblados aprobados en 6.6. Dimensiones definitivas y conexión de la parcela pendientes. O-07 elimina catálogo y precios; mudanzas retiradas. |
 | D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
 | D-06 | Pendiente solo si se requieren fórmulas nuevas de cultivo; reutilizar las originales. |
 | D-07 | Parcialmente resuelta por V32-09: tipo/tasa/límite aprobados; redondeo, abonos offline, hora exacta y tratamiento de saturación de saldo pendientes. |

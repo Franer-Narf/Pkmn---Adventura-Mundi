@@ -1,10 +1,10 @@
-## 6.6 — revisión gráfica de los interiores pendiente de aprobación
+## 6.6 — chalet amueblado de dos plantas completado
 
-Se revisan los dos interiores de 13 × 10 del candidato inicial 3c9cde2f. La planta baja tiene cierre sur, umbral en (6,9), cocina con electrodomésticos diferenciados, comedor con cuatro sillas, salón tapizado y PC sobre escritorio. En la planta alta se distinguen la cama matrimonial, dos almohadas, mesillas, armario, estanterías, escritorios y cómoda. El paso de un metatile junto al PC sigue siendo transitable.
+El usuario aprobó expresamente los dos interiores de 13 × 10 de `94260dc9` el 2026-12-14. `adventura-6.6-stable` cierra la subtarea en alcance dirigido con los gráficos y el comportamiento aprobados. La planta baja tiene cierre sur, umbral en (6,9), cocina con electrodomésticos diferenciados, comedor con cuatro sillas, salón tapizado y PC sobre escritorio. En la planta alta se distinguen la cama matrimonial, dos almohadas, mesillas, armario, estanterías, escritorios y cómoda. El paso de un metatile junto al PC sigue siendo transitable.
 
 Las puertas de madera entre plantas reutilizan la animación del motor en ambos sentidos. Conservan (10,1) y las llegadas en (10,2). La puerta trasera del jardín sigue cerrada. La fachada y el mapa exterior conservan exactamente los recursos aprobados. Los dos layouts interiores mantienen las colisiones y elevaciones de sus 260 casillas.
 
-La compilación enlaza 23.170.796 B en ROM, 239.484 B en EWRAM y 28.204 B en IWRAM. El delta respecto al candidato inicial es +2.664 B en ROM y 0 B en RAM y guardado. mGBA acredita 24/24 en el recorrido, la carga de un guardado interior del candidato inicial y la recuperación del slot anterior. El checkpoint local **adventura-6.6-revision-grafica-WIP** queda pendiente de aprobación visual. 6.7 queda pendiente de autorización.
+La compilación enlaza 23.170.796 B en ROM, 239.484 B en EWRAM y 28.204 B en IWRAM. El delta respecto al candidato inicial es +2.664 B en ROM y 0 B en RAM y guardado. mGBA acredita 24/24 en el recorrido, la carga de un guardado interior del candidato inicial y la recuperación del slot anterior. Se conserva el checkpoint `adventura-6.6-revision-grafica-WIP`. RF-11 incorpora la vivienda amueblada y accesible en dos plantas. D-04 sigue pendiente de la distribución de la parcela. Las funciones de la cama y el PC doméstico corresponden a 6.7, pendiente de autorización.
 
 ## 6.6 — candidato inicial de chalet amueblado
 
@@ -12,7 +12,7 @@ Base estable `046d3bb77d65b444873d371ffc02c721843e9397`, publicada junto con `ad
 
 Las dos plantas tienen 13 × 10 metatiles cada una, con una zona interior útil de 11 × 7. La puerta de la isla en (48,33) abre solo para propietarios del conjunto. La planta baja reúne cocina, comedor y salón, con pasillo de un metatile y acceso frontal al PC. La planta alta ofrece el dormitorio con cama matrimonial, armario y consola. La conexión noreste utiliza puertas de un metatile y warps originales. La puerta norte central queda cerrada hasta la parcela.
 
-La validación dirigida acredita acceso y navegación con acompañante, el reloj interior, Save/Continue en ambos pisos y recuperación coherente de la planta baja al dañar el slot de la alta. El candidato conserva v16/AMND y excluye Arceus. ROM enlazada 23.168.132 B, EWRAM 239.484 B e IWRAM 28.204 B. El checkpoint local `adventura-6.6-interiores-WIP` queda para aprobación visual. 6.7 sigue pendiente. Material visual en `/workspace/shared/Adventura-6.6/`.
+La validación dirigida acredita acceso y navegación con acompañante, el reloj interior, Save/Continue en ambos pisos y recuperación coherente de la planta baja al dañar el slot de la alta. El candidato conserva v16/AMND y excluye Arceus. ROM enlazada 23.168.132 B, EWRAM 239.484 B e IWRAM 28.204 B. El checkpoint inicial `adventura-6.6-interiores-WIP` se conserva como referencia histórica. La aprobación visual corresponde a la revisión posterior. Material visual en `/workspace/shared/Adventura-6.6/`.
 
 ## 6.5 — compra y construcción exterior del chalet completadas
 
