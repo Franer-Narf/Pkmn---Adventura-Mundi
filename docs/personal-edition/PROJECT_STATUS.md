@@ -1,3 +1,7 @@
+## Altura y accesos de 7.1 en revisión
+
+El candidato local `adventura-7.1-parcela-altura-WIP` iguala las seis filas gráficas de la fachada principal y despeja un paso continuo alrededor de cada bancal. Se validaron los recorridos y la persistencia. Los checkpoints previos se conservan. [Detalle](PHASE7_1.md#altura-de-la-fachada-y-acceso-a-los-bancales)
+
 ## Revisión gráfica de 7.1 en evaluación
 
 El candidato local `adventura-7.1-parcela-revision-WIP` recompone la fachada posterior con las piezas de 6.5 y usa la tierra original de Ruta 104 en los 28 emplazamientos. 21/21 aserciones mGBA de la revisión. El primer checkpoint se conserva y el cierre estable sigue pendiente de aprobación visual. [Detalle de la revisión](PHASE7_1.md#revisión-gráfica-del-candidato)

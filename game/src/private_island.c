@@ -140,3 +140,23 @@ void PrivateIsland_ScrDrawChalet(void)
         }
     }
 }
+
+static const u16 sPrivateGardenRoofMetatiles[] = INCBIN_U16("data/layouts/PrivateIsland_Garden/roof.bin");
+STATIC_ASSERT(ARRAY_COUNT(sPrivateGardenRoofMetatiles) == PRIVATE_ISLAND_CHALET_WIDTH * PRIVATE_ISLAND_GARDEN_ROOF_ROWS, GardenRoofFootprint);
+
+void PrivateIsland_ScrDrawGardenRoof(void)
+{
+    s32 x, y;
+
+    // Draw the upper projection in the north margin. It leaves the garden's
+    // dimensions and coordinates intact and every margin tile impassable.
+    for (y = 0; y < PRIVATE_ISLAND_GARDEN_ROOF_ROWS; y++)
+    {
+        for (x = 0; x < PRIVATE_ISLAND_CHALET_WIDTH; x++)
+        {
+            s32 mapX = MAP_OFFSET + PRIVATE_ISLAND_GARDEN_ROOF_X + x;
+            s32 mapY = MAP_OFFSET - PRIVATE_ISLAND_GARDEN_ROOF_ROWS + y;
+            MapGridSetMetatileEntryAt(mapX, mapY, sPrivateGardenRoofMetatiles[y * PRIVATE_ISLAND_CHALET_WIDTH + x]);
+        }
+    }
+}

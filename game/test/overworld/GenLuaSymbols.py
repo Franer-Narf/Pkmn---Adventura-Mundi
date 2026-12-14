@@ -102,7 +102,7 @@ WANT = [
     "gParties", "gPartiesCount", "gCurrentRegion",
     "gPokemonStoragePtr", "sWarpDestination", "sSubstructOffsets",
     "gBagPockets", "sMartInfo",
-    "gBackupMapLayout",
+    "gBackupMapLayout", "sPrivateGardenRoofMetatiles",
     # What the field camera actually drew. DrawMetatileAt writes each map cell's eight tile entries
     # into these three BG tilemap buffers (pointers, COMMON_DATA) at the slot
     # MapPosToBgTilemapOffset derives from sFieldCameraOffset's tile offsets, so a suite can read the

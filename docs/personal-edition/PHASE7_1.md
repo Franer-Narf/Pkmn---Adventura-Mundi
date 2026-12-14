@@ -1,5 +1,25 @@
 # 7.1 — Parcela trasera del chalet
 
+## Altura de la fachada y acceso a los bancales
+
+Candidato local `adventura-7.1-parcela-altura-WIP`, sobre `6fab1251`. La fachada posterior recupera la huella gráfica de **9 × 6 metatiles** de la principal aprobada. El tejado gana dos filas y conserva la inclinación, los aleros de teja y la chimenea de piedra. La chimenea queda a la izquierda al mirar la cara opuesta del chalet. El mapa jugable sigue en **20 × 16**. Las dos filas añadidas solo se dibujan en el margen norte, que es intransitable. Por eso el plano completo con el margen mide 320 × 288 px. La puerta, el pozo y las cuatro superficies de cultivo conservan los metatiles y coordenadas del candidato anterior.
+
+Cada bancal tiene un perímetro continuo de un metatile, libre de vegetación y conectado con el chalet. Al oeste y este de los bancales inferiores se abrieron ocho casillas, en X 1 y X 18, Y 8–11. Los árboles cercanos ocupan ahora la columna exterior y se retiraron flores o arbustos de las franjas de aproximación. Se mantienen las 28 posiciones y las 24 casillas despejadas del prado, con 118 casillas de paso conectadas en total.
+
+- mGBA 24/24 en el recorrido, incluidas las vueltas completas a los cuatro bancales, la carga del tejado, la puerta y Guardar/Continuar. Compatibilidad con el candidato anterior 3/3 y recuperación del slot anterior 5/5. Ambos slots conservan 14/14 sectores. ABI 63/63 y exclusión de Arceus 18/18.
+- Se comprobó el perímetro de cada bancal con todas las posiciones de plantación bloqueadas por la colisión del suelo. Se conservan las pruebas anteriores de acceso con propiedad y de regresión del chalet que mantienen sus dependencias.
+- ROM enlazada **23.175.484 B** (+496 B). EWRAM 239.484 B, IWRAM 28.204 B y guardado v16/AMND sin variación. El tejado usa 36 B de disposición para el margen. Rustboro pasó de 488 a 500 metatiles y de 71 a 81 posiciones gráficas añadidas respecto a 6.9. Paletas y muestras de heap, sprites, OAM y tareas conservadas.
+
+Compilación incremental con `make modern -j8`. Repetir PrivateGarden.lua con los pasos de reproducción de esta ficha. Para el caso `art-legacy` se usaron los primeros 131.072 B del guardado final del recorrido en `6fab1251`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `a49d0d52d65c7e48805e726d95e03dbcf293684843fcc42702a233ecd3895561` |
+| ELF | `44a7be956bb5353d2c093b0973c5e0973e873de5c8269cca80fcddee8420f6df` |
+| Mapa de enlace | `b27b5116415d1bee532573255e2756cd708a953d0755a6f99937bdace75bb0b9` |
+
+Comparativa de altura, plano de accesos y capturas reales en `/workspace/shared/Adventura-7.1-Altura/`. La aprobación visual y D-04 quedan pendientes.
+
 ## Revisión gráfica del candidato
 
 Candidato local `adventura-7.1-parcela-revision-WIP`, sobre `e5e6cc92`. Reutiliza el dibujo de las tejas, las contraventanas, los cristales y la hoja de la fachada principal aprobada en 6.5. La piedra trasera forma hiladas continuas con esquinas y zócalo. Las cuatro jardineras se dibujan en una capa sobre la piedra, conservando el color de los cristales. La puerta de un metatile conserva su comportamiento, coordenadas y animación de campo. Su imagen cerrada coincide píxel a píxel con el primer fotograma.

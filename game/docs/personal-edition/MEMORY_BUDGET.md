@@ -1,3 +1,7 @@
+## 7.1 — altura y accesos
+
+ROM enlazada 23.175.484 B (+496 B frente a la revisión anterior). EWRAM 239.484 B, IWRAM 28.204 B y guardado sin variación. Rustboro usa 500 metatiles y 81 posiciones gráficas adicionales respecto a 6.9. [Detalle](PHASE7_1.md#altura-de-la-fachada-y-acceso-a-los-bancales)
+
 ## 7.1 — recursos de la revisión gráfica
 
 ROM enlazada 23.174.988 B (−336 B frente al primer candidato). EWRAM 239.484 B, IWRAM 28.204 B y guardado v16/AMND sin variación. Rustboro tiene 488 metatiles (+3), con 71 posiciones de tiles añadidas respecto a 6.9 (−17 frente al primer candidato). Paletas y muestras de heap, sprites, OAM y tareas conservadas. [Detalle de la revisión](PHASE7_1.md#revisión-gráfica-del-candidato)

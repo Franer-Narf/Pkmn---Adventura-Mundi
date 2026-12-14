@@ -12,14 +12,27 @@ from VerifyPrivateIsland import (
 )
 
 
-ART_BASE = "adventura-7.1-parcela-WIP"
+ART_BASE = "adventura-7.1-parcela-revision-WIP"
 
 
-def check_art(layout, blocks, fields):
+def bed_perimeter(x, y, width):
+    return ({(col, row) for col in range(x - 1, x + width + 1) for row in (y - 1, y + 2)}
+            | {(col, row) for col in (x - 1, x + width) for row in (y, y + 1)})
+
+
+def check_art(layout, blocks, fields, perimeter, grass):
     old_blocks = struct.unpack(f"<{len(blocks)}H", snapshot(ART_BASE, layout["blockdata_filepath"]))
     w = layout["width"]
-    edited = fields | {(x, y) for x in range(6, 15) for y in range(4)}
-    assert all((old ^ new) & 0xFC00 == 0 for old, new in zip(old_blocks, blocks))
+    flank = {(x, y) for x in (0, 1, 18, 19) for y in range(8, 12)}
+    roof_base = {(x, y) for x in range(6, 15) for y in range(2)}
+    edited = perimeter | flank | roof_base
+    for i, (old, new) in enumerate(zip(old_blocks, blocks)):
+        cell = i % w, i // w
+        assert (old ^ new) & 0xF000 == 0
+        if cell in flank and cell[0] in (1, 18):
+            assert old & 0xC00 and new == 0x3000 | grass
+        else:
+            assert (old ^ new) & 0xC00 == 0
     rustboro = "data/tilesets/secondary/rustboro"
     before = snapshot(ART_BASE, f"{rustboro}/metatiles.bin")
     after = (ROOT / rustboro / "metatiles.bin").read_bytes()
@@ -61,6 +74,19 @@ def check_art(layout, blocks, fields):
     assert {(i % w, i // w) for i, block in enumerate(blocks) if (block & 1023) in soil_ids} == fields
     assert refs(after, blocks[5 * w + 4] & 1023)[:4] == struct.unpack_from("<4H", primary, 0x14C * 16)
 
+    # The upper two graphic rows occupy the impassable margin above this
+    # 20x16 map. Their four lower rows are within the original facade.
+    roof_data = ROOT / "data/layouts/PrivateIsland_Garden/roof.bin"
+    roof = struct.unpack("<18H", roof_data.read_bytes())
+    assert all(value & 0xFC00 == 0x3C00 for value in roof)
+    for row in (roof[:9], roof[9:]):
+        assert any((value & 1023) >= 512 for value in row)
+        for value in row:
+            tile = value & 1023
+            if tile >= 512:
+                assert tile < 512 + len(new_attrs) // 2
+                assert struct.unpack_from("<H", new_attrs, (tile - 512) * 2)[0] == 0
+
     door = blocks[3 * w + 10] & 1023
     assert door == old_blocks[3 * w + 10] & 1023
     still = Image.new("P", (16, 32))
@@ -77,7 +103,7 @@ def check_art(layout, blocks, fields):
         assert animation.size == (16, 96)
         assert animation.crop((0, 0, 16, 32)).tobytes() == still.tobytes()
         assert len({animation.crop((0, y, 16, y + 32)).tobytes() for y in (0, 32, 64)}) == 3
-    print("PASS: facade and six native soil transitions are isolated, the closed door matches frame zero")
+    print("PASS: six-row facade and native soil remain isolated, the closed door matches frame zero")
 
 
 def check_graphics(world):
@@ -151,8 +177,15 @@ def main():
     plots = [(3, 5, 3), (14, 5, 3), (2, 9, 4), (14, 9, 4)]
     fields = {(x + dx, y + dy) for x, y, size in plots for dx in range(size) for dy in (0, 1)}
     assert len(fields) == 28
-    check_art(layout, blocks, fields)
+    perimeter = set().union(*(bed_perimeter(*plot) for plot in plots))
+    grass = 1
+    check_art(layout, blocks, fields, perimeter, grass)
     assert all(cell not in walk and set(neighbors(cell)) & walk for cell in fields)
+    assert perimeter <= walk
+    for x, y in perimeter:
+        tile = cells[x, y] & 1023
+        assert tile == grass or 0x3DB <= tile <= 0x3E4, (x, y, tile)
+    print("PASS: all four beds have a connected, plant-free perimeter one tile wide on every side")
     assert {(x, y) for x in range(7, 13) for y in range(8, 12)} <= walk
     assert all((x, y) not in walk for x in (16, 17) for y in (2, 3))
     assert {(16, 4), (17, 4)} <= walk

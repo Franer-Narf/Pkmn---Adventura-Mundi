@@ -1,3 +1,7 @@
+## 7.1 — validación de altura y accesos
+
+24/24 comprobaciones mGBA del recorrido, 3/3 de compatibilidad y 5/5 de recuperación del guardado. Validación estática del perímetro y las 28 posiciones con suelo ocupado. [Detalle](PHASE7_1.md#altura-de-la-fachada-y-acceso-a-los-bancales)
+
 ## 7.1 — validación de la revisión gráfica
 
 Se repitieron 18/18 comprobaciones del recorrido en la parcela y se añadieron 3/3 de Continuar desde el candidato anterior. Los 28 emplazamientos, el pozo, los metatiles exteriores al cambio y todas las colisiones conservan su verificación. Se reutilizan el acceso restringido, la recuperación en mGBA y las 17/17 comprobaciones del chalet del primer candidato. [Detalle de la revisión](PHASE7_1.md#revisión-gráfica-del-candidato)

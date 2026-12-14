@@ -40,6 +40,17 @@ local function gardenGraphicsMatchLayout()
   return true
 end
 
+local function gardenRoofMatchesAsset()
+  local grid = F.r32(S.gBackupMapLayout + S.BackupMapLayout.map)
+  local stride = F.r32(S.gBackupMapLayout + S.BackupMapLayout.width)
+  local offset = S.BackupMapLayout.mapOffset
+  for y = 0, 1 do
+    local start = grid + 2 * ((y + offset - 2) * stride + offset + 6)
+    if bytes(start, 18) ~= bytes(S.sPrivateGardenRoofMetatiles + y * 18, 18) then return false end
+  end
+  return true
+end
+
 local function facing()
   local obj = S.gObjectEvents + F.r8(S.gPlayerAvatar + 5) * S.ObjectEvent.stride
   return F.r8(obj + S.ObjectEvent.facing) & 15
@@ -150,7 +161,7 @@ local function run()
     F.check("Continue from the first 7.1 candidate restores the same position, properties and balances",
       at(garden, 10, 8) and compatible(5002, 799999997, 18))
     F.check("Continue resolves the facade and beds from the current map even with the earlier cached view",
-      gardenGraphicsMatchLayout())
+      gardenGraphicsMatchLayout() and gardenRoofMatchesAsset())
     F.shot("legacy-garden")
     return
   elseif mode == "recovery" then
@@ -181,6 +192,7 @@ local function run()
   if not F.check("animated rear door leads outdoors facing south at (10,4)",
     arrived and F.r16(S.gMapHeader + S.MapHeader.mapLayoutId) == 1048 and retained() == state) then return end
   F.L(string.format("LIGHT day period=%d weather=%d hour=%d",F.r8(S.gTimeOfDay),F.r8(S.gWeather+0x210),F.r8(S.gLocalTime+2)))
+  F.check("the two added roof rows are loaded in the solid margin", gardenRoofMatchesAsset())
   F.shot("day-facade")
   follower.resources("garden landing")
   F.check("runs with daylight and ordinary weather",
@@ -200,6 +212,24 @@ local function run()
     and F.leg(15, 11) and blocked("Up", garden, 15, 11) and oneFollower()) then return end
   F.shot("forest-and-lower-beds")
   if not F.check("returns to the center of the meadow", F.route({{10,11},{10,8}}, "center")) then return end
+  if not F.check("walks the complete perimeter of the upper left bed",
+    F.route({{10,4},{2,4},{6,4},{6,7},{2,7},{2,4}}, "upper-left-perimeter")) then return end
+  F.route({{5,4},{5,2}}, "roof-west")
+  F.shot("roof-west")
+  if not F.check("walks the complete perimeter of the upper right bed",
+    F.route({{5,4},{13,4},{17,4},{17,7},{13,7},{13,4}}, "upper-right-perimeter")) then return end
+  F.route({{15,4},{15,2}}, "roof-east")
+  F.shot("roof-east")
+  if not F.check("walks the new west side aisle and the complete perimeter of the lower left bed",
+    F.route({{15,4},{10,4},{10,8},{1,8},{1,11},{6,11},{6,8},{1,8}}, "lower-left-perimeter")) then return end
+  F.route({{1,9}}, "west-aisle")
+  F.shot("west-aisle")
+  if not F.check("walks the new east side aisle and the complete perimeter of the lower right bed",
+    F.route({{1,8},{18,8},{18,11},{13,11},{13,8},{18,8}}, "lower-right-perimeter")) then return end
+  F.route({{18,9}}, "east-aisle")
+  F.shot("east-aisle")
+  if not F.check("returns to the path after walking between all four beds",
+    F.route({{18,8},{10,8}}, "garden-center") and oneFollower()) then return end
   local before = localTime()
   F.idle(240)
   F.check("virtual time advances normally outdoors", localTime() > before)
