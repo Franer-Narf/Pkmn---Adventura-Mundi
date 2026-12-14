@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
 APPROVED = "adventura-6.3-redisenio-stable"
 APPROVED_CHALET = "adventura-6.5-stable"
+PREVIOUS_INTERIORS = "3c9cde2f3f4bc5a58065a5c2286783cd51fcd942"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
 DECORATIVE_CAVE = 0x383
@@ -285,7 +286,11 @@ def check_interiors(world):
         assert actual == expected_warps[floor]
         layout = world.layouts[room["layout"]]
         width, height, blocks = world.blocks(layout)
+        previous = snapshot(PREVIOUS_INTERIORS, layout["blockdata_filepath"])
+        previous_blocks = struct.unpack(f"<{width * height}H", previous)
         assert (width, height) == (13, 10)
+        assert all((a ^ b) & 0xFC00 == 0 for a, b in zip(previous_blocks, blocks))
+        assert json.loads(snapshot(PREVIOUS_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json")) == room
         assert layout["primary_tileset"] == "gTileset_Building"
         assert layout["secondary_tileset"] == "gTileset_PrivateChalet"
         land = {(i % width, i // width) for i, block in enumerate(blocks) if not block & 0xC00}
@@ -298,7 +303,7 @@ def check_interiors(world):
             x, y = i % width, i // width
             expected = "MB_NORMAL"
             if (x, y) in doorways:
-                expected = "MB_SOUTH_ARROW_WARP" if y == height-1 else "MB_NON_ANIMATED_DOOR"
+                expected = "MB_SOUTH_ARROW_WARP" if y == height-1 else "MB_ANIMATED_DOOR"
                 assert (x, y) in land
             assert world.behaviour(layout, block) == behavior[expected], (floor, x, y)
 
@@ -307,6 +312,7 @@ def check_interiors(world):
             if warp["dest_map"] in maps:
                 assert map_id in {MAP, *maps}
     print("PASS: both furnished interiors are connected, service approaches are accessible, and all doors have valid destinations")
+    print("PASS: both rooms preserve all 260 elevations and collision entries from the prior checkpoint")
 
 
 def main():

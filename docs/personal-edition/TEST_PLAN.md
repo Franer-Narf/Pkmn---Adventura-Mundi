@@ -1,3 +1,14 @@
+## 6.6 — regresión dirigida de la revisión gráfica
+
+| Prueba | Resultado |
+|---|---|
+| PrivateChalet | 18/18. Recorrido real desde una partida 6.5. Incluye apertura y cierre de las puertas entre plantas, orientación tras ambas transiciones, umbral sur, salida, paso del PC con acompañante y Save/Continue en ambos pisos. |
+| PrivateChaletPriorInterior | 3/3. Carga de una partida de 3c9cde2f en la planta superior. Compara los metatiles cargados con el layout nuevo, verifica posición y datos económicos y usa la puerta animada. |
+| PrivateChaletRecovery | 3/3. Deja inválida la generación 11. Continue recupera la planta baja de la generación 10 con ambos saldos y propiedades, y permite volver a subir. |
+| Mapa, puertas, scripts, ABI y exclusión | Se conservan las 260 colisiones y elevaciones, los mapas y warps. Validación de metatiles y scripts sin hallazgos nuevos. ValidateDoorAnims con 415 puertas animadas operativas y 8 warps fuera de los límites de sus mapas ya presentes. ABI 56/56, constantes 26/26, exclusión de Arceus 18/18. |
+
+Ambos slots tienen 14/14 sectores y checksums regionales válidos antes de dañar la copia reciente. Las pruebas previas de compra y ferri, banco, rechazo de entrada sin chalet y las pruebas C de propiedad se reutilizan por conservar sus dependencias. El acabado se coteja con el mapa completo de cada planta y las capturas nativas.
+
 ## 6.6 — validación dirigida del candidato interior
 
 | Evidencia | Resultado y cobertura |

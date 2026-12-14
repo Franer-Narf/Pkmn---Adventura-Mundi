@@ -1,3 +1,23 @@
+## 6.6 — compilación de la revisión gráfica
+
+Base 3c9cde2f (adventura-6.6-interiores-WIP). Debian 13.7 de Codex Cloud. **make modern -j8** incremental desde game/ terminó con código 0 y reutilizó objetos. ROM enlazada de 23.170.796 B, EWRAM de 239.484 B e IWRAM de 28.204 B. Los mapas completos de 208 × 160 se reproducen con el renderizador de las habitaciones.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | 9c37e13c9e2aad1a8859f1c042786139d7e910af35fe3a149fc05ffd2794c70d |
+| ELF | 516547dc9ec45201b832ad2cca52a874bfff2c208970d0aa19658f1272492256 |
+| Mapa | 04fcaee906d97a4725185394ffd9877d8fcac3a1743cd2bd2b4ca7a2f335113b |
+
+Reutilizar la receta del candidato inicial que figura a continuación con la partida propia de 6.5 y un directorio de trabajo nuevo. El modo predeterminado tour también genera las evidencias de las puertas. Para probar compatibilidad de arte interior, tomar una copia de flash de 131.072 B del archivo emulator/Verify1.sav de la ejecución antigua de PrivateChalet (guardado en planta alta, SHA-256 3e75544f76aec1f5afbff504d83e8410b0b09867b8fdfe60ac76571733f54633) y ejecutar contra el paquete nuevo:
+
+~~~bash
+run_lua --case-name PrivateChaletPriorInterior --env PW_CHALET_CASE=art-legacy \
+  "$lua/PrivateChalet.lua" pokemonworld.gba "$work/own-prior-interior.raw.sav"
+python3 test/overworld/ValidateDoorAnims.py
+~~~
+
+Para la recuperación, preparar la copia dañada a partir del recorrido de la compilación revisada, usando la misma receta de inversión de un byte del banco que se indica más abajo. Los tres casos terminaron con código 0, VERDICT PASS y case-result passed.
+
 ## 6.6 — reproducción del candidato amueblado
 
 Base `046d3bb77d65b444873d371ffc02c721843e9397` (`adventura-6.5-stable`). Los hashes y recursos de referencia coinciden con el candidato aprobado de 6.5. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.168.132 B, cartucho de 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.

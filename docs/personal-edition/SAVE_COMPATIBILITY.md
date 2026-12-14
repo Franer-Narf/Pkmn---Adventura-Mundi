@@ -1,3 +1,9 @@
+## 6.6 — carga de partidas con los interiores revisados
+
+Al continuar dentro de las dos estancias se reconstruye la vista con su layout fijo en lugar de aplicar la copia de metatiles de la sesión guardada. Así se carga correctamente una partida del candidato inicial, aun cuando sus índices gráficos correspondan al mobiliario anterior. El cambio se limita a los layouts 1046 y 1047. Partida, coordenadas, v16/AMND, bloques, indicadores de propiedad, bankAccount y procedimiento de guardado conservan el formato y sus offsets.
+
+Las generaciones 10 y 11 de la revisión tienen ambas 14/14 sectores y su checksum regional válido. Al alterar el sector bancario de la generación 11 se restaura la planta baja de la generación 10 con sus dos propiedades, 5.000 ₽ de efectivo y 899.999.999 ₽ de banco.
+
 ## 6.6 — persistencia dentro del chalet
 
 El candidato carga una partida propia de 6.5 guardada delante del chalet. Save/Continue verifica (6,2) en la planta baja y (1,2) en la planta alta, con formato v16/AMND, propiedades, selección del acompañante, fondos, equipo y PC intactos. Los nuevos mapas usan IDs añadidos en 0x6501 y 0x6502 y los layouts 1046 y 1047.

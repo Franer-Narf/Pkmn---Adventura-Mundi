@@ -151,7 +151,11 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    LoadSavedMapView();
+    // Chalet interiors are fixed. Their cached view can still contain metatile IDs from an
+    // earlier artwork set, so keep the room just loaded from ROM.
+    if (gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET1F
+     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET2F)
+        LoadSavedMapView();
     RunOnLoadMapScript();
     UpdateHarvestMarkers();
     SafariZoneRefreshPokeblockFeederTiles();

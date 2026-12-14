@@ -1,3 +1,16 @@
+## 6.6 — coste de la revisión gráfica
+
+| Región | Usado (B) | Margen (B) | Delta vs. candidato inicial (Debian) |
+|---|---:|---:|---:|
+| ROM enlazada | 23.170.796 | 10.383.636 | +2.664 |
+| EWRAM | 239.484 | 22.660 | 0 |
+| IWRAM | 28.204 | 4.564 | 0 |
+| SaveBlock2 | 3.892 | 76 | 0 |
+
+El tileset secundario pasa de 123 a 195 piezas de 8 × 8 y de 68 a 77 metatiles. Son +1.712 B enlazados en tiles comprimidos, +144 B en definiciones y +18 B en atributos. La tabla de paletas conserva su tamaño. La animación adaptada tiene tres fotogramas de 16 × 32 y añade 768 B de gráficos. Los dos blockdata siguen ocupando 260 B por planta, con 8 B de borde por planta. Los 23.170.796 B enlazados son 7.544 B más que 6.5 (Debian) y 162.972 B menos que la auditoría inicial (comparación histórica Ubuntu/Debian).
+
+Muestras en reposo durante el recorrido en ambas plantas: 11.520 B de heap, 8 sprites, 4 OAM, 38 tiles OBJ, 3 paletas y 4 tareas. La apertura y el cierre utilizan una tarea transitoria y los ocho tiles de trabajo del mecanismo de puertas. Las muestras solo describen esos escenarios.
+
 ## 6.6 — coste del candidato de interiores
 
 | Región | Usado (B) | Margen (B) | Δ vs. 6.5 Debian | Δ vs. Fase 0 Ubuntu |
