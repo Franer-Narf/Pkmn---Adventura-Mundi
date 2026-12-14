@@ -2947,15 +2947,12 @@ suite talks to all three and reads the printed line: no Hoenn name, and the Joht
 reads every string a Johto map can reach and failed on exactly these three.
 ### `SecretBaseMoveStress.lua`
 
-Secret Power on all three Hoenn entrance types and moving the base twice, which no suite touched.
-With every decoration given (an `adddecoration` script per id) and Secret Power written into the
-debug Wobbuffet's last slot, the suite makes a base in the Route 116 blue cave, opens its PC and the
-Decorate category list, then moves to the Route 110 tree and the Route 119 shrub. Each move must
-name the route of the base being left ("near ROUTE 116", then "near ROUTE 110"), land in the right
-base map in front of its PC (25/2, 25/16, 25/17), and the live map grid must show the Route 116
-indent open while the base is there and closed after the move, and the Route 110 vines gone. Talks,
-YES answers and the PC menus are real input; the warps are debug warps. Coverage, no defect found:
-**23/23**.
+Creates bases in the Route 116 blue cave, Route 110 tree and Route 119 shrub on an AMND release
+save. A compatible user without Secret Power learned is prepared, and all 120 decorations are
+granted by the original adddecoration command. The controller drives the PC and Decorate menu,
+the real exits and both moves. Old cave and tree entrances must close. Original result 23/23,
+6.8 release result 25/25.
+
 ### `SeafoamCurrents.lua`
 
 Seafoam Islands' falls and currents (FRLG), which no campaign beat or suite reached before. The
@@ -4970,23 +4967,14 @@ base PP. Unfixed 411/414 (Fury Cutter 16/20, Rollout 0/20, the boxed Mew's Fury 
 init) are the controls and pass both ways.
 ### `SecretBaseTerrains.lua`
 
-Secret bases in the red, brown and yellow caves (SecretBaseMoveStress covers the blue cave, the tree
-and the shrub), with the debug lead out as a follower throughout. The Route 118 red cave base is made
-with SECRET POWER chosen from the SwSh party menu, a path no suite drove; the PC's top menu must hold
-three rows (no REGISTRY: other players' bases came only from record mixing, which the removal commit
-deleted); a SMALL DESK is placed through PC > Decoration > Decorate, then the game is saved inside, soft
-reset and continued. The desk must still be drawn, the player must stand on the saved tile with
-control and the follower beside them, and the exit's south arrow warp must use the saved dynamic warp
-to put the player back below the entrance. A SELECT-registered HUB PASS then leaves from inside the
-base; the open entrance must lead back into the same base with the desk. The base then moves to the
-Route 114 brown cave (the party-menu SECRET POWER is refused first, as `SetUpFieldMove_SecretPower`
-does once a base exists) and the Route 111 yellow cave, and ends with PACK UP. On every route visited
-only the player's own entrance may draw differently from the layout's own block
-(`gMapHeader.mapLayout`), so a phantom base would show as an extra open entrance. Setup is the debug
-party, `setmonmove`, `additem` and `adddecoration` scripts and debug warps onto the approach tiles;
-every talk, YES, menu choice, save and walk is real input. `PW_SB_GENDER=1` plays May,
-`PW_SB_TEXT=<0..3>` sets the text speed. Coverage, no defect found: **63/63** (Brendan at the default
-clock, and May with instant text at `--rtc 1704157200`).
+Creates and moves an owned base across the red, brown and yellow caves. The current party
+repertoire selects Secret Power by action ID, and the original PC handles placement, rejection,
+removal and reuse. Checks the desk, Tire, Pichu Doll, collisions, Continue, follower, exclusive
+entrance, relocation cancellation and packing up. An existing decorated base travels through
+Johto, Kanto and Hoenn via Hub Pass and the actual gates. Diagnostic 5.4 result 9/26,
+6.8 release result 88/88. PW_SB_CASE supports purchase with an existing base, decorated fixture
+generation and fallback after slot damage. BUILD.md documents the release fixture and commands.
+
 ### `TrickHouseOddPaths.lua`
 
 The Trick House by odd paths, with a Machop follower out. **1:** level 8 with all 30 ORNAMENT slots

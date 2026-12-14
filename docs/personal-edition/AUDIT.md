@@ -1,3 +1,9 @@
+## 6.8 — diagnóstico de las suites de bases secretas
+
+El 9/26 de SecretBaseTerrains de 5.4 combinaba una fila fija del viejo menú de equipo, la dependencia del menú de depuración y pruebas posteriores abortadas o mal preparadas. El repertorio actual obtiene Daño Secreto por compatibilidad y su acción se elige por identificador 40. Las dos suites parten ahora de Continue en una copia propia y llegan instrumentalmente a las aproximaciones originales. Los diálogos, animaciones, decisiones, muebles, puertas, traslados y guardados se prueban con el mando. El primer fallo del Pase del Hub correspondía a una partida con chalet pero sin la autorización internacional de Abedul ni la Pokédex exigida. Se preparan esos requisitos para probar el viaje.
+
+`secretBases[0]` es la única base propia. Las rutinas de creación y traslado operan sobre esa entrada. La decoración escribe sus arrays propios o los de la habitación del jugador según el contexto. Compras y ferri usan las banderas residenciales y el banco. Los recorridos en ambas direcciones entre esas funcionalidades comprobaron la separación. La comprobación estática de Isla Privada confirma que la cueva decorativa conserva su colisión y carece de evento de base secreta. La validación dirigida no detectó un defecto funcional que requiriera modificar el motor.
+
 ## 6.7 — alcance de RF-13 y RF-26
 
 RF-13 acredita cama matrimonial y PC global. La configuración GEN_LATEST del Centro Pokémon también permitiría curar las cajas y recargar la teracristalización. La cama llama únicamente al bucle compartido de curación del equipo activo, con la actualización original del acompañante. El PC se identifica con MB_PC, enlaza con EventScript_PC y hereda las condiciones de Hall de la Fama, cajas, objetos, correo y las operaciones bancarias de RF-26. La validación conserva la huella y paletas del mobiliario, la fachada, los warps y las 260 colisiones y elevaciones.

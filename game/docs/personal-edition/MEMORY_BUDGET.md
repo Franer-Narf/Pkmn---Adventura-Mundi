@@ -1,3 +1,9 @@
+## 6.8 — recursos de las bases secretas y la vivienda
+
+Δ respecto a 6.7 de 0 B en ROM, EWRAM, IWRAM y guardado. ROM enlazada 23.171.060 B, EWRAM 239.484 B e IWRAM 28.204 B. SaveBlock2 3.892 B con 76 B de margen.
+
+Muestras en la cueva roja: con escritorio, 11.520 B de heap, 8 sprites, 4 OAM, 38 tiles OBJ, 3 paletas y 4 tareas. Con escritorio, neumático y muñeco, 11.520 B de heap, 10 sprites, 4 OAM, 43 tiles OBJ, 4 paletas y 4 tareas. Las mediciones corresponden a esos fotogramas.
+
 ## 6.7 — recursos de cama y PC
 
 | Región | Usado (B) | Margen (B) | Delta vs. 6.6 (Debian) |

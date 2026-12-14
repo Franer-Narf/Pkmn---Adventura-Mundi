@@ -1,3 +1,16 @@
+## 6.8 — validación de RF-12
+
+| Caso en mGBA | Comprobaciones |
+|---|---|
+| SecretBaseTerrains | 88/88. Cuevas roja, marrón y amarilla. Daño Secreto en el repertorio, cancelaciones, PC, suelo ocupado y colisión, escritorio retirado y reutilizado, neumático y muñeco, Guardar y Continuar, acompañante. Pase del Hub y puertas reales a Johto, Kanto y Hoenn. Traslados, cierre de entradas y desmantelamiento. |
+| SecretBaseMoveStress | 25/25. Cueva azul, árbol y arbusto con las 120 decoraciones originales, PC y salidas reales. Cierre del hueco y las lianas anteriores. |
+| SecretBaseHousingPurchase | 26/26. Las compras de la isla y el chalet desde el puerto conservan la base ya decorada. Se vuelve a la entrada y se verifica su decoración con ambas propiedades. |
+| SecretBaseDecoratedFixture | 32/32. Genera mediante interacción real la partida decorada y comprueba su carga. |
+| SecretBaseChaletVisit | 6/6. Visita en ferri, entrada y salida del chalet y retorno. Conserva base, muebles, habitación del jugador, cajas, acompañante y saldos. |
+| SecretBaseSlotRecovery | 1/1. La corrupción del slot reciente devuelve al jugador a la cueva roja decorada de la generación anterior con las propiedades y los saldos coherentes. |
+
+Los seis casos dieron VERDICT PASS, case-result passed y código 0. ABI 63/63, constantes 26/26, dos slots de 14/14 sectores, checksums regionales y exclusión de Arceus 18/18. Se reutilizan las evidencias de elegibilidad por especie y forma de 5.4, compra y ferri de 6.4–6.5 y servicios domésticos de 6.7. Quedan fuera las campañas completas y la regresión general de 6.9.
+
 ## 6.7 — validación dirigida de la cama y el PC
 
 | Caso mGBA | Comprobaciones |

@@ -1,3 +1,9 @@
+## 6.8 — guardado de bases secretas y propiedades
+
+Se conservan v16/AMND y todos los offsets. SavePatch acredita el comienzo de las bases en SaveBlock1 (0x1E9C), los 160 B de la entrada, los arrays de muebles y posiciones, y las ubicaciones de la habitación y su inventario. La única entrada propia sigue siendo la primera.
+
+La generación 14 guarda una base roja con escritorio, neumático y muñeco. La 15 guarda la base marrón tras el traslado con el inventario conservado. Las dos conservan 14/14 sectores, checksum regional, ambas propiedades, 5.001 ₽ de efectivo, 899.999.998 ₽ de banco y un muñeco independiente en la habitación del jugador. Invalidar un byte del sector del banco de la 15 en una copia desechable restaura la base roja decorada mediante Continue.
+
 ## 6.7 — persistencia de los servicios domésticos
 
 Sin campos, banderas ni guardado automático adicionales. Se conserva v16/AMND, bankAccount en 0xF30 y las banderas 0xDD8 y 0xDD9. Se verifica la carga del dormitorio desde 6.6. Ambas generaciones nuevas tienen 14/14 sectores y checksum regional válido. El slot 12 guarda en el dormitorio el equipo recuperado y los 5.000 ₽ de efectivo y 899.999.999 ₽ de banco. El slot 13 guarda el resultado desde el PC con 5.001 ₽ de efectivo y 899.999.998 ₽ de banco. Al invalidar su sector bancario en una copia, Continue recupera la generación 12 con sus dos propiedades y saldos coherentes.

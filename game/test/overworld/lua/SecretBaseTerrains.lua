@@ -8,24 +8,68 @@
 -- PASS, comes back through the entrance it left open, and moves the base to the Route 114 brown cave
 -- and the Route 111 yellow cave, ending with PACK UP. On every route visited, only the player's own
 -- entrance may draw open: each other entrance must read the layout's own metatile.
--- Setup is the debug party, moves written with setmonmove, items and decorations given by script,
--- and debug warps onto the approach tiles; every talk, YES and menu choice is real input.
---
--- Run: test/overworld/mgba-run.sh test/overworld/lua/SecretBaseTerrains.lua [--env PW_SB_GENDER=1] [--env PW_SB_TEXT=3]
+-- Use a disposable AMND save with the chalet owned. Setup instruments the party, items and
+-- initial approach tiles; every interaction, move, menu choice and save uses the controller.
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "SecretBaseTerrains")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "SecretBaseTerrains")
+local Base = require("secret_base_test_lib")(F,S)
+local B = Base.input
+local followerTools = require("follower_interaction_lib")(F,S,B.unlocked)
+local mode = os.getenv("PW_SB_CASE") or "terrains"
+
+local function bytes(addr, count)
+  local out = {}
+  for i=0,count-1 do out[#out+1] = string.char(F.r8(addr+i)) end
+  return table.concat(out)
+end
+
+local function flag(id, enabled)
+  local addr = F.sb1()+S.SaveBlock1.flags+id//8
+  local bit = 1<<(id%8)
+  if enabled~=nil then F.w8(addr,enabled and (F.r8(addr)|bit) or (F.r8(addr)&~bit)) end
+  return F.r8(addr)&bit~=0
+end
+
+-- SavePatch --probe checks these original v16 offsets, including the two decoration arrays.
+local function baseRecord() return F.sb1()+0x1E9C end
+local function roomDecorations() return bytes(F.sb1()+0x2B1C,24) end
+local function inventory() return bytes(F.sb1()+0x2B34,152) end
+local function decorRecord() return bytes(baseRecord()+18,32) end
+local function roster()
+  local members = {}
+  for i=0,F.r8(S.gPartiesCount)-1 do members[#members+1]=bytes(S.gParties+i*S.Pokemon.size,8) end
+  return table.concat(members)
+end
+
+local function moveData(slot)
+  local mon=S.gParties+slot*S.Pokemon.size
+  local index=F.r8(S.sSubstructOffsets+24+F.r32(mon)%24)
+  return bytes(mon+32+12*index,12)
+end
+local function residential()
+  return flag(0xDD8) and flag(0xDD9) and B.amounts(5001,899999998)
+end
+
+local function prepareInternational()
+  flag(0xDD6,true)
+  flag(0xA4A,true)
+  for bit=251,379 do
+    local addr = F.sb1()+S.SaveBlock1.dexCaught+bit//8
+    F.w8(addr,F.r8(addr)|1<<(bit%8))
+  end
+end
 
 local HUB = 100
 local REGION_HOENN = 3
-local MOVE_SECRET_POWER = 290
 local ITEM_HUB_RETURN = 893
-local DECOR_SMALL_DESK = 1
+local DECOR_SMALL_DESK, DECOR_TIRE, DECOR_PICHU_DOLL = 1, 37, 76
+local ITEM_TM_SECRET_POWER = 624
 local SECRET_BASE_GROUP = 25
 local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
-local USM_ICO_PARTY, USM_ICO_SAVE = 1, 7
+local USM_ICO_SAVE = 7
 local SENTINEL = 0xFFFF
 local OBJ_FOLLOWER = 0xFE
 local MENU_MAX_CURSOR = 4
@@ -48,7 +92,6 @@ local BASES = {
 }
 local DESK_X, DESK_Y = 1, 5
 
-local function d(n) return (n // 100) % 10, (n // 10) % 10, n % 10 end
 local function where() local x, y = F.pos(); return string.format("%d/%d (%d,%d)", F.grp(), F.mapn(), x, y) end
 local function hasControl()
   return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) ~= CONTEXT_RUNNING
@@ -67,32 +110,17 @@ local function runScript(bytes)
 end
 
 local function warpToCoords(grp, map, x, y, tag)
-  for _ = 1, 4 do
-    F.dbg(); F.sel(0); F.sel(1); F.idle(20)
-    F.spin(d(grp)); F.spin(d(map))
-    F.press("A", 2)
-    for _ = 1, 400 do
-      F.w8(S.sWarpDestination + 2, 0xFF)
-      F.w16(S.sWarpDestination + 4, x)
-      F.w16(S.sWarpDestination + 6, y)
-      F.idle(1)
-      local px, py = F.pos()
-      if F.ow() and F.grp() == grp and F.mapn() == map and px == x and py == y then
-        F.idle(120)
-        return true
-      end
-    end
-    F.bOut(5)
-  end
-  F.shot(tag .. "_warpfail")
-  return false
+  local ok = Base.warp(grp,map,x,y)
+  if not ok then F.shot(tag .. "_warpfail") end
+  return ok
 end
 
-local function metatileAt(x, y)
+local function mapEntryAt(x, y)
   local L = S.gBackupMapLayout
   local w = F.r32(L + S.BackupMapLayout.width)
-  return F.r16(F.r32(L + S.BackupMapLayout.map) + 2 * ((x + 7) + (y + 7) * w)) & 0x3FF
+  return F.r16(F.r32(L + S.BackupMapLayout.map) + 2 * ((x + 7) + (y + 7) * w))
 end
+local function metatileAt(x,y) return mapEntryAt(x,y)&0x3FF end
 -- The current layout's own block at (x, y): gMapHeader.mapLayout (+0) -> MapLayout {width, height,
 -- border, map}. Route 111 swaps its layout on transition; setmaplayoutindex updates this pointer.
 local function layoutMetatileAt(x, y)
@@ -132,17 +160,23 @@ local function taskUp(fn) return F.taskLive(fn) end
 local function scriptMenuUp() return taskUp(S.Task_HandleYesNoInput) or taskUp(S.Task_HandleMultichoiceInput) end
 
 -- Talk, answer YES to every prompt, and read each message until the script lets go.
-local function talkYes(tag)
+local function talkYes(tag, decline)
   F.press("A", 2); F.idle(30)
-  local seen = {}
+  local seen, confirmations = {}, 0
   for _ = 1, 500 do
     if F.reportCrash(tag) then break end
     local m = message()
     if seen[#seen] ~= m then seen[#seen + 1] = m end
     if scriptMenuUp() then
       F.idle(16)
-      for _ = 1, 4 do if F.mcur() == 0 then break end; F.press("Up", 2); F.idle(10) end
-      F.press("A", 2); F.idle(30)
+      confirmations = confirmations+1
+      if confirmations==decline then
+        F.press("B",2)
+      else
+        for _=1,4 do if F.mcur()==0 then break end; F.press("Up",2); F.idle(10) end
+        F.press("A",2)
+      end
+      F.idle(30)
     elseif hasControl() and F.r8(S.sGlobalScriptContextStatus) == CONTEXT_SHUTDOWN then
       F.idle(20); if hasControl() then break end
     else
@@ -188,7 +222,7 @@ end
 local function followerBeside(tag)
   local px, py = F.pos()
   local f = follower()
-  local ok = f and f.shown and math.abs(f.x - px) + math.abs(f.y - py) == 1
+  local ok = f and f.shown and followerTools.visibleCount()==1 and math.abs(f.x - px) + math.abs(f.y - py) == 1
   F.check(tag .. ": the follower stands beside the player", ok,
     f and string.format("follower (%d,%d) %s, player (%d,%d)", f.x, f.y, f.shown and "shown" or "hidden", px, py) or "no follower")
 end
@@ -239,7 +273,7 @@ local function openPc(tag)
     F.press("A", 2); F.idle(30)
   end
   F.shot(tag .. "_nopc")
-  return false
+  return F.check(tag .. ": opens the base PC",false,where())
 end
 local function closeMenus(tag)
   for _ = 1, 20 do
@@ -250,16 +284,24 @@ local function closeMenus(tag)
 end
 
 -- PC > DECORATION > DECORATE > DESK > SMALL DESK, cursor two tiles down, A, YES.
-local function placeDesk(tag)
+local function placeDecoration(tag, category, right, down, rejectAtPlayer)
   if not openPc(tag) then return false end
   F.press("A", 2); F.idle(60)
   F.shot(tag .. "_decor_actions")
   F.press("A", 2); F.idle(60)
   F.shot(tag .. "_decor_categories")
+  for _=1,category do B.tap("Down",20) end
   F.press("A", 2); F.idle(60)
-  F.shot(tag .. "_decor_desks")
+  F.shot(tag .. "_decor_choice")
   F.press("A", 2); F.idle(120)
-  for _ = 1, 2 do F.press("Down", 2); F.idle(20) end
+  if rejectAtPlayer then
+    B.tap("A",65)
+    F.check("placement on the player's tile is rejected",message():find("CAN T BE PLACED HERE")~=nil
+      and F.r8(baseRecord()+18)==0,message())
+    B.tap("B",35)
+  end
+  for _=1,right do B.tap("Right",20) end
+  for _=1,down do B.tap("Down",20) end
   F.shot(tag .. "_cursor")
   F.press("A", 2); F.idle(40)
   for _ = 1, 30 do if taskUp(S.Task_HandleYesNoInput) then break end; F.idle(10) end
@@ -271,6 +313,25 @@ local function placeDesk(tag)
   return true
 end
 
+local function removeDesk()
+  if not openPc("put_away") then return false end
+  B.tap("A",65)
+  B.tap("Down")
+  B.tap("A",130)
+  B.tap("Down",25)
+  B.tap("Down",25)
+  F.shot("put_away_cursor")
+  B.tap("A",40)
+  if not B.await(function()return taskUp(S.Task_CallYesOrNoCallback)end,"A",420) then return false end
+  B.tap("A",150)
+  if not B.await(function()return F.r8(baseRecord()+18)==0 end) then return false end
+  B.tap("A",60)
+  B.tap("B",35)
+  if B.await(function()return taskUp(S.Task_CallYesOrNoCallback)end,"A",420) then B.tap("A",120) end
+  closeMenus("put_away")
+  return hasControl()
+end
+
 local function inPartyMenu()
   local c = F.cb2()
   return c == S.CB2_UpdatePartyMenu or c == S.CB2_InitPartyMenu or c == S.CB2_PartyMenuFromStartMenu
@@ -278,15 +339,11 @@ end
 
 -- Start > PARTY > lead > SECRET POWER (row 1: the debug lead knows no other field move). Returns
 -- whether the party menu closed into the field move rather than staying open on a refusal.
-local function partySecretPower(tag)
+local function partySecretPower(tag, slot)
   awaitControl(300)
-  F.press("Start", 2); F.idle(60)
-  if not F.selectStartIcon(USM_ICO_PARTY) then F.shot(tag .. "_noparty"); return false end
-  F.press("A", 3)
-  for _ = 1, 240 do F.idle(4); if inPartyMenu() then break end end
-  F.idle(40)
-  F.press("A", 3); F.idle(50)
-  F.press("Down", 2); F.idle(12)
+  if not Base.selectSecretPower(slot) then
+    F.shot(tag .. "_noaction"); return false
+  end
   F.shot(tag .. "_actions")
   F.press("A", 3)
   for _ = 1, 120 do F.idle(4); if not inPartyMenu() then return true end end
@@ -338,12 +395,12 @@ local function walkOut(sp, tag)
   return ok and F.grp() == sp.group and F.mapn() == sp.map
 end
 
-local function enterBase(sp, tag)
+local function enterBase(sp, tag, slot)
   if not F.check(tag .. ": reach the entrance", warpToCoords(sp.group, sp.map, sp.ex, sp.ey + 1, tag)) then return nil end
   F.face("Up")
   if sp.partyFirst then
     -- With a base already made, the party menu's SECRET POWER is refused (SetUpFieldMove_SecretPower).
-    F.check(tag .. ": party-menu SECRET POWER is refused while a base exists", not partySecretPower(tag .. "_party"), where())
+    F.check(tag .. ": party-menu SECRET POWER is refused while a base exists", not partySecretPower(tag .. "_party",slot), where())
     F.check(tag .. ": control and the route after the refusal", awaitControl(600) and F.grp() == sp.group and F.mapn() == sp.map, where())
     F.face("Up")
   end
@@ -354,30 +411,66 @@ local function enterBase(sp, tag)
 end
 
 F.run(function()
-  if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
-  F.dbg(); F.sel(2); F.sel(9); F.idle(120); F.bOut(3)    -- Party > Set Party: the debug team, lead out as follower
+  if not F.boot(nil,true) then F.check("boot",false); F.finish(); return end
+  if mode=="restore" then
+    F.check("Continue selects the preceding decorated red cave with coherent property and bank",
+      F.grp()==25 and F.mapn()==0 and residential() and F.r8(baseRecord()+18)==DECOR_SMALL_DESK
+      and F.r8(baseRecord())==1 and F.r8(baseRecord()+34)==((DESK_X<<4)|DESK_Y)
+      and F.r8(baseRecord()+19)==DECOR_TIRE and F.r8(baseRecord()+20)==DECOR_PICHU_DOLL
+      and F.r8(F.sb1()+0x2B1C)==88 and F.r32(S.gSaveCounter)==14
+      and metatileAt(DESK_X,DESK_Y)==0x287 and hasControl())
+    F.finish(); return
+  end
+  if mode=="buy" then
+    flag(0xDD8,false)
+    flag(0xDD9,false)
+    B.put(5001,999999998)
+  else
+    F.check("begins with both residential purchases and no secret base",residential() and F.r8(baseRecord())==0)
+  end
+  local userSlot = Base.setupUser(runScript)
+  if not F.check("prepare a compatible party member without Secret Power learned",userSlot~=nil) then F.finish(); return end
   F.w8(F.sb2() + S.SaveBlock2.currentRegion, REGION_HOENN)
   -- PW_SB_GENDER=1 plays May (her decorating sprite); PW_SB_TEXT=<0..3> sets the text speed.
   if os.getenv("PW_SB_GENDER") == "1" then F.w8(F.sb2() + S.SaveBlock2.playerGender, 1) end
   local speed = tonumber(os.getenv("PW_SB_TEXT") or "")
   if speed then F.w8(F.sb2() + S.SaveBlock2.optionsU16, (F.r8(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | speed) end
   F.w32(S.gCurrentRegion, REGION_HOENN)
-  runScript({ 0x7B, 0, 3, MOVE_SECRET_POWER & 0xFF, MOVE_SECRET_POWER >> 8, 0x02 })            -- setmonmove 0, 3
   runScript({ 0x44, ITEM_HUB_RETURN & 0xFF, ITEM_HUB_RETURN >> 8, 1, 0, 0x02 })                -- additem
+  runScript({ 0x4B, DECOR_TIRE, 0, 0x02 })
+  runScript({ 0x4B, DECOR_PICHU_DOLL, 0, 0x02 })
+  -- A separate Treecko Doll on the original Hoenn bedroom mat makes independence observable.
+  runScript({ 0x4B, 88, 0, 0x02 })
+  F.w8(F.sb1()+0x2B1C,88)
+  F.w8(F.sb1()+0x2B28,0x44)
+  local room = roomDecorations()
   runScript({ 0x4B, DECOR_SMALL_DESK, 0, 0x02 })                                                 -- adddecoration
   local fa = F.sb1() + S.SaveBlock1.flags + FLAG_SYS_POKEMON_GET // 8
   F.w8(fa, F.r8(fa) | (1 << (FLAG_SYS_POKEMON_GET % 8)))                                         -- the PARTY icon
   F.check("setup: one SMALL DESK in the PC", decorCount(0) == 1, "desks=" .. decorCount(0))
+  F.check("no Secret Power TM in the bag", F.itemCount(ITEM_TM_SECRET_POWER)==0)
+  local function dollPlaced()
+    local object = objByLocal(2)
+    return F.r8(baseRecord()+20)==DECOR_PICHU_DOLL and F.r8(baseRecord()+36)==0x34
+      and object and F.rs16(object+S.ObjectEvent.x)-7==3 and F.rs16(object+S.ObjectEvent.y)-7==4
+  end
 
   local red = BASES[1]
   if not F.check("red: reach the entrance", warpToCoords(red.group, red.map, red.ex, red.ey + 1, "red")) then F.finish(); return end
   F.face("Up")
-  F.check("red: SECRET POWER from the party menu starts the field move", partySecretPower("red_party"), where())
+  talkYes("cancel_creation",2)
+  F.check("declining the red cave after the animation leaves it unoccupied",
+    hasControl() and F.grp()==0 and F.mapn()==33 and F.r8(baseRecord())==0
+    and metatileAt(red.ex,red.ey)==layoutMetatileAt(red.ex,red.ey))
+  F.face("Up")
+  local originalMoves=moveData(userSlot)
+  F.check("red: SECRET POWER from the party menu starts the field move", partySecretPower("red_party",userSlot), where())
   local text = followScript("red")
   F.L("  red: " .. text)
   F.idle(60)
   F.shot("red_inside")
   F.check("red: Secret Power opens it", text:find(red.found) ~= nil, text)
+  F.check("the field ability keeps the user's moves and PP",moveData(userSlot)==originalMoves)
   local x, y = F.pos()
   F.check("red: land in the red cave base in front of its PC",
     F.grp() == SECRET_BASE_GROUP and F.mapn() == red.base and x == red.px and y == red.py, where())
@@ -389,14 +482,65 @@ F.run(function()
     closeMenus("red_pc")
   end
 
+  local contents = inventory()
   local before = layoutMetatileAt(DESK_X, DESK_Y)
-  placeDesk("red_desk")
+  placeDecoration("red_desk",0,0,2,true)
   local desk = metatileAt(DESK_X, DESK_Y)
   F.check("red: the SMALL DESK is drawn where it was placed", desk ~= before,
     string.format("metatile 0x%03X, layout 0x%03X", desk, before))
   F.check("red: control after decorating", awaitControl(600), where())
   F.step("Down"); F.step("Up")
   followerBeside("red after decorating")
+
+  followerTools.resources("red cave with desk")
+  F.check("placed desk blocks movement and neither inventory changes",
+    mapEntryAt(DESK_X,DESK_Y)&0xC00~=0 and F.leg(1,4) and not F.step("Down") and F.leg(1,3)
+    and inventory()==contents and roomDecorations()==room,where())
+  F.check("the original Tire ornament is placed using the PC",placeDecoration("red_tire",3,2,2)
+    and F.r8(baseRecord()+19)==DECOR_TIRE and F.r8(baseRecord()+35)==0x35)
+  F.check("Pichu Doll sits on the Tire as a decoration sprite",placeDecoration("red_pichu",6,2,1) and dollPlaced())
+  F.shot("desk_and_doll")
+  followerTools.resources("red cave with furniture and doll")
+  if mode=="buy" then
+    local occupied, decorations = F.r8(baseRecord()), decorRecord()
+    local function purchase(selection)
+      F.face("Up")
+      if not B.await(B.main,"A",1200) then return false end
+      F.idle(24)
+      for row=0,F.r8(S.sMenu+S.Menu.maxCursorPos) do
+        if F.r8(S.sLilycoveSSTidalSelections+row)==selection then
+          return B.choose(row) and B.await(function()return taskUp(S.Task_HandleYesNoInput)end,"A")
+            and (function() F.idle(12); return B.choose(0) and B.await(B.unlocked,"A") end)()
+        end
+      end
+      return false
+    end
+    local function retainsBase()
+      return F.r8(baseRecord())==occupied and decorRecord()==decorations
+        and inventory()==contents and roomDecorations()==room
+    end
+    if F.check("reach the public harbor with an established decorated base",Base.warp(13,10,8,11) and retainsBase()) then
+      F.check("buy the island through the clerk and keep the base and decorations",
+        purchase(7) and flag(0xDD8) and not flag(0xDD9) and B.amounts(5001,949999998) and retainsBase())
+      F.check("build the chalet through the clerk and keep the base and decorations",
+        purchase(8) and residential() and retainsBase())
+      F.shot("purchase_with_base")
+      if F.check("travel back to the existing red entrance",Base.warp(0,33,47,15)) then
+        F.face("Up")
+        talkYes("return_after_purchase")
+        F.check("the installed desk survives both purchases and reentry",F.grp()==25 and F.mapn()==0
+          and metatileAt(DESK_X,DESK_Y)==desk and residential() and retainsBase())
+      end
+    end
+    F.finish(); return
+  end
+
+  F.check("Put Away returns the placed desk to the inventory",removeDesk()
+    and inventory()==contents and metatileAt(DESK_X,DESK_Y)==before
+    and dollPlaced())
+  F.check("the same desk can be reused after Put Away",placeDecoration("red_reuse",0,0,2)
+    and metatileAt(DESK_X,DESK_Y)==desk and inventory()==contents)
+
 
   local sx, sy = F.pos()
   F.check("red: save inside the base", driveSave() == "done")
@@ -409,8 +553,10 @@ F.run(function()
     F.grp() == SECRET_BASE_GROUP and F.mapn() == red.base and cx == sx and cy == sy, where())
   F.check("red: the desk is drawn after Continue", metatileAt(DESK_X, DESK_Y) == desk,
     string.format("metatile 0x%03X want 0x%03X", metatileAt(DESK_X, DESK_Y), desk))
+  F.check("red: Continue restores the Pichu Doll sprite",dollPlaced())
   F.check("red: control after Continue", awaitControl(600), where())
   F.shot("red_continued")
+  if mode=="decorated" then F.finish(); return end
   F.check("red: the player can walk after Continue", F.step("Down") and F.step("Up"), where())
   followerBeside("red after Continue")
   if walkOut(red, "red_after_continue") then
@@ -426,6 +572,7 @@ F.run(function()
   end
 
   F.check("red: the HUB PASS is in the bag", F.itemCount(ITEM_HUB_RETURN) == 1)
+  prepareInternational()
   F.w16(F.sb1() + S.SaveBlock1.registeredItem, ITEM_HUB_RETURN)
   F.press("Select", 2); F.idle(90)
   F.shot("red_hubpass_select")
@@ -435,7 +582,43 @@ F.run(function()
     if i % 10 == 0 then F.press("B", 2) else F.idle(4) end
   end
   F.check("red: the HUB PASS leaves the base for the hub", F.grp() == HUB, where())
-  F.check("red: control in the hub", awaitControl(900), where())
+  F.check("red: control in the hub", F.grp()==HUB and awaitControl(900), where())
+
+  local savedBase, placed = F.r8(baseRecord()), decorRecord()
+  local team, boxes = roster(), bytes(F.r32(S.gPokemonStoragePtr),34144)
+  local followerSlot = F.r8(F.sb2()+S.SaveBlock2.followerSlot)
+  local function rooted()
+    return residential() and F.r8(baseRecord())==savedBase and decorRecord()==placed
+      and inventory()==contents and roomDecorations()==room and roster()==team
+      and bytes(F.r32(S.gPokemonStoragePtr),34144)==boxes and F.r8(F.sb2()+S.SaveBlock2.followerSlot)==followerSlot
+  end
+  local function toHub()
+    F.w16(F.sb1()+S.SaveBlock1.registeredItem,ITEM_HUB_RETURN)
+    B.tap("Select",90)
+    return yesNo(0,"regional_hubpass") and B.await(function()return F.grp()==HUB and B.unlocked()end,"A",1600)
+  end
+  local function gate(x,region)
+    if not F.route({{16,4},{x,4},{x,3}},"travel_gate") then return false end
+    F.face("Up")
+    if not B.await(scriptMenuUp,"A",900) then return false end
+    F.idle(18)
+    if not B.choose(0) then return false end
+    local ready=function()return F.grp()~=HUB and B.unlocked()end
+    for _=1,100 do
+      if ready() then break end
+      if scriptMenuUp() then F.idle(12); B.choose(0) else B.tap("A",20) end
+    end
+    F.shot("gate_"..region)
+    F.L("regional arrival: "..where()..", region="..F.r8(S.gCurrentRegion))
+    return ready() and F.r8(S.gCurrentRegion)==region
+  end
+  if F.check("real international gate reaches Johto with the decorated base intact",gate(16,2) and rooted()) then
+    F.check("Hub Pass from Johto preserves the decorated base",toHub() and rooted())
+    if F.check("real international gate reaches Kanto with the decorated base intact",gate(11,1) and rooted()) then
+      F.check("Hub Pass from Kanto preserves the decorated base",toHub() and rooted())
+      F.check("real Hoenn gate returns with the base and both properties",gate(21,3) and rooted())
+    end
+  end
 
   if F.check("red: back on Route 118", warpToCoords(red.group, red.map, red.ex, red.ey + 1, "red_back")) then
     onlyMineOpen("Route 118 with the base", { red.ex, red.ey })
@@ -451,7 +634,16 @@ F.run(function()
 
   for i = 2, 3 do
     local sp = BASES[i]
-    local t = enterBase(sp, sp.tag)
+    if i==2 then
+      local occupied, placed = F.r8(baseRecord()), decorRecord()
+      F.check("approach a new location without moving the base",Base.warp(sp.group,sp.map,sp.ex,sp.ey+1))
+      F.face("Up")
+      talkYes("cancel_move",2)
+      F.check("declining the move keeps the prior base and its furnishings",
+        hasControl() and F.r8(baseRecord())==occupied and decorRecord()==placed and residential()
+        and metatileAt(sp.ex,sp.ey)==layoutMetatileAt(sp.ex,sp.ey))
+    end
+    local t = enterBase(sp, sp.tag,userSlot)
     if not t then break end
     F.shot(sp.tag .. "_inside")
     F.check(sp.tag .. ": Secret Power opens it", t:find(sp.found) ~= nil, t)
@@ -465,6 +657,7 @@ F.run(function()
       F.check(sp.tag .. ": the PC still offers three rows", rows == 3, "rows=" .. rows)
       closeMenus(sp.tag .. "_pc")
     end
+    if i==2 then F.check("save the moved base in the next generation",driveSave()=="done") end
     F.step("Down"); F.step("Up")
     followerBeside(sp.tag .. " inside after a step")
     if walkOut(sp, sp.tag .. "_out") then
@@ -501,6 +694,8 @@ F.run(function()
     end
   end
 
+  F.check("packing up preserves the chalet, both balances and decoration inventories",
+    residential() and F.r8(baseRecord())==0 and inventory()==contents and roomDecorations()==room)
   F.check("no crash", not F.crashScreen())
   F.finish()
 end)
