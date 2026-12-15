@@ -12,6 +12,7 @@
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fieldmap.h"
+#include "private_garden.h"
 #include "field_control_avatar.h"
 #include "field_message_box.h"
 #include "field_move.h"
@@ -425,6 +426,9 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
         if (objectEventId == OBJECT_EVENTS_COUNT || gObjectEvents[objectEventId].localId == LOCALID_PLAYER)
             return NULL;
     }
+
+    if (PrivateGarden_IsResident(&gObjectEvents[objectEventId]))
+        return NULL;
 
     gSelectedObjectEvent = objectEventId;
     gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;

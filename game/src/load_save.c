@@ -20,6 +20,7 @@
 #include "gba/flash_internal.h"
 #include "decoration_inventory.h"
 #include "event_object_movement.h"
+#include "private_garden.h"
 #include "agb_flash.h"
 #include "event_data.h"
 #include "constants/event_objects.h"
@@ -367,6 +368,11 @@ void SaveObjectEvents(void)
 
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
+        if (PrivateGarden_IsResident(&gObjectEvents[i]))
+        {
+            memset(&gSaveBlock1Ptr->objectEvents[i], 0, sizeof(gSaveBlock1Ptr->objectEvents[i]));
+            continue;
+        }
         gSaveBlock1Ptr->objectEvents[i] = gObjectEvents[i];
         // Swap graphicsId bytes when saving and loading
         // This keeps compatibility with vanilla,

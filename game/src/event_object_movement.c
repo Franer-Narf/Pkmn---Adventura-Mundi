@@ -33,6 +33,7 @@
 #include "palette_swap.h"
 #include "party_menu.h"
 #include "pokemon.h"
+#include "private_garden.h"
 #include "pokeball.h"
 #include "random.h"
 #include "region_map.h"
@@ -1918,9 +1919,18 @@ static u8 TrySetupObjectEventSprite(const struct ObjectEventTemplate *objectEven
     }
 
     sprite = &gSprites[spriteId];
-    // Use palette from species palette table
+    // Use palette from species palette table.
     if (spriteTemplate->paletteTag == OBJ_EVENT_PAL_TAG_DYNAMIC)
-        sprite->oam.paletteNum = LoadDynamicFollowerPalette(OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+    {
+        u32 paletteNum = LoadDynamicFollowerPalette(OW_SPECIES(objectEvent), OW_SHINY(objectEvent), OW_FEMALE(objectEvent));
+        if (paletteNum >= 16 && PrivateGarden_IsResident(objectEvent))
+        {
+            DestroySprite(sprite);
+            objectEvent->active = FALSE;
+            return OBJECT_EVENTS_COUNT;
+        }
+        sprite->oam.paletteNum = paletteNum;
+    }
     if (OW_GFX_COMPRESS && sprite->usingSheet)
         sprite->sheetSpan = GetSpanPerImage(sprite->oam.shape, sprite->oam.size);
     GetMapCoordsFromSpritePos(objectEvent->currentCoords.x + cameraX, objectEvent->currentCoords.y + cameraY, &sprite->x, &sprite->y);
@@ -2539,16 +2549,16 @@ static u32 LoadDynamicFollowerPalette(enum Species species, bool32 shiny, bool32
         // Note that the shiny palette tag is `species + SPECIES_SHINY_TAG`, which must be increased with more Pokémon
         // so that palette tags do not overlap
         const u16 *palette = GetMonSpritePalFromSpecies(species, shiny, female); //ETODO
-        // palette already loaded
-        if ((paletteNum = IndexOfSpritePaletteTag(species)) < 16)
+        // A garden can show normal and shiny copies of the same substitute.
+        // Keep their fallback palettes distinct without changing other maps.
+        u16 palTag = (PrivateGarden_IsCurrentMap())
+            ? GetGraphicsIdForMon(species, shiny, female) : species;
+        if ((paletteNum = IndexOfSpritePaletteTag(palTag)) < 16)
             return paletteNum;
-        // Use matching front sprite's normal/shiny palettes
-        // Load compressed palette
-        LoadSpritePaletteWithTag(palette, species);
-        paletteNum = IndexOfSpritePaletteTag(species); // Tag is always present
+        paletteNum = LoadSpritePaletteWithTag(palette, palTag);
     }
 
-    if (gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL) // don't want to weather blend in fog
+    if (paletteNum < 16 && gWeatherPtr->currWeather != WEATHER_FOG_HORIZONTAL)
         UpdateSpritePaletteWithWeather(paletteNum, FALSE);
     return paletteNum;
 }
@@ -2654,7 +2664,8 @@ static bool8 GetMonInfo(struct Pokemon *mon, u32 *species, bool32 *shiny, bool32
         *species = GetUnownSpecies(mon);
         break;
     default:
-        *species = GetOverworldWeatherSpecies(*species);
+        if (!PrivateGarden_IsCurrentMap())
+            *species = GetOverworldWeatherSpecies(*species);
         break;
     }
     return TRUE;
@@ -2779,6 +2790,13 @@ void UpdateFollowingPokemon(void)
     u32 species;
     bool32 shiny;
     bool32 female;
+    if (PrivateGarden_IsCurrentMap())
+    {
+        RemoveFollowingPokemon();
+        PrivateGarden_UpdateResidents();
+        return;
+    }
+
     // Don't spawn follower if:
     // 1. GetFollowerInfo returns FALSE
     // 2. Map is indoors and gfx is larger than 32x32
@@ -3448,7 +3466,7 @@ void RemoveObjectEventsOutsideView(void)
                 continue;
             if (objectEvent->localId == OBJ_EVENT_ID_NPC_FOLLOWER || objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
                 continue;
-            if (IsOWEDespawnExempt(objectEvent))
+            if (PrivateGarden_IsResident(objectEvent) || IsOWEDespawnExempt(objectEvent))
                 continue;
 
             RemoveObjectEventIfOutsideView(objectEvent);
@@ -3479,10 +3497,17 @@ static void RemoveObjectEventIfOutsideView(struct ObjectEvent *objectEvent)
 void SpawnObjectEventsOnReturnToField(s16 x, s16 y)
 {
     u32 i;
+    bool32 inPrivateGarden = PrivateGarden_IsCurrentMap();
 
     ClearPlayerAvatarInfo();
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
+        // Screen graphics have just been reset. Rebuild garden objects from
+        // the current party after restoring the player, as on a fresh entrance.
+        // A 7.1 save in the garden can still contain the ordinary follower.
+        if (PrivateGarden_IsResident(&gObjectEvents[i])
+         || (inPrivateGarden && gObjectEvents[i].localId == OBJ_EVENT_ID_FOLLOWER))
+            gObjectEvents[i].active = FALSE;
         if (gObjectEvents[i].active)
             SpawnObjectEventOnReturnToField(i, x, y);
     }
@@ -4424,7 +4449,7 @@ bool8 MovementType_Wander_Step3(struct ObjectEvent *objectEvent, struct Sprite *
         sprite->sTypeFuncId = 4;
         return TRUE;
     }
-    else if (OW_MON_WANDER_WALK == TRUE && IS_OW_MON_OBJ(objectEvent))
+    else if (OW_MON_WANDER_WALK == TRUE && IS_OW_MON_OBJ(objectEvent) && !PrivateGarden_IsResident(objectEvent))
     {
         UpdateMonMoveInPlace(objectEvent, sprite);
     }
@@ -7088,6 +7113,12 @@ static bool8 IsCoordOutsideObjectEventMovementRange(struct ObjectEvent *objectEv
     s16 right;
     s16 top;
     s16 bottom;
+
+    if (PrivateGarden_IsResident(objectEvent))
+        return x < MAP_OFFSET + PRIVATE_GARDEN_MEADOW_LEFT
+            || x > MAP_OFFSET + PRIVATE_GARDEN_MEADOW_RIGHT
+            || y < MAP_OFFSET + PRIVATE_GARDEN_MEADOW_TOP
+            || y > MAP_OFFSET + PRIVATE_GARDEN_MEADOW_BOTTOM;
 
     if (objectEvent->range.rangeX != 0)
     {
