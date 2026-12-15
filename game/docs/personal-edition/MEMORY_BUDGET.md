@@ -1,3 +1,7 @@
+## 7.2 — seis Pokémon en la parcela
+
+El candidato enlaza 23.176.588 B de ROM (+1.008 B), 239.484 B de EWRAM y 28.204 B de IWRAM. Guardado sin incremento. Se usa una ranura ObjectEvent por Pokémon, con siete junto al jugador. La muestra más exigente de las cuatro tabuladas es el menú con seis Pokémon de 64 × 64, con 870/1.024 tiles OBJ y 9/16 paletas OBJ. [Mediciones y presupuesto para cultivos](PHASE7_2.md#recursos)
+
 ## 7.1 — altura y accesos
 
 ROM enlazada 23.175.484 B (+496 B frente a la revisión anterior). EWRAM 239.484 B, IWRAM 28.204 B y guardado sin variación. Rustboro usa 500 metatiles y 81 posiciones gráficas adicionales respecto a 6.9. [Detalle](PHASE7_1.md#altura-de-la-fachada-y-acceso-a-los-bancales)

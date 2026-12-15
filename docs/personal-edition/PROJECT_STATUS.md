@@ -1,3 +1,7 @@
+## 7.2 — equipo activo en la parcela, candidato para revisión
+
+El checkpoint local `adventura-7.2-pokemon-parcela-WIP` representa hasta seis Pokémon no huevo, con movimiento autónomo en la pradera. El acompañante ordinario se suspende allí y vuelve al chalet con su selección previa. Las pruebas incluyen seis sprites de 64 × 64 con lluvia y de noche, cambios por PC, eclosión, evolución y recuperación de guardado. La revisión de comportamiento de RF-24 y V32-06 sigue pendiente de aprobación. [Detalle y reproducción](PHASE7_2.md)
+
 ## 7.1 — parcela trasera aprobada y cerrada
 
 Aprobación visual expresa del 2026-12-14 para `acbbd6ad`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.2–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)

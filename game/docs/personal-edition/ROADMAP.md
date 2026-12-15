@@ -1,3 +1,7 @@
+## Fase 7 — 7.2 en revisión de comportamiento
+
+El candidato de 7.2 acredita la representación temporal del equipo activo, el movimiento de hasta seis Pokémon y la restauración del acompañante. El cierre de este alcance de RF-24 y V32-06 espera aprobación. Las interacciones individuales siguen en 7.3 y el cultivo en 7.4. [Candidato y validación](PHASE7_2.md)
+
 ## Fase 7 — 7.1 cerrada en alcance dirigido
 
 `adventura-7.1-stable` identifica la parcela aprobada de 20 × 16, conectada por la puerta norte del chalet, con patio, 28 posiciones de cultivo y pozo ornamental. D-04 se resuelve en dimensiones, distribución y conexión. 7.2–7.9 quedan pendientes. [Cierre de 7.1](PHASE7_1.md#cierre-estable)
