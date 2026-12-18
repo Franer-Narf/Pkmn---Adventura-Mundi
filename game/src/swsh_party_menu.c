@@ -7471,9 +7471,69 @@ static const u8 sText_EvIvChangerTotal[] = _("TOTAL");
 static const u8 sText_EvIvChangerSlash510[] = _("/510");
 static const u8 sText_EvIvChangerPageEvs[] = _("EVs {R_BUTTON}/{START_BUTTON}IVs");
 static const u8 sText_EvIvChangerPageIvs[] = _("IVs {R_BUTTON}/{START_BUTTON}EVs");
+static const u8 sText_ChaletEvLimit[] = _("EV 0-252 {R_BUTTON}");
+static const u8 sText_ChaletIvLimit[] = _("IV 0-31 {R_BUTTON}");
+static const u8 sText_ChaletCurrent[] = _("NOW");
+static const u8 sText_ChaletTarget[] = _("SET");
+static const u8 sText_ChaletEvControls[] = _("{A_BUTTON}OK {B_BUTTON}X SEL:85");
+static const u8 sText_ChaletIvControls[] = _("{A_BUTTON}OK {B_BUTTON}CANCEL");
 
 #define tEvCursor  data[0]
 #define tEvPage    data[1] // 0 = EVs, 1 = IVs
+#define tEvChalet  data[2]
+#define EV_IV_DRAFT_START 3
+
+STATIC_ASSERT(EV_IV_DRAFT_START + 2 * NUM_STATS <= ARRAY_COUNT(((struct Task *)0)->data), EvIvDraftFitsTask);
+
+static s16 *EvIvDraft(u8 taskId, bool32 ivPage)
+{
+    return &gTasks[taskId].data[EV_IV_DRAFT_START + (ivPage ? NUM_STATS : 0)];
+}
+
+static u16 EvIvDraftTotal(const s16 *evs)
+{
+    u16 total = 0;
+    for (u32 i = 0; i < NUM_STATS; i++)
+        total += evs[i];
+    return total;
+}
+
+static void PrintChaletEvIvValue(u8 windowId, u16 value, u8 x, u8 y)
+{
+    u8 text[4];
+    ConvertIntToDecimalStringN(text, value, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, text, x, y, TEXT_SKIP_DRAW, NULL);
+}
+
+static void PrintChaletEvIvStats(u8 taskId, u8 windowId, struct Pokemon *mon)
+{
+    bool32 ivPage = gTasks[taskId].tEvPage;
+    const u8 *fields = ivPage ? sEvIvChangerIvMonData : sEvIvChangerEvMonData;
+    const s16 *draft = EvIvDraft(taskId, ivPage);
+
+    AddTextPrinterParameterized(windowId, FONT_SMALL, ivPage ? sText_ChaletIvLimit : sText_ChaletEvLimit, 4, 0, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, sText_ChaletCurrent, 40, 10, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, sText_ChaletTarget, 61, 10, TEXT_SKIP_DRAW, NULL);
+    for (u32 i = 0; i < NUM_STATS; i++)
+    {
+        u8 y = 21 + i * 10;
+
+        if (i == gTasks[taskId].tEvCursor)
+            AddTextPrinterParameterized(windowId, FONT_SMALL, gText_SelectorArrow2, 0, y, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_SMALL, sEvIvChangerStatNames[i], 8, y, TEXT_SKIP_DRAW, NULL);
+        PrintChaletEvIvValue(windowId, GetMonData(mon, fields[i]), 40, y);
+        PrintChaletEvIvValue(windowId, draft[i], 61, y);
+    }
+    if (!ivPage)
+    {
+        u8 text[10];
+        ConvertIntToDecimalStringN(text, EvIvDraftTotal(draft), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringAppend(text, sText_EvIvChangerSlash510);
+        AddTextPrinterParameterized(windowId, FONT_SMALL, sText_EvIvChangerTotal, 8, 82, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 42, 82, TEXT_SKIP_DRAW, NULL);
+    }
+    AddTextPrinterParameterized(windowId, FONT_SMALL, ivPage ? sText_ChaletIvControls : sText_ChaletEvControls, 3, 93, TEXT_SKIP_DRAW, NULL);
+}
 
 static u16 EvIvChangerTotalEvs(struct Pokemon *mon)
 {
@@ -7495,6 +7555,13 @@ static void EvIvChangerPrintStats(u8 taskId)
     u8 text[16];
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(TEXT_COLOR_WHITE)); // fill 0 is transparent - the mon artwork bled through
+    if (gTasks[taskId].tEvChalet)
+    {
+        PrintChaletEvIvStats(taskId, windowId, mon);
+        CopyWindowToVram(windowId, COPYWIN_GFX);
+        ScheduleBgCopyTilemapToVram(0);
+        return;
+    }
     AddTextPrinterParameterized(windowId, FONT_NORMAL, ivPage ? sText_EvIvChangerPageIvs : sText_EvIvChangerPageEvs, 9, 1, TEXT_SKIP_DRAW, NULL);
     for (i = 0; i < NUM_STATS; i++)
     {
@@ -7582,9 +7649,78 @@ static void EvIvChangerAdjust(u8 taskId, bool8 increase)
     EvIvChangerPrintStats(taskId);
 }
 
+static void AdjustChaletEvIvDraft(u8 taskId, bool32 increase)
+{
+    bool32 ivPage = gTasks[taskId].tEvPage;
+    s16 *draft = EvIvDraft(taskId, ivPage);
+    s16 *value = &draft[gTasks[taskId].tEvCursor];
+    s32 step = JOY_NEW(DPAD_LEFT | DPAD_RIGHT) ? 1 : 10;
+    s32 change;
+
+    if (increase)
+    {
+        s32 room = (ivPage ? MAX_PER_STAT_IVS : MAX_PER_STAT_EVS) - *value;
+        if (!ivPage)
+            room = min(room, MAX_TOTAL_EVS - EvIvDraftTotal(draft));
+        change = min(step, max(0, room));
+    }
+    else
+    {
+        change = -min(step, *value);
+    }
+
+    if (change == 0)
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    *value += change;
+    PlaySE(SE_SELECT);
+    EvIvChangerPrintStats(taskId);
+}
+
+static bool32 ApplyChaletEvIvDraft(u8 taskId, struct Pokemon *mon)
+{
+    const s16 *evs = EvIvDraft(taskId, FALSE);
+    const s16 *ivs = EvIvDraft(taskId, TRUE);
+    bool32 changed = FALSE;
+    u16 hp = GetMonData(mon, MON_DATA_HP);
+
+    if (EvIvDraftTotal(evs) > MAX_TOTAL_EVS)
+        return FALSE;
+    for (u32 i = 0; i < NUM_STATS; i++)
+        if (evs[i] < 0 || evs[i] > MAX_PER_STAT_EVS || ivs[i] < 0 || ivs[i] > MAX_PER_STAT_IVS)
+            return FALSE;
+
+    for (u32 i = 0; i < NUM_STATS; i++)
+    {
+        u8 ev = evs[i];
+        u8 iv = ivs[i];
+        if (ev != GetMonData(mon, sEvIvChangerEvMonData[i]))
+        {
+            SetMonData(mon, sEvIvChangerEvMonData[i], &ev);
+            changed = TRUE;
+        }
+        if (iv != GetMonData(mon, sEvIvChangerIvMonData[i]))
+        {
+            SetMonData(mon, sEvIvChangerIvMonData[i], &iv);
+            changed = TRUE;
+        }
+    }
+    if (changed)
+    {
+        CalculateMonStats(mon);
+        // The level-up routine can grant HP when max HP rises. Editing grants none.
+        hp = min(hp, GetMonData(mon, MON_DATA_MAX_HP));
+        SetMonData(mon, MON_DATA_HP, &hp);
+    }
+    return TRUE;
+}
+
 static void Task_EvIvChangerHandleInput(u8 taskId)
 {
     u8 cursor = gTasks[taskId].tEvCursor;
+    bool32 chalet = gTasks[taskId].tEvChalet;
 
     if (JOY_NEW(DPAD_UP))
     {
@@ -7608,26 +7744,46 @@ static void Task_EvIvChangerHandleInput(u8 taskId)
     }
     else if (JOY_REPEAT(DPAD_RIGHT))
     {
-        EvIvChangerAdjust(taskId, TRUE);
+        if (chalet)
+            AdjustChaletEvIvDraft(taskId, TRUE);
+        else
+            EvIvChangerAdjust(taskId, TRUE);
     }
     else if (JOY_REPEAT(DPAD_LEFT))
     {
-        EvIvChangerAdjust(taskId, FALSE);
+        if (chalet)
+            AdjustChaletEvIvDraft(taskId, FALSE);
+        else
+            EvIvChangerAdjust(taskId, FALSE);
+    }
+    else if (chalet && !gTasks[taskId].tEvPage && JOY_NEW(SELECT_BUTTON))
+    {
+        s16 *evs = EvIvDraft(taskId, FALSE);
+
+        for (u32 i = 0; i < NUM_STATS; i++)
+            evs[i] = MAX_TOTAL_EVS / NUM_STATS + (i < MAX_TOTAL_EVS % NUM_STATS);
+        PlaySE(SE_SELECT);
+        EvIvChangerPrintStats(taskId);
     }
     else if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
     {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+        if (chalet && JOY_NEW(A_BUTTON) && !JOY_NEW(B_BUTTON) && !ApplyChaletEvIvDraft(taskId, mon))
+        {
+            PlaySE(SE_FAILURE);
+            return;
+        }
         PlaySE(SE_SELECT);
-        ClearWindowTilemap(sPartyMenuInternal->windowId[0]);
-        PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
         // HP EV/IV edits change max HP - redraw the party slot so it isn't stale.
-        UpdateMonDisplayInfoAfterRareCandy(gPartyMenu.slotId, &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId]);
+        UpdateMonDisplayInfoAfterRareCandy(gPartyMenu.slotId, mon);
         ReturnToUseOnWhichMon(taskId);
     }
 }
 
-void ItemUseCB_EvIvChanger(u8 taskId, TaskFunc task)
+static void StartEvIvChanger(u8 taskId, TaskFunc task, bool32 chalet)
 {
-    if (GetMonData(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], MON_DATA_IS_EGG))
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    if (GetMonData(mon, MON_DATA_IS_EGG))
     {
         gPartyMenuUseExitCallback = FALSE;
         PlaySE(SE_SELECT);
@@ -7641,12 +7797,52 @@ void ItemUseCB_EvIvChanger(u8 taskId, TaskFunc task)
     DrawStdFrameWithCustomTileAndPalette(sPartyMenuInternal->windowId[0], FALSE, 0x63, 13);
     gTasks[taskId].tEvCursor = 0;
     gTasks[taskId].tEvPage = 0;
+    gTasks[taskId].tEvChalet = chalet;
+    if (chalet)
+    {
+        s16 *evs = EvIvDraft(taskId, FALSE);
+        s16 *ivs = EvIvDraft(taskId, TRUE);
+        for (u32 i = 0; i < NUM_STATS; i++)
+        {
+            evs[i] = GetMonData(mon, sEvIvChangerEvMonData[i]);
+            ivs[i] = GetMonData(mon, sEvIvChangerIvMonData[i]);
+        }
+    }
     EvIvChangerPrintStats(taskId);
     gTasks[taskId].func = Task_EvIvChangerHandleInput;
 }
 
+void ItemUseCB_EvIvChanger(u8 taskId, TaskFunc task)
+{
+    StartEvIvChanger(taskId, task, FALSE);
+}
+
+static void SelectChaletEvIvMon(u8 taskId, TaskFunc task)
+{
+    StartEvIvChanger(taskId, task, TRUE);
+}
+
+static void Task_OpenChaletEvIvChanger(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+    CleanupOverworldWindowsAndTilemaps();
+    gItemUseCB = SelectChaletEvIvMon;
+    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_USE_ITEM, FALSE,
+        PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, CB2_ReturnToFieldContinueScript);
+    DestroyTask(taskId);
+}
+
+void OpenChaletEvIvChanger(struct ScriptContext *ctx)
+{
+    FadeScreen(FADE_TO_BLACK, 0);
+    CreateTask(Task_OpenChaletEvIvChanger, 10);
+}
+
 #undef tEvCursor
 #undef tEvPage
+#undef tEvChalet
+#undef EV_IV_DRAFT_START
 
 void ItemUseCB_PPUp(u8 taskId, TaskFunc task)
 {

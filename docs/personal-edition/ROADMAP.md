@@ -1,6 +1,10 @@
+## Fase 7 — 7.5 cerrada en alcance dirigido
+
+RF-27 queda acreditado para la consola gratuita del dormitorio. La edición respeta V32-07 y la sustitución del entrenamiento temporal de D-08. 7.6 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_5.md)
+
 ## Fase 7 — 7.4 cerrada en alcance dirigido
 
-RF-25 queda acreditado para las 28 posiciones de cultivo, su persistencia y el uso del reloj de la Fase 2. D-06 se resuelve con las fórmulas originales de Gen 3. 7.5 sigue pendiente de autorización para comenzar. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
+RF-25 queda acreditado para las 28 posiciones de cultivo, su persistencia y el uso del reloj de la Fase 2. D-06 se resuelve con las fórmulas originales de Gen 3. La consola doméstica se acredita en 7.5. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
 
 ## Fase 7 — 7.3 cerrada en alcance dirigido
 

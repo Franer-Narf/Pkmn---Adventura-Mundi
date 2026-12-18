@@ -1,6 +1,10 @@
+## 7.5 — consola doméstica de IV y EV estable
+
+`adventura-7.5-stable` cierra la edición doméstica por ranura. La consola reutiliza EV/IV Changer con vista previa y controles de confirmación, cancelación y reparto opcional. 7.6 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_5.md)
+
 ## 7.4 — cultivo de bayas aprobado y cerrado
 
-`adventura-7.4-stable` identifica el candidato aprobado `79fc5d74`. Las 28 posiciones de cultivo quedan acreditadas para RF-25 y D-06. El cierre documental reutiliza la compilación validada y las comprobaciones de mGBA. 7.5 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
+`adventura-7.4-stable` identifica el candidato aprobado `79fc5d74`. Las 28 posiciones de cultivo quedan acreditadas para RF-25 y D-06. El cierre documental reutiliza la compilación validada y las comprobaciones de mGBA. La consola doméstica se acredita en 7.5. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
 
 ## 7.3 — interacciones individuales aprobadas y cerradas
 

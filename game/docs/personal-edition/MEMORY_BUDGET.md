@@ -1,3 +1,7 @@
+## 7.5 — presupuesto de la consola de IV y EV
+
+ROM +1.452 B sobre 7.4. EWRAM, IWRAM y guardado conservan sus tamaños. Se reutiliza la ventana existente, con 45.132 B de heap observados tanto en la consola como en el editor portátil. [Cierre y evidencias](PHASE7_5.md)
+
 ## 7.4 — cultivos en capas de fondo
 
 El huerto reserva localmente 1.280 B de tiles BG y 32 B de paleta BG. Consume cero objetos, sprites, memoria OBJ o tareas. La ROM enlazada mide 23.181.332 B (+4.320 B sobre 7.3). EWRAM, IWRAM y los tamaños de guardado se conservan. [Mediciones bajo lluvia y con seis Pokémon](PHASE7_4.md#gráficos-y-recursos)

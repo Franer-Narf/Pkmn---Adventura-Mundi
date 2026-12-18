@@ -1,3 +1,7 @@
+## 7.5 — consola doméstica de IV y EV
+
+El mueble del dormitorio abre el editor del equipo activo. La interfaz muestra valores y objetivos y permite aplicar, cancelar o preparar un reparto de 85 EV por estadística. [Cierre y evidencias](PHASE7_5.md)
+
 ## 7.4 — jardín y cultivo de bayas estable
 
 `adventura-7.4-stable` identifica el candidato `79fc5d74`, aprobado el 2026-12-18. Se habilitan 28 cultivos independientes, riego con la Regadera Wailmer y cosecha madura persistente, con guardado v16/AMND del mismo tamaño. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
