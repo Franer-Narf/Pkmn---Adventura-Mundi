@@ -1,3 +1,7 @@
+## 7.3 — aprobación visual y funcional de las interacciones
+
+La aprobación expresa de `5275a62a` cierra las interacciones individuales del equipo en la parcela. Para respetar las colisiones, las reacciones que recorrerían una casilla vecina se ejecutan en el sitio. El crédito de regalo se comparte con el acompañante según las reglas de 5.8. [Registro del cierre](PHASE7_3.md#cierre-estable)
+
 ## 7.2 — aprobación de la representación y el movimiento
 
 La aprobación expresa de `88883a9a` acepta el solapamiento visual ocasional de los Pokémon grandes con las garantías de movimiento y colisión verificadas en la pradera. El alcance aprobado de RF-24 y V32-06 corresponde al equipo activo visible en 7.2. Las interacciones individuales siguen en 7.3. [Registro del cierre](PHASE7_2.md#cierre-estable)

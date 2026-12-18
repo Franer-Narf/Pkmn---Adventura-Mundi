@@ -1,3 +1,7 @@
+## 7.3 — trazabilidad de la interacción individual
+
+El cierre dirigido de RF-24 y V32-06 acredita la selección por casilla y ranura del equipo activo, los iconos y las animaciones del ejemplar seleccionado y la reanudación del paseo. Los casos de 7.3 confirman las tres franjas de amistad y la única oportunidad de regalo compartida entre la parcela y el acompañante. [Matriz de requisitos y evidencia](PHASE7_3.md#interacción-y-trazabilidad)
+
 ## 7.2 — trazabilidad de RF-24 y V32-06
 
 Quedan acreditados la representación exclusiva del equipo activo, el vínculo de cada objeto temporal con su ranura, el movimiento con colisiones y la restauración del acompañante. Los casos con seis sprites grandes, cambios del equipo y recuperación del guardado forman parte de las 97/97 comprobaciones del candidato aprobado. [Matriz de requisitos y evidencia](PHASE7_2.md#cierre-estable)

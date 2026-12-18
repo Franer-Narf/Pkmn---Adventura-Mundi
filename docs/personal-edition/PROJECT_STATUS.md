@@ -1,6 +1,6 @@
-## 7.3 — interacciones individuales en revisión
+## 7.3 — interacciones individuales aprobadas y cerradas
 
-El checkpoint local `adventura-7.3-interacciones-parcela-WIP` activa la interacción con A por casilla y ranura del equipo, usando las reacciones del acompañante y una sola oportunidad de regalo cada 128 pasos. Pasaron 180/180 comprobaciones de mGBA. La publicación estable espera aprobación expresa. [Implementación, validación y hashes](PHASE7_3.md)
+`adventura-7.3-stable` cierra la interacción individual con A y la oportunidad compartida de regalo cada 128 pasos. La aprobación visual y funcional del 2026-12-18 corresponde a `5275a62a`. Se reutilizan las 180/180 comprobaciones de mGBA de la compilación validada. El cultivo de 7.4 queda pendiente de autorización expresa. [Cierre, resultados y hashes](PHASE7_3.md#cierre-estable)
 
 ## 7.2 — equipo activo en la parcela, aprobado y cerrado
 
@@ -8,7 +8,7 @@ El checkpoint local `adventura-7.3-interacciones-parcela-WIP` activa la interacc
 
 ## 7.1 — parcela trasera aprobada y cerrada
 
-Aprobación visual expresa del 2026-12-14 para `acbbd6ad`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.3–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)
+Aprobación visual expresa del 2026-12-14 para `acbbd6ad`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.4–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)
 
 ## Historial de candidatos de 7.1
 

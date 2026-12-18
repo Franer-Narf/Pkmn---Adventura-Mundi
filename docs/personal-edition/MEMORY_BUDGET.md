@@ -1,6 +1,6 @@
 ## 7.3 — interacciones con seis Pokémon
 
-El candidato enlaza 23.177.012 B de ROM (+424 B), 239.484 B de EWRAM y 28.204 B de IWRAM. SaveBlock2 conserva 3.892 B. Con seis Pokémon de 64 × 64 y lluvia, los máximos observados durante la reacción y el diálogo fueron 458 tiles OBJ y 9 paletas OBJ. El menú registró 870 tiles OBJ. [Comparativa y mediciones](PHASE7_3.md#memoria-y-recursos)
+La compilación validada de 7.3 enlaza 23.177.012 B de ROM (+424 B), 239.484 B de EWRAM y 28.204 B de IWRAM. SaveBlock2 conserva 3.892 B. Con seis Pokémon de 64 × 64 y lluvia, los máximos observados durante la reacción y el diálogo fueron 458 tiles OBJ y 9 paletas OBJ. El menú registró 870 tiles OBJ. [Comparativa y mediciones](PHASE7_3.md#memoria-y-recursos)
 
 ## 7.2 — seis Pokémon en la parcela
 
