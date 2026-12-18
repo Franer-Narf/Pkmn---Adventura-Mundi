@@ -1,10 +1,14 @@
 # 7.4 — Jardín y cultivo de bayas
 
-Candidato local `adventura-7.4-cultivo-bayas-WIP`, sobre `adventura-7.3-stable` (`f3d3282c`). Pendiente de aprobación visual y funcional.
+## Cierre estable
+
+El 2026-12-18 se autorizó publicar el candidato `79fc5d74` como `adventura-7.4-stable`. La etiqueta estable y `adventura-7.4-cultivo-bayas-WIP` identifican el mismo commit validado, sobre `adventura-7.3-stable` (`f3d3282c`). El cierre documental queda en su commit posterior en `main`.
+
+Se conservaron la implementación y los recursos gráficos. Se verificaron los tres SHA-256 de la compilación validada y se reutilizaron sus 192/192 comprobaciones de mGBA y las 50/50 del ciclo repetido con el RTC desactivado. [Criterios y resultados](#validación-dirigida)
 
 ## Cultivo y trazabilidad
 
-| Referencia | Alcance del candidato |
+| Referencia | Alcance aprobado |
 |---|---|
 | RF-25.a | El botón A frente a la tierra fértil abre el diálogo y el bolsillo original de bayas. Cada posición admite plantar, regar con la Regadera Wailmer, cosechar y volver a plantar. El consumo de semilla y el abono de la cosecha se confirman junto con el cambio del registro. Las cancelaciones y la falta de espacio en la mochila conservan los objetos y el cultivo. |
 | RF-25.b | Las 28 plantas conservan su identidad, fase, tiempo pendiente, riego y rendimiento al cambiar de mapa, viajar entre regiones y guardar. Las plantas y la mochila se recuperan juntas al restaurar la generación anterior. |
@@ -51,7 +55,7 @@ Sonda ABI 67/67, constantes 26/26, exclusión de Arceus 18/18. El verificador de
 
 Se reutilizan los suelos de 7.1, los gráficos de brotes y arbustos de bayas del motor, y el tratamiento de luz y clima del mapa. Una hoja indexada local aporta el detalle de la semilla y seis colores de fruto según el tipo de baya. La tierra base conserva su metatile y las plantas se dibujan en su capa BG superior transparente. El dibujo consume 40 tiles de 8 × 8 a 4 bpp (1.280 B de VRAM BG) y una paleta local de 16 colores (32 B). La comprobación de VRAM cruza los índices 836–875 y la paleta 12 con todos los metatiles del jardín, sus bordes y las ventanas de animación. La iluminación y el clima tiñen la paleta base de los cultivos. Rustboro mantiene sus 500/512 metatiles. El huerto consume cero metatiles registrados, cero objetos, cero sprites, cero tiles o paletas OBJ y ninguna tarea adicional.
 
-| Recurso enlazado | 7.3 | 7.4 WIP | Diferencia |
+| Recurso enlazado | 7.3 | 7.4 estable | Diferencia |
 |---|---:|---:|---:|
 | ROM | 23.177.012 B | 23.181.332 B | +4.320 B |
 | EWRAM | 239.484 B | 239.484 B | 0 B |

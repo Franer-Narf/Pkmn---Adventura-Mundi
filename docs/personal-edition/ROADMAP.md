@@ -1,6 +1,6 @@
-## Fase 7 — 7.4 en revisión
+## Fase 7 — 7.4 cerrada en alcance dirigido
 
-El candidato habilita el ciclo de bayas y la persistencia de las 28 posiciones de RF-25, respetando D-06. La parcela conserva los seis Pokémon y las reacciones de 7.2 y 7.3. La aceptación de 7.4 sigue pendiente y 7.5 requiere autorización expresa. [Alcance del candidato](PHASE7_4.md)
+RF-25 queda acreditado para las 28 posiciones de cultivo, su persistencia y el uso del reloj de la Fase 2. D-06 se resuelve con las fórmulas originales de Gen 3. 7.5 sigue pendiente de autorización para comenzar. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
 
 ## Fase 7 — 7.3 cerrada en alcance dirigido
 

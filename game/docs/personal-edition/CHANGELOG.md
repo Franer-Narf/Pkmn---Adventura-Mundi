@@ -1,3 +1,7 @@
+## 7.4 — jardín y cultivo de bayas estable
+
+`adventura-7.4-stable` identifica el candidato `79fc5d74`, aprobado el 2026-12-18. Se habilitan 28 cultivos independientes, riego con la Regadera Wailmer y cosecha madura persistente, con guardado v16/AMND del mismo tamaño. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
+
 ## 7.3 — interacción individual en la parcela estable
 
 Aprobación visual y funcional del 2026-12-18 sobre `5275a62a`. `adventura-7.3-stable` cierra las reacciones por ranura, la vuelta al paseo y la oportunidad de regalo compartida. El cierre documental reutiliza la compilación validada y las 180/180 comprobaciones de mGBA. [Evidencia y hashes](PHASE7_3.md#cierre-estable)

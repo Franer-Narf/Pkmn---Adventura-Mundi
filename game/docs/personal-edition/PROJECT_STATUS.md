@@ -1,6 +1,6 @@
-## 7.4 — candidato de cultivo en espera de aprobación
+## 7.4 — cultivo de bayas aprobado y cerrado
 
-`adventura-7.4-cultivo-bayas-WIP` habilita plantar, regar y cosechar en las 28 posiciones de la parcela. Las plantas maduras se conservan hasta la recolección. El guardado reutiliza los tres registros libres y 204 B de la reserva aprobada, con coste de tamaño cero. La Fase 7 continúa en alcance exclusivo de 7.4 hasta la aprobación. [Candidato y validación](PHASE7_4.md)
+`adventura-7.4-stable` identifica el candidato aprobado `79fc5d74`. Las 28 posiciones de cultivo quedan acreditadas para RF-25 y D-06. El cierre documental reutiliza la compilación validada y las comprobaciones de mGBA. 7.5 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
 
 ## 7.3 — interacciones individuales aprobadas y cerradas
 

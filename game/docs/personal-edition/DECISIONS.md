@@ -1,6 +1,10 @@
-## 7.4 — asignación aprobada y D-06
+## 7.4 — cierre aprobado y D-06
 
-La aprobación técnica asigna los registros libres 125–127 y 204 B de la reserva del antiguo chat inalámbrico. En ese tramo se guardan 25 registros (200 B) y el marcador (4 B). Los últimos 8 B siguen libres. El huerto usa capas de fondo y se interactúa con él por coordenadas. D-06 se resuelve en este candidato mediante las fórmulas originales de Gen 3 y la conservación de plantas maduras. La aceptación visual y funcional sigue pendiente. [Detalles del candidato](PHASE7_4.md)
+Se aprueba publicar `79fc5d74` como `adventura-7.4-stable`. La asignación técnica mantiene los registros 125–127, los 204 B del antiguo chat inalámbrico para 25 registros y el marcador, y los 8 B de reserva libres. D-06 queda resuelta para 7.4 con las fórmulas originales de Gen 3 y la conservación de plantas maduras. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
+
+## Cierre y publicación de subtareas autorizadas
+
+Desde la aprobación de 7.4, una subtarea autorizada puede cerrarse y publicarse en el remoto privado `adventura` al superar sus criterios de aceptación. Se requiere aprobación intermedia ante cambios visuales relevantes, decisiones de diseño pendientes o modificaciones estructurales fuera del alcance autorizado. La autorización para comenzar cada subtarea sigue siendo independiente del cierre de la anterior.
 
 ## 7.3 — aprobación visual y funcional de las interacciones
 
@@ -223,7 +227,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-03 | Resuelta en 4.5. Obtención inicial, carga persistente y solicitudes temporales. Las Ligas conservan sus secuencias. Los jefes accesibles en el campo usan sus apariciones originales según la auditoría RF-17. |
 | D-04 | Resuelta en el alcance de ubicación, dimensiones, distribución y conexión de la vivienda y la parcela. V32-05 fija el acceso y la propiedad única. El exterior se acredita en 6.3, la compra y el ferri en 6.4, la construcción en 6.5, los interiores en 6.6 y la parcela trasera en `adventura-7.1-stable`. |
 | D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
-| D-06 | Pendiente solo si se requieren fórmulas nuevas de cultivo; reutilizar las originales. |
+| D-06 | Resuelta en 7.4 con las fórmulas originales de Gen 3. Las fórmulas nuevas requieren aprobación. [Cierre](PHASE7_4.md#cierre-estable) |
 | D-07 | Parcialmente resuelta por V32-09: tipo/tasa/límite aprobados; redondeo, abonos offline, hora exacta y tratamiento de saturación de saldo pendientes. |
 | D-08 | Cerrada por sustitución: editor IV/EV gratuito e instantáneo, sin entrenamiento temporal. |
 | D-09 | Cerrada por eliminación de estaciones. Paletas opcionales al final, no requisito. |
