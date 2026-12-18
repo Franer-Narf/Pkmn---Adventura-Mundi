@@ -79,6 +79,7 @@ local function actors()
         if residents[slot] then return nil end
         local sprite = S.gSprites + F.r8(obj + 0x23) * S.Sprite.stride
         residents[slot] = {
+          addr = obj, id = i, sprite = sprite,
           x = F.rs16(obj + S.ObjectEvent.x) - 7, y = F.rs16(obj + S.ObjectEvent.y) - 7,
           gfx = F.r16(obj + S.ObjectEvent.graphicsId),
           palette = F.r16(sprite + 4) >> 12, size = F.r16(sprite + 2) >> 14,
@@ -149,26 +150,317 @@ local function setTime(minute)
   F.idle(340)
 end
 
-local function tryTalkToResident(expected)
-  if not F.leg(10, 7) then return false end
-  -- Wait along the north path and face a resident that wanders next to it.
-  for _ = 1, 24 do
-    local residents = actors()
-    local obj = residents and residents[0]
-    if obj and obj.y == 8 and F.leg(obj.x, 7) then
-      F.face("Down")
-      residents = actors()
-      local nextToPlayer = residents and residents[0]
-      local x, y = F.pos()
-      if nextToPlayer and nextToPlayer.x == x and nextToPlayer.y == y + 1 and y == 7 then
-        F.w16(S.gSpecialVar_LastTalked, 0)
-        B.tap("A", 45)
-        return at(garden) and F.r16(S.gSpecialVar_LastTalked) == 0 and inspect(expected, true)
+local directions = {
+  {0, 1, "Down", 1}, {0, -1, "Up", 2}, {-1, 0, "Left", 3}, {1, 0, "Right", 4},
+}
+
+-- Use the walkable paths around and inside the meadow to approach even a
+-- resident which stays at the back. Object coordinates are only read.
+local function routeToTile(x, y, accept, residents)
+  local map = F.r32(S.gBackupMapLayout + 8)
+  local width = F.r32(S.gBackupMapLayout)
+  local occupied, seen, queue = {}, {}, {{x, y}}
+  for _, obj in pairs(residents) do
+    occupied[obj.y * 20 + obj.x] = true
+    local oldX = F.rs16(obj.addr + 0x14) - 7
+    local oldY = F.rs16(obj.addr + 0x16) - 7
+    occupied[oldY * 20 + oldX] = true
+  end
+  seen[y * 20 + x] = true
+  local i = 1
+  while i <= #queue do
+    local node = queue[i]
+    if accept(node[1], node[2]) then return node[3] end
+    for _, dir in ipairs(directions) do
+      local nx, ny = node[1] + dir[1], node[2] + dir[2]
+      local index = ny * 20 + nx
+      if nx >= 6 and nx <= 13 and ny >= 7 and ny <= 11 and not (seen[index] or occupied[index])
+        and F.r16(map + 2 * ((ny + 7) * width + nx + 7)) & 0x0C00 == 0 then
+        seen[index] = true
+        queue[#queue + 1] = {nx, ny, node[3] or dir[3]}
       end
     end
-    F.idle(125)
+    i = i + 1
+  end
+  return nil
+end
+
+local function backToPath()
+  for _ = 1, 100 do
+    local x, y = F.pos()
+    if y == 7 then return true end
+    local direction = routeToTile(x, y, function(_, dy) return dy == 7 end, actors())
+    if direction then F.step(direction) else F.idle(20) end
   end
   return false
+end
+
+local function approach(slot)
+  if select(2,F.pos()) < 7 and not F.leg(10,7) then return nil end
+  local player = S.gObjectEvents + F.r8(S.gPlayerAvatar + 5) * S.ObjectEvent.stride
+  for _ = 1, 160 do
+    local residents = actors()
+    local target = residents and residents[slot]
+    if not target then return nil end
+    local x, y = F.pos()
+    local nextStep
+    for _, dir in ipairs(directions) do
+      if x + dir[1] == target.x and y + dir[2] == target.y then
+        if F.r8(player + S.ObjectEvent.facing) & 15 == dir[4] and target.visible then
+          return target, residents
+        end
+        F.face(dir[3])
+        nextStep = true
+        break
+      end
+    end
+    if not nextStep then
+      local direction = routeToTile(x, y, function(rx, ry)
+        return math.abs(rx - target.x) + math.abs(ry - target.y) == 1
+      end, residents)
+      if direction then F.step(direction) else F.idle(20) end
+    end
+  end
+  return nil
+end
+
+local function talk(slot, options)
+  options = options or {}
+  local target, group = approach(slot)
+  if not target then
+    F.L("Unable to approach slot " .. slot)
+    return nil
+  end
+  local label = options.label
+  local outcome = {animation = false, icon = false, stable = true, frozen = false, overlap = false, peak = {}}
+  for otherSlot, other in pairs(group) do
+    if otherSlot ~= slot and target.size == 3 and other.size == 3
+      and math.abs(target.x - other.x) < 4 and math.abs(target.y - other.y) < 3 then
+      outcome.overlap = true
+    end
+  end
+
+  local original = bytes(mon(0), teamSize() * S.Pokemon.size)
+  F.w8(S.gStringVar4, 255)
+  F.w16(S.gSpecialVar_LastTalked, 0)
+  if label then F.shot(label .. "-before") end
+  if options.setup then options.setup() end
+  local function seedRoll()
+    if not options.roll or outcome.icon then return end
+    F.w32(S.gRngValue, 0)
+    F.w32(S.gRngValue + 4, 0)
+    F.w32(S.gRngValue + 8, 0)
+    F.w32(S.gRngValue + 12, ((options.roll * 65536 - 32768) // 100) << 16)
+    F.w8(S.sRngLoopUnlocked, 0)
+  end
+  local function observe(frame)
+    if not B.unlocked() then
+      outcome.selected = F.r8(S.gSelectedObjectEvent) == target.id
+        and F.r16(S.gSpecialVar_LastTalked) == 128 + slot
+      if F.r8(target.addr + S.ObjectEvent.flags1) & 1 ~= 0 then outcome.frozen = true end
+      if F.r8(target.addr) & 0x40 ~= 0 and F.r8(target.addr + 0x1C) > 3 then
+        if label and not outcome.animation then F.shot(label .. "-animation") end
+        outcome.animation = true
+      end
+      local current = actors()
+      for i, old in pairs(group) do
+        local obj = current and current[i]
+        if not obj or obj.x ~= old.x or obj.y ~= old.y
+          or (i ~= slot and F.r8(obj.addr) & 0x40 ~= 0) then outcome.stable = false end
+      end
+    end
+    if not outcome.icon then
+      for i = 0, 63 do
+        local sprite = S.gSprites + i * S.Sprite.stride
+        if F.r8(sprite + S.Sprite.inUse) & 1 ~= 0 and (F.r32(sprite + 0x1C) & ~1) == (S.SpriteCB_TrainerIcons & ~1)
+          and F.r16(sprite + 0x2E) == 128 + slot
+          and F.r16(sprite + 0x30) == garden and F.r16(sprite + 0x32) == 101 then
+          outcome.icon = true
+          outcome.iconFrame = frame
+          break
+        end
+      end
+    end
+    if label and outcome.iconFrame and frame == outcome.iconFrame + 12 then
+      F.shot(label .. "-icon")
+    end
+    if options.measure then
+      for resource, value in pairs(follower.resourceUsage()) do
+        outcome.peak[resource] = math.max(value, outcome.peak[resource] or 0)
+      end
+    end
+    if label and options.sequence and frame % 6 == 0 and frame <= 102 then
+      F.shot(string.format("%s-frame-%03d", label, frame))
+    end
+  end
+  seedRoll()
+  F.press("A", 1)
+  local limit = 340
+  local lastFrame = 0
+  for frame = 1, limit do
+    lastFrame = frame
+    observe(frame)
+    outcome.message = follower.rawString(S.gStringVar4)
+    if outcome.message ~= "" and not B.unlocked() then break end
+    seedRoll()
+    F.idle(1)
+  end
+  if options.roll then F.w8(S.sRngLoopUnlocked, 1) end
+  outcome.name = follower.rawString(S.gStringVar1)
+  if outcome.message == "" or B.unlocked() then return nil end
+  for i = 1, 90 do
+    F.idle(1)
+    observe(lastFrame + i)
+  end
+  if label then F.shot(label .. "-message") end
+  outcome.released = B.await(B.unlocked, "B", 600)
+  outcome.unchanged = bytes(mon(0), teamSize() * S.Pokemon.size) == original
+  if label then F.shot(label .. "-after") end
+  F.L(string.format("TALK slot=%d name=%s frozen=%s icon=%s move=%s stable=%s text=%s",
+    slot, outcome.name, tostring(outcome.frozen), tostring(outcome.icon), tostring(outcome.animation),
+    tostring(outcome.stable), outcome.message))
+  return outcome
+end
+
+local function receivedReaction(result, name)
+  return result and result.selected and result.frozen and result.icon and result.stable and result.released
+    and result.unchanged and (not name or result.name:upper() == name)
+end
+
+local function nickname(slot, name)
+  for i = 1, #name do F.w8(mon(slot) + 7 + i, name:byte(i) - 65 + 187) end
+  F.w8(mon(slot) + 8 + #name, 255)
+end
+
+local function setFriendship(slot, value)
+  local addr = mon(slot)
+  local pid = F.r32(addr)
+  local key = pid ~ F.r32(addr + 4)
+  local word = addr + 32 + F.r8(S.sSubstructOffsets + pid % 24) * 12 + 8
+  local before = F.r32(word) ~ key
+  local after = (before & ~0xFF00) | (value << 8)
+  F.w16(addr + 28, (F.r16(addr + 28) + (after & 65535) - (before & 65535)) & 65535)
+  F.w32(word, after ~ key)
+end
+
+local function berryCount()
+  local pointer = F.r32(S.gBagPockets + 3 * S.BagPocket.stride)
+  local key = F.r16(F.sb2() + S.SaveBlock2.encryptionKey)
+  local count = 0
+  for i = 0, F.pocketCap(3) - 1 do
+    local address = pointer + 4 * i
+    if F.r16(address) ~= 0 then count = count + (F.r16(address + 2) ~ key) end
+  end
+  return count
+end
+
+local function isGift(result)
+  return result and result.message:find("found a", 1, true) ~= nil
+end
+
+local function interactions()
+  local entries = {{249}, {249, clone=1}, {208}, {321, shiny=true}, {382}, {384, faint=true}}
+  if not F.check("six residents spawn through the actual door, including the fainted Pokémon",
+    prepare(entries) and enter() and inspect(expectedGraphics(entries),true)) then return end
+  setTime(12)
+  script(string.char(0xA4, 0, 0, 0xA5, 2))
+  F.idle(180)
+  local exact = bytes(mon(0), S.Pokemon.size) == bytes(mon(1), S.Pokemon.size)
+  local first = talk(0, {label="identical-first"})
+  local second = talk(1, {label="identical-second"})
+  F.check("two byte-for-byte identical Lugia take turns reacting at their own object and icon",
+    exact and receivedReaction(first,"LUGIA") and receivedReaction(second,"LUGIA") and (first.overlap or second.overlap))
+
+  nickname(0, "AURORA")
+  nickname(1, "BRUMA")
+  F.w32(mon(1) + S.Pokemon.status, 8)
+  local marked = talk(1, {label="bruma", sequence=true, setup=function() F.w8(S.sFollowerGiftSteps, 0) end})
+  F.check("the second Lugia uses its own nickname, status and in-place shiver",
+    receivedReaction(marked,"BRUMA") and marked.animation and identity(0) == identity(1))
+  F.w32(mon(1) + S.Pokemon.status, 0)
+  F.check("the first Lugia still answers for its own slot", receivedReaction(talk(0), "AURORA"))
+  F.check("an actual fainted team member can receive A without substitution",
+    receivedReaction(talk(5), "RAYQUAZA") and F.r16(mon(5) + S.Pokemon.hp) == 0)
+
+  local residents = actors()
+  local x, y = residents[5].x, residents[5].y
+  F.check("the selected resident resumes its ordinary wander after release", B.await(function()
+    local current = actors()
+    return current and (current[5].x ~= x or current[5].y ~= y)
+  end, nil, 1300) and inspect(expectedGraphics(entries), true))
+  F.check("returns to the chalet with the same follower selection", backToPath() and leave() and followerSlot() == 0)
+
+  entries = {{25}, {133, egg=true}, {263, faint=true}}
+  if not F.check("a three-member team gives the egg no field object",
+    prepare(entries) and enter() and inspect(expectedGraphics(entries), true)) then return end
+  F.check("slot IDs on both sides of the egg resolve the right Pokémon",
+    receivedReaction(talk(0),"PIKACHU") and receivedReaction(talk(2),"ZIGZAGOON"))
+end
+
+local function gifts()
+  local entries = {{25}, {25, clone=1}, {263}}
+  if not F.check("three residents enter for the gift checks", prepare(entries) and enter()) then return end
+  local steps = S.sFollowerGiftSteps
+  local count = berryCount()
+  local gift = talk(0, {roll=1, setup=function() F.w8(steps, 0) end})
+  F.check("A alone neither accumulates credit nor grants an item",
+    receivedReaction(gift,"PIKACHU") and not isGift(gift) and F.r8(steps) == 0 and berryCount() == count)
+
+  local function atThreshold(slot, friendship, roll, wins)
+    setFriendship(slot, friendship)
+    local before = berryCount()
+    local reaction = talk(slot, {roll=roll, setup=function() F.w8(steps, 128) end})
+    return receivedReaction(reaction) and isGift(reaction) == wins and F.r8(steps) == 0
+      and berryCount() == before + (wins and 1 or 0)
+  end
+  for _, band in ipairs({{80, 5}, {81, 10}, {170, 10}, {171, 15}}) do
+    F.check(string.format("friendship %d accepts roll %d and rejects %d", band[1], band[2], band[2]+1),
+      atThreshold(0, band[1], band[2], true) and atThreshold(0, band[1], band[2]+1, false))
+  end
+  setFriendship(0, 0)
+  setFriendship(1, 255)
+  F.check("roll 11 reads the selected clone's actual friendship rather than its species or PID",
+    identity(0) == identity(1) and atThreshold(0, 0, 11, false) and atThreshold(1, 255, 11, true))
+  count = berryCount()
+  F.check("a second resident cannot retry a consumed opportunity",
+    receivedReaction(talk(0, {roll=1})) and berryCount() == count and F.r8(steps) < 128)
+
+  local pointer = F.r32(S.gBagPockets + 3 * S.BagPocket.stride)
+  local key = F.r16(F.sb2() + S.SaveBlock2.encryptionKey)
+  local stock = {}
+  for i = 0, F.pocketCap(3) - 1 do
+    stock[i] = F.r32(pointer + 4*i)
+    F.w16(pointer + 4*i, 521 + i)
+    F.w16(pointer + 4*i + 2, key ~ 1)
+  end
+  local full = talk(1, {roll=1, setup=function() F.w8(steps, 128) end})
+  F.check("a full bag keeps its contents, consumes the roll and runs a normal reaction",
+    receivedReaction(full) and not isGift(full) and F.r8(steps) == 0 and berryCount() == F.pocketCap(3))
+  for i, original in pairs(stock) do F.w32(pointer + 4*i, original) end
+
+  F.check("leaving, reopening the party and returning does not refill gift credit",
+    backToPath() and leave() and enter() and openParty() and closeParty()
+    and not isGift(talk(1, {roll=1})) and F.r8(steps) < 128 and berryCount() == count)
+  if not F.check("returns to the unobstructed path for the walking counter", backToPath() and F.leg(10,7) and F.leg(10,6)) then return end
+  F.w8(steps, 0)
+  local walked = true
+  for i = 1, 128 do
+    walked = F.step(i % 2 == 1 and "Up" or "Down") and walked
+    if F.r8(steps) ~= i then walked = false end
+  end
+  F.check("128 actual steps earn exactly one shared roll", walked and F.r8(steps) == 128)
+  local earned = talk(1, {roll=1, label="shared-gift"})
+  F.check("redeems the walking reward once at the real A interaction",
+    receivedReaction(earned) and isGift(earned) and F.r8(steps) == 0 and berryCount() == count + 1)
+  F.check("Save/Continue preserves the item and grants no free roll",
+    B.saveContinue() and at(garden) and F.r8(steps) == 0 and berryCount() == count + 1
+    and receivedReaction(talk(0, {roll=1})) and berryCount() == count + 1)
+  local returned = backToPath() and leave() and F.step("Down")
+  local line, name
+  if returned then line, name = follower.talk() end
+  F.check("the restored companion uses the same spent walking credit outside the garden",
+    line and name:upper() == "PIKACHU" and followerSlot() == 0 and F.r8(steps) < 128
+    and berryCount() == count + 1)
 end
 
 local function teams()
@@ -188,7 +480,7 @@ local function teams()
       F.shot("party-"..i)
     end
     if i == 1 then
-      F.check("A beside a resident starts neither follower dialogue nor encounter", tryTalkToResident(expected))
+      F.check("A beside the lone resident reacts and returns control", receivedReaction(talk(0), "PIKACHU") and backToPath())
     end
     if i == 3 then
       F.check("two identical fixtures have separate slot objects despite matching PID and OT",
@@ -196,6 +488,7 @@ local function teams()
     end
     if i == 2 then
       local a, b = identity(0), identity(2)
+      F.w8(S.sFollowerGiftSteps, 0)
       if not F.check("opens the real party menu beside the residents", openParty()) then return end
       B.tap("A",40)
       if not F.check("selects the original party switch action", F.selectPartyAction(1)) then return end
@@ -205,7 +498,8 @@ local function teams()
       B.tap("A",90)
       expected[0], expected[2] = expected[2], expected[0]
       if not F.check("reordering updates the resident assigned to each active slot on menu exit",
-          closeParty() and identity(0) == b and identity(2) == a and inspect(expected, true)) then return end
+          closeParty() and identity(0) == b and identity(2) == a and inspect(expected, true)
+          and F.r8(S.sFollowerGiftSteps) == 0) then return end
       if not F.check("reopens the party to select the shiny follower", openParty()) then return end
       for _ = 1, 5 do
         if F.r8(S.gPartyMenu+9)==1 then break end
@@ -216,7 +510,8 @@ local function teams()
       B.tap("A",55)
       B.tap("A",35)
       if not F.check("changing the selected follower retains the same active-party objects",
-          closeParty() and followerSlot() == 2 and inspect(expected, true)) then return end
+          closeParty() and followerSlot() == 2 and inspect(expected, true)
+          and F.r8(S.sFollowerGiftSteps) == 0) then return end
     end
     if not F.check("returns to the chalet through the real door for fixture "..i,
       leave() and F.leg(6,3) and follower.visibleCount() == 1) then return end
@@ -260,6 +555,9 @@ local function stress()
     present and unique == 6 and large == 6 and F.r8(S.gTimeOfDay) == 1 and F.r8(S.gWeather+0x210) == 3)
   follower.resources("six-large-day-rain")
   F.shot("six-day-rain")
+  local day = talk(0, {label="rain-reaction", measure=true})
+  F.check("daylight rain preserves six large sprites during a reaction", receivedReaction(day,"LUGIA")
+    and F.r8(S.gWeather+0x210) == 3 and inspect(expected,true))
   local positions, moved = {}, {}
   local valid = true
   for frame = 1, 720 do
@@ -280,6 +578,15 @@ local function stress()
   F.check("the same six palettes and graphics remain usable at night", F.r8(S.gTimeOfDay) == 3 and inspect(expected,true,true))
   follower.resources("six-large-night-rain")
   F.shot("six-night")
+  local night = talk(1, {label="night-reaction", measure=true})
+  F.check("night rain preserves six large sprites during an individual reaction", receivedReaction(night,"HO OH")
+    and F.r8(S.gTimeOfDay) == 3 and inspect(expected,true))
+  for label, result in pairs({day=day, night=night}) do
+    local peak = result.peak
+    F.L(string.format("REACTION_PEAK %s heap=%d sprites=%d oam=%d obj_tiles=%d palettes=%d tasks=%d",
+      label, peak.heap or 0, peak.sprites or 0, peak.oam or 0, peak.obj_tiles or 0, peak.palettes or 0, peak.tasks or 0))
+  end
+  if not F.check("rejoins the public path after the night reaction", backToPath() and F.leg(10,7)) then return end
   B.tap("Start",55)
   F.check("the start menu opens with the group still assigned", F.selectStartIcon(1) and inspect(expected,true))
   follower.resources("six-large-start-menu")
@@ -335,6 +642,8 @@ local function pc()
   if not F.check("deposit stores the real identity and removes its resident on re-entry",
     B.await(function() return bytes(openSlot,8)==lead end) and B.await(B.unlocked,"B",900)
     and teamSize()==5 and enter() and inspect(expectedFromParty(),false)) then return end
+  F.check("the successor of the deposited Pokémon responds in the newly occupied slot",
+    receivedReaction(talk(0), "RALTS") and backToPath())
   if not F.check("returns to the domestic PC to withdraw",
     leave() and F.route({{6,8},{2,8}}, "pc") and (function() F.face("Up"); return B.await(B.main, "A") end)()
     and B.choose(0) and B.await(function() return F.taskLive(S.Task_PCMainMenu) end, "A")
@@ -352,6 +661,7 @@ local function pc()
   F.check("withdrawing a different boxed Pokémon creates the corresponding resident in slot six",
     exited and teamSize()==6 and identity(5)==stored and kept
     and enter() and inspect(expectedFromParty(),false))
+  F.check("pressing A targets the Pokémon just withdrawn from the real box", receivedReaction(talk(5)))
 end
 
 local function hatch()
@@ -430,11 +740,18 @@ F.run(function()
       F.check("7.1 garden save reconstructs the team and preserves money and selection",
         at(garden,10,8) and inspect(expectedFromParty(),false)
         and B.amounts(5002,799999997) and followerSlot() ~= 0)
+    elseif mode == "legacy73" then
+      F.check("a save made in 7.2 restores the original team and permits individual A",
+        at(garden,10,8) and inspect(expectedFromParty(),false)
+        and B.amounts(5002,799999997) and F.r8(S.sFollowerGiftSteps) == 0
+        and F.leg(10,7) and receivedReaction(talk(0)))
     elseif F.check("enters the chalet fixture with ownership", at(ground,2,8)) then
       if mode == "stress" then stress()
       elseif mode == "pc" then pc()
       elseif mode == "hatch" then hatch()
       elseif mode == "evolve" then evolve()
+      elseif mode == "interactions" then interactions()
+      elseif mode == "gifts" then gifts()
       else teams() end
     end
   end

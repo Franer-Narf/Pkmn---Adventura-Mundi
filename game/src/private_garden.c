@@ -27,6 +27,26 @@ bool32 PrivateGarden_IsResident(const struct ObjectEvent *objectEvent)
         && (u32)(objectEvent->localId - PRIVATE_GARDEN_RESIDENT_FIRST) < PARTY_SIZE;
 }
 
+struct Pokemon *PrivateGarden_GetResidentMon(const struct ObjectEvent *objectEvent)
+{
+    struct Pokemon *mon;
+    u32 slot;
+    u16 graphicsId;
+
+    if (!objectEvent->active || !PrivateGarden_IsResident(objectEvent) || !PrivateGarden_IsCurrentMap())
+        return NULL;
+
+    slot = objectEvent->localId - PRIVATE_GARDEN_RESIDENT_FIRST;
+    if (slot >= gPartiesCount[B_TRAINER_PLAYER])
+        return NULL;
+
+    mon = &gParties[B_TRAINER_PLAYER][slot];
+    graphicsId = GetOverworldGraphicsIdForMon(mon);
+    if (graphicsId == OBJ_EVENT_GFX_SPECIES(NONE) || graphicsId != objectEvent->graphicsId)
+        return NULL;
+    return mon;
+}
+
 static bool32 IsFreeResidentTile(s16 x, s16 y)
 {
     u32 i;

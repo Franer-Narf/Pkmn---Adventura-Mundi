@@ -1,3 +1,7 @@
+## 7.3 — validación de las interacciones en la parcela
+
+180/180 comprobaciones de mGBA. La validación incluye dos ejemplares idénticos, iconos asociados por ranura, animaciones en el propio sitio, los umbrales de regalo, guardados 7.2 y regresión del acompañante. [Casos y reproducción](PHASE7_3.md#validación-dirigida)
+
 ## 7.2 — validación del equipo en la parcela
 
 El cierre reutiliza las 97/97 comprobaciones de mGBA del candidato aprobado. `PrivateGardenParty.lua` cubre composición e identidad del equipo, recursos con seis sprites grandes, movimiento, PC, eclosión, evolución y una partida propia de 7.1. `PrivateGarden.lua` acredita el recorrido, acceso por propiedad, ambos slots y retorno al chalet. Se mantiene la comprobación de regresión del acompañante fuera de la parcela. [Resultados y comandos](PHASE7_2.md#validación-dirigida-en-mgba)

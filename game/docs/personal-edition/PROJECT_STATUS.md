@@ -1,6 +1,10 @@
+## 7.3 — interacciones individuales en revisión
+
+El checkpoint local `adventura-7.3-interacciones-parcela-WIP` activa la interacción con A por casilla y ranura del equipo, usando las reacciones del acompañante y una sola oportunidad de regalo cada 128 pasos. Pasaron 180/180 comprobaciones de mGBA. La publicación estable espera aprobación expresa. [Implementación, validación y hashes](PHASE7_3.md)
+
 ## 7.2 — equipo activo en la parcela, aprobado y cerrado
 
-`adventura-7.2-stable` cierra la representación y el movimiento autónomo de hasta seis Pokémon del equipo activo en la pradera, en el alcance de RF-24 y V32-06. La aprobación visual del 2026-12-18 corresponde a `88883a9a`. Se reutilizan la compilación validada y las 97/97 comprobaciones en mGBA. Las interacciones individuales de 7.3 quedan pendientes de autorización expresa. [Cierre, resultados y hashes](PHASE7_2.md#cierre-estable)
+`adventura-7.2-stable` cierra la representación y el movimiento autónomo de hasta seis Pokémon del equipo activo en la pradera, en el alcance de RF-24 y V32-06. La aprobación visual del 2026-12-18 corresponde a `88883a9a`. Se reutilizan la compilación validada y las 97/97 comprobaciones en mGBA. Las interacciones individuales se registran en 7.3. [Cierre, resultados y hashes](PHASE7_2.md#cierre-estable)
 
 ## 7.1 — parcela trasera aprobada y cerrada
 

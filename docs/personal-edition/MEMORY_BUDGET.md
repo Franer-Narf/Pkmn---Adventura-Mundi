@@ -1,3 +1,7 @@
+## 7.3 — interacciones con seis Pokémon
+
+El candidato enlaza 23.177.012 B de ROM (+424 B), 239.484 B de EWRAM y 28.204 B de IWRAM. SaveBlock2 conserva 3.892 B. Con seis Pokémon de 64 × 64 y lluvia, los máximos observados durante la reacción y el diálogo fueron 458 tiles OBJ y 9 paletas OBJ. El menú registró 870 tiles OBJ. [Comparativa y mediciones](PHASE7_3.md#memoria-y-recursos)
+
 ## 7.2 — seis Pokémon en la parcela
 
 La compilación validada de 7.2 enlaza 23.176.588 B de ROM (+1.008 B), 239.484 B de EWRAM y 28.204 B de IWRAM. Guardado sin incremento. Se usa una ranura ObjectEvent por Pokémon, con siete junto al jugador. La muestra más exigente de las cuatro tabuladas es el menú con seis Pokémon de 64 × 64, con 870/1.024 tiles OBJ y 9/16 paletas OBJ. [Mediciones y presupuesto para cultivos](PHASE7_2.md#recursos)

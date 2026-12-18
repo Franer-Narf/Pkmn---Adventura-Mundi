@@ -427,13 +427,13 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
             return NULL;
     }
 
-    if (PrivateGarden_IsResident(&gObjectEvents[objectEventId]))
-        return NULL;
-
     gSelectedObjectEvent = objectEventId;
     gSpecialVar_LastTalked = gObjectEvents[objectEventId].localId;
 
-    if (PlayerHasFollowerNPC() && objectEventId == GetFollowerNPCObjectId())
+    if (PrivateGarden_IsResident(&gObjectEvents[objectEventId]))
+        return gObjectEvents[objectEventId].invisible || gObjectEvents[objectEventId].offScreen
+            ? NULL : EventScript_Follower;
+    else if (PlayerHasFollowerNPC() && objectEventId == GetFollowerNPCObjectId())
         script = GetFollowerNPCScriptPointer();
     else if (IsOverworldWildEncounter(&gObjectEvents[objectEventId], OWE_ANY))
         script = GetOverworlWildEncounterScript(objectEventId);
