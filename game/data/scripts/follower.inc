@@ -17,8 +17,8 @@ EventScript_FollowerEnd::
 	end
 
 EventScript_FollowerLovesYou::
-	applymovement OBJ_EVENT_ID_FOLLOWER, ContestHall_Movement_Heart
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, ContestHall_Movement_Heart
+	waitmovement VAR_LAST_TALKED
 	waitmoncry
 	msgbox gText_FollowerLovesYou, MSGBOX_DEFAULT
 	return
@@ -35,8 +35,8 @@ EventScript_FollowerGenericSkipFace:
 
 EventScript_FollowerJump::
 	faceplayer
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerSplashMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerSplashMovement
+	waitmovement VAR_LAST_TALKED
 	waitfieldeffect FLDEFF_EMOTE
 	message 0x0
 	waitmessage
@@ -71,6 +71,13 @@ FollowerShiverHorizontalMovement:
 	slide_down
 	slide_down
 	slide_up
+	unlock_facing_direction
+	step_end
+
+FollowerShiverInPlaceMovement:
+	lock_facing_direction
+	walk_in_place_fast_down
+	walk_in_place_fast_down
 	unlock_facing_direction
 	step_end
 
@@ -375,44 +382,50 @@ EventScript_FollowerIsShivering::
 	goto EventScript_FollowerGeneric
 
 ShiverVertical:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerShiverVerticalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerShiverVerticalMovement
+	waitmovement VAR_LAST_TALKED
 	return
 
 ShiverHorizontal:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerShiverHorizontalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerShiverHorizontalMovement
+	waitmovement VAR_LAST_TALKED
 	return
 
+EventScript_GardenPokemonShivering::
+	faceplayer
+	applymovement VAR_LAST_TALKED, FollowerShiverInPlaceMovement
+	waitmovement VAR_LAST_TALKED
+	goto EventScript_FollowerGeneric
+
 EventScript_FollowerNostalgia::
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerNostalgiaMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerNostalgiaMovement
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGeneric
 
 EventScript_FollowerHopping::
 	faceplayer
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerSkippingMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerSkippingMovement
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGeneric
 
 JumpOnN:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerNorth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerJumpOnPlayerNorth
+	waitmovement VAR_LAST_TALKED
 	return
 
 JumpOnS:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerSouth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerJumpOnPlayerSouth
+	waitmovement VAR_LAST_TALKED
 	return
 
 JumpOnE:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerEast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerJumpOnPlayerEast
+	waitmovement VAR_LAST_TALKED
 	return
 
 JumpOnW:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerJumpOnPlayerWest
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerJumpOnPlayerWest
+	waitmovement VAR_LAST_TALKED
 	return
 
 EventScript_FollowerJumpOnPlayer::
@@ -428,23 +441,23 @@ EventScript_FollowerJumpOnPlayer::
 	goto EventScript_FollowerGeneric
 
 CuddleN:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerCuddlingNorth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerCuddlingNorth
+	waitmovement VAR_LAST_TALKED
 	return
 
 CuddleS:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerCuddlingSouth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerCuddlingSouth
+	waitmovement VAR_LAST_TALKED
 	return
 
 CuddleE:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerCuddlingEast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerCuddlingEast
+	waitmovement VAR_LAST_TALKED
 	return
 
 CuddleW:
-	applymovement OBJ_EVENT_ID_FOLLOWER, FollowerCuddlingWest
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED, FollowerCuddlingWest
+	waitmovement VAR_LAST_TALKED
 	return
 
 EventScript_FollowerCuddling:: @ similar to Std_MsgboxDefault
@@ -460,31 +473,31 @@ EventScript_FollowerCuddling:: @ similar to Std_MsgboxDefault
 	goto EventScript_FollowerGeneric
 
 ShCuddleN:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverVerticalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingNorth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerShiverVerticalMovement
+	waitmovement VAR_LAST_TALKED
+	applymovement VAR_LAST_TALKED FollowerCuddlingNorth
+	waitmovement VAR_LAST_TALKED
 	return
 
 ShCuddleS:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverVerticalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingSouth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerShiverVerticalMovement
+	waitmovement VAR_LAST_TALKED
+	applymovement VAR_LAST_TALKED FollowerCuddlingSouth
+	waitmovement VAR_LAST_TALKED
 	return
 
 ShCuddleE:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverHorizontalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingEast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerShiverHorizontalMovement
+	waitmovement VAR_LAST_TALKED
+	applymovement VAR_LAST_TALKED FollowerCuddlingEast
+	waitmovement VAR_LAST_TALKED
 	return
 
 ShCuddleW:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerShiverHorizontalMovement
-	waitmovement OBJ_EVENT_ID_FOLLOWER
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerCuddlingWest
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerShiverHorizontalMovement
+	waitmovement VAR_LAST_TALKED
+	applymovement VAR_LAST_TALKED FollowerCuddlingWest
+	waitmovement VAR_LAST_TALKED
 	return
 
 EventScript_FollowerShiverCuddling::
@@ -500,23 +513,23 @@ EventScript_FollowerShiverCuddling::
 	goto EventScript_FollowerGeneric
 
 CreepCloserN:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserNorth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserNorth
+	waitmovement VAR_LAST_TALKED
 	return
 
 CreepCloserS:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserSouth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserSouth
+	waitmovement VAR_LAST_TALKED
 	return
 
 CreepCloserE:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserEast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserEast
+	waitmovement VAR_LAST_TALKED
 	return
 
 CreepCloserW:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserWest
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserWest
+	waitmovement VAR_LAST_TALKED
 	return
 
 EventScript_FollowerGetCloser::
@@ -532,23 +545,23 @@ EventScript_FollowerGetCloser::
 	goto EventScript_FollowerGeneric
 
 PokePlayerN:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserNorth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserNorth
+	waitmovement VAR_LAST_TALKED
 	return
 
 PokePlayerS:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserSouth
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserSouth
+	waitmovement VAR_LAST_TALKED
 	return
 
 PokePlayerE:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserEast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserEast
+	waitmovement VAR_LAST_TALKED
 	return
 
 PokePlayerW:
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerGetCloserWest
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerGetCloserWest
+	waitmovement VAR_LAST_TALKED
 	return
 
 EventScript_FollowerPokingPlayer::
@@ -564,60 +577,60 @@ EventScript_FollowerPokingPlayer::
 	goto EventScript_FollowerGeneric
 
 EventScript_FollowerLookAround::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerLookAround
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerLookAround
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGeneric
 
 EventScript_FollowerLookAway::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerLookAway
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerLookAway
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerLookAwayBark::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerLookAwayBark
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerLookAwayBark
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerLookAwayPoke::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerLookAwayPokeG
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerLookAwayPokeG
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerPokeGround::
 	faceplayer
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerPokeGround
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerPokeGround
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGeneric
 
 EventScript_FollowerStartled::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerStartled
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerStartled
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerFastHopping::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerHopFast
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerHopFast
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerDizzy::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerDizzy
-	waitmovement 0
+	applymovement VAR_LAST_TALKED FollowerDizzy
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerLookAroundScared::
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerLookAroundScared
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED FollowerLookAroundScared
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGeneric
 
 EventScript_FollowerDance::
 	faceplayer
-	applymovement OBJ_EVENT_ID_FOLLOWER FollowerDance
-	waitmovement 0
+	applymovement VAR_LAST_TALKED FollowerDance
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerFaceUp::
-	applymovement OBJ_EVENT_ID_FOLLOWER Common_Movement_FaceUp
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED Common_Movement_FaceUp
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerFaceResult:: @ Face towards direction in VAR_RESULT
@@ -629,16 +642,16 @@ EventScript_FollowerFaceResult:: @ Face towards direction in VAR_RESULT
 	goto EventScript_FollowerGeneric
 
 EventScript_FollowerFaceDown:
-	applymovement OBJ_EVENT_ID_FOLLOWER Common_Movement_FaceDown
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED Common_Movement_FaceDown
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerFaceLeft:
-	applymovement OBJ_EVENT_ID_FOLLOWER Common_Movement_FaceLeft
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED Common_Movement_FaceLeft
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace
 
 EventScript_FollowerFaceRight:
-	applymovement OBJ_EVENT_ID_FOLLOWER Common_Movement_FaceRight
-	waitmovement OBJ_EVENT_ID_FOLLOWER
+	applymovement VAR_LAST_TALKED Common_Movement_FaceRight
+	waitmovement VAR_LAST_TALKED
 	goto EventScript_FollowerGenericSkipFace

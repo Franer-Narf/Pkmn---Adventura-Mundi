@@ -7,6 +7,7 @@ extern const u8 EventScript_FollowerGeneric[];
 extern const u8 EventScript_FollowerLovesYou[];
 
 extern const u8 EventScript_FollowerIsShivering[];
+extern const u8 EventScript_GardenPokemonShivering[];
 extern const u8 EventScript_FollowerNostalgia[];
 extern const u8 EventScript_FollowerHopping[];
 extern const u8 EventScript_FollowerJumpOnPlayer[];

@@ -3027,6 +3027,22 @@ static struct Pokemon *GetFollowerInteractionMon(struct ObjectEvent *obj)
     return mon;
 }
 
+static void CallFollowerReaction(struct ScriptContext *ctx, const struct ObjectEvent *objectEvent, const u8 *script)
+{
+    // Scripted steps bypass field collision. Preserve the message and emote
+    // while using a gesture that stays on the resident's own tile.
+    if (PrivateGarden_IsResident(objectEvent))
+    {
+        if (script == EventScript_FollowerIsShivering || script == EventScript_FollowerShiverCuddling)
+            script = EventScript_GardenPokemonShivering;
+        else if (script == EventScript_FollowerJumpOnPlayer || script == EventScript_FollowerCuddling)
+            script = EventScript_FollowerHopping;
+        else if (script == EventScript_FollowerGetCloser || script == EventScript_FollowerPokingPlayer)
+            script = EventScript_FollowerPokeGround;
+    }
+    ScriptCall(ctx, script);
+}
+
 // Choose a reaction for the Pokémon and object resolved by the interaction entry point.
 static void ChooseFollowerAction(struct ScriptContext *ctx, struct Pokemon *mon, struct ObjectEvent *objEvent)
 {
@@ -3201,7 +3217,8 @@ static void ChooseFollowerAction(struct ScriptContext *ctx, struct Pokemon *mon,
             }
             ctx->data[0] = i ? ((u32*)gFollowerConditionalMessages[multi].text)[Random() % i] : 0;
         }
-        ScriptCall(ctx, gFollowerConditionalMessages[multi].script ? gFollowerConditionalMessages[multi].script : gFollowerBasicMessages[emotion].script);
+        CallFollowerReaction(ctx, objEvent, gFollowerConditionalMessages[multi].script
+            ? gFollowerConditionalMessages[multi].script : gFollowerBasicMessages[emotion].script);
         return;
     }
     // otherwise, a basic or C-based message was picked
@@ -3217,7 +3234,7 @@ static void ChooseFollowerAction(struct ScriptContext *ctx, struct Pokemon *mon,
         return;
     }
     ctx->data[0] = (u32) gFollowerBasicMessages[emotion].messages[multi].text; // Load message text
-    ScriptCall(ctx, gFollowerBasicMessages[emotion].messages[multi].script ?
+    CallFollowerReaction(ctx, objEvent, gFollowerBasicMessages[emotion].messages[multi].script ?
                         gFollowerBasicMessages[emotion].messages[multi].script :
                         gFollowerBasicMessages[emotion].script);
 }
@@ -3229,11 +3246,24 @@ void GetFollowerAction(struct ScriptContext *ctx)
 
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE | SCREFF_HARDWARE);
     ScriptJump(ctx, EventScript_FollowerEnd);
-    obj = GetFollowerObject();
-    mon = GetFollowerInteractionMon(obj);
+    if (PrivateGarden_IsCurrentMap())
+    {
+        if (gSelectedObjectEvent >= OBJECT_EVENTS_COUNT)
+            return;
+        obj = &gObjectEvents[gSelectedObjectEvent];
+        if (obj->invisible || obj->offScreen || obj->spriteId >= MAX_SPRITES || !gSprites[obj->spriteId].inUse)
+            return;
+        mon = PrivateGarden_GetResidentMon(obj);
+    }
+    else
+    {
+        obj = GetFollowerObject();
+        mon = GetFollowerInteractionMon(obj);
+    }
     if (mon == NULL)
         return;
 
+    gSpecialVar_LastTalked = obj->localId;
     GetMonNickname(mon, gStringVar1);
     PlayCry_Script(GetMonData(mon, MON_DATA_SPECIES), CRY_MODE_NORMAL);
     ChooseFollowerAction(ctx, mon, obj);

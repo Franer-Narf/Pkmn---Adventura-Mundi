@@ -40,7 +40,7 @@ return function(F, S, standing)
     end
     return table.concat(t)
   end
-  local function resources(label)
+  local function resourceUsage()
     local heap, sprites, tiles, palettes, tasks = 0, 0, 0, 0, 0
     local addr = S.gHeap
     for _ = 1, 512 do
@@ -58,9 +58,14 @@ return function(F, S, standing)
       local bits = F.r8(S.sSpriteTileAllocBitmap + i)
       for j = 0, 7 do tiles = tiles + ((bits >> j) & 1) end
     end
+    return {heap = heap, sprites = sprites, oam = F.r8(S.sOamDummyIndex), obj_tiles = tiles,
+      palettes = palettes, tasks = tasks}
+  end
+  local function resources(label)
+    local usage = resourceUsage()
     F.L(string.format("RESOURCES %s heap=%d sprites=%d oam=%d obj_tiles=%d palettes=%d tasks=%d",
-      label, heap, sprites, F.r8(S.sOamDummyIndex), tiles, palettes, tasks))
-    return string.format("%d/%d/%d/%d/%d", heap, sprites, tiles, palettes, tasks)
+      label, usage.heap, usage.sprites, usage.oam, usage.obj_tiles, usage.palettes, usage.tasks))
+    return string.format("%d/%d/%d/%d/%d", usage.heap, usage.sprites, usage.obj_tiles, usage.palettes, usage.tasks)
   end
   local function talk(beforePress, sample)
     if not standing() or not turnToFollower() then return nil end
@@ -88,5 +93,6 @@ return function(F, S, standing)
     return nil, nickname
   end
 
-  return { displayed = displayed, visibleCount = visibleCount, turnToFollower = turnToFollower, resources = resources, talk = talk }
+  return { displayed = displayed, visibleCount = visibleCount, turnToFollower = turnToFollower,
+    resources = resources, resourceUsage = resourceUsage, rawString = rawString, talk = talk }
 end

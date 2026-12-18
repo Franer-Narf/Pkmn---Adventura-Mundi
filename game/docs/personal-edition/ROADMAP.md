@@ -1,6 +1,10 @@
+## Fase 7 — 7.3 en revisión
+
+El candidato de 7.3 acredita la interacción por ejemplar de RF-24 y V32-06, con las reglas compartidas de 5.7 y 5.8. El cierre espera aprobación expresa. El cultivo corresponde a 7.4. [Candidato y evidencia](PHASE7_3.md)
+
 ## Fase 7 — 7.2 cerrada en alcance dirigido
 
-`adventura-7.2-stable` acredita la representación temporal del equipo activo, el movimiento de hasta seis Pokémon, las colisiones y la restauración del acompañante. Este alcance de RF-24 y V32-06 cuenta con aprobación visual y 97/97 comprobaciones en mGBA. Las interacciones individuales corresponden a 7.3, pendiente de autorización expresa. El cultivo corresponde a 7.4. [Cierre y trazabilidad](PHASE7_2.md#cierre-estable)
+`adventura-7.2-stable` acredita la representación temporal del equipo activo, el movimiento de hasta seis Pokémon, las colisiones y la restauración del acompañante. Este alcance de RF-24 y V32-06 cuenta con aprobación visual y 97/97 comprobaciones en mGBA. Las interacciones individuales se registran en 7.3. El cultivo corresponde a 7.4. [Cierre y trazabilidad](PHASE7_2.md#cierre-estable)
 
 ## Fase 7 — 7.1 cerrada en alcance dirigido
 
