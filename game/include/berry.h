@@ -8,6 +8,8 @@ struct BerryTree *GetBerryTreeInfo(u8 id);
 bool32 ObjectEventInteractionWaterBerryTree(void);
 bool8 IsPlayerFacingEmptyBerryTreePatch(void);
 bool8 TryToWaterBerryTree(void);
+bool32 WaterBerryTree(struct BerryTree *tree);
+void InitPlantedBerryTree(struct BerryTree *tree, enum BerryId berry, u8 stage, bool8 allowGrowth);
 void ClearBerryTrees(void);
 void BerryTreeTimeUpdate(s32 minutes);
 void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth);

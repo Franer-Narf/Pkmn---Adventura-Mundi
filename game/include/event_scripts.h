@@ -5,6 +5,9 @@ extern const u8 EventScript_Follower[];
 extern const u8 EventScript_FollowerEnd[];
 extern const u8 EventScript_FollowerGeneric[];
 extern const u8 EventScript_FollowerLovesYou[];
+extern const u8 EventScript_PrivateGardenBerry[];
+extern const u8 EventScript_PrivateGardenPlant[];
+extern const u8 EventScript_PrivateGardenWatered[];
 
 extern const u8 EventScript_FollowerIsShivering[];
 extern const u8 EventScript_GardenPokemonShivering[];

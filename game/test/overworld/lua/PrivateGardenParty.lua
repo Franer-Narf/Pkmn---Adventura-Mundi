@@ -144,7 +144,12 @@ local function closeParty()
   return B.await(function() return at(garden) end, "B", 700)
 end
 local function setTime(minute)
-  F.w16(F.sb2() + 14, 0)
+  if os.getenv("PW_GARDEN_CROP_STRESS") == "1" then
+    local hours = F.r16(F.sb2() + 14)
+    if minute < F.r8(F.sb2() + 16) then F.w16(F.sb2() + 14, hours + 1) end
+  else
+    F.w16(F.sb2() + 14, 0)
+  end
   F.w8(F.sb2() + 16, minute)
   F.w8(F.sb2() + 17, 0)
   F.idle(340)
@@ -535,6 +540,20 @@ local function stress()
   local expectedTeam = {{249}, {250, shiny=true}, {208}, {321, shiny=true}, {382}, {384, shiny=true}}
   local expected = expectedGraphics(expectedTeam)
   if not F.check("six large species spawn through the actual door", prepare(expectedTeam) and enter() and inspect(expected,true)) then return end
+  local withCrops = os.getenv("PW_GARDEN_CROP_STRESS") == "1"
+  local function cropGreen()
+    return F.r16(S.gPlttBufferUnfaded + 12 * 32 + 3 * 2)
+  end
+  local function matureCrops()
+    for i=0,27 do
+      local addr = i < 3 and F.sb1()+S.SaveBlock1.berryTrees+(125+i)*8
+        or F.sb1()+S.SaveBlock1.privateGardenTrees+(i-3)*8
+      if F.r8(addr+1)&7~=5 then return false end
+    end
+    return true
+  end
+  if withCrops and not F.check("28 fully grown crops coexist with only the seven field objects",
+    matureCrops() and inspect(expected,true)) then return end
   F.leg(10,7)
   setTime(10)
   script(string.char(0xA4, 3, 0, 0xA5, 2))
@@ -553,8 +572,16 @@ local function stress()
     S.gReservedSpritePaletteCount and F.r8(S.gReservedSpritePaletteCount) or -1))
   F.check("six different live palettes and six 64x64 sprites in daylight rain",
     present and unique == 6 and large == 6 and F.r8(S.gTimeOfDay) == 1 and F.r8(S.gWeather+0x210) == 3)
+  if withCrops then
+    F.check("daylight rain retains the local crop base palette", cropGreen() == 750)
+  end
   follower.resources("six-large-day-rain")
   F.shot("six-day-rain")
+  if withCrops then
+    F.leg(8,7); F.shot("mature-six-day-west")
+    F.leg(12,7); F.shot("mature-six-day-east")
+    F.leg(10,7)
+  end
   local day = talk(0, {label="rain-reaction", measure=true})
   F.check("daylight rain preserves six large sprites during a reaction", receivedReaction(day,"LUGIA")
     and F.r8(S.gWeather+0x210) == 3 and inspect(expected,true))
@@ -576,8 +603,17 @@ local function stress()
   F.check("all six walk independently while respecting the meadow and other objects", valid and movers == 6)
   setTime(21)
   F.check("the same six palettes and graphics remain usable at night", F.r8(S.gTimeOfDay) == 3 and inspect(expected,true,true))
+  if withCrops then
+    F.check("night lighting tints crops without replacing their base palette",
+      cropGreen() == 750 and F.r16(S.gPlttBufferFaded + 12 * 32 + 3 * 2) ~= cropGreen())
+  end
   follower.resources("six-large-night-rain")
   F.shot("six-night")
+  if withCrops then
+    F.leg(8,7); F.shot("mature-six-night-west")
+    F.leg(12,7); F.shot("mature-six-night-east")
+    F.leg(10,7)
+  end
   local night = talk(1, {label="night-reaction", measure=true})
   F.check("night rain preserves six large sprites during an individual reaction", receivedReaction(night,"HO OH")
     and F.r8(S.gTimeOfDay) == 3 and inspect(expected,true))
@@ -611,6 +647,9 @@ local function stress()
     if savedId >= 128 and savedId < 134 then cleanSnapshot = false end
   end
   F.check("no resident local ID is written into the saved object snapshots", cleanSnapshot)
+  if withCrops then
+    F.check("Continue keeps 28 ripe crops alongside all six reconstructed Pokémon", matureCrops() and inspect(expected,true))
+  end
   script(string.char(0xA4, 4, 0, 0xA5, 2))
   F.idle(180)
   F.check("snow animation can coexist with the six distinct large residents",

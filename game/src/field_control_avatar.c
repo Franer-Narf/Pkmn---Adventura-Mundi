@@ -342,6 +342,9 @@ static const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileB
     if (script != NULL)
         return script;
 
+    if (PrivateGarden_IsCropPlot(position->x, position->y))
+        return EventScript_PrivateGardenBerry;
+
     script = GetInteractedMetatileScript(position, metatileBehavior, direction);
     if (script != NULL)
         return script;

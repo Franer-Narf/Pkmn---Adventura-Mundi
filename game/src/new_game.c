@@ -18,6 +18,7 @@
 #include "pokeblock.h"
 #include "dewford_trend.h"
 #include "berry.h"
+#include "private_garden.h"
 #include "rtc.h"
 #include "easy_chat.h"
 #include "event_data.h"
@@ -224,6 +225,7 @@ void NewGameInitData(void)
     ResetGabbyAndTy();
     ClearSecretBases();
     ClearBerryTrees();
+    PrivateGarden_InitCrops();
     SetMoney(&gSaveBlock1Ptr->money, 3000);
     SetCoins(0);
     ResetLinkContestBoolean();

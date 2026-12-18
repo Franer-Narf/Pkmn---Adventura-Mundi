@@ -1,3 +1,7 @@
+## 7.4 — compilación de revisión
+
+Compilación incremental desde `game/` con `make modern -j8`. Enlace de 23.181.332 B de ROM, 239.484 B de EWRAM y 28.204 B de IWRAM. Los artefactos y guardados de mGBA permanecen en la caché local. [SHA-256 y reproducción](PHASE7_4.md#compilación-y-reproducción)
+
 ## 7.1 — compilación incremental y evidencia
 
 Candidato creado en Debian con el entorno compartido y `make modern -j8`. [Comandos reproducibles, partidas instrumentales y hashes](PHASE7_1.md#reproducción).

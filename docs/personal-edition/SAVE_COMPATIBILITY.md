@@ -1,3 +1,11 @@
+## 7.4 — asignación persistente para el huerto privado
+
+La reserva `reservedUnionRoomChat` de 212 B solo tenía una declaración en 7.3. La asignación aprobada ocupa 200 B en 0x38A0–0x3967 y 4 B en 0x3968–0x396B para `GRD4`. Los 8 B de 0x396C–0x3973 quedan libres. Los 24 B de 0x1E84–0x1E9B, correspondientes a los IDs nativos 125–127, quedan asignados al huerto. Los IDs 0, 57, 101, 104 y 122 quedan fuera de futuras reasignaciones sin auditoría. La reserva separada de 16 B de Record Mixing Gift se conserva. Estos intervalos son relativos a SaveBlock1.
+
+Se conserva el tamaño de 14.752 B de SaveBlock1 y el de 3.892 B de SaveBlock2, el formato v16/AMND, los offsets posteriores y ambos slots. Sin marcador, el primer arranque válido de 7.4 vacía los 28 registros privados en memoria, también si la reserva tenía datos. Al guardar se persiste el marcador con las plantas y la mochila. La sonda y las dos recuperaciones de slot comprueban estos límites.
+
+La carga de partidas propias de 7.3 en 7.4 está acreditada. Para volver a 7.3, utilizar una copia guardada antes de 7.4. Una ROM anterior que admita el archivo v16 puede ignorar los 25 registros adicionales y volver a procesar como regionales los tres registros de la cola que aún estuvieran creciendo. Mantener el formato permite continuar hacia adelante, pero no garantiza conservar el huerto al guardar y volver desde una versión anterior. [Auditoría y pruebas](PHASE7_4.md#auditoría-y-asignación-del-guardado)
+
 ## 7.1 — persistencia de la posición en la parcela
 
 El mapa 0x6503 se añade sin renumerar IDs existentes. Las banderas 0xDD8 y 0xDD9 protegen el acceso. Coste de persistencia 0 B, SaveBlock2 3.892 B con cuenta en 0xF30 y margen 76 B. El candidato carga partidas propias de 6.9. Verificación de ambos slots, checksums y recuperación de la generación anterior con la posición, el reloj, ambos saldos y todo el estado de la misma generación. [Pruebas de guardado](PHASE7_1.md#resultados).
