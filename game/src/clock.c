@@ -2,6 +2,8 @@
 #include "berry.h"
 #include "clock.h"
 #include "play_time.h"
+#include "private_garden.h"
+#include "private_island.h"
 #include "dewford_trend.h"
 #include "event_data.h"
 #include "field_specials.h"
@@ -19,7 +21,7 @@
 #include "apricorn_tree.h"
 
 static void UpdatePerDay(struct Time *localTime);
-static void UpdatePerMinute(struct Time *localTime);
+static void UpdatePerMinute(bool32 updateRegionalTrees);
 
 void InitTimeBasedEvents(void)
 {
@@ -32,12 +34,22 @@ void InitTimeBasedEvents(void)
 
 void DoTimeBasedEvents(void)
 {
-    if (FlagGet(FLAG_SYS_CLOCK_SET) && !InPokemonCenter())
+    bool32 clockSet;
+
+    if (InPokemonCenter())
+        return;
+
+    clockSet = FlagGet(FLAG_SYS_CLOCK_SET);
+    if (clockSet)
     {
         RtcCalcLocalTime();
         UpdatePerDay(&gLocalTime);
-        UpdatePerMinute(&gLocalTime);
     }
+
+    // Older homeowners may never have set the bedroom clock. The private
+    // garden still runs on played minutes, with the original regional gate intact.
+    if (clockSet || PrivateIsland_HasChalet())
+        UpdatePerMinute(clockSet);
 }
 
 void UpdateDailySeed(void)
@@ -80,16 +92,20 @@ static void UpdatePerDay(struct Time *localTime)
     *days = (u16)currentDay;
 }
 
-static void UpdatePerMinute(struct Time *localTime)
+static void UpdatePerMinute(bool32 updateRegionalTrees)
 {
     u32 now = AdventuraTime_GetElapsedSeconds() / 60;
-    u32 elapsed = now - gSaveBlock2Ptr->adventuraLastBerryMinute;
+    u32 last = gSaveBlock2Ptr->adventuraLastBerryMinute;
 
     // Berry growth keeps its original minute-of-play pacing. The virtual day
     // governs daily events, not a 48x acceleration of existing crops.
-    if (elapsed != 0)
+    if (now > last)
     {
-        BerryTreeTimeUpdate(elapsed > 0x7FFFFFFF ? 0x7FFFFFFF : elapsed);
+        u32 elapsed = now - last;
+        s32 span = elapsed > 0x7FFFFFFF ? 0x7FFFFFFF : elapsed;
+        if (updateRegionalTrees)
+            BerryTreeTimeUpdate(span);
+        PrivateGarden_CropTimeUpdate(span);
         gSaveBlock2Ptr->adventuraLastBerryMinute = now;
     }
 }

@@ -14,6 +14,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "pokenav.h"
+#include "private_garden.h"
 #include "script.h"
 #include "secret_base.h"
 #include "trainer_hill.h"
@@ -1058,11 +1059,15 @@ void CopyPrimaryTilesetToVram(struct MapLayout const *mapLayout)
 void CopySecondaryTilesetToVram(struct MapLayout const *mapLayout)
 {
     CopyTilesetToVram(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
+    if (mapLayout == gMapHeader.mapLayout && gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_GARDEN)
+        PrivateGarden_LoadCropTiles();
 }
 
 void CopySecondaryTilesetToVramUsingHeap(struct MapLayout const *mapLayout)
 {
     CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
+    if (mapLayout == gMapHeader.mapLayout && gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_GARDEN)
+        PrivateGarden_LoadCropTiles();
 }
 
 static void LoadPrimaryTilesetPalette(struct MapLayout const *mapLayout)
@@ -1073,6 +1078,8 @@ static void LoadPrimaryTilesetPalette(struct MapLayout const *mapLayout)
 void LoadSecondaryTilesetPalette(struct MapLayout const *mapLayout, bool8 skipFaded)
 {
     LoadTilesetPalette(mapLayout->secondaryTileset, GetNumPalsInPrimary(mapLayout) * 16, (NUM_PALS_TOTAL - GetNumPalsInPrimary(mapLayout)) * PLTT_SIZE_4BPP, skipFaded, GetNumPalsInPrimary(mapLayout));
+    if (mapLayout == gMapHeader.mapLayout && gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_GARDEN)
+        PrivateGarden_LoadCropPalette(skipFaded);
 }
 
 void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)
@@ -1080,7 +1087,7 @@ void CopyMapTilesetsToVram(struct MapLayout const *mapLayout)
     if (mapLayout)
     {
         CopyTilesetToVramUsingHeap(mapLayout->primaryTileset, GetNumTilesInPrimary(mapLayout), 0);
-        CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - GetNumTilesInPrimary(mapLayout), GetNumTilesInPrimary(mapLayout));
+        CopySecondaryTilesetToVramUsingHeap(mapLayout);
     }
 }
 

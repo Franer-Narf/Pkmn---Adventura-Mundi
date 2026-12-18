@@ -1,3 +1,7 @@
+## 7.4 — validación del huerto privado
+
+Pruebas dirigidas sobre la compilación WIP. Incluyen el ciclo en 28 casillas, una repetición con el RTC desactivado, coexistencia con seis Pokémon de 64 × 64, los tres viajes regionales, cultivo convencional y la recuperación de dos generaciones con plantas y mochila. ABI 67/67, constantes 26/26, Arceus 18/18 y ambos slots de cada recuperación con 14/14 sectores. [Resultados y comandos](PHASE7_4.md#validación-dirigida)
+
 ## 7.3 — validación de las interacciones en la parcela
 
 El cierre reutiliza las 180/180 comprobaciones de mGBA del candidato aprobado. La validación incluye dos ejemplares idénticos, iconos asociados por ranura, animaciones en el propio sitio, los umbrales de regalo, guardados 7.2 y regresión del acompañante. [Casos y reproducción](PHASE7_3.md#validación-dirigida)

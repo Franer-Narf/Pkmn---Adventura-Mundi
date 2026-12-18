@@ -8,6 +8,7 @@
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
 #include "berry.h"
+#include "private_garden.h"
 #include "berry_powder.h"
 #include "bike.h"
 #include "coins.h"
@@ -1002,9 +1003,12 @@ void ItemUseOutOfBattle_Berry(u8 taskId)
 
 static void ItemUseOnFieldCB_Berry(u8 taskId)
 {
-    RemoveBagItem(gSpecialVar_ItemId, 1);
+    bool32 inPrivateGarden = PrivateGarden_IsCurrentMap();
+    if (!inPrivateGarden)
+        RemoveBagItem(gSpecialVar_ItemId, 1);
     LockPlayerFieldControls();
-    ScriptContext_SetupScript(BerryTree_EventScript_ItemUsePlantBerry);
+    ScriptContext_SetupScript(inPrivateGarden
+        ? EventScript_PrivateGardenPlant : BerryTree_EventScript_ItemUsePlantBerry);
     DestroyTask(taskId);
 }
 
@@ -1029,7 +1033,8 @@ void ItemUseOutOfBattle_WailmerPail(u8 taskId)
 static void ItemUseOnFieldCB_WailmerPailBerry(u8 taskId)
 {
     LockPlayerFieldControls();
-    ScriptContext_SetupScript(BerryTree_EventScript_ItemUseWailmerPail);
+    ScriptContext_SetupScript(PrivateGarden_IsCurrentMap()
+        ? EventScript_PrivateGardenWatered : BerryTree_EventScript_ItemUseWailmerPail);
     DestroyTask(taskId);
 }
 

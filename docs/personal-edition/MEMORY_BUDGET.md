@@ -1,3 +1,7 @@
+## 7.4 — cultivos en capas de fondo
+
+El huerto reserva localmente 1.280 B de tiles BG y 32 B de paleta BG. Consume cero objetos, sprites, memoria OBJ o tareas. La ROM enlazada mide 23.181.332 B (+4.320 B sobre 7.3). EWRAM, IWRAM y los tamaños de guardado se conservan. [Mediciones bajo lluvia y con seis Pokémon](PHASE7_4.md#gráficos-y-recursos)
+
 ## 7.3 — interacciones con seis Pokémon
 
 La compilación validada de 7.3 enlaza 23.177.012 B de ROM (+424 B), 239.484 B de EWRAM y 28.204 B de IWRAM. SaveBlock2 conserva 3.892 B. Con seis Pokémon de 64 × 64 y lluvia, los máximos observados durante la reacción y el diálogo fueron 458 tiles OBJ y 9 paletas OBJ. El menú registró 870 tiles OBJ. [Comparativa y mediciones](PHASE7_3.md#memoria-y-recursos)

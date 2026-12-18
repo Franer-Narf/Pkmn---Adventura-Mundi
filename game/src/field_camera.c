@@ -8,9 +8,11 @@
 #include "gpu_regs.h"
 #include "menu.h"
 #include "overworld.h"
+#include "private_garden.h"
 #include "rotating_gate.h"
 #include "sprite.h"
 #include "text.h"
+#include "constants/layouts.h"
 
 //EWRAM_DATA bool8 gUnusedBikeCameraAheadPanback = FALSE;   //  Old EWRAM variable that was never set to anything other than false
 
@@ -240,6 +242,8 @@ static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x,
         metatileId -= GetNumMetatilesInPrimary(mapLayout);
     }
     DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
+    if (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_GARDEN)
+        PrivateGarden_DrawCrop(x, y, offset);
 }
 
 static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)

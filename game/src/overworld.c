@@ -54,6 +54,7 @@
 #include "oras_dowse.h"
 #include "palette.h"
 #include "play_time.h"
+#include "private_garden.h"
 #include "random.h"
 #include "renewable_hidden_items.h"
 #include "roamer.h"
@@ -2019,6 +2020,9 @@ void UpdateAltBgPalettes(u16 palettes)
     u32 i = 1;
     if (!MapHasNaturalLight(gMapHeader.mapType))
         return;
+    // The garden loads its own base crop colors. Time and weather still tint them.
+    if (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_GARDEN)
+        palettes &= ~(1 << PRIVATE_GARDEN_CROP_BG_PALETTE);
     palettes &= ~((1 << GetNumPalsInPrimary(gMapHeader.mapLayout)) - 1) | primary->swapPalettes;
     palettes &= ((1 << GetNumPalsInPrimary(gMapHeader.mapLayout)) - 1) | (secondary->swapPalettes << GetNumPalsInPrimary(gMapHeader.mapLayout));
     palettes &= PALETTES_MAP ^ (1 << 0); // don't blend palette 0, [13,15]

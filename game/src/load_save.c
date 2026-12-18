@@ -179,6 +179,11 @@ STATIC_ASSERT(offsetof(struct SaveBlock1, gameStats) == 6556, SaveBlock1GameStat
 // repo CFLAGS (-mabi=apcs-gnu -march=armv4t); sizeof(struct BerryTree) is 8, so slot N is at
 // berryTrees + 8*N.
 STATIC_ASSERT(offsetof(struct SaveBlock1, berryTrees) == 6812, SaveBlock1BerryTreesMoved_RegenLuaSymbols);
+STATIC_ASSERT(sizeof(struct SaveBlock1) == 14752, PrivateGardenSaveBlock1Size);
+STATIC_ASSERT(offsetof(struct SaveBlock1, privateGardenTrees) == 0x38A0, PrivateGardenTreeOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, privateGardenMarker) == 0x3968, PrivateGardenMarkerOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock1, reservedAfterPrivateGarden) == 0x396C, PrivateGardenReserveOffset);
+STATIC_ASSERT(sizeof(((struct SaveBlock1 *)0)->reservedAfterPrivateGarden) == 8, PrivateGardenReserveSize);
 STATIC_ASSERT(sizeof(struct BerryTree) == 8, BerryTreeSizeChanged_RegenLuaSymbols);
 // #203: DaycareFullPartyEgg.lua RAM-stuffs the daycare bank to force the "no room for the egg"
 // branch. It hardcoded 0x3434 while global.h's comment said /*0x3030*/, and nothing pinned either

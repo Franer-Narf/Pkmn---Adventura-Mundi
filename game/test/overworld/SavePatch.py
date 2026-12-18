@@ -65,6 +65,10 @@ PROBED = {
     'SB1.gameStats':       ('offsetof(struct SaveBlock1, gameStats)', 6556),
     'SB1.dexSeen':         ('offsetof(struct SaveBlock1, dexSeen)', 13900),
     'SB1.dexCaught':       ('offsetof(struct SaveBlock1, dexCaught)', 14029),
+    'BerryTree.size':      ('sizeof(struct BerryTree)', 8),
+    'SB1.privateGardenTrees': ('offsetof(struct SaveBlock1, privateGardenTrees)', 0x38A0),
+    'SB1.privateGardenMarker': ('offsetof(struct SaveBlock1, privateGardenMarker)', 0x3968),
+    'SB1.reservedAfterPrivateGarden': ('offsetof(struct SaveBlock1, reservedAfterPrivateGarden)', 0x396C),
     'NUM_DEX_FLAG_BYTES':  ('NUM_DEX_FLAG_BYTES', 129),
 
 

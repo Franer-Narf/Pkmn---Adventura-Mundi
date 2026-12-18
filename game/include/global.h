@@ -1337,12 +1337,11 @@ struct SaveBlock1
     /*0x3???*/ u8 reservedRecordMixingGift[16];
     /*0x3???*/ LilycoveLady lilycoveLady;
     /*0x3???*/ struct TrainerNameRecord trainerNameRecords[20];
-    // Was `u8 registeredTexts[UNION_ROOM_KB_ROW_COUNT][21]` behind FREE_UNION_ROOM_CHAT
-    // (which must NEVER be flipped - it lives in checksummed SaveBlock1 and shifts
-    // flags/vars/bag). Its only user was union_room_chat.c, compiled out by issue #59.
-    // 212 = the compiler-probed footprint: 210 bytes of array + 2 alignment bytes that
-    // sat before trainerHill, folded in so the next offset cannot move.
-    /*0x3???*/ u8 reservedUnionRoomChat[212];
+    // The disabled Union Room chat reserved this 212-byte span in v16.
+    // 7.4 assigns its first 204 bytes to the private garden.
+    /*0x38A0*/ struct BerryTree privateGardenTrees[BERRY_TREE_PRIVATE_GARDEN_EXTRA_COUNT];
+    /*0x3968*/ u32 privateGardenMarker;
+    /*0x396C*/ u8 reservedAfterPrivateGarden[8];
 #if FREE_TRAINER_HILL == FALSE
     /*0x3???*/ struct TrainerHillSave trainerHill;
 #endif //FREE_TRAINER_HILL

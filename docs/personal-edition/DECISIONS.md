@@ -1,3 +1,7 @@
+## 7.4 — asignación aprobada y D-06
+
+La aprobación técnica asigna los registros libres 125–127 y 204 B de la reserva del antiguo chat inalámbrico. En ese tramo se guardan 25 registros (200 B) y el marcador (4 B). Los últimos 8 B siguen libres. El huerto usa capas de fondo y se interactúa con él por coordenadas. D-06 se resuelve en este candidato mediante las fórmulas originales de Gen 3 y la conservación de plantas maduras. La aceptación visual y funcional sigue pendiente. [Detalles del candidato](PHASE7_4.md)
+
 ## 7.3 — aprobación visual y funcional de las interacciones
 
 La aprobación expresa de `5275a62a` cierra las interacciones individuales del equipo en la parcela. Para respetar las colisiones, las reacciones que recorrerían una casilla vecina se ejecutan en el sitio. El crédito de regalo se comparte con el acompañante según las reglas de 5.8. [Registro del cierre](PHASE7_3.md#cierre-estable)

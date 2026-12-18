@@ -210,7 +210,11 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_KANTO_CHERI_5      123  // Route 6, second plot
 #define BERRY_TREE_KANTO_SITRUS_3     124  // Route 25, second plot
 
-// Slots 125-127 are unused. Keep this array size stable for save compatibility.
+// The private garden owns slots 125-127. The remaining plots live in SaveBlock1's garden allocation.
+#define BERRY_TREE_PRIVATE_GARDEN_FIRST 125
+#define BERRY_TREE_PRIVATE_GARDEN_LEGACY_COUNT 3
+#define BERRY_TREE_PRIVATE_GARDEN_EXTRA_COUNT 25
+#define BERRY_TREE_PRIVATE_GARDEN_COUNT (BERRY_TREE_PRIVATE_GARDEN_LEGACY_COUNT + BERRY_TREE_PRIVATE_GARDEN_EXTRA_COUNT)
 #define BERRY_TREES_COUNT 128
 
 #endif // GUARD_CONSTANTS_BERRY_H

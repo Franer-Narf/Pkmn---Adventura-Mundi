@@ -8,6 +8,7 @@
 #include "item.h"
 #include "item_menu.h"
 #include "main.h"
+#include "private_garden.h"
 #include "random.h"
 #include "script.h"
 #include "script_pokemon_util.h"
@@ -2380,10 +2381,8 @@ struct BerryTree *GetBerryTreeInfo(u8 id)
     return &gSaveBlock1Ptr->berryTrees[id];
 }
 
-bool32 ObjectEventInteractionWaterBerryTree(void)
+bool32 WaterBerryTree(struct BerryTree *tree)
 {
-    struct BerryTree *tree = GetBerryTreeInfo(GetObjectEventBerryTreeId(gSelectedObjectEvent));
-
     if (OW_BERRY_MOISTURE)
     {
         tree->moistureLevel = 100;
@@ -2416,8 +2415,15 @@ bool32 ObjectEventInteractionWaterBerryTree(void)
     return TRUE;
 }
 
+bool32 ObjectEventInteractionWaterBerryTree(void)
+{
+    return WaterBerryTree(GetBerryTreeInfo(GetObjectEventBerryTreeId(gSelectedObjectEvent)));
+}
+
 bool8 IsPlayerFacingEmptyBerryTreePatch(void)
 {
+    if (PrivateGarden_IsCurrentMap())
+        return PrivateGarden_IsFacingEmptyPlot();
     if (GetObjectEventScriptPointerPlayerFacing() == BerryTreeScript
      && GetStageByBerryTreeId(GetObjectEventBerryTreeId(gSelectedObjectEvent)) == BERRY_STAGE_NO_BERRY)
         return TRUE;
@@ -2427,6 +2433,8 @@ bool8 IsPlayerFacingEmptyBerryTreePatch(void)
 
 bool8 TryToWaterBerryTree(void)
 {
+    if (PrivateGarden_IsCurrentMap())
+        return PrivateGarden_TryWaterCrop();
     if (GetObjectEventScriptPointerPlayerFacing() != BerryTreeScript)
         return FALSE;
     else
@@ -2492,88 +2500,124 @@ static u16 GetMulchAffectedGrowthRate(u16 berryDuration, u8 mulch, u8 stage)
     return berryDuration;
 }
 
-void BerryTreeTimeUpdate(s32 minutes)
+static void UpdateBerryTree(struct BerryTree *tree, s32 minutes, bool32 holdGardenRipe)
 {
-    int i;
+    bool32 keepRipe = OW_BERRY_IMMORTAL || holdGardenRipe;
     u32 drainVal;
-    struct BerryTree *tree;
 
-    for (i = 0; i < BERRY_TREES_COUNT; i++)
+    if (tree->berry && tree->stage && !tree->stopGrowth && (!keepRipe || tree->stage != BERRY_STAGE_BERRIES))
     {
-        tree = &gSaveBlock1Ptr->berryTrees[i];
-
-        if (tree->berry && tree->stage && !tree->stopGrowth && (!OW_BERRY_IMMORTAL || tree->stage != BERRY_STAGE_BERRIES))
+        if (!keepRipe && (minutes >= GetStageDurationByBerryType(tree->berry) * 71))
         {
-            if ((!OW_BERRY_IMMORTAL) && (minutes >= GetStageDurationByBerryType(tree->berry) * 71))
-            {
-                *tree = gBlankBerryTree;
-            }
-            else
-            {
-                s32 time = minutes;
+            *tree = gBlankBerryTree;
+        }
+        else
+        {
+            s32 time = minutes;
 
-                // Check moisture gradient, pests and weeds
-                while (time > 0 && tree->stage != BERRY_STAGE_BERRIES)
+            // These counters have no effect when the optional systems are disabled.
+            if (holdGardenRipe && !OW_BERRY_MOISTURE && !OW_BERRY_WEEDS && !OW_BERRY_PESTS)
+            {
+                tree->moistureClock = (tree->moistureClock + (u32)time) % 120;
+                time = 0;
+            }
+
+            // Check moisture gradient, pests and weeds.
+            while (time > 0 && tree->stage != BERRY_STAGE_BERRIES)
+            {
+                tree->moistureClock += 1;
+                time -= 1;
+                if (tree->moistureClock % 60 == 0)
                 {
-                    tree->moistureClock += 1;
-                    time -= 1;
-                    if (tree->moistureClock % 60 == 0)
+                    if (OW_BERRY_MOISTURE)
                     {
-                        if (OW_BERRY_MOISTURE)
+                        drainVal = (OW_BERRY_DRAIN_RATE == GEN_4) ? GetDrainRateByBerryType(tree->berry) : (OW_BERRY_DRAIN_RATE == GEN_6_XY) ? 4 : 25;
+                        if (OW_BERRY_MULCH_USAGE)
                         {
-                            drainVal = (OW_BERRY_DRAIN_RATE == GEN_4) ? GetDrainRateByBerryType(tree->berry) : (OW_BERRY_DRAIN_RATE == GEN_6_XY) ? 4 : 25;
-                            if (OW_BERRY_MULCH_USAGE)
-                            {
-                                if (tree->mulch == ITEM_TO_MULCH(ITEM_GROWTH_MULCH))
-                                    drainVal *= 2;
-                                if (tree->mulch == ITEM_TO_MULCH(ITEM_DAMP_MULCH))
-                                    drainVal /= 2;
-                                if (tree->mulch == ITEM_TO_MULCH(ITEM_BOOST_MULCH) || tree->mulch == ITEM_TO_MULCH(ITEM_AMAZE_MULCH))
-                                    drainVal = 25;
-                            }
-                            if (OW_BERRY_ALWAYS_WATERABLE && tree->moistureLevel == 0)
-                            {
-                                if (tree->berryYield > GetBerryInfo(tree->berry)->minYield + GetBerryInfo(tree->berry)->maxYield / 5)
-                                    tree->berryYield -= GetBerryInfo(tree->berry)->maxYield / 5;
-                                else
-                                    tree->berryYield = GetBerryInfo(tree->berry)->minYield;
-                            }
-                            else if (tree->moistureLevel <= drainVal)
-                                tree->moistureLevel = 0;
+                            if (tree->mulch == ITEM_TO_MULCH(ITEM_GROWTH_MULCH))
+                                drainVal *= 2;
+                            if (tree->mulch == ITEM_TO_MULCH(ITEM_DAMP_MULCH))
+                                drainVal /= 2;
+                            if (tree->mulch == ITEM_TO_MULCH(ITEM_BOOST_MULCH) || tree->mulch == ITEM_TO_MULCH(ITEM_AMAZE_MULCH))
+                                drainVal = 25;
+                        }
+                        if (OW_BERRY_ALWAYS_WATERABLE && tree->moistureLevel == 0)
+                        {
+                            if (tree->berryYield > GetBerryInfo(tree->berry)->minYield + GetBerryInfo(tree->berry)->maxYield / 5)
+                                tree->berryYield -= GetBerryInfo(tree->berry)->maxYield / 5;
                             else
-                                tree->moistureLevel -= drainVal;
-                            if (OW_BERRY_DRAIN_RATE == GEN_6_XY && tree->moistureLevel <= 4) // Without variable drain rate (and without mulches), this needs to trigger after 24 hours, hence the extra check
-                                tree->moistureLevel = 0;
+                                tree->berryYield = GetBerryInfo(tree->berry)->minYield;
                         }
-                        if (tree->moistureClock == 120)
-                        {
-                            TryForWeeds(tree);
-                            TryForPests(tree);
-                            tree->moistureClock = 0;
-                        }
+                        else if (tree->moistureLevel <= drainVal)
+                            tree->moistureLevel = 0;
+                        else
+                            tree->moistureLevel -= drainVal;
+                        if (OW_BERRY_DRAIN_RATE == GEN_6_XY && tree->moistureLevel <= 4) // Without variable drain rate (and without mulches), this needs to trigger after 24 hours, hence the extra check
+                            tree->moistureLevel = 0;
+                    }
+                    if (tree->moistureClock == 120)
+                    {
+                        TryForWeeds(tree);
+                        TryForPests(tree);
+                        tree->moistureClock = 0;
                     }
                 }
+            }
 
-                // Check Berry growth
-                time = minutes;
+            // Check Berry growth
+            time = minutes;
 
-                while (time != 0)
+            while (time != 0)
+            {
+                if (tree->minutesUntilNextStage > time)
                 {
-                    if (tree->minutesUntilNextStage > time)
+                    tree->minutesUntilNextStage -= time;
+                    break;
+                }
+                time -= tree->minutesUntilNextStage;
+                tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetStageDurationByBerryType(tree->berry), tree->mulch, tree->stage);
+                if (!BerryTreeGrow(tree))
+                    break;
+                if (tree->stage == BERRY_STAGE_BERRIES)
+                {
+                    if (holdGardenRipe)
                     {
-                        tree->minutesUntilNextStage -= time;
+                        tree->stopGrowth = TRUE;
                         break;
                     }
-                    time -= tree->minutesUntilNextStage;
-                    tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetStageDurationByBerryType(tree->berry), tree->mulch, tree->stage);
-                    if (!BerryTreeGrow(tree))
-                        break;
-                    if (tree->stage == BERRY_STAGE_BERRIES)
-                        tree->minutesUntilNextStage = GetStageDurationByBerryType(tree->berry) * ((tree->mulch == ITEM_TO_MULCH(ITEM_STABLE_MULCH)) ? 6 : 4);
+                    tree->minutesUntilNextStage = GetStageDurationByBerryType(tree->berry) * ((tree->mulch == ITEM_TO_MULCH(ITEM_STABLE_MULCH)) ? 6 : 4);
                 }
             }
         }
     }
+}
+
+void BerryTreeTimeUpdate(s32 minutes)
+{
+    if (minutes <= 0)
+        return;
+
+    for (u32 i = 0; i < BERRY_TREE_PRIVATE_GARDEN_FIRST; i++)
+        UpdateBerryTree(&gSaveBlock1Ptr->berryTrees[i], minutes, FALSE);
+}
+
+void PrivateGarden_CropTimeUpdate(s32 minutes)
+{
+    bool32 changed = FALSE;
+
+    if (minutes <= 0)
+        return;
+
+    for (u32 i = 0; i < BERRY_TREE_PRIVATE_GARDEN_COUNT; i++)
+    {
+        struct BerryTree *tree = PrivateGarden_GetCrop(i);
+        u8 stage = tree->stage;
+        UpdateBerryTree(tree, minutes, TRUE);
+        if (tree->stage != stage)
+            changed = TRUE;
+    }
+    if (changed)
+        PrivateGarden_RedrawCrops();
 }
 
 // Continue can replay trees at old map coordinates or omit a newly added
@@ -2600,10 +2644,8 @@ void RestoreChangedBerryPlots(struct ScriptContext *ctx)
         TrySpawnObjectEvents(0, 0);
 }
 
-void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth)
+void InitPlantedBerryTree(struct BerryTree *tree, enum BerryId berry, u8 stage, bool8 allowGrowth)
 {
-    struct BerryTree *tree = GetBerryTreeInfo(id);
-
     tree->berry = berry;
     tree->minutesUntilNextStage = GetMulchAffectedGrowthRate(GetStageDurationByBerryType(berry), tree->mulch, stage);
     tree->stage = stage;
@@ -2627,7 +2669,11 @@ void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth)
     // allowGrowth is always true for berry trees the player has planted
     if (!allowGrowth)
         tree->stopGrowth = TRUE;
+}
 
+void PlantBerryTree(u8 id, enum BerryId berry, u8 stage, bool8 allowGrowth)
+{
+    InitPlantedBerryTree(GetBerryTreeInfo(id), berry, stage, allowGrowth);
     SetTreeMutations(id, berry);
 }
 
