@@ -1,3 +1,7 @@
+## 7.3 — interacción individual en la parcela estable
+
+Aprobación visual y funcional del 2026-12-18 sobre `5275a62a`. `adventura-7.3-stable` cierra las reacciones por ranura, la vuelta al paseo y la oportunidad de regalo compartida. El cierre documental reutiliza la compilación validada y las 180/180 comprobaciones de mGBA. [Evidencia y hashes](PHASE7_3.md#cierre-estable)
+
 ## 7.2 — equipo activo en la parcela
 
 Aprobación visual del 2026-12-18 sobre `88883a9a`. `adventura-7.2-stable` cierra el movimiento y la representación de hasta seis Pokémon del equipo activo y la restauración del acompañante al regresar al chalet. El cierre documental reutiliza la compilación y las 97/97 comprobaciones del candidato en mGBA. [Evidencia y hashes](PHASE7_2.md#cierre-estable)

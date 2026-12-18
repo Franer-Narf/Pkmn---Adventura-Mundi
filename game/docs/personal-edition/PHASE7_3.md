@@ -1,10 +1,14 @@
 # 7.3 — Interacción individual en la parcela
 
-Candidato local `adventura-7.3-interacciones-parcela-WIP`, sobre `e215f0c0` (`adventura-7.2-stable`). Pendiente de aprobación expresa.
+## Cierre estable
+
+La aprobación visual y funcional del 2026-12-18 corresponde a `5275a62a` (`adventura-7.3-interacciones-parcela-WIP`), sobre `e215f0c0` (`adventura-7.2-stable`). `adventura-7.3-stable` identifica el cierre documental de ese candidato. La implementación, el mapa y los recursos gráficos conservan exactamente los archivos aprobados.
+
+Se verificaron los SHA-256 de la ROM, el ELF y el mapa de enlace. Los 14 registros existentes de mGBA corresponden a esa ROM y suman 180/180 comprobaciones. El cultivo de 7.4 queda pendiente de autorización expresa.
 
 ## Interacción y trazabilidad
 
-| Referencia | Alcance del candidato |
+| Referencia | Alcance acreditado en 7.3 |
 |---|---|
 | RF-24 y V32-06 | El botón A se dirige al Pokémon que ocupa la casilla lógica frente al jugador. El identificador temporal del objeto resuelve su ranura del equipo activo, también si dos ejemplares tienen la misma especie, PID y OT. La representación y las reacciones siguen admitiendo Pokémon debilitados y excluyen huevos. |
 | 5.7 y 5.8 | `ChooseFollowerAction` utiliza la amistad, la salud, el clima y el contexto con los mensajes y reacciones existentes. El objeto seleccionado recibe el icono y su animación. Al terminar el diálogo, el paseo autónomo se reanuda. |

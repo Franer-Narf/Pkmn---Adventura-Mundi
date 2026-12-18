@@ -1,6 +1,6 @@
-## Fase 7 — 7.3 en revisión
+## Fase 7 — 7.3 cerrada en alcance dirigido
 
-El candidato de 7.3 acredita la interacción por ejemplar de RF-24 y V32-06, con las reglas compartidas de 5.7 y 5.8. El cierre espera aprobación expresa. El cultivo corresponde a 7.4. [Candidato y evidencia](PHASE7_3.md)
+`adventura-7.3-stable` acredita la interacción por ejemplar de RF-24 y V32-06, con las reglas compartidas de 5.7 y 5.8. Este alcance cuenta con aprobación visual y funcional y 180/180 comprobaciones de mGBA. El cultivo corresponde a 7.4, pendiente de autorización expresa. [Cierre y trazabilidad](PHASE7_3.md#cierre-estable)
 
 ## Fase 7 — 7.2 cerrada en alcance dirigido
 
@@ -8,7 +8,7 @@ El candidato de 7.3 acredita la interacción por ejemplar de RF-24 y V32-06, con
 
 ## Fase 7 — 7.1 cerrada en alcance dirigido
 
-`adventura-7.1-stable` identifica la parcela aprobada de 20 × 16, conectada por la puerta norte del chalet, con patio, 28 posiciones de cultivo y pozo ornamental. D-04 se resuelve en dimensiones, distribución y conexión. El cierre de 7.2 se registra arriba y 7.3–7.9 quedan pendientes. [Cierre de 7.1](PHASE7_1.md#cierre-estable)
+`adventura-7.1-stable` identifica la parcela aprobada de 20 × 16, conectada por la puerta norte del chalet, con patio, 28 posiciones de cultivo y pozo ornamental. D-04 se resuelve en dimensiones, distribución y conexión. 7.4–7.9 quedan pendientes. [Cierre de 7.1](PHASE7_1.md#cierre-estable)
 
 ## Fase 6 — completada en alcance dirigido
 

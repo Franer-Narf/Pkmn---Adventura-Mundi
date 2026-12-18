@@ -1,6 +1,6 @@
 ## 7.3 — validación de las interacciones en la parcela
 
-180/180 comprobaciones de mGBA. La validación incluye dos ejemplares idénticos, iconos asociados por ranura, animaciones en el propio sitio, los umbrales de regalo, guardados 7.2 y regresión del acompañante. [Casos y reproducción](PHASE7_3.md#validación-dirigida)
+El cierre reutiliza las 180/180 comprobaciones de mGBA del candidato aprobado. La validación incluye dos ejemplares idénticos, iconos asociados por ranura, animaciones en el propio sitio, los umbrales de regalo, guardados 7.2 y regresión del acompañante. [Casos y reproducción](PHASE7_3.md#validación-dirigida)
 
 ## 7.2 — validación del equipo en la parcela
 
