@@ -1,6 +1,6 @@
 ## 7.2 — seis Pokémon en la parcela
 
-El candidato enlaza 23.176.588 B de ROM (+1.008 B), 239.484 B de EWRAM y 28.204 B de IWRAM. Guardado sin incremento. Se usa una ranura ObjectEvent por Pokémon, con siete junto al jugador. La muestra más exigente de las cuatro tabuladas es el menú con seis Pokémon de 64 × 64, con 870/1.024 tiles OBJ y 9/16 paletas OBJ. [Mediciones y presupuesto para cultivos](PHASE7_2.md#recursos)
+La compilación validada de 7.2 enlaza 23.176.588 B de ROM (+1.008 B), 239.484 B de EWRAM y 28.204 B de IWRAM. Guardado sin incremento. Se usa una ranura ObjectEvent por Pokémon, con siete junto al jugador. La muestra más exigente de las cuatro tabuladas es el menú con seis Pokémon de 64 × 64, con 870/1.024 tiles OBJ y 9/16 paletas OBJ. [Mediciones y presupuesto para cultivos](PHASE7_2.md#recursos)
 
 ## 7.1 — altura y accesos
 

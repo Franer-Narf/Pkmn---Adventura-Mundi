@@ -1,10 +1,10 @@
-## 7.2 — equipo activo en la parcela, candidato para revisión
+## 7.2 — equipo activo en la parcela, aprobado y cerrado
 
-El checkpoint local `adventura-7.2-pokemon-parcela-WIP` representa hasta seis Pokémon no huevo, con movimiento autónomo en la pradera. El acompañante ordinario se suspende allí y vuelve al chalet con su selección previa. Las pruebas incluyen seis sprites de 64 × 64 con lluvia y de noche, cambios por PC, eclosión, evolución y recuperación de guardado. La revisión de comportamiento de RF-24 y V32-06 sigue pendiente de aprobación. [Detalle y reproducción](PHASE7_2.md)
+`adventura-7.2-stable` cierra la representación y el movimiento autónomo de hasta seis Pokémon del equipo activo en la pradera, en el alcance de RF-24 y V32-06. La aprobación visual del 2026-12-18 corresponde a `88883a9a`. Se reutilizan la compilación validada y las 97/97 comprobaciones en mGBA. Las interacciones individuales de 7.3 quedan pendientes de autorización expresa. [Cierre, resultados y hashes](PHASE7_2.md#cierre-estable)
 
 ## 7.1 — parcela trasera aprobada y cerrada
 
-Aprobación visual expresa del 2026-12-14 para `acbbd6ad`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.2–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)
+Aprobación visual expresa del 2026-12-14 para `acbbd6ad`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.3–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)
 
 ## Historial de candidatos de 7.1
 

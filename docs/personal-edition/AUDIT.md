@@ -1,3 +1,7 @@
+## 7.2 — trazabilidad de RF-24 y V32-06
+
+Quedan acreditados la representación exclusiva del equipo activo, el vínculo de cada objeto temporal con su ranura, el movimiento con colisiones y la restauración del acompañante. Los casos con seis sprites grandes, cambios del equipo y recuperación del guardado forman parte de las 97/97 comprobaciones del candidato aprobado. [Matriz de requisitos y evidencia](PHASE7_2.md#cierre-estable)
+
 ## 7.1 — integración de parcela y aislamiento de recursos
 
 `PrivateIsland_Garden` ocupa el mapa 0x6503 y el layout 1048, añadidos al final de sus registros. El único acceso procede del chalet adquirido. Las 28 posiciones admiten acercamiento con plantas sólidas y el paisaje cierra todos los bordes. Las comprobaciones de Rustboro preservan sus definiciones, índices y paletas existentes. La previsión de saturación de objetos y sprites para los servicios futuros figura en la [auditoría de 7.1](PHASE7_1.md).

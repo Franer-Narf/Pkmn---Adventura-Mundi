@@ -1,3 +1,7 @@
+## 7.2 — aprobación de la representación y el movimiento
+
+La aprobación expresa de `88883a9a` acepta el solapamiento visual ocasional de los Pokémon grandes con las garantías de movimiento y colisión verificadas en la pradera. El alcance aprobado de RF-24 y V32-06 corresponde al equipo activo visible en 7.2. Las interacciones individuales siguen en 7.3. [Registro del cierre](PHASE7_2.md#cierre-estable)
+
 ## 7.1 — D-04, parcela trasera aprobada
 
 La aprobación visual de `acbbd6ad` fija las dimensiones de 20 × 16, la distribución y la conexión definitiva de la parcela. La puerta norte (6,1) de la planta baja comunica con (10,3) de la parcela. La fachada posterior de seis filas, los cuatro bancales con 28 posiciones accesibles y el pozo ornamental de 2 × 2 quedan en `adventura-7.1-stable`. La función del pozo corresponde a la decisión de cultivo. [Plano aprobado](PHASE7_1.md#cierre-estable)

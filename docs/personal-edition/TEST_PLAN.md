@@ -1,6 +1,6 @@
 ## 7.2 — validación del equipo en la parcela
 
-`PrivateGardenParty.lua` cubre composición e identidad del equipo, recursos con seis sprites grandes, movimiento, PC, eclosión, evolución y una partida propia de 7.1. `PrivateGarden.lua` acredita el recorrido, acceso por propiedad, ambos slots y retorno al chalet. Se mantiene la comprobación de regresión del acompañante fuera de la parcela. [Resultados y comandos](PHASE7_2.md#validación-dirigida-en-mgba)
+El cierre reutiliza las 97/97 comprobaciones de mGBA del candidato aprobado. `PrivateGardenParty.lua` cubre composición e identidad del equipo, recursos con seis sprites grandes, movimiento, PC, eclosión, evolución y una partida propia de 7.1. `PrivateGarden.lua` acredita el recorrido, acceso por propiedad, ambos slots y retorno al chalet. Se mantiene la comprobación de regresión del acompañante fuera de la parcela. [Resultados y comandos](PHASE7_2.md#validación-dirigida-en-mgba)
 
 ## 7.1 — validación de altura y accesos
 
