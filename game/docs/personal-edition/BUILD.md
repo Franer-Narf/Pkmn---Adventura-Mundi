@@ -1,6 +1,6 @@
-## 7.4 — compilación de revisión
+## 7.4 — compilación estable verificada
 
-Compilación incremental desde `game/` con `make modern -j8`. Enlace de 23.181.332 B de ROM, 239.484 B de EWRAM y 28.204 B de IWRAM. Los artefactos y guardados de mGBA permanecen en la caché local. [SHA-256 y reproducción](PHASE7_4.md#compilación-y-reproducción)
+La referencia `adventura-7.4-stable` reutiliza la compilación incremental de `79fc5d74`. Se verificaron los SHA-256 de la ROM, el ELF y el mapa de enlace. Enlace de 23.181.332 B de ROM, 239.484 B de EWRAM y 28.204 B de IWRAM. Los artefactos y guardados de mGBA permanecen en la caché local. [SHA-256 y reproducción](PHASE7_4.md#compilación-y-reproducción)
 
 ## 7.1 — compilación incremental y evidencia
 
