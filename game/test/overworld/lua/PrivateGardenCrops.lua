@@ -356,6 +356,34 @@ local function travel()
   end
   local hub, pass = 100, 893
   if F.itemCount(pass)==0 then fieldScript(string.pack("<BI2I2B",0x44,pass,1,2)) end
+  local function partyBoxes(ignoreIdentity)
+    local count=F.r8(S.gPartiesCount)
+    local team={}
+    for i=0,count-1 do
+      local addr=S.gParties+i*S.Pokemon.size
+      if not ignoreIdentity then
+        team[i+1]=bytes(addr,S.BoxPokemon.size)
+      else
+        -- World travel can assign IDs to the legacy members on first departure.
+        -- Compare every other bit, allowing the corresponding checksum update.
+        local key=F.r32(addr)~F.r32(addr+4)
+        local personality=F.r32(addr)%24
+        local masks={{0xFC000000,0xE0000000,0xC0000000},{0,0x3800F800,0},{0,0,0},{0,0,1<<28}}
+        local data={bytes(addr,28),bytes(addr+30,2)}
+        for sub=0,3 do
+          local offset=F.r8(S.sSubstructOffsets+sub*24+personality)
+          for word=0,2 do
+            local raw=F.r32(addr+32+offset*12+word*4)~key
+            data[#data+1]=string.pack("<I4",raw&~masks[sub+1][word+1])
+          end
+        end
+        team[i+1]=table.concat(data)
+      end
+    end
+    return table.concat(team)
+  end
+  local checkParty=os.getenv("PW_GARDEN_TRAVEL_PARTY")=="1"
+  local beforeHub=checkParty and partyBoxes(true)
   local original = signature()
   local function toHub()
     F.w16(F.sb1()+S.SaveBlock1.registeredItem,pass)
@@ -391,10 +419,15 @@ local function travel()
     return ready() and F.r8(S.gCurrentRegion)==region and signature()==original
   end
   if not F.check("actual Hub Pass opens the transit hub with the same crops", toHub() and signature()==original) then return end
+  if checkParty then F.check("first departure changes only legacy identities and their checksums",partyBoxes(true)==beforeHub) end
+  local beforeTeam=checkParty and partyBoxes()
   if not F.check("real Johto gate and return preserve every crop byte", gate(16,2) and toHub() and signature()==original) then return end
+  if checkParty then F.check("Johto trip preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
   if not F.check("real Kanto gate and return preserve every crop byte", gate(11,1) and toHub() and signature()==original) then return end
+  if checkParty then F.check("Kanto trip preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
   F.check("real Hoenn gate and the garden door preserve all mature crops",
     gate(21,3) and B.warp(group,chalet,2,8) and enter() and signature()==original)
+  if checkParty then F.check("Hoenn return preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
 end
 
 local function regionalCrops()

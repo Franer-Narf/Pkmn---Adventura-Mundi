@@ -317,7 +317,12 @@ def check_interiors(world):
              "script": "PrivateIsland_Chalet2F_EventScript_Rest"}
             for x in (3, 4)
         ]
-        assert room["bg_events"] == (bed_events if floor else [])
+        console = {
+            "type": "sign", "x": 10, "y": 4, "elevation": 0,
+            "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+            "script": "PrivateIsland_Chalet2F_EventScript_StatConsole",
+        }
+        assert room["bg_events"] == (bed_events + [console] if floor else [])
         approved_blocks = struct.unpack(f"<{width * height}H", snapshot(APPROVED_INTERIORS, layout["blockdata_filepath"]))
         assert [i for i, (a, b) in enumerate(zip(approved_blocks, blocks)) if a != b] == ([] if floor else [7 * width + 2])
         assert layout["primary_tileset"] == "gTileset_Building"

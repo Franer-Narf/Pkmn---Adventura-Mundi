@@ -1,3 +1,7 @@
+## 7.5 — validación de la consola doméstica
+
+129/129 comprobaciones de mGBA. Incluyen consola, PC, viajes, rollback de guardado, objeto portátil, servicios del chalet y cultivos con seis Pokémon. Se ejecutaron 11/11 comprobaciones adicionales del objeto portátil en 7.4 como comparación. ABI 67/67, constantes 26/26 y Arceus 18/18. [Cierre y evidencias](PHASE7_5.md)
+
 ## 7.4 — validación del huerto privado
 
 El cierre estable reutiliza 192/192 comprobaciones de mGBA del candidato aprobado, más 50/50 al repetir el ciclo con el RTC desactivado. Incluyen los 28 cultivos, la coexistencia con seis Pokémon de 64 × 64, los tres viajes regionales, el cultivo convencional y la recuperación conjunta de plantas y mochila. ABI 67/67, constantes 26/26, Arceus 18/18 y ambos slots de cada recuperación con 14/14 sectores. [Resultados y comandos](PHASE7_4.md#validación-dirigida)

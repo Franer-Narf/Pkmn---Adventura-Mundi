@@ -1,3 +1,7 @@
+## 7.5 — aplicación de V32-07 y D-08
+
+La consola habilita la edición inmediata con el selector y la ventana existente. SELECT propone 510 EV en seis partes de 85 y la confirmación aplica el borrador. El editor conserva las marcas de Hiperentrenamiento y los PS actuales hasta el nuevo máximo. [Cierre y evidencias](PHASE7_5.md)
+
 ## 7.4 — cierre aprobado y D-06
 
 Se aprueba publicar `79fc5d74` como `adventura-7.4-stable`. La asignación técnica mantiene los registros 125–127, los 204 B del antiguo chat inalámbrico para 25 registros y el marcador, y los 8 B de reserva libres. D-06 queda resuelta para 7.4 con las fórmulas originales de Gen 3 y la conservación de plantas maduras. [Cierre y evidencias](PHASE7_4.md#cierre-estable)

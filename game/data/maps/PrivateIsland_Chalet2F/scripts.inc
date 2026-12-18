@@ -1,6 +1,16 @@
 PrivateIsland_Chalet2F_MapScripts::
 	.byte 0
 
+PrivateIsland_Chalet2F_EventScript_StatConsole::
+	lockall
+	callnative PrivateIsland_ScrHasChalet
+	goto_if_eq VAR_RESULT, FALSE, PrivateIsland_Chalet2F_EventScript_EndConsole
+	callnative OpenChaletEvIvChanger
+	waitstate
+PrivateIsland_Chalet2F_EventScript_EndConsole:
+	releaseall
+	end
+
 PrivateIsland_Chalet2F_EventScript_Rest::
 	lockall
 	msgbox PrivateIsland_Chalet2F_Text_Rest, MSGBOX_YESNO
