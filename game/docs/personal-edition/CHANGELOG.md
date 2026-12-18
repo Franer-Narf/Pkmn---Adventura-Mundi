@@ -1,3 +1,7 @@
+## 7.2 — equipo activo en la parcela
+
+Aprobación visual del 2026-12-18 sobre `88883a9a`. `adventura-7.2-stable` cierra el movimiento y la representación de hasta seis Pokémon del equipo activo y la restauración del acompañante al regresar al chalet. El cierre documental reutiliza la compilación y las 97/97 comprobaciones del candidato en mGBA. [Evidencia y hashes](PHASE7_2.md#cierre-estable)
+
 ## 7.1 — parcela trasera estable
 
 Aprobación visual del 2026-12-14 sobre `acbbd6ad`. Parcela de 20 × 16, fachada posterior de seis filas con sombras laterales suavizadas, pozo ornamental y cuatro bancales con las 28 posiciones accesibles. La puerta norte se habilita con la propiedad residencial y enlaza en ambos sentidos con animación. `adventura-7.1-stable` cierra la integración física de la parcela. [Evidencia y reproducción](PHASE7_1.md#cierre-estable).

@@ -1,6 +1,17 @@
 # 7.2 — Equipo activo en la parcela
 
-Candidato local `adventura-7.2-pokemon-parcela-WIP`, sobre `4da46802` (`adventura-7.1-stable`). Pendiente de aprobación de la representación y el movimiento. RF-24 y V32-06 quedan acreditados técnicamente para esta parte del alcance. Las interacciones individuales y la oportunidad compartida de regalo tras 128 pasos válidos corresponden a 7.3.
+## Cierre estable
+
+La aprobación visual expresa del 2026-12-18 corresponde al commit `88883a9a` (`adventura-7.2-pokemon-parcela-WIP`), sobre `4da46802` (`adventura-7.1-stable`). Se acepta el solapamiento visual ocasional de los Pokémon grandes con el movimiento y las colisiones ya acreditados. La etiqueta `adventura-7.2-stable` identifica el cierre documental de ese candidato.
+
+Se verificaron los SHA-256 de la ROM, el ELF y el mapa de enlace contra la compilación validada. Los diez registros existentes corresponden a la misma ROM y suman 97/97 comprobaciones en mGBA. El cierre solo modifica documentación. La parcela de 20 × 16 y sus recursos mantienen la identidad de los archivos aprobados.
+
+| Referencia | Alcance que cierra 7.2 | Evidencia |
+|---|---|---|
+| RF-24 | Representación de hasta seis Pokémon no huevo, identidad por ranura del equipo activo y movimiento libre con colisiones dentro de la pradera. | `teams`, `stress`, recorrido y recuperación en `PrivateGarden`. |
+| V32-06 | Representación temporal del equipo activo, actualización tras cambios de equipo y restauración del acompañante. | `teams`, `pc`, `hatch`, `evolve`, `legacy` y `FollowerPartyReorder`. |
+
+Las interacciones individuales y la oportunidad compartida de regalo tras 128 pasos válidos corresponden a 7.3, pendiente de autorización expresa.
 
 ## Comportamiento
 
