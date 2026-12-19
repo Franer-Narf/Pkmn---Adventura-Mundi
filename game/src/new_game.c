@@ -6,6 +6,7 @@
 #include "renewable_hidden_items.h"
 #include "pokemon.h"
 #include "daycare.h"
+#include "egg_hatch.h"
 #include "roamer.h"
 #include "pokemon_size_record.h"
 #include "script.h"
@@ -339,6 +340,7 @@ static void CreateAdventuraStarterEgg(void)
     u8 i;
 
     CreateEggWithPersonalityAndIVs(egg, species, FALSE, personality, ADVENTURA_STARTER_EGG_IV);
+    MarkAdventuraStarterEgg(&egg->box);
     for (i = 0; i < NUM_STATS; i++)
         SetMonData(egg, MON_DATA_HP_EV + i, &ev);
     CalculateMonStats(egg);

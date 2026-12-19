@@ -1,6 +1,6 @@
-## 7.8 — presupuesto de guarderías
+## 7.8 — presupuesto de guarderías e incubación
 
-Variación de 0 B en ROM, EWRAM, IWRAM y los bloques persistentes. Se conserva el margen de 68 B en SaveBlock2. [Informe y evidencias](PHASE7_8.md)
+La regla de 100 pasos aumenta la ROM enlazada en 544 B. EWRAM, IWRAM y los bloques persistentes conservan sus tamaños y SaveBlock2 mantiene 68 B de margen. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
 
 ## 7.7 — presupuesto del ahorro automático
 

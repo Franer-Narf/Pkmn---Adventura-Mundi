@@ -1,6 +1,6 @@
-## 7.8 — artefactos reutilizados de 7.7
+## 7.8 — compilación final de guarderías e incubación
 
-Se verificó la identidad de ROM, ELF y mapa de enlace de `a100b4dc`. Las pruebas C se compilaron por separado. [Informe y evidencias](PHASE7_8.md)
+Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.184.448 B, EWRAM de 239.492 B e IWRAM de 28.204 B. El informe conserva los hashes de la base y de la entrega final. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
 
 ## 7.7 — compilación del ahorro automático
 

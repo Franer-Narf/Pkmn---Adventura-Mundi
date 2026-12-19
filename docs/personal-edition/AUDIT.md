@@ -1,6 +1,6 @@
-## 7.8 — RF-37 y V32-08
+## 7.8 — RF-37, V32-08 y ajuste del huevo inicial
 
-Hoenn, Johto e Isla Prima comparten dos plazas de crianza. Ruta 5 mantiene su plaza de entrenamiento separada. Se validan identidad, elegibilidad, herencia, costes, viajes y recuperación. [Informe y evidencias](PHASE7_8.md)
+Hoenn, Johto e Isla Prima comparten dos plazas de crianza. Ruta 5 mantiene su plaza de entrenamiento separada. Se validan identidad, herencia, costes, viajes y recuperación. Los 100 pasos corresponden al inicial de Latios o Latias y los huevos ordinarios conservan los ciclos. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
 
 ## 7.7 — RF-26, V32-09, V32-P04 y V32-P05
 
@@ -614,7 +614,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-34 | RF-34.a objeto y desbloqueo; RF-34.b depositar/retirar/organizar; RF-34.c contextos seguros y Pokémon utilizable; RF-34.d liberar asignaciones | M+D | `src/pokemon_storage_system.c`, `src/swsh_party_menu.c`; no objeto remoto específico acreditado | D-11; depende RF-24/27/37. Probar no duplicación y escenas. |
 | RF-35 | RF-35.a ampliar estilos/colores; RF-35.b ropa/pelo/accesorios y sprites de desarrollo; RF-35.c persistencia/animaciones; RF-35.d alternativa precompilada si capas no caben | P+D | `src/player_outfit.c`, `src/data/player_outfits/` cubren estilos/colores, no acreditan pelo/accesorios | D-10 condicional; medir VRAM/ROM antes de elegir diseño gráfico. |
 | RF-36 | RF-36.a hábitats/regiones/rutas/métodos captura; RF-36.b evolución/objetos/condiciones; RF-36.c habilidades campo/monturas; RF-36.d generar desde datos reales | P | `src/pokedex_plus_hgss.c`, `src/pokedex_area_screen.c`, `src/data/pokemon/species_info.h` | Auditar exactitud y campos faltantes; evitar duplicar datos. |
-| RF-37 | Guarderías originales, compatibilidad e herencia, identidad, costes y persistencia | Validación dirigida 7.8 | `src/daycare.c`, `src/egg_hatch.c`, `src/regional_travel.c` | Confirmación pendiente de la referencia al huevo inicial. [Evidencias](PHASE7_8.md) |
+| RF-37 | Guarderías originales, compatibilidad e herencia, identidad, costes y persistencia | Cerrado en 7.8 | `src/daycare.c`, `src/egg_hatch.c`, `src/regional_travel.c` | Eclosión del inicial a los 100 pasos y ciclos originales del resto acreditados. [Evidencias](PHASE7_8.md) |
 
 ## Restricciones transversales, conflictos y evidencia
 

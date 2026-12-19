@@ -1,3 +1,7 @@
+## 7.8 — guarderías tradicionales e incubación inicial
+
+Se acreditan las guarderías originales en las tres regiones. El huevo inicial de Latios o Latias cuenta 100 pasos al llevarlo en el equipo, también en partidas propias anteriores donde sigue sin eclosionar. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
+
 ## 7.7 — ahorro automático y contratos bancarios
 
 El PC permite activar o desactivar el ahorro del 25 % de las victorias ordinarias contra entrenadores. El reparto muestra los abonos a cartera y banco. Se incorpora el servicio de premios regionales y mundiales preparado para la Fase 8. [Cierre y evidencias](PHASE7_7.md)

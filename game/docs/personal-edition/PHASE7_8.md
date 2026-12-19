@@ -1,6 +1,105 @@
 # 7.8 — Guarderías y crianza tradicional
 
-Base `a100b4dc` (`adventura-7.7-stable`). Los cambios se limitan a pruebas e informe. Se reutilizan la ROM, el ELF y el mapa de enlace de 7.7.
+## Cierre estable y regla de 100 pasos
+
+La autorización posterior recupera la eclosión del huevo inicial de Latios o Latias al completar exactamente 100 pasos válidos. La implementación parte de `ea14b956` (`adventura-7.8-guarderias-WIP`). El estado de la guardería y las reglas de crianza del checkpoint se conservan.
+
+### Identidad, migración y guardado
+
+- La partida nueva marca el único huevo generado por el inicio de Adventura. Se reutiliza el bit 3 del byte 0x13 de `BoxPokemon`, antes `blockBoxRS`. En la referencia tenía una declaración y carecía de lectores y escritores. El objeto completo se mueve entre equipo y PC, de modo que la marca y el contador siguen al ejemplar aunque cambie de ranura. La eclosión crea el Pokémon final sin esa marca.
+- El campo `friendship` de un huevo ya era un contador de incubación. Para el huevo marcado mide pasos restantes de 100 a 0. Para los demás sigue midiendo ciclos y admite las habilidades aceleradoras. El contador especial se actualiza en el recorrido normal de pasos de crianza. No avanza en el PC, al esperar, al intentar caminar contra un obstáculo ni por el propio cambio de mapa. Si dos huevos están listos en el mismo paso, la escena del inicial tiene prioridad en el paso 100.
+- La migración usa el bit 3 de `SaveBlock2` en 0x92, la primera de las cinco posiciones de `regionBitsUnused`. En el checkpoint solo se escribían juntas a cero en partida nueva. Los otros cuatro bits quedan en reserva. La detección se ejecuta tras cargar una generación propia v16/AMND aceptada y comprueba la firma histórica en el equipo y las cajas. Exige huevo intacto, especie de inicio, OT del jugador, naturaleza Seria, nivel de encuentro de huevo, IV 31 y EV 85 en las seis estadísticas. Se marca un ejemplar único y se inicializa a 100. Ante más de una coincidencia, se evita asignar la marca a un individuo ambiguo. Los ejemplares eclosionados quedan excluidos.
+- El guardado ordinario conserva el bit de migración, la marca y el progreso sin ampliar los bloques. Una ROM anterior a esta revisión interpreta el contador de un huevo marcado como ciclos. Para conservar el progreso exacto se usa esta ROM o una posterior compatible mientras el huevo esté pendiente.
+
+### Validación del ajuste
+
+| Escenario de mGBA en la ROM final | Resultado |
+|---|---:|
+| Latios y Latias desde partida nueva. Mueble sólido, pausa con el huevo en el PC, retirada a la segunda ranura y eclosión en el paso 100 | 12/12 y 12/12 |
+| Migración de partidas de 7.7 con huevo en equipo, en caja y con Latios ya eclosionado | 7/7, 8/8 y 2/2 |
+| Copia instrumental con la misma identidad y sin la marca. Slugma acelera el ciclo ordinario y el inicial conserva sus pasos | 8/8 |
+| Pase y puertas reales a Johto, Kanto y Hoenn. Conservación del contador en cada transición y eclosión en el paso 100 | 12/12 |
+| Recuperación de la generación anterior con el inicial en caja y 64 pasos pendientes | 2/2 |
+| Eclosión ordinaria, eclosión del huevo de guardería, generación por pasos y viaje con ambas guarderías ocupadas | 15/15, 14/14, 9/9 y 18/18 |
+| Total en la ROM final | **119/119** |
+
+Las tres preparaciones de partidas propias en la ROM 7.7 suman **22/22** y quedan separadas del total. Se reutiliza el resultado de las pruebas de 7.8 descritas más abajo para los recorridos que mantienen sus dependencias. Se comprobaron ABI **82/82**, constantes **26/26**, exclusión de Arceus **18/18** y ambos slots con **14/14 sectores** y su checksum regional. El inspector y Continuar restauran la generación 1 con el huevo aún en caja al invalidar la generación 2 donde ya ha eclosionado.
+
+| Recurso | ROM final | Cambio frente al checkpoint |
+|---|---:|---:|
+| ROM enlazada | 23.184.448 B | +544 B |
+| EWRAM | 239.492 B | 0 B |
+| IWRAM | 28.204 B | 0 B |
+| SaveBlock2 | 3.900 B | 0 B |
+| Flash | 131.072 B | 0 B |
+
+| Artefacto final | SHA-256 |
+|---|---|
+| ROM | `e3c960a2ca9847dd59af90bf91254739ba116be1db1a0e1026ecf9d0b2ec612b` |
+| ELF | `8f02d26f21451643d10c36c819f74fd43fffd9fc0b0ed99fae9534053120ae18` |
+| Mapa de enlace | `340f13bf6018c4a05e4de9ace4f894ff3347ace64ec2bc45ca1eb0c586d3dd10` |
+
+### Reproducción del ajuste
+
+Los fixtures antiguos se generan con el bundle de 7.7 antes del build. Los comandos se ejecutan desde `game/` con las mismas herramientas de mGBA.
+
+~~~bash
+work=.cache/phase7-8-100
+lua=test/overworld/lua
+mkdir -p "$work"
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/baseline"
+run_case() {
+  local name=$1 bundle=$2
+  shift 2
+  python3 test/overworld/NativeRunner.py run --bundle "$bundle" --out "$work/runs" \
+    --timeout 200 --case-name "$name" "$@" >"$work/$name.log"
+}
+extract_save() {
+  local dir
+  dir="$(sed -n 's/^case-dir: //p' "$work/$1.log")"
+  dd if="$dir/emulator/Verify1.sav" of="$work/$2.raw.sav" bs=131072 count=1 status=none
+}
+for mode in party box; do
+  run_case "prepare-$mode" "$work/baseline" --env "PW_STARTER_STEPS=prepare-$mode" \
+    "$lua/AdventuraStarterEggSteps.lua" "$work/baseline/pokemonworld.gba"
+  extract_save "prepare-$mode" "legacy-$mode"
+done
+run_case prepare-hatched "$work/baseline" --env PW_EGG_SAVE_LEGACY_HATCHED=1 \
+  "$lua/AdventuraEggHatch.lua" "$work/baseline/pokemonworld.gba"
+extract_save prepare-hatched legacy-hatched
+make modern -j8
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out "$work/review"
+run_case fresh-latios "$work/review" "$lua/AdventuraStarterEggSteps.lua" pokemonworld.gba
+run_case fresh-latias "$work/review" --env PW_STARTER_FEMALE=1 "$lua/AdventuraStarterEggSteps.lua" pokemonworld.gba
+for mode in party box; do
+  run_case "migrate-$mode" "$work/review" --env "PW_STARTER_STEPS=migrate-$mode" \
+    "$lua/AdventuraStarterEggSteps.lua" pokemonworld.gba "$work/legacy-$mode.raw.sav"
+done
+run_case legacy-hatched "$work/review" --env PW_STARTER_STEPS=legacy-hatched \
+  "$lua/AdventuraStarterEggSteps.lua" pokemonworld.gba "$work/legacy-hatched.raw.sav"
+for mode in mixed travel; do
+  run_case "$mode" "$work/review" --env "PW_STARTER_STEPS=$mode" "$lua/AdventuraStarterEggSteps.lua" pokemonworld.gba
+done
+extract_save fresh-latios candidate-pair
+python3 test/overworld/VerifyStarterEggSave.py "$work/candidate-pair.raw.sav" "$work/damaged.raw.sav"
+run_case recover-box "$work/review" --env PW_STARTER_STEPS=recover-box \
+  "$lua/AdventuraStarterEggSteps.lua" pokemonworld.gba "$work/damaged.raw.sav"
+run_case ordinary "$work/review" --env PW_EGG_ORDINARY=1 "$lua/AdventuraEggHatch.lua" pokemonworld.gba
+run_case hatch-daycare "$work/review" --env PW_EGG_FROM_DAYCARE=1 \
+  "$lua/AdventuraEggHatch.lua" pokemonworld.gba .cache/phase7-8/collected.raw.sav
+run_case daycare-lifecycle "$work/review" --env PW_DCFULL_RELEASE=1 --env PW_DCFULL_LIFECYCLE=1 \
+  "$lua/DaycareFullWithdraw.lua" pokemonworld.gba .cache/phase7-7/savings-pair.raw.sav
+run_case daycare-travel "$work/review" --env PW_GARDEN_CROPS_CASE=travel --env PW_GARDEN_TRAVEL_PARTY=1 \
+  --env PW_GARDEN_TRAVEL_BANK=1 --env PW_GARDEN_TRAVEL_DAYCARE=1 \
+  "$lua/PrivateGardenCrops.lua" pokemonworld.gba .cache/phase7-8/pending.raw.sav
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py --check -v
+python3 tools/verify_arceus_exclusion.py
+sha256sum pokemonworld.{gba,elf,map}
+~~~
+
+
+Base de la validación de guarderías `a100b4dc` (`adventura-7.7-stable`). El cierre incorpora la regla de 100 pasos autorizada después del checkpoint.
 
 ## RF-37 y V32-08
 
@@ -17,9 +116,9 @@ La prueba Lua prepara los contadores justo antes de la tirada de producción. La
 
 ### Huevo inicial
 
-La ROM 7.7 aplica los ciclos de eclosión a Latios y Latias. La decisión del 5 de diciembre de 2026 registrada en [DECISIONS.md](DECISIONS.md) sustituyó el límite histórico de 100 pasos por la eclosión original. Las regresiones de 7.8 acreditan esa implementación y los datos especiales del huevo inicial. La referencia a 100 pasos en el encargo de 7.8 está pendiente de confirmación antes de etiquetar la versión estable.
+La ROM 7.7 aplica los ciclos de eclosión a Latios y Latias. La decisión del 5 de diciembre de 2026 registrada en [DECISIONS.md](DECISIONS.md) sustituyó el límite histórico de 100 pasos por la eclosión original. Las regresiones de 7.8 acreditan esa implementación y los datos especiales del huevo inicial. Esa era la regla del checkpoint. El cierre aplica la autorización posterior descrita arriba.
 
-## Validación dirigida
+## Validación dirigida en el checkpoint de guarderías
 
 | Prueba Lua en mGBA | Comprobaciones | Cobertura |
 |---|---:|---|
@@ -34,7 +133,7 @@ La ROM 7.7 aplica los ciclos de eclosión a Latios y Latias. La decisión del 5 
 
 Pruebas C de guardería **13/13** en mGBA, incluidas las dos añadidas de incompatibilidad y herencia. La suite heredada `test/regional_travel.c` dio 6/29. Su preparación omite el desbloqueo internacional y parte de sus casos espera reconstruir equipos regionales al viajar, una mecánica sustituida por el equipo global en la propia base. Se conservan esas aserciones heredadas. La regresión de viajes de esta subtarea utiliza las puertas y el equipo global de 7.7.
 
-## Guardado y recursos
+## Guardado y recursos del checkpoint
 
 ABI **80/80** con ocho sondas nuevas para los registros de guardería, sus contadores y la bandera de huevo. **26/26** constantes y **18/18** comprobaciones de exclusión de Arceus. Se mantienen v16/AMND, offsets y checksums. La generación 27 guarda el huevo pendiente, 5.002 ₽ de efectivo y 1.041 ₽ en banco. La generación 28 guarda el mismo huevo entregado, 5.003 ₽ y 1.040 ₽, tras una retirada de 1 ₽ en el PC. Ambos slots tienen **14/14 sectores** y su checksum regional válido. El inspector y Continuar seleccionan la generación 27 tras dañar un byte del campo del huevo pendiente del slot más reciente. El inspector compara los cuatro bloques recuperados con los de la generación anterior.
 
@@ -53,7 +152,7 @@ ABI **80/80** con ocho sondas nuevas para los registros de guardería, sus conta
 | ELF | `d3f7ae5e338d4e9e7aa64adfd8c61ff6d1f8d055f6487cdf1c41828e4247d06d` |
 | Mapa de enlace | `0e11b2f1a19d89778a64127dee0fddff3ae43badf8bc6f51c80d0b25adf3816d` |
 
-## Reproducción
+## Reproducción del checkpoint
 
 Desde `game/`, con las herramientas de 7.7. El fixture `.cache/phase7-7/savings-pair.raw.sav` se genera en [7.7](PHASE7_7.md#reproducción). Su SHA-256 es `7ec89853687741abb47a89380fdc4ab4a65675f913baf03ddd40413bc2512f19`. El cliente de mGBA debe usar copias desechables de la batería.
 

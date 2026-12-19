@@ -40,6 +40,8 @@ PROBED = {
     'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3900),
     'SB3_SIZE':            ('sizeof(struct SaveBlock3)', 1408),
     'PK_SIZE':             ('sizeof(struct PokemonStorage)', 34144),
+    'BoxPokemon.size':     ('sizeof(struct BoxPokemon)', 80),
+    'BoxPokemon.secure':   ('offsetof(struct BoxPokemon, secure)', 32),
 
     'SB1.playerPartyCount': ('offsetof(struct SaveBlock1, playerPartyCount)', 564),
     'SB1.playerParty':     ('offsetof(struct SaveBlock1, playerParty)', 568),

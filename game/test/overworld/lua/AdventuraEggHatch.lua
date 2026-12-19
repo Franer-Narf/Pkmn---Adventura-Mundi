@@ -247,5 +247,9 @@ F.run(function()
   F.check("friendship after hatch",((dec(sub(0)+8)>>8)&255)==(ordinary and 120 or 191),"friendship="..((dec(sub(0)+8)>>8)&255))
   F.check("original hatch level retained",F.r8(slot(eggSlot)+S.Pokemon.level)==1,"level="..F.r8(slot(eggSlot)+S.Pokemon.level))
   F.shot(ordinary and "hatched_ordinary" or (female and "hatched_latias" or "hatched_latios"))
+  if os.getenv("PW_EGG_SAVE_LEGACY_HATCHED") == "1" then
+    F.check("old ROM saves the already hatched individual's complete party record",
+      B.warp(101,1,6,8) and B.saveContinue() and F.r32(slot(0)) == personality and not isEgg(0))
+  end
   F.finish()
 end)

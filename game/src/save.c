@@ -5,6 +5,7 @@
 #include "save.h"
 #include "task.h"
 #include "decompress.h"
+#include "egg_hatch.h"
 #include "load_save.h"
 #include "overworld.h"
 #include "hall_of_fame.h"
@@ -936,6 +937,7 @@ u8 LoadGameSave(u8 saveType)
                 PrivateGarden_InitCrops();
                 ResyncClearedObstacleTable();
                 CopyPartyAndObjectsFromSave();
+                MigrateAdventuraStarterEgg();
             }
         }
         else if (status == SAVE_STATUS_CORRUPT && (IsIntactOlderSlot(0) || IsIntactOlderSlot(1)))

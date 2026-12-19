@@ -1193,7 +1193,8 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 
         for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
         {
-            if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+            if (gParties[B_TRAINER_PLAYER][i].box.adventuraStarterEgg
+             || !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
                 continue;
             if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SANITY_IS_BAD_EGG))
                 continue;
@@ -1227,9 +1228,34 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 
 bool8 ShouldEggHatch(void)
 {
+    bool8 ordinaryHatching;
+
     if (GetBoxMonData(&sRoute5DaycareMon.mon, MON_DATA_SANITY_HAS_SPECIES))
         sRoute5DaycareMon.steps++;
-    return TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare);
+    ordinaryHatching = TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare);
+
+    // Keep the nursery and the ordinary cycle running on the starter's 100th
+    // step too. Only one hatch scene can start, so that step belongs to the starter.
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        struct Pokemon *egg = &gParties[B_TRAINER_PLAYER][i];
+        u8 steps;
+        if (!egg->box.adventuraStarterEgg || !GetMonData(egg, MON_DATA_IS_EGG) || egg->box.isBadEgg)
+            continue;
+        steps = GetMonData(egg, MON_DATA_FRIENDSHIP);
+        if (steps != 0)
+        {
+            steps--;
+            SetMonData(egg, MON_DATA_FRIENDSHIP, &steps);
+        }
+        if (steps == 0)
+        {
+            gSpecialVar_0x8004 = i;
+            return TRUE;
+        }
+        break;
+    }
+    return ordinaryHatching;
 }
 
 static bool8 IsEggPending(struct DayCare *daycare)
