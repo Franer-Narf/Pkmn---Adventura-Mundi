@@ -86,6 +86,9 @@ PROBED = {
     'SB2.bankInterestDay':  ('offsetof(struct SaveBlock2, bankInterestDay)', 0xF34),
     'SB2.bankInterestSize': ('sizeof(((struct SaveBlock2 *)0)->bankInterestDay)', 8),
     'MAX_BANK_BALANCE':     ('MAX_BANK_BALANCE', 999999999),
+    'BANK_ACCOUNT_OPEN_BIT': ('BANK_ACCOUNT_OPEN_BIT', 1 << 31),
+    'BANK_AUTO_SAVE_DISABLED_BIT': ('BANK_AUTO_SAVE_DISABLED_BIT', 1 << 30),
+    'BANK_BALANCE_MASK': ('BANK_BALANCE_MASK', (1 << 30) - 1),
     'SB2.regionChecksum':  ('offsetof(struct SaveBlock2, regionChecksum)', 148),
     'SB2.adventuraTimeMarker': ('offsetof(struct SaveBlock2, adventuraTimeMarker)', 150),
     'SB2.adventuraTime': ('offsetof(struct SaveBlock2, adventuraTime)', 152),
@@ -557,11 +560,12 @@ def describe(sv):
         return '\n'.join(out)
     p(f'  saveVersion    {ver} (current)   currentRegion={sv.sb2[V["SB2.currentRegion"]]}')
     account = sv.u32(sv.sb2, V['SB2.bankAccount'])
-    balance = account & 0x7FFFFFFF
+    balance = account & V['BANK_BALANCE_MASK']
     if account == 0:
         p('  bank account   closed (0)')
-    elif account & 0x80000000 and balance <= V['MAX_BANK_BALANCE']:
-        p(f'  bank account   open ({balance})')
+    elif account & V['BANK_ACCOUNT_OPEN_BIT'] and balance <= V['MAX_BANK_BALANCE']:
+        auto_save = 'off' if account & V['BANK_AUTO_SAVE_DISABLED_BIT'] else 'on'
+        p(f'  bank account   open ({balance}), auto-save {auto_save}')
         day, = struct.unpack_from('<Q', sv.sb2, V['SB2.bankInterestDay'])
         p(f'  bank day       {day - 1}' if day else '  bank day       uninitialized')
     else:

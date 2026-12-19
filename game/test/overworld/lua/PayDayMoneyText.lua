@@ -2,13 +2,15 @@
 -- gPaydayMoney is a u16 pot capped at 65535, but Cmd_givepaydaymoney multiplies it by the money
 -- multiplier (Amulet Coin or Luck Incense, Happy Hour) before paying, so the payout can exceed
 -- 65535. The "picked up" line must print the amount actually added to the wallet.
--- Setup: a level 100 Meowth holding an Amulet Coin knows only Pay Day and faces a level 2 wild
+-- Setup: a level 10 Meowth holding an Amulet Coin knows only Pay Day and faces a level 2 wild
 -- Pidgey. The pot is seeded to 40000 after the battle starts, standing in for many earlier Pay
 -- Day uses in a long battle. Move choice and the post-battle messages use real input.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "PayDayMoneyText")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PayDayMoneyText")
+local checkBank = os.getenv("PW_PAYDAY_BANK") == "1"
+local B = require("bank_pc_lib")(F,S)
 
 local SPECIES_MEOWTH, SPECIES_PIDGEY = 52, 16
 local MOVE_PAY_DAY, ITEM_AMULET_COIN = 6, 466
@@ -30,7 +32,7 @@ end
 local function giveMeowth()
   local b = { 0x23 }; le32(b, S.ScrCmd_createmon | 1)
   b[#b + 1] = 0; b[#b + 1] = 6
-  le16(b, SPECIES_MEOWTH); le16(b, 100)
+  le16(b, SPECIES_MEOWTH); le16(b, 10)
   le32(b, 1 | (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20))
   le16(b, ITEM_AMULET_COIN)
   le16(b, MOVE_PAY_DAY); le16(b, 0); le16(b, 0); le16(b, 0)
@@ -66,7 +68,12 @@ local function text()
 end
 
 F.run(function()
-  if not F.boot(100) then F.check("boot", false); F.finish(); return end
+  if checkBank then
+    if not F.check("boots through Continue at a Hoenn PC",F.boot(nil,true) and B.warp(2,2,10,2)) then F.finish();return end
+    for i=0,6*S.Pokemon.size-1 do F.w8(S.gParties+i,0) end
+    F.w8(S.gPartiesCount,0)
+    B.put(WALLET,888)
+  elseif not F.boot(100) then F.check("boot", false); F.finish(); return end
   giveMeowth()
   F.check("Meowth is the only party member", F.r8(S.gPartiesCount) == 1, "party=" .. F.r8(S.gPartiesCount))
   F.w32(F.sb1() + S.SaveBlock1.money, WALLET ~ F.r32(F.sb2() + S.SaveBlock2.encryptionKey))
@@ -78,11 +85,18 @@ F.run(function()
   end
   if not F.check("action menu reached", ready) then F.finish(); return end
   F.w16(S.gPaydayMoney, SEED)
-  F.press("A", 2); F.idle(12)
-  for _ = 1, 200 do if (F.r32(S.gBattlerControllerFuncs) & ~1) == S.HandleInputChooseMove then break end F.idle(1) end
-  F.press("A", 2); F.idle(12)
+  F.idle(5)
   local printed
+  local lastTurn = -1
   for i = 1, 3000 do
+    local turn = F.r16(S.gBattleTurnCounter)
+    if actionReady() and turn ~= lastTurn then
+      lastTurn = turn
+      F.L(string.format("turn=%d move=%d pp=%d cursor=%d/%d foeHP=%d", turn,
+        F.r16(S.gBattleMons + S.BattlePokemon.moves), F.r8(S.gBattleMons + S.BattlePokemon.pp),
+        F.r8(S.gActionSelectionCursor), F.r8(S.gMoveSelectionCursor),
+        F.r16(S.gBattleMons + S.BattlePokemon.size + S.BattlePokemon.hp)))
+    end
     local shown = text()
     local n = shown:match("picked up%D*(%d+)")
     if n and not printed then printed = tonumber(n); F.shot("payday_message") end
@@ -95,5 +109,6 @@ F.run(function()
   F.check("Amulet Coin doubled a payout past the u16 range", delta >= 2 * SEED, "delta=" .. delta)
   F.check("Pay Day message was shown", printed ~= nil)
   F.check("Pay Day message prints the wallet delta", printed == delta, "printed=" .. tostring(printed) .. " delta=" .. delta)
+  if checkBank then F.check("Pay Day bypasses the enabled auto-save account",B.word()==0x80000000|888) end
   F.finish()
 end)

@@ -2891,7 +2891,7 @@ BattleScript_LocalBattleWonReward::
 	@ riskless repeatable Pay Day income. (Pickup is item flow, not money; it stays.)
 	jumpifnowhiteout BattleScript_PickUpItemsOnly
 	getmoneyreward
-	printstring STRINGID_PLAYERGOTMONEY
+	printfromtable gTrainerRewardStringIds
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_PayDayMoneyAndPickUpItems::
 	givepaydaymoney

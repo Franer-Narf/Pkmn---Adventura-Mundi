@@ -711,6 +711,7 @@ enum StringID
     STRINGID_LIGHTSCREENWOREOFF,
     STRINGID_AURORAVEILWOREOFF,
     STRINGID_STICKYWEBDISAPPEAREDFROMYOU,
+    STRINGID_TRAINERMONEYSAVED,
     STRINGID_COUNT
 };
 
@@ -718,6 +719,12 @@ enum StringID
 // used to determine which of a set of messages to print.
 // They are assigned to the MULTISTRING_CHOOSER byte of gBattleCommunication
 // and read when e.g. the command printfromtable is used.
+
+enum TrainerRewardStringID
+{
+    B_MSG_TRAINER_REWARD_WALLET,
+    B_MSG_TRAINER_REWARD_SPLIT,
+};
 
 // gStatUpStringIds and gStatDownStringIds
 enum StatChangedStringID

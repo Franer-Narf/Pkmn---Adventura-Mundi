@@ -1,3 +1,7 @@
+## 7.7 — ahorro automático y servicio de premios estables
+
+`adventura-7.7-stable` acredita el ahorro opcional del 25 % en recompensas ordinarias de entrenadores y el servicio de premios íntegros al banco. La entrega efectiva de premios por resultados de campeonatos corresponde a la Fase 8. 7.8 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_7.md)
+
 ## 7.6 — intereses bancarios estables
 
 `adventura-7.6-stable` acredita el abono compuesto del 2 % por día virtual, su persistencia y recuperación. D-07 queda resuelta y RF-26 sigue parcial. 7.7 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_6.md)

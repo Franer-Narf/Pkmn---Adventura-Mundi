@@ -1,3 +1,7 @@
+## 7.7 — ahorro automático y criterio de V32-P04
+
+El 25 % se calcula sobre la recompensa ordinaria final y se redondea hacia abajo. El banco recibe hasta su capacidad libre y el resto va a la cartera. La preferencia global se guarda en el bit 30 de la cuenta, con cero para ahorro activo. V32-P04 establece que el premio se conserva pendiente si falta cuenta o capacidad. El consumidor de la Fase 8 registrará el abono y la entrega en la misma operación. [Cierre y evidencias](PHASE7_7.md)
+
 ## 7.6 — resolución de D-07
 
 Abono al cruzar el límite de cada día de 30 minutos jugados. Se redondea hacia abajo, se descarta el exceso sobre 999.999.999 ₽ y el registro avanza incluso sin abono efectivo. El tiempo offline y los días previos a migrar partidas anteriores quedan excluidos. La autorización del 2026-12-18 asigna 8 B de la cola de SaveBlock2. [Cierre y evidencias](PHASE7_6.md)
@@ -261,7 +265,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | V32-P01 | Comprobación técnica 1.3 realizada: 214 especies, umbral 107 y límite inferior estático de 105 encuentros directos de Hoenn más dos evoluciones; no sustituye un recorrido completo. |
 | V32-P02 | 5.2 comprobó las capacidades de bicicleta y los sprites Mach y Acro de Johto en ambos géneros. 5.4 comprobó el submenú íntegro y las 18 habilidades de campo en alcance dirigido. |
 | V32-P03 | Resuelta: 20/10 minutos en 2.1–2.2; nieve exterior produce granizo de combate en 2.4. Climas fijos protegidos. |
-| V32-P04 | Definir acreditación de premios si no hay cuenta abierta o saldo al máximo; impedir pérdida/doble abono. |
+| V32-P04 | Criterio y servicio acreditados en 7.7. El premio permanece pendiente hasta que pueda abonarse íntegramente. La Fase 8 deberá consumir el derecho de cobro una sola vez. |
 | V32-P05 | Verificar aritmética, representación y capacidad segura para 999.999.999 ₽; no reducir precios sin autorización. |
 
 No trasladar a v3.3 propuestas obsoletas de auditorías o especificaciones anteriores. Consultar al usuario únicamente por decisiones que afecten a la tarea autorizada; mientras tanto avanzar con tareas independientes permitidas.

@@ -18,7 +18,7 @@ def main():
     latest = Save(args.edited)
     older = Save(args.edited, 1 - latest.active)
     count, team = older.party()
-    bank = older.u32(older.sb2, V["SB2.bankAccount"]) & 0x7FFFFFFF
+    bank = older.u32(older.sb2, V["SB2.bankAccount"]) & V["BANK_BALANCE_MASK"]
     for save, counter in ((older, latest.save_counter - 1), (latest, latest.save_counter)):
         verify_slot(save, counter, (101, 2, 10, 5), older.money(), bank, True, count)
 

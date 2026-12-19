@@ -1,3 +1,7 @@
+## 7.7 — preferencia de ahorro en la cuenta
+
+`SaveBlock2.bankAccount` sigue en 0xF30 con 4 B. Bits 0–29 para el saldo, bit 30 para ahorro desactivado y bit 31 para cuenta abierta. Se mantienen los offsets, el tamaño y los checksums. Una ROM 7.6 interpreta el bit 30 activo como saldo inválido. Para regresar a 7.6 se puede usar un respaldo anterior o reactivar el ahorro y guardar dos veces en 7.7. [Cierre y evidencias](PHASE7_7.md)
+
 ## 7.6 — registro del último día de intereses
 
 SaveBlock2 usa los 8 B de 0xF34–0xF3B para el último día procesado más uno. Su tamaño es 3.900 B y queda libre el intervalo 0xF3C–0xF7F (68 B). La cuenta sigue en 0xF30. El escritor anterior ponía a cero esa cola, lo que conserva la suma de comprobación de los slots previos. Se mantienen los offsets, v16/AMND, tamaño físico y alternancia de slots. El abono y su fecha están en el mismo sector. Para volver a una ROM previa se utiliza una copia de antes de 7.6, porque la ROM previa comprueba una longitud menor y puede rechazar el nuevo slot. [Cierre y evidencias](PHASE7_6.md)

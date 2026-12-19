@@ -4,8 +4,10 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "VsSeekerRematch")
+local B = require("bank_pc_lib")(F,S)
 
 local mode = os.getenv("PW_SEEKER_CASE") or "fresh"
+local rewardCase = os.getenv("PW_TRAINER_REWARD")
 local seeker = 714
 local buffer = S.gStringVar4 + 960
 
@@ -130,13 +132,14 @@ end
 
 local function mon(slot) return S.gParties + slot * S.Pokemon.size end
 
-local function createMon(species, level, move)
+local function createMon(species, level, move, item)
   local bytes = {0x23}
   le32(bytes, S.ScrCmd_createmon | 1)
   bytes[#bytes + 1], bytes[#bytes + 2] = 0, 6
   le16(bytes, species)
   le16(bytes, level)
-  le32(bytes, (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20))
+  le32(bytes, (item and 1 or 0) | (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20))
+  if item then le16(bytes,item) end
   for _, value in ipairs({move, 0, 0, 0}) do le16(bytes, value) end
   bytes[#bytes + 1] = 0x02
   script(bytes)
@@ -150,7 +153,7 @@ local function prepare()
   setRecords({}, {0x94F, 0x950, 0x951, 0x952, 0xA4B, 0xA4C, 0xA4D, 0xA4E,
                   0x63F8, 0x63F9, 0x63FA, 0x63FB})
   local attack = mode == "double" and 605 or 585 -- Dazzling Gleam hits both foes.
-  createMon(150, 50, attack)
+  createMon(150, 50, attack, rewardCase == "coin" and 466 or nil)
   createMon(150, 50, attack)
   for slot = 0, 1 do
     F.w16(mon(slot) + 86, 700)
@@ -209,10 +212,32 @@ local function getBattleState()
     F.r8(S.gBattleMons + S.BattlePokemon.pp), F.r8(S.gActionSelectionCursor), F.r8(S.gMoveSelectionCursor))
 end
 
+local function displayedRewardText()
+  local text = {}
+  for i=0,127 do
+    local byte=F.r8(S.gDisplayedStringBattle+i)
+    if byte==255 then break
+    elseif byte>=161 and byte<=170 then text[#text+1]=string.char(48+byte-161)
+    elseif byte>=187 and byte<=212 then text[#text+1]=string.char(65+byte-187)
+    elseif byte>=213 and byte<=238 then text[#text+1]=string.char(97+byte-213)
+    else text[#text+1]=" " end
+  end
+  return table.concat(text)
+end
+
 local function finishBattle(originalLevels)
   local lastTurn, stable = -1, true
+  local rewardText
   for frame = 1, (mode == "story" and 22000 or 12500) do
-    if awake() then return true, stable end
+    if awake() then return true, stable, rewardText end
+    if rewardCase and not rewardText and inBattle() and F.outcome() == 1 then
+      local text = displayedRewardText()
+      if text:find("Wallet",1,true) or text:find("for winning",1,true) then
+        rewardText = text
+        F.idle(120)
+        F.shot("trainer-payout")
+      end
+    end
     local turn = F.r16(S.gBattleTurnCounter)
     if activeBattle() and turn ~= lastTurn then
       lastTurn = turn
@@ -247,7 +272,7 @@ local function localFlag(flag)
 end
 
 local function battle(localId, direction, expected, doubles)
-  local money, lead, bench = F.money(), experience(0), experience(1)
+  local money, lead, bench, bank = F.money(), experience(0), experience(1), B.word()
   local group, map = F.grp(), F.mapn()
   F.face(direction)
   F.press("A", 2)
@@ -262,14 +287,14 @@ local function battle(localId, direction, expected, doubles)
   for _, level in ipairs(levels) do bounded = bounded and level >= 43 and level <= 57 end
   F.check("original opponent and battle format", F.r16(S.gTrainerBattleParameter + 2) == expected
       and F.battlers() == (doubles and 4 or 2), "trainer=" .. F.r16(S.gTrainerBattleParameter + 2))
-  F.check("scaled enemy levels are within 43–57", bounded, table.concat(levels, ","))
+  if mode ~= "ordinary" then F.check("scaled enemy levels are within 43–57", bounded, table.concat(levels, ",")) end
   resources("battle")
   local levelList = table.concat(levels, ",")
-  local returned, stable = finishBattle(levelList)
+  local returned, stable, rewardText = finishBattle(levelList)
   F.check("battle returns safely to same field", returned and F.outcome() == 1 and F.grp() == group and F.mapn() == map,
     getBattleState())
   F.check("opponent levels stay fixed during battle", stable)
-  if not doubles then
+  if not doubles and mode ~= "ordinary" then
     local deltaLead, deltaBench = experience(0) - lead, experience(1) - bench
     local totals = deltaLead .. "/" .. deltaBench
     if F.r8(mon(0) + S.Pokemon.level) ~= F.r8(mon(1) + S.Pokemon.level) then
@@ -279,7 +304,24 @@ local function battle(localId, direction, expected, doubles)
         and math.abs(deltaBench - deltaLead * 3 / 4) <= #levels * 3, totals)
     end
   end
-  F.check("normal money reward is paid", F.money() > money, money .. " -> " .. F.money())
+  if rewardCase then
+    -- Unscaled final party levels from trainers.party. Amulet Coin doubles the single prize.
+    local totals = {[318]=80,[328]=432,[329]=480,[287]=544}
+    local amount = totals[expected] * (rewardCase=="coin" and 2 or 1)
+    local applied = bank&0xC0000000==0x80000000
+    local saved = applied and math.min(amount//4,999999999-(bank&0x3FFFFFFF)) or 0
+    local wallet = math.min(amount-saved,999999-money)
+    F.check("victory credits the expected wallet and bank amounts",
+      F.money()==money+wallet and B.word()==bank+saved,
+      string.format("reward=%d wanted=%d/%d actual=%d/%d", amount,wallet,saved,F.money()-money,B.word()-bank))
+    F.check("victory reports the amounts actually credited", rewardText and
+      (applied and rewardText:match("Wallet%D*"..wallet.."%D+Bank%D*"..saved.."%f[%D]")
+       or not applied and rewardText:match("got%D*"..wallet.."%D+for winning")), rewardText)
+    F.idle(90)
+    F.check("returning to the field does not credit the victory again",F.money()==money+wallet and B.word()==bank+saved)
+  else
+    F.check("normal money reward is paid", F.money() > money, money .. " -> " .. F.money())
+  end
   F.check("completed offer is removed", offer(localId) == nil)
   return levelList
 end
@@ -348,6 +390,13 @@ local function testBattle()
       F.check("the next rematch rolls new levels", second and first ~= second, first .. " -> " .. tostring(second))
     end
   end
+end
+
+local function ordinaryTrainerReward()
+  local l = locations.hoenn
+  setRecords({}, {}, {}, {318})
+  if not F.check("reaches the original trainer for the first ordinary battle",warp(l[1],l[2],l[3],l[4])) then return end
+  battle(l[5],l[6],318,false)
 end
 
 local function fresh()
@@ -428,10 +477,18 @@ F.run(function()
   else
     F.check("older own v16/AMND save loads", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and F.r32(F.sb2() + 0xF2C) == 0x444E4D41)
     prepare()
+    if rewardCase then
+      local cash = rewardCase=="wallet-full" and 999999 or 420
+      local funds = rewardCase=="bank-near-cap" and 999999990 or 200
+      B.put(cash,funds)
+      if rewardCase=="closed" then F.w32(F.sb2()+S.SaveBlock2.bankAccount,0) end
+      if rewardCase=="disabled" then F.w32(F.sb2()+S.SaveBlock2.bankAccount,B.word()|0x40000000) end
+    end
     if mode == "charge" then chargeTest()
     elseif mode == "league" then leagueTest()
     elseif mode == "gift" then giftTest()
     elseif mode == "pending" then pendingTest()
+    elseif mode == "ordinary" then ordinaryTrainerReward()
     else testBattle() end
   end
   F.finish()

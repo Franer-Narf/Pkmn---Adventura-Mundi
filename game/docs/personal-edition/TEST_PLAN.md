@@ -1,3 +1,7 @@
+## 7.7 — pruebas dirigidas de ahorro y premios
+
+306/306 comprobaciones Lua y 11/11 pruebas C en mGBA. Incluyen victorias ordinarias, dobles y revanchas, exclusión de Día de Pago y ventas, PC, intereses, premios en ROM de prueba, viajes, guardado y recuperación. ABI 72/72, constantes 26/26, Arceus 18/18 y 14/14 sectores por slot. [Cierre y evidencias](PHASE7_7.md)
+
 ## 7.6 — comprobaciones de intereses
 
 288/288 comprobaciones en mGBA, más 20/20 con el RTC deshabilitado. Incluyen el cruce al fotograma, tiempo offline, pagos, guardado, recuperación, los tres viajes regionales y las regresiones de banco, chalet, equipo, editor, cultivos y bases secretas. ABI 69/69, constantes 26/26, Arceus 18/18 y ambos slots con 14/14 sectores. [Cierre y evidencias](PHASE7_6.md)

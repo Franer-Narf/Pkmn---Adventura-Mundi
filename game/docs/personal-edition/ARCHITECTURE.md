@@ -1,3 +1,7 @@
+## 7.7 — reparto bancario de recompensas
+
+El comando de recompensa de entrenadores liquida los intereses, reparte el importe final y devuelve los abonos mostrados. `bank.c` conserva la preferencia al escribir el saldo y expone el servicio de premios íntegros. El derecho de cobro y su entrega pertenecen al consumidor de campeonatos de la Fase 8. [Cierre y evidencias](PHASE7_7.md)
+
 ## Parcela de Isla Privada
 
 `PrivateIsland_Garden` es un mapa exterior de Hoenn. Su conexión bidireccional usa los warps animados de puerta. El metatile de entrada de la planta baja se habilita al cargar el mapa mediante el predicado compartido de propiedad del chalet. Los bancales y el pozo son metatiles sólidos. [Mapa y presupuesto](PHASE7_1.md).

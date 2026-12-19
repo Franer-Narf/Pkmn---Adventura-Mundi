@@ -1,3 +1,7 @@
+## Fase 7 — 7.7 cerrada en alcance dirigido
+
+Quedan acreditados el ahorro automático global desde PC y el servicio de abono completo o pendiente para premios regionales y mundiales. La integración con campeonatos se mantiene en la Fase 8. La guardería de 7.8 requiere autorización propia. [Cierre y evidencias](PHASE7_7.md)
+
 ## Fase 7 — 7.6 cerrada en alcance dirigido
 
 Interés compuesto del 2 % por día virtual, a partir de tiempo jugado y con redondeo hacia abajo. Se conserva el tope de 999.999.999 ₽. Siguen pendientes el ahorro y los premios de RF-26 y V32-09. 7.7 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_6.md)

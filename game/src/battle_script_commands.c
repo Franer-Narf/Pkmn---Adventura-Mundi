@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bank.h"
 #include "event_object_movement.h"
 #include "battle.h"
 #include "battle_hold_effects.h"
@@ -5772,10 +5773,25 @@ static void Cmd_getmoneyreward(void)
 
     if (gBattleOutcome == B_OUTCOME_WON)
     {
+        u32 saved = 0;
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TRAINER_REWARD_WALLET;
         money = GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentA);
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
-        AddMoney(&gSaveBlock1Ptr->money, money);
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+         && !(gBattleTypeFlags & (BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL
+                               | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK
+                               | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_POKEDUDE))
+         && TRAINER_BATTLE_PARAM.opponentA != TRAINER_SECRET_BASE)
+        {
+            if (Bank_CreditTrainerReward(money, &money, &saved))
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TRAINER_REWARD_SPLIT;
+            PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff2, BANK_BALANCE_DIGITS, saved);
+        }
+        else
+        {
+            AddMoney(&gSaveBlock1Ptr->money, money);
+        }
     }
     else
     {
@@ -5808,7 +5824,7 @@ static void Cmd_getmoneyreward(void)
         RemoveMoney(&gSaveBlock1Ptr->money, money);
     }
 
-    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 5, money);
+    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, money);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 

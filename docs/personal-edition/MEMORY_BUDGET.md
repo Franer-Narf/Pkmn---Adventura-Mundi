@@ -1,3 +1,7 @@
+## 7.7 — presupuesto del ahorro automático
+
+ROM +720 B sobre 7.6. EWRAM, IWRAM y guardado conservan sus tamaños. El menú usa 36 tiles BG y 1.152 B de heap adicionales en las muestras de Pueblo Escaso. SaveBlock2 conserva 68 B de margen. [Cierre y evidencias](PHASE7_7.md)
+
 ## 7.6 — presupuesto de intereses
 
 ROM +400 B y EWRAM +8 B sobre 7.5. IWRAM sin variación. SaveBlock2 ocupa 3.900 B y conserva 68 B de margen sectorial, con flash de 131.072 B. La ventana y el selector bancario mantienen los recursos dinámicos observados. [Cierre y evidencias](PHASE7_6.md)

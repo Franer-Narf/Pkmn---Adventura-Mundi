@@ -3,6 +3,12 @@
 
 #define MAX_BANK_BALANCE 999999999u
 #define BANK_BALANCE_DIGITS 9
+#define BANK_ACCOUNT_OPEN_BIT (1u << 31)
+#define BANK_AUTO_SAVE_DISABLED_BIT (1u << 30)
+#define BANK_BALANCE_MASK (BANK_AUTO_SAVE_DISABLED_BIT - 1)
+
+#define BANK_REGIONAL_CHAMPIONSHIP_PRIZE 10000000u
+#define BANK_WORLD_CHAMPIONSHIP_PRIZE 20000000u
 
 enum BankAccountStatus
 {
@@ -22,6 +28,30 @@ bool32 Bank_CanCredit(u32 amount);
 bool32 Bank_CanDebit(u32 amount);
 bool32 Bank_Credit(u32 amount);
 bool32 Bank_Debit(u32 amount);
+bool32 Bank_IsAutoSaveEnabled(void);
+bool32 Bank_SetAutoSaveEnabled(bool32 enabled);
+// Called only for an ordinary trainer victory, with its final reward.
+// The outputs are the amounts actually credited. Returns whether auto-save was enabled.
+bool32 Bank_CreditTrainerReward(u32 reward, u32 *cashCredited, u32 *bankCredited);
+
+enum BankChampionship
+{
+    BANK_CHAMPIONSHIP_REGIONAL,
+    BANK_CHAMPIONSHIP_WORLD,
+};
+
+enum BankPrizeResult
+{
+    BANK_PRIZE_CREDITED,
+    BANK_PRIZE_PENDING_ACCOUNT,
+    BANK_PRIZE_PENDING_CAPACITY,
+    BANK_PRIZE_INVALID,
+};
+
+// The caller must own an unpaid entitlement and mark it paid on success in the
+// same synchronous operation. A pending result never consumes the entitlement.
+enum BankPrizeResult Bank_TryCreditChampionshipPrize(enum BankChampionship championship);
+
 enum BankTransfer
 {
     BANK_DEPOSIT,

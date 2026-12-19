@@ -21,10 +21,13 @@ TEST("Bank starts closed and opens explicitly without touching cash")
     EXPECT(!Bank_Credit(50000000));
     EXPECT(!Bank_Debit(1));
     EXPECT_EQ(gSaveBlock2Ptr->bankAccount, 0);
+    EXPECT(!Bank_IsAutoSaveEnabled());
+    EXPECT(!Bank_SetAutoSaveEnabled(FALSE));
 
     EXPECT(Bank_OpenAccount());
     EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
     EXPECT_EQ(balance, 0);
+    EXPECT(Bank_IsAutoSaveEnabled());
     EXPECT(Bank_Credit(50000000));
     EXPECT(Bank_OpenAccount());
     EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
@@ -100,6 +103,7 @@ TEST("Bank preserves invalid account words and refuses all operations")
 {
     u32 word, balance = 27;
     PARAMETRIZE { word = 1; }
+    PARAMETRIZE { word = BANK_AUTO_SAVE_DISABLED_BIT; }
     PARAMETRIZE { word = 0x80000000u | (MAX_BANK_BALANCE + 1); }
     PARAMETRIZE { word = UINT32_MAX; }
 
@@ -111,7 +115,98 @@ TEST("Bank preserves invalid account words and refuses all operations")
     EXPECT(!Bank_CanDebit(0));
     EXPECT(!Bank_Credit(1));
     EXPECT(!Bank_Debit(1));
+    EXPECT(!Bank_SetAutoSaveEnabled(TRUE));
     EXPECT_EQ(gSaveBlock2Ptr->bankAccount, word);
+}
+
+TEST("Trainer rewards save at most a quarter before applying the wallet cap")
+{
+    bool32 open, enabled;
+    u32 reward, balance, wallet, expectedBank, expectedCash, saved, kept, finalBalance;
+    PARAMETRIZE { open = FALSE; enabled = FALSE; reward = 101; balance = 0; wallet = 11; expectedBank = 0; expectedCash = 101; }
+    PARAMETRIZE { open = TRUE; enabled = FALSE; reward = 101; balance = 19; wallet = 11; expectedBank = 0; expectedCash = 101; }
+    PARAMETRIZE { open = TRUE; enabled = TRUE; reward = 3; balance = 0; wallet = 11; expectedBank = 0; expectedCash = 3; }
+    PARAMETRIZE { open = TRUE; enabled = TRUE; reward = 7; balance = 11; wallet = 0; expectedBank = 1; expectedCash = 6; }
+    PARAMETRIZE { open = TRUE; enabled = TRUE; reward = 101; balance = 0; wallet = 0; expectedBank = 25; expectedCash = 76; }
+    PARAMETRIZE { open = TRUE; enabled = TRUE; reward = 101; balance = MAX_BANK_BALANCE - 1; wallet = 0; expectedBank = 1; expectedCash = 100; }
+    PARAMETRIZE { open = TRUE; enabled = TRUE; reward = 101; balance = MAX_BANK_BALANCE; wallet = 0; expectedBank = 0; expectedCash = 101; }
+    PARAMETRIZE { open = TRUE; enabled = TRUE; reward = 101; balance = 0; wallet = MAX_MONEY; expectedBank = 25; expectedCash = 0; }
+    PARAMETRIZE { open = TRUE; enabled = TRUE; reward = 101; balance = MAX_BANK_BALANCE - 3; wallet = MAX_MONEY - 2; expectedBank = 3; expectedCash = 2; }
+
+    ClearSav2();
+    SetMoney(&gSaveBlock1Ptr->money, wallet);
+    if (open)
+    {
+        ASSUME(Bank_OpenAccount());
+        ASSUME(Bank_Credit(balance));
+        ASSUME(Bank_SetAutoSaveEnabled(enabled));
+    }
+
+    EXPECT_EQ(Bank_CreditTrainerReward(reward, &kept, &saved), enabled);
+    EXPECT_EQ(saved, expectedBank);
+    EXPECT_EQ(kept, expectedCash);
+    EXPECT_EQ(Bank_GetAccount(&finalBalance), open ? BANK_ACCOUNT_OPEN : BANK_ACCOUNT_CLOSED);
+    EXPECT_EQ(finalBalance, balance + expectedBank);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), wallet + expectedCash);
+}
+
+TEST("Interest settles before trainer savings and preserves the preference through transfers")
+{
+    u32 cash, saved, balance;
+    ClearSav2();
+    SetMoney(&gSaveBlock1Ptr->money, 500);
+    ASSUME(Bank_OpenAccount());
+    ASSUME(Bank_Credit(1000));
+
+    gSaveBlock2Ptr->playTimeMinutes = 30;
+    EXPECT(Bank_CreditTrainerReward(403, &cash, &saved));
+    EXPECT_EQ(cash, 303);
+    EXPECT_EQ(saved, 100);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, 1120);
+    EXPECT(Bank_SetAutoSaveEnabled(FALSE));
+    gSaveBlock2Ptr->playTimeHours = 1;
+    gSaveBlock2Ptr->playTimeMinutes = 0;
+    EXPECT_EQ(Bank_Transfer(BANK_DEPOSIT, 4), BANK_TRANSFER_OK);
+    EXPECT_EQ(Bank_Transfer(BANK_WITHDRAW, 2), BANK_TRANSFER_OK);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, 1144);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, BANK_ACCOUNT_OPEN_BIT | BANK_AUTO_SAVE_DISABLED_BIT | 1144);
+    EXPECT(!Bank_IsAutoSaveEnabled());
+}
+
+TEST("Championship prizes stay pending until the entire award fits after interest")
+{
+    enum BankChampionship championship;
+    u32 prize, balance;
+    PARAMETRIZE { championship = BANK_CHAMPIONSHIP_REGIONAL; prize = 10000000; }
+    PARAMETRIZE { championship = BANK_CHAMPIONSHIP_WORLD; prize = 20000000; }
+
+    ClearSav2();
+    SetMoney(&gSaveBlock1Ptr->money, 123);
+    EXPECT_EQ(Bank_TryCreditChampionshipPrize(championship), BANK_PRIZE_PENDING_ACCOUNT);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, 0);
+    ASSUME(Bank_OpenAccount());
+    ASSUME(Bank_Credit(MAX_BANK_BALANCE - prize));
+    EXPECT_EQ(Bank_TryCreditChampionshipPrize((enum BankChampionship)2), BANK_PRIZE_INVALID);
+
+    gSaveBlock2Ptr->playTimeMinutes = 30;
+    EXPECT_EQ(Bank_TryCreditChampionshipPrize(championship), BANK_PRIZE_PENDING_CAPACITY);
+    u32 interest = (MAX_BANK_BALANCE - prize) / 50;
+    u32 credited = min(MAX_BANK_BALANCE, MAX_BANK_BALANCE - prize + interest);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, credited);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 123);
+
+    // The test caller retains the entitlement after both rejections.
+    ASSUME(Bank_Debit(credited - (MAX_BANK_BALANCE - prize)));
+    EXPECT_EQ(Bank_TryCreditChampionshipPrize(championship), BANK_PRIZE_CREDITED);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 123);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, MAX_BANK_BALANCE);
+    EXPECT(Bank_IsAutoSaveEnabled());
+    EXPECT_EQ(Bank_TryCreditChampionshipPrize(championship), BANK_PRIZE_PENDING_CAPACITY);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, BANK_ACCOUNT_OPEN_BIT | MAX_BANK_BALANCE);
 }
 
 TEST("Bank formats nine decimal digits with the engine converter")
