@@ -309,6 +309,71 @@ static const s16 sEggShardVelocities[][2] =
     {Q_8_8(2.5),        Q_8_8(-7.5)},
 };
 
+void MarkAdventuraStarterEgg(struct BoxPokemon *egg)
+{
+    u8 steps = ADVENTURA_STARTER_EGG_STEPS;
+    SetBoxMonData(egg, MON_DATA_FRIENDSHIP, &steps);
+    egg->adventuraStarterEgg = TRUE;
+    gSaveBlock2Ptr->starterEggStepsInitialized = TRUE;
+}
+
+static bool32 IsLegacyAdventuraStarterEgg(const struct BoxPokemon *stored, enum Species species, u32 trainerId)
+{
+    struct BoxPokemon egg;
+
+    if (!stored->isEgg || stored->isBadEgg || stored->otId != trainerId
+     || GetNatureFromPersonality(stored->personality) != NATURE_SERIOUS)
+        return FALSE;
+    // Secure data getters may flag a damaged Pokémon. Inspect a copy during migration.
+    egg = *stored;
+    if (GetBoxMonData(&egg, MON_DATA_SPECIES) != species || egg.isBadEgg
+     || !GetBoxMonData(&egg, MON_DATA_IS_EGG)
+     || GetBoxMonData(&egg, MON_DATA_MET_LEVEL) != 0)
+        return FALSE;
+    for (u32 stat = 0; stat < NUM_STATS; stat++)
+    {
+        if (GetBoxMonData(&egg, MON_DATA_HP_IV + stat) != ADVENTURA_STARTER_EGG_IV
+         || GetBoxMonData(&egg, MON_DATA_HP_EV + stat) != ADVENTURA_STARTER_EGG_EV)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+void MigrateAdventuraStarterEgg(void)
+{
+    struct BoxPokemon *starter = NULL;
+    u32 trainerId;
+    enum Species species;
+
+    if (gSaveBlock2Ptr->starterEggStepsInitialized)
+        return;
+    gSaveBlock2Ptr->starterEggStepsInitialized = TRUE;
+
+    // Own v16 saves only offered this one unhatched Latios/Latias to its OT.
+    species = gSaveBlock2Ptr->playerGender == FEMALE ? SPECIES_LATIAS : SPECIES_LATIOS;
+    trainerId = GetTrainerId(gSaveBlock2Ptr->playerTrainerId);
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        struct BoxPokemon *mon = &gParties[B_TRAINER_PLAYER][i].box;
+        if (!IsLegacyAdventuraStarterEgg(mon, species, trainerId))
+            continue;
+        if (starter != NULL)
+            return;
+        starter = mon;
+    }
+    for (u32 i = 0; i < TOTAL_BOXES_COUNT * IN_BOX_COUNT; i++)
+    {
+        struct BoxPokemon *mon = GetBoxedMonPtr(i / IN_BOX_COUNT, i % IN_BOX_COUNT);
+        if (!IsLegacyAdventuraStarterEgg(mon, species, trainerId))
+            continue;
+        if (starter != NULL)
+            return;
+        starter = mon;
+    }
+    if (starter != NULL)
+        MarkAdventuraStarterEgg(starter);
+}
+
 static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
 {
     enum Species species;
@@ -322,8 +387,7 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
     u8 evs[NUM_STATS];
 
     species = GetMonData(egg, MON_DATA_SPECIES);
-    isAdventuraStarterEgg = (species == SPECIES_LATIOS || species == SPECIES_LATIAS)
-                         && GetNature(egg) == NATURE_SERIOUS;
+    isAdventuraStarterEgg = egg->box.adventuraStarterEgg;
     regionalIdentity = GetMonData(egg, MON_DATA_REGIONAL_ID);
 
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -335,8 +399,6 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
     {
         ivs[i] = GetMonData(egg, MON_DATA_HP_IV + i);
         evs[i] = GetMonData(egg, MON_DATA_HP_EV + i);
-        if (ivs[i] != ADVENTURA_STARTER_EGG_IV || evs[i] != ADVENTURA_STARTER_EGG_EV)
-            isAdventuraStarterEgg = FALSE;
     }
 
     // The language is initially read from the Egg but is later overwritten below

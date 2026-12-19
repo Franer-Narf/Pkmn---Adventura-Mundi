@@ -1,3 +1,7 @@
+## 7.8 — regla vigente del huevo inicial
+
+La autorización posterior de 7.8 sustituye el criterio de eclosión por ciclos de 3.1 solo para el huevo inicial de Latios o Latias. Debe eclosionar en el paso válido 100, sin aceleración por habilidades y con pausa en el PC. Los demás huevos conservan los ciclos. Siguen vigentes la entrega directa al equipo, naturaleza Seria, seis IV de 31, seis EV de 85 y amistad de 191 al eclosionar. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
+
 ## 7.7 — ahorro automático y criterio de V32-P04
 
 El 25 % se calcula sobre la recompensa ordinaria final y se redondea hacia abajo. El banco recibe hasta su capacidad libre y el resto va a la cartera. La preferencia global se guarda en el bit 30 de la cuenta, con cero para ahorro activo. V32-P04 establece que el premio se conserva pendiente si falta cuenta o capacidad. El consumidor de la Fase 8 registrará el abono y la entrega en la misma operación. [Cierre y evidencias](PHASE7_7.md)
@@ -254,7 +258,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | P-01 | Resuelta en alcance por O-12: plantel existente, sin ampliación. Auditar especies habilitadas, obtenibles y formas/evoluciones incluidas. |
 | P-02 | Resuelta por O-02: no migrar originales; compatibilidad propia cuando viable. |
 | P-03 | Sustituida por decisión posterior de tiempo jugado, implementada y validada en 2.1. |
-| P-04 | Sustituida en 3.1: huevo directo al equipo y eclosión original, sin regla de 100 pasos. |
+| P-04 | Regla de 100 pasos recuperada en 7.8 solo para el inicial. Entrega directa al equipo y demás datos de 3.1 conservados. |
 | P-05 | Resuelta en alcance por O-03: todos los entrenadores; pendiente verificar incompatibilidades de scripts y legalidad de movimientos a niveles generados. |
 | P-06 | Resuelta en 5.5 en alcance dirigido. Medallas específicas de la región y acción salvo Vuelo, cuyo permiso se conserva globalmente con cualquiera de las tres medallas habilitantes. |
 | P-07 | No aplica: monturas retiradas. |

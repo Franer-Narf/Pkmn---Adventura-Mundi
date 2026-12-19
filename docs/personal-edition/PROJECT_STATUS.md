@@ -1,6 +1,6 @@
-## 7.8 — guarderías validadas, publicación pendiente
+## 7.8 — guarderías e incubación inicial estables
 
-RF-37 y V32-08 acreditan las guarderías existentes y su persistencia. El cierre queda pendiente de confirmar la referencia a los 100 pasos del huevo inicial frente a la decisión 3.1. [Informe y evidencias](PHASE7_8.md)
+`adventura-7.8-stable` acredita RF-37 y V32-08 en las guarderías originales. La autorización posterior recupera los 100 pasos válidos del huevo inicial de Latios o Latias y conserva su progreso en el PC, al guardar y entre regiones. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
 
 ## 7.7 — ahorro automático y servicio de premios estables
 

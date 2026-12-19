@@ -1,6 +1,6 @@
 ## 7.8 — guarderías y crianza tradicional
 
-7.8 tiene validación dirigida de los mostradores, herencia, huevos y persistencia. La confirmación sobre el huevo inicial precede al cierre estable. [Informe y evidencias](PHASE7_8.md)
+7.8 cerrada en alcance dirigido. Se validan los mostradores originales, coste de retirada, herencia, huevos y persistencia. El inicial de Latios o Latias eclosiona después de 100 pasos válidos. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
 
 ## Fase 7 — 7.7 cerrada en alcance dirigido
 

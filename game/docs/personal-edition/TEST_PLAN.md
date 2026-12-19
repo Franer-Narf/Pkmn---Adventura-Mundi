@@ -1,6 +1,6 @@
-## 7.8 — validación dirigida de guarderías
+## 7.8 — validación dirigida de guarderías y del huevo inicial
 
-221/221 comprobaciones Lua y 13/13 pruebas C en mGBA. ABI 80/80, constantes 26/26, Arceus 18/18 y 14/14 sectores por slot. El informe identifica la suite heredada de recuerdo de equipos y la regresión vigente de viajes. [Informe y evidencias](PHASE7_8.md)
+El checkpoint de guarderías pasó 221/221 comprobaciones Lua y 13/13 pruebas C. La ROM final pasó 119/119 comprobaciones Lua adicionales, con los pasos 99 y 100, PC, migración, viajes y recuperación. ABI 82/82, constantes 26/26, Arceus 18/18 y 14/14 sectores por slot. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
 
 ## 7.7 — pruebas dirigidas de ahorro y premios
 

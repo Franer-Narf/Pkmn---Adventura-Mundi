@@ -1,6 +1,8 @@
-## 7.8 — persistencia de ambas guarderías
+## 7.8 — persistencia de ambas guarderías y del huevo inicial
 
-Se probaron `SaveBlock1.daycare` (0x3434, 288 B) y `SaveBlock3.region.route5DayCareMon` (0x3E8 desde SaveBlock3, 140 B). Ambos estados, el huevo pendiente y los saldos se recuperan como una sola generación. El esquema v16/AMND conserva todos sus campos. [Informe y evidencias](PHASE7_8.md)
+El huevo inicial ocupa el antiguo bit Block Box RS de `BoxPokemon` y reutiliza su contador de incubación. El bit 3 de SaveBlock2 0x92 indica migración aplicada. Se mantienen v16/AMND, offsets y tamaños. Una ROM anterior interpreta el contador de pasos como ciclos mientras el huevo esté pendiente. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
+
+`SaveBlock1.daycare` (0x3434, 288 B) y `SaveBlock3.region.route5DayCareMon` (0x3E8 desde SaveBlock3, 140 B) conservan sus intervalos. Ambos estados, el huevo pendiente y los saldos se recuperan como una sola generación.
 
 ## 7.7 — preferencia de ahorro en la cuenta
 
