@@ -1,3 +1,7 @@
+## 7.8 — guarderías validadas, publicación pendiente
+
+RF-37 y V32-08 acreditan las guarderías existentes y su persistencia. El cierre queda pendiente de confirmar la referencia a los 100 pasos del huevo inicial frente a la decisión 3.1. [Informe y evidencias](PHASE7_8.md)
+
 ## 7.7 — ahorro automático y servicio de premios estables
 
 `adventura-7.7-stable` acredita el ahorro opcional del 25 % en recompensas ordinarias de entrenadores y el servicio de premios íntegros al banco. La entrega efectiva de premios por resultados de campeonatos corresponde a la Fase 8. 7.8 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_7.md)

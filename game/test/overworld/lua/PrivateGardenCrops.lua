@@ -389,6 +389,25 @@ local function travel()
     return bytes(F.sb2()+S.SaveBlock2.bankAccount,4)..bytes(F.sb2()+S.SaveBlock2.bankInterestDay,8)
   end
   local beforeBank=checkBank and bankState()
+  local checkDaycare=os.getenv("PW_GARDEN_TRAVEL_DAYCARE")=="1"
+  local function daycareState()
+    local shared=F.sb1()+S.SaveBlock1.daycare
+    local single=F.sb3()+S.SaveBlock3.route5DayCareMon
+    local pending=F.r32(shared+280)
+    local flag=F.r8(F.sb1()+S.SaveBlock1.flags+0x86//8)&(1<<(0x86%8))
+    return bytes(shared,136)..bytes(shared+140,136)..bytes(single,136)..string.pack("<I4B",pending,flag),
+      { F.r32(shared+136), F.r32(shared+276), F.r32(single+136) }, pending~=0 and flag~=0
+      and F.r32(shared)~=0 and F.r32(shared+140)~=0 and F.r32(single)~=0
+  end
+  local beforeDaycare, stepsBefore, pending=daycareState()
+  local function checkDaycareAfter(label)
+    if not checkDaycare then return end
+    local records, steps = daycareState()
+    F.check(label.." preserves both daycare banks and the same pending egg",
+      records==beforeDaycare and steps[1]>=stepsBefore[1] and steps[2]>=stepsBefore[2] and steps[3]>=stepsBefore[3])
+    stepsBefore=steps
+  end
+  if checkDaycare and not F.check("both daycare banks are occupied and an egg is pending before travel",pending) then return end
   local original = signature()
   local function toHub()
     F.w16(F.sb1()+S.SaveBlock1.registeredItem,pass)
@@ -424,16 +443,20 @@ local function travel()
     return ready() and F.r8(S.gCurrentRegion)==region and signature()==original
   end
   if not F.check("actual Hub Pass opens the transit hub with the same crops", toHub() and signature()==original) then return end
+  checkDaycareAfter("Hub Pass")
   if checkParty then F.check("first departure changes only legacy identities and their checksums",partyBoxes(true)==beforeHub) end
   local beforeTeam=checkParty and partyBoxes()
   if not F.check("real Johto gate and return preserve every crop byte", gate(16,2) and toHub() and signature()==original) then return end
+  checkDaycareAfter("Johto trip")
   if checkBank then F.check("Johto departure and return retain bank balance and interest day",bankState()==beforeBank) end
   if checkParty then F.check("Johto trip preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
   if not F.check("real Kanto gate and return preserve every crop byte", gate(11,1) and toHub() and signature()==original) then return end
+  checkDaycareAfter("Kanto trip")
   if checkBank then F.check("Kanto departure and return retain bank balance and interest day",bankState()==beforeBank) end
   if checkParty then F.check("Kanto trip preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
   F.check("real Hoenn gate and the garden door preserve all mature crops",
     gate(21,3) and B.warp(group,chalet,2,8) and enter() and signature()==original)
+  checkDaycareAfter("Hoenn return")
   if checkBank then
     F.check("after Hoenn return the chalet bank shows the same balance and keeps the interest day",
       leave() and F.route({{6,8},{2,8}},"chalet-PC") and B.openBank(false) and B.await(B.bank) and bankState()==beforeBank)

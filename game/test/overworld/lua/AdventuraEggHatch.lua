@@ -3,9 +3,12 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraEggHatch")
 local BASE = 0xE66
-local ordinary = os.getenv("PW_EGG_ORDINARY") == "1"
+local fromDaycare = os.getenv("PW_EGG_FROM_DAYCARE") == "1"
+local ordinary = fromDaycare or os.getenv("PW_EGG_ORDINARY") == "1"
 local female = os.getenv("PW_EGG_FEMALE") == "1"
-local expectedSpecies = ordinary and 175 or (female and 380 or 381)
+local expectedSpecies = fromDaycare and 16 or ordinary and 175 or (female and 380 or 381)
+local eggSlot = fromDaycare and 5 or 0
+local B = require("bank_pc_lib")(F, S)
 local OBJ_EVENT_ID_FOLLOWER = 0xFE
 local OBJ_EVENT_MON = 0x4000
 local ITEM_MACH_BIKE = 707
@@ -161,12 +164,12 @@ end
 
 local SUB1 = {1,1,2,3,2,3,0,0,0,0,0,0,2,3,1,1,3,2,2,3,1,1,3,2}
 local SUB3 = {3,2,3,2,1,1,3,2,3,2,1,1,3,2,3,2,1,1,0,0,0,0,0,0}
-local function dec(a) return F.r32(a) ~ F.r32(slot(0)) ~ F.r32(slot(0)+4) end
+local function dec(a) return F.r32(a) ~ F.r32(slot(eggSlot)) ~ F.r32(slot(eggSlot)+4) end
 local function sub(n)
-  local p=F.r32(slot(0)) % 24 + 1
+  local p=F.r32(slot(eggSlot)) % 24 + 1
   local index = n==0 and SUB0[p] or n==1 and SUB1[p] or n==3 and SUB3[p]
   if n==2 then for i=0,3 do if i~=SUB0[p] and i~=SUB1[p] and i~=SUB3[p] then index=i;break end end end
-  return slot(0)+32+12*index
+  return slot(eggSlot)+32+12*index
 end
 local function evs()
   local a,b=dec(sub(2)),dec(sub(2)+4)
@@ -192,22 +195,37 @@ F.run(function()
     if not found then F.finish();return end
     F.press("Down",2);F.idle(100);F.press("A",2);F.idle(90)
   end
-  local reached=F.boot(25,true)
-  F.check("new game boot",reached)
-  if not reached then F.finish();return end
-  F.check("starting egg exists",count()==1 and isEgg(0) and species(0)==(female and 380 or 381) and checksumOk(0))
-  F.check("warp to safe walking map",warp(85,0,11,"ecruteak"))
-  if ordinary then
+  local partySize = fromDaycare and 6 or 1
+  if fromDaycare then
+    if not F.check("Continue loads the collected Pidgey egg",
+      F.boot(nil,true) and count()==partySize and eggCount()==1 and species(eggSlot)==expectedSpecies and checksumOk(eggSlot)) then
+      F.finish();return
+    end
+    if not F.check("starts at a clear walkable tile",B.warp(101,1,6,8)) then F.finish();return end
+    local walked = true
+    for i=1,100 do
+      if not F.step(i%2==1 and "Right" or "Left") then walked=false; break end
+    end
+    F.check("one hundred actual steps leave the ordinary egg in its original slot",
+      walked and isEgg(eggSlot) and checksumOk(eggSlot) and eggCount()==1)
+  else
+    local reached=F.boot(25,true)
+    F.check("new game boot",reached)
+    if not reached then F.finish();return end
+    F.check("starting egg exists",count()==1 and isEgg(0) and species(0)==(female and 380 or 381) and checksumOk(0))
+    F.check("warp to safe walking map",warp(85,0,11,"ecruteak"))
+  end
+  if ordinary and not fromDaycare then
     clearParty()
     giveEgg(expectedSpecies)
     F.check("original giveegg creates one ordinary egg",count()==1 and isEgg(0) and species(0)==expectedSpecies and checksumOk(0))
   end
-  local personality=F.r32(slot(0))
+  local personality=F.r32(slot(eggSlot))
   local beforeMoves=table.concat(moves(),",")
   local beforeIV=table.concat(ivs(),",")
   setVar(VAR_REPEL_STEP_COUNT,0x7FFF)
-  setCycles(0,0)
-  F.check("fixture preserves valid egg checksum",checksumOk(0) and isEgg(0))
+  setCycles(eggSlot,0)
+  F.check("fixture preserves valid egg checksum",checksumOk(eggSlot) and isEgg(eggSlot))
   if os.getenv("PW_EGG_BIKE") == "1" then
     addItem(ITEM_MACH_BIKE, 1)
     F.w16(F.sb1() + S.SaveBlock1.registeredItem, ITEM_MACH_BIKE)
@@ -215,11 +233,11 @@ F.run(function()
     F.check("ride before the hatching step", F.r8(S.gPlayerAvatar) & 6 ~= 0)
   end
   armCycle()
-  local saw,crashed=hatchMash("starter egg","Down",3000)
+  local saw,crashed=hatchMash(fromDaycare and "daycare egg" or "starter egg",fromDaycare and "Right" or "Down",3000)
   F.check("original hatch scene runs",saw and not crashed)
   F.check("control returns",hasControl())
-  F.check("hatched species and party count",count()==1 and not isEgg(0) and species(0)==expectedSpecies and checksumOk(0))
-  F.check("personality preserved",F.r32(slot(0))==personality and (ordinary or personality%25==12))
+  F.check("hatched species and party count",count()==partySize and not isEgg(eggSlot) and species(eggSlot)==expectedSpecies and checksumOk(eggSlot))
+  F.check("personality preserved",F.r32(slot(eggSlot))==personality and (ordinary or personality%25==12))
   local allIV,allEV=true,true
   for _,v in ipairs(ivs()) do if v~=31 then allIV=false end end
   for _,v in ipairs(evs()) do if v~=85 then allEV=false end end
@@ -227,7 +245,7 @@ F.run(function()
   F.check("EVs follow approved egg behavior",ordinary and table.concat(evs(),",")=="0,0,0,0,0,0" or allEV,table.concat(evs(),","))
   F.check("original legal moves survive hatch",table.concat(moves(),",")==beforeMoves,beforeMoves.." -> "..table.concat(moves(),","))
   F.check("friendship after hatch",((dec(sub(0)+8)>>8)&255)==(ordinary and 120 or 191),"friendship="..((dec(sub(0)+8)>>8)&255))
-  F.check("original hatch level retained",F.r8(slot(0)+S.Pokemon.level)==1,"level="..F.r8(slot(0)+S.Pokemon.level))
+  F.check("original hatch level retained",F.r8(slot(eggSlot)+S.Pokemon.level)==1,"level="..F.r8(slot(eggSlot)+S.Pokemon.level))
   F.shot(ordinary and "hatched_ordinary" or (female and "hatched_latias" or "hatched_latios"))
   F.finish()
 end)

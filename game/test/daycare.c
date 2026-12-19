@@ -5,6 +5,7 @@
 #include "malloc.h"
 #include "party_menu.h"
 #include "pokemon.h"
+#include "random.h"
 #include "regions.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
@@ -150,6 +151,84 @@ TEST("(Daycare) Pokémon can breed with Ditto if they don't belong to the Ditto 
         EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_NONE);
     else
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_NONE);
+}
+
+TEST("(Daycare) Incompatible pairs never produce an egg on a breeding step")
+{
+    enum Species first, second;
+    u32 secondGender;
+    struct DayCare *daycare = &gSaveBlock1Ptr->daycare;
+
+    PARAMETRIZE { first = SPECIES_PIDGEY; second = SPECIES_PIDGEY; secondGender = MON_MALE; }
+    PARAMETRIZE { first = SPECIES_PIDGEY; second = SPECIES_BULBASAUR; secondGender = MON_FEMALE; }
+    PARAMETRIZE { first = SPECIES_DITTO; second = SPECIES_DITTO; secondGender = MON_GENDERLESS; }
+    PARAMETRIZE { first = SPECIES_DITTO; second = SPECIES_LATIOS; secondGender = MON_MALE; }
+    PARAMETRIZE { first = SPECIES_DITTO; second = SPECIES_LATIAS; secondGender = MON_FEMALE; }
+    ASSUME(IsSpeciesEnabled(first) && IsSpeciesEnabled(second));
+
+    ZeroPlayerPartyMons();
+    memset(daycare, 0, sizeof(*daycare));
+    FlagClear(FLAG_PENDING_DAYCARE_EGG);
+    VarSet(VAR_TEMP_0, first);
+    VarSet(VAR_TEMP_1, second);
+    VarSet(VAR_TEMP_2, secondGender);
+    RUN_OVERWORLD_SCRIPT(
+        givemon VAR_TEMP_0, 5, gender=MON_MALE;
+        givemon VAR_TEMP_1, 5, gender=VAR_TEMP_2;
+    );
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &daycare->mons[0]);
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &daycare->mons[1]);
+    EXPECT_EQ(GetDaycareCompatibilityScore(daycare), PARENTS_INCOMPATIBLE);
+    for (u32 i = 0; i < 32; i++)
+    {
+        daycare->mons[1].steps = 254;
+        ShouldEggHatch();
+        EXPECT_EQ(daycare->mons[1].steps, 255);
+        EXPECT_EQ(daycare->offspringPersonality, 0);
+        EXPECT(!FlagGet(FLAG_PENDING_DAYCARE_EGG));
+    }
+}
+
+TEST("(Daycare) A Pidgey and Ditto pass down IVs, Everstone nature, egg move and hidden ability")
+{
+    struct DayCare *daycare = &gSaveBlock1Ptr->daycare;
+    struct Pokemon *egg = &gParties[B_TRAINER_PLAYER][0];
+    u32 withHiddenAbility = 0;
+    ASSUME(IsSpeciesEnabled(SPECIES_PIDGEY) && IsSpeciesEnabled(SPECIES_DITTO));
+
+    ZeroPlayerPartyMons();
+    memset(daycare, 0, sizeof(*daycare));
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_PIDGEY, 5, gender=MON_FEMALE, item=ITEM_EVERSTONE, nature=NATURE_BOLD, abilityNum=2,
+            hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31, move1=MOVE_BRAVE_BIRD;
+        givemon SPECIES_DITTO, 5, item=ITEM_POWER_WEIGHT, hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31;
+    );
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &daycare->mons[0]);
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &daycare->mons[1]);
+    EXPECT_EQ(GetDaycareCompatibilityScore(daycare), PARENTS_LOW_COMPATIBILITY);
+    SeedRng(0xE66);
+    for (u32 i = 0; i < 32; i++)
+    {
+        u32 perfect = 0;
+        bool32 braveBird = FALSE;
+        TriggerPendingDaycareEgg();
+        GiveEggFromDaycare();
+        EXPECT_EQ(GetMonData(egg, MON_DATA_SPECIES), SPECIES_PIDGEY);
+        EXPECT(GetMonData(egg, MON_DATA_IS_EGG));
+        EXPECT_EQ(GetNature(egg), NATURE_BOLD);
+        EXPECT_EQ(GetMonData(egg, MON_DATA_HP_IV), 31);
+        for (u32 stat = 0; stat < NUM_STATS; stat++)
+            perfect += GetMonData(egg, MON_DATA_HP_IV + stat) == 31;
+        EXPECT_GE(perfect, 3);
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+            braveBird |= GetMonData(egg, MON_DATA_MOVE1 + slot) == MOVE_BRAVE_BIRD;
+        EXPECT(braveBird);
+        withHiddenAbility += GetMonData(egg, MON_DATA_ABILITY_NUM) == 2;
+        ZeroPlayerPartyMons();
+    }
+    EXPECT_GT(withHiddenAbility, 0);
+    EXPECT_LT(withHiddenAbility, 32);
+    FlagClear(FLAG_PENDING_DAYCARE_EGG);
 }
 
 TEST("(Daycare) Shellos' form is always based on the mother's form")

@@ -1,3 +1,7 @@
+## 7.8 — presupuesto de guarderías
+
+Variación de 0 B en ROM, EWRAM, IWRAM y los bloques persistentes. Se conserva el margen de 68 B en SaveBlock2. [Informe y evidencias](PHASE7_8.md)
+
 ## 7.7 — presupuesto del ahorro automático
 
 ROM +720 B sobre 7.6. EWRAM, IWRAM y guardado conservan sus tamaños. El menú usa 36 tiles BG y 1.152 B de heap adicionales en las muestras de Pueblo Escaso. SaveBlock2 conserva 68 B de margen. [Cierre y evidencias](PHASE7_7.md)

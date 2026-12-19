@@ -1,3 +1,7 @@
+## 7.8 — persistencia de ambas guarderías
+
+Se probaron `SaveBlock1.daycare` (0x3434, 288 B) y `SaveBlock3.region.route5DayCareMon` (0x3E8 desde SaveBlock3, 140 B). Ambos estados, el huevo pendiente y los saldos se recuperan como una sola generación. El esquema v16/AMND conserva todos sus campos. [Informe y evidencias](PHASE7_8.md)
+
 ## 7.7 — preferencia de ahorro en la cuenta
 
 `SaveBlock2.bankAccount` sigue en 0xF30 con 4 B. Bits 0–29 para el saldo, bit 30 para ahorro desactivado y bit 31 para cuenta abierta. Se mantienen los offsets, el tamaño y los checksums. Una ROM 7.6 interpreta el bit 30 activo como saldo inválido. Para regresar a 7.6 se puede usar un respaldo anterior o reactivar el ahorro y guardar dos veces en 7.7. [Cierre y evidencias](PHASE7_7.md)

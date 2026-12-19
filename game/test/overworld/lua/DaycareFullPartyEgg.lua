@@ -5,11 +5,14 @@
 -- then RAM-stuff the daycare and talk to the Route 34 man.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/DaycareFullPartyEgg.lua
+-- PW_DAYCARE_PENDING_SAVE=1 continues a retail save with a naturally pending egg.
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "DaycareFullPartyEgg")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "DaycareFullPartyEgg")
+local B = require("bank_pc_lib")(F, S)
+local FROM_SAVE = os.getenv("PW_DAYCARE_PENDING_SAVE") == "1"
 
 local PKMN_SIZE = S.Pokemon.size
 local BOX_SIZE  = S.BoxPokemon.size
@@ -426,7 +429,7 @@ local function talkAcceptEgg(tag)
   F.idle(40)
 
   -- YES on "Do you want the egg?" (default cursor is YES). Keep A; never B.
-  local sawBoxAfterYes = false
+  local sawBoxAfterYes, refused = false, false
   local varSnap, shotGuard = {}, false
   for t = 1, 60 do
     if F.reportCrash(tag .. "_yes") then return nil end
@@ -443,12 +446,10 @@ local function talkAcceptEgg(tag)
       dumpVars(string.format("%s_t%d", tag, t))
       dumpParty(string.format("%s_t%d", tag, t))
     end
-    -- Guard just fired: GetMaxPartySize wrote 6 to VAR_0x8004 and
-    -- CalculatePlayerPartyCount wrote the live count to VAR_RESULT.
-    -- That happens after the yesno (around t=12). Hold so the printer finishes.
-    if not shotGuard and v8004 == 6 and res >= 5 and t >= 11 then
+    refused = refused or pokeStr(S.gStringVar4, 60):find("Youhavenoroomforit", 1, true) ~= nil
+    if not shotGuard and refused then
       F.idle(50)
-      F.shot(tag .. (res == 6 and "_noroom_box" or "_receive_box"))
+      F.shot(tag .. "_noroom_box")
       dumpVars(tag .. "_guard")
       shotGuard = true
     end
@@ -474,7 +475,7 @@ local function talkAcceptEgg(tag)
   for _ = 1, 8 do F.press("B", 2); F.idle(16) end
 
   return {
-    opened = opened, sawBox = sawBoxAfterYes,
+    opened = opened, sawBox = sawBoxAfterYes, refused = refused,
     before = { count = count0, s5 = s5, pid = pid0, flag = flag0 },
     afterCount = partyCount(), afterS5 = snapMon(5),
     afterPid = offspringPid(), afterFlag = flagGet(FLAG_PENDING_EGG),
@@ -483,23 +484,51 @@ local function talkAcceptEgg(tag)
 end
 
 F.run(function()
-  if not F.boot(100) then
-    F.check("boot to the hub", false,
+  local booted
+  if FROM_SAVE then booted = F.boot(nil, true) else booted = F.boot(100) end
+  if not booted then
+    F.check("boot to the field", false,
       string.format("ow=%s grp=%d map=%d", tostring(F.ow()), F.grp(), F.mapn()))
     F.finish(); return
+  end
+  local recovery = os.getenv("PW_DAYCARE_RECOVERY")
+  if recovery then
+    local generation, first, second, route5, egg, last, steps1, steps2, steps5, cycle =
+      recovery:match("^(%d+) (%x+) (%x+) (%x+) (%x+) (%x+) (%x+) (%x+) (%x+) (%x+)$")
+    local single = F.sb3() + S.SaveBlock3.route5DayCareMon
+    F.check("Continue selects the older complete save generation", F.r32(S.gSaveCounter) == tonumber(generation))
+    F.check("both nursery banks recover together with the original pending personality and flag",
+      F.r32(daycareMon(0)) == tonumber(first, 16) and F.r32(daycareMon(1)) == tonumber(second, 16)
+        and F.r32(single) == tonumber(route5, 16) and offspringPid() == tonumber(egg, 16) and flagGet(FLAG_PENDING_EGG))
+    F.check("the old party has no delivered egg and the original wallet, bank and opt-out",
+      partyCount() == 6 and not isEgg(slot(5)) and F.r32(slot(5)) == tonumber(last, 16)
+        and F.money() == 5002 and B.word() == (0xC0000000 | 1041))
+    F.check("Continue keeps both training step counts and the ordinary hatch cycle",
+      F.r32(daycareMon(0) + DAYCARE_MON - 4) == tonumber(steps1, 16)
+        and F.r32(daycareMon(1) + DAYCARE_MON - 4) == tonumber(steps2, 16)
+        and F.r32(single + DAYCARE_MON - 4) == tonumber(steps5, 16)
+        and F.r32(daycareBase() + 2 * DAYCARE_MON + 4) == tonumber(cycle, 16))
+    F.finish()
+    return
   end
   F.L(string.format("BOOTED grp=%d map=%d pos=(%d,%d) count=%d",
     F.grp(), F.mapn(), select(1, F.pos()), select(2, F.pos()), partyCount()))
   F.shot("booted")
   dumpParty("boot")
-  F.check("standing in group 100", F.grp() == 100, "grp=" .. F.grp())
-
-  setParty()
-  fillPartyToSix()
-  dumpParty("cloned_six")
-  F.check("party count is 6", partyCount() == 6, "count=" .. partyCount())
-
-  local orig, armed = armEgg()
+  local orig, armed
+  if FROM_SAVE then
+    orig = snapParty()
+    armed = partyCount() == 6 and offspringPid() ~= 0 and flagGet(FLAG_PENDING_EGG)
+    for i = 0, 5 do armed = armed and not isEgg(slot(i)) end
+    F.check("Continue starts with six Pokémon and the original pending personality and flag", armed)
+  else
+    F.check("standing in group 100", F.grp() == 100, "grp=" .. F.grp())
+    setParty()
+    fillPartyToSix()
+    dumpParty("cloned_six")
+    F.check("party count is 6", partyCount() == 6, "count=" .. partyCount())
+    orig, armed = armEgg()
+  end
   if not orig then F.finish(); return end
   if not armed then
     F.check("could not arm a pending daycare egg", false,
@@ -514,7 +543,10 @@ F.run(function()
   local tf = F.sb3() + S.SaveBlock3.johtoTrainerFlags
   for i = 0, 31 do F.w8(tf + i, 0xFF) end
 
-  if not go(R34_G, R34_M, R34_W, "route34") then F.finish(); return end
+  local arrived
+  if FROM_SAVE then arrived = B.warp(R34_G, R34_M, 30, 35)
+  else arrived = go(R34_G, R34_M, R34_W, "route34") end
+  if not arrived then F.check("reaches Route 34", false); F.finish(); return end
   F.check("on Route 34", F.grp() == R34_G and F.mapn() == R34_M,
     string.format("grp=%d map=%d", F.grp(), F.mapn()))
   local sx, sy = F.pos()
@@ -562,24 +594,18 @@ F.run(function()
     "see party dump")
   F.check("full-party: a message box / script ran (no-room or otherwise)",
     a1.opened and a1.sawBox, "opened=" .. tostring(a1.opened))
-  F.check("full-party: egg still pending (personality not cleared)",
-    a1.afterPid ~= 0, string.format("pid=%08X", a1.afterPid))
+  F.check("full-party: the same egg is still pending",
+    a1.afterPid == a1.before.pid and a1.afterPid ~= 0, string.format("pid=%08X", a1.afterPid))
   F.check("full-party: FLAG_PENDING_DAYCARE_EGG still set",
     a1.afterFlag, "flag=" .. tostring(a1.afterFlag))
-  -- If the no-room guard ran, VAR_RESULT (party count) equals VAR_0x8004 (max).
-  -- Log it even if the values have since been reused.
-  F.L(string.format("  last VAR_RESULT=%d VAR_0x8004=%d (6==6 means guard compared equal)",
-    a1.result, a1.v8004))
-
   local overwritten = a1.afterS5.pid ~= orig[5].pid or a1.afterS5.species ~= orig[5].species
   if overwritten then
     F.L("  *** SLOT 5 WAS OVERWRITTEN — the no-room branch did NOT hold ***")
   else
     F.L("  slot 5 survived the full-party collect attempt (pid+species intact)")
   end
-  F.check("full-party: GetMaxPartySize (VAR_0x8004) compared equal to party count (VAR_RESULT)",
-    a1.result == 6 and a1.v8004 == 6,
-    string.format("RESULT=%d 8004=%d", a1.result, a1.v8004))
+  F.check("full-party: the actual no-room message was displayed and the script counted six",
+    a1.refused and a1.result == 6, string.format("RESULT=%d", a1.result))
 
   -- ---- Attempt 2: free one slot, collect the egg -----------------------------
   -- Zero slot 5 (the 6th). Compact is unnecessary: 0-4 stay filled, 5 empty.
@@ -589,12 +615,7 @@ F.run(function()
   F.check("cleared slot 5, party count 5", partyCount() == 5, "count=" .. partyCount())
   F.shot("slot5_cleared")
 
-  -- Re-arm if attempt 1 consumed the egg (the bug path).
-  if offspringPid() == 0 then
-    F.L("  egg was consumed on the full-party attempt; re-arming personality+flag")
-    setOffspringPid(0x0E660001)
-    flagSet(FLAG_PENDING_EGG)
-  end
+  if offspringPid() ~= a1.before.pid or not flagGet(FLAG_PENDING_EGG) then F.finish(); return end
   dumpDaycare("before_attempt2")
 
   -- Re-park on the talk tile (drain/face may have stepped).
@@ -611,10 +632,12 @@ F.run(function()
   if not a2 then F.finish(); return end
 
   local after = snapParty()
-  local eggSlot = -1
-  for i = 0, 5 do if after[i].egg then eggSlot = i; break end end
+  local eggs = 0
+  for i = 0, 5 do if after[i].egg then eggs = eggs + 1 end end
   F.check("with-room: party count is 6", a2.afterCount == 6, "count=" .. a2.afterCount)
-  F.check("with-room: an egg is in the party", eggSlot >= 0, "eggSlot=" .. eggSlot)
+  F.check("with-room: exactly one egg in the expected slot carries the pending identity",
+    eggs == 1 and after[5].egg and after[5].pid == a1.before.pid,
+    string.format("eggs=%d expected=%08X got=%08X", eggs, a1.before.pid, after[5].pid))
   F.check("with-room: slots 0-4 (the previous 5 non-egg mons) are intact",
     (function()
       for i = 0, 4 do
@@ -630,11 +653,22 @@ F.run(function()
     a2.afterPid == 0, string.format("pid=%08X", a2.afterPid))
   F.check("with-room: FLAG_PENDING_DAYCARE_EGG cleared",
     not a2.afterFlag, "flag=" .. tostring(a2.afterFlag))
+  if FROM_SAVE then
+    local oldCash, oldBank = F.money(), B.word()
+    if not F.check("a real PC withdrawal after collection sets a distinct money generation",
+      B.warp(101, 1, 2, 8) and B.openBank(false) and B.await(B.bank, "A") and B.choose(1)
+        and B.await(B.selecting, "A") and (function() B.tap("Up", 5); B.tap("A"); return true end)()
+        and B.await(B.confirming, "A") and B.choose(0) and B.await(B.bank, "A")
+        and F.money() == oldCash + 1 and B.word() == oldBank - 1 and B.leaveBank(false)) then F.finish(); return end
+    F.check("the collected ordinary Pidgey egg remains in the same slot after Save/Continue",
+      B.saveContinue() and offspringPid() == 0 and isEgg(slot(5))
+        and speciesOf(slot(5)) == SPECIES_PIDGEY and F.r32(slot(5)) == a1.before.pid
+        and F.money() == oldCash + 1 and B.word() == oldBank - 1)
+  end
 
   F.shot("final")
   dumpParty("final")
   dumpDaycare("final")
-  F.L(string.format("  orig slot5 was %s; after-free it was EMPTY; after-collect slot5=%s eggSlot=%d",
-    fmtMon(orig[5]), fmtMon(after[5]), eggSlot))
+  F.L(string.format("  orig slot5 was %s; after-collect slot5=%s", fmtMon(orig[5]), fmtMon(after[5])))
   F.finish()
 end)

@@ -1,3 +1,7 @@
+## 7.8 — artefactos reutilizados de 7.7
+
+Se verificó la identidad de ROM, ELF y mapa de enlace de `a100b4dc`. Las pruebas C se compilaron por separado. [Informe y evidencias](PHASE7_8.md)
+
 ## 7.7 — compilación del ahorro automático
 
 Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.183.904 B, EWRAM de 239.492 B e IWRAM de 28.204 B. El método de premios se enlaza en la ROM de pruebas C. [Cierre y evidencias](PHASE7_7.md)

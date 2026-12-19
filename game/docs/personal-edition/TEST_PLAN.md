@@ -1,3 +1,7 @@
+## 7.8 — validación dirigida de guarderías
+
+221/221 comprobaciones Lua y 13/13 pruebas C en mGBA. ABI 80/80, constantes 26/26, Arceus 18/18 y 14/14 sectores por slot. El informe identifica la suite heredada de recuerdo de equipos y la regresión vigente de viajes. [Informe y evidencias](PHASE7_8.md)
+
 ## 7.7 — pruebas dirigidas de ahorro y premios
 
 306/306 comprobaciones Lua y 11/11 pruebas C en mGBA. Incluyen victorias ordinarias, dobles y revanchas, exclusión de Día de Pago y ventas, PC, intereses, premios en ROM de prueba, viajes, guardado y recuperación. ABI 72/72, constantes 26/26, Arceus 18/18 y 14/14 sectores por slot. [Cierre y evidencias](PHASE7_7.md)
