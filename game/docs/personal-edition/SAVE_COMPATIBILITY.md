@@ -1,3 +1,7 @@
+## 7.6 — registro del último día de intereses
+
+SaveBlock2 usa los 8 B de 0xF34–0xF3B para el último día procesado más uno. Su tamaño es 3.900 B y queda libre el intervalo 0xF3C–0xF7F (68 B). La cuenta sigue en 0xF30. El escritor anterior ponía a cero esa cola, lo que conserva la suma de comprobación de los slots previos. Se mantienen los offsets, v16/AMND, tamaño físico y alternancia de slots. El abono y su fecha están en el mismo sector. Para volver a una ROM previa se utiliza una copia de antes de 7.6, porque la ROM previa comprueba una longitud menor y puede rechazar el nuevo slot. [Cierre y evidencias](PHASE7_6.md)
+
 ## 7.4 — asignación persistente para el huerto privado
 
 La reserva `reservedUnionRoomChat` de 212 B solo tenía una declaración en 7.3. La asignación aprobada ocupa 200 B en 0x38A0–0x3967 y 4 B en 0x3968–0x396B para `GRD4`. Los 8 B de 0x396C–0x3973 quedan libres. Los 24 B de 0x1E84–0x1E9B, correspondientes a los IDs nativos 125–127, quedan asignados al huerto. Los IDs 0, 57, 101, 104 y 122 quedan fuera de futuras reasignaciones sin auditoría. La reserva separada de 16 B de Record Mixing Gift se conserva. Estos intervalos son relativos a SaveBlock1.

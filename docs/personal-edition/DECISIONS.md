@@ -1,3 +1,7 @@
+## 7.6 — resolución de D-07
+
+Abono al cruzar el límite de cada día de 30 minutos jugados. Se redondea hacia abajo, se descarta el exceso sobre 999.999.999 ₽ y el registro avanza incluso sin abono efectivo. El tiempo offline y los días previos a migrar partidas anteriores quedan excluidos. La autorización del 2026-12-18 asigna 8 B de la cola de SaveBlock2. [Cierre y evidencias](PHASE7_6.md)
+
 ## 7.5 — aplicación de V32-07 y D-08
 
 La consola habilita la edición inmediata con el selector y la ventana existente. SELECT propone 510 EV en seis partes de 85 y la confirmación aplica el borrador. El editor conserva las marcas de Hiperentrenamiento y los PS actuales hasta el nuevo máximo. [Cierre y evidencias](PHASE7_5.md)
@@ -232,7 +236,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-04 | Resuelta en el alcance de ubicación, dimensiones, distribución y conexión de la vivienda y la parcela. V32-05 fija el acceso y la propiedad única. El exterior se acredita en 6.3, la compra y el ferri en 6.4, la construcción en 6.5, los interiores en 6.6 y la parcela trasera en `adventura-7.1-stable`. |
 | D-05 | No aplica: ya no hay residentes asignados ni instalaciones de entrenamiento/crianza domésticas. |
 | D-06 | Resuelta en 7.4 con las fórmulas originales de Gen 3. Las fórmulas nuevas requieren aprobación. [Cierre](PHASE7_4.md#cierre-estable) |
-| D-07 | Parcialmente resuelta por V32-09: tipo/tasa/límite aprobados; redondeo, abonos offline, hora exacta y tratamiento de saturación de saldo pendientes. |
+| D-07 | Resuelta en 7.6. Interés compuesto del 2 % por día virtual de tiempo jugado, con redondeo hacia abajo y saturación sin excedentes pendientes. [Cierre](PHASE7_6.md) |
 | D-08 | Cerrada por sustitución: editor IV/EV gratuito e instantáneo, sin entrenamiento temporal. |
 | D-09 | Cerrada por eliminación de estaciones. Paletas opcionales al final, no requisito. |
 | D-10 | Cerrada por seis apariencias; recursos concretos de Johto/compatibilidad a auditar. |

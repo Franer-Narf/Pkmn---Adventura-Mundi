@@ -1,3 +1,7 @@
+## 7.6 — intereses bancarios
+
+El banco abona el 2 % compuesto por cada día de 30 minutos jugados. La cuenta conserva el registro del último día y el tope de 999.999.999 ₽. Las partidas anteriores empiezan a devengar desde su primera carga en 7.6. [Cierre y evidencias](PHASE7_6.md)
+
 ## 7.5 — consola doméstica de IV y EV
 
 El mueble del dormitorio abre el editor del equipo activo. La interfaz muestra valores y objetivos y permite aplicar, cancelar o preparar un reparto de 85 EV por estadística. [Cierre y evidencias](PHASE7_5.md)

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bank.h"
 #include "play_time.h"
 #include "field_player_avatar.h"
 #include "event_data.h"
@@ -107,6 +108,7 @@ void PlayTimeCounter_Start(void)
 
     AdventuraTime_Init();
     AdventuraTime_WrapVisibleHours();
+    Bank_UpdateInterest();
 }
 
 void PlayTimeCounter_Stop(void)
@@ -134,13 +136,14 @@ void PlayTimeCounter_Update(void)
     gSaveBlock2Ptr->playTimeSeconds = 0;
     gSaveBlock2Ptr->playTimeMinutes++;
 
-    if (gSaveBlock2Ptr->playTimeMinutes < 60)
-        return;
-
-    gSaveBlock2Ptr->playTimeMinutes = 0;
-    gSaveBlock2Ptr->playTimeHours++;
-
-    AdventuraTime_WrapVisibleHours();
+    if (gSaveBlock2Ptr->playTimeMinutes == 60)
+    {
+        gSaveBlock2Ptr->playTimeMinutes = 0;
+        gSaveBlock2Ptr->playTimeHours++;
+        AdventuraTime_WrapVisibleHours();
+    }
+    if (gSaveBlock2Ptr->playTimeMinutes == 0 || gSaveBlock2Ptr->playTimeMinutes == ADVENTURA_DAY_SECONDS / 60)
+        Bank_UpdateInterest();
 }
 
 void PlayTimeCounter_SetToMax(void)

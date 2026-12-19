@@ -1,13 +1,50 @@
 #include "global.h"
 #include "bank.h"
 #include "money.h"
+#include "play_time.h"
 #include "string_util.h"
 
 // A zero word is closed, including the zero-filled tail of older AMND sectors.
 // Bit 31 marks an open account; the other bits hold the balance.
 #define BANK_ACCOUNT_OPEN_BIT (1u << 31)
+#define BANK_INTEREST_DIVISOR 50u // floor(2% of the balance)
 
-STATIC_ASSERT(MAX_BANK_BALANCE < BANK_ACCOUNT_OPEN_BIT, BankBalanceFitsInAccountWord);
+STATIC_ASSERT(MAX_BANK_BALANCE + MAX_BANK_BALANCE / BANK_INTEREST_DIVISOR < BANK_ACCOUNT_OPEN_BIT, BankInterestFitsInAccountWord);
+
+static void SetInterestDay(u64 encodedDay)
+{
+    gSaveBlock2Ptr->bankInterestDay.low = (u32)encodedDay;
+    gSaveBlock2Ptr->bankInterestDay.high = encodedDay >> 32;
+}
+
+static u32 SettleInterest(u32 amount)
+{
+    u64 today = AdventuraTime_GetDay() + 1;
+    u64 lastDay = ((u64)gSaveBlock2Ptr->bankInterestDay.high << 32)
+               | gSaveBlock2Ptr->bankInterestDay.low;
+
+    if (today <= lastDay)
+        return amount;
+
+    // Previous v16 writers zeroed these eight bytes. Anchor old balances at
+    // the current played day, without applying interest for earlier days.
+    if (lastDay != 0)
+    {
+        u64 remaining = today - lastDay;
+
+        // Below 50 the rounded interest is always zero. From 50, even the
+        // slowest increasing balance reaches the cap in 878 daily steps.
+        while (remaining != 0 && amount >= BANK_INTEREST_DIVISOR && amount < MAX_BANK_BALANCE)
+        {
+            amount = min(MAX_BANK_BALANCE, amount + amount / BANK_INTEREST_DIVISOR);
+            remaining--;
+        }
+        gSaveBlock2Ptr->bankAccount = BANK_ACCOUNT_OPEN_BIT | amount;
+    }
+
+    SetInterestDay(today);
+    return amount;
+}
 
 enum BankAccountStatus Bank_GetAccount(u32 *balance)
 {
@@ -17,9 +54,17 @@ enum BankAccountStatus Bank_GetAccount(u32 *balance)
     if (word != 0 && (!(word & BANK_ACCOUNT_OPEN_BIT) || amount > MAX_BANK_BALANCE))
         return BANK_ACCOUNT_INVALID;
 
+    if (word != 0)
+        amount = SettleInterest(amount);
+
     if (balance != NULL)
         *balance = amount;
     return word == 0 ? BANK_ACCOUNT_CLOSED : BANK_ACCOUNT_OPEN;
+}
+
+void Bank_UpdateInterest(void)
+{
+    Bank_GetAccount(NULL);
 }
 
 bool32 Bank_OpenAccount(void)
@@ -30,6 +75,7 @@ bool32 Bank_OpenAccount(void)
         return TRUE;
     case BANK_ACCOUNT_CLOSED:
         gSaveBlock2Ptr->bankAccount = BANK_ACCOUNT_OPEN_BIT;
+        SetInterestDay(AdventuraTime_GetDay() + 1);
         return TRUE;
     default:
         return FALSE;

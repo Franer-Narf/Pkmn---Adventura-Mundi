@@ -660,10 +660,13 @@ struct SaveBlock2
     u8 adventuraMagic[ADVENTURA_SAVE_MAGIC_SIZE];
     // Prior v16 writers zeroed this word in sector 0's unused data. See bank.c.
     u32 bankAccount;
-}; // sizeof=0xF34
+    // Day + 1 in two words to preserve the preceding offsets. Zero is uninitialized.
+    struct { u32 low; u32 high; } bankInterestDay;
+}; // sizeof=0xF3C
 
-STATIC_ASSERT(sizeof(struct SaveBlock2) == 0xF34, SaveBlock2AdventuraSize);
+STATIC_ASSERT(sizeof(struct SaveBlock2) == 0xF3C, SaveBlock2AdventuraSize);
 STATIC_ASSERT(offsetof(struct SaveBlock2, bankAccount) == 0xF30, SaveBlock2BankAccountOffset);
+STATIC_ASSERT(offsetof(struct SaveBlock2, bankInterestDay) == 0xF34, SaveBlock2BankInterestOffset);
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 
