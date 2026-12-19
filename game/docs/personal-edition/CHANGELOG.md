@@ -1,3 +1,7 @@
+## 7.7 — ahorro automático y contratos bancarios
+
+El PC permite activar o desactivar el ahorro del 25 % de las victorias ordinarias contra entrenadores. El reparto muestra los abonos a cartera y banco. Se incorpora el servicio de premios regionales y mundiales preparado para la Fase 8. [Cierre y evidencias](PHASE7_7.md)
+
 ## 7.6 — intereses bancarios
 
 El banco abona el 2 % compuesto por cada día de 30 minutos jugados. La cuenta conserva el registro del último día y el tope de 999.999.999 ₽. Las partidas anteriores empiezan a devengar desde su primera carga en 7.6. [Cierre y evidencias](PHASE7_6.md)

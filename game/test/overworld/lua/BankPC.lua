@@ -182,7 +182,7 @@ F.run(function()
   B.put(99)
   F.check("confirmation revalidates the amount without partial transfer", yes() and B.amounts(99, 0))
   F.check("current resources return to bank baseline", sample("after transfers and cancellations") == steady)
-  F.check("Back, personal PC and main PC return control", B.choose(2) and B.leaveBank(false))
+  F.check("Back, personal PC and main PC return control", B.choose(3) and B.leaveBank(false))
   local baseline = sample("field after bank")
 
   for _ = 1, 3 do

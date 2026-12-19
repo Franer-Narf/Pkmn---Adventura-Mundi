@@ -1,3 +1,7 @@
+## 7.7 — compilación del ahorro automático
+
+Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.183.904 B, EWRAM de 239.492 B e IWRAM de 28.204 B. El método de premios se enlaza en la ROM de pruebas C. [Cierre y evidencias](PHASE7_7.md)
+
 ## 7.6 — compilación de intereses
 
 Compilación incremental desde `game/` mediante `make modern -j8`. Enlace de 23.183.184 B de ROM, 239.492 B de EWRAM y 28.204 B de IWRAM. [Cierre y evidencias](PHASE7_6.md)

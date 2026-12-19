@@ -7,7 +7,7 @@ from pathlib import Path
 from SavePatch import ID_SB2, SECTOR_SIZE, Save, V
 
 
-def verify_slot(save, generation, location, money, balance, owned, team_size):
+def verify_slot(save, generation, location, money, balance, owned, team_size, auto_save=True):
     slot = save.slots[save.active]
     assert slot["status"] == "OK" and slot["counter"] == generation
     assert slot["flags"].bit_count() == 14
@@ -18,7 +18,8 @@ def verify_slot(save, generation, location, money, balance, owned, team_size):
     assert save.warp("location")[:2] == location[:2]
     assert (save.s16(save.sb1, 0), save.s16(save.sb1, 2)) == location[2:]
     assert save.money() == money
-    assert save.u32(save.sb2, V["SB2.bankAccount"]) == 0x80000000 | balance
+    flags = V["BANK_ACCOUNT_OPEN_BIT"] | (0 if auto_save else V["BANK_AUTO_SAVE_DISABLED_BIT"])
+    assert save.u32(save.sb2, V["SB2.bankAccount"]) == flags | balance
     assert save.flag(0xDD8) == save.flag(0xDD9) == owned
     assert not save.flag(0xDD6)
     assert save.party()[0] == team_size

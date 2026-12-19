@@ -10,11 +10,12 @@
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/EconomyStress.lua <rom>
 -- PW_ECON_ONLY=<text> (runner --env) runs only the scenarios whose tag contains <text>.
+-- PW_ECON_BANK_SALE=1 uses a Continue fixture and only checks that sales bypass auto-save.
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "EconomyStress")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "EconomyStress")
 
 local HUB_GROUP = 100
 local ONLY = os.getenv("PW_ECON_ONLY")
@@ -350,6 +351,25 @@ local function mash(tag, frames, w)
 end
 
 F.run(function()
+  if os.getenv("PW_ECON_BANK_SALE") == "1" then
+    local B = require("bank_pc_lib")(F, S)
+    if F.check("Continue reaches the hub shop", F.boot(nil, true) and B.warp(HUB_GROUP, 0, 2, 4)) then
+      instantText()
+      clearPocket(POCKET_ITEMS)
+      setSlot(POCKET_ITEMS, 0, ITEM_NUGGET, 2)
+      B.put(1000, 888)
+      if F.check("the shop opens its real sell bag", openSell(), state()) then
+        sellTopAtMax("sale without auto-save")
+        F.check("leaves the shop", leaveShop())
+        F.check("both Nuggets were sold for 10000 in the wallet", qty(ITEM_NUGGET) == 0 and F.money() == 11000,
+          string.format("held=%d wallet=%d", qty(ITEM_NUGGET), F.money()))
+        F.check("the sale bypasses the enabled auto-save account", B.word() == (0x80000000 | 888))
+      end
+    end
+    F.finish()
+    return
+  end
+
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
   instantText()
 
@@ -505,10 +525,12 @@ F.run(function()
       F.check(tag .. ": battle won", F.outcome() == 1, "outcome=" .. F.outcome())
       local prize = moneyBuffer()
       F.L(string.format("  %s: wallet=%d prize=%d shown=%s money=%d", tag, wallet, prize, tostring(shown), F.money()))
-      F.check(tag .. ": prize is positive", prize > 0, "prize=" .. prize)
-      F.check(tag .. ": wallet gains the prize up to the cap", F.money() == math.min(MAX_MONEY, wallet + prize),
-        string.format("money=%d want=%d", F.money(), math.min(MAX_MONEY, wallet + prize)))
-      F.check(tag .. ": the message shows the prize", shown == prize, "shown=" .. tostring(shown))
+      local credited = F.money() - wallet
+      F.check(tag .. ": wallet gains the prize up to the cap",
+        wallet == 0 and credited > 0 or wallet > 0 and F.money() == MAX_MONEY,
+        string.format("money=%d credited=%d", F.money(), credited))
+      F.check(tag .. ": the buffer and message show the actual credit", prize == credited and shown == credited,
+        "shown=" .. tostring(shown))
     end)
   end
 
