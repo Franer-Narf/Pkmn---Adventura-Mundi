@@ -152,6 +152,30 @@ local function home()
   return B.await(function()return at(2,10,5)end,nil,650)
 end
 
+local function daycareExclusion()
+  local shared=F.sb1()+S.SaveBlock1.daycare
+  local single=F.sb3()+S.SaveBlock3.route5DayCareMon
+  local deposited={ [F.r32(shared)]=true, [F.r32(shared+140)]=true, [F.r32(single)]=true }
+  local function records()
+    local common=F.sb1()+S.SaveBlock1.daycare
+    local separate=F.sb3()+S.SaveBlock3.route5DayCareMon
+    return bytes(common,136)..bytes(common+140,136)..bytes(separate,136)
+  end
+  local before=records()
+  if not F.check("the domestic console opens with three deposits and a pending egg",
+    F.r32(shared)~=0 and F.r32(shared+140)~=0 and F.r32(single)~=0 and F.r32(shared+280)~=0 and openConsole()) then return end
+  local count=F.r8(S.gPartiesCount)
+  for index=0,count-1 do
+    local pid=F.r32(mon(index))
+    if not F.check("console slot "..index.." selects only its active Pokémon",
+      not deposited[pid] and selectSlot(index) and page()==0 and slot()==index
+        and draft(true,1)==stat(mon(index),true,1) and closeEditor("B")) then return end
+  end
+  local returned=home()
+  F.check("returning from the console keeps both daycare banks unchanged",
+    returned and records()==before, string.format("returned=%s records unchanged=%s", tostring(returned), tostring(records()==before)))
+end
+
 local function runConsole()
   if not F.check("7.4 save continues downstairs with all 28 mature crops",
     at(1,2,8) and select(2,crops())==28 and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16) then return end
@@ -406,6 +430,7 @@ F.run(function()
     if mode=="recovery" then runRecovery()
     elseif mode=="pc" then runPC()
     elseif mode=="portable" then runPortable()
+    elseif mode=="daycare" then daycareExclusion()
     else runConsole() end
   end
   F.finish()

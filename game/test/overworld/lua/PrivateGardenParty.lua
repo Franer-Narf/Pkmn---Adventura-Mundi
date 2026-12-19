@@ -785,7 +785,19 @@ F.run(function()
         and B.amounts(5002,799999997) and F.r8(S.sFollowerGiftSteps) == 0
         and F.leg(10,7) and receivedReaction(talk(0)))
     elseif F.check("enters the chalet fixture with ownership", at(ground,2,8)) then
-      if mode == "stress" then stress()
+      if mode == "daycare" then
+        local shared = F.sb1() + S.SaveBlock1.daycare
+        local single = F.sb3() + S.SaveBlock3.route5DayCareMon
+        local expected = expectedFromParty()
+        local excluded = true
+        for _,species in pairs(expected) do
+          excluded = excluded and species ~= 16 and species ~= 132 and species ~= 19
+        end
+        F.check("both daycare banks remain occupied while the garden displays only the six active Pokémon",
+          F.r32(shared)~=0 and F.r32(shared+140)~=0 and F.r32(single)~=0 and F.r32(shared+280)~=0
+            and teamSize()==6 and excluded and enter() and inspect(expected,false))
+        F.shot("active-party-only")
+      elseif mode == "stress" then stress()
       elseif mode == "pc" then pc()
       elseif mode == "hatch" then hatch()
       elseif mode == "evolve" then evolve()

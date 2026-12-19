@@ -8,13 +8,18 @@
 -- for the "raise one more?" offer, the greeting and the "team is full" refusal.
 --
 -- PW_DCFULL_ONLY=<text> runs matching Day Cares.
+-- PW_DCFULL_RELEASE=1 uses a Continue fixture and prepares the party and PC without Debug.
+-- PW_DCFULL_LIFECYCLE=1 keeps the two daycare banks occupied and saves a pending egg.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "DaycareFullWithdraw")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "DaycareFullWithdraw")
+local B = require("bank_pc_lib")(F, S)
 
 local HUB_GROUP = 100
 local ONLY = os.getenv("PW_DCFULL_ONLY")
+local RELEASE = os.getenv("PW_DCFULL_RELEASE") == "1"
+local LIFECYCLE = os.getenv("PW_DCFULL_LIFECYCLE") == "1"
 local CONTEXT_SHUTDOWN = 2
 local CONTEXT_RUNNING = 0
 local PARTY_SIZE = 6
@@ -40,12 +45,13 @@ local function runScript(bytes)
   F.w8(S.sGlobalScriptContextStatus, CONTEXT_RUNNING)
   F.idle(20)
 end
-local function giveMon(species, level)
+local function giveMon(species, level, item, move)
   local b = { 0x23 }; le32(b, S.ScrCmd_createmon | 1)
   b[#b + 1] = 0; b[#b + 1] = PARTY_SIZE
   le16(b, species); le16(b, level)
-  le32(b, (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20))
-  for k = 1, 4 do le16(b, k == 1 and MOVE_TACKLE or 0) end
+  le32(b, (item and 1 or 0) | (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20))
+  if item then le16(b, item) end
+  for k = 1, 4 do le16(b, k == 1 and (move or MOVE_TACKLE) or 0) end
   b[#b + 1] = 0x02
   runScript(b)
 end
@@ -235,7 +241,12 @@ local function has(list, text)
 end
 
 local function goTo(sink)
-  if not warp(sink.warp, sink.g, sink.m, sink.tag) then return false, "warp failed" end
+  if RELEASE then
+    local pos = sink.path[#sink.path]
+    if not B.warp(sink.g, sink.m, pos[1], pos[2]) then return false, "fixture warp failed" end
+  elseif not warp(sink.warp, sink.g, sink.m, sink.tag) then
+    return false, "warp failed"
+  end
   if sink.arrive then sink.arrive() end
   if not walk(sink.path) then return false, "walk failed " .. where() end
   if sink.face then F.face(sink.face) end
@@ -247,11 +258,24 @@ end
 local function depositPick(target, shotTag)
   F.idle(200)
   if F.ow() then F.shot(shotTag .. "_no_picker"); return false end
-  F.press("Left", 2); F.idle(40)
-  if target == 0 then F.press("Up", 2); F.idle(40) end
-  for _ = 2, target do F.press("Down", 2); F.idle(40) end
+  if F.taskLive(S.Task_HandleChooseMonInput) then
+    for _ = 1, 6 do
+      if F.r8(S.gPartyMenu + 9) == target then break end
+      B.tap("Down", 40)
+    end
+    if F.r8(S.gPartyMenu + 9) ~= target then return false end
+  else
+    if F.r8(S.sCursorArea) ~= 1 then B.tap("Left", 45) end
+    if F.r8(S.sCursorArea) ~= 1 then return false end
+    for _ = 1, 6 do
+      if F.r8(S.sCursorPosition) == target then break end
+      B.tap("Down", 45)
+    end
+    if F.r8(S.sCursorPosition) ~= target then return false end
+  end
+  F.idle(90)
   F.shot(shotTag .. "_deposit_pick")
-  F.press("A", 2); F.idle(40)
+  F.press("A", 2); F.idle(85)
   F.shot(shotTag .. "_deposit_menu")
   F.press("A", 2); F.idle(60)
   return true
@@ -260,6 +284,8 @@ end
 local DAYCARE_MON_SIZE = 140
 local function dayCareSlot() return F.sb1() + S.SaveBlock1.daycare end
 local function route5Slot() return F.sb3() + S.SaveBlock3.route5DayCareMon end
+local function steps(a) return F.r32(a + DAYCARE_MON_SIZE - 4) end
+local function pending() return F.r32(dayCareSlot() + 2 * DAYCARE_MON_SIZE) end
 
 -- Deposit answers: "Raise one more?" No (Route 5 asks nothing). Withdrawal answers: "Take your
 -- Pokemon back?" Yes then the fee, or (Route 5) the fee Yes. refusal is the no-room line.
@@ -288,12 +314,116 @@ local function talkTo()
   return false
 end
 
+local function clearParty()
+  if RELEASE then
+    for i = 0, PARTY_SIZE * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
+    F.w8(S.gPartiesCount, 0)
+  else
+    debugAction({ 2, 8 }, "clear_party")
+  end
+end
+
+local function fillPc()
+  if RELEASE then
+    for box = 0, BOXES - 1 do
+      for slot = 0, PER_BOX - 1 do
+        local a = boxSlot(box, slot)
+        for i = 0, S.BoxPokemon.size - 1 do F.w8(a + i, F.r8(partyAddr(0) + i)) end
+      end
+    end
+  else
+    debugAction({ 1, 1, 0 }, "fill_pc")
+  end
+end
+
+local function deposit(d, target)
+  if not (goTo(d) and talkTo()) then return false end
+  converse({ answers = { "yes" }, stop = leftField })
+  if not depositPick(target, d.tag) then return false end
+  local _, back = converse({})
+  return back
+end
+
+local function availableCopies(pid)
+  local count = 0
+  for i = 0, partyCount() - 1 do
+    if F.r32(partyAddr(i)) == pid then count = count + 1 end
+  end
+  for box = 0, BOXES - 1 do
+    for slot = 0, PER_BOX - 1 do
+      if F.r32(boxSlot(box, slot)) == pid then count = count + 1 end
+    end
+  end
+  return count
+end
+
+local function lifecycle()
+  local hoenn, kanto, johto = DAYCARES[1], DAYCARES[2], DAYCARES[4]
+  local follower = require("follower_interaction_lib")(F, S, B.unlocked)
+  local function displayedSpecies()
+    local object = follower.displayed()
+    return object and (F.r16(object + S.ObjectEvent.graphicsId) & 0x8FFF)
+  end
+  clearParty()
+  giveMon(SPECIES_PIDGEY, 5, 245, 413) -- Everstone and Brave Bird
+  giveMon(132, 5) -- Ditto
+  giveMon(SPECIES_RATTATA, 5)
+  giveMon(25, 5)
+  giveMon(52, 5)
+  local pidgey, ditto, rattata = F.r32(partyAddr(0)), F.r32(partyAddr(1)), F.r32(partyAddr(2))
+  F.w8(F.sb2() + S.SaveBlock2.followerSlot, 3)
+  if not F.check("Route 5 starts with the selected Rattata following",
+    goTo(kanto) and B.await(function() return displayedSpecies() == SPECIES_RATTATA end, nil, 300)) then return end
+  if not F.check("Route 5 keeps the selected Rattata in its own bank, absent from party and PC",
+    deposit(kanto, 2) and F.r32(route5Slot()) == rattata and availableCopies(rattata) == 0
+      and F.r32(dayCareSlot()) == 0) then return end
+  F.check("the first step after deposit shows a remaining party Pokémon, with one sprite",
+    (F.step("Down") or F.step("Left"))
+      and B.await(function() return displayedSpecies() ~= nil and displayedSpecies() ~= SPECIES_RATTATA end, nil, 400)
+      and follower.visibleCount() == 1)
+
+  if not F.check("Hoenn stores Pidgey and Johto sees that deposit before taking Ditto",
+    deposit(hoenn, 0) and F.r32(dayCareSlot()) == pidgey and F.r32(dayCareSlot() + DAYCARE_MON_SIZE) == 0
+      and deposit(johto, 0) and F.r32(dayCareSlot()) == pidgey and F.r32(dayCareSlot() + DAYCARE_MON_SIZE) == ditto) then return end
+  F.check("both breeding parents and the Route 5 mon are absent from party and global PC",
+    F.r32(route5Slot()) == rattata and availableCopies(pidgey) == 0
+      and availableCopies(ditto) == 0 and availableCopies(rattata) == 0 and partyCount() == 2)
+
+  if not F.check("returns to the chalet for unimpeded breeding steps",
+    B.warp(101, 1, 6, 8)) then return end
+  local before = steps(dayCareSlot() + DAYCARE_MON_SIZE)
+  F.idle(240)
+  F.check("standing still advances neither breeding nor training steps",
+    before == steps(dayCareSlot() + DAYCARE_MON_SIZE) and pending() == 0)
+  -- Move the step counter close to the unmodified engine's roll. Each attempt
+  -- still takes a real step and the engine decides whether an egg is produced.
+  for i = 1, 80 do
+    F.w32(dayCareSlot() + 2 * DAYCARE_MON_SIZE - 4, 254)
+    if not F.step(i % 2 == 1 and "Right" or "Left") then
+      F.L("  breeding step blocked at " .. where())
+      break
+    end
+    if pending() ~= 0 then break end
+  end
+  local egg = pending()
+  if not F.check("real steps produce one pending egg with the Everstone parent's nature",
+    egg ~= 0 and egg % 25 == pidgey % 25, string.format("egg=%08X Pidgey=%08X", egg, pidgey)) then return end
+  for _, species in ipairs({ 1, 4, 7, 152 }) do giveMon(species, 5) end
+  B.put(5002)
+  if not F.check("7.7 Continue preserves the pending personality and all three deposits",
+    B.warp(101, 1, 2, 8) and B.saveContinue() and pending() == egg
+      and F.r32(route5Slot()) == rattata and F.r32(dayCareSlot()) == pidgey
+      and F.r32(dayCareSlot() + DAYCARE_MON_SIZE) == ditto and F.money() == 5002 and partyCount() == 6) then return end
+  F.L(string.format("DAYCARE_FIXTURE %08X %08X %08X %08X", pidgey, ditto, rattata, egg))
+end
+
 local function run(d)
   local tag = d.tag
   -- A fresh party for this Day Care: two Pidgey (Hoenn refuses to leave one) and the Rattata
   -- deposited from the last slot.
-  debugAction({ 2, 8 }, "clear_party")
+  clearParty()
   giveMon(SPECIES_PIDGEY, 10); giveMon(SPECIES_PIDGEY, 10); giveMon(SPECIES_RATTATA, 5)
+  local targetPid = F.r32(partyAddr(2))
   local ok, err = goTo(d)
   if not F.check(tag .. ": reached the counter", ok, err or where()) then return end
   F.L(string.format("  %s: party %d before the deposit (%s)", tag, partyCount(), partyPids()))
@@ -308,11 +438,11 @@ local function run(d)
       table.concat(depositTexts, " | "))
   end
   local pid = F.r32(d.slot())
-  F.check(tag .. ": the Rattata went into the Day Care", pid ~= 0 and partyCount() == 2,
-    string.format("daycare=%08X party=%d", pid, partyCount()))
+  if not F.check(tag .. ": the selected Rattata went into the Day Care", pid == targetPid and partyCount() == 2,
+    string.format("daycare=%08X party=%d", pid, partyCount())) then return end
 
   for _ = 1, 4 do giveMon(SPECIES_PIDGEY, 5) end
-  if boxCount() < BOXES * PER_BOX then debugAction({ 1, 1, 0 }, "fill_pc") end
+  if boxCount() < BOXES * PER_BOX then fillPc() end
   setMoney(WALLET)
   for _ = 1, 6 do F.step(_ % 2 == 1 and "Right" or "Left") end
   local before = { party = partyPids(), n = partyCount(), boxes = boxCount(), money = F.money(), pid = F.r32(d.slot()) }
@@ -343,24 +473,44 @@ local function run(d)
 
   -- Control, and an empty Day Care for the next counter (Route 117, Four Island and Route 34
   -- share SaveBlock1.daycare): with room in the party the same answers take the Pokemon back.
-  debugAction({ 2, 8 }, "clear_party")
+  clearParty()
   giveMon(SPECIES_PIDGEY, 10)
   if not goTo(d) then return end
+  if RELEASE then
+    setMoney(99)
+    talkTo()
+    local _, backPoor, promptsPoor = converse({ answers = d.answers })
+    F.check(tag .. ": 99 cannot pay the 100 base fee, without moving the Pokémon",
+      backPoor and F.r32(d.slot()) == before.pid and partyCount() == 1 and F.money() == 99,
+      table.concat(promptsPoor, " "))
+    setMoney(WALLET)
+    -- Rattata gains one EXP per step and uses the medium-fast curve: 125 + 400
+    -- EXP takes it from level 5 to 8. Only the accumulated steps are prepared.
+    F.w32(d.slot() + DAYCARE_MON_SIZE - 4, 400)
+  end
   talkTo()
   local _, back2, prompts2 = converse({ answers = d.answers })
   F.check(tag .. ": with room, the same answers take the Pokemon back for a fee",
-    back2 and F.r32(d.slot()) == 0 and partyCount() == 2 and F.r32(partyAddr(1)) == before.pid and F.money() < WALLET,
+    back2 and F.r32(d.slot()) == 0 and partyCount() == 2 and F.r32(partyAddr(1)) == before.pid
+      and (RELEASE and F.money() == WALLET - 400 and F.r8(partyAddr(1) + S.Pokemon.level) == 8
+        or not RELEASE and F.money() < WALLET),
     string.format("prompts %s daycare=%08X party=%d money=%d", table.concat(prompts2, " "), F.r32(d.slot()), partyCount(), F.money()))
 end
 
 F.run(function()
-  if not F.boot(HUB_GROUP) then F.check("boot", false); F.finish(); return end
+  local booted
+  if RELEASE then booted = F.boot(nil, true) else booted = F.boot(HUB_GROUP) end
+  if not booted then F.check("boot", false); F.finish(); return end
   instantText()
-  for _, d in ipairs(DAYCARES) do
-    if not ONLY or d.tag:find(ONLY, 1, true) then
-      F.L("== " .. d.tag .. " ==")
-      local okRun, e = pcall(run, d)
-      if not okRun then F.check(d.tag .. ": ran without a Lua error", false, tostring(e)) end
+  if LIFECYCLE then
+    lifecycle()
+  else
+    for _, d in ipairs(DAYCARES) do
+      if not ONLY or d.tag:find(ONLY, 1, true) then
+        F.L("== " .. d.tag .. " ==")
+        local okRun, e = pcall(run, d)
+        if not okRun then F.check(d.tag .. ": ran without a Lua error", false, tostring(e)) end
+      end
     end
   end
   F.finish()

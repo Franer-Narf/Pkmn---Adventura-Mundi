@@ -1,3 +1,7 @@
+## 7.8 — guarderías y crianza tradicional
+
+7.8 tiene validación dirigida de los mostradores, herencia, huevos y persistencia. La confirmación sobre el huevo inicial precede al cierre estable. [Informe y evidencias](PHASE7_8.md)
+
 ## Fase 7 — 7.7 cerrada en alcance dirigido
 
 Quedan acreditados el ahorro automático global desde PC y el servicio de abono completo o pendiente para premios regionales y mundiales. La integración con campeonatos se mantiene en la Fase 8. La guardería de 7.8 requiere autorización propia. [Cierre y evidencias](PHASE7_7.md)
