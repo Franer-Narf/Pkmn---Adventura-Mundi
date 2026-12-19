@@ -1,6 +1,10 @@
+## Fase 7 — 7.6 cerrada en alcance dirigido
+
+Interés compuesto del 2 % por día virtual, a partir de tiempo jugado y con redondeo hacia abajo. Se conserva el tope de 999.999.999 ₽. Siguen pendientes el ahorro y los premios de RF-26 y V32-09. 7.7 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_6.md)
+
 ## Fase 7 — 7.5 cerrada en alcance dirigido
 
-RF-27 queda acreditado para la consola gratuita del dormitorio. La edición respeta V32-07 y la sustitución del entrenamiento temporal de D-08. 7.6 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_5.md)
+RF-27 queda acreditado para la consola gratuita del dormitorio. La edición respeta V32-07 y la sustitución del entrenamiento temporal de D-08. Los intereses se acreditan en 7.6. [Cierre y evidencias](PHASE7_5.md)
 
 ## Fase 7 — 7.4 cerrada en alcance dirigido
 

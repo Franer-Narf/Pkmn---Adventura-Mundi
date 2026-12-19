@@ -1,3 +1,7 @@
+## 7.6 — comprobaciones de intereses
+
+288/288 comprobaciones en mGBA, más 20/20 con el RTC deshabilitado. Incluyen el cruce al fotograma, tiempo offline, pagos, guardado, recuperación, los tres viajes regionales y las regresiones de banco, chalet, equipo, editor, cultivos y bases secretas. ABI 69/69, constantes 26/26, Arceus 18/18 y ambos slots con 14/14 sectores. [Cierre y evidencias](PHASE7_6.md)
+
 ## 7.5 — validación de la consola doméstica
 
 129/129 comprobaciones de mGBA. Incluyen consola, PC, viajes, rollback de guardado, objeto portátil, servicios del chalet y cultivos con seis Pokémon. Se ejecutaron 11/11 comprobaciones adicionales del objeto portátil en 7.4 como comparación. ABI 67/67, constantes 26/26 y Arceus 18/18. [Cierre y evidencias](PHASE7_5.md)

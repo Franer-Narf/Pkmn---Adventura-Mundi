@@ -1,3 +1,7 @@
+## 7.6 — presupuesto de intereses
+
+ROM +400 B y EWRAM +8 B sobre 7.5. IWRAM sin variación. SaveBlock2 ocupa 3.900 B y conserva 68 B de margen sectorial, con flash de 131.072 B. La ventana y el selector bancario mantienen los recursos dinámicos observados. [Cierre y evidencias](PHASE7_6.md)
+
 ## 7.5 — presupuesto de la consola de IV y EV
 
 ROM +1.452 B sobre 7.4. EWRAM, IWRAM y guardado conservan sus tamaños. Se reutiliza la ventana existente, con 45.132 B de heap observados tanto en la consola como en el editor portátil. [Cierre y evidencias](PHASE7_5.md)

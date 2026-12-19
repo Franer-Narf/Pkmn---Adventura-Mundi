@@ -37,7 +37,7 @@ SAVE_FORMAT_LAYOUT_MIN = 16
 # value here without its expression; an unprobeable entry is an unverifiable one.
 PROBED = {
     'SB1_SIZE':            ('sizeof(struct SaveBlock1)', 14752),
-    'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3892),
+    'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3900),
     'SB3_SIZE':            ('sizeof(struct SaveBlock3)', 1408),
     'PK_SIZE':             ('sizeof(struct PokemonStorage)', 34144),
 
@@ -83,6 +83,8 @@ PROBED = {
     'SB2.adventuraMagic':  ('offsetof(struct SaveBlock2, adventuraMagic)', 3884),
     'SB2.bankAccount':      ('offsetof(struct SaveBlock2, bankAccount)', 3888),
     'SB2.bankAccountSize':  ('sizeof(((struct SaveBlock2 *)0)->bankAccount)', 4),
+    'SB2.bankInterestDay':  ('offsetof(struct SaveBlock2, bankInterestDay)', 0xF34),
+    'SB2.bankInterestSize': ('sizeof(((struct SaveBlock2 *)0)->bankInterestDay)', 8),
     'MAX_BANK_BALANCE':     ('MAX_BANK_BALANCE', 999999999),
     'SB2.regionChecksum':  ('offsetof(struct SaveBlock2, regionChecksum)', 148),
     'SB2.adventuraTimeMarker': ('offsetof(struct SaveBlock2, adventuraTimeMarker)', 150),
@@ -560,6 +562,8 @@ def describe(sv):
         p('  bank account   closed (0)')
     elif account & 0x80000000 and balance <= V['MAX_BANK_BALANCE']:
         p(f'  bank account   open ({balance})')
+        day, = struct.unpack_from('<Q', sv.sb2, V['SB2.bankInterestDay'])
+        p(f'  bank day       {day - 1}' if day else '  bank day       uninitialized')
     else:
         p(f'  bank account   INVALID (0x{account:08X})')
     p(f'  trainer        {sv.name()!r} id={sv.u16(sv.sb2, V["SB2.playerTrainerId"]):05d} '

@@ -1,3 +1,7 @@
+## 7.6 — RF-26, V32-09 y D-07
+
+Se acredita el interés diario compuesto, los periodos largos, los retrocesos, la saturación, las transferencias, los pagos y la persistencia. RF-26 y V32-09 siguen parciales por el ahorro y los premios. Se conservan las pruebas y decisiones anteriores sobre el banco. [Cierre y evidencias](PHASE7_6.md)
+
 ## 7.5 — cierre de RF-27
 
 RF-27 y V32-07 quedan acreditados mediante el editor doméstico, con límites legales, identidad por ranura y persistencia. D-08 se aplica sin introducir entrenamiento temporal. El objeto portátil conserva su acceso original. [Cierre y evidencias](PHASE7_5.md)
@@ -591,7 +595,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-23 | RF-23.a amistad/especie/lugar/clima/hora/salud/entorno/sucesos; RF-23.b textos/animaciones sin interrupción repetitiva; RF-23.c persistencia del acompañante | M | `src/event_object_movement.c`, `src/rtc.c`, `src/field_weather.c` | Depende RF-05/28/30; presupuesto de sprites y texto. |
 | RF-24 | RF-24.a máximo seis e identidad íntegra; RF-24.b exclusividad equipo/PC/EV/crianza; RF-24.c recuperación/movimiento/comportamiento; RF-24.d venta/mudanza y plazas | M+D | `RegionalTravelSave` ya identifica Pokémon para viaje, no residentes; `src/pokemon_storage_system.c` | D-05; no reutilizar identidad sin revisar semántica y guardado. Probar transferencias sin duplicación. |
 | RF-25 | Ciclo de cultivo, persistencia regional, tiempo y clima compatibles, cosecha madura persistente | Cerrado en 7.4 | `src/berry.c`, `src/private_garden_crops.c`, `src/clock.c` | Alcance validado y aprobado. [D-06 y pruebas](PHASE7_4.md#cierre-estable) |
-| RF-26 | RF-26.a saldo global separado y operaciones seguras; RF-26.b interés diario sin duplicar; RF-26.c límites/redondeo/periodos/fecha; RF-26.d sin préstamos/comisiones | M+D | `include/global.h` contiene dinero; `src/money.c`; no se identificó cuenta bancaria | D-07; desbordamiento, retroceso RTC y persistencia. |
+| RF-26 | Cuenta global y operaciones por PC. Interés diario sin duplicar, con redondeo y saturación de D-07 | Parcial | `src/bank.c`, `src/bank_menu.c`, `src/play_time.c` | Intereses acreditados en 7.6. Ahorro y premios pendientes. [Evidencias](PHASE7_6.md) |
 | RF-27 | Consola de IV y EV gratuita, con selección por ranura, edición reversible hasta confirmar y reparto opcional | Cerrado en 7.5 | `src/swsh_party_menu.c`, `data/maps/PrivateIsland_Chalet2F` | [V32-07, D-08 y pruebas](PHASE7_5.md) |
 | RF-28 | RF-28.a reloj y paletas/eventos; RF-28.b cultivos/acompañantes; RF-28.c historia y fallo RTC | P | `src/rtc.c`, `src/clock.c`, `include/config/overworld.h:93-98`; `FEATURES.md:241-252` declara día/noche | RTC falso desactivado; fallback no probado. |
 | RF-29 | RF-29.a cuatro estaciones de 7 días reales y ciclo 28; RF-29.b coherencia regional/efectos; RF-29.c sin cambiar encuentros/evolución/accesos; RF-29.d fecha de referencia | M+D | `src/rtc.c`, `src/field_weather.c`; no controlador estacional localizado | D-09; persistencia, calendario, retrocesos y paletas. |

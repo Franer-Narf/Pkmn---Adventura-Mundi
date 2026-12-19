@@ -11,11 +11,13 @@ enum BankAccountStatus
     BANK_ACCOUNT_INVALID,
 };
 
-// balance is optional. Closed reports zero; invalid leaves the output untouched.
+// Settle pending interest for an open account. Closed and invalid accounts are unchanged.
+void Bank_UpdateInterest(void);
+// Settles pending interest. Closed reports zero; invalid leaves the output untouched.
 enum BankAccountStatus Bank_GetAccount(u32 *balance);
-// Reopening succeeds without changing an open account. Invalid data is preserved.
+// Opening starts the interest clock. Reopening retains its existing progress.
 bool32 Bank_OpenAccount(void);
-// A zero amount succeeds only for an open, valid account and changes nothing.
+// A zero amount succeeds only for an open, valid account and transfers nothing.
 bool32 Bank_CanCredit(u32 amount);
 bool32 Bank_CanDebit(u32 amount);
 bool32 Bank_Credit(u32 amount);

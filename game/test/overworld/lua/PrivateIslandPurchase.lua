@@ -131,10 +131,33 @@ local function checkPurchase()
     and F.r8(S.gCurrentRegion)==3 and not flag(international))
 end
 
+local function purchaseWithInterest()
+  flag(champion,true)
+  flag(international,false)
+  flag(0x1D0,false)
+  flag(0x38C,false); flag(0x38D,true); flag(0x2EC,true); flag(0x35D,false)
+  B.put(cash,49020000)
+  if not F.check("arrives at the public harbor with an unowned island",
+    not flag(ownership) and B.warp(13,harbor,8,11)) then return end
+  F.check("the balance is initially rejected as insufficient",
+    service() and B.await(atHarbor,"A") and not flag(ownership) and B.amounts(cash,49020000))
+  -- Move played time forward without crossing a frame boundary. The quote
+  -- itself must settle the outstanding day before checking available funds.
+  local sb=F.sb2()
+  F.w16(sb+14,F.r16(sb+14)+1)
+  F.w8(sb+16,F.r8(sb+16)//30*30+10); F.w8(sb+17,0); F.w8(sb+18,0)
+  if not F.check("the ferry quote settles pending interest before checking affordability",
+    service() and confirmPrompt() and digits(S.gStringVar2)=="51000408" and B.amounts(cash,51000408)) then return end
+  F.check("the confirmed purchase debits the exact price from the credited balance",
+    B.choose(0) and B.await(atHarbor,"A") and flag(ownership) and B.amounts(cash,1000408))
+end
+
 F.run(function()
   if F.check("boots through the real new-game or Continue menu", F.boot(nil,true)) then
     if mode=="fresh" then
       F.check("new game begins with no account and no ownership",validSave() and B.word()==0 and not flag(ownership))
+    elseif mode=="interest" then
+      purchaseWithInterest()
     elseif mode=="recovery" then
       F.check("damaged latest slot restores the previous harbor save with unpaid ownership and full bank",
         atHarbor() and validSave() and not flag(ownership) and B.amounts(cash,999999999)

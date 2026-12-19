@@ -29,6 +29,7 @@ enum
 #define tPlace     data[8]
 #define AMOUNT_ARG 10
 #define LIMIT_ARG  12
+#define BALANCE_ARG 14
 
 static const struct WindowTemplate sBankWindow =
 {
@@ -78,8 +79,9 @@ static void PrintRow(u8 window, const u8 *label, u32 amount, u8 y)
         GetStringRightAlignXOffset(FONT_NORMAL, text, BANK_MENU_WIDTH * 8 - 4), y, TEXT_SKIP_DRAW, NULL);
 }
 
-static bool32 DrawBalances(u8 window)
+static bool32 DrawBalances(u8 taskId)
 {
+    u8 window = gTasks[taskId].tWindow;
     u32 balance;
 
     if (Bank_GetAccount(&balance) != BANK_ACCOUNT_OPEN)
@@ -87,7 +89,16 @@ static bool32 DrawBalances(u8 window)
     FillWindowPixelBuffer(window, PIXEL_FILL(1));
     PrintRow(window, sText_Cash, GetMoney(&gSaveBlock1Ptr->money), 0);
     PrintRow(window, sText_Balance, balance, 14);
+    SetWordTaskArg(taskId, BALANCE_ARG, balance);
     return TRUE;
+}
+
+static bool32 BalanceChanged(u8 taskId)
+{
+    u32 balance;
+    return gSaveBlock2Ptr->playTimeVBlanks == 0
+        && Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN
+        && balance != GetWordTaskArg(taskId, BALANCE_ARG);
 }
 
 static void BankMenu_Exit(u8 taskId)
@@ -119,7 +130,7 @@ static void BankMenu_Show(u8 taskId)
         gTasks[taskId].tWindow = window;
         SetStandardWindowBorderStyle(window, FALSE);
     }
-    if (!DrawBalances(window))
+    if (!DrawBalances(taskId))
     {
         DisplayItemMessageOnField(taskId, sText_Unavailable, BankMenu_Exit);
         return;
@@ -196,7 +207,7 @@ static void BankMenu_DrawAmount(u8 taskId)
     u8 text[MAX_MONEY_DIGITS + 2];
     u32 markX;
 
-    if (!DrawBalances(window))
+    if (!DrawBalances(taskId))
     {
         DisplayItemMessageOnField(taskId, sText_Unavailable, BankMenu_Exit);
         return;
@@ -224,7 +235,18 @@ static void BankMenu_ProcessInput(u8 taskId)
     u32 limit;
 
     if (choice == MENU_NOTHING_CHOSEN)
+    {
+        u32 balance;
+        if (BalanceChanged(taskId) && Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN)
+        {
+            u8 window = gTasks[taskId].tWindow;
+            FillWindowPixelRect(window, PIXEL_FILL(1), 0, 14, BANK_MENU_WIDTH * 8, 16);
+            PrintRow(window, sText_Balance, balance, 14);
+            SetWordTaskArg(taskId, BALANCE_ARG, balance);
+            CopyWindowToVram(window, COPYWIN_GFX);
+        }
         return;
+    }
     if (choice == MENU_B_PRESSED || choice == BANK_MENU_EXIT)
     {
         BankMenu_Exit(taskId);
@@ -251,6 +273,16 @@ static void BankMenu_SelectAmount(u8 taskId)
     u32 limit = GetWordTaskArg(taskId, LIMIT_ARG);
     s16 *place = &gTasks[taskId].tPlace;
     u32 step = 1;
+
+    if (BalanceChanged(taskId))
+    {
+        if (Bank_GetTransferLimit(gTasks[taskId].tDirection, &limit) != BANK_TRANSFER_OK)
+            limit = 0;
+        amount = min(amount, limit);
+        SetWordTaskArg(taskId, LIMIT_ARG, limit);
+        SetWordTaskArg(taskId, AMOUNT_ARG, amount);
+        BankMenu_DrawAmount(taskId);
+    }
 
     if (JOY_NEW(B_BUTTON) || (JOY_NEW(A_BUTTON) && amount == 0))
     {

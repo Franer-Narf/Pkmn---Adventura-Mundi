@@ -1,6 +1,10 @@
+## 7.6 — intereses bancarios estables
+
+`adventura-7.6-stable` acredita el abono compuesto del 2 % por día virtual, su persistencia y recuperación. D-07 queda resuelta y RF-26 sigue parcial. 7.7 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_6.md)
+
 ## 7.5 — consola doméstica de IV y EV estable
 
-`adventura-7.5-stable` cierra la edición doméstica por ranura. La consola reutiliza EV/IV Changer con vista previa y controles de confirmación, cancelación y reparto opcional. 7.6 requiere autorización para comenzar. [Cierre y evidencias](PHASE7_5.md)
+`adventura-7.5-stable` cierra la edición doméstica por ranura. La consola reutiliza EV/IV Changer con vista previa y controles de confirmación, cancelación y reparto opcional. Los intereses se acreditan en 7.6. [Cierre y evidencias](PHASE7_5.md)
 
 ## 7.4 — cultivo de bayas aprobado y cerrado
 

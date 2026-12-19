@@ -384,6 +384,11 @@ local function travel()
   end
   local checkParty=os.getenv("PW_GARDEN_TRAVEL_PARTY")=="1"
   local beforeHub=checkParty and partyBoxes(true)
+  local checkBank=os.getenv("PW_GARDEN_TRAVEL_BANK")=="1"
+  local function bankState()
+    return bytes(F.sb2()+S.SaveBlock2.bankAccount,4)..bytes(F.sb2()+S.SaveBlock2.bankInterestDay,8)
+  end
+  local beforeBank=checkBank and bankState()
   local original = signature()
   local function toHub()
     F.w16(F.sb1()+S.SaveBlock1.registeredItem,pass)
@@ -422,11 +427,17 @@ local function travel()
   if checkParty then F.check("first departure changes only legacy identities and their checksums",partyBoxes(true)==beforeHub) end
   local beforeTeam=checkParty and partyBoxes()
   if not F.check("real Johto gate and return preserve every crop byte", gate(16,2) and toHub() and signature()==original) then return end
+  if checkBank then F.check("Johto departure and return retain bank balance and interest day",bankState()==beforeBank) end
   if checkParty then F.check("Johto trip preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
   if not F.check("real Kanto gate and return preserve every crop byte", gate(11,1) and toHub() and signature()==original) then return end
+  if checkBank then F.check("Kanto departure and return retain bank balance and interest day",bankState()==beforeBank) end
   if checkParty then F.check("Kanto trip preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
   F.check("real Hoenn gate and the garden door preserve all mature crops",
     gate(21,3) and B.warp(group,chalet,2,8) and enter() and signature()==original)
+  if checkBank then
+    F.check("after Hoenn return the chalet bank shows the same balance and keeps the interest day",
+      leave() and F.route({{6,8},{2,8}},"chalet-PC") and B.openBank(false) and B.await(B.bank) and bankState()==beforeBank)
+  end
   if checkParty then F.check("Hoenn return preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
 end
 

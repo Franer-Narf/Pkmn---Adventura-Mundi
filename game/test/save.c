@@ -49,7 +49,7 @@ static void WriteValidSlot1WithOddCounter(void)
 
 // Pin the save ABI. SavePatch also reads these constants for its sector checks.
 #define T_SAVEBLOCK1_SIZE 14752
-#define T_SAVEBLOCK2_SIZE 3892
+#define T_SAVEBLOCK2_SIZE 3900
 #define T_SAVEBLOCK3_SIZE 1408
 #define T_POKEMONSTORAGE_SIZE 34144
 
@@ -58,7 +58,7 @@ TEST("SaveBlock1 is backwards compatible")
     EXPECT_EQ(sizeof(struct SaveBlock1), T_SAVEBLOCK1_SIZE);
 }
 
-TEST("SaveBlock2 keeps the Adventura Mundi marker and bank word")
+TEST("SaveBlock2 keeps the Adventura Mundi marker and bank data")
 {
     EXPECT_EQ(sizeof(struct SaveBlock2), T_SAVEBLOCK2_SIZE);
 }

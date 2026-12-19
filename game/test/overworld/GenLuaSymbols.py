@@ -502,7 +502,8 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
   SaveBlock2   = { encryptionKey = 172, hardModeU16 = 0x16, hardModeBit = 0x10,
                    optionsU16 = 0x14, ratesU16 = 0x16, encounterMask = 0x00C0, moneyLossMask = 0x0300,
                    currentRegion = 0x90, saveVersion = 0x91, introDoneBits = 0x92,
-                   followerSlot = 0x93, bankAccount = @BANK_ACCOUNT@, bp = 3768, berryPowder = 0x1F4,
+                   followerSlot = 0x93, bankAccount = @BANK_ACCOUNT@, bankInterestDay = @BANK_INTEREST_DAY@,
+                   bp = 3768, berryPowder = 0x1F4,
                    playerName = 0, playerGender = 8, localTimeOffset = 0x98,
                    frontierChallengeStatus = 0xCA8 },
                                                             -- berryPowder: berryCrush (0x1EC) + 8, the
@@ -824,7 +825,8 @@ def main():
     print("\n".join(lines))
     from SavePatch import V as save_abi
     offsets = OFFSETS_LUA.replace("@SB1@", ", ".join(f"{k} = {sb1[k]}" for k in SB1_FIELDS))
-    print(offsets.replace("@BANK_ACCOUNT@", str(save_abi["SB2.bankAccount"])), end="")
+    print(offsets.replace("@BANK_ACCOUNT@", str(save_abi["SB2.bankAccount"]))
+                 .replace("@BANK_INTEREST_DAY@", str(save_abi["SB2.bankInterestDay"])), end="")
     # Derived from include/constants/global.h — never hand-edit this either.
     for name in ("SAVE_FORMAT_VERSION", "SAVE_FORMAT_LAYOUT_MIN"):
         print(f"  {name} = {save_format_constant(root, name)},")
