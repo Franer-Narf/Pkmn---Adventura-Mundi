@@ -9,6 +9,13 @@ local mode = os.getenv("PW_BNET_ROOM") or "lv50"
 local seed = tonumber(os.getenv("PW_BNET_SEED") or "4321")
 local room = {lv50=1, lc=3}
 local expectedLevel = {lv50=50, lc=5}
+local typeCases = {
+  normal={ordinal=0,id=1,player=143}, ghost={ordinal=7,id=8,player=94},
+  steel={ordinal=8,id=9,player=376}, ice={ordinal=14,id=16,player=131},
+  dragon={ordinal=15,id=17,player=381}, dark={ordinal=16,id=18,player=197},
+}
+local selectedType = typeCases[os.getenv("PW_BNET_TYPE") or "normal"]
+local expectedSize = tonumber(os.getenv("PW_BNET_EXPECT_SIZE") or "")
 
 local function seedRng(value)
   -- The game seeds the four SFC32 words before use, not just the first word.
@@ -30,11 +37,11 @@ local function subword(addr,block,word)
   return F.r32(addr+32+12*offset+4*word) ~ pid ~ F.r32(addr+4)
 end
 
-local function setParty(species,level)
+local function setParty(species,level,move)
   for i=0,6*S.Pokemon.size-1 do F.w8(S.gParties+i,0) end
   F.w8(S.gPartiesCount,0)
   local call = string.pack("<BI4BBI2I2I4I2I2I2I2B",
-    0x23,S.ScrCmd_createmon|1,0,6,species,level,0x1E0000,94,0,0,0,2)
+    0x23,S.ScrCmd_createmon|1,0,6,species,level,0x1E0000,move or 94,0,0,0,2)
   local ptr, ctx = S.gStringVar4+960, S.sGlobalScriptContext
   for i=1,#call do F.w8(ptr+i-1,call:byte(i)) end
   F.w8(ctx,0); F.w8(ctx+1,1); F.w32(ctx+4,0)
@@ -64,29 +71,41 @@ local function chooseRoom(key)
   return B.await(onTurn,"A",4700)
 end
 
-local function inspect(level)
+local function inspect(lower,upper,minimum,maximum,typeId)
+  upper,minimum,maximum = upper or lower,minimum or 3,maximum or 3
   local profile=F.r32(S.sProceduralOpponent)
   local brain=F.r32(S.sProceduralOpponent+4)
+  local template=F.r32(S.sProceduralOpponent+8)
   if profile<0x08000000 or profile>=0x0A000000 then return false end
   local source, stride, speciesOffset, itemOffset = brain,20,0,2
   if brain==0 then source, stride, speciesOffset, itemOffset=F.r32(profile+8),36,20,22 end
+  local count = template~=0 and F.r8(template+2) or brain~=0 and 3 or (F.r8(profile+30)>>3)&7
+  if count<minimum or count>maximum then return false end
   local seen, report = {}, {}
-  for slot=0,2 do
+  for slot=0,count-1 do
     local addr = mon(1,slot)
     local speciesItem = subword(addr,0,0)
     local species, item = speciesItem&0x7FF, speciesItem>>16
+    local level = F.r8(addr+S.Pokemon.level)
     local src=source+slot*stride
+    if template~=0 then src=S.gBattleFrontierMons+F.r16(template+4+2*slot)*stride end
     local moves = subword(addr,1,0) | subword(addr,1,1)
     if species==0 or species>386 or seen[species] or moves==0
-      or F.r8(addr+S.Pokemon.level)~=level or F.r16(addr+S.Pokemon.hp)==0
+      or level<lower or level>upper or F.r16(addr+S.Pokemon.hp)==0
       or species~=F.r16(src+speciesOffset) or item~=F.r16(src+itemOffset) then return false end
-    if brain~=0 and (subword(addr,1,0)~=F.r32(src+12) or subword(addr,1,1)~=F.r32(src+16)) then return false end
+    local info = S.gSpeciesInfo + species*S.SpeciesInfo.stride
+    if F.r8(info)==0 or F.r32(info+140)&0x200007~=0
+      or typeId and F.r8(info+6)~=typeId and F.r8(info+7)~=typeId then return false end
+    if brain~=0 and lower==upper
+      and (subword(addr,1,0)~=F.r32(src+12) or subword(addr,1,1)~=F.r32(src+16)) then return false end
     seen[species]=true
     report[#report+1]=string.format("%d/%d/%08x/%08x",species,item,subword(addr,1,0),subword(addr,1,1))
   end
-  if subword(mon(1,3),0,0)&0x7FF~=0 then return false end
-  F.L(string.format("ROSTER seed=%d profile=%08x brain=%08x name=%08x %s",seed,profile,brain,
-    F.r32(S.sProceduralName),table.concat(report,",")))
+  for slot=count,5 do
+    if subword(mon(1,slot),0,0)&0x7FF~=0 then return false end
+  end
+  F.L(string.format("ROSTER seed=%d count=%d profile=%08x brain=%08x template=%08x name=%08x %s",
+    seed,count,profile,brain,template,F.r32(S.sProceduralName),table.concat(report,",")))
   return true
 end
 
@@ -118,31 +137,33 @@ local function battleLost()
   return false
 end
 
-local function openRoster(lower, upper, minSize, maxSize, type)
-  local count, bounded = 0, true
-  for slot=0,5 do
-    local addr = mon(1,slot)
-    local species = subword(addr,0,0)&0x7FF
-    if species~=0 then
-      local level = F.r8(addr+S.Pokemon.level)
-      bounded=bounded and species<=386 and level>=lower and level<=upper
-      if type~=nil and species<=386 then
-        local info = S.gSpeciesInfo + species*S.SpeciesInfo.stride
-        bounded=bounded and (F.r8(info+6)==type or F.r8(info+7)==type)
-      end
-      count=count+1
-    end
+local function typeMenu()
+  return B.main() and F.r8(S.sMenu+S.Menu.maxCursorPos)==7
+end
+
+local function pickType()
+  if not B.await(typeMenu,nil,900) then return false end
+  for _=1,selectedType.ordinal//6 do
+    if not B.choose(6) or not B.await(typeMenu,nil,900) then return false end
   end
-  return count>=minSize and count<=maxSize and bounded
+  seedRng(seed)
+  return B.choose(selectedType.ordinal%6)
 end
 
 local function openAt100()
   local oldMoney, oldBank, oldBP = F.money(), B.word(), bp()
   if not F.check("a level-100 team retrains through the original terminal",
-    setParty(150,100) and B.warp(100,0,9,10) and (function() F.face("Up"); return B.await(B.main,"A",1200) end)()
-      and B.choose(0) and B.await(B.main,"A",900) and B.choose(0) and B.await(onTurn,"A",4700)) then return end
-  F.check("scaling offers two to four Normal opponents at levels 85–100",openRoster(85,100,2,4,1))
+    setParty(150,100,399) and B.warp(100,0,9,10) and (function() F.face("Up"); return B.await(B.main,"A",1200) end)()
+      and B.await(typeMenu,"A",900) and pickType() and B.await(onTurn,"A",4700)) then
+    F.L(string.format("facing terminal: mode=%d typeOrdinal=%d result=%d cursor=%d onField=%s",
+      F.r16(S.gSpecialVar_0x8004),F.r16(S.gSpecialVar_0x8005),F.r16(S.gSpecialVar_Result),F.mcur(),tostring(F.ow())))
+    F.shot("terminal-entry")
+    return
+  end
+  F.check("scaling loads a legal complete roster of the selected type at levels 85–100",
+    inspect(85,100,expectedSize or 2,expectedSize or 4,selectedType.id))
   F.shot("level-100")
+  if os.getenv("PW_BNET_SAMPLE_ONLY")=="1" then return end
   local experience = subword(mon(0,0),0,1)&0x1FFFFF
   F.check("level 100 earns the terminal's original one BP and stays at the experience cap",
     battleWon() and B.await(function()return bp()==oldBP+1 end,"A",1200)
@@ -153,25 +174,39 @@ end
 local function openRoom()
   local money, account, points = F.money(), B.word(), bp()
   if mode=="monotype" then
-    if not F.check("a Normal party enters the original Monotype room",
-      setParty(143,50) and openMenu() and B.choose(2) and B.await(B.main,"A",900)
-        and B.choose(0) and B.await(onTurn,"A",4700)) then return end
-    F.check("Monotype retains three Normal opponents and open scaling",openRoster(43,57,3,3,1))
-    local returned = battleLost() and B.await(B.main,"A",1100)
-    if not F.check("a Monotype defeat returns to the attendant without a payout",
-        returned and F.r8(S.gBattleOutcome)==2 and bp()==points and B.word()==account and F.money()==money
+    if not F.check("a legal party enters the original Monotype room",
+      setParty(selectedType.player,50,399) and openMenu() and B.choose(2) and B.await(B.main,"A",900)
+        and pickType() and B.await(onTurn,"A",4700)) then return end
+    F.check("Monotype retains three legal opponents of its selected type and open scaling",
+      inspect(43,57,3,3,selectedType.id))
+    if selectedType.player==381 then
+      F.check("a legendary player Pokémon may still enter Monotype Dragon",subword(mon(0,0),0,0)&0x7FF==381)
+    end
+    F.shot("monotype-roster")
+    local win = os.getenv("PW_BNET_MONO_WIN")=="1"
+    local resolved = win and battleWon() or not win and battleLost()
+    local returned = resolved and B.await(B.main,"A",1100)
+    if not F.check(win and "a Monotype victory awards two BP" or "a Monotype defeat returns without a payout",
+        returned and F.r8(S.gBattleOutcome)==(win and 1 or 2)
+          and bp()==points+(win and 2 or 0) and B.word()==account and F.money()==money
           and F.r16(mon(0,0)+S.Pokemon.hp)==F.r16(mon(0,0)+S.Pokemon.maxHP),
         string.format("return=%s BP=%d -> %d result=%d",tostring(returned),points,bp(),F.r8(S.gBattleOutcome))) then
       F.shot("monotype-result")
     end
   else
     if not F.check("the original attendant starts Tower Streak",
-      setParty(150,100) and openMenu() and B.choose(0)
+      setParty(150,100,399) and openMenu() and B.choose(0)
         and B.await(function()return F.taskLive(S.Task_HandleYesNoInput)end,"A")
+        and (function() seedRng(seed); return true end)()
         and B.choose(0) and B.await(onTurn,"A",4700)) then return end
+    if os.getenv("PW_BNET_SAMPLE_ONLY")=="1" then
+      F.check("a complete first streak roster has the selected test type",
+        inspect(85,100,2,4,os.getenv("PW_BNET_TYPE") and selectedType.id or nil))
+      return
+    end
     for round=1,7 do
       if not F.check("round "..round.." offers the original open format and advances after a win",
-          openRoster(85,100,2,4) and battleWon()
+          inspect(85,100,2,4,round==1 and os.getenv("PW_BNET_TYPE") and selectedType.id or nil) and battleWon()
             and (round==7 and B.await(B.main,"A",1700) or round~=7 and B.await(onTurn,"A",5900))) then return end
     end
     F.check("seven rounds grant seven BP and the five-BP clear bonus, with no money",

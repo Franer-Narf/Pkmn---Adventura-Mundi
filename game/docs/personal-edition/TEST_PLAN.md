@@ -1,3 +1,7 @@
+## 8.1 — validación de Battle Net
+
+162/162 aserciones en mGBA y 54/54 pares de tipo y tamaño en datos enlazados. Se ejercitan los tipos que faltaban, racha, nivel 100, derrotas y premios, y se verifica la conservación de Nivel 50, Little Cup y los viajes. [Matriz de resultados](PHASE8_1.md#validación)
+
 ## 7.9 — regresión integrada de la Fase 7
 
 143/143 comprobaciones en once casos de mGBA, además de ABI 82/82, constantes 26/26, exclusión de Arceus 18/18 y ambos slots con 14/14 sectores y checksum regional válido. Las cifras de las subtareas anteriores se conservan como evidencia reutilizada. El resultado histórico de recuerdo regional 6/29 permanece sin aprobar. Sus expectativas de restauración de equipos regionales están sustituidas por el equipo global, evaluado con las puertas reales del Hub. [Matriz de resultados y reproducción](PHASE7_CLOSE.md#regresión-integrada-en-mgba)

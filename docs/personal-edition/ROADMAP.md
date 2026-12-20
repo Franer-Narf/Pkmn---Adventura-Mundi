@@ -1,3 +1,7 @@
+## 8.1 — Battle Net procedural completado
+
+Quedan acreditadas las cinco modalidades procedurales, los 18 tipos y la compatibilidad con los formatos de nivel fijo. La fase de campeonatos permanece pendiente. [Resultados y fuentes](PHASE8_1.md)
+
 ## Fase 7 — completada en alcance dirigido
 
 7.1 a 7.9 quedan acreditadas para RF-24, RF-25, RF-27 y RF-37 y para los servicios bancarios de RF-26. El derecho de cobro y la entrega efectiva de premios pertenecen a los campeonatos de la Fase 8. [Subtareas y trazabilidad](PHASE7_CLOSE.md#subtareas-y-trazabilidad)

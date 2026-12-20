@@ -148,7 +148,7 @@ WANT = [
     # rematch states held in EWRAM (table ids >= MAX_REMATCH_ENTRIES), and the seeker's tasks.
     "gTrainerBattleParameter", "sMatchCallState",
     "gAiThinkingStruct", "gRngValue", "DoBattleNetSimBattle", "DoFacilityTrainerBattle",
-    "sProceduralOpponent", "sProceduralName",
+    "sProceduralOpponent", "sProceduralName", "gBattleFrontierMons",
     "BattleNet_EventScript_SimRoxanne",
     "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_ShowVsSeekerResponses",
     "Task_PollVsSeekerEffect", "sOffers", "sOfferCount", "EventScript_VsSeekerRematch",

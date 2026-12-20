@@ -1,3 +1,7 @@
+## 8.1 — equipos completos de Battle Net
+
+El selector reúne candidatos completos de campaña, Ases del Frente Batalla, Máximo y plantillas por referencia. Valida el tipo, tamaño y especies antes de elegir. El equipo materializado y la identidad temporal pertenecen al combate. El jugador, los líderes y el guardado conservan sus rutas. [Fuentes y reglas](PHASE8_1.md)
+
 ## Fase 7 — integración de parcela, banco y guarderías
 
 La parcela refleja el equipo activo con objetos temporales identificados por ranura. Los cultivos separan registros persistentes, metatiles del terreno y gráficos BG. Consola y PC actúan sobre los datos globales existentes. Banco y guarderías conservan sus propios registros y el guardado restaura la misma generación de todos los bloques. [Integración y reservas](PHASE7_CLOSE.md#guardado-y-recuperación)
