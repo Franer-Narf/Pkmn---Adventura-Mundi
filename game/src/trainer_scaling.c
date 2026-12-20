@@ -136,6 +136,21 @@ static void AdaptTrainerMoves(struct Pokemon *mon, enum Species species, u32 lev
         SetMonMoveSlot(mon, MOVE_NONE, next);
 }
 
+void SetTrainerMonLevel(struct Pokemon *mon, u32 level)
+{
+    enum Species species = GetValidBattlePartySpecies(mon);
+
+    if (species == SPECIES_NONE || mon->level == level)
+        return;
+
+    u32 experience = gExperienceTables[gSpeciesInfo[species].growthRate][level];
+    SetMonData(mon, MON_DATA_EXP, &experience);
+    CalculateMonStats(mon);
+    if (mon->hp != 0)
+        SetMonData(mon, MON_DATA_HP, &mon->maxHP);
+    AdaptTrainerMoves(mon, species, level);
+}
+
 void ScaleTrainerParty(struct Pokemon *party, u32 reference)
 {
     if (reference == 0)
@@ -144,19 +159,7 @@ void ScaleTrainerParty(struct Pokemon *party, u32 reference)
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
         struct Pokemon *mon = &party[slot];
-        enum Species species = GetValidBattlePartySpecies(mon);
-        if (species == SPECIES_NONE)
-            continue;
-
-        u32 level = RollTrainerLevel(reference);
-        if (mon->level == level)
-            continue;
-
-        u32 experience = gExperienceTables[gSpeciesInfo[species].growthRate][level];
-        SetMonData(mon, MON_DATA_EXP, &experience);
-        CalculateMonStats(mon);
-        if (mon->hp != 0)
-            SetMonData(mon, MON_DATA_HP, &mon->maxHP);
-        AdaptTrainerMoves(mon, species, level);
+        if (GetValidBattlePartySpecies(mon) != SPECIES_NONE)
+            SetTrainerMonLevel(mon, RollTrainerLevel(reference));
     }
 }

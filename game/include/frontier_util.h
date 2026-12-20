@@ -20,6 +20,21 @@ void CopyFrontierBrainTrainerName(u8 *dst);
 bool8 IsFrontierBrainFemale(void);
 void SetFrontierBrainObjEventGfx_2(void);
 void CreateFrontierBrainPokemon(void);
+
+struct Pokemon;
+struct FrontierBrainMon
+{
+    enum Species species;
+    enum Item heldItem;
+    u8 fixedIV;
+    u8 nature;
+    u8 evs[NUM_STATS];
+    u16 moves[MAX_MON_MOVES];
+};
+const struct FrontierBrainMon *GetFrontierBrainRoster(u32 facility, bool32 gold);
+u16 GetFrontierBrainTrainerId(u32 facility);
+void CreateFrontierBrainRosterMon(const struct FrontierBrainMon *entry, u32 level, struct Pokemon *mon);
+
 enum Species GetFrontierBrainMonSpecies(u8 monId);
 void SetFrontierBrainObjEventGfx(u8 facility);
 u16 GetFrontierBrainMonMove(u8 monId, u8 moveSlotId);
