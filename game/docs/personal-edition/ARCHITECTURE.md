@@ -1,3 +1,7 @@
+## 8.3 — entrada regional y combate
+
+Los terminales de Liga conectan los catálogos de Hoenn, Johto y Kanto con el motor 8.2. El combate individual usa temporalmente el equipo base del rival, con el escalado normal. Al volver al terminal se liquida el resultado del ticket y se cura el equipo. El cuadro, los intentos y los premios siguen en los mismos 24 B de SaveBlock2. [Informe](PHASE8_3.md)
+
 ## 8.2 — cuadro reproducible y cobro persistente
 
 `competition.c` reconstruye el cuadro desde la semilla y el progreso del jugador. El puente de scripts guarda temporalmente el ticket del siguiente combate. El registro persistente comparte sector con el banco. Los equipos se resolverán en la integración jugable por catálogo e índice de adversario. El Domo convencional sigue usando su propio cuadro y comparte la tabla de PB y el registro de Chapas pendientes. [Informe](PHASE8_2.md)

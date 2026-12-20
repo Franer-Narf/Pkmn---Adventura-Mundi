@@ -1,4 +1,5 @@
 #include "global.h"
+#include "regional_tournament.h"
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
@@ -578,6 +579,18 @@ static void DoTrainerBattle(void)
     CreateBattleStartTask(GetTrainerBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
+}
+
+void BattleSetup_StartRegionalCompetitionBattle(u16 trainerId, void (*onEnd)(void))
+{
+    InitTrainerBattleParameter();
+    TRAINER_BATTLE_PARAM.mode = TRAINER_BATTLE_SINGLE;
+    TRAINER_BATTLE_PARAM.opponentA = trainerId;
+    TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)COMPOUND_STRING("Well played!");
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    gMain.savedCallback = onEnd;
+    DoTrainerBattle();
+    ScriptContext_Stop();
 }
 
 static void DoBattlePyramidTrainerHillBattle(void)

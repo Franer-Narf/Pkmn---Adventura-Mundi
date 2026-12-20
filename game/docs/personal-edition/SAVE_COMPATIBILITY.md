@@ -1,3 +1,7 @@
+## 8.3 — persistencia de las copas
+
+Las tres copas reutilizan los 24 B de 8.2 en 0xF3C–0xF53. Se fijan las versiones de catálogo 0x101–0x103. Se conservan v16/AMND, offsets, tamaño físico y alternancia de ambos slots. Una ROM 8.2 entiende el estado persistente, pero sus mapas carecen del terminal que lo gestiona. [Informe](PHASE8_3.md)
+
 ## 8.2 — registro común de competiciones
 
 SaveBlock2 añade 24 B en 0xF3C–0xF53. El intervalo 0xF54–0xF7F conserva 44 B libres. Banco e intereses permanecen en 0xF30 y 0xF34. El escritor de 8.1 y los anteriores ponían a cero la cola del sector, así que las partidas anteriores propias parten de un registro vacío y conservan sus checksums. Una ROM anterior puede rechazar un sector escrito con un registro nuevo. Para regresar a 8.1 se debe conservar una copia previa a la participación. Ambos slots y el formato v16/AMND conservan su estructura física. [Informe](PHASE8_2.md)

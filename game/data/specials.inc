@@ -720,3 +720,13 @@ gSpecials::
 	def_special Special_CompetitionRecordResult
 	def_special Special_CompetitionClaimPrize
 	def_special Special_CompetitionClaimWorldCap
+
+	def_special Special_RegionalTournamentEntry
+	def_special Special_RegionalTournamentStart
+	def_special Special_RegionalTournamentBracket
+	def_special Special_RegionalTournamentStatus
+	def_special Special_RegionalTournamentNext
+	def_special Special_RegionalTournamentLaunch
+	def_special Special_RegionalTournamentWithdraw
+	def_special Special_RegionalTournamentClaim
+	def_special Special_RegionalTournamentPrizePending

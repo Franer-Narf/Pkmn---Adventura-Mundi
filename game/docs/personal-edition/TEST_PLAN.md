@@ -1,3 +1,7 @@
+## 8.3 — pruebas dirigidas de copas regionales
+
+48/48 comprobaciones mGBA de Hoenn, Johto y Kanto y 31/31 de regresión de Domo y Battle Net. Los 38 equipos enlazados pasaron la auditoría. ABI 84/84, constantes 26/26, exclusión de Arceus 18/18, y los dos slots de cada partida tienen 14/14 sectores y checksum regional válido. [Resultados y reproducción](PHASE8_3.md#validación)
+
 ## 8.2 — motor, persistencia y regresiones dirigidas
 
 7/7 pruebas C del motor y 11/11 del banco. En mGBA se verificaron 16/16 comprobaciones del motor, 2/2 de recuperación, 23/23 del Domo convencional y 8/8 de Battle Net. ABI 84/84, constantes 26/26, Arceus 18/18 y ambos slots con 14/14 sectores. [Resultados y reproducción](PHASE8_2.md#validación)

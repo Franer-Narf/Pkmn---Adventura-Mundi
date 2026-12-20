@@ -377,3 +377,4 @@ AdventuraBikes	lua/AdventuraBikes.lua	../../../docs/personal-edition/phase1-1-fi
 AdventuraFlyDestinations	lua/AdventuraFlyDestinations.lua	../../../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav	0	manual
 AdventuraFieldAbilities	lua/AdventuraFieldAbilities.lua	../../../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav	0	manual
 CompetitionEngine	lua/CompetitionEngine.lua	../../.cache/phase8-1/final-level50.raw.sav	0	manual
+RegionalTournaments	lua/RegionalTournaments.lua	../../.cache/phase8-2/competition.raw.sav	0	manual

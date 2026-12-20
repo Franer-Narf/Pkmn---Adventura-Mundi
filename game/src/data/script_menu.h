@@ -1385,6 +1385,30 @@ static const struct MenuAction sMultichoiceList_VioletSchoolBlackboard[] = {
     {COMPOUND_STRING("CLOSE")},
 };
 
+static const struct MenuAction sMultichoiceList_LeagueTerminal[] =
+{
+    {COMPOUND_STRING("Battle Net")},
+    {COMPOUND_STRING("Regional Cup")},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_RegionalTournament[] =
+{
+    {COMPOUND_STRING("Enter / Continue")},
+    {COMPOUND_STRING("View bracket")},
+    {COMPOUND_STRING("Withdraw")},
+    {COMPOUND_STRING("Claim prize")},
+    {gText_Exit},
+};
+
+static const struct MenuAction sMultichoiceList_RegionalTournamentRounds[] =
+{
+    {COMPOUND_STRING("Quarterfinals")},
+    {COMPOUND_STRING("Semifinals")},
+    {COMPOUND_STRING("Final")},
+    {COMPOUND_STRING("Back")},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1580,6 +1604,9 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_JOHTO_FOSSIL] = MULTICHOICE(MultichoiceList_JohtoFossil),
     [MULTI_TRAINER_SCHOOL_WHITEBOARD] = MULTICHOICE(MultichoiceList_TrainerSchoolWhiteboard),
     [MULTI_VIOLET_SCHOOL_BLACKBOARD]                   = MULTICHOICE(sMultichoiceList_VioletSchoolBlackboard),
+    [MULTI_LEAGUE_TERMINAL] = MULTICHOICE(sMultichoiceList_LeagueTerminal),
+    [MULTI_REGIONAL_TOURNAMENT] = MULTICHOICE(sMultichoiceList_RegionalTournament),
+    [MULTI_REGIONAL_TOURNAMENT_ROUNDS] = MULTICHOICE(sMultichoiceList_RegionalTournamentRounds),
 };
 
 const u8 *const gStdStrings[] =

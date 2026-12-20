@@ -1,3 +1,7 @@
+## 8.3 — compilación de las copas regionales
+
+Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.191.992 B, EWRAM de 239.552 B e IWRAM de 28.228 B. [Informe](PHASE8_3.md)
+
 ## 8.2 — compilación del motor eliminatorio
 
 Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.187.688 B, EWRAM de 239.532 B e IWRAM de 28.228 B. [Recursos y hashes](PHASE8_2.md#recursos-y-hashes)
