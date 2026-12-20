@@ -1,3 +1,7 @@
+## 9.1 — RF-15, RF-36, V32-13, O-12 y P-01
+
+El censo de ROM, fuentes y requisitos distingue 591 IDs habilitados, 430 entradas nacionales y 426 obligatorias. RF-15 queda auditado con 25 faltas obligatorias. RF-36 conserva la interfaz e identifica diferencias entre las tablas de DexNav, la página de área y las rutas de evolución disponibles. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — RF-16, RF-26, RF-31 y RF-32
 
 La regresión confirma la independencia de los cuatro intentos diarios y premios, la entrega de 10/30 M ₽ íntegros al banco, el interés y el ahorro ordinario. La validación conserva la reanudación del Mundial anterior y el acceso al Domo convencional. [Cierre y evidencias](PHASE8_CLOSE.md)
@@ -563,7 +567,7 @@ Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `
 | RF-12 | Bases secretas en cuevas y árboles. | [HOUSING.md](historico/v3.1/HOUSING.md) | Sin auditar |
 | RF-13 | Cama y PC en la vivienda. | [HOUSING.md](historico/v3.1/HOUSING.md) | Sin auditar |
 | RF-14 | Sprites personalizados del protagonista. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
-| RF-15 | Pokédex completamente obtenible sin ayuda externa. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Sin auditar |
+| RF-15 | Pokédex completamente obtenible sin ayuda externa. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Auditado en 9.1. Quedan 25 entradas obligatorias sin vía localizada. |
 | RF-16 | Postgame con entrenadores generados proceduralmente. | [POSTGAME.md](historico/v3.1/POSTGAME.md) | Acreditado en 8.1 y 8.5. |
 | RF-17 | Revanchas ilimitadas mediante Buscapelea. | [REMATCHES.md](historico/v3.1/REMATCHES.md) | Sin auditar |
 | RF-18 | Traducción completa al español. | [TRANSLATION.md](historico/v3.1/TRANSLATION.md) | Sin auditar |
@@ -584,7 +588,7 @@ Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `
 | RF-33 | MT reutilizables. | [REUSABLE_TMS.md](historico/v3.1/REUSABLE_TMS.md) | Sin auditar |
 | RF-34 | Acceso remoto al PC mediante un objeto especial. | [REMOTE_PC.md](historico/v3.1/REMOTE_PC.md) | Sin auditar |
 | RF-35 | Personalización de ropa, pelo y accesorios. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
-| RF-36 | Pokédex con hábitats y métodos de evolución. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Sin auditar |
+| RF-36 | Pokédex con hábitats y métodos de evolución. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Auditado en 9.1 con diferencias documentadas. |
 | RF-37 | Crianza Pokémon en la propiedad. | [BREEDING.md](historico/v3.1/BREEDING.md) | Sin auditar |
 
 Todas las filas anteriores quedan «Sin auditar» **en ejecución de ROM**. La clasificación estática detallada sigue debajo. «Existente» solo significa que se localizó código o configuración; el cumplimiento completo exige pruebas en emulador y campañas.
@@ -609,7 +613,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-12 | RF-12.a bases en cuevas/árboles; RF-12.b coexistencia con vivienda; RF-12.c decoración, colisiones y persistencia regional | P | `src/secret_base.c`, `data/scripts/secret_base.inc`, `include/secret_base.h` | Sistema presente, recuperación/coexistencia sin probar. |
 | RF-13 | RF-13.a cama cura equipo; RF-13.b PC global; RF-13.c acceso desde vivienda | M | `src/pokemon_storage_system.c` y scripts de centros son componentes existentes | Depende de RF-11/04; probar estado de equipo y cajas. |
 | RF-14 | RF-14.a sprites completos y colores; RF-14.b persistencia; RF-14.c caminar, correr, bici, monturas, Surf, Vuelo, combate y campo | E | `src/player_outfit.c`, `src/data/player_outfits/`; `FEATURES.md:304-310` enumera cuatro estilos y seis colores | Recorrer animaciones, sexo, mapa, combate y coste gráfico. |
-| RF-15 | RF-15.a distinguir especies implementadas/obtenibles/requeridas; RF-15.b evolución/ítems sin intercambio; RF-15.c legendarios fallidos recuperables; RF-15.d Arceus excluido | P | `POKEDEX.md`, `src/pokedex.c`, `src/data/pokemon/`; `FEATURES.md` afirma 404 obtenibles | 404 es afirmación documental, no censo probado; revisar rutas de obtención. |
+| RF-15 | RF-15.a distinguir especies implementadas/obtenibles/requeridas; RF-15.b evolución/ítems sin intercambio; RF-15.c legendarios fallidos recuperables; RF-15.d Arceus excluido | Auditado en 9.1 | `test/overworld/AuditPokedex.py`, tablas enlazadas, scripts y mGBA | [Censo y faltas](PHASE9_1.md) |
 | RF-16 | RF-16.a Battle Net indefinida; RF-16.b equipos coherentes/legales/variados; RF-16.c dificultad y nivel 100; RF-16.d RNG reproducible y exclusiones | Acreditado en 8.1 y 8.5 | `src/battle_net.c`, `data/scripts/battle_net.inc` | [Regresión y evidencias](PHASE8_CLOSE.md) |
 | RF-17 | RF-17.a recarga 100 pasos persistente; RF-17.b 50 % independiente/visible y consumo sin respuestas; RF-17.c interiores/cuevas/gimnasios y derrotados; RF-17.d sin premios únicos y niveles nuevos; RF-17.e obtención/solicitudes/jefes | P+D | `src/vs_seeker.c:233`, `FEATURES.md:162-173` describe solo Kanto y 85 grupos | D-03; cobertura y probabilidad no demostradas. Pruebas con semillas y todos los contextos. |
 | RF-18 | RF-18.a diálogos/menús/mapas/combate; RF-18.b objetos, movimientos, habilidades y Pokédex; RF-18.c caracteres/anchos y exclusión narrativa | M | `data/text/`, `charmap.txt`; cadenas y `FEATURES.md` en inglés | Recursos traducidos requieren permisos; P-09. Validar todas las pantallas. |
@@ -637,7 +641,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-33 | RF-33.a uso ilimitado y persistencia, RF-33.b compatibilidad, RF-33.c propiedad única y economía | V | `src/item.c`, `src/swsh_item_menu.c`, `src/shop.c` y guiones de obtención | Validación dirigida de 4.4. Ver tabla de evidencias y límites al comienzo de este documento. |
 | RF-34 | RF-34.a objeto y desbloqueo; RF-34.b depositar/retirar/organizar; RF-34.c contextos seguros y Pokémon utilizable; RF-34.d liberar asignaciones | M+D | `src/pokemon_storage_system.c`, `src/swsh_party_menu.c`; no objeto remoto específico acreditado | D-11; depende RF-24/27/37. Probar no duplicación y escenas. |
 | RF-35 | RF-35.a ampliar estilos/colores; RF-35.b ropa/pelo/accesorios y sprites de desarrollo; RF-35.c persistencia/animaciones; RF-35.d alternativa precompilada si capas no caben | P+D | `src/player_outfit.c`, `src/data/player_outfits/` cubren estilos/colores, no acreditan pelo/accesorios | D-10 condicional; medir VRAM/ROM antes de elegir diseño gráfico. |
-| RF-36 | RF-36.a hábitats/regiones/rutas/métodos captura; RF-36.b evolución/objetos/condiciones; RF-36.c habilidades campo/monturas; RF-36.d generar desde datos reales | P | `src/pokedex_plus_hgss.c`, `src/pokedex_area_screen.c`, `src/data/pokemon/species_info.h` | Auditar exactitud y campos faltantes; evitar duplicar datos. |
+| RF-36 | RF-36.a hábitats/regiones/rutas/métodos captura; RF-36.b evolución/objetos/condiciones; RF-36.c habilidades campo/monturas; RF-36.d generar desde datos reales | Auditado en 9.1 | `src/pokedex_plus_hgss.c`, `src/pokedex_area_screen.c` y tabla de especies | [Cobertura y diferencias](PHASE9_1.md) |
 | RF-37 | Guarderías originales, compatibilidad e herencia, identidad, costes y persistencia | Cerrado en 7.8 | `src/daycare.c`, `src/egg_hatch.c`, `src/regional_travel.c` | Eclosión del inicial a los 100 pasos y ciclos originales del resto acreditados. [Evidencias](PHASE7_8.md) |
 
 ## Restricciones transversales, conflictos y evidencia

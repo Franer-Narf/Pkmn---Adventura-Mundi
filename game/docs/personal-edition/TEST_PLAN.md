@@ -1,3 +1,7 @@
+## 9.1 — Plantel, procedencia e interfaz de Pokédex
+
+Las pruebas verifican la frontera internacional 106/107, marcas de visto y capturado, navegación Hoenn/nacional, hábitats y formas, obtención representativa y exclusión compilada de Arceus. El informe conserva por separado los diagnósticos de las suites amplias. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — Regresión integrada de la Fase 8
 
 Se añade una partida de 7.9 con las cuatro competiciones, viajes, dos generaciones, recuperación y un combate ordinario tras cobrar los premios. Se documenta por separado la victoria de una ronda de Kanto con equipo legal y sin ajustes de combate. [Cierre y evidencias](PHASE8_CLOSE.md)

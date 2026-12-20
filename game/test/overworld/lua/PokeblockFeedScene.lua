@@ -166,6 +166,8 @@ end
 
 F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
+  for i = 0, 6 * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
+  F.w8(S.gPartiesCount, 0)
   giveMon(SPECIES_ZIGZAGOON, 20, { MOVE_TACKLE })
   giveMon(SPECIES_TORCHIC, 20, { MOVE_TACKLE })
   addItem(ITEM_POKEBLOCK_CASE, 1)

@@ -165,6 +165,15 @@ F.run(function()
   F.w8(party(MAIL_SLOT) + MON_MAIL, 0)
   local mailPid, controlPid = F.r32(party(MAIL_SLOT)), F.r32(party(CONTROL_SLOT))
   local boxedBefore = boxedCount()
+  local dexByte = (SPECIES_PIDGEY - 1) // 8
+  local dexMask = 1 << ((SPECIES_PIDGEY - 1) % 8)
+  local function dexFlag(field)
+    return F.r8(F.sb1() + field + dexByte) & dexMask ~= 0
+  end
+  for _, field in ipairs({S.SaveBlock1.dexSeen, S.SaveBlock1.dexCaught}) do
+    local addr = F.sb1() + field + dexByte
+    F.w8(addr, F.r8(addr) & (~dexMask & 0xFF))
+  end
 
   local b = { 0x44 }; le16(b, ITEM_MASTER_BALL); le16(b, 1); b[#b + 1] = 0x02   -- additem, end
   runScript(b); F.idle(30)
@@ -196,6 +205,8 @@ F.run(function()
       end
     elseif inBattle() then
       if actionMenu() and not threw then
+        F.check("encountering Pidgey does not mark it as caught",
+          not dexFlag(S.SaveBlock1.dexCaught))
         F.idle(10); F.press("R", 2); F.idle(30); threw = true
       else
         F.press("A", 2); F.idle(10)   -- text, the nickname prompt (Yes) and "add to party?" (Yes)
@@ -210,6 +221,8 @@ F.run(function()
   F.shot("field")
 
   F.check("back on the field after the catch", F.ow() and F.outcome() == 7, "outcome=" .. F.outcome())
+  F.check("capture registers Pidgey as seen and caught",
+    dexFlag(S.SaveBlock1.dexSeen) and dexFlag(S.SaveBlock1.dexCaught))
   local slot = partySlotOf(mailPid)
   F.check("the Mail holder is still in the party, not in the PC", slot ~= nil and boxSlotOf(mailPid) == nil,
     string.format("party=%s box=%s", tostring(slot), tostring(boxSlotOf(mailPid))))

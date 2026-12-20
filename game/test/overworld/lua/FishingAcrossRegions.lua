@@ -273,8 +273,10 @@ local function settled(tag, spot, gfx)
 end
 
 F.run(function()
-  if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  if not F.boot() then F.check("boot to field", false); F.finish(); return end
   F.w8(F.sb2() + 0x14, (F.r8(F.sb2() + 0x14) & ~7) | 3)
+  for i = 0, PARTY_SIZE * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
+  F.w8(S.gPartiesCount, 0)
   F.check("a Lapras leads", createMon(SPECIES_LAPRAS, 100, { MOVE_SURF, MOVE_ICE_BEAM }) == 1)
   addItem(ITEM_OLD_ROD, 1); addItem(ITEM_GOOD_ROD, 1); addItem(ITEM_SUPER_ROD, 1); addItem(ITEM_SURF_TOOL, 1)
   F.check("three rods in the bag", F.itemCount(ITEM_OLD_ROD) == 1 and F.itemCount(ITEM_GOOD_ROD) == 1

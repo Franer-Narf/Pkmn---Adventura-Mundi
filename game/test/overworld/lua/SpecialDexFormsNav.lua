@@ -111,5 +111,19 @@ F.run(function()
     tap("B", 1, 40)
   end
   F.check("back on the field", F.ow())
+
+  F.press("Start", 2); F.idle(60)
+  F.check("reopens the ordinary Pokedex", F.selectStartIcon(USM_ICO_POKEDEX))
+  tap("A", 1, 160)
+  local function shiftDex(direction, mode)
+    tap("Select", 1, 120)
+    tap("Right"); tap("A"); tap("Down"); tap("A")
+    tap(direction); tap("A"); tap("Down"); tap("A", 1, 180)
+    return F.r8(F.sb2() + 0x19) == mode
+  end
+  F.check("Pokédex Shift selects the Hoenn list", shiftDex("Up", 0))
+  F.shot("regional-list")
+  F.check("Pokédex Shift selects the National list", shiftDex("Down", 1))
+  F.shot("national-list")
   F.finish()
 end)

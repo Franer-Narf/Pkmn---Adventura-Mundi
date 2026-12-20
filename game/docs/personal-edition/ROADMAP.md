@@ -1,3 +1,7 @@
+## 9.1 — Auditoría de plantel completada
+
+9.1 identifica las rutas de colección y 25 carencias obligatorias. Se conserva el corte internacional de 107/214 y se registran las diferencias de hábitat y evolución de la interfaz. 9.2 requiere autorización propia. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — Cierre dirigido de la Fase 8
 
 Las subtareas 8.1 a 8.5 acreditan Battle Net ilimitado, las tres copas regionales, el Mundial y su convivencia con el Domo, el banco, los viajes y el guardado. La Fase 9 requiere autorización propia. [Cierre y evidencias](PHASE8_CLOSE.md)
@@ -97,7 +101,7 @@ Estado al 2026-12-06: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Fase completada en alcance dirigido. Banco desde PC, propiedad, ferri, chalet amueblado, servicios domésticos y bases secretas coexistentes. Intereses, ahorro, premios y parcela pendientes en sus fases. El tiempo virtual se rige por la Fase 2. | Dos compras de 50 M ₽, una propiedad, cama y PC, transacciones sin doble cobro y recuperación coherente verificados. |
 | 7. Servicios domésticos | RF-24–27, RF-37 | Fase completada en alcance dirigido. Equipo activo en parcela, cultivo, consola, intereses, ahorro y guardería tradicional. | Viajes, guardado y recuperación acreditados en 7.9. La Fase 8 acredita la entrega de premios. |
 | 8. Postgame y competiciones | RF-16, RF-26, RF-31–32 | Completada en alcance dirigido. 8.5 acredita la convivencia de Battle Net, las copas, el Mundial, el Domo y el banco. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/30 M ₽ sin doble abono. |
-| 9. Colección, PC y apariencia | RF-14–15, RF-34–36 | Conservar Pokédex existente, validar obtención en solitario, PC remoto en menú tras Liga Hoenn, seis apariencias completas; sin editor modular. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |
+| 9. Colección, PC y apariencia | RF-14–15, RF-34–36 | 9.1 acredita el censo y la validación dirigida de la Pokédex. Quedan las carencias de obtención y las tareas previstas de PC y apariencia. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |
 | 10. Idioma y estabilización | RF-18; regresión transversal de RF-02–04, RF-19 | Traducción completa, campañas enteras, guardado, memoria y gráficos, integración de todas las fases. | Recorridos completos y regresiones de las tres regiones; límites ROM/RAM/VRAM/guardado medidos; pendientes de la base cerrados o documentados honestamente. |
 
 RF-02 (Arceus), RF-03 (tres campañas), RF-04 (equipo global) y RF-19 (tres regiones/plantel) son además **restricciones transversales**. RF-08 (multiplicador de EXP) se planifica separadamente de RF-09 (dificultad única); no se reintroduce selector de dificultad. RF-29 exige ausencia de estaciones, no construir un sistema nuevo. Las fases 2–10 requieren autorización independiente y pueden subdividirse según dependencias reales sin alterar el diseño aprobado.

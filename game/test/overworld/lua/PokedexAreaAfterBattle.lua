@@ -157,8 +157,17 @@ F.run(function()
   F.check("Johto routes glow for Pidgey", p1 and p1.glow > 0, fmt(p1))
   F.check("Johto caves get markers for Zubat", z1 and z1.markers > 0, fmt(z1))
 
+  local dexByte = (SPECIES_PIDGEY - 1) // 8
+  local dexMask = 1 << ((SPECIES_PIDGEY - 1) % 8)
+  for _, field in ipairs({S.SaveBlock1.dexSeen, S.SaveBlock1.dexCaught}) do
+    local addr = F.sb1() + field + dexByte
+    F.w8(addr, F.r8(addr) & (~dexMask & 0xFF))
+  end
   local won, outcome = winWildBattle()
   F.check("won a wild battle", won, string.format("outcome=%d", outcome or -1))
+  F.check("defeating a wild Pidgey registers it as seen and not caught",
+    F.r8(F.sb1() + S.SaveBlock1.dexSeen + dexByte) & dexMask ~= 0
+      and F.r8(F.sb1() + S.SaveBlock1.dexCaught + dexByte) & dexMask == 0)
   F.ensureFree()
 
   local p2 = areaFor(SPECIES_PIDGEY, "pidgey_after")
