@@ -6,6 +6,7 @@
 #include "battle_frontier.h"
 #include "battle_transition.h"
 #include "event_data.h"
+#include "frontier_util.h"
 #include "regions.h"
 #include "trainer_scaling.h"
 #include "item.h"
@@ -20,6 +21,8 @@
 #include "constants/flags.h"
 #include "constants/opponents.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_frontier_trainers.h"
+#include "constants/moves.h"
 
 // Battle Net (issue #5) Mega Economy P1: shard + signature mega-stone rewards on HARD gym /
 // Elite Four / Champion rematch wins. Reached from data/scripts/battle_net.inc, which is called
@@ -393,9 +396,8 @@ void BufferBattleNetRecords(void)
 // P3: battle modes (Scaling Type Trainer, Leader Sim support, Tower Streak,
 // ruleset rooms). Sim battles replicate the Battle Tower launch flow
 // (battle_frontier.c DoFacilityTrainerBattleInternal): BATTLE_TYPE_BATTLE_TOWER
-// means "the enemy party is already filled" (no exp/money, no whiteout, clean
-// return to the calling script after its waitstate). The end handler and start
-// task are replicated here because battle_frontier.c's are static.
+// supplies the facility return and no-whiteout rules. The sim marker permits
+// EXP, while the money rules remain those of the facility.
 //
 // The Leader Sim itself is plain trainerbattle_no_intro from battle_net.inc
 // (real gTrainers HARD parties); only its BP payout comes through here.
@@ -487,6 +489,146 @@ static bool32 BnetPoolAccept(u32 species, u32 mode, u32 type, const u8 *preEvoMa
     return TRUE;
 }
 
+struct BattleNetOpponent
+{
+    const struct Trainer *trainer;
+    const struct FrontierBrainMon *frontierParty;
+};
+
+static struct BattleNetOpponent sProceduralOpponent;
+static const u8 *sProceduralName;
+static u8 sProceduralMode;
+
+static const struct Trainer *BnetNormalTrainer(u32 id)
+{
+#if TESTING
+    return &gTrainers[DIFFICULTY_NORMAL][id];
+#else
+    return &gTrainers[id];
+#endif
+}
+
+static bool32 BnetRosterMatches(struct BattleNetOpponent opponent, u32 mode, u32 type, const u8 *preEvoMark)
+{
+    const struct Trainer *trainer = opponent.trainer;
+    u32 count = opponent.frontierParty != NULL ? FRONTIER_PARTY_SIZE : trainer->partySize;
+    u16 species[4];
+
+    if (mode == BNET_MODE_SCALING || mode == BNET_MODE_STREAK)
+    {
+        if (count < 2 || count > ARRAY_COUNT(species))
+            return FALSE;
+    }
+    else if (count != 3)
+        return FALSE;
+
+    if (opponent.frontierParty == NULL
+     && (trainer->party == NULL || trainer->poolSize != 0 || trainer->overrideTrainer != 0
+         || trainer->battleType != TRAINER_BATTLE_TYPE_SINGLES))
+        return FALSE;
+
+    for (u32 slot = 0; slot < count; slot++)
+    {
+        u32 item;
+        if (opponent.frontierParty != NULL)
+        {
+            const struct FrontierBrainMon *entry = &opponent.frontierParty[slot];
+            species[slot] = entry->species;
+            item = entry->heldItem;
+            for (u32 move = 0; move < MAX_MON_MOVES; move++)
+                if (entry->moves[move] >= MOVES_COUNT)
+                    return FALSE;
+        }
+        else
+        {
+            const struct TrainerMon *entry = &trainer->party[slot];
+            species[slot] = entry->species;
+            item = entry->heldItem;
+            if (entry->lvl == 0 || entry->lvl > MAX_LEVEL)
+                return FALSE;
+            for (u32 move = 0; move < MAX_MON_MOVES; move++)
+                if (entry->moves[move] >= MOVES_COUNT)
+                    return FALSE;
+        }
+        if (species[slot] == SPECIES_NONE || species[slot] > SPECIES_DEOXYS || item >= ITEMS_COUNT
+         || !BnetPoolAccept(species[slot], mode, type, preEvoMark))
+            return FALSE;
+        for (u32 prior = 0; prior < slot; prior++)
+            if (species[prior] == species[slot])
+                return FALSE;
+    }
+    return TRUE;
+}
+
+static struct BattleNetOpponent BnetSelectOpponent(u32 mode, u32 type, const u8 *preEvoMark)
+{
+    struct BattleNetOpponent selected = {0};
+    u32 matches = 0;
+
+    // Reservoir sampling gives each eligible, whole party one entry in the draw.
+    // The Frontier's ordinary monSets are pools, so only use its authored boss teams.
+    for (u32 id = 1; id < TRAINERS_COUNT; id++)
+    {
+        struct BattleNetOpponent candidate = {BnetNormalTrainer(id), NULL};
+        if (BnetRosterMatches(candidate, mode, type, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
+            selected = candidate;
+    }
+    for (u32 facility = FRONTIER_FACILITY_TOWER; facility <= FRONTIER_FACILITY_PYRAMID; facility++)
+    {
+        // The Factory's brain uses a pool. Its placeholder is Steven's authored tag team.
+        if (facility == FRONTIER_FACILITY_FACTORY)
+            continue;
+        for (u32 gold = 0; gold <= 1; gold++)
+        {
+            struct BattleNetOpponent candidate = {
+                BnetNormalTrainer(GetFrontierBrainTrainerId(facility)),
+                GetFrontierBrainRoster(facility, gold),
+            };
+            if (BnetRosterMatches(candidate, mode, type, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
+                selected = candidate;
+        }
+    }
+    struct BattleNetOpponent steven = {&gBattlePartners[DIFFICULTY_NORMAL][PARTNER_STEVEN], NULL};
+    if (BnetRosterMatches(steven, mode, type, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
+        selected = steven;
+    return selected;
+}
+
+const struct Trainer *GetBattleNetProceduralTrainer(void)
+{
+    return IsBattleNetSimBattle() ? sProceduralOpponent.trainer : NULL;
+}
+
+const u8 *GetBattleNetProceduralName(void)
+{
+    return sProceduralName;
+}
+
+void BuildBattleNetProceduralParty(void)
+{
+    const struct Trainer *trainer = sProceduralOpponent.trainer;
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+    u32 fixedLevel = sProceduralMode == BNET_MODE_LC ? 5 : sProceduralMode == BNET_MODE_LV50 ? 50 : 0;
+
+    if (sProceduralOpponent.frontierParty != NULL)
+    {
+        ZeroEnemyPartyMons();
+        for (u32 i = 0; i < FRONTIER_PARTY_SIZE; i++)
+            CreateFrontierBrainRosterMon(&sProceduralOpponent.frontierParty[i], 50, &party[i]);
+    }
+    else
+    {
+        // Build after battle resources exist, using the original party loader and authored stats.
+        CreateNPCTrainerPartyFromTrainer(party, trainer, FALSE, BATTLE_TYPE_TRAINER);
+    }
+
+    if (fixedLevel == 0)
+        ScaleTrainerParty(party, GetTrainerLevelReference());
+    else
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+            SetTrainerMonLevel(&party[i], fixedLevel);
+}
+
 static void BnetHandleBattleEnd(void)
 {
     // Clear the sim marker (0xFF = battle_special.c's "no special battle" idiom). The engine
@@ -496,6 +638,7 @@ static void BnetHandleBattleEnd(void)
     // handler runs via gMain.savedCallback AFTER TryEvolvePokemon, so sim evolutions and
     // both read sites (getexp is mid-battle) have already happened.
     gBattleScripting.specialTrainerBattleType = 0xFF;
+    sProceduralOpponent.trainer = NULL;
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
@@ -560,6 +703,31 @@ void DoBattleNetSimBattle(void)
 
     if (mode == BNET_MODE_LC)
         BnetMarkPreEvos(preEvoMark);
+
+    sProceduralOpponent.trainer = NULL;
+    if (mode == BNET_MODE_LV50 || mode == BNET_MODE_LC)
+    {
+        sProceduralOpponent = BnetSelectOpponent(mode, type, preEvoMark);
+        if (sProceduralOpponent.trainer == NULL)
+        {
+            gSpecialVar_Result = 0;
+            return;
+        }
+        sProceduralMode = mode;
+        sProceduralName = sProceduralOpponent.trainer->trainerName;
+        if (sProceduralOpponent.frontierParty == NULL && Random() % 2 == 0)
+        {
+            static const u16 names[][3] = {
+                {FRONTIER_TRAINER_BRADY, FRONTIER_TRAINER_CONNER, FRONTIER_TRAINER_BRADLEY},
+                {FRONTIER_TRAINER_CYBIL, FRONTIER_TRAINER_RODETTE, FRONTIER_TRAINER_PEGGY},
+            };
+            u32 donor = names[sProceduralOpponent.trainer->gender][Random() % ARRAY_COUNT(names[0])];
+            sProceduralName = gBattleFrontierTrainers[donor].trainerName;
+        }
+        // A regular ID keeps facility-only paths independent of campaign IDs.
+        TRAINER_BATTLE_PARAM.opponentA = FRONTIER_TRAINER_BRADY;
+        goto launch;
+    }
 
     if (mode == BNET_MODE_SCALING || mode == BNET_MODE_STREAK)
         count = 2 + Random() % 3;
@@ -658,6 +826,7 @@ void DoBattleNetSimBattle(void)
     // tables under BATTLE_TYPE_BATTLE_TOWER). Ids 0..29 are in range for both
     // gBattleFrontierTrainers (316) and the tent table (30).
     TRAINER_BATTLE_PARAM.opponentA = Random() % 30;
+launch:
     gBattleScripting.specialTrainerBattleType = SPECIAL_BATTLE_BNET_SIM;
     gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_BATTLE_TOWER;
     CreateTask(Task_BnetStartBattle, 1);

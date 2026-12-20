@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_net.h"
 #include "event_object_movement.h"
 #include "frontier_util.h"
 #include "easy_chat.h"
@@ -44,16 +45,6 @@
 #include "constants/event_objects.h"
 #include "party_menu.h"
 #include "list_menu.h"
-
-struct FrontierBrainMon
-{
-    enum Species species;
-    enum Item heldItem;
-    u8 fixedIV;
-    u8 nature;
-    u8 evs[NUM_STATS];
-    u16 moves[MAX_MON_MOVES];
-};
 
 struct FrontierBrain
 {
@@ -2649,52 +2640,54 @@ void SetFrontierBrainObjEventGfx_2(void)
 
 #define FRONTIER_BRAIN_OTID 61226
 
+const struct FrontierBrainMon *GetFrontierBrainRoster(u32 facility, bool32 gold)
+{
+    return sFrontierBrainsMons[facility][gold];
+}
+
+u16 GetFrontierBrainTrainerId(u32 facility)
+{
+    return gFrontierBrainInfo[facility].trainerId;
+}
+
+void CreateFrontierBrainRosterMon(const struct FrontierBrainMon *entry, u32 level, struct Pokemon *mon)
+{
+    u32 personality = GetMonPersonality(entry->species, MON_GENDER_RANDOM, entry->nature, RANDOM_UNOWN_LETTER);
+    u8 friendship = MAX_FRIENDSHIP;
+
+    CreateMonWithIVs(mon, entry->species, level, personality, OTID_STRUCT_PRESET(FRONTIER_BRAIN_OTID), entry->fixedIV);
+    SetMonData(mon, MON_DATA_HELD_ITEM, &entry->heldItem);
+    for (u32 j = 0; j < NUM_STATS; j++)
+        SetMonData(mon, MON_DATA_HP_EV + j, &entry->evs[j]);
+    for (u32 j = 0; j < MAX_MON_MOVES; j++)
+    {
+        SetMonMoveSlot(mon, entry->moves[j], j);
+        if (GetMoveEffect(entry->moves[j]) == EFFECT_FRUSTRATION)
+            friendship = 0;
+    }
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+    CalculateMonStats(mon);
+}
+
 void CreateFrontierBrainPokemon(void)
 {
-    s32 i, j;
     s32 selectedMonBits;
-    s32 monPartyId;
-    s32 monLevel = 0;
-    u8 friendship;
-    s32 facility = VarGet(VAR_FRONTIER_FACILITY);
-    s32 symbol = GetFronterBrainSymbol();
+    u32 monPartyId = 0;
+    u32 facility = VarGet(VAR_FRONTIER_FACILITY);
+    const struct FrontierBrainMon *roster = GetFrontierBrainRoster(facility, GetFronterBrainSymbol());
+    u32 level;
 
     if (facility == FRONTIER_FACILITY_DOME)
         selectedMonBits = GetDomeTrainerSelectedMons(TrainerIdToDomeTournamentId(TRAINER_FRONTIER_BRAIN));
     else
-        selectedMonBits = (1 << FRONTIER_PARTY_SIZE) - 1; // all 3 mons selected
+        selectedMonBits = (1 << FRONTIER_PARTY_SIZE) - 1;
 
     ZeroEnemyPartyMons();
-    monPartyId = 0;
-    monLevel = SetFacilityPtrsGetLevel();
-    for (i = 0; i < FRONTIER_PARTY_SIZE; selectedMonBits >>= 1, i++)
+    level = SetFacilityPtrsGetLevel();
+    for (u32 i = 0; i < FRONTIER_PARTY_SIZE; i++, selectedMonBits >>= 1)
     {
-        if (!(selectedMonBits & 1))
-            continue;
-
-        u32 personality = GetMonPersonality(sFrontierBrainsMons[facility][symbol][i].species,
-                                            MON_GENDER_RANDOM,
-                                            sFrontierBrainsMons[facility][symbol][i].nature,
-                                            RANDOM_UNOWN_LETTER);
-        CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][monPartyId],
-                  sFrontierBrainsMons[facility][symbol][i].species,
-                  monLevel,
-                  personality,
-                  OTID_STRUCT_PRESET(FRONTIER_BRAIN_OTID),
-                  sFrontierBrainsMons[facility][symbol][i].fixedIV);
-        SetMonData(&gParties[B_TRAINER_OPPONENT_A][monPartyId], MON_DATA_HELD_ITEM, &sFrontierBrainsMons[facility][symbol][i].heldItem);
-        for (j = 0; j < NUM_STATS; j++)
-            SetMonData(&gParties[B_TRAINER_OPPONENT_A][monPartyId], MON_DATA_HP_EV + j, &sFrontierBrainsMons[facility][symbol][i].evs[j]);
-        friendship = MAX_FRIENDSHIP;
-        for (j = 0; j < MAX_MON_MOVES; j++)
-        {
-            SetMonMoveSlot(&gParties[B_TRAINER_OPPONENT_A][monPartyId], sFrontierBrainsMons[facility][symbol][i].moves[j], j);
-            if (GetMoveEffect(sFrontierBrainsMons[facility][symbol][i].moves[j]) == EFFECT_FRUSTRATION)
-                friendship = 0;
-        }
-        SetMonData(&gParties[B_TRAINER_OPPONENT_A][monPartyId], MON_DATA_FRIENDSHIP, &friendship);
-        CalculateMonStats(&gParties[B_TRAINER_OPPONENT_A][monPartyId]);
-        monPartyId++;
+        if (selectedMonBits & 1)
+            CreateFrontierBrainRosterMon(&roster[i], level, &gParties[B_TRAINER_OPPONENT_A][monPartyId++]);
     }
 }
 
@@ -3076,7 +3069,10 @@ u16 GetBattleFacilityTrainerGfxId(u16 trainerId)
 
 u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 {
+    const struct Trainer *proceduralTrainer = GetBattleNetProceduralTrainer();
     SetFacilityPtrsGetLevel();
+    if (proceduralTrainer != NULL)
+        return proceduralTrainer->trainerPic;
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
     if (trainerId == TRAINER_EREADER)
@@ -3112,9 +3108,12 @@ u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
 
 enum TrainerClassID GetFrontierOpponentClass(u16 trainerId)
 {
+    const struct Trainer *proceduralTrainer = GetBattleNetProceduralTrainer();
     u8 trainerClass = 0;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
     SetFacilityPtrsGetLevel();
+    if (proceduralTrainer != NULL)
+        return proceduralTrainer->trainerClass;
 
 #if FREE_BATTLE_TOWER_E_READER == FALSE
     if (trainerId == TRAINER_EREADER)
@@ -3202,7 +3201,11 @@ void GetFrontierTrainerName(u8 *dst, u16 trainerId)
     s32 i = 0;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(trainerId);
     SetFacilityPtrsGetLevel();
-
+    if (GetBattleNetProceduralTrainer() != NULL)
+    {
+        StringCopy(dst, GetBattleNetProceduralName());
+        return;
+    }
     if (trainerId == TRAINER_EREADER)
     {
     #if FREE_BATTLE_TOWER_E_READER == FALSE

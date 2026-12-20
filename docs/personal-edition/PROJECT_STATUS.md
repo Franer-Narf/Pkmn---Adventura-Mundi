@@ -1,3 +1,7 @@
+## 8.1 — candidato parcial, cobertura por tipo pendiente
+
+Se implementaron las salas de Nivel 50 y Little Cup con equipos completos existentes. El selector de las modalidades por tipo queda pendiente de la decisión sobre los tipos sin cobertura. La referencia estable sigue en 7.9. [Auditoría y candidato](PHASE8_1.md)
+
 ## 7.9 — Fase 7 completada en alcance dirigido
 
 7.9 integra en una sola partida la parcela, los residentes y sus interacciones, el huerto de 28 posiciones, la consola, el banco, la base secreta y las guarderías. La regresión supera 143/143 comprobaciones en mGBA sobre los artefactos idénticos a 7.8. Se conservan v16/AMND y las decisiones aprobadas. La entrega efectiva de premios de campeonato corresponde a la Fase 8 y requiere autorización para iniciarse. [Informe de cierre](PHASE7_CLOSE.md)

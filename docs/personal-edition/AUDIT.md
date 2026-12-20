@@ -1,3 +1,7 @@
+## 8.1 — RF-16, V32-11 y O-01 en validación
+
+La ampliación acredita equipos completos de campaña y equipos fijos del Frente Batalla en las salas de nivel fijo. La cobertura de Dragón para Simulador por Tipo y Racha de Torre, y de Fantasma, Hielo, Dragón y Siniestro para Monotipo, requiere resolver la ausencia de equipos completos compatibles. [Auditoría de equipos](PHASE8_1.md)
+
 ## 7.9 — auditoría integrada de RF-24, RF-25, RF-26, RF-27 y RF-37
 
 Se acreditan los servicios domésticos en su alcance aprobado, el uso del equipo global y la recuperación conjunta de la generación anterior. El servicio bancario de premios tiene pruebas de abono completo o pendiente. La integración con campeonatos sigue pendiente. El resultado histórico de recuerdo regional permanece en 6/29. [Informe y trazabilidad](PHASE7_CLOSE.md)
