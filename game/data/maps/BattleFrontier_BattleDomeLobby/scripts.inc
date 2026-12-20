@@ -394,42 +394,12 @@ BattleFrontier_BattleDomeLobby_EventScript_PrevTourneyResultsDoublesLvOpen::
 	msgbox BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsDoublesLvOpen, MSGBOX_SIGN
 	return
 
-@ Championship Registrar (repurposed flavor NPC): offers the World Championship to any
-@ player who is CHAMPION of all three regions, then reuses the stock Dome challenge-start
-@ (AttendantWelcome) with VAR_WORLD_CHAMPIONSHIP_MODE=1 so InitDomeTrainers seeds champions.
+@ The registrar signs up new editions through the shared competition desk.
+@ The map scripts above still resume and settle legacy World Dome runs.
 BattleFrontier_BattleDomeLobby_EventScript_Maniac::
 	lock
 	faceplayer
-	call BattleFrontier_BattleDomeLobby_EventScript_ClaimChampionshipPrizes
-	goto_if_eq VAR_WORLD_CHAMPIONSHIP_PRIZES, 65535, BattleFrontier_BattleDomeLobby_EventScript_ChampionshipPrizesFull
-	callnative RegionHub_ScrIsThreeRegionChampion
-	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_BattleDomeLobby_EventScript_ChampionshipLocked
-	msgbox BattleFrontier_BattleDomeLobby_Text_ChampionshipOffer, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, BattleFrontier_BattleDomeLobby_EventScript_ChampionshipDecline
-	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_DOME
-	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
-	setvar VAR_WORLD_CHAMPIONSHIP_MODE, 1
-	closemessage
-	callnative BattleDomeLobby_PlanRegistrarWalkToCounter
-	applymovement LOCALID_PLAYER, gDomeRegistrarWalkToCounter
-	waitmovement 0
-	goto BattleFrontier_BattleDomeLobby_EventScript_AttendantWelcome
-	end
-
-BattleFrontier_BattleDomeLobby_EventScript_ChampionshipPrizesFull::
-	msgbox BattleFrontier_BattleDomeLobby_Text_ChampionshipPrizesFull, MSGBOX_DEFAULT
-	release
-	end
-
-BattleFrontier_BattleDomeLobby_EventScript_ChampionshipLocked::
-	msgbox BattleFrontier_BattleDomeLobby_Text_ChampionshipLocked, MSGBOX_DEFAULT
-	release
-	end
-
-BattleFrontier_BattleDomeLobby_EventScript_ChampionshipDecline::
-	msgbox BattleFrontier_BattleDomeLobby_Text_ChampionshipDecline, MSGBOX_DEFAULT
-	release
-	end
+	goto RegionalTournament_EventScript_Open
 
 BattleFrontier_BattleDomeLobby_EventScript_Lass::
 	msgbox BattleFrontier_BattleDomeLobby_Text_WinnersGainReputation, MSGBOX_NPC
@@ -744,26 +714,6 @@ BattleFrontier_BattleDomeLobby_Text_ExplainDoubleKORules:
 	.string "match, the REFEREES will review\l"
 	.string "the match and declare the winner.$"
 
-BattleFrontier_BattleDomeLobby_Text_ChampionshipOffer:
-	.string "So you've conquered KANTO, JOHTO, and\n"
-	.string "HOENN alike…\p"
-	.string "Then you've earned a shot at the WORLD\n"
-	.string "CHAMPIONSHIP--a gauntlet facing the\l"
-	.string "greatest CHAMPIONS of every region.\p"
-	.string "Each victory earns a GOLD BOTTLE CAP!\p"
-	.string "Enter the tournament?$"
-
-BattleFrontier_BattleDomeLobby_Text_ChampionshipLocked:
-	.string "The WORLD CHAMPIONSHIP is open only to\n"
-	.string "those who've become CHAMPION of all\l"
-	.string "three regions.\p"
-	.string "Clear KANTO, JOHTO, and HOENN, then\n"
-	.string "return to me.$"
-
-BattleFrontier_BattleDomeLobby_Text_ChampionshipDecline:
-	.string "Come back when you're ready to face\n"
-	.string "the very best there's ever been.$"
-
 BattleFrontier_BattleDomeLobby_Text_WonChampionship:
 	.string "Incredible! You've defeated every\n"
 	.string "CHAMPION and won the WORLD\l"
@@ -778,7 +728,3 @@ BattleFrontier_BattleDomeLobby_Text_ChampionshipBagFull:
 	.string "We will keep every unclaimed prize.\p"
 	.string "Make room, then speak to the registrar\n"
 	.string "here in the lobby to collect them.$"
-
-BattleFrontier_BattleDomeLobby_Text_ChampionshipPrizesFull:
-	.string "Please collect an owed prize before\n"
-	.string "entering another WORLD CHAMPIONSHIP.$"

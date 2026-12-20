@@ -1409,6 +1409,23 @@ static const struct MenuAction sMultichoiceList_RegionalTournamentRounds[] =
     {COMPOUND_STRING("Back")},
 };
 
+static const struct MenuAction sMultichoiceList_WorldTournamentRounds[] =
+{
+    {COMPOUND_STRING("Round of 32")},
+    {COMPOUND_STRING("Round of 16")},
+    {COMPOUND_STRING("Quarterfinals")},
+    {COMPOUND_STRING("Semifinals")},
+    {COMPOUND_STRING("Final")},
+    {COMPOUND_STRING("Back")},
+};
+
+static const struct MenuAction sMultichoiceList_WorldTournamentPrizes[] =
+{
+    {COMPOUND_STRING("Bank prize")},
+    {COMPOUND_STRING("Gold Bottle Cap")},
+    {COMPOUND_STRING("Back")},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1607,6 +1624,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_LEAGUE_TERMINAL] = MULTICHOICE(sMultichoiceList_LeagueTerminal),
     [MULTI_REGIONAL_TOURNAMENT] = MULTICHOICE(sMultichoiceList_RegionalTournament),
     [MULTI_REGIONAL_TOURNAMENT_ROUNDS] = MULTICHOICE(sMultichoiceList_RegionalTournamentRounds),
+    [MULTI_WORLD_TOURNAMENT_ROUNDS] = MULTICHOICE(sMultichoiceList_WorldTournamentRounds),
+    [MULTI_WORLD_TOURNAMENT_PRIZES] = MULTICHOICE(sMultichoiceList_WorldTournamentPrizes),
 };
 
 const u8 *const gStdStrings[] =

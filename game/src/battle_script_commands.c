@@ -1,5 +1,5 @@
 #include "global.h"
-#include "regional_tournament.h"
+#include "competition_desk.h"
 #include "bank.h"
 #include "event_object_movement.h"
 #include "battle.h"
@@ -12355,7 +12355,7 @@ void BS_JumpIfNoWhiteOut(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);
 
-    if (FlagGet(B_FLAG_NO_WHITEOUT) || IsRegionalCompetitionBattle())
+    if (FlagGet(B_FLAG_NO_WHITEOUT) || IsCompetitionDeskBattle())
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;

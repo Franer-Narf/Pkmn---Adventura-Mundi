@@ -11,7 +11,9 @@ local desks = {
   johto={id=1,g=99,m=4,x=25,y=10,catalog=S.sJohtoTrainers,cap=13,league=0xA49},
   kanto={id=2,g=47,m=0,x=18,y=10,catalog=S.sKantoTrainers,cap=12,league=0xA48},
 }
+desks.world={id=3,g=26,m=18,cap=37}
 local name=os.getenv("PW_CUP") or "hoenn"
+local worldMode=os.getenv("PW_WORLD_MODE") or "paid"
 local desk=assert(desks[name])
 local wallet, OPEN, MAX, PRIZE = 5061, 0x80000000, 999999999, 10000000
 
@@ -93,7 +95,34 @@ local function choose(row)
   return B.choose(row)
 end
 
+local function openRegistrar()
+  if F.grp()~=26 or F.mapn()~=18 then
+    if not B.warp(26,18,11,16) then return false end
+  end
+  local function position()
+    for i=0,15 do
+      local obj=S.gObjectEvents+i*S.ObjectEvent.stride
+      if F.r8(obj)&1~=0 and F.r8(obj+S.ObjectEvent.localId)==5 then
+        return F.rs16(obj+S.ObjectEvent.x)-7,F.rs16(obj+S.ObjectEvent.y)-7
+      end
+    end
+  end
+  for _=1,20 do
+    local x,y=position()
+    if x and F.route({{11,12},{11,y},{x+1,y}},"registrar") then
+      local nx,ny=position()
+      if nx==x and ny==y then
+        F.face("Left"); B.tap("A",8)
+        if not B.unlocked() then return true end
+      end
+    end
+    F.idle(25)
+  end
+  return false
+end
+
 local function deskMenu(d)
+  if d.id==3 then return openRegistrar() end
   if F.grp()~=d.g or F.mapn()~=d.m then
     if not B.warp(d.g,d.m,d.x,d.y) then return false end
   end
@@ -144,7 +173,7 @@ local function tableView()
   F.shot("quarterfinals")
   local pair={"",""}
   local changed={}
-  for i=1,1100 do
+  for i=1,(name=="world" and 4300 or 1100) do
     local a,b=readText(S.gStringVar1),readText(S.gStringVar2)
     if a~="" and b~="" and (a~=pair[1] or b~=pair[2]) then
       pair={a,b}
@@ -157,15 +186,28 @@ local function tableView()
   end
   local n=0
   for _ in pairs(changed) do n=n+1 end
-  F.L("quarterfinal distinct entrants: "..n)
-  return n==8 and B.main() and choose(3) and cupMenu()
+  F.L("first-round distinct entrants: "..n)
+  return n==(name=="world" and 32 or 8) and B.main() and choose(name=="world" and 5 or 3) and cupMenu()
 end
 
 local function verifyParty(reference)
   local id=F.r16(S.gTrainerBattleParameter+2)
   local found=false
-  for i=0,desk.cap-1 do
-    if F.r16(desk.catalog+2*i)==id then found=true;break end
+  if name=="world" then
+    for _,regional in pairs(desks) do
+      if regional.catalog then
+        for i=0,regional.cap-1 do
+          if F.r16(regional.catalog+2*i)==id then found=true end
+        end
+      end
+    end
+    for i=0,1 do
+      if F.r16(S.sWorldSpecialTrainers+2*i)==id then found=true end
+    end
+  else
+    for i=0,desk.cap-1 do
+      if F.r16(desk.catalog+2*i)==id then found=true;break end
+    end
   end
   if not found or F.r32(S.gBattleTypeFlags)&~4~=8 or F.r8(S.gBattlersCount)~=2 then return false end
   local t=S.gTrainers+id*52
@@ -204,13 +246,19 @@ local function win()
       F.w16(S.gBattleMons+6,2000) -- speed at the controller, after scaling has been checked
       F.w16(S.gBattleMons+S.BattlePokemon.attack,2000)
       F.w32(S.gBattleMons+S.BattlePokemon.status1,0)
+      if name=="world" then
+        for i=0,3 do
+          F.w16(S.gBattleMons+S.BattlePokemon.moves+2*i,332) -- Aerial Ace
+          F.w8(S.gBattleMons+S.BattlePokemon.pp+i,40)
+        end
+      end
       local opponent=F.r16(S.gBattlerPartyIndexes+2)
       if opponent<6 then
         F.w16(mon(1,opponent)+S.Pokemon.hp,1)
         F.w16(S.gBattleMons+S.BattlePokemon.size+S.BattlePokemon.hp,1)
         F.w16(S.gBattleMons+S.BattlePokemon.size+S.BattlePokemon.attack,1)
         F.w16(S.gBattleMons+S.BattlePokemon.size+S.BattlePokemon.spAttack,1)
-        if name=="johto" then
+        if name=="johto" or name=="world" then
           -- Avoid Perish Song and reactive status effects in the pending-prize
           -- fixture. Its original roster was already checked at battle entry.
           local foe=S.gBattleMons+S.BattlePokemon.size
@@ -278,7 +326,9 @@ local function run()
   local base=state()
   local options=F.sb2()+S.SaveBlock2.optionsU16
   F.w16(options,F.r16(options)|0x600) -- SET battle style and short animations in the fixture.
-  for _,d in pairs(desks) do flag(d.league,d.id~=desk.id) end
+  for _,d in pairs(desks) do
+    if d.league then flag(d.league,d.id~=desk.id) end
+  end
   advanceAndAnchorBank(name=="kanto" and MAX-1 or 0)
   if name=="johto" then setBank(nil) end
   local startingBalance=name=="kanto" and MAX-1 or 0
@@ -292,7 +342,9 @@ local function run()
   end
   if not F.check("actual terminal is locked by this region's own League",
     deskMenu(desk) and B.await(B.unlocked,"A",800) and state().seed==base.seed) then return end
-  for _,d in pairs(desks) do flag(d.league,d.id==desk.id) end
+  for _,d in pairs(desks) do
+    if d.league then flag(d.league,d.id==desk.id) end
+  end
   local count = name=="hoenn" and 6 or 1
   local level = name=="hoenn" and 100 or 70
   if not F.check("clearing just the local League opens the Cup",
@@ -394,7 +446,197 @@ local function run()
     exit() and B.saveContinue() and disciplineMoney(PRIZE) and state().pending==0)
 end
 
+local function owedCaps()
+  return F.r16(F.sb1()+S.SaveBlock1.vars+(0x40E5-0x4000)*2)
+end
+
+local function setOwedCaps(amount)
+  F.w16(F.sb1()+S.SaveBlock1.vars+(0x40E5-0x4000)*2,amount)
+end
+
+local function itemPocket()
+  return F.r32(S.gBagPockets), F.r16(S.gBagPockets+4)&0x3FF,
+    F.r32(F.sb2()+S.SaveBlock2.encryptionKey)&0xFFFF
+end
+
+local function fillBag()
+  local pointer,count,key=itemPocket()
+  for i=0,count-1 do
+    F.w16(pointer+4*i,28) -- Potion, no GOLD BOTTLE CAP stack to merge into.
+    F.w16(pointer+4*i+2,1~key)
+  end
+end
+
+local function bottleCaps()
+  local pointer,count,key=itemPocket()
+  local caps=0
+  for i=0,count-1 do
+    if F.r16(pointer+4*i)==134 then caps=caps+(F.r16(pointer+4*i+2)~key) end
+  end
+  return caps
+end
+
+local function worldClaim(choice)
+  return choose(3) and cupMenu() and choose(choice) and cupMenu()
+end
+
+local function runNaturalWorld()
+  for _,id in ipairs({0xA48,0xA49,0xA4A}) do flag(id,true) end
+  local options=F.sb2()+S.SaveBlock2.optionsU16
+  F.w16(options,F.r16(options)|0x600) -- SET and short animations, no combat data edits.
+  if not F.check("original level 100 party loaded without editing it",
+    F.r8(mon(0,0)+S.Pokemon.level)==100) then return end
+  if state().status==1 and state().id==0 then
+    if not F.check("the active Hoenn cup can be withdrawn before entering the World Championship",
+      deskMenu(desks.hoenn) and cupMenu() and choose(2) and B.await(yesNo,"A",900)
+        and selectYes() and cupMenu() and state().status==2 and exit()) then return end
+  end
+  F.idle(tonumber(os.getenv("PW_NATURAL_WAIT")) or 0)
+  if not F.check("a loaded party can use the registrar",openRegistrar() and cupMenu()) then return end
+  if not F.check("the loaded party enters its first world battle",
+    enter(true,true) and B.await(onTurn,"A",4700) and verifyParty(100)) then
+    F.shot("natural-entry")
+    return
+  end
+  local partyKey=F.forcedSwitchKeys()
+  F.L("loaded lead's first move="..F.r16(S.gBattleMons+S.BattlePokemon.moves)
+    .." PP="..F.r8(S.gBattleMons+S.BattlePokemon.pp))
+  F.shot("natural-match")
+  for _=1,3800 do
+    if F.ow() and state().wins>0 then break end
+    if F.ow() and state().status==2 then break end
+    if F.cb2()==(S.CB2_UpdatePartyMenu&~1) then B.tap(partyKey(),12)
+    else B.tap("A",8) end
+  end
+  local returned=cupMenu()
+  local result,outcome=state(),F.r8(S.gBattleOutcome)
+  F.check("unmodified battle outcome was reflected in the world bracket", returned
+    and (outcome==1 and result.wins==1 and result.status==1
+      or outcome==2 and result.wins==0 and result.status==2),
+    string.format("menu=%s outcome=%d wins=%d status=%d",tostring(returned),
+      outcome,result.wins,result.status))
+  F.shot("without-battle-edits")
+end
+
+local function finishPending(seed, amount)
+  advanceAndAnchorBank(MAX-amount+1)
+  if not F.check("one yen short of capacity rejects the whole payment",
+    worldClaim(0) and state().pending==8 and disciplineMoney(MAX-amount+1)
+      and choose(0) and cupMenu() and state().seed==seed) then return end
+  advanceAndAnchorBank(MAX-amount)
+  local pointer,_,key=itemPocket()
+  F.w16(pointer,0);F.w16(pointer+2,key)
+  if not F.check("exact capacity pays 30 million once and all three owed Caps can be claimed",
+    worldClaim(0) and state().pending==0 and disciplineMoney(MAX)
+      and worldClaim(0) and disciplineMoney(MAX)
+      and worldClaim(1) and worldClaim(1) and worldClaim(1) and worldClaim(1)
+      and owedCaps()==0 and bottleCaps()==3) then return end
+  F.check("settled prizes persist together after saving",exit() and B.saveContinue()
+    and state().pending==0 and owedCaps()==0 and bottleCaps()==3 and disciplineMoney(MAX))
+end
+
+local function runWorld()
+  local pending=worldMode=="pending"
+  local amount=30000000
+  local original=state()
+  local opts=F.sb2()+S.SaveBlock2.optionsU16
+  F.w16(opts,F.r16(opts)|0x600)
+  for _,id in ipairs({0xA48,0xA49,0xA4A}) do flag(id,true) end
+  local gated=true
+  for _,missing in ipairs({0xA48,0xA49,0xA4A}) do
+    flag(missing,false)
+    gated=gated and openRegistrar() and B.await(B.unlocked,"A",1200)
+      and state().seed==original.seed
+    flag(missing,true)
+  end
+  if not F.check("each of the three League titles is mandatory at the original registrar",gated) then return end
+  advanceAndAnchorBank(0)
+  if pending then setBank(nil); fillBag(); setOwedCaps(2) end
+  local startBalance=0
+  if pending then startBalance=nil end
+  local oldBP=F.r16(F.sb2()+S.SaveBlock2.bp)
+  local oldCaps=bottleCaps()
+  if not F.check("a six-member level 100 team with a legendary can use the registrar",
+    setParty(100,332,6) and openRegistrar() and cupMenu()) then return end
+  if not F.check("declining before entry leaves the old state and both balances intact",
+    enter(false,false) and state().seed==original.seed and disciplineMoney(startBalance)) then return end
+  if not F.check("signed draw shows 32 distinct entrant names and the five rounds",
+    enter(true,false) and state().status==1 and state().id==3 and state().catalog==0x104
+      and state().count==37 and tableView()) then return end
+  local signed=state()
+  local members=identity()
+  for round=1,5 do
+    if not F.check("actual scaled singles battle and win in world round "..round,
+      nextRound(true) and B.await(onTurn,"A",4700) and verifyParty(100) and win()
+        and state().wins==round and identity()==members
+        and disciplineMoney(round==5 and not pending and amount or startBalance)) then
+      F.shot("world-battle-diagnostic")
+      return
+    end
+    if round==2 then
+      if not F.check("Save/Continue resumes the exact world edition and its third round",
+        exit() and B.saveContinue() and state().wins==2 and state().seed==signed.seed
+          and identity()==members and openRegistrar() and cupMenu()) then return end
+      setResultClock()
+      F.check("mid-championship day change keeps the selected edition",
+        state().wins==2 and state().seed==signed.seed and state().day==signed.day)
+    end
+  end
+  local title=F.sb1()+S.SaveBlock1.flags+0xD73//8
+  if not F.check("fifth win sets the title and Battle Points and awards or preserves one Gold Cap",
+    F.r8(title)&(1<<(0xD73%8))~=0 and F.r16(F.sb2()+S.SaveBlock2.bp)==oldBP+1
+      and state().status==3 and (pending and owedCaps()==3 and bottleCaps()==0
+        or not pending and owedCaps()==0 and bottleCaps()==oldCaps+1)) then return end
+  F.shot("world-champion")
+
+  if pending then
+    if not F.check("closed account and full bag keep the money and old plus new Gold Caps owed",
+      state().pending==8 and worldClaim(0) and worldClaim(1)
+        and owedCaps()==3 and disciplineMoney(nil) and state().pending==8) then return end
+    if not F.check("Save/Continue preserves both kinds of pending prizes",
+      exit() and B.saveContinue() and state().pending==8 and owedCaps()==3
+        and disciplineMoney(nil) and openRegistrar() and cupMenu()) then return end
+    F.shot("pending-prizes")
+    finishPending(signed.seed, amount)
+  else
+    if not F.check("bank receives exactly 30 million without savings or double payment",
+      state().pending==0 and disciplineMoney(amount) and worldClaim(0) and disciplineMoney(amount)
+        and worldClaim(1) and bottleCaps()==oldCaps+1) then return end
+    if not F.check("next day draws a new edition and confirmed withdrawal consumes the attempt",
+      enter(true,false) and state().day>signed.day and state().seed~=signed.seed
+        and choose(2) and B.await(yesNo,"A",900) and selectNo() and cupMenu() and state().status==1
+        and choose(2) and B.await(yesNo,"A",900) and selectYes() and cupMenu() and state().status==2
+        and choose(0) and cupMenu() and disciplineMoney(amount)) then return end
+    if not (exit() and setParty(5,262,1)) then return end
+    advanceAndAnchorBank(amount)
+    if not F.check("a real defeat ends the edition, heals, and consumes that day's entry",
+      openRegistrar() and cupMenu() and enter(true,true) and B.await(onTurn,"A",4700) and lose()
+        and F.r8(S.gBattleOutcome)==2 and state().status==2 and state().wins==0 and disciplineMoney(amount)
+        and F.r16(mon(0,0)+S.Pokemon.hp)==F.r16(mon(0,0)+S.Pokemon.maxHP)
+        and choose(0) and cupMenu()) then return end
+    F.check("ordinary save keeps the bank credit and the defeated edition",
+      exit() and B.saveContinue() and state().status==2 and disciplineMoney(amount))
+  end
+end
+
 F.run(function()
-  if F.check("8.2 save boots through the Continue menu",F.boot(nil,true)) then run() end
+  if F.check("own v16 save boots through the Continue menu",F.boot(nil,true)) then
+    if name~="world" then run()
+    elseif worldMode=="natural" then runNaturalWorld()
+    elseif worldMode=="pending-retry" then
+      if F.check("own World save retains both pending prizes",
+        state().status==3 and state().wins==5 and state().pending==8 and owedCaps()==3
+          and disciplineMoney(nil) and openRegistrar() and cupMenu()) then
+        finishPending(state().seed, 30000000)
+      end
+    elseif worldMode=="recovery" then
+      F.check("recovered World final, empty account and all three owed caps from the same slot",
+        state().id==3 and state().wins==5 and state().status==3 and state().pending==8
+          and owedCaps()==3 and bottleCaps()==0 and disciplineMoney(nil))
+      F.check("recovered prizes can be consulted at the registrar and remain owed",
+        openRegistrar() and cupMenu() and worldClaim(0) and worldClaim(1)
+          and state().pending==8 and owedCaps()==3 and disciplineMoney(nil))
+    else runWorld() end
+  end
   F.finish()
 end)

@@ -1,3 +1,7 @@
+## 8.4 — Regresión y validación mundial
+
+Los recorridos del mostrador distinguen victorias aceleradas y combates sin ajustes de combate. Se comprueban las tres Ligas, los cruces, los premios, los slots y la reanudación de un Mundial guardado en la ROM anterior, además de las tres copas, el Domo y Battle Net. [Informe](PHASE8_4.md)
+
 ## 8.3 — pruebas dirigidas de copas regionales
 
 48/48 comprobaciones mGBA de Hoenn, Johto y Kanto y 31/31 de regresión de Domo y Battle Net. Los 38 equipos enlazados pasaron la auditoría. ABI 84/84, constantes 26/26, exclusión de Arceus 18/18, y los dos slots de cada partida tienen 14/14 sectores y checksum regional válido. [Resultados y reproducción](PHASE8_3.md#validación)

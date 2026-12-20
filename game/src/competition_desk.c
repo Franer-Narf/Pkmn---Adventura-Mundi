@@ -6,14 +6,14 @@
 #include "overworld.h"
 #include "pokemon.h"
 #include "random.h"
-#include "regional_tournament.h"
+#include "competition_desk.h"
 #include "regions.h"
 #include "script_pokemon_util.h"
 #include "string_util.h"
 
-#define REGIONAL_RESUME (COMPETITION_ENTRY_USED + 1)
+#define COMPETITION_DESK_RESUME (COMPETITION_ENTRY_USED + 1)
 
-struct RegionalCatalog
+struct CompetitionCatalog
 {
     const u16 *trainers;
     u16 version;
@@ -46,15 +46,34 @@ static const u16 sKantoTrainers[] =
     TRAINER_LEADER_ERIKA, TRAINER_LEADER_KOGA, TRAINER_LEADER_SABRINA, TRAINER_LEADER_BLAINE,
 };
 
-static const struct RegionalCatalog sCatalogs[] =
+// Koga, Bruno and Lance appear in two regional lists under distinct IDs.
+// Their variants share one world slot and the edition seed chooses its team.
+static const u16 sWorldAliases[][2] =
+{
+    {TRAINER_KOGA_2, TRAINER_LEADER_KOGA},
+    {TRAINER_BRUNO_2, TRAINER_ELITE_FOUR_BRUNO_2},
+    {TRAINER_LANCE_1, TRAINER_ELITE_FOUR_LANCE_2},
+};
+
+// These championship characters have full authored singles teams in gTrainers.
+// The old Dome continues to use its original pools for legacy saves.
+static const u16 sWorldSpecialTrainers[] = {TRAINER_RED_2, TRAINER_ROCKET_JESSIE_2};
+
+#define WORLD_CATALOG_COUNT (ARRAY_COUNT(sHoennTrainers) + ARRAY_COUNT(sJohtoTrainers) \
+                           + ARRAY_COUNT(sKantoTrainers) - ARRAY_COUNT(sWorldAliases) \
+                           + ARRAY_COUNT(sWorldSpecialTrainers))
+STATIC_ASSERT(WORLD_CATALOG_COUNT >= 31, WorldCatalogMustFillBracket);
+
+static const struct CompetitionCatalog sCatalogs[] =
 {
     [COMPETITION_HOENN] = {sHoennTrainers, 0x101, ARRAY_COUNT(sHoennTrainers), REGION_HOENN},
     [COMPETITION_JOHTO] = {sJohtoTrainers, 0x102, ARRAY_COUNT(sJohtoTrainers), REGION_JOHTO},
     [COMPETITION_KANTO] = {sKantoTrainers, 0x103, ARRAY_COUNT(sKantoTrainers), REGION_KANTO},
+    [COMPETITION_WORLD] = {NULL, 0x104, WORLD_CATALOG_COUNT, REGION_NONE},
 };
 
-static EWRAM_DATA struct CompetitionBattle sRegionalTicket = {0};
-static EWRAM_DATA bool8 sRegionalBattle = FALSE;
+static EWRAM_DATA struct CompetitionBattle sCompetitionTicket = {0};
+static EWRAM_DATA bool8 sCompetitionDeskBattle = FALSE;
 
 static enum CompetitionId GetDesk(void)
 {
@@ -64,11 +83,12 @@ static enum CompetitionId GetDesk(void)
     case MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F: return COMPETITION_HOENN;
     case MAP_JOHTO_INDIGO_PLATEAU_POKEMON_CENTER: return COMPETITION_JOHTO;
     case MAP_INDIGO_PLATEAU_POKEMON_CENTER_1F: return COMPETITION_KANTO;
+    case MAP_BATTLE_FRONTIER_BATTLE_DOME_LOBBY: return COMPETITION_WORLD;
     default: return COMPETITION_COUNT;
     }
 }
 
-static const struct RegionalCatalog *GetSavedCatalog(enum CompetitionId id)
+static const struct CompetitionCatalog *GetSavedCatalog(enum CompetitionId id)
 {
     const struct CompetitionSave *save = &gSaveBlock2Ptr->competition;
     if (id >= ARRAY_COUNT(sCatalogs) || save->status == COMPETITION_NONE
@@ -78,7 +98,53 @@ static const struct RegionalCatalog *GetSavedCatalog(enum CompetitionId id)
     return &sCatalogs[id];
 }
 
-const struct Trainer *GetRegionalCompetitionTrainer(u16 trainerId)
+// Catalogue 0x104: Hoenn in order, Johto in order, the non-alias Kanto
+// entrants in order, then the two championship guests.
+static u16 GetCatalogTrainer(const struct CompetitionCatalog *catalog, u32 index, u32 seed)
+{
+    if (catalog->trainers != NULL)
+        return catalog->trainers[index];
+    if (index < ARRAY_COUNT(sHoennTrainers))
+        return sHoennTrainers[index];
+    index -= ARRAY_COUNT(sHoennTrainers);
+    if (index < ARRAY_COUNT(sJohtoTrainers))
+    {
+        u16 trainer = sJohtoTrainers[index];
+        for (u32 i = 0; i < ARRAY_COUNT(sWorldAliases); i++)
+            if (trainer == sWorldAliases[i][0])
+                return sWorldAliases[i][(seed >> i) & 1];
+        return trainer;
+    }
+
+    index -= ARRAY_COUNT(sJohtoTrainers);
+    for (u32 i = 0; i < ARRAY_COUNT(sKantoTrainers); i++)
+    {
+        u16 trainer = sKantoTrainers[i];
+        if (trainer == TRAINER_LEADER_KOGA || trainer == TRAINER_ELITE_FOUR_BRUNO_2
+         || trainer == TRAINER_ELITE_FOUR_LANCE_2)
+            continue;
+        if (index-- == 0)
+            return trainer;
+    }
+    return sWorldSpecialTrainers[index];
+}
+
+static void BufferRoundCount(enum CompetitionId id)
+{
+    StringCopy(gStringVar3, id == COMPETITION_WORLD ? COMPOUND_STRING("5") : COMPOUND_STRING("3"));
+}
+
+u16 Special_CompetitionDeskIsWorld(void)
+{
+    return GetDesk() == COMPETITION_WORLD;
+}
+
+u16 Special_CompetitionDeskClaimCap(void)
+{
+    return GetDesk() == COMPETITION_WORLD && Competition_ClaimWorldCap();
+}
+
+const struct Trainer *GetCompetitionDeskTrainer(u16 trainerId)
 {
 #if TESTING
     return &gTrainers[DIFFICULTY_NORMAL][trainerId];
@@ -89,7 +155,7 @@ const struct Trainer *GetRegionalCompetitionTrainer(u16 trainerId)
 
 static bool32 IsEligibleTrainer(u16 trainerId)
 {
-    const struct Trainer *trainer = GetRegionalCompetitionTrainer(trainerId);
+    const struct Trainer *trainer = GetCompetitionDeskTrainer(trainerId);
     if (trainer->party == NULL || trainer->partySize == 0 || trainer->partySize > PARTY_SIZE
      || trainer->poolSize != 0 || trainer->overrideTrainer != 0
      || trainer->battleType != TRAINER_BATTLE_TYPE_SINGLES)
@@ -122,48 +188,49 @@ static bool32 HasBattleReadyPokemon(void)
     return FALSE;
 }
 
-u16 Special_RegionalTournamentEntry(void)
+u16 Special_CompetitionDeskEntry(void)
 {
     enum CompetitionId id = GetDesk();
     if (id >= ARRAY_COUNT(sCatalogs))
         return COMPETITION_ENTRY_INVALID;
-    if (!IsRegionChampion(sCatalogs[id].region))
+    if (id == COMPETITION_WORLD ? !IsNRegionChampion(3) : !IsRegionChampion(sCatalogs[id].region))
         return COMPETITION_ENTRY_LOCKED;
 
     enum CompetitionEntry entry = Competition_CanEnter(id);
     if (entry == COMPETITION_ENTRY_ACTIVE && GetSavedCatalog(id) != NULL)
-        return REGIONAL_RESUME;
+        return COMPETITION_DESK_RESUME;
     return entry;
 }
 
-u16 Special_RegionalTournamentStart(void)
+u16 Special_CompetitionDeskStart(void)
 {
     enum CompetitionId id = GetDesk();
     if (id >= ARRAY_COUNT(sCatalogs) || !HasBattleReadyPokemon())
         return FALSE;
 
-    const struct RegionalCatalog *catalog = &sCatalogs[id];
+    const struct CompetitionCatalog *catalog = &sCatalogs[id];
+    u32 seed = Random32();
     for (u32 i = 0; i < catalog->count; i++)
-        if (!IsEligibleTrainer(catalog->trainers[i]))
+        if (!IsEligibleTrainer(GetCatalogTrainer(catalog, i, seed)))
             return FALSE;
-    return Competition_Start(id, catalog->version, catalog->count, Random32()) == COMPETITION_ENTRY_OK;
+    return Competition_Start(id, catalog->version, catalog->count, seed) == COMPETITION_ENTRY_OK;
 }
 
-static const u8 *GetEntrantName(const struct RegionalCatalog *catalog, u16 index)
+static const u8 *GetEntrantName(const struct CompetitionCatalog *catalog, u16 index)
 {
     if (index == COMPETITION_PLAYER)
         return gSaveBlock2Ptr->playerName;
     if (index < catalog->count)
-        return GetRegionalCompetitionTrainer(catalog->trainers[index])->trainerName;
+        return GetCompetitionDeskTrainer(GetCatalogTrainer(catalog, index, gSaveBlock2Ptr->competition.seed))->trainerName;
     return COMPOUND_STRING("Pending");
 }
 
-u16 Special_RegionalTournamentBracket(void)
+u16 Special_CompetitionDeskBracket(void)
 {
-    const struct RegionalCatalog *catalog = GetSavedCatalog(GetDesk());
-    struct CompetitionMatch matches[4];
+    const struct CompetitionCatalog *catalog = GetSavedCatalog(GetDesk());
+    struct CompetitionMatch matches[COMPETITION_MAX_PARTICIPANTS / 2];
     u32 index = gSpecialVar_0x8007;
-    if (catalog == NULL || gSpecialVar_0x8006 >= 3
+    if (catalog == NULL || gSpecialVar_0x8006 >= (GetDesk() == COMPETITION_WORLD ? 5 : 3)
      || index >= Competition_GetRound(gSpecialVar_0x8006, matches))
         return FALSE;
 
@@ -173,25 +240,26 @@ u16 Special_RegionalTournamentBracket(void)
     return TRUE;
 }
 
-u16 Special_RegionalTournamentStatus(void)
+u16 Special_CompetitionDeskStatus(void)
 {
     if (GetSavedCatalog(GetDesk()) == NULL)
         return COMPETITION_NONE;
 
     ConvertIntToDecimalStringN(gStringVar1, gSaveBlock2Ptr->competition.wins + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    BufferRoundCount(GetDesk());
     return Competition_GetStatus();
 }
 
 static bool32 ResolveNextBattle(struct CompetitionBattle *battle, u16 *trainerId)
 {
-    const struct RegionalCatalog *catalog = GetSavedCatalog(GetDesk());
+    const struct CompetitionCatalog *catalog = GetSavedCatalog(GetDesk());
     if (catalog == NULL || !Competition_GetNextBattle(battle) || battle->opponent >= catalog->count)
         return FALSE;
-    *trainerId = catalog->trainers[battle->opponent];
+    *trainerId = GetCatalogTrainer(catalog, battle->opponent, gSaveBlock2Ptr->competition.seed);
     return TRUE;
 }
 
-u16 Special_RegionalTournamentNext(void)
+u16 Special_CompetitionDeskNext(void)
 {
     struct CompetitionBattle battle;
     u16 trainerId;
@@ -199,48 +267,55 @@ u16 Special_RegionalTournamentNext(void)
         return FALSE;
 
     ConvertIntToDecimalStringN(gStringVar1, battle.round + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
-    StringCopy(gStringVar2, GetRegionalCompetitionTrainer(trainerId)->trainerName);
+    StringCopy(gStringVar2, GetCompetitionDeskTrainer(trainerId)->trainerName);
+    BufferRoundCount(battle.competition);
     return TRUE;
 }
 
-bool32 IsRegionalCompetitionBattle(void)
+bool32 IsCompetitionDeskBattle(void)
 {
-    return sRegionalBattle;
+    return sCompetitionDeskBattle;
 }
 
-static void FinishRegionalMatch(void)
+static void FinishCompetitionDeskMatch(void)
 {
-    Competition_RecordResult(&sRegionalTicket, gBattleOutcome == B_OUTCOME_WON);
+    Competition_RecordResult(&sCompetitionTicket, gBattleOutcome == B_OUTCOME_WON);
     HealPlayerParty();
-    sRegionalBattle = FALSE;
+    sCompetitionDeskBattle = FALSE;
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-u16 Special_RegionalTournamentLaunch(void)
+u16 Special_CompetitionDeskLaunch(void)
 {
     u16 trainerId;
-    if (!HasBattleReadyPokemon() || !ResolveNextBattle(&sRegionalTicket, &trainerId)
+    if (!HasBattleReadyPokemon() || !ResolveNextBattle(&sCompetitionTicket, &trainerId)
      || !IsEligibleTrainer(trainerId))
         return FALSE;
 
-    sRegionalBattle = TRUE;
-    BattleSetup_StartRegionalCompetitionBattle(trainerId, FinishRegionalMatch);
+    sCompetitionDeskBattle = TRUE;
+    BattleSetup_StartCompetitionDeskBattle(trainerId, FinishCompetitionDeskMatch);
     return TRUE;
 }
 
-u16 Special_RegionalTournamentWithdraw(void)
+u16 Special_CompetitionDeskWithdraw(void)
 {
     struct CompetitionBattle battle;
     u16 trainerId;
     return ResolveNextBattle(&battle, &trainerId) && Competition_RecordResult(&battle, FALSE);
 }
 
-u16 Special_RegionalTournamentClaim(void)
+u16 Special_CompetitionDeskClaim(void)
 {
     return Competition_ClaimPrize(GetDesk());
 }
 
-u16 Special_RegionalTournamentPrizePending(void)
+u16 Special_CompetitionDeskPrizePending(void)
 {
     return Competition_HasPendingPrize(GetDesk());
+}
+
+void Special_CompetitionDeskPrizeAmount(void)
+{
+    StringCopy(gStringVar2, GetDesk() == COMPETITION_WORLD ? COMPOUND_STRING("30,000,000")
+                                                          : COMPOUND_STRING("10,000,000"));
 }

@@ -1,6 +1,10 @@
+## 8.4 — Campeonato mundial
+
+RF-32 queda integrado en el mostrador del Domo tras superar las tres Ligas. El campeonato diario usa un cuadro de 32, cinco rondas y cobro bancario íntegro de 30.000.000 ₽. Las partidas con el Mundial anterior en curso conservan su reanudación. [Informe](PHASE8_4.md)
+
 ## 8.3 — copas de Hoenn, Johto y Kanto
 
-RF-31 queda implementado en los terminales de las Ligas. Las copas individuales conservan progreso, equipo y premios pendientes. La integración mundial requiere autorización propia. [Informe](PHASE8_3.md)
+RF-31 queda implementado en los terminales de las Ligas. Las copas individuales conservan progreso, equipo y premios pendientes. La integración mundial se acredita posteriormente en 8.4. [Informe](PHASE8_3.md)
 
 ## 8.2 — motor común de competiciones
 

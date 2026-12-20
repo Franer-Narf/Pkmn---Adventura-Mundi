@@ -1,3 +1,7 @@
+## 8.4 — Recursos del campeonato mundial
+
+El catálogo mundial reutiliza las referencias a equipos existentes y las plantillas de Rojo y Jessie. El registro persistente de 24 B y los recursos gráficos existentes cubren las 32 plazas. El informe compara los artefactos enlazados con 8.3. [Informe](PHASE8_4.md)
+
 ## 8.3 — recursos de las copas regionales
 
 Frente a 8.2 se añaden 4.304 B de ROM y 20 B de EWRAM. IWRAM y guardado se mantienen. El margen de SaveBlock2 sigue en 44 B. [Informe](PHASE8_3.md)

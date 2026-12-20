@@ -63,6 +63,7 @@ PROBED = {
     'PC_ITEMS_COUNT':      ('PC_ITEMS_COUNT', 150),
     'BAG_KEYITEMS_COUNT':  ('BAG_KEYITEMS_COUNT', 99),
     'SB1.flags':           ('offsetof(struct SaveBlock1, flags)', 5524),
+    'SB1.vars':            ('offsetof(struct SaveBlock1, vars)', 6042),
     'SB1.secretBases':     ('offsetof(struct SaveBlock1, secretBases)', 7836),
     'SB1.playerRoomDecorations': ('offsetof(struct SaveBlock1, playerRoomDecorations)', 11036),
     'SB1.decorationDesks': ('offsetof(struct SaveBlock1, decorationDesks)', 11060),

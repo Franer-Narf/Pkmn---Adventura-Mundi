@@ -1,6 +1,10 @@
+## 8.4 — RF-32, V32-12, O-06, V32-P04 y D-12
+
+El Mundial diario se acredita con 32 participantes, cinco rondas y 37 personajes elegibles por edición. Los equipos completos se cargan al combatir. Se conserva el derecho al premio íntegro hasta el abono y la reanudación del Mundial anterior. [Informe](PHASE8_4.md)
+
 ## 8.3 — RF-31, V32-12, O-06, V32-P04 y D-12
 
-La integración regional usa tres terminales existentes y 38 equipos completos acreditados. El cuadro de ocho plazas, los combates, el intento diario y el premio persistente llegan a las rutas jugables de cada región. RF-32 conserva como pendiente la integración mundial. [Informe](PHASE8_3.md)
+La integración regional usa tres terminales existentes y 38 equipos completos acreditados. El cuadro de ocho plazas, los combates, el intento diario y el premio persistente llegan a las rutas jugables de cada región. RF-32 se acredita posteriormente en 8.4. [Informe](PHASE8_3.md)
 
 ## 8.2 — RF-31, RF-32, V32-12, O-06, V32-P04 y D-12
 
@@ -572,7 +576,7 @@ Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `
 | RF-29 | Estaciones del año de siete días reales. | [WEATHER_AND_SEASONS.md](historico/v3.1/WEATHER_AND_SEASONS.md) | Sin auditar |
 | RF-30 | Clima dinámico con efectos ambientales, de combate, cultivo y comportamiento. | [WEATHER_AND_SEASONS.md](historico/v3.1/WEATHER_AND_SEASONS.md) | Sin auditar |
 | RF-31 | Torneos regionales diarios. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Integración jugable acreditada en 8.3. |
-| RF-32 | Campeonato mundial diario. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Motor validado en 8.2. Integración jugable pendiente. |
+| RF-32 | Campeonato mundial diario. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Motor validado en 8.2 e integración jugable acreditada en 8.4. |
 | RF-33 | MT reutilizables. | [REUSABLE_TMS.md](historico/v3.1/REUSABLE_TMS.md) | Sin auditar |
 | RF-34 | Acceso remoto al PC mediante un objeto especial. | [REMOTE_PC.md](historico/v3.1/REMOTE_PC.md) | Sin auditar |
 | RF-35 | Personalización de ropa, pelo y accesorios. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
@@ -624,8 +628,8 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-28 | RF-28.a reloj y paletas/eventos; RF-28.b cultivos/acompañantes; RF-28.c historia y fallo RTC | P | `src/rtc.c`, `src/clock.c`, `include/config/overworld.h:93-98`; `FEATURES.md:241-252` declara día/noche | RTC falso desactivado; fallback no probado. |
 | RF-29 | RF-29.a cuatro estaciones de 7 días reales y ciclo 28; RF-29.b coherencia regional/efectos; RF-29.c sin cambiar encuentros/evolución/accesos; RF-29.d fecha de referencia | M+D | `src/rtc.c`, `src/field_weather.c`; no controlador estacional localizado | D-09; persistencia, calendario, retrocesos y paletas. |
 | RF-30 | RF-30.a región/mapa/estación/tiempo; RF-30.b apariencia, combate, cultivos y conducta; RF-30.c interiores, scripts/eventos; RF-30.d sin alterar especies ni probabilidades | P | `src/field_weather.c`, `src/coord_event_weather.c`, `src/battle_main.c` | Clima de base no demuestra ciclo dinámico ni integraciones. Probar transiciones y combates. |
-| RF-31 | RF-31.a torneo diario en cada región; RF-31.b participantes/equipos/dificultad; RF-31.c recompensas y registro temporal | Acreditado en 8.3 | `src/competition.c`, `src/regional_tournament.c` y terminales de Liga | [Informe y pruebas](PHASE8_3.md) |
-| RF-32 | RF-32.a conservar/ampliar mundial; RF-32.b edición diaria y días posteriores; RF-32.c variantes/nivel 100/clasificación; RF-32.d recompensas seguras | P+D | `FEATURES.md:203-208` describe bracket fijo de 15; `src/battle_dome.c` | D-12; formato fijo no acredita renovación diaria. |
+| RF-31 | RF-31.a torneo diario en cada región; RF-31.b participantes/equipos/dificultad; RF-31.c recompensas y registro temporal | Acreditado en 8.3 | `src/competition.c`, `src/competition_desk.c` y terminales de Liga | [Informe y pruebas](PHASE8_3.md) |
+| RF-32 | RF-32.a conservar/ampliar mundial; RF-32.b edición diaria y días posteriores; RF-32.c variantes/nivel 100/clasificación; RF-32.d recompensas seguras | Acreditado en 8.4 | `src/competition.c`, `src/competition_desk.c` y mostrador del Domo | [Informe y pruebas](PHASE8_4.md) |
 | RF-33 | RF-33.a uso ilimitado y persistencia, RF-33.b compatibilidad, RF-33.c propiedad única y economía | V | `src/item.c`, `src/swsh_item_menu.c`, `src/shop.c` y guiones de obtención | Validación dirigida de 4.4. Ver tabla de evidencias y límites al comienzo de este documento. |
 | RF-34 | RF-34.a objeto y desbloqueo; RF-34.b depositar/retirar/organizar; RF-34.c contextos seguros y Pokémon utilizable; RF-34.d liberar asignaciones | M+D | `src/pokemon_storage_system.c`, `src/swsh_party_menu.c`; no objeto remoto específico acreditado | D-11; depende RF-24/27/37. Probar no duplicación y escenas. |
 | RF-35 | RF-35.a ampliar estilos/colores; RF-35.b ropa/pelo/accesorios y sprites de desarrollo; RF-35.c persistencia/animaciones; RF-35.d alternativa precompilada si capas no caben | P+D | `src/player_outfit.c`, `src/data/player_outfits/` cubren estilos/colores, no acreditan pelo/accesorios | D-10 condicional; medir VRAM/ROM antes de elegir diseño gráfico. |

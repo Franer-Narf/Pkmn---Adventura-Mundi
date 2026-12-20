@@ -1,5 +1,5 @@
 #include "global.h"
-#include "regional_tournament.h"
+#include "competition_desk.h"
 #include "battle.h"
 #include "load_save.h"
 #include "battle_setup.h"
@@ -581,7 +581,7 @@ static void DoTrainerBattle(void)
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
 }
 
-void BattleSetup_StartRegionalCompetitionBattle(u16 trainerId, void (*onEnd)(void))
+void BattleSetup_StartCompetitionDeskBattle(u16 trainerId, void (*onEnd)(void))
 {
     InitTrainerBattleParameter();
     TRAINER_BATTLE_PARAM.mode = TRAINER_BATTLE_SINGLE;
