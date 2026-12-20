@@ -587,6 +587,24 @@ struct RankingHall2P
     //u8 padding;
 };
 
+// Only the latest bracket is stored. Its opponents and NPC results are replayed from seed.
+struct CompetitionSave
+{
+    u32 dayLow;
+    u32 dayHigh;
+    u32 seed;
+    u16 catalogId;
+    u16 catalogCount;
+    u8 attemptedMask;
+    u8 pendingPrizeMask;
+    u8 competition;
+    u8 wins;
+    u8 status;
+    u8 worldStreak;
+    u8 extraWorldCaps;
+    u8 reserved;
+};
+
 struct SaveBlock2
 {
     /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
@@ -663,11 +681,16 @@ struct SaveBlock2
     u32 bankAccount;
     // Day + 1 in two words to preserve the preceding offsets. Zero is uninitialized.
     struct { u32 low; u32 high; } bankInterestDay;
-}; // sizeof=0xF3C
+    // Previous writers clear the unused sector tail. Zero is an empty record.
+    struct CompetitionSave competition;
+}; // sizeof=0xF54
 
-STATIC_ASSERT(sizeof(struct SaveBlock2) == 0xF3C, SaveBlock2AdventuraSize);
+STATIC_ASSERT(sizeof(struct SaveBlock2) == 0xF54, SaveBlock2AdventuraSize);
 STATIC_ASSERT(offsetof(struct SaveBlock2, bankAccount) == 0xF30, SaveBlock2BankAccountOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock2, bankInterestDay) == 0xF34, SaveBlock2BankInterestOffset);
+
+STATIC_ASSERT(sizeof(struct CompetitionSave) == 24, CompetitionSaveSize);
+STATIC_ASSERT(offsetof(struct SaveBlock2, competition) == 0xF3C, CompetitionSaveOffset);
 
 extern struct SaveBlock2 *gSaveBlock2Ptr;
 

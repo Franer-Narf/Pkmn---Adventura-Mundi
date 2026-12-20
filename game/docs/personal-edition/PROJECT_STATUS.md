@@ -1,3 +1,7 @@
+## 8.2 — motor común de competiciones
+
+Motor validado para los cuadros de ocho y 32 participantes. Las inscripciones, el cuadro activo y los premios íntegros sobreviven a Guardar y Continuar. La integración con los mostradores, los catálogos y los combates jugables queda pendiente. [Informe](PHASE8_2.md)
+
 ## 8.1 — Battle Net procedural estable
 
 162/162 comprobaciones en mGBA y 54/54 combinaciones de tipo y tamaño verificadas. Las 22 plantillas nuevas reutilizan sets del Frente Batalla. El filtro afecta solo a oponentes procedurales y excluye equipos con legendarios o singulares. 8.2 requiere autorización. [Informe](PHASE8_1.md)

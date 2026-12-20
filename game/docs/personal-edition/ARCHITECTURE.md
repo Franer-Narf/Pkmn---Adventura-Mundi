@@ -1,3 +1,7 @@
+## 8.2 — cuadro reproducible y cobro persistente
+
+`competition.c` reconstruye el cuadro desde la semilla y el progreso del jugador. El puente de scripts guarda temporalmente el ticket del siguiente combate. El registro persistente comparte sector con el banco. Los equipos se resolverán en la integración jugable por catálogo e índice de adversario. El Domo convencional sigue usando su propio cuadro y comparte la tabla de PB y el registro de Chapas pendientes. [Informe](PHASE8_2.md)
+
 ## 8.1 — equipos completos de Battle Net
 
 El selector reúne candidatos completos de campaña, Ases del Frente Batalla, Máximo y plantillas por referencia. Valida el tipo, tamaño y especies antes de elegir. El equipo materializado y la identidad temporal pertenecen al combate. El jugador, los líderes y el guardado conservan sus rutas. [Fuentes y reglas](PHASE8_1.md)

@@ -37,7 +37,7 @@ SAVE_FORMAT_LAYOUT_MIN = 16
 # value here without its expression; an unprobeable entry is an unverifiable one.
 PROBED = {
     'SB1_SIZE':            ('sizeof(struct SaveBlock1)', 14752),
-    'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3900),
+    'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3924),
     'SB3_SIZE':            ('sizeof(struct SaveBlock3)', 1408),
     'PK_SIZE':             ('sizeof(struct PokemonStorage)', 34144),
     'BoxPokemon.size':     ('sizeof(struct BoxPokemon)', 80),
@@ -92,6 +92,8 @@ PROBED = {
     'SB2.bankAccount':      ('offsetof(struct SaveBlock2, bankAccount)', 3888),
     'SB2.bankAccountSize':  ('sizeof(((struct SaveBlock2 *)0)->bankAccount)', 4),
     'SB2.bankInterestDay':  ('offsetof(struct SaveBlock2, bankInterestDay)', 0xF34),
+    'SB2.competition':      ('offsetof(struct SaveBlock2, competition)', 0xF3C),
+    'SB2.competitionSize':  ('sizeof(struct CompetitionSave)', 24),
     'SB2.bankInterestSize': ('sizeof(((struct SaveBlock2 *)0)->bankInterestDay)', 8),
     'MAX_BANK_BALANCE':     ('MAX_BANK_BALANCE', 999999999),
     'BANK_ACCOUNT_OPEN_BIT': ('BANK_ACCOUNT_OPEN_BIT', 1 << 31),

@@ -712,3 +712,11 @@ gSpecials::
 	def_special RefreshHarvestMarkers
 	def_special IlexForest_SetFarfetchdTracks
 	def_special IlexForest_DrawFarfetchdTracks
+
+	def_special Special_CompetitionCanEnter
+	def_special Special_CompetitionStart
+	def_special Special_CompetitionNextBattle
+	def_special Special_CompetitionReadMatch
+	def_special Special_CompetitionRecordResult
+	def_special Special_CompetitionClaimPrize
+	def_special Special_CompetitionClaimWorldCap

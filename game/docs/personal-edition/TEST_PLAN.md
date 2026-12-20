@@ -1,3 +1,7 @@
+## 8.2 — motor, persistencia y regresiones dirigidas
+
+7/7 pruebas C del motor y 11/11 del banco. En mGBA se verificaron 16/16 comprobaciones del motor, 2/2 de recuperación, 23/23 del Domo convencional y 8/8 de Battle Net. ABI 84/84, constantes 26/26, Arceus 18/18 y ambos slots con 14/14 sectores. [Resultados y reproducción](PHASE8_2.md#validación)
+
 ## 8.1 — validación de Battle Net
 
 162/162 aserciones en mGBA y 54/54 pares de tipo y tamaño en datos enlazados. Se ejercitan los tipos que faltaban, racha, nivel 100, derrotas y premios, y se verifica la conservación de Nivel 50, Little Cup y los viajes. [Matriz de resultados](PHASE8_1.md#validación)
@@ -479,7 +483,7 @@ Para fases de implementación, comprobar:
 - Banco virtual global desde PC sin oficinas: apertura, 25 % ahorro, depósito/retirada, límites, 2 % compuesto diario, redondeo y RTC según decisiones; protección contra overflow, doble abono y pérdida de premios; pagos directos.
 - Editor IV/EV gratuito e ilimitado, límites reales, recalcular sin alterar otros datos; guardería y huevos ordinarios; PC remoto por menú tras Liga Hoenn, sin objeto especial, y MT reutilizables.
 - Día/noche, clima fijo y aleatorio, 60/15/15/10 de día y 70/0/20/10 de noche, estabilidad al cargar, combate climático; interiores/scripts protegidos, no estaciones ni cambios de hábitat.
-- Battle Net indefinido y legal, equipos completos existentes, semillas reproducibles, equipos nivel 100; torneos regionales 8 y mundial 32, desbloqueos, 10.000.000 ₽ regional y 20.000.000 ₽ mundial, depósito íntegro y límites diarios sin doble pago; cuadro de nombres y resultados NPC aleatorios reproducibles, cargar equipos solo para combates del jugador.
+- Battle Net indefinido y legal, equipos completos existentes, semillas reproducibles, equipos nivel 100; torneos regionales 8 y mundial 32, desbloqueos, 10.000.000 ₽ regional y 30.000.000 ₽ mundial, depósito íntegro y límites diarios sin doble pago; cuadro de nombres y resultados NPC aleatorios reproducibles, cargar equipos solo para combates del jugador.
 - Pokédex original, colección en solitario, recuperación de legendarios, traducción integral, ausencia de Arceus, regresiones de campañas, memoria ROM/EWRAM/IWRAM y picos dinámicos de heap/pila/VRAM/OAM, capacidad y guardado de partidas nuevas y versiones propias cuando sea viable; no exigir migración desde Pokémon World.
 
 Probar avances/retrocesos y ausencia de RTC, guardar/cargar, integridad de partidas, ausencia de duplicación de dinero, Pokémon, huevos, objetos o propiedades. Nunca usar guardados del usuario en pruebas destructivas.

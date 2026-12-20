@@ -49,7 +49,7 @@ static void WriteValidSlot1WithOddCounter(void)
 
 // Pin the save ABI. SavePatch also reads these constants for its sector checks.
 #define T_SAVEBLOCK1_SIZE 14752
-#define T_SAVEBLOCK2_SIZE 3900
+#define T_SAVEBLOCK2_SIZE 3924
 #define T_SAVEBLOCK3_SIZE 1408
 #define T_POKEMONSTORAGE_SIZE 34144
 

@@ -1,3 +1,7 @@
+## 8.2 — compilación del motor eliminatorio
+
+Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.187.688 B, EWRAM de 239.532 B e IWRAM de 28.228 B. [Recursos y hashes](PHASE8_2.md#recursos-y-hashes)
+
 ## 8.1 — Battle Net procedural
 
 Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.185.560 B, EWRAM de 239.492 B e IWRAM de 28.228 B. [Hashes y comandos](PHASE8_1.md#recursos)

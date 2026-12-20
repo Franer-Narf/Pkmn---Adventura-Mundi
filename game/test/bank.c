@@ -180,7 +180,7 @@ TEST("Championship prizes stay pending until the entire award fits after interes
     enum BankChampionship championship;
     u32 prize, balance;
     PARAMETRIZE { championship = BANK_CHAMPIONSHIP_REGIONAL; prize = 10000000; }
-    PARAMETRIZE { championship = BANK_CHAMPIONSHIP_WORLD; prize = 20000000; }
+    PARAMETRIZE { championship = BANK_CHAMPIONSHIP_WORLD; prize = 30000000; }
 
     ClearSav2();
     SetMoney(&gSaveBlock1Ptr->money, 123);

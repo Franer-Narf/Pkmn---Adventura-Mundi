@@ -1,3 +1,7 @@
+## 8.2 — motor común de competiciones eliminatorias
+
+Añade cuadros de ocho y 32 participantes, intentos diarios independientes, reanudación, resultados reproducibles y cobro íntegro al banco. Mantiene el título, las Chapas Doradas y los PB del mundial. [Informe](PHASE8_2.md)
+
 ## 8.1 — rivales de Battle Net
 
 Se eligen equipos completos en los simuladores. Se cubren todos los tipos y tamaños de equipo previstos y los rivales procedurales excluyen legendarios y singulares. [Informe de cierre](PHASE8_1.md)
