@@ -1,3 +1,7 @@
+## 8.4 — Guardado del campeonato mundial
+
+El Mundial usa los 24 B de competición de 8.2 en 0xF3C. El catálogo 0x104 mantiene un orden fijo. Se conservan v16/AMND, offsets, checksums y el estado independiente del antiguo campeonato del Domo, incluidos sus derechos a Chapas Doradas. [Informe](PHASE8_4.md)
+
 ## 8.3 — persistencia de las copas
 
 Las tres copas reutilizan los 24 B de 8.2 en 0xF3C–0xF53. Se fijan las versiones de catálogo 0x101–0x103. Se conservan v16/AMND, offsets, tamaño físico y alternancia de ambos slots. Una ROM 8.2 entiende el estado persistente, pero sus mapas carecen del terminal que lo gestiona. [Informe](PHASE8_3.md)

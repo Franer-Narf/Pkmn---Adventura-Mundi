@@ -1,5 +1,5 @@
 #include "global.h"
-#include "regional_tournament.h"
+#include "competition_desk.h"
 #include "data.h"
 #include "event_data.h"
 #include "script.h"
@@ -43,8 +43,8 @@ enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)
 
 const struct Trainer *GetTrainerRoster(u16 trainerId)
 {
-    if (IsRegionalCompetitionBattle())
-        return GetRegionalCompetitionTrainer(trainerId);
+    if (IsCompetitionDeskBattle())
+        return GetCompetitionDeskTrainer(trainerId);
 #if TESTING
     enum DifficultyLevel variant = GetCurrentDifficultyLevel();
     if (gTrainers[variant][trainerId].party != NULL)

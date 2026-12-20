@@ -1,3 +1,7 @@
+## 8.4 — Mostrador y catálogo mundial
+
+El mostrador usa `competition_desk.c` y el motor de 8.2. El catálogo estable 0x104 referencia los catálogos regionales y los equipos de Rojo y Jessie. Los callbacks y la reanudación del Domo anterior siguen usando su propio estado. [Informe](PHASE8_4.md)
+
 ## 8.3 — entrada regional y combate
 
 Los terminales de Liga conectan los catálogos de Hoenn, Johto y Kanto con el motor 8.2. El combate individual usa temporalmente el equipo base del rival, con el escalado normal. Al volver al terminal se liquida el resultado del ticket y se cura el equipo. El cuadro, los intentos y los premios siguen en los mismos 24 B de SaveBlock2. [Informe](PHASE8_3.md)

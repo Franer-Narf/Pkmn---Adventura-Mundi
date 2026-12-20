@@ -1,3 +1,7 @@
+## 8.4 — Campeonato mundial
+
+Integra el cuadro diario de 32 en el mostrador del Domo, con cinco rondas, reanudación y abono bancario de 30.000.000 ₽. Conserva los premios secundarios y permite terminar campeonatos del Domo guardados en versiones anteriores. [Informe](PHASE8_4.md)
+
 ## 8.3 — copas regionales
 
 Añade inscripción, reanudación, cuadro textual, abandono y premios en los terminales de las tres Ligas. Tres victorias individuales conceden 10.000.000 ₽ íntegros al banco. [Informe](PHASE8_3.md)

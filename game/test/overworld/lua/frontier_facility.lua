@@ -197,8 +197,11 @@ local function runCase(c, base)
     local opt = F.r16(F.sb2() + S.SaveBlock2.optionsU16)
     F.w16(F.sb2() + S.SaveBlock2.optionsU16, (opt & ~7) | 3)
   end
-  assert(F.warpTo(0, 2, 6, fac.digits[1], fac.digits[2], fac.digits[3], 0, 0, 0, FRONTIER, fac.map, tag), "lobby warp failed")
-  F.idle(60)
+  if not c.worldResume then
+    assert(F.warpTo(0, 2, 6, fac.digits[1], fac.digits[2], fac.digits[3], 0, 0, 0, FRONTIER, fac.map, tag), "lobby warp failed")
+    F.idle(60)
+  end
+
   local original
   if c.checkTitles then original = title.equip(F, S, S.gParties) end
   local party0 = partyBytes()
@@ -206,16 +209,42 @@ local function runCase(c, base)
   F.L(string.format("  %s: followerSlot=%d follower gfx=%s", tag, F.r8(F.sb2() + S.SaveBlock2.followerSlot),
     follower0 and string.format("%04X", follower0.gfx) or "none"))
   local bp0 = F.r16(F.sb2() + BP)
-  if not F.check(tag .. ": walked to the attendant", F.route(fac.walk, tag), where()) then return end
-  F.face("Up"); F.press("A", 2); F.idle(30)
-  -- Open Level is the level menu's second row; its streaks follow the Lv. 50 ones (u16 [mode][level]).
   local lvl = c.open and 1 or 0
-  local took = menu(0, tag .. "_challenge") and menu(lvl, tag .. "_level")
-  if took and fac.pick > 0 then took = pickMons(fac.pick) end
-  took = took and menu(0, tag .. "_save")
-  if not F.check(tag .. ": took the challenge", took) then return end
+  local function worldMode() return F.sb1() + S.SaveBlock1.vars + (0x40F7 - 0x4000) * 2 end
+  local function worldCap() return F.sb1() + S.SaveBlock1.vars + (0x40E5 - 0x4000) * 2 end
+  local function countGoldCaps()
+    local pocket, size = F.r32(S.gBagPockets), F.r16(S.gBagPockets + 4) & 0x3FF
+    local key = F.r32(F.sb2() + S.SaveBlock2.encryptionKey) & 0xFFFF
+    local count = 0
+    for i = 0, size - 1 do
+      if F.r16(pocket + 4*i) == 134 then count = count + (F.r16(pocket + 4*i + 2) ~ key) end
+    end
+    return count
+  end
+  local beforeCaps = c.worldResume and countGoldCaps()
+  local previousBank = F.r32(F.sb2() + S.SaveBlock2.bankAccount)
+  if c.worldResume then
+    if not F.check(tag .. ": previous ROM left a paused World Dome and one owed Cap",
+      F.grp()==FRONTIER and F.mapn()==fac.map and F.r8(F.sb2()+STATUS)==CHALLENGE_STATUS_PAUSED
+        and F.r16(worldMode())==1 and F.r16(worldCap())==1) then return end
+  else
+    if not F.check(tag .. ": walked to the attendant", F.route(fac.walk, tag), where()) then return end
+    F.face("Up"); F.press("A", 2); F.idle(30)
+    -- Open Level is the level menu's second row; its streaks follow the Lv. 50 ones (u16 [mode][level]).
+    local took = menu(0, tag .. "_challenge") and menu(lvl, tag .. "_level")
+    if took and fac.pick > 0 then took = pickMons(fac.pick) end
+    if took and c.worldExport then
+      -- Run on the 8.3 ROM. Use its actual party selection, bracket, battle,
+      -- Rest and save, setting the legacy registrar's mode before dome_init.
+      F.w16(worldMode(), 1)
+      F.w16(worldCap(), 1)
+    end
+    took = took and menu(0, tag .. "_save")
+    if not F.check(tag .. ": took the challenge", took) then return end
+  end
 
-  local battles, inB, rented, swapped, resumed, ended, resetDone = 0, false, nil, nil, false, false, false
+  local battles, inB, rented, swapped, resumed, ended, resetDone = c.worldResume and 1 or 0,
+    false, nil, nil, c.worldResume or false, false, false
   local retired, wins = false, 0
   local partyKey = F.forcedSwitchKeys()
   local judging, judged, judgeLost, judgeDrew, judgeShots, judgedIn, afterJudge = false, 0, 0, 0, 0, {}, nil
@@ -298,6 +327,11 @@ local function runCase(c, base)
       F.shot(tag .. "_title")
       local booted = F.boot(nil, true)
       local status = F.r8(F.sb2() + STATUS)
+      if c.worldExport then
+        F.check(tag .. ": received an ordinary save at the paused World Dome",
+          booted and status==CHALLENGE_STATUS_PAUSED and F.r16(worldMode())==1 and F.r16(worldCap())==1)
+        return
+      end
       F.L(string.format("  %s: continued at %s status=%d party=%d", tag, where(), status, F.r8(S.gPartiesCount)))
       if c.mode == "rest" then
         resumed = true
@@ -393,6 +427,16 @@ local function runCase(c, base)
     F.check(tag .. ": the unsaved run ended the streak", streak == 0, "streak=" .. streak)
     F.check(tag .. ": no Battle Points for the unsaved run", bp == bp0, string.format("%d -> %d", bp0, bp))
   end
+  if c.worldResume then
+    local title = F.sb1()+S.SaveBlock1.flags+0xD73//8
+    local competition = F.sb2()+S.SaveBlock2.competition
+    F.check(tag .. ": legacy victory awards the title and delivers the two owed Caps",
+      F.r8(title)&(1<<(0xD73%8))~=0 and F.r16(worldCap())==0 and F.r16(worldMode())==0
+        and countGoldCaps() == beforeCaps + 2)
+    F.check(tag .. ": legacy victory does not create an 8.4 entry or bank payment",
+      F.r8(competition+20)==0 and F.r8(competition+17)==0
+        and F.r32(F.sb2()+S.SaveBlock2.bankAccount)==previousBank)
+  end
   F.step("Down"); F.idle(20); F.step("Down"); F.idle(60)
   local fol = follower()
   F.check(tag .. ": the follower walks behind the player again", fol ~= nil and fol.visible and follower0 ~= nil
@@ -404,13 +448,17 @@ local function runCase(c, base)
 end
 
 F.run(function()
-  assert(F.boot(), "Game did not boot")
-  -- New games now include the special starter egg. Use exactly the four
-  -- fixture entrants so party selection cannot start on an ineligible egg.
-  for i = 0, 6 * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
-  F.w8(S.gPartiesCount, 0)
-  giveMon(6, { 53, 89, 0, 0 }); giveMon(9, { 57, 58, 0, 0 }); giveMon(3, { 202, 89, 0, 0 }); giveMon(25, { 85, 0, 0, 0 })
-  F.check("four Pokemon in the party", F.r8(S.gPartiesCount) == 4, "n=" .. F.r8(S.gPartiesCount))
+  if CASES[1].worldResume then
+    assert(F.boot(nil,true), "Paused World Dome save failed to boot")
+  else
+    assert(F.boot(), "Game did not boot")
+    -- New games now include the special starter egg. Use exactly the four
+    -- fixture entrants so party selection cannot start on an ineligible egg.
+    for i = 0, 6 * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
+    F.w8(S.gPartiesCount, 0)
+    giveMon(6, { 53, 89, 0, 0 }); giveMon(9, { 57, 58, 0, 0 }); giveMon(3, { 202, 89, 0, 0 }); giveMon(25, { 85, 0, 0, 0 })
+    F.check("four Pokemon in the party", F.r8(S.gPartiesCount) == 4, "n=" .. F.r8(S.gPartiesCount))
+  end
   if frameType ~= 0 then
     local options = F.sb2() + S.SaveBlock2.optionsU16
     F.w16(options, (F.r16(options) & ~(31 << 3)) | (frameType << 3))

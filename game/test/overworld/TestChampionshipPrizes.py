@@ -69,6 +69,8 @@ class Lobby:
             elif command == "setflag":
                 self.flags.add(args[0])
             elif command == "goto":
+                if args[0] == "RegionalTournament_EventScript_Open":
+                    return "CompetitionDesk"
                 pc = self.labels[args[0]]
             elif command == "goto_if_eq":
                 if self.value(args[0]) == self.value(args[1]):
@@ -148,26 +150,21 @@ class ChampionshipPrizes(unittest.TestCase):
         lobby.run("ClaimChampionshipPrizes")
         self.assertEqual((lobby.caps, lobby.vars[PENDING]), (3, 0))
 
-    def test_registrar_collects_without_another_win_or_eligibility(self):
+    def test_registrar_routes_new_entries_to_common_desk(self):
         lobby = Lobby(pending=2)
-        lobby.eligible = False
-        self.assertIsNone(lobby.run("Maniac"))
-        self.assertEqual((lobby.caps, lobby.vars[PENDING], lobby.streak_updates), (2, 0, 0))
+        self.assertEqual(lobby.run("Maniac"), "CompetitionDesk")
+        self.assertEqual((lobby.caps, lobby.vars[PENDING], lobby.vars[MODE]), (0, 2, 0))
 
-    def test_full_bag_still_allows_another_championship(self):
+    def test_full_bag_preserves_legacy_cap_claims(self):
         lobby = Lobby(room=0, pending=3)
-        self.assertEqual(lobby.run("Maniac"), "AttendantWelcome")
-        self.assertEqual((lobby.vars[PENDING], lobby.vars[MODE]), (3, 1))
+        lobby.run("ClaimChampionshipPrizes")
+        self.assertEqual((lobby.caps, lobby.vars[PENDING]), (0, 3))
 
-    def test_counter_capacity_prevents_overflow_and_collection_reopens_entry(self):
-        lobby = Lobby(room=0, pending=65535)
-        self.assertIsNone(lobby.run("Maniac"))
-        self.assertEqual((lobby.vars[PENDING], lobby.vars[MODE]), (65535, 0))
-        lobby.room = 1
-        self.assertEqual(lobby.run("Maniac"), "AttendantWelcome")
-        self.assertEqual((lobby.caps, lobby.vars[PENDING], lobby.vars[MODE]), (1, 65534, 1))
-        lobby.win()
-        self.assertEqual(lobby.vars[PENDING], 65535)
+    def test_full_legacy_ledger_can_be_collected_without_creating_a_run(self):
+        lobby = Lobby(room=1, pending=65535)
+        self.assertEqual(lobby.run("Maniac"), "CompetitionDesk")
+        lobby.run("ClaimChampionshipPrizes")
+        self.assertEqual((lobby.caps, lobby.vars[PENDING], lobby.vars[MODE]), (1, 65534, 0))
 
     def test_ordinary_dome_win_does_not_award_championship_prize(self):
         lobby = Lobby(pending=2)

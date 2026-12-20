@@ -1,3 +1,7 @@
+## 8.4 — Compilación del campeonato mundial
+
+Compilación incremental con `make modern -j8`. Los comandos, las mediciones y los SHA-256 reproducibles constan en el informe. [Informe](PHASE8_4.md)
+
 ## 8.3 — compilación de las copas regionales
 
 Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.191.992 B, EWRAM de 239.552 B e IWRAM de 28.228 B. [Informe](PHASE8_3.md)
