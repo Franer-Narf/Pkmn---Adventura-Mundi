@@ -1,3 +1,9 @@
+## Fase 9 — Retirada del PC remoto
+
+Por decisión expresa, se elimina el PC remoto para preservar la dificultad, la exploración y la inmersión. Se sustituye O-11, se cierra D-11 y se retira RF-34 conservando su identificador en la especificación histórica v3.3. La subtarea 9.3 queda eliminada y su número se conserva en el historial.
+
+Se mantienen los PC convencionales, el PC doméstico del chalet y sus servicios bancarios. Lanette vuelve a ofrecer consejos de almacenamiento tras entregar el muñeco Lotad. Las copias del Box Link que ya existan en una partida conservan su identificador y quedan inactivas, incluso si estaban registradas en un atajo. El cierre documental y técnico de esta decisión se registra junto con 9.1.
+
 ## 9.1 — Alcance del plantel y umbral internacional
 
 Se aplica O-12 al plantel existente y se documentan sus formas bajo P-01. V32-13 conserva la interfaz y el filtro de Arceus. Hoenn mantiene el listado de 214 y 107 capturas tras la Liga. El censo registra los huecos sin modificar los requisitos. [Censo y evidencias](PHASE9_1.md)
@@ -122,7 +128,7 @@ El banco es global y de acceso exclusivamente virtual desde los PC del juego. La
 
 Cada compra residencial cuesta 50.000.000 directamente del banco. Primero se habilita la isla al superar la Liga de Hoenn, sin requisito de Pokédex internacional. El chalet puede comprarse después de la isla y se construye al instante. Se conservan el interés del 2 % por día virtual, el ahorro configurable del 25 % y los premios de 10.000.000 y 20.000.000 como decisiones para sus subtareas.
 
-Para D-07 el reloj avanza solo con tiempo jugado, a razón de un día por 30 minutos. Quedan pendientes redondeo, instante de abono, tratamiento del máximo, reinicio y periodos prolongados. V32-P04 conserva la política de premios sin cuenta o sin capacidad por decidir. D-11 conserva el acceso bancario desde el futuro PC remoto como cuestión pendiente.
+Para D-07 el reloj avanza solo con tiempo jugado, a razón de un día por 30 minutos. Quedan pendientes redondeo, instante de abono, tratamiento del máximo, reinicio y periodos prolongados. V32-P04 conserva la política de premios sin cuenta o sin capacidad por decidir. La decisión posterior sobre D-11 retira el acceso remoto.
 
 ## Decisión aprobada para 5.7 — interacción natural con Pokémon
 
@@ -215,12 +221,12 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 3 huevo | D-01 resuelta (Seria); P-04 sustituida (eclosión original, huevo directo al equipo). | 3.2 Arceus y 3.3 consolidación completadas en alcance dirigido; Fase 3 cerrada; 4.1 autorizada posteriormente. |
 | 4 combate/EXP | D-03 resuelta en 4.5 según la decisión de Liga. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | 5.2 acredita las capacidades comunes y los sprites de bicicleta de Johto. 5.4 acredita el submenú y las 18 habilidades de campo. | 5.5 acredita las equivalencias de P-06 y el único permiso global, Vuelo. |
-| 6–7 propiedad/banco | D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
+| 6–7 propiedad/banco | D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
 | 8 postgame | D-12: copas regionales acreditadas en 8.3 y campeonato mundial en 8.4. | Validación conjunta acreditada en 8.5. |
-| 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
+| 9 colección/apariencia | D-11 cerrada por retirada del acceso remoto. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
 | 10 localización/estabilización | P-09: variante de español; P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
 
-D-02, D-05, D-08 y D-09 están cerradas o no aplican; P-02, P-07 y P-08 no reabren compatibilidad histórica, monturas ni residentes autónomos. P-11 es planificación y no autorización. Las resoluciones O-01–O-12 y V32 aprobadas conservan su autoridad; O-13 fue sustituida por la decisión posterior de 3.1.
+D-02, D-05, D-08 y D-09 están cerradas o no aplican; P-02, P-07 y P-08 no reabren compatibilidad histórica, monturas ni residentes autónomos. P-11 es planificación y no autorización. Las resoluciones aprobadas se aplican con sus sustituciones posteriores. O-11 queda sustituida por la retirada del PC remoto y O-13 por la decisión de 3.1.
 
 ## Decisión de guardado y cierre 1.1 — 3 de diciembre de 2026
 
@@ -258,7 +264,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | O-08 | Banco exclusivamente online desde PC, incluida apertura; conservar economía aprobada. |
 | O-09 | Habilidades de campo de v3.2 intactas; no recortar cobertura. |
 | O-10 | Exclusión jugable/narrativa de Arceus, conservar componentes internos necesarios. |
-| O-11 | PC remoto en menú principal tras Liga de Hoenn; sin objeto. |
+| O-11 | Sustituida por decisión expresa. El almacenamiento Pokémon se usa desde los PC físicos del juego, incluido el doméstico del chalet. Se retira el acceso remoto por menú o por objeto. |
 | O-12 | Solo tres regiones y plantel existente; no infraestructura específica para ampliaciones. |
 | O-13 | Resolución histórica sustituida en 3.1: huevo directo al equipo, naturaleza Seria y eclosión original. |
 
@@ -276,7 +282,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-08 | Cerrada por sustitución: editor IV/EV gratuito e instantáneo, sin entrenamiento temporal. |
 | D-09 | Cerrada por eliminación de estaciones. Paletas opcionales al final, no requisito. |
 | D-10 | Cerrada por seis apariencias; recursos concretos de Johto/compatibilidad a auditar. |
-| D-11 | Parcialmente resuelta por O-11: menú tras Liga Hoenn, sin objeto. Pendientes zonas especiales y acceso bancario remoto. |
+| D-11 | Cerrada por eliminación de la funcionalidad. RF-34 se retira y conserva su identificador histórico. El banco mantiene sus accesos existentes. |
 | D-12 | 8.2 acredita tamaño, clasificación, intento por día virtual, reanudación, liquidación bancaria y premios secundarios del mundial. 8.3 acredita las reglas de combate, los catálogos y la integración regional. 8.4 acredita la integración y el cobro mundial. 8.5 verifica la independencia de los cuatro intentos y premios. |
 
 ## Cuestiones P-01–P-11 y comprobaciones nuevas

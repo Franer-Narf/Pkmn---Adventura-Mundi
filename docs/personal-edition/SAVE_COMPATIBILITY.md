@@ -1,3 +1,7 @@
+## Fase 9 — Box Link retirado
+
+El ID de objeto 717 sigue reservado. Una partida que ya tenga el Box Link lo conserva en la mochila y puede conservar su asignación a un atajo. En la revisión actual ambos usos lo tratan como inactivo. Una ROM anterior que aún tenga el manejador original podría volver a permitir su uso. Se mantienen los campos, el formato y las reglas de guardado existentes. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
+
 ## 8.5 — Compatibilidad desde 7.9 y recuperación integrada
 
 La partida propia de 7.9 parte del registro de competición vacío. Ambos slots modernos conservaron 14/14 sectores y checksum regional. Una copia dañada recupera juntos cuatro derechos pendientes, los intentos, el cuadro y la cuenta cerrada. Los 44 B en 0xF54–0xF7F siguen libres. [Cierre y evidencias](PHASE8_CLOSE.md)

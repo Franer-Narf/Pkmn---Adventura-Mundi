@@ -13995,18 +13995,19 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_BerryPouch,
     },
 
+    // Keep the item ID for saves that already contain a Box Link.
     [ITEM_POKEMON_BOX_LINK] =
     {
         .name = ITEM_NAME("{PKMN} Box Link"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "This device grants\n"
-            "access to the {PKMN}\n"
-            "Storage System."),
+            "A retired storage\n"
+            "device. Use a PC to\n"
+            "access your Boxes."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
-        .fieldUseFunc = ItemUseOutOfBattle_PokemonBoxLink,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_PokemonBoxLink,
         .iconPalette = gItemIconPalette_PokemonBoxLink,
     },
