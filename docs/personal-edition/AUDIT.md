@@ -1,6 +1,6 @@
-## 8.1 — RF-16, V32-11 y O-01 en validación
+## 8.1 — RF-16, V32-11 y O-01 acreditados
 
-La ampliación acredita equipos completos de campaña y equipos fijos del Frente Batalla en las salas de nivel fijo. La cobertura de Dragón para Simulador por Tipo y Racha de Torre, y de Fantasma, Hielo, Dragón y Siniestro para Monotipo, requiere resolver la ausencia de equipos completos compatibles. [Auditoría de equipos](PHASE8_1.md)
+Las modalidades abiertas sortean equipos completos al tamaño y tipo que determinan sus reglas. Nivel 50 y Little Cup conservan sus listas. Las 22 plantillas nuevas cubren huecos documentados. Se conservan Simulación de líderes, recompensas y formatos originales. [Auditoría de equipos](PHASE8_1.md)
 
 ## 7.9 — auditoría integrada de RF-24, RF-25, RF-26, RF-27 y RF-37
 

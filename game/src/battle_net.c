@@ -21,6 +21,7 @@
 #include "constants/flags.h"
 #include "constants/opponents.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_frontier_mons.h"
 #include "constants/battle_frontier_trainers.h"
 #include "constants/moves.h"
 
@@ -470,15 +471,14 @@ static bool32 BnetIsLittleCup(u32 species, const u8 *preEvoMark)
     return BnetCanEvolve(species);
 }
 
-// Opponent pool filter. Iterating ids 1..SPECIES_DEOXYS keeps it to Gen 1-3 base
-// forms (base-form ids follow the National Dex through 386). IsSpeciesEnabled is
-// NOT Gen 1-3 proof on its own, but the id bound is.
-static bool32 BnetPoolAccept(u32 species, u32 mode, u32 type, const u8 *preEvoMark)
+static bool32 BnetSpeciesMatches(u32 species, u32 mode, u32 type, const u8 *preEvoMark)
 {
+    // Keep the original sim roster of Gen 1–3 base forms. Check the ID
+    // before consulting the species table, including for authored parties.
+    if (species == SPECIES_NONE || species > SPECIES_DEOXYS || !IsSpeciesEnabled(species))
+        return FALSE;
     const struct SpeciesInfo *info = &gSpeciesInfo[species];
 
-    if (!IsSpeciesEnabled(species))
-        return FALSE;
     if (info->isFrontierBanned || info->isRestrictedLegendary || info->isSubLegendary || info->isMythical)
         return FALSE;
     if (mode == BNET_MODE_LC && !BnetIsLittleCup(species, preEvoMark))
@@ -489,10 +489,20 @@ static bool32 BnetPoolAccept(u32 species, u32 mode, u32 type, const u8 *preEvoMa
     return TRUE;
 }
 
+struct BattleNetTemplate
+{
+    u16 trainerId;
+    u8 count;
+    u16 sets[4];
+};
+
+#include "data/battle_net_templates.h"
+
 struct BattleNetOpponent
 {
     const struct Trainer *trainer;
     const struct FrontierBrainMon *frontierParty;
+    const struct BattleNetTemplate *template;
 };
 
 static struct BattleNetOpponent sProceduralOpponent;
@@ -508,23 +518,24 @@ static const struct Trainer *BnetNormalTrainer(u32 id)
 #endif
 }
 
-static bool32 BnetRosterMatches(struct BattleNetOpponent opponent, u32 mode, u32 type, const u8 *preEvoMark)
+static bool32 BnetRosterMatches(struct BattleNetOpponent opponent, u32 mode, u32 type, u32 count, const u8 *preEvoMark)
 {
     const struct Trainer *trainer = opponent.trainer;
-    u32 count = opponent.frontierParty != NULL ? FRONTIER_PARTY_SIZE : trainer->partySize;
+    const struct BattleNetTemplate *template = opponent.template;
     u16 species[4];
 
-    if (mode == BNET_MODE_SCALING || mode == BNET_MODE_STREAK)
+    if (template != NULL)
     {
-        if (count < 2 || count > ARRAY_COUNT(species))
+        if (template->count != count)
             return FALSE;
     }
-    else if (count != 3)
-        return FALSE;
-
-    if (opponent.frontierParty == NULL
-     && (trainer->party == NULL || trainer->poolSize != 0 || trainer->overrideTrainer != 0
-         || trainer->battleType != TRAINER_BATTLE_TYPE_SINGLES))
+    else if (opponent.frontierParty != NULL)
+    {
+        if (count != FRONTIER_PARTY_SIZE)
+            return FALSE;
+    }
+    else if (trainer->partySize != count || trainer->party == NULL || trainer->poolSize != 0
+          || trainer->overrideTrainer != 0 || trainer->battleType != TRAINER_BATTLE_TYPE_SINGLES)
         return FALSE;
 
     for (u32 slot = 0; slot < count; slot++)
@@ -541,17 +552,26 @@ static bool32 BnetRosterMatches(struct BattleNetOpponent opponent, u32 mode, u32
         }
         else
         {
-            const struct TrainerMon *entry = &trainer->party[slot];
+            const struct TrainerMon *entry;
+            if (template != NULL)
+            {
+                if (template->sets[slot] >= NUM_FRONTIER_MONS)
+                    return FALSE;
+                entry = &gBattleFrontierMons[template->sets[slot]];
+            }
+            else
+            {
+                entry = &trainer->party[slot];
+                if (entry->lvl == 0 || entry->lvl > MAX_LEVEL)
+                    return FALSE;
+            }
             species[slot] = entry->species;
             item = entry->heldItem;
-            if (entry->lvl == 0 || entry->lvl > MAX_LEVEL)
-                return FALSE;
             for (u32 move = 0; move < MAX_MON_MOVES; move++)
                 if (entry->moves[move] >= MOVES_COUNT)
                     return FALSE;
         }
-        if (species[slot] == SPECIES_NONE || species[slot] > SPECIES_DEOXYS || item >= ITEMS_COUNT
-         || !BnetPoolAccept(species[slot], mode, type, preEvoMark))
+        if (item >= ITEMS_COUNT || !BnetSpeciesMatches(species[slot], mode, type, preEvoMark))
             return FALSE;
         for (u32 prior = 0; prior < slot; prior++)
             if (species[prior] == species[slot])
@@ -560,17 +580,16 @@ static bool32 BnetRosterMatches(struct BattleNetOpponent opponent, u32 mode, u32
     return TRUE;
 }
 
-static struct BattleNetOpponent BnetSelectOpponent(u32 mode, u32 type, const u8 *preEvoMark)
+static struct BattleNetOpponent BnetSelectOpponent(u32 mode, u32 type, u32 count, const u8 *preEvoMark)
 {
     struct BattleNetOpponent selected = {0};
     u32 matches = 0;
 
-    // Reservoir sampling gives each eligible, whole party one entry in the draw.
-    // The Frontier's ordinary monSets are pools, so only use its authored boss teams.
+    // Reservoir sampling gives each eligible complete party one entry in the draw.
     for (u32 id = 1; id < TRAINERS_COUNT; id++)
     {
-        struct BattleNetOpponent candidate = {BnetNormalTrainer(id), NULL};
-        if (BnetRosterMatches(candidate, mode, type, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
+        struct BattleNetOpponent candidate = {.trainer = BnetNormalTrainer(id)};
+        if (BnetRosterMatches(candidate, mode, type, count, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
             selected = candidate;
     }
     for (u32 facility = FRONTIER_FACILITY_TOWER; facility <= FRONTIER_FACILITY_PYRAMID; facility++)
@@ -581,16 +600,32 @@ static struct BattleNetOpponent BnetSelectOpponent(u32 mode, u32 type, const u8 
         for (u32 gold = 0; gold <= 1; gold++)
         {
             struct BattleNetOpponent candidate = {
-                BnetNormalTrainer(GetFrontierBrainTrainerId(facility)),
-                GetFrontierBrainRoster(facility, gold),
+                .trainer = BnetNormalTrainer(GetFrontierBrainTrainerId(facility)),
+                .frontierParty = GetFrontierBrainRoster(facility, gold),
             };
-            if (BnetRosterMatches(candidate, mode, type, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
+            if (BnetRosterMatches(candidate, mode, type, count, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
                 selected = candidate;
         }
     }
-    struct BattleNetOpponent steven = {&gBattlePartners[DIFFICULTY_NORMAL][PARTNER_STEVEN], NULL};
-    if (BnetRosterMatches(steven, mode, type, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
+    struct BattleNetOpponent steven = {.trainer = &gBattlePartners[DIFFICULTY_NORMAL][PARTNER_STEVEN]};
+    if (BnetRosterMatches(steven, mode, type, count, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
         selected = steven;
+
+    // The curated type-room lists store only existing set IDs. They are never
+    // added to the already validated fixed-level pools.
+    if (type != TYPE_NONE)
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sBattleNetTemplates); i++)
+        {
+            const struct BattleNetTemplate *template = &sBattleNetTemplates[i];
+            struct BattleNetOpponent candidate = {
+                .trainer = BnetNormalTrainer(template->trainerId),
+                .template = template,
+            };
+            if (BnetRosterMatches(candidate, mode, type, count, preEvoMark) && RandomUniformDefault(RNG_NONE, 1, ++matches) == 1)
+                selected = candidate;
+        }
+    }
     return selected;
 }
 
@@ -610,11 +645,20 @@ void BuildBattleNetProceduralParty(void)
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
     u32 fixedLevel = sProceduralMode == BNET_MODE_LC ? 5 : sProceduralMode == BNET_MODE_LV50 ? 50 : 0;
 
-    if (sProceduralOpponent.frontierParty != NULL)
+    if (sProceduralOpponent.template != NULL)
+    {
+        const struct BattleNetTemplate *template = sProceduralOpponent.template;
+        u32 otID = Random32();
+        u32 ivs = sProceduralMode == BNET_MODE_MONOTYPE ? 20 : 15;
+        ZeroEnemyPartyMons();
+        for (u32 i = 0; i < template->count; i++)
+            CreateFacilityMon(&gBattleFrontierMons[template->sets[i]], MAX_LEVEL, ivs, otID, 0, &party[i]);
+    }
+    else if (sProceduralOpponent.frontierParty != NULL)
     {
         ZeroEnemyPartyMons();
         for (u32 i = 0; i < FRONTIER_PARTY_SIZE; i++)
-            CreateFrontierBrainRosterMon(&sProceduralOpponent.frontierParty[i], 50, &party[i]);
+            CreateFrontierBrainRosterMon(&sProceduralOpponent.frontierParty[i], fixedLevel != 0 ? 50 : MAX_LEVEL, &party[i]);
     }
     else
     {
@@ -673,160 +717,46 @@ void DoBattleNetSimBattle(void)
 {
     u32 mode = gSpecialVar_0x8004;
     u32 type = TYPE_NONE;
-    u32 i, s, count, pool, idx, otID;
-    u32 reference = GetTrainerLevelReference();
-    u16 picked[4];
+    u32 count = 3;
     u8 preEvoMark[SPECIES_DEOXYS / 8 + 1] = {0};
 
-    if (reference == 0)
-    {
-        gSpecialVar_Result = 0;
+    gSpecialVar_Result = 0;
+    if (GetTrainerLevelReference() == 0 || mode > BNET_MODE_LC)
         return;
-    }
 
-    if (mode > BNET_MODE_LC)
-    {
-        gSpecialVar_Result = 0;
-        return;
-    }
     if (mode == BNET_MODE_SCALING || mode == BNET_MODE_MONOTYPE)
     {
         if (gSpecialVar_0x8005 >= ARRAY_COUNT(sBnetTypes))
-        {
-            gSpecialVar_Result = 0;
             return;
-        }
         type = sBnetTypes[gSpecialVar_0x8005];
     }
     else if (mode == BNET_MODE_STREAK)
+    {
         type = sBnetTypes[Random() % ARRAY_COUNT(sBnetTypes)];
+    }
 
     if (mode == BNET_MODE_LC)
         BnetMarkPreEvos(preEvoMark);
-
-    sProceduralOpponent.trainer = NULL;
-    if (mode == BNET_MODE_LV50 || mode == BNET_MODE_LC)
-    {
-        sProceduralOpponent = BnetSelectOpponent(mode, type, preEvoMark);
-        if (sProceduralOpponent.trainer == NULL)
-        {
-            gSpecialVar_Result = 0;
-            return;
-        }
-        sProceduralMode = mode;
-        sProceduralName = sProceduralOpponent.trainer->trainerName;
-        if (sProceduralOpponent.frontierParty == NULL && Random() % 2 == 0)
-        {
-            static const u16 names[][3] = {
-                {FRONTIER_TRAINER_BRADY, FRONTIER_TRAINER_CONNER, FRONTIER_TRAINER_BRADLEY},
-                {FRONTIER_TRAINER_CYBIL, FRONTIER_TRAINER_RODETTE, FRONTIER_TRAINER_PEGGY},
-            };
-            u32 donor = names[sProceduralOpponent.trainer->gender][Random() % ARRAY_COUNT(names[0])];
-            sProceduralName = gBattleFrontierTrainers[donor].trainerName;
-        }
-        // A regular ID keeps facility-only paths independent of campaign IDs.
-        TRAINER_BATTLE_PARAM.opponentA = FRONTIER_TRAINER_BRADY;
-        goto launch;
-    }
-
     if (mode == BNET_MODE_SCALING || mode == BNET_MODE_STREAK)
         count = 2 + Random() % 3;
-    else
-        count = 3;
 
-    pool = 0;
-    for (s = 1; s <= SPECIES_DEOXYS; s++)
-    {
-        if (BnetPoolAccept(s, mode, type, preEvoMark))
-            pool++;
-    }
-    if (pool == 0 && type != TYPE_NONE)
-    {
-        // Defensive: no enabled species of that type (should be impossible for
-        // all 18 types under the Gen 1-3 roster). Fall back to any type.
-        type = TYPE_NONE;
-        for (s = 1; s <= SPECIES_DEOXYS; s++)
-        {
-            if (BnetPoolAccept(s, mode, type, preEvoMark))
-                pool++;
-        }
-    }
-    if (pool == 0)
-    {
-        gSpecialVar_Result = 0;
+    sProceduralOpponent = BnetSelectOpponent(mode, type, count, preEvoMark);
+    if (sProceduralOpponent.trainer == NULL)
         return;
-    }
-    if (count > pool)
-        count = pool;
 
-    // Pick `count` distinct ordinals into the pool, then map them to species.
-    //
-    // The redraw is capped. It used to be an unbounded `goto retry`, bounded in practice only by
-    // count being clamped to pool just above and count <= 4, so the worst case was a 3/4 collision
-    // chance per draw. A future mode that raises count, or drops that clamp, turns an unbounded
-    // retry into an infinite loop inside a script call with no timeout. After the cap it falls
-    // through to linear probing, which always terminates because count <= pool guarantees a free
-    // ordinal exists. Distribution is unchanged in every reachable case - the cap is never hit.
-    for (i = 0; i < count; i++)
+    sProceduralMode = mode;
+    sProceduralName = sProceduralOpponent.trainer->trainerName;
+    if (sProceduralOpponent.frontierParty == NULL && Random() % 2 == 0)
     {
-        u32 j, ord = Random() % pool, tries = 0;
-
-        for (;;)
-        {
-            for (j = 0; j < i && picked[j] != ord; j++)
-                ;
-            if (j == i)
-                break;                    // distinct - take it
-            if (++tries < 16)
-                ord = Random() % pool;    // collision: redraw
-            else
-                ord = (ord + 1) % pool;   // give up on randomness, probe linearly
-        }
-        picked[i] = ord;
+        static const u16 names[][3] = {
+            {FRONTIER_TRAINER_BRADY, FRONTIER_TRAINER_CONNER, FRONTIER_TRAINER_BRADLEY},
+            {FRONTIER_TRAINER_CYBIL, FRONTIER_TRAINER_RODETTE, FRONTIER_TRAINER_PEGGY},
+        };
+        u32 donor = names[sProceduralOpponent.trainer->gender][Random() % ARRAY_COUNT(names[0])];
+        sProceduralName = gBattleFrontierTrainers[donor].trainerName;
     }
-    idx = 0;
-    for (s = 1; s <= SPECIES_DEOXYS && idx < pool; s++)
-    {
-        if (BnetPoolAccept(s, mode, type, preEvoMark))
-        {
-            for (i = 0; i < count; i++)
-            {
-                if (picked[i] == idx)
-                    picked[i] = 0x8000 | s; // resolved marker (species ids stay < 0x8000)
-            }
-            idx++;
-        }
-    }
-
-    ZeroEnemyPartyMons();
-    otID = Random32();
-    for (i = 0; i < count; i++)
-    {
-        struct TrainerMon fmon = {0};
-        u32 level;
-
-        if (mode == BNET_MODE_LV50)
-            level = 50;
-        else if (mode == BNET_MODE_LC)
-            level = 5;
-        else
-            level = RollTrainerLevel(reference);
-
-        fmon.species = picked[i] & 0x7FFF;
-        fmon.heldItem = ITEM_NONE;
-        fmon.ball = 0xFF; // random ball
-        fmon.nature = Random() % NUM_NATURES;
-        CreateFacilityMon(&fmon, level, mode == BNET_MODE_SCALING || mode == BNET_MODE_STREAK ? 15 : 20, otID, 0, &gParties[B_TRAINER_OPPONENT_A][i]);
-        // fmon.moves is all MOVE_NONE and CreateFacilityMon copies it verbatim
-        // (all-zero moves would mean Struggle), so derive a real moveset.
-        GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][i]);
-    }
-
-    // Cosmetic identity only (intro name/sprite resolve through the facility
-    // tables under BATTLE_TYPE_BATTLE_TOWER). Ids 0..29 are in range for both
-    // gBattleFrontierTrainers (316) and the tent table (30).
-    TRAINER_BATTLE_PARAM.opponentA = Random() % 30;
-launch:
+    // A regular ID keeps facility-only paths independent of campaign IDs.
+    TRAINER_BATTLE_PARAM.opponentA = FRONTIER_TRAINER_BRADY;
     gBattleScripting.specialTrainerBattleType = SPECIAL_BATTLE_BNET_SIM;
     gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_BATTLE_TOWER;
     CreateTask(Task_BnetStartBattle, 1);

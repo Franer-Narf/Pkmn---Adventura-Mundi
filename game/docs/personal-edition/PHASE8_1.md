@@ -1,80 +1,76 @@
 # 8.1 — Battle Net procedural
 
-Base `49d9697b` (`adventura-7.9-stable`). RF-16, V32-11 y O-01. El alcance de este candidato comprende Nivel 50 y Little Cup. La cobertura de las modalidades por tipo queda pendiente de la decisión sobre los huecos siguientes.
+RF-16, V32-11 y O-01. Base estable `49d9697b` (`adventura-7.9-stable`). La ampliación parte del candidato `86c4da3e` (`adventura-8.1-battle-net-WIP`), que incorporó equipos completos a Nivel 50 y Little Cup. La autorización posterior completa los huecos de los formatos por tipo y excluye legendarios y singulares de todos los adversarios procedurales.
 
-## Auditoría de modalidades y fuentes
+## Modalidades y fuentes
 
-| Modalidad | Reglas de la base y fuente disponible |
+| Modalidad | Selección y reglas conservadas |
 |---|---|
-| Simulador por Tipo | Combate individual de dos a cuatro Pokémon de un tipo elegido, con especies distintas, en nivel abierto. Los guiones dan 1 BP y pueden entregar un fragmento. |
-| Racha de Torre | Misma familia de combates abiertos, con tipo sorteado por ronda. Siete victorias por racha, 1 BP por victoria y 5 BP adicionales al completarla. |
-| Nivel 50 | Oponente de tres miembros a nivel 50. El equipo admitido del jugador no supera nivel 50. Los datos de campaña y varios equipos fijos del Frente Batalla aportan tríos compatibles. |
-| Monotipo | Trío rival del tipo elegido, con niveles abiertos. El equipo del jugador debe cumplir el tipo. |
-| Little Cup | Trío rival al nivel 5 de especies de etapa inicial que todavía evolucionan. El equipo del jugador cumple nivel y etapa. Los datos de campaña aportan tríos compatibles. |
-| Simulación de líderes | 24 líderes en sus tres regiones. Al coronarse en la región, el terminal reutiliza el equipo e IA de revancha y abona 2 BP por victoria. |
-| Revanchas y mostradores | Se conservan fragmentos, piedras de firma, fichas, vendedores, récords y guardas originales. |
+| Simulador por Tipo | Sortea el tamaño de dos a cuatro y selecciona un equipo completo del tipo elegido y de ese tamaño. Mantiene el escalado del 85–115 %, 1 BP por victoria y la posibilidad de fragmento. |
+| Racha de Torre | Sortea tipo y tamaño en cada ronda. Cada victoria vale 1 BP y completar las siete rondas añade 5 BP. |
+| Monotipo | Utiliza un trío completo del tipo elegido a nivel abierto. Conserva la restricción de tipo del jugador y los 2 BP por victoria. |
+| Nivel 50 | Trío rival a nivel 50 y límite de nivel 50 para el jugador. Conserva la selección del candidato previo. |
+| Little Cup | Trío rival a nivel 5 de especies de etapa inicial que todavía evolucionan. Conserva la selección y restricciones del candidato previo. |
+| Simulación de líderes y revanchas | Mantienen equipos, IA, desbloqueos y recompensas originales. |
 
-La auditoría leyó los registros enlazados de `gTrainers`, `gTrainerRematches` y `gSpeciesInfo` con los tamaños y offsets comprobados mediante DWARF. Aplicó tamaño, formato individual, especies distintas, lista de exclusión y coincidencia de tipo a todos los integrantes. Los equipos de campaña sin composición fija, los dobles y las listas con integrantes pendientes de sorteo quedan fuera del selector. Entre las tablas normales y de revancha, 195 tríos pasan los filtros de especie y tamaño de Nivel 50, de los que 30 también pasan el requisito de especie de Little Cup. La creación al nivel efectivo aplica la adaptación de movimientos de 4.2 donde corresponda.
+La auditoría inicial identificó huecos en Dragón para Simulador por Tipo y Racha de Torre y en Fantasma, Hielo, Dragón y Siniestro para Monotipo. Al separar los equipos de dos, tres y cuatro se encontraron otros huecos de tamaño en Acero, Tierra, Roca, Psíquico y Hada. Se cubren las **54 combinaciones de tipo y tamaño**. Dragón tiene dos plantillas para cada uno de sus tres tamaños. Fantasma, Hielo, Dragón y Siniestro tienen al menos dos tríos compatibles.
 
-El Frente Batalla conserva sus repertorios originales. Los 316 `monSet` de la Torre tienen de 5 a 100 posibles integrantes. Los de las tiendas tienen de 5 a 14. Esas listas generan equipos por integrante y quedan fuera de O-01. Los equipos de insignia de los Ases ya están definidos como tríos y se reutilizan cuando cumplen las reglas del simulador. La Fábrica elige sus integrantes en juego. Su trío de reserva comparte las tres especies con el equipo fijo de Máximo de `battle_partners.party`. El selector utiliza el registro original de Máximo, con sus propios movimientos y objetos.
+El selector utiliza equipos fijos de `gTrainers`, equipos de insignia de los Ases del Frente Batalla y el equipo fijo de Máximo de `battle_partners.party`. Los 316 repertorios de la Torre contienen de 5 a 100 posibles integrantes. Los de las tiendas tienen de 5 a 14. Esos repertorios individuales quedan fuera del sorteo de equipos enteros. Las **22 plantillas nuevas** de `battle_net_templates.h` fijan de antemano el orden de los sets existentes de `gBattleFrontierMons` y la referencia al perfil del rival. Reutilizan movimientos, objetos, naturalezas, EV, nombres, clases y sprites. Se incluyen solo en formatos por tipo. El cargador aplica la adaptación ordinaria de movimientos del motor al nivel obtenido.
 
-### Tipos sin equipo compatible
+El filtro comprueba el equipo completo antes del sorteo. Si un miembro tiene una especie inválida, inhabilitada, legendaria, singular o vetada por el Frente Batalla, el equipo entero queda fuera. La comprobación de los datos enlazados identifica seis equipos fijos de Ases excluidos por legendarios y valida los movimientos de las plantillas nuevas contra los repertorios actuales. Esta política se limita al selector procedural. Latios puede seguir entrando en Monotipo Dragón como miembro del equipo del jugador.
 
-| Modalidad | Hueco al exigir equipos completos y las reglas actuales |
-|---|---|
-| Simulador por Tipo | Dragón. Hay combinaciones con Pokémon repetidos o equipos de un tamaño diferente al formato. |
-| Racha de Torre | Dragón puede salir en el sorteo de tipos y tiene el mismo hueco. |
-| Monotipo | Fantasma, Hielo, Dragón y Siniestro carecen de un trío individual con tres especies distintas. Acero dispone del trío fijo de Máximo. |
+## Validación
 
-Las tres modalidades de la tabla conservan su selector existente en el candidato. La decisión solicitada es si mantenerlo solo en los tipos sin cobertura, mantener las tres modalidades como están o aportar equipos completos compatibles. Las revanchas y simulaciones de líderes mantienen los equipos y desbloqueos originales.
+El verificador de equipos recorre los datos enlazados, verifica la legalidad de las 22 plantillas y comprueba los 54 pares. Las pruebas de mGBA usan las interfaces originales y una copia de una partida propia de 7.9. La preparación de la partida fija el equipo y acorta el combate mediante PS instrumentales. La selección de oponentes, el escalado, los desenlaces, la experiencia, los premios y el guardado pasan por el juego.
 
-## Implementación y pruebas
-
-Las salas fijas sortean una referencia a un equipo completo elegible. El selector usa las tablas enlazadas del proyecto y una sola pasada de muestreo. El cargador original preserva composición, orden, objetos equipados y atributos del equipo. Los niveles se aplican con la rutina de escalado compartida. Los nombres de estos rivales reproducen los originales o combinan un nombre existente de género compatible con el par clase/sprite de un entrenador existente. La selección de la batalla vive en memoria temporal. Se conserva la IA de los equipos de campaña cuando está definida y la IA de instalación para los equipos sin una propia.
-
-Las pruebas usan copias de una partida propia de 7.9. El equipo y los PS durante la pelea se preparan en la copia de prueba para acortar las secuencias. La entrada a las salas, los niveles, la entrega de EXP y BP, la derrota, la curación, la repetición y Guardar/Continuar siguen los caminos del juego. Dos ejecuciones independientes con la misma semilla reproducen la selección y movimientos. Los viajes se ejecutan con el Pase y las puertas reales del Hub.
-
-| Caso en el candidato | Resultado |
+| Casos de la ROM final | Resultado |
 |---|---:|
-| Nivel 50, rivales de campaña, dos combates consecutivos y Guardar/Continuar | 8/8 |
-| Nivel 50, equipo de un As del Frente Batalla (semilla 19), con especies, orden, objetos y movimientos exactos | 8/8 |
-| Little Cup, victoria con la semilla 91 y repetición desde la misma partida | 6/6 y 6/6 |
-| Little Cup, derrota, curación y ausencia de premio | 6/6 |
-| Rechazo de un nivel 51 y de una especie evolucionada en Little Cup | 2/2 y 2/2 |
-| Simulador por Tipo a nivel 100, adversarios 85–100, 1 BP y techo de EXP | 4/4 |
-| Monotipo original, tres rivales del tipo elegido, escalado y derrota sin premio | 4/4 |
-| Racha original, siete rondas con 7 BP más los 5 BP de bonificación | 10/10 |
+| Simulador Dragón con dos, tres y cuatro miembros (semillas 1, 2 y 3), victoria y techo a nivel 100 | 12/12 |
+| Monotipo Fantasma, Hielo, Siniestro y Acero, incluyendo derrota y retorno sin premio | 16/16 |
+| Monotipo Dragón con Latios del jugador, victoria y abono de 2 BP | 5/5 |
+| Racha de siete rondas con primer rival Dragón (semilla 39), 7 BP y 5 BP de bonificación | 10/10 |
+| Nivel 50 con un equipo de campaña y uno del Frente Batalla, repetición y Guardar/Continuar | 16/16 |
+| Little Cup, dos ejecuciones reproducibles con la semilla 91 y rechazo de especie evolucionada | 14/14 |
 | Regresión de escalado, Simulación de líderes y Frente Batalla | 70/70 |
-| Pase del Hub, viajes regionales y Guardar/Continuar con servicios domésticos activos | 19/19 |
-| **Total de aserciones ejecutadas** | **145/145** |
+| Viajes por Hoenn, Johto y Kanto y Guardar/Continuar | 19/19 |
+| **Total en mGBA** | **162/162 en 16 casos** |
 
-El recuento incluye la repetición de la semilla 91 y la verificación de casos existentes. El triunfo de Monotipo comparte el guion de premios de las otras dos salas. El caso nuevo de Monotipo verifica el ingreso y la derrota. Las pruebas de victoria y derrota usan los valores de PS preparados para resolver los turnos, y comprueban los abonos, la curación y el retorno por los guiones reales.
+La sonda ABI verifica 82/82 valores y 26/26 constantes. La exclusión de Arceus pasa 18/18. Dos generaciones de guardado de las pruebas conservan v16/AMND, 14/14 sectores por slot, checksum regional, cartera y banco.
 
-La compilación utiliza `make modern -j8` desde `game/`. Los tests nuevos usan `test/overworld/lua/BattleNetProcedural.lua` mediante el runner nativo con un bundle inmutable. La partida de origen es `.cache/phase7-9-final/travel.raw.sav`, SHA-256 `502d98214e00f6811da65b15e325a6158460b7715d8fcd2fb29fee36a14beb87`. [Informe de la Fase 7](PHASE7_CLOSE.md)
+## Recursos
 
-```sh
-python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/phase8-1/reproduction
-python3 test/overworld/NativeRunner.py run test/overworld/lua/BattleNetProcedural.lua \
-  pokemonworld.gba .cache/phase7-9-final/travel.raw.sav --bundle .cache/phase8-1/reproduction \
-  --case-name fixed-frontier --env PW_BNET_SEED=19
-```
-
-`PW_BNET_ROOM` elige `lv50` (predeterminado), `lc`, `scale100`, `monotype` o `streak`. `PW_BNET_LOSE=1` selecciona derrota en una sala fija, y `PW_BNET_REJECT=1` prueba sus condiciones de acceso. Los logs, las copias de prueba y los artefactos permanecen en la caché local.
-
-## Recursos y guardado
-
-| Recurso | 7.9 | Candidato parcial | Diferencia |
+| Recurso | 7.9 | 8.1 | Variación |
 |---|---:|---:|---:|
-| ROM enlazada | 23.184.448 B | 23.185.424 B | +976 B |
+| ROM enlazada | 23.184.448 B | 23.185.560 B | +1.112 B |
 | EWRAM | 239.492 B | 239.492 B | 0 B |
-| IWRAM | 28.204 B | 28.220 B | +16 B |
+| IWRAM | 28.204 B | 28.228 B | +24 B |
 | SaveBlock2 | 3.900 B | 3.900 B | 0 B |
 | Margen de SaveBlock2 | 68 B | 68 B | 0 B |
 
-Se conservan los tamaños y offsets del guardado. ABI **82/82**, constantes **26/26** y exclusión de Arceus **18/18**. Tras Guardar y Continuar en el mostrador, las generaciones 23 y 24 conservan v16/AMND, **14/14 sectores por slot**, checksum regional correcto, cartera y banco. La generación 24 conserva el BP obtenido en el combate.
+Las 22 plantillas ocupan 264 B de referencias en ROM. El cambio usa memoria volátil y conserva el tamaño físico del guardado y todos sus offsets.
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM | `ef69a0debfbacd0b85a05a5e746529b9deb64fe703d58b5ce79ccab927c96312` |
-| ELF | `473a2394792f526ed59af5dd595b2d10554ee983960bbf148e49772e7f189b2e` |
-| Mapa de enlace | `b61f6e610048a3d7709e394c61ea337452dc381ebb773cf3e4a3b1b0671f5a47` |
+| ROM | `d5d0ac7eaccb93ad063395f7f857aad30d13579311ab29be6929e12bc8e39533` |
+| ELF | `e73c7a3ace7a2aced18fc0b83e2c14aba1cbee5ac73a33d31f493cbf81f0ce24` |
+| Mapa de enlace | `bddebf1d0e60f208fe0f3d44413f33d447dd94034ab8557ee0d9ef59b39a0946` |
+
+### Reproducción
+
+Desde `game/`, con el compilador ARM y mGBA headless activados. Se usa la copia propia de la etapa `travel` de 7.9, SHA-256 `502d98214e00f6811da65b15e325a6158460b7715d8fcd2fb29fee36a14beb87`. [Procedimiento de 7.9](PHASE7_CLOSE.md)
+
+```sh
+make modern -j8
+python3 test/overworld/VerifyBattleNetTemplates.py
+python3 test/overworld/SavePatch.py --probe
+python3 test/overworld/SavePatch.py --check -v
+python3 tools/verify_arceus_exclusion.py
+python3 test/overworld/NativeRunner.py bundle --rom pokemonworld.gba --elf pokemonworld.elf --out .cache/bnet-8.1
+python3 test/overworld/NativeRunner.py run test/overworld/lua/BattleNetProcedural.lua \
+  pokemonworld.gba .cache/phase7-9-final/travel.raw.sav --bundle .cache/bnet-8.1 \
+  --case-name dragon-four --env PW_BNET_ROOM=scale100 --env PW_BNET_TYPE=dragon \
+  --env PW_BNET_SEED=3 --env PW_BNET_EXPECT_SIZE=4
+sha256sum pokemonworld.gba pokemonworld.elf pokemonworld.map
+```
+
+Los logs, las partidas instrumentales y los artefactos permanecen en la caché local. Las capturas de mGBA se conservan en `/workspace/shared/Adventura-8.1/`.

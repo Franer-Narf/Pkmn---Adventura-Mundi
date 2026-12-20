@@ -1,6 +1,6 @@
-## 8.1 — candidato parcial, cobertura por tipo pendiente
+## 8.1 — Battle Net procedural estable
 
-Se implementaron las salas de Nivel 50 y Little Cup con equipos completos existentes. El selector de las modalidades por tipo queda pendiente de la decisión sobre los tipos sin cobertura. La referencia estable sigue en 7.9. [Auditoría y candidato](PHASE8_1.md)
+162/162 comprobaciones en mGBA y 54/54 combinaciones de tipo y tamaño verificadas. Las 22 plantillas nuevas reutilizan sets del Frente Batalla. El filtro afecta solo a oponentes procedurales y excluye equipos con legendarios o singulares. 8.2 requiere autorización. [Informe](PHASE8_1.md)
 
 ## 7.9 — Fase 7 completada en alcance dirigido
 

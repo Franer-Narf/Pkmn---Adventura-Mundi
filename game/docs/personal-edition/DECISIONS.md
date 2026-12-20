@@ -1,3 +1,7 @@
+## 8.1 — cobertura de O-01 y V32-11
+
+Se autorizan plantillas fijas que cubran huecos de tipo y tamaño reutilizando sets existentes. El sorteo opera sobre equipos completos y excluye cualquiera que incluya legendarios o singulares. Esta regla se aplica a los adversarios procedurales. [Implementación validada](PHASE8_1.md)
+
 ## 7.9 — consolidación de las decisiones vigentes
 
 El cierre acredita D-04 para la conexión y distribución de la parcela, D-06 para el cultivo original con cosecha madura persistente, D-07 para interés sobre tiempo jugado y D-08 para la consola inmediata. Continúan los 100 pasos exclusivos del huevo inicial. El futuro consumidor del servicio de premios mantiene pendiente el derecho al abono según V32-P04. [Trazabilidad y validación](PHASE7_CLOSE.md)

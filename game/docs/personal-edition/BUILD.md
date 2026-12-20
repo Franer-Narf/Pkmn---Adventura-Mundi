@@ -1,3 +1,7 @@
+## 8.1 — Battle Net procedural
+
+Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.185.560 B, EWRAM de 239.492 B e IWRAM de 28.228 B. [Hashes y comandos](PHASE8_1.md#recursos)
+
 ## 7.9 — artefactos de 7.8 verificados
 
 La regresión se ejecutó sobre la ROM y el ELF del bundle inmutable de 7.8. SHA-256 de ROM, ELF y mapa de enlace coinciden con la compilación validada. ROM enlazada de 23.184.448 B, EWRAM de 239.492 B e IWRAM de 28.204 B. [Hashes, recursos y comandos](PHASE7_CLOSE.md#recursos-y-artefactos)

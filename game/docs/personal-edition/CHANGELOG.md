@@ -1,3 +1,7 @@
+## 8.1 — rivales de Battle Net
+
+Se eligen equipos completos en los simuladores. Se cubren todos los tipos y tamaños de equipo previstos y los rivales procedurales excluyen legendarios y singulares. [Informe de cierre](PHASE8_1.md)
+
 ## 7.9 — cierre dirigido de la Fase 7
 
 Se consolida la compatibilidad con partidas propias de 6.9 y 7.7 y la coexistencia de parcela, servicios, banco, base secreta y guarderías. Se acredita la recuperación de una sola generación y se reutilizan los artefactos jugables de 7.8. [Regresión, recursos y requisitos](PHASE7_CLOSE.md)

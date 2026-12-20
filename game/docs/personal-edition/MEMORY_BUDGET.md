@@ -1,3 +1,7 @@
+## 8.1 — coste de los equipos procedurales
+
+Frente a 7.9 se añaden 1.112 B de ROM enlazada y 24 B de IWRAM. Las 22 plantillas suman 264 B de referencias. EWRAM y los bloques persistentes conservan sus tamaños. [Mediciones](PHASE8_1.md#recursos)
+
 ## 7.9 — balance acumulado de la Fase 7
 
 Frente a 6.9 se añaden 13.388 B de ROM enlazada, 8 B de EWRAM y 8 B de datos dentro del sector de SaveBlock2. IWRAM y flash conservan su tamaño. El margen de SaveBlock2 es de 68 B. El huerto usa 40 tiles y una paleta BG local. [Balance y mediciones por escenario](PHASE7_CLOSE.md#recursos-y-artefactos)
