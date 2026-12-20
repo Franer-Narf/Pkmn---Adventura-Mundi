@@ -1,3 +1,7 @@
+## 9.1 — Alcance del plantel y umbral internacional
+
+Se aplica O-12 al plantel existente y se documentan sus formas bajo P-01. V32-13 conserva la interfaz y el filtro de Arceus. Hoenn mantiene el listado de 214 y 107 capturas tras la Liga. El censo registra los huecos sin modificar los requisitos. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — Validación conjunta de las decisiones de competición
 
 Se verifica D-12 con los catálogos y cuadros acordados, O-01 y O-06 con equipos completos y cruces NPC, y V32-P04 con el cobro íntegro de los cuatro premios. Se preserva D-07 y la preferencia global de ahorro. [Cierre y evidencias](PHASE8_CLOSE.md)
@@ -279,7 +283,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 
 | ID | Estado |
 |---|---|
-| P-01 | Resuelta en alcance por O-12: plantel existente, sin ampliación. Auditar especies habilitadas, obtenibles y formas/evoluciones incluidas. |
+| P-01 | Resuelta en alcance por O-12. El plantel existente queda inventariado en 9.1, con carencias de obtención separadas de las formas y megas que no añaden entradas obligatorias. |
 | P-02 | Resuelta por O-02: no migrar originales; compatibilidad propia cuando viable. |
 | P-03 | Sustituida por decisión posterior de tiempo jugado, implementada y validada en 2.1. |
 | P-04 | Regla de 100 pasos recuperada en 7.8 solo para el inicial. Entrega directa al equipo y demás datos de 3.1 conservados. |

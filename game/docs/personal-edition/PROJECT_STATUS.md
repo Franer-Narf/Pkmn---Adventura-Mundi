@@ -1,3 +1,7 @@
+## 9.1 — Censo de plantel y Pokédex
+
+Auditoría de 8.5. Hay 430 entradas nacionales habilitadas, 426 exigidas y 404 con vía estática en solitario. Se documentan 25 carencias obligatorias y la ausencia de ruta para Jirachi, opcional. Se acreditan el corte 107/214 de Hoenn y las interfaces existentes. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — Fase 8 completada en alcance dirigido
 
 8.5 integra Battle Net, las tres copas, el Mundial, el Domo convencional, el banco y los viajes sobre los artefactos de 8.4. Las cuatro competiciones conservan intentos y premios independientes. Una partida propia de 7.9 cargó y guardó en v16/AMND. [Cierre y evidencias](PHASE8_CLOSE.md)

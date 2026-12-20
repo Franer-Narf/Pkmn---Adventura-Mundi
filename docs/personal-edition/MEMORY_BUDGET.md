@@ -1,3 +1,7 @@
+## 9.1 — Auditoría sin coste de ROM o RAM
+
+La ROM enlazada mantiene 23.192.752 B, EWRAM 239.552 B, IWRAM 28.228 B y SaveBlock2 3.924 B con 44 B de margen. El inventario se genera fuera del motor. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — Balance acumulado de la Fase 8
 
 Frente a 7.9, la ROM enlazada suma 8.304 B, EWRAM 60 B e IWRAM 24 B. Los 24 B de competición dejan 44 B libres en el sector de SaveBlock2. El cierre 8.5 añade 0 B en todos esos recursos. [Cierre y evidencias](PHASE8_CLOSE.md)

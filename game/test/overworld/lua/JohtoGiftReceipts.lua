@@ -132,6 +132,10 @@ end
 
 F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
+  for i = 0, 6 * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
+  F.w8(S.gPartiesCount, 0)
+  local storage = F.r32(S.gPokemonStoragePtr)
+  for i = 0, 2 * S.BoxPokemon.size - 1 do F.w8(storage + 4 + i, 0) end
   givePokemon(1, 3, 0, 0, 9, 9)
   F.check("party is one Lapras", party() == 1, "party=" .. party())
 

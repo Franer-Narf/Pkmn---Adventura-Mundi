@@ -1,3 +1,7 @@
+## 9.1 — Artefactos para la auditoría de la Pokédex
+
+La auditoría y mGBA usan la ROM, ELF y mapa de enlace de 8.5 verificados por SHA-256. El extractor de tablas se ejecuta en el host. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — Artefactos del cierre de la Fase 8
 
 Se reutilizaron la ROM, el ELF y el mapa de enlace de 8.4, verificados por SHA-256. La comparación con 7.9, las comprobaciones y la reproducción quedan consolidadas en el informe. [Cierre y evidencias](PHASE8_CLOSE.md)

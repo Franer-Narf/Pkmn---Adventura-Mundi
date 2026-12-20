@@ -1,3 +1,7 @@
+## 9.1 — Auditoría del plantel
+
+Añade un inventario reproducible desde el cartucho y un registro de carencias de obtención e interfaz. La ROM conserva el contenido de 8.5. [Censo y evidencias](PHASE9_1.md)
+
 ## 8.5 — Cierre dirigido de la Fase 8
 
 Consolida Battle Net, las copas regionales, el Mundial y su coexistencia con Domo, banco y viajes. Reutiliza los artefactos de 8.4. [Cierre y evidencias](PHASE8_CLOSE.md)
