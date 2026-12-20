@@ -1,3 +1,7 @@
+## 8.3 — integración regional
+
+Las tres copas de ocho participantes usan la infraestructura de 8.2, combates individuales y el premio regional de 10.000.000 ₽. La integración del mundial es la siguiente subtarea pendiente de autorización. [Informe](PHASE8_3.md)
+
 ## 8.2 — motor eliminatorio común
 
 8.2 acredita el cuadro de ocho plazas para Hoenn, Johto y Kanto y de 32 para el mundial, con intentos diarios, reanudación, resultados NPC y premios bancarios. Los mostradores, catálogos, mapas y combates definitivos requieren su integración posterior. 8.3 requiere autorización propia. [Informe](PHASE8_2.md)
@@ -84,7 +88,7 @@ Estado al 2026-12-06: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 5. Exploración y acompañante | RF-05, RF-06, RF-20, RF-22–23 | 5.1–5.9 completadas en alcance dirigido. RF-05, RF-06, RF-20, RF-22, RF-23, P-06 y V32-P02 quedan acreditados en ese alcance. Depende de viajes 1.4. | Sin saltos de historia, bloqueo o pérdida de equipo; sprites, medallas, colisiones y habilidades probados. |
 | 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Fase completada en alcance dirigido. Banco desde PC, propiedad, ferri, chalet amueblado, servicios domésticos y bases secretas coexistentes. Intereses, ahorro, premios y parcela pendientes en sus fases. El tiempo virtual se rige por la Fase 2. | Dos compras de 50 M ₽, una propiedad, cama y PC, transacciones sin doble cobro y recuperación coherente verificados. |
 | 7. Servicios domésticos | RF-24–27, RF-37 | Fase completada en alcance dirigido. Equipo activo en parcela, cultivo, consola, intereses, ahorro y guardería tradicional. | Viajes, guardado y recuperación integrados acreditados en 7.9. Entrega de premios pendiente de los campeonatos de Fase 8. |
-| 8. Postgame y competiciones | RF-16, RF-31–32 | 8.1 acredita Battle Net. 8.2 acredita el motor común, reloj, guardado y premios. Quedan la integración en el mundo y la selección de equipos de los torneos. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/30 M ₽ sin doble abono. |
+| 8. Postgame y competiciones | RF-16, RF-31–32 | 8.1 acredita Battle Net. 8.2 acredita el motor común, reloj, guardado y premios. 8.3 acredita los torneos regionales jugables. Queda la integración del mundial. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/30 M ₽ sin doble abono. |
 | 9. Colección, PC y apariencia | RF-14–15, RF-34–36 | Conservar Pokédex existente, validar obtención en solitario, PC remoto en menú tras Liga Hoenn, seis apariencias completas; sin editor modular. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |
 | 10. Idioma y estabilización | RF-18; regresión transversal de RF-02–04, RF-19 | Traducción completa, campañas enteras, guardado, memoria y gráficos, integración de todas las fases. | Recorridos completos y regresiones de las tres regiones; límites ROM/RAM/VRAM/guardado medidos; pendientes de la base cerrados o documentados honestamente. |
 

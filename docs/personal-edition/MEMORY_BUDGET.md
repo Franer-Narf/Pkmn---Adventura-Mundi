@@ -1,3 +1,7 @@
+## 8.3 — recursos de las copas regionales
+
+Frente a 8.2 se añaden 4.304 B de ROM y 20 B de EWRAM. IWRAM y guardado se mantienen. El margen de SaveBlock2 sigue en 44 B. [Informe](PHASE8_3.md)
+
 ## 8.2 — coste del motor eliminatorio
 
 Frente a 8.1 se añaden 2.128 B de ROM y 40 B de EWRAM, con IWRAM estable. La diferencia de EWRAM corresponde al registro de 24 B de SaveBlock2 y al ticket de combate de 16 B. El margen del sector 0 es de 44 B. El cuadro se reconstruye con arrays locales y no ocupa recursos gráficos. [Recursos y hashes](PHASE8_2.md#recursos-y-hashes)

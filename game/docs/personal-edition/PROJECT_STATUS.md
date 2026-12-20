@@ -1,3 +1,7 @@
+## 8.3 — copas de Hoenn, Johto y Kanto
+
+RF-31 queda implementado en los terminales de las Ligas. Las copas individuales conservan progreso, equipo y premios pendientes. La integración mundial requiere autorización propia. [Informe](PHASE8_3.md)
+
 ## 8.2 — motor común de competiciones
 
 Motor validado para los cuadros de ocho y 32 participantes. Las inscripciones, el cuadro activo y los premios íntegros sobreviven a Guardar y Continuar. La integración con los mostradores, los catálogos y los combates jugables queda pendiente. [Informe](PHASE8_2.md)

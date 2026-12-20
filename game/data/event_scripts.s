@@ -1294,6 +1294,7 @@ gStdScripts_End::
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 	.include "data/scripts/battle_net.inc"
+	.include "data/scripts/regional_tournament.inc"
 
 	.include "data/scripts/config.inc"
 	.include "data/scripts/debug.inc"

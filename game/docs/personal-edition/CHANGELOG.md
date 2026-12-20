@@ -1,3 +1,7 @@
+## 8.3 — copas regionales
+
+Añade inscripción, reanudación, cuadro textual, abandono y premios en los terminales de las tres Ligas. Tres victorias individuales conceden 10.000.000 ₽ íntegros al banco. [Informe](PHASE8_3.md)
+
 ## 8.2 — motor común de competiciones eliminatorias
 
 Añade cuadros de ocho y 32 participantes, intentos diarios independientes, reanudación, resultados reproducibles y cobro íntegro al banco. Mantiene el título, las Chapas Doradas y los PB del mundial. [Informe](PHASE8_2.md)

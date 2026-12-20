@@ -155,6 +155,7 @@ WANT = [
     "gTrainerBattleParameter", "sMatchCallState",
     "gAiThinkingStruct", "gRngValue", "DoBattleNetSimBattle", "DoFacilityTrainerBattle",
     "sProceduralOpponent", "sProceduralName", "gBattleFrontierMons",
+    "sHoennTrainers", "sJohtoTrainers", "sKantoTrainers", "sCatalogs", "gTrainers",
     "BattleNet_EventScript_SimRoxanne",
     "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_ShowVsSeekerResponses",
     "Task_PollVsSeekerEffect", "sOffers", "sOfferCount", "EventScript_VsSeekerRematch",

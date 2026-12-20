@@ -1,3 +1,7 @@
+## 8.3 — reglas de las copas regionales
+
+Cada Liga habilita solo su propia copa. Se disputan tres rondas individuales con el equipo activo, escalado del 85–115 % y curación tras cada ronda. Los 38 rivales usan equipos completos existentes y excluyen legendarios y singulares. Se mantienen los 10.000.000 ₽ regionales y los 30.000.000 ₽ decididos para la futura integración mundial. [Informe](PHASE8_3.md)
+
 ## 8.2 — reglas vigentes de las competiciones eliminatorias
 
 Se admite una inscripción por competición y día virtual de tiempo jugado. Cancelar antes de confirmar conserva el intento. La derrota y el abandono lo consumen. El cambio de día deja intacta una competición activa y Continuar retoma la edición en curso. El premio mundial pasa a 30.000.000 ₽ y el regional se mantiene en 10.000.000 ₽. El premio pendiente bloquea únicamente su competición. Se conservan el título mundial, las Chapas Doradas y los PB de Domo. Las reglas detalladas de combate y los catálogos se resolverán en la integración jugable. [Informe](PHASE8_2.md)
@@ -200,7 +204,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 4 combate/EXP | D-03 resuelta en 4.5 según la decisión de Liga. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | 5.2 acredita las capacidades comunes y los sprites de bicicleta de Johto. 5.4 acredita el submenú y las 18 habilidades de campo. | 5.5 acredita las equivalencias de P-06 y el único permiso global, Vuelo. |
 | 6–7 propiedad/banco | D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
-| 8 postgame | D-12: quedan pendientes las restricciones detalladas de combate y los catálogos jugables. | Integrar el cuadro con los mostradores y batallas. |
+| 8 postgame | D-12: copas regionales acreditadas en 8.3. | Integración del mundial pendiente. |
 | 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
 | 10 localización/estabilización | P-09: variante de español; P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
 
@@ -261,7 +265,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-09 | Cerrada por eliminación de estaciones. Paletas opcionales al final, no requisito. |
 | D-10 | Cerrada por seis apariencias; recursos concretos de Johto/compatibilidad a auditar. |
 | D-11 | Parcialmente resuelta por O-11: menú tras Liga Hoenn, sin objeto. Pendientes zonas especiales y acceso bancario remoto. |
-| D-12 | 8.2 acredita tamaño, clasificación, intento por día virtual, reanudación, liquidación bancaria y premios secundarios del mundial. Pendientes las restricciones de combate, los catálogos y la integración jugable. |
+| D-12 | 8.2 acredita tamaño, clasificación, intento por día virtual, reanudación, liquidación bancaria y premios secundarios del mundial. 8.3 acredita las reglas de combate, los catálogos y la integración regional. Queda pendiente la integración mundial. |
 
 ## Cuestiones P-01–P-11 y comprobaciones nuevas
 
@@ -281,7 +285,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | V32-P01 | Comprobación técnica 1.3 realizada: 214 especies, umbral 107 y límite inferior estático de 105 encuentros directos de Hoenn más dos evoluciones; no sustituye un recorrido completo. |
 | V32-P02 | 5.2 comprobó las capacidades de bicicleta y los sprites Mach y Acro de Johto en ambos géneros. 5.4 comprobó el submenú íntegro y las 18 habilidades de campo en alcance dirigido. |
 | V32-P03 | Resuelta: 20/10 minutos en 2.1–2.2; nieve exterior produce granizo de combate en 2.4. Climas fijos protegidos. |
-| V32-P04 | 7.7 acredita el servicio bancario. 8.2 enlaza el derecho persistente con la final del motor y lo consume al abonar el premio íntegro. Queda la integración jugable. |
+| V32-P04 | 7.7 acredita el servicio bancario. 8.2 enlaza el derecho persistente con la final del motor y lo consume al abonar el premio íntegro. 8.3 acredita el cobro regional en el terminal. Queda pendiente la integración mundial. |
 | V32-P05 | Verificar aritmética, representación y capacidad segura para 999.999.999 ₽; no reducir precios sin autorización. |
 
 No trasladar a v3.3 propuestas obsoletas de auditorías o especificaciones anteriores. Consultar al usuario únicamente por decisiones que afecten a la tarea autorizada; mientras tanto avanzar con tareas independientes permitidas.
