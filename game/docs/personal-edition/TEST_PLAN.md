@@ -1,3 +1,7 @@
+## Fase 9 — Alcance tras retirar RF-34
+
+Se retiran los casos específicos de PC remoto de la matriz vigente. En la compilación posterior, las regresiones existentes del PC convencional (`BankPC.lua`, modo `services`, 14/14) y del chalet (`PrivateChaletServices.lua`, modo `main`, 35/35) acreditan almacenamiento y banco en mGBA. Guardar y Continuar desde el chalet deja ambos slots con 14/14 sectores válidos y checksum regional coincidente. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
+
 ## 9.1 — Plantel, procedencia e interfaz de Pokédex
 
 Las pruebas verifican la frontera internacional 106/107, marcas de visto y capturado, navegación Hoenn/nacional, hábitats y formas, obtención representativa y exclusión compilada de Arceus. El informe conserva por separado los diagnósticos de las suites amplias. [Censo y evidencias](PHASE9_1.md)
@@ -497,7 +501,7 @@ Para fases de implementación, comprobar:
 - Acompañante, interacciones, amistad, colisiones y seis apariencias; Buscapelea 100 pasos, 50 % independiente, carga consumida aunque no acepte nadie, revanchas ilimitadas contra todos los derrotados; equipos originales o variantes progresivas existentes, niveles recalculados y no repetir eventos únicos.
 - Isla y chalet: desbloqueo tras Liga, 50.000.000 ₽ cada compra, orden, atomicidad, no duplicación; chalet amueblado desde construcción sin catálogo, cama, PC, consola, parcela, base secreta; seis representaciones del equipo sin almacenamiento independiente, cambios de equipo y transiciones, bayas persistentes.
 - Banco virtual global desde PC sin oficinas: apertura, 25 % ahorro, depósito/retirada, límites, 2 % compuesto diario, redondeo y RTC según decisiones; protección contra overflow, doble abono y pérdida de premios; pagos directos.
-- Editor IV/EV gratuito e ilimitado, límites reales, recalcular sin alterar otros datos; guardería y huevos ordinarios; PC remoto por menú tras Liga Hoenn, sin objeto especial, y MT reutilizables.
+- Editor IV/EV gratuito e ilimitado, límites reales, recalcular sin alterar otros datos; guardería y huevos ordinarios y MT reutilizables.
 - Día/noche, clima fijo y aleatorio, 60/15/15/10 de día y 70/0/20/10 de noche, estabilidad al cargar, combate climático; interiores/scripts protegidos, no estaciones ni cambios de hábitat.
 - Battle Net indefinido y legal, equipos completos existentes, semillas reproducibles, equipos nivel 100; torneos regionales 8 y mundial 32, desbloqueos, 10.000.000 ₽ regional y 30.000.000 ₽ mundial, depósito íntegro y límites diarios sin doble pago; cuadro de nombres y resultados NPC aleatorios reproducibles, cargar equipos solo para combates del jugador.
 - Pokédex original, colección en solitario, recuperación de legendarios, traducción integral, ausencia de Arceus, regresiones de campañas, memoria ROM/EWRAM/IWRAM y picos dinámicos de heap/pila/VRAM/OAM, capacidad y guardado de partidas nuevas y versiones propias cuando sea viable; no exigir migración desde Pokémon World.
@@ -513,7 +517,7 @@ Probar avances/retrocesos y ausencia de RTC, guardar/cargar, integridad de parti
 | Partida propia/guardado, RF-03/04/26/31/32 | Partida nueva, viaje, PC lleno, huevos, guardado/Continue, dos slots, corte de escritura y evolución entre versiones propias | Integridad sin pérdida/duplicación, rechazo seguro de formato incompatible; fixtures desechables |
 | Progresión, RF-03/04/19 | Hoenn como origen; Liga y Pokédex capturada a 49/50 %; Johto/Kanto sin nuevas familias; tres campañas completas | Acceso solo con ambas condiciones, equipo íntegro y progreso separado |
 | Combate, RF-07–10/16/17/21 | Huevo/debilitado/espacio vacío; semillas y límites 85–115 %; media salvaje intacta; revanchas, Battle Net y suite de combate | Niveles y equipos legales, sorteos por Pokémon, sin premios únicos duplicados; `Front anims work` no queda implícitamente aprobada |
-| Exploración, RF-05/06/20/22/23/34 | Bici, vuelo tradicional, habilidades compatibles, seguidor y PC remoto tras Liga Hoenn | Sin vuelo libre/monturas, sin saltos de script ni bloqueo de equipo |
+| Exploración, RF-05/06/20/22/23 | Bici, vuelo tradicional, habilidades compatibles y seguidor | Sin vuelo libre/monturas, sin saltos de script ni bloqueo de equipo |
 | Propiedad/economía, RF-11–13/24–27/37 | Compra isla/chalet 50 M ₽ cada una, saldo límite, interés 2 %, ahorro 25 %, parcela, IV/EV, guardería y bayas | Persistencia, unicidad, ausencia de doble cobro/abono y topes legales |
 | Tiempo/torneos, RF-28–32 | RTC ausente/retroceso/avance; clima día/noche; cuadros 8/32, premios 10/20 M ₽, día nuevo y reintento | Clima fijo respetado; edición/premio una sola vez conforme a decisiones pendientes |
 | Gráficos/colección/localización, RF-01/02/14/15/18/33/35/36 | Seis apariencias, movimientos, Pokédex, MT, Arceus y traducción | Sin desbordamiento gráfico, texto íntegro, obtención legal y exclusión narrativa |

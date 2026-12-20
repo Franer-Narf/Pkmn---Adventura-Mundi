@@ -1,3 +1,7 @@
+## Fase 9 — Decisión sobre el PC remoto
+
+9.1 está completada y publicada como `adventura-9.1-stable`. La decisión posterior elimina 9.3 y retira RF-34. Se conserva el acceso a los PC físicos y al banco. 9.2 requiere autorización propia. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
+
 ## 9.1 — Censo de plantel y Pokédex
 
 Auditoría de 8.5. Hay 430 entradas nacionales habilitadas, 426 exigidas y 404 con vía estática en solitario. Se documentan 25 carencias obligatorias y la ausencia de ruta para Jirachi, opcional. Se acreditan el corte 107/214 de Hoenn y las interfaces existentes. [Censo y evidencias](PHASE9_1.md)
@@ -144,7 +148,7 @@ Base `adventura-6.1-stable`, commit `30259ef287ec181e8130668998f21a2b3a205ca1`. 
 
 Build incremental, 8/8 casos C y 231/231 aserciones Lua sobre el candidato final. Incluyen partida nueva, guardados propios de 5.9 y 6.1, ingreso y retirada en tres regiones, PC personales y domésticos, capacidades máximas y recuperación coherente de ambos saldos. ABI 56/56 y Arceus excluido 18/18. ROM enlazada 23.142.368 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
-Punto estable `adventura-6.2-stable`. O-08 y V32-P05 quedan acreditados en alcance dirigido. RF-26 sigue parcial hasta los servicios de Fase 7. D-07, la capacidad del ahorro automático, V32-P04 y D-11 siguen pendientes. 6.3 requiere autorización expresa. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas.
+Punto estable `adventura-6.2-stable`. O-08 y V32-P05 quedan acreditados en alcance dirigido. RF-26 sigue parcial hasta los servicios de Fase 7. En el corte de 6.2 seguían pendientes D-07, el ahorro automático, V32-P04 y D-11. El estado vigente figura en [DECISIONS.md](DECISIONS.md). 6.3 requiere autorización expresa. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas.
 
 ## 6.1 — contrato bancario completado en alcance dirigido
 
@@ -152,7 +156,7 @@ Base `adventura-5.9-stable`, commit `e0d13c3a7e3d85b36da80921be0b0c306d7daf25`. 
 
 Build incremental y 13/13 casos C, 72/72 aserciones Lua, ABI 56/56 y exclusión de Arceus 18/18. Los guardados propios previos cargan como v16/AMND. La nueva palabra se incluye en el checksum habitual, que permitió recuperar el otro slot después de invalidar el reciente. Se validó la ruta de pausa de la Sierpe Batalla. El contrato detallado está en `AUDIT.md` y `SAVE_COMPATIBILITY.md`.
 
-Punto de cierre `adventura-6.1-stable`. RF-26 queda parcialmente acreditado. V32-P05 acredita almacenamiento, operaciones y nueve cifras; la interfaz bancaria está pendiente. D-07, V32-P04 y D-11 siguen pendientes en lo que corresponde al banco. 6.2 y las demás subtareas requieren autorización expresa. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas.
+Punto de cierre `adventura-6.1-stable`. RF-26 queda parcialmente acreditado. V32-P05 acredita almacenamiento, operaciones y nueve cifras; la interfaz bancaria está pendiente. En el corte de 6.1 seguían pendientes D-07, V32-P04 y D-11 en lo que correspondía al banco. 6.2 y las demás subtareas requieren autorización expresa. Siguen pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y la clasificación general de las 42 suites heredadas.
 
 ## 5.9 — Fase 5 cerrada en alcance dirigido
 

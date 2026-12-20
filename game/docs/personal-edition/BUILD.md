@@ -1,3 +1,15 @@
+## Fase 9 — Compilación tras retirar el PC remoto
+
+La retirada del Box Link se compiló desde `game/` con `make modern -j8`. La referencia `adventura-9.1-stable` conserva la auditoría y los artefactos originales de 8.5. La revisión posterior en `main` enlaza 23.192.400 B de ROM, EWRAM de 239.552 B e IWRAM de 28.228 B.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM | `b7600609eb129a8a78ff311c50cfca922b91c092524d60f9c7ac5947b609d3fc` |
+| ELF | `5f91d4b945e2f55de5f4fd5a6b87a030a86bad9d00768fa6a18f8f32fcc27b7f` |
+| Mapa de enlace | `a9d51b73df7a53224b9bf5c9edf461858dc148218d5da618c9801cab3e9d5d9c` |
+
+`AuditPokedex.py --out .cache/phase9-1/retirada-pc/census` reproduce los cinco archivos del inventario de 9.1 sin diferencias. En el ELF desaparecen el evento y el manejador del Box Link. ABI 85/85, constantes 26/26, Arceus 18/18 excluido. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
+
 ## 9.1 — Artefactos para la auditoría de la Pokédex
 
 La auditoría y mGBA usan la ROM, ELF y mapa de enlace de 8.5 verificados por SHA-256. El extractor de tablas se ejecuta en el host. [Censo y evidencias](PHASE9_1.md)

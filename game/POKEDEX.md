@@ -3617,5 +3617,4 @@ Shops list every place that stocks the item. Key items and HMs already in your B
 | Tri-Pass | Gift or event: Kanto: One Island |
 | Vs. Seeker | Gift or event: Kanto: Vermilion City |
 | Wailmer Pail | Gift or event: Johto: Goldenrod City, Hoenn: Route 104 |
-| {53}{54} Box Link | Gift or event: Hoenn: Route 114 |
 | {55}{56}{57}{58}{59} Case | Gift or event: Johto: Safari Zone Gate, event: contest hall |

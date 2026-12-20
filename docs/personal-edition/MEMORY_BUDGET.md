@@ -1,3 +1,7 @@
+## Fase 9 — Recursos tras retirar el PC remoto
+
+La ROM enlazada pasa de 23.192.752 a 23.192.400 B (−352 B). EWRAM sigue en 239.552 B, IWRAM en 28.228 B y SaveBlock2 en 3.924 B con 44 B de margen. El identificador y el icono del Box Link se conservan para las partidas que ya lo contienen. [Compilación y hashes](BUILD.md#fase-9--compilación-tras-retirar-el-pc-remoto)
+
 ## 9.1 — Auditoría sin coste de ROM o RAM
 
 La ROM enlazada mantiene 23.192.752 B, EWRAM 239.552 B, IWRAM 28.228 B y SaveBlock2 3.924 B con 44 B de margen. El inventario se genera fuera del motor. [Censo y evidencias](PHASE9_1.md)

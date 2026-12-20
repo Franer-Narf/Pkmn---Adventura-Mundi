@@ -1,3 +1,7 @@
+## Fase 9 — Retirada del PC remoto
+
+Se elimina la entrega y el uso del Box Link heredado. Las partidas que ya lo tengan conservan el objeto inactivo. Se retira RF-34 sin reutilizar su identificador, se sustituye O-11 y se cierra D-11. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
+
 ## 9.1 — Auditoría del plantel
 
 Añade un inventario reproducible desde el cartucho y un registro de carencias de obtención e interfaz. La ROM conserva el contenido de 8.5. [Censo y evidencias](PHASE9_1.md)

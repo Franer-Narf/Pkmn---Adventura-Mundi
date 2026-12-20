@@ -1,3 +1,7 @@
+## Fase 9 — Trazabilidad de RF-34
+
+RF-34 queda retirado por decisión expresa y conserva su identificador histórico. El acceso a cajas y al banco sigue disponible en los PC existentes. [O-11, D-11 y alcance de la retirada](DECISIONS.md#fase-9--retirada-del-pc-remoto)
+
 ## 9.1 — RF-15, RF-36, V32-13, O-12 y P-01
 
 El censo de ROM, fuentes y requisitos distingue 591 IDs habilitados, 430 entradas nacionales y 426 obligatorias. RF-15 queda auditado con 25 faltas obligatorias. RF-36 conserva la interfaz e identifica diferencias entre las tablas de DexNav, la página de área y las rutas de evolución disponibles. [Censo y evidencias](PHASE9_1.md)
@@ -180,7 +184,7 @@ La ventana muestra efectivo y saldo con `Bank_FormatBalance`, el símbolo existe
 
 `Bank_GetTransferLimit` calcula `min(efectivo, máximo bancario − saldo)` al ingresar y `min(saldo, máximo de efectivo − efectivo)` al retirar. `Bank_Transfer` revalida ambos extremos y el importe en la confirmación. Usa `Bank_Credit` o `Bank_Debit` y `SetMoney` en la misma llamada síncrona. El resultado solo se anuncia después de los dos cambios. Un importe cero, un importe superior al límite actual o datos inválidos no alteran las cantidades. El guardado es el ordinario. La apertura y los movimientos que están solo en RAM se pierden al salir sin guardar.
 
-Los próximos consumidores pueden usar el débito directo de 6.1 para cada compra residencial de 50.000.000. D-07, la capacidad del ahorro automático, V32-P04 y D-11 conservan su estado pendiente. No se asignaron offsets, menús ni mapas a esos servicios.
+Los próximos consumidores pueden usar el débito directo de 6.1 para cada compra residencial de 50.000.000. Al cierre de 6.1 quedaban pendientes D-07, el ahorro automático, V32-P04 y D-11. No se asignaron offsets, menús ni mapas a esos servicios en 6.1. La decisión posterior cierra D-11 por eliminación.
 
 ## 6.1 — contrato bancario y trazabilidad
 
@@ -189,7 +193,7 @@ Los próximos consumidores pueden usar el débito directo de 6.1 para cada compr
 | RF-26, cuenta | Cuenta global separada del efectivo. `bank.c` valida apertura, lectura, capacidad, fondos, abonos y débitos. La activación desde PC, las transferencias y los servicios posteriores siguen pendientes. |
 | V32-P05 | `u32` capaz de conservar y operar con 999.999.999. Se verifican nueve cifras con el conversor del motor. El ancho final, teclado y ventanas quedan para 6.2. |
 | RF-11 a RF-13 y torneos | El contrato permite débitos directos de 50.000.000 y créditos de 10.000.000 o 20.000.000 sin pasar por la cartera. Esta entrega no incorpora sus consumidores. |
-| D-07, V32-P04 y D-11 | Interés y su política de límites, premios sin cuenta o con capacidad insuficiente y acceso por el futuro PC remoto continúan pendientes. |
+| D-07, V32-P04 y D-11 | Pendientes en el corte histórico de 6.1. El estado vigente figura en [DECISIONS.md](DECISIONS.md). |
 
 Se revisaron la cartera cifrada de SaveBlock1, las rutinas saturantes de `money.c`, las ventanas de tiendas, recompensas de combate, script y PC, el guardado regional, el almacenamiento Pokémon y las tablas de banderas. El efectivo conserva su límite y su código. Una bandera que pareciera libre tendría que garantizar ausencia de significado en partidas anteriores y coherencia con el saldo. Un único campo de SaveBlock2 resuelve ambas condiciones con una escritura, sin ocupar banderas. SaveBlock3 tenía más espacio, pero sus fragmentos quedan fuera del checksum sectorial. Su checksum regional existente cubre solo `RegionSave`. Usarlo habría requerido ampliar el esquema de integridad o incorporar un verificador adicional.
 
@@ -586,7 +590,7 @@ Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `
 | RF-31 | Torneos regionales diarios. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Integración jugable acreditada en 8.3. |
 | RF-32 | Campeonato mundial diario. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Motor validado en 8.2 e integración jugable acreditada en 8.4. |
 | RF-33 | MT reutilizables. | [REUSABLE_TMS.md](historico/v3.1/REUSABLE_TMS.md) | Sin auditar |
-| RF-34 | Acceso remoto al PC mediante un objeto especial. | [REMOTE_PC.md](historico/v3.1/REMOTE_PC.md) | Sin auditar |
+| RF-34 | Acceso remoto al PC. | [Referencia histórica v3.3](v3.3/REMOTE_PC.md) | Retirado por decisión expresa |
 | RF-35 | Personalización de ropa, pelo y accesorios. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
 | RF-36 | Pokédex con hábitats y métodos de evolución. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Auditado en 9.1 con diferencias documentadas. |
 | RF-37 | Crianza Pokémon en la propiedad. | [BREEDING.md](historico/v3.1/BREEDING.md) | Sin auditar |
@@ -639,7 +643,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-31 | RF-31.a torneo diario en cada región; RF-31.b participantes/equipos/dificultad; RF-31.c recompensas y registro temporal | Acreditado en 8.3 | `src/competition.c`, `src/competition_desk.c` y terminales de Liga | [Informe y pruebas](PHASE8_3.md) |
 | RF-32 | RF-32.a conservar/ampliar mundial; RF-32.b edición diaria y días posteriores; RF-32.c variantes/nivel 100/clasificación; RF-32.d recompensas seguras | Acreditado en 8.4 | `src/competition.c`, `src/competition_desk.c` y mostrador del Domo | [Informe y pruebas](PHASE8_4.md) |
 | RF-33 | RF-33.a uso ilimitado y persistencia, RF-33.b compatibilidad, RF-33.c propiedad única y economía | V | `src/item.c`, `src/swsh_item_menu.c`, `src/shop.c` y guiones de obtención | Validación dirigida de 4.4. Ver tabla de evidencias y límites al comienzo de este documento. |
-| RF-34 | RF-34.a objeto y desbloqueo; RF-34.b depositar/retirar/organizar; RF-34.c contextos seguros y Pokémon utilizable; RF-34.d liberar asignaciones | M+D | `src/pokemon_storage_system.c`, `src/swsh_party_menu.c`; no objeto remoto específico acreditado | D-11; depende RF-24/27/37. Probar no duplicación y escenas. |
+| RF-34 | Acceso remoto por menú u objeto | Retirado | El Box Link heredado se desactiva y se retira su entrega. | O-11 sustituida y D-11 cerrada. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto) |
 | RF-35 | RF-35.a ampliar estilos/colores; RF-35.b ropa/pelo/accesorios y sprites de desarrollo; RF-35.c persistencia/animaciones; RF-35.d alternativa precompilada si capas no caben | P+D | `src/player_outfit.c`, `src/data/player_outfits/` cubren estilos/colores, no acreditan pelo/accesorios | D-10 condicional; medir VRAM/ROM antes de elegir diseño gráfico. |
 | RF-36 | RF-36.a hábitats/regiones/rutas/métodos captura; RF-36.b evolución/objetos/condiciones; RF-36.c habilidades campo/monturas; RF-36.d generar desde datos reales | Auditado en 9.1 | `src/pokedex_plus_hgss.c`, `src/pokedex_area_screen.c` y tabla de especies | [Cobertura y diferencias](PHASE9_1.md) |
 | RF-37 | Guarderías originales, compatibilidad e herencia, identidad, costes y persistencia | Cerrado en 7.8 | `src/daycare.c`, `src/egg_hatch.c`, `src/regional_travel.c` | Eclosión del inicial a los 100 pasos y ciclos originales del resto acreditados. [Evidencias](PHASE7_8.md) |
@@ -701,7 +705,7 @@ La columna «base» remite a la clasificación y evidencia de código de las tab
 | RF-31 | Battle Dome/Net reutilizables | Ocho participantes, cuadro ligero y 10 M ₽ | Mostradores, catálogos y combates acreditados en 8.3 |
 | RF-32 | Cuadro fijo de 15 documentado | 32 participantes, cuadro ligero y 30 M ₽ en 8.2 | Acreditados en 8.4, con regresión integrada en 8.5 |
 | RF-33 | MT reutilizables acreditadas en 4.4 | Unicidad en entregas y compras mediante la propiedad global | Enseñanza, economía y persistencia en `TEST_PLAN.md` |
-| RF-34 | PC existente; objeto remoto no acreditado | Acceso en menú tras Liga Hoenn, sin objeto | Contextos seguros, equipo utilizable, banco remoto |
+| RF-34 | PC físicos y Box Link heredado | PC físicos conservados, Box Link retirado | Identificador histórico. La retirada elimina 9.3, incluidos sus criterios específicos. |
 | RF-35 | Estilos/colores existentes | Limitar a RF-14; retirar ropa/pelo/accesorios modulares | Seis sprites completos, memoria gráfica |
 | RF-36 | Pokédex Plus/área existentes | Conservar páginas; retirar ampliación de hábitats | Exactitud de localización/evolución, censo |
 | RF-37 | Guardería y eclosión existentes | Crianza tradicional; retirar instalación doméstica | Huevo RF-01, viajes, guardado |
