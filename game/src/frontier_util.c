@@ -1938,14 +1938,26 @@ u8 GetPlayerSymbolCountForFacility(u8 facility)
          + FlagGet(FLAG_SYS_TOWER_GOLD + facility * 2);
 }
 
+static void AwardBattlePoints(u32 base, u32 bonus)
+{
+    u32 points = base + bonus;
+
+    gSaveBlock2Ptr->frontier.battlePoints =
+        min(gSaveBlock2Ptr->frontier.battlePoints + points, MAX_BATTLE_FRONTIER_POINTS);
+    ConvertIntToDecimalStringN(gStringVar1, points, STR_CONV_MODE_LEFT_ALIGN, 2);
+    gSaveBlock2Ptr->frontier.cardBattlePoints =
+        min(gSaveBlock2Ptr->frontier.cardBattlePoints + points, 0xFFFF);
+    IncrementDailyBattlePoints(base);
+    if (bonus != 0)
+        IncrementDailyBattlePoints(bonus);
+}
+
 static void GiveBattlePoints(void)
 {
     s32 challengeNum = 0;
     s32 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
     s32 facility = VarGet(VAR_FRONTIER_FACILITY);
     s32 battleMode = VarGet(VAR_FRONTIER_BATTLE_MODE);
-    s32 points;
-
     switch (facility)
     {
     case FRONTIER_FACILITY_TOWER:
@@ -1976,25 +1988,16 @@ static void GiveBattlePoints(void)
     if (challengeNum >= ARRAY_COUNT(sBattlePointAwards[0][0]))
         challengeNum = ARRAY_COUNT(sBattlePointAwards[0][0]) - 1;
 
-    points = sBattlePointAwards[facility][battleMode][challengeNum];
-    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_FRONTIER_BRAIN)
-        points += 10;
-    gSaveBlock2Ptr->frontier.battlePoints += points;
-    ConvertIntToDecimalStringN(gStringVar1, points, STR_CONV_MODE_LEFT_ALIGN, 2);
-    if (gSaveBlock2Ptr->frontier.battlePoints > MAX_BATTLE_FRONTIER_POINTS)
-        gSaveBlock2Ptr->frontier.battlePoints = MAX_BATTLE_FRONTIER_POINTS;
+    AwardBattlePoints(sBattlePointAwards[facility][battleMode][challengeNum],
+                     TRAINER_BATTLE_PARAM.opponentA == TRAINER_FRONTIER_BRAIN ? 10 : 0);
+}
 
-    points = gSaveBlock2Ptr->frontier.cardBattlePoints;
-    points += sBattlePointAwards[facility][battleMode][challengeNum];
-    IncrementDailyBattlePoints(sBattlePointAwards[facility][battleMode][challengeNum]);
-    if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_FRONTIER_BRAIN)
-    {
-        points += 10;
-        IncrementDailyBattlePoints(10);
-    }
-    if (points > 0xFFFF)
-        points = 0xFFFF;
-    gSaveBlock2Ptr->frontier.cardBattlePoints = points;
+void AwardWorldCompetitionBattlePoints(u32 streak)
+{
+    u32 tier = min(streak, ARRAY_COUNT(sBattlePointAwards[0][0]));
+
+    if (tier != 0)
+        AwardBattlePoints(sBattlePointAwards[FRONTIER_FACILITY_DOME][FRONTIER_MODE_SINGLES][tier - 1], 0);
 }
 
 static void GetFacilitySymbolCount(void)

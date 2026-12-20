@@ -1,3 +1,7 @@
+## 8.2 — registro común de competiciones
+
+SaveBlock2 añade 24 B en 0xF3C–0xF53. El intervalo 0xF54–0xF7F conserva 44 B libres. Banco e intereses permanecen en 0xF30 y 0xF34. El escritor de 8.1 y los anteriores ponían a cero la cola del sector, así que las partidas anteriores propias parten de un registro vacío y conservan sus checksums. Una ROM anterior puede rechazar un sector escrito con un registro nuevo. Para regresar a 8.1 se debe conservar una copia previa a la participación. Ambos slots y el formato v16/AMND conservan su estructura física. [Informe](PHASE8_2.md)
+
 ## 7.9 — migración y recuperación integrada
 
 Continuar admite las partidas propias probadas de 6.9 y 7.7. Ambos slots modernos tienen 14/14 sectores y checksum regional correcto. Tras invalidar el reciente, la generación anterior restaura conjuntamente saldos, fecha de interés, ahorro, propiedades, base decorada, equipo, cajas, cultivos y guarderías. [Inventario y límites de compatibilidad descendente](PHASE7_CLOSE.md#guardado-y-recuperación)

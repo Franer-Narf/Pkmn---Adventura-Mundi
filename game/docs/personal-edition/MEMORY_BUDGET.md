@@ -1,3 +1,7 @@
+## 8.2 — coste del motor eliminatorio
+
+Frente a 8.1 se añaden 2.128 B de ROM y 40 B de EWRAM, con IWRAM estable. La diferencia de EWRAM corresponde al registro de 24 B de SaveBlock2 y al ticket de combate de 16 B. El margen del sector 0 es de 44 B. El cuadro se reconstruye con arrays locales y no ocupa recursos gráficos. [Recursos y hashes](PHASE8_2.md#recursos-y-hashes)
+
 ## 8.1 — coste de los equipos procedurales
 
 Frente a 7.9 se añaden 1.112 B de ROM enlazada y 24 B de IWRAM. Las 22 plantillas suman 264 B de referencias. EWRAM y los bloques persistentes conservan sus tamaños. [Mediciones](PHASE8_1.md#recursos)

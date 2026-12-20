@@ -144,6 +144,12 @@ WANT = [
     # struct (currentPhrase at 0x3C) where the word picker leaves the chosen words.
     "CB2_EasyChatScreen", "sEasyChatScreen",
     "gSpecialVar_Result", "gSpecialVar_0x8004",
+    "gSpecialVar_0x8006", "gSpecialVar_0x8007", "gSpecialVar_0x8008",
+    # The tournament engine's script bridge, exercised without adding playable NPCs.
+    "SPECIAL_Special_CompetitionCanEnter", "SPECIAL_Special_CompetitionStart",
+    "SPECIAL_Special_CompetitionNextBattle", "SPECIAL_Special_CompetitionReadMatch",
+    "SPECIAL_Special_CompetitionRecordResult", "SPECIAL_Special_CompetitionClaimPrize",
+    "SPECIAL_Special_CompetitionClaimWorldCap",
     # VsSeekerRematch.lua / MatchCallRematch.lua: the trainer a battle was set up for, the Kanto
     # rematch states held in EWRAM (table ids >= MAX_REMATCH_ENTRIES), and the seeker's tasks.
     "gTrainerBattleParameter", "sMatchCallState",
@@ -504,6 +510,7 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
                    optionsU16 = 0x14, ratesU16 = 0x16, encounterMask = 0x00C0, moneyLossMask = 0x0300,
                    currentRegion = 0x90, saveVersion = 0x91, introDoneBits = 0x92,
                    followerSlot = 0x93, bankAccount = @BANK_ACCOUNT@, bankInterestDay = @BANK_INTEREST_DAY@,
+                   competition = @COMPETITION@,
                    bp = 3768, berryPowder = 0x1F4,
                    playerName = 0, playerGender = 8, localTimeOffset = 0x98,
                    frontierChallengeStatus = 0xCA8 },
@@ -827,7 +834,8 @@ def main():
     from SavePatch import V as save_abi
     offsets = OFFSETS_LUA.replace("@SB1@", ", ".join(f"{k} = {sb1[k]}" for k in SB1_FIELDS))
     print(offsets.replace("@BANK_ACCOUNT@", str(save_abi["SB2.bankAccount"]))
-                 .replace("@BANK_INTEREST_DAY@", str(save_abi["SB2.bankInterestDay"])), end="")
+                 .replace("@BANK_INTEREST_DAY@", str(save_abi["SB2.bankInterestDay"]))
+                 .replace("@COMPETITION@", str(save_abi["SB2.competition"])), end="")
     # Derived from include/constants/global.h — never hand-edit this either.
     for name in ("SAVE_FORMAT_VERSION", "SAVE_FORMAT_LAYOUT_MIN"):
         print(f"  {name} = {save_format_constant(root, name)},")

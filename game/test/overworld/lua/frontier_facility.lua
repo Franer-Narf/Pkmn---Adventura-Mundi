@@ -405,6 +405,10 @@ end
 
 F.run(function()
   assert(F.boot(), "Game did not boot")
+  -- New games now include the special starter egg. Use exactly the four
+  -- fixture entrants so party selection cannot start on an ineligible egg.
+  for i = 0, 6 * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
+  F.w8(S.gPartiesCount, 0)
   giveMon(6, { 53, 89, 0, 0 }); giveMon(9, { 57, 58, 0, 0 }); giveMon(3, { 202, 89, 0, 0 }); giveMon(25, { 85, 0, 0, 0 })
   F.check("four Pokemon in the party", F.r8(S.gPartiesCount) == 4, "n=" .. F.r8(S.gPartiesCount))
   if frameType ~= 0 then

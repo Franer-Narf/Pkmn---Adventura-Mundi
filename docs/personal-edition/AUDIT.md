@@ -1,3 +1,7 @@
+## 8.2 — RF-31, RF-32, V32-12, O-06, V32-P04 y D-12
+
+Quedan acreditadas las reglas del motor eliminatorio y el vínculo entre la victoria, el derecho persistente y el abono bancario. La validación utiliza los especiales desde la ROM de juego. Los entrenadores, equipos, reglas de combate e interfaces de los torneos jugables pertenecen a la integración posterior. [Informe](PHASE8_2.md)
+
 ## 8.1 — RF-16, V32-11 y O-01 acreditados
 
 Las modalidades abiertas sortean equipos completos al tamaño y tipo que determinan sus reglas. Nivel 50 y Little Cup conservan sus listas. Las 22 plantillas nuevas cubren huecos documentados. Se conservan Simulación de líderes, recompensas y formatos originales. [Auditoría de equipos](PHASE8_1.md)
@@ -563,8 +567,8 @@ Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `
 | RF-28 | Ciclo de día y noche. | [TIME_SYSTEM.md](historico/v3.1/TIME_SYSTEM.md) | Sin auditar |
 | RF-29 | Estaciones del año de siete días reales. | [WEATHER_AND_SEASONS.md](historico/v3.1/WEATHER_AND_SEASONS.md) | Sin auditar |
 | RF-30 | Clima dinámico con efectos ambientales, de combate, cultivo y comportamiento. | [WEATHER_AND_SEASONS.md](historico/v3.1/WEATHER_AND_SEASONS.md) | Sin auditar |
-| RF-31 | Torneos regionales diarios. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Sin auditar |
-| RF-32 | Campeonato mundial diario. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Sin auditar |
+| RF-31 | Torneos regionales diarios. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Motor validado en 8.2. Integración jugable pendiente. |
+| RF-32 | Campeonato mundial diario. | [TOURNAMENTS.md](historico/v3.1/TOURNAMENTS.md) | Motor validado en 8.2. Integración jugable pendiente. |
 | RF-33 | MT reutilizables. | [REUSABLE_TMS.md](historico/v3.1/REUSABLE_TMS.md) | Sin auditar |
 | RF-34 | Acceso remoto al PC mediante un objeto especial. | [REMOTE_PC.md](historico/v3.1/REMOTE_PC.md) | Sin auditar |
 | RF-35 | Personalización de ropa, pelo y accesorios. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
@@ -611,7 +615,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-23 | RF-23.a amistad/especie/lugar/clima/hora/salud/entorno/sucesos; RF-23.b textos/animaciones sin interrupción repetitiva; RF-23.c persistencia del acompañante | M | `src/event_object_movement.c`, `src/rtc.c`, `src/field_weather.c` | Depende RF-05/28/30; presupuesto de sprites y texto. |
 | RF-24 | Hasta seis miembros no huevo del equipo activo, movimiento e interacción por ranura | Cerrado en 7.2–7.3, integrado en 7.9 | `src/private_garden.c`, `src/follower_helper.c` | Representación temporal, selección del acompañante conservada y oportunidad de regalo compartida. [Evidencias](PHASE7_CLOSE.md) |
 | RF-25 | Ciclo de cultivo, persistencia regional, tiempo y clima compatibles, cosecha madura persistente | Cerrado en 7.4 | `src/berry.c`, `src/private_garden_crops.c`, `src/clock.c` | Alcance validado y aprobado. [D-06 y pruebas](PHASE7_4.md#cierre-estable) |
-| RF-26 | Cuenta global por PC, interés de D-07, ahorro automático y acreditación íntegra o pendiente de premios | Validado hasta 7.7 | `src/bank.c`, `src/bank_menu.c`, `src/battle_script_commands.c` | Fase 8 pendiente para vincular el servicio de premios a un derecho persistente de cobro. [Evidencias](PHASE7_7.md) |
+| RF-26 | Cuenta global por PC, interés de D-07, ahorro automático y acreditación íntegra o pendiente de premios | Validado hasta 7.7 | `src/bank.c`, `src/bank_menu.c`, `src/battle_script_commands.c` | 8.2 enlaza el premio a un derecho persistente del motor. Pendiente la integración jugable. [Evidencias](PHASE7_7.md) |
 | RF-27 | Consola de IV y EV gratuita, con selección por ranura, edición reversible hasta confirmar y reparto opcional | Cerrado en 7.5 | `src/swsh_party_menu.c`, `data/maps/PrivateIsland_Chalet2F` | [V32-07, D-08 y pruebas](PHASE7_5.md) |
 | RF-28 | RF-28.a reloj y paletas/eventos; RF-28.b cultivos/acompañantes; RF-28.c historia y fallo RTC | P | `src/rtc.c`, `src/clock.c`, `include/config/overworld.h:93-98`; `FEATURES.md:241-252` declara día/noche | RTC falso desactivado; fallback no probado. |
 | RF-29 | RF-29.a cuatro estaciones de 7 días reales y ciclo 28; RF-29.b coherencia regional/efectos; RF-29.c sin cambiar encuentros/evolución/accesos; RF-29.d fecha de referencia | M+D | `src/rtc.c`, `src/field_weather.c`; no controlador estacional localizado | D-09; persistencia, calendario, retrocesos y paletas. |
@@ -678,8 +682,8 @@ La columna «base» remite a la clasificación y evidencia de código de las tab
 | RF-28 | RTC/día-noche existentes | Conservar fuente de tiempo; adaptar política de fallo | P-03, RTC ausente y retrocesos |
 | RF-29 | Sin estaciones acreditadas | Requisito estacional eliminado; paletas opcionales al final | No reservar estado ni recursos de estaciones |
 | RF-30 | Clima y combate existentes | Clima día/noche simplificado en mapas libres; adaptar efecto de combate | Clima fijo, porcentajes y transición temporal |
-| RF-31 | Battle Dome/Net reutilizables | Ocho participantes, cuadro ligero y 10 M ₽; nuevo estado diario compacto | D-12, RTC, banco, reintento y premio único |
-| RF-32 | Cuadro fijo de 15 documentado | 32 participantes, cuadro ligero y 20 M ₽; adaptar motor | Tres ligas, límite diario, banco y guardado |
+| RF-31 | Battle Dome/Net reutilizables | Ocho participantes, cuadro ligero y 10 M ₽ en 8.2 | Mostradores, catálogos y batallas pendientes |
+| RF-32 | Cuadro fijo de 15 documentado | 32 participantes, cuadro ligero y 30 M ₽ en 8.2 | Integración jugable y catálogos pendientes |
 | RF-33 | MT reutilizables acreditadas en 4.4 | Unicidad en entregas y compras mediante la propiedad global | Enseñanza, economía y persistencia en `TEST_PLAN.md` |
 | RF-34 | PC existente; objeto remoto no acreditado | Acceso en menú tras Liga Hoenn, sin objeto | Contextos seguros, equipo utilizable, banco remoto |
 | RF-35 | Estilos/colores existentes | Limitar a RF-14; retirar ropa/pelo/accesorios modulares | Seis sprites completos, memoria gráfica |
