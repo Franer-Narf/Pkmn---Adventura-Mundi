@@ -1,3 +1,7 @@
+## 8.5 — Validación conjunta de las decisiones de competición
+
+Se verifica D-12 con los catálogos y cuadros acordados, O-01 y O-06 con equipos completos y cruces NPC, y V32-P04 con el cobro íntegro de los cuatro premios. Se preserva D-07 y la preferencia global de ahorro. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Reglas del campeonato mundial
 
 Las tres Ligas habilitan el nuevo Mundial. Se disputan cinco combates individuales con el equipo activo, escalado del 85–115 % y curación entre rondas. Se abonan 30.000.000 ₽ al banco, además del título, la Chapa Dorada y los PB según 8.2. Bruno, Lance y Koga ocupan una sola plaza por personaje. La semilla decide qué variante regional de su equipo puede entrar en el cuadro. [Informe](PHASE8_4.md)
@@ -208,7 +212,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 4 combate/EXP | D-03 resuelta en 4.5 según la decisión de Liga. | P-05: scripts y legalidad de movimientos; suite de combate afectada. |
 | 5 exploración | 5.2 acredita las capacidades comunes y los sprites de bicicleta de Johto. 5.4 acredita el submenú y las 18 habilidades de campo. | 5.5 acredita las equivalencias de P-06 y el único permiso global, Vuelo. |
 | 6–7 propiedad/banco | D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación; D-11: acceso bancario remoto. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
-| 8 postgame | D-12: copas regionales acreditadas en 8.3; campeonato mundial en 8.4. | Validación conjunta de fase pendiente. |
+| 8 postgame | D-12: copas regionales acreditadas en 8.3 y campeonato mundial en 8.4. | Validación conjunta acreditada en 8.5. |
 | 9 colección/apariencia | D-11: acceso al PC remoto en zonas especiales. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
 | 10 localización/estabilización | P-09: variante de español; P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
 
@@ -269,7 +273,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | D-09 | Cerrada por eliminación de estaciones. Paletas opcionales al final, no requisito. |
 | D-10 | Cerrada por seis apariencias; recursos concretos de Johto/compatibilidad a auditar. |
 | D-11 | Parcialmente resuelta por O-11: menú tras Liga Hoenn, sin objeto. Pendientes zonas especiales y acceso bancario remoto. |
-| D-12 | 8.2 acredita tamaño, clasificación, intento por día virtual, reanudación, liquidación bancaria y premios secundarios del mundial. 8.3 acredita las reglas de combate, los catálogos y la integración regional. 8.4 acredita la integración y el cobro mundial. |
+| D-12 | 8.2 acredita tamaño, clasificación, intento por día virtual, reanudación, liquidación bancaria y premios secundarios del mundial. 8.3 acredita las reglas de combate, los catálogos y la integración regional. 8.4 acredita la integración y el cobro mundial. 8.5 verifica la independencia de los cuatro intentos y premios. |
 
 ## Cuestiones P-01–P-11 y comprobaciones nuevas
 
@@ -289,7 +293,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | V32-P01 | Comprobación técnica 1.3 realizada: 214 especies, umbral 107 y límite inferior estático de 105 encuentros directos de Hoenn más dos evoluciones; no sustituye un recorrido completo. |
 | V32-P02 | 5.2 comprobó las capacidades de bicicleta y los sprites Mach y Acro de Johto en ambos géneros. 5.4 comprobó el submenú íntegro y las 18 habilidades de campo en alcance dirigido. |
 | V32-P03 | Resuelta: 20/10 minutos en 2.1–2.2; nieve exterior produce granizo de combate en 2.4. Climas fijos protegidos. |
-| V32-P04 | 7.7 acredita el servicio bancario. 8.2 enlaza el derecho persistente con la final del motor y lo consume al abonar el premio íntegro. 8.3 acredita el cobro regional en el terminal. 8.4 acredita la integración y el cobro mundial. |
+| V32-P04 | 7.7 acredita el servicio bancario. 8.2 enlaza el derecho persistente con la final del motor y lo consume al abonar el premio íntegro. 8.3 acredita el cobro regional en el terminal. 8.4 acredita la integración y el cobro mundial. 8.5 verifica la independencia de los cuatro intentos y premios. |
 | V32-P05 | Verificar aritmética, representación y capacidad segura para 999.999.999 ₽; no reducir precios sin autorización. |
 
 No trasladar a v3.3 propuestas obsoletas de auditorías o especificaciones anteriores. Consultar al usuario únicamente por decisiones que afecten a la tarea autorizada; mientras tanto avanzar con tareas independientes permitidas.

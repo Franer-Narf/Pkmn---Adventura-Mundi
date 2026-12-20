@@ -1,3 +1,7 @@
+## 8.5 — Regresión integrada de la Fase 8
+
+Se añade una partida de 7.9 con las cuatro competiciones, viajes, dos generaciones, recuperación y un combate ordinario tras cobrar los premios. Se documenta por separado la victoria de una ronda de Kanto con equipo legal y sin ajustes de combate. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Regresión y validación mundial
 
 Los recorridos del mostrador distinguen victorias aceleradas y combates sin ajustes de combate. Se comprueban las tres Ligas, los cruces, los premios, los slots y la reanudación de un Mundial guardado en la ROM anterior, además de las tres copas, el Domo y Battle Net. [Informe](PHASE8_4.md)
