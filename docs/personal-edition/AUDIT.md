@@ -1,3 +1,7 @@
+## 7.9 — auditoría integrada de RF-24, RF-25, RF-26, RF-27 y RF-37
+
+Se acreditan los servicios domésticos en su alcance aprobado, el uso del equipo global y la recuperación conjunta de la generación anterior. El servicio bancario de premios tiene pruebas de abono completo o pendiente. La integración con campeonatos sigue pendiente. El resultado histórico de recuerdo regional permanece en 6/29. [Informe y trazabilidad](PHASE7_CLOSE.md)
+
 ## 7.8 — RF-37, V32-08 y ajuste del huevo inicial
 
 Hoenn, Johto e Isla Prima comparten dos plazas de crianza. Ruta 5 mantiene su plaza de entrenamiento separada. Se validan identidad, herencia, costes, viajes y recuperación. Los 100 pasos corresponden al inicial de Latios o Latias y los huevos ordinarios conservan los ciclos. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
@@ -601,7 +605,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-21 | Límites por etapa y forma, media ajustada, 2 % en la referencia y 98 % proporcional hasta ±20 | V | `src/wild_scaling.c`, `src/wild_encounter.c`, `src/wild_encounter_ow.c`, `src/dexnav.c` | Validación dirigida de 4.3. Ver tabla de evidencias y límites al comienzo de este documento. |
 | RF-22 | RF-22.a acariciar/alimentar/consultar/reaccionar; RF-22.b bayas y amistad limitada; RF-22.c sin hambre/sed/deterioro no aprobado | M | `src/event_object_movement.c`, `src/berry.c`, `src/pokemon.c` son bases reutilizables | Evitar EXP de amistad ilimitada y estados persistentes innecesarios. |
 | RF-23 | RF-23.a amistad/especie/lugar/clima/hora/salud/entorno/sucesos; RF-23.b textos/animaciones sin interrupción repetitiva; RF-23.c persistencia del acompañante | M | `src/event_object_movement.c`, `src/rtc.c`, `src/field_weather.c` | Depende RF-05/28/30; presupuesto de sprites y texto. |
-| RF-24 | RF-24.a máximo seis e identidad íntegra; RF-24.b exclusividad equipo/PC/EV/crianza; RF-24.c recuperación/movimiento/comportamiento; RF-24.d venta/mudanza y plazas | M+D | `RegionalTravelSave` ya identifica Pokémon para viaje, no residentes; `src/pokemon_storage_system.c` | D-05; no reutilizar identidad sin revisar semántica y guardado. Probar transferencias sin duplicación. |
+| RF-24 | Hasta seis miembros no huevo del equipo activo, movimiento e interacción por ranura | Cerrado en 7.2–7.3, integrado en 7.9 | `src/private_garden.c`, `src/follower_helper.c` | Representación temporal, selección del acompañante conservada y oportunidad de regalo compartida. [Evidencias](PHASE7_CLOSE.md) |
 | RF-25 | Ciclo de cultivo, persistencia regional, tiempo y clima compatibles, cosecha madura persistente | Cerrado en 7.4 | `src/berry.c`, `src/private_garden_crops.c`, `src/clock.c` | Alcance validado y aprobado. [D-06 y pruebas](PHASE7_4.md#cierre-estable) |
 | RF-26 | Cuenta global por PC, interés de D-07, ahorro automático y acreditación íntegra o pendiente de premios | Validado hasta 7.7 | `src/bank.c`, `src/bank_menu.c`, `src/battle_script_commands.c` | Fase 8 pendiente para vincular el servicio de premios a un derecho persistente de cobro. [Evidencias](PHASE7_7.md) |
 | RF-27 | Consola de IV y EV gratuita, con selección por ranura, edición reversible hasta confirmar y reparto opcional | Cerrado en 7.5 | `src/swsh_party_menu.c`, `data/maps/PrivateIsland_Chalet2F` | [V32-07, D-08 y pruebas](PHASE7_5.md) |

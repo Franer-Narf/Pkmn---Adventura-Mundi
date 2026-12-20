@@ -1,3 +1,7 @@
+## Fase 7 — completada en alcance dirigido
+
+7.1 a 7.9 quedan acreditadas para RF-24, RF-25, RF-27 y RF-37 y para los servicios bancarios de RF-26. El derecho de cobro y la entrega efectiva de premios pertenecen a los campeonatos de la Fase 8. [Subtareas y trazabilidad](PHASE7_CLOSE.md#subtareas-y-trazabilidad)
+
 ## 7.8 — guarderías y crianza tradicional
 
 7.8 cerrada en alcance dirigido. Se validan los mostradores originales, coste de retirada, herencia, huevos y persistencia. El inicial de Latios o Latias eclosiona después de 100 pasos válidos. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
@@ -71,7 +75,7 @@ Estado al 2026-12-06: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 4. Combate y progresión Pokémon | RF-07–10, RF-17, RF-21, RF-33 | 4.1–4.6 completadas. Fase 4 cerrada en alcance dirigido, incluida D-03 según la decisión de Liga. | Límites, huevos, debilitados, sorteos, revanchas, movimientos y regresiones dirigidas; suite de combate afectada evaluada. |
 | 5. Exploración y acompañante | RF-05, RF-06, RF-20, RF-22–23 | 5.1–5.9 completadas en alcance dirigido. RF-05, RF-06, RF-20, RF-22, RF-23, P-06 y V32-P02 quedan acreditados en ese alcance. Depende de viajes 1.4. | Sin saltos de historia, bloqueo o pérdida de equipo; sprites, medallas, colisiones y habilidades probados. |
 | 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Fase completada en alcance dirigido. Banco desde PC, propiedad, ferri, chalet amueblado, servicios domésticos y bases secretas coexistentes. Intereses, ahorro, premios y parcela pendientes en sus fases. El tiempo virtual se rige por la Fase 2. | Dos compras de 50 M ₽, una propiedad, cama y PC, transacciones sin doble cobro y recuperación coherente verificados. |
-| 7. Servicios domésticos | RF-24–27, RF-37 | Representación del equipo activo en parcela sin almacén, bayas, editor IV/EV existente, intereses/ahorro, guardería tradicional. Depende de fase 6 y tiempo de fase 2 para interés. | Persistencia y unicidad de equipo, crecimiento, editor legal, 2 % diario/25 % ahorro y crianza sin duplicaciones. |
+| 7. Servicios domésticos | RF-24–27, RF-37 | Fase completada en alcance dirigido. Equipo activo en parcela, cultivo, consola, intereses, ahorro y guardería tradicional. | Viajes, guardado y recuperación integrados acreditados en 7.9. Entrega de premios pendiente de los campeonatos de Fase 8. |
 | 8. Postgame y competiciones | RF-16, RF-31–32 | Reutilizar equipos completos existentes y cuadros ligeros; integrar banco y reloj antes de premios/torneos. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/20 M ₽ sin doble abono. |
 | 9. Colección, PC y apariencia | RF-14–15, RF-34–36 | Conservar Pokédex existente, validar obtención en solitario, PC remoto en menú tras Liga Hoenn, seis apariencias completas; sin editor modular. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |
 | 10. Idioma y estabilización | RF-18; regresión transversal de RF-02–04, RF-19 | Traducción completa, campañas enteras, guardado, memoria y gráficos, integración de todas las fases. | Recorridos completos y regresiones de las tres regiones; límites ROM/RAM/VRAM/guardado medidos; pendientes de la base cerrados o documentados honestamente. |

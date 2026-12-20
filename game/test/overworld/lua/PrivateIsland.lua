@@ -544,10 +544,43 @@ local function chalet(mode)
     and visitDock() and protected(funds-price,true) and identities()==team)
 end
 
+local function phase7Arrival()
+  local function base()
+    return bytes(F.sb1()+0x1E9C,160)..bytes(F.sb1()+0x2B1C,176)
+  end
+  local before = base()
+  if not F.check("the 6.9 generation opens with both deeds, the decorated base and both balances",
+    arrived(island,1) and at(2,8) and F.r32(S.gSaveCounter)==16
+      and F.money()==5001 and B.word()==0x80000000|799999998
+      and flag(0xDD8) and flag(0xDD9) and F.r8(F.sb1()+0x1E9C+18)==1) then return end
+  if not F.check("the domestic bank initializes the legacy interest day without retroactive credit",
+    B.openBank(false) and B.await(B.bank,"A") and B.word()==0x80000000|799999998
+      and F.r32(F.sb2()+S.SaveBlock2.bankInterestDay)==F.r32(F.sb2()+0xA4)+1
+      and B.leaveBank(false)) then return end
+  if not F.check("the saved hideout draws its original solid desk and keeps its decoration inventory",
+    B.warp(25,0,1,3) and base()==before
+      and F.r16(grid(1,5))&0xFFF==0xE87) then
+    F.L(string.format("Desk entry: %04x",F.r16(grid(1,5))))
+    F.shot("base-entry-failed"); return
+  end
+  F.shot("decorated-secret-base")
+  if not F.check("the normal ferry reaches the island and the original door admits the owner",
+    B.warp(port,harbor,8,11) and visitDock() and travel(48,34)
+      and (function() F.press("Up",18); return B.await(function()return arrived(island,1)end,nil,1200) end)()
+      and base()==before) then return end
+  if not F.route({{6,8},{2,8}},"legacy-PC") then return end
+  -- Keep the subsequent interest and reward checks away from the bank cap.
+  B.put(5001,1000)
+  F.check("saves the upgraded own file with its base, deeds and test balance",
+    B.saveContinue() and base()==before and B.amounts(5001,1000) and flag(0xDD8) and flag(0xDD9))
+end
+
 F.run(function()
   local mode = os.getenv("PW_ISLAND_CASE") or ""
   if F.check("boots the disposable own save through Continue",F.boot(nil,true)) then
-    if mode=="phase6-residential" or mode=="phase6-recovery" then
+    if mode=="phase7-arrival" then
+      phase7Arrival()
+    elseif mode=="phase6-residential" or mode=="phase6-recovery" then
       require("phase6_residential")(F,S,B,{
         arrived=arrived, bytes=bytes, flag=flag, terms=terms, confirmPrompt=confirmPrompt,
         travel=travel, visitDock=visitDock, visitHarbor=visitHarbor,

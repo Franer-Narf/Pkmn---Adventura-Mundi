@@ -1,3 +1,7 @@
+## 7.9 — migración y recuperación integrada
+
+Continuar admite las partidas propias probadas de 6.9 y 7.7. Ambos slots modernos tienen 14/14 sectores y checksum regional correcto. Tras invalidar el reciente, la generación anterior restaura conjuntamente saldos, fecha de interés, ahorro, propiedades, base decorada, equipo, cajas, cultivos y guarderías. [Inventario y límites de compatibilidad descendente](PHASE7_CLOSE.md#guardado-y-recuperación)
+
 ## 7.8 — persistencia de ambas guarderías y del huevo inicial
 
 El huevo inicial ocupa el antiguo bit Block Box RS de `BoxPokemon` y reutiliza su contador de incubación. El bit 3 de SaveBlock2 0x92 indica migración aplicada. Se mantienen v16/AMND, offsets y tamaños. Una ROM anterior interpreta el contador de pasos como ciclos mientras el huevo esté pendiente. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)

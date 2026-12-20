@@ -8,6 +8,7 @@ local B = require("bank_pc_lib")(F,S)
 
 local mode = os.getenv("PW_SEEKER_CASE") or "fresh"
 local rewardCase = os.getenv("PW_TRAINER_REWARD")
+local phase7 = os.getenv("PW_PHASE7_CHAIN") == "1"
 local seeker = 714
 local buffer = S.gStringVar4 + 960
 
@@ -397,6 +398,25 @@ local function ordinaryTrainerReward()
   setRecords({}, {}, {}, {318})
   if not F.check("reaches the original trainer for the first ordinary battle",warp(l[1],l[2],l[3],l[4])) then return end
   battle(l[5],l[6],318,false)
+  if phase7 then
+    F.check("returns to the chalet with the same six Pokémon and both daycare banks occupied",
+      B.warp(101,1,2,8) and B.saveContinue() and F.r8(S.gPartiesCount)==6
+        and F.r32(F.sb1()+S.SaveBlock1.daycare+280)~=0 and F.r32(F.sb3()+S.SaveBlock3.route5DayCareMon)~=0)
+  end
+end
+
+local function phase7Interest()
+  if not (B.openBank(false) and B.await(B.bank,"A")) then return false end
+  local account = B.word()
+  local balance = account & 0x3FFFFFFF
+  local paid = F.r32(F.sb2()+S.SaveBlock2.bankInterestDay)
+  local clock = F.sb2()
+  F.w8(clock+16,F.r8(clock+16)//30*30+29); F.w8(clock+17,59); F.w8(clock+18,0)
+  F.idle(65)
+  F.shot("interest-before-trainer-award")
+  return account & 0xC0000000==0x80000000 and balance>0
+    and B.word()==account+balance//50 and F.r32(F.sb2()+S.SaveBlock2.bankInterestDay)==paid+1
+    and B.leaveBank(false)
 end
 
 local function fresh()
@@ -476,8 +496,13 @@ F.run(function()
     fresh()
   else
     F.check("older own v16/AMND save loads", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and F.r32(F.sb2() + 0xF2C) == 0x444E4D41)
-    prepare()
-    if rewardCase then
+    if phase7 then
+      if not F.check("the domestic bank credits one day of 2 percent before the actual battle",phase7Interest()) then F.finish(); return end
+      setRecords({}, {0x94F, 0x950, 0x951, 0x952})
+    else
+      prepare()
+    end
+    if rewardCase and not phase7 then
       local cash = rewardCase=="wallet-full" and 999999 or 420
       local funds = rewardCase=="bank-near-cap" and 999999990 or 200
       B.put(cash,funds)

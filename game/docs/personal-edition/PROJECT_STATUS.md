@@ -1,3 +1,7 @@
+## 7.9 — Fase 7 completada en alcance dirigido
+
+7.9 integra en una sola partida la parcela, los residentes y sus interacciones, el huerto de 28 posiciones, la consola, el banco, la base secreta y las guarderías. La regresión supera 143/143 comprobaciones en mGBA sobre los artefactos idénticos a 7.8. Se conservan v16/AMND y las decisiones aprobadas. La entrega efectiva de premios de campeonato corresponde a la Fase 8 y requiere autorización para iniciarse. [Informe de cierre](PHASE7_CLOSE.md)
+
 ## 7.8 — guarderías e incubación inicial estables
 
 `adventura-7.8-stable` acredita RF-37 y V32-08 en las guarderías originales. La autorización posterior recupera los 100 pasos válidos del huevo inicial de Latios o Latias y conserva su progreso en el PC, al guardar y entre regiones. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)

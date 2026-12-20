@@ -1,3 +1,7 @@
+## 7.9 — regresión integrada de la Fase 7
+
+143/143 comprobaciones en once casos de mGBA, además de ABI 82/82, constantes 26/26, exclusión de Arceus 18/18 y ambos slots con 14/14 sectores y checksum regional válido. Las cifras de las subtareas anteriores se conservan como evidencia reutilizada. El resultado histórico de recuerdo regional 6/29 permanece sin aprobar. Sus expectativas de restauración de equipos regionales están sustituidas por el equipo global, evaluado con las puertas reales del Hub. [Matriz de resultados y reproducción](PHASE7_CLOSE.md#regresión-integrada-en-mgba)
+
 ## 7.8 — validación dirigida de guarderías y del huevo inicial
 
 El checkpoint de guarderías pasó 221/221 comprobaciones Lua y 13/13 pruebas C. La ROM final pasó 119/119 comprobaciones Lua adicionales, con los pasos 99 y 100, PC, migración, viajes y recuperación. ABI 82/82, constantes 26/26, Arceus 18/18 y 14/14 sectores por slot. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)

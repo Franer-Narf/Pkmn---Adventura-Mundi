@@ -1,3 +1,7 @@
+## 7.9 — artefactos de 7.8 verificados
+
+La regresión se ejecutó sobre la ROM y el ELF del bundle inmutable de 7.8. SHA-256 de ROM, ELF y mapa de enlace coinciden con la compilación validada. ROM enlazada de 23.184.448 B, EWRAM de 239.492 B e IWRAM de 28.204 B. [Hashes, recursos y comandos](PHASE7_CLOSE.md#recursos-y-artefactos)
+
 ## 7.8 — compilación final de guarderías e incubación
 
 Compilación incremental desde `game/` con `make modern -j8`. ROM enlazada de 23.184.448 B, EWRAM de 239.492 B e IWRAM de 28.204 B. El informe conserva los hashes de la base y de la entrega final. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)

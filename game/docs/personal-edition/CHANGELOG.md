@@ -1,3 +1,7 @@
+## 7.9 — cierre dirigido de la Fase 7
+
+Se consolida la compatibilidad con partidas propias de 6.9 y 7.7 y la coexistencia de parcela, servicios, banco, base secreta y guarderías. Se acredita la recuperación de una sola generación y se reutilizan los artefactos jugables de 7.8. [Regresión, recursos y requisitos](PHASE7_CLOSE.md)
+
 ## 7.8 — guarderías tradicionales e incubación inicial
 
 Se acreditan las guarderías originales en las tres regiones. El huevo inicial de Latios o Latias cuenta 100 pasos al llevarlo en el equipo, también en partidas propias anteriores donde sigue sin eclosionar. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
