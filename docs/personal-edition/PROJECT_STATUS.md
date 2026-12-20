@@ -1,3 +1,7 @@
+## 8.5 — Fase 8 completada en alcance dirigido
+
+8.5 integra Battle Net, las tres copas, el Mundial, el Domo convencional, el banco y los viajes sobre los artefactos de 8.4. Las cuatro competiciones conservan intentos y premios independientes. Una partida propia de 7.9 cargó y guardó en v16/AMND. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Campeonato mundial
 
 RF-32 queda integrado en el mostrador del Domo tras superar las tres Ligas. El campeonato diario usa un cuadro de 32, cinco rondas y cobro bancario íntegro de 30.000.000 ₽. Las partidas con el Mundial anterior en curso conservan su reanudación. [Informe](PHASE8_4.md)
@@ -8,15 +12,15 @@ RF-31 queda implementado en los terminales de las Ligas. Las copas individuales 
 
 ## 8.2 — motor común de competiciones
 
-Motor validado para los cuadros de ocho y 32 participantes. Las inscripciones, el cuadro activo y los premios íntegros sobreviven a Guardar y Continuar. La integración con los mostradores, los catálogos y los combates jugables queda pendiente. [Informe](PHASE8_2.md)
+Motor validado para los cuadros de ocho y 32 participantes. Las inscripciones, el cuadro activo y los premios íntegros sobreviven a Guardar y Continuar. Las integraciones jugables se acreditan en 8.3 y 8.4. [Informe](PHASE8_2.md)
 
 ## 8.1 — Battle Net procedural estable
 
-162/162 comprobaciones en mGBA y 54/54 combinaciones de tipo y tamaño verificadas. Las 22 plantillas nuevas reutilizan sets del Frente Batalla. El filtro afecta solo a oponentes procedurales y excluye equipos con legendarios o singulares. 8.2 requiere autorización. [Informe](PHASE8_1.md)
+162/162 comprobaciones en mGBA y 54/54 combinaciones de tipo y tamaño verificadas. Las 22 plantillas nuevas reutilizan sets del Frente Batalla. El filtro afecta solo a oponentes procedurales y excluye equipos con legendarios o singulares. La integración posterior se documenta en el cierre de fase. [Informe](PHASE8_1.md)
 
 ## 7.9 — Fase 7 completada en alcance dirigido
 
-7.9 integra en una sola partida la parcela, los residentes y sus interacciones, el huerto de 28 posiciones, la consola, el banco, la base secreta y las guarderías. La regresión supera 143/143 comprobaciones en mGBA sobre los artefactos idénticos a 7.8. Se conservan v16/AMND y las decisiones aprobadas. La entrega efectiva de premios de campeonato corresponde a la Fase 8 y requiere autorización para iniciarse. [Informe de cierre](PHASE7_CLOSE.md)
+7.9 integra en una sola partida la parcela, los residentes y sus interacciones, el huerto de 28 posiciones, la consola, el banco, la base secreta y las guarderías. La regresión supera 143/143 comprobaciones en mGBA sobre los artefactos idénticos a 7.8. Se conservan v16/AMND y las decisiones aprobadas. La entrega efectiva de premios de campeonato se acredita en la Fase 8. [Informe de cierre](PHASE7_CLOSE.md)
 
 ## 7.8 — guarderías e incubación inicial estables
 

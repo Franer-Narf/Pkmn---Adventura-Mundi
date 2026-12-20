@@ -1,3 +1,7 @@
+## 8.5 — Artefactos del cierre de la Fase 8
+
+Se reutilizaron la ROM, el ELF y el mapa de enlace de 8.4, verificados por SHA-256. La comparación con 7.9, las comprobaciones y la reproducción quedan consolidadas en el informe. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Compilación del campeonato mundial
 
 Compilación incremental con `make modern -j8`. Los comandos, las mediciones y los SHA-256 reproducibles constan en el informe. [Informe](PHASE8_4.md)

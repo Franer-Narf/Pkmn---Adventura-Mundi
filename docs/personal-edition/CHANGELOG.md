@@ -1,3 +1,7 @@
+## 8.5 — Cierre dirigido de la Fase 8
+
+Consolida Battle Net, las copas regionales, el Mundial y su coexistencia con Domo, banco y viajes. Reutiliza los artefactos de 8.4. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Campeonato mundial
 
 Integra el cuadro diario de 32 en el mostrador del Domo, con cinco rondas, reanudación y abono bancario de 30.000.000 ₽. Conserva los premios secundarios y permite terminar campeonatos del Domo guardados en versiones anteriores. [Informe](PHASE8_4.md)

@@ -1,3 +1,7 @@
+## 8.5 — Compatibilidad desde 7.9 y recuperación integrada
+
+La partida propia de 7.9 parte del registro de competición vacío. Ambos slots modernos conservaron 14/14 sectores y checksum regional. Una copia dañada recupera juntos cuatro derechos pendientes, los intentos, el cuadro y la cuenta cerrada. Los 44 B en 0xF54–0xF7F siguen libres. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Guardado del campeonato mundial
 
 El Mundial usa los 24 B de competición de 8.2 en 0xF3C. El catálogo 0x104 mantiene un orden fijo. Se conservan v16/AMND, offsets, checksums y el estado independiente del antiguo campeonato del Domo, incluidos sus derechos a Chapas Doradas. [Informe](PHASE8_4.md)

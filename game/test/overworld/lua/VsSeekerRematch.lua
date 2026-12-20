@@ -229,7 +229,8 @@ end
 local function finishBattle(originalLevels)
   local lastTurn, stable = -1, true
   local rewardText
-  for frame = 1, (mode == "story" and 22000 or 12500) do
+  local budget = (mode == "story" or phase7) and 24000 or 12500
+  for frame = 1, budget do
     if awake() then return true, stable, rewardText end
     if rewardCase and not rewardText and inBattle() and F.outcome() == 1 then
       local text = displayedRewardText()
@@ -259,7 +260,7 @@ local function finishBattle(originalLevels)
     end
   end
   F.shot("battle_timeout")
-  return false, stable
+  return false, stable, rewardText
 end
 
 local function experience(slot)

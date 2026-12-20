@@ -1,3 +1,7 @@
+## 8.5 — Balance acumulado de la Fase 8
+
+Frente a 7.9, la ROM enlazada suma 8.304 B, EWRAM 60 B e IWRAM 24 B. Los 24 B de competición dejan 44 B libres en el sector de SaveBlock2. El cierre 8.5 añade 0 B en todos esos recursos. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Recursos del campeonato mundial
 
 El catálogo mundial reutiliza las referencias a equipos existentes y las plantillas de Rojo y Jessie. El registro persistente de 24 B y los recursos gráficos existentes cubren las 32 plazas. El informe compara los artefactos enlazados con 8.3. [Informe](PHASE8_4.md)

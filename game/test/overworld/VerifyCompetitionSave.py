@@ -34,11 +34,26 @@ def verify_world(prior, latest):
     print("World: pending rights and settled prizes belong to separate generations.")
 
 
+def verify_phase8(prior, latest):
+    a, b = competition(prior), competition(latest)
+    assert a[:5] == b[:5] and a[2:5] == (0x104, 37, 15)
+    assert a[5:9] == (15, 3, 5, 3) and b[5:9] == (0, 3, 5, 3)
+    account = V["SB2.bankAccount"]
+    interest = V["SB2.bankInterestDay"]
+    assert prior.u32(prior.sb2, account) == 0
+    assert latest.u32(latest.sb2, account) == (0x80000000 | 61200000)
+    assert struct.unpack_from("<Q", prior.sb2, interest)[0] == a[0] + 1
+    assert struct.unpack_from("<Q", latest.sb2, interest)[0] == a[0] + 2
+    print("Phase 8: pending rights, attempts, bank, savings and interest match both generations.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("saved", type=Path)
     parser.add_argument("damaged_copy", type=Path)
-    parser.add_argument("--world", action="store_true", help="Check the world pending/settled fixture")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--world", action="store_true", help="Check the world pending/settled fixture")
+    mode.add_argument("--phase8", action="store_true", help="Check the integrated Phase 8 fixture")
     args = parser.parse_args()
     if args.saved.resolve() == args.damaged_copy.resolve():
         parser.error("provide a distinct output path")
@@ -48,7 +63,9 @@ def main():
     counter = latest.save_counter if args.world else 26
     verify_generation(prior, counter - 1)
     verify_generation(latest, counter)
-    if args.world:
+    if args.phase8:
+        verify_phase8(prior, latest)
+    elif args.world:
         verify_world(prior, latest)
     else:
         assert competition(prior) == (128, 0x89011234, 301, 136, 9, 1, 3, 2, 1, 0, 0, 0)

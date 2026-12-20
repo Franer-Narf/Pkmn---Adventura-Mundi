@@ -1,3 +1,7 @@
+## 8.5 — Convivencia de los sistemas de competición
+
+Los catálogos estables y el motor de cuadro reconstruyen el rival a partir de semilla y progreso. El banco comparte generación con las máscaras de intentos y premios. Battle Net y las partidas del Domo anterior conservan su propio flujo. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — Mostrador y catálogo mundial
 
 El mostrador usa `competition_desk.c` y el motor de 8.2. El catálogo estable 0x104 referencia los catálogos regionales y los equipos de Rojo y Jessie. Los callbacks y la reanudación del Domo anterior siguen usando su propio estado. [Informe](PHASE8_4.md)

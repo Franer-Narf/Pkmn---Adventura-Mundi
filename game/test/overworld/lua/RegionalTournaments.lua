@@ -299,7 +299,7 @@ local function advanceAndAnchorBank(balance)
   F.w32(s+S.SaveBlock2.bankInterestDay+4,0)
 end
 
-local function travel()
+local function travel(target)
   local function travelMenu()
     return B.main() or yesNo() or F.taskLive(S.Task_CallYesOrNoCallback)
   end
@@ -317,6 +317,10 @@ local function travel()
     return B.await(function()
       return F.grp()~=100 and F.r8(F.sb2()+S.SaveBlock2.currentRegion)==region and B.unlocked()
     end,"A",2600)
+  end
+  if target then
+    local gates={[1]=11,[2]=16,[3]=21}
+    return toHub() and cross(target,gates[target])
   end
   return toHub() and cross(2,16) and toHub() and cross(1,11)
     and toHub() and cross(3,21)
@@ -480,42 +484,163 @@ local function worldClaim(choice)
   return choose(3) and cupMenu() and choose(choice) and cupMenu()
 end
 
-local function runNaturalWorld()
-  for _,id in ipairs({0xA48,0xA49,0xA4A}) do flag(id,true) end
+local function engineCall(name, ...)
+  assert(B.unlocked(), "instrumental call requires free field controls")
+  local args={S.gSpecialVar_0x8004,S.gSpecialVar_0x8005}
+  for i,v in ipairs({...}) do F.w16(args[i],v) end
+  local index=S["SPECIAL_Special_Competition"..name]
+  local bytes=string.pack("<BI2I2B",0x26,0x800D,index,2)
+  local ptr,ctx=S.gStringVar4+960,S.sGlobalScriptContext
+  for i=1,#bytes do F.w8(ptr+i-1,bytes:byte(i)) end
+  F.w8(ctx,0);F.w8(ctx+1,1);F.w32(ctx+4,0)
+  F.w32(ctx+S.ScriptCtx.scriptPtr,ptr)
+  F.w8(S.sGlobalScriptContextStatus,0)
+  F.idle(2)
+  return F.r16(S.gSpecialVar_Result)
+end
+
+local function playResults(count)
+  for _=1,count do
+    if engineCall("NextBattle")~=1 or engineCall("RecordResult",1)~=1
+      or engineCall("RecordResult",1)~=0 then return false end
+  end
+  return true
+end
+
+local function firstPair()
+  if engineCall("ReadMatch",0,0)~=1 then return nil end
+  return string.format("%d/%d/%d",F.r16(S.gSpecialVar_0x8006),
+    F.r16(S.gSpecialVar_0x8007),F.r16(S.gSpecialVar_0x8008))
+end
+
+local function runPhase8()
+  local initial=state()
+  local members=identity()
+  local generation=F.r32(S.gSaveCounter)
+  if not F.check("original 7.9 slot boots with the empty competition record and original balances",
+    generation==23 and initial.status==0 and initial.tried==0 and initial.pending==0
+      and disciplineMoney(12367) and F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3) then return end
+  for _,d in ipairs({desks.hoenn,desks.johto,desks.kanto}) do flag(d.league,true) end
+  setBank(nil) -- Fixture setup to accumulate four unpaid rights.
+  local sequence={desks.hoenn,desks.johto,desks.kanto,desks.world}
+  local regions={1,2,3,1}
+  local pending, day=0,nil
+  for i,d in ipairs(sequence) do
+    if not F.check("real Hub Pass travel preserves prior entries and prizes before Cup "..i,
+      travel(regions[i]) and state().tried==pending and state().pending==pending
+        and identity()==members and disciplineMoney(nil)) then return end
+    local bit=1<<d.id
+    if not F.check("actual registrar enters a separate same-day competition "..d.id,
+      engineCall("CanEnter",d.id)==0 and deskMenu(d) and cupMenu() and enter(true,false) and exit()
+        and state().status==1 and state().id==d.id and state().tried==(pending|bit)
+        and state().pending==pending and (day==nil or state().day==day)) then return end
+    day=state().day
+    if i==4 then
+      local seed,pair=state().seed,firstPair()
+      if not F.check("active world draw and three prior rights survive Save/Continue",
+        engineCall("CanEnter",0)==3 and playResults(2) and pair and B.saveContinue()
+          and state().status==1 and state().wins==2 and state().seed==seed and state().tried==15
+          and state().pending==7 and firstPair()==pair and identity()==members
+          and disciplineMoney(nil)) then return end
+      F.shot("active-world-with-prizes")
+      if not F.check("conventional Dome menu and cancel leave the World round intact",
+        B.warp(26,18,5,11) and (function() F.face("Up");return cupMenu() end)()
+          and exit() and state().wins==2 and state().pending==7 and firstPair()==pair) then return end
+      local h=desks.hoenn
+      if not F.check("Battle Net menu remains available during the World Championship",
+        B.warp(h.g,h.m,h.x,h.y) and (function() F.face("Up");return cupMenu() end)()
+          and choose(0) and cupMenu() and F.r8(S.sMenu+S.Menu.maxCursorPos)==2
+          and exit() and state().wins==2 and state().pending==7 and firstPair()==pair) then return end
+      if not F.check("returns to the World registrar and resumes the same round",
+        openRegistrar() and cupMenu() and nextRound(false) and exit()
+          and state().seed==seed and state().wins==2 and firstPair()==pair) then return end
+    end
+    pending=pending|bit
+    if not F.check("isolated prize after the native result transition for Cup "..i,
+      playResults(3) and state().status==3 and state().pending==pending and disciplineMoney(nil)
+        and engineCall("CanEnter",d.id)==4) then return end
+  end
+  if not F.check("one saved generation retains all four pending rights and attempts",
+    B.saveContinue() and state().pending==15 and state().tried==15 and state().wins==5
+      and disciplineMoney(nil) and identity()==members) then return end
+
+  if not F.check("ordinary PC opens the account with saving enabled",
+    B.warp(2,2,10,2) and B.openBank(false) and B.await(B.opening)
+      and B.choose(0) and B.await(B.bank) and disciplineMoney(0) and B.leaveBank(false)) then return end
+  local balance=0
+  for i,d in ipairs(sequence) do
+    local function claim()
+      if d.id==3 then return worldClaim(0) end
+      return choose(3) and cupMenu()
+    end
+    local bit=1<<d.id
+    pending=pending~bit
+    balance=balance+(i==4 and 30000000 or 10000000)
+    if not F.check("registrar pays the complete prize once for Cup "..i,
+      deskMenu(d) and cupMenu() and claim() and disciplineMoney(balance) and state().pending==pending
+        and claim() and disciplineMoney(balance) and exit() and state().day==day
+        and engineCall("CanEnter",d.id)==5) then return end
+  end
+  setResultClock()
+  for id=0,3 do
+    if not F.check("new virtual day refreshes Cup "..id,engineCall("CanEnter",id)==0) then return end
+  end
+  if not F.check("one day of interest credits 1.2M and the bank cannot pay it twice",
+    B.warp(2,2,10,2) and B.openBank(false) and B.await(B.bank) and disciplineMoney(61200000)
+      and B.leaveBank(false) and B.openBank(false) and B.await(B.bank)
+      and disciplineMoney(61200000) and B.leaveBank(false)) then return end
+  F.check("latest generation keeps the 61.2M, cash, team, used attempts and zero pending rights",
+    B.saveContinue() and disciplineMoney(61200000) and identity()==members and state().tried==15
+      and state().pending==0 and state().status==3 and state().wins==5)
+end
+
+local function runNaturalRounds()
+  -- The 7.9 fixture has already won Hoenn's League.
+  if name=="world" then
+    for _,id in ipairs({0xA48,0xA49,0xA4A}) do flag(id,true) end
+  end
   local options=F.sb2()+S.SaveBlock2.optionsU16
   F.w16(options,F.r16(options)|0x600) -- SET and short animations, no combat data edits.
-  if not F.check("original level 100 party loaded without editing it",
-    F.r8(mon(0,0)+S.Pokemon.level)==100) then return end
-  if state().status==1 and state().id==0 then
+  local function levelReference()
+    local level=0
+    for i=0,F.r8(S.gPartiesCount)-1 do
+      local addr=mon(0,i)
+      if F.r8(addr+19)&6==2 then level=math.max(level,F.r8(addr+S.Pokemon.level)) end
+    end
+    return level
+  end
+  local reference=levelReference()
+  if not F.check("uses the original saved party without editing it",reference>0,"level="..reference) then return end
+  if name=="world" and state().status==1 and state().id==0 then
     if not F.check("the active Hoenn cup can be withdrawn before entering the World Championship",
       deskMenu(desks.hoenn) and cupMenu() and choose(2) and B.await(yesNo,"A",900)
         and selectYes() and cupMenu() and state().status==2 and exit()) then return end
   end
   F.idle(tonumber(os.getenv("PW_NATURAL_WAIT")) or 0)
-  if not F.check("a loaded party can use the registrar",openRegistrar() and cupMenu()) then return end
-  if not F.check("the loaded party enters its first world battle",
-    enter(true,true) and B.await(onTurn,"A",4700) and verifyParty(100)) then
-    F.shot("natural-entry")
-    return
+  if not F.check("a loaded party can use the registrar",deskMenu(desk) and cupMenu()) then return end
+  local rounds=tonumber(os.getenv("PW_NATURAL_ROUNDS")) or 1
+  for round=1,rounds do
+    reference=levelReference()
+    local launched=round==1 and enter(true,true) or round>1 and nextRound(true)
+    if not F.check("the loaded party enters tournament battle "..round,
+      launched and B.await(onTurn,"A",4700) and verifyParty(reference)) then return end
+    local partyKey=F.forcedSwitchKeys()
+    F.shot("natural-match-"..round)
+    for _=1,3800 do
+      if F.ow() and (state().wins>=round or state().status==2) then break end
+      if F.cb2()==(S.CB2_UpdatePartyMenu&~1) then B.tap(partyKey(),12)
+      else B.tap("A",8) end
+    end
+    local returned=cupMenu()
+    local result,outcome=state(),F.r8(S.gBattleOutcome)
+    local won=outcome==1 and result.wins==round and (result.status==1 or result.status==3)
+    if not F.check("unmodified battle outcome was reflected in the bracket", returned
+      and (won or outcome==2 and result.wins==round-1 and result.status==2),
+      string.format("menu=%s outcome=%d wins=%d status=%d",tostring(returned),
+        outcome,result.wins,result.status)) then return end
+    F.shot("without-battle-edits-"..round)
+    if not won then return end
   end
-  local partyKey=F.forcedSwitchKeys()
-  F.L("loaded lead's first move="..F.r16(S.gBattleMons+S.BattlePokemon.moves)
-    .." PP="..F.r8(S.gBattleMons+S.BattlePokemon.pp))
-  F.shot("natural-match")
-  for _=1,3800 do
-    if F.ow() and state().wins>0 then break end
-    if F.ow() and state().status==2 then break end
-    if F.cb2()==(S.CB2_UpdatePartyMenu&~1) then B.tap(partyKey(),12)
-    else B.tap("A",8) end
-  end
-  local returned=cupMenu()
-  local result,outcome=state(),F.r8(S.gBattleOutcome)
-  F.check("unmodified battle outcome was reflected in the world bracket", returned
-    and (outcome==1 and result.wins==1 and result.status==1
-      or outcome==2 and result.wins==0 and result.status==2),
-    string.format("menu=%s outcome=%d wins=%d status=%d",tostring(returned),
-      outcome,result.wins,result.status))
-  F.shot("without-battle-edits")
 end
 
 local function finishPending(seed, amount)
@@ -621,8 +746,16 @@ end
 
 F.run(function()
   if F.check("own v16 save boots through the Continue menu",F.boot(nil,true)) then
-    if name~="world" then run()
-    elseif worldMode=="natural" then runNaturalWorld()
+    if worldMode=="phase8" then runPhase8()
+    elseif worldMode=="phase8-recovery" then
+      F.check("recovers all four pending rights and their earlier bank balance together",
+        state().status==3 and state().wins==5 and state().tried==15
+          and state().pending==15 and disciplineMoney(nil) and F.r32(S.gSaveCounter)==25)
+      for id=0,3 do
+        F.check("recovered right blocks only its own Cup "..id,engineCall("CanEnter",id)==4)
+      end
+    elseif worldMode=="natural" then runNaturalRounds()
+    elseif name~="world" then run()
     elseif worldMode=="pending-retry" then
       if F.check("own World save retains both pending prizes",
         state().status==3 and state().wins==5 and state().pending==8 and owedCaps()==3

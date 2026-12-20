@@ -1,3 +1,7 @@
+## 8.5 — RF-16, RF-26, RF-31 y RF-32
+
+La regresión confirma la independencia de los cuatro intentos diarios y premios, la entrega de 10/30 M ₽ íntegros al banco, el interés y el ahorro ordinario. La validación conserva la reanudación del Mundial anterior y el acceso al Domo convencional. [Cierre y evidencias](PHASE8_CLOSE.md)
+
 ## 8.4 — RF-32, V32-12, O-06, V32-P04 y D-12
 
 El Mundial diario se acredita con 32 participantes, cinco rondas y 37 personajes elegibles por edición. Los equipos completos se cargan al combatir. Se conserva el derecho al premio íntegro hasta el abono y la reanudación del Mundial anterior. [Informe](PHASE8_4.md)
@@ -560,7 +564,7 @@ Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `
 | RF-13 | Cama y PC en la vivienda. | [HOUSING.md](historico/v3.1/HOUSING.md) | Sin auditar |
 | RF-14 | Sprites personalizados del protagonista. | [CUSTOMIZATION.md](historico/v3.1/CUSTOMIZATION.md) | Sin auditar |
 | RF-15 | Pokédex completamente obtenible sin ayuda externa. | [POKEDEX.md](historico/v3.1/POKEDEX.md) | Sin auditar |
-| RF-16 | Postgame con entrenadores generados proceduralmente. | [POSTGAME.md](historico/v3.1/POSTGAME.md) | Sin auditar |
+| RF-16 | Postgame con entrenadores generados proceduralmente. | [POSTGAME.md](historico/v3.1/POSTGAME.md) | Acreditado en 8.1 y 8.5. |
 | RF-17 | Revanchas ilimitadas mediante Buscapelea. | [REMATCHES.md](historico/v3.1/REMATCHES.md) | Sin auditar |
 | RF-18 | Traducción completa al español. | [TRANSLATION.md](historico/v3.1/TRANSLATION.md) | Sin auditar |
 | RF-19 | Arquitectura preparada para futuras regiones. | [REGIONS.md](historico/v3.1/REGIONS.md) | Sin auditar |
@@ -570,7 +574,7 @@ Fecha: 2026-12-02. Base `2c690f10db1f39f1ca325109abee2d01911f8c59`, rama local `
 | RF-23 | Reacciones del acompañante según amistad y entorno. | [FOLLOWERS.md](historico/v3.1/FOLLOWERS.md) | Sin auditar |
 | RF-24 | Hasta seis Pokémon viviendo libremente dentro de la propiedad. | [RESIDENT_POKEMON.md](historico/v3.1/RESIDENT_POKEMON.md) | Sin auditar |
 | RF-25 | Jardín propio y cultivo de bayas. | [GARDENING.md](historico/v3.1/GARDENING.md) | Sin auditar |
-| RF-26 | Banco y cuenta de ahorros con intereses diarios. | [BANKING.md](historico/v3.1/BANKING.md) | Sin auditar |
+| RF-26 | Banco y cuenta de ahorros con intereses diarios. | [BANKING.md](historico/v3.1/BANKING.md) | Acreditado en alcance dirigido. El cobro de competiciones se integra en 8.3–8.5. |
 | RF-27 | Entrenamiento de EV en instalaciones propias mediante tiempo. | [EV_TRAINING.md](historico/v3.1/EV_TRAINING.md) | Sin auditar |
 | RF-28 | Ciclo de día y noche. | [TIME_SYSTEM.md](historico/v3.1/TIME_SYSTEM.md) | Sin auditar |
 | RF-29 | Estaciones del año de siete días reales. | [WEATHER_AND_SEASONS.md](historico/v3.1/WEATHER_AND_SEASONS.md) | Sin auditar |
@@ -606,7 +610,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-13 | RF-13.a cama cura equipo; RF-13.b PC global; RF-13.c acceso desde vivienda | M | `src/pokemon_storage_system.c` y scripts de centros son componentes existentes | Depende de RF-11/04; probar estado de equipo y cajas. |
 | RF-14 | RF-14.a sprites completos y colores; RF-14.b persistencia; RF-14.c caminar, correr, bici, monturas, Surf, Vuelo, combate y campo | E | `src/player_outfit.c`, `src/data/player_outfits/`; `FEATURES.md:304-310` enumera cuatro estilos y seis colores | Recorrer animaciones, sexo, mapa, combate y coste gráfico. |
 | RF-15 | RF-15.a distinguir especies implementadas/obtenibles/requeridas; RF-15.b evolución/ítems sin intercambio; RF-15.c legendarios fallidos recuperables; RF-15.d Arceus excluido | P | `POKEDEX.md`, `src/pokedex.c`, `src/data/pokemon/`; `FEATURES.md` afirma 404 obtenibles | 404 es afirmación documental, no censo probado; revisar rutas de obtención. |
-| RF-16 | RF-16.a Battle Net indefinida; RF-16.b equipos coherentes/legales/variados; RF-16.c dificultad y nivel 100; RF-16.d RNG reproducible y exclusiones | P | `src/battle_net.c:425-814`, `data/scripts/battle_net.inc` | La selección existente no acredita todo §22. Revisar pools, movimientos y premios. |
+| RF-16 | RF-16.a Battle Net indefinida; RF-16.b equipos coherentes/legales/variados; RF-16.c dificultad y nivel 100; RF-16.d RNG reproducible y exclusiones | Acreditado en 8.1 y 8.5 | `src/battle_net.c`, `data/scripts/battle_net.inc` | [Regresión y evidencias](PHASE8_CLOSE.md) |
 | RF-17 | RF-17.a recarga 100 pasos persistente; RF-17.b 50 % independiente/visible y consumo sin respuestas; RF-17.c interiores/cuevas/gimnasios y derrotados; RF-17.d sin premios únicos y niveles nuevos; RF-17.e obtención/solicitudes/jefes | P+D | `src/vs_seeker.c:233`, `FEATURES.md:162-173` describe solo Kanto y 85 grupos | D-03; cobertura y probabilidad no demostradas. Pruebas con semillas y todos los contextos. |
 | RF-18 | RF-18.a diálogos/menús/mapas/combate; RF-18.b objetos, movimientos, habilidades y Pokédex; RF-18.c caracteres/anchos y exclusión narrativa | M | `data/text/`, `charmap.txt`; cadenas y `FEATURES.md` en inglés | Recursos traducidos requieren permisos; P-09. Validar todas las pantallas. |
 | RF-19 | RF-19.a configuración regional separada; RF-19.b sistemas globales compartidos; RF-19.c límites reales sin ROM ampliada | P | `src/regions.c`, `src/region_switch.c`, `src/regional_travel.c`; `RegionalTravelSave.teams[3]` | No ampliar regiones antes de medir ROM/memoria; revisar arreglos fijados a tres. |
@@ -623,7 +627,7 @@ Clases: **E** soporte existente sin validar; **P** soporte parcial o conflicto; 
 | RF-23 | RF-23.a amistad/especie/lugar/clima/hora/salud/entorno/sucesos; RF-23.b textos/animaciones sin interrupción repetitiva; RF-23.c persistencia del acompañante | M | `src/event_object_movement.c`, `src/rtc.c`, `src/field_weather.c` | Depende RF-05/28/30; presupuesto de sprites y texto. |
 | RF-24 | Hasta seis miembros no huevo del equipo activo, movimiento e interacción por ranura | Cerrado en 7.2–7.3, integrado en 7.9 | `src/private_garden.c`, `src/follower_helper.c` | Representación temporal, selección del acompañante conservada y oportunidad de regalo compartida. [Evidencias](PHASE7_CLOSE.md) |
 | RF-25 | Ciclo de cultivo, persistencia regional, tiempo y clima compatibles, cosecha madura persistente | Cerrado en 7.4 | `src/berry.c`, `src/private_garden_crops.c`, `src/clock.c` | Alcance validado y aprobado. [D-06 y pruebas](PHASE7_4.md#cierre-estable) |
-| RF-26 | Cuenta global por PC, interés de D-07, ahorro automático y acreditación íntegra o pendiente de premios | Validado hasta 7.7 | `src/bank.c`, `src/bank_menu.c`, `src/battle_script_commands.c` | 8.2 enlaza el premio a un derecho persistente del motor. Pendiente la integración jugable. [Evidencias](PHASE7_7.md) |
+| RF-26 | Cuenta global por PC, interés de D-07, ahorro automático y acreditación íntegra o pendiente de premios | Acreditado en alcance dirigido | `src/bank.c`, `src/bank_menu.c`, `src/battle_script_commands.c` y `src/competition.c` | [Ahorro, interés y cobro integrado](PHASE8_CLOSE.md) |
 | RF-27 | Consola de IV y EV gratuita, con selección por ranura, edición reversible hasta confirmar y reparto opcional | Cerrado en 7.5 | `src/swsh_party_menu.c`, `data/maps/PrivateIsland_Chalet2F` | [V32-07, D-08 y pruebas](PHASE7_5.md) |
 | RF-28 | RF-28.a reloj y paletas/eventos; RF-28.b cultivos/acompañantes; RF-28.c historia y fallo RTC | P | `src/rtc.c`, `src/clock.c`, `include/config/overworld.h:93-98`; `FEATURES.md:241-252` declara día/noche | RTC falso desactivado; fallback no probado. |
 | RF-29 | RF-29.a cuatro estaciones de 7 días reales y ciclo 28; RF-29.b coherencia regional/efectos; RF-29.c sin cambiar encuentros/evolución/accesos; RF-29.d fecha de referencia | M+D | `src/rtc.c`, `src/field_weather.c`; no controlador estacional localizado | D-09; persistencia, calendario, retrocesos y paletas. |
@@ -691,7 +695,7 @@ La columna «base» remite a la clasificación y evidencia de código de las tab
 | RF-29 | Sin estaciones acreditadas | Requisito estacional eliminado; paletas opcionales al final | No reservar estado ni recursos de estaciones |
 | RF-30 | Clima y combate existentes | Clima día/noche simplificado en mapas libres; adaptar efecto de combate | Clima fijo, porcentajes y transición temporal |
 | RF-31 | Battle Dome/Net reutilizables | Ocho participantes, cuadro ligero y 10 M ₽ | Mostradores, catálogos y combates acreditados en 8.3 |
-| RF-32 | Cuadro fijo de 15 documentado | 32 participantes, cuadro ligero y 30 M ₽ en 8.2 | Integración jugable y catálogos pendientes |
+| RF-32 | Cuadro fijo de 15 documentado | 32 participantes, cuadro ligero y 30 M ₽ en 8.2 | Acreditados en 8.4, con regresión integrada en 8.5 |
 | RF-33 | MT reutilizables acreditadas en 4.4 | Unicidad en entregas y compras mediante la propiedad global | Enseñanza, economía y persistencia en `TEST_PLAN.md` |
 | RF-34 | PC existente; objeto remoto no acreditado | Acceso en menú tras Liga Hoenn, sin objeto | Contextos seguros, equipo utilizable, banco remoto |
 | RF-35 | Estilos/colores existentes | Limitar a RF-14; retirar ropa/pelo/accesorios modulares | Seis sprites completos, memoria gráfica |
