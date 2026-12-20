@@ -1,3 +1,7 @@
+## 7.9 — balance acumulado de la Fase 7
+
+Frente a 6.9 se añaden 13.388 B de ROM enlazada, 8 B de EWRAM y 8 B de datos dentro del sector de SaveBlock2. IWRAM y flash conservan su tamaño. El margen de SaveBlock2 es de 68 B. El huerto usa 40 tiles y una paleta BG local. [Balance y mediciones por escenario](PHASE7_CLOSE.md#recursos-y-artefactos)
+
 ## 7.8 — presupuesto de guarderías e incubación
 
 La regla de 100 pasos aumenta la ROM enlazada en 544 B. EWRAM, IWRAM y los bloques persistentes conservan sus tamaños y SaveBlock2 mantiene 68 B de margen. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)

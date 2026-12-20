@@ -1,3 +1,7 @@
+## Fase 7 — integración de parcela, banco y guarderías
+
+La parcela refleja el equipo activo con objetos temporales identificados por ranura. Los cultivos separan registros persistentes, metatiles del terreno y gráficos BG. Consola y PC actúan sobre los datos globales existentes. Banco y guarderías conservan sus propios registros y el guardado restaura la misma generación de todos los bloques. [Integración y reservas](PHASE7_CLOSE.md#guardado-y-recuperación)
+
 ## 7.7 — reparto bancario de recompensas
 
 El comando de recompensa de entrenadores liquida los intereses, reparte el importe final y devuelve los abonos mostrados. `bank.c` conserva la preferencia al escribir el saldo y expone el servicio de premios íntegros. El derecho de cobro y su entrega pertenecen al consumidor de campeonatos de la Fase 8. [Cierre y evidencias](PHASE7_7.md)

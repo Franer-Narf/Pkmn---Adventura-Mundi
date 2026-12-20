@@ -358,6 +358,8 @@ local function availableCopies(pid)
 end
 
 local function lifecycle()
+  local phase7 = os.getenv("PW_DCFULL_PHASE7") == "1"
+  local wallet = phase7 and F.money() or 5002
   local hoenn, kanto, johto = DAYCARES[1], DAYCARES[2], DAYCARES[4]
   local follower = require("follower_interaction_lib")(F, S, B.unlocked)
   local function displayedSpecies()
@@ -368,12 +370,14 @@ local function lifecycle()
   giveMon(SPECIES_PIDGEY, 5, 245, 413) -- Everstone and Brave Bird
   giveMon(132, 5) -- Ditto
   giveMon(SPECIES_RATTATA, 5)
-  giveMon(25, 5)
+  if phase7 then giveMon(150, 50, nil, 585) else giveMon(25, 5) end
   giveMon(52, 5)
   local pidgey, ditto, rattata = F.r32(partyAddr(0)), F.r32(partyAddr(1)), F.r32(partyAddr(2))
   F.w8(F.sb2() + S.SaveBlock2.followerSlot, 3)
-  if not F.check("Route 5 starts with the selected Rattata following",
-    goTo(kanto) and B.await(function() return displayedSpecies() == SPECIES_RATTATA end, nil, 300)) then return end
+  if not F.check("Route 5 starts with one ordinary follower",
+    goTo(kanto) and B.await(function()
+      return follower.visibleCount()==1 and (phase7 or displayedSpecies()==SPECIES_RATTATA)
+    end,nil,300)) then return end
   if not F.check("Route 5 keeps the selected Rattata in its own bank, absent from party and PC",
     deposit(kanto, 2) and F.r32(route5Slot()) == rattata and availableCopies(rattata) == 0
       and F.r32(dayCareSlot()) == 0) then return end
@@ -409,11 +413,11 @@ local function lifecycle()
   if not F.check("real steps produce one pending egg with the Everstone parent's nature",
     egg ~= 0 and egg % 25 == pidgey % 25, string.format("egg=%08X Pidgey=%08X", egg, pidgey)) then return end
   for _, species in ipairs({ 1, 4, 7, 152 }) do giveMon(species, 5) end
-  B.put(5002)
-  if not F.check("7.7 Continue preserves the pending personality and all three deposits",
+  if not phase7 then B.put(wallet) end
+  if not F.check("Continue preserves the pending personality and all three deposits",
     B.warp(101, 1, 2, 8) and B.saveContinue() and pending() == egg
       and F.r32(route5Slot()) == rattata and F.r32(dayCareSlot()) == pidgey
-      and F.r32(dayCareSlot() + DAYCARE_MON_SIZE) == ditto and F.money() == 5002 and partyCount() == 6) then return end
+      and F.r32(dayCareSlot() + DAYCARE_MON_SIZE) == ditto and F.money() == wallet and partyCount() == 6) then return end
   F.L(string.format("DAYCARE_FIXTURE %08X %08X %08X %08X", pidgey, ditto, rattata, egg))
 end
 

@@ -536,6 +536,15 @@ local function teams()
   end
 end
 
+local function matureCrops()
+  for i=0,27 do
+    local addr = i < 3 and F.sb1()+S.SaveBlock1.berryTrees+(125+i)*8
+      or F.sb1()+S.SaveBlock1.privateGardenTrees+(i-3)*8
+    if F.r8(addr+1)&7~=5 then return false end
+  end
+  return true
+end
+
 local function stress()
   local expectedTeam = {{249}, {250, shiny=true}, {208}, {321, shiny=true}, {382}, {384, shiny=true}}
   local expected = expectedGraphics(expectedTeam)
@@ -543,14 +552,6 @@ local function stress()
   local withCrops = os.getenv("PW_GARDEN_CROP_STRESS") == "1"
   local function cropGreen()
     return F.r16(S.gPlttBufferUnfaded + 12 * 32 + 3 * 2)
-  end
-  local function matureCrops()
-    for i=0,27 do
-      local addr = i < 3 and F.sb1()+S.SaveBlock1.berryTrees+(125+i)*8
-        or F.sb1()+S.SaveBlock1.privateGardenTrees+(i-3)*8
-      if F.r8(addr+1)&7~=5 then return false end
-    end
-    return true
   end
   if withCrops and not F.check("28 fully grown crops coexist with only the seven field objects",
     matureCrops() and inspect(expected,true)) then return end
@@ -785,7 +786,25 @@ F.run(function()
         and B.amounts(5002,799999997) and F.r8(S.sFollowerGiftSteps) == 0
         and F.leg(10,7) and receivedReaction(talk(0)))
     elseif F.check("enters the chalet fixture with ownership", at(ground,2,8)) then
-      if mode == "daycare" then
+      if mode == "phase7" then
+        local expected = expectedFromParty()
+        if F.check("six active residents enter the garden with all 28 mature crops",
+          teamSize()==6 and enter() and matureCrops() and F.leg(10,7) and inspect(expected,false)) then
+          F.shot("six-active-residents")
+          F.check("two party members react through their own objects beside the crops",
+            receivedReaction(talk(0,{label="own-resident"})) and receivedReaction(talk(5)))
+          local current = actors()
+          local x, y = current[5].x, current[5].y
+          F.check("the resident resumes wandering among the same 28 mature crops",
+            B.await(function()
+              local now = actors()
+              return now and (now[5].x~=x or now[5].y~=y)
+            end,nil,1500) and matureCrops())
+          F.check("exiting the garden and continuing retains the same active team",
+            backToPath() and leave() and F.route({{6,8},{2,8}},"chalet-PC") and B.saveContinue() and teamSize()==6
+              and follower.visibleCount()<=1)
+        end
+      elseif mode == "daycare" then
         local shared = F.sb1() + S.SaveBlock1.daycare
         local single = F.sb3() + S.SaveBlock3.route5DayCareMon
         local expected = expectedFromParty()

@@ -176,6 +176,23 @@ local function daycareExclusion()
     returned and records()==before, string.format("returned=%s records unchanged=%s", tostring(returned), tostring(records()==before)))
 end
 
+local function phase7Edit()
+  local p = mon(0)
+  local initial = protected(p)
+  local iv = stat(p,true,1)==31 and 30 or stat(p,true,1)+1
+  local ev = stat(p,false,1)+1
+  if not F.check("the original bedroom console opens with all 28 mature crops",
+    select(2,crops())==28 and openConsole() and selectSlot(0) and page()==0) then return end
+  if not F.check("the controller selects a new HP EV and a new HP IV for the same lead",
+    setTarget(1,ev) and (function() B.tap("Start"); return page()==1 and setTarget(1,iv) end)()) then return end
+  F.shot("domestic-iv-and-ev")
+  if not F.check("the editor commits both numbers and keeps the individual's other data",
+    closeEditor("A") and stat(p,true,1)==iv and stat(p,false,1)==ev and protected(p)==initial and home()) then return end
+  F.check("both edits persist on the continued file beside the garden and daycare",
+    B.warp(101,1,2,8) and B.saveContinue() and stat(p,true,1)==iv and stat(p,false,1)==ev
+      and protected(p)==initial and select(2,crops())==28 and F.r32(F.sb1()+S.SaveBlock1.daycare+280)~=0)
+end
+
 local function runConsole()
   if not F.check("7.4 save continues downstairs with all 28 mature crops",
     at(1,2,8) and select(2,crops())==28 and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16) then return end
@@ -431,6 +448,7 @@ F.run(function()
     elseif mode=="pc" then runPC()
     elseif mode=="portable" then runPortable()
     elseif mode=="daycare" then daycareExclusion()
+    elseif mode=="phase7" then phase7Edit()
     else runConsole() end
   end
   F.finish()

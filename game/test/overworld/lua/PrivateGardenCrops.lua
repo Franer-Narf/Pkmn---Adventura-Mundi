@@ -341,6 +341,41 @@ local function generation(phase)
   end
 end
 
+local function phase7Growth()
+  if not F.check("the 6.9 descendant opens all 28 empty plots with the initialized marker",
+    at(chalet,2,8) and enter() and stages(0)==28 and F.r32(F.sb1()+S.SaveBlock1.privateGardenMarker)==marker) then return end
+  stock(30,2)
+  for i=1,#plots do
+    if not F.check("actual planting succeeds on plot "..i, plant(i,CHERI) and berry(i)==1) then return end
+  end
+  if not F.check("the 28 plots consumed exactly 28 seeds", stages(1)==28 and quantity(CHERI)==2) then return end
+  local nextStage = 0
+  for i=1,#plots do nextStage=math.max(nextStage,timer(i)) end
+  if not F.check("the shared clock sprouts all 28 Cheri plants",clock(minutes()+nextStage) and stages(2)==28) then return end
+  F.shot("parcel-growth")
+  if not F.check("the same clock matures all 28 plots",clock(minutes()+720) and stages(5)==28) then return end
+  local count, amount = quantity(CHERI),yield(1)
+  if not F.check("harvesting one ripe plant credits exactly its yield and clears only its soil",
+    amount>0 and pick(1,true) and quantity(CHERI)==count+amount and stage(1)==0 and stages(5)==27) then return end
+  if not F.check("the harvested plot accepts Lum and matures with the other 27 plants",
+    plant(1,LUM) and clock(minutes()+4*timer(1)) and stages(5)==28 and berry(1)==9) then return end
+  F.check("the 28 plants still have their mature fruit after saving inside the chalet",
+    leave() and F.route({{6,8},{2,8}},"chalet-PC") and B.saveContinue() and stages(5)==28 and berry(1)==9)
+end
+
+local function phase7Upgrade77()
+  local function protected()
+    return signature()..bytes(F.sb2()+S.SaveBlock2.bankAccount,12)
+      ..bytes(S.gParties,F.r8(S.gPartiesCount)*S.Pokemon.size)
+  end
+  local initial=protected()
+  F.check("a 7.7 file keeps the mature crops, opted-out account, money and initialized egg migration",
+    at(chalet,2,8) and F.money()==5002 and B.word()==0xC0000000|1041 and stages(5)==28
+      and F.r8(F.sb2()+S.SaveBlock2.currentRegion+2)&8~=0)
+  F.check("saving and continuing the migrated 7.7 file preserves the tested records",
+    B.saveContinue() and at(chalet,2,8) and protected()==initial and F.money()==5002)
+end
+
 local function travel()
   if not F.check("all 28 ripe crops load for the regional round trip",
     at(chalet,2,8) and stages(5)==28) then return end
@@ -350,25 +385,34 @@ local function travel()
   end
   setFlag(0xDD6)
   setFlag(0xA4A)
+  if os.getenv("PW_PHASE7_CHAIN")=="1" then
+    setFlag(0xDCF)
+    setFlag(0xA4B)
+    local johto = F.sb3()+S.SaveBlock3.johtoFlags+0x3F8//8
+    F.w8(johto,F.r8(johto)|1)
+    local introductions = F.sb2()+S.SaveBlock2.currentRegion+2
+    F.w8(introductions,F.r8(introductions)|7)
+  end
   for bit=251,379 do
     local addr=F.sb1()+S.SaveBlock1.dexCaught+bit//8
     F.w8(addr,F.r8(addr)|1<<(bit%8))
   end
   local hub, pass = 100, 893
   if F.itemCount(pass)==0 then fieldScript(string.pack("<BI2I2B",0x44,pass,1,2)) end
-  local function partyBoxes(ignoreIdentity)
+  local function partyBoxes(ignoreIdentity, walking)
     local count=F.r8(S.gPartiesCount)
     local team={}
     for i=0,count-1 do
       local addr=S.gParties+i*S.Pokemon.size
-      if not ignoreIdentity then
+      if not ignoreIdentity and not walking then
         team[i+1]=bytes(addr,S.BoxPokemon.size)
       else
         -- World travel can assign IDs to the legacy members on first departure.
         -- Compare every other bit, allowing the corresponding checksum update.
         local key=F.r32(addr)~F.r32(addr+4)
         local personality=F.r32(addr)%24
-        local masks={{0xFC000000,0xE0000000,0xC0000000},{0,0x3800F800,0},{0,0,0},{0,0,1<<28}}
+        local masks=ignoreIdentity and {{0xFC000000,0xE0000000,0xC0000000},{0,0x3800F800,0},{0,0,0},{0,0,1<<28}}
+          or {{0,0,0xFF00},{0,0,0},{0,0,0},{0,0,0}}
         local data={bytes(addr,28),bytes(addr+30,2)}
         for sub=0,3 do
           local offset=F.r8(S.sSubstructOffsets+sub*24+personality)
@@ -446,6 +490,8 @@ local function travel()
   checkDaycareAfter("Hub Pass")
   if checkParty then F.check("first departure changes only legacy identities and their checksums",partyBoxes(true)==beforeHub) end
   local beforeTeam=checkParty and partyBoxes()
+  -- The longer route back into the garden can award ordinary walking friendship.
+  local beforeWalk=checkParty and partyBoxes(false,true)
   if not F.check("real Johto gate and return preserve every crop byte", gate(16,2) and toHub() and signature()==original) then return end
   checkDaycareAfter("Johto trip")
   if checkBank then F.check("Johto departure and return retain bank balance and interest day",bankState()==beforeBank) end
@@ -461,7 +507,23 @@ local function travel()
     F.check("after Hoenn return the chalet bank shows the same balance and keeps the interest day",
       leave() and F.route({{6,8},{2,8}},"chalet-PC") and B.openBank(false) and B.await(B.bank) and bankState()==beforeBank)
   end
-  if checkParty then F.check("Hoenn return preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
+  if checkParty then
+    local current=partyBoxes(false,true)
+    if current~=beforeWalk then
+      for i=1,#current do
+        if current:byte(i)~=beforeWalk:byte(i) then
+          F.L(string.format("party byte %d: %02X -> %02X",i,beforeWalk:byte(i),current:byte(i)))
+        end
+      end
+    end
+    F.check("Hoenn return preserves the original and edited Pokémon records aside from walking friendship",
+      partyBoxes()==beforeTeam or os.getenv("PW_PHASE7_CHAIN")=="1" and current==beforeWalk)
+  end
+  if os.getenv("PW_PHASE7_CHAIN")=="1" then
+    F.check("Save/Continue keeps the traveled party, plants, bank and pending nursery records",
+      B.leaveBank(false) and at(chalet,2,8) and B.saveContinue() and signature()==original
+        and daycareState()==beforeDaycare and bankState()==beforeBank and partyBoxes(false,true)==beforeWalk)
+  end
 end
 
 local function regionalCrops()
@@ -510,6 +572,8 @@ F.run(function()
   if F.check("boots through actual Continue", F.boot(nil,true)) then
     local mode=os.getenv("PW_GARDEN_CROPS_CASE") or "plots"
     if mode=="plots" then allPlots()
+    elseif mode=="phase7-growth" then phase7Growth()
+    elseif mode=="phase7-upgrade-77" then phase7Upgrade77()
     elseif mode=="travel" then travel()
     elseif mode=="regional" then regionalCrops()
     else generation(mode) end

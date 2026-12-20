@@ -1,3 +1,7 @@
+## 7.9 — consolidación de las decisiones vigentes
+
+El cierre acredita D-04 para la conexión y distribución de la parcela, D-06 para el cultivo original con cosecha madura persistente, D-07 para interés sobre tiempo jugado y D-08 para la consola inmediata. Continúan los 100 pasos exclusivos del huevo inicial. El futuro consumidor del servicio de premios mantiene pendiente el derecho al abono según V32-P04. [Trazabilidad y validación](PHASE7_CLOSE.md)
+
 ## 7.8 — regla vigente del huevo inicial
 
 La autorización posterior de 7.8 sustituye el criterio de eclosión por ciclos de 3.1 solo para el huevo inicial de Latios o Latias. Debe eclosionar en el paso válido 100, sin aceleración por habilidades y con pausa en el PC. Los demás huevos conservan los ciclos. Siguen vigentes la entrega directa al equipo, naturaleza Seria, seis IV de 31, seis EV de 85 y amistad de 191 al eclosionar. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)

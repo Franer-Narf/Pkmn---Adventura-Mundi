@@ -13,6 +13,7 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "DaycareFullPartyEgg")
 local B = require("bank_pc_lib")(F, S)
 local FROM_SAVE = os.getenv("PW_DAYCARE_PENDING_SAVE") == "1"
+local PHASE7 = os.getenv("PW_PHASE7_CHAIN") == "1"
 
 local PKMN_SIZE = S.Pokemon.size
 local BOX_SIZE  = S.BoxPokemon.size
@@ -483,6 +484,42 @@ local function talkAcceptEgg(tag)
   }
 end
 
+local function depositLast(mon)
+  if not B.warp(101,1,2,8) then return false end
+  F.face("Up")
+  if not (B.await(B.main,"A") and B.choose(0)
+    and B.await(function()return F.taskLive(S.Task_PCMainMenu)end,"A")
+    and B.choose(1) and B.await(function()return not F.ow()end)) then return false end
+  F.idle(125)
+  for _=1,6 do
+    if F.r8(S.sCursorArea)==1 and F.r8(S.sCursorPosition)==5 then break end
+    B.tap("Down",40)
+  end
+  if F.r8(S.sCursorArea)~=1 or F.r8(S.sCursorPosition)~=5 then return false end
+  B.tap("A",40); B.tap("A",40); B.tap("A",110)
+  local storage = F.r32(S.gPokemonStoragePtr)+4
+  local matches = 0
+  for i=0,419 do
+    local entry = storage+i*BOX_SIZE
+    if hasSpecies(entry) and F.r32(entry)==mon.pid and F.r32(entry+4)==mon.ot then matches = matches+1 end
+  end
+  F.shot("integrated-deposit")
+  return matches==1 and B.await(B.unlocked,"B",900) and partyCount()==5
+    and B.warp(R34_G,R34_M,30,35)
+end
+
+local function crossInterestDay(account)
+  local clock = F.sb2()
+  local paidAddr = clock+S.SaveBlock2.bankInterestDay
+  local paid = F.r32(paidAddr)
+  local credited = account+(account&0x3FFFFFFF)//50
+  F.w8(clock+16,F.r8(clock+16)//30*30+29); F.w8(clock+17,59); F.w8(clock+18,0)
+  F.idle(65)
+  if B.word()~=credited or F.r32(paidAddr)~=paid+1 then return nil end
+  if not B.choose(2) or not B.await(B.bank,"A") or B.word()~=(credited|0x40000000) then return nil end
+  return credited|0x40000000
+end
+
 F.run(function()
   local booted
   if FROM_SAVE then booted = F.boot(nil, true) else booted = F.boot(100) end
@@ -608,9 +645,13 @@ F.run(function()
     a1.refused and a1.result == 6, string.format("RESULT=%d", a1.result))
 
   -- ---- Attempt 2: free one slot, collect the egg -----------------------------
-  -- Zero slot 5 (the 6th). Compact is unnecessary: 0-4 stay filled, 5 empty.
-  zeroBytes(slot(5), PKMN_SIZE)
-  F.w8(S.gPartiesCount, 5)
+  if PHASE7 then
+    if not F.check("a real PC deposit frees slot 5 and stores exactly the selected Pokémon",
+      depositLast(orig[5])) then F.shot("deposit-failed"); F.finish(); return end
+  else
+    zeroBytes(slot(5), PKMN_SIZE)
+    F.w8(S.gPartiesCount, 5)
+  end
   dumpParty("slot5_cleared")
   F.check("cleared slot 5, party count 5", partyCount() == 5, "count=" .. partyCount())
   F.shot("slot5_cleared")
@@ -655,8 +696,15 @@ F.run(function()
     not a2.afterFlag, "flag=" .. tostring(a2.afterFlag))
   if FROM_SAVE then
     local oldCash, oldBank = F.money(), B.word()
+    if not F.check("returns to the domestic bank after collecting the egg",
+      B.warp(101,1,2,8) and B.openBank(false) and B.await(B.bank,"A")) then F.finish(); return end
+    if PHASE7 then
+      oldBank = crossInterestDay(oldBank)
+      if not F.check("a second interest day and savings opt-out are recorded before withdrawal",
+        oldBank~=nil) then F.finish(); return end
+    end
     if not F.check("a real PC withdrawal after collection sets a distinct money generation",
-      B.warp(101, 1, 2, 8) and B.openBank(false) and B.await(B.bank, "A") and B.choose(1)
+      B.choose(1)
         and B.await(B.selecting, "A") and (function() B.tap("Up", 5); B.tap("A"); return true end)()
         and B.await(B.confirming, "A") and B.choose(0) and B.await(B.bank, "A")
         and F.money() == oldCash + 1 and B.word() == oldBank - 1 and B.leaveBank(false)) then F.finish(); return end
