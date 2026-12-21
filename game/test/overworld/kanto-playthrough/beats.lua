@@ -38,7 +38,7 @@ return function(F, N, C, log)
   if not SEVII then
     local kantoPolicy = N.defaultPolicy
     N.defaultPolicy = function(t, k)
-      if k == 'yesno' and t:lower():find('spending time with me') then return 'no' end
+      if k == 'yesno' and (t:lower():find('spending time with me') or t:lower():find('te apetece acompañarme')) then return 'no' end
       return kantoPolicy(t, k)
     end
   end
@@ -64,10 +64,10 @@ return function(F, N, C, log)
     assert(N.approach(11, 2, { side = 1 }), 'hub Kanto attendant')
     for _ = 1, 500 do
       N.press('A'); N.idle(20)
-      if F.grp() == 38 then break end
+      if N.mapName() ~= 'RegionHub' then break end
     end
     N.idle(200); N.settle()
-  end, function() return at('PalletTown_PlayersHouse_2F_Frlg') end)
+  end, function() return at('PalletTown_Frlg') end)
 
   -- Oak's route trigger (12,1) walks us to the lab; the lab's ON_FRAME scene ends on scene 2.
   beat('oak_lab', function()
@@ -96,10 +96,10 @@ return function(F, N, C, log)
     moves()
     assert(N.talk(BALLS[STARTER], { side = 1 }))
     N.settle()
-  end, function() return V(LAB) == 3 and V('VAR_STARTER_MON_FRLG') == STARTER and species(0) == STARTER_SPECIES[STARTER] end)
+  end, function() return V(LAB) == 3 and V('VAR_STARTER_MON_FRLG') == STARTER and species(N.partyCount() - 1) == STARTER_SPECIES[STARTER] end)
 
-  -- Parties are per region, so this happens in Kanto, after the starter is chosen normally.
-  -- Lv100 Mewtwo and Rayquaza from the debug Give menu, met level lowered to 5 for obedience.
+  -- Lv100 Mewtwo, Rayquaza and Ho-Oh from the debug Give menu, met level lowered to 5 for
+  -- obedience, after the starter is chosen normally. Opponents scale to the party's best level.
   -- PW_DETOUR=empty: bank the party by crossing to Johto, come home without withdrawing it, and
   -- walk into the rival's lab fight. The starter stays boxed, so run this with --to detour_empty.
   if DETOUR == 'empty' then
@@ -122,14 +122,18 @@ return function(F, N, C, log)
   end
 
   beat('party', function()
+    local first = N.partyCount()   -- the starter Egg and the starter come first
     assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100, evs = { 4, 0, 0, 252, 252, 0 },
       moves = { C.MOVE_PSYSTRIKE, C.MOVE_AURA_SPHERE, C.MOVE_ICE_BEAM, C.MOVE_FLAMETHROWER } }))
     assert(N.giveMon({ species = C.SPECIES_RAYQUAZA, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_EARTHQUAKE, C.MOVE_DRAGON_CLAW, C.MOVE_EXTREME_SPEED, C.MOVE_THUNDERBOLT } }))
-    N.setMetLevel(1, 5)
-    N.setMetLevel(2, 5)
-    N.swapParty(0, 1)   -- Mewtwo leads; the starter stays in the party
-  end, function() return N.partyCount() == 3 and N.partyMon(0).level == 100 end)
+    assert(N.giveMon({ species = C.SPECIES_HO_OH, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
+      moves = { C.MOVE_SACRED_FIRE, C.MOVE_BRAVE_BIRD, C.MOVE_CRUNCH, C.MOVE_EARTHQUAKE } }))
+    for i = 0, 2 do
+      N.setMetLevel(first + i, 5)
+      N.swapParty(i, first + i)   -- the three lead; the Egg and the starter stay behind them
+    end
+  end, function() return N.partyCount() == 5 and N.partyMon(0).level == 100 end)
 
   beat('rival_lab', function()
     moves()
@@ -273,7 +277,7 @@ return function(F, N, C, log)
       end
       N.catchWanted = nil
       L('  party after grass: ' .. N.partyCount())
-    end, function() return N.partyCount() == 4 end)
+    end, function() return N.partyCount() == 6 end)
   end
 
   -- Viridian's old man is only in the way until the parcel is delivered (lab scene 6 clears him).
@@ -663,7 +667,7 @@ return function(F, N, C, log)
       local picks, n = ferryPicks(origin, dest), 0
       local function policy(t, k)
         if k == 'yesno' then
-          if t:lower():find('set sail') then return 'no' end   -- Vermilion's World Transit prompt
+          if t:lower():find('set sail') or t:lower():find('zarpamos') then return 'no' end   -- Vermilion's World Transit prompt
           return N.defaultPolicy(t, k)
         end
         n = n + 1

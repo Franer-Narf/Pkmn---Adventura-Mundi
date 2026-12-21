@@ -77,8 +77,8 @@ return function(F, N, C, H)
     N.settle()
     local forfeited, pending = false, false
     for i = seen + 1, #N.transcript do
-      forfeited = forfeited or N.transcript[i]:find('forfeited', 1, true) ~= nil
-      pending = pending or N.transcript[i]:find('holding a MEGA STONE', 1, true) ~= nil
+      forfeited = forfeited or (N.transcript[i]:find('forfeited', 1, true) or N.transcript[i]:find('has perdido las PARTES', 1, true)) ~= nil
+      pending = pending or (N.transcript[i]:find('holding a MEGA STONE', 1, true) or N.transcript[i]:find('te guarda una MEGAPIEDRA', 1, true)) ~= nil
     end
     local after = encKey() & 0xFFFF
     for s = 0, cap - 1 do F.w16(ptr + s * 4, saved[s][1]); F.w16(ptr + s * 4 + 2, saved[s][2] ~ after) end
@@ -320,7 +320,7 @@ return function(F, N, C, H)
     N.settle()
     local x, y = F.pos()
     local closed = false
-    for i = seen + 1, #N.transcript do closed = closed or N.transcript[i]:lower():find('renovation', 1, true) ~= nil end
+    for i = seen + 1, #N.transcript do closed = closed or (N.transcript[i]:lower():find('renovation', 1, true) or N.transcript[i]:lower():find('reformas', 1, true)) ~= nil end
     L(string.format('  after the entry trigger: (%d,%d) closed-message=%s', x, y, tostring(closed)))
     F.check('trainer tower turned back', closed and y > 7, string.format('(%d,%d)', x, y))
     assert(N.travel('SevenIsland_TrainerTower_Frlg'), 'back out')
@@ -349,7 +349,7 @@ return function(F, N, C, H)
   local function ticketFerry(choice, harbor)
     assert(N.talk(6, { side = 2, policy = function(t, k)
       if k == 'yesno' then
-        if t:lower():find('set sail') then return 'no' end
+        if t:lower():find('set sail') or t:lower():find('zarpamos') then return 'no' end
         return N.defaultPolicy(t, k)
       end
       return choice

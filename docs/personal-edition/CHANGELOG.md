@@ -1,3 +1,7 @@
+## 10.4 — Kanto e Islas Sete en español
+
+Añade 4.729 textos en español: diálogos, letreros, entrenadores y Diario de Historia de Kanto y de las Islas Sete. El jugador automático completa la campaña con las islas en las dos ROM. La ROM inglesa no cambia. [Informe](PHASE10_4.md)
+
 ## 10.3 — Hoenn y textos comunes en español
 
 Añade 8.263 textos en español: la historia de Hoenn, los textos comunes, el Tránsito Mundial, los torneos, la Red de Combate, los Pokémon especiales y el Diario de Historia de Hoenn. El letrero FRONTIER del Tránsito Mundial dice FRENTE. El jugador automático completa la campaña de Hoenn en las dos ROM. La ROM inglesa no cambia. [Informe](PHASE10_3.md)

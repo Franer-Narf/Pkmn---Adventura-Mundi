@@ -32,9 +32,11 @@ search) and, for a Squirtle run, catching a Rattata as the Cut learner.
 
 ## Concessions (what is not natural play)
 
-The same two as Johto and Hoenn. After the starter is chosen in Oak's lab, a Lv100 Mewtwo and
-Rayquaza are added through the debug Give menu, with met level lowered to 5 so Gen 8+ obedience
-lets them act. Mewtwo leads; the starter stays in the party. HP and PP are restored with the debug
+The new game starts in Hoenn, and World Transit opens with the Hoenn title and half the Hoenn
+Pokedex, so the harness grants both and starts in the hub. After the starter is chosen in Oak's lab,
+a Lv100 Mewtwo, Rayquaza and Ho-Oh are added through the debug Give menu, with met level lowered to
+5 so Gen 8+ obedience lets them act. They lead; the starter Egg and the starter stay in the party.
+Opponents always scale to 85-115 % of the party's best level. HP and PP are restored with the debug
 menu's Heal Party after battles. Everything else is walking, talking and battling through the
 game's scripts.
 
@@ -46,6 +48,20 @@ and the two legendaries cannot learn Cut, so a Squirtle run catches a Rattata on
 Cut is needed. Vary a run with `--gender F`, `--starter` and `--rtc <epoch>`. `--detour starter|ship|empty` plays a
 Hub Pass detour. Stop `ship` and `empty` with `--to detour_ship` and `--to detour_empty`, because they
 leave the story somewhere the next beat can't continue from.
+
+## Result (Adventura Mundi, December 21, 2026)
+
+One fresh save per ROM with `--sevii`, boy, Bulbasaur, default clock:
+
+| ROM | Checks | Steps | Trainer | Wild | Retried beats |
+| --- | --- | --- | --- | --- | --- |
+| English | 83/83 | 11,624 | 152 | 144 | 0 |
+| Spanish | 83/83 | 11,632 | 155 | 143 | 1, lost once to Lorelei |
+
+`--postgame` does not pass yet on either ROM: it expects fixed HARD levels, and this game always
+scales opponents.
+
+The results below are from the original project, whose new game starts in the hub.
 
 ## Result
 
