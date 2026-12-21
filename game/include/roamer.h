@@ -6,6 +6,8 @@ void InitRoamer(void);
 void InitJohtoBeastRoamers(void);
 void RespawnJohtoBeastRoamers(void);
 void MarkRoamerCaught(u32 roamerIndex);
+void MarkRoamerDefeated(u32 roamerIndex);
+void RespawnHoennLatiRoamer(void);
 void UpdateLocationHistoryForRoamer(void);
 void RoamerMoveToOtherLocationSet(u32 roamerIndex);
 void RoamerMove(u32 roamerIndex);

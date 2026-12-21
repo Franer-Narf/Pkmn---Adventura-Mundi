@@ -1,6 +1,10 @@
+## 9.2 — Vías de obtención en solitario
+
+Se cierran las 25 carencias obligatorias de 9.1 y se añade el encuentro opcional de Jirachi. Se mantiene la interfaz y el corte internacional. Los casos de formas y megas que exceden el alcance nacional quedan inventariados. [Informe](PHASE9_2.md)
+
 ## 9.1 — Auditoría de plantel completada
 
-9.1 identifica las rutas de colección y 25 carencias obligatorias. Se conserva el corte internacional de 107/214 y se registran las diferencias de hábitat y evolución de la interfaz. 9.2 requiere autorización propia. [Censo y evidencias](PHASE9_1.md)
+9.1 identifica las rutas de colección y 25 carencias obligatorias. Se conserva el corte internacional de 107/214 y se registran las diferencias de hábitat y evolución de la interfaz. Las carencias del censo se resuelven en 9.2. [Censo y evidencias](PHASE9_1.md)
 
 La subtarea 9.3, PC remoto, se elimina por decisión expresa. Su número se conserva como referencia histórica. RF-34 queda retirado, O-11 sustituida y D-11 cerrada. La numeración de las demás subtareas se conserva. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
 
@@ -103,7 +107,7 @@ Estado al 2026-12-06: 1.0–1.4 **completadas en alcance dirigido**; Fase 1 cerr
 | 6. Isla, chalet y banco básico | RF-11–13, RF-26 | Fase completada en alcance dirigido. Banco desde PC, propiedad, ferri, chalet amueblado, servicios domésticos y bases secretas coexistentes. Intereses, ahorro, premios y parcela pendientes en sus fases. El tiempo virtual se rige por la Fase 2. | Dos compras de 50 M ₽, una propiedad, cama y PC, transacciones sin doble cobro y recuperación coherente verificados. |
 | 7. Servicios domésticos | RF-24–27, RF-37 | Fase completada en alcance dirigido. Equipo activo en parcela, cultivo, consola, intereses, ahorro y guardería tradicional. | Viajes, guardado y recuperación acreditados en 7.9. La Fase 8 acredita la entrega de premios. |
 | 8. Postgame y competiciones | RF-16, RF-26, RF-31–32 | Completada en alcance dirigido. 8.5 acredita la convivencia de Battle Net, las copas, el Mundial, el Domo y el banco. | Battle Net legal, torneos 8/32, resultados NPC, límites diarios y premios 10/30 M ₽ sin doble abono. |
-| 9. Colección y apariencia | RF-14–15, RF-35–36; RF-34 retirado | 9.1 acredita el censo y la validación dirigida de la Pokédex. Quedan las carencias de obtención y las tareas de apariencia. 9.3 queda eliminada. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |
+| 9. Colección y apariencia | RF-14–15, RF-35–36; RF-34 retirado | 9.1 acredita el censo y la validación dirigida de la Pokédex. 9.2 acredita la obtención de las 430 entradas nacionales. 9.3 queda eliminada y 9.4 requiere autorización propia. | Interfaces, guardado, recursos gráficos y obtención legal verificados; sin ampliación de plantel. |
 | 10. Idioma y estabilización | RF-18; regresión transversal de RF-02–04, RF-19 | Traducción completa, campañas enteras, guardado, memoria y gráficos, integración de todas las fases. | Recorridos completos y regresiones de las tres regiones; límites ROM/RAM/VRAM/guardado medidos; pendientes de la base cerrados o documentados honestamente. |
 
 RF-02 (Arceus), RF-03 (tres campañas), RF-04 (equipo global) y RF-19 (tres regiones/plantel) son además **restricciones transversales**. RF-08 (multiplicador de EXP) se planifica separadamente de RF-09 (dificultad única); no se reintroduce selector de dificultad. RF-29 exige ausencia de estaciones, no construir un sistema nuevo. Las fases 2–10 requieren autorización independiente y pueden subdividirse según dependencias reales sin alterar el diseño aprobado.

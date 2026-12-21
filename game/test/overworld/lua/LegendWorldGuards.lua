@@ -14,6 +14,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "LegendWorldGuards")
+local B = require("bank_pc_lib")(F, S)
 
 local HUB = 100
 local BIRTH_HOENN = { 26, 58 }
@@ -82,9 +83,10 @@ local function runScript(bytes)
   F.w8(S.sGlobalScriptContextStatus, CONTEXT_RUNNING)
   F.idle(20)
 end
-local function createMon(species, level, moves)
+local function createMon(species, level, moves, opponent)
   local b = { 0x23 }; le32(b, S.ScrCmd_createmon | 1)
-  b[#b + 1] = 0; b[#b + 1] = 6
+  b[#b + 1] = opponent and 1 or 0
+  b[#b + 1] = opponent and 0 or 6
   le16(b, species); le16(b, level)
   le32(b, (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20))
   for k = 1, 4 do le16(b, moves[k] or 0) end
@@ -305,6 +307,72 @@ local function navelCatch(tag, map, species, hideFlag, approach, markFlag)
   F.check(tag .. ": Kanto's own flag records it", flagGet(markFlag))
 end
 
+local function farawayMew()
+  local caught, defeated = 0x1CA, 0x1C7
+  flagClear(caught)
+  flagClear(defeated)
+  setMasterBalls(2)
+  if not F.check("a healthy test lead is ready", party(1, MOVE_ROAR)) then return end
+
+  -- Place the player next to the grass where Mew stops after its opening scene.
+  local function atGrass()
+    return B.warp(26, 57, 13, 15) and B.await(B.unlocked, "B", 900)
+  end
+
+  local function trigger()
+    F.face("Up")
+    F.press("A", 3)
+  end
+
+  if not F.check("the original hide-and-seek scene runs", atGrass() and objByLocal(1) ~= nil) then return end
+  trigger()
+  if not F.check("interaction in the grass starts Mew's battle", awaitBattle("faraway", 151)) then return end
+  if awaitAction() then fightFirstMove() end
+  F.check("a battle escape does not register capture or defeat",
+    finishBattle("faraway_roar") and F.outcome() == OUTCOME_PLAYER_TELEPORTED
+      and not flagGet(caught) and not flagGet(defeated))
+  if not F.check("revisits Faraway Island and the encounter returns", atGrass() and objByLocal(1) ~= nil) then return end
+  trigger()
+  if not F.check("Mew can be challenged again", awaitBattle("faraway_retry", 151)) then return end
+  F.check("capture marks and removes Mew", catchWithR("faraway_catch") and flagGet(caught) and objByLocal(1) == nil)
+  F.check("a subsequent visit offers no second Mew", atGrass() and flagGet(caught) and objByLocal(1) == nil)
+end
+
+local function southernLati()
+  local caught, defeated, enabled = 0x1C9, 0x1C8, 0x99B
+  local address, mask = flagAddr(enabled)
+  F.w8(address, F.r8(address) | mask)
+  flagClear(caught)
+  flagClear(defeated)
+  varSet(0x40D5, 0) -- The TV selection makes Latios the static encounter.
+  setMasterBalls(2)
+  if not F.check("a healthy test lead is ready", party(1, MOVE_ROAR)) then return end
+
+  local function atSign()
+    return B.warp(26, 10, 13, 18) and walkTo(13, 12, "southern-sign")
+  end
+
+  local function trigger()
+    F.face("Up")
+    F.press("A", 3)
+  end
+
+  if not F.check("walks up to the original Eon sign", atSign()) then return end
+  trigger()
+  if not F.check("the original Eon scene starts Latios's battle", awaitBattle("southern", 381)) then return end
+  if awaitAction() then fightFirstMove() end
+  F.check("a battle escape does not register capture or defeat",
+    finishBattle("southern_roar") and F.outcome() == OUTCOME_PLAYER_TELEPORTED
+      and not flagGet(caught) and not flagGet(defeated))
+  if not F.check("revisits the Eon sign", atSign()) then return end
+  trigger()
+  if not F.check("Latios returns after escape", awaitBattle("southern_retry", 381)) then return end
+  F.check("capture marks and removes Latios", catchWithR("southern_catch") and flagGet(caught) and not visible(2))
+  if not F.check("revisits Southern Island after capture", atSign()) then return end
+  trigger()
+  F.check("the sign offers no second encounter", B.await(B.unlocked, "A") and not inBattle() and flagGet(caught))
+end
+
 -- Mt. Silver's Moltres shares FLAG_FOUGHT_MOLTRES with Mt. Ember. A Roar from the player ends the
 -- battle with B_OUTCOME_PLAYER_TELEPORTED, which Mt. Ember treats as running; Moltres must stay.
 local function moltresRoar()
@@ -337,6 +405,69 @@ F.run(function()
   if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
   local opt = F.sb2() + S.SaveBlock2.optionsU16
   F.w16(opt, (F.r16(opt) & ~7) | 3)
+
+  if os.getenv("PW_LEGEND_ONLY") == "faraway" then
+    farawayMew()
+    F.finish(); return
+  end
+
+  if os.getenv("PW_LEGEND_ONLY") == "southern" then
+    southernLati()
+    F.finish(); return
+  end
+
+  if os.getenv("PW_LEGEND_ONLY") == "sirfetchd" then
+    for off = 0, MON * 6 - 4, 4 do F.w32(S.gParties + off, 0) end
+    F.w8(S.gPartiesCount, 0)
+    -- Wicked Blow always crits. Shuckle is a defensive dummy with one non-damaging move.
+    createMon(979, 30, {745})
+    setMetLevelOne(0)
+    createMon(213, 65, {MOVE_CELEBRATE}, true)
+    setMasterBalls(2)
+    runScript({0xB7, 0x02})
+    if F.check("Galarian Farfetch'd starts a real wild battle", awaitBattle("sirfetchd", 213)) then
+      local landed = 0
+      for _ = 1, 3 do
+        if not awaitAction() then break end
+        fightFirstMove()
+        landed = landed + 1
+      end
+      F.check("Farfetch'd uses three guaranteed critical moves", landed == 3 and awaitAction())
+      F.press("R", 4); F.idle(240)
+      F.check("catch ends the battle and triggers Sirfetch'd's evolution",
+        B.await(B.unlocked, "A", 6000) and F.outcome() == OUTCOME_CAUGHT)
+      local pid, ot = F.r32(S.gParties), F.r32(S.gParties + 4)
+      local sub = F.r8(S.sSubstructOffsets + pid % 24)
+      F.check("the original party slot contains Sirfetch'd",
+        ((F.r32(S.gParties + 32 + 12 * sub) ~ pid ~ ot) & 0x7FF) == 865)
+      F.shot("sirfetchd-after-battle")
+    end
+    F.finish(); return
+  end
+
+  if os.getenv("PW_LEGEND_ONLY") == "celebi" then
+    local azaleaState = S.gSaveblock3 + S.SaveBlock3.regionVars + 2 * 0x8C
+    local caught = S.gSaveblock3 + S.SaveBlock3.johtoFlags + 0x8E // 8
+    local mask = 1 << (0x8E % 8)
+    F.check("a healthy test lead is ready", party(1))
+    F.w16(azaleaState, 9) -- Kurt handed the GS Ball back to the player.
+    F.w8(caught, F.r8(caught) & ~mask)
+    runScript({0x44, 881 & 255, 881 >> 8, 1, 0, 0x02})
+    setMasterBalls(5)
+    F.check("arrives at the shrine with the GS Ball", B.warp(80, 3, 32, 37) and F.itemCount(881) > 0)
+    F.face("Up")
+    F.press("A", 3)
+    if F.check("the GS Ball shrine starts Celebi's original battle", awaitBattle("celebi", 251)) then
+      F.shot("gs-ball-celebi")
+      F.check("the capture sets Johto's permanent Celebi flag", catchWithR("celebi_catch") and F.r8(caught) & mask ~= 0)
+      F.check("the shrine cannot offer a second Celebi", F.r16(azaleaState) == 10 and B.warp(80, 3, 32, 37))
+      F.face("Up")
+      B.tap("A", 40)
+      F.check("returning to the shrine keeps the encounter resolved", B.await(B.unlocked, "B", 900)
+        and not inBattle() and F.r8(caught) & mask ~= 0)
+    end
+    F.finish(); return
+  end
 
   moltresRoar()
 

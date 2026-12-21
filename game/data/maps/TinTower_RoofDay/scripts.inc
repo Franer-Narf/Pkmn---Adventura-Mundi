@@ -42,6 +42,7 @@ TinTower_RoofDay_MapScript_HoohPostStoryGone::
 	end
 
 TinTower_RoofDay_MapScript_HoohPostStoryEncounter::
+	goto_if_set FLAG_CAUGHT_HO_OH, TinTower_RoofDay_MapScript_HoohPostStoryGone
 	setflag FLAG_HIDE_TIN_TOWER_KIMONO_GIRLS
 	clearflag FLAG_HIDE_HO_OH
 	setobjectxyperm LOCALID_HO_OH, 10, 6
@@ -183,6 +184,7 @@ TinTower_RoofDay_EventScript_TalkToKimono::
 TinTower_RoofDay_EventScript_HoOh::
 	lockall
 	goto_if_eq VAR_COMPLETED_HO_OH, 4, TinTower_RoofDay_EventScript_HoOhPostgame
+	goto_if_set FLAG_CAUGHT_HO_OH, TinTower_RoofDay_EventScript_HoOhAlreadyCaught
 	waitse
 	playmoncry SPECIES_HO_OH, CRY_MODE_ENCOUNTER
 	delay 30
@@ -199,6 +201,11 @@ TinTower_RoofDay_EventScript_HoOh::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, TinTower_RoofDay_EventScript_RanFromHoOh
 	call_if_eq VAR_RESULT, B_OUTCOME_WON, TinTower_RoofDay_EventScript_HoohFlewAway
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, TinTower_RoofDay_EventScript_CaughtHooh
+	goto TinTower_RoofDay_EventScript_HoOhFinishStory
+
+TinTower_RoofDay_EventScript_HoOhAlreadyCaught:
+	call TinTower_RoofDay_EventScript_CaughtHooh
+TinTower_RoofDay_EventScript_HoOhFinishStory:
 	setflag FLAG_HIDE_TIN_TOWER_KIMONO_GIRLS
 	applymovement LOCALID_KIMONO_MID, TinTower_RoofDay_Movement_Kimono_Dance_Shift_Right2
 	waitmovement 0
@@ -211,6 +218,7 @@ TinTower_RoofDay_EventScript_HoOh::
 	end
 
 TinTower_RoofDay_EventScript_HoOhPostgame::
+	goto_if_set FLAG_CAUGHT_HO_OH, TinTower_RoofDay_EventScript_RanFromHoOh
 	playmoncry SPECIES_HO_OH, CRY_MODE_ENCOUNTER
 	delay 30
 	waitmoncry

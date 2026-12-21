@@ -150,7 +150,9 @@ local function originalFerry()
     scrolling and bytes(S.sLilycoveSSTidalSelections,8) == string.char(0,1,2,3,4,5,7,6))
   F.check("the scrolling manifest cancels without boarding", B.await(B.unlocked,"B") and arrived(port,harbor))
 
-  flag(0xDD8,true) -- Exercise the largest manifest with an owned island and an empty lot.
+  -- The reusable travel fixture can already own the chalet. Exercise the empty lot.
+  flag(0xDD8,true)
+  flag(0xDD9,false)
   F.face("Up")
   scrolling = B.await(function()return F.taskLive(S.ScrollableMultichoice_ProcessInput) end,"A",1800)
   F.check("all nine rows scroll with the two distinct residential actions before Exit",

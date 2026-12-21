@@ -1,3 +1,7 @@
+## 9.2 — Compilación de colección en solitario
+
+Compilación incremental desde `game/` con `make modern -j8`. En el primer intento, dos invocaciones del generador de mapas escribieron a la vez el JSON de puntos de curación. Se recuperó ese archivo byte a byte desde Git y se regeneraron las dependencias con `make -j1 MAP_VERSION=allregions generated` antes de retomar el build paralelo. [Recursos y hashes](PHASE9_2.md#recursos-y-hashes)
+
 ## Fase 9 — Compilación tras retirar el PC remoto
 
 La retirada del Box Link se compiló desde `game/` con `make modern -j8`. La referencia `adventura-9.1-stable` conserva la auditoría y los artefactos originales de 8.5. La revisión posterior en `main` enlaza 23.192.400 B de ROM, EWRAM de 239.552 B e IWRAM de 28.228 B.

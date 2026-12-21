@@ -346,7 +346,7 @@ WANT = [
     "sAutosaveSettleTimer", "sLastAutosaveFrame", "Task_Autosave", "gDifferentSaveFile",
     # RoamerParkRelease.lua: the Lati TV special, and each roamer's current map (EWRAM, re-rolled
     # on every map change) so a suite can meet a roamer in known grass.
-    "InitRoamer", "sRoamerLocation",
+    "InitRoamer", "sRoamerLocation", "EverGrandeCity_HallOfFame_EventScript_ResetDefeatedEventLegendaries",
     # Clearing it makes TrySavingData fail without touching flash: the autosave's error path.
     "gFlashMemoryPresent",
     # EvolutionMashStress.lua. gLeveledUpInBattle is the per-slot bitmask TryEvolvePokemon reads to

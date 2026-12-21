@@ -290,8 +290,45 @@ void MarkRoamerCaught(u32 roamerIndex)
     case SPECIES_RAIKOU:
         FlagSet(FLAG_CAUGHT_RAIKOU);
         break;
+    case SPECIES_LATIAS:
+    case SPECIES_LATIOS:
+        FlagClear(FLAG_ADVENTURA_DEFEATED_LATI_ROAMER);
+        FlagClear(FLAG_LATI_ROAMER_PENDING);
+        break;
     default:
         break;
+    }
+}
+
+void MarkRoamerDefeated(u32 roamerIndex)
+{
+    enum Species species = ROAMER(roamerIndex)->species;
+    if (species == SPECIES_LATIAS || species == SPECIES_LATIOS)
+        FlagSet(FLAG_ADVENTURA_DEFEATED_LATI_ROAMER);
+}
+
+void RespawnHoennLatiRoamer(void)
+{
+    enum Species species;
+    bool32 defeated = FlagGet(FLAG_ADVENTURA_DEFEATED_LATI_ROAMER);
+
+    if (!FlagGet(FLAG_LATIOS_OR_LATIAS_ROAMING))
+        return;
+
+    species = VarGet(VAR_ROAMER_POKEMON) == 0 ? SPECIES_LATIAS : SPECIES_LATIOS;
+    if (IsRoamerSpeciesActive(species))
+        return;
+
+    // Older v16 saves did not mark Lati defeats. A retained inactive record with
+    // zero HP proves a defeat regardless of what the player received as an egg.
+    for (u32 slot = 0; !defeated && slot < ROAMER_COUNT; slot++)
+        defeated = ROAMER(slot)->species == species && ROAMER(slot)->hp == 0;
+
+    if (defeated)
+    {
+        FlagClear(FLAG_ADVENTURA_DEFEATED_LATI_ROAMER);
+        if (!TryAddRoamer(species, 40))
+            FlagSet(FLAG_LATI_ROAMER_PENDING);
     }
 }
 

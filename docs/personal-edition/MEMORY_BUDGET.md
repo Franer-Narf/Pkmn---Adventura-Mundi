@@ -1,3 +1,7 @@
+## 9.2 — Presupuesto de colección
+
+ROM enlazada de 23.193.728 B (+1.328 B respecto a `76003633`), EWRAM de 239.552 B, IWRAM de 28.228 B y SaveBlock2 de 3.924 B con 44 B de margen. El encuentro fijo reutiliza los gráficos de Jirachi que ya estaban enlazados. El guardado reutiliza dos flags y dos variables del bloque 1. [Detalle](PHASE9_2.md#recursos-y-hashes)
+
 ## Fase 9 — Recursos tras retirar el PC remoto
 
 La ROM enlazada pasa de 23.192.752 a 23.192.400 B (−352 B). EWRAM sigue en 239.552 B, IWRAM en 28.228 B y SaveBlock2 en 3.924 B con 44 B de margen. El identificador y el icono del Box Link se conservan para las partidas que ya lo contienen. [Compilación y hashes](BUILD.md#fase-9--compilación-tras-retirar-el-pc-remoto)

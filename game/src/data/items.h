@@ -6,8 +6,8 @@
     #define EVO_HELD_ITEM_FIELD_FUNC ItemUseOutOfBattle_CannotUse
 #endif
 
-// Link trade is compiled out, so the items a Gen 1-3 POKéMON evolves with by trade work from the
-// Bag like a stone, whatever I_USE_EVO_HELD_ITEMS_FROM_BAG says about the later generations.
+// Link trade is compiled out. These trade evolution items work directly from the Bag,
+// independently of the setting for other held evolution items.
 #define TRADE_EVO_ITEM_TYPE ITEM_USE_PARTY_MENU
 #define TRADE_EVO_ITEM_FIELD_FUNC ItemUseOutOfBattle_EvolutionStone
 
@@ -4420,8 +4420,8 @@ const struct ItemInfo gItemsInfo[] =
             "and heavy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
-        .type = EVO_HELD_ITEM_TYPE,
-        .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
+        .type = TRADE_EVO_ITEM_TYPE,
+        .fieldUseFunc = TRADE_EVO_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
         .flingPower = 80,
         .iconPic = gItemIcon_Protector,
@@ -4438,8 +4438,8 @@ const struct ItemInfo gItemsInfo[] =
             "of electric energy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
-        .type = EVO_HELD_ITEM_TYPE,
-        .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
+        .type = TRADE_EVO_ITEM_TYPE,
+        .fieldUseFunc = TRADE_EVO_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
         .flingPower = 80,
         .iconPic = gItemIcon_Electirizer,
@@ -4456,8 +4456,8 @@ const struct ItemInfo gItemsInfo[] =
             "of magma energy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
-        .type = EVO_HELD_ITEM_TYPE,
-        .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
+        .type = TRADE_EVO_ITEM_TYPE,
+        .fieldUseFunc = TRADE_EVO_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
         .flingPower = 80,
         .iconPic = gItemIcon_Magmarizer,
@@ -4474,8 +4474,8 @@ const struct ItemInfo gItemsInfo[] =
             "dubious data."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
-        .type = EVO_HELD_ITEM_TYPE,
-        .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
+        .type = TRADE_EVO_ITEM_TYPE,
+        .fieldUseFunc = TRADE_EVO_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
         .flingPower = 50,
         .iconPic = gItemIcon_DubiousDisc,
@@ -4492,8 +4492,8 @@ const struct ItemInfo gItemsInfo[] =
             "with spirit energy."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
-        .type = EVO_HELD_ITEM_TYPE,
-        .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
+        .type = TRADE_EVO_ITEM_TYPE,
+        .fieldUseFunc = TRADE_EVO_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
         .flingPower = 10,
         .iconPic = gItemIcon_ReaperCloth,

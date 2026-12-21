@@ -1,3 +1,7 @@
+## 9.2 — Obtención y encuentros únicos
+
+El plantel de O-12 conserva las 430 entradas habilitadas y las 426 obligatorias. Jirachi es un singular opcional, visible de noche en el exterior de Isla Privada para su propietario tras las tres Ligas. El chalet es independiente. Una derrota o huida ocupa solo esa noche virtual, y una captura cierra el encuentro. Se conservan los eventos con ticket y sus requisitos. [Informe](PHASE9_2.md)
+
 ## Fase 9 — Retirada del PC remoto
 
 Por decisión expresa, se elimina el PC remoto para preservar la dificultad, la exploración y la inmersión. Se sustituye O-11, se cierra D-11 y se retira RF-34 conservando su identificador en la especificación histórica v3.3. La subtarea 9.3 queda eliminada y su número se conserva en el historial.
@@ -289,7 +293,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 
 | ID | Estado |
 |---|---|
-| P-01 | Resuelta en alcance por O-12. El plantel existente queda inventariado en 9.1, con carencias de obtención separadas de las formas y megas que no añaden entradas obligatorias. |
+| P-01 | Resuelta en alcance por O-12. El plantel existente queda inventariado en 9.1. 9.2 completa las entradas nacionales, con formas y megas pendientes de alcance por separado. |
 | P-02 | Resuelta por O-02: no migrar originales; compatibilidad propia cuando viable. |
 | P-03 | Sustituida por decisión posterior de tiempo jugado, implementada y validada en 2.1. |
 | P-04 | Regla de 100 pasos recuperada en 7.8 solo para el inicial. Entrega directa al equipo y demás datos de 3.1 conservados. |

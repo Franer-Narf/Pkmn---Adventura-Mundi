@@ -1866,7 +1866,7 @@
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_WINGULL"
+                "species": "SPECIES_LINOONE_GALAR"
               },
               {
                 "min_level": 25,
@@ -2332,7 +2332,7 @@
               {
                 "min_level": 11,
                 "max_level": 13,
-                "species": "SPECIES_ARON"
+                "species": "SPECIES_MEDITITE"
               }
             ]
           }
@@ -3901,7 +3901,7 @@
               {
                 "min_level": 27,
                 "max_level": 29,
-                "species": "SPECIES_MAGNETON"
+                "species": "SPECIES_MEOWTH_GALAR"
               }
             ]
           }
@@ -16784,7 +16784,7 @@
               {
                 "min_level": 36,
                 "max_level": 38,
-                "species": "SPECIES_GOLDUCK"
+                "species": "SPECIES_MR_MIME_GALAR"
               }
             ]
           }
@@ -17047,7 +17047,7 @@
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_DEWGONG"
+                "species": "SPECIES_CORSOLA_GALAR"
               }
             ]
           }
@@ -29862,7 +29862,7 @@
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_SNEASEL_HISUI"
               }
             ]
           }
@@ -34725,7 +34725,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_BELLSPROUT"
+                "species": "SPECIES_WOOPER_PALDEA"
               }
             ]
           },
@@ -35986,7 +35986,7 @@
               {
                 "min_level": 21,
                 "max_level": 25,
-                "species": "SPECIES_HORSEA"
+                "species": "SPECIES_QWILFISH_HISUI"
               }
             ]
           },
@@ -36314,7 +36314,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_SKARMORY"
+                "species": "SPECIES_FARFETCHD_GALAR"
               }
             ]
           },

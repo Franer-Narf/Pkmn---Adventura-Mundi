@@ -10,9 +10,7 @@ EcruteakCity_EventScript_Trigger::
 	clearflag FLAG_AMPHAROS_HEALED
 	clearflag FLAG_HIDE_ECRUTEAK_BILL
 	clearflag FLAG_DEFEATED_HO_OH
-	clearflag FLAG_CAUGHT_HO_OH
 	clearflag FLAG_DEFEATED_LUGIA
-	clearflag FLAG_CAUGHT_LUGIA
 	clearflag FLAG_HIDE_ECRUTEAK_ROCKET
 	clearflag FLAG_HIDE_BURNED_TOWER_NPCS  
 	clearflag FLAG_HIDE_BURNED_TOWER_BEASTS

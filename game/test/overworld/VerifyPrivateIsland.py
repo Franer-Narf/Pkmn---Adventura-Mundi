@@ -379,8 +379,11 @@ def main():
     assert not any(entry[key] for key in ("connections", "coord_events", "bg_events"))
     assert entry["warp_events"] == [{"x": 48, "y": 33, "elevation": 4,
                                     "dest_map": "MAP_PRIVATE_ISLAND_CHALET1F", "dest_warp_id": "0"}]
-    assert [entry["object_events"][i]["trainer_type"] for i in range(2)] == ["TRAINER_TYPE_NONE"] * 2
-    assert {obj["graphics_id"] for obj in entry["object_events"]} == {"OBJ_EVENT_GFX_SAILOR", "OBJ_EVENT_GFX_SS_TIDAL"}
+    sailor, ferry_object, jirachi = entry["object_events"]
+    assert all(obj["trainer_type"] == "TRAINER_TYPE_NONE" for obj in (sailor, ferry_object, jirachi))
+    assert [obj["graphics_id"] for obj in (sailor, ferry_object)] == ["OBJ_EVENT_GFX_SAILOR", "OBJ_EVENT_GFX_SS_TIDAL"]
+    assert jirachi["graphics_id"] == "OBJ_EVENT_GFX_SPECIES(JIRACHI)"
+    assert jirachi["flag"] == "FLAG_HIDE_PRIVATE_ISLAND_JIRACHI"
     dims = layout["width"], layout["height"]
     assert dims == (92, 80)
     assert (layout["primary_tileset"], layout["secondary_tileset"]) == ("gTileset_GeneralNight", "gTileset_Rustboro")
@@ -391,8 +394,13 @@ def main():
     assert len(border) == layout["border_width"] * layout["border_height"] * 2
     blocks = [word for word, in struct.iter_unpack("<H", tilemap)]
     assert all(word == 0x1571 for word, in struct.iter_unpack("<H", border))
-    assert [(obj["x"], obj["y"]) for obj in entry["object_events"]] == [(45, 69), (45, 72)]
+    assert [(obj["x"], obj["y"]) for obj in (sailor, ferry_object)] == [(45, 69), (45, 72)]
     land = check_terrain(world, layout, blocks)
+    location = jirachi["x"], jirachi["y"]
+    assert location == (63, 33) and location in land
+    assert (63, 34) in land
+    assert jirachi["elevation"] == blocks[location[1] * width + location[0]] >> 12
+    assert reachable((45, 68), land - {location}) == land - {location}
     check_chalet(world, layout, blocks, land)
     check_interiors(world)
 
@@ -416,7 +424,8 @@ def main():
     assert MAP not in (ROOT / "src/data/wild_encounters.json").read_text()
     assert 'warp MAP_LILYCOVE_CITY_HARBOR, 8, 11' in (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
     path = f"data/maps/{NAME}/map.json"
-    assert {**entry, "warp_events": []} == json.loads(snapshot(APPROVED, path)), path
+    expected = json.loads(snapshot(APPROVED, path))
+    assert {**entry, "warp_events": [], "object_events": [sailor, ferry_object]} == expected, path
     path = f"data/maps/{NAME}/scripts.inc"
     assert (ROOT / path).read_text().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1] == (
         snapshot(APPROVED, path).decode().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1])

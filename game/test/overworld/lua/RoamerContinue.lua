@@ -28,6 +28,7 @@ local PARTY_SIZE = 6
 local USM_ICO_SAVE = 7
 local SENTINEL = 0xFFFF
 local ONLY = os.getenv("PW_ROAM_ONLY")
+local RETRY = ONLY == "retry"
 
 local function where() local x, y = F.pos(); return string.format("%d/%d (%d,%d)", F.grp(), F.mapn(), x, y) end
 local function mapIs(m) return F.grp() == m[1] and F.mapn() == m[2] end
@@ -243,9 +244,13 @@ end
 
 F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
-  giveMon(SPECIES_JOLTEON, 100, 0, { MOVE_NUZZLE })
+  if RETRY then
+    for off = 0, PARTY_SIZE * S.Pokemon.size - 4, 4 do F.w32(S.gParties + off, 0) end
+    F.w8(S.gPartiesCount, 0)
+  end
+  giveMon(SPECIES_JOLTEON, 100, 0, { RETRY and 58 or MOVE_NUZZLE })
   setMetLevel(0, 5)
-  F.check("setup: a level 100 Jolteon that knows only Nuzzle leads", F.r8(S.gPartiesCount) == 1)
+  F.check("setup: a level 100 Jolteon leads", F.r8(S.gPartiesCount) == 1)
   laTiTvScene(0)
   local slot = latiSlot()
   F.check("setup: the Lati TV special left Latias roaming", slot ~= nil)
@@ -258,6 +263,31 @@ F.run(function()
   F.check("warped to Route 117", F.warpTo(0, 0, 0, 0, 3, 2, 0, 0, 0, ROUTE117[1], ROUTE117[2], "route117"), where())
   awaitControl(300)
   F.route({ { 51, 8 }, { 36, 8 } }, "to_grass")
+
+  if RETRY then
+    local lost = meetLati(slot, 3, 600, true, "defeated-roamer")
+    local block = F.sb1() + S.SaveBlock1.flags + 0xDE2 // 8
+    F.check("a real defeat marks the Latias roamer for recovery", lost and lost.roamer and lost.back
+      and not roamer(slot).active and F.r8(block) & (1 << (0xDE2 % 8)) ~= 0)
+    if lost and lost.back then
+      local function hallOfFameReset()
+        local b = {0x04}
+        le32(b, S.EverGrandeCity_HallOfFame_EventScript_ResetDefeatedEventLegendaries)
+        b[#b + 1] = 0x02
+        runScript(b)
+      end
+      hallOfFameReset()
+      local restored = latiSlot()
+      F.check("the Hoenn Hall of Fame reset restores one healthy roamer",
+        restored ~= nil and roamer(restored).hp > 0 and F.r8(block) & (1 << (0xDE2 % 8)) == 0)
+      if restored then
+        local personality = roamer(restored).personality
+        hallOfFameReset()
+        F.check("another reset leaves the active roamer intact", latiSlot() == restored and roamer(restored).personality == personality)
+      end
+    end
+    F.finish(); return
+  end
 
   -- First meeting: a real roamer battle, hurt and paralysed, then run.
   local b1, met = meetLati(slot, 2, 600)

@@ -1,3 +1,7 @@
+## 9.2 — Reservas usadas por los encuentros únicos
+
+SaveBlock1 asigna las banderas `0xDE0` y `0xDE2` a la captura de Jirachi y la derrota recuperable del errante de Hoenn. Las variables comunes `0x40DB–0x40DC` registran la noche del último combate de Jirachi. Se conservan la estructura, el tamaño, el formato v16/AMND y los checksums. [Persistencia](PHASE9_2.md#jirachi-y-persistencia)
+
 ## Fase 9 — Box Link retirado
 
 El ID de objeto 717 sigue reservado. Una partida que ya tenga el Box Link lo conserva en la mochila y puede conservar su asignación a un atajo. En la revisión actual ambos usos lo tratan como inactivo. Una ROM anterior que aún tenga el manejador original podría volver a permitir su uso. Se mantienen los campos, el formato y las reglas de guardado existentes. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)

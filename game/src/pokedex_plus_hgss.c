@@ -16,6 +16,7 @@
 #include "international_string_util.h"
 #include "item.h"
 #include "item_icon.h"
+#include "item_use.h"
 #include "line_break.h"
 #include "main.h"
 #include "malloc.h"
@@ -6434,11 +6435,23 @@ bool32 IsItemSweet(enum Item item)
     return item >= ITEM_STRAWBERRY_SWEET && item <= ITEM_RIBBON_SWEET;
 }
 
+static bool32 IsDisplayedEvolution(const struct Evolution *evolution)
+{
+    if (!IsSpeciesEnabled(evolution->targetSpecies) || evolution->method == EVO_TRADE)
+        return FALSE;
+    if (evolution->method != EVO_ITEM)
+        return TRUE;
+
+    // The Galarian Slowpoke branch has no obtainable evolution items in these regions.
+    return evolution->param != ITEM_GALARICA_CUFF && evolution->param != ITEM_GALARICA_WREATH
+        && GetItemFieldFunc(evolution->param) == ItemUseOutOfBattle_EvolutionStone;
+}
+
 static bool32 HasLaterEvolutionRowToSpecies(const struct Evolution *evolutions, u32 from, u32 count, enum Species targetSpecies)
 {
     for (u32 j = from; j < count; j++)
     {
-        if (evolutions[j].targetSpecies == targetSpecies)
+        if (evolutions[j].targetSpecies == targetSpecies && IsDisplayedEvolution(&evolutions[j]))
             return TRUE;
     }
     return FALSE;
@@ -6477,23 +6490,19 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
         return;
     }
 
-    //Calculate number of possible direct evolutions (e.g. Eevee has 5 but torchic has 1)
-    for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
-        times += 1;
-
-    if (times > 9 && species == SPECIES_MILCERY)
-        times = 9;
-    else if (times > 10)
-        times = 10;
+    const u32 maxRows = species == SPECIES_MILCERY ? 9 : 10;
+    u32 end = 0;
+    for (; evolutions[end].method != EVOLUTIONS_END && times < maxRows; end++)
+        times += IsDisplayedEvolution(&evolutions[end]);
 
     gTasks[taskId].data[3] = times;
     sPokedexView->sEvoScreenData.numAllEvolutions += times;
 
     //If there are evolutions find out which and print them 1 by 1
-    for (i = 0; i < times; i++)
+    for (i = 0; i < end; i++)
     {
         targetSpecies = evolutions[i].targetSpecies;
-        if (!IsSpeciesEnabled(targetSpecies))
+        if (!IsDisplayedEvolution(&evolutions[i]))
             continue;
 
         left = !left;
@@ -6535,6 +6544,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
             {
             case EVO_SCRIPT_TRIGGER:
             case EVO_NONE:
+            case EVO_TRADE: // Filtered out above.
                 StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Unknown"));
                 break;
             case EVO_LEVEL:
@@ -6547,9 +6557,6 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                 }
                 if ((enum EvolutionMethods)evolutions[i].method == EVO_LEVEL_BATTLE_ONLY)
                     StringAppend(gStringVar4, COMPOUND_STRING(", in battle"));
-                break;
-            case EVO_TRADE:
-                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Trading"));
                 break;
             case EVO_ITEM:
                 CopyItemName(evolutions[i].param, gStringVar2);
@@ -6838,7 +6845,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
         // Several rows can reach the same species (e.g. Pichu by friendship or at Lv. 12). List every
         // method, but draw that species' own evolutions once, under the last of those rows.
         // The skipped call would also have set the next row's arrow offset, so set it here.
-        if (!HasLaterEvolutionRowToSpecies(evolutions, i + 1, times, targetSpecies))
+        if (!HasLaterEvolutionRowToSpecies(evolutions, i + 1, end, targetSpecies))
             PrintEvolutionTargetSpeciesAndMethod(taskId, targetSpecies, depth+1, depth_i, alreadyPrintedIcons, icon_depth_i, numLines);
         else
             sPokedexView->sEvoScreenData.arrowSpriteDist[*depth_i] = numLines;
