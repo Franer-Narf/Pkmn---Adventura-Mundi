@@ -1,4 +1,4 @@
-## 9.4 — Personalización del protagonista (pendiente de aprobación visual)
+## 9.4 — Personalización del protagonista completada
 
 Seis apariencias regionales, selector en la intro y armarios del chalé y del Hub, con conversión determinista de partidas propias y sin cambios en el guardado. Superadas las seis combinaciones con control real, partidas antiguas, recuperación del slot anterior, bicis, movimientos de campo y huevo inicial. Quedan sin observar en mGBA Surf, buceo, pesca, regar, decorar, Vuelo, ficha de entrenador, día/noche/clima y convivencia explícita con seguidor y parcela. `HoennStart` falla una comprobación de tiempo. [Informe, pruebas y hashes](PHASE9_4.md)
 

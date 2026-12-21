@@ -127,6 +127,10 @@ done
 
 `PW_EXPECT` toma por defecto la apariencia normalizada. `slot-fallback.sav` usa `PW_RAW=6`. Los guardados y capturas quedan en `.cache` y no se versionan.
 
+## Aprobación
+
+Galería y cambios gráficos aprobados por el usuario el 21-12-2026. Publicada como `adventura-9.4-stable`.
+
 ## Trazabilidad
 
 | Requisito | Cumplimiento |
