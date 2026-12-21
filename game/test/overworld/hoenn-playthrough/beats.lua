@@ -10,7 +10,7 @@ return function(F, N, C, log)
   local function badge(n) return FL('FLAG_BADGE0' .. n .. '_GET') end
   N.region = { lo = 0, hi = 33 }   -- Hoenn's map groups (data/maps/map_groups.json)
 
-  -- PW_GENDER=F plays as the girl: set in the hub, before the first crossing reads it.
+  -- PW_GENDER=F plays as the girl: set in the truck, before its exit script reads it.
   -- PW_STARTER=0|2 picks that ball from Birch's bag (1, the cursor's default, needs no input).
   local GIRL = os.getenv('PW_GENDER') == 'F'
   local STARTER = tonumber(os.getenv('PW_STARTER') or '')
@@ -20,7 +20,7 @@ return function(F, N, C, log)
   -- Rustboro's Match Call tutorial opens a start menu and insists on POKéNAV (slot 3).
   local basePolicy = N.defaultPolicy
   N.defaultPolicy = function(t, k)
-    if k == 'multi' and t:lower():find('select the pok.-nav') then return 3 end
+    if k == 'multi' and (t:lower():find('select the pok.-nav') or t:lower():find('selecciona el pok.-nav')) then return 3 end
     return basePolicy(t, k)
   end
   -- ...then opens the POKéNAV, which only lets go after a Match Call (mode 1 -> 2), and then
@@ -62,14 +62,17 @@ return function(F, N, C, log)
     L('  back through the gate at ' .. N.mapName())
   end
 
+  -- The new game opens in the moving truck, with the player's gender already chosen in the intro.
   beat('to_hoenn', function()
     if GIRL then F.w8(F.r32(P.gSaveBlock2Ptr) + 8, 1) end
-    assert(N.approach(21, 2, { side = 1 }), 'hub Hoenn attendant')
-    for _ = 1, 500 do
-      N.press('A'); N.idle(20)
-      if F.grp() == 1 then break end
+    N.settle()
+    for _ = 1, 200 do
+      if at(HOME .. '_1F') then break end
+      if N.free() then N.press('Right'); N.idle(20) else N.settle() end
     end
-    N.idle(200); N.settle()
+    N.settle()
+    assert(N.travel(HOME .. '_2F'))
+    N.settle()
   end, function() return at(HOME .. '_2F') end)
 
   beat('clock', function()
@@ -106,17 +109,21 @@ return function(F, N, C, log)
     N.settle()
   end, function() return V('VAR_BIRCH_LAB_STATE') >= 3 and (not STARTER or V('VAR_STARTER_MON') == STARTER) end)
 
-  -- Parties are per region, so this happens in Hoenn, after the starter is chosen normally.
-  -- Lv100 Mewtwo and Rayquaza from the debug Give menu, met level lowered to 5 for obedience.
+  -- Lv100 Mewtwo, Rayquaza and Ho-Oh from the debug Give menu, met level lowered to 5 for
+  -- obedience. Opponents scale to 85-115 % of the party's best level, so three share the doubles.
   beat('party', function()
+    local first = N.partyCount()   -- the starter Egg and the starter come first
     assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100, evs = { 4, 0, 0, 252, 252, 0 },
       moves = { C.MOVE_PSYSTRIKE, C.MOVE_AURA_SPHERE, C.MOVE_ICE_BEAM, C.MOVE_FLAMETHROWER } }))
     assert(N.giveMon({ species = C.SPECIES_RAYQUAZA, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_EARTHQUAKE, C.MOVE_DRAGON_CLAW, C.MOVE_EXTREME_SPEED, C.MOVE_THUNDERBOLT } }))
-    N.setMetLevel(1, 5)
-    N.setMetLevel(2, 5)
-    N.swapParty(0, 1)   -- Mewtwo leads; the starter stays in the party
-  end, function() return N.partyCount() == 3 and N.partyMon(0).level == 100 end)
+    assert(N.giveMon({ species = C.SPECIES_HO_OH, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
+      moves = { C.MOVE_SACRED_FIRE, C.MOVE_BRAVE_BIRD, C.MOVE_CRUNCH, C.MOVE_EARTHQUAKE } }))
+    for i = 0, 2 do
+      N.setMetLevel(first + i, 5)
+      N.swapParty(i, first + i)   -- the three lead; the Egg and the starter stay behind them
+    end
+  end, function() return N.partyCount() == 5 and N.partyMon(0).level == 100 end)
 
   -- PW_DETOUR=evolve: a Lv15 Torchic one Exp point short of Lv16 leads with four moves known, so
   -- the rival fight evolves it into a learned move that needs a replacement.

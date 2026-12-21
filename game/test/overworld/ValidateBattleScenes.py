@@ -116,11 +116,11 @@ def png_size(path):
 
 
 def png_pixels(path):
-    """Palette indices of an 8-bit or 4-bit indexed PNG, as a list of rows."""
+    """Palette indices of an 8-, 4- or 2-bit indexed PNG, as a list of rows."""
     data = open(path, "rb").read()
     width, height = struct.unpack(">II", data[16:24])
     depth, color = data[24], data[25]
-    assert color == 3 and depth in (4, 8), f"{path}: not an indexed 4- or 8-bit PNG"
+    assert color == 3 and depth in (2, 4, 8), f"{path}: not an indexed 2-, 4- or 8-bit PNG"
     pos, idat = 8, b""
     while pos < len(data):
         length, kind = struct.unpack(">I4s", data[pos:pos + 8])
@@ -145,8 +145,9 @@ def png_pixels(path):
                 pa, pb, pc = abs(p - left), abs(p - up), abs(p - corner)
                 line[i] = (line[i] + (left if pa <= pb and pa <= pc else up if pb <= pc else corner)) & 0xFF
         prev = line
-        rows.append([b >> 4 if x % 2 == 0 else b & 15 for x, b in ((x, line[x // 2]) for x in range(width))]
-                    if depth == 4 else list(line[:width]))
+        per, mask = 8 // depth, (1 << depth) - 1
+        rows.append(list(line[:width]) if per == 1 else
+                    [line[x // per] >> (8 - depth * (x % per + 1)) & mask for x in range(width)])
     return rows
 
 

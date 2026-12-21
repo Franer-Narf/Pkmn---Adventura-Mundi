@@ -1,3 +1,7 @@
+## 10.3 — Partidas entre las dos ROM
+
+Sin cambios en el guardado v16/AMND de 131.072 B. Se repitió el paso de una partida entre las dos ROM, en los dos sentidos, con el mismo resultado que en 10.2. [Resultado](PHASE10_3.md#comprobaciones)
+
 ## 10.2 — Partidas entre las dos ROM
 
 Sin cambios en el guardado v16/AMND de 131.072 B. Las dos versiones comparten `GAME_LANGUAGE` y todas las estructuras. Se probó una partida de la inglesa a la española y de vuelta, y al revés. [Resultado](PHASE10_2.md#comprobaciones)

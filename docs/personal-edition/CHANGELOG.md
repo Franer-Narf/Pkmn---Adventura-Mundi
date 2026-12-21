@@ -1,3 +1,7 @@
+## 10.3 — Hoenn y textos comunes en español
+
+Añade 8.263 textos en español: la historia de Hoenn, los textos comunes, el Tránsito Mundial, los torneos, la Red de Combate, los Pokémon especiales y el Diario de Historia de Hoenn. El letrero FRONTIER del Tránsito Mundial dice FRENTE. El jugador automático completa la campaña de Hoenn en las dos ROM. La ROM inglesa no cambia. [Informe](PHASE10_3.md)
+
 ## 10.2 — Sistema y combate en español, con dos ROM
 
 Añade `localization/es/` con la traducción de menús, combate, movimientos, objetos, habilidades, Pokédex, Frente Batalla, charla fácil, entrenadores y carta regional. `tools/localization/build_es.py` compila la ROM española. La ROM inglesa no cambia. [Informe](PHASE10_2.md)

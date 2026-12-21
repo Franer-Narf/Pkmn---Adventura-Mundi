@@ -1,3 +1,7 @@
+## 10.3 — Control de anchura
+
+`python3 tools/localization/widths.py` mide los diálogos de la ROM española ya copiada en `build/es` y señala las líneas que no caben. Con `--fix` vuelve a repartirlas. Se ejecuta después de `build_es.py`. [Hashes y reproducción](PHASE10_3.md#reproducción)
+
 ## 10.2 — Dos ROM
 
 La inglesa se compila como hasta ahora con `make modern -j4`. La española, con `python3 tools/localization/build_es.py`, que copia las fuentes a `build/es`, sustituye textos y gráficos, compila con `SPANISH=1` y deja `pokemonworld-es.gba` junto a la inglesa. La primera compilación española tarda lo mismo que una completa; las siguientes solo recompilan lo que cambia. Requiere Python 3 y la misma cadena que la inglesa. [Hashes y reproducción](PHASE10_2.md)

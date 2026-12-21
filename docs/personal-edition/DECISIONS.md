@@ -2,6 +2,10 @@
 
 Franer decide sustituir «Pokémon World» por «Adventura Mundi» en las ROM, el repositorio y su documentación. También pospone la revisión de los 125 recorridos que fallan en las dos ROM. Ambas tareas quedan en la 10.7. [Alcance](ROADMAP.md#cambio-de-nombre-en-107)
 
+## 10.3 — Letreros y autorización de la 10.4
+
+Franer autoriza la 10.3 y, después, empezar la 10.4 en paralelo. Los rótulos GYM y MART siguen en inglés como en Base Hispana, y FRONTIER pasa a FRENTE. [Informe](PHASE10_3.md)
+
 ## 10.2 — Dos ROM en vez de una
 
 Franer decide mantener dos versiones, inglesa y española, y autoriza la 10.2. El inglés sigue en las fuentes y el español en `game/localization/es/`. El idioma interno (`GAME_LANGUAGE`) y el formato de guardado son iguales en ambas, para que una partida pase de una a otra. Las seis habilidades sin nombre oficial en español llevan un nombre propuesto. [Informe](PHASE10_2.md)
