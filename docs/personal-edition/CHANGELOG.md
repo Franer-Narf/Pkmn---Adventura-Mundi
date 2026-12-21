@@ -1,3 +1,7 @@
+## 10.2 — Sistema y combate en español, con dos ROM
+
+Añade `localization/es/` con la traducción de menús, combate, movimientos, objetos, habilidades, Pokédex, Frente Batalla, charla fácil, entrenadores y carta regional. `tools/localization/build_es.py` compila la ROM española. La ROM inglesa no cambia. [Informe](PHASE10_2.md)
+
 ## 10.1 — Preparación de la localización
 
 Añade `tools/localization/` con el inventario de textos, el glosario español y el comprobador. La ROM no cambia respecto a 9.5. [Informe](PHASE10_1.md)

@@ -1,3 +1,7 @@
+## 10.2 — Coste de la ROM española
+
+La ROM inglesa no cambia: 23.041.524 B enlazados, EWRAM 239.556 B e IWRAM 28.220 B. La española ocupa 23.109.864 B (+68.340 B, por los textos y las 1.376 frases del Frente Batalla), con la misma EWRAM e IWRAM. Quedan 10.444.568 B libres en el cartucho de 32 MiB. El guardado no cambia. [Informe](PHASE10_2.md#comprobaciones)
+
 ## 10.1 — Sin coste de ROM o RAM
 
 Las herramientas de localización se ejecutan fuera del juego. La ROM enlazada es idéntica a la de 9.5. [Informe](PHASE10_1.md)

@@ -21,4 +21,24 @@ void ConvertInternationalContestantName(u8 *str);
 enum Language GetNicknameLanguage(u8 *str);
 void FillWindowTilesByRow(int windowId, int columnStart, int rowStart, int numFillTiles, int numRows);
 
+#define ITEM_DESCRIPTION_FONT(str) FONT_TO_FIT(str, 104)
+
+// The Spanish ROM (tools/localization/build_es.py) is built from the same sources with -DSPANISH.
+#ifdef SPANISH
+#define TEXT_LANGUAGE LANGUAGE_SPANISH
+#define FONT_TO_FIT(str, width) GetFontIdToFit(str, FONT_NORMAL, 0, width)
+#define RELEARNER_FONT(str) GetFontIdToFit(str, FONT_NARROW, 0, 128)
+#define RIBBON_TITLE_PROMPT_WIDTH 38
+#define AppendPossessive(name, possessive) StringPrepend(name, possessive)
+u8 *StringPrepend(u8 *dest, const u8 *prefix);
+bool32 CopyTranslatedSpeech(u8 *dest, const u16 *words);
+#else
+#define TEXT_LANGUAGE GAME_LANGUAGE
+#define FONT_TO_FIT(str, width) FONT_NORMAL
+#define RELEARNER_FONT(str) FONT_NARROW
+#define RIBBON_TITLE_PROMPT_WIDTH 28
+#define AppendPossessive(name, possessive) StringAppend(name, possessive)
+#define CopyTranslatedSpeech(dest, words) FALSE
+#endif
+
 #endif // GUARD_INTERNATIONAL_STRING_UTIL_H

@@ -3294,11 +3294,11 @@ u16 GetRandomFrontierMonFromSet(u16 trainerId)
 
 void FrontierSpeechToString(const u16 *words)
 {
+    if (CopyTranslatedSpeech(gStringVar4, words)) return;
     ConvertEasyChatWordsToString(gStringVar4, words, 3, 2);
     if (GetStringWidth(FONT_NORMAL, gStringVar4, -1) > 204u)
     {
         s32 i = 0;
-
         ConvertEasyChatWordsToString(gStringVar4, words, 2, 3);
         while (gStringVar4[i++] != CHAR_NEWLINE)
             ;

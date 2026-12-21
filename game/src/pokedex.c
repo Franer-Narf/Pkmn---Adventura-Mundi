@@ -4504,9 +4504,9 @@ static u8* ConvertMonWeightToMetricString(u32 weight)
     u32 index = 0;
     u8* weightString = ConvertMeasurementToMetricString(weight, &index);
 
+    // The symbol "kg" takes no period.
     weightString[index++] = CHAR_k;
     weightString[index++] = CHAR_g;
-    weightString[index++] = CHAR_PERIOD;
     weightString[index++] = EOS;
     return weightString;
 }

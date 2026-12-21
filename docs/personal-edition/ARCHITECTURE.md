@@ -1,3 +1,7 @@
+## 10.2 — Localización fuera de las fuentes
+
+El inglés es la fuente única del juego. `localization/es` guarda cada traducción con su original y `build_es.py` genera una copia traducida que se compila con `SPANISH`. Las diferencias de código por idioma están en `include/international_string_util.h` y en bloques `#ifdef SPANISH`, y no alteran la ROM inglesa. [Detalles](PHASE10_2.md#cómo-funcionan-las-dos-rom)
+
 ## 9.2 — Encuentros únicos y hábitats de Pokédex
 
 El evento de Jirachi usa una plantilla ordinaria de objeto de mapa y el resultado del combate. El mapa exterior de Isla Privada actualiza la visibilidad con el reloj de la Fase 2. El último día de intento y la captura se conservan en variables y banderas existentes de SaveBlock1. El Hall de la Fama recupera los errantes derrotados mediante el gestor de ranuras existente. El visor de hábitats consulta datos ordinarios y DexNav del horario vigente y conserva un filtro exacto para fichas de formas. [Detalles](PHASE9_2.md)

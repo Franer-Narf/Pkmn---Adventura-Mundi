@@ -224,6 +224,9 @@ and contributors). Its README credits these translations:
 The repository has no license file. Some official Spanish names were checked on
 [WikiDex](https://www.wikidex.net/).
 
+Many of the graphics with Spanish lettering in `localization/es/files/` come from the same
+repository. The rest were lettered for Adventura Mundi over the original artwork.
+
 ### Sword/Shield UI suite — montmoguri/pokeemerald-expansion
 
 The full SwSh-style interface — party menu, summary screen, PC storage system, bag/item

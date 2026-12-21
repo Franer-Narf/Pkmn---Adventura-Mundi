@@ -120,7 +120,10 @@ class Font:
     def __init__(self, table, png):
         body = read("src/fonts.c")
         start = body.index(f"{table}[] = {{")
-        self.advance = [int(n) for n in re.findall(r"\d+", body[body.index("{", start) + 1:body.index("};", start)])]
+        # LV_WIDTH: the first definition is the wider Spanish glyph.
+        named = dict(reversed(re.findall(r"#define (\w*LV_WIDTH) (\d+)", body)))
+        cells = re.findall(r"\w+", body[body.index("{", start) + 1:body.index("};", start)])
+        self.advance = [int(named.get(n, n)) for n in cells]
         rows = png_pixels(ROOT / f"graphics/fonts/{png}.png")
         self.ink = []
         for glyph in range(len(self.advance)):

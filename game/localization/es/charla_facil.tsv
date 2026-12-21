@@ -1,0 +1,1119 @@
+id	inglés	español
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_MEETS)].text	MEETS	CONOCE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_CONCEDE)].text	CONCEDE	RECONOCER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_GIVE)].text	GIVE	DAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_GIVES)].text	GIVES	DA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_PLAYED)].text	PLAYED	JUGÓ
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_PLAYS)].text	PLAYS	JUEGA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_COLLECT)].text	COLLECT	REUNIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WALKING)].text	WALKING	PASEANDO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WALKS)].text	WALKS	PASEA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SAYS)].text	SAYS	DICE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WENT)].text	WENT	FUE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SAID)].text	SAID	DIJO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WAKE_UP)].text	WAKE UP	DESPERTAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WAKES_UP)].text	WAKES UP	DESPIERTA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_ANGERS)].text	ANGERS	ENFADA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_TEACH)].text	TEACH	ENSEÑAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_TEACHES)].text	TEACHES	ENSEÑA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_PLEASE)].text	PLEASE	POR FAVOR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_LEARN)].text	LEARN	APRENDER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_CHANGE)].text	CHANGE	CAMBIO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_STORY)].text	STORY	HISTORIA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_TRUST)].text	TRUST	CONFIANZA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_LAVISH)].text	LAVISH	ESPLÉNDIDO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_LISTENS)].text	LISTENS	ESCUCHA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_HEARING)].text	HEARING	OYENDO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_TRAINS)].text	TRAINS	ENTRENA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_CHOOSE)].text	CHOOSE	ELEGIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_COME)].text	COME	VENIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_CAME)].text	CAME	VINO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SEARCH)].text	SEARCH	BUSCAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_MAKE)].text	MAKE	HACER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_CAUSE)].text	CAUSE	CAUSA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_KNOW)].text	KNOW	SABER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_KNOWS)].text	KNOWS	SABE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_REFUSE)].text	REFUSE	RECHAZAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_STORES)].text	STORES	GUARDA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_BRAG)].text	BRAG	PRESUMIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_IGNORANT)].text	IGNORANT	IGNORANTE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_THINKS)].text	THINKS	PIENSA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_BELIEVE)].text	BELIEVE	CREER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SLIDE)].text	SLIDE	DESLIZAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_EATS)].text	EATS	COME
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_USE)].text	USE	USAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_USES)].text	USES	USA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_USING)].text	USING	USANDO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_COULDN_T)].text	COULDN'T	NO PUDO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_CAPABLE)].text	CAPABLE	CAPAZ
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_DISAPPEAR)].text	DISAPPEAR	DESAPARECER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_APPEAR)].text	APPEAR	APARECER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_THROW)].text	THROW	LANZAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WORRY)].text	WORRY	PREOCUPAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SLEPT)].text	SLEPT	DURMIÓ
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SLEEP)].text	SLEEP	DORMIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_RELEASE)].text	RELEASE	SOLTAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_DRINKS)].text	DRINKS	BEBE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_RUNS)].text	RUNS	CORRE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_RUN)].text	RUN	CORRER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WORKS)].text	WORKS	TRABAJA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_WORKING)].text	WORKING	TRABAJANDO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_TALKING)].text	TALKING	HABLANDO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_TALK)].text	TALK	HABLAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SINK)].text	SINK	HUNDIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SMACK)].text	SMACK	GOLPEAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_PRETEND)].text	PRETEND	FINGIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_PRAISE)].text	PRAISE	ELOGIAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_OVERDO)].text	OVERDO	EXAGERAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SHOW)].text	SHOW	MOSTRAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_LOOKS)].text	LOOKS	MIRA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SEES)].text	SEES	VE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_SEEK)].text	SEEK	BUSCA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_OWN)].text	OWN	TENER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_TAKE)].text	TAKE	COGER
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_ALLOW)].text	ALLOW	PERMITIR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_FORGET)].text	FORGET	OLVIDAR
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_FORGETS)].text	FORGETS	OLVIDA
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_APPEARS)].text	APPEARS	APARECE
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_FAINT)].text	FAINT	DESMAYO
+src/data/easy_chat/easy_chat_group_actions.h::gEasyChatGroup_Actions[EC_INDEX(EC_WORD_FAINTED)].text	FAINTED	DEBILITADO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_WANDERING)].text	WANDERING	VAGANDO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_RICKETY)].text	RICKETY	ENDEBLE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_ROCK_SOLID)].text	ROCK-SOLID	SÓLIDO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_HUNGRY)].text	HUNGRY	HAMBRIENTO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_TIGHT)].text	TIGHT	APRETADO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_TICKLISH)].text	TICKLISH	COSQUILLAS
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_TWIRLING)].text	TWIRLING	GIRANDO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SPIRALING)].text	SPIRALING	EN ESPIRAL
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_THIRSTY)].text	THIRSTY	SEDIENTO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_LOLLING)].text	LOLLING	HOLGAZÁN
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SILKY)].text	SILKY	SEDOSO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SADLY)].text	SADLY	TRISTEMENTE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_HOPELESS)].text	HOPELESS	IMPOSIBLE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_USELESS)].text	USELESS	INÚTIL
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_DROOLING)].text	DROOLING	BABEANTE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_EXCITING)].text	EXCITING	EMOCIONANTE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_THICK)].text	THICK	GRUESO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SMOOTH)].text	SMOOTH	SUAVE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SLIMY)].text	SLIMY	BABOSO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_THIN)].text	THIN	FINO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_BREAK)].text	BREAK	ROMPER
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_VORACIOUS)].text	VORACIOUS	VORAZ
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SCATTER)].text	SCATTER	ESPARCIR
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_AWESOME)].text	AWESOME	ALUCINANTE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_WIMPY)].text	WIMPY	MIEDICA
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_WOBBLY)].text	WOBBLY	INESTABLE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SHAKY)].text	SHAKY	TEMBLOROSO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_RIPPED)].text	RIPPED	RASGADO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_SHREDDED)].text	SHREDDED	TRITURADO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_INCREASING)].text	INCREASING	AUMENTANDO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_YET)].text	YET	AÚN
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_DESTROYED)].text	DESTROYED	DESTRUIDO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_FIERY)].text	FIERY	ARDIENTE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_LOVEY_DOVEY)].text	LOVEY-DOVEY	ACARAMELADO
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_HAPPILY)].text	HAPPILY	FELIZMENTE
+src/data/easy_chat/easy_chat_group_adjectives.h::gEasyChatGroup_Adjectives[EC_INDEX(EC_WORD_ANTICIPATION)].text	ANTICIPATION	EXPECTACIÓN
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_MATCH_UP)].text	MATCH UP	ENFRENTAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_GO)].text	GO	IR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_NO_1)].text	NO. 1	N.º 1
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_DECIDE)].text	DECIDE	DECIDIR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_LET_ME_WIN)].text	LET ME WIN	DÉJAME GANAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_WINS)].text	WINS	GANA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_WIN)].text	WIN	GANAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_WON)].text	WON	GANÓ
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_IF_I_WIN)].text	IF I WIN	SI GANO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_WHEN_I_WIN)].text	WHEN I WIN	CUANDO GANE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_CAN_T_WIN)].text	CAN'T WIN	NO GANARÁS
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_CAN_WIN)].text	CAN WIN	PUEDE GANAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_NO_MATCH)].text	NO MATCH	SIN RIVAL
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_SPIRIT)].text	SPIRIT	ESPÍRITU
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_DECIDED)].text	DECIDED	DECIDIDO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_TRUMP_CARD)].text	TRUMP CARD	AS OCULTO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_TAKE_THAT)].text	TAKE THAT	¡TOMA ESA!
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_COME_ON)].text	COME ON	¡VENGA!
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_ATTACK)].text	ATTACK	ATAQUE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_SURRENDER)].text	SURRENDER	RENDICIÓN
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_GUTSY)].text	GUTSY	VALIENTE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_TALENT)].text	TALENT	TALENTO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_STRATEGY)].text	STRATEGY	ESTRATEGIA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_SMITE)].text	SMITE	CASTIGAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_MATCH)].text	MATCH	ENCUENTRO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_VICTORY)].text	VICTORY	VICTORIA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_OFFENSIVE)].text	OFFENSIVE	OFENSIVO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_SENSE)].text	SENSE	SENTIDO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_VERSUS)].text	VERSUS	CONTRA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_FIGHTS)].text	FIGHTS	LUCHA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_POWER)].text	POWER	PODER
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_CHALLENGE)].text	CHALLENGE	DESAFÍO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_STRONG)].text	STRONG	FUERTE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_TOO_STRONG)].text	TOO STRONG	MUY FUERTE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_GO_EASY)].text	GO EASY	CON CALMA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_FOE)].text	FOE	ENEMIGO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_GENIUS)].text	GENIUS	GENIO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_LEGEND)].text	LEGEND	LEYENDA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_ESCAPE)].text	ESCAPE	HUIR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_AIM)].text	AIM	OBJETIVO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_BATTLE)].text	BATTLE	COMBATE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_FIGHT)].text	FIGHT	LUCHAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_RESUSCITATE)].text	RESUSCITATE	RESUCITAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_POINTS)].text	POINTS	PUNTOS
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_SERIOUS)].text	SERIOUS	SERIO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_GIVE_UP)].text	GIVE UP	RENDIRSE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_LOSS)].text	LOSS	DERROTA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_IF_I_LOSE)].text	IF I LOSE	SI PIERDO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_LOST)].text	LOST	PERDIDO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_LOSE)].text	LOSE	PERDER
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_GUARD)].text	GUARD	GUARDIA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_PARTNER)].text	PARTNER	COMPAÑERO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_REJECT)].text	REJECT	RECHAZO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_ACCEPT)].text	ACCEPT	ACEPTAR
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_INVINCIBLE)].text	INVINCIBLE	INVENCIBLE
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_RECEIVED)].text	RECEIVED	RECIBIDO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_EASY)].text	EASY	FÁCIL
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_WEAK)].text	WEAK	DÉBIL
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_TOO_WEAK)].text	TOO WEAK	MUY DÉBIL
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_PUSHOVER)].text	PUSHOVER	PAN COMIDO
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_LEADER)].text	LEADER	LÍDER
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_RULE)].text	RULE	REGLA
+src/data/easy_chat/easy_chat_group_battle.h::gEasyChatGroup_Battle[EC_INDEX(EC_WORD_MOVE)].text	MOVE	MOVIMIENTO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_HOT)].text	HOT	CALIENTE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_EXISTS)].text	EXISTS	EXISTE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_EXCESS)].text	EXCESS	EXCESO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_APPROVED)].text	APPROVED	APROBADO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_HAS)].text	HAS	HA
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_GOOD)].text	GOOD	BUENO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_LESS)].text	LESS	MENOS
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_MOMENTUM)].text	MOMENTUM	IMPULSO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_GOING)].text	GOING	YENDO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_WEIRD)].text	WEIRD	EXTRAÑO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_BUSY)].text	BUSY	OCUPADO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_TOGETHER)].text	TOGETHER	JUNTOS
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_FULL)].text	FULL	LLENO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_ABSENT)].text	ABSENT	AUSENTE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_BEING)].text	BEING	SIENDO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_NEED)].text	NEED	NECESITAR
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_TASTY)].text	TASTY	SABROSO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_SKILLED)].text	SKILLED	HÁBIL
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_NOISY)].text	NOISY	RUIDOSO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_BIG)].text	BIG	GRANDE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_LATE)].text	LATE	TARDE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_CLOSE)].text	CLOSE	CERRAR
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_DOCILE)].text	DOCILE	DÓCIL
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_AMUSING)].text	AMUSING	DIVERTIDO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_ENTERTAINING)].text	ENTERTAINING	ENTRETENIDO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_PERFECTION)].text	PERFECTION	PERFECCIÓN
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_PRETTY)].text	PRETTY	BONITO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_HEALTHY)].text	HEALTHY	SANO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_EXCELLENT)].text	EXCELLENT	EXCELENTE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_UPSIDE_DOWN)].text	UPSIDE DOWN	DEL REVÉS
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_COLD)].text	COLD	FRÍO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_REFRESHING)].text	REFRESHING	REFRESCANTE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_UNAVOIDABLE)].text	UNAVOIDABLE	INEVITABLE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_MUCH)].text	MUCH	MUCHO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_OVERWHELMING)].text	OVERWHELMING	ABRUMADOR
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_FABULOUS)].text	FABULOUS	FABULOSO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_ELSE)].text	ELSE	MÁS
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_EXPENSIVE)].text	EXPENSIVE	CARO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_CORRECT)].text	CORRECT	CORRECTO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_IMPOSSIBLE)].text	IMPOSSIBLE	IMPOSIBLE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_SMALL)].text	SMALL	PEQUEÑO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_DIFFERENT)].text	DIFFERENT	DIFERENTE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_TIRED)].text	TIRED	CANSADO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_SKILL)].text	SKILL	HABILIDAD
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_TOP)].text	TOP	TOPE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_NON_STOP)].text	NON-STOP	SIN PARAR
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_PREPOSTEROUS)].text	PREPOSTEROUS	ABSURDO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_NONE)].text	NONE	NINGUNO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_NOTHING)].text	NOTHING	NADA
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_NATURAL)].text	NATURAL	NATURAL
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_BECOMES)].text	BECOMES	SE CONVIERTE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_LUKEWARM)].text	LUKEWARM	TEMPLADO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_FAST)].text	FAST	RÁPIDO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_LOW)].text	LOW	BAJO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_AWFUL)].text	AWFUL	HORRIBLE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_ALONE)].text	ALONE	SOLO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_BORED)].text	BORED	ABURRIDO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_SECRET)].text	SECRET	SECRETO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_MYSTERY)].text	MYSTERY	MISTERIO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_LACKS)].text	LACKS	CARECE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_BEST)].text	BEST	MEJOR
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_LOUSY)].text	LOUSY	PÉSIMO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_MISTAKE)].text	MISTAKE	ERROR
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_KIND)].text	KIND	AMABLE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_WELL)].text	WELL	BIEN
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_WEAKENED)].text	WEAKENED	DEBILITADO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_SIMPLE)].text	SIMPLE	SENCILLO
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_SEEMS)].text	SEEMS	PARECE
+src/data/easy_chat/easy_chat_group_conditions.h::gEasyChatGroup_Conditions[EC_INDEX(EC_WORD_BADLY)].text	BADLY	MAL
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WILL)].text	WILL	VOLUNTAD
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WILL_BE_HERE)].text	WILL BE HERE	ESTARÁ AQUÍ
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_OR)].text	OR	O
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_TIMES)].text	TIMES	VECES
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WONDER)].text	WONDER	ME PREGUNTO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_IS_IT_QUES)].text	IS IT?	¿ES?
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_BE)].text	BE	SER
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_GIMME)].text	GIMME	DAME
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_COULD)].text	COULD	PODRÍA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_LIKELY_TO)].text	LIKELY TO	ES PROBABLE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WOULD)].text	WOULD	HARÍA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_IS)].text	IS	ES
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ISN_T_IT_QUES)].text	ISN'T IT?	¿VERDAD?
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_LET_S)].text	LET'S	VAMOS
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_OTHER)].text	OTHER	OTRO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ARE)].text	ARE	SON
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WAS)].text	WAS	ERA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WERE)].text	WERE	ERAN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_THOSE)].text	THOSE	ESOS
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ISN_T)].text	ISN'T	NO ES
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WON_T)].text	WON'T	NO QUIERO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_CAN_T)].text	CAN'T	NO PUEDO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_CAN)].text	CAN	PUEDO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_DON_T)].text	DON'T	NO LO HAGAS
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_DO)].text	DO	HAGO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_DOES)].text	DOES	HACE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WHOM)].text	WHOM	A QUIÉN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WHICH)].text	WHICH	CUÁL
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WASN_T)].text	WASN'T	NO ERA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WEREN_T)].text	WEREN'T	NO ERAN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_HAVE)].text	HAVE	TENGO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_HAVEN_T)].text	HAVEN'T	NO TENGO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_AN)].text	AN	UN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_NOT)].text	NOT	NO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_THERE)].text	THERE	ALLÍ
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_OK_QUES)].text	OK?	¿VALE?
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_SO)].text	SO	ASÍ QUE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_MAYBE)].text	MAYBE	QUIZÁS
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ABOUT)].text	ABOUT	SOBRE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_OVER)].text	OVER	ENCIMA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_IT)].text	IT	ELLO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ALL)].text	ALL	TODO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_FOR)].text	FOR	PARA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ON)].text	ON	EN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_OFF)].text	OFF	FUERA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_AS)].text	AS	COMO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_TO)].text	TO	A
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WITH)].text	WITH	CON
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_BETTER)].text	BETTER	MEJOR
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_EVER)].text	EVER	ALGUNA VEZ
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_SINCE)].text	SINCE	DESDE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_OF)].text	OF	DE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_BELONGS_TO)].text	BELONGS TO	PERTENECE A
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_AT)].text	AT	EN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_IN)].text	IN	DENTRO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_OUT)].text	OUT	FUERA
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_TOO)].text	TOO	TAMBIÉN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_LIKE)].text	LIKE	COMO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_DID)].text	DID	HIZO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_DIDN_T)].text	DIDN'T	NO HIZO
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_DOESN_T)].text	DOESN'T	NO HACE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WITHOUT)].text	WITHOUT	SIN
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_AFTER)].text	AFTER	DESPUÉS
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_BEFORE)].text	BEFORE	ANTES
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_WHILE)].text	WHILE	MIENTRAS
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_THAN)].text	THAN	QUE
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ONCE)].text	ONCE	UNA VEZ
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_ANYWHERE)].text	ANYWHERE	DONDE SEA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Appeal	APPEAL	EXHIBICIÓN
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Events	EVENTS	INHIBICIÓN
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_StayAtHome	STAY-AT-HOME	SAFARI
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Berry	BERRY	BAYA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Contest	CONTEST	CONCURSO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_POKEBLOCK	{POKEBLOCK}	POKÉCUBO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Mc	MC	PRESENTADOR
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Judge	JUDGE	JUEZ
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Super	SUPER	ALTO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Stage	STAGE	ESCENARIO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_HallOfFame	HALL OF FAME	HALL FAMA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Evolution	EVOLUTION	EVOLUCIÓN
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Hyper	HYPER	AVANZADO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_BattleTower	BATTLE TOWER	T. BATALLA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Leaders	LEADERS	LÍDERES
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_BattleRoom	BATTLE ROOM	SALA BATALLA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Hidden	HIDDEN	GUARIDA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_SecretBase	SECRET BASE	BASE SECRETA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Blend	BLEND	LICUAR
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Master	MASTER	EXPERTO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Rank	RANK	TIPOS
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Ribbon	RIBBON	CINTA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Crush	CRUSH	MACHACABAYAS
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Direct	DIRECT	DIRECTA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Tower	TOWER	TORRE
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Union	UNION	UNIÓN
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Room	ROOM	SALA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Wireless	WIRELESS	INALÁMBRICA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatWord_Frontier	FRONTIER	FRENTE
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_APPEAL)].text	APPEAL	EXHIBICIÓN
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_EVENTS)].text	EVENTS	EVENTOS
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_STAY_AT_HOME)].text	STAY-AT-HOME	HOGAREÑO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_BERRY)].text	BERRY	BAYA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_POKEBLOCK)].text	{POKEBLOCK}	POKÉCUBO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_CONTEST)].text	CONTEST	CONCURSO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_MC)].text	MC	PRESENTADOR
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_JUDGE)].text	JUDGE	JUEZ
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_SUPER)].text	SUPER	SÚPER
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_STAGE)].text	STAGE	ESCENARIO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_HALL_OF_FAME)].text	HALL OF FAME	HALL FAMA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_EVOLUTION)].text	EVOLUTION	EVOLUCIÓN
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_HYPER)].text	HYPER	HÍPER
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_BATTLE_TOWER)].text	BATTLE TOWER	TORRE BATALLA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_LEADERS)].text	LEADERS	LÍDERES
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_BATTLE_ROOM)].text	BATTLE ROOM	SALA BATALLA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_HIDDEN)].text	HIDDEN	OCULTO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_SECRET_BASE)].text	SECRET BASE	BASE SECRETA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_BLEND)].text	BLEND	MEZCLAR
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_MASTER)].text	MASTER	MASTER
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_RANK)].text	RANK	RANGO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_RIBBON)].text	RIBBON	CINTA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_CRUSH)].text	CRUSH	MACHACAR
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_DIRECT)].text	DIRECT	DIRECTO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_TOWER)].text	TOWER	TORRE
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_UNION)].text	UNION	UNIÓN
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_ROOM)].text	ROOM	SALA
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_WIRELESS)].text	WIRELESS	INALÁMBRICO
+src/data/easy_chat/easy_chat_group_events.h::gEasyChatGroup_Events[EC_INDEX(EC_WORD_FRONTIER)].text	FRONTIER	FRENTE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Meet	MEET	ENFADADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Play	PLAY	ENTRETENIDO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Hurried	HURRIED	VELOCIDAD
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Goes	GOES	ENTRETENIDA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Giddy	GIDDY	MAREADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Happy	HAPPY	MAREADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Happiness	HAPPINESS	EMOCIONADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Excite	EXCITE	EMOCIONADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Important	IMPORTANT	CANSADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Funny	FUNNY	DÉBIL
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Got	GOT	HOGAREÑO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_GoHome	GO HOME	HOGAREÑA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Disappointed	DISAPPOINTED	DECEPCIONADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Disappoints	DISAPPOINTS	DECEPCIONADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Sad	SAD	TRISTE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Try	TRY	HARTO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Tries	TRIES	HARTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Hears	HEARS	ATENTO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Think	THINK	ATENTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Hear	HEAR	ARISCO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Wants	WANTS	ARISCA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Misheard	MISHEARD	HAMBRIENTO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Dislike	DISLIKE	HAMBRIENTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Angry	ANGRY	MOSQUEADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Anger	ANGER	MOSQUEADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Scary	SCARY	ALUCINADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Lonesome	LONESOME	ALUCINADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Disappoint	DISAPPOINT	SOLO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Joy	JOY	SOLA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Gets	GETS	COBARDICA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Never	NEVER	MALDITA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Darn	DARN	PREPARADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Downcast	DOWNCAST	CANSADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Incredible	INCREDIBLE	INCREÍBLE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Likes	LIKES	SATISFECHO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Dislikes	DISLIKES	SATISFECHA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Boring	BORING	ABURRIDO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Care	CARE	ABURRIDA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Cares	CARES	ENAMORADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_AllRight	ALL RIGHT	ENAMORADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Adore	ADORE	LOCO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Disaster	DISASTER	LOCA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Enjoy	ENJOY	SIMPÁTICO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Enjoys	ENJOYS	SIMPÁTICA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Eat	EAT	ATONTADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Lacking	LACKING	ATONTADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Bad	BAD	MALO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Hard	HARD	MALA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Terrible	TERRIBLE	TERRIBLE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Should	SHOULD	ANTIPÁTICO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Nice	NICE	ANTIPÁTICA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Drink	DRINK	SEDIENTO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Surprise	SURPRISE	SEDIENTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Fear	FEAR	MIEDOSO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Want	WANT	MIEDOSA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Wait	WAIT	VISCOSO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Satisfied	SATISFIED	CONTENTO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_See	SEE	CONTENTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Rare	RARE	RARO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Negative	NEGATIVE	RARA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Done	DONE	PELIGROSO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Danger	DANGER	PELIGROSA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Defeated	DEFEATED	AGOTADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Beat	BEAT	AGOTADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Great	GREAT	ROMÁNTICO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Romantic	ROMANTIC	ROMÁNTICA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Question	QUESTION	SOCIABLE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Understand	UNDERSTAND	AGOBIADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatWord_Understands	UNDERSTANDS	AGOBIADA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_MEET)].text	MEET	CONOCER
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_PLAY)].text	PLAY	JUGAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_HURRIED)].text	HURRIED	APRESURADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_GOES)].text	GOES	VA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_GIDDY)].text	GIDDY	MAREADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_HAPPY)].text	HAPPY	FELIZ
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_HAPPINESS)].text	HAPPINESS	FELICIDAD
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_EXCITE)].text	EXCITE	EMOCIONAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_IMPORTANT)].text	IMPORTANT	IMPORTANTE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_FUNNY)].text	FUNNY	GRACIOSO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_GOT)].text	GOT	TIENE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_GO_HOME)].text	GO HOME	VETE A CASA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DISAPPOINTED)].text	DISAPPOINTED	DECEPCIONADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DISAPPOINTS)].text	DISAPPOINTS	DECEPCIONA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_SAD)].text	SAD	TRISTE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_TRY)].text	TRY	INTENTAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_TRIES)].text	TRIES	INTENTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_HEARS)].text	HEARS	OYE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_THINK)].text	THINK	PENSAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_HEAR)].text	HEAR	OÍR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_WANTS)].text	WANTS	QUIERE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_MISHEARD)].text	MISHEARD	OYÓ MAL
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DISLIKE)].text	DISLIKE	MANÍA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_ANGRY)].text	ANGRY	ENFADADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_ANGER)].text	ANGER	ENFADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_SCARY)].text	SCARY	TERRORÍFICO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_LONESOME)].text	LONESOME	SOLITARIO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DISAPPOINT)].text	DISAPPOINT	DECEPCIONAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_JOY)].text	JOY	ALEGRÍA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_GETS)].text	GETS	CONSIGUE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_NEVER)].text	NEVER	NUNCA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DARN)].text	DARN	MALDICIÓN
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DOWNCAST)].text	DOWNCAST	ABATIDO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_INCREDIBLE)].text	INCREDIBLE	INCREÍBLE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_LIKES)].text	LIKES	GUSTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DISLIKES)].text	DISLIKES	DISGUSTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_BORING)].text	BORING	ABURRIDO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_CARE)].text	CARE	CUIDADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_CARES)].text	CARES	CUIDA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_ALL_RIGHT)].text	ALL RIGHT	DE ACUERDO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_ADORE)].text	ADORE	ADORAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DISASTER)].text	DISASTER	DESASTRE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_ENJOY)].text	ENJOY	DISFRUTAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_ENJOYS)].text	ENJOYS	DISFRUTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_EAT)].text	EAT	COMER
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_LACKING)].text	LACKING	INSUFICIENTE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_BAD)].text	BAD	MALO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_HARD)].text	HARD	DURO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_TERRIBLE)].text	TERRIBLE	TERRIBLE
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_SHOULD)].text	SHOULD	DEBERÍA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_NICE)].text	NICE	MAJO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DRINK)].text	DRINK	BEBER
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_SURPRISE)].text	SURPRISE	SORPRESA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_FEAR)].text	FEAR	MIEDO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_WANT)].text	WANT	QUERER
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_WAIT)].text	WAIT	ESPERAR
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_SATISFIED)].text	SATISFIED	SATISFECHO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_SEE)].text	SEE	VER
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_RARE)].text	RARE	RARO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_NEGATIVE)].text	NEGATIVE	NEGATIVO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DONE)].text	DONE	HECHO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DANGER)].text	DANGER	PELIGRO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_DEFEATED)].text	DEFEATED	DERROTADO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_BEAT)].text	BEAT	VENCER
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_GREAT)].text	GREAT	GENIAL
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_ROMANTIC)].text	ROMANTIC	ROMÁNTICO
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_QUESTION)].text	QUESTION	PREGUNTA
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_UNDERSTAND)].text	UNDERSTAND	COMPRENDER
+src/data/easy_chat/easy_chat_group_feelings.h::gEasyChatGroup_Feelings[EC_INDEX(EC_WORD_UNDERSTANDS)].text	UNDERSTANDS	COMPRENDE
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_THANKS)].text	THANKS	GRACIAS
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_YES)].text	YES	SÍ
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HERE_GOES)].text	HERE GOES	ALLÁ VA
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HERE_I_COME)].text	HERE I COME	ALLÁ VOY
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HERE_IT_IS)].text	HERE IT IS	AQUÍ ESTÁ
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_YEAH)].text	YEAH	SÍ, SÍ
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_WELCOME)].text	WELCOME	BIENVENIDO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_OI)].text	OI	EH
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HOW_DO)].text	HOW DO	QUÉ TAL
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_CONGRATS)].text	CONGRATS	ENHORABUENA
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_GIVE_ME)].text	GIVE ME	DAME
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_SORRY)].text	SORRY	LO SIENTO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_APOLOGIZE)].text	APOLOGIZE	DISCULPARSE
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_FORGIVE)].text	FORGIVE	PERDONAR
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HEY_THERE)].text	HEY, THERE	EH, HOLA
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HELLO)].text	HELLO	HOLA
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_GOOD_BYE)].text	GOOD-BYE	ADIÓS
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_THANK_YOU)].text	THANK YOU	MIL GRACIAS
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_I_VE_ARRIVED)].text	I'VE ARRIVED	HE LLEGADO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_PARDON)].text	PARDON	PERDÓN
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_EXCUSE)].text	EXCUSE	EXCUSA
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_SEE_YA)].text	SEE YA	HASTA LUEGO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_EXCUSE_ME)].text	EXCUSE ME	DISCULPA
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_WELL_THEN)].text	WELL, THEN	PUES BIEN
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_GO_AHEAD)].text	GO AHEAD	ADELANTE
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_APPRECIATE)].text	APPRECIATE	AGRADECER
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HEY_QUES)].text	HEY?	¿OYE?
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_WHAT_S_UP_QUES)].text	WHAT'S UP?	¿QUÉ PASA?
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HUH_QUES)].text	HUH?	¿EH?
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_NO)].text	NO	NO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HI)].text	HI	BUENAS
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_YEAH_YEAH)].text	YEAH, YEAH	YA, YA
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_BYE_BYE)].text	BYE-BYE	CHAO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_MEET_YOU)].text	MEET YOU	ENCANTADO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HEY)].text	HEY	OYE
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_SMELL)].text	SMELL	OLOR
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_LISTENING)].text	LISTENING	ESCUCHANDO
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_HOO_HAH)].text	HOO-HAH	UF, AH
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_YAHOO)].text	YAHOO	YUJU
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_YO)].text	YO	EY
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_COME_OVER)].text	COME OVER	VEN AQUÍ
+src/data/easy_chat/easy_chat_group_greetings.h::gEasyChatGroup_Greetings[EC_INDEX(EC_WORD_COUNT_ON)].text	COUNT ON	CUENTA CON
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_IDOL)].text	IDOL	ÍDOLO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_ANIME)].text	ANIME	ANIME
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_SONG)].text	SONG	CANCIÓN
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_MOVIE)].text	MOVIE	PELÍCULA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_SWEETS)].text	SWEETS	DULCES
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_CHAT)].text	CHAT	CHARLA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_CHILD_S_PLAY)].text	CHILD'S PLAY	JUEGO NIÑOS
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_TOYS)].text	TOYS	JUGUETES
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_MUSIC)].text	MUSIC	MÚSICA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_CARDS)].text	CARDS	CARTAS
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_SHOPPING)].text	SHOPPING	COMPRAS
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_CAMERA)].text	CAMERA	CÁMARA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_VIEWING)].text	VIEWING	VISIONADO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_SPECTATOR)].text	SPECTATOR	ESPECTADOR
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_GOURMET)].text	GOURMET	GOURMET
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_GAME)].text	GAME	JUEGO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_RPG)].text	RPG	RPG
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_COLLECTION)].text	COLLECTION	COLECCIÓN
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_COMPLETE)].text	COMPLETE	COMPLETO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_MAGAZINE)].text	MAGAZINE	REVISTA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_WALK)].text	WALK	PASEO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_BIKE)].text	BIKE	BICI
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_HOBBY)].text	HOBBY	AFICIÓN
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_SPORTS)].text	SPORTS	DEPORTES
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_SOFTWARE)].text	SOFTWARE	SOFTWARE
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_SONGS)].text	SONGS	CANCIONES
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_DIET)].text	DIET	DIETA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_TREASURE)].text	TREASURE	TESORO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_TRAVEL)].text	TRAVEL	VIAJE
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_DANCE)].text	DANCE	BAILE
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_CHANNEL)].text	CHANNEL	CANAL
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_MAKING)].text	MAKING	HACIENDO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_FISHING)].text	FISHING	PESCA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_DATE)].text	DATE	CITA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_DESIGN)].text	DESIGN	DISEÑO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_LOCOMOTIVE)].text	LOCOMOTIVE	LOCOMOTORA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_PLUSH_DOLL)].text	PLUSH DOLL	PELUCHE
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_PC)].text	PC	PC
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_FLOWERS)].text	FLOWERS	FLORES
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_HERO)].text	HERO	HÉROE
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_NAP)].text	NAP	SIESTA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_HEROINE)].text	HEROINE	HEROÍNA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_FASHION)].text	FASHION	MODA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_ADVENTURE)].text	ADVENTURE	AVENTURA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_BOARD)].text	BOARD	TABLA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_BALL)].text	BALL	PELOTA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_BOOK)].text	BOOK	LIBRO
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_FESTIVAL)].text	FESTIVAL	FESTIVAL
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_COMICS)].text	COMICS	CÓMICS
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_HOLIDAY)].text	HOLIDAY	FIESTA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_PLANS)].text	PLANS	PLANES
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_TRENDY)].text	TRENDY	DE MODA
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_VACATION)].text	VACATION	VACACIONES
+src/data/easy_chat/easy_chat_group_hobbies.h::gEasyChatGroup_Hobbies[EC_INDEX(EC_WORD_LOOK)].text	LOOK	MIRAR
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_CHORES)].text	CHORES	TAREAS
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_HOME)].text	HOME	CASA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_MONEY)].text	MONEY	DINERO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_ALLOWANCE)].text	ALLOWANCE	PAGA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_BATH)].text	BATH	BAÑO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_CONVERSATION)].text	CONVERSATION	CONVERSACIÓN
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_SCHOOL)].text	SCHOOL	ESCUELA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_COMMEMORATE)].text	COMMEMORATE	CONMEMORAR
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_HABIT)].text	HABIT	COSTUMBRE
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_GROUP)].text	GROUP	GRUPO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_WORD)].text	WORD	PALABRA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_STORE)].text	STORE	TIENDA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_SERVICE)].text	SERVICE	SERVICIO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_WORK)].text	WORK	TRABAJO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_SYSTEM)].text	SYSTEM	SISTEMA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_TRAIN)].text	TRAIN	TREN
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_CLASS)].text	CLASS	CLASE
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_LESSONS)].text	LESSONS	LECCIONES
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_INFORMATION)].text	INFORMATION	INFORMACIÓN
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_LIVING)].text	LIVING	VIVIENDO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_TEACHER)].text	TEACHER	PROFESOR
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_TOURNAMENT)].text	TOURNAMENT	TORNEO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_LETTER)].text	LETTER	CARTA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_EVENT)].text	EVENT	EVENTO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_DIGITAL)].text	DIGITAL	DIGITAL
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_TEST)].text	TEST	EXAMEN
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_DEPT_STORE)].text	DEPT. STORE	C. COMERCIAL
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_TELEVISION)].text	TELEVISION	TELEVISIÓN
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_PHONE)].text	PHONE	TELÉFONO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_ITEM)].text	ITEM	OBJETO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_NAME)].text	NAME	NOMBRE
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_NEWS)].text	NEWS	NOTICIAS
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_POPULAR)].text	POPULAR	POPULAR
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_PARTY)].text	PARTY	CELEBRACIÓN
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_STUDY)].text	STUDY	ESTUDIO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_MACHINE)].text	MACHINE	MÁQUINA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_MAIL)].text	MAIL	CORREO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_MESSAGE)].text	MESSAGE	MENSAJE
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_PROMISE)].text	PROMISE	PROMESA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_DREAM)].text	DREAM	SUEÑO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_KINDERGARTEN)].text	KINDERGARTEN	GUARDERÍA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_LIFE)].text	LIFE	VIDA
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_RADIO)].text	RADIO	RADIO
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_RENTAL)].text	RENTAL	ALQUILER
+src/data/easy_chat/easy_chat_group_lifestyle.h::gEasyChatGroup_Lifestyle[EC_INDEX(EC_WORD_WORLD)].text	WORLD	MUNDO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_HIGHS)].text	HIGHS	ALTOS
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_LOWS)].text	LOWS	BAJOS
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_UM)].text	UM	HUM
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_REAR)].text	REAR	DETRÁS
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THINGS)].text	THINGS	COSAS
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THING)].text	THING	COSA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_BELOW)].text	BELOW	DEBAJO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_ABOVE)].text	ABOVE	ARRIBA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_BACK)].text	BACK	ATRÁS
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_HIGH)].text	HIGH	ALTO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_HERE)].text	HERE	AQUÍ
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_INSIDE)].text	INSIDE	DENTRO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_OUTSIDE)].text	OUTSIDE	FUERA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_BESIDE)].text	BESIDE	AL LADO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THIS_IS_IT_EXCL)].text	THIS IS IT!	¡AHORA SÍ!
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THIS)].text	THIS	ESTO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_EVERY)].text	EVERY	CADA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THESE)].text	THESE	ESTOS
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THESE_WERE)].text	THESE WERE	ESTOS ERAN
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_DOWN)].text	DOWN	ABAJO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THAT)].text	THAT	ESO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THOSE_ARE)].text	THOSE ARE	ESOS SON
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THOSE_WERE)].text	THOSE WERE	ESOS ERAN
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THAT_S_IT_EXCL)].text	THAT'S IT!	¡ESO ES!
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_AM)].text	AM	SOY
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_THAT_WAS)].text	THAT WAS	ESO ERA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_FRONT)].text	FRONT	DELANTE
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_UP)].text	UP	ARRIBA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_CHOICE)].text	CHOICE	ELECCIÓN
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_FAR)].text	FAR	LEJOS
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_AWAY)].text	AWAY	LEJANO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_NEAR)].text	NEAR	CERCA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_WHERE)].text	WHERE	DÓNDE
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_WHEN)].text	WHEN	CUÁNDO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_WHAT)].text	WHAT	QUÉ
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_DEEP)].text	DEEP	PROFUNDO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_SHALLOW)].text	SHALLOW	POCO HONDO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_WHY)].text	WHY	POR QUÉ
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_CONFUSED)].text	CONFUSED	CONFUSO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_OPPOSITE)].text	OPPOSITE	CONTRARIO
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_LEFT)].text	LEFT	IZQUIERDA
+src/data/easy_chat/easy_chat_group_misc.h::gEasyChatGroup_Misc[EC_INDEX(EC_WORD_RIGHT)].text	RIGHT	DERECHA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_OPPONENT)].text	OPPONENT	RIVAL
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_YOU)].text	YOU	TÚ
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_YOURS)].text	YOURS	TUYO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SON)].text	SON	HIJO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_YOUR)].text	YOUR	TU
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_YOU_RE)].text	YOU'RE	ERES
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_YOU_VE)].text	YOU'VE	HAS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_MOTHER)].text	MOTHER	MADRE
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_GRANDFATHER)].text	GRANDFATHER	ABUELO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_UNCLE)].text	UNCLE	TÍO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_FATHER)].text	FATHER	PADRE
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_BOY)].text	BOY	CHICO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_ADULT)].text	ADULT	ADULTO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_BROTHER)].text	BROTHER	HERMANO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SISTER)].text	SISTER	HERMANA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_GRANDMOTHER)].text	GRANDMOTHER	ABUELA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_AUNT)].text	AUNT	TÍA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_PARENT)].text	PARENT	PROGENITOR
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_MAN)].text	MAN	HOMBRE
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_ME)].text	ME	MÍ
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_GIRL)].text	GIRL	CHICA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_BABE)].text	BABE	CARIÑO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_FAMILY)].text	FAMILY	FAMILIA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_HER)].text	HER	A ELLA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_HIM)].text	HIM	A ÉL
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_HE)].text	HE	ÉL
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_PLACE)].text	PLACE	LUGAR
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_DAUGHTER)].text	DAUGHTER	HIJA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_HIS)].text	HIS	SU
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_HE_S)].text	HE'S	ÉL ES
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_AREN_T)].text	AREN'T	NO SON
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SIBLINGS)].text	SIBLINGS	HERMANOS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_KID)].text	KID	NIÑO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_CHILDREN)].text	CHILDREN	NIÑOS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_MR)].text	MR.	SR.
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_MRS)].text	MRS.	SRA.
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_MYSELF)].text	MYSELF	YO MISMO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_I_WAS)].text	I WAS	YO ERA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_TO_ME)].text	TO ME	A MÍ
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_MY)].text	MY	MI
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_I_AM)].text	I AM	YO SOY
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_I_VE)].text	I'VE	YO HE
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WHO)].text	WHO	QUIÉN
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SOMEONE)].text	SOMEONE	ALGUIEN
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WHO_WAS)].text	WHO WAS	QUIÉN ERA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_TO_WHOM)].text	TO WHOM	A QUIÉN
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WHOSE)].text	WHOSE	DE QUIÉN
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WHO_IS)].text	WHO IS	QUIÉN ES
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_IT_S)].text	IT'S	ES
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_LADY)].text	LADY	DAMA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_FRIEND)].text	FRIEND	AMIGO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_ALLY)].text	ALLY	ALIADO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_PERSON)].text	PERSON	PERSONA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_DUDE)].text	DUDE	COLEGA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_THEY)].text	THEY	ELLOS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_THEY_WERE)].text	THEY WERE	ELLOS ERAN
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_TO_THEM)].text	TO THEM	A ELLOS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_THEIR)].text	THEIR	SUS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_THEY_RE)].text	THEY'RE	ELLOS SON
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_THEY_VE)].text	THEY'VE	ELLOS HAN
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WE)].text	WE	NOSOTROS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_BEEN)].text	BEEN	SIDO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_TO_US)].text	TO US	A NOSOTROS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_OUR)].text	OUR	NUESTRO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WE_RE)].text	WE'RE	SOMOS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WE_VE)].text	WE'VE	HEMOS
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_WOMAN)].text	WOMAN	MUJER
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SHE)].text	SHE	ELLA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SHE_WAS)].text	SHE WAS	ELLA ERA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_TO_HER)].text	TO HER	PARA ELLA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_HERS)].text	HERS	SUYO
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SHE_IS)].text	SHE IS	ELLA ES
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_SOME)].text	SOME	ALGUNOS
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_LISTEN)].text	LISTEN	ESCUCHAR
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_NOT_VERY)].text	NOT VERY	NO MUY
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_MEAN)].text	MEAN	CRUEL
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_LIE)].text	LIE	MENTIRA
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_LAY)].text	LAY	PONER
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_RECOMMEND)].text	RECOMMEND	RECOMENDAR
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_NITWIT)].text	NITWIT	TONTO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_QUITE)].text	QUITE	BASTANTE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_FROM)].text	FROM	DESDE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_FEELING)].text	FEELING	SENTIMIENTO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_BUT)].text	BUT	PERO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_HOWEVER)].text	HOWEVER	SIN EMBARGO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_CASE)].text	CASE	CASO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_THE)].text	THE	EL
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_MISS)].text	MISS	FALLAR
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_HOW)].text	HOW	CÓMO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_HIT)].text	HIT	GOLPE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_ENOUGH)].text	ENOUGH	SUFICIENTE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_A_LOT)].text	A LOT	MUCHOS
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_A_LITTLE)].text	A LITTLE	UN POCO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_ABSOLUTELY)].text	ABSOLUTELY	POR SUPUESTO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_AND)].text	AND	Y
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_ONLY)].text	ONLY	SOLO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_AROUND)].text	AROUND	ALREDEDOR
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_PROBABLY)].text	PROBABLY	SEGURAMENTE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_IF)].text	IF	SI
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_VERY)].text	VERY	MUY
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_A_TINY_BIT)].text	A TINY BIT	UN POQUITO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_WILD)].text	WILD	SALVAJE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_THAT_S)].text	THAT'S	ESO ES
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_JUST)].text	JUST	JUSTO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_EVEN_SO)].text	EVEN SO,	AUN ASÍ,
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_MUST_BE)].text	MUST BE	DEBE DE SER
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_NATURALLY)].text	NATURALLY	CLARO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_FOR_NOW)].text	FOR NOW,	POR AHORA,
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_UNDERSTOOD)].text	UNDERSTOOD	ENTENDIDO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_JOKING)].text	JOKING	BROMEANDO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_READY)].text	READY	LISTO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_SOMETHING)].text	SOMETHING	ALGO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_SOMEHOW)].text	SOMEHOW	DE ALGÚN MODO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_ALTHOUGH)].text	ALTHOUGH	AUNQUE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_ALSO)].text	ALSO	ADEMÁS
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_PERFECT)].text	PERFECT	PERFECTO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_AS_MUCH_AS)].text	AS MUCH AS	TANTO COMO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_REALLY)].text	REALLY	DE VERDAD
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_TRULY)].text	TRULY	EN VERDAD
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_SERIOUSLY)].text	SERIOUSLY	EN SERIO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_TOTALLY)].text	TOTALLY	TOTALMENTE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_UNTIL)].text	UNTIL	HASTA
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_AS_IF)].text	AS IF	COMO SI
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_MOOD)].text	MOOD	HUMOR
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_RATHER)].text	RATHER	MÁS BIEN
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_AWFULLY)].text	AWFULLY	TERRIBLEMENTE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_MODE)].text	MODE	MODO
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_MORE)].text	MORE	MÁS
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_TOO_LATE)].text	TOO LATE	MUY TARDE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_FINALLY)].text	FINALLY	AL FIN
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_ANY)].text	ANY	CUALQUIER
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_INSTEAD)].text	INSTEAD	EN VEZ DE
+src/data/easy_chat/easy_chat_group_speech.h::gEasyChatGroup_Speech[EC_INDEX(EC_WORD_FANTASTIC)].text	FANTASTIC	FANTÁSTICO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_DARK)].text	DARK	SINIESTRO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_STENCH)].text	STENCH	HEDOR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_THICK_FAT)].text	THICK FAT	SEBO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_RAIN_DISH)].text	RAIN DISH	CURA LLUVIA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_DRIZZLE)].text	DRIZZLE	LLOVIZNA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ARENA_TRAP)].text	ARENA TRAP	TRAMPA ARENA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_INTIMIDATE)].text	INTIMIDATE	INTIMIDACIÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ROCK_HEAD)].text	ROCK HEAD	CABEZA ROCA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_COLOR)].text	COLOR	COLOR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ALT_COLOR)].text	ALT. COLOR	OTRO COLOR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ROCK)].text	ROCK	ROCA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_BEAUTIFUL)].text	BEAUTIFUL	HERMOSO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_BEAUTY)].text	BEAUTY	BELLEZA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_AIR_LOCK)].text	AIR LOCK	BUCLE AIRE
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_PSYCHIC)].text	PSYCHIC	PSÍQUICO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_HYPER_CUTTER)].text	HYPER CUTTER	CORTE FUERTE
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_FIGHTING)].text	FIGHTING	LUCHA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SHADOW_TAG)].text	SHADOW TAG	SOMBRA TRAMPA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SMART)].text	SMART	INGENIOSO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SMARTNESS)].text	SMARTNESS	INGENIO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SPEED_BOOST)].text	SPEED BOOST	IMPULSO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_COOL)].text	COOL	GUAY
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_COOLNESS)].text	COOLNESS	CARISMA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_BATTLE_ARMOR)].text	BATTLE ARMOR	ARMADURA BATALLA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_CUTE)].text	CUTE	MONO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_CUTENESS)].text	CUTENESS	DULZURA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_STURDY)].text	STURDY	ROBUSTEZ
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SUCTION_CUPS)].text	SUCTION CUPS	VENTOSAS
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_GRASS)].text	GRASS	PLANTA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_CLEAR_BODY)].text	CLEAR BODY	CUERPO PURO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_TORRENT)].text	TORRENT	TORRENTE
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_GHOST)].text	GHOST	FANTASMA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ICE)].text	ICE	HIELO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_GUTS)].text	GUTS	AGALLAS
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ROUGH_SKIN)].text	ROUGH SKIN	PIEL TOSCA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SHELL_ARMOR)].text	SHELL ARMOR	CAPARAZÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_NATURAL_CURE)].text	NATURAL CURE	CURA NATURAL
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_DAMP)].text	DAMP	HUMEDAD
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_GROUND)].text	GROUND	TIERRA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_LIMBER)].text	LIMBER	FLEXIBILIDAD
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_MAGNET_PULL)].text	MAGNET PULL	IMÁN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_WHITE_SMOKE)].text	WHITE SMOKE	HUMO BLANCO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SYNCHRONIZE)].text	SYNCHRONIZE	SINCRONÍA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_OVERGROW)].text	OVERGROW	ESPESURA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SWIFT_SWIM)].text	SWIFT SWIM	NADO RÁPIDO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SAND_STREAM)].text	SAND STREAM	CHORRO ARENA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SAND_VEIL)].text	SAND VEIL	VELO ARENA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_KEEN_EYE)].text	KEEN EYE	VISTA LINCE
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_INNER_FOCUS)].text	INNER FOCUS	FOCO INTERNO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_STATIC)].text	STATIC	ELECTR. ESTÁTICA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_TYPE)].text	TYPE	TIPO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_TOUGH)].text	TOUGH	DURO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_TOUGHNESS)].text	TOUGHNESS	DUREZA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SHED_SKIN)].text	SHED SKIN	MUDAR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_HUGE_POWER)].text	HUGE POWER	POTENCIA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_VOLT_ABSORB)].text	VOLT ABSORB	ABSORBE ELECTR.
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_WATER_ABSORB)].text	WATER ABSORB	ABSORBE AGUA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ELECTRIC)].text	ELECTRIC	ELÉCTRICO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_FORECAST)].text	FORECAST	PREDICCIÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SERENE_GRACE)].text	SERENE GRACE	DICHA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_POISON)].text	POISON	VENENO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_POISON_POINT)].text	POISON POINT	PUNTO TÓXICO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_DRAGON)].text	DRAGON	DRAGÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_TRACE)].text	TRACE	RASTRO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_OBLIVIOUS)].text	OBLIVIOUS	DESPISTE
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_TRUANT)].text	TRUANT	AUSENTE
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_RUN_AWAY)].text	RUN AWAY	FUGA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_STICKY_HOLD)].text	STICKY HOLD	VISCOSIDAD
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_CLOUD_NINE)].text	CLOUD NINE	ACLIMATACIÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_NORMAL)].text	NORMAL	NORMAL
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_STEEL)].text	STEEL	ACERO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_ILLUMINATE)].text	ILLUMINATE	ILUMINACIÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_EARLY_BIRD)].text	EARLY BIRD	MADRUGAR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_HUSTLE)].text	HUSTLE	ENTUSIASMO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SHINE)].text	SHINE	BRILLO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_FLYING)].text	FLYING	VOLADOR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_DROUGHT)].text	DROUGHT	SEQUÍA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_LIGHTNINGROD)].text	LIGHTNINGROD	PARARRAYOS
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_COMPOUNDEYES)].text	COMPOUNDEYES	OJO COMPUESTO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_MARVEL_SCALE)].text	MARVEL SCALE	ESCAMA ESPECIAL
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_WONDER_GUARD)].text	WONDER GUARD	SUPERGUARDA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_INSOMNIA)].text	INSOMNIA	INSOMNIO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_LEVITATE)].text	LEVITATE	LEVITACIÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_PLUS)].text	PLUS	MÁS
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_PRESSURE)].text	PRESSURE	PRESIÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_LIQUID_OOZE)].text	LIQUID OOZE	LODO LÍQUIDO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_COLOR_CHANGE)].text	COLOR CHANGE	CAMBIO COLOR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SOUNDPROOF)].text	SOUNDPROOF	INSONORIZAR
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_EFFECT_SPORE)].text	EFFECT SPORE	EFECTO ESPORA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_PKRS)].text	{PK}RS	{PK}RUS
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_FIRE)].text	FIRE	FUEGO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_FLAME_BODY)].text	FLAME BODY	CUERPO LLAMA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_MINUS)].text	MINUS	MENOS
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_OWN_TEMPO)].text	OWN TEMPO	RITMO PROPIO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_MAGMA_ARMOR)].text	MAGMA ARMOR	ESCUDO MAGMA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_WATER)].text	WATER	AGUA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_WATER_VEIL)].text	WATER VEIL	VELO AGUA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_BUG)].text	BUG	BICHO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SWARM)].text	SWARM	ENJAMBRE
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_CUTE_CHARM)].text	CUTE CHARM	GRAN ENCANTO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_IMMUNITY)].text	IMMUNITY	INMUNIDAD
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_BLAZE)].text	BLAZE	MAR LLAMAS
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_PICKUP)].text	PICKUP	RECOGIDA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_PATTERN)].text	PATTERN	PATRÓN
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_FLASH_FIRE)].text	FLASH FIRE	ABSORBE FUEGO
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_VITAL_SPIRIT)].text	VITAL SPIRIT	ESPÍRITU VITAL
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_CHLOROPHYLL)].text	CHLOROPHYLL	CLOROFILA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_PURE_POWER)].text	PURE POWER	ENERGÍA PURA
+src/data/easy_chat/easy_chat_group_status.h::gEasyChatGroup_Status[EC_INDEX(EC_WORD_SHIELD_DUST)].text	SHIELD DUST	POLVO ESCUDO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_FALL)].text	FALL	OTOÑO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_MORNING)].text	MORNING	MAÑANA
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_TOMORROW)].text	TOMORROW	EL MAÑANA
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_LAST)].text	LAST	ÚLTIMO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_DAY)].text	DAY	DÍA
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_SOMETIME)].text	SOMETIME	ALGÚN DÍA
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_ALWAYS)].text	ALWAYS	SIEMPRE
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_CURRENT)].text	CURRENT	ACTUAL
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_FOREVER)].text	FOREVER	ETERNAMENTE
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_DAYS)].text	DAYS	DÍAS
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_END)].text	END	FIN
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_TUESDAY)].text	TUESDAY	MARTES
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_YESTERDAY)].text	YESTERDAY	AYER
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_TODAY)].text	TODAY	HOY
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_FRIDAY)].text	FRIDAY	VIERNES
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_MONDAY)].text	MONDAY	LUNES
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_LATER)].text	LATER	MÁS TARDE
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_EARLIER)].text	EARLIER	MÁS PRONTO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_ANOTHER)].text	ANOTHER	OTRO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_TIME)].text	TIME	TIEMPO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_FINISH)].text	FINISH	ACABAR
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_WEDNESDAY)].text	WEDNESDAY	MIÉRCOLES
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_SOON)].text	SOON	PRONTO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_START)].text	START	EMPEZAR
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_MONTH)].text	MONTH	MES
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_STOP)].text	STOP	PARAR
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_NOW)].text	NOW	AHORA
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_FINAL)].text	FINAL	FINAL
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_NEXT)].text	NEXT	SIGUIENTE
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_AGE)].text	AGE	EDAD
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_SATURDAY)].text	SATURDAY	SÁBADO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_SUMMER)].text	SUMMER	VERANO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_SUNDAY)].text	SUNDAY	DOMINGO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_BEGINNING)].text	BEGINNING	PRINCIPIO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_SPRING)].text	SPRING	PRIMAVERA
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_DAYTIME)].text	DAYTIME	POR EL DÍA
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_WINTER)].text	WINTER	INVIERNO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_DAILY)].text	DAILY	DIARIO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_OLDEN)].text	OLDEN	ANTIGUO
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_ALMOST)].text	ALMOST	CASI
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_NEARLY)].text	NEARLY	APENAS
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_THURSDAY)].text	THURSDAY	JUEVES
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_NIGHTTIME)].text	NIGHTTIME	DE NOCHE
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_NIGHT)].text	NIGHT	NOCHE
+src/data/easy_chat/easy_chat_group_time.h::gEasyChatGroup_Time[EC_INDEX(EC_WORD_WEEK)].text	WEEK	SEMANA
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_I_CHOOSE_YOU)].text	I CHOOSE YOU	TE ELIJO A TI
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_GOTCHA)].text	GOTCHA	YA ESTÁ
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_TRADE)].text	TRADE	INTERCAMBIO
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_SAPPHIRE)].text	SAPPHIRE	ZAFIRO
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_EVOLVE)].text	EVOLVE	EVOLUCIONAR
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_ENCYCLOPEDIA)].text	ENCYCLOPEDIA	ENCICLOPEDIA
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_NATURE)].text	NATURE	NATURALEZA
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_CENTER)].text	CENTER	CENTRO
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_EGG)].text	EGG	HUEVO
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_LINK)].text	LINK	CONEXIÓN
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_SP_ABILITY)].text	SP. ABILITY	HAB. ESPECIAL
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_TRAINER)].text	TRAINER	ENTRENADOR
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_VERSION)].text	VERSION	VERSIÓN
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_POKENAV)].text	POKéNAV	POKéNAV
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_POKEMON)].text	POKéMON	POKéMON
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_GET)].text	GET	CONSEGUIR
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_POKEDEX)].text	POKéDEX	POKéDEX
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_RUBY)].text	RUBY	RUBÍ
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_LEVEL)].text	LEVEL	NIVEL
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_RED)].text	RED	ROJO
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_GREEN)].text	GREEN	VERDE
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_BAG)].text	BAG	MOCHILA
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_FLAME)].text	FLAME	LLAMA
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_GOLD)].text	GOLD	ORO
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_LEAF)].text	LEAF	HOJA
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_SILVER)].text	SILVER	PLATA
+src/data/easy_chat/easy_chat_group_trainer.h::gEasyChatGroup_Trainer[EC_INDEX(EC_WORD_EMERALD)].text	EMERALD	ESMERALDA
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_KTHX_BYE)].text	KTHX, BYE.	VALE, CHAO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_YES_SIR_EXCL)].text	YES, SIR!	¡SÍ, SEÑOR!
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_AVANT_GARDE)].text	AVANT GARDE	VANGUARDIA
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_COUPLE)].text	COUPLE	PAREJA
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_MUCH_OBLIGED)].text	MUCH OBLIGED	MUY AMABLE
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_YEEHAW_EXCL)].text	YEEHAW!	¡YUPI!
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_MEGA)].text	MEGA	MEGA
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_1_HIT_KO_EXCL)].text	1-HIT KO!	¡K.O. EN 1!
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_DESTINY)].text	DESTINY	DESTINO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_CANCEL)].text	CANCEL	CANCELAR
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_NEW)].text	NEW	NUEVO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_FLATTEN)].text	FLATTEN	APLASTAR
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_KIDDING)].text	KIDDING	DE BROMA
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_LOSER)].text	LOSER	PERDEDOR
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_LOSING)].text	LOSING	PERDIENDO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_HAPPENING)].text	HAPPENING	PASANDO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_HIP_AND)].text	HIP AND	A LA ÚLTIMA Y
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_SHAKE)].text	SHAKE	AGITAR
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_SHADY)].text	SHADY	SOSPECHOSO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_UPBEAT)].text	UPBEAT	ANIMADO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_MODERN)].text	MODERN	MODERNO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_SMELL_YA)].text	SMELL YA	NOS OLEMOS
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_BANG)].text	BANG	PUM
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_KNOCKOUT)].text	KNOCKOUT	K.O.
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_HASSLE)].text	HASSLE	LÍO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_WINNER)].text	WINNER	GANADOR
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_FEVER)].text	FEVER	FIEBRE
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_WANNABE)].text	WANNABE	IMITADOR
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_BABY)].text	BABY	BEBÉ
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_HEART)].text	HEART	CORAZÓN
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_OLD)].text	OLD	VIEJO
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_YOUNG)].text	YOUNG	JOVEN
+src/data/easy_chat/easy_chat_group_trendy_saying.h::gEasyChatGroup_TrendySaying[EC_INDEX(EC_WORD_UGLY)].text	UGLY	FEO
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_UH_OH)].text	UH-OH	OH, OH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_WAAAH)].text	WAAAH	BUAAA
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_AHAHA)].text	AHAHA	AJAJÁ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OH_QUES)].text	OH?	¿OH?
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_NOPE)].text	NOPE	QUÉ VA
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_URGH)].text	URGH	PUAJ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HMM)].text	HMM	HUMM
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_WHOAH)].text	WHOAH	HALA
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_WROOOAAR_EXCL)].text	WROOOAAR!	¡GRROOAR!
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_WOW)].text	WOW	GUAU
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_GIGGLE)].text	GIGGLE	RISITA
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_SIGH)].text	SIGH	SUSPIRO
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_UNBELIEVABLE)].text	UNBELIEVABLE	DE NO CREER
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_CRIES)].text	CRIES	LLOROS
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_AGREE)].text	AGREE	DE ACUERDO
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_EH_QUES)].text	EH?	¿EH?
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_CRY)].text	CRY	LLORAR
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_EHEHE)].text	EHEHE	EJEJÉ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OI_OI_OI)].text	OI, OI, OI	EH, EH, EH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OH_YEAH)].text	OH, YEAH	OH, SÍ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OH)].text	OH	OH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OOPS)].text	OOPS	UPS
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_SHOCKED)].text	SHOCKED	PASMADO
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_EEK)].text	EEK	IIIH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_GRAAAH)].text	GRAAAH	GRAAAH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_GWAHAHAHA)].text	GWAHAHAHA	BUAJAJAJÁ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_WAY)].text	WAY	CAMINO
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_TCH)].text	TCH	BAH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HEHE)].text	HEHE	JEJÉ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HAH)].text	HAH	JA
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_YUP)].text	YUP	SIP
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HAHAHA)].text	HAHAHA	JAJAJÁ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_AIYEEH)].text	AIYEEH	AIYÁ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HIYAH)].text	HIYAH	IIIAH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_FUFUFU)].text	FUFUFU	JUJUJÚ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_LOL)].text	LOL	JA, JA, JA
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_SNORT)].text	SNORT	BUFIDO
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HUMPH)].text	HUMPH	JUM
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HEHEHE)].text	HEHEHE	JEJEJÉ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HEH)].text	HEH	JE
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_HOHOHO)].text	HOHOHO	JOJOJÓ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_UH_HUH)].text	UH-HUH	AJÁ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OH_DEAR)].text	OH, DEAR	AY, MADRE
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_ARRGH)].text	ARRGH	ARGH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_MUFUFU)].text	MUFUFU	MUJUJÚ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_MMM)].text	MMM	MMM
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OH_KAY)].text	OH-KAY	VAAALE
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_OKAY)].text	OKAY	VALE
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_LALALA)].text	LALALA	LALALÁ
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_YAY)].text	YAY	BIEEEN
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_AWW)].text	AWW	OOOH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_WOWEE)].text	WOWEE	HALAAA
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_GWAH)].text	GWAH	GUAH
+src/data/easy_chat/easy_chat_group_voices.h::gEasyChatGroup_Voices[EC_INDEX(EC_WORD_WAHAHAHA)].text	WAHAHAHA	BUAJAJÁ
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_POKEMON].name	POKéMON	POKéMON
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_TRAINER].name	TRAINER	ENTRENADOR
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_STATUS].name	STATUS	ESTADO
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_BATTLE].name	BATTLE	COMBATE
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_GREETINGS].name	GREETINGS	SALUDOS
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_PEOPLE].name	PEOPLE	PERSONAS
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_VOICES].name	VOICES	VOCES
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_SPEECH].name	SPEECH	DISCURSO
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_ENDINGS].name	ENDINGS	FINALES
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_FEELINGS].name	FEELINGS	EMOCIONES
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_CONDITIONS].name	CONDITIONS	CONDICIONES
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_ACTIONS].name	ACTIONS	ACCIONES
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_LIFESTYLE].name	LIFESTYLE	VIDA DIARIA
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_HOBBIES].name	HOBBIES	AFICIONES
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_TIME].name	TIME	TIEMPO
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_MISC].name	MISC.	VARIOS
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_ADJECTIVES].name	ADJECTIVES	ADJETIVOS
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_EVENTS].name	EVENTS	EVENTOS
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_MOVE_1].name	MOVE 1	MOVIM. 1
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_MOVE_2].name	MOVE 2	MOVIM. 2
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_TRENDY_SAYING].name	TRENDY SAYING	FRASE DE MODA
+src/data/easy_chat/easy_chat_groups.h::gEasyChatGroups[EC_GROUP_POKEMON_NATIONAL].name	POKéMON2	POKéMON2
+src/data/easy_chat/easy_chat_group_endings.h::gEasyChatGroup_Endings[EC_INDEX(EC_WORD_A)].text	A	UNA
+src/data/easy_chat/easy_chat_group_people.h::gEasyChatGroup_People[EC_INDEX(EC_WORD_I)].text	I	YO

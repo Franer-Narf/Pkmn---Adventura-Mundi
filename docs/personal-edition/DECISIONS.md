@@ -1,3 +1,7 @@
+## 10.2 — Dos ROM en vez de una
+
+Franer decide mantener dos versiones, inglesa y española, y autoriza la 10.2. El inglés sigue en las fuentes y el español en `game/localization/es/`. El idioma interno (`GAME_LANGUAGE`) y el formato de guardado son iguales en ambas, para que una partida pase de una a otra. Las seis habilidades sin nombre oficial en español llevan un nombre propuesto. [Informe](PHASE10_2.md)
+
 ## 10.1 — Variante de español y Base Hispana
 
 Franer aprueba el desglose de la Fase 10 y autoriza solo la 10.1. P-09 se resuelve con español de España y la terminología oficial. Se reutilizan los textos de Pokeemerald Base Hispana con créditos, sabiendo que su repositorio no tiene licencia formal. Se recomienda mantener el idioma interno en inglés para no alterar las partidas. [Informe](PHASE10_1.md)

@@ -1,3 +1,7 @@
+## 10.2 — RF-18, sistema y combate
+
+RF-18.b y la parte de menús, combate, carta regional, caracteres y anchos de RF-18.a y RF-18.c quedan resueltas en la ROM española. Faltan los diálogos y las historias (10.3 a 10.5) y la revisión final (10.6). [Informe](PHASE10_2.md)
+
 ## 10.1 — RF-18 y P-09
 
 El inventario delimita RF-18 en 310.218 palabras repartidas entre 10.2 y 10.5. P-09 queda resuelta como español de España. RF-18 sigue pendiente hasta completar la traducción. [Informe](PHASE10_1.md)

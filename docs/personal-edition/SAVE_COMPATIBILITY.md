@@ -1,3 +1,7 @@
+## 10.2 — Partidas entre las dos ROM
+
+Sin cambios en el guardado v16/AMND de 131.072 B. Las dos versiones comparten `GAME_LANGUAGE` y todas las estructuras. Se probó una partida de la inglesa a la española y de vuelta, y al revés. [Resultado](PHASE10_2.md#comprobaciones)
+
 ## 10.1 — Idioma interno
 
 Sin cambios en el guardado v16/AMND. Se recomienda conservar `GAME_LANGUAGE` en inglés, porque cada Pokémon guarda su idioma de origen y cambiarlo afectaría a los motes de las partidas existentes. [Análisis](PHASE10_1.md#idioma-interno-y-partidas)

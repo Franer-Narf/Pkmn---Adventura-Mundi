@@ -1,3 +1,7 @@
+## 10.2 — Dos ROM
+
+La inglesa se compila como hasta ahora con `make modern -j4`. La española, con `python3 tools/localization/build_es.py`, que copia las fuentes a `build/es`, sustituye textos y gráficos, compila con `SPANISH=1` y deja `pokemonworld-es.gba` junto a la inglesa. La primera compilación española tarda lo mismo que una completa; las siguientes solo recompilan lo que cambia. Requiere Python 3 y la misma cadena que la inglesa. [Hashes y reproducción](PHASE10_2.md)
+
 ## 10.1 — Compilación de partida de la Fase 10
 
 Misma cadena que 9.5 (GNU Arm GCC 13.2.1 y `tools/compresSmol` de pokeemerald-expansion 1.16.4). ROM, ELF y mapa coinciden byte a byte con 9.5. [Hashes y reproducción](PHASE10_1.md)

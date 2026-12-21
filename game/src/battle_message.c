@@ -2941,6 +2941,35 @@ static const u8 *BattleStringGetOpponentName(u8 *text, u8 multiplayerId, enum Ba
     return toCpy;
 }
 
+#ifdef SPANISH
+// In Spanish the qualifier follows the name: "Zubat salvaje".
+static void AppendBattlerQualifier(enum BattlerId battler, u8 *name)
+{
+    if (!IsOnPlayerSide(battler))
+        StringAppend(name, (gBattleTypeFlags & BATTLE_TYPE_TRAINER) ? sText_FoePkmnPrefix : sText_WildPkmnPrefix);
+}
+
+static const u8 *const sStatArticles[NUM_BATTLE_STATS] =
+{
+    [STAT_HP]      = COMPOUND_STRING("los "),
+    [STAT_ATK]     = COMPOUND_STRING("el "),
+    [STAT_DEF]     = COMPOUND_STRING("la "),
+    [STAT_SPEED]   = COMPOUND_STRING("la "),
+    [STAT_SPATK]   = COMPOUND_STRING("el "),
+    [STAT_SPDEF]   = COMPOUND_STRING("la "),
+    [STAT_ACC]     = COMPOUND_STRING("la "),
+    [STAT_EVASION] = COMPOUND_STRING("la "),
+};
+
+#undef HANDLE_NICKNAME_STRING_CASE
+#undef HANDLE_NICKNAME_STRING_LOWERCASE
+#define HANDLE_NICKNAME_STRING_CASE(battler)                            \
+    GetBattlerNick(battler, text);                                      \
+    AppendBattlerQualifier(battler, text);                              \
+    toCpy = text;
+#define HANDLE_NICKNAME_STRING_LOWERCASE(battler) HANDLE_NICKNAME_STRING_CASE(battler)
+#endif
+
 static const u8 *BattleStringGetPlayerName(u8 *text, enum BattlerId battler)
 {
     const u8 *toCpy = NULL;
@@ -3338,6 +3367,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 }
                 break;
             case B_TXT_26: // ?
+#ifndef SPANISH
                 if (!IsOnPlayerSide(gBattleScripting.battler))
                 {
                     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
@@ -3351,8 +3381,12 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                         toCpy++;
                     }
                 }
+#endif
                 GetMonData(&GetBattlerParty(gBattleScripting.battler)[gBattleStruct->scriptPartyIdx], MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
+#ifdef SPANISH
+                AppendBattlerQualifier(gBattleScripting.battler, text);
+#endif
                 toCpy = text;
                 break;
             case B_TXT_PC_CREATOR_NAME:
@@ -3728,6 +3762,7 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             break;
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
         case B_BUFF_MON_NICK_WITH_PREFIX_LOWER: // poke nick with lowercase prefix
+#ifndef SPANISH
             if (!IsOnPlayerSide(src[srcID + 1]))
             {
                 if (src[srcID] == B_BUFF_MON_NICK_WITH_PREFIX_LOWER)
@@ -3745,12 +3780,21 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
                         StringAppend(dst, sText_WildPkmnPrefix);
                 }
             }
+#endif
             GetMonData(&GetBattlerParty(src[srcID + 1])[src[srcID + 2]], MON_DATA_NICKNAME, nickname);
             StringGet_Nickname(nickname);
             StringAppend(dst, nickname);
+#ifdef SPANISH
+            AppendBattlerQualifier(src[srcID + 1], dst);
+#endif
             srcID += 3;
             break;
         case B_BUFF_STAT: // stats
+#ifdef SPANISH
+            // Inside a sentence; Z-Moves and move info write the bare name elsewhere.
+            if (dst == gStringVar1 || dst == gStringVar2 || dst == gStringVar3)
+                StringAppend(dst, sStatArticles[src[srcID + 1]]);
+#endif
             StringAppend(dst, gStatNamesTable[src[srcID + 1]]);
             srcID += 2;
             break;

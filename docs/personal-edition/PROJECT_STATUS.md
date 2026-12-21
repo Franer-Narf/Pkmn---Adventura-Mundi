@@ -1,3 +1,7 @@
+## 10.2 — Sistema y combate en español, con dos ROM, completados
+
+Hay dos versiones: la inglesa, idéntica a la de 10.1, y `pokemonworld-es.gba`, con 17.596 textos y 195 gráficos en español de España. Las dos usan el mismo guardado. Historias y diálogos siguen en inglés hasta 10.3, 10.4 y 10.5. La 10.3 requiere autorización propia. [Informe](PHASE10_2.md)
+
 ## 10.1 — Preparación de la localización completada
 
 Inventario de 33.236 textos y 310.218 palabras, glosario de 2.733 términos y comprobador de traducciones. Base Hispana cubre 201.884 palabras y quedan unas 108.000 por redactar. El juego sigue en inglés y la ROM coincide byte a byte con 9.5. La 10.2 requiere autorización propia. [Informe](PHASE10_1.md)

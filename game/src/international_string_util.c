@@ -1,4 +1,5 @@
 #include "global.h"
+#include "easy_chat.h"
 #include "international_string_util.h"
 #include "list_menu.h"
 #include "pokedex.h"
@@ -84,10 +85,52 @@ int Intl_GetListMenuWidth(const struct ListMenuTemplate *listMenu)
 
 void CopyMonCategoryText(enum Species species, u8 *dest)
 {
+#ifdef SPANISH
+    // "Pokémon Semilla". The narrowest window that shows it is 117 pixels wide.
+    u8 *str = StringCopy(dest, gText_Pokemon);
+    *str = CHAR_SPACE;
+    str = StringCopy(str + 1, GetSpeciesCategory(species));
+    PrependFontIdToFit(dest, str, FONT_NORMAL, 116);
+#else
     u8 *str = StringCopy(dest, GetSpeciesCategory(species));
     *str = CHAR_SPACE;
     StringCopy(str + 1, gText_Pokemon);
+#endif
 }
+
+#ifdef SPANISH
+u8 *StringPrepend(u8 *dest, const u8 *prefix)
+{
+    u32 prefixLength = StringLength(prefix);
+    u32 length = StringLength(dest);
+
+    memmove(dest + prefixLength, dest, length + 1);
+    memcpy(dest, prefix, prefixLength);
+    return dest + prefixLength + length;
+}
+
+// The words of a trainer's speech follow English grammar, so the Spanish ROM stores each speech whole.
+struct TranslatedSpeech
+{
+    u16 words[EASY_CHAT_BATTLE_WORDS_COUNT];
+    const u8 *text;
+};
+
+#include "data/battle_frontier/speeches_es.h"
+
+bool32 CopyTranslatedSpeech(u8 *dest, const u16 *words)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sTranslatedSpeeches); i++)
+    {
+        if (!memcmp(sTranslatedSpeeches[i].words, words, sizeof(sTranslatedSpeeches[i].words)))
+        {
+            StringCopy(dest, sTranslatedSpeeches[i].text);
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+#endif
 
 u8 *GetStringClearToWidth(u8 *dest, int fontId, const u8 *str, int totalStringWidth)
 {
