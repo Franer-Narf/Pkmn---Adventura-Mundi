@@ -31,7 +31,7 @@ return function(F, S)
   N.KEY, N.DX, N.DY = KEY, DX, DY
 
   ---------------------------------------------------------------- save data
-  function N.flag(id)
+  local function flagByte(id)
     local base, n
     if id >= C.FLAG_JOHTO_BASE and id <= C.FLAG_JOHTO_END then
       base, n = F.sb3() + S.SaveBlock3.johtoFlags, id - C.FLAG_JOHTO_BASE
@@ -42,7 +42,15 @@ return function(F, S)
     else
       base, n = F.sb1() + O.sb1_flags, id
     end
-    return (r8(base + (n >> 3)) & (1 << (n & 7))) ~= 0
+    return base + (n >> 3), 1 << (n & 7)
+  end
+  function N.flag(id)
+    local addr, bit = flagByte(id)
+    return (r8(addr) & bit) ~= 0
+  end
+  function N.setFlag(id)
+    local addr, bit = flagByte(id)
+    F.w8(addr, r8(addr) | bit)
   end
   function N.setVar(id, v)
     if id >= 0xA000 then F.w16(F.sb3() + S.SaveBlock3.regionVars + (id - 0xA000) * 2, v)

@@ -1,3 +1,7 @@
+## 10.4 — Coste de los textos de Kanto
+
+La ROM inglesa no cambia: 23.041.524 B enlazados. La española ocupa 23.146.776 B (+1.812 B respecto a 10.3), con EWRAM 239.556 B e IWRAM 28.220 B. Quedan 10.407.656 B libres en el cartucho de 32 MiB. [Informe](PHASE10_4.md)
+
 ## 10.3 — Coste de los textos de Hoenn
 
 La ROM inglesa no cambia: 23.041.524 B enlazados. La española ocupa 23.144.964 B (+35.100 B respecto a 10.2), con EWRAM 239.556 B e IWRAM 28.220 B iguales en ambas. Quedan 10.409.468 B libres en el cartucho de 32 MiB. [Informe](PHASE10_3.md)

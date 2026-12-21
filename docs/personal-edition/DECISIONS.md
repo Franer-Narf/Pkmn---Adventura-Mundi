@@ -2,6 +2,10 @@
 
 Franer decide sustituir «Pokémon World» por «Adventura Mundi» en las ROM, el repositorio y su documentación. También pospone la revisión de los 125 recorridos que fallan en las dos ROM. Ambas tareas quedan en la 10.7. [Alcance](ROADMAP.md#cambio-de-nombre-en-107)
 
+## 10.4 — Textos de Kanto
+
+Base Hispana no traduce Kanto, así que se redacta aquí con el glosario de 10.1. Los diálogos evitan el género de quien juega, y los entrenadores conservan su nombre inglés si no hay equivalente. [Criterios](PHASE10_4.md#textos)
+
 ## 10.3 — Letreros y autorización de la 10.4
 
 Franer autoriza la 10.3 y, después, empezar la 10.4 en paralelo. Los rótulos GYM y MART siguen en inglés como en Base Hispana, y FRONTIER pasa a FRENTE. [Informe](PHASE10_3.md)

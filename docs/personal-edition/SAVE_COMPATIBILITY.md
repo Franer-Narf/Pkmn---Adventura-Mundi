@@ -1,3 +1,7 @@
+## 10.4 — Partidas entre las dos ROM
+
+Sin cambios en el guardado v16/AMND de 131.072 B. Se repitió el paso de una partida entre las dos ROM, en los dos sentidos, con el mismo resultado. [Resultado](PHASE10_4.md#comprobaciones)
+
 ## 10.3 — Partidas entre las dos ROM
 
 Sin cambios en el guardado v16/AMND de 131.072 B. Se repitió el paso de una partida entre las dos ROM, en los dos sentidos, con el mismo resultado que en 10.2. [Resultado](PHASE10_3.md#comprobaciones)

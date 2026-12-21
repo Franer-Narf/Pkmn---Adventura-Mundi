@@ -1,3 +1,7 @@
+## 10.4 — RF-18, Kanto e Islas Sete
+
+La historia de Kanto y de las Islas Sete, sus entrenadores y su Diario de Historia quedan resueltos en la ROM española. La campaña se ha recorrido entera en las dos ROM (83/83 en cada una). Faltan Johto (10.5), la revisión del idioma (10.6) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_4.md)
+
 ## 10.3 — RF-18, Hoenn y textos comunes
 
 Los diálogos y la historia de Hoenn, los textos comunes y las funciones propias quedan resueltos en la ROM española. La campaña de Hoenn se ha recorrido entera en las dos ROM con un jugador automático (87/87 en cada una). Faltan Kanto (10.4), Johto (10.5), la revisión del idioma (10.6) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_3.md)

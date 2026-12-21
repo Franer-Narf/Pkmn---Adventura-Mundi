@@ -266,12 +266,22 @@ F.run(function()
     F.idle(30 + (tonumber(os.getenv('PW_JITTER') or '') or 0))   -- --jitter shifts timing to shake out races
     N.debugHeal()   -- the in-memory heal bookkeeping does not survive a restore
   else
-    -- Adventura Mundi's new game starts in the Hoenn moving truck; the other campaigns start in the hub.
-    local group = CAMPAIGN == 'hoenn' and require('pwsym').MAP_INSIDE_OF_TRUCK >> 8 or 100
-    assert(F.boot(group), 'fresh boot')
-    -- That new game also hands over the starter Egg.
-    local eggs = CAMPAIGN == 'hoenn' and 1 or 0
-    F.check('fresh save party holds ' .. eggs .. ' Egg', N.partyCount() == eggs)
+    -- Adventura Mundi's new game starts in the Hoenn moving truck and hands over the starter Egg.
+    assert(F.boot(require('pwsym').MAP_INSIDE_OF_TRUCK >> 8), 'fresh boot')
+    F.check('fresh save party holds 1 Egg', N.partyCount() == 1)
+    if CAMPAIGN ~= 'hoenn' then
+      -- World Transit opens with the Hoenn title and half the Hoenn Pokedex. Grant that end state
+      -- (Hoenn has its own campaign) and stand in the hub.
+      N.setFlag(C.FLAG_HOENN_CHAMPION)
+      N.setFlag(C.FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED)
+      N.setFlag(C.FLAG_HUB_INTRO_TOUR_DONE)
+      for species = 252, 386 do   -- the generation III national numbers
+        local addr = F.sb1() + S.SaveBlock1.dexCaught + (species - 1) // 8
+        F.w8(addr, F.r8(addr) | 1 << (species - 1) % 8)
+      end
+      assert(F.warpTo(1, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 'hub'), 'hub')
+      N.settle()
+    end
   end
   local family = os.getenv('PW_FAMILY')
   if family then

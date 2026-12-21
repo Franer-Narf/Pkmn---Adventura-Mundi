@@ -78,6 +78,7 @@ def closing(body, start):
 def from_asm(path, body):
     label, parts, first, kind, count = None, [], 0, "", Counter()
     start = end = offset = 0
+    bugfix = old = False
 
     def close():
         if parts and label:
@@ -88,6 +89,15 @@ def from_asm(path, body):
 
     for n, line in enumerate(body.split("\n"), 1):
         begin, offset = offset, offset + len(line) + 1
+        # El juego define BUGFIX: la rama #else es un texto antiguo que no se compila.
+        if line.startswith("#ifdef BUGFIX"):
+            bugfix = True
+        elif bugfix and line.startswith("#else"):
+            old = True
+        elif bugfix and line.startswith("#endif"):
+            bugfix = old = False
+        if old:
+            continue
         m = ASM_LABEL.match(line)
         if m:
             yield from close()
@@ -285,10 +295,14 @@ def translate(path, body, spanish):
         if text is None:
             continue
         if t.kind in ("script", "braille"):
-            region = body[t.span[0]:t.span[1]].split("\n")
+            region = body[t.span[0]:t.span[1]]
+            tail = ""
+            if "\n#else @" in region and "#ifdef BUGFIX" in body[:t.span[0]].rstrip("\n").rsplit("\n", 1)[-1]:
+                region, tail = re.sub(r"\n#else.*?\n#endif", "", region, flags=re.S), "\n#endif"
+            region = region.split("\n")
             if not all(ASM_STRING.match(line) or not line.strip() or line.lstrip().startswith("@") for line in region):
                 raise ValueError(f"{t.id}: el texto contiene otras directivas")
-            new = asm_lines(text, "braille" if t.kind == "braille" else "string")
+            new = asm_lines(text, "braille" if t.kind == "braille" else "string") + tail
         elif t.kind == "c":
             new = c_literal(text)
             if t.condition:

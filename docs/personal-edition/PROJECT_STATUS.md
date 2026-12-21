@@ -1,3 +1,7 @@
+## 10.4 — Kanto e Islas Sete en español y campaña validada en las dos ROM
+
+La ROM española tiene traducidos el sistema, los textos comunes, Hoenn, Kanto y las Islas Sete. Solo los diálogos de Johto siguen en inglés. La 10.5 requiere autorización propia. [Informe](PHASE10_4.md)
+
 ## 10.3 — Hoenn en español y campaña validada en las dos ROM
 
 La ROM española tiene traducidos la historia de Hoenn, los textos comunes y las funciones propias. La campaña de Hoenn se completa en las dos ROM, de la partida nueva al Hall de la Fama. Los diálogos de Kanto y Johto siguen en inglés. La 10.4 está autorizada y en curso; las siguientes requieren autorización propia. [Informe](PHASE10_3.md)
