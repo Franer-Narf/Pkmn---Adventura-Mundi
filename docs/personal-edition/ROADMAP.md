@@ -10,9 +10,18 @@ Completadas la 10.1 ([informe](PHASE10_1.md)) y la 10.2 ([informe](PHASE10_2.md)
 | 10.4 | Kanto e Islas Sete |
 | 10.5 | Johto |
 | 10.6 | Revisión del idioma, con el control de Arceus |
-| 10.7 | Estabilización técnica: suites generales y heredadas, 11 fallos de host, 2 avisos `CROSS-REGION-STATE` y máximos de ROM, RAM, VRAM y guardado |
+| 10.7 | Estabilización técnica: cambio de nombre a Adventura Mundi, 125 recorridos de mGBA que fallan en las dos ROM, suites generales y heredadas, 11 fallos de host, 2 avisos `CROSS-REGION-STATE` y máximos de ROM, RAM, VRAM y guardado |
 | 10.8 | Campañas completas, jugadas por Franer |
 | 10.9 | Cierre: RF-02, RF-03, RF-04 y RF-19 |
+
+### Cambio de nombre en 10.7
+
+Franer pide que el juego deje de llamarse Pokémon World y pase a llamarse Adventura Mundi, en las ROM y en el repositorio. Se hace en 10.7 para probarlo junto con el resto de la estabilización y jugar las campañas de 10.8 con el nombre definitivo.
+
+- **En las dos ROM:** logotipo de la portada, cabecera del menú principal, avisos de partida incompatible y título interno de la ROM. El logotipo se enseña a Franer antes de cerrarlo.
+- **Archivos:** `pokemonworld.gba` y `pokemonworld-es.gba`, con las herramientas y pruebas que los nombran. El formato de guardado no cambia, pero el emulador busca la partida por el nombre de la ROM y habrá que renombrar el `.sav` una vez.
+- **Repositorio:** README, instalación, características, imágenes y documentación vigente.
+- **Se conserva «Pokémon World»** en los créditos y enlaces al proyecto original, en los informes de fases cerradas y en los registros. Tránsito Mundial y el Campeonato Mundial no cambian, porque no son el nombre del juego.
 
 ## 9.2 — Vías de obtención en solitario
 
