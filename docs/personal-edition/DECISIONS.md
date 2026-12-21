@@ -1,3 +1,7 @@
+## 10.1 — Variante de español y Base Hispana
+
+Franer aprueba el desglose de la Fase 10 y autoriza solo la 10.1. P-09 se resuelve con español de España y la terminología oficial. Se reutilizan los textos de Pokeemerald Base Hispana con créditos, sabiendo que su repositorio no tiene licencia formal. Se recomienda mantener el idioma interno en inglés para no alterar las partidas. [Informe](PHASE10_1.md)
+
 ## 9.2 — Obtención y encuentros únicos
 
 El plantel de O-12 conserva las 430 entradas habilitadas y las 426 obligatorias. Jirachi es un singular opcional, visible de noche en el exterior de Isla Privada para su propietario tras las tres Ligas. El chalet es independiente. Una derrota o huida ocupa solo esa noche virtual, y una captura cierra el encuentro. Se conservan los eventos con ticket y sus requisitos. [Informe](PHASE9_2.md)
@@ -228,7 +232,7 @@ Esta clasificación ordena asuntos **ya registrados**; no aprueba soluciones nue
 | 6–7 propiedad/banco | D-06: fórmulas nuevas de cultivo solo si las originales no bastan; D-07: redondeo, abonos offline y saturación. | V32-P05: representación/capacidad de 999.999.999 ₽; V32-P04: premios sin cuenta o con saldo máximo (antes de fase 8). |
 | 8 postgame | D-12: copas regionales acreditadas en 8.3 y campeonato mundial en 8.4. | Validación conjunta acreditada en 8.5. |
 | 9 colección/apariencia | D-11 cerrada por retirada del acceso remoto. | P-01: especies/formas obtenibles; D-10: recursos de Johto/compatibilidad. |
-| 10 localización/estabilización | P-09: variante de español; P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
+| 10 localización/estabilización | P-09 resuelta en 10.1 (español de España); P-10: nombre sigue provisional hasta aprobación de marca. | Campañas completas, memoria dinámica y regresión integral. |
 
 D-02, D-05, D-08 y D-09 están cerradas o no aplican; P-02, P-07 y P-08 no reabren compatibilidad histórica, monturas ni residentes autónomos. P-11 es planificación y no autorización. Las resoluciones aprobadas se aplican con sus sustituciones posteriores. O-11 queda sustituida por la retirada del PC remoto y O-13 por la decisión de 3.1.
 
@@ -301,7 +305,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | P-06 | Resuelta en 5.5 en alcance dirigido. Medallas específicas de la región y acción salvo Vuelo, cuyo permiso se conserva globalmente con cualquiera de las tres medallas habilitantes. |
 | P-07 | No aplica: monturas retiradas. |
 | P-08 | No aplica: residentes son equipo activo con datos originales. |
-| P-09 | Pendiente: variante de español. |
+| P-09 | Resuelta en 10.1: español de España con terminología oficial, reutilizando los textos de Pokeemerald Base Hispana con créditos. |
 | P-10 | Se utiliza Pokémon Adventura Mundi como nombre de trabajo; no se solicita cambio de marca. |
 | P-11 | Roadmap actualizado como planificación técnica; ninguna fase posterior autorizada. |
 | V32-P01 | Comprobación técnica 1.3 realizada: 214 especies, umbral 107 y límite inferior estático de 105 encuentros directos de Hoenn más dos evoluciones; no sustituye un recorrido completo. |

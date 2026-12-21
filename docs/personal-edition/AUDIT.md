@@ -1,3 +1,7 @@
+## 10.1 — RF-18 y P-09
+
+El inventario delimita RF-18 en 310.218 palabras repartidas entre 10.2 y 10.5. P-09 queda resuelta como español de España. RF-18 sigue pendiente hasta completar la traducción. [Informe](PHASE10_1.md)
+
 ## 9.2 — RF-15 y RF-36
 
 El inventario enlazado acredita 430 entradas obtenibles en solitario, incluidas las 426 obligatorias y cuatro singulares opcionales. Se conservan 214 entradas regionales de Hoenn y el umbral internacional de 107 capturas. RF-36 incorpora las tablas DexNav y presenta los métodos evolutivos jugables en las páginas existentes. [Rutas y pruebas](PHASE9_2.md)

@@ -1,3 +1,7 @@
+## 10.1 — Compilación de partida de la Fase 10
+
+Misma cadena que 9.5 (GNU Arm GCC 13.2.1 y `tools/compresSmol` de pokeemerald-expansion 1.16.4). ROM, ELF y mapa coinciden byte a byte con 9.5. [Hashes y reproducción](PHASE10_1.md)
+
 ## 9.5 — Compilación del cierre de la Fase 9
 
 Misma cadena que 9.4 (GNU Arm GCC 13.2.1 de Ubuntu y `tools/compresSmol` de pokeemerald-expansion 1.16.4). ROM, ELF y mapa coinciden byte a byte con 9.4. mGBA headless se compiló con Lua 5.4.6 del sistema porque la descarga fijada de Lua 5.4.8 está bloqueada en este entorno. [Recursos y hashes](PHASE9_CLOSE.md)

@@ -1,3 +1,7 @@
+## 10.1 — Sin coste de ROM o RAM
+
+Las herramientas de localización se ejecutan fuera del juego. La ROM enlazada es idéntica a la de 9.5. [Informe](PHASE10_1.md)
+
 ## 9.4 — Presupuesto de apariencias
 
 Con GNU Arm GCC 13.2.1 frente a la base 9.2 recompilada con la misma cadena: ROM enlazada 23.041.524 B (−149.592 B al retirar recoloreado, hojas Hoenn duplicadas y 36 combinaciones), EWRAM 239.556 B e IWRAM 28.216 B sin cambios. SaveBlock2 sin cambios. El selector pasa de 504 a 130 tiles de ventana. Kanto reutiliza las hojas y la paleta FRLG ya enlazadas. [Detalle](PHASE9_4.md#recursos-y-hashes)

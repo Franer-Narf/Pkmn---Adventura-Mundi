@@ -1,3 +1,19 @@
+## 10.1 — Preparación de la localización
+
+Completada. [Informe](PHASE10_1.md). Las demás subtareas requieren autorización propia.
+
+| Subtarea | Contenido |
+|---|---|
+| 10.1 | Preparación: inventario, glosario, comprobador y análisis del idioma interno |
+| 10.2 | Sistema y combate: menús, combate, movimientos, objetos, habilidades, naturalezas, Pokédex y gráficos con texto |
+| 10.3 | Hoenn, textos comunes y funciones propias de Adventura Mundi |
+| 10.4 | Kanto e Islas Sete |
+| 10.5 | Johto |
+| 10.6 | Revisión del idioma, con el control de Arceus |
+| 10.7 | Estabilización técnica: suites generales y heredadas, 11 fallos de host, 2 avisos `CROSS-REGION-STATE` y máximos de ROM, RAM, VRAM y guardado |
+| 10.8 | Campañas completas, jugadas por Franer |
+| 10.9 | Cierre: RF-02, RF-03, RF-04 y RF-19 |
+
 ## 9.2 — Vías de obtención en solitario
 
 Se cierran las 25 carencias obligatorias de 9.1 y se añade el encuentro opcional de Jirachi. Se mantiene la interfaz y el corte internacional. Los casos de formas y megas que exceden el alcance nacional quedan inventariados. [Informe](PHASE9_2.md)

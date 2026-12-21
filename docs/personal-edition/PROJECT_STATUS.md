@@ -1,3 +1,7 @@
+## 10.1 — Preparación de la localización completada
+
+Inventario de 33.236 textos y 310.218 palabras, glosario de 2.733 términos y comprobador de traducciones. Base Hispana cubre 201.884 palabras y quedan unas 108.000 por redactar. El juego sigue en inglés y la ROM coincide byte a byte con 9.5. La 10.2 requiere autorización propia. [Informe](PHASE10_1.md)
+
 ## 9.5 — Fase 9 completada en alcance dirigido
 
 La regresión integrada de 9.1, 9.2 y 9.4 supera 60/60 ejecuciones y 3.427/3.427 aserciones con las seis apariencias, incluidas Surf, buceo, pesca, regar, decorar, Vuelo, ficha, día/noche, lluvia, nieve, seguidor y parcela. Las nueve poses se observan en las seis apariencias. La ROM coincide byte a byte con 9.4 y el guardado conserva v16/AMND con recuperación del slot anterior. `HoennStart` vuelve a 17/17 tras ajustar el margen del nombre. Quedan sin reproducir cuatro casos que dependen de partidas ausentes. [Cierre y evidencias](PHASE9_CLOSE.md)
