@@ -1,3 +1,7 @@
+## 9.4 — Compilación de apariencias
+
+Compilación incremental desde `game/` con `make modern` usando GNU Arm GCC 13.2.1 (Ubuntu) en un entorno sin la cadena 14.2.1 del proyecto. Se copió `tools/compresSmol` de pokeemerald-expansion 1.16.4 porque faltaba en la copia de trabajo (ignorado por Git). Los hashes no son comparables con 9.2. Las hojas derivadas se regeneran con `tools/player_outfits/build_regional.py`. [Recursos y hashes](PHASE9_4.md#recursos-y-hashes)
+
 ## 9.2 — Compilación de colección en solitario
 
 Compilación incremental desde `game/` con `make modern -j8`. En el primer intento, dos invocaciones del generador de mapas escribieron a la vez el JSON de puntos de curación. Se recuperó ese archivo byte a byte desde Git y se regeneraron las dependencias con `make -j1 MAP_VERSION=allregions generated` antes de retomar el build paralelo. [Recursos y hashes](PHASE9_2.md#recursos-y-hashes)

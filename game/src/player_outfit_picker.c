@@ -36,28 +36,42 @@ struct PlayerOutfitPicker
 
 EWRAM_DATA struct PlayerOutfitPicker gPlayerOutfitPicker = {0};
 
+// The picker shares bg0 with whatever screen opens it. In the field the standard window tiles
+// are free. In the Birch intro bg0 uses charblock 3 with its tilemap at tile 0x180. The
+// picker opens after the gender menu closes, so its window reuses the tiles of Birch's menu
+// windows 1 and 2 (0x6D-0xF2, both redrawn from their own buffers when shown again), and its
+// frame goes in the free tiles just below the tilemap (0x170-0x178); Birch keeps 0xF3-0x16F
+// for its own frame and message box.
+#define PICKER_WIDTH 13
+#define PICKER_HEIGHT 10
+#define INTRO_BASE_BLOCK 0x6D
+#define INTRO_FRAME_TILE 0x170
+
 static const struct WindowTemplate sWindow =
 {
     .bg = 0,
     .tilemapLeft = 1,
     .tilemapTop = 1,
-    .width = 28,
-    .height = 18,
+    .width = PICKER_WIDTH,
+    .height = PICKER_HEIGHT,
     .paletteNum = 15,
     .baseBlock = 1,
 };
-static const u8 sTitle[] = _("CHOOSE YOUR OUTFIT");
-static const u8 sRed[] = _("Red");
-static const u8 sBlue[] = _("Blue");
-static const u8 sGreen[] = _("Green");
-static const u8 sPurple[] = _("Purple");
-static const u8 sBlack[] = _("Black");
-static const u8 sPink[] = _("Pink");
-static const u8 *const sColors[] = {sRed, sBlue, sGreen, sPurple, sBlack, sPink};
-static const u8 sStyleControls[] = _("{LEFT_ARROW} Style {RIGHT_ARROW}");
+
+static const struct WindowTemplate sIntroWindow =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = PICKER_WIDTH,
+    .height = PICKER_HEIGHT,
+    .paletteNum = 15,
+    .baseBlock = INTRO_BASE_BLOCK,
+};
+static const u8 sTitle[] = _("CHOOSE YOUR LOOK");
+static const u8 sControls[] = _("{UP_ARROW}{DOWN_ARROW} Preview");
 static const u8 sIntroHelp[] = _("A: Confirm");
-static const u8 sHubHelp[] = _("A: Apply  B: Cancel");
-static const u8 sLater[] = _("Change later at World Transit.");
+static const u8 sWardrobeHelp[] = _("A: Apply  B: Cancel");
 static const u8 sCursor[] = _("{RIGHT_ARROW}");
 static const u8 sTextColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 
@@ -79,15 +93,14 @@ static void DrawPicker(void)
 {
     u32 i;
     u8 window = gPlayerOutfitPicker.windowId;
+    u8 current = GetPlayerAppearanceIndex(gPlayerOutfitPicker.selection);
     FillWindowPixelBuffer(window, PIXEL_FILL(TEXT_COLOR_WHITE));
     AddTextPrinterParameterized3(window, FONT_NORMAL, 8, 0, sTextColors, 0, sTitle);
-    AddTextPrinterParameterized3(window, FONT_SMALL, 8, 18, sTextColors, 0, sStyleControls);
-    AddTextPrinterParameterized3(window, FONT_NORMAL, 8, 30, sTextColors, 0, GetOutfitStyleName(gPlayerOutfitPicker.selection));
-    for (i = 0; i < ARRAY_COUNT(sColors); i++)
-        AddTextPrinterParameterized3(window, FONT_SMALL, 20, 47 + i * 12, sTextColors, 0, sColors[i]);
-    AddTextPrinterParameterized3(window, FONT_SMALL, 7, 47 + (gPlayerOutfitPicker.selection % PLAYER_OUTFIT_COLOR_COUNT) * 12, sTextColors, 0, sCursor);
-    AddTextPrinterParameterized3(window, FONT_SMALL, 8, 119, sTextColors, 0, gPlayerOutfitPicker.intro ? sIntroHelp : sHubHelp);
-    AddTextPrinterParameterized3(window, FONT_SMALL, 8, 132, sTextColors, 0, sLater);
+    AddTextPrinterParameterized3(window, FONT_SMALL, 8, 14, sTextColors, 0, sControls);
+    for (i = 0; i < PLAYER_APPEARANCE_COUNT; i++)
+        AddTextPrinterParameterized3(window, FONT_NORMAL, 20, 26 + i * 14, sTextColors, 0, GetOutfitStyleName(GetPlayerAppearanceByIndex(i)));
+    AddTextPrinterParameterized3(window, FONT_NORMAL, 7, 26 + current * 14, sTextColors, 0, sCursor);
+    AddTextPrinterParameterized3(window, FONT_SMALL, 8, 68, sTextColors, 0, gPlayerOutfitPicker.intro ? sIntroHelp : sWardrobeHelp);
     PutWindowTilemap(window);
     CopyWindowToVram(window, COPYWIN_FULL);
 }
@@ -162,8 +175,7 @@ static void ClosePicker(u8 taskId, bool8 confirmed)
 static void Task_OutfitPicker(u8 taskId)
 {
     u16 selection = gPlayerOutfitPicker.selection;
-    u8 style = selection / PLAYER_OUTFIT_COLOR_COUNT;
-    u8 color = selection % PLAYER_OUTFIT_COLOR_COUNT;
+    u8 index = GetPlayerAppearanceIndex(selection);
     if (!gTasks[taskId].data[0])
     {
         gTasks[taskId].data[0] = 1;
@@ -182,15 +194,11 @@ static void Task_OutfitPicker(u8 taskId)
             ClosePicker(taskId, FALSE);
         return;
     }
-    if (JOY_NEW(DPAD_LEFT))
-        style = (style + PLAYER_OUTFIT_STYLE_COUNT - 1) % PLAYER_OUTFIT_STYLE_COUNT;
-    else if (JOY_NEW(DPAD_RIGHT))
-        style = (style + 1) % PLAYER_OUTFIT_STYLE_COUNT;
-    else if (JOY_NEW(DPAD_UP))
-        color = (color + PLAYER_OUTFIT_COLOR_COUNT - 1) % PLAYER_OUTFIT_COLOR_COUNT;
-    else if (JOY_NEW(DPAD_DOWN))
-        color = (color + 1) % PLAYER_OUTFIT_COLOR_COUNT;
-    gPlayerOutfitPicker.selection = style * PLAYER_OUTFIT_COLOR_COUNT + color;
+    if (JOY_NEW(DPAD_UP | DPAD_LEFT))
+        index = (index + PLAYER_APPEARANCE_COUNT - 1) % PLAYER_APPEARANCE_COUNT;
+    else if (JOY_NEW(DPAD_DOWN | DPAD_RIGHT))
+        index = (index + 1) % PLAYER_APPEARANCE_COUNT;
+    gPlayerOutfitPicker.selection = GetPlayerAppearanceByIndex(index);
     if (selection != gPlayerOutfitPicker.selection)
     {
         PlaySE(SE_SELECT);
@@ -208,20 +216,22 @@ static void Task_OutfitPicker(u8 taskId)
 bool8 OpenPlayerOutfitPicker(bool8 intro, void (*callback)(bool8 confirmed))
 {
     u8 window;
+    u16 frameTile;
     if (gPlayerOutfitPicker.active || GetTaskCount() >= NUM_TASKS)
         return FALSE;
-    window = AddWindow(&sWindow);
+    window = AddWindow(intro ? &sIntroWindow : &sWindow);
     if (window == WINDOW_NONE)
         return FALSE;
-    gPlayerOutfitPicker.selection = intro ? 0 : GetEquippedPlayerOutfit();
+    gPlayerOutfitPicker.selection = intro ? PLAYER_APPEARANCE_DEFAULT : GetEquippedPlayerOutfit();
     gPlayerOutfitPicker.intro = intro;
     gPlayerOutfitPicker.windowId = window;
     gPlayerOutfitPicker.trainerSpriteId = MAX_SPRITES;
     gPlayerOutfitPicker.overworldSpriteId = MAX_SPRITES;
     gPlayerOutfitPicker.callback = callback;
-    LoadUserWindowBorderGfx(window, STD_WINDOW_BASE_TILE_NUM, BG_PLTT_ID(14));
+    frameTile = intro ? INTRO_FRAME_TILE : STD_WINDOW_BASE_TILE_NUM;
+    LoadUserWindowBorderGfx(window, frameTile, BG_PLTT_ID(14));
     Menu_LoadStdPalAt(BG_PLTT_ID(15));
-    DrawStdFrameWithCustomTileAndPalette(window, FALSE, STD_WINDOW_BASE_TILE_NUM, 14);
+    DrawStdFrameWithCustomTileAndPalette(window, FALSE, frameTile, 14);
     DrawPicker();
     if (!CreatePreviews())
     {

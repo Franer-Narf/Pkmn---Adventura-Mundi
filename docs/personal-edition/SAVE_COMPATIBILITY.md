@@ -1,3 +1,7 @@
+## 9.4 — Apariencia del protagonista
+
+Se reutiliza `VAR_PLAYER_PALETTE` (`0x40FC`). Los valores antiguos se interpretan al leerlos sin reescribirse: estilo Kanto → Kanto (6), Johto → Johto (12), Hoenn, Original o inválido → Hoenn (18). Los armarios guardan el valor canónico. Se conservan v16/AMND, tamaño, offsets, ambos slots y checksums. [Conversión y pruebas](PHASE9_4.md#guardado-y-conversión)
+
 ## 9.2 — Reservas usadas por los encuentros únicos
 
 SaveBlock1 asigna las banderas `0xDE0` y `0xDE2` a la captura de Jirachi y la derrota recuperable del errante de Hoenn. Las variables comunes `0x40DB–0x40DC` registran la noche del último combate de Jirachi. Se conservan la estructura, el tamaño, el formato v16/AMND y los checksums. [Persistencia](PHASE9_2.md#jirachi-y-persistencia)

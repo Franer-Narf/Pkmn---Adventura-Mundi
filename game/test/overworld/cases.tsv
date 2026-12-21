@@ -379,3 +379,5 @@ AdventuraFieldAbilities	lua/AdventuraFieldAbilities.lua	../../../docs/personal-e
 CompetitionEngine	lua/CompetitionEngine.lua	../../.cache/phase8-1/final-level50.raw.sav	0	manual
 RegionalTournaments	lua/RegionalTournaments.lua	../../.cache/phase8-2/competition.raw.sav	0	manual
 DomeLegacyWorld	lua/DomeLegacyWorld.lua	../../.cache/phase8-4/legacy-paused.raw.sav	0	manual
+PlayerAppearance	lua/PlayerAppearance.lua	fresh	0	manual
+AppearanceLegacy	lua/AppearanceLegacy.lua	fresh	0	manual

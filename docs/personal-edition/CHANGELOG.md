@@ -1,3 +1,7 @@
+## 9.4 — Personalización del protagonista
+
+El protagonista elige en la intro una de tres apariencias del género: Hoenn (Brendan/May), Johto (Ethan/Lyra) o Kanto (Red/Leaf), con paleta fija. Se cambia gratis en el armario del chalé o del Hub con el mismo selector. Se retiran el cuarto estilo, los colores y el recoloreado. Las partidas propias conservan su estilo regional. Las poses que faltaban en Kanto y Johto se derivan de los fotogramas de cada personaje. [Informe](PHASE9_4.md)
+
 ## 9.2 — Colección en solitario
 
 Añade nueve especies o formas a tablas existentes, once objetos a comercios y el encuentro nocturno de Jirachi en Isla Privada. La Pokédex consulta las tablas de DexNav y muestra las evoluciones disponibles. Se restauran los errantes de Hoenn derrotados y se mantienen las marcas únicas de los encuentros compartidos. [Informe](PHASE9_2.md)
