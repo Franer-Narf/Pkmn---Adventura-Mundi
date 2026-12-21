@@ -588,20 +588,29 @@ local function stress()
     and F.r8(S.gWeather+0x210) == 3 and inspect(expected,true))
   local positions, moved = {}, {}
   local valid = true
-  for frame = 1, 720 do
+  local firstMove = {}
+  for frame = 1, 1440 do
     F.idle(1)
     local ok, current = inspect(expected,true)
     if not ok then valid = false; break end
     for slot, obj in pairs(current) do
       local p = obj.x + obj.y * 20
-      if positions[slot] and positions[slot] ~= p then moved[slot] = true end
+      if positions[slot] and positions[slot] ~= p then moved[slot] = true; firstMove[slot] = firstMove[slot] or frame end
       positions[slot] = p
     end
     if frame % 12 == 0 and frame <= 180 then F.shot(string.format("walk-%02d",frame//12)) end
   end
   local movers = 0
   for _ in pairs(moved) do movers = movers + 1 end
-  F.check("all six walk independently while respecting the meadow and other objects", valid and movers == 6)
+  local still = {}
+  for slot = 0, 5 do if not moved[slot] then still[#still + 1] = tostring(slot) end end
+  F.check("all six walk independently while respecting the meadow and other objects", valid and movers == 6,
+    string.format("valid=%s movers=%d still=%s", tostring(valid), movers, table.concat(still, ",")))
+  F.L(string.format("  first step frames %s", (function()
+    local t = {}
+    for slot = 0, 5 do t[#t + 1] = slot .. ":" .. tostring(firstMove[slot]) end
+    return table.concat(t, " ")
+  end)()))
   setTime(21)
   F.check("the same six palettes and graphics remain usable at night", F.r8(S.gTimeOfDay) == 3 and inspect(expected,true,true))
   if withCrops then

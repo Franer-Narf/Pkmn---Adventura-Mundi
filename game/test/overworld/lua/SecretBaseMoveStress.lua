@@ -150,6 +150,28 @@ F.run(function()
       F.press("A", 2); F.idle(60)
       F.press("A", 2); F.idle(60)
       F.shot("decorate_categories")
+      -- 9.5: open the first category and pick its first decoration, which starts placement:
+      -- the camera draws the player's decorating pose for the current look. Then back out.
+      F.press("A", 2); F.idle(60)
+      F.shot("decorate_items")
+      F.press("A", 2); F.idle(120)
+      local look = os.getenv("PW_APPEARANCE") or ""
+      local g, l = look:match("^(%d):(%d)$")
+      g = tonumber(g) or F.r8(F.sb2() + S.SaveBlock2.playerGender); l = tonumber(l) or 0
+      local DECORATING = { [0] = { [0] = 193, 455, 437 }, [1] = { [0] = 194, 464, 446 } }
+      local want = F.r32(S.gObjectEventGraphicsInfoPointers + DECORATING[g][l] * 4)
+      local sprite = S.gSprites + F.r8(S.sDecor_CameraSpriteObjectIdx2) * S.Sprite.stride
+      F.check("cave: placement shows the decorating pose of the current look",
+        F.taskLive(S.Task_SelectLocation) and F.r32(sprite + 0x0C) == F.r32(want + 0x1C),
+        string.format("task=%s images=%08X want=%08X (gfx %d)", tostring(F.taskLive(S.Task_SelectLocation)),
+          F.r32(sprite + 0x0C), F.r32(want + 0x1C), DECORATING[g][l]))
+      F.shot("decorate_place")
+      -- B asks "Cancel decorating?"; A answers YES and returns to the decoration list.
+      F.press("B", 2)
+      for _ = 1, 300 do F.idle(1); if F.taskLive(S.Task_HandleYesNoInput) then break end end
+      F.idle(20)
+      F.shot("decorate_cancel_prompt")
+      F.press("A", 2); F.idle(90)
       for _ = 1, 12 do F.press("B", 2); F.idle(30); if hasControl() then break end end
       F.check("cave: control returns after backing out of the PC", hasControl(), where())
     end

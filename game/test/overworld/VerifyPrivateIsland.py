@@ -322,7 +322,13 @@ def check_interiors(world):
             "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
             "script": "PrivateIsland_Chalet2F_EventScript_StatConsole",
         }
-        assert room["bg_events"] == (bed_events + [console] if floor else [])
+        # 9.4 activates the existing bedroom wardrobe (1,1) with a sign event; no block changes.
+        wardrobe = {
+            "type": "sign", "x": 1, "y": 1, "elevation": 0,
+            "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+            "script": "PrivateIsland_Chalet2F_EventScript_Wardrobe",
+        }
+        assert room["bg_events"] == (bed_events + [console, wardrobe] if floor else [])
         approved_blocks = struct.unpack(f"<{width * height}H", snapshot(APPROVED_INTERIORS, layout["blockdata_filepath"]))
         assert [i for i, (a, b) in enumerate(zip(approved_blocks, blocks)) if a != b] == ([] if floor else [7 * width + 2])
         assert layout["primary_tileset"] == "gTileset_Building"

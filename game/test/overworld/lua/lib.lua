@@ -599,9 +599,128 @@ function M.new(S, name, opts)
       end
     end
     L(string.format("BOOTED grp=%d map=%d pos=(%d,%d)", grp(), mapn(), select(1, pos()), select(2, pos())))
+    self.applyForcedLook()
     return true
   end
   self.boot = boot
+
+  -- Subtask 9.5: PW_APPEARANCE=<gender>:<look> (gender 0 male, 1 female; look 0 Hoenn,
+  -- 1 Johto, 2 Kanto) reruns an existing suite with one of the six protagonist appearances.
+  -- Instrumented: boot() writes SaveBlock2.playerGender and VAR_PLAYER_PALETTE and reloads the
+  -- map with a script warp to the same tile, only when either value differs (so a Continue that
+  -- already carries the look is left untouched). Every 4th overworld frame afterwards the
+  -- player's graphicsId must belong to that appearance's nine poses; finish() turns the samples
+  -- into one assertion, so a pose that falls back to another set fails the suite that drove it.
+  local lookEnv = os.getenv and os.getenv("PW_APPEARANCE") or nil
+  local forcedGender, forcedLook = nil, nil
+  if lookEnv and lookEnv ~= "" then
+    local g, l = lookEnv:match("^(%d):(%d)$")
+    forcedGender, forcedLook = tonumber(g), tonumber(l)
+    if forcedGender == nil or forcedGender > 1 or forcedLook > 2 then
+      error("PW_APPEARANCE must be <0|1>:<0|1|2>, got " .. lookEnv)
+    end
+  end
+  local LOOK_VALUES = { [0] = 18, [1] = 12, [2] = 6 }
+  local LOOK_NAMES = { [0] = "Hoenn", [1] = "Johto", [2] = "Kanto" }
+  -- enum values from include/constants/event_objects.h, poses in sOutfitGraphics order
+  local LOOK_POSES = {
+    [0] = { [0] = { 0, 1, 63, 2, 3, 137, 191, 111, 193, 465, 466, 467, 468, 469, 470, 471, 472, 473 },
+            [1] = { 89, 90, 91, 92, 93, 138, 192, 112, 194, 474, 475, 476, 477, 478, 479, 480, 481, 482 } },
+    [1] = { [0] = { 447, 448, 449, 450, 451, 452, 453, 454, 455 }, [1] = { 456, 457, 458, 459, 460, 461, 462, 463, 464 } },
+    [2] = { [0] = { 429, 430, 431, 432, 433, 434, 435, 436, 437 }, [1] = { 438, 439, 440, 441, 442, 443, 444, 445, 446 } },
+  }
+  local VAR_PLAYER_PALETTE = 0x40FC
+  local lookSet, lookStats = {}, { samples = 0, bad = 0, first = nil, seen = {} }
+  if forcedGender then
+    for _, id in ipairs(LOOK_POSES[forcedLook][forcedGender]) do lookSet[id] = true end
+  end
+  local function lookVarAddr() return sb1() + S.SaveBlock1.vars + (VAR_PLAYER_PALETTE - 0x4000) * 2 end
+  local function playerGfxId()
+    local slot = r8(S.gPlayerAvatar + 5)
+    if slot >= 16 then return nil end
+    local obj = S.gObjectEvents + slot * S.ObjectEvent.stride
+    if r8(obj) & 1 == 0 then return nil end -- active bit
+    return r16(obj + S.ObjectEvent.graphicsId)
+  end
+  self.playerGfxId = playerGfxId
+  local sampling, frameCount = false, 0
+  if forcedGender then
+    local rawAdvance = emu.frameadvance
+    emu.frameadvance = function()
+      rawAdvance()
+      if not sampling then return end
+      frameCount = frameCount + 1
+      if frameCount % 4 ~= 0 or not valid() or not ow() then return end
+      local id = playerGfxId()
+      if id == nil then return end
+      lookStats.samples = lookStats.samples + 1
+      lookStats.seen[id] = (lookStats.seen[id] or 0) + 1
+      if not lookSet[id] then
+        lookStats.bad = lookStats.bad + 1
+        if not lookStats.first then
+          lookStats.first = string.format("gfx=%d at grp=%d map=%d pos=(%d,%d)", id, grp(), mapn(), select(1, pos()), select(2, pos()))
+          L("  *** appearance: player sprite left the " .. LOOK_NAMES[forcedLook] .. " set: " .. lookStats.first)
+        end
+      end
+    end
+  end
+  function self.applyForcedLook()
+    if not forcedGender then return end
+    local want = LOOK_VALUES[forcedLook]
+    local g = r8(sb2() + S.SaveBlock2.playerGender)
+    local v = r16(lookVarAddr())
+    if g ~= forcedGender or v ~= want then
+      w8(sb2() + S.SaveBlock2.playerGender, forcedGender)
+      w16(lookVarAddr(), want)
+      local x, y = pos()
+      local group, map = grp(), mapn()
+      local buf = S.gStringVar4 + 960
+      local bytes = { 0x39, group, map, 255, x & 255, x >> 8, y & 255, y >> 8, 0x27, 0x02 }
+      for i, b in ipairs(bytes) do w8(buf + i - 1, b) end
+      w8(S.sGlobalScriptContext, 0)
+      w8(S.sGlobalScriptContext + 1, 1)
+      w32(S.sGlobalScriptContext + 4, 0)
+      w32(S.sGlobalScriptContext + S.ScriptCtx.scriptPtr, buf)
+      w8(S.sGlobalScriptContextStatus, 0)
+      for _ = 1, 40 do joypad.set({}); emu.frameadvance() end
+      local f = 0
+      while f < 1200 and not (ow() and r8(S.sLockFieldControls) == 0 and r8(S.sGlobalScriptContextStatus) ~= 0) do
+        joypad.set({}); emu.frameadvance(); f = f + 1
+      end
+      for _ = 1, 60 do joypad.set({}); emu.frameadvance() end
+      L(string.format("  instrumented: appearance %s %s forced (gender %d, var %d) and map reloaded at (%d,%d)",
+        forcedGender == 0 and "male" or "female", LOOK_NAMES[forcedLook], forcedGender, want, x, y))
+    end
+    sampling = true
+  end
+
+  -- A suite that deliberately shows another look (a wardrobe round trip) pauses the comparison.
+  function self.lookSampling(on) sampling = on and forcedGender ~= nil end
+
+  local function lookVerdict()
+    if not forcedGender then return end
+    local ids = {}
+    for id, n in pairs(lookStats.seen) do ids[#ids + 1] = string.format("%d:%d", id, n) end
+    table.sort(ids)
+    L("  appearance gfx samples " .. table.concat(ids, " "))
+    self.results[#self.results + 1] = {
+      name = string.format("player sprite stays in the %s %s set (%d overworld samples)",
+        forcedGender == 0 and "male" or "female", LOOK_NAMES[forcedLook], lookStats.samples),
+      ok = lookStats.samples > 0 and lookStats.bad == 0,
+      detail = lookStats.bad > 0 and (lookStats.bad .. " bad, first " .. lookStats.first) or "",
+    }
+    local r = self.results[#self.results]
+    L(string.format("  [%s] %s%s", r.ok and "PASS" or "FAIL", r.name, r.detail ~= "" and (" -- " .. r.detail) or ""))
+    if forcedGender ~= nil then
+      local g = valid() and r8(sb2() + S.SaveBlock2.playerGender) or -1
+      local v = valid() and r16(lookVarAddr()) or -1
+      local ok = g == forcedGender and v == LOOK_VALUES[forcedLook]
+      self.results[#self.results + 1] = { name = "gender and appearance unchanged at the end", ok = ok,
+        detail = string.format("gender=%d var=%d", g, v) }
+      L(string.format("  [%s] gender and appearance unchanged at the end -- gender=%d var=%d", ok and "PASS" or "FAIL", g, v))
+    end
+  end
+  self.lookVerdict = lookVerdict
 
   -- assertions + verdict
   local function check(nm, cond, detail)
@@ -626,6 +745,7 @@ function M.new(S, name, opts)
   self.clearVerdictSentinels = clearVerdictSentinels
 
   function self.finish()
+    lookVerdict()
     if self.crashSeen then check("no crash screen during the run", false, self.crashSeen) end
     local okn = 0
     for _, r in ipairs(self.results) do if r.ok then okn = okn + 1 end end

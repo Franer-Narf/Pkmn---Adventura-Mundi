@@ -1,3 +1,7 @@
+## 9.5 — Fase 9 completada en alcance dirigido
+
+La regresión integrada de 9.1, 9.2 y 9.4 supera 60/60 ejecuciones y 3.427/3.427 aserciones con las seis apariencias, incluidas Surf, buceo, pesca, regar, decorar, Vuelo, ficha, día/noche, lluvia, nieve, seguidor y parcela. Las nueve poses se observan en las seis apariencias. La ROM coincide byte a byte con 9.4 y el guardado conserva v16/AMND con recuperación del slot anterior. `HoennStart` vuelve a 17/17 tras ajustar el margen del nombre. Quedan sin reproducir cuatro casos que dependen de partidas ausentes. [Cierre y evidencias](PHASE9_CLOSE.md)
+
 ## 9.4 — Personalización del protagonista completada
 
 Seis apariencias regionales, selector en la intro y armarios del chalé y del Hub, con conversión determinista de partidas propias y sin cambios en el guardado. Superadas las seis combinaciones con control real, partidas antiguas, recuperación del slot anterior, bicis, movimientos de campo y huevo inicial. Quedan sin observar en mGBA Surf, buceo, pesca, regar, decorar, Vuelo, ficha de entrenador, día/noche/clima y convivencia explícita con seguidor y parcela. `HoennStart` falla una comprobación de tiempo. [Informe, pruebas y hashes](PHASE9_4.md)
