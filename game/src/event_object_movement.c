@@ -30,7 +30,6 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "palette.h"
-#include "palette_swap.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "private_garden.h"
@@ -3964,9 +3963,6 @@ void LoadPlayerObjectReflectionPalette(u16 tag, u8 slot)
         {
             u8 reflSlot = gReflectionEffectPaletteMap[slot];
             PatchObjectPalette(sPlayerReflectionPaletteSets[i].data[sCurrentReflectionType], reflSlot);
-            // Outfit swap: the reflection palette set only carries RED, so mirror
-            // the outfit's clothing colors over the reflection slot.
-            ApplyPlayerPaletteSwapReflection(OBJ_PLTT_ID(reflSlot));
             return;
         }
     }

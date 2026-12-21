@@ -11,6 +11,18 @@ PrivateIsland_Chalet2F_EventScript_EndConsole:
 	releaseall
 	end
 
+PrivateIsland_Chalet2F_EventScript_Wardrobe::
+	lockall
+	callnative PrivateIsland_ScrHasChalet
+	goto_if_eq VAR_RESULT, FALSE, PrivateIsland_Chalet2F_EventScript_EndWardrobe
+	msgbox PrivateIsland_Chalet2F_Text_Wardrobe, MSGBOX_DEFAULT
+	closemessage
+	special ShowPlayerWardrobe
+	waitstate
+PrivateIsland_Chalet2F_EventScript_EndWardrobe:
+	releaseall
+	end
+
 PrivateIsland_Chalet2F_EventScript_Rest::
 	lockall
 	msgbox PrivateIsland_Chalet2F_Text_Rest, MSGBOX_YESNO
@@ -34,3 +46,7 @@ PrivateIsland_Chalet2F_Text_Rest:
 
 PrivateIsland_Chalet2F_Text_Rested:
 	.string "Your POKéMON are fully rested!$"
+
+PrivateIsland_Chalet2F_Text_Wardrobe:
+	.string "It's your wardrobe.\n"
+	.string "Change your look for free?$"

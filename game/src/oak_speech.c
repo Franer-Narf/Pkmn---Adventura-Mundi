@@ -22,7 +22,6 @@
 #include "text_window.h"
 #include "util.h"
 #include "event_data.h"
-#include "palette_swap.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/vars.h"
@@ -1652,7 +1651,6 @@ static void FinishOakOutfit(bool8 confirmed)
         res->playerSpriteActive = FALSE;
     }
     ShowPlayerTrainerSprite();
-    ApplyPlayerPaletteSwapFrontPic(OBJ_PLTT_ID(gSprites[res->playerSpriteId].oam.paletteNum));
     gTasks[sOutfitCallerTask].func = Task_OakSpeech_LetsGo;
 }
 

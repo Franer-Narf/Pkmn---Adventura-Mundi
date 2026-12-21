@@ -196,8 +196,20 @@ Four, and Champion Gary).
   FireRed/LeafGreen decompilation the bundled Kanto content derives from.
 - **[evilchinesefood/PKMN-FireRedDavesVersion](https://github.com/evilchinesefood/PKMN-FireRedDavesVersion)**
   — the project lead's own FireRed hack, used as the Kanto story reference and as
-  the source of the **six-outfit palette-swap customization system**. Its colours
-  are now authored separately for each Brendan/May sprite.
+  the source of the original **six-outfit palette-swap customization system**. Adventura
+  Mundi 9.4 retired the palette swap in favour of three fixed regional looks.
+
+#### Regional player looks (Adventura Mundi 9.4)
+
+- **Johto (Ethan/Lyra)** — overworld sheets, trainer front/back pics and palettes are
+  Pokémon Heart & Soul's own files (see the HnS team above), unchanged. Their Acro Bike
+  trick, berry-watering and secret-base decorating sheets were unfinished in HnS and are
+  derived here from Ethan/Lyra's own walking and Mach Bike frames.
+- **Kanto (Red/Leaf)** — Game Freak's FireRed/LeafGreen sprites as bundled with the base
+  engine. Acro Bike tricks, watering, decorating and Dive have no FRLG equivalent and are
+  derived from Red/Leaf's own frames, with Emerald's Brendan/May poses as placement and
+  prop guides (`tools/player_outfits/build_regional.py`).
+- **Hoenn (Brendan/May)** — Emerald's original sprites.
 
 ### Sword/Shield UI suite — montmoguri/pokeemerald-expansion
 

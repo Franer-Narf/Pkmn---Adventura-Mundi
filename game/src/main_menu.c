@@ -43,6 +43,8 @@
 #include "window.h"
 #include "mystery_gift_menu.h"
 #include "regions.h"
+#include "player_outfit.h"
+#include "constants/vars.h"
 
 /*
  * Main menu state machine
@@ -219,6 +221,7 @@ static void DrawMainMenuWindowBorder(const struct WindowTemplate *, u16);
 static void Task_HighlightSelectedMainMenuItem(u8);
 static void Task_NewGameBirchSpeech_WaitToShowGenderMenu(u8);
 static void Task_NewGameBirchSpeech_ChooseGender(u8);
+static void Task_NewGameBirchSpeech_ChooseAppearance(u8);
 static void NewGameBirchSpeech_ShowGenderMenu(void);
 static s8 NewGameBirchSpeech_ProcessGenderMenuInput(void);
 static void NewGameBirchSpeech_ClearGenderWindow(u8, u8);
@@ -1467,6 +1470,8 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     ResetSpriteData();
     FreeAllSpritePalettes();
     ResetAllPicSprites();
+    // A new game always starts from the Hoenn look; the picker after the gender sets the real one.
+    VarSet(VAR_PLAYER_PALETTE, PLAYER_APPEARANCE_DEFAULT);
     AddBirchSpeechObjects(taskId);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].tBG1HOFS = 0;
@@ -1693,13 +1698,13 @@ static void Task_NewGameBirchSpeech_ChooseGender(u8 taskId)
         PlaySE(SE_SELECT);
         gSaveBlock2Ptr->playerGender = gender;
         NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseAppearance;
         break;
     case FEMALE:
         PlaySE(SE_SELECT);
         gSaveBlock2Ptr->playerGender = gender;
         NewGameBirchSpeech_ClearGenderWindow(1, 1);
-        gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+        gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseAppearance;
         break;
     default: //repeat task if nothing is selected
         break;
@@ -1755,6 +1760,58 @@ static void Task_NewGameBirchSpeech_SlideInNewGenderSprite(u8 taskId)
             gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseGender;
         }
     }
+}
+
+// Subtask 9.4: after the gender, the player picks one of that gender's three regional
+// appearances with the shared picker, then the intro continues unchanged.
+static EWRAM_DATA u8 sAppearanceCallerTask = 0;
+
+static void ReplacePlayerIntroSprite(u8 taskId)
+{
+    enum Gender gender = gSaveBlock2Ptr->playerGender;
+    u8 oldId = gTasks[taskId].tPlayerSpriteId;
+    u8 spriteId;
+    s16 x = gSprites[oldId].x, y = gSprites[oldId].y;
+
+    spriteId = CreateTrainerSprite(GetOutfitTrainerPic(GetEquippedPlayerOutfit(), gender), x, y, 0, NULL);
+    if (spriteId >= MAX_SPRITES)
+    {
+        gSprites[oldId].invisible = FALSE;
+        return;
+    }
+    FreeOamMatrix(gSprites[oldId].oam.matrixNum);
+    DestroySprite(&gSprites[oldId]);
+    gSprites[spriteId].callback = SpriteCB_Null;
+    gSprites[spriteId].oam.priority = 0;
+    gTasks[taskId].tPlayerSpriteId = spriteId;
+    if (gender == MALE)
+        gTasks[taskId].tBrendanSpriteId = spriteId;
+    else
+        gTasks[taskId].tMaySpriteId = spriteId;
+}
+
+static void FinishIntroAppearance(bool8 confirmed)
+{
+    u8 taskId = sAppearanceCallerTask;
+    ReplacePlayerIntroSprite(taskId);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_WhatsYourName;
+}
+
+static void Task_NewGameBirchSpeech_WaitForAppearance(u8 taskId)
+{
+}
+
+static void Task_NewGameBirchSpeech_ChooseAppearance(u8 taskId)
+{
+    if (RunTextPrintersAndIsPrinter0Active())
+        return;
+    sAppearanceCallerTask = taskId;
+    VarSet(VAR_PLAYER_PALETTE, PLAYER_APPEARANCE_DEFAULT);
+    gSprites[gTasks[taskId].tPlayerSpriteId].invisible = TRUE;
+    if (OpenPlayerOutfitPicker(TRUE, FinishIntroAppearance))
+        gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForAppearance;
+    else
+        gSprites[gTasks[taskId].tPlayerSpriteId].invisible = FALSE;
 }
 
 static void Task_NewGameBirchSpeech_WhatsYourName(u8 taskId)
@@ -2078,12 +2135,12 @@ static void AddBirchSpeechObjects(u8 taskId)
     gSprites[lotadSpriteId].oam.priority = 0;
     gSprites[lotadSpriteId].invisible = TRUE;
     gTasks[taskId].tLotadSpriteId = lotadSpriteId;
-    brendanSpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_BRENDAN), 120, 60, 0, NULL);
+    brendanSpriteId = CreateTrainerSprite(GetOutfitTrainerPic(GetEquippedPlayerOutfit(), MALE), 120, 60, 0, NULL);
     gSprites[brendanSpriteId].callback = SpriteCB_Null;
     gSprites[brendanSpriteId].invisible = TRUE;
     gSprites[brendanSpriteId].oam.priority = 0;
     gTasks[taskId].tBrendanSpriteId = brendanSpriteId;
-    maySpriteId = CreateTrainerSprite(FacilityClassToPicIndex(FACILITY_CLASS_MAY), 120, 60, 0, NULL);
+    maySpriteId = CreateTrainerSprite(GetOutfitTrainerPic(GetEquippedPlayerOutfit(), FEMALE), 120, 60, 0, NULL);
     gSprites[maySpriteId].callback = SpriteCB_Null;
     gSprites[maySpriteId].invisible = TRUE;
     gSprites[maySpriteId].oam.priority = 0;

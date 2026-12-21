@@ -1,3 +1,7 @@
+## 9.4 — Presupuesto de apariencias
+
+Con GNU Arm GCC 13.2.1 frente a la base 9.2 recompilada con la misma cadena: ROM enlazada 23.041.524 B (−149.592 B al retirar recoloreado, hojas Hoenn duplicadas y 36 combinaciones), EWRAM 239.556 B e IWRAM 28.216 B sin cambios. SaveBlock2 sin cambios. El selector pasa de 504 a 130 tiles de ventana. Kanto reutiliza las hojas y la paleta FRLG ya enlazadas. [Detalle](PHASE9_4.md#recursos-y-hashes)
+
 ## 9.2 — Presupuesto de colección
 
 ROM enlazada de 23.193.728 B (+1.328 B respecto a `76003633`), EWRAM de 239.552 B, IWRAM de 28.228 B y SaveBlock2 de 3.924 B con 44 B de margen. El encuentro fijo reutiliza los gráficos de Jirachi que ya estaban enlazados. El guardado reutiliza dos flags y dos variables del bloque 1. [Detalle](PHASE9_2.md#recursos-y-hashes)

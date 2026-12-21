@@ -1821,4 +1821,4 @@ RegionHub_EventScript_Wardrobe::
 
 RegionHub_Text_Wardrobe:
     .string "World Transit Wardrobe.\n"
-    .string "All outfits and colors are free!$"
+    .string "Changing your look is free!$"

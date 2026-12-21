@@ -274,6 +274,11 @@ WANT = [
     "CB2_PartyMenuFromStartMenu", "CB2_UpdatePartyMenu", "CB2_FlyMap", "CB2_OpenFlyMap", "CB2_MoveRelearnerMain",
     "Task_OakSpeech_HandleGenderInput",
     "gPlayerOutfitPicker", "Task_OutfitPicker",
+    # PlayerAppearance.lua (9.4) maps the player's graphics id to its regional sprite set.
+    "gObjectEventGraphicsInfoPointers", "gObjectEventGraphicsInfo_BrendanNormal",
+    "gObjectEventGraphicsInfo_MayNormal", "gObjectEventGraphicsInfo_KantoBrendanNormal",
+    "gObjectEventGraphicsInfo_KantoMayNormal", "gObjectEventGraphicsInfo_JohtoBrendanNormal",
+    "gObjectEventGraphicsInfo_JohtoMayNormal",
     # DexMenuChord.lua tells the Pokedex screen from the Special Pokemon checklist by CB2.
     "CB2_Pokedex", "RunCollection",
     # BaobaMatchCall.lua reads the PokeNav Match Call list and waits for a call to end.

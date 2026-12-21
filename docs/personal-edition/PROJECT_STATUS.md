@@ -1,3 +1,7 @@
+## 9.4 — Personalización del protagonista (pendiente de aprobación visual)
+
+Seis apariencias regionales, selector en la intro y armarios del chalé y del Hub, con conversión determinista de partidas propias y sin cambios en el guardado. Superadas las seis combinaciones con control real, partidas antiguas, recuperación del slot anterior, bicis, movimientos de campo y huevo inicial. Quedan sin observar en mGBA Surf, buceo, pesca, regar, decorar, Vuelo, ficha de entrenador, día/noche/clima y convivencia explícita con seguidor y parcela. `HoennStart` falla una comprobación de tiempo. [Informe, pruebas y hashes](PHASE9_4.md)
+
 ## 9.2 — Colección en solitario completada
 
 La colección acredita 430 de 430 entradas nacionales obtenibles en solitario, incluidas las 426 obligatorias y los cuatro singulares opcionales. Se incorporaron rutas para las formas y evoluciones pendientes, se corrigieron hábitats de DexNav y métodos de evolución y se añadió el encuentro nocturno de Jirachi en Isla Privada. La prueba internacional mantiene el corte de 107 de 214. El guardado v16/AMND conserva tamaño, offsets y checksums. Las formas y megaevoluciones fuera del alcance nacional siguen inventariadas. [Informe, pruebas y hashes](PHASE9_2.md)
