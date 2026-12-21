@@ -1,3 +1,7 @@
+## 10.3 — RF-18, Hoenn y textos comunes
+
+Los diálogos y la historia de Hoenn, los textos comunes y las funciones propias quedan resueltos en la ROM española. La campaña de Hoenn se ha recorrido entera en las dos ROM con un jugador automático (87/87 en cada una). Faltan Kanto (10.4), Johto (10.5), la revisión del idioma (10.6) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_3.md)
+
 ## 10.2 — RF-18, sistema y combate
 
 RF-18.b y la parte de menús, combate, carta regional, caracteres y anchos de RF-18.a y RF-18.c quedan resueltas en la ROM española. Faltan los diálogos y las historias (10.3 a 10.5) y la revisión final (10.6). [Informe](PHASE10_2.md)

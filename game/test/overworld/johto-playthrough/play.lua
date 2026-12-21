@@ -26,6 +26,9 @@ N.knowMove(C.MOVE_EARTHQUAKE, C.TYPE_GROUND, 100)
 N.knowMove(C.MOVE_DRAGON_CLAW, C.TYPE_DRAGON, 80)
 N.knowMove(C.MOVE_EXTREME_SPEED, C.TYPE_NORMAL, 80)
 N.knowMove(C.MOVE_THUNDERBOLT, C.TYPE_ELECTRIC, 90)
+N.knowMove(C.MOVE_SACRED_FIRE, C.TYPE_FIRE, 100)
+N.knowMove(C.MOVE_BRAVE_BIRD, C.TYPE_FLYING, 120)
+N.knowMove(C.MOVE_CRUNCH, C.TYPE_DARK, 80)
 
 -- A beat often ends on the frame a warp lands, so its screenshot caught the fade-in: dark rooms,
 -- white routes and missing night tint that sheet reviewers then chased as bugs. Shoot from a branch
@@ -263,8 +266,12 @@ F.run(function()
     F.idle(30 + (tonumber(os.getenv('PW_JITTER') or '') or 0))   -- --jitter shifts timing to shake out races
     N.debugHeal()   -- the in-memory heal bookkeeping does not survive a restore
   else
-    assert(F.boot(100), 'fresh hub boot')
-    F.check('fresh save has empty party', N.partyCount() == 0)
+    -- Adventura Mundi's new game starts in the Hoenn moving truck; the other campaigns start in the hub.
+    local group = CAMPAIGN == 'hoenn' and require('pwsym').MAP_INSIDE_OF_TRUCK >> 8 or 100
+    assert(F.boot(group), 'fresh boot')
+    -- That new game also hands over the starter Egg.
+    local eggs = CAMPAIGN == 'hoenn' and 1 or 0
+    F.check('fresh save party holds ' .. eggs .. ' Egg', N.partyCount() == eggs)
   end
   local family = os.getenv('PW_FAMILY')
   if family then

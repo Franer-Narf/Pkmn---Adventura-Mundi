@@ -1002,8 +1002,9 @@ return function(F, S)
   N.defaultPolicy = function(text, kind)
     local t = text:lower()
     if kind == 'yesno' then
-      if t:find('nickname') then return 'no' end
-      if t:find('save the game') or t:find('want to save') or t:find('like to save') then return 'no' end
+      -- The second pattern of each line is the Spanish ROM's wording.
+      if t:find('nickname') or t:find('mote') then return 'no' end
+      if t:find('save the game') or t:find('want to save') or t:find('like to save') or t:find('guardar la partida') then return 'no' end
       return 'yes'
     end
     return 0

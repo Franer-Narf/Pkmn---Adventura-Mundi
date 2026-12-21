@@ -1,3 +1,7 @@
+## 10.3 — Textos de Hoenn y comunes
+
+La traducción de los mapas de Hoenn y de los guiones comunes sigue el esquema de 10.2: `localization/es/hoenn.tsv` y `comunes.tsv`. No hay cambios en el código del juego. [Informe](PHASE10_3.md)
+
 ## 10.2 — Localización fuera de las fuentes
 
 El inglés es la fuente única del juego. `localization/es` guarda cada traducción con su original y `build_es.py` genera una copia traducida que se compila con `SPANISH`. Las diferencias de código por idioma están en `include/international_string_util.h` y en bloques `#ifdef SPANISH`, y no alteran la ROM inglesa. [Detalles](PHASE10_2.md#cómo-funcionan-las-dos-rom)

@@ -1,3 +1,7 @@
+## 10.3 — Coste de los textos de Hoenn
+
+La ROM inglesa no cambia: 23.041.524 B enlazados. La española ocupa 23.144.964 B (+35.100 B respecto a 10.2), con EWRAM 239.556 B e IWRAM 28.220 B iguales en ambas. Quedan 10.409.468 B libres en el cartucho de 32 MiB. [Informe](PHASE10_3.md)
+
 ## 10.2 — Coste de la ROM española
 
 La ROM inglesa no cambia: 23.041.524 B enlazados, EWRAM 239.556 B e IWRAM 28.220 B. La española ocupa 23.109.864 B (+68.340 B, por los textos y las 1.376 frases del Frente Batalla), con la misma EWRAM e IWRAM. Quedan 10.444.568 B libres en el cartucho de 32 MiB. El guardado no cambia. [Informe](PHASE10_2.md#comprobaciones)

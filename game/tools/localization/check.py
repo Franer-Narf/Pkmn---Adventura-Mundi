@@ -167,6 +167,8 @@ class Checker:
         except KeyError as error:
             yield "caracteres", str(error)
             return
+        if t.kind == "braille" and re.search(r"[À-ÿ]", t.text):
+            yield "caracteres", "el braille del juego no tiene tildes ni Ñ"
         limit = next((n for p, n in self.limits if p.search(t.id)), None)
         # Los movimientos Z ya superan el límite en inglés y no se guardan en búferes de ese tamaño.
         if limit and length(t.text) > limit and not (old and length(old.text) > limit):

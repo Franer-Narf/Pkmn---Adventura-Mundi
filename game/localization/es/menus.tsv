@@ -911,8 +911,8 @@ src/data/script_menu.h::MultichoiceList_GameCornerTMs#2	TM29{CLEAR_TO 72}3,500 C
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#3	TM35{CLEAR_TO 72}4,000 COINS	MT35{CLEAR_TO 72}4000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#4	TM24{CLEAR_TO 72}4,000 COINS	MT24{CLEAR_TO 72}4000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#5	TM13{CLEAR_TO 72}4,000 COINS	MT13{CLEAR_TO 72}4000 fichas
-src/data/script_menu.h::MultichoiceList_GameCornerCoins	  50 COINS    ¥1,000	  50 MONEDAS ¥1,000
-src/data/script_menu.h::MultichoiceList_GameCornerCoins#2	500 COINS  ¥10,000	500 MONEDAS ¥10,000
+src/data/script_menu.h::MultichoiceList_GameCornerCoins	  50 COINS    ¥1,000	  50 fichas     ¥1000
+src/data/script_menu.h::MultichoiceList_GameCornerCoins#2	500 COINS  ¥10,000	500 fichas   ¥10000
 src/data/script_menu.h::MultichoiceList_GameCornerCoins#3	5,000 COINS ¥100,000	5000 fichas ¥100000
 src/data/script_menu.h::MultichoiceList_HowsFishing	Excellent	Genial
 src/data/script_menu.h::MultichoiceList_HowsFishing#2	Not so good	Mejorable
@@ -4319,8 +4319,3 @@ src/use_pokeblock.c::sText_WasEnhanced	was enhanced!	ha mejorado.
 src/use_pokeblock.c::sText_NothingChanged	Nothing changed!	¡No ha cambiado nada!
 src/use_pokeblock.c::sText_WontEatAnymore	It won't eat anymore…	Ya no quiere comer más…
 src/use_pokeblock.c::sText_NatureSlash	NATURE/	NATUR./
-data/text/move_relearner.inc::MoveRelearner_Text_LevelUpMoveLWR	level up move$	movimiento de nivel$
-data/text/move_relearner.inc::MoveRelearner_Text_EggMoveLWR	egg move$	movimiento huevo$
-data/text/move_relearner.inc::MoveRelearner_Text_TMMoveLWR	TM move$	movimiento de MT$
-data/text/move_relearner.inc::MoveRelearner_Text_TutorMoveLWR	tutor move$	movimiento de tutor$
-data/text/move_relearner.inc::MoveRelearner_Text_MoveLWR	move$	movimiento$

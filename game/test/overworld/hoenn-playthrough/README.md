@@ -3,7 +3,7 @@
 > **Note.** The run output this page cites (logs, screenshots and review pages) was removed from the repository in November 2026. It is still in git history before that removal. The results below are the record.
 
 A continuous Hoenn campaign played by controller input under the patched `mgba-headless`, from
-the new-game hub to the Hall of Fame. It runs on the Johto playthrough harness
+the new-game truck to the Hall of Fame. It runs on the Johto playthrough harness
 (`../johto-playthrough/`): the same planner, dialogue and battle driver, checkpoints and retry
 rule. This directory holds the Hoenn beats and the pieces only Hoenn needs.
 
@@ -20,7 +20,7 @@ code makes older checkpoints crash on load, so after one, run the campaign from 
 
 ## Files
 
-- `beats.lua` lists the 84 story beats, from the hub to walking downstairs at home after the Hall
+- `beats.lua` lists the 84 story beats, from the truck to walking downstairs at home after the Hall
   of Fame. Each beat has a completion predicate on the story vars and flags it writes, following
   `docs/story-progress/hoenn.md`. It also holds the Hoenn-only drivers: the POKéNAV Match Call
   tutorial, a savestate search over the Mauville Gym switches, the Lavaridge Gym holes, the
@@ -35,10 +35,27 @@ code makes older checkpoints crash on load, so after one, run the campaign from 
 
 ## Concessions (what is not natural play)
 
-The same two as Johto. After the starter is chosen on Route 101, a Lv100 Mewtwo and Rayquaza are
-added through the debug Give menu, with met level lowered to 5 so Gen 8+ obedience lets them act.
-Mewtwo leads; the starter stays in the party. HP and PP are restored with the debug menu's Heal
-Party after battles. Everything else is walking, talking and battling through the game's scripts.
+The same two as Johto. After the starter is chosen on Route 101, a Lv100 Mewtwo, Rayquaza and Ho-Oh
+are added through the debug Give menu, with met level lowered to 5 so Gen 8+ obedience lets them
+act. They lead; the starter Egg and the starter stay in the party. Three are needed because
+opponents always scale to 85-115 % of the party's best level: with two, the Mossdeep double battle
+is lost. HP and PP are restored with the debug menu's Heal Party after battles. Everything else is
+walking, talking and battling through the game's scripts.
+
+## Result (Adventura Mundi, December 21, 2026)
+
+One fresh save per ROM, boy, default clock and starter. No crash screen, hang or retried beat:
+
+| ROM | Checks | Steps | Trainer | Wild |
+| --- | --- | --- | --- | --- |
+| English | 87/87 | 10,948 | 157 | 145 |
+| Spanish | 87/87 | 10,940 | 158 | 161 |
+
+The Spanish ROM needs its own ELF and symbols: `--rom pokemonworld-es.gba --elf
+build/es/pokemonworld-es.elf --symbols build/es/test/overworld/lua/symbols.lua`. Allow
+`--timeout 14000`.
+
+The runs below are from the original project, whose new game starts in the hub.
 
 ## Result (November 8, 2026)
 

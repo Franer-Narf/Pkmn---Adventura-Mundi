@@ -1,3 +1,7 @@
+## 10.3 — Hoenn en español y campaña validada en las dos ROM
+
+La ROM española tiene traducidos la historia de Hoenn, los textos comunes y las funciones propias. La campaña de Hoenn se completa en las dos ROM, de la partida nueva al Hall de la Fama. Los diálogos de Kanto y Johto siguen en inglés. La 10.4 está autorizada y en curso; las siguientes requieren autorización propia. [Informe](PHASE10_3.md)
+
 ## 10.2 — Sistema y combate en español, con dos ROM, completados
 
 Hay dos versiones: la inglesa, idéntica a la de 10.1, y `pokemonworld-es.gba`, con 17.596 textos y 195 gráficos en español de España. Las dos usan el mismo guardado. Historias y diálogos siguen en inglés hasta 10.3, 10.4 y 10.5. La 10.3 requiere autorización propia. [Informe](PHASE10_2.md)
