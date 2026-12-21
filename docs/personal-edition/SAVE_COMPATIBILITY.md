@@ -1,3 +1,7 @@
+## 10.1 — Idioma interno
+
+Sin cambios en el guardado v16/AMND. Se recomienda conservar `GAME_LANGUAGE` en inglés, porque cada Pokémon guarda su idioma de origen y cambiarlo afectaría a los motes de las partidas existentes. [Análisis](PHASE10_1.md#idioma-interno-y-partidas)
+
 ## 9.4 — Apariencia del protagonista
 
 Se reutiliza `VAR_PLAYER_PALETTE` (`0x40FC`). Los valores antiguos se interpretan al leerlos sin reescribirse: estilo Kanto → Kanto (6), Johto → Johto (12), Hoenn, Original o inválido → Hoenn (18). Los armarios guardan el valor canónico. Se conservan v16/AMND, tamaño, offsets, ambos slots y checksums. [Conversión y pruebas](PHASE9_4.md#guardado-y-conversión)

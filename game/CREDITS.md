@@ -211,6 +211,19 @@ Four, and Champion Gary).
   prop guides (`tools/player_outfits/build_regional.py`).
 - **Hoenn (Brendan/May)** — Emerald's original sprites.
 
+### Spanish localization — ivaantxo/pokeemerald-base-hispana
+
+Spanish terminology in `tools/localization/glossary.tsv`, and the Spanish texts reused during
+Phase 10, come from
+**[Pokeemerald Base Hispana](https://github.com/ivaantxo/pokeemerald-base-hispana)** (**ivaantxo**
+and contributors). Its README credits these translations:
+
+- **[DizzyEgg](https://github.com/DizzyEggg/pokeemerald/tree/spanish)**
+- **[Team Hoenn](https://github.com/Xhyzi/pokeemerald/tree/pokeemerald-expansion-es)**
+
+The repository has no license file. Some official Spanish names were checked on
+[WikiDex](https://www.wikidex.net/).
+
 ### Sword/Shield UI suite — montmoguri/pokeemerald-expansion
 
 The full SwSh-style interface — party menu, summary screen, PC storage system, bag/item

@@ -1,3 +1,7 @@
+## 10.1 — Controles de la localización
+
+`inventory.py --verify-rom` comprueba que la ROM no contiene textos ajenos al inventario y `check.py --require 10.x` exige que cada subtarea de traducción quede sin pendientes. Los diálogos se miden con `ValidateTextWidth.py`. [Alcance y límites](PHASE10_1.md)
+
 ## 9.5 — Regresión integrada de la Fase 9
 
 Matriz de diez suites por seis apariencias con muestreo continuo del sprite del protagonista y control de mutación, más la regresión de 9.1, 9.2 y 9.4 sobre la misma ROM y las comprobaciones estáticas. Los casos que necesitan partidas no disponibles quedan identificados como no reproducidos. [Matriz, resultados y reproducción](PHASE9_CLOSE.md)
