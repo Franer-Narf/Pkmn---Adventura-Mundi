@@ -1,6 +1,10 @@
+## 9.2 — Colección en solitario completada
+
+La colección acredita 430 de 430 entradas nacionales obtenibles en solitario, incluidas las 426 obligatorias y los cuatro singulares opcionales. Se incorporaron rutas para las formas y evoluciones pendientes, se corrigieron hábitats de DexNav y métodos de evolución y se añadió el encuentro nocturno de Jirachi en Isla Privada. La prueba internacional mantiene el corte de 107 de 214. El guardado v16/AMND conserva tamaño, offsets y checksums. Las formas y megaevoluciones fuera del alcance nacional siguen inventariadas. [Informe, pruebas y hashes](PHASE9_2.md)
+
 ## Fase 9 — Decisión sobre el PC remoto
 
-9.1 está completada y publicada como `adventura-9.1-stable`. La decisión posterior elimina 9.3 y retira RF-34. Se conserva el acceso a los PC físicos y al banco. 9.2 requiere autorización propia. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
+9.1 está completada y publicada como `adventura-9.1-stable`. La decisión posterior elimina 9.3 y retira RF-34. Se conserva el acceso a los PC físicos y al banco. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)
 
 ## 9.1 — Censo de plantel y Pokédex
 

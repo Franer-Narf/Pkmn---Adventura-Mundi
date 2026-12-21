@@ -240,6 +240,8 @@ TRIAGED = {
                                       "FLAG_DEFEATED_RAYQUAZA, not by its own hide flag",
     "IlexForest:UNRESOLVED-WRITES": "pokemonHnS: Celebi leaves whatever the outcome; the Johto Hall of Fame "
                                    "brings back an uncaught one (VAR_AZALEA_TOWN_STATE gate)",
+    "PrivateIsland_Exterior:UNRESOLVED-WRITES": "Jirachi disappears for the attempted virtual night. "
+                                                "The visibility flag is temporary; the catch has its own persistent flag.",
     "Route12_Frlg:PRE-BATTLE-WRITE": "pokefirered: the Snorlax wakes and leaves before the battle",
     "Route16_Frlg:PRE-BATTLE-WRITE": "pokefirered: the Snorlax wakes and leaves before the battle",
 }

@@ -1,3 +1,7 @@
+## 9.2 — Vías de obtención y encuentros únicos
+
+El censo enlazado exige 430 rutas, incluidos los cuatro singulares opcionales. Las comprobaciones dirigidas usan los comercios, evolución desde la bolsa, DexNav, Pokédex, encuentros de evento y Guardar y Continuar. [Resultados y reproducción](PHASE9_2.md)
+
 ## Fase 9 — Alcance tras retirar RF-34
 
 Se retiran los casos específicos de PC remoto de la matriz vigente. En la compilación posterior, las regresiones existentes del PC convencional (`BankPC.lua`, modo `services`, 14/14) y del chalet (`PrivateChaletServices.lua`, modo `main`, 35/35) acreditan almacenamiento y banco en mGBA. Guardar y Continuar desde el chalet deja ambos slots con 14/14 sectores válidos y checksum regional coincidente. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)

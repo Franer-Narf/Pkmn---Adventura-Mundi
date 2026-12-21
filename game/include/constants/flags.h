@@ -4207,7 +4207,12 @@
 #define FLAG_SPECIAL_FLOWERS_TWO                0xDEB
 #define FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED    0xDD8
 #define FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET   0xDD9
-// Free in the world-map window: 0xDE0, 0xDE2-0xDE3, and 0xDEC onward.
+#define FLAG_ADVENTURA_CAUGHT_JIRACHI         0xDE0
+#define FLAG_ADVENTURA_DEFEATED_LATI_ROAMER   0xDE2
+// Free in the world-map window: 0xDE3 and 0xDEC onward.
+
+// The island object's visibility is rebuilt on every load. Only the catch and attempt date persist.
+#define FLAG_HIDE_PRIVATE_ISLAND_JIRACHI FLAG_TEMP_5
 
 #undef FLAGS_COUNT
 #define FLAGS_COUNT 0x1030

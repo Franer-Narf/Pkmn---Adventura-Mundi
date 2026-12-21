@@ -546,15 +546,11 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *encounterTypes, u32 
         return TRUE;
     if (MonListHasSpecies(ResolveAreaTable(info->waterMonsInfo, fallback->waterMonsInfo), species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
         return TRUE;
-// When searching the fishing encounters, this incorrectly uses the size of the land encounters.
-// As a result it's reading out of bounds of the fishing encounters tables.
-#ifdef BUGFIX
     if (MonListHasSpecies(ResolveAreaTable(info->fishingMonsInfo, fallback->fishingMonsInfo), species, NUM_FISHING_MONS_ENCOUNTER_SLOTS))
-#else
-    if (MonListHasSpecies(ResolveAreaTable(info->fishingMonsInfo, fallback->fishingMonsInfo), species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-#endif
         return TRUE;
     if (MonListHasSpecies(ResolveAreaTable(info->rockSmashMonsInfo, fallback->rockSmashMonsInfo), species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
+    if (MonListHasSpecies(ResolveAreaTable(info->hiddenMonsInfo, fallback->hiddenMonsInfo), species, NUM_HIDDEN_MONS_ENCOUNTER_SLOTS))
         return TRUE;
     return FALSE;
 }
@@ -564,9 +560,15 @@ static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, enum Species 
     u16 i;
     if (info != NULL)
     {
+        // A national entry includes its regional forms. An explicitly selected
+        // form only shows the locations for that form.
+        u16 dexNum = GetFormSpeciesId(species, 0) == species ? SpeciesToNationalPokedexNum(species) : NATIONAL_DEX_NONE;
+
         for (i = 0; i < size; i++)
         {
-            if (info->wildPokemon[i].species == species)
+            enum Species encounter = info->wildPokemon[i].species;
+
+            if (encounter == species || (dexNum != NATIONAL_DEX_NONE && SpeciesToNationalPokedexNum(encounter) == dexNum))
                 return TRUE;
         }
     }

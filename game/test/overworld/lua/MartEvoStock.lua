@@ -1,9 +1,7 @@
 -- The four marts that stocked evolution items must not sell one that evolves nothing obtainable.
 --
--- Gen 4+ families are stripped, so the Dusk Stone, Electirizer, Oval Stone and 34 more evolution
--- items evolve no species the player can own. Celadon Dept. Store 4F, Lilycove Dept. Store 2F, the
--- Mahogany shop and the Hub Battle Depot sold them anyway. test/overworld/ValidateDeadEvoItems.py
--- derives the dead list from the species table; this suite checks the stock the game really shows.
+-- ValidateDeadEvoItems.py checks which evolution items have a live target.
+-- This suite checks the stock shown by the game, including the additions in 9.2.
 --
 -- For each mart it stands at the clerk's counter, presses A with real input until the shop opens and
 -- reads sMartInfo's item list. Oracle: no item from the dead list is for sale, while the Fire Stone
@@ -14,18 +12,18 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "MartEvoStock")
+local B = require("bank_pc_lib")(F, S)
 
 local MART_ITEMLIST, MART_ITEMCOUNT = 8, 12
 local ITEM_FIRE_STONE, ITEM_LINKING_CORD, ITEM_RAZOR_CLAW = 211, 796, 492
 local DEAD = {
-  [763] = "AUSPICIOUS_ARMOR", [240] = "BERRY_SWEET", [795] = "BLACK_AUGURITE", [224] = "CHIPPED_POT",
-  [241] = "CLOVER_SWEET", [223] = "CRACKED_POT", [220] = "DAWN_STONE", [232] = "DUBIOUS_DISC",
-  [219] = "DUSK_STONE", [230] = "ELECTIRIZER", [242] = "FLOWER_SWEET", [225] = "GALARICA_CUFF",
-  [226] = "GALARICA_WREATH", [766] = "GIMMIGHOUL_COIN", [215] = "ICE_STONE", [767] = "LEADERS_CREST",
-  [239] = "LOVE_SWEET", [231] = "MAGMARIZER", [768] = "MALICIOUS_ARMOR", [802] = "MASTERPIECE_TEACUP",
-  [814] = "METAL_ALLOY", [237] = "OVAL_STONE", [797] = "PEAT_BLOCK", [229] = "PROTECTOR",
-  [233] = "REAPER_CLOTH", [244] = "RIBBON_SWEET", [236] = "SACHET", [770] = "SCROLL_OF_DARKNESS",
-  [771] = "SCROLL_OF_WATERS", [218] = "SHINY_STONE", [243] = "STAR_SWEET", [238] = "STRAWBERRY_SWEET",
+  [763] = "AUSPICIOUS_ARMOR", [240] = "BERRY_SWEET", [224] = "CHIPPED_POT",
+  [241] = "CLOVER_SWEET", [223] = "CRACKED_POT", [242] = "FLOWER_SWEET", [225] = "GALARICA_CUFF",
+  [226] = "GALARICA_WREATH", [766] = "GIMMIGHOUL_COIN", [767] = "LEADERS_CREST",
+  [239] = "LOVE_SWEET", [768] = "MALICIOUS_ARMOR", [802] = "MASTERPIECE_TEACUP",
+  [814] = "METAL_ALLOY", [237] = "OVAL_STONE",
+  [244] = "RIBBON_SWEET", [236] = "SACHET", [770] = "SCROLL_OF_DARKNESS",
+  [771] = "SCROLL_OF_WATERS", [243] = "STAR_SWEET", [238] = "STRAWBERRY_SWEET",
   [221] = "SWEET_APPLE", [800] = "SYRUPY_APPLE", [222] = "TART_APPLE", [801] = "UNREMARKABLE_TEACUP",
   [235] = "WHIPPED_DREAM",
 }
@@ -34,9 +32,12 @@ local MAHOGANY_STATE = S.gSaveblock3 + S.SaveBlock3.regionVars + (0xA080 + 0x11 
 -- Clerks sit behind counters, so each mart lists the tiles to try (the counter tile itself is solid
 -- and a talk reaches across it) and the way to face.
 local MARTS = {
-  { name = "celadon_4f", group = 44, map = 3, tiles = { { 3, 11 }, { 3, 12 } }, face = "Down", razor = true },
-  { name = "lilycove_2f", group = 13, map = 17, tiles = { { 7, 4 }, { 7, 5 } }, face = "Down", razor = true },
+  { name = "celadon_4f", group = 44, map = 3, tiles = { { 3, 11 }, { 3, 12 } }, face = "Down", razor = true,
+    new = {229, 230, 231, 232, 233} },
+  { name = "lilycove_2f", group = 13, map = 17, tiles = { { 7, 4 }, { 7, 5 } }, face = "Down", razor = true,
+    new = {218, 219, 220, 215} },
   { name = "mahogany", group = 92, map = 3, tiles = { { 4, 5 }, { 3, 5 } }, face = "Left", razor = true,
+    new = {797, 795},
     setup = function() F.w16(MAHOGANY_STATE, 14) end },
   { name = "hub_depot", group = 100, map = 0, tiles = { { 23, 13 }, { 23, 12 } }, face = "Up", razor = false },
 }
@@ -89,6 +90,36 @@ local function openShop(m)
   return false
 end
 
+local function buyFirstNewItem(m, items)
+  local item = m.new[1]
+  local position
+  for i, id in ipairs(items) do if id == item then position = i; break end end
+  if not position or not B.await(function() return F.taskLive(S.Task_ShopMenu) end, "A") then return false end
+  local count = F.itemCount(item)
+  B.put(50000)
+  B.tap("A", 25)
+  if not B.await(function() return F.taskLive(S.Task_BuyMenu) end) then return false end
+  F.idle(55)
+  local shop = F.r32(S.sShopData)
+  local function selected()
+    return F.r16(shop + 0x2006) + F.r16(shop + 0x2008) + 1
+  end
+  for _ = 1, #items do
+    local cursor = selected()
+    if cursor == position then break end
+    B.tap(cursor < position and "Down" or "Up", 15)
+  end
+  if selected() ~= position then return false end
+  B.tap("A", 25)
+  if not B.await(function() return F.taskLive(S.Task_BuyHowManyDialogueHandleInput) end, "A", 650) then return false end
+  local paid = F.r32(shop + S.ShopData.totalCost)
+  B.tap("A", 20)
+  local bought = paid > 0 and B.await(function() return F.taskLive(S.Task_BuyMenu) end, "A", 900)
+    and F.itemCount(item) == count + 1 and F.money() == 50000 - paid
+  if not bought then F.L(string.format("item %d: amount %d -> %d, cost %d, cash %d", item, count, F.itemCount(item), paid, F.money())) end
+  return bought
+end
+
 F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   for _, m in ipairs(MARTS) do
@@ -104,6 +135,10 @@ F.run(function()
     F.check(m.name .. ": sells no dead evolution item", opened and #dead == 0, table.concat(dead, ","))
     F.check(m.name .. ": still sells the Fire Stone and the Linking Cord", has[ITEM_FIRE_STONE] and has[ITEM_LINKING_CORD])
     if m.razor then F.check(m.name .. ": still sells the Razor Claw", has[ITEM_RAZOR_CLAW]) end
+    for _, item in ipairs(m.new or {}) do
+      F.check(m.name .. ": sells approved item " .. item, has[item])
+    end
+    if opened and m.new then F.check(m.name .. ": buys one evolution item at its displayed price", buyFirstNewItem(m, items)) end
     F.bOut(10)
   end
   F.check("no crash", not F.crashScreen())

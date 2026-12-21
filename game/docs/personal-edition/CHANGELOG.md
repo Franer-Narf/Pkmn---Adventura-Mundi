@@ -1,3 +1,7 @@
+## 9.2 — Colección en solitario
+
+Añade nueve especies o formas a tablas existentes, once objetos a comercios y el encuentro nocturno de Jirachi en Isla Privada. La Pokédex consulta las tablas de DexNav y muestra las evoluciones disponibles. Se restauran los errantes de Hoenn derrotados y se mantienen las marcas únicas de los encuentros compartidos. [Informe](PHASE9_2.md)
+
 ## Fase 9 — Retirada del PC remoto
 
 Se elimina la entrega y el uso del Box Link heredado. Las partidas que ya lo tengan conservan el objeto inactivo. Se retira RF-34 sin reutilizar su identificador, se sustituye O-11 y se cierra D-11. [Decisión](DECISIONS.md#fase-9--retirada-del-pc-remoto)

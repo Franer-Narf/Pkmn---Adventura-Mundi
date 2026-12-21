@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """No mart may sell an evolution item that evolves nothing the player can own.
 
-Gen 4+ families are stripped, so the Dusk Stone, Electirizer, Oval Stone and their kin evolve
-nothing in this build, yet Celadon, Lilycove, Mahogany and the Hub sold them as if they did.
-
 An evolution item is any item an evolution entry names, as its item or in a hold-item condition,
 in any species table row compiled in or not. It is live when an evolution from an obtainable
-species to an obtainable species names it. Obtainable means compiled in, numbered Gen 1-3 in the
-National Dex, and either a base-region form or a regional form some map script, wild table or
+species to an obtainable species names it. This legacy guard checks Gen 1-3 and the explicitly
+approved 9.2 item-evolution targets. An enabled source must be a base-region form or a regional form some map script, wild table or
 in-game trade hands out, plus what those evolve into (a regional form only from a regional parent,
-so Pikachu does not make Alolan Raichu obtainable). Everything else is dead.
+so Pikachu does not make Alolan Raichu obtainable). AuditPokedex.py checks the full linked roster.
 
 A dead item that still does something when held in battle (Razor Claw raises the critical-hit
 ratio) may stay on sale: it is listed as a warning for the owner to decide, not a failure.
@@ -30,6 +27,13 @@ from ValidateConfigRules import ROOT, Config, live_text, read, strip_c_comments 
 
 MIN_SPECIES, MIN_EVO_ITEMS, MIN_MARTS = 400, 40, 40
 REGIONAL = re.compile(r"\.is(Alolan|Galarian|Hisuian|Paldean)Form\s*=\s*TRUE")
+COLLECTION_ITEM_TARGETS = {
+    "NATIONAL_DEX_ROSERADE", "NATIONAL_DEX_TOGEKISS", "NATIONAL_DEX_SYLVEON",
+    "NATIONAL_DEX_MISMAGIUS", "NATIONAL_DEX_HONCHKROW", "NATIONAL_DEX_GALLADE",
+    "NATIONAL_DEX_FROSLASS", "NATIONAL_DEX_GLACEON", "NATIONAL_DEX_RHYPERIOR",
+    "NATIONAL_DEX_PORYGON_Z", "NATIONAL_DEX_DUSKNOIR", "NATIONAL_DEX_KLEAVOR",
+    "NATIONAL_DEX_ELECTIVIRE", "NATIONAL_DEX_MAGMORTAR", "NATIONAL_DEX_URSALUNA",
+}
 
 
 def evolution_entries(block):
@@ -72,8 +76,9 @@ def species_rows(cfg, live):
                 items = set(re.findall(r"\bITEM_\w+", e)) - {"ITEM_NONE"}
                 if target and items:
                     evos.append((target.group(0), items))
-            row = rows.setdefault(parts[k], {"gen3": False, "regional": False, "evos": []})
+            row = rows.setdefault(parts[k], {"gen3": False, "collection_item_target": False, "regional": False, "evos": []})
             row["gen3"] |= bool(nat) and order.get(nat.group(1), 10**6) <= last_gen3
+            row["collection_item_target"] |= bool(nat) and nat.group(1) in COLLECTION_ITEM_TARGETS
             row["regional"] |= bool(REGIONAL.search(block))
             row["evos"] += evos
     return rows
@@ -94,7 +99,8 @@ def obtainable(rows):
     frontier = set(base)
     while frontier:
         frontier = {t for s in frontier for t, _ in rows[s]["evos"]
-                    if t in rows and rows[t]["gen3"] and (not rows[t]["regional"] or rows[s]["regional"] or t in handed)} - base
+                    if t in rows and (rows[t]["gen3"] or rows[t]["collection_item_target"])
+                    and (not rows[t]["regional"] or rows[s]["regional"] or t in handed)} - base
         base |= frontier
     return base
 

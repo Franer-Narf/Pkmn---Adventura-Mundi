@@ -55,6 +55,7 @@
 #include "palette.h"
 #include "play_time.h"
 #include "private_garden.h"
+#include "private_island.h"
 #include "random.h"
 #include "renewable_hidden_items.h"
 #include "roamer.h"
@@ -2108,6 +2109,8 @@ static void OverworldBasic(void)
     // (That tick is 3600 / FakeRtc_GetSecondsRatio() frames — measured at 180, i.e. ~3s, on this
     // config, not the 60s its "every minute" comment implies.)
     TryRefreshJohtoDayNightObjects();
+    if (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_EXTERIOR)
+        PrivateIsland_TryRefreshJirachi();
     TryUpdateAdventuraWeather();
     UpdateOverworldWildEncounter();
 }

@@ -90,9 +90,8 @@ BirthIsland_Exterior_Frlg_EventScript_Deoxys::
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, BirthIsland_Exterior_Frlg_EventScript_DefeatedDeoxys
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, BirthIsland_Exterior_Frlg_EventScript_RanFromDeoxys
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, BirthIsland_Exterior_Frlg_EventScript_RanFromDeoxys
-	goto_if_eq VAR_RESULT, B_OUTCOME_MON_TELEPORTED, BirthIsland_Exterior_Frlg_EventScript_RanFromDeoxys
+	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, BirthIsland_Exterior_Frlg_EventScript_DefeatedDeoxys
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, BirthIsland_Exterior_Frlg_EventScript_RanFromDeoxys
 	setflag FLAG_FOUGHT_DEOXYS
 	setflag FLAG_BATTLED_DEOXYS @ one Deoxys per world: Hoenn's Birth Island hides on it
 	release

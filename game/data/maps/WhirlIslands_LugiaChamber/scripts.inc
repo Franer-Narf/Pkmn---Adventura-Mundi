@@ -25,6 +25,7 @@ WhirlIslands_LugiaChamber_MapScript_LugiaPostStoryGone::
 	end
 
 WhirlIslands_LugiaChamber_MapScript_LugiaPostStoryEncounter::
+	goto_if_set FLAG_CAUGHT_LUGIA, WhirlIslands_LugiaChamber_MapScript_LugiaPostStoryGone
 	setflag FLAG_HIDE_WHIRL_ISLANDS_KIMONO_GIRLS
 	clearflag FLAG_HIDE_LUGIA
 	setobjectxyperm LOCALID_LUGIA, 29, 12
@@ -179,6 +180,7 @@ WhirlIslands_LugiaChamber_EventScript_TalkToKimono::
 WhirlIslands_LugiaChamber_EventScript_Lugia::
 	lockall
 	goto_if_eq VAR_COMPLETED_LUGIA, 4, WhirlIslands_LugiaChamber_EventScript_LugiaPostgame
+	goto_if_set FLAG_CAUGHT_LUGIA, WhirlIslands_LugiaChamber_EventScript_LugiaAlreadyCaught
 	waitse
 	playmoncry SPECIES_LUGIA, CRY_MODE_ENCOUNTER
 	delay 30
@@ -195,6 +197,11 @@ WhirlIslands_LugiaChamber_EventScript_Lugia::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, WhirlIslands_LugiaChamber_EventScript_RanFromLugia
 	call_if_eq VAR_RESULT, B_OUTCOME_WON, WhirlIslands_LugiaChamber_EventScript_LugiaFlewAway
 	call_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, WhirlIslands_LugiaChamber_EventScript_CaughtLugia
+	goto WhirlIslands_LugiaChamber_EventScript_LugiaFinishStory
+
+WhirlIslands_LugiaChamber_EventScript_LugiaAlreadyCaught:
+	call WhirlIslands_LugiaChamber_EventScript_CaughtLugia
+WhirlIslands_LugiaChamber_EventScript_LugiaFinishStory:
 	setflag FLAG_HIDE_WHIRL_ISLANDS_KIMONO_GIRLS
 	applymovement LOCALID_KIMONO_MID, WhirlIslands_LugiaChamber_Movement_Kimono_Dance_Shift_Right2
 	waitmovement 0
@@ -207,6 +214,7 @@ WhirlIslands_LugiaChamber_EventScript_Lugia::
 	end
 
 WhirlIslands_LugiaChamber_EventScript_LugiaPostgame::
+	goto_if_set FLAG_CAUGHT_LUGIA, WhirlIslands_LugiaChamber_EventScript_RanFromLugia
 	playmoncry SPECIES_LUGIA, CRY_MODE_ENCOUNTER
 	delay 30
 	waitmoncry

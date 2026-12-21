@@ -142,6 +142,14 @@ F.run(function()
   F.dbg(); F.sel(7); F.sel(2); F.idle(60); F.bOut(4)       -- Flags & Vars > Pokedex Flags All
   flag(FLAG_SYS_POKEDEX_GET, true)
   flag(FLAG_SYS_DEXNAV_GET, true)
+  if os.getenv("PW_AREA_COLLECTION") then
+    F.check("setup: on a Hoenn map for the DexNav-only record", warp({0, 9}, "hoenn"))
+    F.ensureFree()
+    local meditite = areaFor(307, "meditite-dexnav-area")
+    F.check("Meditite's DexNav-only habitat has a marker",
+      meditite and meditite.species == 307 and meditite.markers > 0, fmt(meditite))
+    F.finish(); return
+  end
   -- The warp's field load enables the National Pokedex for a Pokedex holder (ResyncCurrentRegionFromMap).
   F.check("setup: on a Johto map", warp(JOHTO_GATE, "johto"))
   F.ensureFree()

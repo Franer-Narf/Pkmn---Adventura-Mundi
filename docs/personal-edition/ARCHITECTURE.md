@@ -1,3 +1,7 @@
+## 9.2 — Encuentros únicos y hábitats de Pokédex
+
+El evento de Jirachi usa una plantilla ordinaria de objeto de mapa y el resultado del combate. El mapa exterior de Isla Privada actualiza la visibilidad con el reloj de la Fase 2. El último día de intento y la captura se conservan en variables y banderas existentes de SaveBlock1. El Hall de la Fama recupera los errantes derrotados mediante el gestor de ranuras existente. El visor de hábitats consulta datos ordinarios y DexNav del horario vigente y conserva un filtro exacto para fichas de formas. [Detalles](PHASE9_2.md)
+
 ## 8.5 — Convivencia de los sistemas de competición
 
 Los catálogos estables y el motor de cuadro reconstruyen el rival a partir de semilla y progreso. El banco comparte generación con las máscaras de intentos y premios. Battle Net y las partidas del Domo anterior conservan su propio flujo. [Cierre y evidencias](PHASE8_CLOSE.md)

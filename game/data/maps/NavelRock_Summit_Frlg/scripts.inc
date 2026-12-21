@@ -63,8 +63,8 @@ NavelRock_Summit_EventScript_HoOh::
 	setvar VAR_LAST_TALKED, LOCALID_NAVEL_ROCK_HO_OH
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, NavelRock_Summit_EventScript_DefeatedHoOh
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, NavelRock_Summit_EventScript_RanFromHoOh
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, NavelRock_Summit_EventScript_RanFromHoOh
+	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, NavelRock_Summit_EventScript_DefeatedHoOh
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, NavelRock_Summit_EventScript_RanFromHoOh
 	setflag FLAG_FOUGHT_HO_OH
 	setflag FLAG_CAUGHT_HO_OH @ one Ho-Oh per world: Hoenn's Navel Rock and the Johto Hall of Fame read it
 	releaseall

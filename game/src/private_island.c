@@ -1,10 +1,18 @@
 #include "global.h"
 #include "bank.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "fieldmap.h"
+#include "overworld.h"
+#include "palette.h"
+#include "play_time.h"
 #include "private_island.h"
+#include "rtc.h"
+#include "script.h"
 #include "string_util.h"
 #include "constants/flags.h"
+#include "constants/map_event_ids.h"
+#include "constants/maps.h"
 #include "constants/region_flags.h"
 
 bool32 PrivateIsland_CanTravel(void)
@@ -15,6 +23,72 @@ bool32 PrivateIsland_CanTravel(void)
 bool32 PrivateIsland_HasChalet(void)
 {
     return FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED) && FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+}
+
+static bool32 CanMeetJirachi(void)
+{
+    u32 lastAttempt = VarGet(VAR_JIRACHI_ATTEMPT_DAY_LO) | ((u32)VarGet(VAR_JIRACHI_ATTEMPT_DAY_HI) << 16);
+
+    return PrivateIsland_CanTravel() && FlagGet(FLAG_JOHTO_CHAMPION) && FlagGet(FLAG_KANTO_CHAMPION)
+        && !FlagGet(FLAG_ADVENTURA_CAUGHT_JIRACHI) && lastAttempt != (u32)(AdventuraTime_GetDay() + 1);
+}
+
+void PrivateIsland_ScrInitJirachi(void)
+{
+    // Continue from an older island save can have only the two original object templates.
+    const u32 index = LOCALID_PRIVATE_ISLAND_JIRACHI - 1;
+    gSaveBlock1Ptr->objectEventTemplates[index] = gMapHeader.events->objectEvents[index];
+    FlagSet(FLAG_HIDE_PRIVATE_ISLAND_JIRACHI);
+}
+
+void PrivateIsland_TryRefreshJirachi(void)
+{
+    const struct ObjectEventTemplate *template;
+    bool32 visible;
+    bool32 shouldAppear;
+    u8 objectEventId;
+
+    if (ScriptContext_IsEnabled() || ArePlayerFieldControlsLocked() || gPlayerAvatar.preventStep || gPaletteFade.active)
+        return;
+
+    visible = !FlagGet(FLAG_HIDE_PRIVATE_ISLAND_JIRACHI);
+    shouldAppear = gTimeOfDay == TIME_NIGHT && CanMeetJirachi();
+    if (!shouldAppear)
+    {
+        FlagSet(FLAG_HIDE_PRIVATE_ISLAND_JIRACHI);
+        if (!TryGetObjectEventIdByLocalIdAndMap(LOCALID_PRIVATE_ISLAND_JIRACHI,
+                                               MAP_NUM(MAP_PRIVATE_ISLAND_EXTERIOR),
+                                               MAP_GROUP(MAP_PRIVATE_ISLAND_EXTERIOR), &objectEventId))
+            RemoveObjectEvent(&gObjectEvents[objectEventId]);
+        return;
+    }
+
+    if (visible)
+        return;
+
+    template = &gSaveBlock1Ptr->objectEventTemplates[LOCALID_PRIVATE_ISLAND_JIRACHI - 1];
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        const struct ObjectEvent *objectEvent = &gObjectEvents[i];
+        if (objectEvent->active && objectEvent->localId != LOCALID_PRIVATE_ISLAND_JIRACHI
+         && objectEvent->currentCoords.x == template->x + MAP_OFFSET
+         && objectEvent->currentCoords.y == template->y + MAP_OFFSET)
+            return;
+    }
+
+    FlagClear(FLAG_HIDE_PRIVATE_ISLAND_JIRACHI);
+    TrySpawnObjectEvents(0, 0);
+}
+
+void PrivateIsland_ScrStartJirachiAttempt(void)
+{
+    gSpecialVar_Result = !AdventuraTime_IsDay() && CanMeetJirachi();
+    if (gSpecialVar_Result)
+    {
+        u32 day = AdventuraTime_GetDay() + 1;
+        VarSet(VAR_JIRACHI_ATTEMPT_DAY_LO, day);
+        VarSet(VAR_JIRACHI_ATTEMPT_DAY_HI, day >> 16);
+    }
 }
 
 static u16 GetPurchaseStatus(u16 propertyFlag, u32 price, u32 *balance)

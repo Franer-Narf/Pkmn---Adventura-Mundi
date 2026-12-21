@@ -22,6 +22,7 @@ ROM_BASE = 0x08000000
 SPECIES_SIZE = 264
 # Retail ARM layout, also used by GenLuaSymbols and VerifyBattleNetTemplates.
 NAT, DESC, FLAGS, EVOS, FORMS, FORM_CHANGES = 60, 76, 140, 160, 164, 168
+LEVEL_UP_LEARNSET = 148
 MYTHICAL, FORCE_REQUIRED = 1 << 2, 1 << 19
 MEGA, REGIONAL = 1 << 6, 0x7800
 ENCOUNTER_AREAS = (("land", 12), ("surf", 5), ("rock/tree", 5), ("rod", 10), ("dexnav", 3))
@@ -297,6 +298,9 @@ def solve(cart, enabled, encounters, grants, trades, evolutions, sources, item_n
                         blockers.append(f"{item_names.get(param, param)} no item source")
                     if param >= len(item_table) or cart.word(item_table[param] + 8) & ~1 != item_evo:
                         blockers.append(f"{item_names.get(param, param)} has no Bag evolution handler")
+                elif method == "EVO_BATTLE_END" and any(c[0] == "IF_CRITICAL_HITS_GE" for c in conditions):
+                    # The battle engine counts critical hits per active party slot.
+                    pass
                 elif method not in {"EVO_LEVEL", "EVO_ITEM", "EVO_SPLIT_FROM_EVO"}:
                     blockers.append(f"review method {method}")
                 for condition, a, _, _ in conditions:
@@ -308,8 +312,11 @@ def solve(cart, enabled, encounters, grants, trades, evolutions, sources, item_n
                         blockers.append(f"party requirement {a} unreachable")
                     elif condition == "IF_TRADE_PARTNER_SPECIES":
                         blockers.append("requires external trade partner")
-                    elif condition in {"IF_IN_MAP", "IF_IN_MAPSEC", "IF_WEATHER", "IF_KNOWS_MOVE",
-                                       "IF_KNOWS_MOVE_TYPE"}:
+                    elif condition == "IF_KNOWS_MOVE":
+                        learned = cart.sequence(cart.pointer(enabled[sp] + LEVEL_UP_LEARNSET), 4)
+                        if not any(cart.half(at) == a and cart.half(at + 2) < 100 for at in learned):
+                            blockers.append(f"review condition {condition}({a})")
+                    elif condition in {"IF_IN_MAP", "IF_IN_MAPSEC", "IF_WEATHER", "IF_KNOWS_MOVE_TYPE"}:
                         blockers.append(f"review condition {condition}({a})")
                 reason = " / ".join(blockers)
                 if blockers:
@@ -486,6 +493,7 @@ def main():
     parser.add_argument("--rom", type=Path, default=Path("pokemonworld.gba"))
     parser.add_argument("--elf", type=Path, default=Path("pokemonworld.elf"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--require-complete", action="store_true", help="require the approved 9.2 collection")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     cart = Cartridge(args.rom, args.elf)
@@ -551,6 +559,11 @@ def main():
     assert len(set(encounters) - enabled.keys()) == 0
     for arceus in [493, *range(1073, 1090)]:
         assert not nat[arceus] and arceus not in enabled
+    if args.require_complete:
+        assert len(required) == 426 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 430
+        assert set(result["optional"]) == {151, 251, 385, 386}
+        assert not result["cyclic_missing_dependencies"] and not result["hoenn_missing"]
+        assert len(hoenn) == 214
 
 
 if __name__ == "__main__":

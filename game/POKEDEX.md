@@ -1,9 +1,9 @@
 # Pokédex and item guide
 
 This guide describes Pokémon and items using the linked game data, wild tables, map events and scripts.
-The [Adventura Mundi 9.1 audit](docs/personal-edition/PHASE9_1.md) records the current roster, completion requirements and unresolved acquisition routes.
+The [Adventura Mundi 9.2 report](docs/personal-edition/PHASE9_2.md) records the current roster and the additional acquisition routes. All 430 enabled national entries are obtainable in solo play, including the 426 required for completion. The individual listings below reflect the earlier guide snapshot.
 
-- **404 Pokémon** are obtainable: 383 of the 386 from Generations 1 to 3, plus 21 later-generation relatives of those lines.
+- At the time of this guide snapshot, **404 Pokémon** were obtainable: 383 of the 386 from Generations 1 to 3, plus 21 later-generation relatives of those lines.
 - **435 items** have at least one source.
 
 ## Contents

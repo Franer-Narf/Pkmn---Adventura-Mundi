@@ -1,3 +1,7 @@
+## 9.2 — RF-15 y RF-36
+
+El inventario enlazado acredita 430 entradas obtenibles en solitario, incluidas las 426 obligatorias y cuatro singulares opcionales. Se conservan 214 entradas regionales de Hoenn y el umbral internacional de 107 capturas. RF-36 incorpora las tablas DexNav y presenta los métodos evolutivos jugables en las páginas existentes. [Rutas y pruebas](PHASE9_2.md)
+
 ## Fase 9 — Trazabilidad de RF-34
 
 RF-34 queda retirado por decisión expresa y conserva su identificador histórico. El acceso a cajas y al banco sigue disponible en los PC existentes. [O-11, D-11 y alcance de la retirada](DECISIONS.md#fase-9--retirada-del-pc-remoto)

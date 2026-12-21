@@ -5975,6 +5975,8 @@ static void ReturnFromBattleToOverworld(void)
         // what stops the Johto Hall of Fame rematch respawning a beast you already own.
         if (gBattleOutcome == B_OUTCOME_CAUGHT)
             MarkRoamerCaught(gEncounteredRoamerIndex);
+        else if (gBattleOutcome == B_OUTCOME_WON || gBattleOutcome == B_OUTCOME_DREW)
+            MarkRoamerDefeated(gEncounteredRoamerIndex);
 
 #ifndef BUGFIX
         // Bug: When Roar is used by a roamer, gBattleOutcome is B_OUTCOME_PLAYER_TELEPORTED (5),
