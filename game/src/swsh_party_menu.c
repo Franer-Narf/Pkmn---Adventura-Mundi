@@ -3667,7 +3667,7 @@ static void DrawSelectionActions(u8 cursor)
                        : sCursorOptions[action].text;
         u8 colors = action >= MENU_FIELD_MOVES ? 4 : 3;
 
-        AddTextPrinterParameterized4(windowId, FONT_NORMAL, cursorWidth, row * 16 + 1,
+        AddTextPrinterParameterized4(windowId, FONT_TO_FIT(text, 80 - cursorWidth), cursorWidth, row * 16 + 1,
                                      spacing, 0, sFontColorTable[colors], TEXT_SKIP_DRAW, text);
     }
     InitMenuInUpperLeftCorner(windowId, rows, cursor, TRUE);

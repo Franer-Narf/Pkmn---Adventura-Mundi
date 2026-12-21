@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comprobaciones de los textos en español frente a la última revisión inglesa (9.5).
+"""Comprobaciones de las traducciones de localization/es frente al inglés de las fuentes.
 
   check.py                     informa de todos los bloques
   check.py --require 10.2      falla si a esa subtarea le quedan textos pendientes (repetible)
@@ -11,12 +11,15 @@ Reglas que siempre fallan:
   final        un texto de script pierde su «$»
   longitud     un nombre no cabe en su límite de datos
   líneas       más líneas o más anchura que la habitual del mismo campo en inglés
-  inglés       un texto modificado sigue redactado en inglés
+  inglés       una traducción sigue redactada en inglés
   signos       «?» o «!» sin su signo de apertura
   arceus       menciones excluidas por RF-02
+  obsoleto     el texto inglés ya no existe o cambió después de traducirse
+  frases       un discurso hecho con palabras sueltas no tiene frase en español o no cabe
 Los diálogos se miden aparte con test/overworld/ValidateTextWidth.py.
 """
 from collections import Counter, defaultdict
+from dataclasses import replace
 from pathlib import Path
 import argparse
 import re
@@ -24,14 +27,14 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import inventory  # noqa: E402
+import speeches  # noqa: E402
 import texts  # noqa: E402
 
 sys.path.insert(0, str(texts.ROOT / "test/overworld"))
 from ValidateTextWidth import Charmap, Renderer  # noqa: E402
 
 GLOSSARY = Path(__file__).with_name("glossary.tsv")
-KEEP = Path(__file__).with_name("unchanged.tsv")
-RULES = ("códigos", "caracteres", "final", "longitud", "líneas", "inglés", "signos", "arceus")
+RULES = ("códigos", "caracteres", "final", "longitud", "líneas", "inglés", "signos", "arceus", "obsoleto", "frases")
 # Campos de datos con longitud máxima: patrón del identificador -> constante de global.h.
 LIMITS = (
     (r"moves_info\.h::.*\.name$", "MOVE_NAME_LENGTH"),
@@ -43,9 +46,22 @@ LIMITS = (
 )
 # Campos descriptivos cuya ventana se deduce de la mayor línea inglesa del mismo campo.
 FIELDS = (
-    r"moves_info\.h::.*\.description", r"abilities\.h::.*\.description", r"items\.h::.*\.description",
-    r"species_info/.*(?:\.description|PokedexText)", r"\.categoryName$",
+    r"moves_info\.h::.*\.description",
+    r"species_info/.*(?:\.description|PokedexText)",
 )
+# La categoría se escribe «Pokémon X» y CopyMonCategoryText estrecha la fuente hasta que cabe.
+CATEGORY, CATEGORY_WIDTH = re.compile(r"\.categoryName$"), 116
+# Descripciones cuya ventana mide lo mismo en ambos idiomas: fuentes, anchura y líneas.
+ABILITY = re.compile(r"abilities\.h::.*\.description")
+ABILITY_WINDOWS = (("FONT_SHORT_NARROW", 144), ("FONT_SMALL", 139))  # ficha y Pokédex
+# Tienda, PC y Pirámide eligen la fuente más ancha que cabe (ITEM_DESCRIPTION_FONT).
+ITEM = re.compile(r"(?:items|decoration/header)\.h::.*\.description")
+ITEM_FONTS, ITEM_WIDTH, ITEM_LINES = ("FONT_NORMAL", "FONT_NARROW", "FONT_NARROWER"), 104, 3
+# La mochila rehace los saltos de línea a 141 px y solo enseña dos (FormatDescriptionByWidth).
+BAG_FONT, BAG_WIDTH, BAG_LINES = "FONT_SHORT_NARROWER", 141, 2
+# Concursos: descripciones y mensajes, con el nombre de especie más largo.
+CONTEST = ((re.compile(r"contest_moves\.h::.*\.description"), 144), (re.compile(r"contest_text_tables\.h::sAppealResultTexts"), 136))
+LONGEST_SPECIES = "Crabominable"
 FORMATTING = re.compile(r"\{(?:PAUSE|PLAY_SE|PLAY_BGM|WAIT_SE|PAUSE_MUSIC|RESUME_MUSIC|CLEAR|SHIFT|FONT|SPEAKER|SUPER)[^}]*\}")
 
 
@@ -60,8 +76,8 @@ def limits():
 
 def codes(text):
     """Códigos cuyo cambio altera el contenido; el orden y los de ritmo son libres."""
-    # Las variantes _PREFIX2 solo cambian la mayúscula inicial de _PREFIX.
-    return {c.replace("PREFIX2}", "PREFIX}") for c in re.findall(r"\{[^}]*\}", FORMATTING.sub("", text))}
+    # Las variantes _PREFIX2 y _TEAM2 solo cambian la mayúscula inicial de _PREFIX y _TEAM1.
+    return {c.replace("PREFIX2}", "PREFIX}").replace("TEAM2}", "TEAM1}") for c in re.findall(r"\{[^}]*\}", FORMATTING.sub("", text))}
 
 
 def length(text):
@@ -78,9 +94,23 @@ def typical(values):
     return values[int((len(values) - 1) * 0.995)]
 
 
+def text_width(font="FONT_NORMAL"):
+    """Función que mide una línea como la dibuja el juego."""
+    charmap, renderer = Charmap(), Renderer()
+
+    def width_of(text):
+        return max((line.width for line in renderer.lines([(s, b, 0) for s, b in charmap.tokens(text)], font,
+                                                          lambda *_: [b""])), default=0)
+    return width_of
+
+
+# Segunda línea de una frase cuyo signo de apertura está en otro texto.
+SECOND_HALF = re.compile(r"_Intro2$|CHECK_PAGE_INTRO_2\]|gText_ChallengeQuestionMark$")
+
+
 class Checker:
-    def __init__(self, current, english):
-        self.current, self.english = current, english
+    def __init__(self, english, spanish):
+        self.english, self.spanish = english, spanish
         self.regions = inventory.map_regions()
         self.charmap, self.renderer = Charmap(), Renderer()
         self.limits = limits()
@@ -92,9 +122,44 @@ class Checker:
         self.widest = {name: (typical(map(len, rows)), typical(map(max, rows))) for name, rows in
                        ((name, list(rows)) for name, rows in measures.items())}
 
-    def rows(self, text):
+    def rows(self, text, font="FONT_NORMAL"):
         tokens = [(s, b, 0) for s, b in self.charmap.tokens(re.sub(r"<\w+>", "2 a 5", text))]
-        return [line.width for line in self.renderer.lines(tokens, "FONT_NORMAL", lambda *_: [b""])] or [0]
+        return [line.width for line in self.renderer.lines(tokens, font, lambda *_: [b""])] or [0]
+
+    def wrapped(self, text):
+        """Líneas que ocupa una descripción en la mochila."""
+        lines, line = 1, ""
+        for word in re.split(r"\\n|\s+", text):
+            longer = f"{line} {word}".strip()
+            if line and max(self.rows(longer, BAG_FONT)) > BAG_WIDTH:
+                lines, line = lines + 1, word
+            else:
+                line = longer
+        return lines
+
+    def window(self, t):
+        """Desbordamiento de una descripción con ventana conocida."""
+        if ABILITY.search(t.id):
+            for font, limit in ABILITY_WINDOWS:
+                rows = self.rows(t.text, font)
+                if len(rows) > 1 or rows[0] > limit:
+                    yield "líneas", f"{len(rows)} líneas y {max(rows)} px en {font}; máximo 1 y {limit}"
+        elif ITEM.search(t.id):
+            rows = [self.rows(t.text, font) for font in ITEM_FONTS]
+            if len(rows[0]) > ITEM_LINES or min(map(max, rows)) > ITEM_WIDTH:
+                yield "líneas", f"{len(rows[0])} líneas y {min(map(max, rows))} px; máximo {ITEM_LINES} y {ITEM_WIDTH}"
+            if "items.h::" in t.id and self.wrapped(t.text) > BAG_LINES:
+                yield "líneas", f"{self.wrapped(t.text)} líneas en la mochila; máximo {BAG_LINES}"
+        elif CATEGORY.search(t.id):
+            width = max(self.rows("Pokémon " + t.text, "FONT_NARROWER"))
+            if width > CATEGORY_WIDTH:
+                yield "líneas", f"{width} px; máximo {CATEGORY_WIDTH}"
+
+        for pattern, limit in CONTEST:
+            if pattern.search(t.id):
+                width = max(self.rows(t.text.replace("{STR_VAR_1}", LONGEST_SPECIES)))
+                if width > limit:
+                    yield "líneas", f"{width} px; máximo {limit}"
 
     def problems(self, t, old):
         try:
@@ -106,6 +171,7 @@ class Checker:
         # Los movimientos Z ya superan el límite en inglés y no se guardan en búferes de ese tamaño.
         if limit and length(t.text) > limit and not (old and length(old.text) > limit):
             yield "longitud", f"{length(t.text)} > {limit}"
+        yield from self.window(t)
         name = field(t)
         if name:
             rows, (count, width) = self.rows(t.text), self.widest[name]
@@ -117,34 +183,46 @@ class Checker:
                 yield "códigos", f"faltan {sorted(lost)}; sobran {sorted(extra)}"
             if old.text.endswith("$") and not t.text.endswith("$"):
                 yield "final", "sin $"
+            if old.text.endswith("\\p") != t.text.endswith("\\p"):
+                yield "final", "la pausa final no coincide"
         if inventory.looks_english(t.text):
             yield "inglés", ""
         body = texts.visible(t.text)
         for close, begin in (("?", "¿"), ("!", "¡")):
-            if re.search(rf"[A-Za-zÀ-ÿ]\{close}", body) and begin not in body:
+            if re.search(rf"[A-Za-zÀ-ÿ]\{close}", body) and begin not in body and not SECOND_HALF.search(t.id):
                 yield "signos", close
         if re.search(r"arceus", body, re.I):
             yield "arceus", ""
 
     def run(self):
-        keep, species = load_unchanged(), translated_species()
+        same, species = unchanged_terms(), translated_species()
         pending, found = defaultdict(list), defaultdict(list)
         totals = Counter()
-        for t in self.current.values():
+        for t in self.english.values():
             if not texts.has_words(t.text):
                 continue
             task = inventory.subtask(inventory.block(t, self.regions))
             if task == "excluido":
                 continue
             totals[task] += 1
-            old = self.english.get(t.id)
-            if old and old.text == t.text:
-                same = t.key.endswith(".speciesName") and t.text not in species
-                if not same and t.id not in keep and t.text not in keep:
+            old, new = self.spanish.get(t.id, (None, None))
+            if new is None:
+                if t.text not in same and not (re.search(r"\.speciesName(#\d+)?$", t.key) and t.text not in species):
                     pending[task].append(t)
-                continue
-            for rule, detail in self.problems(t, old):
-                found[rule].append((t, detail))
+            elif old != t.text:
+                found["obsoleto"].append((t, f"traducido desde: {old}"))
+            elif new != t.text:
+                for rule, detail in self.problems(replace(t, text=new), t):
+                    found[rule].append((replace(t, text=new), detail))
+        for key in self.spanish.keys() - self.english.keys():
+            found["obsoleto"].append((texts.Text(*key.split("::")[:1], 0, key.split("::", 1)[1], "", ""), "ya no existe"))
+        for path, words in speeches.missing(lambda name: (texts.ROOT / name).read_text(encoding="utf-8")):
+            found["frases"].append((texts.Text(path, 0, words, "", ""), "sin frase"))
+        width_of = text_width()
+        for words, _, text in speeches.rows(speeches.SPEECHES):
+            lines = re.split(r"\\[nl]", speeches.wrap(text, width_of))
+            if len(lines) > speeches.ROWS + 1 or max(map(width_of, lines)) > speeches.WIDTH:
+                found["frases"].append((texts.Text(speeches.SPEECHES.name, 0, words, text, ""), "no cabe"))
         return totals, pending, found
 
 
@@ -152,9 +230,9 @@ def rows(path):
     return [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:] if line]
 
 
-def load_unchanged():
-    """Textos que se escriben igual en español: los del glosario y los de unchanged.tsv."""
-    return {r[1] for r in rows(GLOSSARY) if r[1] == r[2]} | {r[0] for r in rows(KEEP)}
+def unchanged_terms():
+    """Términos del glosario que se escriben igual en español."""
+    return {r[1] for r in rows(GLOSSARY) if r[1] == r[2]}
 
 
 def translated_species():
@@ -167,7 +245,7 @@ def main():
     ap.add_argument("--require", action="append", default=[])
     ap.add_argument("--list", choices=(*RULES, "pendientes"))
     opts = ap.parse_args()
-    totals, pending, found = Checker(texts.load(), texts.load_revision()).run()
+    totals, pending, found = Checker(texts.load(), texts.load_translations()).run()
     for task in sorted(totals):
         print(f"{task}: {totals[task] - len(pending[task])} de {totals[task]} textos resueltos")
     for rule in RULES:

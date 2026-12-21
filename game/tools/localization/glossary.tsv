@@ -192,9 +192,9 @@ lugar	TRAINER TOWER	Torre Desafío	Base Hispana
 lugar	CANYON ENTRANCE	Entrada al Cañón	Base Hispana
 lugar	SEVAULT CANYON	Cañón Sétano	Base Hispana
 lugar	TANOBY RUINS	Ruinas Sete	Base Hispana
-lugar	ORANGE ISLE 22	Isla Sete 22	Base Hispana
-lugar	ORANGE ISLE 23	Isla Sete 23	Base Hispana
-lugar	ORANGE ISLE 24	Isla Sete 24	Base Hispana
+lugar	ORANGE ISLE 22	Isla Naranja 22	Adventura Mundi
+lugar	ORANGE ISLE 23	Isla Naranja 23	Adventura Mundi
+lugar	ORANGE ISLE 24	Isla Naranja 24	Adventura Mundi
 lugar	NAVEL ROCK	Roca Ombligo	Base Hispana
 lugar	MT. EMBER	Monte Ascuas	Base Hispana
 lugar	BERRY FOREST	Bosque Baya	Base Hispana
@@ -576,105 +576,105 @@ naturaleza	Quirky	Rara	Base Hispana
 habilidad	Stench	Hedor	Base Hispana
 habilidad	Drizzle	Llovizna	Base Hispana
 habilidad	Speed Boost	Impulso	Base Hispana
-habilidad	Battle Armor	Armadura batalla	Base Hispana
+habilidad	Battle Armor	Armadura Batalla	Base Hispana
 habilidad	Sturdy	Robustez	Base Hispana
 habilidad	Damp	Humedad	Base Hispana
 habilidad	Limber	Flexibilidad	Base Hispana
-habilidad	Sand Veil	Velo arena	Base Hispana
-habilidad	Static	Electr. estática	Base Hispana
-habilidad	Volt Absorb	Absorbe electr.	Base Hispana
-habilidad	Water Absorb	Absorbe agua	Base Hispana
+habilidad	Sand Veil	Velo Arena	Base Hispana
+habilidad	Static	Electr. Estática	Base Hispana
+habilidad	Volt Absorb	Absorbe Electr.	Base Hispana
+habilidad	Water Absorb	Absorbe Agua	Base Hispana
 habilidad	Oblivious	Despiste	Base Hispana
 habilidad	Cloud Nine	Aclimatación	Base Hispana
-habilidad	Compound Eyes	Ojo compuesto	Base Hispana
+habilidad	Compound Eyes	Ojo Compuesto	Base Hispana
 habilidad	Insomnia	Insomnio	Base Hispana
-habilidad	Color Change	Cambio color	Base Hispana
+habilidad	Color Change	Cambio Color	Base Hispana
 habilidad	Immunity	Inmunidad	Base Hispana
-habilidad	Flash Fire	Absorbe fuego	Base Hispana
-habilidad	Shield Dust	Polvo escudo	Base Hispana
-habilidad	Own Tempo	Ritmo propio	Base Hispana
+habilidad	Flash Fire	Absorbe Fuego	Base Hispana
+habilidad	Shield Dust	Polvo Escudo	Base Hispana
+habilidad	Own Tempo	Ritmo Propio	Base Hispana
 habilidad	Suction Cups	Ventosas	Base Hispana
 habilidad	Intimidate	Intimidación	Base Hispana
-habilidad	Shadow Tag	Sombra trampa	Base Hispana
-habilidad	Rough Skin	Piel tosca	Base Hispana
+habilidad	Shadow Tag	Sombra Trampa	Base Hispana
+habilidad	Rough Skin	Piel Tosca	Base Hispana
 habilidad	Wonder Guard	Superguarda	Base Hispana
 habilidad	Levitate	Levitación	Base Hispana
-habilidad	Effect Spore	Efecto espora	Base Hispana
+habilidad	Effect Spore	Efecto Espora	Base Hispana
 habilidad	Synchronize	Sincronía	Base Hispana
-habilidad	Clear Body	Cuerpo puro	Base Hispana
-habilidad	Natural Cure	Cura natural	Base Hispana
+habilidad	Clear Body	Cuerpo Puro	Base Hispana
+habilidad	Natural Cure	Cura Natural	Base Hispana
 habilidad	Lightning Rod	Pararrayos	Base Hispana
 habilidad	Serene Grace	Dicha	Base Hispana
-habilidad	Swift Swim	Nado rápido	Base Hispana
+habilidad	Swift Swim	Nado Rápido	Base Hispana
 habilidad	Chlorophyll	Clorofila	Base Hispana
 habilidad	Illuminate	Iluminación	Base Hispana
 habilidad	Trace	Rastro	Base Hispana
 habilidad	Huge Power	Potencia	Base Hispana
-habilidad	Poison Point	Punto tóxico	Base Hispana
-habilidad	Inner Focus	Foco interno	Base Hispana
-habilidad	Magma Armor	Escudo magma	Base Hispana
-habilidad	Water Veil	Velo agua	Base Hispana
+habilidad	Poison Point	Punto Tóxico	Base Hispana
+habilidad	Inner Focus	Foco Interno	Base Hispana
+habilidad	Magma Armor	Escudo Magma	Base Hispana
+habilidad	Water Veil	Velo Agua	Base Hispana
 habilidad	Magnet Pull	Imán	Base Hispana
 habilidad	Soundproof	Insonorizar	Base Hispana
-habilidad	Rain Dish	Cura lluvia	Base Hispana
-habilidad	Sand Stream	Chorro arena	Base Hispana
+habilidad	Rain Dish	Cura Lluvia	Base Hispana
+habilidad	Sand Stream	Chorro Arena	Base Hispana
 habilidad	Pressure	Presión	Base Hispana
 habilidad	Thick Fat	Sebo	Base Hispana
 habilidad	Early Bird	Madrugar	Base Hispana
-habilidad	Flame Body	Cuerpo llama	Base Hispana
+habilidad	Flame Body	Cuerpo Llama	Base Hispana
 habilidad	Run Away	Fuga	Base Hispana
-habilidad	Keen Eye	Vista lince	Base Hispana
-habilidad	Hyper Cutter	Corte fuerte	Base Hispana
+habilidad	Keen Eye	Vista Lince	Base Hispana
+habilidad	Hyper Cutter	Corte Fuerte	Base Hispana
 habilidad	Pickup	Recogida	Base Hispana
 habilidad	Truant	Ausente	Base Hispana
 habilidad	Hustle	Entusiasmo	Base Hispana
-habilidad	Cute Charm	Gran encanto	Base Hispana
+habilidad	Cute Charm	Gran Encanto	Base Hispana
 habilidad	Plus	Más	Base Hispana
 habilidad	Minus	Menos	Base Hispana
 habilidad	Forecast	Predicción	Base Hispana
 habilidad	Sticky Hold	Viscosidad	Base Hispana
 habilidad	Shed Skin	Mudar	Base Hispana
 habilidad	Guts	Agallas	Base Hispana
-habilidad	Marvel Scale	Escama especial	Base Hispana
-habilidad	Liquid Ooze	Lodo líquido	Base Hispana
+habilidad	Marvel Scale	Escama Especial	Base Hispana
+habilidad	Liquid Ooze	Lodo Líquido	Base Hispana
 habilidad	Overgrow	Espesura	Base Hispana
-habilidad	Blaze	Mar llamas	Base Hispana
+habilidad	Blaze	Mar Llamas	Base Hispana
 habilidad	Torrent	Torrente	Base Hispana
 habilidad	Swarm	Enjambre	Base Hispana
-habilidad	Rock Head	Cabeza roca	Base Hispana
+habilidad	Rock Head	Cabeza Roca	Base Hispana
 habilidad	Drought	Sequía	Base Hispana
-habilidad	Arena Trap	Trampa arena	Base Hispana
-habilidad	Vital Spirit	Espíritu vital	Base Hispana
-habilidad	White Smoke	Humo blanco	Base Hispana
-habilidad	Pure Power	Energía pura	Base Hispana
+habilidad	Arena Trap	Trampa Arena	Base Hispana
+habilidad	Vital Spirit	Espíritu Vital	Base Hispana
+habilidad	White Smoke	Humo Blanco	Base Hispana
+habilidad	Pure Power	Energía Pura	Base Hispana
 habilidad	Shell Armor	Caparazón	Base Hispana
-habilidad	Air Lock	Bucle aire	Base Hispana
+habilidad	Air Lock	Bucle Aire	Base Hispana
 habilidad	Tangled Feet	Tumbos	Base Hispana
 habilidad	Motor Drive	Electromotor	Base Hispana
 habilidad	Rivalry	Rivalidad	Base Hispana
 habilidad	Steadfast	Impasible	Base Hispana
-habilidad	Snow Cloak	Manto níveo	Base Hispana
+habilidad	Snow Cloak	Manto Níveo	Base Hispana
 habilidad	Gluttony	Gula	Base Hispana
 habilidad	Anger Point	Irascible	Base Hispana
 habilidad	Unburden	Liviano	Base Hispana
 habilidad	Heatproof	Ignífugo	Base Hispana
 habilidad	Simple	Simple	Base Hispana
-habilidad	Dry Skin	Piel seca	Base Hispana
+habilidad	Dry Skin	Piel Seca	Base Hispana
 habilidad	Download	Descarga	Base Hispana
-habilidad	Iron Fist	Puño férreo	Base Hispana
+habilidad	Iron Fist	Puño Férreo	Base Hispana
 habilidad	Poison Heal	Antídoto	Base Hispana
 habilidad	Adaptability	Adaptable	Base Hispana
 habilidad	Skill Link	Encadenado	Base Hispana
 habilidad	Hydration	Hidratación	Base Hispana
-habilidad	Solar Power	Poder solar	Base Hispana
-habilidad	Quick Feet	Pies rápidos	Base Hispana
+habilidad	Solar Power	Poder Solar	Base Hispana
+habilidad	Quick Feet	Pies Rápidos	Base Hispana
 habilidad	Normalize	Normalidad	Base Hispana
 habilidad	Sniper	Francotirador	Base Hispana
-habilidad	Magic Guard	Muro mágico	Base Hispana
+habilidad	Magic Guard	Muro Mágico	Base Hispana
 habilidad	No Guard	Indefenso	Base Hispana
 habilidad	Stall	Rezagado	Base Hispana
 habilidad	Technician	Experto	Base Hispana
-habilidad	Leaf Guard	Defensa hoja	Base Hispana
+habilidad	Leaf Guard	Defensa Hoja	Base Hispana
 habilidad	Klutz	Zoquete	Base Hispana
 habilidad	Mold Breaker	Rompemoldes	Base Hispana
 habilidad	Super Luck	Afortunado	Base Hispana
@@ -684,43 +684,43 @@ habilidad	Forewarn	Alerta	Base Hispana
 habilidad	Unaware	Ignorante	Base Hispana
 habilidad	Tinted Lens	Cromolente	Base Hispana
 habilidad	Filter	Filtro	Base Hispana
-habilidad	Slow Start	Inicio lento	Base Hispana
+habilidad	Slow Start	Inicio Lento	Base Hispana
 habilidad	Scrappy	Intrépido	Base Hispana
 habilidad	Storm Drain	Colector	Base Hispana
 habilidad	Ice Body	Gélido	Base Hispana
-habilidad	Solid Rock	Roca sólida	Base Hispana
+habilidad	Solid Rock	Roca Sólida	Base Hispana
 habilidad	Snow Warning	Nevada	Base Hispana
 habilidad	Honey Gather	Recogemiel	Base Hispana
 habilidad	Frisk	Cacheo	Base Hispana
 habilidad	Reckless	Audaz	Base Hispana
 habilidad	Multitype	Multitipo	Base Hispana
-habilidad	Flower Gift	Don floral	Base Hispana
-habilidad	Bad Dreams	Mal sueño	Base Hispana
+habilidad	Flower Gift	Don Floral	Base Hispana
+habilidad	Bad Dreams	Mal Sueño	Base Hispana
 habilidad	Pickpocket	Hurto	Base Hispana
-habilidad	Sheer Force	Potencia bruta	Base Hispana
+habilidad	Sheer Force	Potencia Bruta	Base Hispana
 habilidad	Contrary	Respondón	Base Hispana
 habilidad	Unnerve	Nerviosismo	Base Hispana
 habilidad	Defiant	Competitivo	Base Hispana
 habilidad	Defeatist	Flaqueza	Base Hispana
-habilidad	Cursed Body	Cuerpo maldito	Base Hispana
-habilidad	Healer	Alma cura	Base Hispana
+habilidad	Cursed Body	Cuerpo Maldito	Base Hispana
+habilidad	Healer	Alma Cura	Base Hispana
 habilidad	Friend Guard	Compiescolta	Base Hispana
-habilidad	Weak Armor	Armadura frágil	Base Hispana
-habilidad	Heavy Metal	Metal pesado	Base Hispana
-habilidad	Light Metal	Metal liviano	Base Hispana
+habilidad	Weak Armor	Armadura Frágil	Base Hispana
+habilidad	Heavy Metal	Metal Pesado	Base Hispana
+habilidad	Light Metal	Metal Liviano	Base Hispana
 habilidad	Multiscale	Multiescamas	Base Hispana
-habilidad	Toxic Boost	Ímpetu tóxico	Base Hispana
-habilidad	Flare Boost	Ímpetu ardiente	Base Hispana
+habilidad	Toxic Boost	Ímpetu Tóxico	Base Hispana
+habilidad	Flare Boost	Ímpetu Ardiente	Base Hispana
 habilidad	Harvest	Cosecha	Base Hispana
 habilidad	Telepathy	Telepatía	Base Hispana
 habilidad	Moody	Veleta	Base Hispana
 habilidad	Overcoat	Funda	Base Hispana
-habilidad	Poison Touch	Toque tóxico	Base Hispana
+habilidad	Poison Touch	Toque Tóxico	Base Hispana
 habilidad	Regenerator	Regeneración	Base Hispana
 habilidad	Big Pecks	Sacapecho	Base Hispana
-habilidad	Sand Rush	Ímpetu arena	Base Hispana
-habilidad	Wonder Skin	Piel milagro	Base Hispana
-habilidad	Analytic	Cálculo final	Base Hispana
+habilidad	Sand Rush	Ímpetu Arena	Base Hispana
+habilidad	Wonder Skin	Piel Milagro	Base Hispana
+habilidad	Analytic	Cálculo Final	Base Hispana
 habilidad	Illusion	Ilusión	Base Hispana
 habilidad	Imposter	Impostor	Base Hispana
 habilidad	Infiltrator	Allanamiento	Base Hispana
@@ -728,38 +728,38 @@ habilidad	Mummy	Momia	Base Hispana
 habilidad	Moxie	Autoestima	Base Hispana
 habilidad	Justified	Justiciero	Base Hispana
 habilidad	Rattled	Cobardía	Base Hispana
-habilidad	Magic Bounce	Espejo mágico	Base Hispana
+habilidad	Magic Bounce	Espejo Mágico	Base Hispana
 habilidad	Sap Sipper	Herbívoro	Base Hispana
 habilidad	Prankster	Bromista	Base Hispana
-habilidad	Sand Force	Poder arena	Base Hispana
-habilidad	Iron Barbs	Punta acero	Base Hispana
+habilidad	Sand Force	Poder Arena	Base Hispana
+habilidad	Iron Barbs	Punta Acero	Base Hispana
 habilidad	Zen Mode	Modo Daruma	Base Hispana
 habilidad	Victory Star	Tinovictoria	Base Hispana
 habilidad	Turboblaze	Turbollama	Base Hispana
 habilidad	Teravolt	Terravoltaje	Base Hispana
-habilidad	Aroma Veil	Velo aroma	Base Hispana
-habilidad	Flower Veil	Velo flor	Base Hispana
+habilidad	Aroma Veil	Velo Aroma	Base Hispana
+habilidad	Flower Veil	Velo Flor	Base Hispana
 habilidad	Cheek Pouch	Carrillo	Base Hispana
 habilidad	Protean	Mutatipo	Base Hispana
-habilidad	Fur Coat	Pelaje recio	Base Hispana
+habilidad	Fur Coat	Pelaje Recio	Base Hispana
 habilidad	Magician	Mago	Base Hispana
 habilidad	Bulletproof	Antibalas	Base Hispana
 habilidad	Competitive	Tenacidad	Base Hispana
-habilidad	Strong Jaw	Mandíbula fuerte	Base Hispana
-habilidad	Refrigerate	Piel helada	Base Hispana
-habilidad	Sweet Veil	Velo dulce	Base Hispana
-habilidad	Stance Change	Cambio táctico	Base Hispana
-habilidad	Gale Wings	Alas vendaval	Base Hispana
+habilidad	Strong Jaw	Mandíbula Fuerte	Base Hispana
+habilidad	Refrigerate	Piel Helada	Base Hispana
+habilidad	Sweet Veil	Velo Dulce	Base Hispana
+habilidad	Stance Change	Cambio Táctico	Base Hispana
+habilidad	Gale Wings	Alas Vendaval	Base Hispana
 habilidad	Mega Launcher	Megadisparador	Base Hispana
-habilidad	Grass Pelt	Manto frondoso	Base Hispana
+habilidad	Grass Pelt	Manto Frondoso	Base Hispana
 habilidad	Symbiosis	Simbiosis	Base Hispana
-habilidad	Tough Claws	Garra dura	Base Hispana
-habilidad	Pixilate	Piel feérica	Base Hispana
+habilidad	Tough Claws	Garra Dura	Base Hispana
+habilidad	Pixilate	Piel Feérica	Base Hispana
 habilidad	Gooey	Baba	Base Hispana
-habilidad	Aerilate	Piel celeste	Base Hispana
-habilidad	Parental Bond	Amor filial	Base Hispana
-habilidad	Dark Aura	Aura oscura	Base Hispana
-habilidad	Fairy Aura	Aura feérica	Base Hispana
+habilidad	Aerilate	Piel Celeste	Base Hispana
+habilidad	Parental Bond	Amor Filial	Base Hispana
+habilidad	Dark Aura	Aura Oscura	Base Hispana
+habilidad	Fairy Aura	Aura Feérica	Base Hispana
 habilidad	Aura Break	Rompeaura	Base Hispana
 habilidad	Primordial Sea	Mar del Albor	Base Hispana
 habilidad	Desolate Land	Tierra del Ocaso	Base Hispana
@@ -769,189 +769,189 @@ habilidad	Wimp Out	Huida	Base Hispana
 habilidad	Emergency Exit	Retirada	Base Hispana
 habilidad	Water Compaction	Hidrorrefuerzo	Base Hispana
 habilidad	Merciless	Ensañamiento	Base Hispana
-habilidad	Shields Down	Escudo limitado	Base Hispana
+habilidad	Shields Down	Escudo Limitado	Base Hispana
 habilidad	Stakeout	Vigilante	Base Hispana
 habilidad	Water Bubble	Pompa	Base Hispana
-habilidad	Steelworker	Acero templado	Base Hispana
+habilidad	Steelworker	Acero Templado	Base Hispana
 habilidad	Berserk	Cólera	Base Hispana
 habilidad	Slush Rush	Quitanieves	Base Hispana
 habilidad	Long Reach	Remoto	Base Hispana
-habilidad	Liquid Voice	Voz fluida	Base Hispana
-habilidad	Triage	Primer auxilio	Base Hispana
-habilidad	Galvanize	Piel eléctrica	Base Hispana
-habilidad	Surge Surfer	Cola surf	Base Hispana
+habilidad	Liquid Voice	Voz Fluida	Base Hispana
+habilidad	Triage	Primer Auxilio	Base Hispana
+habilidad	Galvanize	Piel Eléctrica	Base Hispana
+habilidad	Surge Surfer	Cola Surf	Base Hispana
 habilidad	Schooling	Banco	Base Hispana
 habilidad	Disguise	Disfraz	Base Hispana
-habilidad	Battle Bond	Fuerte afecto	Base Hispana
+habilidad	Battle Bond	Fuerte Afecto	Base Hispana
 habilidad	Power Construct	Agrupamiento	Base Hispana
 habilidad	Corrosion	Corrosión	Base Hispana
-habilidad	Comatose	Letargo perenne	Base Hispana
-habilidad	Queenly Majesty	Regia presencia	Base Hispana
+habilidad	Comatose	Letargo Perenne	Base Hispana
+habilidad	Queenly Majesty	Regia Presencia	Base Hispana
 habilidad	Innards Out	Revés	Base Hispana
-habilidad	Dancer	Pareja de baile	Base Hispana
+habilidad	Dancer	Pareja de Baile	Base Hispana
 habilidad	Battery	Batería	Base Hispana
 habilidad	Fluffy	Peluche	Base Hispana
-habilidad	Dazzling	Cuerpo vívido	Base Hispana
+habilidad	Dazzling	Cuerpo Vívido	Base Hispana
 habilidad	Soul-Heart	Coránima	Base Hispana
-habilidad	Tangling Hair	Rizos rebeldes	Base Hispana
+habilidad	Tangling Hair	Rizos Rebeldes	Base Hispana
 habilidad	Receiver	Receptor	Base Hispana
-habilidad	Power Of Alchemy	Reacción química	Base Hispana
+habilidad	Power Of Alchemy	Reacción Química	Base Hispana
 habilidad	Beast Boost	Ultraimpulso	Base Hispana
 habilidad	RKS System	Sistema Alfa	Base Hispana
 habilidad	Electric Surge	Electrogénesis	Base Hispana
 habilidad	Psychic Surge	Psicogénesis	Base Hispana
 habilidad	Misty Surge	Nebulogénesis	Base Hispana
 habilidad	Grassy Surge	Herbogénesis	Base Hispana
-habilidad	Full Metal Body	Guardia metálica	Base Hispana
-habilidad	Shadow Shield	Guardia espectro	Base Hispana
-habilidad	Prism Armor	Armadura prisma	Base Hispana
-habilidad	Neuroforce	Fuerza cerebral	Base Hispana
-habilidad	Intrepid Sword	Espada indómita	Base Hispana
+habilidad	Full Metal Body	Guardia Metálica	Base Hispana
+habilidad	Shadow Shield	Guardia Espectro	Base Hispana
+habilidad	Prism Armor	Armadura Prisma	Base Hispana
+habilidad	Neuroforce	Fuerza Cerebral	Base Hispana
+habilidad	Intrepid Sword	Espada Indómita	Base Hispana
 habilidad	Dauntless Shield	Escudo Recio	Base Hispana
 habilidad	Libero	Líbero	Base Hispana
 habilidad	Ball Fetch	Recogebolas	Base Hispana
 habilidad	Cotton Down	Pelusa	Base Hispana
-habilidad	Propeller Tail	Hélice caudal	Base Hispana
-habilidad	Mirror Armor	Coraza reflejo	Base Hispana
+habilidad	Propeller Tail	Hélice Caudal	Base Hispana
+habilidad	Mirror Armor	Coraza Reflejo	Base Hispana
 habilidad	Gulp Missile	Tragamisil	Base Hispana
 habilidad	Stalwart	Acérrimo	Base Hispana
 habilidad	Steam Engine	Combustible	Base Hispana
-habilidad	Punk Rock	Punk rock	Base Hispana
+habilidad	Punk Rock	Punk Rock	Base Hispana
 habilidad	Sand Spit	Expulsarena	Base Hispana
-habilidad	Ice Scales	Escama de hielo	Base Hispana
+habilidad	Ice Scales	Escama de Hielo	Base Hispana
 habilidad	Ripen	Maduración	Base Hispana
-habilidad	Ice Face	Cara de hielo	Base Hispana
-habilidad	Power Spot	Fuente energía	Base Hispana
+habilidad	Ice Face	Cara de Hielo	Base Hispana
+habilidad	Power Spot	Fuente Energía	Base Hispana
 habilidad	Mimicry	Mimetismo	Base Hispana
 habilidad	Screen Cleaner	Antibarrera	Base Hispana
-habilidad	Steely Spirit	Alma acerada	Base Hispana
-habilidad	Perish Body	Cuerpo mortal	Base Hispana
-habilidad	Wandering Spirit	Alma errante	Base Hispana
+habilidad	Steely Spirit	Alma Acerada	Base Hispana
+habilidad	Perish Body	Cuerpo Mortal	Base Hispana
+habilidad	Wandering Spirit	Alma Errante	Base Hispana
 habilidad	Gorilla Tactics	Monotema	Base Hispana
-habilidad	Neutralizing Gas	Gas reactivo	Base Hispana
+habilidad	Neutralizing Gas	Gas Reactivo	Base Hispana
 habilidad	Pastel Veil	Velo Pastel	Base Hispana
 habilidad	Hunger Switch	Mutapetito	Base Hispana
-habilidad	Quick Draw	Mano rápida	Base Hispana
-habilidad	Unseen Fist	Puño invisible	Base Hispana
-habilidad	Curious Medicine	Medicina extraña	Base Hispana
+habilidad	Quick Draw	Mano Rápida	Base Hispana
+habilidad	Unseen Fist	Puño Invisible	Base Hispana
+habilidad	Curious Medicine	Medicina Extraña	Base Hispana
 habilidad	Transistor	Transistor	Base Hispana
-habilidad	Dragon's Maw	Mandíbula dragón	Base Hispana
-habilidad	Chilling Neigh	Relincho blanco	Base Hispana
-habilidad	Grim Neigh	Relincho negro	Base Hispana
-habilidad	As One	Unidad ecuestre	Base Hispana
-habilidad	Lingering Aroma	Olor persistente	Base Hispana
+habilidad	Dragon's Maw	Mandíbula Dragón	Base Hispana
+habilidad	Chilling Neigh	Relincho Blanco	Base Hispana
+habilidad	Grim Neigh	Relincho Negro	Base Hispana
+habilidad	As One	Unidad Ecuestre	Base Hispana
+habilidad	Lingering Aroma	Olor Persistente	Base Hispana
 habilidad	Seed Sower	Disemillar	Base Hispana
 habilidad	Thermal Exchange	Termoconversión	Base Hispana
-habilidad	Anger Shell	Coraza ira	Base Hispana
-habilidad	Purifying Salt	Sal purificadora	Base Hispana
-habilidad	Well-Baked Body	Cuerpo horneado	Base Hispana
+habilidad	Anger Shell	Coraza Ira	Base Hispana
+habilidad	Purifying Salt	Sal Purificadora	Base Hispana
+habilidad	Well-Baked Body	Cuerpo Horneado	Base Hispana
 habilidad	Wind Rider	Surcavientos	Base Hispana
-habilidad	Guard Dog	Perro guardián	Base Hispana
+habilidad	Guard Dog	Perro Guardián	Base Hispana
 habilidad	Rocky Payload	Transportarrocas	Base Hispana
-habilidad	Wind Power	Energía eólica	Base Hispana
-habilidad	Zero to Hero	Cambio heroico	Base Hispana
+habilidad	Wind Power	Energía Eólica	Base Hispana
+habilidad	Zero to Hero	Cambio Heroico	Base Hispana
 habilidad	Commander	Comandar	Base Hispana
 habilidad	Electromorphosis	Dinamo	Base Hispana
 habilidad	Protosynthesis	Paleosíntesis	Base Hispana
-habilidad	Quark Drive	Carga cuark	Base Hispana
-habilidad	Good as Gold	Cuerpo áureo	Base Hispana
-habilidad	Vessel of Ruin	Caldero debacle	Base Hispana
-habilidad	Sword of Ruin	Espada debacle	Base Hispana
-habilidad	Tablets of Ruin	Tablilla debacle	Base Hispana
-habilidad	Beads of Ruin	Abalorio debacle	Base Hispana
-habilidad	Orichalcum Pulse	Latido oricalco	Base Hispana
-habilidad	Hadron Engine	Motor hadrónico	Base Hispana
+habilidad	Quark Drive	Carga Cuark	Base Hispana
+habilidad	Good as Gold	Cuerpo Áureo	Base Hispana
+habilidad	Vessel of Ruin	Caldero Debacle	Base Hispana
+habilidad	Sword of Ruin	Espada Debacle	Base Hispana
+habilidad	Tablets of Ruin	Tablilla Debacle	Base Hispana
+habilidad	Beads of Ruin	Abalorio Debacle	Base Hispana
+habilidad	Orichalcum Pulse	Latido Oricalco	Base Hispana
+habilidad	Hadron Engine	Motor Hadrónico	Base Hispana
 habilidad	Opportunist	Oportunista	Base Hispana
 habilidad	Cud Chew	Rumia	Base Hispana
 habilidad	Sharpness	Cortante	Base Hispana
-habilidad	Supreme Overlord	General supremo	Base Hispana
+habilidad	Supreme Overlord	General Supremo	Base Hispana
 habilidad	Costar	Unísono	Base Hispana
-habilidad	Toxic Debris	Capa tóxica	Base Hispana
-habilidad	Armor Tail	Cola armadura	Base Hispana
+habilidad	Toxic Debris	Capa Tóxica	Base Hispana
+habilidad	Armor Tail	Cola Armadura	Base Hispana
 habilidad	Earth Eater	Geofagia	Base Hispana
-habilidad	Mycelium Might	Poder fúngico	Base Hispana
+habilidad	Mycelium Might	Poder Fúngico	Base Hispana
 habilidad	Hospitality	Hospitalidad	Base Hispana
-habilidad	Mind's Eye	Ojo mental	Base Hispana
+habilidad	Mind's Eye	Ojo Mental	Base Hispana
 habilidad	Embody Aspect	Evocarrecuerdos	Base Hispana
-habilidad	Toxic Chain	Cadena tóxica	Base Hispana
-habilidad	Supersweet Syrup	Néctar dulce	Base Hispana
+habilidad	Toxic Chain	Cadena Tóxica	Base Hispana
+habilidad	Supersweet Syrup	Néctar Dulce	Base Hispana
 habilidad	Tera Shift	Teracambio	Base Hispana
 habilidad	Tera Shell	Teracaparazón	Base Hispana
 habilidad	Teraform Zero	Teraformación 0	Base Hispana
-habilidad	Poison Puppeteer	Títere tóxico	Base Hispana
-habilidad	Piercing Drill	—	pendiente
-habilidad	Dragonize	—	pendiente
-habilidad	Eelevate	—	pendiente
-habilidad	Mega Sol	—	pendiente
-habilidad	Fire Mane	—	pendiente
-habilidad	Spicy Spray	—	pendiente
+habilidad	Poison Puppeteer	Títere Tóxico	Base Hispana
+habilidad	Piercing Drill	Broca Perforante	propuesta
+habilidad	Dragonize	Piel Dracónica	propuesta
+habilidad	Eelevate	Anguilevitación	propuesta
+habilidad	Mega Sol	Megasol	propuesta
+habilidad	Fire Mane	Melena Ígnea	propuesta
+habilidad	Spicy Spray	Rocío Picante	propuesta
 movimiento	Pound	Destructor	Base Hispana
-movimiento	Karate Chop	Golpe kárate	Base Hispana
-movimiento	Double Slap	Doble bofetón	Base Hispana
-movimiento	Comet Punch	Puño cometa	Base Hispana
+movimiento	Karate Chop	Golpe Kárate	Base Hispana
+movimiento	Double Slap	Doble Bofetón	Base Hispana
+movimiento	Comet Punch	Puño Cometa	Base Hispana
 movimiento	Mega Punch	Megapuño	Base Hispana
-movimiento	Pay Day	Día de pago	Base Hispana
-movimiento	Fire Punch	Puño fuego	Base Hispana
-movimiento	Ice Punch	Puño hielo	Base Hispana
-movimiento	Thunder Punch	Puño trueno	Base Hispana
+movimiento	Pay Day	Día de Pago	Base Hispana
+movimiento	Fire Punch	Puño Fuego	Base Hispana
+movimiento	Ice Punch	Puño Hielo	Base Hispana
+movimiento	Thunder Punch	Puño Trueno	Base Hispana
 movimiento	Scratch	Arañazo	Base Hispana
 movimiento	Vise Grip	Agarre	Base Hispana
 movimiento	Guillotine	Guillotina	Base Hispana
-movimiento	Razor Wind	Viento afilado	Base Hispana
-movimiento	Swords Dance	Danza espada	Base Hispana
+movimiento	Razor Wind	Viento Afilado	Base Hispana
+movimiento	Swords Dance	Danza Espada	Base Hispana
 movimiento	Cut	Corte	Base Hispana
 movimiento	Gust	Tornado	Base Hispana
-movimiento	Wing Attack	Ataque ala	Base Hispana
+movimiento	Wing Attack	Ataque Ala	Base Hispana
 movimiento	Whirlwind	Remolino	Base Hispana
 movimiento	Fly	Vuelo	Base Hispana
 movimiento	Bind	Atadura	Base Hispana
 movimiento	Slam	Atizar	Base Hispana
-movimiento	Vine Whip	Látigo cepa	Base Hispana
+movimiento	Vine Whip	Látigo Cepa	Base Hispana
 movimiento	Stomp	Pisotón	Base Hispana
-movimiento	Double Kick	Doble patada	Base Hispana
+movimiento	Double Kick	Doble Patada	Base Hispana
 movimiento	Mega Kick	Megapatada	Base Hispana
-movimiento	Jump Kick	Patada salto	Base Hispana
-movimiento	Rolling Kick	Patada giro	Base Hispana
-movimiento	Sand Attack	Ataque arena	Base Hispana
-movimiento	Headbutt	Golpe cabeza	Base Hispana
+movimiento	Jump Kick	Patada Salto	Base Hispana
+movimiento	Rolling Kick	Patada Giro	Base Hispana
+movimiento	Sand Attack	Ataque Arena	Base Hispana
+movimiento	Headbutt	Golpe Cabeza	Base Hispana
 movimiento	Horn Attack	Cornada	Base Hispana
-movimiento	Fury Attack	Ataque furia	Base Hispana
+movimiento	Fury Attack	Ataque Furia	Base Hispana
 movimiento	Horn Drill	Perforador	Base Hispana
 movimiento	Tackle	Placaje	Base Hispana
-movimiento	Body Slam	Golpe cuerpo	Base Hispana
+movimiento	Body Slam	Golpe Cuerpo	Base Hispana
 movimiento	Wrap	Constricción	Base Hispana
 movimiento	Take Down	Derribo	Base Hispana
 movimiento	Thrash	Golpe	Base Hispana
-movimiento	Double-Edge	Doble filo	Base Hispana
+movimiento	Double-Edge	Doble Filo	Base Hispana
 movimiento	Tail Whip	Látigo	Base Hispana
-movimiento	Poison Sting	Picotazo veneno	Base Hispana
-movimiento	Twineedle	Doble ataque	Base Hispana
-movimiento	Pin Missile	Pin misil	Base Hispana
+movimiento	Poison Sting	Picotazo Veneno	Base Hispana
+movimiento	Twineedle	Doble Ataque	Base Hispana
+movimiento	Pin Missile	Pin Misil	Base Hispana
 movimiento	Leer	Malicioso	Base Hispana
 movimiento	Bite	Mordisco	Base Hispana
 movimiento	Growl	Gruñido	Base Hispana
 movimiento	Roar	Rugido	Base Hispana
 movimiento	Sing	Canto	Base Hispana
 movimiento	Supersonic	Supersónico	Base Hispana
-movimiento	Sonic Boom	Bomba sónica	Base Hispana
+movimiento	Sonic Boom	Bomba Sónica	Base Hispana
 movimiento	Disable	Anulación	Base Hispana
 movimiento	Acid	Ácido	Base Hispana
 movimiento	Ember	Ascuas	Base Hispana
 movimiento	Flamethrower	Lanzallamas	Base Hispana
 movimiento	Mist	Neblina	Base Hispana
-movimiento	Water Gun	Pistola agua	Base Hispana
+movimiento	Water Gun	Pistola Agua	Base Hispana
 movimiento	Hydro Pump	Hidrobomba	Base Hispana
 movimiento	Surf	Surf	Base Hispana
-movimiento	Ice Beam	Rayo hielo	Base Hispana
+movimiento	Ice Beam	Rayo Hielo	Base Hispana
 movimiento	Blizzard	Ventisca	Base Hispana
 movimiento	Psybeam	Psicorrayo	Base Hispana
-movimiento	Bubble Beam	Rayo burbuja	Base Hispana
-movimiento	Aurora Beam	Rayo aurora	Base Hispana
+movimiento	Bubble Beam	Rayo Burbuja	Base Hispana
+movimiento	Aurora Beam	Rayo Aurora	Base Hispana
 movimiento	Hyper Beam	Hiperrayo	Base Hispana
 movimiento	Peck	Picotazo	Base Hispana
-movimiento	Drill Peck	Pico taladro	Base Hispana
+movimiento	Drill Peck	Pico Taladro	Base Hispana
 movimiento	Submission	Sumisión	Base Hispana
-movimiento	Low Kick	Patada baja	Base Hispana
+movimiento	Low Kick	Patada Baja	Base Hispana
 movimiento	Counter	Contraataque	Base Hispana
 movimiento	Seismic Toss	Sísmico	Base Hispana
 movimiento	Strength	Fuerza	Base Hispana
@@ -959,18 +959,18 @@ movimiento	Absorb	Absorber	Base Hispana
 movimiento	Mega Drain	Megaagotar	Base Hispana
 movimiento	Leech Seed	Drenadoras	Base Hispana
 movimiento	Growth	Desarrollo	Base Hispana
-movimiento	Razor Leaf	Hoja afilada	Base Hispana
-movimiento	Solar Beam	Rayo solar	Base Hispana
-movimiento	Poison Powder	Polvo veneno	Base Hispana
+movimiento	Razor Leaf	Hoja Afilada	Base Hispana
+movimiento	Solar Beam	Rayo Solar	Base Hispana
+movimiento	Poison Powder	Polvo Veneno	Base Hispana
 movimiento	Stun Spore	Paralizador	Base Hispana
 movimiento	Sleep Powder	Somnífero	Base Hispana
-movimiento	Petal Dance	Danza pétalo	Base Hispana
-movimiento	String Shot	Disparo demora	Base Hispana
-movimiento	Dragon Rage	Furia dragón	Base Hispana
-movimiento	Fire Spin	Giro fuego	Base Hispana
+movimiento	Petal Dance	Danza Pétalo	Base Hispana
+movimiento	String Shot	Disparo Demora	Base Hispana
+movimiento	Dragon Rage	Furia Dragón	Base Hispana
+movimiento	Fire Spin	Giro Fuego	Base Hispana
 movimiento	Thunder Shock	Impactrueno	Base Hispana
 movimiento	Thunderbolt	Rayo	Base Hispana
-movimiento	Thunder Wave	Onda trueno	Base Hispana
+movimiento	Thunder Wave	Onda Trueno	Base Hispana
 movimiento	Thunder	Trueno	Base Hispana
 movimiento	Rock Throw	Lanzarrocas	Base Hispana
 movimiento	Earthquake	Terremoto	Base Hispana
@@ -982,63 +982,63 @@ movimiento	Psychic	Psíquico	Base Hispana
 movimiento	Hypnosis	Hipnosis	Base Hispana
 movimiento	Meditate	Meditación	Base Hispana
 movimiento	Agility	Agilidad	Base Hispana
-movimiento	Quick Attack	Ataque rápido	Base Hispana
+movimiento	Quick Attack	Ataque Rápido	Base Hispana
 movimiento	Rage	Furia	Base Hispana
 movimiento	Teleport	Teletransporte	Base Hispana
 movimiento	Night Shade	Tinieblas	Base Hispana
 movimiento	Mimic	Mimético	Base Hispana
 movimiento	Screech	Chirrido	Base Hispana
-movimiento	Double Team	Doble equipo	Base Hispana
+movimiento	Double Team	Doble Equipo	Base Hispana
 movimiento	Recover	Recuperación	Base Hispana
 movimiento	Harden	Fortaleza	Base Hispana
 movimiento	Minimize	Reducción	Base Hispana
 movimiento	Smokescreen	Pantallahumo	Base Hispana
-movimiento	Confuse Ray	Rayo confuso	Base Hispana
+movimiento	Confuse Ray	Rayo Confuso	Base Hispana
 movimiento	Withdraw	Refugio	Base Hispana
-movimiento	Defense Curl	Rizo defensa	Base Hispana
+movimiento	Defense Curl	Rizo Defensa	Base Hispana
 movimiento	Barrier	Barrera	Base Hispana
-movimiento	Light Screen	Pantalla luz	Base Hispana
+movimiento	Light Screen	Pantalla Luz	Base Hispana
 movimiento	Haze	Niebla	Base Hispana
 movimiento	Reflect	Reflejo	Base Hispana
-movimiento	Focus Energy	Foco energía	Base Hispana
+movimiento	Focus Energy	Foco Energía	Base Hispana
 movimiento	Bide	Venganza	Base Hispana
 movimiento	Metronome	Metrónomo	Base Hispana
 movimiento	Mirror Move	Espejo	Base Hispana
 movimiento	Self-Destruct	Autodestrucción	Base Hispana
-movimiento	Egg Bomb	Bomba huevo	Base Hispana
+movimiento	Egg Bomb	Bomba Huevo	Base Hispana
 movimiento	Lick	Lengüetazo	Base Hispana
 movimiento	Smog	Polución	Base Hispana
 movimiento	Sludge	Residuos	Base Hispana
-movimiento	Bone Club	Hueso palo	Base Hispana
+movimiento	Bone Club	Hueso Palo	Base Hispana
 movimiento	Fire Blast	Llamarada	Base Hispana
 movimiento	Waterfall	Cascada	Base Hispana
 movimiento	Clamp	Tenaza	Base Hispana
 movimiento	Swift	Rapidez	Base Hispana
 movimiento	Skull Bash	Cabezazo	Base Hispana
-movimiento	Spike Cannon	Clavo cañón	Base Hispana
+movimiento	Spike Cannon	Clavo Cañón	Base Hispana
 movimiento	Constrict	Restricción	Base Hispana
 movimiento	Amnesia	Amnesia	Base Hispana
 movimiento	Kinesis	Kinético	Base Hispana
 movimiento	Soft-Boiled	Amortiguador	Base Hispana
-movimiento	High Jump Kick	Patada s. alta	Base Hispana
+movimiento	High Jump Kick	Patada S. Alta	Base Hispana
 movimiento	Glare	Deslumbrar	Base Hispana
 movimiento	Dream Eater	Comesueños	Base Hispana
-movimiento	Poison Gas	Gas venenoso	Base Hispana
+movimiento	Poison Gas	Gas Venenoso	Base Hispana
 movimiento	Barrage	Bombardeo	Base Hispana
 movimiento	Leech Life	Chupavidas	Base Hispana
-movimiento	Lovely Kiss	Beso amoroso	Base Hispana
-movimiento	Sky Attack	Ataque aéreo	Base Hispana
+movimiento	Lovely Kiss	Beso Amoroso	Base Hispana
+movimiento	Sky Attack	Ataque Aéreo	Base Hispana
 movimiento	Transform	Transformación	Base Hispana
 movimiento	Bubble	Burbuja	Base Hispana
-movimiento	Dizzy Punch	Puño mareo	Base Hispana
+movimiento	Dizzy Punch	Puño Mareo	Base Hispana
 movimiento	Spore	Espora	Base Hispana
 movimiento	Flash	Destello	Base Hispana
 movimiento	Psywave	Psicoonda	Base Hispana
 movimiento	Splash	Salpicadura	Base Hispana
-movimiento	Acid Armor	Armadura ácida	Base Hispana
+movimiento	Acid Armor	Armadura Ácida	Base Hispana
 movimiento	Crabhammer	Martillazo	Base Hispana
 movimiento	Explosion	Explosión	Base Hispana
-movimiento	Fury Swipes	Golpes furia	Base Hispana
+movimiento	Fury Swipes	Golpes Furia	Base Hispana
 movimiento	Bonemerang	Huesomerang	Base Hispana
 movimiento	Rest	Descanso	Base Hispana
 movimiento	Rock Slide	Avalancha	Base Hispana
@@ -1051,12 +1051,12 @@ movimiento	Slash	Cuchillada	Base Hispana
 movimiento	Substitute	Sustituto	Base Hispana
 movimiento	Struggle	Forcejeo	Base Hispana
 movimiento	Sketch	Esquema	Base Hispana
-movimiento	Triple Kick	Triple patada	Base Hispana
+movimiento	Triple Kick	Triple Patada	Base Hispana
 movimiento	Thief	Ladrón	Base Hispana
 movimiento	Spider Web	Telaraña	Base Hispana
 movimiento	Mind Reader	Telépata	Base Hispana
 movimiento	Nightmare	Pesadilla	Base Hispana
-movimiento	Flame Wheel	Rueda fuego	Base Hispana
+movimiento	Flame Wheel	Rueda Fuego	Base Hispana
 movimiento	Snore	Ronquido	Base Hispana
 movimiento	Curse	Maldición	Base Hispana
 movimiento	Flail	Azote	Base Hispana
@@ -1065,27 +1065,27 @@ movimiento	Aeroblast	Aerochorro	Base Hispana
 movimiento	Cotton Spore	Esporagodón	Base Hispana
 movimiento	Reversal	Inversión	Base Hispana
 movimiento	Spite	Rencor	Base Hispana
-movimiento	Powder Snow	Nieve polvo	Base Hispana
+movimiento	Powder Snow	Nieve Polvo	Base Hispana
 movimiento	Protect	Protección	Base Hispana
 movimiento	Mach Punch	Ultrapuño	Base Hispana
-movimiento	Scary Face	Cara susto	Base Hispana
+movimiento	Scary Face	Cara Susto	Base Hispana
 movimiento	Feint Attack	Finta	Base Hispana
-movimiento	Sweet Kiss	Beso dulce	Base Hispana
+movimiento	Sweet Kiss	Beso Dulce	Base Hispana
 movimiento	Belly Drum	Tambor	Base Hispana
-movimiento	Sludge Bomb	Bomba lodo	Base Hispana
-movimiento	Mud-Slap	Bofetón lodo	Base Hispana
+movimiento	Sludge Bomb	Bomba Lodo	Base Hispana
+movimiento	Mud-Slap	Bofetón Lodo	Base Hispana
 movimiento	Octazooka	Pulpocañón	Base Hispana
 movimiento	Spikes	Púas	Base Hispana
 movimiento	Zap Cannon	Electrocañón	Base Hispana
 movimiento	Foresight	Profecía	Base Hispana
 movimiento	Destiny Bond	Mismodestino	Base Hispana
-movimiento	Perish Song	Canto mortal	Base Hispana
-movimiento	Icy Wind	Viento hielo	Base Hispana
+movimiento	Perish Song	Canto Mortal	Base Hispana
+movimiento	Icy Wind	Viento Hielo	Base Hispana
 movimiento	Detect	Detección	Base Hispana
-movimiento	Bone Rush	Ataque óseo	Base Hispana
-movimiento	Lock-On	Fijar blanco	Base Hispana
+movimiento	Bone Rush	Ataque Óseo	Base Hispana
+movimiento	Lock-On	Fijar Blanco	Base Hispana
 movimiento	Outrage	Enfado	Base Hispana
-movimiento	Sandstorm	Tormenta arena	Base Hispana
+movimiento	Sandstorm	Tormenta Arena	Base Hispana
 movimiento	Giga Drain	Gigadrenado	Base Hispana
 movimiento	Endure	Aguante	Base Hispana
 movimiento	Charm	Encanto	Base Hispana
@@ -1094,46 +1094,46 @@ movimiento	False Swipe	Falsotortazo	Base Hispana
 movimiento	Swagger	Contoneo	Base Hispana
 movimiento	Milk Drink	Batido	Base Hispana
 movimiento	Spark	Chispa	Base Hispana
-movimiento	Fury Cutter	Corte furia	Base Hispana
-movimiento	Steel Wing	Ala de acero	Base Hispana
-movimiento	Mean Look	Mal de ojo	Base Hispana
+movimiento	Fury Cutter	Corte Furia	Base Hispana
+movimiento	Steel Wing	Ala de Acero	Base Hispana
+movimiento	Mean Look	Mal de Ojo	Base Hispana
 movimiento	Attract	Atracción	Base Hispana
 movimiento	Sleep Talk	Sonámbulo	Base Hispana
-movimiento	Heal Bell	Campana cura	Base Hispana
+movimiento	Heal Bell	Campana Cura	Base Hispana
 movimiento	Return	Retribución	Base Hispana
 movimiento	Present	Regalo	Base Hispana
 movimiento	Frustration	Frustración	Base Hispana
-movimiento	Safeguard	Velo sagrado	Base Hispana
-movimiento	Pain Split	Divide dolor	Base Hispana
-movimiento	Sacred Fire	Fuego sagrado	Base Hispana
+movimiento	Safeguard	Velo Sagrado	Base Hispana
+movimiento	Pain Split	Divide Dolor	Base Hispana
+movimiento	Sacred Fire	Fuego Sagrado	Base Hispana
 movimiento	Magnitude	Magnitud	Base Hispana
-movimiento	Dynamic Punch	Puño dinámico	Base Hispana
+movimiento	Dynamic Punch	Puño Dinámico	Base Hispana
 movimiento	Megahorn	Megacuerno	Base Hispana
 movimiento	Dragon Breath	Dragoaliento	Base Hispana
 movimiento	Baton Pass	Relevo	Base Hispana
-movimiento	Encore	Otra vez	Base Hispana
+movimiento	Encore	Otra Vez	Base Hispana
 movimiento	Pursuit	Persecución	Base Hispana
-movimiento	Rapid Spin	Giro rápido	Base Hispana
-movimiento	Sweet Scent	Dulce aroma	Base Hispana
-movimiento	Iron Tail	Cola férrea	Base Hispana
-movimiento	Metal Claw	Garra metal	Base Hispana
-movimiento	Vital Throw	Tiro vital	Base Hispana
-movimiento	Morning Sun	Sol matinal	Base Hispana
+movimiento	Rapid Spin	Giro Rápido	Base Hispana
+movimiento	Sweet Scent	Dulce Aroma	Base Hispana
+movimiento	Iron Tail	Cola Férrea	Base Hispana
+movimiento	Metal Claw	Garra Metal	Base Hispana
+movimiento	Vital Throw	Tiro Vital	Base Hispana
+movimiento	Morning Sun	Sol Matinal	Base Hispana
 movimiento	Synthesis	Síntesis	Base Hispana
-movimiento	Moonlight	Luz lunar	Base Hispana
-movimiento	Hidden Power	Poder oculto	Base Hispana
-movimiento	Cross Chop	Tajo cruzado	Base Hispana
+movimiento	Moonlight	Luz Lunar	Base Hispana
+movimiento	Hidden Power	Poder Oculto	Base Hispana
+movimiento	Cross Chop	Tajo Cruzado	Base Hispana
 movimiento	Twister	Ciclón	Base Hispana
-movimiento	Rain Dance	Danza lluvia	Base Hispana
-movimiento	Sunny Day	Día soleado	Base Hispana
+movimiento	Rain Dance	Danza Lluvia	Base Hispana
+movimiento	Sunny Day	Día Soleado	Base Hispana
 movimiento	Crunch	Triturar	Base Hispana
-movimiento	Mirror Coat	Manto espejo	Base Hispana
-movimiento	Psych Up	Más psique	Base Hispana
-movimiento	Extreme Speed	Velocidad extrema	Base Hispana
-movimiento	Ancient Power	Poder pasado	Base Hispana
-movimiento	Shadow Ball	Bola sombra	Base Hispana
+movimiento	Mirror Coat	Manto Espejo	Base Hispana
+movimiento	Psych Up	Más Psique	Base Hispana
+movimiento	Extreme Speed	Velocidad Extrema	Base Hispana
+movimiento	Ancient Power	Poder Pasado	Base Hispana
+movimiento	Shadow Ball	Bola Sombra	Base Hispana
 movimiento	Future Sight	Premonición	Base Hispana
-movimiento	Rock Smash	Golpe roca	Base Hispana
+movimiento	Rock Smash	Golpe Roca	Base Hispana
 movimiento	Whirlpool	Torbellino	Base Hispana
 movimiento	Beat Up	Paliza	Base Hispana
 movimiento	Fake Out	Sorpresa	Base Hispana
@@ -1141,14 +1141,14 @@ movimiento	Uproar	Alboroto	Base Hispana
 movimiento	Stockpile	Reserva	Base Hispana
 movimiento	Spit Up	Escupir	Base Hispana
 movimiento	Swallow	Tragar	Base Hispana
-movimiento	Heat Wave	Onda ígnea	Base Hispana
+movimiento	Heat Wave	Onda Ígnea	Base Hispana
 movimiento	Hail	Granizo	Base Hispana
 movimiento	Torment	Tormento	Base Hispana
 movimiento	Flatter	Camelo	Base Hispana
-movimiento	Will-O-Wisp	Fuego fatuo	Base Hispana
+movimiento	Will-O-Wisp	Fuego Fatuo	Base Hispana
 movimiento	Memento	Legado	Base Hispana
 movimiento	Facade	Imagen	Base Hispana
-movimiento	Focus Punch	Puño certero	Base Hispana
+movimiento	Focus Punch	Puño Certero	Base Hispana
 movimiento	Smelling Salts	Estímulo	Base Hispana
 movimiento	Follow Me	Señuelo	Base Hispana
 movimiento	Nature Power	Adaptación	Base Hispana
@@ -1160,8 +1160,8 @@ movimiento	Role Play	Imitación	Base Hispana
 movimiento	Wish	Deseo	Base Hispana
 movimiento	Assist	Ayuda	Base Hispana
 movimiento	Ingrain	Arraigo	Base Hispana
-movimiento	Superpower	Fuerza bruta	Base Hispana
-movimiento	Magic Coat	Capa mágica	Base Hispana
+movimiento	Superpower	Fuerza Bruta	Base Hispana
+movimiento	Magic Coat	Capa Mágica	Base Hispana
 movimiento	Recycle	Reciclaje	Base Hispana
 movimiento	Revenge	Desquite	Base Hispana
 movimiento	Brick Break	Demolición	Base Hispana
@@ -1174,151 +1174,151 @@ movimiento	Imprison	Sellar	Base Hispana
 movimiento	Refresh	Alivio	Base Hispana
 movimiento	Grudge	Rabia	Base Hispana
 movimiento	Snatch	Robo	Base Hispana
-movimiento	Secret Power	Daño secreto	Base Hispana
+movimiento	Secret Power	Daño Secreto	Base Hispana
 movimiento	Dive	Buceo	Base Hispana
 movimiento	Arm Thrust	Empujón	Base Hispana
 movimiento	Camouflage	Camuflaje	Base Hispana
 movimiento	Tail Glow	Ráfaga	Base Hispana
 movimiento	Luster Purge	Resplandor	Base Hispana
-movimiento	Mist Ball	Bola neblina	Base Hispana
-movimiento	Feather Dance	Danza pluma	Base Hispana
-movimiento	Teeter Dance	Danza caos	Base Hispana
-movimiento	Blaze Kick	Patada ígnea	Base Hispana
+movimiento	Mist Ball	Bola Neblina	Base Hispana
+movimiento	Feather Dance	Danza Pluma	Base Hispana
+movimiento	Teeter Dance	Danza Caos	Base Hispana
+movimiento	Blaze Kick	Patada Ígnea	Base Hispana
 movimiento	Mud Sport	Chapoteolodo	Base Hispana
-movimiento	Ice Ball	Bola hielo	Base Hispana
-movimiento	Needle Arm	Brazo pincho	Base Hispana
+movimiento	Ice Ball	Bola Hielo	Base Hispana
+movimiento	Needle Arm	Brazo Pincho	Base Hispana
 movimiento	Slack Off	Relajo	Base Hispana
 movimiento	Hyper Voice	Vozarrón	Base Hispana
-movimiento	Poison Fang	Colmillo veneno	Base Hispana
-movimiento	Crush Claw	Garra brutal	Base Hispana
-movimiento	Blast Burn	Anillo ígneo	Base Hispana
+movimiento	Poison Fang	Colmillo Veneno	Base Hispana
+movimiento	Crush Claw	Garra Brutal	Base Hispana
+movimiento	Blast Burn	Anillo Ígneo	Base Hispana
 movimiento	Hydro Cannon	Hidrocañón	Base Hispana
-movimiento	Meteor Mash	Puño meteoro	Base Hispana
+movimiento	Meteor Mash	Puño Meteoro	Base Hispana
 movimiento	Astonish	Impresionar	Base Hispana
 movimiento	Weather Ball	Meteorobola	Base Hispana
 movimiento	Aromatherapy	Aromaterapia	Base Hispana
-movimiento	Fake Tears	Llanto falso	Base Hispana
-movimiento	Air Cutter	Aire afilado	Base Hispana
+movimiento	Fake Tears	Llanto Falso	Base Hispana
+movimiento	Air Cutter	Aire Afilado	Base Hispana
 movimiento	Overheat	Sofoco	Base Hispana
 movimiento	Odor Sleuth	Rastreo	Base Hispana
-movimiento	Rock Tomb	Tumba rocas	Base Hispana
-movimiento	Silver Wind	Viento plata	Base Hispana
-movimiento	Metal Sound	Eco metálico	Base Hispana
+movimiento	Rock Tomb	Tumba Rocas	Base Hispana
+movimiento	Silver Wind	Viento Plata	Base Hispana
+movimiento	Metal Sound	Eco Metálico	Base Hispana
 movimiento	Grass Whistle	Silbato	Base Hispana
 movimiento	Tickle	Cosquillas	Base Hispana
-movimiento	Cosmic Power	Masa cósmica	Base Hispana
+movimiento	Cosmic Power	Masa Cósmica	Base Hispana
 movimiento	Water Spout	Salpicar	Base Hispana
-movimiento	Signal Beam	Doble rayo	Base Hispana
-movimiento	Shadow Punch	Puño sombra	Base Hispana
+movimiento	Signal Beam	Doble Rayo	Base Hispana
+movimiento	Shadow Punch	Puño Sombra	Base Hispana
 movimiento	Extrasensory	Paranormal	Base Hispana
-movimiento	Sky Uppercut	Gancho alto	Base Hispana
-movimiento	Sand Tomb	Bucle arena	Base Hispana
-movimiento	Sheer Cold	Frío polar	Base Hispana
-movimiento	Muddy Water	Agua lodosa	Base Hispana
+movimiento	Sky Uppercut	Gancho Alto	Base Hispana
+movimiento	Sand Tomb	Bucle Arena	Base Hispana
+movimiento	Sheer Cold	Frío Polar	Base Hispana
+movimiento	Muddy Water	Agua Lodosa	Base Hispana
 movimiento	Bullet Seed	Semilladora	Base Hispana
-movimiento	Aerial Ace	Golpe aéreo	Base Hispana
+movimiento	Aerial Ace	Golpe Aéreo	Base Hispana
 movimiento	Icicle Spear	Carámbano	Base Hispana
-movimiento	Iron Defense	Defensa férrea	Base Hispana
+movimiento	Iron Defense	Defensa Férrea	Base Hispana
 movimiento	Block	Bloqueo	Base Hispana
 movimiento	Howl	Aullido	Base Hispana
-movimiento	Dragon Claw	Garra dragón	Base Hispana
-movimiento	Frenzy Plant	Planta feroz	Base Hispana
+movimiento	Dragon Claw	Garra Dragón	Base Hispana
+movimiento	Frenzy Plant	Planta Feroz	Base Hispana
 movimiento	Bulk Up	Corpulencia	Base Hispana
 movimiento	Bounce	Bote	Base Hispana
-movimiento	Mud Shot	Disparo lodo	Base Hispana
-movimiento	Poison Tail	Cola veneno	Base Hispana
+movimiento	Mud Shot	Disparo Lodo	Base Hispana
+movimiento	Poison Tail	Cola Veneno	Base Hispana
 movimiento	Covet	Antojo	Base Hispana
-movimiento	Volt Tackle	Placaje eléctrico	Base Hispana
-movimiento	Magical Leaf	Hoja mágica	Base Hispana
+movimiento	Volt Tackle	Placaje Eléctrico	Base Hispana
+movimiento	Magical Leaf	Hoja Mágica	Base Hispana
 movimiento	Water Sport	Hidrochorro	Base Hispana
-movimiento	Calm Mind	Paz mental	Base Hispana
-movimiento	Leaf Blade	Hoja aguda	Base Hispana
-movimiento	Dragon Dance	Danza dragón	Base Hispana
+movimiento	Calm Mind	Paz Mental	Base Hispana
+movimiento	Leaf Blade	Hoja Aguda	Base Hispana
+movimiento	Dragon Dance	Danza Dragón	Base Hispana
 movimiento	Rock Blast	Pedrada	Base Hispana
-movimiento	Shock Wave	Onda voltio	Base Hispana
+movimiento	Shock Wave	Onda Voltio	Base Hispana
 movimiento	Water Pulse	Hidropulso	Base Hispana
-movimiento	Doom Desire	Deseo oculto	Base Hispana
+movimiento	Doom Desire	Deseo Oculto	Base Hispana
 movimiento	Psycho Boost	Psicoataque	Base Hispana
 movimiento	Roost	Respiro	Base Hispana
 movimiento	Gravity	Gravedad	Base Hispana
-movimiento	Miracle Eye	Gran ojo	Base Hispana
+movimiento	Miracle Eye	Gran Ojo	Base Hispana
 movimiento	Wake-Up Slap	Espabila	Base Hispana
 movimiento	Hammer Arm	Machada	Base Hispana
-movimiento	Gyro Ball	Giro bola	Base Hispana
-movimiento	Healing Wish	Deseo cura	Base Hispana
+movimiento	Gyro Ball	Giro Bola	Base Hispana
+movimiento	Healing Wish	Deseo Cura	Base Hispana
 movimiento	Brine	Salmuera	Base Hispana
-movimiento	Natural Gift	Don natural	Base Hispana
+movimiento	Natural Gift	Don Natural	Base Hispana
 movimiento	Feint	Amago	Base Hispana
 movimiento	Pluck	Picoteo	Base Hispana
-movimiento	Tailwind	Viento afín	Base Hispana
+movimiento	Tailwind	Viento Afín	Base Hispana
 movimiento	Acupressure	Acupresión	Base Hispana
-movimiento	Metal Burst	Represión metal	Base Hispana
-movimiento	U-turn	Ida y vuelta	Base Hispana
-movimiento	Close Combat	A bocajarro	Base Hispana
+movimiento	Metal Burst	Represión Metal	Base Hispana
+movimiento	U-turn	Ida y Vuelta	Base Hispana
+movimiento	Close Combat	A Bocajarro	Base Hispana
 movimiento	Payback	Vendetta	Base Hispana
-movimiento	Assurance	Buena baza	Base Hispana
+movimiento	Assurance	Buena Baza	Base Hispana
 movimiento	Embargo	Embargo	Base Hispana
 movimiento	Fling	Lanzamiento	Base Hispana
 movimiento	Psycho Shift	Psicocambio	Base Hispana
-movimiento	Trump Card	As oculto	Base Hispana
+movimiento	Trump Card	As Oculto	Base Hispana
 movimiento	Heal Block	Anticura	Base Hispana
 movimiento	Wring Out	Estrujón	Base Hispana
-movimiento	Power Trick	Truco fuerza	Base Hispana
+movimiento	Power Trick	Truco Fuerza	Base Hispana
 movimiento	Gastro Acid	Bilis	Base Hispana
 movimiento	Lucky Chant	Conjuro	Base Hispana
-movimiento	Me First	Yo primero	Base Hispana
+movimiento	Me First	Yo Primero	Base Hispana
 movimiento	Copycat	Copión	Base Hispana
 movimiento	Power Swap	Cambiafuerza	Base Hispana
 movimiento	Guard Swap	Cambiadefensa	Base Hispana
 movimiento	Punishment	Castigo	Base Hispana
-movimiento	Last Resort	Última baza	Base Hispana
+movimiento	Last Resort	Última Baza	Base Hispana
 movimiento	Worry Seed	Abatidoras	Base Hispana
-movimiento	Sucker Punch	Golpe bajo	Base Hispana
-movimiento	Toxic Spikes	Púas tóxicas	Base Hispana
-movimiento	Heart Swap	Cambia almas	Base Hispana
-movimiento	Aqua Ring	Acua aro	Base Hispana
+movimiento	Sucker Punch	Golpe Bajo	Base Hispana
+movimiento	Toxic Spikes	Púas Tóxicas	Base Hispana
+movimiento	Heart Swap	Cambia Almas	Base Hispana
+movimiento	Aqua Ring	Acua Aro	Base Hispana
 movimiento	Magnet Rise	Levitón	Base Hispana
-movimiento	Flare Blitz	Envite ígneo	Base Hispana
+movimiento	Flare Blitz	Envite Ígneo	Base Hispana
 movimiento	Force Palm	Palmeo	Base Hispana
-movimiento	Aura Sphere	Esfera aural	Base Hispana
+movimiento	Aura Sphere	Esfera Aural	Base Hispana
 movimiento	Rock Polish	Pulimento	Base Hispana
-movimiento	Poison Jab	Puya nociva	Base Hispana
-movimiento	Dark Pulse	Pulso umbrío	Base Hispana
-movimiento	Night Slash	Tajo umbrío	Base Hispana
-movimiento	Aqua Tail	Acua cola	Base Hispana
-movimiento	Seed Bomb	Bomba germen	Base Hispana
-movimiento	Air Slash	Tajo aéreo	Base Hispana
+movimiento	Poison Jab	Puya Nociva	Base Hispana
+movimiento	Dark Pulse	Pulso Umbrío	Base Hispana
+movimiento	Night Slash	Tajo Umbrío	Base Hispana
+movimiento	Aqua Tail	Acua Cola	Base Hispana
+movimiento	Seed Bomb	Bomba Germen	Base Hispana
+movimiento	Air Slash	Tajo Aéreo	Base Hispana
 movimiento	X-Scissor	Tijera X	Base Hispana
 movimiento	Bug Buzz	Zumbido	Base Hispana
-movimiento	Dragon Pulse	Pulso dragón	Base Hispana
-movimiento	Dragon Rush	Carga dragón	Base Hispana
-movimiento	Power Gem	Joya de luz	Base Hispana
-movimiento	Drain Punch	Puño drenaje	Base Hispana
-movimiento	Vacuum Wave	Onda vacío	Base Hispana
-movimiento	Focus Blast	Onda certera	Base Hispana
+movimiento	Dragon Pulse	Pulso Dragón	Base Hispana
+movimiento	Dragon Rush	Carga Dragón	Base Hispana
+movimiento	Power Gem	Joya de Luz	Base Hispana
+movimiento	Drain Punch	Puño Drenaje	Base Hispana
+movimiento	Vacuum Wave	Onda Vacío	Base Hispana
+movimiento	Focus Blast	Onda Certera	Base Hispana
 movimiento	Energy Ball	Energibola	Base Hispana
-movimiento	Brave Bird	Pájaro osado	Base Hispana
-movimiento	Earth Power	Tierra viva	Base Hispana
+movimiento	Brave Bird	Pájaro Osado	Base Hispana
+movimiento	Earth Power	Tierra Viva	Base Hispana
 movimiento	Switcheroo	Trapicheo	Base Hispana
 movimiento	Giga Impact	Gigaimpacto	Base Hispana
 movimiento	Nasty Plot	Maquinación	Base Hispana
-movimiento	Bullet Punch	Puño bala	Base Hispana
+movimiento	Bullet Punch	Puño Bala	Base Hispana
 movimiento	Avalanche	Alud	Base Hispana
-movimiento	Ice Shard	Canto helado	Base Hispana
-movimiento	Shadow Claw	Garra umbría	Base Hispana
-movimiento	Thunder Fang	Colmillo rayo	Base Hispana
-movimiento	Ice Fang	Colmillo hielo	Base Hispana
-movimiento	Fire Fang	Colmillo ígneo	Base Hispana
-movimiento	Shadow Sneak	Sombra vil	Base Hispana
-movimiento	Mud Bomb	Bomba fango	Base Hispana
+movimiento	Ice Shard	Canto Helado	Base Hispana
+movimiento	Shadow Claw	Garra Umbría	Base Hispana
+movimiento	Thunder Fang	Colmillo Rayo	Base Hispana
+movimiento	Ice Fang	Colmillo Hielo	Base Hispana
+movimiento	Fire Fang	Colmillo Ígneo	Base Hispana
+movimiento	Shadow Sneak	Sombra Vil	Base Hispana
+movimiento	Mud Bomb	Bomba Fango	Base Hispana
 movimiento	Psycho Cut	Psicocorte	Base Hispana
-movimiento	Zen Headbutt	Cabezazo zen	Base Hispana
-movimiento	Mirror Shot	Disparo espejo	Base Hispana
-movimiento	Flash Cannon	Foco resplandor	Base Hispana
+movimiento	Zen Headbutt	Cabezazo Zen	Base Hispana
+movimiento	Mirror Shot	Disparo Espejo	Base Hispana
+movimiento	Flash Cannon	Foco Resplandor	Base Hispana
 movimiento	Rock Climb	Treparrocas	Base Hispana
 movimiento	Defog	Despejar	Base Hispana
-movimiento	Trick Room	Espacio raro	Base Hispana
-movimiento	Draco Meteor	Cometa draco	Base Hispana
+movimiento	Trick Room	Espacio Raro	Base Hispana
+movimiento	Draco Meteor	Cometa Draco	Base Hispana
 movimiento	Discharge	Chispazo	Base Hispana
 movimiento	Lava Plume	Humareda	Base Hispana
 movimiento	Leaf Storm	Lluevehojas	Base Hispana
@@ -1327,239 +1327,239 @@ movimiento	Rock Wrecker	Romperrocas	Base Hispana
 movimiento	Cross Poison	Veneno X	Base Hispana
 movimiento	Gunk Shot	Lanzamugre	Base Hispana
 movimiento	Iron Head	Cabezahierro	Base Hispana
-movimiento	Magnet Bomb	Bomba imán	Base Hispana
-movimiento	Stone Edge	Roca afilada	Base Hispana
+movimiento	Magnet Bomb	Bomba Imán	Base Hispana
+movimiento	Stone Edge	Roca Afilada	Base Hispana
 movimiento	Captivate	Seducción	Base Hispana
-movimiento	Stealth Rock	Trampa rocas	Base Hispana
-movimiento	Grass Knot	Hierba lazo	Base Hispana
+movimiento	Stealth Rock	Trampa Rocas	Base Hispana
+movimiento	Grass Knot	Hierba Lazo	Base Hispana
 movimiento	Chatter	Cháchara	Base Hispana
 movimiento	Judgment	Sentencia	Base Hispana
 movimiento	Bug Bite	Picadura	Base Hispana
-movimiento	Charge Beam	Rayo carga	Base Hispana
+movimiento	Charge Beam	Rayo Carga	Base Hispana
 movimiento	Wood Hammer	Mazazo	Base Hispana
-movimiento	Aqua Jet	Acua jet	Base Hispana
-movimiento	Attack Order	Al ataque	Base Hispana
-movimiento	Defend Order	A defender	Base Hispana
+movimiento	Aqua Jet	Acua Jet	Base Hispana
+movimiento	Attack Order	Al Ataque	Base Hispana
+movimiento	Defend Order	A Defender	Base Hispana
 movimiento	Heal Order	Auxilio	Base Hispana
 movimiento	Head Smash	Testarazo	Base Hispana
-movimiento	Double Hit	Doble golpe	Base Hispana
+movimiento	Double Hit	Doble Golpe	Base Hispana
 movimiento	Roar of Time	Distorsión	Base Hispana
-movimiento	Spacial Rend	Corte vacío	Base Hispana
-movimiento	Lunar Dance	Danza lunar	Base Hispana
+movimiento	Spacial Rend	Corte Vacío	Base Hispana
+movimiento	Lunar Dance	Danza Lunar	Base Hispana
 movimiento	Crush Grip	Agarrón	Base Hispana
-movimiento	Magma Storm	Lluvia ígnea	Base Hispana
-movimiento	Dark Void	Brecha negra	Base Hispana
+movimiento	Magma Storm	Lluvia Ígnea	Base Hispana
+movimiento	Dark Void	Brecha Negra	Base Hispana
 movimiento	Seed Flare	Fogonazo	Base Hispana
-movimiento	Ominous Wind	Viento aciago	Base Hispana
-movimiento	Shadow Force	Golpe umbrío	Base Hispana
+movimiento	Ominous Wind	Viento Aciago	Base Hispana
+movimiento	Shadow Force	Golpe Umbrío	Base Hispana
 movimiento	Hone Claws	Afilagarras	Base Hispana
 movimiento	Wide Guard	Vastaguardia	Base Hispana
 movimiento	Guard Split	Isoguardia	Base Hispana
 movimiento	Power Split	Isofuerza	Base Hispana
-movimiento	Wonder Room	Zona extraña	Base Hispana
+movimiento	Wonder Room	Zona Extraña	Base Hispana
 movimiento	Psyshock	Psicocarga	Base Hispana
-movimiento	Venoshock	Carga tóxica	Base Hispana
+movimiento	Venoshock	Carga Tóxica	Base Hispana
 movimiento	Autotomize	Aligerar	Base Hispana
-movimiento	Rage Powder	Polvo ira	Base Hispana
+movimiento	Rage Powder	Polvo Ira	Base Hispana
 movimiento	Telekinesis	Telequinesis	Base Hispana
-movimiento	Magic Room	Zona mágica	Base Hispana
+movimiento	Magic Room	Zona Mágica	Base Hispana
 movimiento	Smack Down	Antiaéreo	Base Hispana
-movimiento	Storm Throw	Llave corsé	Base Hispana
+movimiento	Storm Throw	Llave Corsé	Base Hispana
 movimiento	Flame Burst	Pirotecnia	Base Hispana
-movimiento	Sludge Wave	Onda tóxica	Base Hispana
-movimiento	Quiver Dance	Danza aleteo	Base Hispana
-movimiento	Heavy Slam	Cuerpo pesado	Base Hispana
+movimiento	Sludge Wave	Onda Tóxica	Base Hispana
+movimiento	Quiver Dance	Danza Aleteo	Base Hispana
+movimiento	Heavy Slam	Cuerpo Pesado	Base Hispana
 movimiento	Synchronoise	Sincrorruido	Base Hispana
-movimiento	Electro Ball	Bola voltio	Base Hispana
+movimiento	Electro Ball	Bola Voltio	Base Hispana
 movimiento	Soak	Anegar	Base Hispana
 movimiento	Flame Charge	Nitrocarga	Base Hispana
 movimiento	Coil	Enrosque	Base Hispana
 movimiento	Low Sweep	Puntapié	Base Hispana
-movimiento	Acid Spray	Bomba ácida	Base Hispana
-movimiento	Foul Play	Juego sucio	Base Hispana
-movimiento	Simple Beam	Onda simple	Base Hispana
-movimiento	Entrainment	Danza amiga	Base Hispana
-movimiento	After You	Cede paso	Base Hispana
+movimiento	Acid Spray	Bomba Ácida	Base Hispana
+movimiento	Foul Play	Juego Sucio	Base Hispana
+movimiento	Simple Beam	Onda Simple	Base Hispana
+movimiento	Entrainment	Danza Amiga	Base Hispana
+movimiento	After You	Cede Paso	Base Hispana
 movimiento	Round	Canon	Base Hispana
-movimiento	Echoed Voice	Eco voz	Base Hispana
-movimiento	Chip Away	Guardia baja	Base Hispana
-movimiento	Clear Smog	Niebla clara	Base Hispana
-movimiento	Stored Power	Poder reserva	Base Hispana
+movimiento	Echoed Voice	Eco Voz	Base Hispana
+movimiento	Chip Away	Guardia Baja	Base Hispana
+movimiento	Clear Smog	Niebla Clara	Base Hispana
+movimiento	Stored Power	Poder Reserva	Base Hispana
 movimiento	Quick Guard	Anticipo	Base Hispana
-movimiento	Ally Switch	Cambio banda	Base Hispana
+movimiento	Ally Switch	Cambio Banda	Base Hispana
 movimiento	Scald	Escaldar	Base Hispana
 movimiento	Shell Smash	Rompecoraza	Base Hispana
-movimiento	Heal Pulse	Pulso cura	Base Hispana
+movimiento	Heal Pulse	Pulso Cura	Base Hispana
 movimiento	Hex	Infortunio	Base Hispana
-movimiento	Sky Drop	Caída libre	Base Hispana
+movimiento	Sky Drop	Caída Libre	Base Hispana
 movimiento	Shift Gear	Cambiomarcha	Base Hispana
-movimiento	Circle Throw	Llave giro	Base Hispana
+movimiento	Circle Throw	Llave Giro	Base Hispana
 movimiento	Incinerate	Calcinación	Base Hispana
-movimiento	Quash	Último lugar	Base Hispana
+movimiento	Quash	Último Lugar	Base Hispana
 movimiento	Acrobatics	Acróbata	Base Hispana
 movimiento	Reflect Type	Clonatipo	Base Hispana
 movimiento	Retaliate	Represalia	Base Hispana
 movimiento	Final Gambit	Sacrificio	Base Hispana
 movimiento	Bestow	Ofrenda	Base Hispana
 movimiento	Inferno	Infierno	Base Hispana
-movimiento	Water Pledge	Voto agua	Base Hispana
-movimiento	Fire Pledge	Voto fuego	Base Hispana
-movimiento	Grass Pledge	Voto planta	Base Hispana
+movimiento	Water Pledge	Voto Agua	Base Hispana
+movimiento	Fire Pledge	Voto Fuego	Base Hispana
+movimiento	Grass Pledge	Voto Planta	Base Hispana
 movimiento	Volt Switch	Voltiocambio	Base Hispana
 movimiento	Struggle Bug	Estoicismo	Base Hispana
 movimiento	Bulldoze	Terratemblor	Base Hispana
-movimiento	Frost Breath	Vaho gélido	Base Hispana
-movimiento	Dragon Tail	Cola dragón	Base Hispana
+movimiento	Frost Breath	Vaho Gélido	Base Hispana
+movimiento	Dragon Tail	Cola Dragón	Base Hispana
 movimiento	Work Up	Avivar	Base Hispana
 movimiento	Electroweb	Electrotela	Base Hispana
-movimiento	Wild Charge	Voltio cruel	Base Hispana
+movimiento	Wild Charge	Voltio Cruel	Base Hispana
 movimiento	Drill Run	Taladradora	Base Hispana
-movimiento	Dual Chop	Golpe bis	Base Hispana
+movimiento	Dual Chop	Golpe Bis	Base Hispana
 movimiento	Heart Stamp	Arrumaco	Base Hispana
-movimiento	Horn Leech	Asta drenaje	Base Hispana
-movimiento	Sacred Sword	Espada santa	Base Hispana
-movimiento	Razor Shell	Concha filo	Base Hispana
-movimiento	Heat Crash	Golpe calor	Base Hispana
-movimiento	Leaf Tornado	Ciclón hojas	Base Hispana
-movimiento	Steamroller	Rodillo púas	Base Hispana
-movimiento	Cotton Guard	Rizo algodón	Base Hispana
-movimiento	Night Daze	Pulso noche	Base Hispana
-movimiento	Psystrike	Onda mental	Base Hispana
+movimiento	Horn Leech	Asta Drenaje	Base Hispana
+movimiento	Sacred Sword	Espada Santa	Base Hispana
+movimiento	Razor Shell	Concha Filo	Base Hispana
+movimiento	Heat Crash	Golpe Calor	Base Hispana
+movimiento	Leaf Tornado	Ciclón Hojas	Base Hispana
+movimiento	Steamroller	Rodillo Púas	Base Hispana
+movimiento	Cotton Guard	Rizo Algodón	Base Hispana
+movimiento	Night Daze	Pulso Noche	Base Hispana
+movimiento	Psystrike	Onda Mental	Base Hispana
 movimiento	Tail Slap	Plumerazo	Base Hispana
 movimiento	Hurricane	Vendaval	Base Hispana
 movimiento	Head Charge	Ariete	Base Hispana
-movimiento	Gear Grind	Rueda doble	Base Hispana
-movimiento	Searing Shot	Bomba ígnea	Base Hispana
-movimiento	Techno Blast	Tecno shock	Base Hispana
-movimiento	Relic Song	Canto arcaico	Base Hispana
-movimiento	Secret Sword	Sable místico	Base Hispana
-movimiento	Glaciate	Mundo gélido	Base Hispana
-movimiento	Bolt Strike	Ataque fulgor	Base Hispana
-movimiento	Blue Flare	Llama azul	Base Hispana
-movimiento	Fiery Dance	Danza llama	Base Hispana
-movimiento	Freeze Shock	Rayo gélido	Base Hispana
-movimiento	Ice Burn	Llama gélida	Base Hispana
+movimiento	Gear Grind	Rueda Doble	Base Hispana
+movimiento	Searing Shot	Bomba Ígnea	Base Hispana
+movimiento	Techno Blast	Tecno Shock	Base Hispana
+movimiento	Relic Song	Canto Arcaico	Base Hispana
+movimiento	Secret Sword	Sable Místico	Base Hispana
+movimiento	Glaciate	Mundo Gélido	Base Hispana
+movimiento	Bolt Strike	Ataque Fulgor	Base Hispana
+movimiento	Blue Flare	Llama Azul	Base Hispana
+movimiento	Fiery Dance	Danza Llama	Base Hispana
+movimiento	Freeze Shock	Rayo Gélido	Base Hispana
+movimiento	Ice Burn	Llama Gélida	Base Hispana
 movimiento	Snarl	Alarido	Base Hispana
 movimiento	Icicle Crash	Chuzos	Base Hispana
-movimiento	V-create	V de fuego	Base Hispana
-movimiento	Fusion Flare	Llama fusión	Base Hispana
-movimiento	Fusion Bolt	Rayo fusión	Base Hispana
-movimiento	Flying Press	Plancha voladora	Base Hispana
-movimiento	Mat Block	Escudo tatami	Base Hispana
+movimiento	V-create	V de Fuego	Base Hispana
+movimiento	Fusion Flare	Llama Fusión	Base Hispana
+movimiento	Fusion Bolt	Rayo Fusión	Base Hispana
+movimiento	Flying Press	Plancha Voladora	Base Hispana
+movimiento	Mat Block	Escudo Tatami	Base Hispana
 movimiento	Belch	Eructo	Base Hispana
 movimiento	Rototiller	Fertilizante	Base Hispana
-movimiento	Sticky Web	Red viscosa	Base Hispana
-movimiento	Fell Stinger	Aguijón letal	Base Hispana
-movimiento	Phantom Force	Golpe fantasma	Base Hispana
+movimiento	Sticky Web	Red Viscosa	Base Hispana
+movimiento	Fell Stinger	Aguijón Letal	Base Hispana
+movimiento	Phantom Force	Golpe Fantasma	Base Hispana
 movimiento	Trick-or-Treat	Halloween	Base Hispana
-movimiento	Noble Roar	Rugido de guerra	Base Hispana
-movimiento	Ion Deluge	Cortina plasma	Base Hispana
-movimiento	Parabolic Charge	Carga parábola	Base Hispana
-movimiento	Forest's Curse	Condena silvana	Base Hispana
-movimiento	Petal Blizzard	Tormenta floral	Base Hispana
+movimiento	Noble Roar	Rugido de Guerra	Base Hispana
+movimiento	Ion Deluge	Cortina Plasma	Base Hispana
+movimiento	Parabolic Charge	Carga Parábola	Base Hispana
+movimiento	Forest's Curse	Condena Silvana	Base Hispana
+movimiento	Petal Blizzard	Tormenta Floral	Base Hispana
 movimiento	Freeze-Dry	Liofilización	Base Hispana
-movimiento	Disarming Voice	Voz cautiva	Base Hispana
-movimiento	Parting Shot	Última palabra	Base Hispana
+movimiento	Disarming Voice	Voz Cautiva	Base Hispana
+movimiento	Parting Shot	Última Palabra	Base Hispana
 movimiento	Topsy-Turvy	Reversión	Base Hispana
-movimiento	Draining Kiss	Beso drenaje	Base Hispana
-movimiento	Crafty Shield	Truco defensa	Base Hispana
-movimiento	Flower Shield	Defensa floral	Base Hispana
-movimiento	Grassy Terrain	Campo hierba	Base Hispana
-movimiento	Misty Terrain	Campo niebla	Base Hispana
+movimiento	Draining Kiss	Beso Drenaje	Base Hispana
+movimiento	Crafty Shield	Truco Defensa	Base Hispana
+movimiento	Flower Shield	Defensa Floral	Base Hispana
+movimiento	Grassy Terrain	Campo Hierba	Base Hispana
+movimiento	Misty Terrain	Campo Niebla	Base Hispana
 movimiento	Electrify	Electrificación	Base Hispana
 movimiento	Play Rough	Carantoña	Base Hispana
-movimiento	Fairy Wind	Viento feérico	Base Hispana
-movimiento	Moonblast	Fuerza lunar	Base Hispana
+movimiento	Fairy Wind	Viento Feérico	Base Hispana
+movimiento	Moonblast	Fuerza Lunar	Base Hispana
 movimiento	Boomburst	Estruendo	Base Hispana
-movimiento	Fairy Lock	Cerrojo feérico	Base Hispana
-movimiento	King's Shield	Escudo real	Base Hispana
+movimiento	Fairy Lock	Cerrojo Feérico	Base Hispana
+movimiento	King's Shield	Escudo Real	Base Hispana
 movimiento	Play Nice	Camaradería	Base Hispana
 movimiento	Confide	Confidencia	Base Hispana
 movimiento	Diamond Storm	Lluevediamantes	Base Hispana
-movimiento	Steam Eruption	Chorro vapor	Base Hispana
-movimiento	Hyperspace Hole	Paso dimensional	Base Hispana
-movimiento	Water Shuriken	Shuriken de agua	Base Hispana
-movimiento	Mystical Fire	Llama embrujada	Base Hispana
-movimiento	Spiky Shield	Barrera espinosa	Base Hispana
-movimiento	Aromatic Mist	Niebla aroma	Base Hispana
-movimiento	Eerie Impulse	Onda anómala	Base Hispana
-movimiento	Venom Drench	Trampa venenosa	Base Hispana
-movimiento	Powder	Polvo explosivo	Base Hispana
+movimiento	Steam Eruption	Chorro Vapor	Base Hispana
+movimiento	Hyperspace Hole	Paso Dimensional	Base Hispana
+movimiento	Water Shuriken	Shuriken de Agua	Base Hispana
+movimiento	Mystical Fire	Llama Embrujada	Base Hispana
+movimiento	Spiky Shield	Barrera Espinosa	Base Hispana
+movimiento	Aromatic Mist	Niebla Aroma	Base Hispana
+movimiento	Eerie Impulse	Onda Anómala	Base Hispana
+movimiento	Venom Drench	Trampa Venenosa	Base Hispana
+movimiento	Powder	Polvo Explosivo	Base Hispana
 movimiento	Geomancy	Geocontrol	Base Hispana
-movimiento	Magnetic Flux	Aura magnética	Base Hispana
-movimiento	Happy Hour	Paga extra	Base Hispana
-movimiento	Electric Terrain	Campo eléctrico	Base Hispana
-movimiento	Dazzling Gleam	Brillo mágico	Base Hispana
+movimiento	Magnetic Flux	Aura Magnética	Base Hispana
+movimiento	Happy Hour	Paga Extra	Base Hispana
+movimiento	Electric Terrain	Campo Eléctrico	Base Hispana
+movimiento	Dazzling Gleam	Brillo Mágico	Base Hispana
 movimiento	Celebrate	Celebración	Base Hispana
-movimiento	Hold Hands	Manos juntas	Base Hispana
-movimiento	Baby-Doll Eyes	Ojitos tiernos	Base Hispana
-movimiento	Nuzzle	Moflete estático	Base Hispana
+movimiento	Hold Hands	Manos Juntas	Base Hispana
+movimiento	Baby-Doll Eyes	Ojitos Tiernos	Base Hispana
+movimiento	Nuzzle	Moflete Estático	Base Hispana
 movimiento	Hold Back	Clemencia	Base Hispana
 movimiento	Infestation	Acoso	Base Hispana
-movimiento	Power-Up Punch	Puño incremento	Base Hispana
-movimiento	Oblivion Wing	Ala mortífera	Base Hispana
-movimiento	Thousand Arrows	Mil flechas	Base Hispana
-movimiento	Thousand Waves	Mil temblores	Base Hispana
-movimiento	Land's Wrath	Fuerza telúrica	Base Hispana
-movimiento	Light Of Ruin	Luz aniquiladora	Base Hispana
-movimiento	Origin Pulse	Pulso primigenio	Base Hispana
-movimiento	Precipice Blades	Filo del abismo	Base Hispana
-movimiento	Dragon Ascent	Ascenso draco	Base Hispana
-movimiento	Hyperspace Fury	Cerco dimensión	Base Hispana
+movimiento	Power-Up Punch	Puño Incremento	Base Hispana
+movimiento	Oblivion Wing	Ala Mortífera	Base Hispana
+movimiento	Thousand Arrows	Mil Flechas	Base Hispana
+movimiento	Thousand Waves	Mil Temblores	Base Hispana
+movimiento	Land's Wrath	Fuerza Telúrica	Base Hispana
+movimiento	Light Of Ruin	Luz Aniquiladora	Base Hispana
+movimiento	Origin Pulse	Pulso Primigenio	Base Hispana
+movimiento	Precipice Blades	Filo del Abismo	Base Hispana
+movimiento	Dragon Ascent	Ascenso Draco	Base Hispana
+movimiento	Hyperspace Fury	Cerco Dimensión	Base Hispana
 movimiento	Shore Up	Recogearena	Base Hispana
 movimiento	First Impression	Escaramuza	Base Hispana
 movimiento	Baneful Bunker	Búnker	Base Hispana
-movimiento	Spirit Shackle	Puntada sombría	Base Hispana
-movimiento	Darkest Lariat	Lariat oscuro	Base Hispana
-movimiento	Sparkling Aria	Aria burbuja	Base Hispana
-movimiento	Ice Hammer	Martillo hielo	Base Hispana
-movimiento	Floral Healing	Cura floral	Base Hispana
-movimiento	High Horsepower	Fuerza equina	Base Hispana
+movimiento	Spirit Shackle	Puntada Sombría	Base Hispana
+movimiento	Darkest Lariat	Lariat Oscuro	Base Hispana
+movimiento	Sparkling Aria	Aria Burbuja	Base Hispana
+movimiento	Ice Hammer	Martillo Hielo	Base Hispana
+movimiento	Floral Healing	Cura Floral	Base Hispana
+movimiento	High Horsepower	Fuerza Equina	Base Hispana
 movimiento	Strength Sap	Absorbefuerza	Base Hispana
-movimiento	Solar Blade	Cuchilla solar	Base Hispana
+movimiento	Solar Blade	Cuchilla Solar	Base Hispana
 movimiento	Leafage	Follaje	Base Hispana
 movimiento	Spotlight	Foco	Base Hispana
-movimiento	Toxic Thread	Hilo venenoso	Base Hispana
+movimiento	Toxic Thread	Hilo Venenoso	Base Hispana
 movimiento	Laser Focus	Aguzar	Base Hispana
-movimiento	Gear Up	Piñón auxiliar	Base Hispana
-movimiento	Throat Chop	Golpe mordaza	Base Hispana
-movimiento	Pollen Puff	Bola de polen	Base Hispana
+movimiento	Gear Up	Piñón Auxiliar	Base Hispana
+movimiento	Throat Chop	Golpe Mordaza	Base Hispana
+movimiento	Pollen Puff	Bola de Polen	Base Hispana
 movimiento	Anchor Shot	Anclaje	Base Hispana
-movimiento	Psychic Terrain	Campo psíquico	Base Hispana
+movimiento	Psychic Terrain	Campo Psíquico	Base Hispana
 movimiento	Lunge	Plancha	Base Hispana
-movimiento	Fire Lash	Látigo ígneo	Base Hispana
+movimiento	Fire Lash	Látigo Ígneo	Base Hispana
 movimiento	Power Trip	Chulería	Base Hispana
-movimiento	Burn Up	Llama final	Base Hispana
+movimiento	Burn Up	Llama Final	Base Hispana
 movimiento	Speed Swap	Cambiavelocidad	Base Hispana
-movimiento	Smart Strike	Cuerno certero	Base Hispana
+movimiento	Smart Strike	Cuerno Certero	Base Hispana
 movimiento	Purify	Purificación	Base Hispana
-movimiento	Revelation Dance	Danza despertar	Base Hispana
-movimiento	Core Enforcer	Núcleo castigo	Base Hispana
-movimiento	Trop Kick	Patada tropical	Base Hispana
+movimiento	Revelation Dance	Danza Despertar	Base Hispana
+movimiento	Core Enforcer	Núcleo Castigo	Base Hispana
+movimiento	Trop Kick	Patada Tropical	Base Hispana
 movimiento	Instruct	Mandato	Base Hispana
-movimiento	Beak Blast	Pico cañón	Base Hispana
-movimiento	Clanging Scales	Fragor escamas	Base Hispana
-movimiento	Dragon Hammer	Martillo dragón	Base Hispana
-movimiento	Brutal Swing	Giro vil	Base Hispana
-movimiento	Aurora Veil	Velo aurora	Base Hispana
-movimiento	Shell Trap	Coraza trampa	Base Hispana
-movimiento	Fleur Cannon	Cañón floral	Base Hispana
+movimiento	Beak Blast	Pico Cañón	Base Hispana
+movimiento	Clanging Scales	Fragor Escamas	Base Hispana
+movimiento	Dragon Hammer	Martillo Dragón	Base Hispana
+movimiento	Brutal Swing	Giro Vil	Base Hispana
+movimiento	Aurora Veil	Velo Aurora	Base Hispana
+movimiento	Shell Trap	Coraza Trampa	Base Hispana
+movimiento	Fleur Cannon	Cañón Floral	Base Hispana
 movimiento	Psychic Fangs	Psicocolmillo	Base Hispana
 movimiento	Stomping Tantrum	Pataleta	Base Hispana
-movimiento	Shadow Bone	Hueso sombrío	Base Hispana
-movimiento	Accelerock	Roca veloz	Base Hispana
+movimiento	Shadow Bone	Hueso Sombrío	Base Hispana
+movimiento	Accelerock	Roca Veloz	Base Hispana
 movimiento	Liquidation	Hidroariete	Base Hispana
-movimiento	Prismatic Laser	Láser prisma	Base Hispana
+movimiento	Prismatic Laser	Láser Prisma	Base Hispana
 movimiento	Spectral Thief	Robasombra	Base Hispana
 movimiento	Sunsteel Strike	Meteoimpacto	Base Hispana
-movimiento	Moongeist Beam	Rayo umbrío	Base Hispana
-movimiento	Tearful Look	Ojos llorosos	Base Hispana
+movimiento	Moongeist Beam	Rayo Umbrío	Base Hispana
+movimiento	Tearful Look	Ojos Llorosos	Base Hispana
 movimiento	Zing Zap	Electropunzada	Base Hispana
-movimiento	Nature's Madness	Furia natural	Base Hispana
+movimiento	Nature's Madness	Furia Natural	Base Hispana
 movimiento	Multi-Attack	Multiataque	Base Hispana
-movimiento	Mind Blown	Cabeza sorpresa	Base Hispana
-movimiento	Plasma Fists	Puños plasma	Base Hispana
-movimiento	Photon Geyser	Géiser fotónico	Base Hispana
+movimiento	Mind Blown	Cabeza Sorpresa	Base Hispana
+movimiento	Plasma Fists	Puños Plasma	Base Hispana
+movimiento	Photon Geyser	Géiser Fotónico	Base Hispana
 movimiento	Zippy Zap	Pikaturbo	Base Hispana
 movimiento	Splishy Splash	Salpikasurf	Base Hispana
 movimiento	Floaty Fall	Pikapicado	Base Hispana
@@ -1573,139 +1573,139 @@ movimiento	Sappy Seed	Leafitobomba	Base Hispana
 movimiento	Freezy Frost	Glaceoprisma	Base Hispana
 movimiento	Sparkly Swirl	Sylveotornado	Base Hispana
 movimiento	Veevee Volley	Eevimpacto	Base Hispana
-movimiento	Double Iron Bash	Ferropuño doble	Base Hispana
+movimiento	Double Iron Bash	Ferropuño Doble	Base Hispana
 movimiento	Dynamax Cannon	Cañón Dinamax	Base Hispana
-movimiento	Snipe Shot	Disparo certero	Base Hispana
-movimiento	Jaw Lock	Presa maxilar	Base Hispana
+movimiento	Snipe Shot	Disparo Certero	Base Hispana
+movimiento	Jaw Lock	Presa Maxilar	Base Hispana
 movimiento	Stuff Cheeks	Atiborrar	Base Hispana
-movimiento	No Retreat	Bastión final	Base Hispana
+movimiento	No Retreat	Bastión Final	Base Hispana
 movimiento	Tar Shot	Alquitranazo	Base Hispana
-movimiento	Magic Powder	Polvo mágico	Base Hispana
+movimiento	Magic Powder	Polvo Mágico	Base Hispana
 movimiento	Dragon Darts	Dracoflechas	Base Hispana
-movimiento	Teatime	Hora del té	Base Hispana
+movimiento	Teatime	Hora del Té	Base Hispana
 movimiento	Octolock	Octopresa	Base Hispana
 movimiento	Bolt Beak	Electropico	Base Hispana
 movimiento	Fishious Rend	Branquibocado	Base Hispana
-movimiento	Court Change	Cambio de cancha	Base Hispana
-movimiento	Clangorous Soul	Estruendo escama	Base Hispana
-movimiento	Body Press	Plancha corporal	Base Hispana
+movimiento	Court Change	Cambio de Cancha	Base Hispana
+movimiento	Clangorous Soul	Estruendo Escama	Base Hispana
+movimiento	Body Press	Plancha Corporal	Base Hispana
 movimiento	Decorate	Decoración	Base Hispana
-movimiento	Drum Beating	Batería asalto	Base Hispana
+movimiento	Drum Beating	Batería Asalto	Base Hispana
 movimiento	Snap Trap	Cepo	Base Hispana
-movimiento	Pyro Ball	Balón ígneo	Base Hispana
-movimiento	Behemoth Blade	Tajo supremo	Base Hispana
-movimiento	Behemoth Bash	Embate supremo	Base Hispana
-movimiento	Aura Wheel	Rueda aural	Base Hispana
+movimiento	Pyro Ball	Balón Ígneo	Base Hispana
+movimiento	Behemoth Blade	Tajo Supremo	Base Hispana
+movimiento	Behemoth Bash	Embate Supremo	Base Hispana
+movimiento	Aura Wheel	Rueda Aural	Base Hispana
 movimiento	Breaking Swipe	Vastoimpacto	Base Hispana
-movimiento	Branch Poke	Punzada rama	Base Hispana
+movimiento	Branch Poke	Punzada Rama	Base Hispana
 movimiento	Overdrive	Amplificador	Base Hispana
-movimiento	Apple Acid	Ácido málico	Base Hispana
+movimiento	Apple Acid	Ácido Málico	Base Hispana
 movimiento	Grav Apple	Fuerza G	Base Hispana
-movimiento	Spirit Break	Choque anímico	Base Hispana
+movimiento	Spirit Break	Choque Anímico	Base Hispana
 movimiento	Strange Steam	Cautivapor	Base Hispana
-movimiento	Life Dew	Gota vital	Base Hispana
+movimiento	Life Dew	Gota Vital	Base Hispana
 movimiento	Obstruct	Obstrucción	Base Hispana
 movimiento	False Surrender	Irreverencia	Base Hispana
-movimiento	Meteor Assault	Asalto estelar	Base Hispana
-movimiento	Eternabeam	Rayo infinito	Base Hispana
+movimiento	Meteor Assault	Asalto Estelar	Base Hispana
+movimiento	Eternabeam	Rayo Infinito	Base Hispana
 movimiento	Steel Beam	Metaláser	Base Hispana
-movimiento	Expanding Force	Vasta fuerza	Base Hispana
-movimiento	Steel Roller	Allanador férreo	Base Hispana
-movimiento	Scale Shot	Ráfaga escamas	Base Hispana
-movimiento	Meteor Beam	Rayo meteórico	Base Hispana
+movimiento	Expanding Force	Vasta Fuerza	Base Hispana
+movimiento	Steel Roller	Allanador Férreo	Base Hispana
+movimiento	Scale Shot	Ráfaga Escamas	Base Hispana
+movimiento	Meteor Beam	Rayo Meteórico	Base Hispana
 movimiento	Shell Side Arm	Moluscañón	Base Hispana
-movimiento	Misty Explosion	Bruma explosiva	Base Hispana
+movimiento	Misty Explosion	Bruma Explosiva	Base Hispana
 movimiento	Grassy Glide	Fitoimpulso	Base Hispana
-movimiento	Rising Voltage	Alto voltaje	Base Hispana
-movimiento	Terrain Pulse	Pulso campo	Base Hispana
-movimiento	Skitter Smack	Golpe rastrero	Base Hispana
-movimiento	Burning Jealousy	Envidia ardiente	Base Hispana
+movimiento	Rising Voltage	Alto Voltaje	Base Hispana
+movimiento	Terrain Pulse	Pulso Campo	Base Hispana
+movimiento	Skitter Smack	Golpe Rastrero	Base Hispana
+movimiento	Burning Jealousy	Envidia Ardiente	Base Hispana
 movimiento	Lash Out	Desahogo	Base Hispana
 movimiento	Poltergeist	Poltergeist	Base Hispana
-movimiento	Corrosive Gas	Gas corrosivo	Base Hispana
+movimiento	Corrosive Gas	Gas Corrosivo	Base Hispana
 movimiento	Coaching	Motivación	Base Hispana
 movimiento	Flip Turn	Viraje	Base Hispana
-movimiento	Triple Axel	Hacha triple	Base Hispana
-movimiento	Dual Wingbeat	Ala bis	Base Hispana
-movimiento	Scorching Sands	Arenas ardientes	Base Hispana
-movimiento	Jungle Healing	Cura selvática	Base Hispana
-movimiento	Wicked Blow	Golpe oscuro	Base Hispana
-movimiento	Surging Strikes	Azote torrencial	Base Hispana
+movimiento	Triple Axel	Hacha Triple	Base Hispana
+movimiento	Dual Wingbeat	Ala Bis	Base Hispana
+movimiento	Scorching Sands	Arenas Ardientes	Base Hispana
+movimiento	Jungle Healing	Cura Selvática	Base Hispana
+movimiento	Wicked Blow	Golpe Oscuro	Base Hispana
+movimiento	Surging Strikes	Azote Torrencial	Base Hispana
 movimiento	Thunder Cage	Electrojaula	Base Hispana
 movimiento	Dragon Energy	Dracoenergía	Base Hispana
-movimiento	Freezing Glare	Mirada heladora	Base Hispana
-movimiento	Fiery Wrath	Furia candente	Base Hispana
-movimiento	Thunderous Kick	Patada relámpago	Base Hispana
-movimiento	Glacial Lance	Lanza glacial	Base Hispana
-movimiento	Astral Barrage	Orbes espectro	Base Hispana
-movimiento	Eerie Spell	Conjuro funesto	Base Hispana
-movimiento	Dire Claw	Garra nociva	Base Hispana
-movimiento	Psyshield Bash	Asalto barrera	Base Hispana
+movimiento	Freezing Glare	Mirada Heladora	Base Hispana
+movimiento	Fiery Wrath	Furia Candente	Base Hispana
+movimiento	Thunderous Kick	Patada Relámpago	Base Hispana
+movimiento	Glacial Lance	Lanza Glacial	Base Hispana
+movimiento	Astral Barrage	Orbes Espectro	Base Hispana
+movimiento	Eerie Spell	Conjuro Funesto	Base Hispana
+movimiento	Dire Claw	Garra Nociva	Base Hispana
+movimiento	Psyshield Bash	Asalto Barrera	Base Hispana
 movimiento	Power Shift	Cambiapoder	Base Hispana
-movimiento	Stone Axe	Hachazo pétreo	Base Hispana
-movimiento	Springtide Storm	Ciclón primavera	Base Hispana
-movimiento	Mystical Power	Poder místico	Base Hispana
-movimiento	Raging Fury	Erupción de ira	Base Hispana
-movimiento	Wave Crash	Envite acuático	Base Hispana
+movimiento	Stone Axe	Hachazo Pétreo	Base Hispana
+movimiento	Springtide Storm	Ciclón Primavera	Base Hispana
+movimiento	Mystical Power	Poder Místico	Base Hispana
+movimiento	Raging Fury	Erupción de Ira	Base Hispana
+movimiento	Wave Crash	Envite Acuático	Base Hispana
 movimiento	Chloroblast	Clorofiláser	Base Hispana
-movimiento	Mountain Gale	Viento carámbano	Base Hispana
-movimiento	Victory Dance	Danza triunfal	Base Hispana
+movimiento	Mountain Gale	Viento Carámbano	Base Hispana
+movimiento	Victory Dance	Danza Triunfal	Base Hispana
 movimiento	Headlong Rush	Arremetida	Base Hispana
-movimiento	Barb Barrage	Mil púas tóxicas	Base Hispana
-movimiento	Esper Wing	Ala aural	Base Hispana
-movimiento	Bitter Malice	Rencor reprimido	Base Hispana
+movimiento	Barb Barrage	Mil Púas Tóxicas	Base Hispana
+movimiento	Esper Wing	Ala Aural	Base Hispana
+movimiento	Bitter Malice	Rencor Reprimido	Base Hispana
 movimiento	Shelter	Retracción	Base Hispana
-movimiento	Triple Arrows	Triple flecha	Base Hispana
-movimiento	Infernal Parade	Marcha espectral	Base Hispana
-movimiento	Ceaseless Edge	Tajo metralla	Base Hispana
-movimiento	Bleakwind Storm	Vendaval gélido	Base Hispana
+movimiento	Triple Arrows	Triple Flecha	Base Hispana
+movimiento	Infernal Parade	Marcha Espectral	Base Hispana
+movimiento	Ceaseless Edge	Tajo Metralla	Base Hispana
+movimiento	Bleakwind Storm	Vendaval Gélido	Base Hispana
 movimiento	Wildbolt Storm	Electormenta	Base Hispana
-movimiento	Sandsear Storm	Simún de arena	Base Hispana
-movimiento	Lunar Blessing	Plegaria lunar	Base Hispana
-movimiento	Take Heart	Bálsamo osado	Base Hispana
+movimiento	Sandsear Storm	Simún de Arena	Base Hispana
+movimiento	Lunar Blessing	Plegaria Lunar	Base Hispana
+movimiento	Take Heart	Bálsamo Osado	Base Hispana
 movimiento	Tera Blast	Teraexplosión	Base Hispana
 movimiento	Silk Trap	Telatrampa	Base Hispana
-movimiento	Axe Kick	Patada hacha	Base Hispana
-movimiento	Last Respects	Homenaje póstumo	Base Hispana
+movimiento	Axe Kick	Patada Hacha	Base Hispana
+movimiento	Last Respects	Homenaje Póstumo	Base Hispana
 movimiento	Lumina Crash	Fotocolisión	Base Hispana
-movimiento	Order Up	Oído cocina	Base Hispana
-movimiento	Jet Punch	Puño jet	Base Hispana
-movimiento	Spicy Extract	Extracto picante	Base Hispana
+movimiento	Order Up	Oído Cocina	Base Hispana
+movimiento	Jet Punch	Puño Jet	Base Hispana
+movimiento	Spicy Extract	Extracto Picante	Base Hispana
 movimiento	Spin Out	Quemarrueda	Base Hispana
 movimiento	Population Bomb	Proliferación	Base Hispana
-movimiento	Ice Spinner	Pirueta helada	Base Hispana
-movimiento	Glaive Rush	Asalto espadón	Base Hispana
-movimiento	Revival Blessing	Plegaria vital	Base Hispana
+movimiento	Ice Spinner	Pirueta Helada	Base Hispana
+movimiento	Glaive Rush	Asalto Espadón	Base Hispana
+movimiento	Revival Blessing	Plegaria Vital	Base Hispana
 movimiento	Salt Cure	Salazón	Base Hispana
-movimiento	Triple Dive	Triple inmersión	Base Hispana
-movimiento	Mortal Spin	Giro mortífero	Base Hispana
+movimiento	Triple Dive	Triple Inmersión	Base Hispana
+movimiento	Mortal Spin	Giro Mortífero	Base Hispana
 movimiento	Doodle	Decalcomanía	Base Hispana
 movimiento	Fillet Away	Deslome	Base Hispana
 movimiento	Kowtow Cleave	Genufendiente	Base Hispana
-movimiento	Flower Trick	Truco floral	Base Hispana
-movimiento	Torch Song	Canto ardiente	Base Hispana
-movimiento	Aqua Step	Danza acuática	Base Hispana
-movimiento	Raging Bull	Furia taurina	Base Hispana
-movimiento	Make It Rain	Fiebre dorada	Base Hispana
+movimiento	Flower Trick	Truco Floral	Base Hispana
+movimiento	Torch Song	Canto Ardiente	Base Hispana
+movimiento	Aqua Step	Danza Acuática	Base Hispana
+movimiento	Raging Bull	Furia Taurina	Base Hispana
+movimiento	Make It Rain	Fiebre Dorada	Base Hispana
 movimiento	Ruination	Calamidad	Base Hispana
 movimiento	Collision Course	Nitrochoque	Base Hispana
 movimiento	Electro Drift	Electroderrape	Base Hispana
 movimiento	Shed Tail	Autotomía	Base Hispana
-movimiento	Chilly Reception	Fría acogida	Base Hispana
-movimiento	Tidy Up	Limpieza general	Base Hispana
-movimiento	Snowscape	Paisaje nevado	Base Hispana
+movimiento	Chilly Reception	Fría Acogida	Base Hispana
+movimiento	Tidy Up	Limpieza General	Base Hispana
+movimiento	Snowscape	Paisaje Nevado	Base Hispana
 movimiento	Pounce	Brinco	Base Hispana
 movimiento	Trailblaze	Abrecaminos	Base Hispana
-movimiento	Chilling Water	Agua fría	Base Hispana
+movimiento	Chilling Water	Agua Fría	Base Hispana
 movimiento	Hyper Drill	Hipertaladro	Base Hispana
-movimiento	Twin Beam	Láser doble	Base Hispana
-movimiento	Rage Fist	Puño furia	Base Hispana
-movimiento	Armor Cannon	Cañón armadura	Base Hispana
-movimiento	Bitter Blade	Espada lamento	Base Hispana
+movimiento	Twin Beam	Láser Doble	Base Hispana
+movimiento	Rage Fist	Puño Furia	Base Hispana
+movimiento	Armor Cannon	Cañón Armadura	Base Hispana
+movimiento	Bitter Blade	Espada Lamento	Base Hispana
 movimiento	Double Shock	Electropalmas	Base Hispana
-movimiento	Gigaton Hammer	Martillo colosal	Base Hispana
+movimiento	Gigaton Hammer	Martillo Colosal	Base Hispana
 movimiento	Comeuppance	Resarcimiento	Base Hispana
-movimiento	Aqua Cutter	Tajo acuático	Base Hispana
+movimiento	Aqua Cutter	Tajo Acuático	Base Hispana
 movimiento	Blazing Torque	Pirochoque	Base Hispana
 movimiento	Wicked Torque	Ominochoque	Base Hispana
 movimiento	Noxious Torque	Ponzochoque	Base Hispana
@@ -1713,25 +1713,25 @@ movimiento	Combat Torque	Pugnachoque	Base Hispana
 movimiento	Magical Torque	Feerichoque	Base Hispana
 movimiento	Psyblade	Psicohojas	Base Hispana
 movimiento	Hydro Steam	Hidrovapor	Base Hispana
-movimiento	Blood Moon	Luna roja	Base Hispana
-movimiento	Matcha Gotcha	Cañón batidor	Base Hispana
-movimiento	Syrup Bomb	Bomba caramelo	Base Hispana
-movimiento	Ivy Cudgel	Garrote liana	Base Hispana
+movimiento	Blood Moon	Luna Roja	Base Hispana
+movimiento	Matcha Gotcha	Cañón Batidor	Base Hispana
+movimiento	Syrup Bomb	Bomba Caramelo	Base Hispana
+movimiento	Ivy Cudgel	Garrote Liana	Base Hispana
 movimiento	Electro Shot	Electrorrayo	Base Hispana
 movimiento	Tera Starstorm	Teraclúster	Base Hispana
-movimiento	Fickle Beam	Láser veleidoso	Base Hispana
-movimiento	Burning Bulwark	Llama protectora	Base Hispana
-movimiento	Thunderclap	Relámpago súbito	Base Hispana
-movimiento	Mighty Cleave	Filo potente	Base Hispana
-movimiento	Tachyon Cutter	Tajo taquión	Base Hispana
-movimiento	Hard Press	Prensa metálica	Base Hispana
-movimiento	Dragon Cheer	Bramido dragón	Base Hispana
-movimiento	Alluring Voice	Canto encantador	Base Hispana
-movimiento	Temper Flare	Cólera ardiente	Base Hispana
-movimiento	Supercell Slam	Plancha voltaica	Base Hispana
+movimiento	Fickle Beam	Láser Veleidoso	Base Hispana
+movimiento	Burning Bulwark	Llama Protectora	Base Hispana
+movimiento	Thunderclap	Relámpago Súbito	Base Hispana
+movimiento	Mighty Cleave	Filo Potente	Base Hispana
+movimiento	Tachyon Cutter	Tajo Taquión	Base Hispana
+movimiento	Hard Press	Prensa Metálica	Base Hispana
+movimiento	Dragon Cheer	Bramido Dragón	Base Hispana
+movimiento	Alluring Voice	Canto Encantador	Base Hispana
+movimiento	Temper Flare	Cólera Ardiente	Base Hispana
+movimiento	Supercell Slam	Plancha Voltaica	Base Hispana
 movimiento	Psychic Noise	Psicorruido	Base Hispana
-movimiento	Upper Hand	Palma rauda	Base Hispana
-movimiento	Malignant Chain	Cadena virulenta	Base Hispana
+movimiento	Upper Hand	Palma Rauda	Base Hispana
+movimiento	Malignant Chain	Cadena Virulenta	Base Hispana
 movimiento	Breakneck Blitz	Car. Arrollante	Base Hispana
 movimiento	All-Out Pummeling	Ráfaga Demo	Base Hispana
 movimiento	Supersonic Skystrike	Picado Sónico	Base Hispana
@@ -1801,12 +1801,12 @@ movimiento	G-Max Replenish	Gigarreciclaje	Base Hispana
 movimiento	G-Max Malodor	Gigapestilencia	Base Hispana
 movimiento	G-Max Meltdown	Gigafundido	Base Hispana
 movimiento	G-Max Drum Solo	Gigarredoble	Base Hispana
-movimiento	G-Max Fireball	Gigaesfera ígnea	Base Hispana
+movimiento	G-Max Fireball	Gigaesfera Ígnea	Base Hispana
 movimiento	G-Max Hydrosnipe	Gigadisparo	Base Hispana
 movimiento	G-Max Wind Rage	Gigahuracán	Base Hispana
 movimiento	G-Max Gravitas	Gigabóveda	Base Hispana
-movimiento	G-Max Stonesurge	Gigatrampa rocas	Base Hispana
-movimiento	G-Max Volcalith	Gigarroca ígnea	Base Hispana
+movimiento	G-Max Stonesurge	Gigatrampa Rocas	Base Hispana
+movimiento	G-Max Volcalith	Gigarroca Ígnea	Base Hispana
 movimiento	G-Max Tartness	Gigacorrosión	Base Hispana
 movimiento	G-Max Sweetness	Giganéctar	Base Hispana
 movimiento	G-Max Sandblast	Gigapolvareda	Base Hispana
@@ -1815,10 +1815,10 @@ movimiento	G-Max Centiferno	Gigacienfuegos	Base Hispana
 movimiento	G-Max Smite	Gigacastigo	Base Hispana
 movimiento	G-Max Snooze	Gigasopor	Base Hispana
 movimiento	G-Max Finale	Gigacolofón	Base Hispana
-movimiento	G-Max Steelsurge	Gigatrampa acero	Base Hispana
+movimiento	G-Max Steelsurge	Gigatrampa Acero	Base Hispana
 movimiento	G-Max Depletion	Gigadesgaste	Base Hispana
-movimiento	G-Max One Blow	Gigagolpe brusco	Base Hispana
-movimiento	G-Max Rapid Flow	Gigagolpe fluido	Base Hispana
+movimiento	G-Max One Blow	Gigagolpe Brusco	Base Hispana
+movimiento	G-Max Rapid Flow	Gigagolpe Fluido	Base Hispana
 objeto	Strange Ball	Extraña Ball	Base Hispana
 objeto	Poké Ball	Poké Ball	Base Hispana
 objeto	Great Ball	Super Ball	Base Hispana
@@ -1850,40 +1850,40 @@ objeto	Cherish Ball	Gloria Ball	Base Hispana
 objeto	Potion	Poción	Base Hispana
 objeto	Super Potion	Superpoción	Base Hispana
 objeto	Hyper Potion	Hiperpoción	Base Hispana
-objeto	Max Potion	Poción máxima	Base Hispana
-objeto	Full Restore	Restaurar todo	Base Hispana
+objeto	Max Potion	Poción Máxima	Base Hispana
+objeto	Full Restore	Restaurar Todo	Base Hispana
 objeto	Revive	Revivir	Base Hispana
-objeto	Max Revive	Revivir máximo	Base Hispana
-objeto	Fresh Water	Agua fresca	Base Hispana
+objeto	Max Revive	Revivir Máximo	Base Hispana
+objeto	Fresh Water	Agua Fresca	Base Hispana
 objeto	Soda Pop	Soda	Base Hispana
 objeto	Lemonade	Limonada	Base Hispana
 objeto	Moomoo Milk	Leche Moomoo	Base Hispana
-objeto	Energy Powder	Polvo energía	Base Hispana
-objeto	Energy Root	Raíz energía	Base Hispana
-objeto	Heal Powder	Polvo curación	Base Hispana
-objeto	Revival Herb	Hierba revivir	Base Hispana
+objeto	Energy Powder	Polvo Energía	Base Hispana
+objeto	Energy Root	Raíz Energía	Base Hispana
+objeto	Heal Powder	Polvo Curación	Base Hispana
+objeto	Revival Herb	Hierba Revivir	Base Hispana
 objeto	Antidote	Antídoto	Base Hispana
 objeto	Paralyze Heal	Antiparalizador	Base Hispana
 objeto	Burn Heal	Antiquemar	Base Hispana
 objeto	Ice Heal	Antihielo	Base Hispana
 objeto	Awakening	Despertar	Base Hispana
-objeto	Full Heal	Cura total	Base Hispana
+objeto	Full Heal	Cura Total	Base Hispana
 objeto	Ether	Éter	Base Hispana
-objeto	Max Ether	Éter máximo	Base Hispana
+objeto	Max Ether	Éter Máximo	Base Hispana
 objeto	Elixir	Elixir	Base Hispana
-objeto	Max Elixir	Elixir máximo	Base Hispana
-objeto	Berry Juice	Zumo de baya	Base Hispana
-objeto	Sacred Ash	Ceniza sagrada	Base Hispana
-objeto	Sweet Heart	Corazón dulce	Base Hispana
+objeto	Max Elixir	Elixir Máximo	Base Hispana
+objeto	Berry Juice	Zumo de Baya	Base Hispana
+objeto	Sacred Ash	Ceniza Sagrada	Base Hispana
+objeto	Sweet Heart	Corazón Dulce	Base Hispana
 objeto	Max Honey	Maxipanal	Base Hispana
 objeto	Pewter Crunchies	Rokikos	Base Hispana
-objeto	Rage Candy Bar	Caramelo furia	Base Hispana
-objeto	Lava Cookie	Galleta lava	Base Hispana
-objeto	Old Gateau	Barrita plus	Base Hispana
+objeto	Rage Candy Bar	Caramelo Furia	Base Hispana
+objeto	Lava Cookie	Galleta Lava	Base Hispana
+objeto	Old Gateau	Barrita Plus	Base Hispana
 objeto	Casteliacone	Porcehelado	Base Hispana
 objeto	Lumiose Galette	Crepe Luminalia	Base Hispana
 objeto	Shalour Sable	Galleta Yantra	Base Hispana
-objeto	Big Malasada	Malasada maxi	Base Hispana
+objeto	Big Malasada	Malasada Maxi	Base Hispana
 objeto	HP Up	Más PS	Base Hispana
 objeto	Protein	Proteína	Base Hispana
 objeto	Iron	Hierro	Base Hispana
@@ -1891,55 +1891,55 @@ objeto	Calcium	Calcio	Base Hispana
 objeto	Zinc	Zinc	Base Hispana
 objeto	Carbos	Carburante	Base Hispana
 objeto	PP Up	Más PP	Base Hispana
-objeto	PP Max	PP máximos	Base Hispana
-objeto	Health Feather	Pluma vigor	Base Hispana
-objeto	Muscle Feather	Pluma músculo	Base Hispana
-objeto	Resist Feather	Pluma aguante	Base Hispana
-objeto	Genius Feather	Pluma intelecto	Base Hispana
-objeto	Clever Feather	Pluma mente	Base Hispana
-objeto	Swift Feather	Pluma ímpetu	Base Hispana
-objeto	Ability Capsule	Cápsula habilidad	Base Hispana
-objeto	Ability Patch	Parche habilidad	Base Hispana
-objeto	Lonely Mint	Menta huraña	Base Hispana
-objeto	Adamant Mint	Menta firme	Base Hispana
-objeto	Naughty Mint	Menta pícara	Base Hispana
-objeto	Brave Mint	Menta audaz	Base Hispana
-objeto	Bold Mint	Menta osada	Base Hispana
-objeto	Impish Mint	Menta agitada	Base Hispana
-objeto	Lax Mint	Menta floja	Base Hispana
-objeto	Relaxed Mint	Menta relajada	Base Hispana
-objeto	Modest Mint	Menta modesta	Base Hispana
-objeto	Mild Mint	Menta afable	Base Hispana
-objeto	Rash Mint	Menta alocada	Base Hispana
-objeto	Quiet Mint	Menta mansa	Base Hispana
-objeto	Calm Mint	Menta serena	Base Hispana
-objeto	Gentle Mint	Menta amable	Base Hispana
-objeto	Careful Mint	Menta cauta	Base Hispana
-objeto	Sassy Mint	Menta grosera	Base Hispana
-objeto	Timid Mint	Menta miedosa	Base Hispana
-objeto	Hasty Mint	Menta activa	Base Hispana
-objeto	Jolly Mint	Menta alegre	Base Hispana
-objeto	Naive Mint	Menta ingenua	Base Hispana
-objeto	Serious Mint	Menta seria	Base Hispana
-objeto	Rare Candy	Caramelo raro	Base Hispana
-objeto	Exp. Candy XS	Caramelo exp. XS	Base Hispana
-objeto	Exp. Candy S	Caramelo exp. S	Base Hispana
-objeto	Exp. Candy M	Caramelo exp. M	Base Hispana
-objeto	Exp. Candy L	Caramelo exp. L	Base Hispana
-objeto	Exp. Candy XL	Caramelo exp. XL	Base Hispana
+objeto	PP Max	PP Máximos	Base Hispana
+objeto	Health Feather	Pluma Vigor	Base Hispana
+objeto	Muscle Feather	Pluma Músculo	Base Hispana
+objeto	Resist Feather	Pluma Aguante	Base Hispana
+objeto	Genius Feather	Pluma Intelecto	Base Hispana
+objeto	Clever Feather	Pluma Mente	Base Hispana
+objeto	Swift Feather	Pluma Ímpetu	Base Hispana
+objeto	Ability Capsule	Cápsula Habilidad	Base Hispana
+objeto	Ability Patch	Parche Habilidad	Base Hispana
+objeto	Lonely Mint	Menta Huraña	Base Hispana
+objeto	Adamant Mint	Menta Firme	Base Hispana
+objeto	Naughty Mint	Menta Pícara	Base Hispana
+objeto	Brave Mint	Menta Audaz	Base Hispana
+objeto	Bold Mint	Menta Osada	Base Hispana
+objeto	Impish Mint	Menta Agitada	Base Hispana
+objeto	Lax Mint	Menta Floja	Base Hispana
+objeto	Relaxed Mint	Menta Relajada	Base Hispana
+objeto	Modest Mint	Menta Modesta	Base Hispana
+objeto	Mild Mint	Menta Afable	Base Hispana
+objeto	Rash Mint	Menta Alocada	Base Hispana
+objeto	Quiet Mint	Menta Mansa	Base Hispana
+objeto	Calm Mint	Menta Serena	Base Hispana
+objeto	Gentle Mint	Menta Amable	Base Hispana
+objeto	Careful Mint	Menta Cauta	Base Hispana
+objeto	Sassy Mint	Menta Grosera	Base Hispana
+objeto	Timid Mint	Menta Miedosa	Base Hispana
+objeto	Hasty Mint	Menta Activa	Base Hispana
+objeto	Jolly Mint	Menta Alegre	Base Hispana
+objeto	Naive Mint	Menta Ingenua	Base Hispana
+objeto	Serious Mint	Menta Seria	Base Hispana
+objeto	Rare Candy	Caramelo Raro	Base Hispana
+objeto	Exp. Candy XS	Caramelo Exp. XS	Base Hispana
+objeto	Exp. Candy S	Caramelo Exp. S	Base Hispana
+objeto	Exp. Candy M	Caramelo Exp. M	Base Hispana
+objeto	Exp. Candy L	Caramelo Exp. L	Base Hispana
+objeto	Exp. Candy XL	Caramelo Exp. XL	Base Hispana
 objeto	Dynamax Candy	Caramelo Dynamax	Base Hispana
-objeto	Blue Flute	Flauta azul	Base Hispana
-objeto	Yellow Flute	Flauta amarilla	Base Hispana
-objeto	Red Flute	Flauta roja	Base Hispana
-objeto	Black Flute	Flauta negra	Base Hispana
-objeto	White Flute	Flauta blanca	Base Hispana
+objeto	Blue Flute	Flauta Azul	Base Hispana
+objeto	Yellow Flute	Flauta Amarilla	Base Hispana
+objeto	Red Flute	Flauta Roja	Base Hispana
+objeto	Black Flute	Flauta Negra	Base Hispana
+objeto	White Flute	Flauta Blanca	Base Hispana
 objeto	Repel	Repelente	Base Hispana
 objeto	Super Repel	Superrepelente	Base Hispana
-objeto	Max Repel	Repelente máximo	Base Hispana
+objeto	Max Repel	Repelente Máximo	Base Hispana
 objeto	Lure	Colonia	Base Hispana
 objeto	Super Lure	Supercolonia	Base Hispana
-objeto	Max Lure	Colonia máxima	Base Hispana
-objeto	Escape Rope	Cuerda huida	Base Hispana
+objeto	Max Lure	Colonia Máxima	Base Hispana
+objeto	Escape Rope	Cuerda Huida	Base Hispana
 objeto	X Attack	Ataque X	Base Hispana
 objeto	X Defense	Defensa X	Base Hispana
 objeto	X Sp. Atk	Ataque Especial X	Base Hispana
@@ -1947,170 +1947,170 @@ objeto	X Sp. Def	Defensa Especial X	Base Hispana
 objeto	X Speed	Velocidad X	Base Hispana
 objeto	X Accuracy	Precisión X	Base Hispana
 objeto	Dire Hit	Directo	Base Hispana
-objeto	Guard Spec.	Guardia especial	Base Hispana
-objeto	Poké Doll	Poké muñeco	Base Hispana
+objeto	Guard Spec.	Guardia Especial	Base Hispana
+objeto	Poké Doll	Poké Muñeco	Base Hispana
 objeto	Fluffy Tail	Cola Skitty	Base Hispana
 objeto	Poké Toy	Pokéseñuelo	Base Hispana
 objeto	Max Mushrooms	Maxiseta	Base Hispana
-objeto	Bottle Cap	Chapa plateada	Base Hispana
-objeto	Gold Bottle Cap	Chapa dorada	Base Hispana
+objeto	Bottle Cap	Chapa Plateada	Base Hispana
+objeto	Gold Bottle Cap	Chapa Dorada	Base Hispana
 objeto	Nugget	Pepita	Base Hispana
 objeto	Big Nugget	Maxipepita	Base Hispana
 objeto	Tiny Mushroom	Miniseta	Base Hispana
-objeto	Big Mushroom	Seta grande	Base Hispana
-objeto	Balm Mushroom	Seta aroma	Base Hispana
+objeto	Big Mushroom	Seta Grande	Base Hispana
+objeto	Balm Mushroom	Seta Aroma	Base Hispana
 objeto	Pearl	Perla	Base Hispana
-objeto	Big Pearl	Perla grande	Base Hispana
-objeto	Pearl String	Sarta de perlas	Base Hispana
-objeto	Stardust	Polvo estelar	Base Hispana
-objeto	Star Piece	Pieza estelar	Base Hispana
-objeto	Comet Shard	Fragmento cometa	Base Hispana
-objeto	Shoal Salt	Sal cardumen	Base Hispana
-objeto	Shoal Shell	Concha cardumen	Base Hispana
-objeto	Red Shard	Parte roja	Base Hispana
-objeto	Blue Shard	Parte azul	Base Hispana
-objeto	Yellow Shard	Parte amarilla	Base Hispana
-objeto	Green Shard	Parte verde	Base Hispana
-objeto	Heart Scale	Escama corazón	Base Hispana
+objeto	Big Pearl	Perla Grande	Base Hispana
+objeto	Pearl String	Sarta de Perlas	Base Hispana
+objeto	Stardust	Polvo Estelar	Base Hispana
+objeto	Star Piece	Pieza Estelar	Base Hispana
+objeto	Comet Shard	Fragmento Cometa	Base Hispana
+objeto	Shoal Salt	Sal Cardumen	Base Hispana
+objeto	Shoal Shell	Concha Cardumen	Base Hispana
+objeto	Red Shard	Parte Roja	Base Hispana
+objeto	Blue Shard	Parte Azul	Base Hispana
+objeto	Yellow Shard	Parte Amarilla	Base Hispana
+objeto	Green Shard	Parte Verde	Base Hispana
+objeto	Heart Scale	Escama Corazón	Base Hispana
 objeto	Honey	Miel	Base Hispana
-objeto	Rare Bone	Hueso raro	Base Hispana
-objeto	Odd Keystone	Piedra espíritu	Base Hispana
-objeto	Pretty Feather	Pluma bella	Base Hispana
-objeto	Relic Copper	Real de cobre	Base Hispana
-objeto	Relic Silver	Real de plata	Base Hispana
-objeto	Relic Gold	Real de oro	Base Hispana
-objeto	Relic Vase	Ánfora antigua	Base Hispana
-objeto	Relic Band	Brazal antiguo	Base Hispana
-objeto	Relic Statue	Efigie antigua	Base Hispana
-objeto	Relic Crown	Corona antigua	Base Hispana
-objeto	Strange Souvenir	Estatuilla rara	Base Hispana
-objeto	Helix Fossil	Fósil hélix	Base Hispana
-objeto	Dome Fossil	Fósil domo	Base Hispana
-objeto	Old Amber	Ámbar viejo	Base Hispana
-objeto	Root Fossil	Fósil raíz	Base Hispana
-objeto	Claw Fossil	Fósil garra	Base Hispana
-objeto	Armor Fossil	Fósil coraza	Base Hispana
-objeto	Skull Fossil	Fósil cráneo	Base Hispana
-objeto	Cover Fossil	Fósil tapa	Base Hispana
-objeto	Plume Fossil	Fósil pluma	Base Hispana
-objeto	Jaw Fossil	Fósil mandíbula	Base Hispana
-objeto	Sail Fossil	Fósil aleta	Base Hispana
+objeto	Rare Bone	Hueso Raro	Base Hispana
+objeto	Odd Keystone	Piedra Espíritu	Base Hispana
+objeto	Pretty Feather	Pluma Bella	Base Hispana
+objeto	Relic Copper	Real de Cobre	Base Hispana
+objeto	Relic Silver	Real de Plata	Base Hispana
+objeto	Relic Gold	Real de Oro	Base Hispana
+objeto	Relic Vase	Ánfora Antigua	Base Hispana
+objeto	Relic Band	Brazal Antiguo	Base Hispana
+objeto	Relic Statue	Efigie Antigua	Base Hispana
+objeto	Relic Crown	Corona Antigua	Base Hispana
+objeto	Strange Souvenir	Estatuilla Rara	Base Hispana
+objeto	Helix Fossil	Fósil Hélix	Base Hispana
+objeto	Dome Fossil	Fósil Domo	Base Hispana
+objeto	Old Amber	Ámbar Viejo	Base Hispana
+objeto	Root Fossil	Fósil Raíz	Base Hispana
+objeto	Claw Fossil	Fósil Garra	Base Hispana
+objeto	Armor Fossil	Fósil Coraza	Base Hispana
+objeto	Skull Fossil	Fósil Cráneo	Base Hispana
+objeto	Cover Fossil	Fósil Tapa	Base Hispana
+objeto	Plume Fossil	Fósil Pluma	Base Hispana
+objeto	Jaw Fossil	Fósil Mandíbula	Base Hispana
+objeto	Sail Fossil	Fósil Aleta	Base Hispana
 objeto	Fossilized Bird	Ornitofósil	Base Hispana
 objeto	Fossilized Fish	Ictiofósil	Base Hispana
 objeto	Fossilized Drake	Dracofósil	Base Hispana
 objeto	Fossilized Dino	Plesiofósil	Base Hispana
-objeto	Growth Mulch	Abono rápido	Base Hispana
-objeto	Damp Mulch	Abono lento	Base Hispana
-objeto	Stable Mulch	Abono fijador	Base Hispana
-objeto	Gooey Mulch	Abono brote	Base Hispana
-objeto	Rich Mulch	Abono fértil	Base Hispana
-objeto	Surprise Mulch	Abono sorpresa	Base Hispana
-objeto	Boost Mulch	Abono fructífero	Base Hispana
-objeto	Amaze Mulch	Abono insólito	Base Hispana
-objeto	Red Apricorn	Bonguri rojo	Base Hispana
-objeto	Blue Apricorn	Bonguri azul	Base Hispana
-objeto	Yellow Apricorn	Bonguri amarillo	Base Hispana
-objeto	Green Apricorn	Bonguri verde	Base Hispana
-objeto	Pink Apricorn	Bonguri rosa	Base Hispana
-objeto	White Apricorn	Bonguri blanco	Base Hispana
-objeto	Black Apricorn	Bonguri negro	Base Hispana
-objeto	Wishing Piece	Trozo deseo	Base Hispana
-objeto	Galarica Twig	Rama de galanuez	Base Hispana
+objeto	Growth Mulch	Abono Rápido	Base Hispana
+objeto	Damp Mulch	Abono Lento	Base Hispana
+objeto	Stable Mulch	Abono Fijador	Base Hispana
+objeto	Gooey Mulch	Abono Brote	Base Hispana
+objeto	Rich Mulch	Abono Fértil	Base Hispana
+objeto	Surprise Mulch	Abono Sorpresa	Base Hispana
+objeto	Boost Mulch	Abono Fructífero	Base Hispana
+objeto	Amaze Mulch	Abono Insólito	Base Hispana
+objeto	Red Apricorn	Bonguri Rojo	Base Hispana
+objeto	Blue Apricorn	Bonguri Azul	Base Hispana
+objeto	Yellow Apricorn	Bonguri Amarillo	Base Hispana
+objeto	Green Apricorn	Bonguri Verde	Base Hispana
+objeto	Pink Apricorn	Bonguri Rosa	Base Hispana
+objeto	White Apricorn	Bonguri Blanco	Base Hispana
+objeto	Black Apricorn	Bonguri Negro	Base Hispana
+objeto	Wishing Piece	Trozo Deseo	Base Hispana
+objeto	Galarica Twig	Rama de Galanuez	Base Hispana
 objeto	Armorite Ore	Duralium	Base Hispana
 objeto	Dynite Ore	Maxinium	Base Hispana
-objeto	Orange Mail	Carta naranja	Base Hispana
-objeto	Harbor Mail	Carta puerto	Base Hispana
-objeto	Glitter Mail	Carta brillante	Base Hispana
-objeto	Mech Mail	Carta imán	Base Hispana
-objeto	Wood Mail	Carta madera	Base Hispana
-objeto	Wave Mail	Carta ola	Base Hispana
-objeto	Bead Mail	Carta imagen	Base Hispana
-objeto	Shadow Mail	Carta sombra	Base Hispana
-objeto	Tropic Mail	Carta tropical	Base Hispana
-objeto	Dream Mail	Carta sueño	Base Hispana
-objeto	Fab Mail	Carta fabulosa	Base Hispana
-objeto	Retro Mail	Carta retro	Base Hispana
-objeto	Fire Stone	Piedra fuego	Base Hispana
-objeto	Water Stone	Piedra agua	Base Hispana
-objeto	Thunder Stone	Piedra trueno	Base Hispana
-objeto	Leaf Stone	Piedra hoja	Base Hispana
-objeto	Ice Stone	Piedra hielo	Base Hispana
-objeto	Sun Stone	Piedra solar	Base Hispana
-objeto	Moon Stone	Piedra lunar	Base Hispana
-objeto	Shiny Stone	Piedra día	Base Hispana
-objeto	Dusk Stone	Piedra noche	Base Hispana
-objeto	Dawn Stone	Piedra alba	Base Hispana
-objeto	Sweet Apple	Manzana dulce	Base Hispana
-objeto	Tart Apple	Manzana ácida	Base Hispana
-objeto	Cracked Pot	Tetera agrietada	Base Hispana
-objeto	Chipped Pot	Tetera rota	Base Hispana
-objeto	Galarica Cuff	Brazal galanuez	Base Hispana
-objeto	Galarica Wreath	Corona galanuez	Base Hispana
-objeto	Dragon Scale	Escama dragón	Base Hispana
+objeto	Orange Mail	Carta Naranja	Base Hispana
+objeto	Harbor Mail	Carta Puerto	Base Hispana
+objeto	Glitter Mail	Carta Brillante	Base Hispana
+objeto	Mech Mail	Carta Imán	Base Hispana
+objeto	Wood Mail	Carta Madera	Base Hispana
+objeto	Wave Mail	Carta Ola	Base Hispana
+objeto	Bead Mail	Carta Imagen	Base Hispana
+objeto	Shadow Mail	Carta Sombra	Base Hispana
+objeto	Tropic Mail	Carta Tropical	Base Hispana
+objeto	Dream Mail	Carta Sueño	Base Hispana
+objeto	Fab Mail	Carta Fabulosa	Base Hispana
+objeto	Retro Mail	Carta Retro	Base Hispana
+objeto	Fire Stone	Piedra Fuego	Base Hispana
+objeto	Water Stone	Piedra Agua	Base Hispana
+objeto	Thunder Stone	Piedra Trueno	Base Hispana
+objeto	Leaf Stone	Piedra Hoja	Base Hispana
+objeto	Ice Stone	Piedra Hielo	Base Hispana
+objeto	Sun Stone	Piedra Solar	Base Hispana
+objeto	Moon Stone	Piedra Lunar	Base Hispana
+objeto	Shiny Stone	Piedra Día	Base Hispana
+objeto	Dusk Stone	Piedra Noche	Base Hispana
+objeto	Dawn Stone	Piedra Alba	Base Hispana
+objeto	Sweet Apple	Manzana Dulce	Base Hispana
+objeto	Tart Apple	Manzana Ácida	Base Hispana
+objeto	Cracked Pot	Tetera Agrietada	Base Hispana
+objeto	Chipped Pot	Tetera Rota	Base Hispana
+objeto	Galarica Cuff	Brazal Galanuez	Base Hispana
+objeto	Galarica Wreath	Corona Galanuez	Base Hispana
+objeto	Dragon Scale	Escama Dragón	Base Hispana
 objeto	Upgrade	Mejora	Base Hispana
 objeto	Protector	Protector	Base Hispana
 objeto	Electirizer	Electrificador	Base Hispana
 objeto	Magmarizer	Magmatizador	Base Hispana
-objeto	Dubious Disc	Disco extraño	Base Hispana
-objeto	Reaper Cloth	Tela terrible	Base Hispana
-objeto	Prism Scale	Escama bella	Base Hispana
-objeto	Whipped Dream	Dulce de nata	Base Hispana
-objeto	Sachet	Saquito fragante	Base Hispana
-objeto	Oval Stone	Piedra oval	Base Hispana
-objeto	Strawberry Sweet	Confite fresa	Base Hispana
-objeto	Love Sweet	Confite corazón	Base Hispana
-objeto	Berry Sweet	Confite fruto	Base Hispana
-objeto	Clover Sweet	Confite trébol	Base Hispana
-objeto	Flower Sweet	Confite flor	Base Hispana
-objeto	Star Sweet	Confite estrella	Base Hispana
-objeto	Ribbon Sweet	Confite lazo	Base Hispana
-objeto	Everstone	Piedra eterna	Base Hispana
-objeto	Red Nectar	Néctar rojo	Base Hispana
-objeto	Yellow Nectar	Néctar amarillo	Base Hispana
-objeto	Pink Nectar	Néctar rosa	Base Hispana
-objeto	Purple Nectar	Néctar morado	Base Hispana
-objeto	Flame Plate	Tabla llama	Base Hispana
-objeto	Splash Plate	Tabla linfa	Base Hispana
-objeto	Zap Plate	Tabla trueno	Base Hispana
-objeto	Meadow Plate	Tabla pradal	Base Hispana
-objeto	Icicle Plate	Tabla helada	Base Hispana
-objeto	Fist Plate	Tabla fuerte	Base Hispana
-objeto	Toxic Plate	Tabla tóxica	Base Hispana
-objeto	Earth Plate	Tabla terrax	Base Hispana
-objeto	Sky Plate	Tabla cielo	Base Hispana
-objeto	Mind Plate	Tabla mental	Base Hispana
-objeto	Insect Plate	Tabla bicho	Base Hispana
-objeto	Stone Plate	Tabla pétrea	Base Hispana
-objeto	Spooky Plate	Tabla terror	Base Hispana
-objeto	Draco Plate	Tabla draco	Base Hispana
-objeto	Dread Plate	Tabla oscura	Base Hispana
-objeto	Iron Plate	Tabla acero	Base Hispana
-objeto	Pixie Plate	Tabla duende	Base Hispana
+objeto	Dubious Disc	Disco Extraño	Base Hispana
+objeto	Reaper Cloth	Tela Terrible	Base Hispana
+objeto	Prism Scale	Escama Bella	Base Hispana
+objeto	Whipped Dream	Dulce de Nata	Base Hispana
+objeto	Sachet	Saquito Fragante	Base Hispana
+objeto	Oval Stone	Piedra Oval	Base Hispana
+objeto	Strawberry Sweet	Confite Fresa	Base Hispana
+objeto	Love Sweet	Confite Corazón	Base Hispana
+objeto	Berry Sweet	Confite Fruto	Base Hispana
+objeto	Clover Sweet	Confite Trébol	Base Hispana
+objeto	Flower Sweet	Confite Flor	Base Hispana
+objeto	Star Sweet	Confite Estrella	Base Hispana
+objeto	Ribbon Sweet	Confite Lazo	Base Hispana
+objeto	Everstone	Piedra Eterna	Base Hispana
+objeto	Red Nectar	Néctar Rojo	Base Hispana
+objeto	Yellow Nectar	Néctar Amarillo	Base Hispana
+objeto	Pink Nectar	Néctar Rosa	Base Hispana
+objeto	Purple Nectar	Néctar Morado	Base Hispana
+objeto	Flame Plate	Tabla Llama	Base Hispana
+objeto	Splash Plate	Tabla Linfa	Base Hispana
+objeto	Zap Plate	Tabla Trueno	Base Hispana
+objeto	Meadow Plate	Tabla Pradal	Base Hispana
+objeto	Icicle Plate	Tabla Helada	Base Hispana
+objeto	Fist Plate	Tabla Fuerte	Base Hispana
+objeto	Toxic Plate	Tabla Tóxica	Base Hispana
+objeto	Earth Plate	Tabla Terrax	Base Hispana
+objeto	Sky Plate	Tabla Cielo	Base Hispana
+objeto	Mind Plate	Tabla Mental	Base Hispana
+objeto	Insect Plate	Tabla Bicho	Base Hispana
+objeto	Stone Plate	Tabla Pétrea	Base Hispana
+objeto	Spooky Plate	Tabla Terror	Base Hispana
+objeto	Draco Plate	Tabla Draco	Base Hispana
+objeto	Dread Plate	Tabla Oscura	Base Hispana
+objeto	Iron Plate	Tabla Acero	Base Hispana
+objeto	Pixie Plate	Tabla Duende	Base Hispana
 objeto	Douse Drive	HidroROM	Base Hispana
 objeto	Shock Drive	FulgoROM	Base Hispana
 objeto	Burn Drive	PiroROM	Base Hispana
 objeto	Chill Drive	CrioROM	Base Hispana
-objeto	Fire Memory	Disco fuego	Base Hispana
-objeto	Water Memory	Disco agua	Base Hispana
-objeto	Electric Memory	Disco eléctrico	Base Hispana
-objeto	Grass Memory	Disco planta	Base Hispana
-objeto	Ice Memory	Disco hielo	Base Hispana
-objeto	Fighting Memory	Disco lucha	Base Hispana
-objeto	Poison Memory	Disco veneno	Base Hispana
-objeto	Ground Memory	Disco tierra	Base Hispana
-objeto	Flying Memory	Disco volador	Base Hispana
-objeto	Psychic Memory	Disco psíquico	Base Hispana
-objeto	Bug Memory	Disco bicho	Base Hispana
-objeto	Rock Memory	Disco roca	Base Hispana
-objeto	Ghost Memory	Disco fantasma	Base Hispana
-objeto	Dragon Memory	Disco dragón	Base Hispana
-objeto	Dark Memory	Disco siniestro	Base Hispana
-objeto	Steel Memory	Disco acero	Base Hispana
-objeto	Fairy Memory	Disco hada	Base Hispana
-objeto	Rusted Sword	Espada oxidada	Base Hispana
-objeto	Rusted Shield	Escudo oxidado	Base Hispana
-objeto	Red Orb	Orbe rojo	Base Hispana
-objeto	Blue Orb	Orbe azul	Base Hispana
+objeto	Fire Memory	Disco Fuego	Base Hispana
+objeto	Water Memory	Disco Agua	Base Hispana
+objeto	Electric Memory	Disco Eléctrico	Base Hispana
+objeto	Grass Memory	Disco Planta	Base Hispana
+objeto	Ice Memory	Disco Hielo	Base Hispana
+objeto	Fighting Memory	Disco Lucha	Base Hispana
+objeto	Poison Memory	Disco Veneno	Base Hispana
+objeto	Ground Memory	Disco Tierra	Base Hispana
+objeto	Flying Memory	Disco Volador	Base Hispana
+objeto	Psychic Memory	Disco Psíquico	Base Hispana
+objeto	Bug Memory	Disco Bicho	Base Hispana
+objeto	Rock Memory	Disco Roca	Base Hispana
+objeto	Ghost Memory	Disco Fantasma	Base Hispana
+objeto	Dragon Memory	Disco Dragón	Base Hispana
+objeto	Dark Memory	Disco Siniestro	Base Hispana
+objeto	Steel Memory	Disco Acero	Base Hispana
+objeto	Fairy Memory	Disco Hada	Base Hispana
+objeto	Rusted Sword	Espada Oxidada	Base Hispana
+objeto	Rusted Shield	Escudo Oxidado	Base Hispana
+objeto	Red Orb	Orbe Rojo	Base Hispana
+objeto	Blue Orb	Orbe Azul	Base Hispana
 objeto	Venusaurite	Venusaurita	Base Hispana
 objeto	Charizardite X	Charizardita X	Base Hispana
 objeto	Charizardite Y	Charizardita Y	Base Hispana
@@ -2203,24 +2203,24 @@ objeto	Scovillainite	Scovillainite	Base Hispana
 objeto	Baxcalibrite	Baxcalibrite	Base Hispana
 objeto	Tatsugirinite	Tatsugirinite	Base Hispana
 objeto	Glimmoranite	Glimmoranite	Base Hispana
-objeto	Normal Gem	Gema normal	Base Hispana
-objeto	Fire Gem	Gema fuego	Base Hispana
-objeto	Water Gem	Gema agua	Base Hispana
-objeto	Electric Gem	Gema eléctrica	Base Hispana
-objeto	Grass Gem	Gema planta	Base Hispana
-objeto	Ice Gem	Gema hielo	Base Hispana
-objeto	Fighting Gem	Gema lucha	Base Hispana
-objeto	Poison Gem	Gema veneno	Base Hispana
-objeto	Ground Gem	Gema tierra	Base Hispana
-objeto	Flying Gem	Gema volador	Base Hispana
-objeto	Psychic Gem	Gema psíquica	Base Hispana
-objeto	Bug Gem	Gema bicho	Base Hispana
-objeto	Rock Gem	Gema roca	Base Hispana
-objeto	Ghost Gem	Gema fantasma	Base Hispana
-objeto	Dragon Gem	Gema dragón	Base Hispana
-objeto	Dark Gem	Gema siniestro	Base Hispana
-objeto	Steel Gem	Gema acero	Base Hispana
-objeto	Fairy Gem	Gema hada	Base Hispana
+objeto	Normal Gem	Gema Normal	Base Hispana
+objeto	Fire Gem	Gema Fuego	Base Hispana
+objeto	Water Gem	Gema Agua	Base Hispana
+objeto	Electric Gem	Gema Eléctrica	Base Hispana
+objeto	Grass Gem	Gema Planta	Base Hispana
+objeto	Ice Gem	Gema Hielo	Base Hispana
+objeto	Fighting Gem	Gema Lucha	Base Hispana
+objeto	Poison Gem	Gema Veneno	Base Hispana
+objeto	Ground Gem	Gema Tierra	Base Hispana
+objeto	Flying Gem	Gema Volador	Base Hispana
+objeto	Psychic Gem	Gema Psíquica	Base Hispana
+objeto	Bug Gem	Gema Bicho	Base Hispana
+objeto	Rock Gem	Gema Roca	Base Hispana
+objeto	Ghost Gem	Gema Fantasma	Base Hispana
+objeto	Dragon Gem	Gema Dragón	Base Hispana
+objeto	Dark Gem	Gema Siniestro	Base Hispana
+objeto	Steel Gem	Gema Acero	Base Hispana
+objeto	Fairy Gem	Gema Hada	Base Hispana
 objeto	Normalium Z	Normastal Z	Base Hispana
 objeto	Firium Z	Pirostal Z	Base Hispana
 objeto	Waterium Z	Hidrostal Z	Base Hispana
@@ -2256,128 +2256,128 @@ objeto	Marshadium Z	Marshastal Z	Base Hispana
 objeto	Aloraichium Z	Alo-Raistal Z	Base Hispana
 objeto	Pikashunium Z	Ash-Pikastal Z	Base Hispana
 objeto	Ultranecrozium Z	Ultranecrostal Z	Base Hispana
-objeto	Light Ball	Bola luminosa	Base Hispana
+objeto	Light Ball	Bola Luminosa	Base Hispana
 objeto	Leek	Puerro	Base Hispana
-objeto	Thick Club	Hueso grueso	Base Hispana
-objeto	Lucky Punch	Puño suerte	Base Hispana
-objeto	Metal Powder	Polvo metálico	Base Hispana
-objeto	Quick Powder	Polvo veloz	Base Hispana
-objeto	Deep Sea Scale	Escama marina	Base Hispana
-objeto	Deep Sea Tooth	Diente marino	Base Hispana
-objeto	Soul Dew	Rocío bondad	Base Hispana
+objeto	Thick Club	Hueso Grueso	Base Hispana
+objeto	Lucky Punch	Puño Suerte	Base Hispana
+objeto	Metal Powder	Polvo Metálico	Base Hispana
+objeto	Quick Powder	Polvo Veloz	Base Hispana
+objeto	Deep Sea Scale	Escama Marina	Base Hispana
+objeto	Deep Sea Tooth	Diente Marino	Base Hispana
+objeto	Soul Dew	Rocío Bondad	Base Hispana
 objeto	Adamant Orb	Diamansfera	Base Hispana
 objeto	Lustrous Orb	Lustresfera	Base Hispana
 objeto	Griseous Orb	Griseosfera	Base Hispana
-objeto	Sea Incense	Incienso marino	Base Hispana
-objeto	Lax Incense	Incienso suave	Base Hispana
-objeto	Odd Incense	Incienso raro	Base Hispana
-objeto	Rock Incense	Incienso roca	Base Hispana
-objeto	Full Incense	Incienso lento	Base Hispana
-objeto	Wave Incense	Incienso acua	Base Hispana
-objeto	Rose Incense	Incienso floral	Base Hispana
-objeto	Luck Incense	Incienso duplo	Base Hispana
-objeto	Pure Incense	Incienso puro	Base Hispana
-objeto	Red Scarf	Pañuelo rojo	Base Hispana
-objeto	Blue Scarf	Pañuelo azul	Base Hispana
-objeto	Pink Scarf	Pañuelo rosa	Base Hispana
-objeto	Green Scarf	Pañuelo verde	Base Hispana
-objeto	Yellow Scarf	Pañuelo amarillo	Base Hispana
-objeto	Macho Brace	Brazal firme	Base Hispana
-objeto	Power Weight	Pesa recia	Base Hispana
-objeto	Power Bracer	Brazal recio	Base Hispana
-objeto	Power Belt	Cinto recio	Base Hispana
-objeto	Power Lens	Lente recia	Base Hispana
-objeto	Power Band	Banda recia	Base Hispana
-objeto	Power Anklet	Franja recia	Base Hispana
-objeto	Silk Scarf	Pañuelo de seda	Base Hispana
+objeto	Sea Incense	Incienso Marino	Base Hispana
+objeto	Lax Incense	Incienso Suave	Base Hispana
+objeto	Odd Incense	Incienso Raro	Base Hispana
+objeto	Rock Incense	Incienso Roca	Base Hispana
+objeto	Full Incense	Incienso Lento	Base Hispana
+objeto	Wave Incense	Incienso Acua	Base Hispana
+objeto	Rose Incense	Incienso Floral	Base Hispana
+objeto	Luck Incense	Incienso Duplo	Base Hispana
+objeto	Pure Incense	Incienso Puro	Base Hispana
+objeto	Red Scarf	Pañuelo Rojo	Base Hispana
+objeto	Blue Scarf	Pañuelo Azul	Base Hispana
+objeto	Pink Scarf	Pañuelo Rosa	Base Hispana
+objeto	Green Scarf	Pañuelo Verde	Base Hispana
+objeto	Yellow Scarf	Pañuelo Amarillo	Base Hispana
+objeto	Macho Brace	Brazal Firme	Base Hispana
+objeto	Power Weight	Pesa Recia	Base Hispana
+objeto	Power Bracer	Brazal Recio	Base Hispana
+objeto	Power Belt	Cinto Recio	Base Hispana
+objeto	Power Lens	Lente Recia	Base Hispana
+objeto	Power Band	Banda Recia	Base Hispana
+objeto	Power Anklet	Franja Recia	Base Hispana
+objeto	Silk Scarf	Pañuelo de Seda	Base Hispana
 objeto	Charcoal	Carbón	Base Hispana
-objeto	Mystic Water	Agua mística	Base Hispana
+objeto	Mystic Water	Agua Mística	Base Hispana
 objeto	Magnet	Imán	Base Hispana
-objeto	Miracle Seed	Semilla milagro	Base Hispana
+objeto	Miracle Seed	Semilla Milagro	Base Hispana
 objeto	Never-Melt Ice	Antiderretir	Base Hispana
-objeto	Black Belt	Cinturón negro	Base Hispana
-objeto	Poison Barb	Flecha venenosa	Base Hispana
-objeto	Soft Sand	Arena fina	Base Hispana
-objeto	Sharp Beak	Pico afilado	Base Hispana
-objeto	Twisted Spoon	Cuchara torcida	Base Hispana
-objeto	Silver Powder	Polvo plata	Base Hispana
-objeto	Hard Stone	Piedra dura	Base Hispana
+objeto	Black Belt	Cinturón Negro	Base Hispana
+objeto	Poison Barb	Flecha Venenosa	Base Hispana
+objeto	Soft Sand	Arena Fina	Base Hispana
+objeto	Sharp Beak	Pico Afilado	Base Hispana
+objeto	Twisted Spoon	Cuchara Torcida	Base Hispana
+objeto	Silver Powder	Polvo Plata	Base Hispana
+objeto	Hard Stone	Piedra Dura	Base Hispana
 objeto	Spell Tag	Hechizo	Base Hispana
-objeto	Dragon Fang	Colmillo dragón	Base Hispana
-objeto	Black Glasses	Gafa oscura	Base Hispana
-objeto	Metal Coat	Revestimiento met.	Base Hispana
-objeto	Choice Band	Cinta elección	Base Hispana
-objeto	Choice Specs	Gafas elección	Base Hispana
-objeto	Choice Scarf	Bufanda elección	Base Hispana
+objeto	Dragon Fang	Colmillo Dragón	Base Hispana
+objeto	Black Glasses	Gafa Oscura	Base Hispana
+objeto	Metal Coat	Revestimiento Met.	Base Hispana
+objeto	Choice Band	Cinta Elección	Base Hispana
+objeto	Choice Specs	Gafas Elección	Base Hispana
+objeto	Choice Scarf	Bufanda Elección	Base Hispana
 objeto	Flame Orb	Llamasfera	Base Hispana
 objeto	Toxic Orb	Toxisfera	Base Hispana
-objeto	Damp Rock	Roca lluvia	Base Hispana
-objeto	Heat Rock	Roca calor	Base Hispana
-objeto	Smooth Rock	Roca suave	Base Hispana
-objeto	Icy Rock	Roca helada	Base Hispana
-objeto	Electric Seed	Semilla electro	Base Hispana
-objeto	Psychic Seed	Semilla psique	Base Hispana
-objeto	Misty Seed	Semilla bruma	Base Hispana
-objeto	Grassy Seed	Semilla hierba	Base Hispana
+objeto	Damp Rock	Roca Lluvia	Base Hispana
+objeto	Heat Rock	Roca Calor	Base Hispana
+objeto	Smooth Rock	Roca Suave	Base Hispana
+objeto	Icy Rock	Roca Helada	Base Hispana
+objeto	Electric Seed	Semilla Electro	Base Hispana
+objeto	Psychic Seed	Semilla Psique	Base Hispana
+objeto	Misty Seed	Semilla Bruma	Base Hispana
+objeto	Grassy Seed	Semilla Hierba	Base Hispana
 objeto	Absorb Bulb	Túberculo	Base Hispana
 objeto	Cell Battery	Pila	Base Hispana
-objeto	Luminous Moss	Musgo brillante	Base Hispana
-objeto	Snowball	Bola de nieve	Base Hispana
-objeto	Bright Powder	Polvo brillo	Base Hispana
-objeto	White Herb	Hierba blanca	Base Hispana
-objeto	Exp. Share	Repartir exp.	Base Hispana
-objeto	Quick Claw	Garra rápida	Base Hispana
-objeto	Soothe Bell	Cascabel alivio	Base Hispana
-objeto	Mental Herb	Hierba mental	Base Hispana
-objeto	King's Rock	Roca del rey	Base Hispana
-objeto	Amulet Coin	Moneda amuleto	Base Hispana
+objeto	Luminous Moss	Musgo Brillante	Base Hispana
+objeto	Snowball	Bola de Nieve	Base Hispana
+objeto	Bright Powder	Polvo Brillo	Base Hispana
+objeto	White Herb	Hierba Blanca	Base Hispana
+objeto	Exp. Share	Repartir Exp.	Base Hispana
+objeto	Quick Claw	Garra Rápida	Base Hispana
+objeto	Soothe Bell	Cascabel Alivio	Base Hispana
+objeto	Mental Herb	Hierba Mental	Base Hispana
+objeto	King's Rock	Roca del Rey	Base Hispana
+objeto	Amulet Coin	Moneda Amuleto	Base Hispana
 objeto	Cleanse Tag	Amuleto	Base Hispana
-objeto	Smoke Ball	Bola de humo	Base Hispana
-objeto	Focus Band	Cinta aguante	Base Hispana
-objeto	Lucky Egg	Huevo suerte	Base Hispana
+objeto	Smoke Ball	Bola de Humo	Base Hispana
+objeto	Focus Band	Cinta Aguante	Base Hispana
+objeto	Lucky Egg	Huevo Suerte	Base Hispana
 objeto	Scope Lens	Periscopio	Base Hispana
 objeto	Leftovers	Restos	Base Hispana
-objeto	Shell Bell	Cascabel concha	Base Hispana
+objeto	Shell Bell	Cascabel Concha	Base Hispana
 objeto	Wide Lens	Lupa	Base Hispana
-objeto	Muscle Band	Cinta fuerte	Base Hispana
-objeto	Wise Glasses	Gafas especiales	Base Hispana
-objeto	Expert Belt	Cinta experto	Base Hispana
+objeto	Muscle Band	Cinta Fuerte	Base Hispana
+objeto	Wise Glasses	Gafas Especiales	Base Hispana
+objeto	Expert Belt	Cinta Experto	Base Hispana
 objeto	Light Clay	Refleluz	Base Hispana
 objeto	Life Orb	Vidasfera	Base Hispana
-objeto	Power Herb	Hierba única	Base Hispana
-objeto	Focus Sash	Banda aguante	Base Hispana
+objeto	Power Herb	Hierba Única	Base Hispana
+objeto	Focus Sash	Banda Aguante	Base Hispana
 objeto	Zoom Lens	Telescopio	Base Hispana
 objeto	Metronome	Metrónomo	Base Hispana
-objeto	Iron Ball	Bola férrea	Base Hispana
-objeto	Lagging Tail	Cola plúmbea	Base Hispana
-objeto	Destiny Knot	Lazo destino	Base Hispana
-objeto	Black Sludge	Lodo negro	Base Hispana
-objeto	Grip Claw	Garra garfio	Base Hispana
+objeto	Iron Ball	Bola Férrea	Base Hispana
+objeto	Lagging Tail	Cola Plúmbea	Base Hispana
+objeto	Destiny Knot	Lazo Destino	Base Hispana
+objeto	Black Sludge	Lodo Negro	Base Hispana
+objeto	Grip Claw	Garra Garfio	Base Hispana
 objeto	Sticky Barb	Toxiestrella	Base Hispana
-objeto	Shed Shell	Muda concha	Base Hispana
-objeto	Big Root	Raíz grande	Base Hispana
-objeto	Razor Claw	Garra afilada	Base Hispana
-objeto	Razor Fang	Colmillo agudo	Base Hispana
-objeto	Eviolite	Mineral evolutivo	Base Hispana
-objeto	Float Stone	Piedra pómez	Base Hispana
-objeto	Rocky Helmet	Casco dentado	Base Hispana
-objeto	Air Balloon	Globo helio	Base Hispana
-objeto	Red Card	Tarjeta roja	Base Hispana
+objeto	Shed Shell	Muda Concha	Base Hispana
+objeto	Big Root	Raíz Grande	Base Hispana
+objeto	Razor Claw	Garra Afilada	Base Hispana
+objeto	Razor Fang	Colmillo Agudo	Base Hispana
+objeto	Eviolite	Mineral Evolutivo	Base Hispana
+objeto	Float Stone	Piedra Pómez	Base Hispana
+objeto	Rocky Helmet	Casco Dentado	Base Hispana
+objeto	Air Balloon	Globo Helio	Base Hispana
+objeto	Red Card	Tarjeta Roja	Base Hispana
 objeto	Ring Target	Blanco	Base Hispana
-objeto	Binding Band	Banda atadura	Base Hispana
-objeto	Eject Button	Botón escape	Base Hispana
-objeto	Weakness Policy	Seguro debilidad	Base Hispana
-objeto	Assault Vest	Chaleco asalto	Base Hispana
-objeto	Safety Goggles	Gafa protectora	Base Hispana
+objeto	Binding Band	Banda Atadura	Base Hispana
+objeto	Eject Button	Botón Escape	Base Hispana
+objeto	Weakness Policy	Seguro Debilidad	Base Hispana
+objeto	Assault Vest	Chaleco Asalto	Base Hispana
+objeto	Safety Goggles	Gafa Protectora	Base Hispana
 objeto	Adrenaline Orb	Nerviosfera	Base Hispana
 objeto	Terrain Extender	Cubresuelos	Base Hispana
 objeto	Protective Pads	Paracontacto	Base Hispana
-objeto	Throat Spray	Espray bucal	Base Hispana
-objeto	Eject Pack	Mochila escape	Base Hispana
-objeto	Heavy-Duty Boots	Botas gruesas	Base Hispana
-objeto	Blunder Policy	Seguro fallo	Base Hispana
-objeto	Room Service	Servicio raro	Base Hispana
-objeto	Utility Umbrella	Parasol multiuso	Base Hispana
+objeto	Throat Spray	Espray Bucal	Base Hispana
+objeto	Eject Pack	Mochila Escape	Base Hispana
+objeto	Heavy-Duty Boots	Botas Gruesas	Base Hispana
+objeto	Blunder Policy	Seguro Fallo	Base Hispana
+objeto	Room Service	Servicio Raro	Base Hispana
+objeto	Utility Umbrella	Parasol Multiuso	Base Hispana
 objeto	Cheri Berry	Baya Ziuela	Base Hispana
 objeto	Chesto Berry	Baya Atania	Base Hispana
 objeto	Pecha Berry	Baya Meloc	Base Hispana
@@ -2553,142 +2553,142 @@ objeto	HM05	MO05	Base Hispana
 objeto	HM06	MO06	Base Hispana
 objeto	HM07	MO07	Base Hispana
 objeto	HM08	MO08	Base Hispana
-objeto	Oval Charm	Amuleto oval	Base Hispana
-objeto	Shiny Charm	Amuleto iris	Base Hispana
-objeto	Catching Charm	Amuleto captura	Base Hispana
-objeto	Exp. Charm	Amuleto experiencia	Base Hispana
+objeto	Oval Charm	Amuleto Oval	Base Hispana
+objeto	Shiny Charm	Amuleto Iris	Base Hispana
+objeto	Catching Charm	Amuleto Captura	Base Hispana
+objeto	Exp. Charm	Amuleto Experiencia	Base Hispana
 objeto	Rotom Catalog	Catálogo Rotom	Base Hispana
 objeto	Gracidea	Gracídea	Base Hispana
-objeto	Reveal Glass	Espejo veraz	Base Hispana
+objeto	Reveal Glass	Espejo Veraz	Base Hispana
 objeto	DNA Splicers	Punta ADN	Base Hispana
 objeto	Zygarde Cube	Arca de Zygarde	Base Hispana
-objeto	Prison Bottle	Vasija castigo	Base Hispana
+objeto	Prison Bottle	Vasija Castigo	Base Hispana
 objeto	N-Solarizer	Necrosol	Base Hispana
 objeto	N-Lunarizer	Necroluna	Base Hispana
-objeto	Reins of Unity	Riendas unión	Base Hispana
+objeto	Reins of Unity	Riendas Unión	Base Hispana
 objeto	Mega Ring	Mega-aro	Base Hispana
 objeto	Z-Power Ring	Superpulsera Z	Base Hispana
 objeto	Dynamax Band	Maximuñequera	Base Hispana
 objeto	Bike	Bicicleta	Base Hispana
-objeto	Mach Bike	Bici carrera	Base Hispana
+objeto	Mach Bike	Bici Carrera	Base Hispana
 objeto	Acro Bike	Acro Bici	Base Hispana
-objeto	Old Rod	Caña vieja	Base Hispana
-objeto	Good Rod	Caña buena	Base Hispana
-objeto	Super Rod	Súper caña	Base Hispana
+objeto	Old Rod	Caña Vieja	Base Hispana
+objeto	Good Rod	Caña Buena	Base Hispana
+objeto	Super Rod	Súper Caña	Base Hispana
 objeto	Dowsing Machine	Zahorí	Base Hispana
 objeto	Town Map	Mapa	Base Hispana
 objeto	Vs. Seeker	Buscapelea	Base Hispana
 objeto	TM Case	Tubo MT-MO	Base Hispana
-objeto	Berry Pouch	Saco bayas	Base Hispana
+objeto	Berry Pouch	Saco Bayas	Base Hispana
 objeto	Box Link	Caja de Pokémon	Base Hispana
 objeto	Coin Case	Monedero	Base Hispana
-objeto	Powder Jar	Bote polvos	Base Hispana
+objeto	Powder Jar	Bote Polvos	Base Hispana
 objeto	Wailmer Pail	Wailmegadera	Base Hispana
 objeto	Poké Radar	Pokéradar	Base Hispana
 objeto	Case	Tubo Pokécubos	Base Hispana
-objeto	Soot Sack	Saco hollín	Base Hispana
+objeto	Soot Sack	Saco Hollín	Base Hispana
 objeto	Poké Flute	Pokéflauta	Base Hispana
 objeto	Fame Checker	Memorín	Base Hispana
 objeto	Teachy TV	Poké Tele	Base Hispana
-objeto	S.S. Ticket	Ticket del barco	Base Hispana
-objeto	Eon Ticket	Ticket eón	Base Hispana
+objeto	S.S. Ticket	Ticket del Barco	Base Hispana
+objeto	Eon Ticket	Ticket Eón	Base Hispana
 objeto	Mystic Ticket	Misti-ticket	Base Hispana
 objeto	Aurora Ticket	Ori-ticket	Base Hispana
-objeto	Old Sea Map	Mapa viejo	Base Hispana
+objeto	Old Sea Map	Mapa Viejo	Base Hispana
 objeto	Letter	Carta a Máximo	Base Hispana
 objeto	Devon Parts	Piezas Devon	Base Hispana
-objeto	Go-Goggles	Gafas aislantes	Base Hispana
+objeto	Go-Goggles	Gafas Aislantes	Base Hispana
 objeto	Devon Scope	Detector Devon	Base Hispana
-objeto	Basement Key	Llave del sótano	Base Hispana
+objeto	Basement Key	Llave del Sótano	Base Hispana
 objeto	Scanner	Escáner	Base Hispana
-objeto	Storage Key	Llave del almacén	Base Hispana
-objeto	Key to Room 1	Llave habitación 1	Base Hispana
-objeto	Key to Room 2	Llave habitación 2	Base Hispana
-objeto	Key to Room 4	Llave habitación 4	Base Hispana
-objeto	Key to Room 6	Llave habitación 6	Base Hispana
+objeto	Storage Key	Llave del Almacén	Base Hispana
+objeto	Key to Room 1	Llave Habitación 1	Base Hispana
+objeto	Key to Room 2	Llave Habitación 2	Base Hispana
+objeto	Key to Room 4	Llave Habitación 4	Base Hispana
+objeto	Key to Room 6	Llave Habitación 6	Base Hispana
 objeto	Meteorite	Meteorito	Base Hispana
 objeto	Magma Emblem	Signo Magma	Base Hispana
-objeto	Contest Pass	Pase de concurso	Base Hispana
+objeto	Contest Pass	Pase de Concurso	Base Hispana
 objeto	Parcel	Paquete	Base Hispana
-objeto	Secret Key	Llave secreta	Base Hispana
-objeto	Bike Voucher	Bono bici	Base Hispana
-objeto	Gold Teeth	Dentadura de oro	Base Hispana
-objeto	Card Key	Llave magnética	Base Hispana
-objeto	Lift Key	Llave del ascensor	Base Hispana
+objeto	Secret Key	Llave Secreta	Base Hispana
+objeto	Bike Voucher	Bono Bici	Base Hispana
+objeto	Gold Teeth	Dentadura de Oro	Base Hispana
+objeto	Card Key	Llave Magnética	Base Hispana
+objeto	Lift Key	Llave del Ascensor	Base Hispana
 objeto	Silph Scope	Visor Silph	Base Hispana
 objeto	Tri-Pass	Tri-ticket	Base Hispana
 objeto	Rainbow Pass	Iris-ticket	Base Hispana
 objeto	Tea	Té	Base Hispana
 objeto	Ruby	Rubí	Base Hispana
 objeto	Sapphire	Zafiro	Base Hispana
-objeto	Ability Shield	Cápsula habilidad	Base Hispana
-objeto	Clear Amulet	Amuleto puro	Base Hispana
-objeto	Punching Glove	Guante de boxeo	Base Hispana
-objeto	Covert Cloak	Capa furtiva	Base Hispana
-objeto	Loaded Dice	Dado trucado	Base Hispana
-objeto	Auspicious Armor	Armadura auspiciosa	Base Hispana
-objeto	Booster Energy	Energía pot.	Base Hispana
-objeto	Big Bamboo Shoot	Bambú grande	Base Hispana
+objeto	Ability Shield	Cápsula Habilidad	Base Hispana
+objeto	Clear Amulet	Amuleto Puro	Base Hispana
+objeto	Punching Glove	Guante de Boxeo	Base Hispana
+objeto	Covert Cloak	Capa Furtiva	Base Hispana
+objeto	Loaded Dice	Dado Trucado	Base Hispana
+objeto	Auspicious Armor	Armadura Auspiciosa	Base Hispana
+objeto	Booster Energy	Energía Pot.	Base Hispana
+objeto	Big Bamboo Shoot	Bambú Grande	Base Hispana
 objeto	Gimmighoul Coin	Moneda Gimmighoul	Base Hispana
-objeto	Leader's Crest	Distintivo de líder	Base Hispana
-objeto	Malicious Armor	Armadura maldita	Base Hispana
-objeto	Mirror Herb	Hierba copia	Base Hispana
-objeto	Scroll of Darkness	Manuscrito sombras	Base Hispana
-objeto	Scroll of Waters	Manuscrito aguas	Base Hispana
+objeto	Leader's Crest	Distintivo de Líder	Base Hispana
+objeto	Malicious Armor	Armadura Maldita	Base Hispana
+objeto	Mirror Herb	Hierba Copia	Base Hispana
+objeto	Scroll of Darkness	Manuscrito Sombras	Base Hispana
+objeto	Scroll of Waters	Manuscrito Aguas	Base Hispana
 objeto	Tera Orb	Orbe Teracristal	Base Hispana
-objeto	Tiny Bamboo Shoot	Bambú pequeño	Base Hispana
-objeto	Bug Tera Shard	Teralito bicho	Base Hispana
-objeto	Dark Tera Shard	Teralito siniestro	Base Hispana
-objeto	Dragon Tera Shard	Teralito dragón	Base Hispana
-objeto	Electric Tera Shard	Teralito eléctrico	Base Hispana
-objeto	Fairy Tera Shard	Teralito hada	Base Hispana
-objeto	Fighting Tera Shard	Teralito lucha	Base Hispana
-objeto	Fire Tera Shard	Teralito fuego	Base Hispana
-objeto	Flying Tera Shard	Teralito volador	Base Hispana
-objeto	Ghost Tera Shard	Teralito fantasma	Base Hispana
-objeto	Grass Tera Shard	Teralito planta	Base Hispana
-objeto	Ground Tera Shard	Teralito tierra	Base Hispana
-objeto	Ice Tera Shard	Teralito hielo	Base Hispana
-objeto	Normal Tera Shard	Teralito normal	Base Hispana
-objeto	Poison Tera Shard	Teralito veneno	Base Hispana
-objeto	Psychic Tera Shard	Teralito psíquico	Base Hispana
-objeto	Rock Tera Shard	Teralito roca	Base Hispana
-objeto	Steel Tera Shard	Teralito acero	Base Hispana
-objeto	Water Tera Shard	Teralito agua	Base Hispana
-objeto	Adamant Crystal	Gran diamansfera	Base Hispana
-objeto	Griseous Core	Gran griseosfera	Base Hispana
-objeto	Lustrous Globe	Gran lustresfera	Base Hispana
-objeto	Black Augurite	Mineral negro	Base Hispana
-objeto	Linking Cord	Cordón unión	Base Hispana
-objeto	Peat Block	Bloque de turba	Base Hispana
-objeto	Berserk Gene	Gen loco	Base Hispana
-objeto	Fairy Feather	Pluma feérica	Base Hispana
-objeto	Syrupy Apple	Manzana melosa	Base Hispana
-objeto	Unremarkable Teacup	Cuenco mediocre	Base Hispana
-objeto	Masterpiece Teacup	Cuenco exquisito	Base Hispana
-objeto	Cornerstone Mask	Máscara cimiento	Base Hispana
-objeto	Wellspring Mask	Máscara fuente	Base Hispana
-objeto	Hearthflame Mask	Máscara horno	Base Hispana
-objeto	Health Mochi	Mochi vigor	Base Hispana
-objeto	Muscle Mochi	Mochi músculo	Base Hispana
-objeto	Resist Mochi	Mochi aguante	Base Hispana
-objeto	Genius Mochi	Mochi intelecto	Base Hispana
-objeto	Clever Mochi	Mochi mente	Base Hispana
-objeto	Swift Mochi	Mochi ímpetu	Base Hispana
-objeto	Fresh-Start Mochi	Mochi reinicio	Base Hispana
-objeto	Glimmering Charm	Amuleto cristalino	Base Hispana
-objeto	Metal Alloy	Metal compuesto	Base Hispana
-objeto	Stellar Tera Shard	Teralito astral	Base Hispana
+objeto	Tiny Bamboo Shoot	Bambú Pequeño	Base Hispana
+objeto	Bug Tera Shard	Teralito Bicho	Base Hispana
+objeto	Dark Tera Shard	Teralito Siniestro	Base Hispana
+objeto	Dragon Tera Shard	Teralito Dragón	Base Hispana
+objeto	Electric Tera Shard	Teralito Eléctrico	Base Hispana
+objeto	Fairy Tera Shard	Teralito Hada	Base Hispana
+objeto	Fighting Tera Shard	Teralito Lucha	Base Hispana
+objeto	Fire Tera Shard	Teralito Fuego	Base Hispana
+objeto	Flying Tera Shard	Teralito Volador	Base Hispana
+objeto	Ghost Tera Shard	Teralito Fantasma	Base Hispana
+objeto	Grass Tera Shard	Teralito Planta	Base Hispana
+objeto	Ground Tera Shard	Teralito Tierra	Base Hispana
+objeto	Ice Tera Shard	Teralito Hielo	Base Hispana
+objeto	Normal Tera Shard	Teralito Normal	Base Hispana
+objeto	Poison Tera Shard	Teralito Veneno	Base Hispana
+objeto	Psychic Tera Shard	Teralito Psíquico	Base Hispana
+objeto	Rock Tera Shard	Teralito Roca	Base Hispana
+objeto	Steel Tera Shard	Teralito Acero	Base Hispana
+objeto	Water Tera Shard	Teralito Agua	Base Hispana
+objeto	Adamant Crystal	Gran Diamansfera	Base Hispana
+objeto	Griseous Core	Gran Griseosfera	Base Hispana
+objeto	Lustrous Globe	Gran Lustresfera	Base Hispana
+objeto	Black Augurite	Mineral Negro	Base Hispana
+objeto	Linking Cord	Cordón Unión	Base Hispana
+objeto	Peat Block	Bloque de Turba	Base Hispana
+objeto	Berserk Gene	Gen Loco	Base Hispana
+objeto	Fairy Feather	Pluma Feérica	Base Hispana
+objeto	Syrupy Apple	Manzana Melosa	Base Hispana
+objeto	Unremarkable Teacup	Cuenco Mediocre	Base Hispana
+objeto	Masterpiece Teacup	Cuenco Exquisito	Base Hispana
+objeto	Cornerstone Mask	Máscara Cimiento	Base Hispana
+objeto	Wellspring Mask	Máscara Fuente	Base Hispana
+objeto	Hearthflame Mask	Máscara Horno	Base Hispana
+objeto	Health Mochi	Mochi Vigor	Base Hispana
+objeto	Muscle Mochi	Mochi Músculo	Base Hispana
+objeto	Resist Mochi	Mochi Aguante	Base Hispana
+objeto	Genius Mochi	Mochi Intelecto	Base Hispana
+objeto	Clever Mochi	Mochi Mente	Base Hispana
+objeto	Swift Mochi	Mochi Ímpetu	Base Hispana
+objeto	Fresh-Start Mochi	Mochi Reinicio	Base Hispana
+objeto	Glimmering Charm	Amuleto Cristalino	Base Hispana
+objeto	Metal Alloy	Metal Compuesto	Base Hispana
+objeto	Stellar Tera Shard	Teralito Astral	Base Hispana
 objeto	Jubilife Muffin	Bizcocho Jubileo	Base Hispana
 objeto	Remedy	Remedio	Base Hispana
 objeto	Fine Remedy	Superremedio	Base Hispana
 objeto	Superb Remedy	Hiperremedio	Base Hispana
-objeto	Aux Evasion	Gragea evasiva	Base Hispana
-objeto	Aux Guard	Gragea defensiva	Base Hispana
-objeto	Aux Power	Gragea ofensiva	Base Hispana
-objeto	Aux Powerguard	Gragea multi	Base Hispana
-objeto	Choice Dumpling	Aperitivo elección	Base Hispana
-objeto	Swap Snack	Bocadito inversión	Base Hispana
+objeto	Aux Evasion	Gragea Evasiva	Base Hispana
+objeto	Aux Guard	Gragea Defensiva	Base Hispana
+objeto	Aux Power	Gragea Ofensiva	Base Hispana
+objeto	Aux Powerguard	Gragea Multi	Base Hispana
+objeto	Choice Dumpling	Aperitivo Elección	Base Hispana
+objeto	Swap Snack	Bocadito Inversión	Base Hispana
 objeto	Twice-Spiced Radish	Encurtidoble	Base Hispana
 objeto	Pokéshi Doll	Pokémuñeca	Base Hispana
 objeto	Squirtbottle	Regadera	WikiDex

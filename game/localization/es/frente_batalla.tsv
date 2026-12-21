@@ -1,0 +1,847 @@
+id	inglés	español
+src/battle_dome.c::sBattleDomePotentialTexts	The best candidate to be a champ!	¡El mejor candidato a campeón!
+src/battle_dome.c::sBattleDomePotentialTexts#2	A sure-finalist team.	Un equipo con la final asegurada.
+src/battle_dome.c::sBattleDomePotentialTexts#3	A likely top-three finisher.	Seguro que queda entre los tres primeros.
+src/battle_dome.c::sBattleDomePotentialTexts#4	A candidate to finish first.	Un candidato a acabar primero.
+src/battle_dome.c::sBattleDomePotentialTexts#5	A team with top-class potential.	Un equipo con un gran potencial.
+src/battle_dome.c::sBattleDomePotentialTexts#6	The dark horse team this tournament.	El equipo sorpresa de este torneo.
+src/battle_dome.c::sBattleDomePotentialTexts#7	A better-than-average team.	Un equipo mejor que la media.
+src/battle_dome.c::sBattleDomePotentialTexts#8	This tournament's average team.	El equipo medio de este torneo.
+src/battle_dome.c::sBattleDomePotentialTexts#9	A team with average potential.	Un equipo con potencial normal.
+src/battle_dome.c::sBattleDomePotentialTexts#10	A weaker-than-average team.	Un equipo algo peor que la media.
+src/battle_dome.c::sBattleDomePotentialTexts#11	A team looking for its first win.	Un equipo que busca su primera victoria.
+src/battle_dome.c::sBattleDomePotentialTexts#12	One win will make this team proud.	Una victoria será todo un orgullo.
+src/battle_dome.c::sBattleDomePotentialTexts#13	Overall, a weak team.	Un equipo débil en general.
+src/battle_dome.c::sBattleDomePotentialTexts#14	A team with very low potential.	Un equipo con muy poco potencial.
+src/battle_dome.c::sBattleDomePotentialTexts#15	A team unlikely to win the tournament.	Un equipo que no ganará el torneo.
+src/battle_dome.c::sBattleDomePotentialTexts#16	The team most unlikely to win.	El equipo con menos opciones.
+src/battle_dome.c::sBattleDomePotentialTexts#17	The perfect, invincible superstar!	¡La superestrella perfecta e invencible!
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_RISKY]	Willing to risk total disaster at times.	A veces se arriesga a un desastre total.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_STALL]	Skilled at enduring long battles.	Domina los combates largos.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_VARIED]	Varies tactics to suit the opponent.	Cambia de táctica según el rival.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_COMBO_HIGH]	Has a tough winning pattern.	Tiene una combinación ganadora dura.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_RARE_MOVES]	Occasionally uses a very rare move.	A veces usa un movimiento muy raro.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_RARE_MOVE]	Uses startling and disruptive moves.	Usa movimientos molestos y poco vistos.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_HP]	Constantly watches HP in battle.	Vigila siempre los PS en combate.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_STORE_POWER]	Good at storing then loosing power.	Sabe acumular energía y soltarla.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_ENFEEBLE_LOW]	Skilled at enfeebling foes.	Sabe debilitar a sus rivales.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_LUCK]	Prefers tactics that rely on luck.	Prefiere las tácticas de azar.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_REGAL]	Attacks with a regal atmosphere.	Ataca con aire majestuoso.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_LOW_PP]	Attacks with powerful, low-PP moves.	Usa ataques potentes con pocos PP.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_STATUS_ATK]	Skilled at enfeebling, then attacking.	Debilita al rival y luego ataca.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_ENDURE]	Battles while enduring all attacks.	Combate aguantando todos los ataques.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_STATUS]	Skilled at upsetting foes emotionally.	Sabe poner nerviosos a sus rivales.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_STRAIGHTFORWARD]	Uses strong and straightforward moves.	Usa movimientos fuertes y directos.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_AGGRESSIVE]	Aggressively uses strong moves.	Usa movimientos fuertes sin descanso.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_DEF]	Battles while cleverly dodging attacks.	Combate esquivando con astucia.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_ENFEEBLE_HIGH]	Skilled at using upsetting attacks.	Sabe usar ataques que desconciertan.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_POPULAR_POWER]	Uses many popular moves.	Usa muchos movimientos populares.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_COMBO_LOW]	Has moves for powerful combinations.	Tiene movimientos para grandes combos.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_ACCURATE]	Uses high-probability attacks.	Usa ataques que no suelen fallar.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_POWERFUL]	Aggressively uses spectacular moves.	Usa movimientos espectaculares.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_ATK_OVER_DEF]	Emphasizes offense over defense.	Prefiere el ataque a la defensa.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_DEF_OVER_ATK]	Emphasizes defense over offense.	Prefiere la defensa al ataque.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_POPULAR_STRONG]	Attacks quickly with strong moves.	Ataca rápido con movimientos fuertes.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_EFFECTS]	Often uses moves with added effects.	Usa movimientos con efectos secundarios.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_BALANCED]	Uses a well-balanced mix of moves.	Usa una mezcla equilibrada.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_UNUSED1]	This is sample message 1.	Mensaje de ejemplo 1.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_UNUSED2]	This is sample message 2.	Mensaje de ejemplo 2.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_UNUSED3]	This is sample message 3.	Mensaje de ejemplo 3.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_UNUSED4]	This is sample message 4.	Mensaje de ejemplo 4.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts	Emphasizes HP and ATTACK.	Da importancia a PS y ATAQUE.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#2	Emphasizes HP and DEFENSE.	Da importancia a PS y DEFENSA.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#3	Emphasizes HP and SPEED.	Da importancia a PS y VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#4	Emphasizes HP and SP. ATTACK.	Da importancia a PS y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#5	Emphasizes HP and SP. DEFENSE.	Da importancia a PS y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#6	Emphasizes ATTACK and DEFENSE.	Da importancia a ATAQUE y DEFENSA.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#7	Emphasizes ATTACK and SPEED.	Da importancia a ATAQUE y VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#8	Emphasizes ATTACK and SP. ATTACK.	Da importancia a ATAQUE y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#9	Emphasizes ATTACK and SP. DEFENSE.	Da importancia a ATAQUE y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#10	Emphasizes DEFENSE and SPEED.	Da importancia a DEFENSA y VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#11	Emphasizes DEFENSE and SP. ATTACK.	Da importancia a DEFENSA y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#12	Emphasizes DEFENSE and SP. DEFENSE.	Da importancia a DEFENSA y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#13	Emphasizes SPEED and SP. ATTACK.	Da importancia a VELOCIDAD y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#14	Emphasizes SPEED and SP. DEFENSE.	Da importancia a VELOCIDAD y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#15	Emphasizes SP. ATTACK and SP. DEFENSE.	Da importancia a AT. ESP. y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#16	Emphasizes HP.	Da importancia a PS.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#17	Emphasizes ATTACK.	Da importancia a ATAQUE.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#18	Emphasizes DEFENSE.	Da importancia a DEFENSA.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#19	Emphasizes SPEED.	Da importancia a VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#20	Emphasizes SP. ATTACK.	Da importancia a AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#21	Emphasizes SP. DEFENSE.	Da importancia a DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#22	Neglects HP and ATTACK.	Descuida PS y ATAQUE.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#23	Neglects HP and DEFENSE.	Descuida PS y DEFENSA.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#24	Neglects HP and SPEED.	Descuida PS y VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#25	Neglects HP and SP. ATTACK.	Descuida PS y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#26	Neglects HP and SP. DEFENSE.	Descuida PS y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#27	Neglects ATTACK and DEFENSE.	Descuida ATAQUE y DEFENSA.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#28	Neglects ATTACK and SPEED.	Descuida ATAQUE y VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#29	Neglects ATTACK and SP. ATTACK.	Descuida ATAQUE y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#30	Neglects ATTACK and SP. DEFENSE.	Descuida ATAQUE y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#31	Neglects DEFENSE and SPEED.	Descuida DEFENSA y VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#32	Neglects DEFENSE and SP. ATTACK.	Descuida DEFENSA y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#33	Neglects DEFENSE and SP. DEFENSE.	Descuida DEFENSA y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#34	Neglects SPEED and SP. ATTACK.	Descuida VELOCIDAD y AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#35	Neglects SPEED and SP. DEFENSE.	Descuida VELOCIDAD y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#36	Neglects SP. ATTACK and SP. DEFENSE.	Descuida AT. ESP. y DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#37	Neglects HP.	Descuida PS.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#38	Neglects ATTACK.	Descuida ATAQUE.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#39	Neglects DEFENSE.	Descuida DEFENSA.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#40	Neglects SPEED.	Descuida VELOCIDAD.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#41	Neglects SP. ATTACK.	Descuida AT. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts#42	Neglects SP. DEFENSE.	Descuida DEF. ESP.
+src/battle_dome.c::sBattleDomeOpponentStatsTexts[DOME_TEXT_WELL_BALANCED]	Raises POKéMON in a well-balanced way.	Cría a sus Pokémon con equilibrio.
+src/battle_dome.c::sBattleDomeMatchNumberTexts	Round 1, Match 1	Ronda 1, combate 1
+src/battle_dome.c::sBattleDomeMatchNumberTexts#2	Round 1, Match 2	Ronda 1, combate 2
+src/battle_dome.c::sBattleDomeMatchNumberTexts#3	Round 1, Match 3	Ronda 1, combate 3
+src/battle_dome.c::sBattleDomeMatchNumberTexts#4	Round 1, Match 4	Ronda 1, combate 4
+src/battle_dome.c::sBattleDomeMatchNumberTexts#5	Round 1, Match 5	Ronda 1, combate 5
+src/battle_dome.c::sBattleDomeMatchNumberTexts#6	Round 1, Match 6	Ronda 1, combate 6
+src/battle_dome.c::sBattleDomeMatchNumberTexts#7	Round 1, Match 7	Ronda 1, combate 7
+src/battle_dome.c::sBattleDomeMatchNumberTexts#8	Round 1, Match 8	Ronda 1, combate 8
+src/battle_dome.c::sBattleDomeMatchNumberTexts#9	Round 2, Match 1	Ronda 2, combate 1
+src/battle_dome.c::sBattleDomeMatchNumberTexts#10	Round 2, Match 2	Ronda 2, combate 2
+src/battle_dome.c::sBattleDomeMatchNumberTexts#11	Round 2, Match 3	Ronda 2, combate 3
+src/battle_dome.c::sBattleDomeMatchNumberTexts#12	Round 2, Match 4	Ronda 2, combate 4
+src/battle_dome.c::sBattleDomeMatchNumberTexts#13	Semifinal Match 1	Semifinal 1
+src/battle_dome.c::sBattleDomeMatchNumberTexts#14	Semifinal Match 2	Semifinal 2
+src/battle_dome.c::sBattleDomeMatchNumberTexts#15	Final Match	Final
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_NO_WINNER_YET]	Let the battle begin!	¡Que empiece el combate!
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_WON_USING_MOVE]	{STR_VAR_1} won using {STR_VAR_2}!	¡{STR_VAR_1} ganó con {STR_VAR_2}!
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_CHAMP_USING_MOVE]	{STR_VAR_1} became the champ!	¡{STR_VAR_1} se proclamó campeón!
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_WON_ON_FORFEIT]	{STR_VAR_1} won by default!	¡{STR_VAR_1} ganó por abandono!
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_CHAMP_ON_FORFEIT]	{STR_VAR_1} won outright by default!	¡{STR_VAR_1} es campeón por abandono!
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_WON_NO_MOVES]	{STR_VAR_1} won without using a move!	¡{STR_VAR_1} ganó sin usar movimientos!
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_CHAMP_NO_MOVES]	{STR_VAR_1} won outright with no moves!	¡{STR_VAR_1} es campeón sin atacar!
+src/data/battle_frontier/apprentice.h::gApprentices#2	ALANN	ALANN
+src/data/battle_frontier/apprentice.h::gApprentices#3	ALAIN	ALAIN
+src/data/battle_frontier/apprentice.h::gApprentices#4	ADELFO	ADELFO
+src/data/battle_frontier/apprentice.h::gApprentices#5	CLAUS	CLAUS
+src/data/battle_frontier/apprentice.h::gApprentices#6	TEO	TEO
+src/data/battle_frontier/apprentice.h::gApprentices#8	LIONEL	LIONEL
+src/data/battle_frontier/apprentice.h::gApprentices#9	LIONEL	LIONEL
+src/data/battle_frontier/apprentice.h::gApprentices#10	CAIO	CAIO
+src/data/battle_frontier/apprentice.h::gApprentices#11	LUDWIG	LUDWIG
+src/data/battle_frontier/apprentice.h::gApprentices#12	LEO	LEO
+src/data/battle_frontier/apprentice.h::gApprentices#14	SONNY	SONNY
+src/data/battle_frontier/apprentice.h::gApprentices#15	HERVE	HERVE
+src/data/battle_frontier/apprentice.h::gApprentices#16	FEDRO	FEDRO
+src/data/battle_frontier/apprentice.h::gApprentices#17	WENZEL	WENZEL
+src/data/battle_frontier/apprentice.h::gApprentices#18	SANTI	SANTI
+src/data/battle_frontier/apprentice.h::gApprentices#20	LAYLA	LAYLA
+src/data/battle_frontier/apprentice.h::gApprentices#21	LAYLA	LAYLA
+src/data/battle_frontier/apprentice.h::gApprentices#22	ASTRID	ASTRID
+src/data/battle_frontier/apprentice.h::gApprentices#23	SONJA	SONJA
+src/data/battle_frontier/apprentice.h::gApprentices#24	LOLA	LOLA
+src/data/battle_frontier/apprentice.h::gApprentices#26	MACY	MACY
+src/data/battle_frontier/apprentice.h::gApprentices#27	AMELIE	AMELIE
+src/data/battle_frontier/apprentice.h::gApprentices#28	CLEO	CLEO
+src/data/battle_frontier/apprentice.h::gApprentices#29	MARIA	MARIA
+src/data/battle_frontier/apprentice.h::gApprentices#30	ELISA	ELISA
+src/data/battle_frontier/apprentice.h::gApprentices#32	DONTE	DONTE
+src/data/battle_frontier/apprentice.h::gApprentices#33	BRAHIM	BRAHIM
+src/data/battle_frontier/apprentice.h::gApprentices#34	GLAUCO	GLAUCO
+src/data/battle_frontier/apprentice.h::gApprentices#35	JOSEF	JOSEF
+src/data/battle_frontier/apprentice.h::gApprentices#36	ROQUE	ROQUE
+src/data/battle_frontier/apprentice.h::gApprentices#38	AMIRA	AMIRA
+src/data/battle_frontier/apprentice.h::gApprentices#39	LAURE	LAURE
+src/data/battle_frontier/apprentice.h::gApprentices#40	DAFNE	DAFNE
+src/data/battle_frontier/apprentice.h::gApprentices#41	AMELIE	AMELIE
+src/data/battle_frontier/apprentice.h::gApprentices#42	LARA	LARA
+src/data/battle_frontier/apprentice.h::gApprentices#44	KALI	KALI
+src/data/battle_frontier/apprentice.h::gApprentices#45	JODIE	JODIE
+src/data/battle_frontier/apprentice.h::gApprentices#46	ILENIA	ILENIA
+src/data/battle_frontier/apprentice.h::gApprentices#47	KARO	KARO
+src/data/battle_frontier/apprentice.h::gApprentices#48	ELSA	ELSA
+src/data/battle_frontier/apprentice.h::gApprentices#50	ANNIE	ANNIE
+src/data/battle_frontier/apprentice.h::gApprentices#51	ANNIE	ANNIE
+src/data/battle_frontier/apprentice.h::gApprentices#52	IMELDA	IMELDA
+src/data/battle_frontier/apprentice.h::gApprentices#53	INES	INES
+src/data/battle_frontier/apprentice.h::gApprentices#54	ROSA	ROSA
+src/data/battle_frontier/apprentice.h::gApprentices#56	DILLEN	DILLEN
+src/data/battle_frontier/apprentice.h::gApprentices#57	RENE	RENE
+src/data/battle_frontier/apprentice.h::gApprentices#58	INDRO	INDRO
+src/data/battle_frontier/apprentice.h::gApprentices#59	DETLEF	DETLEF
+src/data/battle_frontier/apprentice.h::gApprentices#60	PEDRO	PEDRO
+src/data/battle_frontier/apprentice.h::gApprentices#62	DALLAS	DALLAS
+src/data/battle_frontier/apprentice.h::gApprentices#64	LEARCO	LEARCO
+src/data/battle_frontier/apprentice.h::gApprentices#65	ANSGAR	ANSGAR
+src/data/battle_frontier/apprentice.h::gApprentices#66	MANOLO	MANOLO
+src/data/battle_frontier/apprentice.h::gApprentices#68	FRANK	FRANK
+src/data/battle_frontier/apprentice.h::gApprentices#69	FRANK	FRANK
+src/data/battle_frontier/apprentice.h::gApprentices#70	OLINDO	OLINDO
+src/data/battle_frontier/apprentice.h::gApprentices#71	FRANK	FRANK
+src/data/battle_frontier/apprentice.h::gApprentices#72	MAURO	MAURO
+src/data/battle_frontier/apprentice.h::gApprentices#74	LAMONT	LAMONT
+src/data/battle_frontier/apprentice.h::gApprentices#75	XAV	XAV
+src/data/battle_frontier/apprentice.h::gApprentices#76	ORFEO	ORFEO
+src/data/battle_frontier/apprentice.h::gApprentices#77	JÜRGEN	JÜRGEN
+src/data/battle_frontier/apprentice.h::gApprentices#78	JORGE	JORGE
+src/data/battle_frontier/apprentice.h::gApprentices#80	TYRESE	TYRESE
+src/data/battle_frontier/apprentice.h::gApprentices#81	ANDY	ANDY
+src/data/battle_frontier/apprentice.h::gApprentices#82	PARIDE	PARIDE
+src/data/battle_frontier/apprentice.h::gApprentices#83	DAVID	DAVID
+src/data/battle_frontier/apprentice.h::gApprentices#84	CHICHO	CHICHO
+src/data/battle_frontier/apprentice.h::gApprentices#86	DANTE	DANTE
+src/data/battle_frontier/apprentice.h::gApprentices#87	DANTE	DANTE
+src/data/battle_frontier/apprentice.h::gApprentices#88	RAOUL	RAOUL
+src/data/battle_frontier/apprentice.h::gApprentices#89	LOTHAR	LOTHAR
+src/data/battle_frontier/apprentice.h::gApprentices#90	PABLO	PABLO
+src/data/battle_frontier/apprentice.h::gApprentices#92	ARTURO	ARTURO
+src/data/battle_frontier/apprentice.h::gApprentices#93	ARTURO	ARTURO
+src/data/battle_frontier/apprentice.h::gApprentices#94	ROMOLO	ROMOLO
+src/data/battle_frontier/apprentice.h::gApprentices#95	BRIAN	BRIAN
+src/data/battle_frontier/apprentice.h::gApprentices#96	ARTURO	ARTURO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRADY].trainerName	BRADY	BRADI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CONNER].trainerName	CONNER	ARIEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRADLEY].trainerName	BRADLEY	BRADIL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CYBIL].trainerName	CYBIL	CELINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RODETTE].trainerName	RODETTE	ROSANA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PEGGY].trainerName	PEGGY	PILI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KEITH].trainerName	KEITH	IMANOL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GRAYSON].trainerName	GRAYSON	GRUSO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GLENN].trainerName	GLENN	LADIS
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LILIANA].trainerName	LILIANA	LILIANA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ELISE].trainerName	ELISE	ELISE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ZOEY].trainerName	ZOEY	ZOIRA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MANUEL].trainerName	MANUEL	MANEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RUSS].trainerName	RUSS	RUCHIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DUSTIN].trainerName	DUSTIN	DIDI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TINA].trainerName	TINA	TERE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GILLIAN1].trainerName	GILLIAN	GALENIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ZOE].trainerName	ZOE	ZOE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CHEN].trainerName	CHEN	CHEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AL].trainerName	AL	ACHI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MITCH].trainerName	MITCH	MELCHOR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ANNE].trainerName	ANNE	AMPARO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALIZE].trainerName	ALIZE	FLOR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LAUREN].trainerName	LAUREN	LUCERO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KIPP].trainerName	KIPP	MANOLO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JASON].trainerName	JASON	JAIRO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JOHN].trainerName	JOHN	JULI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ANN].trainerName	ANN	ADA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EILEEN].trainerName	EILEEN	ELADIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CARLIE].trainerName	CARLIE	CARLE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GORDON].trainerName	GORDON	GIL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AYDEN].trainerName	AYDEN	DADEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MARCO].trainerName	MARCO	MARUO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CIERRA].trainerName	CIERRA	CERIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MARCY].trainerName	MARCY	MARCELA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KATHY].trainerName	KATHY	CORA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PEYTON].trainerName	PEYTON	SOREL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JULIAN].trainerName	JULIAN	JACINTO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_QUINN].trainerName	QUINN	OCTAVIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HAYLEE].trainerName	HAYLEE	QUINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AMANDA].trainerName	AMANDA	DALIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_STACY].trainerName	STACY	NARCISA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RAFAEL].trainerName	RAFAEL	FAEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_OLIVER].trainerName	OLIVER	ISMAEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PAYTON].trainerName	PAYTON	SEREO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PAMELA].trainerName	PAMELA	PAMELA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ELIZA].trainerName	ELIZA	ELVIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MARISA].trainerName	MARISA	MARUCHI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LEWIS].trainerName	LEWIS	LAUREN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_YOSHI].trainerName	YOSHI	YOSHI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DESTIN].trainerName	DESTIN	DIEGO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KEON].trainerName	KEON	KEON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_STUART].trainerName	STUART	KIAN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_NESTOR].trainerName	NESTOR	KIUN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DERRICK].trainerName	DERRICK	DERIL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRYSON].trainerName	BRYSON	BRISON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CLAYTON].trainerName	CLAYTON	CALISO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TRENTON].trainerName	TRENTON	TORREN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JENSON].trainerName	JENSON	JEROLO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WESLEY].trainerName	WESLEY	MARINO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ANTON].trainerName	ANTON	AMADOR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LAWSON].trainerName	LAWSON	LENI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SAMMY].trainerName	SAMMY	SAMI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ARNIE].trainerName	ARNIE	AMADEO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ADRIAN].trainerName	ADRIAN	ADRI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TRISTAN].trainerName	TRISTAN	TRISTO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JULIANA].trainerName	JULIANA	JULITA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RYLEE].trainerName	RYLEE	RILITA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CHELSEA].trainerName	CHELSEA	CHELSI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DANELA].trainerName	DANELA	DANLA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LIZBETH].trainerName	LIZBETH	LINARA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AMELIA].trainerName	AMELIA	LAREA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JILLIAN].trainerName	JILLIAN	GALARA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ABBIE].trainerName	ABBIE	ABRIL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRIANA].trainerName	BRIANA	BRIANA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ANTONIO].trainerName	ANTONIO	RECO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JADEN].trainerName	JADEN	JADEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DAKOTA].trainerName	DAKOTA	DANEO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRAYDEN].trainerName	BRAYDEN	BRAIDEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CORSON].trainerName	CORSON	CORSON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TREVIN].trainerName	TREVIN	TREVIN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PATRICK].trainerName	PATRICK	TRICIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KADEN].trainerName	KADEN	CADEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MAXWELL].trainerName	MAXWELL	DOLFO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DARYL].trainerName	DARYL	CIPRI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KENNETH].trainerName	KENNETH	SANCHO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RICH].trainerName	RICH	NORBER
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CADEN].trainerName	CADEN	GUROL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MARLON].trainerName	MARLON	MAURO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_NASH].trainerName	NASH	NAREO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ROBBY].trainerName	ROBBY	RODRI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_REECE].trainerName	REECE	RERE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KATHRYN].trainerName	KATHRYN	CATRIN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ELLEN].trainerName	ELLEN	ELO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RAMON].trainerName	RAMON	MONCHU
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ARTHUR].trainerName	ARTHUR	ARMANDO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALONDRA].trainerName	ALONDRA	LONDRA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ADRIANA].trainerName	ADRIANA	ADRIANA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MALIK].trainerName	MALIK	VADEO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JILL].trainerName	JILL	GILDA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ERIK].trainerName	ERIK	ENRIC
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_YAZMIN].trainerName	YAZMIN	LLAIRA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JAMAL].trainerName	JAMAL	JAMAL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LESLIE].trainerName	LESLIE	LESLI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DAVE].trainerName	DAVE	DARO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CARLO].trainerName	CARLO	CARLOS
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EMILIA].trainerName	EMILIA	EMILIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DALIA].trainerName	DALIA	DALINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HITOMI].trainerName	HITOMI	HITOM
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RICARDO].trainerName	RICARDO	LOREN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SHIZUKA].trainerName	SHIZUKA	SHIZUKA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JOANA].trainerName	JOANA	JOANA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KELLY].trainerName	KELLY	ELI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RAYNA].trainerName	RAYNA	RANIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EVAN].trainerName	EVAN	BLASCO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JORDAN].trainerName	JORDAN	MENDRO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JOEL].trainerName	JOEL	JIMENO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KRISTEN].trainerName	KRISTEN	DRILDA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SELPHY].trainerName	SELPHY	SELIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CHLOE].trainerName	CHLOE	CADILIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_NORTON].trainerName	NORTON	NICANOR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LUKAS].trainerName	LUKAS	MENTO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ZACH].trainerName	ZACH	ZAC
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KAITLYN].trainerName	KAITLYN	DRINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BREANNA].trainerName	BREANNA	LIREA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KENDRA].trainerName	KENDRA	CANDI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MOLLY].trainerName	MOLLY	MILA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JAZMIN].trainerName	JAZMIN	JAZMINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KELSEY].trainerName	KELSEY	ELIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JALEN].trainerName	JALEN	DUREL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GRIFFEN].trainerName	GRIFFEN	TRIFEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_XANDER].trainerName	XANDER	CUAR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MARVIN].trainerName	MARVIN	PRESTO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRENNAN].trainerName	BRENNAN	BRENAN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BALEY].trainerName	BALEY	BALENO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ZACKARY].trainerName	ZACKARY	NACOR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GABRIEL].trainerName	GABRIEL	BRIEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EMILY].trainerName	EMILY	EMILI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JORDYN].trainerName	JORDYN	JOLEA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SOFIA].trainerName	SOFIA	PETUNIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRADEN].trainerName	BRADEN	BRADEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KAYDEN].trainerName	KAYDEN	CAIDEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_COOPER].trainerName	COOPER	CUREO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JULIA].trainerName	JULIA	GENO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AMARA].trainerName	AMARA	AMARA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LYNN].trainerName	LYNN	LIN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JOVAN].trainerName	JOVAN	JOVAN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DOMINIC].trainerName	DOMINIC	DOMINIC
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_NIKOLAS].trainerName	NIKOLAS	NICO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_VALERIA].trainerName	VALERIA	LERITA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DELANEY].trainerName	DELANEY	DELINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MEGHAN].trainerName	MEGHAN	MEGAN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ROBERTO].trainerName	ROBERTO	ROBER
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DAMIAN].trainerName	DAMIAN	DAMI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRODY].trainerName	BRODY	BRODI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GRAHAM].trainerName	GRAHAM	DREGO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TYLOR].trainerName	TYLOR	TONIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JAREN].trainerName	JAREN	JARE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CORDELL].trainerName	CORDELL	JUACO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JAZLYN].trainerName	JAZLYN	JALIZA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ZACHERY].trainerName	ZACHERY	ZARO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JOHAN].trainerName	JOHAN	LUISMI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SHEA].trainerName	SHEA	SHEA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KAILA].trainerName	KAILA	CAILA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ISIAH].trainerName	ISIAH	ISERO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GARRETT].trainerName	GARRETT	MONTI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HAYLIE].trainerName	HAYLIE	ARINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MEGAN].trainerName	MEGAN	MABEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ISSAC].trainerName	ISSAC	CHECHU
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_QUINTON].trainerName	QUINTON	LUISMA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SALMA].trainerName	SALMA	SALMA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ANSLEY].trainerName	ANSLEY	SELA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HOLDEN].trainerName	HOLDEN	HOLI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LUCA].trainerName	LUCA	MONE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JAMISON].trainerName	JAMISON	KATON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GUNNAR].trainerName	GUNNAR	KETON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CRAIG].trainerName	CRAIG	YEROE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PIERCE].trainerName	PIERCE	LERO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_REGINA].trainerName	REGINA	REGINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALISON].trainerName	ALISON	ALISON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HANK].trainerName	HANK	HILARIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EARL].trainerName	EARL	ENARO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RAMIRO].trainerName	RAMIRO	RAMIRO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HUNTER].trainerName	HUNTER	TARIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AIDEN].trainerName	AIDEN	AIDEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_XAVIER].trainerName	XAVIER	XAVIER
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CLINTON].trainerName	CLINTON	CELES
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JESSE].trainerName	JESSE	JERO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EDUARDO].trainerName	EDUARDO	DUARDO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HAL].trainerName	HAL	HIGINIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GAGE].trainerName	GAGE	GAGOR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ARNOLD].trainerName	ARNOLD	AVELINO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JARRETT].trainerName	JARRETT	JARANO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GARETT].trainerName	GARETT	GRETO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EMANUEL].trainerName	EMANUEL	EMANUEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GUSTAVO].trainerName	GUSTAVO	GUSTAVO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KAMERON].trainerName	KAMERON	RUDEO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALFREDO].trainerName	ALFREDO	ALFRED
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RUBEN].trainerName	RUBEN	RUBE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LAMAR].trainerName	LAMAR	LENER
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JAXON].trainerName	JAXON	JULIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LOGAN].trainerName	LOGAN	LOLO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EMILEE].trainerName	EMILEE	EMILINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JOSIE].trainerName	JOSIE	SEFINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ARMANDO].trainerName	ARMANDO	MANDI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SKYLER].trainerName	SKYLER	NERIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RUTH].trainerName	RUTH	RENATA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MELODY].trainerName	MELODY	MELODI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PEDRO].trainerName	PEDRO	PETRO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ERICK].trainerName	ERICK	ERIC
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ELAINE].trainerName	ELAINE	ELIANA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JOYCE].trainerName	JOYCE	JOSEFA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TODD].trainerName	TODD	TICHU
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GAVIN].trainerName	GAVIN	GASTONI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MALORY].trainerName	MALORY	MALORI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ESTHER].trainerName	ESTHER	ESTER
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_OSCAR].trainerName	OSCAR	OSCARIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WILSON].trainerName	WILSON	ILSON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CLARE].trainerName	CLARE	CLARITA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TESS].trainerName	TESS	TESA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LEON].trainerName	LEON	LEONI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALONZO].trainerName	ALONZO	ALONSO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_VINCE].trainerName	VINCE	OSVALDO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRYON].trainerName	BRYON	BRION
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AVA].trainerName	AVA	ABI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MIRIAM].trainerName	MIRIAM	MIRNA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CARRIE].trainerName	CARRIE	INIRA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GILLIAN2].trainerName	GILLIAN	GALENIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TYLER].trainerName	TYLER	TILEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CHAZ].trainerName	CHAZ	TEO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_NELSON].trainerName	NELSON	MODESTO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SHANIA].trainerName	SHANIA	SENTIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_STELLA].trainerName	STELLA	ESTELA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DORINE].trainerName	DORINE	DORINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MADDOX].trainerName	MADDOX	MADONI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DAVIN].trainerName	DAVIN	DAVINO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TREVON].trainerName	TREVON	TREVINO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MATEO].trainerName	MATEO	MAT
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRET].trainerName	BRET	BASTIN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RAUL].trainerName	RAUL	RALE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KAY].trainerName	KAY	BUSA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ELENA].trainerName	ELENA	ELENA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALANA].trainerName	ALANA	ALINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALEXAS].trainerName	ALEXAS	ALEXIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WESTON].trainerName	WESTON	VESTON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JASPER].trainerName	JASPER	JAREN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_NADIA].trainerName	NADIA	NADIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MIRANDA].trainerName	MIRANDA	MIRELA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_EMMA].trainerName	EMMA	EMMA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ROLANDO].trainerName	ROLANDO	ROLAN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_STANLY].trainerName	STANLY	SILVANO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DARIO].trainerName	DARIO	FERMINO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_KARLEE].trainerName	KARLEE	CARLINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JAYLIN].trainerName	JAYLIN	JAIDI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_INGRID].trainerName	INGRID	INGRID
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DELILAH].trainerName	DELILAH	DELILA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CARLY].trainerName	CARLY	CARI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LEXIE].trainerName	LEXIE	LEXI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MILLER].trainerName	MILLER	MILTON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MARV].trainerName	MARV	MARCELO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LAYTON].trainerName	LAYTON	LANTEO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BROOKS].trainerName	BROOKS	CELIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GREGORY].trainerName	GREGORY	GRAU
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_REESE].trainerName	REESE	CLEN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_MASON].trainerName	MASON	MARIANO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TOBY].trainerName	TOBY	TANIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DOROTHY].trainerName	DOROTHY	DORITA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PIPER].trainerName	PIPER	PEPITA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_FINN].trainerName	FINN	AMARO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SAMIR].trainerName	SAMIR	SAMEL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_FIONA].trainerName	FIONA	GRACITA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GLORIA].trainerName	GLORIA	GERTRU
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_NICO].trainerName	NICO	NICO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_JEREMY].trainerName	JEREMY	ADOLFO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CAITLIN].trainerName	CAITLIN	NOE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_REENA].trainerName	REENA	ROMINA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_AVERY].trainerName	AVERY	AVERO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_LIAM].trainerName	LIAM	LIAM
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_THEO].trainerName	THEO	FELIPO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BAILEY].trainerName	BAILEY	BENITO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HUGO].trainerName	HUGO	HUGUE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_BRYCE].trainerName	BRYCE	SUSO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GIDEON].trainerName	GIDEON	GIL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_TRISTON].trainerName	TRISTON	TRISO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_CHARLES].trainerName	CHARLES	CHARLI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_RAYMOND].trainerName	RAYMOND	RAIMON
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DIRK].trainerName	DIRK	GASPAR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_HAROLD].trainerName	HAROLD	HORACIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_OMAR].trainerName	OMAR	OMAR
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PETER].trainerName	PETER	IGNACIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DEV].trainerName	DEV	EVELIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_COREY].trainerName	COREY	CEFE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ANDRE].trainerName	ANDRE	ANDI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_FERRIS].trainerName	FERRIS	FLOREN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ALIVIA].trainerName	ALIVIA	LIRIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_PAIGE].trainerName	PAIGE	LULI
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ANYA].trainerName	ANYA	ANIA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_DAWN].trainerName	DAWN	ARRATE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_ABBY].trainerName	ABBY	MARGA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_GRETEL].trainerName	GRETEL	BEGO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_RED].trainerName	RED	ROJO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_BLUE].trainerName	BLUE	AZUL
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_STEVEN].trainerName	STEVEN	MÁXIMO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_WALLACE].trainerName	WALLACE	PLUBIO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_SIDNEY].trainerName	SIDNEY	SIXTO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_PHOEBE].trainerName	PHOEBE	FÁTIMA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_GLACIA].trainerName	GLACIA	NÍVEA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_DRAKE].trainerName	DRAKE	DRACÓN
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_WILL].trainerName	WILL	MENTO
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_CLAIR].trainerName	CLAIR	DÉBORA
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_ROCKET].trainerName	JESSIE	JESSIE
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_JOLIE].trainerName	JOLIE	AZALEA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_MALACHI].trainerName	MALACHI	MALCHU
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_KELSIE].trainerName	KELSIE	CHUSA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_DAVON].trainerName	DAVON	DOTEO
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_GLENDA].trainerName	GLENDA	ABINA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_HELENA].trainerName	HELENA	GRETA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_RODOLFO].trainerName	RODOLFO	RODOLF
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_DAVION].trainerName	DAVION	MADON
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_KENDALL].trainerName	KENDALL	DADOR
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_COLTEN].trainerName	COLTEN	COLTE
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_IRVIN].trainerName	IRVIN	IRVINO
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_SHAUN].trainerName	SHAUN	CHANTEL
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_KYLER].trainerName	KYLER	MILER
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_MAGGIE].trainerName	MAGGIE	MARINA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_STEPHON].trainerName	STEPHON	ESTAN
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_REBECCA].trainerName	REBECCA	REBECA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_REGGIE].trainerName	REGGIE	REN
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_JANAE].trainerName	JANAE	JANAE
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_CAIDEN].trainerName	CAIDEN	TRED
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_KIRSTEN].trainerName	KIRSTEN	CARMEN
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_KURTIS].trainerName	KURTIS	CUREL
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_STEFAN].trainerName	STEFAN	ESTEFAN
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_AVERY].trainerName	AVERY	AVERO
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_DWANE].trainerName	DWANE	KEKO
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_MCKENNA].trainerName	MCKENNA	MIQUENA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_CAMRYN].trainerName	CAMRYN	CARMINA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_NATASHA].trainerName	NATASHA	NATACHA
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_AUSTYN].trainerName	AUSTYN	AITOR
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_DONOVAN].trainerName	DONOVAN	DESI
+src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_TAMIA].trainerName	TAMIA	TAMIA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_BRENNA].trainerName	BRENNA	CAMELIA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_DILAN].trainerName	DILAN	DIL
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_ELIANA].trainerName	ELIANA	ELIDANA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_MARKUS].trainerName	MARKUS	MARCUS
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_CAITLYN].trainerName	CAITLYN	CARINA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_DESIREE].trainerName	DESIREE	DESIRA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_RONALD].trainerName	RONALD	RONALDO
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_ASHTEN].trainerName	ASHTEN	ASTI
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_GERARD].trainerName	GERARD	GERAR
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_BRADLY].trainerName	BRADLY	BRADLI
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_DENNIS].trainerName	DENNIS	DENIS
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_PRESTIN].trainerName	PRESTIN	PRET
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_ERNESTO].trainerName	ERNESTO	ERNES
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_NALA].trainerName	NALA	NALA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_DARNELL].trainerName	DARNELL	DARNE
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_ASHLYN].trainerName	ASHLYN	ALESA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_ADDISON].trainerName	ADDISON	ADINO
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_JUSTINE].trainerName	JUSTINE	JUSTINA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_TYSON].trainerName	TYSON	TISON
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_LAILA].trainerName	LAILA	LAILA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_WAREN].trainerName	WAREN	ANTONI
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_TOBIAS].trainerName	TOBIAS	TOBI
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_JOSIAH].trainerName	JOSIAH	JUANMA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_DION].trainerName	DION	DION
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_KENZIE].trainerName	KENZIE	HORTEN
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_LILLIAN].trainerName	LILLIAN	LILIAN
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_LESLEY].trainerName	LESLEY	LESLIA
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_MARQUIS].trainerName	MARQUIS	MARTI
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_FREDDY].trainerName	FREDDY	FRED
+src/data/battle_frontier/battle_tent.h::gVerdanturfBattleTentTrainers[VERDANTURF_TENT_TRAINER_CECILIA].trainerName	CECILIA	CECIL
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_AMBER].trainerName	AMBER	AMAPOLA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_JAVIER].trainerName	JAVIER	JAVI
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_NATALIA].trainerName	NATALIE	NATALIA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_TREVE].trainerName	TREVE	TREVE
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_ARIANNA].trainerName	ARIANNA	ARIANA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_JADYN].trainerName	JADYN	JADINA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_GERARDO].trainerName	GERARDO	GERO
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_JONN].trainerName	JONN	JON
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_ESTEBAN].trainerName	ESTEBAN	TEBAN
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_JAMESON].trainerName	JAMESON	JAIMI
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_ALANZO].trainerName	ALANZO	ARAN
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_HOWARD].trainerName	HOWARD	ELOT
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_CONRAD].trainerName	CONRAD	CONRA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_MAKENNA].trainerName	MAKENNA	MALENA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_BRAYAN].trainerName	BRAYAN	BRANAN
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_MARIANA].trainerName	MARIANA	MARIANA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_SHELDON].trainerName	SHELDON	CHELDO
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_GIANNA].trainerName	GIANNA	GIANA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_YAHIR].trainerName	YAHIR	GALDO
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_BRITNEY].trainerName	BRITNEY	BRITA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_HECTER].trainerName	HECTER	LUCEO
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_TANNOR].trainerName	TANNOR	TANO
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_BENJI].trainerName	BENJI	BENJI
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_RORY].trainerName	RORY	RORI
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_ELEANOR].trainerName	ELEANOR	ELEANOR
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_EVELYN].trainerName	EVELYN	EVELINA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_ARIELLE].trainerName	ARIELLE	ARIELA
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_CONNAR].trainerName	CONNAR	CONAR
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_MAURICE].trainerName	MAURICE	MAURI
+src/data/battle_frontier/battle_tent.h::gFallarborBattleTentTrainers[FALLARBOR_TENT_TRAINER_KIANNA].trainerName	KIANNA	QUINIA
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].name	ALAINA	ALAINA
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname	MISDREAVUS	MISDREAVUS
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname	SOLROCK	SOLROCK
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname	CLAYDOL	CLAYDOL
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname	WEEZING	WEEZING
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname	LUNATONE	LUNATONE
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname	FLYGON	FLYGON
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].name	ALFONSO	ALFONSI
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname#2	SEALEO	SEALEO
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname#2	AMPHAROS	AMPHAROS
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname#2	MACHOKE	MACHOKE
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname#2	FLAREON	FLAREON
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname#2	MAGNETON	MAGNETON
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname#2	PINSIR	PINSIR
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].name#2	THEODORE	TEODORO
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname#3	MEDITITE	MEDITITE
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname#3	HERACROSS	HERACROSS
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname#3	HITMONTOP	HITMONTOP
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname#3	MACHOP	MACHOP
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname#3	PINSIR	PINSIR
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname#3	HITMONCHAN	HITMONCHAN
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].name#2	JAYDEN	JAIDA
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname#4	VULPIX	VULPIX
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname#4	MINUN	MINUN
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname#4	ROSELIA	ROSELIA
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname#4	MR. MIME	MR. MIME
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname#4	PLUSLE	PLUSLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname#4	TOGEPI	TOGEPI
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].name#3	SALVADORE	SALVA
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname#5	VAPOREON	VAPOREON
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname#5	DODRIO	DODRIO
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname#5	OMASTAR	OMASTAR
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname#5	LICKITUNG	LICKITUNG
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname#5	SLOWBRO	SLOWBRO
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname#5	LINOONE	LINOONE
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].name#3	VERONICA	VERO
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname#6	SKITTY	SKITTY
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname#6	MEDICHAM	MEDICHAM
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname#6	STANTLER	STANTLER
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname#6	NIDOQUEEN	NIDOQUEEN
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname#6	NINETALES	NINETALES
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname#6	CHARIZARD	CHARIZARD
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].name#4	KEENAN	GRUNO
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname#7	ALAKAZAM	ALAKAZAM
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname#7	BLISSEY	BLISSEY
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname#7	GRUMPIG	GRUMPIG
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname#7	GARDEVOIR	GARDEVOIR
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname#7	VENOMOTH	VENOMOTH
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname#7	ESPEON	ESPEON
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].name#4	KRISTINA	CRISTILA
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[0].nickname#8	WEEZING	WEEZING
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[1].nickname#8	GLOOM	GLOOM
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[2].nickname#8	MUK	MUK
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[3].nickname#8	TROPIUS	TROPIUS
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[4].nickname#8	BELLOSSOM	BELLOSSOM
+src/data/battle_frontier/trainer_hill.h::sFloors_Normal[5].nickname#8	MEGANIUM	MEGANIUM
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].name	TERRANCE	TIRENO
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname	DELIBIRD	DELIBIRD
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname	CLEFAIRY	CLEFAIRY
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname	PIKACHU	PIKACHU
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname	MARILL	MARILL
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname	JIGGLYPUFF	JIGGLYPUFF
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname	TOGETIC	TOGETIC
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].name	ELIZABETH	ELISIA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname#2	WIGGLYTUFF	WIGGLYTUFF
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname#2	SABLEYE	SABLEYE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname#2	GRUMPIG	GRUMPIG
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname#2	CORSOLA	CORSOLA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname#2	CLAMPERL	CLAMPERL
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname#2	STARMIE	STARMIE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].name#2	ANNABELL	BELANA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname#3	JIGGLYPUFF	JIGGLYPUFF
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname#3	JYNX	JYNX
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname#3	EXPLOUD	EXPLOUD
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname#3	ABSOL	ABSOL
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname#3	PIDGEOTTO	PIDGEOTTO
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname#3	ALTARIA	ALTARIA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].name#2	COLEMAN	CELTO
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname#4	CHIMECHO	CHIMECHO
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname#4	WHISMUR	WHISMUR
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname#4	YANMA	YANMA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname#4	ILLUMISE	ILLUMISE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname#4	SPHEAL	SPHEAL
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname#4	VIGOROTH	VIGOROTH
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].name#3	ENRIQUE	RIQUE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname#5	WOOPER	WOOPER
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname#5	POLIWAG	POLIWAG
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname#5	PSYDUCK	PSYDUCK
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname#5	RHYDON	RHYDON
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname#5	RHYHORN	RHYHORN
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname#5	CUBONE	CUBONE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].name#3	COLLEEN	FENELA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname#6	MAGNEMITE	MAGNEMITE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname#6	ELECTABUZZ	ELECTABUZZ
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname#6	FLAAFFY	FLAAFFY
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname#6	BALTOY	BALTOY
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname#6	PINECO	PINECO
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname#6	VOLTORB	VOLTORB
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].name#4	KIMBERLY	FINTIA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname#7	UNOWN	UNOWN
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname#7	UNOWN	UNOWN
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname#7	UNOWN	UNOWN
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname#7	SPINDA	SPINDA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname#7	PLUSLE	PLUSLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname#7	VOLBEAT	VOLBEAT
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].name#4	FRANCISCO	FRANCISCO
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[0].nickname#8	SPINDA	SPINDA
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[1].nickname#8	MINUN	MINUN
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[2].nickname#8	ILLUMISE	ILLUMISE
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[3].nickname#8	UNOWN	UNOWN
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[4].nickname#8	UNOWN	UNOWN
+src/data/battle_frontier/trainer_hill.h::sFloors_Variety[5].nickname#8	UNOWN	UNOWN
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].name	MEREDITH	MELENIA
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname	SUNFLORA	SUNFLORA
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname	TANGELA	TANGELA
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname	VENUSAUR	VENUSAUR
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname	LANTURN	LANTURN
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname	MANECTRIC	MANECTRIC
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname	RAIKOU	RAIKOU
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].name	BERNARD	BERNAR
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname#2	RELICANTH	RELICANTH
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname#2	GOLDUCK	GOLDUCK
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname#2	BLASTOISE	BLASTOISE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname#2	MAGCARGO	MAGCARGO
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname#2	RAPIDASH	RAPIDASH
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname#2	MOLTRES	MOLTRES
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].name#2	ABRAHAM	ARANO
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname#3	SMEARGLE	SMEARGLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname#3	SMEARGLE	SMEARGLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname#3	SMEARGLE	SMEARGLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname#3	SMEARGLE	SMEARGLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname#3	SMEARGLE	SMEARGLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname#3	SMEARGLE	SMEARGLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].name#2	LUC	LUCA
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname#4	STARYU	STARYU
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname#4	MEOWTH	MEOWTH
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname#4	BLAZIKEN	BLAZIKEN
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname#4	CUBONE	CUBONE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname#4	BEEDRILL	BEEDRILL
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname#4	RATICATE	RATICATE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].name#3	BREYDEN	BREIDEN
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname#5	CHARMELEON	CHARMELEON
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname#5	WARTORTLE	WARTORTLE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname#5	IVYSAUR	IVYSAUR
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname#5	BAYLEEF	BAYLEEF
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname#5	CROCONAW	CROCONAW
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname#5	QUILAVA	QUILAVA
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].name#3	ANIYA	ANIYA
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname#6	SMOOCHUM	SMOOCHUM
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname#6	AZURILL	AZURILL
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname#6	ELEKID	ELEKID
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname#6	CLEFFA	CLEFFA
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname#6	WYNAUT	WYNAUT
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname#6	MAGBY	MAGBY
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].name#4	DANE	DANE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname#7	SUDOWOODO	SUDOWOODO
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname#7	SLOWKING	SLOWKING
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname#7	ENTEI	ENTEI
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname#7	HITMONCHAN	HITMONCHAN
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname#7	MANTINE	MANTINE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname#7	ZAPDOS	ZAPDOS
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].name#4	STEPHANIE	FANI
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[0].nickname#8	HITMONLEE	HITMONLEE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[1].nickname#8	PORYGON2	PORYGON2
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[2].nickname#8	SUICUNE	SUICUNE
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[3].nickname#8	HOUNDOOM	HOUNDOOM
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[4].nickname#8	STANTLER	STANTLER
+src/data/battle_frontier/trainer_hill.h::sFloors_Unique[5].nickname#8	ARTICUNO	ARTICUNO
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].name	ALFRED	ALFI
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname	SNORLAX	SNORLAX
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname	MILTANK	MILTANK
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname	URSARING	URSARING
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname	SLAKING	SLAKING
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname	KANGASKHAN	KANGASKHAN
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname	ZANGOOSE	ZANGOOSE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].name	EDIE	EDI
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname#2	SLOWKING	SLOWKING
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname#2	ESPEON	ESPEON
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname#2	STARMIE	STARMIE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname#2	GENGAR	GENGAR
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname#2	GARDEVOIR	GARDEVOIR
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname#2	ALAKAZAM	ALAKAZAM
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].name#2	RODERICK	RODI
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname#3	SWELLOW	SWELLOW
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname#3	MACHAMP	MACHAMP
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname#3	URSARING	URSARING
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname#3	KINGLER	KINGLER
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname#3	TYRANITAR	TYRANITAR
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname#3	DRAGONITE	DRAGONITE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].name#2	ALICIA	CARLA
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname#4	JOLTEON	JOLTEON
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname#4	ALAKAZAM	ALAKAZAM
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname#4	STARMIE	STARMIE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname#4	DUSCLOPS	DUSCLOPS
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname#4	NINETALES	NINETALES
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname#4	BANETTE	BANETTE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].name#3	TERRENCE	TEREN
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname#5	WOBBUFFET	WOBBUFFET
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname#5	EXPLOUD	EXPLOUD
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname#5	CROBAT	CROBAT
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname#5	DUGTRIO	DUGTRIO
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname#5	ELECTRODE	ELECTRODE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname#5	GENGAR	GENGAR
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].name#3	CARLOTTA	CARLOTA
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname#6	LAPRAS	LAPRAS
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname#6	ABSOL	ABSOL
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname#6	ALTARIA	ALTARIA
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname#6	DEWGONG	DEWGONG
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname#6	POLITOED	POLITOED
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname#6	MAROWAK	MAROWAK
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].name#4	NORA	NORALA
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname#7	FORRETRESS	FORRETRESS
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname#7	ELECTRODE	ELECTRODE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname#7	EXEGGUTOR	EXEGGUTOR
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname#7	DUSCLOPS	DUSCLOPS
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname#7	NINETALES	NINETALES
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname#7	BANETTE	BANETTE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].name#4	GAV	GAB
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[0].nickname#8	SALAMENCE	SALAMENCE
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[1].nickname#8	GENGAR	GENGAR
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[2].nickname#8	GYARADOS	GYARADOS
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[3].nickname#8	GENGAR	GENGAR
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[4].nickname#8	DUSCLOPS	DUSCLOPS
+src/data/battle_frontier/trainer_hill.h::sFloors_Expert[5].nickname#8	MISDREAVUS	MISDREAVUS
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_TOWER]	Okay, I understand…	Oh, entiendo…
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_TOWER]#2	Thank you…	Gracias…
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_TOWER]#3	It's very disappointing…	Es tan decepcionante…
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_TOWER]#4	I'm terribly sorry…	Lo siento tanto…
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_DOME]	Grr…\nWhat the…	Grr…\nPero qué…
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_DOME]#2	Ahahaha!\nYou're inspiring!	Jajaja!\n¡Qué inspirador!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_DOME]#3	Ahahaha! Aren't you embarrassed?\nEveryone's watching!	¡Jajaja! ¿No te da vergüenza?\n¡Con todo el mundo mirando!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_DOME]#4	My DOME ACE title isn't just for show!	¡Mi título no es solo para presumir!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PALACE]	Ah…\nNow this is something else…	Ah…\nEsto es algo más…
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PALACE]#2	Gwah!\nHahahaha!	¡Ah!\n¡Jajajaja!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PALACE]#3	Your POKéMON are wimpy because\nyou're wimpy as a TRAINER!	¡Tus Pokémon son débiles\nporque tú eres débil!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PALACE]#4	Gwahahaha!\nMy brethren, we have nothing to fear!	¡Jajajaja!\n¡Mis compañeros, no hay nada que temer!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_ARENA]	No way!\nGood job!	¿Qué?\n¡Bien hecho!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_ARENA]#2	Huh?\nAre you serious?!	Demonios…\n¿Esto es de broma?
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_ARENA]#3	Oh, come on!\nYou have to try harder than that!	¡Venga, vamos!\n¡Tienes que hacerlo mejor!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_ARENA]#4	Heheh!\nWhat did you expect?	¡Jejeje!\n¿Qué esperabas?
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_FACTORY]	Good job!\nYou know what you're doing!	¡Bien hecho!\n¡Sabes lo que haces!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_FACTORY]#2	What happened here?	¿Qué diablos ha pasado?
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_FACTORY]#3	Way to work!\nThat was a good lesson, eh?	¡Te queda trabajo por hacer!\nEso fue una buena lección.
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_FACTORY]#4	Hey, hey, hey!\nYou're finished already?	¡Eh!\n¿Con eso has tenido bastante?
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PIKE]	Urk…	¿Pero qué narices?
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PIKE]#2	Darn!	¡Cáspita!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PIKE]#3	Humph…	Um…
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PIKE]#4	Hah!	¡Ja!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]	That's it! You've done great!\nYou've worked hard for this!	¡Eso es todo, lo has hecho genial!\n¡Has trabajado duro para esto!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]#2	That's it! You've done it!\nYou kept working for this!	¡Eso es todo! ¡Lo has logrado!\n¡Seguiste trabajando para esto!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]#3	Hey! What's wrong with you!\nLet's see some effort! Get up!	¿Qué te pasa!\n¡Vamos, muestra algo de esfuerzo!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]#4	Hey! Don't you give up now!\nGet up! Don't lose faith in yourself!	¡No te rindas ahora!\n¡Continúa, no pierdas la fe!

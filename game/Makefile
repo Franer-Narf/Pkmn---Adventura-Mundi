@@ -146,6 +146,10 @@ else
 O_LEVEL ?= 2
 endif
 CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -D$(GAME_VERSION) -DALL_REGIONS=$(ALL_REGIONS) -std=gnu17
+# Set by tools/localization/build_es.py, which builds the Spanish ROM from a translated copy of the sources.
+ifeq ($(SPANISH),1)
+	override CPPFLAGS += -DSPANISH
+endif
 ifeq ($(RELEASE),1)
 	override CPPFLAGS += -DRELEASE
 	ifeq ($(USE_LTO_ON_RELEASE),1)

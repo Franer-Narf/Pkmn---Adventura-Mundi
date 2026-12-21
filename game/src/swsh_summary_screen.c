@@ -6840,7 +6840,7 @@ static void ShowCancelOrRenamePrompt(void)
 {
     FillWindowPixelBuffer(PSS_LABEL_WINDOW_PROMPT_CANCEL, PIXEL_FILL(0));
     if (CanChooseRibbonTitle())
-        PrintRightAlignedPrompt(PSS_LABEL_WINDOW_PROMPT_CANCEL, BUTTON_A, COMPOUND_STRING("Title"), 28, 1);
+        PrintRightAlignedPrompt(PSS_LABEL_WINDOW_PROMPT_CANCEL, BUTTON_A, COMPOUND_STRING("Title"), RIBBON_TITLE_PROMPT_WIDTH, 1);
     if (ShouldShowRename())
         PrintRightAlignedPrompt(PSS_LABEL_WINDOW_PROMPT_CANCEL, BUTTON_START, sText_Rename, 84, 1);
     else

@@ -3,20 +3,19 @@
 Cada texto recibe un identificador estable (`archivo::clave`) que permite compararlo entre
 revisiones y con otros proyectos del mismo linaje. Se leen cuatro formatos: cadenas `.string` y
 `.braille` de los scripts, macros de texto en C, nombres de la carta regional y equipos `.party`.
+
+El inglés vive en esas fuentes y el español en `localization/es/*.tsv`. `translate()` devuelve el
+contenido de un archivo con sus textos sustituidos, sin tocar la fuente inglesa.
 """
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-import io
 import json
 import re
 import subprocess
-import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
-# Cierre de 9.5: última revisión con todos los textos en inglés.
-ENGLISH_BASE = "9004ad76"
-SOURCES = ("src", "data", "include/constants/expansion.h")
+TRANSLATIONS = ROOT / "localization/es"
 
 # Macro -> índices de los literales visibles (None: todos).
 C_MACROS = {
@@ -46,6 +45,8 @@ class Text:
     key: str
     text: str
     kind: str
+    span: tuple = (0, 0)  # región de la fuente que ocupa
+    condition: str = ""   # línea #if cuando la región abarca una variante por configuración
 
     @property
     def id(self):
@@ -76,15 +77,17 @@ def closing(body, start):
 
 def from_asm(path, body):
     label, parts, first, kind, count = None, [], 0, "", Counter()
+    start = end = offset = 0
 
     def close():
         if parts and label:
             count[label] += 1
             suffix = f"#{count[label]}" if count[label] > 1 else ""
-            return [Text(path, first, label + suffix, "".join(parts), kind)]
+            return [Text(path, first, label + suffix, "".join(parts), kind, (start, end))]
         return []
 
-    for n, line in enumerate(body.splitlines(), 1):
+    for n, line in enumerate(body.split("\n"), 1):
+        begin, offset = offset, offset + len(line) + 1
         m = ASM_LABEL.match(line)
         if m:
             yield from close()
@@ -93,7 +96,8 @@ def from_asm(path, body):
         m = ASM_STRING.match(line)
         if m:
             if not parts:
-                first, kind = n, "braille" if m[1] == "braille" else "script"
+                first, kind, start = n, "braille" if m[1] == "braille" else "script", begin
+            end = begin + m.end()
             parts.append(m[2])
             if m[2].endswith("$"):
                 yield from close()
@@ -112,7 +116,8 @@ def from_c(path, body):
     for m in STRING_DEFINE.finditer(body):
         count[m[1]] += 1
         suffix = f"#{count[m[1]]}" if count[m[1]] > 1 else ""
-        yield Text(path, body.count("\n", 0, m.start(1)) + 1, f"define {m[1]}{suffix}", m[2], "c")
+        yield Text(path, body.count("\n", 0, m.start(1)) + 1, f"define {m[1]}{suffix}", m[2], "c",
+                   (m.start(2) - 1, m.end(2) + 1))
     defined = {name for name in count}
     designator, variable, cursor = "", "", 0
     end = 0
@@ -133,10 +138,17 @@ def from_c(path, body):
                 if v:
                     variable, designator = v[1], (d[1].strip() if d else "")
             cursor += 1
-        inner, other = body[m.end():end - 1], None
+        inner, other, condition = body[m.end():end - 1], None, ""
+        found = [f for f in LITERAL_OR_NAME.finditer(inner) if not f[2] or f[2] in defined]
+        span = (m.end() + found[0].start(), m.end() + found[-1].end()) if found else (0, 0)
+        directive = re.search(r"^[ \t]*(#if[^\n]*)\n", inner, re.M)
         if "#else" in inner or "#elif" in inner:  # variantes por configuración dentro del mismo macro
-            other = CONDITIONAL.sub(r"\2", inner)
+            other = CONDITIONAL.sub(lambda c: re.split(r"^[ \t]*#", c[2], flags=re.M)[0], inner)
             inner = CONDITIONAL.sub(r"\1", inner)
+            condition, span = directive[1], (m.end(), end - 1)
+        elif directive:
+            condition = directive[1]
+            span = (min(span[0], m.end() + directive.start()), span[1])
         parts = [f"<{m[2]}>" if m[2] else m[1] for m in LITERAL_OR_NAME.finditer(inner) if not m[2] or m[2] in defined]
         if not parts:
             continue
@@ -145,8 +157,9 @@ def from_c(path, body):
         visible = C_MACROS[m[1]]
         if m[1] == "STORY_OBJECTIVE":
             base = inner.split(",", 1)[0].strip()
-            for i, text in enumerate(parts[visible]):
-                yield Text(path, body.count("\n", 0, m.start()) + 1, f"{base}.{i}", text, "c")
+            for i, (text, f) in enumerate(zip(parts[visible], found[visible])):
+                yield Text(path, body.count("\n", 0, m.start()) + 1, f"{base}.{i}", text, "c",
+                           (m.end() + f.start(), m.end() + f.end()))
             continue
         local = re.search(r"(\w+)(?:\s*\[[^\]]*\])+\s*=\s*$", before)
         field = FIELD.search(before)
@@ -158,7 +171,7 @@ def from_c(path, body):
         count[key] += 1
         if count[key] > 1:
             key += f"#{count[key]}"
-        yield Text(path, body.count("\n", 0, m.start()) + 1, key, "".join(parts), "c")
+        yield Text(path, body.count("\n", 0, m.start()) + 1, key, "".join(parts), "c", span, condition)
         if other:
             yield Text(path, body.count("\n", 0, m.start()) + 1, key + "@else", "".join(LITERAL.findall(other)), "c")
             continue
@@ -166,12 +179,17 @@ def from_c(path, body):
         branch = ELSE_BRANCH.match(body, end)
         if branch and LITERAL.findall(branch[1]) and not MACRO.search(branch[1]):
             line = body.count("\n", 0, branch.start(1)) + 1
-            yield Text(path, line, key + "@else", "".join(LITERAL.findall(branch[1])), "c")
+            shared = "".join(LITERAL.findall(inner[:directive.start()])) if directive else ""
+            literals = list(LITERAL.finditer(body, branch.start(1), branch.end(1)))
+            yield Text(path, line, key + "@else", shared + "".join(f[1] for f in literals), "c",
+                       (literals[0].start(), literals[-1].end()))
 
 
 def from_party(path, body):
     trainer, count = None, Counter()
-    for n, line in enumerate(blank_comments(body).splitlines(), 1):
+    offset = 0
+    for n, line in enumerate(blank_comments(body).split("\n"), 1):
+        begin, offset = offset, offset + len(line) + 1
         m = re.match(r"^=== (\w+) ===", line)
         if m:
             trainer = m[1]
@@ -181,14 +199,16 @@ def from_party(path, body):
             # Una segunda aparición es la variante de dificultad del mismo entrenador.
             count[trainer] += 1
             suffix = f"#{count[trainer]}" if count[trainer] > 1 else ""
-            yield Text(path, n, trainer + suffix, m[1].strip(), "party")
+            yield Text(path, n, trainer + suffix, m[1].strip(), "party",
+                       (begin + m.start(1), begin + m.start(1) + len(m[1].rstrip())))
 
 
 def from_region_map(path, body):
     for section in json.loads(body)["map_sections"]:
         if section.get("name"):
-            n = body.count("\n", 0, body.index(f'"{section["id"]}"')) + 1
-            yield Text(path, n, section["id"], section["name"], "json")
+            at = body.index(f'"{section["id"]}"')
+            name = re.compile(r'"name"\s*:\s*("(?:[^"\\]|\\.)*")').search(body, at)
+            yield Text(path, body.count("\n", 0, at) + 1, section["id"], section["name"], "json", name.span(1))
 
 
 def extract(files):
@@ -212,18 +232,9 @@ def tree_files(root):
             yield name, (Path(root) / name).read_text(encoding="utf-8", errors="replace")
 
 
-def revision_files(revision, root=ROOT):
-    prefix = subprocess.run(["git", "rev-parse", "--show-prefix"], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
-    tar = subprocess.run(["git", "archive", revision, "src", "data"], cwd=root, capture_output=True, check=True).stdout
-    with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
-        for member in sorted(archive.getmembers(), key=lambda m: m.name):
-            name = member.name.removeprefix(prefix)
-            if member.isfile() and name.endswith((".inc", ".s", ".c", ".h", ".party", "region_map_sections.json")):
-                yield name, archive.extractfile(member).read().decode("utf-8", "replace")
-
-
 def visible(text):
-    """Texto sin códigos de control ni saltos."""
+    """Texto sin códigos de control ni saltos. {POKEBLOCK} dibuja una palabra inglesa."""
+    text = text.replace("{POKEBLOCK}", "POKEBLOCK")
     return re.sub(r"\s+", " ", re.sub(r"\{[^}]*\}|\\[nlp]|\$", " ", text)).strip()
 
 
@@ -235,5 +246,67 @@ def load(root=ROOT):
     return {t.id: t for t in extract(tree_files(root))}
 
 
-def load_revision(revision=ENGLISH_BASE):
-    return {t.id: t for t in extract(revision_files(revision))}
+def load_translations(folder=TRANSLATIONS):
+    """{identificador: (inglés traducido, español)} de todos los .tsv."""
+    out = {}
+    for path in sorted(Path(folder).glob("*.tsv")):
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines()[1:], 2):
+            key, english, spanish = line.split("\t")
+            if key in out:
+                raise ValueError(f"{path.name}:{n}: {key} está repetido")
+            out[key] = (english, spanish)
+    return out
+
+
+def save_translations(name, rows, folder=TRANSLATIONS):
+    """Escribe un bloque; rows: iterable de (identificador, inglés, español)."""
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    body = "".join("\t".join(row) + "\n" for row in rows)
+    (Path(folder) / f"{name}.tsv").write_text("id\tinglés\tespañol\n" + body, encoding="utf-8")
+
+
+def c_literal(text):
+    """Literales de C de un texto; <NOMBRE> vuelve a citar su #define."""
+    pieces = re.split(r"<([A-Z][A-Z_]+)>", text)
+    return " ".join(piece if i % 2 else f'"{piece}"' for i, piece in enumerate(pieces) if piece) or '""'
+
+
+def asm_lines(text, directive):
+    pieces = re.findall(r"(?:[^\\]|\\[^nlp])*(?:\\[nlp]|$)", text)
+    return "\n".join(f'\t.{directive} "{piece}"' for piece in pieces if piece)
+
+
+def translate(path, body, spanish):
+    """Contenido de `path` con los textos de `spanish` ({identificador: texto}) en su sitio."""
+    found = {t.id: t for t in extract([(path, body)])}
+    edits = []
+    for t in found.values():
+        text = spanish.get(t.id)
+        if text is None:
+            continue
+        if t.kind in ("script", "braille"):
+            region = body[t.span[0]:t.span[1]].split("\n")
+            if not all(ASM_STRING.match(line) or not line.strip() or line.lstrip().startswith("@") for line in region):
+                raise ValueError(f"{t.id}: el texto contiene otras directivas")
+            new = asm_lines(text, "braille" if t.kind == "braille" else "string")
+        elif t.kind == "c":
+            new = c_literal(text)
+            if t.condition:
+                new = f"{t.condition}\n{new}"
+                if t.span[0] and body[t.span[0] - 1] != "\n":
+                    new = "\n" + new
+                other = found.get(t.id + "@else")
+                if other and other.span == (0, 0):
+                    new += f"\n#else\n{c_literal(spanish.get(other.id, other.text))}\n#endif\n"
+        elif t.kind == "json":
+            new = json.dumps(text, ensure_ascii=False)
+        else:
+            new = text
+        if t.span != (0, 0):
+            # Las aserciones del juego incluyen __LINE__: el archivo conserva su número de líneas.
+            old = body[slice(*t.span)]
+            blank = " \\\n" if "\\\n" in old else "\n"
+            edits.append((*t.span, new + blank * (old.count("\n") - new.count("\n"))))
+    for start, end, new in sorted(edits, reverse=True):
+        body = body[:start] + new + body[end:]
+    return body

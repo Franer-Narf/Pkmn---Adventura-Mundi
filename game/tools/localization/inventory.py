@@ -8,8 +8,10 @@
                                      cuenta aparte lo que además parte de la misma frase inglesa
                                      (DIR: pokeemerald-expansion 1.15.0, base de esa revisión)
   inventory.py --verify-rom ROM      comprueba que ningún texto de la ROM falta en el inventario
+                                     (con --es, la ROM española)
 """
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 import argparse
 import json
@@ -18,6 +20,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import speeches  # noqa: E402
 import texts  # noqa: E402
 
 sys.path.insert(0, str(texts.ROOT / "test/overworld"))
@@ -128,7 +131,8 @@ def missing_in_rom(rom, inventory):
         # Los datos previos a un texto pueden parecer letras; el texto empieza tras el último ajeno.
         lead = next((i for i in range(len(m[0]) - 1) if m[0][i] in LETTERS and m[0][i + 1] in LETTERS), 0)
         lead = max(lead, next((i for i in range(len(m[0])) if sum(b in LETTERS for b in m[0][:i + 1]) > 3), 0))
-        starts = [*range(lead + 1), *(i for i in range(lead + 1, len(m[0]) - 3) if m[0][i - 1] not in LETTERS + b"\0")]
+        starts = [*range(lead + 1), *(i for i in range(lead + 1, len(m[0]) - 3)
+                                      if m[0][i - 1] not in LETTERS + b"\0" or m[0][i - 4:i] == b"\0" * 4)]
         if any(m[0][i:] in known for i in starts):
             continue
         s = "".join(decode.get(b, "?") for b in m[0])
@@ -148,8 +152,9 @@ def main():
     ap.add_argument("--hispana", type=Path)
     ap.add_argument("--original", type=Path)
     ap.add_argument("--verify-rom", type=Path)
+    ap.add_argument("--es", action="store_true")
     opts = ap.parse_args()
-    current, english = texts.load(), texts.load_revision()
+    current, spanish = texts.load(), texts.load_translations()
     hispana = texts.load(opts.hispana) if opts.hispana else {}
     original = texts.load(opts.original) if opts.original else {}
     regions = map_regions()
@@ -159,11 +164,11 @@ def main():
             continue
         name = block(t, regions)
         words = len(texts.visible(t.text).split())
-        pending = t.id in english and english[t.id].text == t.text
+        pending = t.id not in spanish
         other = hispana.get(t.id)
         reuse = other is not None and other.text != t.text and texts.has_words(other.text) and not looks_english(other.text)
         same = reuse and t.id in original and texts.visible(original[t.id].text) == texts.visible(t.text)
-        rows.append((t.id, t.line, subtask(name), name, words, "sin cambios" if pending else "modificado", "directo" if same else "revisar" if reuse else "", t.text))
+        rows.append((t.id, t.line, subtask(name), name, words, "pendiente" if pending else "traducido", "directo" if same else "revisar" if reuse else "", t.text))
         for key in (name, "TOTAL"):
             row = total[key]
             row[0] += 1
@@ -172,7 +177,7 @@ def main():
             row[3] += reuse
             row[4] += words if reuse else 0
             row[5] += words if same else 0
-    print("| Subtarea | Bloque | Textos | Palabras | Sin cambios desde 9.5 | Con versión en Base Hispana | Palabras cubiertas | De la misma frase inglesa |")
+    print("| Subtarea | Bloque | Textos | Palabras | Sin traducir | Con versión en Base Hispana | Palabras cubiertas | De la misma frase inglesa |")
     print("|---|---|---:|---:|---:|---:|---:|---:|")
     for name in sorted(total, key=lambda n: (n == "TOTAL", subtask(n), -total[n][1])):
         cells = " | ".join(f"{v:,}".replace(",", ".") for v in total[name])
@@ -182,7 +187,11 @@ def main():
         head = "id\tlínea\tsubtarea\tbloque\tpalabras\testado\tbase_hispana\ttexto\n"
         (opts.out / "textos.tsv").write_text(head + "".join("\t".join(map(str, r)) + "\n" for r in sorted(rows)), encoding="utf-8")
     if opts.verify_rom:
-        missing = missing_in_rom(opts.verify_rom, current.values())
+        shown = [replace(t, text=spanish[t.id][1]) if opts.es and t.id in spanish else t for t in current.values()]
+        if opts.es:
+            header = (texts.ROOT / "build/es" / speeches.HEADER).read_text(encoding="utf-8")
+            shown += [texts.Text(speeches.HEADER, 0, "", text, "c") for text in re.findall(r'STRING\("(.*?)"\)', header)]
+        missing = missing_in_rom(opts.verify_rom, shown)
         for offset, s in missing:
             print(f"0x{0x08000000 + offset:08X}: {s}")
         print(f"{'FAIL' if missing else 'PASS'}: {len(missing)} textos de la ROM fuera del inventario")

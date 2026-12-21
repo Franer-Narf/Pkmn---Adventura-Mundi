@@ -358,25 +358,25 @@ static const Usm_ModeCB sUsmModeCallbacks[] = {
     [USM_MODE_SELECT] = Usm_HandleSelection,
 };
 
-#define USM_MENU_ITEM(name, ...)  \
+#define USM_MENU_ITEM(name, text) \
     {.template = &sSpriteTemplate_##name,  \
      .sheet = &sSpriteSheet_##name,        \
-     .label = COMPOUND_STRING(DEFAULT(STR(name), __VA_ARGS__)), \
+     .label = COMPOUND_STRING(text), \
      .callback = UsmMenuCB_##name}
 
 static const struct Usm_MenuItem sUsmMenuItems[USM_ICO_COUNT] = {
     [USM_ICO_POKEDEX] = USM_MENU_ITEM(Pokedex, "Pokédex"),
-    [USM_ICO_PARTY]   = USM_MENU_ITEM(Party),
-    [USM_ICO_BAG]     = USM_MENU_ITEM(Bag),
+    [USM_ICO_PARTY]   = USM_MENU_ITEM(Party, "Party"),
+    [USM_ICO_BAG]     = USM_MENU_ITEM(Bag, "Bag"),
     [USM_ICO_POKENAV] = USM_MENU_ITEM(Pokenav, "PokéNav"),
-    [USM_ICO_DEXNAV]  = USM_MENU_ITEM(Dexnav),
-    [USM_ICO_TRAINER] = USM_MENU_ITEM(Trainer),
+    [USM_ICO_DEXNAV]  = USM_MENU_ITEM(Dexnav, "Dexnav"),
+    [USM_ICO_TRAINER] = USM_MENU_ITEM(Trainer, "Trainer"),
     [USM_ICO_QUESTS]  = USM_MENU_ITEM(Quests, "Story"),
-    [USM_ICO_SAVE]    = USM_MENU_ITEM(Save),
+    [USM_ICO_SAVE]    = USM_MENU_ITEM(Save, "Save"),
     [USM_ICO_REST]    = USM_MENU_ITEM(Save, "Rest"),
-    [USM_ICO_OPTIONS] = USM_MENU_ITEM(Options),
-    [USM_ICO_DEBUG]   = USM_MENU_ITEM(Debug),
-    [USM_ICO_RETIRE]  = USM_MENU_ITEM(Retire),
+    [USM_ICO_OPTIONS] = USM_MENU_ITEM(Options, "Options"),
+    [USM_ICO_DEBUG]   = USM_MENU_ITEM(Debug, "Debug"),
+    [USM_ICO_RETIRE]  = USM_MENU_ITEM(Retire, "Retire"),
 };
 
 static bool32 UsmMenuCB_Pokedex(u32 state)
