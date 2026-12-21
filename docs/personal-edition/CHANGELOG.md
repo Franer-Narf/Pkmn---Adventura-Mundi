@@ -1,3 +1,7 @@
+## 9.5 — Cierre de la Fase 9
+
+Regresión integrada de la colección y las apariencias con 3.427/3.427 aserciones. Se añaden la suite `Phase9Appearance`, partidas de prueba del chalé, la parcela y el Hub y un verificador del guardado. Se ajustan oráculos de pruebas desfasados. La ROM no cambia respecto a 9.4. [Cierre](PHASE9_CLOSE.md)
+
 ## 9.4 — Personalización del protagonista
 
 El protagonista elige en la intro una de tres apariencias del género: Hoenn (Brendan/May), Johto (Ethan/Lyra) o Kanto (Red/Leaf), con paleta fija. Se cambia gratis en el armario del chalé o del Hub con el mismo selector. Se retiran el cuarto estilo, los colores y el recoloreado. Las partidas propias conservan su estilo regional. Las poses que faltaban en Kanto y Johto se derivan de los fotogramas de cada personaje. [Informe](PHASE9_4.md)

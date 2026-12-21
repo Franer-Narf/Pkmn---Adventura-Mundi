@@ -15,7 +15,7 @@
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
-local F = require("lib").new(S, "FishingAcrossRegions")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "FishingAcrossRegions")
 
 local HUB_GROUP = 100
 local CONTEXT_RUNNING = 0
@@ -40,7 +40,7 @@ local FISH = {
   newbark = { [170] = "CHINCHOU", [171] = "LANTURN", [129] = "MAGIKARP", [90] = "SHELLDER", [72] = "TENTACOOL",
               [73] = "TENTACRUEL" },
   vermilion = { [130] = "GYARADOS", [116] = "HORSEA", [98] = "KRABBY", [129] = "MAGIKARP", [79] = "SLOWPOKE",
-                [120] = "STARYU" },
+                [120] = "STARYU", [90] = "SHELLDER", [54] = "PSYDUCK" },
   route104 = { [129] = "MAGIKARP" },
 }
 

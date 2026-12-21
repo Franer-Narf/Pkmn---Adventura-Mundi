@@ -25,7 +25,10 @@ F.run(function()
   F.check("truck exits to Littleroot Town", F.grp()==0 and F.mapn()==9,
     "map="..F.grp().."/"..F.mapn())
   F.shot("littleroot_arrival")
-  for _=1,35 do
+  -- The mother's lines name the player. Since 9.4 adds the appearance picker, the boot pulses
+  -- reach a preset name (EASTON) instead of "A", and the longer name needs ~36 pulses at MID
+  -- text speed (34 on 9.2). The budget leaves room for any preset; the map test still decides.
+  for _=1,60 do
     F.press("B",2); F.idle(35)
     if F.grp()==1 and F.mapn()==0 then break end
   end

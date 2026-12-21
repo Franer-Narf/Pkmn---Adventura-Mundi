@@ -1,3 +1,7 @@
+## 9.5 — Regresión integrada de la Fase 9
+
+Matriz de diez suites por seis apariencias con muestreo continuo del sprite del protagonista y control de mutación, más la regresión de 9.1, 9.2 y 9.4 sobre la misma ROM y las comprobaciones estáticas. Los casos que necesitan partidas no disponibles quedan identificados como no reproducidos. [Matriz, resultados y reproducción](PHASE9_CLOSE.md)
+
 ## 9.2 — Vías de obtención y encuentros únicos
 
 El censo enlazado exige 430 rutas, incluidos los cuatro singulares opcionales. Las comprobaciones dirigidas usan los comercios, evolución desde la bolsa, DexNav, Pokédex, encuentros de evento y Guardar y Continuar. [Resultados y reproducción](PHASE9_2.md)

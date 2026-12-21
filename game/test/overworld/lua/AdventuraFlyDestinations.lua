@@ -217,8 +217,12 @@ local function land(tag, loc)
   F.L(string.format("RESOURCES %s selector heap=%d sprites=%d field heap=%d sprites=%d",
     tag, mapHeap, mapSprites, maxHeap, maxSprites))
   F.check(tag .. ": both original flight tasks run", out and into)
+  -- Littleroot lands in front of the player's own house: Brendan's (5,9) or May's (14,9)
+  -- (region_map.c picks the heal location by gender). 9.5 reruns this suite as a female player.
+  local wantX = loc[5]
+  if loc == locations.littleroot and F.r8(F.sb2() + S.SaveBlock2.playerGender) == 1 then wantX = 14 end
   return F.check(tag .. ": lands with control at the original point", awake() and F.grp() == loc[3] and
-    F.mapn() == loc[4] and x == loc[5] and y == loc[6] and F.r8(S.gPlayerAvatar) & 31 == 1,
+    F.mapn() == loc[4] and x == wantX and y == loc[6] and F.r8(S.gPlayerAvatar) & 31 == 1,
     string.format("%d/%d (%d,%d), map=%s", F.grp(), F.mapn(), x, y, tostring(flyMap())))
 end
 

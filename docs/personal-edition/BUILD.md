@@ -1,3 +1,7 @@
+## 9.5 — Compilación del cierre de la Fase 9
+
+Misma cadena que 9.4 (GNU Arm GCC 13.2.1 de Ubuntu y `tools/compresSmol` de pokeemerald-expansion 1.16.4). ROM, ELF y mapa coinciden byte a byte con 9.4. mGBA headless se compiló con Lua 5.4.6 del sistema porque la descarga fijada de Lua 5.4.8 está bloqueada en este entorno. [Recursos y hashes](PHASE9_CLOSE.md)
+
 ## 9.4 — Compilación de apariencias
 
 Compilación incremental desde `game/` con `make modern` usando GNU Arm GCC 13.2.1 (Ubuntu) en un entorno sin la cadena 14.2.1 del proyecto. Se copió `tools/compresSmol` de pokeemerald-expansion 1.16.4 porque faltaba en la copia de trabajo (ignorado por Git). Los hashes no son comparables con 9.2. Las hojas derivadas se regeneran con `tools/player_outfits/build_regional.py`. [Recursos y hashes](PHASE9_4.md#recursos-y-hashes)
