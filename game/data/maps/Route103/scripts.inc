@@ -89,14 +89,14 @@ Route103_EventScript_StartBrendanBattleMudkip::
 	end
 
 Route103_EventScript_AfterMayBattle::
-	call Route103_EventScript_TryGiveEgg
 	msgbox Route103_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
+	call Route103_EventScript_TryGiveEgg
 	goto Route103_EventScript_RivalExit
 	end
 
 Route103_EventScript_AfterBrendanBattle::
-	call Route103_EventScript_TryGiveEgg
 	msgbox Route103_Text_BrendanTimeToHeadBack, MSGBOX_DEFAULT
+	call Route103_EventScript_TryGiveEgg
 	goto Route103_EventScript_RivalExit
 	end
 
