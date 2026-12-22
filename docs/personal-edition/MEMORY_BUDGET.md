@@ -1,3 +1,7 @@
+## Nivel de los entrenadores
+
+La ROM inglesa ocupa 23.095.832 B y la española 23.208.356 B, 644 B más en cada una. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](NIVEL_ENTRENADORES.md)
+
 ## Encuentros con los ayudantes de los profesores
 
 La ROM inglesa ocupa 23.094.740 B (+37.492 B respecto a la continuidad entre regiones) y la española 23.207.460 B (+37.236 B). EWRAM 239.564 B (+4 B) e IWRAM 28.220 B, sin cambios, en ambas. Los sprites de los 12 lugares usan entre 4 y 9 de las 16 paletas. [Informe](AYUDANTES.md)

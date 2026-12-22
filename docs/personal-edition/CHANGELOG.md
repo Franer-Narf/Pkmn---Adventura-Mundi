@@ -1,3 +1,7 @@
+## Nivel de los entrenadores
+
+El nivel de los entrenadores parte de la media de los tres Pokémon más fuertes del equipo. Cada entrenador hace un solo sorteo, así que unos son claramente más débiles y otros un reto. Los líderes, el Alto Mando y los Campeones llevan un equipo parejo y un Pokémon estrella más fuerte. [Informe](NIVEL_ENTRENADORES.md)
+
 ## Experiencia por tipo de combate y textos españoles corregidos
 
 Los Pokémon reciben el 65 % de la experiencia que calculaba el juego con líderes, Ligas, rivales y jefes, el 45 % con los demás entrenadores y el 30 % con los salvajes, para que el equipo llegue al nivel 100 cerca de la tercera Liga. La opción de ×0,5 a ×2 se aplica sobre esa base. En la ROM española se corrigen unos 420 textos, entre ellos el botón «POKÉMON» del combate, que ponía «POKMON». Hay una variante de la ROM para jugar, sin los menús de pruebas. [Experiencia](EXPERIENCIA.md) · [Revisión del español](REVISION_ESPANOL.md)
