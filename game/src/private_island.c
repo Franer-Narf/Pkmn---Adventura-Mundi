@@ -33,11 +33,13 @@ static bool32 CanMeetJirachi(void)
         && !FlagGet(FLAG_ADVENTURA_CAUGHT_JIRACHI) && lastAttempt != (u32)(AdventuraTime_GetDay() + 1);
 }
 
-void PrivateIsland_ScrInitJirachi(void)
+void PrivateIsland_ScrInitObjects(void)
 {
-    // Continue from an older island save can have only the two original object templates.
-    const u32 index = LOCALID_PRIVATE_ISLAND_JIRACHI - 1;
-    gSaveBlock1Ptr->objectEventTemplates[index] = gMapHeader.events->objectEvents[index];
+    // Continue from an older island save lacks the newest object templates, or has Jirachi elsewhere.
+    static const u8 sLocalIds[] = {LOCALID_PRIVATE_ISLAND_JIRACHI, LOCALID_PRIVATE_ISLAND_CUT_TREE};
+
+    for (u32 i = 0; i < ARRAY_COUNT(sLocalIds); i++)
+        gSaveBlock1Ptr->objectEventTemplates[sLocalIds[i] - 1] = gMapHeader.events->objectEvents[sLocalIds[i] - 1];
     FlagSet(FLAG_HIDE_PRIVATE_ISLAND_JIRACHI);
 }
 
@@ -65,6 +67,12 @@ void PrivateIsland_TryRefreshJirachi(void)
 
     if (visible)
         return;
+
+    // A save made before Jirachi moved to the summit can still hold the old object.
+    if (!TryGetObjectEventIdByLocalIdAndMap(LOCALID_PRIVATE_ISLAND_JIRACHI,
+                                           MAP_NUM(MAP_PRIVATE_ISLAND_EXTERIOR),
+                                           MAP_GROUP(MAP_PRIVATE_ISLAND_EXTERIOR), &objectEventId))
+        RemoveObjectEvent(&gObjectEvents[objectEventId]);
 
     template = &gSaveBlock1Ptr->objectEventTemplates[LOCALID_PRIVATE_ISLAND_JIRACHI - 1];
     for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)

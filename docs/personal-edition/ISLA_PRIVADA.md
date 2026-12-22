@@ -1,12 +1,12 @@
 # Isla Privada — Revisión de la isla y la casa
 
-La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado; la isla conserva su tamaño.
+La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado. La isla conserva su tamaño y gana una ruta de buceo, cavernas y cima.
 
 ## Decisiones de Franer
 
 - Autorización: «Primero, vamos a solucionar los fallos, mejorar la casa y permitir la pesca.»
-- Queda pendiente la ampliación de la isla, que Franer comentará después.
 - Planos de la casa y de la isla aprobados: «Está todo genial, lo único que ahora cambiaría, sería la parcela».
+- Montaña corregida y parcela: elige «Las dos».
 
 ## Fallos corregidos
 
@@ -83,6 +83,38 @@ Franer pide «un baño en la planta matrimonial». Ocupa cinco columnas nuevas a
 |---|---|
 | Inglesa | `edc6610e8924c8329d45226015651046b88f321d3be13ef1b7eeabe4bbfb7b70` |
 | Española | `3f5e36adddd1adf5feab74e8a53ab6fa7fde1174e2e4b947a33b139f6bf8ec89` |
+
+## Montaña, buceo y cavernas
+
+La ruta sigue las ideas de Franer:
+
+1. El lago que hay encima de la cascada tiene una zona de agua oscura en la que se bucea.
+2. El fondo lleva a otro claro, que sale a una orilla interior con una cueva.
+3. La cueva da a unas cavernas. Una escalera sube a la cima, donde espera Jirachi con sus condiciones de siempre.
+4. Un salto de terreno baja a la salida de la pradera. Desde la cueva de la pradera no se puede subir.
+5. En el seto de la pradera, un arbusto es ahora un árbol que se corta para entrar o salir. Una vez cortado, no vuelve a crecer.
+
+Si nadie del equipo puede usar Corte, el árbol se abre desde el lado de la cueva. Sin eso, una partida que baje el salto quedaría atrapada. No hay Pokémon salvajes en la ruta.
+
+Los bordes de la montaña están rehechos con las piezas del juego original: paredes de dos casillas de alto, esquinas interiores y filas traseras en cada altura. Se aplican también a las rocas pequeñas de la isla.
+
+- Mapas nuevos: `PrivateIsland_Underwater` (24×18) y `PrivateIsland_Caverns` (28×20), en los números 4 y 5 del grupo 101.
+- Rustboro gana ocho metatiles, que solo usa la isla: agua profunda, puerta de la cueva y escalera de la cima. Queda en 508 de 512.
+- La montaña no ocupa ninguna casilla por la que antes se pudiera andar.
+- El árbol usa el último bit de la tabla de obstáculos. `ResyncClearedObstacleTable` conserva los árboles y rocas que ya se habían quitado en las partidas anteriores.
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateIslandRoute.lua`, en las dos ROM | 39/39 en cada una |
+| `PrivateIslandHome.lua` y `PrivateIslandJirachi.lua`, en las dos ROM | 85/85 y 23/23 en cada una |
+| `PrivateGardenWell.lua` | 42/42 en la inglesa y 35/35 en la española |
+| `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `ValidateMapEvents.py`, `ValidateReachability.py`, `ValidateScripts.py` y `ValidateLandings.py` | PASS |
+| `check.py`, `widths.py`, `inventory.py --verify-rom` y `verify_arceus_exclusion.py` | PASS |
+
+| ROM con la ruta | SHA-256 |
+|---|---|
+| Inglesa | `9e158bbffce46900d7836687a13eb871ce3b7f8cae61ff460a5eb4d4c4f4bee0` |
+| Española | `44fe9a22db5a85efead2e4f4960effbeb02c3118014c7fd8f715fdc7f5911002` |
 
 ## Pozo de la parcela
 

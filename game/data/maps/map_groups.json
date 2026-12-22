@@ -1460,6 +1460,8 @@
     "PrivateIsland_Exterior",
     "PrivateIsland_Chalet1F",
     "PrivateIsland_Chalet2F",
-    "PrivateIsland_Garden"
+    "PrivateIsland_Garden",
+    "PrivateIsland_Underwater",
+    "PrivateIsland_Caverns"
   ]
 }

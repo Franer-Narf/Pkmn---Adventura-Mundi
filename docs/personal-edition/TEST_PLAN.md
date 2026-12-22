@@ -1,3 +1,7 @@
+## Isla Privada — Ruta de la isla
+
+`PrivateIslandRoute.lua` es obligatorio. La lista queda en 406 recorridos obligatorios y 43 manuales. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)
+
 ## Isla Privada — Baño
 
 `PrivateIslandHome.lua` cubre también el baño: 85/85 en las dos ROM. [Informe](ISLA_PRIVADA.md#baño)

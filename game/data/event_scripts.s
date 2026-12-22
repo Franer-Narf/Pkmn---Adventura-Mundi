@@ -1260,6 +1260,8 @@ gStdScripts_End::
 	.include "data/maps/PrivateIsland_Chalet1F/scripts.inc"
 	.include "data/maps/PrivateIsland_Chalet2F/scripts.inc"
 	.include "data/maps/PrivateIsland_Garden/scripts.inc"
+	.include "data/maps/PrivateIsland_Underwater/scripts.inc"
+	.include "data/maps/PrivateIsland_Caverns/scripts.inc"
 	.include "data/maps/RegionHub_2F/scripts.inc"
 
 	.include "data/scripts/trainer_tower.inc"

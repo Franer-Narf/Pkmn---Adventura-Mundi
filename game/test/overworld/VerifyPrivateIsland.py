@@ -25,12 +25,22 @@ GARDEN_LAYOUT = "LAYOUT_PRIVATE_ISLAND_GARDEN"
 APPROVED_INTERIORS = "adventura-6.6-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
+HOUSE = "afbe05bacdd8482f19a11b0d1dd33af8033bb768"  # The island before the route and the new mountain edges.
+UNDERWATER, CAVERNS = "PrivateIsland_Underwater", "PrivateIsland_Caverns"
+ROUTE_MAPS = ("MAP_PRIVATE_ISLAND_UNDERWATER", "MAP_PRIVATE_ISLAND_CAVERNS")
+ROUTE_LAYOUTS = ("LAYOUT_PRIVATE_ISLAND_UNDERWATER", "LAYOUT_PRIVATE_ISLAND_CAVERNS")
 DECORATIVE_CAVE = 0x383
 TALL_GRASS = 0xD
 # The hedge behind the house and three rock faces, which could be entered until the island review.
 CLOSED = {(x, 25) for x in range(34, 48)} | {(28, 33), (28, 34), (54, 33)}
 # Clearings between trees that could only be entered across those cells.
 POCKETS = {(29, 32), (29, 33), (30, 32), (37, 26)}
+INNER_SHORE = {(x, 22) for x in range(28, 33)} | {(28, 23), (28, 24), (31, 21)}
+SUMMIT = {(x, y) for x in range(44, 52) for y in range(8, 11)} | {(x, 7) for x in range(45, 51)}
+CUT_TREE = (41, 25)
+MEADOW_CAVE = {CUT_TREE, (41, 22), (41, 23), (42, 23), (41, 24), (42, 24)}
+ROUTE_LAND = INNER_SHORE | SUMMIT | MEADOW_CAVE
+ROUTE_DOORS = {(31, 21), (41, 22), (45, 8)}
 NAME = "PrivateIsland_Exterior"
 FLOORS = ("PrivateIsland_Chalet1F", "PrivateIsland_Chalet2F")
 GROUND_SCRIPT, UPPER_SCRIPT = (f"{floor}_EventScript_" for floor in FLOORS)
@@ -233,7 +243,9 @@ def check_chalet(world, layout, blocks, empty_land):
         if other["secondary_tileset"] != "gTileset_Rustboro" or other["id"] == GARDEN_LAYOUT:
             continue
         assert other["primary_tileset"] == "gTileset_GeneralNight"
-        assert all((b & 0x3FF) < first for b in world.blocks(other)[2]), other["id"]
+        # Only the island uses the metatiles of the route, which check_route verifies.
+        route = 512 + len(snapshot(HOUSE, f"{path}/metatiles.bin")) // 16 if other["id"] == LAYOUT else 1024
+        assert all((b & 0x3FF) < first or (b & 0x3FF) >= route for b in world.blocks(other)[2]), other["id"]
     primary = (ROOT / "data/tilesets/primary/general/night_metatiles.bin").read_bytes()
     refs = {ref for ref, in struct.iter_unpack("<H", primary + original)}
     assert changed_tiles.isdisjoint({ref & 0x3FF for ref in refs})
@@ -253,12 +265,13 @@ def check_chalet(world, layout, blocks, empty_land):
 
 def check_terrain(world, layout, blocks):
     approved = struct.unpack(f"<{len(blocks)}H", snapshot(APPROVED, layout["blockdata_filepath"]))
-    check_corrections(approved, blocks, layout["width"])
+    previous = struct.unpack(f"<{len(blocks)}H", snapshot(HOUSE, layout["blockdata_filepath"]))
+    check_corrections(approved, previous, layout["width"])
     width, height = layout["width"], layout["height"]
     # src/fieldmap.c expands the layout by MAP_OFFSET_W and MAP_OFFSET_H.
     assert (width + 15) * (height + 14) <= 10240
     behavior = behaviour_values(str(ROOT))
-    land, water, falls = set(), set(), set()
+    land, water, falls, deep = set(), set(), set(), set()
     heights = {}
     ocean = check_transitions(world, layout, approved)
     for index, block in enumerate(blocks):
@@ -271,14 +284,21 @@ def check_terrain(world, layout, blocks):
         elevation = heights[cell] = block >> 12
         terrain = world.behaviour(layout, block)
         if elevation == 1:
-            assert terrain in (behavior["MB_OCEAN_WATER"], behavior["MB_WATERFALL"]), cell
+            assert terrain in (behavior["MB_OCEAN_WATER"], behavior["MB_WATERFALL"], behavior["MB_DEEP_WATER"]), cell
+            if terrain == behavior["MB_DEEP_WATER"]:
+                deep.add(cell)
             if terrain == behavior["MB_WATERFALL"]:
                 falls.add(cell)
             else:
                 water.add(cell)
         else:
-            assert elevation in (0, 3, 4) and y >= 24, cell
-            assert terrain in (behavior["MB_NORMAL"], behavior["MB_SAND"], behavior["MB_TALL_GRASS"]), cell
+            assert elevation in (0, 3, 4) and (y >= 24 or cell in ROUTE_LAND), cell
+            if cell in ROUTE_DOORS:
+                assert terrain == behavior["MB_NON_ANIMATED_DOOR"], cell
+            elif cell in SUMMIT:
+                assert terrain == behavior["MB_MOUNTAIN_TOP"], cell
+            else:
+                assert terrain in (behavior["MB_NORMAL"], behavior["MB_SAND"], behavior["MB_TALL_GRASS"]), cell
             assert (terrain == behavior["MB_TALL_GRASS"]) == (tile == TALL_GRASS), cell
             if elevation == 0:
                 assert tile in (0xAF, 0xCF), cell
@@ -287,8 +307,13 @@ def check_terrain(world, layout, blocks):
     # Exclude the two fixed actors even if their underlying tiles are passable.
     land.remove((45, 69))
     assert (45, 72) not in water
+    # The inner shore and the summit are only reached through the caverns.
+    for area in (INNER_SHORE, SUMMIT):
+        assert reachable(min(area), land) == area
+        land -= area
     assert reachable((45, 68), land) == land - POCKETS and POCKETS < land
     land -= POCKETS
+    assert reachable((45, 68), land - {CUT_TREE}) == land - MEADOW_CAVE
     assert {(47, 56), (40, 45), (45, 26), (24, 42), (56, 46), (45, 38)} <= land
     assert all((x, y) in land and heights[x, y] == 4 for x in range(42, 55) for y in range(26, 34)
                if (x, y) not in CLOSED)
@@ -296,6 +321,7 @@ def check_terrain(world, layout, blocks):
         for other in neighbors(cell):
             if other in land:
                 assert heights[cell] == heights[other] or 0 in (heights[cell], heights[other]), (cell, other)
+    walkable = land | INNER_SHORE | SUMMIT
     stairs = {cell for cell in land if blocks[cell[1]*width + cell[0]] & 0x3FF in (0xAF, 0xCF)}
     for x, y, depth in ((25, 49, 2), (47, 53, 2), (66, 50, 2), (45, 40, 3), (62, 37, 3)):
         for i in (x, x+1):
@@ -312,7 +338,8 @@ def check_terrain(world, layout, blocks):
     lake = reachable((65, 45), water)
     river = reachable((20, 40), water)
     spring = reachable((20, 35), water)
-    areas = (sea, lake, river, spring)
+    cove = reachable((25, 22), water)
+    areas = (sea, lake, river, spring, cove)
     assert sum(map(len, areas)) == len(water) and set.union(*areas) == water
     for x, y in falls:
         assert (x, 35) in spring and (x, 40) in river
@@ -320,7 +347,7 @@ def check_terrain(world, layout, blocks):
     # Only the two cells below the pier are separate from the outer ocean.
     assert reachable((0, 0), ocean) == ocean - {(45, 72), (46, 72)}
     for area in areas:
-        shore = {n for cell in area for n in neighbors(cell) if n in land}
+        shore = {n for cell in area for n in neighbors(cell) if n in walkable}
         assert all(heights[n] == 3 for n in shore)
         if area is spring:
             assert not shore
@@ -328,7 +355,97 @@ def check_terrain(world, layout, blocks):
             assert len(shore) >= 2
         boundary = {cell for cell in area if not set(neighbors(cell)) <= area}
         print(f"PASS: {len(area)} water cells, {len(boundary)} boundary cells, {len(shore)} safe landings")
+    check_route(world, layout, previous, blocks, (spring & deep, cove & deep))
+    assert deep <= spring | cove
     return land
+
+
+def check_route(world, layout, previous, blocks, clearings):
+    """The route adds land and water but takes none away, so that no older save is inside a rock."""
+    width = layout["width"]
+    path = ROOT / "data/tilesets/secondary/rustboro"
+    old, new = snapshot(HOUSE, path.relative_to(ROOT) / "metatiles.bin"), (path / "metatiles.bin").read_bytes()
+    first, end = 512 + len(old) // 16, 512 + len(new) // 16
+    assert new.startswith(old) and end <= 1024
+    attrs = snapshot(HOUSE, path.relative_to(ROOT) / "metatile_attributes.bin")
+    assert (path / "metatile_attributes.bin").read_bytes().startswith(attrs)
+    added = {ref & 0x3FF for ref, in struct.iter_unpack("<H", new[len(old):])}
+    before = list(tiles(io.BytesIO(snapshot(HOUSE, path.relative_to(ROOT) / "tiles.png"))))
+    changed = {512 + i for i, (a, b) in enumerate(zip(before, tiles(path / "tiles.png"))) if a.tobytes() != b.tobytes()}
+    primary = (ROOT / "data/tilesets/primary/general/night_metatiles.bin").read_bytes()
+    assert changed <= added and changed.isdisjoint(ref & 0x3FF for ref, in struct.iter_unpack("<H", primary + old))
+    assert {block & 0x3FF for block in blocks if block & 0x3FF >= first} == set(range(first, end))
+
+    opened = set()
+    for i, (a, b) in enumerate(zip(previous, blocks)):
+        cell = i % width, i // width
+        if not a & 0xC00:
+            assert not b & 0xC00 and a >> 12 == b >> 12, cell
+        elif not b & 0xC00:
+            opened.add(cell)
+    # The new land is the route; the other opened cells are the cove and one more of the lake.
+    assert {cell for cell in opened if blocks[cell[1] * width + cell[0]] >> 12 != 1} == ROUTE_LAND
+    assert ROUTE_DOORS == {(x, y) for x, y in ROUTE_DOORS if not blocks[y * width + x] & 0xC00}
+    broken = [i for i, b in enumerate(blocks) if b & 0x3FF in range(0x1D4, 0x1D8)
+              and blocks[i + width] & 0x3FF != (b & 0x3FF) + 16]
+    assert not broken, [divmod(i, width) for i in broken]
+
+    behavior = behaviour_values(str(ROOT))
+    lake_bed, caverns = (world.maps[map_id] for map_id in ROUTE_MAPS)
+    assert (lake_bed["map_type"], caverns["map_type"]) == ("MAP_TYPE_UNDERWATER", "MAP_TYPE_UNDERGROUND")
+    for room in (lake_bed, caverns):
+        assert room["region"] == "REGION_HOENN" and room["region_map_section"] == SECTION
+        assert not any(room[key] for key in ("connections", "object_events", "coord_events", "bg_events"))
+    assert not lake_bed["warp_events"]
+
+    def area(room):
+        room = world.layouts[room["layout"]]
+        w, _, cells = world.blocks(room)
+        free = {(i % w, i // w): world.behaviour(room, b) for i, b in enumerate(cells) if not b & 0xC00}
+        assert all(cells[y * w + x] >> 12 == 3 for x, y in free)
+        return free
+
+    # Each clearing of the lake bed rises to deep water of its own lake, and each lake dives to it.
+    bed = area(lake_bed)
+    script = (ROOT / f"data/maps/{UNDERWATER}/scripts.inc").read_text()
+    exits = [tuple(map(int, cell)) for cell in re.findall(rf"setdivewarp {MAP}, (\d+), (\d+)", script)]
+    script = (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
+    arrivals = [tuple(map(int, cell)) for cell in re.findall(rf"setdivewarp {ROUTE_MAPS[0]}, (\d+), (\d+)", script)]
+    assert reachable(arrivals[0], bed) == set(bed)
+    assert len(exits) == len(arrivals) == 2
+    rising = {cell for cell in bed if bed[cell] == behavior["MB_DEEP_WATER"]}
+    for exit_, arrival, clearing in zip(exits, arrivals, clearings):
+        assert exit_ in clearing and arrival in rising
+        assert (exit_[1] > 27) == (arrival[0] < 12) == (clearing == clearings[0])
+    assert all((y > 27) == (clearing == clearings[0]) for clearing in clearings for x, y in clearing)
+    west, east = (reachable(cell, rising) for cell in arrivals)
+    assert west | east == rising and max(x for x, _ in west) < 12 <= min(x for x, _ in east)
+
+    # The ledge splits the caverns: it can be jumped from the upper part and not climbed.
+    floor = area(caverns)
+    inner, meadow, stairs = ((warp["x"], warp["y"]) for warp in caverns["warp_events"])
+    upper, lower = reachable(inner, floor), reachable(meadow, floor)
+    assert stairs in upper and upper.isdisjoint(lower) and upper | lower == set(floor)
+    cave = world.layouts[caverns["layout"]]
+    w, _, cells = world.blocks(cave)
+    jumps = {(i % w, i // w) for i, b in enumerate(cells) if world.behaviour(cave, b) == behavior["MB_JUMP_SOUTH"]}
+    assert jumps and all((x, y + 1) in lower for x, y in jumps if (x, y - 1) in upper)
+    assert any((x, y - 1) in upper for x, y in jumps)
+    print(f"PASS: the route opens {len(opened)} island cells and closes none, on {end - first} appended metatiles")
+    print(f"PASS: {len(bed)} lake bed cells join both lakes; {len(upper)} cavern cells above the ledge and {len(lower)} below")
+
+
+def check_cut_tree():
+    """load_save.c keeps the cleared trees of older saves, which needs an unchanged table before the island."""
+    def keys(text):
+        return re.findall(r"^    (0x\w+), // group", text, re.M)
+
+    table, constants = "src/data/cleared_obstacles.h", "include/constants/cleared_obstacles.h"
+    # Map group 101, map 0, object 4.
+    assert keys((ROOT / table).read_text()) == [*keys(snapshot(HOUSE, table).decode()), "0x650004"]
+    old_hash = re.search(r"TABLE_HASH (0x\w+)", snapshot(HOUSE, constants).decode())[1]
+    assert f"OBSTACLE_TABLE_HASH_BEFORE_PRIVATE_ISLAND {old_hash}\n" in (ROOT / "src/load_save.c").read_text()
+    print("PASS: the island's tree is the last entry of the obstacle table; older saves keep their cleared obstacles")
 
 
 def check_interiors(world):
@@ -412,12 +529,13 @@ def main():
     assert new["group_order"] == old["group_order"] + ["gMapGroup_PrivateIsland"]
     for group in old["group_order"]:
         assert old[group] == new[group], group
-    assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS, GARDEN]
+    assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS, GARDEN, UNDERWATER, CAVERNS]
     names = [name for group in new["group_order"] for name in new[group]]
     assert len(set(names)) == len(names)
     old, new = registries("data/layouts/layouts.json")
-    assert new["layouts"][:-4] == old["layouts"]
-    assert [row["id"] for row in new["layouts"][-4:]] == [LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F", GARDEN_LAYOUT]
+    assert new["layouts"][:-6] == old["layouts"]
+    assert [row["id"] for row in new["layouts"][-6:]] == [
+        LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F", GARDEN_LAYOUT, *ROUTE_LAYOUTS]
     ids = [row["id"] for row in new["layouts"] if row]
     assert len(set(ids)) == len(ids)
     old, new = registries("src/data/region_map/region_map_sections.json")
@@ -432,10 +550,14 @@ def main():
     assert entry["region"] == "REGION_HOENN" and entry["region_map_section"] == SECTION
     assert entry["map_type"] == "MAP_TYPE_ROUTE" and entry["weather"] == "WEATHER_NONE"
     assert not any(entry[key] for key in ("connections", "coord_events", "bg_events"))
-    assert entry["warp_events"] == [{"x": 48, "y": 33, "elevation": 4,
-                                    "dest_map": "MAP_PRIVATE_ISLAND_CHALET1F", "dest_warp_id": "0"}]
-    sailor, ferry_object, jirachi = entry["object_events"]
-    assert all(obj["trainer_type"] == "TRAINER_TYPE_NONE" for obj in (sailor, ferry_object, jirachi))
+    assert [(w["x"], w["y"], w["elevation"], w["dest_map"], w["dest_warp_id"]) for w in entry["warp_events"]] == [
+        (48, 33, 4, "MAP_PRIVATE_ISLAND_CHALET1F", "0"), (31, 21, 3, ROUTE_MAPS[1], "0"),
+        (41, 22, 4, ROUTE_MAPS[1], "1"), (45, 8, 4, ROUTE_MAPS[1], "2")]
+    assert [(w["dest_map"], w["dest_warp_id"]) for w in world.maps[ROUTE_MAPS[1]]["warp_events"]] == [
+        (MAP, "1"), (MAP, "2"), (MAP, "3")]
+    sailor, ferry_object, jirachi, tree = entry["object_events"]
+    assert all(obj["trainer_type"] == "TRAINER_TYPE_NONE" for obj in entry["object_events"])
+    assert (tree["graphics_id"], tree["x"], tree["y"]) == ("OBJ_EVENT_GFX_CUTTABLE_TREE", *CUT_TREE)
     assert [obj["graphics_id"] for obj in (sailor, ferry_object)] == ["OBJ_EVENT_GFX_SAILOR", "OBJ_EVENT_GFX_SS_TIDAL"]
     assert jirachi["graphics_id"] == "OBJ_EVENT_GFX_SPECIES(JIRACHI)"
     assert jirachi["flag"] == "FLAG_HIDE_PRIVATE_ISLAND_JIRACHI"
@@ -452,20 +574,21 @@ def main():
     assert [(obj["x"], obj["y"]) for obj in (sailor, ferry_object)] == [(45, 69), (45, 72)]
     land = check_terrain(world, layout, blocks)
     location = jirachi["x"], jirachi["y"]
-    assert location == (63, 33) and location in land
-    assert (63, 34) in land
+    assert location == (49, 9) and location in SUMMIT
     assert jirachi["elevation"] == blocks[location[1] * width + location[0]] >> 12
-    assert reachable((45, 68), land - {location}) == land - {location}
+    assert reachable((45, 9), SUMMIT - {location}) == SUMMIT - {location}
     check_chalet(world, layout, blocks, land)
     check_interiors(world)
+    check_cut_tree()
 
     for path in (ROOT / "data/maps").glob("*/map.json"):
-        if path.parent.name not in (NAME, FLOORS[0]):
+        if path.parent.name not in (NAME, FLOORS[0], CAVERNS):
             assert MAP not in path.read_text(), path
     harbor = ROOT / "data/maps/LilycoveCity_Harbor/scripts.inc"
-    chalet_return = ROOT / "data/maps" / FLOORS[0] / "events.inc"
+    returns = [ROOT / "data/maps" / FLOORS[0] / "events.inc", ROOT / "data/maps" / CAVERNS / "events.inc",
+               ROOT / "data/maps" / UNDERWATER / "scripts.inc"]
     for path in (ROOT / "data").rglob("*.inc"):
-        if path.parent.name != NAME and path not in (harbor, chalet_return):
+        if path.parent.name != NAME and path not in (harbor, *returns):
             assert MAP not in path.read_text(), path
     ferry = harbor.read_text()
     assert ferry.count(MAP) == 1
@@ -488,7 +611,7 @@ def main():
         snapshot(APPROVED, path).decode().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1])
     assert border == snapshot(APPROVED, layout["border_filepath"])
     print("PASS: single guarded incoming ferry and one fixed Lilycove return")
-    print("PASS: only the connected residential doorway is new; no Fly or heal point, and only fishing encounters")
+    print("PASS: only the residential doorway and the caverns lead back; no Fly or heal point, and only fishing encounters")
 
 
 if __name__ == "__main__":

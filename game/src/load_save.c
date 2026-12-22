@@ -66,13 +66,19 @@ COMMON_DATA struct PokemonStorage *gPokemonStoragePtr = NULL;
 // pre-cleared, with nothing anywhere to explain it. Comparing the stored hash turns that into a
 // single, understood event: after a map edit every obstacle regrows exactly once.
 //
+// The private island's tree is the last entry, so it moved no other index: saves stamped with the
+// table before it keep every bit. VerifyPrivateIsland.py checks that the two tables match.
+//
 // Runs on load AND on new game, so a fresh save is stamped rather than left at hash 0.
+#define OBSTACLE_TABLE_HASH_BEFORE_PRIVATE_ISLAND 0xCF719B0B
+
 void ResyncClearedObstacleTable(void)
 {
     if (gSaveBlock3Ptr->region.obstacleTableHash == CLEARED_OBSTACLE_TABLE_HASH)
         return;
-    memset(gSaveBlock3Ptr->region.clearedObstacleBits, 0,
-           sizeof(gSaveBlock3Ptr->region.clearedObstacleBits));
+    if (gSaveBlock3Ptr->region.obstacleTableHash != OBSTACLE_TABLE_HASH_BEFORE_PRIVATE_ISLAND)
+        memset(gSaveBlock3Ptr->region.clearedObstacleBits, 0,
+               sizeof(gSaveBlock3Ptr->region.clearedObstacleBits));
     gSaveBlock3Ptr->region.obstacleTableHash = CLEARED_OBSTACLE_TABLE_HASH;
 }
 
