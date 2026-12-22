@@ -7567,9 +7567,9 @@ void AnimTask_GetTimeOfDay(u8 taskId)
     gBattleAnimArgs[0] = 0; //Daytime is default
 
     RtcCalcLocalTime();
-    if (gLocalTime.hours >= 20 || gLocalTime.hours < 4)
+    if (IsBetweenHours(gLocalTime.hours, NIGHT_START_HOUR, DAY_START_HOUR))
         gBattleAnimArgs[0] = 1;
-    else if (gLocalTime.hours >= 17 && gLocalTime.hours < 20)
+    else if (gLocalTime.hours >= 17)
         gBattleAnimArgs[0] = 2;
 
     DestroyAnimVisualTask(taskId);

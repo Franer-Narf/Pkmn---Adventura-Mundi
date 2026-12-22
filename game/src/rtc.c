@@ -111,6 +111,13 @@ u16 RtcGetErrorStatus(void)
     return 0;
 }
 
+// The cycle starts at dawn, so clocks show 6:00 when the 20 minutes of day begin and 22:00 when night
+// falls. Dates change at 6:00 with the cycle: the hours after midnight still belong to the day before.
+static u32 GetVirtualSecondOfDay(void)
+{
+    return (AdventuraTime_GetCycleSecond() * 48 + DAY_START_HOUR * 3600) % (HOURS_PER_DAY * 3600);
+}
+
 void RtcGetInfo(struct SiiRtcInfo *rtc)
 {
     struct DateTime dateTime = gGen3Epoch;
@@ -126,7 +133,7 @@ void RtcGetInfo(struct SiiRtcInfo *rtc)
     // are 64-bit and come directly from AdventuraTime_GetDay().
     DateTime_AddDays(&dateTime, AdventuraTime_GetDay() % 36525);
     dateTime.dayOfWeek = (gGen3Epoch.dayOfWeek + AdventuraTime_GetDay() % WEEKDAY_COUNT) % WEEKDAY_COUNT;
-    virtualSecond = AdventuraTime_GetCycleSecond() * 48;
+    virtualSecond = GetVirtualSecondOfDay();
     dateTime.hour = virtualSecond / 3600;
     dateTime.minute = (virtualSecond / 60) % 60;
     dateTime.second = virtualSecond % 60;
@@ -300,7 +307,7 @@ void RtcCalcTimeDifference(struct SiiRtcInfo *rtc, struct Time *result, struct T
 
 void RtcCalcLocalTime(void)
 {
-    u32 virtualSecond = AdventuraTime_GetCycleSecond() * 48;
+    u32 virtualSecond = GetVirtualSecondOfDay();
     gLocalTime.days = 1 + (AdventuraTime_GetDay() % 30000);
     gLocalTime.hours = virtualSecond / 3600;
     gLocalTime.minutes = (virtualSecond / 60) % 60;

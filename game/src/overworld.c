@@ -1984,7 +1984,7 @@ void UpdateTimeOfDay(bool32 updateBlend)
     // One 30-minute play-time cycle: 20 minutes day, then 10 minutes night.
     // Called only by the existing overworld update path, never from battle.
     RtcCalcLocalTime();
-    gTimeOfDay = (sHoursOverride ? IsBetweenHours(sHoursOverride, 6, 20) : AdventuraTime_IsDay()) ? TIME_DAY : TIME_NIGHT;
+    gTimeOfDay = (sHoursOverride ? IsBetweenHours(sHoursOverride, DAY_START_HOUR, NIGHT_START_HOUR) : AdventuraTime_IsDay()) ? TIME_DAY : TIME_NIGHT;
     if (updateBlend)
     {
         gTimeBlend.startBlend = gTimeOfDayBlend[gTimeOfDay];

@@ -1,6 +1,8 @@
 #ifndef GUARD_PLAY_TIME_H
 #define GUARD_PLAY_TIME_H
 
+#define ADVENTURA_DAY_SECONDS 1800 // Play time of a game day: 20 minutes of day and 10 of night
+
 void PlayTimeCounter_Reset(void);
 void PlayTimeCounter_Start(void);
 void PlayTimeCounter_Stop(void);

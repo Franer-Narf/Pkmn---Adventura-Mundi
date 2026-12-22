@@ -94,6 +94,10 @@
     #define NIGHT_HOUR_END     6
 #endif
 
+// Hours shown by the clocks when the day and the night of the play-time cycle begin
+#define DAY_START_HOUR   6
+#define NIGHT_START_HOUR 22
+
 // TIMES_OF_DAY_COUNT must be last or things will break
 enum TimeOfDay
 {

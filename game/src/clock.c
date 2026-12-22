@@ -125,8 +125,9 @@ static void ReturnFromStartWallClock(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
+// The clock follows play time, so nobody is asked for an hour: the first look only shows it running.
 void StartWallClock(void)
 {
-    SetMainCallback2(CB2_StartWallClock);
+    SetMainCallback2(CB2_ViewWallClock);
     gMain.savedCallback = ReturnFromStartWallClock;
 }
