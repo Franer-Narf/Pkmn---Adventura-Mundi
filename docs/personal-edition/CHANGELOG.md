@@ -1,6 +1,6 @@
 ## Niveles más justos de los entrenadores
 
-Los entrenadores normales van del 85 al 110 % del nivel de referencia, y la mayoría queda cerca del jugador. El nivel de referencia es la media de los dos Pokémon más fuertes. El Pokémon estrella de los líderes baja al 105–110 %. Un solo Pokémon muy fuerte ya no hace que los líderes, el Alto Mando y los Campeones salgan con niveles bajos. [Informe](NIVEL_ENTRENADORES.md)
+Los entrenadores normales van del 85 al 110 % del nivel de referencia, y la mayoría queda cerca del jugador. El nivel de referencia sale de los dos Pokémon más fuertes y queda cerca del primero. El Pokémon estrella de los líderes baja al 105–110 %. Un solo Pokémon muy fuerte ya no hace que los rivales salgan con niveles bajos. [Informe](NIVEL_ENTRENADORES.md)
 
 ## Repaso de pantallas en español
 
