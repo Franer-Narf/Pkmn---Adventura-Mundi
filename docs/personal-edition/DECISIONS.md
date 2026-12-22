@@ -1,3 +1,7 @@
+## Isla Privada — Fallos, casa y pesca
+
+Franer autoriza corregir los fallos de la isla, mejorar la casa y permitir la pesca. La hierba alta no tiene Pokémon salvajes y al surfear no hay encuentros, porque solo se pidió la pesca. La nueva distribución de la casa se presenta antes de aplicarla. [Informe](ISLA_PRIVADA.md)
+
 ## 10.8 — Medallas que cuentan para la obediencia
 
 Franer decide: «Las medallas iniciales bastarán, las demás no cuentan.» Se aplica así: las medallas de Hoenn, la región donde empieza la partida, fijan la obediencia en las tres regiones. Las de Johto y Kanto no la cambian. La penalización de captura por medallas que faltan sigue la misma regla, por decisión técnica. Franer pide además omitir la obediencia en los diálogos de las medallas de Johto y Kanto, en los dos idiomas. [Informe](PHASE10_8.md)

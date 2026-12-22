@@ -1,3 +1,7 @@
+## Isla Privada — Fallos, pesca y muebles
+
+Corregidos los cinco fallos de la auditoría de la isla. Se puede pescar, los muebles de la casa responden, la puerta principal se anima y las ventanas se encienden de noche. Quedan pendientes la nueva distribución de la casa, que requiere la aprobación de Franer, y la ampliación de la isla. La 10.8 sigue su curso aparte. [Informe](ISLA_PRIVADA.md)
+
 ## 10.8 — Campañas jugadas por Franer, abierta
 
 Franer autoriza la 10.8 y juega las tres campañas seguidas con ayuda de una [guía de juego](https://claude.ai/artifact/Mgm6s74EFix3xY1maVd9e1). Al prepararla aparece y se corrige un fallo: el equipo de Hoenn desobedecía al llegar a Johto y Kanto. La 10.9 requiere autorización propia. [Informe](PHASE10_8.md)

@@ -1,3 +1,7 @@
+## Isla Privada — Recorrido nuevo
+
+`PrivateIslandHome.lua` es obligatorio y cubre los arreglos, la pesca, la puerta, los muebles, el guardado en la isla y las fachadas de día y de noche. La lista queda en 404 recorridos obligatorios y 43 manuales. [Informe](ISLA_PRIVADA.md)
+
 ## 10.8 — Obediencia entre regiones
 
 `GlobalObedience.lua` se añade a la lista, que queda en 403 recorridos obligatorios y 43 manuales. `test/battle/capture.c` comprueba que solo las medallas de Hoenn quitan la penalización de captura. [Informe](PHASE10_8.md)

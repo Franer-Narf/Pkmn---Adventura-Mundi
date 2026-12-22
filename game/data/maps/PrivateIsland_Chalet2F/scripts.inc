@@ -50,3 +50,18 @@ PrivateIsland_Chalet2F_Text_Rested:
 PrivateIsland_Chalet2F_Text_Wardrobe:
 	.string "It's your wardrobe.\n"
 	.string "Change your look for free?$"
+
+PrivateIsland_Chalet2F_EventScript_Desk::
+	msgbox PrivateIsland_Chalet2F_Text_Desk, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet2F_EventScript_Dresser::
+	msgbox PrivateIsland_Chalet2F_Text_Dresser, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet2F_Text_Desk:
+	.string "Your travel notes cover the whole\n"
+	.string "desk.$"
+
+PrivateIsland_Chalet2F_Text_Dresser:
+	.string "Clean clothes, all neatly folded.$"

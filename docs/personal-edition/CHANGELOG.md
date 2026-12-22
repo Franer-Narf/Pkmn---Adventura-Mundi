@@ -1,3 +1,7 @@
+## Isla Privada — Fallos, pesca y muebles
+
+El seto y tres bordes de roca dejan de ser transitables, la hierba alta se puede cruzar, las jardineras de la fachada usan sus colores y el armario responde en sus dos mitades. Se puede pescar en el mar, el lago y el río. Los muebles de la casa responden, la puerta principal se abre al pasar y las ventanas se encienden de noche. [Informe](ISLA_PRIVADA.md)
+
 ## 10.8 — Obediencia en las tres regiones
 
 El equipo que llega de Hoenn ya no desobedece en Johto y Kanto. La obediencia y la penalización de captura miran solo las medallas de Hoenn, y 28 textos de Johto, Kanto y el Tránsito Mundial dejan de decir lo contrario en los dos idiomas. [Informe](PHASE10_8.md)

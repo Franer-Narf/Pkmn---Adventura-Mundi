@@ -8,3 +8,59 @@ PrivateIsland_Chalet1F_OnLoad:
 	setmetatile 6, 1, METATILE_PrivateChalet_Door, FALSE
 PrivateIsland_Chalet1F_End:
 	end
+
+PrivateIsland_Chalet1F_EventScript_Fridge::
+	msgbox PrivateIsland_Chalet1F_Text_Fridge, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_EventScript_Sink::
+	msgbox PrivateIsland_Chalet1F_Text_Sink, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_EventScript_Stove::
+	msgbox PrivateIsland_Chalet1F_Text_Stove, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_EventScript_Cupboard::
+	msgbox PrivateIsland_Chalet1F_Text_Cupboard, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_EventScript_Painting::
+	msgbox PrivateIsland_Chalet1F_Text_Painting, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_EventScript_Table::
+	msgbox PrivateIsland_Chalet1F_Text_Table, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_EventScript_Sofa::
+	msgbox PrivateIsland_Chalet1F_Text_Sofa, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_Text_Fridge:
+	.string "It's packed with BERRIES, drinks and\n"
+	.string "tomorrow's breakfast.$"
+
+PrivateIsland_Chalet1F_Text_Sink:
+	.string "The sink is spotless. Not a single\n"
+	.string "dirty dish.$"
+
+PrivateIsland_Chalet1F_Text_Stove:
+	.string "Last night's stew still smells\n"
+	.string "delicious.$"
+
+PrivateIsland_Chalet1F_Text_Cupboard:
+	.string "Plates, cups and a big bag of\n"
+	.string "POKéMON food.$"
+
+PrivateIsland_Chalet1F_Text_Painting:
+	.string "It's a painting of a green mountain\n"
+	.string "under a quiet sky.$"
+
+PrivateIsland_Chalet1F_Text_Table:
+	.string "The flowers on the table are fresh.\n"
+	.string "There's room for company.$"
+
+PrivateIsland_Chalet1F_Text_Sofa:
+	.string "The sofa is so soft that it's hard\n"
+	.string "to get up again.$"

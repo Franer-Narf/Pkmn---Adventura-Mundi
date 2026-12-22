@@ -1,3 +1,7 @@
+## Isla Privada — Terreno al continuar
+
+Sin cambios en el guardado v16/AMND de 131.072 B. Al continuar una partida guardada en la isla se usa el terreno de la ROM en lugar de la copia guardada, para que los arreglos se apliquen a las partidas anteriores. [Informe](ISLA_PRIVADA.md)
+
 ## 10.8 — Sin cambios de formato
 
 El guardado sigue en v16/AMND, de 131.072 B. La nueva regla de obediencia se aplica también a las partidas ya empezadas. [Informe](PHASE10_8.md)

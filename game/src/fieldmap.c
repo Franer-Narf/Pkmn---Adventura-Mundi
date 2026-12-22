@@ -152,9 +152,10 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    // The furnished rooms and the garden use fixed layouts. Older save views
-    // can still contain metatile IDs from previous artwork, so keep the ROM layout.
-    if (gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET1F
+    // The island, the furnished rooms and the garden use fixed layouts. Older save views
+    // can still contain metatile IDs or collisions from previous artwork, so keep the ROM layout.
+    if (gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_EXTERIOR
+     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET1F
      && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET2F
      && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_GARDEN)
         LoadSavedMapView();

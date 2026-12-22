@@ -60,7 +60,7 @@ const struct Tileset gTileset_Rustboro =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .swapPalettes = (1 << 6),
+    .swapPalettes = (1 << 0) | (1 << 6), // Banks 6 (chalet) and 12
     .tiles = gTilesetTiles_Rustboro,
     .palettes = gTilesetPalettes_Rustboro,
     TILESET_METATILES(gMetatiles_Rustboro, gMetatileAttributes_Rustboro),

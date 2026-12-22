@@ -1,0 +1,87 @@
+# Isla Privada — Revisión de la isla y la casa
+
+La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La distribución de la casa y el tamaño de la isla no cambian.
+
+## Decisiones de Franer
+
+- Autorización: «Primero, vamos a solucionar los fallos, mejorar la casa y permitir la pesca.»
+- Queda pendiente la ampliación de la isla, que Franer comentará después.
+- La nueva distribución de la casa requiere su aprobación antes de aplicarla.
+
+## Fallos corregidos
+
+| Fallo | Arreglo |
+|---|---|
+| Se podía andar sobre los 14 arbustos del seto, detrás de la casa | Son sólidos |
+| Se podía entrar en tres bordes de roca | Son sólidos |
+| La hierba alta frenaba como un muro | Se puede cruzar en las 65 casillas unidas al terreno accesible; no hay Pokémon salvajes en ella |
+| Tres jardineras de la fachada tenían piezas de otro color | Usan las piezas correctas |
+| El armario solo respondía en su mitad izquierda | Responde en las dos |
+
+Una partida guardada en la isla conserva una copia del terreno cercano. Al continuar se usa ahora el terreno de la ROM, igual que en la casa y la parcela, para que los arreglos se apliquen también a esas partidas.
+
+## Pesca
+
+Se pesca en el mar, el lago y el río. No hay encuentros al surfear.
+
+| Caña | Pokémon |
+|---|---|
+| Vieja | Magikarp, Tentacool |
+| Buena | Magikarp, Tentacool, Wailmer |
+| Súper | Wailmer, Horsea, Staryu, Sharpedo |
+
+## Casa
+
+- Responden la nevera, el fregadero, la cocina, la alacena, los cuadros, las estanterías, la mesa, el sofá, la tele, el escritorio y la cómoda. La tele emite sus programas habituales.
+- La cama se puede usar desde cualquier lado.
+- La puerta principal se abre y se cierra al pasar.
+- De noche se encienden las ventanas de las dos fachadas.
+
+## Comprobaciones
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateIslandHome.lua`, en las dos ROM | 58/58 en cada una |
+| `PrivateIslandJirachi.lua` | 23/23 |
+| `FishingAcrossRegions.lua` | 176/176 |
+| `VerifyPrivateIsland.py` y `VerifyPrivateGarden.py` | PASS |
+| `test/validate-host.py` | 44/44 |
+| `check.py`, `widths.py` e `inventory.py --verify-rom` | PASS, 0 infracciones |
+| `verify_arceus_exclusion.py`, en la ROM inglesa | PASS |
+
+`PrivateIslandHome.lua` es nuevo y obligatorio. Recorre los arreglos, pesca con las tres cañas, cruza la puerta en los dos sentidos, usa cada mueble, guarda y continúa en la isla y captura las fachadas de día y de noche. Los recorridos manuales del chalet y la parcela necesitan partidas que no están en el repositorio y no se han repetido.
+
+`VerifyPrivateGarden.py` tomaba como referencia una etiqueta que no está en el repositorio remoto. Usa ahora el commit equivalente, `6fab1251`.
+
+Los hashes y tamaños incluyen el arreglo de obediencia de la 10.8 (`ee990f87`), pero no su cambio posterior de textos de medallas (`99d9317e`). Con las dos cosas unidas se repitieron la compilación inglesa, `PrivateIslandHome.lua` y `check.py`.
+
+| Artefacto | SHA-256 |
+|---|---|
+| ROM inglesa | `36639d58b6b1ee51b67f41066000a96769ac74d1282ca9dca0913955ba532fab` |
+| ELF inglés | `d6ae6ee459659aa7b52b4fd86e1043d25bc989546621b4afadf9f5cb311a3119` |
+| Mapa inglés | `fa814ebef75f58843c3ed7399e2ea80615a4a0d09399e1629fd522a9add28660` |
+| ROM española | `4fc6d0c207e13e058a71046ee6393c9a6de2ffaa0b08972df53cfe54dae658cb` |
+| ELF español | `8d534ab782b969270ab055ad9f87c0d0bf4fb8a458943e142675b96d3d448b85` |
+| Mapa español | `3cefcfcd69a1ebfb514363fe32df083d790e7a5dccbc3b10e219245d2931d478` |
+
+## Tamaño
+
+| Recurso | ROM inglesa | ROM española |
+|---|---|---|
+| ROM | 23.040.744 B (+1.774 B) | 23.153.700 B (+1.809 B) |
+| EWRAM | 239.556 B | 239.556 B |
+| IWRAM | 28.216 B | 28.216 B |
+
+El guardado no cambia. Las ROM no se publican en el repositorio.
+
+## Reproducción
+
+Desde `game/`:
+
+```sh
+make modern -j4
+python3 tools/localization/build_es.py
+python3 test/overworld/VerifyPrivateIsland.py
+python3 test/overworld/VerifyPrivateGarden.py
+python3 test/overworld/NativeRunner.py run test/overworld/lua/PrivateIslandHome.lua adventuramundi.gba
+```
