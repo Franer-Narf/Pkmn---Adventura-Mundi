@@ -1,6 +1,6 @@
 ## Encuentros con los ayudantes de los profesores
 
-Tras la Liga de Hoenn aparecen por las tres regiones los ayudantes de Abedul, Oak y Elm, cada 2 a 7 días del juego. Charlan, dan regalos y proponen combates. Un objeto clave, la Pulsera Gemela, se entrega a uno de ellos y abre una historia romántica con una escena al atardecer y visitas a Isla Privada. [Informe](AYUDANTES.md)
+Tras la Liga de Hoenn aparecen por las tres regiones los ayudantes de Abedul, Oak y Elm, cada 2 a 7 días del juego. Charlan, dan regalos y proponen combates. Un objeto clave, la Pulsera Gemela, se entrega a uno de ellos y abre una historia romántica con una escena al atardecer y visitas a Isla Privada, también dentro del chalet. [Informe](AYUDANTES.md)
 
 ## Continuidad entre regiones
 

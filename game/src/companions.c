@@ -28,7 +28,6 @@
 #define TOGETHER_TALKS 5
 #define FRIEND_TALKS 4
 #define TOGETHER_GOODBYES 3
-#define ISLAND_GREETINGS 3
 
 #define SEED_ENCOUNTER 0x436F6D70
 #define SEED_ISLAND    0x49736C61
@@ -70,7 +69,7 @@ struct Encounter
     enum CompanionId companion;
     u8 activity;
     u8 gift;
-    u8 greeting;
+    u8 spot; // Index in sIslandSpots
     u8 nextInDays;
 };
 
@@ -109,21 +108,31 @@ static const struct
     {ITEM_PP_UP, 1}, {ITEM_RARE_CANDY, 1}, {ITEM_STAR_PIECE, 1},
 };
 
+#define SPOTS_OUTSIDE 3 // The rest are in the chalet
+
+// In the order of COMPANION_TEXT_GREET_ISLAND1 and COMPANION_TEXT_GREET_HOME1.
 static const struct
 {
+    u16 map;
+    u8 localId;
     u8 x;
     u8 y;
     u8 elevation;
 } sIslandSpots[] =
 {
-    {47, 63, 3}, // By the pier. The sunset is always here.
-    {55, 47, 3}, // By the lake.
-    {46, 35, 4}, // In front of the house.
+    {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 47, 63, 3}, // By the pier. The sunset is always here.
+    {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 55, 47, 3}, // By the lake.
+    {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 46, 35, 4}, // In front of the house.
+    {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 3, 3, 3}, // Kitchen.
+    {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 13, 4, 3}, // Fireplace.
+    {MAP_PRIVATE_ISLAND_CHALET2F, LOCALID_PRIVATE_CHALET2F_COMPANION, 17, 3, 3}, // Study.
 };
+STATIC_ASSERT(COMPANION_TEXT_GREET_HOME1 == COMPANION_TEXT_GREET_ISLAND1 + SPOTS_OUTSIDE
+           && COMPANION_TEXT_FRIEND1 == COMPANION_TEXT_GREET_ISLAND1 + ARRAY_COUNT(sIslandSpots), OneGreetingPerIslandSpot);
 
 static EWRAM_DATA bool8 sSunset = FALSE;
 static EWRAM_DATA u8 sActivity = 0;
-static EWRAM_DATA u8 sGreeting = 0;
+static EWRAM_DATA u8 sIslandSpot = 0;
 
 static struct CompanionState *GetState(void)
 {
@@ -225,7 +234,7 @@ static struct Encounter RollIslandVisit(bool32 *visits)
     encounter.companion = GetState()->partner;
     encounter.activity = LocalRandom(&rng) % COMPANION_ACTIVITY_COUNT;
     encounter.gift = LocalRandom(&rng) % ARRAY_COUNT(sGifts);
-    encounter.greeting = LocalRandom(&rng) % ISLAND_GREETINGS;
+    encounter.spot = LocalRandom(&rng) % (PrivateIsland_HasChalet() ? ARRAY_COUNT(sIslandSpots) : SPOTS_OUTSIDE);
     return encounter;
 }
 
@@ -240,13 +249,27 @@ static void Show(enum CompanionId companion)
     FlagClear(FLAG_HIDE_COMPANION);
 }
 
-static void PlaceOnIsland(u32 spot)
+static bool32 IsIslandMap(u32 map)
 {
-    struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[LOCALID_PRIVATE_ISLAND_COMPANION - 1];
+    for (u32 i = 0; i < ARRAY_COUNT(sIslandSpots); i++)
+    {
+        if (sIslandSpots[i].map == map)
+            return TRUE;
+    }
+    return FALSE;
+}
 
+static void ShowOnIsland(enum CompanionId companion, u32 spot)
+{
+    struct ObjectEventTemplate *template;
+
+    if (sIslandSpots[spot].map != GetCurrentMap())
+        return;
+    template = &gSaveBlock1Ptr->objectEventTemplates[sIslandSpots[spot].localId - 1];
     template->x = sIslandSpots[spot].x;
     template->y = sIslandSpots[spot].y;
     template->elevation = sIslandSpots[spot].elevation;
+    Show(companion);
 }
 
 static void OnIslandLoad(void)
@@ -257,18 +280,15 @@ static void OnIslandLoad(void)
 
     if (IsSunsetReady())
     {
-        PlaceOnIsland(0);
-        Show(state->partner);
+        ShowOnIsland(state->partner, 0);
         return;
     }
     if (!state->together)
         return;
 
     visit = RollIslandVisit(&visits);
-    if (!visits)
-        return;
-    PlaceOnIsland(visit.greeting % ARRAY_COUNT(sIslandSpots));
-    Show(visit.companion);
+    if (visits)
+        ShowOnIsland(visit.companion, visit.spot);
 }
 
 // Runs in every map load, before the map's own transition script and the first objects.
@@ -310,6 +330,8 @@ void Companions_OnMapLoad(void)
             Show(state->partner);
         return;
     case MAP_PRIVATE_ISLAND_EXTERIOR:
+    case MAP_PRIVATE_ISLAND_CHALET1F:
+    case MAP_PRIVATE_ISLAND_CHALET2F:
         OnIslandLoad();
         return;
     }
@@ -335,7 +357,7 @@ static void BeginEncounter(const struct Encounter *encounter)
     GetTalks()->gift = encounter->gift;
     FlagClear(FLAG_COMPANION_GIFT_WAITING);
     sActivity = encounter->activity;
-    sGreeting = encounter->greeting;
+    sIslandSpot = encounter->spot;
 }
 
 void Companion_ScrStart(struct ScriptContext *ctx)
@@ -345,7 +367,7 @@ void Companion_ScrStart(struct ScriptContext *ctx)
     struct Encounter encounter;
 
     gSpecialVar_Result = COMPANION_TALK_AGAIN;
-    if (map == MAP_LITTLEROOT_TOWN || map == MAP_PRIVATE_ISLAND_EXTERIOR)
+    if (map == MAP_LITTLEROOT_TOWN || IsIslandMap(map))
     {
         state->companion = state->partner;
         if (IsSunsetReady())
@@ -360,7 +382,7 @@ void Companion_ScrStart(struct ScriptContext *ctx)
         return;
     }
 
-    if (map == MAP_PRIVATE_ISLAND_EXTERIOR)
+    if (IsIslandMap(map))
     {
         bool32 visits;
 
@@ -384,8 +406,8 @@ void Companion_ScrStart(struct ScriptContext *ctx)
 
 static u32 PickGreeting(void)
 {
-    if (GetCurrentMap() == MAP_PRIVATE_ISLAND_EXTERIOR)
-        return COMPANION_TEXT_GREET_ISLAND1 + sGreeting;
+    if (IsIslandMap(GetCurrentMap()))
+        return COMPANION_TEXT_GREET_ISLAND1 + sIslandSpot;
     return COMPANION_TEXT_GREET_ROUTE104 + GetState()->place - 1;
 }
 

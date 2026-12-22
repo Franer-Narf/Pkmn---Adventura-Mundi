@@ -10,7 +10,8 @@
 --   pallet    the Kanto arrival scene: one Luxury Ball, both leave
 --   newbark   the Johto arrival scene, only for a Kanto champion: Soothe Bell and Twin Bracelet
 --   nobody    without the bracelet given, three won Leagues bring no sunset
---   bracelet  the bracelet, the sunset in Littleroot or on the island, and the days on the island
+--   bracelet  the bracelet, the sunset in Littleroot or on the island, and the days on the island:
+--             outdoors only without the chalet, and also inside it once it is bought
 --   oldsave   a save made on a map before it had its companion gets it repaired on Continue
 --
 -- Setup writes story flags, vars and play time and warps; every trigger is real input.
@@ -27,6 +28,7 @@ local VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY = 0x4091, 0x409B, 0x409
 local VAR_STARTER_MON = 0x4023
 local MET_KANTO, KANTO_DONE, MET_JOHTO, JOHTO_GIFT, JOHTO_DONE, GIFT_WAITING = 0x31, 0x32, 0x33, 0x34, 0x35, 0x36
 local KANTO_CHAMPION, JOHTO_CHAMPION, HOENN_CHAMPION = 0xA48, 0xA49, 0xA4A
+local HIDE_COMPANION, ISLAND_OWNED, ISLAND_CHALET = 0x2F, 0xDD8, 0xDD9
 local ITEM_LUXURY_BALL, ITEM_SOOTHE_BELL, ITEM_TWIN_BRACELET = 14, 463, 894
 local GIFTS = { 3, 10, 152, 71, 102, 144 } -- sGifts in src/companions.c
 local TEMPLATES, TEMPLATE_SIZE = 3988, 24  -- SaveBlock1.objectEventTemplates
@@ -316,7 +318,22 @@ scenario("nobody", function(tag, gender)
   end
 end)
 
-local SPOTS = { { 47, 63 }, { 55, 47 }, { 46, 35 } }
+-- sIslandSpots in src/companions.c: map number in group 101, local id of its companion, position.
+local SPOTS = { { 0, 5, 47, 63 }, { 0, 5, 55, 47 }, { 0, 5, 46, 35 }, { 1, 1, 3, 3 }, { 1, 1, 13, 4 }, { 2, 1, 17, 3 } }
+local ISLAND_ROOMS = { ISLAND, { "Chalet1F", 101, 1, 8, 9 }, { "Chalet2F", 101, 2, 19, 3 } }
+-- The spots where the partner is today, from the companion's flag and template in each of the three maps.
+local function islandSpots()
+  local found = {}
+  for _, room in ipairs(ISLAND_ROOMS) do
+    warp(room, room[4], room[3] == 0 and 65 or room[5])
+    for s, q in ipairs(SPOTS) do
+      local template = F.sb1() + TEMPLATES + (q[2] - 1) * TEMPLATE_SIZE
+      if q[1] == room[3] and not flag(HIDE_COMPANION) and F.r8(template) == q[2]
+        and F.r16(template + 4) == q[3] and F.r16(template + 6) == q[4] then found[#found + 1] = s end
+    end
+  end
+  return found
+end
 scenario("bracelet", function(tag, gender)
   for _, id in ipairs({ MET_KANTO, MET_JOHTO, KANTO_DONE, JOHTO_DONE }) do setFlag(id) end
   for who = 1, 3 do
@@ -378,27 +395,37 @@ scenario("bracelet", function(tag, gender)
       F.check(t .. ": they go home", not objectAt(spot[4], spot[5]))
       warp(LITTLEROOT, 10, 13)
       F.check(t .. ": the sunset happens once", not objectAt(10, 11))
-      local visits, places = 0, {}
-      for d = 1, 15 do
+      local visits, places, single = 0, {}, true
+      local function islandDay(d)
         setDay(80 + d); setVar(VAR_NEXT_DAY, 200)
-        warp(ISLAND, 47, 65)
-        for s, q in ipairs(SPOTS) do
-          warp(ISLAND, q[1], q[2] + 1)
-          if isCompanion(objectAt(q[1], q[2]), who) then
-            visits = visits + 1
-            if not places[s] then
-              places[s] = true
-              F.shot(t .. "_island" .. s)
-              F.face("Up")
-              F.check(t .. ": a talk on the island ends", play(t .. "_isla", "B").back and var(VAR_ISLAND_DAY) == today(), where())
-              F.check(t .. ": the island does not book the meetings", var(VAR_NEXT_DAY) == 200)
-            end
-          end
-        end
+        local found = islandSpots()
+        single = single and #found <= 1
+        local s = found[1]
+        if not s then return end
+        visits = visits + 1
+        if places[s] then return end
+        places[s] = true
+        local q = SPOTS[s]
+        warp({ "Spot", 101, q[1] }, q[3], q[4] + 1)
+        F.check(t .. ": stands at spot " .. s, isCompanion(objectAt(q[3], q[4]), who))
+        F.shot(t .. "_island" .. s)
+        F.face("Up")
+        F.check(t .. ": a talk at spot " .. s .. " ends", play(t .. "_isla" .. s, "B").back and var(VAR_ISLAND_DAY) == today(), where())
+        F.check(t .. ": the island does not book the meetings", var(VAR_NEXT_DAY) == 200)
       end
+      setFlag(ISLAND_OWNED); setFlag(ISLAND_CHALET, false)
+      for d = 1, 15 do islandDay(d) end
       F.L(string.format("  %s: on the island %d of 15 days", t, visits))
       F.check(t .. ": on the island on most days, not all", visits >= 7 and visits <= 14, visits)
-      F.check(t .. ": in the three spots", places[1] and places[2] and places[3])
+      F.check(t .. ": in the three spots outdoors", places[1] and places[2] and places[3])
+      F.check(t .. ": not in the house before it is bought", not (places[4] or places[5] or places[6]))
+      setFlag(ISLAND_CHALET)
+      local days = 0
+      while days < 60 and not (places[4] and places[5] and places[6]) do days = days + 1; islandDay(15 + days) end
+      F.L(string.format("  %s: seen in every room of the house after %d days", t, days))
+      F.check(t .. ": in the three spots of the house", places[4] and places[5] and places[6], days)
+      F.check(t .. ": never in two spots on the same day", single)
+      setFlag(ISLAND_OWNED, false); setFlag(ISLAND_CHALET, false)
     end
   end
 end)
