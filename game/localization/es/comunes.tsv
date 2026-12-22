@@ -141,27 +141,27 @@ data/scripts/berry_blender.inc::BerryBlender_Text_BlenderForFour	BERRY BLENDER f
 data/scripts/berry_tree.inc::BerryTree_Text_ItsSoftLoamySoil	It's soft, loamy soil.$	Es un suelo suave y fértil.$
 data/scripts/berry_tree.inc::BerryTree_Text_WantToPlant	It's soft, loamy soil.\nWant to plant a BERRY?$	Es un suelo suave y fértil.\n¿Quieres plantar una BAYA?$
 data/scripts/berry_tree.inc::BerryTree_Text_PlantedOneBerry	{PLAYER} planted one {STR_VAR_1} in\nthe soft, loamy soil.$	{PLAYER} plantó una {STR_VAR_1} en\nel suelo suave y fértil.$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage1	This is where you planted the\n{STR_VAR_1}!$	¡Aquí plantaste el\n{STR_VAR_1}!$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage1#2	One {STR_VAR_1} was planted here.$	Se plantó una {STR_VAR_1} aquí.$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage1	This is where you planted the\n{STR_VAR_1}!$	¡Aquí plantaste una\n{STR_VAR_1}!$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage1#2	One {STR_VAR_1} was planted here.$	Aquí se plantó una {STR_VAR_1}.$
 data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage2	The {STR_VAR_1} is sprouting!$	¡La {STR_VAR_1} está brotando!$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage2#2	{STR_VAR_1} has sprouted.$	{STR_VAR_1} ha brotado.$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage2#2	{STR_VAR_1} has sprouted.$	La Baya {STR_VAR_1} ha brotado.$
 data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage3	The {STR_VAR_1}'s seedling is growing well!$	¡El brote de {STR_VAR_1} está\ncreciendo bien!$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage3#2	This {STR_VAR_1} plant is growing taller.$	¡Esta planta de {STR_VAR_1} está creciendo más alta!$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStageTrunk	The {STR_VAR_1}'s trunk is getting bigger!$	¡El tronco de {STR_VAR_1} está\ncreciendo más grande!$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage3#2	This {STR_VAR_1} plant is growing taller.$	¡La planta de {STR_VAR_1}\nestá cada vez más alta!$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStageTrunk	The {STR_VAR_1}'s trunk is getting bigger!$	¡El tronco de {STR_VAR_1}\nes cada vez más grueso!$
 data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStageBudding	The {STR_VAR_1} tree has buds!$	¡El árbol de {STR_VAR_1}\ntiene capullos!$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage4	The {STR_VAR_1} tree is in bloom!$	¡El árbol de {STR_VAR_1} está en flor!$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage4#2	These {STR_VAR_1} flowers are blooming\n{STR_VAR_2}.$	Estas flores de {STR_VAR_1} están floreciendo\n{STR_VAR_2}.$
-data/scripts/berry_tree.inc::BerryTree_Text_CareAdverbGreat	very beautifully$	muy bellamente$
-data/scripts/berry_tree.inc::BerryTree_Text_CareAdverbPoor	cutely$	lindamente$
-data/scripts/berry_tree.inc::BerryTree_Text_CareAdverbGood	prettily$	hermosamente$
-data/scripts/berry_tree.inc::BerryTree_Text_WantToPick	You found {STR_VAR_2} {STR_VAR_1}!\pDo you want to pick the\n{STR_VAR_1}?$	¡Encontraste {STR_VAR_2} {STR_VAR_1}!\p¿Quieres recoger el\n{STR_VAR_1}?$
-data/scripts/berry_tree.inc::BerryTree_Text_PickedTheBerry	{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}.$	{PLAYER} recogió el\n{STR_VAR_2} {STR_VAR_1}.$
-data/scripts/berry_tree.inc::BerryTree_Text_PutAwayBerry	{PLAYER} put away the {STR_VAR_1}\nin the BAG's BERRIES POCKET.\pThe soil returned to its soft and\nloamy state.$	{PLAYER} guardó el {STR_VAR_1}\nen el BOLSILLO DE BAYAS de la MOCHILA.\pEl suelo volvió a su estado suave y\nfértil.$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryPocketFull	The BAG's BERRIES POCKET is full.\pThe {STR_VAR_1} couldn't be taken.$	El BOLSILLO DE BAYAS de la MOCHILA\nestá lleno.\pNo se pudo tomar el {STR_VAR_1}.$
-data/scripts/berry_tree.inc::BerryTree_Text_BerryLeftUnpicked	{PLAYER} left the {STR_VAR_1}\nunpicked.$	{PLAYER} dejó el {STR_VAR_1}\nsin recoger.$
-data/scripts/berry_tree.inc::BerryTree_Text_WantToWater	Want to water the {STR_VAR_1} with the\nWAILMER PAIL?$	¿Quieres regar el {STR_VAR_1} con la\nWailmegadera?$
-data/scripts/berry_tree.inc::BerryTree_Text_WateredTheBerry	{PLAYER} watered the {STR_VAR_1}.$	{PLAYER} regó el {STR_VAR_1}.$
-data/scripts/berry_tree.inc::BerryTree_Text_PlantIsDelighted	The plant seems to be delighted.$	La planta parece estar encantada.$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage4	The {STR_VAR_1} tree is in bloom!$	¡El árbol de {STR_VAR_1}\nestá en flor!$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryGrowthStage4#2	These {STR_VAR_1} flowers are blooming\n{STR_VAR_2}.$	Las flores de {STR_VAR_1}\nestán {STR_VAR_2}.$
+data/scripts/berry_tree.inc::BerryTree_Text_CareAdverbGreat	very beautifully$	preciosas$
+data/scripts/berry_tree.inc::BerryTree_Text_CareAdverbPoor	cutely$	bonitas$
+data/scripts/berry_tree.inc::BerryTree_Text_CareAdverbGood	prettily$	muy bonitas$
+data/scripts/berry_tree.inc::BerryTree_Text_WantToPick	You found {STR_VAR_2} {STR_VAR_1}!\pDo you want to pick the\n{STR_VAR_1}?$	¡Encontraste {STR_VAR_2} {STR_VAR_1}!\p¿Quieres recoger\n{STR_VAR_1}?$
+data/scripts/berry_tree.inc::BerryTree_Text_PickedTheBerry	{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}.$	{PLAYER} ha recogido\n{STR_VAR_2} {STR_VAR_1}.$
+data/scripts/berry_tree.inc::BerryTree_Text_PutAwayBerry	{PLAYER} put away the {STR_VAR_1}\nin the BAG's BERRIES POCKET.\pThe soil returned to its soft and\nloamy state.$	{PLAYER} guardó {STR_VAR_1}\nen el BOLSILLO DE BAYAS de la MOCHILA.\pEl suelo volvió a su estado suave y\nfértil.$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryPocketFull	The BAG's BERRIES POCKET is full.\pThe {STR_VAR_1} couldn't be taken.$	El BOLSILLO DE BAYAS de la MOCHILA\nestá lleno.\pNo hay sitio para {STR_VAR_1}.$
+data/scripts/berry_tree.inc::BerryTree_Text_BerryLeftUnpicked	{PLAYER} left the {STR_VAR_1}\nunpicked.$	{PLAYER} dejó {STR_VAR_1}\nsin recoger.$
+data/scripts/berry_tree.inc::BerryTree_Text_WantToWater	Want to water the {STR_VAR_1} with the\nWAILMER PAIL?$	¿Quieres regar la Baya {STR_VAR_1}\ncon la Wailmegadera?$
+data/scripts/berry_tree.inc::BerryTree_Text_WateredTheBerry	{PLAYER} watered the {STR_VAR_1}.$	{PLAYER} regó la Baya {STR_VAR_1}.$
+data/scripts/berry_tree.inc::BerryTree_Text_PlantIsDelighted	The plant seems to be delighted.$	La planta parece muy contenta.$
 data/scripts/berry_tree.inc::BerryTree_Text_WantToPick_Mutation	You found {STR_VAR_2} {STR_VAR_1}\nand 1 {STR_VAR_3}!\pDo you want to pick them?$	¡Has encontrado {STR_VAR_2}\n{STR_VAR_1} y 1 {STR_VAR_3}!\p¿Quieres recogerlas?$
 data/scripts/berry_tree.inc::BerryTree_Text_BerryLeftUnpicked_Mutation	{PLAYER} left the {STR_VAR_1}\nand the {STR_VAR_3} unpicked.$	{PLAYER} dejó {STR_VAR_1}\ny {STR_VAR_3} sin recoger.$
 data/scripts/berry_tree.inc::BerryTree_Text_BerryPocketFull_Mutation	The BAG's BERRIES POCKET is full.\pThe {STR_VAR_1} and the\n{STR_VAR_3} couldn't be taken.$	El BOLSILLO de BAYAS está lleno.\pNo se han podido recoger {STR_VAR_1}\ny {STR_VAR_3}.$
@@ -610,7 +610,7 @@ data/scripts/mauville_man.inc::MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipA
 data/scripts/mauville_man.inc::MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou	But, hey, I taught you what's hip and\nhappening already.\pI'd like to spread the good word to\nother folks.$	Eh, si ya te he enseñado lo\nque más molaba…\p¡Yo quiero compartir las modas\ncon más gente, no solo contigo!$
 data/scripts/mauville_man.inc::MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach	But, hey, you already know a lot about\nwhat's hip and happening.\pI've got nothing new to teach you!$	Eh, pero si tú ya sabes mogollón de\ntodo lo que está a la última…\p¡No puedo enseñarte nada!$
 data/scripts/mauville_man.inc::MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord	Hey, have you heard about\n“{STR_VAR_1}”?\pWhat's it mean? Well…\nAsk your daddy or mommy, okay?$	Eh, ¿has oído hablar de\n“{STR_VAR_1}”?\p¿Que qué significa? Si no lo sabes…,\n¡pregúntaselo a tus amigos!$
-data/scripts/mystery_event_club.inc::Text_IdLoveToHearYourProfile	Hi, glad to meet you!\p…That's unfriendly of you.\nHow about saying hi back?\pSo, come on, tell me about\nyourself.\pI'd love to hear your profile!$	¡Hola, encantado de conocerte!\p…Qué poco simpático eres.\n¿Por qué no me saludas?\pVenga, cuéntame algo sobre ti.\p¡Me encantaría oír tu perfil!$
+data/scripts/mystery_event_club.inc::Text_IdLoveToHearYourProfile	Hi, glad to meet you!\p…That's unfriendly of you.\nHow about saying hi back?\pSo, come on, tell me about\nyourself.\pI'd love to hear your profile!$	¡Hola, encantado de conocerte!\p…No eres muy amable.\n¿Por qué no me saludas?\pVenga, cuéntame algo sobre ti.\p¡Me encantaría oír tu perfil!$
 data/scripts/mystery_event_club.inc::Text_TellMeWhatsYourProfile	Tell me something good about\nyourself. What's your profile?$	Cuéntame algo bueno de ti.\n¿Cuál es tu perfil?$
 data/scripts/mystery_event_club.inc::Text_ExplainProfile	A profile is written using four\nwords or phrases.\pThere're plenty of words to choose\nfrom for your profile.\pThe words and phrases are placed\nin several convenient groups.\pFirst, choose a group, then choose\na word or phrase.\p…It's easier than it sounds.\nWhy don't you try it?$	Un perfil se escribe con cuatro\npalabras o frases.\pHay un montón de palabras para elegir.\pEstán repartidas en varios grupos para\nque sea más cómodo.\pPrimero elige un grupo y luego una\npalabra o frase.\p…Es más fácil de lo que parece.\n¿Por qué no lo intentas?$
 data/scripts/mystery_event_club.inc::Text_WhatsYourProfile	What's your profile?$	¿Cuál es tu perfil?$
@@ -641,8 +641,8 @@ data/scripts/profile_man.inc::ProfileMan_Text_FantasticProfile	F-fantastic!\pYou
 data/scripts/profile_man.inc::ProfileMan_Text_YouKnowSecretSaying	Oh?\nYou know the secret saying!\pThat means you're now a fellow member\nof the MYSTERY EVENT CLUB!$	¿Eh?\n¡Conoces la contraseña secreta!\p¡Eso te convierte en miembro del CLUB\nde los REGALOS MISTERIOSOS!$
 data/scripts/repel.inc::Text_SprayWoreOff	{STR_VAR_1}'s effect wore off…$	El efecto de {STR_VAR_1}\nha desaparecido…$
 data/scripts/repel.inc::Text_SprayWoreOffAskUseAnother	{STR_VAR_1}'s effect wore off!\nUse another?$	¡El efecto de {STR_VAR_1} ha\ndesaparecido! ¿Usar otro?$
-data/scripts/repel.inc::Text_SprayWoreOffAskUseX	{STR_VAR_1}'s effect wore off…\nUse a {STR_VAR_2}?$	El efecto de {STR_VAR_1}\nha desaparecido… ¿Usar\lun {STR_VAR_2}?$
-data/scripts/repel.inc::Text_SprayWoreOffUseX	{PLAYER} used the\n{STR_VAR_2}.$	{PLAYER} usó el\n{STR_VAR_2}.$
+data/scripts/repel.inc::Text_SprayWoreOffAskUseX	{STR_VAR_1}'s effect wore off…\nUse a {STR_VAR_2}?$	El efecto de {STR_VAR_1}\nha desaparecido… ¿Usar\l{STR_VAR_2}?$
+data/scripts/repel.inc::Text_SprayWoreOffUseX	{PLAYER} used the\n{STR_VAR_2}.$	{PLAYER} usó\n{STR_VAR_2}.$
 data/scripts/route23.inc::Text_OnlySkilledTrainersAllowedThrough	Only truly skilled TRAINERS are\nallowed through.\pYou don't have the {STR_VAR_1}\nyet!$	Solo pueden pasar los ENTRENADORES\nmás hábiles.\p¡Aún no tienes la {STR_VAR_1}!$
 data/scripts/route23.inc::Text_CantLetYouPass	Rules are rules.\nI can't let you pass.$	Las normas son las normas.\nNo puedo dejarte pasar.$
 data/scripts/route23.inc::Text_OhThatsBadgeGoRightAhead	Oh! That is the {STR_VAR_1}!\nGo right ahead.$	¡Oh! ¡Es la {STR_VAR_1}!\nAdelante, pasa.$

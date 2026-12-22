@@ -19,7 +19,7 @@ src/battle_main.c::gTrainerClasses[TRAINER_CLASS_PKMN_TRAINER_1]	{PKMN} TRAINER	
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_PKMN_TRAINER_2]	{PKMN} TRAINER	ENTRENADOR
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_HIKER]	HIKER	MONTAÑERO
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_TEAM_AQUA]	TEAM AQUA	EQUIPO AQUA
-src/battle_main.c::gTrainerClasses[TRAINER_CLASS_PKMN_BREEDER]	{PKMN} BREEDER	CRIAPokémon
+src/battle_main.c::gTrainerClasses[TRAINER_CLASS_PKMN_BREEDER]	{PKMN} BREEDER	CRIAPOKéMON
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_COOLTRAINER]	COOLTRAINER	ENTRE. GUAY
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_BIRD_KEEPER]	BIRD KEEPER	ORNITÓLOGO
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_COLLECTOR]	COLLECTOR	POKéCOLECTOR
