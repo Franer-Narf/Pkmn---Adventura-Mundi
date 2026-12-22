@@ -421,6 +421,7 @@ CollectionEncounters	lua/CollectionEncounters.lua	personal	0	manual
 ConfirmAdventuraOverwrite	lua/ConfirmAdventuraOverwrite.lua	../../../docs/personal-edition/phase1-1-fixtures/derived/synthetic-v15.sav	0	required
 FollowerInteractions	lua/FollowerInteractions.lua	../../../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav	0	required
 GlobalTeamCenters	lua/GlobalTeamCenters.lua	fresh	0	required
+GlobalObedience	lua/GlobalObedience.lua	fresh	0	required
 GlobalTeamOpenings	lua/GlobalTeamOpenings.lua	fresh	0	required
 GlobalTeamTravel	lua/GlobalTeamTravel.lua	fresh	0	required
 HoennFrontierGate	lua/HoennFrontierGate.lua	fresh	0	required

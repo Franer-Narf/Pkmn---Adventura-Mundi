@@ -266,7 +266,7 @@ static void SetRegionArrivalRespawn(enum Region region)
 // Fly is a cross-region entry too. The Battle Frontier and the event islands sit on Hoenn's region
 // map, so a player who reached them from Kanto or Johto (the Hub gate, the Olivine board) can Fly
 // to a mainland Hoenn city without passing either kind of crossing above. Like the Frontier dock
-// ferry it keeps the party, but it must not keep the previous region's obedience badges
+// ferry it keeps the party, but it must not keep the previous region's badge gates
 // or whiteout respawn. Flying to the Frontier claims nothing: it is region-agnostic.
 void RegionHub_ClaimRegionForFlyDestination(u32 mapSec)
 {
@@ -383,8 +383,7 @@ void RegionHub_ScrCountWorldTourBadges(struct ScriptContext *ctx)
 }
 
 // Region-switch: box the player's entire party into the global PC. The party is fully
-// retrievable later; obedience while it is out is enforced by the CURRENT region's badges
-// (see battle_util.c). Each present mon is copied via CopyMonToPC then cleared; if the PC
+// retrievable later. Each present mon is copied via CopyMonToPC then cleared; if the PC
 // fills up mid-transfer the remaining mons stay in the party (partial deposit).
 // CalculatePlayerPartyCount() resyncs the count afterward (CompactPartySlots does not).
 // callnative for the gate attendants: VAR_RESULT = TRUE when a real cross can deposit the

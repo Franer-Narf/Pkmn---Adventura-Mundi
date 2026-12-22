@@ -9893,7 +9893,7 @@ static u32 ComputeCaptureOdds(u32 wildMonBattler, u32 playerBattler)
     u8 badgeCount = 0;
     for (u32 i = 0; i < NUM_BADGES; i++)
     {
-        if (HasCurrentRegionBadge(i)) // current region's badges (per-region bank)
+        if (HasBadge(REGION_HOENN, i)) // same rule as obedience
             badgeCount++;
     }
     if (GetConfig(B_MISSING_BADGE_CATCH_MALUS) == GEN_8 && badgeCount < NUM_BADGES && gBattleMons[playerBattler].level < battleMon->level)

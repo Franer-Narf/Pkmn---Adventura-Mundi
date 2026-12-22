@@ -326,9 +326,9 @@ bool8 FlagGet(u16 id)
 // Per-region gym badges (K9). Hoenn keeps the native FLAG_BADGE01..08_GET system flags;
 // Kanto and Johto store their 8 badges at the head of their per-region flag bank (see
 // region_flags.h). badgeIndex is 0..7 in that region's gym order. Every badge consumer
-// (obedience cap, level/EV caps, HM field-move gate, catch malus, badge counters) reads
-// the CURRENT region's badges through these so completing one region never lights up
-// another's badges.
+// (level/EV caps, HM field-move gate, badge counters) reads the CURRENT region's badges
+// through these so completing one region never lights up another's badges. Obedience and the
+// catch malus are the exception: the team is shared, so they always read Hoenn's badges.
 u16 GetBadgeFlag(enum Region region, u8 badgeIndex)
 {
     badgeIndex &= (NUM_BADGES - 1); // 0..7 — keeps the flag id provably inside the region's
@@ -352,7 +352,7 @@ bool8 HasCurrentRegionBadge(u8 badgeIndex)
     return HasBadge(GetCurrentRegion(), badgeIndex);
 }
 
-// Battle-context variant: obedience and EV caps follow the ACTIVE campaign
+// Battle-context variant: EV caps and the whiteout fine follow the ACTIVE campaign
 // region, not the map — a hub (MAPSEC_SPECIAL_AREA) battle must not fall back to Hoenn's badges.
 bool8 HasActiveRegionBadge(u8 badgeIndex)
 {

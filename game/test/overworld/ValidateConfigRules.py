@@ -424,8 +424,8 @@ def obedience_table():
     src = read("src/battle_util.c")
     body = src[src.index("GetAttackerObedienceForAction(void)"):]
     body = body[:body.index("levelReferenced <= obedienceLevel")]
-    full = {int(n) for n in re.findall(r"HasActiveRegionBadge\((\d)\)\)[^\n]*\n\s*return OBEYS", body)}
-    levels = {int(n): int(v) for n, v in re.findall(r"HasActiveRegionBadge\((\d)\)\)[^\n]*\n\s*obedienceLevel = (\d+);", body)}
+    full = {int(n) for n in re.findall(r"HasBadge\(REGION_HOENN, (\d)\)\)[^\n]*\n\s*return OBEYS", body)}
+    levels = {int(n): int(v) for n, v in re.findall(r"HasBadge\(REGION_HOENN, (\d)\)\)[^\n]*\n\s*obedienceLevel = (\d+);", body)}
     return levels, full
 
 

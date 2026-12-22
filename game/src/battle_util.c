@@ -5656,27 +5656,26 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
-    // Region merge: obedience tracks the ACTIVE campaign region's badges (per-region bank), so a
-    // region's 8th badge grants full obedience there and earlier badges scale the cap.
-    // Active (not map-derived): hub Battle Net fights must use the campaign region's badges.
-    if (HasActiveRegionBadge(7)) // 8th badge, ignore obedience altogether
+    // One team travels through every region and it learns to obey in the first one: only Hoenn's
+    // badges count, wherever the battle is. Its 8th badge grants full obedience everywhere.
+    if (HasBadge(REGION_HOENN, 7)) // 8th badge, ignore obedience altogether
         return OBEYS;
 
     obedienceLevel = 10;
 
-    if (HasActiveRegionBadge(0)) // 1st badge
+    if (HasBadge(REGION_HOENN, 0)) // 1st badge
         obedienceLevel = 20;
-    if (HasActiveRegionBadge(1)) // 2nd badge
+    if (HasBadge(REGION_HOENN, 1)) // 2nd badge
         obedienceLevel = 30;
-    if (HasActiveRegionBadge(2)) // 3rd badge
+    if (HasBadge(REGION_HOENN, 2)) // 3rd badge
         obedienceLevel = 40;
-    if (HasActiveRegionBadge(3)) // 4th badge
+    if (HasBadge(REGION_HOENN, 3)) // 4th badge
         obedienceLevel = 50;
-    if (HasActiveRegionBadge(4)) // 5th badge
+    if (HasBadge(REGION_HOENN, 4)) // 5th badge
         obedienceLevel = 60;
-    if (HasActiveRegionBadge(5)) // 6th badge
+    if (HasBadge(REGION_HOENN, 5)) // 6th badge
         obedienceLevel = 70;
-    if (HasActiveRegionBadge(6)) // 7th badge
+    if (HasBadge(REGION_HOENN, 6)) // 7th badge
         obedienceLevel = 80;
 
     if (B_OBEDIENCE_MECHANICS >= GEN_8
