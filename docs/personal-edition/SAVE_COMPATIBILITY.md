@@ -1,3 +1,7 @@
+## 10.8 — Sin cambios de formato
+
+El guardado sigue en v16/AMND, de 131.072 B. La nueva regla de obediencia se aplica también a las partidas ya empezadas. [Informe](PHASE10_8.md)
+
 ## 10.7 — Nuevo nombre del archivo de guardado
 
 Sin cambios en el guardado v16/AMND de 131.072 B. El emulador busca la partida por el nombre de la ROM, así que hay que cambiar una vez `pokemonworld.sav` por `adventuramundi.sav` y `pokemonworld-es.sav` por `adventuramundi-es.sav`. Se repitió el paso de una partida entre las dos ROM, en los dos sentidos, con el mismo resultado. [Resultado](PHASE10_7.md#comprobaciones)

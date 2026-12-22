@@ -1,3 +1,7 @@
+## 10.8 — Campañas jugadas por Franer, abierta
+
+Franer autoriza la 10.8 y juega las tres campañas seguidas con ayuda de una guía de juego. Al prepararla aparece y se corrige un fallo: el equipo de Hoenn desobedecía al llegar a Johto y Kanto. La 10.9 requiere autorización propia. [Informe](PHASE10_8.md)
+
 ## 10.7 — Estabilización técnica y nombre Adventura Mundi
 
 El juego se llama Adventura Mundi en las dos ROM y en el repositorio. Los recorridos de mGBA pendientes, la validación en el ordenador y el recorrido de Kanto posterior a la Liga quedan resueltos. La siguiente es la 10.8, las campañas completas jugadas por Franer, que requiere autorización propia. [Informe](PHASE10_7.md)
