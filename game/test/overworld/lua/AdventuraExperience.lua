@@ -6,6 +6,7 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraExperienc
 local priorSave = os.getenv("PW_EXP_PRIOR_SAVE") == "1"
 local playerLevel, opponentLevel = 10, 9
 local alakazam, caterpie, psychic = 65, 10, 94
+local baseExpPercent = 35 -- B_BASE_EXP_PERCENT
 local experienceMask = (1 << 21) - 1
 local legacyFlag = 0x21
 local scriptBuffer = S.gStringVar4 + 960
@@ -107,12 +108,13 @@ local function verifyBattle(tag, lead, bench, multiplier, egg)
   local function scale(levelSum) return math.floor(levelSum ^ 2.5 / 4) end
   local base = 39 * opponentLevel // 5
   local function expected(share)
-    return share * multiplier * scale(opponentLevel * 2 + 10) // scale(opponentLevel + playerLevel + 10) + 1
+    local award = math.max(1, share * multiplier * baseExpPercent // 100)
+    return award * scale(opponentLevel * 2 + 10) // scale(opponentLevel + playerLevel + 10) + 1
   end
   local leadDelta, benchDelta = experience(lead) - leadBefore, experience(bench) - benchBefore
-  F.check(tag .. ": participant earns only the complete share", leadDelta == expected(base),
+  F.check(tag .. ": participant earns 35% of the complete share", leadDelta == expected(base),
     string.format("actual=%d expected=%d", leadDelta, expected(base)))
-  F.check(tag .. ": observer earns the rounded three-quarter share", benchDelta == expected(base * 3 // 4),
+  F.check(tag .. ": observer earns 35% of the rounded three-quarter share", benchDelta == expected(base * 3 // 4),
     string.format("actual=%d expected=%d", benchDelta, expected(base * 3 // 4)))
   if egg then F.check(tag .. ": egg stays unchanged", snapshot(egg, 80) == eggBefore) end
   local boxAfter = F.r32(S.gPokemonStoragePtr) + 4

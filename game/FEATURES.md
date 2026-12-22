@@ -282,6 +282,7 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
 | Encounter Rate | 0.5x, 1x, 1.5x, 2x | 1x |
 | Money Loss | 0.5x, 1x, 1.5x, 2x | 1x |
 
+Exp Rate multiplies a base of 35% of the calculated experience (`B_BASE_EXP_PERCENT`).
 Encounter Rate covers ordinary walking and surfing encounters. Money Loss scales what you pay
 after a defeat.
 

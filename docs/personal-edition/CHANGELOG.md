@@ -1,6 +1,11 @@
+## Experiencia al 35 % y textos españoles corregidos
+
+Los Pokémon reciben el 35 % de la experiencia que calculaba el juego, para que el equipo llegue al nivel 100 cerca de la tercera Liga. La opción de ×0,5 a ×2 se aplica sobre esa base. En la ROM española se corrigen 208 textos de la Pokédex, movimientos, habilidades, objetos y diálogos. [Experiencia](EXPERIENCIA.md) · [Revisión del español](REVISION_ESPANOL.md)
+
 ## Encuentros con los ayudantes de los profesores
 
 Tras la Liga de Hoenn aparecen por las tres regiones los ayudantes de Abedul, Oak y Elm, cada 2 a 7 días del juego. Charlan, dan regalos y proponen combates. Un objeto clave, la Pulsera Gemela, se entrega a uno de ellos y abre una historia romántica con una escena al atardecer y visitas a Isla Privada, también dentro del chalet. [Informe](AYUDANTES.md)
+
 
 ## Continuidad entre regiones
 

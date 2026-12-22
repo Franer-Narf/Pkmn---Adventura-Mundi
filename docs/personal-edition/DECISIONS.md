@@ -1,6 +1,11 @@
+## Experiencia al 35 % y textos españoles corregidos
+
+Franer quiere llegar al nivel 100 al ganar la tercera Liga y elige dejar la experiencia al 35 %, contando con el Amuleto Experiencia. Sustituye al 40 % elegido antes el mismo día. [Informe](EXPERIENCIA.md)
+
 ## Encuentros con los ayudantes de los profesores
 
 Franer aprueba el guion y las reglas: encuentros cada 2 a 7 días del juego con los tres ayudantes, romance solo con quien reciba la Pulsera Gemela, sin atardecer si no se entrega, y presencia al azar pero frecuente en la isla cuando son pareja. Decisiones técnicas: dos de cada tres días en la isla, dos de cada tres encuentros con la pareja, combates amistosos que curan al equipo si se pierden, y una invitación al despedirse que dice dónde es el atardecer. Después Franer pide que la pareja pueda estar también dentro de la casa. Se eligen la cocina, la chimenea y el estudio. [Informe](AYUDANTES.md)
+
 
 ## Continuidad entre regiones
 
