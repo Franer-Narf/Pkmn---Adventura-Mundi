@@ -1,3 +1,7 @@
+## Isla Privada — Casa ampliada
+
+Las dos plantas pasan de 13×10 a 17×11, con cocina, comedor, salón con chimenea encendida, dormitorio y estudio. Una escalera sustituye a la puerta que unía las plantas. [Informe](ISLA_PRIVADA.md#casa-ampliada)
+
 ## Isla Privada — Pozo
 
 El pozo de la parcela puede dar una baya rara al día. [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)

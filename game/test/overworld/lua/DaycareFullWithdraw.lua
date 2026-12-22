@@ -415,7 +415,7 @@ local function lifecycle()
   for _, species in ipairs({ 1, 4, 7, 152 }) do giveMon(species, 5) end
   if not phase7 then B.put(wallet) end
   if not F.check("Continue preserves the pending personality and all three deposits",
-    B.warp(101, 1, 2, 8) and B.saveContinue() and pending() == egg
+    B.warp(101, 1, 3, 9) and B.saveContinue() and pending() == egg
       and F.r32(route5Slot()) == rattata and F.r32(dayCareSlot()) == pidgey
       and F.r32(dayCareSlot() + DAYCARE_MON_SIZE) == ditto and F.money() == wallet and partyCount() == 6) then return end
   F.L(string.format("DAYCARE_FIXTURE %08X %08X %08X %08X", pidgey, ditto, rattata, egg))

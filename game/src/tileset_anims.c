@@ -41,6 +41,7 @@ static void TilesetAnim_Cave(u16);
 static void TilesetAnim_EliteFour(u16);
 static void TilesetAnim_MauvilleGym(u16);
 static void TilesetAnim_BikeShop(u16);
+static void TilesetAnim_PrivateChalet(u16);
 static void TilesetAnim_BattlePyramid(u16);
 static void TilesetAnim_BattleDome(u16);
 static void QueueAnimTiles_General_Flower(u16);
@@ -55,6 +56,7 @@ static void QueueAnimTiles_Dewford_Flag(u16);
 static void QueueAnimTiles_Slateport_Balloons(u16);
 static void QueueAnimTiles_Mauville_Flowers(u16, u8);
 static void QueueAnimTiles_BikeShop_BlinkingLights(u16);
+static void QueueAnimTiles_PrivateChalet_Fireplace(u16);
 static void QueueAnimTiles_BattlePyramid_Torch(u16);
 static void QueueAnimTiles_BattlePyramid_StatueShadow(u16);
 static void BlendAnimPalette_BattleDome_FloorLights(u16);
@@ -484,6 +486,16 @@ const u16 *const gTilesetAnims_BikeShop_BlinkingLights[] = {
     gTilesetAnims_BikeShop_BlinkingLights_Frame1
 };
 
+static const u16 sTilesetAnims_PrivateChalet_Fireplace_Frame0[] = INCGFX_U16("data/tilesets/secondary/private_chalet/anim/fireplace/0.png", ".4bpp");
+static const u16 sTilesetAnims_PrivateChalet_Fireplace_Frame1[] = INCGFX_U16("data/tilesets/secondary/private_chalet/anim/fireplace/1.png", ".4bpp");
+static const u16 sTilesetAnims_PrivateChalet_Fireplace_Frame2[] = INCGFX_U16("data/tilesets/secondary/private_chalet/anim/fireplace/2.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_PrivateChalet_Fireplace[] = {
+    sTilesetAnims_PrivateChalet_Fireplace_Frame0,
+    sTilesetAnims_PrivateChalet_Fireplace_Frame1,
+    sTilesetAnims_PrivateChalet_Fireplace_Frame2
+};
+
 const u16 gTilesetAnims_Sootopolis_StormyWater_Frame0[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/0_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/0_groudon.4bpp");
 const u16 gTilesetAnims_Sootopolis_StormyWater_Frame1[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/1_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/1_groudon.4bpp");
 const u16 gTilesetAnims_Sootopolis_StormyWater_Frame2[] = INCBIN_U16("data/tilesets/secondary/sootopolis/anim/stormy_water/2_kyogre.4bpp", "data/tilesets/secondary/sootopolis/anim/stormy_water/2_groudon.4bpp");
@@ -818,6 +830,13 @@ void InitTilesetAnim_BikeShop(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_BikeShop;
 }
 
+void InitTilesetAnim_PrivateChalet(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 240; // A multiple of the three frames, so that the fire never jumps.
+    sSecondaryTilesetAnimCallback = TilesetAnim_PrivateChalet;
+}
+
 void InitTilesetAnim_BattlePyramid(void)
 {
     sSecondaryTilesetAnimCounter = 0;
@@ -1087,6 +1106,12 @@ static void TilesetAnim_BikeShop(u16 timer)
         QueueAnimTiles_BikeShop_BlinkingLights(timer / 4);
 }
 
+static void TilesetAnim_PrivateChalet(u16 timer)
+{
+    if (timer % 10 == 0)
+        QueueAnimTiles_PrivateChalet_Fireplace(timer / 10);
+}
+
 static void TilesetAnim_BattlePyramid(u16 timer)
 {
     if (timer % 8 == 0)
@@ -1143,6 +1168,12 @@ static void QueueAnimTiles_BikeShop_BlinkingLights(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_BikeShop_BlinkingLights);
     AppendTilesetAnimToBuffer(gTilesetAnims_BikeShop_BlinkingLights[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 496)), 9 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_PrivateChalet_Fireplace(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_PrivateChalet_Fireplace);
+    AppendTilesetAnimToBuffer(sTilesetAnims_PrivateChalet_Fireplace[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY + 224)), 4 * TILE_SIZE_4BPP);
 }
 
 static void QueueAnimTiles_Sootopolis_StormyWater(u16 timer)

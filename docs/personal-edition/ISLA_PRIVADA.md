@@ -1,12 +1,12 @@
 # Isla Privada — Revisión de la isla y la casa
 
-La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La distribución de la casa y el tamaño de la isla no cambian.
+La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado; la isla conserva su tamaño.
 
 ## Decisiones de Franer
 
 - Autorización: «Primero, vamos a solucionar los fallos, mejorar la casa y permitir la pesca.»
 - Queda pendiente la ampliación de la isla, que Franer comentará después.
-- La nueva distribución de la casa requiere su aprobación antes de aplicarla.
+- Planos de la casa y de la isla aprobados: «Está todo genial, lo único que ahora cambiaría, sería la parcela».
 
 ## Fallos corregidos
 
@@ -36,6 +36,35 @@ Se pesca en el mar, el lago y el río. No hay encuentros al surfear.
 - La cama se puede usar desde cualquier lado.
 - La puerta principal se abre y se cierra al pasar.
 - De noche se encienden las ventanas de las dos fachadas.
+
+## Casa ampliada
+
+Las dos plantas pasan de 13×10 a 17×11 casillas y conservan el estilo europeo y los muebles anteriores.
+
+| Planta | Zonas |
+|---|---|
+| Baja | Cocina con suelo de baldosa, comedor para cuatro, salón con chimenea, sofá y tele, rincón del PC, puerta a la parcela |
+| Alta | Dormitorio y estudio separados por un tabique, con la consola de estadísticas en el estudio |
+
+- Una escalera de dos casillas de ancho une las plantas.
+- El fuego de la chimenea se mueve y tiene su propio texto en los dos idiomas.
+- Las piezas nuevas se añaden al final del tileset `private_chalet`: 31 metatiles y 85 gráficos. Las anteriores no cambian.
+- Si una partida se guardó en un punto que ahora ocupa un muro o un mueble, al continuar empieza en la entrada de esa planta (`MoveOutOfPrivateIslandWall`, en `src/overworld.c`).
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateIslandHome.lua`, en las dos ROM | 78/78 en cada una |
+| `PrivateGardenWell.lua` y `PrivateIslandJirachi.lua` | 42/42 y 23/23 |
+| `AdventuraStarterEggSteps.lua` y `AdventuraEggHatch.lua` | 12/12 y 14/14 |
+| `DaycareFullPartyEgg.lua` y `DaycareFullWithdraw.lua` | 29/29 y 54/54 |
+| `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `check.py`, `widths.py` y `verify_arceus_exclusion.py` | PASS |
+
+Tres de esos recorridos usaban el PC en su sitio anterior y se han adaptado. Los manuales del chalet y la parcela no se han repetido.
+
+| ROM con la casa ampliada | SHA-256 |
+|---|---|
+| Inglesa | `ba9946cce765c418687540faf8c8816236f1c11852a9f2710314bebbbc4ef107` |
+| Española | `775e2833bea216ae01bfd96395916ad7cec5848656ab55be3e729c9a1e329d72` |
 
 ## Pozo de la parcela
 

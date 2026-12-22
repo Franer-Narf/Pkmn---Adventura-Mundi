@@ -485,7 +485,7 @@ local function talkAcceptEgg(tag)
 end
 
 local function depositLast(mon)
-  if not B.warp(101,1,2,8) then return false end
+  if not B.warp(101,1,3,9) then return false end
   F.face("Up")
   if not (B.await(B.main,"A") and B.choose(0)
     and B.await(function()return F.taskLive(S.Task_PCMainMenu)end,"A")
@@ -697,7 +697,7 @@ F.run(function()
   if FROM_SAVE then
     local oldCash, oldBank = F.money(), B.word()
     if not F.check("returns to the domestic bank after collecting the egg",
-      B.warp(101,1,2,8) and B.openBank(false) and B.await(B.bank,"A")) then F.finish(); return end
+      B.warp(101,1,3,9) and B.openBank(false) and B.await(B.bank,"A")) then F.finish(); return end
     if PHASE7 then
       oldBank = crossInterestDay(oldBank)
       if not F.check("a second interest day and savings opt-out are recorded before withdrawal",

@@ -2159,4 +2159,5 @@ const struct Tileset gTileset_PrivateChalet =
     .tiles = gTilesetTiles_PrivateChalet,
     .palettes = gTilesetPalettes_PrivateChalet,
     TILESET_METATILES(gMetatiles_PrivateChalet, gMetatileAttributes_PrivateChalet),
+    .callback = InitTilesetAnim_PrivateChalet,
 };

@@ -2443,6 +2443,25 @@ static bool32 RefreshSavedIcePath(void)
     return FALSE;
 }
 
+// The rooms and the garden of the private island were enlarged. A save made in the old ones can
+// now be inside a wall or a piece of furniture: restart it at the entrance of the same map.
+static bool32 MoveOutOfPrivateIslandWall(void)
+{
+    struct Coords16 *pos = &gSaveBlock1Ptr->pos;
+    const struct WarpEvent *entrance = &gMapHeader.events->warps[0];
+
+    if (gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET1F
+     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET2F
+     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_GARDEN)
+        return FALSE;
+    if (!MapGridGetCollisionAt(pos->x + MAP_OFFSET, pos->y + MAP_OFFSET))
+        return FALSE;
+
+    pos->x = entrance->x;
+    pos->y = entrance->y + (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_GARDEN); // Below the closed door.
+    return TRUE;
+}
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2510,7 +2529,7 @@ void CB2_ContinueSavedGame(void)
         TryPutTodaysRivalTrainerOnAir();
         SetMainCallback2(CB2_LoadMap);
     }
-    else if (SavedCinnabarBerthNeedsReload() || RefreshSavedIcePath())
+    else if (SavedCinnabarBerthNeedsReload() || RefreshSavedIcePath() || MoveOutOfPrivateIslandWall())
     {
         ResetInitialPlayerAvatarState();
         TryPutTodaysRivalTrainerOnAir();

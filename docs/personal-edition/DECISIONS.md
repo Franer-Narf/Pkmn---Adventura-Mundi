@@ -1,3 +1,7 @@
+## Isla Privada — Casa ampliada
+
+Franer aprueba el plano de la casa («Está todo genial») y se aplica como estaba dibujado. La parcela y la montaña siguen en plano. [Informe](ISLA_PRIVADA.md#casa-ampliada)
+
 ## Isla Privada — Pozo y planos
 
 Franer propone el pozo con bayas raras. La probabilidad del 50 % diario y la lista de 14 bayas son una elección inicial y se pueden ajustar. También aprueba los planos de la isla y de la casa («Está todo genial»). [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)

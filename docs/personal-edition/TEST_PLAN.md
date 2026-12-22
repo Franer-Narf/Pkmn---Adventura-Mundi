@@ -1,3 +1,7 @@
+## Isla Privada — Casa ampliada
+
+`PrivateIslandHome.lua` cubre las dos plantas nuevas, la escalera, la puerta trasera y las partidas guardadas en un punto que ahora está ocupado. Los recorridos manuales del chalet y la parcela (`PrivateChalet*`, `PrivateGarden.lua`, `PrivateGardenCrops.lua`, `PrivateGardenParty.lua`) y `phase6_residential.lua` usan coordenadas de la casa anterior, así que hay que adaptarlos antes de volver a usarlos. [Informe](ISLA_PRIVADA.md#casa-ampliada)
+
 ## Isla Privada — Pozo
 
 `PrivateGardenWell.lua` es obligatorio. La lista queda en 405 recorridos obligatorios y 43 manuales. [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)

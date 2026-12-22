@@ -67,7 +67,7 @@ local function walk(n)
 end
 local function storage() return F.taskLive(S.Task_PCMainMenu) end
 local function openPC()
-  if not B.warp(101, 1, 2, 8) then return false end
+  if not B.warp(101, 1, 3, 9) then return false end
   F.face("Up")
   return B.await(B.main, "A") and B.choose(0) and B.await(storage, "A")
 end
@@ -171,7 +171,7 @@ local function fresh()
   F.idle(180)
   F.check("idle frames do not count", steps(mon(0)) == 64)
   F.check("pressing into the PC desk without moving does not count",
-    B.warp(101, 1, 2, 8) and not F.step("Up") and steps(mon(0)) == 64)
+    B.warp(101, 1, 3, 9) and not F.step("Up") and steps(mon(0)) == 64)
   if not F.check("the original PC deposits the starter after 36 steps with its mark intact",
     depositLead(pid) and steps(boxed()) == 64 and marked(boxed()), details(boxed())) then return end
   if not F.check("walking and rebooting while boxed leave the starter at 64 steps",

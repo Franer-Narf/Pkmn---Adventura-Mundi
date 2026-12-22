@@ -3,6 +3,7 @@
 from collections import deque
 import io
 import json
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -17,7 +18,6 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "adventura-6.2-stable"
 APPROVED = "adventura-6.3-redisenio-stable"
 APPROVED_CHALET = "adventura-6.5-stable"
-PREVIOUS_INTERIORS = "3c9cde2f3f4bc5a58065a5c2286783cd51fcd942"
 PHASE6 = "adventura-6.9-stable"
 GARDEN = "PrivateIsland_Garden"
 GARDEN_MAP = "MAP_PRIVATE_ISLAND_GARDEN"
@@ -37,18 +37,22 @@ GROUND_SCRIPT, UPPER_SCRIPT = (f"{floor}_EventScript_" for floor in FLOORS)
 # Furniture that answers the player, per floor. FREE_STANDING pieces answer from every side.
 FURNITURE = (
     {GROUND_SCRIPT + "Fridge": {(1, 1)}, GROUND_SCRIPT + "Sink": {(2, 1), (3, 1)}, GROUND_SCRIPT + "Stove": {(4, 1)},
-     GROUND_SCRIPT + "Cupboard": {(5, 1)}, GROUND_SCRIPT + "Painting": {(8, 1)}, "EventScript_BookShelf": {(9, 1)},
-     "EventScript_TV": {(11, 5)}, GROUND_SCRIPT + "Table": {(3, 4), (4, 4), (3, 5), (4, 5)},
-     GROUND_SCRIPT + "Sofa": {(7, 5), (7, 6)}},
-    {UPPER_SCRIPT + "Rest": {(3, 4), (4, 4), (3, 5), (4, 5)}, UPPER_SCRIPT + "StatConsole": {(10, 4)},
+     GROUND_SCRIPT + "Cupboard": {(5, 1)}, GROUND_SCRIPT + "Fireplace": {(11, 2), (12, 2)},
+     GROUND_SCRIPT + "Painting": {(13, 1)}, "EventScript_BookShelf": {(9, 1), (2, 8), (15, 9)},
+     "EventScript_TV": {(14, 6)}, GROUND_SCRIPT + "Table": {(4, 5), (5, 5), (4, 6), (5, 6)},
+     GROUND_SCRIPT + "Sofa": {(10, 6), (10, 7)}},
+    {UPPER_SCRIPT + "Rest": {(5, 4), (6, 4), (5, 5), (6, 5)}, UPPER_SCRIPT + "StatConsole": {(10, 4)},
      UPPER_SCRIPT + "Wardrobe": {(1, 1), (2, 1)}, "EventScript_PictureBookShelf": {(3, 1)},
-     GROUND_SCRIPT + "Painting": {(6, 1)}, UPPER_SCRIPT + "Desk": {(1, 7), (2, 7)},
-     UPPER_SCRIPT + "Dresser": {(6, 8), (7, 8)}, "EventScript_BookShelf": {(10, 8)}},
+     GROUND_SCRIPT + "Painting": {(6, 1), (13, 1)}, UPPER_SCRIPT + "Desk": {(1, 7), (2, 7)},
+     UPPER_SCRIPT + "Dresser": {(5, 9), (6, 9)}, "EventScript_BookShelf": {(10, 1), (11, 1), (13, 9), (15, 9)}},
 )
 FREE_STANDING = (
-    {(11, 5), (3, 4), (4, 4), (3, 5), (4, 5), (7, 5), (7, 6)},
-    {(3, 4), (4, 4), (3, 5), (4, 5), (1, 7), (2, 7), (6, 8), (7, 8), (10, 8)},
+    {(14, 6), (4, 5), (5, 5), (4, 6), (5, 6), (10, 6), (10, 7), (2, 8), (15, 9)},
+    {(5, 4), (6, 4), (5, 5), (6, 5), (1, 7), (2, 7), (5, 9), (6, 9), (13, 9), (15, 9)},
 )
+ROOM_SIZE = (17, 11)
+PC = (3, 8)
+STAIRS = {(14, 2), (15, 2)}
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
 SECTION = "MAPSEC_PRIVATE_ISLAND"
@@ -327,25 +331,27 @@ def check_terrain(world, layout, blocks):
 def check_interiors(world):
     maps = ["MAP_PRIVATE_ISLAND_CHALET1F", "MAP_PRIVATE_ISLAND_CHALET2F"]
     expected_warps = [
-        [(6, 9, MAP, "0"), (10, 1, maps[1], "0"), (6, 1, GARDEN_MAP, "0")],
-        [(10, 1, maps[0], "1")],
+        [(8, 10, MAP, "0"), (14, 2, maps[1], "0"), (8, 1, GARDEN_MAP, "0"), (15, 2, maps[1], "1")],
+        [(14, 2, maps[0], "1"), (15, 2, maps[0], "3")],
     ]
-    use_positions = [{(6, 2), (2, 8), (1, 6), (1, 7), (1, 8)}, {(3, 6), (1, 2), (10, 5)}]
-    furniture_positions = [{(6, 1), (2, 7), (3, 7)}, {(3, 3), (4, 5), (1, 1), (10, 4)}]
     behavior = behaviour_values(str(ROOT))
     asset_dir = Path("data/tilesets/secondary/private_chalet")
-    baseline_metatiles = snapshot(APPROVED_INTERIORS, asset_dir / "metatiles.bin")
-    metatiles = (ROOT / asset_dir / "metatiles.bin").read_bytes()
-    assert metatiles[:-32] == baseline_metatiles
-    assert metatiles[-32:-16] == baseline_metatiles[39*16:40*16]
+    # The enlarged rooms append their stairs, fireplace, kitchen floor and partition. The
+    # approved furniture keeps its tiles and metatiles.
+    for file in ("metatiles.bin", "metatile_attributes.bin"):
+        approved = snapshot(APPROVED_INTERIORS, asset_dir / file)
+        assert (ROOT / asset_dir / file).read_bytes().startswith(approved), file
     original_sheet = Image.open(io.BytesIO(snapshot(APPROVED_INTERIORS, asset_dir / "tiles.png")))
     updated_sheet = Image.open(ROOT / asset_dir / "tiles.png")
     assert original_sheet.getpalette() == updated_sheet.getpalette()
-    for i, updated_tile in enumerate(tiles(ROOT / asset_dir / "tiles.png")):
-        if i >= 195:
-            break
+    sheet = [tile.tobytes() for tile in tiles(ROOT / asset_dir / "tiles.png")]
+    assert len(sheet) <= 512
+    for i in range(195):
         x, y = (i % 16) * 8, (i // 16) * 8
-        assert updated_tile.tobytes() == original_sheet.crop((x, y, x + 8, y + 8)).tobytes()
+        assert sheet[i] == original_sheet.crop((x, y, x + 8, y + 8)).tobytes()
+    fire = [[tile.tobytes() for tile in tiles(ROOT / asset_dir / f"anim/fireplace/{frame}.png")] for frame in range(3)]
+    slot = int(re.search(r"PrivateChalet_Fireplace\[i\].*NUM_TILES_IN_PRIMARY \+ (\d+)", (ROOT / "src/tileset_anims.c").read_text())[1])
+    assert sheet[slot:slot + 4] == fire[0] and fire[0] != fire[1] != fire[2] != fire[0]
     for floor, map_id in enumerate(maps):
         room = world.maps[map_id]
         assert room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_INDOOR"
@@ -354,14 +360,10 @@ def check_interiors(world):
         assert actual == expected_warps[floor]
         layout = world.layouts[room["layout"]]
         width, height, blocks = world.blocks(layout)
-        previous = snapshot(PREVIOUS_INTERIORS, layout["blockdata_filepath"])
-        previous_blocks = struct.unpack(f"<{width * height}H", previous)
-        assert (width, height) == (13, 10)
-        assert all((a ^ b) & 0xFC00 == 0 for a, b in zip(previous_blocks, blocks))
+        assert (width, height) == ROOM_SIZE
         approved_room = json.loads(snapshot(APPROVED_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json"))
-        old_warps = room["warp_events"] if floor else room["warp_events"][:-1]
-        assert dict(room, bg_events=[], warp_events=old_warps) == approved_room
-        # Each sign covers a whole piece of furniture; none changes a block.
+        assert dict(room, bg_events=[], warp_events=approved_room["warp_events"]) == approved_room
+        # Each sign covers a whole piece of furniture.
         signs = {(sign["x"], sign["y"]): sign["script"] for sign in room["bg_events"]}
         assert len(signs) == len(room["bg_events"])
         assert signs == {cell: script for script, cells in FURNITURE[floor].items() for cell in cells}
@@ -369,35 +371,37 @@ def check_interiors(world):
             facing = "ANY" if (sign["x"], sign["y"]) in FREE_STANDING[floor] else "NORTH"
             assert sign["type"] == "sign" and sign["elevation"] == 0
             assert sign["player_facing_dir"] == f"BG_EVENT_PLAYER_FACING_{facing}", sign
-        approved_blocks = struct.unpack(f"<{width * height}H", snapshot(APPROVED_INTERIORS, layout["blockdata_filepath"]))
-        assert [i for i, (a, b) in enumerate(zip(approved_blocks, blocks)) if a != b] == ([] if floor else [7 * width + 2])
         assert layout["primary_tileset"] == "gTileset_Building"
         assert layout["secondary_tileset"] == "gTileset_PrivateChalet"
         land = {(i % width, i // width) for i, block in enumerate(blocks) if not block & 0xC00}
-        assert (10, 2) in land
-        assert reachable((10, 2), land) == land
-        assert use_positions[floor] <= land
-        assert furniture_positions[floor].isdisjoint(land)
+        assert all(block >> 12 == (0 if block & 0xC00 else 3) for block in blocks)
+        assert STAIRS <= land and reachable((14, 2), land) == land
         assert all(cell not in land for cell in signs)
-        assert all(any(set(neighbors(cell)) & land for cell in cells) for cells in FURNITURE[floor].values())
-        doorways = {(x, y) for x, y, dest, _ in actual if dest != GARDEN_MAP}
+        for script, cells in FURNITURE[floor].items():
+            for x, y in cells:
+                assert ({(x, y + 1)} if (x, y) not in FREE_STANDING[floor] else set(neighbors((x, y)))) & land, (script, x, y)
         for i, block in enumerate(blocks):
-            x, y = i % width, i // width
+            cell = i % width, i // width
             expected = "MB_NORMAL"
-            if floor == 0 and (x, y) == (2, 7):
+            if floor == 0 and cell == PC:
                 expected = "MB_PC"
                 assert world.behaviour(layout, block + 1) == behavior[expected]
-            if (x, y) in doorways:
-                expected = "MB_SOUTH_ARROW_WARP" if y == height-1 else "MB_ANIMATED_DOOR"
-                assert (x, y) in land
-            assert world.behaviour(layout, block) == behavior[expected], (floor, x, y)
+                assert cell not in land and (PC[0], PC[1] + 1) in land
+            elif cell in STAIRS:
+                expected = "MB_NORTH_ARROW_WARP"
+            elif floor == 0 and cell == (8, 10):
+                expected = "MB_SOUTH_ARROW_WARP"
+                assert cell in land
+            assert world.behaviour(layout, block) == behavior[expected], (floor, cell)
+        if floor == 0:
+            assert (8, 1) not in land and (8, 2) in land  # Closed until the owner's OnLoad opens it.
 
     for map_id, room in world.maps.items():
         for warp in room.get("warp_events", []):
             if warp["dest_map"] in maps:
                 assert map_id in {MAP, *maps, GARDEN_MAP}
     print("PASS: both furnished interiors are connected, service approaches are accessible, and all doors have valid destinations")
-    print("PASS: both rooms preserve all 260 elevations and collision entries from the prior checkpoint")
+    print("PASS: the enlarged rooms keep the approved furniture graphics and append their own")
 
 
 def main():
