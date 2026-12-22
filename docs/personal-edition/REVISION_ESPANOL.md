@@ -11,10 +11,22 @@ Una segunda lectura, después de ver los textos en pantalla, rehace otros 179: l
 Una compilación de prueba avisa cuando una letra queda fuera de su ventana, y con ella se repiten todos los recorridos. Hasta ahora ha encontrado:
 
 - El botón del equipo, en todos los combates, ponía «POKMON»: su fuente no tiene la «é» minúscula. Ahora pone «POKÉMON». También faltaba la «¡» de «¡LUCHA!», y `check.py` rechaza desde ahora las letras que esa fuente no tenga.
-- «ACERCARSE» tapaba el borde de su botón en la Zona Safari. Ahora pone «AVANZAR».
+- «ACERCARSE» tapaba el borde de su botón en la Zona Safari. Ahora pone «AVANCE».
 - Las 20 descripciones de los tutores de movimientos del Frente se cortaban a mitad de frase.
 - El aviso de que el banco no está disponible perdía el punto final.
 - La pregunta del Recordador de Movimientos perdía las últimas letras.
+- En el PC, un Pokémon de nivel 100 perdía el rótulo del nivel.
+- El aviso de autoguardado, «Precisión» en la mochila y la columna «FIJAR» de la consola del chalet se cortaban.
+
+Mirando las pantallas una por una aparecen fallos que esa compilación no detecta:
+
+- El cartel de habilidad ponía el nombre con la posesiva inglesa: «Gyarados'» o «Pikachu's».
+- Los objetos sin plural propio añadían una «s»: «Pocións», «Revivirs». `items.h` tiene ahora el plural de los 527 y cada uno se traduce.
+- El saldo del banco se escribía encima de «Saldo en el banco». Ahora pone «En el banco».
+- En la consola del chalet, los valores tapaban los nombres de las características, y cada fila cortaba la de arriba.
+- 31 megapiedras no tenían su nombre oficial: «Mewtwoita X», «Lucarita», «Raichunita X». «Scovillainita» sigue la misma regla, pero no se ha encontrado su nombre publicado.
+
+Las campañas automáticas de Hoenn (87 de 87) y Johto (85 de 85) terminan en español con la compilación anterior a la nueva dificultad de los entrenadores. Johto se juega con chica y Hoenn con chico.
 
 ## Recorridos en español
 

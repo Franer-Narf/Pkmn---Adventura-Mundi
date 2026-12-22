@@ -1,3 +1,7 @@
+## Repaso de pantallas en español
+
+La ROM española escribe bien los plurales de los objetos, el cartel de habilidad ya no lleva la posesiva inglesa y 31 megapiedras tienen su nombre oficial. Se arreglan rótulos cortados o montados en el PC, el banco, el autoguardado, la mochila y la consola del chalet. [Informe](REVISION_ESPANOL.md)
+
 ## Nivel de los entrenadores
 
 El nivel de los entrenadores parte de la media de los tres Pokémon más fuertes del equipo. Cada entrenador hace un solo sorteo, así que unos son claramente más débiles y otros un reto. Los líderes, el Alto Mando y los Campeones llevan un equipo parejo y un Pokémon estrella más fuerte. [Informe](NIVEL_ENTRENADORES.md)

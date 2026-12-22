@@ -7457,14 +7457,22 @@ static const u8 sEvIvChangerHtMonData[NUM_STATS] =
     MON_DATA_HYPER_TRAINED_SPEED,
 };
 
+// Own strings: the values start 32 (FONT_SMALL) or 47 (FONT_NORMAL) pixels after the name, so
+// a translation needs shorter names here than in the summary screen.
+static const u8 sText_EvIvChangerHp[] = _("HP");
+static const u8 sText_EvIvChangerAttack[] = _("ATTACK");
+static const u8 sText_EvIvChangerDefense[] = _("DEFENSE");
+static const u8 sText_EvIvChangerSpAtk[] = _("SP. ATK");
+static const u8 sText_EvIvChangerSpDef[] = _("SP. DEF");
+static const u8 sText_EvIvChangerSpeed[] = _("SPEED");
 static const u8 *const sEvIvChangerStatNames[NUM_STATS] =
 {
-    gText_HP4,
-    gText_Attack,
-    gText_Defense,
-    gText_SpAtk,
-    gText_SpDef,
-    gText_Speed,
+    sText_EvIvChangerHp,
+    sText_EvIvChangerAttack,
+    sText_EvIvChangerDefense,
+    sText_EvIvChangerSpAtk,
+    sText_EvIvChangerSpDef,
+    sText_EvIvChangerSpeed,
 };
 
 static const u8 sText_EvIvChangerTotal[] = _("TOTAL");
@@ -7498,11 +7506,20 @@ static u16 EvIvDraftTotal(const s16 *evs)
     return total;
 }
 
+// The rows are closer together than the font is tall, so the text is printed without a background:
+// an opaque glyph cell would cut the bottom of the row above.
+static void PrintEvIvChangerText(u8 windowId, u8 fontId, const u8 *text, u8 x, u8 y)
+{
+    static const u8 colors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+
+    AddTextPrinterParameterized3(windowId, fontId, x, y, colors, TEXT_SKIP_DRAW, text);
+}
+
 static void PrintChaletEvIvValue(u8 windowId, u16 value, u8 x, u8 y)
 {
     u8 text[4];
     ConvertIntToDecimalStringN(text, value, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    AddTextPrinterParameterized(windowId, FONT_SMALL, text, x, y, TEXT_SKIP_DRAW, NULL);
+    PrintEvIvChangerText(windowId, FONT_SMALL, text, x, y);
 }
 
 static void PrintChaletEvIvStats(u8 taskId, u8 windowId, struct Pokemon *mon)
@@ -7511,16 +7528,16 @@ static void PrintChaletEvIvStats(u8 taskId, u8 windowId, struct Pokemon *mon)
     const u8 *fields = ivPage ? sEvIvChangerIvMonData : sEvIvChangerEvMonData;
     const s16 *draft = EvIvDraft(taskId, ivPage);
 
-    AddTextPrinterParameterized(windowId, FONT_SMALL, ivPage ? sText_ChaletIvLimit : sText_ChaletEvLimit, 4, 0, TEXT_SKIP_DRAW, NULL);
-    AddTextPrinterParameterized(windowId, FONT_SMALL, sText_ChaletCurrent, 40, 10, TEXT_SKIP_DRAW, NULL);
-    AddTextPrinterParameterized(windowId, FONT_SMALL, sText_ChaletTarget, 61, 10, TEXT_SKIP_DRAW, NULL);
+    PrintEvIvChangerText(windowId, FONT_SMALL, ivPage ? sText_ChaletIvLimit : sText_ChaletEvLimit, 4, 0);
+    PrintEvIvChangerText(windowId, FONT_SMALL, sText_ChaletCurrent, 40, 10);
+    PrintEvIvChangerText(windowId, FONT_SMALL, sText_ChaletTarget, 61, 10);
     for (u32 i = 0; i < NUM_STATS; i++)
     {
         u8 y = 21 + i * 10;
 
         if (i == gTasks[taskId].tEvCursor)
-            AddTextPrinterParameterized(windowId, FONT_SMALL, gText_SelectorArrow2, 0, y, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_SMALL, sEvIvChangerStatNames[i], 8, y, TEXT_SKIP_DRAW, NULL);
+            PrintEvIvChangerText(windowId, FONT_SMALL, gText_SelectorArrow2, 0, y);
+        PrintEvIvChangerText(windowId, FONT_SMALL, sEvIvChangerStatNames[i], 8, y);
         PrintChaletEvIvValue(windowId, GetMonData(mon, fields[i]), 40, y);
         PrintChaletEvIvValue(windowId, draft[i], 61, y);
     }
@@ -7529,10 +7546,10 @@ static void PrintChaletEvIvStats(u8 taskId, u8 windowId, struct Pokemon *mon)
         u8 text[10];
         ConvertIntToDecimalStringN(text, EvIvDraftTotal(draft), STR_CONV_MODE_LEFT_ALIGN, 3);
         StringAppend(text, sText_EvIvChangerSlash510);
-        AddTextPrinterParameterized(windowId, FONT_SMALL, sText_EvIvChangerTotal, 8, 82, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 42, 82, TEXT_SKIP_DRAW, NULL);
+        PrintEvIvChangerText(windowId, FONT_SMALL, sText_EvIvChangerTotal, 8, 82);
+        PrintEvIvChangerText(windowId, FONT_SMALL, text, 42, 82);
     }
-    AddTextPrinterParameterized(windowId, FONT_SMALL, ivPage ? sText_ChaletIvControls : sText_ChaletEvControls, 3, 93, TEXT_SKIP_DRAW, NULL);
+    PrintEvIvChangerText(windowId, FONT_SMALL, ivPage ? sText_ChaletIvControls : sText_ChaletEvControls, 3, 93);
 }
 
 static u16 EvIvChangerTotalEvs(struct Pokemon *mon)
@@ -7562,7 +7579,7 @@ static void EvIvChangerPrintStats(u8 taskId)
         ScheduleBgCopyTilemapToVram(0);
         return;
     }
-    AddTextPrinterParameterized(windowId, FONT_NORMAL, ivPage ? sText_EvIvChangerPageIvs : sText_EvIvChangerPageEvs, 9, 1, TEXT_SKIP_DRAW, NULL);
+    PrintEvIvChangerText(windowId, FONT_NORMAL, ivPage ? sText_EvIvChangerPageIvs : sText_EvIvChangerPageEvs, 9, 1);
     for (i = 0; i < NUM_STATS; i++)
     {
         u16 shown = GetMonData(mon, ivPage ? sEvIvChangerIvMonData[i] : sEvIvChangerEvMonData[i]);
@@ -7572,17 +7589,17 @@ static void EvIvChangerPrintStats(u8 taskId)
         if (ivPage && GetMonData(mon, sEvIvChangerHtMonData[i]))
             shown = MAX_PER_STAT_IVS;
         if (i == cursor)
-            AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_SelectorArrow2, 0, (i * 12) + 13, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, sEvIvChangerStatNames[i], 9, (i * 12) + 13, TEXT_SKIP_DRAW, NULL);
+            PrintEvIvChangerText(windowId, FONT_NORMAL, gText_SelectorArrow2, 0, (i * 12) + 13);
+        PrintEvIvChangerText(windowId, FONT_NORMAL, sEvIvChangerStatNames[i], 9, (i * 12) + 13);
         ConvertIntToDecimalStringN(text, shown, STR_CONV_MODE_RIGHT_ALIGN, 3);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, text, 56, (i * 12) + 13, TEXT_SKIP_DRAW, NULL);
+        PrintEvIvChangerText(windowId, FONT_NORMAL, text, 56, (i * 12) + 13);
     }
     if (!ivPage)
     {
         ConvertIntToDecimalStringN(text, EvIvChangerTotalEvs(mon), STR_CONV_MODE_LEFT_ALIGN, 3);
         StringAppend(text, sText_EvIvChangerSlash510);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, sText_EvIvChangerTotal, 4, (NUM_STATS * 12) + 14, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, text, 37, (NUM_STATS * 12) + 14, TEXT_SKIP_DRAW, NULL); // "252/510" needs ~42px; x=44 clipped the last digit
+        PrintEvIvChangerText(windowId, FONT_NORMAL, sText_EvIvChangerTotal, 4, (NUM_STATS * 12) + 14);
+        PrintEvIvChangerText(windowId, FONT_NORMAL, text, 37, (NUM_STATS * 12) + 14); // "252/510" needs ~42px; x=44 clipped the last digit
     }
     CopyWindowToVram(windowId, COPYWIN_GFX);
     ScheduleBgCopyTilemapToVram(0); // window is on bg 0 (like the level-up stats window); bg 2 never shows it

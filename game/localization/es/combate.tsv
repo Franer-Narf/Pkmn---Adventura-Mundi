@@ -1040,7 +1040,7 @@ src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#3	POKÉM
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#4	RUN	HUIDA
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]	BALL!	¡BALL!
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#2	{POKEBLOCK}	CUBO
-src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#3	GO NEAR	AVANZAR
+src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#3	GO NEAR	AVANCE
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#4	RUN	HUIDA
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI_FRLG]	BALL!	¡BALL!
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI_FRLG]#2	BAIT	CEBO

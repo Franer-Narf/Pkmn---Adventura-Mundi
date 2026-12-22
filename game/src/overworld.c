@@ -1927,7 +1927,7 @@ static void UpdateAutosave(void)
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     PutWindowTilemap(windowId);
     DrawStdWindowFrame(windowId, FALSE);
-    AddTextPrinterParameterized(windowId, FONT_NORMAL, sText_Autosaving, 0, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(windowId, GetFontIdToFit(sText_Autosaving, FONT_NORMAL, 0, WindowWidthPx(windowId)), sText_Autosaving, 0, 1, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(windowId, COPYWIN_FULL);
     taskId = CreateTask(Task_Autosave, 80);
     gTasks[taskId].tWindowId = windowId;
