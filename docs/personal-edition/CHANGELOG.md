@@ -1,3 +1,7 @@
+## 10.6 — Revisión del idioma
+
+Corrige 640 textos españoles: tildes, erratas, concordancias y nombres de objetos que no coincidían entre pantallas. Añade Ñ, Ü y vocales con tilde al teclado de la ROM española. `check.py` detecta estos fallos desde ahora. La ROM inglesa no cambia. [Informe](PHASE10_6.md)
+
 ## 10.5 — Johto en español
 
 Añade 2.663 textos en español: diálogos, letreros, entrenadores y Diario de Historia de Johto. Corrige en las dos ROM un bloqueo que impedía salir de Pueblo Primavera tras entregar el Huevo al Prof. Elm. El jugador automático completa la campaña en las dos ROM. [Informe](PHASE10_5.md)

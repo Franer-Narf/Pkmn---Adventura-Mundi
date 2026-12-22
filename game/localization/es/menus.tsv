@@ -254,7 +254,7 @@ src/berry_tag_screen.c::sBerryFirmnessStrings[BERRY_FIRMNESS_VERY_SOFT]	Very sof
 src/berry_tag_screen.c::sBerryFirmnessStrings[BERRY_FIRMNESS_SOFT]	Soft	Suave
 src/berry_tag_screen.c::sBerryFirmnessStrings[BERRY_FIRMNESS_HARD]	Hard	Duro
 src/berry_tag_screen.c::sBerryFirmnessStrings[BERRY_FIRMNESS_VERY_HARD]	Very hard	Muy duro
-src/berry_tag_screen.c::sBerryFirmnessStrings[BERRY_FIRMNESS_SUPER_HARD]	Super hard	Super duro
+src/berry_tag_screen.c::sBerryFirmnessStrings[BERRY_FIRMNESS_SUPER_HARD]	Super hard	Durísimo
 src/berry_tag_screen.c::sText_SizeSlash	SIZE /	TAMAÑO /
 src/berry_tag_screen.c::sText_FirmSlash	FIRM /	DUREZA /
 src/berry_tag_screen.c::sText_BerryTag	BERRY TAG	FICHA BAYA
@@ -325,7 +325,7 @@ src/contest_painting.c::sContestCategoryNames_Unused[CONTEST_CATEGORY_TOUGH]	TOU
 src/contest_painting.c::sContestRankNames[CONTEST_RANK_NORMAL]	NORMAL RANK	RANGO NORMAL
 src/contest_painting.c::sContestRankNames[CONTEST_RANK_SUPER]	SUPER RANK	RANGO ALTO
 src/contest_painting.c::sContestRankNames[CONTEST_RANK_HYPER]	HYPER RANK	RANGO AVANZADO
-src/contest_painting.c::sContestRankNames[CONTEST_RANK_MASTER]	MASTER RANK	RANGO MAESTRO
+src/contest_painting.c::sContestRankNames[CONTEST_RANK_MASTER]	MASTER RANK	RANGO EXPERTO
 src/contest_painting.c::sContestRankNames[CONTEST_RANK_LINK]	LINK	ENLACE
 src/contest_painting.c::sMuseumCaptions[0 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]	Nonstop supercool--\nthe inestimable {STR_VAR_1}	Siempre supercarismático:\nel inestimable {STR_VAR_1}
 src/contest_painting.c::sMuseumCaptions[1 + NUM_PAINTING_CAPTIONS * CONTEST_CATEGORY_COOL]	Hey, there!\nThe good-looking POKéMON {STR_VAR_1}	¡Hola! Soy {STR_VAR_1},\nel Pokémon más apuesto
@@ -641,7 +641,7 @@ src/data/credits.h::sCreditsText_InfoSupervisors	Information Supervisors	Supervi
 src/data/credits.h::sCreditsText_TaskManagers	Task Managers	Gestores de tareas
 src/data/credits.h::sCreditsText_BrailleCodeCheck	Braille Code Check	Revisión del braille
 src/data/credits.h::sCreditsText_WorldDirector	World Director	Director del mundo
-src/data/credits.h::sCreditsText_BattleFrontierData	Battle Frontier Data	Datos del Frente Batalla
+src/data/credits.h::sCreditsText_BattleFrontierData	Battle Frontier Data	Datos del Frente de Batalla
 src/data/credits.h::sCreditsText_SupportProgrammers	Support Programmers	Programadores de apoyo
 src/data/credits.h::sCreditsText_Artwork	Artwork	Ilustraciones
 src/data/credits.h::sCreditsText_LeadProgrammer	Lead Programmer	Jefe de programación
@@ -870,7 +870,7 @@ src/data/script_menu.h::MultichoiceList_Mechadoll2_Q3	POOCHYENA	POOCHYENA
 src/data/script_menu.h::MultichoiceList_Mechadoll2_Q3#2	ZUBAT	ZUBAT
 src/data/script_menu.h::MultichoiceList_Mechadoll2_Q3#3	CARVANHA	CARVANHA
 src/data/script_menu.h::MultichoiceList_Mechadoll3_Q1	BURN HEAL	Antiquemar
-src/data/script_menu.h::MultichoiceList_Mechadoll3_Q1#2	HARBOR MAIL	Correo puerto
+src/data/script_menu.h::MultichoiceList_Mechadoll3_Q1#2	HARBOR MAIL	Carta Puerto
 src/data/script_menu.h::MultichoiceList_Mechadoll3_Q1#3	Same price	Mismo precio
 src/data/script_menu.h::MultichoiceList_Mechadoll3_Q2#3	Nothing	Nada
 src/data/script_menu.h::MultichoiceList_Mechadoll3_Q3	They will cost more.	Costará más
@@ -943,9 +943,9 @@ src/data/script_menu.h::MultichoiceList_WirelessMinigame#2	DODRIO BERRY-PICKING	
 src/data/script_menu.h::MultichoiceList_LinkLeader	Join Group	Unirse a un grupo
 src/data/script_menu.h::MultichoiceList_LinkLeader#2	Become Leader	Ser líder
 src/data/script_menu.h::MultichoiceList_ContestRank	NORMAL RANK	Rango Normal
-src/data/script_menu.h::MultichoiceList_ContestRank#2	SUPER RANK	Rango Super
-src/data/script_menu.h::MultichoiceList_ContestRank#3	HYPER RANK	Rango Hyper
-src/data/script_menu.h::MultichoiceList_ContestRank#4	MASTER RANK	Rango Master
+src/data/script_menu.h::MultichoiceList_ContestRank#2	SUPER RANK	Rango Alto
+src/data/script_menu.h::MultichoiceList_ContestRank#3	HYPER RANK	Rango Avanzado
+src/data/script_menu.h::MultichoiceList_ContestRank#4	MASTER RANK	Rango Experto
 src/data/script_menu.h::MultichoiceList_FrontierItemChoose	BATTLE BAG	Mochila Batalla
 src/data/script_menu.h::MultichoiceList_FrontierItemChoose#2	HELD ITEM	Objeto Equipado
 src/data/script_menu.h::MultichoiceList_LinkContestInfo	LINK CONTEST	Concurso Link
@@ -997,8 +997,8 @@ src/data/script_menu.h::MultichoiceList_BattleTowerFeelings	I'll battle now!	¡L
 src/data/script_menu.h::MultichoiceList_BattleTowerFeelings#2	I won!	¡Yo gano!
 src/data/script_menu.h::MultichoiceList_BattleTowerFeelings#3	I lost!	¡Yo pierdo!
 src/data/script_menu.h::MultichoiceList_BattleTowerFeelings#4	I won't tell.	No te lo diré.
-src/data/script_menu.h::MultichoiceList_WheresRayquaza	CAVE OF ORIGIN	CUEVA ORIGEN
-src/data/script_menu.h::MultichoiceList_WheresRayquaza#2	MT. PYRE	MT. PÍRICO
+src/data/script_menu.h::MultichoiceList_WheresRayquaza	CAVE OF ORIGIN	CUEVA ANCESTRAL
+src/data/script_menu.h::MultichoiceList_WheresRayquaza#2	MT. PYRE	MONTE PÍRICO
 src/data/script_menu.h::MultichoiceList_WheresRayquaza#3	SKY PILLAR	Pilar Celeste
 src/data/script_menu.h::MultichoiceList_WheresRayquaza#4	Don't remember	No recuerdo
 src/data/script_menu.h::MultichoiceList_BerryPlot	FERTILIZE	ABONAR
@@ -1054,7 +1054,7 @@ src/data/script_menu.h::sText_Victories	VICTORIES	Victorias
 src/data/script_menu.h::sMultichoiceList_RegionHub	KANTO	KANTO
 src/data/script_menu.h::sMultichoiceList_RegionHub#2	JOHTO	JOHTO
 src/data/script_menu.h::sMultichoiceList_RegionHub#3	HOENN	HOENN
-src/data/script_menu.h::sMultichoiceList_RegionHub#4	BATTLE FRONTIER	FRENTE BATALLA
+src/data/script_menu.h::sMultichoiceList_RegionHub#4	BATTLE FRONTIER	FRENTE de BATALLA
 src/data/script_menu.h::MultichoiceList_PrizeMons	ABRA	ABRA
 src/data/script_menu.h::MultichoiceList_PrizeMons#2	CLEFAIRY	CLEFAIRY
 src/data/script_menu.h::MultichoiceList_PrizeMons#3	WOBBUFFET	WOBBUFFET
@@ -1085,7 +1085,7 @@ src/data/script_menu.h::MultichoiceList_OlivineHarbor	VERMILION	CIUDAD CARMÍN
 src/data/script_menu.h::MultichoiceList_OlivineHarbor#2	SOUTHERN ISLAND	ISLA DEL SUR
 src/data/script_menu.h::MultichoiceList_OlivineHarbor#3	BIRTH ISLAND	ISLA ORIGEN
 src/data/script_menu.h::MultichoiceList_OlivineHarbor#4	FARAWAY ISLAND	ISLA SUPREMA
-src/data/script_menu.h::MultichoiceList_OlivineHarbor#5	BATTLE FRONTIER	FRENTE BATALLA
+src/data/script_menu.h::MultichoiceList_OlivineHarbor#5	BATTLE FRONTIER	FRENTE de BATALLA
 src/data/script_menu.h::MultichoiceList_BnetStarterStone	VENUSAURITE	Venusaurita
 src/data/script_menu.h::MultichoiceList_BnetStarterStone#2	CHARIZARDITE X	Charizardita X
 src/data/script_menu.h::MultichoiceList_BnetStarterStone#3	CHARIZARDITE Y	Charizardita Y
@@ -1335,7 +1335,7 @@ src/data/text/follower_messages.h::sHappyMsg15	{STR_VAR_1} is doing its best to\
 src/data/text/follower_messages.h::sHappyMsg16	{STR_VAR_1} is happily cuddling up\nto you!	¡{STR_VAR_1} está felizmente\nabrazándose contigo!
 src/data/text/follower_messages.h::sHappyMsg17	{STR_VAR_1} is full of life!	¡{STR_VAR_1} es todo energía!
 src/data/text/follower_messages.h::sHappyMsg18	{STR_VAR_1} seems to be very happy!	¡{STR_VAR_1} está muy feliz!
-src/data/text/follower_messages.h::sHappyMsg19	{STR_VAR_1} is so happy that it\ncan't stand still!	¡{STR_VAR_1} está tan feliz\nque brincotea!
+src/data/text/follower_messages.h::sHappyMsg19	{STR_VAR_1} is so happy that it\ncan't stand still!	¡{STR_VAR_1} está tan feliz\nque brinca!
 src/data/text/follower_messages.h::sHappyMsg20	{STR_VAR_1} nodded slowly.	{STR_VAR_1} asintió lentamente.
 src/data/text/follower_messages.h::sHappyMsg21	{STR_VAR_1} is very eager!	¡{STR_VAR_1} tiene muchas ganas!
 src/data/text/follower_messages.h::sHappyMsg22	{STR_VAR_1} is wandering around and\nlistening to the different sounds.	{STR_VAR_1} está deambulando y\nescuchando los sonidos.
@@ -1393,7 +1393,7 @@ src/data/text/follower_messages.h::sPensiveMsg09	{STR_VAR_1} is staring intently
 src/data/text/follower_messages.h::sPensiveMsg10	{STR_VAR_1} is focusing its\nattention on you.	{STR_VAR_1} está enfocando su\natención en ti.
 src/data/text/follower_messages.h::sPensiveMsg11	{STR_VAR_1} is staring into the\ndepths.	{STR_VAR_1} está mirando al\nvacío.
 src/data/text/follower_messages.h::sPensiveMsg12	{STR_VAR_1} is sniffing at the\nground.	{STR_VAR_1} está olfateando el\nsuelo.
-src/data/text/follower_messages.h::sPensiveMsg13	Your POKéMON is staring intently at\nnothing.	Tu Pokémon está mirando con\nnla vista perdida.
+src/data/text/follower_messages.h::sPensiveMsg13	Your POKéMON is staring intently at\nnothing.	Tu Pokémon está mirando con\nla vista perdida.
 src/data/text/follower_messages.h::sPensiveMsg14	{STR_VAR_1} focused with a sharp\ngaze!	¡{STR_VAR_1} se ha concentrado con\nuna mirada penetrante!
 src/data/text/follower_messages.h::sPensiveMsg15	{STR_VAR_1} is concentrating.	{STR_VAR_1} está concentrado.
 src/data/text/follower_messages.h::sPensiveMsg16	{STR_VAR_1} faced this way and\nnodded.	{STR_VAR_1} miró hacia aquí y\nasintió.
@@ -1543,7 +1543,7 @@ src/data/text/match_call_messages.h::gText_MatchCallHexManiac_Valerie_Intro2	can
 src/data/text/match_call_messages.h::gText_MatchCallLady_Cindy_Strategy	Anything to win.	Todo vale para ganar.
 src/data/text/match_call_messages.h::gText_MatchCallLady_Cindy_Pokemon	Gorgeous type!	¡Los mejores de todos!
 src/data/text/match_call_messages.h::gText_MatchCallLady_Cindy_Intro1	I have a pool specially for	En casa tengo un jacuzzi
-src/data/text/match_call_messages.h::gText_MatchCallLady_Cindy_Intro2	my POKéMON at home.	sólo para mis Pokémon.
+src/data/text/match_call_messages.h::gText_MatchCallLady_Cindy_Intro2	my POKéMON at home.	solo para mis Pokémon.
 src/data/text/match_call_messages.h::gText_MatchCallBeauty_Thalia_Strategy	You'll fall under my spell!	Envolver con mi encanto.
 src/data/text/match_call_messages.h::gText_MatchCallBeauty_Thalia_Pokemon	Mature WATER type.	Los de tipo AGUA expertos.
 src/data/text/match_call_messages.h::gText_MatchCallBeauty_Thalia_Intro1	I dream of cruising around	Sueño con dar la vuelta al
@@ -1918,7 +1918,7 @@ src/data/types_info.h::gTypesInfo[TYPE_DARK].name	Dark	Siniestro
 src/data/types_info.h::gTypesInfo[TYPE_DARK].generic	a DARK move	un mov. Siniestro
 src/data/types_info.h::gTypesInfo[TYPE_FAIRY].name	Fairy	Hada
 src/data/types_info.h::gTypesInfo[TYPE_FAIRY].generic	a FAIRY move	un mov. Hada
-src/data/types_info.h::gTypesInfo[TYPE_STELLAR].name	Stellar	Estelar
+src/data/types_info.h::gTypesInfo[TYPE_STELLAR].name	Stellar	Astral
 src/data/types_info.h::gTypesInfo[TYPE_STELLAR].generic	a STELLAR move	un mov. Astral
 src/data/union_room.h::sText_PleaseStartOver	Please start over from the beginning.	Hay que empezar de nuevo.
 src/data/union_room.h::sText_WirelessSearchCanceled	The WIRELESS COMMUNICATION\nSYSTEM search has been canceled.	Se ha cancelado la COMUNICACIÓN\nINALÁMBRICA.
@@ -1992,8 +1992,8 @@ src/data/union_room.h::sText_TrainerAppearsBusy	……\nThe TRAINER appears to b
 src/data/union_room.h::sText_WaitForBattleMale	A battle, huh?\nAll right, just give me some time.	Quieres luchar, ¿eh?\nVale, pero dame un poco de tiempo.
 src/data/union_room.h::sText_WaitForChatMale	You want to chat, huh?\nSure, just wait a little.	¿Quieres chatear?\nGenial, pero espera un momento.
 src/data/union_room.h::sText_ShowTrainerCardMale	Sure thing! As my “Greetings,”\nhere's my TRAINER CARD.	¿Te gusta mi FICHA de ENTRENADOR?
-src/data/union_room.h::sText_WaitForBattleFemale	A battle? Of course, but I need\ntime to get ready.	¿Un combate? ¡Hecho!\nDeja sólo que me prepare.
-src/data/union_room.h::sText_WaitForChatFemale	Did you want to chat?\nOkay, but please wait a moment.	¿Chatear? ¡Por mí, perfecto!\nDame sólo un segundo.
+src/data/union_room.h::sText_WaitForBattleFemale	A battle? Of course, but I need\ntime to get ready.	¿Un combate? ¡Hecho!\nDeja solo que me prepare.
+src/data/union_room.h::sText_WaitForChatFemale	Did you want to chat?\nOkay, but please wait a moment.	¿Chatear? ¡Por mí, perfecto!\nDame solo un segundo.
 src/data/union_room.h::sText_ShowTrainerCardFemale	As my introduction, I'll show you\nmy TRAINER CARD.	Mira, te dejo que veas mi FICHA\nde ENTRENADOR.
 src/data/union_room.h::sText_WaitForChatMale2	You want to chat, huh?\nSure, just wait a little.	¿Quieres charlar?\nClaro, espera un momento.
 src/data/union_room.h::sText_DoneWaitingBattleMale	Thanks for waiting!\nLet's get our battle started!{PAUSE 60}	¡Gracias por esperar!\n¡Empecemos el combate!{PAUSE 60}
@@ -2021,7 +2021,7 @@ src/data/union_room.h::sText_UsedGoodMoveMale	You used that move?\nThat's good s
 src/data/union_room.h::sText_BattleSurpriseMale	Way to go!\nThat was an eye-opener!\p	¡Qué pasada!\n¡Alucinante!\p
 src/data/union_room.h::sText_SwitchedMonsMale	Oh! How could you use that\nPOKéMON in that situation?\p	¿Pero cómo se puede usar a\nese Pokémon en una situación así?\p
 src/data/union_room.h::sText_YoureToughFemale	That POKéMON…\nIt's been raised really well!\p	Ese Pokémon sí que está bien\nentrenado…\p
-src/data/union_room.h::sText_UsedGoodMoveFemale	That's it!\nThis is the right move now!\p	¡Eso es! ¡Ése es el movimiento\nque hay que usar aquí!\p
+src/data/union_room.h::sText_UsedGoodMoveFemale	That's it!\nThis is the right move now!\p	¡Eso es! ¡Ese es el movimiento\nque hay que usar aquí!\p
 src/data/union_room.h::sText_BattleSurpriseFemale	That's awesome!\nYou can battle that way?\p	¡Es impresionante!\n¿Pero cómo se puede luchar así?\p
 src/data/union_room.h::sText_SwitchedMonsFemale	You have exquisite timing for\nswitching POKéMON!\p	¡No se puede cambiar de Pokémon\nen un momento mejor!\p
 src/data/union_room.h::sText_LearnedSomethingMale	Oh, I see!\nThis is educational!\p	¡Hay cosas que se aprenden\ndesde pequeño!\p
@@ -2041,7 +2041,7 @@ src/data/union_room.h::sText_MaleTraded2	Finally, a trade got me that\nPOKéMON 
 src/data/union_room.h::sText_FemaleTraded1	I'm trading POKéMON right now.\p	¡Estoy intercambiando Pokémon!\p
 src/data/union_room.h::sText_FemaleTraded2	I finally got that POKéMON I\nwanted in a trade!\p	¡Qué ganas de tener ese Pokémon!\p
 src/data/union_room.h::sText_XCheckedTradingBoard	{STR_VAR_1} checked the\nTRADING BOARD.\p	{STR_VAR_1} echó un ojo al PANEL\nde los INTERCAMBIOS.\p
-src/data/union_room.h::sText_RegisterMonAtTradingBoard	Welcome to the TRADING BOARD.\pYou may register your POKéMON\nand offer it up for a trade.\pWould you like to register one of\nyour POKéMON?	Éste es el PANEL de los\nINTERCAMBIOS.\pAquí se pueden registrar Pokémon\ny ofrecerlos para intercambio.\p¿Quieres registrar a algún\nPokémon?
+src/data/union_room.h::sText_RegisterMonAtTradingBoard	Welcome to the TRADING BOARD.\pYou may register your POKéMON\nand offer it up for a trade.\pWould you like to register one of\nyour POKéMON?	Este es el PANEL de los\nINTERCAMBIOS.\pAquí se pueden registrar Pokémon\ny ofrecerlos para intercambio.\p¿Quieres registrar a algún\nPokémon?
 src/data/union_room.h::sText_TradingBoardInfo	This TRADING BOARD is used for\noffering a POKéMON for a trade.\pAll you need to do is register a\nPOKéMON for a trade.\pAnother TRAINER may offer a party\nPOKéMON in return for the trade.\pWe hope you will register POKéMON\nand trade them with many, many\lother TRAINERS.\pWould you like to register one of\nyour POKéMON?	El PANEL de los INTERCAMBIOS\nse usa para ofrecer Pokémon\lpara intercambio.\pLo único que hay que hacer es\nregistrar al Pokémon que quieras\lintercambiar.\pHabrá algún ENTRENADOR\nque ofrezca otro a cambio.\pEsperamos que registres a muchos\ny hagas un montón de intercambios.\p¿Qué, te animas?
 src/data/union_room.h::sText_ThankYouForRegistering	We have registered your POKéMON for\ntrade on the TRADING BOARD.\pThank you for using this service!\p	Tu Pokémon ya está inscrito para\nel intercambio en el tablón.\p¡Gracias por usar este servicio!\p
 src/data/union_room.h::sText_NobodyHasRegistered	Nobody has registered any POKéMON\nfor trade on the TRADING BOARD.\p\n	Nadie ha inscrito ningún Pokémon\nen el tablón de intercambios.\p\n
@@ -2125,7 +2125,7 @@ src/data/union_room.h::sText_ItsBronzeCard	It's a BRONZE CARD!	¡Es de color BRO
 src/data/union_room.h::sText_ItsCopperCard	It's a COPPER CARD!	¡Es de color COBRE!
 src/data/union_room.h::sText_ItsSilverCard	It's a SILVER CARD!	¡Es de color PLATA!
 src/data/union_room.h::sText_ItsGoldCard	It's a GOLD CARD!	¡Es de color ORO!
-src/data/union_room.h::sText_TrainerCardInfoPage1	This is {DYNAMIC 0} {DYNAMIC 1}'s\nTRAINER CARD…\l{DYNAMIC 2}\pPOKéDEX: {DYNAMIC 3}\nTIME:    {DYNAMIC 4}:{DYNAMIC 5}\p	Ésta es la FICHA de ENTRENADOR\nde {DYNAMIC 0} {DYNAMIC 1}…\l{DYNAMIC 2}\pPokédex: {DYNAMIC 3}\nTIEMPO J.: {DYNAMIC 4}:{DYNAMIC 5}\p
+src/data/union_room.h::sText_TrainerCardInfoPage1	This is {DYNAMIC 0} {DYNAMIC 1}'s\nTRAINER CARD…\l{DYNAMIC 2}\pPOKéDEX: {DYNAMIC 3}\nTIME:    {DYNAMIC 4}:{DYNAMIC 5}\p	Esta es la FICHA de ENTRENADOR\nde {DYNAMIC 0} {DYNAMIC 1}…\l{DYNAMIC 2}\pPokédex: {DYNAMIC 3}\nTIEMPO J.: {DYNAMIC 4}:{DYNAMIC 5}\p
 src/data/union_room.h::sText_TrainerCardInfoPage2	BATTLES: WINS: {DYNAMIC 0}  LOSSES: {DYNAMIC 2}\nTRADES: {DYNAMIC 3}\p“{DYNAMIC 4} {DYNAMIC 5}\n{DYNAMIC 6} {DYNAMIC 7}”\p	COMBATES: {DYNAMIC 0} V {DYNAMIC 2} D\nINTERCAMBIOS: {DYNAMIC 3}\p“{DYNAMIC 4} {DYNAMIC 5}\n{DYNAMIC 6} {DYNAMIC 7}”\p
 src/data/union_room.h::sText_GladToMeetYouMale	{DYNAMIC 1}: Glad to have met you!{PAUSE 60}	{DYNAMIC 1}: ¡Me alegro de conocerte!{PAUSE 60}
 src/data/union_room.h::sText_GladToMeetYouFemale	{DYNAMIC 1}: Glad to meet you!{PAUSE 60}	{DYNAMIC 1}: ¡Es un placer conocerte!{PAUSE 60}
@@ -2204,9 +2204,9 @@ src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_COR
 src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#3	QUICK CLAW{CLEAR_TO 94}48BP	Garra Rápida{CLEAR_TO 94}48PB
 src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#4	MENTAL HERB{CLEAR_TO 94}48BP	Hierba Mental{CLEAR_TO 94}48PB
 src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#5	BRIGHTPOWDER{CLEAR_TO 94}64BP	Polvo Brillo{CLEAR_TO 94}64PB
-src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#6	CHOICE BAND{CLEAR_TO 94}64BP	Cinta Elegida{CLEAR_TO 94}64PB
+src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#6	CHOICE BAND{CLEAR_TO 94}64BP	Cinta Elección{CLEAR_TO 94}64PB
 src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#7	KING'S ROCK{CLEAR_TO 94}64BP	Roca del Rey{CLEAR_TO 94}64PB
-src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#8	FOCUS BAND{CLEAR_TO 94}64BP	Cinta Focus{CLEAR_TO 94}64PB
+src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#8	FOCUS BAND{CLEAR_TO 94}64BP	Cinta Aguante{CLEAR_TO 94}64PB
 src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BF_EXCHANGE_CORNER_HOLD_ITEM_VENDOR]#9	SCOPE LENS{CLEAR_TO 94}64BP	Periscopio{CLEAR_TO 94}64PB
 src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BERRY_POWDER_VENDOR]	ENERGYPOWDER{CLEAR_TO 114}{FONT_SMALL}50	Polvo Energía{CLEAR_TO 114}{FONT_SMALL}50
 src/field_specials.c::sScrollableMultichoiceOptions[SCROLL_MULTI_BERRY_POWDER_VENDOR]#2	ENERGY ROOT{CLEAR_TO 114}{FONT_SMALL}80	Raíz Energía{CLEAR_TO 114}{FONT_SMALL}80
@@ -2387,7 +2387,7 @@ src/main_menu.c::gText_SaveFileTooOld	This save file was made by an older\nversi
 src/main_menu.c::gText_SaveFileTooNew	This save file was made by a newer\nversion of POKéMON WORLD\pand can't be loaded here.\pTo keep playing it, use the newer\nversion.\pStarting a NEW GAME will\nerase this save file.	Esta partida es de una versión\nposterior de Pokémon World\py no se puede cargar aquí.\pPara seguir jugándola, usa esa\nversión.\pSi empiezas una partida nueva,\nesta se borrará.
 src/main_menu.c::gText_SaveFileOtherGame	This is not an Adventura Mundi\nsave file and can't be loaded.\pIt has not been changed.\pStarting a NEW GAME will\nerase this save file.	Esta partida no es de Adventura\nMundi y no se puede cargar.\pNo se ha modificado.\pSi empiezas una partida nueva,\nesta se borrará.
 src/main_menu.c::gText_RegionSaveDamaged	Part of this save file's region\nprogress data may be damaged.\pStory progress in another region\ncould be missing or altered.	Parte del progreso regional de\nesta partida puede estar dañado.\pEl avance de la historia en otra\nregión podría faltar o variar.
-src/main_menu.c::gText_BatteryRunDry	The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.	Se ha agotado la pila itnerna.\nPuedes seguir jugando.\pSin embargo, no habrá más\neventos temporales.
+src/main_menu.c::gText_BatteryRunDry	The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.	Se ha agotado la pila interna.\nPuedes seguir jugando.\pSin embargo, no habrá más\neventos temporales.
 src/main_menu.c::gText_MainMenuNewGame	New Game	Nueva partida
 src/main_menu.c::gText_MainMenuContinue	Continue	Continuar
 src/main_menu.c::gText_MainMenuOption	Options	Opciones
@@ -2473,12 +2473,16 @@ src/naming_screen.c::sText_RivalsName	RIVAL's NAME?	¿NOMBRE DEL RIVAL?
 src/naming_screen.c::sText_AlphabetUpperLower	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!
 src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_LOWER]	abcdef .	abcdef .
 src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_LOWER]#2	ghijkl ,	ghijkl ,
-src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_LOWER]#3	mnopqrs 	mnopqrs 
-src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_LOWER]#4	tuvwxyz 	tuvwxyz 
+src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_LOWER]#3	mnopqrs 	mnopqrsñ
+src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_LOWER]#4	tuvwxyz 	tuvwxyzü
 src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_UPPER]	ABCDEF .	ABCDEF .
 src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_UPPER]#2	GHIJKL ,	GHIJKL ,
-src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_UPPER]#3	MNOPQRS 	MNOPQRS 
-src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_UPPER]#4	TUVWXYZ 	TUVWXYZ 
+src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_UPPER]#3	MNOPQRS 	MNOPQRSÑ
+src/naming_screen.c::sKeyboardChars[KEYBOARD_LETTERS_UPPER]#4	TUVWXYZ 	TUVWXYZÜ
+src/naming_screen.c::sKeyboardChars[KEYBOARD_SYMBOLS]	01234   	01234áéí
+src/naming_screen.c::sKeyboardChars[KEYBOARD_SYMBOLS]#2	56789   	56789óú 
+src/naming_screen.c::sKeyboardChars[KEYBOARD_SYMBOLS]#3	!?♂♀/-  	!?♂♀/-ÁÉ
+src/naming_screen.c::sKeyboardChars[KEYBOARD_SYMBOLS]#4	…“”‘'   	…“”‘'ÍÓÚ
 src/naming_screen.c::sText_MoveOkBack	{DPAD_NONE}Move  {A_BUTTON}OK  {B_BUTTON}Back	{DPAD_NONE}Mover  {A_BUTTON}OK  {B_BUTTON}Atrás
 src/naming_screen.c::sPlayerNamingScreenTemplate.title	YOUR NAME?	¿Cuál es tu nombre?
 src/naming_screen.c::sPCBoxNamingTemplate.title	BOX NAME?	¿NOMBRE DE LA CAJA?
@@ -2826,7 +2830,7 @@ src/pokemon_storage_system.c::sMenuTexts[MENU_RIVER]	RIVER	RÍO
 src/pokemon_storage_system.c::sMenuTexts[MENU_SKY]	SKY	CIELO
 src/pokemon_storage_system.c::sMenuTexts[MENU_POLKADOT]	POLKA-DOT	POLO-PUNTOS
 src/pokemon_storage_system.c::sMenuTexts[MENU_POKECENTER]	POKéCENTER	POKéCENTRO
-src/pokemon_storage_system.c::sMenuTexts[MENU_MACHINE]	MACHINE	MAQUINA
+src/pokemon_storage_system.c::sMenuTexts[MENU_MACHINE]	MACHINE	MÁQUINA
 src/pokemon_storage_system.c::sMenuTexts[MENU_SIMPLE]	SIMPLE	SENCILLO
 src/pokemon_storage_system.c::sMenuTexts[MENU_SELECT]	Select	Elegir
 src/pokemon_summary_screen.c::sText_Relearn	{START_BUTTON} RELEARN	{START_BUTTON} RECORDAR
@@ -3166,7 +3170,7 @@ src/strings.c::gText_SelectPokedexMode	Select the POKéDEX mode.	Elegir el modo 
 src/strings.c::gText_SelectPokedexListingMode	Select the POKéDEX listing mode.	Elegir el modo de ordenar la Pokédex.
 src/strings.c::gText_ListByFirstLetter	List by the first letter in the name.\nSpotted POKéMON only.	Ordenar por la inicial del nombre.\nPokémon capturados y avistados.
 src/strings.c::gText_ListByBodyColor	List by body color.\nSpotted POKéMON only.	Ordenar por colores.\nPokémon capturados y avistados.
-src/strings.c::gText_ListByType	List by type.\nOwned POKéMON only.	Ordenar por tipo.\nSólo Pokémon capturados.
+src/strings.c::gText_ListByType	List by type.\nOwned POKéMON only.	Ordenar por tipo.\nSolo Pokémon capturados.
 src/strings.c::gText_ExecuteSearchSwitch	Execute search/switch.	Realizar la búsqueda.
 src/strings.c::gText_DexHoennTitle	REGION DEX	POKéDEX REG.
 src/strings.c::gText_DexNatTitle	NATIONAL DEX	Dex Nacional
@@ -3205,7 +3209,7 @@ src/strings.c::gText_DexSortTallestDescription	Owned POKéMON are listed from th
 src/strings.c::gText_DexSortSmallestDescription	Owned POKéMON are listed from the\nsmallest to the tallest.	Pokémon capturados ordenados\nde menor a mayor altura.
 src/strings.c::gText_DexSearchDontSpecify	DON'T SPECIFY.	Cualquiera
 src/strings.c::gText_DexSearchTypeNone	NONE	Todos
-src/strings.c::gText_WelcomeToHOF	Welcome to the HALL OF FAME!	¡Hola! ¡Éste es el Hall de la Fama!
+src/strings.c::gText_WelcomeToHOF	Welcome to the HALL OF FAME!	¡Hola! ¡Este es el Hall de la Fama!
 src/strings.c::gText_HOFDexRating	Spotted POKéMON: {STR_VAR_1}!\nOwned POKéMON: {STR_VAR_2}!\pPROF. BIRCH's POKéDEX rating!\pPROF. BIRCH: Let's see…\p	Pokémon avistados: ¡{STR_VAR_1}!\nPokémon obtenidos: ¡{STR_VAR_2}!\p¡Eval. de la Pokédex del Prof. Abedul!\pProf. Abedul: Veamos…\p
 src/strings.c::gText_HOFDexSaving	SAVING…\nDON'T TURN OFF THE POWER.	Guardando…\nno apagues la consola.
 src/strings.c::gText_HOFCorrupted	The HALL OF FAME data is corrupted.	Datos del Hall de la Fama dañados.
@@ -3287,7 +3291,7 @@ src/strings.c::gText_CantBuyKeyItem	{STR_VAR_2}? Oh, no.\nI can't buy that.{PAUS
 src/strings.c::gText_CantCarryMoreMoney	Your wallet is full.\nI can't pay for that.{PAUSE_UNTIL_PRESS}	Tu cartera está llena.\nNo puedo pagarte eso.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_HowManyToSell	{STR_VAR_2}?\nHow many would you like to sell?	¿{STR_VAR_2}?\n¿Cuántas unidades quieres vender?
 src/strings.c::gText_ICanPayVar1	I can pay ¥{STR_VAR_1}.\nWould that be okay?	Puedo pagarte {STR_VAR_1}¥.\n¿Te parece bien?
-src/strings.c::gText_TurnedOverVar1ForVar2	Turned over the {STR_VAR_2}\nand received ¥{STR_VAR_1}.	Has entregado:\n{STR_VAR_2}. Recibes ¥{STR_VAR_1}.
+src/strings.c::gText_TurnedOverVar1ForVar2	Turned over the {STR_VAR_2}\nand received ¥{STR_VAR_1}.	Has entregado:\n{STR_VAR_2}. Recibes {STR_VAR_1}¥.
 src/strings.c::gText_HP3	HP	PS
 src/strings.c::gText_SpAtk3	SP. ATK	At. Esp.
 src/strings.c::gText_SpDef3	SP. DEF	Def. Esp.
@@ -3407,7 +3411,7 @@ src/strings.c::gText_EggCantBeTradedNow	An EGG can't be traded now.	Ahora no pue
 src/strings.c::gText_OtherTrainersPkmnCantBeTraded	The other TRAINER's POKéMON\ncan't be traded now.	El otro entrenador no puede\nenviar su Pokémon ahora.
 src/strings.c::gText_OtherTrainerCantAcceptPkmn	The other TRAINER can't accept\nthat POKéMON now.	El otro entrenador no puede\naceptar ese Pokémon ahora.
 src/strings.c::gText_CantTradeWithTrainer	You can't trade with that\nTRAINER now.	Ahora no puedes intercambiar\nnada con ese entrenador.
-src/strings.c::gText_NotPkmnOtherTrainerWants	That isn't the type of POKéMON\nthat the other TRAINER wants.	Ése no es el tipo de Pokémon\nque quiere el otro entrenador.
+src/strings.c::gText_NotPkmnOtherTrainerWants	That isn't the type of POKéMON\nthat the other TRAINER wants.	Ese no es el tipo de Pokémon\nque quiere el otro entrenador.
 src/strings.c::gText_ThatIsntAnEgg	That isn't an EGG.	Eso no es un huevo.
 src/strings.c::gText_Register	Register	Asignar
 src/strings.c::gText_Attack3	ATTACK	Ataque
@@ -3435,10 +3439,10 @@ src/strings.c::gText_BattleMoves	BATTLE MOVES	Mov. combate
 src/strings.c::gText_ContestMoves	CONTEST MOVES	Mov. concurso
 src/strings.c::gText_Info	INFO	Info.
 src/strings.c::gText_EggWillTakeALongTime	It looks like this EGG will\ntake a long time to hatch.	Parece que a este huevo le\nva a costar mucho abrirse.
-src/strings.c::gText_EggWillTakeSomeTime	What will hatch from this?\nIt will take some time.	¿Qué saldrá de éste?\nAún le queda para abrirse…
+src/strings.c::gText_EggWillTakeSomeTime	What will hatch from this?\nIt will take some time.	¿Qué saldrá de este?\nAún le queda para abrirse…
 src/strings.c::gText_EggWillHatchSoon	It moves occasionally.\nIt should hatch soon.	A veces se notan\nmovimientos dentro.\nDebe quedar poco\npara que eclosione.
 src/strings.c::gText_EggAboutToHatch	It's making sounds.\nIt's about to hatch!	Está haciendo ruidos.\n¡Va a abrirse ya!
-src/strings.c::gText_HMMovesCantBeForgotten2	HM moves can't be\nforgotten now.	Los movimientos MO no \nse pueden olvidar así.
+src/strings.c::gText_HMMovesCantBeForgotten2	HM moves can't be\nforgotten now.	Los movimientos MO no\nse pueden olvidar así.
 src/strings.c::gText_XNatureMetAtYZ	{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\nmet at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.	Naturaleza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\nencontrado con {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
 src/strings.c::gText_XNatureHatchedAtYZ	{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\nhatched at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.	Naturaleza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\neclosionó con {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
 src/strings.c::gText_XNatureObtainedInTrade	{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\nobtained in a trade.	Naturaleza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5}.\nRecibido por intercambio.
@@ -3508,7 +3512,7 @@ src/strings.c::gText_Yes	Yes	Sí
 src/strings.c::gText_No	No	No
 src/strings.c::gText_Lv50	LV. 50	Nivel 50
 src/strings.c::gText_OpenLevel	OPEN LEVEL	Nivel libre
-src/strings.c::gText_BattleFrontier	BATTLE FRONTIER	Frente Batalla
+src/strings.c::gText_BattleFrontier	BATTLE FRONTIER	Frente de Batalla
 src/strings.c::gText_Cool	COOL	Carisma
 src/strings.c::gText_Beauty	BEAUTY	Belleza
 src/strings.c::gText_Cute	CUTE	Dulzura
@@ -3606,7 +3610,7 @@ src/strings.c::gText_EditedTextWillNotBeSaved	The edited text will not be saved.
 src/strings.c::gText_IsThatOkay	Is that okay?	¿Te parece bien?
 src/strings.c::gText_PleaseEnterPhraseOrWord	Please enter a phrase or word.	Escribe una frase o palabra.
 src/strings.c::gText_EntireTextCantBeDeleted	The entire text can't be deleted.	No se puede borrar todo el texto.
-src/strings.c::gText_OnlyOnePhrase	Only one phrase may be changed.	Sólo puedes cambiar un elemento.
+src/strings.c::gText_OnlyOnePhrase	Only one phrase may be changed.	Solo puedes cambiar un elemento.
 src/strings.c::gText_OriginalSongWillBeUsed	The original song will be used.	Se recuperará la canción original.
 src/strings.c::gText_ThatsTrendyAlready	That's trendy already!	¡Eso ya está de moda!
 src/strings.c::gText_CombineTwoWordsOrPhrases3	Combine two words or phrases.	Elige dos palabras o locuciones.
@@ -3692,7 +3696,7 @@ src/strings.c::gText_LinkCableBattles	LINK CABLE BATTLES	Combates cable link
 src/strings.c::gText_PokemonTrades	POKéMON TRADES	Intercambios Pokémon
 src/strings.c::gText_UnionTradesAndBattles	UNION TRADES & BATTLES	Intercamb. y comb. unión
 src/strings.c::gText_BerryCrush	BERRY CRUSH	Machacabayas
-src/strings.c::gText_WaitingTrainerFinishReading	Waiting for the other TRAINER to\nfinish reading your TRAINER CARD.	El otro entrenador está terminando\nde leer tu tarjeta de entrenador…
+src/strings.c::gText_WaitingTrainerFinishReading	Waiting for the other TRAINER to\nfinish reading your TRAINER CARD.	El otro entrenador está terminando\nde leer tu ficha de entrenador…
 src/strings.c::gText_PokeblocksWithFriends	{POKEBLOCK}S W/FRIENDS	Pokécubos hechos con amigos
 src/strings.c::gText_WonContestsWFriends	WON CONTESTS W/FRIENDS	Concursos ganados con amigos
 src/strings.c::gText_BattlePtsWon	BATTLE POINTS WON	Puntos de batalla ganados
@@ -3712,7 +3716,7 @@ src/strings.c::gText_FacilityMulti	{STR_VAR_1} MULTI	{STR_VAR_1} Múltiple
 src/strings.c::gText_FacilityLink	{STR_VAR_1} LINK	{STR_VAR_1} Multij. conex.
 src/strings.c::gText_Give	Give	Dar
 src/strings.c::gText_NoNeed	No need	Nada
-src/strings.c::gText_AnnouncingResults	Announcing the results!	¡Éstos son los resultados!
+src/strings.c::gText_AnnouncingResults	Announcing the results!	¡Estos son los resultados!
 src/strings.c::gText_PreliminaryResults	The preliminary results!	¡Resultados de la 1.ª votación!
 src/strings.c::gText_Round2Results	Round 2 results!	¡Resultados de la 2.ª votación!
 src/strings.c::gText_ContestantsMonWon	{STR_VAR_1}'s {STR_VAR_2} won!	¡Ha ganado {STR_VAR_2}, de {STR_VAR_1}!
@@ -3933,7 +3937,7 @@ src/strings.c::gText_XWillBeSentToY	{STR_VAR_2} will be\nsent to {STR_VAR_1}.	{S
 src/strings.c::gText_ByeByeVar1	Bye-bye, {STR_VAR_2}!	¡Adiós, {STR_VAR_2}!
 src/strings.c::gText_XSentOverY	{STR_VAR_1} sent over {STR_VAR_3}.	{STR_VAR_1} envió a {STR_VAR_3}.
 src/strings.c::gText_TakeGoodCareOfX	Take good care of {STR_VAR_3}!	¡Cuida bien de {STR_VAR_3}!
-src/strings.c::gText_MaxHP	MAX. HP	Ps Máx.
+src/strings.c::gText_MaxHP	MAX. HP	PS Máx.
 src/strings.c::gText_Attack	ATTACK	Ataque
 src/strings.c::gText_Defense	DEFENSE	Defensa
 src/strings.c::gText_Speed	SPEED	Velocid.
@@ -4075,7 +4079,7 @@ src/strings.c::gText_MoveRelearnerAppeal	APPEAL	Exhib.
 src/strings.c::gText_MoveRelearnerJam	JAM	Inhib.
 src/strings.c::gText_ClearAllSaveData	Clear all save data areas?	¿Borras los datos guardados?
 src/strings.c::gText_ClearingData	Clearing data…\nPlease wait.	Borrando los datos…\nEspera unos segundos.
-src/strings.c::gText_IsThisTheCorrectTime	Is this the correct time?	¿Ésta es la hora correcta?
+src/strings.c::gText_IsThisTheCorrectTime	Is this the correct time?	¿Esta es la hora correcta?
 src/strings.c::gText_Confirm3	Confirm	Confirmar
 src/strings.c::gText_Cancel4	Cancel	Salir
 src/strings.c::gText_CommStandbyAwaitingOtherPlayer	Communication standby…\nAwaiting another player to choose.	Comunicación en espera…\nFalta elegir a un jugador.
@@ -4268,16 +4272,26 @@ src/swsh_summary_screen.c::DrawRibbonTitlePreview#3	No title	Sin título
 src/swsh_summary_screen.c::DrawRibbonTitlePreview#4	{LEFT_ARROW}{RIGHT_ARROW} Choose   A Set   B Back	{LEFT_ARROW}{RIGHT_ARROW} Elegir   A Fijar   B Atrás
 src/swsh_summary_screen.c::ShowCancelOrRenamePrompt	Title	Título
 src/text_input_strings.c::gText_EasyChatKeyboard_ABCDEFothers	{CLEAR 11}A{CLEAR 6}B{CLEAR 6}C{CLEAR 26}D{CLEAR 6}E{CLEAR 6}F{CLEAR 26}others	{CLEAR 11}A{CLEAR 6}B{CLEAR 6}C{CLEAR 26}D{CLEAR 6}E{CLEAR 6}F{CLEAR 26}otros
+src/text_input_strings.c::gText_NamingScreenKeyboard_mnopqrs	{CLEAR 11}m{CLEAR 6}n{CLEAR 6}o{CLEAR 26}p{CLEAR 6}q{CLEAR 7}r{CLEAR 6}s{CLEAR 27} 	{CLEAR 11}m{CLEAR 6}n{CLEAR 6}o{CLEAR 26}p{CLEAR 6}q{CLEAR 7}r{CLEAR 6}s{CLEAR 27}ñ
+src/text_input_strings.c::gText_NamingScreenKeyboard_tuvwxyz	{CLEAR 11}t{CLEAR 6}u{CLEAR 6}v{CLEAR 26}w{CLEAR 6}x{CLEAR 6}y{CLEAR 6}z{CLEAR 26} 	{CLEAR 11}t{CLEAR 6}u{CLEAR 6}v{CLEAR 26}w{CLEAR 6}x{CLEAR 6}y{CLEAR 6}z{CLEAR 26}ü
+src/text_input_strings.c::gText_NamingScreenKeyboard_MNOPQRS	{CLEAR 11}M{CLEAR 6}N{CLEAR 6}O{CLEAR 26}P{CLEAR 6}Q{CLEAR 6}R{CLEAR 6}S{CLEAR 26} 	{CLEAR 11}M{CLEAR 6}N{CLEAR 6}O{CLEAR 26}P{CLEAR 6}Q{CLEAR 6}R{CLEAR 6}S{CLEAR 26}Ñ
+src/text_input_strings.c::gText_NamingScreenKeyboard_TUVWXYZ	{CLEAR 11}T{CLEAR 6}U{CLEAR 6}V{CLEAR 26}W{CLEAR 6}X{CLEAR 6}Y{CLEAR 6}Z{CLEAR 26} 	{CLEAR 11}T{CLEAR 6}U{CLEAR 6}V{CLEAR 26}W{CLEAR 6}X{CLEAR 6}Y{CLEAR 6}Z{CLEAR 26}Ü
+src/text_input_strings.c::gText_NamingScreenKeyboard_01234	{CLEAR 11}0{CLEAR 16}1{CLEAR 16}2{CLEAR 16}3{CLEAR 16}4{CLEAR 16} 	{CLEAR_TO 11}0{CLEAR_TO 27}1{CLEAR_TO 43}2{CLEAR_TO 59}3{CLEAR_TO 75}4{CLEAR_TO 99}á{CLEAR_TO 115}é{CLEAR_TO 131}í
+src/text_input_strings.c::gText_NamingScreenKeyboard_56789	{CLEAR 11}5{CLEAR 16}6{CLEAR 16}7{CLEAR 16}8{CLEAR 16}9{CLEAR 16} 	{CLEAR_TO 11}5{CLEAR_TO 27}6{CLEAR_TO 43}7{CLEAR_TO 59}8{CLEAR_TO 75}9{CLEAR_TO 99}ó{CLEAR_TO 115}ú
+src/text_input_strings.c::gText_NamingScreenKeyboard_Symbols1	{CLEAR 12}!{CLEAR 17}?{CLEAR 16}♂{CLEAR 16}♀{CLEAR 16}/{CLEAR 17}-	{CLEAR_TO 11}!{CLEAR_TO 27}?{CLEAR_TO 43}♂{CLEAR_TO 59}♀{CLEAR_TO 75}/{CLEAR_TO 99}-{CLEAR_TO 115}Á{CLEAR_TO 131}É
+src/text_input_strings.c::gText_NamingScreenKeyboard_Symbols2	{CLEAR 11}…{CLEAR 16}“{CLEAR 16}”{CLEAR 18}‘{CLEAR 19}'{CLEAR 18} 	{CLEAR_TO 11}…{CLEAR_TO 27}“{CLEAR_TO 43}”{CLEAR_TO 59}‘{CLEAR_TO 75}'{CLEAR_TO 99}Í{CLEAR_TO 115}Ó{CLEAR_TO 131}Ú
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_ABCDE	ABCDE	ABCDE
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_FGHIJ	FGHIJ	FGHIJ
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_KLMNO	KLMNO	KLMNÑ
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_PQRST	PQRST	OPQRS
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_UVWXY	UVWXY	TUVWX
+src/text_input_strings.c::gText_UnionRoomChatKeyboard_Z	Z    	YZÜ¡¿
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_abcde	abcde	abcde
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_fghij	fghij	fghij
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_klmno	klmno	klmnñ
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_pqrst	pqrst	opqrs
 src/text_input_strings.c::gText_UnionRoomChatKeyboard_uvwxy	uvwxy	tuvwx
+src/text_input_strings.c::gText_UnionRoomChatKeyboard_z	z    	yzü¡¿
 src/trader.c::sDefaultTraderNames	TRISTAN	TRISTO
 src/trader.c::sDefaultTraderNames#2	PHILIP	PHILIP
 src/trader.c::sDefaultTraderNames#3	DENNIS	DENIS

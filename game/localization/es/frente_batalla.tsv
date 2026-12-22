@@ -843,5 +843,5 @@ src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PIKE]#3	Humph…	Um…
 src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PIKE]#4	Hah!	¡Ja!
 src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]	That's it! You've done great!\nYou've worked hard for this!	¡Eso es todo, lo has hecho genial!\n¡Has trabajado duro para esto!
 src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]#2	That's it! You've done it!\nYou kept working for this!	¡Eso es todo! ¡Lo has logrado!\n¡Seguiste trabajando para esto!
-src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]#3	Hey! What's wrong with you!\nLet's see some effort! Get up!	¿Qué te pasa!\n¡Vamos, muestra algo de esfuerzo!
+src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]#3	Hey! What's wrong with you!\nLet's see some effort! Get up!	¿Qué te pasa?\n¡Vamos, muestra algo de esfuerzo!
 src/frontier_util.c::gFrontierBrainInfo[FRONTIER_FACILITY_PYRAMID]#4	Hey! Don't you give up now!\nGet up! Don't lose faith in yourself!	¡No te rindas ahora!\n¡Continúa, no pierdas la fe!

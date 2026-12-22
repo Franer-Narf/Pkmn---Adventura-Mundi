@@ -57,7 +57,7 @@ src/data/region_map/region_map_sections.json::MAPSEC_UNDERWATER_SOOTOPOLIS	UNDER
 src/data/region_map/region_map_sections.json::MAPSEC_GRANITE_CAVE	GRANITE CAVE	Cueva Granito
 src/data/region_map/region_map_sections.json::MAPSEC_MT_CHIMNEY	MT. CHIMNEY	Monte Cenizo
 src/data/region_map/region_map_sections.json::MAPSEC_SAFARI_ZONE	SAFARI ZONE	Zona Safari
-src/data/region_map/region_map_sections.json::MAPSEC_BATTLE_FRONTIER	BATTLE FRONTIER	Frente Batalla
+src/data/region_map/region_map_sections.json::MAPSEC_BATTLE_FRONTIER	BATTLE FRONTIER	Frente de Batalla
 src/data/region_map/region_map_sections.json::MAPSEC_PETALBURG_WOODS	PETALBURG WOODS	Bosque Petalia
 src/data/region_map/region_map_sections.json::MAPSEC_RUSTURF_TUNNEL	RUSTURF TUNNEL	Túnel Fervergal
 src/data/region_map/region_map_sections.json::MAPSEC_ABANDONED_SHIP	ABANDONED SHIP	Nao abandonada

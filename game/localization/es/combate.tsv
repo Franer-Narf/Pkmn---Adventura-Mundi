@@ -241,13 +241,13 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPROTECTEDITSELF]	{B_SCR_N
 src/battle_message.c::gBattleStringsTable[STRINGID_ITDOESNTAFFECT]	It doesn't affect {B_DEF_NAME_WITH_PREFIX2}…	No afecta a {B_DEF_NAME_WITH_PREFIX}…
 src/battle_message.c::gBattleStringsTable[STRINGID_ITDOESNTAFFECTSCR]	It doesn't affect {B_SCR_NAME_WITH_PREFIX2}…	No afecta a {B_SCR_NAME_WITH_PREFIX}…
 src/battle_message.c::gBattleStringsTable[STRINGID_BATTLERFAINTED]	{B_SCR_NAME_WITH_PREFIX} fainted!\p	¡{B_SCR_NAME_WITH_PREFIX} se debilitó!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERGOTMONEY]	You got ¥{B_BUFF1} for winning!\p	¡Has ganado ¥{B_BUFF1}!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_TRAINERMONEYSAVED]	Wallet: ¥{B_BUFF1}\nBank: ¥{B_BUFF2}\p	Cartera: ¥{B_BUFF1}\nBanco: ¥{B_BUFF2}\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERGOTMONEY]	You got ¥{B_BUFF1} for winning!\p	¡Has ganado {B_BUFF1}¥!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_TRAINERMONEYSAVED]	Wallet: ¥{B_BUFF1}\nBank: ¥{B_BUFF2}\p	Cartera: {B_BUFF1}¥\nBanco: {B_BUFF2}¥\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT]	You have no more Pokémon that can fight!\p	¡No te quedan Pokémon que puedan luchar!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_WILD]	You panicked and dropped ¥{B_BUFF1}…	Saliste corriendo y perdiste ¥{B_BUFF1}…
-src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_TRAINER]	You gave ¥{B_BUFF1} to the winner…	Le diste ¥{B_BUFF1} al ganador…
+src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_WILD]	You panicked and dropped ¥{B_BUFF1}…	Saliste corriendo y perdiste {B_BUFF1}¥…
+src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_TRAINER]	You gave ¥{B_BUFF1} to the winner…	Le diste {B_BUFF1}¥ al ganador…
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT3]	You were overwhelmed by your defeat!	¡Quedaste abrumado por la derrota!
-src/battle_message.c::gBattleStringsTable[STRINGID_PREVENTSESCAPE]	{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\p	{B_SCR_NAME_WITH_PREFIX} impide escapar con {B_SCR_ABILITY}!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PREVENTSESCAPE]	{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\p	¡{B_SCR_NAME_WITH_PREFIX} impide escapar con {B_SCR_ABILITY}!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_HITXTIMES]	The Pokémon was hit {B_BUFF1} time(s)!	N.º de golpes: {B_BUFF1}.
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFELLASLEEP]	{B_EFF_NAME_WITH_PREFIX} fell asleep!	¡{B_EFF_NAME_WITH_PREFIX} se durmió!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADESLEEP]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} made {B_EFF_NAME_WITH_PREFIX2} sleep!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} durmió a {B_EFF_NAME_WITH_PREFIX}!
@@ -327,7 +327,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTAYEDAWAKEUSING]	{B_DEF_
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTORINGENERGY]	{B_ATK_NAME_WITH_PREFIX} is storing energy!	¡{B_ATK_NAME_WITH_PREFIX} está acumulando energía!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUNLEASHEDENERGY]	{B_ATK_NAME_WITH_PREFIX} unleashed its energy!	¡{B_ATK_NAME_WITH_PREFIX} liberó energía!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFATIGUECONFUSION]	{B_SCR_NAME_WITH_PREFIX} became confused due to fatigue!	¡El cansancio ha confundido a {B_SCR_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERPICKEDUPMONEY]	You picked up ¥{B_BUFF1}!\p	¡Has recogido ¥{B_BUFF1}!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERPICKEDUPMONEY]	You picked up ¥{B_BUFF1}!\p	¡Has recogido {B_BUFF1}¥!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUNAFFECTED]	{B_DEF_NAME_WITH_PREFIX} is unaffected!	¡No afectó a {B_DEF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRANSFORMEDINTO]	{B_ATK_NAME_WITH_PREFIX} transformed into {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} se transformó en {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADESUBSTITUTE]	{B_ATK_NAME_WITH_PREFIX} put in a substitute!	¡{B_ATK_NAME_WITH_PREFIX} creó un Sustituto!
@@ -532,7 +532,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXWOREOFF]	{B_ATK_TEAM1} 
 src/battle_message.c::gBattleStringsTable[STRINGID_THEWALLSHATTERED]	The wall shattered!	¡Destruyó la protección!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXCUREDITSYPROBLEM]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} cured its {B_BUFF1} problem!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} curó su problema de {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKERCANTESCAPE]	{B_ATK_NAME_WITH_PREFIX} can't escape!	¡{B_ATK_NAME_WITH_PREFIX} no puede escapar!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDX]	{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.	¡{B_ATK_NAME_WITH_PREFIX} obtuvo {B_BUFF1}.
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDX]	{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.	¡{B_ATK_NAME_WITH_PREFIX} obtuvo {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDX2]	{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}.	{B_DEF_NAME_WITH_PREFIX} obtuvo {B_BUFF2}.
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDXYOBTAINEDZ]	{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}.	{B_ATK_NAME_WITH_PREFIX} obtuvo {B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} obtuvo {B_BUFF2}.
 src/battle_message.c::gBattleStringsTable[STRINGID_BUTNOEFFECT]	But it had no effect!	¡Pero no surtió efecto!

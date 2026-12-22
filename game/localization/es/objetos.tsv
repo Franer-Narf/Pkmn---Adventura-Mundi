@@ -82,7 +82,7 @@ src/data/decoration/header.h::gDecorations[DECOR_MUD_BALL].description	A large b
 src/data/decoration/header.h::gDecorations[DECOR_BREAKABLE_DOOR].name	BREAKABLE DOOR	PUERTA RARA
 src/data/decoration/header.h::gDecorations[DECOR_BREAKABLE_DOOR].description	A weird door that\npeople can walk\nright through.	Es extraña, pero\npuede atravesarse\nsin problema.
 src/data/decoration/header.h::gDecorations[DECOR_SAND_ORNAMENT].name	SAND ORNAMENT	ADORNO ARENA
-src/data/decoration/header.h::gDecorations[DECOR_SAND_ORNAMENT].description	An ornament made\nof sand. Crumbles if\ntouched.	Adorno de arena que\nse desmorona con\nsólo tocarlo.
+src/data/decoration/header.h::gDecorations[DECOR_SAND_ORNAMENT].description	An ornament made\nof sand. Crumbles if\ntouched.	Adorno de arena que\nse desmorona con\nsolo tocarlo.
 src/data/decoration/header.h::gDecorations[DECOR_SILVER_SHIELD].name	SILVER SHIELD	ESCUDO PLATA
 src/data/decoration/header.h::gDecorations[DECOR_SILVER_SHIELD].description	Awarded for 50\nstraight wins at\nthe BATTLE TOWER.	Se gana al vencer\n50 veces seguidas\nen TORRE BATALLA.
 src/data/decoration/header.h::gDecorations[DECOR_GOLD_SHIELD].name	GOLD SHIELD	ESCUDO DE ORO
@@ -346,7 +346,7 @@ src/data/items.h::gItemsInfo[ITEM_MAX_REVIVE].name	Max Revive	Revivir Máximo
 src/data/items.h::gItemsInfo[ITEM_FRESH_WATER].name	Fresh Water	Agua Fresca
 src/data/items.h::gItemsInfo[ITEM_FRESH_WATER].description	A mineral water\nthat restores HP\nby 30 points.	Un agua mineral que\nrestaura PS en 30\npuntos.
 src/data/items.h::gItemsInfo[ITEM_FRESH_WATER].description@else	A mineral water\nthat restores HP\nby 50 points.	Un agua mineral que\nrestaura PS en 50\npuntos.
-src/data/items.h::gItemsInfo[ITEM_SODA_POP].name	Soda Pop	Soda
+src/data/items.h::gItemsInfo[ITEM_SODA_POP].name	Soda Pop	Refresco
 src/data/items.h::gItemsInfo[ITEM_SODA_POP].description	A fizzy soda drink\nthat restores HP\nby 50 points.	Una bebida gaseosa\nque restaura PS en\n50 puntos.
 src/data/items.h::gItemsInfo[ITEM_SODA_POP].description@else	A fizzy soda drink\nthat restores HP\nby 60 points.	Una bebida gaseosa\nque restaura PS en\n60 puntos.
 src/data/items.h::gItemsInfo[ITEM_LEMONADE].name	Lemonade	Limonada
@@ -827,7 +827,7 @@ src/data/items.h::gItemsInfo[ITEM_WATER_MEMORY].name	Water Memory	Disco Agua
 src/data/items.h::gItemsInfo[ITEM_WATER_MEMORY].pluralName	Water Memories	Discos Agua
 src/data/items.h::gItemsInfo[ITEM_WATER_MEMORY].description	A disc with Water\ntype data. It swaps\nSilvally's type.	Disco con datos que\ncambia a Agua el\ntipo de Silvally.
 src/data/items.h::gItemsInfo[ITEM_ELECTRIC_MEMORY].name	Electric Memory	Disco Eléctrico
-src/data/items.h::gItemsInfo[ITEM_ELECTRIC_MEMORY].pluralName	Electric Memories	Discos Elécrico
+src/data/items.h::gItemsInfo[ITEM_ELECTRIC_MEMORY].pluralName	Electric Memories	Discos Eléctrico
 src/data/items.h::gItemsInfo[ITEM_ELECTRIC_MEMORY].description	A disc with Electric\ntype data. It swaps\nSilvally's type.	Disco con datos que\ncambia a Eléctrico\nel tipo de Silvally.
 src/data/items.h::gItemsInfo[ITEM_GRASS_MEMORY].name	Grass Memory	Disco Planta
 src/data/items.h::gItemsInfo[ITEM_GRASS_MEMORY].pluralName	Grass Memories	Discos Planta
@@ -875,10 +875,10 @@ src/data/items.h::gItemsInfo[ITEM_RUSTED_SWORD].name	Rusted Sword	Espada Oxidada
 src/data/items.h::gItemsInfo[ITEM_RUSTED_SWORD].description	A rusty sword. A\nhero used it to\nhalt a disaster.	Espada oxidada con\nla que un héroe\nevitó un desastre.
 src/data/items.h::gItemsInfo[ITEM_RUSTED_SHIELD].name	Rusted Shield	Escudo Oxidado
 src/data/items.h::gItemsInfo[ITEM_RUSTED_SHIELD].description	A rusty shield. A\nhero used it to\nhalt a disaster.	Un escudo oxidado. Un\nhéroe lo usó para\ndetener un desastre.
-src/data/items.h::gItemsInfo[ITEM_RED_ORB].name	Red Orb	Orbe Rojo
-src/data/items.h::gItemsInfo[ITEM_RED_ORB].description	A red, glowing orb\nsaid to contain an\nancient power.	Orbe rojo que,\nsegún dicen, guarda\nun poder ancestral.
-src/data/items.h::gItemsInfo[ITEM_BLUE_ORB].name	Blue Orb	Orbe Azul
-src/data/items.h::gItemsInfo[ITEM_BLUE_ORB].description	A blue, glowing orb\nsaid to contain an\nancient power.	Orbe azul que,\nsegún dicen, guarda\nun poder ancestral.
+src/data/items.h::gItemsInfo[ITEM_RED_ORB].name	Red Orb	Esfera Roja
+src/data/items.h::gItemsInfo[ITEM_RED_ORB].description	A red, glowing orb\nsaid to contain an\nancient power.	Esfera roja que,\nsegún dicen, guarda\nun poder ancestral.
+src/data/items.h::gItemsInfo[ITEM_BLUE_ORB].name	Blue Orb	Esfera Azul
+src/data/items.h::gItemsInfo[ITEM_BLUE_ORB].description	A blue, glowing orb\nsaid to contain an\nancient power.	Esfera azul que,\nsegún dicen, guarda\nun poder ancestral.
 src/data/items.h::gItemsInfo[ITEM_VENUSAURITE].name	Venusaurite	Venusaurita
 src/data/items.h::gItemsInfo[ITEM_VENUSAURITE].description	This stone enables\nVenusaur to Mega\nEvolve in battle.	Con esta piedra,\nVenusaur puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_CHARIZARDITE_X].name	Charizardite X	Charizardita X
@@ -1150,7 +1150,7 @@ src/data/items.h::gItemsInfo[ITEM_LUCKY_PUNCH].description	A hold item that\nrai
 src/data/items.h::gItemsInfo[ITEM_METAL_POWDER].name	Metal Powder	Polvo Metálico
 src/data/items.h::gItemsInfo[ITEM_METAL_POWDER].description	A hold item that\nraises Ditto's\nDefense.	Un objeto que se\nsostiene y que aumenta\nla Defensa de Ditto.
 src/data/items.h::gItemsInfo[ITEM_QUICK_POWDER].name	Quick Powder	Polvo Veloz
-src/data/items.h::gItemsInfo[ITEM_QUICK_POWDER].description	A hold item that\nraises the Speed\nof Ditto.	Si lo lleva Dito, este\npolvo raro aumenta su\nVelocidad.
+src/data/items.h::gItemsInfo[ITEM_QUICK_POWDER].description	A hold item that\nraises the Speed\nof Ditto.	Si lo lleva Ditto, este\npolvo raro aumenta su\nVelocidad.
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_SCALE].name	Deep Sea Scale	Escama Marina
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_SCALE].description	A hold item that\nraises the Sp. Def\nof Clamperl.	Si lo lleva Clamperl,\naumenta su Defensa\nespecial.
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_TOOTH].name	Deep Sea Tooth	Diente Marino
@@ -1178,19 +1178,19 @@ src/data/items.h::gItemsInfo[ITEM_LUCK_INCENSE].name	Luck Incense	Incienso Duplo
 src/data/items.h::gItemsInfo[ITEM_PURE_INCENSE].name	Pure Incense	Incienso Puro
 src/data/items.h::gItemsInfo[ITEM_RED_SCARF].name	Red Scarf	Pañuelo Rojo
 src/data/items.h::gItemsInfo[ITEM_RED_SCARF].pluralName	Red Scarves	Pañuelos Rojos
-src/data/items.h::gItemsInfo[ITEM_RED_SCARF].description	A hold item that\nraises Cool in\nContests.	Acesorio que\naumenta el Carisma\nen los Concursos.
+src/data/items.h::gItemsInfo[ITEM_RED_SCARF].description	A hold item that\nraises Cool in\nContests.	Accesorio que\naumenta el Carisma\nen los Concursos.
 src/data/items.h::gItemsInfo[ITEM_BLUE_SCARF].name	Blue Scarf	Pañuelo Azul
 src/data/items.h::gItemsInfo[ITEM_BLUE_SCARF].pluralName	Blue Scarves	Pañuelos Azules
-src/data/items.h::gItemsInfo[ITEM_BLUE_SCARF].description	A hold item that\nraises Beauty in\nContests.	Acesorio que\naumenta la Belleza\nen los Concursos.
+src/data/items.h::gItemsInfo[ITEM_BLUE_SCARF].description	A hold item that\nraises Beauty in\nContests.	Accesorio que\naumenta la Belleza\nen los Concursos.
 src/data/items.h::gItemsInfo[ITEM_PINK_SCARF].name	Pink Scarf	Pañuelo Rosa
 src/data/items.h::gItemsInfo[ITEM_PINK_SCARF].pluralName	Pink Scarves	Pañuelos Rosas
-src/data/items.h::gItemsInfo[ITEM_PINK_SCARF].description	A hold item that\nraises Cute in\nContests.	Acesorio que\naumenta el Encanto\nen los Concursos.
+src/data/items.h::gItemsInfo[ITEM_PINK_SCARF].description	A hold item that\nraises Cute in\nContests.	Accesorio que\naumenta la Dulzura\nen los Concursos.
 src/data/items.h::gItemsInfo[ITEM_GREEN_SCARF].name	Green Scarf	Pañuelo Verde
 src/data/items.h::gItemsInfo[ITEM_GREEN_SCARF].pluralName	Green Scarves	Pañuelos Verdes
-src/data/items.h::gItemsInfo[ITEM_GREEN_SCARF].description	A hold item that\nraises Smart in\nContests.	Acesorio que aumenta\nla Inteligencia en los\nConcursos.
+src/data/items.h::gItemsInfo[ITEM_GREEN_SCARF].description	A hold item that\nraises Smart in\nContests.	Accesorio que aumenta\nel Ingenio en los\nConcursos.
 src/data/items.h::gItemsInfo[ITEM_YELLOW_SCARF].name	Yellow Scarf	Pañuelo Amarillo
 src/data/items.h::gItemsInfo[ITEM_YELLOW_SCARF].pluralName	Yellow Scarves	Pañuelos Amarillos
-src/data/items.h::gItemsInfo[ITEM_YELLOW_SCARF].description	A hold item that\nraises Tough in\nContests.	Acesorio que\naumenta la Dureza\nen los Concursos.
+src/data/items.h::gItemsInfo[ITEM_YELLOW_SCARF].description	A hold item that\nraises Tough in\nContests.	Accesorio que\naumenta la Dureza\nen los Concursos.
 src/data/items.h::gItemsInfo[ITEM_MACHO_BRACE].name	Macho Brace	Brazal Firme
 src/data/items.h::gItemsInfo[ITEM_MACHO_BRACE].description	A hold item that\npromotes growth,\nbut reduces Speed.	Favorece el\ndesarrollo, pero\nreduce la Velocidad.
 src/data/items.h::gItemsInfo[ITEM_POWER_WEIGHT].name	Power Weight	Pesa Recia
@@ -1270,7 +1270,7 @@ src/data/items.h::gItemsInfo[ITEM_MISTY_SEED].name	Misty Seed	Semilla Bruma
 src/data/items.h::gItemsInfo[ITEM_MISTY_SEED].description	Boosts Sp. Def. on\nMisty Terrain,\nbut only one time.	En Campo de Niebla\nsube la Def. Esp.\nuna vez.
 src/data/items.h::gItemsInfo[ITEM_GRASSY_SEED].name	Grassy Seed	Semilla Hierba
 src/data/items.h::gItemsInfo[ITEM_GRASSY_SEED].description	Boosts Defense on\nGrassy Terrain,\nbut only one time.	Aumenta Defensa en\nCampo de hierba,\npero solo una vez.
-src/data/items.h::gItemsInfo[ITEM_ABSORB_BULB].name	Absorb Bulb	Túberculo
+src/data/items.h::gItemsInfo[ITEM_ABSORB_BULB].name	Absorb Bulb	Tubérculo
 src/data/items.h::gItemsInfo[ITEM_ABSORB_BULB].description	Raises Sp. Atk if\nthe holder is hit by\na Water-type move.	Sube el At. Esp. una\nvez si recibe un\nataque Agua.
 src/data/items.h::gItemsInfo[ITEM_CELL_BATTERY].name	Cell Battery	Pila
 src/data/items.h::gItemsInfo[ITEM_CELL_BATTERY].pluralName	Cell Batteries	Pilas
@@ -1805,13 +1805,13 @@ src/data/items.h::gItemsInfo[ITEM_BICYCLE].name	Bike	Bicicleta
 src/data/items.h::gItemsInfo[ITEM_BICYCLE].description	A folding bicycle\nthat is faster than\nthe Running Shoes.	Una bicicleta plegable\nque es más rápida que\nlas zapatillas.
 src/data/items.h::gItemsInfo[ITEM_MACH_BIKE].name	Mach Bike	Bici Carrera
 src/data/items.h::gItemsInfo[ITEM_MACH_BIKE].description	A folding bicycle\nthat doubles your\nspeed or better.	Una bicicleta plegable\nque duplica tu\nvelocidad o más.
-src/data/items.h::gItemsInfo[ITEM_ACRO_BIKE].name	Acro Bike	Acro Bici
+src/data/items.h::gItemsInfo[ITEM_ACRO_BIKE].name	Acro Bike	Bici Acrobática
 src/data/items.h::gItemsInfo[ITEM_ACRO_BIKE].description	A folding bicycle\ncapable of jumps\nand wheelies.	Una bicicleta plegable\ncapaz de hacer saltos\ny caballitos.
 src/data/items.h::gItemsInfo[ITEM_OLD_ROD].name	Old Rod	Caña Vieja
 src/data/items.h::gItemsInfo[ITEM_OLD_ROD].description	Use by any body of\nwater to fish for\nwild Pokémon.	Úsala junto al agua\npara pescar\nPokémon salvajes.
 src/data/items.h::gItemsInfo[ITEM_GOOD_ROD].name	Good Rod	Caña Buena
 src/data/items.h::gItemsInfo[ITEM_GOOD_ROD].description	A decent fishing\nrod for catching\nwild Pokémon.	Una caña bastante\nbuena para pescar\nPokémon.
-src/data/items.h::gItemsInfo[ITEM_SUPER_ROD].name	Super Rod	Súper Caña
+src/data/items.h::gItemsInfo[ITEM_SUPER_ROD].name	Super Rod	Supercaña
 src/data/items.h::gItemsInfo[ITEM_SUPER_ROD].description	The best fishing\nrod for catching\nwild Pokémon.	La mejor caña de\npescar para pescar\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_DOWSING_MACHINE].name	Dowsing Machine	Zahorí
 src/data/items.h::gItemsInfo[ITEM_DOWSING_MACHINE].description	A device that\nsignals an invisible\nitem by sound.	Un dispositivo que\nseñala un objeto\ninvisible con sonido.
@@ -1930,7 +1930,7 @@ src/data/items.h::gItemsInfo[ITEM_TRI_PASS].pluralName	Tri-Passes	Tri-tickets
 src/data/items.h::gItemsInfo[ITEM_TRI_PASS].description	A pass for ferries\nbetween One, Two,\nand Three Island.	Un pase para los\nferris entre la Isla\nPrima, Secunda y Tera.
 src/data/items.h::gItemsInfo[ITEM_RAINBOW_PASS].name	Rainbow Pass	Iris-ticket
 src/data/items.h::gItemsInfo[ITEM_RAINBOW_PASS].pluralName	Rainbow Passes	Iris-tickets
-src/data/items.h::gItemsInfo[ITEM_RAINBOW_PASS].description	For ferries serving\nVermilion and the\nOrange Islands.	Pase del ferri a\nCiudad Carmín y a\nlas Islas Naranja.
+src/data/items.h::gItemsInfo[ITEM_RAINBOW_PASS].description	For ferries serving\nVermilion and the\nOrange Islands.	Pase del ferry a\nCiudad Carmín y a\nlas Islas Naranja.
 src/data/items.h::gItemsInfo[ITEM_TEA].name	Tea	Té
 src/data/items.h::gItemsInfo[ITEM_TEA].pluralName	Tea	Tés
 src/data/items.h::gItemsInfo[ITEM_TEA].description	A thirst-quenching\ntea prepared by an\nold lady.	Un té que quita la\nsed preparado por\nuna anciana.

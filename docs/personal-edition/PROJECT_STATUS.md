@@ -1,3 +1,7 @@
+## 10.6 — Idioma revisado
+
+La traducción está completa y revisada en la ROM española. La siguiente es la 10.7, estabilización técnica y cambio de nombre a Adventura Mundi, que requiere autorización propia. [Informe](PHASE10_6.md)
+
 ## 10.5 — Johto en español y campaña validada en las dos ROM
 
 Las tres regiones y las Islas Sete están en español. La campaña de Johto se completa en las dos ROM, después de corregir un bloqueo en Pueblo Primavera que afectaba a ambas. La 10.6 está autorizada y en curso; las siguientes requieren autorización propia. [Informe](PHASE10_5.md)

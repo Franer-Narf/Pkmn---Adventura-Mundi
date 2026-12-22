@@ -522,7 +522,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_UNSEEN_FIST].name	Unseen Fist	Puño
 src/data/abilities.h::gAbilitiesInfo[ABILITY_UNSEEN_FIST].description	Contact evades protection.	Evade protección física.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_CURIOUS_MEDICINE].name	Curious Medicine	Medicina Extraña
 src/data/abilities.h::gAbilitiesInfo[ABILITY_CURIOUS_MEDICINE].description	Remove ally's stat changes.	Anula cambios del compañero.
-src/data/abilities.h::gAbilitiesInfo[ABILITY_TRANSISTOR].description	Ups Electric-type moves.	Potencia Eléctricidad.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_TRANSISTOR].description	Ups Electric-type moves.	Potencia Electricidad.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DRAGONS_MAW].name	Dragon's Maw	Mandíbula Dragón
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DRAGONS_MAW].description	Ups Dragon-type moves.	Sube ataques Dragón.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_CHILLING_NEIGH].name	Chilling Neigh	Relincho Blanco

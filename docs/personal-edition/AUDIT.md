@@ -1,3 +1,7 @@
+## 10.6 — RF-18, revisión del idioma, y RF-02
+
+La ROM española queda revisada entera, con 640 textos corregidos y un teclado que admite Ñ, Ü y tildes. Arceus sigue excluido en las dos ROM. Faltan la estabilización técnica (10.7) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_6.md)
+
 ## 10.5 — RF-18 y RF-03.b, Johto
 
 La historia de Johto, sus entrenadores y su Diario de Historia quedan resueltos en la ROM española. La campaña se ha recorrido entera en las dos ROM. Se corrige un bloqueo de la historia en Pueblo Primavera que venía de 1.4 y afectaba a las dos. Faltan la revisión del idioma (10.6) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_5.md)
