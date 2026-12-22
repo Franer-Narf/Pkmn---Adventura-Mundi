@@ -1,6 +1,6 @@
 # Revisión de la ROM española
 
-Franer pide una comprobación intensa de la ROM española. Está en curso.
+Franer pide una comprobación intensa de la ROM española. Está terminada el 22 de diciembre de 2026. Falta la prueba en partida de una persona.
 
 ## Textos
 
@@ -38,7 +38,19 @@ En una última lectura se corrigen además:
 - El rótulo «Fichas» de la sala de premios de Ciudad Azulona, que se emborronaba al abrir dos listas de premios porque eran una casilla demasiado anchas. `widths.py` avisa desde ahora si una lista vuelve a pasarse.
 - Varias frases que trataban en masculino a una protagonista.
 
-Las campañas automáticas de Hoenn (87 de 87) y Johto (85 de 85) terminan en español con la compilación anterior a la nueva dificultad de los entrenadores. Johto se juega con chica y Hoenn con chico.
+## Campañas en español
+
+Las campañas automáticas llegan al final de cada región. Las que llevan la nueva dificultad usan también la nueva experiencia.
+
+| Campaña | Protagonista | Tramos | Dificultad |
+| --- | --- | --- | --- |
+| Hoenn | Chico | 87 de 87 | Anterior |
+| Hoenn | Chica | 87 de 87, con un reintento | Nueva |
+| Kanto e Islas Sete | Chico | 83 de 83 | Nueva |
+| Johto | Chica | 85 de 85 | Anterior |
+| Johto | Chico | 85 de 85, sin reintentos | Nueva |
+
+Las campañas usan un equipo preparado para la prueba, así que no dicen si la dificultad resulta agradable.
 
 ## Recorridos en español
 
@@ -58,6 +70,22 @@ python3 test/overworld/NativeRunner.py run test/overworld/lua/RECORRIDO.lua \
 
 Los cultivos, la cama, el PC, el banco y la consola de la casa ampliada vuelven a tener recorridos obligatorios: `PrivateGardenCrops`, `PrivateChaletServices` y `PrivateChaletStats`.
 
+## Resultado de los recorridos
+
+De los 414 recorridos obligatorios, 393 pasan sobre la ROM española definitiva. Se han revisado los otros 21 y ninguno señala un fallo del juego:
+
+- `NationalParkTiles` y `FrostyGrassFieldEffect` dependen de qué Pokémon salvajes aparecen en el mapa. Pasan enteros al esperar unos fotogramas más antes de andar.
+- `OweContactCoordEvent` pasa 8 de 8 con `PW_MAX_FRAMES=700000`: en español los textos duran más y el límite normal se queda corto.
+- `DefaultBoxCatchMessages` busca «BOX» y el juego dice «CAJA». Con esa palabra cambiada pasa 15 de 15.
+- Los demás comparan palabras o casillas de la pantalla inglesa, o los interrumpe un Pokémon salvaje del mapa: `BattleYesNoFrames`, `CardKeyDescription`, `EggOnlyStaticRefusal`, `FrontierIneligibleText`, `HatchMetLocation`, `InstantTextStress`, `ItemBallFullPocket`, `JohtoPortedMenus`, `JohtoTradeOddEgg`, `KantoPortedScenes`, `OddSaveSpots`, `OlivineJettyNotice`, `OutfitTransitionMash`, `RadioDirectorCardKey`, `RibbonTitles`, `StoryMapIslandTitles` y `SummaryNoDynamaxRow`.
+
+`check.py`, `widths.py`, el inventario de textos y la exclusión de Arceus pasan sobre la misma ROM.
+
 ## ROM para jugar
 
 La ROM de pruebas abre menús que pueden estropear una partida si se pulsan por accidente: R + START en el mapa, SELECT en combate y SELECT en la ficha de un Pokémon. `build_es.py --play` y `make modern DEBUG_MENUS=0` hacen la misma ROM sin ellos. `PlayRomNoDebugMenus.lua` pasa 10/10 en esa ROM y detecta los menús en la de pruebas.
+
+| ROM | SHA-256 |
+| --- | --- |
+| `adventuramundi-es.gba` | `af1ef4dbec749136d6ecdf0daad8dcc3ce21b21f16eb91d116134743c610bd53` |
+| `adventuramundi-es-play.gba` | `4ca86e14106fae4b5487b509766673c4bfeea239185852ed81dfa0a6876aa35f` |
