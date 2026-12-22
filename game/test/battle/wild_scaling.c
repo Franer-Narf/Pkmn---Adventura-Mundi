@@ -89,6 +89,8 @@ TEST("Wild species use the bounds of their permanent evolutionary stage")
             u32 adjusted = min(max(reference, lower), upper);
             EXPECT_GE(level, lower);
             EXPECT_LE(level, upper);
+            if (reference < 12)
+                EXPECT_LE(level, max(lower, reference + max(2, reference / 2)));
             EXPECT_LE(level, adjusted + 20);
             EXPECT_LE(adjusted, level + 20);
         }

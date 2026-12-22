@@ -5,11 +5,13 @@
 #include "pokemon.h"
 #include "random.h"
 #include "trainer_scaling.h"
+#include "constants/opponents.h"
 
 // Percentages of the reference level. Lower bounds round up and upper bounds round down.
 #define TRAINER_LEVEL_REFERENCE_FLOOR 90  // Share of the strongest member the reference never falls below
 #define BOSS_LEVEL_REFERENCE_FLOOR    95  // Same for bosses, so one strong Pokemon cannot sweep them alone
 #define TRAINER_LEVEL_SPREAD          2   // Levels each Pokemon may differ from its trainer's roll
+#define FIRST_RIVAL_MAX_LEVELS_BELOW  2   // Levels the first rival battle may stay below the strongest member
 
 static const struct TrainerLevelRange sTrainerLevelRange = {85, 110};
 // Bands that split the range above. The chances add up to 100.
@@ -33,11 +35,9 @@ static u32 GetUpperTrainerLevel(u32 reference, const struct TrainerLevelRange *r
     return max(GetLowerTrainerLevel(reference, range), min(MAX_LEVEL, (range->upper * reference) / 100));
 }
 
-// Three quarters of the way from the second strongest party member to the strongest, or the level of the only one.
-u32 GetTrainerLevelReference(bool32 isBoss)
+static void GetTwoStrongestLevels(u32 *strongest, u32 *second)
 {
-    u32 strongest = 0, second = 0;
-
+    *strongest = *second = 0;
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
@@ -45,16 +45,24 @@ u32 GetTrainerLevelReference(bool32 isBoss)
 
         if (level == 0 || level > MAX_LEVEL || GetValidBattlePartySpecies(mon) == SPECIES_NONE)
             continue;
-        if (level > strongest)
+        if (level > *strongest)
         {
-            second = strongest;
-            strongest = level;
+            *second = *strongest;
+            *strongest = level;
         }
-        else if (level > second)
+        else if (level > *second)
         {
-            second = level;
+            *second = level;
         }
     }
+}
+
+// Three quarters of the way from the second strongest party member to the strongest, or the level of the only one.
+u32 GetTrainerLevelReference(bool32 isBoss)
+{
+    u32 strongest, second;
+
+    GetTwoStrongestLevels(&strongest, &second);
     if (strongest == 0)
         return 0;
     if (second == 0)
@@ -106,12 +114,34 @@ bool32 IsBossTrainerClass(enum TrainerClassID trainerClass)
     }
 }
 
-// Facility opponents use their own numbering, so their IDs say nothing about the class.
+// Facility opponents use their own numbering, so their IDs say nothing about who they are.
+static bool32 IsFacilityBattle(void)
+{
+    return (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_EREADER_TRAINER)) != 0;
+}
+
 bool32 IsBossTrainer(u16 trainerId)
 {
-    if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_EREADER_TRAINER))
+    return !IsFacilityBattle() && IsBossTrainerClass(GetTrainerClassFromId(trainerId));
+}
+
+// The rival on Route 103, whose starter always has the type advantage.
+bool32 IsFirstRivalBattle(u16 trainerId)
+{
+    if (IsFacilityBattle())
         return FALSE;
-    return IsBossTrainerClass(GetTrainerClassFromId(trainerId));
+    switch (trainerId)
+    {
+    case TRAINER_BRENDAN_ROUTE_103_MUDKIP:
+    case TRAINER_BRENDAN_ROUTE_103_TREECKO:
+    case TRAINER_BRENDAN_ROUTE_103_TORCHIC:
+    case TRAINER_MAY_ROUTE_103_MUDKIP:
+    case TRAINER_MAY_ROUTE_103_TREECKO:
+    case TRAINER_MAY_ROUTE_103_TORCHIC:
+        return TRUE;
+    default:
+        return FALSE;
+    }
 }
 
 static bool32 NeedsTrainerMoveReplacement(enum Species species, enum Move move, u32 level)
@@ -282,4 +312,31 @@ void ScaleTrainerParty(struct Pokemon *party, u32 reference, bool32 isBoss)
         }
         SetTrainerMonLevel(mon, level);
     }
+}
+
+// One or two levels below the strongest member of the player's party.
+static void ScaleFirstRivalParty(struct Pokemon *party)
+{
+    u32 strongest, second;
+
+    GetTwoStrongestLevels(&strongest, &second);
+    if (strongest == 0)
+        return;
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        s32 level = (s32)strongest - (s32)RandomUniformDefault(RNG_NONE, 1, FIRST_RIVAL_MAX_LEVELS_BELOW);
+
+        if (GetValidBattlePartySpecies(&party[slot]) != SPECIES_NONE)
+            SetTrainerMonLevel(&party[slot], max(1, level));
+    }
+}
+
+void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
+{
+    bool32 isBoss = IsBossTrainer(trainerId);
+
+    if (IsFirstRivalBattle(trainerId))
+        ScaleFirstRivalParty(party);
+    else
+        ScaleTrainerParty(party, GetTrainerLevelReference(isBoss), isBoss);
 }

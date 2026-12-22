@@ -6,6 +6,8 @@
 
 #define MAX_WILD_LEVEL_OFFSET 20
 #define NEAR_WILD_LEVEL_OFFSET 9
+#define NEW_TEAM_LEVEL 12     // Below this mean level, wild Pokemon stay close to the team
+#define MIN_NEW_TEAM_LEAD 2   // Levels above a new team that wild Pokemon may always reach
 
 #if TESTING
 #define WILD_TESTABLE
@@ -144,5 +146,7 @@ u32 RollScaledWildLevel(enum Species species, u32 reference)
     u32 minimum, maximum;
 
     GetWildLevelBounds(species, &minimum, &maximum);
+    if (reference < NEW_TEAM_LEVEL) // At most half as many levels again as the team
+        maximum = max(minimum, min(maximum, reference + max(MIN_NEW_TEAM_LEAD, reference / 2)));
     return RollWildLevelInRange(reference, minimum, maximum);
 }
