@@ -117,7 +117,7 @@ static void Draw(void)
         switch (sStoryPage)
         {
         case 0:
-            Print(WIN_BODY, 8, 0, progress->status == STORY_COMPLETE ? sComplete : sChapter, TRUE);
+            Print(WIN_BODY, 8, 0, progress->status == STORY_COMPLETE && !progress->onward ? sComplete : sChapter, TRUE);
             Print(WIN_BODY, 8, 12, objective->chapter, FALSE);
             Print(WIN_BODY, 8, 52, sNext, TRUE);
             Print(WIN_BODY, 8, 64, objective->action, FALSE);

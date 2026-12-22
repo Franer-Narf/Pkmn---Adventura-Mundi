@@ -23,6 +23,7 @@
 #include "item.h"
 #include "pokedex.h"
 #include "regional_travel.h"
+#include "string_util.h"
 
 // World Transit hub - region-switch foundation. Pairs with the map-derived
 // GetCurrentRegion() in include/regions.h.
@@ -56,10 +57,12 @@ bool8 IsRegionChampion(enum Region region)
 
 // HOENN_DEX_COUNT includes the zero sentinel; integer division yields
 // ceil((HOENN_DEX_COUNT - 1) / 2). The Pokédex routine counts caught, not seen.
+#define ADVENTURA_RESEARCH_GOAL (HOENN_DEX_COUNT / 2)
+
 bool8 Adventura_InternationalRequirementsMet(void)
 {
     return FlagGet(FLAG_HOENN_CHAMPION)
-        && GetHoennPokedexCount(FLAG_GET_CAUGHT) >= HOENN_DEX_COUNT / 2;
+        && GetHoennPokedexCount(FLAG_GET_CAUGHT) >= ADVENTURA_RESEARCH_GOAL;
 }
 
 bool8 Adventura_InternationalTravelUnlocked(void)
@@ -76,6 +79,34 @@ void Adventura_ScrInternationalRequirementsMet(struct ScriptContext *ctx)
 void Adventura_ScrInternationalTravelUnlocked(struct ScriptContext *ctx)
 {
     gSpecialVar_Result = Adventura_InternationalTravelUnlocked();
+}
+
+// Birch's research before the first trip abroad: STR_VAR_1 = goal, STR_VAR_2 = caught, STR_VAR_3 = missing.
+void Adventura_ScrBufferHoennResearch(struct ScriptContext *ctx)
+{
+    u32 caught = GetHoennPokedexCount(FLAG_GET_CAUGHT);
+    u32 missing = caught < ADVENTURA_RESEARCH_GOAL ? ADVENTURA_RESEARCH_GOAL - caught : 0;
+
+    ConvertIntToDecimalStringN(gStringVar1, ADVENTURA_RESEARCH_GOAL, STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar2, caught, STR_CONV_MODE_LEFT_ALIGN, 3);
+    ConvertIntToDecimalStringN(gStringVar3, missing, STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
+// Johto opens after the Kanto League, when Oak recommends the player to Elm. A save that had
+// already reached Johto while the order was free keeps its access.
+u32 Adventura_GetJohtoAccess(void)
+{
+    if (gSaveBlock2Ptr->johtoIntroDone || gSaveBlock2Ptr->currentRegion == REGION_JOHTO
+     || RegionalTravel_IsOpeningComplete(REGION_JOHTO))
+        return JOHTO_ACCESS_VISITED;
+    if (Adventura_InternationalTravelUnlocked() && FlagGet(FLAG_ADVENTURA_JOHTO_UNLOCKED))
+        return JOHTO_ACCESS_OPEN;
+    return JOHTO_ACCESS_LOCKED;
+}
+
+void Adventura_ScrJohtoAccess(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = Adventura_GetJohtoAccess();
 }
 
 void SetCurrentRegion(enum Region region)

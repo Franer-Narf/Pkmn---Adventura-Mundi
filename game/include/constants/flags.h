@@ -4209,7 +4209,8 @@
 #define FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET   0xDD9
 #define FLAG_ADVENTURA_CAUGHT_JIRACHI         0xDE0
 #define FLAG_ADVENTURA_DEFEATED_LATI_ROAMER   0xDE2
-// Free in the world-map window: 0xDE3 and 0xDEC onward.
+#define FLAG_ADVENTURA_JOHTO_UNLOCKED         0xDE3 // Oak recommended the Kanto Champion to Elm
+// Free in the world-map window: 0xDEC onward.
 
 // The island object's visibility is rebuilt on every load. Only the catch and attempt date persist.
 #define FLAG_HIDE_PRIVATE_ISLAND_JIRACHI FLAG_TEMP_5

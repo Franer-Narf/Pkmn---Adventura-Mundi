@@ -144,6 +144,8 @@ RegionHub_EventScript_AttendantJohto::
 	faceplayer
 	callnative Adventura_ScrInternationalTravelUnlocked
 	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_InternationalLocked
+	callnative Adventura_ScrJohtoAccess
+	goto_if_eq VAR_RESULT, JOHTO_ACCESS_LOCKED, RegionHub_EventScript_JohtoLocked
 	setvar VAR_0x8008, 1
 	callnative RegionalTravel_ScrOpeningComplete
 	goto_if_eq VAR_RESULT, TRUE, RegionHub_EventScript_RegionalTravel
@@ -318,9 +320,17 @@ RegionHub_EventScript_InternationalLocked::
 	release
 	end
 
+RegionHub_EventScript_JohtoLocked::
+	msgbox RegionHub_Text_JohtoLocked, MSGBOX_DEFAULT
+	release
+	end
+
 RegionHub_Text_InternationalLocked:
-	.string "PROF. BIRCH must clear your\n"
-	.string "international research first.$"
+	.string "You need PROF. BIRCH's\n"
+	.string "permission to pass this gate.\p"
+	.string "Win the HOENN LEAGUE, catch 107\n"
+	.string "POKéMON from its POKéDEX and\l"
+	.string "talk to him in LITTLEROOT TOWN.$"
 
 RegionHub_EventScript_TravelDeclined::
 	closemessage
@@ -373,18 +383,20 @@ RegionHub_EventScript_HubPassBagFull::
 @ decision that does not actually matter. The question goes LAST so it sits above the YES/NO box.
 RegionHub_Text_TravelKanto:
 	.string "This gate is bound for KANTO.\p"
-	.string "Your current team and their MAIL\n"
-	.string "travel with you unchanged.\p"
-	.string "You can return to WORLD TRANSIT\n"
-	.string "and try another region anytime.\p"
+	.string "Your current team and their\n"
+	.string "MAIL travel with you unchanged.\p"
+	.string "You can return to WORLD\n"
+	.string "TRANSIT and to HOENN anytime.\p"
 	.string "Travel to KANTO?$"
 
 RegionHub_Text_TravelJohto:
-	.string "This gate is bound for JOHTO.\p"
-	.string "Your current team and their MAIL\n"
-	.string "travel with you unchanged.\p"
+	.string "PROF. OAK's recommendation!\n"
+	.string "Then this gate will take you to\l"
+	.string "JOHTO, right by PROF. ELM's LAB.\p"
+	.string "Your current team and their\n"
+	.string "MAIL travel with you unchanged.\p"
 	.string "You can return to WORLD TRANSIT\n"
-	.string "and try another region anytime.\p"
+	.string "and to the other regions anytime.\p"
 	.string "Travel to JOHTO?$"
 
 RegionHub_Text_TravelHoenn:
@@ -1619,19 +1631,22 @@ RegionHub_Text_TourHoenn:
 	.string "and you're there.$"
 
 RegionHub_Text_TourJohto:
-	.string "JOHTO, through this one.\p"
+	.string "JOHTO, through this one. It\n"
+	.string "opens to TRAINERS who have won\l"
+	.string "the KANTO LEAGUE and carry\l"
+	.string "PROF. OAK's recommendation.\p"
 	.string "Two things every traveler must know.\p"
 	.string "Your team stays with you when\n"
 	.string "you switch regions. The PC BOXES\l"
 	.string "are shared across all three.\p"
-	.string "And BADGES count per region: each\n"
-	.string "has its own eight to earn.$"
+	.string "And BADGES count per region:\n"
+	.string "each has its own eight to earn.$"
 
 RegionHub_Text_TourKanto:
-	.string "And KANTO.\p"
-	.string "Your journey began in HOENN.\p"
-	.string "KANTO offers another campaign,\n"
-	.string "with PROF. OAK and its own GYMS.$"
+	.string "And KANTO, your next stop.\p"
+	.string "Your journey began in HOENN. Now PROF.\n"
+	.string "OAK is waiting for you in PALLET TOWN,\l"
+	.string "and KANTO has its own GYMS and LEAGUE.$"
 
 RegionHub_Text_TourFrontier:
 	.string "This gate stays shut for now.\p"
@@ -1812,3 +1827,11 @@ RegionHub_EventScript_Wardrobe::
 RegionHub_Text_Wardrobe:
     .string "World Transit Wardrobe.\n"
     .string "Changing your look is free!$"
+
+RegionHub_Text_JohtoLocked::
+	.string "This gate is bound for\n"
+	.string "JOHTO, but only for TRAINERS\l"
+	.string "recommended by PROF. OAK.\p"
+	.string "Win the KANTO LEAGUE and then\n"
+	.string "visit his LAB in PALLET TOWN.\l"
+	.string "He'll prepare your ticket.$"

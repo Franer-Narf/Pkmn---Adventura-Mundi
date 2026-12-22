@@ -9,8 +9,8 @@ gText_AlreadyHaveKeyItem::
 	.string "one {STR_VAR_2}…$"
 
 gText_GiverSeesKeyItem::
-	.string "Oh, you already have {STR_VAR_2}!\n"
-	.string "Then you're all set.$"
+	.string "Oh! Sorry, I didn't know\n"
+	.string "you already had {STR_VAR_2}.$"
 
 gText_PutItemInPocket::
 	.string "{PLAYER} put away the {STR_VAR_2}\n"

@@ -486,10 +486,18 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	faceplayer
 	goto_if_set FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED, LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular
 	callnative Adventura_ScrInternationalRequirementsMet
-	goto_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular
+	goto_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BirchResearchPending
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_InternationalResearch, MSGBOX_DEFAULT
 	setflag FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED
 	release
+	end
+
+@ The Champion hears how many captures are missing before Birch goes on with his usual topics.
+LittlerootTown_ProfessorBirchsLab_EventScript_BirchResearchPending::
+	goto_if_unset FLAG_HOENN_CHAMPION, LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular
+	callnative Adventura_ScrBufferHoennResearch
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ResearchPending, MSGBOX_DEFAULT
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BirchRegular::
@@ -606,6 +614,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
 	lock
 	faceplayer
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
+	call_if_set FLAG_HOENN_CHAMPION, LittlerootTown_ProfessorBirchsLab_EventScript_RivalResearchPending
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork
 	checkplayergender
@@ -613,6 +622,24 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
 	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext
 	release
 	end
+
+@ The rival brings up the captures Birch is waiting for, then says the usual line.
+LittlerootTown_ProfessorBirchsLab_EventScript_RivalResearchPending::
+	callnative Adventura_ScrInternationalRequirementsMet
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+	callnative Adventura_ScrBufferHoennResearch
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayResearchPending
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanResearchPending
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_MayResearchPending::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayResearchPending, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BrendanResearchPending::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanResearchPending, MSGBOX_DEFAULT
+	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext, MSGBOX_DEFAULT
@@ -1028,8 +1055,41 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 
 
 LittlerootTown_ProfessorBirchsLab_Text_InternationalResearch:
-	.string "You've conquered the HOENN LEAGUE\n"
-	.string "and caught half our regional DEX!\p"
-	.string "Continue your research overseas.\n"
-	.string "The S.S. TIDAL will take you to\l"
-	.string "WORLD TRANSIT. Good luck!$"
+	.string "{PLAYER}! You've conquered\n"
+	.string "the HOENN LEAGUE and caught\l"
+	.string "half our regional DEX!\p"
+	.string "I've already written to PROF. OAK\n"
+	.string "in KANTO. He's overjoyed that a\l"
+	.string "TRAINER with your experience will\l"
+	.string "help him with his captures.\p"
+	.string "Board the S.S. TIDAL in SLATEPORT.\n"
+	.string "It will take you to WORLD TRANSIT,\l"
+	.string "and from there the KANTO gate\l"
+	.string "leads to PALLET TOWN. Good luck!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ResearchPending::
+	.string "PROF. BIRCH: The CHAMPION of HOENN,\n"
+	.string "{PLAYER}! I'd love to recommend you\l"
+	.string "to my colleague OAK, in KANTO.\p"
+	.string "First, help me finish our half of\n"
+	.string "the research: {STR_VAR_1} POKéMON\l"
+	.string "from the HOENN POKéDEX.\p"
+	.string "You've caught {STR_VAR_2}, so there\n"
+	.string "are {STR_VAR_3} left. Come and see\l"
+	.string "me when you have them!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_MayResearchPending::
+	.string "MAY: {PLAYER}{KUN}! Did you know?\p"
+	.string "The PROF wants to send you to KANTO\n"
+	.string "once you've caught {STR_VAR_1}\l"
+	.string "of the POKéMON of HOENN.\p"
+	.string "Only {STR_VAR_3} to go! You can do it,\n"
+	.string "I just know it!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_BrendanResearchPending::
+	.string "BRENDAN: Hey, {PLAYER}! The PROF\n"
+	.string "will send you to KANTO once you've\l"
+	.string "caught {STR_VAR_1} HOENN POKéMON.\p"
+	.string "You're {STR_VAR_3} short. Want\n"
+	.string "me to count them for you?\l"
+	.string "Hehe! Go on, you can do it.$"

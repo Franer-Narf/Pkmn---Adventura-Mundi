@@ -193,7 +193,7 @@ TohjoFalls_Movement_GiovanniLeave:
 TohjoFalls_GiovanniRoom_Text_Radio:
 	.string "RADIO: … …\n"
 	.string "Ahem, we are TEAM ROCKET!\l"
-	.string "After three years of preparation,\l"
+	.string "After months of preparation,\l"
 	.string "we have risen again from the ashes!\l"
 	.string "GIOVANNI! Can you hear us?\l"
 	.string "We did it!\l"
@@ -202,34 +202,34 @@ TohjoFalls_GiovanniRoom_Text_Radio:
 
 TohjoFalls_GiovanniRoom_Text_GiovanniIntro:
 	.string "GIOVANNI: …\p"
-	.string "I don't know why you have come\n"
-	.string "here.\p"
-	.string "Anyway, I have to warn you that\n"
-	.string "this is not a place for kids like\l"
-	.string "you.\p"
-	.string "You have a certain look.\n"
-	.string "It reminds me of the kid who stood\l"
-	.string "in front of me three years ago…\p"
-	.string "You have the same eyes…\p"
+	.string "You again.\p"
+	.string "Those eyes… I'd know them anywhere.\p"
+	.string "At SILPH CO., and then at my own GYM\n"
+	.string "in VIRIDIAN CITY, you stood in front\l"
+	.string "of me with that very same look.\p"
+	.string "I disbanded TEAM ROCKET because of\n"
+	.string "you, and I came here to be alone.\p"
 	.string "…\p"
+	.string "But my men have not given up on me.\p"
 	.string "I'm on my way to GOLDENROD CITY\n"
 	.string "to answer the call and join my team.\l"
-	.string "Are you going to get in my way?$"
+	.string "Are you going to get in my way again?$"
+
 
 TohjoFalls_GiovanniRoom_Text_GiovanniBeforeBattle:
 	.string "My old associates need me…\n"
-	.string "We will not repeat the failure of\l"
-	.string "three years ago!$"
+	.string "We will not repeat our failure\l"
+	.string "in KANTO!$"
 
 TohjoFalls_GiovanniRoom_Text_GiovanniDefeat:
 	.string "What in the world are you?$"
 
 TohjoFalls_GiovanniRoom_Text_GiovanniAfter:
 	.string "GIOVANNI: How is this possible…?\n"
-	.string "The past three years have been a\l"
+	.string "All this time in hiding has been a\l"
 	.string "waste…?\p"
-	.string "How can a kid like you manage to\n"
-	.string "destroy my dream once again?\p"
+	.string "How do you manage to destroy my\n"
+	.string "dream once again?\p"
 	.string "The precious dream of TEAM ROCKET\n"
 	.string "has become little more than an\l"
 	.string "illusion…$"

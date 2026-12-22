@@ -181,44 +181,58 @@ MrPokemonHouse_Text_AlwaysNewDiscoveries:
 	.string "Always, new discoveries to be made.$"
 
 MrPokemonHouse_Text_OakIntro:
-	.string "OAK: Aha! So you're {PLAYER}!\p"
-	.string "I'm OAK! A POKéMON researcher.\p"
-	.string "I was just visiting my old friend\n"
-	.string "MR. POKéMON.\p"
+	.string "OAK: Aha! {PLAYER}! I'm so\n"
+	.string "glad to see you in JOHTO!\p"
+	.string "I was just visiting my\n"
+	.string "old friend MR. POKéMON.\p"
 	.string "I heard you were running an errand\n"
-	.string "for PROF.ELM, so I waited here.\p"
-	.string "Oh! What's this? A rare POKéMON!\p"
-	.string "Let's see…\n"
-	.string "Hm, I see!\p"
-	.string "I understand why PROF.ELM gave\n"
-	.string "you a POKéMON for this errand.\p"
-	.string "To researchers like PROF.ELM and\n"
-	.string "I, POKéMON are our friends.\p"
-	.string "He saw that you would treat your\n"
-	.string "POKéMON with love and care.\p"
-	.string "…Ah!\p"
-	.string "You seem to be dependable. How\n"
-	.string "would you like to help me out?\p"
-	.string "See? This is the latest version of\n"
-	.string "the POKéDEX.\p"
-	.string "It automatically records data on\n"
-	.string "POKéMON you've seen or caught.\p"
-	.string "It's a hi-tech encyclopedia!\p"
-	.string "It shows their habitats, how\n"
-	.string "they evolve, and their moves.$"
+	.string "for PROF. ELM, so I waited here.\p"
+	.string "Oh! What's this? One of ELM's POKéMON!\p"
+	.string "Let's see… Hm, I see!\p"
+	.string "He knows it couldn't be in\n"
+	.string "better hands. Didn't I tell you\l"
+	.string "he needed someone like you?\p"
+	.string "And since you're here,\n"
+	.string "let me see your POKéDEX.\p"
+	.string "It holds the POKéMON of HOENN and\n"
+	.string "KANTO. I'll add the records for JOHTO.$"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 MrPokemonHouse_Text_GetDex:
-	.string "{PLAYER} received POKéDEX!$"
+	.string "{PLAYER}'s POKéDEX received\n"
+	.string "the JOHTO records!$"
 
 MrPokemonHouse_Text_OakParting:
-	.string "Go meet many kinds of POKéMON and\n"
-	.string "complete that POKéDEX!\p"
+	.string "Go meet the POKéMON of JOHTO\n"
+	.string "and keep filling that POKéDEX!\p"
 	.string "Its DEXNAV will help you\n"
-	.string "search for them.\p"
-	.string "But I've stayed too long.\p"
-	.string "I have to get to GOLDENROD\n"
-	.string "for my usual radio show.\p"
+	.string "search for them, as always.\p"
+	.string "But I've stayed too long. I have to get\n"
+	.string "to GOLDENROD for my usual radio show.\p"
 	.string "{PLAYER}, I'm counting on you!$"
+
 
 MrPokemonHouse_Text_GimmeTheScale:
 	.string "Hm? That SCALE! What's that?\n"

@@ -937,9 +937,9 @@ OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra::
 
 OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod::
 	.string "By the way, {PLAYER}, you're from\n"
-	.string "PALLET TOWN, aren't you?\p"
-	.string "I've heard that it's a quiet and\n"
-	.string "pleasant place.\p"
+	.string "HOENN, aren't you?\p"
+	.string "I've heard that it's a warm region,\n"
+	.string "surrounded by the sea.\p"
 	.string "BILL's hometown is GOLDENROD CITY,\n"
 	.string "where his folks still live.\p"
 	.string "I've heard that it's quite the\n"
@@ -955,7 +955,7 @@ OneIsland_PokemonCenter_1F_Text_BillCantStomachMilk::
 OneIsland_PokemonCenter_1F_Text_CameFromPalletDontKnowIt::
 	.string "Oh, you're a stranger here!\n"
 	.string "Hi! Where did you come from?\p"
-	.string "…PALLET TOWN?\n"
+	.string "…LITTLEROOT TOWN, in HOENN?\n"
 	.string "I don't know it!$"
 
 OneIsland_PokemonCenter_1F_Text_EnormousVolcanoOnIsland::

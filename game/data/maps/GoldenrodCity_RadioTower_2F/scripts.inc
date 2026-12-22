@@ -128,9 +128,9 @@ GoldenrodCity_RadioTower_2F_Text_Jigglypuff:
 	.string "JIGGLYPUFF: Jiggly…$"
 
 GoldenrodCity_RadioTower_2F_Text_GruntM4Seen:
-	.string "Three years ago, TEAM ROCKET was\n"
-	.string "forced to disband.\p"
-	.string "But we're making a comeback here!$"
+	.string "You broke up TEAM ROCKET\n"
+	.string "over in KANTO, but we're\l"
+	.string "making a comeback here!$"
 
 GoldenrodCity_RadioTower_2F_Text_GruntM4Beaten:
 	.string "Gwah! Don't get cute!$"

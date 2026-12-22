@@ -39,6 +39,7 @@ struct StoryProgress
     const struct StoryObjective *optional;
     enum StoryStatus status;
     u8 badges;
+    bool8 onward; // League won, but the way to the next region is still pending
 };
 
 const struct StoryDestination *StoryProgress_GetDestination(const struct StoryObjective *objective);

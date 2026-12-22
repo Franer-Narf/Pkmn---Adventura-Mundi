@@ -27,4 +27,9 @@ enum KantoSubRegion
     KANTO_SUBREGION_COUNT
 };
 
+// Adventura_ScrJohtoAccess
+#define JOHTO_ACCESS_LOCKED  0
+#define JOHTO_ACCESS_OPEN    1 // Oak has recommended the player, who has not been there yet
+#define JOHTO_ACCESS_VISITED 2
+
 #endif  // GUARD_CONSTANTS_REGIONS_H

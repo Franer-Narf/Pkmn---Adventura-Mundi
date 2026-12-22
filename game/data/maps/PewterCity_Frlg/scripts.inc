@@ -968,9 +968,10 @@ PewterCity_Text_MustBeGoingBackToLab::
 PewterCity_Text_RunningShoesLetterFromMom::
 	.string "There's a letter attached…\p"
 	.string "Dear {PLAYER},\p"
-	.string "Here is a pair of RUNNING SHOES\n"
-	.string "for my beloved challenger.\p"
-	.string "Remember, I'll always cheer for\n"
-	.string "you! Don't ever give up!\p"
-	.string "From Mom$"
+	.string "Here is a new pair of RUNNING\n"
+	.string "SHOES. The HOENN ones must\l"
+	.string "be worn out by now!\p"
+	.string "DAD and I will always cheer for\n"
+	.string "you. Call us when you get tired!\p"
+	.string "From Mom, in LITTLEROOT$"
 

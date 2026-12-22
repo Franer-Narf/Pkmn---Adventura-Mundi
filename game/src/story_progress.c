@@ -22,15 +22,23 @@
         .recap = COMPOUND_STRING(recapText), .action = COMPOUND_STRING(actionText), \
         .where = COMPOUND_STRING(whereText), .why = COMPOUND_STRING(whyText) }
 
-STORY_OBJECTIVE(sKantoNotStarted, "kanto.not_started", STORY_NO_PIN(HUB), "Not started",
+STORY_OBJECTIVE(sKantoNotStarted, "kanto.not_started", STORY_PIN(LITTLEROOT_TOWN), "Not started",
+    "Kanto comes after Hoenn.", "Win the Hoenn League.",
+    "Then see Prof. Birch with\n107 Hoenn Pokemon caught.", "He clears your trip to Kanto.");
+STORY_OBJECTIVE(sKantoReady, "kanto.ready", STORY_NO_PIN(HUB), "Not started",
     "Your Kanto journey awaits.", "Visit the Kanto gate.",
     "World Transit: Kanto attendant", "The gate takes you to Pallet.");
-STORY_OBJECTIVE(sJohtoNotStarted, "johto.not_started", STORY_NO_PIN(HUB), "Not started",
+STORY_OBJECTIVE(sJohtoNotStarted, "johto.not_started", STORY_PIN(PALLET_TOWN), "Not started",
+    "Johto comes after Kanto.", "Win the Kanto League.",
+    "Then see Prof. Oak at his Lab\nin Pallet Town.", "He recommends you to Prof. Elm.");
+STORY_OBJECTIVE(sJohtoReady, "johto.ready", STORY_NO_PIN(HUB), "Not started",
     "Your Johto journey awaits.", "Visit the Johto gate.",
     "World Transit: Johto attendant", "The gate takes you to New Bark.");
 STORY_OBJECTIVE(sHoennNotStarted, "hoenn.not_started", STORY_NO_PIN(HUB), "Not started",
     "Your Hoenn journey awaits.", "Visit the Hoenn gate.",
     "World Transit: Hoenn attendant", "The gate takes you home.");
+
+static bool8 HasStarted(enum Region region, u8 badges);
 
 #include "data/story_progress/kanto.inc"
 #include "data/story_progress/johto.inc"
@@ -84,9 +92,9 @@ void StoryProgress_Resolve(enum Region region, struct StoryProgress *progress)
         progress->status = STORY_NOT_STARTED;
         switch (region)
         {
-        case REGION_JOHTO: progress->objective = &sJohtoNotStarted; break;
+        case REGION_JOHTO: progress->objective = Adventura_GetJohtoAccess() == JOHTO_ACCESS_LOCKED ? &sJohtoNotStarted : &sJohtoReady; break;
         case REGION_HOENN: progress->objective = &sHoennNotStarted; break;
-        default: progress->objective = &sKantoNotStarted; break;
+        default: progress->objective = Adventura_InternationalTravelUnlocked() ? &sKantoReady : &sKantoNotStarted; break;
         }
         return;
     }
@@ -106,6 +114,8 @@ void StoryProgress_Resolve(enum Region region, struct StoryProgress *progress)
         progress->optional = ResolveHoennOptional();
         break;
     }
+    progress->onward = progress->status == STORY_COMPLETE && progress->objective != &sHoennComplete
+        && progress->objective != &sKantoChampion && progress->objective != &sJohtoPostgame;
 }
 
 enum Region StoryProgress_DefaultRegion(void)

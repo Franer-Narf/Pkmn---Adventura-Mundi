@@ -26,8 +26,9 @@ SSAqua_RoomSE_Text_PokefanmColinBeaten:
     .string "You're strong!$"
 
 SSAqua_RoomSE_Text_PokefanmColinAfter:
-    .string "You're traveling all alone?\n"
-    .string "Isn't your mom worried?$"
+	.string "You've traveled through\n"
+	.string "three regions on your own?\p"
+	.string "Do call your mom now and then!$"
 
 SSAqua_RoomSE_Text_TwinsMegandpeg1Seen:
     .string "You think I'm a baby?\n"

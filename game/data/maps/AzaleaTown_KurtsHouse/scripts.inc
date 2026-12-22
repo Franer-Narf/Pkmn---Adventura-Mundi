@@ -322,7 +322,7 @@ KurtsHouse_Text_KurtMakingBallsMustWait:
 	.string "TEAM ROCKET's an evil gang that\n"
 	.string "uses POKéMON for their dirty work.\p"
 	.string "They're supposed to have disbanded\n"
-	.string "three years ago.\p"
+	.string "not long ago, over in KANTO.\p"
 	.string "Anyway, they're at the WELL,\n"
 	.string "cutting off SLOWPOKETAILS to sell!\p"
 	.string "So I'm going to go give them a\n"

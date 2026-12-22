@@ -193,8 +193,14 @@ SlateportCity_Harbor_EventScript_HubDeclined::
 	end
 
 SlateportCity_Harbor_Text_InternationalLocked:
-	.string "PROF. BIRCH has not cleared your\n"
-	.string "international research trip yet.$"
+	.string "The S.S. TIDAL also sails to WORLD\n"
+	.string "TRANSIT, the gateway to KANTO, but\l"
+	.string "you need PROF. BIRCH's permission.\p"
+	.string "He gives it to HOENN LEAGUE\n"
+	.string "CHAMPIONS who have caught 107\l"
+	.string "POKéMON from the HOENN POKéDEX.\p"
+	.string "Talk to him in LITTLEROOT TOWN. He'll\n"
+	.string "tell you how many you are missing.$"
 
 SlateportCity_Harbor_Text_FerryToHub:
 	.string "The S.S. TIDAL can ferry you to the\n"

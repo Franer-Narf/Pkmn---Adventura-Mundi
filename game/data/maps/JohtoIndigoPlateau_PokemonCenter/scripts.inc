@@ -156,16 +156,17 @@ JohtoIndigoPlateau_EventScript_Abra::
 	end
 
 JohtoIndigoPlateau_Text_TeleportGuy1:
-    .string "Ah! You're challenging the ELITE\n"
-    .string "FOUR? Are you sure you're ready?\p"
-    .string "If you need to train some more,\n"
-    .string "my ABRA can help you.\p"
-    .string "It can TELEPORT you home.\p"
-    .string "Would you like to go home now?$"
+	.string "Ah! You're challenging the ELITE\n"
+	.string "FOUR? Are you sure you're ready?\p"
+	.string "If you need to train some more,\n"
+	.string "my ABRA can help you.\p"
+	.string "It can TELEPORT you to NEW BARK\n"
+	.string "TOWN.\p"
+	.string "Would you like to go there now?$"
 
 JohtoIndigoPlateau_Text_TeleportGuyYes:
-    .string "OK, OK. Picture your house in your\n"
-    .string "mind…$"
+	.string "OK, OK. Picture NEW\n"
+	.string "BARK TOWN in your mind…$"
 
 JohtoIndigoPlateau_Text_TeleportGuyNo:
     .string "OK, OK. The best of luck to you!$"

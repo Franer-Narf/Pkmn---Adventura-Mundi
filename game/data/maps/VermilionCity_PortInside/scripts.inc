@@ -71,13 +71,36 @@ VermilionCity_PortInside_EventScript_Arrived::
 VermilionPort_EventScript_Sailor::
 	lock
 	faceplayer
-	goto_if_lt VAR_SSAQUA_STATE, 7, VermilionPort_EventScript_NotSailingYet
+	goto_if_lt VAR_SSAQUA_STATE, 7, VermilionPort_EventScript_BeforeRegularLine
 	msgbox VermilionPort_Text_AskBoardForOlivine, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, VermilionPort_EventScript_ComeAgain
 	call VermilionPort_EventScript_EnterShip
 	call VermilionPort_EventScript_EnterJohtoRegion
 	warpsilent MAP_OLIVINE_CITY_PORT_INSIDE, 8, 16
 	waitstate
+	release
+	end
+
+@ The regular line opens after the Johto League. Until then the harbor launch makes one crossing:
+@ the first trip of whoever carries Oak's recommendation. Like the hub's Johto gate, it lands in
+@ New Bark Town, where the region's story begins, so nobody is left on Olivine's far shore.
+VermilionPort_EventScript_BeforeRegularLine::
+	callnative Adventura_ScrJohtoAccess
+	goto_if_eq VAR_RESULT, JOHTO_ACCESS_LOCKED, VermilionPort_EventScript_NotSailingYet
+	goto_if_eq VAR_RESULT, JOHTO_ACCESS_VISITED, VermilionPort_EventScript_UseWorldTransit
+	msgbox VermilionPort_Text_AskBoardForNewBark, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VermilionPort_EventScript_ComeAgain
+	call VermilionPort_EventScript_EnterShip
+	setvar VAR_RESULT, 1 @ 1 = REGION_JOHTO
+	callnative RegionHub_ScrEnterRegion
+	warpsilent MAP_NEW_BARK_TOWN, 10, 11
+	waitstate
+	release
+	end
+
+VermilionPort_EventScript_UseWorldTransit::
+	msgbox VermilionPort_Text_UseWorldTransit, MSGBOX_DEFAULT
+	closemessage
 	release
 	end
 
@@ -180,18 +203,37 @@ VermilionPort_Text_ComeAgain:
 	.string "We hope to see you again!$"
 
 VermilionPort_Text_NotSailingYet:
-	.string "FAST SHIP S.S.AQUA sails for JOHTO,\n"
-	.string "but she has no crossing booked today.\p"
-	.string "Do have a look around the terminal!$"
+	.string "The ferry line to JOHTO\n"
+	.string "hasn't opened yet.\p"
+	.string "For now our launch only carries\n"
+	.string "TRAINERS recommended by PROF. OAK.\p"
+	.string "He recommends those who win\n"
+	.string "the KANTO LEAGUE. Do have a\l"
+	.string "look around the terminal!$"
 
 VermilionPort_Text_DockWorker:
-	.string "The S.S.AQUA runs between here and\n"
-	.string "OLIVINE CITY in JOHTO.\p"
-	.string "She skims the waves on jets, so the\n"
-	.string "crossing is over in no time!$"
+	.string "The FAST SHIP S.S.AQUA links this\n"
+	.string "port with OLIVINE CITY, in JOHTO.\p"
+	.string "She skims the waves on jets, so\n"
+	.string "the crossing is over in no time!$"
 
 VermilionPort_Text_Traveller:
 	.string "I'm off to JOHTO to see the\n"
 	.string "TIN TOWER in ECRUTEAK CITY.\p"
 	.string "They say a rainbow POKéMON nested\n"
 	.string "on it, long ago…$"
+
+VermilionPort_Text_AskBoardForNewBark::
+	.string "A ticket stamped by PROF.\n"
+	.string "OAK! We were expecting you.\p"
+	.string "The ferry line hasn't opened yet,\n"
+	.string "but our launch can take you\l"
+	.string "across to NEW BARK TOWN, in JOHTO.\p"
+	.string "Will you be boarding now?$"
+
+VermilionPort_Text_UseWorldTransit::
+	.string "The FAST SHIP S.S.AQUA is still\n"
+	.string "being readied in OLIVINE CITY\l"
+	.string "for the regular line.\p"
+	.string "Until she sails, WORLD TRANSIT\n"
+	.string "will take you back to JOHTO.$"

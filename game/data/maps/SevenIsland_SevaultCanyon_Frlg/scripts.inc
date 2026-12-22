@@ -55,8 +55,8 @@ SevenIsland_SevaultCanyon_Text_KatelynDefeat::
 	.string "cute looks.$"
 
 SevenIsland_SevaultCanyon_Text_KatelynPostBattle::
-	.string "Your mom bought those snazzy\n"
-	.string "RUNNING SHOES for you?\p"
+	.string "Your mom sent you those snazzy\n"
+	.string "RUNNING SHOES all the way from HOENN?\p"
 	.string "She must adore you.$"
 
 SevenIsland_SevaultCanyon_Text_LeroyIntro::

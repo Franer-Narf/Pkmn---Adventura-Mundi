@@ -45,6 +45,9 @@ bool8 Adventura_InternationalRequirementsMet(void);
 bool8 Adventura_InternationalTravelUnlocked(void);
 void Adventura_ScrInternationalRequirementsMet(struct ScriptContext *ctx);
 void Adventura_ScrInternationalTravelUnlocked(struct ScriptContext *ctx);
+void Adventura_ScrBufferHoennResearch(struct ScriptContext *ctx);
+u32 Adventura_GetJohtoAccess(void);
+void Adventura_ScrJohtoAccess(struct ScriptContext *ctx);
 // Re-seed the volatile EWRAM gCurrentRegion from the current map on field load (skips the hub).
 void ResyncCurrentRegionFromMap(void);
 // Hub attendant destination gate: the target region's first badge alone unlocks its later

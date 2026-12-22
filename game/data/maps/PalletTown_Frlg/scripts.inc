@@ -473,10 +473,15 @@ PalletTown_Text_OakDontGoOut::
 	.string "Don't go out!$"
 
 PalletTown_Text_OakGrassUnsafeNeedMon::
-	.string "OAK: Wait, {PLAYER}!\n"
-	.string "PROF. BIRCH told me about you.\p"
-	.string "I have a KANTO POKéMON for\n"
-	.string "your travels. Come to my LAB!$"
+	.string "OAK: Wait, {PLAYER}!\p"
+	.string "PROF. BIRCH told me all about\n"
+	.string "you. The CHAMPION of HOENN,\l"
+	.string "here in PALLET TOWN! What a joy!\p"
+	.string "Someone with your experience\n"
+	.string "is just what I need to help me\l"
+	.string "with my captures.\p"
+	.string "Come to my LAB! I have a KANTO\n"
+	.string "POKéMON for you, as a thank-you.$"
 
 PalletTown_Text_RaisingMonsToo::
 	.string "I'm raising POKéMON, too.\p"
