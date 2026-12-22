@@ -1,6 +1,6 @@
 ## 10.8 — Obediencia en las tres regiones
 
-El equipo que llega de Hoenn ya no desobedece en Johto y Kanto. La obediencia y la penalización de captura miran solo las medallas de Hoenn. [Informe](PHASE10_8.md)
+El equipo que llega de Hoenn ya no desobedece en Johto y Kanto. La obediencia y la penalización de captura miran solo las medallas de Hoenn, y 28 textos de Johto, Kanto y el Tránsito Mundial dejan de decir lo contrario en los dos idiomas. [Informe](PHASE10_8.md)
 
 ## 10.7 — Adventura Mundi
 
