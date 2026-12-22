@@ -1,3 +1,7 @@
+## Encuentros con los ayudantes de los profesores
+
+Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](AYUDANTES.md)
+
 ## Continuidad entre regiones
 
 Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](CONTINUIDAD.md)

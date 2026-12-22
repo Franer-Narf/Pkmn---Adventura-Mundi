@@ -1,3 +1,7 @@
+## Encuentros con los ayudantes de los profesores
+
+Franer aprueba el guion y las reglas: encuentros cada 2 a 7 días del juego con los tres ayudantes, romance solo con quien reciba la Pulsera Gemela, sin atardecer si no se entrega, y presencia al azar pero frecuente en la isla cuando son pareja. Decisiones técnicas: dos de cada tres días en la isla, dos de cada tres encuentros con la pareja, combates amistosos que curan al equipo si se pierden, y una invitación al despedirse que dice dónde es el atardecer. [Informe](AYUDANTES.md)
+
 ## Continuidad entre regiones
 
 Franer aprueba el orden Hoenn, Kanto y Johto, que sustituye al orden libre entre Kanto y Johto de las decisiones anteriores. La decisión técnica es que una partida que ya estaba en Johto conserva el acceso. También aprueba un máximo de dos llamadas no obligatorias al día, el día de 6:00 a 22:00 y la versión 1.0. [Informe](CONTINUIDAD.md)

@@ -1,3 +1,7 @@
+## Encuentros con los ayudantes de los profesores
+
+`Companions.lua` es obligatorio. La lista queda en 411 recorridos obligatorios y 43 manuales. [Informe](AYUDANTES.md)
+
 ## Continuidad entre regiones
 
 `KantoBeforeJohto.lua`, `VirtualDayHours.lua` y `DailyMatchCalls.lua` son obligatorios. La lista queda en 410 recorridos obligatorios y 43 manuales. La hora de los recorridos se fija con `F.setLocalTime`, que ya cuenta el día desde las 6:00. [Informe](CONTINUIDAD.md)
