@@ -606,12 +606,12 @@ function M.new(S, name, opts)
     L("  boot: new game carried from the truck to the hub crest with an empty party")
   end
   self.truckToHub = truckToHub
-  -- The world clock is play time: 30 real minutes make a day, and local 00:00-16:00 is daylight
+  -- The world clock is play time: 30 real minutes make a day, which starts at 6:00; 6:00-22:00 is daylight
   -- (src/play_time.c). Move it to hour:minute of the current day, or of gLocalTime day `days`.
   -- As with the old RTC lever, gLocalTime and the world follow on the next tick or warp.
   function self.setLocalTime(hour, minute, days)
     local pt = sb2() + 14   -- playTimeHours u16, playTimeMinutes u8, playTimeSeconds u8, playTimeVBlanks u8
-    local cycle = math.ceil(((hour * 60 + (minute or 0)) * 60) / 48)
+    local cycle = math.ceil(((hour * 60 + (minute or 0) - 6 * 60) % 1440 * 60) / 48)
     local halfHours = days and days - 1 or r16(pt) * 2 + r8(pt + 2) // 30
     w16(pt, halfHours // 2); w8(pt + 2, halfHours % 2 * 30 + cycle // 60); w8(pt + 3, cycle % 60); w8(pt + 4, 0)
   end
@@ -632,10 +632,11 @@ function M.new(S, name, opts)
     end
   end
 
-  -- The state that opens World Transit in play: the Hoenn title and 107 Hoenn species.
+  -- The state that opens World Transit in play: the Hoenn title and 107 Hoenn species, plus the
+  -- recommendation Oak gives after the Kanto League, which opens the Johto gate.
   function self.grantInternational()
     local flags = sb1() + S.SaveBlock1.flags
-    for _, id in ipairs({ 0xA4A, 0xDD6 }) do   -- FLAG_HOENN_CHAMPION, FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED
+    for _, id in ipairs({ 0xA4A, 0xDD6, 0xDE3 }) do   -- FLAG_HOENN_CHAMPION, FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED, FLAG_ADVENTURA_JOHTO_UNLOCKED
       w8(flags + id // 8, r8(flags + id // 8) | 1 << id % 8)
     end
     for species = 252, 386 do

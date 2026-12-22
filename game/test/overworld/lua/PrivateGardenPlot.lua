@@ -137,6 +137,6 @@ F.run(function()
   for _, flag in ipairs({ 0xA4A, 0xDD8, 0xDD9 }) do F.setFlag(flag) end
   F.setLocalTime(11, 30, 5)
   layout(); beds(); party(join); olderSaves()
-  F.setLocalTime(20, 30, 5); place(16, 5); F.idle(120); F.shot("night")
+  F.setLocalTime(23, 30, 5); place(16, 5); F.idle(120); F.shot("night")
   F.finish()
 end)

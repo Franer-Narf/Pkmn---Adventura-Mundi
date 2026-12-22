@@ -193,11 +193,11 @@ local COLLECTION_ROWS = {
 
 local LEVEL_ROWS = {
   { "Meditite", 307, 102, 308, nil, 36 },
-  { "Linoone de Galar", 988, 102, 862, nil, 34, 21 },
+  { "Linoone de Galar", 988, 102, 862, nil, 34, 23 },
   { "Meowth de Galar", 974, 102, 863, nil, 27 },
   { "Corsola de Galar", 986, 102, 864, nil, 37 },
   { "Mr. Mime de Galar", 981, 102, 866, nil, 41 },
-  { "Sneasel de Hisui", 999, 102, 903, nil, 30, 2, 492 },
+  { "Sneasel de Hisui", 999, 102, 903, nil, 30, 12, 492 },
   { "Qwilfish de Hisui", 998, 102, 904, nil, 28 },
   { "Wooper de Paldea", 1405, 102, 1371, nil, 19 },
 }
@@ -241,13 +241,13 @@ F.run(function()
       if row[8] then giveHeldItem(row[8]) end
       setPocket(POCKET_ITEMS, item, 1)
       if item == 797 then
-        setClock(2)
+        setClock(12)
         if not selectUse(tag) then return end
         local day = evolve(tag .. " during the day", 600)
         F.check(tag .. ": daytime refuses use without spending the item", not day.evolved
           and decode(slotAddr(0)).species == base and countItem(item) == 1)
         if not backToField() then return end
-        setClock(21)
+        setClock(23)
       end
       if not selectUse(tag) then return end
       F.shot(tag:gsub("%W", "_") .. "_use")

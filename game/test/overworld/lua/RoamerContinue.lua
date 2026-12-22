@@ -347,7 +347,8 @@ F.run(function()
       local seen
       -- Earlier meetings wear Latias down, and one defeated on the way never comes back out.
       F.w16(F.sb1() + S.SaveBlock1.roamer + slot * ROAMER_SIZE + 10, start.hp - 20)
-      for _ = 1, 60 do
+      for try = 1, 60 do
+        F.idle(try * 7)   -- the same walk after every battle can repeat the same encounters for ever
         seen = seekLati(slot, 600, true, true)
         if seen ~= "battle" then break end
         local b = battle(0)

@@ -266,7 +266,7 @@ end
 local OPPOSITE = { Up = "Down", Down = "Up", Left = "Right", Right = "Left" }
 -- Walk from (x0, y0) to (tx, ty) one axis at a time.
 local function goTo(tx, ty)
-  for _ = 1, 8 do
+  for _ = 1, 24 do   -- wild battles and a neighbour in the way cost tries
     local x, y = F.pos()
     if x == tx and y == ty then return true end
     local dir = x < tx and "Right" or x > tx and "Left" or y < ty and "Down" or "Up"

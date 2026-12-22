@@ -129,6 +129,15 @@ static void TestHoenn(void)
     SetVar(VAR_ELITE_4_STATE, 4);
     Expect(REGION_HOENN, "hoenn.league");
     SetFlag(FLAG_HOENN_CHAMPION);
+    // Birch's research stands between the League and Kanto.
+    Expect(REGION_HOENN, "hoenn.research");
+    Expect(REGION_KANTO, "kanto.not_started");
+    researchDone = TRUE;
+    Expect(REGION_HOENN, "hoenn.report");
+    SetFlag(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED);
+    Expect(REGION_HOENN, "hoenn.depart");
+    Expect(REGION_KANTO, "kanto.ready");
+    SetStarted(REGION_KANTO);
     Expect(REGION_HOENN, "hoenn.complete");
 
     // Optional chain is absent until its local quest is actually started.

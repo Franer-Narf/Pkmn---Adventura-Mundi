@@ -153,7 +153,7 @@ end
 F.run(function()
   F.check("own Hoenn game",F.boot(25,true))
   F.idle(1100)
-  flag(0xDCF);flag(0xDD6);flag(0xA4A);caught(107)
+  flag(0xDCF);flag(0xDD6);flag(0xDE3);flag(0xA4A);caught(107)
   F.check("controlled Hoenn party",givePartyMon())
   local pid=F.r32(S.gParties)
   local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)

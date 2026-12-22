@@ -3,7 +3,7 @@
 -- OverworldBasic (src/overworld.c:2019-2038) calls UpdateTimeOfDay(TRUE) each
 -- tick and ApplyWeatherColorMapIfIdle when gTimeBlend changes AND MapHasNaturalLight.
 -- field_weather.c:798 TRUE is fade-in. rtc.c:333 FALSE is GetTimeOfDay (no blend).
--- JohtoDayNightLive.lua already crosses 19:59→20:00 on Route 37 but asserts
+-- JohtoDayNightLive.lua already crosses 21:59→22:00 on Route 37 but asserts
 -- flags/objects, NOT palettes. This suite copies its setLocalTime /
 -- gTimeUpdateCounter=0 technique and reads gTimeBlend + gPlttBufferFaded.
 --
@@ -19,7 +19,7 @@ local F = require("lib").new(S, "DayNightTint")
 local HUB_GROUP = 100
 local TIME_MORNING, TIME_DAY, TIME_EVENING, TIME_NIGHT = 0, 1, 2, 3
 local MAP_TYPE_ROUTE, MAP_TYPE_TOWN, MAP_TYPE_CITY, MAP_TYPE_UNDERGROUND = 3, 1, 2, 4
-local DAY_HOUR, NIGHT_CROSS_FROM, NIGHT_CROSS_TO, NIGHT_HOUR = 14, 19, 20, 22
+local DAY_HOUR, NIGHT_CROSS_FROM, NIGHT_CROSS_TO, NIGHT_HOUR = 14, 21, 22, 23
 
 -- Maps. Warp id 0: Route 101 / Route 1 have empty warp lists, and the debug
 -- warp then centres the map. Route 37 warp 0 is (17,10). Granite Cave 1F warp 0
@@ -50,7 +50,7 @@ local function localTime()
 end
 
 -- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
--- Land on the requested minute so 19:59→20:00 is a real crossing.
+-- Land on the requested minute so 21:59→22:00 is a real crossing.
 local function setClock(targetHour, targetMin)
   targetMin = targetMin or 30
   F.setLocalTime(targetHour, targetMin)
@@ -140,18 +140,18 @@ local function crossOnMap(spec)
   F.check(tag .. "_day_is_day_or_morning",
     dayTod == TIME_DAY or dayTod == TIME_MORNING, "tod=" .. dayTod)
 
-  -- 19:59 evening, still standing.
+  -- 21:59 daylight, still standing.
   setClock(NIGHT_CROSS_FROM, 59)
   forceTick()
   if not F.ow() then leftOw = true end
-  logState(tag .. "_1959")
-  F.shot(tag .. "_1959")
+  logState(tag .. "_2159")
+  F.shot(tag .. "_2159")
 
-  -- 20:00 night crossing. This is NIGHT_HOUR_BEGIN.
+  -- 22:00 night crossing. This is NIGHT_HOUR_BEGIN.
   setClock(NIGHT_CROSS_TO, 0)
   forceTick()
   if not F.ow() then leftOw = true end
-  logState(tag .. "_2000")
+  logState(tag .. "_2200")
   local nightBlend = { blendWords() }
   local nightPal = palSnap()
   local nightTod = F.r8(S.gTimeOfDay)
@@ -172,7 +172,7 @@ local function crossOnMap(spec)
   F.L(string.format("  %s: palWordsChanged=%d/%d blendChanged=%s tod %d->%d",
     tag, nCh, nTot, tostring(blendChanged), dayTod, nightTod))
 
-  F.check(tag .. "_gTimeOfDay_is_night_after_20",
+  F.check(tag .. "_gTimeOfDay_is_night_after_22",
     nightTod == TIME_NIGHT, "tod=" .. nightTod)
 
   if spec.outdoor then

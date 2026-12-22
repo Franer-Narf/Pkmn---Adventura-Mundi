@@ -48,14 +48,21 @@ local function playerGraphics()
   return F.r16(b + S.ObjectEvent.graphicsId)
 end
 
+-- The lock covers messages without a script, such as the one of a registered VS. SEEKER.
+local function atRest()
+  return not active() and F.ow() and F.r8(S.sGlobalScriptContextStatus) == 2 and F.r32(S.sUsmMemory) == 0
+    and F.r8(S.sLockFieldControls) == 0
+end
+
 local function settle(tag)
-  for _ = 1, 60 do
+  for i = 1, 60 do
     if F.reportCrash(tag) then return false end
-    if not active() and F.ow() and F.r8(S.sGlobalScriptContextStatus) == 2 and F.r32(S.sUsmMemory) == 0 then
+    if atRest() then
       F.idle(30)
-      if not active() and F.ow() and F.r8(S.sGlobalScriptContextStatus) == 2 and F.r32(S.sUsmMemory) == 0 then return true end
+      if atRest() then return true end
     end
-    F.press("B", 2); F.idle(30)
+    -- The mash can end in the BAG, whose "nothing to sort" message only closes with A.
+    F.press(not F.ow() and not active() and i % 4 == 0 and "A" or "B", 2); F.idle(30)
   end
   F.shot(tag .. "_unsettled")
   return false

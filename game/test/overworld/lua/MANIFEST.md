@@ -5145,3 +5145,22 @@ and a nine-row scrolling window. The optional modes exercise a new file, Rock Cl
 temporary map tiles, Defog in Lavaridge Gym, Dig out of Rusturf Tunnel, Teleport with an untaught
 Abra, Sweet Scent in wild grass and Secret Power at the Route 118 cave. The default own-save case
 also uses both HP transfers and saves before Continue. See `docs/personal-edition/BUILD.md`.
+
+### `KantoBeforeJohto.lua`
+
+The route from the Hoenn League to Johto. Birch and the rival count the captures missing out of 107 and
+Birch signs at 107. Without Oak's recommendation neither the World Transit gate nor the Vermilion launch
+leads to Johto. After the Kanto League Oak gives the S.S. TICKET and opens Johto, only once. The launch
+lands in New Bark Town. A save that had already been in Johto keeps its access with no recommendation.
+It reads flags, maps, items and the numbers in the messages, so it runs on both ROMs.
+
+### `VirtualDayHours.lua`
+
+The game's day starts at 6:00 and its night at 22:00, checked at six points of the 1,800-second cycle.
+The weekday appears in the save window (screenshots of two consecutive days and of the next week). The
+bedroom clock of a new game only shows the time, and the play time does not move.
+
+### `DailyMatchCalls.lua`
+
+With 22 registered trainers it walks through 14 whole days and counts the random phone calls of each:
+never more than two, some days none. A map change does not bring a finished call back.

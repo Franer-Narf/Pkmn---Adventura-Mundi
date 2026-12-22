@@ -31,7 +31,7 @@ local LOST_TO_YOU = "My husband lost to you"
 local EASIER = "much easier if your"
 local BEAT_CHUCK = "If you beat the GYM LEADER here"
 local GIVE_HM = "Then you should take this HM"
-local ALREADY = "Oh, you already have HM02"
+local ALREADY = "already had HM02"
 local OBTAINED = "Obtained the HM02"
 local FLY_SPEECH = "Teach FLY to your"
 

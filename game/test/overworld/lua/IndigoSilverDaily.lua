@@ -223,7 +223,7 @@ F.run(function()
   awaitControl(3000)
 
   local today = (now())
-  windTo(today, 20, 30)   -- the first battle takes about two hours of world time
+  windTo(today, 2, 30)   -- the day changes at 6:00; the first battle takes about two hours of world time
   var(VAR_DAYS, today - 1)   -- gLocalTime.days counts from 1, VAR_DAYS from 0
   if not F.check("champion: into the Plateau Center", enterCenter("champ"), where()) then F.finish(); return end
   F.L("  clock " .. clock() .. " VAR_DAYS=" .. var(VAR_DAYS))

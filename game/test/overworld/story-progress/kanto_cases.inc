@@ -133,6 +133,16 @@ static void TestKanto(void)
     ClearFlag(FLAG_HIDE_SAFFRON_ROCKETS);
     Expect(REGION_KANTO, "kanto.tea");
     SetFlag(FLAG_KANTO_CHAMPION);
+    // After the League Oak opens Johto; a save that already knows Johto has nothing pending.
+    Expect(REGION_KANTO, "kanto.oak_news");
+    Expect(REGION_JOHTO, "johto.not_started");
+    SetFlag(FLAG_HOENN_CHAMPION);
+    SetFlag(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED);
+    SetFlag(FLAG_ADVENTURA_JOHTO_UNLOCKED);
+    researchDone = TRUE;
+    Expect(REGION_KANTO, "kanto.depart");
+    Expect(REGION_JOHTO, "johto.ready");
+    SetStarted(REGION_JOHTO);
     Expect(REGION_KANTO, "kanto.champion");
 
     /* Later regional progress is sufficient evidence for migrated opening. */

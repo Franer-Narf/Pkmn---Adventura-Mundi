@@ -274,6 +274,7 @@ F.run(function()
       -- (Hoenn has its own campaign) and stand in the hub.
       N.setFlag(C.FLAG_HOENN_CHAMPION)
       N.setFlag(C.FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED)
+      if CAMPAIGN ~= 'kanto' then N.setFlag(C.FLAG_ADVENTURA_JOHTO_UNLOCKED) end   -- Oak's, after the Kanto League
       N.setFlag(C.FLAG_HUB_INTRO_TOUR_DONE)
       for species = 252, 386 do   -- the generation III national numbers
         local addr = F.sb1() + S.SaveBlock1.dexCaught + (species - 1) // 8

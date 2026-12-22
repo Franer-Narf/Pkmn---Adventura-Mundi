@@ -67,7 +67,7 @@ end
 F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
-  flag(0xDCF);flag(0xDD6);flag(0xA4A)
+  flag(0xDCF);flag(0xDD6);flag(0xDE3);flag(0xA4A)
   caught(107)
   F.check("one controlled Pokemon",givePartyMon())
   local party=bytes(S.gParties,100)
