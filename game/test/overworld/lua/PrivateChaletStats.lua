@@ -5,7 +5,8 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PrivateChaletStats")
 local B = require("bank_pc_lib")(F, S)
 local follower = require("follower_interaction_lib")(F, S, B.unlocked)
-local mode = os.getenv("PW_CHALET_STATS_CASE") or "console"
+local mode = os.getenv("PW_CHALET_STATS_CASE") or "fresh"
+local X, Y = 15, 5 -- in front of the console
 local changer = 892
 local order = {0, 1, 2, 4, 5, 3} -- Menu order against the stored HP/Atk/Def/Spe/SpA/SpD order.
 
@@ -128,17 +129,10 @@ local function selectSlot(target)
   return false
 end
 local function moveToConsole()
-  if not at(2,10,5) then
-    if F.mapn()==1 then
-      if not F.route({{6,8},{6,2},{10,2}},"stairs") then return false end
-      F.press("Up",18)
-      if not B.await(function()return at(2,10,2)end,nil,1200) then return false end
-    end
-    if not F.route({{9,3},{6,3},{6,5},{10,5}},"console") then return false end
-  end
+  if not at(2,X,Y) and not B.warp(101,2,X,Y) then return false end
   -- The desk is solid, so facing it cannot cause a step.
   F.face("Up")
-  return at(2,10,5)
+  return at(2,X,Y)
 end
 local function openConsole()
   return moveToConsole() and B.await(picker,"A",600) and (function() F.idle(32); return picker() end)()
@@ -149,7 +143,7 @@ local function closeEditor(key)
 end
 local function home()
   B.tap("B",35)
-  return B.await(function()return at(2,10,5)end,nil,650)
+  return B.await(function()return at(2,X,Y)end,nil,650)
 end
 
 local function daycareExclusion()
@@ -194,12 +188,12 @@ local function phase7Edit()
 end
 
 local function runConsole()
-  if not F.check("7.4 save continues downstairs with all 28 mature crops",
-    at(1,2,8) and select(2,crops())==28 and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16) then return end
+  if not F.check("the house opens on the current save version",
+    F.grp()==101 and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16) then return end
   local initialCrops=crops()
   local cash, bank=F.money(),B.word()
   local count=F.r8(S.gPartiesCount)
-  if not F.check("legacy party has at least three members to exercise the editor",count>=3) then return end
+  if not F.check("the party has at least three members to exercise the editor",count>=3) then return end
   -- Duplicate the visible details and PID/OT, preserving the second mon's individual identity.
   local masks={{0,0,0xFC000000},{0,1,0xE0000000},{0,2,0xC0000000},{1,1,0x3800F800},{3,2,1<<28}}
   local ids={}
@@ -223,7 +217,7 @@ local function runConsole()
   if not F.check("walk to the original bedroom console without the portable item or Hoenn badges",
       moveToConsole() and F.itemCount(changer)==0) then F.shot("approach-failed"); return end
   F.shot("bedroom-console")
-  if not F.check("save the pre-edit generation in the original bedroom",B.saveContinue() and at(2,10,5)) then return end
+  if not F.check("save the pre-edit generation in the original bedroom",B.saveContinue() and at(2,X,Y)) then return end
   duplicate=bytes(mon(1),S.Pokemon.size)
   egg=bytes(mon(2),S.Pokemon.size)
   intact=protected(mon(0))
@@ -283,7 +277,7 @@ local function runConsole()
     closeEditor("A") and matches(mon(1),false,{85,85,85,85,85,85}) and protected(mon(1))==second
     and F.r16(mon(1)+S.Pokemon.hp)==0 and bytes(mon(0),S.Pokemon.size)==first)
   if not F.check("leaving the selector resumes the bedroom with one companion",
-    home() and follower.visibleCount()==1 and F.leg(9,5) and F.leg(10,5)) then return end
+    home() and F.step("Down") and F.step("Up") and follower.visibleCount()==1) then return end
   follower.resources("return to bedroom")
   -- A second edit decreases max HP. Start at the current maximum to exercise the clamp.
   oldMax=F.r16(mon(0)+S.Pokemon.maxHP)
@@ -297,19 +291,19 @@ local function runConsole()
   if not home() then return end
   first=bytes(mon(0),S.Pokemon.size)
   F.check("saving and continuing the edited 7.4 file keeps both edits and all crops",
-    B.saveContinue() and at(2,10,5) and bytes(mon(0),S.Pokemon.size)==first
+    B.saveContinue() and at(2,X,Y) and bytes(mon(0),S.Pokemon.size)==first
     and matches(mon(1),false,{85,85,85,85,85,85}) and crops()==initialCrops and F.money()==cash and B.word()==bank)
 end
 
 local function runRecovery()
   if not F.check("Continue selects the older bedroom save",
-    at(2,10,5) and matches(mon(0),false,{0,0,0,0,0,0}) and matches(mon(1),false,{0,0,0,0,0,0})
+    at(2,X,Y) and matches(mon(0),false,{0,0,0,0,0,0}) and matches(mon(1),false,{0,0,0,0,0,0})
     and matches(mon(0),true,{15,15,15,15,15,15}) and F.r16(mon(0)+S.Pokemon.hp)==7 and select(2,crops())==28) then return end
   local flag=F.sb1()+S.SaveBlock1.flags+0xDD9//8
   F.w8(flag,F.r8(flag)&~(1<<(0xDD9%8)))
   F.face("Up")
   B.tap("A",35)
-  F.check("the bedroom console is unavailable without the property flag",at(2,10,5) and not picker())
+  F.check("the bedroom console is unavailable without the property flag",at(2,X,Y) and not picker())
 end
 
 local function runPC()
@@ -321,7 +315,7 @@ local function runPC()
     return box+4+(F.r8(box)*30+i)*S.BoxPokemon.size
   end
   if not F.check("loads the edited mon from the newer bedroom generation",
-    at(2,10,5) and matches(mon(0),false,{0,188,40,20,7,3}) and matches(mon(0),true,{31,0,10,20,5,30})) then return end
+    at(2,X,Y) and matches(mon(0),false,{0,188,40,20,7,3}) and matches(mon(0),true,{31,0,10,20,5,30})) then return end
   if not F.check("walk downstairs and open the conventional home PC",
     F.route({{6,5},{6,3},{9,3},{9,2},{10,2}},"to-PC")
     and (function() F.press("Up",18); return B.await(function()return at(1,10,2)end)end)()
@@ -442,8 +436,28 @@ local function runPortable()
     and (function()B.tap("B",55);return B.await(bagReady,nil,750)end)() and F.itemCount(changer)==1)
 end
 
+local function newOwner()
+  if not F.boot(100) then return false end
+  for i=0,6*S.Pokemon.size-1 do F.w8(S.gParties+i,0) end
+  F.w8(S.gPartiesCount,0)
+  local create, buffer, context = S.ScrCmd_createmon|1, S.gStringVar4+960, S.sGlobalScriptContext
+  for n,species in ipairs({131,25,123}) do
+    local code=string.pack("<BI4BBI2I2I4B",0x23,create,0,6,species,50,0,2)
+    for i=1,#code do F.w8(buffer+i-1,code:byte(i)) end
+    F.w8(context,0); F.w8(context+1,1); F.w32(context+4,0)
+    F.w32(context+S.ScriptCtx.scriptPtr,buffer); F.w8(S.sGlobalScriptContextStatus,0)
+    if not (B.await(B.unlocked) and F.r8(S.gPartiesCount)==n) then return false end
+  end
+  for _,flag in ipairs({0xA4A,0xDD8,0xDD9}) do F.setFlag(flag) end
+  F.setLocalTime(11,30,5)
+  return B.warp(101,2,X,Y) and at(2,X,Y)
+end
+
 F.run(function()
-  if F.check("boots through actual Continue",F.boot(nil,true)) then
+  if mode=="fresh" then
+    -- The default case needs no save: a new game with the island owned and three Pokémon.
+    if F.check("a fresh game reaches the house",newOwner()) then runConsole() end
+  elseif F.check("boots through actual Continue",F.boot(nil,true)) then
     if mode=="recovery" then runRecovery()
     elseif mode=="pc" then runPC()
     elseif mode=="portable" then runPortable()

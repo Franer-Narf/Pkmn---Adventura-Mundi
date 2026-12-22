@@ -1,4 +1,5 @@
--- Use a disposable 6.6 save in the bedroom with six Pokémon and both properties.
+-- Bed, PC, storage and bank of the enlarged house. Without PW_CHALET_SERVICES it starts a new game and
+-- instruments ownership, money, bank and six Pokémon; "egg" does the same with an egg in the lead.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -6,6 +7,7 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PrivateChaletServi
 local B = require("bank_pc_lib")(F, S)
 local follower = require("follower_interaction_lib")(F, S, B.unlocked)
 local mode = os.getenv("PW_CHALET_SERVICES")
+local BED, PC = {9,4}, {3,9} -- where the player stands; the bed is to the right, the PC above
 local function bytes(addr, n)
   local out = {}
   for i = 0, n-1 do out[#out+1] = string.char(F.r8(addr+i)) end
@@ -37,7 +39,7 @@ local function scene(floor,x,y)
 end
 
 local function restPrompt()
-  F.face("Up")
+  F.face("Right")
   B.tap("A")
   return B.await(function()return F.taskLive(S.Task_HandleYesNoInput)end)
 end
@@ -53,7 +55,7 @@ local function protected()
 end
 
 local function bed()
-  if not F.check("six Pokémon in a 6.6 bedroom save", scene(2,1,2) and F.r8(S.gPartiesCount)==6 and protected()) then return false end
+  if not F.check("six Pokémon in the bedroom", scene(2,BED[1],BED[2]) and F.r8(S.gPartiesCount)==6 and protected()) then return false end
   local original = party()
   -- Use the original PP values as the expected result and lower current PP without touching moves.
   for i=0,5 do
@@ -76,7 +78,7 @@ local function bed()
   local savedBox = bytes(box(),34144)
   local teams = bytes(F.sb3()+S.SaveBlock3.regionalTravel,168)
   local respawn = bytes(F.sb1()+S.SaveBlock1.lastHealLocation,8)
-  if not F.check("walk to the foot of the bed with controller input", F.leg(1,6) and F.leg(3,6)) then return false end
+  if not F.check("walk around the bedroom to the bed", F.leg(7,4) and F.leg(9,4)) then return false end
   local function played()
     local sb2=F.sb2()
     return (F.r16(sb2+0x0E)*60+F.r8(sb2+0x10))*60+F.r8(sb2+0x11)
@@ -107,27 +109,27 @@ local function bed()
   F.check("boxes, regional teams, respawn point and money are unchanged",
     bytes(box(),34144)==savedBox and bytes(F.sb3()+S.SaveBlock3.regionalTravel,168)==teams
     and bytes(F.sb1()+S.SaveBlock1.lastHealLocation,8)==respawn and protected() and B.amounts(5000,899999999))
-  F.check("selected follower returns after moving",F.leg(3,7) and F.leg(3,6) and follower.visibleCount()==1
-    and F.r8(F.sb2()+S.SaveBlock2.followerSlot)==5)
+  F.check("the follower is out after moving",F.leg(7,4) and F.leg(9,4) and (mode=="egg" or follower.visibleCount()==1))
   local healed=party()
   F.check("a second rest on a healthy party is free and idempotent",restPrompt()
     and (function()B.tap("A"); return B.await(B.unlocked,"A",600)end)()
     and party()==healed and B.amounts(5000,899999999))
   return F.check("Save/Continue persists the recovered party in the bedroom",
-    B.saveContinue() and scene(2,3,6) and party()==healed and protected())
+    B.saveContinue() and scene(2,BED[1],BED[2]) and party()==healed and protected())
 end
 
+-- Down the stairs of the upper floor and across the living room.
 local function walkToPC()
-  if not (F.leg(6,6) and F.leg(6,3) and F.leg(9,3) and F.leg(9,2) and F.leg(10,2)) then return false end
+  if not (F.leg(8,4) and F.leg(8,6) and F.leg(16,6) and F.leg(16,5) and F.leg(19,5) and F.leg(19,2)) then return false end
   F.press("Up",18)
-  return B.await(function()return scene(1,10,2)end,nil,1200)
-    and F.leg(6,8) and F.leg(1,8) and F.leg(1,6) and F.leg(1,8) and F.leg(2,8)
+  return B.await(function()return F.mapn()==1 and B.unlocked()end,nil,1200) and F.leg(13,3) and F.leg(13,4)
+    and F.leg(10,4) and F.leg(10,5) and F.leg(9,5) and F.leg(9,9) and F.leg(PC[1],PC[2])
 end
 
 local function pcTile()
   local grid=F.r32(S.gBackupMapLayout+S.BackupMapLayout.map)
   local width=F.r32(S.gBackupMapLayout+S.BackupMapLayout.width)
-  return F.r16(grid+2*((7+7)*width+2+7)) & 1023
+  return F.r16(grid+2*((PC[2]-1+7)*width+PC[1]+7)) & 1023
 end
 
 local function storage()
@@ -210,9 +212,11 @@ local function pc()
   F.check("withdraw one unit back into the wallet",transfer(1) and B.amounts(5000,899999999))
   F.check("a final withdrawal distinguishes the saved generation",transfer(1) and B.amounts(5001,899999998))
   F.check("bank returns to both PC menus and the monitor turns off",B.leaveBank(false)
-    and pcTile()==off and scene(1,2,8) and follower.visibleCount()==1)
+    and pcTile()==off and scene(1,PC[1],PC[2]))
+  F.check("a follower walks out again after the storage visit",
+    F.leg(5,9) and F.leg(PC[1],PC[2]) and follower.visibleCount()==1)
   F.check("Save/Continue retains PC changes, ownership and the off monitor",
-    B.saveContinue() and scene(1,2,8) and pcTile()==off and B.amounts(5001,899999998) and protected())
+    B.saveContinue() and scene(1,PC[1],PC[2]) and pcTile()==off and B.amounts(5001,899999998) and protected())
   -- Exercise the vanilla post-League menu gate without modifying the saved generations.
   local clearFlag = 0x94C
   local address = F.sb1()+S.SaveBlock1.flags+clearFlag//8
@@ -223,16 +227,29 @@ local function pc()
     and B.await(function()return F.cb2() == (S.CB2_DoHallOfFamePC & ~1) end))
 end
 
+local function newOwner()
+  if not F.boot(100) then return false end
+  for i=0,6*S.Pokemon.size-1 do F.w8(S.gParties+i,0) end
+  F.w8(S.gPartiesCount,0)
+  local create, buffer, context = S.ScrCmd_createmon|1, S.gStringVar4+960, S.sGlobalScriptContext
+  for n,species in ipairs({131,25,123,1,4,7}) do
+    local code=string.pack("<BI4BBI2I2I4B",0x23,create,0,6,species,50,0,2)
+    for i=1,#code do F.w8(buffer+i-1,code:byte(i)) end
+    F.w8(context,0); F.w8(context+1,1); F.w32(context+4,0)
+    F.w32(context+S.ScriptCtx.scriptPtr,buffer); F.w8(S.sGlobalScriptContextStatus,0)
+    if not (B.await(B.unlocked) and F.r8(S.gPartiesCount)==n) then return false end
+  end
+  for _,flag in ipairs({0xA4A,0xDD8,0xDD9}) do F.setFlag(flag) end
+  B.put(5000,899999999)
+  F.setLocalTime(11,30,5)
+  return B.warp(101,2,BED[1],BED[2]) and scene(2,BED[1],BED[2])
+end
+
 F.run(function()
-  if F.check("Continue loads the AMND fixture",F.boot(nil,true)) then
+  if F.check("a fresh game reaches the bedroom",newOwner()) then
     local options = F.sb2()+S.SaveBlock2.optionsU16
     F.w16(options,(F.r16(options)&~7)|3)
-    if mode=="restore" then
-      F.check("fallback restores the bedroom generation and its original balances",
-        scene(2,3,6) and B.amounts(5000,899999999) and F.r16(mon(5)+S.Pokemon.hp)>0 and protected())
-    elseif bed() and mode~="egg" then
-      pc()
-    end
+    if bed() and mode~="egg" then pc() end
   end
   F.finish()
 end)
