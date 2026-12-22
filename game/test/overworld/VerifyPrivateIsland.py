@@ -134,7 +134,7 @@ def check_transitions(world, layout, blocks):
     definitions = list(struct.iter_unpack("<8H", primary + secondary))
     assert set(range(first, len(definitions))) <= {b & 0x3FF for b in blocks}
     for other in world.layouts.values():
-        if other["secondary_tileset"] == "gTileset_Rustboro" and other["id"] not in (LAYOUT, GARDEN_LAYOUT):
+        if other["secondary_tileset"] == "gTileset_Rustboro" and other["id"] != LAYOUT:
             assert all(b & 0x3FF < first for b in world.blocks(other)[2]), other["id"]
 
     # Compare against the original 92x80 design, before the edge corrections.
@@ -240,7 +240,7 @@ def check_chalet(world, layout, blocks, empty_land):
     assert changed_tiles and max(changed_tiles) < min(512 + 498, 1024 - 16)
     assert changed_tiles.isdisjoint(animated)
     for other in world.layouts.values():
-        if other["secondary_tileset"] != "gTileset_Rustboro" or other["id"] == GARDEN_LAYOUT:
+        if other["secondary_tileset"] != "gTileset_Rustboro":
             continue
         assert other["primary_tileset"] == "gTileset_GeneralNight"
         # Only the island uses the metatiles of the route, which check_route verifies.

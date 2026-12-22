@@ -1,6 +1,6 @@
 # Isla Privada — Revisión de la isla y la casa
 
-La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado. La isla conserva su tamaño y gana una ruta de buceo, cavernas y cima.
+La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado. La isla conserva su tamaño y gana una ruta de buceo, cavernas y cima. La parcela es más amplia y tiene un muro de piedra.
 
 ## Decisiones de Franer
 
@@ -115,6 +115,37 @@ Los bordes de la montaña están rehechos con las piezas del juego original: par
 |---|---|
 | Inglesa | `9e158bbffce46900d7836687a13eb871ce3b7f8cae61ff460a5eb4d4c4f4bee0` |
 | Española | `44fe9a22db5a85efead2e4f4960effbeb02c3118014c7fd8f715fdc7f5911002` |
+
+## Parcela ampliada
+
+Franer pide una parcela «más amplia», «vallada con piedra y algún árbol dentro», y que siga rodeada de árboles. Pasa de 20×16 a 30×24 casillas.
+
+- El muro rodea la parcela y llega a los dos lados de la casa. Usa los colores de la fachada y no se ilumina de noche.
+- Dentro hay cuatro árboles, más flores y 288 casillas por las que andar, frente a las 118 de antes.
+- Los cuatro bancales tienen el mismo tamaño y conservan sus plantas en el mismo orden. Se puede andar alrededor de cada uno.
+- El equipo pasea por una pradera de 64 casillas, frente a las 24 de antes.
+- El pozo responde desde sus cuatro lados.
+- Una partida guardada donde ahora hay un árbol o un bancal continúa junto a la puerta.
+
+Respecto al plano hay tres ajustes. Un árbol está una casilla más a la derecha, para dejar libre el paso junto a un bancal. El muro se une a la casa y a sus pilares sin huecos. La franja de roca del borde sur es ahora bosque, porque terminaba de golpe a los lados.
+
+La parcela tiene su propio tileset, `private_garden`, con 66 metatiles y las paletas de Rustboro, que estaba en 508 de 512. Las piezas anteriores de la parcela siguen en Rustboro sin uso, para no mover las de la isla.
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateGardenPlot.lua`, en las dos ROM | 35/35 en cada una |
+| `PrivateIslandHome.lua` y `PrivateIslandRoute.lua`, en las dos ROM | 85/85 y 39/39 en cada una |
+| `PrivateGardenWell.lua` | 42/42 en la inglesa y 35/35 en la española |
+| `PrivateIslandJirachi.lua`, en la ROM inglesa | 23/23 |
+| `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py` y los validadores de mapas | PASS |
+| `check.py`, `widths.py`, `inventory.py --verify-rom` y `verify_arceus_exclusion.py` | PASS |
+
+Los recorridos manuales de la parcela siguen con las coordenadas anteriores y no se han repetido.
+
+| ROM con la parcela | SHA-256 |
+|---|---|
+| Inglesa | `5a0ca86e3c764b75d787417b0ac54a7a66e6c54449b07f07b73ce2f8715afddc` |
+| Española | `911768b6a03185d3702766f9451768e2898d73ff22c94e3839ce668127366e3b` |
 
 ## Pozo de la parcela
 

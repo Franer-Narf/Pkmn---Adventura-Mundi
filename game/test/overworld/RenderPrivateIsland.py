@@ -12,6 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 GENERAL = ROOT / "data/tilesets/primary/general"
 RUSTBORO = ROOT / "data/tilesets/secondary/rustboro"
+GARDEN = ROOT / "data/tilesets/secondary/private_garden"
 
 
 def tiles(sheet):
@@ -60,7 +61,7 @@ def render(output, built=False, floor=None, garden=False):
     layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
     if floor is None:
         layout_id = "LAYOUT_PRIVATE_ISLAND_GARDEN" if garden else "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
-        primary, secondary = GENERAL, RUSTBORO
+        primary, secondary = GENERAL, GARDEN if garden else RUSTBORO
         primary_metatiles = "night_metatiles.bin"
     else:
         layout_id = f"LAYOUT_PRIVATE_ISLAND_CHALET{floor}F"
@@ -79,9 +80,9 @@ def render(output, built=False, floor=None, garden=False):
                                     (480, "land_water_edge", 3), (496, "waterfall", 0), (508, "flower", 0)):
             for i, tile in enumerate(tiles(GENERAL / "anim" / name / f"{frame}.png")):
                 graphics[offset + i] = tile
-    palettes = []
+    palettes = []  # The garden uses the palettes of Rustboro.
     for i in range(13):
-        path = (primary if i < 6 else secondary) / "palettes" / f"{i:02}.pal"
+        path = (primary if i < 6 else RUSTBORO if garden else secondary) / "palettes" / f"{i:02}.pal"
         palettes.append([tuple(map(int, row.split())) for row in path.read_text().splitlines()[3:]])
 
     @cache

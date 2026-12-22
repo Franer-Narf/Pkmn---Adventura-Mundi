@@ -13615,12 +13615,12 @@
     {
       "id": "LAYOUT_PRIVATE_ISLAND_GARDEN",
       "name": "PrivateIsland_Garden_Layout",
-      "width": 20,
-      "height": 16,
+      "width": 30,
+      "height": 24,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_GeneralNight",
-      "secondary_tileset": "gTileset_Rustboro",
+      "secondary_tileset": "gTileset_PrivateGarden",
       "border_filepath": "data/layouts/PrivateIsland_Garden/border.bin",
       "blockdata_filepath": "data/layouts/PrivateIsland_Garden/map.bin",
       "layout_version": "emerald"

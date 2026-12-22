@@ -722,11 +722,13 @@
 #define METATILE_Route38Farmland_DairyHatch_Shut 0x3D4
 #define METATILE_Route38Farmland_DairyHatch_Open 0x3D5
 
+// gTileset_PrivateGarden
+#define METATILE_PrivateGarden_Door  0x200
+
 // gTileset_Rustboro
 #define METATILE_Rustboro_Door_Gray  0x21F
 #define METATILE_Rustboro_Door_Tan   0x22F
 #define METATILE_PrivateChalet_Door  0x213
-#define METATILE_PrivateGarden_Door  0x3B6
 #define METATILE_PrivateChalet_FrontDoor  0x3B2
 
 // gTileset_SSAnne

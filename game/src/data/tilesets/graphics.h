@@ -4400,3 +4400,5 @@ const u16 gTilesetPalettes_PrivateChalet[][16] =
     INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/11.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/private_chalet/palettes/12.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_PrivateGarden[] = INCGFX_U32("data/tilesets/secondary/private_garden/tiles.png", ".4bpp.fastSmol");

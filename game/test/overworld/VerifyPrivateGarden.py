@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Verify the guarded garden route, permanent geometry and Rustboro isolation."""
+"""Verify the guarded garden route, its geometry, its own tileset and Rustboro isolation."""
+from functools import cache
 import io
+import re
 import struct
 
 from PIL import Image
@@ -12,13 +14,23 @@ from VerifyPrivateIsland import (
 )
 
 
-ART_BASE = "6fab12510e6680e133c4cdc0857fb1ebecf90f82"  # 7.1, garden art under review
-WELL = {0x3D9, 0x3DA}
-WELL_WATER = {989, 990}  # the well keeps its water when the windows light up (palette 6, colours 13-15)
-WINDOW_COLOURS = {13, 14, 15}
+RUSTBORO = "data/tilesets/secondary/rustboro"
+PRIVATE_GARDEN = "data/tilesets/secondary/private_garden"
+WINDOW_COLOURS = {13, 14, 15}  # lit at night in palette 6
+CROP_TILES = 836  # CROP_FIRST_BG_TILE, 40 tiles
 # Planters of the front facade that pointed at pieces of another colour: (metatile, quadrant): new reference.
 PLANTERS = {(0x3AF, 6): 0x637E, (0x3B3, 7): 0x2376, (0x3B4, 6): 0x2378, (0x3B4, 7): 0x637D}
 FRONT_DOOR = 0x3B2
+SIZE = (30, 24)
+DOOR = (14, 3)
+WELL = {(x, y) for x in (22, 23) for y in (5, 6)}
+BEDS = [(5, 8, 3), (22, 9, 3), (4, 14, 4), (22, 14, 4)]
+TREES = [(9, 6), (25, 4), (10, 15), (19, 13)]
+HOUSE_X = 10
+# The wall stands on these cells. The posts of the south side also show in the two cells above them.
+WALL = ({(x, 3) for x in (*range(2, 10), *range(19, 28))} | {(x, 18) for x in range(2, 28)}
+        | {(x, y) for x in (2, 27) for y in range(3, 19)})
+POST_TOPS = {(2, 2), (27, 2), (9, 17), (20, 17)}
 
 
 def bed_perimeter(x, y, width):
@@ -26,95 +38,107 @@ def bed_perimeter(x, y, width):
             | {(col, row) for col in (x - 1, x + width) for row in (y, y + 1)})
 
 
-def check_art(layout, blocks, fields, perimeter, grass):
-    old_blocks = struct.unpack(f"<{len(blocks)}H", snapshot(ART_BASE, layout["blockdata_filepath"]))
-    w = layout["width"]
-    flank = {(x, y) for x in (0, 1, 18, 19) for y in range(8, 12)}
-    roof_base = {(x, y) for x in range(6, 15) for y in range(2)}
-    facade_edges = {(x, y) for x in (6, 14) for y in (2, 3)}
-    edited = perimeter | flank | roof_base | facade_edges
-    for i, (old, new) in enumerate(zip(old_blocks, blocks)):
-        cell = i % w, i // w
-        assert (old ^ new) & 0xF000 == 0
-        if cell in flank and cell[0] in (1, 18):
-            assert old & 0xC00 and new == 0x3000 | grass
-        else:
-            assert (old ^ new) & 0xC00 == 0
-    rustboro = "data/tilesets/secondary/rustboro"
-    before = snapshot(ART_BASE, f"{rustboro}/metatiles.bin")
-    after = (ROOT / rustboro / "metatiles.bin").read_bytes()
-    old_attrs = snapshot(ART_BASE, f"{rustboro}/metatile_attributes.bin")
-    new_attrs = (ROOT / rustboro / "metatile_attributes.bin").read_bytes()
-    old_tiles = list(tiles(io.BytesIO(snapshot(ART_BASE, f"{rustboro}/tiles.png"))))
-    new_tiles = list(tiles(ROOT / rustboro / "tiles.png"))
+def artwork(metatiles, sheet):
+    """Return a function that draws a metatile as 16x16 (palette, colour) pairs, one set per layer."""
     primary = (ROOT / "data/tilesets/primary/general/night_metatiles.bin").read_bytes()
+    graphics = list(tiles(ROOT / "data/tilesets/primary/general/tiles.png"))
+    graphics += [Image.new("P", (8, 8))] * (512 - len(graphics)) + list(tiles(io.BytesIO(sheet)))
 
-    def refs(data, tile):
-        return struct.unpack_from("<8H", data, (tile - 512) * 16)
+    @cache
+    def draw(tile):
+        layers = {}, {}
+        data = primary if tile < 512 else metatiles
+        for i, ref in enumerate(struct.unpack_from("<8H", data, tile % 512 * 16)):
+            for y in range(8):
+                for x in range(8):
+                    colour = graphics[ref & 1023].getpixel((7 - x if ref & 0x400 else x, 7 - y if ref & 0x800 else y))
+                    if colour or i < 4:
+                        layers[i // 4][i % 2 * 8 + x, i % 4 // 2 * 8 + y] = ref >> 12, colour
+        return layers
+    return draw
 
-    for i, block in enumerate(blocks):
-        if (i % w, i // w) in edited:
-            continue
-        assert block == old_blocks[i]
-        index = block & 1023
-        if index < 512 or index in WELL:
-            continue
-        assert (index - 512) * 2 + 2 <= len(old_attrs)
-        pos = (index - 512) * 2
-        assert new_attrs[pos:pos + 2] == old_attrs[pos:pos + 2]
-        assert refs(before, index) == refs(after, index)
-        for ref in refs(after, index):
-            tile = (ref & 1023) - 512
-            if tile >= 0:
-                assert old_tiles[tile].tobytes() == new_tiles[tile].tobytes()
 
-    # Each interior of a bed uses the original Route 104 berry-soil quadrants.
-    # All six pieces must use only these native soil and edge tiles, with no top layer.
-    soil_refs = {ref & ~0xC00 for i in (0x14B, 0x14C, 0x14D)
-                 for ref in struct.unpack_from("<4H", primary, i * 16)}
-    soil_ids = {blocks[y * w + x] & 1023 for x, y in fields}
-    assert len(soil_ids) == 6
-    for tile in soil_ids:
-        parts = refs(after, tile)
-        assert not any(parts[4:]) and {ref & ~0xC00 for ref in parts[:4]} <= soil_refs
-        assert struct.unpack_from("<H", new_attrs, (tile - 512) * 2)[0] == 0
-    assert {(i % w, i // w) for i, block in enumerate(blocks) if (block & 1023) in soil_ids} == fields
-    assert refs(after, blocks[5 * w + 4] & 1023)[:4] == struct.unpack_from("<4H", primary, 0x14C * 16)
+def check_art(layout, cells, fields):
+    """The house, the well and the soil are the approved ones, drawn from the garden's own tileset."""
+    path = ROOT / PRIVATE_GARDEN
+    metatiles, attrs = (path / "metatiles.bin").read_bytes(), (path / "metatile_attributes.bin").read_bytes()
+    sheet = (path / "tiles.png").read_bytes()
+    count = len(attrs) // 2
+    assert len(metatiles) == count * 16 and 512 + len(list(tiles(io.BytesIO(sheet)))) <= CROP_TILES
+    used = {ref & 1023 for ref, in struct.iter_unpack("<H", metatiles)}
+    assert max(used) < CROP_TILES
+    new = artwork(metatiles, sheet)
+    old = artwork(snapshot(HOUSE, f"{RUSTBORO}/metatiles.bin"), snapshot(HOUSE, f"{RUSTBORO}/tiles.png"))
+    old_attrs = snapshot(HOUSE, f"{RUSTBORO}/metatile_attributes.bin")
+    previous = struct.unpack("<320H", snapshot(HOUSE, layout["blockdata_filepath"]))
+    grass = new(1)
 
-    # The upper two graphic rows occupy the impassable margin above this
-    # 20x16 map. Their four lower rows are within the original facade.
-    roof_data = ROOT / "data/layouts/PrivateIsland_Garden/roof.bin"
-    roof = struct.unpack("<18H", roof_data.read_bytes())
+    def attribute(data, tile):
+        return struct.unpack_from("<H", data, (tile - 512) * 2)[0]
+
+    def same(cell, source):
+        tile, before = cells[cell] & 1023, previous[source[1] * 20 + source[0]] & 1023
+        assert new(tile) == old(before), cell
+        assert tile < 512 or attribute(attrs, tile) == attribute(old_attrs, before), cell
+
+    facade = {(HOUSE_X + x, y): (6 + x, y) for x in range(9) for y in range(4)}
+    joints = {(HOUSE_X, 3), (HOUSE_X + 8, 3)}
+    for cell, source in facade.items():
+        if cell not in joints:
+            same(cell, source)
+    for x, y in WELL:
+        same((x, y), (x - 6, y - 3))
+    soil = {}
+    for (x, y, width), (px, py) in zip(BEDS, ((3, 5), (14, 5), (2, 9), (14, 9))):
+        for dx in range(width):
+            for dy in (0, 1):
+                same((x + dx, y + dy), (px + dx, py + dy))
+                soil[cells[x + dx, y + dy] & 1023] = True
+    assert len(soil) == 6 and {cell for cell, block in cells.items() if block & 1023 in soil} == fields
+    for tile in soil:
+        assert not new(tile)[1], tile  # crops are drawn on the empty top layer
+
+    # The wall only adds palette 6 pixels, none of them lit at night, over grass or the ends of the house.
+    for cell in WALL | POST_TOPS:
+        below, wall = new(cells[cell] & 1023)
+        assert below == grass[0] and wall, cell
+        assert all(palette == 6 and colour not in WINDOW_COLOURS for palette, colour in wall.values()), cell
+        assert attribute(attrs, cells[cell] & 1023) == 0x1000, cell  # covered: the player walks in front
+    for cell in joints:
+        block, before = cells[cell] & 1023, previous[3 * 20 + facade[cell][0]] & 1023
+        (below, wall), (old_below, house) = new(block), old(before)
+        assert below == old_below and attribute(attrs, block) == attribute(old_attrs, before)
+        assert house.items() <= wall.items()
+        assert all(palette == 6 and colour not in WINDOW_COLOURS for palette, colour in dict(wall.items() - house.items()).values())
+
+    roof_path = "data/layouts/PrivateIsland_Garden/roof.bin"
+    roof = struct.unpack("<18H", (ROOT / roof_path).read_bytes())
+    old_roof = struct.unpack("<18H", snapshot(HOUSE, roof_path))
     assert all(value & 0xFC00 == 0x3C00 for value in roof)
-    for row in (roof[:9], roof[9:]):
-        assert any((value & 1023) >= 512 for value in row)
-        for value in row:
-            tile = value & 1023
-            if tile >= 512:
-                assert tile < 512 + len(new_attrs) // 2
-                assert struct.unpack_from("<H", new_attrs, (tile - 512) * 2)[0] == 0
+    assert all(new(a & 1023) == old(b & 1023) for a, b in zip(roof, old_roof))
+    assert f"PRIVATE_ISLAND_GARDEN_ROOF_X {HOUSE_X}\n" in (ROOT / "include/constants/private_island.h").read_text()
+    in_map = {block & 1023 for block in (*cells.values(), *roof) if block & 1023 >= 512}
+    assert in_map == set(range(512, 512 + count))
 
-    door = blocks[3 * w + 10] & 1023
-    assert door == old_blocks[3 * w + 10] & 1023
+    door = cells[DOOR] & 1023
+    labels = (ROOT / "include/constants/metatile_labels.h").read_text()
+    assert int(re.search(r"METATILE_PrivateGarden_Door\s+(0x\w+)", labels)[1], 16) == door
+    assert "{METATILE_PrivateGarden_Door,                           &gTileset_PrivateGarden," in (
+        ROOT / "src/field_door.c").read_text()
     still = Image.new("P", (16, 32))
     for row in (2, 3):
-        for i, ref in enumerate(refs(after, blocks[row * w + 10] & 1023)[4:]):
-            assert ref >> 12 == 6
-            art = new_tiles[(ref & 1023) - 512]
-            if ref & 0x400:
-                art = art.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-            if ref & 0x800:
-                art = art.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-            still.paste(art, (8 * (i % 2), 8 * (i // 2) + 16 * (row - 2)))
+        for (x, y), (palette, colour) in new(cells[DOOR[0], row] & 1023)[1].items():
+            assert palette == 6
+            still.putpixel((x, y + 16 * (row - 2)), colour)
     with Image.open(ROOT / "graphics/door_anims/private_garden.png") as animation:
         assert animation.size == (16, 96)
         assert animation.crop((0, 0, 16, 32)).tobytes() == still.tobytes()
         assert len({animation.crop((0, y, 16, y + 32)).tobytes() for y in (0, 32, 64)}) == 3
-    print("PASS: six-row facade and native soil remain isolated, the closed door matches frame zero")
+    print(f"PASS: house, well and soil keep their approved graphics; {len(WALL)} wall cells; {count} metatiles, all in use")
 
 
 def check_graphics(world):
-    path = ROOT / "data/tilesets/secondary/rustboro"
+    path = ROOT / RUSTBORO
 
     def previous(file):
         return snapshot(PHASE6, path.relative_to(ROOT) / file)
@@ -141,18 +165,13 @@ def check_graphics(world):
     protected = {ref & 1023 for ref, in struct.iter_unpack("<H", old_defs + primary)}
     protected |= set(range(640, 672)) | set(range(960, 964)) | set(range(1016, 1024))
     assert changed and changed.isdisjoint(protected)
-    # The night palette lights colours 13-15 of bank 6, so only window panes may use them.
-    lit = {512 + i for i, tile in enumerate(new_tiles) if WINDOW_COLOURS & set(tile.tobytes())}
-    well = {ref for tile in WELL for ref in struct.unpack_from("<8H", defs, (tile - 512) * 16)}
-    assert WELL_WATER <= {ref & 1023 for ref in well if ref >> 12 == 0}
-    assert lit.isdisjoint(ref & 1023 for ref in well if ref >> 12 == 6)
     for file in (path / "palettes").glob("*.pal"):
         if file.name == "15.pal":  # bank 6 at night, checked by VerifyPrivateIsland
             continue
         assert file.read_text().splitlines() == previous(file.relative_to(path)).decode().splitlines()
     route = 512 + len(snapshot(HOUSE, path.relative_to(ROOT) / "metatiles.bin")) // 16
     for layout in world.layouts.values():
-        if layout["secondary_tileset"] == "gTileset_Rustboro" and layout["id"] != GARDEN_LAYOUT:
+        if layout["secondary_tileset"] == "gTileset_Rustboro":
             # The island also uses the metatiles of its route.
             assert all((cell & 1023) < first or (cell & 1023) >= route and layout["id"] == LAYOUT
                        for cell in world.blocks(layout)[2]), layout["id"]
@@ -166,10 +185,9 @@ def main():
     assert room["name"] == GARDEN and room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_ROUTE"
     assert room["region_map_section"] == ground["region_map_section"] == "MAPSEC_PRIVATE_ISLAND"
     assert not any(room[key] for key in ("connections", "object_events", "coord_events"))
-    well = {(16, 3), (17, 3)}
-    assert {(sign["x"], sign["y"]) for sign in room["bg_events"]} == well and len(room["bg_events"]) == len(well)
+    assert {(sign["x"], sign["y"]) for sign in room["bg_events"]} == WELL and len(room["bg_events"]) == len(WELL)
     assert all(sign["script"] == "PrivateIsland_Garden_EventScript_Well" for sign in room["bg_events"])
-    assert room["warp_events"] == [{"x": 10, "y": 3, "elevation": 3, "dest_map": ground["id"], "dest_warp_id": "2"}]
+    assert room["warp_events"] == [{"x": DOOR[0], "y": DOOR[1], "elevation": 3, "dest_map": ground["id"], "dest_warp_id": "2"}]
     assert ground["warp_events"][2] == {"x": 8, "y": 1, "elevation": 0, "dest_map": GARDEN_MAP, "dest_warp_id": "0"}
     for map_id, area in world.maps.items():
         assert sum(warp["dest_map"] == GARDEN_MAP for warp in area.get("warp_events", [])) == (map_id == ground["id"])
@@ -183,38 +201,48 @@ def main():
 
     layout = world.layouts[GARDEN_LAYOUT]
     assert room["layout"] == GARDEN_LAYOUT
-    assert (layout["primary_tileset"], layout["secondary_tileset"]) == ("gTileset_GeneralNight", "gTileset_Rustboro")
+    assert (layout["primary_tileset"], layout["secondary_tileset"]) == ("gTileset_GeneralNight", "gTileset_PrivateGarden")
     width, height, blocks = world.blocks(layout)
-    assert (width, height) == (20, 16)
+    assert (width, height) == SIZE
     cells = {(x, y): blocks[y * width + x] for y in range(height) for x in range(width)}
     behaviour = behaviour_values(str(ROOT))
     walk = {cell for cell, block in cells.items() if not block & 0xC00}
-    door = (10, 3)
+    path = (DOOR[0], DOOR[1] + 1)
     assert all(block >> 12 == 3 for block in blocks)
-    assert reachable((10, 4), walk - {door}) == walk - {door}
-    assert all(0 < x < width - 1 and 0 < y < 12 for x, y in walk)
-    for cell, block in cells.items():
-        name = "MB_ANIMATED_DOOR" if cell == door else "MB_NORMAL"
-        if cell in walk:
-            assert world.behaviour(layout, block) == behaviour[name], cell
-    assert door in walk and set(neighbors(door)) & walk == {(10, 4)}
+    assert reachable(path, walk - {DOOR}) == walk - {DOOR}
+    for cell in walk:
+        name = "MB_ANIMATED_DOOR" if cell == DOOR else "MB_NORMAL"
+        assert world.behaviour(layout, cells[cell]) == behaviour[name], cell
+    assert DOOR in walk and set(neighbors(DOOR)) & walk == {path}
 
-    plots = [(3, 5, 3), (14, 5, 3), (2, 9, 4), (14, 9, 4)]
-    fields = {(x + dx, y + dy) for x, y, size in plots for dx in range(size) for dy in (0, 1)}
-    assert len(fields) == 28
-    perimeter = set().union(*(bed_perimeter(*plot) for plot in plots))
-    grass = 1
-    check_art(layout, blocks, fields, perimeter, grass)
-    assert all(cell not in walk and set(neighbors(cell)) & walk for cell in fields)
-    assert perimeter <= walk
-    for x, y in perimeter:
-        tile = cells[x, y] & 1023
-        assert tile == grass or 0x3DB <= tile <= 0x3E4, (x, y, tile)
+    fields = {(x + dx, y + dy) for x, y, size in BEDS for dx in range(size) for dy in (0, 1)}
+    trees = {(x + dx, y + dy) for x, y in TREES for dx in (0, 1) for dy in (0, 1)}
+    inside = {(x, y) for x in range(3, 27) for y in range(4, 18)}
+    # Everything inside the wall is open except the beds, the trees and the well.
+    assert walk - {DOOR} == inside - fields - trees - WELL
+    assert len(fields) == 28 and len(trees) == 16
+    for x, y in TREES:
+        assert [cells[x + dx, y + dy] & 1023 for dy in (0, 1) for dx in (0, 1)] == [0x1D4, 0x1D5, 0x1E4, 0x1E5]
+    check_art(layout, cells, fields)
+    perimeter = set().union(*(bed_perimeter(*bed) for bed in BEDS))
+    assert perimeter <= walk and all(cells[cell] & 1023 == 1 for cell in perimeter)
+    assert all(set(neighbors(cell)) & walk for cell in fields | WELL)
+    crops = (ROOT / "src/private_garden_crops.c").read_text()
+    table = re.search(r"sCropBeds\[\] =\n\{\n(.*?)\n\};", crops, re.S)[1]
+    assert [tuple(map(int, bed)) for bed in re.findall(r"\{(\d+), (\d+), (\d+)\}", table)] == BEDS
+    assert f"CROP_FIRST_BG_TILE {CROP_TILES}\n" in crops
     print("PASS: all four beds have a connected, plant-free perimeter one tile wide on every side")
-    assert {(x, y) for x in range(7, 13) for y in range(8, 12)} <= walk
-    assert all((x, y) not in walk for x in (16, 17) for y in (2, 3))
-    assert {(16, 4), (17, 4)} <= walk
-    print(f"PASS: {len(walk)-1} connected land cells, {len(fields)} reachable occupied plots, 24 unobstructed meadow cells, accessible well, impassable boundaries")
+
+    header = (ROOT / "include/private_garden.h").read_text()
+    left, right, top, bottom = (int(re.search(rf"PRIVATE_GARDEN_MEADOW_{side} (\d+)", header)[1])
+                                for side in ("LEFT", "RIGHT", "TOP", "BOTTOM"))
+    meadow = {(x, y) for x in range(left, right + 1) for y in range(top, bottom + 1)} & walk
+    residents = (ROOT / "src/private_garden.c").read_text()
+    table = re.search(r"sStartingPositions\[PARTY_SIZE\] =\n\{\n(.*?)\n\};", residents, re.S)[1]
+    starts = {tuple(map(int, cell)) for cell in re.findall(r"\{(\d+), (\d+)\}", table)}
+    assert len(starts) == 6 and starts <= meadow and meadow.isdisjoint(perimeter)
+    print(f"PASS: {len(walk) - 1} connected land cells inside the wall, {len(fields)} reachable occupied plots, "
+          f"{len(meadow)} meadow cells, accessible well")
     check_graphics(world)
 
 

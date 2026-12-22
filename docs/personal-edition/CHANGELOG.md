@@ -1,3 +1,7 @@
+## Isla Privada — Parcela ampliada
+
+La parcela pasa de 20×16 a 30×24, con un muro de piedra, cuatro árboles dentro y el bosque alrededor. Los bancales conservan sus plantas y el equipo pasea por una pradera mayor. [Informe](ISLA_PRIVADA.md#parcela-ampliada)
+
 ## Isla Privada — Montaña, buceo y cavernas
 
 Se puede bucear en el lago de la cascada, salir a una orilla interior y cruzar unas cavernas hasta la cima, donde está ahora Jirachi. Un salto de terreno lleva de las cavernas a la pradera, cerrada por un árbol que se corta. Los bordes de la montaña están rehechos para que se distinga cada altura. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)

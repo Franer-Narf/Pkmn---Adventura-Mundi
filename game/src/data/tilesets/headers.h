@@ -2161,3 +2161,14 @@ const struct Tileset gTileset_PrivateChalet =
     TILESET_METATILES(gMetatiles_PrivateChalet, gMetatileAttributes_PrivateChalet),
     .callback = InitTilesetAnim_PrivateChalet,
 };
+
+const struct Tileset gTileset_PrivateGarden =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .swapPalettes = (1 << 0) | (1 << 6), // Same banks as gTileset_Rustboro
+    .tiles = gTilesetTiles_PrivateGarden,
+    .palettes = gTilesetPalettes_Rustboro,
+    TILESET_METATILES(gMetatiles_PrivateGarden, gMetatileAttributes_PrivateGarden),
+    .callback = NULL,
+};
