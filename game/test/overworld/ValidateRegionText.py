@@ -27,8 +27,11 @@ HOENN = re.compile(r"\b(HOENN|LITTLEROOT|OLDALE|PETALBURG|RUSTBORO|DEWFORD|SLATE
 LABEL = re.compile(r"^(\w+)::?", re.M)
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 MAX_DEPTH = 8
-# Lines that name Hoenn on purpose: the player reaches Johto as a visiting trainer from there (1.4).
-VISITOR = {"NewBarkTown_Text_MomNewHome", "NewBarkTown_PlayersHouse_1F_Text_VisitorHost"}
+# Lines that name Hoenn on purpose: the player reaches Johto as a visiting trainer from there (1.4),
+# already the Champion of Hoenn and Kanto.
+VISITOR = {"NewBarkTown_Text_MomNewHome", "NewBarkTown_PlayersHouse_1F_Text_VisitorHost",
+           "NewBarkTown_Text_FatManState2", "NewBarkTown_Lab_Text_ElmIntro", "MrPokemonHouse_Text_OakIntro",
+           "VioletCity_PokeCenter_Text_Gentleman", "OlivineCity_PortInside_Text_Nationaldex1"}
 
 
 def sources():

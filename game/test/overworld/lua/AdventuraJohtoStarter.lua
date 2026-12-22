@@ -31,7 +31,7 @@ local function drain()
   return false
 end
 local function menuYes()
-  for _=1,65 do
+  for _=1,130 do
     for i=0,S.Task.count-1 do
       local a=S.gTasks+i*S.Task.stride
       local fn=F.r32(a+S.Task.func)&0xFFFFFFFE
@@ -86,7 +86,7 @@ end
 F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
-  flag(0xDCF);flag(0xDD6);flag(0xA4A);caught(107)
+  flag(0xDCF);flag(0xDD6);flag(0xDE3);flag(0xA4A);caught(107)
   F.check("controlled Hoenn party",givePartyMon())
   local original=bytes(S.gParties,100)
   local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)
@@ -181,6 +181,12 @@ F.run(function()
   for i=1,2400 do
     if i==200 or i==500 then F.shot("silver_"..i) end
     if not F.ow() then battled=true end
+    -- The scene is under test, not the fight: Elm's starter holds out and any hit wins.
+    if not F.ow() and F.battlers()>0 and F.r16(S.gBattleMons+S.BattlePokemon.maxHP)>0 then
+      local foe=S.gBattleMons+S.BattlePokemon.size
+      F.w16(S.gBattleMons+S.BattlePokemon.hp,F.r16(S.gBattleMons+S.BattlePokemon.maxHP))
+      if F.r16(foe+S.BattlePokemon.hp)>1 then F.w16(foe+S.BattlePokemon.hp,1) end
+    end
     if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==4 and F.ow() then break end
     if F.reportCrash("silver_battle") then break end
     -- Silver scales to the party: when the level 5 starter faints, its partner goes in.

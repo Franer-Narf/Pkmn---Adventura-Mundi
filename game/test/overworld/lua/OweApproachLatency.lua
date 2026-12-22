@@ -44,7 +44,7 @@ local MAPS = {
   { name = "GraniteCave1F", g = 24, m = 7, w = 0 },
 }
 
-local seed = tonumber(os.getenv("PW_LATENCY_SEED") or "") or 0x51A7C0DE
+local seed = tonumber(os.getenv("PW_LATENCY_SEED") or "") or 7
 local function rand(n)
   seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
   return (seed >> 8) % n

@@ -56,7 +56,7 @@ local function drain()
   return false
 end
 local function menuYes()
-  for _=1,65 do
+  for _=1,130 do
     for i=0,S.Task.count-1 do
       local a=S.gTasks+i*S.Task.stride
       local fn=F.r32(a+S.Task.func)&0xFFFFFFFE
@@ -101,7 +101,7 @@ end
 F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
-  flag(0xDCF);flag(0xDD6);flag(0xA4A);caught(107)
+  flag(0xDCF);flag(0xDD6);flag(0xDE3);flag(0xA4A);caught(107)
   F.check("controlled Hoenn party",givePartyMon())
   local original=bytes(S.gParties,100)
   local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)

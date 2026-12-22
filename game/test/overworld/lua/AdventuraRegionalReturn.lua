@@ -146,7 +146,7 @@ F.run(function()
     if not F.check("Hoenn opens and deposits all cash at a real PC before League flags",
       initialCash > 0 and accountWord() == 0 and bankVisit(2, 2, 10, 0, 0, initialCash, true)) then F.finish(); return end
   end
-  flag(0xDCF);flag(0xDD6);flag(0xA4A);flag(0x94F);flag(0x95F);caught(107)
+  flag(0xDCF);flag(0xDD6);flag(0xDE3);flag(0xA4A);flag(0x94F);flag(0x95F);caught(107)
   F.check("controlled Hoenn party",givePartyMon())
   local party=bytes(S.gParties,100)
   local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)

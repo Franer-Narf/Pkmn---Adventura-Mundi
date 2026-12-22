@@ -355,6 +355,7 @@ F.run(function()
     if not warp(0, 28, 0, "ash") then F.check("ash: warp to Route 113", false); return end
     F.w16(F.sb1() + S.SaveBlock1.vars + 0x21 * 2, 250)   -- VAR_REPEL_STEP_COUNT: no wild battle in the ash
     awaitControl(600)
+    F.w8(S.sOWESpawnCountdown, 200)   -- nor a visible wild Pokemon walking into the player
     local function row()
       local t = {}
       for x = 35, 40 do t[#t + 1] = string.format("%03X", tileAt(x, 6)) end

@@ -153,7 +153,8 @@ local function nightPass()
   if not F.warpTo(0, 8, 7, 0, 0, 0, 0, 0, 3, 87, 0, "olivine") then return end
   F.idle(120)
   checkLamps("olivine_door", LAMPS.olivine, true, 3)
-  F.check("olivine walk to (33,41)", walk({ { 33, 41 } }, "olivine_walk"), "")
+  F.check("olivine walk to (33,41)", F.route({ { 33, 41 } }, "olivine_walk")
+    or walk({ { 26, 42 }, { 33, 42 }, { 33, 41 } }, "olivine_walk_round"), "")   -- the Mart's neighbour wanders in the way
   checkLamps("olivine_street", LAMPS.olivine, true, 3)
   checkLamps("olivine_beacon", LAMPS.olivineBeacon, true, 1)
 

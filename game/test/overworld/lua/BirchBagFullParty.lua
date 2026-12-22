@@ -167,6 +167,10 @@ F.run(function()
   F.face("Up")
   F.press("A", 3)
   for _ = 1, 1500 do
+    -- The level 1 lead must outlast the wild ZIGZAGOON whatever the random numbers say.
+    if not F.ow() and F.battlers() > 0 and F.r16(S.gBattleMons + S.BattlePokemon.maxHP) > 0 then
+      F.w16(S.gBattleMons + S.BattlePokemon.hp, F.r16(S.gBattleMons + S.BattlePokemon.maxHP))
+    end
     F.press("A", 2); F.idle(14)
     if F.grp() == LAB_G and F.mapn() == LAB_M and F.ow() then break end
     if F.reportCrash("starter") then break end

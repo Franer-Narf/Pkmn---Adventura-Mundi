@@ -107,7 +107,7 @@ local function route()
   if not F.check("walks to the stairs", F.route({ { 7, 15 }, { 6, 15 }, { 6, 6 }, { 14, 6 }, { 14, 4 } }, "stairs")) then return end
   F.shot("caverns-stairs")
   if not F.check("climbs to the summit", F.step("Up") and through("Up", OUTSIDE, 45, 9)) then F.shot("stairs-failed"); return end
-  F.setLocalTime(20, 30, 5); F.idle(240)
+  F.setLocalTime(23, 30, 5); F.idle(240)
   local x, y = object(JIRACHI)
   F.check("Jirachi waits at the summit at night", x == 49 and y == 9, string.format("(%s,%s)", tostring(x), tostring(y)))
   F.shot("summit")

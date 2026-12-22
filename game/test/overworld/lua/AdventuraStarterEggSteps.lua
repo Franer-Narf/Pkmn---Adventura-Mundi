@@ -187,7 +187,7 @@ local function travel()
     F.w8(address, F.r8(address) | 1 << (id % 8))
   end
   local flags = F.sb1() + S.SaveBlock1.flags
-  for _, flag in ipairs({ 0xDCF, 0xDD6, 0xA4A, 0xA4B }) do setFlag(flags, flag) end
+  for _, flag in ipairs({ 0xDCF, 0xDD6, 0xDE3, 0xA4A, 0xA4B }) do setFlag(flags, flag) end
   setFlag(F.sb3() + S.SaveBlock3.johtoFlags, 0x3F8)
   local introductions = F.sb2() + S.SaveBlock2.currentRegion + 2
   F.w8(introductions, F.r8(introductions) | 7)

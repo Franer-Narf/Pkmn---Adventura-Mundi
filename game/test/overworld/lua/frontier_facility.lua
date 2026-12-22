@@ -258,7 +258,7 @@ local function runCase(c, base)
     if pc >= S.BattleScript_ArenaDoJudgment and pc < S.BattleScript_ArenaJudgmentPlayerLoses then return "judge" end
   end
   local domeMenus = 0
-  for f = 1, 150000 do
+  for f = 1, 300000 do   -- long battles between rental teams included
     if F.reportCrash(tag .. "_" .. f) then break end
     if cb(S.CB2_SelectScreen) then
       rentals.rentThree(F)
@@ -466,6 +466,7 @@ F.run(function()
     local options = F.sb2() + S.SaveBlock2.optionsU16
     F.w16(options, (F.r16(options) & ~(31 << 3)) | (frameType << 3))
   end
+  emu.framelimit(900000)
   local base = F.out .. suiteName .. "_base.ss"
   client.savestate(base)
   local only = os.getenv("PW_CASE")

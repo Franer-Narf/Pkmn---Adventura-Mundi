@@ -60,11 +60,20 @@ local CLERKS = {
   hold = { path = { { 7, 7 }, { 12, 7 }, { 12, 4 } }, face = "Left" },
 }
 
+-- A visitor who wanders across the path moves on after a while.
+local function walk(path, tag)
+  for _ = 1, 5 do
+    if F.route(path, tag) then return true end
+    F.idle(200)
+  end
+  return false
+end
+
 -- Returns whether the list came back after the reply (it does after a purchase and after "not
 -- enough BP"; a full bag or PC ends the conversation).
 local function buy(tag, clerk, row)
   local c = CLERKS[clerk]
-  if not F.check(tag .. ": reached the clerk", F.route(c.path, tag)) then return nil end
+  if not F.check(tag .. ": reached the clerk", walk(c.path, tag)) then return nil end
   F.face(c.face); F.press("A", 2); F.idle(40)
   if not F.check(tag .. ": the prize list opened", untilList()) then F.shot(tag .. "_nolist"); return nil end
   for _ = 1, row do F.press("Down", 2); F.idle(12) end

@@ -4,6 +4,8 @@
 -- attendants refuse while it is set, and ClearDailyFlags clears it when DoTimeBasedEvents sees a
 -- new day. The contest clock is a frame count (8 minutes), checked when the player steps.
 --
+-- The game's day changes at 6:00, where its play-time cycle starts, so "midnight" below is 6:00.
+--
 -- One run, with the clock set to 23:38 as New Bark's wall clock sets it (the offset, not the RTC):
 --   1. A contest before midnight, retired with a catch. Prize, parked party back, daily flag set,
 --      the attendant refuses.
@@ -11,7 +13,7 @@
 --      pre-midnight save. The new day must clear the flag, and the attendant lets the player in.
 --   3. That contest runs out its clock (the player walks until "Time's up"): the limit must fire
 --      at 8 minutes of frames, then judging, prize, party, flag and refusal as above.
---   4. The local clock is wound to 23:57 two days on (the day change clears the flag), a third
+--   4. The local clock is wound to 5:57 two days on (the day change clears the flag), a third
 --      contest starts, the clock rolls over midnight while it runs, and its clock runs out. The new
 --      day's flag must be set by the end and the attendant must refuse.
 --
@@ -260,8 +262,8 @@ F.run(function()
   contest("before midnight", true)
   F.check("the first contest ended before midnight", (now()) == day0, clock())
 
-  -- No world time passes with the game off, so save with midnight about a minute away.
-  windTo(day0, 23, 0)
+  -- No world time passes with the game off, so save with the day change (6:00) about a minute away.
+  windTo(day0, 5, 0)
   F.check("save in the gate", driveSave() == "done")
   for _ = 1, 400 do
     if (now()) ~= day0 then break end
@@ -284,14 +286,14 @@ F.run(function()
   contest("after Continue", false)
 
   local d = now()
-  windTo(d + 1, 23, 57)
+  windTo(d + 1, 5, 57)
   F.L("  wound to " .. clock())
   F.warpTo(1, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, "hub")
   ok = F.warpTo(0, 8, 3, 0, 0, 7, 0, 0, 0, GATE_G, GATE_M, "gate2")
   setJohto()
   F.check("back at the gate on the wound clock", ok, where())
   F.check("the wound day change clears the flag", not daily(), clock())
-  windTo((now()), 20, 0)   -- the eight minutes of the contest are over six hours of world time
+  windTo((now()), 2, 0)   -- the eight minutes of the contest are over six hours of world time
   local before = now()
   contest("across midnight", false)
   F.check("the third contest crossed midnight", (now()) == before + 1, clock())

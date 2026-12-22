@@ -320,6 +320,8 @@ WANT = [
     # sGlobalScriptContextStatus it tells "the player has control" apart from "a script or task
     # still holds it" without stepping the player. sOWESpawnCountdown is zeroed to spawn an
     # encounter now; the debug Give Egg task's input is where the suite writes the species.
+    # DailyMatchCalls.lua: the task that a random phone call creates.
+    "ExecuteMatchCall",
     "sLockFieldControls", "sOWESpawnCountdown", "DebugAction_Give_Pokemon_SelectId",
     # lib.lua's warpTo types its spinner keys only once the debug menu's input task is live.
     "DebugTask_HandleMenuInput_General",

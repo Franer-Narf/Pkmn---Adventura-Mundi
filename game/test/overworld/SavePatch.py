@@ -116,7 +116,7 @@ PROBED = {
     'RS.regionalTravel':   ('offsetof(struct RegionSave, regionalTravel)', 1232),
     'RegionalTravel.size': ('sizeof(struct RegionalTravelSave)', 168),
     'NUM_JOHTO_TRAINER_FLAG_BYTES': ('NUM_JOHTO_TRAINER_FLAG_BYTES', 32),
-    'CLEARED_OBSTACLE_TABLE_HASH': ('CLEARED_OBSTACLE_TABLE_HASH', 0xCF719B0B),
+    'CLEARED_OBSTACLE_TABLE_HASH': ('CLEARED_OBSTACLE_TABLE_HASH', 0xAD273201),
 
     'FLAG_BADGE01_GET':    ('FLAG_BADGE01_GET', 2383),
     'FLAG_PENDING_DAYCARE_EGG': ('FLAG_PENDING_DAYCARE_EGG', 0x86),

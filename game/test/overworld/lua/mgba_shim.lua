@@ -195,6 +195,11 @@ local suite = coroutine.create(chunk)
 local maxFrames = tonumber(os.getenv("PW_MAX_FRAMES")) or 300000
 local frameCount = 0
 
+-- A suite made of whole Frontier challenges needs more than the default. The environment still wins.
+function emu.framelimit(frames)
+  if not os.getenv("PW_MAX_FRAMES") then maxFrames = frames end
+end
+
 callbacks:add("frame", function()
   if finished then return end
   frameCount = frameCount + 1

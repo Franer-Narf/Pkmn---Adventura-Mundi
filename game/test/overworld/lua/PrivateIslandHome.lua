@@ -243,7 +243,7 @@ end
 
 local function views()
   -- Day 4 rolls calm weather in every region.
-  for _, v in ipairs({ { 11, "day", 1 }, { 20, "night", 3 } }) do
+  for _, v in ipairs({ { 11, "day", 1 }, { 23, "night", 3 } }) do
     F.setLocalTime(v[1], 30, 5)
     place(OUTSIDE, 48, 35); F.idle(60)
     F.check(v[2] .. " has arrived", F.r8(S.gTimeOfDay) == v[3], "time of day " .. F.r8(S.gTimeOfDay)); F.shot("house-" .. v[2])

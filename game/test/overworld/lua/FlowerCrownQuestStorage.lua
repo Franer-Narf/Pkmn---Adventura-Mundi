@@ -105,7 +105,8 @@ F.run(function()
   -- A passer-by wanders in front of the fountain, so there are two ways round.
   assert(F.route({ { 17, 23 } }, "resident1") or F.route({ { 20, 20 }, { 20, 23 }, { 17, 23 } }, "resident1_round"), "Could not reach resident one")
   F.check("first resident takes flowers", talk("Down", "res1") and flag(FLAG_ONE))
-  assert(F.route({ { 19, 23 }, { 19, 15 }, { 20, 15 } }, "florist_back"), "Could not return to the florist")
+  assert(F.route({ { 19, 23 }, { 19, 15 }, { 20, 15 } }, "florist_back")
+    or F.route({ { 17, 20 }, { 19, 20 }, { 19, 15 }, { 20, 15 } }, "florist_back_round"), "Could not return to the florist")
   F.check("florist gives the Eevee", talk("Down", "gift", true) and flag(FLAG_UNLOCKED))
   F.check("full party: Eevee lands in the first PC slot", occupied(0) and boxed() == 1 and partyCount() == 6,
     string.format("boxed=%d party=%d", boxed(), partyCount()))

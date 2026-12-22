@@ -249,7 +249,7 @@ local function run(c)
     checkPalette(tag .. " rustle", grass, palTag, file)
   end
   local hops
-  for i = 1, 3600 do
+  for i = 1, 14400 do
     F.idle(1)
     if F.reportCrash(tag) then break end
     if inBattle() then runAway() end

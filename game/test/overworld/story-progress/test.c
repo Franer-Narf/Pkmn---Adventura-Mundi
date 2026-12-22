@@ -30,6 +30,18 @@ bool8 IsRegionChampion(enum Region region)
     return flags[region == REGION_KANTO ? FLAG_KANTO_CHAMPION
                  : region == REGION_JOHTO ? FLAG_JOHTO_CHAMPION : FLAG_HOENN_CHAMPION];
 }
+static bool32 researchDone;
+bool8 Adventura_InternationalRequirementsMet(void) { return flags[FLAG_HOENN_CHAMPION] && researchDone; }
+bool8 Adventura_InternationalTravelUnlocked(void)
+{
+    return Adventura_InternationalRequirementsMet() && flags[FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED];
+}
+u32 Adventura_GetJohtoAccess(void)
+{
+    if (save.johtoIntroDone)
+        return JOHTO_ACCESS_VISITED;
+    return Adventura_InternationalTravelUnlocked() && flags[FLAG_ADVENTURA_JOHTO_UNLOCKED] ? JOHTO_ACCESS_OPEN : JOHTO_ACCESS_LOCKED;
+}
 #include "../../../src/story_progress.c"
 
 #define MAP_HEIGHT 15
@@ -49,6 +61,7 @@ static void Reset(void)
     memset(items, 0, sizeof(items));
     memset(&save, 0, sizeof(save));
     active = REGION_NONE;
+    researchDone = FALSE;
 }
 static void SetStarted(enum Region r)
 {

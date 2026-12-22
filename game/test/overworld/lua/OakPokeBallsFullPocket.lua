@@ -212,7 +212,7 @@ F.run(function()
   local seen, free = talkToOak("dex_scene")
   F.check("the POKéDEX scene runs to the end", free and var(VAR_LAB) == 6 and flag(FLAG_SYS_POKEDEX_GET),
     "lab=" .. var(VAR_LAB) .. " dex=" .. tostring(flag(FLAG_SYS_POKEDEX_GET)))
-  F.check("Oak hands over the POKéDEX", seen and said(seen, "received the POK"))
+  F.check("Oak copies the KANTO records into the POKéDEX", seen and said(seen, "received the KANTO records"))
   F.check("no POKé BALL fits into the full pocket", quantity(ITEM_POKE_BALL) == 0 and usedSlots() == 16,
     "poke=" .. quantity(ITEM_POKE_BALL) .. " used=" .. usedSlots())
   F.check("the player is not told five POKé BALLS arrived", seen and not said(seen, "received five"))
