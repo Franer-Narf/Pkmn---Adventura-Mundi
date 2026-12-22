@@ -667,7 +667,7 @@ void BuildBattleNetProceduralParty(void)
     }
 
     if (fixedLevel == 0)
-        ScaleTrainerParty(party, GetTrainerLevelReference(), FALSE);
+        ScaleTrainerParty(party, GetTrainerLevelReference(FALSE), FALSE);
     else
         for (u32 i = 0; i < PARTY_SIZE; i++)
             SetTrainerMonLevel(&party[i], fixedLevel);
@@ -721,7 +721,7 @@ void DoBattleNetSimBattle(void)
     u8 preEvoMark[SPECIES_DEOXYS / 8 + 1] = {0};
 
     gSpecialVar_Result = 0;
-    if (GetTrainerLevelReference() == 0 || mode > BNET_MODE_LC)
+    if (GetTrainerLevelReference(FALSE) == 0 || mode > BNET_MODE_LC)
         return;
 
     if (mode == BNET_MODE_SCALING || mode == BNET_MODE_MONOTYPE)
