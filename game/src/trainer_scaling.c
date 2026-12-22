@@ -1,32 +1,101 @@
 #include "global.h"
 #include "battle.h"
+#include "data.h"
 #include "move.h"
 #include "pokemon.h"
 #include "random.h"
 #include "trainer_scaling.h"
 
+// Percentages of the reference level. Lower bounds round up and upper bounds round down.
+#define TRAINER_LEVEL_REFERENCE_MONS  3   // Strongest party members averaged into the reference
+#define TRAINER_LEVEL_REFERENCE_FLOOR 85  // Share of the strongest member the reference never falls below
+#define TRAINER_LEVEL_SPREAD          2   // Levels each Pokemon may differ from its trainer's roll
+
+static const struct TrainerLevelRange sTrainerLevelRange = {85, 115};
+static const struct TrainerLevelRange sBossLevelRange = {95, 105};
+static const struct TrainerLevelRange sBossAceLevelRange = {110, 120};
+
+static u32 GetLowerTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
+{
+    return min(MAX_LEVEL, max(1, (range->lower * reference + 99) / 100));
+}
+
+static u32 GetUpperTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
+{
+    return max(GetLowerTrainerLevel(reference, range), min(MAX_LEVEL, (range->upper * reference) / 100));
+}
+
+// Average of the three strongest party members, or of all of them when there are fewer.
 u32 GetTrainerLevelReference(void)
 {
-    u32 reference = 0;
+    u32 strongest[TRAINER_LEVEL_REFERENCE_MONS] = {0};
+    u32 sum = 0, count = 0;
 
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
-        if (mon->level > reference && mon->level <= MAX_LEVEL && GetValidBattlePartySpecies(mon) != SPECIES_NONE)
-            reference = mon->level;
+        u32 level = mon->level;
+
+        if (level == 0 || level > MAX_LEVEL || GetValidBattlePartySpecies(mon) == SPECIES_NONE)
+            continue;
+        for (u32 i = 0; i < ARRAY_COUNT(strongest); i++)
+        {
+            if (level > strongest[i])
+            {
+                u32 displaced = strongest[i];
+                strongest[i] = level;
+                level = displaced;
+            }
+        }
     }
-    return reference;
+
+    for (u32 i = 0; i < ARRAY_COUNT(strongest) && strongest[i] != 0; i++)
+    {
+        sum += strongest[i];
+        count++;
+    }
+    if (count == 0)
+        return 0;
+    return max((sum + count / 2) / count, (TRAINER_LEVEL_REFERENCE_FLOOR * strongest[0] + 99) / 100);
 }
 
-u32 RollTrainerLevel(u32 reference)
+u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
 {
-    u32 lower = max(1, (85 * reference + 99) / 100);
-    u32 upper = min(MAX_LEVEL, (115 * reference) / 100);
+    u32 lower = GetLowerTrainerLevel(reference, range);
+    u32 upper = GetUpperTrainerLevel(reference, range);
 
-    if (lower >= upper)
+    if (lower == upper)
         return lower;
     // Use the ordinary uniform RNG for team construction, outside turn RNG rigging.
     return RandomUniformDefault(RNG_NONE, lower, upper);
+}
+
+// Gym leaders, the Elite Four and Champions.
+bool32 IsBossTrainerClass(enum TrainerClassID trainerClass)
+{
+    switch (trainerClass)
+    {
+    case TRAINER_CLASS_LEADER:
+    case TRAINER_CLASS_LEADER_FRLG:
+    case TRAINER_CLASS_LEADER_JOHTO:
+    case TRAINER_CLASS_ELITE_FOUR:
+    case TRAINER_CLASS_ELITE_FOUR_FRLG:
+    case TRAINER_CLASS_ELITE_FOUR_JOHTO:
+    case TRAINER_CLASS_CHAMPION:
+    case TRAINER_CLASS_CHAMPION_FRLG:
+    case TRAINER_CLASS_CHAMPION_JOHTO:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+// Facility opponents use their own numbering, so their IDs say nothing about the class.
+bool32 IsBossTrainer(u16 trainerId)
+{
+    if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_EREADER_TRAINER))
+        return FALSE;
+    return IsBossTrainerClass(GetTrainerClassFromId(trainerId));
 }
 
 static bool32 NeedsTrainerMoveReplacement(enum Species species, enum Move move, u32 level)
@@ -151,15 +220,50 @@ void SetTrainerMonLevel(struct Pokemon *mon, u32 level)
     AdaptTrainerMoves(mon, species, level);
 }
 
-void ScaleTrainerParty(struct Pokemon *party, u32 reference)
+// The ace is the member with the highest authored level, or the last of them on a tie.
+static u32 GetTrainerAceSlot(struct Pokemon *party)
+{
+    u32 ace = PARTY_SIZE, highest = 0;
+
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        if (GetValidBattlePartySpecies(&party[slot]) != SPECIES_NONE && party[slot].level >= highest)
+        {
+            ace = slot;
+            highest = party[slot].level;
+        }
+    }
+    return ace;
+}
+
+// One roll sets the strength of the whole team, so some trainers are weak and others are a threat.
+void ScaleTrainerParty(struct Pokemon *party, u32 reference, bool32 isBoss)
 {
     if (reference == 0)
         return;
 
+    const struct TrainerLevelRange *range = isBoss ? &sBossLevelRange : &sTrainerLevelRange;
+    s32 lower = GetLowerTrainerLevel(reference, range);
+    s32 upper = GetUpperTrainerLevel(reference, range);
+    s32 teamLevel = RollTrainerLevel(reference, range);
+    u32 aceSlot = isBoss ? GetTrainerAceSlot(party) : PARTY_SIZE;
+
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
         struct Pokemon *mon = &party[slot];
-        if (GetValidBattlePartySpecies(mon) != SPECIES_NONE)
-            SetTrainerMonLevel(mon, RollTrainerLevel(reference));
+        s32 level;
+
+        if (GetValidBattlePartySpecies(mon) == SPECIES_NONE)
+            continue;
+        if (slot == aceSlot)
+        {
+            level = RollTrainerLevel(reference, &sBossAceLevelRange);
+        }
+        else
+        {
+            level = teamLevel - TRAINER_LEVEL_SPREAD + (s32)RandomUniformDefault(RNG_NONE, 0, 2 * TRAINER_LEVEL_SPREAD);
+            level = min(upper, max(lower, level));
+        }
+        SetTrainerMonLevel(mon, level);
     }
 }

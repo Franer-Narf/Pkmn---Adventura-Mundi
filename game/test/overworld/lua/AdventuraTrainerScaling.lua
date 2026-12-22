@@ -151,6 +151,29 @@ local function verifyRoster(label, trainerId, expected, lower, upper)
   return table.concat(levels, ",")
 end
 
+-- The three strongest valid members are Lv50, Lv25 and Lv20. Their average is
+-- raised to 85% of the strongest, so the reference is 43.
+local function verifyTeam(label, trainerId, expected)
+  local result = verifyRoster(label, trainerId, expected, 37, 49)
+  local _, levels = roster(trainerId)
+  table.sort(levels)
+  F.check(label .. ": one roll for the team, two levels either way",
+    #levels > 0 and levels[#levels] - levels[1] <= 4, result)
+  return result
+end
+
+local function verifyBoss(label, trainerId, expected)
+  local actual, levels, healthy = roster(trainerId)
+  local result = table.concat(levels, ",")
+  local bounded = #levels > 1
+  for slot = 1, #levels - 1 do bounded = bounded and levels[slot] >= 41 and levels[slot] <= 45 end
+  if expected then F.check(label .. ": existing species and order", actual == expected, actual) end
+  F.check(label .. ": team within 41–45", bounded, result)
+  F.check(label .. ": ace within 48–51", #levels > 0 and levels[#levels] >= 48 and levels[#levels] <= 51, result)
+  F.check(label .. ": initial HP recomputed to maximum", healthy)
+  return result
+end
+
 local function battleResources(label)
   local heap, sprites = 0, 0
   local address = S.gHeap
@@ -242,7 +265,7 @@ F.run(function()
   end
 
   if atBattle("Calvin", function() trainerBattle(trainer.calvin) end) then
-    local original = verifyRoster("Calvin", 1, tostring(species.poochyena), 43, 57)
+    local original = verifyTeam("Calvin", 1, tostring(species.poochyena))
     F.check("Calvin retains the bad-move AI flag", enemyAI() == 1, tostring(enemyAI()))
     -- Keep the fight going while exercising a genuine command/turn, and change
     -- the player's reference in the party only. Enemy level writes are never used.
@@ -262,11 +285,11 @@ F.run(function()
 
   local firstRoll
   if atBattle("Roxanne with old Hard bit", function() trainerBattle(trainer.roxanne) end) then
-    firstRoll = verifyRoster("Roxanne normal", 1, "74,74,299", 43, 57)
+    firstRoll = verifyBoss("Roxanne normal", 1, "74,74,299")
     F.check("Roxanne retains the normal AI flags", enemyAI() == 7, tostring(enemyAI()))
   end
   if atBattle("Roxanne with old Easy bit", function() var(legacyDifficulty, 0); trainerBattle(trainer.roxanne) end, 0x711) then
-    local secondRoll = verifyRoster("Roxanne later battle", 1, "74,74,299", 43, 57)
+    local secondRoll = verifyBoss("Roxanne later battle", 1, "74,74,299")
     F.check("subsequent battle rolls separately", firstRoll ~= nil and secondRoll ~= firstRoll)
   end
   if atBattle("Roxanne while the player levels up", function()
@@ -307,28 +330,28 @@ F.run(function()
       nextSentOut and before[2] == after[2] and before[3] == after[3])
   end
   if atBattle("Route 103 rival", function() trainerBattle(trainer.brendan) end) then
-    verifyRoster("Brendan", 1, tostring(species.treecko), 43, 57)
+    verifyTeam("Brendan", 1, tostring(species.treecko))
   end
   if atBattle("Tate and Liza", function() trainerBattle(trainer.tateLiza) end) then
     F.check("gym battle is doubles", F.battlers() == 4 and F.battleFlags() & 1 ~= 0)
-    verifyRoster("double gym roster", 1, "344,178,337,338", 43, 57)
+    verifyBoss("double gym roster", 1, "344,178,337,338")
   end
   if atBattle("two trainers", function() trainerBattle(trainer.calvin, trainer.calvinRematch) end) then
-    verifyRoster("first trainer in doubles", 1, tostring(species.poochyena), 43, 57)
-    verifyRoster("second trainer in doubles", 3, tostring(species.mightyena), 43, 57)
+    verifyTeam("first trainer in doubles", 1, tostring(species.poochyena))
+    verifyTeam("second trainer in doubles", 3, tostring(species.mightyena))
   end
   if atBattle("Sidney", function() trainerBattle(trainer.sidney) end) then
-    verifyRoster("Elite Four", 1, "262,275,332,342,359", 43, 57)
+    verifyBoss("Elite Four", 1, "262,275,332,342,359")
   end
   if atBattle("Wallace", function() trainerBattle(trainer.wallace) end) then
-    verifyRoster("Champion", 1, nil, 43, 57)
+    verifyBoss("Champion", 1, nil)
     local _, levels = roster(1)
     F.check("champion has six opponents", #levels == 6)
   end
   if atBattle("Roxanne post-League rematch", function()
     flag(hoennChampion, true); var(legacyDifficulty, 0); trainerBattle(trainer.roxanne)
   end) then
-    verifyRoster("Roxanne rematch", 1, "76,346,141,306,112,348", 43, 57)
+    verifyBoss("Roxanne rematch", 1, "76,346,141,306,112,348")
     F.check("rematch retains its smarter AI flags", enemyAI() == 0x2400F, tostring(enemyAI()))
   end
   if atBattle("Battle Net Leader Sim", function()
@@ -336,16 +359,28 @@ F.run(function()
     le32(bytes, S.BattleNet_EventScript_SimRoxanne)
     script(bytes)
   end) then
-    verifyRoster("Leader Sim rematch", 1, "76,346,141,306,112,348", 43, 57)
+    verifyBoss("Leader Sim rematch", 1, "76,346,141,306,112,348")
+  end
+  if atBattle("Hoenn Cup, first round", function()
+    -- The desk only opens in the League lobby. The rest is its own script, from
+    -- the entry question to the battle. The seed gives a League trainer or a leader.
+    flag(hoennChampion, true)
+    F.w8(F.sb1() + 4, 16); F.w8(F.sb1() + 5, 10) -- SaveBlock1.location
+    local bytes = {0x05}
+    le32(bytes, S.RegionalTournament_EventScript_Play)
+    script(bytes)
+  end) then
+    F.L("  cup opponent " .. F.r16(S.gTrainerBattleParameter + 2))
+    verifyBoss("Hoenn Cup", 1, nil)
   end
   if atBattle("Battle Net scaling room", function() battleNet(0) end) then
-    verifyRoster("Battle Net open", 1, nil, 43, 57)
+    verifyTeam("Battle Net open", 1, nil)
   end
   if atBattle("Battle Net Lv50 room", function() battleNet(2) end) then
     verifyRoster("Battle Net fixed Lv50", 1, nil, 50, 50)
   end
   if atBattle("Battle Tower Open Level", function() frontier(1) end) then
-    verifyRoster("Battle Tower Open", 1, nil, 43, 57)
+    verifyTeam("Battle Tower Open", 1, nil)
   end
   if atBattle("Battle Tower Lv50", function() frontier(0) end) then
     verifyRoster("Battle Tower fixed Lv50", 1, nil, 50, 50)

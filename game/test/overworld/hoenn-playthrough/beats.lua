@@ -110,7 +110,7 @@ return function(F, N, C, log)
   end, function() return V('VAR_BIRCH_LAB_STATE') >= 3 and (not STARTER or V('VAR_STARTER_MON') == STARTER) end)
 
   -- Lv100 Mewtwo, Rayquaza and Ho-Oh from the debug Give menu, met level lowered to 5 for
-  -- obedience. Opponents scale to 85-115 % of the party's best level, so three share the doubles.
+  -- obedience. Opponents scale to the average of the party's three best levels.
   beat('party', function()
     local first = N.partyCount()   -- the starter Egg and the starter come first
     assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100, evs = { 4, 0, 0, 252, 252, 0 },

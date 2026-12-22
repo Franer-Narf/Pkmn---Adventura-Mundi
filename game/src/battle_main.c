@@ -653,9 +653,9 @@ static void CB2_InitBattleInternal(void)
      && (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER) || gSaveBlock2Ptr->frontier.lvlMode == FRONTIER_LVL_OPEN))
     {
         u32 reference = GetTrainerLevelReference();
-        ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_A], reference);
+        ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_A], reference, IsBossTrainer(TRAINER_BATTLE_PARAM.opponentA));
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && !BATTLE_TWO_VS_ONE_OPPONENT)
-            ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_B], reference);
+            ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_B], reference, IsBossTrainer(TRAINER_BATTLE_PARAM.opponentB));
     }
 
     gMain.inBattle = TRUE;
