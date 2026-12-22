@@ -162,7 +162,10 @@ def main():
     ground = world.maps["MAP_PRIVATE_ISLAND_CHALET1F"]
     assert room["name"] == GARDEN and room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_ROUTE"
     assert room["region_map_section"] == ground["region_map_section"] == "MAPSEC_PRIVATE_ISLAND"
-    assert not any(room[key] for key in ("connections", "object_events", "coord_events", "bg_events"))
+    assert not any(room[key] for key in ("connections", "object_events", "coord_events"))
+    well = {(16, 3), (17, 3)}
+    assert {(sign["x"], sign["y"]) for sign in room["bg_events"]} == well and len(room["bg_events"]) == len(well)
+    assert all(sign["script"] == "PrivateIsland_Garden_EventScript_Well" for sign in room["bg_events"])
     assert room["warp_events"] == [{"x": 10, "y": 3, "elevation": 3, "dest_map": ground["id"], "dest_warp_id": "2"}]
     assert ground["warp_events"][2] == {"x": 6, "y": 1, "elevation": 0, "dest_map": GARDEN_MAP, "dest_warp_id": "0"}
     for map_id, area in world.maps.items():

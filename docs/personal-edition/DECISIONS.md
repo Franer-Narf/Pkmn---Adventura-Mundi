@@ -1,3 +1,7 @@
+## Isla Privada — Pozo y planos
+
+Franer propone el pozo con bayas raras. La probabilidad del 50 % diario y la lista de 14 bayas son una elección inicial y se pueden ajustar. También aprueba los planos de la isla y de la casa («Está todo genial»). [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)
+
 ## Isla Privada — Fallos, casa y pesca
 
 Franer autoriza corregir los fallos de la isla, mejorar la casa y permitir la pesca. La hierba alta no tiene Pokémon salvajes y al surfear no hay encuentros, porque solo se pidió la pesca. La nueva distribución de la casa se presenta antes de aplicarla. [Informe](ISLA_PRIVADA.md)
