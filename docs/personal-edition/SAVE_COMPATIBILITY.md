@@ -1,3 +1,7 @@
+## Continuidad entre regiones
+
+El guardado v16/AMND no cambia. La recomendación de Oak usa la marca `0xDE3`, que estaba libre y vale cero en las partidas anteriores. Una partida que ya había entrado en Johto conserva el acceso sin ella. La hora que se ve avanza seis horas al actualizar, y el tiempo jugado no se toca. [Informe](CONTINUIDAD.md)
+
 ## Isla Privada — Plantas de la parcela
 
 El guardado v16/AMND no cambia. Cada bancal conserva sus plantas en el mismo orden. Si una partida se guardó donde ahora hay un árbol o un bancal, al continuar empieza junto a la puerta. [Informe](ISLA_PRIVADA.md#parcela-ampliada)

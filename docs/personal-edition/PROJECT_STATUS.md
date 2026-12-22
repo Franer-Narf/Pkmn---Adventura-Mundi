@@ -1,3 +1,7 @@
+## Continuidad entre regiones
+
+Los once puntos aprobados por Franer el 22 de diciembre de 2026 están en el juego. Falta su prueba en partida. Los encuentros con el rival se trabajan aparte. [Informe](CONTINUIDAD.md)
+
 ## Isla Privada — Parcela ampliada
 
 La casa, la ruta, la montaña y la parcela aprobadas por Franer están en el juego. [Informe](ISLA_PRIVADA.md#parcela-ampliada)

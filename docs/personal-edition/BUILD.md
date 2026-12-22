@@ -1,3 +1,7 @@
+## Continuidad entre regiones
+
+Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](CONTINUIDAD.md)
+
 ## Isla Privada — Hashes
 
 Los comandos de compilación no cambian. [Hashes y reproducción](ISLA_PRIVADA.md#reproducción)

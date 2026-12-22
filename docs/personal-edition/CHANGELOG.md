@@ -1,3 +1,7 @@
+## Continuidad entre regiones
+
+Kanto va antes que Johto: tras la Liga de Kanto, Oak recomienda a la persona al Prof. Elm y abre el viaje. La pantalla de Historia y Abedul explican las 107 capturas. El teléfono suena como mucho dos veces por día del juego, el día empieza a las 6:00, la ventana de guardar muestra el día de la semana y la versión es la 1.0. Unos 75 diálogos tienen en cuenta que se llega con la Liga de Hoenn ganada. [Informe](CONTINUIDAD.md)
+
 ## Isla Privada — Parcela ampliada
 
 La parcela pasa de 20×16 a 30×24, con un muro de piedra, cuatro árboles dentro y el bosque alrededor. Los bancales conservan sus plantas y el equipo pasea por una pradera mayor. [Informe](ISLA_PRIVADA.md#parcela-ampliada)
