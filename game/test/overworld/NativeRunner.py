@@ -214,6 +214,7 @@ def read_inventory():
         raise ValueError('canonical names and suite/fixture combinations must be unique')
     helpers = {'lib.lua', 'mgba_shim.lua', 'symbols.lua', 'frontier_facility.lua', 'frontier_rentals.lua', 'pike_challenge.lua',
                'bank_pc_lib.lua', 'follower_interaction_lib.lua', 'phase6_residential.lua', 'resource_peaks.lua',
+               'english_view.lua',
                'secret_base_test_lib.lua'}
     discovered = {'lua/' + p.name for p in (HERE / 'lua').glob('*.lua') if p.name not in helpers}
     if set(suites) != discovered:

@@ -121,6 +121,13 @@ memory = {
   readbyterange = function(a, n) return core:readRange(a, n) end,
 }
 
+-- PW_TEXT_MAP: los recorridos leen en inglés los mensajes de la ROM española (english_view.lua).
+if os.getenv("PW_TEXT_MAP") then
+  local translated = dofile(here .. "english_view.lua")(core, package.loaded.symbols, os.getenv("PW_TEXT_MAP"))
+  local plain = memory.read_u8
+  memory.read_u8 = function(a) return translated(a) or plain(a) end
+end
+
 -- ---- joypad ----------------------------------------------------------------------------------
 -- BizHawk's joypad.set applies to the frame about to be emulated and clears when passed {}.
 -- mGBA's setKeys is level-triggered and persists, which matches once every call rebuilds the
