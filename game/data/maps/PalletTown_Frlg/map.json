@@ -85,6 +85,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SpecialPokemon_EventScript_ClassicCapTrainer",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_PALLET_COMPANION",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_B",
+      "x": 11,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_EventScript_Companion",
+      "flag": "FLAG_HIDE_COMPANION"
+    },
+    {
+      "local_id": "LOCALID_PALLET_COMPANION_FRIEND",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_C",
+      "x": 12,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PalletTown_EventScript_Companion",
+      "flag": "FLAG_HIDE_COMPANION_FRIEND"
     }
   ],
   "warp_events": [

@@ -1162,3 +1162,13 @@ src/data/trainers.party::TRAINER_MARC_JT	MARC	MARC
 src/data/trainers.party::TRAINER_HUGH_JT	HUGH	HUGH
 src/data/trainers.party::TRAINER_HALLE_JT	HALLE	HALLE
 src/data/trainers.party::TRAINER_KIYO_JT	KIYO	KIYO
+src/data/trainers.party::TRAINER_COMPANION_MAY_TREECKO	MAY	AURA
+src/data/trainers.party::TRAINER_COMPANION_MAY_TORCHIC	MAY	AURA
+src/data/trainers.party::TRAINER_COMPANION_MAY_MUDKIP	MAY	AURA
+src/data/trainers.party::TRAINER_COMPANION_BRENDAN_TREECKO	BRENDAN	BRUNO
+src/data/trainers.party::TRAINER_COMPANION_BRENDAN_TORCHIC	BRENDAN	BRUNO
+src/data/trainers.party::TRAINER_COMPANION_BRENDAN_MUDKIP	BRENDAN	BRUNO
+src/data/trainers.party::TRAINER_COMPANION_LEAF	LEAF	HOJA
+src/data/trainers.party::TRAINER_COMPANION_LYRA	LYRA	LIRA
+src/data/trainers.party::TRAINER_COMPANION_RED	RED	ROJO
+src/data/trainers.party::TRAINER_COMPANION_ETHAN	ETHAN	ECO

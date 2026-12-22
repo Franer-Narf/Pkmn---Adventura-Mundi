@@ -62,14 +62,14 @@
 #define FLAG_HABITAT_SURVEY_GREAT_BALL 0x2C // Great Ball for the first finished habitat survey was received. Was FLAG_UNUSED_0x02C.
 #define FLAG_HABITAT_SURVEY_PRETTY_FLOWERS 0x2D // Pretty Flowers for all three habitat surveys were received. Was FLAG_UNUSED_0x02D.
 #define FLAG_MAUVILLE_HARBOR_MAIL_DELIVERED 0x2E // The Mauville trade house took the HARBOR MAIL and shows it on the table. Was FLAG_UNUSED_0x02E.
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
+#define FLAG_HIDE_COMPANION            0x2F // Rebuilt on every map load
+#define FLAG_HIDE_COMPANION_FRIEND     0x30 // Rebuilt on every map load
+#define FLAG_COMPANION_MET_KANTO       0x31
+#define FLAG_COMPANION_KANTO_DONE      0x32 // Their welcome gift is in the Bag
+#define FLAG_COMPANION_MET_JOHTO       0x33
+#define FLAG_COMPANION_JOHTO_GIFT      0x34 // Their welcome gift is in the Bag
+#define FLAG_COMPANION_JOHTO_DONE      0x35 // The Twin Bracelet is in the Bag
+#define FLAG_COMPANION_GIFT_WAITING    0x36 // The last gift did not fit in the Bag
 #define FLAG_UNUSED_0x037    0x37 // Unused Flag
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag

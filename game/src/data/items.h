@@ -14365,6 +14365,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AbilityCapsule,
     },
 
+    [ITEM_TWIN_BRACELET] =
+    {
+        .name = ITEM_NAME("Twin Bracelet"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "One of two matching\n"
+            "bracelets. Give it to\n"
+            "someone special."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_TwinBracelet,
+        .iconPalette = gItemIconPalette_TwinBracelet,
+    },
+
     [ITEM_GS_BALL] =
     {
         .name = ITEM_NAME("GS Ball"),

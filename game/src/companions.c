@@ -1,0 +1,533 @@
+#include "global.h"
+#include "companions.h"
+#include "event_data.h"
+#include "item.h"
+#include "overworld.h"
+#include "play_time.h"
+#include "pokemon.h"
+#include "private_island.h"
+#include "random.h"
+#include "script.h"
+#include "string_util.h"
+#include "constants/companions.h"
+#include "constants/event_objects.h"
+#include "constants/flags.h"
+#include "constants/items.h"
+#include "constants/maps.h"
+#include "constants/vars.h"
+
+// The young assistants of Birch, Oak and Elm. Each save meets the three of the other gender: they
+// turn up now and then in quiet places, and the player can give one of them the Twin Bracelet.
+
+#define ENCOUNTER_MIN_DAYS 2
+#define ENCOUNTER_MAX_DAYS 7
+#define PARTNER_SHARE 3         // The partner takes PARTNER_SHARE - 1 of every PARTNER_SHARE encounters,
+#define ISLAND_VISIT_SHARE 3    // and spends ISLAND_VISIT_SHARE - 1 of every ISLAND_VISIT_SHARE days on the island.
+#define SPECIAL_TALKS 5
+#define SPECIAL_TALKS_FOR_SUNSET 3
+#define TOGETHER_TALKS 5
+#define FRIEND_TALKS 4
+#define TOGETHER_GOODBYES 3
+#define ISLAND_GREETINGS 3
+
+#define SEED_ENCOUNTER 0x436F6D70
+#define SEED_ISLAND    0x49736C61
+
+enum CompanionId
+{
+    COMPANION_NONE,
+    COMPANION_HOENN,
+    COMPANION_KANTO,
+    COMPANION_JOHTO,
+    COMPANIONS_COUNT,
+};
+
+struct CompanionState // VAR_COMPANION_STATE
+{
+    u16 partner:2;       // enum CompanionId, whoever has the bracelet
+    u16 companion:2;     // enum CompanionId of the last encounter
+    u16 place:4;         // 1 + index in sPlaces of the last encounter
+    u16 specialTalks:3;
+    u16 togetherTalk:3;
+    u16 together:1;
+    u16 unused:1;
+} __attribute__((packed, aligned(2)));
+
+struct CompanionTalks // VAR_COMPANION_TALKS
+{
+    u16 friendTalks:6;   // 2 bits for each companion
+    u16 congratulated:3; // 1 bit for each companion
+    u16 goodbye:2;
+    u16 gift:3;          // Index in sGifts of the last gift
+    u16 unused:2;
+} __attribute__((packed, aligned(2)));
+
+STATIC_ASSERT(sizeof(struct CompanionState) == sizeof(u16), CompanionStateFitsInOneVar);
+STATIC_ASSERT(sizeof(struct CompanionTalks) == sizeof(u16), CompanionTalksFitInOneVar);
+
+struct Encounter
+{
+    enum CompanionId companion;
+    u8 activity;
+    u8 gift;
+    u8 greeting;
+    u8 nextInDays;
+};
+
+extern const u8 *const gCompanionTexts[2 * (COMPANIONS_COUNT - 1)][COMPANION_TEXTS_COUNT];
+extern const u8 *const gCompanionNames[2 * (COMPANIONS_COUNT - 1)];
+
+// In the order of COMPANION_TEXT_GREET_*.
+static const u16 sPlaces[] =
+{
+    MAP_ROUTE104, MAP_VERDANTURF_TOWN, MAP_DEWFORD_TOWN, MAP_MOSSDEEP_CITY,
+    MAP_ROUTE1, MAP_ROUTE25, MAP_CINNABAR_ISLAND, MAP_ONE_ISLAND_TREASURE_BEACH,
+    MAP_ROUTE30, MAP_NATIONAL_PARK_NORMAL, MAP_AZALEA_TOWN, MAP_ROUTE39,
+};
+STATIC_ASSERT(COMPANION_TEXT_GREET_ROUTE104 == 0 && COMPANION_TEXT_GREET_ISLAND1 == ARRAY_COUNT(sPlaces), OneGreetingPerPlace);
+
+// In the order of gCompanionTexts: companions of a male player and then of a female player.
+static const u16 sGraphics[] =
+{
+    OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL,
+    OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL, OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL,
+};
+
+static const u8 sBattles[] =
+{
+    COMPANION_BATTLE_MAY, COMPANION_BATTLE_LEAF, COMPANION_BATTLE_LYRA,
+    COMPANION_BATTLE_BRENDAN, COMPANION_BATTLE_RED, COMPANION_BATTLE_ETHAN,
+};
+
+static const struct
+{
+    u16 item;
+    u16 quantity;
+} sGifts[] =
+{
+    {ITEM_ULTRA_BALL, 5}, {ITEM_DUSK_BALL, 5}, {ITEM_HEART_SCALE, 1},
+    {ITEM_PP_UP, 1}, {ITEM_RARE_CANDY, 1}, {ITEM_STAR_PIECE, 1},
+};
+
+static const struct
+{
+    u8 x;
+    u8 y;
+    u8 elevation;
+} sIslandSpots[] =
+{
+    {47, 63, 3}, // By the pier. The sunset is always here.
+    {55, 47, 3}, // By the lake.
+    {46, 35, 4}, // In front of the house.
+};
+
+static EWRAM_DATA bool8 sSunset = FALSE;
+static EWRAM_DATA u8 sActivity = 0;
+static EWRAM_DATA u8 sGreeting = 0;
+
+static struct CompanionState *GetState(void)
+{
+    return (struct CompanionState *)GetVarPointer(VAR_COMPANION_STATE);
+}
+
+static struct CompanionTalks *GetTalks(void)
+{
+    return (struct CompanionTalks *)GetVarPointer(VAR_COMPANION_TALKS);
+}
+
+static u16 GetToday(void)
+{
+    return AdventuraTime_GetDay() + 1; // 0 means never
+}
+
+static u32 GetCharacter(enum CompanionId companion)
+{
+    u32 character = companion - COMPANION_HOENN;
+
+    return gSaveBlock2Ptr->playerGender == MALE ? character : character + COMPANIONS_COUNT - 1;
+}
+
+static bool32 HasMet(enum CompanionId companion)
+{
+    switch (companion)
+    {
+    case COMPANION_HOENN: return TRUE;
+    case COMPANION_KANTO: return FlagGet(FLAG_COMPANION_MET_KANTO);
+    case COMPANION_JOHTO: return FlagGet(FLAG_COMPANION_MET_JOHTO);
+    default:              return FALSE;
+    }
+}
+
+static bool32 IsSunsetReady(void)
+{
+    const struct CompanionState *state = GetState();
+
+    return state->partner != COMPANION_NONE && !state->together
+        && state->specialTalks >= SPECIAL_TALKS_FOR_SUNSET && FlagGet(FLAG_JOHTO_CHAMPION);
+}
+
+static u32 GetCurrentMap(void)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+}
+
+// 1 + index in sPlaces, or 0.
+static u32 GetCurrentPlace(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sPlaces); i++)
+    {
+        if (sPlaces[i] == GetCurrentMap())
+            return i + 1;
+    }
+    return 0;
+}
+
+static u32 GetTrainerSeed(void)
+{
+    const u8 *id = gSaveBlock2Ptr->playerTrainerId;
+
+    return id[0] | (id[1] << 8) | (id[2] << 16) | (id[3] << 24);
+}
+
+// The save and the day decide everything, so loading again cannot change an encounter.
+static struct Encounter RollEncounter(void)
+{
+    struct Encounter encounter = {0};
+    const struct CompanionState *state = GetState();
+    rng_value_t rng = LocalRandomSeed((GetTrainerSeed() ^ SEED_ENCOUNTER) + VarGet(VAR_COMPANION_NEXT_DAY));
+    enum CompanionId others[COMPANIONS_COUNT];
+    u32 count = 0;
+    bool32 partnerTurn = LocalRandom(&rng) % PARTNER_SHARE != 0;
+    u32 pick = LocalRandom(&rng);
+
+    encounter.activity = LocalRandom(&rng) % COMPANION_ACTIVITY_COUNT;
+    encounter.gift = LocalRandom(&rng) % ARRAY_COUNT(sGifts);
+    encounter.nextInDays = ENCOUNTER_MIN_DAYS + LocalRandom(&rng) % (ENCOUNTER_MAX_DAYS - ENCOUNTER_MIN_DAYS + 1);
+
+    for (enum CompanionId i = COMPANION_HOENN; i < COMPANIONS_COUNT; i++)
+    {
+        if (i != state->partner && HasMet(i))
+            others[count++] = i;
+    }
+    if (state->partner != COMPANION_NONE && (partnerTurn || count == 0 || IsSunsetReady()))
+        encounter.companion = state->partner;
+    else
+        encounter.companion = others[pick % count]; // The Hoenn companion or the partner is always there.
+    return encounter;
+}
+
+static struct Encounter RollIslandVisit(bool32 *visits)
+{
+    struct Encounter encounter = {0};
+    rng_value_t rng = LocalRandomSeed((GetTrainerSeed() ^ SEED_ISLAND) + GetToday());
+
+    *visits = LocalRandom(&rng) % ISLAND_VISIT_SHARE != 0;
+    encounter.companion = GetState()->partner;
+    encounter.activity = LocalRandom(&rng) % COMPANION_ACTIVITY_COUNT;
+    encounter.gift = LocalRandom(&rng) % ARRAY_COUNT(sGifts);
+    encounter.greeting = LocalRandom(&rng) % ISLAND_GREETINGS;
+    return encounter;
+}
+
+static void ScheduleNextEncounter(u32 days)
+{
+    VarSet(VAR_COMPANION_NEXT_DAY, GetToday() + days);
+}
+
+static void Show(enum CompanionId companion)
+{
+    VarSet(VAR_OBJ_GFX_ID_B, sGraphics[GetCharacter(companion)]);
+    FlagClear(FLAG_HIDE_COMPANION);
+}
+
+static void PlaceOnIsland(u32 spot)
+{
+    struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[LOCALID_PRIVATE_ISLAND_COMPANION - 1];
+
+    template->x = sIslandSpots[spot].x;
+    template->y = sIslandSpots[spot].y;
+    template->elevation = sIslandSpots[spot].elevation;
+}
+
+static void OnIslandLoad(void)
+{
+    const struct CompanionState *state = GetState();
+    struct Encounter visit;
+    bool32 visits;
+
+    if (IsSunsetReady())
+    {
+        PlaceOnIsland(0);
+        Show(state->partner);
+        return;
+    }
+    if (!state->together)
+        return;
+
+    visit = RollIslandVisit(&visits);
+    if (!visits)
+        return;
+    PlaceOnIsland(visit.greeting % ARRAY_COUNT(sIslandSpots));
+    Show(visit.companion);
+}
+
+// Runs in every map load, before the map's own transition script and the first objects.
+void Companions_OnMapLoad(void)
+{
+    const struct CompanionState *state = GetState();
+    u32 place = GetCurrentPlace();
+
+    sSunset = FALSE;
+    FlagSet(FLAG_HIDE_COMPANION);
+    FlagSet(FLAG_HIDE_COMPANION_FRIEND);
+    if (!FlagGet(FLAG_HOENN_CHAMPION))
+        return;
+    if (VarGet(VAR_COMPANION_NEXT_DAY) == 0)
+        ScheduleNextEncounter(ENCOUNTER_MIN_DAYS);
+
+    if (FlagGet(FLAG_COMPANION_GIFT_WAITING) && place != 0 && place == state->place)
+    {
+        Show(state->companion);
+        return;
+    }
+
+    switch (GetCurrentMap())
+    {
+    case MAP_PALLET_TOWN:
+        if (!FlagGet(FLAG_COMPANION_KANTO_DONE))
+        {
+            Show(COMPANION_KANTO);
+            VarSet(VAR_OBJ_GFX_ID_C, sGraphics[GetCharacter(COMPANION_HOENN)]);
+            FlagClear(FLAG_HIDE_COMPANION_FRIEND);
+        }
+        return;
+    case MAP_NEW_BARK_TOWN:
+        if (!FlagGet(FLAG_COMPANION_JOHTO_DONE) && FlagGet(FLAG_KANTO_CHAMPION))
+            Show(COMPANION_JOHTO);
+        return;
+    case MAP_LITTLEROOT_TOWN:
+        if (IsSunsetReady())
+            Show(state->partner);
+        return;
+    case MAP_PRIVATE_ISLAND_EXTERIOR:
+        OnIslandLoad();
+        return;
+    }
+
+    if (place != 0 && place != state->place && GetToday() >= VarGet(VAR_COMPANION_NEXT_DAY))
+        Show(RollEncounter().companion);
+}
+
+bool32 Companions_IsSunset(void)
+{
+    return sSunset;
+}
+
+static void BufferPartnerName(enum CompanionId companion)
+{
+    if (companion != COMPANION_NONE)
+        StringCopy(gStringVar1, gCompanionNames[GetCharacter(companion)]);
+}
+
+static void BeginEncounter(const struct Encounter *encounter)
+{
+    GetState()->companion = encounter->companion;
+    GetTalks()->gift = encounter->gift;
+    FlagClear(FLAG_COMPANION_GIFT_WAITING);
+    sActivity = encounter->activity;
+    sGreeting = encounter->greeting;
+}
+
+void Companion_ScrStart(struct ScriptContext *ctx)
+{
+    struct CompanionState *state = GetState();
+    u32 map = GetCurrentMap();
+    struct Encounter encounter;
+
+    gSpecialVar_Result = COMPANION_TALK_AGAIN;
+    if (map == MAP_LITTLEROOT_TOWN || map == MAP_PRIVATE_ISLAND_EXTERIOR)
+    {
+        state->companion = state->partner;
+        if (IsSunsetReady())
+        {
+            gSpecialVar_Result = COMPANION_TALK_SUNSET;
+            return;
+        }
+    }
+    if (FlagGet(FLAG_COMPANION_GIFT_WAITING))
+    {
+        gSpecialVar_Result = COMPANION_TALK_GIFT;
+        return;
+    }
+
+    if (map == MAP_PRIVATE_ISLAND_EXTERIOR)
+    {
+        bool32 visits;
+
+        if (!state->together || VarGet(VAR_COMPANION_ISLAND_DAY) == GetToday())
+            return;
+        encounter = RollIslandVisit(&visits);
+        BeginEncounter(&encounter);
+        VarSet(VAR_COMPANION_ISLAND_DAY, GetToday());
+        gSpecialVar_Result = COMPANION_TALK_MEETING;
+        return;
+    }
+
+    if (GetCurrentPlace() == 0 || GetToday() < VarGet(VAR_COMPANION_NEXT_DAY))
+        return;
+    encounter = RollEncounter();
+    BeginEncounter(&encounter);
+    state->place = GetCurrentPlace();
+    ScheduleNextEncounter(encounter.nextInDays);
+    gSpecialVar_Result = COMPANION_TALK_MEETING;
+}
+
+static u32 PickGreeting(void)
+{
+    if (GetCurrentMap() == MAP_PRIVATE_ISLAND_EXTERIOR)
+        return COMPANION_TEXT_GREET_ISLAND1 + sGreeting;
+    return COMPANION_TEXT_GREET_ROUTE104 + GetState()->place - 1;
+}
+
+static u32 PickChat(void)
+{
+    struct CompanionState *state = GetState();
+    struct CompanionTalks *talks = GetTalks();
+    u32 index = state->companion - COMPANION_HOENN;
+    u32 talk;
+
+    if (state->companion == state->partner)
+    {
+        if (state->together)
+        {
+            talk = state->togetherTalk;
+            state->togetherTalk = (talk + 1) % TOGETHER_TALKS;
+            return COMPANION_TEXT_TOGETHER1 + talk;
+        }
+        // In order. After the last one, everyday talk until the sunset.
+        if (state->specialTalks < SPECIAL_TALKS)
+            return COMPANION_TEXT_SPECIAL1 + state->specialTalks++;
+    }
+    else if (state->partner != COMPANION_NONE && !(talks->congratulated & (1 << index)))
+    {
+        talks->congratulated |= 1 << index;
+        return COMPANION_TEXT_CONGRATULATIONS;
+    }
+
+    talk = (talks->friendTalks >> (2 * index)) % FRIEND_TALKS;
+    talks->friendTalks = (talks->friendTalks & ~(3 << (2 * index))) | (((talk + 1) % FRIEND_TALKS) << (2 * index));
+    return COMPANION_TEXT_FRIEND1 + talk;
+}
+
+static u32 PickGoodbye(void)
+{
+    const struct CompanionState *state = GetState();
+    struct CompanionTalks *talks = GetTalks();
+    u32 goodbye;
+
+    if (state->companion != state->partner)
+        return COMPANION_TEXT_GOODBYE_FRIEND;
+    if (IsSunsetReady())
+        return COMPANION_TEXT_GOODBYE_INVITE;
+    if (!state->together)
+        return COMPANION_TEXT_GOODBYE_SPECIAL;
+    goodbye = talks->goodbye % TOGETHER_GOODBYES;
+    talks->goodbye = (goodbye + 1) % TOGETHER_GOODBYES;
+    return COMPANION_TEXT_GOODBYE_TOGETHER1 + goodbye;
+}
+
+// VAR_0x8004 = COMPANION_LINE_* or COMPANION_LINES_COUNT + COMPANION_TEXT_*. Leaves the line ready for
+// callstd and VAR_RESULT = whether this companion has it.
+void Companion_ScrGetText(struct ScriptContext *ctx)
+{
+    const struct CompanionState *state = GetState();
+    const u8 *text;
+    u32 id;
+
+    switch (gSpecialVar_0x8004)
+    {
+    case COMPANION_LINE_GREETING:
+        id = PickGreeting();
+        break;
+    case COMPANION_LINE_CHAT:
+        id = PickChat();
+        break;
+    case COMPANION_LINE_GOODBYE:
+        id = PickGoodbye();
+        break;
+    case COMPANION_LINE_SUNSET:
+        id = GetCurrentMap() == MAP_PRIVATE_ISLAND_EXTERIOR ? COMPANION_TEXT_SUNSET_ISLAND : COMPANION_TEXT_SUNSET_TOWN;
+        break;
+    default:
+        id = gSpecialVar_0x8004 - COMPANION_LINES_COUNT;
+        break;
+    }
+
+    text = gCompanionTexts[GetCharacter(state->companion)][id];
+    BufferPartnerName(state->partner);
+    ctx->data[0] = (u32)text;
+    gSpecialVar_Result = text != NULL;
+}
+
+// VAR_RESULT = whether the bracelet can be offered now. STR_VAR_1 = the name of who is here.
+void Companion_ScrCanGiveBracelet(struct ScriptContext *ctx)
+{
+    const struct CompanionState *state = GetState();
+
+    gSpecialVar_Result = state->partner == COMPANION_NONE && CheckBagHasItem(ITEM_TWIN_BRACELET, 1);
+    if (gSpecialVar_Result)
+        BufferPartnerName(state->companion);
+}
+
+void Companion_ScrGiveBracelet(struct ScriptContext *ctx)
+{
+    struct CompanionState *state = GetState();
+
+    if (RemoveBagItem(ITEM_TWIN_BRACELET, 1))
+        state->partner = state->companion;
+}
+
+void Companion_ScrGetActivity(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = sActivity;
+}
+
+// VAR_0x8005 and VAR_0x8006 = the gift.
+void Companion_ScrGetGift(struct ScriptContext *ctx)
+{
+    u32 gift = GetTalks()->gift % ARRAY_COUNT(sGifts);
+
+    gSpecialVar_0x8005 = sGifts[gift].item;
+    gSpecialVar_0x8006 = sGifts[gift].quantity;
+}
+
+void Companion_ScrGetBattle(struct ScriptContext *ctx)
+{
+    u32 battle = sBattles[GetCharacter(GetState()->companion)];
+
+    if (battle == COMPANION_BATTLE_MAY || battle == COMPANION_BATTLE_BRENDAN)
+        battle += VarGet(VAR_STARTER_MON) % 3;
+    gSpecialVar_Result = battle;
+}
+
+static void SetSunset(bool32 sunset)
+{
+    sSunset = sunset;
+    gTimeUpdateCounter = 0; // Apply the new light now, while the screen is black.
+}
+
+void Companion_ScrStartSunset(struct ScriptContext *ctx)
+{
+    SetSunset(TRUE);
+}
+
+void Companion_ScrEndSunset(struct ScriptContext *ctx)
+{
+    SetSunset(FALSE);
+}
+
+void Companion_ScrBecomeCouple(struct ScriptContext *ctx)
+{
+    GetState()->together = TRUE;
+    VarSet(VAR_COMPANION_ISLAND_DAY, GetToday()); // They have already spent today together.
+}

@@ -1221,9 +1221,20 @@
 // trainerbattle_no_intro (no flag check) while Route 132 uses trainerbattle_single (which
 // checks), so beating the Karate King silently pre-defeated the Route 132 trainer.
 #define TRAINER_KIYO_JT                           1795   // MtMortar_B1F
-#define JOHTO_EXT_TRAINERS_COUNT           69
+// The assistants of the three professors (src/companions.c). The Hoenn ones follow the player's starter.
+#define TRAINER_COMPANION_MAY_TREECKO             1796
+#define TRAINER_COMPANION_MAY_TORCHIC             1797
+#define TRAINER_COMPANION_MAY_MUDKIP              1798
+#define TRAINER_COMPANION_BRENDAN_TREECKO         1799
+#define TRAINER_COMPANION_BRENDAN_TORCHIC         1800
+#define TRAINER_COMPANION_BRENDAN_MUDKIP          1801
+#define TRAINER_COMPANION_LEAF                    1802
+#define TRAINER_COMPANION_LYRA                    1803
+#define TRAINER_COMPANION_RED                     1804
+#define TRAINER_COMPANION_ETHAN                   1805
+#define JOHTO_EXT_TRAINERS_COUNT           79
 
-#define TRAINERS_COUNT_EMERALD     (JOHTO_EXT_TRAINER_ID_OFFSET + JOHTO_EXT_TRAINERS_COUNT) // 1796
+#define TRAINERS_COUNT_EMERALD     (JOHTO_EXT_TRAINER_ID_OFFSET + JOHTO_EXT_TRAINERS_COUNT) // 1806
 #define MAX_TRAINERS_COUNT_EMERALD TRAINERS_COUNT_EMERALD
 
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD

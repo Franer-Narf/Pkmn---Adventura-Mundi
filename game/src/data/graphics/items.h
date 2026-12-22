@@ -1365,6 +1365,9 @@ const u16 gItemIconPalette_QuickClaw[] = INCGFX_U16("graphics/items/icon_palette
 const u32 gItemIcon_SootheBell[] = INCGFX_U32("graphics/items/icons/soothe_bell.png", ".4bpp.smol");
 const u16 gItemIconPalette_SootheBell[] = INCGFX_U16("graphics/items/icon_palettes/soothe_bell.pal", ".gbapal");
 
+const u32 gItemIcon_TwinBracelet[] = INCGFX_U32("graphics/items/icons/twin_bracelet.png", ".4bpp.smol");
+const u16 gItemIconPalette_TwinBracelet[] = INCGFX_U16("graphics/items/icon_palettes/twin_bracelet.pal", ".gbapal");
+
 const u16 gItemIconPalette_MentalHerb[] = INCGFX_U16("graphics/items/icon_palettes/mental_herb.pal", ".gbapal");
 
 const u32 gItemIcon_KingsRock[] = INCGFX_U32("graphics/items/icons/kings_rock.png", ".4bpp.smol");

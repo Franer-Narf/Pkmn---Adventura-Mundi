@@ -7,6 +7,7 @@ PalletTown_Frlg_MapScripts::
 
 PalletTown_OnTransition::
 	region_arrival_hook
+	call_if_unset FLAG_HIDE_COMPANION_FRIEND, Companion_EventScript_WaitForPlayer
 	setworldmapflag FLAG_WORLD_MAP_PALLET_TOWN
 	call_if_set FLAG_PALLET_LADY_NOT_BLOCKING_SIGN, PalletTown_EventScript_TryReadySignLady
 	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_SIGN_LADY, 0, PalletTown_EventScript_SetSignLadyPos
@@ -38,6 +39,7 @@ PalletTown_EventScript_MoveSignLadyToRouteEntrance::
 PalletTown_OnFrame::
 	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_OAK, 2, PalletTown_EventScript_OakRatingScene
 	map_script_2 VAR_REGION_ARRIVAL, 1, PalletTown_EventScript_KantoArrival
+	map_script_2 VAR_TEMP_A, 1, PalletTown_EventScript_ArriveWithCompanions
 	.2byte 0
 
 @ First Kanto visit: brief arrival narration for the Hoenn traveler. Oak's lab

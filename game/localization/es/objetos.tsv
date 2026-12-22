@@ -1868,6 +1868,8 @@ src/data/items.h::gItemsInfo[ITEM_SKY_CHARM].name	Sky Charm	Amuleto Celeste
 src/data/items.h::gItemsInfo[ITEM_SKY_CHARM].description	A keepsake from\nWORLD TRANSIT.	Un recuerdo de\nTránsito Mundial.
 src/data/items.h::gItemsInfo[ITEM_HUB_RETURN].name	Hub Pass	Pase del Hub
 src/data/items.h::gItemsInfo[ITEM_HUB_RETURN].description	A one-way warp\nback to the WORLD\nTRANSIT hub.	Viaje de ida al\ncentro de Tránsito\nMundial.
+src/data/items.h::gItemsInfo[ITEM_TWIN_BRACELET].name	Twin Bracelet	Pulsera Gemela
+src/data/items.h::gItemsInfo[ITEM_TWIN_BRACELET].description	One of two matching\nbracelets. Give it to\nsomeone special.	Una de dos iguales.\nDásela a alguien\nespecial para ti.
 src/data/items.h::gItemsInfo[ITEM_EV_IV_CHANGER].name	EV/IV Changer	Ajustador EV/IV
 src/data/items.h::gItemsInfo[ITEM_EV_IV_CHANGER].description	Freely tunes a\nPOKéMON's EVs and\nIVs up or down.	Ajusta a tu gusto\nlos EV e IV de un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_GS_BALL].description	A peculiar BALL\nmade by KURT. Take\nit to ILEX FOREST.	Extraña Ball hecha\npor César. Llévala\nal Encinar.

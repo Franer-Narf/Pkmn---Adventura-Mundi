@@ -41,7 +41,7 @@
 //
 // Keep bank offsets stable within a save format. load_save.c checks their layout.
 //
-// 256 flags reserved; used = TRAINERS_COUNT - JOHTO_EXT_TRAINER_ID_OFFSET (69 today)
+// 256 flags reserved; used = TRAINERS_COUNT - JOHTO_EXT_TRAINER_ID_OFFSET (79 today)
 // -> plenty of headroom (bound enforced by the STATIC_ASSERT in battle_setup.c; recompute
 // from that formula rather than trusting this figure).
 #define FLAG_JOHTO_TRAINER_BASE      0x6680 // directly above the Kanto trainer bank
