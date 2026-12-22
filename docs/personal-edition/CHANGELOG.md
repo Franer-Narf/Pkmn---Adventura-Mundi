@@ -1,3 +1,7 @@
+## Niveles más justos de los entrenadores
+
+Los entrenadores normales van del 85 al 110 % del nivel de referencia, y la mayoría queda cerca del jugador. El nivel de referencia es la media de los dos Pokémon más fuertes. El Pokémon estrella de los líderes baja al 105–110 %. Un solo Pokémon muy fuerte ya no hace que los líderes, el Alto Mando y los Campeones salgan con niveles bajos. [Informe](NIVEL_ENTRENADORES.md)
+
 ## Repaso de pantallas en español
 
 La ROM española escribe bien los plurales de los objetos, el cartel de habilidad ya no lleva la posesiva inglesa y 30 megapiedras tienen su nombre oficial. Se arreglan rótulos cortados o montados en el PC, el banco, el autoguardado, la mochila y la consola del chalet. Las cifras de los premios usan el formato español y el rótulo de las fichas ya no se emborrona en Ciudad Azulona. [Informe](REVISION_ESPANOL.md)
