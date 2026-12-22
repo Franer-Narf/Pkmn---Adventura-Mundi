@@ -1,3 +1,7 @@
+## 10.7 — Lista de recorridos y máximos de memoria
+
+`test/overworld/cases.tsv` tiene 402 recorridos obligatorios y 43 manuales. Los manuales prueban funciones retiradas o necesitan partidas que no están en el repositorio. Con `PW_RESOURCES=1`, cada recorrido anota sus máximos de memoria, sprites, paletas y tareas. [Resultados](PHASE10_7.md)
+
 ## 10.1 — Controles de la localización
 
 `inventory.py --verify-rom` comprueba que la ROM no contiene textos ajenos al inventario y `check.py --require 10.x` exige que cada subtarea de traducción quede sin pendientes. Los diálogos se miden con `ValidateTextWidth.py`. [Alcance y límites](PHASE10_1.md)

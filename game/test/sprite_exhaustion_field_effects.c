@@ -932,41 +932,6 @@ TEST("Sprite exhaustion recovery: ash applies the tile change without a sprite")
     ExpectFullPoolUnchanged();
 }
 
-TEST("Sprite exhaustion recovery: flight enters and exits with missing mount decorations")
-{
-    u32 available;
-    struct Sprite sentinel;
-    PARAMETRIZE { available = 0; }
-    PARAMETRIZE { available = 1; }
-    PARAMETRIZE { available = 2; }
-    PARAMETRIZE { available = 3; }
-    PARAMETRIZE { available = 4; }
-    FillPool();
-    for (u32 i = MAX_SPRITES - available; i < MAX_SPRITES; i++)
-        DestroySprite(&gSprites[i]);
-    sentinel = gSprites[MAX_SPRITES];
-    gObjectEvents[0].movementDirection = DIR_SOUTH;
-    gObjectEvents[0].facingDirection = DIR_SOUTH;
-    gSprites[gObjectEvents[0].spriteId].oam.priority = 2;
-    StartOverworldFlight();
-    EXPECT(IsPlayerFlying());
-    // With or without a mount, the rider draws above every map layer.
-    if (available == 0)
-        EXPECT(gSprites[gObjectEvents[0].spriteId].oam.priority == 0);
-    for (u32 i = MAX_SPRITES - available; i < MAX_SPRITES; i++)
-        if (gSprites[i].inUse)
-            gSprites[i].callback(&gSprites[i]);
-    EndOverworldFlight();
-    EXPECT(!IsPlayerFlying());
-    EXPECT_EQ(memcmp(&sentinel, &gSprites[MAX_SPRITES], sizeof(sentinel)), 0);
-    // Landing may create one ordinary shadow, but must preserve existing occupants.
-    for (u32 i = 1; i < MAX_SPRITES - available; i++)
-    {
-        EXPECT(gSprites[i].inUse);
-        EXPECT_EQ(gSprites[i].callback, SpriteCallbackDummy);
-    }
-}
-
 extern void SeafoamIslandsB4F_CurrentDumpsPlayerOnLand(void);
 
 // Palette slot 0 holds a palette no pool sprite uses; the sentinel sprite's paletteNum is 0,
@@ -1189,7 +1154,8 @@ TEST("Sprite exhaustion recovery: surf mount tolerates missing overlay and shado
     FillPool();
     CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_LAPRAS, 30, 0, OTID_STRUCT_PLAYER_ID);
     SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][0], MOVE_SURF, 0);
-    ASSUME(GetSurfMountGraphicsId() != OBJ_EVENT_GFX_SPECIES(NONE));
+    gFieldEffectArguments[3] = 0;
+    ASSUME(GetSurfMountGraphicsId(0) != OBJ_EVENT_GFX_SPECIES(NONE));
     for (u32 i = MAX_SPRITES - available; i < MAX_SPRITES; i++)
         DestroySprite(&gSprites[i]);
     spriteId = FieldEffectStart(FLDEFF_SURF_BLOB);

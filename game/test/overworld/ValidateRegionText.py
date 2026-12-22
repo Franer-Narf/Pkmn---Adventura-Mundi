@@ -27,6 +27,8 @@ HOENN = re.compile(r"\b(HOENN|LITTLEROOT|OLDALE|PETALBURG|RUSTBORO|DEWFORD|SLATE
 LABEL = re.compile(r"^(\w+)::?", re.M)
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 MAX_DEPTH = 8
+# Lines that name Hoenn on purpose: the player reaches Johto as a visiting trainer from there (1.4).
+VISITOR = {"NewBarkTown_Text_MomNewHome", "NewBarkTown_PlayersHouse_1F_Text_VisitorHost"}
 
 
 def sources():
@@ -86,7 +88,7 @@ def main():
             path, start, end = where[name]
             block = text[path][start:end]
             for s in re.findall(r'\.string "([^"]*)"', block):
-                if HOENN.search(s):
+                if HOENN.search(s) and name not in VISITOR:
                     findings.append((m["name"], via, name, os.path.relpath(path, ROOT), s))
             for w in set(WORD.findall(code_only(block))):
                 if w != name and w in where:

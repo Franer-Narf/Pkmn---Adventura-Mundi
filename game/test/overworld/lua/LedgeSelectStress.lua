@@ -167,6 +167,7 @@ local CASES = {
 
 F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.dbg(); F.idle(40); F.sel(2); F.idle(40)
   for _ = 1, 9 do F.press("Down", 2); F.idle(12) end
   F.press("A", 2); F.idle(180); F.bOut(6); F.idle(60)

@@ -22,7 +22,7 @@ local FLAG_REGI_DOORS_OPENED = 0xE4
 local FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED = SYS + 0x50, SYS + 0x52
 local FLAG_DEFEATED_REGIROCK, FLAG_DEFEATED_REGISTEEL = 0x1BB, 0x1BD
 local VAR_REPEL_STEP_COUNT = 0x4021
-local SPECIES_WAILORD, SPECIES_RELICANTH, SPECIES_WOBBUFFET = 321, 369, 202
+local SPECIES_WAILORD, SPECIES_RELICANTH, SPECIES_WOBBUFFET, SPECIES_MAGNEMITE = 321, 369, 202, 81
 local MOVE_ROCK_SMASH, MOVE_FLASH = 249, 148
 local USM_ICO_PARTY = 1
 local B_OUTCOME_RAN = 4
@@ -131,8 +131,10 @@ local function inPartyMenu()
   return c == S.CB2_UpdatePartyMenu or c == S.CB2_InitPartyMenu or c == S.CB2_PartyMenuFromStartMenu
 end
 
--- Start -> PARTY -> slot 0 -> action row `row` -> A. Returns true once the party menu closes.
+-- Start -> PARTY -> slot 0 -> field action `row` -> A. Returns true once the party menu closes.
 local function useFieldMove(row, tag)
+  -- The list names what the species can learn: Relicanth breaks rocks, Magnemite lights caves.
+  writeSpecies(S.gParties, row == 31 and SPECIES_MAGNEMITE or SPECIES_RELICANTH)
   F.press("Start", 2); F.idle(60)
   if not F.selectStartIcon(USM_ICO_PARTY) then F.L("  " .. tag .. ": PARTY icon not found"); F.bOut(4); return false end
   F.press("A", 2)
@@ -141,7 +143,7 @@ local function useFieldMove(row, tag)
   if not opened then F.L("  " .. tag .. ": party menu never opened"); F.bOut(4); return false end
   F.idle(40)
   F.press("A", 2); F.idle(40)
-  for _ = 1, row do F.press("Down", 2); F.idle(12) end
+  if not F.selectPartyAction(row) then F.L("  " .. tag .. ": field action not listed"); F.bOut(4); return false end
   F.shot(tag .. "_actions")
   F.press("A", 2)
   for _ = 1, 300 do
@@ -255,7 +257,7 @@ F.run(function()
     F.check("sealed: tombs opened", flagGet(FLAG_REGI_DOORS_OPENED))
   end
 
-  tomb("regirock", MAP_DESERT_RUINS, 1, nil, FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, FLAG_DEFEATED_REGIROCK)
-  tomb("registeel", MAP_ANCIENT_TOMB, 2, nil, FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED, FLAG_DEFEATED_REGISTEEL)
+  tomb("regirock", MAP_DESERT_RUINS, 32, nil, FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, FLAG_DEFEATED_REGIROCK)
+  tomb("registeel", MAP_ANCIENT_TOMB, 31, nil, FLAG_SYS_REGISTEEL_PUZZLE_COMPLETED, FLAG_DEFEATED_REGISTEEL)
   F.finish()
 end)

@@ -4,10 +4,10 @@ local S = require("symbols")
 local F = require("lib").new(S, "FamilyOptions")
 local rows = {
   {name="Text Speed", row=0, slot=1, values={0,1,2,3}, word=0x14, shift=0, mask=7},
-  {name="Exp Rate", row=8, slot=13, values={1,0,2,3}, word=0x16, shift=0, mask=3},
-  {name="Catch Rate", row=9, slot=14, values={3,0,1,2}, word=0x16, shift=2, mask=3},
-  {name="Encounter Rate", row=10, slot=2, values={1,0,2,3}, word=0x16, shift=6, mask=3},
-  {name="Money Loss", row=11, slot=4, values={1,0,2,3}, word=0x16, shift=8, mask=3},
+  {name="Exp Rate", row=9, slot=13, values={1,0,2,3}, word=0x16, shift=0, mask=3},
+  {name="Catch Rate", row=10, slot=14, values={3,0,1,2}, word=0x16, shift=2, mask=3},
+  {name="Encounter Rate", row=11, slot=2, values={1,0,2,3}, word=0x16, shift=6, mask=3},
+  {name="Money Loss", row=12, slot=4, values={1,0,2,3}, word=0x16, shift=8, mask=3},
 }
 local function tap(key) F.press(key,2);F.idle(12) end
 local function walletAndBag()
@@ -112,6 +112,7 @@ end
 
 F.run(function()
   if not F.boot(100) then F.check("fresh game reaches hub",false);F.finish();return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.check("new game keeps Mid text",saved(rows[1])==1)
   F.check("new Encounter Rate defaults to 1x",saved(rows[4])==0)
   F.check("new Money Loss defaults to 1x",saved(rows[5])==0)

@@ -99,6 +99,7 @@ local function driveSave(hook)
   if not awaitControl(300) then return "nocontrol", 0 end
   F.press("Start", 2); F.idle(60)
   if not F.selectStartIcon(USM_ICO_SAVE) then return "noicon", 0 end
+  F.w8(S.sMenu + 2, 0) -- the cursor of a menu already closed
   local writing = 0
   for i = 1, 3000 do
     local started = F.r32(S.gSaveCounter) ~= c0
@@ -112,7 +113,8 @@ local function driveSave(hook)
       for _ = 1, 6 do F.press("B", 2); F.idle(20) end
       return F.r16(S.gSaveAttemptStatus) == OK and "done" or "failed", writing
     end
-    if i % 20 == 1 then joypad.set({ A = true }) else joypad.set({}) end
+    -- Replacing a refused file asks once more with the cursor on NO: move it to YES before the A.
+    if i % 20 == 1 then joypad.set(F.r8(S.sMenu + 2) == 1 and { Up = true } or { A = true }) else joypad.set({}) end
     emu.frameadvance()
   end
   return "timeout", writing

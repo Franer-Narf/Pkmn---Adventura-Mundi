@@ -129,7 +129,8 @@ F.run(function()
     F.check("warped to the Battle Tower lobby", false); F.finish(); return
   end
   if not F.ensureFree() then F.dismiss(10) end
-  F.check("walked to the multi battle attendant", F.route({ { 12, 8 }, { 14, 8 }, { 14, 6 } }, "multis attendant"), where())
+  F.check("walked to the multi battle attendant", F.route({ { 12, 7 }, { 14, 7 }, { 14, 6 } }, "multis_attendant")
+    or F.route({ { 12, 8 }, { 14, 8 }, { 14, 6 } }, "multis_attendant"), where())
   F.face("Up")
   F.press("A", 2); F.idle(40)
   local took = menu(0, "take_challenge") and menu(0, "level_50")

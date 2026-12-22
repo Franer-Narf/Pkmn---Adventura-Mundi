@@ -1,3 +1,7 @@
+## 10.7 — Estabilización técnica
+
+Se corrigen cuatro fallos que afectaban a las dos ROM y se revisan los 125 recorridos de mGBA pendientes desde 10.2. La validación en el ordenador pasa de 33 a 44 de 44. Faltan las campañas jugadas por Franer (10.8) y el cierre de RF-02, RF-03, RF-04 y RF-19 (10.9). [Informe](PHASE10_7.md)
+
 ## 10.6 — RF-18, revisión del idioma, y RF-02
 
 La ROM española queda revisada entera, con 640 textos corregidos y un teclado que admite Ñ, Ü y tildes. Arceus sigue excluido en las dos ROM. Faltan la estabilización técnica (10.7) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_6.md)

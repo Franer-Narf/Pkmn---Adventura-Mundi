@@ -53,7 +53,7 @@ test/overworld/run-all.sh
 make check TOOLCHAIN=/opt/devkitpro/devkitARM -j8
 make validate
 python3 test/overworld/visual-features/build_fixture.py --repo "$PWD" \
-  --rom pokemonworld.gba --elf pokemonworld.elf --out /tmp/visual-fixture
+  --rom adventuramundi.gba --elf adventuramundi.elf --out /tmp/visual-fixture
 python3 test/overworld/visual-features/run_fixture.py --repo "$PWD" \
   --fixture /tmp/visual-fixture --suite test/overworld/visual-features/capture.lua --out /tmp/visual-captures
 python3 test/overworld/visual-features/run_fixture.py --repo "$PWD" \

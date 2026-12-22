@@ -10,7 +10,7 @@
 -- the guide still gets home.
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/HubIntroTourFollower.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/HubIntroTourFollower.lua adventuramundi.gba
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -71,11 +71,12 @@ end
 -- Menu_MoveCursorNoWrapAround will not bring it back. Drive the cursor in BOTH directions,
 -- verified against sMenu.cursorPos each step, so YES and NO are equally reachable.
 local function menuLiveBothWays()
+  if F.scriptMenu() then return true end
   local c0 = F.mcur()
   F.press("Down", 2); F.idle(10)
   if F.mcur() ~= c0 then return true end
   F.press("Up", 2); F.idle(10)
-  return F.mcur() ~= c0
+  return F.mcur() ~= c0 or F.scriptMenu()
 end
 
 local function answer(row, tag)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Generate test/overworld/lua/symbols.lua from a built pokemonworld.elf.
+# Generate test/overworld/lua/symbols.lua from a built adventuramundi.elf.
 #
 # Every ROM rebuild moves the runtime addresses, which is why the old _pwtest scripts
 # hardcoded per-build values and rotted on the next build. This reads them fresh from the
@@ -7,7 +7,7 @@
 # edits an address again.
 #
 # Usage (see the `symbols` make target):
-#   python3 test/overworld/GenLuaSymbols.py pokemonworld.elf [arm-none-eabi-nm] > test/overworld/lua/symbols.lua
+#   python3 test/overworld/GenLuaSymbols.py adventuramundi.elf [arm-none-eabi-nm] > test/overworld/lua/symbols.lua
 #
 # The generated file is a build artifact (gitignored) — commit the generator, not its output.
 import subprocess, sys, re, os, hashlib, argparse
@@ -29,7 +29,7 @@ WANT = [
     "sPartyMenuInternal", "gFieldEffectArguments", "Task_HandleSelectionMenuInput",
     # UsmOpenCloseStress.lua: the restored Start-menu cursor, and the sprite VRAM and OAM matrix
     # allocators, whose popcounts must return to the field baseline after every close.
-    "sUsmSavedIcon", "sUsmSavedOffset", "sSpriteTileAllocBitmap", "gOamMatrixAllocBitmap",
+    "sUsmSavedIcon", "sUsmSavedOffset", "sSpriteTileAllocBitmap", "__bss_end", "gOamMatrixAllocBitmap",
     # PokedexAreaAfterBattle.lua reads the area page's species and highlight counts.
     "sPokedexAreaScreen",
     # MultiHalfTeamSummary.lua: the summary's mon index, in the interleaved multi order.

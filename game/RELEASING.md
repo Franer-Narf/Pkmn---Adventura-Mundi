@@ -1,4 +1,4 @@
-# Releasing Pokémon World
+# Releasing Pokémon Adventura Mundi
 
 Master is both the development branch and the release branch. Run the release gate deliberately
 against the exact candidate commit. Automatic PR/master checks validate content only. They do

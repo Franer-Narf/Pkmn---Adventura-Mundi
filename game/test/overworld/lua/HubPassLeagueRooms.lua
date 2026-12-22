@@ -91,6 +91,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.check("setup: debug party", debugParty(), "n=" .. count())
   runScript({ 0x44, ITEM_HUB_RETURN & 0xFF, ITEM_HUB_RETURN >> 8, 1, 0, 0x02 })
   F.check("setup: the Hub Pass is in the bag", F.keyItemSlot(ITEM_HUB_RETURN) >= 0)

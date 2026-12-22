@@ -113,7 +113,7 @@ local function competition()
 end
 
 F.run(function()
-  assert(F.boot(), "Fresh game did not boot")
+  assert(F.boot(100), "Fresh game did not boot")
   assert(F.warpTo(0, 2, 6, 0, 1, 8, 0, 0, 0, LOBBY_G, LOBBY_M, "dome"), "Dome warp failed")
   F.idle(60)
   for _, id in ipairs(CHAMPION_FLAGS) do flag(id) end

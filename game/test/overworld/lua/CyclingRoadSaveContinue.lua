@@ -197,8 +197,11 @@ F.run(function()
   joypad.set({ B = true }); F.idle(10)
   F.press("Select", 2); F.idle(90)
   F.shot("hub_pass_prompt")
-  for _ = 1, 30 do
-    F.press("Up", 2); F.idle(6); F.press("A", 2); F.idle(30)
+  -- The question defaults to No and its text length depends on the language: only answer once the
+  -- Yes/No box is really up.
+  for _ = 1, 40 do
+    if F.taskLive(S.Task_CallYesOrNoCallback) then F.press("Up", 2); F.idle(10) end
+    F.press("A", 2); F.idle(30)
     if mapIs(HUB) then break end
   end
   for _ = 1, 400 do if mapIs(HUB) and hasControl() then break end; F.idle(1) end

@@ -1,6 +1,6 @@
 # Features
 
-**Pokémon World** puts Kanto, Johto and Hoenn on one Game Boy Advance cartridge. It is built on
+**Pokémon Adventura Mundi** puts Kanto, Johto and Hoenn on one Game Boy Advance cartridge. It is built on
 [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion) 1.16.4. This page
 lists what is in the game. Sources for ported work are in [CREDITS.md](CREDITS.md), build steps
 are in [INSTALL.md](INSTALL.md), and every Pokémon and item is in [POKEDEX.md](POKEDEX.md).
@@ -294,7 +294,7 @@ after a defeat.
   plus stats, evolution and area pages.
 - **Key-item wheel.** Register up to four key items to SELECT, one per direction.
 - **Pop-ups and message boxes.** Gen 8 style map names and speaker name boxes.
-- **Title screen and main menu** with Pokémon World artwork and a shared panel style across the
+- **Title screen and main menu** with Adventura Mundi artwork and a shared panel style across the
   main menu, Options and the move relearner.
 - **Town lighting.** Windows glow at night in towns and cities, and ponds ripple in the rain.
 

@@ -94,8 +94,12 @@ local function dropKeyItem(id)
   return true
 end
 
+local escapeBattle
+
 local function warpToCoords(grp, map, x, y, tag)
   for _ = 1, 4 do
+    if inBattle() then escapeBattle(tag) end
+    F.w16(F.sb1() + S.SaveBlock1.vars + 0x21 * 2, 250) -- VAR_REPEL_STEP_COUNT: no visible wild steps in
     F.dbg(); F.sel(0); F.sel(1); F.idle(20)
     F.spin(d(grp)); F.spin(d(map))
     F.press("A", 2)
@@ -206,12 +210,15 @@ local function leaveBattle(tag)
   end
 end
 
+escapeBattle = leaveBattle
+
 local labels = {}
 
 local function region(z)
   local tag = z.name
   if not F.check(tag .. ": arrives in the Safari Zone", warpToCoords(z.grp, z.map, z.x, z.y, tag)) then return end
   sb1Flag(FLAG_SYS_SAFARI_MODE, true)
+  F.w16(F.sb1() + S.SaveBlock1.vars + 0x21 * 2, 0)
   F.w8(S.gNumSafariBalls, 30)
   F.w16(S.gSafariZoneStepCounter, 500)
   instantText()

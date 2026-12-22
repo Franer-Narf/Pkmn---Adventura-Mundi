@@ -185,6 +185,7 @@ end
 
 local function setup()
   if not F.boot(HUB[1]) then return false end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   flag(0xDCF, true)
   flag(0x51, true)
   flag(0xA4B, true)
@@ -203,7 +204,7 @@ local function setup()
   setParty({0xA0, 0xA1, 0xA2})
   if not F.route({{16, 4}, {HOENN_ATTENDANT, 4}, {HOENN_ATTENDANT, 3}}, "first_walk") then return false end
   F.face("Up"); F.press("A", 3); F.idle(60)
-  if not (menu(1, "first_team") and menu(1, "first_arrival") and menu(0, "first_confirm")) then return false end
+  if not (menu(1, "first_arrival") and menu(0, "first_confirm")) then return false end
   if not awaitMap(HOENN_STANDARD, "first") then return false end
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do if not seen[id] then hubPass = id end end
   return hubPass ~= nil
@@ -234,8 +235,9 @@ F.run(function()
   F.check("setup reaches Hoenn with a Hub Pass", ok, where())
   if not ok then F.finish(); return end
   F.check("Hub Pass out of Hoenn", tryHubPass("depart") == "hub", where())
+  -- The team is global: no region stores a copy of it, wherever the Hub Pass is used.
   local remembered = bytes(team(HOENN), 52)
-  F.check("Hoenn remembers the team that left", teamCount(HOENN) == 3, "count=" .. teamCount(HOENN))
+  F.check("Hoenn stores no regional team", teamCount(HOENN) == 0, "count=" .. teamCount(HOENN))
   setParty({0xB0, 0xB1})
 
   for _, c in ipairs(refused) do
@@ -279,7 +281,7 @@ F.run(function()
     "count=" .. teamCount(HOENN))
 
   allowed("Lilycove contest lobby", {13, 4}, 0)
-  F.check("the contest lobby is mainland Hoenn and records the carried team",
-    teamCount(HOENN) == 2 and bytes(team(HOENN), 52) ~= remembered, "count=" .. teamCount(HOENN))
+  F.check("the contest lobby stores no regional team either",
+    teamCount(HOENN) == 0 and bytes(team(HOENN), 52) == remembered, "count=" .. teamCount(HOENN))
   F.finish()
 end)

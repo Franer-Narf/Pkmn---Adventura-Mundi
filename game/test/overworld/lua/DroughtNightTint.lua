@@ -8,7 +8,7 @@
 -- State is seeded as SeafloorCavern_Room9 and the Sootopolis legendaries scene leave it:
 -- FLAG_SYS_WEATHER_CTRL, FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, VAR_SOOTOPOLIS_CITY_STATE 2. The map's
 -- own ON_TRANSITION script then picks WEATHER_ABNORMAL, and Task_DoAbnormalWeather flips it to
--- drought after 600 frames. The clock lever is SaveBlock2.localTimeOffset (DayNightTint.lua).
+-- drought after 600 frames. The clock lever is F.setLocalTime (DayNightTint.lua).
 --
 -- Oracle: within one drought phase, palettes sampled at 22:30 and at 14:30 at the same drought
 -- stage (gWeather.colorMapIndex) must differ, night darker. Unfixed they are identical, because
@@ -53,16 +53,9 @@ local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- gLocalTime = sRtc - localTimeOffset, so winding the offset forward winds the clock back.
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
 local function setClock(targetHour, targetMin)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + targetMin)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, targetMin)
   F.w8(S.sHoursOverride, 0)
   F.w16(S.gTimeUpdateCounter, 0)
 end

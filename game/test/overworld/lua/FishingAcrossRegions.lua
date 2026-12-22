@@ -273,7 +273,7 @@ local function settled(tag, spot, gfx)
 end
 
 F.run(function()
-  if not F.boot() then F.check("boot to field", false); F.finish(); return end
+  if not F.boot(100) then F.check("boot to field", false); F.finish(); return end
   F.w8(F.sb2() + 0x14, (F.r8(F.sb2() + 0x14) & ~7) | 3)
   for i = 0, PARTY_SIZE * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
   F.w8(S.gPartiesCount, 0)

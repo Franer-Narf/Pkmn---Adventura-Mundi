@@ -49,7 +49,7 @@ end
 local function checkHorizontalAlignment()
   -- Measure actual visible pixels from hardware tilemaps / OAM, so transparent
   -- source padding or an off-by-one sprite tile cannot pass as centered artwork.
-  local logoLeft, logoRight, worldLeft, worldRight = 240, -1, 240, -1
+  local logoLeft, logoRight = 240, -1
   for y = 0, 159 do
     for x = 0, 239 do
       local entry = F.r16(0x0600F800 + ((y // 8) * 32 + x // 8) * 2)
@@ -58,11 +58,6 @@ local function checkHorizontalAlignment()
       if (entry & 0x800) ~= 0 then ty = 7 - ty end
       if F.r8(0x06000000 + (entry & 1023) * 64 + ty * 8 + tx) ~= 0 then
         logoLeft, logoRight = math.min(logoLeft, x), math.max(logoRight, x)
-        -- Below the Pokemon lettering, the World wordmark has an intentional
-        -- four-pixel optical offset within the centered logo stack.
-        if y >= 64 then
-          worldLeft, worldRight = math.min(worldLeft, x), math.max(worldRight, x)
-        end
       end
     end
   end
@@ -92,7 +87,7 @@ local function checkHorizontalAlignment()
       end
     end
   end
-  F.check("visible stacked logo has equal side margins within one pixel",
+  F.check("visible logo has equal side margins within one pixel",
     logoRight >= logoLeft and math.abs(logoLeft - (239 - logoRight)) <= 1,
     string.format("left=%d right=%d", logoLeft, 239 - logoRight))
   F.check("visible PRESS START is horizontally centered",
@@ -101,9 +96,6 @@ local function checkHorizontalAlignment()
   F.check("logo and PRESS START share the horizontal center within half a pixel",
     logoRight >= logoLeft and promptRight >= promptLeft
       and math.abs(logoLeft + logoRight - promptLeft - promptRight) <= 1)
-  F.check("World wordmark is four pixels right of the Pokemon logo center",
-    worldRight >= worldLeft and worldLeft + worldRight - logoLeft - logoRight == 8,
-    string.format("World=%d..%d logo=%d..%d", worldLeft, worldRight, logoLeft, logoRight))
   F.check("SELECT / New Game badge is absent", hudPieces == 0)
 end
 

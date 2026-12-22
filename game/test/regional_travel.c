@@ -5,6 +5,7 @@
 #include "item.h"
 #include "mail.h"
 #include "overworld.h"
+#include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "regional_travel.h"
@@ -34,6 +35,10 @@ static void ResetTravel(void)
     FlagSet(GetBadgeFlag(REGION_KANTO, 0));
     FlagSet(GetBadgeFlag(REGION_JOHTO, 0));
     FlagSet(GetBadgeFlag(REGION_HOENN, 0));
+    FlagSet(FLAG_HOENN_CHAMPION);
+    for (u32 i = 1; i <= HOENN_DEX_COUNT / 2; i++)
+        GetSetPokedexFlag(HoennToNationalOrder(i), FLAG_SET_CAUGHT);
+    FlagSet(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED);
     SetWarpDestination(MAP_GROUP(MAP_REGION_HUB), MAP_NUM(MAP_REGION_HUB), 0, 16, 4);
 }
 
@@ -49,23 +54,6 @@ static struct Pokemon *MakePartyMon(u32 slot, enum Species species)
 static u32 MonId(struct Pokemon *mon)
 {
     return GetMonData(mon, MON_DATA_REGIONAL_ID);
-}
-
-static struct RegionalTravelRequest Recall(enum Region destination)
-{
-    return (struct RegionalTravelRequest){destination, REGIONAL_TEAM_RECALL, FALSE, FALSE};
-}
-
-static void BoxPartyMon(u32 slot, u32 box, u32 position)
-{
-    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
-    u32 lost = GetMonData(mon, MON_DATA_MAX_HP) - GetMonData(mon, MON_DATA_HP);
-    u32 status = GetMonData(mon, MON_DATA_STATUS);
-    SetBoxMonData(&mon->box, MON_DATA_HP_LOST, &lost);
-    SetBoxMonData(&mon->box, MON_DATA_STATUS, &status);
-    SetBoxMonAt(box, position, &mon->box);
-    ZeroMonData(mon);
-    CalculatePlayerPartyCount();
 }
 
 static u32 HashBytes(u32 hash, const void *data, u32 size)
@@ -103,16 +91,6 @@ static u32 CountIdentity(u32 identity)
     return count;
 }
 
-static void FillPC(void)
-{
-    struct Pokemon filler;
-    u32 box, slot;
-    CreateMon(&filler, SPECIES_MAGIKARP, 5, 12345, OTID_STRUCT_PRESET(54321));
-    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
-        for (slot = 0; slot < IN_BOX_COUNT; slot++)
-            SetBoxMonAt(box, slot, &filler.box);
-}
-
 TEST("Regional travel identity uses all twenty bits without changing Pokemon data")
 {
     struct Pokemon mon;
@@ -131,77 +109,15 @@ TEST("Regional travel identity uses all twenty bits without changing Pokemon dat
     EXPECT_EQ(sizeof(struct Pokemon), 100);
 }
 
-TEST("Regional travel records ordered distinct individuals with identical personality and OT")
+TEST("Regional travel gives distinct references to individuals with identical personality and OT")
 {
     ResetTravel();
     MakePartyMon(0, SPECIES_PIKACHU);
     MakePartyMon(1, SPECIES_PIKACHU);
     EXPECT(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].count, 2);
+    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].count, 0);
     EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][0]), 1);
     EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][1]), 2);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].members[0].identity, 1);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].members[1].identity, 2);
-}
-
-TEST("Regional travel neutral departure and repeated previews preserve recorded memory")
-{
-    struct RegionalTravelPreview preview;
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    u32 before;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    BoxPartyMon(0, 0, 0);
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    before = TravelStateHash();
-    EXPECT(RegionalTravel_RecordDeparture(REGION_NONE));
-    EXPECT_EQ(RegionalTravel_Preview(&request, &preview), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(RegionalTravel_Preview(&request, &preview), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(TravelStateHash(), before);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].members[0].lastSpecies, SPECIES_PIKACHU);
-}
-
-TEST("Regional travel recalls latest shared individual after evolution training rename and PC movement")
-{
-    struct RegionalTravelRequest request = Recall(REGION_KANTO);
-    struct Pokemon *mon;
-    u32 species = SPECIES_RAICHU, move = MOVE_THUNDERBOLT, item = ITEM_MAGNET;
-    u32 hp = 7, status = STATUS1_POISON, exp;
-    static const u8 name[] = _("SPARK");
-    ResetTravel();
-    mon = MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_KANTO));
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    SetMonData(mon, MON_DATA_ARTIST_RIBBON, &(u8){TRUE});
-    SetMonData(mon, MON_DATA_ASSIGNED_TITLE, &(u8){4});
-    SetMonData(mon, MON_DATA_SPECIES, &species);
-    SetMonData(mon, MON_DATA_NICKNAME, name);
-    SetMonData(mon, MON_DATA_MOVE1, &move);
-    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-    exp = GetMonData(mon, MON_DATA_EXP) + 5000;
-    SetMonData(mon, MON_DATA_EXP, &exp);
-    CalculateMonStats(mon);
-    SetMonData(mon, MON_DATA_HP, &hp);
-    SetMonData(mon, MON_DATA_STATUS, &status);
-    BoxPartyMon(0, 8, 17);
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_ASSIGNED_TITLE), 4);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_SPECIES), SPECIES_RAICHU);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE1), MOVE_THUNDERBOLT);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_HELD_ITEM), ITEM_MAGNET);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_EXP), exp);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_HP), 7);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_STATUS), STATUS1_POISON);
-    GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
-    EXPECT_EQ(StringCompare(gStringVar1, name), 0);
-    EXPECT_EQ(CountIdentity(1), 1);
-    request.destination = REGION_JOHTO;
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(MonId(mon), 1);
-    EXPECT_EQ(CountIdentity(1), 1);
-    EXPECT_EQ(GetMonData(mon, MON_DATA_HP), 7);
 }
 
 TEST("Regional travel supports every directed pair and same-region return")
@@ -214,11 +130,9 @@ TEST("Regional travel supports every directed pair and same-region return")
             PARAMETRIZE { source = s; target = t; }
     ResetTravel();
     MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(target));
-    BoxPartyMon(0, 2, 3);
-    MakePartyMon(0, SPECIES_BULBASAUR);
+    ASSUME(RegionalTravel_RecordDeparture(source));
     SetCurrentRegion(source);
-    request = Recall(target);
+    request = (struct RegionalTravelRequest){target, REGIONAL_TEAM_KEEP, FALSE, FALSE};
     EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
     EXPECT_EQ(gCurrentRegion, target);
     EXPECT_EQ(gSaveBlock2Ptr->currentRegion, target);
@@ -226,172 +140,15 @@ TEST("Regional travel supports every directed pair and same-region return")
     EXPECT_EQ(CountIdentity(1), 1);
 }
 
-TEST("Regional travel full-PC exchanges use incoming slots for one or six outgoing members")
+TEST("Regional travel refuses the retired per-region team recall without mutation")
 {
-    u32 count = 1, i;
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    PARAMETRIZE { count = 1; }
-    PARAMETRIZE { count = PARTY_SIZE; }
-    ResetTravel();
-    FillPC();
-    for (i = 0; i < count; i++)
-        MakePartyMon(i, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    for (i = 0; i < count; i++)
-        BoxPartyMon(i, TOTAL_BOXES_COUNT - 1, IN_BOX_COUNT - 1 - i);
-    for (i = 0; i < count; i++)
-        MakePartyMon(i, SPECIES_BULBASAUR);
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], count);
-    EXPECT_EQ(CountAllStorageMons(), TOTAL_BOXES_COUNT * IN_BOX_COUNT);
-    for (i = 0; i < count; i++)
-    {
-        EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][i]), i + 1);
-        EXPECT_EQ(CountIdentity(i + 1), 1);
-    }
-}
-
-TEST("Regional travel impossible full-PC exchange refuses without any state change")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
+    struct RegionalTravelRequest request = {REGION_JOHTO, REGIONAL_TEAM_RECALL, FALSE, FALSE};
     u32 before;
-    const struct MapHeader *destination;
     ResetTravel();
-    FillPC();
     MakePartyMon(0, SPECIES_PIKACHU);
     ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    BoxPartyMon(0, 13, 29);
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    MakePartyMon(1, SPECIES_CHARMANDER);
     before = TravelStateHash();
-    destination = GetDestinationWarpMapHeader();
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_PC_FULL);
-    EXPECT_EQ(TravelStateHash(), before);
-    EXPECT_EQ(GetDestinationWarpMapHeader(), destination);
-}
-
-TEST("Regional travel retains overlapping carried members in remembered order and remaps follower")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    struct Pokemon swap;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    MakePartyMon(1, SPECIES_BULBASAUR);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    swap = gParties[B_TRAINER_PLAYER][0];
-    gParties[B_TRAINER_PLAYER][0] = gParties[B_TRAINER_PLAYER][1];
-    gParties[B_TRAINER_PLAYER][1] = swap;
-    gSaveBlock2Ptr->followerSlot = 1;
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][0]), 1);
-    EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][1]), 2);
-    EXPECT_EQ(gSaveBlock2Ptr->followerSlot, 2);
-    EXPECT_EQ(CountAllStorageMons(), 0);
-    EXPECT_EQ(CountIdentity(1), 1);
-    EXPECT_EQ(CountIdentity(2), 1);
-}
-
-TEST("Regional travel clears a follower that leaves the final party")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    BoxPartyMon(0, 0, 0);
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    gSaveBlock2Ptr->followerSlot = 1;
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(gSaveBlock2Ptr->followerSlot, 0);
-}
-
-TEST("Regional travel missing daycare and fused members require explicit partial confirmation")
-{
-    u32 unavailable = REGIONAL_MEMBER_MISSING, before;
-    struct RegionalTravelPreview preview;
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    PARAMETRIZE { unavailable = REGIONAL_MEMBER_MISSING; }
-    PARAMETRIZE { unavailable = REGIONAL_MEMBER_DAYCARE; }
-    PARAMETRIZE { unavailable = REGIONAL_MEMBER_FUSED; }
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    MakePartyMon(1, SPECIES_BULBASAUR);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    if (unavailable == REGIONAL_MEMBER_DAYCARE)
-        gSaveBlock1Ptr->daycare.mons[0].mon = gParties[B_TRAINER_PLAYER][0].box;
-    else if (unavailable == REGIONAL_MEMBER_FUSED)
-        gPokemonStoragePtr->fusions[0] = gParties[B_TRAINER_PLAYER][0];
-    ZeroMonData(&gParties[B_TRAINER_PLAYER][0]);
-    CalculatePlayerPartyCount();
-    before = TravelStateHash();
-    EXPECT_EQ(RegionalTravel_Preview(&request, &preview), REGIONAL_TRAVEL_PARTIAL);
-    EXPECT_EQ(preview.memberState[0], unavailable);
-    EXPECT_EQ(preview.species[0], SPECIES_PIKACHU);
-    EXPECT_EQ(preview.memberState[1], REGIONAL_MEMBER_AVAILABLE);
-    EXPECT_EQ(preview.availableCount, 1);
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_PARTIAL);
-    EXPECT_EQ(TravelStateHash(), before);
-    request.partialConfirmed = TRUE;
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(gPartiesCount[B_TRAINER_PLAYER], 1);
-    EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][0]), 2);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].count, 2);
-    EXPECT(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].count, 1);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].members[0].identity, 2);
-}
-
-TEST("Regional travel ambiguous identity cannot choose a party PC or daycare copy")
-{
-    u32 duplicateOwner = 0, before;
-    struct RegionalTravelPreview preview;
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    PARAMETRIZE { duplicateOwner = 0; }
-    PARAMETRIZE { duplicateOwner = 1; }
-    PARAMETRIZE { duplicateOwner = 2; }
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    MakePartyMon(1, SPECIES_BULBASAUR);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    if (duplicateOwner == 0)
-        SetBoxMonAt(0, 0, &gParties[B_TRAINER_PLAYER][0].box);
-    else if (duplicateOwner == 1)
-        gSaveBlock1Ptr->daycare.mons[0].mon = gParties[B_TRAINER_PLAYER][0].box;
-    else
-        gSaveBlock3Ptr->region.route5DayCareMon.mon = gParties[B_TRAINER_PLAYER][0].box;
-    before = TravelStateHash();
-    EXPECT_EQ(RegionalTravel_Preview(&request, &preview), REGIONAL_TRAVEL_PARTIAL);
-    EXPECT_EQ(preview.memberState[0], REGIONAL_MEMBER_AMBIGUOUS);
-    EXPECT_EQ(TravelStateHash(), before);
-    EXPECT(!RegionalTravel_RecordDeparture(REGION_JOHTO));
-    EXPECT_EQ(TravelStateHash(), before);
-}
-
-TEST("Regional travel no usable recalled member refuses safely")
-{
-    u32 unusable = 0, value, before;
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    PARAMETRIZE { unusable = 0; }
-    PARAMETRIZE { unusable = 1; }
-    PARAMETRIZE { unusable = 2; }
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    if (unusable == 0)
-        ZeroMonData(&gParties[B_TRAINER_PLAYER][0]);
-    else if (unusable == 1)
-    {
-        value = TRUE;
-        SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_IS_EGG, &value);
-    }
-    else
-    {
-        value = 0;
-        SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP, &value);
-    }
-    CalculatePlayerPartyCount();
-    request.partialConfirmed = TRUE;
-    before = TravelStateHash();
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_NO_USABLE_MON);
+    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_NO_MEMORY);
     EXPECT_EQ(TravelStateHash(), before);
 }
 
@@ -421,102 +178,6 @@ TEST("Regional travel keep-current validates usability without healing or storag
     EXPECT_EQ(TravelStateHash(), boxesBefore);
 }
 
-TEST("Regional travel mail text and ownership survive outgoing deposit and retained member reorder")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    struct Mail outgoing, retained;
-    u32 mail1, mail2;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    MakePartyMon(1, SPECIES_BULBASAUR);
-    mail1 = GiveMailToMonByItemId(&gParties[B_TRAINER_PLAYER][0], ITEM_ORANGE_MAIL);
-    mail2 = GiveMailToMonByItemId(&gParties[B_TRAINER_PLAYER][1], ITEM_HARBOR_MAIL);
-    ASSUME(mail1 < PARTY_SIZE && mail2 < PARTY_SIZE);
-    gSaveBlock1Ptr->mail[mail1].words[0] = 17;
-    gSaveBlock1Ptr->mail[mail2].words[0] = 23;
-    retained = gSaveBlock1Ptr->mail[mail1];
-    outgoing = gSaveBlock1Ptr->mail[mail2];
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MAIL), mail1);
-    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HELD_ITEM), ITEM_ORANGE_MAIL);
-    EXPECT_EQ(memcmp(&gSaveBlock1Ptr->mail[mail1], &retained, sizeof(retained)), 0);
-    EXPECT_EQ(memcmp(&gSaveBlock1Ptr->mail[PARTY_SIZE], &outgoing, sizeof(outgoing)), 0);
-    EXPECT_EQ(gSaveBlock1Ptr->mail[mail2].itemId, ITEM_NONE);
-    EXPECT_EQ(GetBoxMonDataAt(0, 0, MON_DATA_HELD_ITEM), ITEM_NONE);
-}
-
-TEST("Regional travel full mailbox refuses before moving Pokemon or detaching mail")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    u32 i, before;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    BoxPartyMon(0, 0, 0);
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    ASSUME(GiveMailToMonByItemId(&gParties[B_TRAINER_PLAYER][0], ITEM_ORANGE_MAIL) < PARTY_SIZE);
-    for (i = PARTY_SIZE; i < MAIL_COUNT; i++)
-        gSaveBlock1Ptr->mail[i].itemId = ITEM_HARBOR_MAIL;
-    before = TravelStateHash();
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_MAILBOX_FULL);
-    EXPECT_EQ(TravelStateHash(), before);
-}
-
-TEST("Regional travel preview and refused capture never repair unrelated corrupt boxed data")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    struct RegionalTravelPreview preview;
-    u32 before;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    SetBoxMonAt(0, 0, &gParties[B_TRAINER_PLAYER][0].box);
-    gPokemonStoragePtr->boxes[0][0].checksum ^= 1;
-    before = TravelStateHash();
-    EXPECT_EQ(RegionalTravel_Preview(&request, &preview), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(TravelStateHash(), before);
-    MakePartyMon(1, SPECIES_BULBASAUR);
-    MakePartyMon(2, SPECIES_CHARMANDER);
-    gSaveBlock3Ptr->region.regionalTravel.nextIdentity = REGIONAL_ID_MAX;
-    before = TravelStateHash();
-    EXPECT(!RegionalTravel_RecordDeparture(REGION_JOHTO));
-    EXPECT_EQ(TravelStateHash(), before);
-}
-
-TEST("Regional travel full-PC exchange preserves corrupt occupied slots")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    struct BoxPokemon corruptBefore;
-    ResetTravel();
-    FillPC();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    BoxPartyMon(0, TOTAL_BOXES_COUNT - 1, IN_BOX_COUNT - 1);
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    gPokemonStoragePtr->boxes[0][0].checksum ^= 1;
-    corruptBefore = gPokemonStoragePtr->boxes[0][0];
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(memcmp(&corruptBefore, &gPokemonStoragePtr->boxes[0][0], sizeof(corruptBefore)), 0);
-    EXPECT_EQ(GetBoxMonDataAt(TOTAL_BOXES_COUNT - 1, IN_BOX_COUNT - 1, MON_DATA_SPECIES), SPECIES_BULBASAUR);
-    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_PIKACHU);
-}
-
-TEST("Regional travel corrupt outgoing party refuses exchange without mutation")
-{
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
-    u32 before;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    BoxPartyMon(0, 0, 0);
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    gParties[B_TRAINER_PLAYER][0].box.checksum ^= 1;
-    before = TravelStateHash();
-    EXPECT_EQ(RegionalTravel_Commit(&request), REGIONAL_TRAVEL_IDENTITY_ERROR);
-    EXPECT_EQ(TravelStateHash(), before);
-}
-
 TEST("Regional travel allocation exhaustion does not partially assign IDs or replace memory")
 {
     u32 before;
@@ -531,21 +192,7 @@ TEST("Regional travel allocation exhaustion does not partially assign IDs or rep
     EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][1]), 0);
 }
 
-TEST("Regional travel allocation does not reuse a released member reference")
-{
-    u32 oldIdentity;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    oldIdentity = MonId(&gParties[B_TRAINER_PLAYER][0]);
-    MakePartyMon(0, SPECIES_PIKACHU);
-    gSaveBlock3Ptr->region.regionalTravel.nextIdentity = oldIdentity;
-    EXPECT(RegionalTravel_RecordDeparture(REGION_KANTO));
-    EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][0]), oldIdentity + 1);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].members[0].identity, oldIdentity);
-}
-
-TEST("Regional travel egg hatch retains the remembered individual's identity")
+TEST("Regional travel egg hatch retains the individual's identity")
 {
     u32 egg = TRUE;
     ResetTravel();
@@ -556,14 +203,11 @@ TEST("Regional travel egg hatch retains the remembered individual's identity")
     ScriptHatchMon();
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_IS_EGG), FALSE);
     EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][0]), 1);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].members[0].identity, 1);
 }
 
-TEST("Regional travel split evolution preserves Ninjask memory and assigns Shedinja a new identity")
+TEST("Regional travel split evolution keeps the Ninjask reference and assigns Shedinja a new identity")
 {
     struct Pokemon *original;
-    struct RegionalTravelPreview preview;
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
     u32 species = SPECIES_NINJASK;
     ResetTravel();
     original = MakePartyMon(0, SPECIES_NINCADA);
@@ -584,10 +228,6 @@ TEST("Regional travel split evolution preserves Ninjask memory and assigns Shedi
     EXPECT_EQ(MonId(&gParties[B_TRAINER_PLAYER][1]), 2);
     EXPECT_EQ(CountIdentity(1), 1);
     EXPECT_EQ(CountIdentity(2), 1);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].count, 1);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].members[0].identity, 1);
-    EXPECT_EQ(RegionalTravel_Preview(&request, &preview), REGIONAL_TRAVEL_OK);
-    EXPECT_EQ(preview.species[0], SPECIES_NINJASK);
 }
 
 TEST("Regional travel opening predicates use actual starter handovers rather than narration bits")
@@ -596,6 +236,7 @@ TEST("Regional travel opening predicates use actual starter handovers rather tha
     FlagClear(GetBadgeFlag(REGION_KANTO, 0));
     FlagClear(GetBadgeFlag(REGION_JOHTO, 0));
     FlagClear(GetBadgeFlag(REGION_HOENN, 0));
+    FlagClear(FLAG_HOENN_CHAMPION);
     gSaveBlock2Ptr->kantoIntroDone = TRUE;
     gSaveBlock2Ptr->johtoIntroDone = TRUE;
     gSaveBlock2Ptr->hoennIntroDone = TRUE;
@@ -617,25 +258,6 @@ TEST("Regional travel opening predicates use actual starter handovers rather tha
     EXPECT(RegionalTravel_IsOpeningComplete(REGION_JOHTO));
 }
 
-TEST("Regional travel unavailable remembered team defaults to keeping the current party")
-{
-    u32 before;
-    ResetTravel();
-    MakePartyMon(0, SPECIES_PIKACHU);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    MakePartyMon(0, SPECIES_BULBASAUR);
-    gSpecialVar_0x8008 = REGION_JOHTO - REGION_KANTO;
-    before = TravelStateHash();
-    RegionalTravel_ScrPrepare(NULL);
-    EXPECT_EQ(gSpecialVar_Result, FALSE);
-    EXPECT_EQ(TravelStateHash(), before);
-    ASSUME(RegionalTravel_RecordDeparture(REGION_JOHTO));
-    before = TravelStateHash();
-    RegionalTravel_ScrPrepare(NULL);
-    EXPECT_EQ(gSpecialVar_Result, TRUE);
-    EXPECT_EQ(TravelStateHash(), before);
-}
-
 TEST("Regional travel mature regional progress overrides stale opening variables")
 {
     u32 region = REGION_KANTO;
@@ -648,7 +270,7 @@ TEST("Regional travel mature regional progress overrides stale opening variables
 
 TEST("Regional travel unfinished opening refuses new choices without mutation")
 {
-    struct RegionalTravelRequest request = Recall(REGION_JOHTO);
+    struct RegionalTravelRequest request = {REGION_JOHTO, REGIONAL_TEAM_KEEP, FALSE, FALSE};
     u32 before;
     ResetTravel();
     MakePartyMon(0, SPECIES_PIKACHU);
@@ -659,7 +281,7 @@ TEST("Regional travel unfinished opening refuses new choices without mutation")
     EXPECT_EQ(TravelStateHash(), before);
 }
 
-TEST("Regional travel walk-in entrances capture physical source without changing campaign")
+TEST("Regional travel walk-in entrances keep one team without changing campaign")
 {
     u32 map;
     PARAMETRIZE { map = MAP_SLATEPORT_CITY_BATTLE_TENT_LOBBY; }
@@ -674,8 +296,9 @@ TEST("Regional travel walk-in entrances capture physical source without changing
     gMapHeader.regionMapSectionId = MAPSEC_SEVEN_ISLAND;
     MakePartyMon(0, SPECIES_PIKACHU);
     EXPECT(RegionalTravel_TryEnterWalkInFacility(MAP_GROUP(map), MAP_NUM(map)));
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[0].count, 1);
-    EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[1].count, 0);
+    for (u32 i = 0; i < REGIONAL_CAMPAIGNS; i++)
+        EXPECT_EQ(gSaveBlock3Ptr->region.regionalTravel.teams[i].count, 0);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_PIKACHU);
     EXPECT_EQ(GetActiveRegion(), REGION_JOHTO);
 }
 

@@ -3,9 +3,9 @@
 -- in Johto found Devon's president in the PokeGear the moment their mother gave it to them, talking
 -- about Hoenn errands, and calling him set FLAG_ENABLE_MR_STONE_POKENAV. pokemonHnS hides him too.
 --
--- Johto first: crosses the hub's Johto gate, gets out of bed, sets the clock and walks downstairs
--- for the mother's PokeGear scene, then opens Match Call from the Start menu with real input and
--- mashes A, Up and Down on the list. Oracle: the live Match Call list holds no MR. STONE, nothing
+-- Johto first: the device is seeded with Match Call and without Devon's scene (every campaign now
+-- begins in Hoenn and New Bark's house has no PokeGear scene), then Match Call opens from the Start
+-- menu with real input and the list is mashed with A, Up and Down. Oracle: the live Match Call list holds no MR. STONE, nothing
 -- crashes, control returns, and FLAG_ENABLE_MR_STONE_POKENAV stays clear. Then Elm's first
 -- directions after the starter play out: Elm gives no number (the owner removed Johto's PROF. BIRCH
 -- contact), so FLAG_ENABLE_PROF_BIRCH_MATCH_CALL stays clear and the PokeGear's main menu still has
@@ -312,43 +312,10 @@ local function closePokenav(tag)
 end
 
 local function johtoPokegear()
-  F.check("johto: the first crossing goes to Johto", crossGate({ { 16, 4 }, { 16, 3 } }, "johto"))
-  F.check("johto: landed in New Bark", awaitGroup(76, "johto_land"), where())
-  drain()
-  for _ = 1, 10 do
-    local x0, y0 = F.pos()
-    F.press("Right", 20); F.idle(40)
-    local x1, y1 = F.pos()
-    if x1 ~= x0 or y1 ~= y0 then break end
-  end
-  local bx = F.pos()
-  F.check("johto: got out of bed and walked to the wall clock",
-    F.route({ { bx, 4 }, { 9, 4 }, { 9, 3 } }, "clock_walk"), where())
-  -- The wall clock's "Is this the correct time?" opens on NO, so confirm with Up and A.
-  for _ = 1, 300 do
-    if getVar(VAR_NEWBARK_TOWN_STATE) >= 1 and hasControl() then break end
-    if F.reportCrash("clock") then break end
-    if F.ow() then F.press("A", 2); F.idle(14)
-    else F.press("A", 2); F.idle(40); F.press("Up", 2); F.idle(20) end
-  end
-  F.check("johto: the clock scene ran", getVar(VAR_NEWBARK_TOWN_STATE) >= 1, where())
-  local _, y = F.pos()
-  F.route({ { 9, y }, { 9, 3 } }, "stairs_walk")
-  for _, dir in ipairs({ "Up", "Left", "Right", "Up", "Left" }) do
-    if mapIs(HOUSE_1F) then break end
-    F.press(dir, 20); F.idle(60)
-  end
-  F.check("johto: went downstairs", awaitMap(HOUSE_1F, "downstairs"), where())
-  F.press("Down", 20)
-  for _ = 1, 600 do
-    if getVar(VAR_NEWBARK_TOWN_STATE) >= 2 and hasControl() then break end
-    if F.reportCrash("mom") then break end
-    F.press("A", 2); F.idle(14)
-  end
-  F.shot("johto_mom")
-  F.check("mom: the PokeGear scene ran", getVar(VAR_NEWBARK_TOWN_STATE) >= 2,
-    where() .. " newbark=" .. getVar(VAR_NEWBARK_TOWN_STATE))
-  F.check("mom: the PokeGear has Match Call", flagGet(FLAG_SYS_POKENAV_GET) and flagGet(FLAG_ADDED_MATCH_CALL_TO_POKENAV))
+  flagSet(FLAG_SYS_POKENAV_GET)
+  flagSet(FLAG_ADDED_MATCH_CALL_TO_POKENAV)
+  F.check("johto: a PokeGear with Match Call and no word from Devon",
+    flagGet(FLAG_SYS_POKENAV_GET) and flagGet(FLAG_ADDED_MATCH_CALL_TO_POKENAV))
 end
 
 -- Devon's 3F scene after the Devon Goods came back, played by pressing A through it.

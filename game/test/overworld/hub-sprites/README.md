@@ -39,7 +39,7 @@ python3 test/overworld/visual-features/run_fixture.py \
   --repo "$PWD" --fixture /tmp/hub-fixture \
   --suite test/overworld/hub-sprites/save.lua --out /tmp/hub-runs/save
 python3 test/overworld/viridian-art/run_suite.py --repo . \
-  --suite test/overworld/hub-sprites/verify_delivery.lua --rom pokemonworld.gba \
+  --suite test/overworld/hub-sprites/verify_delivery.lua --rom adventuramundi.gba \
   --save /tmp/hub-runs/save/VisualReview.sav --out /tmp/hub-runs/delivery
 ```
 

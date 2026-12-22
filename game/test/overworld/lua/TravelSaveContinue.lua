@@ -7,7 +7,7 @@
 -- Frontier, Fly to Hoenn and a later Teleport must claim Hoenn without recording a departure, and
 -- Select with the Hub Pass registered, held through each move's warp, must only act after landing.
 --
--- Setup seeds badges, visited towns and a lead that knows Teleport, Dig and Fly. The gate, the Hub
+-- Setup seeds badges, visited towns and a pair that can Teleport, Dig and Fly. The gate, the Hub
 -- Pass, the cave doors, the Bag, the party menu, the Fly map and every save use real input. A debug
 -- warp puts the player on the outdoor tile of each cave door; the step into the cave is real, so
 -- the game sets the escape warp itself.
@@ -29,9 +29,9 @@ local POCKET_ITEMS = 0
 local SENTINEL = 0xFFFF
 local CONTEXT_RUNNING = 0
 local MAPSECTYPE_CITY_CANFLY = 2
-local SPECIES_ABRA, SPECIES_RATTATA = 63, 19
+local SPECIES_ABRA, SPECIES_CHARIZARD = 63, 6
 local MOVE_TELEPORT, MOVE_DIG, MOVE_FLY = 100, 91, 19
-local ROW_TELEPORT, ROW_DIG, ROW_FLY = 1, 2, 3
+local ROW_TELEPORT, ROW_DIG, ROW_FLY = 38, 39, 35   -- field action ids: MENU_FIELD_MOVES (30) + FieldMove
 local ITEM_ESCAPE_ROPE, ITEM_HUB_PASS = 120, 893
 local ONLY = os.getenv("PW_TSC_ONLY")
 
@@ -214,7 +214,6 @@ local function cross(r, tag)
   local x = gates[r].attendant
   if not F.route({ { 16, 4 }, { x, 4 }, { x, 3 } }, tag .. "_walk") then return false end
   F.face("Up"); F.press("A", 3); F.idle(60)
-  if not menu(1, tag .. "_team") then return false end
   if not menu(1, tag .. "_arrival") then return false end
   if not menu(0, tag .. "_confirm") then return false end
   return awaitMap(gates[r].g, gates[r].m, tag) and awaitControl(600)
@@ -300,11 +299,11 @@ local function openParty(tag)
   F.shot(tag .. "_noparty")
   return false
 end
--- A on the lead, Down to the field-move row, A. Teleport and Dig then ask Yes/No with YES first.
+-- A on the lead, down to the field action, A. Teleport and Dig then ask Yes/No with YES first.
 local function fieldMove(row, tag)
   if not openParty(tag) then return false end
   F.press("A", 3); F.idle(50)
-  for _ = 1, row do F.press("Down", 2); F.idle(12) end
+  if not F.findPartyAction(row) then F.shot(tag .. "_noaction"); return false end
   F.shot(tag .. "_actions")
   F.press("A", 3); F.idle(40)
   if row == ROW_FLY then
@@ -441,6 +440,7 @@ end
 
 local function enterCave(r, tag)
   local c = caves[r]
+  F.w16(F.sb1() + S.SaveBlock1.vars + 0x21 * 2, 250)   -- VAR_REPEL_STEP_COUNT: no visible Pokemon walks into the player
   if not mapIs(c.g, c.m) then
     if not warp(c.g, c.m, c.warp, tag .. "_door") then return false end
     awaitControl(300)
@@ -557,6 +557,7 @@ end
 
 local function setup()
   if not F.boot(HUB[1]) then return false end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (F.r16(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | 3)
   -- Openings and first badges in all three regions (as GateRecallStress), then each region's Fly
   -- badge and one more visited town for the Fly map.
@@ -566,8 +567,8 @@ local function setup()
   -- Frontier already visited once, so Scott's first-visit scene does not take the arrival.
   flag(0x9BA, true)
   F.w16(F.sb1() + S.SaveBlock1.vars + (0x40D0 - 0x4000) * 2, 1)
-  if createMon(SPECIES_ABRA, 30, { MOVE_TELEPORT, MOVE_DIG, MOVE_FLY }) ~= 1 then return false end
-  if createMon(SPECIES_RATTATA, 12, { 33 }) ~= 2 then return false end
+  if createMon(SPECIES_ABRA, 30, { MOVE_TELEPORT }) ~= 1 then return false end
+  if createMon(SPECIES_CHARIZARD, 36, { MOVE_DIG, MOVE_FLY }) ~= 2 then return false end
   ropeFirst(20)
   F.w32(F.sb1() + S.SaveBlock1.money, 123456 ~ F.r32(F.sb2() + S.SaveBlock2.encryptionKey))
   drain()
@@ -585,7 +586,7 @@ end
 
 F.run(function()
   local ok = setup()
-  F.check("setup: a lead with Teleport, Dig and Fly and a second Pokemon", ok, "party=" .. count())
+  F.check("setup: an Abra (Teleport) and a Charizard (Dig, Fly)", ok, "party=" .. count())
   if not ok then F.finish(); return end
 
   local names = { [KANTO] = "Kanto", [JOHTO] = "Johto", [HOENN] = "Hoenn" }

@@ -165,10 +165,11 @@ end
 
 F.run(function()
   if not F.boot(HUB_G) then F.check("fresh boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.check("walk to the Kanto gate", F.route({ { 16, 4 }, { 11, 4 }, { 11, 3 } }, "kanto_gate"))
   F.face("Up"); F.press("A", 3); F.idle(60)
   F.check("Kanto gate crossing accepted", menu(0, "kanto_yes"))
-  F.check("land in the Pallet bedroom", awaitMap(38, 1, "bedroom"), where())
+  F.check("land in Pallet Town", awaitMap(37, 0, "pallet_arrival"), where())
   playScene("bedroom", {})
 
   F.check("reach Pallet Town", debugWarp(37, 0, "pallet"))

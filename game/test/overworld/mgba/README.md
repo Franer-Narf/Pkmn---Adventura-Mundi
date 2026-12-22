@@ -78,9 +78,9 @@ it does not provide the Lua engine used by these suites.
 After a normal build, run a single suite or the canonical sweep without rebuilding the game:
 
 ```sh
-test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua pokemonworld.gba
-test/overworld/mgba-run.sh test/overworld/lua/RefuseOldSave.lua pokemonworld.gba test/overworld/lua/fixtures/v13.srm
-test/overworld/run-all.sh pokemonworld.gba
+test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua adventuramundi.gba
+test/overworld/mgba-run.sh test/overworld/lua/RefuseOldSave.lua adventuramundi.gba test/overworld/lua/fixtures/v13.srm
+test/overworld/run-all.sh adventuramundi.gba
 ```
 
 Use `--elf`, `--symbols`, and `--out` to select explicit inputs and an output parent. The runner

@@ -1,12 +1,12 @@
--- Elm's starter with Pokemon already in the party. The first Johto crossing boxes the team, but the
--- Hub Pass and the same-region Johto gate keep whatever the player withdrew at the hub PC, so the
+-- Elm's starter with Pokemon already in the party. The team is global: the first Johto
+-- crossing, the Hub Pass and the same-region Johto gate all keep it, so the
 -- player can reach Elm's balls with a full party. The starter must then go to the PC exactly once
 -- and count as the Johto starter. PW_ELM_PARTY=5 runs a partial party instead: the starter lands in
 -- the last slot and the nickname prompt (one letter typed, "A") must rename it, not the party's lead.
 -- With the full party, every box is filled first: the pick must then be refused with the ball left on
 -- the table and no starter recorded, and once one boxed Pokemon is released the same ball must give
 -- the starter. Setup gives the team and fills the boxes through the debug menu and stands in for the
--- hub PC withdrawal and the release in memory; the crossings, the Hub Pass, Elm's introduction and
+-- release in memory; the crossings, the Hub Pass, Elm's introduction and
 -- the ball picks use real input.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -14,7 +14,7 @@ local S = require("symbols")
 local F = require("lib").new(S, "ElmLabFullParty")
 
 local HUB = { 100, 0 }
-local BEDROOM = { 76, 4 }
+local NEW_BARK = { 75, 0 }
 local LAB = { 76, 0 }
 local SLOTS = 14 * 30
 local FLAG_JOHTO_STARTER_CHOSEN = 0x6038
@@ -155,7 +155,7 @@ local function crossJohto(tag)
   if not F.route({ { 16, 4 }, { 16, 3 } }, tag .. "_walk") then return false end
   F.face("Up"); F.press("A", 3); F.idle(60)
   if not menu(0, tag .. "_yes") then return false end
-  return awaitMap(BEDROOM, tag .. "_bedroom")
+  return awaitMap(NEW_BARK, tag .. "_town")
 end
 local function pickBall(x, tag)
   local px = F.pos()
@@ -181,6 +181,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("fresh boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   local seen = {}
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do seen[id] = true end
 
@@ -196,30 +197,18 @@ F.run(function()
   for i = 0, TEAM - 1 do team[i] = bytes(party(i), S.Pokemon.size) end
   F.check("a team of " .. TEAM .. " in the hub", count() == TEAM, "count=" .. count())
 
-  F.check("first Johto crossing lands in the New Bark bedroom", crossJohto("first"), where())
+  F.check("first Johto crossing lands in New Bark Town", crossJohto("first"), where())
   drain()
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do if not seen[id] then hubPass = id end end
   F.check("first crossing gives the Hub Pass", hubPass ~= nil)
-  F.check("the first crossing boxes the team", count() == 0, "count=" .. count())
+  F.check("the first crossing keeps the team", count() == TEAM, "count=" .. count())
 
   F.w16(F.sb1() + S.SaveBlock1.registeredItem, hubPass or 0)
   F.press("Select", 2); F.idle(90)
-  F.check("Hub Pass from the bedroom", menu(0, "hub_pass") and awaitMap(HUB, "hub"), where())
+  F.check("Hub Pass from New Bark Town", menu(0, "hub_pass") and awaitMap(HUB, "hub"), where())
   drain()
 
-  local moved = 0
-  for i = 0, TEAM - 1 do
-    local pid = string.unpack("<I4", team[i])
-    for s = 0, SLOTS - 1 do
-      if present(box(s)) and F.r32(box(s)) == pid then zero(box(s), S.BoxPokemon.size); break end
-    end
-    putBytes(party(i), team[i])
-    moved = moved + 1
-  end
-  F.w8(S.gPartiesCount, TEAM)
-  F.check("the hub PC returns the team to the party", count() == TEAM and moved == TEAM, "count=" .. count())
-
-  F.check("same-region Johto gate lands in the bedroom", crossJohto("again"), where())
+  F.check("same-region Johto gate lands in New Bark Town", crossJohto("again"), where())
   drain()
   F.check("the same-region gate keeps the team", count() == TEAM, "count=" .. count())
 
@@ -287,7 +276,8 @@ F.run(function()
       "lead changed=" .. tostring(bytes(party(0), S.Pokemon.size) ~= lead))
   else
     local same = true
-    for i = 0, 5 do if bytes(party(i), S.Pokemon.size) ~= team[i] then same = false end end
+    -- Identity, name and OT; walking raises the friendship inside the encrypted part.
+    for i = 0, 5 do if bytes(party(i), 28) ~= team[i]:sub(1, 28) then same = false end end
     F.check("the full party is untouched", same and count() == 6, "count=" .. count())
   end
 

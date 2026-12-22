@@ -431,6 +431,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("fresh boot",false);F.finish();return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   flag(0xDCF,true)
   flag(0x51,true)
   flag(0xA4B,true)

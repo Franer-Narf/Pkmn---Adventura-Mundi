@@ -9,7 +9,7 @@
 -- before Start: map, tile, facing, avatar flags, objects, song, map palettes, OBJ palettes by tag,
 -- the Flash window, and the state's own counters.
 --
--- Run: test/overworld/mgba-run.sh test/overworld/lua/StartOptionsStateStress.lua pokemonworld.gba
+-- Run: test/overworld/mgba-run.sh test/overworld/lua/StartOptionsStateStress.lua adventuramundi.gba
 -- PW_SOS_ONLY=<text> runs the states whose tag contains <text>.
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
@@ -37,10 +37,10 @@ local SPECIES_PIDGEY = 16
 local AVATAR_MACH, AVATAR_ACRO = 1 << 1, 1 << 2
 
 local RATES = {
-  { name = "Exp Rate", row = 8, slot = 13, byColumn = { 1, 0, 2, 3 }, shift = 0 },
-  { name = "Catch Rate", row = 9, slot = 14, byColumn = { 3, 0, 1, 2 }, shift = 2 },
-  { name = "Encounter Rate", row = 10, slot = 2, byColumn = { 1, 0, 2, 3 }, shift = 6 },
-  { name = "Money Loss", row = 11, slot = 4, byColumn = { 1, 0, 2, 3 }, shift = 8 },
+  { name = "Exp Rate", row = 9, slot = 13, byColumn = { 1, 0, 2, 3 }, shift = 0 },
+  { name = "Catch Rate", row = 10, slot = 14, byColumn = { 3, 0, 1, 2 }, shift = 2 },
+  { name = "Encounter Rate", row = 11, slot = 2, byColumn = { 1, 0, 2, 3 }, shift = 6 },
+  { name = "Money Loss", row = 12, slot = 4, byColumn = { 1, 0, 2, 3 }, shift = 8 },
 }
 
 local function tap(key) F.press(key, 2); F.idle(12) end
@@ -332,6 +332,17 @@ local function registerAndSelect(item)
   F.press("Select", 2); F.idle(300)
 end
 
+-- A search can find no free tile near the player and end in a message: dismiss it and try again.
+-- R reports that nothing is nearby on some tries, so keep trying.
+local function startSearch()
+  for _ = 1, 40 do
+    F.press("R", 2); F.idle(90)
+    if flag(FLAG_SYS_DEXNAV_SEARCHING) and F.r32(S.sDexNavSearchDataPtr) ~= 0 then return true end
+    F.press("B", 2); F.idle(40); F.ensureFree()
+  end
+  return false
+end
+
 F.run(function()
   if not F.boot(100) then F.finish(); return end
   giveParty()
@@ -345,8 +356,7 @@ F.run(function()
     setVar(VAR_DEXNAV_SPECIES, SPECIES_PIDGEY)
     setVar(VAR_REPEL_STEP_COUNT, 250)
     local windows0 = windowsInUse()
-    F.press("R", 2); F.idle(90)
-    local searching = flag(FLAG_SYS_DEXNAV_SEARCHING) and F.r32(S.sDexNavSearchDataPtr) ~= 0
+    local searching = startSearch()
     F.check("DexNav search started with R", searching,
       string.format("flag=%s ptr=%08X", tostring(flag(FLAG_SYS_DEXNAV_SEARCHING)), F.r32(S.sDexNavSearchDataPtr)))
     if searching then
@@ -366,8 +376,7 @@ F.run(function()
         string.format("flag=%s ptr=%08X", tostring(flag(FLAG_SYS_DEXNAV_SEARCHING)), F.r32(S.sDexNavSearchDataPtr)))
       -- windows0 can still include the map name popup, which closes on its own
       F.check("DexNav: no search window left allocated", windowsInUse() <= windows0, windows0 .. " -> " .. windowsInUse())
-      F.press("R", 2); F.idle(90)
-      F.check("DexNav: R starts a new search after Options", flag(FLAG_SYS_DEXNAV_SEARCHING) and F.r32(S.sDexNavSearchDataPtr) ~= 0)
+      F.check("DexNav: R starts a new search after Options", startSearch())
       F.shot("dexnav_again")
       F.press("Start", 2); F.idle(40); F.press("B", 2); F.idle(60)
       settle()

@@ -39,7 +39,7 @@ local F = require("lib").new(S, "CutGrassStubble")
 
 local HUB_GROUP = 100
 local CONTEXT_RUNNING = 0
-local SPECIES_MARSHTOMP = 259
+local SPECIES_BULBASAUR = 1
 local MOVE_CUT, ITEM_CUT_TOOL = 15, 875
 local SCR_OP_ADDITEM, SCR_OP_SETMONMOVE, SCR_OP_END = 0x44, 0x7B, 0x02
 local SCRIPT_BUF = S.gStringVar4 + 960
@@ -161,7 +161,8 @@ local function useCut(tag)
   for _ = 1, 300 do F.idle(1); if F.cb2() == (S.CB2_UpdatePartyMenu & ~1) then break end end
   F.idle(60)
   F.press("A", 2); F.idle(40)
-  F.press("Down", 2); F.idle(20); F.press("A", 2)
+  F.check(tag .. ": the menu offers Cut", F.selectPartyAction(30)) -- MENU_FIELD_MOVES + FIELD_MOVE_CUT
+  F.press("A", 2)
   local thrown = 0
   for _ = 1, 900 do
     F.idle(1)
@@ -477,7 +478,8 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot", false); F.finish(); return end
-  giveMon(SPECIES_MARSHTOMP)
+  giveMon(SPECIES_BULBASAUR) -- a species that can learn Cut
+  F.grantBadges()
   F.check("a Pokemon in the party", F.r8(S.gPartiesCount) >= 1, "n=" .. F.r8(S.gPartiesCount))
   runScript({ SCR_OP_SETMONMOVE, 0, 0, MOVE_CUT & 0xFF, MOVE_CUT >> 8, SCR_OP_ADDITEM, ITEM_CUT_TOOL & 0xFF, ITEM_CUT_TOOL >> 8, 1, 0, SCR_OP_END })
   local only = os.getenv("PW_CUT_CASE")

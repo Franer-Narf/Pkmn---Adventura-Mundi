@@ -1,9 +1,9 @@
-# Pokémon World branding
+# Pokémon Adventura Mundi branding
 
-`logos/pokemon-world.png` is the shared stacked logo used by the main README and
-the title exporter. World is intentionally shifted right relative to Pokémon:
-44 pixels in the 1774-pixel master, producing the approved 4-pixel offset when
-the logo is rendered 160 pixels wide in-game. Keep the overall stack centered;
+`logos/adventura-mundi.png` is the shared stacked logo used by the main README and
+the title exporter, which draws it 148 pixels wide and centered. The Pokémon wordmark
+comes from the Pokémon World logo by David A.; ADVENTURA and MUNDI are set in
+Inter Display Black (SIL Open Font License 1.1) with the same chrome and blue relief.
 PRESS START remains centered on the screen independently.
 
 After editing the master, run:
@@ -15,12 +15,10 @@ test/overworld/mgba-run.sh test/overworld/lua/WorldTitle.lua
 ```
 
 The exporter rebuilds the native title resources and the legacy
-`.github/pokemon_world_logo.png` thumbnail. It checks the wordmark's offset and
+`.github/adventura_mundi_logo.png` thumbnail. It checks the logo's centering and
 the GBA palette, tilemap and VRAM limits.
 
-`box/box-front.png` is a flattened cover with the same proportional adjustment
-to World (19 pixels at its printed size). `logos/world.png` is the standalone
-wordmark: it has no Pokémon lettering to align against and keeps its own center.
+`box/box-front.png` is the Pokémon World cover with the Adventura Mundi lettering.
 
 The current 20-image gallery lives in [`screenshots/showcase/`](screenshots/showcase/README.md),
 with ROM and capture hashes.

@@ -187,7 +187,7 @@ data/scripts/competition_desk.inc::RegionalTournament_Text_Defeat	Your tournamen
 data/scripts/competition_desk.inc::RegionalTournament_Text_RoundWon	You advanced to the next round!\nYour team has been healed.$	¡Pasas a la siguiente ronda!\nHemos curado a tu equipo.$
 data/scripts/competition_desk.inc::RegionalTournament_Text_VictoryPaid	You've won the tournament!\p¥{STR_VAR_2} went to your bank.$	¡Has ganado el torneo!\p{STR_VAR_2}¥ ingresados en tu banco.$
 data/scripts/competition_desk.inc::RegionalTournament_Text_VictoryPending	You've won the tournament!\pYour ¥{STR_VAR_2} prize is pending.\nClaim it here when your bank is ready.$	¡Has ganado el torneo!\pTu premio de {STR_VAR_2}¥ está\npendiente. Reclámalo aquí cuando tu\lbanco esté listo.$
-data/scripts/competition_desk.inc::RegionalTournament_Text_RoundStatus	Current round: {STR_VAR_1} of {STR_VAR_3}.\nWhich round will you view?$	Ronda actual: {STR_VAR_1} de\n{STR_VAR_3}. ¿Qué ronda quieres ver?$
+data/scripts/competition_desk.inc::RegionalTournament_Text_RoundStatus	Round: {STR_VAR_1} of {STR_VAR_3}.\nWhich round will you view?$	Ronda actual: {STR_VAR_1} de\n{STR_VAR_3}. ¿Qué ronda quieres ver?$
 data/scripts/competition_desk.inc::RegionalTournament_Text_LostStatus	This run ended in round {STR_VAR_1}.\nWhich round will you view?$	Tu torneo acabó en la ronda\n{STR_VAR_1}. ¿Qué ronda quieres ver?$
 data/scripts/competition_desk.inc::RegionalTournament_Text_WonStatus	This edition has a champion.\nWhich round will you view?$	Esta edición ya tiene ganador.\n¿Qué ronda quieres ver?$
 data/scripts/competition_desk.inc::RegionalTournament_Text_Match	{STR_VAR_1} vs. {STR_VAR_2}\nWinner: {STR_VAR_3}$	{STR_VAR_1} contra {STR_VAR_2}\nGana: {STR_VAR_3}$

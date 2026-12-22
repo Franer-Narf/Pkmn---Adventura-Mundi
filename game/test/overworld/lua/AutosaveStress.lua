@@ -16,7 +16,7 @@
 -- frame of the flash write and soft resets around it, the flash write failing, a real door walk,
 -- Safari Zone, Bug Contest, Battle Pike, Battle Pyramid, Trainer Hill, a live or paused Frontier
 -- challenge, region first-visit arrival, an on-frame arrival script, a trainer whose
--- sight covers the warp exit, and a hub gate crossing that boxes the party.
+-- sight covers the warp exit, and a hub gate crossing with the party.
 --
 -- PW_AUTOSAVE_ONLY=<text> (runner --env) runs the base controls plus the matching scenarios.
 --
@@ -215,12 +215,18 @@ local function recover(tag, budget)
       joypad.set({ B = true })
     elseif p >= 12 and p < 14 and F.ow() and scriptRunning() and not menuOpen() then
       joypad.set({ A = true })
+    elseif p >= 12 and p < 14 and not F.ow() and i % 96 < 24 then
+      joypad.set({ A = true }) -- the Bag's messages close with A only
     else
       joypad.set({})
     end
     emu.frameadvance()
   end
-  return F.ow() and free()
+  if F.ow() and free() then return true end
+  F.L(string.format("  %s: no control: cb2=%08X lock=%d ctx=%d script=%08X", tag, F.cb2(), F.r8(S.sLockFieldControls),
+    F.r8(S.sGlobalScriptContextStatus), F.r32(S.sGlobalScriptContext + S.ScriptCtx.scriptPtr)))
+  F.shot("no_control")
+  return false
 end
 
 local function giveMon(h, t, o)
@@ -927,8 +933,8 @@ local function scenarioOweContact()
     "saves=" .. (saves() - c0))
 end
 
--- Hub gate crossing: the attendant boxes the party (DepositPartyToPC) and warps to the region.
--- Whatever autosave follows must hold each party Pokemon exactly once across party and PC, in RAM
+-- Hub gate crossing: the party travels with the player. A first arrival runs its scene, which
+-- forfeits the autosave; whatever autosave does follow must hold each party Pokemon exactly once across party and PC, in RAM
 -- and after a reboot.
 local function scenarioGate()
   ensureParty()
@@ -941,12 +947,12 @@ local function scenarioGate()
   F.face("Up")
   dueNow()
   local c0 = saves()
-  local boxedAt, taskAt, atTask
+  local emptied, taskAt, atTask = false
   for i = 1, 2400 do
     if not taskAt and (i % 16 == 1) and F.grp() == HUB_GROUP then joypad.set({ A = true }) else joypad.set({}) end
     emu.frameadvance()
     if F.reportCrash("gate") then break end
-    if not boxedAt and F.r8(S.gPartiesCount) == 0 then boxedAt = i end
+    if F.r8(S.gPartiesCount) ~= #mons then emptied = true end
     if not taskAt and saving() then
       taskAt = i
       atTask = monCensus()
@@ -954,9 +960,9 @@ local function scenarioGate()
     if taskAt and not saving() and i - taskAt > 30 then break end
   end
   local left = F.grp() ~= HUB_GROUP
-  F.L(string.format("  gate: boxedAt=%s taskAt=%s at %d/%d saves=%d", tostring(boxedAt), tostring(taskAt), F.grp(), F.mapn(), saves() - c0))
+  F.L(string.format("  gate: taskAt=%s at %d/%d saves=%d", tostring(taskAt), F.grp(), F.mapn(), saves() - c0))
   F.check("gate: the crossing left the hub", left, string.format("grp=%d", F.grp()))
-  F.check("gate: the crossing boxed the party", boxedAt ~= nil)
+  F.check("gate: the party stays with the player through the crossing", not emptied)
   local function conserved(census)
     for _, p in ipairs(mons) do if census[p] ~= 1 then return false end end
     return true
@@ -969,8 +975,8 @@ local function scenarioGate()
   F.idle(60)
   softReset()
   if reboot("continue after the gate crossing") then
-    F.check("gate: the reloaded file holds each Pokemon exactly once", conserved(monCensus()))
     if wrote then
+      F.check("gate: the reloaded file holds each Pokemon exactly once", conserved(monCensus()))
       F.check("gate: the reloaded file is the post-crossing autosave", F.grp() ~= HUB_GROUP, string.format("grp=%d", F.grp()))
     end
   end
@@ -978,6 +984,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   -- Instant text keeps the manual save dialog short; SET battle style skips the switch prompt.
   F.w8(F.sb2() + 0x14, (F.r8(F.sb2() + 0x14) & ~7) | 3)
   F.w16(optAddr(), F.r16(optAddr()) | (1 << 9))

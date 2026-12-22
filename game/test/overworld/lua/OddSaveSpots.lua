@@ -353,6 +353,7 @@ F.run(function()
   -- Route 113: the Glass Workshop door is warp 0 at (33,5); ash grass starts at x 36 on row 6.
   case("ash grass", function()
     if not warp(0, 28, 0, "ash") then F.check("ash: warp to Route 113", false); return end
+    F.w16(F.sb1() + S.SaveBlock1.vars + 0x21 * 2, 250)   -- VAR_REPEL_STEP_COUNT: no wild battle in the ash
     awaitControl(600)
     local function row()
       local t = {}

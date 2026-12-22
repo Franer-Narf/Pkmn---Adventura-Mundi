@@ -11,7 +11,7 @@
 --   5. replay from the west side of the Curator
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/HubIntroTour.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/HubIntroTour.lua adventuramundi.gba
 --
 -- Dialogue is advanced with B, never A: at three of the seven stops the player is left facing a
 -- counter or an attendant, and an A there opens the nurse/mart/travel script instead.
@@ -78,11 +78,12 @@ end
 -- the BOTTOM row — exactly what the Curator re-offer now does (multichoicedefault row 1, so
 -- an A-mash declines). Probe both directions: at the bottom, Down is dead but Up moves.
 local function menuLiveBothWays()
+  if F.scriptMenu() then return true end
   local c0 = F.mcur()
   F.press("Down", 2); F.idle(10)
   if F.mcur() ~= c0 then return true end
   F.press("Up", 2); F.idle(10)
-  return F.mcur() ~= c0
+  return F.mcur() ~= c0 or F.scriptMenu()
 end
 
 local function answer(row, tag)

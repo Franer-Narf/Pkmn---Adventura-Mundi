@@ -89,6 +89,13 @@ F.run(function()
   F.idle(60); F.face("Up")
   F.check("follower is out beside the wardrobe", objectByLocalId(FOLLOWER) ~= nil)
   local tasks0, sprites0, gfx0 = activeTasks(), activeSprites(), playerGraphics()
+  local outfit0 = outfit()
+  local function objects()
+    local n = 0
+    for i = 0, 15 do n = n + (F.r8(S.gObjectEvents + i * S.ObjectEvent.stride) & 1) end
+    return n
+  end
+  local objects0 = objects()
   F.shot("before")
 
   local committed = {}
@@ -103,8 +110,10 @@ F.run(function()
     F.check("round " .. round .. ": follower still out", objectByLocalId(FOLLOWER) ~= nil)
     F.check("round " .. round .. ": tasks back to the field's own", activeTasks() == tasks0,
       string.format("tasks %d -> %d", tasks0, activeTasks()))
-    F.check("round " .. round .. ": sprites back to the field's own", activeSprites() == sprites0,
-      string.format("sprites %d -> %d", sprites0, activeSprites()))
+    -- The mash may end where one more hub resident is near enough to be drawn: a sprite and its shadow.
+    local want = sprites0 + 2 * (objects() - objects0)
+    F.check("round " .. round .. ": sprites back to the field's own", activeSprites() == want,
+      string.format("sprites %d -> %d, want %d", sprites0, activeSprites(), want))
     F.shot(string.format("round%d_outfit%d", round, saved))
     local x, y = F.pos()
     if x ~= WARDROBE_FRONT[1] or y ~= WARDROBE_FRONT[2] then F.leg(WARDROBE_FRONT[1], WARDROBE_FRONT[2]) end
@@ -112,7 +121,7 @@ F.run(function()
   end
   F.L("  committed outfits: " .. table.concat(committed, ","))
   F.check("player walks after the mash", F.ensureFree())
-  F.check("player graphics follow the outfit style", (outfit() // 6 == 0) == (playerGraphics() == gfx0),
+  F.check("player graphics follow the outfit style", (outfit() == outfit0) == (playerGraphics() == gfx0),
     string.format("outfit=%d gfx=%d start=%d", outfit(), playerGraphics(), gfx0))
   F.finish()
 end)

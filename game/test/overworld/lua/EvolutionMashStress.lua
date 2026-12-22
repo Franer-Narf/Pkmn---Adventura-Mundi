@@ -702,6 +702,7 @@ F.run(function()
   end)
   -- The whiteout lands on the last heal location; the bag scenarios want the hub's open floor.
   if F.grp() ~= HUB_GROUP then F.warpTo(1, 0, 0, 0, 0, 0, 0, 0, 0, HUB_GROUP, 0, "hub") end
+  F.dismiss(40)   -- the first visit to the hub opens with the guide's tour
 
   -- 6. Thunder Stone from the bag, with an Egg Pikachu in front of a real Pikachu.
   scenario("stone evolution from the bag", function()
@@ -766,6 +767,7 @@ F.run(function()
                        { "Rare Candy Nincada adds Shedinja under the bag", "ninc19", 1, SPECIES.NINJASK, 20, 4 } }) do
     local tag, tpl, uses, want, wantLevel, fillers = v[1], v[2], v[3], v[4], v[5], v[6]
     scenario(tag, function()
+      F.w8(F.sb2() + S.SaveBlock2.followerSlot, 0)   -- back to the automatic lead after the stone case
       local list = { templates[tpl] }
       for _ = 1, fillers do list[#list + 1] = filler end
       writeParty(list)

@@ -228,6 +228,7 @@ local function verdict(region,tag)
 end
 F.run(function()
  if not F.boot(HUB[1]) then F.check("boot",false);F.finish();return end
+ F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
  for _,v in ipairs({0xDCF,0x51,0xA4B,0x63F8,0x94F,0x95F}) do flag(v,true) end
  F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
  F.check("party setup",setParty())

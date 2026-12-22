@@ -108,7 +108,7 @@ docs/personal-edition/**
 .dev_scripts/
 .migration_scripts/
 
-# Generated per build from pokemonworld.elf by `make symbols` (addresses move each rebuild).
+# Generated per build from adventuramundi.elf by `make symbols` (addresses move each rebuild).
 # The generator (test/overworld/GenLuaSymbols.py) is tracked; its output is not.
 test/overworld/lua/symbols.lua
 test/overworld/lua/symbols.lua.tmp

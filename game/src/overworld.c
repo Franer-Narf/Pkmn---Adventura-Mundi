@@ -1990,7 +1990,8 @@ void UpdateTimeOfDay(bool32 updateBlend)
         gTimeBlend.startBlend = gTimeOfDayBlend[gTimeOfDay];
         gTimeBlend.endBlend = gTimeOfDayBlend[gTimeOfDay];
         gTimeBlend.weight = DEFAULT_WEIGHT;
-        gTimeBlend.altWeight = 0;
+        // Full weight keeps a tileset's own colors; none swaps in the lit windows of its night palettes.
+        gTimeBlend.altWeight = (gTimeOfDay == TIME_DAY) ? DEFAULT_WEIGHT : 0;
     }
 }
 

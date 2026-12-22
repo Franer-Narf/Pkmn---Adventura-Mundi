@@ -1053,9 +1053,11 @@ static void CB2_LoadBerryBlender(void)
         InitBgsFromTemplates(1, sBgTemplates, ARRAY_COUNT(sBgTemplates));
         SetBgTilemapBuffer(1, sBerryBlender->tilemapBuffers[0]);
         SetBgTilemapBuffer(2, sBerryBlender->tilemapBuffers[1]);
+        // The frame loaders read window 0's background, so the windows must exist first.
+        // Coming from the Bag, a stale window 0 would send the frame to another background.
+        InitBerryBlenderWindows();
         LoadUserWindowBorderGfx(0, 1, BG_PLTT_ID(13));
         LoadMessageBoxGfx(0, BLENDER_DLG_WINDOW_BASE_TILE_NUM, BG_PLTT_ID(15));
-        InitBerryBlenderWindows();
 
         sBerryBlender->mainState++;
         sBerryBlender->maxProgressBarValue = 0;
@@ -1506,9 +1508,11 @@ static void InitBlenderBgs(void)
 
     SetBgTilemapBuffer(1, sBerryBlender->tilemapBuffers[0]);
     SetBgTilemapBuffer(2, sBerryBlender->tilemapBuffers[1]);
+    // The frame loaders read window 0's background, so the windows must exist first.
+    // Coming from the Bag, a stale window 0 would send the frame to another background.
+    InitBerryBlenderWindows();
     LoadUserWindowBorderGfx(0, 1, BG_PLTT_ID(13));
     LoadMessageBoxGfx(0, BLENDER_DLG_WINDOW_BASE_TILE_NUM, BG_PLTT_ID(15));
-    InitBerryBlenderWindows();
 
     sBerryBlender->unk0 = 0;
     sBerryBlender->speed = 0;

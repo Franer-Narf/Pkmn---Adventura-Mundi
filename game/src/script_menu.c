@@ -783,13 +783,13 @@ const u8 *ScriptMenu_GetLilycoveSSTidalText(u8 row)
     u8 selection = sLilycoveSSTidalSelections[row];
 
     if (selection == SSTIDAL_SELECTION_CHALET)
-        return COMPOUND_STRING("Comprar chalet");
+        return COMPOUND_STRING("Buy chalet");
 
     if (selection == SSTIDAL_SELECTION_PRIVATE_ISLAND)
     {
         if (FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED))
-            return COMPOUND_STRING("Isla Privada");
-        return COMPOUND_STRING("Comprar isla");
+            return COMPOUND_STRING("Private Island");
+        return COMPOUND_STRING("Buy island");
     }
 
     return sLilycoveSSTidalDestinations[selection];

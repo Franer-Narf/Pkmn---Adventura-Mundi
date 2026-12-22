@@ -34,7 +34,7 @@ local HUB_GROUP = 100
 local CONTEXT_RUNNING = 0
 local BM_ABILITY, ABILITY_RUN_AWAY = 32, 50
 local ACTION_RUN = 3
-local SPECIES_MARSHTOMP = 259
+local SPECIES_BULBASAUR = 1
 local SPECIES_SNEASEL, SPECIES_ZIGZAGOON = 215, 263
 local FLAG_SYS_DEXNAV_SEARCHING, VAR_DEXNAV_SPECIES = 0x948 + 0xBD, 0x40FE
 local TAG_GREEN, TAG_FROSTY = 0x1005, 0x1016
@@ -108,14 +108,7 @@ end
 
 local function localTime() return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes) end
 local function setClock(targetHour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + 30)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, 30, 5) -- day 4: a calm roll of the daily weather in every region, day and night
   F.w8(S.sHoursOverride, 0)
 end
 
@@ -130,8 +123,10 @@ local function giveMon(species)
   F.spin(v // 100, (v // 10) % 10, v % 10); F.idle(20); F.spin(0, 0, 5); F.idle(60); F.bOut(4)
 end
 
+local runAway
 local function warpToCoords(grp, map, x, y, tag)
   for _ = 1, 4 do
+    if inBattle() then runAway() end -- an overworld encounter can reach the player between cases
     F.dbg(); F.sel(0); F.sel(1); F.idle(20)
     F.spin(d(grp)); F.spin(d(map))
     F.press("A", 2)
@@ -161,7 +156,7 @@ local function steer(want)
   return F.r8(S.gActionSelectionCursor) == want
 end
 
-local function runAway()
+function runAway()
   for _ = 1, 4 do
     if not inBattle() then break end
     if isAction() then
@@ -274,7 +269,15 @@ local function run(c)
   -- A land search can also hide the Pokemon on a plain snow tile, so search again until it picks grass.
   setVar(VAR_DEXNAV_SPECIES, species)
   local shaking, searched, ended = {}, false, true
-  for _ = 1, 8 do
+  local function shakeOff() -- a visible wild Pokemon can walk into the player between searches
+    for _ = 1, 600 do
+      if not inBattle() then break end
+      runAway()
+    end
+    if not F.ow() then F.dismiss(10) end
+  end
+  for _ = 1, 30 do
+    shakeOff()
     F.press("R", 2)
     for _ = 1, 240 do
       F.idle(1)
@@ -292,6 +295,7 @@ local function run(c)
     ended = ended and not flag(FLAG_SYS_DEXNAV_SEARCHING)
     if #shaking > 0 then break end
   end
+  shakeOff()
   F.check(tag .. ": R starts a DexNav search", searched)
   F.check(tag .. ": a search shakes the grass", #shaking > 0)
   F.check(tag .. ": the Start menu ends each search", ended)
@@ -343,7 +347,8 @@ local function useCut(tag)
   F.idle(60)
   F.press("A", 2); F.idle(40)
   F.shot(tag .. "_cut_offered")
-  F.press("Down", 2); F.idle(20); F.press("A", 2)
+  F.check(tag .. ": the menu offers Cut", F.selectPartyAction(30)) -- MENU_FIELD_MOVES + FIELD_MOVE_CUT
+  F.press("A", 2)
 end
 
 local function runCut(c)
@@ -393,7 +398,8 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot", false); F.finish(); return end
-  giveMon(SPECIES_MARSHTOMP)
+  giveMon(SPECIES_BULBASAUR) -- a species that can learn Cut
+  F.grantBadges()
   F.check("a Pokemon in the party", F.r8(S.gPartiesCount) >= 1, "n=" .. F.r8(S.gPartiesCount))
   runScript({ SCR_OP_SETMONMOVE, 0, 0, MOVE_CUT & 0xFF, MOVE_CUT >> 8, SCR_OP_ADDITEM, ITEM_CUT_TOOL & 0xFF, ITEM_CUT_TOOL >> 8, 1, 0, SCR_OP_END })
   local only = os.getenv("FROST_CASE")

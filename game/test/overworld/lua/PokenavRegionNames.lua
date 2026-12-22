@@ -54,8 +54,9 @@ F.run(function()
       F.press("Start", 2); F.idle(60)
       offered = F.selectStartIcon(USM_ICO_POKENAV)
       if offered then break end
-      for _ = 1, 4 do F.press("B", 2); F.idle(30) end
+      F.dismiss(30)   -- a story call can ring on the first visit
     end
+    if not offered then F.shot(r.name .. "_nopokenav") end
     F.check(r.name .. ": the Start menu offers the PokeNav", offered)
     F.press("A", 2); F.idle(240)
     local map, cond = optionTile(MAP_Y), optionTile(CONDITION_Y)

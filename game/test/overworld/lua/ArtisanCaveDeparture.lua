@@ -205,7 +205,6 @@ local function crossHoenn(teamChoice, tag)
   path[#path + 1] = {HOENN_ATTENDANT, 4}; path[#path + 1] = {HOENN_ATTENDANT, 3}
   if not F.route(path, tag .. "_walk") then return false end
   F.face("Up"); F.press("A", 3); F.idle(60)
-  if not menu(teamChoice, tag .. "_team") then return false end
   if not menu(1, tag .. "_arrival") then return false end
   if not menu(0, tag .. "_confirm") then return false end
   return awaitMap(HOENN_STANDARD[1], HOENN_STANDARD[2], tag)

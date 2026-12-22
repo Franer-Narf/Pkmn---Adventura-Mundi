@@ -331,7 +331,7 @@ local function battleMash(tag, frames)
   end)
   if result == "ok" and entered and not F.ow() then
     -- Still trading blows: assist the battle to its end and keep mashing through it.
-    result, at = mash(tag .. "_end", 4000, w, function(i)
+    result, at = mash(tag .. "_end", 12000, { A = 60, B = 6, Start = 2, Select = 2, dir = 20 }, function(i)
       assistBattle(i)
       return F.ow()
     end)
@@ -343,6 +343,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   local load = os.getenv("PW_SPAM_LOAD")
   if load then
     client.loadstate(load)
@@ -494,10 +495,13 @@ F.run(function()
   -- The real Fly map from the debug menu: the mash picks a visited town and rides the flight.
   scenario("fly map mash", function()
     for id = 0x957, 0x966 do flag(id) end
+    flag(0x94F + 5)              -- FLAG_BADGE06_GET: Hoenn's Fly badge
+    createMon(6, 50, { 19 })     -- a Charizard to fly on; the map lands nobody without a flyer
+    if not warpMap(0, 19, 0, "fly_from_route104") then return "skip", 0 end   -- Fly needs the open air
     F.dbg(); F.sel(0); F.sel(0)
     local result, at = mash("fly", 2500, { A = 30, Start = 4, Select = 4, L = 6, R = 6, dir = 50 })
     F.L(string.format("  fly: landed at %d/%d", F.grp(), F.mapn()))
-    F.check("fly map mash: the mash flew out of the hub", F.grp() ~= HUB_GROUP)
+    F.check("fly map mash: the mash flew out of Route 104", F.grp() ~= HUB_GROUP and not (F.grp() == 0 and F.mapn() == 19))
     return result, at
   end)
   toHub()
@@ -513,20 +517,19 @@ F.run(function()
   end)
   toHub()
 
-  -- A lead Abra that knows Teleport and Dig, with the party menu's cursor on Dig.
+  -- A lead Diglett that knows Dig, with the party menu's cursor on Dig.
   scenario("dig mash", function()
     if not warpMap(24, 7, 0, "granite_cave_dig") then return "skip", 0 end
-    createMon(63, 50, { 100, 91 })
+    createMon(50, 50, { 91 })
     leadLast()
     F.press("Start", 2); F.idle(60)
     if not F.selectStartIcon(1) then return "skip", 0 end
-    -- Summary heads the action list, so the field moves sit one and two rows down. A confirms Dig
-    -- before the mash starts; a mashed Up or Down before the first A picks Teleport or Flash, which
+    -- The action list names every field move the lead can learn (Dig is 39). A confirms Dig
+    -- before the mash starts; a mashed Up or Down before the first A picks a neighbour, which
     -- the cave refuses. Dig then asks "Escape from here?", and a mashed Down or B answers NO, so the
     -- arming also takes the YES the prompt rests on.
     F.press("A", 2); F.idle(120); F.press("A", 2); F.idle(60)
-    F.press("Down", 2); F.idle(10); F.press("Down", 2); F.idle(10)
-    F.check("dig mash: the cursor rests on Dig", F.cb2() == S.CB2_UpdatePartyMenu and F.mcur() == 2, state())
+    F.check("dig mash: the cursor rests on Dig", F.cb2() == S.CB2_UpdatePartyMenu and F.selectPartyAction(39), state())
     F.press("A", 2)
     local asked = false
     for _ = 1, 1200 do
@@ -550,7 +553,7 @@ F.run(function()
     F.press("Start", 2); F.idle(60)
     if not F.selectStartIcon(1) then return "skip", 0 end
     F.press("A", 2); F.idle(120); F.press("A", 2); F.idle(60)
-    F.press("Down", 2); F.idle(10)
+    F.selectPartyAction(38)
     local result, at = mash("teleport", 1800, { A = 40, B = 4, Start = 2, dir = 20 })
     F.L(string.format("  teleport: ended at %d/%d", F.grp(), F.mapn()))
     return result, at

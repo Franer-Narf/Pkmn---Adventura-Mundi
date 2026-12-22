@@ -1,9 +1,11 @@
-# Pokémon World — Changelog
+# Pokémon Adventura Mundi — Changelog
 
 All notable player-facing changes. For the full feature reference see
 [FEATURES.md](FEATURES.md); for credits see [CREDITS.md](CREDITS.md).
 
 ## Unreleased
+
+**The game is now Pokémon Adventura Mundi.** The title screen, the main menu and the ROM files carry the new name: `adventuramundi.gba` (English) and `adventuramundi-es.gba` (Spanish). Rename an existing `.sav` once so the emulator finds it.
 
 **Save format v15 loads v14 saves.** Existing Pokémon start with no ribbon title. Once saved in v15, that save requires a v15-compatible ROM.
 

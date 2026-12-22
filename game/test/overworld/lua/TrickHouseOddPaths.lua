@@ -28,7 +28,7 @@
 -- Debug setup only reaches scenes: flags, VAR_TRICK_HOUSE_LEVEL, the party, items, warp scripts.
 -- PW_TRICK_ONLY=<n> runs only scenario n; PW_TRICK_TEXT=0..3 sets the text speed (default 3).
 --
--- Run: test/overworld/mgba-run.sh test/overworld/lua/TrickHouseOddPaths.lua pokemonworld.gba
+-- Run: test/overworld/mgba-run.sh test/overworld/lua/TrickHouseOddPaths.lua adventuramundi.gba
 --        --out _pwtest/trick --env PW_MAX_FRAMES=900000 --timeout 1800
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
@@ -55,9 +55,10 @@ local function puzzleMap(level) return 3 + level end
 local ROUTE110 = { 0, 25 }
 local USM_ICO_PARTY, USM_ICO_BAG, USM_ICO_SAVE = 1, 2, 7
 local POCKET_ITEMS = 0
-local SPECIES_MACHOP = 66
+-- The party menu lists what a species can learn: Abra has Dig and Teleport, Machop breaks and pushes.
+local SPECIES_ABRA, SPECIES_MACHOP = 63, 66
 local MOVE_DIG, MOVE_TELEPORT, MOVE_ROCK_SMASH, MOVE_STRENGTH = 91, 100, 249, 70
-local ROW_DIG, ROW_TELEPORT = 1, 2          -- SUMMARY, then the known field moves in move order
+local ROW_DIG, ROW_TELEPORT = 39, 38        -- field action ids: MENU_FIELD_MOVES (30) + FieldMove
 local ITEM_ESCAPE_ROPE = 120
 local DECORCAT_ORNAMENT = 3
 local DECOR_RED_TENT, DECOR_BLUE_TENT, DECOR_SOLID_BOARD = 31, 32, 33
@@ -411,12 +412,9 @@ local function tryFieldMove(tag, row)
   F.idle(40)
   F.w8(S.sMenu + 2, 0)
   F.press("A", 3); F.idle(50)
-  for _ = 1, 6 do
-    if F.mcur() == row then break end
-    F.press("Down", 2); F.idle(12)
-  end
+  local listed = F.findPartyAction(row)
   F.shot(tag .. "_actions")
-  if F.mcur() ~= row then backToField(tag); return false, "action cursor at " .. F.mcur() end
+  if not listed then backToField(tag); return false, "action cursor at " .. F.mcur() end
   F.press("A", 3)
   for _ = 1, 40 do F.idle(2); said:note() end
   F.shot(tag .. "_answer")
@@ -1099,8 +1097,9 @@ local function setup()
   if not F.boot(100) then return false end
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (F.r16(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | TEXT_SPEED)
   addItem(ITEM_ESCAPE_ROPE, 3)
-  F.check("setup: a Machop leads (Dig, Teleport, Rock Smash, Strength)",
-    createMon(SPECIES_MACHOP, 50, { MOVE_DIG, MOVE_TELEPORT, MOVE_ROCK_SMASH, MOVE_STRENGTH }) == 1)
+  F.check("setup: an Abra leads (Dig, Teleport) and a Machop follows (Rock Smash, Strength)",
+    createMon(SPECIES_ABRA, 50, { MOVE_DIG, MOVE_TELEPORT }) == 1
+      and createMon(SPECIES_MACHOP, 50, { MOVE_ROCK_SMASH, MOVE_STRENGTH }) == 2)
   for _, f in ipairs(FLAG_BADGE) do flagSet(f) end
   flagSet(FLAG_HOENN_CHAMPION)
   flagSet(FLAG_SYS_POKEMON_GET)

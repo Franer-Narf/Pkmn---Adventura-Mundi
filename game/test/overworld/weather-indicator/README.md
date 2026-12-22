@@ -10,7 +10,7 @@ test/overworld/weather-indicator/run.sh "$(mktemp -d)"
 
 `run.sh` builds the shared [world-menu-theme fixture](../world-menu-theme/fixture.c) (case 43
 seeds the lead with Rain Dance, Sunny Day, Hail and Sandstorm), reads the addresses it needs from
-`pokemonworld.elf`, and runs [capture.lua](capture.lua) once in a wild single battle and once in
+`adventuramundi.elf`, and runs [capture.lua](capture.lua) once in a wild single battle and once in
 a wild double battle. It needs the patched `mgba-headless` described in
 [the native verification guide](../mgba/README.md).
 

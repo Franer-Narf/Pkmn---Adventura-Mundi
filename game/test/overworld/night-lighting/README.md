@@ -81,21 +81,21 @@ fixture builder verifies unused ROM padding and patches only disposable copies.
 
 ```sh
 python3 test/overworld/visual-features/build_fixture.py --repo . \
-  --rom /tmp/lighting-after/pokemonworld.gba --elf /tmp/lighting-after/pokemonworld.elf \
+  --rom /tmp/lighting-after/adventuramundi.gba --elf /tmp/lighting-after/adventuramundi.elf \
   --source test/overworld/night-lighting/fixture.c --out /tmp/lighting-capture
 python3 test/overworld/night-lighting/run_captures.py --repo "$PWD" \
   --fixture /tmp/lighting-capture --out /tmp/lighting-runs/after
 python3 test/overworld/visual-features/build_fixture.py --repo . \
-  --rom /tmp/lighting-after/pokemonworld.gba --elf /tmp/lighting-after/pokemonworld.elf \
+  --rom /tmp/lighting-after/adventuramundi.gba --elf /tmp/lighting-after/adventuramundi.elf \
   --source test/overworld/night-lighting/lifecycle_fixture.c --out /tmp/lighting-lifecycle
 python3 test/overworld/visual-features/run_fixture.py --repo "$PWD" \
   --fixture /tmp/lighting-lifecycle --suite test/overworld/night-lighting/lifecycle.lua \
   --out /tmp/lighting-runs/lifecycle
-PW_OUT=/tmp/lighting-runs/regression test/overworld/run-all.sh /tmp/lighting-after/pokemonworld.gba \
+PW_OUT=/tmp/lighting-runs/regression test/overworld/run-all.sh /tmp/lighting-after/adventuramundi.gba \
   > /tmp/lighting-sweep.log 2>&1
 cp /tmp/lighting-sweep.log /tmp/lighting-runs/regression/sweep.log
 python3 test/overworld/viridian-art/run_suite.py --repo . \
-  --suite test/overworld/night-lighting/delivery.lua --rom /tmp/lighting-after/pokemonworld.gba \
+  --suite test/overworld/night-lighting/delivery.lua --rom /tmp/lighting-after/adventuramundi.gba \
   --save /tmp/lighting-runs/lifecycle/VisualReview.sav --out /tmp/lighting-runs/delivery
 ```
 

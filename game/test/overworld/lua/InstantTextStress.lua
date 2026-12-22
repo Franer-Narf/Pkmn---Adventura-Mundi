@@ -8,7 +8,7 @@
 -- field on a different map, or draws the field message box with a palette index no message colour
 -- uses (the global text colour table leaking from another window, see text.c AddTextPrinter).
 --
--- Run: test/overworld/mgba-run.sh test/overworld/lua/InstantTextStress.lua pokemonworld.gba
+-- Run: test/overworld/mgba-run.sh test/overworld/lua/InstantTextStress.lua adventuramundi.gba
 -- PW_ITS_ONLY=<text> runs the cases whose tag contains <text>.
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
@@ -17,7 +17,7 @@ local S = require("symbols")
 local F = require("lib").new(S, "InstantTextStress")
 
 local ONLY = os.getenv and os.getenv("PW_ITS_ONLY") or nil
-local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
+local CONTEXT_RUNNING = 0
 local TEXT_SPEED_INSTANT = 3
 local MAIN_VBLANK_COUNTER1 = 0x20
 local SYS = 0x948
@@ -29,6 +29,7 @@ local ICON_POKEDEX, ICON_POKENAV, ICON_TRAINER = 0, 3, 5
 local ITEM_MASTER_BALL = 4
 local ITEM_CUT_TOOL, ITEM_SURF_TOOL, ITEM_ROCK_SMASH_TOOL, ITEM_STRENGTH_TOOL, ITEM_WATERFALL_TOOL = 875, 876, 877, 878, 879
 local MOVE_CUT, MOVE_STRENGTH, MOVE_FLASH, MOVE_ROCK_SMASH, MOVE_SURF, MOVE_WATERFALL = 15, 70, 148, 249, 57, 127
+local SPECIES_BULBASAUR = 1
 local SPECIES_MACHOP, SPECIES_LAPRAS, SPECIES_PIDGEY, SPECIES_SCYTHER = 66, 131, 16, 123
 local REGION_JOHTO = 2
 local VAR_BUG_CONTEST_STATE = 0xA080 + 0x0E
@@ -37,7 +38,7 @@ local BUG_CONTEST_LIMIT = 60 * 60 * 8
 local function vblank() return F.r32(S.gMain + MAIN_VBLANK_COUNTER1) end
 local function optWord() return F.r16(F.sb2() + S.SaveBlock2.optionsU16) end
 local function hasControl()
-  return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) == CONTEXT_SHUTDOWN
+  return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) ~= CONTEXT_RUNNING
 end
 local function setFlag(id)
   local a = F.sb1() + S.SaveBlock1.flags + (id // 8)
@@ -299,6 +300,8 @@ F.run(function()
 
   -- field moves, by a party Pokemon that knows them, unlocked by the tool items
   giveMon(SPECIES_MACHOP, 50, { MOVE_CUT, MOVE_ROCK_SMASH, MOVE_STRENGTH, MOVE_FLASH })
+  giveMon(SPECIES_BULBASAUR, 50, { MOVE_CUT }) -- Machop cannot learn Cut
+  F.grantBadges()
   giveMon(SPECIES_LAPRAS, 50, { MOVE_SURF, MOVE_WATERFALL })
   for _, it in ipairs({ ITEM_CUT_TOOL, ITEM_SURF_TOOL, ITEM_ROCK_SMASH_TOOL, ITEM_STRENGTH_TOOL, ITEM_WATERFALL_TOOL }) do addItem(it, 1) end
   F.check("field move party", F.r8(S.gPartiesCount) >= 3, "party=" .. F.r8(S.gPartiesCount))

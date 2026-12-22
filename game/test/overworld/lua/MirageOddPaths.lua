@@ -49,7 +49,7 @@ local SEA_TRAINERS = { 165, 168, 455, 378, 387, 580, 675, 676 }
 
 local SPECIES_SWAMPERT, SPECIES_LAPRAS = 260, 131
 local MOVE_SURF, MOVE_DIG, MOVE_ROCK_SMASH = 57, 91, 249
-local ROW_DIG = 1
+local ROW_DIG = 39   -- field action id: MENU_FIELD_MOVES (30) + FIELD_MOVE_DIG
 local ITEM_ESCAPE_ROPE, ITEM_ROOT_FOSSIL, ITEM_CLAW_FOSSIL = 120, 168, 169
 local ITEM_SURF_TOOL, ITEM_ROCK_SMASH_TOOL = 876, 877
 local FILLER_ITEM_FIRST = 28
@@ -425,7 +425,7 @@ local function dig(tag)
   for _ = 1, 240 do F.idle(4); if inPartyMenu() then break end end
   F.idle(40)
   F.press("A", 3); F.idle(50)
-  for _ = 1, ROW_DIG do F.press("Down", 2); F.idle(12) end
+  F.selectPartyAction(ROW_DIG)
   F.shot(tag .. "_actions")
   F.press("A", 3); F.idle(60)
   for _ = 1, 20 do
@@ -755,6 +755,7 @@ F.run(function()
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (F.r16(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | textSpeed)
   if os.getenv("PW_MIRAGE_FEMALE") == "1" then F.w8(F.sb2() + S.SaveBlock2.playerGender, 1) end
   F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.grantBadges()
   flagSet(FLAG_SYS_POKEMON_GET, true)
   for _, id in ipairs(SEA_TRAINERS) do flagSet(TRAINER_FLAGS_START + id, true) end
   createMon(SPECIES_SWAMPERT, 70, { MOVE_DIG, MOVE_SURF, MOVE_ROCK_SMASH })

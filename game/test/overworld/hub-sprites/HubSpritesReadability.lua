@@ -9,12 +9,7 @@ local targets={{"Route35_10_39",18,0},{"Route35_12_16",17,0},{"Route35_12_19",16
 local function clock(hour)
   -- Set the synthetic save's clock so a map reload keeps this time. Debug hour
   -- overrides alone are cleared by the real warp path.
-  local off=F.sb2()+S.SaveBlock2.localTimeOffset
-  local h,m=F.rs8(S.gLocalTime+S.Time.hours),F.rs8(S.gLocalTime+S.Time.minutes)
-  local delta=((h*60+m)-(hour*60+30))%(24*60)
-  local mm=F.rs8(off+S.Time.minutes)+delta%60
-  F.w8(off+S.Time.minutes,mm%60)
-  F.w8(off+S.Time.hours,(F.rs8(off+S.Time.hours)+delta//60+mm//60)%24)
+  F.setLocalTime(hour, 30)
 end
 F.run(function()
   if not F.boot(100) then F.finish();return end

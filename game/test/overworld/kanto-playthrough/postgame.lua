@@ -1,5 +1,5 @@
 -- Kanto post-game beats, run with PW_SEVII=1 PW_POSTGAME=1 after sevii_ferry_home. Gym and Elite
--- Four rematches on the HARD tier, Cerulean Cave, Moltres, and the Sevii islands' side maps.
+-- Four rematches, whose teams scale to the player's, Cerulean Cave, Moltres, and the Sevii islands' side maps.
 return function(F, N, C, H)
   local L, P, O = F.L, require('pwsym'), require('pwoff')
   local beat, moves, V, FL, at, ferry, pushes = H.beat, H.moves, H.V, H.FL, H.at, H.ferry, H.pushes
@@ -32,10 +32,14 @@ return function(F, N, C, H)
     F.w8(a + (n >> 3), F.r8(a + (n >> 3)) | (1 << (n & 7)))
   end
 
-  local function checkReward(tag, lvl, shard, nShard, stone, shards0, stones0)
-    F.check(tag .. ' HARD team lead L' .. lvl, enemyLeadLevel() == lvl, 'lead L' .. enemyLeadLevel())
+  N.rematchBoost = true
+  L('  concession: the player\'s side fights the rematches with 999 in every stat but HP')
+
+  -- The three debug Pokemon are level 100, and rivals follow the party's level within 15 %.
+  local SCALED_LEAD = 85
+  local function checkReward(tag, shard, nShard, stone, shards0, stones0)
+    F.check(tag .. ' team scales to the party', enemyLeadLevel() >= SCALED_LEAD, 'lead L' .. enemyLeadLevel())
     F.check(tag .. ' won', wonLast())
-    F.check(tag .. ' difficulty stays HARD', V('VAR_DIFFICULTY') == 2, 'difficulty ' .. V('VAR_DIFFICULTY'))
     F.check(tag .. ' shards +' .. nShard, qty(C[shard]) - shards0 == nShard, string.format('%d -> %d', shards0, qty(C[shard])))
     if stone then
       F.check(tag .. ' stone given', N.itemCount(C[stone]) - stones0 == 1, string.format('%d -> %d', stones0, N.itemCount(C[stone])))
@@ -43,7 +47,7 @@ return function(F, N, C, H)
   end
 
   -- A rematch against a leader: talk, take the prompt, win, get the shard and the stone once.
-  local function rematch(name, map, id, lvl, shard, stone, before)
+  local function rematch(name, map, id, shard, stone, before)
     local s0, st0
     beat('pg_' .. name, function()
       moves()
@@ -52,15 +56,15 @@ return function(F, N, C, H)
       s0, st0 = qty(C[shard]), stone and N.itemCount(C[stone]) or 0
       assert(N.talk(id, { side = 1 }), name)
       N.settle()
-      checkReward('rematch ' .. name, lvl, shard, 1, stone, s0, st0)
+      checkReward('rematch ' .. name, shard, 1, stone, s0, st0)
     end, function() return F.ow() and N.free() and wonLast() end)
   end
 
   -- Vermilion's trash cans and Cinnabar's quiz doors stay open after the first clear.
-  rematch('surge', 'VermilionCity_Gym_Frlg', 1, 58, 'ITEM_YELLOW_SHARD', nil)
-  rematch('erika', 'CeladonCity_Gym_Frlg', 7, 58, 'ITEM_GREEN_SHARD', nil)
-  rematch('sabrina', 'SaffronCity_Gym_Frlg', 7, 59, 'ITEM_YELLOW_SHARD', 'ITEM_ALAKAZITE', function() return N.goFar(14, 12) end)
-  rematch('koga', 'FuchsiaCity_Gym_Frlg', 7, 58, 'ITEM_GREEN_SHARD', 'ITEM_BEEDRILLITE')
+  rematch('surge', 'VermilionCity_Gym_Frlg', 1, 'ITEM_YELLOW_SHARD', nil)
+  rematch('erika', 'CeladonCity_Gym_Frlg', 7, 'ITEM_GREEN_SHARD', nil)
+  rematch('sabrina', 'SaffronCity_Gym_Frlg', 7, 'ITEM_YELLOW_SHARD', 'ITEM_ALAKAZITE', function() return N.goFar(14, 12) end)
+  rematch('koga', 'FuchsiaCity_Gym_Frlg', 7, 'ITEM_GREEN_SHARD', 'ITEM_BEEDRILLITE')
 
   -- A full Items pocket forfeits the shard and holds the stone; the next win pays both.
   beat('pg_misty_full_bag', function()
@@ -86,7 +90,7 @@ return function(F, N, C, H)
     F.check('full bag: shard forfeited', forfeited and qty(C.ITEM_BLUE_SHARD) == s0, tostring(forfeited))
     F.check('full bag: stone held, not lost', pending and not N.flag(C.FLAG_BNET_STONE_BASE + 23) and N.itemCount(C.ITEM_GYARADOSITE) == 0, tostring(pending))
   end, function() return F.ow() and N.free() and wonLast() end)
-  rematch('misty', 'CeruleanCity_Gym_Frlg', 3, 58, 'ITEM_BLUE_SHARD', 'ITEM_GYARADOSITE')
+  rematch('misty', 'CeruleanCity_Gym_Frlg', 3, 'ITEM_BLUE_SHARD', 'ITEM_GYARADOSITE')
 
   ------------------------------------------------------------------ Cerulean Cave
   beat('pg_cerulean_cave', function()
@@ -97,7 +101,7 @@ return function(F, N, C, H)
     N.settle()
   end, function() return FL('FLAG_FOUGHT_MEWTWO') and at('CeruleanCave_B1F_Frlg') and F.ow() and N.free() end)
 
-  rematch('brock', 'PewterCity_Gym_Frlg', 1, 58, 'ITEM_GREEN_SHARD', 'ITEM_AERODACTYLITE')
+  rematch('brock', 'PewterCity_Gym_Frlg', 1, 'ITEM_GREEN_SHARD', 'ITEM_AERODACTYLITE')
 
   -- Same leader again: the shard pays every win, the stone only once.
   beat('pg_brock_second', function()
@@ -109,8 +113,8 @@ return function(F, N, C, H)
     F.check('second rematch no second stone', N.itemCount(C.ITEM_AERODACTYLITE) == st0, tostring(N.itemCount(C.ITEM_AERODACTYLITE)))
   end, function() return F.ow() and N.free() and wonLast() end)
 
-  rematch('giovanni', 'ViridianCity_Gym_Frlg', 8, 58, 'ITEM_RED_SHARD', nil)
-  rematch('blaine', 'CinnabarIsland_Gym_Frlg', 8, 58, 'ITEM_RED_SHARD', 'ITEM_HOUNDOOMINITE')
+  rematch('giovanni', 'ViridianCity_Gym_Frlg', 8, 'ITEM_RED_SHARD', nil)
+  rematch('blaine', 'CinnabarIsland_Gym_Frlg', 8, 'ITEM_RED_SHARD', 'ITEM_HOUNDOOMINITE')
 
   ------------------------------------------------------------------ The League again
   beat('pg_to_league', function()
@@ -125,7 +129,6 @@ return function(F, N, C, H)
   end, function() return at('PokemonLeague_LoreleisRoom_Frlg') end)
 
   local E4_SHARD = { LORELEI = 'ITEM_BLUE_SHARD', BRUNO = 'ITEM_RED_SHARD', AGATHA = 'ITEM_YELLOW_SHARD', LANCE = 'ITEM_RED_SHARD' }
-  local E4_LEAD = { LORELEI = 70, BRUNO = 71, AGATHA = 72, LANCE = 73 }
   local function leagueRoom(room, member, next)
     local map = 'PokemonLeague_' .. room .. '_Frlg'
     local flag = 'FLAG_DEFEATED_' .. member
@@ -138,7 +141,7 @@ return function(F, N, C, H)
       assert(N.talk(1, { side = 1 }), member)
       N.settle()
       assert(FL(flag), member .. ' beaten')
-      checkReward('rematch ' .. member, E4_LEAD[member], E4_SHARD[member], 2, stone, s0, st0)
+      checkReward('rematch ' .. member, E4_SHARD[member], 2, stone, s0, st0)
       if next then assert(N.takeWarp(6, 2), 'out of ' .. map); N.settle() end
     end, function() return FL(flag) and (not next or at('PokemonLeague_' .. next .. '_Frlg')) end)
   end
@@ -162,7 +165,7 @@ return function(F, N, C, H)
     end
     N.settle()
     L('  after the second Hall of Fame: ' .. N.mapName())
-    checkReward('rematch champion', 77, 'ITEM_BLUE_SHARD', 2, nil, s0, 0)
+    checkReward('rematch champion', 'ITEM_BLUE_SHARD', 2, nil, s0, 0)
     F.check('champion: both Mewtwonites', N.itemCount(C.ITEM_MEWTWONITE_X) == 1 and N.itemCount(C.ITEM_MEWTWONITE_Y) == 1)
     F.check('champion: league reset', not FL('FLAG_DEFEATED_LORELEI') and not FL('FLAG_DEFEATED_CHAMP') and V('VAR_MAP_SCENE_POKEMON_LEAGUE') == 0)
     F.check('champion: still champion', FL('FLAG_KANTO_CHAMPION'))

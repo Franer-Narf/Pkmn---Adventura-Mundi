@@ -7,6 +7,12 @@ local function bytes(addr,n)
  for i=0,n-1 do t[#t+1]=string.char(F.r8(addr+i)) end
  return table.concat(t)
 end
+-- Everything but the encrypted block, whose friendship and Egg cycles the walk itself changes.
+local function partyIdentity()
+ local t={}
+ for i=0,5 do t[#t+1]=bytes(S.gParties+i*100,28)..bytes(S.gParties+i*100+80,20) end
+ return table.concat(t)
+end
 local function setFlag(id)
  local a=F.sb1()+S.SaveBlock1.flags+id//8
  F.w8(a,F.r8(a)|(1<<(id%8)))
@@ -16,11 +22,12 @@ local function flag(id)
  return (F.r8(a)&(1<<(id%8)))~=0
 end
 local function menuLiveBothWays()
+ if F.scriptMenu() then return true end
  local c0=F.mcur()
  F.press("Down",2);F.idle(10)
  if F.mcur()~=c0 then return true end
  F.press("Up",2);F.idle(10)
- return F.mcur()~=c0
+ return F.mcur() ~= c0 or F.scriptMenu()
 end
 local function answerYes()
  for _=1,30 do
@@ -41,7 +48,7 @@ F.run(function()
  F.idle(1100);setFlag(0xDCF)
  F.check("controlled arrival to hub",F.warpTo(1,0,0,0,0,0,0,0,0,100,0,"hub_tour"))
  F.check("control before tour",F.ensureFree())
- local party=bytes(S.gParties,600)
+ local party=partyIdentity()
  local count=F.r8(S.gPartiesCount)
  local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)
  local name=bytes(F.sb2()+S.SaveBlock2.playerName,8)
@@ -69,7 +76,7 @@ F.run(function()
   F.shot("tour_page_"..i)
   if F.ensureFree() then break end
  end
- F.check("tour keeps party",bytes(S.gParties,600)==party and F.r8(S.gPartiesCount)==count)
+ F.check("tour keeps party",partyIdentity()==party and F.r8(S.gPartiesCount)==count)
  F.check("tour keeps boxes",bytes(F.r32(S.gPokemonStoragePtr),34144)==boxes)
  F.check("tour keeps identity",bytes(F.sb2()+S.SaveBlock2.playerName,8)==name and F.r8(F.sb2()+S.SaveBlock2.playerGender)==gender)
  local sameProgress=true

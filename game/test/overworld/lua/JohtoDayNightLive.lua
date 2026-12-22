@@ -21,7 +21,7 @@
 -- mons) and FLAG_NIGHT_POKEMON is CLEAR (revealing the night ones).
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/JohtoDayNightLive.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/JohtoDayNightLive.lua adventuramundi.gba
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -54,22 +54,13 @@ local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- gLocalTime = sRtc - localTimeOffset (RtcCalcLocalTime, src/rtc.c:319), so winding the offset
--- FORWARD winds the in-game clock BACK. Work in total minutes so the hour and minute borrows
--- resolve together, and land on :30 — half an hour from either boundary, which keeps this correct
--- even though gLocalTime is only recomputed on the tick.
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
+-- Land on :30, half an hour from either boundary.
 --
 -- sHoursOverride (the debug time menu) is NOT usable here: LoadMapFromWarp zeroes it at
 -- src/overworld.c:989, eighteen lines before the day/night hook at :1007.
 local function setLocalTime(targetHour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + 30)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, 30)
 end
 
 -- Resolve by LOCAL ID, never by array index: gObjectEvents order is spawn order and moves. Return
@@ -232,13 +223,13 @@ F.run(function()
   -- night, and the flags, the saved objects and the saved layout are all stale on that one map.
   --
   -- Building the state this needs is the whole difficulty, and the obvious way does not work:
-  -- localTimeOffset IS save data, so winding it after the save is undone by the reload (the first
+  -- the clock IS save data, so winding it after the save is undone by the reload (the first
   -- run of this suite failed exactly there, reporting `resumed: clock 14:30`). In real play the
   -- disagreement comes from the RTC advancing while the game is off, which an emulator run cannot
   -- reproduce.
   --
   -- sHoursOverride can. It is the debug time menu's lever, it lives in EWRAM, and it is NOT saved:
-  --   wind localTimeOffset (saved) to NIGHT, then override the displayed hour back to DAY, so the
+  --   wind the clock (saved) to NIGHT, then override the displayed hour back to DAY, so the
   --   world stays day and the SAVE captures day flags + a day object array against a night clock.
   --   reboot_core() clears EWRAM, the override vanishes, and the reloaded save reads NIGHT.
   -- Both writes happen with no frame advance between them, so the tick cannot fire in the gap.

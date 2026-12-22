@@ -43,17 +43,10 @@ local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- Same clock lever DayNightTint.lua uses: wind SaveBlock2.localTimeOffset so gLocalTime lands on
+-- Same clock lever DayNightTint.lua uses: F.setLocalTime puts gLocalTime on
 -- the requested minute, then force the TOD tick.
 local function setClock(targetHour, targetMin)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + targetMin)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, targetMin)
   F.w8(S.sHoursOverride, 0)
   F.w16(S.gTimeUpdateCounter, 0)
   F.idle(120)

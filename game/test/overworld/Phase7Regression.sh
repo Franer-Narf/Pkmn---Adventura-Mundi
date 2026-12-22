@@ -10,7 +10,7 @@ bundle=$1
 legacy69=$2
 legacy77=$3
 work=$4
-rom="$bundle/pokemonworld.gba"
+rom="$bundle/adventuramundi.gba"
 lua=test/overworld/lua
 mkdir -p "$work"
 

@@ -23,7 +23,7 @@
 -- and night passes are interleaved rather than run map-by-map for exactly that reason.
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/JohtoDayNightWorld.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/JohtoDayNightWorld.lua adventuramundi.gba
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -57,18 +57,11 @@ local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- gLocalTime = sRtc - localTimeOffset, so winding the offset forward winds the clock back. Land on
--- :30, half an hour from either boundary. sHoursOverride cannot be used: LoadMapFromWarp zeroes it
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
+-- Land on :30, half an hour from either boundary. sHoursOverride cannot be used: LoadMapFromWarp zeroes it
 -- (src/overworld.c:989) eighteen lines before the day/night hook at :1007.
 local function setLocalTime(targetHour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + 30)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, 30)
 end
 
 local function layoutId() return F.r16(F.sb1() + SB1_MAPLAYOUT) end

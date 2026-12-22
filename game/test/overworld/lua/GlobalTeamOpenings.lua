@@ -60,6 +60,7 @@ local function travel(region)
 end
 F.run(function()
   if not F.boot(100) then F.check("own new game boots",false);F.finish();return end
+  F.grantInternational() -- the gates and the Hub Pass open with the Hoenn League
   flag(0xDCF);flag(0x51);flag(0xA4B)
   F.check("one Pokemon setup",setupParty())
   for region=1,3 do

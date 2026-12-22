@@ -7,12 +7,12 @@
 -- One run, with the clock set to 23:38 as New Bark's wall clock sets it (the offset, not the RTC):
 --   1. A contest before midnight, retired with a catch. Prize, parked party back, daily flag set,
 --      the attendant refuses.
---   2. Save in the gate, wait there until the RTC passes midnight, soft reset and Continue the
+--   2. Save in the gate, wait there until the clock passes midnight, soft reset and Continue the
 --      pre-midnight save. The new day must clear the flag, and the attendant lets the player in.
 --   3. That contest runs out its clock (the player walks until "Time's up"): the limit must fire
 --      at 8 minutes of frames, then judging, prize, party, flag and refusal as above.
 --   4. The local clock is wound to 23:57 two days on (the day change clears the flag), a third
---      contest starts, the RTC rolls over midnight while it runs, and its clock runs out. The new
+--      contest starts, the clock rolls over midnight while it runs, and its clock runs out. The new
 --      day's flag must be set by the end and the attendant must refuse.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/BugContestDayChange.lua <rom>
@@ -74,17 +74,9 @@ local function clock()
   local d, h, m, s = now()
   return string.format("day %d %02d:%02d:%02d", d, h, m, s)
 end
--- gLocalTime = RTC - localTimeOffset; move the offset so the local clock reads the target.
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
 local function windTo(days, h, m)
-  local o = F.sb2() + S.SaveBlock2.localTimeOffset
-  local function secs(d, hh, mm, ss) return ((d * 24 + hh) * 60 + mm) * 60 + ss end
-  local d0, h0, m0, s0 = now()
-  local off = secs(F.rs16(o), F.rs8(o + 2), F.rs8(o + 3), F.rs8(o + 4))
-  local rtc = secs(d0, h0, m0, s0) + off
-  local new = rtc - secs(days, h, m, 0)
-  local nd = new // 86400
-  local r = new - nd * 86400
-  F.w16(o, nd & 0xFFFF); F.w8(o + 2, r // 3600); F.w8(o + 3, (r % 3600) // 60); F.w8(o + 4, r % 60)
+  F.setLocalTime(h, m, days)
 end
 
 local function bagQty(id)
@@ -257,8 +249,8 @@ F.run(function()
   F.check("setup: debug Set Party ran", count() >= 1, "count=" .. count())
   -- What New Bark's wall clock leaves (InitTimeBasedEvents): the flag and today's day number.
   sb1Flag(FLAG_SYS_CLOCK_SET, true)
-  windTo((now()), 23, 38)
-  var(VAR_DAYS, (now()))
+  windTo((now()), 20, 0)   -- a contest that ends early takes over two hours of world time
+  var(VAR_DAYS, (now()) - 1)   -- gLocalTime.days counts from 1, VAR_DAYS from 0
   F.L("  clock set at " .. clock())
   local day0 = now()
   local ok = F.warpTo(0, 8, 3, 0, 0, 7, 0, 0, 0, GATE_G, GATE_M, "gate")
@@ -268,6 +260,8 @@ F.run(function()
   contest("before midnight", true)
   F.check("the first contest ended before midnight", (now()) == day0, clock())
 
+  -- No world time passes with the game off, so save with midnight about a minute away.
+  windTo(day0, 23, 0)
   F.check("save in the gate", driveSave() == "done")
   for _ = 1, 400 do
     if (now()) ~= day0 then break end
@@ -279,8 +273,14 @@ F.run(function()
   if not F.check("continued the pre-midnight save", F.boot(GATE_G, true)) then F.finish(); return end
   F.idle(60)
   F.L("  continued at " .. clock() .. " days var=" .. var(VAR_DAYS))
+  for _ = 1, 100 do
+    if (now()) ~= day0 then break end
+    F.idle(60)
+  end
+  -- The field settles the day change on its own timer, once every 0x1000 frames or so.
+  for _ = 1, 160 do if not daily() then break end F.idle(60) end
   F.check("Continue on the new day clears the day's flag", not daily(), clock())
-  F.check("Continue on the new day records it", var(VAR_DAYS) == (now()), var(VAR_DAYS) .. " vs " .. (now()))
+  F.check("Continue on the new day records it", var(VAR_DAYS) == (now()) - 1, var(VAR_DAYS) .. " vs " .. (now()))
   contest("after Continue", false)
 
   local d = now()
@@ -291,6 +291,7 @@ F.run(function()
   setJohto()
   F.check("back at the gate on the wound clock", ok, where())
   F.check("the wound day change clears the flag", not daily(), clock())
+  windTo((now()), 20, 0)   -- the eight minutes of the contest are over six hours of world time
   local before = now()
   contest("across midnight", false)
   F.check("the third contest crossed midnight", (now()) == before + 1, clock())

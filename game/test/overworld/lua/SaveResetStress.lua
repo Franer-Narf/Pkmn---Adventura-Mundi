@@ -119,6 +119,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   giveMon(2, 5, 4)
   giveMon(0, 2, 5)
   F.check("party of two", F.r8(S.gPartiesCount) == 2, "n=" .. F.r8(S.gPartiesCount))
@@ -265,8 +266,8 @@ F.run(function()
     if which == "new" then saved = new end
   end
 
-  -- Soft reset mid gate crossing: the crossing boxes the party in RAM before the warp, so a reset
-  -- partway must bring back the hub save with the party still carried.
+  -- Soft reset mid gate crossing: the party crosses with the player, so a reset partway must bring
+  -- back the hub save with the same party.
   for _, off in ipairs({ 1, 20, 60 }) do
     if F.grp() ~= HUB_GROUP then F.warpTo(1, 0, 0, 0, 0, 0, 0, 0, 0, HUB_GROUP, 0, "hub") end
     if not F.ensureFree() then F.dismiss(10) end
@@ -280,15 +281,15 @@ F.run(function()
       break
     end
     F.face("Up")
-    local boxed = -1
-    for i = 1, 600 do
+    local crossed = -1
+    for i = 1, 1200 do
       if i % 16 == 1 then joypad.set({ A = true }) else joypad.set({}) end
       emu.frameadvance()
-      if F.r8(S.gPartiesCount) == 0 and boxed < 0 then boxed = i end
-      if boxed >= 0 and i - boxed >= off then break end
+      if F.grp() ~= HUB_GROUP and crossed < 0 then crossed = i end
+      if crossed >= 0 and i - crossed >= off then break end
     end
-    F.L(string.format("  %s: party boxed at frame %d, grp=%d", tag, boxed, F.grp()))
-    F.check(tag .. ": the crossing boxed the party", boxed >= 0)
+    F.L(string.format("  %s: left the hub at frame %d, grp=%d", tag, crossed, F.grp()))
+    F.check(tag .. ": the crossing left the hub with the party", crossed >= 0 and F.r8(S.gPartiesCount) == 2)
     softReset()
     if reboot(tag) then
       local which = verifyLoad(tag, saved, nil)

@@ -12,16 +12,7 @@ function M.new(name)
     F.idle(frames or 60)
   end
   local function clock(h, m, s)
-    -- RTC minus save offset is local time. Keep seconds deterministic, too.
-    local off = F.sb2() + S.SaveBlock2.localTimeOffset
-    local function seconds(p)
-      return F.rs8(p+S.Time.hours)*3600 + F.rs8(p+S.Time.minutes)*60 + F.rs8(p+S.Time.seconds)
-    end
-    local delta = (seconds(S.gLocalTime) - (h*3600 + (m or 0)*60 + (s or 0))) % 86400
-    local value = (seconds(off) + delta) % 86400
-    F.w8(off+S.Time.hours, value//3600)
-    F.w8(off+S.Time.minutes, (value//60)%60)
-    F.w8(off+S.Time.seconds, value%60)
+    F.setLocalTime(h, m or 0)
     F.w8(S.sHoursOverride, 0)
     F.w16(S.gTimeUpdateCounter, 0)
     F.idle(120)

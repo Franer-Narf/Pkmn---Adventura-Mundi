@@ -232,7 +232,7 @@ SHARED_STATE_OK = {
     "FLAG_IS_CHAMPION": "engine link-compatibility bit; story gates use the per-region champion flags",
     "FLAG_KANTO_CHAMPION": "read by the hub and the other regions on purpose",
     "FLAG_JOHTO_CHAMPION": "read by the hub and the other regions on purpose",
-    "VAR_DIFFICULTY": "synced to the active region in SetCurrentRegion",
+    "VAR_WORLD_CHAMPIONSHIP_PRIZES": "the Battle Frontier desk is one building for every region; the prizes owed are one per save",
     "VAR_OBJ_GFX_ID_0": "dynamic object sprite, written before each spawn",
     "VAR_SAFARI_ZONE_STATE": "safari session state, reset with the session",
     "FLAG_GOOD_LUCK_SAFARI_ZONE": "per-session attendant line, cleared at each safari entrance",

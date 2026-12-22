@@ -2,10 +2,10 @@
 --
 -- Brock (Pewter), Falkner (Violet) and Roxanne (Rustboro) are left beaten with their TMs given.
 -- As Hoenn champion only, Brock and Falkner must start no battle and offer nothing, while Roxanne
--- offers her rematch: refused once (NO: no battle, no money), then fought on the Hard team and paid,
+-- offers her rematch: refused once (NO: no battle, no money), then fought on a team near the party's level and paid,
 -- and offered again on the next talk (the rematch is unlimited). Each gym checks the region's tier
--- (VAR_DIFFICULTY): Hard only where the player is champion. Adding the Kanto championship opens
--- Brock's Hard rematch and still not Falkner's; the Johto championship then opens Falkner's. Every
+-- (VAR_DIFFICULTY): since 9.3 no region leaves the Normal tier. Adding the Kanto championship opens
+-- Brock's rematch and still not Falkner's; the Johto championship then opens Falkner's. Every
 -- talk is played with real input and a seeded mash of A and B on the rematch prompts and texts.
 --
 -- Knobs: PW_SEED=<n> reseeds the mash, PW_INSTANT=1 sets Instant text.
@@ -24,7 +24,7 @@ local TRAINER_FLAGS_START = 0x500
 local KANTO_TRAINER_ID_OFFSET = 1096
 local VAR_DIFFICULTY = 0x40F8
 local DIFFICULTY_HARD = 2
-local HARD_LEVEL = 58
+local SCALED_LEVEL = 85   -- the debug party is level 100 and rivals follow it within 15 %
 
 local GYMS = {
   kanto = { name = "Brock", g = 40, m = 2, x = 6, y = 6, leader = 1410, champion = FLAG_KANTO_CHAMPION,
@@ -160,7 +160,7 @@ end
 local function expectRematch(key, tag, refuseFirst)
   local g = GYMS[key]
   if not visit(key, tag) then return end
-  F.check(string.format("%s: %s's region is on the Hard tier", tag, g.name), var(VAR_DIFFICULTY) == DIFFICULTY_HARD,
+  F.check(string.format("%s: %s's region keeps the Normal tier: the team scales to the party", tag, g.name), var(VAR_DIFFICULTY) ~= DIFFICULTY_HARD,
     "VAR_DIFFICULTY=" .. var(VAR_DIFFICULTY))
   if refuseFirst then
     local m0 = F.money()
@@ -172,7 +172,7 @@ local function expectRematch(key, tag, refuseFirst)
   local r = talk("yes", tag .. "_" .. key .. "_yes")
   F.check(string.format("%s: %s's rematch is fought and won", tag, g.name), r.prompted and r.battled and r.opp == g.leader and r.outcome == 1,
     string.format("opp=%s outcome=%d", tostring(r.opp), r.outcome))
-  F.check(string.format("%s: %s fields the Hard team", tag, g.name), r.foeLv >= HARD_LEVEL, tostring(r.foeLv))
+  F.check(string.format("%s: %s fields a team near the party's level", tag, g.name), r.foeLv >= SCALED_LEVEL, tostring(r.foeLv))
   local m2 = F.money()
   F.check(string.format("%s: %s's rematch pays", tag, g.name), m2 > m1, string.format("%d -> %d", m1, m2))
   F.check(string.format("%s: control returns after %s", tag, g.name), hasControl(), where())

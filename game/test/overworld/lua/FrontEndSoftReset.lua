@@ -174,7 +174,15 @@ F.run(function()
 
   F.check("setup: main menu opens again", toMainMenu())
   F.press("A", 2) -- NEW GAME
-  ok = waitFor(is(S.CB2_NewGameScene), 900)
+  -- Birch's speech runs under the main menu's own callback: the input task leaving marks the start.
+  local function menuGone()
+    for t = 0, S.Task.count - 1 do
+      local a = S.gTasks + t * S.Task.stride
+      if F.r8(a + S.Task.isActive) ~= 0 and (F.r32(a + S.Task.func) & ~1) == (S.Task_HandleMainMenuInput & ~1) then return false end
+    end
+    return true
+  end
+  ok = waitFor(menuGone, 900)
   F.check("NEW GAME starts the new-game scene", ok, string.format("cb2=%08X", cb2()))
   F.idle(400)
   F.shot("new_game_speech")
@@ -185,11 +193,11 @@ F.run(function()
   F.press("A", 2)
   local seenGender = false
   for i = 1, 6000 do
-    if F.taskRunning and F.taskRunning(S.Task_OakSpeech_HandleGenderInput) then seenGender = true; break end
+    if F.taskRunning and F.taskRunning(S.Task_NewGameBirchSpeech_ChooseGender) then seenGender = true; break end
     local any = false
     for t = 0, S.Task.count - 1 do
       local a = S.gTasks + t * S.Task.stride
-      if F.r8(a + S.Task.isActive) ~= 0 and (F.r32(a + S.Task.func) & ~1) == (S.Task_OakSpeech_HandleGenderInput & ~1) then any = true end
+      if F.r8(a + S.Task.isActive) ~= 0 and (F.r32(a + S.Task.func) & ~1) == (S.Task_NewGameBirchSpeech_ChooseGender & ~1) then any = true end
     end
     if any then seenGender = true; break end
     if i % 40 == 1 then joypad.set({ A = true }) else joypad.set({}) end

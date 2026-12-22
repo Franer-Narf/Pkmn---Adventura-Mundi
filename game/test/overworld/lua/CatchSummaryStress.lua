@@ -571,22 +571,22 @@ F.run(function()
     check = function(r, seen) expectRows(1)(r, seen); spriteOk("solo_newdex_nick", seen, true) end })
   -- 4. Full party, shared EXP, swap No: the control rows for the swaps below.
   local ref
-  local _, refSeen = catchCase({ tag = "full_shared_swap_no", shared = true, wild = { SPECIES.SENTRET, 12 },
+  local _, refSeen = catchCase({ tag = "full_shared_swap_no", shared = true, wild = { SPECIES.SENTRET, 20 },
     nick = false, party = FULL_LOW, check = expectRows(6) })
   ref = refSeen
   -- 5. Same, swap the last slot (levelled): its row keeps its own name and levels.
-  catchCase({ tag = "full_shared_swap_last", shared = true, wild = { SPECIES.SENTRET, 12 }, nick = false, swap = 5,
+  catchCase({ tag = "full_shared_swap_last", shared = true, wild = { SPECIES.SENTRET, 20 }, nick = false, swap = 5,
     party = FULL_LOW, check = function(r, seen)
       expectRows(6)(r, seen); rowsMatch("full_shared_swap_last", seen, ref, { 0, 1, 2, 3, 4, 5 })
       F.check("boxed Poochyena is in the PC, Sentret in slot 5", monAt(partyAddr(5)).species == SPECIES.SENTRET)
     end })
   -- 6. Same, swap the lead, nickname yes (two rebuilt screens).
-  catchCase({ shotPrompts = true, tag = "full_shared_swap_lead", shared = true, wild = { SPECIES.SENTRET, 12 }, nick = true, swap = 0,
+  catchCase({ shotPrompts = true, tag = "full_shared_swap_lead", shared = true, wild = { SPECIES.SENTRET, 20 }, nick = true, swap = 0,
     party = FULL_LOW, text = 3, check = function(r, seen)
       expectRows(6)(r, seen); rowsMatch("full_shared_swap_lead", seen, ref, { 0, 1, 2, 3, 4, 5 })
     end })
   -- 7. Same, swap a middle member.
-  catchCase({ tag = "full_shared_swap_mid", shared = true, wild = { SPECIES.SENTRET, 12 }, nick = false, swap = 2,
+  catchCase({ tag = "full_shared_swap_mid", shared = true, wild = { SPECIES.SENTRET, 20 }, nick = false, swap = 2,
     party = FULL_LOW, frame = 12, check = function(r, seen)
       expectRows(6)(r, seen); rowsMatch("full_shared_swap_mid", seen, ref, { 0, 1, 2, 3, 4, 5 })
     end })
@@ -605,8 +605,9 @@ F.run(function()
   catchCase({ tag = "pc_one_free_noswap", wild = { SPECIES.PIDGEY, 12 }, nick = true, party = FULL20,
     boxesFull = true, boxFree = 1, check = expectRows(1) })
   -- 13. Evolution pending: Magikarp 19 -> 20 evolves after the summary; swap a non-levelled member.
-  local EVO = { { SPECIES.MAGIKARP, 19 }, { SPECIES.CATERPIE, 20 }, { SPECIES.WEEDLE, 20 },
-                { SPECIES.WURMPLE, 20 }, { SPECIES.ZIGZAGOON, 20 }, { SPECIES.POOCHYENA, 20 } }
+  -- The benched five are at level 100: EXP is always shared (4.1), so anyone lower would level too.
+  local EVO = { { SPECIES.MAGIKARP, 19 }, { SPECIES.CATERPIE, 100 }, { SPECIES.WEEDLE, 100 },
+                { SPECIES.WURMPLE, 100 }, { SPECIES.ZIGZAGOON, 100 }, { SPECIES.POOCHYENA, 100 } }
   catchCase({ tag = "evo_after_swap", wild = { SPECIES.PIDGEY, 60 }, nick = true, swap = 4, party = EVO,
     check = function(r, seen)
       expectRows(1)(r, seen)

@@ -1,3 +1,7 @@
+## 10.7 — Nombres de los archivos
+
+`make modern` deja `adventuramundi.gba`, `.elf` y `.map`. `tools/localization/build_es.py` deja `adventuramundi-es.gba`, y su ELF y su mapa en `build/es`. Las secciones anteriores conservan los nombres que tenían entonces. [Hashes y reproducción](PHASE10_7.md)
+
 ## 10.3 — Control de anchura
 
 `python3 tools/localization/widths.py` mide los diálogos de la ROM española ya copiada en `build/es` y señala las líneas que no caben. Con `--fix` vuelve a repartirlas. Se ejecuta después de `build_es.py`. [Hashes y reproducción](PHASE10_3.md#reproducción)

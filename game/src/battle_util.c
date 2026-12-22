@@ -9840,7 +9840,11 @@ bool32 IsSleepClauseEnabled(void)
 // A trainer's half-team setting follows the selected roster.
 static bool32 IsHalfTeamTrainer(u16 trainerId)
 {
-    return GetTrainerRoster(SanitizeTrainerId(trainerId))->multiTeamSize == MULTI_TEAM_SIZE_HALF;
+    // 0xFFFF marks an absent second opponent, and special opponents have no entry in the trainer table.
+    if (trainerId >= TRAINERS_COUNT)
+        return FALSE;
+
+    return GetTrainerRoster(trainerId)->multiTeamSize == MULTI_TEAM_SIZE_HALF;
 }
 #endif
 

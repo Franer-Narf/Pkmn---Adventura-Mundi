@@ -49,19 +49,11 @@ local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- gLocalTime = sRtc - localTimeOffset, so winding the offset FORWARD winds the
--- clock BACK. sHoursOverride is NOT usable across a warp (LoadMapFromWarp zeroes
--- it). Land on the requested minute so 19:59→20:00 is a real crossing.
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
+-- Land on the requested minute so 19:59→20:00 is a real crossing.
 local function setClock(targetHour, targetMin)
   targetMin = targetMin or 30
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + targetMin)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, targetMin)
   F.w8(S.sHoursOverride, 0)
 end
 
@@ -211,7 +203,7 @@ local function crossOnMap(spec)
 end
 
 -- Fade-in at night: field_weather.c TRUE path. Be outdoors at night, warp in
--- (LoadMapFromWarp fades from black). localTimeOffset survives the warp;
+-- (LoadMapFromWarp fades from black). F.setLocalTime survives the warp;
 -- sHoursOverride does not.
 local function fadeInNight()
   -- Leave the current map first so the Route 101 warp actually fires.

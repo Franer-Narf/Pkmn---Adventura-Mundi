@@ -136,16 +136,8 @@ local function decodeNumber(a)
   return any and n or nil
 end
 
--- gLocalTime = sRtc - localTimeOffset, so winding the offset forward winds the clock back.
 local function setClock(hour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
-  local delta = ((h * 60 + m) - hour * 60) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + delta % 60
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + delta // 60 + carry) % 24)
+  F.setLocalTime(hour, 0)
   F.w8(S.sHoursOverride, 0)
 end
 

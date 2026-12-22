@@ -2,7 +2,7 @@
 -- fresh build with NO hardcoded addresses. Evidence suite.
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua adventuramundi.gba
 --
 -- Exits non-zero on failure and drops _pwtest\SmokeBoot.PASS or .FAIL for a wrapper to stat.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""

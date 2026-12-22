@@ -36,9 +36,9 @@ Hoenn, and the hub, then saves, reboots, and Continues. Its companion host check
 
 ```sh
 make modern -j8
-test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua pokemonworld.gba
-test/overworld/mgba-run.sh test/overworld/lua/RefuseOldSave.lua pokemonworld.gba test/overworld/lua/fixtures/v13.srm
-test/overworld/run-all.sh pokemonworld.gba
+test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua adventuramundi.gba
+test/overworld/mgba-run.sh test/overworld/lua/RefuseOldSave.lua adventuramundi.gba test/overworld/lua/fixtures/v13.srm
+test/overworld/run-all.sh adventuramundi.gba
 ```
 
 Use GNU make on macOS, normally `gmake`. The mode command `python3 test/verify.py smoke`
@@ -90,7 +90,7 @@ is clean; keep it that way.
 | Suite | Needs | What it covers |
 |---|---|---|
 | [`SmokeBoot.lua`](#smokebootlua) | fresh new game | Harness self-test: symbols + lib load, boot to the hub, party / step / object dump all read correctly. |
-| `WorldTitle.lua` | fresh boot, ALL_REGIONS | Native title tiles/maps/palette and layer registers; World wordmark's four-pixel offset; centered PRESS START; scrolling fog and wrap; Start/A, service-chord guard, clear-save cancel, music-end intro loop; SELECT quickstart and its badge disabled. Screenshots at each transition. Release/LTO symbols: `GenLuaSymbols.py pokemonworld-release.elf [nm] --title`, then set `PW_TITLE_SYMBOLS` to that generated file. |
+| `WorldTitle.lua` | fresh boot, ALL_REGIONS | Native title tiles/maps/palette and layer registers; centered logo; centered PRESS START; scrolling fog and wrap; Start/A, service-chord guard, clear-save cancel, music-end intro loop; SELECT quickstart and its badge disabled. Screenshots at each transition. Release/LTO symbols: `GenLuaSymbols.py adventuramundi-release.elf [nm] --title`, then set `PW_TITLE_SYMBOLS` to that generated file. |
 | [`HubIntroTour.lua`](#hubintrotourlua) | fresh new game | The World Transit intro tour — all five reachable paths on one fresh game. |
 | [`HubIntroTourFollower.lua`](#hubintrotourfollowerlua) | fresh new game | The same escort with a follower out, at the exact sprite budget. |
 | [`EscortStress.lua`](#escortstresslua) | fresh new game | Cherrygrove guide gent, Violet Earl and Pewter gym guide escorts run from every reachable start and mashed through: no freeze, no menu, right final tile, flags landed. |
@@ -1824,7 +1824,7 @@ must hand control back. Unfixed ROM **15/28** (all six cases on a black screen),
 
 Spanish ROM only (10.6). Two boxes are renamed through the storage screen with real input, using Ñ, Ü
 and every vowel with an accent. Each key must write the character it shows, and both names must
-survive a Start-menu save, soft reset and Continue. Run it with `pokemonworld-es.gba`, its ELF and
+survive a Start-menu save, soft reset and Continue. Run it with `adventuramundi-es.gba`, its ELF and
 the `symbols.lua` of `build/es`. The ROM without the new keys **3/7**, fixed **7/7**.
 ### `StoryOverviewLine.lua`
 
@@ -3429,7 +3429,7 @@ the earlier cases still pass: Arena **15/15**, Palace **16/16**, Factory **16/16
   (`fixtures/palace_legacy_record.srm`) and plays it. The fixture was recorded by this suite's
   `palace` case on `3557e2bab6`, whose own playback already drifted from the battle and quit after
   turn 5; the turn trace and Palace choices must match that playback exactly (**5/5** fixed). Run it with
-  `mgba-run.sh test/overworld/lua/FrontierRecordedBattle.lua pokemonworld.gba
+  `mgba-run.sh test/overworld/lua/FrontierRecordedBattle.lua adventuramundi.gba
   test/overworld/lua/fixtures/palace_legacy_record.srm --env PW_CASE=legacy`.
 - `multi`: Battle Tower multi beside partner 5 from the partner room, the suite's first recording
   with an AI partner. Playback replays the partner (battler 2) from the record, while the recording
@@ -4657,7 +4657,7 @@ natively. **Discrimination:** unfixed 30/32 (Story read `hoenn.space_center` aft
 ### `PhoneMatchCallRegions.lua`
 
 Manual (it walks thousands of steps): `test/overworld/mgba-run.sh test/overworld/lua/PhoneMatchCallRegions.lua
-pokemonworld.gba --env PW_MAX_FRAMES=2000000 --timeout 3000`. Random Match Calls from Hoenn trainers
+adventuramundi.gba --env PW_MAX_FRAMES=2000000 --timeout 3000`. Random Match Calls from Hoenn trainers
 (`TryStartMatchCall`: every tenth step, once per ten RTC minutes, a 30% roll or 60% behind Lightning Rod)
 ring in every region, and no suite had let one ring. The suite leaves the state the Rustboro PokeNav scene
 and five registrations leave (`FLAG_HAS_MATCH_CALL`, registered-trainer flags 0 to 4) over five Hoenn

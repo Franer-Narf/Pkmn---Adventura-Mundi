@@ -170,6 +170,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.w8(F.sb2() + 0x14, (F.r8(F.sb2() + 0x14) & ~7) | 3)
   F.check("a Lapras leads", createMon(SPECIES_LAPRAS, 10, { MOVE_SURF, MOVE_ICE_BEAM, MOVE_DIVE }) == 1)
   addItem(ITEM_SURF_TOOL, 1); addItem(ITEM_DIVE_TOOL, 1)

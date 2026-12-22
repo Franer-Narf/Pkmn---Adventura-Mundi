@@ -151,10 +151,11 @@ F.run(function()
   local rates = F.sb2() + S.SaveBlock2.ratesU16
   F.w16(rates, (F.r16(rates) & ~S.SaveBlock2.moneyLossMask) | (RATE_2X << 8))
 
+  -- Level 10 is the most that obeys without badges.
   for _, c in ipairs({
-    { name = "Explosion", lead = { species = SPECIES_ELECTRODE, level = 50, moves = { MOVE_EXPLOSION } },
+    { name = "Explosion", lead = { species = SPECIES_ELECTRODE, level = 10, moves = { MOVE_EXPLOSION } },
       policy = function() return 0 end },
-    { name = "Perish Song", lead = { species = SPECIES_MISDREAVUS, level = 50, moves = { MOVE_PERISH_SONG, MOVE_SPLASH } },
+    { name = "Perish Song", lead = { species = SPECIES_MISDREAVUS, level = 10, moves = { MOVE_PERISH_SONG, MOVE_SPLASH } },
       policy = function() return bpp(0, 0) > 0 and 0 or 1 end,
       start = function() F.w8(S.gBattleMons + BM.pp, 1) end },
   }) do
@@ -163,8 +164,8 @@ F.run(function()
       local hp = F.r16(partyAddr(0) + S.Pokemon.hp)
       F.check(c.name .. ": whiteout healed the lead", hp == maxHp and hp > 0, string.format("hp=%d/%d", hp, maxHp))
       local money = F.money()
-      -- No badges: 8 per level of the strongest party member (50), doubled by 2x Money Loss.
-      F.check(c.name .. ": the draw charged 800 defeat money", money == 9200, "money=" .. money)
+      -- No badges: 8 per level of the strongest party member (10), doubled by 2x Money Loss.
+      F.check(c.name .. ": the draw charged 160 defeat money", money == 9840, "money=" .. money)
       F.L(string.format("  %s: money 10000 -> %d at %d/%d", c.name, money, F.grp(), F.mapn()))
     end
   end

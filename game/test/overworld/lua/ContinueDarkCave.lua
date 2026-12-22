@@ -19,7 +19,7 @@ local CONTEXT_RUNNING = 0
 local PARTY_SIZE = 6
 local REGION_JOHTO = 2
 local SPECIES_MEW, MOVE_FLASH = 151, 148
-local ROW_FLASH = 1
+local ACTION_FLASH = 31   -- MENU_FIELD_MOVES + FIELD_MOVE_FLASH
 local FLAG_JOHTO_BADGE_1, FLAG_JOHTO_BADGE_2 = 0x63F8, 0x63F9
 local FLAG_SYS_POKEMON_GET, FLAG_SYS_USE_FLASH = 0x948, 0x948 + 0x28
 local VAR_REPEL_STEP_COUNT = 0x4021
@@ -161,7 +161,7 @@ local function useFlash(tag)
   if not inPartyMenu() then return false end
   F.idle(40)
   F.press("A", 3); F.idle(50)
-  for _ = 1, ROW_FLASH do F.press("Down", 2); F.idle(12) end
+  F.selectPartyAction(ACTION_FLASH)
   F.press("A", 3)
   for t = 1, 300 do
     F.idle(4)

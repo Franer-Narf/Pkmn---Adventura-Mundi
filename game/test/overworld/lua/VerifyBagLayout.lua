@@ -2,7 +2,7 @@
 -- Evidence suite.
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/VerifyBagLayout.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/VerifyBagLayout.lua adventuramundi.gba
 --
 -- Why the pointer-spacing checks and not just the capacities: gBagPockets[p].capacity is written
 -- from BAG_*_COUNT at runtime, so reading it back only proves the *constant* changed. The thing

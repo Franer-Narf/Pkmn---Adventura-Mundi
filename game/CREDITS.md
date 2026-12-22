@@ -1,4 +1,8 @@
-# Pokémon World — Credits
+# Pokémon Adventura Mundi — Credits
+
+**Pokémon Adventura Mundi** is a personal edition of
+**[Pokémon World](https://github.com/evilchinesefood/PKMN-World)** by David A. The rest of this
+file is the credits list of Pokémon World, which applies here in full.
 
 **Pokémon World** is a GBA ROM hack built on
 [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion).

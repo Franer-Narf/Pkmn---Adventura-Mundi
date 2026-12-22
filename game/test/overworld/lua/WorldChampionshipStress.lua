@@ -192,6 +192,7 @@ end
 
 F.run(function()
   assert(F.boot(100), "Fresh game did not boot")
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   backToLobby("dome")
   for _, id in ipairs(CHAMPION_FLAGS) do flag(id, true) end
   flag(TITLE, false); var(PENDING, 0); var(MODE, 0)

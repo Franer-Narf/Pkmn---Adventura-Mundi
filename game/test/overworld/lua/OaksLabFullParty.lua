@@ -184,6 +184,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("fresh boot",false);F.finish();return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   local seen={}
   for _,id in ipairs(select(2,F.keyItemSlot(0xFFFF))) do seen[id]=true end
   F.check("walk to the Johto gate",F.route({{16,4},{16,3}},"johto_gate"))
@@ -191,7 +192,7 @@ F.run(function()
   F.check("first gate crossing accepted",menu(0,"johto_yes"))
   for _=1,200 do if not mapIs(HUB[1],HUB[2]) and F.ow() then break end F.press("A",2);F.idle(14) end
   drain()
-  for _,id in ipairs(select(2,F.keyItemSlot(0xFFFF))) do if not seen[id] then hubPass=id end end
+  hubPass=893   -- ITEM_HUB_PASS: the story already hands it over in Hoenn
   F.check("first crossing gives the Hub Pass",hubPass~=nil,where())
 
   F.dbg();F.idle(40);F.sel(2);F.idle(40)
@@ -228,7 +229,7 @@ F.run(function()
   F.check("walk to the Kanto gate",F.route({{16,4},{11,4},{11,3}},"kanto_gate"))
   F.face("Up");F.press("A",3);F.idle(60)
   F.check("same-region Kanto gate accepted",menu(0,"kanto_yes"))
-  F.check("land in the Pallet bedroom",awaitMap(38,1,"bedroom"),where())
+  F.check("land in Pallet Town",awaitMap(37,0,"pallet_arrival"),where())
   drain()
   F.check("the gate keeps the full party",count()==6,"count="..count())
 

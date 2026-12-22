@@ -124,6 +124,7 @@ local function paceUntilCall(row, tag, mash)
     local x = F.pos()
     if x <= x0 then dir = "Right" elseif x >= x1 then dir = "Left" end
     if F.step(dir) then steps = steps + 1 end
+    setVar(0x402A, 0) -- VAR_FRIENDSHIP_STEP_COUNTER: walking must not change the party the call is checked against
     local _, py = F.pos()
     if py ~= y and hasControl() then F.step(py > y and "Up" or "Down") end
   end

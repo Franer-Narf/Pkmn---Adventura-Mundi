@@ -185,6 +185,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   giveMon()
   F.check("a lead Pokemon to follow", F.r8(S.gPartiesCount) >= 1, "party " .. F.r8(S.gPartiesCount))
   addItem(HUB_PASS); addItem(POKEVIAL)

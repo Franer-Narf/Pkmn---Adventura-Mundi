@@ -8,7 +8,7 @@
 -- snapshot taken just before Start: map, tile, facing, avatar flags, live object events and the
 -- follower, the playing song, the Repel count and the unfaded BG and OBJ palettes.
 --
--- Run: test/overworld/mgba-run.sh test/overworld/lua/FamilyOptionsFieldStress.lua pokemonworld.gba
+-- Run: test/overworld/mgba-run.sh test/overworld/lua/FamilyOptionsFieldStress.lua adventuramundi.gba
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -27,10 +27,10 @@ local OPTION_ROWS = 13
 
 -- column order on screen is 0.5x, 1x, 1.5x, 2x; each preference stores its own value per column
 local RATES = {
-  { name = "Exp Rate", row = 8, slot = 13, byColumn = { 1, 0, 2, 3 }, shift = 0 },
-  { name = "Catch Rate", row = 9, slot = 14, byColumn = { 3, 0, 1, 2 }, shift = 2 },
-  { name = "Encounter Rate", row = 10, slot = 2, byColumn = { 1, 0, 2, 3 }, shift = 6 },
-  { name = "Money Loss", row = 11, slot = 4, byColumn = { 1, 0, 2, 3 }, shift = 8 },
+  { name = "Exp Rate", row = 9, slot = 13, byColumn = { 1, 0, 2, 3 }, shift = 0 },
+  { name = "Catch Rate", row = 10, slot = 14, byColumn = { 3, 0, 1, 2 }, shift = 2 },
+  { name = "Encounter Rate", row = 11, slot = 2, byColumn = { 1, 0, 2, 3 }, shift = 6 },
+  { name = "Money Loss", row = 12, slot = 4, byColumn = { 1, 0, 2, 3 }, shift = 8 },
 }
 
 local function tap(key) F.press(key, 2); F.idle(12) end
@@ -307,6 +307,7 @@ F.run(function()
   giveLapras()
   giveSurfTool()
   F.check("Surf tool in Key Items", F.keyItemSlot(ITEM_SURF_TOOL) >= 0)
+  F.grantBadges()
   for _, id in ipairs(FLAG_HIDE_DEN) do johtoFlag(id) end
   for _, trainer in ipairs(DEN_TRAINERS) do
     local a = F.sb1() + S.SaveBlock1.flags + (0x500 + trainer) // 8

@@ -147,7 +147,7 @@ local function case(tag, inMenu)
 end
 
 F.run(function()
-  if not F.boot() then F.check("boot to exploration", false); F.finish(); return end
+  if not F.boot(100) then F.check("boot to exploration", false); F.finish(); return end
   -- The original route crosses the B2F Grunt's sight at (20,5). Start after his defeat.
   local defeat = {0x29}; le16(defeat, GRUNT_DEFEATED_FLAG); defeat[#defeat + 1] = 0x02
   runScript(defeat)

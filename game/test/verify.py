@@ -137,7 +137,7 @@ def execute(args):
         shutil.copytree(source, default)
         base_args = [make, f'-j{args.jobs}', 'GAME_VERSION=EMERALD', 'ALL_REGIONS=1', 'RELEASE=0', 'LTO=0', 'PW_VERSION=' + record['version']]
         stage('build-default', base_args + ['TEST=0', 'modern'], default)
-        record['build_inputs'] = {name: hashlib.sha256((default / name).read_bytes()).hexdigest() for name in ('pokemonworld.gba', 'pokemonworld.elf')}
+        record['build_inputs'] = {name: hashlib.sha256((default / name).read_bytes()).hexdigest() for name in ('adventuramundi.gba', 'adventuramundi.elf')}
         if args.mode == 'build':
             record['excluded'] += ['Lua cases', 'battle checks', 'feature-off builds', 'emulator bootstrap']
             return 0
@@ -151,16 +151,16 @@ def execute(args):
         record['bootstrap_key'] = Path(emulator).parents[2].name if (Path(emulator).parents[2] / 'complete.json').is_file() else 'unknown'
         record['emulator_sha256'] = hashlib.sha256(Path(emulator).read_bytes()).hexdigest()
         bundle = run / 'bundle'
-        stage('bind-inputs', [sys.executable, str(default / 'test/overworld/NativeRunner.py'), 'bundle', '--rom', str(default / 'pokemonworld.gba'), '--elf', str(default / 'pokemonworld.elf'), '--out', str(bundle)], default)
+        stage('bind-inputs', [sys.executable, str(default / 'test/overworld/NativeRunner.py'), 'bundle', '--rom', str(default / 'adventuramundi.gba'), '--elf', str(default / 'adventuramundi.elf'), '--out', str(bundle)], default)
         record['bundle'] = json.loads((bundle / 'bundle.json').read_text())
         cases = run / 'cases'
-        stage('lua-' + args.mode, ['bash', str(default / 'test/overworld/run-all.sh'), str(bundle / 'pokemonworld.gba'), '--bundle', str(bundle), '--profile', args.mode, '--out', str(cases)], default, timeout=21600)
+        stage('lua-' + args.mode, ['bash', str(default / 'test/overworld/run-all.sh'), str(bundle / 'adventuramundi.gba'), '--bundle', str(bundle), '--profile', args.mode, '--out', str(cases)], default, timeout=21600)
         if args.mode == 'smoke':
             record['excluded'] += ['remaining canonical Lua cases', 'early forced losses', 'battle checks', 'feature-off builds']
             return 0
-        stage('runner-boundaries', [sys.executable, str(default / 'test/overworld/TestNativeRunner.py'), '--rom', str(bundle / 'pokemonworld.gba'), '--elf', str(bundle / 'pokemonworld.elf'), '--out', str(run / 'boundary-checks')], default)
+        stage('runner-boundaries', [sys.executable, str(default / 'test/overworld/TestNativeRunner.py'), '--rom', str(bundle / 'adventuramundi.gba'), '--elf', str(bundle / 'adventuramundi.elf'), '--out', str(run / 'boundary-checks')], default)
         for region, beat in LOSSES:
-            stage('loss-' + region, [sys.executable, str(default / 'test/overworld/johto-playthrough/run.py'), '--campaign', region, '--to', beat, '--lose', beat + ':trainer', '--no-retry', '--rom', str(bundle / 'pokemonworld.gba'), '--elf', str(bundle / 'pokemonworld.elf'), '--symbols', str(bundle / 'symbols.lua'), '--out', str(cases / ('loss-' + region))], default, timeout=1800)
+            stage('loss-' + region, [sys.executable, str(default / 'test/overworld/johto-playthrough/run.py'), '--campaign', region, '--to', beat, '--lose', beat + ':trainer', '--no-retry', '--rom', str(bundle / 'adventuramundi.gba'), '--elf', str(bundle / 'adventuramundi.elf'), '--symbols', str(bundle / 'symbols.lua'), '--out', str(cases / ('loss-' + region))], default, timeout=1800)
         stage('host-validation', [sys.executable, 'test/validate-host.py'], default)
         stage('save-abi', [sys.executable, 'test/overworld/SavePatch.py', '--probe'], default)
         stage('palette-dependencies', [sys.executable, 'test/overworld/TestPaletteDependencies.py'], default)

@@ -150,7 +150,8 @@ F.run(function()
     F.check("warped to the Battle Tower lobby", false); F.finish(); return
   end
   if not F.ensureFree() then F.dismiss(10) end
-  local reached = F.route({ { 12, 8 }, { 14, 8 }, { 14, 6 } }, "multis attendant")
+  local reached = (F.route({ { 12, 7 }, { 14, 7 }, { 14, 6 } }, "multis_attendant")
+    or F.route({ { 12, 8 }, { 14, 8 }, { 14, 6 } }, "multis_attendant"))   -- a lobby visitor can stand on either row
   F.check("walked to the multi battle attendant", reached, where())
   F.face("Up")
   F.press("A", 2); F.idle(40)

@@ -25,7 +25,7 @@
 -- writes 5 and re-opens the shop to check the tier players actually see.
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/VioletMart.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/VioletMart.lua adventuramundi.gba
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
