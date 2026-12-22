@@ -17,14 +17,14 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 14,
+      "x": 19,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_PRIVATE_ISLAND_CHALET1F",
       "dest_warp_id": "1"
     },
     {
-      "x": 15,
+      "x": 20,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_PRIVATE_ISLAND_CHALET1F",
@@ -39,7 +39,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "PrivateIsland_Chalet2F_EventScript_Wardrobe"
+      "script": "PrivateIsland_Chalet2F_EventScript_Washbasin"
     },
     {
       "type": "sign",
@@ -47,11 +47,75 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PrivateIsland_Chalet2F_EventScript_Washbasin"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Toilet"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Bathtub"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Bathtub"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Bathtub"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Bathtub"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Bathtub"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "PrivateIsland_Chalet2F_EventScript_Wardrobe"
     },
     {
       "type": "sign",
-      "x": 3,
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PrivateIsland_Chalet2F_EventScript_Wardrobe"
+    },
+    {
+      "type": "sign",
+      "x": 8,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -59,31 +123,31 @@
     },
     {
       "type": "sign",
-      "x": 6,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "PrivateIsland_Chalet1F_EventScript_Painting"
-    },
-    {
-      "type": "sign",
-      "x": 10,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "EventScript_BookShelf"
-    },
-    {
-      "type": "sign",
       "x": 11,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PrivateIsland_Chalet1F_EventScript_Painting"
+    },
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "EventScript_BookShelf"
     },
     {
       "type": "sign",
-      "x": 13,
+      "x": 16,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "EventScript_BookShelf"
+    },
+    {
+      "type": "sign",
+      "x": 18,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -91,7 +155,7 @@
     },
     {
       "type": "sign",
-      "x": 5,
+      "x": 10,
       "y": 4,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -99,24 +163,8 @@
     },
     {
       "type": "sign",
-      "x": 6,
+      "x": 11,
       "y": 4,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PrivateIsland_Chalet2F_EventScript_Rest"
-    },
-    {
-      "type": "sign",
-      "x": 5,
-      "y": 5,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PrivateIsland_Chalet2F_EventScript_Rest"
-    },
-    {
-      "type": "sign",
-      "x": 6,
-      "y": 5,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "PrivateIsland_Chalet2F_EventScript_Rest"
@@ -124,6 +172,22 @@
     {
       "type": "sign",
       "x": 10,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Rest"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Rest"
+    },
+    {
+      "type": "sign",
+      "x": 15,
       "y": 4,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -131,31 +195,23 @@
     },
     {
       "type": "sign",
-      "x": 1,
-      "y": 7,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PrivateIsland_Chalet2F_EventScript_Desk"
-    },
-    {
-      "type": "sign",
-      "x": 2,
-      "y": 7,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PrivateIsland_Chalet2F_EventScript_Desk"
-    },
-    {
-      "type": "sign",
-      "x": 5,
-      "y": 9,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PrivateIsland_Chalet2F_EventScript_Dresser"
-    },
-    {
-      "type": "sign",
       "x": 6,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Desk"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Desk"
+    },
+    {
+      "type": "sign",
+      "x": 10,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -163,7 +219,15 @@
     },
     {
       "type": "sign",
-      "x": 13,
+      "x": 11,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet2F_EventScript_Dresser"
+    },
+    {
+      "type": "sign",
+      "x": 18,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -171,7 +235,7 @@
     },
     {
       "type": "sign",
-      "x": 15,
+      "x": 20,
       "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

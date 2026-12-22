@@ -180,7 +180,8 @@ local function house()
   for _, f in ipairs({ { GROUND, 1, 2, "Up", "fridge" }, { GROUND, 3, 2, "Up", "sink" }, { GROUND, 4, 2, "Up", "stove" },
       { GROUND, 5, 2, "Up", "cupboard" }, { GROUND, 9, 2, "Up", "shelf" }, { GROUND, 11, 3, "Up", "fireplace" },
       { GROUND, 13, 2, "Up", "painting" }, { GROUND, 4, 7, "Up", "table" }, { GROUND, 11, 6, "Left", "sofa" },
-      { UPSTAIRS, 3, 2, "Up", "picture-books" }, { UPSTAIRS, 1, 8, "Up", "desk" }, { UPSTAIRS, 5, 8, "Down", "dresser" } }) do
+      { UPSTAIRS, 8, 2, "Up", "picture-books" }, { UPSTAIRS, 6, 8, "Up", "desk" }, { UPSTAIRS, 10, 8, "Down", "dresser" },
+      { UPSTAIRS, 2, 2, "Up", "washbasin" }, { UPSTAIRS, 3, 2, "Right", "toilet" }, { UPSTAIRS, 3, 7, "Left", "bathtub" } }) do
     local message = furniture(table.unpack(f))
     F.check(f[5] .. " has its own text", message ~= nil and not said[message])
     if message then said[message] = true end
@@ -188,26 +189,28 @@ local function house()
   furniture(GROUND, 13, 6, "Right", "tv")
   furniture(GROUND, 15, 8, "Down", "corner-shelf")
   F.check("the PC starts from the south", place(GROUND, 3, 9) and talk("Up") ~= nil and B.await(B.unlocked, "B", 1800))
-  furniture(UPSTAIRS, 10, 2, "Up", "study-shelf")
-  furniture(UPSTAIRS, 15, 8, "Down", "study-corner-shelf")
+  furniture(UPSTAIRS, 15, 2, "Up", "study-shelf")
+  furniture(UPSTAIRS, 20, 8, "Down", "study-corner-shelf")
 
+  local UP = 5 -- The bathroom moves the rest of the upper floor to the right.
   for _, x in ipairs({ 14, 15 }) do
-    F.check("climbs the stairs at x=" .. x, place(GROUND, x, 3) and F.step("Up") and stairs(UPSTAIRS, x))
+    F.check("climbs the stairs at x=" .. x, place(GROUND, x, 3) and F.step("Up") and stairs(UPSTAIRS, x + UP))
     F.shot("landing-" .. x)
-    F.check("steps off the landing and back", F.step("Down") and F.step("Up") and at(UPSTAIRS, x, 2))
+    F.check("steps off the landing and back", F.step("Down") and F.step("Up") and at(UPSTAIRS, x + UP, 2))
     F.check("goes down the stairs at x=" .. x, stairs(GROUND, x))
   end
-  F.check("the bedroom and the study are connected", place(UPSTAIRS, 8, 5) and F.step("Right") and F.step("Right") and at(UPSTAIRS, 10, 5))
+  F.check("the bedroom and the study are connected", place(UPSTAIRS, 13, 5) and F.leg(15, 5))
+  F.check("the bathroom opens into the bedroom", place(UPSTAIRS, 7, 6) and F.leg(3, 6) and F.leg(3, 9) and F.leg(1, 9))
   place(GROUND, 8, 2)
   F.check("the back door opens onto the garden", doorFrames("Up", GARDEN, 10, 4, "garden-door") >= 8)
   F.check("and leads back into the house", doorFrames("Up", GROUND, 8, 2, "garden-return") >= 4)
 
-  place(UPSTAIRS, 1, 2)
+  place(UPSTAIRS, 6, 2)
   local left = talk("Up"); F.check("the wardrobe closes from its left half", B.await(B.unlocked, "B", 1800))
-  place(UPSTAIRS, 2, 2)
+  place(UPSTAIRS, 7, 2)
   local right = talk("Up"); F.check("the wardrobe closes from its right half", B.await(B.unlocked, "B", 1800))
   F.check("both halves open the wardrobe", left ~= nil and left == right, tostring(right))
-  place(UPSTAIRS, 4, 4)
+  place(UPSTAIRS, 9, 4)
   local bed = talk("Right")
   F.check("the bed can be used from the side", bed ~= nil and B.await(B.unlocked, "B", 900), tostring(bed))
 end
@@ -227,7 +230,7 @@ local function continue()
   F.check("the player keeps control", F.step("Down") and at(OUTSIDE, 40, 27))
 
   -- The rooms were enlarged: a save from the old ones can be inside a wall or some furniture.
-  for _, v in ipairs({ { "ground floor", GROUND, 4, 5, 8, 10, "Up" }, { "upper floor", UPSTAIRS, 9, 3, 14, 2, "Down" } }) do
+  for _, v in ipairs({ { "ground floor", GROUND, 4, 5, 8, 10, "Up" }, { "upper floor", UPSTAIRS, 9 + 5, 3, 14 + 5, 2, "Down" } }) do
     local name, floor, x, y, safeX, safeY, dir = table.unpack(v)
     F.check(name .. ": a save inside the furniture restarts at the entrance",
       place(floor, x, y) and B.saveContinue() and at(floor, safeX, safeY))
@@ -245,7 +248,7 @@ local function views()
     place(OUTSIDE, 48, 35); F.idle(60)
     F.check(v[2] .. " has arrived", F.r8(S.gTimeOfDay) == v[3], "time of day " .. F.r8(S.gTimeOfDay)); F.shot("house-" .. v[2])
     place(GROUND, 8, 6); F.idle(60); F.shot("ground-" .. v[2])
-    place(UPSTAIRS, 9, 5); F.idle(60); F.shot("upstairs-" .. v[2])
+    place(UPSTAIRS, 5, 5); F.idle(60); F.shot("upstairs-" .. v[2])
     place(GARDEN, 13, 4); F.idle(60); F.shot("garden-" .. v[2])
   end
 end

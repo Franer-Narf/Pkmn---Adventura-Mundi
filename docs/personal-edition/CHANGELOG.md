@@ -1,3 +1,7 @@
+## Isla Privada — Baño
+
+La planta alta gana un baño junto al dormitorio, con bañera, lavabo doble e inodoro, y pasa de 17×11 a 22×11. [Informe](ISLA_PRIVADA.md#baño)
+
 ## Isla Privada — Casa ampliada
 
 Las dos plantas pasan de 13×10 a 17×11, con cocina, comedor, salón con chimenea encendida, dormitorio y estudio. Una escalera sustituye a la puerta que unía las plantas. [Informe](ISLA_PRIVADA.md#casa-ampliada)

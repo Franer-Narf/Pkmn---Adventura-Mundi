@@ -65,3 +65,26 @@ PrivateIsland_Chalet2F_Text_Desk:
 
 PrivateIsland_Chalet2F_Text_Dresser:
 	.string "Clean clothes, all neatly folded.$"
+
+PrivateIsland_Chalet2F_EventScript_Washbasin::
+	msgbox PrivateIsland_Chalet2F_Text_Washbasin, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet2F_EventScript_Toilet::
+	msgbox PrivateIsland_Chalet2F_Text_Toilet, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet2F_EventScript_Bathtub::
+	msgbox PrivateIsland_Chalet2F_Text_Bathtub, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet2F_Text_Washbasin:
+	.string "Two toothbrushes and a big mirror.\n"
+	.string "You look great today!$"
+
+PrivateIsland_Chalet2F_Text_Toilet:
+	.string "It's spotless, and the lid is down.$"
+
+PrivateIsland_Chalet2F_Text_Bathtub:
+	.string "The water is warm. It smells of\n"
+	.string "BERRY soap.$"

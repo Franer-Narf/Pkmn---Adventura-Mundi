@@ -66,6 +66,24 @@ Tres de esos recorridos usaban el PC en su sitio anterior y se han adaptado. Los
 | Inglesa | `ba9946cce765c418687540faf8c8816236f1c11852a9f2710314bebbbc4ef107` |
 | Española | `775e2833bea216ae01bfd96395916ad7cec5848656ab55be3e729c9a1e329d72` |
 
+## Baño
+
+Franer pide «un baño en la planta matrimonial». Ocupa cinco columnas nuevas a la izquierda del dormitorio, que conserva su tamaño: la planta alta pasa de 17×11 a 22×11 y todo lo demás se desplaza cinco casillas a la derecha.
+
+- Tiene bañera, lavabo doble con espejo, inodoro, toallas, alfombrilla y cesto de la ropa, dibujados para esta casa con los colores del dormitorio.
+- El lavabo, el inodoro y la bañera responden en los dos idiomas.
+- El tileset `private_chalet` queda en 139 de 512 metatiles y 365 de 512 gráficos.
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateIslandHome.lua`, en las dos ROM | 85/85 en cada una |
+| `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `check.py`, `widths.py`, `inventory.py --verify-rom` y `verify_arceus_exclusion.py` | PASS |
+
+| ROM con el baño | SHA-256 |
+|---|---|
+| Inglesa | `edc6610e8924c8329d45226015651046b88f321d3be13ef1b7eeabe4bbfb7b70` |
+| Española | `3f5e36adddd1adf5feab74e8a53ab6fa7fde1174e2e4b947a33b139f6bf8ec89` |
+
 ## Pozo de la parcela
 
 Franer propone que el pozo dé, al azar, bayas raras que hayan caído en él. Cada día del juego hay un 50 % de probabilidad de que haya una, y solo se puede sacar una al día. El resto de los días solo hay agua.
