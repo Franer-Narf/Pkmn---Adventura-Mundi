@@ -25,7 +25,7 @@ local CONTEXT_SHUTDOWN = 2
 local PARTY_MENU_SLOT = 9          -- struct PartyMenu.slotId
 
 local SPECIES_MEOWTH, SPECIES_PIDGEY = 52, 16
-local FLAG_JOHTO_BADGE_8 = 0x63FF
+local FLAG_BADGE08_GET = 0x956
 local MOVE_PAY_DAY, ITEM_AMULET_COIN = 6, 466
 local MAX_MONEY = 999999
 local SEED = 40000
@@ -119,9 +119,9 @@ local function sell(slot, tag)
 end
 
 local function giveMeowth()
-  -- A Meowth met at level 100 needs the active region’s eighth badge to obey every turn.
+  -- A Meowth met at level 100 needs Hoenn’s eighth badge to obey every turn.
   local b = { 0x29 }  -- setflag
-  le16(b, FLAG_JOHTO_BADGE_8)
+  le16(b, FLAG_BADGE08_GET)
   b[#b + 1] = 0x23; le32(b, S.ScrCmd_createmon | 1)
   b[#b + 1] = 0; b[#b + 1] = 6
   le16(b, SPECIES_MEOWTH); le16(b, 100)

@@ -388,12 +388,9 @@ DragonsDen_Shrine_Text_PlayerReceivedRisingBadge:
     .string "{PLAYER} received RISINGBADGE.$"
 
 DragonsDen_Shrine_Text_RisingBadgeExplanation:
-    .string "RISINGBADGE will enable your\n"
-    .string "POKéMON to use the move for\l"
-    .string "climbing waterfalls.\p"
-    .string "Also, all POKéMON will recognize\n"
-    .string "you as a trainer and obey your\l"
-    .string "every command without question.$"
+	.string "RISINGBADGE will enable your\n"
+	.string "POKéMON to use the move for\l"
+	.string "climbing waterfalls.$"
 
 DragonsDen_Shrine_Text_ElderScoldsClair:
     .string "CLAIR…\p"

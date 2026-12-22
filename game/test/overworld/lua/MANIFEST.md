@@ -3567,8 +3567,8 @@ faces him and presses A. **Oracle:** a trainer battle starts (`gBattlersCount` >
 
 Badge speeches must state this build's badge rules: `B_BADGE_BOOST` is `GEN_LATEST`, so no badge
 raises a stat, and `GetAttackerObedienceForAction` raises the obedience cap by 10 with every badge of
-the active region. The Cerulean badge describer is talked to four times with real input and its
-BOULDER, THUNDER, SOUL and VOLCANO rows must quote obedience up to level 20, 40, 60 and 80 and no
+Hoenn and no other. The Cerulean badge describer is talked to four times with real input and its
+BOULDER, THUNDER, SOUL and VOLCANO rows must name their field move and promise no obedience and no
 stat; Roxanne is talked to and battled (the win is forced once the battle starts, her gym trainers'
 flags are set) and her STONE BADGE speech must quote level 20 and no ATTACK boost. Text is read
 from `gStringVar4`. Measured **11/21** on the unfixed ROM (every row promised a stat boost) and

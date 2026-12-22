@@ -118,9 +118,7 @@ FuchsiaCity_Gym_Text_KogaPostBattle::
 
 FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
 	.string "Now that you have the SOULBADGE,\n"
-	.string "POKéMON up to Lv. 60 obey you.\p"
-	.string "It also lets you SURF outside of\n"
-	.string "battle.\p"
+	.string "you can SURF outside of battle.\p"
 	.string "Ah!\n"
 	.string "Take this, too!$"
 
