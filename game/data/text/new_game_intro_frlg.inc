@@ -161,8 +161,8 @@ gOakSpeech_Text_AskPlayerGender::
 @ Region-merge intro rewrite (QoL #3, David's copy 2026-07-12). The draft's em dashes
 @ render as " - " (the charmap has no em dash).
 gPikachuIntro_Text_Page1::
-	.string "Welcome to POKéMON WORLD!\n"
-	.string "Created with love by David Ayers.\n"
+	.string "Welcome to ADVENTURA MUNDI!\n"
+	.string "Based on David Ayers' POKéMON WORLD.\n"
 	.string "\n"
 	.string "Three regions - KANTO, JOHTO, and\n"
 	.string "HOENN - each a complete adventure\n"

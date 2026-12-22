@@ -107,6 +107,15 @@ local function monMoves(a)
   return { w0 & 0x7FF, (w0 >> 16) & 0x7FF, w1 & 0x7FF, (w1 >> 16) & 0x7FF }
 end
 
+-- One point short of the given experience total, so that the next battle's EXP levels the Pokemon.
+local function setExp(a, exp)
+  local key, idx = F.r32(a) ~ F.r32(a + 4), F.r8(S.sSubstructOffsets + (F.r32(a) % 24)) * 3 + 1
+  local old = F.r32(a + 32 + idx * 4) ~ key
+  local new = (old & ~0x1FFFFF) | exp
+  local sum = F.r16(a + 28) - (old & 0xFFFF) - (old >> 16) + (new & 0xFFFF) + (new >> 16)
+  F.w32(a + 32 + idx * 4, new ~ key); F.w16(a + 28, sum & 0xFFFF)
+end
+
 local function partyAddr(s) return S.gParties + s * S.Pokemon.size end
 local function partyCount() return F.r8(S.gPartiesCount) end
 local function boxAddr(s) return F.r32(S.gPokemonStoragePtr) + 4 + s * S.BoxPokemon.size end
@@ -1582,6 +1591,8 @@ F.run(function()
     end)
     fastBattles(true)
     setMoney(1000)
+    -- The trainers scale to the party, whose level 5-6 yields less than a level of EXP.
+    setExp(partyAddr(0), 7 * 7 * 7 - 1)
     F.check("trainer: party of four built", partyCount() == 4, "n=" .. partyCount())
     if not F.check("trainer: a trainer double started", startTrainerDouble("trainer")) then return end
     F.check("trainer: battle type is a trainer double",

@@ -130,7 +130,6 @@ end
 local function crossToJohto()
   if not F.route({ { 16, 4 }, { JOHTO_GATE_X, 4 }, { JOHTO_GATE_X, 3 } }, "gate_walk") then return false end
   F.face("Up"); F.press("A", 3); F.idle(60)
-  if not menu(1, "gate_team") then return false end
   if not menu(1, "gate_arrival") then return false end
   if not menu(0, "gate_confirm") then return false end
   return awaitMap(JOHTO_ARRIVAL[1], JOHTO_ARRIVAL[2], "gate") and awaitControl(600)
@@ -296,6 +295,7 @@ F.run(function()
   F.check("fresh: the second fresh game has no save behind it", F.r8(S.gSaveFileStatus) ~= 1,
     "status=" .. F.r8(S.gSaveFileStatus))
 
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.check("played: a two-Pokemon team", createMon(SPECIES_ABRA, 30, { 100, 91, 19 }) == 1
     and createMon(SPECIES_RATTATA, 12, { 33 }) == 2)
   addItem(1, 20)      -- Poke Ball
@@ -304,7 +304,7 @@ F.run(function()
   F.w32(F.sb1() + S.SaveBlock1.money, 123456 ~ F.r32(F.sb2() + S.SaveBlock2.encryptionKey))
   for _, id in ipairs({ 0x94F, 0x950, 0x951 }) do setFlag(id) end   -- Hoenn badges 1-3
   setFlag(FLAG_QOL_SHARED_EXP)
-  setVar(VAR_PLAYER_PALETTE, 1)
+  setVar(VAR_PLAYER_PALETTE, 6)    -- Kanto appearance; a new game starts with Hoenn (18)
   F.dbg(); F.sel(7); F.sel(2); F.bOut(4)   -- Flags & Vars > Pokedex Flags All
   drain()
   -- Openings and first badges in all three regions, as TravelSaveContinue seeds them.
@@ -333,7 +333,7 @@ F.run(function()
   F.check("over: the legacy Shared Exp flag is cleared", (F.r8(F.sb1() + S.SaveBlock1.flags
     + FLAG_QOL_SHARED_EXP // 8) >> (FLAG_QOL_SHARED_EXP % 8)) & 1 == 0)
   F.check("over: the outfit is the intro's pick, not the played file's", F.r16(F.sb1() + S.SaveBlock1.vars
-    + (VAR_PLAYER_PALETTE - 0x4000) * 2) == 0)
+    + (VAR_PLAYER_PALETTE - 0x4000) * 2) == 18)
   F.check("over: party is empty", F.r8(S.gPartiesCount) == 0, "count=" .. F.r8(S.gPartiesCount))
   F.check("over: money is the new-game 3000", F.money() == 3000, "money=" .. F.money())
   F.check("over: region is unset until a gate", F.r8(F.sb2() + S.SaveBlock2.currentRegion) == 0,

@@ -149,6 +149,7 @@ end
 
 local function setup()
   if not F.boot(HUB[1]) then return false end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   flag(0xDCF, true)
   flag(0x51, true)
   flag(0xA4B, true)
@@ -164,7 +165,7 @@ local function setup()
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do seen[id] = true end
   if not F.route({{16, 4}, {HOENN_ATTENDANT, 4}, {HOENN_ATTENDANT, 3}}, "first_walk") then return false end
   F.face("Up"); F.press("A", 3); F.idle(60)
-  if not (menu(1, "first_team") and menu(1, "first_arrival") and menu(0, "first_confirm")) then return false end
+  if not (menu(1, "first_arrival") and menu(0, "first_confirm")) then return false end
   if not awaitMap(HOENN_STANDARD, "first") then return false end
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do if not seen[id] then hubPass = id end end
   -- Kurt at his workbench, the player holding the GS Ball, Celebi not caught.

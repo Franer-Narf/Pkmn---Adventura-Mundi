@@ -105,17 +105,10 @@ local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- gLocalTime = RTC - localTimeOffset, and the offset is the one clock lever that survives a warp
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
 -- (see TinTowerRoof.lua). Land on :30 so the minute tick cannot cross an hour before the read.
 local function setLocalTime(targetHour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + 30)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, 30)
 end
 
 local TIME_NIGHT = 3

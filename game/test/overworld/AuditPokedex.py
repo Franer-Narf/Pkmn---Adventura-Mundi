@@ -490,8 +490,8 @@ def write_census(args, cart, offsets, nat, flags, enabled, required, names,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rom", type=Path, default=Path("pokemonworld.gba"))
-    parser.add_argument("--elf", type=Path, default=Path("pokemonworld.elf"))
+    parser.add_argument("--rom", type=Path, default=Path("adventuramundi.gba"))
+    parser.add_argument("--elf", type=Path, default=Path("adventuramundi.elf"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--require-complete", action="store_true", help="require the approved 9.2 collection")
     args = parser.parse_args()

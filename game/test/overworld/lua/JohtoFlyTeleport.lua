@@ -390,9 +390,12 @@ local function openFieldParty(tag)
   return false
 end
 
--- A on slot 0, then Down `fieldRow` times onto the field-move row (0 = SUMMARY).
--- Teleport is expected at row 1 (SUMMARY, TELEPORT, ...). Confirm YES with Up+A.
-local function useFieldMove(fieldRow, tag, expectFlyMap)
+-- MENU_FIELD_MOVES (30) + FIELD_MOVE_FLY / FIELD_MOVE_TELEPORT. The menu lists every field move
+-- the species can learn (5.4), so the row is found by action, not by position.
+local ACTION_FLY, ACTION_TELEPORT = 30 + 5, 30 + 8
+
+-- A on slot 0, then the cursor onto `action`. Confirm YES with Up+A.
+local function useFieldMove(action, tag, expectFlyMap)
   if not inPartyMenu() then
     F.check(tag .. "_party_menu_open", false, string.format("cb2=0x%08X", F.cb2()))
     return false
@@ -400,8 +403,7 @@ local function useFieldMove(fieldRow, tag, expectFlyMap)
   F.idle(30)
   F.press("A", 3); F.idle(50)
   F.shot(tag .. "_actions")
-  for _ = 1, fieldRow do F.press("Down", 2); F.idle(12) end
-  F.L(string.format("  %s action cursor=%d (want row %d)", tag, F.mcur(), fieldRow))
+  F.check(tag .. "_party_menu_offers_the_move", F.selectPartyAction(action), table.concat(F.partyActions(), ","))
   F.press("A", 3); F.idle(40)
   if expectFlyMap then
     for t = 1, 400 do
@@ -556,7 +558,7 @@ local function assertApronLanding(tag)
 end
 
 F.run(function()
-  if not F.boot(nil, os.getenv("PW_FLY_OWN_SAVE") == "1") then
+  if not F.boot(os.getenv("PW_FLY_OWN_SAVE") ~= "1" and 100 or nil, os.getenv("PW_FLY_OWN_SAVE") == "1") then
     F.check("boot to exploration", false)
     F.finish(); return
   end
@@ -601,7 +603,7 @@ F.run(function()
 
   local tpOk = false
   if openFieldParty("teleport") then
-    if useFieldMove(1, "teleport", false) then
+    if useFieldMove(ACTION_TELEPORT, "teleport", false) then
       tpOk = waitLand(AZALEA_G, AZALEA_M, "teleport", 1200)
     end
   else
@@ -625,22 +627,9 @@ F.run(function()
   F.check("FLAG_VISITED_AZALEA_TOWN is set", johtoFlagGet(FLAG_VISITED_AZALEA_TOWN), "0x6088")
   setJohtoRegion()
 
-  -- Keep Abra; add Fly as move2 so the field-move list is SUMMARY, TELEPORT, FLY, ...
-  -- If write fails, Give Pidgeot (QOL_FIELD_MOVES_NO_TEACH still offers Fly with the badge).
-  local flyRow = 2
-  writeMove(S.gParties, 1, MOVE_FLY)
-  local m2 = readMove(S.gParties, 1)
-  F.L(string.format("  Abra move2=%d (FLY=%d) move1=%d", m2, MOVE_FLY, readMove(S.gParties, 0)))
-  if m2 ~= MOVE_FLY then
-    giveSpecies(SPECIES_PIDGEOT, "pidgeot")
-    -- slot 0 is still Abra; slot 1 should be Pidgeot. Field party A is slot 0.
-    -- Rewrite slot 0 to Pidgeot+Fly so the first party row is the Fly user.
-    writeSpecies(S.gParties, SPECIES_PIDGEOT)
-    writeMove(S.gParties, 0, MOVE_FLY)
-    flyRow = 1
-    F.L(string.format("  fallback Pidgeot species=%d move1=%d",
-      readSpecies(S.gParties), readMove(S.gParties, 0)))
-  end
+  -- Abra cannot learn Fly, and the menu offers only what the species can learn: slot 0 becomes a Pidgeot.
+  writeSpecies(S.gParties, SPECIES_PIDGEOT)
+  F.L(string.format("  Fly user species=%d", readSpecies(S.gParties)))
 
   local flyAttempted, flyPicked, flyLanded = false, false, false
   local flyCursor = { sec = -1, typ = -1, cx = -1, cy = -1 }
@@ -657,15 +646,7 @@ F.run(function()
 
   if openFieldParty("fly") then
     flyAttempted = true
-    -- If Teleport is gone (Pidgeot fallback) the Fly row is 1.
-    if not useFieldMove(flyRow, "fly", true) then
-      -- maybe only one field move is listed
-      for _ = 1, 8 do F.press("B", 2); F.idle(16) end
-      if inPartyMenu() then
-        F.press("A", 3); F.idle(40)
-        flyAttempted = useFieldMove(1, "fly_row1", true)
-      end
-    end
+    useFieldMove(ACTION_FLY, "fly", true)
     if inFlyMap() then
       flyPicked, flyCursor = pickAzaleaOnFlyMap("fly")
       F.L(string.format("  Fly pick Azalea=%s sec=%d type=%d cursor=(%d,%d)",

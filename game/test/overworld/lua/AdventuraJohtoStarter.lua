@@ -178,12 +178,17 @@ F.run(function()
   F.check("approach Silver trigger",F.route({{41,11},{55,11}},"silver_approach"))
   F.step("Right");F.idle(120)
   local battled=false
-  for i=1,900 do
+  for i=1,2400 do
     if i==200 or i==500 then F.shot("silver_"..i) end
     if not F.ow() then battled=true end
     if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x82*2)==4 and F.ow() then break end
     if F.reportCrash("silver_battle") then break end
-    F.press(F.ow() and "B" or "A",2);F.idle(14)
+    -- Silver scales to the party: when the level 5 starter faints, its partner goes in.
+    if F.cb2()==(S.CB2_UpdatePartyMenu&~1) then
+      F.press("Down",2);F.idle(20);F.press("A",2);F.idle(60);F.press("A",2);F.idle(90)
+    else
+      F.press((F.ow() or i%8==0) and "B" or "A",2);F.idle(14) -- B also leaves a Summary opened by mistake
+    end
   end
   F.check("Silver encounter starts a real battle",battled)
   F.check("Silver's first scene completes",

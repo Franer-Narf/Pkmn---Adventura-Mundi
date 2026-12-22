@@ -264,4 +264,4 @@ src/data/region_map/region_map_sections.json::MAPSEC_ROUTE_27	ROUTE 27	Ruta 27
 src/data/region_map/region_map_sections.json::MAPSEC_TOHJO_FALLS	TOHJO FALLS	Cataratas Tohjo
 src/data/region_map/region_map_sections.json::MAPSEC_JOHTO_VICTORY_ROAD	VICTORY ROAD	Calle Victoria
 src/data/region_map/region_map_sections.json::MAPSEC_JOHTO_INDIGO_PLATEAU	INDIGO PLATEAU	Meseta Añil
-src/data/region_map/region_map_sections.json::MAPSEC_PRIVATE_ISLAND	ISLA PRIVADA	Isla Privada
+src/data/region_map/region_map_sections.json::MAPSEC_PRIVATE_ISLAND	PRIVATE ISLAND	Isla Privada

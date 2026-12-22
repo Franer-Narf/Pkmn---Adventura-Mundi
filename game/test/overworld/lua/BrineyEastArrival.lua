@@ -121,7 +121,6 @@ end
 local function crossHoenn(arrival,dests,tag)
   if not F.route({{16,4},{HOENN_ATTENDANT,4},{HOENN_ATTENDANT,3}},tag.."_walk") then return false end
   F.face("Up");F.press("A",3);F.idle(60)
-  if not menu(1,tag.."_team") then return false end
   if not menu(arrival,tag.."_arrival") then return false end
   if not menu(0,tag.."_confirm") then return false end
   return awaitAny(dests,tag)
@@ -160,6 +159,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("fresh boot",false);F.finish();return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   flag(0xDCF,true)
   flag(0x51,true)
   flag(FLAG_HOENN_STONE_BADGE,true)

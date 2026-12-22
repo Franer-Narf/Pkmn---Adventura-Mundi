@@ -252,7 +252,7 @@ RegionalTournament_Text_VictoryPending:
 	.string "Your ¥{STR_VAR_2} prize is pending.\n"
 	.string "Claim it here when your bank is ready.$"
 RegionalTournament_Text_RoundStatus:
-	.string "Current round: {STR_VAR_1} of {STR_VAR_3}.\n"
+	.string "Round: {STR_VAR_1} of {STR_VAR_3}.\n"
 	.string "Which round will you view?$"
 RegionalTournament_Text_LostStatus:
 	.string "This run ended in round {STR_VAR_1}.\n"

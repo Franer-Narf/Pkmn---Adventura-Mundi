@@ -34,7 +34,7 @@ mode it is called out — most of the pain in this project has come from harness
 
 ```bash
 cd ~/Github/PKMN-World
-make modern -j$(sysctl -n hw.ncpu)          # -> pokemonworld.gba (+ test/overworld/lua/symbols.lua)
+make modern -j$(sysctl -n hw.ncpu)          # -> adventuramundi.gba (+ test/overworld/lua/symbols.lua)
 ```
 
 `make modern` → `all` → `rom`, and `rom: $(ROM) $(LUA_SYMBOLS)` — so a normal build also
@@ -54,7 +54,7 @@ script, and never reuse a savestate across builds.
 
 ```bash
 test/overworld/mgba-run.sh test/overworld/lua/SmokeBoot.lua
-test/overworld/mgba-run.sh test/overworld/lua/RefuseOldSave.lua pokemonworld.gba test/overworld/lua/fixtures/v13.srm
+test/overworld/mgba-run.sh test/overworld/lua/RefuseOldSave.lua adventuramundi.gba test/overworld/lua/fixtures/v13.srm
 ```
 
 Arguments are `<suite.lua> [rom.gba] [save.srm]`; the ROM defaults to the repo build. Exit code is
@@ -113,7 +113,7 @@ RefuseOldSave.lua exercises the supported-format boundary using copies of the tr
 
 ## 3. Addresses: read them from `symbols.lua`, never by hand
 
-`test/overworld/GenLuaSymbols.py` reads the freshly built `pokemonworld.elf` and emits
+`test/overworld/GenLuaSymbols.py` reads the freshly built `adventuramundi.elf` and emits
 `test/overworld/lua/symbols.lua` — runtime addresses, a curated ABI-fixed struct-offset table, and the
 ROM's md5/sha1. It is a build artifact: **gitignored, never committed.**
 

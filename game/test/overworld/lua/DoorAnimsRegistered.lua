@@ -468,7 +468,7 @@ local METATILE_SAFARI_GATE_DOOR = 0x2D2
 local METATILE_MAHOGANY_DOOR    = 0x2A2
 
 local function main()
-  if not F.boot() then return F.finish() end
+  if not F.boot(100) then return F.finish() end
 
   -- ---- 0. prove the struct decode before trusting a single row ------------------------------
   local rows = doorTableRows()

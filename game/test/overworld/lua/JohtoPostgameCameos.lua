@@ -260,6 +260,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.idle(40)
   -- Into Johto the way a new player goes, through the Hub's JOHTO gate, which hands over the HUB PASS.
   setSb1Flag(FLAG_HUB_INTRO_TOUR_DONE)

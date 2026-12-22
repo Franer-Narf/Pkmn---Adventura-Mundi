@@ -110,7 +110,6 @@ local function cross(region,tag)
   local x=gates[region].attendant
   if not F.route({{16,4},{x,4},{x,3}},tag.."_walk") then return false end
   F.face("Up");F.press("A",3);F.idle(60)
-  if not menu(1,tag.."_team") then return false end
   if not menu(1,tag.."_arrival") then return false end
   if not menu(0,tag.."_confirm") then return false end
   return awaitMap(gates[region].standardG,gates[region].standardM,tag)
@@ -149,6 +148,7 @@ end
 
 local function setup()
   if not F.boot(HUB[1]) then return false end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   flag(0xDCF,true)
   flag(0x51,true)
   flag(0xA4B,true)

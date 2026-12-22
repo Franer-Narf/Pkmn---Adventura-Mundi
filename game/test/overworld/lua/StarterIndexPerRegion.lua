@@ -45,6 +45,7 @@ local function species(address)
 end
 local function name(sp) return (SPECIES[sp] or "?") .. "(" .. sp .. ")" end
 local function partyLead() return species(S.gParties) end
+local function partySecond() return species(S.gParties + S.Pokemon.size) end
 local function rivalLead() return species(S.gParties + 6 * S.Pokemon.size) end
 
 local function scriptMenuActive()
@@ -140,11 +141,12 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("fresh boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   local seen = {}
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do seen[id] = true end
 
   F.check("first crossing: Kanto gate accepted", crossGate({ { 16, 4 }, { 11, 4 }, { 11, 3 } }, "kanto1"))
-  F.check("land in the Pallet bedroom", awaitMap(38, 1, "bedroom"), where())
+  F.check("land in Pallet Town", awaitMap(37, 0, "pallet_arrival"), where())
   drain()
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do if not seen[id] then hubPass = id end end
   F.check("the first crossing gives the Hub Pass", hubPass ~= nil, where())
@@ -174,7 +176,7 @@ F.run(function()
   F.check("Hub Pass out of Oak's lab", useHubPass("kanto_out"), where())
   drain()
   F.check("first Johto crossing accepted", crossGate({ { 16, 4 }, { 16, 3 } }, "johto1"))
-  F.check("land in New Bark Town", awaitGroup(76, "johto_land"), where())
+  F.check("land in New Bark Town", awaitMap(75, 0, "johto_land"), where())
   drain()
   F.check("reach Elm's lab", debugWarp(76, 0, "elm_lab"))
   drain()
@@ -190,8 +192,8 @@ F.run(function()
   local chose = takeBall(9, "cyndaquil", function() return flagSet(FLAG_JOHTO_STARTER_CHOSEN) end)
   F.check("Elm's healing station is active after choosing Cyndaquil", labDisplay(1, 2) == 0x358)
   F.shot("johto_after_pick")
-  F.check("Elm's lab: Cyndaquil taken", chose and partyLead() == 155,
-    "chosen=" .. tostring(flagSet(FLAG_JOHTO_STARTER_CHOSEN)) .. " lead=" .. name(partyLead()))
+  F.check("Elm's lab: Cyndaquil taken", chose and partyLead() == 4 and partySecond() == 155,
+    "chosen=" .. tostring(flagSet(FLAG_JOHTO_STARTER_CHOSEN)) .. " second=" .. name(partySecond()))
   F.check("Johto pick recorded", true, "shared VAR_STARTER_MON=" .. getVar(VAR_SHARED_STARTER))
 
   F.check("Hub Pass out of Johto", useHubPass("johto_out"), where())
@@ -199,7 +201,7 @@ F.run(function()
   F.check("Kanto gate accepted", crossGate({ { 16, 4 }, { 11, 4 }, { 11, 3 } }, "kanto2"))
   F.check("the gate returns to Oak's lab while Blue's battle is pending", awaitMap(38, 3, "back_in_lab"), where())
   drain()
-  F.check("Kanto's team comes back", partyLead() == 4, "lead=" .. name(partyLead()))
+  F.check("the global team crosses unchanged", partyLead() == 4 and partySecond() == 155, "lead=" .. name(partyLead()))
 
   local x = F.pos()
   F.route({ { x, 7 }, { 6, 7 } }, "to_trigger")

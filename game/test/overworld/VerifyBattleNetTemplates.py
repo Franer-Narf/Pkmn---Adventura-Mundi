@@ -144,7 +144,7 @@ def records_for_evolutions(rom, offset):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rom", type=Path, default=Path("pokemonworld.gba"))
-    parser.add_argument("--elf", type=Path, default=Path("pokemonworld.elf"))
+    parser.add_argument("--rom", type=Path, default=Path("adventuramundi.gba"))
+    parser.add_argument("--elf", type=Path, default=Path("adventuramundi.elf"))
     args = parser.parse_args()
     verify(args.rom, args.elf)

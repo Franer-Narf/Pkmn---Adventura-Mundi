@@ -93,7 +93,7 @@ F.run(function()
   F.idle(60)
   F.check("follower is out beside the wardrobe", follower())
 
-  local tasks0, sprites0 = activeTasks(), activeSprites()
+  local tasks0, sprites0, outfit0 = activeTasks(), activeSprites(), outfit()
   F.check("wardrobe opens with a follower out", open("spam"))
   F.shot("picker_open")
   local keys = { "Left", "Down", "Right", "Up", "Down", "Down", "Left", "Up", "Right", "Right", "Down" }
@@ -106,7 +106,7 @@ F.run(function()
   end
   F.idle(30)
   local chosen = preview()
-  F.check("spam never commits a preview", outfit() == 0 and active(), string.format("saved=%d preview=%d", outfit(), chosen))
+  F.check("spam never commits a preview", outfit() == outfit0 and active(), string.format("saved=%d preview=%d", outfit(), chosen))
   F.check("spam keeps the selection in range", chosen < 24, "preview=" .. chosen)
   F.shot("picker_after_spam")
   F.press("A", 2)

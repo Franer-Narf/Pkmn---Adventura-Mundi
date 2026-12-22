@@ -255,6 +255,7 @@ end
 
 local function setup()
   if not F.boot(HUB[1]) then return false end
+  F.grantInternational() -- the gates and the Hub Pass open with the Hoenn League
   flag(0xDCF,true)
   flag(0x51,true)
   flag(0xA4B,true)

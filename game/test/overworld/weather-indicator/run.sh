@@ -7,7 +7,7 @@ nm="${DEVKITARM:-/opt/devkitpro/devkitARM}/bin/arm-none-eabi-nm"
 cd "$repo"
 addr() {
     local value
-    value="$("$nm" pokemonworld.elf | awk -v s="$1" '$3==s{print $1; exit}')"
+    value="$("$nm" adventuramundi.elf | awk -v s="$1" '$3==s{print $1; exit}')"
     [ -n "$value" ] || { echo "symbol not found: $1" >&2; exit 1; }
     echo "$value"
 }
@@ -22,9 +22,9 @@ envs=(
     --env "PW_A_V7=$(addr gSpecialVar_0x8007)"
 )
 mkdir -p "$out"
-python3 test/overworld/visual-features/build_fixture.py --repo . --rom pokemonworld.gba --elf pokemonworld.elf \
+python3 test/overworld/visual-features/build_fixture.py --repo . --rom adventuramundi.gba --elf adventuramundi.elf \
     --source test/overworld/world-menu-theme/fixture.c --out "$out/fixture" >/dev/null
-python3 test/overworld/swsh-refresh/export_symbols.py pokemonworld.elf "$out/fixture"
+python3 test/overworld/swsh-refresh/export_symbols.py adventuramundi.elf "$out/fixture"
 status=0
 for mode in 0 1; do
     python3 test/overworld/visual-features/run_fixture.py --repo . --fixture "$out/fixture" \

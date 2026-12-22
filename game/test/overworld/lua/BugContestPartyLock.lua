@@ -126,7 +126,7 @@ local function leaveMenus()
 end
 
 F.run(function()
-  if not F.boot() then F.check("boot the own v16 fixture", false); F.finish(); return end
+  if not F.boot(100) then F.check("boot the own v16 fixture", false); F.finish(); return end
   setJohto()
   sb1Flag(FLAG_SYS_POKEMON_GET, true)
   for _, sp in ipairs(TEAM) do give(sp) end

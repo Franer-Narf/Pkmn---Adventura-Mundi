@@ -94,24 +94,15 @@ local function weather()  return F.r8(F.sb1() + SB1_WEATHER) end
 --
 -- The obvious lever does not work: LoadMapFromWarp zeroes sHoursOverride (src/overworld.c:989)
 -- eighteen lines before the hook at :1007, so the debug time menu cannot survive a warp.
--- localTimeOffset is save data and does.
+-- The play-time clock (F.setLocalTime) is save data and does.
 local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- gLocalTime = sRtc - localTimeOffset (RtcCalcLocalTime, src/rtc.c:319), so winding the offset
--- FORWARD winds the in-game clock BACK. Work in total minutes so the hour and minute borrows are
--- resolved together, and land on :30 — half an hour from either boundary, which makes the read of
--- gLocalTime below safe even though it is only refreshed on the per-minute tick.
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
+-- Land on :30, half an hour from either boundary.
 local function setLocalTime(targetHour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + 30)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, 30)
 end
 
 -- Only TIME_NIGHT counts as night for the two HIDE flags (UpdateJohtoDayNightFlags), and the

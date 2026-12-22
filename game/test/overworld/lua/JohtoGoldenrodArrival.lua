@@ -96,7 +96,6 @@ local function cross(region,tag)
   local x=gates[region].attendant
   if not F.route({{16,4},{x,4},{x,3}},tag.."_walk") then return false end
   F.face("Up");F.press("A",3);F.idle(60)
-  if not menu(1,tag.."_team") then return false end
   if not menu(1,tag.."_arrival") then return false end
   if not menu(0,tag.."_confirm") then return false end
   return awaitMap(gates[region].standardG,gates[region].standardM,tag)
@@ -117,6 +116,7 @@ local VAR_GOLDENROD_CITY_STATE, VAR_AZALEA_TOWN_STATE, VAR_ILEX_FOREST_FARFETCHD
 
 local function setup()
   if not F.boot(HUB[1]) then return false end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   flag(0xDCF,true)
   flag(0x51,true)
   flag(0xA4B,true)
@@ -137,7 +137,7 @@ local function standardJohto(tag)
   local x=gates[JOHTO].attendant
   if not F.route({{16,4},{x,4},{x,3}},tag.."_walk") then return nil end
   F.face("Up");F.press("A",3);F.idle(60)
-  if not menu(1,tag.."_team") or not menu(1,tag.."_arrival") or not menu(0,tag.."_confirm") then return nil end
+  if not menu(1,tag.."_arrival") or not menu(0,tag.."_confirm") then return nil end
   for _=1,220 do
     if F.reportCrash(tag) then return nil end
     if not mapIs(HUB[1],HUB[2]) and F.ow() then F.idle(100);break end

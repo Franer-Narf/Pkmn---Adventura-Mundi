@@ -38,12 +38,7 @@ local function logResources(tag,r)
   F.L(string.format('%s sprites=%d tiles=%d palettes=%d heap=%d rings=%d',tag,r.sprites,r.tiles,r.pals,r.heap,r.rings))
 end
 local function setHour(hour)
-  local off=F.sb2()+S.SaveBlock2.localTimeOffset
-  local h,m=F.rs8(S.gLocalTime+S.Time.hours),F.rs8(S.gLocalTime+S.Time.minutes)
-  local delta=((h*60+m)-(hour*60+30))%(24*60)
-  local nm=F.rs8(off+S.Time.minutes)+delta%60
-  F.w8(off+S.Time.minutes,nm%60)
-  F.w8(off+S.Time.hours,(F.rs8(off+S.Time.hours)+delta//60+nm//60)%24)
+  F.setLocalTime(hour, 30)
   F.w8(S.sHoursOverride,0);F.w16(S.gTimeUpdateCounter,0);F.idle(120)
 end
 local function actionPrompt()

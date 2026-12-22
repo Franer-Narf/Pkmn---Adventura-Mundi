@@ -115,6 +115,7 @@ end
 
 -- judge: every battler is held at full HP, so each Arena matchup runs its three turns to the referee.
 -- judge == "weak" holds only the foes there and leaves the player's Pokemon to take their damage.
+local menus = 0
 local function steerBattle(f, judge)
   for b = 1, 3, 2 do
     local a = S.gBattleMons + b * S.BattlePokemon.size
@@ -135,7 +136,9 @@ local function steerBattle(f, judge)
   end
   if cb(S.BattleMainCB2) and choosing then
     -- Walk the cursor over all four moves so an immunity or an evasion loop cannot stall the bot.
-    local slot = (f // 20) % 4
+    -- Counting menus, not frames: a "no PP left" loop can last a multiple of the frame period.
+    menus = menus + 1
+    local slot = menus % 4
     F.press("Up", 2); F.idle(4); F.press("Left", 2); F.idle(4)
     if slot % 2 == 1 then F.press("Right", 2); F.idle(4) end
     if slot >= 2 then F.press("Down", 2); F.idle(4) end
@@ -451,7 +454,7 @@ F.run(function()
   if CASES[1].worldResume then
     assert(F.boot(nil,true), "Paused World Dome save failed to boot")
   else
-    assert(F.boot(), "Game did not boot")
+    assert(F.boot(100), "Game did not boot")
     -- New games now include the special starter egg. Use exactly the four
     -- fixture entrants so party selection cannot start on an ineligible egg.
     for i = 0, 6 * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end

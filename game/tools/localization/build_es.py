@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepara en build/es una copia de las fuentes con los textos en español.
 
-  build_es.py              actualiza la copia, la compila y deja pokemonworld-es.gba junto a la inglesa
+  build_es.py              actualiza la copia, la compila y deja adventuramundi-es.gba junto a la inglesa
   build_es.py --no-make    solo actualiza la copia
   build_es.py --identity   reescribe los textos ingleses con el mismo mecanismo, en build/identity;
                            su ROM debe ser idéntica a la inglesa
@@ -110,7 +110,7 @@ def main():
     print(f"{len(spanish)} textos en {len(changed)} archivos y {len(overlay)} recursos propios -> {os.path.relpath(out)}")
     if opts.no_make:
         return
-    name = "pokemonworld" if opts.identity else "pokemonworld-es"
+    name = "adventuramundi" if opts.identity else "adventuramundi-es"
     subprocess.run(["make", "modern", f"-j{opts.jobs}", f"FILE_NAME={name}", f"SPANISH={int(not opts.identity)}"],
                    cwd=out, check=True)
     if not opts.identity:

@@ -133,16 +133,18 @@ end
 local function crossHoenn(arrival,center,tag)
   if not F.route({{16,4},{HOENN_ATTENDANT,4},{HOENN_ATTENDANT,3}},tag.."_walk") then return nil end
   F.face("Up");F.press("A",3);F.idle(60)
-  if not menu(1,tag.."_team") then return nil end
   if not menu(arrival,tag.."_arrival") then return nil end
   if not menu(0,tag.."_confirm") then return nil end
   return awaitAny({center or SLATEPORT_HARBOR,SLATEPORT_HARBOR},tag)
 end
 
+local champion=false
 local function resume(center,species,move,expectCenter,tag)
+  flag(FLAG_HOENN_CHAMPION,true)   -- the Hub Pass needs the title; the gate reads the case's own state
   if not mapIs(HUB[1],HUB[2]) and not passToHub(tag.."_out") then
     F.check(tag..": Hub Pass back to the hub",false,where());return
   end
+  flag(FLAG_HOENN_CHAMPION,champion)
   setSpeciesMove(party(),species,move)
   F.w16(centerAddress(HOENN),center.id)
   local landed=crossHoenn(0,center,tag)
@@ -154,6 +156,8 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("fresh boot",false);F.finish();return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
+  flag(FLAG_HOENN_CHAMPION,false)   -- the cases below start before the title and add it at the end
   flag(0xDCF,true)
   flag(0x51,true)
   F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
@@ -179,7 +183,7 @@ F.run(function()
   resume(FORTREE,SPECIES_CATERPIE,MOVE_TACKLE,false,"fortree_no_surf_after_feather")
   for badge=6,7 do flag(FLAG_BADGE01_GET+badge,true) end
   resume(LILYCOVE,SPECIES_CATERPIE,MOVE_TACKLE,false,"lilycove_no_surf_before_champion")
-  flag(FLAG_HOENN_CHAMPION,true)
+  champion=true
   resume(LILYCOVE,SPECIES_CATERPIE,MOVE_TACKLE,true,"lilycove_ferry_after_champion")
   -- The way out that makes this safe: the harbor attendant sails a champion to Slateport.
   if F.warpTo(0,1,3,0,1,0,0,0,0,LILYCOVE_HARBOR[1],LILYCOVE_HARBOR[2],"lilycove_harbor") then

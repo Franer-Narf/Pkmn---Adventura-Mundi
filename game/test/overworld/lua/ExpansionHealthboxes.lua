@@ -399,10 +399,11 @@ local function singlesPhase()
   -- WHAT WILL (the send-out shot was an empty box). Wait, then mash A:
   -- Battle -> Earthquake. Metang may Protect turn 1; keep going.
   F.idle(180)
-  local changed = false
+  local pHp1, fHp1 = pHp0, fHp0
   for i = 1, 120 do
     F.press("A", 2); F.idle(28)
-    if battleHp(0) ~= pHp0 or battleHp(1) ~= fHp0 then changed = true; break end
+    pHp1, fHp1 = battleHp(0), battleHp(1)
+    if pHp1 ~= pHp0 or fHp1 ~= fHp0 then break end   -- keep this reading: the foe may heal straight after
     if F.ow() then break end
     if i % 15 == 0 then
       F.L(string.format("  singles mash %d hp=%d/%d text=%s",
@@ -410,10 +411,9 @@ local function singlesPhase()
     end
   end
   F.idle(90)
-  local pHp1, fHp1 = battleHp(0), battleHp(1)
   F.L(string.format("  singles HP after: player=%d foe=%d text=%s", pHp1, fHp1, battleText():sub(1, 50)))
   F.check("an HP word changed (not the bar alone)",
-    changed and (pHp1 ~= pHp0 or fHp1 ~= fHp0),
+    pHp1 ~= pHp0 or fHp1 ~= fHp0,
     string.format("player %d->%d foe %d->%d", pHp0, pHp1, fHp0, fHp1))
   F.shot("singles_hp_change")
   F.check("field control returns after singles", leaveBattle("singles"))

@@ -184,6 +184,9 @@ INTENDED = {
         "CONTEST_TYPE_LINK: pokeemerald writes it only in the link contest lobby, which is not reachable here.",
     ("UNWRITTEN-VAR", "VAR_FRONTIER_BATTLE_MODE==3"):
         "FRONTIER_MODE_LINK_MULTIS is a link-cable mode; no offline path writes it, as in pokeemerald.",
+    ("UNWRITTEN-VAR", "VAR_WORLD_CHAMPIONSHIP_MODE==1"):
+        "only a save paused inside the old Dome championship still holds 1; the lobby finishes that run and "
+        "clears it. New championships use the competition engine (8.4).",
     ("UNWRITTEN-VAR", "VAR_FERRY_DEPARTURE==3"):
         "FERRY_DEPART_VERMILION is a documented floor for a future Kanto island row "
         "(include/constants/ferry.h); no boarding site writes it yet.",

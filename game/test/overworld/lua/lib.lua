@@ -476,11 +476,31 @@ function M.new(S, name, opts)
     end
     return false
   end
+  -- The list names what a species can learn, not the moves it knows. From an open list on slot 0,
+  -- go down the party until a member offers the action.
+  self.findPartyAction = function(action)
+    for slot = 1, r8(S.gPartiesCount) do
+      if self.selectPartyAction(action) then return true end
+      if slot < r8(S.gPartiesCount) then
+        press("B", 2); idle(40); press("Down", 2); idle(20); press("A", 2); idle(50)
+      end
+    end
+    return false
+  end
+  -- A script's yes/no or list box answers here. Its task is read instead of probing with the D-pad: a
+  -- box that opens during a probe looks dead, and the A press that follows accepts its first row.
+  local function scriptMenu()
+    if not (self.taskLive(S.Task_HandleYesNoInput) or self.taskLive(S.Task_HandleMultichoiceInput)) then return false end
+    idle(10)
+    return true
+  end
+  self.scriptMenu = scriptMenu
   local function menuLive()
+    if scriptMenu() then return true end
     local c0 = mcur(); press("Down", 2); idle(10)
     if mcur() ~= c0 then return true end
     press("Down", 2); idle(10)
-    return mcur() ~= c0
+    return mcur() ~= c0 or scriptMenu()
   end
   self.menuLive = menuLive
   -- advance msgboxes with A until a menu is live, then Down until the cursor READS `target`, then A
@@ -559,11 +579,76 @@ function M.new(S, name, opts)
   --
   -- Pass keepScene = true to skip it — for a suite whose SUBJECT is the arrival scene, which must
   -- see the prompt still open (test/overworld/lua/HubIntroTour*.lua).
+  --
+  -- Adventura Mundi starts every new game in the Hoenn moving truck with the starter Egg. The suites
+  -- written for the older start ask for the hub (group 100) and an empty party, so a truck start is
+  -- carried to the hub crest here. That is a fixture, not play: international travel stays locked.
+  -- A suite that has to walk through a hub gate calls grantInternational().
+  local TRUCK_GROUP, HUB_GROUP = 25, 100
+  local function runBytes(bytes)
+    local buf = S.gStringVar4 + 960
+    for i, b in ipairs(bytes) do w8(buf + i - 1, b) end
+    w8(S.sGlobalScriptContext, 0)
+    w8(S.sGlobalScriptContext + 1, 1)
+    w32(S.sGlobalScriptContext + 4, 0)
+    w32(S.sGlobalScriptContext + S.ScriptCtx.scriptPtr, buf)
+    w8(S.sGlobalScriptContextStatus, 0)
+  end
+  local function truckToHub()
+    idle(60)
+    for off = 0, 6 * S.Pokemon.size - 4, 4 do w32(S.gParties + off, 0) end
+    w8(S.gPartiesCount, 0)
+    -- No campaign chosen yet: each map then gives its own region (ResyncCurrentRegionFromMap).
+    w8(sb2() + S.SaveBlock2.currentRegion, 0); w32(S.gCurrentRegion, 0)
+    runBytes({ 0x39, HUB_GROUP, 0, 255, 16, 0, 4, 0, 0x27, 0x02 })   -- warp MAP_REGION_HUB, 16, 4
+    local f = 0
+    while f < 1200 and not (ow() and grp() == HUB_GROUP) do idle(1); f = f + 1 end
+    L("  boot: new game carried from the truck to the hub crest with an empty party")
+  end
+  self.truckToHub = truckToHub
+  -- The world clock is play time: 30 real minutes make a day, and local 00:00-16:00 is daylight
+  -- (src/play_time.c). Move it to hour:minute of the current day, or of gLocalTime day `days`.
+  -- As with the old RTC lever, gLocalTime and the world follow on the next tick or warp.
+  function self.setLocalTime(hour, minute, days)
+    local pt = sb2() + 14   -- playTimeHours u16, playTimeMinutes u8, playTimeSeconds u8, playTimeVBlanks u8
+    local cycle = math.ceil(((hour * 60 + (minute or 0)) * 60) / 48)
+    local halfHours = days and days - 1 or r16(pt) * 2 + r8(pt + 2) // 30
+    w16(pt, halfHours // 2); w8(pt + 2, halfHours % 2 * 30 + cycle // 60); w8(pt + 3, cycle % 60); w8(pt + 4, 0)
+  end
+  -- Set a saved flag by id: the global bank or Johto's (0x6000 and up).
+  function self.setFlag(id)
+    local addr = id >= 0x6000 and sb3() + S.SaveBlock3.johtoFlags + (id - 0x6000) // 8
+      or sb1() + S.SaveBlock1.flags + id // 8
+    w8(addr, r8(addr) | 1 << id % 8)
+  end
+
+  -- The badges of the three regions: every field move is unlocked everywhere.
+  function self.grantBadges()
+    for i = 0, 7 do
+      self.setFlag(0x94F + i)              -- FLAG_BADGE01_GET and on
+      self.setFlag(0xA40 + 0x0B + i)       -- FLAG_KANTO_BADGE_1 and on
+      self.setFlag(0x6000 + 0x3F8 + i)     -- FLAG_JOHTO_BADGE_1 and on
+    end
+  end
+
+  -- The state that opens World Transit in play: the Hoenn title and 107 Hoenn species.
+  function self.grantInternational()
+    local flags = sb1() + S.SaveBlock1.flags
+    for _, id in ipairs({ 0xA4A, 0xDD6 }) do   -- FLAG_HOENN_CHAMPION, FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED
+      w8(flags + id // 8, r8(flags + id // 8) | 1 << id % 8)
+    end
+    for species = 252, 386 do
+      local addr = sb1() + S.SaveBlock1.dexCaught + (species - 1) // 8
+      w8(addr, r8(addr) | 1 << (species - 1) % 8)
+    end
+  end
+
   local function boot(expectGroup, keepScene)
     client.speedmode(self.speed)
     idle(300)
     local f = 0
     while f < 120000 and not (ow() and (not expectGroup or grp() == expectGroup)) do
+      if expectGroup == HUB_GROUP and ow() and grp() == TRUCK_GROUP then truckToHub(); break end
       local p = f % 30
       -- A recoverable assertf screen exits on a Start press and release, which is exactly what
       -- this pulse supplies, so it would vanish unread and the suite would pass. Read the screen
@@ -744,7 +829,9 @@ function M.new(S, name, opts)
   end
   self.clearVerdictSentinels = clearVerdictSentinels
 
+  local resources = os.getenv("PW_RESOURCES") == "1" and require("resource_peaks")(S, r8, r16, r32)
   function self.finish()
+    if resources then L(resources()) end
     lookVerdict()
     if self.crashSeen then check("no crash screen during the run", false, self.crashSeen) end
     local okn = 0

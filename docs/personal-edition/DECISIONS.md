@@ -1,3 +1,7 @@
+## 10.7 — Logotipo y recorridos retirados
+
+Franer autoriza la 10.7 y elige el logotipo de dos líneas («B. Dos líneas»). Doce recorridos de mGBA que probaban funciones ya eliminadas dejan de ser obligatorios y quedan como manuales, con sus sustitutos anotados. [Lista](PHASE10_7.md#recorridos-de-mgba)
+
 ## 10.7 — Nombre del juego
 
 Franer decide sustituir «Pokémon World» por «Adventura Mundi» en las ROM, el repositorio y su documentación. También pospone la revisión de los 125 recorridos que fallan en las dos ROM. Ambas tareas quedan en la 10.7. [Alcance](ROADMAP.md#cambio-de-nombre-en-107)

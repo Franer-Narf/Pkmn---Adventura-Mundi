@@ -106,27 +106,9 @@ function logoLayer(path, width, y) {
   copyRgba(pixels, width, height, rgba, W, x, y);
   return rgba;
 }
-const logo = logoLayer('logos/pokemon-world.png', 160, 4);
-// The shared master includes World's approved optical offset. At title scale,
-// its visible center is four pixels right of the centered Pokemon wordmark.
-// Measure below the upper lettering so future master edits cannot silently
-// recenter World or move PRESS START to follow the lower word.
-function horizontalBounds(rgba, firstRow = 0) {
-  let left = W, right = -1;
-  for (let y = firstRow; y < H; y++) for (let x = 0; x < W; x++) {
-    if (rgba[(y * W + x) * 4 + 3] < 128) continue;
-    left = Math.min(left, x); right = Math.max(right, x);
-  }
-  assert(right >= left, 'Measured logo region must contain visible pixels');
-  return { left, right };
-}
-const stackBounds = horizontalBounds(logo), worldBounds = horizontalBounds(logo, 64);
-assert.equal(worldBounds.left + worldBounds.right - stackBounds.left - stackBounds.right, 8,
-  'World must remain four pixels right of the centered Pokemon logo');
-const worldLogo = logoLayer('logos/world.png', 144, 20);
+const logo = logoLayer('logos/adventura-mundi.png', 148, 2);
 // Reserve palette bank 15 for the existing 4bpp cloud layer.
-// Retain the alternate wordmark's shared palette and tile allocation.
-const artPalette = paletteFor([scenery, logo, worldLogo], 239);
+const artPalette = paletteFor([scenery, logo], 239);
 const cloudPalette = readFileSync(join(repo, 'graphics/title_screen/rayquaza_and_clouds.pal'), 'utf8')
   .trim().split(/\r?\n/).slice(3).map(row => row.trim().split(/\s+/).map(Number).map(to5));
 assert.equal(cloudPalette.length, 16);
@@ -134,7 +116,7 @@ const bgPalette = [...artPalette];
 while (bgPalette.length < 240) bgPalette.push([0, 0, 0]);
 bgPalette.push(...cloudPalette);
 const sceneryIndex = indexPixels(scenery, artPalette);
-const logoIndex = indexPixels(logo, artPalette), worldIndex = indexPixels(worldLogo, artPalette);
+const logoIndex = indexPixels(logo, artPalette);
 writeFileSync(join(out, 'palette.bin'), paletteBinary(bgPalette, 256));
 
 // Both regular 32x32 text maps refer to one deduplicated 8bpp tileset.
@@ -150,7 +132,7 @@ function textMap(pixels) {
   }
   return map;
 }
-const sceneryMap = textMap(sceneryIndex), logoMap = textMap(logoIndex), worldMap = textMap(worldIndex);
+const sceneryMap = textMap(sceneryIndex), logoMap = textMap(logoIndex);
 const fogTileOffset = 192, fogAddress = 0xD800;
 assert(tiles.length * 64 <= fogAddress, `${tiles.length} BG tiles overlap the fog allocation`);
 writeFileSync(join(out, 'background_tiles.bin'), Buffer.concat(tiles));
@@ -167,7 +149,6 @@ function unpackMap(map) {
 }
 assert.deepEqual(unpackMap(sceneryMap), sceneryIndex);
 assert.deepEqual(unpackMap(logoMap), logoIndex);
-assert.deepEqual(unpackMap(worldMap), worldIndex);
 
 // Preserve the game's existing cloud indices, tile pattern and map flips.
 execFileSync(join(repo, 'tools/gbagfx/gbagfx'), [
@@ -185,9 +166,9 @@ for (let cell = 0; cell < 1024; cell++) {
   fogMap.writeUInt16LE((15 << 12) | (entry & 0xC00) | (tile + fogTileOffset), cell * 2);
 }
 writeFileSync(join(out, 'fog_map.bin'), fogMap);
-// Keep the older GitHub branding path on the same approved master as the README.
-execFileSync('magick', [join(root, 'logos/pokemon-world.png'), '-resize', '165x',
+// The GitHub thumbnail comes from the same master as the README.
+execFileSync('magick', [join(root, 'logos/adventura-mundi.png'), '-resize', '165x',
   '-strip', '-define', 'png:exclude-chunks=date,time',
-  join(repo, '.github/pokemon_world_logo.png')]);
+  join(repo, '.github/adventura_mundi_logo.png')]);
 console.log(`Exported ${tiles.length} artwork tiles (${tiles.length * 64} bytes) and ${fogTiles.length} bytes of existing fog tiles.`);
-console.log('Validated tilemaps, centered logo stack, World +4px alignment, palette allocation and VRAM limits.');
+console.log('Validated tilemaps, centered logo, palette allocation and VRAM limits.');

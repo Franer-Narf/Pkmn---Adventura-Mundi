@@ -48,12 +48,12 @@ def layout():
 def main():
     (num_species, stride, ow, female_ow, normal_palette, shiny_palette,
      female_palette, female_shiny, oam, images, width, dynamic_tag) = layout()
-    rom = pathlib.Path("pokemonworld.gba").read_bytes()
+    rom = pathlib.Path("adventuramundi.gba").read_bytes()
     lua = pathlib.Path("test/overworld/lua/symbols.lua").read_text()
     expected = re.search(r'romMD5\s*=\s*"([0-9a-fA-F]+)"', lua).group(1).lower()
     if hashlib.md5(rom).hexdigest() != expected:
         raise SystemExit("ROM/symbol mismatch")
-    nm = subprocess.check_output(["arm-none-eabi-nm", "pokemonworld.elf"], text=True)
+    nm = subprocess.check_output(["arm-none-eabi-nm", "adventuramundi.elf"], text=True)
     table = int(re.search(r"^([0-9a-f]+) \w gSpeciesInfo$", nm, re.M).group(1), 16) - 0x08000000
 
     def read(offset, size):

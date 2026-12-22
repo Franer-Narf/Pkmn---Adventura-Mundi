@@ -28,7 +28,7 @@ local POCKET_ITEMS = 0
 local CONTEXT_RUNNING = 0
 local SPECIES_ABRA, SPECIES_RATTATA = 63, 19
 local MOVE_TELEPORT, MOVE_DIG, MOVE_FLY = 100, 91, 19
-local ROW_TELEPORT, ROW_DIG, ROW_FLY = 1, 2, 3
+local ROW_TELEPORT, ROW_DIG, ROW_FLY = 38, 39, 35   -- field action ids: MENU_FIELD_MOVES (30) + FieldMove
 local ITEM_ESCAPE_ROPE, ITEM_HUB_PASS = 120, 893
 local MT_SILVER = { g = 97, m = 0 }
 local MT_SILVER_CENTER = { g = 97, m = 9, id = 47 }
@@ -182,7 +182,6 @@ local function cross(r, arrival, g, m, tag)
   drain()
   if not F.route({ { 16, 4 }, { x, 4 }, { x, 3 } }, tag .. "_walk") then return false end
   F.face("Up"); F.press("A", 3); F.idle(60)
-  if not menu(1, tag .. "_team") then return false end
   if not menu(arrival, tag .. "_arrival") then return false end
   if not menu(0, tag .. "_confirm") then return false end
   return awaitMap(g, m, tag) and awaitControl(600)
@@ -268,7 +267,7 @@ end
 local function tryDig(tag)
   if not openParty(tag) then return false end
   F.press("A", 3); F.idle(50)
-  for _ = 1, ROW_DIG do F.press("Down", 2); F.idle(12) end
+  if not F.findPartyAction(ROW_DIG) then F.shot(tag .. "_noaction"); return false end
   F.shot(tag .. "_actions")
   F.press("A", 3); F.idle(60)
   F.shot(tag .. "_chosen")
@@ -294,6 +293,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("boot to the hub", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (F.r16(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | 3)
   -- Openings and first badges, Johto past Ilex, and the Mt. Silver guard gone.
   for _, id in ipairs({ 0xDCF, 0x51, 0xA4B, 0x63F8, 0x94F, 0x95F, 0x63FC, 0x63FD, 0x948, 0x61E5 }) do flag(id, true) end

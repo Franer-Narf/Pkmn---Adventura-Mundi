@@ -51,8 +51,8 @@ One fresh save per ROM, boy, default clock and starter. No crash screen, hang or
 | English | 87/87 | 10,948 | 157 | 145 |
 | Spanish | 87/87 | 10,940 | 158 | 161 |
 
-The Spanish ROM needs its own ELF and symbols: `--rom pokemonworld-es.gba --elf
-build/es/pokemonworld-es.elf --symbols build/es/test/overworld/lua/symbols.lua`. Allow
+The Spanish ROM needs its own ELF and symbols: `--rom adventuramundi-es.gba --elf
+build/es/adventuramundi-es.elf --symbols build/es/test/overworld/lua/symbols.lua`. Allow
 `--timeout 14000`.
 
 The runs below are from the original project, whose new game starts in the hub.

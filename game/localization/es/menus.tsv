@@ -2383,8 +2383,8 @@ src/lilycove_lady.c::BufferQuizAuthorName	Lady	Señorita
 src/mail.c::sText_FromSpace	From 	De 
 src/main_menu.c::gText_SaveFileCorrupted	The save file is corrupted. The\nprevious save file will be loaded.	La partida está dañada. Se\ncargará la partida previa.
 src/main_menu.c::gText_SaveFileErased	The save file has been erased\ndue to corruption or damage.	Se ha borrado la partida\npor corrupción o daño.
-src/main_menu.c::gText_SaveFileTooOld	This save file was made by an older\nversion of POKéMON WORLD\pand can't be loaded here.\pTo keep playing it, use that older\nversion.\pStarting a NEW GAME will\nerase this save file.	Esta partida es de una versión\nanterior de Pokémon World\py no se puede cargar aquí.\pPara seguir jugándola, usa esa\nversión.\pSi empiezas una partida nueva,\nesta se borrará.
-src/main_menu.c::gText_SaveFileTooNew	This save file was made by a newer\nversion of POKéMON WORLD\pand can't be loaded here.\pTo keep playing it, use the newer\nversion.\pStarting a NEW GAME will\nerase this save file.	Esta partida es de una versión\nposterior de Pokémon World\py no se puede cargar aquí.\pPara seguir jugándola, usa esa\nversión.\pSi empiezas una partida nueva,\nesta se borrará.
+src/main_menu.c::gText_SaveFileTooOld	This save file was made by an older\nversion of ADVENTURA MUNDI\pand can't be loaded here.\pTo keep playing it, use that older\nversion.\pStarting a NEW GAME will\nerase this save file.	Esta partida es de una versión\nanterior de Adventura Mundi\py no se puede cargar aquí.\pPara seguir jugándola, usa esa\nversión.\pSi empiezas una partida nueva,\nesta se borrará.
+src/main_menu.c::gText_SaveFileTooNew	This save file was made by a newer\nversion of ADVENTURA MUNDI\pand can't be loaded here.\pTo keep playing it, use the newer\nversion.\pStarting a NEW GAME will\nerase this save file.	Esta partida es de una versión\nposterior de Adventura Mundi\py no se puede cargar aquí.\pPara seguir jugándola, usa esa\nversión.\pSi empiezas una partida nueva,\nesta se borrará.
 src/main_menu.c::gText_SaveFileOtherGame	This is not an Adventura Mundi\nsave file and can't be loaded.\pIt has not been changed.\pStarting a NEW GAME will\nerase this save file.	Esta partida no es de Adventura\nMundi y no se puede cargar.\pNo se ha modificado.\pSi empiezas una partida nueva,\nesta se borrará.
 src/main_menu.c::gText_RegionSaveDamaged	Part of this save file's region\nprogress data may be damaged.\pStory progress in another region\ncould be missing or altered.	Parte del progreso regional de\nesta partida puede estar dañado.\pEl avance de la historia en otra\nregión podría faltar o variar.
 src/main_menu.c::gText_BatteryRunDry	The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.	Se ha agotado la pila interna.\nPuedes seguir jugando.\pSin embargo, no habrá más\neventos temporales.
@@ -2441,7 +2441,7 @@ src/main_menu.c::sFemalePresetNames#17	LILLIE	LILLIE
 src/main_menu.c::sFemalePresetNames#18	TERRA	TERRA
 src/main_menu.c::sFemalePresetNames#19	LUCY	LUCY
 src/main_menu.c::sFemalePresetNames#20	HALIE	HALIE
-src/main_menu.c::Task_DisplayMainMenu	Pokémon World	Pokémon World
+src/main_menu.c::Task_DisplayMainMenu	Adventura Mundi	Adventura Mundi
 src/main_menu.c::MainMenu_FormatSavegamePlayer	Player	Jugador
 src/main_menu.c::MainMenu_FormatSavegameTime	Time	Tiempo
 src/main_menu.c::MainMenu_FormatSavegamePokedex	Pokédex	Pokédex
@@ -3025,9 +3025,9 @@ src/scrcmd_johto_compat.c::sKenyaNickname	KENYA	KENYA
 src/scrcmd_johto_compat.c::sKenyaOtName	RUDY	RUDY
 src/scrcmd_johto_compat.c::sShuckieNickname	SHUCKIE	SHUCKIE
 src/scrcmd_johto_compat.c::sShuckieOtName	KIRK	KIRK
-src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText	Comprar chalet	Comprar chalé
-src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#2	Isla Privada	Isla Privada
-src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#3	Comprar isla	Comprar isla
+src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText	Buy chalet	Comprar chalé
+src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#2	Private Island	Isla Privada
+src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#3	Buy island	Comprar isla
 src/script_menu.c::sText_Other	OTHER	OTRO
 src/sliding_puzzle.c::sText_MoveQuit	{DPAD_NONE} Move {B_BUTTON} Quit	{DPAD_NONE} Mover {B_BUTTON} Salir
 src/sliding_puzzle.c::sText_MovePickUpQuit	{DPAD_NONE} Move {A_BUTTON} Pick Up {B_BUTTON} Quit	{DPAD_NONE} Mover {A_BUTTON} Coger {B_BUTTON} Salir

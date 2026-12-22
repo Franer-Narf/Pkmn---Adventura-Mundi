@@ -56,6 +56,8 @@ SKIP = re.compile(r"^src/data/(pokemon|pokemon_graphics|moves_info|items|abiliti
 
 # string id -> why it is right in every region that can show it.
 REVIEWED = {
+    "sText_HubPassNotUnlocked": "Prof. Birch clears international travel for the whole save, so he is named in every region (1.3)",
+    "src/regional_travel.c:BufferPreview:\\pAsk PROF. BIRCH to clear your\\ninternational research first.": "Prof. Birch clears international travel for the whole save, so he is named in every region (1.3)",
     "STRINGID_DONTLEAVEBIRCH": "only in a BATTLE_TYPE_FIRST_BATTLE battle; Kanto's tutorial battle prints "
                                "pokefirered's OAK line instead (battle_controller_oak_old_man.c), Johto starts none",
     "gText_BirchInTrouble": "the starter bag of Birch's rescue on Route 101",

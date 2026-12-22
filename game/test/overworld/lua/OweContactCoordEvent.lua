@@ -142,7 +142,7 @@ end
 -- campaign did.
 local function trial(state, oweId, k, live)
   client.loadstate(state)
-  F.idle(1 + k)
+  F.idle(1 + k * 3)   -- an encounter waits up to a few seconds between two wanders
   local pb = playerBase()
   local r = {}
   for f = 1, TRIAL_BUDGET do
@@ -218,29 +218,34 @@ F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   F.check("debug Give gave a level 100 Mewtwo", giveMon(SPECIES_MEWTWO, 100) == 1)
   setMetLevel(0, 5)
-  if not warpToCoords(VICTORY_ROAD_1F, 2, 21, "victory_road") then
-    F.check("warp to Victory Road 1F (2,21)", false); F.finish(); return
-  end
-  F.check("Wally's corridor trigger is live on a fresh save", F.r16(varAddr(VAR_VICTORY_ROAD_1F_STATE)) == 0)
-
-  local owe
-  for k = 1, 120 do
-    F.w8(S.sOWESpawnCountdown, 0)
-    owe = findOWE()
-    if owe then break end
-    F.step(k % 2 == 0 and "Up" or "Down")
-  end
-  F.check("a generated encounter spawned", owe ~= nil)
-  if not owe then F.finish(); return end
-  -- Reaching (2,22) from (2,21) leaves the player facing the trigger, so a trial's first Down
-  -- press walks instead of turning.
-  F.check("stand at (2,22) above the trigger", F.leg(2, 22), string.format("(%d,%d)", F.pos()))
-  F.check("facing down with control", F.r8(playerBase() + OE.facing) & 0xF == DIR_SOUTH and hasControl(),
-    string.format("facing=%d lock=%d", F.r8(playerBase() + OE.facing) & 0xF, F.r8(S.sLockFieldControls)))
-  local oweId = F.r8(owe + OE.localId)
-  F.L(string.format("  encounter local id %d, graphics %04X", oweId, F.r16(owe + OE.graphicsId)))
   local base = F.out .. "OweContactCoordEvent_base.ss"
-  client.savestate(base)
+  -- Walks into Victory Road and waits for a generated encounter, with the player above the trigger.
+  local function meetEncounter()
+    if not warpToCoords(VICTORY_ROAD_1F, 2, 21, "victory_road") then
+      F.check("warp to Victory Road 1F (2,21)", false); return
+    end
+    F.check("Wally's corridor trigger is live on a fresh save", F.r16(varAddr(VAR_VICTORY_ROAD_1F_STATE)) == 0)
+    local owe
+    for k = 1, 120 do
+      F.w8(S.sOWESpawnCountdown, 0)
+      owe = findOWE()
+      if owe then break end
+      F.step(k % 2 == 0 and "Up" or "Down")
+    end
+    F.check("a generated encounter spawned", owe ~= nil)
+    if not owe then return end
+    -- Reaching (2,22) from (2,21) leaves the player facing the trigger, so a trial's first Down
+    -- press walks instead of turning.
+    F.check("stand at (2,22) above the trigger", F.leg(2, 22), string.format("(%d,%d)", F.pos()))
+    F.check("facing down with control", F.r8(playerBase() + OE.facing) & 0xF == DIR_SOUTH and hasControl(),
+      string.format("facing=%d lock=%d", F.r8(playerBase() + OE.facing) & 0xF, F.r8(S.sLockFieldControls)))
+    local oweId = F.r8(owe + OE.localId)
+    F.L(string.format("  encounter local id %d, graphics %04X", oweId, F.r16(owe + OE.graphicsId)))
+    client.savestate(base)
+    return owe, oweId
+  end
+  local owe, oweId = meetEncounter()
+  if not owe then F.finish(); return end
 
   local total = { A = { trials = 0, early = 0, wally = 0, skipped = 0, midStep = 0 }, B = { trials = 0, midStep = 0, byStepEnd = 0 } }
   for _, p in ipairs(PLACES) do
@@ -255,6 +260,26 @@ F.run(function()
       local n = sweep(tag, state, oweId, live)
       local t = total[live and "A" or "B"]
       for key in pairs(t) do t[key] = t[key] + n[key] end
+    end
+  end
+  -- Whether any contact falls inside the step depends on how this encounter wanders, and some
+  -- species keep away from the player: look for another one.
+  for extra = 1, 6 do
+    if total.B.byStepEnd > 0 then break end
+    client.loadstate(base)
+    F.idle(60 * extra)
+    owe, oweId = meetEncounter()
+    if not owe then break end
+    for _, p in ipairs(PLACES) do
+      client.loadstate(base)
+      F.idle(1)
+      placeAt(owe, p[1], p[2])
+      F.w16(varAddr(VAR_VICTORY_ROAD_1F_STATE), 1)
+      local state = F.out .. "OweContactCoordEvent_B.ss"
+      client.savestate(state)
+      local n = sweep(string.format("B%d(%d,%d)", extra, p[1], p[2]), state, oweId, false)
+      for key in pairs(total.B) do total.B[key] = total.B[key] + n[key] end
+      if total.B.byStepEnd > 0 then break end
     end
   end
   F.check("sweep A: no trial walked past the live trigger without Wally's scene", total.A.skipped == 0,

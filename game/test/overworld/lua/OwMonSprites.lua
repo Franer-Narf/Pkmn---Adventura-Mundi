@@ -179,7 +179,7 @@ local function checkMap(m)
 end
 
 F.run(function()
-  if not F.boot() then F.finish(); return end
+  if not F.boot(100) then F.finish(); return end
   for _, m in ipairs(MAPS) do checkMap(m) end
 
   -- One run-wide floor instead of a per-map count, so the spawn radius cannot make the whole

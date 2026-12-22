@@ -257,6 +257,7 @@ F.run(function()
     if not warp(0, 7, 0, "sootopolis") then F.check("warp to Sootopolis", false); return end
     party({ { sp = SPECIES_LAPRAS }, { sp = SPECIES_TOGEPI, egg = true } })
     setVar(VAR_REPEL_STEP_COUNT, 0x7FFF)
+    F.grantBadges()
     local surfed = false
     for _ = 1, 12 do
       if (F.r8(S.gPlayerAvatar) & 0x08) ~= 0 then surfed = true; break end

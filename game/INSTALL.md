@@ -1,15 +1,18 @@
-# Installing & Building Pokémon World
+# Installing & Building Pokémon Adventura Mundi
 
-This is the complete setup and build guide for **Pokémon World**, a GBA ROM hack built on
+This is the complete setup and build guide for **Pokémon Adventura Mundi**, a GBA ROM hack built on
 [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion).
 
 This repository **is** the project — you do not clone anything else. Building it produces
-`pokemonworld.gba` at the repository root.
+`adventuramundi.gba` at the repository root.
 
-- **Output ROM:** `pokemonworld.gba` — 32 MB, ROM header title `POKEMON WRLD`, game code `BPEE`
+- **Output ROM:** `adventuramundi.gba` — 32 MB, ROM header title `ADV MUNDI`, game code `BPEE`
   (`Makefile:2-3`)
 - **Toolchain:** modern only — `arm-none-eabi-gcc` + newlib. **agbcc is not used**; the Makefile
   hardcodes `-DMODERN=1` and `make agbcc` deliberately exits with an error.
+
+> **Coming from a ROM named `pokemonworld.gba`?** Rename its `.sav` to match the new ROM name
+> (`adventuramundi.sav`, or `adventuramundi-es.sav` for the Spanish ROM). The save format did not change.
 
 For a project overview see [README.md](README.md); for the feature set see [FEATURES.md](FEATURES.md).
 
@@ -184,7 +187,7 @@ arm-none-eabi-gcc (devkitARM) 16.1.0
 From the repository root:
 
 ```console
-make modern -j8            # build pokemonworld.gba
+make modern -j8            # build adventuramundi.gba
 ```
 
 `modern` is an explicit alias for the default target — plain `make` does exactly
@@ -205,18 +208,18 @@ make modern -j$(sysctl -n hw.ncpu)          # macOS — nproc does not exist her
 
 | Target | What it does |
 | --- | --- |
-| `make` / `make modern` | build `pokemonworld.gba` (+ `.elf`, `.map`, and a refreshed `test/overworld/lua/symbols.lua`) |
+| `make` / `make modern` | build `adventuramundi.gba` (+ `.elf`, `.map`, and a refreshed `test/overworld/lua/symbols.lua`) |
 | `make check` | build the test ELF and run the battle-engine suite in `test/` under mGBA |
 | `make validate` | run the host-side content checks (no build) |
 | `make tools` | build only the host tools in `tools/` — the target to use when diagnosing a tools failure |
 | `make symbols` | regenerate `test/overworld/lua/symbols.lua` from the ELF (the normal ROM build already does this) |
 | `make obstacles` | regenerate the committed cleared-obstacle table after a map edit |
 | `make debug` | same ROM filename, built with `-Og -g` into `build/emerald-debug` |
-| `make release` | `pokemonworld-release.gba` — optimized, `NDEBUG`, LTO on by default (`config.mk`) |
+| `make release` | `adventuramundi-release.gba` — optimized, `NDEBUG`, LTO on by default (`config.mk`) |
 | `make clean` | remove build artifacts, generated assets and host tools |
 | `make tidy` | remove build artifacts only, keeping the tools and generated assets |
 
-> **`make debug` overwrites `pokemonworld.gba`.** Only `release` renames its output
+> **`make debug` overwrites `adventuramundi.gba`.** Only `release` renames its output
 > (`Makefile:102-104`); `debug` changes the object directory but not the ROM filename.
 
 > **`make release` is NOT the shipping build.** Project policy (2026-07-03, reaffirmed
@@ -235,19 +238,19 @@ Memory region         Used Size  Region Size  %age Used
            EWRAM:        ...          256 KB      ...
            IWRAM:        ...           32 KB      ...
              ROM:        ...           32 MB      ...
-cd build/emerald && arm-none-eabi-ld -Map ../../pokemonworld.map --print-memory-usage --gc-sections -T ../../ld_script_modern.ld -o ../../pokemonworld.elf <objs> <libs> | cat
-tools/gbafix/gbafix pokemonworld.elf -t"POKEMON WRLD" -cBPEE -m01 -r0 --silent
-arm-none-eabi-objcopy -O binary pokemonworld.elf pokemonworld.gba
-tools/gbafix/gbafix pokemonworld.gba -p --silent
+cd build/emerald && arm-none-eabi-ld -Map ../../adventuramundi.map --print-memory-usage --gc-sections -T ../../ld_script_modern.ld -o ../../adventuramundi.elf <objs> <libs> | cat
+tools/gbafix/gbafix adventuramundi.elf -t"ADV MUNDI" -cBPEE -m01 -r0 --silent
+arm-none-eabi-objcopy -O binary adventuramundi.elf adventuramundi.gba
+tools/gbafix/gbafix adventuramundi.gba -p --silent
 ```
 
-A `warning: pokemonworld.elf has a LOAD segment with RWX permissions` from `ld` is expected and
+A `warning: adventuramundi.elf has a LOAD segment with RWX permissions` from `ld` is expected and
 harmless.
 
 The region sizes come from `ld_script_modern.ld:9-11`. The `ROM:` line is the one worth watching
 — the region is capped at 32 MB, and that percentage is the project's headroom budget.
 
-On success the finished ROM is at the repository root as **`pokemonworld.gba`**
+On success the finished ROM is at the repository root as **`adventuramundi.gba`**
 (33,554,432 bytes).
 
 ---

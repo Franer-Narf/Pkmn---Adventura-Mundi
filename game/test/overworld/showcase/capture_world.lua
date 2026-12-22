@@ -24,14 +24,8 @@ F.run(function()
  assert(F.boot(100))
  F.dbg();F.sel(2);F.sel(9);F.idle(180);F.bOut(6)
  F.check('synthetic showcase team exists',F.r8(S.gPartiesCount)>0)
- -- Set the disposable console clock to noon using the production RTC offset.
- local off=F.sb2()+S.SaveBlock2.localTimeOffset
- local h=F.rs8(S.gLocalTime+S.Time.hours);local m=F.rs8(S.gLocalTime+S.Time.minutes)
- local delta=((h*60+m)-(12*60+30))%(24*60)
- local minutes=F.rs8(off+S.Time.minutes)+(delta%60)
- local carry=minutes>=60 and 1 or 0
- F.w8(off+S.Time.minutes,minutes%60)
- F.w8(off+S.Time.hours,(F.rs8(off+S.Time.hours)+delta//60+carry)%24)
+ -- Set the disposable game's clock to noon.
+ F.setLocalTime(12, 30)
  F.w8(S.sHoursOverride,0);F.w16(S.gTimeUpdateCounter,0);F.idle(120)
  for _,s in ipairs(scenes) do
   local gh,gt,go=digits(s.group);local mh,mt,mo=digits(s.map);local wh,wt,wo=digits(s.warp)

@@ -13,7 +13,7 @@
 -- at count 0).
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/DebugParty.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/DebugParty.lua adventuramundi.gba
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")

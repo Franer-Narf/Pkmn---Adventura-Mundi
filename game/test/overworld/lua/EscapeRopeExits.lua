@@ -27,9 +27,9 @@ local HUB_GROUP = 100
 local USM_ICO_PARTY, USM_ICO_BAG = 1, 2
 local POCKET_ITEMS = 0
 local CONTEXT_RUNNING = 0
-local SPECIES_ABRA = 63
+local SPECIES_ABRA, SPECIES_DIGLETT = 63, 50
 local MOVE_TELEPORT, MOVE_DIG = 100, 91
-local ROW_DIG = 2
+local ROW_DIG = 39   -- field action id: MENU_FIELD_MOVES (30) + FIELD_MOVE_DIG
 local ITEM_ESCAPE_ROPE = 120
 
 local ROUTE2 = { g = 37, m = 20 }
@@ -163,7 +163,7 @@ local function dig(tag)
   for _ = 1, 240 do F.idle(4); if inPartyMenu() then break end end
   F.idle(40)
   F.press("A", 3); F.idle(50)
-  for _ = 1, ROW_DIG do F.press("Down", 2); F.idle(12) end
+  F.findPartyAction(ROW_DIG)
   F.shot(tag .. "_actions")
   F.press("A", 3); F.idle(60)
   for _ = 1, 20 do
@@ -199,10 +199,11 @@ F.run(function()
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (F.r16(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | 3)
   for _, id in ipairs({ 0xDCF, 0x51, 0xA4B, 0x63F8, 0x94F, 0x95F, 0x63FC, 0x63FD, 0x948, 0x61E5 }) do flag(id, true) end
   F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
-  createMon(SPECIES_ABRA, 30, { MOVE_TELEPORT, MOVE_DIG })
+  createMon(SPECIES_ABRA, 30, { MOVE_TELEPORT })
+  createMon(SPECIES_DIGLETT, 30, { MOVE_DIG })   -- the party menu lists what a species can learn
   ropeFirst(20)
   awaitControl(300)
-  F.check("setup: an Abra with Dig", count() == 1, "party=" .. count())
+  F.check("setup: an Abra and a Diglett with Dig", count() == 2, "party=" .. count())
 
   -- Viridian Forest, entered from Route 2 through the north gate.
   local ok = warp(ROUTE2, 0, "route2") and through("Down", NORTH_GATE, "north_gate")

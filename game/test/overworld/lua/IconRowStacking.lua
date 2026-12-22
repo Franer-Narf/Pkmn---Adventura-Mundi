@@ -141,9 +141,9 @@ F.run(function()
   inFront("party menu: Classic Cap (slot 1) in front of Surfboard (slot 2)", { menuXY(0) }, { menuXY(1) })
   inFront("party menu: Surfboard (slot 2) in front of Balloon (slot 3)", { menuXY(1) }, { menuXY(2) })
   local switching = false
-  for down = 1, 4 do
+  for _ = 1, 4 do
     tap("A", 1, 50)
-    tap("Down", down, 16)
+    F.selectPartyAction(1) -- MENU_SWITCH, below the lead's field moves
     tap("A", 1, 50)
     if F.r8(S.gPartyMenu + 11) == PARTY_ACTION_SWITCH then switching = true; break end
     tap("B", 2, 40)

@@ -2,6 +2,7 @@
 #include "event_data.h"
 #include "load_save.h"
 #include "mail.h"
+#include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "overworld.h"
@@ -9,6 +10,7 @@
 #include "regions.h"
 #include "test/test.h"
 #include "constants/battle.h"
+#include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
@@ -28,6 +30,10 @@ static void ResetGlobalTravel(void)
     FlagSet(GetBadgeFlag(REGION_KANTO, 0));
     FlagSet(GetBadgeFlag(REGION_JOHTO, 0));
     FlagSet(GetBadgeFlag(REGION_HOENN, 0));
+    FlagSet(FLAG_HOENN_CHAMPION);
+    for (u32 i = 1; i <= HOENN_DEX_COUNT / 2; i++)
+        GetSetPokedexFlag(HoennToNationalOrder(i), FLAG_SET_CAUGHT);
+    FlagSet(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED);
     SetWarpDestination(MAP_GROUP(MAP_REGION_HUB), MAP_NUM(MAP_REGION_HUB), 0, 16, 4);
 }
 

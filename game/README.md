@@ -7,11 +7,12 @@
 
 <div align="center">
 
-<img src="graphics/branding/logos/pokemon-world.png" width="340" height="170" alt="Pokémon World logo">
+<img src="graphics/branding/logos/adventura-mundi.png" width="340" height="219" alt="Pokémon Adventura Mundi logo">
 
 **Three regions. One connected adventure. One cartridge.**
 
-A Game Boy Advance ROM hack built on
+A Game Boy Advance ROM hack based on
+[Pokémon World](https://github.com/evilchinesefood/PKMN-World) and built on
 [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion).
 
 [**Install**](INSTALL.md) · [**Features**](FEATURES.md) · [**Pokédex**](POKEDEX.md) · [**Changelog**](CHANGELOG.md) · [**Credits**](CREDITS.md)
@@ -22,7 +23,7 @@ A Game Boy Advance ROM hack built on
 
 ## What it is
 
-Pokémon World puts **Kanto**, **Johto** and **Hoenn** on one GBA cartridge. Each region has its
+Pokémon Adventura Mundi puts **Kanto**, **Johto** and **Hoenn** on one GBA cartridge. Each region has its
 own story, eight gyms, Elite Four and Champion. You choose a region from the central **World
 Transit hub**.
 
@@ -44,7 +45,7 @@ Transit hub**.
 | Mega Evolutions | 39 |
 | Maps | 1,151 |
 | Engine | pokeemerald-expansion 1.16.4 dev, untagged upstream master `82598c4d88` (2026-08-23), past the 1.16.3 release (`include/constants/expansion.h`) |
-| ROM | `pokemonworld.gba`, title `POKEMON WRLD`, code `BPEE` |
+| ROM | English `adventuramundi.gba` and Spanish `adventuramundi-es.gba`, title `ADV MUNDI`, code `BPEE` |
 
 ## Custom features
 
@@ -128,7 +129,7 @@ synthetic teams and items. Menu and battle fixtures use the production renderer.
 You need devkitARM. The build uses the modern toolchain only, not agbcc.
 
 ```sh
-make modern -j8      # produces pokemonworld.gba
+make modern -j8      # produces adventuramundi.gba
 ```
 
 [INSTALL.md](INSTALL.md) covers setup, toolchain notes and troubleshooting.
@@ -171,9 +172,9 @@ pokeemerald-expansion conventions.
 
 ## Credits and license
 
-Built on **pokeemerald-expansion** by the RH-Hideout team and its contributors, which is based on
+Based on **[Pokémon World](https://github.com/evilchinesefood/PKMN-World)** by David A. and built on **pokeemerald-expansion** by the RH-Hideout team and its contributors, which is based on
 [pokeemerald](https://github.com/pret/pokeemerald) by pret. See [CREDITS.md](CREDITS.md).
 
-_Pokémon World is a free, non-commercial fan project. It is not affiliated with, endorsed by, or sponsored by Nintendo, Game Freak, or The Pokémon Company. No ROMs are distributed. You build the game from source using a legally obtained base ROM. It is not for sale or commercial use._
+_Pokémon Adventura Mundi is a free, non-commercial fan project. It is not affiliated with, endorsed by, or sponsored by Nintendo, Game Freak, or The Pokémon Company. No ROMs are distributed. You build the game from source using a legally obtained base ROM. It is not for sale or commercial use._
 
 _All Pokémon names, characters, and related assets are the property of their respective owners. I claim no ownership or credit for any original work this project is based on. This project is provided as-is, with no warranty, and is used at your own risk._

@@ -55,24 +55,24 @@ def symbol_content(text):
 def make_bundle(rom, elf, out, symbols=None):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
-    for source, name in ((rom, 'pokemonworld.gba'), (elf, 'pokemonworld.elf')):
+    for source, name in ((rom, 'adventuramundi.gba'), (elf, 'adventuramundi.elf')):
         if not Path(source).is_file():
             raise ValueError(f'missing input: {source}')
         shutil.copyfile(source, out / name)
     reconstructed = out / 'reconstructed.gba'
-    subprocess.run([arm_tool('objcopy'), '-O', 'binary', str(out / 'pokemonworld.elf'), str(reconstructed)], check=True)
+    subprocess.run([arm_tool('objcopy'), '-O', 'binary', str(out / 'adventuramundi.elf'), str(reconstructed)], check=True)
     fix = ROOT / 'tools/gbafix/gbafix'
     if not fix.is_file():
         raise ValueError('gbafix is missing; build the default configuration first')
     subprocess.run([str(fix), str(reconstructed), '-p', '--silent'], check=True)
-    if digest(reconstructed) != digest(out / 'pokemonworld.gba'):
+    if digest(reconstructed) != digest(out / 'adventuramundi.gba'):
         raise ValueError('ROM/ELF mismatch: reconstructing the selected ELF produced different ROM bytes')
     reconstructed.unlink()
-    result = subprocess.run([sys.executable, str(HERE / 'GenLuaSymbols.py'), str(out / 'pokemonworld.elf'), arm_tool('nm'), '--rom', str(out / 'pokemonworld.gba')], check=True, capture_output=True, text=True)
+    result = subprocess.run([sys.executable, str(HERE / 'GenLuaSymbols.py'), str(out / 'adventuramundi.elf'), arm_tool('nm'), '--rom', str(out / 'adventuramundi.gba')], check=True, capture_output=True, text=True)
     if symbols and symbol_content(Path(symbols).read_text()) != symbol_content(result.stdout):
         raise ValueError('symbols do not match the selected ROM/ELF')
     (out / 'symbols.lua').write_text(result.stdout)
-    hashes = {name: digest(out / name) for name in ('pokemonworld.gba', 'pokemonworld.elf', 'symbols.lua')}
+    hashes = {name: digest(out / name) for name in ('adventuramundi.gba', 'adventuramundi.elf', 'symbols.lua')}
     (out / 'bundle.json').write_text(json.dumps({'format': 1, 'sha256': hashes}, indent=2) + '\n')
     for path in out.iterdir():
         path.chmod(0o444)
@@ -82,7 +82,7 @@ def make_bundle(rom, elf, out, symbols=None):
 def check_bundle(bundle):
     bundle = Path(bundle).resolve()
     record = json.loads((bundle / 'bundle.json').read_text())
-    names = {'pokemonworld.gba', 'pokemonworld.elf', 'symbols.lua'}
+    names = {'adventuramundi.gba', 'adventuramundi.elf', 'symbols.lua'}
     if record.get('format') != 1 or set(record.get('sha256', {})) != names:
         raise ValueError('invalid native bundle record')
     for name in names:
@@ -150,17 +150,17 @@ def run_case(args):
     record = {'source': source_identity(), 'case': name, 'suite': str(suite), 'status': 'failed', 'assertions': 0, 'command': sys.argv, 'fixture': None}
     try:
         bundle = check_bundle(args.bundle) if args.bundle else make_bundle(args.rom, args.elf or Path(args.rom).with_suffix('.elf'), case / 'bundle', args.symbols)
-        if args.bundle and digest(args.rom) != digest(bundle / 'pokemonworld.gba'):
+        if args.bundle and digest(args.rom) != digest(bundle / 'adventuramundi.gba'):
             raise ValueError('ROM does not match the selected bundle')
         if args.bundle and args.symbols and symbol_content(Path(args.symbols).read_text()) != symbol_content((bundle / 'symbols.lua').read_text()):
             raise ValueError('symbols do not match the selected bundle')
-        if args.bundle and args.elf and digest(args.elf) != digest(bundle / 'pokemonworld.elf'):
+        if args.bundle and args.elf and digest(args.elf) != digest(bundle / 'adventuramundi.elf'):
             raise ValueError('ELF does not match the selected bundle')
         work, out = case / 'emulator', case / 'evidence'
         work.mkdir(); out.mkdir()
         rom = work / 'Verify1.gba'
-        shutil.copyfile(bundle / 'pokemonworld.gba', rom)
-        if digest(rom) != digest(bundle / 'pokemonworld.gba'):
+        shutil.copyfile(bundle / 'adventuramundi.gba', rom)
+        if digest(rom) != digest(bundle / 'adventuramundi.gba'):
             raise ValueError('ROM changed while being copied')
         symbols = work / 'symbols.lua'
         shutil.copyfile(bundle / 'symbols.lua', symbols)
@@ -212,7 +212,9 @@ def read_inventory():
     suites = [row['suite'] for row in rows]
     if len(names) != len(set(names)) or len(rows) != len({(r['suite'], r['fixture']) for r in rows}) or not names:
         raise ValueError('canonical names and suite/fixture combinations must be unique')
-    helpers = {'lib.lua', 'mgba_shim.lua', 'symbols.lua', 'frontier_facility.lua', 'frontier_rentals.lua', 'pike_challenge.lua'}
+    helpers = {'lib.lua', 'mgba_shim.lua', 'symbols.lua', 'frontier_facility.lua', 'frontier_rentals.lua', 'pike_challenge.lua',
+               'bank_pc_lib.lua', 'follower_interaction_lib.lua', 'phase6_residential.lua', 'resource_peaks.lua',
+               'secret_base_test_lib.lua'}
     discovered = {'lua/' + p.name for p in (HERE / 'lua').glob('*.lua') if p.name not in helpers}
     if set(suites) != discovered:
         raise ValueError(f'canonical inventory mismatch: unclassified={sorted(discovered - set(suites))}; missing={sorted(set(suites) - discovered)}')
@@ -264,7 +266,7 @@ def main():
     inv.add_argument('--profile', choices=('smoke', 'full'), default='full'); inv.add_argument('--out', required=True)
     inv.add_argument('--excluded', action='store_true')
     run = commands.add_parser('run')
-    run.add_argument('suite'); run.add_argument('rom', nargs='?', default=str(ROOT / 'pokemonworld.gba')); run.add_argument('save', nargs='?')
+    run.add_argument('suite'); run.add_argument('rom', nargs='?', default=str(ROOT / 'adventuramundi.gba')); run.add_argument('save', nargs='?')
     run.add_argument('--elf', default=os.environ.get('PW_ELF')); run.add_argument('--symbols', default=os.environ.get('PW_SYMBOLS'))
     run.add_argument('--bundle'); run.add_argument('--out', default=os.environ.get('PW_OUT', str(ROOT / '_pwtest')))
     run.add_argument('--timeout', type=float, default=300); run.add_argument('--rtc', type=int, default=1704110400)

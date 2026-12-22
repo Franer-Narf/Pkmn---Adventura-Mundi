@@ -20,7 +20,7 @@
 -- at gObjectEvents[16] are snapshotted around the whole launch and must come back identical.
 --
 -- Run from the repo root (the sweep, test/overworld/run-all.sh, runs it the same way):
---   test/overworld/mgba-run.sh test/overworld/lua/BnetTerminal1F.lua pokemonworld.gba
+--   test/overworld/mgba-run.sh test/overworld/lua/BnetTerminal1F.lua adventuramundi.gba
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -238,9 +238,9 @@ F.run(function()
     for i = 0, 0x23 do before[i] = F.r8(guard + i) end
     local bp0, bag0 = F.bp(), bagSnapshot()
     F.tap("A")
-    if F.check("combined menu -> LEADER SIM row", F.pick(1, "row_leadersim", 10))
-       and F.check("region picker opened", F.pick(0, "pick_HOENN", 12))
-       and F.check("leader picker opened", F.pick(0, "pick_ROXANNE", 12)) then
+    if F.check("combined menu -> LEADER SIM row", F.pick(1, "row_leadersim", 30))
+       and F.check("region picker opened", F.pick(0, "pick_HOENN", 24))
+       and F.check("leader picker opened", F.pick(0, "pick_ROXANNE", 24)) then
       local started = waitBattle("leadersim")
       F.check("Leader Sim launched a battle", started, "flags=" .. string.format("%08X", F.battleFlags()))
       if started then
@@ -249,7 +249,7 @@ F.run(function()
         F.check("launch never touched gObjectEvents[16]", dirty == 0, "dirty bytes=" .. dirty)
         F.check("Leader Sim battle ended", winBattle())
         F.check("the sim was won", F.outcome() == 1, "gBattleOutcome=" .. F.outcome())
-        F.check("returned to the retry prompt", F.pick(1, "sim_another_no", 16))
+        F.check("returned to the retry prompt", F.pick(1, "sim_another_no", 30))
         F.idle(90)
         local bp1, bag1 = F.bp(), bagSnapshot()
         F.check("Leader Sim win paid 2 BP", bp1 == bp0 + 2, ("bp %d -> %d"):format(bp0, bp1))

@@ -140,6 +140,8 @@ F.run(function()
 
   -- Electrode 1: the battle starter refuses.
   F.check("warped into the Power Plant", F.warpTo(0, 3, 5, 0, 9, 5, 0, 0, 0, POWER_PLANT[1], POWER_PLANT[2], "power_plant"), where())
+  F.w16(F.sb1() + S.SaveBlock1.vars + 0x21 * 2, 250) -- VAR_REPEL_STEP_COUNT: no visible Pokemon in the corridors
+  F.idle(300)
   local ok = walk({{4,37},{6,37},{6,28},{3,28},{3,23},{9,23},{9,19},{14,19},{14,22},{13,22},{13,26},
                    {17,26},{17,31},{15,31},{15,36},{17,36},{17,38},{29,38}}, "to_electrode")
   F.check("walked to the tile west of Electrode 1", ok, where())

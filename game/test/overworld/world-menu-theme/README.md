@@ -20,6 +20,6 @@ Development build succeeds. Initial implementation: 16/16 emulator checks and 9/
 
 ## Reproduce
 
-Build `make modern TOOLCHAIN=/opt/devkitpro/devkitARM -j8`. Build the extra fixture with `test/overworld/visual-features/build_fixture.py --repo "$PWD" --rom "$PWD/pokemonworld.gba" --elf "$PWD/pokemonworld.elf" --out /tmp/world-menu-fixture --source "$PWD/test/overworld/world-menu-theme/fixture.c"`, then run `python3 test/overworld/swsh-refresh/export_symbols.py pokemonworld.elf /tmp/world-menu-fixture`.
+Build `make modern TOOLCHAIN=/opt/devkitpro/devkitARM -j8`. Build the extra fixture with `test/overworld/visual-features/build_fixture.py --repo "$PWD" --rom "$PWD/adventuramundi.gba" --elf "$PWD/adventuramundi.elf" --out /tmp/world-menu-fixture --source "$PWD/test/overworld/world-menu-theme/fixture.c"`, then run `python3 test/overworld/swsh-refresh/export_symbols.py adventuramundi.elf /tmp/world-menu-fixture`.
 
 Use `test/overworld/visual-features/run_fixture.py` with `--fixture /tmp/world-menu-fixture --suite test/overworld/world-menu-theme/capture-world.lua --out /tmp/world-menu-captures`, `--repo "$PWD"`, and `--env PW_UI_MODE=38` for Main Menu or `--env PW_UI_MODE=37` for relearning. The runner needs `mgba-headless`; `MGBA_HEADLESS` can supply its path. Boot uses the same fixture and `capture-boot.lua`. Options uses the standard visual-features fixture with `capture-options.lua`; battle uses the swsh-refresh fixture with `capture-battle.lua`.

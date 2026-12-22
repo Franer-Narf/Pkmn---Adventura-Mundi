@@ -172,8 +172,14 @@ local function gymSign(t)
 end
 
 local function frontierManiac()
-  -- Prime the clock the way the bedroom wall clock leaves it: set, with VAR_DAYS caught up.
+  -- The world clock follows play time: noon of its second day, then one more day per visit.
   flag(FLAG_SYS_CLOCK_SET, true)
+  local function dawn(day)
+    F.setLocalTime(12, 0, day + 1)
+    F.w16(S.gTimeUpdateCounter, 0)
+    F.idle(240)
+  end
+  dawn(1)
   if not F.check("maniac: in Battle Frontier Lounge 2", warp(26, 43, 8, 6)) then return end
   local today = varGet(VAR_DAYS)
   F.L(string.format("maniac: VAR_DAYS after priming = %d", today))
@@ -181,10 +187,10 @@ local function frontierManiac()
   varSet(VAR_FRONTIER_MANIAC_FACILITY, 2)
   local visited, linkDays = {}, {}
   for day = 1, FACILITY_COUNT - 1 do
-    varSet(VAR_DAYS, (varGet(VAR_DAYS) - 1) & 0xFFFF)
+    dawn(today + day)
     if not F.check("maniac: day " .. day .. " back in Lounge 2", warp(26, 43, 8, 6)) then return end
     local facility = varGet(VAR_FRONTIER_MANIAC_FACILITY)
-    F.check("maniac: day " .. day .. " ran the daily update", varGet(VAR_DAYS) == today, varGet(VAR_DAYS))
+    F.check("maniac: day " .. day .. " ran the daily update", varGet(VAR_DAYS) == today + day, varGet(VAR_DAYS))
     visited[facility] = true
     F.check("maniac: day " .. day .. " walked up to him", F.step("Up"))
     local _, back = pressA("maniac_day" .. day)

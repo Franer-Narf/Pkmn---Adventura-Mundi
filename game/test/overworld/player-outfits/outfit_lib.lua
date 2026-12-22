@@ -62,10 +62,7 @@ function M.new(name)
     return F.check(tag..': reflection exists',false)
   end
   local function clock(hour)
-    local off=F.sb2()+S.SaveBlock2.localTimeOffset
-    local function seconds(p) return F.rs8(p+2)*3600+F.rs8(p+3)*60+F.rs8(p+4) end
-    local value=(seconds(off)+seconds(S.gLocalTime)-hour*3600)%86400
-    F.w8(off+2,value//3600);F.w8(off+3,(value//60)%60);F.w8(off+4,value%60)
+    F.setLocalTime(hour, 0)
     F.w8(S.sHoursOverride,0);F.w16(S.gTimeUpdateCounter,0);F.idle(120)
   end
   local function task(fn)

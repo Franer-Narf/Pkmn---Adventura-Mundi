@@ -139,7 +139,7 @@ F.run(function()
       F.check(m.name .. ": sells approved item " .. item, has[item])
     end
     if opened and m.new then F.check(m.name .. ": buys one evolution item at its displayed price", buyFirstNewItem(m, items)) end
-    F.bOut(10)
+    F.dismiss(40)
   end
   F.check("no crash", not F.crashScreen())
   F.finish()

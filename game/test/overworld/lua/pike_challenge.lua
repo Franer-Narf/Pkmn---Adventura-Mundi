@@ -147,6 +147,8 @@ local function pickSlots(slots)
   return not inPartyMenu()
 end
 
+local menus = 0
+local partyKey = F.forcedSwitchKeys()
 local function steerBattle(f)
   for b = 1, 3, 2 do
     local a = S.gBattleMons + b * S.BattlePokemon.size
@@ -159,7 +161,8 @@ local function steerBattle(f)
   end
   if f % 20 ~= 0 then F.idle(1); return end
   if (F.r32(S.gBattlerControllerFuncs) & ~1) == (S.HandleInputChooseMove & ~1) then
-    local slot = (f // 20) % 4
+    menus = menus + 1 -- menus, not frames: see frontier_facility.lua
+    local slot = menus % 4
     F.press("Up", 2); F.idle(4); F.press("Left", 2); F.idle(4)
     if slot % 2 == 1 then F.press("Right", 2); F.idle(4) end
     if slot >= 2 then F.press("Down", 2); F.idle(4) end
@@ -308,6 +311,8 @@ local function runCase(c, base, seed)
         if F.mapn() == WILD then wilds = wilds + 1 end
       end
       steerBattle(f)
+    elseif inB and inPartyMenu() then   -- the active one fainted
+      F.press(partyKey(), 2); F.idle(20)
     elseif atTitle() then
       F.shot(tag .. "_title")
       local booted = F.boot(nil, true)
@@ -429,7 +434,7 @@ local function runCase(c, base, seed)
 end
 
 F.run(function()
-  assert(F.boot(), "Game did not boot")
+  assert(F.boot(100), "Game did not boot")
   for i, sp in ipairs(SPECIES) do giveMon(sp, MOVES[i]) end
   F.check("six Pokemon in the party", F.r8(S.gPartiesCount) == 6, "n=" .. F.r8(S.gPartiesCount))
   for i, item in ipairs(ITEMS) do setHeldItem(party(i - 1), item) end

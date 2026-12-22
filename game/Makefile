@@ -1,5 +1,5 @@
 GAME_VERSION ?= EMERALD
-TITLE        ?= POKEMON WRLD
+TITLE        ?= ADV MUNDI
 GAME_CODE    ?= BPEE
 BUILD_NAME   ?= emerald
 MAP_VERSION  := allregions
@@ -7,10 +7,10 @@ MAP_VERSION  := allregions
 # All three campaigns share an Emerald engine and map set.
 ALL_REGIONS ?= 1
 ifneq ($(ALL_REGIONS),1)
-$(error PKMN World requires ALL_REGIONS=1)
+$(error Adventura Mundi requires ALL_REGIONS=1)
 endif
 ifneq ($(GAME_VERSION),EMERALD)
-$(error PKMN World requires GAME_VERSION=EMERALD)
+$(error Adventura Mundi requires GAME_VERSION=EMERALD)
 endif
 
 # GBA rom header
@@ -19,7 +19,7 @@ REVISION    := 0
 KEEP_TEMPS  ?= 0
 
 # `File name`.gba
-FILE_NAME := pokemonworld
+FILE_NAME := adventuramundi
 BUILD_DIR := build
 
 # Executes the Test Runner System that checks that all mechanics work as expected

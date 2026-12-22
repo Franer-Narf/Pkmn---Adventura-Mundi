@@ -33,14 +33,7 @@ local SPLIT = 640
 local BG_CHAR_BASE = 0x06000000
 
 local function clock(h, m)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local function seconds(p)
-    return F.rs8(p + S.Time.hours) * 3600 + F.rs8(p + S.Time.minutes) * 60 + F.rs8(p + S.Time.seconds)
-  end
-  local value = (seconds(off) + (seconds(S.gLocalTime) - (h * 3600 + m * 60)) % 86400) % 86400
-  F.w8(off + S.Time.hours, value // 3600)
-  F.w8(off + S.Time.minutes, (value // 60) % 60)
-  F.w8(off + S.Time.seconds, value % 60)
+  F.setLocalTime(h, m)
   F.w8(S.sHoursOverride, 0)
   F.w16(S.gTimeUpdateCounter, 0)
   F.idle(240)
@@ -99,7 +92,7 @@ F.run(function()
     local key = v[1]
     if F.warpTo(v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10], v[11], v[12], key) then
       F.idle(120)
-      clock(14, 30)
+      clock(10, 30)
       local layout = F.r32(S.gMapHeader + S.MapHeader.mapLayout)
       for i, c in ipairs(EXPECT[key]) do
         local x, y, wantId, wantHash = c[1], c[2], c[3], c[4]

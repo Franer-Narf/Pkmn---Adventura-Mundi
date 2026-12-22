@@ -2,7 +2,7 @@
 #define GUARD_CONSTANTS_GLOBAL_H
 
 // Adventura Mundi starts a distinct save lineage at v16. This is independent of
-// the game and design-specification versions. Older Pokemon World saves are not loaded.
+// the game and design-specification versions. Older Adventura Mundi and Pokemon World saves are not loaded.
 #define SAVE_FORMAT_VERSION 16
 #define SAVE_FORMAT_LAYOUT_MIN 16
 #define ADVENTURA_SAVE_MAGIC "AMND"

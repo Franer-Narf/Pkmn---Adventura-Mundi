@@ -19,7 +19,7 @@ assert re.search(r"^TEST\s*\?=\s*0\s*$", makefile, re.M)
 
 spanish = "--es" in sys.argv[1:]
 symbols = (ROOT / ("build/es" if spanish else ".") / "test/overworld/lua/symbols.lua").read_text()
-rom = (ROOT / ("pokemonworld-es.gba" if spanish else "pokemonworld.gba")).read_bytes()
+rom = (ROOT / ("adventuramundi-es.gba" if spanish else "adventuramundi.gba")).read_bytes()
 expected_md5 = re.search(r'romMD5\s*=\s*"([0-9a-fA-F]+)"', symbols).group(1)
 assert hashlib.md5(rom).hexdigest().lower() == expected_md5.lower(), "ROM/symbol mismatch"
 species_address = int(re.search(r"gSpeciesInfo\s*=\s*0x([0-9a-fA-F]+)", symbols).group(1), 16)

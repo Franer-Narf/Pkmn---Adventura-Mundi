@@ -24,9 +24,10 @@ local J_PLATEAU = { g = 99, m = 3 }
 local J_ROUTE23 = { g = 99, m = 11 }
 local J_STAIR_FOOT = { 11, 18 }
 local J_EXIT = { 39, 5 }
-local J_UP_TO_PATH = { { 21, 21 }, { 21, 17 }, { 20, 17 }, { 20, 12 } }
+-- A sign stands at (19,21), right of the mouth: the path goes round it one row lower.
+local J_UP_TO_PATH = { { 18, 22 }, { 21, 22 }, { 21, 17 }, { 20, 17 }, { 20, 12 } }
 local J_UP_TO_PLATEAU = { { 20, 9 }, { 11, 9 }, { 11, 0 } }
-local J_DOWN_TO_MOUTH = { { 11, 9 }, { 20, 9 }, { 20, 17 }, { 21, 17 }, { 21, 21 }, { 18, 21 } }
+local J_DOWN_TO_MOUTH = { { 11, 9 }, { 20, 9 }, { 20, 17 }, { 21, 17 }, { 21, 22 }, { 18, 22 }, { 18, 21 } }
 
 local K_PLATEAU = { g = 37, m = 9, w = 0 }
 local K_ROUTE23 = { g = 37, m = 42 }
@@ -91,14 +92,7 @@ local function cross(dir, dst, n)
 end
 
 local function clock(h, m)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local function seconds(p)
-    return F.rs8(p + S.Time.hours) * 3600 + F.rs8(p + S.Time.minutes) * 60 + F.rs8(p + S.Time.seconds)
-  end
-  local value = (seconds(off) + (seconds(S.gLocalTime) - (h * 3600 + m * 60)) % 86400) % 86400
-  F.w8(off + S.Time.hours, value // 3600)
-  F.w8(off + S.Time.minutes, (value // 60) % 60)
-  F.w8(off + S.Time.seconds, value % 60)
+  F.setLocalTime(h, m)
   F.w8(S.sHoursOverride, 0)
   F.w16(S.gTimeUpdateCounter, 0)
   F.idle(240)

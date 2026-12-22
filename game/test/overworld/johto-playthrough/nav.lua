@@ -934,6 +934,13 @@ return function(F, S)
           N.fleeTries = (N.fleeTries or 0) + 1
           if N.fleeTries > 2 then fight = true; L('  flee failed twice, fighting') end
         end
+        -- Logged concession of the postgame beats: rematches scale to the party, so three debug
+        -- Pokemon face full teams of their own level. Attack to Sp. Def read 999 on the player's side.
+        if N.rematchBoost and trainer then
+          for _, b in ipairs({ 0, 2 }) do
+            if r16(bmon(b) + O.bm_hp) > 0 then for off = 2, 10, 2 do F.w16(bmon(b) + off, 999) end end
+          end
+        end
         if fight and not catching and N.natural and N.natural.turn(trainer) then
           frames = frames + 60
         elseif catching then

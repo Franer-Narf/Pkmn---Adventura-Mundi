@@ -270,6 +270,8 @@ end
 
 F.run(function()
   if not F.check("loads own v16 fixture", F.boot()) then F.finish(); return end
+  -- Without a fixture the game opens in the Hoenn truck with an Egg; the party must start empty.
+  if F.grp() == 25 then F.truckToHub(); F.dismiss(40) end
   if mode == "verify-prior" then
     F.check("Continue keeps the selected non-lead Latias from 5.5", count() == 6 and followerSlot() == 3
       and species(2) == 380 and refresh() and F.step("Down") and displayed(380, false))
@@ -358,16 +360,16 @@ F.run(function()
   end
   for _ = 1, 14 do tap("B", 25) end
   F.check("the Pokémon Center heals the chosen Pokémon", F.r16(mon(1) + 86) == F.r16(mon(1) + 88))
-  F.check("after healing the original choice reappears", refresh(0, 9, 5, 9) and F.step("Down")
+  F.check("after healing the original choice reappears", refresh(0, 10, 5, 8) and F.step("Down")
     and followerSlot() == 2 and pid(1) == latiosPid and displayed(381, true))
-  local normal = resources("Latios in Littleroot")
+  local normal = resources("Latios in Oldale")
   F.check("the original Alolan Vulpix sprite follows", species(2) == 961 and partyFollow(2)
-    and refresh(0, 9, 5, 9) and F.step("Down") and displayed(961, false))
-  resources("Alolan Vulpix in Littleroot")
+    and refresh(0, 10, 5, 8) and F.step("Down") and displayed(961, false))
+  resources("Alolan Vulpix in Oldale")
 
   give(321, 25)
   F.check("selects Wailord and uses its large sprite", count() == 6 and species(5) == 321 and partyFollow(5)
-    and refresh(0, 9, 5, 9) and F.step("Down") and displayed(321, false))
+    and refresh(0, 10, 5, 8) and F.step("Down") and displayed(321, false))
   resources("Wailord outdoors")
   F.check("a large follower hides in the Center without losing its choice", refresh(2, 2, 7, 7)
     and F.step("Up") and not visible() and followerSlot() == 6)
@@ -379,10 +381,10 @@ F.run(function()
   tap("Down", 45); tap("Down", 45); tap("Right", 45)
   F.check("Wailord reappears on the street", displayed(321, false), "graphics species=" .. followerSpecies())
 
-  F.check("returns to the same companion and spot", partyFollow(1) and refresh(0, 9, 5, 9)
+  F.check("returns to the same companion and spot", partyFollow(1) and refresh(0, 10, 5, 8)
     and F.step("Down") and displayed(381, true))
   F.check("returning to the same spot restores the original graphics resources",
-    resources("Latios after repeated changes in Littleroot") == normal)
+    resources("Latios after repeated changes in Oldale") == normal)
   for _, weather in ipairs({{3, "rain"}, {4, "snow"}}) do
     runScript({0xA4, weather[1], 0, 0xA5, 2})
     F.idle(200)

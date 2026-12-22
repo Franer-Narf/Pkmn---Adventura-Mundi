@@ -231,6 +231,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("fresh own boot",false);F.finish();return end
+  F.grantInternational() -- the gates and the Hub Pass open with the Hoenn League
   flag(0xDCF,true); flag(0x51,true); flag(0xA4B,true)
   flag(0x63F8,true); flag(0x63F9,true)
   F.w16(F.sb3()+S.SaveBlock3.regionVars+0x8C*2,7)

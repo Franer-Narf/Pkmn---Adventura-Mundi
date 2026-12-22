@@ -18,8 +18,7 @@
 --   both directions, both polarities (12 scenarios), per the coordinator's brief.
 --
 -- Clock levers (test/overworld/lua/MANIFEST.md ~line 263, and JohtoDayNightLive.lua's proven recipe):
---   SaveBlock2.localTimeOffset (survives a warp; gLocalTime = sRtc - localTimeOffset, so winding
---   the offset FORWARD winds the clock BACK) + zeroing gTimeUpdateCounter (what SetTimeOfDay does
+--   F.setLocalTime (the play-time clock, which survives a warp) + zeroing gTimeUpdateCounter (what SetTimeOfDay does
 --   to force the periodic tick, and therefore UpdateJohtoDayNightFlags()+the deferred refresh, to
 --   fire on the very next frame instead of waiting out the ~180-frame/~3s period).
 --
@@ -91,18 +90,10 @@ local function localTime()
   return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes)
 end
 
--- gLocalTime = sRtc - localTimeOffset: winding the offset FORWARD winds the clock BACK. This only
--- moves gLocalTime; it does NOT itself flip the flags or refresh objects -- call armTick() (or
+-- F.setLocalTime only moves the play-time clock; it does NOT itself flip the flags or refresh objects -- call armTick() (or
 -- just wait ~180 frames) for that.
 local function setLocalTime(targetHour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + 30)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, 30)
 end
 
 -- Force the periodic tick to fire on the NEXT frame advance instead of waiting out ~180 frames.

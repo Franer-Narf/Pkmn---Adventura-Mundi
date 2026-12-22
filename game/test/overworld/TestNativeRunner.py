@@ -53,7 +53,7 @@ if mode == "nonzero":
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rom", type=Path, default=ROOT / "pokemonworld.gba")
+    parser.add_argument("--rom", type=Path, default=ROOT / "adventuramundi.gba")
     parser.add_argument("--elf", type=Path)
     parser.add_argument("--out", type=Path, default=ROOT / "_pwtest")
     args = parser.parse_args()

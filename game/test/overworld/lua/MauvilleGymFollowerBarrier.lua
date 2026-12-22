@@ -111,7 +111,7 @@ local function pressFrom(tag, fromX, fromY, dir, barrier, nextDir)
 end
 
 F.run(function()
-  if not F.boot() then F.check("boot to the field", false); F.finish(); return end
+  if not F.boot(100) then F.check("boot to the field", false); F.finish(); return end
   createMon(SPECIES_PIKACHU, 30)
   F.check("a Pikachu leads the party", F.r8(S.gPartiesCount) >= 1)
   for _, id in ipairs(GYM_TRAINERS) do setFlag(TRAINER_FLAGS_START + id) end

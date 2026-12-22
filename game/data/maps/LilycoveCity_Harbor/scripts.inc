@@ -702,39 +702,40 @@ LilycoveCity_Harbor_Text_PleaseBoard:
 	.string "departure.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandQuote:
-	.string "Precio: ¥{STR_VAR_1}\n"
-	.string "Saldo bancario: ¥{STR_VAR_2}\p"
-	.string "¿Quieres comprar Isla Privada?$"
+	.string "Price: ¥{STR_VAR_1}\n"
+	.string "Bank balance: ¥{STR_VAR_2}\p"
+	.string "Would you like to buy\n"
+	.string "PRIVATE ISLAND?$"
 
 LilycoveCity_Harbor_Text_PrivateIslandPurchased:
-	.string "¡Isla Privada ya es tuya!\p"
-	.string "Puedes viajar desde este puerto\n"
-	.string "sin pagar por el trayecto.$"
+	.string "PRIVATE ISLAND is now yours!\p"
+	.string "You can sail there from this harbor\n"
+	.string "free of charge.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandBankClosed:
-	.string "Abre una cuenta bancaria en un PC\n"
-	.string "para realizar la compra.$"
+	.string "Open a bank account at a PC\n"
+	.string "to make this purchase.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandBankInvalid:
-	.string "No se puede utilizar tu cuenta\n"
-	.string "bancaria. No se ha hecho el cobro.$"
+	.string "Your bank account can't be used.\n"
+	.string "You have not been charged.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandNoFunds:
-	.string "No hay saldo suficiente en tu\n"
-	.string "cuenta para realizar la compra.$"
+	.string "Your bank balance isn't enough\n"
+	.string "for this purchase.$"
 
 LilycoveCity_Harbor_Text_ChaletQuote:
-	.string "Precio: ¥{STR_VAR_1}\n"
-	.string "Saldo bancario: ¥{STR_VAR_2}\p"
-	.string "¿Quieres comprar el chalet?$"
+	.string "Price: ¥{STR_VAR_1}\n"
+	.string "Bank balance: ¥{STR_VAR_2}\p"
+	.string "Would you like to buy the chalet?$"
 
 LilycoveCity_Harbor_Text_ChaletPurchased:
-	.string "¡El chalet ya está construido!\p"
-	.string "Puedes ver el exterior cuando\n"
-	.string "viajes a Isla Privada.$"
+	.string "The chalet has been built!\p"
+	.string "You'll see it on your next trip\n"
+	.string "to PRIVATE ISLAND.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandTrip:
-	.string "¿Embarcas hacia Isla Privada?$"
+	.string "Set sail for PRIVATE ISLAND?$"
 
 LilycoveCity_Harbor_Text_WhereWouldYouLikeToGo:
 	.string "Then, where would you like to go?$"

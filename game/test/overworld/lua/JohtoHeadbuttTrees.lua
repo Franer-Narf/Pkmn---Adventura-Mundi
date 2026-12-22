@@ -161,7 +161,7 @@ local function said(texts, needle)
 end
 
 F.run(function()
-  if not F.boot() then F.check("boot", false); F.finish(); return end
+  if not F.boot(100) then F.check("boot", false); F.finish(); return end
   -- Fresh Adventura saves already have the special egg. Use only the test party.
   for offset = 0, 6 * S.Pokemon.size - 4, 4 do F.w32(S.gParties + offset, 0) end
   F.w8(S.gPartiesCount, 0)

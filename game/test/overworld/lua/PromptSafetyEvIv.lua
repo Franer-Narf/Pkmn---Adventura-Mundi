@@ -17,7 +17,8 @@ local ITEM_EV_IV_CHANGER = 892       -- spin(8,9,1)
 local ITEM_HUB_RETURN    = 893       -- spin(8,9,2)  -- Hub Pass
 local POCKET_KEY         = 4
 local USM_ICO_BAG        = 2
-local PLAYER_OUTFIT_RED, PLAYER_OUTFIT_BLUE = 0, 1
+-- include/player_outfit.h: the picker lists Hoenn, Johto and Kanto.
+local APPEARANCE_HOENN, APPEARANCE_JOHTO, APPEARANCE_KANTO = 18, 12, 6
 local VARS_START, VAR_PLAYER_PALETTE = 0x4000, 0x40FC
 local HUB_GROUP = 100
 
@@ -235,22 +236,22 @@ local function handleOutfit()
   local function selection() return F.r16(S.gPlayerOutfitPicker) end
   F.shot("outfit_grid")
   F.press("Down", 2); F.idle(12)
-  F.check("outfit previews BLUE", selection() == PLAYER_OUTFIT_BLUE)
+  F.check("outfit previews Johto", selection() == APPEARANCE_JOHTO)
   F.check("outfit preview preserves committed choice", palette() == committed)
-  F.press("Right", 2); F.idle(12)
-  F.check("outfit exposes regional styles", selection() == 7)
+  F.press("Down", 2); F.idle(12)
+  F.check("outfit exposes the three regional looks", selection() == APPEARANCE_KANTO)
   F.press("B", 2); F.idle(20)
   F.check("outfit B stays on the picker", winOutfitMenu() ~= nil)
   F.check("outfit B preserves gender and saved choice", gender() == g0 and palette() == committed)
-  F.check("outfit B preserves regional preview", selection() == 7)
+  F.check("outfit B preserves regional preview", selection() == APPEARANCE_KANTO)
   F.shot("outfit_after_B")
-  F.press("Left", 2); F.idle(12)
+  F.press("Up", 2); F.idle(12)
   tapA(); F.idle(20)
   for _ = 1, 40 do
     if not winOutfitMenu() then break end
     F.idle(4)
   end
-  F.check("outfit A commits BLUE", palette() == PLAYER_OUTFIT_BLUE)
+  F.check("outfit A commits Johto", palette() == APPEARANCE_JOHTO)
   return not winOutfitMenu()
 end
 
@@ -642,6 +643,8 @@ F.run(function()
   F.check("landed on the overworld after the custom intro", F.ow(),
     string.format("cb2=0x%08X grp=%d map=%d", cb2(), F.grp(), F.mapn()))
   F.idle(90)
+  F.truckToHub()        -- the Hub Pass and the editor are tested from the hub, with travel unlocked
+  F.grantInternational()
   dismissTour()
   F.idle(30)
   F.check("player is free on the hub after intro", F.ensureFree() or F.grp() == HUB_GROUP,
@@ -650,8 +653,8 @@ F.run(function()
   F.L(string.format("  post-intro gender=%d pal=%d hm=%s", gender(), palette(), tostring(hardModeOn())))
   F.check("new game leaves the deprecated Hard Mode bit clear",
     not hardModeOn(), "hm=" .. tostring(hardModeOn()))
-  F.check("post-intro outfit is not a silent B-commit of unknown pal",
-    palette() < 6, "pal=" .. tostring(palette()))
+  F.check("post-intro outfit is the one confirmed in the picker",
+    palette() == APPEARANCE_JOHTO, "pal=" .. tostring(palette()))
 
   local options = F.r16(F.sb2() + S.SaveBlock2.optionsU16)
   F.check("new game preserves Mid text default", (options & 7) == 1)

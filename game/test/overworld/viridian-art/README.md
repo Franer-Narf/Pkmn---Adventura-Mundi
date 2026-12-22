@@ -54,7 +54,7 @@ publisher were removed on 2026-11-16. The map edits are committed. The runtime s
 ```sh
 make modern TOOLCHAIN=/opt/devkitpro/devkitARM -j8
 make validate
-PW_OUT=/tmp/viridian-runs/regression test/overworld/run-all.sh pokemonworld.gba \
+PW_OUT=/tmp/viridian-runs/regression test/overworld/run-all.sh adventuramundi.gba \
   > /tmp/viridian-sweep.log 2>&1
 cp /tmp/viridian-sweep.log /tmp/viridian-runs/regression/sweep.log
 ```

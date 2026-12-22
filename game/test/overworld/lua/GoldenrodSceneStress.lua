@@ -120,6 +120,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   -- As JohtoGoldenrodArrival.lua: the hub is open, the intros are done, Johto's gate admits.
   flag(0xDCF, true); flag(0x51, true); flag(0xA4B, true); flag(0x94F, true); flag(0x95F, true)
   F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
@@ -131,7 +132,7 @@ F.run(function()
   local ok = F.route({{16,4},{JOHTO_ATTENDANT_X,4},{JOHTO_ATTENDANT_X,3}}, "gate_walk")
   if ok then
     F.face("Up"); F.press("A", 3); F.idle(60)
-    ok = menu(1, "gate_team") and menu(1, "gate_arrival") and menu(0, "gate_confirm")
+    ok = menu(1, "gate_arrival") and menu(0, "gate_confirm")
   end
   for _ = 1, 400 do
     if mapIs(STATION) and F.ow() then break end

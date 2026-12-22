@@ -69,17 +69,9 @@ local function now()
   return F.rs16(t + S.Time.days), F.rs8(t + S.Time.hours), F.rs8(t + S.Time.minutes), F.rs8(t + S.Time.seconds)
 end
 local function clock() local dd, h, m, s = now(); return string.format("day %d %02d:%02d:%02d", dd, h, m, s) end
--- gLocalTime = RTC - localTimeOffset; move the offset so the local clock reads the target.
+-- The world clock is play time (Phase 2); F.setLocalTime moves it and survives a warp.
 local function windTo(days, h, m)
-  local o = F.sb2() + S.SaveBlock2.localTimeOffset
-  local function secs(dd, hh, mm, ss) return ((dd * 24 + hh) * 60 + mm) * 60 + ss end
-  local d0, h0, m0, s0 = now()
-  local off = secs(F.rs16(o), F.rs8(o + 2), F.rs8(o + 3), F.rs8(o + 4))
-  local rtc = secs(d0, h0, m0, s0) + off
-  local new = rtc - secs(days, h, m, 0)
-  local nd = new // 86400
-  local r = new - nd * 86400
-  F.w16(o, nd & 0xFFFF); F.w8(o + 2, r // 3600); F.w8(o + 3, (r % 3600) // 60); F.w8(o + 4, r % 60)
+  F.setLocalTime(h, m, days)
 end
 
 local function hasControl()
@@ -214,7 +206,7 @@ F.run(function()
   -- What Route 27's first steps leave: Silver hidden. What a wall clock leaves: the flag and the day.
   johtoFlag(FLAG_HIDE_INDIGO_PLATEAU_SILVER, true)
   sb1Flag(FLAG_SYS_CLOCK_SET, true)
-  var(VAR_DAYS, (now()))
+  var(VAR_DAYS, (now()) - 1)
 
   if not F.check("before the League: into the Plateau Center", enterCenter("pre"), where()) then F.finish(); return end
   local s0 = lookForSilver("pre")
@@ -231,8 +223,8 @@ F.run(function()
   awaitControl(3000)
 
   local today = (now())
-  windTo(today, 23, 56)
-  var(VAR_DAYS, today)
+  windTo(today, 20, 30)   -- the first battle takes about two hours of world time
+  var(VAR_DAYS, today - 1)   -- gLocalTime.days counts from 1, VAR_DAYS from 0
   if not F.check("champion: into the Plateau Center", enterCenter("champ"), where()) then F.finish(); return end
   F.L("  clock " .. clock() .. " VAR_DAYS=" .. var(VAR_DAYS))
   local s1 = lookForSilver("champ")
@@ -263,7 +255,7 @@ F.run(function()
   if not F.check("next day: back into the Center", enterCenter("next"), where()) then F.finish(); return end
   F.L("  clock " .. clock() .. " VAR_DAYS=" .. var(VAR_DAYS) .. " (was day " .. day0 .. ")")
   F.check("next day: the clock reads a later day", (now()) > day0, clock())
-  F.check("next day: VAR_DAYS recorded the new day", var(VAR_DAYS) == (now()), var(VAR_DAYS) .. " vs " .. (now()))
+  F.check("next day: VAR_DAYS recorded the new day", var(VAR_DAYS) == (now()) - 1, var(VAR_DAYS) .. " vs " .. (now()))
   F.check("next day: the daily rematch flag is clear", not johtoFlag(FLAG_DAILY_BEAT_SILVER))
   if not F.check("next day: walk up to Silver", walkToSilver("second"), where()) then F.finish(); return end
   battled, outcome = talk("second")

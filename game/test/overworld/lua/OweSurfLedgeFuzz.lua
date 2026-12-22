@@ -241,6 +241,7 @@ F.run(function()
   setMetLevel(0, 5)
   F.check("two Eggs behind it", giveMon(SPECIES_TOGEPI) == 2 and giveMon(SPECIES_TOGEPI) == 3)
   addItem(ITEM_SURF_TOOL, 1)
+  F.grantBadges()
   F.check("Surf tool in Key Items", F.keyItemSlot(ITEM_SURF_TOOL) >= 0)
   partyIntact("before the fuzz")
   for _, r in ipairs(ROUTES) do

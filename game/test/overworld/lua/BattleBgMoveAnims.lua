@@ -130,14 +130,7 @@ end
 
 local function localTime() return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes) end
 local function setClock(targetHour)
-  local off = F.sb2() + S.SaveBlock2.localTimeOffset
-  local h, m = localTime()
-  local deltaMin = ((h * 60 + m) - (targetHour * 60 + 30)) % (24 * 60)
-  local newMin = F.rs8(off + S.Time.minutes) + (deltaMin % 60)
-  local carry = 0
-  if newMin >= 60 then newMin, carry = newMin - 60, 1 end
-  F.w8(off + S.Time.minutes, newMin % 60)
-  F.w8(off + S.Time.hours, (F.rs8(off + S.Time.hours) + (deltaMin // 60) + carry) % 24)
+  F.setLocalTime(targetHour, 30, 5) -- day 4: a calm roll of the daily weather in every region, day and night
   F.w8(S.sHoursOverride, 0)
 end
 
@@ -374,13 +367,21 @@ local function loseBattle(tag)
   F.idle(60)
 end
 
-local function checkFieldReturn(tag, before, weatherFades)
+local function checkFieldReturn(tag, before, weatherFades, hour)
   F.check(tag .. ": control returns to the field", F.ow())
   F.idle(30)
   -- Route 111's sandstorm coord events start a weather palette fade that the battle interrupts.
   if weatherFades then return end
   if not F.check(tag .. ": the field's weather palette settles", settleWeather(), weatherState()) then return end
+  -- The world clock runs through the battle, 48 times real time: back to the case's hour, and wait
+  -- for the field's next time update.
+  if hour then setClock(hour) end
   local now = fieldPalette()
+  for _ = 1, 600 do
+    if now == before then break end
+    F.idle(1)
+    if weatherSettled() then now = fieldPalette() end
+  end
   F.check(tag .. ": the field's palettes are the ones it left", now == before, firstDiff(before, now, 2))
 end
 
@@ -405,7 +406,7 @@ local function wildCase(tag, c)
   if F.check(tag .. ": a wild battle starts", started) then
     battleBody(tag, c.moves, c.terrain)
     runAway(tag)
-    checkFieldReturn(tag, before, c.weatherFades)
+    checkFieldReturn(tag, before, c.weatherFades, c.hour)
   end
   if c.safari then sb1Flag(FLAG_SYS_SAFARI_MODE, false) end
 end

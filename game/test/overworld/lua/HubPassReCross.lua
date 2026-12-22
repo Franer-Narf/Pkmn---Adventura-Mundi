@@ -291,6 +291,7 @@ local function maleJourney()
   -- nothing and S1 cannot reach the bug at all.
   ------------------------------------------------------------------------------------------------
   if not F.boot(HUB_G) then F.check("boot", false, where()); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   booted = true
   F.check("booted in the World Transit hub", mapIs(HUB_G, HUB_M), where())
   F.check("player is MALE (the seed path under test)",

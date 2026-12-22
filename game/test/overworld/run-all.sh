@@ -2,7 +2,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-ROM="$REPO/pokemonworld.gba"
+ROM="$REPO/adventuramundi.gba"
 if [[ $# -gt 0 && "$1" != --* ]]; then ROM="$1"; shift; fi
 PROFILE=full
 OUT="${PW_OUT:-$REPO/_pwtest}"

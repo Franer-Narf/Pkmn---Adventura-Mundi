@@ -243,8 +243,8 @@ F.run(function()
       has(heard(), "coming along", "helps my research") and lacks(heard(), "PROF. BIRCH", "call", "I'm busy"), heard())
   end
 
-  -- New Bark lass after the starter: Johto's Mom is never registered on the POKeNAV (only the
-  -- Littleroot house sets FLAG_ENABLE_MOM_MATCH_CALL), so the lass must not send the player there.
+  -- New Bark lass after the starter: the player is a visitor from Hoenn and lodges with a host, so
+  -- the lass speaks of Elm; no Johto number is registered on the POKeNAV and she must not promise one.
   var(VAR_NEWBARK_TOWN_STATE, 5)
   -- The debug warps skipped the Johto gate, so New Bark plays its first-visit narration on arrival.
   local arrived = warp(75, 0, 9, 17)
@@ -257,7 +257,7 @@ F.run(function()
       local ok = talk("Up", "lass_" .. i)
       F.check("lass: the lass hands control back (" .. i .. ")", ok)
       F.check("lass: the lass does not promise a POKeNAV call (" .. i .. ")",
-        has(heard(), "Visit your mom", "how you're doing") and lacks(heard(), "POKeNAV", "Call your mom"), heard())
+        has(heard(), "Visit PROF. ELM", "discoveries") and lacks(heard(), "POKeNAV", "your mom"), heard())
     end
   end
 

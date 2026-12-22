@@ -104,7 +104,11 @@ CASES.blackthorn = function()
   saveContinue("blackthorn1", snap)
   F.route({ { 20, 46 }, { 19, 46 }, { 19, 42 } }, "bt2"); settle()
   F.check("blackthorn: walk the rebuilt bridge", F.route({ { 19, 42 } }, "bt2b"), where())
-  F.step("Up"); settle()
+  -- The trainers beside the trigger can stop the player first.
+  for _ = 1, 4 do
+    F.step("Up"); settle()
+    if metatile(17, 37) == BRIDGE then break end
+  end
   F.check("blackthorn: trigger 2 built bridge 2", metatile(17, 37) == BRIDGE, snap())
   saveContinue("blackthorn2", snap)
   F.check("blackthorn: walk bridge 2", F.route({ { 17, 41 }, { 17, 35 } }, "bt3"), where())

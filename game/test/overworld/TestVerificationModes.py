@@ -40,7 +40,7 @@ assert 'GAME_VERSION=EMERALD' in args and 'RELEASE=0' in args and 'LTO=0' in arg
 assert any(a.startswith('PW_VERSION=') and len(a) > 11 for a in args)
 flags = [p.stem for p in Path('include/config').glob('*.h') if 'FALSE' in p.read_text()]
 note('build', cwd=Path.cwd().name, args=args, disabled=flags)
-for name in ('pokemonworld.gba', 'pokemonworld.elf'):
+for name in ('adventuramundi.gba', 'adventuramundi.elf'):
     Path(name).write_bytes(b'build double')
 ''')
         emulator = tools / 'mgba-double'
@@ -52,7 +52,7 @@ for name in ('pokemonworld.gba', 'pokemonworld.elf'):
 assert sys.argv[1] == 'bundle'
 note('bind')
 out = Path(sys.argv[sys.argv.index('--out') + 1]); out.mkdir()
-for name in ('pokemonworld.gba', 'pokemonworld.elf', 'symbols.lua'):
+for name in ('adventuramundi.gba', 'adventuramundi.elf', 'symbols.lua'):
     (out / name).write_text('bound double')
 (out / 'bundle.json').write_text('{}')
 ''')

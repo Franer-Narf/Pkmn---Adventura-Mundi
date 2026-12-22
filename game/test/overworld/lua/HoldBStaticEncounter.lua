@@ -127,6 +127,7 @@ F.run(function()
   if not endedAlone then
     F.idle(30)
     for _ = 1, 6 do
+      F.w16(S.gBattleMons + 32, 50) -- ability: Run Away, or the faster Electrode may refuse the escape
       F.press("Right", 2); F.idle(10); F.press("Down", 2); F.idle(10); F.press("A", 2); F.idle(90)
       if F.ow() then break end
     end

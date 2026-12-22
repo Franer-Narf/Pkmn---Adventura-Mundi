@@ -159,6 +159,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   local seen = {}
   for _, id in ipairs(select(2, F.keyItemSlot(0xFFFF))) do seen[id] = true end
 

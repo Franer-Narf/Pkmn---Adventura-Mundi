@@ -218,9 +218,15 @@ local function goTo(sink)
     if sink.face then F.face(sink.face) end
     return true
   end
-  if not warp(sink.warp, sink.g, sink.m, sink.tag) then return false, "warp failed" end
-  if sink.arrive then sink.arrive() end
-  if not walk(sink.path) then return false, "walk failed " .. where() end
+  local walked = false
+  for _ = 1, 4 do -- a wandering resident can stand on the path: come in again
+    if not warp(sink.warp, sink.g, sink.m, sink.tag) then return false, "warp failed" end
+    if sink.arrive then sink.arrive() end
+    walked = walk(sink.path)
+    if walked then break end
+    F.idle(120)
+  end
+  if not walked then return false, "walk failed " .. where() end
   if sink.face then F.face(sink.face) end
   return true
 end

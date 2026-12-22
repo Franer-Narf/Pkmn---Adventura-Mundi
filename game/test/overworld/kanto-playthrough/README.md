@@ -58,8 +58,12 @@ One fresh save per ROM with `--sevii`, boy, Bulbasaur, default clock:
 | English | 83/83 | 11,624 | 152 | 144 | 0 |
 | Spanish | 83/83 | 11,632 | 155 | 143 | 1, lost once to Lorelei |
 
-`--postgame` does not pass yet on either ROM: it expects fixed HARD levels, and this game always
-scales opponents.
+## Post-game result (Adventura Mundi, December 22, 2026)
+
+One fresh save on the English ROM with `--sevii --postgame`, boy, Bulbasaur, default clock: 185/185
+checks, 118 beats, 19,765 steps, 191 trainer and 231 wild battles, no retried beat. In the gym
+rematches the player's side fights with 999 in every stat but HP, and the rematch check expects a
+lead of level 85 or more, because opponents scale to 85-115 % of the party.
 
 The results below are from the original project, whose new game starts in the hub.
 
@@ -117,7 +121,7 @@ it already give.
 python3 test/overworld/johto-playthrough/run.py --campaign kanto --out _pwtest/kanto-pg --sevii --postgame
 ```
 
-It plays every gym rematch at HARD (rewards, one stone only, a full Items pocket forfeiting the
+It plays every gym rematch (rewards, one stone only, a full Items pocket forfeiting the
 shard and holding the stone), a second Elite Four run through to a second Hall of Fame, Cerulean
 Cave and Mewtwo, Moltres on Mt. Ember with its boulder routes, Cape Brink, Lost Cave's rooms to
 Selphy, Altering Cave, the Tanoby Key puzzle and a chamber's Unown, Trainer Tower's closed door,

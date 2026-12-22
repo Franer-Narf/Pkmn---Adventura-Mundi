@@ -20,6 +20,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "PartyMoveItemOntoMail")
+local MENU_ITEM = 3   -- src/swsh_party_menu.c
 
 local HUB_GROUP = 100
 local PARTY_SIZE = 6
@@ -126,9 +127,8 @@ local function moveSlot0ItemToSlot1(tag)
   F.press("A", 2)
   if not waitFor(inParty, 150) then F.check(tag .. ": the party menu opened", false); return false end
   F.idle(40)
-  F.press("A", 2); F.idle(40)          -- action list: Summary | Switch | Item | Follow | Nickname | Cancel
-  F.press("Down", 2); F.idle(20)
-  F.press("Down", 2); F.idle(20)
+  F.press("A", 2); F.idle(40)          -- action list: Summary | field moves | Switch | Item | Follow | Nickname | Cancel
+  F.selectPartyAction(MENU_ITEM)
   F.shot(t .. "_item_row")
   F.press("A", 2); F.idle(40)          -- Item: Give | Take | Move | Cancel
   F.press("Down", 2); F.idle(20)

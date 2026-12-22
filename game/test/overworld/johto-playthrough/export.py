@@ -3,7 +3,7 @@
 
     export.py <out_dir>    -> <out_dir>/pwsym.lua, pwconst.lua, pwmaps.lua
 
-Everything is read from the build being tested (pokemonworld.elf and the headers it was built
+Everything is read from the build being tested (adventuramundi.elf and the headers it was built
 from), so no address or constant is copied from another build.
 """
 import argparse
@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('out', type=Path)
-parser.add_argument('--elf', type=Path, default=ROOT / 'pokemonworld.elf')
+parser.add_argument('--elf', type=Path, default=ROOT / 'adventuramundi.elf')
 parser.add_argument('--nm')
 parser.add_argument('--arm-cc')
 parser.add_argument('--cc', default=os.environ.get('CC', 'cc'))

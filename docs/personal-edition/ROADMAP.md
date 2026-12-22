@@ -1,6 +1,6 @@
 ## 10.1 — Preparación de la localización
 
-Completadas la 10.1 ([informe](PHASE10_1.md)), la 10.2 ([informe](PHASE10_2.md)), la 10.3 ([informe](PHASE10_3.md)), la 10.4 ([informe](PHASE10_4.md)), la 10.5 ([informe](PHASE10_5.md)) y la 10.6 ([informe](PHASE10_6.md)). Las demás subtareas requieren autorización propia.
+Completadas la 10.1 ([informe](PHASE10_1.md)), la 10.2 ([informe](PHASE10_2.md)), la 10.3 ([informe](PHASE10_3.md)), la 10.4 ([informe](PHASE10_4.md)), la 10.5 ([informe](PHASE10_5.md)), la 10.6 ([informe](PHASE10_6.md)) y la 10.7 ([informe](PHASE10_7.md)). Las demás subtareas requieren autorización propia.
 
 | Subtarea | Contenido |
 |---|---|
@@ -19,7 +19,7 @@ Completadas la 10.1 ([informe](PHASE10_1.md)), la 10.2 ([informe](PHASE10_2.md))
 Franer pide que el juego deje de llamarse Pokémon World y pase a llamarse Adventura Mundi, en las ROM y en el repositorio. Se hace en 10.7 para probarlo junto con el resto de la estabilización y jugar las campañas de 10.8 con el nombre definitivo.
 
 - **En las dos ROM:** logotipo de la portada, cabecera del menú principal, avisos de partida incompatible y título interno de la ROM. El logotipo se enseña a Franer antes de cerrarlo.
-- **Archivos:** `pokemonworld.gba` y `pokemonworld-es.gba`, con las herramientas y pruebas que los nombran. El formato de guardado no cambia, pero el emulador busca la partida por el nombre de la ROM y habrá que renombrar el `.sav` una vez.
+- **Archivos:** `pokemonworld.gba` y `pokemonworld-es.gba` pasan a ser `adventuramundi.gba` y `adventuramundi-es.gba`, con las herramientas y pruebas que los nombran. El formato de guardado no cambia, pero el emulador busca la partida por el nombre de la ROM y habrá que renombrar el `.sav` una vez.
 - **Repositorio:** README, instalación, características, imágenes y documentación vigente.
 - **Se conserva «Pokémon World»** en los créditos y enlaces al proyecto original, en los informes de fases cerradas y en los registros. Tránsito Mundial y el Campeonato Mundial no cambian, porque no son el nombre del juego.
 

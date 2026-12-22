@@ -1,3 +1,7 @@
+## 10.7 — Estabilización técnica y nombre Adventura Mundi
+
+El juego se llama Adventura Mundi en las dos ROM y en el repositorio. Los recorridos de mGBA pendientes, la validación en el ordenador y el recorrido de Kanto posterior a la Liga quedan resueltos. La siguiente es la 10.8, las campañas completas jugadas por Franer, que requiere autorización propia. [Informe](PHASE10_7.md)
+
 ## 10.6 — Idioma revisado
 
 La traducción está completa y revisada en la ROM española. La siguiente es la 10.7, estabilización técnica y cambio de nombre a Adventura Mundi, que requiere autorización propia. [Informe](PHASE10_6.md)

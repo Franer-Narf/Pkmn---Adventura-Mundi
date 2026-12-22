@@ -2,8 +2,8 @@
 -- the symbols page. A box is renamed with them through controller input; every key must write the
 -- character it shows, and the name must survive a Start-menu save, soft reset and Continue.
 --
--- Run via test/overworld/mgba-run.sh test/overworld/lua/SpanishKeyboard.lua pokemonworld-es.gba
---   --elf build/es/pokemonworld-es.elf   (with the symbols.lua of build/es)
+-- Run via test/overworld/mgba-run.sh test/overworld/lua/SpanishKeyboard.lua adventuramundi-es.gba
+--   --elf build/es/adventuramundi-es.elf   (with the symbols.lua of build/es)
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path

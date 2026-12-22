@@ -237,6 +237,7 @@ end)
 
 F.run(function()
   if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
+  F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   for _, s in ipairs(SCENARIOS) do
     if ONLY == "" or s.tag:find(ONLY, 1, true) then
       F.L("-- " .. s.tag)

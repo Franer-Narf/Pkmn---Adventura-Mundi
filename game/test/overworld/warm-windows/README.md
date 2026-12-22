@@ -37,7 +37,7 @@ make release TOOLCHAIN=/opt/devkitpro/devkitARM -j8
 make validate
 python3 test/overworld/warm-windows/check_data.py --repo . --out /tmp/window-audit
 python3 test/overworld/visual-features/build_fixture.py --repo . \
-  --rom pokemonworld.gba --elf pokemonworld.elf \
+  --rom adventuramundi.gba --elf adventuramundi.elf \
   --source test/overworld/warm-windows/fixture.c --out /tmp/window-fixture
 python3 test/overworld/visual-features/run_fixture.py --repo . \
   --fixture /tmp/window-fixture --suite test/overworld/warm-windows/capture.lua \
@@ -47,7 +47,7 @@ python3 test/overworld/visual-features/run_fixture.py --repo . \
   --out /tmp/window-runs/after-lifecycle --env PW_WINDOWS_AFTER=1
 PW_OUT=/tmp/window-tracked test/overworld/run-all.sh
 python3 test/overworld/viridian-art/run_suite.py --repo . \
-  --suite test/overworld/warm-windows/verify_delivery.lua --rom pokemonworld.gba \
+  --suite test/overworld/warm-windows/verify_delivery.lua --rom adventuramundi.gba \
   --save /tmp/window-runs/after-lifecycle/VisualReview.sav --out /tmp/window-runs/delivery
 ```
 

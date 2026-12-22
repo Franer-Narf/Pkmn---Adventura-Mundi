@@ -191,6 +191,13 @@ local function fightFirstMove()
     if not inMoveMenu() then return end
   end
 end
+-- A flinch or full paralysis can cost Snorlax a turn: use the move until the battle ends.
+local function roarAway()
+  for _ = 1, 8 do
+    if not awaitAction() then return end
+    fightFirstMove()
+  end
+end
 local function finishBattle(tag)
   for _ = 1, 3000 do
     if F.reportCrash(tag) then return false end
@@ -327,7 +334,7 @@ local function farawayMew()
   if not F.check("the original hide-and-seek scene runs", atGrass() and objByLocal(1) ~= nil) then return end
   trigger()
   if not F.check("interaction in the grass starts Mew's battle", awaitBattle("faraway", 151)) then return end
-  if awaitAction() then fightFirstMove() end
+  roarAway()
   F.check("a battle escape does not register capture or defeat",
     finishBattle("faraway_roar") and F.outcome() == OUTCOME_PLAYER_TELEPORTED
       and not flagGet(caught) and not flagGet(defeated))
@@ -360,7 +367,7 @@ local function southernLati()
   if not F.check("walks up to the original Eon sign", atSign()) then return end
   trigger()
   if not F.check("the original Eon scene starts Latios's battle", awaitBattle("southern", 381)) then return end
-  if awaitAction() then fightFirstMove() end
+  roarAway()
   F.check("a battle escape does not register capture or defeat",
     finishBattle("southern_roar") and F.outcome() == OUTCOME_PLAYER_TELEPORTED
       and not flagGet(caught) and not flagGet(defeated))
@@ -389,7 +396,7 @@ local function moltresRoar()
   F.w16(S.gBattleMons + S.BattlePokemon.size, 0)
   F.press("A", 3)
   F.check(tag .. ": the Moltres battle starts", awaitBattle(tag, SPECIES_MOLTRES))
-  if awaitAction() then fightFirstMove() end
+  roarAway()
   F.check(tag .. ": back on the field after Roar", finishBattle(tag .. "_roar"))
   F.check(tag .. ": Roar ended the battle", F.outcome() == OUTCOME_PLAYER_TELEPORTED, "outcome=" .. F.outcome())
   F.shot(tag .. "_after_roar")

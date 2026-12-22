@@ -486,6 +486,7 @@ local function tackle()
     local m = S.gBattleMons + b * S.BattlePokemon.size
     F.w16(m + S.BattlePokemon.moves, 129); F.w8(m + S.BattlePokemon.pp, 20)
     F.w16(m + S.BattlePokemon.hp, F.r16(m + S.BattlePokemon.maxHP))
+    for o = 2, 10, 2 do F.w16(m + o, 999) end -- a leader scaled to the party must not move first and KO
   end
   F.press("Up", 2); F.idle(8); F.press("Left", 2); F.idle(8); F.press("A", 2)
   for _ = 1, 200 do if (F.r32(S.gBattlerControllerFuncs + 0) & ~1) == S.HandleInputChooseMove
@@ -510,8 +511,16 @@ local function screens(plan)
       if fading() then return end
       if not inVisit then visits = visits + 1; inVisit = true; F.idle(30); F.shot("screen_" .. visits) end
       if cb == S.CB2_NamingScreen then F.press("Start", 2); F.idle(20); F.press("A", 2)
-      elseif cb == S.CB2_UpdatePartyMenu and plan.party == "B" then F.press("B", 2)
-      elseif cb == S.CB2_UpdatePartyMenu then F.press("A", 2); F.idle(40); F.press("A", 2)
+      elseif cb == S.CB2_UpdatePartyMenu and plan.party == "B" and F.r16(S.gBattleMons + S.BattlePokemon.hp) > 0 then F.press("B", 2)
+      elseif cb == S.CB2_UpdatePartyMenu then
+        -- The leader's team scales to the party and can KO the lead: go down to one that can fight.
+        for slot = 0, F.r8(S.gPartiesCount) - 1 do
+          if slot ~= F.r16(S.gBattlerPartyIndexes) and F.r16(S.gParties + slot * S.Pokemon.size + S.Pokemon.hp) > 0 then
+            for _ = 1, slot do F.press("Down", 2); F.idle(16) end
+            break
+          end
+        end
+        F.press("A", 2); F.idle(40); F.press("A", 2)
       else
         local step = table.remove(plan, 1) or "A"
         if step == "B" then F.press("B", 2)

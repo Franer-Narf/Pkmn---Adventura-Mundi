@@ -306,7 +306,7 @@ end
 
 -- ---- the givers ---------------------------------------------------------------------------------
 local SITES = {
-  { tag = "castform", region = REGION_HOENN, g = 32, n = 1, at = { 5, 6 }, face = "Left", species = 351,
+  { tag = "castform", region = REGION_HOENN, g = 32, n = 1, at = { 5, 6 }, face = "Left", walk = { "Right", "Up", "Down" }, species = 351,
     refusal = "NO MORE ROOM",
     prep = function() setvar(0x40B3, 1); setflag(0x37A); clearflag(0x97) end,
     given = function() return flag(0x97) end },

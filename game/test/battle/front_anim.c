@@ -1,6 +1,7 @@
 #include "global.h"
 #include "test/battle.h"
 #include "pokemon_animation.h"
+#include "string_util.h"
 
 WILD_BATTLE_TEST("Front anims work")
 {
@@ -18,6 +19,8 @@ WILD_BATTLE_TEST("Front anims work")
     }
     GIVEN {
         FORCE_MOVE_ANIM(TRUE);
+        // A shiny wild Pokemon becomes TV news, which copies the player's name up to its terminator.
+        StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("PLAYER"));
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(species) { Shiny(TRUE); }
     } WHEN {
