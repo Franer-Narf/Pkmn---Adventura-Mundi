@@ -1,6 +1,6 @@
 ## Nivel de los entrenadores
 
-La regla aprobada por Franer el 22 de diciembre de 2026 está en las dos ROM. Falta su prueba en partida. [Informe](NIVEL_ENTRENADORES.md)
+La regla aprobada por Franer el 22 de diciembre de 2026, con los intervalos ajustados esa noche, está en las dos ROM. Falta su prueba en partida. [Informe](NIVEL_ENTRENADORES.md)
 
 ## Experiencia por tipo de combate y textos españoles corregidos
 

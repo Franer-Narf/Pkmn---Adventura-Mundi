@@ -1,32 +1,40 @@
 # Nivel de los entrenadores
 
-Franer aprobó esta regla el 22 de diciembre de 2026. Sustituye al sorteo por Pokémon entre el 85 % y el 115 % del más fuerte del equipo. Con aquel sorteo, los niveles altos y bajos de un equipo grande se compensaban y casi todos los entrenadores resultaban iguales.
+Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noche, porque la dificultad podía ser «altamente injusta» más veces de las debidas. Sustituye al sorteo por Pokémon entre el 85 % y el 115 % del más fuerte del equipo. Con aquel sorteo, los niveles altos y bajos de un equipo grande se compensaban y casi todos los entrenadores resultaban iguales.
 
 ## Decisiones de Franer
 
-- Referencia: «me has convencido con la media de los 3, con el límite del 85% (para mantener la idea anterior de momentos de superioridad) del más fuerte».
-- Líderes: «Los líderes irán con su campeón de 110-120%».
-- Entrenadores normales: un sorteo por entrenador del 85–115 %, para tener «momentos en los que te sientas superior y otros que te sientas con dificultad».
+- Referencia: la media de los dos Pokémon de mayor nivel, para «favorecer el crecimiento conjunto del equipo, para que el jugador no aproveche indiscriminadamente un pokemon de alto nivel y se pase el juego sin desafíos». Antes era la media de los tres. Se conserva el mínimo del 85 % del más fuerte, «para mantener la idea anterior de momentos de superioridad».
+- Entrenadores normales: un sorteo por entrenador, para tener «momentos en los que te sientas superior y otros que te sientas con dificultad». El máximo baja del 115 % al 110 %, y el sorteo se reparte en cuatro tramos con pesos distintos para «evitar excesos de ese sentimiento».
+- Líderes: el equipo sigue en el 95–105 % y la estrella baja del 110–120 % al 105–110 %. Su referencia no baja del 95 % del más fuerte, porque «con la media de pokemons, puedo hacerme un lider entero con 6 pokemon y yo con el de 76».
 
 ## La regla
 
 | Quién | Equipo | Pokémon estrella |
 |---|---|---|
-| Entrenadores normales | Un sorteo del 85–115 % de la referencia para todo el equipo | No tienen |
-| Líderes, Alto Mando y Campeones | Un sorteo del 95–105 % para todo el equipo | Del 110–120 %, con sorteo propio |
+| Entrenadores normales | Un sorteo del 85–110 % de la referencia para todo el equipo, por tramos | No tienen |
+| Líderes, Alto Mando y Campeones | Un sorteo del 95–105 % para todo el equipo | Del 105–110 %, con sorteo propio |
 
-- **Referencia.** Es la media de los tres Pokémon de mayor nivel del equipo, o de los que haya, redondeada al nivel más cercano. Nunca baja del 85 % del más fuerte. Cuentan los debilitados. No cuentan los huevos ni el PC.
-- **Variación.** Cada Pokémon se separa como máximo dos niveles del sorteo de su entrenador, sin salirse del intervalo.
+| Entrenadores normales | Tramo | Frecuencia |
+|---|---|---|
+| Muy flojos | 85–89 % | 5 % |
+| Flojos | 90–94 % | 15 % |
+| Igualados | 95–105 % | 60 % |
+| Duros | 106–110 % | 20 % |
+
+- **Referencia.** Es la media de los dos Pokémon de mayor nivel del equipo, o el nivel del único que haya, redondeada al nivel más cercano. Nunca baja del 85 % del más fuerte con los entrenadores normales, ni del 95 % con los líderes, el Alto Mando y los Campeones. Cuentan los debilitados. No cuentan los huevos ni el PC.
+- **Variación.** Cada Pokémon se separa como máximo dos niveles del sorteo de su entrenador, sin salirse del intervalo completo. Puede pasar de un tramo al de al lado.
 - **Pokémon estrella.** Es el de mayor nivel en el equipo original, y el último si hay empate. En todos los líderes, Alto Mando y Campeones coincide con el último del equipo.
-- **Redondeo.** El límite inferior se redondea hacia arriba y el superior hacia abajo. El nivel máximo es 100.
+- **Redondeo.** El límite inferior se redondea hacia arriba y el superior hacia abajo. El nivel máximo es 100. Por debajo del nivel 20 varios tramos dan el mismo nivel.
 
-| Equipo del jugador | Referencia | Entrenador normal | Líder | Estrella |
-|---|---|---|---|---|
-| 5 | 5 | 5 | 5 | 6 |
-| 20, 20, 20 | 20 | 17–23 | 19–21 | 22–24 |
-| 80, 78, 76, 60, 55, 50 | 78 | 67–89 | 75–81 | 86–93 |
-| 80 y cinco de nivel 5 | 68 | 58–78 | 65–71 | 75–81 |
-| 100, 100, 100 | 100 | 85–100 | 95–100 | 100 |
+| Equipo del jugador | Referencia normal | Entrenador normal | Referencia de líder | Líder | Estrella |
+|---|---|---|---|---|---|
+| 5 | 5 | 5 | 5 | 5 | 6 |
+| 20, 20, 20 | 20 | 17–22 | 20 | 19–21 | 21–22 |
+| 76, 68, 56 | 72 | 62–79 | 73 | 70–76 | 77–80 |
+| 80, 78, 76, 60, 55, 50 | 79 | 68–86 | 79 | 76–82 | 83–86 |
+| 80 y cinco de nivel 5 | 68 | 58–74 | 76 | 73–79 | 80–83 |
+| 100, 100, 100 | 100 | 85–100 | 100 | 95–100 | 100 |
 
 ## A quién se aplica
 
@@ -38,7 +46,7 @@ Franer aprobó esta regla el 22 de diciembre de 2026. Sustituye al sorteo por Po
 
 ## Datos técnicos
 
-- Los intervalos y el resto de los valores están al principio de `src/trainer_scaling.c`.
+- Los intervalos, los tramos y el resto de los valores están al principio de `src/trainer_scaling.c`.
 - `IsBossTrainer()` reconoce a los líderes por su clase de entrenador. Descarta las instalaciones, que usan otra numeración.
 - El nivel se fija al empezar el combate y no cambia mientras dura. No se guarda nada nuevo.
 
@@ -46,34 +54,37 @@ Franer aprobó esta regla el 22 de diciembre de 2026. Sustituye al sorteo por Po
 
 | Comprobación | Resultado |
 |---|---|
-| `test/battle/trainer_scaling.c` | 8/8. Cubre los tres intervalos en los niveles 1 a 100, la referencia, el sorteo común y la elección de la estrella |
-| `make check TESTS="Trainer"` | 56/56 |
+| `test/battle/trainer_scaling.c` | 9/9. Cubre los intervalos y los tramos en los niveles 1 a 100, las dos referencias, el sorteo común, la frecuencia de cada tramo y la elección de la estrella |
+| `make check TESTS="Trainer"` | 57/57 |
 | `AdventuraTrainerScaling.lua`, en las dos ROM | 87/87 en cada una. Combates reales contra una ruta, un rival, dos entrenadores a la vez, líderes, Alto Mando, Campeón, una revancha, la Simulación de Líderes, la Copa de Hoenn, Battle Net y la Torre Batalla |
 | `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `LeaderRematchRegions.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
 | `Companions.lua` | 516/516 en la inglesa y 514/514 en la española |
-| 72 recorridos obligatorios con combates, en la ROM inglesa | PASS, antes de unir el cambio con el ritmo de la experiencia. Después se repitieron siete |
-| `test/validate-host.py` | 44/44, también antes de esa unión |
+| `DoubleBattleStress.lua`, en las dos ROM | 331/331 |
+| `LittleCupRules.lua`, en la ROM inglesa | 87/87 |
+| 72 recorridos obligatorios con combates, en la ROM inglesa | PASS con la regla anterior. No se han repetido todos con la nueva |
+| `test/validate-host.py` | 44/44 |
 
 `TrainerDoubleBallRefund.lua` se adapta porque el rival puede usar Mofa e impedir Salpicadura. No era un fallo del juego.
 
-`DoubleBattleStress.lua` pasaba 331/331 con esta regla. Con el ritmo de la experiencia pasa 327/331: cuatro comprobaciones de combates salvajes esperan que un Pokémon suba de nivel con la experiencia antigua. Queda pendiente de adaptar.
+## Experiencia
+
+Una simulación propia, con equipos parejos del nivel 10 al 80, da como mucho un 3 % menos de experiencia por entrenador normal que con el intervalo del 85–115 %. Con un equipo desigual da más, porque la media de dos sube el nivel de los rivales: un 16 % más con 76, 68 y 56.
 
 ## Sin comprobar
 
 - Una campaña completa jugada con la regla nueva. La dificultad que se percibe necesita la opinión de una persona.
-
-El [ritmo de la experiencia](EXPERIENCIA.md) ya está calculado con esta regla.
+- El [ritmo de la experiencia](EXPERIENCIA.md) se calculó con la media de tres y los intervalos anteriores: 85–115 % para los normales y 110–120 % para la estrella.
 
 ## Tamaños y hashes
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `5fa1be1b4d43fb15a628a06257b371ab0da8215f1a7308ed375252d43d316972` |
-| ROM española | `a18d0ff69ae04b38024ea0e932ce9aa31ac0fc75d4a37c6091038754efc7adbb` |
+| ROM inglesa | `f2b095711535a1b6f5e39e7397bc4a0816096ab8b16803926e9d053312be02dd` |
+| ROM española | `84a486e34d15be217652adfc69548ff065df61b1341e474fea741341b6366c36` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.095.832 B | 23.208.356 B |
+| ROM | 23.102.904 B | 23.215.800 B |
 | EWRAM | 239.564 B | 239.564 B |
 | IWRAM | 28.220 B | 28.220 B |
 
