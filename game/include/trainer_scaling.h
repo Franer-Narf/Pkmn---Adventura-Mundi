@@ -11,7 +11,7 @@ struct TrainerLevelRange
     u8 upper;
 };
 
-u32 GetTrainerLevelReference(void);
+u32 GetTrainerLevelReference(bool32 isBoss);
 u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range);
 bool32 IsBossTrainerClass(enum TrainerClassID trainerClass);
 bool32 IsBossTrainer(u16 trainerId);

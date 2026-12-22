@@ -652,10 +652,13 @@ static void CB2_InitBattleInternal(void)
      && !IsBattleNetSimBattle()
      && (!(gBattleTypeFlags & BATTLE_TYPE_FRONTIER) || gSaveBlock2Ptr->frontier.lvlMode == FRONTIER_LVL_OPEN))
     {
-        u32 reference = GetTrainerLevelReference();
-        ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_A], reference, IsBossTrainer(TRAINER_BATTLE_PARAM.opponentA));
+        bool32 isBoss = IsBossTrainer(TRAINER_BATTLE_PARAM.opponentA);
+        ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_A], GetTrainerLevelReference(isBoss), isBoss);
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && !BATTLE_TWO_VS_ONE_OPPONENT)
-            ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_B], reference, IsBossTrainer(TRAINER_BATTLE_PARAM.opponentB));
+        {
+            isBoss = IsBossTrainer(TRAINER_BATTLE_PARAM.opponentB);
+            ScaleTrainerParty(gParties[B_TRAINER_OPPONENT_B], GetTrainerLevelReference(isBoss), isBoss);
+        }
     }
 
     gMain.inBattle = TRUE;
