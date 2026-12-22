@@ -1,15 +1,15 @@
 -- Badge speeches must state this build's badge rules.
 --
 -- B_BADGE_BOOST is GEN_LATEST, so no badge raises a stat, and GetAttackerObedienceForAction
--- (src/battle_util.c) raises the obedience cap by 10 with every badge of the active region. The
+-- (src/battle_util.c) raises the obedience cap by 10 with every badge of Hoenn and no other. The
 -- FRLG, Emerald and HnS speeches kept their own games' rules: Brock, Surge, Koga, Blaine, Falkner,
 -- Whitney, Jasmine, Pryce, Roxanne, Wattson, Norman and Tate & Liza promised a stat boost, the
 -- Cerulean badge describer promised four, and Chuck quoted GSC's level 70 for the 5th badge, which
 -- grants 60 here.
 --
 -- Two real-input drives cover the class (ValidateConfigRules.py covers every line):
---   1. the Cerulean badge describer (Kanto): the BOULDER, THUNDER, SOUL and VOLCANO rows must quote
---      the obedience level the badge grants (20, 40, 60, 80) and claim no stat;
+--   1. the Cerulean badge describer (Kanto): the BOULDER, THUNDER, SOUL and VOLCANO rows must
+--      name their field move, promise no obedience and claim no stat;
 --   2. Roxanne (Hoenn): talk, battle (the win is forced once it starts), and her STONE BADGE speech
 --      must quote level 20 and no ATTACK boost.
 -- Oracle: the field message, read from gStringVar4 where the game expands it.
@@ -134,12 +134,12 @@ F.run(function()
   F.check("warp to the Cerulean badge describer", F.warpTo(0, 4, 1, 0, 0, 0, 0, 0, 1, CERULEAN_HOUSE_G, CERULEAN_HOUSE_M, "cerulean"))
   instantText()
   F.check("walk up to the describer", F.route({ { 3, 6 }, { 6, 6 } }, "describer"), where())
-  for _, b in ipairs({ { 0, "BOULDER", 20, "FLASH" }, { 2, "THUNDER", 40, "FLY" }, { 4, "SOUL", 60, "SURF" },
-                       { 6, "VOLCANO", 80, "WATERFALL" } }) do
-    local row, name, level, move = b[1], b[2], b[3], b[4]
+  for _, b in ipairs({ { 0, "BOULDER", "FLASH" }, { 2, "THUNDER", "FLY" }, { 4, "SOUL", "SURF" },
+                       { 6, "VOLCANO", "WATERFALL" } }) do
+    local row, name, move = b[1], b[2], b[3]
     local t = describe(row, "describe_" .. name:lower())
     F.check(name .. ": the description of this badge was read", t:find(move .. " outside of battle", 1, true) ~= nil, t)
-    F.check(name .. ": quotes obedience up to level " .. level, t:find("up to Lv. " .. level .. " will obey", 1, true) ~= nil, t)
+    F.check(name .. ": promises no obedience", not t:find("obey", 1, true), t)
     F.check(name .. ": claims no stat boost", not t:find("stat", 1, true), t)
   end
 

@@ -101,9 +101,7 @@ VioletGym_Text_ReceivedZephyrBadge:
 	.string "{PLAYER} received ZEPHYRBADGE.$"
 
 VioletGym_Text_Falkner_BadgeExplain:
-	.string "ZEPHYRBADGE makes POKéMON up to\n"
-	.string "L20 obey, even traded ones.\p"
-	.string "It also enables POKéMON to use\n"
+	.string "ZEPHYRBADGE enables POKéMON to use\n"
 	.string "FLASH, if they can learn it,\l"
 	.string "anytime.\p"
 	.string "Here--take this too.$"

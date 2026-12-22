@@ -150,7 +150,7 @@ end
 local function prepare()
   for i = 0, S.Pokemon.size * 6 - 1 do F.w8(S.gParties + i, 0) end
   F.w8(S.gPartiesCount, 0)
-  -- Four badges in each active campaign allow this level-50 party to obey.
+  -- Four badges in each region; Hoenn's let this level-50 party obey.
   setRecords({}, {0x94F, 0x950, 0x951, 0x952, 0xA4B, 0xA4C, 0xA4D, 0xA4E,
                   0x63F8, 0x63F9, 0x63FA, 0x63FB})
   local attack = mode == "double" and 605 or 585 -- Dazzling Gleam hits both foes.

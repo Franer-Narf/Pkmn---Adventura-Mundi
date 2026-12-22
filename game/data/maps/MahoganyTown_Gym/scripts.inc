@@ -172,13 +172,11 @@ MahoganyTown_Gym_Text_ReceivedBadge:
     .string "{PLAYER} received GLACIERBADGE.$"
 
 MahoganyTown_Gym_Text_GlacierBadgeSpeech:
-    .string "That BADGE makes POKéMON up to L80\n"
-    .string "obey, even traded ones.\p"
-    .string "It also lets your POKéMON use\n"
-    .string "WHIRLPOOL to cross swirling water.\p"
-    .string "It also marks you as a TRAINER\n"
-    .string "whose spirit never melts.\p"
-    .string "And this… This is a gift from me!$"
+	.string "That BADGE lets your POKéMON use\n"
+	.string "WHIRLPOOL to cross swirling water.\p"
+	.string "It also marks you as a TRAINER\n"
+	.string "whose spirit never melts.\p"
+	.string "And this… This is a gift from me!$"
 
 MahoganyTown_Gym_Text_HailSpeech:
     .string "That TM contains HAIL.\p"

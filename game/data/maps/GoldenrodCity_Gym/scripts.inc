@@ -178,11 +178,9 @@ GoldenrodCity_Gym_Text_PlayerReceivedPlainBadge:
     .string "{PLAYER} received PLAINBADGE.$"
 
 GoldenrodCity_Gym_Text_WhitneyPlainBadge:
-    .string "PLAINBADGE lets your POKéMON use\n"
-    .string "STRENGTH outside of battle.\p"
-    .string "It also makes POKéMON up to L40\n"
-	.string "obey, even traded ones.\p"
-    .string "Oh, you can have this too!$"
+	.string "PLAINBADGE lets your POKéMON use\n"
+	.string "STRENGTH outside of battle.\p"
+	.string "Oh, you can have this too!$"
 
 GoldenrodCity_Gym_Text_WhitneyAttract:
     .string "It's ATTRACT! It makes full use of a\n"

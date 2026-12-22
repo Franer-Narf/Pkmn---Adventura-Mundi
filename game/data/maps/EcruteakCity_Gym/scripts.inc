@@ -148,10 +148,8 @@ Text_ReceivedFogBadge:
 	.string "{PLAYER} received the FOGBADGE.$"
 
 MortyText_FogBadgeSpeech:
-	.string "With the FOGBADGE, POKéMON up\n"
-	.string "to Level 50 will obey you.\p"
-	.string "Also, any POKéMON that knows\n"
-	.string "SURF will be able to use it\l"
+	.string "With the FOGBADGE, any POKéMON that\n"
+	.string "knows SURF will be able to use it\l"
 	.string "anytime.\p"
 	.string "I want you to have this too.$"
 
