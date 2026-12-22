@@ -3083,6 +3083,9 @@ data/maps/PrivateIsland_Chalet2F/scripts.inc::PrivateIsland_Chalet2F_Text_Rested
 data/maps/PrivateIsland_Chalet2F/scripts.inc::PrivateIsland_Chalet2F_Text_Wardrobe	It's your wardrobe.\nChange your look for free?$	Es tu armario.\n¿Cambiar de aspecto gratis?$
 data/maps/PrivateIsland_Chalet2F/scripts.inc::PrivateIsland_Chalet2F_Text_Desk	Your travel notes cover the whole\ndesk.$	Tus notas de viaje ocupan todo el\nescritorio.$
 data/maps/PrivateIsland_Chalet2F/scripts.inc::PrivateIsland_Chalet2F_Text_Dresser	Clean clothes, all neatly folded.$	Ropa limpia y bien doblada.$
+data/maps/PrivateIsland_Chalet2F/scripts.inc::PrivateIsland_Chalet2F_Text_Washbasin	Two toothbrushes and a big mirror.\nYou look great today!$	Dos cepillos de dientes y un espejo\ngrande. ¡Hoy tienes buena cara!$
+data/maps/PrivateIsland_Chalet2F/scripts.inc::PrivateIsland_Chalet2F_Text_Toilet	It's spotless, and the lid is down.$	Está impecable y con la tapa bajada.$
+data/maps/PrivateIsland_Chalet2F/scripts.inc::PrivateIsland_Chalet2F_Text_Bathtub	The water is warm. It smells of\nBERRY soap.$	El agua está caliente y huele a\njabón de bayas.$
 data/maps/PrivateIsland_Exterior/scripts.inc::PrivateIsland_Exterior_Text_Return	Return to LILYCOVE CITY?$	¿Volver a CIUDAD CALAGUA?$
 data/maps/PrivateIsland_Garden/scripts.inc::PrivateIsland_Garden_Text_WellBerry	Something is floating in the well…\nIt's a rare BERRY!$	Hay algo flotando en el pozo…\n¡Es una baya rara!$
 data/maps/PrivateIsland_Garden/scripts.inc::PrivateIsland_Garden_Text_WellEmpty	There is only clear water in the well.\nA BERRY may fall in another day.$	En el pozo solo hay agua clara.\nOtro día puede caer alguna baya.$

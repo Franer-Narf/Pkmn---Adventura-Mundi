@@ -1,3 +1,7 @@
+## Isla Privada — Baño
+
+Franer pide «un baño en la planta matrimonial». Se añade a la izquierda del dormitorio para no quitarle sitio, así que la planta alta es más ancha que la baja. [Informe](ISLA_PRIVADA.md#baño)
+
 ## Isla Privada — Casa ampliada
 
 Franer aprueba el plano de la casa («Está todo genial») y se aplica como estaba dibujado. La parcela y la montaña siguen en plano. [Informe](ISLA_PRIVADA.md#casa-ampliada)

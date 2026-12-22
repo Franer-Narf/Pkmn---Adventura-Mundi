@@ -41,18 +41,21 @@ FURNITURE = (
      GROUND_SCRIPT + "Painting": {(13, 1)}, "EventScript_BookShelf": {(9, 1), (2, 8), (15, 9)},
      "EventScript_TV": {(14, 6)}, GROUND_SCRIPT + "Table": {(4, 5), (5, 5), (4, 6), (5, 6)},
      GROUND_SCRIPT + "Sofa": {(10, 6), (10, 7)}},
-    {UPPER_SCRIPT + "Rest": {(5, 4), (6, 4), (5, 5), (6, 5)}, UPPER_SCRIPT + "StatConsole": {(10, 4)},
-     UPPER_SCRIPT + "Wardrobe": {(1, 1), (2, 1)}, "EventScript_PictureBookShelf": {(3, 1)},
-     GROUND_SCRIPT + "Painting": {(6, 1), (13, 1)}, UPPER_SCRIPT + "Desk": {(1, 7), (2, 7)},
-     UPPER_SCRIPT + "Dresser": {(5, 9), (6, 9)}, "EventScript_BookShelf": {(10, 1), (11, 1), (13, 9), (15, 9)}},
+    {UPPER_SCRIPT + "Rest": {(10, 4), (11, 4), (10, 5), (11, 5)}, UPPER_SCRIPT + "StatConsole": {(15, 4)},
+     UPPER_SCRIPT + "Wardrobe": {(6, 1), (7, 1)}, "EventScript_PictureBookShelf": {(8, 1)},
+     GROUND_SCRIPT + "Painting": {(11, 1), (18, 1)}, UPPER_SCRIPT + "Desk": {(6, 7), (7, 7)},
+     UPPER_SCRIPT + "Dresser": {(10, 9), (11, 9)}, "EventScript_BookShelf": {(15, 1), (16, 1), (18, 9), (20, 9)},
+     UPPER_SCRIPT + "Washbasin": {(1, 1), (2, 1)}, UPPER_SCRIPT + "Toilet": {(4, 2)},
+     UPPER_SCRIPT + "Bathtub": {(1, 6), (2, 6), (2, 7), (1, 8), (2, 8)}},
 )
 FREE_STANDING = (
     {(14, 6), (4, 5), (5, 5), (4, 6), (5, 6), (10, 6), (10, 7), (2, 8), (15, 9)},
-    {(5, 4), (6, 4), (5, 5), (6, 5), (1, 7), (2, 7), (5, 9), (6, 9), (13, 9), (15, 9)},
+    {(10, 4), (11, 4), (10, 5), (11, 5), (6, 7), (7, 7), (10, 9), (11, 9), (18, 9), (20, 9), (4, 2)}
+    | {(1, 6), (2, 6), (2, 7), (1, 8), (2, 8)},
 )
-ROOM_SIZE = (17, 11)
+ROOM_SIZES = ((17, 11), (22, 11))
 PC = (3, 8)
-STAIRS = {(14, 2), (15, 2)}
+STAIRS = ({(14, 2), (15, 2)}, {(19, 2), (20, 2)})
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
 SECTION = "MAPSEC_PRIVATE_ISLAND"
@@ -332,11 +335,11 @@ def check_interiors(world):
     maps = ["MAP_PRIVATE_ISLAND_CHALET1F", "MAP_PRIVATE_ISLAND_CHALET2F"]
     expected_warps = [
         [(8, 10, MAP, "0"), (14, 2, maps[1], "0"), (8, 1, GARDEN_MAP, "0"), (15, 2, maps[1], "1")],
-        [(14, 2, maps[0], "1"), (15, 2, maps[0], "3")],
+        [(19, 2, maps[0], "1"), (20, 2, maps[0], "3")],
     ]
     behavior = behaviour_values(str(ROOT))
     asset_dir = Path("data/tilesets/secondary/private_chalet")
-    # The enlarged rooms append their stairs, fireplace, kitchen floor and partition. The
+    # The enlarged rooms append their stairs, fireplace, tiled floors, partitions and bathroom. The
     # approved furniture keeps its tiles and metatiles.
     for file in ("metatiles.bin", "metatile_attributes.bin"):
         approved = snapshot(APPROVED_INTERIORS, asset_dir / file)
@@ -360,7 +363,7 @@ def check_interiors(world):
         assert actual == expected_warps[floor]
         layout = world.layouts[room["layout"]]
         width, height, blocks = world.blocks(layout)
-        assert (width, height) == ROOM_SIZE
+        assert (width, height) == ROOM_SIZES[floor]
         approved_room = json.loads(snapshot(APPROVED_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json"))
         assert dict(room, bg_events=[], warp_events=approved_room["warp_events"]) == approved_room
         # Each sign covers a whole piece of furniture.
@@ -375,7 +378,7 @@ def check_interiors(world):
         assert layout["secondary_tileset"] == "gTileset_PrivateChalet"
         land = {(i % width, i // width) for i, block in enumerate(blocks) if not block & 0xC00}
         assert all(block >> 12 == (0 if block & 0xC00 else 3) for block in blocks)
-        assert STAIRS <= land and reachable((14, 2), land) == land
+        assert STAIRS[floor] <= land and reachable(min(STAIRS[floor]), land) == land
         assert all(cell not in land for cell in signs)
         for script, cells in FURNITURE[floor].items():
             for x, y in cells:
@@ -387,7 +390,7 @@ def check_interiors(world):
                 expected = "MB_PC"
                 assert world.behaviour(layout, block + 1) == behavior[expected]
                 assert cell not in land and (PC[0], PC[1] + 1) in land
-            elif cell in STAIRS:
+            elif cell in STAIRS[floor]:
                 expected = "MB_NORTH_ARROW_WARP"
             elif floor == 0 and cell == (8, 10):
                 expected = "MB_SOUTH_ARROW_WARP"
