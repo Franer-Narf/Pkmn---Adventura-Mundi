@@ -3,6 +3,7 @@
 
   build_es.py              actualiza la copia, la compila y deja adventuramundi-es.gba junto a la inglesa
   build_es.py --no-make    solo actualiza la copia
+  build_es.py --play       ROM para jugar, sin los menús de pruebas: adventuramundi-es-play.gba
   build_es.py --identity   reescribe los textos ingleses con el mismo mecanismo, en build/identity;
                            su ROM debe ser idéntica a la inglesa
 
@@ -53,6 +54,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--identity", action="store_true")
     ap.add_argument("--no-make", action="store_true")
+    ap.add_argument("--play", action="store_true")
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count())
     opts = ap.parse_args()
     out = texts.ROOT / "build" / ("identity" if opts.identity else "es")
@@ -110,8 +112,9 @@ def main():
     print(f"{len(spanish)} textos en {len(changed)} archivos y {len(overlay)} recursos propios -> {os.path.relpath(out)}")
     if opts.no_make:
         return
-    name = "adventuramundi" if opts.identity else "adventuramundi-es"
-    subprocess.run(["make", "modern", f"-j{opts.jobs}", f"FILE_NAME={name}", f"SPANISH={int(not opts.identity)}"],
+    name = ("adventuramundi" if opts.identity else "adventuramundi-es") + ("-play" if opts.play else "")
+    subprocess.run(["make", "modern", f"-j{opts.jobs}", f"FILE_NAME={name}", f"SPANISH={int(not opts.identity)}",
+                    f"DEBUG_MENUS={int(not opts.play)}"],
                    cwd=out, check=True)
     if not opts.identity:
         shutil.copy2(out / f"{name}.gba", texts.ROOT / f"{name}.gba")

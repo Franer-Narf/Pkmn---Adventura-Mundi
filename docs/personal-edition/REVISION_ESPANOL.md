@@ -13,6 +13,7 @@ Una compilación de prueba avisa cuando una letra queda fuera de su ventana, y c
 - El botón del equipo, en todos los combates, ponía «POKMON»: su fuente no tiene la «é» minúscula. Ahora pone «POKÉMON». También faltaba la «¡» de «¡LUCHA!», y `check.py` rechaza desde ahora las letras que esa fuente no tenga.
 - «ACERCARSE» tapaba el borde de su botón en la Zona Safari. Ahora pone «AVANZAR».
 - Las 20 descripciones de los tutores de movimientos del Frente se cortaban a mitad de frase.
+- El aviso de que el banco no está disponible perdía el punto final.
 - La pregunta del Recordador de Movimientos perdía las últimas letras.
 
 ## Recorridos en español
@@ -32,3 +33,7 @@ python3 test/overworld/NativeRunner.py run test/overworld/lua/RECORRIDO.lua \
 ```
 
 Los cultivos, la cama, el PC, el banco y la consola de la casa ampliada vuelven a tener recorridos obligatorios: `PrivateGardenCrops`, `PrivateChaletServices` y `PrivateChaletStats`.
+
+## ROM para jugar
+
+La ROM de pruebas abre menús que pueden estropear una partida si se pulsan por accidente: R + START en el mapa, SELECT en combate y SELECT en la ficha de un Pokémon. `build_es.py --play` y `make modern DEBUG_MENUS=0` hacen la misma ROM sin ellos. `PlayRomNoDebugMenus.lua` pasa 10/10 en esa ROM y detecta los menús en la de pruebas.

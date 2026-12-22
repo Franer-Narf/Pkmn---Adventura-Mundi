@@ -1235,8 +1235,8 @@ src/data/items.h::gItemsInfo[ITEM_SPELL_TAG].name	Spell Tag	Hechizo
 src/data/items.h::gItemsInfo[ITEM_SPELL_TAG].description	A hold item that\nraises the power of\nGhost-type moves.	Objeto que potencia\nlos movimientos de\ntipo Fantasma.
 src/data/items.h::gItemsInfo[ITEM_DRAGON_FANG].name	Dragon Fang	Colmillo Dragón
 src/data/items.h::gItemsInfo[ITEM_DRAGON_FANG].description	A hold item that\nraises the power of\nDragon-type moves.	Objeto que potencia\nlos movimientos de\ntipo Dragón.
-src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].name	Black Glasses	Gafa Oscura
-src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].pluralName	Black Glasses	Gafas Oscuras
+src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].name	Black Glasses	Gafas de Sol
+src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].pluralName	Black Glasses	Gafas de Sol
 src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].description	A hold item that\nraises the power of\nDark-type moves.	Objeto que potencia\nlos movimientos de\ntipo Siniestro.
 src/data/items.h::gItemsInfo[ITEM_METAL_COAT].name	Metal Coat	Revestimiento Met.
 src/data/items.h::gItemsInfo[ITEM_METAL_COAT].description	A hold item that\nraises the power of\nSteel-type moves.	Objeto que potencia\nlos movimientos de\ntipo Acero.

@@ -37,6 +37,8 @@ LTO          ?= 0
 # Makes an optimized build for release, also enabling NDEBUG macro and disabling other debugging features
 # Enables LTO by default, but can be changed in the config.mk file
 RELEASE      ?= 0
+# DEBUG_MENUS=0 builds the ROM to play, without debug menus and without LTO
+DEBUG_MENUS  ?= 1
 
 ifeq (check,$(MAKECMDGOALS))
   TEST := 1
@@ -84,6 +86,9 @@ CPP := $(PREFIX)cpp
 ifeq ($(RELEASE),1)
 	FILE_NAME := $(FILE_NAME)-release
 endif
+ifeq ($(DEBUG_MENUS),0)
+	FILE_NAME := $(FILE_NAME)-play
+endif
 
 ROM_NAME := $(FILE_NAME).gba
 OBJ_DIR_NAME := $(BUILD_DIR)/$(BUILD_NAME)
@@ -112,6 +117,9 @@ ifeq ($(DEBUG),1)
 endif
 ifeq ($(RELEASE),1)
   OBJ_DIR := $(OBJ_DIR_NAME_RELEASE)
+endif
+ifeq ($(DEBUG_MENUS),0)
+  OBJ_DIR := $(OBJ_DIR)-play
 endif
 ELF := $(ROM:.gba=.elf)
 MAP := $(ROM:.gba=.map)
@@ -149,6 +157,9 @@ CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -D$(
 # Set by tools/localization/build_es.py, which builds the Spanish ROM from a translated copy of the sources.
 ifeq ($(SPANISH),1)
 	override CPPFLAGS += -DSPANISH
+endif
+ifeq ($(DEBUG_MENUS),0)
+	override CPPFLAGS += -DNO_DEBUG_MENUS
 endif
 ifeq ($(RELEASE),1)
 	override CPPFLAGS += -DRELEASE

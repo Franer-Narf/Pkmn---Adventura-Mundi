@@ -1,6 +1,6 @@
-## Experiencia al 35 % y textos españoles corregidos
+## Experiencia por tipo de combate y textos españoles corregidos
 
-Franer quiere llegar al nivel 100 al ganar la tercera Liga y elige dejar la experiencia al 35 %, contando con el Amuleto Experiencia. Sustituye al 40 % elegido antes el mismo día. [Informe](EXPERIENCIA.md)
+Franer quiere llegar al nivel 100 cerca de la tercera Liga, acabar Johto cerca del 70 con solo lo obligatorio y poder cambiar de Pokémon durante la partida. Elige el 65 % de la experiencia en líderes, Ligas, rivales y jefes, el 45 % con los demás entrenadores y el 30 % con salvajes, contando con el Amuleto Experiencia. Sustituye al 40 %, al 35 % y al 70 % y 25 % elegidos antes el mismo día. Decisión técnica: los combates con los ayudantes, Battle Net y las bases secretas cuentan como entrenadores normales, porque se repiten sin límite. [Informe](EXPERIENCIA.md)
 
 ## Encuentros con los ayudantes de los profesores
 

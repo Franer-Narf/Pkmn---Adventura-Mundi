@@ -6,9 +6,14 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraExperienc
 local priorSave = os.getenv("PW_EXP_PRIOR_SAVE") == "1"
 local playerLevel, opponentLevel = 10, 9
 local alakazam, caterpie, psychic = 65, 10, 94
-local baseExpPercent = 35 -- B_BASE_EXP_PERCENT
+local wildExpPercent = 30 -- B_WILD_EXP_PERCENT
+local trainerExpPercent = 45 -- B_TRAINER_EXP_PERCENT
+local keyExpPercent = 65 -- B_KEY_TRAINER_EXP_PERCENT
+local calvin, roxanne = 318, 265
+local yields = {[74] = 60, [261] = 56, [299] = 75} -- Geodude, Poochyena, Nosepass
 local experienceMask = (1 << 21) - 1
 local legacyFlag = 0x21
+local badgeFlags = 0x948 + 7 -- FLAG_BADGE01_GET
 local scriptBuffer = S.gStringVar4 + 960
 
 local function party(slot)
@@ -85,6 +90,61 @@ local function snapshot(address, size)
   return table.concat(bytes)
 end
 
+local function scale(levelSum) return math.floor(levelSum ^ 2.5 / 4) end
+
+-- Fights a real Trainer with every opposing Pokemon left at 1 HP.
+local function verifyTrainer(tag, trainerId, percent, lead, bench)
+  local leadBefore, benchBefore = experience(lead), experience(bench)
+  local level = F.r8(lead + S.Pokemon.level)
+  local emptyText = scriptBuffer + 60
+  local bytes = {0x5C, 0xF4, 0} -- trainerbattle_no_intro_no_reveal
+  le16(bytes, trainerId)
+  le32(bytes, 0); le32(bytes, emptyText); le32(bytes, 0)
+  for _ = 1, 24 do bytes[#bytes + 1] = 0 end
+  bytes[#bytes + 1] = 0x02
+  F.w8(emptyText, 0xFF)
+  script(bytes)
+
+  local fought, returned, leadExpected, benchExpected, foes = false, false, 0, 0, 0
+  for i = 1, 30000 do
+    if F.cb2() == (S.BattleMainCB2 & ~1) then
+      if not fought and F.r16(S.gBattleMons + S.BattlePokemon.size + S.BattlePokemon.maxHP) > 0 then
+        fought = true
+        for slot = 0, 5 do
+          local foe = S.gParties + (6 + slot) * S.Pokemon.size
+          local species = F.r32(foe) ~= 0
+            and (F.r32(growthOffset(foe)) ~ F.r32(foe) ~ F.r32(foe + 4)) & 2047 or 0
+          if species ~= 0 then
+            local foeLevel = F.r8(foe + S.Pokemon.level)
+            local base = (yields[species] or 0) * foeLevel // 5
+            local function expected(share)
+              return math.max(1, share * percent // 100) * scale(foeLevel * 2 + 10) // scale(foeLevel + level + 10) + 1
+            end
+            foes = foes + 1
+            leadExpected = leadExpected + expected(base)
+            benchExpected = benchExpected + expected(base * 3 // 4)
+          end
+        end
+      end
+      local foeHp = S.gBattleMons + S.BattlePokemon.size + S.BattlePokemon.hp
+      if fought and F.r16(foeHp) > 1 then F.w16(foeHp, 1) end
+      if fought then
+        F.w16(S.gBattleMons + S.BattlePokemon.hp, F.r16(S.gBattleMons + S.BattlePokemon.maxHP))
+        F.w32(S.gBattleMons + S.BattlePokemon.status1, 0)
+        F.w8(S.gBattleScripting + S.BattleScripting.battleStyle, 1) -- no switch question between Pokemon
+      end
+    end
+    if fought and F.ow() and F.r8(S.sGlobalScriptContextStatus) ~= 0 then returned = true; break end
+    if i % 16 == 1 then F.press("A", 2) else F.idle(1) end
+  end
+  if not F.check(tag .. ": real trainer battle won", fought and returned and F.outcome() == 1,
+    string.format("fought=%s returned=%s outcome=%d", fought, returned, F.outcome())) then return end
+  local leadDelta, benchDelta = experience(lead) - leadBefore, experience(bench) - benchBefore
+  F.check(tag .. ": participant and observer earn " .. percent .. "%",
+    foes > 0 and leadDelta == leadExpected and benchDelta == benchExpected,
+    string.format("foes=%d actual=%d/%d expected=%d/%d", foes, leadDelta, benchDelta, leadExpected, benchExpected))
+end
+
 local function verifyBattle(tag, lead, bench, multiplier, egg)
   local leadBefore, benchBefore = experience(lead), experience(bench)
   local eggBefore = egg and snapshot(egg, 80)
@@ -105,16 +165,15 @@ local function verifyBattle(tag, lead, bench, multiplier, egg)
   if not F.check(tag .. ": real wild battle won", fought and returned and F.outcome() == 1) then return end
 
   -- Shipping Caterpie yield is 39. Match the engine's integer steps, including the final +1.
-  local function scale(levelSum) return math.floor(levelSum ^ 2.5 / 4) end
   local base = 39 * opponentLevel // 5
   local function expected(share)
-    local award = math.max(1, share * multiplier * baseExpPercent // 100)
+    local award = math.max(1, share * multiplier * wildExpPercent // 100)
     return award * scale(opponentLevel * 2 + 10) // scale(opponentLevel + playerLevel + 10) + 1
   end
   local leadDelta, benchDelta = experience(lead) - leadBefore, experience(bench) - benchBefore
-  F.check(tag .. ": participant earns 35% of the complete share", leadDelta == expected(base),
+  F.check(tag .. ": participant earns 30% of the complete share", leadDelta == expected(base),
     string.format("actual=%d expected=%d", leadDelta, expected(base)))
-  F.check(tag .. ": observer earns 35% of the rounded three-quarter share", benchDelta == expected(base * 3 // 4),
+  F.check(tag .. ": observer earns 30% of the rounded three-quarter share", benchDelta == expected(base * 3 // 4),
     string.format("actual=%d expected=%d", benchDelta, expected(base * 3 // 4)))
   if egg then F.check(tag .. ": egg stays unchanged", snapshot(egg, 80) == eggBefore) end
   local boxAfter = F.r32(S.gPokemonStoragePtr) + 4
@@ -200,6 +259,20 @@ F.run(function()
     local species = (F.r32(growthOffset(evolving)) ~ F.r32(evolving) ~ F.r32(evolving + 4)) & 2047
     F.check("a benched Caterpie gains level 7 and evolves to Metapod",
       F.r8(evolving + S.Pokemon.level) == 7 and species == 11)
+
+    -- Every Hoenn Badge, so that the high-level recipients obey.
+    for flag = badgeFlags, badgeFlags + 7 do
+      local address = F.sb1() + S.SaveBlock1.flags + flag // 8
+      F.w8(address, F.r8(address) | 1 << (flag % 8))
+    end
+    -- Two high-level recipients gain no level, so the level scaling stays constant.
+    -- Surf also hits Poochyena, which is immune to Psychic.
+    for i = 0, S.Pokemon.size * 6 - 1 do F.w8(S.gParties + i, 0) end
+    F.w8(S.gPartiesCount, 0)
+    createRecipient(alakazam, 60, 57)
+    createRecipient(alakazam, 60, 57)
+    verifyTrainer("ordinary Trainer", calvin, trainerExpPercent, party(0), party(1))
+    verifyTrainer("Gym Leader", roxanne, keyExpPercent, party(0), party(1))
   else
     local changed, detail = setRateFromOptions()
     if F.check("Options sets actual Exp Rate to 2x", changed, detail) then
