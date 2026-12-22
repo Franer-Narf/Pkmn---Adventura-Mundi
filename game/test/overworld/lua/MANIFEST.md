@@ -5164,3 +5164,13 @@ bedroom clock of a new game only shows the time, and the play time does not move
 
 With 22 registered trainers it walks through 14 whole days and counts the random phone calls of each:
 never more than two, some days none. A map change does not bring a finished call back.
+
+### `Companions.lua`
+
+The professors' three young assistants, for a male and a female player: nobody before the Hoenn League;
+each of the 12 places, with the companion's own palette, the next meeting 2 to 7 days away and nobody on
+the way back; chat, gift and battle (a won one is written in, a lost one is played and heals the party);
+the arrival scenes of Pallet Town and New Bark Town; no sunset without the Twin Bracelet; the bracelet,
+the sunset in Littleroot and on the island, and 15 days of island visits for each of the three; and a
+save made before the map had its companion. It reads flags, vars, objects and items, so it runs on both
+ROMs. `PW_COMP_ONLY=<text>` picks scenarios.

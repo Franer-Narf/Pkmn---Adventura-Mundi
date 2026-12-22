@@ -555,12 +555,13 @@ def main():
         (41, 22, 4, ROUTE_MAPS[1], "1"), (45, 8, 4, ROUTE_MAPS[1], "2")]
     assert [(w["dest_map"], w["dest_warp_id"]) for w in world.maps[ROUTE_MAPS[1]]["warp_events"]] == [
         (MAP, "1"), (MAP, "2"), (MAP, "3")]
-    sailor, ferry_object, jirachi, tree = entry["object_events"]
+    sailor, ferry_object, jirachi, tree, companion = entry["object_events"]
     assert all(obj["trainer_type"] == "TRAINER_TYPE_NONE" for obj in entry["object_events"])
     assert (tree["graphics_id"], tree["x"], tree["y"]) == ("OBJ_EVENT_GFX_CUTTABLE_TREE", *CUT_TREE)
     assert [obj["graphics_id"] for obj in (sailor, ferry_object)] == ["OBJ_EVENT_GFX_SAILOR", "OBJ_EVENT_GFX_SS_TIDAL"]
     assert jirachi["graphics_id"] == "OBJ_EVENT_GFX_SPECIES(JIRACHI)"
     assert jirachi["flag"] == "FLAG_HIDE_PRIVATE_ISLAND_JIRACHI"
+    assert (companion["graphics_id"], companion["flag"]) == ("OBJ_EVENT_GFX_VAR_B", "FLAG_HIDE_COMPANION")
     dims = layout["width"], layout["height"]
     assert dims == (92, 80)
     assert (layout["primary_tileset"], layout["secondary_tileset"]) == ("gTileset_GeneralNight", "gTileset_Rustboro")
@@ -577,6 +578,12 @@ def main():
     assert location == (49, 9) and location in SUMMIT
     assert jirachi["elevation"] == blocks[location[1] * width + location[0]] >> 12
     assert reachable((45, 9), SUMMIT - {location}) == SUMMIT - {location}
+    spots = re.search(r"sIslandSpots\[\] =\n\{(.*?)\n\};", (ROOT / "src/companions.c").read_text(), re.S)[1]
+    spots = [tuple(map(int, spot)) for spot in re.findall(r"\{(\d+), (\d+), (\d+)\}", spots)]
+    assert spots[0] == (companion["x"], companion["y"], companion["elevation"]) and len(spots) == 3
+    for x, y, elevation in spots:
+        word = blocks[y * width + x]
+        assert word >> 12 == elevation and not word >> 10 & 3
     check_chalet(world, layout, blocks, land)
     check_interiors(world)
     check_cut_tree()
