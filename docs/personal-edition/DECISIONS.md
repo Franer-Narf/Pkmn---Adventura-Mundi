@@ -1,3 +1,9 @@
+## Comienzo de la partida más suave
+
+Con un equipo recién empezado, los salvajes podían salir muy por encima: con una media de 5, unos cuatro de cada diez tenían nivel 10 o más. Franer pide limitarlo «hasta que llegue la media a 12, porque al principio son fases 1 de los pokemon». Mientras la media del equipo es menor de 12, un salvaje la supera como mucho en la mitad, y siempre puede llevarle dos niveles. Con media 5 llega al 7 y con media 10 al 15. Las especies ya evolucionadas conservan su nivel mínimo. Desde 12 sigue la distribución aprobada para 4.3.
+
+En el primer combate contra el rival de Hoenn, en la Ruta 103, su Pokémon sale uno o dos niveles por debajo del más fuerte del equipo. Franer lo aprueba porque ese Pokémon siempre tiene ventaja de tipo y ganarle costaba más que cualquier combate posterior. Los demás combates contra el rival siguen la regla de los entrenadores normales. [Informe](NIVEL_ENTRENADORES.md#comienzo-de-la-partida)
+
 ## Niveles más justos de los entrenadores
 
 Franer ve que la dificultad puede ser «altamente injusta» más veces de las debidas, porque de un entrenador no se puede huir. Los entrenadores normales pasan al 85–110 % con cuatro tramos: 85–89 % en el 5 % de los casos, 90–94 % en el 15 %, 95–105 % en el 60 % y 106–110 % en el 20 %. La estrella de los líderes pasa al 105–110 % y su equipo sigue en el 95–105 %. La referencia de los líderes, el Alto Mando y los Campeones no baja del 95 % del Pokémon más fuerte, para que uno solo no pueda con todo el equipo. La referencia pasa de la media de los tres mejores al «tercer quartil» entre los dos mejores, es decir, tres cuartos del más fuerte y un cuarto del segundo, para «favorecer el crecimiento conjunto del equipo». Para los entrenadores normales, el mínimo sube del 85 al 90 % del más fuerte. Sustituye a la referencia y a los intervalos de la entrada siguiente. [Informe](NIVEL_ENTRENADORES.md)

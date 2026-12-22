@@ -372,6 +372,8 @@ Campañas completas, suite general de combate y máximos dinámicos globales pen
 
 # Estado vigente — 4.3 completada en alcance dirigido, 2026-12-06
 
+Desde el 22 de diciembre de 2026, los salvajes tienen un límite más bajo mientras la media del equipo es menor de 12. [Decisión](DECISIONS.md#comienzo-de-la-partida-más-suave)
+
 RF-21 usa la media válida del equipo y los límites por etapa permanente. La referencia ajustada recibe el 2 % y el resto se sortea entre niveles válidos con pesos 3 y 2 hasta ±20. Se conserva el nivel del encuentro al entrar en combate desde un objeto visible o una búsqueda DexNav.
 
 Build incremental código 0. ROM enlazada **23.145.408 B** (+864 B frente a 4.2), EWRAM **239.480 B**, IWRAM **28.204 B**. C **24/24** y Lua **209/209**, con **62/62** aserciones nuevas de RF-21. Pruebas sobre la partida propia anterior, guardado y Continue, EXP 100/75 y entrenadores aprobadas. Arceus permanece excluido y se conserva v16/AMND. Comandos, hashes y evidencias en `BUILD.md` y `TEST_PLAN.md`.

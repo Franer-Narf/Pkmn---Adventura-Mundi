@@ -1,3 +1,7 @@
+## Comienzo más suave
+
+Hasta que la media del equipo llega al nivel 12, los Pokémon salvajes la superan como mucho en un 50 %. Antes podían salir de nivel 15 en la primera ruta. El rival de Hoenn sale uno o dos niveles por debajo del jugador en su primer combate. [Informe](NIVEL_ENTRENADORES.md#comienzo-de-la-partida)
+
 ## Niveles más justos de los entrenadores
 
 Los entrenadores normales van del 85 al 110 % del nivel de referencia, y la mayoría queda cerca del jugador. El nivel de referencia sale de los dos Pokémon más fuertes y queda cerca del primero. El Pokémon estrella de los líderes baja al 105–110 %. Un solo Pokémon muy fuerte ya no hace que los rivales salgan con niveles bajos. [Informe](NIVEL_ENTRENADORES.md)

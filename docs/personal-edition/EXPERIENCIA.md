@@ -21,20 +21,20 @@ Los valores son `B_KEY_TRAINER_EXP_PERCENT`, `B_TRAINER_EXP_PERCENT` y `B_WILD_E
 
 ## Nivel esperado al ganar cada Liga
 
-Media en el orden Hoenn, Kanto y Johto. Con 9 y 12 Pokémon, los nuevos se atrapan durante los dos primeros tercios de la partida, se van turnando y la media cuenta a todos. El Amuleto Experiencia multiplica por 1,5 y se recoge gratis en Tránsito Mundial con las ocho medallas de Hoenn. Los entrenadores siguen la regla de nivel que Franer aprobó el 22 de diciembre de 2026: la media de los tres más fuertes, con un mínimo del 85 % del mayor. La tabla usa esa regla, con intervalos del 85–115 % y del 110–120 % para la estrella. Esa noche la referencia pasó a tres cuartos del más fuerte y un cuarto del segundo, con un mínimo del 90 %, y los intervalos bajaron al 85–110 % y al 105–110 %. Falta repetirla con la regla nueva.
+Media en el orden Hoenn, Kanto y Johto. Con 9 y 12 Pokémon, los nuevos se atrapan durante los dos primeros tercios de la partida, se van turnando y la media cuenta a todos. El Amuleto Experiencia multiplica por 1,5 y se recoge gratis en Tránsito Mundial con las ocho medallas de Hoenn. Los entrenadores siguen la [regla de nivel definitiva](NIVEL_ENTRENADORES.md): tres cuartos del más fuerte y uno del segundo. La tabla se ha repetido con ella y ninguna casilla cambia más de un nivel respecto a la regla anterior.
 
 | Pokémon usados | Amuleto | Solo lo obligatorio | Combatiendo poco | Normal | Combatiendo todo |
 |---|---|---|---|---|---|
-| 6 | Sí | **36, 57, 72** | 56, 88, 100 | 67, 100, 100 | 78, 100, 100 |
-| 9 | Sí | 32, 50, 63 | 51, 76, 91 | **61, 90, 100** | |
-| 12 | Sí | 30, 46, 57 | 47, 69, 81 | **56, 81, 96** | |
-| 6 | No | 33, 49, 62 | 54, 77, 92 | 65, 92, 100 | 76, 100, 100 |
-| 9 | No | 30, 43, 53 | 49, 68, 80 | 59, 80, 94 | 69, 91, 100 |
-| 12 | No | 28, 40, 48 | 46, 61, 71 | 55, 72, 84 | 65, 82, 96 |
+| 6 | Sí | **36, 57, 72** | 56, 88, 100 | 67, 100, 100 | 77, 100, 100 |
+| 9 | Sí | 33, 50, 63 | 51, 76, 91 | **61, 90, 100** | |
+| 12 | Sí | 30, 46, 57 | 48, 69, 82 | **57, 81, 96** | |
+| 6 | No | 34, 49, 61 | 54, 78, 92 | 65, 93, 100 | 76, 100, 100 |
+| 9 | No | 30, 44, 53 | 49, 68, 79 | 59, 80, 95 | 69, 91, 100 |
+| 12 | No | 28, 40, 48 | 46, 62, 71 | 55, 73, 85 | 64, 82, 96 |
 
 En un juego normal, un equipo fijo de seis llega al 100 al final de Kanto, y uno de nueve cuando lleva unas tres cuartas partes de los entrenadores de Johto.
 
-Subir a un Pokémon del 50 al 95 con el equipo al 100 pide unas 195 revanchas contra entrenadores normales o unas 40 contra líderes.
+Subir a un Pokémon del 50 al 95 con el equipo al 100 pide unas 190 revanchas contra entrenadores normales o unas 40 contra líderes.
 
 Son una simulación con las fórmulas, las especies y los 1.147 entrenadores que se cuentan antes de cada Liga, no una partida jugada.
 

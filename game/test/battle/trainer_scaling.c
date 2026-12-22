@@ -5,6 +5,7 @@
 #include "random.h"
 #include "test/test.h"
 #include "trainer_scaling.h"
+#include "constants/opponents.h"
 
 static void CreateTeam(struct Pokemon *party, u32 count)
 {
@@ -235,4 +236,42 @@ TEST("Trainer scaling can lower an evolved Pokemon while keeping its species, it
     EXPECT_EQ(party[0].hp, party[0].maxHP);
     EXPECT_LT(party[0].maxHP, 40);
     EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPECIES), SPECIES_NONE);
+}
+
+TEST("Trainer scaling keeps the first rival one or two levels below the strongest party member")
+{
+    static const u16 rivals[] = {
+        TRAINER_BRENDAN_ROUTE_103_MUDKIP, TRAINER_BRENDAN_ROUTE_103_TREECKO, TRAINER_BRENDAN_ROUTE_103_TORCHIC,
+        TRAINER_MAY_ROUTE_103_MUDKIP, TRAINER_MAY_ROUTE_103_TREECKO, TRAINER_MAY_ROUTE_103_TORCHIC,
+    };
+    struct Pokemon *player = gParties[B_TRAINER_PLAYER];
+    struct Pokemon *rival = gParties[B_TRAINER_OPPONENT_A];
+    u32 seen = 0;
+
+    SeedRng(0x103);
+    ZeroPartyMons(player);
+    CreateMon(&player[0], SPECIES_PICHU, 1, 0, OTID_STRUCT_PRESET(0));
+    CreateMon(&player[1], SPECIES_TORCHIC, 5, 0, OTID_STRUCT_PRESET(0));
+    for (u32 i = 0; i < ARRAY_COUNT(rivals); i++)
+    {
+        EXPECT(IsFirstRivalBattle(rivals[i]));
+        for (u32 sample = 0; sample < 32; sample++)
+        {
+            CreateTeam(rival, 1);
+            ScaleOpponentParty(rival, rivals[i]);
+            EXPECT_GE(rival[0].level, 3);
+            EXPECT_LE(rival[0].level, 4);
+            seen |= 1 << rival[0].level;
+        }
+    }
+    EXPECT_EQ(seen, (1 << 3) | (1 << 4));
+    EXPECT(!IsFirstRivalBattle(TRAINER_BRENDAN_ROUTE_110_MUDKIP));
+
+    ZeroPartyMons(player);
+    CreateMon(&player[0], SPECIES_TORCHIC, 1, 0, OTID_STRUCT_PRESET(0));
+    CreateTeam(rival, 1);
+    ScaleOpponentParty(rival, TRAINER_MAY_ROUTE_103_MUDKIP);
+    EXPECT_EQ(rival[0].level, 1);
+    ZeroPartyMons(player);
+    ZeroPartyMons(rival);
 }

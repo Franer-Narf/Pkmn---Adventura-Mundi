@@ -45,6 +45,21 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 - **Battle Net y Frente Batalla:** las salas abiertas usan la regla de los entrenadores normales.
 - **Sin cambios:** los Pokémon salvajes y los formatos de nivel fijo, como nivel 50 y Little Cup.
 
+## Comienzo de la partida
+
+En el primer combate contra el rival de Hoenn, en la Ruta 103, su Pokémon sale uno o dos niveles por debajo del más fuerte del jugador. Ese Pokémon siempre tiene ventaja de tipo sobre el inicial. `IsFirstRivalBattle()` reconoce los seis equipos de ese combate.
+
+Mientras la media del equipo es menor de 12, los salvajes la superan como mucho en un 50 %, o en dos niveles si es más. El límite está en `src/wild_scaling.c`.
+
+Una partida automática de Hoenn, con el Pokémon del huevo y el inicial, mide los dos cambios:
+
+| | Antes | Después |
+|---|---|---|
+| Derrotas contra salvajes hasta llegar a la media 9 | 11 de 32 combates | 4 de 37 combates |
+| Primer combate contra el rival | Con Torchic, cuatro derrotas y victoria a la quinta | Victoria a la primera con cada inicial |
+
+Es una partida por caso, y el programa juega peor que una persona. La columna «Antes» usa ya la regla de nivel definitiva.
+
 ## Datos técnicos
 
 - Los intervalos, los tramos y el resto de los valores están al principio de `src/trainer_scaling.c`.
@@ -55,8 +70,8 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 
 | Comprobación | Resultado |
 |---|---|
-| `test/battle/trainer_scaling.c` | 9/9. Cubre los intervalos y los tramos en los niveles 1 a 100, las dos referencias, el sorteo común, la frecuencia de cada tramo y la elección de la estrella |
-| `make check TESTS="Trainer"` | 57/57 |
+| `test/battle/trainer_scaling.c` | 10/10. Cubre los intervalos y los tramos en los niveles 1 a 100, las dos referencias, el sorteo común, la frecuencia de cada tramo y la elección de la estrella |
+| `make check TESTS="Trainer"` | 58/58 |
 | `AdventuraTrainerScaling.lua`, en las dos ROM | 87/87 en cada una. Combates reales contra una ruta, un rival, dos entrenadores a la vez, líderes, Alto Mando, Campeón, una revancha, la Simulación de Líderes, la Copa de Hoenn, Battle Net y la Torre Batalla |
 | `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `LeaderRematchRegions.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
 | `Companions.lua` | 516/516 en la inglesa y 514/514 en la española |
@@ -74,18 +89,17 @@ Una simulación propia, con equipos parejos del nivel 10 al 80, da como mucho un
 ## Sin comprobar
 
 - Una campaña completa jugada con la regla nueva. La dificultad que se percibe necesita la opinión de una persona.
-- El [ritmo de la experiencia](EXPERIENCIA.md) se calculó con la media de los tres mejores y los intervalos anteriores: 85–115 % para los normales y 110–120 % para la estrella.
 
 ## Tamaños y hashes
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `3d1fb9ecbc06af2599d9b134532b1c7cfbd00d581a27517b34b009966433c523` |
-| ROM española | `3cfee3ea861479ca7f987c6f66ef08936419b56fd5fcb3da2e39a4c2e92aeac1` |
+| ROM inglesa | `b1929a13b8607636f267c72fab7b2aedc7ebb4ec52d9c3c718e5414e3434115d` |
+| ROM española | `99adbd99652ccec5865e1314918b781b7581f5c47e24e2f3936d5a4f0ca8bd52` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.102.904 B | 23.215.800 B |
+| ROM | 23.103.176 B | 23.216.072 B |
 | EWRAM | 239.564 B | 239.564 B |
 | IWRAM | 28.220 B | 28.220 B |
 

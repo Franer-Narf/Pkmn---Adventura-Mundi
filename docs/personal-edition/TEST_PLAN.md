@@ -1,3 +1,7 @@
+## Comienzo de la partida más suave
+
+`test/battle/wild_scaling.c` comprueba el límite de los salvajes con todas las referencias menores de 12. Pasa 4/4. `test/battle/trainer_scaling.c` tiene una prueba más, la del primer combate contra el rival, y `make check TESTS="Trainer"` pasa 58/58. La lista de recorridos no cambia.
+
 ## Repaso de pantallas en español
 
 `widths.py` comprueba también que las listas de premios no pisen el rótulo de las fichas. `PlayerAppearance.lua` usa la posición nueva del armario. La ROM española pasa 393 de los 414 recorridos obligatorios, y el informe explica los otros 21.
