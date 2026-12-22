@@ -1,17 +1,25 @@
 #ifndef GUARD_CONFIG_DEBUG_H
 #define GUARD_CONFIG_DEBUG_H
 
+// `make modern DEBUG_MENUS=0` builds the ROM to play. It only leaves out the debug menus opened
+// with R + START in the overworld, SELECT in battle and SELECT in the summary screen.
+#ifdef NO_DEBUG_MENUS
+#define DEBUG_MENUS_ENABLED FALSE
+#else
+#define DEBUG_MENUS_ENABLED DISABLED_ON_RELEASE
+#endif
+
 // Overworld Debug
-#define DEBUG_OVERWORLD_MENU            DISABLED_ON_RELEASE // On in dev/playtest builds (hold R + START in the overworld), off under `make RELEASE=1` so a shipped ROM can't corrupt saves via the debug menu.
+#define DEBUG_OVERWORLD_MENU            DEBUG_MENUS_ENABLED // On in dev/playtest builds (hold R + START in the overworld), off under `make RELEASE=1` and `DEBUG_MENUS=0` so a shipped ROM can't corrupt saves via the debug menu.
 #define DEBUG_OVERWORLD_HELD_KEYS       (R_BUTTON)          // The keys required to be held to open the debug menu.
 #define DEBUG_OVERWORLD_TRIGGER_EVENT   pressedStartButton  // The event that opens the menu when holding the key(s) defined in DEBUG_OVERWORLD_HELD_KEYS.
 #define DEBUG_OVERWORLD_IN_MENU         FALSE               // Replaces the overworld debug menu button combination with a start menu entry (above Pokédex).
 
 // Battle Debug Menu
-#define DEBUG_BATTLE_MENU               DISABLED_ON_RELEASE // If set to TRUE, enables a debug menu to use in battles by pressing the Select button.
+#define DEBUG_BATTLE_MENU               DEBUG_MENUS_ENABLED // If set to TRUE, enables a debug menu to use in battles by pressing the Select button.
 #define DEBUG_AI_DELAY_TIMER            FALSE // If set to TRUE, displays the number of frames it takes for the AI to choose a move. Replaces the "What will PKMN do" text. Useful for devs or anyone who modifies the AI code and wants to see if it doesn't take too long to run.
 
 // Pokémon Debug
-#define DEBUG_POKEMON_SPRITE_VISUALIZER DISABLED_ON_RELEASE // Enables a debug menu for Pokémon sprites and icons, accessed by pressing Select in the summary screen.
+#define DEBUG_POKEMON_SPRITE_VISUALIZER DEBUG_MENUS_ENABLED // Enables a debug menu for Pokémon sprites and icons, accessed by pressing Select in the summary screen.
 
 #endif // GUARD_CONFIG_DEBUG_H

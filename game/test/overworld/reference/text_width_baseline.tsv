@@ -70,26 +70,6 @@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice2Mon1	I got advi
 BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice2Mon1	one {STR_VAR_3} with {STR_VAR_2} and	upstream-unresolved
 BattleFrontier_BattleTowerMultiPartnerRoom_Text_YoungsterMon1	One {STR_VAR_2} with {STR_VAR_1} and	upstream-unresolved
 BattleFrontier_Lounge6_Text_WouldYouLikeToTrade	Would you like to trade me a {STR_VAR_1}	upstream-cut
-BattleFrontier_Lounge7_Text_BodySlamDesc	paralysis.	upstream-cut
-BattleFrontier_Lounge7_Text_CounterDesc	double the power.	upstream-cut
-BattleFrontier_Lounge7_Text_DefenseCurlDesc	and raise DEFENSE.	upstream-cut
-BattleFrontier_Lounge7_Text_DreamEaterDesc	on a sleeping foe.	upstream-cut
-BattleFrontier_Lounge7_Text_EndureDesc	leaving 1HP.	upstream-cut
-BattleFrontier_Lounge7_Text_FirePunchDesc	the foe.	upstream-cut
-BattleFrontier_Lounge7_Text_IcePunchDesc	freeze the foe.	upstream-cut
-BattleFrontier_Lounge7_Text_IcyWindDesc	foe's SPEED.	upstream-cut
-BattleFrontier_Lounge7_Text_MegaKickDesc	intense force.	upstream-cut
-BattleFrontier_Lounge7_Text_MegaPunchDesc	incredible power.	upstream-cut
-BattleFrontier_Lounge7_Text_MudSlapDesc	duce its accuracy.	upstream-cut
-BattleFrontier_Lounge7_Text_PsychUpDesc	gives to the user.	upstream-cut
-BattleFrontier_Lounge7_Text_RockSlideDesc	cause flinching.	upstream-cut
-BattleFrontier_Lounge7_Text_SeismicTossDesc	user's level.	upstream-cut
-BattleFrontier_Lounge7_Text_SnoreDesc	only while asleep.	upstream-cut
-BattleFrontier_Lounge7_Text_SoftboiledDesc	maximum HP.	upstream-cut
-BattleFrontier_Lounge7_Text_SwiftDesc	that never miss.	upstream-cut
-BattleFrontier_Lounge7_Text_SwordsDanceDesc	raises ATTACK.	upstream-cut
-BattleFrontier_Lounge7_Text_ThunderPunchDesc	paralyze the foe.	upstream-cut
-BattleFrontier_Lounge7_Text_ThunderWaveDesc	paralyzes the foe.	upstream-cut
 BattleFrontier_Text_ObtainedXBattlePoints	{PLAYER} obtained {STR_VAR_1} Battle Point(s).	upstream-cut
 BerryBlender_Text_Player1And2Arrived	{STR_VAR_1} and {STR_VAR_2} arrived.	upstream-unresolved
 BerryTree_Text_BerryGrowthStage3	The {STR_VAR_1}'s seedling is growing well!	upstream-cut

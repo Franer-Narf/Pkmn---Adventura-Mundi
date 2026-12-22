@@ -11161,6 +11161,68 @@ u8 GetFirstFaintedPartyIndex(enum BattlerId battler)
     return PARTY_SIZE;
 }
 
+static bool32 IsKeyTrainer(u16 trainerId)
+{
+    switch (trainerId)
+    {
+    // Friendly battles that can be repeated for the whole game, although they use the Rival class.
+    case TRAINER_COMPANION_MAY_TREECKO ... TRAINER_COMPANION_ETHAN:
+        return FALSE;
+    // Johto bosses that share their class with grunts or other Trainers.
+    case TRAINER_PROTON_1:
+    case TRAINER_PROTON_2:
+    case TRAINER_PETREL_1:
+    case TRAINER_PETREL_2:
+    case TRAINER_ARIANA_1:
+    case TRAINER_ARIANA_2:
+    case TRAINER_ARCHER:
+    case TRAINER_RED_2:
+        return TRUE;
+    }
+
+    switch (GetTrainerClassFromId(trainerId))
+    {
+    case TRAINER_CLASS_LEADER:
+    case TRAINER_CLASS_LEADER_FRLG:
+    case TRAINER_CLASS_LEADER_JOHTO:
+    case TRAINER_CLASS_ELITE_FOUR:
+    case TRAINER_CLASS_ELITE_FOUR_FRLG:
+    case TRAINER_CLASS_ELITE_FOUR_JOHTO:
+    case TRAINER_CLASS_CHAMPION:
+    case TRAINER_CLASS_CHAMPION_FRLG:
+    case TRAINER_CLASS_CHAMPION_JOHTO:
+    case TRAINER_CLASS_RIVAL:
+    case TRAINER_CLASS_RIVAL_EARLY_FRLG:
+    case TRAINER_CLASS_RIVAL_LATE_FRLG:
+    case TRAINER_CLASS_RIVAL_JOHTO:
+    case TRAINER_CLASS_AQUA_ADMIN:
+    case TRAINER_CLASS_AQUA_LEADER:
+    case TRAINER_CLASS_MAGMA_ADMIN:
+    case TRAINER_CLASS_MAGMA_LEADER:
+    case TRAINER_CLASS_BOSS_FRLG:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+u32 GetBaseExpPercent(enum BattlerId faintedBattler)
+{
+    u16 trainerId = TRAINER_BATTLE_PARAM.opponentA;
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return B_WILD_EXP_PERCENT;
+
+    // Facility opponents (Battle Net) and Secret Bases use ids that are not in the Trainer list.
+    if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_SECRET_BASE))
+        return B_TRAINER_EXP_PERCENT;
+
+    if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && GetBattlerTrainer(faintedBattler) == B_TRAINER_OPPONENT_B)
+        trainerId = TRAINER_BATTLE_PARAM.opponentB;
+
+    return IsKeyTrainer(trainerId) ? B_KEY_TRAINER_EXP_PERCENT : B_TRAINER_EXP_PERCENT;
+}
+
 void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler)
 {
     enum HoldEffect holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][expGetterMonId]);
@@ -11188,7 +11250,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         *expAmount *= 2;
         break;
     }
-    *expAmount = max(1, (*expAmount * B_BASE_EXP_PERCENT) / 100);
+    *expAmount = max(1, (*expAmount * (s32)GetBaseExpPercent(faintedBattler)) / 100);
 
     if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
     {

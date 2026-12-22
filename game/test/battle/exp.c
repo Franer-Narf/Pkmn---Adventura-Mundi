@@ -1,6 +1,9 @@
 #include "global.h"
+#include "battle_script_commands.h"
+#include "battle_setup.h"
 #include "event_data.h"
 #include "test/battle.h"
+#include "constants/opponents.h"
 
 WILD_BATTLE_TEST("Pokemon gain experience after catching a Pokemon (Gen6+)")
 {
@@ -121,10 +124,16 @@ WILD_BATTLE_TEST("Large exp gains are supported", s32 exp) // #1455
     }
 }
 
-// EXP received at Exp Rate 1x.
+// EXP received at Exp Rate 1x from wild Pokemon.
 static u32 AwardedExp(u32 exp)
 {
-    return max(1, exp * B_BASE_EXP_PERCENT / 100);
+    return max(1, exp * B_WILD_EXP_PERCENT / 100);
+}
+
+// EXP received at Exp Rate 1x from the test Trainers LEAF and RED, both of the Rival class.
+static u32 AwardedRivalExp(u32 exp)
+{
+    return max(1, exp * B_KEY_TRAINER_EXP_PERCENT / 100);
 }
 
 WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied species in Gen 3 and 4")
@@ -215,9 +224,9 @@ AI_SINGLE_BATTLE_TEST("Party EXP keeps both participants after a trainer battle 
     } THEN {
         const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
         const u32 startExp = WobbuffetExpAtLevel(20);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedExp(baseExp));
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + AwardedExp(baseExp));
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + AwardedExp(baseExp * 3 / 4));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedRivalExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + AwardedRivalExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + AwardedRivalExp(baseExp * 3 / 4));
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), startExp);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_EXP), WobbuffetExpAtLevel(MAX_LEVEL));
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_HP_EV), gSpeciesInfo[SPECIES_CATERPIE].evYield_HP);
@@ -309,8 +318,8 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches a move only on the fi
     u32 startLevel = 0;
     u32 foeLevel = 0;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 22; } // 13→15
-    PARAMETRIZE { startLevel = 12; foeLevel = 26; } // 12→15
+    PARAMETRIZE { startLevel = 13; foeLevel = 24; } // 13→15
+    PARAMETRIZE { startLevel = 12; foeLevel = 28; } // 12→15
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -339,9 +348,9 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches both moves learned at
     u32 expectedLevel = 0;
     enum Item item = ITEM_NONE;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 16; expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
-    PARAMETRIZE { startLevel = 12; foeLevel = 18; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
-    PARAMETRIZE { startLevel = 14; foeLevel = 18; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
+    PARAMETRIZE { startLevel = 13; foeLevel = 18; expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
+    PARAMETRIZE { startLevel = 12; foeLevel = 20; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
+    PARAMETRIZE { startLevel = 14; foeLevel = 20; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -381,9 +390,9 @@ AI_DOUBLE_BATTLE_TEST("Party EXP gives both active Pokemon full experience in a 
     } THEN {
         const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
         const u32 startExp = WobbuffetExpAtLevel(20);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedExp(baseExp));
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + AwardedExp(baseExp));
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + AwardedExp(baseExp * 3 / 4));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedRivalExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + AwardedRivalExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + AwardedRivalExp(baseExp * 3 / 4));
     }
 }
 
@@ -405,8 +414,8 @@ AI_TWO_VS_ONE_BATTLE_TEST("Partner Pokemon do not gain experience")
 AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle against two opponents")
 {
     u32 expectedXp = 1; // level 1 xp
-    expectedXp += AwardedExp(gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7); // level (100) * scaling multipler (1 / 7)
-    expectedXp += AwardedExp(gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7);
+    expectedXp += AwardedRivalExp(gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7); // level (100) * scaling multipler (1 / 7)
+    expectedXp += AwardedRivalExp(gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7);
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
@@ -421,4 +430,79 @@ AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle aga
     } THEN {
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), expectedXp);
     }
+}
+
+// Trainers of trainer_control.party
+#define TRAINER_RIVAL_CLASS_TEST    2
+#define TRAINER_ORDINARY_CLASS_TEST 3
+
+AI_SINGLE_BATTLE_TEST("Rivals give more experience than ordinary Trainers")
+{
+    u32 trainerId = 0;
+    u32 percent = 0;
+
+    PARAMETRIZE { trainerId = TRAINER_RIVAL_CLASS_TEST;    percent = B_KEY_TRAINER_EXP_PERCENT; }
+    PARAMETRIZE { trainerId = TRAINER_ORDINARY_CLASS_TEST; percent = B_TRAINER_EXP_PERCENT; }
+
+    GIVEN {
+        WITH_CONFIG(B_SCALED_EXP, GEN_3);
+        gBattleTestRunnerState->data.recordedBattle.opponentA = trainerId;
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(20); }
+        OPPONENT(SPECIES_CATERPIE) { Level(20); Moves(MOVE_MEMENTO); }
+    } WHEN {
+        TURN { }
+    } THEN {
+        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 20 / 7;
+        const u32 startExp = WobbuffetExpAtLevel(20);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp * percent / 100);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + baseExp * 3 / 4 * percent / 100);
+    }
+}
+
+TEST("Experience percentage depends on who owns the fainted Pokemon")
+{
+    static const struct { u16 trainerId; u8 percent; } sTrainers[] =
+    {
+        {TRAINER_RIVAL_CLASS_TEST,      B_KEY_TRAINER_EXP_PERCENT},
+        {TRAINER_ORDINARY_CLASS_TEST,   B_TRAINER_EXP_PERCENT},
+        // Listed by id: their class does not tell them apart.
+        {TRAINER_PROTON_1,              B_KEY_TRAINER_EXP_PERCENT},
+        {TRAINER_ARCHER,                B_KEY_TRAINER_EXP_PERCENT},
+        {TRAINER_RED_2,                 B_KEY_TRAINER_EXP_PERCENT},
+        {TRAINER_COMPANION_MAY_TREECKO, B_TRAINER_EXP_PERCENT},
+        {TRAINER_COMPANION_LEAF,        B_TRAINER_EXP_PERCENT},
+        {TRAINER_COMPANION_ETHAN,       B_TRAINER_EXP_PERCENT},
+    };
+    const u32 flags = gBattleTypeFlags;
+    const u16 opponentA = TRAINER_BATTLE_PARAM.opponentA;
+    const u16 opponentB = TRAINER_BATTLE_PARAM.opponentB;
+
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    for (u32 i = 0; i < ARRAY_COUNT(sTrainers); i++)
+    {
+        TRAINER_BATTLE_PARAM.opponentA = sTrainers[i].trainerId;
+        EXPECT_EQ(GetBaseExpPercent(B_BATTLER_1), sTrainers[i].percent);
+    }
+
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_ORDINARY_CLASS_TEST;
+    TRAINER_BATTLE_PARAM.opponentB = TRAINER_RIVAL_CLASS_TEST;
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS;
+    EXPECT_EQ(GetBaseExpPercent(B_BATTLER_1), B_TRAINER_EXP_PERCENT);
+    EXPECT_EQ(GetBaseExpPercent(B_BATTLER_3), B_KEY_TRAINER_EXP_PERCENT);
+
+    // A wild battle ignores the Trainer that was fought before it.
+    TRAINER_BATTLE_PARAM.opponentA = TRAINER_RIVAL_CLASS_TEST;
+    gBattleTypeFlags = 0;
+    EXPECT_EQ(GetBaseExpPercent(B_BATTLER_1), B_WILD_EXP_PERCENT);
+
+    // Battle Net and Secret Base opponents are not in the Trainer list.
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_BATTLE_TOWER;
+    EXPECT_EQ(GetBaseExpPercent(B_BATTLER_1), B_TRAINER_EXP_PERCENT);
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_SECRET_BASE;
+    EXPECT_EQ(GetBaseExpPercent(B_BATTLER_1), B_TRAINER_EXP_PERCENT);
+
+    TRAINER_BATTLE_PARAM.opponentA = opponentA;
+    TRAINER_BATTLE_PARAM.opponentB = opponentB;
+    gBattleTypeFlags = flags;
 }

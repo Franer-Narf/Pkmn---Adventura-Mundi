@@ -2231,7 +2231,7 @@ data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_Pidgeot	PIDGEOT: Bi bib
 data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_SawRocketBossEscaping	I saw the ROCKET BOSS escaping\nSILPH's building.$	He visto al JEFE del TEAM ROCKET\nescapar del edificio de SILPH.$
 data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_ImASecurityGuard	I'm a security guard.\pSuspicious kids I don't allow in!$	Soy guardia de seguridad.\p¡No dejo pasar a críos sospechosos!$
 data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_HesTakingASnooze	…\nSnore…\pHah! He's taking a snooze!$	…\nZzz…\p¡Ja! ¡Está echando una siesta!$
-data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_CitySign	SAFFRON CITY\nShining, Golden Land of Commerce$	CIUDAD AZAFRÁN La brillante y dorada\ntierra del comercio$
+data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_CitySign	SAFFRON CITY\nShining, Golden Land of Commerce$	CIUDAD AZAFRÁN\nLa brillante y dorada tierra del\lcomercio$
 data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_FightingDojo	FIGHTING DOJO$	DOJO de LUCHA$
 data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_GymSign	SAFFRON CITY POKéMON GYM\nLEADER: SABRINA\lThe Master of PSYCHIC POKéMON!$	GIMNASIO POKéMON de CIUDAD AZAFRÁN\nLÍDER: SABRINA\l¡La maestra de los Pokémon PSÍQUICOS!$
 data/maps/SaffronCity_Frlg/scripts.inc::SaffronCity_Text_FullHealCuresStatus	TRAINER TIPS\pFULL HEAL cures all ailments like\nburns, paralysis, poisoning,\lfreezing, and sleep.\pIt costs a bit more, but it's more\nconvenient than buying other items.$	PISTAS PARA ENTRENADORES\pCURA TOTAL cura las quemaduras, la\nparálisis, el veneno, la congelación y\lel sueño.\pCuesta un poco más, pero es más\npráctico que comprar los demás objetos.$

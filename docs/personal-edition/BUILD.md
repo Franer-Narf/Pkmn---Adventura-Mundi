@@ -12,7 +12,7 @@ Los comandos de compilación no cambian. [Hashes y reproducción](ISLA_PRIVADA.m
 
 ## 10.7 — Nombres de los archivos
 
-`make modern` deja `adventuramundi.gba`, `.elf` y `.map`. `tools/localization/build_es.py` deja `adventuramundi-es.gba`, y su ELF y su mapa en `build/es`. Las secciones anteriores conservan los nombres que tenían entonces. [Hashes y reproducción](PHASE10_7.md)
+`make modern` deja `adventuramundi.gba`, `.elf` y `.map`. `tools/localization/build_es.py` deja `adventuramundi-es.gba`, y su ELF y su mapa en `build/es`. `make modern DEBUG_MENUS=0` y `build_es.py --play` dejan `adventuramundi-play.gba` y `adventuramundi-es-play.gba`, las ROM para jugar: son iguales, pero sin los menús de pruebas que abren R + START en el mapa y SELECT en combate y en la ficha. Las pruebas usan las otras. Las secciones anteriores conservan los nombres que tenían entonces. [Hashes y reproducción](PHASE10_7.md)
 
 ## 10.3 — Control de anchura
 

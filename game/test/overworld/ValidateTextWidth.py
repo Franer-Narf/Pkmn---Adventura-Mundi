@@ -274,7 +274,10 @@ def windows():
     message = (now if swsh else old) * 8
     main = read("src/main_menu.c")
     error_w, error_h = (int(re.search(rf"#define MENU_{k}_ERROR (\d+)", main).group(1)) for k in ("WIDTH", "HEIGHT"))
+    tutor = re.search(r"sBattleFrontierTutor_WindowTemplate =.*?\.width = (\d+),\s*\.height = (\d+)", read("src/field_specials.c"), re.S)
+    tutor_w, tutor_h = int(tutor.group(1)) * 8, int(tutor.group(2)) // 2
     return {
+        "tutor": Window("tutor", tutor_w, tutor_h, tutor_w),
         "message": Window("message", message, rows, old * 8, arrow=arrow),
         "battle": Window("battle", battle, rows, battle, arrow=arrow),
         "match_call": Window("match_call", call_w, rows, call_w, origin=call_x, arrow=arrow),
@@ -601,6 +604,10 @@ class Checker:
         self.values = Values(self.charmap, self.script, c_strings())
         add_script_uses(self.script, self.values)
         self.messages = list(self.script.values()) + c_messages(self.charmap, self.values)
+        # C prints these script texts in the narrow window of the Battle Frontier Move Tutors.
+        for msg in self.messages:
+            if re.fullmatch(r"BattleFrontier_Lounge7_Text_\w+Desc", msg.label):
+                msg.uses = [("tutor", strvars, dynamic) for _, strvars, dynamic in msg.uses]
 
     def render(self, msg, use, unknown=None):
         window, strvars, dynamic = use

@@ -8,7 +8,7 @@ src/bank_menu.c::sText_AutoSaveOff	Auto-save OFF	Ahorro auto. NO
 src/bank_menu.c::sText_Exit	Back	Volver
 src/bank_menu.c::sText_Open	Open a bank account for free?	¿Quieres abrir una cuenta gratis?
 src/bank_menu.c::sText_Opened	Your bank account is open.	Tu cuenta ya está abierta.
-src/bank_menu.c::sText_Unavailable	Bank data is unavailable.	Los datos del banco no están disponibles.
+src/bank_menu.c::sText_Unavailable	Bank data is unavailable.	El banco no está disponible ahora.
 src/bank_menu.c::sText_NoCash	You have no cash to deposit.	No tienes efectivo que ingresar.
 src/bank_menu.c::sText_NoFunds	Your bank balance is zero.	El saldo de tu cuenta es cero.
 src/bank_menu.c::sText_BankFull	Your bank account is full.	Tu cuenta está llena.

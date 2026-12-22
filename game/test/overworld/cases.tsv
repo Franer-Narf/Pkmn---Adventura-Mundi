@@ -453,3 +453,4 @@ RefuseAdventuraSave	lua/RefuseAdventuraSave.lua	../../../docs/personal-edition/p
 SavePayloadPersistence	lua/SavePayloadPersistence.lua	personal	0	manual
 SpanishKeyboard	lua/SpanishKeyboard.lua	fresh	0	manual
 Companions	lua/Companions.lua	fresh	0	required
+PlayRomNoDebugMenus	lua/PlayRomNoDebugMenus.lua	fresh	0	manual

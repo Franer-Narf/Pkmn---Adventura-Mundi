@@ -1,4 +1,4 @@
-## Experiencia al 35 % y textos españoles corregidos
+## Experiencia por tipo de combate y textos españoles corregidos
 
 La experiencia elegida por Franer está en el juego. La revisión intensa de la ROM española está en curso: los textos están leídos y corregidos, y se repiten sobre ella los recorridos que hasta ahora solo se jugaban en inglés. [Revisión del español](REVISION_ESPANOL.md)
 
