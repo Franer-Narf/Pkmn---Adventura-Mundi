@@ -137,7 +137,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_TORRENT].description	Ups Water move
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SWARM].name	Swarm	Enjambre
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SWARM].description	Ups Bug moves in a pinch.	Sube ataques tipo Bicho.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_ROCK_HEAD].name	Rock Head	Cabeza Roca
-src/data/abilities.h::gAbilitiesInfo[ABILITY_ROCK_HEAD].description	Prevents recoil damage.	Evita volver a ser golpeado.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_ROCK_HEAD].description	Prevents recoil damage.	Evita el daño de retroceso.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DROUGHT].name	Drought	Sequía
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DROUGHT].description	Summons sunlight in battle.	Toma luz solar en batalla.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_ARENA_TRAP].name	Arena Trap	Trampa Arena
@@ -145,7 +145,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_ARENA_TRAP].description	Prevents fl
 src/data/abilities.h::gAbilitiesInfo[ABILITY_VITAL_SPIRIT].name	Vital Spirit	Espíritu Vital
 src/data/abilities.h::gAbilitiesInfo[ABILITY_VITAL_SPIRIT].description	Prevents sleep.	Evita quedarse dormido.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_WHITE_SMOKE].name	White Smoke	Humo Blanco
-src/data/abilities.h::gAbilitiesInfo[ABILITY_WHITE_SMOKE].description	Prevents ability reduction.	Evita que baje la habilidad.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_WHITE_SMOKE].description	Prevents ability reduction.	Evita que bajen sus stats.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PURE_POWER].name	Pure Power	Energía Pura
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PURE_POWER].description	Raises Attack.	Aumenta el ataque.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SHELL_ARMOR].name	Shell Armor	Caparazón
@@ -232,8 +232,8 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_ICE_BODY].description	HP recovery i
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SOLID_ROCK].name	Solid Rock	Roca Sólida
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SOLID_ROCK].description	Weakens “supereffective”.	Debilita supereficaces.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SNOW_WARNING].name	Snow Warning	Nevada
-src/data/abilities.h::gAbilitiesInfo[ABILITY_SNOW_WARNING].description	Summons snow in battle.	Trae Nieve al combate
-src/data/abilities.h::gAbilitiesInfo[ABILITY_SNOW_WARNING].description#2	Summons hail in battle.	Trae Granizo al combate
+src/data/abilities.h::gAbilitiesInfo[ABILITY_SNOW_WARNING].description	Summons snow in battle.	Trae Nieve al combate.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_SNOW_WARNING].description#2	Summons hail in battle.	Trae Granizo al combate.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_HONEY_GATHER].name	Honey Gather	Recogemiel
 src/data/abilities.h::gAbilitiesInfo[ABILITY_HONEY_GATHER].description	May gather Honey.	Puede encontrar miel.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_FRISK].name	Frisk	Cacheo
@@ -241,7 +241,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_FRISK].description	Checks a foe's i
 src/data/abilities.h::gAbilitiesInfo[ABILITY_RECKLESS].name	Reckless	Audaz
 src/data/abilities.h::gAbilitiesInfo[ABILITY_RECKLESS].description	Boosts moves with recoil.	Sube ataques con daño propio.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_MULTITYPE].name	Multitype	Multitipo
-src/data/abilities.h::gAbilitiesInfo[ABILITY_MULTITYPE].description	Changes type to its Plate.	Cambio tipo según tabla.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_MULTITYPE].description	Changes type to its Plate.	Cambia tipo según tabla.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_FLOWER_GIFT].name	Flower Gift	Don Floral
 src/data/abilities.h::gAbilitiesInfo[ABILITY_FLOWER_GIFT].description	Allies power up in sunshine.	Se transforma con Sol.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_BAD_DREAMS].name	Bad Dreams	Mal Sueño
@@ -315,7 +315,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_MAGIC_BOUNCE].description	Reflects 
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SAP_SIPPER].name	Sap Sipper	Herbívoro
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SAP_SIPPER].description	Grass increases Attack.	Planta sube ataque.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PRANKSTER].name	Prankster	Bromista
-src/data/abilities.h::gAbilitiesInfo[ABILITY_PRANKSTER].description	Status moves go first.	Estado tienen prioridad.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_PRANKSTER].description	Status moves go first.	Mov. de estado con prioridad.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SAND_FORCE].name	Sand Force	Poder Arena
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SAND_FORCE].description	Powers up in a sandstorm.	Sube ataque en Arena.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_IRON_BARBS].name	Iron Barbs	Punta Acero
@@ -600,7 +600,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_HOSPITALITY].description	Restores a
 src/data/abilities.h::gAbilitiesInfo[ABILITY_MINDS_EYE].name	Mind's Eye	Ojo Mental
 src/data/abilities.h::gAbilitiesInfo[ABILITY_MINDS_EYE].description	Keen Eye and Scrappy.	Vista lince + Intrépido.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_EMBODY_ASPECT_TEAL_MASK].name	Embody Aspect	Evocarrecuerdos
-src/data/abilities.h::gAbilitiesInfo[ABILITY_EMBODY_ASPECT_TEAL_MASK].description	Raises Speed.	Aumenta velocidad
+src/data/abilities.h::gAbilitiesInfo[ABILITY_EMBODY_ASPECT_TEAL_MASK].description	Raises Speed.	Aumenta velocidad.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK].name	Embody Aspect	Evocarrecuerdos
 src/data/abilities.h::gAbilitiesInfo[ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK].description	Raises Attack.	Aumenta ataque.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_EMBODY_ASPECT_WELLSPRING_MASK].name	Embody Aspect	Evocarrecuerdos
@@ -610,7 +610,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK].des
 src/data/abilities.h::gAbilitiesInfo[ABILITY_TOXIC_CHAIN].name	Toxic Chain	Cadena Tóxica
 src/data/abilities.h::gAbilitiesInfo[ABILITY_TOXIC_CHAIN].description	Moves can poison.	Ataques pueden envenenar.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SUPERSWEET_SYRUP].name	Supersweet Syrup	Néctar Dulce
-src/data/abilities.h::gAbilitiesInfo[ABILITY_SUPERSWEET_SYRUP].description	Lowers the foe's Evasion.	Baja la evasion rival.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_SUPERSWEET_SYRUP].description	Lowers the foe's Evasion.	Baja la evasión rival.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_TERA_SHIFT].name	Tera Shift	Teracambio
 src/data/abilities.h::gAbilitiesInfo[ABILITY_TERA_SHIFT].description	Terastallizes upon entry.	Teracristaliza al entrar.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_TERA_SHELL].name	Tera Shell	Teracaparazón

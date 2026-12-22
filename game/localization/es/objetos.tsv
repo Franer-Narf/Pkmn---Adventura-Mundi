@@ -444,8 +444,8 @@ src/data/items.h::gItemsInfo[ITEM_IMPISH_MINT].name	Impish Mint	Menta Agitada
 src/data/items.h::gItemsInfo[ITEM_IMPISH_MINT].description	Can be smelled. It\nups Defense, but\nreduces Sp. Atk.	Cambia la\nnaturaleza del\nPokémon a Agitada.
 src/data/items.h::gItemsInfo[ITEM_LAX_MINT].name	Lax Mint	Menta Floja
 src/data/items.h::gItemsInfo[ITEM_LAX_MINT].description	Can be smelled. It\nups Defense, but\nreduces Sp. Def.	Cambia la\nnaturaleza del\nPokémon a Floja.
-src/data/items.h::gItemsInfo[ITEM_RELAXED_MINT].name	Relaxed Mint	Menta Relajada
-src/data/items.h::gItemsInfo[ITEM_RELAXED_MINT].description	Can be smelled. It\nups Defense, but\nreduces Speed.	Cambia la\nnaturaleza del\nPokémon a Relajada.
+src/data/items.h::gItemsInfo[ITEM_RELAXED_MINT].name	Relaxed Mint	Menta Plácida
+src/data/items.h::gItemsInfo[ITEM_RELAXED_MINT].description	Can be smelled. It\nups Defense, but\nreduces Speed.	Cambia la\nnaturaleza del\nPokémon a Plácida.
 src/data/items.h::gItemsInfo[ITEM_MODEST_MINT].name	Modest Mint	Menta Modesta
 src/data/items.h::gItemsInfo[ITEM_MODEST_MINT].description	Can be smelled. It\nups Sp. Atk, but\nreduces Attack.	Cambia la\nnaturaleza del\nPokémon a Modesta.
 src/data/items.h::gItemsInfo[ITEM_MILD_MINT].name	Mild Mint	Menta Afable
@@ -490,9 +490,9 @@ src/data/items.h::gItemsInfo[ITEM_EXP_CANDY_L].description	Gives a large\namount
 src/data/items.h::gItemsInfo[ITEM_EXP_CANDY_XL].name	Exp. Candy XL	Caramelo Exp. XL
 src/data/items.h::gItemsInfo[ITEM_EXP_CANDY_XL].pluralName	Exp. Candies XL	Caramelos Exp. XL
 src/data/items.h::gItemsInfo[ITEM_EXP_CANDY_XL].description	Gives a very large\namount of Exp. to\na single Pokémon.	Otorga muchísima\nexperiencia a un\nPokémon.
-src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].name	Dynamax Candy	Caramelo Dynamax
-src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].pluralName	Dynamax Candies	Caramelos Dynamax
-src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].description	Raises the Dynamax\nLevel of a single\nPokémon by one.	Sube el nivel\nDynamax de un\nPokémon.
+src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].name	Dynamax Candy	Caramelo Dinamax
+src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].pluralName	Dynamax Candies	Caramelos Dinamax
+src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].description	Raises the Dynamax\nLevel of a single\nPokémon by one.	Sube el nivel\nDinamax de un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_BLUE_FLUTE].name	Blue Flute	Flauta Azul
 src/data/items.h::gItemsInfo[ITEM_BLUE_FLUTE].description	A glass flute that\nawakens sleeping\nPokémon.	Flauta de vidrio que\ndespierta a los\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_YELLOW_FLUTE].name	Yellow Flute	Flauta Amarilla
@@ -510,11 +510,11 @@ src/data/items.h::gItemsInfo[ITEM_SUPER_REPEL].description	Repels weak wild\nPok
 src/data/items.h::gItemsInfo[ITEM_MAX_REPEL].name	Max Repel	Repelente Máximo
 src/data/items.h::gItemsInfo[ITEM_MAX_REPEL].description	Repels weak wild\nPokémon for 250\nsteps.	Repele Pokémon\nsalvajes débiles\npor 250 pasos.
 src/data/items.h::gItemsInfo[ITEM_LURE].name	Lure	Colonia
-src/data/items.h::gItemsInfo[ITEM_LURE].description	Makes Pokémon more\nlikely to appear\nfor 100 steps.	Hace a los Pokémon\nmás propensos\ndurante 100 pasos.
+src/data/items.h::gItemsInfo[ITEM_LURE].description	Makes Pokémon more\nlikely to appear\nfor 100 steps.	Atrae más Pokémon\nsalvajes durante\n100 pasos.
 src/data/items.h::gItemsInfo[ITEM_SUPER_LURE].name	Super Lure	Supercolonia
-src/data/items.h::gItemsInfo[ITEM_SUPER_LURE].description	Makes Pokémon more\nlikely to appear\nfor 200 steps.	Hace a los Pokémon\nmás propensos\ndurante 200 pasos.
+src/data/items.h::gItemsInfo[ITEM_SUPER_LURE].description	Makes Pokémon more\nlikely to appear\nfor 200 steps.	Atrae más Pokémon\nsalvajes durante\n200 pasos.
 src/data/items.h::gItemsInfo[ITEM_MAX_LURE].name	Max Lure	Colonia Máxima
-src/data/items.h::gItemsInfo[ITEM_MAX_LURE].description	Makes Pokémon more\nlikely to appear\nfor 250 steps.	Hace a los Pokémon\nmás propensos\ndurante 250 pasos.
+src/data/items.h::gItemsInfo[ITEM_MAX_LURE].description	Makes Pokémon more\nlikely to appear\nfor 250 steps.	Atrae más Pokémon\nsalvajes durante\n250 pasos.
 src/data/items.h::gItemsInfo[ITEM_ESCAPE_ROPE].name	Escape Rope	Cuerda Huida
 src/data/items.h::gItemsInfo[ITEM_ESCAPE_ROPE].description	Use to escape\ninstantly from a\ncave or a dungeon.	Sirve para salir al\ninstante de cuevas\ny mazmorras.
 src/data/items.h::gItemsInfo[ITEM_X_ATTACK].name	X Attack	Ataque X
@@ -564,7 +564,7 @@ src/data/items.h::gItemsInfo[ITEM_PEARL].description	A pretty pearl\nthat would 
 src/data/items.h::gItemsInfo[ITEM_BIG_PEARL].name	Big Pearl	Perla Grande
 src/data/items.h::gItemsInfo[ITEM_BIG_PEARL].description	A lovely large pearl\nthat would sell at a\nhigh price.	Hermosa perla grande\nque se vendería a un\nprecio alto.
 src/data/items.h::gItemsInfo[ITEM_PEARL_STRING].name	Pearl String	Sarta de Perlas
-src/data/items.h::gItemsInfo[ITEM_PEARL_STRING].description	Very large pearls\nthat would sell at a\nhigh price.	Cadenas de perlas\nque se vendería a\nun precio alto.
+src/data/items.h::gItemsInfo[ITEM_PEARL_STRING].description	Very large pearls\nthat would sell at a\nhigh price.	Cadena de perlas\nque se vendería a\nun precio alto.
 src/data/items.h::gItemsInfo[ITEM_STARDUST].name	Stardust	Polvo Estelar
 src/data/items.h::gItemsInfo[ITEM_STARDUST].description	Beautiful red sand.\nCan be sold at a\nhigh price.	Hermosa arena roja.\nSe puede vender a\nun alto precio.
 src/data/items.h::gItemsInfo[ITEM_STAR_PIECE].name	Star Piece	Pieza Estelar
@@ -615,9 +615,9 @@ src/data/items.h::gItemsInfo[ITEM_OLD_AMBER].description	A stone containing\nthe
 src/data/items.h::gItemsInfo[ITEM_ROOT_FOSSIL].name	Root Fossil	Fósil Raíz
 src/data/items.h::gItemsInfo[ITEM_CLAW_FOSSIL].name	Claw Fossil	Fósil Garra
 src/data/items.h::gItemsInfo[ITEM_ARMOR_FOSSIL].name	Armor Fossil	Fósil Coraza
-src/data/items.h::gItemsInfo[ITEM_ARMOR_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's head.	Un fragmento de la\ncabeza de un Pokémon\nprehistórico.
+src/data/items.h::gItemsInfo[ITEM_ARMOR_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's head.	Un fragmento del\ncollar de un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_SKULL_FOSSIL].name	Skull Fossil	Fósil Cráneo
-src/data/items.h::gItemsInfo[ITEM_SKULL_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's collar.	Un fragmento del\ncollar de un Pokémon\nprehistórico.
+src/data/items.h::gItemsInfo[ITEM_SKULL_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's collar.	Un fragmento de la\ncabeza de un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_COVER_FOSSIL].name	Cover Fossil	Fósil Tapa
 src/data/items.h::gItemsInfo[ITEM_COVER_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's back.	Un fragmento de la\nespalda de un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_PLUME_FOSSIL].name	Plume Fossil	Fósil Pluma
@@ -672,7 +672,7 @@ src/data/items.h::gItemsInfo[ITEM_WHITE_APRICORN].description	A white apricorn.\
 src/data/items.h::gItemsInfo[ITEM_BLACK_APRICORN].name	Black Apricorn	Bonguri Negro
 src/data/items.h::gItemsInfo[ITEM_BLACK_APRICORN].description	A black apricorn.\nIt has an inde-\nscribable scent.	Un Bonguri negro.\nTiene un aroma\nindescriptible.
 src/data/items.h::gItemsInfo[ITEM_WISHING_PIECE].name	Wishing Piece	Trozo Deseo
-src/data/items.h::gItemsInfo[ITEM_WISHING_PIECE].description	Throw into a\n{PKMN} Den to attract\nDynamax Pokémon.	Activa una incursión\nDynamax al lanzarlo a\nun nido Pokémon.
+src/data/items.h::gItemsInfo[ITEM_WISHING_PIECE].description	Throw into a\n{PKMN} Den to attract\nDynamax Pokémon.	Activa una incursión\nDinamax al lanzarlo a\nun nido Pokémon.
 src/data/items.h::gItemsInfo[ITEM_GALARICA_TWIG].name	Galarica Twig	Rama de Galanuez
 src/data/items.h::gItemsInfo[ITEM_GALARICA_TWIG].description	A twig from a tree\nin Galar called\nGalarica.	Una rama de un árbol\nen Galar llamado\ngalanuez.
 src/data/items.h::gItemsInfo[ITEM_ARMORITE_ORE].name	Armorite Ore	Duralium
@@ -714,7 +714,7 @@ src/data/items.h::gItemsInfo[ITEM_FAB_MAIL].pluralName	Fab Mail	Cartas Fabulosas
 src/data/items.h::gItemsInfo[ITEM_FAB_MAIL].description	A gorgeous-print\nMail to be held\nby a Pokémon.	Tiene un dibujo\nfabuloso y muy\nextravagante.
 src/data/items.h::gItemsInfo[ITEM_RETRO_MAIL].name	Retro Mail	Carta Retro
 src/data/items.h::gItemsInfo[ITEM_RETRO_MAIL].pluralName	Retro Mail	Cartas Retro
-src/data/items.h::gItemsInfo[ITEM_RETRO_MAIL].description	Mail featuring the\ndrawings of three\nPokémon.	Un Carta con\ndibujos de tres\nPokémon.
+src/data/items.h::gItemsInfo[ITEM_RETRO_MAIL].description	Mail featuring the\ndrawings of three\nPokémon.	Una Carta con\ndibujos de tres\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_FIRE_STONE].name	Fire Stone	Piedra Fuego
 src/data/items.h::gItemsInfo[ITEM_WATER_STONE].name	Water Stone	Piedra Agua
 src/data/items.h::gItemsInfo[ITEM_THUNDER_STONE].name	Thunder Stone	Piedra Trueno
@@ -745,7 +745,7 @@ src/data/items.h::gItemsInfo[ITEM_PROTECTOR].description	Loved by a certain\nPok
 src/data/items.h::gItemsInfo[ITEM_ELECTIRIZER].name	Electirizer	Electrificador
 src/data/items.h::gItemsInfo[ITEM_ELECTIRIZER].description	Loved by a certain\nPokémon. It's full\nof electric energy.	Amado por cierto\nPokémon. Está lleno de\nenergía eléctrica.
 src/data/items.h::gItemsInfo[ITEM_MAGMARIZER].name	Magmarizer	Magmatizador
-src/data/items.h::gItemsInfo[ITEM_MAGMARIZER].description	Loved by a certain\nPokémon. It's full\nof magma energy.	Amado por cierto\nPokémon. Está lleno\nde energía magma.
+src/data/items.h::gItemsInfo[ITEM_MAGMARIZER].description	Loved by a certain\nPokémon. It's full\nof magma energy.	Amado por cierto\nPokémon. Está lleno de\nenergía magmática.
 src/data/items.h::gItemsInfo[ITEM_DUBIOUS_DISC].name	Dubious Disc	Disco Extraño
 src/data/items.h::gItemsInfo[ITEM_DUBIOUS_DISC].description	A clear device\noverflowing with\ndubious data.	Un dispositivo\nclaro rebosante de\ndatos dudosos.
 src/data/items.h::gItemsInfo[ITEM_REAPER_CLOTH].name	Reaper Cloth	Tela Terrible
@@ -753,7 +753,7 @@ src/data/items.h::gItemsInfo[ITEM_REAPER_CLOTH].description	Loved by a certain\n
 src/data/items.h::gItemsInfo[ITEM_PRISM_SCALE].name	Prism Scale	Escama Bella
 src/data/items.h::gItemsInfo[ITEM_PRISM_SCALE].description	A mysterious scale\nthat evolves a\ncertain Pokémon.	Escama brillante que\nhace evolucionar a\ncierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_WHIPPED_DREAM].name	Whipped Dream	Dulce de Nata
-src/data/items.h::gItemsInfo[ITEM_WHIPPED_DREAM].description	A soft and sweet\ntreat loved by\na certain Pokémon.	Un dulce suave y\ndulce amado por\ncierto Pokémon.
+src/data/items.h::gItemsInfo[ITEM_WHIPPED_DREAM].description	A soft and sweet\ntreat loved by\na certain Pokémon.	Un dulce suave y\nesponjoso amado\npor cierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_SACHET].name	Sachet	Saquito Fragante
 src/data/items.h::gItemsInfo[ITEM_SACHET].description	A sachet of strong\nperfumes, loved by\na certain Pokémon.	Un saquito lleno de\nperfumes amados\npor cierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_OVAL_STONE].name	Oval Stone	Piedra Oval
@@ -910,7 +910,7 @@ src/data/items.h::gItemsInfo[ITEM_AMPHAROSITE].description	This stone enables\nA
 src/data/items.h::gItemsInfo[ITEM_STEELIXITE].name	Steelixite	Steelixita
 src/data/items.h::gItemsInfo[ITEM_STEELIXITE].description	This stone enables\nSteelix to Mega\nEvolve in battle.	Esta piedra permite a Steelix\nmegaevolucionar en batalla.
 src/data/items.h::gItemsInfo[ITEM_SCIZORITE].name	Scizorite	Scizorita
-src/data/items.h::gItemsInfo[ITEM_SCIZORITE].description	This stone enables\nScizor to Mega\nEvolve in battle.	Esta piedra permite a Szicor\nmegaevolucionar en batalla.
+src/data/items.h::gItemsInfo[ITEM_SCIZORITE].description	This stone enables\nScizor to Mega\nEvolve in battle.	Esta piedra permite a Scizor\nmegaevolucionar en batalla.
 src/data/items.h::gItemsInfo[ITEM_HERACRONITE].name	Heracronite	Heracrossita
 src/data/items.h::gItemsInfo[ITEM_HERACRONITE].description	This stone enables\nHeracross to Mega\nEvolve in battle.	Con esta piedra,\nHeracross puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_HOUNDOOMINITE].name	Houndoominite	Houndoomita
@@ -1281,7 +1281,7 @@ src/data/items.h::gItemsInfo[ITEM_LUMINOUS_MOSS].description	Raises Sp. Def if\n
 src/data/items.h::gItemsInfo[ITEM_SNOWBALL].name	Snowball	Bola de Nieve
 src/data/items.h::gItemsInfo[ITEM_SNOWBALL].description	Raises Atk if its\nholder is hit by an\nIce-type move.	Sube Ataque si recibe\nataque de Hielo, pero\nsolo una vez.
 src/data/items.h::gItemsInfo[ITEM_BRIGHT_POWDER].name	Bright Powder	Polvo Brillo
-src/data/items.h::gItemsInfo[ITEM_BRIGHT_POWDER].description	A hold item that\ncasts a glare to\nreduce accuracy.	Al llevarlo, lanza un\ndestello que baja la\nPRECISIÓN.$
+src/data/items.h::gItemsInfo[ITEM_BRIGHT_POWDER].description	A hold item that\ncasts a glare to\nreduce accuracy.	Al llevarlo, lanza un\ndestello que baja la\nprecisión.$
 src/data/items.h::gItemsInfo[ITEM_WHITE_HERB].name	White Herb	Hierba Blanca
 src/data/items.h::gItemsInfo[ITEM_WHITE_HERB].description	A hold item that\nrestores any\nlowered stat.	Restaura las\ncaracterísticas\nque hayan bajado.
 src/data/items.h::gItemsInfo[ITEM_EXP_SHARE].name	Exp. Share	Repartir Exp.
@@ -1357,7 +1357,7 @@ src/data/items.h::gItemsInfo[ITEM_EVIOLITE].description	Raises the Def and\nSp. 
 src/data/items.h::gItemsInfo[ITEM_FLOAT_STONE].name	Float Stone	Piedra Pómez
 src/data/items.h::gItemsInfo[ITEM_FLOAT_STONE].description	It's so light that\nwhen held, it halves\na Pokémon's weight.	Piedra muy ligera\nque reduce a la\nmitad el peso.
 src/data/items.h::gItemsInfo[ITEM_ROCKY_HELMET].name	Rocky Helmet	Casco Dentado
-src/data/items.h::gItemsInfo[ITEM_ROCKY_HELMET].description	Hurts the foe if\nthey touch its\nholder.	Daño al oponente si\nentran en contacto\ncon el portador.
+src/data/items.h::gItemsInfo[ITEM_ROCKY_HELMET].description	Hurts the foe if\nthey touch its\nholder.	Daña al oponente si\nentra en contacto\ncon el portador.
 src/data/items.h::gItemsInfo[ITEM_AIR_BALLOON].name	Air Balloon	Globo Helio
 src/data/items.h::gItemsInfo[ITEM_AIR_BALLOON].description	Makes the holder\nfloat but bursts\nif hit by an attack.	Hace flotar al\nportador. Si lo\ngolpean, explota.
 src/data/items.h::gItemsInfo[ITEM_RED_CARD].name	Red Card	Tarjeta Roja
@@ -1397,8 +1397,8 @@ src/data/items.h::gItemsInfo[ITEM_ROOM_SERVICE].name	Room Service	Servicio Raro
 src/data/items.h::gItemsInfo[ITEM_ROOM_SERVICE].description	Lowers Speed if\nTrick Room is\nactive.	Reduce la Velocidad\nsi Espacio raro\nestá activo.
 src/data/items.h::gItemsInfo[ITEM_UTILITY_UMBRELLA].name	Utility Umbrella	Parasol Multiuso
 src/data/items.h::gItemsInfo[ITEM_UTILITY_UMBRELLA].description	An umbrella that\nprotects from\nweather effects.	Sombrilla que\nprotege de efectos\ndel clima.
-src/data/items.h::gItemsInfo[ITEM_CHERI_BERRY].name	Cheri Berry	Baya Ziuela
-src/data/items.h::gItemsInfo[ITEM_CHERI_BERRY].pluralName	Cheri Berries	Bayas Ziuela
+src/data/items.h::gItemsInfo[ITEM_CHERI_BERRY].name	Cheri Berry	Baya Zreza
+src/data/items.h::gItemsInfo[ITEM_CHERI_BERRY].pluralName	Cheri Berries	Bayas Zreza
 src/data/items.h::gItemsInfo[ITEM_CHERI_BERRY].description	A hold item that\nheals paralysis\nin battle.	Si la lleva un\nPokémon, le cura la\nparálisis.
 src/data/items.h::gItemsInfo[ITEM_CHESTO_BERRY].name	Chesto Berry	Baya Atania
 src/data/items.h::gItemsInfo[ITEM_CHESTO_BERRY].pluralName	Chesto Berries	Bayas Atania
@@ -1438,15 +1438,15 @@ src/data/items.h::gItemsInfo[ITEM_AGUAV_BERRY].name	Aguav Berry	Baya Guaya
 src/data/items.h::gItemsInfo[ITEM_AGUAV_BERRY].pluralName	Aguav Berries	Bayas Guaya
 src/data/items.h::gItemsInfo[ITEM_IAPAPA_BERRY].name	Iapapa Berry	Baya Pabaya
 src/data/items.h::gItemsInfo[ITEM_IAPAPA_BERRY].pluralName	Iapapa Berries	Bayas Pabaya
-src/data/items.h::gItemsInfo[ITEM_RAZZ_BERRY].name	Razz Berry	Baya Latano
-src/data/items.h::gItemsInfo[ITEM_RAZZ_BERRY].pluralName	Razz Berries	Bayas Latano
-src/data/items.h::gItemsInfo[ITEM_RAZZ_BERRY].description	{POKEBLOCK} ingredient.\nPlant in loamy soil\nto grow Razz.	Para Pokécubos.\nPlántala en tierra\nfértil y dará Latano.
+src/data/items.h::gItemsInfo[ITEM_RAZZ_BERRY].name	Razz Berry	Baya Frambu
+src/data/items.h::gItemsInfo[ITEM_RAZZ_BERRY].pluralName	Razz Berries	Bayas Frambu
+src/data/items.h::gItemsInfo[ITEM_RAZZ_BERRY].description	{POKEBLOCK} ingredient.\nPlant in loamy soil\nto grow Razz.	Para Pokécubos.\nPlántala en tierra\nfértil y dará Frambu.
 src/data/items.h::gItemsInfo[ITEM_BLUK_BERRY].name	Bluk Berry	Baya Oram
 src/data/items.h::gItemsInfo[ITEM_BLUK_BERRY].pluralName	Bluk Berries	Bayas Oram
 src/data/items.h::gItemsInfo[ITEM_BLUK_BERRY].description	{POKEBLOCK} ingredient.\nPlant in loamy soil\nto grow Bluk.	Para Pokécubos.\nPlántala en tierra\nfértil y dará Oram.
-src/data/items.h::gItemsInfo[ITEM_NANAB_BERRY].name	Nanab Berry	Baya Nanab
-src/data/items.h::gItemsInfo[ITEM_NANAB_BERRY].pluralName	Nanab Berries	Bayas Nanab
-src/data/items.h::gItemsInfo[ITEM_NANAB_BERRY].description	{POKEBLOCK} ingredient.\nPlant in loamy soil\nto grow Nanab.	Para Pokécubos.\nPlántala en tierra\nfértil y dará Nanab.
+src/data/items.h::gItemsInfo[ITEM_NANAB_BERRY].name	Nanab Berry	Baya Latano
+src/data/items.h::gItemsInfo[ITEM_NANAB_BERRY].pluralName	Nanab Berries	Bayas Latano
+src/data/items.h::gItemsInfo[ITEM_NANAB_BERRY].description	{POKEBLOCK} ingredient.\nPlant in loamy soil\nto grow Nanab.	Para Pokécubos.\nPlántala en tierra\nfértil y dará Latano.
 src/data/items.h::gItemsInfo[ITEM_WEPEAR_BERRY].name	Wepear Berry	Baya Peragu
 src/data/items.h::gItemsInfo[ITEM_WEPEAR_BERRY].pluralName	Wepear Berries	Bayas Peragu
 src/data/items.h::gItemsInfo[ITEM_WEPEAR_BERRY].description	{POKEBLOCK} ingredient.\nPlant in loamy soil\nto grow Wepear.	Para Pokécubos.\nPlántala en tierra\nfértil y dará Peragu.
@@ -1667,7 +1667,7 @@ src/data/items.h::gItemsInfo[ITEM_TM_DOUBLE_TEAM].description	Creates illusory\n
 src/data/items.h::gItemsInfo[ITEM_TM_REFLECT].name	TM33	MT33
 src/data/items.h::gItemsInfo[ITEM_TM_REFLECT].description	Creates a wall of\nlight that weakens\nphysical attacks.	Crea una pared de\nluz que debilita los\nataques físicos.
 src/data/items.h::gItemsInfo[ITEM_TM_SHOCK_WAVE].name	TM34	MT34
-src/data/items.h::gItemsInfo[ITEM_TM_SHOCK_WAVE].description	Zaps the foe with a\njolt of electricity\nthat never misses.	Da un descarga\neléctrica que nunca\nfalla.
+src/data/items.h::gItemsInfo[ITEM_TM_SHOCK_WAVE].description	Zaps the foe with a\njolt of electricity\nthat never misses.	Da una descarga\neléctrica que nunca\nfalla.
 src/data/items.h::gItemsInfo[ITEM_TM_FLAMETHROWER].name	TM35	MT35
 src/data/items.h::gItemsInfo[ITEM_TM_FLAMETHROWER].description	Looses a stream of\nfire that may burn\nthe foe.	Lanza una ráfaga de\nfuego que puede\nquemar al oponente.
 src/data/items.h::gItemsInfo[ITEM_TM_SLUDGE_BOMB].name	TM36	MT36
@@ -1812,7 +1812,7 @@ src/data/items.h::gItemsInfo[ITEM_OLD_ROD].description	Use by any body of\nwater
 src/data/items.h::gItemsInfo[ITEM_GOOD_ROD].name	Good Rod	Caña Buena
 src/data/items.h::gItemsInfo[ITEM_GOOD_ROD].description	A decent fishing\nrod for catching\nwild Pokémon.	Una caña bastante\nbuena para pescar\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_SUPER_ROD].name	Super Rod	Supercaña
-src/data/items.h::gItemsInfo[ITEM_SUPER_ROD].description	The best fishing\nrod for catching\nwild Pokémon.	La mejor caña de\npescar para pescar\nPokémon.
+src/data/items.h::gItemsInfo[ITEM_SUPER_ROD].description	The best fishing\nrod for catching\nwild Pokémon.	La mejor caña para\npescar Pokémon\nsalvajes.
 src/data/items.h::gItemsInfo[ITEM_DOWSING_MACHINE].name	Dowsing Machine	Zahorí
 src/data/items.h::gItemsInfo[ITEM_DOWSING_MACHINE].description	A device that\nsignals an invisible\nitem by sound.	Un dispositivo que\nseñala un objeto\ninvisible con sonido.
 src/data/items.h::gItemsInfo[ITEM_TOWN_MAP].name	Town Map	Mapa
@@ -1829,7 +1829,7 @@ src/data/items.h::gItemsInfo[ITEM_POKEMON_BOX_LINK].description	A retired storag
 src/data/items.h::gItemsInfo[ITEM_COIN_CASE].name	Coin Case	Monedero
 src/data/items.h::gItemsInfo[ITEM_COIN_CASE].description	A case that holds\nup to 9,999 Coins.	Una caja que guarda\nhasta 9999\nMonedas.
 src/data/items.h::gItemsInfo[ITEM_POWDER_JAR].name	Powder Jar	Bote Polvos
-src/data/items.h::gItemsInfo[ITEM_POWDER_JAR].description	Stores Berry\nPowder made using\na Berry Crusher.	Aquí puedes\nguardar polvo de\nbayas
+src/data/items.h::gItemsInfo[ITEM_POWDER_JAR].description	Stores Berry\nPowder made using\na Berry Crusher.	Aquí puedes\nguardar polvo de\nbayas.
 src/data/items.h::gItemsInfo[ITEM_WAILMER_PAIL].name	Wailmer Pail	Wailmegadera
 src/data/items.h::gItemsInfo[ITEM_WAILMER_PAIL].description	A tool used for\nwatering Berries\nand plants.	Una herramienta\nutilizada para regar\nbayas y plantas.
 src/data/items.h::gItemsInfo[ITEM_POKE_RADAR].name	Poké Radar	Pokéradar
@@ -1874,7 +1874,7 @@ src/data/items.h::gItemsInfo[ITEM_EV_IV_CHANGER].name	EV/IV Changer	Ajustador EV
 src/data/items.h::gItemsInfo[ITEM_EV_IV_CHANGER].description	Freely tunes a\nPOKéMON's EVs and\nIVs up or down.	Ajusta a tu gusto\nlos EV e IV de un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_GS_BALL].description	A peculiar BALL\nmade by KURT. Take\nit to ILEX FOREST.	Extraña Ball hecha\npor César. Llévala\nal Encinar.
 src/data/items.h::gItemsInfo[ITEM_EON_TICKET].name	Eon Ticket	Ticket Eón
-src/data/items.h::gItemsInfo[ITEM_EON_TICKET].description	The ticket for a\nferry to a distant\nsouthern island.	El ticket para un\nferry a una Isla del\nSur.
+src/data/items.h::gItemsInfo[ITEM_EON_TICKET].description	The ticket for a\nferry to a distant\nsouthern island.	El ticket para un\nferry a Isla del Sur.
 src/data/items.h::gItemsInfo[ITEM_MYSTIC_TICKET].name	Mystic Ticket	Misti-ticket
 src/data/items.h::gItemsInfo[ITEM_MYSTIC_TICKET].description	A ticket required\nto board the ship\nto Navel Rock.	Tique para el barco\nque va a Roca\nOmbligo.
 src/data/items.h::gItemsInfo[ITEM_AURORA_TICKET].name	Aurora Ticket	Ori-ticket
@@ -1882,7 +1882,7 @@ src/data/items.h::gItemsInfo[ITEM_AURORA_TICKET].description	A ticket required\n
 src/data/items.h::gItemsInfo[ITEM_OLD_SEA_MAP].name	Old Sea Map	Mapa Viejo
 src/data/items.h::gItemsInfo[ITEM_OLD_SEA_MAP].description	A faded sea chart\nthat shows the way\nto a certain island.	Mapa descolorido\nque muestra el\ncamino a una isla.
 src/data/items.h::gItemsInfo[ITEM_LETTER].name	Letter	Carta a Máximo
-src/data/items.h::gItemsInfo[ITEM_LETTER].description	A letter to Steven\nfrom the President\nof the Devon Corp.	Una carta de Máximo\ndel Presidente de\nDevon S.A.
+src/data/items.h::gItemsInfo[ITEM_LETTER].description	A letter to Steven\nfrom the President\nof the Devon Corp.	Carta para Máximo\ndel presidente de\nDevon S.A.
 src/data/items.h::gItemsInfo[ITEM_DEVON_PARTS].name	Devon Parts	Piezas Devon
 src/data/items.h::gItemsInfo[ITEM_DEVON_PARTS].pluralName	Devon Parts	Piezas Devon
 src/data/items.h::gItemsInfo[ITEM_DEVON_PARTS].description	A package that\ncontains Devon's\nmachine parts.	Un paquete que\ncontiene las partes de\nla máquina de Devon.
@@ -1920,7 +1920,7 @@ src/data/items.h::gItemsInfo[ITEM_BIKE_VOUCHER].name	Bike Voucher	Bono Bici
 src/data/items.h::gItemsInfo[ITEM_BIKE_VOUCHER].description	A voucher for\nobtaining a bicycle\nfrom the Bike Shop.	Bono para conseguir\nuna bici en la\ntienda de bicis.
 src/data/items.h::gItemsInfo[ITEM_GOLD_TEETH].name	Gold Teeth	Dentadura de Oro
 src/data/items.h::gItemsInfo[ITEM_GOLD_TEETH].pluralName	Gold Teeth	Dentaduras de Oro
-src/data/items.h::gItemsInfo[ITEM_GOLD_TEETH].description	Gold dentures lost\nby the Safari\nZone's Warden.	Dentadura dorada\nperdida por Guardia\nde Zona Safari.
+src/data/items.h::gItemsInfo[ITEM_GOLD_TEETH].description	Gold dentures lost\nby the Safari\nZone's Warden.	Dentadura dorada\nperdida por el guarda\nde la Zona Safari.
 src/data/items.h::gItemsInfo[ITEM_CARD_KEY].name	Card Key	Llave Magnética
 src/data/items.h::gItemsInfo[ITEM_CARD_KEY].description	A card-type key\nthat opens locked\ndoors.	Llave en forma de\ntarjeta que abre\npuertas.
 src/data/items.h::gItemsInfo[ITEM_LIFT_KEY].name	Lift Key	Llave del Ascensor
@@ -1941,7 +1941,7 @@ src/data/items.h::gItemsInfo[ITEM_RUBY].pluralName	Rubies	Rubíes
 src/data/items.h::gItemsInfo[ITEM_RUBY].description	An exquisite, red-\nglowing gem that\nsymbolizes passion.	Una gema roja y\nbrillante que\nsimboliza la pasión.
 src/data/items.h::gItemsInfo[ITEM_SAPPHIRE].name	Sapphire	Zafiro
 src/data/items.h::gItemsInfo[ITEM_SAPPHIRE].description	A brilliant blue gem\nthat symbolizes\nhonesty.	Una gema azul brillante que\nsimboliza la honestidad.
-src/data/items.h::gItemsInfo[ITEM_ABILITY_SHIELD].name	Ability Shield	Cápsula Habilidad
+src/data/items.h::gItemsInfo[ITEM_ABILITY_SHIELD].name	Ability Shield	Escudo Habilidad
 src/data/items.h::gItemsInfo[ITEM_ABILITY_SHIELD].description	Ability changes are\nprevented for this\nitems's holder.	Impide que cambien\nla habilidad del\nportador.
 src/data/items.h::gItemsInfo[ITEM_CLEAR_AMULET].name	Clear Amulet	Amuleto Puro
 src/data/items.h::gItemsInfo[ITEM_CLEAR_AMULET].description	Stat lowering is\nprevented for this\nitems's holder.	Impide que bajen las\ncaracterísticas del\nportador.
