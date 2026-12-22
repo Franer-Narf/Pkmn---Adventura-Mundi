@@ -1,3 +1,7 @@
+## 10.8 — Abierta
+
+Corregida la desobediencia del equipo fuera de Hoenn, que afectaba a las dos ROM. Las pruebas automáticas no la detectaban porque sus Pokémon constan como obtenidos a nivel 5 o menos. Faltan las campañas jugadas por Franer. [Informe](PHASE10_8.md)
+
 ## 10.7 — Estabilización técnica
 
 Se corrigen cuatro fallos que afectaban a las dos ROM y se revisan los 125 recorridos de mGBA pendientes desde 10.2. La validación en el ordenador pasa de 33 a 44 de 44. Faltan las campañas jugadas por Franer (10.8) y el cierre de RF-02, RF-03, RF-04 y RF-19 (10.9). [Informe](PHASE10_7.md)

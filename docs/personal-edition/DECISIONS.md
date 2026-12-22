@@ -1,3 +1,7 @@
+## 10.8 — Medallas que cuentan para la obediencia
+
+Franer decide: «Las medallas iniciales bastarán, las demás no cuentan.» Se aplica así: las medallas de Hoenn, la región donde empieza la partida, fijan la obediencia en las tres regiones. Las de Johto y Kanto no la cambian. La penalización de captura por medallas que faltan sigue la misma regla, por decisión técnica. [Informe](PHASE10_8.md)
+
 ## 10.7 — Logotipo y recorridos retirados
 
 Franer autoriza la 10.7 y elige el logotipo de dos líneas («B. Dos líneas»). Doce recorridos de mGBA que probaban funciones ya eliminadas dejan de ser obligatorios y quedan como manuales, con sus sustitutos anotados. [Lista](PHASE10_7.md#recorridos-de-mgba)

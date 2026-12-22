@@ -1,3 +1,7 @@
+## 10.8 — Obediencia en las tres regiones
+
+El equipo que llega de Hoenn ya no desobedece en Johto y Kanto. La obediencia y la penalización de captura miran solo las medallas de Hoenn. [Informe](PHASE10_8.md)
+
 ## 10.7 — Adventura Mundi
 
 El juego pasa a llamarse Adventura Mundi: portada, menú principal, bienvenida, avisos y archivos (`adventuramundi.gba` y `adventuramundi-es.gba`). Corrige el marco de textos de la Mezclabayas, las ventanas que se veían encendidas de día y la consulta de un entrenador inexistente en combates sin segundo rival. Traduce al inglés los textos de Isla Privada que seguían en español en la ROM inglesa. La partida guardada se conserva; hay que cambiar una vez el nombre del `.sav`. [Informe](PHASE10_7.md)

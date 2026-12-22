@@ -1,3 +1,7 @@
+## 10.8 — Obediencia entre regiones
+
+`GlobalObedience.lua` se añade a la lista, que queda en 403 recorridos obligatorios y 43 manuales. `test/battle/capture.c` comprueba que solo las medallas de Hoenn quitan la penalización de captura. [Informe](PHASE10_8.md)
+
 ## 10.7 — Lista de recorridos y máximos de memoria
 
 `test/overworld/cases.tsv` tiene 402 recorridos obligatorios y 43 manuales. Los manuales prueban funciones retiradas o necesitan partidas que no están en el repositorio. Con `PW_RESOURCES=1`, cada recorrido anota sus máximos de memoria, sprites, paletas y tareas. [Resultados](PHASE10_7.md)
