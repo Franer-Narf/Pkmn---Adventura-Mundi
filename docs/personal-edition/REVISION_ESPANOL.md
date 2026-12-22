@@ -6,6 +6,8 @@ Franer pide una comprobación intensa de la ROM española. Está en curso.
 
 Se han leído los textos de la ROM española y se han corregido 208: Pokédex, movimientos, habilidades, objetos, bayas, menús y diálogos. La mayoría eran nombres que no coincidían con los oficiales, concordancias y frases traducidas de forma literal. Las comprobaciones de idioma, de ancho y de nombres de `tools/localization/` quedan sin avisos.
 
+Una segunda lectura, después de ver los textos en pantalla, rehace otros 179: las frases del Pokémon que acompaña a la persona, que sonaban a traducción literal, los avisos del Frente de Batalla cuando el equipo no vale, que se cortaban y decían «Los HUEVOS y hay especies que no valen participar», y varios mensajes de combate.
+
 ## Recorridos en español
 
 Los recorridos de mGBA buscaban frases en inglés, así que casi nunca se habían pasado sobre la ROM española. `test/overworld/EnglishTextMap.py` genera, a partir de `localization/es/`, una tabla que relaciona cada texto español con el inglés. Con esa tabla, cada recorrido lee la pantalla española como si fuera la inglesa, sin tocar el juego.

@@ -1317,9 +1317,9 @@ src/data/swsh_storage_system.h::sMessages[MSG_CANT_STORE_MAIL]	Mail can't be sto
 src/data/swsh_storage_system.h::sMessages[MSG_DEFAULT_BOX_SET]	New catches go to this box.	Las capturas irán a esta caja.
 src/data/swsh_storage_system.h::sMessages[MSG_DEFAULT_BOX_CLEARED]	Default box setting cleared.	Ya no hay caja inicial.
 src/data/text/follower_messages.h::sHappyMsg00	{STR_VAR_1} began poking you in the\nstomach.	¡{STR_VAR_1} te hace cosquillas\nen la tripa!
-src/data/text/follower_messages.h::sHappyMsg01	{STR_VAR_1} is happy but shy.	{STR_VAR_1} está feliz, pero se esconde.
-src/data/text/follower_messages.h::sHappyMsg02	{STR_VAR_1} is coming along happily.	{STR_VAR_1} va genial.
-src/data/text/follower_messages.h::sHappyMsg03	{STR_VAR_1} is composed.	{STR_VAR_1} va tan serenamente.
+src/data/text/follower_messages.h::sHappyMsg01	{STR_VAR_1} is happy but shy.	{STR_VAR_1} se alegra de verte,\npero le da vergüenza.
+src/data/text/follower_messages.h::sHappyMsg02	{STR_VAR_1} is coming along happily.	{STR_VAR_1} te sigue muy a gusto.
+src/data/text/follower_messages.h::sHappyMsg03	{STR_VAR_1} is composed.	{STR_VAR_1} mantiene la calma.
 src/data/text/follower_messages.h::sHappyMsg04	{STR_VAR_1} seems to be feeling\ngreat about walking with you!	¡Se nota que a {STR_VAR_1} le\nencanta pasear contigo!
 src/data/text/follower_messages.h::sHappyMsg05	{STR_VAR_1} is glowing with health.	{STR_VAR_1} está radiante.
 src/data/text/follower_messages.h::sHappyMsg06	{STR_VAR_1} looks very happy.	{STR_VAR_1} parece muy feliz.
@@ -1328,132 +1328,132 @@ src/data/text/follower_messages.h::sHappyMsg08	{STR_VAR_1} is smelling the scent
 src/data/text/follower_messages.h::sHappyMsg09	{STR_VAR_1} is jumping for joy!	¡{STR_VAR_1} da saltos de alegría!
 src/data/text/follower_messages.h::sHappyMsg10	{STR_VAR_1} is still feeling great!	¡{STR_VAR_1} sigue muy alegre!
 src/data/text/follower_messages.h::sHappyMsg11	Your POKéMON has caught the scent of\nsmoke.	Tu Pokémon ha notado un olor\na humo.
-src/data/text/follower_messages.h::sHappyMsg12	{STR_VAR_1} is poking at your belly.	{STR_VAR_1} te hurga por \nla camiseta.
+src/data/text/follower_messages.h::sHappyMsg12	{STR_VAR_1} is poking at your belly.	{STR_VAR_1} te da golpecitos\nen la barriga.
 src/data/text/follower_messages.h::sHappyMsg13	Your POKéMON stretched out its body\nand is relaxing.	Tu Pokémon se ha estirado y se\nestá relajando.
-src/data/text/follower_messages.h::sHappyMsg14	{STR_VAR_1} looks like it wants to\nlead!	¡A {STR_VAR_1} le gusta liderar!
-src/data/text/follower_messages.h::sHappyMsg15	{STR_VAR_1} is doing its best to\nkeep up with you.	{STR_VAR_1} lo está dando\ntodo para seguir contigo.
-src/data/text/follower_messages.h::sHappyMsg16	{STR_VAR_1} is happily cuddling up\nto you!	¡{STR_VAR_1} está felizmente\nabrazándose contigo!
-src/data/text/follower_messages.h::sHappyMsg17	{STR_VAR_1} is full of life!	¡{STR_VAR_1} es todo energía!
+src/data/text/follower_messages.h::sHappyMsg14	{STR_VAR_1} looks like it wants to\nlead!	¡Parece que {STR_VAR_1}\nquiere ir delante!
+src/data/text/follower_messages.h::sHappyMsg15	{STR_VAR_1} is doing its best to\nkeep up with you.	{STR_VAR_1} hace todo lo posible\npor seguirte el ritmo.
+src/data/text/follower_messages.h::sHappyMsg16	{STR_VAR_1} is happily cuddling up\nto you!	¡{STR_VAR_1} se te arrima\nla mar de feliz!
+src/data/text/follower_messages.h::sHappyMsg17	{STR_VAR_1} is full of life!	¡{STR_VAR_1} rebosa energía!
 src/data/text/follower_messages.h::sHappyMsg18	{STR_VAR_1} seems to be very happy!	¡{STR_VAR_1} está muy feliz!
-src/data/text/follower_messages.h::sHappyMsg19	{STR_VAR_1} is so happy that it\ncan't stand still!	¡{STR_VAR_1} está tan feliz\nque brinca!
-src/data/text/follower_messages.h::sHappyMsg20	{STR_VAR_1} nodded slowly.	{STR_VAR_1} asintió lentamente.
+src/data/text/follower_messages.h::sHappyMsg19	{STR_VAR_1} is so happy that it\ncan't stand still!	¡{STR_VAR_1} no deja de moverse\nde la alegría!
+src/data/text/follower_messages.h::sHappyMsg20	{STR_VAR_1} nodded slowly.	{STR_VAR_1} asiente despacio.
 src/data/text/follower_messages.h::sHappyMsg21	{STR_VAR_1} is very eager!	¡{STR_VAR_1} tiene muchas ganas!
-src/data/text/follower_messages.h::sHappyMsg22	{STR_VAR_1} is wandering around and\nlistening to the different sounds.	{STR_VAR_1} está deambulando y\nescuchando los sonidos.
-src/data/text/follower_messages.h::sHappyMsg23	{STR_VAR_1} looks very interested.	{STR_VAR_1} parece con interés\npor algo.
-src/data/text/follower_messages.h::sHappyMsg24	{STR_VAR_1} is somehow forcing\nitself to keep going.	{STR_VAR_1} se está esforzando\nen seguir adelante.
-src/data/text/follower_messages.h::sHappyMsg25	{STR_VAR_1} gave you a sunny look!	¡{STR_VAR_1} te mira radiante!
-src/data/text/follower_messages.h::sHappyMsg26	{STR_VAR_1} gives you a happy look\nand a smile.	{STR_VAR_1} te mira feliz\ny parece sonreír.
+src/data/text/follower_messages.h::sHappyMsg22	{STR_VAR_1} is wandering around and\nlistening to the different sounds.	{STR_VAR_1} va de un lado a otro\nescuchando los sonidos.
+src/data/text/follower_messages.h::sHappyMsg23	{STR_VAR_1} looks very interested.	Parece que algo le interesa\nmucho a {STR_VAR_1}.
+src/data/text/follower_messages.h::sHappyMsg24	{STR_VAR_1} is somehow forcing\nitself to keep going.	{STR_VAR_1} saca fuerzas de donde\npuede para seguir adelante.
+src/data/text/follower_messages.h::sHappyMsg25	{STR_VAR_1} gave you a sunny look!	¡{STR_VAR_1} te mira con una\nsonrisa radiante!
+src/data/text/follower_messages.h::sHappyMsg26	{STR_VAR_1} gives you a happy look\nand a smile.	{STR_VAR_1} te mira con cara de\nfelicidad y sonríe.
 src/data/text/follower_messages.h::sHappyMsg27	Your POKéMON is smelling the scent\nof flowers.	Tu Pokémon está oliendo el\naroma de las flores.
-src/data/text/follower_messages.h::sHappyMsg28	{STR_VAR_1} seems very happy to see\nyou!	¡A {STR_VAR_1} le encanta\nverte a su lado!
-src/data/text/follower_messages.h::sHappyMsg29	{STR_VAR_1} faced this way and\ngrinned.	{STR_VAR_1} te miró y\nsonrió.
-src/data/text/follower_messages.h::sHappyMsg30	{STR_VAR_1} happily cuddled up to\nyou!	{STR_VAR_1} se acurruca contigo…
-src/data/text/follower_messages.h::sHappyMsg31	Your POKéMON seems happy about the\ngreat weather.	Tu Pokémon parece disfrutar\ndel buen tiempo.
-src/data/text/follower_messages.h::sHappyMsg32	{STR_VAR_1} is very composed and\nsure of itself!	¡{STR_VAR_1} confía en ti!
-src/data/text/follower_messages.h::sNeutralMsg00	{STR_VAR_1} is steadily poking at\nthe ground.	{STR_VAR_1} está picoteando el\nsuelo constantemente.
+src/data/text/follower_messages.h::sHappyMsg28	{STR_VAR_1} seems very happy to see\nyou!	¡{STR_VAR_1} se alegra mucho\nde verte!
+src/data/text/follower_messages.h::sHappyMsg29	{STR_VAR_1} faced this way and\ngrinned.	{STR_VAR_1} se gira hacia ti\ny sonríe.
+src/data/text/follower_messages.h::sHappyMsg30	{STR_VAR_1} happily cuddled up to\nyou!	¡{STR_VAR_1} se acurruca\ncontigo muy feliz!
+src/data/text/follower_messages.h::sHappyMsg31	Your POKéMON seems happy about the\ngreat weather.	Tu Pokémon está feliz con el\nbuen tiempo que hace.
+src/data/text/follower_messages.h::sHappyMsg32	{STR_VAR_1} is very composed and\nsure of itself!	¡{STR_VAR_1} está en calma y con\nmucha confianza!
+src/data/text/follower_messages.h::sNeutralMsg00	{STR_VAR_1} is steadily poking at\nthe ground.	{STR_VAR_1} no para de darle\ntoquecitos al suelo.
 src/data/text/follower_messages.h::sNeutralMsg01	{STR_VAR_1} is standing guard.	{STR_VAR_1} está de guardia.
-src/data/text/follower_messages.h::sNeutralMsg02	{STR_VAR_1} is staring patiently at\nnothing at all.	{STR_VAR_1} está mirando a la\nnada.
-src/data/text/follower_messages.h::sNeutralMsg03	{STR_VAR_1} is wandering around.	{STR_VAR_1} está deambulando.
-src/data/text/follower_messages.h::sNeutralMsg04	Your POKéMON yawned loudly!	¡Tu Pokémon ha bostezado con\nmucho ruido!
+src/data/text/follower_messages.h::sNeutralMsg02	{STR_VAR_1} is staring patiently at\nnothing at all.	{STR_VAR_1} se ha quedado mirando\na la nada.
+src/data/text/follower_messages.h::sNeutralMsg03	{STR_VAR_1} is wandering around.	{STR_VAR_1} da vueltas por aquí.
+src/data/text/follower_messages.h::sNeutralMsg04	Your POKéMON yawned loudly!	¡Tu Pokémon ha soltado un buen\nbostezo!
 src/data/text/follower_messages.h::sNeutralMsg05	Your POKéMON is looking around\nrestlessly.	Tu Pokémon mira a todos lados\nsin descanso.
-src/data/text/follower_messages.h::sNeutralMsg06	{STR_VAR_1} is looking this way and\nsmiling.	{STR_VAR_1} te está mirando\nsonriente.
-src/data/text/follower_messages.h::sNeutralMsg07	{STR_VAR_1} is gazing around\nrestlessly.	{STR_VAR_1} está mirando alrededor\ninquieto.
-src/data/text/follower_messages.h::sNeutralMsg08	{STR_VAR_1} let out a battle cry.	{STR_VAR_1} soltó un grito de batalla.
+src/data/text/follower_messages.h::sNeutralMsg06	{STR_VAR_1} is looking this way and\nsmiling.	{STR_VAR_1} te mira y sonríe.
+src/data/text/follower_messages.h::sNeutralMsg07	{STR_VAR_1} is gazing around\nrestlessly.	{STR_VAR_1} mira a su alrededor\nsin parar.
+src/data/text/follower_messages.h::sNeutralMsg08	{STR_VAR_1} let out a battle cry.	{STR_VAR_1} suelta un grito\nde guerra.
 src/data/text/follower_messages.h::sNeutralMsg09	{STR_VAR_1} danced a wonderful\ndance!	¡{STR_VAR_1} ha bailado una\ndanza maravillosa!
-src/data/text/follower_messages.h::sNeutralMsg10	{STR_VAR_1} is very eager.	{STR_VAR_1} tiene mucha ansia.
-src/data/text/follower_messages.h::sNeutralMsg11	{STR_VAR_1} is staring intently into\nthe distance.	{STR_VAR_1} está mirando fijamente\na la distancia.
-src/data/text/follower_messages.h::sNeutralMsg12	{STR_VAR_1} is on the lookout!	¡{STR_VAR_1} está alerta!
-src/data/text/follower_messages.h::sNeutralMsg13	{STR_VAR_1} looked off into the\ndistance and barked!	{STR_VAR_1} miró a lo lejos y ¡ladró!
+src/data/text/follower_messages.h::sNeutralMsg10	{STR_VAR_1} is very eager.	{STR_VAR_1} tiene muchas ganas\nde hacer algo.
+src/data/text/follower_messages.h::sNeutralMsg11	{STR_VAR_1} is staring intently into\nthe distance.	{STR_VAR_1} mira fijamente\na lo lejos.
+src/data/text/follower_messages.h::sNeutralMsg12	{STR_VAR_1} is on the lookout!	¡{STR_VAR_1} está al acecho!
+src/data/text/follower_messages.h::sNeutralMsg13	{STR_VAR_1} looked off into the\ndistance and barked!	¡{STR_VAR_1} ha mirado a lo lejos\ny ha ladrado!
 src/data/text/follower_messages.h::sSadMsg00	{STR_VAR_1} is dizzy.	{STR_VAR_1} se ha mareado.
 src/data/text/follower_messages.h::sSadMsg01	{STR_VAR_1} is stepping on your\nfeet!	¡{STR_VAR_1} te está pisando\nlos pies!
-src/data/text/follower_messages.h::sSadMsg02	{STR_VAR_1} seems a little tired.	{STR_VAR_1} parece que se cansa.
-src/data/text/follower_messages.h::sSadMsg03	{STR_VAR_1} is not happy.	{STR_VAR_1} no está feliz.
+src/data/text/follower_messages.h::sSadMsg02	{STR_VAR_1} seems a little tired.	{STR_VAR_1} parece tener algo\nde cansancio.
+src/data/text/follower_messages.h::sSadMsg03	{STR_VAR_1} is not happy.	A {STR_VAR_1} se le ve triste.
 src/data/text/follower_messages.h::sSadMsg04	{STR_VAR_1} is going to fall down!\n	¡{STR_VAR_1} está dando tumbos!\n
 src/data/text/follower_messages.h::sSadMsg05	{STR_VAR_1} seems to be about to\nfall over!	¡Parece que {STR_VAR_1}\nestá a punto de caerse!
-src/data/text/follower_messages.h::sSadMsg06	{STR_VAR_1} is trying very hard to\nkeep up with you…	{STR_VAR_1} hace un gran esfuerzo\n para seguirte el ritmo…
+src/data/text/follower_messages.h::sSadMsg06	{STR_VAR_1} is trying very hard to\nkeep up with you…	{STR_VAR_1} hace un gran esfuerzo\npara seguirte el ritmo…
 src/data/text/follower_messages.h::sSadMsg07	{STR_VAR_1} is nervous.	{STR_VAR_1} parece un manojo\nde nervios.
 src/data/text/follower_messages.h::sUpsetMsg00	{STR_VAR_1} seems unhappy somehow…	{STR_VAR_1} parece triste…
 src/data/text/follower_messages.h::sUpsetMsg01	{STR_VAR_1} is making an unhappy\nface.	{STR_VAR_1} está haciendo pucheros…
 src/data/text/follower_messages.h::sUpsetMsg02	…Your POKéMON seems a little\ncold.	… Parece que tu Pokémon tiene\nun poco de frío.
-src/data/text/follower_messages.h::sUpsetMsg03	{STR_VAR_1} is taking shelter in the\ngrass from the rain.	{STR_VAR_1} se está cubriendo de la lluvia\ncon la hierba.
-src/data/text/follower_messages.h::sAngryMsg00	{STR_VAR_1} let out a roar!	¡{STR_VAR_1} está rugiendo!
+src/data/text/follower_messages.h::sUpsetMsg03	{STR_VAR_1} is taking shelter in the\ngrass from the rain.	{STR_VAR_1} se resguarda de la\nlluvia entre la hierba.
+src/data/text/follower_messages.h::sAngryMsg00	{STR_VAR_1} let out a roar!	¡{STR_VAR_1} ha soltado un rugido!
 src/data/text/follower_messages.h::sAngryMsg01	{STR_VAR_1} is making a face like\nit's angry!	¡{STR_VAR_1} está poniendo\ncara de enfado!
-src/data/text/follower_messages.h::sAngryMsg02	{STR_VAR_1} seems to be angry for\nsome reason.	A {STR_VAR_1} parece que\nalgo le enfada.
+src/data/text/follower_messages.h::sAngryMsg02	{STR_VAR_1} seems to be angry for\nsome reason.	Parece que {STR_VAR_1} se ha\nenfadado por algo.
 src/data/text/follower_messages.h::sAngryMsg03	Your POKéMON turned to face the\nother way, showing a defiant face.	Tu Pokémon te ha vuelto la cara,\ncon gesto desafiante.
-src/data/text/follower_messages.h::sAngryMsg04	{STR_VAR_1} cried out.	{STR_VAR_1} está lloriqueando
-src/data/text/follower_messages.h::sPensiveMsg00	{STR_VAR_1} is looking down\nsteadily.	{STR_VAR_1} está observando el suelo\ncon intensidad.
-src/data/text/follower_messages.h::sPensiveMsg01	{STR_VAR_1} is surveying the area.	{STR_VAR_1} está observando el área.
-src/data/text/follower_messages.h::sPensiveMsg02	{STR_VAR_1} is peering down.	{STR_VAR_1} está mirando hacia abajo.
-src/data/text/follower_messages.h::sPensiveMsg03	{STR_VAR_1} is somehow fighting off\nsleep…	{STR_VAR_1} de alguna manera está\nluchando contra el sueño…
-src/data/text/follower_messages.h::sPensiveMsg04	{STR_VAR_1} seems to be wandering\naround.	{STR_VAR_1} parece estar deambulando.
-src/data/text/follower_messages.h::sPensiveMsg05	{STR_VAR_1} is looking around\nabsentmindedly.	{STR_VAR_1} está mirando alrededor\nsin hacer caso.
-src/data/text/follower_messages.h::sPensiveMsg06	{STR_VAR_1} yawned very loudly!	¡{STR_VAR_1} bostezó muy fuerte!
-src/data/text/follower_messages.h::sPensiveMsg07	{STR_VAR_1} is relaxing comfortably.	{STR_VAR_1} está relajado.
-src/data/text/follower_messages.h::sPensiveMsg08	{STR_VAR_1} is staring steadfastly\nat your face.	{STR_VAR_1} te mira fijamente\na la cara.
-src/data/text/follower_messages.h::sPensiveMsg09	{STR_VAR_1} is staring intently at\nyour face.	{STR_VAR_1} te mira intensamente\na la cara.
-src/data/text/follower_messages.h::sPensiveMsg10	{STR_VAR_1} is focusing its\nattention on you.	{STR_VAR_1} está enfocando su\natención en ti.
-src/data/text/follower_messages.h::sPensiveMsg11	{STR_VAR_1} is staring into the\ndepths.	{STR_VAR_1} está mirando al\nvacío.
-src/data/text/follower_messages.h::sPensiveMsg12	{STR_VAR_1} is sniffing at the\nground.	{STR_VAR_1} está olfateando el\nsuelo.
-src/data/text/follower_messages.h::sPensiveMsg13	Your POKéMON is staring intently at\nnothing.	Tu Pokémon está mirando con\nla vista perdida.
-src/data/text/follower_messages.h::sPensiveMsg14	{STR_VAR_1} focused with a sharp\ngaze!	¡{STR_VAR_1} se ha concentrado con\nuna mirada penetrante!
-src/data/text/follower_messages.h::sPensiveMsg15	{STR_VAR_1} is concentrating.	{STR_VAR_1} está concentrado.
-src/data/text/follower_messages.h::sPensiveMsg16	{STR_VAR_1} faced this way and\nnodded.	{STR_VAR_1} miró hacia aquí y\nasintió.
-src/data/text/follower_messages.h::sPensiveMsg17	{STR_VAR_1} seems a bit nervous…	{STR_VAR_1} parece nervioso…
-src/data/text/follower_messages.h::sPensiveMsg18	{STR_VAR_1} is looking at your\nfootprints.	{STR_VAR_1} está mirando tus pisadas.
-src/data/text/follower_messages.h::sPensiveMsg19	{STR_VAR_1} is staring straight into\nyour eyes.	{STR_VAR_1} te mira fijamente.
-src/data/text/follower_messages.h::sLoveMsg00	{STR_VAR_1} suddenly started walking\ncloser!	¡{STR_VAR_1} comenzó a acercarse!
-src/data/text/follower_messages.h::sLoveMsg01	{STR_VAR_1} cheeks are becoming\nrosy!	¡{STR_VAR_1} tiene las mejillas\nrosadas!
-src/data/text/follower_messages.h::sLoveMsg02	Woah! {STR_VAR_1} suddenly hugged\nyou!	¡Guau! {STR_VAR_1} te abrazó!
-src/data/text/follower_messages.h::sLoveMsg03	Woah! {STR_VAR_1} is suddenly\nplayful!	¡Guau! {STR_VAR_1} está juguetón!
-src/data/text/follower_messages.h::sLoveMsg04	{STR_VAR_1} is rubbing against your\nlegs!	¡{STR_VAR_1} está frotándose contra\ntus piernas!
+src/data/text/follower_messages.h::sAngryMsg04	{STR_VAR_1} cried out.	{STR_VAR_1} ha soltado un grito.
+src/data/text/follower_messages.h::sPensiveMsg00	{STR_VAR_1} is looking down\nsteadily.	{STR_VAR_1} no aparta la vista\ndel suelo.
+src/data/text/follower_messages.h::sPensiveMsg01	{STR_VAR_1} is surveying the area.	{STR_VAR_1} examina la zona.
+src/data/text/follower_messages.h::sPensiveMsg02	{STR_VAR_1} is peering down.	{STR_VAR_1} mira hacia abajo.
+src/data/text/follower_messages.h::sPensiveMsg03	{STR_VAR_1} is somehow fighting off\nsleep…	{STR_VAR_1} lucha como puede\ncontra el sueño…
+src/data/text/follower_messages.h::sPensiveMsg04	{STR_VAR_1} seems to be wandering\naround.	Parece que {STR_VAR_1}\nda vueltas sin rumbo.
+src/data/text/follower_messages.h::sPensiveMsg05	{STR_VAR_1} is looking around\nabsentmindedly.	{STR_VAR_1} mira a su alrededor\nsin prestar atención.
+src/data/text/follower_messages.h::sPensiveMsg06	{STR_VAR_1} yawned very loudly!	¡{STR_VAR_1} ha soltado un\nbostezo enorme!
+src/data/text/follower_messages.h::sPensiveMsg07	{STR_VAR_1} is relaxing comfortably.	{STR_VAR_1} descansa a gusto.
+src/data/text/follower_messages.h::sPensiveMsg08	{STR_VAR_1} is staring steadfastly\nat your face.	{STR_VAR_1} te mira a la cara\nsin pestañear.
+src/data/text/follower_messages.h::sPensiveMsg09	{STR_VAR_1} is staring intently at\nyour face.	{STR_VAR_1} te mira a la cara\ncon mucha atención.
+src/data/text/follower_messages.h::sPensiveMsg10	{STR_VAR_1} is focusing its\nattention on you.	{STR_VAR_1} tiene toda su\natención puesta en ti.
+src/data/text/follower_messages.h::sPensiveMsg11	{STR_VAR_1} is staring into the\ndepths.	{STR_VAR_1} mira hacia las\nprofundidades.
+src/data/text/follower_messages.h::sPensiveMsg12	{STR_VAR_1} is sniffing at the\nground.	{STR_VAR_1} olfatea el suelo.
+src/data/text/follower_messages.h::sPensiveMsg13	Your POKéMON is staring intently at\nnothing.	Tu Pokémon tiene la vista\nperdida.
+src/data/text/follower_messages.h::sPensiveMsg14	{STR_VAR_1} focused with a sharp\ngaze!	¡{STR_VAR_1} se ha concentrado,\ncon la mirada penetrante!
+src/data/text/follower_messages.h::sPensiveMsg15	{STR_VAR_1} is concentrating.	{STR_VAR_1} se está concentrando.
+src/data/text/follower_messages.h::sPensiveMsg16	{STR_VAR_1} faced this way and\nnodded.	{STR_VAR_1} te mira y asiente.
+src/data/text/follower_messages.h::sPensiveMsg17	{STR_VAR_1} seems a bit nervous…	Parece que algo pone nervioso\na {STR_VAR_1}…
+src/data/text/follower_messages.h::sPensiveMsg18	{STR_VAR_1} is looking at your\nfootprints.	{STR_VAR_1} mira las huellas\nque dejas.
+src/data/text/follower_messages.h::sPensiveMsg19	{STR_VAR_1} is staring straight into\nyour eyes.	{STR_VAR_1} te mira a los ojos.
+src/data/text/follower_messages.h::sLoveMsg00	{STR_VAR_1} suddenly started walking\ncloser!	¡{STR_VAR_1} se ha puesto a andar\nmás cerca de ti!
+src/data/text/follower_messages.h::sLoveMsg01	{STR_VAR_1} cheeks are becoming\nrosy!	¡A {STR_VAR_1} se le ponen\nlas mejillas coloradas!
+src/data/text/follower_messages.h::sLoveMsg02	Woah! {STR_VAR_1} suddenly hugged\nyou!	¡Guau! ¡{STR_VAR_1} te ha dado\nun abrazo!
+src/data/text/follower_messages.h::sLoveMsg03	Woah! {STR_VAR_1} is suddenly\nplayful!	¡Guau! ¡A {STR_VAR_1} le han\nentrado ganas de jugar!
+src/data/text/follower_messages.h::sLoveMsg04	{STR_VAR_1} is rubbing against your\nlegs!	¡{STR_VAR_1} se frota contra\ntus piernas!
 src/data/text/follower_messages.h::sLoveMsg05	{STR_VAR_1} blushes.	{STR_VAR_1} se sonroja.
-src/data/text/follower_messages.h::sLoveMsg06	Ah! {STR_VAR_1} cuddles you!	¡Ah! {STR_VAR_1} te abraza!
+src/data/text/follower_messages.h::sLoveMsg06	Ah! {STR_VAR_1} cuddles you!	¡Ah! ¡{STR_VAR_1} se acurruca\ncontigo!
 src/data/text/follower_messages.h::sLoveMsg07	{STR_VAR_1} is regarding you with\nadoration!	¡{STR_VAR_1} te mira con\nadoración!
-src/data/text/follower_messages.h::sLoveMsg08	{STR_VAR_1} got closer to you.	{STR_VAR_1} se acercó más a ti.
-src/data/text/follower_messages.h::sLoveMsg09	{STR_VAR_1} is keeping close to your\nfeet.	{STR_VAR_1} está cerca de\ntus pies.
+src/data/text/follower_messages.h::sLoveMsg08	{STR_VAR_1} got closer to you.	{STR_VAR_1} se ha acercado a ti.
+src/data/text/follower_messages.h::sLoveMsg09	{STR_VAR_1} is keeping close to your\nfeet.	{STR_VAR_1} no se aparta\nde tus pies.
 src/data/text/follower_messages.h::sSurpriseMsg00	{STR_VAR_1} is in danger of falling\nover!	¡{STR_VAR_1} está a punto de\ncaerse!
 src/data/text/follower_messages.h::sSurpriseMsg01	{STR_VAR_1} bumped into you!	¡{STR_VAR_1} ha chocado contigo!
-src/data/text/follower_messages.h::sSurpriseMsg02	{STR_VAR_1} doesn't seem to be used\nto its own name yet.	{STR_VAR_1} no se acostumbra\na su nombre.
-src/data/text/follower_messages.h::sSurpriseMsg03	{STR_VAR_1} is peering down.	{STR_VAR_1} está mirando hacia abajo.
-src/data/text/follower_messages.h::sSurpriseMsg04	Your POKéMON stumbled and nearly\nfell!	¡Tu Pokémon tropezó y casi\nse cae!
+src/data/text/follower_messages.h::sSurpriseMsg02	{STR_VAR_1} doesn't seem to be used\nto its own name yet.	Parece que {STR_VAR_1} aún no se\nha acostumbrado a su nombre.
+src/data/text/follower_messages.h::sSurpriseMsg03	{STR_VAR_1} is peering down.	{STR_VAR_1} mira hacia abajo.
+src/data/text/follower_messages.h::sSurpriseMsg04	Your POKéMON stumbled and nearly\nfell!	¡Tu Pokémon ha tropezado y casi\nse cae!
 src/data/text/follower_messages.h::sSurpriseMsg05	{STR_VAR_1} feels something and is\nhowling!	¡{STR_VAR_1} ha percibido algo\ny aúlla!
-src/data/text/follower_messages.h::sSurpriseMsg06	{STR_VAR_1} seems refreshed!	¡{STR_VAR_1} parece revitalizado!
-src/data/text/follower_messages.h::sSurpriseMsg07	{STR_VAR_1} suddenly turned around\nand started barking!	¡{STR_VAR_1} se ha dado la vuelta\nde repente y ha empezado a ladrar!
+src/data/text/follower_messages.h::sSurpriseMsg06	{STR_VAR_1} seems refreshed!	¡{STR_VAR_1} ha recuperado\nlas fuerzas!
+src/data/text/follower_messages.h::sSurpriseMsg07	{STR_VAR_1} suddenly turned around\nand started barking!	¡{STR_VAR_1} se ha dado la vuelta\ny se ha puesto a ladrar!
 src/data/text/follower_messages.h::sSurpriseMsg08	{STR_VAR_1} suddenly turned around!	¡{STR_VAR_1} se ha dado la vuelta!
-src/data/text/follower_messages.h::sSurpriseMsg09	Your POKéMON was surprised that you\nsuddenly spoke to it!	¡Tu Pokémon se sorprendió de que le\nhablaras de repente!
-src/data/text/follower_messages.h::sSurpriseMsg10	Sniff sniff, something smells really\ngood!	Sniff sniff, ¡algo huele\nrealmente bien!
-src/data/text/follower_messages.h::sSurpriseMsg11	{STR_VAR_1} feels refreshed.	¡{STR_VAR_1} tiene energías\nrenovadas!
-src/data/text/follower_messages.h::sSurpriseMsg12	{STR_VAR_1} is wobbling and seems\nabout to fall over.	{STR_VAR_1} está tambaleándose y\nparece a punto de caerse.
-src/data/text/follower_messages.h::sSurpriseMsg13	{STR_VAR_1} is in danger of falling\nover.	{STR_VAR_1} está en peligro de\ncaerse.
-src/data/text/follower_messages.h::sSurpriseMsg14	{STR_VAR_1} is walking along\ncautiously.	{STR_VAR_1} está caminando con\ncautela.
-src/data/text/follower_messages.h::sSurpriseMsg15	{STR_VAR_1} is getting tense with\nnervous energy.	{STR_VAR_1} se está poniendo tenso\npor la energía nerviosa.
+src/data/text/follower_messages.h::sSurpriseMsg09	Your POKéMON was surprised that you\nsuddenly spoke to it!	¡Tu Pokémon no se esperaba que\nle hablaras!
+src/data/text/follower_messages.h::sSurpriseMsg10	Sniff sniff, something smells really\ngood!	Snif, snif… ¡Algo huele\nde maravilla!
+src/data/text/follower_messages.h::sSurpriseMsg11	{STR_VAR_1} feels refreshed.	{STR_VAR_1} ha recuperado\nlas energías.
+src/data/text/follower_messages.h::sSurpriseMsg12	{STR_VAR_1} is wobbling and seems\nabout to fall over.	{STR_VAR_1} se tambalea y parece\nque se va a caer.
+src/data/text/follower_messages.h::sSurpriseMsg13	{STR_VAR_1} is in danger of falling\nover.	{STR_VAR_1} está a punto\nde caerse.
+src/data/text/follower_messages.h::sSurpriseMsg14	{STR_VAR_1} is walking along\ncautiously.	{STR_VAR_1} camina con cuidado.
+src/data/text/follower_messages.h::sSurpriseMsg15	{STR_VAR_1} is getting tense with\nnervous energy.	{STR_VAR_1} se está poniendo\nen tensión.
 src/data/text/follower_messages.h::sSurpriseMsg16	{STR_VAR_1} sensed something strange\nand was surprised!	¡{STR_VAR_1} ha notado algo raro\ny se ha llevado una sorpresa!
-src/data/text/follower_messages.h::sSurpriseMsg17	{STR_VAR_1} is scared and snuggled\nup to you!	¡{STR_VAR_1} tiene miedo y se ha\nacurrucado a tu lado!
-src/data/text/follower_messages.h::sSurpriseMsg18	{STR_VAR_1} is feeling an unusual\npresence…	{STR_VAR_1} está sintiendo una\npresencia inusual…
-src/data/text/follower_messages.h::sSurpriseMsg19	{STR_VAR_1} is getting tense with\nnervous energy.	{STR_VAR_1} se está poniendo tenso\npor la energía nerviosa.
-src/data/text/follower_messages.h::sSurpriseMsg20	{STR_VAR_1} seems to be very\nsurprised that it is raining!	¡{STR_VAR_1} parece sorprenderse\npor la lluvia!
-src/data/text/follower_messages.h::sCuriousMsg00	Your POKéMON is looking around\nrestlessly for something.	Tu Pokémon busca algo\nsin descanso.
+src/data/text/follower_messages.h::sSurpriseMsg17	{STR_VAR_1} is scared and snuggled\nup to you!	¡{STR_VAR_1} tiene miedo y se\nacurruca a tu lado!
+src/data/text/follower_messages.h::sSurpriseMsg18	{STR_VAR_1} is feeling an unusual\npresence…	{STR_VAR_1} nota una presencia\nextraña…
+src/data/text/follower_messages.h::sSurpriseMsg19	{STR_VAR_1} is getting tense with\nnervous energy.	{STR_VAR_1} se está poniendo\nen tensión.
+src/data/text/follower_messages.h::sSurpriseMsg20	{STR_VAR_1} seems to be very\nsurprised that it is raining!	¡A {STR_VAR_1} le sorprende\nmucho que llueva!
+src/data/text/follower_messages.h::sCuriousMsg00	Your POKéMON is looking around\nrestlessly for something.	Tu Pokémon busca algo sin parar.
 src/data/text/follower_messages.h::sCuriousMsg01	Your POKéMON wasn't watching where\nit was going and ran into you!	¡Tu Pokémon no miraba por\ndónde iba y chocó contigo!
 src/data/text/follower_messages.h::sCuriousMsg02	Sniff, sniff! Is there something\nnearby?	¡Snif, snif! ¿Habrá algo\npor aquí cerca?
-src/data/text/follower_messages.h::sCuriousMsg03	{STR_VAR_1} is rolling a pebble\naround playfully.	{STR_VAR_1} está rodando una piedrita\nde manera juguetona.
-src/data/text/follower_messages.h::sCuriousMsg04	{STR_VAR_1} is wandering around and\nsearching for something.	{STR_VAR_1} mira alrededor\nbuscando algo…
-src/data/text/follower_messages.h::sCuriousMsg05	{STR_VAR_1} is sniffing at you.	{STR_VAR_1} te está olfateando.
-src/data/text/follower_messages.h::sCuriousMsg06	{STR_VAR_1} seems to be a little\nhesitant…	{STR_VAR_1} parece estar un poco\nindeciso…
-src/data/text/follower_messages.h::sMusicMsg00	{STR_VAR_1} is showing off its\nagility!	¡{STR_VAR_1} está luciendo su\nagilidad!
+src/data/text/follower_messages.h::sCuriousMsg03	{STR_VAR_1} is rolling a pebble\naround playfully.	{STR_VAR_1} juega a hacer rodar\nuna piedrecita.
+src/data/text/follower_messages.h::sCuriousMsg04	{STR_VAR_1} is wandering around and\nsearching for something.	{STR_VAR_1} va de un lado a otro\nbuscando algo.
+src/data/text/follower_messages.h::sCuriousMsg05	{STR_VAR_1} is sniffing at you.	{STR_VAR_1} te está olisqueando.
+src/data/text/follower_messages.h::sCuriousMsg06	{STR_VAR_1} seems to be a little\nhesitant…	{STR_VAR_1} parece tener dudas…
+src/data/text/follower_messages.h::sMusicMsg00	{STR_VAR_1} is showing off its\nagility!	¡{STR_VAR_1} presume de agilidad!
 src/data/text/follower_messages.h::sMusicMsg01	{STR_VAR_1} is moving around\nhappily!	¡{STR_VAR_1} se mueve con\nalegría!
-src/data/text/follower_messages.h::sMusicMsg02	Woah! {STR_VAR_1} suddenly started\ndancing in happiness!	¡Guau! {STR_VAR_1} de repente comenzó\na bailar de alegría!
+src/data/text/follower_messages.h::sMusicMsg02	Woah! {STR_VAR_1} suddenly started\ndancing in happiness!	¡Guau! ¡{STR_VAR_1} se ha puesto\na bailar de alegría!
 src/data/text/follower_messages.h::sMusicMsg03	{STR_VAR_1} is steadily keeping up\nwith you!	¡{STR_VAR_1} te sigue el paso sin\nproblemas!
-src/data/text/follower_messages.h::sMusicMsg04	{STR_VAR_1} seems to want to play\nwith you.	{STR_VAR_1} parece querer jugar\ncontigo.
-src/data/text/follower_messages.h::sMusicMsg05	{STR_VAR_1} is happy skipping about.	{STR_VAR_1} está saltando de alegría.
-src/data/text/follower_messages.h::sMusicMsg06	{STR_VAR_1} is singing and humming.	{STR_VAR_1} está cantando y tarareando.
+src/data/text/follower_messages.h::sMusicMsg04	{STR_VAR_1} seems to want to play\nwith you.	Parece que {STR_VAR_1}\nquiere jugar contigo.
+src/data/text/follower_messages.h::sMusicMsg05	{STR_VAR_1} is happy skipping about.	{STR_VAR_1} da brincos de alegría.
+src/data/text/follower_messages.h::sMusicMsg06	{STR_VAR_1} is singing and humming.	{STR_VAR_1} canta y tararea.
 src/data/text/follower_messages.h::sMusicMsg07	{STR_VAR_1} is nipping at your feet!	¡{STR_VAR_1} te mordisquea los\npies!
 src/data/text/follower_messages.h::sMusicMsg08	{STR_VAR_1} turns around and looks\nat you.	{STR_VAR_1} se da la vuelta\ny te mira.
-src/data/text/follower_messages.h::sMusicMsg09	{STR_VAR_1} is working hard to show\noff its mighty power!	¡{STR_VAR_1} se esfuerza por lucir\nsu gran poder!
-src/data/text/follower_messages.h::sMusicMsg10	Whoa! {STR_VAR_1} suddenly danced in\nhappiness!	¡Guau! {STR_VAR_1} de repente bailó de\nalegría!
+src/data/text/follower_messages.h::sMusicMsg09	{STR_VAR_1} is working hard to show\noff its mighty power!	¡{STR_VAR_1} se esfuerza por\npresumir de su gran fuerza!
+src/data/text/follower_messages.h::sMusicMsg10	Whoa! {STR_VAR_1} suddenly danced in\nhappiness!	¡Hala! ¡{STR_VAR_1} se ha marcado\nun baile de alegría!
 src/data/text/follower_messages.h::sMusicMsg11	{STR_VAR_1} is cheerful!	¡{STR_VAR_1} está de buen humor!
 src/data/text/follower_messages.h::sMusicMsg12	{STR_VAR_1} is jumping around in a\ncarefree way!	¡{STR_VAR_1} da saltos sin\npreocuparse de nada!
 src/data/text/follower_messages.h::sMusicMsg13	Your POKéMON seems to be smelling a\nnostalgically familiar scent…	Parece que tu Pokémon huele un\naroma que le trae recuerdos…
-src/data/text/follower_messages.h::sMusicMsg14	{STR_VAR_1} is very happy about the\nrain.	{STR_VAR_1} ama la lluvia.
-src/data/text/follower_messages.h::sPoisonedMsg00	{STR_VAR_1} is shivering with the\neffects of being poisoned.	{STR_VAR_1} está temblando por los\nefectos del veneno.
+src/data/text/follower_messages.h::sMusicMsg14	{STR_VAR_1} is very happy about the\nrain.	{STR_VAR_1} está muy feliz\ncon la lluvia.
+src/data/text/follower_messages.h::sPoisonedMsg00	{STR_VAR_1} is shivering with the\neffects of being poisoned.	{STR_VAR_1} tiembla por culpa\ndel veneno.
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_2003RegionalTourney	2003 REGIONAL TOURNEY	TORNEO REGIONAL 2003
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart2_Champion	CHAMPION RIBBON	CINTA CAMPEÓN
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_2003NationalTourney	2003 NATIONAL TOURNEY	TORNEO NACIONAL 2003
@@ -2265,61 +2265,61 @@ src/fishing.c::sText_OhABite	Oh! A bite!	¡Eh! ¡Han picado!
 src/fishing.c::sText_PokemonOnHook	A POKéMON's on the hook!{PAUSE_UNTIL_PRESS}	¡Un Pokémon ha picado!{PAUSE_UNTIL_PRESS}
 src/fishing.c::sText_NotEvenANibble	Not even a nibble…{PAUSE_UNTIL_PRESS}	No ha picado ni uno…{PAUSE_UNTIL_PRESS}
 src/fishing.c::sText_ItGotAway	It got away…{PAUSE_UNTIL_PRESS}	Se ha escapado…{PAUSE_UNTIL_PRESS}
-src/follower_helper.c::sCondMsg00	{STR_VAR_1} danced happily.	{STR_VAR_1} bailó felizmente.
-src/follower_helper.c::sCondMsg01	{STR_VAR_1} danced beautifully.	{STR_VAR_1} bailó hermosamente.
-src/follower_helper.c::sCondMsg02	{STR_VAR_1} emitted fire and shouted.	{STR_VAR_1} emitió fuego y rugió.
+src/follower_helper.c::sCondMsg00	{STR_VAR_1} danced happily.	{STR_VAR_1} baila de felicidad.
+src/follower_helper.c::sCondMsg01	{STR_VAR_1} danced beautifully.	{STR_VAR_1} baila de maravilla.
+src/follower_helper.c::sCondMsg02	{STR_VAR_1} emitted fire and shouted.	{STR_VAR_1} echa fuego y ruge.
 src/follower_helper.c::sCondMsg03	{STR_VAR_1} is vigorously producing\nfire!	¡{STR_VAR_1} echa fuego con\nmucha energía!
 src/follower_helper.c::sCondMsg04	{STR_VAR_1} spat fire!	¡{STR_VAR_1} ha escupido fuego!
 src/follower_helper.c::sCondMsg05	{STR_VAR_1} is vigorously breathing\nfire!	¡{STR_VAR_1} respira llamas con\nmucha energía!
-src/follower_helper.c::sCondMsg06	{STR_VAR_1} is staring straight at\nthe POKéMON LEAGUE.	{STR_VAR_1} está mirando fijamente\nla LIGA Pokémon.
-src/follower_helper.c::sCondMsg07	Your POKéMON is staring intently at\nthe mountain peak.	Tu Pokémon está mirando fijamente\nla cima de la montaña.
-src/follower_helper.c::sCondMsg08	Sniff sniff, something smells good!	Snif snif, ¡huele algo delicioso!
-src/follower_helper.c::sCondMsg09	Your POKéMON is surveying the\nshelves restlessly.	Tu Pokémon está observando las\nestanterías inquieto.
-src/follower_helper.c::sCondMsg10	{STR_VAR_1} is staring intently at\nthe shelves.	{STR_VAR_1} está mirando fijamente\nlas estanterías.
-src/follower_helper.c::sCondMsg11	{STR_VAR_1} focused with a sharp\ngaze!	¡{STR_VAR_1} se ha concentrado con\nuna mirada penetrante!
-src/follower_helper.c::sCondMsg12	{STR_VAR_1} seems very interested in\nthe bicycles.	{STR_VAR_1} parece muy interesado en\nlas bicicletas.
+src/follower_helper.c::sCondMsg06	{STR_VAR_1} is staring straight at\nthe POKéMON LEAGUE.	{STR_VAR_1} tiene la vista fija\nen la LIGA POKéMON.
+src/follower_helper.c::sCondMsg07	Your POKéMON is staring intently at\nthe mountain peak.	Tu Pokémon tiene la vista fija\nen la cima de la montaña.
+src/follower_helper.c::sCondMsg08	Sniff sniff, something smells good!	Snif, snif… ¡Algo huele muy bien!
+src/follower_helper.c::sCondMsg09	Your POKéMON is surveying the\nshelves restlessly.	Tu Pokémon mira las estanterías\nsin parar.
+src/follower_helper.c::sCondMsg10	{STR_VAR_1} is staring intently at\nthe shelves.	{STR_VAR_1} mira con atención\nlas estanterías.
+src/follower_helper.c::sCondMsg11	{STR_VAR_1} focused with a sharp\ngaze!	¡{STR_VAR_1} se ha concentrado,\ncon la mirada penetrante!
+src/follower_helper.c::sCondMsg12	{STR_VAR_1} seems very interested in\nthe bicycles.	A {STR_VAR_1} parecen interesarle\nmucho las bicicletas.
 src/follower_helper.c::sCondMsg13	{STR_VAR_1} seems to want to touch\nthe machines!	¡Parece que {STR_VAR_1} quiere\ntocar las máquinas!
 src/follower_helper.c::sCondMsg14	{STR_VAR_1} is swaying with the\nboat!	¡{STR_VAR_1} se balancea con\nel barco!
-src/follower_helper.c::sCondMsg15	{STR_VAR_1} is dancing along with\nthe rolling of the ship.	{STR_VAR_1} baila junto con\nel vaivén del barco.
-src/follower_helper.c::sCondMsg16	{STR_VAR_1} doesn't want to get off\nthe boat yet!	¡{STR_VAR_1} aún no quiere bajar\ndel barco!
-src/follower_helper.c::sCondMsg17	{STR_VAR_1} is listening to the\nsound of the machines.	{STR_VAR_1} está escuchando el\nsonido de las máquinas.
-src/follower_helper.c::sCondMsg18	Waah! Your POKéMON suddenly splashed\nwater!	¡WOW! ¡Tu Pokémon te salpicó con\nagua!
-src/follower_helper.c::sCondMsg19	Your POKéMON is blowing sand in the\nair!	¡Tu Pokémon está soplando arena\nal aire!
-src/follower_helper.c::sCondMsg20	{STR_VAR_1} is playing around,\nplucking bits of grass.	{STR_VAR_1} está jugando,\narrancando trozos de hierba.
-src/follower_helper.c::sCondMsg21	Your POKéMON is happily looking at\nyour footprints!	¡Tu Pokémon mira felizmente\ntus huellas!
-src/follower_helper.c::sCondMsg22	{STR_VAR_1} is feeling nervous and a\ntouch claustrophobic.	{STR_VAR_1} se siente nervioso y un\npoco encerrado.
-src/follower_helper.c::sCondMsg23	{STR_VAR_1} is cautious about the\nconfined area!	¡{STR_VAR_1} actúa con cuidado\nen el lugar reducido!
-src/follower_helper.c::sCondMsg24	A cold wind suddenly blew by!	¡De repente sopló un viento frío!
-src/follower_helper.c::sCondMsg25	Your POKéMON almost slipped and fell\nover!	¡Tu Pokémon casi resbala y se cae!
-src/follower_helper.c::sCondMsg26	Your POKéMON seems surprised to\ntouch ice.	Tu Pokémon parece sorprendido al tocar el hielo.
+src/follower_helper.c::sCondMsg15	{STR_VAR_1} is dancing along with\nthe rolling of the ship.	{STR_VAR_1} baila al vaivén\ndel barco.
+src/follower_helper.c::sCondMsg16	{STR_VAR_1} doesn't want to get off\nthe boat yet!	¡{STR_VAR_1} aún no quiere\nbajarse del barco!
+src/follower_helper.c::sCondMsg17	{STR_VAR_1} is listening to the\nsound of the machines.	{STR_VAR_1} escucha el ruido\nde las máquinas.
+src/follower_helper.c::sCondMsg18	Waah! Your POKéMON suddenly splashed\nwater!	¡Aaah! ¡Tu Pokémon te ha\nsalpicado de repente!
+src/follower_helper.c::sCondMsg19	Your POKéMON is blowing sand in the\nair!	¡Tu Pokémon sopla y levanta\nla arena!
+src/follower_helper.c::sCondMsg20	{STR_VAR_1} is playing around,\nplucking bits of grass.	{STR_VAR_1} juega a arrancar\nbriznas de hierba.
+src/follower_helper.c::sCondMsg21	Your POKéMON is happily looking at\nyour footprints!	¡Tu Pokémon mira tus huellas\ncon alegría!
+src/follower_helper.c::sCondMsg22	{STR_VAR_1} is feeling nervous and a\ntouch claustrophobic.	A {STR_VAR_1} le agobia un poco\nun sitio tan cerrado.
+src/follower_helper.c::sCondMsg23	{STR_VAR_1} is cautious about the\nconfined area!	¡{STR_VAR_1} va con cuidado en\nun sitio tan estrecho!
+src/follower_helper.c::sCondMsg24	A cold wind suddenly blew by!	¡De repente ha soplado\nun viento frío!
+src/follower_helper.c::sCondMsg25	Your POKéMON almost slipped and fell\nover!	¡Tu Pokémon ha resbalado y casi\nse cae!
+src/follower_helper.c::sCondMsg26	Your POKéMON seems surprised to\ntouch ice.	A tu Pokémon le sorprende\ntocar el hielo.
 src/follower_helper.c::sCondMsg27	Your POKéMON has a flower petal on\nits face!	¡Tu Pokémon tiene un pétalo de\nflor en la cara!
-src/follower_helper.c::sCondMsg28	{STR_VAR_1} is growling softly.	{STR_VAR_1} está gruñendo suavemente.
-src/follower_helper.c::sCondMsg29	{STR_VAR_1} is trembling with fear.	{STR_VAR_1} está temblando de miedo.
-src/follower_helper.c::sCondMsg30	{STR_VAR_1} seems somehow sad…	{STR_VAR_1} parece estar algo triste…
-src/follower_helper.c::sCondMsg31	{STR_VAR_1} is taking shelter in the\ngrass from the rain.	{STR_VAR_1} se está refugiando en la\nhierba de la lluvia.
+src/follower_helper.c::sCondMsg28	{STR_VAR_1} is growling softly.	{STR_VAR_1} gruñe bajito.
+src/follower_helper.c::sCondMsg29	{STR_VAR_1} is trembling with fear.	{STR_VAR_1} tiembla de miedo.
+src/follower_helper.c::sCondMsg30	{STR_VAR_1} seems somehow sad…	A {STR_VAR_1} se le ve triste\npor algún motivo…
+src/follower_helper.c::sCondMsg31	{STR_VAR_1} is taking shelter in the\ngrass from the rain.	{STR_VAR_1} se resguarda de la\nlluvia entre la hierba.
 src/follower_helper.c::sCondMsg32	{STR_VAR_1} seems very cold.	{STR_VAR_1} parece tener mucho frío.
-src/follower_helper.c::sCondMsg33	{STR_VAR_1} is staring at the sea.	{STR_VAR_1} está mirando el mar.
-src/follower_helper.c::sCondMsg34	Your POKéMON is staring intently at\nthe sea!	¡Tu Pokémon está mirando fijamente el mar!
-src/follower_helper.c::sCondMsg35	{STR_VAR_1} is looking at the\nsurging sea.	{STR_VAR_1} está contemplando el\nmar agitado.
-src/follower_helper.c::sCondMsg36	{STR_VAR_1} is listening to the\nsound of the waterfall.	{STR_VAR_1} está escuchando el\nsonido de la cascada.
-src/follower_helper.c::sCondMsg37	{STR_VAR_1} seems to be happy about\nthe rain!	{STR_VAR_1} parece estar feliz con\nla lluvia.
-src/follower_helper.c::sCondMsg38	{STR_VAR_1} is staring at its\nreflection in the water.	{STR_VAR_1} está mirando su\nreflejo en el agua.
-src/follower_helper.c::sCondMsg39	{STR_VAR_1} seems to relax as it\nhears the sound of rustling leaves…	{STR_VAR_1} parece relajarse al\nescuchar el susurro de las hojas…
-src/follower_helper.c::sCondMsg40	{STR_VAR_1} is gnawing at the ice.	{STR_VAR_1} está mordiendo el hielo.
-src/follower_helper.c::sCondMsg41	{STR_VAR_1} is touching the ice.	{STR_VAR_1} está tocando el hielo.
-src/follower_helper.c::sCondMsg42	{STR_VAR_1}'s burn looks painful!	¡La quemadura de {STR_VAR_1} parece dolorosa!
-src/follower_helper.c::sCondMsg43	{STR_VAR_1} is happy to see what's\noutdoors!	{STR_VAR_1} está feliz de ver lo que\nhay afuera.
-src/follower_helper.c::sCondMsg44	{STR_VAR_1} is looking up at the\nsky.	{STR_VAR_1} está mirando al\ncielo.
-src/follower_helper.c::sCondMsg45	Your POKéMON is staring spellbound\nat the night sky!	¡Tu Pokémon está mirando fascinado\nel cielo nocturno!
-src/follower_helper.c::sCondMsg46	Your POKéMON is happily gazing at\nthe beautiful, starry sky!	¡Tu Pokémon está mirando feliz\nel hermoso cielo estrellado!
+src/follower_helper.c::sCondMsg33	{STR_VAR_1} is staring at the sea.	{STR_VAR_1} contempla el mar.
+src/follower_helper.c::sCondMsg34	Your POKéMON is staring intently at\nthe sea!	¡Tu Pokémon no aparta la vista\ndel mar!
+src/follower_helper.c::sCondMsg35	{STR_VAR_1} is looking at the\nsurging sea.	{STR_VAR_1} contempla el oleaje.
+src/follower_helper.c::sCondMsg36	{STR_VAR_1} is listening to the\nsound of the waterfall.	{STR_VAR_1} escucha el sonido\nde la cascada.
+src/follower_helper.c::sCondMsg37	{STR_VAR_1} seems to be happy about\nthe rain!	¡Parece que a {STR_VAR_1}\nle gusta la lluvia!
+src/follower_helper.c::sCondMsg38	{STR_VAR_1} is staring at its\nreflection in the water.	{STR_VAR_1} mira su reflejo\nen el agua.
+src/follower_helper.c::sCondMsg39	{STR_VAR_1} seems to relax as it\nhears the sound of rustling leaves…	El susurro de las hojas parece\nrelajar a {STR_VAR_1}…
+src/follower_helper.c::sCondMsg40	{STR_VAR_1} is gnawing at the ice.	{STR_VAR_1} mordisquea el hielo.
+src/follower_helper.c::sCondMsg41	{STR_VAR_1} is touching the ice.	{STR_VAR_1} toca el hielo.
+src/follower_helper.c::sCondMsg42	{STR_VAR_1}'s burn looks painful!	¡La quemadura de {STR_VAR_1}\ntiene que doler!
+src/follower_helper.c::sCondMsg43	{STR_VAR_1} is happy to see what's\noutdoors!	¡{STR_VAR_1} se alegra de estar\nal aire libre!
+src/follower_helper.c::sCondMsg44	{STR_VAR_1} is looking up at the\nsky.	{STR_VAR_1} mira al cielo.
+src/follower_helper.c::sCondMsg45	Your POKéMON is staring spellbound\nat the night sky!	¡El cielo de la noche tiene\nfascinado a tu Pokémon!
+src/follower_helper.c::sCondMsg46	Your POKéMON is happily gazing at\nthe beautiful, starry sky!	¡Tu Pokémon contempla feliz\nel precioso cielo estrellado!
 src/follower_helper.c::sCondMsg50	{STR_VAR_1} is disturbed by the\nabnormal weather!	¡A {STR_VAR_1} le inquieta este\ntiempo tan anormal!
-src/follower_helper.c::sCondMsg51	{STR_VAR_1} is sniffing at the open\nair.	{STR_VAR_1} olfatea el aire libre.
+src/follower_helper.c::sCondMsg51	{STR_VAR_1} is sniffing at the open\nair.	{STR_VAR_1} olfatea el aire.
 src/follower_helper.c::sCondMsg52	The breeze ruffled {STR_VAR_1}\nand it looked pleased.	La brisa ha despeinado a {STR_VAR_1},\nque parece encantarle.
-src/follower_helper.c::sCondMsg53	Your POKéMON took a deep breath of\nfresh air.	Tu Pokémon ha respirado hondo\nel aire fresco.
+src/follower_helper.c::sCondMsg53	Your POKéMON took a deep breath of\nfresh air.	Tu Pokémon ha respirado hondo\npara tomar aire fresco.
 src/item_use.c::sText_CantDismountBike	You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}	¡No puedes bajarte de la BICI aquí!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_HubPassCantUseHere	The HUB PASS won't respond here.{PAUSE_UNTIL_PRESS}	El Pase del Hub no funciona aquí.{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_HubPassNotUnlocked	PROF. BIRCH has not cleared\nyour international trip yet.{PAUSE_UNTIL_PRESS}	El PROF. ABEDUL aún no ha aprobado\ntu viaje internacional.{PAUSE_UNTIL_PRESS}
-src/item_use.c::sText_ItemFinderNearby	Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}	¿Eh?\n¡El zahorí está reaccionando!\p¡Debe de haber un objeto enterrado por aquí!{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_ItemFinderNearby	Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}	¿Eh?\n¡El zahorí está reaccionando!\p¡Debe de haber un objeto enterrado\npor aquí!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_ItemFinderOnTop	Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}	¡Oh!\n¡El zahorí vibra con fuerza!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_ItemFinderNothing	… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}	… … … ¡Nada!\nNo hay reacción alguna.{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_CoinCase	Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}	Tus monedas:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}
@@ -2327,9 +2327,9 @@ src/item_use.c::sText_PowderQty	POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}	Cant.
 src/item_use.c::sText_BootedUpTM	Booted up a TM.	Activaste una MT.
 src/item_use.c::sText_BootedUpHM	Booted up an HM.	Activaste una MO.
 src/item_use.c::sText_TMHMContainedVar1	It contained\n{STR_VAR_1}.\pTeach {STR_VAR_1}\nto a POKéMON?	Contiene\n{STR_VAR_1}.\p¿Quieres enseñar {STR_VAR_1}\na un Pokémon?
-src/item_use.c::sText_UsedVar2WildLured	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}	{PLAYER} usó\n{STR_VAR_2}.\pLos Pokémon salvajes serán atraídos.{PAUSE_UNTIL_PRESS}
-src/item_use.c::sText_UsedVar2WildRepelled	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}	{PLAYER} usó\n{STR_VAR_2}.\pLos Pokémon salvajes serán ahuyentados.{PAUSE_UNTIL_PRESS}
-src/item_use.c::sText_PlayedPokeFluteCatchy	Played the POKé FLUTE.\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}	Tocaste la pokéflauta.\p¡Vaya melodía pegadiza!{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_UsedVar2WildLured	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}	{PLAYER} usó\n{STR_VAR_2}.\pAtraerá a los Pokémon salvajes.{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_UsedVar2WildRepelled	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}	{PLAYER} usó\n{STR_VAR_2}.\pAhuyentará a los Pokémon salvajes.{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_PlayedPokeFluteCatchy	Played the POKé FLUTE.\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}	Tocaste la Pokéflauta.\p¡Vaya melodía pegadiza!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_PlayedPokeFlute	Played the POKé FLUTE.	Tocaste la Pokéflauta.
 src/item_use.c::sText_PokeFluteAwakenedMon	The POKé FLUTE awakened sleeping\nPOKéMON.{PAUSE_UNTIL_PRESS}	La Pokéflauta despertó a los\nPokémon dormidos.{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_HubPassConfirm	Warp to the WORLD TRANSIT hub?\pThis is a one-way trip - you'll\nre-enter through the hub gates,\lnot back here.	¿Ir al Hub de Tránsito Mundial?\pEs un viaje solo de ida: volverás\na entrar por las puertas del Hub,\lno a este lugar.
@@ -2777,7 +2777,7 @@ src/pokemon_storage_system.c::sMessages[MSG_WAS_DEPOSITED]	{DYNAMIC 0} was depos
 src/pokemon_storage_system.c::sMessages[MSG_BOX_IS_FULL]	The BOX is full.	La caja está llena.
 src/pokemon_storage_system.c::sMessages[MSG_RELEASE_POKE]	Release this POKéMON?	¿Quieres soltar este Pokémon?
 src/pokemon_storage_system.c::sMessages[MSG_WAS_RELEASED]	{DYNAMIC 0} was released.	{DYNAMIC 0} fue liberado.
-src/pokemon_storage_system.c::sMessages[MSG_BYE_BYE]	Bye-bye, {DYNAMIC 0}!	Adiós, {DYNAMIC 0}!
+src/pokemon_storage_system.c::sMessages[MSG_BYE_BYE]	Bye-bye, {DYNAMIC 0}!	¡Adiós, {DYNAMIC 0}!
 src/pokemon_storage_system.c::sMessages[MSG_MARK_POKE]	Mark your POKéMON.	Marca tu Pokémon.
 src/pokemon_storage_system.c::sMessages[MSG_LAST_POKE]	That's your last POKéMON!	¡Ese es tu último Pokémon!
 src/pokemon_storage_system.c::sMessages[MSG_HOLDING_POKE]	You're holding a POKéMON!	¡Ya llevas un Pokémon!
@@ -3878,9 +3878,9 @@ src/strings.c::gText_FrontierFacilityClearStreak	Clear streak: {STR_VAR_2}	Triun
 src/strings.c::gText_FrontierFacilityRoomsCleared	Rooms cleared: {STR_VAR_2}	Salas: {STR_VAR_2}
 src/strings.c::gText_FrontierFacilityKOsStreak	KOs in a row: {STR_VAR_2}	K.O. seguidos: {STR_VAR_2}
 src/strings.c::gText_FrontierFacilityFloorsCleared	Floors cleared: {STR_VAR_2}	Niveles: {STR_VAR_2}
-src/strings.c::gText_FrontierFacilityTotalCaughtSpeciesBanned	 and {STR_VAR_2} of the POKéMON species\nyou caught are ineligible	 y no valen {STR_VAR_2} de las\nespecies que has atrapado
+src/strings.c::gText_FrontierFacilityTotalCaughtSpeciesBanned	 and {STR_VAR_2} of the POKéMON species\nyou caught are ineligible	 y {STR_VAR_2} de las especies\nque tienes no pueden participar
 src/strings.c::gText_FrontierFacilityIncluding	.\pThese include 	.\pEntre ellas: 
-src/strings.c::gText_FrontierFacilityAreIneligible	 are ineligible	 y hay especies que no valen
+src/strings.c::gText_FrontierFacilityAreIneligible	 are ineligible	 no pueden participar
 src/strings.c::gText_YesNo	Yes\nNo	Sí\nNo
 src/strings.c::gText_Peekaboo	PEEKABOO!	Bebita linda
 src/strings.c::gText_CommErrorCheckConnections	Communication error…\nPlease check all connections,\nthen turn the power OFF and ON.	Error de conexión…\nRevisa todas las conexiones, apaga\nla consola y vuelve a encenderla.
