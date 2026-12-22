@@ -95,7 +95,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_BITE].description	Bites with vicious fang
 src/data/moves_info.h::gMovesInfo[MOVE_GROWL].name	Growl	Gruñido
 src/data/moves_info.h::gMovesInfo[MOVE_GROWL].description	Growls cutely to reduce the\nfoe's Attack.	Dulce gruñido que reduce\nel ataque del otro.
 src/data/moves_info.h::gMovesInfo[MOVE_ROAR].name	Roar	Rugido
-src/data/moves_info.h::gMovesInfo[MOVE_ROAR].description	Switches the foe out\nor ends wild battle.	Fuerza cambia de rival\no finaliza el combate.
+src/data/moves_info.h::gMovesInfo[MOVE_ROAR].description	Switches the foe out\nor ends wild battle.	Fuerza el cambio de rival\no finaliza el combate.
 src/data/moves_info.h::gMovesInfo[MOVE_SING].name	Sing	Canto
 src/data/moves_info.h::gMovesInfo[MOVE_SING].description	A soothing song lulls the\nfoe into a deep slumber.	Cancioncilla que puede\ndormir al enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_SUPERSONIC].name	Supersonic	Supersónico
@@ -240,7 +240,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_BARRIER].description	Creates a barrier th
 src/data/moves_info.h::gMovesInfo[MOVE_LIGHT_SCREEN].name	Light Screen	Pantalla Luz
 src/data/moves_info.h::gMovesInfo[MOVE_LIGHT_SCREEN].description	Wall of light cuts special\ndamage for 5 turns.	Muro de luz que reduce\ndaño especial por 5 turnos.
 src/data/moves_info.h::gMovesInfo[MOVE_HAZE].name	Haze	Niebla
-src/data/moves_info.h::gMovesInfo[MOVE_HAZE].description	Creates a black haze that\neliminates all stat changes.	Nube negra que elimina\nlos cambios de caracterís.
+src/data/moves_info.h::gMovesInfo[MOVE_HAZE].description	Creates a black haze that\neliminates all stat changes.	Niebla negra que elimina los\ncambios de características.
 src/data/moves_info.h::gMovesInfo[MOVE_REFLECT].name	Reflect	Reflejo
 src/data/moves_info.h::gMovesInfo[MOVE_REFLECT].description	Wall of light cuts physical\ndamage for 5 turns.	Muro de luz que reduce\ndaño físico por 5 turnos.
 src/data/moves_info.h::gMovesInfo[MOVE_FOCUS_ENERGY].name	Focus Energy	Foco Energía
@@ -300,7 +300,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_LOVELY_KISS].description	Demands a kiss w
 src/data/moves_info.h::gMovesInfo[MOVE_SKY_ATTACK].name	Sky Attack	Ataque Aéreo
 src/data/moves_info.h::gMovesInfo[MOVE_SKY_ATTACK].description	2-turn attack. High critical\nhit ratio, and may flinch.	Ataque de 2 turnos. Suele ser\ncrítico o hacer retroceder.
 src/data/moves_info.h::gMovesInfo[MOVE_TRANSFORM].name	Transform	Transformación
-src/data/moves_info.h::gMovesInfo[MOVE_TRANSFORM].description	Alters the user's cells to\nbecome a copy of the foe.	Modifica las células\ndel rival y lo clona.
+src/data/moves_info.h::gMovesInfo[MOVE_TRANSFORM].description	Alters the user's cells to\nbecome a copy of the foe.	Altera sus propias células\npara copiar al rival.
 src/data/moves_info.h::gMovesInfo[MOVE_BUBBLE].name	Bubble	Burbuja
 src/data/moves_info.h::gMovesInfo[MOVE_BUBBLE].description	An attack using bubbles.\nMay lower the foe's Speed.	Usa burbujas para intentar\nbajar la velocidad.
 src/data/moves_info.h::gMovesInfo[MOVE_DIZZY_PUNCH].name	Dizzy Punch	Puño Mareo
@@ -373,8 +373,8 @@ src/data/moves_info.h::gMovesInfo[MOVE_CONVERSION_2].description	Makes the user 
 src/data/moves_info.h::gMovesInfo[MOVE_AEROBLAST].name	Aeroblast	Aerochorro
 src/data/moves_info.h::gMovesInfo[MOVE_AEROBLAST].description	Launches a vacuumed blast.\nHigh critical-hit ratio.	Lanza un chorro de aire que\nsuele dar un golpe crítico.
 src/data/moves_info.h::gMovesInfo[MOVE_COTTON_SPORE].name	Cotton Spore	Esporagodón
-src/data/moves_info.h::gMovesInfo[MOVE_COTTON_SPORE].description	Spores cling to the foes,\nsharply reducing Speed.	Pega esporas a rivales\npara bajar mucho velocidad.
-src/data/moves_info.h::gMovesInfo[MOVE_COTTON_SPORE].description@else	Spores cling to the foe,\nsharply reducing Speed.	Pega esporas a rival\npara bajar mucho velocidad.
+src/data/moves_info.h::gMovesInfo[MOVE_COTTON_SPORE].description	Spores cling to the foes,\nsharply reducing Speed.	Pega esporas a rivales para\nbajar mucho su velocidad.
+src/data/moves_info.h::gMovesInfo[MOVE_COTTON_SPORE].description@else	Spores cling to the foe,\nsharply reducing Speed.	Pega esporas a rival para\nbajar mucho su velocidad.
 src/data/moves_info.h::gMovesInfo[MOVE_REVERSAL].name	Reversal	Inversión
 src/data/moves_info.h::gMovesInfo[MOVE_REVERSAL].description	Inflicts more damage when\nthe user's HP is down.	Si tienes pocos PS, el daño\nque causa es mucho mayor.
 src/data/moves_info.h::gMovesInfo[MOVE_SPITE].name	Spite	Rencor
@@ -482,7 +482,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_RAPID_SPIN].name	Rapid Spin	Giro Rápido
 src/data/moves_info.h::gMovesInfo[MOVE_RAPID_SPIN].description	User spins and removes some\neffects, while upping speed.	Ataque giratorio que quita\ntrampas y sube velocidad.
 src/data/moves_info.h::gMovesInfo[MOVE_RAPID_SPIN].description@else	User spins and removes some\neffects.	Ataque giratorio que quita\ntrampas.
 src/data/moves_info.h::gMovesInfo[MOVE_SWEET_SCENT].name	Sweet Scent	Dulce Aroma
-src/data/moves_info.h::gMovesInfo[MOVE_SWEET_SCENT].description	Allures the foes to harshly\nreduce evasiveness.	Engatusa rivales para\nbajar mucho evasión.
+src/data/moves_info.h::gMovesInfo[MOVE_SWEET_SCENT].description	Allures the foes to harshly\nreduce evasiveness.	Engatusa rivales para\nbajar mucho la evasión.
 src/data/moves_info.h::gMovesInfo[MOVE_SWEET_SCENT].description@else	Allures the foes to reduce\nevasiveness.	Engatusa rivales para\nbajar evasión.
 src/data/moves_info.h::gMovesInfo[MOVE_IRON_TAIL].name	Iron Tail	Cola Férrea
 src/data/moves_info.h::gMovesInfo[MOVE_IRON_TAIL].description	Attacks with a rock-hard\ntail. May lower Defense.	Ataca con una cola férrea\ny puede bajar la defensa.
@@ -551,7 +551,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_FLATTER].description	Confuses the foe, bu
 src/data/moves_info.h::gMovesInfo[MOVE_WILL_O_WISP].name	Will-O-Wisp	Fuego Fatuo
 src/data/moves_info.h::gMovesInfo[MOVE_WILL_O_WISP].description	Inflicts a burn on the foe\nwith intense fire.	Fuego muy intenso que\nproduce quemaduras.
 src/data/moves_info.h::gMovesInfo[MOVE_MEMENTO].name	Memento	Legado
-src/data/moves_info.h::gMovesInfo[MOVE_MEMENTO].description	The user faints and harshly\nlowers foes Atk and Sp.Atk.	Usuario se debilita y baja\nmucho ataques de rivales.
+src/data/moves_info.h::gMovesInfo[MOVE_MEMENTO].description	The user faints and harshly\nlowers foes Atk and Sp.Atk.	El usuario se debilita y baja\nmucho los ataques rivales.
 src/data/moves_info.h::gMovesInfo[MOVE_FACADE].name	Facade	Imagen
 src/data/moves_info.h::gMovesInfo[MOVE_FACADE].description	Boosts power when burned,\nparalyzed, or poisoned.	Potencia el ataque al sufrir\nproblemas de estado.
 src/data/moves_info.h::gMovesInfo[MOVE_FOCUS_PUNCH].name	Focus Punch	Puño Certero
@@ -766,7 +766,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_TAILWIND].description@else	Whips up a bre
 src/data/moves_info.h::gMovesInfo[MOVE_ACUPRESSURE].name	Acupressure	Acupresión
 src/data/moves_info.h::gMovesInfo[MOVE_ACUPRESSURE].description	The user sharply raises\none of its stats.	Sube mucho una de las\nestadísticas al azar.
 src/data/moves_info.h::gMovesInfo[MOVE_METAL_BURST].name	Metal Burst	Represión Metal
-src/data/moves_info.h::gMovesInfo[MOVE_METAL_BURST].description	Retaliates any hit with\ngreater power.	Reprime cualquier golpe\ncon un gran poder.
+src/data/moves_info.h::gMovesInfo[MOVE_METAL_BURST].description	Retaliates any hit with\ngreater power.	Devuelve cualquier golpe\ncon mayor potencia.
 src/data/moves_info.h::gMovesInfo[MOVE_U_TURN].name	U-turn	Ida y Vuelta
 src/data/moves_info.h::gMovesInfo[MOVE_U_TURN].description	Does damage then switches\nout the user.	Hace daño y luego se cambia\ncon otro Pokémon.
 src/data/moves_info.h::gMovesInfo[MOVE_CLOSE_COMBAT].name	Close Combat	A Bocajarro
@@ -785,7 +785,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_TRUMP_CARD].description	The less PP the m
 src/data/moves_info.h::gMovesInfo[MOVE_HEAL_BLOCK].name	Heal Block	Anticura
 src/data/moves_info.h::gMovesInfo[MOVE_HEAL_BLOCK].description	Prevents the foes from\nrecovering HP for 5 turns.	Impide que el enemigo\nrecupere PS por 5 turnos.
 src/data/moves_info.h::gMovesInfo[MOVE_WRING_OUT].name	Wring Out	Estrujón
-src/data/moves_info.h::gMovesInfo[MOVE_WRING_OUT].description	The higher the foe's HP\nthe more damage caused.	Hace más daño a más altos\nsean los PS del enemigo.
+src/data/moves_info.h::gMovesInfo[MOVE_WRING_OUT].description	The higher the foe's HP\nthe more damage caused.	Hace más daño cuantos\nmás PS tenga el enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_POWER_TRICK].name	Power Trick	Truco Fuerza
 src/data/moves_info.h::gMovesInfo[MOVE_POWER_TRICK].description	The user swaps its Attack\nand Defense stats.	Intercambia el ataque y la\ndefensa del usuario.
 src/data/moves_info.h::gMovesInfo[MOVE_GASTRO_ACID].name	Gastro Acid	Bilis
@@ -799,11 +799,11 @@ src/data/moves_info.h::gMovesInfo[MOVE_COPYCAT].description	The user mimics the 
 src/data/moves_info.h::gMovesInfo[MOVE_POWER_SWAP].name	Power Swap	Cambiafuerza
 src/data/moves_info.h::gMovesInfo[MOVE_POWER_SWAP].description	Swaps changes to Attack\nand Sp. Atk with the foe.	Modifica cambios de ataque\ny ataque especial con rival.
 src/data/moves_info.h::gMovesInfo[MOVE_GUARD_SWAP].name	Guard Swap	Cambiadefensa
-src/data/moves_info.h::gMovesInfo[MOVE_GUARD_SWAP].description	Swaps changes to Defense\nand Sp. Def with the foe.	Modifica cambios de defensa\ny y Def. Esp. con rival.
+src/data/moves_info.h::gMovesInfo[MOVE_GUARD_SWAP].description	Swaps changes to Defense\nand Sp. Def with the foe.	Intercambia con el rival los\ncambios de Def. y Def. Esp.
 src/data/moves_info.h::gMovesInfo[MOVE_PUNISHMENT].name	Punishment	Castigo
 src/data/moves_info.h::gMovesInfo[MOVE_PUNISHMENT].description	Does more damage the more\nthe foe has powered up.	Se potencia con los cambios\npositivos del rival.
 src/data/moves_info.h::gMovesInfo[MOVE_LAST_RESORT].name	Last Resort	Última Baza
-src/data/moves_info.h::gMovesInfo[MOVE_LAST_RESORT].description	Can only be used if every\nother move has been used.	Solo puede usarse si se ha\nusado los demás movimientos.
+src/data/moves_info.h::gMovesInfo[MOVE_LAST_RESORT].description	Can only be used if every\nother move has been used.	Solo puede usarse si se han\nusado los demás movimientos.
 src/data/moves_info.h::gMovesInfo[MOVE_WORRY_SEED].name	Worry Seed	Abatidoras
 src/data/moves_info.h::gMovesInfo[MOVE_WORRY_SEED].description	Plants a seed on the foe\ngiving it Insomnia.	Cambia la habilidad del\nobjetivo a Insomnio.
 src/data/moves_info.h::gMovesInfo[MOVE_SUCKER_PUNCH].name	Sucker Punch	Golpe Bajo
@@ -813,7 +813,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_TOXIC_SPIKES].description	Sets spikes tha
 src/data/moves_info.h::gMovesInfo[MOVE_HEART_SWAP].name	Heart Swap	Cambia Almas
 src/data/moves_info.h::gMovesInfo[MOVE_HEART_SWAP].description	Swaps any stat changes\nwith the foe.	Intercambia los cambios de\nestadísticas con el enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_AQUA_RING].name	Aqua Ring	Acua Aro
-src/data/moves_info.h::gMovesInfo[MOVE_AQUA_RING].description	Forms a veil of water\nthat restores HP.	Creo un velo acuoso que\nrestaura PS.
+src/data/moves_info.h::gMovesInfo[MOVE_AQUA_RING].description	Forms a veil of water\nthat restores HP.	Crea un velo acuoso\nque restaura PS.
 src/data/moves_info.h::gMovesInfo[MOVE_MAGNET_RISE].name	Magnet Rise	Levitón
 src/data/moves_info.h::gMovesInfo[MOVE_MAGNET_RISE].description	The user levitates with\nelectromagnetism.	El usuario levita gracias\nal electromagnetismo.
 src/data/moves_info.h::gMovesInfo[MOVE_FLARE_BLITZ].name	Flare Blitz	Envite Ígneo
@@ -835,7 +835,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_AQUA_TAIL].description	The user swings it
 src/data/moves_info.h::gMovesInfo[MOVE_SEED_BOMB].name	Seed Bomb	Bomba Germen
 src/data/moves_info.h::gMovesInfo[MOVE_SEED_BOMB].description	A barrage of hard seeds\nis fired at the foe.	Bombardea al enemigo\ncon una gran semilla.
 src/data/moves_info.h::gMovesInfo[MOVE_AIR_SLASH].name	Air Slash	Tajo Aéreo
-src/data/moves_info.h::gMovesInfo[MOVE_AIR_SLASH].description	Attacks with a blade of\nair. May cause flinching.	Ataca con un hoja voladora.\nPuede hacer retroceder.
+src/data/moves_info.h::gMovesInfo[MOVE_AIR_SLASH].description	Attacks with a blade of\nair. May cause flinching.	Ataca con una hoja voladora.\nPuede hacer retroceder.
 src/data/moves_info.h::gMovesInfo[MOVE_X_SCISSOR].name	X-Scissor	Tijera X
 src/data/moves_info.h::gMovesInfo[MOVE_X_SCISSOR].description	Slashes the foe with crossed\nscythes, claws, etc.	Corta al enemigo con\ncuchillas, guadañas, etc.
 src/data/moves_info.h::gMovesInfo[MOVE_BUG_BUZZ].name	Bug Buzz	Zumbido
@@ -944,7 +944,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_ATTACK_ORDER].description	Underlings pumm
 src/data/moves_info.h::gMovesInfo[MOVE_DEFEND_ORDER].name	Defend Order	A Defender
 src/data/moves_info.h::gMovesInfo[MOVE_DEFEND_ORDER].description	Raises Defense and Sp. Def\nwith a living shield.	Sube defensa y Def. Esp. con\nun escudo viviente.
 src/data/moves_info.h::gMovesInfo[MOVE_HEAL_ORDER].name	Heal Order	Auxilio
-src/data/moves_info.h::gMovesInfo[MOVE_HEAL_ORDER].description	The user's underlings show\nup to heal half its max HP.	Los subordinados aparecen\ncuran la mitad de los PS.
+src/data/moves_info.h::gMovesInfo[MOVE_HEAL_ORDER].description	The user's underlings show\nup to heal half its max HP.	Los subordinados aparecen\ny curan la mitad de los PS.
 src/data/moves_info.h::gMovesInfo[MOVE_HEAD_SMASH].name	Head Smash	Testarazo
 src/data/moves_info.h::gMovesInfo[MOVE_HEAD_SMASH].description	A life-risking headbutt that\nseriously hurts the user.	Cabezazo arriesgado que\nhiere seriamente al usuario.
 src/data/moves_info.h::gMovesInfo[MOVE_DOUBLE_HIT].name	Double Hit	Doble Golpe
@@ -1040,7 +1040,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_ALLY_SWITCH].description	The user switche
 src/data/moves_info.h::gMovesInfo[MOVE_SCALD].name	Scald	Escaldar
 src/data/moves_info.h::gMovesInfo[MOVE_SCALD].description	Shoots boiling water at the\nfoe. May inflict a burn.	Lanza agua hirviendo al\nenemigo. Puede quemar.
 src/data/moves_info.h::gMovesInfo[MOVE_SHELL_SMASH].name	Shell Smash	Rompecoraza
-src/data/moves_info.h::gMovesInfo[MOVE_SHELL_SMASH].description	Sharply raises Atk/Sp.Atk/\nSpeed, but drops Def/Sp.Def.	Sube mucho ataques y veloc.,\npero baja las defensas.
+src/data/moves_info.h::gMovesInfo[MOVE_SHELL_SMASH].description	Sharply raises Atk/Sp.Atk/\nSpeed, but drops Def/Sp.Def.	Sube mucho ataques y\nvelocidad. Baja las defensas.
 src/data/moves_info.h::gMovesInfo[MOVE_HEAL_PULSE].name	Heal Pulse	Pulso Cura
 src/data/moves_info.h::gMovesInfo[MOVE_HEAL_PULSE].description	Recovers up to half the\ntarget's maximum HP.	Restaura la mitad de los PS\nmáximos del objetivo.
 src/data/moves_info.h::gMovesInfo[MOVE_HEX].name	Hex	Infortunio
@@ -1178,8 +1178,8 @@ src/data/moves_info.h::gMovesInfo[MOVE_FORESTS_CURSE].description	Puts a curse o
 src/data/moves_info.h::gMovesInfo[MOVE_PETAL_BLIZZARD].name	Petal Blizzard	Tormenta Floral
 src/data/moves_info.h::gMovesInfo[MOVE_PETAL_BLIZZARD].description	Stirs up a violent storm\nof petals to attack all.	Tormenta violenta de pétalos\nque ataca a todos.
 src/data/moves_info.h::gMovesInfo[MOVE_FREEZE_DRY].name	Freeze-Dry	Liofilización
-src/data/moves_info.h::gMovesInfo[MOVE_FREEZE_DRY].description	Super effective on Water-\ntypes. May cause frostbite.	Super efectivo contra Agua.\nPuede helar.
-src/data/moves_info.h::gMovesInfo[MOVE_FREEZE_DRY].description@else	Super effective on Water-\ntypes. May cause freezing.	Super efectivo contra Agua.\nPuede congelar.
+src/data/moves_info.h::gMovesInfo[MOVE_FREEZE_DRY].description	Super effective on Water-\ntypes. May cause frostbite.	Supereficaz contra\nAgua. Puede helar.
+src/data/moves_info.h::gMovesInfo[MOVE_FREEZE_DRY].description@else	Super effective on Water-\ntypes. May cause freezing.	Supereficaz contra\nAgua. Puede congelar.
 src/data/moves_info.h::gMovesInfo[MOVE_DISARMING_VOICE].name	Disarming Voice	Voz Cautiva
 src/data/moves_info.h::gMovesInfo[MOVE_DISARMING_VOICE].description	Lets out a charming cry\nthat cannot be evaded.	Llanto encantador que no\npuede ser evitado.
 src/data/moves_info.h::gMovesInfo[MOVE_PARTING_SHOT].name	Parting Shot	Última Palabra
@@ -1244,7 +1244,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_HAPPY_HOUR].description	Doubles the amoun
 src/data/moves_info.h::gMovesInfo[MOVE_ELECTRIC_TERRAIN].name	Electric Terrain	Campo Eléctrico
 src/data/moves_info.h::gMovesInfo[MOVE_ELECTRIC_TERRAIN].description	Electrifies the ground for\n5 turns. Prevents sleep.	Electrifica el campo por\n5 turnos. Evita dormirse.
 src/data/moves_info.h::gMovesInfo[MOVE_DAZZLING_GLEAM].name	Dazzling Gleam	Brillo Mágico
-src/data/moves_info.h::gMovesInfo[MOVE_DAZZLING_GLEAM].description	Damages foes by emitting\na bright flash.	Daña a los enemigos con\nuna haz de luz brillante.
+src/data/moves_info.h::gMovesInfo[MOVE_DAZZLING_GLEAM].description	Damages foes by emitting\na bright flash.	Daña a los enemigos con\nun haz de luz brillante.
 src/data/moves_info.h::gMovesInfo[MOVE_CELEBRATE].name	Celebrate	Celebración
 src/data/moves_info.h::gMovesInfo[MOVE_CELEBRATE].description	Congratulates you on your\nspecial day.	Te felicita en tu\ncumpleaños.
 src/data/moves_info.h::gMovesInfo[MOVE_HOLD_HANDS].name	Hold Hands	Manos Juntas
@@ -1284,7 +1284,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_FIRST_IMPRESSION].description	Hits hard a
 src/data/moves_info.h::gMovesInfo[MOVE_BANEFUL_BUNKER].name	Baneful Bunker	Búnker
 src/data/moves_info.h::gMovesInfo[MOVE_BANEFUL_BUNKER].description	Protects user and poisons\nfoes on contact.	Protege al usuario y\nenvenena al contacto.
 src/data/moves_info.h::gMovesInfo[MOVE_SPIRIT_SHACKLE].name	Spirit Shackle	Puntada Sombría
-src/data/moves_info.h::gMovesInfo[MOVE_SPIRIT_SHACKLE].description	After being hit, foes can\nno longer escape.	No deja escapar enemigos\nque te hayan golpeado.
+src/data/moves_info.h::gMovesInfo[MOVE_SPIRIT_SHACKLE].description	After being hit, foes can\nno longer escape.	Impide escapar al enemigo\nque recibe el golpe.
 src/data/moves_info.h::gMovesInfo[MOVE_DARKEST_LARIAT].name	Darkest Lariat	Lariat Oscuro
 src/data/moves_info.h::gMovesInfo[MOVE_DARKEST_LARIAT].description	Swings the arms to strike\nIt ignores stat changes.	Golpea e ignora cambios\nde estadísticas.
 src/data/moves_info.h::gMovesInfo[MOVE_SPARKLING_ARIA].name	Sparkling Aria	Aria Burbuja
@@ -1322,7 +1322,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_LUNGE].description	Lunges at the foe to l
 src/data/moves_info.h::gMovesInfo[MOVE_FIRE_LASH].name	Fire Lash	Látigo Ígneo
 src/data/moves_info.h::gMovesInfo[MOVE_FIRE_LASH].description	Whips the foe with fire\nlowering its Defense.	Envuelve al enemigo en\nllamas y baja su defensa.
 src/data/moves_info.h::gMovesInfo[MOVE_POWER_TRIP].name	Power Trip	Chulería
-src/data/moves_info.h::gMovesInfo[MOVE_POWER_TRIP].description	It hits harder the more\nstat boosts the user has.	A más subida de estadíst.,\ndel enemigo, más poder.
+src/data/moves_info.h::gMovesInfo[MOVE_POWER_TRIP].description	It hits harder the more\nstat boosts the user has.	Más potente cuanto más\nsuban sus características.
 src/data/moves_info.h::gMovesInfo[MOVE_BURN_UP].name	Burn Up	Llama Final
 src/data/moves_info.h::gMovesInfo[MOVE_BURN_UP].description	Burns out the user fully\nremoving the Fire type.	Quema por completo al\nusuario. Pierde tipo Fuego.
 src/data/moves_info.h::gMovesInfo[MOVE_SPEED_SWAP].name	Speed Swap	Cambiavelocidad
@@ -1400,9 +1400,9 @@ src/data/moves_info.h::gMovesInfo[MOVE_BOUNCY_BUBBLE].name	Bouncy Bubble	Vapodre
 src/data/moves_info.h::gMovesInfo[MOVE_BOUNCY_BUBBLE].description	An attack that absorbs\nall the damage inflicted.	Un ataque que absorbe\ntodo el daño infligido.
 src/data/moves_info.h::gMovesInfo[MOVE_BOUNCY_BUBBLE].description@else	An attack that absorbs\nhalf the damage inflicted.	Un ataque que absorbe\nla mitad del daño infligido.
 src/data/moves_info.h::gMovesInfo[MOVE_BUZZY_BUZZ].name	Buzzy Buzz	Joltioparálisis
-src/data/moves_info.h::gMovesInfo[MOVE_BUZZY_BUZZ].description	Shoots a jolt of electricity\nthat always paralyzes.	Suelta un chispa eléctrica\nque siempre paraliza.
+src/data/moves_info.h::gMovesInfo[MOVE_BUZZY_BUZZ].description	Shoots a jolt of electricity\nthat always paralyzes.	Suelta una chispa eléctrica\nque siempre paraliza.
 src/data/moves_info.h::gMovesInfo[MOVE_SIZZLY_SLIDE].name	Sizzly Slide	Flarembestida
-src/data/moves_info.h::gMovesInfo[MOVE_SIZZLY_SLIDE].description	User cloaked in fire charges.\nLeaves the foe with a burn.	El usuario se envuelve en.\nllamas y quema al enemigo.
+src/data/moves_info.h::gMovesInfo[MOVE_SIZZLY_SLIDE].description	User cloaked in fire charges.\nLeaves the foe with a burn.	El usuario se envuelve en\nllamas y quema al enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_GLITZY_GLOW].name	Glitzy Glow	Espeaura
 src/data/moves_info.h::gMovesInfo[MOVE_GLITZY_GLOW].description	Telekinetic force that sets\nwall, lowering Sp. Atk damage.	Fuerza telequinética que\nbaja el ataque especial.
 src/data/moves_info.h::gMovesInfo[MOVE_BADDY_BAD].name	Baddy Bad	Umbreozona
@@ -1446,7 +1446,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_COURT_CHANGE].description	The user swaps 
 src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOUL].name	Clangorous Soul	Estruendo Escama
 src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOUL].description	The user uses some of its\nHP to raise all its stats.	Usa algunos PS para subir\ntodas las estadísticas.
 src/data/moves_info.h::gMovesInfo[MOVE_BODY_PRESS].name	Body Press	Plancha Corporal
-src/data/moves_info.h::gMovesInfo[MOVE_BODY_PRESS].description	Does more damage the\nhigher the user's Def.	Hace más daño en función\nde la defensa rival.
+src/data/moves_info.h::gMovesInfo[MOVE_BODY_PRESS].description	Does more damage the\nhigher the user's Def.	Hace más daño en función\nde la defensa del usuario.
 src/data/moves_info.h::gMovesInfo[MOVE_DECORATE].name	Decorate	Decoración
 src/data/moves_info.h::gMovesInfo[MOVE_DECORATE].description	The user sharply raises\nthe target's Atk and Sp.Atk.	Sube muchísimo ataque y At.\nEsp. del objetivo.
 src/data/moves_info.h::gMovesInfo[MOVE_DRUM_BEATING].name	Drum Beating	Batería Asalto
@@ -1470,7 +1470,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_OVERDRIVE].description	The user twangs it
 src/data/moves_info.h::gMovesInfo[MOVE_APPLE_ACID].name	Apple Acid	Ácido Málico
 src/data/moves_info.h::gMovesInfo[MOVE_APPLE_ACID].description	Attacks with tart apple acid\nto lower the foe's Sp. Def.	Ácido de manzana que baja\nDef. Esp. del enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_GRAV_APPLE].name	Grav Apple	Fuerza G
-src/data/moves_info.h::gMovesInfo[MOVE_GRAV_APPLE].description	Drops an apple from above.\nLowers the foe's Defense.	Deja caer una manzana que\nla defensa del enemigo.
+src/data/moves_info.h::gMovesInfo[MOVE_GRAV_APPLE].description	Drops an apple from above.\nLowers the foe's Defense.	Deja caer una manzana que\nbaja la defensa del enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_SPIRIT_BREAK].name	Spirit Break	Choque Anímico
 src/data/moves_info.h::gMovesInfo[MOVE_SPIRIT_BREAK].description	Attacks with spirit-breaking\nforce. Lowers Sp. Atk.	Fuerza rompeespíritus. Baja\nataque especial rival.
 src/data/moves_info.h::gMovesInfo[MOVE_STRANGE_STEAM].name	Strange Steam	Cautivapor
@@ -1727,7 +1727,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_SUPERCELL_SLAM].description	An electrifie
 src/data/moves_info.h::gMovesInfo[MOVE_PSYCHIC_NOISE].name	Psychic Noise	Psicorruido
 src/data/moves_info.h::gMovesInfo[MOVE_PSYCHIC_NOISE].description	Sound waves that damage and\nprevent healing for 2 turns.	Ondas sonoras que dañan e\nimpiden curarse 2 turnos.
 src/data/moves_info.h::gMovesInfo[MOVE_UPPER_HAND].name	Upper Hand	Palma Rauda
-src/data/moves_info.h::gMovesInfo[MOVE_UPPER_HAND].description	Makes the target flinch if\nreadying a priority move.	Hace retroceder si está\ncargando un ataque
+src/data/moves_info.h::gMovesInfo[MOVE_UPPER_HAND].description	Makes the target flinch if\nreadying a priority move.	Hace retroceder si está\ncargando un ataque.
 src/data/moves_info.h::gMovesInfo[MOVE_MALIGNANT_CHAIN].name	Malignant Chain	Cadena Virulenta
 src/data/moves_info.h::gMovesInfo[MOVE_MALIGNANT_CHAIN].description	A corrosive chain attack\nthat may badly poison.	Ataque corrosivo que\npuede envenenar.
 src/data/moves_info.h::gMovesInfo[MOVE_BREAKNECK_BLITZ].name	Breakneck Blitz	Car. Arrollante
@@ -1831,7 +1831,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_MAX_MINDSTORM].description	Psychic Dynama
 src/data/moves_info.h::gMovesInfo[MOVE_MAX_ROCKFALL].name	Max Rockfall	Maxilito
 src/data/moves_info.h::gMovesInfo[MOVE_MAX_ROCKFALL].description	Rock Dynamax attack.\nSummons a sandstorm.	Ataque Dinamax Roca. Crea\nuna tormenta de arena.
 src/data/moves_info.h::gMovesInfo[MOVE_MAX_QUAKE].name	Max Quake	Maxitemblor
-src/data/moves_info.h::gMovesInfo[MOVE_MAX_QUAKE].description	Ground Dynamax attack.\nBoosts ally Sp. Def stats.	Ataque Dinamax Roca. Desata\nuna tormenta de arena.
+src/data/moves_info.h::gMovesInfo[MOVE_MAX_QUAKE].description	Ground Dynamax attack.\nBoosts ally Sp. Def stats.	Ataque Dinamax Tierra. Sube\nla Def. Esp. de los aliados.
 src/data/moves_info.h::gMovesInfo[MOVE_MAX_DARKNESS].name	Max Darkness	Maxisombra
 src/data/moves_info.h::gMovesInfo[MOVE_MAX_DARKNESS].description	Dark Dynamax attack.\nLowers foe's Sp. Def stat.	Ataque Dinamax Siniestro.\nBaja la Def. Esp. del rival.
 src/data/moves_info.h::gMovesInfo[MOVE_MAX_OVERGROWTH].name	Max Overgrowth	Maxiflora
@@ -1889,7 +1889,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_SANDBLAST].description	G-max Sandac
 src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_STUN_SHOCK].name	G-Max Stun Shock	Gigadescarga
 src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_STUN_SHOCK].description	G-max Toxtricity attack.\nPoisons or paralyzes foes.	Gigamax de Toxtricity.\nEnvenena o paraliza.
 src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_CENTIFERNO].name	G-Max Centiferno	Gigacienfuegos
-src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_CENTIFERNO].description	G-max Centiskorch attack.\nTraps foes in flames.	G-max Centiskorch attack.\nAtrapa al rival en llamas.
+src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_CENTIFERNO].description	G-max Centiskorch attack.\nTraps foes in flames.	Gigamax de Centiskorch.\nAtrapa al rival en llamas.
 src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_SMITE].name	G-Max Smite	Gigacastigo
 src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_SMITE].description	G-max Hatterene attack.\nConfuses opponents.	Gigamax de Hatterene.\nConfunde a los rivales.
 src/data/moves_info.h::gMovesInfo[MOVE_G_MAX_SNOOZE].name	G-Max Snooze	Gigasopor

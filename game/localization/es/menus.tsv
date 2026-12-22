@@ -2865,7 +2865,7 @@ src/pokenav_match_call_data.c::sMrStoneMatchCallHeader.name	MR. STONE	Sr. Peñas
 src/pokenav_match_call_data.c::sNormanMatchCallHeader.desc	RELIABLE ONE	De confianza
 src/pokenav_match_call_data.c::sNormanMatchCallHeader.name	DAD	Papá
 src/pokenav_match_call_data.c::sProfBirchMatchCallHeader.desc	{PKMN} PROF.	Profesor {PKMN}
-src/pokenav_match_call_data.c::sProfBirchMatchCallHeader.name	PROF. BIRCH	Birch
+src/pokenav_match_call_data.c::sProfBirchMatchCallHeader.name	PROF. BIRCH	Prof. Abedul
 src/pokenav_match_call_data.c::sMomMatchCallHeader.desc	CALM & KIND	Calma y cariño
 src/pokenav_match_call_data.c::sMomMatchCallHeader.name	MOM	Mamá
 src/pokenav_match_call_data.c::sBaobaMatchCallHeader.desc	SAFARI WARDEN	DUEÑO SAFARI
@@ -3268,7 +3268,7 @@ src/strings.c::gPocketNamesStringsTable[POCKET_KEY_ITEMS]	KEY ITEMS	Obj. clave
 src/strings.c::gText_ShopBuy	Buy	Comprar
 src/strings.c::gText_ShopSell	Sell	Vender
 src/strings.c::gText_ShopQuit	Quit	Salir
-src/strings.c::gText_ThatItemIsSoldOut	I'm sorry, but that item is sold out.{PAUSE_UNTIL_PRESS}	Lo siento, este objeto esta agotado.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_ThatItemIsSoldOut	I'm sorry, but that item is sold out.{PAUSE_UNTIL_PRESS}	Lo siento, este objeto está agotado.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_SoldOut	SOLD OUT	AGOTADO
 src/strings.c::gText_InBagVar1	IN BAG: {STR_VAR_1}	Llevas: {STR_VAR_1}
 src/strings.c::gText_QuitShopping	Quit shopping.	Dejar de comprar.
