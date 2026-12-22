@@ -1,3 +1,7 @@
+## Isla Privada — Parcela ampliada
+
+La casa, la ruta, la montaña y la parcela aprobadas por Franer están en el juego. [Informe](ISLA_PRIVADA.md#parcela-ampliada)
+
 ## Isla Privada — Montaña, buceo y cavernas
 
 La ruta de la isla y la montaña corregida están en el juego. Queda la parcela ampliada, ya aprobada. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)

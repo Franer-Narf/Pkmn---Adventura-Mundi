@@ -1,3 +1,7 @@
+## Isla Privada — Plantas de la parcela
+
+El guardado v16/AMND no cambia. Cada bancal conserva sus plantas en el mismo orden. Si una partida se guardó donde ahora hay un árbol o un bancal, al continuar empieza junto a la puerta. [Informe](ISLA_PRIVADA.md#parcela-ampliada)
+
 ## Isla Privada — Árboles cortados y objetos de la isla
 
 El guardado v16/AMND no cambia. El árbol nuevo es el último de la tabla de obstáculos, así que los árboles y rocas que ya se habían quitado en una partida anterior siguen quitados. La montaña nueva no ocupa ninguna casilla por la que antes se pudiera andar. Jirachi y el árbol aparecen también en las partidas guardadas en la isla. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)

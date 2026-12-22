@@ -1,3 +1,7 @@
+## Isla Privada — Parcela ampliada
+
+`PrivateGardenPlot.lua` es obligatorio. La lista queda en 407 recorridos obligatorios y 43 manuales. [Informe](ISLA_PRIVADA.md#parcela-ampliada)
+
 ## Isla Privada — Ruta de la isla
 
 `PrivateIslandRoute.lua` es obligatorio. La lista queda en 406 recorridos obligatorios y 43 manuales. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)

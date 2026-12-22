@@ -50,7 +50,7 @@ F.run(function()
   local found, empty, kinds, single, again = 0, 0, {}, true, true
   for day = 5, 4 + DAYS do
     F.setLocalTime(10, 0, day)
-    if not F.check("reaches the well on day " .. day, B.warp(101, 3, day % 2 == 0 and 16 or 17, 4)) then return F.finish() end
+    if not F.check("reaches the well on day " .. day, B.warp(101, 3, day % 2 == 0 and 22 or 23, 7)) then return F.finish() end
     local id, gained = look()
     if not id then F.check("the well answers", false); return F.finish() end
     F.L(string.format("  day %d: item %d x%d, well day %d", day, id, gained, wellDay()))
@@ -76,7 +76,7 @@ F.run(function()
   repeat
     day = day + 1
     F.setLocalTime(10, 0, day)
-    B.warp(101, 3, 16, 4)
+    B.warp(101, 3, 22, 7)
     if not F.check("saves beside the well", B.saveContinue()) then return F.finish() end
     first = look()
   until first ~= 0 or day > 60

@@ -10,8 +10,8 @@
 
 static const struct Coords16 sStartingPositions[PARTY_SIZE] =
 {
-    {7, 8}, {12, 8}, {9, 8},
-    {12, 11}, {7, 11}, {10, 11},
+    {12, 13}, {17, 13}, {14, 12},
+    {17, 16}, {13, 16}, {15, 14},
 };
 
 bool32 PrivateGarden_IsCurrentMap(void)

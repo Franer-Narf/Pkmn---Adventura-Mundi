@@ -438,6 +438,7 @@ PrivateChaletStats	lua/PrivateChaletStats.lua	personal	0	manual
 PrivateGarden	lua/PrivateGarden.lua	personal	0	manual
 PrivateGardenCrops	lua/PrivateGardenCrops.lua	personal	0	manual
 PrivateGardenParty	lua/PrivateGardenParty.lua	personal	0	manual
+PrivateGardenPlot	lua/PrivateGardenPlot.lua	fresh	0	required
 PrivateGardenWell	lua/PrivateGardenWell.lua	fresh	0	required
 PrivateIsland	lua/PrivateIsland.lua	personal	0	manual
 PrivateIslandJirachi	lua/PrivateIslandJirachi.lua	fresh	0	required

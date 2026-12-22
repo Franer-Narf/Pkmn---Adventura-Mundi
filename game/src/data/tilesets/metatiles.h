@@ -593,3 +593,6 @@ const u16 gMetatileAttributes_JohtoIndigoPlateau[] = INCBIN_U16("data/tilesets/s
 
 const u16 gMetatiles_PrivateChalet[] = INCBIN_U16("data/tilesets/secondary/private_chalet/metatiles.bin");
 const u16 gMetatileAttributes_PrivateChalet[] = INCBIN_U16("data/tilesets/secondary/private_chalet/metatile_attributes.bin");
+
+const u16 gMetatiles_PrivateGarden[] = INCBIN_U16("data/tilesets/secondary/private_garden/metatiles.bin");
+const u16 gMetatileAttributes_PrivateGarden[] = INCBIN_U16("data/tilesets/secondary/private_garden/metatile_attributes.bin");

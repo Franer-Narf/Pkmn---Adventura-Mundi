@@ -32,7 +32,7 @@ static const struct
     u8 width;
 } sCropBeds[] =
 {
-    {3, 5, 3}, {14, 5, 3}, {2, 9, 4}, {14, 9, 4},
+    {5, 8, 3}, {22, 9, 3}, {4, 14, 4}, {22, 14, 4},
 };
 
 static const enum Item sWellBerries[] =

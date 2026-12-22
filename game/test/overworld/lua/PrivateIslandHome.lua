@@ -202,7 +202,7 @@ local function house()
   F.check("the bedroom and the study are connected", place(UPSTAIRS, 13, 5) and F.leg(15, 5))
   F.check("the bathroom opens into the bedroom", place(UPSTAIRS, 7, 6) and F.leg(3, 6) and F.leg(3, 9) and F.leg(1, 9))
   place(GROUND, 8, 2)
-  F.check("the back door opens onto the garden", doorFrames("Up", GARDEN, 10, 4, "garden-door") >= 8)
+  F.check("the back door opens onto the garden", doorFrames("Up", GARDEN, 14, 4, "garden-door") >= 8)
   F.check("and leads back into the house", doorFrames("Up", GROUND, 8, 2, "garden-return") >= 4)
 
   place(UPSTAIRS, 6, 2)

@@ -385,7 +385,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     {METATILE_General_Door_Contest,                         &gTileset_GeneralNight, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_Contest, sDoorAnimPalettes_Contest},
     {METATILE_Lilycove_Door,                                &gTileset_Lilycove, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Lilycove, sDoorAnimPalettes_Lilycove},
     {METATILE_Lilycove_Door_Wooden,                         &gTileset_Lilycove, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_LilycoveWooden, sDoorAnimPalettes_LilycoveWooden},
-    {METATILE_PrivateGarden_Door,                           &gTileset_Rustboro, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateGarden, sDoorAnimPalettes_PrivateGarden},
+    {METATILE_PrivateGarden_Door,                           &gTileset_PrivateGarden, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateGarden, sDoorAnimPalettes_PrivateGarden},
     {METATILE_PrivateChalet_FrontDoor,                      &gTileset_Rustboro, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChaletFront, sDoorAnimPalettes_PrivateGarden},
     {METATILE_PrivateChalet_Door,                           &gTileset_PrivateChalet, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChalet, sDoorAnimPalettes_PrivateChalet},
     {METATILE_Mossdeep_Door,                                &gTileset_Mossdeep, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Mossdeep, sDoorAnimPalettes_Mossdeep},

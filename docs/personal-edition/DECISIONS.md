@@ -1,3 +1,7 @@
+## Isla Privada — Parcela ampliada
+
+Se aplica el plano aprobado con tres ajustes de dibujo: un árbol se mueve una casilla para dejar libre el paso alrededor de un bancal, el muro llega hasta la casa y sus pilares sin huecos, y la franja de roca del borde sur pasa a ser bosque porque terminaba de golpe a los lados. [Informe](ISLA_PRIVADA.md#parcela-ampliada)
+
 ## Isla Privada — Montaña, ruta y parcela
 
 Franer aprueba aplicar «Las dos», la montaña corregida y la parcela, tal como están dibujadas. Decisión técnica: si nadie del equipo puede usar Corte, el árbol se abre desde el lado de la cueva, porque el salto de las cavernas no tiene vuelta y la partida quedaría atrapada. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)
