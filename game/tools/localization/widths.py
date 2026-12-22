@@ -19,6 +19,8 @@ import texts  # noqa: E402
 
 MIRROR = texts.ROOT / "build/es"
 SPLIT = re.compile(r"\\[nl]| (?![^{]*\})")
+# Las listas de premios (bloque 100) comparten memoria con el rótulo de las fichas (bloque 0x141, src/coins.c).
+COIN_LIST_TILES = 0x141 - 100
 SENTENCE = re.compile(r"[.!?…:]['»”)]*$")
 
 
@@ -109,6 +111,21 @@ class Layout:
         return "\\p".join(out) + tail
 
 
+def wide_coin_lists(module, checker):
+    """Listas de premios tan grandes que pisan el rótulo de las fichas."""
+    source = (MIRROR / "src/data/script_menu.h").read_text(encoding="utf-8")
+    found = []
+    for name, body in re.findall(r"MenuAction (\w*GameCorner\w*)\[\] *=\s*\{(.*?)\n\};", source, re.S):
+        rows = len(re.findall(r"^\s*\{\w", body, re.M))
+        texts_ = re.findall(r'COMPOUND_STRING\("([^"]*)"\)', body)
+        pixels = max(line.width for t in texts_ for line in checker.renderer.lines(
+            [(a, b, 0) for a, b in checker.charmap.tokens(t + "$")], "FONT_NORMAL", lambda *_: b""))
+        tiles = ((pixels + 9) // 8 + 1) * rows * 2  # ConvertPixelWidthToTileWidth
+        if tiles > COIN_LIST_TILES:
+            found.append(f"{name}: {tiles} casillas, caben {COIN_LIST_TILES}")
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--fix", action="store_true")
@@ -131,8 +148,11 @@ def main():
         return 0
     for f in found:
         print(module.describe(f))
-    print(f"ANCHOS {'FAIL' if found else 'PASS'}: {len(found)} líneas", dict(Counter(f.kind for f in found)))
-    return bool(found)
+    lists = wide_coin_lists(module, checker)
+    for line in lists:
+        print(line)
+    print(f"ANCHOS {'FAIL' if found or lists else 'PASS'}: {len(found)} líneas", dict(Counter(f.kind for f in found)))
+    return bool(found or lists)
 
 
 if __name__ == "__main__":
