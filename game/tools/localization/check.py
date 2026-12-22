@@ -13,6 +13,7 @@ Reglas que siempre fallan:
   líneas       más líneas o más anchura que la habitual del mismo campo en inglés
   inglés       una traducción sigue redactada en inglés
   signos       «?» o «!» sin su signo de apertura
+  estilo       tildes que la norma actual no usa, dobles espacios o un nombre distinto del glosario
   arceus       menciones excluidas por RF-02
   obsoleto     el texto inglés ya no existe o cambió después de traducirse
   frases       un discurso hecho con palabras sueltas no tiene frase en español o no cabe
@@ -34,7 +35,7 @@ sys.path.insert(0, str(texts.ROOT / "test/overworld"))
 from ValidateTextWidth import Charmap, Renderer  # noqa: E402
 
 GLOSSARY = Path(__file__).with_name("glossary.tsv")
-RULES = ("códigos", "caracteres", "final", "longitud", "líneas", "inglés", "signos", "arceus", "obsoleto", "frases")
+RULES = ("códigos", "caracteres", "final", "longitud", "líneas", "inglés", "signos", "estilo", "arceus", "obsoleto", "frases")
 # Campos de datos con longitud máxima: patrón del identificador -> constante de global.h.
 LIMITS = (
     (r"moves_info\.h::.*\.name$", "MOVE_NAME_LENGTH"),
@@ -106,6 +107,16 @@ def text_width(font="FONT_NORMAL"):
 
 # Segunda línea de una frase cuyo signo de apertura está en otro texto.
 SECOND_HALF = re.compile(r"_Intro2$|CHECK_PAGE_INTRO_2\]|gText_ChallengeQuestionMark$")
+
+
+# Criterios de la revisión de 10.6. En los menús el espacio alinea columnas y «¥» abre la cifra.
+STYLE = (
+    (r"\b(?:sólo|ést[aeo]s?|és[aeo]s?|aquél(?:l[ao]s?)?)\b", "tilde que la norma actual no usa"),
+    (r"\d ó \d", "«o» entre cifras va sin tilde"),
+    (r"\bfrente batalla\b|\borbe (?:rojo|azul)\b|\bacro bici\b|\bsúper caña\b|\bsuperball\b|\bsuperrepel\b"
+     r"|\bcubo wailmer\b|\bcueva origen\b|\bllave (?:sótano|almacén)\b", "nombre distinto del glosario"),
+)
+SCRIPT_STYLE = ((r"(?<=[^\s}])  +(?=[^\s{])", "doble espacio"), (r"¥[\d{]", "«¥» va detrás de la cifra"))
 
 
 class Checker:
@@ -193,6 +204,9 @@ class Checker:
         for close, begin in (("?", "¿"), ("!", "¡")):
             if re.search(rf"[A-Za-zÀ-ÿ]\{close}", body) and begin not in body and not SECOND_HALF.search(t.id):
                 yield "signos", close
+        for pattern, detail in STYLE + (SCRIPT_STYLE if t.path.startswith("data/") else ()):
+            if re.search(pattern, re.sub(r"\\\\[nlp]", " ", t.text), re.I):
+                yield "estilo", detail
         if re.search(r"arceus", body, re.I):
             yield "arceus", ""
 

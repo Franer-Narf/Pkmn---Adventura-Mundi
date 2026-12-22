@@ -958,10 +958,10 @@ src/data/trainers.party::TRAINER_ALFRED	ALFRED	ALFI
 src/data/trainers.party::TRAINER_DENIS	DENIS	DENIS
 src/data/trainers.party::TRAINER_ELAINE	ELAINE	ELIANA
 src/data/trainers.party::TRAINER_ERNEST	ERNEST	ERNEST
-src/data/trainers.party::TRAINER_JASMINE_1	JASMINE	JASMINE
-src/data/trainers.party::TRAINER_JASMINE_1#2	JASMINE	JASMINE
-src/data/trainers.party::TRAINER_JASMINE_1_2	JASMINE	JASMINE
-src/data/trainers.party::TRAINER_JASMINE_1_3	JASMINE	JASMINE
+src/data/trainers.party::TRAINER_JASMINE_1	JASMINE	YASMINA
+src/data/trainers.party::TRAINER_JASMINE_1#2	JASMINE	YASMINA
+src/data/trainers.party::TRAINER_JASMINE_1_2	JASMINE	YASMINA
+src/data/trainers.party::TRAINER_JASMINE_1_3	JASMINE	YASMINA
 src/data/trainers.party::TRAINER_MATHEW	MATHEW	MATHEW
 src/data/trainers.party::TRAINER_TERRELL	TERRELL	TERRELL
 src/data/trainers.party::TRAINER_THEO	THEO	FELIPO

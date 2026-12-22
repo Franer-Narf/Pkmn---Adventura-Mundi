@@ -219,7 +219,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_MIMIC].description	Copies last move used 
 src/data/moves_info.h::gMovesInfo[MOVE_SCREECH].name	Screech	Chirrido
 src/data/moves_info.h::gMovesInfo[MOVE_SCREECH].description	Emits a screech to sharply\nreduce the foe's Defense.	Ruido agudo que baja mucho\nla defensa del rival.
 src/data/moves_info.h::gMovesInfo[MOVE_DOUBLE_TEAM].name	Double Team	Doble Equipo
-src/data/moves_info.h::gMovesInfo[MOVE_DOUBLE_TEAM].description	Creates illusory copies to\nraise evasiveness.	Crea espejismos para \nmejorar la evasión.
+src/data/moves_info.h::gMovesInfo[MOVE_DOUBLE_TEAM].description	Creates illusory copies to\nraise evasiveness.	Crea espejismos para\nmejorar la evasión.
 src/data/moves_info.h::gMovesInfo[MOVE_RECOVER].name	Recover	Recuperación
 src/data/moves_info.h::gMovesInfo[MOVE_RECOVER].description	Recovers up to half the\nuser's maximum HP.	Restaura hasta la mitad\nde los PS máximos.
 src/data/moves_info.h::gMovesInfo[MOVE_HARDEN].name	Harden	Fortaleza
@@ -313,7 +313,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_FLASH].description	Looses a powerful blas
 src/data/moves_info.h::gMovesInfo[MOVE_PSYWAVE].name	Psywave	Psicoonda
 src/data/moves_info.h::gMovesInfo[MOVE_PSYWAVE].description	Attacks with a psychic\nwave of varying intensity.	Ataque con onda psíquica\nde intensidad variable.
 src/data/moves_info.h::gMovesInfo[MOVE_SPLASH].name	Splash	Salpicadura
-src/data/moves_info.h::gMovesInfo[MOVE_SPLASH].description	It's just a splash...\nHas no effect whatsoever.	No tiene ningún efecto.\nSólo salpica.
+src/data/moves_info.h::gMovesInfo[MOVE_SPLASH].description	It's just a splash...\nHas no effect whatsoever.	No tiene ningún efecto.\nSolo salpica.
 src/data/moves_info.h::gMovesInfo[MOVE_ACID_ARMOR].name	Acid Armor	Armadura Ácida
 src/data/moves_info.h::gMovesInfo[MOVE_ACID_ARMOR].description	Liquifies the user's body\nto sharply raise Defense.	Te hace líquido y aumenta\nbastante tu defensa.
 src/data/moves_info.h::gMovesInfo[MOVE_CRABHAMMER].name	Crabhammer	Martillazo
@@ -347,7 +347,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_SLASH].description	Slashes with claws, et
 src/data/moves_info.h::gMovesInfo[MOVE_SUBSTITUTE].name	Substitute	Sustituto
 src/data/moves_info.h::gMovesInfo[MOVE_SUBSTITUTE].description	Creates a decoy using 1/4\nof the user's maximum HP.	Crea un señuelo con\n1/4 de tus PS máximos.
 src/data/moves_info.h::gMovesInfo[MOVE_STRUGGLE].name	Struggle	Forcejeo
-src/data/moves_info.h::gMovesInfo[MOVE_STRUGGLE].description	Used only if all PP are gone.\nAlso hurts the user a little.	Sólo se usa al acabarse\nlos PP. Te hiere un poco.
+src/data/moves_info.h::gMovesInfo[MOVE_STRUGGLE].description	Used only if all PP are gone.\nAlso hurts the user a little.	Solo se usa al acabarse\nlos PP. Te hiere un poco.
 src/data/moves_info.h::gMovesInfo[MOVE_SKETCH].name	Sketch	Esquema
 src/data/moves_info.h::gMovesInfo[MOVE_SKETCH].description	Copies the foe's last move\npermanently.	Copia siempre el último\nataque del rival.
 src/data/moves_info.h::gMovesInfo[MOVE_TRIPLE_KICK].name	Triple Kick	Triple Patada
@@ -817,7 +817,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_AQUA_RING].description	Forms a veil of wa
 src/data/moves_info.h::gMovesInfo[MOVE_MAGNET_RISE].name	Magnet Rise	Levitón
 src/data/moves_info.h::gMovesInfo[MOVE_MAGNET_RISE].description	The user levitates with\nelectromagnetism.	El usuario levita gracias\nal electromagnetismo.
 src/data/moves_info.h::gMovesInfo[MOVE_FLARE_BLITZ].name	Flare Blitz	Envite Ígneo
-src/data/moves_info.h::gMovesInfo[MOVE_FLARE_BLITZ].description	A charge that may burn the\nfoe. Also hurts the user.	Embestida que puede quemar\nal enemigo. Tamabién hiere.
+src/data/moves_info.h::gMovesInfo[MOVE_FLARE_BLITZ].description	A charge that may burn the\nfoe. Also hurts the user.	Embestida que puede quemar\nal enemigo. También hiere.
 src/data/moves_info.h::gMovesInfo[MOVE_FORCE_PALM].name	Force Palm	Palmeo
 src/data/moves_info.h::gMovesInfo[MOVE_FORCE_PALM].description	A shock wave attack that\nmay paralyze the foe.	Palmada rápida que puede\nparalizar al enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_AURA_SPHERE].name	Aura Sphere	Esfera Aural
@@ -829,7 +829,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_POISON_JAB].description	A stabbing attack
 src/data/moves_info.h::gMovesInfo[MOVE_DARK_PULSE].name	Dark Pulse	Pulso Umbrío
 src/data/moves_info.h::gMovesInfo[MOVE_DARK_PULSE].description	Attacks with a horrible\naura. May cause flinching.	Ataca con un aura oscura.\nPuede causar retroceso.
 src/data/moves_info.h::gMovesInfo[MOVE_NIGHT_SLASH].name	Night Slash	Tajo Umbrío
-src/data/moves_info.h::gMovesInfo[MOVE_NIGHT_SLASH].description	Hits as soon as possible.\nHigh critical-hit ratio.	Tiene alta propabilidad\nde golpe crítico.
+src/data/moves_info.h::gMovesInfo[MOVE_NIGHT_SLASH].description	Hits as soon as possible.\nHigh critical-hit ratio.	Tiene alta probabilidad\nde golpe crítico.
 src/data/moves_info.h::gMovesInfo[MOVE_AQUA_TAIL].name	Aqua Tail	Acua Cola
 src/data/moves_info.h::gMovesInfo[MOVE_AQUA_TAIL].description	The user swings its tail\nlike a wave to attack.	Balancea la cola como una\nola para atacar.
 src/data/moves_info.h::gMovesInfo[MOVE_SEED_BOMB].name	Seed Bomb	Bomba Germen
@@ -1010,7 +1010,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_SOAK].description	Sprays water at the foe
 src/data/moves_info.h::gMovesInfo[MOVE_FLAME_CHARGE].name	Flame Charge	Nitrocarga
 src/data/moves_info.h::gMovesInfo[MOVE_FLAME_CHARGE].description	Attacks in a cloak of\nflames. Raises Speed.	Ataca envuelto en llamas.\nSube la velocidad.
 src/data/moves_info.h::gMovesInfo[MOVE_COIL].name	Coil	Enrosque
-src/data/moves_info.h::gMovesInfo[MOVE_COIL].description	Coils up to raise Attack,\nDefense and Accuracy.	Se enrrolla para subir\nataque, defensa y precisión.
+src/data/moves_info.h::gMovesInfo[MOVE_COIL].description	Coils up to raise Attack,\nDefense and Accuracy.	Se enrolla para subir\nataque, defensa y precisión.
 src/data/moves_info.h::gMovesInfo[MOVE_LOW_SWEEP].name	Low Sweep	Puntapié
 src/data/moves_info.h::gMovesInfo[MOVE_LOW_SWEEP].description	Attacks the foe's legs\nlowering its Speed.	Golpea las piernas para\nbajar la velocidad.
 src/data/moves_info.h::gMovesInfo[MOVE_ACID_SPRAY].name	Acid Spray	Bomba Ácida
@@ -1020,7 +1020,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_FOUL_PLAY].description	The higher the foe
 src/data/moves_info.h::gMovesInfo[MOVE_SIMPLE_BEAM].name	Simple Beam	Onda Simple
 src/data/moves_info.h::gMovesInfo[MOVE_SIMPLE_BEAM].description	A beam that changes the\nfoe's Ability to Simple.	Un rayo que cambia la\nhabilidad rival en Simple.
 src/data/moves_info.h::gMovesInfo[MOVE_ENTRAINMENT].name	Entrainment	Danza Amiga
-src/data/moves_info.h::gMovesInfo[MOVE_ENTRAINMENT].description	Makes the foe mimic the\nuser, gaining its Ability.	El enemigo imita al usario,\nobteniendo su habilidad.
+src/data/moves_info.h::gMovesInfo[MOVE_ENTRAINMENT].description	Makes the foe mimic the\nuser, gaining its Ability.	El enemigo imita al usuario,\nobteniendo su habilidad.
 src/data/moves_info.h::gMovesInfo[MOVE_AFTER_YOU].name	After You	Cede Paso
 src/data/moves_info.h::gMovesInfo[MOVE_AFTER_YOU].description	Helps out the target, letting\nit move next.	Ayuda al objetivo, haciendo\nque se mueva a continuación.
 src/data/moves_info.h::gMovesInfo[MOVE_ROUND].name	Round	Canon
@@ -1324,7 +1324,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_FIRE_LASH].description	Whips the foe with
 src/data/moves_info.h::gMovesInfo[MOVE_POWER_TRIP].name	Power Trip	Chulería
 src/data/moves_info.h::gMovesInfo[MOVE_POWER_TRIP].description	It hits harder the more\nstat boosts the user has.	A más subida de estadíst.,\ndel enemigo, más poder.
 src/data/moves_info.h::gMovesInfo[MOVE_BURN_UP].name	Burn Up	Llama Final
-src/data/moves_info.h::gMovesInfo[MOVE_BURN_UP].description	Burns out the user fully\nremoving the Fire type.	Quema por completo al\nusaurio. Pierde tipo Fuego.
+src/data/moves_info.h::gMovesInfo[MOVE_BURN_UP].description	Burns out the user fully\nremoving the Fire type.	Quema por completo al\nusuario. Pierde tipo Fuego.
 src/data/moves_info.h::gMovesInfo[MOVE_SPEED_SWAP].name	Speed Swap	Cambiavelocidad
 src/data/moves_info.h::gMovesInfo[MOVE_SPEED_SWAP].description	Swaps user's Speed with\nthe target's.	Intercambia la velocidad\ncon la del objetivo.
 src/data/moves_info.h::gMovesInfo[MOVE_SMART_STRIKE].name	Smart Strike	Cuerno Certero
@@ -1384,7 +1384,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_MULTI_ATTACK].description	An attack that 
 src/data/moves_info.h::gMovesInfo[MOVE_MIND_BLOWN].name	Mind Blown	Cabeza Sorpresa
 src/data/moves_info.h::gMovesInfo[MOVE_MIND_BLOWN].description	It explodes the user's head\nto damage everything around.	El usuario explota su cabeza\npara dañar todo alrededor.
 src/data/moves_info.h::gMovesInfo[MOVE_PLASMA_FISTS].name	Plasma Fists	Puños Plasma
-src/data/moves_info.h::gMovesInfo[MOVE_PLASMA_FISTS].description	Hits with electrical fists.\nNormal moves turn Electric.	Convierte el Tipo Normal\na Elécrico.
+src/data/moves_info.h::gMovesInfo[MOVE_PLASMA_FISTS].description	Hits with electrical fists.\nNormal moves turn Electric.	Convierte el Tipo Normal\na Eléctrico.
 src/data/moves_info.h::gMovesInfo[MOVE_PHOTON_GEYSER].name	Photon Geyser	Géiser Fotónico
 src/data/moves_info.h::gMovesInfo[MOVE_PHOTON_GEYSER].description	User's highest attack stat\ndetermines its category.	Categoría en función de si\nataque o At. Esp. es más alto.
 src/data/moves_info.h::gMovesInfo[MOVE_ZIPPY_ZAP].name	Zippy Zap	Pikaturbo
@@ -1703,7 +1703,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_IVY_CUDGEL].description	Type changes with
 src/data/moves_info.h::gMovesInfo[MOVE_ELECTRO_SHOT].name	Electro Shot	Electrorrayo
 src/data/moves_info.h::gMovesInfo[MOVE_ELECTRO_SHOT].description	Gathers electricity, then\nfires a high-voltage shot.	1.{SUPER_ER} turno: carga.\n2.º: golpea.
 src/data/moves_info.h::gMovesInfo[MOVE_TERA_STARSTORM].name	Tera Starstorm	Teraclúster
-src/data/moves_info.h::gMovesInfo[MOVE_TERA_STARSTORM].description	In Terapagos's Stellar\nForm, it hits all foes.	Daña a todos si está en\nforma estelar.
+src/data/moves_info.h::gMovesInfo[MOVE_TERA_STARSTORM].description	In Terapagos's Stellar\nForm, it hits all foes.	Daña a todos si está en\nforma Astral.
 src/data/moves_info.h::gMovesInfo[MOVE_FICKLE_BEAM].name	Fickle Beam	Láser Veleidoso
 src/data/moves_info.h::gMovesInfo[MOVE_FICKLE_BEAM].description	Shoots a beam of light.\nSometimes twice as strong.	Dispara rayo de luz,\na veces es más fuerte.
 src/data/moves_info.h::gMovesInfo[MOVE_BURNING_BULWARK].name	Burning Bulwark	Llama Protectora

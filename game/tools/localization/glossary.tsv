@@ -94,7 +94,7 @@ lugar	UNDERWATER	Bajo el agua	Base Hispana
 lugar	GRANITE CAVE	Cueva Granito	Base Hispana
 lugar	MT. CHIMNEY	Monte Cenizo	Base Hispana
 lugar	SAFARI ZONE	Zona Safari	Base Hispana
-lugar	BATTLE FRONTIER	Frente Batalla	Base Hispana
+lugar	BATTLE FRONTIER	Frente de Batalla	Revisión 10.6
 lugar	PETALBURG WOODS	Bosque Petalia	Base Hispana
 lugar	RUSTURF TUNNEL	Túnel Fervergal	Base Hispana
 lugar	ABANDONED SHIP	Nao abandonada	Base Hispana
@@ -547,7 +547,7 @@ tipo	Ice	Hielo	Base Hispana
 tipo	Dragon	Dragón	Base Hispana
 tipo	Dark	Siniestro	Base Hispana
 tipo	Fairy	Hada	Base Hispana
-tipo	Stellar	Estelar	Base Hispana
+tipo	Stellar	Astral	Revisión 10.6
 naturaleza	Hardy	Fuerte	Base Hispana
 naturaleza	Lonely	Huraña	Base Hispana
 naturaleza	Brave	Audaz	Base Hispana
@@ -1855,7 +1855,7 @@ objeto	Full Restore	Restaurar Todo	Base Hispana
 objeto	Revive	Revivir	Base Hispana
 objeto	Max Revive	Revivir Máximo	Base Hispana
 objeto	Fresh Water	Agua Fresca	Base Hispana
-objeto	Soda Pop	Soda	Base Hispana
+objeto	Soda Pop	Refresco	Revisión 10.6
 objeto	Lemonade	Limonada	Base Hispana
 objeto	Moomoo Milk	Leche Moomoo	Base Hispana
 objeto	Energy Powder	Polvo Energía	Base Hispana
@@ -2109,8 +2109,8 @@ objeto	Steel Memory	Disco Acero	Base Hispana
 objeto	Fairy Memory	Disco Hada	Base Hispana
 objeto	Rusted Sword	Espada Oxidada	Base Hispana
 objeto	Rusted Shield	Escudo Oxidado	Base Hispana
-objeto	Red Orb	Orbe Rojo	Base Hispana
-objeto	Blue Orb	Orbe Azul	Base Hispana
+objeto	Red Orb	Esfera Roja	Revisión 10.6
+objeto	Blue Orb	Esfera Azul	Revisión 10.6
 objeto	Venusaurite	Venusaurita	Base Hispana
 objeto	Charizardite X	Charizardita X	Base Hispana
 objeto	Charizardite Y	Charizardita Y	Base Hispana
@@ -2571,10 +2571,10 @@ objeto	Z-Power Ring	Superpulsera Z	Base Hispana
 objeto	Dynamax Band	Maximuñequera	Base Hispana
 objeto	Bike	Bicicleta	Base Hispana
 objeto	Mach Bike	Bici Carrera	Base Hispana
-objeto	Acro Bike	Acro Bici	Base Hispana
+objeto	Acro Bike	Bici Acrobática	Revisión 10.6
 objeto	Old Rod	Caña Vieja	Base Hispana
 objeto	Good Rod	Caña Buena	Base Hispana
-objeto	Super Rod	Súper Caña	Base Hispana
+objeto	Super Rod	Supercaña	Revisión 10.6
 objeto	Dowsing Machine	Zahorí	Base Hispana
 objeto	Town Map	Mapa	Base Hispana
 objeto	Vs. Seeker	Buscapelea	Base Hispana

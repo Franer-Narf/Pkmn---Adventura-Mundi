@@ -1820,6 +1820,12 @@ on a black screen while the invisible list kept taking input. From the field, wi
 with B or START for the same two frames. Each case must reach its own destination (the Special
 Pokemon checklist, the full list, or the field), must not leave every palette colour black, and
 must hand control back. Unfixed ROM **15/28** (all six cases on a black screen), fixed **28/28**.
+### `SpanishKeyboard.lua`
+
+Spanish ROM only (10.6). Two boxes are renamed through the storage screen with real input, using Ñ, Ü
+and every vowel with an accent. Each key must write the character it shows, and both names must
+survive a Start-menu save, soft reset and Continue. Run it with `pokemonworld-es.gba`, its ELF and
+the `symbols.lua` of `build/es`. The ROM without the new keys **3/7**, fixed **7/7**.
 ### `StoryOverviewLine.lua`
 
 The Story overview row shows only the first line of a region's next action, so that line must read
