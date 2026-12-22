@@ -32,7 +32,21 @@ Son personajes muy jóvenes. El guion se queda en el cariño, los nervios y las 
 
 Si un regalo no cabe en la mochila, quien lo trae se queda en ese lugar hasta que se recoja.
 
+## Versión con nombre propio
+
+Dos nombres de jugador cambian al rival de Hoenn. Da igual escribirlos en mayúsculas o en minúsculas. Con cualquier otro nombre, el juego queda igual.
+
+| Jugador | Rival de Hoenn | Aspecto | Diálogos |
+|---|---|---|---|
+| Chica llamada «censurada» | Se llama «censurado» en lugar de Bruno | «censurado» y Eco se cambian el aspecto, también en combate, en el POKéNAV y, con otros colores, en los créditos | Los de romance son suyos y más cariñosos. A su padre, el Prof. Abedul, lo llama «el Alcalde del bosque» |
+| Chico llamado «censurado» | Se llama «censurada» en lugar de Aura | Sin cambios | Los de Aura, con el nombre nuevo |
+
+En las dos versiones, el rival da un huevo de Eevee después del primer combate, en la Ruta 103. Tiene los mismos IV (31), EV (85) y naturaleza (Seria) que el huevo de Latias o Latios del principio. Eclosiona por ciclos, como cualquier Eevee, y puede evolucionar.
+
 ## Datos técnicos
+
+- `src/rival_variant.c` mira el nombre y el sexo cada vez, así que no guarda nada. Las dos tablas de `data/text/rival_variant.inc` emparejan cada texto con el que lo sustituye, y `StringExpandPlaceholders()` hace el cambio. El nombre de combate, el retrato y el gráfico se cambian al leerlos.
+- `CreateEggWithStarterStats()` crea tanto el huevo inicial como el de Eevee. Al eclosionar, un huevo conserva sus EV. Los demás huevos no tienen.
 
 - `src/companions.c` decide quién aparece. `Companions_OnMapLoad()` se ejecuta en cada carga de mapa, antes del guion del mapa y de crear los objetos. Los diálogos y las escenas están en `data/scripts/companions.inc` y `data/text/companions.inc`.
 - El encuentro se calcula con el número de identificación de la partida y el día, así que cargar otra vez no lo cambia.
@@ -51,11 +65,13 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 
 | Comprobación | Resultado |
 |---|---|
-| `Companions.lua`, nuevo, con jugador chico y chica | 516/516 en la inglesa y 514/514 en la española |
+| `Companions.lua`, con jugador chico y chica, los nombres propios y el huevo | 646/646 en la inglesa y 632/632 en la española |
+| `Companions.lua` con `PW_COMP_NAME` con los nombres «censurada» y «censurado»: pulsera, atardecer e isla completos | 108/108 cada uno, en las dos ROM |
+| `EggHatchMash.lua`, `AdventuraEggHatch.lua`, `AdventuraStarterEgg.lua` y `AdventuraStarterEggSteps.lua` | 41/41, 15/15, 10/10 y 12/12 |
 | `PrivateIslandHome.lua` y `PrivateIslandJirachi.lua` | 85/85 y 23/23 en las dos ROM |
 | Paletas de sprites en los 12 lugares | Entre 4 y 9 de 16 en uso |
 | Recorridos anteriores de los mapas y sistemas afectados, en la ROM inglesa | 55 de 56 a la primera. `KantoBeforeJohto.lua` pasa después de adaptarlo a la escena nueva de Pueblo Primavera, 28/28 en las dos ROM |
-| `check.py`, `widths.py` y `ValidateTextWidth.py` | PASS, 304 textos nuevos |
+| `check.py`, `widths.py` y `ValidateTextWidth.py` | PASS, 304 textos nuevos y otros 237 de la versión con nombre propio |
 | `test/validate-host.py` | 44/44 |
 | `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `SavePatch.py` y exclusión de Arceus | PASS |
 
@@ -73,12 +89,12 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `2dc859130e66f965482fa381b5ff0d0924ed1dfd0cb81a9431f2842d56ad2a37` |
-| ROM española | `b502c1022a08e763d5fdd67b20f84e56b0a36bf66ce4871b6024d2b75c14ecfd` |
+| ROM inglesa | `3abc7a7e4bb33d9d6ba04ec43f1110375266cf24af4def6c95bebbbd301c6c6c` |
+| ROM española | `56d6b1477cbb722f15c8325d41f8d04a404e283b4814583d03468185a2659fe6` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.094.740 B | 23.207.460 B |
+| ROM | 23.136.808 B | 23.249.984 B |
 | EWRAM | 239.564 B | 239.564 B |
 | IWRAM | 28.220 B | 28.220 B |
 

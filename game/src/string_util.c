@@ -3,6 +3,7 @@
 #include "text.h"
 #include "strings.h"
 #include "regions.h"
+#include "rival_variant.h"
 #include "union_room_chat.h"
 
 EWRAM_DATA u8 gStringVar1[0x100] = {0};
@@ -357,6 +358,7 @@ u8 *ConvertIntToHexStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 
 
 u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
 {
+    src = RivalVariant_GetText(src);
     for (;;)
     {
         u8 c = *src++;

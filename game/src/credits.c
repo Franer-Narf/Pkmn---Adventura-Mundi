@@ -23,6 +23,7 @@
 #include "pokedex.h"
 #include "event_data.h"
 #include "random.h"
+#include "rival_variant.h"
 
 #define COLOR_DARK_GREEN RGB(7, 11, 6)
 #define COLOR_LIGHT_GREEN RGB(13, 20, 12)
@@ -1219,7 +1220,7 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsMay);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalBrendan);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
-            LoadSpritePalettes(gSpritePalettes_Credits);
+            LoadSpritePalettes(RivalVariant_Get() == RIVAL_VARIANT_FRANER ? gSpritePalettes_CreditsRivalVariant : gSpritePalettes_Credits);
 
             spriteId = CreateIntroMaySprite(120, 46);
             gTasks[taskId].tPlayerSpriteId = spriteId;

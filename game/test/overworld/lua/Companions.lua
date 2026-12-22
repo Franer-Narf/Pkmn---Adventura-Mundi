@@ -15,12 +15,14 @@
 --   oldsave   a save made on a map before it had its companion gets it repaired on Continue
 --
 -- Setup writes story flags, vars and play time and warps; every trigger is real input.
--- `PW_COMP_ONLY=<text>` runs matching scenarios, `PW_COMP_GENDER=0|1` one player.
+-- `PW_COMP_ONLY=<text>` runs matching scenarios, `PW_COMP_GENDER=0|1` one player,
+-- `PW_COMP_NAME=Ari` a player with that name.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "Companions")
 local ONLY, GENDER = os.getenv("PW_COMP_ONLY") or "", tonumber(os.getenv("PW_COMP_GENDER") or "")
+local NAME = os.getenv("PW_COMP_NAME")
 
 local HUB = 100
 local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
@@ -28,6 +30,7 @@ local VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY = 0x4091, 0x409B, 0x409
 local VAR_STARTER_MON = 0x4023
 local MET_KANTO, KANTO_DONE, MET_JOHTO, JOHTO_GIFT, JOHTO_DONE, GIFT_WAITING = 0x31, 0x32, 0x33, 0x34, 0x35, 0x36
 local KANTO_CHAMPION, JOHTO_CHAMPION, HOENN_CHAMPION = 0xA48, 0xA49, 0xA4A
+local HIDE_ROUTE103_RIVAL, SPECIES_EEVEE = 0x2D3, 133
 local HIDE_COMPANION, ISLAND_OWNED, ISLAND_CHALET = 0x2F, 0xDD8, 0xDD9
 local ITEM_LUXURY_BALL, ITEM_SOOTHE_BELL, ITEM_TWIN_BRACELET = 14, 463, 894
 local GIFTS = { 3, 10, 152, 71, 102, 144 } -- sGifts in src/companions.c
@@ -171,9 +174,17 @@ local function play(tag, key, lose)
   F.idle(10)
   return seen
 end
+-- The name that turns src/rival_variant.c on, as the game writes it.
+local function setName(name)
+  for i = 1, 8 do
+    local c = name:byte(i)
+    F.w8(F.sb2() + S.SaveBlock2.playerName + i - 1, c and (c >= 97 and 0xD5 + c - 97 or 0xBB + c - 65) or 0xFF)
+  end
+end
 local function reset(gender)
   free()
   F.w8(F.sb2() + 8, gender)
+  if NAME then setName(NAME) end
   for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY }) do setVar(v, 0) end
   for id = 0x31, 0x36 do setFlag(id, false) end
   for _, id in ipairs({ HOENN_CHAMPION, KANTO_CHAMPION }) do setFlag(id) end
@@ -426,6 +437,151 @@ scenario("bracelet", function(tag, gender)
       F.check(t .. ": in the three spots of the house", places[4] and places[5] and places[6], days)
       F.check(t .. ": never in two spots on the same day", single)
       setFlag(ISLAND_OWNED, false); setFlag(ISLAND_CHALET, false)
+    end
+  end
+end)
+
+-- Which side of gRivalFranerTexts or gRivalAriTexts the message box shows: 1 the usual line, 2 the variant's.
+local function sideShown(texts)
+  local function shows(text)
+    local n, at = 0, S.gStringVar4
+    for i = 0, 60 do
+      local c = F.r8(text + i)
+      if c == 0xFF then break end
+      if c == 0xFD then
+        if F.r8(text + i + 1) ~= 1 then break end -- only {PLAYER} is followed
+        for k = 0, 7 do
+          local own = F.r8(F.sb2() + S.SaveBlock2.playerName + k)
+          if own == 0xFF then break end
+          if F.r8(at) ~= own then return false end
+          at = at + 1
+        end
+        text = text + 1
+      elseif F.r8(at) ~= c then return false
+      else at, n = at + 1, n + 1 end
+    end
+    return n >= 8
+  end
+  for i = 0, 400 do
+    local pair = texts + i * 8
+    if F.r32(pair) == 0 then return nil end
+    for side = 1, 2 do if shows(F.r32(pair + (side - 1) * 4)) then return side end end
+  end
+end
+-- Whether the battle's message has that name, in capitals.
+local function bytes(name) local b = {}; for i = 1, #name do b[i] = 0xBB + name:byte(i) - 65 end; return b end
+local function lineHas(name)
+  local b = bytes(name)
+  for i = 0, 120 do
+    local all = true
+    for k, c in ipairs(b) do if F.r8(S.gDisplayedStringBattle + i + k - 1) ~= c then all = false; break end end
+    if all then return true end
+  end
+  return false
+end
+
+scenario("variant", function(tag, gender)
+  setFlag(MET_KANTO); setFlag(MET_JOHTO)
+  if F.r8(S.gPartiesCount) == 0 then createMon(150, 60) end
+  setVar(VAR_STARTER_MON, 0)
+  local usual = {}
+  for i = 0, 7 do usual[i] = F.r8(F.sb2() + S.SaveBlock2.playerName + i) end
+  local looks = { [100] = 447, [447] = 100 } -- Brendan's and Ethan's normal graphics
+  local texts, newName, names = S.gRivalFranerTexts, "FRANER", { "BRENDAN", "BRUNO" }
+  local cases = { { "Ari", true }, { "ARI", true }, { "ari", true }, { "Aria", false }, { "Ar", false }, { "Franer", false } }
+  if gender == 0 then
+    looks, texts, newName, names = {}, S.gRivalAriTexts, "ARI", { "MAY", "AURA" }
+    cases = { { "Franer", true }, { "FRANER", true }, { "franer", true }, { "Franerx", false }, { "Frane", false }, { "Ari", false } }
+  end
+  for _, c in ipairs(cases) do
+    local t, active = tag .. "_" .. c[1], c[2]
+    setName(c[1])
+    for who = 1, 3, 2 do
+      local p, o, n = nil, nil, 0
+      repeat
+        n = n + 1; p = PLACES[1 + n % 2]
+        setVar(VAR_NEXT_DAY, n); setVar(VAR_STATE, 0)
+        visit(p); o = objectAt(p[4], p[5])
+      until isCompanion(o, who) or n > 30
+      if F.check(t .. who .. ": meets them", n <= 30) then
+        local gfx = GFX[gender][who]
+        local info = F.r32(S.gObjectEventGraphicsInfoPointers + (active and looks[gfx] or gfx) * 4)
+        local _, ptag = paletteUse(o)
+        F.check(t .. who .. ": the right look", ptag == F.r16(info + 2), string.format("%04X", ptag))
+        F.press("A", 2); F.idle(90); F.shot(t .. who)
+        local side = sideShown(texts)
+        if who == 1 then F.check(t .. who .. ": the right words", side == (active and 2 or 1), side)
+        else F.check(t .. who .. ": the usual words", side == nil, side) end
+        -- On to the battle, if today is for one.
+        local named, ended = nil, false
+        for _ = 1, 1500 do
+          if hasControl() then ended = true; break end
+          if not F.ow() and named == nil and who == 1 then
+            if lineHas(newName) then named = newName elseif lineHas(names[1]) or lineHas(names[2]) then named = "usual" end
+            if named then F.idle(20); F.shot(t .. "_battle") end
+          end
+          if battleStarted() then F.w8(S.gBattleOutcome, 1) end
+          F.press("A", 2); F.idle(6)
+        end
+        F.check(t .. who .. ": the meeting ends", ended, where())
+        if named then F.check(t .. ": the right name in battle", named == (active and newName or "usual"), named) end
+      end
+    end
+  end
+  for i = 0, 7 do F.w8(F.sb2() + S.SaveBlock2.playerName + i, usual[i]) end
+end)
+
+local function decodeMon(mon)
+  local personality = F.r32(mon)
+  local key = personality ~ F.r32(mon + 4)
+  local function word(sub, at) return F.r32(mon + 32 + F.r8(S.sSubstructOffsets + sub * 24 + personality % 24) * 12 + at) ~ key end
+  local ev, iv = { word(2, 0), word(2, 4) }, word(3, 4)
+  local out = { species = word(0, 0) & 0x7FF, isEgg = (iv >> 30) & 1 == 1, nature = personality % 25, iv = {}, ev = {} }
+  for i = 0, 5 do
+    out.iv[i + 1] = (iv >> (i * 5)) & 31
+    out.ev[i + 1] = (ev[1 + i // 4] >> (i % 4 * 8)) & 255
+  end
+  out.iv, out.ev = table.concat(out.iv, ","), table.concat(out.ev, ",")
+  return out
+end
+-- The first battle on Route 103. With either name the rival gives an Egg afterwards.
+scenario("egg", function(tag, gender)
+  for _, name in ipairs({ gender == 1 and "Ari" or "Franer", "Lea" }) do
+    local t = tag .. "_" .. name
+    F.w8(S.gPartiesCount, 0)
+    for i = 0, 6 * S.Pokemon.size - 1, 4 do F.w32(S.gParties + i, 0) end
+    createMon(150, 60)
+    setName(name); setVar(VAR_STARTER_MON, 0); setFlag(HIDE_ROUTE103_RIVAL, false)
+    warp({ "Route103", 0, 18 }, 11, 3)
+    F.face("Left"); F.press("A", 2)
+    local done, before = false, 1
+    for _ = 1, 3000 do
+      if hasControl() then done = true; break end
+      if battleStarted() then F.w8(S.gBattleOutcome, 1) end
+      local n = F.r8(S.gPartiesCount)
+      if n > before then before = n; F.idle(90); F.shot(t) end
+      F.press("A", 2); F.idle(6)
+    end
+    F.check(t .. ": the scene ends", done, where())
+    F.check(t .. ": the rival leaves", flag(HIDE_ROUTE103_RIVAL))
+    F.check(t .. ": the Egg", F.r8(S.gPartiesCount) == (name == "Lea" and 1 or 2), F.r8(S.gPartiesCount))
+    if name ~= "Lea" then
+      -- A new game's Egg has the same IVs, EVs and nature (CreateEggWithStarterStats).
+      local egg = decodeMon(S.gParties + S.Pokemon.size)
+      F.check(t .. ": an Eevee in an Egg", egg.species == SPECIES_EEVEE and egg.isEgg, egg.species)
+      F.check(t .. ": 31 in every IV and 85 in every EV", egg.iv == "31,31,31,31,31,31" and egg.ev == "85,85,85,85,85,85", egg.iv .. " / " .. egg.ev)
+      F.check(t .. ": Serious nature", egg.nature == 12, egg.nature)
+      F.w16(S.gSpecialVar_0x8004, 1)
+      local b = { 0x23 }; le32(b, S.EggHatch | 1); b[#b + 1] = 0x02
+      runScript(b)
+      local left = false
+      for _ = 1, 1500 do
+        F.press("B", 2); F.idle(6)
+        if not F.ow() then left = true elseif left and hasControl() then break end
+      end
+      local mon = decodeMon(S.gParties + S.Pokemon.size)
+      F.check(t .. ": it hatches into an Eevee", left and mon.species == SPECIES_EEVEE and not mon.isEgg, mon.species)
+      F.check(t .. ": the Eevee keeps them", mon.iv == egg.iv and mon.ev == egg.ev and mon.nature == egg.nature, mon.iv .. " / " .. mon.ev)
     end
   end
 end)

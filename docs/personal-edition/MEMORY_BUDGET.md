@@ -1,3 +1,7 @@
+## Rival de Hoenn con nombre propio
+
+La ROM inglesa ocupa 23.136.808 B y la española 23.249.984 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](AYUDANTES.md#versión-con-nombre-propio)
+
 ## Nivel de los entrenadores
 
 La ROM inglesa ocupa 23.103.176 B y la española 23.216.072 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](NIVEL_ENTRENADORES.md)

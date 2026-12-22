@@ -89,14 +89,38 @@ Route103_EventScript_StartBrendanBattleMudkip::
 	end
 
 Route103_EventScript_AfterMayBattle::
+	call Route103_EventScript_TryGiveEgg
 	msgbox Route103_Text_MayTimeToHeadBack, MSGBOX_DEFAULT
 	goto Route103_EventScript_RivalExit
 	end
 
 Route103_EventScript_AfterBrendanBattle::
+	call Route103_EventScript_TryGiveEgg
 	msgbox Route103_Text_BrendanTimeToHeadBack, MSGBOX_DEFAULT
 	goto Route103_EventScript_RivalExit
 	end
+
+@ Only in the two variants of src/rival_variant.c.
+Route103_EventScript_TryGiveEgg::
+	callnative RivalVariant_ScrGet
+	goto_if_eq VAR_RESULT, RIVAL_VARIANT_NONE, Common_EventScript_NopReturn
+	call_if_eq VAR_RESULT, RIVAL_VARIANT_FRANER, Route103_EventScript_FranerEgg
+	call_if_eq VAR_RESULT, RIVAL_VARIANT_ARI, Route103_EventScript_AriEgg
+	closemessage
+	callnative RivalVariant_ScrGiveEgg
+	playfanfare MUS_OBTAIN_ITEM
+	message Rival_Text_ReceivedEgg
+	waitfanfare
+	waitbuttonpress
+	return
+
+Route103_EventScript_FranerEgg::
+	msgbox Rival_Text_Franer_Egg, MSGBOX_DEFAULT
+	return
+
+Route103_EventScript_AriEgg::
+	msgbox Rival_Text_Ari_Egg, MSGBOX_DEFAULT
+	return
 
 Route103_EventScript_RivalExit::
 	closemessage

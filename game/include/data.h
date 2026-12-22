@@ -1,6 +1,7 @@
 #ifndef GUARD_DATA_H
 #define GUARD_DATA_H
 
+#include "rival_variant.h"
 #include "constants/moves.h"
 #include "constants/trainers.h"
 #include "constants/battle.h"
@@ -311,12 +312,14 @@ static inline const u8 *GetTrainerClassNameFromId(u16 trainerId)
 
 static inline const u8 *GetTrainerNameFromId(u16 trainerId)
 {
-    return GetTrainerStructFromId(trainerId)->trainerName;
+    const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+
+    return RivalVariant_GetTrainerName(trainer->trainerPic, trainer->trainerName);
 }
 
 static inline const enum TrainerPicID GetTrainerPicFromId(u16 trainerId)
 {
-    return GetTrainerStructFromId(trainerId)->trainerPic;
+    return RivalVariant_GetTrainerPic(GetTrainerStructFromId(trainerId)->trainerPic);
 }
 
 static inline const struct StartingStatuses GetTrainerStartingStatusFromId(u16 trainerId)
