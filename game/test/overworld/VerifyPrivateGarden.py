@@ -167,14 +167,14 @@ def main():
     assert {(sign["x"], sign["y"]) for sign in room["bg_events"]} == well and len(room["bg_events"]) == len(well)
     assert all(sign["script"] == "PrivateIsland_Garden_EventScript_Well" for sign in room["bg_events"])
     assert room["warp_events"] == [{"x": 10, "y": 3, "elevation": 3, "dest_map": ground["id"], "dest_warp_id": "2"}]
-    assert ground["warp_events"][2] == {"x": 6, "y": 1, "elevation": 0, "dest_map": GARDEN_MAP, "dest_warp_id": "0"}
+    assert ground["warp_events"][2] == {"x": 8, "y": 1, "elevation": 0, "dest_map": GARDEN_MAP, "dest_warp_id": "0"}
     for map_id, area in world.maps.items():
         assert sum(warp["dest_map"] == GARDEN_MAP for warp in area.get("warp_events", [])) == (map_id == ground["id"])
     for file in ("src/data/heal_locations.h", "src/data/wild_encounters.json", "data/event_scripts.s"):
         assert GARDEN_MAP not in (ROOT / file).read_text()
     script = (ROOT / f"data/maps/{FLOORS[0]}/scripts.inc").read_text()
     assert "callnative PrivateIsland_ScrHasChalet\n\tgoto_if_eq VAR_RESULT, FALSE," in script
-    assert "setmetatile 6, 1, METATILE_PrivateChalet_Door, FALSE" in script
+    assert "setmetatile 8, 1, METATILE_PrivateChalet_Door, FALSE" in script
     assert "PrivateIsland_HasChalet();" in (ROOT / "src/private_island.c").read_text()
     print("PASS: one bidirectional, guarded warp; no direct access, encounters, connections, or heal point")
 

@@ -5,7 +5,7 @@ PrivateIsland_Chalet1F_MapScripts::
 PrivateIsland_Chalet1F_OnLoad:
 	callnative PrivateIsland_ScrHasChalet
 	goto_if_eq VAR_RESULT, FALSE, PrivateIsland_Chalet1F_End
-	setmetatile 6, 1, METATILE_PrivateChalet_Door, FALSE
+	setmetatile 8, 1, METATILE_PrivateChalet_Door, FALSE
 PrivateIsland_Chalet1F_End:
 	end
 
@@ -23,6 +23,10 @@ PrivateIsland_Chalet1F_EventScript_Stove::
 
 PrivateIsland_Chalet1F_EventScript_Cupboard::
 	msgbox PrivateIsland_Chalet1F_Text_Cupboard, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet1F_EventScript_Fireplace::
+	msgbox PrivateIsland_Chalet1F_Text_Fireplace, MSGBOX_SIGN
 	end
 
 PrivateIsland_Chalet1F_EventScript_Painting::
@@ -52,6 +56,10 @@ PrivateIsland_Chalet1F_Text_Stove:
 PrivateIsland_Chalet1F_Text_Cupboard:
 	.string "Plates, cups and a big bag of\n"
 	.string "POKéMON food.$"
+
+PrivateIsland_Chalet1F_Text_Fireplace:
+	.string "The fire crackles softly. It keeps\n"
+	.string "the whole house warm.$"
 
 PrivateIsland_Chalet1F_Text_Painting:
 	.string "It's a painting of a green mountain\n"

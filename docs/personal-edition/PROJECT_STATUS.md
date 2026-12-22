@@ -1,3 +1,7 @@
+## Isla Privada — Casa ampliada
+
+La casa nueva está en el juego. Quedan la ruta de buceo, cavernas y cima, ya aprobada, y la parcela y la montaña, cuyos planos espera confirmar Franer. [Informe](ISLA_PRIVADA.md#casa-ampliada)
+
 ## Isla Privada — Pozo
 
 El pozo de la parcela puede dar una baya rara al día. Franer aprueba los planos de la isla y de la casa, que están en curso. [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)

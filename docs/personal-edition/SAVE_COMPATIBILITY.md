@@ -1,3 +1,7 @@
+## Isla Privada — Partidas guardadas dentro de la casa
+
+El guardado v16/AMND no cambia. Si una partida anterior se guardó en un punto que ahora ocupa un muro o un mueble, al continuar empieza en la entrada de esa misma planta. [Informe](ISLA_PRIVADA.md#casa-ampliada)
+
 ## Isla Privada — Variable del pozo
 
 El pozo usa la variable `0x40BB`, que estaba libre y vale cero en las partidas anteriores. El guardado v16/AMND conserva su tamaño y sus posiciones. [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)

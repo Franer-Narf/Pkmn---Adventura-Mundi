@@ -13589,8 +13589,8 @@
     {
       "id": "LAYOUT_PRIVATE_ISLAND_CHALET1F",
       "name": "PrivateIsland_Chalet1F_Layout",
-      "width": 13,
-      "height": 10,
+      "width": 17,
+      "height": 11,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_Building",
@@ -13602,8 +13602,8 @@
     {
       "id": "LAYOUT_PRIVATE_ISLAND_CHALET2F",
       "name": "PrivateIsland_Chalet2F_Layout",
-      "width": 13,
-      "height": 10,
+      "width": 17,
+      "height": 11,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_Building",
