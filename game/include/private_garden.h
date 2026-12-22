@@ -35,6 +35,8 @@ bool32 PrivateGarden_IsCropPlot(s32 x, s32 y);
 void PrivateGarden_ScrInspectCrop(struct ScriptContext *ctx);
 void PrivateGarden_ScrPlantCrop(struct ScriptContext *ctx);
 void PrivateGarden_ScrPickCrop(struct ScriptContext *ctx);
+void PrivateGarden_ScrRollWellBerry(struct ScriptContext *ctx);
+void PrivateGarden_ScrEmptyWell(struct ScriptContext *ctx);
 void PrivateGarden_ScrWaterCrop(struct ScriptContext *ctx);
 
 #endif // GUARD_PRIVATE_GARDEN_H

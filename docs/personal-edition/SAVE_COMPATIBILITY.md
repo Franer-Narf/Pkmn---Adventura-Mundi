@@ -1,3 +1,7 @@
+## Isla Privada — Variable del pozo
+
+El pozo usa la variable `0x40BB`, que estaba libre y vale cero en las partidas anteriores. El guardado v16/AMND conserva su tamaño y sus posiciones. [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)
+
 ## Isla Privada — Terreno al continuar
 
 Sin cambios en el guardado v16/AMND de 131.072 B. Al continuar una partida guardada en la isla se usa el terreno de la ROM en lugar de la copia guardada, para que los arreglos se apliquen a las partidas anteriores. [Informe](ISLA_PRIVADA.md)

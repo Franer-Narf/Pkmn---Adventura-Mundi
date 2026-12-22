@@ -1,3 +1,7 @@
+## Isla Privada — Pozo
+
+`PrivateGardenWell.lua` es obligatorio. La lista queda en 405 recorridos obligatorios y 43 manuales. [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)
+
 ## Isla Privada — Recorrido nuevo
 
 `PrivateIslandHome.lua` es obligatorio y cubre los arreglos, la pesca, la puerta, los muebles, el guardado en la isla y las fachadas de día y de noche. La lista queda en 404 recorridos obligatorios y 43 manuales. [Informe](ISLA_PRIVADA.md)

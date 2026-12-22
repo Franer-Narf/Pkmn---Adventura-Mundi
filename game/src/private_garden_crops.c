@@ -10,7 +10,9 @@
 #include "item_menu.h"
 #include "overworld.h"
 #include "palette.h"
+#include "play_time.h"
 #include "private_garden.h"
+#include "random.h"
 #include "script.h"
 #include "string_util.h"
 #include "constants/berry.h"
@@ -21,6 +23,7 @@
 #define CROP_FIRST_BG_TILE 836
 #define CROP_TILES_PER_FRAME 4
 #define CROP_BED_HEIGHT 2
+#define WELL_BERRY_CHANCE 50 // percent of the days
 
 static const struct
 {
@@ -30,6 +33,13 @@ static const struct
 } sCropBeds[] =
 {
     {3, 5, 3}, {14, 5, 3}, {2, 9, 4}, {14, 9, 4},
+};
+
+static const enum Item sWellBerries[] =
+{
+    ITEM_LIECHI_BERRY, ITEM_GANLON_BERRY, ITEM_SALAC_BERRY, ITEM_PETAYA_BERRY, ITEM_APICOT_BERRY,
+    ITEM_LANSAT_BERRY, ITEM_STARF_BERRY, ITEM_ENIGMA_BERRY, ITEM_MICLE_BERRY, ITEM_CUSTAP_BERRY,
+    ITEM_JABOCA_BERRY, ITEM_ROWAP_BERRY, ITEM_KEE_BERRY, ITEM_MARANGA_BERRY,
 };
 
 static const u32 sCropTiles[] = INCGFX_U32("graphics/field/private_garden_crops.png", ".4bpp");
@@ -168,6 +178,31 @@ void PrivateGarden_ScrPickCrop(struct ScriptContext *ctx)
 void PrivateGarden_ScrWaterCrop(struct ScriptContext *ctx)
 {
     gSpecialVar_Result = PrivateGarden_TryWaterCrop();
+}
+
+static u16 GetWellDay(void)
+{
+    return (u16)(AdventuraTime_GetDay() + 1);
+}
+
+// The day and the daily seed decide the Berry, so a reload or a full Bag cannot change it.
+void PrivateGarden_ScrRollWellBerry(struct ScriptContext *ctx)
+{
+    rng_value_t rng;
+
+    DoTimeBasedEvents();
+    gSpecialVar_Result = ITEM_NONE;
+    if (VarGet(VAR_PRIVATE_GARDEN_WELL_DAY) == GetWellDay())
+        return;
+
+    rng = LocalRandomSeed((gSaveBlock1Ptr->dailySeed ^ PRIVATE_GARDEN_MARKER) + GetWellDay());
+    if (LocalRandom(&rng) % 100 < WELL_BERRY_CHANCE)
+        gSpecialVar_Result = sWellBerries[LocalRandom(&rng) % ARRAY_COUNT(sWellBerries)];
+}
+
+void PrivateGarden_ScrEmptyWell(struct ScriptContext *ctx)
+{
+    VarSet(VAR_PRIVATE_GARDEN_WELL_DAY, GetWellDay());
 }
 
 void PrivateGarden_LoadCropTiles(void)

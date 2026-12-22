@@ -1,3 +1,7 @@
+## Isla Privada — Pozo
+
+El pozo de la parcela puede dar una baya rara al día. Franer aprueba los planos de la isla y de la casa, que están en curso. [Informe](ISLA_PRIVADA.md#pozo-de-la-parcela)
+
 ## Isla Privada — Fallos, pesca y muebles
 
 Corregidos los cinco fallos de la auditoría de la isla. Se puede pescar, los muebles de la casa responden, la puerta principal se anima y las ventanas se encienden de noche. Quedan pendientes la nueva distribución de la casa, que requiere la aprobación de Franer, y la ampliación de la isla. La 10.8 sigue su curso aparte. [Informe](ISLA_PRIVADA.md)

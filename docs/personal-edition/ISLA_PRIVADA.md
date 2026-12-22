@@ -37,6 +37,21 @@ Se pesca en el mar, el lago y el río. No hay encuentros al surfear.
 - La puerta principal se abre y se cierra al pasar.
 - De noche se encienden las ventanas de las dos fachadas.
 
+## Pozo de la parcela
+
+Franer propone que el pozo dé, al azar, bayas raras que hayan caído en él. Cada día del juego hay un 50 % de probabilidad de que haya una, y solo se puede sacar una al día. El resto de los días solo hay agua.
+
+Puede salir cualquiera de estas 14, con la misma probabilidad: Lichi, Gonlan, Aslac, Yapati, Aricoc, Zonlan, Arabol, Enigma, Lagro, Chiri, Jaboca, Magua, Biglia y Maranga.
+
+La baya depende del día y de una semilla guardada en la partida, así que recargar no la cambia. Si la mochila está llena, la baya sigue en el pozo hasta que acabe el día. El último día aprovechado se guarda en la variable `0x40BB`, que estaba libre; el tamaño del guardado no cambia.
+
+`PrivateGardenWell.lua` es obligatorio y pasa en las dos ROM: 42/42 en la inglesa y 35/35 en la española. El número de comprobaciones varía con los días en que sale baya.
+
+| ROM con el pozo | SHA-256 |
+|---|---|
+| Inglesa | `93f17c7d93264d2e3692514d93cd79681c0c9f6380d22ef1abeee06638981bd1` |
+| Española | `cb3ab4f3e9c8364dc3b05fc492ddf885a54522ba86f0837f92041e66013909f2` |
+
 ## Comprobaciones
 
 | Comprobación | Resultado |
