@@ -1,3 +1,7 @@
+## Nivel de los entrenadores
+
+Franer aprueba que el nivel de los entrenadores parta de la media de los tres Pokémon de mayor nivel del equipo, nunca por debajo del 85 % del más fuerte «para mantener la idea anterior de momentos de superioridad». Los entrenadores normales hacen un solo sorteo para todo su equipo, entre el 85 % y el 115 %, con dos niveles de variación como máximo por Pokémon. Los líderes van al 95–105 % «con su campeón de 110-120%». Sustituye a la confirmación para 4.2 y a O-03 en la referencia y en el sorteo. Decisiones técnicas: el Alto Mando y los Campeones siguen la regla de los líderes, la variación no sale del intervalo del entrenador, y las copas, el Mundial y la Simulación de Líderes usan la misma regla porque comparten el escalado. Los salvajes y los formatos de nivel fijo no cambian. [Informe](NIVEL_ENTRENADORES.md)
+
 ## Experiencia por tipo de combate y textos españoles corregidos
 
 Franer quiere llegar al nivel 100 cerca de la tercera Liga, acabar Johto cerca del 70 con solo lo obligatorio y poder cambiar de Pokémon durante la partida. Elige el 65 % de la experiencia en líderes, Ligas, rivales y jefes, el 45 % con los demás entrenadores y el 30 % con salvajes, contando con el Amuleto Experiencia. Sustituye al 40 %, al 35 % y al 70 % y 25 % elegidos antes el mismo día. Decisión técnica: los combates con los ayudantes, Battle Net y las bases secretas cuentan como entrenadores normales, porque se repiten sin límite. [Informe](EXPERIENCIA.md)

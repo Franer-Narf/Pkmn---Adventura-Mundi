@@ -1,3 +1,7 @@
+## Nivel de los entrenadores
+
+`src/trainer_scaling.c` reúne la referencia, los tres intervalos y el reparto por equipo. `CB2_InitBattle` lo aplica una vez al empezar el combate e indica con `IsBossTrainer()` si hay Pokémon estrella. Battle Net lo llama sin él. [Informe](NIVEL_ENTRENADORES.md)
+
 ## Encuentros con los ayudantes de los profesores
 
 `src/companions.c` reúne el estado y el azar de los encuentros, y `Companions_OnMapLoad()` coloca a cada persona al cargar un mapa. Los guiones solo piden la frase, el regalo o el combate que toca. No hay tareas ni memoria nuevas mientras se juega. [Informe](AYUDANTES.md)

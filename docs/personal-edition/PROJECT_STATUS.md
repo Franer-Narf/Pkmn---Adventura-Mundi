@@ -1,3 +1,7 @@
+## Nivel de los entrenadores
+
+La regla aprobada por Franer el 22 de diciembre de 2026 está en las dos ROM. Falta su prueba en partida. [Informe](NIVEL_ENTRENADORES.md)
+
 ## Experiencia por tipo de combate y textos españoles corregidos
 
 La experiencia elegida por Franer está en el juego. La revisión intensa de la ROM española está en curso: los textos están leídos y corregidos, y se repiten sobre ella los recorridos que hasta ahora solo se jugaban en inglés. [Revisión del español](REVISION_ESPANOL.md)
