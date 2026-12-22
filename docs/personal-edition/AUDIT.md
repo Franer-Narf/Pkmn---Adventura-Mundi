@@ -1,3 +1,7 @@
+## Isla Privada — Auditoría de la isla
+
+La auditoría encontró cinco fallos en la isla y la casa, ya corregidos. [Informe](ISLA_PRIVADA.md)
+
 ## 10.8 — Abierta
 
 Corregida la desobediencia del equipo fuera de Hoenn, que afectaba a las dos ROM. Las pruebas automáticas no la detectaban porque sus Pokémon constan como obtenidos a nivel 5 o menos. Faltan las campañas jugadas por Franer. [Informe](PHASE10_8.md)

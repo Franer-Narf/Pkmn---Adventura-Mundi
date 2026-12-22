@@ -26,8 +26,29 @@ APPROVED_INTERIORS = "adventura-6.6-stable"
 REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
 DECORATIVE_CAVE = 0x383
+TALL_GRASS = 0xD
+# The hedge behind the house and three rock faces, which could be entered until the island review.
+CLOSED = {(x, 25) for x in range(34, 48)} | {(28, 33), (28, 34), (54, 33)}
+# Clearings between trees that could only be entered across those cells.
+POCKETS = {(29, 32), (29, 33), (30, 32), (37, 26)}
 NAME = "PrivateIsland_Exterior"
 FLOORS = ("PrivateIsland_Chalet1F", "PrivateIsland_Chalet2F")
+GROUND_SCRIPT, UPPER_SCRIPT = (f"{floor}_EventScript_" for floor in FLOORS)
+# Furniture that answers the player, per floor. FREE_STANDING pieces answer from every side.
+FURNITURE = (
+    {GROUND_SCRIPT + "Fridge": {(1, 1)}, GROUND_SCRIPT + "Sink": {(2, 1), (3, 1)}, GROUND_SCRIPT + "Stove": {(4, 1)},
+     GROUND_SCRIPT + "Cupboard": {(5, 1)}, GROUND_SCRIPT + "Painting": {(8, 1)}, "EventScript_BookShelf": {(9, 1)},
+     "EventScript_TV": {(11, 5)}, GROUND_SCRIPT + "Table": {(3, 4), (4, 4), (3, 5), (4, 5)},
+     GROUND_SCRIPT + "Sofa": {(7, 5), (7, 6)}},
+    {UPPER_SCRIPT + "Rest": {(3, 4), (4, 4), (3, 5), (4, 5)}, UPPER_SCRIPT + "StatConsole": {(10, 4)},
+     UPPER_SCRIPT + "Wardrobe": {(1, 1), (2, 1)}, "EventScript_PictureBookShelf": {(3, 1)},
+     GROUND_SCRIPT + "Painting": {(6, 1)}, UPPER_SCRIPT + "Desk": {(1, 7), (2, 7)},
+     UPPER_SCRIPT + "Dresser": {(6, 8), (7, 8)}, "EventScript_BookShelf": {(10, 8)}},
+)
+FREE_STANDING = (
+    {(11, 5), (3, 4), (4, 4), (3, 5), (4, 5), (7, 5), (7, 6)},
+    {(3, 4), (4, 4), (3, 5), (4, 5), (1, 7), (2, 7), (6, 8), (7, 8), (10, 8)},
+)
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
 SECTION = "MAPSEC_PRIVATE_ISLAND"
@@ -56,6 +77,25 @@ def reachable(start, cells):
                 seen.add(cell)
                 pending.append(cell)
     return seen
+
+
+def check_corrections(approved, blocks, width):
+    """The island review keeps every graphic and only closes CLOSED or opens tall grass."""
+    opened = set()
+    for i, (a, b) in enumerate(zip(approved, blocks)):
+        cell = i % width, i // width
+        assert a & 0x3FF == b & 0x3FF, cell
+        if cell in CLOSED:
+            assert not a & 0xC00 and b == a | 0xC00, cell
+        elif a != b:
+            assert a & 0x3FF == TALL_GRASS and a & 0xC00 and not b & 0xC00, cell
+            opened.add(cell)
+    walkable = {(i % width, i // width) for i, b in enumerate(blocks) if not b & 0xC00}
+    for i, b in enumerate(blocks):
+        cell = i % width, i // width
+        if b & 0x3FF == TALL_GRASS and cell not in walkable:
+            assert not any(n in walkable and blocks[n[1] * width + n[0]] >> 12 in (3, 4) for n in neighbors(cell)), cell
+    print(f"PASS: every island graphic is unchanged; {len(CLOSED)} cells closed, {len(opened)} tall grass cells opened")
 
 
 def check_transitions(world, layout, blocks):
@@ -139,7 +179,7 @@ def check_transitions(world, layout, blocks):
             if tiles[roots] == 0xC6:
                 roots += width
             assert tiles[roots] == 0x16, divmod(i, width)
-    print(f"PASS: {len(blocks)} collisions and elevations preserved, same routes, {trees} complete trees, "
+    print(f"PASS: {len(blocks)} approved cells keep the original terrain, {trees} complete trees, "
           f"{len(definitions) - first} island-only compositions using original tiles and palettes")
     return ocean
 
@@ -158,7 +198,7 @@ def check_chalet(world, layout, blocks, empty_land):
     assert (48, 34) in reachable((45, 68), land) == land
     behavior = behaviour_values(str(ROOT))
     for y, x in changed:
-        expected = "MB_NON_ANIMATED_DOOR" if (y, x) == doorway else "MB_NORMAL"
+        expected = "MB_ANIMATED_DOOR" if (y, x) == doorway else "MB_NORMAL"
         assert world.behaviour(layout, built[y * width + x]) == behavior[expected], (x, y)
 
     original = snapshot(APPROVED, f"{path}/metatiles.bin")
@@ -193,20 +233,27 @@ def check_chalet(world, layout, blocks, empty_land):
     assert 6 not in {ref >> 12 for ref in refs}
     for i in range(16):
         pal = f"{path}/palettes/{i:02}.pal"
-        if i != 6:
+        if i not in (6, 15):
             assert (ROOT / pal).read_text().splitlines() == snapshot(APPROVED, pal).decode().splitlines()
+    # Bank 6 takes 15.pal at night: the same art with three lit window colours.
+    day, night = ((ROOT / f"{path}/palettes/{i:02}.pal").read_text().splitlines() for i in (6, 15))
+    assert day[:-3] == night[:-3] and not set(day[-3:]) & set(night[-3:])
+    for i in (6, 15):
+        assert (ROOT / f"{path}/palettes/{i:02}.pla").read_text().split() == ["13", "14", "15"]
     print(f"PASS: {len(changed)} chalet cells, access through a single-tile doorway, unchanged elevation and remaining routes")
     print(f"PASS: {end-first} appended metatiles; {len(changed_tiles)} unused art slots and one unused palette")
 
 
 def check_terrain(world, layout, blocks):
+    approved = struct.unpack(f"<{len(blocks)}H", snapshot(APPROVED, layout["blockdata_filepath"]))
+    check_corrections(approved, blocks, layout["width"])
     width, height = layout["width"], layout["height"]
     # src/fieldmap.c expands the layout by MAP_OFFSET_W and MAP_OFFSET_H.
     assert (width + 15) * (height + 14) <= 10240
     behavior = behaviour_values(str(ROOT))
     land, water, falls = set(), set(), set()
     heights = {}
-    ocean = check_transitions(world, layout, blocks)
+    ocean = check_transitions(world, layout, approved)
     for index, block in enumerate(blocks):
         cell = x, y = index % width, index // width
         tile = block & 0x3FF
@@ -223,8 +270,9 @@ def check_terrain(world, layout, blocks):
             else:
                 water.add(cell)
         else:
-            assert elevation in (0, 3, 4) and y >= 25, cell
-            assert terrain in (behavior["MB_NORMAL"], behavior["MB_SAND"]), cell
+            assert elevation in (0, 3, 4) and y >= 24, cell
+            assert terrain in (behavior["MB_NORMAL"], behavior["MB_SAND"], behavior["MB_TALL_GRASS"]), cell
+            assert (terrain == behavior["MB_TALL_GRASS"]) == (tile == TALL_GRASS), cell
             if elevation == 0:
                 assert tile in (0xAF, 0xCF), cell
             land.add(cell)
@@ -232,9 +280,11 @@ def check_terrain(world, layout, blocks):
     # Exclude the two fixed actors even if their underlying tiles are passable.
     land.remove((45, 69))
     assert (45, 72) not in water
-    assert reachable((45, 68), land) == land
-    assert {(47, 56), (40, 45), (45, 25), (24, 42), (56, 46), (45, 38)} <= land
-    assert all((x, y) in land and heights[x, y] == 4 for x in range(42, 55) for y in range(26, 34))
+    assert reachable((45, 68), land) == land - POCKETS and POCKETS < land
+    land -= POCKETS
+    assert {(47, 56), (40, 45), (45, 26), (24, 42), (56, 46), (45, 38)} <= land
+    assert all((x, y) in land and heights[x, y] == 4 for x in range(42, 55) for y in range(26, 34)
+               if (x, y) not in CLOSED)
     for cell in land:
         for other in neighbors(cell):
             if other in land:
@@ -311,24 +361,14 @@ def check_interiors(world):
         approved_room = json.loads(snapshot(APPROVED_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json"))
         old_warps = room["warp_events"] if floor else room["warp_events"][:-1]
         assert dict(room, bg_events=[], warp_events=old_warps) == approved_room
-        bed_events = [
-            {"type": "sign", "x": x, "y": 5, "elevation": 0,
-             "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-             "script": "PrivateIsland_Chalet2F_EventScript_Rest"}
-            for x in (3, 4)
-        ]
-        console = {
-            "type": "sign", "x": 10, "y": 4, "elevation": 0,
-            "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-            "script": "PrivateIsland_Chalet2F_EventScript_StatConsole",
-        }
-        # 9.4 activates the existing bedroom wardrobe (1,1) with a sign event; no block changes.
-        wardrobe = {
-            "type": "sign", "x": 1, "y": 1, "elevation": 0,
-            "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-            "script": "PrivateIsland_Chalet2F_EventScript_Wardrobe",
-        }
-        assert room["bg_events"] == (bed_events + [console, wardrobe] if floor else [])
+        # Each sign covers a whole piece of furniture; none changes a block.
+        signs = {(sign["x"], sign["y"]): sign["script"] for sign in room["bg_events"]}
+        assert len(signs) == len(room["bg_events"])
+        assert signs == {cell: script for script, cells in FURNITURE[floor].items() for cell in cells}
+        for sign in room["bg_events"]:
+            facing = "ANY" if (sign["x"], sign["y"]) in FREE_STANDING[floor] else "NORTH"
+            assert sign["type"] == "sign" and sign["elevation"] == 0
+            assert sign["player_facing_dir"] == f"BG_EVENT_PLAYER_FACING_{facing}", sign
         approved_blocks = struct.unpack(f"<{width * height}H", snapshot(APPROVED_INTERIORS, layout["blockdata_filepath"]))
         assert [i for i, (a, b) in enumerate(zip(approved_blocks, blocks)) if a != b] == ([] if floor else [7 * width + 2])
         assert layout["primary_tileset"] == "gTileset_Building"
@@ -338,6 +378,8 @@ def check_interiors(world):
         assert reachable((10, 2), land) == land
         assert use_positions[floor] <= land
         assert furniture_positions[floor].isdisjoint(land)
+        assert all(cell not in land for cell in signs)
+        assert all(any(set(neighbors(cell)) & land for cell in cells) for cells in FURNITURE[floor].values())
         doorways = {(x, y) for x, y, dest, _ in actual if dest != GARDEN_MAP}
         for i, block in enumerate(blocks):
             x, y = i % width, i // width
@@ -427,7 +469,9 @@ def main():
     assert MAP not in (ROOT / "data/event_scripts.s").read_text()
     assert MAP not in (ROOT / "src/data/heal_locations.h").read_text()
     assert SECTION not in (ROOT / "src/region_map.c").read_text()
-    assert MAP not in (ROOT / "src/data/wild_encounters.json").read_text()
+    encounters = json.loads((ROOT / "src/data/wild_encounters.json").read_text())
+    tables = [row for group in encounters["wild_encounter_groups"] for row in group["encounters"] if row.get("map") == MAP]
+    assert len(tables) == 1 and {key for key in tables[0] if key.endswith("_mons")} == {"fishing_mons"}
     assert 'warp MAP_LILYCOVE_CITY_HARBOR, 8, 11' in (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
     path = f"data/maps/{NAME}/map.json"
     expected = json.loads(snapshot(APPROVED, path))
@@ -435,10 +479,9 @@ def main():
     path = f"data/maps/{NAME}/scripts.inc"
     assert (ROOT / path).read_text().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1] == (
         snapshot(APPROVED, path).decode().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1])
-    for key in ("blockdata_filepath", "border_filepath"):
-        assert (ROOT / layout[key]).read_bytes() == snapshot(APPROVED, layout[key])
-    print("PASS: original island blockdata unchanged; single guarded incoming ferry and one fixed Lilycove return")
-    print("PASS: only the connected residential doorway is new; no Fly, heal point or encounters")
+    assert border == snapshot(APPROVED, layout["border_filepath"])
+    print("PASS: single guarded incoming ferry and one fixed Lilycove return")
+    print("PASS: only the connected residential doorway is new; no Fly or heal point, and only fishing encounters")
 
 
 if __name__ == "__main__":

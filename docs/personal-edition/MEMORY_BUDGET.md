@@ -1,3 +1,7 @@
+## Isla Privada — Coste de la revisión
+
+La ROM inglesa ocupa 23.040.744 B (+1.774 B respecto a 10.7) y la española 23.153.700 B (+1.809 B). EWRAM 239.556 B e IWRAM 28.216 B en ambas, sin cambios. [Informe](ISLA_PRIVADA.md)
+
 ## 10.7 — Tamaños y máximos medidos
 
 La ROM inglesa ocupa 23.038.970 B (−2.560 B respecto a 10.6) y la española 23.151.891 B (−2.525 B). EWRAM 239.556 B, sin cambios, e IWRAM 28.216 B (−4 B) en ambas. Quedan 10.402.541 B libres en el cartucho de 32 MiB con la española. [Máximos de memoria en juego](PHASE10_7.md#máximos)

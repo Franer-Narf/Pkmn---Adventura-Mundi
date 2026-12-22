@@ -727,6 +727,7 @@
 #define METATILE_Rustboro_Door_Tan   0x22F
 #define METATILE_PrivateChalet_Door  0x213
 #define METATILE_PrivateGarden_Door  0x3B6
+#define METATILE_PrivateChalet_FrontDoor  0x3B2
 
 // gTileset_SSAnne
 #define METATILE_SSAnne_Door  0x281

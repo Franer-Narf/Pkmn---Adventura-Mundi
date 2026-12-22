@@ -12,7 +12,13 @@ from VerifyPrivateIsland import (
 )
 
 
-ART_BASE = "adventura-7.1-parcela-revision-WIP"
+ART_BASE = "6fab12510e6680e133c4cdc0857fb1ebecf90f82"  # 7.1, garden art under review
+WELL = {0x3D9, 0x3DA}
+WELL_WATER = {989, 990}  # the well keeps its water when the windows light up (palette 6, colours 13-15)
+WINDOW_COLOURS = {13, 14, 15}
+# Planters of the front facade that pointed at pieces of another colour: (metatile, quadrant): new reference.
+PLANTERS = {(0x3AF, 6): 0x637E, (0x3B3, 7): 0x2376, (0x3B4, 6): 0x2378, (0x3B4, 7): 0x637D}
+FRONT_DOOR = 0x3B2
 
 
 def bed_perimeter(x, y, width):
@@ -51,7 +57,7 @@ def check_art(layout, blocks, fields, perimeter, grass):
             continue
         assert block == old_blocks[i]
         index = block & 1023
-        if index < 512:
+        if index < 512 or index in WELL:
             continue
         assert (index - 512) * 2 + 2 <= len(old_attrs)
         pos = (index - 512) * 2
@@ -118,8 +124,13 @@ def check_graphics(world):
     attrs = (path / "metatile_attributes.bin").read_bytes()
     first = 512 + len(old_defs) // 16
     end = 512 + len(defs) // 16
-    assert defs.startswith(old_defs) and first < end <= 1024
-    assert attrs.startswith(previous("metatile_attributes.bin")) and len(defs) == 8 * len(attrs)
+    corrected, corrected_attrs = bytearray(old_defs), bytearray(previous("metatile_attributes.bin"))
+    for (tile, quadrant), ref in PLANTERS.items():
+        struct.pack_into("<H", corrected, (tile - 512) * 16 + quadrant * 2, ref)
+    behaviour = behaviour_values(str(ROOT))
+    struct.pack_into("<H", corrected_attrs, (FRONT_DOOR - 512) * 2, behaviour["MB_ANIMATED_DOOR"])
+    assert defs.startswith(corrected) and first < end <= 1024
+    assert attrs.startswith(corrected_attrs) and len(defs) == 8 * len(attrs)
     before = io.BytesIO(previous("tiles.png"))
     after = path / "tiles.png"
     assert Image.open(before).getpalette() == Image.open(after).getpalette()
@@ -130,12 +141,19 @@ def check_graphics(world):
     protected = {ref & 1023 for ref, in struct.iter_unpack("<H", old_defs + primary)}
     protected |= set(range(640, 672)) | set(range(960, 964)) | set(range(1016, 1024))
     assert changed and changed.isdisjoint(protected)
+    # The night palette lights colours 13-15 of bank 6, so only window panes may use them.
+    lit = {512 + i for i, tile in enumerate(new_tiles) if WINDOW_COLOURS & set(tile.tobytes())}
+    well = {ref for tile in WELL for ref in struct.unpack_from("<8H", defs, (tile - 512) * 16)}
+    assert WELL_WATER <= {ref & 1023 for ref in well if ref >> 12 == 0}
+    assert lit.isdisjoint(ref & 1023 for ref in well if ref >> 12 == 6)
     for file in (path / "palettes").glob("*.pal"):
+        if file.name == "15.pal":  # bank 6 at night, checked by VerifyPrivateIsland
+            continue
         assert file.read_text().splitlines() == previous(file.relative_to(path)).decode().splitlines()
     for layout in world.layouts.values():
         if layout["secondary_tileset"] == "gTileset_Rustboro" and layout["id"] != GARDEN_LAYOUT:
             assert all((cell & 1023) < first for cell in world.blocks(layout)[2])
-    print(f"PASS: {end-first} append-only Rustboro metatiles, {len(changed)} unused tile slots, no palette changes")
+    print(f"PASS: {end-first} append-only Rustboro metatiles, {len(changed)} unused tile slots, no daytime palette changes")
 
 
 def main():

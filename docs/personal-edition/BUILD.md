@@ -1,3 +1,7 @@
+## Isla Privada — Hashes
+
+Los comandos de compilación no cambian. [Hashes y reproducción](ISLA_PRIVADA.md#reproducción)
+
 ## 10.7 — Nombres de los archivos
 
 `make modern` deja `adventuramundi.gba`, `.elf` y `.map`. `tools/localization/build_es.py` deja `adventuramundi-es.gba`, y su ELF y su mapa en `build/es`. Las secciones anteriores conservan los nombres que tenían entonces. [Hashes y reproducción](PHASE10_7.md)

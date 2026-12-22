@@ -41,6 +41,7 @@ static const u8 sDoorAnimTiles_Lilycove[] = INCGFX_U8("graphics/door_anims/lilyc
 static const u16 sDoorNullPalette4[16] = {};
 static const u8 sDoorAnimTiles_LilycoveWooden[] = INCGFX_U8("graphics/door_anims/lilycove_wooden.png", ".4bpp");
 static const u8 sDoorAnimTiles_PrivateGarden[] = INCGFX_U8("graphics/door_anims/private_garden.png", ".4bpp");
+static const u8 sDoorAnimTiles_PrivateChaletFront[] = INCGFX_U8("graphics/door_anims/private_chalet_front.png", ".4bpp");
 static const u8 sDoorAnimTiles_PrivateChalet[] = INCGFX_U8("graphics/door_anims/private_chalet.png", ".4bpp");
 static const u16 sDoorNullPalette5[16] = {};
 static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/general.png", ".4bpp");
@@ -385,6 +386,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     {METATILE_Lilycove_Door,                                &gTileset_Lilycove, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Lilycove, sDoorAnimPalettes_Lilycove},
     {METATILE_Lilycove_Door_Wooden,                         &gTileset_Lilycove, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_LilycoveWooden, sDoorAnimPalettes_LilycoveWooden},
     {METATILE_PrivateGarden_Door,                           &gTileset_Rustboro, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateGarden, sDoorAnimPalettes_PrivateGarden},
+    {METATILE_PrivateChalet_FrontDoor,                      &gTileset_Rustboro, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChaletFront, sDoorAnimPalettes_PrivateGarden},
     {METATILE_PrivateChalet_Door,                           &gTileset_PrivateChalet, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChalet, sDoorAnimPalettes_PrivateChalet},
     {METATILE_Mossdeep_Door,                                &gTileset_Mossdeep, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Mossdeep, sDoorAnimPalettes_Mossdeep},
     {METATILE_Sootopolis_Door_PeakedRoof,                   &gTileset_Sootopolis, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_SootopolisPeakedRoof, sDoorAnimPalettes_SootopolisPeakedRoof},
