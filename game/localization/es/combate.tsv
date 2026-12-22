@@ -1036,13 +1036,13 @@ src/data/battle_environment.h::gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_SPACE].
 src/data/battle_environment.h::gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_ULTRA_SPACE].name	Ultra Space	Ultraespacio
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]	FIGHT!	¡LUCHA!
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#2	BAG	MOCHILA
-src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#3	POKÉMON	POKéMON
+src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#3	POKÉMON	POKÉMON
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#4	RUN	HUIDA
-src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]	BALL!	BALL!
+src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]	BALL!	¡BALL!
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#2	{POKEBLOCK}	CUBO
-src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#3	GO NEAR	ACERCARSE
+src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#3	GO NEAR	AVANZAR
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI]#4	RUN	HUIDA
-src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI_FRLG]	BALL!	BALL!
+src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI_FRLG]	BALL!	¡BALL!
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI_FRLG]#2	BAIT	CEBO
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI_FRLG]#3	ROCK	ROCA
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_SAFARI_FRLG]#4	RUN	HUIDA

@@ -63,6 +63,9 @@ BAG_FONT, BAG_WIDTH, BAG_LINES = "FONT_SHORT_NARROWER", 141, 2
 # Concursos: descripciones y mensajes, con el nombre de especie más largo.
 CONTEST = ((re.compile(r"contest_moves\.h::.*\.description"), 144), (re.compile(r"contest_text_tables\.h::sAppealResultTexts"), 136))
 LONGEST_SPECIES = "Crabominable"
+# Botones del combate: su fuente solo tiene mayúsculas, sin más tilde que la de É.
+BATTLE_BUTTON = re.compile(r"bw_battle_ui\.h::sBWBattleUI_ActionBoxFields")
+BATTLE_BUTTON_GLYPHS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZÉ¡! ")
 FORMATTING = re.compile(r"\{(?:PAUSE|PLAY_SE|PLAY_BGM|WAIT_SE|PAUSE_MUSIC|RESUME_MUSIC|CLEAR|SHIFT|FONT|SPEAKER|SUPER)[^}]*\}")
 
 
@@ -165,6 +168,11 @@ class Checker:
             width = max(self.rows("Pokémon " + t.text, "FONT_NARROWER"))
             if width > CATEGORY_WIDTH:
                 yield "líneas", f"{width} px; máximo {CATEGORY_WIDTH}"
+
+        if BATTLE_BUTTON.search(t.id):
+            missing = set(re.sub(r"\{[^}]*\}", "", t.text)) - BATTLE_BUTTON_GLYPHS
+            if missing:
+                yield "caracteres", f"la fuente de los botones no tiene {''.join(sorted(missing))}"
 
         for pattern, limit in CONTEST:
             if pattern.search(t.id):

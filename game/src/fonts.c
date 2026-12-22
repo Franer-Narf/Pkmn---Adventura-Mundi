@@ -1003,6 +1003,7 @@ ALIGNED(4) const u8 gFontBattleUIElementsLatinGlyphSizes[][2] =
     [CHAR_BLOCK_2] = { 0, 0 },
     [CHAR_BLOCK_3] = { 0, 0},
     [CHAR_EXCL_MARK] = { 6, 16 },
+    [CHAR_INV_EXCL_MARK] = { 6, 16 }, // Spanish
 
     // hpbox status conditions
     [CHAR_EXTRA_SYMBOL_START | CHAR_STATUS_PSN] = { 15, 6 },

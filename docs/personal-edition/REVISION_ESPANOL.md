@@ -8,6 +8,13 @@ Se han leído los textos de la ROM española y se han corregido 208: Pokédex, m
 
 Una segunda lectura, después de ver los textos en pantalla, rehace otros 179: las frases del Pokémon que acompaña a la persona, que sonaban a traducción literal, los avisos del Frente de Batalla cuando el equipo no vale, que se cortaban y decían «Los HUEVOS y hay especies que no valen participar», y varios mensajes de combate.
 
+Una compilación de prueba avisa cuando una letra queda fuera de su ventana, y con ella se repiten todos los recorridos. Hasta ahora ha encontrado:
+
+- El botón del equipo, en todos los combates, ponía «POKMON»: su fuente no tiene la «é» minúscula. Ahora pone «POKÉMON». También faltaba la «¡» de «¡LUCHA!», y `check.py` rechaza desde ahora las letras que esa fuente no tenga.
+- «ACERCARSE» tapaba el borde de su botón en la Zona Safari. Ahora pone «AVANZAR».
+- Las 20 descripciones de los tutores de movimientos del Frente se cortaban a mitad de frase.
+- La pregunta del Recordador de Movimientos perdía las últimas letras.
+
 ## Recorridos en español
 
 Los recorridos de mGBA buscaban frases en inglés, así que casi nunca se habían pasado sobre la ROM española. `test/overworld/EnglishTextMap.py` genera, a partir de `localization/es/`, una tabla que relaciona cada texto español con el inglés. Con esa tabla, cada recorrido lee la pantalla española como si fuera la inglesa, sin tocar el juego.
