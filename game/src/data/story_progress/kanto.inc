@@ -223,6 +223,20 @@ STORY_OBJECTIVE(sKantoLeague, "kanto.league", STORY_PIN(INDIGO_PLATEAU),
     "Routes 22 and 23\nVictory Road to Indigo Plateau",
     "Bring Surf and Strength.\nPrepare for several battles.");
 
+STORY_OBJECTIVE(sKantoOakNews, "kanto.oak_news", STORY_PIN(PALLET_TOWN),
+    "Oak's recommendation",
+    "You entered Kanto's\nHall of Fame.",
+    "Visit Prof. Oak.",
+    "Pallet Town\nProf. Oak's Lab",
+    "He wants to tell you about\nJohto.");
+
+STORY_OBJECTIVE(sKantoDepart, "kanto.depart", STORY_NO_PIN(MULTIPLE),
+    "The trip to Johto",
+    "Oak recommended you to\nProf. Elm.",
+    "Travel to New Bark Town.",
+    "World Transit: Johto gate, or\nVermilion City's ferry hall",
+    "Prof. Elm needs help with his\nresearch.");
+
 STORY_OBJECTIVE(sKantoChampion, "kanto.champion", STORY_NO_PIN(HUB),
     "Kanto Champion",
     "You entered Kanto's\nHall of Fame.",
@@ -333,7 +347,14 @@ static const struct StoryObjective *ResolveKanto(void)
         || B(REGION_KANTO, 5) || B(REGION_KANTO, 6) || B(REGION_KANTO, 7);
 
     if (F(FLAG_KANTO_CHAMPION))
-        return &sKantoChampion;
+    {
+        switch (Adventura_GetJohtoAccess())
+        {
+        case JOHTO_ACCESS_LOCKED: return &sKantoOakNews;
+        case JOHTO_ACCESS_OPEN:   return &sKantoDepart;
+        default:                  return &sKantoChampion;
+        }
+    }
     // Badge evidence prevents stale opening scenes trapping migrated saves.
     if (!hasBadge && lab < 6)
     {

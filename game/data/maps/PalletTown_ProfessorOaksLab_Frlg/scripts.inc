@@ -577,6 +577,8 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	lock
 	faceplayer
 	goto_if_set FLAG_OAK_HOLDING_POKE_BALLS, PalletTown_ProfessorOaksLab_EventScript_GiveHeldPokeBalls
+	goto_if_set FLAG_KANTO_CHAMPION, PalletTown_ProfessorOaksLab_EventScript_TryRecommendToElm
+PalletTown_ProfessorOaksLab_EventScript_ProfOakUsualTopics::
 	goto_if_set SHOWED_OAK_COMPLETE_DEX, PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
@@ -597,6 +599,31 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	msgbox PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose
 	release
 	end
+
+@ The Kanto League opens Johto: Oak recommends the player to Elm and stamps the ticket.
+@ His usual topics wait for the next conversation.
+PalletTown_ProfessorOaksLab_EventScript_TryRecommendToElm::
+	goto_if_set FLAG_ADVENTURA_JOHTO_UNLOCKED, PalletTown_ProfessorOaksLab_EventScript_ProfOakUsualTopics
+	callnative Adventura_ScrJohtoAccess
+	goto_if_eq VAR_RESULT, JOHTO_ACCESS_VISITED, PalletTown_ProfessorOaksLab_EventScript_ProfOakUsualTopics
+	msgbox PalletTown_ProfessorOaksLab_Text_OakCongratulatesChampion
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTalksAboutElm
+	checkitem ITEM_SS_TICKET
+	call_if_eq VAR_RESULT, FALSE, PalletTown_ProfessorOaksLab_EventScript_GiveSSTicket
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	message PalletTown_ProfessorOaksLab_Text_TicketStampedForJohto
+	waitmessage
+	waitfanfare
+	call EventScript_RestorePrevTextColor
+	setflag FLAG_ADVENTURA_JOHTO_UNLOCKED
+	msgbox PalletTown_ProfessorOaksLab_Text_OakHowToReachJohto
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_GiveSSTicket::
+	giveitem ITEM_SS_TICKET
+	return
 
 PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex::
 	msgbox PokedexRating_Text_ThankYouMadeDreamReality
@@ -1450,16 +1477,16 @@ PalletTown_ProfessorOaksLab_Text_OakThreeMonsChooseOne::
 	.string "Let me think…\p"
 	.string "Oh, that's right, I told you to\n"
 	.string "come! Just wait!\p"
-	.string "Here, {PLAYER}.\p"
-	.string "There are three POKéMON here.\p"
-	.string "Haha!\p"
-	.string "The POKéMON are held inside\n"
-	.string "these POKé BALLS.\p"
+	.string "This is {PLAYER}, the CHAMPION of\n"
+	.string "HOENN. PROF. BIRCH sent us some\l"
+	.string "very experienced help!\p"
+	.string "{PLAYER}, there are three KANTO\n"
+	.string "POKéMON in these POKé BALLS.\p"
 	.string "When I was young, I was a serious\n"
-	.string "POKéMON TRAINER.\p"
-	.string "But now, in my old age, I have\n"
-	.string "only these three left.\p"
-	.string "You can have one.\n"
+	.string "POKéMON TRAINER, too.\p"
+	.string "I raised these three myself, and I\n"
+	.string "want you to have one as a\l"
+	.string "thank-you for your help.\p"
 	.string "Go on, choose!$"
 
 PalletTown_ProfessorOaksLab_Text_OakBePatientRival::
@@ -1504,23 +1531,24 @@ PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak::
 	.string "from PROF. OAK!$"
 
 PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWithMon::
-	.string "OAK: If a wild POKéMON appears,\n"
-	.string "your POKéMON can battle it.\p"
-	.string "With it at your side, you should be\n"
-	.string "able to reach the next town.$"
+	.string "OAK: I don't need to teach\n"
+	.string "a CHAMPION how to battle!\p"
+	.string "That young POKéMON will grow\n"
+	.string "in no time next to your team.$"
 
 PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow::
-	.string "OAK: {PLAYER}, raise your young\n"
-	.string "POKéMON by making it battle.\p"
-	.string "It has to battle for it to grow.$"
+	.string "OAK: {PLAYER}, KANTO has its\n"
+	.string "own POKéMON, GYMS and LEAGUE.\p"
+	.string "Explore it as you did HOENN,\n"
+	.string "and tell me what you find!$"
 
 PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe::
 	.string "OAK: Oh, {PLAYER}!\n"
 	.string "How is my old POKéMON?\p"
 	.string "Well, it seems to be growing more\n"
 	.string "attached to you.\p"
-	.string "You must be talented as a POKéMON\n"
-	.string "TRAINER.\p"
+	.string "PROF. BIRCH was right about your\n"
+	.string "talent.\p"
 	.string "What's that?\n"
 	.string "You have something for me?$"
 
@@ -1538,29 +1566,31 @@ PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo::
 	.string "I have a request for you two.$"
 
 PalletTown_ProfessorOaksLab_Text_OakPokedexOnDesk::
-	.string "On the desk there is my invention,\n"
-	.string "the POKéDEX!\p"
-	.string "It automatically records data on\n"
-	.string "POKéMON you've seen or caught.\p"
-	.string "It's a high-tech encyclopedia!$"
+	.string "On the desk there are two units\n"
+	.string "of my invention, the POKéDEX!\p"
+	.string "They hold everything we know\n"
+	.string "about the POKéMON of KANTO. PROF.\l"
+	.string "BIRCH based his on this very model.$"
 
 PalletTown_ProfessorOaksLab_Text_OakTakeTheseWithYou::
-	.string "OAK: {PLAYER} and {RIVAL}.\n"
-	.string "Take these with you.$"
+	.string "OAK: {RIVAL}, take this one.\p"
+	.string "{PLAYER}, you already have\n"
+	.string "PROF. BIRCH's. Let me copy\l"
+	.string "the KANTO records into it.$"
 
 PalletTown_ProfessorOaksLab_Text_ReceivedPokedexFromOak::
-	.string "{PLAYER} received the POKéDEX\n"
-	.string "from PROF. OAK.$"
+	.string "{PLAYER}'s POKéDEX received the\n"
+	.string "KANTO records from PROF. OAK.$"
 
 PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese::
-	.string "OAK: You can't get detailed data\n"
-	.string "on POKéMON by just seeing them.\p"
-	.string "You must catch them to obtain\n"
-	.string "complete data.\p"
-	.string "The POKéDEX's DEXNAV will help\n"
-	.string "you track them down.\p"
-	.string "So, here are some tools for\n"
-	.string "catching wild POKéMON.$"
+	.string "OAK: As you know, just seeing a\n"
+	.string "POKéMON isn't enough. You must\l"
+	.string "catch it to obtain complete data.\p"
+	.string "The DEXNAV will help you track\n"
+	.string "them down here in KANTO, too.\p"
+	.string "And these will always come in handy.$"
+
+
 
 PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls::
 	.string "{PLAYER} received five POKé BALLS.$"
@@ -1576,13 +1606,13 @@ PalletTown_ProfessorOaksLab_Text_OakHereAreHeldPokeBalls::
 	.string "for you.$"
 
 PalletTown_ProfessorOaksLab_Text_OakExplainCatching::
-	.string "When a wild POKéMON appears,\n"
-	.string "it's fair game.\p"
-	.string "Just throw a POKé BALL at it and\n"
-	.string "try to catch it!\p"
-	.string "This won't always work, however.\p"
-	.string "A healthy POKéMON can escape.\n"
-	.string "You have to be lucky!$"
+	.string "{RIVAL}, watch and learn\n"
+	.string "from {PLAYER}, who has caught\l"
+	.string "POKéMON all over HOENN!$"
+
+
+
+
 
 PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream::
 	.string "To make a complete guide on all\n"
@@ -1608,9 +1638,9 @@ PalletTown_ProfessorOaksLab_Text_OakAddedNothingToPokedex::
 	.string "So, {PLAYER}, let's have a look at\n"
 	.string "your POKéDEX.\p"
 	.string "…What's the matter?\n"
-	.string "You've added no new data at all.\p"
-	.string "I'll give you these, so do try a\n"
-	.string "little harder.$"
+	.string "No new KANTO data yet?\p"
+	.string "Even the best need supplies.\n"
+	.string "Here, take these.$"
 
 PalletTown_ProfessorOaksLab_Text_OakComeSeeMeSometime::
 	.string "OAK: Come see me sometime.\p"
@@ -1744,3 +1774,31 @@ PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex::
 	.string "ONE ISLAND first…\p"
 	.string "Anyways, I'm outta here!$"
 
+PalletTown_ProfessorOaksLab_Text_OakCongratulatesChampion::
+	.string "OAK: {PLAYER}! The whole\n"
+	.string "town is talking about how\l"
+	.string "you won the KANTO LEAGUE!\p"
+	.string "BIRCH was right to recommend you. My\n"
+	.string "research had never moved so fast.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTalksAboutElm::
+	.string "That's why I want to ask you\n"
+	.string "something. Do you know PROF.\l"
+	.string "ELM, of NEW BARK TOWN, in JOHTO?\p"
+	.string "He studies how POKéMON\n"
+	.string "evolve, and he is always short\l"
+	.string "of hands for the fieldwork.\p"
+	.string "I've told him about you, and\n"
+	.string "he can't wait to meet you.\l"
+	.string "Let me see your S.S. TICKET…$"
+
+PalletTown_ProfessorOaksLab_Text_TicketStampedForJohto::
+	.string "PROF. OAK stamped the S.S.\n"
+	.string "TICKET. Now it's valid for JOHTO!$"
+
+PalletTown_ProfessorOaksLab_Text_OakHowToReachJohto::
+	.string "OAK: Show it at the JOHTO gate in\n"
+	.string "WORLD TRANSIT, or at the ferry\l"
+	.string "terminal in VERMILION CITY.\p"
+	.string "Either way you'll arrive in NEW\n"
+	.string "BARK TOWN. Give ELM my regards!$"

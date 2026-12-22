@@ -1773,7 +1773,7 @@ data/text/move_tutors.inc::MoveTutor_Text_ExplosionTaught	For a long time, I've 
 data/text/obtain_item.inc::gText_ObtainedTheItem	Obtained the {STR_VAR_2}!$	¡Obtuvo {STR_VAR_2}!$
 data/text/obtain_item.inc::gText_TheBagIsFull	The BAG is full…$	La MOCHILA está llena…$
 data/text/obtain_item.inc::gText_AlreadyHaveKeyItem	But {PLAYER} already has\none {STR_VAR_2}…$	Pero {PLAYER} ya\ntiene {STR_VAR_2}…$
-data/text/obtain_item.inc::gText_GiverSeesKeyItem	Oh, you already have {STR_VAR_2}!\nThen you're all set.$	¡Oh, ya tienes {STR_VAR_2}!\nEntonces no te falta de nada.$
+data/text/obtain_item.inc::gText_GiverSeesKeyItem	Oh! Sorry, I didn't know\nyou already had {STR_VAR_2}.$	¡Ah! Perdona, no sabía que ya tenías\n{STR_VAR_2}.$
 data/text/obtain_item.inc::gText_PutItemInPocket	{PLAYER} put away the {STR_VAR_2}\nin the {STR_VAR_3} POCKET.$	{PLAYER} puso {STR_VAR_2}\nen el BOLSILLO de {STR_VAR_3}.$
 data/text/obtain_item.inc::gText_PlayerFoundOneItem	{PLAYER} found one {STR_VAR_2}!$	¡{PLAYER}\nencontró {STR_VAR_2}!$
 data/text/obtain_item.inc::gText_TooBadBagIsFull	Too bad!\nThe BAG is full…$	¡Mala suerte!\nLa MOCHILA está llena…$

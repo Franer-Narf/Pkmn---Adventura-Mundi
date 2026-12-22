@@ -22,10 +22,11 @@ NewBarkTown_EventScript_JohtoArrival::
 
 @ Arrival narration does not introduce another parent.
 NewBarkTown_Text_MomNewHome:
-	.string "Welcome to NEW BARK TOWN,\n"
-	.string "JOHTO.\p"
-	.string "PROF. ELM is expecting the\n"
-	.string "TRAINER from HOENN at his LAB.$"
+	.string "Welcome to NEW BARK TOWN, JOHTO!\p"
+	.string "PROF. ELM talks of nothing else:\n"
+	.string "PROF. OAK is sending us the TRAINER\l"
+	.string "who won in HOENN and KANTO.\p"
+	.string "He's waiting for you at his LAB.$"
 
 
 NewBarkTown_EventScript_ElmCallAfterLeague::
@@ -227,8 +228,8 @@ NewBarkTown_Text_Wooper:
 	.string "WOOPER: Woooooop.$"
 
 NewBarkTown_Text_FatManState2:
-	.string "Wow, your POKéNAV is impressive!\n"
-	.string "Did your mom get it for you?$"
+	.string "Wow, your POKéNAV is impressive! Is\n"
+	.string "that the one they make in HOENN?$"
 
 NewBarkTown_Text_FatManState3:
 	.string "Yo, {PLAYER}!\p"
@@ -237,14 +238,14 @@ NewBarkTown_Text_FatManState3:
 
 NewBarkTown_Text_LassState2:
 	.string "Wait, {PLAYER}!\p"
-	.string "It's dangerous to go out\n"
-	.string "without a POKéMON!\p"
-	.string "Wild POKéMON jump out of the grass\n"
-	.string "on the way to the next town.$"
+	.string "PROF. ELM has been waiting for you\n"
+	.string "all morning.\p"
+	.string "Go and see him at his LAB before\n"
+	.string "you leave town!$"
 
 NewBarkTown_Text_LassState3:
-	.string "Oh! Your POKéMON is adorable!\n"
-	.string "I wish I had one!$"
+	.string "Oh! That POKéMON from PROF. ELM\n"
+	.string "is adorable! I wish I had one!$"
 
 NewBarkTown_Text_LassState4:
 	.string "Hi, {PLAYER}! Leaving again?\p"

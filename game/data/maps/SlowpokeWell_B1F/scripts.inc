@@ -189,15 +189,16 @@ SlowpokeWell_B1F_Text_ProtonBeaten:
 	.string "but wait till next time!$"
 
 SlowpokeWell_B1F_Text_ProtonAfter:
-	.string "Yeah, TEAM ROCKET was broken up\n"
-	.string "three years ago.\p"
-	.string "The boss went into hiding.\p"
+	.string "Wait… I know that face. You're the one\n"
+	.string "who broke up TEAM ROCKET in KANTO!\p"
+	.string "The boss went into\n"
+	.string "hiding because of you.\p"
 	.string "But we continued our activities\n"
-	.string "underground!\p"
-	.string "A small obstacle like you won't be\n"
-	.string "much of a problem for our mission.\p"
-	.string "I advise you to be very afraid of\n"
-	.string "what is to come!$"
+	.string "underground, here in JOHTO!\p"
+	.string "You won't stop our\n"
+	.string "mission a second time.\p"
+	.string "I advise you to be very\n"
+	.string "afraid of what is to come!$"
 
 SlowpokeWell_B1F_Text_GruntM2Seen:
 	.string "Hyuck-hyuck-hyuck!\n"

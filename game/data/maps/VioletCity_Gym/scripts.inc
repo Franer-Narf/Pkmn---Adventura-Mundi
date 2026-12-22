@@ -166,8 +166,8 @@ VioletGym_Text_BirdKeeperAbe_Beaten:
 	.string "This can't be true!$"
 
 VioletGym_Text_BirdKeeperAbe_After:
-	.string "This is pathetic, losing to some\n"
-	.string "rookie trainer…$"
+	.string "This is pathetic, losing to a\n"
+	.string "TRAINER from out of town…$"
 
 VioletGym_Text_GymGuide_Intro:
 	.string "Hey! What's up? I'm no trainer,\n"

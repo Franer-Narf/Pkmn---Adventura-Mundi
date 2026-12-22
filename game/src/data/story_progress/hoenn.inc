@@ -2,13 +2,13 @@
 STORY_OBJECTIVE(sHoennClock, "hoenn.clock", STORY_PIN(LITTLEROOT_TOWN),
     "A new home",
     "Your Hoenn visit has begun.",
-    "Set your bedroom clock.",
+    "Look at your bedroom clock.",
     "Littleroot Town\nYour house, upstairs",
     "Your mother is waiting.");
 
 STORY_OBJECTIVE(sHoennMeetRival, "hoenn.meet_rival", STORY_PIN(LITTLEROOT_TOWN),
     "Meet the neighbors",
-    "The clock is set.",
+    "You have seen your new room.",
     "Meet your rival next door.",
     "Littleroot Town\nNeighbor house, upstairs",
     "Get to know the neighbors.");
@@ -335,6 +335,27 @@ STORY_OBJECTIVE(sHoennLeague, "hoenn.league", STORY_PIN(EVER_GRANDE_CITY),
     "Ever Grande City\nElite Four and Champion",
     "Become Hoenn Champion.");
 
+STORY_OBJECTIVE(sHoennResearch, "hoenn.research", STORY_PIN(LITTLEROOT_TOWN),
+    "Birch's research",
+    "You became Hoenn Champion.",
+    "Catch 107 Hoenn Pokemon.",
+    "Anywhere in Hoenn. Prof. Birch\ntells you how many are left.",
+    "He then clears your trip to\nKanto.");
+
+STORY_OBJECTIVE(sHoennReport, "hoenn.report", STORY_PIN(LITTLEROOT_TOWN),
+    "Birch's research",
+    "You caught 107 Hoenn Pokemon.",
+    "Talk to Prof. Birch.",
+    "Littleroot Town\nProf. Birch's Lab",
+    "He clears your trip to Kanto.");
+
+STORY_OBJECTIVE(sHoennDepart, "hoenn.depart", STORY_PIN(SLATEPORT_CITY),
+    "The trip to Kanto",
+    "Birch cleared your trip.",
+    "Sail to World Transit.",
+    "Slateport City Harbor\nThen take the Kanto gate.",
+    "Prof. Oak awaits you in Kanto.");
+
 STORY_OBJECTIVE(sHoennComplete, "hoenn.complete", STORY_NO_PIN(HUB),
     "Hoenn Champion",
     "You became Hoenn Champion.",
@@ -384,7 +405,11 @@ static const struct StoryObjective *ResolveHoenn(void)
         || F(FLAG_DEVON_GOODS_STOLEN);
 
     if (F(FLAG_HOENN_CHAMPION))
-        return &sHoennComplete;
+    {
+        if (!Adventura_InternationalTravelUnlocked())
+            return Adventura_InternationalRequirementsMet() ? &sHoennReport : &sHoennResearch;
+        return HasStarted(REGION_KANTO, 0) ? &sHoennComplete : &sHoennDepart;
+    }
     if (!early)
     {
         if (!F(FLAG_RECEIVED_POKEDEX_FROM_BIRCH) && V(VAR_BIRCH_LAB_STATE) < 5)

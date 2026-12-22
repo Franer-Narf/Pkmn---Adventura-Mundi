@@ -292,10 +292,12 @@ PokemonLeague_ChampionsRoom_Text_OakCongratulations::
 	.string "Sincerely, congratulations!\p"
 	.string "You're the new POKéMON LEAGUE\n"
 	.string "CHAMPION!\p"
-	.string "You've grown up so much since you\n"
-	.string "first left with {STR_VAR_1} to work\l"
-	.string "on the POKéDEX.\p"
-	.string "{PLAYER}, you have come of age!$"
+	.string "First HOENN, and now KANTO! And\n"
+	.string "{STR_VAR_1} looks so happy with\l"
+	.string "you…\p"
+	.string "{PLAYER}, when you have a moment,\n"
+	.string "come to my LAB in PALLET TOWN.\p"
+	.string "I have something to tell you.$"
 
 PokemonLeague_ChampionsRoom_Text_OakImDisappointedRival::
 	.string "OAK: {RIVAL}…\n"

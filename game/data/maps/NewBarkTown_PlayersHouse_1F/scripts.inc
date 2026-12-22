@@ -28,8 +28,9 @@ NewBarkTown_PlayersHouse_1F_EventScript_Mom::
 	end
 
 NewBarkTown_PlayersHouse_1F_Text_VisitorHost:
-	.string "Welcome, TRAINER from HOENN!\n"
-	.string "You can rest here while visiting\l"
+	.string "Welcome! PROF. OAK told us\n"
+	.string "you were coming from KANTO.\p"
+	.string "You can rest here while visiting\n"
 	.string "JOHTO. PROF. ELM is nearby.$"
 
 NewBarkTown_PlayersHouse_1F_EventScript_MomsFriend::

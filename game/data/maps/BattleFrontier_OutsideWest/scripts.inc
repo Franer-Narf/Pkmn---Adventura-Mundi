@@ -32,8 +32,11 @@ BattleFrontier_OutsideWest_EventScript_HubShuttleLocked::
 	end
 
 BattleFrontier_OutsideWest_Text_HubShuttleLocked:
-	.string "PROF. BIRCH has not cleared your\n"
-	.string "international research trip yet.$"
+	.string "You need PROF. BIRCH's permission\n"
+	.string "to travel to WORLD TRANSIT.\p"
+	.string "Catch 107 POKéMON from\n"
+	.string "the HOENN POKéDEX and talk\l"
+	.string "to him in LITTLEROOT TOWN.$"
 
 BattleFrontier_OutsideWest_Text_HubShuttle:
 	.string "Ready to head back to the WORLD\n"

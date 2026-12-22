@@ -622,20 +622,23 @@ NewBarkTown_Lab_Text_ShouldntTouch:
 	.string "Probably shouldn't touch!$"
 
 NewBarkTown_Lab_Text_ElmIntro:
-	.string "ELM: {PLAYER}! There you are!\p"
-	.string "I needed to ask you a favor.\p"
-	.string "I'm conducting new POKéMON\n"
-	.string "research right now. I was\l"
-	.string "wondering if you could help\l"
-	.string "me with it, {PLAYER}.\p"
-	.string "You see…\p"
-	.string "I'm writing a paper that I\n"
-	.string "want to present at a conference.\p"
+	.string "ELM: {PLAYER}! There you are! PROF.\n"
+	.string "OAK told me you were coming.\p"
+	.string "You've won in HOENN and\n"
+	.string "KANTO! It's such a joy to\l"
+	.string "have someone so experienced\l"
+	.string "to help us with our captures.\p"
+	.string "Let me explain what I'm working on.\p"
+	.string "I'm writing a paper about how\n"
+	.string "POKéMON evolve, and I want to\l"
+	.string "present it at a conference.\p"
 	.string "But there are some things I\n"
 	.string "don't quite understand yet.\p"
 	.string "So!\p"
-	.string "I'd like you to raise a\n"
-	.string "POKéMON that I recently caught.$"
+	.string "I'd like you to raise a POKéMON that I\n"
+	.string "recently caught. In your hands, it will\l"
+	.string "show me far more than in this LAB.\p"
+	.string "Will you help me?$"
 
 NewBarkTown_Lab_Text_ElmAccepted:
 	.string "Thanks, {PLAYER}!\n"
@@ -675,9 +678,10 @@ NewBarkTown_Lab_Text_ElmMissionFromMrPokemon:
 	.string "place?$"
 
 NewBarkTown_Lab_Text_ElmChooseAPokemon:
-	.string "I want you to raise one of\n"
-	.string "the POKéMON contained in these BALLS.\p"
-	.string "It will join you on your\n"
+	.string "I want you to raise one of the\n"
+	.string "POKéMON contained in these BALLS.\p"
+	.string "Take it as a thank-you for helping\n"
+	.string "us. It will join your team on your\l"
 	.string "journey through JOHTO, {PLAYER}!\p"
 	.string "Go on. Pick one!$"
 
@@ -721,11 +725,11 @@ NewBarkTown_Lab_Text_ElmDirections1:
 
 
 NewBarkTown_Lab_Text_ElmDirections2:
-	.string "If a wild POKéMON appears, let\n"
-	.string "your POKéMON battle it!\p"
-	.string "If your POKéMON is hurt, you\n"
-	.string "should heal it with the machine\l"
-	.string "to my right, or at the POKéCENTER.\p"
+	.string "I don't need to explain to you\n"
+	.string "how to battle wild POKéMON!\p"
+	.string "But if your team is hurt, the\n"
+	.string "machine to my right will heal\l"
+	.string "it, and so will any POKéCENTER.\p"
 	.string "I'm counting on you!$"
 
 @THEFT================================================================================
@@ -744,26 +748,26 @@ NewBarkTown_Lab_Text_ElmAfterTheft3:
 
 NewBarkTown_Lab_Text_ElmAfterTheft4:
 	.string "But… Is it a POKéMON EGG?\p"
-	.string "If it is, it is a great\n"
-	.string "discovery!\p"
-	.string "ELM: What?!?\p"
-	.string "PROF.OAK gave you a POKéDEX?\p"
-	.string "{PLAYER}, is that true?\n"
-	.string "Th-that's incredible!\p"
-	.string "He is superb at seeing the\n"
-	.string "potential of people as trainers.\p"
-	.string "Wow, {PLAYER}. You may have what\n"
-	.string "it takes to become the CHAMPION.\p"
-	.string "You seem to be getting on\n"
-	.string "great with POKéMON too.\p"
-	.string "You should take the POKéMON\n"
-	.string "GYM challenge.\p"
-	.string "The closest GYM would be the\n"
-	.string "one in VIOLET CITY.\p"
-	.string "…{PLAYER}. The road to the\n"
-	.string "championship will be a long one.\p"
-	.string "Before you leave, make sure\n"
-	.string "that you talk to your mom.$"
+	.string "If it is, it is a great discovery!\p"
+	.string "ELM: What?!? You met PROF. OAK\n"
+	.string "there, and he added the JOHTO\l"
+	.string "records to your POKéDEX?\p"
+	.string "Then he's sure you'll fill them\n"
+	.string "in, just as you did in KANTO.\p"
+	.string "While you're in JOHTO, you should\n"
+	.string "take the POKéMON GYM challenge.\l"
+	.string "Our LEAGUE will surprise you,\l"
+	.string "even with your experience.\p"
+	.string "The closest GYM would be\n"
+	.string "the one in VIOLET CITY.\p"
+	.string "{PLAYER}, go and see all of JOHTO.\n"
+	.string "I'll study this EGG in the meantime!$"
+
+
+
+
+
+
 
 NewBarkTown_Lab_Text_ElmStudyingEgg:
 	.string "ELM: Don't give up!\n"
@@ -857,26 +861,26 @@ NewBarkTown_Lab_Text_League:
 
 NewBarkTown_Lab_Text_ElmGiveTicket1:
 	.string "ELM: {PLAYER}! There you are!\p"
-	.string "I called because I have\n"
-	.string "something for you.\p"
-	.string "See? It's an S.S.TICKET.\p"
-	.string "Now you can catch POKéMON in\n"
-	.string "KANTO.$"
+	.string "I called because I have good news.\n"
+	.string "The FAST SHIP S.S.AQUA is ready for\l"
+	.string "her maiden voyage to KANTO!\p"
+	.string "From now on she'll link JOHTO and\n"
+	.string "KANTO, and I got you an invitation.$"
 
 NewBarkTown_Lab_Text_ElmSeesSSTicket:
-	.string "Oh! You already have an\n"
-	.string "S.S.TICKET?\p"
+	.string "You still have PROF. OAK's S.S.TICKET?\n"
 	.string "Then you're all set to sail!$"
+
 
 NewBarkTown_Lab_Text_ElmGiveTicket2:
 	.string "The ship departs from OLIVINE\n"
-	.string "CITY.\p"
-	.string "But you knew that already,\n"
-	.string "{PLAYER}.\p"
-	.string "After all, you've traveled all\n"
-	.string "over with your POKéMON.\p"
-	.string "Give my regards to PROF.OAK in\n"
-	.string "KANTO!$"
+	.string "CITY and sails to VERMILION CITY.\p"
+	.string "You won't need to go through\n"
+	.string "WORLD TRANSIT anymore to go\l"
+	.string "from one region to the other.\p"
+	.string "Give my regards to PROF. OAK in KANTO!$"
+
+
 
 NewBarkTown_Lab_Text_AideGivePotion:
 	.string "{PLAYER}, I want you to have\n"

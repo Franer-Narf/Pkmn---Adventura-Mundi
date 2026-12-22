@@ -271,23 +271,23 @@ CherryGroveCity_Silver_AfterBattle::
 	end
 
 CherrygroveCity_Text_GuideGentIntro:
-	.string "You're a rookie trainer,\n"
+	.string "You're new in JOHTO,\n"
 	.string "aren't you? I can tell!\p"
-	.string "That's OK! Everyone is a\n"
-	.string "rookie at some point!\p"
-	.string "If you'd like, I can teach\n"
-	.string "you a few things.$"
+	.string "You look like an experienced TRAINER,\n"
+	.string "but every town has its secrets!\p"
+	.string "If you'd like, I can\n"
+	.string "show you around ours.$"
 
 CherrygroveCity_Text_GuideGentTourStart:
 	.string "OK, then!\n"
 	.string "Follow me!$"
 
 CherrygroveCity_Text_GuideGentPokecenter:
-	.string "This is a POKéMON CENTER.\p"
-	.string "They heal your POKéMON in no\n"
-	.string "time at all.\p"
-	.string "You'll be relying on them a lot,\n"
-	.string "so you better learn about them.$"
+	.string "This is our POKéMON CENTER.\p"
+	.string "You know how it works: they'll heal\n"
+	.string "your POKéMON in no time at all.\p"
+	.string "Our nurse is the kindest in JOHTO!$"
+
 
 CherrygroveCity_Text_GuideGentMart:
 	.string "This is a POKéMON MART.\p"
@@ -321,11 +321,12 @@ CherrygroveCity_Text_GuideGentDecline:
 CherrygroveCity_Text_RivalSeen:
 	.string "… … … … … … … …\p"
 	.string "You got a POKéMON at the LAB.\p"
-	.string "What a waste.\n"
-	.string "A wimp like you.\p"
+	.string "They gave it to you just because you\n"
+	.string "won a couple of LEAGUES far away.\p"
+	.string "What a waste.\p"
 	.string "… … … … … … … …\p"
 	.string "Don't you get what I'm saying?\n"
-	.string "Well, I too, have a good POKéMON.\p"
+	.string "Well, I too have a good POKéMON.\p"
 	.string "I'll show you what I mean!$"
 
 CherrygroveCity_Text_SilverWin:

@@ -77,18 +77,18 @@ OlivineCity_PortInside_Movement_OakLeave:
 	step_end
 
 OlivineCity_PortInside_Text_Nationaldex1:
-	.string "PROF.OAK: Hello!\n"
-	.string "You are starting to have the\l"
-	.string "attitude of a CHAMPION, {PLAYER}!\p"
-	.string "It's time for your POKéDEX to\n"
-	.string "match who you are.\p"
-	.string "Let me see your POKéDEX for a\n"
-	.string "second.\p"
-	.string "I'll upgrade your POKéDEX with the\n"
-	.string "NATIONAL MODE.$"
+	.string "PROF. OAK: Hello, {PLAYER}!\p"
+	.string "HOENN, KANTO, and now JOHTO…\n"
+	.string "Nobody had ever won all three\l"
+	.string "LEAGUES while filling a POKéDEX!\p"
+	.string "Let me see it for a second.\p"
+	.string "I'll add the latest notes\n"
+	.string "from BIRCH, ELM and myself.$"
+
+
 OlivineCity_PortInside_Text_Nationaldex2:
-	.string "{PLAYER}'s POKéDEX was upgraded\n"
-	.string "with the NATIONAL MODE!$"
+	.string "{PLAYER}'s POKéDEX received the\n"
+	.string "notes of the three professors!$"
 OlivineCity_PortInside_Text_Nationaldex3:
 	.string "PROF.OAK: It won't be easy to\n"
 	.string "complete the NATIONAL POKéDEX…\p"
@@ -96,11 +96,11 @@ OlivineCity_PortInside_Text_Nationaldex3:
 	.string "honest attempt on our behalf!$"
 OlivineCity_PortInside_Text_Nationaldex4:
 	.string "Oh, time flies!\p"
-	.string "I have a radio show to record at\n"
-	.string "GOLDENROD RADIO TOWER.\p"
-	.string "You must be heading for KANTO.\p"
-	.string "If you come near PALLET TOWN, do\n"
-	.string "drop by my POKéMON RESEARCH LAB!$"
+	.string "I have a radio show to record\n"
+	.string "at GOLDENROD RADIO TOWER.\p"
+	.string "And you have a maiden voyage to catch!\p"
+	.string "When you're back in KANTO, do\n"
+	.string "drop by my LAB in PALLET TOWN!$"
 
 OlivinePort_EventScript_CooltrainerF::
 	msgbox OlivinePort_Text_CooltrainerF, MSGBOX_NPC
@@ -501,5 +501,6 @@ OlivinePort_Text_Youngster:
     .string "over the waves!$"
 
 OlivinePort_Text_CooltrainerF:
-    .string "There are lots of POKéMON in KANTO.\p"
-    .string "I wish I could go…$"
+	.string "There are lots of POKéMON in KANTO.\p"
+	.string "Have you been there?\n"
+	.string "I wish I could go…$"
