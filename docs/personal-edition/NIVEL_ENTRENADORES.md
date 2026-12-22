@@ -4,7 +4,7 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 
 ## Decisiones de Franer
 
-- Referencia: la media de los dos Pokémon de mayor nivel, para «favorecer el crecimiento conjunto del equipo, para que el jugador no aproveche indiscriminadamente un pokemon de alto nivel y se pase el juego sin desafíos». Antes era la media de los tres. Se conserva el mínimo del 85 % del más fuerte, «para mantener la idea anterior de momentos de superioridad».
+- Referencia: «el tercer quartil cerca del de mayor nivel» entre los dos Pokémon más fuertes, para «favorecer el crecimiento conjunto del equipo, para que el jugador no aproveche indiscriminadamente un pokemon de alto nivel y se pase el juego sin desafíos». Con un mínimo del 90 % del más fuerte. Antes fue la media de los tres mejores y la de los dos mejores, con un mínimo del 85 %.
 - Entrenadores normales: un sorteo por entrenador, para tener «momentos en los que te sientas superior y otros que te sientas con dificultad». El máximo baja del 115 % al 110 %, y el sorteo se reparte en cuatro tramos con pesos distintos para «evitar excesos de ese sentimiento».
 - Líderes: el equipo sigue en el 95–105 % y la estrella baja del 110–120 % al 105–110 %. Su referencia no baja del 95 % del más fuerte, porque «con la media de pokemons, puedo hacerme un lider entero con 6 pokemon y yo con el de 76».
 
@@ -22,7 +22,7 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 | Igualados | 95–105 % | 60 % |
 | Duros | 106–110 % | 20 % |
 
-- **Referencia.** Es la media de los dos Pokémon de mayor nivel del equipo, o el nivel del único que haya, redondeada al nivel más cercano. Nunca baja del 85 % del más fuerte con los entrenadores normales, ni del 95 % con los líderes, el Alto Mando y los Campeones. Cuentan los debilitados. No cuentan los huevos ni el PC.
+- **Referencia.** Es tres cuartos del nivel del Pokémon más fuerte del equipo más un cuarto del segundo, o el nivel del único que haya, redondeado al nivel más cercano. Nunca baja del 90 % del más fuerte con los entrenadores normales, ni del 95 % con los líderes, el Alto Mando y los Campeones. Cuentan los debilitados. No cuentan los huevos ni el PC.
 - **Variación.** Cada Pokémon se separa como máximo dos niveles del sorteo de su entrenador, sin salirse del intervalo completo. Puede pasar de un tramo al de al lado.
 - **Pokémon estrella.** Es el de mayor nivel en el equipo original, y el último si hay empate. En todos los líderes, Alto Mando y Campeones coincide con el último del equipo.
 - **Redondeo.** El límite inferior se redondea hacia arriba y el superior hacia abajo. El nivel máximo es 100. Por debajo del nivel 20 varios tramos dan el mismo nivel.
@@ -31,9 +31,10 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 |---|---|---|---|---|---|
 | 5 | 5 | 5 | 5 | 5 | 6 |
 | 20, 20, 20 | 20 | 17–22 | 20 | 19–21 | 21–22 |
-| 76, 68, 56 | 72 | 62–79 | 73 | 70–76 | 77–80 |
-| 80, 78, 76, 60, 55, 50 | 79 | 68–86 | 79 | 76–82 | 83–86 |
-| 80 y cinco de nivel 5 | 68 | 58–74 | 76 | 73–79 | 80–83 |
+| 76, 68, 56 | 74 | 63–81 | 74 | 71–77 | 78–81 |
+| 76, 56, 50 | 71 | 61–78 | 73 | 70–76 | 77–80 |
+| 80, 78, 76, 60, 55, 50 | 80 | 68–88 | 80 | 76–84 | 84–88 |
+| 76 y cinco de nivel 30 | 69 | 59–75 | 73 | 70–76 | 77–80 |
 | 100, 100, 100 | 100 | 85–100 | 100 | 95–100 | 100 |
 
 ## A quién se aplica
@@ -68,19 +69,19 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 
 ## Experiencia
 
-Una simulación propia, con equipos parejos del nivel 10 al 80, da como mucho un 3 % menos de experiencia por entrenador normal que con el intervalo del 85–115 %. Con un equipo desigual da más, porque la media de dos sube el nivel de los rivales: un 16 % más con 76, 68 y 56.
+Una simulación propia, con equipos parejos del nivel 10 al 80, da como mucho un 3 % menos de experiencia por entrenador normal que con el intervalo del 85–115 %. Con un equipo desigual da más, porque sube el nivel de los rivales: un 23 % más con 76, 68 y 56.
 
 ## Sin comprobar
 
 - Una campaña completa jugada con la regla nueva. La dificultad que se percibe necesita la opinión de una persona.
-- El [ritmo de la experiencia](EXPERIENCIA.md) se calculó con la media de tres y los intervalos anteriores: 85–115 % para los normales y 110–120 % para la estrella.
+- El [ritmo de la experiencia](EXPERIENCIA.md) se calculó con la media de los tres mejores y los intervalos anteriores: 85–115 % para los normales y 110–120 % para la estrella.
 
 ## Tamaños y hashes
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `f2b095711535a1b6f5e39e7397bc4a0816096ab8b16803926e9d053312be02dd` |
-| ROM española | `84a486e34d15be217652adfc69548ff065df61b1341e474fea741341b6366c36` |
+| ROM inglesa | `3d1fb9ecbc06af2599d9b134532b1c7cfbd00d581a27517b34b009966433c523` |
+| ROM española | `3cfee3ea861479ca7f987c6f66ef08936419b56fd5fcb3da2e39a4c2e92aeac1` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|

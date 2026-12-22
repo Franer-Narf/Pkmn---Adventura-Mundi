@@ -21,7 +21,7 @@ Los valores son `B_KEY_TRAINER_EXP_PERCENT`, `B_TRAINER_EXP_PERCENT` y `B_WILD_E
 
 ## Nivel esperado al ganar cada Liga
 
-Media en el orden Hoenn, Kanto y Johto. Con 9 y 12 Pokémon, los nuevos se atrapan durante los dos primeros tercios de la partida, se van turnando y la media cuenta a todos. El Amuleto Experiencia multiplica por 1,5 y se recoge gratis en Tránsito Mundial con las ocho medallas de Hoenn. Los entrenadores siguen la regla de nivel que Franer aprobó el 22 de diciembre de 2026: la media de los tres más fuertes, con un mínimo del 85 % del mayor. La tabla usa esa regla, con intervalos del 85–115 % y del 110–120 % para la estrella. Esa noche la referencia pasó a la media de los dos más fuertes y los intervalos bajaron al 85–110 % y al 105–110 %. Falta repetirla con la regla nueva.
+Media en el orden Hoenn, Kanto y Johto. Con 9 y 12 Pokémon, los nuevos se atrapan durante los dos primeros tercios de la partida, se van turnando y la media cuenta a todos. El Amuleto Experiencia multiplica por 1,5 y se recoge gratis en Tránsito Mundial con las ocho medallas de Hoenn. Los entrenadores siguen la regla de nivel que Franer aprobó el 22 de diciembre de 2026: la media de los tres más fuertes, con un mínimo del 85 % del mayor. La tabla usa esa regla, con intervalos del 85–115 % y del 110–120 % para la estrella. Esa noche la referencia pasó a tres cuartos del más fuerte y un cuarto del segundo, con un mínimo del 90 %, y los intervalos bajaron al 85–110 % y al 105–110 %. Falta repetirla con la regla nueva.
 
 | Pokémon usados | Amuleto | Solo lo obligatorio | Combatiendo poco | Normal | Combatiendo todo |
 |---|---|---|---|---|---|

@@ -40,20 +40,21 @@ TEST("Trainer level rolls reach both integer bounds for every reference level")
     }
 }
 
-TEST("Trainer level reference averages the two strongest and keeps a share of the highest")
+TEST("Trainer level reference sits near the strongest of the best two and keeps a share of the highest")
 {
     static const struct { u8 levels[PARTY_SIZE]; u8 expected; u8 boss; } cases[] =
     {
         {{5}, 5, 5},
-        {{50, 40}, 45, 48},
-        {{80, 78, 76, 60, 55, 50}, 79, 79},
-        {{50, 55, 60, 76, 78, 80}, 79, 79},
-        {{80, 5, 5, 5, 5, 5}, 68, 76},
-        {{50, 1}, 43, 48},
+        {{50, 40}, 48, 48},
+        {{80, 78, 76, 60, 55, 50}, 80, 80},
+        {{50, 55, 60, 76, 78, 80}, 80, 80},
+        {{80, 5, 5, 5, 5, 5}, 72, 76},
+        {{50, 1}, 45, 48},
         {{100, 100, 100, 1, 1, 1}, 100, 100},
         {{10, 10, 11}, 11, 11},
         {{10, 11, 11}, 11, 11},
-        {{76, 68, 56}, 72, 73},
+        {{76, 68, 56}, 74, 74},
+        {{76, 56, 50}, 71, 73},
     };
     struct Pokemon *party = gParties[B_TRAINER_PLAYER];
 
@@ -87,7 +88,7 @@ TEST("Trainer level reference uses only valid player-party levels and includes f
     party[4].hp = 0;
     party[5] = boxed;
     party[5].level = MAX_LEVEL + 1;
-    EXPECT_EQ(GetTrainerLevelReference(FALSE), 75);
+    EXPECT_EQ(GetTrainerLevelReference(FALSE), 78);
     ZeroPartyMons(party);
     ZeroBoxMonAt(0, 0);
 }

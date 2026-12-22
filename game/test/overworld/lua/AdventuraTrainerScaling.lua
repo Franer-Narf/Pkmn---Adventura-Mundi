@@ -151,10 +151,10 @@ local function verifyRoster(label, trainerId, expected, lower, upper)
   return table.concat(levels, ",")
 end
 
--- The two strongest valid members are Lv50 and Lv25. Their average is
--- raised to 85% of the strongest, so the reference is 43. Bosses use 95%, which gives 48.
+-- The two strongest valid members are Lv50 and Lv25. Three quarters of the way up is 44,
+-- raised to 90% of the strongest, so the reference is 45. Bosses use 95%, which gives 48.
 local function verifyTeam(label, trainerId, expected)
-  local result = verifyRoster(label, trainerId, expected, 37, 47)
+  local result = verifyRoster(label, trainerId, expected, 39, 49)
   local _, levels = roster(trainerId)
   table.sort(levels)
   F.check(label .. ": one roll for the team, two levels either way",

@@ -7,8 +7,7 @@
 #include "trainer_scaling.h"
 
 // Percentages of the reference level. Lower bounds round up and upper bounds round down.
-#define TRAINER_LEVEL_REFERENCE_MONS  2   // Strongest party members averaged into the reference
-#define TRAINER_LEVEL_REFERENCE_FLOOR 85  // Share of the strongest member the reference never falls below
+#define TRAINER_LEVEL_REFERENCE_FLOOR 90  // Share of the strongest member the reference never falls below
 #define BOSS_LEVEL_REFERENCE_FLOOR    95  // Same for bosses, so one strong Pokemon cannot sweep them alone
 #define TRAINER_LEVEL_SPREAD          2   // Levels each Pokemon may differ from its trainer's roll
 
@@ -34,11 +33,10 @@ static u32 GetUpperTrainerLevel(u32 reference, const struct TrainerLevelRange *r
     return max(GetLowerTrainerLevel(reference, range), min(MAX_LEVEL, (range->upper * reference) / 100));
 }
 
-// Average of the two strongest party members, or the level of the only one.
+// Three quarters of the way from the second strongest party member to the strongest, or the level of the only one.
 u32 GetTrainerLevelReference(bool32 isBoss)
 {
-    u32 strongest[TRAINER_LEVEL_REFERENCE_MONS] = {0};
-    u32 sum = 0, count = 0;
+    u32 strongest = 0, second = 0;
 
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
@@ -47,27 +45,23 @@ u32 GetTrainerLevelReference(bool32 isBoss)
 
         if (level == 0 || level > MAX_LEVEL || GetValidBattlePartySpecies(mon) == SPECIES_NONE)
             continue;
-        for (u32 i = 0; i < ARRAY_COUNT(strongest); i++)
+        if (level > strongest)
         {
-            if (level > strongest[i])
-            {
-                u32 displaced = strongest[i];
-                strongest[i] = level;
-                level = displaced;
-            }
+            second = strongest;
+            strongest = level;
+        }
+        else if (level > second)
+        {
+            second = level;
         }
     }
-
-    for (u32 i = 0; i < ARRAY_COUNT(strongest) && strongest[i] != 0; i++)
-    {
-        sum += strongest[i];
-        count++;
-    }
-    if (count == 0)
+    if (strongest == 0)
         return 0;
+    if (second == 0)
+        second = strongest;
 
     u32 floor = isBoss ? BOSS_LEVEL_REFERENCE_FLOOR : TRAINER_LEVEL_REFERENCE_FLOOR;
-    return max((sum + count / 2) / count, (floor * strongest[0] + 99) / 100);
+    return max((3 * strongest + second + 2) / 4, (floor * strongest + 99) / 100);
 }
 
 u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
