@@ -99,7 +99,7 @@ if a.resume_dir:
         p.error('selected checkpoint is missing from --resume-dir')
     settings['PW_RESUME_DIR'] = str(resume)
 case = a.campaign.title() + 'Play' + ('_from_' + a.frm if a.frm else '')
-command = [str(ROOT / 'test/overworld/mgba-run.sh'), str(suite), str(rom),
+command = ['bash', str(ROOT / 'test/overworld/mgba-run.sh'), str(suite), str(rom),
            '--elf', str(elf), '--out', str(run), '--timeout', str(a.timeout), '--rtc', str(a.rtc)]
 suite_names = {
     'kurt_fast_ball.lua': 'JohtoKurtFastBall',
