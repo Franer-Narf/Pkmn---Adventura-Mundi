@@ -246,7 +246,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_TRAINERMONEYSAVED]	Wallet: ¥
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT]	You have no more Pokémon that can fight!\p	¡No te quedan Pokémon que puedan luchar!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_WILD]	You panicked and dropped ¥{B_BUFF1}…	Saliste corriendo y perdiste {B_BUFF1}¥…
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_TRAINER]	You gave ¥{B_BUFF1} to the winner…	Le diste {B_BUFF1}¥ al ganador…
-src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT3]	You were overwhelmed by your defeat!	¡Quedaste abrumado por la derrota!
+src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT3]	You were overwhelmed by your defeat!	¡La derrota te ha dejado sin fuerzas!
 src/battle_message.c::gBattleStringsTable[STRINGID_PREVENTSESCAPE]	{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\p	¡{B_SCR_NAME_WITH_PREFIX} impide escapar con {B_SCR_ABILITY}!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_HITXTIMES]	The Pokémon was hit {B_BUFF1} time(s)!	N.º de golpes: {B_BUFF1}.
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFELLASLEEP]	{B_EFF_NAME_WITH_PREFIX} fell asleep!	¡{B_EFF_NAME_WITH_PREFIX} se durmió!
@@ -724,14 +724,14 @@ src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKERBECAMEASHSPECIES]	{B_
 src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMELYHARSHSUNLIGHT]	The sunlight turned extremely harsh!	¡La luz del sol se volvió extremadamente intensa!
 src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMESUNLIGHTFADED]	The extremely harsh sunlight faded!	La luz solar extrema se desvaneció.
 src/battle_message.c::gBattleStringsTable[STRINGID_MOVEEVAPORATEDINTHEHARSHSUNLIGHT]	The Water-type attack evaporated in the extremely harsh sunlight!	El ataque de tipo Agua se evaporó bajo la luz solar intensa.
-src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMELYHARSHSUNLIGHTWASNOTLESSENED]	The extremely harsh sunlight was not lessened at all!	La luz solar extremadamente intensa no se debilitó en absoluto.
+src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMELYHARSHSUNLIGHTWASNOTLESSENED]	The extremely harsh sunlight was not lessened at all!	¡La luz del sol sigue siendo extremadamente intensa!
 src/battle_message.c::gBattleStringsTable[STRINGID_HEAVYRAIN]	A heavy rain began to fall!	¡Comenzó a caer una intensa lluvia!
 src/battle_message.c::gBattleStringsTable[STRINGID_HEAVYRAINLIFTED]	The heavy rain has lifted!	¡La intensa lluvia ha cesado!
 src/battle_message.c::gBattleStringsTable[STRINGID_MOVEFIZZLEDOUTINTHEHEAVYRAIN]	The Fire-type attack fizzled out in the heavy rain!	¡El ataque de tipo Fuego se disipó en la fuerte lluvia!
-src/battle_message.c::gBattleStringsTable[STRINGID_NORELIEFROMHEAVYRAIN]	There is no relief from this heavy rain!	¡No hay alivio de esta intensa lluvia!
+src/battle_message.c::gBattleStringsTable[STRINGID_NORELIEFROMHEAVYRAIN]	There is no relief from this heavy rain!	¡La intensa lluvia no amaina!
 src/battle_message.c::gBattleStringsTable[STRINGID_MYSTERIOUSAIRCURRENT]	Mysterious strong winds are protecting Flying-type Pokémon!	¡Una corriente de aire misteriosa protege a los Pokémon de tipo Volador!
 src/battle_message.c::gBattleStringsTable[STRINGID_STRONGWINDSDISSIPATED]	The mysterious strong winds have dissipated!	¡Los fuertes vientos misteriosos se han disipado!
-src/battle_message.c::gBattleStringsTable[STRINGID_MYSTERIOUSAIRCURRENTBLOWSON]	The mysterious strong winds blow on regardless!	¡La corriente de aire misteriosa sopla sin importar qué!
+src/battle_message.c::gBattleStringsTable[STRINGID_MYSTERIOUSAIRCURRENTBLOWSON]	The mysterious strong winds blow on regardless!	¡La misteriosa corriente de aire no amaina!
 src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKWEAKENEDBSTRONGWINDS]	The mysterious strong winds weakened the attack!	¡Los fuertes vientos misteriosos han debilitado el ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_STUFFCHEEKSCANTSELECT]	It can't use the move because it doesn't have a Berry!\p	¡No puede usar el movimiento porque no lleva ninguna baya!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNREVERTEDTOPRIMAL]	{B_SCR_NAME_WITH_PREFIX}'s Primal Reversion! It reverted to its primal state!	¡Regresión Primigenia de {B_SCR_NAME_WITH_PREFIX}! ¡Ha recuperado su forma primigenia!
@@ -745,7 +745,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_BATTLERTYPECHANGEDTO]	{B_SCR_
 src/battle_message.c::gBattleStringsTable[STRINGID_BOTHCANNOLONGERESCAPE]	Neither Pokémon can run away!	¡Ningún Pokémon puede huir!
 src/battle_message.c::gBattleStringsTable[STRINGID_CANTESCAPEDUETOUSEDMOVE]	{B_ATK_NAME_WITH_PREFIX} can no longer escape because it used No Retreat!	¡{B_ATK_NAME_WITH_PREFIX} ya no puede escapar por haber usado Bastión Final!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBECAMEWEAKERTOFIRE]	{B_DEF_NAME_WITH_PREFIX} became weaker to fire!	¡{B_DEF_NAME_WITH_PREFIX} se ha vuelto débil al fuego!
-src/battle_message.c::gBattleStringsTable[STRINGID_ABOUTTOUSEPOLTERGEIST]	{B_EFF_NAME_WITH_PREFIX} is about to be attacked by its {B_LAST_ITEM}!	¡{B_LAST_ITEM} de {B_EFF_NAME_WITH_PREFIX} está a punto de atacarle!
+src/battle_message.c::gBattleStringsTable[STRINGID_ABOUTTOUSEPOLTERGEIST]	{B_EFF_NAME_WITH_PREFIX} is about to be attacked by its {B_LAST_ITEM}!	¡{B_LAST_ITEM} está a punto de atacar a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_CANTESCAPEBECAUSEOFCURRENTMOVE]	{B_DEF_NAME_WITH_PREFIX} can no longer escape because of Octolock!	¡{B_DEF_NAME_WITH_PREFIX} ya no puede escapar por culpa de Octopresa!
 src/battle_message.c::gBattleStringsTable[STRINGID_NEUTRALIZINGGASENTERS]	Neutralizing gas filled the area!	¡Un gas reactivo se ha extendido por la zona!
 src/battle_message.c::gBattleStringsTable[STRINGID_NEUTRALIZINGGASOVER]	The effects of the neutralizing gas wore off!	¡El gas reactivo ha dejado de hacer efecto!
@@ -789,7 +789,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_TOXICSPIKESDISAPPEAREDFROMTEA
 src/battle_message.c::gBattleStringsTable[STRINGID_STICKYWEBDISAPPEAREDFROMTEAM]	The sticky web has disappeared from the ground around {B_ATK_TEAM2} team!	¡Ha desaparecido la red viscosa que rodeaba a {B_ATK_TEAM2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_STEALTHROCKDISAPPEAREDFROMTEAM]	The pointed stones disappeared from around {B_ATK_TEAM2} team!	¡Han desaparecido las piedras puntiagudas que rodeaban a {B_ATK_TEAM2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_COULDNTFULLYPROTECT]	{B_DEF_NAME_WITH_PREFIX} couldn't fully protect itself and got hurt!	¡{B_DEF_NAME_WITH_PREFIX} no ha podido protegerse del todo y ha resultado herido!
-src/battle_message.c::gBattleStringsTable[STRINGID_STOCKPILEDEFFECTWOREOFF]	{B_ATK_NAME_WITH_PREFIX}'s stockpiled effect wore off!	¡El efecto acumulado de {B_ATK_NAME_WITH_PREFIX} caducó!
+src/battle_message.c::gBattleStringsTable[STRINGID_STOCKPILEDEFFECTWOREOFF]	{B_ATK_NAME_WITH_PREFIX}'s stockpiled effect wore off!	¡El efecto de Reserva de {B_ATK_NAME_WITH_PREFIX} ha terminado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNREVIVEDREADYTOFIGHT]	{B_BUFF1} was revived and is ready to fight again!	¡{B_BUFF1} se ha recuperado y vuelve a estar listo para luchar!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITEMRESTOREDSPECIESHEALTH]	{B_BUFF1} had its HP restored.	{B_BUFF1} ha recuperado PS.
 src/battle_message.c::gBattleStringsTable[STRINGID_ITEMCUREDSPECIESSTATUS]	{B_BUFF1} had its status healed!	¡{B_BUFF1} se ha curado de sus problemas de estado!
@@ -972,7 +972,7 @@ src/battle_message.c::gRefereeStringsTable[B_MSG_REF_THATS_IT]	REFEREE: That's i
 src/battle_message.c::gRefereeStringsTable[B_MSG_REF_JUDGE_MIND]	REFEREE: Judging category 1, Mind! The POKéMON showing the most guts!\p	JUEZ: Lo 1.º en valorar es la mente: qué Pokémon ha tenido más coraje.\p
 src/battle_message.c::gRefereeStringsTable[B_MSG_REF_JUDGE_SKILL]	REFEREE: Judging category 2, Skill! The POKéMON using moves the best!\p	JUEZ: Lo 2.º, la habilidad: qué Pokémon ha usado mejor sus ataques.\p
 src/battle_message.c::gRefereeStringsTable[B_MSG_REF_JUDGE_BODY]	REFEREE: Judging category 3, Body! The POKéMON with the most vitality!\p	JUEZ: Lo 3.º, el cuerpo: qué Pokémon está más entero.\p
-src/battle_message.c::gRefereeStringsTable[B_MSG_REF_PLAYER_WON]	REFEREE: Judgment: {B_BUFF1} to {B_BUFF2}! The winner is {B_PLAYER_NAME}'s {B_PLAYER_MON1_NAME}!\p	JUEZ: El resultado es {B_BUFF1} a {B_BUFF2}! ¡Ha ganado {B_PLAYER_MON1_NAME}, de {B_PLAYER_NAME}!\p
+src/battle_message.c::gRefereeStringsTable[B_MSG_REF_PLAYER_WON]	REFEREE: Judgment: {B_BUFF1} to {B_BUFF2}! The winner is {B_PLAYER_NAME}'s {B_PLAYER_MON1_NAME}!\p	JUEZ: El resultado es ¡{B_BUFF1} a {B_BUFF2}! ¡Ha ganado {B_PLAYER_MON1_NAME}, de {B_PLAYER_NAME}!\p
 src/battle_message.c::gRefereeStringsTable[B_MSG_REF_OPPONENT_WON]	REFEREE: Judgment: {B_BUFF1} to {B_BUFF2}! The winner is {B_TRAINER1_NAME}'s {B_OPPONENT_MON1_NAME}!\p	JUEZ: El resultado es ¡{B_BUFF1} a {B_BUFF2}! ¡Ha ganado {B_OPPONENT_MON1_NAME}, de {B_TRAINER1_NAME}!\p
 src/battle_message.c::gRefereeStringsTable[B_MSG_REF_DRAW]	REFEREE: Judgment: 3 to 3! We have a draw!\p	JUEZ: El resultado es 3 a 3… ¡Eso es empate!\p
 src/battle_message.c::gRefereeStringsTable[B_MSG_REF_COMMENCE_BATTLE]	REFEREE: {B_PLAYER_MON1_NAME} VS {B_OPPONENT_MON1_NAME}! Commence battling!	JUEZ: ¡Comienza el encuentro {B_PLAYER_MON1_NAME} contra {B_OPPONENT_MON1_NAME}!
