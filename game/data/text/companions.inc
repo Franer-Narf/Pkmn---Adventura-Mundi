@@ -64,6 +64,18 @@ Companion_Text_May_GreetIsland3::
 	.string "MAY: It's so nice here. All you can hear\n"
 	.string "are the waves… and me.$"
 
+Companion_Text_May_GreetHome1::
+	.string "MAY: I baked cookies! Yours are the\n"
+	.string "ones that aren't burnt.$"
+
+Companion_Text_May_GreetHome2::
+	.string "MAY: Come sit by the fireplace! I\n"
+	.string "saved you the best spot.$"
+
+Companion_Text_May_GreetHome3::
+	.string "MAY: I was looking at your books. You\n"
+	.string "have one of Dad's! Have you read it?$"
+
 Companion_Text_May_Friend1::
 	.string "MAY: Ever since you became CHAMPION,\n"
 	.string "our phone hasn't stopped ringing.\p"
@@ -319,6 +331,18 @@ Companion_Text_Leaf_GreetIsland3::
 	.string "LEAF: I was reading. Stay. I was about\n"
 	.string "to close the book anyway.$"
 
+Companion_Text_Leaf_GreetHome1::
+	.string "LEAF: I made tea. There are two cups.\n"
+	.string "One has been waiting for you.$"
+
+Companion_Text_Leaf_GreetHome2::
+	.string "LEAF: Firelight makes everyone look\n"
+	.string "good. You, a little more so.$"
+
+Companion_Text_Leaf_GreetHome3::
+	.string "LEAF: I found three books I like. You\n"
+	.string "have good taste. In books, too.$"
+
 Companion_Text_Leaf_Friend1::
 	.string "LEAF: I keep a tree leaf from every\n"
 	.string "place I visit.\p"
@@ -551,6 +575,18 @@ Companion_Text_Lyra_GreetIsland3::
 	.string "LYRA: MARILL won't come out of the\n"
 	.string "water! Good. That means we can stay\l"
 	.string "longer.$"
+
+Companion_Text_Lyra_GreetHome1::
+	.string "LYRA: I cooked! It's delicious! I\n"
+	.string "think. You try it first!$"
+
+Companion_Text_Lyra_GreetHome2::
+	.string "LYRA: The fireplace, the fireplace! Sit\n"
+	.string "down! Today we're telling stories!$"
+
+Companion_Text_Lyra_GreetHome3::
+	.string "LYRA: Shh! I'm reading. Just kidding! I\n"
+	.string "was waiting for you!$"
 
 Companion_Text_Lyra_Friend1::
 	.string "LYRA: Did you know MARILL floats\n"
@@ -830,6 +866,18 @@ Companion_Text_Brendan_GreetIsland3::
 	.string "It's a nice change. Want to stay a\l"
 	.string "while?$"
 
+Companion_Text_Brendan_GreetHome1::
+	.string "BRENDAN: I made us something to eat.\n"
+	.string "Don't look at the kitchen yet.$"
+
+Companion_Text_Brendan_GreetHome2::
+	.string "BRENDAN: It's nice by the fire. That's\n"
+	.string "why I came. Well, that and you.$"
+
+Companion_Text_Brendan_GreetHome3::
+	.string "BRENDAN: I sorted your books by\n"
+	.string "region. You're welcome.$"
+
 Companion_Text_Brendan_Friend1::
 	.string "BRENDAN: So, CHAMPION, huh? My dad\n"
 	.string "hung your picture in the LAB.\p"
@@ -1076,6 +1124,18 @@ Companion_Text_Red_GreetIsland3::
 	.string "RED: My PIKACHU is off playing in the\n"
 	.string "sand. I was waiting for you.$"
 
+Companion_Text_Red_GreetHome1::
+	.string "RED: I made dinner. It's good. PIKACHU\n"
+	.string "already tried it.$"
+
+Companion_Text_Red_GreetHome2::
+	.string "RED: It's warm here. I didn't have this\n"
+	.string "on the mountain.$"
+
+Companion_Text_Red_GreetHome3::
+	.string "RED: I was reading. There's room for\n"
+	.string "you.$"
+
 Companion_Text_Red_Friend1::
 	.string "RED: …\p"
 	.string "… …\p"
@@ -1282,6 +1342,18 @@ Companion_Text_Ethan_GreetIsland2::
 Companion_Text_Ethan_GreetIsland3::
 	.string "ETHAN: I've got nothing to do today. I\n"
 	.string "kept it free in case you came.$"
+
+Companion_Text_Ethan_GreetHome1::
+	.string "ETHAN: I put some water on to boil. An\n"
+	.string "hour ago, I think. Want some tea?$"
+
+Companion_Text_Ethan_GreetHome2::
+	.string "ETHAN: I've been watching the fire for\n"
+	.string "a while. It moves like the clouds.$"
+
+Companion_Text_Ethan_GreetHome3::
+	.string "ETHAN: I picked up a book, and I'm still\n"
+	.string "on the first page. It's a good one.$"
 
 Companion_Text_Ethan_Friend1::
 	.string "ETHAN: PROF. ELM asked me to write\n"
@@ -1605,6 +1677,9 @@ gCompanionTexts::
 	.4byte Companion_Text_May_GreetIsland1
 	.4byte Companion_Text_May_GreetIsland2
 	.4byte Companion_Text_May_GreetIsland3
+	.4byte Companion_Text_May_GreetHome1
+	.4byte Companion_Text_May_GreetHome2
+	.4byte Companion_Text_May_GreetHome3
 	.4byte Companion_Text_May_Friend1
 	.4byte Companion_Text_May_Friend2
 	.4byte Companion_Text_May_Friend3
@@ -1657,6 +1732,9 @@ gCompanionTexts::
 	.4byte Companion_Text_Leaf_GreetIsland1
 	.4byte Companion_Text_Leaf_GreetIsland2
 	.4byte Companion_Text_Leaf_GreetIsland3
+	.4byte Companion_Text_Leaf_GreetHome1
+	.4byte Companion_Text_Leaf_GreetHome2
+	.4byte Companion_Text_Leaf_GreetHome3
 	.4byte Companion_Text_Leaf_Friend1
 	.4byte Companion_Text_Leaf_Friend2
 	.4byte Companion_Text_Leaf_Friend3
@@ -1709,6 +1787,9 @@ gCompanionTexts::
 	.4byte Companion_Text_Lyra_GreetIsland1
 	.4byte Companion_Text_Lyra_GreetIsland2
 	.4byte Companion_Text_Lyra_GreetIsland3
+	.4byte Companion_Text_Lyra_GreetHome1
+	.4byte Companion_Text_Lyra_GreetHome2
+	.4byte Companion_Text_Lyra_GreetHome3
 	.4byte Companion_Text_Lyra_Friend1
 	.4byte Companion_Text_Lyra_Friend2
 	.4byte Companion_Text_Lyra_Friend3
@@ -1761,6 +1842,9 @@ gCompanionTexts::
 	.4byte Companion_Text_Brendan_GreetIsland1
 	.4byte Companion_Text_Brendan_GreetIsland2
 	.4byte Companion_Text_Brendan_GreetIsland3
+	.4byte Companion_Text_Brendan_GreetHome1
+	.4byte Companion_Text_Brendan_GreetHome2
+	.4byte Companion_Text_Brendan_GreetHome3
 	.4byte Companion_Text_Brendan_Friend1
 	.4byte Companion_Text_Brendan_Friend2
 	.4byte Companion_Text_Brendan_Friend3
@@ -1813,6 +1897,9 @@ gCompanionTexts::
 	.4byte Companion_Text_Red_GreetIsland1
 	.4byte Companion_Text_Red_GreetIsland2
 	.4byte Companion_Text_Red_GreetIsland3
+	.4byte Companion_Text_Red_GreetHome1
+	.4byte Companion_Text_Red_GreetHome2
+	.4byte Companion_Text_Red_GreetHome3
 	.4byte Companion_Text_Red_Friend1
 	.4byte Companion_Text_Red_Friend2
 	.4byte Companion_Text_Red_Friend3
@@ -1865,6 +1952,9 @@ gCompanionTexts::
 	.4byte Companion_Text_Ethan_GreetIsland1
 	.4byte Companion_Text_Ethan_GreetIsland2
 	.4byte Companion_Text_Ethan_GreetIsland3
+	.4byte Companion_Text_Ethan_GreetHome1
+	.4byte Companion_Text_Ethan_GreetHome2
+	.4byte Companion_Text_Ethan_GreetHome3
 	.4byte Companion_Text_Ethan_Friend1
 	.4byte Companion_Text_Ethan_Friend2
 	.4byte Companion_Text_Ethan_Friend3

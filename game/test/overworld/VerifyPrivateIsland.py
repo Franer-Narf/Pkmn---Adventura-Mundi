@@ -448,6 +448,11 @@ def check_cut_tree():
     print("PASS: the island's tree is the last entry of the obstacle table; older saves keep their cleared obstacles")
 
 
+def companion_spots():
+    table = re.search(r"sIslandSpots\[\] =\n\{(.*?)\n\};", (ROOT / "src/companions.c").read_text(), re.S)[1]
+    return [(spot_map, local_id, int(x), int(y), int(elevation))
+            for spot_map, local_id, x, y, elevation in re.findall(r"\{(\w+), (\w+), (\d+), (\d+), (\d+)\}", table)]
+
 def check_interiors(world):
     maps = ["MAP_PRIVATE_ISLAND_CHALET1F", "MAP_PRIVATE_ISLAND_CHALET2F"]
     expected_warps = [
@@ -475,14 +480,14 @@ def check_interiors(world):
     for floor, map_id in enumerate(maps):
         room = world.maps[map_id]
         assert room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_INDOOR"
-        assert not any(room[key] for key in ("connections", "object_events", "coord_events"))
+        assert not any(room[key] for key in ("connections", "coord_events"))
         actual = [(w["x"], w["y"], w["dest_map"], w["dest_warp_id"]) for w in room["warp_events"]]
         assert actual == expected_warps[floor]
         layout = world.layouts[room["layout"]]
         width, height, blocks = world.blocks(layout)
         assert (width, height) == ROOM_SIZES[floor]
         approved_room = json.loads(snapshot(APPROVED_INTERIORS, f"data/maps/{FLOORS[floor]}/map.json"))
-        assert dict(room, bg_events=[], warp_events=approved_room["warp_events"]) == approved_room
+        assert dict(room, bg_events=[], object_events=[], warp_events=approved_room["warp_events"]) == approved_room
         # Each sign covers a whole piece of furniture.
         signs = {(sign["x"], sign["y"]): sign["script"] for sign in room["bg_events"]}
         assert len(signs) == len(room["bg_events"])
@@ -497,6 +502,15 @@ def check_interiors(world):
         assert all(block >> 12 == (0 if block & 0xC00 else 3) for block in blocks)
         assert STAIRS[floor] <= land and reachable(min(STAIRS[floor]), land) == land
         assert all(cell not in land for cell in signs)
+        # The player's partner, hidden except on the days Companions_OnMapLoad picks a spot in this room.
+        companion, = room["object_events"]
+        assert (companion["graphics_id"], companion["script"], companion["flag"], companion["trainer_type"]) == (
+            "OBJ_EVENT_GFX_VAR_B", "Companion_EventScript_Talk", "FLAG_HIDE_COMPANION", "TRAINER_TYPE_NONE")
+        spots = [(x, y) for spot_map, local_id, x, y, elevation in companion_spots()
+                 if spot_map == map_id and local_id == companion["local_id"] and elevation == 3]
+        assert len(spots) == (2, 1)[floor] and spots[0] == (companion["x"], companion["y"])
+        for x, y in spots:
+            assert (x, y + 1) in land and reachable(min(STAIRS[floor]), land - {(x, y)}) == land - {(x, y)}
         for script, cells in FURNITURE[floor].items():
             for x, y in cells:
                 assert ({(x, y + 1)} if (x, y) not in FREE_STANDING[floor] else set(neighbors((x, y)))) & land, (script, x, y)
@@ -578,8 +592,8 @@ def main():
     assert location == (49, 9) and location in SUMMIT
     assert jirachi["elevation"] == blocks[location[1] * width + location[0]] >> 12
     assert reachable((45, 9), SUMMIT - {location}) == SUMMIT - {location}
-    spots = re.search(r"sIslandSpots\[\] =\n\{(.*?)\n\};", (ROOT / "src/companions.c").read_text(), re.S)[1]
-    spots = [tuple(map(int, spot)) for spot in re.findall(r"\{(\d+), (\d+), (\d+)\}", spots)]
+    assert len(companion_spots()) == 6
+    spots = [spot[2:] for spot in companion_spots() if spot[:2] == (MAP, companion["local_id"])]
     assert spots[0] == (companion["x"], companion["y"], companion["elevation"]) and len(spots) == 3
     for x, y, elevation in spots:
         word = blocks[y * width + x]

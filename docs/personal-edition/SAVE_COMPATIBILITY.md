@@ -1,6 +1,6 @@
 ## Encuentros con los ayudantes de los profesores
 
-El guardado v16/AMND no cambia. Se usan cuatro variables y ocho marcas que estaban libres y valen cero en las partidas anteriores. Una partida guardada en un mapa que ahora tiene un personaje más recibe su plantilla al continuar. Una partida que ya ganó la Liga de Hoenn tiene su primer encuentro a los dos días del juego, y encuentra las escenas de Pueblo Paleta y Pueblo Primavera en su próxima visita. [Informe](AYUDANTES.md)
+El guardado v16/AMND no cambia. Se usan cuatro variables y ocho marcas que estaban libres y valen cero en las partidas anteriores. Una partida guardada en un mapa que ahora tiene un personaje más recibe su plantilla al continuar. Una partida que ya ganó la Liga de Hoenn tiene su primer encuentro a los dos días del juego, y encuentra las escenas de Pueblo Paleta y Pueblo Primavera en su próxima visita. Las dos plantas del chalet ganan un objeto cada una, con la misma protección. [Informe](AYUDANTES.md)
 
 ## Continuidad entre regiones
 

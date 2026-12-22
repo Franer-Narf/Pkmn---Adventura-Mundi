@@ -8,7 +8,7 @@ Franer pidió encuentros al azar para mantener la amistad con el rival, con un t
 - Un objeto clave, que se da a quien sea especial, activa los diálogos románticos con esa persona, y acaban juntos.
 - Los encuentros llegan cada 2 a 7 días del juego.
 - Si no se da la pulsera, no hay ninguna escena de atardecer.
-- Cuando son pareja se despiden con algún «te quiero», y se la puede encontrar en la isla al azar pero con mucha frecuencia, simplemente estando, con una de las acciones habituales.
+- Cuando son pareja se despiden con algún «te quiero», y se la puede encontrar en la isla al azar pero con mucha frecuencia, simplemente estando, con una de las acciones habituales. También puede estar dentro de la casa.
 
 ## Quiénes son
 
@@ -28,7 +28,7 @@ Son personajes muy jóvenes. El guion se queda en el cariño, los nervios y las 
 4. **En Pueblo Primavera, tras la Liga de Kanto**, aparece el ayudante de Johto. Da un Cascabel Alivio y un paquete de mamá con la **Pulsera Gemela**.
 5. **La Pulsera Gemela** se ofrece durante un encuentro. El juego pregunta dos veces, porque no se puede cambiar de idea. Desde entonces, dos de cada tres encuentros son con esa persona, con cinco conversaciones propias en orden. Los otros dos ayudantes dan la enhorabuena.
 6. **El atardecer** queda disponible tras la Liga de Johto y tres de esas conversaciones. La persona invita al despedirse y espera en Villa Raíz y en el muelle de la isla. Se puede dejar para otro momento.
-7. **Desde entonces son pareja.** Pasa en la isla dos de cada tres días del juego, junto al muelle, al lago o a la casa, y los encuentros por las regiones continúan.
+7. **Desde entonces son pareja.** Pasa en la isla dos de cada tres días del juego, junto al muelle, al lago o delante de la casa. Si el chalet está comprado, también puede estar dentro: en la cocina, junto a la chimenea o en el estudio de la planta alta. Cada día está en un solo sitio, con un saludo propio de ese sitio, y los encuentros por las regiones continúan.
 
 Si un regalo no cabe en la mochila, quien lo trae se queda en ese lugar hasta que se recoja.
 
@@ -36,6 +36,7 @@ Si un regalo no cabe en la mochila, quien lo trae se queda en ese lugar hasta qu
 
 - `src/companions.c` decide quién aparece. `Companions_OnMapLoad()` se ejecuta en cada carga de mapa, antes del guion del mapa y de crear los objetos. Los diálogos y las escenas están en `data/scripts/companions.inc` y `data/text/companions.inc`.
 - El encuentro se calcula con el número de identificación de la partida y el día, así que cargar otra vez no lo cambia.
+- Los seis sitios de la isla están en `sIslandSpots`, con su mapa. Los tres de la casa solo entran en el sorteo con el chalet comprado, y el atardecer sigue siendo siempre en el muelle.
 - Un solo objeto por mapa, con el gráfico variable B. Pueblo Paleta usa también el C.
 - Diez entrenadores nuevos, del 1796 al 1805. El equipo de Aura y Bruno depende del inicial. Los niveles siguen el escalado común, entre el 85 % y el 115 % del Pokémon de mayor nivel del jugador.
 - El atardecer usa el tono de tarde que ya tenía el motor (`TIME_EVENING`), solo durante la escena.
@@ -50,10 +51,11 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 
 | Comprobación | Resultado |
 |---|---|
-| `Companions.lua`, nuevo, con jugador chico y chica | 426/426 en la inglesa y 424/424 en la española |
+| `Companions.lua`, nuevo, con jugador chico y chica | 516/516 en la inglesa y 514/514 en la española |
+| `PrivateIslandHome.lua` y `PrivateIslandJirachi.lua` | 85/85 y 23/23 en las dos ROM |
 | Paletas de sprites en los 12 lugares | Entre 4 y 9 de 16 en uso |
 | Recorridos anteriores de los mapas y sistemas afectados, en la ROM inglesa | 55 de 56 a la primera. `KantoBeforeJohto.lua` pasa después de adaptarlo a la escena nueva de Pueblo Primavera, 28/28 en las dos ROM |
-| `check.py`, `widths.py` y `ValidateTextWidth.py` | PASS, 286 textos nuevos |
+| `check.py`, `widths.py` y `ValidateTextWidth.py` | PASS, 304 textos nuevos |
 | `test/validate-host.py` | 44/44 |
 | `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `SavePatch.py` y exclusión de Arceus | PASS |
 
@@ -64,18 +66,19 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 ## Sin comprobar
 
 - Una partida completa jugada de principio a fin con los encuentros.
+- Los recorridos manuales del chalet y la parcela, que necesitan partidas personales.
 - La opinión de una persona sobre el tono de los diálogos dentro del juego.
 
 ## Tamaños y hashes
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `aea67cff5de66d5b779127bb3a6e631a141aabcc75c76e91a965dab6069762be` |
-| ROM española | `b3b9305b7e0d5fc52712162a7a4aa4d24e77d435203b353f517b9496b2a7db3b` |
+| ROM inglesa | `2dc859130e66f965482fa381b5ff0d0924ed1dfd0cb81a9431f2842d56ad2a37` |
+| ROM española | `b502c1022a08e763d5fdd67b20f84e56b0a36bf66ce4871b6024d2b75c14ecfd` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.093.284 B | 23.205.992 B |
+| ROM | 23.094.740 B | 23.207.460 B |
 | EWRAM | 239.564 B | 239.564 B |
 | IWRAM | 28.220 B | 28.220 B |
 
