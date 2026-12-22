@@ -1,3 +1,7 @@
+## Encuentros con los ayudantes de los profesores
+
+Tras la Liga de Hoenn aparecen por las tres regiones los ayudantes de Abedul, Oak y Elm, cada 2 a 7 días del juego. Charlan, dan regalos y proponen combates. Un objeto clave, la Pulsera Gemela, se entrega a uno de ellos y abre una historia romántica con una escena al atardecer y visitas a Isla Privada. [Informe](AYUDANTES.md)
+
 ## Continuidad entre regiones
 
 Kanto va antes que Johto: tras la Liga de Kanto, Oak recomienda a la persona al Prof. Elm y abre el viaje. La pantalla de Historia y Abedul explican las 107 capturas. El teléfono suena como mucho dos veces por día del juego, el día empieza a las 6:00, la ventana de guardar muestra el día de la semana y la versión es la 1.0. Unos 75 diálogos tienen en cuenta que se llega con la Liga de Hoenn ganada. [Informe](CONTINUIDAD.md)

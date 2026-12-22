@@ -1,3 +1,7 @@
+## Encuentros con los ayudantes de los profesores
+
+`src/companions.c` reúne el estado y el azar de los encuentros, y `Companions_OnMapLoad()` coloca a cada persona al cargar un mapa. Los guiones solo piden la frase, el regalo o el combate que toca. No hay tareas ni memoria nuevas mientras se juega. [Informe](AYUDANTES.md)
+
 ## 10.3 — Textos de Hoenn y comunes
 
 La traducción de los mapas de Hoenn y de los guiones comunes sigue el esquema de 10.2: `localization/es/hoenn.tsv` y `comunes.tsv`. No hay cambios en el código del juego. [Informe](PHASE10_3.md)

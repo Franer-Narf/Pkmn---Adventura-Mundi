@@ -1,3 +1,7 @@
+## Encuentros con los ayudantes de los profesores
+
+Los encuentros aprobados por Franer el 22 de diciembre de 2026 están en el juego, en las dos ROM. Falta su prueba en partida. [Informe](AYUDANTES.md)
+
 ## Continuidad entre regiones
 
 Los once puntos aprobados por Franer el 22 de diciembre de 2026 están en el juego. Falta su prueba en partida. Los encuentros con el rival se trabajan aparte. [Informe](CONTINUIDAD.md)
