@@ -28,7 +28,7 @@ return function(F, N, C, log)
   end
 
   local SLICES = {
-    johto = { { 'to_johto', 'mom_farewell' }, { 'to_violet', 'whitney' }, { 'squirtbottle', 'morty' }, { 'theater_surf', 'jasmine' },
+    johto = { { 'to_johto', 'journey_starts' }, { 'to_violet', 'whitney' }, { 'squirtbottle', 'morty' }, { 'theater_surf', 'jasmine' },
               { 'mahogany_arrive', 'pryce' }, { 'elm_radio_call', 'den_exit' }, { 'elm_master_ball', 'lance_and_hall_of_fame' } },
     kanto = { { 'to_kanto', 'brock' }, { 'to_cerulean', 'misty' }, { 'cut', 'erika' }, { 'snorlax', 'sabrina' },
               { 'to_cinnabar', 'giovanni' }, { 'to_victory_road', 'home' } },

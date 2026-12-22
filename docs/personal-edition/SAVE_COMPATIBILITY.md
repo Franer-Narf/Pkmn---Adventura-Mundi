@@ -1,3 +1,7 @@
+## 10.5 — Partidas entre las dos ROM
+
+Sin cambios en el guardado v16/AMND de 131.072 B. Se repitió el paso de una partida entre las dos ROM, en los dos sentidos, con el mismo resultado. Una partida que ya estuviera detenida en Pueblo Primavera continúa al entrar y salir de un edificio. [Resultado](PHASE10_5.md#comprobaciones)
+
 ## 10.4 — Partidas entre las dos ROM
 
 Sin cambios en el guardado v16/AMND de 131.072 B. Se repitió el paso de una partida entre las dos ROM, en los dos sentidos, con el mismo resultado. [Resultado](PHASE10_4.md#comprobaciones)

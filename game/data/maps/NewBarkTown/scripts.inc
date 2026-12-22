@@ -41,7 +41,7 @@ NewBarkTown_EventScript_ElmCallAfterLeague::
 NewBarkTown_OnTransition::
 	region_arrival_hook
 	goto_if_eq VAR_NEWBARK_TOWN_STATE, 2, NewBarkTown_Set_TalkToElm
-	goto_if_eq VAR_NEWBARK_TOWN_STATE, 4, NewBarkTown_Set_TalkToMom
+	goto_if_eq VAR_NEWBARK_TOWN_STATE, 4, NewBarkTown_Set_JourneyStarts
 	end
 
 NewBarkTown_Set_TalkToElm::
@@ -49,8 +49,12 @@ NewBarkTown_Set_TalkToElm::
 	setobjectxyperm LOCALID_LASS, 0, 11
 	end
 
-NewBarkTown_Set_TalkToMom::
-	setobjectxyperm LOCALID_LASS, 0, 11
+@ The visitor's house has no farewell scene, so leaving Elm's lab after the theft is what
+@ opens the road west. Runs on every entry: it also frees a save already held at state 4.
+NewBarkTown_Set_JourneyStarts::
+	setflag FLAG_MOM_VISITED
+	clearflag FLAG_HIDE_ROUTE_30_NPCS
+	setvar VAR_NEWBARK_TOWN_STATE, 5
 	end
 
 NewBarkTown_EventScript_LabSign::

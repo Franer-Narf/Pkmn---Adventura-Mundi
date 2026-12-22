@@ -1,3 +1,7 @@
+## 10.5 — Johto en español y campaña validada en las dos ROM
+
+Las tres regiones y las Islas Sete están en español. La campaña de Johto se completa en las dos ROM, después de corregir un bloqueo en Pueblo Primavera que afectaba a ambas. La 10.6 está autorizada y en curso; las siguientes requieren autorización propia. [Informe](PHASE10_5.md)
+
 ## 10.4 — Kanto e Islas Sete en español y campaña validada en las dos ROM
 
 La ROM española tiene traducidos el sistema, los textos comunes, Hoenn, Kanto y las Islas Sete. Solo los diálogos de Johto siguen en inglés. La 10.5 requiere autorización propia. [Informe](PHASE10_4.md)

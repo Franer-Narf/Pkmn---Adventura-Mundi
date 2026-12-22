@@ -1,3 +1,7 @@
+## 10.5 — RF-18 y RF-03.b, Johto
+
+La historia de Johto, sus entrenadores y su Diario de Historia quedan resueltos en la ROM española. La campaña se ha recorrido entera en las dos ROM. Se corrige un bloqueo de la historia en Pueblo Primavera que venía de 1.4 y afectaba a las dos. Faltan la revisión del idioma (10.6) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_5.md)
+
 ## 10.4 — RF-18, Kanto e Islas Sete
 
 La historia de Kanto y de las Islas Sete, sus entrenadores y su Diario de Historia quedan resueltos en la ROM española. La campaña se ha recorrido entera en las dos ROM (83/83 en cada una). Faltan Johto (10.5), la revisión del idioma (10.6) y las campañas jugadas por Franer (10.8). [Informe](PHASE10_4.md)

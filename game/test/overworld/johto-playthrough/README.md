@@ -68,14 +68,26 @@ and `--resume-dir` naming that previous case directory; new evidence stays separ
 
 ### Concessions (what is not natural play)
 
-- **Party.** A Lv100 Mewtwo and Rayquaza are added through the debug Give menu on arrival in
+- **Party.** A Lv100 Mewtwo, Rayquaza and Gyarados are added through the debug Give menu on arrival in
   Johto. Their met level is then lowered to 5 so Gen 8+ obedience lets them act. The menu's
   numeric field is written directly, not dialled in. The real starter (Chikorita), the Togepi
   Egg and every gift are still received normally. Rayquaza and Chikorita are the Surf/Strength/
-  Waterfall/Fly and Cut learners the field moves require.
+  Waterfall/Fly and Cut learners the field moves require. Gyarados is the Whirlpool learner that
+  Dragon's Den requires.
 - **Healing.** HP and PP are restored with the debug menu's Heal Party after each trainer
   battle, instead of walking to a Pokémon Center.
 - Everything else is walking, talking and battling through the game's own scripts.
+
+## Journey hold (`--detour new_bark_hold`)
+
+Until December 2026 the west exit of New Bark Town stayed closed once Elm had the Egg: it waited for
+a farewell scene that a visitor's house does not have. The detour puts that old state back, checks
+that the exit pushes the player back, and checks that any door opens the road:
+
+```sh
+python3 test/overworld/johto-playthrough/run.py --from first_balls --to detour_new_bark_hold \
+  --resume-dir <case>/evidence --detour new_bark_hold --no-retry
+```
 
 ## Losing on purpose
 

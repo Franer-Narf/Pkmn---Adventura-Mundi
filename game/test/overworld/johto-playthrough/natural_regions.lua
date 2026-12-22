@@ -13,7 +13,7 @@ return {
     exclude = { 'SPECIES_TOGEPI', 'SPECIES_TOGETIC', 'SPECIES_TOGEKISS' },
     noDetour = { 'VictoryRoad' },
     catches = {
-      { after = 'mom_farewell', map = 'Route31', species = 'SPECIES_MAREEP', budget = 500 },
+      { after = 'journey_starts', map = 'Route31', species = 'SPECIES_MAREEP', budget = 500 },
       { after = 'route32_gate', map = 'Route32', species = 'SPECIES_WOOPER', budget = 400 },
     },
     done = {

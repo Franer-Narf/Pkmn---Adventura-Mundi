@@ -1,3 +1,7 @@
+## 10.5 — Johto en español
+
+Añade 2.663 textos en español: diálogos, letreros, entrenadores y Diario de Historia de Johto. Corrige en las dos ROM un bloqueo que impedía salir de Pueblo Primavera tras entregar el Huevo al Prof. Elm. El jugador automático completa la campaña en las dos ROM. [Informe](PHASE10_5.md)
+
 ## 10.4 — Kanto e Islas Sete en español
 
 Añade 4.729 textos en español: diálogos, letreros, entrenadores y Diario de Historia de Kanto y de las Islas Sete. El jugador automático completa la campaña con las islas en las dos ROM. La ROM inglesa no cambia. [Informe](PHASE10_4.md)

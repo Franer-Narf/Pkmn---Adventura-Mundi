@@ -1,6 +1,6 @@
 ## 10.1 — Preparación de la localización
 
-Completadas la 10.1 ([informe](PHASE10_1.md)), la 10.2 ([informe](PHASE10_2.md)), la 10.3 ([informe](PHASE10_3.md)) y la 10.4 ([informe](PHASE10_4.md)). Las demás subtareas requieren autorización propia.
+Completadas la 10.1 ([informe](PHASE10_1.md)), la 10.2 ([informe](PHASE10_2.md)), la 10.3 ([informe](PHASE10_3.md)), la 10.4 ([informe](PHASE10_4.md)) y la 10.5 ([informe](PHASE10_5.md)). La 10.6 está autorizada. Las demás subtareas requieren autorización propia.
 
 | Subtarea | Contenido |
 |---|---|

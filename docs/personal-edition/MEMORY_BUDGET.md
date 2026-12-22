@@ -1,3 +1,7 @@
+## 10.5 — Coste de los textos de Johto
+
+La ROM inglesa ocupa 23.041.530 B (+6 B, por el arreglo de Pueblo Primavera). La española ocupa 23.154.341 B (+7.565 B respecto a 10.4). EWRAM 239.556 B e IWRAM 28.220 B en ambas, sin cambios. Quedan 10.400.091 B libres en el cartucho de 32 MiB. [Informe](PHASE10_5.md)
+
 ## 10.4 — Coste de los textos de Kanto
 
 La ROM inglesa no cambia: 23.041.524 B enlazados. La española ocupa 23.146.776 B (+1.812 B respecto a 10.3), con EWRAM 239.556 B e IWRAM 28.220 B. Quedan 10.407.656 B libres en el cartucho de 32 MiB. [Informe](PHASE10_4.md)

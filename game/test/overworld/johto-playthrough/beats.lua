@@ -12,27 +12,33 @@ return function(F, N, C, log)
     assert(N.approach(16, 2, { side = 1 }), 'hub attendant')
     for _ = 1, 500 do
       N.press('A'); N.idle(20)
-      if F.grp() == 76 then break end
+      if N.mapName() ~= 'RegionHub' then break end
     end
     N.idle(200); N.settle()
-  end, function() return at('NewBarkTown_PlayersHouse_2F') end)
+  end, function() return N.mapName():find('^NewBarkTown') ~= nil end)
 
-  -- Parties are per region, so this happens after arriving in Johto.
-  -- Party: Lv100 Mewtwo and Rayquaza from the debug Give menu, so story battles need no grinding.
-  -- Their met level is then set to 5 so Gen 8+ obedience (met level vs. badges) lets them act.
-  -- The Johto starter is still chosen and carried normally.
+  -- Party: Lv100 Mewtwo, Rayquaza and Gyarados from the debug Give menu, so story battles need no
+  -- grinding: opponents scale to the party's best level. Their met level is then set to 5 so
+  -- Gen 8+ obedience (met level vs. badges) lets them act. They lead the party, ahead of the
+  -- starter Egg every game begins with; the Johto starter is still chosen and carried normally.
   beat('party', function()
+    local first = N.partyCount()
     assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100, evs = { 4, 0, 0, 252, 252, 0 },
       moves = { C.MOVE_PSYSTRIKE, C.MOVE_AURA_SPHERE, C.MOVE_ICE_BEAM, C.MOVE_FLAMETHROWER } }))
     assert(N.giveMon({ species = C.SPECIES_RAYQUAZA, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_EARTHQUAKE, C.MOVE_DRAGON_CLAW, C.MOVE_EXTREME_SPEED, C.MOVE_THUNDERBOLT } }))
-    N.setMetLevel(0, 5)
-    N.setMetLevel(1, 5)
-  end, function() return N.partyCount() == 2 and N.partyMon(0).level == 100 end)
+    -- Gyarados: a field move needs a party member able to learn it, and Dragon's Den needs Whirlpool.
+    assert(N.giveMon({ species = C.SPECIES_GYARADOS, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
+      moves = { C.MOVE_WATERFALL, C.MOVE_EARTHQUAKE, C.MOVE_CRUNCH, C.MOVE_ICE_FANG } }))
+    for i = 0, 2 do
+      N.setMetLevel(first + i, 5)
+      if first > 0 then N.swapParty(i, first + i) end
+    end
+  end, function() return N.partyCount() == 4 and N.partyMon(0).level == 100 end)
 
   beat('leave_home', function()
-    assert(N.travel('NewBarkTown'))
-  end, function() return at('NewBarkTown') and V('VAR_NEWBARK_TOWN_STATE') >= 2 end)
+    if not at('NewBarkTown') then assert(N.travel('NewBarkTown')) end   -- the first visit lands outdoors
+  end, function() return at('NewBarkTown') end)
 
   beat('elm_intro', function()
     N.run = true
@@ -58,7 +64,7 @@ return function(F, N, C, log)
 
   beat('starter', function()
     assert(N.talk(4, { side = 1 }))     -- Chikorita's ball at (8,4), from below
-  end, function() return FL('FLAG_JOHTO_STARTER_CHOSEN') and N.partyCount() == 3 end)
+  end, function() return FL('FLAG_JOHTO_STARTER_CHOSEN') and N.partyCount() == 5 end)
 
   beat('elm_errand', function()
     if V('VAR_NEWBARKTOWN_LABSTATE') < 2 then assert(N.talk(2, { side = 1 })) end
@@ -96,9 +102,25 @@ return function(F, N, C, log)
     assert(N.travel('NewBarkTown'))
   end, function() return V('VAR_NEWBARKTOWN_LABSTATE') == 6 and FL('FLAG_RECEIVED_FIRST_BALLS') end)
 
-  beat('mom_farewell', function()
+  -- PW_DETOUR=new_bark_hold: a save made before the journey_starts fix sits in town at state 4, and the
+  -- town's west exit pushes the player back. Any door has to free it. Stop with --to detour_new_bark_hold.
+  if os.getenv('PW_DETOUR') == 'new_bark_hold' then
+    beat('detour_new_bark_hold', function()
+      N.setVar(C.VAR_NEWBARK_TOWN_STATE, 4)
+      N.go(1, 13)
+      N.press('Left', 16); N.idle(30); N.settle(); N.idle(60)
+      local x = F.pos()
+      assert(at('NewBarkTown') and x == 1, 'state 4 must hold the west exit')
+      assert(N.travel('NewBarkTown_PlayersHouse_1F'))
+      assert(N.travel('Route29'))
+    end, function() return at('Route29') and V('VAR_NEWBARK_TOWN_STATE') == 5 end)
+  end
+
+  -- No farewell scene in a visitor's house: stepping out of the lab opens the road west.
+  beat('journey_starts', function()
     assert(N.travel('NewBarkTown_PlayersHouse_1F'))
     assert(N.talk(1))
+    assert(N.travel('NewBarkTown'))
   end, function() return FL('FLAG_MOM_VISITED') and V('VAR_NEWBARK_TOWN_STATE') == 5 end)
 
   beat('to_violet', function()
@@ -202,7 +224,7 @@ return function(F, N, C, log)
   local function quiz(t, k)
     local l = t:lower()
     if k == 'yesno' then
-      if l:find('charmander') or l:find('apricorn') then return 'no' end
+      if l:find('charmander') or l:find('apricorn') or l:find('bonguri') then return 'no' end
       return 'yes'
     end
     return 0
@@ -510,11 +532,11 @@ return function(F, N, C, log)
   local function elder(t, k)
     local l = t:lower()
     if k == 'multi' then
-      if l:find('pok.mon to you') then return 0 end
-      if l:find('win battles') then return 0 end
-      if l:find('kind of trainer') then return 1 end
-      if l:find('raising') then return 0 end
-      if l:find('strong') then return 2 end
+      if l:find('pok.mon to you') or l:find('para ti') then return 0 end
+      if l:find('win battles') or l:find('ganar') then return 0 end
+      if l:find('kind of trainer') or l:find('clase de') then return 1 end
+      if l:find('raising') or l:find('criar') then return 0 end
+      if l:find('strong') or l:find('fuertes') then return 2 end
       return 0
     end
     return N.defaultPolicy(t, k)
