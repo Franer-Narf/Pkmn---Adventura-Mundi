@@ -31,7 +31,8 @@ MAX_DEPTH = 8
 # already the Champion of Hoenn and Kanto.
 VISITOR = {"NewBarkTown_Text_MomNewHome", "NewBarkTown_PlayersHouse_1F_Text_VisitorHost",
            "NewBarkTown_Text_FatManState2", "NewBarkTown_Lab_Text_ElmIntro", "MrPokemonHouse_Text_OakIntro",
-           "VioletCity_PokeCenter_Text_Gentleman", "OlivineCity_PortInside_Text_Nationaldex1"}
+           "VioletCity_PokeCenter_Text_Gentleman", "OlivineCity_PortInside_Text_Nationaldex1",
+           "Companion_Text_Johto_Lyra", "Companion_Text_Parcel_Lyra", "Companion_Text_Parcel_Ethan"}
 
 
 def sources():

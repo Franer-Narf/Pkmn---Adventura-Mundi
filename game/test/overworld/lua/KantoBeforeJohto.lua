@@ -135,6 +135,7 @@ F.run(function()
   local x, y = F.pos()
   F.check("next to Elm's lab", x == 10 and y == 11, x .. "," .. y)
   F.idle(240); landed(NEW_BARK)   -- the town's arrival scene
+  F.idle(60); landed(NEW_BARK)    -- Elm's assistant and the parcel
   F.check("the party is untouched by the trip", F.r8(S.gPartiesCount) <= 6)
 
   -- A save that had already been in Johto while the order was free never needs the recommendation.

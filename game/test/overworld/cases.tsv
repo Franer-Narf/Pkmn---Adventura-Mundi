@@ -452,3 +452,4 @@ RecoverAdventuraSlot	lua/RecoverAdventuraSlot.lua	../../../docs/personal-edition
 RefuseAdventuraSave	lua/RefuseAdventuraSave.lua	../../../docs/personal-edition/phase1-1-fixtures/original-v15-story.sav	0	required
 SavePayloadPersistence	lua/SavePayloadPersistence.lua	personal	0	manual
 SpanishKeyboard	lua/SpanishKeyboard.lua	fresh	0	manual
+Companions	lua/Companions.lua	fresh	0	required

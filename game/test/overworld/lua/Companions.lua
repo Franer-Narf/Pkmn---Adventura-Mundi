@@ -1,0 +1,443 @@
+-- The young assistants of Birch, Oak and Elm (src/companions.c, data/scripts/companions.inc), for a
+-- male and a female player:
+--
+--   gate      nobody shows up before the Hoenn League
+--   places    each of the 12 places: the companion stands there with its own palette, talks, the next
+--             meeting is booked 2 to 7 game days ahead, a second talk changes nothing, and leaving
+--             and coming back finds nobody
+--   actions   meetings on many days give all three actions: chat, gift and battle. A gift that does
+--             not fit waits; a lost battle heals the party and leaves the player where they were
+--   pallet    the Kanto arrival scene: one Luxury Ball, both leave
+--   newbark   the Johto arrival scene, only for a Kanto champion: Soothe Bell and Twin Bracelet
+--   nobody    without the bracelet given, three won Leagues bring no sunset
+--   bracelet  the bracelet, the sunset in Littleroot or on the island, and the days on the island
+--   oldsave   a save made on a map before it had its companion gets it repaired on Continue
+--
+-- Setup writes story flags, vars and play time and warps; every trigger is real input.
+-- `PW_COMP_ONLY=<text>` runs matching scenarios, `PW_COMP_GENDER=0|1` one player.
+local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
+package.path = here .. "?.lua;" .. package.path
+local S = require("symbols")
+local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "Companions")
+local ONLY, GENDER = os.getenv("PW_COMP_ONLY") or "", tonumber(os.getenv("PW_COMP_GENDER") or "")
+
+local HUB = 100
+local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
+local VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY = 0x4091, 0x409B, 0x409D, 0x40A1
+local VAR_STARTER_MON = 0x4023
+local MET_KANTO, KANTO_DONE, MET_JOHTO, JOHTO_GIFT, JOHTO_DONE, GIFT_WAITING = 0x31, 0x32, 0x33, 0x34, 0x35, 0x36
+local KANTO_CHAMPION, JOHTO_CHAMPION, HOENN_CHAMPION = 0xA48, 0xA49, 0xA4A
+local ITEM_LUXURY_BALL, ITEM_SOOTHE_BELL, ITEM_TWIN_BRACELET = 14, 463, 894
+local GIFTS = { 3, 10, 152, 71, 102, 144 } -- sGifts in src/companions.c
+local TEMPLATES, TEMPLATE_SIZE = 3988, 24  -- SaveBlock1.objectEventTemplates
+local USM_ICO_SAVE, SENTINEL = 7, 0xFFFF
+-- OBJ_EVENT_GFX_* of Hoenn, Kanto and Johto, for a male and a female player.
+local GFX = { [0] = { 105, 251, 456 }, { 100, 243, 447 } }
+local PLACES = {
+  { "Route104", 0, 19, 18, 61 }, { "Verdanturf", 0, 14, 14, 10 }, { "Dewford", 0, 11, 15, 12 },
+  { "Mossdeep", 0, 6, 22, 27 }, { "Route1", 37, 19, 16, 22 }, { "Route25", 37, 44, 58, 8, "Right" },
+  { "Cinnabar", 37, 8, 14, 13 }, { "TreasureBeach", 37, 46, 11, 23 }, { "Route30", 75, 3, 26, 42 },
+  { "NationalPark", 83, 4, 27, 20 }, { "Azalea", 80, 0, 30, 21 }, { "Route39", 85, 2, 18, 22 },
+}
+local PALLET, NEW_BARK = { "Pallet", 37, 0, 12, 8 }, { "NewBark", 75, 0, 10, 11 }
+local LITTLEROOT, ISLAND = { "Littleroot", 0, 9, 10, 11 }, { "Island", 101, 0, 47, 63 }
+
+local function where() local x, y = F.pos(); return string.format("%d/%d (%d,%d)", F.grp(), F.mapn(), x, y) end
+local function hasControl()
+  return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) == CONTEXT_SHUTDOWN
+end
+local function varAt(id) return F.sb1() + S.SaveBlock1.vars + (id - 0x4000) * 2 end
+local function var(id) return F.r16(varAt(id)) end
+local function setVar(id, v) F.w16(varAt(id), v) end
+local function flag(id) return (F.r8(F.sb1() + S.SaveBlock1.flags + id // 8) >> (id % 8)) & 1 == 1 end
+local function setFlag(id, on)
+  local at = F.sb1() + S.SaveBlock1.flags + id // 8
+  F.w8(at, on == false and F.r8(at) & ~(1 << id % 8) or F.r8(at) | (1 << id % 8))
+end
+local function today() return (F.r16(F.sb2() + 14) * 2 + F.r8(F.sb2() + 16) // 30) + 1 end
+local function setDay(day) F.setLocalTime(12, 0, day) end
+local function state()
+  local v = var(VAR_STATE)
+  return { partner = v & 3, companion = (v >> 2) & 3, place = (v >> 4) & 15, special = (v >> 8) & 7, together = (v >> 14) & 1 }
+end
+
+local SCRIPT_BUF = S.gStringVar4 + 960
+local function runScript(bytes)
+  for i, b in ipairs(bytes) do F.w8(SCRIPT_BUF + i - 1, b) end
+  F.w8(S.sGlobalScriptContext, 0)
+  F.w8(S.sGlobalScriptContext + 1, 1)
+  F.w32(S.sGlobalScriptContext + 4, 0)
+  F.w32(S.sGlobalScriptContext + S.ScriptCtx.scriptPtr, SCRIPT_BUF)
+  F.w8(S.sGlobalScriptContextStatus, CONTEXT_RUNNING)
+end
+local function le16(t, v) t[#t + 1] = v & 0xFF; t[#t + 1] = (v >> 8) & 0xFF end
+local function le32(t, v) le16(t, v & 0xFFFF); le16(t, (v >> 16) & 0xFFFF) end
+local function createMon(species, level)
+  local b = { 0x23 }; le32(b, S.ScrCmd_createmon | 1)
+  b[#b + 1] = 0; b[#b + 1] = 6
+  le16(b, species); le16(b, level)
+  le32(b, (1 << 17) | (1 << 18) | (1 << 19) | (1 << 20))
+  for _, m in ipairs({ 150, 0, 0, 0 }) do le16(b, m) end
+  b[#b + 1] = 0x02
+  runScript(b); F.idle(30)
+end
+local function free(n)
+  for _ = 1, n or 40 do
+    if hasControl() then return true end
+    F.press("B", 2); F.idle(12)
+  end
+  return hasControl()
+end
+-- `auto` = a scene is expected on arrival, so control does not come back by itself.
+local function warp(p, x, y, auto)
+  free()
+  runScript({ 0x39, p[2], p[3], 0xFF, x & 0xFF, x >> 8, y & 0xFF, y >> 8, 0x27, 0x02 })
+  F.idle(40)
+  for _ = 1, 600 do
+    F.idle(4)
+    local px, py = F.pos()
+    if F.ow() and F.grp() == p[2] and F.mapn() == p[3] and px == x and py == y and (auto or hasControl()) then F.idle(20); return true end
+  end
+  return false
+end
+local function objectAt(x, y)
+  for i = 0, 15 do
+    local o = S.gObjectEvents + i * S.ObjectEvent.stride
+    if F.r8(o) & 1 == 1 and F.r8(o + S.ObjectEvent.localId) < 0xF0
+      and F.rs16(o + S.ObjectEvent.x) - 7 == x and F.rs16(o + S.ObjectEvent.y) - 7 == y then return o end
+  end
+end
+local function quantity(id)
+  local n, key = 0, F.r16(F.sb2() + S.SaveBlock2.encryptionKey)
+  for p = 0, 4 do
+    local bag, cap = F.r32(S.gBagPockets + p * S.BagPocket.stride), F.pocketCap(p)
+    for s = 0, cap - 1 do if F.r16(bag + s * 4) == id then n = n + (F.r16(bag + s * 4 + 2) ~ key) end end
+  end
+  return n
+end
+local function save()
+  F.w16(S.gSaveAttemptStatus, SENTINEL)
+  F.press("Start", 2); F.idle(60)
+  if not F.selectStartIcon(USM_ICO_SAVE) then return false end
+  for _ = 1, 200 do
+    if F.r16(S.gSaveAttemptStatus) ~= SENTINEL then break end
+    F.press("A", 2); F.idle(18)
+  end
+  F.idle(30)
+  return F.r16(S.gSaveAttemptStatus) == 1 and free()
+end
+local function player() return F.r8(F.sb2() + 8) end
+local function isCompanion(o, who) return o and F.r16(o + S.ObjectEvent.graphicsId) == GFX[player()][who] end
+local function paletteUse(o)
+  local sprite = S.gSprites + F.r8(o + 0x23) * S.Sprite.stride
+  local slot = F.r8(sprite + 5) >> 4
+  local used = 0
+  for i = 0, 15 do if F.r16(S.sSpritePaletteTags + i * 2) ~= 0xFFFF then used = used + 1 end end
+  return slot, F.r16(S.sSpritePaletteTags + slot * 2), used
+end
+
+local function battleStarted()
+  if F.cb2() ~= (S.BattleMainCB2 & ~1) then return false end
+  for _, action in ipairs(S.ActionInputFunctions) do
+    if F.r32(S.gBattlerControllerFuncs) & ~1 == action & ~1 then return true end
+  end
+end
+-- Beside the companion of a place: below, or on the left where water is below.
+local function visit(p)
+  local ok = p[6] and warp(p, p[4] - 1, p[5]) or not p[6] and warp(p, p[4], p[5] + 1)
+  if ok then F.face(p[6] or "Up") end
+  return ok
+end
+-- Answers with `key` (A = yes, B = no) until the field is back. Returns what it saw.
+local function play(tag, key, lose)
+  local seen = { battle = false }
+  F.press("A", 2)
+  F.idle(8)
+  for i = 1, 4000 do
+    if i % 40 == 0 and F.reportCrash(tag) then seen.crash = true; break end
+    if hasControl() then break end
+    if not F.ow() then
+      -- A win is written in; a loss is played: Splash at 1 HP.
+      if not seen.battle and battleStarted() then
+        if not lose then F.w8(S.gBattleOutcome, 1) end
+        seen.battle = true; F.shot(tag .. "_battle")
+      end
+    end
+    F.press(key or "A", 2); F.idle(6)
+  end
+  seen.back = hasControl()
+  F.idle(10)
+  return seen
+end
+local function reset(gender)
+  free()
+  F.w8(F.sb2() + 8, gender)
+  for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY }) do setVar(v, 0) end
+  for id = 0x31, 0x36 do setFlag(id, false) end
+  for _, id in ipairs({ HOENN_CHAMPION, KANTO_CHAMPION }) do setFlag(id) end
+  setFlag(JOHTO_CHAMPION, false)
+  setDay(50)
+  if quantity(ITEM_TWIN_BRACELET) > 0 then
+    runScript({ 0x45, ITEM_TWIN_BRACELET & 0xFF, ITEM_TWIN_BRACELET >> 8, 1, 0, 0x02 }); F.idle(10) -- removeitem
+  end
+end
+
+local SCENARIOS = {}
+local function scenario(tag, fn) SCENARIOS[#SCENARIOS + 1] = { tag = tag, fn = fn } end
+
+scenario("gate", function(tag, gender)
+  setFlag(HOENN_CHAMPION, false)
+  local p = PLACES[1]
+  visit(p)
+  F.check(tag .. ": nobody before the League", not objectAt(p[4], p[5]))
+  F.check(tag .. ": no meeting is booked", var(VAR_NEXT_DAY) == 0)
+  setFlag(HOENN_CHAMPION)
+  warp(LITTLEROOT, 10, 13)
+  F.check(tag .. ": the first meeting is booked two days after the League", var(VAR_NEXT_DAY) == today() + 2, var(VAR_NEXT_DAY))
+  visit(p)
+  F.check(tag .. ": nobody until then", not objectAt(p[4], p[5]))
+end)
+
+scenario("places", function(tag, gender)
+  setFlag(MET_KANTO); setFlag(MET_JOHTO)
+  for i, p in ipairs(PLACES) do
+    local t = tag .. "_" .. p[1]
+    setVar(VAR_NEXT_DAY, 30 + i)
+    if F.check(t .. ": arrive", visit(p), where()) then
+      local o = objectAt(p[4], p[5])
+      local who = o and ((isCompanion(o, 1) and 1) or (isCompanion(o, 2) and 2) or (isCompanion(o, 3) and 3))
+      F.shot(t)
+      if F.check(t .. ": a companion is there", who, o and F.r16(o + S.ObjectEvent.graphicsId)) then
+        local slot, ptag, used = paletteUse(o)
+        F.check(t .. ": its own palette", ptag == F.r16(F.r32(S.gObjectEventGraphicsInfoPointers + GFX[player()][who] * 4) + 2), string.format("slot %d tag %04X, %d of 16 in use", slot, ptag, used))
+        F.L(string.format("  %s: palettes in use %d/16", t, used))
+        F.check(t .. ": the talk ends", play(t, "B").back, where())
+        local s, days = state(), var(VAR_NEXT_DAY) - today()
+        F.check(t .. ": the meeting is recorded", s.companion == who and s.place == i, string.format("%d at %d", s.companion, s.place))
+        F.check(t .. ": the next one is 2 to 7 days away", days >= 2 and days <= 7, days)
+        local talks, st, nextDay = var(VAR_TALKS), var(VAR_STATE), var(VAR_NEXT_DAY)
+        F.check(t .. ": the second talk ends", play(t, "B").back, where())
+        F.check(t .. ": the second talk changes nothing", talks == var(VAR_TALKS) and st == var(VAR_STATE) and nextDay == var(VAR_NEXT_DAY))
+        visit(p)
+        F.check(t .. ": gone after leaving", not objectAt(p[4], p[5]))
+      end
+    end
+  end
+end)
+
+scenario("actions", function(tag, gender)
+  local seen, days, lost = {}, {}, false
+  if F.r8(S.gPartiesCount) == 0 then createMon(150, 60) end
+  setVar(VAR_STARTER_MON, gender) -- Treecko or Torchic
+  for i = 1, 40 do
+    local p = PLACES[1 + i % 2]
+    setVar(VAR_NEXT_DAY, i); setVar(VAR_TALKS, 0)
+    visit(p)
+    F.w16(S.gParties + 0x56, 1)
+    local x, y = F.pos()
+    local gifts = {}
+    for _, id in ipairs(GIFTS) do gifts[id] = quantity(id) end
+    local r = play(tag .. "_" .. i, "A", seen.won)
+    local got = 0
+    for _, id in ipairs(GIFTS) do got = got + quantity(id) - gifts[id] end
+    local what = r.battle and (seen.won and "lost" or "won") or got > 0 and "gift" or "chat"
+    if not seen[what] then
+      local hp, max = F.r16(S.gParties + 0x56), F.r16(S.gParties + 0x58)
+      local nx, ny = F.pos()
+      F.check(tag .. ": " .. what .. " ends in place", r.back and nx == x and ny == y and F.grp() == p[2] and F.mapn() == p[3], where())
+      if what == "lost" then F.check(tag .. ": the party is healed after losing", F.outcome() == 2 and hp == max, string.format("outcome %d, %d/%d", F.outcome(), hp, max)) end
+    end
+    seen[what] = true
+    days[var(VAR_NEXT_DAY) - today()] = true
+    if seen.gift and seen.won and seen.lost and seen.chat and i >= 12 then break end
+  end
+  F.check(tag .. ": chat, gift and battle all happen", seen.chat and seen.gift and seen.won and seen.lost)
+  local n = 0; for d in pairs(days) do n = n + 1; F.check(tag .. ": booked within 2 to 7 days", d >= 2 and d <= 7, d) end
+  F.check(tag .. ": the wait changes", n >= 3, n)
+
+  -- A gift that did not fit: whoever has it stays there until it is taken.
+  local p = PLACES[2]
+  setVar(VAR_NEXT_DAY, today() + 5)
+  setVar(VAR_STATE, (var(VAR_STATE) & ~(0xF0 | 0xC)) | (2 << 4) | (1 << 2))
+  setFlag(GIFT_WAITING)
+  visit(p)
+  F.check(tag .. ": the waiting gift keeps its companion", isCompanion(objectAt(p[4], p[5]), 1))
+  F.face("Up")
+  F.check(tag .. ": the gift is taken", play(tag .. "_waiting").back and not flag(GIFT_WAITING))
+  visit(p)
+  F.check(tag .. ": then they leave", not objectAt(p[4], p[5]))
+end)
+
+scenario("pallet", function(tag, gender)
+  local balls = quantity(ITEM_LUXURY_BALL)
+  warp(PALLET, 12, 12)
+  F.check(tag .. ": both wait elsewhere on the map", isCompanion(objectAt(11, 10), 2) and isCompanion(objectAt(12, 10), 1))
+  F.idle(60); free() -- the first visit opens with its narration
+  F.check(tag .. ": no scene away from the arrival tile", hasControl() and not flag(MET_KANTO), string.format("control %s, lock %d, script %d, met %s", tostring(hasControl()), F.r8(S.sLockFieldControls), F.r8(S.sGlobalScriptContextStatus), tostring(flag(MET_KANTO))))
+  warp(PALLET, 12, 8, true)
+  for _ = 1, 60 do if flag(MET_KANTO) then break end F.press("A", 2); F.idle(10) end
+  F.idle(60); F.shot(tag)
+  local o = objectAt(12, 9)
+  if o then local slot, ptag, used = paletteUse(o); F.L(string.format("  %s: palettes in use %d/16", tag, used)) end
+  F.check(tag .. ": the scene ends", play(tag).back, where())
+  F.check(tag .. ": one Luxury Ball", quantity(ITEM_LUXURY_BALL) == balls + 1)
+  F.check(tag .. ": both leave", flag(KANTO_DONE) and not objectAt(12, 9) and not objectAt(11, 9))
+  F.shot(tag .. "_after")
+  warp(PALLET, 12, 8)
+  F.check(tag .. ": they do not come back", hasControl() and not objectAt(12, 10) and not objectAt(11, 10))
+end)
+
+scenario("newbark", function(tag, gender)
+  setFlag(KANTO_CHAMPION, false)
+  warp(NEW_BARK, 10, 11, true)
+  F.idle(60); free() -- the first visit opens with its narration
+  F.check(tag .. ": nobody before the Kanto League", not objectAt(10, 13) and hasControl())
+  setFlag(KANTO_CHAMPION)
+  local bells, rings = quantity(ITEM_SOOTHE_BELL), quantity(ITEM_TWIN_BRACELET)
+  warp(NEW_BARK, 10, 11, true)
+  for _ = 1, 60 do if flag(MET_JOHTO) then break end F.press("A", 2); F.idle(10) end
+  F.idle(60); F.shot(tag)
+  F.check(tag .. ": the scene ends", play(tag).back, where())
+  F.check(tag .. ": the Soothe Bell and the bracelet", quantity(ITEM_SOOTHE_BELL) == bells + 1 and quantity(ITEM_TWIN_BRACELET) == rings + 1)
+  F.check(tag .. ": they leave", flag(JOHTO_DONE) and not objectAt(10, 12))
+  warp(NEW_BARK, 10, 11)
+  F.check(tag .. ": they do not come back", hasControl() and not objectAt(10, 13))
+end)
+
+scenario("nobody", function(tag, gender)
+  for _, id in ipairs({ MET_KANTO, MET_JOHTO, KANTO_DONE, JOHTO_DONE, JOHTO_CHAMPION }) do setFlag(id) end
+  setVar(VAR_NEXT_DAY, 1)
+  warp(LITTLEROOT, 10, 13)
+  F.check(tag .. ": no sunset in Littleroot", not objectAt(10, 11))
+  for d = 1, 4 do
+    setDay(60 + d)
+    warp(ISLAND, 47, 64)
+    F.check(tag .. ": no visit on the island", not objectAt(47, 63) and not objectAt(55, 47) and not objectAt(46, 35))
+  end
+end)
+
+local SPOTS = { { 47, 63 }, { 55, 47 }, { 46, 35 } }
+scenario("bracelet", function(tag, gender)
+  for _, id in ipairs({ MET_KANTO, MET_JOHTO, KANTO_DONE, JOHTO_DONE }) do setFlag(id) end
+  for who = 1, 3 do
+    local t = tag .. who
+    for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY }) do setVar(v, 0) end
+    setFlag(JOHTO_CHAMPION, false); setFlag(GIFT_WAITING, false)
+    if quantity(ITEM_TWIN_BRACELET) == 0 then
+      runScript({ 0x44, ITEM_TWIN_BRACELET & 0xFF, ITEM_TWIN_BRACELET >> 8, 1, 0, 0x02 }); F.idle(10)
+    end
+    -- Look for a day when this companion is the one.
+    local p, n, o = nil, 0, nil
+    repeat
+      n = n + 1; p = PLACES[1 + n % 2]
+      setVar(VAR_NEXT_DAY, n)
+      visit(p)
+      o = objectAt(p[4], p[5])
+    until isCompanion(o, who) or n > 30
+    if F.check(t .. ": meets them", n <= 30) then
+      F.face("Up")
+      play(t .. "_no", "B")
+      F.check(t .. ": saying no keeps the bracelet", state().partner == 0 and quantity(ITEM_TWIN_BRACELET) == 1)
+      setVar(VAR_NEXT_DAY, n); setVar(VAR_STATE, 0)
+      visit(p)
+      F.check(t .. ": the bracelet talk ends", play(t .. "_yes").back, where())
+      F.check(t .. ": the bracelet is theirs", state().partner == who and quantity(ITEM_TWIN_BRACELET) == 0)
+      setFlag(JOHTO_CHAMPION)
+      warp(LITTLEROOT, 10, 13)
+      F.check(t .. ": no sunset before three talks", not objectAt(10, 11))
+      local partnerDays = 0
+      for k = 1, 12 do
+        setFlag(JOHTO_CHAMPION, false)
+        p = PLACES[1 + k % 2]
+        setVar(VAR_NEXT_DAY, 30 + k)
+        visit(p)
+        if isCompanion(objectAt(p[4], p[5]), who) then partnerDays = partnerDays + 1 end
+        play(t .. "_talk" .. k, "B")
+      end
+      F.L(string.format("  %s: %d of 12 meetings were with them", t, partnerDays))
+      F.check(t .. ": most meetings are with them", partnerDays >= 5 and partnerDays <= 11, partnerDays)
+      F.check(t .. ": the five special talks were used up in order", state().special == math.min(5, partnerDays), state().special)
+      setFlag(JOHTO_CHAMPION)
+      local spot = who == 2 and ISLAND or LITTLEROOT
+      warp(who == 2 and LITTLEROOT or ISLAND, who == 2 and 10 or 47, who == 2 and 13 or 64)
+      F.check(t .. ": also waits at the other place", isCompanion(objectAt(who == 2 and 10 or 47, who == 2 and 11 or 63), who))
+      warp(spot, spot[4], spot[5] + 1); F.face("Up")
+      F.check(t .. ": waits for the sunset", isCompanion(objectAt(spot[4], spot[5]), who))
+      play(t .. "_later", "B")
+      F.check(t .. ": the sunset can wait", state().together == 0 and isCompanion(objectAt(spot[4], spot[5]), who))
+      F.press("A", 2)
+      local shots = 0
+      for i = 1, 3000 do
+        if hasControl() then break end
+        F.press("A", 2); F.idle(6)
+        if F.r8(S.sSunset) == 1 and (shots == 0 or i % 16 == 0) and shots < 6 then shots = shots + 1; F.shot(t .. "_sunset" .. shots) end
+      end
+      F.check(t .. ": the sunset ends and they are a couple", hasControl() and state().together == 1 and F.r8(S.sSunset) == 0, where())
+      F.idle(200)
+      F.shot(t .. "_after")
+      F.check(t .. ": they go home", not objectAt(spot[4], spot[5]))
+      warp(LITTLEROOT, 10, 13)
+      F.check(t .. ": the sunset happens once", not objectAt(10, 11))
+      local visits, places = 0, {}
+      for d = 1, 15 do
+        setDay(80 + d); setVar(VAR_NEXT_DAY, 200)
+        warp(ISLAND, 47, 65)
+        for s, q in ipairs(SPOTS) do
+          warp(ISLAND, q[1], q[2] + 1)
+          if isCompanion(objectAt(q[1], q[2]), who) then
+            visits = visits + 1
+            if not places[s] then
+              places[s] = true
+              F.shot(t .. "_island" .. s)
+              F.face("Up")
+              F.check(t .. ": a talk on the island ends", play(t .. "_isla", "B").back and var(VAR_ISLAND_DAY) == today(), where())
+              F.check(t .. ": the island does not book the meetings", var(VAR_NEXT_DAY) == 200)
+            end
+          end
+        end
+      end
+      F.L(string.format("  %s: on the island %d of 15 days", t, visits))
+      F.check(t .. ": on the island on most days, not all", visits >= 7 and visits <= 14, visits)
+      F.check(t .. ": in the three spots", places[1] and places[2] and places[3])
+    end
+  end
+end)
+
+scenario("oldsave", function(tag, gender)
+  local p = PLACES[2]
+  setVar(VAR_NEXT_DAY, 1)
+  visit(p)
+  local last = 5 -- VerdanturfTown's companion is its fifth object
+  local template = F.sb1() + TEMPLATES + (last - 1) * TEMPLATE_SIZE
+  F.check(tag .. ": the template is the companion's", F.r8(template) == last, F.r8(template))
+  -- What an older save has there: an empty template and no object.
+  for i = 0, TEMPLATE_SIZE - 1 do F.w8(template + i, 0) end
+  setFlag(0x2F); setVar(VAR_NEXT_DAY, 1)
+  local o = objectAt(p[4], p[5]); if o then F.w8(o, F.r8(o) & ~1) end
+  F.check(tag .. ": saved", save())
+  client.reboot_core()
+  F.idle(60)
+  F.check(tag .. ": continued", F.boot(nil, true) and F.mapn() == p[3], where())
+  F.check(tag .. ": the template is back", F.r8(F.sb1() + TEMPLATES + (last - 1) * TEMPLATE_SIZE) == last)
+  F.shot(tag)
+  F.check(tag .. ": and its companion is not hidden", not flag(0x2F))
+  visit(p)
+  F.check(tag .. ": coming back finds them", isCompanion(objectAt(p[4], p[5]), 1))
+end)
+
+F.run(function()
+  if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
+  for gender = 0, 1 do
+    if not GENDER or GENDER == gender then
+      for _, s in ipairs(SCENARIOS) do
+        local tag = s.tag .. (gender == 0 and "_m" or "_f")
+        if ONLY == "" or tag:find(ONLY, 1, true) then
+          F.L("-- " .. tag)
+          reset(gender)
+          s.fn(tag, gender)
+        end
+      end
+    end
+  end
+  F.finish()
+end)

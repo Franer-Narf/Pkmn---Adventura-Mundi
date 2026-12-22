@@ -234,6 +234,8 @@ SHARED_STATE_OK = {
     "FLAG_JOHTO_CHAMPION": "read by the hub and the other regions on purpose",
     "VAR_WORLD_CHAMPIONSHIP_PRIZES": "the Battle Frontier desk is one building for every region; the prizes owed are one per save",
     "VAR_OBJ_GFX_ID_0": "dynamic object sprite, written before each spawn",
+    "FLAG_HIDE_COMPANION": "the companions travel; Companions_OnMapLoad rebuilds it on every map load",
+    "FLAG_COMPANION_GIFT_WAITING": "one waiting gift per save; Companions_OnMapLoad keeps its place",
     "VAR_SAFARI_ZONE_STATE": "safari session state, reset with the session",
     "FLAG_GOOD_LUCK_SAFARI_ZONE": "per-session attendant line, cleared at each safari entrance",
     "VAR_FERRY_DEPARTURE": "set by the harbor you board at, read on that voyage",
