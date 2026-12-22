@@ -379,4 +379,6 @@ static const u32 sClearedObstacleKeys[CLEARED_OBSTACLE_COUNT] =
     0x63010B, // group 99, map 1, localId 11
     0x63010C, // group 99, map 1, localId 12
     0x630111, // group 99, map 1, localId 17
+    // PrivateIsland_Exterior
+    0x650004, // group 101, map 0, localId 4
 };

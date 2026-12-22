@@ -1,3 +1,7 @@
+## Isla Privada — Montaña, buceo y cavernas
+
+Se puede bucear en el lago de la cascada, salir a una orilla interior y cruzar unas cavernas hasta la cima, donde está ahora Jirachi. Un salto de terreno lleva de las cavernas a la pradera, cerrada por un árbol que se corta. Los bordes de la montaña están rehechos para que se distinga cada altura. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)
+
 ## Isla Privada — Baño
 
 La planta alta gana un baño junto al dormitorio, con bañera, lavabo doble e inodoro, y pasa de 17×11 a 22×11. [Informe](ISLA_PRIVADA.md#baño)

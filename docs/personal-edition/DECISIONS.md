@@ -1,3 +1,7 @@
+## Isla Privada — Montaña, ruta y parcela
+
+Franer aprueba aplicar «Las dos», la montaña corregida y la parcela, tal como están dibujadas. Decisión técnica: si nadie del equipo puede usar Corte, el árbol se abre desde el lado de la cueva, porque el salto de las cavernas no tiene vuelta y la partida quedaría atrapada. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)
+
 ## Isla Privada — Baño
 
 Franer pide «un baño en la planta matrimonial». Se añade a la izquierda del dormitorio para no quitarle sitio, así que la planta alta es más ancha que la baja. [Informe](ISLA_PRIVADA.md#baño)

@@ -1,10 +1,20 @@
 PrivateIsland_Exterior_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, PrivateIsland_Exterior_OnLoad
+	map_script MAP_SCRIPT_ON_DIVE_WARP, PrivateIsland_Exterior_OnDive
 	.byte 0
 
 PrivateIsland_Exterior_OnLoad:
 	callnative PrivateIsland_ScrDrawChalet
-	callnative PrivateIsland_ScrInitJirachi
+	callnative PrivateIsland_ScrInitObjects
+	end
+
+@ The waterfall lake is south of the inner shore.
+PrivateIsland_Exterior_OnDive:
+	getplayerxy VAR_0x8004, VAR_0x8005
+	setdivewarp MAP_PRIVATE_ISLAND_UNDERWATER, 6, 12
+	goto_if_gt VAR_0x8005, 27, PrivateIsland_Exterior_OnDive_End
+	setdivewarp MAP_PRIVATE_ISLAND_UNDERWATER, 17, 3
+PrivateIsland_Exterior_OnDive_End:
 	end
 
 PrivateIsland_Exterior_EventScript_Jirachi::
@@ -28,6 +38,23 @@ PrivateIsland_Exterior_EventScript_HideJirachi:
 	removeobject LOCALID_PRIVATE_ISLAND_JIRACHI
 	releaseall
 	end
+
+@ The ledge in the caverns has no way back up. Without a Pokémon that can use Cut, the cave side
+@ of the tree still opens, so that nobody is trapped.
+PrivateIsland_Exterior_EventScript_CutTree::
+	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ge VAR_0x8005, 25, EventScript_CutTree
+	checkfieldmove FIELD_MOVE_CUT, TRUE
+	goto_if_ne VAR_RESULT, PARTY_SIZE, EventScript_CutTree
+	msgbox PrivateIsland_Exterior_Text_PushTree, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, FALSE @ no follower takes part
+	goto EventScript_CutTreeDown
+
+PrivateIsland_Exterior_Text_PushTree:
+	.string "The trunk is hollow on this side.\n"
+	.string "It gives way with a push!$"
 
 PrivateIsland_Exterior_EventScript_Sailor::
 	lock

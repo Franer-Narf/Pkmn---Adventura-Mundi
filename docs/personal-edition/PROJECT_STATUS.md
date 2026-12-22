@@ -1,3 +1,7 @@
+## Isla Privada — Montaña, buceo y cavernas
+
+La ruta de la isla y la montaña corregida están en el juego. Queda la parcela ampliada, ya aprobada. [Informe](ISLA_PRIVADA.md#montaña-buceo-y-cavernas)
+
 ## Isla Privada — Baño
 
 La casa ampliada ya incluye el baño. Siguen pendientes la ruta de la isla, la parcela y la montaña. [Informe](ISLA_PRIVADA.md#baño)

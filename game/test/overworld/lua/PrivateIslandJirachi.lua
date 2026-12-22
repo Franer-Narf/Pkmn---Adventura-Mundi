@@ -37,7 +37,7 @@ local function visible()
   for i = 0, 15 do
     local obj = S.gObjectEvents + i * S.ObjectEvent.stride
     if F.r8(obj) & 1 ~= 0 and F.r8(obj + S.ObjectEvent.localId) == LOCALID
-      and F.r16(obj + S.ObjectEvent.x) == 63 + 7 and F.r16(obj + S.ObjectEvent.y) == 33 + 7 then
+      and F.r16(obj + S.ObjectEvent.x) == 49 + 7 and F.r16(obj + S.ObjectEvent.y) == 9 + 7 then
       return true
     end
   end
@@ -58,7 +58,7 @@ local function armed()
 end
 
 local function approach()
-  return B.warp(ISLAND, EXTERIOR, 63, 34)
+  return B.warp(ISLAND, EXTERIOR, 49, 10)
 end
 
 local function startBattle()

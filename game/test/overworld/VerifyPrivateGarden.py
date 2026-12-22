@@ -8,7 +8,7 @@ from PIL import Image
 from RenderPrivateIsland import tiles
 from ValidateBorderTerrain import World, behaviour_values
 from VerifyPrivateIsland import (
-    FLOORS, GARDEN, GARDEN_LAYOUT, GARDEN_MAP, PHASE6, ROOT, neighbors, reachable, snapshot,
+    FLOORS, GARDEN, GARDEN_LAYOUT, GARDEN_MAP, HOUSE, LAYOUT, PHASE6, ROOT, neighbors, reachable, snapshot,
 )
 
 
@@ -150,9 +150,12 @@ def check_graphics(world):
         if file.name == "15.pal":  # bank 6 at night, checked by VerifyPrivateIsland
             continue
         assert file.read_text().splitlines() == previous(file.relative_to(path)).decode().splitlines()
+    route = 512 + len(snapshot(HOUSE, path.relative_to(ROOT) / "metatiles.bin")) // 16
     for layout in world.layouts.values():
         if layout["secondary_tileset"] == "gTileset_Rustboro" and layout["id"] != GARDEN_LAYOUT:
-            assert all((cell & 1023) < first for cell in world.blocks(layout)[2])
+            # The island also uses the metatiles of its route.
+            assert all((cell & 1023) < first or (cell & 1023) >= route and layout["id"] == LAYOUT
+                       for cell in world.blocks(layout)[2]), layout["id"]
     print(f"PASS: {end-first} append-only Rustboro metatiles, {len(changed)} unused tile slots, no daytime palette changes")
 
 

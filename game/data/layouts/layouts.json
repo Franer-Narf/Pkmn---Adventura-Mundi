@@ -13624,6 +13624,32 @@
       "border_filepath": "data/layouts/PrivateIsland_Garden/border.bin",
       "blockdata_filepath": "data/layouts/PrivateIsland_Garden/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_UNDERWATER",
+      "name": "PrivateIsland_Underwater_Layout",
+      "width": 24,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Underwater",
+      "border_filepath": "data/layouts/PrivateIsland_Underwater/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Underwater/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_CAVERNS",
+      "name": "PrivateIsland_Caverns_Layout",
+      "width": 28,
+      "height": 20,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/PrivateIsland_Caverns/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Caverns/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

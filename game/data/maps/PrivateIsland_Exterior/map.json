@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_PRIVATE_ISLAND_JIRACHI",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(JIRACHI)",
-      "x": 63,
-      "y": 33,
+      "x": 49,
+      "y": 9,
       "elevation": 4,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -56,6 +56,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PrivateIsland_Exterior_EventScript_Jirachi",
       "flag": "FLAG_HIDE_PRIVATE_ISLAND_JIRACHI"
+    },
+    {
+      "local_id": "LOCALID_PRIVATE_ISLAND_CUT_TREE",
+      "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
+      "x": 41,
+      "y": 25,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PrivateIsland_Exterior_EventScript_CutTree",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
@@ -65,6 +79,27 @@
       "elevation": 4,
       "dest_map": "MAP_PRIVATE_ISLAND_CHALET1F",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 31,
+      "y": 21,
+      "elevation": 3,
+      "dest_map": "MAP_PRIVATE_ISLAND_CAVERNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 41,
+      "y": 22,
+      "elevation": 4,
+      "dest_map": "MAP_PRIVATE_ISLAND_CAVERNS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 45,
+      "y": 8,
+      "elevation": 4,
+      "dest_map": "MAP_PRIVATE_ISLAND_CAVERNS",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],
