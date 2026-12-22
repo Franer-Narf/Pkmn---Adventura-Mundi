@@ -17,6 +17,7 @@
 #include "palette.h"
 #include "pokedex.h"
 #include "pokemon_icon.h"
+#include "rtc.h"
 #include "region_map.h"
 #include "regions.h"
 #include "sound.h"
@@ -1986,6 +1987,17 @@ void BlitMenuInfoIcon(u8 windowId, u8 iconId, u16 x, u16 y)
     BlitBitmapRectToWindow(windowId, &gMenuInfoElements_Gfx[sMenuInfoIcons[iconId].offset * 32], 0, 0, 128, 128, x, y, sMenuInfoIcons[iconId].width, sMenuInfoIcons[iconId].height);
 }
 
+static const u8 *const sWeekdayNames[WEEKDAY_COUNT] =
+{
+    [WEEKDAY_SUN] = COMPOUND_STRING("Sunday"),
+    [WEEKDAY_MON] = COMPOUND_STRING("Monday"),
+    [WEEKDAY_TUE] = COMPOUND_STRING("Tuesday"),
+    [WEEKDAY_WED] = COMPOUND_STRING("Wednesday"),
+    [WEEKDAY_THU] = COMPOUND_STRING("Thursday"),
+    [WEEKDAY_FRI] = COMPOUND_STRING("Friday"),
+    [WEEKDAY_SAT] = COMPOUND_STRING("Saturday"),
+};
+
 void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
 {
     s32 curFlag;
@@ -2028,6 +2040,9 @@ void BufferSaveMenuText(u8 textId, u8 *dest, u8 color)
         }
         *string = flagCount + CHAR_0;
         *endOfString = EOS;
+        break;
+    case SAVE_MENU_WEEKDAY:
+        StringCopy(string, sWeekdayNames[GetDayOfWeek()]);
         break;
     }
 }

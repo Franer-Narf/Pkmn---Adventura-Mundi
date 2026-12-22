@@ -4124,6 +4124,7 @@ src/strings.c::gText_OakThisIsListOfPokemon	This is a list of your POKéMON,\n{P
 src/strings.c::gText_PokevialHasDoses	The {STR_VAR_1} has {STR_VAR_2} heals left.\nUse the {STR_VAR_1}?	{STR_VAR_1}: quedan {STR_VAR_2} curas.\n¿Quieres usarlo?
 src/strings.c::gText_PokevialIsEmpty	The {STR_VAR_1} is empty!\nRefill it by healing at a {STR_VAR_2}.{PAUSE_UNTIL_PRESS}	{STR_VAR_1}: ¡está vacío!\nRecárgalo en un {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_YourPkmnWereRestored	Your POKéMON were restored\nto full health.{PAUSE_UNTIL_PRESS}	Tus Pokémon han recuperado\ntoda la salud.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_SavingDay	DAY	Día
 src/swsh_item_menu.c::sPocketNamesStringsTable[POCKET_ITEMS]	Items	Objetos
 src/swsh_item_menu.c::sPocketNamesStringsTable[POCKET_POKE_BALLS]	Poké Balls	Poké Balls
 src/swsh_item_menu.c::sPocketNamesStringsTable[POCKET_TM_HM]	TMs & HMs	MT Y MO
@@ -4333,3 +4334,10 @@ src/use_pokeblock.c::sText_WasEnhanced	was enhanced!	ha mejorado.
 src/use_pokeblock.c::sText_NothingChanged	Nothing changed!	¡No ha cambiado nada!
 src/use_pokeblock.c::sText_WontEatAnymore	It won't eat anymore…	Ya no quiere comer más…
 src/use_pokeblock.c::sText_NatureSlash	NATURE/	NATUR./
+src/menu.c::sWeekdayNames[WEEKDAY_SUN]	Sunday	Domingo
+src/menu.c::sWeekdayNames[WEEKDAY_MON]	Monday	Lunes
+src/menu.c::sWeekdayNames[WEEKDAY_TUE]	Tuesday	Martes
+src/menu.c::sWeekdayNames[WEEKDAY_WED]	Wednesday	Miércoles
+src/menu.c::sWeekdayNames[WEEKDAY_THU]	Thursday	Jueves
+src/menu.c::sWeekdayNames[WEEKDAY_FRI]	Friday	Viernes
+src/menu.c::sWeekdayNames[WEEKDAY_SAT]	Saturday	Sábado

@@ -18,7 +18,6 @@ static u8 sPlayTimeCounterState;
 #define ADVENTURA_TIME_MARKER_WIP 0x4D41
 #define ADVENTURA_TIME_MARKER 0x4D42
 #define ADVENTURA_ROLLOVER_HOURS 378
-#define ADVENTURA_DAY_SECONDS 1800
 
 static void AdventuraTime_Init(void)
 {

@@ -14,6 +14,7 @@
 #include "new_game.h"
 #include "overworld.h"
 #include "palette.h"
+#include "play_time.h"
 #include "pokedex.h"
 #include "pokemon.h"
 #include "random.h"
@@ -94,7 +95,7 @@ enum {
 
 struct MatchCallState
 {
-    u32 minutes;
+    u64 lastCheck; // Elapsed play seconds; calls scheduled up to here are over.
     u16 trainerId;
     u8 stepCounter;
     bool8 triggeredFromScript;
@@ -132,7 +133,6 @@ struct BattleFrontierStreakInfo
 static EWRAM_DATA struct MatchCallState sMatchCallState = {0};
 static EWRAM_DATA struct BattleFrontierStreakInfo sBattleFrontierStreakInfo = {0};
 
-static u32 GetCurrentTotalMinutes(struct Time *);
 static u32 GetNumRegisteredTrainers(void);
 static u32 GetActiveMatchCallTrainerId(u32);
 static int GetTrainerMatchCallId(int);
@@ -1026,42 +1026,58 @@ extern const u8 gBirchDexRatingText_AreYouCurious[];
 extern const u8 gBirchDexRatingText_SoYouveSeenAndCaught[];
 extern const u8 gBirchDexRatingText_OnANationwideBasis[];
 
+// Rematch trainers phone at most twice per game day (30 minutes of play), and some days not at all.
+// Each day is split in two halves with at most one call in each. The day number and the trainer ID
+// decide which halves have one and when, so nothing has to be stored in the save file.
+#define CALLS_PER_DAY 2
+#define CALL_HALF_SECONDS (ADVENTURA_DAY_SECONDS / CALLS_PER_DAY)
+#define CALL_MARGIN_SECONDS 150 // Time left in each half to reach a map with coverage.
+
 void InitMatchCallCounters(void)
 {
-    RtcCalcLocalTime();
-    sMatchCallState.minutes = GetCurrentTotalMinutes(&gLocalTime) + 10;
+    sMatchCallState.lastCheck = AdventuraTime_GetElapsedSeconds();
     sMatchCallState.stepCounter = 0;
 }
 
-static u32 GetCurrentTotalMinutes(struct Time *time)
+static u32 GetDailyCallHash(u32 day, u32 salt)
 {
-    return time->days * 24 * 60 + time->hours * 60 + time->minutes;
+    u32 hash = day * 0x9E3779B1 + GetTrainerId(gSaveBlock2Ptr->playerTrainerId) + salt * 0x85EBCA77;
+
+    hash = (hash ^ (hash >> 15)) * 0x2C1B3C6D;
+    hash = (hash ^ (hash >> 12)) * 0x297A2D39;
+    return hash ^ (hash >> 15);
 }
 
-static bool32 UpdateMatchCallMinutesCounter(void)
+static u32 GetDailyCallCount(u32 day)
 {
-    int curMinutes;
-    RtcCalcLocalTime();
-    curMinutes = GetCurrentTotalMinutes(&gLocalTime);
-    if (sMatchCallState.minutes > curMinutes || curMinutes - sMatchCallState.minutes > 9)
+    u32 count = GetDailyCallHash(day, 0) % (CALLS_PER_DAY + 1);
+
+    if (count < CALLS_PER_DAY
+     && !GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SANITY_IS_EGG)
+     && GetMonAbility(&gParties[B_TRAINER_PLAYER][0]) == ABILITY_LIGHTNING_ROD)
+        count++;
+    return count;
+}
+
+// A call is due from its scheduled second until the end of its game day.
+static bool32 IsMatchCallDue(void)
+{
+    u32 day = AdventuraTime_GetDay();
+    u32 now = AdventuraTime_GetCycleSecond();
+    u32 count = GetDailyCallCount(day);
+    u64 dayStart = AdventuraTime_GetElapsedSeconds() - now;
+    u32 half;
+
+    for (half = 0; half < CALLS_PER_DAY; half++)
     {
-        sMatchCallState.minutes = curMinutes;
-        return TRUE;
+        u32 second = half * CALL_HALF_SECONDS + GetDailyCallHash(day, 2 + half) % (CALL_HALF_SECONDS - CALL_MARGIN_SECONDS);
+
+        if (count == 0 || (count == 1 && half != GetDailyCallHash(day, 1) % CALLS_PER_DAY))
+            continue;
+        if (second <= now && dayStart + second > sMatchCallState.lastCheck)
+            return TRUE;
     }
-
     return FALSE;
-}
-
-static bool32 CheckMatchCallChance(void)
-{
-    int callChance = 1;
-    if (!GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SANITY_IS_EGG) && GetMonAbility(&gParties[B_TRAINER_PLAYER][0]) == ABILITY_LIGHTNING_ROD)
-        callChance = 2;
-
-    if (Random() % 10 < callChance * 3)
-        return TRUE;
-    else
-        return FALSE;
 }
 
 static bool32 MapAllowsMatchCall(void)
@@ -1148,8 +1164,7 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
     From the function calls below, a call can only be triggered...
     - If the player has match call
     - Every 10th step
-    - Every 10 minutes
-    - 1/3 of the time (or 2/3 of the time, if the lead party Pokémon has Lightning Rod)
+    - If one of today's 0 to 2 scheduled calls is due (one more, never above 2, if the lead party Pokémon has Lightning Rod)
     - If in a valid outdoor map (not Safari Zone, not underwater, not Mt Chimney with Team Magma, not Sootopolis with legendaries)
     - If an eligible trainer to call the player is selected
 */
@@ -1157,11 +1172,11 @@ bool32 TryStartMatchCall(void)
 {
     if (FlagGet(FLAG_HAS_MATCH_CALL)
         && UpdateMatchCallStepCounter()
-        && UpdateMatchCallMinutesCounter()
-        && CheckMatchCallChance()
+        && IsMatchCallDue()
         && MapAllowsMatchCall()
         && SelectMatchCallTrainer())
     {
+        sMatchCallState.lastCheck = AdventuraTime_GetElapsedSeconds();
         StartMatchCall();
         return TRUE;
     }
