@@ -121,6 +121,12 @@ WILD_BATTLE_TEST("Large exp gains are supported", s32 exp) // #1455
     }
 }
 
+// EXP received at Exp Rate 1x.
+static u32 AwardedExp(u32 exp)
+{
+    return max(1, exp * B_BASE_EXP_PERCENT / 100);
+}
+
 WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied species in Gen 3 and 4")
 {
     u32 speciesExp = 0;
@@ -149,8 +155,8 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     } SCENE {
         EXPERIENCE_BAR(player, captureGainedExp: &gainedExp);
     } THEN {
-        EXPECT_EQ(gainedExp, gSpeciesInfo[speciesExp].expYield);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), 1 + gSpeciesInfo[speciesExp].expYield);
+        EXPECT_EQ(gainedExp, AwardedExp(gSpeciesInfo[speciesExp].expYield));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), 1 + AwardedExp(gSpeciesInfo[speciesExp].expYield));
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_EV), gSpeciesInfo[speciesExp].evYield_HP);
     }
 }
@@ -184,9 +190,9 @@ WILD_BATTLE_TEST("Party EXP awards one full share and five three-quarter shares 
         TURN { MOVE(player, MOVE_SCRATCH); }
     } THEN {
         const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(25) + baseExp);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(25) + AwardedExp(baseExp));
         for (u32 slot = 1; slot < partySize; slot++)
-            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_EXP), WobbuffetExpAtLevel(25) + baseExp * 3 / 4);
+            EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_EXP), WobbuffetExpAtLevel(25) + AwardedExp(baseExp * 3 / 4));
         for (u32 slot = partySize; slot < PARTY_SIZE; slot++)
             EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_EXP), 0);
         FlagClear(FLAG_QOL_SHARED_EXP);
@@ -209,9 +215,9 @@ AI_SINGLE_BATTLE_TEST("Party EXP keeps both participants after a trainer battle 
     } THEN {
         const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
         const u32 startExp = WobbuffetExpAtLevel(20);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + baseExp);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + baseExp * 3 / 4);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + AwardedExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + AwardedExp(baseExp * 3 / 4));
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), startExp);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][4], MON_DATA_EXP), WobbuffetExpAtLevel(MAX_LEVEL));
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_HP_EV), gSpeciesInfo[SPECIES_CATERPIE].evYield_HP);
@@ -244,10 +250,10 @@ WILD_BATTLE_TEST("Party EXP applies each Exp Rate after rounding the base share 
         const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield / 7;
         const u32 sharedExp = baseExp * 3 / 4;
         const u32 startExp = WobbuffetExpAtLevel(20);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp * numerator / 2);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + sharedExp * numerator / 2);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + (sharedExp * 3 / 2) * numerator / 2);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), startExp + (sharedExp * 3 / 2) * numerator / 2);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedExp(baseExp * numerator / 2));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + AwardedExp(sharedExp * numerator / 2));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + AwardedExp((sharedExp * 3 / 2) * numerator / 2));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][3], MON_DATA_EXP), startExp + AwardedExp((sharedExp * 3 / 2) * numerator / 2));
         gSaveBlock2Ptr->optionsExpMultiplier = OPTIONS_EXP_MULT_1X;
     }
 }
@@ -303,8 +309,8 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches a move only on the fi
     u32 startLevel = 0;
     u32 foeLevel = 0;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 13; } // 13→15
-    PARAMETRIZE { startLevel = 12; foeLevel = 15; } // 12→15
+    PARAMETRIZE { startLevel = 13; foeLevel = 22; } // 13→15
+    PARAMETRIZE { startLevel = 12; foeLevel = 26; } // 12→15
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -333,9 +339,9 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches both moves learned at
     u32 expectedLevel = 0;
     enum Item item = ITEM_NONE;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 9;  expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
-    PARAMETRIZE { startLevel = 12; foeLevel = 10; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
-    PARAMETRIZE { startLevel = 14; foeLevel = 10; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
+    PARAMETRIZE { startLevel = 13; foeLevel = 16; expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
+    PARAMETRIZE { startLevel = 12; foeLevel = 18; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
+    PARAMETRIZE { startLevel = 14; foeLevel = 18; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -375,9 +381,9 @@ AI_DOUBLE_BATTLE_TEST("Party EXP gives both active Pokemon full experience in a 
     } THEN {
         const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 9 / 7;
         const u32 startExp = WobbuffetExpAtLevel(20);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + baseExp);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + baseExp * 3 / 4);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + AwardedExp(baseExp));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_EXP), startExp + AwardedExp(baseExp * 3 / 4));
     }
 }
 
@@ -399,8 +405,8 @@ AI_TWO_VS_ONE_BATTLE_TEST("Partner Pokemon do not gain experience")
 AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle against two opponents")
 {
     u32 expectedXp = 1; // level 1 xp
-    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7; // level (100) * scaling multipler (1 / 7)
-    expectedXp += gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7;
+    expectedXp += AwardedExp(gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7); // level (100) * scaling multipler (1 / 7)
+    expectedXp += AwardedExp(gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7);
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);

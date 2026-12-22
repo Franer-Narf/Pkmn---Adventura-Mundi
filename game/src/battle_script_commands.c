@@ -11180,8 +11180,6 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
     {
     case OPTIONS_EXP_MULT_0_5X:
         *expAmount /= 2;
-        if (*expAmount == 0)
-            *expAmount = 1;
         break;
     case OPTIONS_EXP_MULT_1_5X:
         *expAmount = (*expAmount * 150) / 100;
@@ -11190,6 +11188,7 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         *expAmount *= 2;
         break;
     }
+    *expAmount = max(1, (*expAmount * B_BASE_EXP_PERCENT) / 100);
 
     if (GetConfig(B_SCALED_EXP) >= GEN_5 && GetConfig(B_SCALED_EXP) != GEN_6)
     {

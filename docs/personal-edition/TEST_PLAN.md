@@ -1,6 +1,11 @@
+## Experiencia al 35 % y textos españoles corregidos
+
+Los recorridos de mGBA se pueden pasar sobre la ROM española con `PW_TEXT_MAP`. `PrivateGardenCrops.lua`, `PrivateChaletServices.lua` y `PrivateChaletStats.lua` se adaptan a la casa y la parcela nuevas y pasan a ser obligatorios. La lista queda en 414 recorridos obligatorios y 40 manuales. [Informe](REVISION_ESPANOL.md)
+
 ## Encuentros con los ayudantes de los profesores
 
 `Companions.lua` es obligatorio. La lista queda en 411 recorridos obligatorios y 43 manuales. [Informe](AYUDANTES.md)
+
 
 ## Continuidad entre regiones
 
