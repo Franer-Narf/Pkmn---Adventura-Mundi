@@ -1,5 +1,7 @@
 ## Repaso de pantallas en español
 
+`widths.py` comprueba también que las listas de premios no pisen el rótulo de las fichas. `PlayerAppearance.lua` usa la posición nueva del armario. La ROM española pasa 393 de los 414 recorridos obligatorios, y el informe explica los otros 21.
+
 `DoubleBattleStress.lua`, `BattleYesNoFrames.lua` y `CatchSummaryStress.lua` dejan a un punto de subir a los Pokémon que deben subir, porque los combates salvajes dan ahora el 30 % de la experiencia. La lista de recorridos no cambia. [Informe](REVISION_ESPANOL.md)
 
 ## Nivel de los entrenadores

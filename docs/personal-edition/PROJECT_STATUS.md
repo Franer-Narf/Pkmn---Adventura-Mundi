@@ -4,7 +4,7 @@ La regla aprobada por Franer el 22 de diciembre de 2026 está en las dos ROM. Fa
 
 ## Experiencia por tipo de combate y textos españoles corregidos
 
-La experiencia elegida por Franer está en el juego. La revisión intensa de la ROM española está en curso: los textos están leídos y corregidos, y se repiten sobre ella los recorridos que hasta ahora solo se jugaban en inglés. [Revisión del español](REVISION_ESPANOL.md)
+La experiencia elegida por Franer está en el juego. La revisión intensa de la ROM española está terminada: los textos están leídos y corregidos, las tres regiones se completan en español y 393 de los 414 recorridos obligatorios pasan. Los otros 21 están revisados y no señalan fallos del juego. Falta la prueba en partida. [Revisión del español](REVISION_ESPANOL.md)
 
 ## Encuentros con los ayudantes de los profesores
 

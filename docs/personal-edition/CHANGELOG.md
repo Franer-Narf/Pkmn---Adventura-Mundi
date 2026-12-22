@@ -1,6 +1,6 @@
 ## Repaso de pantallas en español
 
-La ROM española escribe bien los plurales de los objetos, el cartel de habilidad ya no lleva la posesiva inglesa y 30 megapiedras tienen su nombre oficial. Se arreglan rótulos cortados o montados en el PC, el banco, el autoguardado, la mochila y la consola del chalet. [Informe](REVISION_ESPANOL.md)
+La ROM española escribe bien los plurales de los objetos, el cartel de habilidad ya no lleva la posesiva inglesa y 30 megapiedras tienen su nombre oficial. Se arreglan rótulos cortados o montados en el PC, el banco, el autoguardado, la mochila y la consola del chalet. Las cifras de los premios usan el formato español y el rótulo de las fichas ya no se emborrona en Ciudad Azulona. [Informe](REVISION_ESPANOL.md)
 
 ## Nivel de los entrenadores
 
