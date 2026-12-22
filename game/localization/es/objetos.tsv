@@ -276,201 +276,296 @@ src/data/items.h::sKeyToRoomDesc	A key that opens a\ndoor inside the\nAbandoned 
 src/data/items.h::sTeraShardDesc	These shards may\nform when a Tera\nPokémon faints.	Estos fragmentos pueden\nformarse cuando un\nPokémon Tera se desmaya.
 src/data/items.h::sGenericMulchDesc	A fertilizer that\nis unsuitable for\nlocal soil.	Fertilizante que\nno es adecuado para\nel suelo local.
 src/data/items.h::gItemsInfo[ITEM_STRANGE_BALL].name	Strange Ball	Extraña Ball
+src/data/items.h::gItemsInfo[ITEM_STRANGE_BALL].pluralName	Strange Balls	Extraña Balls
 src/data/items.h::gItemsInfo[ITEM_STRANGE_BALL].description	An unusual Ball\nwarped through\nspace and time.	Poké Ball inusual\nque viajó a través\ndel espacio-tiempo.
+src/data/items.h::gItemsInfo[ITEM_POKE_BALL].pluralName	Poké Balls	Poké Balls
 src/data/items.h::gItemsInfo[ITEM_POKE_BALL].description	A tool used for\ncatching wild\nPokémon.	Herramienta para\ncapturar Pokémon\nsalvajes.
 src/data/items.h::gItemsInfo[ITEM_GREAT_BALL].name	Great Ball	Super Ball
+src/data/items.h::gItemsInfo[ITEM_GREAT_BALL].pluralName	Great Balls	Super Balls
 src/data/items.h::gItemsInfo[ITEM_GREAT_BALL].description	A good Ball with a\nhigher catch rate\nthan a Poké Ball.	Buena para atrapar\nPokémon con mayor\níndice de captura.
+src/data/items.h::gItemsInfo[ITEM_ULTRA_BALL].pluralName	Ultra Balls	Ultra Balls
 src/data/items.h::gItemsInfo[ITEM_ULTRA_BALL].description	A better Ball with\na higher catch rate\nthan a Great Ball.	Mejor para atrapar\nPokémon con mayor\níndice de captura.
+src/data/items.h::gItemsInfo[ITEM_MASTER_BALL].pluralName	Master Balls	Master Balls
 src/data/items.h::gItemsInfo[ITEM_MASTER_BALL].description	The best Ball that\ncatches a Pokémon\nwithout fail.	La mejor para\natrapar Pokémon sin\nfallar.
 src/data/items.h::gItemsInfo[ITEM_PREMIER_BALL].name	Premier Ball	Honor Ball
+src/data/items.h::gItemsInfo[ITEM_PREMIER_BALL].pluralName	Premier Balls	Honor Balls
 src/data/items.h::gItemsInfo[ITEM_PREMIER_BALL].description	A rare Ball made\nin commemoration\nof some event.	Rara, creada en\nconmemoración de\nalgún evento.
 src/data/items.h::gItemsInfo[ITEM_HEAL_BALL].name	Heal Ball	Sana Ball
+src/data/items.h::gItemsInfo[ITEM_HEAL_BALL].pluralName	Heal Balls	Sana Balls
 src/data/items.h::gItemsInfo[ITEM_HEAL_BALL].description	A remedial Ball\nthat restores\ncaught Pokémon.	Una Poké Ball que\ncura al Pokémon\natrapado.
 src/data/items.h::gItemsInfo[ITEM_NET_BALL].name	Net Ball	Malla Ball
+src/data/items.h::gItemsInfo[ITEM_NET_BALL].pluralName	Net Balls	Malla Balls
 src/data/items.h::gItemsInfo[ITEM_NET_BALL].description	A Ball that works\nwell on Water- and\nBug-type Pokémon.	Funciona bien con\nPokémon de tipo\nAgua y Bicho.
 src/data/items.h::gItemsInfo[ITEM_NEST_BALL].name	Nest Ball	Nido Ball
+src/data/items.h::gItemsInfo[ITEM_NEST_BALL].pluralName	Nest Balls	Nido Balls
 src/data/items.h::gItemsInfo[ITEM_NEST_BALL].description	A Ball that works\nbetter on weaker\nPokémon.	Poké Ball que\nfunciona mejor con\nPokémon débiles.
 src/data/items.h::gItemsInfo[ITEM_DIVE_BALL].name	Dive Ball	Buceo Ball
+src/data/items.h::gItemsInfo[ITEM_DIVE_BALL].pluralName	Dive Balls	Buceo Balls
 src/data/items.h::gItemsInfo[ITEM_DIVE_BALL].description	A Ball that works\nbetter on Pokémon\non the ocean floor.	Funciona mejor con\nPokémon del fondo\ndel mar.
 src/data/items.h::gItemsInfo[ITEM_DUSK_BALL].name	Dusk Ball	Ocaso Ball
+src/data/items.h::gItemsInfo[ITEM_DUSK_BALL].pluralName	Dusk Balls	Ocaso Balls
 src/data/items.h::gItemsInfo[ITEM_DUSK_BALL].description	Works well if\nused in a\ndark place.	Funciona bien en\nlugares oscuros.
 src/data/items.h::gItemsInfo[ITEM_TIMER_BALL].name	Timer Ball	Turno Ball
+src/data/items.h::gItemsInfo[ITEM_TIMER_BALL].pluralName	Timer Balls	Turno Balls
 src/data/items.h::gItemsInfo[ITEM_TIMER_BALL].description	A Ball that gains\npower in battles\ntaking many turns.	Aumenta\nefectividad con el\npaso de los turnos.
 src/data/items.h::gItemsInfo[ITEM_QUICK_BALL].name	Quick Ball	Veloz Ball
+src/data/items.h::gItemsInfo[ITEM_QUICK_BALL].pluralName	Quick Balls	Veloz Balls
 src/data/items.h::gItemsInfo[ITEM_QUICK_BALL].description	Works well if\nused on the\nfirst turn.	Funciona genial si\nes el primer turno.
 src/data/items.h::gItemsInfo[ITEM_REPEAT_BALL].name	Repeat Ball	Acopio Ball
+src/data/items.h::gItemsInfo[ITEM_REPEAT_BALL].pluralName	Repeat Balls	Acopio Balls
 src/data/items.h::gItemsInfo[ITEM_REPEAT_BALL].description	A Ball that works\nbetter on Pokémon\ncaught before.	Funciona mejor si ya\nhabías capturado a ese\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_LUXURY_BALL].name	Luxury Ball	Lujo Ball
+src/data/items.h::gItemsInfo[ITEM_LUXURY_BALL].pluralName	Luxury Balls	Lujo Balls
 src/data/items.h::gItemsInfo[ITEM_LUXURY_BALL].description	A cozy Ball that\nmakes Pokémon\nmore friendly.	Es acogedora, y\nhace a los Pokémon\nmás amigables.
 src/data/items.h::gItemsInfo[ITEM_LEVEL_BALL].name	Level Ball	Nivel Ball
+src/data/items.h::gItemsInfo[ITEM_LEVEL_BALL].pluralName	Level Balls	Nivel Balls
 src/data/items.h::gItemsInfo[ITEM_LEVEL_BALL].description	A Ball that works\nwell on lower\nlevel Pokémon.	Funciona mejor con\nPokémon de nivel\nbajo.
 src/data/items.h::gItemsInfo[ITEM_LURE_BALL].name	Lure Ball	Cebo Ball
+src/data/items.h::gItemsInfo[ITEM_LURE_BALL].pluralName	Lure Balls	Cebo Balls
 src/data/items.h::gItemsInfo[ITEM_LURE_BALL].description	A Ball that works\nwell on fished\nup Pokémon.	Está diseñada\nespecialmente para\npescar.
 src/data/items.h::gItemsInfo[ITEM_MOON_BALL].name	Moon Ball	Luna Ball
+src/data/items.h::gItemsInfo[ITEM_MOON_BALL].pluralName	Moon Balls	Luna Balls
 src/data/items.h::gItemsInfo[ITEM_MOON_BALL].description	A Ball that works\nwell on Moon\nStone users.	Diseñada para\nPokémon que aman la\nPiedra Lunar.
 src/data/items.h::gItemsInfo[ITEM_FRIEND_BALL].name	Friend Ball	Amigo Ball
+src/data/items.h::gItemsInfo[ITEM_FRIEND_BALL].pluralName	Friend Balls	Amigo Balls
 src/data/items.h::gItemsInfo[ITEM_FRIEND_BALL].description	A Ball that makes\na Pokémon friendly\nwhen caught.	Hace a los Pokémon\nmás amigables al\ncapturarlos.
 src/data/items.h::gItemsInfo[ITEM_LOVE_BALL].name	Love Ball	Amor Ball
+src/data/items.h::gItemsInfo[ITEM_LOVE_BALL].pluralName	Love Balls	Amor Balls
 src/data/items.h::gItemsInfo[ITEM_LOVE_BALL].description	Works well on\nPokémon of the\nopposite gender.	Funciona mejor si el\nPokémon es de\ngénero opuesto.
 src/data/items.h::gItemsInfo[ITEM_FAST_BALL].name	Fast Ball	Rapid Ball
+src/data/items.h::gItemsInfo[ITEM_FAST_BALL].pluralName	Fast Balls	Rapid Balls
 src/data/items.h::gItemsInfo[ITEM_FAST_BALL].description	Works well on\nvery fast\nPokémon.	Funciona mejor en\nPokémon que sean\nveloces.
 src/data/items.h::gItemsInfo[ITEM_HEAVY_BALL].name	Heavy Ball	Peso Ball
+src/data/items.h::gItemsInfo[ITEM_HEAVY_BALL].pluralName	Heavy Balls	Peso Balls
 src/data/items.h::gItemsInfo[ITEM_HEAVY_BALL].description	Works well on\nvery heavy\nPokémon.	Diseñada para\ncapturar Pokémon\nmuy pesados.
 src/data/items.h::gItemsInfo[ITEM_DREAM_BALL].name	Dream Ball	Ensueño Ball
+src/data/items.h::gItemsInfo[ITEM_DREAM_BALL].pluralName	Dream Balls	Ensueño Balls
 src/data/items.h::gItemsInfo[ITEM_DREAM_BALL].description	A Ball that works\nwell on sleeping\nPokémon.	Funciona mejor si el\nPokémon duerme.
 src/data/items.h::gItemsInfo[ITEM_DREAM_BALL].description@else	A Poké Ball used in\nthe Entree Forest.	Poké Ball que se usa\nen el Bosque Bicho.
+src/data/items.h::gItemsInfo[ITEM_SAFARI_BALL].pluralName	Safari Balls	Safari Balls
 src/data/items.h::gItemsInfo[ITEM_SAFARI_BALL].description	A special Ball that\nis used only in the\nSafari Zone.	Poké Ball especial\nde la Zona Safari.\nNo se usa fuera.
 src/data/items.h::gItemsInfo[ITEM_SPORT_BALL].name	Sport Ball	Competi Ball
+src/data/items.h::gItemsInfo[ITEM_SPORT_BALL].pluralName	Sport Balls	Competi Balls
 src/data/items.h::gItemsInfo[ITEM_SPORT_BALL].description	A special Ball\nused in the Bug-\nCatching Contest.	Se usa solo en el\nConcurso\nCazabichos.
 src/data/items.h::gItemsInfo[ITEM_PARK_BALL].name	Park Ball	Parque Ball
+src/data/items.h::gItemsInfo[ITEM_PARK_BALL].pluralName	Park Balls	Parque Balls
 src/data/items.h::gItemsInfo[ITEM_PARK_BALL].description	A special Ball for\nthe Pal Park.	Poké Ball especial\ndel Parque Compi.
 src/data/items.h::gItemsInfo[ITEM_BEAST_BALL].name	Beast Ball	Ente Ball
+src/data/items.h::gItemsInfo[ITEM_BEAST_BALL].pluralName	Beast Balls	Ente Balls
 src/data/items.h::gItemsInfo[ITEM_BEAST_BALL].description	A Ball designed to\ncatch Ultra Beasts.	Diseñada para cazar\nUltra Entes.
 src/data/items.h::gItemsInfo[ITEM_CHERISH_BALL].name	Cherish Ball	Gloria Ball
+src/data/items.h::gItemsInfo[ITEM_CHERISH_BALL].pluralName	Cherish Balls	Gloria Balls
 src/data/items.h::gItemsInfo[ITEM_CHERISH_BALL].description	A rare Ball made\nin commemoration\nof some event.	Poké Ball rara que\nse creó para\nconmemorar algo.
 src/data/items.h::gItemsInfo[ITEM_POTION].name	Potion	Poción
+src/data/items.h::gItemsInfo[ITEM_POTION].pluralName	Potions	Pociones
 src/data/items.h::gItemsInfo[ITEM_POTION].description	Restores the HP of\na Pokémon by\n20 points.	Restaura PS de un\nPokémon en 20\npuntos.
 src/data/items.h::gItemsInfo[ITEM_SUPER_POTION].name	Super Potion	Superpoción
+src/data/items.h::gItemsInfo[ITEM_SUPER_POTION].pluralName	Super Potions	Superpociones
 src/data/items.h::gItemsInfo[ITEM_SUPER_POTION].description	Restores the HP of\na Pokémon by\n60 points.	Restaura PS de un\nPokémon en 60\npuntos.
 src/data/items.h::gItemsInfo[ITEM_SUPER_POTION].description@else	Restores the HP of\na Pokémon by\n50 points.	Restaura PS de un\nPokémon en 50\npuntos.
 src/data/items.h::gItemsInfo[ITEM_HYPER_POTION].name	Hyper Potion	Hiperpoción
+src/data/items.h::gItemsInfo[ITEM_HYPER_POTION].pluralName	Hyper Potions	Hiperpociones
 src/data/items.h::gItemsInfo[ITEM_HYPER_POTION].description	Restores the HP of\na Pokémon by\n120 points.	Restaura PS de un\nPokémon en 120\npuntos.
 src/data/items.h::gItemsInfo[ITEM_HYPER_POTION].description@else	Restores the HP of\na Pokémon by\n200 points.	Restaura PS de un\nPokémon en 200\npuntos.
 src/data/items.h::gItemsInfo[ITEM_MAX_POTION].name	Max Potion	Poción Máxima
+src/data/items.h::gItemsInfo[ITEM_MAX_POTION].pluralName	Max Potions	Pociones Máximas
 src/data/items.h::gItemsInfo[ITEM_MAX_POTION].description	Fully restores the\nHP of a Pokémon.	Restaura\ntotalmente PS de un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_FULL_RESTORE].name	Full Restore	Restaurar Todo
+src/data/items.h::gItemsInfo[ITEM_FULL_RESTORE].pluralName	Full Restores	Restaurar Todo
 src/data/items.h::gItemsInfo[ITEM_FULL_RESTORE].description	Fully restores the\nHP and status of a\nPokémon.	Restaura totalmente\nlos PS y el estado de\nun Pokémon.
 src/data/items.h::gItemsInfo[ITEM_REVIVE].name	Revive	Revivir
+src/data/items.h::gItemsInfo[ITEM_REVIVE].pluralName	Revives	Revivir
 src/data/items.h::gItemsInfo[ITEM_REVIVE].description	Revives a fainted\nPokémon with half\nits HP.	Revive a un Pokémon\nderrotado con 50%\nde sus PS.
 src/data/items.h::gItemsInfo[ITEM_MAX_REVIVE].name	Max Revive	Revivir Máximo
+src/data/items.h::gItemsInfo[ITEM_MAX_REVIVE].pluralName	Max Revives	Revivir Máximo
 src/data/items.h::gItemsInfo[ITEM_FRESH_WATER].name	Fresh Water	Agua Fresca
+src/data/items.h::gItemsInfo[ITEM_FRESH_WATER].pluralName	Fresh Waters	Aguas Frescas
 src/data/items.h::gItemsInfo[ITEM_FRESH_WATER].description	A mineral water\nthat restores HP\nby 30 points.	Un agua mineral que\nrestaura PS en 30\npuntos.
 src/data/items.h::gItemsInfo[ITEM_FRESH_WATER].description@else	A mineral water\nthat restores HP\nby 50 points.	Un agua mineral que\nrestaura PS en 50\npuntos.
 src/data/items.h::gItemsInfo[ITEM_SODA_POP].name	Soda Pop	Refresco
+src/data/items.h::gItemsInfo[ITEM_SODA_POP].pluralName	Soda Pops	Refrescos
 src/data/items.h::gItemsInfo[ITEM_SODA_POP].description	A fizzy soda drink\nthat restores HP\nby 50 points.	Una bebida gaseosa\nque restaura PS en\n50 puntos.
 src/data/items.h::gItemsInfo[ITEM_SODA_POP].description@else	A fizzy soda drink\nthat restores HP\nby 60 points.	Una bebida gaseosa\nque restaura PS en\n60 puntos.
 src/data/items.h::gItemsInfo[ITEM_LEMONADE].name	Lemonade	Limonada
+src/data/items.h::gItemsInfo[ITEM_LEMONADE].pluralName	Lemonades	Limonadas
 src/data/items.h::gItemsInfo[ITEM_LEMONADE].description	A very sweet drink\nthat restores HP\nby 70 points.	Una bebida muy\ndulce que restaura\nPS en 70 puntos.
 src/data/items.h::gItemsInfo[ITEM_LEMONADE].description@else	A very sweet drink\nthat restores HP\nby 80 points.	Una bebida muy\ndulce que restaura\nPS en 80 puntos.
 src/data/items.h::gItemsInfo[ITEM_MOOMOO_MILK].name	Moomoo Milk	Leche Moomoo
+src/data/items.h::gItemsInfo[ITEM_MOOMOO_MILK].pluralName	Moomoo Milks	Leches Moomoo
 src/data/items.h::gItemsInfo[ITEM_MOOMOO_MILK].description	A nutritious milk\nthat restores HP\nby 100 points.	Una leche nutritiva\nque restaura PS en\n100 puntos.
 src/data/items.h::gItemsInfo[ITEM_ENERGY_POWDER].name	Energy Powder	Polvo Energía
+src/data/items.h::gItemsInfo[ITEM_ENERGY_POWDER].pluralName	Energy Powders	Polvos Energía
 src/data/items.h::gItemsInfo[ITEM_ENERGY_POWDER].description	A bitter powder\nthat restores HP\nby 60 points.	Un polvo amargo que\nrestaura PS en 60\npuntos.
 src/data/items.h::gItemsInfo[ITEM_ENERGY_POWDER].description@else	A bitter powder\nthat restores HP\nby 50 points.	Un polvo amargo que\nrestaura PS en 50\npuntos.
 src/data/items.h::gItemsInfo[ITEM_ENERGY_ROOT].name	Energy Root	Raíz Energía
+src/data/items.h::gItemsInfo[ITEM_ENERGY_ROOT].pluralName	Energy Roots	Raíces Energía
 src/data/items.h::gItemsInfo[ITEM_ENERGY_ROOT].description	A bitter root\nthat restores HP\nby 120 points.	Una raíz amarga que\nrestaura PS en 120\npuntos.
 src/data/items.h::gItemsInfo[ITEM_ENERGY_ROOT].description@else	A bitter root\nthat restores HP\nby 200 points.	Una raíz amarga que\nrestaura PS en 200\npuntos.
 src/data/items.h::gItemsInfo[ITEM_HEAL_POWDER].name	Heal Powder	Polvo Curación
+src/data/items.h::gItemsInfo[ITEM_HEAL_POWDER].pluralName	Heal Powders	Polvos Curación
 src/data/items.h::gItemsInfo[ITEM_HEAL_POWDER].description	A bitter powder\nthat heals all\nstatus problems.	Un polvo amargo que\ncura todos los\nproblemas de estado.
 src/data/items.h::gItemsInfo[ITEM_REVIVAL_HERB].name	Revival Herb	Hierba Revivir
+src/data/items.h::gItemsInfo[ITEM_REVIVAL_HERB].pluralName	Revival Herbs	Hierbas Revivir
 src/data/items.h::gItemsInfo[ITEM_REVIVAL_HERB].description	A very bitter herb\nthat revives a\nfainted Pokémon.	Hierba muy amarga\nque revive a un\nPokémon derrotado.
 src/data/items.h::gItemsInfo[ITEM_ANTIDOTE].name	Antidote	Antídoto
+src/data/items.h::gItemsInfo[ITEM_ANTIDOTE].pluralName	Antidotes	Antídotos
 src/data/items.h::gItemsInfo[ITEM_ANTIDOTE].description	Heals a poisoned\nPokémon.	Cura a un Pokémon\nenvenenado.
 src/data/items.h::gItemsInfo[ITEM_PARALYZE_HEAL].name	Paralyze Heal	Antiparalizador
+src/data/items.h::gItemsInfo[ITEM_PARALYZE_HEAL].pluralName	Paralyze Heals	Antiparalizadores
 src/data/items.h::gItemsInfo[ITEM_PARALYZE_HEAL].description	Heals a paralyzed\nPokémon.	Cura a un Pokémon\nparalizado.
 src/data/items.h::gItemsInfo[ITEM_BURN_HEAL].name	Burn Heal	Antiquemar
+src/data/items.h::gItemsInfo[ITEM_BURN_HEAL].pluralName	Burn Heals	Antiquemar
 src/data/items.h::gItemsInfo[ITEM_BURN_HEAL].description	Heals Pokémon\nof a burn.	Cura al Pokémon de\nuna quemadura.
 src/data/items.h::gItemsInfo[ITEM_ICE_HEAL].name	Ice Heal	Antihielo
+src/data/items.h::gItemsInfo[ITEM_ICE_HEAL].pluralName	Ice Heals	Antihielo
 src/data/items.h::gItemsInfo[ITEM_ICE_HEAL].description	Defrosts a frozen\nPokémon.	Cura al Pokémon de\nuna congelación.
 src/data/items.h::gItemsInfo[ITEM_AWAKENING].name	Awakening	Despertar
+src/data/items.h::gItemsInfo[ITEM_AWAKENING].pluralName	Awakenings	Despertar
 src/data/items.h::gItemsInfo[ITEM_AWAKENING].description	Awakens a sleeping\nPokémon.	Despierta al\nPokémon dormido.
 src/data/items.h::gItemsInfo[ITEM_FULL_HEAL].name	Full Heal	Cura Total
+src/data/items.h::gItemsInfo[ITEM_FULL_HEAL].pluralName	Full Heals	Curas Totales
 src/data/items.h::gItemsInfo[ITEM_ETHER].name	Ether	Éter
+src/data/items.h::gItemsInfo[ITEM_ETHER].pluralName	Ethers	Éteres
 src/data/items.h::gItemsInfo[ITEM_ETHER].description	Restores the PP\nof a selected move\nby 10.	Restaura los PP de\nun movimiento en 10.
 src/data/items.h::gItemsInfo[ITEM_MAX_ETHER].name	Max Ether	Éter Máximo
+src/data/items.h::gItemsInfo[ITEM_MAX_ETHER].pluralName	Max Ethers	Éteres Máximos
 src/data/items.h::gItemsInfo[ITEM_MAX_ETHER].description	Fully restores the\nPP of a selected\nmove.	Restaura al 100%\nlos PP de un ataque.
+src/data/items.h::gItemsInfo[ITEM_ELIXIR].pluralName	Elixirs	Elixires
 src/data/items.h::gItemsInfo[ITEM_ELIXIR].description	Restores the PP\nof all moves by 10.	Restaura los PP de\ntodos los ataques\nen 10.
 src/data/items.h::gItemsInfo[ITEM_MAX_ELIXIR].name	Max Elixir	Elixir Máximo
+src/data/items.h::gItemsInfo[ITEM_MAX_ELIXIR].pluralName	Max Elixirs	Elixires Máximos
 src/data/items.h::gItemsInfo[ITEM_MAX_ELIXIR].description	Fully restores the\nPP of a Pokémon's\nmoves.	Restaura al 100%\nlos PP de ataques\nde un Pokémon.
 src/data/items.h::gItemsInfo[ITEM_BERRY_JUICE].name	Berry Juice	Zumo de Baya
+src/data/items.h::gItemsInfo[ITEM_BERRY_JUICE].pluralName	Berry Juices	Zumos de Baya
 src/data/items.h::gItemsInfo[ITEM_BERRY_JUICE].description	A 100% pure juice\nthat restores HP\nby 20 points.	Un jugo 100% puro\nque restaura PS en\n20 puntos.
 src/data/items.h::gItemsInfo[ITEM_SACRED_ASH].name	Sacred Ash	Ceniza Sagrada
 src/data/items.h::gItemsInfo[ITEM_SACRED_ASH].pluralName	Sacred Ashes	Cenizas Sagradas
 src/data/items.h::gItemsInfo[ITEM_SACRED_ASH].description	Fully revives and\nrestores all\nfainted Pokémon.	Revive y cura del\ntodo a los Pokémon\ndebilitados.
 src/data/items.h::gItemsInfo[ITEM_SWEET_HEART].name	Sweet Heart	Corazón Dulce
+src/data/items.h::gItemsInfo[ITEM_SWEET_HEART].pluralName	Sweet Hearts	Corazones Dulces
 src/data/items.h::gItemsInfo[ITEM_SWEET_HEART].description	A sweet chocolate\nthat restores HP\nby 20 points.	Dulce de chocolate\nque restaura PS en\n20 puntos.
 src/data/items.h::gItemsInfo[ITEM_MAX_HONEY].name	Max Honey	Maxipanal
 src/data/items.h::gItemsInfo[ITEM_MAX_HONEY].pluralName	Max Honey	Maxipanales
 src/data/items.h::gItemsInfo[ITEM_PEWTER_CRUNCHIES].name	Pewter Crunchies	Rokikos
 src/data/items.h::gItemsInfo[ITEM_PEWTER_CRUNCHIES].pluralName	Pewter Crunchies	Rokikos
 src/data/items.h::gItemsInfo[ITEM_RAGE_CANDY_BAR].name	Rage Candy Bar	Caramelo Furia
+src/data/items.h::gItemsInfo[ITEM_RAGE_CANDY_BAR].pluralName	Rage Candy Bars	Caramelos Furia
 src/data/items.h::gItemsInfo[ITEM_LAVA_COOKIE].name	Lava Cookie	Galleta Lava
+src/data/items.h::gItemsInfo[ITEM_LAVA_COOKIE].pluralName	Lava Cookies	Galletas Lava
 src/data/items.h::gItemsInfo[ITEM_LAVA_COOKIE].description	A local specialty\nthat heals all\nstatus problems.	Especialidad local que\ncura todos los\nproblemas de estado.
 src/data/items.h::gItemsInfo[ITEM_OLD_GATEAU].name	Old Gateau	Barrita Plus
 src/data/items.h::gItemsInfo[ITEM_OLD_GATEAU].pluralName	Old Gateaux	Barritas Plus
 src/data/items.h::gItemsInfo[ITEM_CASTELIACONE].name	Casteliacone	Porcehelado
+src/data/items.h::gItemsInfo[ITEM_CASTELIACONE].pluralName	Casteliacones	Porcehelados
 src/data/items.h::gItemsInfo[ITEM_LUMIOSE_GALETTE].name	Lumiose Galette	Crepe Luminalia
+src/data/items.h::gItemsInfo[ITEM_LUMIOSE_GALETTE].pluralName	Lumiose Galettes	Crepes Luminalia
 src/data/items.h::gItemsInfo[ITEM_SHALOUR_SABLE].name	Shalour Sable	Galleta Yantra
+src/data/items.h::gItemsInfo[ITEM_SHALOUR_SABLE].pluralName	Shalour Sables	Galletas Yantra
 src/data/items.h::gItemsInfo[ITEM_BIG_MALASADA].name	Big Malasada	Malasada Maxi
+src/data/items.h::gItemsInfo[ITEM_BIG_MALASADA].pluralName	Big Malasadas	Malasadas Maxi
 src/data/items.h::gItemsInfo[ITEM_HP_UP].name	HP Up	Más PS
+src/data/items.h::gItemsInfo[ITEM_HP_UP].pluralName	HP Ups	Más PS
 src/data/items.h::gItemsInfo[ITEM_HP_UP].description	Raises the base HP\nof one Pokémon.	Aumenta PS base de\nun Pokémon.
 src/data/items.h::gItemsInfo[ITEM_PROTEIN].name	Protein	Proteína
+src/data/items.h::gItemsInfo[ITEM_PROTEIN].pluralName	Proteins	Proteínas
 src/data/items.h::gItemsInfo[ITEM_PROTEIN].description	Raises the base\nAttack stat of one\nPokémon.	Aumenta Ataque\nbase de un Pokémon.
 src/data/items.h::gItemsInfo[ITEM_IRON].name	Iron	Hierro
+src/data/items.h::gItemsInfo[ITEM_IRON].pluralName	Irons	Hierros
 src/data/items.h::gItemsInfo[ITEM_IRON].description	Raises the base\nDefense stat of\none Pokémon.	Aumenta Defensa\nbase de un Pokémon.
 src/data/items.h::gItemsInfo[ITEM_CALCIUM].name	Calcium	Calcio
+src/data/items.h::gItemsInfo[ITEM_CALCIUM].pluralName	Calciums	Calcios
 src/data/items.h::gItemsInfo[ITEM_CALCIUM].description	Raises the base\nSp. Atk stat of one\nPokémon.	Sube Ataque\nEspecial base de un\nPokémon.
+src/data/items.h::gItemsInfo[ITEM_ZINC].pluralName	Zincs	Zinc
 src/data/items.h::gItemsInfo[ITEM_ZINC].description	Raises the base\nSp. Def stat of one\nPokémon.	Sube Defensa\nEspecial base de un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_CARBOS].name	Carbos	Carburante
 src/data/items.h::gItemsInfo[ITEM_CARBOS].pluralName	Carbos	Carburantes
 src/data/items.h::gItemsInfo[ITEM_CARBOS].description	Raises the base\nSpeed stat of one\nPokémon.	Sube Velocidad base\nde un Pokémon.
 src/data/items.h::gItemsInfo[ITEM_PP_UP].name	PP Up	Más PP
+src/data/items.h::gItemsInfo[ITEM_PP_UP].pluralName	PP Ups	Más PP
 src/data/items.h::gItemsInfo[ITEM_PP_UP].description	Raises the maximum\nPP of a selected\nmove.	Aumenta máximo de\nlos PP de un ataque.
 src/data/items.h::gItemsInfo[ITEM_PP_MAX].name	PP Max	PP Máximos
 src/data/items.h::gItemsInfo[ITEM_PP_MAX].pluralName	PP Maxes	PP Máximos
 src/data/items.h::gItemsInfo[ITEM_PP_MAX].description	Raises the PP of a\nmove to its maximum\npoints.	Aumenta los PP de\nun movimiento al\nmáximo.
 src/data/items.h::gItemsInfo[ITEM_HEALTH_FEATHER].name	Health Feather	Pluma Vigor
+src/data/items.h::gItemsInfo[ITEM_HEALTH_FEATHER].pluralName	Health Feathers	Plumas Vigor
 src/data/items.h::gItemsInfo[ITEM_MUSCLE_FEATHER].name	Muscle Feather	Pluma Músculo
+src/data/items.h::gItemsInfo[ITEM_MUSCLE_FEATHER].pluralName	Muscle Feathers	Plumas Músculo
 src/data/items.h::gItemsInfo[ITEM_RESIST_FEATHER].name	Resist Feather	Pluma Aguante
+src/data/items.h::gItemsInfo[ITEM_RESIST_FEATHER].pluralName	Resist Feathers	Plumas Aguante
 src/data/items.h::gItemsInfo[ITEM_GENIUS_FEATHER].name	Genius Feather	Pluma Intelecto
+src/data/items.h::gItemsInfo[ITEM_GENIUS_FEATHER].pluralName	Genius Feathers	Plumas Intelecto
 src/data/items.h::gItemsInfo[ITEM_CLEVER_FEATHER].name	Clever Feather	Pluma Mente
+src/data/items.h::gItemsInfo[ITEM_CLEVER_FEATHER].pluralName	Clever Feathers	Plumas Mente
 src/data/items.h::gItemsInfo[ITEM_SWIFT_FEATHER].name	Swift Feather	Pluma Ímpetu
+src/data/items.h::gItemsInfo[ITEM_SWIFT_FEATHER].pluralName	Swift Feathers	Plumas Ímpetu
 src/data/items.h::gItemsInfo[ITEM_ABILITY_CAPSULE].name	Ability Capsule	Cápsula Habilidad
+src/data/items.h::gItemsInfo[ITEM_ABILITY_CAPSULE].pluralName	Ability Capsules	Cápsulas Habilidad
 src/data/items.h::gItemsInfo[ITEM_ABILITY_CAPSULE].description	Switches a Poké-\nmon's ability.	Cambia la habilidad\nde un Pokémon.
 src/data/items.h::gItemsInfo[ITEM_ABILITY_PATCH].name	Ability Patch	Parche Habilidad
 src/data/items.h::gItemsInfo[ITEM_ABILITY_PATCH].pluralName	Ability Patches	Parches Habilidad
 src/data/items.h::gItemsInfo[ITEM_ABILITY_PATCH].description	Turns the ability\nof a Pokémon into\na rare ability.	Cambia la habilidad\nde un Pokémon a su\nhabilidad oculta.
 src/data/items.h::gItemsInfo[ITEM_LONELY_MINT].name	Lonely Mint	Menta Huraña
+src/data/items.h::gItemsInfo[ITEM_LONELY_MINT].pluralName	Lonely Mints	Mentas Hurañas
 src/data/items.h::gItemsInfo[ITEM_LONELY_MINT].description	Can be smelled. It\nups Attack, but\nreduces Defense.	Cambia la\nnaturaleza del\nPokémon a Huraña.
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_MINT].name	Adamant Mint	Menta Firme
+src/data/items.h::gItemsInfo[ITEM_ADAMANT_MINT].pluralName	Adamant Mints	Mentas Firmes
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_MINT].description	Can be smelled. It\nups Attack, but\nreduces Sp. Atk.	Cambia la\nnaturaleza del\nPokémon a Firme.
 src/data/items.h::gItemsInfo[ITEM_NAUGHTY_MINT].name	Naughty Mint	Menta Pícara
+src/data/items.h::gItemsInfo[ITEM_NAUGHTY_MINT].pluralName	Naughty Mints	Mentas Pícaras
 src/data/items.h::gItemsInfo[ITEM_NAUGHTY_MINT].description	Can be smelled. It\nups Attack, but\nreduces Sp. Def.	Cambia la\nnaturaleza del\nPokémon a Pícara.
 src/data/items.h::gItemsInfo[ITEM_BRAVE_MINT].name	Brave Mint	Menta Audaz
+src/data/items.h::gItemsInfo[ITEM_BRAVE_MINT].pluralName	Brave Mints	Mentas Audaces
 src/data/items.h::gItemsInfo[ITEM_BRAVE_MINT].description	Can be smelled. It\nups Attack, but\nreduces Speed.	Cambia la\nnaturaleza del\nPokémon a Audaz.
 src/data/items.h::gItemsInfo[ITEM_BOLD_MINT].name	Bold Mint	Menta Osada
+src/data/items.h::gItemsInfo[ITEM_BOLD_MINT].pluralName	Bold Mints	Mentas Osadas
 src/data/items.h::gItemsInfo[ITEM_BOLD_MINT].description	Can be smelled. It\nups Defense, but\nreduces Attack.	Cambia la\nnaturaleza del\nPokémon a Osada.
 src/data/items.h::gItemsInfo[ITEM_IMPISH_MINT].name	Impish Mint	Menta Agitada
+src/data/items.h::gItemsInfo[ITEM_IMPISH_MINT].pluralName	Impish Mints	Mentas Agitadas
 src/data/items.h::gItemsInfo[ITEM_IMPISH_MINT].description	Can be smelled. It\nups Defense, but\nreduces Sp. Atk.	Cambia la\nnaturaleza del\nPokémon a Agitada.
 src/data/items.h::gItemsInfo[ITEM_LAX_MINT].name	Lax Mint	Menta Floja
+src/data/items.h::gItemsInfo[ITEM_LAX_MINT].pluralName	Lax Mints	Mentas Flojas
 src/data/items.h::gItemsInfo[ITEM_LAX_MINT].description	Can be smelled. It\nups Defense, but\nreduces Sp. Def.	Cambia la\nnaturaleza del\nPokémon a Floja.
 src/data/items.h::gItemsInfo[ITEM_RELAXED_MINT].name	Relaxed Mint	Menta Plácida
+src/data/items.h::gItemsInfo[ITEM_RELAXED_MINT].pluralName	Relaxed Mints	Mentas Plácidas
 src/data/items.h::gItemsInfo[ITEM_RELAXED_MINT].description	Can be smelled. It\nups Defense, but\nreduces Speed.	Cambia la\nnaturaleza del\nPokémon a Plácida.
 src/data/items.h::gItemsInfo[ITEM_MODEST_MINT].name	Modest Mint	Menta Modesta
+src/data/items.h::gItemsInfo[ITEM_MODEST_MINT].pluralName	Modest Mints	Mentas Modestas
 src/data/items.h::gItemsInfo[ITEM_MODEST_MINT].description	Can be smelled. It\nups Sp. Atk, but\nreduces Attack.	Cambia la\nnaturaleza del\nPokémon a Modesta.
 src/data/items.h::gItemsInfo[ITEM_MILD_MINT].name	Mild Mint	Menta Afable
+src/data/items.h::gItemsInfo[ITEM_MILD_MINT].pluralName	Mild Mints	Mentas Afables
 src/data/items.h::gItemsInfo[ITEM_MILD_MINT].description	Can be smelled. It\nups Sp. Atk, but\nreduces Defense.	Cambia la\nnaturaleza del\nPokémon a Afable.
 src/data/items.h::gItemsInfo[ITEM_RASH_MINT].name	Rash Mint	Menta Alocada
+src/data/items.h::gItemsInfo[ITEM_RASH_MINT].pluralName	Rash Mints	Mentas Alocadas
 src/data/items.h::gItemsInfo[ITEM_RASH_MINT].description	Can be smelled. It\nups Sp. Atk, but\nreduces Sp. Def.	Cambia la\nnaturaleza del\nPokémon a Alocada.
 src/data/items.h::gItemsInfo[ITEM_QUIET_MINT].name	Quiet Mint	Menta Mansa
+src/data/items.h::gItemsInfo[ITEM_QUIET_MINT].pluralName	Quiet Mints	Mentas Mansas
 src/data/items.h::gItemsInfo[ITEM_QUIET_MINT].description	Can be smelled. It\nups Sp. Atk, but\nreduces Speed.	Cambia la\nnaturaleza del\nPokémon a Mansa.
 src/data/items.h::gItemsInfo[ITEM_CALM_MINT].name	Calm Mint	Menta Serena
+src/data/items.h::gItemsInfo[ITEM_CALM_MINT].pluralName	Calm Mints	Mentas Serenas
 src/data/items.h::gItemsInfo[ITEM_CALM_MINT].description	Can be smelled. It\nups Sp. Def, but\nreduces Attack.	Cambia la\nnaturaleza del\nPokémon a Serena.
 src/data/items.h::gItemsInfo[ITEM_GENTLE_MINT].name	Gentle Mint	Menta Amable
+src/data/items.h::gItemsInfo[ITEM_GENTLE_MINT].pluralName	Gentle Mints	Mentas Amables
 src/data/items.h::gItemsInfo[ITEM_GENTLE_MINT].description	Can be smelled. It\nups Sp. Def, but\nreduces Defense.	Cambia la\nnaturaleza del\nPokémon a Amable.
 src/data/items.h::gItemsInfo[ITEM_CAREFUL_MINT].name	Careful Mint	Menta Cauta
+src/data/items.h::gItemsInfo[ITEM_CAREFUL_MINT].pluralName	Careful Mints	Mentas Cautas
 src/data/items.h::gItemsInfo[ITEM_CAREFUL_MINT].description	Can be smelled. It\nups Sp. Def, but\nreduces Sp. Atk.	Cambia la\nnaturaleza del\nPokémon a Cauta.
 src/data/items.h::gItemsInfo[ITEM_SASSY_MINT].name	Sassy Mint	Menta Grosera
+src/data/items.h::gItemsInfo[ITEM_SASSY_MINT].pluralName	Sassy Mints	Mentas Groseras
 src/data/items.h::gItemsInfo[ITEM_SASSY_MINT].description	Can be smelled. It\nups Sp. Def, but\nreduces Speed.	Cambia la\nnaturaleza del\nPokémon a Grosera.
 src/data/items.h::gItemsInfo[ITEM_TIMID_MINT].name	Timid Mint	Menta Miedosa
+src/data/items.h::gItemsInfo[ITEM_TIMID_MINT].pluralName	Timid Mints	Mentas Miedosas
 src/data/items.h::gItemsInfo[ITEM_TIMID_MINT].description	Can be smelled. It\nups Speed, but\nreduces Attack.	Cambia la\nnaturaleza del\nPokémon a Miedosa.
 src/data/items.h::gItemsInfo[ITEM_HASTY_MINT].name	Hasty Mint	Menta Activa
+src/data/items.h::gItemsInfo[ITEM_HASTY_MINT].pluralName	Hasty Mints	Mentas Activas
 src/data/items.h::gItemsInfo[ITEM_HASTY_MINT].description	Can be smelled. It\nups Speed, but\nreduces Defense.	Cambia la\nnaturaleza del\nPokémon a Activa.
 src/data/items.h::gItemsInfo[ITEM_JOLLY_MINT].name	Jolly Mint	Menta Alegre
+src/data/items.h::gItemsInfo[ITEM_JOLLY_MINT].pluralName	Jolly Mints	Mentas Alegres
 src/data/items.h::gItemsInfo[ITEM_JOLLY_MINT].description	Can be smelled. It\nups Speed, but\nreduces Sp. Atk.	Cambia la\nnaturaleza del\nPokémon a Alegre.
 src/data/items.h::gItemsInfo[ITEM_NAIVE_MINT].name	Naive Mint	Menta Ingenua
+src/data/items.h::gItemsInfo[ITEM_NAIVE_MINT].pluralName	Naive Mints	Mentas Ingenuas
 src/data/items.h::gItemsInfo[ITEM_NAIVE_MINT].description	Can be smelled. It\nups Speed, but\nreduces Sp. Def.	Cambia la\nnaturaleza del\nPokémon a Ingenua.
 src/data/items.h::gItemsInfo[ITEM_SERIOUS_MINT].name	Serious Mint	Menta Seria
+src/data/items.h::gItemsInfo[ITEM_SERIOUS_MINT].pluralName	Serious Mints	Mentas Serias
 src/data/items.h::gItemsInfo[ITEM_SERIOUS_MINT].description	Can be smelled. It\nmakes each stat\ngrow equally.	Cambia la\nnaturaleza del\nPokémon a Seria.
 src/data/items.h::gItemsInfo[ITEM_RARE_CANDY].name	Rare Candy	Caramelo Raro
 src/data/items.h::gItemsInfo[ITEM_RARE_CANDY].pluralName	Rare Candies	Caramelos Raros
@@ -494,42 +589,58 @@ src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].name	Dynamax Candy	Caramelo Din
 src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].pluralName	Dynamax Candies	Caramelos Dinamax
 src/data/items.h::gItemsInfo[ITEM_DYNAMAX_CANDY].description	Raises the Dynamax\nLevel of a single\nPokémon by one.	Sube el nivel\nDinamax de un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_BLUE_FLUTE].name	Blue Flute	Flauta Azul
+src/data/items.h::gItemsInfo[ITEM_BLUE_FLUTE].pluralName	Blue Flutes	Flautas Azules
 src/data/items.h::gItemsInfo[ITEM_BLUE_FLUTE].description	A glass flute that\nawakens sleeping\nPokémon.	Flauta de vidrio que\ndespierta a los\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_YELLOW_FLUTE].name	Yellow Flute	Flauta Amarilla
+src/data/items.h::gItemsInfo[ITEM_YELLOW_FLUTE].pluralName	Yellow Flutes	Flautas Amarillas
 src/data/items.h::gItemsInfo[ITEM_YELLOW_FLUTE].description	A glass flute that\nsnaps Pokémon\nout of confusion.	Una flauta de vidrio\nque cura confusión\nde los Pokémon.
 src/data/items.h::gItemsInfo[ITEM_RED_FLUTE].name	Red Flute	Flauta Roja
+src/data/items.h::gItemsInfo[ITEM_RED_FLUTE].pluralName	Red Flutes	Flautas Rojas
 src/data/items.h::gItemsInfo[ITEM_RED_FLUTE].description	A glass flute that\nsnaps Pokémon\nout of attraction.	Una flauta de vidrio\nque cura atracción\nde los Pokémon.
 src/data/items.h::gItemsInfo[ITEM_BLACK_FLUTE].name	Black Flute	Flauta Negra
+src/data/items.h::gItemsInfo[ITEM_BLACK_FLUTE].pluralName	Black Flutes	Flautas Negras
 src/data/items.h::gItemsInfo[ITEM_BLACK_FLUTE].description	A glass flute that\nkeeps away wild\nPokémon.	Flauta de vidrio que\nahuyenta a los\nPokémon salvajes.
 src/data/items.h::gItemsInfo[ITEM_WHITE_FLUTE].name	White Flute	Flauta Blanca
+src/data/items.h::gItemsInfo[ITEM_WHITE_FLUTE].pluralName	White Flutes	Flautas Blancas
 src/data/items.h::gItemsInfo[ITEM_WHITE_FLUTE].description	A glass flute that\nlures wild Pokémon.	Una flauta de vidrio\nque atrae a los\nPokémon salvajes.
 src/data/items.h::gItemsInfo[ITEM_REPEL].name	Repel	Repelente
+src/data/items.h::gItemsInfo[ITEM_REPEL].pluralName	Repels	Repelentes
 src/data/items.h::gItemsInfo[ITEM_REPEL].description	Repels weak wild\nPokémon for 100\nsteps.	Repele Pokémon\nsalvajes débiles\npor 100 pasos.
 src/data/items.h::gItemsInfo[ITEM_SUPER_REPEL].name	Super Repel	Superrepelente
+src/data/items.h::gItemsInfo[ITEM_SUPER_REPEL].pluralName	Super Repels	Superrepelentes
 src/data/items.h::gItemsInfo[ITEM_SUPER_REPEL].description	Repels weak wild\nPokémon for 200\nsteps.	Repele Pokémon\nsalvajes débiles\npor 200 pasos.
 src/data/items.h::gItemsInfo[ITEM_MAX_REPEL].name	Max Repel	Repelente Máximo
+src/data/items.h::gItemsInfo[ITEM_MAX_REPEL].pluralName	Max Repels	Repelentes Máximos
 src/data/items.h::gItemsInfo[ITEM_MAX_REPEL].description	Repels weak wild\nPokémon for 250\nsteps.	Repele Pokémon\nsalvajes débiles\npor 250 pasos.
 src/data/items.h::gItemsInfo[ITEM_LURE].name	Lure	Colonia
+src/data/items.h::gItemsInfo[ITEM_LURE].pluralName	Lures	Colonias
 src/data/items.h::gItemsInfo[ITEM_LURE].description	Makes Pokémon more\nlikely to appear\nfor 100 steps.	Atrae más Pokémon\nsalvajes durante\n100 pasos.
 src/data/items.h::gItemsInfo[ITEM_SUPER_LURE].name	Super Lure	Supercolonia
+src/data/items.h::gItemsInfo[ITEM_SUPER_LURE].pluralName	Super Lures	Supercolonias
 src/data/items.h::gItemsInfo[ITEM_SUPER_LURE].description	Makes Pokémon more\nlikely to appear\nfor 200 steps.	Atrae más Pokémon\nsalvajes durante\n200 pasos.
 src/data/items.h::gItemsInfo[ITEM_MAX_LURE].name	Max Lure	Colonia Máxima
+src/data/items.h::gItemsInfo[ITEM_MAX_LURE].pluralName	Max Lures	Colonias Máximas
 src/data/items.h::gItemsInfo[ITEM_MAX_LURE].description	Makes Pokémon more\nlikely to appear\nfor 250 steps.	Atrae más Pokémon\nsalvajes durante\n250 pasos.
 src/data/items.h::gItemsInfo[ITEM_ESCAPE_ROPE].name	Escape Rope	Cuerda Huida
 src/data/items.h::gItemsInfo[ITEM_ESCAPE_ROPE].description	Use to escape\ninstantly from a\ncave or a dungeon.	Sirve para salir al\ninstante de cuevas\ny mazmorras.
 src/data/items.h::gItemsInfo[ITEM_X_ATTACK].name	X Attack	Ataque X
+src/data/items.h::gItemsInfo[ITEM_X_ATTACK].pluralName	X Attacks	Ataques X
 src/data/items.h::gItemsInfo[ITEM_X_ATTACK].description	Sharply raises stat\nAttack during\none battle.	Aumenta muchísimo\nel Ataque durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_X_ATTACK].description@else	Raises the stat\nAttack during one\nbattle.	Aumenta el Ataque\ndurante una\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_X_DEFENSE].name	X Defense	Defensa X
+src/data/items.h::gItemsInfo[ITEM_X_DEFENSE].pluralName	X Defenses	Defensas X
 src/data/items.h::gItemsInfo[ITEM_X_DEFENSE].description	Sharply raises stat\nDefense during\none battle.	Aumenta muchísimo\nla Defensa durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_X_DEFENSE].description@else	Raises the stat\nDefense during one\nbattle.	Aumenta la Defensa\ndurante una\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_X_SP_ATK].name	X Sp. Atk	Ataque Especial X
+src/data/items.h::gItemsInfo[ITEM_X_SP_ATK].pluralName	X Sp. Atks	Ataques Especiales X
 src/data/items.h::gItemsInfo[ITEM_X_SP_ATK].description	Sharply raises stat\nSp. Atk during\none battle.	Aumenta muchísimo el\nAtaque Especial\ndurante una batalla.
 src/data/items.h::gItemsInfo[ITEM_X_SP_ATK].description@else	Raises the stat\nSp. Atk during one\nbattle.	Aumenta el Ataque\nEspecial durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_X_SP_DEF].name	X Sp. Def	Defensa Especial X
+src/data/items.h::gItemsInfo[ITEM_X_SP_DEF].pluralName	X Sp. Defs	Defensas Especiales X
 src/data/items.h::gItemsInfo[ITEM_X_SP_DEF].description	Sharply raises stat\nSp. Def during\none battle.	Aumenta muchísimo la\nDefensa Especial\ndurante una batalla.
 src/data/items.h::gItemsInfo[ITEM_X_SP_DEF].description@else	Raises the stat\nSp. Def during one\nbattle.	Aumenta la Defensa\nEspecial durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_X_SPEED].name	X Speed	Velocidad X
+src/data/items.h::gItemsInfo[ITEM_X_SPEED].pluralName	X Speeds	Velocidades X
 src/data/items.h::gItemsInfo[ITEM_X_SPEED].description	Sharply raises stat\nSpeed during\none battle.	Aumenta muchísimo la\nVelocidad durante una\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_X_SPEED].description@else	Raises the stat\nSpeed during one\nbattle.	Aumenta la\nVelocidad durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_X_ACCURACY].name	X Accuracy	Precisión X
@@ -537,102 +648,151 @@ src/data/items.h::gItemsInfo[ITEM_X_ACCURACY].pluralName	X Accuracies	Precisione
 src/data/items.h::gItemsInfo[ITEM_X_ACCURACY].description	Sharply raises move\naccuracy during\none battle.	Aumenta muchísimo la\nPrecisión durante una\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_X_ACCURACY].description@else	Raises accuracy\nof attack moves\nduring one battle.	Aumenta la\nPrecisión durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_DIRE_HIT].name	Dire Hit	Directo
+src/data/items.h::gItemsInfo[ITEM_DIRE_HIT].pluralName	Dire Hits	Directos
 src/data/items.h::gItemsInfo[ITEM_DIRE_HIT].description	Raises the\ncritical-hit ratio\nduring one battle.	Aumenta ratio de\ncríticos durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_GUARD_SPEC].name	Guard Spec.	Guardia Especial
 src/data/items.h::gItemsInfo[ITEM_GUARD_SPEC].pluralName	Guard Specs.	Guardias Especiales
 src/data/items.h::gItemsInfo[ITEM_GUARD_SPEC].description	Prevents stat\nreduction when\nused in battle.	Previene reducción\nde estadísticas en\ncombate.
 src/data/items.h::gItemsInfo[ITEM_POKE_DOLL].name	Poké Doll	Poké Muñeco
+src/data/items.h::gItemsInfo[ITEM_POKE_DOLL].pluralName	Poké Dolls	Poké Muñecos
 src/data/items.h::gItemsInfo[ITEM_FLUFFY_TAIL].name	Fluffy Tail	Cola Skitty
+src/data/items.h::gItemsInfo[ITEM_FLUFFY_TAIL].pluralName	Fluffy Tails	Colas Skitty
 src/data/items.h::gItemsInfo[ITEM_POKE_TOY].name	Poké Toy	Pokéseñuelo
+src/data/items.h::gItemsInfo[ITEM_POKE_TOY].pluralName	Poké Toys	Pokéseñuelos
 src/data/items.h::gItemsInfo[ITEM_MAX_MUSHROOMS].name	Max Mushrooms	Maxiseta
 src/data/items.h::gItemsInfo[ITEM_MAX_MUSHROOMS].pluralName	Max Mushrooms	Maxisetas
 src/data/items.h::gItemsInfo[ITEM_MAX_MUSHROOMS].description	Raises every stat\nduring one battle\nby one stage.	Aumenta stats\ndurante combate en\nun nivel.
 src/data/items.h::gItemsInfo[ITEM_BOTTLE_CAP].name	Bottle Cap	Chapa Plateada
+src/data/items.h::gItemsInfo[ITEM_BOTTLE_CAP].pluralName	Bottle Caps	Chapas Plateadas
 src/data/items.h::gItemsInfo[ITEM_BOTTLE_CAP].description	A beautiful bottle\ncap that gives off\na silver gleam.	Aumenta una stat de\nPokémon al 100 como si\ntuviera 31 IVs.
 src/data/items.h::gItemsInfo[ITEM_GOLD_BOTTLE_CAP].name	Gold Bottle Cap	Chapa Dorada
+src/data/items.h::gItemsInfo[ITEM_GOLD_BOTTLE_CAP].pluralName	Gold Bottle Caps	Chapas Doradas
 src/data/items.h::gItemsInfo[ITEM_GOLD_BOTTLE_CAP].description	A beautiful bottle\ncap that gives off\na golden gleam.	Aumenta stats de\nPokémon al 100 como\nsi tuviera 31 IVs.
 src/data/items.h::gItemsInfo[ITEM_NUGGET].name	Nugget	Pepita
+src/data/items.h::gItemsInfo[ITEM_NUGGET].pluralName	Nuggets	Pepitas
 src/data/items.h::gItemsInfo[ITEM_NUGGET].description	A nugget of pure\ngold. Can be sold at\na high price.	Una pepita de oro puro.\nSe puede vender a un\nalto precio.
 src/data/items.h::gItemsInfo[ITEM_BIG_NUGGET].name	Big Nugget	Maxipepita
+src/data/items.h::gItemsInfo[ITEM_BIG_NUGGET].pluralName	Big Nuggets	Maxipepitas
 src/data/items.h::gItemsInfo[ITEM_BIG_NUGGET].description	A big nugget made\nof gold, sellable\nat a high price.	Gran pepita de oro,\nvendible a un alto\nprecio.
 src/data/items.h::gItemsInfo[ITEM_TINY_MUSHROOM].name	Tiny Mushroom	Miniseta
+src/data/items.h::gItemsInfo[ITEM_TINY_MUSHROOM].pluralName	Tiny Mushrooms	Minisetas
 src/data/items.h::gItemsInfo[ITEM_TINY_MUSHROOM].description	A plain mushroom\nthat would sell\nat a cheap price.	Una seta común que\nse vendería a un\nprecio bajo.
 src/data/items.h::gItemsInfo[ITEM_BIG_MUSHROOM].name	Big Mushroom	Seta Grande
+src/data/items.h::gItemsInfo[ITEM_BIG_MUSHROOM].pluralName	Big Mushrooms	Setas Grandes
 src/data/items.h::gItemsInfo[ITEM_BALM_MUSHROOM].name	Balm Mushroom	Seta Aroma
+src/data/items.h::gItemsInfo[ITEM_BALM_MUSHROOM].pluralName	Balm Mushrooms	Setas Aroma
 src/data/items.h::gItemsInfo[ITEM_PEARL].name	Pearl	Perla
+src/data/items.h::gItemsInfo[ITEM_PEARL].pluralName	Pearls	Perlas
 src/data/items.h::gItemsInfo[ITEM_PEARL].description	A pretty pearl\nthat would sell at a\ncheap price.	Una hermosa perla\nque se vendería a\nun precio bajo.
 src/data/items.h::gItemsInfo[ITEM_BIG_PEARL].name	Big Pearl	Perla Grande
+src/data/items.h::gItemsInfo[ITEM_BIG_PEARL].pluralName	Big Pearls	Perlas Grandes
 src/data/items.h::gItemsInfo[ITEM_BIG_PEARL].description	A lovely large pearl\nthat would sell at a\nhigh price.	Hermosa perla grande\nque se vendería a un\nprecio alto.
 src/data/items.h::gItemsInfo[ITEM_PEARL_STRING].name	Pearl String	Sarta de Perlas
+src/data/items.h::gItemsInfo[ITEM_PEARL_STRING].pluralName	Pearl Strings	Sartas de Perlas
 src/data/items.h::gItemsInfo[ITEM_PEARL_STRING].description	Very large pearls\nthat would sell at a\nhigh price.	Cadena de perlas\nque se vendería a\nun precio alto.
 src/data/items.h::gItemsInfo[ITEM_STARDUST].name	Stardust	Polvo Estelar
+src/data/items.h::gItemsInfo[ITEM_STARDUST].pluralName	Stardusts	Polvos Estelares
 src/data/items.h::gItemsInfo[ITEM_STARDUST].description	Beautiful red sand.\nCan be sold at a\nhigh price.	Hermosa arena roja.\nSe puede vender a\nun alto precio.
 src/data/items.h::gItemsInfo[ITEM_STAR_PIECE].name	Star Piece	Pieza Estelar
+src/data/items.h::gItemsInfo[ITEM_STAR_PIECE].pluralName	Star Pieces	Piezas Estelares
 src/data/items.h::gItemsInfo[ITEM_STAR_PIECE].description	A red gem shard.\nIt would sell for a\nvery high price.	Un fragmento de gema\nroja. Se vendería a un\nprecio muy alto.
 src/data/items.h::gItemsInfo[ITEM_COMET_SHARD].name	Comet Shard	Fragmento Cometa
+src/data/items.h::gItemsInfo[ITEM_COMET_SHARD].pluralName	Comet Shards	Fragmentos Cometa
 src/data/items.h::gItemsInfo[ITEM_COMET_SHARD].description	A comet's shard.\nIt would sell for a\nhigh price.	Fragmento de\ncometa. Se vendería\na un alto precio.
 src/data/items.h::gItemsInfo[ITEM_SHOAL_SALT].name	Shoal Salt	Sal Cardumen
+src/data/items.h::gItemsInfo[ITEM_SHOAL_SALT].pluralName	Shoal Salts	Sales Cardumen
 src/data/items.h::gItemsInfo[ITEM_SHOAL_SALT].description	Salt obtained from\ndeep inside the\nShoal Cave.	Sal obtenida de lo\nprofundo de la\nCueva Cardumen.
 src/data/items.h::gItemsInfo[ITEM_SHOAL_SHELL].name	Shoal Shell	Concha Cardumen
+src/data/items.h::gItemsInfo[ITEM_SHOAL_SHELL].pluralName	Shoal Shells	Conchas Cardumen
 src/data/items.h::gItemsInfo[ITEM_SHOAL_SHELL].description	A seashell found\ndeep inside the\nShoal Cave.	Una concha obtenida de\nlo profundo de la\nCueva Cardumen.
 src/data/items.h::gItemsInfo[ITEM_RED_SHARD].name	Red Shard	Parte Roja
+src/data/items.h::gItemsInfo[ITEM_RED_SHARD].pluralName	Red Shards	Partes Rojas
 src/data/items.h::gItemsInfo[ITEM_BLUE_SHARD].name	Blue Shard	Parte Azul
+src/data/items.h::gItemsInfo[ITEM_BLUE_SHARD].pluralName	Blue Shards	Partes Azules
 src/data/items.h::gItemsInfo[ITEM_YELLOW_SHARD].name	Yellow Shard	Parte Amarilla
+src/data/items.h::gItemsInfo[ITEM_YELLOW_SHARD].pluralName	Yellow Shards	Partes Amarillas
 src/data/items.h::gItemsInfo[ITEM_GREEN_SHARD].name	Green Shard	Parte Verde
+src/data/items.h::gItemsInfo[ITEM_GREEN_SHARD].pluralName	Green Shards	Partes Verdes
 src/data/items.h::gItemsInfo[ITEM_HEART_SCALE].name	Heart Scale	Escama Corazón
+src/data/items.h::gItemsInfo[ITEM_HEART_SCALE].pluralName	Heart Scales	Escamas Corazón
 src/data/items.h::gItemsInfo[ITEM_HEART_SCALE].description	A lovely scale.\nIt is coveted by\ncollectors.	Escama preciosa\nmuy codiciada entre\nlos coleccionistas.
 src/data/items.h::gItemsInfo[ITEM_HONEY].name	Honey	Miel
 src/data/items.h::gItemsInfo[ITEM_HONEY].pluralName	Honey	Mieles
 src/data/items.h::gItemsInfo[ITEM_HONEY].description	Sweet honey that\nattracts wild\nPokémon when used.	Miel dulce que atrae\na los Pokémon\nsalvajes.
 src/data/items.h::gItemsInfo[ITEM_RARE_BONE].name	Rare Bone	Hueso Raro
+src/data/items.h::gItemsInfo[ITEM_RARE_BONE].pluralName	Rare Bones	Huesos Raros
 src/data/items.h::gItemsInfo[ITEM_RARE_BONE].description	A very rare bone.\nIt can be sold at\na high price.	Hueso muy extraño.\nPuede venderse a un\nalto precio.
 src/data/items.h::gItemsInfo[ITEM_ODD_KEYSTONE].name	Odd Keystone	Piedra Espíritu
+src/data/items.h::gItemsInfo[ITEM_ODD_KEYSTONE].pluralName	Odd Keystones	Piedras Espíritu
 src/data/items.h::gItemsInfo[ITEM_ODD_KEYSTONE].description	Voices can be heard\nfrom this odd stone\noccasionally.	A veces se oyen\nvoces dentro de\nesta piedra.
 src/data/items.h::gItemsInfo[ITEM_PRETTY_FEATHER].name	Pretty Feather	Pluma Bella
+src/data/items.h::gItemsInfo[ITEM_PRETTY_FEATHER].pluralName	Pretty Feathers	Plumas Bellas
 src/data/items.h::gItemsInfo[ITEM_PRETTY_FEATHER].description	A beautiful yet\nplain feather that\ndoes nothing.	Una bonita pluma,\npero que no sirve\npara nada.
 src/data/items.h::gItemsInfo[ITEM_RELIC_COPPER].name	Relic Copper	Real de Cobre
+src/data/items.h::gItemsInfo[ITEM_RELIC_COPPER].pluralName	Relic Coppers	Reales de Cobre
 src/data/items.h::gItemsInfo[ITEM_RELIC_COPPER].description	A copper coin used\nlong ago. It sells\nat a high price.	Una moneda de cobre\nusada antiguamente.\nSe vende caro.
 src/data/items.h::gItemsInfo[ITEM_RELIC_SILVER].name	Relic Silver	Real de Plata
+src/data/items.h::gItemsInfo[ITEM_RELIC_SILVER].pluralName	Relic Silvers	Reales de Plata
 src/data/items.h::gItemsInfo[ITEM_RELIC_SILVER].description	A silver coin used\nlong ago. It sells\nat a high price.	Antigua moneda de\nplata. Se vende a\nbuen precio.
 src/data/items.h::gItemsInfo[ITEM_RELIC_GOLD].name	Relic Gold	Real de Oro
+src/data/items.h::gItemsInfo[ITEM_RELIC_GOLD].pluralName	Relic Golds	Reales de Oro
 src/data/items.h::gItemsInfo[ITEM_RELIC_GOLD].description	A gold coin used\nlong ago. It sells\nat a high price.	Antigua moneda de\noro. Se vende a buen\nprecio.
 src/data/items.h::gItemsInfo[ITEM_RELIC_VASE].name	Relic Vase	Ánfora Antigua
+src/data/items.h::gItemsInfo[ITEM_RELIC_VASE].pluralName	Relic Vases	Ánforas Antiguas
 src/data/items.h::gItemsInfo[ITEM_RELIC_VASE].description	A vase made long\nago. It sells at\na high price.	Jarrón muy antiguo.\nSe vende a buen\nprecio.
 src/data/items.h::gItemsInfo[ITEM_RELIC_BAND].name	Relic Band	Brazal Antiguo
+src/data/items.h::gItemsInfo[ITEM_RELIC_BAND].pluralName	Relic Bands	Brazales Antiguos
 src/data/items.h::gItemsInfo[ITEM_RELIC_BAND].description	An old bracelet.\nIt sells at a\nhigh price.	Una pulsera\nantigua. Se vende a\nun alto precio.
 src/data/items.h::gItemsInfo[ITEM_RELIC_STATUE].name	Relic Statue	Efigie Antigua
+src/data/items.h::gItemsInfo[ITEM_RELIC_STATUE].pluralName	Relic Statues	Efigies Antiguas
 src/data/items.h::gItemsInfo[ITEM_RELIC_STATUE].description	An old statue.\nIt sells at a\nhigh price.	Una estatua\nantigua. Se vende a\nun alto precio.
 src/data/items.h::gItemsInfo[ITEM_RELIC_CROWN].name	Relic Crown	Corona Antigua
+src/data/items.h::gItemsInfo[ITEM_RELIC_CROWN].pluralName	Relic Crowns	Coronas Antiguas
 src/data/items.h::gItemsInfo[ITEM_RELIC_CROWN].description	An old crown.\nIt sells at a\nhigh price.	Una corona antigua.\nSe vende a un alto\nprecio.
 src/data/items.h::gItemsInfo[ITEM_STRANGE_SOUVENIR].name	Strange Souvenir	Estatuilla Rara
+src/data/items.h::gItemsInfo[ITEM_STRANGE_SOUVENIR].pluralName	Strange Souvenirs	Estatuillas Raras
 src/data/items.h::gItemsInfo[ITEM_STRANGE_SOUVENIR].description	An ornament that\ndepicts a Pokémon\nfrom Alola.	Un adorno que\nrepresenta a un\nPokémon de Alola.
 src/data/items.h::gItemsInfo[ITEM_HELIX_FOSSIL].name	Helix Fossil	Fósil Hélix
+src/data/items.h::gItemsInfo[ITEM_HELIX_FOSSIL].pluralName	Helix Fossils	Fósiles Hélix
 src/data/items.h::gItemsInfo[ITEM_HELIX_FOSSIL].description	A piece of an\nancient marine\nPokémon's seashell.	Un fragmento de una\nconcha de un antiguo\nPokémon marino.
 src/data/items.h::gItemsInfo[ITEM_DOME_FOSSIL].name	Dome Fossil	Fósil Domo
+src/data/items.h::gItemsInfo[ITEM_DOME_FOSSIL].pluralName	Dome Fossils	Fósiles Domo
 src/data/items.h::gItemsInfo[ITEM_DOME_FOSSIL].description	A piece of an\nancient marine\nPokémon's shell.	Un fragmento de una\nconcha de un antiguo\nPokémon marino.
 src/data/items.h::gItemsInfo[ITEM_OLD_AMBER].name	Old Amber	Ámbar Viejo
+src/data/items.h::gItemsInfo[ITEM_OLD_AMBER].pluralName	Old Ambers	Ámbares Viejos
 src/data/items.h::gItemsInfo[ITEM_OLD_AMBER].description	A stone containing\nthe genes of an\nancient Pokémon.	Una piedra que\ncontiene los genes de\nun antiguo Pokémon.
 src/data/items.h::gItemsInfo[ITEM_ROOT_FOSSIL].name	Root Fossil	Fósil Raíz
+src/data/items.h::gItemsInfo[ITEM_ROOT_FOSSIL].pluralName	Root Fossils	Fósiles Raíz
 src/data/items.h::gItemsInfo[ITEM_CLAW_FOSSIL].name	Claw Fossil	Fósil Garra
+src/data/items.h::gItemsInfo[ITEM_CLAW_FOSSIL].pluralName	Claw Fossils	Fósiles Garra
 src/data/items.h::gItemsInfo[ITEM_ARMOR_FOSSIL].name	Armor Fossil	Fósil Coraza
+src/data/items.h::gItemsInfo[ITEM_ARMOR_FOSSIL].pluralName	Armor Fossils	Fósiles Coraza
 src/data/items.h::gItemsInfo[ITEM_ARMOR_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's head.	Un fragmento del\ncollar de un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_SKULL_FOSSIL].name	Skull Fossil	Fósil Cráneo
+src/data/items.h::gItemsInfo[ITEM_SKULL_FOSSIL].pluralName	Skull Fossils	Fósiles Cráneo
 src/data/items.h::gItemsInfo[ITEM_SKULL_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's collar.	Un fragmento de la\ncabeza de un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_COVER_FOSSIL].name	Cover Fossil	Fósil Tapa
+src/data/items.h::gItemsInfo[ITEM_COVER_FOSSIL].pluralName	Cover Fossils	Fósiles Tapa
 src/data/items.h::gItemsInfo[ITEM_COVER_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's back.	Un fragmento de la\nespalda de un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_PLUME_FOSSIL].name	Plume Fossil	Fósil Pluma
+src/data/items.h::gItemsInfo[ITEM_PLUME_FOSSIL].pluralName	Plume Fossils	Fósiles Pluma
 src/data/items.h::gItemsInfo[ITEM_PLUME_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's wing.	Un fragmento del\nala de un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_JAW_FOSSIL].name	Jaw Fossil	Fósil Mandíbula
+src/data/items.h::gItemsInfo[ITEM_JAW_FOSSIL].pluralName	Jaw Fossils	Fósiles Mandíbula
 src/data/items.h::gItemsInfo[ITEM_JAW_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's large jaw.	Trozo de mandíbula\nde un Pokémon\nprehistórico.
 src/data/items.h::gItemsInfo[ITEM_SAIL_FOSSIL].name	Sail Fossil	Fósil Aleta
+src/data/items.h::gItemsInfo[ITEM_SAIL_FOSSIL].pluralName	Sail Fossils	Fósiles Aleta
 src/data/items.h::gItemsInfo[ITEM_SAIL_FOSSIL].description	A piece of a\nprehistoric Poké-\nmon's skin sail.	Un fragmento de la\nvela de piel de un\nPokémon prehistórico.
 src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_BIRD].name	Fossilized Bird	Ornitofósil
+src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_BIRD].pluralName	Fossilized Birds	Ornitofósiles
 src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_BIRD].description	A fossil of an\nancient, sky-\nsoaring Pokémon.	Un fósil de un Pokémon\nantiguo que volaba por\nel cielo.
 src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_FISH].name	Fossilized Fish	Ictiofósil
 src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_FISH].pluralName	Fossilized Fish	Ictiofósiles
 src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_DRAKE].name	Fossilized Drake	Dracofósil
+src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_DRAKE].pluralName	Fossilized Drakes	Dracofósiles
 src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_DRAKE].description	A fossil of an\nancient, land-\nroaming Pokémon.	Un fósil de un Pokémon\nantiguo que vagaba por\nla tierra.
 src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_DINO].name	Fossilized Dino	Plesiofósil
+src/data/items.h::gItemsInfo[ITEM_FOSSILIZED_DINO].pluralName	Fossilized Dinos	Plesiofósiles
 src/data/items.h::gItemsInfo[ITEM_GROWTH_MULCH].name	Growth Mulch	Abono Rápido
 src/data/items.h::gItemsInfo[ITEM_GROWTH_MULCH].pluralName	Growth Mulch	Abonos Rápidos
 src/data/items.h::gItemsInfo[ITEM_GROWTH_MULCH].description	A fertilizer that\naccelerates the\ngrowth of Berries.	Un fertilizante que\nacelera crecimiento\nde bayas.
@@ -658,22 +818,31 @@ src/data/items.h::gItemsInfo[ITEM_AMAZE_MULCH].name	Amaze Mulch	Abono Insólito
 src/data/items.h::gItemsInfo[ITEM_AMAZE_MULCH].pluralName	Amaze Mulch	Abonos Insólitos
 src/data/items.h::gItemsInfo[ITEM_AMAZE_MULCH].description	A fertilizer Rich\nSurprising and\nBoosting as well.	Un fertilizante\nRico Sorpresivo y\ntambién Impulsor.
 src/data/items.h::gItemsInfo[ITEM_RED_APRICORN].name	Red Apricorn	Bonguri Rojo
+src/data/items.h::gItemsInfo[ITEM_RED_APRICORN].pluralName	Red Apricorns	Bonguris Rojos
 src/data/items.h::gItemsInfo[ITEM_RED_APRICORN].description	A red apricorn.\nIt assails your\nnostrils.	Un Bonguri rojo. Te\nasalta con su olor.
 src/data/items.h::gItemsInfo[ITEM_BLUE_APRICORN].name	Blue Apricorn	Bonguri Azul
+src/data/items.h::gItemsInfo[ITEM_BLUE_APRICORN].pluralName	Blue Apricorns	Bonguris Azules
 src/data/items.h::gItemsInfo[ITEM_BLUE_APRICORN].description	A blue apricorn.\nIt smells a bit\nlike grass.	Un Bonguri azul.\nHuele un poco a\nhierba.
 src/data/items.h::gItemsInfo[ITEM_YELLOW_APRICORN].name	Yellow Apricorn	Bonguri Amarillo
+src/data/items.h::gItemsInfo[ITEM_YELLOW_APRICORN].pluralName	Yellow Apricorns	Bonguris Amarillos
 src/data/items.h::gItemsInfo[ITEM_YELLOW_APRICORN].description	A yellow apricorn.\nIt has an invigor-\nating scent.	Un Bonguri amarillo.\nTiene un aroma\nrevitalizante.
 src/data/items.h::gItemsInfo[ITEM_GREEN_APRICORN].name	Green Apricorn	Bonguri Verde
+src/data/items.h::gItemsInfo[ITEM_GREEN_APRICORN].pluralName	Green Apricorns	Bonguris Verdes
 src/data/items.h::gItemsInfo[ITEM_GREEN_APRICORN].description	A green apricorn.\nIt has a strange,\naromatic scent.	Un Bonguri verde.\nTiene un aroma extraño\ny aromático.
 src/data/items.h::gItemsInfo[ITEM_PINK_APRICORN].name	Pink Apricorn	Bonguri Rosa
+src/data/items.h::gItemsInfo[ITEM_PINK_APRICORN].pluralName	Pink Apricorns	Bonguris Rosas
 src/data/items.h::gItemsInfo[ITEM_PINK_APRICORN].description	A pink apricorn.\nIt has a nice,\nsweet scent.	Un Bonguri rosa.\nTiene un aroma\nagradable y dulce.
 src/data/items.h::gItemsInfo[ITEM_WHITE_APRICORN].name	White Apricorn	Bonguri Blanco
+src/data/items.h::gItemsInfo[ITEM_WHITE_APRICORN].pluralName	White Apricorns	Bonguris Blancos
 src/data/items.h::gItemsInfo[ITEM_WHITE_APRICORN].description	A white apricorn.\nIt doesn't smell\nlike anything.	Un Bonguri blanco.\nNo huele a nada.
 src/data/items.h::gItemsInfo[ITEM_BLACK_APRICORN].name	Black Apricorn	Bonguri Negro
+src/data/items.h::gItemsInfo[ITEM_BLACK_APRICORN].pluralName	Black Apricorns	Bonguris Negros
 src/data/items.h::gItemsInfo[ITEM_BLACK_APRICORN].description	A black apricorn.\nIt has an inde-\nscribable scent.	Un Bonguri negro.\nTiene un aroma\nindescriptible.
 src/data/items.h::gItemsInfo[ITEM_WISHING_PIECE].name	Wishing Piece	Trozo Deseo
+src/data/items.h::gItemsInfo[ITEM_WISHING_PIECE].pluralName	Wishing Pieces	Trozos Deseo
 src/data/items.h::gItemsInfo[ITEM_WISHING_PIECE].description	Throw into a\n{PKMN} Den to attract\nDynamax Pokémon.	Activa una incursión\nDinamax al lanzarlo a\nun nido Pokémon.
 src/data/items.h::gItemsInfo[ITEM_GALARICA_TWIG].name	Galarica Twig	Rama de Galanuez
+src/data/items.h::gItemsInfo[ITEM_GALARICA_TWIG].pluralName	Galarica Twigs	Ramas de Galanuez
 src/data/items.h::gItemsInfo[ITEM_GALARICA_TWIG].description	A twig from a tree\nin Galar called\nGalarica.	Una rama de un árbol\nen Galar llamado\ngalanuez.
 src/data/items.h::gItemsInfo[ITEM_ARMORITE_ORE].name	Armorite Ore	Duralium
 src/data/items.h::gItemsInfo[ITEM_ARMORITE_ORE].pluralName	Armorite Ore	Duralium
@@ -716,109 +885,169 @@ src/data/items.h::gItemsInfo[ITEM_RETRO_MAIL].name	Retro Mail	Carta Retro
 src/data/items.h::gItemsInfo[ITEM_RETRO_MAIL].pluralName	Retro Mail	Cartas Retro
 src/data/items.h::gItemsInfo[ITEM_RETRO_MAIL].description	Mail featuring the\ndrawings of three\nPokémon.	Una Carta con\ndibujos de tres\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_FIRE_STONE].name	Fire Stone	Piedra Fuego
+src/data/items.h::gItemsInfo[ITEM_FIRE_STONE].pluralName	Fire Stones	Piedras Fuego
 src/data/items.h::gItemsInfo[ITEM_WATER_STONE].name	Water Stone	Piedra Agua
+src/data/items.h::gItemsInfo[ITEM_WATER_STONE].pluralName	Water Stones	Piedras Agua
 src/data/items.h::gItemsInfo[ITEM_THUNDER_STONE].name	Thunder Stone	Piedra Trueno
+src/data/items.h::gItemsInfo[ITEM_THUNDER_STONE].pluralName	Thunder Stones	Piedras Trueno
 src/data/items.h::gItemsInfo[ITEM_LEAF_STONE].name	Leaf Stone	Piedra Hoja
+src/data/items.h::gItemsInfo[ITEM_LEAF_STONE].pluralName	Leaf Stones	Piedras Hoja
 src/data/items.h::gItemsInfo[ITEM_ICE_STONE].name	Ice Stone	Piedra Hielo
+src/data/items.h::gItemsInfo[ITEM_ICE_STONE].pluralName	Ice Stones	Piedras Hielo
 src/data/items.h::gItemsInfo[ITEM_SUN_STONE].name	Sun Stone	Piedra Solar
+src/data/items.h::gItemsInfo[ITEM_SUN_STONE].pluralName	Sun Stones	Piedras Solares
 src/data/items.h::gItemsInfo[ITEM_MOON_STONE].name	Moon Stone	Piedra Lunar
+src/data/items.h::gItemsInfo[ITEM_MOON_STONE].pluralName	Moon Stones	Piedras Lunares
 src/data/items.h::gItemsInfo[ITEM_SHINY_STONE].name	Shiny Stone	Piedra Día
+src/data/items.h::gItemsInfo[ITEM_SHINY_STONE].pluralName	Shiny Stones	Piedras Día
 src/data/items.h::gItemsInfo[ITEM_DUSK_STONE].name	Dusk Stone	Piedra Noche
+src/data/items.h::gItemsInfo[ITEM_DUSK_STONE].pluralName	Dusk Stones	Piedras Noche
 src/data/items.h::gItemsInfo[ITEM_DAWN_STONE].name	Dawn Stone	Piedra Alba
+src/data/items.h::gItemsInfo[ITEM_DAWN_STONE].pluralName	Dawn Stones	Piedras Alba
 src/data/items.h::gItemsInfo[ITEM_SWEET_APPLE].name	Sweet Apple	Manzana Dulce
+src/data/items.h::gItemsInfo[ITEM_SWEET_APPLE].pluralName	Sweet Apples	Manzanas Dulces
 src/data/items.h::gItemsInfo[ITEM_SWEET_APPLE].description	A very sweet apple\nthat makes certain\nPokémon evolve.	Manzana muy dulce que\nhace evolucionar a un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_TART_APPLE].name	Tart Apple	Manzana Ácida
+src/data/items.h::gItemsInfo[ITEM_TART_APPLE].pluralName	Tart Apples	Manzanas Ácidas
 src/data/items.h::gItemsInfo[ITEM_TART_APPLE].description	A very tart apple\nthat makes certain\nPokémon evolve.	Manzana muy ácida que\nhace evolucionar a un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_CRACKED_POT].name	Cracked Pot	Tetera Agrietada
+src/data/items.h::gItemsInfo[ITEM_CRACKED_POT].pluralName	Cracked Pots	Teteras Agrietadas
 src/data/items.h::gItemsInfo[ITEM_CRACKED_POT].description	A cracked teapot\nthat makes certain\nPokémon evolve.	Tetera agrietada que\nhace evolucionar a un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_CHIPPED_POT].name	Chipped Pot	Tetera Rota
+src/data/items.h::gItemsInfo[ITEM_CHIPPED_POT].pluralName	Chipped Pots	Teteras Rotas
 src/data/items.h::gItemsInfo[ITEM_CHIPPED_POT].description	A chipped teapot\nthat makes certain\nPokémon evolve.	Tetera astillada que\nhace evolucionar a un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_GALARICA_CUFF].name	Galarica Cuff	Brazal Galanuez
+src/data/items.h::gItemsInfo[ITEM_GALARICA_CUFF].pluralName	Galarica Cuffs	Brazales Galanuez
 src/data/items.h::gItemsInfo[ITEM_GALARICA_CUFF].description	A cuff from Galar\nthat makes certain\nPokémon evolve.	Pulsera de Galar que\nhace evolucionar a un\nPokémon.
 src/data/items.h::gItemsInfo[ITEM_GALARICA_WREATH].name	Galarica Wreath	Corona Galanuez
+src/data/items.h::gItemsInfo[ITEM_GALARICA_WREATH].pluralName	Galarica Wreaths	Coronas Galanuez
 src/data/items.h::gItemsInfo[ITEM_GALARICA_WREATH].description	A wreath made in\nGalar. Makes some\nPokémon evolve.	Corona de Galar que\nhace evolucionar a\nun Pokémon.
 src/data/items.h::gItemsInfo[ITEM_DRAGON_SCALE].name	Dragon Scale	Escama Dragón
+src/data/items.h::gItemsInfo[ITEM_DRAGON_SCALE].pluralName	Dragon Scales	Escamas Dragón
 src/data/items.h::gItemsInfo[ITEM_DRAGON_SCALE].description	A strange scale\nheld by Dragon-\ntype Pokémon.	Una extraña escama\nsostenida por Pokémon\nde tipo Dragón.
 src/data/items.h::gItemsInfo[ITEM_UPGRADE].name	Upgrade	Mejora
+src/data/items.h::gItemsInfo[ITEM_UPGRADE].pluralName	Upgrades	Mejoras
 src/data/items.h::gItemsInfo[ITEM_UPGRADE].description	A peculiar box made\nby Silph Co.	Una caja peculiar\nhecha por Silph Co.
+src/data/items.h::gItemsInfo[ITEM_PROTECTOR].pluralName	Protectors	Protectores
 src/data/items.h::gItemsInfo[ITEM_PROTECTOR].description	Loved by a certain\nPokémon. It's stiff\nand heavy.	Amado por cierto\nPokémon. Es rígido\ny pesado.
 src/data/items.h::gItemsInfo[ITEM_ELECTIRIZER].name	Electirizer	Electrificador
+src/data/items.h::gItemsInfo[ITEM_ELECTIRIZER].pluralName	Electirizers	Electrificadores
 src/data/items.h::gItemsInfo[ITEM_ELECTIRIZER].description	Loved by a certain\nPokémon. It's full\nof electric energy.	Amado por cierto\nPokémon. Está lleno de\nenergía eléctrica.
 src/data/items.h::gItemsInfo[ITEM_MAGMARIZER].name	Magmarizer	Magmatizador
+src/data/items.h::gItemsInfo[ITEM_MAGMARIZER].pluralName	Magmarizers	Magmatizadores
 src/data/items.h::gItemsInfo[ITEM_MAGMARIZER].description	Loved by a certain\nPokémon. It's full\nof magma energy.	Amado por cierto\nPokémon. Está lleno de\nenergía magmática.
 src/data/items.h::gItemsInfo[ITEM_DUBIOUS_DISC].name	Dubious Disc	Disco Extraño
+src/data/items.h::gItemsInfo[ITEM_DUBIOUS_DISC].pluralName	Dubious Discs	Discos Extraños
 src/data/items.h::gItemsInfo[ITEM_DUBIOUS_DISC].description	A clear device\noverflowing with\ndubious data.	Un dispositivo\nclaro rebosante de\ndatos dudosos.
 src/data/items.h::gItemsInfo[ITEM_REAPER_CLOTH].name	Reaper Cloth	Tela Terrible
+src/data/items.h::gItemsInfo[ITEM_REAPER_CLOTH].pluralName	Reaper Cloths	Telas Terribles
 src/data/items.h::gItemsInfo[ITEM_REAPER_CLOTH].description	Loved by a certain\nPokémon. Imbued\nwith spirit energy.	Tela con energía\nespiritual que gusta a\ncierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_PRISM_SCALE].name	Prism Scale	Escama Bella
+src/data/items.h::gItemsInfo[ITEM_PRISM_SCALE].pluralName	Prism Scales	Escamas Bellas
 src/data/items.h::gItemsInfo[ITEM_PRISM_SCALE].description	A mysterious scale\nthat evolves a\ncertain Pokémon.	Escama brillante que\nhace evolucionar a\ncierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_WHIPPED_DREAM].name	Whipped Dream	Dulce de Nata
+src/data/items.h::gItemsInfo[ITEM_WHIPPED_DREAM].pluralName	Whipped Dreams	Dulces de Nata
 src/data/items.h::gItemsInfo[ITEM_WHIPPED_DREAM].description	A soft and sweet\ntreat loved by\na certain Pokémon.	Un dulce suave y\nesponjoso amado\npor cierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_SACHET].name	Sachet	Saquito Fragante
+src/data/items.h::gItemsInfo[ITEM_SACHET].pluralName	Sachets	Saquitos Fragantes
 src/data/items.h::gItemsInfo[ITEM_SACHET].description	A sachet of strong\nperfumes, loved by\na certain Pokémon.	Un saquito lleno de\nperfumes amados\npor cierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_OVAL_STONE].name	Oval Stone	Piedra Oval
+src/data/items.h::gItemsInfo[ITEM_OVAL_STONE].pluralName	Oval Stones	Piedras Ovales
 src/data/items.h::gItemsInfo[ITEM_OVAL_STONE].description	Peculiar stone\nthat evolves a\ncertain Pokémon.	Piedra ovalada que\nhace evolucionar a\ncierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_STRAWBERRY_SWEET].name	Strawberry Sweet	Confite Fresa
+src/data/items.h::gItemsInfo[ITEM_STRAWBERRY_SWEET].pluralName	Strawberry Sweets	Confites Fresa
 src/data/items.h::gItemsInfo[ITEM_STRAWBERRY_SWEET].description	Strawberry-shaped\nsweet loved by\nMilcery.	Un dulce con forma\nde fresa amado por\nMilcery.
 src/data/items.h::gItemsInfo[ITEM_LOVE_SWEET].name	Love Sweet	Confite Corazón
+src/data/items.h::gItemsInfo[ITEM_LOVE_SWEET].pluralName	Love Sweets	Confites Corazón
 src/data/items.h::gItemsInfo[ITEM_LOVE_SWEET].description	A heart-shaped\nsweet loved by\nMilcery.	Un dulce con forma\nde corazón amado\npor Milcery.
 src/data/items.h::gItemsInfo[ITEM_BERRY_SWEET].name	Berry Sweet	Confite Fruto
+src/data/items.h::gItemsInfo[ITEM_BERRY_SWEET].pluralName	Berry Sweets	Confites Fruto
 src/data/items.h::gItemsInfo[ITEM_BERRY_SWEET].description	A berry-shaped\nsweet loved by\nMilcery.	Un dulce con forma\nde baya amado por\nMilcery.
 src/data/items.h::gItemsInfo[ITEM_CLOVER_SWEET].name	Clover Sweet	Confite Trébol
+src/data/items.h::gItemsInfo[ITEM_CLOVER_SWEET].pluralName	Clover Sweets	Confites Trébol
 src/data/items.h::gItemsInfo[ITEM_CLOVER_SWEET].description	A clover-shaped\nsweet loved by\nMilcery.	Un dulce con forma\nde trébol amado por\nMilcery.
 src/data/items.h::gItemsInfo[ITEM_FLOWER_SWEET].name	Flower Sweet	Confite Flor
+src/data/items.h::gItemsInfo[ITEM_FLOWER_SWEET].pluralName	Flower Sweets	Confites Flor
 src/data/items.h::gItemsInfo[ITEM_FLOWER_SWEET].description	A flower-shaped\nsweet loved by\nMilcery.	Un dulce con forma\nde flor amado por\nMilcery.
 src/data/items.h::gItemsInfo[ITEM_STAR_SWEET].name	Star Sweet	Confite Estrella
+src/data/items.h::gItemsInfo[ITEM_STAR_SWEET].pluralName	Star Sweets	Confites Estrella
 src/data/items.h::gItemsInfo[ITEM_STAR_SWEET].description	A star-shaped\nsweet loved by\nMilcery.	Un dulce con forma\nde estrella amado\npor Milcery.
 src/data/items.h::gItemsInfo[ITEM_RIBBON_SWEET].name	Ribbon Sweet	Confite Lazo
+src/data/items.h::gItemsInfo[ITEM_RIBBON_SWEET].pluralName	Ribbon Sweets	Confites Lazo
 src/data/items.h::gItemsInfo[ITEM_RIBBON_SWEET].description	A ribbon-shaped\nsweet loved by\nMilcery.	Un dulce con forma\nde cinta amado por\nMilcery.
 src/data/items.h::gItemsInfo[ITEM_EVERSTONE].name	Everstone	Piedra Eterna
+src/data/items.h::gItemsInfo[ITEM_EVERSTONE].pluralName	Everstones	Piedras Eternas
 src/data/items.h::gItemsInfo[ITEM_EVERSTONE].description	A wondrous hold\nitem that prevents\nevolution.	Un objeto\nmaravilloso que\nimpide la evolución.
 src/data/items.h::gItemsInfo[ITEM_RED_NECTAR].name	Red Nectar	Néctar Rojo
+src/data/items.h::gItemsInfo[ITEM_RED_NECTAR].pluralName	Red Nectars	Néctares Rojos
 src/data/items.h::gItemsInfo[ITEM_YELLOW_NECTAR].name	Yellow Nectar	Néctar Amarillo
+src/data/items.h::gItemsInfo[ITEM_YELLOW_NECTAR].pluralName	Yellow Nectars	Néctares Amarillos
 src/data/items.h::gItemsInfo[ITEM_PINK_NECTAR].name	Pink Nectar	Néctar Rosa
+src/data/items.h::gItemsInfo[ITEM_PINK_NECTAR].pluralName	Pink Nectars	Néctares Rosas
 src/data/items.h::gItemsInfo[ITEM_PURPLE_NECTAR].name	Purple Nectar	Néctar Morado
+src/data/items.h::gItemsInfo[ITEM_PURPLE_NECTAR].pluralName	Purple Nectars	Néctares Morados
 src/data/items.h::gItemsInfo[ITEM_FLAME_PLATE].name	Flame Plate	Tabla Llama
+src/data/items.h::gItemsInfo[ITEM_FLAME_PLATE].pluralName	Flame Plates	Tablas Llama
 src/data/items.h::gItemsInfo[ITEM_FLAME_PLATE].description	A tablet that ups\nthe power of\nFire-type moves.	Tabla que potencia\nlos movimientos de\ntipo Fuego.
 src/data/items.h::gItemsInfo[ITEM_SPLASH_PLATE].name	Splash Plate	Tabla Linfa
+src/data/items.h::gItemsInfo[ITEM_SPLASH_PLATE].pluralName	Splash Plates	Tablas Linfa
 src/data/items.h::gItemsInfo[ITEM_SPLASH_PLATE].description	A tablet that ups\nthe power of\nWater-type moves.	Tabla que potencia\nlos movimientos de\ntipo Agua.
 src/data/items.h::gItemsInfo[ITEM_ZAP_PLATE].name	Zap Plate	Tabla Trueno
+src/data/items.h::gItemsInfo[ITEM_ZAP_PLATE].pluralName	Zap Plates	Tablas Trueno
 src/data/items.h::gItemsInfo[ITEM_ZAP_PLATE].description	A tablet that ups\nthe power of Elec-\ntric-type moves.	Tabla que potencia\nlos movimientos de\ntipo Eléctrico.
 src/data/items.h::gItemsInfo[ITEM_MEADOW_PLATE].name	Meadow Plate	Tabla Pradal
+src/data/items.h::gItemsInfo[ITEM_MEADOW_PLATE].pluralName	Meadow Plates	Tablas Pradal
 src/data/items.h::gItemsInfo[ITEM_MEADOW_PLATE].description	A tablet that ups\nthe power of\nGrass-type moves.	Tabla que potencia\nlos movimientos de\ntipo Planta.
 src/data/items.h::gItemsInfo[ITEM_ICICLE_PLATE].name	Icicle Plate	Tabla Helada
+src/data/items.h::gItemsInfo[ITEM_ICICLE_PLATE].pluralName	Icicle Plates	Tablas Heladas
 src/data/items.h::gItemsInfo[ITEM_ICICLE_PLATE].description	A tablet that ups\nthe power of\nIce-type moves.	Tabla que potencia\nlos movimientos de\ntipo Hielo.
 src/data/items.h::gItemsInfo[ITEM_FIST_PLATE].name	Fist Plate	Tabla Fuerte
+src/data/items.h::gItemsInfo[ITEM_FIST_PLATE].pluralName	Fist Plates	Tablas Fuertes
 src/data/items.h::gItemsInfo[ITEM_FIST_PLATE].description	A tablet that ups\nthe power of Fight-\ning-type moves.	Tabla que potencia\nlos movimientos de\ntipo Lucha.
 src/data/items.h::gItemsInfo[ITEM_TOXIC_PLATE].name	Toxic Plate	Tabla Tóxica
+src/data/items.h::gItemsInfo[ITEM_TOXIC_PLATE].pluralName	Toxic Plates	Tablas Tóxicas
 src/data/items.h::gItemsInfo[ITEM_TOXIC_PLATE].description	A tablet that ups\nthe power of\nPoison-type moves.	Tabla que potencia\nlos movimientos de\ntipo Veneno.
 src/data/items.h::gItemsInfo[ITEM_EARTH_PLATE].name	Earth Plate	Tabla Terrax
+src/data/items.h::gItemsInfo[ITEM_EARTH_PLATE].pluralName	Earth Plates	Tablas Terrax
 src/data/items.h::gItemsInfo[ITEM_EARTH_PLATE].description	A tablet that ups\nthe power of\nGround-type moves.	Tabla que potencia\nlos movimientos de\ntipo Tierra.
 src/data/items.h::gItemsInfo[ITEM_SKY_PLATE].name	Sky Plate	Tabla Cielo
+src/data/items.h::gItemsInfo[ITEM_SKY_PLATE].pluralName	Sky Plates	Tablas Cielo
 src/data/items.h::gItemsInfo[ITEM_SKY_PLATE].description	A tablet that ups\nthe power of\nFlying-type moves.	Tabla que potencia\nlos movimientos de\ntipo Volador.
 src/data/items.h::gItemsInfo[ITEM_MIND_PLATE].name	Mind Plate	Tabla Mental
+src/data/items.h::gItemsInfo[ITEM_MIND_PLATE].pluralName	Mind Plates	Tablas Mentales
 src/data/items.h::gItemsInfo[ITEM_MIND_PLATE].description	A tablet that ups\nthe power of Psy\nchic-type moves.	Tabla que potencia\nlos movimientos de\ntipo Psíquico.
 src/data/items.h::gItemsInfo[ITEM_INSECT_PLATE].name	Insect Plate	Tabla Bicho
+src/data/items.h::gItemsInfo[ITEM_INSECT_PLATE].pluralName	Insect Plates	Tablas Bicho
 src/data/items.h::gItemsInfo[ITEM_INSECT_PLATE].description	A tablet that ups\nthe power of\nBug-type moves.	Tabla que potencia\nlos movimientos de\ntipo Bicho.
 src/data/items.h::gItemsInfo[ITEM_STONE_PLATE].name	Stone Plate	Tabla Pétrea
+src/data/items.h::gItemsInfo[ITEM_STONE_PLATE].pluralName	Stone Plates	Tablas Pétreas
 src/data/items.h::gItemsInfo[ITEM_STONE_PLATE].description	A tablet that ups\nthe power of\nRock-type moves.	Tabla que potencia\nlos movimientos de\ntipo Roca.
 src/data/items.h::gItemsInfo[ITEM_SPOOKY_PLATE].name	Spooky Plate	Tabla Terror
+src/data/items.h::gItemsInfo[ITEM_SPOOKY_PLATE].pluralName	Spooky Plates	Tablas Terror
 src/data/items.h::gItemsInfo[ITEM_SPOOKY_PLATE].description	A tablet that ups\nthe power of\nGhost-type moves.	Tabla que potencia\nlos movimientos de\ntipo Fantasma.
 src/data/items.h::gItemsInfo[ITEM_DRACO_PLATE].name	Draco Plate	Tabla Draco
+src/data/items.h::gItemsInfo[ITEM_DRACO_PLATE].pluralName	Draco Plates	Tablas Draco
 src/data/items.h::gItemsInfo[ITEM_DRACO_PLATE].description	A tablet that ups\nthe power of\nDragon-type moves.	Tabla que potencia\nlos movimientos de\ntipo Dragón.
 src/data/items.h::gItemsInfo[ITEM_DREAD_PLATE].name	Dread Plate	Tabla Oscura
+src/data/items.h::gItemsInfo[ITEM_DREAD_PLATE].pluralName	Dread Plates	Tablas Oscuras
 src/data/items.h::gItemsInfo[ITEM_DREAD_PLATE].description	A tablet that ups\nthe power of\nDark-type moves.	Tabla que potencia\nlos movimientos de\ntipo Siniestro.
 src/data/items.h::gItemsInfo[ITEM_IRON_PLATE].name	Iron Plate	Tabla Acero
+src/data/items.h::gItemsInfo[ITEM_IRON_PLATE].pluralName	Iron Plates	Tablas Acero
 src/data/items.h::gItemsInfo[ITEM_IRON_PLATE].description	A tablet that ups\nthe power of\nSteel-type moves.	Tabla que potencia\nlos movimientos de\ntipo Acero.
 src/data/items.h::gItemsInfo[ITEM_PIXIE_PLATE].name	Pixie Plate	Tabla Duende
+src/data/items.h::gItemsInfo[ITEM_PIXIE_PLATE].pluralName	Pixie Plates	Tablas Duende
 src/data/items.h::gItemsInfo[ITEM_PIXIE_PLATE].description	A tablet that ups\nthe power of\nFairy-type moves.	Tabla que potencia\nlos movimientos de\ntipo Hada.
 src/data/items.h::gItemsInfo[ITEM_DOUSE_DRIVE].name	Douse Drive	HidroROM
+src/data/items.h::gItemsInfo[ITEM_DOUSE_DRIVE].pluralName	Douse Drives	HidroROM
 src/data/items.h::gItemsInfo[ITEM_DOUSE_DRIVE].description	Changes Genesect's\nTechno Blast to\nWater-type.	Cambia ataque Tecno\nshock de Genesect a\ntipo Agua.
 src/data/items.h::gItemsInfo[ITEM_SHOCK_DRIVE].name	Shock Drive	FulgoROM
+src/data/items.h::gItemsInfo[ITEM_SHOCK_DRIVE].pluralName	Shock Drives	FulgoROM
 src/data/items.h::gItemsInfo[ITEM_SHOCK_DRIVE].description	Changes Genesect's\nTechno Blast to\nElectric-type.	Cambia ataque Tecno\nshock de Genesect a\ntipo Eléctrico.
 src/data/items.h::gItemsInfo[ITEM_BURN_DRIVE].name	Burn Drive	PiroROM
+src/data/items.h::gItemsInfo[ITEM_BURN_DRIVE].pluralName	Burn Drives	PiroROM
 src/data/items.h::gItemsInfo[ITEM_BURN_DRIVE].description	Changes Genesect's\nTechno Blast to\nFire-type.	Cambia ataque Tecno\nshock de Genesect a\ntipo Fuego.
 src/data/items.h::gItemsInfo[ITEM_CHILL_DRIVE].name	Chill Drive	CrioROM
+src/data/items.h::gItemsInfo[ITEM_CHILL_DRIVE].pluralName	Chill Drives	CrioROM
 src/data/items.h::gItemsInfo[ITEM_CHILL_DRIVE].description	Changes Genesect's\nTechno Blast to\nIce-type.	Cambia ataque Tecno\nshock de Genesect a\ntipo Hielo.
 src/data/items.h::gItemsInfo[ITEM_FIRE_MEMORY].name	Fire Memory	Disco Fuego
 src/data/items.h::gItemsInfo[ITEM_FIRE_MEMORY].pluralName	Fire Memories	Discos Fuego
@@ -872,310 +1101,487 @@ src/data/items.h::gItemsInfo[ITEM_FAIRY_MEMORY].name	Fairy Memory	Disco Hada
 src/data/items.h::gItemsInfo[ITEM_FAIRY_MEMORY].pluralName	Fairy Memories	Discos Hada
 src/data/items.h::gItemsInfo[ITEM_FAIRY_MEMORY].description	A disc with Fairy\ntype data. It swaps\nSilvally's type.	Disco con datos que\ncambia a Hada el\ntipo de Silvally.
 src/data/items.h::gItemsInfo[ITEM_RUSTED_SWORD].name	Rusted Sword	Espada Oxidada
+src/data/items.h::gItemsInfo[ITEM_RUSTED_SWORD].pluralName	Rusted Swords	Espadas Oxidadas
 src/data/items.h::gItemsInfo[ITEM_RUSTED_SWORD].description	A rusty sword. A\nhero used it to\nhalt a disaster.	Espada oxidada con\nla que un héroe\nevitó un desastre.
 src/data/items.h::gItemsInfo[ITEM_RUSTED_SHIELD].name	Rusted Shield	Escudo Oxidado
+src/data/items.h::gItemsInfo[ITEM_RUSTED_SHIELD].pluralName	Rusted Shields	Escudos Oxidados
 src/data/items.h::gItemsInfo[ITEM_RUSTED_SHIELD].description	A rusty shield. A\nhero used it to\nhalt a disaster.	Un escudo oxidado. Un\nhéroe lo usó para\ndetener un desastre.
 src/data/items.h::gItemsInfo[ITEM_RED_ORB].name	Red Orb	Esfera Roja
+src/data/items.h::gItemsInfo[ITEM_RED_ORB].pluralName	Red Orbs	Esferas Rojas
 src/data/items.h::gItemsInfo[ITEM_RED_ORB].description	A red, glowing orb\nsaid to contain an\nancient power.	Esfera roja que,\nsegún dicen, guarda\nun poder ancestral.
 src/data/items.h::gItemsInfo[ITEM_BLUE_ORB].name	Blue Orb	Esfera Azul
+src/data/items.h::gItemsInfo[ITEM_BLUE_ORB].pluralName	Blue Orbs	Esferas Azules
 src/data/items.h::gItemsInfo[ITEM_BLUE_ORB].description	A blue, glowing orb\nsaid to contain an\nancient power.	Esfera azul que,\nsegún dicen, guarda\nun poder ancestral.
 src/data/items.h::gItemsInfo[ITEM_VENUSAURITE].name	Venusaurite	Venusaurita
+src/data/items.h::gItemsInfo[ITEM_VENUSAURITE].pluralName	Venusaurites	Venusauritas
 src/data/items.h::gItemsInfo[ITEM_VENUSAURITE].description	This stone enables\nVenusaur to Mega\nEvolve in battle.	Con esta piedra,\nVenusaur puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_CHARIZARDITE_X].name	Charizardite X	Charizardita X
+src/data/items.h::gItemsInfo[ITEM_CHARIZARDITE_X].pluralName	Charizardite Xs	Charizarditas X
 src/data/items.h::gItemsInfo[ITEM_CHARIZARDITE_Y].name	Charizardite Y	Charizardita Y
+src/data/items.h::gItemsInfo[ITEM_CHARIZARDITE_Y].pluralName	Charizardite Ys	Charizarditas Y
 src/data/items.h::gItemsInfo[ITEM_BLASTOISINITE].name	Blastoisinite	Blastoisita
+src/data/items.h::gItemsInfo[ITEM_BLASTOISINITE].pluralName	Blastoisinites	Blastoisitas
 src/data/items.h::gItemsInfo[ITEM_BLASTOISINITE].description	This stone enables\nBlastoise to Mega\nEvolve in battle.	Con esta piedra,\nBlastoise puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_BEEDRILLITE].name	Beedrillite	Beedrillita
+src/data/items.h::gItemsInfo[ITEM_BEEDRILLITE].pluralName	Beedrillites	Beedrillitas
 src/data/items.h::gItemsInfo[ITEM_BEEDRILLITE].description	This stone enables\nBeedrill to Mega\nEvolve in battle.	Con esta piedra,\nBeedrill puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_PIDGEOTITE].name	Pidgeotite	Pidgeotita
+src/data/items.h::gItemsInfo[ITEM_PIDGEOTITE].pluralName	Pidgeotites	Pidgeotitas
 src/data/items.h::gItemsInfo[ITEM_PIDGEOTITE].description	This stone enables\nPidgeot to Mega\nEvolve in battle.	Con esta piedra,\nPidgeot puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_ALAKAZITE].name	Alakazite	Alakazamita
+src/data/items.h::gItemsInfo[ITEM_ALAKAZITE].pluralName	Alakazites	Alakazamitas
 src/data/items.h::gItemsInfo[ITEM_ALAKAZITE].description	This stone enables\nAlakazam to Mega\nEvolve in battle.	Con esta piedra,\nAlakazam puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_SLOWBRONITE].name	Slowbronite	Slowbronita
+src/data/items.h::gItemsInfo[ITEM_SLOWBRONITE].pluralName	Slowbronites	Slowbronitas
 src/data/items.h::gItemsInfo[ITEM_SLOWBRONITE].description	This stone enables\nSlowbro to Mega\nEvolve in battle.	Con esta piedra,\nSlowbro puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_GENGARITE].name	Gengarite	Gengarita
+src/data/items.h::gItemsInfo[ITEM_GENGARITE].pluralName	Gengarites	Gengaritas
 src/data/items.h::gItemsInfo[ITEM_GENGARITE].description	This stone enables\nGengar to Mega\nEvolve in battle.	Esta piedra permite que\nGengar megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_KANGASKHANITE].name	Kangaskhanite	Kangaskhanita
+src/data/items.h::gItemsInfo[ITEM_KANGASKHANITE].pluralName	Kangaskhanites	Kangaskhanitas
 src/data/items.h::gItemsInfo[ITEM_KANGASKHANITE].description	This stone enables\nKangaskhan to Mega\nEvolve in battle.	Con esta piedra,\nKangaskhan puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_PINSIRITE].name	Pinsirite	Pinsirita
+src/data/items.h::gItemsInfo[ITEM_PINSIRITE].pluralName	Pinsirites	Pinsiritas
 src/data/items.h::gItemsInfo[ITEM_PINSIRITE].description	This stone enables\nPinsir to Mega\nEvolve in battle.	Esta piedra permite que\nPinsir megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_GYARADOSITE].name	Gyaradosite	Gyaradosita
+src/data/items.h::gItemsInfo[ITEM_GYARADOSITE].pluralName	Gyaradosites	Gyaradositas
 src/data/items.h::gItemsInfo[ITEM_GYARADOSITE].description	This stone enables\nGyarados to Mega\nEvolve in battle.	Con esta piedra,\nGyarados puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_AERODACTYLITE].name	Aerodactylite	Aerodactylita
+src/data/items.h::gItemsInfo[ITEM_AERODACTYLITE].pluralName	Aerodactylites	Aerodactylitas
 src/data/items.h::gItemsInfo[ITEM_AERODACTYLITE].description	This stone enables\nAerodactyl to Mega\nEvolve in battle.	Con esta piedra,\nAerodactyl puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_MEWTWONITE_X].name	Mewtwonite X	Mewtwonita X
-src/data/items.h::gItemsInfo[ITEM_MEWTWONITE_Y].name	Mewtwonite Y	Mewtwonita Y
+src/data/items.h::gItemsInfo[ITEM_MEWTWONITE_X].name	Mewtwonite X	Mewtwoita X
+src/data/items.h::gItemsInfo[ITEM_MEWTWONITE_X].pluralName	Mewtwonite Xs	Mewtwoitas X
+src/data/items.h::gItemsInfo[ITEM_MEWTWONITE_Y].name	Mewtwonite Y	Mewtwoita Y
+src/data/items.h::gItemsInfo[ITEM_MEWTWONITE_Y].pluralName	Mewtwonite Ys	Mewtwoitas Y
 src/data/items.h::gItemsInfo[ITEM_AMPHAROSITE].name	Ampharosite	Ampharosita
+src/data/items.h::gItemsInfo[ITEM_AMPHAROSITE].pluralName	Ampharosites	Ampharositas
 src/data/items.h::gItemsInfo[ITEM_AMPHAROSITE].description	This stone enables\nAmpharos to Mega\nEvolve in battle.	Esta piedra permite a\nAmpharos megaevolucionar en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_STEELIXITE].name	Steelixite	Steelixita
+src/data/items.h::gItemsInfo[ITEM_STEELIXITE].pluralName	Steelixites	Steelixitas
 src/data/items.h::gItemsInfo[ITEM_STEELIXITE].description	This stone enables\nSteelix to Mega\nEvolve in battle.	Esta piedra permite a Steelix\nmegaevolucionar en batalla.
 src/data/items.h::gItemsInfo[ITEM_SCIZORITE].name	Scizorite	Scizorita
+src/data/items.h::gItemsInfo[ITEM_SCIZORITE].pluralName	Scizorites	Scizoritas
 src/data/items.h::gItemsInfo[ITEM_SCIZORITE].description	This stone enables\nScizor to Mega\nEvolve in battle.	Esta piedra permite a Scizor\nmegaevolucionar en batalla.
 src/data/items.h::gItemsInfo[ITEM_HERACRONITE].name	Heracronite	Heracrossita
+src/data/items.h::gItemsInfo[ITEM_HERACRONITE].pluralName	Heracronites	Heracrossitas
 src/data/items.h::gItemsInfo[ITEM_HERACRONITE].description	This stone enables\nHeracross to Mega\nEvolve in battle.	Con esta piedra,\nHeracross puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_HOUNDOOMINITE].name	Houndoominite	Houndoomita
+src/data/items.h::gItemsInfo[ITEM_HOUNDOOMINITE].pluralName	Houndoominites	Houndoomitas
 src/data/items.h::gItemsInfo[ITEM_HOUNDOOMINITE].description	This stone enables\nHoundoom to Mega\nEvolve in battle.	Esta piedra permite a\nHoundoom megaevolucionar en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_TYRANITARITE].name	Tyranitarite	Tyranitarita
+src/data/items.h::gItemsInfo[ITEM_TYRANITARITE].pluralName	Tyranitarites	Tyranitaritas
 src/data/items.h::gItemsInfo[ITEM_TYRANITARITE].description	This stone enables\nTyranitar to Mega\nEvolve in battle.	Con esta piedra,\nTyranitar puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_SCEPTILITE].name	Sceptilite	Sceptilita
+src/data/items.h::gItemsInfo[ITEM_SCEPTILITE].pluralName	Sceptilites	Sceptilitas
 src/data/items.h::gItemsInfo[ITEM_SCEPTILITE].description	This stone enables\nSceptile to Mega\nEvolve in battle.	Con esta piedra,\nSceptile puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_BLAZIKENITE].name	Blazikenite	Blazikenita
+src/data/items.h::gItemsInfo[ITEM_BLAZIKENITE].pluralName	Blazikenites	Blazikenitas
 src/data/items.h::gItemsInfo[ITEM_BLAZIKENITE].description	This stone enables\nBlaziken to Mega\nEvolve in battle.	Con esta piedra,\nBlaziken puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_SWAMPERTITE].name	Swampertite	Swampertita
+src/data/items.h::gItemsInfo[ITEM_SWAMPERTITE].pluralName	Swampertites	Swampertitas
 src/data/items.h::gItemsInfo[ITEM_SWAMPERTITE].description	This stone enables\nSwampert to Mega\nEvolve in battle.	Con esta piedra,\nSwampert puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_GARDEVOIRITE].name	Gardevoirite	Gardevoirita
+src/data/items.h::gItemsInfo[ITEM_GARDEVOIRITE].pluralName	Gardevoirites	Gardevoiritas
 src/data/items.h::gItemsInfo[ITEM_GARDEVOIRITE].description	This stone enables\nGardevoir to Mega\nEvolve in battle.	Con esta piedra,\nGardevoir puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_SABLENITE].name	Sablenite	Sableynita
+src/data/items.h::gItemsInfo[ITEM_SABLENITE].pluralName	Sablenites	Sableynitas
 src/data/items.h::gItemsInfo[ITEM_SABLENITE].description	This stone enables\nSableye to Mega\nEvolve in battle.	Con esta piedra,\nSableye puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_MAWILITE].name	Mawilite	Mawilita
+src/data/items.h::gItemsInfo[ITEM_MAWILITE].pluralName	Mawilites	Mawilitas
 src/data/items.h::gItemsInfo[ITEM_MAWILITE].description	This stone enables\nMawile to Mega\nEvolve in battle.	Esta piedra permite que\nMawile megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_AGGRONITE].name	Aggronite	Aggronita
+src/data/items.h::gItemsInfo[ITEM_AGGRONITE].pluralName	Aggronites	Aggronitas
 src/data/items.h::gItemsInfo[ITEM_AGGRONITE].description	This stone enables\nAggron to Mega\nEvolve in battle.	Esta piedra permite que\nAggron megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_MEDICHAMITE].name	Medichamite	Medichamita
+src/data/items.h::gItemsInfo[ITEM_MEDICHAMITE].pluralName	Medichamites	Medichamitas
 src/data/items.h::gItemsInfo[ITEM_MEDICHAMITE].description	This stone enables\nMedicham to Mega\nEvolve in battle.	Con esta piedra,\nMedicham puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_MANECTITE].name	Manectite	Manectricita
+src/data/items.h::gItemsInfo[ITEM_MANECTITE].pluralName	Manectites	Manectricitas
 src/data/items.h::gItemsInfo[ITEM_MANECTITE].description	This stone enables\nManectric to Mega\nEvolve in battle.	Con esta piedra,\nManectric puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_SHARPEDONITE].name	Sharpedonite	Sharpedonita
+src/data/items.h::gItemsInfo[ITEM_SHARPEDONITE].pluralName	Sharpedonites	Sharpedonitas
 src/data/items.h::gItemsInfo[ITEM_SHARPEDONITE].description	This stone enables\nSharpedo to Mega\nEvolve in battle.	Con esta piedra,\nSharpedo puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_CAMERUPTITE].name	Cameruptite	Cameruptita
+src/data/items.h::gItemsInfo[ITEM_CAMERUPTITE].pluralName	Cameruptites	Cameruptitas
 src/data/items.h::gItemsInfo[ITEM_CAMERUPTITE].description	This stone enables\nCamerupt to Mega\nEvolve in battle.	Con esta piedra,\nCamerupt puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_ALTARIANITE].name	Altarianite	Altarianita
+src/data/items.h::gItemsInfo[ITEM_ALTARIANITE].pluralName	Altarianites	Altarianitas
 src/data/items.h::gItemsInfo[ITEM_ALTARIANITE].description	This stone enables\nAltaria to Mega\nEvolve in battle.	Esta piedra permite que\nAltaria megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_BANETTITE].name	Banettite	Banettita
+src/data/items.h::gItemsInfo[ITEM_BANETTITE].pluralName	Banettites	Banettitas
 src/data/items.h::gItemsInfo[ITEM_BANETTITE].description	This stone enables\nBanette to Mega\nEvolve in battle.	Con esta piedra,\nBanette puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_ABSOLITE].name	Absolite	Absolita
+src/data/items.h::gItemsInfo[ITEM_ABSOLITE].pluralName	Absolites	Absolitas
 src/data/items.h::gItemsInfo[ITEM_GLALITITE].name	Glalitite	Glalita
+src/data/items.h::gItemsInfo[ITEM_GLALITITE].pluralName	Glalitites	Glalitas
 src/data/items.h::gItemsInfo[ITEM_GLALITITE].description	This stone enables\nGlalie to Mega\nEvolve in battle.	Esta piedra permite que\nGlalie megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_SALAMENCITE].name	Salamencite	Salamencita
+src/data/items.h::gItemsInfo[ITEM_SALAMENCITE].pluralName	Salamencites	Salamencitas
 src/data/items.h::gItemsInfo[ITEM_SALAMENCITE].description	This stone enables\nSalamence to Mega\nEvolve in battle.	Con esta piedra,\nSalamence puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_METAGROSSITE].name	Metagrossite	Metagrossita
+src/data/items.h::gItemsInfo[ITEM_METAGROSSITE].pluralName	Metagrossites	Metagrossitas
 src/data/items.h::gItemsInfo[ITEM_METAGROSSITE].description	This stone enables\nMetagross to Mega\nEvolve in battle.	Con esta piedra,\nMetagross puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_LATIASITE].name	Latiasite	Latiasita
+src/data/items.h::gItemsInfo[ITEM_LATIASITE].pluralName	Latiasites	Latiasitas
 src/data/items.h::gItemsInfo[ITEM_LATIASITE].description	This stone enables\nLatias to Mega\nEvolve in battle.	Esta piedra permite que\nLatias megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_LATIOSITE].name	Latiosite	Latiosita
+src/data/items.h::gItemsInfo[ITEM_LATIOSITE].pluralName	Latiosites	Latiositas
 src/data/items.h::gItemsInfo[ITEM_LATIOSITE].description	This stone enables\nLatios to Mega\nEvolve in battle.	Esta piedra permite que\nLatios megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_LOPUNNITE].name	Lopunnite	Lopunnita
+src/data/items.h::gItemsInfo[ITEM_LOPUNNITE].pluralName	Lopunnites	Lopunnitas
 src/data/items.h::gItemsInfo[ITEM_LOPUNNITE].description	This stone enables\nLopunny to Mega\nEvolve in battle.	Con esta piedra,\nLopunny puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_GARCHOMPITE].name	Garchompite	Garchompita
-src/data/items.h::gItemsInfo[ITEM_LUCARIONITE].name	Lucarionite	Lucarionita
+src/data/items.h::gItemsInfo[ITEM_GARCHOMPITE].pluralName	Garchompites	Garchompitas
+src/data/items.h::gItemsInfo[ITEM_LUCARIONITE].name	Lucarionite	Lucarita
+src/data/items.h::gItemsInfo[ITEM_LUCARIONITE].pluralName	Lucarionites	Lucaritas
 src/data/items.h::gItemsInfo[ITEM_ABOMASITE].name	Abomasite	Abomasnowita
+src/data/items.h::gItemsInfo[ITEM_ABOMASITE].pluralName	Abomasites	Abomasnowitas
 src/data/items.h::gItemsInfo[ITEM_ABOMASITE].description	This stone enables\nAbomasnow to Mega\nEvolve in battle.	Con esta piedra,\nAbomasnow puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_GALLADITE].name	Galladite	Galladita
+src/data/items.h::gItemsInfo[ITEM_GALLADITE].pluralName	Galladites	Galladitas
 src/data/items.h::gItemsInfo[ITEM_GALLADITE].description	This stone enables\nGallade to Mega\nEvolve in battle.	Con esta piedra,\nGallade puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_AUDINITE].name	Audinite	Audinita
+src/data/items.h::gItemsInfo[ITEM_AUDINITE].pluralName	Audinites	Audinitas
 src/data/items.h::gItemsInfo[ITEM_AUDINITE].description	This stone enables\nAudino to Mega\nEvolve in battle.	Esta piedra permite que\nAudino megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_DIANCITE].name	Diancite	Diancita
+src/data/items.h::gItemsInfo[ITEM_DIANCITE].pluralName	Diancites	Diancitas
 src/data/items.h::gItemsInfo[ITEM_DIANCITE].description	This stone enables\nDiancie to Mega\nEvolve in battle.	Con esta piedra,\nDiancie puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_CLEFABLITE].name	Clefablite	Clefablita
+src/data/items.h::gItemsInfo[ITEM_CLEFABLITE].pluralName	Clefablites	Clefablitas
 src/data/items.h::gItemsInfo[ITEM_CLEFABLITE].description	This stone enables\nClefable to Mega\nEvolve in battle.	Con esta piedra,\nClefable puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_VICTREEBELITE].name	Victreebelite	Victreebelita
+src/data/items.h::gItemsInfo[ITEM_VICTREEBELITE].pluralName	Victreebelites	Victreebelitas
 src/data/items.h::gItemsInfo[ITEM_VICTREEBELITE].description	This stone enables\nVictreebel to Mega\nEvolve in battle.	Con esta piedra,\nVictreebel puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_STARMINITE].name	Starminite	Starminita
+src/data/items.h::gItemsInfo[ITEM_STARMINITE].name	Starminite	Starmita
+src/data/items.h::gItemsInfo[ITEM_STARMINITE].pluralName	Starminites	Starmitas
 src/data/items.h::gItemsInfo[ITEM_STARMINITE].description	This stone enables\nStarmie to Mega\nEvolve in battle.	Con esta piedra,\nStarmie puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_DRAGONINITE].name	Dragoninite	Dragoninita
+src/data/items.h::gItemsInfo[ITEM_DRAGONINITE].name	Dragoninite	Dragonitita
+src/data/items.h::gItemsInfo[ITEM_DRAGONINITE].pluralName	Dragoninites	Dragonititas
 src/data/items.h::gItemsInfo[ITEM_DRAGONINITE].description	This stone enables\nDragonite to Mega\nEvolve in battle.	Con esta piedra,\nDragonite puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_MEGANIUMITE].name	Meganiumite	Meganiumita
+src/data/items.h::gItemsInfo[ITEM_MEGANIUMITE].pluralName	Meganiumites	Meganiumitas
 src/data/items.h::gItemsInfo[ITEM_MEGANIUMITE].description	This stone enables\nMeganium to Mega\nEvolve in battle.	Con esta piedra,\nMeganium puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_FERALIGITE].name	Feraligite	Feraligita
+src/data/items.h::gItemsInfo[ITEM_FERALIGITE].name	Feraligite	Feraligatrita
+src/data/items.h::gItemsInfo[ITEM_FERALIGITE].pluralName	Feraligites	Feraligatritas
 src/data/items.h::gItemsInfo[ITEM_FERALIGITE].description	This stone enables\nFeraligatr to Mega\nEvolve in battle.	Con esta piedra,\nFeraligatr puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_SKARMORITE].name	Skarmorite	Skarmorita
+src/data/items.h::gItemsInfo[ITEM_SKARMORITE].pluralName	Skarmorites	Skarmoritas
 src/data/items.h::gItemsInfo[ITEM_SKARMORITE].description	This stone enables\nSkarmory to Mega\nEvolve in battle.	Con esta piedra,\nSkarmory puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_FROSLASSITE].name	Froslassite	Froslassita
+src/data/items.h::gItemsInfo[ITEM_FROSLASSITE].pluralName	Froslassites	Froslassitas
 src/data/items.h::gItemsInfo[ITEM_FROSLASSITE].description	This stone enables\nFroslass to Mega\nEvolve in battle.	Con esta piedra,\nFroslass puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_EMBOARITE].name	Emboarite	Emboarita
+src/data/items.h::gItemsInfo[ITEM_EMBOARITE].pluralName	Emboarites	Emboaritas
 src/data/items.h::gItemsInfo[ITEM_EMBOARITE].description	This stone enables\nEmboar to Mega\nEvolve in battle.	Esta piedra permite que\nEmboar megaevolucione en\nbatalla.
-src/data/items.h::gItemsInfo[ITEM_EXCADRITE].name	Excadrite	Excadrita
+src/data/items.h::gItemsInfo[ITEM_EXCADRITE].name	Excadrite	Excadrillita
+src/data/items.h::gItemsInfo[ITEM_EXCADRITE].pluralName	Excadrites	Excadrillitas
 src/data/items.h::gItemsInfo[ITEM_EXCADRITE].description	This stone enables\nExcadrill to Mega\nEvolve in battle.	Con esta piedra,\nExcadrill puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_SCOLIPITE].name	Scolipite	Scolipita
+src/data/items.h::gItemsInfo[ITEM_SCOLIPITE].name	Scolipite	Scolipedita
+src/data/items.h::gItemsInfo[ITEM_SCOLIPITE].pluralName	Scolipites	Scolipeditas
 src/data/items.h::gItemsInfo[ITEM_SCOLIPITE].description	This stone enables\nScolipede to Mega\nEvolve in battle.	Con esta piedra,\nScolipede puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_SCRAFTINITE].name	Scraftinite	Scraftinita
+src/data/items.h::gItemsInfo[ITEM_SCRAFTINITE].name	Scraftinite	Scraftita
+src/data/items.h::gItemsInfo[ITEM_SCRAFTINITE].pluralName	Scraftinites	Scraftitas
 src/data/items.h::gItemsInfo[ITEM_SCRAFTINITE].description	This stone enables\nScrafty to Mega\nEvolve in battle.	Con esta piedra,\nScrafty puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_EELEKTROSSITE].name	Eelektrossite	Eelektrossita
+src/data/items.h::gItemsInfo[ITEM_EELEKTROSSITE].pluralName	Eelektrossites	Eelektrossitas
 src/data/items.h::gItemsInfo[ITEM_EELEKTROSSITE].description	This stone enables\nEelektross to Mega\nEvolve in battle.	Con esta piedra,\nEelektross puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_CHANDELURITE].name	Chandelurite	Chandelurita
+src/data/items.h::gItemsInfo[ITEM_CHANDELURITE].pluralName	Chandelurites	Chandeluritas
 src/data/items.h::gItemsInfo[ITEM_CHANDELURITE].description	This stone enables\nChandelure to Mega\nEvolve in battle.	Con esta piedra,\nChandelure puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_CHESNAUGHTITE].name	Chesnaughtite	Chesnaughtita
+src/data/items.h::gItemsInfo[ITEM_CHESNAUGHTITE].pluralName	Chesnaughtites	Chesnaughtitas
 src/data/items.h::gItemsInfo[ITEM_CHESNAUGHTITE].description	This stone enables\nChesnaught to Mega\nEvolve in battle.	Con esta piedra,\nChesnaught puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_DELPHOXITE].name	Delphoxite	Delphoxita
+src/data/items.h::gItemsInfo[ITEM_DELPHOXITE].pluralName	Delphoxites	Delphoxitas
 src/data/items.h::gItemsInfo[ITEM_DELPHOXITE].description	This stone enables\nDelphox to Mega\nEvolve in battle.	Con esta piedra,\nDelphox puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_GRENINJITE].name	Greninjite	Greninjita
+src/data/items.h::gItemsInfo[ITEM_GRENINJITE].name	Greninjite	Greninjanita
+src/data/items.h::gItemsInfo[ITEM_GRENINJITE].pluralName	Greninjites	Greninjanitas
 src/data/items.h::gItemsInfo[ITEM_GRENINJITE].description	This stone enables\nGreninja to Mega\nEvolve in battle.	Con esta piedra,\nGreninja puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_PYROARITE].name	Pyroarite	Pyroarita
+src/data/items.h::gItemsInfo[ITEM_PYROARITE].pluralName	Pyroarites	Pyroaritas
 src/data/items.h::gItemsInfo[ITEM_PYROARITE].description	This stone enables\nPyroar to Mega\nEvolve in battle.	Esta piedra permite que\nPyroar megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_FLOETTITE].name	Floettite	Floettita
+src/data/items.h::gItemsInfo[ITEM_FLOETTITE].pluralName	Floettites	Floettitas
 src/data/items.h::gItemsInfo[ITEM_FLOETTITE].description	This stone enables\nFloette to Mega\nEvolve in battle.	Esta piedra permite que\nFloette megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_MALAMARITE].name	Malamarite	Malamarita
+src/data/items.h::gItemsInfo[ITEM_MALAMARITE].pluralName	Malamarites	Malamaritas
 src/data/items.h::gItemsInfo[ITEM_MALAMARITE].description	This stone enables\nMalamar to Mega\nEvolve in battle.	Con esta piedra,\nMalamar puede\nmegaevolucionar.
-src/data/items.h::gItemsInfo[ITEM_BARBARACITE].name	Barbaracite	Barbaracita
+src/data/items.h::gItemsInfo[ITEM_BARBARACITE].name	Barbaracite	Barbaraclita
+src/data/items.h::gItemsInfo[ITEM_BARBARACITE].pluralName	Barbaracites	Barbaraclitas
 src/data/items.h::gItemsInfo[ITEM_BARBARACITE].description	This stone enables\nBarbaracle to Mega\nEvolve in battle.	Con esta piedra,\nBarbaracle puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_DRAGALGITE].name	Dragalgite	Dragalgita
+src/data/items.h::gItemsInfo[ITEM_DRAGALGITE].pluralName	Dragalgites	Dragalgitas
 src/data/items.h::gItemsInfo[ITEM_DRAGALGITE].description	This stone enables\nDragalge to Mega\nEvolve in battle.	Con esta piedra,\nDragalge puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_HAWLUCHANITE].name	Hawluchanite	Hawluchanita
+src/data/items.h::gItemsInfo[ITEM_HAWLUCHANITE].pluralName	Hawluchanites	Hawluchanitas
 src/data/items.h::gItemsInfo[ITEM_HAWLUCHANITE].description	This stone enables\nHawlucha to Mega\nEvolve in battle.	Con esta piedra,\nHawlucha puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_ZYGARDITE].name	Zygardite	Zygardita
+src/data/items.h::gItemsInfo[ITEM_ZYGARDITE].pluralName	Zygardites	Zygarditas
 src/data/items.h::gItemsInfo[ITEM_ZYGARDITE].description	This stone enables\nZygarde to Mega\nEvolve in battle.	Con esta piedra,\nZygarde puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_DRAMPANITE].name	Drampanite	Drampanita
+src/data/items.h::gItemsInfo[ITEM_DRAMPANITE].pluralName	Drampanites	Drampanitas
 src/data/items.h::gItemsInfo[ITEM_DRAMPANITE].description	This stone enables\nDrampa to Mega\nEvolve in battle.	Esta piedra permite que\nDrampa megaevolucione en\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_FALINKSITE].name	Falinksite	Falinksita
+src/data/items.h::gItemsInfo[ITEM_FALINKSITE].pluralName	Falinksites	Falinksitas
 src/data/items.h::gItemsInfo[ITEM_FALINKSITE].description	This stone enables\nFalinks to Mega\nEvolve in battle.	Con esta piedra,\nFalinks puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_HEATRANITE].name	Heatranite	Heatranita
+src/data/items.h::gItemsInfo[ITEM_HEATRANITE].pluralName	Heatranites	Heatranitas
 src/data/items.h::gItemsInfo[ITEM_HEATRANITE].description	This stone enables\nHeatran to Mega\nEvolve in battle.	Con esta piedra,\nHeatran puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_DARKRANITE].name	Darkranite	Darkrainita
+src/data/items.h::gItemsInfo[ITEM_DARKRANITE].pluralName	Darkranites	Darkrainitas
 src/data/items.h::gItemsInfo[ITEM_DARKRANITE].description	This stone enables\nDarkrai to Mega\nEvolve in battle.	Con esta piedra,\nDarkrai puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_ZERAORITE].name	Zeraorite	Zeraoranita
+src/data/items.h::gItemsInfo[ITEM_ZERAORITE].pluralName	Zeraorites	Zeraoranitas
 src/data/items.h::gItemsInfo[ITEM_ZERAORITE].description	This stone enables\nZeraora to Mega\nEvolve in battle.	Con esta piedra,\nZeraora puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_CHIMECHITE].name	Chimechite	Chimechita
+src/data/items.h::gItemsInfo[ITEM_CHIMECHITE].pluralName	Chimechites	Chimechitas
 src/data/items.h::gItemsInfo[ITEM_CHIMECHITE].description	This stone enables\nChimecho to Mega\nEvolve in battle.	Con esta piedra,\nChimecho puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_STARAPTITE].name	Staraptite	Staraptorita
+src/data/items.h::gItemsInfo[ITEM_STARAPTITE].pluralName	Staraptites	Staraptoritas
 src/data/items.h::gItemsInfo[ITEM_STARAPTITE].description	This stone enables\nStaraptor to Mega\nEvolve in battle.	Con esta piedra,\nStaraptor puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_GOLURKITE].name	Golurkite	Golurkita
+src/data/items.h::gItemsInfo[ITEM_GOLURKITE].pluralName	Golurkites	Golurkitas
 src/data/items.h::gItemsInfo[ITEM_GOLURKITE].description	This stone enables\nGolurk to Mega\nEvolve in battle.	Esta piedra permite que\nGolurk megaevolucione en\ncombate.
+src/data/items.h::gItemsInfo[ITEM_MEOWSTICITE].name	Meowsticite	Meowsticita
+src/data/items.h::gItemsInfo[ITEM_MEOWSTICITE].pluralName	Meowsticites	Meowsticitas
 src/data/items.h::gItemsInfo[ITEM_MEOWSTICITE].description	This stone enables\nMeowstic to Mega\nEvolve in battle.	Con esta piedra,\nMeowstic puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_CRABOMINITE].name	Crabominite	Crabominablita
+src/data/items.h::gItemsInfo[ITEM_CRABOMINITE].pluralName	Crabominites	Crabominablitas
 src/data/items.h::gItemsInfo[ITEM_CRABOMINITE].description	This stone enables\nCrabominable to\nMega in battle.	Con esta piedra,\nCrabominable puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_GOLISOPITE].name	Golisopite	Golisopodita
+src/data/items.h::gItemsInfo[ITEM_GOLISOPITE].pluralName	Golisopites	Golisopoditas
 src/data/items.h::gItemsInfo[ITEM_GOLISOPITE].description	This stone enables\nGolisopod to Mega\nEvolve in battle.	Con esta piedra,\nGolisopod puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_MAGEARNITE].name	Magearnite	Magearnita
+src/data/items.h::gItemsInfo[ITEM_MAGEARNITE].pluralName	Magearnites	Magearnitas
 src/data/items.h::gItemsInfo[ITEM_MAGEARNITE].description	This stone enables\nMagearna to Mega\nEvolve in battle.	Con esta piedra,\nMagearna puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_SCOVILLAINITE].name	Scovillainite	Scovillainita
+src/data/items.h::gItemsInfo[ITEM_SCOVILLAINITE].pluralName	Scovillainites	Scovillainitas
 src/data/items.h::gItemsInfo[ITEM_SCOVILLAINITE].description	This stone enables\nScovillain to Mega\nEvolve in battle.	Con esta piedra,\nScovillain puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_BAXCALIBRITE].name	Baxcalibrite	Baxcaliburita
+src/data/items.h::gItemsInfo[ITEM_BAXCALIBRITE].pluralName	Baxcalibrites	Baxcaliburitas
 src/data/items.h::gItemsInfo[ITEM_BAXCALIBRITE].description	This stone enables\nBaxcalibur to Mega\nEvolve in battle.	Con esta piedra,\nBaxcalibur puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_TATSUGIRINITE].name	Tatsugirinite	Tatsugirita
+src/data/items.h::gItemsInfo[ITEM_TATSUGIRINITE].pluralName	Tatsugirinites	Tatsugiritas
 src/data/items.h::gItemsInfo[ITEM_TATSUGIRINITE].description	This stone enables\nTatsugiri to Mega\nEvolve in battle.	Con esta piedra,\nTatsugiri puede\nmegaevolucionar.
+src/data/items.h::gItemsInfo[ITEM_GLIMMORANITE].name	Glimmoranite	Glimmoranita
+src/data/items.h::gItemsInfo[ITEM_GLIMMORANITE].pluralName	Glimmoranites	Glimmoranitas
 src/data/items.h::gItemsInfo[ITEM_GLIMMORANITE].description	This stone enables\nGlimmora to Mega\nEvolve in battle.	Con esta piedra,\nGlimmora puede\nmegaevolucionar.
 src/data/items.h::gItemsInfo[ITEM_NORMAL_GEM].name	Normal Gem	Gema Normal
+src/data/items.h::gItemsInfo[ITEM_NORMAL_GEM].pluralName	Normal Gems	Gemas Normal
 src/data/items.h::gItemsInfo[ITEM_NORMAL_GEM].description	Increases the\npower of Normal\nType moves.	Potencia un ataque\nde Tipo Normal.
 src/data/items.h::gItemsInfo[ITEM_FIRE_GEM].name	Fire Gem	Gema Fuego
+src/data/items.h::gItemsInfo[ITEM_FIRE_GEM].pluralName	Fire Gems	Gemas Fuego
 src/data/items.h::gItemsInfo[ITEM_FIRE_GEM].description	Increases the\npower of Fire\nType moves.	Potencia un ataque\nde Tipo Fuego.
 src/data/items.h::gItemsInfo[ITEM_WATER_GEM].name	Water Gem	Gema Agua
+src/data/items.h::gItemsInfo[ITEM_WATER_GEM].pluralName	Water Gems	Gemas Agua
 src/data/items.h::gItemsInfo[ITEM_WATER_GEM].description	Increases the\npower of Water\nType moves.	Potencia un ataque\nde Tipo Agua.
 src/data/items.h::gItemsInfo[ITEM_ELECTRIC_GEM].name	Electric Gem	Gema Eléctrica
+src/data/items.h::gItemsInfo[ITEM_ELECTRIC_GEM].pluralName	Electric Gems	Gemas Eléctricas
 src/data/items.h::gItemsInfo[ITEM_ELECTRIC_GEM].description	Increases the\npower of Electric\nType moves.	Potencia un ataque\nde Tipo Eléctrico.
 src/data/items.h::gItemsInfo[ITEM_GRASS_GEM].name	Grass Gem	Gema Planta
+src/data/items.h::gItemsInfo[ITEM_GRASS_GEM].pluralName	Grass Gems	Gemas Planta
 src/data/items.h::gItemsInfo[ITEM_GRASS_GEM].description	Increases the\npower of Grass\nType moves.	Potencia un ataque\nde Tipo Planta.
 src/data/items.h::gItemsInfo[ITEM_ICE_GEM].name	Ice Gem	Gema Hielo
+src/data/items.h::gItemsInfo[ITEM_ICE_GEM].pluralName	Ice Gems	Gemas Hielo
 src/data/items.h::gItemsInfo[ITEM_ICE_GEM].description	Increases the\npower of Ice\nType moves.	Potencia un ataque\nde Tipo Hielo.
 src/data/items.h::gItemsInfo[ITEM_FIGHTING_GEM].name	Fighting Gem	Gema Lucha
+src/data/items.h::gItemsInfo[ITEM_FIGHTING_GEM].pluralName	Fighting Gems	Gemas Lucha
 src/data/items.h::gItemsInfo[ITEM_FIGHTING_GEM].description	Increases the\npower of Fighting\nType moves.	Potencia un ataque\nde Tipo Lucha.
 src/data/items.h::gItemsInfo[ITEM_POISON_GEM].name	Poison Gem	Gema Veneno
+src/data/items.h::gItemsInfo[ITEM_POISON_GEM].pluralName	Poison Gems	Gemas Veneno
 src/data/items.h::gItemsInfo[ITEM_POISON_GEM].description	Increases the\npower of Poison\nType moves.	Potencia un ataque\nde Tipo Veneno.
 src/data/items.h::gItemsInfo[ITEM_GROUND_GEM].name	Ground Gem	Gema Tierra
+src/data/items.h::gItemsInfo[ITEM_GROUND_GEM].pluralName	Ground Gems	Gemas Tierra
 src/data/items.h::gItemsInfo[ITEM_GROUND_GEM].description	Increases the\npower of Ground\nType moves.	Potencia un ataque\nde Tipo Tierra.
 src/data/items.h::gItemsInfo[ITEM_FLYING_GEM].name	Flying Gem	Gema Volador
+src/data/items.h::gItemsInfo[ITEM_FLYING_GEM].pluralName	Flying Gems	Gemas Volador
 src/data/items.h::gItemsInfo[ITEM_FLYING_GEM].description	Increases the\npower of Flying\nType moves.	Potencia un ataque\nde Tipo Volador.
 src/data/items.h::gItemsInfo[ITEM_PSYCHIC_GEM].name	Psychic Gem	Gema Psíquica
+src/data/items.h::gItemsInfo[ITEM_PSYCHIC_GEM].pluralName	Psychic Gems	Gemas Psíquicas
 src/data/items.h::gItemsInfo[ITEM_PSYCHIC_GEM].description	Increases the\npower of Psychic\nType moves.	Potencia un ataque\nde Tipo Psíquico.
 src/data/items.h::gItemsInfo[ITEM_BUG_GEM].name	Bug Gem	Gema Bicho
+src/data/items.h::gItemsInfo[ITEM_BUG_GEM].pluralName	Bug Gems	Gemas Bicho
 src/data/items.h::gItemsInfo[ITEM_BUG_GEM].description	Increases the\npower of Bug\nType moves.	Potencia un ataque\nde Tipo Bicho.
 src/data/items.h::gItemsInfo[ITEM_ROCK_GEM].name	Rock Gem	Gema Roca
+src/data/items.h::gItemsInfo[ITEM_ROCK_GEM].pluralName	Rock Gems	Gemas Roca
 src/data/items.h::gItemsInfo[ITEM_ROCK_GEM].description	Increases the\npower of Rock\nType moves.	Potencia un ataque\nde Tipo Roca.
 src/data/items.h::gItemsInfo[ITEM_GHOST_GEM].name	Ghost Gem	Gema Fantasma
+src/data/items.h::gItemsInfo[ITEM_GHOST_GEM].pluralName	Ghost Gems	Gemas Fantasma
 src/data/items.h::gItemsInfo[ITEM_GHOST_GEM].description	Increases the\npower of Ghost\nType moves.	Potencia un ataque\nde Tipo Fantasma.
 src/data/items.h::gItemsInfo[ITEM_DRAGON_GEM].name	Dragon Gem	Gema Dragón
+src/data/items.h::gItemsInfo[ITEM_DRAGON_GEM].pluralName	Dragon Gems	Gemas Dragón
 src/data/items.h::gItemsInfo[ITEM_DRAGON_GEM].description	Increases the\npower of Dragon\nType moves.	Potencia un ataque\nde Tipo Dragón.
 src/data/items.h::gItemsInfo[ITEM_DARK_GEM].name	Dark Gem	Gema Siniestro
+src/data/items.h::gItemsInfo[ITEM_DARK_GEM].pluralName	Dark Gems	Gemas Siniestro
 src/data/items.h::gItemsInfo[ITEM_DARK_GEM].description	Increases the\npower of Dark\nType moves.	Potencia un ataque\nde Tipo Siniestro.
 src/data/items.h::gItemsInfo[ITEM_STEEL_GEM].name	Steel Gem	Gema Acero
+src/data/items.h::gItemsInfo[ITEM_STEEL_GEM].pluralName	Steel Gems	Gemas Acero
 src/data/items.h::gItemsInfo[ITEM_STEEL_GEM].description	Increases the\npower of Steel\nType moves.	Potencia un ataque\nde Tipo Acero.
 src/data/items.h::gItemsInfo[ITEM_FAIRY_GEM].name	Fairy Gem	Gema Hada
+src/data/items.h::gItemsInfo[ITEM_FAIRY_GEM].pluralName	Fairy Gems	Gemas Hada
 src/data/items.h::gItemsInfo[ITEM_FAIRY_GEM].description	Increases the\npower of Fairy\nType moves.	Potencia un ataque\nde Tipo Hada.
 src/data/items.h::gItemsInfo[ITEM_NORMALIUM_Z].name	Normalium Z	Normastal Z
+src/data/items.h::gItemsInfo[ITEM_NORMALIUM_Z].pluralName	Normalium Zs	Normastales Z
 src/data/items.h::gItemsInfo[ITEM_NORMALIUM_Z].description	Upgrade Normal-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Normal a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_FIRIUM_Z].name	Firium Z	Pirostal Z
+src/data/items.h::gItemsInfo[ITEM_FIRIUM_Z].pluralName	Firium Zs	Pirostales Z
 src/data/items.h::gItemsInfo[ITEM_FIRIUM_Z].description	Upgrade Fire-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Fuego a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_WATERIUM_Z].name	Waterium Z	Hidrostal Z
+src/data/items.h::gItemsInfo[ITEM_WATERIUM_Z].pluralName	Waterium Zs	Hidrostales Z
 src/data/items.h::gItemsInfo[ITEM_WATERIUM_Z].description	Upgrade Water-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Agua a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_ELECTRIUM_Z].name	Electrium Z	Electrostal Z
+src/data/items.h::gItemsInfo[ITEM_ELECTRIUM_Z].pluralName	Electrium Zs	Electrostales Z
 src/data/items.h::gItemsInfo[ITEM_ELECTRIUM_Z].description	Upgrade Electric-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Eléctrico a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_GRASSIUM_Z].name	Grassium Z	Fitostal Z
+src/data/items.h::gItemsInfo[ITEM_GRASSIUM_Z].pluralName	Grassium Zs	Fitostales Z
 src/data/items.h::gItemsInfo[ITEM_GRASSIUM_Z].description	Upgrade Grass-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Planta a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_ICIUM_Z].name	Icium Z	Criostal Z
+src/data/items.h::gItemsInfo[ITEM_ICIUM_Z].pluralName	Icium Zs	Criostales Z
 src/data/items.h::gItemsInfo[ITEM_ICIUM_Z].description	Upgrade Ice-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Hielo a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_FIGHTINIUM_Z].name	Fightinium Z	Lizastal Z
+src/data/items.h::gItemsInfo[ITEM_FIGHTINIUM_Z].pluralName	Fightinium Zs	Lizastales Z
 src/data/items.h::gItemsInfo[ITEM_FIGHTINIUM_Z].description	Upgrade Fighting-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Lucha a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_POISONIUM_Z].name	Poisonium Z	Toxistal Z
+src/data/items.h::gItemsInfo[ITEM_POISONIUM_Z].pluralName	Poisonium Zs	Toxistales Z
 src/data/items.h::gItemsInfo[ITEM_POISONIUM_Z].description	Upgrade Poison-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Veneno a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_GROUNDIUM_Z].name	Groundium Z	Geostal Z
+src/data/items.h::gItemsInfo[ITEM_GROUNDIUM_Z].pluralName	Groundium Zs	Geostales Z
 src/data/items.h::gItemsInfo[ITEM_GROUNDIUM_Z].description	Upgrade Ground-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Tierra a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_FLYINIUM_Z].name	Flyinium Z	Aerostal Z
+src/data/items.h::gItemsInfo[ITEM_FLYINIUM_Z].pluralName	Flyinium Zs	Aerostales Z
 src/data/items.h::gItemsInfo[ITEM_FLYINIUM_Z].description	Upgrade Flying-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Volador a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_PSYCHIUM_Z].name	Psychium Z	Psicostal Z
+src/data/items.h::gItemsInfo[ITEM_PSYCHIUM_Z].pluralName	Psychium Zs	Psicostales Z
 src/data/items.h::gItemsInfo[ITEM_PSYCHIUM_Z].description	Upgrade Psychic-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Psíquico a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_BUGINIUM_Z].name	Buginium Z	Insectostal Z
+src/data/items.h::gItemsInfo[ITEM_BUGINIUM_Z].pluralName	Buginium Zs	Insectostales Z
 src/data/items.h::gItemsInfo[ITEM_BUGINIUM_Z].description	Upgrade Bug-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Bicho a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_ROCKIUM_Z].name	Rockium Z	Litostal Z
+src/data/items.h::gItemsInfo[ITEM_ROCKIUM_Z].pluralName	Rockium Zs	Litostales Z
 src/data/items.h::gItemsInfo[ITEM_ROCKIUM_Z].description	Upgrade Rock-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Roca a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_GHOSTIUM_Z].name	Ghostium Z	Espectrostal Z
+src/data/items.h::gItemsInfo[ITEM_GHOSTIUM_Z].pluralName	Ghostium Zs	Espectrostales Z
 src/data/items.h::gItemsInfo[ITEM_GHOSTIUM_Z].description	Upgrade Ghost-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Fantasma a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_DRAGONIUM_Z].name	Dragonium Z	Dracostal Z
+src/data/items.h::gItemsInfo[ITEM_DRAGONIUM_Z].pluralName	Dragonium Zs	Dracostales Z
 src/data/items.h::gItemsInfo[ITEM_DRAGONIUM_Z].description	Upgrade Dragon-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Dragón a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_DARKINIUM_Z].name	Darkinium Z	Nictostal Z
+src/data/items.h::gItemsInfo[ITEM_DARKINIUM_Z].pluralName	Darkinium Zs	Nictostales Z
 src/data/items.h::gItemsInfo[ITEM_DARKINIUM_Z].description	Upgrade Dark-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Siniestro a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_STEELIUM_Z].name	Steelium Z	Metalostal Z
+src/data/items.h::gItemsInfo[ITEM_STEELIUM_Z].pluralName	Steelium Zs	Metalostales Z
 src/data/items.h::gItemsInfo[ITEM_STEELIUM_Z].description	Upgrade Steel-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Acero a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_FAIRIUM_Z].name	Fairium Z	Feeristal Z
+src/data/items.h::gItemsInfo[ITEM_FAIRIUM_Z].pluralName	Fairium Zs	Feeristales Z
 src/data/items.h::gItemsInfo[ITEM_FAIRIUM_Z].description	Upgrade Fairy-\ntype moves into\nZ-Moves.	Mejora los movimientos\nde tipo Hada a\nmovimientos Z.
 src/data/items.h::gItemsInfo[ITEM_PIKANIUM_Z].name	Pikanium Z	Pikastal Z
+src/data/items.h::gItemsInfo[ITEM_PIKANIUM_Z].pluralName	Pikanium Zs	Pikastales Z
 src/data/items.h::gItemsInfo[ITEM_PIKANIUM_Z].description	Upgrade Pikachu's\nVolt Tackle\ninto a Z-Move.	Convierte Placaje\neléctrico de Pikachu\nen un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_EEVIUM_Z].name	Eevium Z	Eeveestal Z
+src/data/items.h::gItemsInfo[ITEM_EEVIUM_Z].pluralName	Eevium Zs	Eeveestales Z
 src/data/items.h::gItemsInfo[ITEM_EEVIUM_Z].description	Upgrade Eevee's\nLast Resort\ninto a Z-Move.	Convierte Última\nbaza de Eevee en un\nmovimiento Z.
 src/data/items.h::gItemsInfo[ITEM_SNORLIUM_Z].name	Snorlium Z	Snorlastal Z
+src/data/items.h::gItemsInfo[ITEM_SNORLIUM_Z].pluralName	Snorlium Zs	Snorlastales Z
 src/data/items.h::gItemsInfo[ITEM_SNORLIUM_Z].description	Upgrade Snorlax's\nGiga Impact\ninto a Z-Move.	Convierte Gigaimpacto\nde Snorlax en un\nmovimiento Z.
 src/data/items.h::gItemsInfo[ITEM_MEWNIUM_Z].name	Mewnium Z	Mewstal Z
+src/data/items.h::gItemsInfo[ITEM_MEWNIUM_Z].pluralName	Mewnium Zs	Mewstales Z
 src/data/items.h::gItemsInfo[ITEM_MEWNIUM_Z].description	Upgrade Mew's\nPsychic into\na Z-Move.	Convierte Psíquico\nde Mew en un\nmovimiento Z.
 src/data/items.h::gItemsInfo[ITEM_DECIDIUM_Z].name	Decidium Z	Dueyestal Z
+src/data/items.h::gItemsInfo[ITEM_DECIDIUM_Z].pluralName	Decidium Zs	Dueyestales Z
 src/data/items.h::gItemsInfo[ITEM_DECIDIUM_Z].description	Upgrade Decidu-\neye's Spirit Sha-\nckle into a Z-Move.	Convierte Puntada\nsombría de Decidueye\nen un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_INCINIUM_Z].name	Incinium Z	Incinostal Z
+src/data/items.h::gItemsInfo[ITEM_INCINIUM_Z].pluralName	Incinium Zs	Incinostales Z
 src/data/items.h::gItemsInfo[ITEM_INCINIUM_Z].description	Upgrade Incine-\nroar's Darkest La-\nriat into a Z-Move.	Convierte Lariat\noscuro de Incineroar\nen un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_PRIMARIUM_Z].name	Primarium Z	Primastal Z
+src/data/items.h::gItemsInfo[ITEM_PRIMARIUM_Z].pluralName	Primarium Zs	Primastales Z
 src/data/items.h::gItemsInfo[ITEM_PRIMARIUM_Z].description	Upgrade Primarina's\nSparkling Aria\ninto a Z-Move.	Convierte Aria burbuja\nde Primarina en un\nmovimiento Z.
 src/data/items.h::gItemsInfo[ITEM_LYCANIUM_Z].name	Lycanium Z	Lycanrostal Z
+src/data/items.h::gItemsInfo[ITEM_LYCANIUM_Z].pluralName	Lycanium Zs	Lycanrostales Z
 src/data/items.h::gItemsInfo[ITEM_LYCANIUM_Z].description	Upgrade Lycanroc's\nStone Edge\ninto a Z-Move.	Convierte Roca\nafilada de Lycanroc\nen un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_MIMIKIUM_Z].name	Mimikium Z	Mimikyustal Z
+src/data/items.h::gItemsInfo[ITEM_MIMIKIUM_Z].pluralName	Mimikium Zs	Mimikyustales Z
 src/data/items.h::gItemsInfo[ITEM_MIMIKIUM_Z].description	Upgrade Mimikyu's\nPlay Rough\ninto a Z-Move.	Convierte Carantoña\nde Mimikyu en un\nmovimiento Z.
 src/data/items.h::gItemsInfo[ITEM_KOMMONIUM_Z].name	Kommonium Z	Kommostal Z
+src/data/items.h::gItemsInfo[ITEM_KOMMONIUM_Z].pluralName	Kommonium Zs	Kommostales Z
 src/data/items.h::gItemsInfo[ITEM_KOMMONIUM_Z].description	Upgrade Kommo-o's\nClanging Scales\ninto a Z-Move.	Convierte Fragor\nescamas de Kommo-o\nen un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_TAPUNIUM_Z].name	Tapunium Z	Tapistal Z
+src/data/items.h::gItemsInfo[ITEM_TAPUNIUM_Z].pluralName	Tapunium Zs	Tapistales Z
 src/data/items.h::gItemsInfo[ITEM_TAPUNIUM_Z].description	Upgrade the tapus'\nNature's Madness\ninto a Z-Move.	Convierte Furia\nnatural de los Tapus\nen un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_SOLGANIUM_Z].name	Solganium Z	Solgastal Z
+src/data/items.h::gItemsInfo[ITEM_SOLGANIUM_Z].pluralName	Solganium Zs	Solgastales Z
 src/data/items.h::gItemsInfo[ITEM_SOLGANIUM_Z].description	Upgrade Solgaleo's\nSunsteel Strike\ninto a Z-Move.	Convierte Meteoimpacto de\nSolgaleo en un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_LUNALIUM_Z].name	Lunalium Z	Lunalastal Z
+src/data/items.h::gItemsInfo[ITEM_LUNALIUM_Z].pluralName	Lunalium Zs	Lunalastales Z
 src/data/items.h::gItemsInfo[ITEM_LUNALIUM_Z].description	Upgrade Lunala's\nMoongeist Beam\ninto a Z-Move.	Convierte Rayo\numbrío de Lunala en\nun movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_MARSHADIUM_Z].name	Marshadium Z	Marshastal Z
+src/data/items.h::gItemsInfo[ITEM_MARSHADIUM_Z].pluralName	Marshadium Zs	Marshastales Z
 src/data/items.h::gItemsInfo[ITEM_MARSHADIUM_Z].description	Upgrade Marsha-\ndow's Spectral Thi-\nef into a Z-Move.	Convierte Robasombra\nde Marshadow en un\nmovimiento Z.
 src/data/items.h::gItemsInfo[ITEM_ALORAICHIUM_Z].name	Aloraichium Z	Alo-Raistal Z
+src/data/items.h::gItemsInfo[ITEM_ALORAICHIUM_Z].pluralName	Aloraichium Zs	Alo-Raistales Z
 src/data/items.h::gItemsInfo[ITEM_ALORAICHIUM_Z].description	Upgrade Alolan\nRaichu's Thunder-\nbolt into a Z-Move.	Convierte Rayo de\nRaichu de Alola en\nun movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_PIKASHUNIUM_Z].name	Pikashunium Z	Ash-Pikastal Z
+src/data/items.h::gItemsInfo[ITEM_PIKASHUNIUM_Z].pluralName	Pikashunium Zs	Ash-Pikastales Z
 src/data/items.h::gItemsInfo[ITEM_PIKASHUNIUM_Z].description	Upgrade Pikachu w/\na cap's Thunderbolt\ninto a Z-Move.	Convierte Rayo de\nPikachu con gorra\nen un movimiento Z.
 src/data/items.h::gItemsInfo[ITEM_ULTRANECROZIUM_Z].name	Ultranecrozium Z	Ultranecrostal Z
+src/data/items.h::gItemsInfo[ITEM_ULTRANECROZIUM_Z].pluralName	Ultranecrozium Zs	Ultranecrostales Z
 src/data/items.h::gItemsInfo[ITEM_ULTRANECROZIUM_Z].description	A crystal to turn\nfused Necrozma\ninto a new form.	Convierte a\nNecrozma fusionado\nen Ultra-Necrozma.
 src/data/items.h::gItemsInfo[ITEM_LIGHT_BALL].name	Light Ball	Bola Luminosa
+src/data/items.h::gItemsInfo[ITEM_LIGHT_BALL].pluralName	Light Balls	Bolas Luminosas
 src/data/items.h::gItemsInfo[ITEM_LIGHT_BALL].description	A hold item that\nraises the Atk and\nSp. Atk of Pikachu.	Si lo lleva Pikachu,\naumenta su Ataque, y\nsu Ataque especial.
 src/data/items.h::gItemsInfo[ITEM_LEEK].name	Leek	Puerro
+src/data/items.h::gItemsInfo[ITEM_LEEK].pluralName	Leeks	Puerros
 src/data/items.h::gItemsInfo[ITEM_LEEK].description	A hold item that\nraises Farfetch'd's\ncritical-hit ratio.	Aumenta la tasa de\ngolpes críticos de\nFarfetch'd.
 src/data/items.h::gItemsInfo[ITEM_THICK_CLUB].name	Thick Club	Hueso Grueso
+src/data/items.h::gItemsInfo[ITEM_THICK_CLUB].pluralName	Thick Clubs	Huesos Gruesos
 src/data/items.h::gItemsInfo[ITEM_THICK_CLUB].description	A hold item that \nraises Cubone or\nMarowak's Attack.	Aumenta el Ataque\nde Cubone y de\nMarowak.
 src/data/items.h::gItemsInfo[ITEM_LUCKY_PUNCH].name	Lucky Punch	Puño Suerte
 src/data/items.h::gItemsInfo[ITEM_LUCKY_PUNCH].pluralName	Lucky Punches	Puños Suerte
 src/data/items.h::gItemsInfo[ITEM_LUCKY_PUNCH].description	A hold item that\nraises Chansey's\ncritical-hit rate.	Aumenta la tasa de\ngolpes críticos de\nChansey.
 src/data/items.h::gItemsInfo[ITEM_METAL_POWDER].name	Metal Powder	Polvo Metálico
+src/data/items.h::gItemsInfo[ITEM_METAL_POWDER].pluralName	Metal Powders	Polvos Metálicos
 src/data/items.h::gItemsInfo[ITEM_METAL_POWDER].description	A hold item that\nraises Ditto's\nDefense.	Un objeto que se\nsostiene y que aumenta\nla Defensa de Ditto.
 src/data/items.h::gItemsInfo[ITEM_QUICK_POWDER].name	Quick Powder	Polvo Veloz
+src/data/items.h::gItemsInfo[ITEM_QUICK_POWDER].pluralName	Quick Powders	Polvos Veloces
 src/data/items.h::gItemsInfo[ITEM_QUICK_POWDER].description	A hold item that\nraises the Speed\nof Ditto.	Si lo lleva Ditto, este\npolvo raro aumenta su\nVelocidad.
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_SCALE].name	Deep Sea Scale	Escama Marina
+src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_SCALE].pluralName	Deep Sea Scales	Escamas Marinas
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_SCALE].description	A hold item that\nraises the Sp. Def\nof Clamperl.	Si lo lleva Clamperl,\naumenta su Defensa\nespecial.
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_TOOTH].name	Deep Sea Tooth	Diente Marino
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_TOOTH].pluralName	Deep Sea Teeth	Dientes Marinos
 src/data/items.h::gItemsInfo[ITEM_DEEP_SEA_TOOTH].description	A hold item that\nraises the Sp. Atk\nof Clamperl.	Si lo lleva Clamperl,\naumenta su Ataque\nespecial.
 src/data/items.h::gItemsInfo[ITEM_SOUL_DEW].name	Soul Dew	Rocío Bondad
+src/data/items.h::gItemsInfo[ITEM_SOUL_DEW].pluralName	Soul Dews	Rocíos Bondad
 src/data/items.h::gItemsInfo[ITEM_SOUL_DEW].description	Powers up Latios' &\nLatias' Psychic and\nDragon-type moves.	Potencia a Latios y\na Latias si lo\nllevan.
 src/data/items.h::gItemsInfo[ITEM_SOUL_DEW].description@else	Hold item: raises\nSp. Atk & Sp. Def of\nLatios & Latias.	Potencia a Latios y\na Latias si lo\nllevan.
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_ORB].name	Adamant Orb	Diamansfera
+src/data/items.h::gItemsInfo[ITEM_ADAMANT_ORB].pluralName	Adamant Orbs	Diamansferas
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_ORB].description	Powers up Dialga's\nDragon and Steel-\ntype moves.	Potencia los\nataques Dragón y\nAcero de Dialga.
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_ORB].name	Lustrous Orb	Lustresfera
+src/data/items.h::gItemsInfo[ITEM_LUSTROUS_ORB].pluralName	Lustrous Orbs	Lustresferas
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_ORB].description	Powers up Palkia's\nDragon and Water-\ntype moves.	Potencia los\nataques Dragón y\nAgua de Palkia.
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_ORB].name	Griseous Orb	Griseosfera
+src/data/items.h::gItemsInfo[ITEM_GRISEOUS_ORB].pluralName	Griseous Orbs	Griseosferas
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_ORB].description	Boosts Giratina's\nDragon and Ghost-\ntype moves.	Potencia los ataques\nDragón y Fantasma de\nGiratina.
 src/data/items.h::gItemsInfo[ITEM_SEA_INCENSE].name	Sea Incense	Incienso Marino
+src/data/items.h::gItemsInfo[ITEM_SEA_INCENSE].pluralName	Sea Incenses	Inciensos Marinos
 src/data/items.h::gItemsInfo[ITEM_LAX_INCENSE].name	Lax Incense	Incienso Suave
+src/data/items.h::gItemsInfo[ITEM_LAX_INCENSE].pluralName	Lax Incenses	Inciensos Suaves
 src/data/items.h::gItemsInfo[ITEM_LAX_INCENSE].description	A hold item that\nlowers the\nfoe's accuracy.	Reduce un poco la\nprecisión del\noponente.
 src/data/items.h::gItemsInfo[ITEM_LAX_INCENSE].description#2	A hold item that\nslightly lowers the\nfoe's accuracy.	Objeto que reduce\nun poco la precisión\ndel rival.
 src/data/items.h::gItemsInfo[ITEM_ODD_INCENSE].name	Odd Incense	Incienso Raro
+src/data/items.h::gItemsInfo[ITEM_ODD_INCENSE].pluralName	Odd Incenses	Inciensos Raros
 src/data/items.h::gItemsInfo[ITEM_ROCK_INCENSE].name	Rock Incense	Incienso Roca
+src/data/items.h::gItemsInfo[ITEM_ROCK_INCENSE].pluralName	Rock Incenses	Inciensos Roca
 src/data/items.h::gItemsInfo[ITEM_FULL_INCENSE].name	Full Incense	Incienso Lento
+src/data/items.h::gItemsInfo[ITEM_FULL_INCENSE].pluralName	Full Incenses	Inciensos Lentos
 src/data/items.h::gItemsInfo[ITEM_WAVE_INCENSE].name	Wave Incense	Incienso Acua
+src/data/items.h::gItemsInfo[ITEM_WAVE_INCENSE].pluralName	Wave Incenses	Inciensos Acua
 src/data/items.h::gItemsInfo[ITEM_ROSE_INCENSE].name	Rose Incense	Incienso Floral
+src/data/items.h::gItemsInfo[ITEM_ROSE_INCENSE].pluralName	Rose Incenses	Inciensos Florales
 src/data/items.h::gItemsInfo[ITEM_LUCK_INCENSE].name	Luck Incense	Incienso Duplo
+src/data/items.h::gItemsInfo[ITEM_LUCK_INCENSE].pluralName	Luck Incenses	Inciensos Duplos
 src/data/items.h::gItemsInfo[ITEM_PURE_INCENSE].name	Pure Incense	Incienso Puro
+src/data/items.h::gItemsInfo[ITEM_PURE_INCENSE].pluralName	Pure Incenses	Inciensos Puros
 src/data/items.h::gItemsInfo[ITEM_RED_SCARF].name	Red Scarf	Pañuelo Rojo
 src/data/items.h::gItemsInfo[ITEM_RED_SCARF].pluralName	Red Scarves	Pañuelos Rojos
 src/data/items.h::gItemsInfo[ITEM_RED_SCARF].description	A hold item that\nraises Cool in\nContests.	Accesorio que\naumenta el Carisma\nen los Concursos.
@@ -1192,55 +1598,76 @@ src/data/items.h::gItemsInfo[ITEM_YELLOW_SCARF].name	Yellow Scarf	Pañuelo Amari
 src/data/items.h::gItemsInfo[ITEM_YELLOW_SCARF].pluralName	Yellow Scarves	Pañuelos Amarillos
 src/data/items.h::gItemsInfo[ITEM_YELLOW_SCARF].description	A hold item that\nraises Tough in\nContests.	Accesorio que\naumenta la Dureza\nen los Concursos.
 src/data/items.h::gItemsInfo[ITEM_MACHO_BRACE].name	Macho Brace	Brazal Firme
+src/data/items.h::gItemsInfo[ITEM_MACHO_BRACE].pluralName	Macho Braces	Brazales Firmes
 src/data/items.h::gItemsInfo[ITEM_MACHO_BRACE].description	A hold item that\npromotes growth,\nbut reduces Speed.	Favorece el\ndesarrollo, pero\nreduce la Velocidad.
 src/data/items.h::gItemsInfo[ITEM_POWER_WEIGHT].name	Power Weight	Pesa Recia
+src/data/items.h::gItemsInfo[ITEM_POWER_WEIGHT].pluralName	Power Weights	Pesas Recias
 src/data/items.h::gItemsInfo[ITEM_POWER_WEIGHT].description	A hold item that\npromotes HP gain,\nbut reduces Speed.	Ayuda a entrenar\nlos PS, pero reduce\nla Velocidad.
 src/data/items.h::gItemsInfo[ITEM_POWER_BRACER].name	Power Bracer	Brazal Recio
+src/data/items.h::gItemsInfo[ITEM_POWER_BRACER].pluralName	Power Bracers	Brazales Recios
 src/data/items.h::gItemsInfo[ITEM_POWER_BRACER].description	A hold item that\npromotes Atk gain,\nbut reduces Speed.	Ayuda a entrenar\nAtaque, pero reduce\nla Velocidad.
 src/data/items.h::gItemsInfo[ITEM_POWER_BELT].name	Power Belt	Cinto Recio
+src/data/items.h::gItemsInfo[ITEM_POWER_BELT].pluralName	Power Belts	Cintos Recios
 src/data/items.h::gItemsInfo[ITEM_POWER_BELT].description	A hold item that\npromotes Def gain,\nbut reduces Speed.	Ayuda a entrenar\nDefensa, pero\nreduce la Velocidad.
 src/data/items.h::gItemsInfo[ITEM_POWER_LENS].name	Power Lens	Lente Recia
 src/data/items.h::gItemsInfo[ITEM_POWER_LENS].pluralName	Power Lenses	Lentes Recias
 src/data/items.h::gItemsInfo[ITEM_POWER_LENS].description	Hold item that pro-\nmotes Sp. Atk gain,\nbut reduces Speed.	Ayuda a entrenar\nAt. Esp., pero\nreduce la Velocidad.
 src/data/items.h::gItemsInfo[ITEM_POWER_BAND].name	Power Band	Banda Recia
+src/data/items.h::gItemsInfo[ITEM_POWER_BAND].pluralName	Power Bands	Bandas Recias
 src/data/items.h::gItemsInfo[ITEM_POWER_BAND].description	Hold item that pro-\nmotes Sp. Def gain,\nbut reduces Speed.	Ayuda a entrenar\nDef. Esp., pero\nreduce la Velocidad.
 src/data/items.h::gItemsInfo[ITEM_POWER_ANKLET].name	Power Anklet	Franja Recia
+src/data/items.h::gItemsInfo[ITEM_POWER_ANKLET].pluralName	Power Anklets	Franjas Recias
 src/data/items.h::gItemsInfo[ITEM_POWER_ANKLET].description	A hold item that\npromotes Spd gain,\nbut reduces Speed.	Accesorio que ayuda a\nmejorar Velocidad,\npero la reduce.
 src/data/items.h::gItemsInfo[ITEM_SILK_SCARF].name	Silk Scarf	Pañuelo de Seda
 src/data/items.h::gItemsInfo[ITEM_SILK_SCARF].pluralName	Silk Scarves	Pañuelos de Seda
 src/data/items.h::gItemsInfo[ITEM_SILK_SCARF].description	A hold item that\nraises the power of\nNormal-type moves.	Objeto que potencia\nlos movimientos de\ntipo Normal.
 src/data/items.h::gItemsInfo[ITEM_CHARCOAL].name	Charcoal	Carbón
+src/data/items.h::gItemsInfo[ITEM_CHARCOAL].pluralName	Charcoals	Carbones
 src/data/items.h::gItemsInfo[ITEM_CHARCOAL].description	A hold item that\nraises the power of\nFire-type moves.	Objeto que potencia\nlos movimientos de\ntipo Fuego.
 src/data/items.h::gItemsInfo[ITEM_MYSTIC_WATER].name	Mystic Water	Agua Mística
+src/data/items.h::gItemsInfo[ITEM_MYSTIC_WATER].pluralName	Mystic Waters	Aguas Místicas
 src/data/items.h::gItemsInfo[ITEM_MYSTIC_WATER].description	A hold item that\nraises the power of\nWater-type moves.	Objeto que potencia\nlos movimientos de\ntipo Agua.
 src/data/items.h::gItemsInfo[ITEM_MAGNET].name	Magnet	Imán
+src/data/items.h::gItemsInfo[ITEM_MAGNET].pluralName	Magnets	Imanes
 src/data/items.h::gItemsInfo[ITEM_MAGNET].description	A hold item that\nboosts Electric-\ntype moves.	Objeto que potencia\nlos movimientos de\ntipo Eléctrico.
 src/data/items.h::gItemsInfo[ITEM_MIRACLE_SEED].name	Miracle Seed	Semilla Milagro
+src/data/items.h::gItemsInfo[ITEM_MIRACLE_SEED].pluralName	Miracle Seeds	Semillas Milagro
 src/data/items.h::gItemsInfo[ITEM_NEVER_MELT_ICE].name	Never-Melt Ice	Antiderretir
+src/data/items.h::gItemsInfo[ITEM_NEVER_MELT_ICE].pluralName	Never-Melt Ices	Antiderretir
 src/data/items.h::gItemsInfo[ITEM_NEVER_MELT_ICE].description	A hold item that\nraises the power of\nIce-type moves.	Objeto que potencia\nlos movimientos de\ntipo Hielo.
 src/data/items.h::gItemsInfo[ITEM_BLACK_BELT].name	Black Belt	Cinturón Negro
+src/data/items.h::gItemsInfo[ITEM_BLACK_BELT].pluralName	Black Belts	Cinturones Negros
 src/data/items.h::gItemsInfo[ITEM_BLACK_BELT].description	A hold item that\nboosts Fighting-\ntype moves.	Objeto que potencia\nlos movimientos de\ntipo Lucha.
 src/data/items.h::gItemsInfo[ITEM_POISON_BARB].name	Poison Barb	Flecha Venenosa
+src/data/items.h::gItemsInfo[ITEM_POISON_BARB].pluralName	Poison Barbs	Flechas Venenosas
 src/data/items.h::gItemsInfo[ITEM_POISON_BARB].description	A hold item that\nraises the power of\nPoison-type moves.	Objeto que potencia\nlos movimientos de\ntipo Veneno.
 src/data/items.h::gItemsInfo[ITEM_SOFT_SAND].name	Soft Sand	Arena Fina
 src/data/items.h::gItemsInfo[ITEM_SOFT_SAND].pluralName	Soft Sand	Arenas Finas
 src/data/items.h::gItemsInfo[ITEM_SOFT_SAND].description	A hold item that\nraises the power of\nGround-type moves.	Objeto que potencia\nlos movimientos de\ntipo Tierra.
 src/data/items.h::gItemsInfo[ITEM_SHARP_BEAK].name	Sharp Beak	Pico Afilado
+src/data/items.h::gItemsInfo[ITEM_SHARP_BEAK].pluralName	Sharp Beaks	Picos Afilados
 src/data/items.h::gItemsInfo[ITEM_SHARP_BEAK].description	A hold item that\nraises the power of\nFlying-type moves.	Objeto que potencia\nlos movimientos de\ntipo Volador.
 src/data/items.h::gItemsInfo[ITEM_TWISTED_SPOON].name	Twisted Spoon	Cuchara Torcida
+src/data/items.h::gItemsInfo[ITEM_TWISTED_SPOON].pluralName	Twisted Spoons	Cucharas Torcidas
 src/data/items.h::gItemsInfo[ITEM_SILVER_POWDER].name	Silver Powder	Polvo Plata
+src/data/items.h::gItemsInfo[ITEM_SILVER_POWDER].pluralName	Silver Powders	Polvos Plata
 src/data/items.h::gItemsInfo[ITEM_SILVER_POWDER].description	A hold item that\nraises the power of\nBug-type moves.	Objeto que potencia\nlos movimientos de\ntipo Bicho.
 src/data/items.h::gItemsInfo[ITEM_HARD_STONE].name	Hard Stone	Piedra Dura
+src/data/items.h::gItemsInfo[ITEM_HARD_STONE].pluralName	Hard Stones	Piedras Duras
 src/data/items.h::gItemsInfo[ITEM_SPELL_TAG].name	Spell Tag	Hechizo
+src/data/items.h::gItemsInfo[ITEM_SPELL_TAG].pluralName	Spell Tags	Hechizos
 src/data/items.h::gItemsInfo[ITEM_SPELL_TAG].description	A hold item that\nraises the power of\nGhost-type moves.	Objeto que potencia\nlos movimientos de\ntipo Fantasma.
 src/data/items.h::gItemsInfo[ITEM_DRAGON_FANG].name	Dragon Fang	Colmillo Dragón
+src/data/items.h::gItemsInfo[ITEM_DRAGON_FANG].pluralName	Dragon Fangs	Colmillos Dragón
 src/data/items.h::gItemsInfo[ITEM_DRAGON_FANG].description	A hold item that\nraises the power of\nDragon-type moves.	Objeto que potencia\nlos movimientos de\ntipo Dragón.
 src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].name	Black Glasses	Gafas de Sol
 src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].pluralName	Black Glasses	Gafas de Sol
 src/data/items.h::gItemsInfo[ITEM_BLACK_GLASSES].description	A hold item that\nraises the power of\nDark-type moves.	Objeto que potencia\nlos movimientos de\ntipo Siniestro.
 src/data/items.h::gItemsInfo[ITEM_METAL_COAT].name	Metal Coat	Revestimiento Met.
+src/data/items.h::gItemsInfo[ITEM_METAL_COAT].pluralName	Metal Coats	Revestimientos Met.
 src/data/items.h::gItemsInfo[ITEM_METAL_COAT].description	A hold item that\nraises the power of\nSteel-type moves.	Objeto que potencia\nlos movimientos de\ntipo Acero.
 src/data/items.h::gItemsInfo[ITEM_CHOICE_BAND].name	Choice Band	Cinta Elección
+src/data/items.h::gItemsInfo[ITEM_CHOICE_BAND].pluralName	Choice Bands	Cintas Elección
 src/data/items.h::gItemsInfo[ITEM_CHOICE_BAND].description	Boosts Attack, but\nallows the use of\nonly one move.	Sube Ataque, pero\nsolo puede usarse\nun movimiento.
 src/data/items.h::gItemsInfo[ITEM_CHOICE_SPECS].name	Choice Specs	Gafas Elección
 src/data/items.h::gItemsInfo[ITEM_CHOICE_SPECS].pluralName	Choice Specs	Gafas Elección
@@ -1249,28 +1676,39 @@ src/data/items.h::gItemsInfo[ITEM_CHOICE_SCARF].name	Choice Scarf	Bufanda Elecci
 src/data/items.h::gItemsInfo[ITEM_CHOICE_SCARF].pluralName	Choice Scarves	Bufandas Elección
 src/data/items.h::gItemsInfo[ITEM_CHOICE_SCARF].description	Boosts Speed, but\nallows the use of\nonly one move.	Sube Velocidad, pero\nsolo puede usarse un\nmovimiento.
 src/data/items.h::gItemsInfo[ITEM_FLAME_ORB].name	Flame Orb	Llamasfera
+src/data/items.h::gItemsInfo[ITEM_FLAME_ORB].pluralName	Flame Orbs	Llamasferas
 src/data/items.h::gItemsInfo[ITEM_FLAME_ORB].description	A bizarre orb that\ninflicts a burn on\nholder in battle.	Orbe extraño que\nquema al portador\nen combate.
 src/data/items.h::gItemsInfo[ITEM_TOXIC_ORB].name	Toxic Orb	Toxisfera
+src/data/items.h::gItemsInfo[ITEM_TOXIC_ORB].pluralName	Toxic Orbs	Toxisferas
 src/data/items.h::gItemsInfo[ITEM_TOXIC_ORB].description	A bizarre orb that\nbadly poisons the\nholder in battle.	Orbe extraño que\nenvenena gravemente al\nportador.
 src/data/items.h::gItemsInfo[ITEM_DAMP_ROCK].name	Damp Rock	Roca Lluvia
+src/data/items.h::gItemsInfo[ITEM_DAMP_ROCK].pluralName	Damp Rocks	Rocas Lluvia
 src/data/items.h::gItemsInfo[ITEM_DAMP_ROCK].description	Extends the length\nof Rain Dance if\nused by the holder.	Alarga la Danza\nLluvia que use el\nportador.
 src/data/items.h::gItemsInfo[ITEM_HEAT_ROCK].name	Heat Rock	Roca Calor
+src/data/items.h::gItemsInfo[ITEM_HEAT_ROCK].pluralName	Heat Rocks	Rocas Calor
 src/data/items.h::gItemsInfo[ITEM_HEAT_ROCK].description	Extends the length\nof Sunny Day if\nused by the holder.	Alarga el Día\nSoleado que use el\nportador.
 src/data/items.h::gItemsInfo[ITEM_SMOOTH_ROCK].name	Smooth Rock	Roca Suave
+src/data/items.h::gItemsInfo[ITEM_SMOOTH_ROCK].pluralName	Smooth Rocks	Rocas Suaves
 src/data/items.h::gItemsInfo[ITEM_SMOOTH_ROCK].description	Extends the length\nof Sandstorm if\nused by the holder.	Alarga la Tormenta\nArena que use el\nportador.
 src/data/items.h::gItemsInfo[ITEM_ICY_ROCK].name	Icy Rock	Roca Helada
+src/data/items.h::gItemsInfo[ITEM_ICY_ROCK].pluralName	Icy Rocks	Rocas Heladas
 src/data/items.h::gItemsInfo[ITEM_ICY_ROCK].description	Extends the length\nof the move Hail\nused by the holder.	Alarga el granizo o\nla nieve que cause\nel portador.
 src/data/items.h::gItemsInfo[ITEM_ICY_ROCK].description#2	Extends the length\nof Snowscape if\nused by the holder.	Extiende la duración\nde la Nieve si es usada\npor portador.
 src/data/items.h::gItemsInfo[ITEM_ICY_ROCK].description#3	Extends the length\nof cold weathers\nused by the holder.	Alarga el granizo o\nla nieve que cause\nel portador.
 src/data/items.h::gItemsInfo[ITEM_ELECTRIC_SEED].name	Electric Seed	Semilla Electro
+src/data/items.h::gItemsInfo[ITEM_ELECTRIC_SEED].pluralName	Electric Seeds	Semillas Electro
 src/data/items.h::gItemsInfo[ITEM_ELECTRIC_SEED].description	Boosts Defense on\nElectric Terrain,\nbut only one time.	Aumenta Defensa en\nCampo eléctrico,\npero solo una vez.
 src/data/items.h::gItemsInfo[ITEM_PSYCHIC_SEED].name	Psychic Seed	Semilla Psique
+src/data/items.h::gItemsInfo[ITEM_PSYCHIC_SEED].pluralName	Psychic Seeds	Semillas Psique
 src/data/items.h::gItemsInfo[ITEM_PSYCHIC_SEED].description	Boosts Sp. Def. on\nPsychic Terrain,\nbut only one time.	En Campo Psíquico\nsube la Def. Esp.\nuna vez.
 src/data/items.h::gItemsInfo[ITEM_MISTY_SEED].name	Misty Seed	Semilla Bruma
+src/data/items.h::gItemsInfo[ITEM_MISTY_SEED].pluralName	Misty Seeds	Semillas Bruma
 src/data/items.h::gItemsInfo[ITEM_MISTY_SEED].description	Boosts Sp. Def. on\nMisty Terrain,\nbut only one time.	En Campo de Niebla\nsube la Def. Esp.\nuna vez.
 src/data/items.h::gItemsInfo[ITEM_GRASSY_SEED].name	Grassy Seed	Semilla Hierba
+src/data/items.h::gItemsInfo[ITEM_GRASSY_SEED].pluralName	Grassy Seeds	Semillas Hierba
 src/data/items.h::gItemsInfo[ITEM_GRASSY_SEED].description	Boosts Defense on\nGrassy Terrain,\nbut only one time.	Aumenta Defensa en\nCampo de hierba,\npero solo una vez.
 src/data/items.h::gItemsInfo[ITEM_ABSORB_BULB].name	Absorb Bulb	Tubérculo
+src/data/items.h::gItemsInfo[ITEM_ABSORB_BULB].pluralName	Absorb Bulbs	Tubérculos
 src/data/items.h::gItemsInfo[ITEM_ABSORB_BULB].description	Raises Sp. Atk if\nthe holder is hit by\na Water-type move.	Sube el At. Esp. una\nvez si recibe un\nataque Agua.
 src/data/items.h::gItemsInfo[ITEM_CELL_BATTERY].name	Cell Battery	Pila
 src/data/items.h::gItemsInfo[ITEM_CELL_BATTERY].pluralName	Cell Batteries	Pilas
@@ -1279,28 +1717,41 @@ src/data/items.h::gItemsInfo[ITEM_LUMINOUS_MOSS].name	Luminous Moss	Musgo Brilla
 src/data/items.h::gItemsInfo[ITEM_LUMINOUS_MOSS].pluralName	Luminous Moss	Musgos Brillantes
 src/data/items.h::gItemsInfo[ITEM_LUMINOUS_MOSS].description	Raises Sp. Def if\nthe holder is hit by\na Water-type move.	Sube la Def. Esp.\nuna vez si recibe un\nataque Agua.
 src/data/items.h::gItemsInfo[ITEM_SNOWBALL].name	Snowball	Bola de Nieve
+src/data/items.h::gItemsInfo[ITEM_SNOWBALL].pluralName	Snowballs	Bolas de Nieve
 src/data/items.h::gItemsInfo[ITEM_SNOWBALL].description	Raises Atk if its\nholder is hit by an\nIce-type move.	Sube Ataque si recibe\nataque de Hielo, pero\nsolo una vez.
 src/data/items.h::gItemsInfo[ITEM_BRIGHT_POWDER].name	Bright Powder	Polvo Brillo
+src/data/items.h::gItemsInfo[ITEM_BRIGHT_POWDER].pluralName	Bright Powders	Polvos Brillo
 src/data/items.h::gItemsInfo[ITEM_BRIGHT_POWDER].description	A hold item that\ncasts a glare to\nreduce accuracy.	Al llevarlo, lanza un\ndestello que baja la\nprecisión.$
 src/data/items.h::gItemsInfo[ITEM_WHITE_HERB].name	White Herb	Hierba Blanca
+src/data/items.h::gItemsInfo[ITEM_WHITE_HERB].pluralName	White Herbs	Hierbas Blancas
 src/data/items.h::gItemsInfo[ITEM_WHITE_HERB].description	A hold item that\nrestores any\nlowered stat.	Restaura las\ncaracterísticas\nque hayan bajado.
 src/data/items.h::gItemsInfo[ITEM_EXP_SHARE].name	Exp. Share	Repartir Exp.
+src/data/items.h::gItemsInfo[ITEM_EXP_SHARE].pluralName	Exp. Shares	Repartir Exp.
 src/data/items.h::gItemsInfo[ITEM_EXP_SHARE].description	A keepsake. The\nteam shares Exp.\nautomatically.	Todo el equipo\nrecibe parte de la\nExp. ganada.
 src/data/items.h::gItemsInfo[ITEM_QUICK_CLAW].name	Quick Claw	Garra Rápida
+src/data/items.h::gItemsInfo[ITEM_QUICK_CLAW].pluralName	Quick Claws	Garras Rápidas
 src/data/items.h::gItemsInfo[ITEM_QUICK_CLAW].description	A hold item that\noccasionally allows\nthe first strike.	Al llevarla, se\npuede golpear en\nprimer lugar.$
 src/data/items.h::gItemsInfo[ITEM_SOOTHE_BELL].name	Soothe Bell	Cascabel Alivio
+src/data/items.h::gItemsInfo[ITEM_SOOTHE_BELL].pluralName	Soothe Bells	Cascabeles Alivio
 src/data/items.h::gItemsInfo[ITEM_SOOTHE_BELL].description	A hold item that\ncalms spirits and\nfosters friendship.	Su sonido calma y\naumenta la amistad\ndel portador.
 src/data/items.h::gItemsInfo[ITEM_MENTAL_HERB].name	Mental Herb	Hierba Mental
+src/data/items.h::gItemsInfo[ITEM_MENTAL_HERB].pluralName	Mental Herbs	Hierbas Mentales
 src/data/items.h::gItemsInfo[ITEM_MENTAL_HERB].description	Snaps Pokémon out\nof move-binding\neffects.	Libra de lo que\nimpide usar\nmovimientos.
 src/data/items.h::gItemsInfo[ITEM_MENTAL_HERB].description@else	A hold item that\nsnaps Pokémon out\nof infatuation.	Al llevarla, los\nPokémon se liberan\ndel enamoramiento.$
 src/data/items.h::gItemsInfo[ITEM_KINGS_ROCK].name	King's Rock	Roca del Rey
+src/data/items.h::gItemsInfo[ITEM_KINGS_ROCK].pluralName	King's Rocks	Rocas del Rey
 src/data/items.h::gItemsInfo[ITEM_AMULET_COIN].name	Amulet Coin	Moneda Amuleto
+src/data/items.h::gItemsInfo[ITEM_AMULET_COIN].pluralName	Amulet Coins	Monedas Amuleto
 src/data/items.h::gItemsInfo[ITEM_CLEANSE_TAG].name	Cleanse Tag	Amuleto
+src/data/items.h::gItemsInfo[ITEM_CLEANSE_TAG].pluralName	Cleanse Tags	Amuletos
 src/data/items.h::gItemsInfo[ITEM_SMOKE_BALL].name	Smoke Ball	Bola de Humo
+src/data/items.h::gItemsInfo[ITEM_SMOKE_BALL].pluralName	Smoke Balls	Bolas de Humo
 src/data/items.h::gItemsInfo[ITEM_SMOKE_BALL].description	A hold item that\nassures fleeing\nfrom wild Pokémon.	Un objeto que\nasegura la huida de\nPokémon salvajes.
 src/data/items.h::gItemsInfo[ITEM_FOCUS_BAND].name	Focus Band	Cinta Aguante
+src/data/items.h::gItemsInfo[ITEM_FOCUS_BAND].pluralName	Focus Bands	Cintas Aguante
 src/data/items.h::gItemsInfo[ITEM_FOCUS_BAND].description	A hold item that\noccasionally\nprevents fainting.	Al llevarla, quizá\nevites debilitarte.$
 src/data/items.h::gItemsInfo[ITEM_LUCKY_EGG].name	Lucky Egg	Huevo Suerte
+src/data/items.h::gItemsInfo[ITEM_LUCKY_EGG].pluralName	Lucky Eggs	Huevos Suerte
 src/data/items.h::gItemsInfo[ITEM_LUCKY_EGG].description	A hold item that\nboosts Exp. points\nearned in battle.	El portador gana\nalgo más de\nexperiencia.
 src/data/items.h::gItemsInfo[ITEM_SCOPE_LENS].name	Scope Lens	Periscopio
 src/data/items.h::gItemsInfo[ITEM_SCOPE_LENS].pluralName	Scope Lenses	Periscopios
@@ -1309,22 +1760,28 @@ src/data/items.h::gItemsInfo[ITEM_LEFTOVERS].name	Leftovers	Restos
 src/data/items.h::gItemsInfo[ITEM_LEFTOVERS].pluralName	Leftovers	Restos
 src/data/items.h::gItemsInfo[ITEM_LEFTOVERS].description	A hold item that\ngradually restores\nHP in battle.	Al llevarlos, van\nrestaurando los PS\ndurante el combate.$
 src/data/items.h::gItemsInfo[ITEM_SHELL_BELL].name	Shell Bell	Cascabel Concha
+src/data/items.h::gItemsInfo[ITEM_SHELL_BELL].pluralName	Shell Bells	Cascabeles Concha
 src/data/items.h::gItemsInfo[ITEM_SHELL_BELL].description	A hold item that\nrestores HP upon\nstriking the foe.	Restaura PS cada\nvez que inflige\ndaño.
 src/data/items.h::gItemsInfo[ITEM_WIDE_LENS].name	Wide Lens	Lupa
 src/data/items.h::gItemsInfo[ITEM_WIDE_LENS].pluralName	Wide Lenses	Lupas
 src/data/items.h::gItemsInfo[ITEM_WIDE_LENS].description	A magnifying lens\nthat boosts the\naccuracy of moves.	Aumenta ligeramente\nprecisión de los\nmovimientos.
 src/data/items.h::gItemsInfo[ITEM_MUSCLE_BAND].name	Muscle Band	Cinta Fuerte
+src/data/items.h::gItemsInfo[ITEM_MUSCLE_BAND].pluralName	Muscle Bands	Cintas Fuertes
 src/data/items.h::gItemsInfo[ITEM_MUSCLE_BAND].description	A headband that\nboosts the power\nof physical moves.	Aumenta ligeramente\npotencia de ataques\nfísicos.
 src/data/items.h::gItemsInfo[ITEM_WISE_GLASSES].name	Wise Glasses	Gafas Especiales
 src/data/items.h::gItemsInfo[ITEM_WISE_GLASSES].pluralName	Wise Glasses	Gafas Especiales
 src/data/items.h::gItemsInfo[ITEM_WISE_GLASSES].description	A pair of glasses\nthat ups the power\nof special moves.	Aumentan ligeramente\npotencia de ataques\nespeciales.
 src/data/items.h::gItemsInfo[ITEM_EXPERT_BELT].name	Expert Belt	Cinta Experto
+src/data/items.h::gItemsInfo[ITEM_EXPERT_BELT].pluralName	Expert Belts	Cintas Experto
 src/data/items.h::gItemsInfo[ITEM_EXPERT_BELT].description	A belt that boosts\nthe power of super\neffective moves.	Aumenta ligeramente\npotencia de ataques\nsupereficaces.
 src/data/items.h::gItemsInfo[ITEM_LIGHT_CLAY].name	Light Clay	Refleluz
+src/data/items.h::gItemsInfo[ITEM_LIGHT_CLAY].pluralName	Light Clays	Refleluces
 src/data/items.h::gItemsInfo[ITEM_LIGHT_CLAY].description	Extends the length\nof barrier moves\nused by the holder.	Alarga las barreras\nque cree el\nportador.
 src/data/items.h::gItemsInfo[ITEM_LIFE_ORB].name	Life Orb	Vidasfera
+src/data/items.h::gItemsInfo[ITEM_LIFE_ORB].pluralName	Life Orbs	Vidasferas
 src/data/items.h::gItemsInfo[ITEM_LIFE_ORB].description	Boosts move power\nbut holder loses HP\nwith each attack.	Aumenta potencia\nde ataques pero\nconsume PS.
 src/data/items.h::gItemsInfo[ITEM_POWER_HERB].name	Power Herb	Hierba Única
+src/data/items.h::gItemsInfo[ITEM_POWER_HERB].pluralName	Power Herbs	Hierbas Únicas
 src/data/items.h::gItemsInfo[ITEM_POWER_HERB].description	Allows immediate\nuse of a move that\ncharges first.	Permite usar al\ninstante un movimiento\ncon carga.
 src/data/items.h::gItemsInfo[ITEM_FOCUS_SASH].name	Focus Sash	Banda Aguante
 src/data/items.h::gItemsInfo[ITEM_FOCUS_SASH].pluralName	Focus Sashes	Bandas Aguante
@@ -1333,59 +1790,83 @@ src/data/items.h::gItemsInfo[ITEM_ZOOM_LENS].name	Zoom Lens	Telescopio
 src/data/items.h::gItemsInfo[ITEM_ZOOM_LENS].pluralName	Zoom Lenses	Telescopios
 src/data/items.h::gItemsInfo[ITEM_ZOOM_LENS].description	If the holder moves\nafter the foe, it'll\nboost accuracy.	Más precisión si\nactúa después del\noponente.
 src/data/items.h::gItemsInfo[ITEM_METRONOME].name	Metronome	Metrónomo
+src/data/items.h::gItemsInfo[ITEM_METRONOME].pluralName	Metronomes	Metrónomos
 src/data/items.h::gItemsInfo[ITEM_METRONOME].description	A held item that\nboosts a move used\nconsecutively.	Potencia un movimiento\nusado varias veces\nseguidas.
 src/data/items.h::gItemsInfo[ITEM_IRON_BALL].name	Iron Ball	Bola Férrea
+src/data/items.h::gItemsInfo[ITEM_IRON_BALL].pluralName	Iron Balls	Bolas Férreas
 src/data/items.h::gItemsInfo[ITEM_IRON_BALL].description	Cuts Speed and\nbecomes vulnerable\nto Ground moves.	Reduce la Velocidad.\nTierra afecta a los\nVoladores.
 src/data/items.h::gItemsInfo[ITEM_LAGGING_TAIL].name	Lagging Tail	Cola Plúmbea
+src/data/items.h::gItemsInfo[ITEM_LAGGING_TAIL].pluralName	Lagging Tails	Colas Plúmbeas
 src/data/items.h::gItemsInfo[ITEM_DESTINY_KNOT].name	Destiny Knot	Lazo Destino
+src/data/items.h::gItemsInfo[ITEM_DESTINY_KNOT].pluralName	Destiny Knots	Lazos Destino
 src/data/items.h::gItemsInfo[ITEM_DESTINY_KNOT].description	If the holder falls\nin love, the foe\ndoes too.	Si el portador se\nenamora, el\noponente también.
 src/data/items.h::gItemsInfo[ITEM_BLACK_SLUDGE].name	Black Sludge	Lodo Negro
+src/data/items.h::gItemsInfo[ITEM_BLACK_SLUDGE].pluralName	Black Sludges	Lodos Negros
 src/data/items.h::gItemsInfo[ITEM_BLACK_SLUDGE].description	Restores HP for\nPoison-types.\nDamages all others.	Cura poco a poco a\nlos de tipo Veneno y\ndaña al resto.
 src/data/items.h::gItemsInfo[ITEM_GRIP_CLAW].name	Grip Claw	Garra Garfio
+src/data/items.h::gItemsInfo[ITEM_GRIP_CLAW].pluralName	Grip Claws	Garras Garfio
 src/data/items.h::gItemsInfo[ITEM_GRIP_CLAW].description	A held item that\nextends binding\nmoves like Wrap.	Ataques de atadura\nde portador duran 7\nturnos.
 src/data/items.h::gItemsInfo[ITEM_STICKY_BARB].name	Sticky Barb	Toxiestrella
+src/data/items.h::gItemsInfo[ITEM_STICKY_BARB].pluralName	Sticky Barbs	Toxiestrellas
 src/data/items.h::gItemsInfo[ITEM_STICKY_BARB].description	Damages the holder\neach turn. May\nlatch on to foes.	Daña cada turno y\npuede pasar al\noponente.
 src/data/items.h::gItemsInfo[ITEM_SHED_SHELL].name	Shed Shell	Muda Concha
+src/data/items.h::gItemsInfo[ITEM_SHED_SHELL].pluralName	Shed Shells	Mudas Concha
 src/data/items.h::gItemsInfo[ITEM_SHED_SHELL].description	Allows the holder\nto switch out\nwithout fail.	Permite salir de la\nbatalla sin fallar.
 src/data/items.h::gItemsInfo[ITEM_BIG_ROOT].name	Big Root	Raíz Grande
+src/data/items.h::gItemsInfo[ITEM_BIG_ROOT].pluralName	Big Roots	Raíces Grandes
 src/data/items.h::gItemsInfo[ITEM_BIG_ROOT].description	A held item that\nups the power of\nHP-stealing moves.	Potencia los\nmovimientos que\nrecuperan PS.
 src/data/items.h::gItemsInfo[ITEM_RAZOR_CLAW].name	Razor Claw	Garra Afilada
+src/data/items.h::gItemsInfo[ITEM_RAZOR_CLAW].pluralName	Razor Claws	Garras Afiladas
 src/data/items.h::gItemsInfo[ITEM_RAZOR_CLAW].description	A hooked claw that\nups the holder's\ncritical-hit ratio.	Aumenta ratio de\ngolpes críticos.
 src/data/items.h::gItemsInfo[ITEM_RAZOR_FANG].name	Razor Fang	Colmillo Agudo
+src/data/items.h::gItemsInfo[ITEM_RAZOR_FANG].pluralName	Razor Fangs	Colmillos Agudos
 src/data/items.h::gItemsInfo[ITEM_EVIOLITE].name	Eviolite	Mineral Evolutivo
+src/data/items.h::gItemsInfo[ITEM_EVIOLITE].pluralName	Eviolites	Minerales Evolutivos
 src/data/items.h::gItemsInfo[ITEM_EVIOLITE].description	Raises the Def and\nSp. Def of Pokémon\nthat can evolve.	Aumenta Defensa y\nDefensa especial si\npuede evolucionar.
 src/data/items.h::gItemsInfo[ITEM_FLOAT_STONE].name	Float Stone	Piedra Pómez
+src/data/items.h::gItemsInfo[ITEM_FLOAT_STONE].pluralName	Float Stones	Piedras Pómez
 src/data/items.h::gItemsInfo[ITEM_FLOAT_STONE].description	It's so light that\nwhen held, it halves\na Pokémon's weight.	Piedra muy ligera\nque reduce a la\nmitad el peso.
 src/data/items.h::gItemsInfo[ITEM_ROCKY_HELMET].name	Rocky Helmet	Casco Dentado
+src/data/items.h::gItemsInfo[ITEM_ROCKY_HELMET].pluralName	Rocky Helmets	Cascos Dentados
 src/data/items.h::gItemsInfo[ITEM_ROCKY_HELMET].description	Hurts the foe if\nthey touch its\nholder.	Daña al oponente si\nentra en contacto\ncon el portador.
 src/data/items.h::gItemsInfo[ITEM_AIR_BALLOON].name	Air Balloon	Globo Helio
+src/data/items.h::gItemsInfo[ITEM_AIR_BALLOON].pluralName	Air Balloons	Globos Helio
 src/data/items.h::gItemsInfo[ITEM_AIR_BALLOON].description	Makes the holder\nfloat but bursts\nif hit by an attack.	Hace flotar al\nportador. Si lo\ngolpean, explota.
 src/data/items.h::gItemsInfo[ITEM_RED_CARD].name	Red Card	Tarjeta Roja
+src/data/items.h::gItemsInfo[ITEM_RED_CARD].pluralName	Red Cards	Tarjetas Rojas
 src/data/items.h::gItemsInfo[ITEM_RED_CARD].description	Switches out the\nfoe if they hit the\nholder.	Saca al oponente si\ngolpea al portador.
 src/data/items.h::gItemsInfo[ITEM_RING_TARGET].name	Ring Target	Blanco
+src/data/items.h::gItemsInfo[ITEM_RING_TARGET].pluralName	Ring Targets	Blancos
 src/data/items.h::gItemsInfo[ITEM_RING_TARGET].description	Moves that usually\nhave no effect will\nhit the holder.	El portador pierde\nsus inmunidades de\ntipo.
 src/data/items.h::gItemsInfo[ITEM_BINDING_BAND].name	Binding Band	Banda Atadura
+src/data/items.h::gItemsInfo[ITEM_BINDING_BAND].pluralName	Binding Bands	Bandas Atadura
 src/data/items.h::gItemsInfo[ITEM_BINDING_BAND].description	Increases the\npower of binding\nmoves when held.	Potencia los\nmovimientos de atadura\ndel portador.
 src/data/items.h::gItemsInfo[ITEM_EJECT_BUTTON].name	Eject Button	Botón Escape
+src/data/items.h::gItemsInfo[ITEM_EJECT_BUTTON].pluralName	Eject Buttons	Botones Escape
 src/data/items.h::gItemsInfo[ITEM_EJECT_BUTTON].description	Switches out the\nuser if they're hit\nby the foe.	Saca al usuario del\ncombate si es\ngolpeado por rival.
 src/data/items.h::gItemsInfo[ITEM_WEAKNESS_POLICY].name	Weakness Policy	Seguro Debilidad
 src/data/items.h::gItemsInfo[ITEM_WEAKNESS_POLICY].pluralName	Weakness Policies	Seguros Debilidad
 src/data/items.h::gItemsInfo[ITEM_WEAKNESS_POLICY].description	If hit by a super-\neffective move,\nups Atk and Sp. Atk.	Un golpe\nsupereficaz sube el\nAtaque y el At. Esp.
 src/data/items.h::gItemsInfo[ITEM_ASSAULT_VEST].name	Assault Vest	Chaleco Asalto
+src/data/items.h::gItemsInfo[ITEM_ASSAULT_VEST].pluralName	Assault Vests	Chalecos Asalto
 src/data/items.h::gItemsInfo[ITEM_ASSAULT_VEST].description	Raises Sp. Def but\nprevents the use\nof status moves.	Sube la Def. Esp.,\npero impide usar los\nde estado.
 src/data/items.h::gItemsInfo[ITEM_SAFETY_GOGGLES].name	Safety Goggles	Gafa Protectora
 src/data/items.h::gItemsInfo[ITEM_SAFETY_GOGGLES].pluralName	Safety Goggles	Gafas Protectoras
 src/data/items.h::gItemsInfo[ITEM_SAFETY_GOGGLES].description	Protect from\nweather damage and\npowder moves.	Protege contra daño\ndel clima y movimientos\nde polvos.
 src/data/items.h::gItemsInfo[ITEM_ADRENALINE_ORB].name	Adrenaline Orb	Nerviosfera
+src/data/items.h::gItemsInfo[ITEM_ADRENALINE_ORB].pluralName	Adrenaline Orbs	Nerviosferas
 src/data/items.h::gItemsInfo[ITEM_ADRENALINE_ORB].description	This orb boosts\nSpeed if the holder\nis intimidated.	Sube la Velocidad\nuna vez si intimidan\nal portador.
 src/data/items.h::gItemsInfo[ITEM_TERRAIN_EXTENDER].name	Terrain Extender	Cubresuelos
+src/data/items.h::gItemsInfo[ITEM_TERRAIN_EXTENDER].pluralName	Terrain Extenders	Cubresuelos
 src/data/items.h::gItemsInfo[ITEM_TERRAIN_EXTENDER].description	Extends the length\nof the active\nbattle terrain.	Extiende duración\nde campos.
 src/data/items.h::gItemsInfo[ITEM_PROTECTIVE_PADS].name	Protective Pads	Paracontacto
 src/data/items.h::gItemsInfo[ITEM_PROTECTIVE_PADS].pluralName	Protective Pads	Paracontactos
 src/data/items.h::gItemsInfo[ITEM_PROTECTIVE_PADS].description	Guard the holder\nfrom contact move\neffects.	Protege al portador de\nefectos de movimientos\nde contacto.
 src/data/items.h::gItemsInfo[ITEM_THROAT_SPRAY].name	Throat Spray	Espray Bucal
+src/data/items.h::gItemsInfo[ITEM_THROAT_SPRAY].pluralName	Throat Sprays	Espráis Bucales
 src/data/items.h::gItemsInfo[ITEM_THROAT_SPRAY].description	Raises Sp. Atk. if\nthe holder uses a\nsound-based move.	Sube el At. Esp. si\nusa un movimiento\nde sonido.
 src/data/items.h::gItemsInfo[ITEM_EJECT_PACK].name	Eject Pack	Mochila Escape
+src/data/items.h::gItemsInfo[ITEM_EJECT_PACK].pluralName	Eject Packs	Mochilas Escape
 src/data/items.h::gItemsInfo[ITEM_EJECT_PACK].description	Forces the user to\nswitch if its stats\nare lowered.	Fuerza al usuario a cambiar\nsi sus estadísticas son\nbajadas.
 src/data/items.h::gItemsInfo[ITEM_HEAVY_DUTY_BOOTS].name	Heavy-Duty Boots	Botas Gruesas
 src/data/items.h::gItemsInfo[ITEM_HEAVY_DUTY_BOOTS].pluralName	Heavy-Duty Boots	Botas Gruesas
@@ -1394,8 +1875,10 @@ src/data/items.h::gItemsInfo[ITEM_BLUNDER_POLICY].name	Blunder Policy	Seguro Fal
 src/data/items.h::gItemsInfo[ITEM_BLUNDER_POLICY].pluralName	Blunder Policies	Seguros Fallo
 src/data/items.h::gItemsInfo[ITEM_BLUNDER_POLICY].description	Raises Speed if\nthe user misses\ndue to Accuracy.	Aumenta la Velocidad si\nel usuario falla por\nprecisión.
 src/data/items.h::gItemsInfo[ITEM_ROOM_SERVICE].name	Room Service	Servicio Raro
+src/data/items.h::gItemsInfo[ITEM_ROOM_SERVICE].pluralName	Room Services	Servicios Raros
 src/data/items.h::gItemsInfo[ITEM_ROOM_SERVICE].description	Lowers Speed if\nTrick Room is\nactive.	Reduce la Velocidad\nsi Espacio raro\nestá activo.
 src/data/items.h::gItemsInfo[ITEM_UTILITY_UMBRELLA].name	Utility Umbrella	Parasol Multiuso
+src/data/items.h::gItemsInfo[ITEM_UTILITY_UMBRELLA].pluralName	Utility Umbrellas	Parasoles Multiuso
 src/data/items.h::gItemsInfo[ITEM_UTILITY_UMBRELLA].description	An umbrella that\nprotects from\nweather effects.	Sombrilla que\nprotege de efectos\ndel clima.
 src/data/items.h::gItemsInfo[ITEM_CHERI_BERRY].name	Cheri Berry	Baya Zreza
 src/data/items.h::gItemsInfo[ITEM_CHERI_BERRY].pluralName	Cheri Berries	Bayas Zreza
@@ -1942,30 +2425,40 @@ src/data/items.h::gItemsInfo[ITEM_RUBY].description	An exquisite, red-\nglowing 
 src/data/items.h::gItemsInfo[ITEM_SAPPHIRE].name	Sapphire	Zafiro
 src/data/items.h::gItemsInfo[ITEM_SAPPHIRE].description	A brilliant blue gem\nthat symbolizes\nhonesty.	Una gema azul brillante que\nsimboliza la honestidad.
 src/data/items.h::gItemsInfo[ITEM_ABILITY_SHIELD].name	Ability Shield	Escudo Habilidad
+src/data/items.h::gItemsInfo[ITEM_ABILITY_SHIELD].pluralName	Ability Shields	Escudos Habilidad
 src/data/items.h::gItemsInfo[ITEM_ABILITY_SHIELD].description	Ability changes are\nprevented for this\nitems's holder.	Impide que cambien\nla habilidad del\nportador.
 src/data/items.h::gItemsInfo[ITEM_CLEAR_AMULET].name	Clear Amulet	Amuleto Puro
+src/data/items.h::gItemsInfo[ITEM_CLEAR_AMULET].pluralName	Clear Amulets	Amuletos Puros
 src/data/items.h::gItemsInfo[ITEM_CLEAR_AMULET].description	Stat lowering is\nprevented for this\nitems's holder.	Impide que bajen las\ncaracterísticas del\nportador.
 src/data/items.h::gItemsInfo[ITEM_PUNCHING_GLOVE].name	Punching Glove	Guante de Boxeo
+src/data/items.h::gItemsInfo[ITEM_PUNCHING_GLOVE].pluralName	Punching Gloves	Guantes de Boxeo
 src/data/items.h::gItemsInfo[ITEM_PUNCHING_GLOVE].description	Powers up punching\nmoves and removes\ntheir contact.	Aumenta los\nmovimientos de golpeo\ny elimina su contacto.
 src/data/items.h::gItemsInfo[ITEM_COVERT_CLOAK].name	Covert Cloak	Capa Furtiva
+src/data/items.h::gItemsInfo[ITEM_COVERT_CLOAK].pluralName	Covert Cloaks	Capas Furtivas
 src/data/items.h::gItemsInfo[ITEM_COVERT_CLOAK].description	Protects holder\nfrom additional\neffects of moves.	Protege de los efectos\nsecundarios de los\nataques.
 src/data/items.h::gItemsInfo[ITEM_LOADED_DICE].name	Loaded Dice	Dado Trucado
 src/data/items.h::gItemsInfo[ITEM_LOADED_DICE].pluralName	Loaded Dice	Dados Trucados
 src/data/items.h::gItemsInfo[ITEM_LOADED_DICE].description	Rolls high numbers.\nMultihit strikes\nhit more times.	Los ataques\nmúltiples acertarán\nmás veces.
 src/data/items.h::gItemsInfo[ITEM_AUSPICIOUS_ARMOR].name	Auspicious Armor	Armadura Auspiciosa
+src/data/items.h::gItemsInfo[ITEM_AUSPICIOUS_ARMOR].pluralName	Auspicious Armors	Armaduras Auspiciosas
 src/data/items.h::gItemsInfo[ITEM_AUSPICIOUS_ARMOR].description	Armor inhabited by\nauspicious wishes.\nCauses evolution.	Armadura habitada por\ndeseos auspiciosos.\nCausa evolución.
 src/data/items.h::gItemsInfo[ITEM_BOOSTER_ENERGY].name	Booster Energy	Energía Pot.
 src/data/items.h::gItemsInfo[ITEM_BOOSTER_ENERGY].pluralName	Booster Energies	Energías Pot.
 src/data/items.h::gItemsInfo[ITEM_BOOSTER_ENERGY].description	Encapsuled energy\nups Pokémon with\ncertain Abilities.	Energía que\npotencia ciertas\nhabilidades.
 src/data/items.h::gItemsInfo[ITEM_BIG_BAMBOO_SHOOT].name	Big Bamboo Shoot	Bambú Grande
+src/data/items.h::gItemsInfo[ITEM_BIG_BAMBOO_SHOOT].pluralName	Big Bamboo Shoots	Bambús Grandes
 src/data/items.h::gItemsInfo[ITEM_BIG_BAMBOO_SHOOT].description	A large and rare\nbamboo shoot. Best\nsold to gourmands.	Brote de bambú grande\ny raro. Gusta a los\ngourmets.
 src/data/items.h::gItemsInfo[ITEM_GIMMIGHOUL_COIN].name	Gimmighoul Coin	Moneda Gimmighoul
+src/data/items.h::gItemsInfo[ITEM_GIMMIGHOUL_COIN].pluralName	Gimmighoul Coins	Monedas Gimmighoul
 src/data/items.h::gItemsInfo[ITEM_GIMMIGHOUL_COIN].description	Gimmighoul hoard\nand treasure these\ncurious coins.	Gimmighoul acumula\ny atesora estas\nmonedas curiosas.
 src/data/items.h::gItemsInfo[ITEM_LEADERS_CREST].name	Leader's Crest	Distintivo de Líder
+src/data/items.h::gItemsInfo[ITEM_LEADERS_CREST].pluralName	Leader's Crests	Distintivos de Líder
 src/data/items.h::gItemsInfo[ITEM_LEADERS_CREST].description	A shard of an old\nblade of some sort.\nHeld by Bisharp.	Trozo de una\nantigua espada que\nlleva Bisharp.
 src/data/items.h::gItemsInfo[ITEM_MALICIOUS_ARMOR].name	Malicious Armor	Armadura Maldita
+src/data/items.h::gItemsInfo[ITEM_MALICIOUS_ARMOR].pluralName	Malicious Armors	Armaduras Malditas
 src/data/items.h::gItemsInfo[ITEM_MALICIOUS_ARMOR].description	Armor inhabited by\nmalicious will.\nCauses evolution.	Armadura con una\nvoluntad maligna.\nHace evolucionar.
 src/data/items.h::gItemsInfo[ITEM_MIRROR_HERB].name	Mirror Herb	Hierba Copia
+src/data/items.h::gItemsInfo[ITEM_MIRROR_HERB].pluralName	Mirror Herbs	Hierbas Copia
 src/data/items.h::gItemsInfo[ITEM_MIRROR_HERB].description	Mirrors an enemy's\nstat increases\nbut only once.	Copia una vez las\nsubidas del\noponente.
 src/data/items.h::gItemsInfo[ITEM_SCROLL_OF_DARKNESS].name	Scroll of Darkness	Manuscrito Sombras
 src/data/items.h::gItemsInfo[ITEM_SCROLL_OF_DARKNESS].pluralName	Scrolls of Darkness	Manuscritos Sombras
@@ -1976,52 +2469,85 @@ src/data/items.h::gItemsInfo[ITEM_SCROLL_OF_WATERS].description	A peculiar scrol
 src/data/items.h::gItemsInfo[ITEM_TERA_ORB].name	Tera Orb	Orbe Teracristal
 src/data/items.h::gItemsInfo[ITEM_TERA_ORB].description	Energy charges can\nbe used to cause\nTerastallization.	Con su energía se\npuede\nteracristalizar.
 src/data/items.h::gItemsInfo[ITEM_TINY_BAMBOO_SHOOT].name	Tiny Bamboo Shoot	Bambú Pequeño
+src/data/items.h::gItemsInfo[ITEM_TINY_BAMBOO_SHOOT].pluralName	Tiny Bamboo Shoots	Bambús Pequeños
 src/data/items.h::gItemsInfo[ITEM_TINY_BAMBOO_SHOOT].description	A small and rare\nbamboo shoot. Best\nsold to gourmands.	Brote de bambú pequeño\ny raro. Gusta a los\ngourmets.
 src/data/items.h::gItemsInfo[ITEM_BUG_TERA_SHARD].name	Bug Tera Shard	Teralito Bicho
+src/data/items.h::gItemsInfo[ITEM_BUG_TERA_SHARD].pluralName	Bug Tera Shards	Teralitos Bicho
 src/data/items.h::gItemsInfo[ITEM_DARK_TERA_SHARD].name	Dark Tera Shard	Teralito Siniestro
+src/data/items.h::gItemsInfo[ITEM_DARK_TERA_SHARD].pluralName	Dark Tera Shards	Teralitos Siniestro
 src/data/items.h::gItemsInfo[ITEM_DRAGON_TERA_SHARD].name	Dragon Tera Shard	Teralito Dragón
+src/data/items.h::gItemsInfo[ITEM_DRAGON_TERA_SHARD].pluralName	Dragon Tera Shards	Teralitos Dragón
 src/data/items.h::gItemsInfo[ITEM_ELECTRIC_TERA_SHARD].name	Electric Tera Shard	Teralito Eléctrico
+src/data/items.h::gItemsInfo[ITEM_ELECTRIC_TERA_SHARD].pluralName	Electric Tera Shards	Teralitos Eléctrico
 src/data/items.h::gItemsInfo[ITEM_FAIRY_TERA_SHARD].name	Fairy Tera Shard	Teralito Hada
+src/data/items.h::gItemsInfo[ITEM_FAIRY_TERA_SHARD].pluralName	Fairy Tera Shards	Teralitos Hada
 src/data/items.h::gItemsInfo[ITEM_FIGHTING_TERA_SHARD].name	Fighting Tera Shard	Teralito Lucha
+src/data/items.h::gItemsInfo[ITEM_FIGHTING_TERA_SHARD].pluralName	Fighting Tera Shards	Teralitos Lucha
 src/data/items.h::gItemsInfo[ITEM_FIRE_TERA_SHARD].name	Fire Tera Shard	Teralito Fuego
+src/data/items.h::gItemsInfo[ITEM_FIRE_TERA_SHARD].pluralName	Fire Tera Shards	Teralitos Fuego
 src/data/items.h::gItemsInfo[ITEM_FLYING_TERA_SHARD].name	Flying Tera Shard	Teralito Volador
+src/data/items.h::gItemsInfo[ITEM_FLYING_TERA_SHARD].pluralName	Flying Tera Shards	Teralitos Volador
 src/data/items.h::gItemsInfo[ITEM_GHOST_TERA_SHARD].name	Ghost Tera Shard	Teralito Fantasma
+src/data/items.h::gItemsInfo[ITEM_GHOST_TERA_SHARD].pluralName	Ghost Tera Shards	Teralitos Fantasma
 src/data/items.h::gItemsInfo[ITEM_GRASS_TERA_SHARD].name	Grass Tera Shard	Teralito Planta
+src/data/items.h::gItemsInfo[ITEM_GRASS_TERA_SHARD].pluralName	Grass Tera Shards	Teralitos Planta
 src/data/items.h::gItemsInfo[ITEM_GROUND_TERA_SHARD].name	Ground Tera Shard	Teralito Tierra
+src/data/items.h::gItemsInfo[ITEM_GROUND_TERA_SHARD].pluralName	Ground Tera Shards	Teralitos Tierra
 src/data/items.h::gItemsInfo[ITEM_ICE_TERA_SHARD].name	Ice Tera Shard	Teralito Hielo
+src/data/items.h::gItemsInfo[ITEM_ICE_TERA_SHARD].pluralName	Ice Tera Shards	Teralitos Hielo
 src/data/items.h::gItemsInfo[ITEM_NORMAL_TERA_SHARD].name	Normal Tera Shard	Teralito Normal
+src/data/items.h::gItemsInfo[ITEM_NORMAL_TERA_SHARD].pluralName	Normal Tera Shards	Teralitos Normal
 src/data/items.h::gItemsInfo[ITEM_POISON_TERA_SHARD].name	Poison Tera Shard	Teralito Veneno
+src/data/items.h::gItemsInfo[ITEM_POISON_TERA_SHARD].pluralName	Poison Tera Shards	Teralitos Veneno
 src/data/items.h::gItemsInfo[ITEM_PSYCHIC_TERA_SHARD].name	Psychic Tera Shard	Teralito Psíquico
+src/data/items.h::gItemsInfo[ITEM_PSYCHIC_TERA_SHARD].pluralName	Psychic Tera Shards	Teralitos Psíquico
 src/data/items.h::gItemsInfo[ITEM_ROCK_TERA_SHARD].name	Rock Tera Shard	Teralito Roca
+src/data/items.h::gItemsInfo[ITEM_ROCK_TERA_SHARD].pluralName	Rock Tera Shards	Teralitos Roca
 src/data/items.h::gItemsInfo[ITEM_STEEL_TERA_SHARD].name	Steel Tera Shard	Teralito Acero
+src/data/items.h::gItemsInfo[ITEM_STEEL_TERA_SHARD].pluralName	Steel Tera Shards	Teralitos Acero
 src/data/items.h::gItemsInfo[ITEM_WATER_TERA_SHARD].name	Water Tera Shard	Teralito Agua
+src/data/items.h::gItemsInfo[ITEM_WATER_TERA_SHARD].pluralName	Water Tera Shards	Teralitos Agua
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_CRYSTAL].name	Adamant Crystal	Gran Diamansfera
+src/data/items.h::gItemsInfo[ITEM_ADAMANT_CRYSTAL].pluralName	Adamant Crystals	Grandes Diamansferas
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_CRYSTAL].description	A large, glowing gem\nthat lets Dialga\nchange form.	Gran gema brillante\nque hace cambiar de\nforma a Dialga.
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_CORE].name	Griseous Core	Gran Griseosfera
+src/data/items.h::gItemsInfo[ITEM_GRISEOUS_CORE].pluralName	Griseous Cores	Grandes Griseosferas
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_CORE].description	A large, glowing gem\nthat lets Giratina\nchange form.	Gran gema brillante\nque cambia la forma\nde Giratina.
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_GLOBE].name	Lustrous Globe	Gran Lustresfera
+src/data/items.h::gItemsInfo[ITEM_LUSTROUS_GLOBE].pluralName	Lustrous Globes	Grandes Lustresferas
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_GLOBE].description	A large, glowing gem\nthat lets Palkia\nchange form.	Gran gema brillante\nque hace cambiar de\nforma a Palkia.
 src/data/items.h::gItemsInfo[ITEM_BLACK_AUGURITE].name	Black Augurite	Mineral Negro
+src/data/items.h::gItemsInfo[ITEM_BLACK_AUGURITE].pluralName	Black Augurites	Minerales Negros
 src/data/items.h::gItemsInfo[ITEM_BLACK_AUGURITE].description	A black stone that\nmakes some Pokémon\nevolve.	Una piedra negra que\nhace que algunos\nPokémon evolucionen.
 src/data/items.h::gItemsInfo[ITEM_LINKING_CORD].name	Linking Cord	Cordón Unión
+src/data/items.h::gItemsInfo[ITEM_LINKING_CORD].pluralName	Linking Cords	Cordones Unión
 src/data/items.h::gItemsInfo[ITEM_LINKING_CORD].description	A mysterious string\nthat makes some\nPokémon evolve.	Cuerda misteriosa que\nhace evolucionar a\nalgunos Pokémon.
 src/data/items.h::gItemsInfo[ITEM_PEAT_BLOCK].name	Peat Block	Bloque de Turba
+src/data/items.h::gItemsInfo[ITEM_PEAT_BLOCK].pluralName	Peat Blocks	Bloques de Turba
 src/data/items.h::gItemsInfo[ITEM_PEAT_BLOCK].description	A block of material\nthat makes some\nPokémon evolve.	Bloque de turba que\nhace evolucionar a\ncierto Pokémon.
 src/data/items.h::gItemsInfo[ITEM_BERSERK_GENE].name	Berserk Gene	Gen Loco
+src/data/items.h::gItemsInfo[ITEM_BERSERK_GENE].pluralName	Berserk Genes	Genes Locos
 src/data/items.h::gItemsInfo[ITEM_BERSERK_GENE].description	Sharply boosts\nAttack, but causes\nlasting confusion.	Sube mucho el\nAtaque, pero causa\nconfusión.
 src/data/items.h::gItemsInfo[ITEM_FAIRY_FEATHER].name	Fairy Feather	Pluma Feérica
+src/data/items.h::gItemsInfo[ITEM_FAIRY_FEATHER].pluralName	Fairy Feathers	Plumas Feéricas
 src/data/items.h::gItemsInfo[ITEM_FAIRY_FEATHER].description	A hold item that\nraises the power of\nFairy-type moves.	Potencia ataques\nde tipo Hada.
 src/data/items.h::gItemsInfo[ITEM_SYRUPY_APPLE].name	Syrupy Apple	Manzana Melosa
+src/data/items.h::gItemsInfo[ITEM_SYRUPY_APPLE].pluralName	Syrupy Apples	Manzanas Melosas
 src/data/items.h::gItemsInfo[ITEM_SYRUPY_APPLE].description	A very syrupy apple\nthat makes certain\nPokémon evolve.	Manzana con almíbar\nque hace evolucionar a\nun Pokémon.
 src/data/items.h::gItemsInfo[ITEM_UNREMARKABLE_TEACUP].name	Unremarkable Teacup	Cuenco Mediocre
+src/data/items.h::gItemsInfo[ITEM_UNREMARKABLE_TEACUP].pluralName	Unremarkable Teacups	Cuencos Mediocres
 src/data/items.h::gItemsInfo[ITEM_UNREMARKABLE_TEACUP].description	A cracked teacup\nthat makes certain\nPokémon evolve.	Taza agrietada que\nhace evolucionar a\nun Pokémon.
 src/data/items.h::gItemsInfo[ITEM_MASTERPIECE_TEACUP].name	Masterpiece Teacup	Cuenco Exquisito
+src/data/items.h::gItemsInfo[ITEM_MASTERPIECE_TEACUP].pluralName	Masterpiece Teacups	Cuencos Exquisitos
 src/data/items.h::gItemsInfo[ITEM_MASTERPIECE_TEACUP].description	A chipped teacup\nthat makes certain\nPokémon evolve.	Una taza astillada que\nhace que ciertos\nPokémon evolucionen.
 src/data/items.h::gItemsInfo[ITEM_CORNERSTONE_MASK].name	Cornerstone Mask	Máscara Cimiento
+src/data/items.h::gItemsInfo[ITEM_CORNERSTONE_MASK].pluralName	Cornerstone Masks	Máscaras Cimiento
 src/data/items.h::gItemsInfo[ITEM_CORNERSTONE_MASK].description	Allows Ogerpon to\nwield the Rock-\ntype in battle.	Permite a Ogerpon\nutilizar el tipo\nRoca en batalla.
 src/data/items.h::gItemsInfo[ITEM_WELLSPRING_MASK].name	Wellspring Mask	Máscara Fuente
+src/data/items.h::gItemsInfo[ITEM_WELLSPRING_MASK].pluralName	Wellspring Masks	Máscaras Fuente
 src/data/items.h::gItemsInfo[ITEM_WELLSPRING_MASK].description	Allows Ogerpon to\nwield the Water-\ntype in battle.	Permite a Ogerpon\nutilizar el tipo\nAgua en batalla.
 src/data/items.h::gItemsInfo[ITEM_HEARTHFLAME_MASK].name	Hearthflame Mask	Máscara Horno
+src/data/items.h::gItemsInfo[ITEM_HEARTHFLAME_MASK].pluralName	Hearthflame Masks	Máscaras Horno
 src/data/items.h::gItemsInfo[ITEM_HEARTHFLAME_MASK].description	Allows Ogerpon to\nwield the Fire-\ntype in battle.	Permite a Ogerpon\nutilizar el tipo\nFuego en batalla.
 src/data/items.h::gItemsInfo[ITEM_HEALTH_MOCHI].name	Health Mochi	Mochi Vigor
 src/data/items.h::gItemsInfo[ITEM_HEALTH_MOCHI].pluralName	Health Mochi	Mochis Vigor
@@ -2041,9 +2567,12 @@ src/data/items.h::gItemsInfo[ITEM_FRESH_START_MOCHI].description	An item that re
 src/data/items.h::gItemsInfo[ITEM_GLIMMERING_CHARM].name	Glimmering Charm	Amuleto Cristalino
 src/data/items.h::gItemsInfo[ITEM_GLIMMERING_CHARM].description	A charm that will\nraise the shards\nfrom Tera Raids.	Amuleto que da más\nteralitos en las\nteraincursiones.
 src/data/items.h::gItemsInfo[ITEM_METAL_ALLOY].name	Metal Alloy	Metal Compuesto
+src/data/items.h::gItemsInfo[ITEM_METAL_ALLOY].pluralName	Metal Alloys	Metales Compuestos
 src/data/items.h::gItemsInfo[ITEM_METAL_ALLOY].description	A peculiar metal\nthat makes certain\nPokémon evolve.	Un metal peculiar que\nhace que ciertos\nPokémon evolucionen.
 src/data/items.h::gItemsInfo[ITEM_STELLAR_TERA_SHARD].name	Stellar Tera Shard	Teralito Astral
+src/data/items.h::gItemsInfo[ITEM_STELLAR_TERA_SHARD].pluralName	Stellar Tera Shards	Teralitos Astrales
 src/data/items.h::gItemsInfo[ITEM_JUBILIFE_MUFFIN].name	Jubilife Muffin	Bizcocho Jubileo
+src/data/items.h::gItemsInfo[ITEM_JUBILIFE_MUFFIN].pluralName	Jubilife Muffins	Bizcochos Jubileo
 src/data/items.h::gItemsInfo[ITEM_REMEDY].name	Remedy	Remedio
 src/data/items.h::gItemsInfo[ITEM_REMEDY].pluralName	Remedies	Remedios
 src/data/items.h::gItemsInfo[ITEM_REMEDY].description	A bitter powder\nthat restores HP\nby 20 points.	Un polvo amargo que\nrestaura PS en 60\npuntos.
@@ -2056,22 +2585,29 @@ src/data/items.h::gItemsInfo[ITEM_SUPERB_REMEDY].pluralName	Superb Remedies	Hipe
 src/data/items.h::gItemsInfo[ITEM_SUPERB_REMEDY].description	A bitter powder\nthat restores HP\nby 120 points.	Un polvo amargo que\nrestaura PS en 150\npuntos.
 src/data/items.h::gItemsInfo[ITEM_SUPERB_REMEDY].description@else	A bitter powder\nthat restores HP\nby 200 points.	Polvo amargo que\nrestaura 200 PS.
 src/data/items.h::gItemsInfo[ITEM_AUX_EVASION].name	Aux Evasion	Gragea Evasiva
+src/data/items.h::gItemsInfo[ITEM_AUX_EVASION].pluralName	Aux Evasions	Grageas Evasivas
 src/data/items.h::gItemsInfo[ITEM_AUX_EVASION].description	Sharply raises\nevasiveness during\none battle.	Aumenta drásticamente\nla evasión durante una\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_AUX_EVASION].description@else	Raises evasiveness\nduring one battle.	Aumenta la evasión\ndurante una\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_AUX_GUARD].name	Aux Guard	Gragea Defensiva
+src/data/items.h::gItemsInfo[ITEM_AUX_GUARD].pluralName	Aux Guards	Grageas Defensivas
 src/data/items.h::gItemsInfo[ITEM_AUX_GUARD].description	Sharply raises\ndefenses during\none battle.	Aumenta drásticamente\nlas defensas durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_AUX_GUARD].description@else	Raises defenses\nduring one battle.	Aumenta las\ndefensas durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_AUX_POWER].name	Aux Power	Gragea Ofensiva
+src/data/items.h::gItemsInfo[ITEM_AUX_POWER].pluralName	Aux Powers	Grageas Ofensivas
 src/data/items.h::gItemsInfo[ITEM_AUX_POWER].description	Sharply raises\noffenses during\none battle.	Aumenta drásticamente\nlos ataques durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_AUX_POWER].description@else	Raises offenses\nduring one battle.	Aumenta los\nataques durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_AUX_POWERGUARD].name	Aux Powerguard	Gragea Multi
+src/data/items.h::gItemsInfo[ITEM_AUX_POWERGUARD].pluralName	Aux Powerguards	Grageas Multi
 src/data/items.h::gItemsInfo[ITEM_AUX_POWERGUARD].description	Sharply raises\noffense & defense\nduring one battle.	Sube mucho los ataques\ny las defensas en\ncombate.
 src/data/items.h::gItemsInfo[ITEM_AUX_POWERGUARD].description@else	Raises offense\nand defense during\none battle.	Aumenta los ataques y\ndefensas durante una\nbatalla.
 src/data/items.h::gItemsInfo[ITEM_CHOICE_DUMPLING].name	Choice Dumpling	Aperitivo Elección
+src/data/items.h::gItemsInfo[ITEM_CHOICE_DUMPLING].pluralName	Choice Dumplings	Aperitivos Elección
 src/data/items.h::gItemsInfo[ITEM_SWAP_SNACK].name	Swap Snack	Bocadito Inversión
+src/data/items.h::gItemsInfo[ITEM_SWAP_SNACK].pluralName	Swap Snacks	Bocaditos Inversión
 src/data/items.h::gItemsInfo[ITEM_TWICE_SPICED_RADISH].name	Twice-Spiced Radish	Encurtidoble
 src/data/items.h::gItemsInfo[ITEM_TWICE_SPICED_RADISH].pluralName	Twice-Spiced Radishes	Encurtidobles
 src/data/items.h::gItemsInfo[ITEM_POKESHI_DOLL].name	Pokéshi Doll	Pokémuñeca
+src/data/items.h::gItemsInfo[ITEM_POKESHI_DOLL].pluralName	Pokéshi Dolls	Pokémuñecas
 src/data/items.h::gItemsInfo[ITEM_POKESHI_DOLL].description	A wooden toy\nresembling a Poké-\nmon. Can be sold.	Muñeco de madera con\nforma de Pokémon. Se\npuede vender.
 src/data/items.h::gItemsInfo[ITEM_POKEVIAL].description	Restores all\nPOKéMON to full\nhealth.	Restaura por\ncompleto a todos\ntus Pokémon.
 src/data/items.h::gItemsInfo[ITEM_CUT_TOOL].name	Cut Tool	Útil Corte
@@ -2086,3 +2622,13 @@ src/data/items.h::gItemsInfo[ITEM_WATERFALL_TOOL].name	Waterfall Tool	Útil Casc
 src/data/items.h::gItemsInfo[ITEM_WATERFALL_TOOL].description	A tool that lets\nyou climb\nwaterfalls.	Herramienta que\npermite subir por\nlas cascadas.
 src/data/items.h::gItemsInfo[ITEM_DIVE_TOOL].name	Dive Tool	Útil Buceo
 src/data/items.h::gItemsInfo[ITEM_DIVE_TOOL].description	A tool that lets\nyou dive to the\nseafloor.	Herramienta para\nbucear hasta el\nfondo marino.
+src/data/items.h::gItemsInfo[ITEM_RAICHUNITE_X].name	Raichunite X	Raichunita X
+src/data/items.h::gItemsInfo[ITEM_RAICHUNITE_X].pluralName	Raichunite Xs	Raichunitas X
+src/data/items.h::gItemsInfo[ITEM_RAICHUNITE_Y].name	Raichunite Y	Raichunita Y
+src/data/items.h::gItemsInfo[ITEM_RAICHUNITE_Y].pluralName	Raichunite Ys	Raichunitas Y
+src/data/items.h::gItemsInfo[ITEM_ABSOLITE_Z].name	Absolite Z	Absolita Z
+src/data/items.h::gItemsInfo[ITEM_ABSOLITE_Z].pluralName	Absolite Zs	Absolitas Z
+src/data/items.h::gItemsInfo[ITEM_GARCHOMPITE_Z].name	Garchompite Z	Garchompita Z
+src/data/items.h::gItemsInfo[ITEM_GARCHOMPITE_Z].pluralName	Garchompite Zs	Garchompitas Z
+src/data/items.h::gItemsInfo[ITEM_LUCARIONITE_Z].name	Lucarionite Z	Lucarita Z
+src/data/items.h::gItemsInfo[ITEM_LUCARIONITE_Z].pluralName	Lucarionite Zs	Lucaritas Z

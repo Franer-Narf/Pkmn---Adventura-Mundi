@@ -1731,12 +1731,14 @@ static void BattleUI_BufferBattlerTextForAbilityPopUp(enum BattlerId battler)
     else
         GetMonData(GetBattlerMon(battler), MON_DATA_NICKNAME, gStringVar1);
 
+#ifndef SPANISH // Spanish has no possessive ending: the name stands alone above the ability.
     u32 totalChar = StringLength(gStringVar1);
     u32 lastChar = totalChar ? gStringVar1[totalChar - 1] : EOS;
 
     StringAppend(gStringVar1, COMPOUND_STRING("'"));
     if (lastChar != CHAR_S && lastChar != CHAR_s)
         StringAppend(gStringVar1, COMPOUND_STRING("s"));
+#endif
 }
 
 static void BattleUI_PrepareAbilityTextForAbilityPopUp(enum BattlerId battler, enum Ability ability, u32 spriteId, u32 speed)

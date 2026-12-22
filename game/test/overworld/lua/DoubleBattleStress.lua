@@ -1677,6 +1677,7 @@ F.run(function()
       scriptGiveMon(SPECIES_MAGIKARP, 5, { MOVE_FINAL_GAMBIT })
       scriptGiveMon(SPECIES_CATERPIE, 6, { MOVE_TACKLE })
     end)
+    setExp(partyAddr(1), 7 * 7 * 7 - 1)
     fastBattles(true)
     if not F.check("right evo: a wild double started", startWildDouble("rightevo", SPECIES_MAGIKARP, 12, SPECIES_MAGIKARP, 12)) then return end
     local live, phase, box, evo, alone = false, "sacrifice", false, false, false
@@ -1721,6 +1722,7 @@ F.run(function()
       scriptGiveMon(SPECIES_POOCHYENA, 10, { MOVE_TACKLE })
       scriptGiveMon(SPECIES_MAGIKARP, 14, { MOVE_SPLASH, MOVE_CELEBRATE, MOVE_FLAMETHROWER, MOVE_PROTECT })
     end)
+    setExp(partyAddr(2), 5 * 15 * 15 * 15 // 4 - 1)
     fastBattles(true)
     local lv0 = F.r8(partyAddr(2) + S.Pokemon.level)
     if not F.check("learn: a wild double started", startWildDouble("learn", SPECIES_POOCHYENA, 45, SPECIES_ZIGZAGOON, 45)) then return end

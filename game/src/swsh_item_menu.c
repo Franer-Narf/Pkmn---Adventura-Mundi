@@ -4852,8 +4852,9 @@ static void SwitchMoveInfoMode(s32 itemIndex)
             FillWindowPixelBuffer(WIN_POW_ACC_LABEL, PIXEL_FILL(0));
             BagMenu_Print(WIN_POW_ACC_LABEL, FONT_SHORT_NARROW, sText_MoveInfoPower,
                 GetStringRightAlignXOffset(FONT_SHORT_NARROW, sText_MoveInfoPower, winWidth), 1, 0, 0, TEXT_SKIP_DRAW, COLORID_NORMAL);
-            BagMenu_Print(WIN_POW_ACC_LABEL, FONT_SHORT_NARROW, sText_MoveInfoAccuracy,
-                GetStringRightAlignXOffset(FONT_SHORT_NARROW, sText_MoveInfoAccuracy, winWidth), 16, 0, 0, TEXT_SKIP_DRAW, COLORID_NORMAL);
+            u32 accFont = GetFontIdToFit(sText_MoveInfoAccuracy, FONT_SHORT_NARROW, 0, winWidth);
+            BagMenu_Print(WIN_POW_ACC_LABEL, accFont, sText_MoveInfoAccuracy,
+                GetStringRightAlignXOffset(accFont, sText_MoveInfoAccuracy, winWidth), 16, 0, 0, TEXT_SKIP_DRAW, COLORID_NORMAL);
             CopyWindowToVram(WIN_POW_ACC_LABEL, COPYWIN_GFX);
         }
 

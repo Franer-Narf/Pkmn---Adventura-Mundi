@@ -545,7 +545,7 @@ end
 
 local function scenarioLearn()
   buildParty(1, 14)
-  if not F.check("learn: wild battle starts", startWild(SPECIES_CHANSEY, 30)) then return end
+  if not F.check("learn: wild battle starts", startWild(SPECIES_CHANSEY, 62)) then return end
   -- P_ASK_MOVE_CONFIRMATION is FALSE, so No never asks "stop learning?" (Cmd_yesnoboxstoplearningmove
   -- and the evolution scene's MVSTATE_ASK_CANCEL are compiled out of every flow).
   prompts = {

@@ -1,6 +1,6 @@
 id	inglés	español
 src/bank_menu.c::sText_Cash	Cash	Efectivo
-src/bank_menu.c::sText_Balance	Bank balance	Saldo en el banco
+src/bank_menu.c::sText_Balance	Bank balance	En el banco
 src/bank_menu.c::sText_Deposit	Deposit	Ingresar
 src/bank_menu.c::sText_Withdraw	Withdraw	Retirar
 src/bank_menu.c::sText_AutoSaveOn	Auto-save ON	Ahorro auto. SÍ
@@ -1249,7 +1249,7 @@ src/data/swsh_party_menu.h::sText_Trade4[MENU_FOLLOW]	Follow	Seguir
 src/data/swsh_party_menu.h::sText_Trade4[MENU_NICKNAME]	Nickname	Mote
 src/data/swsh_storage_system.h::gText_JustOnePkmn	There is just one Pokémon with you.	Solo llevas un Pokémon contigo.
 src/data/swsh_storage_system.h::gText_PartyFull	Your party is full!	¡Tu equipo está completo!
-src/data/swsh_storage_system.h::sText_Lv	Lv	Nv.
+src/data/swsh_storage_system.h::sText_Lv	Lv	Nv
 src/data/swsh_storage_system.h::gPCText_Give	Give	Dar
 src/data/swsh_storage_system.h::gPCText_Give[OPTION_WITHDRAW]	Withdraw Pokémon	Retirar Pokémon
 src/data/swsh_storage_system.h::gPCText_Give[OPTION_WITHDRAW]#2	Move Pokémon stored in boxes to\nyour party.	Pasa a tu equipo un Pokémon\nguardado en las cajas.
@@ -2520,7 +2520,7 @@ src/option_menu.c::sOptionMenuItemsNames[MENUITEM_ENCOUNTER_RATE]	Encounter Rate
 src/option_menu.c::sOptionMenuItemsNames[MENUITEM_MONEY_LOSS]	Money Loss	Perder dinero
 src/option_menu.c::sOptionMenuItemsNames[MENUITEM_CANCEL]	Cancel	Salir
 src/option_menu.c::DrawHeaderText	Left/Right Change    B Done	Izq./Dcha.: cambiar    B: listo
-src/overworld.c::sText_Autosaving	SAVING…	GUARDANDO…
+src/overworld.c::sText_Autosaving	SAVING…	Guardando…
 src/player_outfit.c::sName_Kanto	Kanto	Kanto
 src/player_outfit.c::sName_Johto	Johto	Johto
 src/player_outfit.c::sName_Hoenn	Hoenn	Hoenn
@@ -4197,13 +4197,19 @@ src/swsh_party_menu.c::CursorCb_Nickname	An Egg can't be given\na nickname!	¡No
 src/swsh_party_menu.c::CursorCb_Nickname#2	You can't rename a Pokémon\nreceived in a trade!	¡No puedes cambiar el mote de un\nPokémon recibido por intercambio!
 src/swsh_party_menu.c::sText_askText#2	It might affect {STR_VAR_1}'s stats.\nAre you sure you want to use it?	Podría cambiar datos de {STR_VAR_1}.\n¿Seguro que quieres usarlo?
 src/swsh_party_menu.c::sText_doneText#2	{STR_VAR_1}'s stats may have changed due\nto the effects of the {STR_VAR_2}!{PAUSE_UNTIL_PRESS}	¡Puede que los datos de {STR_VAR_1} hayan\ncambiado por efecto de {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
+src/swsh_party_menu.c::sText_EvIvChangerHp	HP	PS
+src/swsh_party_menu.c::sText_EvIvChangerAttack	ATTACK	Ataque
+src/swsh_party_menu.c::sText_EvIvChangerDefense	DEFENSE	Defen.
+src/swsh_party_menu.c::sText_EvIvChangerSpAtk	SP. ATK	At.Esp
+src/swsh_party_menu.c::sText_EvIvChangerSpDef	SP. DEF	Df.Esp
+src/swsh_party_menu.c::sText_EvIvChangerSpeed	SPEED	Veloc.
 src/swsh_party_menu.c::sText_EvIvChangerTotal	TOTAL	TOTAL
 src/swsh_party_menu.c::sText_EvIvChangerPageEvs	EVs {R_BUTTON}/{START_BUTTON}IVs	EV {R_BUTTON}/{START_BUTTON}IV
 src/swsh_party_menu.c::sText_EvIvChangerPageIvs	IVs {R_BUTTON}/{START_BUTTON}EVs	IV {R_BUTTON}/{START_BUTTON}EV
 src/swsh_party_menu.c::sText_ChaletEvLimit	EV 0-252 {R_BUTTON}	EV 0-252 {R_BUTTON}
 src/swsh_party_menu.c::sText_ChaletIvLimit	IV 0-31 {R_BUTTON}	IV 0-31 {R_BUTTON}
-src/swsh_party_menu.c::sText_ChaletCurrent	NOW	AHORA
-src/swsh_party_menu.c::sText_ChaletTarget	SET	FIJAR
+src/swsh_party_menu.c::sText_ChaletCurrent	NOW	ANT.
+src/swsh_party_menu.c::sText_ChaletTarget	SET	NUE.
 src/swsh_party_menu.c::sText_ChaletEvControls	{A_BUTTON}OK {B_BUTTON}X SEL:85	{A_BUTTON}OK {B_BUTTON}X SEL:85
 src/swsh_party_menu.c::sText_ChaletIvControls	{A_BUTTON}OK {B_BUTTON}CANCEL	{A_BUTTON}OK {B_BUTTON}SALIR
 src/swsh_party_menu.c::sText_doneText#3	{STR_VAR_1}'s Dynamax Level\nincreased by 1!{PAUSE_UNTIL_PRESS}	¡El nivel Dinamax de {STR_VAR_1}\nha subido 1 punto!{PAUSE_UNTIL_PRESS}

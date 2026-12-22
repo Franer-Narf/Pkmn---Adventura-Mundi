@@ -436,12 +436,27 @@ end
 
 -- ---- one case ----------------------------------------------------------------------------------
 local CUR = ""
+-- One point short of the given experience total, so that the next battle's EXP levels the Pokemon.
+local function setExp(a, exp)
+  local key, idx = F.r32(a) ~ F.r32(a + 4), F.r8(S.sSubstructOffsets + (F.r32(a) % 24)) * 3 + 1
+  local old = F.r32(a + 32 + idx * 4) ~ key
+  local new = (old & ~0x1FFFFF) | exp
+  local sum = F.r16(a + 28) - (old & 0xFFFF) - (old >> 16) + (new & 0xFFFF) + (new >> 16)
+  F.w32(a + 32 + idx * 4, new ~ key); F.w16(a + 28, sum & 0xFFFF)
+end
+
 local function catchCase(o)
   if ONLY and not o.tag:find(ONLY, 1, true) then return end
   F.L("== " .. o.tag)
   CUR = o.tag
   clearParty()
   for _, m in ipairs(o.party) do giveMon(m[1], m[2], m[3]) end
+  -- Wild EXP is scaled down (B_WILD_EXP_PERCENT), so the members that must level start one point short.
+  for _, slot in ipairs(o.prime or {}) do
+    local m = o.party[slot + 1]
+    local total = (m[2] + 1) ^ 3 * (m[1] == SPECIES.MAGIKARP and 5 / 4 or 1)
+    setExp(partyAddr(slot), math.floor(total) - 1)
+  end
   clearBoxes()
   if o.boxesFull then fillBoxes(o.boxFree or 0) end
   local ball = o.ball or MASTER_BALL
@@ -571,22 +586,22 @@ F.run(function()
     check = function(r, seen) expectRows(1)(r, seen); spriteOk("solo_newdex_nick", seen, true) end })
   -- 4. Full party, shared EXP, swap No: the control rows for the swaps below.
   local ref
-  local _, refSeen = catchCase({ tag = "full_shared_swap_no", shared = true, wild = { SPECIES.SENTRET, 20 },
+  local _, refSeen = catchCase({ tag = "full_shared_swap_no", prime = { 0, 1, 2, 3, 4, 5 }, shared = true, wild = { SPECIES.SENTRET, 20 },
     nick = false, party = FULL_LOW, check = expectRows(6) })
   ref = refSeen
   -- 5. Same, swap the last slot (levelled): its row keeps its own name and levels.
-  catchCase({ tag = "full_shared_swap_last", shared = true, wild = { SPECIES.SENTRET, 20 }, nick = false, swap = 5,
+  catchCase({ tag = "full_shared_swap_last", prime = { 0, 1, 2, 3, 4, 5 }, shared = true, wild = { SPECIES.SENTRET, 20 }, nick = false, swap = 5,
     party = FULL_LOW, check = function(r, seen)
       expectRows(6)(r, seen); rowsMatch("full_shared_swap_last", seen, ref, { 0, 1, 2, 3, 4, 5 })
       F.check("boxed Poochyena is in the PC, Sentret in slot 5", monAt(partyAddr(5)).species == SPECIES.SENTRET)
     end })
   -- 6. Same, swap the lead, nickname yes (two rebuilt screens).
-  catchCase({ shotPrompts = true, tag = "full_shared_swap_lead", shared = true, wild = { SPECIES.SENTRET, 20 }, nick = true, swap = 0,
+  catchCase({ shotPrompts = true, tag = "full_shared_swap_lead", prime = { 0, 1, 2, 3, 4, 5 }, shared = true, wild = { SPECIES.SENTRET, 20 }, nick = true, swap = 0,
     party = FULL_LOW, text = 3, check = function(r, seen)
       expectRows(6)(r, seen); rowsMatch("full_shared_swap_lead", seen, ref, { 0, 1, 2, 3, 4, 5 })
     end })
   -- 7. Same, swap a middle member.
-  catchCase({ tag = "full_shared_swap_mid", shared = true, wild = { SPECIES.SENTRET, 20 }, nick = false, swap = 2,
+  catchCase({ tag = "full_shared_swap_mid", prime = { 0, 1, 2, 3, 4, 5 }, shared = true, wild = { SPECIES.SENTRET, 20 }, nick = false, swap = 2,
     party = FULL_LOW, frame = 12, check = function(r, seen)
       expectRows(6)(r, seen); rowsMatch("full_shared_swap_mid", seen, ref, { 0, 1, 2, 3, 4, 5 })
     end })
@@ -608,44 +623,44 @@ F.run(function()
   -- The benched five are at level 100: EXP is always shared (4.1), so anyone lower would level too.
   local EVO = { { SPECIES.MAGIKARP, 19 }, { SPECIES.CATERPIE, 100 }, { SPECIES.WEEDLE, 100 },
                 { SPECIES.WURMPLE, 100 }, { SPECIES.ZIGZAGOON, 100 }, { SPECIES.POOCHYENA, 100 } }
-  catchCase({ tag = "evo_after_swap", wild = { SPECIES.PIDGEY, 60 }, nick = true, swap = 4, party = EVO,
+  catchCase({ tag = "evo_after_swap", prime = { 0 }, wild = { SPECIES.PIDGEY, 60 }, nick = true, swap = 4, party = EVO,
     check = function(r, seen)
       expectRows(1)(r, seen)
       F.check("evo_after_swap: Magikarp evolved after the summary", r.evo and monAt(partyAddr(0)).species == SPECIES.GYARADOS,
         "evo=" .. tostring(r.evo) .. " species=" .. tostring(monAt(partyAddr(0)).species))
     end })
   -- 14. Box the Magikarp that was about to evolve: the level-60 Pidgey in its slot must not evolve.
-  catchCase({ tag = "evo_mon_boxed", wild = { SPECIES.PIDGEY, 60 }, nick = false, swap = 0, party = EVO,
+  catchCase({ tag = "evo_mon_boxed", prime = { 0 }, wild = { SPECIES.PIDGEY, 60 }, nick = false, swap = 0, party = EVO,
     check = function(r, seen)
       expectRows(1)(r, seen)
       F.check("evo_mon_boxed: no evolution, Pidgey stays Pidgey", not r.evo and monAt(partyAddr(0)).species == SPECIES.PIDGEY,
         "evo=" .. tostring(r.evo) .. " species=" .. tostring(monAt(partyAddr(0)).species))
     end })
   -- 15. Evolution with a party below six and a nickname.
-  catchCase({ tag = "evo_solo_nick", wild = { SPECIES.SPEAROW, 60 }, nick = true, party = { { SPECIES.MAGIKARP, 19 } },
+  catchCase({ tag = "evo_solo_nick", prime = { 0 }, wild = { SPECIES.SPEAROW, 60 }, nick = true, party = { { SPECIES.MAGIKARP, 19 } },
     check = function(r, seen)
       expectRows(1)(r, seen)
       F.check("evo_solo_nick: evolved", r.evo and monAt(partyAddr(0)).species == SPECIES.GYARADOS)
     end })
   -- 16. A four-move Magikarp is offered Tackle during the catch EXP: YES opens the move summary,
   -- B backs out, then the stop-learning box; the summary follows.
-  catchCase({ tag = "learn_prompt", wild = { SPECIES.PIDGEY, 50 }, nick = true,
+  catchCase({ tag = "learn_prompt", prime = { 0 }, wild = { SPECIES.PIDGEY, 50 }, nick = true,
     party = { { SPECIES.MAGIKARP, 14, { MOVE.SPLASH, MOVE.CELEBRATE, MOVE.PROTECT, MOVE.FLAMETHROWER } },
               { SPECIES.CATERPIE, 20 } }, check = expectRows(1) })
   -- 17. Wild double: knock out the left, catch the right; new species, nickname.
-  catchCase({ tag = "double_catch_right", wild = { SPECIES.HOOTHOOT, 8 }, double = { SPECIES.NIDORAN_F, 8 }, nick = true,
+  catchCase({ tag = "double_catch_right", prime = { 0 }, wild = { SPECIES.HOOTHOOT, 8 }, double = { SPECIES.NIDORAN_F, 8 }, nick = true,
     party = { { SPECIES.ZIGZAGOON, 5, { MOVE.FLAMETHROWER } } }, check = expectRows(1) })
   -- 18. Wild double with a full party, swap the lead.
-  catchCase({ shotPrompts = true, tag = "double_full_swap", wild = { SPECIES.HOOTHOOT, 8 }, double = { SPECIES.SPEAROW, 8 }, nick = false,
+  catchCase({ shotPrompts = true, tag = "double_full_swap", prime = { 0 }, wild = { SPECIES.HOOTHOOT, 8 }, double = { SPECIES.SPEAROW, 8 }, nick = false,
     swap = 0, party = { { SPECIES.ZIGZAGOON, 5, { MOVE.FLAMETHROWER } }, { SPECIES.CATERPIE, 20 }, { SPECIES.WEEDLE, 20 },
               { SPECIES.WURMPLE, 20 }, { SPECIES.SENTRET, 20 }, { SPECIES.POOCHYENA, 20 } }, check = expectRows(1) })
   -- 19. Switch Magikarp out for Wurmple, catch: both participated. Swap No is the control.
   local SW = { { SPECIES.MAGIKARP, 1 }, { SPECIES.CATERPIE, 20 }, { SPECIES.WEEDLE, 20 },
                { SPECIES.WURMPLE, 2 }, { SPECIES.ZIGZAGOON, 20 }, { SPECIES.POOCHYENA, 20 } }
-  local _, swRef = catchCase({ tag = "switched_swap_no", wild = { SPECIES.PIDGEY, 4 }, nick = false, switchTo = 3,
+  local _, swRef = catchCase({ tag = "switched_swap_no", prime = { 0, 3 }, wild = { SPECIES.PIDGEY, 4 }, nick = false, switchTo = 3,
     party = SW, check = expectRows(2) })
   -- 20. Same, box the Wurmple now first in battle order (party menu slot 0, party slot 3).
-  catchCase({ tag = "switched_box_active", wild = { SPECIES.PIDGEY, 4 }, nick = false, switchTo = 3, swap = 0,
+  catchCase({ tag = "switched_box_active", prime = { 0, 3 }, wild = { SPECIES.PIDGEY, 4 }, nick = false, switchTo = 3, swap = 0,
     party = SW, check = function(r, seen)
       expectRows(2)(r, seen); rowsMatch("switched_box_active", seen, swRef, { 0, 1 })
       local sp = {}
@@ -654,7 +669,7 @@ F.run(function()
         sp[1] == SPECIES.MAGIKARP and sp[4] == SPECIES.PIDGEY, table.concat(sp, ","))
     end })
   -- 21. Same, box Magikarp, now in battle-order slot 3.
-  catchCase({ tag = "switched_box_benched", wild = { SPECIES.PIDGEY, 4 }, nick = true, switchTo = 3, swap = 3,
+  catchCase({ tag = "switched_box_benched", prime = { 0, 3 }, wild = { SPECIES.PIDGEY, 4 }, nick = true, switchTo = 3, swap = 3,
     party = SW, check = function(r, seen)
       expectRows(2)(r, seen); rowsMatch("switched_box_benched", seen, swRef, { 0, 1 })
       local sp = {}
@@ -666,7 +681,7 @@ F.run(function()
   -- species, no Pokedex page and no rebuilt screen: the caught battler's sprite slot is stale here.
   local balls = { 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 24, 26, 27 }
   for k, b in ipairs(balls) do
-    catchCase({ tag = "ball" .. b, ball = b, wild = { SPECIES.PIDGEY, 2 }, nick = (k % 3 == 0), double = (k % 4 == 3) and { SPECIES.PIDGEY, 2 } or nil,
+    catchCase({ tag = "ball" .. b, prime = { 0 }, ball = b, wild = { SPECIES.PIDGEY, 2 }, nick = (k % 3 == 0), double = (k % 4 == 3) and { SPECIES.PIDGEY, 2 } or nil,
       party = (k % 2 == 0) and FULL20 or { { SPECIES.ZIGZAGOON, 1, { MOVE.FLAMETHROWER } } }, swap = (k % 6 == 1) and 2 or nil,
       check = function(r, seen) F.check(CUR .. ": summary shown", r.summary) end })
   end
