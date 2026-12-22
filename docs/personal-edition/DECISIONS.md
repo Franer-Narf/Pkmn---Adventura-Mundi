@@ -1,3 +1,7 @@
+## Rival de Hoenn con nombre propio
+
+Franer pide las dos versiones, elige los nombres y aprueba los diálogos. Sobre el Eevee aclara que «con las estadísticas de Lati@s» se refiere a los IV y EV del huevo inicial. Decisiones técnicas: el nombre se comprueba al momento y no se guarda; el huevo solo se da en estas dos versiones, lleva también la naturaleza Seria y eclosiona por ciclos como cualquier Eevee. [Informe](AYUDANTES.md#versión-con-nombre-propio)
+
 ## Comienzo de la partida más suave
 
 Con un equipo recién empezado, los salvajes podían salir muy por encima: con una media de 5, unos cuatro de cada diez tenían nivel 10 o más. Franer pide limitarlo «hasta que llegue la media a 12, porque al principio son fases 1 de los pokemon». Mientras la media del equipo es menor de 12, un salvaje la supera como mucho en la mitad, y siempre puede llevarle dos niveles. Con media 5 llega al 7 y con media 10 al 15. Las especies ya evolucionadas conservan su nivel mínimo. Desde 12 sigue la distribución aprobada para 4.3.

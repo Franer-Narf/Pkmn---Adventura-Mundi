@@ -7,6 +7,7 @@
 #include "pokemon.h"
 #include "private_island.h"
 #include "random.h"
+#include "rival_variant.h"
 #include "script.h"
 #include "string_util.h"
 #include "constants/companions.h"
@@ -348,7 +349,7 @@ bool32 Companions_IsSunset(void)
 static void BufferPartnerName(enum CompanionId companion)
 {
     if (companion != COMPANION_NONE)
-        StringCopy(gStringVar1, gCompanionNames[GetCharacter(companion)]);
+        StringCopy(gStringVar1, RivalVariant_GetText(gCompanionNames[GetCharacter(companion)]));
 }
 
 static void BeginEncounter(const struct Encounter *encounter)

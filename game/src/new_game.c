@@ -335,16 +335,23 @@ static void CreateAdventuraStarterEgg(void)
 {
     enum Species species = gSaveBlock2Ptr->playerGender == FEMALE ? SPECIES_LATIAS : SPECIES_LATIOS;
     struct Pokemon *egg = &gParties[B_TRAINER_PLAYER][0];
+
+    CreateEggWithStarterStats(egg, species, FALSE);
+    MarkAdventuraStarterEgg(&egg->box);
+    gPartiesCount[B_TRAINER_PLAYER] = 1;
+}
+
+// The nature, IVs and EVs of the starter Egg. The 100 steps are its own: see MarkAdventuraStarterEgg.
+void CreateEggWithStarterStats(struct Pokemon *egg, enum Species species, bool8 setHotSpringsLocation)
+{
     u32 personality = GetMonPersonality(species, MON_GENDER_RANDOM, NATURE_SERIOUS, RANDOM_UNOWN_LETTER);
     u8 ev = ADVENTURA_STARTER_EGG_EV;
     u8 i;
 
-    CreateEggWithPersonalityAndIVs(egg, species, FALSE, personality, ADVENTURA_STARTER_EGG_IV);
-    MarkAdventuraStarterEgg(&egg->box);
+    CreateEggWithPersonalityAndIVs(egg, species, setHotSpringsLocation, personality, ADVENTURA_STARTER_EGG_IV);
     for (i = 0; i < NUM_STATS; i++)
         SetMonData(egg, MON_DATA_HP_EV + i, &ev);
     CalculateMonStats(egg);
-    gPartiesCount[B_TRAINER_PLAYER] = 1;
 }
 
 static void ResetMiniGamesRecords(void)

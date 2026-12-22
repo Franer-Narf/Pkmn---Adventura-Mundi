@@ -1,3 +1,7 @@
+## Rival de Hoenn con nombre propio
+
+El guardado v16/AMND no cambia y no se usan variables ni marcas. Una partida anterior con uno de los dos nombres cambia al cargarla. El huevo solo se recibe si el primer combate de la Ruta 103 estaba pendiente. [Informe](AYUDANTES.md#versión-con-nombre-propio)
+
 ## Nivel de los entrenadores
 
 El guardado v16/AMND no cambia. El nivel se calcula al empezar cada combate y no se guarda. [Informe](NIVEL_ENTRENADORES.md)

@@ -3120,6 +3120,10 @@ src/strings.c::gText_ExpandedPlaceholder_Maxie	MAXIE	MAGNO
 src/strings.c::gText_ExpandedPlaceholder_Kyogre	KYOGRE	Kyogre
 src/strings.c::gText_ExpandedPlaceholder_Groudon	GROUDON	Groudon
 src/strings.c::gText_ExpandedPlaceholder_Brendan	BRENDAN	Bruno
+src/strings.c::gText_ExpandedPlaceholder_Franer	FRANER	Franer
+src/strings.c::gText_ExpandedPlaceholder_Ari	ARI	Ari
+src/strings.c::gText_TrainerName_Franer	FRANER	FRANER
+src/strings.c::gText_TrainerName_Ari	ARI	ARI
 src/strings.c::gText_ExpandedPlaceholder_May	MAY	Aura
 src/strings.c::gText_ExpandedPlaceholder_Red	RED	Rojo
 src/strings.c::gText_ExpandedPlaceholder_Green	GREEN	Hoja

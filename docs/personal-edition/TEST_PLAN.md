@@ -1,3 +1,7 @@
+## Rival de Hoenn con nombre propio
+
+`Companions.lua` añade los casos `variant` y `egg`, y `PW_COMP_NAME` repite cualquier caso con otro nombre. [Informe](AYUDANTES.md#versión-con-nombre-propio)
+
 ## Comienzo de la partida más suave
 
 `test/battle/wild_scaling.c` comprueba el límite de los salvajes con todas las referencias menores de 12. Pasa 4/4. `test/battle/trainer_scaling.c` tiene una prueba más, la del primer combate contra el rival, y `make check TESTS="Trainer"` pasa 58/58. La lista de recorridos no cambia.

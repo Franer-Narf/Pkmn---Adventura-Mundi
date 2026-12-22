@@ -7,6 +7,7 @@
 #include "gym_leader_rematch.h"
 #include "match_call.h"
 #include "pokenav.h"
+#include "rival_variant.h"
 #include "strings.h"
 #include "constants/region_map_sections.h"
 #include "constants/trainers.h"
@@ -664,8 +665,8 @@ static const u8 gText_MatchCallSteven_Pokemon[] = _("Ultimate STEEL POKéMON.");
 
 static const u8 gText_MatchCallBrendan_Strategy[] = _("Battle with knowledge!");
 static const u8 gText_MatchCallBrendan_Pokemon[] = _("I will use various POKéMON.");
-static const u8 gText_MatchCallBrendan_Intro1[] = _("I'll be a better POKéMON");
-static const u8 gText_MatchCallBrendan_Intro2[] = _("prof than my father is!");
+const u8 gText_MatchCallBrendan_Intro1[] = _("I'll be a better POKéMON");
+const u8 gText_MatchCallBrendan_Intro2[] = _("prof than my father is!");
 
 static const u8 gText_MatchCallMay_Strategy[] = _("I'm not so good at battles.");
 static const u8 gText_MatchCallMay_Pokemon[] = _("I'll use any POKéMON!");
@@ -1103,7 +1104,7 @@ static void MatchCall_GetNameAndDesc_Wally(match_call_t matchCall, const u8 **de
 static void MatchCall_GetNameAndDesc_Rival(match_call_t matchCall, const u8 **desc, const u8 **name)
 {
     *desc = matchCall.rival->desc;
-    *name = matchCall.rival->name;
+    *name = RivalVariant_GetText(matchCall.rival->name);
 }
 
 static void MatchCall_GetNameAndDesc_Birch(match_call_t matchCall, const u8 **desc, const u8 **name)
@@ -1130,7 +1131,7 @@ const u8 *MatchCall_GetOverrideFlavorText(u32 idx, u32 offset)
             for (; i + 1 < ARRAY_COUNT(sCheckPageOverrides) &&
                 sCheckPageOverrides[i + 1].idx == idx &&
                 FlagGet(sCheckPageOverrides[i + 1].flag); i++);
-            return sCheckPageOverrides[i].flavorTexts[offset];
+            return RivalVariant_GetText(sCheckPageOverrides[i].flavorTexts[offset]);
         }
     }
     return NULL;

@@ -36,6 +36,7 @@
 #include "pokeball.h"
 #include "random.h"
 #include "region_map.h"
+#include "rival_variant.h"
 #include "rtc.h"
 #include "script.h"
 #include "sound.h"
@@ -3790,6 +3791,7 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
 
+    graphicsId = RivalVariant_GetGraphicsId(graphicsId);
     if (graphicsId >= NUM_OBJ_EVENT_GFX || gObjectEventGraphicsInfoPointers[graphicsId] == NULL)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
 

@@ -354,7 +354,7 @@ class Values:
         c = lambda n: enc(cstrings[f"gText_ExpandedPlaceholder_{n}"])
         fixed = {
             "PLAYER": [g * player for g in typed],
-            "RIVAL": [c("Gary"), c("May"), c("Brendan")],
+            "RIVAL": [c("Gary"), c("May"), c("Brendan"), c("Franer"), c("Ari")],
             "KUN": [c("Kun"), c("Chan")],
             "VERSION": [c("Emerald")], "AQUA": [c("Aqua")], "MAGMA": [c("Magma")], "ARCHIE": [c("Archie")],
             "MAXIE": [c("Maxie")], "KYOGRE": [c("Kyogre")], "GROUDON": [c("Groudon")],

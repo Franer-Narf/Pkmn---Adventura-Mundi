@@ -50,7 +50,7 @@ WANT = [
     # measurable quantity rather than something to argue about from object counts.
     "gSprites", "sSpritePaletteTags", "sOamDummyIndex",
     # Companions.lua: whether the sunset light is on.
-    "sSunset",
+    "sSunset", "gRivalFranerTexts", "gRivalAriTexts", "EggHatch",
     # The heap. Alloc/AllocZeroed FATAL on exhaustion (src/malloc.c:209/226) and InitWindows
     # fatals at window.c:51 when its buffer alloc fails, so "is the heap draining as you play"
     # is the measurable form of the most plausible overworld red screen.

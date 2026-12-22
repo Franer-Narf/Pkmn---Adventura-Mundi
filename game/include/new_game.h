@@ -16,5 +16,6 @@ void CopyTrainerId(u8 *dst, u8 *src);
 void NewGameInitData(void);
 void ResetMenuAndMonGlobals(void);
 void Sav2_ClearSetDefault(void);
+void CreateEggWithStarterStats(struct Pokemon *egg, enum Species species, bool8 setHotSpringsLocation);
 
 #endif // GUARD_NEW_GAME_H

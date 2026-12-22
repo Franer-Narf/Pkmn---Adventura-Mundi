@@ -419,8 +419,7 @@ static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)
     for (i = 0; i < NUM_STATS; i++)
     {
         SetMonData(temp, MON_DATA_HP_IV + i, &ivs[i]);
-        if (isAdventuraStarterEgg)
-            SetMonData(temp, MON_DATA_HP_EV + i, &evs[i]);
+        SetMonData(temp, MON_DATA_HP_EV + i, &evs[i]); // Only Eggs from CreateEggWithStarterStats have any.
     }
 
     language = GAME_LANGUAGE;

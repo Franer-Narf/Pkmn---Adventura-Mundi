@@ -61,6 +61,7 @@ static const u16 sHouseSilhouette_Pal[]   = INCGFX_U16("graphics/intro/scene_2/h
 static const u32 sHouses_Tilemap[]        = INCGFX_U32("graphics/intro/scene_2/houses_map.bin", ".smolTM");
 static const u32 sHouseSilhouette_Gfx[]   = INCGFX_U32("graphics/intro/scene_2/house_silhouette.png", ".4bpp.smol");
 static const u16 sBrendanCredits_Pal[]    = INCGFX_U16("graphics/intro/scene_2/brendan_credits.png", ".gbapal");
+static const u16 sJohtoBrendanCredits_Pal[] = INCGFX_U16("graphics/intro/scene_2/johto_brendan_credits.pal", ".gbapal");
 static const u32 sBrendanCredits_Gfx[]    = INCGFX_U32("graphics/intro/scene_2/brendan_credits.png", ".4bpp.smol");
 static const u16 sMayCredits_Pal[]        = INCGFX_U16("graphics/intro/scene_2/may_credits.png", ".gbapal");
 static const u16 sUnused[0xF0]            = {0};
@@ -679,6 +680,16 @@ const struct SpritePalette gSpritePalettes_Credits[] =
     { .data = sMayCredits_Pal,     .tag = TAG_MAY },
     { .data = sLatios_Pal,         .tag = TAG_FLYGON_LATIOS },
     { .data = sLatias_Pal,         .tag = TAG_FLYGON_LATIAS },
+    {}
+};
+
+// gSpritePalettes_Credits, with the rival in the colors of rival_variant.c
+const struct SpritePalette gSpritePalettes_CreditsRivalVariant[] =
+{
+    { .data = sJohtoBrendanCredits_Pal, .tag = TAG_BRENDAN },
+    { .data = sMayCredits_Pal,          .tag = TAG_MAY },
+    { .data = sLatios_Pal,              .tag = TAG_FLYGON_LATIOS },
+    { .data = sLatias_Pal,              .tag = TAG_FLYGON_LATIAS },
     {}
 };
 

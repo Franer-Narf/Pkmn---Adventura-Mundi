@@ -9,6 +9,7 @@
 #include "overworld.h"
 #include "pokemon.h"
 #include "pokenav.h"
+#include "rival_variant.h"
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
@@ -372,7 +373,7 @@ enum TrainerPicID GetMatchCallTrainerPic(int index)
     }
 
     index = MatchCall_GetOverrideFacilityClass(headerId);
-    return gFacilityClassToPicIndex[index];
+    return RivalVariant_GetTrainerPic(gFacilityClassToPicIndex[index]);
 }
 
 const u8 *GetMatchCallMessageText(int index, bool8 *newRematchRequest)
