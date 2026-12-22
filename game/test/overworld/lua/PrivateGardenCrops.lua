@@ -8,11 +8,12 @@ local visuals = require("follower_interaction_lib")(F, S, B.unlocked)
 local group, garden, chalet = 101, 3, 1
 local CHERI, LUM, PAIL = 514, 522, 720
 local marker = 0x34445247
-local rows = {{3,5,3}, {14,5,3}, {2,9,4}, {14,9,4}}
+local rows = {{5,8,3}, {22,9,3}, {4,14,4}, {22,14,4}}
+local WIDTH, FIRST_X, LAST_X, FIRST_Y, LAST_Y = 30, 3, 26, 4, 17
 local plots = {}
 for _, bed in ipairs(rows) do
   for dy = 0,1 do
-    for dx = 0,bed[3]-1 do plots[#plots+1] = {bed[1]+dx, bed[2]+dy} end
+    for dx = 0,bed[3]-1 do plots[#plots+1] = {bed[1]+dx, bed[2]+dy, dy==0} end
   end
 end
 
@@ -104,7 +105,7 @@ local directions = {{0,-1,"Up"},{0,1,"Down"},{-1,0,"Left"},{1,0,"Right"}}
 local function routeTo(goalX, goalY)
   local grid = F.r32(S.gBackupMapLayout+S.BackupMapLayout.map)
   local width = F.r32(S.gBackupMapLayout+S.BackupMapLayout.width)
-  for _=1,120 do
+  for _=1,240 do
     local x,y=F.pos()
     if x==goalX and y==goalY then return true end
     local occupied={}
@@ -112,18 +113,18 @@ local function routeTo(goalX, goalY)
       local obj=S.gObjectEvents+i*S.ObjectEvent.stride
       if F.r8(obj)&1~=0 and F.r8(obj+S.ObjectEvent.localId)~=255 then
         local ox,oy=F.rs16(obj+S.ObjectEvent.x)-7,F.rs16(obj+S.ObjectEvent.y)-7
-        occupied[oy*20+ox]=true
+        occupied[oy*WIDTH+ox]=true
       end
     end
-    local queue, seen, first={{x,y}}, {[y*20+x]=true}, nil
+    local queue, seen, first={{x,y}}, {[y*WIDTH+x]=true}, nil
     local pos=1
     while pos<=#queue do
       local node=queue[pos]
       if node[1]==goalX and node[2]==goalY then first=node[3]; break end
       for _,d in ipairs(directions) do
         local nx,ny=node[1]+d[1],node[2]+d[2]
-        local index=ny*20+nx
-        if nx>=0 and nx<20 and ny>=4 and ny<16 and not (seen[index] or occupied[index])
+        local index=ny*WIDTH+nx
+        if nx>=FIRST_X and nx<=LAST_X and ny>=FIRST_Y and ny<=LAST_Y and not (seen[index] or occupied[index])
           and F.r16(grid+2*((ny+7)*width+nx+7))&0x0C00==0 then
           seen[index]=true
           queue[#queue+1]={nx,ny,node[3] or d[3]}
@@ -138,8 +139,7 @@ local function routeTo(goalX, goalY)
 end
 
 local function approach(i)
-  local x,y=table.unpack(plots[i])
-  local upper=y==5 or y==9
+  local x,y,upper=table.unpack(plots[i])
   local targetY=upper and y-1 or y+1
   if not routeTo(x,targetY) then return false end
   F.face(upper and "Down" or "Up")
@@ -186,14 +186,15 @@ local function pick(i, accept)
   return choice(i) and B.choose(accept and 0 or 1) and dismiss()
 end
 local function leave()
-  if not routeTo(10,4) then return false end
+  if not routeTo(14,4) then return false end
   F.press("Up",18)
-  return B.await(function()return at(chalet,6,2)end,nil,800)
+  return B.await(function()return at(chalet,8,2)end,nil,800)
 end
 local function enter()
-  if not F.route({{6,8},{6,2}},"north-door") then return false end
+  local x,y=F.pos()
+  if (x~=8 or y~=2) and not B.warp(group,chalet,8,2) then return false end
   F.press("Up",18)
-  return B.await(function()return at(garden,10,4)end,nil,800)
+  return B.await(function()return at(garden,14,4)end,nil,800)
 end
 
 local function plottedTiles()
@@ -213,7 +214,7 @@ local function readTextAfterA(fragment)
 end
 
 local function lifecycle()
-  if not F.check("own 7.3 save opens with 28 empty plots and the garden marker",
+  if not F.check("the garden opens with 28 empty plots and the garden marker",
     F.mapn()==garden and stages(0)==28 and F.r32(F.sb1()+S.SaveBlock1.privateGardenMarker)==marker) then return end
   local legacyPattern=os.getenv("PW_GARDEN_RESIDUE")
   if legacyPattern then
@@ -227,7 +228,7 @@ local function lifecycle()
         return true
       end)())
   end
-  if not routeTo(9,7) then return end
+  if not routeTo(9,9) then return end
   F.shot("empty")
   stock(0,0)
   F.w8(S.gStringVar4,255)
@@ -268,10 +269,10 @@ local function allPlots()
     if not result then F.shot("plant-failed-"..i); return end
   end
   F.check("all 28 physical approaches worked with the original scenery and collision",plantedCount==28)
-  if routeTo(9,7) then F.idle(25); F.shot("all-planted") end
+  if routeTo(9,9) then F.idle(25); F.shot("all-planted") end
   F.check("Cheri and Lum show different growth stages at the same time",
     clock(minutes()+400) and stage(1)>=3 and stage(2)==1 and stages(1)==14)
-  if routeTo(9,7) then F.idle(25); F.shot("mixed-growth") end
+  if routeTo(9,9) then F.idle(25); F.shot("mixed-growth") end
   local before=signature()
   local now=minutes()
   F.check("repeat tick and minute rollback cannot advance or erase the planted crops",
@@ -307,10 +308,10 @@ local function allPlots()
     plant(1,CHERI) and water(1)==0 and quantity(CHERI)==20+count)
   F.check("all 28 crops mature again and survive a real door round trip",
     clock(minutes()+2000) and stages(5)==28 and leave() and enter() and stages(5)==28)
-  if routeTo(8,7) then F.shot("mature-west") end
-  if routeTo(12,7) then F.shot("mature-east") end
+  if routeTo(9,10) then F.shot("mature-west") end
+  if routeTo(20,10) then F.shot("mature-east") end
   F.check("mature crops remain after saving in the chalet and continuing",
-    leave() and F.route({{6,8},{2,8}},"chalet-save") and B.saveContinue() and at(chalet,2,8) and stages(5)==28)
+    leave() and B.saveContinue() and at(chalet,8,2) and stages(5)==28)
 end
 
 local function generation(phase)
@@ -569,8 +570,15 @@ local function regionalCrops()
 end
 
 F.run(function()
-  if F.check("boots through actual Continue", F.boot(nil,true)) then
-    local mode=os.getenv("PW_GARDEN_CROPS_CASE") or "plots"
+  local mode=os.getenv("PW_GARDEN_CROPS_CASE") or "fresh"
+  if mode=="fresh" then
+    -- The default case needs no save: a new game with the island owned, in the enlarged garden.
+    if F.check("a fresh game reaches the field", F.boot(100)) then
+      for _,flag in ipairs({0xA4A,0xDD8,0xDD9}) do F.setFlag(flag) end
+      F.setLocalTime(11,30,5)
+      if F.check("the garden opens", B.warp(group,garden,14,4) and at(garden,14,4)) then allPlots() end
+    end
+  elseif F.check("boots through actual Continue", F.boot(nil,true)) then
     if mode=="plots" then allPlots()
     elseif mode=="phase7-growth" then phase7Growth()
     elseif mode=="phase7-upgrade-77" then phase7Upgrade77()

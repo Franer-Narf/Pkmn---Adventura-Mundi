@@ -436,10 +436,10 @@ Phase7Recovery	lua/Phase7Recovery.lua	personal	0	manual
 Phase9Appearance	lua/Phase9Appearance.lua	personal	0	manual
 Phase9Fixtures	lua/Phase9Fixtures.lua	fresh	0	required
 PrivateChalet	lua/PrivateChalet.lua	personal	0	manual
-PrivateChaletServices	lua/PrivateChaletServices.lua	personal	0	manual
-PrivateChaletStats	lua/PrivateChaletStats.lua	personal	0	manual
+PrivateChaletServices	lua/PrivateChaletServices.lua	fresh	0	required
+PrivateChaletStats	lua/PrivateChaletStats.lua	fresh	0	required
 PrivateGarden	lua/PrivateGarden.lua	personal	0	manual
-PrivateGardenCrops	lua/PrivateGardenCrops.lua	personal	0	manual
+PrivateGardenCrops	lua/PrivateGardenCrops.lua	fresh	0	required
 PrivateGardenParty	lua/PrivateGardenParty.lua	personal	0	manual
 PrivateGardenPlot	lua/PrivateGardenPlot.lua	fresh	0	required
 PrivateGardenWell	lua/PrivateGardenWell.lua	fresh	0	required
