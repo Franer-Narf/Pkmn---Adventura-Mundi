@@ -192,7 +192,7 @@ F.run(function()
   -- 3. Chalet wardrobe (flags written directly, warp instrumented, wardrobe with controls).
   F.L("  instrumented: chalet ownership flags")
   setFlag(FLAG_ISLAND_OWNED); setFlag(FLAG_ISLAND_CHALET)
-  F.check("warp to the chalet bedroom", warp(101, 2, 1, 2, "chalet"))
+  F.check("warp to the chalet bedroom", warp(101, 2, 6, 2, "chalet"))
   F.face("Up"); F.idle(20)
   F.check("chalet wardrobe opens", openWardrobe("chalet"))
   F.check("chalet wardrobe opens on the current look", lookIndex(preview()) == LOOK, "preview=" .. preview())

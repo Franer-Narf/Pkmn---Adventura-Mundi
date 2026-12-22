@@ -903,17 +903,17 @@ src/data/script_menu.h::MultichoiceList_UnusedAshVendor#4	WHITE FLUTE	Flauta Bla
 src/data/script_menu.h::MultichoiceList_UnusedAshVendor#5	BLACK FLUTE	Flauta Negra
 src/data/script_menu.h::MultichoiceList_UnusedAshVendor#6	GLASS CHAIR	Silla de Cristal
 src/data/script_menu.h::MultichoiceList_UnusedAshVendor#7	GLASS DESK	Mesa de Cristal
-src/data/script_menu.h::MultichoiceList_GameCornerDolls	TREECKO DOLL 1,000 COINS	MUÑECO TREECKO 1,000 MONEDAS
-src/data/script_menu.h::MultichoiceList_GameCornerDolls#2	TORCHIC DOLL 1,000 COINS	MUÑECO TORCHIC 1,000 MONEDAS
-src/data/script_menu.h::MultichoiceList_GameCornerDolls#3	MUDKIP DOLL   1,000 COINS	MUÑECO MUDKIP 1,000 MONEDAS
+src/data/script_menu.h::MultichoiceList_GameCornerDolls	TREECKO DOLL 1,000 COINS	Muñeco Treecko 1000 fichas
+src/data/script_menu.h::MultichoiceList_GameCornerDolls#2	TORCHIC DOLL 1,000 COINS	Muñeco Torchic 1000 fichas
+src/data/script_menu.h::MultichoiceList_GameCornerDolls#3	MUDKIP DOLL   1,000 COINS	Muñeco Mudkip  1000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs	TM32{CLEAR_TO 72}1,500 COINS	MT32{CLEAR_TO 72}1500 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#2	TM29{CLEAR_TO 72}3,500 COINS	MT29{CLEAR_TO 72}3500 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#3	TM35{CLEAR_TO 72}4,000 COINS	MT35{CLEAR_TO 72}4000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#4	TM24{CLEAR_TO 72}4,000 COINS	MT24{CLEAR_TO 72}4000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#5	TM13{CLEAR_TO 72}4,000 COINS	MT13{CLEAR_TO 72}4000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerCoins	  50 COINS    ¥1,000	  50 fichas     ¥1000
-src/data/script_menu.h::MultichoiceList_GameCornerCoins#2	500 COINS  ¥10,000	500 fichas   ¥10000
-src/data/script_menu.h::MultichoiceList_GameCornerCoins#3	5,000 COINS ¥100,000	5000 fichas ¥100000
+src/data/script_menu.h::MultichoiceList_GameCornerCoins#2	500 COINS  ¥10,000	500 fichas   ¥10.000
+src/data/script_menu.h::MultichoiceList_GameCornerCoins#3	5,000 COINS ¥100,000	5000 fichas ¥100.000
 src/data/script_menu.h::MultichoiceList_HowsFishing	Excellent	Genial
 src/data/script_menu.h::MultichoiceList_HowsFishing#2	Not so good	Mejorable
 src/data/script_menu.h::gText_LilycoveCity	LILYCOVE CITY	Ciudad Calagua
@@ -1003,7 +1003,7 @@ src/data/script_menu.h::MultichoiceList_WheresRayquaza#3	SKY PILLAR	Pilar Celest
 src/data/script_menu.h::MultichoiceList_WheresRayquaza#4	Don't remember	No recuerdo
 src/data/script_menu.h::MultichoiceList_BerryPlot	FERTILIZE	ABONAR
 src/data/script_menu.h::MultichoiceList_BerryPlot#2	PLANT BERRY	PLANTAR BAYA
-src/data/script_menu.h::sMultichoiceList_BikeShop	BICYCLE{CLEAR_TO 73}{FONT_SMALL}¥1,000,000	BICI{CLEAR_TO 73}{FONT_SMALL}¥1000000
+src/data/script_menu.h::sMultichoiceList_BikeShop	BICYCLE{CLEAR_TO 73}{FONT_SMALL}¥1,000,000	BICI{CLEAR_TO 73}{FONT_SMALL}¥1.000.000
 src/data/script_menu.h::sMultichoiceList_BikeShop#2	No Thanks	No, gracias
 src/data/script_menu.h::sMultichoiceList_Eeveelutions	EEVEE	EEVEE
 src/data/script_menu.h::sMultichoiceList_Eeveelutions#2	FLAREON	FLAREON
@@ -1016,8 +1016,8 @@ src/data/script_menu.h::gText_TwoIsland	TWO ISLAND	ISLA SECUNDA
 src/data/script_menu.h::gText_ThreeIsland	THREE ISLAND	ISLA TERA
 src/data/script_menu.h::gText_Vermilion	VERMILION	CIUDAD CARMÍN
 src/data/script_menu.h::sText_NoThanks	No Thanks	No, gracias
-src/data/script_menu.h::sMultichoiceList_GameCornerPokemonPrizes	ABRA{CLEAR_TO 85}{FONT_SMALL} 180 COINS	ABRA{CLEAR_TO 85}{FONT_SMALL} 180 fichas
-src/data/script_menu.h::sMultichoiceList_GameCornerPokemonPrizes#2	CLEFAIRY{CLEAR_TO 85}{FONT_SMALL} 500 COINS	CLEFAIRY{CLEAR_TO 85}{FONT_SMALL} 500 fichas
+src/data/script_menu.h::sMultichoiceList_GameCornerPokemonPrizes	ABRA{CLEAR_TO 85}{FONT_SMALL} 180 COINS	ABRA{CLEAR_TO 80}{FONT_SMALL} 180 fichas
+src/data/script_menu.h::sMultichoiceList_GameCornerPokemonPrizes#2	CLEFAIRY{CLEAR_TO 85}{FONT_SMALL} 500 COINS	CLEFAIRY{CLEAR_TO 80}{FONT_SMALL} 500 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerPokemonPrizes#3	DRATINI{CLEAR_TO 75}{FONT_SMALL} 2,800 COINS	DRATINI{CLEAR_TO 75}{FONT_SMALL} 2800 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerPokemonPrizes#4	SCYTHER{CLEAR_TO 75}{FONT_SMALL} 5,500 COINS	SCYTHER{CLEAR_TO 75}{FONT_SMALL} 5500 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerPokemonPrizes#5	PORYGON{CLEAR_TO 75}{FONT_SMALL} 9,999 COINS	PORYGON{CLEAR_TO 75}{FONT_SMALL} 9999 fichas
@@ -1026,14 +1026,14 @@ src/data/script_menu.h::sMultichoiceList_GameCornerTMPrizes#2	TM23{CLEAR_TO 72}{
 src/data/script_menu.h::sMultichoiceList_GameCornerTMPrizes#3	TM24{CLEAR_TO 72}{FONT_SMALL}4,000 COINS	MT24{CLEAR_TO 72}{FONT_SMALL}4000 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerTMPrizes#4	TM30{CLEAR_TO 72}{FONT_SMALL}4,500 COINS	MT30{CLEAR_TO 72}{FONT_SMALL}4500 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerTMPrizes#5	TM35{CLEAR_TO 72}{FONT_SMALL}4,000 COINS	MT35{CLEAR_TO 72}{FONT_SMALL}4000 fichas
-src/data/script_menu.h::sMultichoiceList_GameCornerBattleItemPrizes	SMOKE BALL{CLEAR_TO 90}{FONT_SMALL}800 COINS	Bola Humo{CLEAR_TO 90}{FONT_SMALL}800 fichas
+src/data/script_menu.h::sMultichoiceList_GameCornerBattleItemPrizes	SMOKE BALL{CLEAR_TO 90}{FONT_SMALL}800 COINS	Bola Humo{CLEAR_TO 85}{FONT_SMALL}800 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerBattleItemPrizes#2	MIRACLE SEED{CLEAR_TO 80}{FONT_SMALL}1,000 COINS	Sem. Milagro{CLEAR_TO 80}{FONT_SMALL}1000 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerBattleItemPrizes#3	CHARCOAL{CLEAR_TO 80}{FONT_SMALL}1,000 COINS	Carbón{CLEAR_TO 80}{FONT_SMALL}1000 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerBattleItemPrizes#4	MYSTIC WATER{CLEAR_TO 80}{FONT_SMALL}1,000 COINS	Agua Mística{CLEAR_TO 80}{FONT_SMALL}1000 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerBattleItemPrizes#5	YELLOW FLUTE{CLEAR_TO 80}{FONT_SMALL}1,600 COINS	Fl. Amarilla{CLEAR_TO 80}{FONT_SMALL}1600 fichas
 src/data/script_menu.h::sMultichoiceList_GameCornerCoinPurchaseCounter	{FONT_SMALL} 50 COINS{CLEAR_TO 69}¥1,000	{FONT_SMALL} 50 fichas{CLEAR_TO 69}¥1000
-src/data/script_menu.h::sMultichoiceList_GameCornerCoinPurchaseCounter#2	{FONT_SMALL}500 COINS{CLEAR_TO 64}¥10,000	{FONT_SMALL}500 fichas{CLEAR_TO 64}¥10000
-src/data/script_menu.h::sMultichoiceList_GameCornerCoinPurchaseCounter#3	{FONT_SMALL}5,000 COINS{CLEAR_TO 58}¥100,000	{FONT_SMALL}5000 fichas{CLEAR_TO 58}¥100000
+src/data/script_menu.h::sMultichoiceList_GameCornerCoinPurchaseCounter#2	{FONT_SMALL}500 COINS{CLEAR_TO 64}¥10,000	{FONT_SMALL}500 fichas{CLEAR_TO 64}¥10.000
+src/data/script_menu.h::sMultichoiceList_GameCornerCoinPurchaseCounter#3	{FONT_SMALL}5,000 COINS{CLEAR_TO 58}¥100,000	{FONT_SMALL}5000 fichas{CLEAR_TO 58}¥100.000
 src/data/script_menu.h::sMultichoiceList_LinkedDirectUnion	LINKED GAME PLAY	Juego enlazado
 src/data/script_menu.h::sMultichoiceList_LinkedDirectUnion#2	DIRECT CORNER	Rincón Directo
 src/data/script_menu.h::sMultichoiceList_LinkedDirectUnion#3	UNION ROOM	Sala Unión
@@ -2322,7 +2322,7 @@ src/item_use.c::sText_HubPassNotUnlocked	PROF. BIRCH has not cleared\nyour inter
 src/item_use.c::sText_ItemFinderNearby	Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}	¿Eh?\n¡El zahorí está reaccionando!\p¡Debe de haber un objeto enterrado\npor aquí!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_ItemFinderOnTop	Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}	¡Oh!\n¡El zahorí vibra con fuerza!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_ItemFinderNothing	… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}	… … … ¡Nada!\nNo hay reacción alguna.{PAUSE_UNTIL_PRESS}
-src/item_use.c::sText_CoinCase	Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}	Tus monedas:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_CoinCase	Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}	Tus fichas:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_PowderQty	POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}	Cant. de polvo: {STR_VAR_1}{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_BootedUpTM	Booted up a TM.	Activaste una MT.
 src/item_use.c::sText_BootedUpHM	Booted up an HM.	Activaste una MO.

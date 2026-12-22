@@ -32,6 +32,12 @@ Los mensajes que se completan con un número o un nombre necesitaban otra lectur
 - Sacar y tirar objetos en el PC, renovar el repelente, subir PS o PP con una vitamina y cambiar los objetos de dos Pokémon («Pikachu Poción y Snorlax Restos fueron cambiados»).
 - En la agenda del móvil, «Prof. Abedul» perdía la última letra.
 
+En una última lectura se corrigen además:
+
+- Las cifras con formato inglés de los premios del Campeonato Mundial y del casino: «30,000,000¥» es ahora «30.000.000¥».
+- El rótulo «Fichas» de la sala de premios de Ciudad Azulona, que se emborronaba al abrir dos listas de premios porque eran una casilla demasiado anchas. `widths.py` avisa desde ahora si una lista vuelve a pasarse.
+- Varias frases que trataban en masculino a una protagonista.
+
 Las campañas automáticas de Hoenn (87 de 87) y Johto (85 de 85) terminan en español con la compilación anterior a la nueva dificultad de los entrenadores. Johto se juega con chica y Hoenn con chico.
 
 ## Recorridos en español

@@ -316,6 +316,11 @@ u16 Special_CompetitionDeskPrizePending(void)
 
 void Special_CompetitionDeskPrizeAmount(void)
 {
+#ifdef SPANISH
+    StringCopy(gStringVar2, GetDesk() == COMPETITION_WORLD ? COMPOUND_STRING("30.000.000")
+                                                          : COMPOUND_STRING("10.000.000"));
+#else
     StringCopy(gStringVar2, GetDesk() == COMPETITION_WORLD ? COMPOUND_STRING("30,000,000")
                                                           : COMPOUND_STRING("10,000,000"));
+#endif
 }

@@ -2310,7 +2310,7 @@ src/data/items.h::gItemsInfo[ITEM_BERRY_POUCH].description	A convenient\ncontain
 src/data/items.h::gItemsInfo[ITEM_POKEMON_BOX_LINK].name	{PKMN} Box Link	Caja de Pokémon
 src/data/items.h::gItemsInfo[ITEM_POKEMON_BOX_LINK].description	A retired storage\ndevice. Use a PC to\naccess your Boxes.	Aparato fuera de\nuso. Usa un PC para\nabrir tus Cajas.
 src/data/items.h::gItemsInfo[ITEM_COIN_CASE].name	Coin Case	Monedero
-src/data/items.h::gItemsInfo[ITEM_COIN_CASE].description	A case that holds\nup to 9,999 Coins.	Una caja que guarda\nhasta 9999\nMonedas.
+src/data/items.h::gItemsInfo[ITEM_COIN_CASE].description	A case that holds\nup to 9,999 Coins.	Una caja que guarda\nhasta 9999\nfichas.
 src/data/items.h::gItemsInfo[ITEM_POWDER_JAR].name	Powder Jar	Bote Polvos
 src/data/items.h::gItemsInfo[ITEM_POWDER_JAR].description	Stores Berry\nPowder made using\na Berry Crusher.	Aquí puedes\nguardar polvo de\nbayas.
 src/data/items.h::gItemsInfo[ITEM_WAILMER_PAIL].name	Wailmer Pail	Wailmegadera
