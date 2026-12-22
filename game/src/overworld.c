@@ -8,6 +8,7 @@
 #include "berry.h"
 #include "bg.h"
 #include "cable_club.h"
+#include "companions.h"
 #include "credits_frlg.h"
 #include "clock.h"
 #include "dexnav.h"
@@ -607,10 +608,21 @@ void LoadSaveblockObjEventScripts(void)
 {
     const struct ObjectEventTemplate *mapHeaderObjTemplates = gMapHeader.events->objectEvents;
     struct ObjectEventTemplate *savObjTemplates = gSaveBlock1Ptr->objectEventTemplates;
+    bool32 added = FALSE;
     s32 i;
 
     for (i = 0; i < gMapHeader.events->objectEventCount && i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+    {
+        // The map gained this object after the game was saved there.
+        if (savObjTemplates[i].localId == LOCALID_NONE)
+        {
+            savObjTemplates[i] = mapHeaderObjTemplates[i];
+            added = TRUE;
+        }
         savObjTemplates[i].script = mapHeaderObjTemplates[i].script;
+    }
+    if (added)
+        Companions_OnMapLoad();
 }
 
 static struct ObjectEventTemplate *GetObjectEventTemplate(u8 localId)
@@ -947,6 +959,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     Overworld_ClearSavedMusic();
     UpdateJohtoDayNightFlags();
     ClearJohtoDayNightRefresh(); // this load rebuilds the objects against the fresh flags
+    Companions_OnMapLoad();
     RunOnTransitionMapScript();
     TryRegenerateRenewableHiddenItems();
     InitMap();
@@ -1018,6 +1031,7 @@ static void LoadMapFromWarp(bool32 a1)
     Overworld_ClearSavedMusic();
     UpdateJohtoDayNightFlags();
     ClearJohtoDayNightRefresh(); // this load rebuilds the objects against the fresh flags
+    Companions_OnMapLoad();
     RunOnTransitionMapScript();
     TryRegenerateRenewableHiddenItems();
     RegionalTravel_RecordCenterEntry();
@@ -1992,6 +2006,12 @@ void UpdateTimeOfDay(bool32 updateBlend)
         gTimeBlend.weight = DEFAULT_WEIGHT;
         // Full weight keeps a tileset's own colors; none swaps in the lit windows of its night palettes.
         gTimeBlend.altWeight = (gTimeOfDay == TIME_DAY) ? DEFAULT_WEIGHT : 0;
+        if (Companions_IsSunset())
+        {
+            gTimeBlend.startBlend = gTimeOfDayBlend[TIME_EVENING];
+            gTimeBlend.endBlend = gTimeOfDayBlend[TIME_EVENING];
+            gTimeBlend.altWeight = DEFAULT_WEIGHT;
+        }
     }
 }
 

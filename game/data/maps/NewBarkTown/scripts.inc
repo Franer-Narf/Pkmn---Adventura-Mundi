@@ -9,6 +9,7 @@ NewBarkTown_MapScripts::
 NewBarkTown_OnFrame::
 	map_script_2 VAR_NEWBARK_TOWN_STATE, 6, NewBarkTown_EventScript_ElmCallAfterLeague
 	map_script_2 VAR_REGION_ARRIVAL, 1, NewBarkTown_EventScript_JohtoArrival
+	map_script_2 VAR_TEMP_A, 1, NewBarkTown_EventScript_ArriveWithCompanion
 	.2byte 0
 
 @ First Johto visit: brief arrival narration for the Hoenn traveler. Elm's lab
@@ -41,6 +42,7 @@ NewBarkTown_EventScript_ElmCallAfterLeague::
 
 NewBarkTown_OnTransition::
 	region_arrival_hook
+	call_if_unset FLAG_HIDE_COMPANION, Companion_EventScript_WaitForPlayer
 	goto_if_eq VAR_NEWBARK_TOWN_STATE, 2, NewBarkTown_Set_TalkToElm
 	goto_if_eq VAR_NEWBARK_TOWN_STATE, 4, NewBarkTown_Set_JourneyStarts
 	end

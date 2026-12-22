@@ -1095,6 +1095,7 @@ enum __attribute__((packed)) Item
     ITEM_EV_IV_CHANGER, // issue #3: reusable key item to freely tune a party mon's EVs and IVs (party menu)
 
     ITEM_HUB_RETURN,    // Task 6: key item, warps the player one-way to the World Transit hub
+    ITEM_TWIN_BRACELET, // Key item for one of the companions (src/companions.c)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
