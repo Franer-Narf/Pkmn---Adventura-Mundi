@@ -89,8 +89,8 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `3abc7a7e4bb33d9d6ba04ec43f1110375266cf24af4def6c95bebbbd301c6c6c` |
-| ROM española | `56d6b1477cbb722f15c8325d41f8d04a404e283b4814583d03468185a2659fe6` |
+| ROM inglesa | `7cbe2571082ff2f8c55ad621b631058236e208678c3bf1e2210d8ae667ea7fa7` |
+| ROM española | `985b597cbef6179d6cb40164fa6131fdb751b1c659a42ad70f3656005481d140` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
