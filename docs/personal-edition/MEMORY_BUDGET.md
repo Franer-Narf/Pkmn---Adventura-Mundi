@@ -1,6 +1,6 @@
 ## Nivel de los entrenadores
 
-La ROM inglesa ocupa 23.102.904 B y la española 23.215.800 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](NIVEL_ENTRENADORES.md)
+La ROM inglesa ocupa 23.095.832 B y la española 23.208.356 B, 644 B más en cada una. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](NIVEL_ENTRENADORES.md)
 
 ## Encuentros con los ayudantes de los profesores
 

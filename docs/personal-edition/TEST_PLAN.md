@@ -6,7 +6,7 @@
 
 ## Nivel de los entrenadores
 
-`test/battle/trainer_scaling.c` tiene nueve pruebas. `AdventuraTrainerScaling.lua` sigue siendo manual y añade el primer combate de la Copa de Hoenn. La lista de recorridos no cambia. [Informe](NIVEL_ENTRENADORES.md)
+`test/battle/trainer_scaling.c` tiene ocho pruebas. `AdventuraTrainerScaling.lua` sigue siendo manual y añade el primer combate de la Copa de Hoenn. La lista de recorridos no cambia. [Informe](NIVEL_ENTRENADORES.md)
 
 ## Experiencia por tipo de combate y textos españoles corregidos
 

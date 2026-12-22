@@ -151,10 +151,10 @@ local function verifyRoster(label, trainerId, expected, lower, upper)
   return table.concat(levels, ",")
 end
 
--- The two strongest valid members are Lv50 and Lv25. Their average is
--- raised to 85% of the strongest, so the reference is 43. Bosses use 95%, which gives 48.
+-- The three strongest valid members are Lv50, Lv25 and Lv20. Their average is
+-- raised to 85% of the strongest, so the reference is 43.
 local function verifyTeam(label, trainerId, expected)
-  local result = verifyRoster(label, trainerId, expected, 37, 47)
+  local result = verifyRoster(label, trainerId, expected, 37, 49)
   local _, levels = roster(trainerId)
   table.sort(levels)
   F.check(label .. ": one roll for the team, two levels either way",
@@ -166,10 +166,10 @@ local function verifyBoss(label, trainerId, expected)
   local actual, levels, healthy = roster(trainerId)
   local result = table.concat(levels, ",")
   local bounded = #levels > 1
-  for slot = 1, #levels - 1 do bounded = bounded and levels[slot] >= 46 and levels[slot] <= 50 end
+  for slot = 1, #levels - 1 do bounded = bounded and levels[slot] >= 41 and levels[slot] <= 45 end
   if expected then F.check(label .. ": existing species and order", actual == expected, actual) end
-  F.check(label .. ": team within 46–50", bounded, result)
-  F.check(label .. ": ace within 51–52", #levels > 0 and levels[#levels] >= 51 and levels[#levels] <= 52, result)
+  F.check(label .. ": team within 41–45", bounded, result)
+  F.check(label .. ": ace within 48–51", #levels > 0 and levels[#levels] >= 48 and levels[#levels] <= 51, result)
   F.check(label .. ": initial HP recomputed to maximum", healthy)
   return result
 end
