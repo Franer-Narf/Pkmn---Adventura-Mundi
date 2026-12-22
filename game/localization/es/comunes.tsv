@@ -1714,9 +1714,9 @@ data/text/mauville_man.inc::GiddyText_LyingBackInTheGreenGrass	Lying back in the
 data/text/mauville_man.inc::GiddyText_SecretBasesAreSoWonderful	SECRET BASES are so wonderful!\nCan't you feel the excitement?$	¡Las BASES SECRETAS son geniales!\n¿No estás de acuerdo?$
 data/text/move_relearner.inc::MoveRelearner_Text_WouldLearnNewMoves	Hi, I'm the Move Relearner.\nWould you like to learn new moves?$	Hola, soy el Recordador de Movimientos.\n¿Quieres aprender movimientos?$
 data/text/move_relearner.inc::MoveRelearner_Text_LevelUpMoves	Level Up Moves$	Mov. por nivel$
-data/text/move_relearner.inc::MoveRelearner_Text_EggMoves	Egg Moves$	Mov. Huevo$
-data/text/move_relearner.inc::MoveRelearner_Text_TMMoves	TM Moves$	Mov. MT$
-data/text/move_relearner.inc::MoveRelearner_Text_TutormoveMoves	Tutor Moves$	Tutor Mov.$
+data/text/move_relearner.inc::MoveRelearner_Text_EggMoves	Egg Moves$	Mov. huevo$
+data/text/move_relearner.inc::MoveRelearner_Text_TMMoves	TM Moves$	Mov. de MT$
+data/text/move_relearner.inc::MoveRelearner_Text_TutormoveMoves	Tutor Moves$	Mov. de tutor$
 data/text/move_relearner.inc::MoveRelearner_Text_SeeYa	See ya!$	¡Nos vemos!$
 data/text/move_relearner.inc::MoveRelearner_Text_AnythingElse	May I do anything else for you?$	¿Puedo hacer algo más por ti?$
 data/text/move_relearner.inc::MoveRelearner_Text_ChoosePkmn	Please choose your Pokémon.$	Elige tu Pokémon.$
@@ -1728,7 +1728,7 @@ data/text/move_relearner.inc::MoveRelearner_Text_EggMoveLWR	egg move$	movimiento
 data/text/move_relearner.inc::MoveRelearner_Text_TMMoveLWR	TM move$	movimiento de MT$
 data/text/move_relearner.inc::MoveRelearner_Text_TutorMoveLWR	tutor move$	movimiento de tutor$
 data/text/move_relearner.inc::MoveRelearner_Text_MoveLWR	move$	movimiento$
-data/text/move_relearner.inc::MoveRelearner_Text_WhichXmoveShouldTeach	Which {STR_VAR_3} should I teach?$	¿Qué {STR_VAR_3} debería enseñarle?$
+data/text/move_relearner.inc::MoveRelearner_Text_WhichXmoveShouldTeach	Which {STR_VAR_3} should I teach?$	¿Qué {STR_VAR_3} le enseño?$
 data/text/move_relearner.inc::MoveRelearner_Text_ThankYouComeAgain	Thank you for using our services.\nPlease come again!$	Gracias por usar nuestros servicios.\n¡Vuelve pronto!$
 data/text/move_tutors.inc::MoveTutor_Text_SwaggerTeach	Heh! My POKéMON totally rules!\nIt's cooler than any POKéMON!\pI was lipping off with a swagger in\nmy step like that when the CHAIRMAN\lchewed me out.\pThat took the swagger out of my step.\pIf you'd like, I'll teach the move\nSWAGGER to a POKéMON of yours.$	¡Guau! ¡Cómo mola mi Pokémon!\n¡Si es que no hay otro igual!\pYo iba por ahí imitando ese contoneo\ntan gracioso cuando, de repente,\lme encontré con el PRESIDENTE.\pSe me quitó el contoneo de un plumazo.\pSi quieres, puedo enseñar el movimiento\nCONTONEO a uno de tus Pokémon.$
 data/text/move_tutors.inc::MoveTutor_Text_SwaggerDeclined	What, no? Can't you get into\nthe spirit of things?$	Pero ¿qué pasa contigo?\n¿No sabes verle el fondo a las formas?$
