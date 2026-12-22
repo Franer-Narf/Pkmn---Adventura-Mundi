@@ -1,3 +1,7 @@
+## Continuidad entre regiones
+
+Franer aprueba el orden Hoenn, Kanto y Johto, que sustituye al orden libre entre Kanto y Johto de las decisiones anteriores. La decisión técnica es que una partida que ya estaba en Johto conserva el acceso. También aprueba un máximo de dos llamadas no obligatorias al día, el día de 6:00 a 22:00 y la versión 1.0. [Informe](CONTINUIDAD.md)
+
 ## Isla Privada — Parcela ampliada
 
 Se aplica el plano aprobado con tres ajustes de dibujo: un árbol se mueve una casilla para dejar libre el paso alrededor de un bancal, el muro llega hasta la casa y sus pilares sin huecos, y la franja de roca del borde sur pasa a ser bosque porque terminaba de golpe a los lados. [Informe](ISLA_PRIVADA.md#parcela-ampliada)
