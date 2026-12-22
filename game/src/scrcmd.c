@@ -2533,7 +2533,7 @@ bool8 ScrCmd_trainerbattle(struct ScriptContext *ctx)
 {
     Script_RequestEffects(SCREFF_V1 | SCREFF_TRAINERBATTLE);
 
-    if (GetTrainerLevelReference(FALSE) == 0)
+    if (GetTrainerLevelReference() == 0)
     {
         ctx->scriptPtr = EventScript_NoMonsForTrainerBattle;
         return FALSE;

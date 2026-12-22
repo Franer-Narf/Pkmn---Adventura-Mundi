@@ -1,6 +1,6 @@
 ## Nivel de los entrenadores
 
-`src/trainer_scaling.c` reúne la referencia, los intervalos, los tramos con sus pesos y el reparto por equipo. `CB2_InitBattle` lo aplica una vez al empezar el combate e indica con `IsBossTrainer()` si hay Pokémon estrella y qué mínimo tiene la referencia. En los combates contra dos entrenadores, cada rival usa la suya. Battle Net lo llama sin jefe. [Informe](NIVEL_ENTRENADORES.md)
+`src/trainer_scaling.c` reúne la referencia, los tres intervalos y el reparto por equipo. `CB2_InitBattle` lo aplica una vez al empezar el combate e indica con `IsBossTrainer()` si hay Pokémon estrella. Battle Net lo llama sin él. [Informe](NIVEL_ENTRENADORES.md)
 
 ## Encuentros con los ayudantes de los profesores
 

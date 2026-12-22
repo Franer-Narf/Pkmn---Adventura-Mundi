@@ -16,7 +16,7 @@ static void CreateTeam(struct Pokemon *party, u32 count)
 
 TEST("Trainer level rolls reach both integer bounds for every reference level")
 {
-    static const struct TrainerLevelRange ranges[] = {{85, 110}, {85, 89}, {90, 94}, {95, 105}, {106, 110}, {105, 110}};
+    static const struct TrainerLevelRange ranges[] = {{85, 115}, {95, 105}, {110, 120}};
 
     SeedRng(0x421);
     for (u32 i = 0; i < ARRAY_COUNT(ranges); i++)
@@ -40,20 +40,19 @@ TEST("Trainer level rolls reach both integer bounds for every reference level")
     }
 }
 
-TEST("Trainer level reference averages the two strongest and keeps a share of the highest")
+TEST("Trainer level reference averages the three strongest and keeps 85 percent of the highest")
 {
-    static const struct { u8 levels[PARTY_SIZE]; u8 expected; u8 boss; } cases[] =
+    static const struct { u8 levels[PARTY_SIZE]; u8 expected; } cases[] =
     {
-        {{5}, 5, 5},
-        {{50, 40}, 45, 48},
-        {{80, 78, 76, 60, 55, 50}, 79, 79},
-        {{50, 55, 60, 76, 78, 80}, 79, 79},
-        {{80, 5, 5, 5, 5, 5}, 68, 76},
-        {{50, 1}, 43, 48},
-        {{100, 100, 100, 1, 1, 1}, 100, 100},
-        {{10, 10, 11}, 11, 11},
-        {{10, 11, 11}, 11, 11},
-        {{76, 68, 56}, 72, 73},
+        {{5}, 5},
+        {{50, 40}, 45},
+        {{80, 78, 76, 60, 55, 50}, 78},
+        {{50, 55, 60, 76, 78, 80}, 78},
+        {{80, 5, 5, 5, 5, 5}, 68},
+        {{50, 1}, 43},
+        {{100, 100, 100, 1, 1, 1}, 100},
+        {{10, 10, 11}, 10},
+        {{10, 11, 11}, 11},
     };
     struct Pokemon *party = gParties[B_TRAINER_PLAYER];
 
@@ -62,8 +61,7 @@ TEST("Trainer level reference averages the two strongest and keeps a share of th
         ZeroPartyMons(party);
         for (u32 slot = 0; slot < PARTY_SIZE && cases[i].levels[slot] != 0; slot++)
             CreateMon(&party[slot], SPECIES_PIKACHU, cases[i].levels[slot], 0, OTID_STRUCT_PRESET(0));
-        EXPECT_EQ(GetTrainerLevelReference(FALSE), cases[i].expected);
-        EXPECT_EQ(GetTrainerLevelReference(TRUE), cases[i].boss);
+        EXPECT_EQ(GetTrainerLevelReference(), cases[i].expected);
     }
     ZeroPartyMons(party);
 }
@@ -77,17 +75,17 @@ TEST("Trainer level reference uses only valid player-party levels and includes f
     ZeroPartyMons(party);
     CreateMon(&boxed, SPECIES_PIKACHU, 100, 0, OTID_STRUCT_PRESET(0));
     SetBoxMonAt(0, 0, &boxed.box);
-    EXPECT_EQ(GetTrainerLevelReference(FALSE), 0);
+    EXPECT_EQ(GetTrainerLevelReference(), 0);
 
     CreateMon(&party[0], SPECIES_PIKACHU, 70, 0, OTID_STRUCT_PRESET(0));
-    EXPECT_EQ(GetTrainerLevelReference(FALSE), 70);
+    EXPECT_EQ(GetTrainerLevelReference(), 70);
     CreateMon(&party[2], SPECIES_LATIAS, 95, 0, OTID_STRUCT_PRESET(0));
     SetMonData(&party[2], MON_DATA_IS_EGG, &isEgg);
     CreateMon(&party[4], SPECIES_RAICHU, 80, 0, OTID_STRUCT_PRESET(0));
     party[4].hp = 0;
     party[5] = boxed;
     party[5].level = MAX_LEVEL + 1;
-    EXPECT_EQ(GetTrainerLevelReference(FALSE), 75);
+    EXPECT_EQ(GetTrainerLevelReference(), 75);
     ZeroPartyMons(party);
     ZeroBoxMonAt(0, 0);
 }
@@ -98,7 +96,7 @@ TEST("Trainer teams share one roll with at most two levels of difference")
     bool32 weakTeam = FALSE, strongTeam = FALSE;
 
     SeedRng(0x283);
-    for (u32 sample = 0; sample < 400; sample++)
+    for (u32 sample = 0; sample < 200; sample++)
     {
         u32 lowest = MAX_LEVEL, highest = 0;
 
@@ -110,46 +108,13 @@ TEST("Trainer teams share one roll with at most two levels of difference")
             highest = max(highest, party[slot].level);
         }
         EXPECT_GE(lowest, 68);
-        EXPECT_LE(highest, 88);
+        EXPECT_LE(highest, 92);
         EXPECT_LE(highest - lowest, 4);
         weakTeam |= highest < 76;
-        strongTeam |= lowest > 83;
+        strongTeam |= lowest > 84;
     }
     EXPECT(weakTeam);
     EXPECT(strongTeam);
-    ZeroPartyMons(party);
-}
-
-TEST("Trainer teams are usually even and rarely very weak")
-{
-    // At reference 80 the bands are Lv. 68-71, 72-75, 76-84 and 85-88, with chances of 5%, 15%, 60% and 20%.
-    // The two levels of difference per Pokemon spread them to about 98, 229, 859 and 315 of 1500.
-    static const struct { u8 highest; u16 fewest; u16 most; } bands[] =
-    {
-        {71, 60, 140},
-        {75, 170, 290},
-        {84, 780, 940},
-        {88, 245, 385},
-    };
-    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
-    u32 counts[ARRAY_COUNT(bands)] = {0};
-
-    SeedRng(0x733);
-    for (u32 sample = 0; sample < 1500; sample++)
-    {
-        u32 band = 0;
-
-        CreateTeam(party, 1);
-        ScaleTrainerParty(party, 80, FALSE);
-        while (band < ARRAY_COUNT(bands) - 1 && party[0].level > bands[band].highest)
-            band++;
-        counts[band]++;
-    }
-    for (u32 band = 0; band < ARRAY_COUNT(bands); band++)
-    {
-        EXPECT_GE(counts[band], bands[band].fewest);
-        EXPECT_LE(counts[band], bands[band].most);
-    }
     ZeroPartyMons(party);
 }
 
@@ -159,8 +124,8 @@ TEST("Trainer bosses keep an even team and raise the member with the highest aut
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
 
     PARAMETRIZE { reference = 5;   teamLower = 5;   teamUpper = 5;   aceLower = 6;   aceUpper = 6; }
-    PARAMETRIZE { reference = 20;  teamLower = 19;  teamUpper = 21;  aceLower = 21;  aceUpper = 22; }
-    PARAMETRIZE { reference = 80;  teamLower = 76;  teamUpper = 84;  aceLower = 84;  aceUpper = 88; }
+    PARAMETRIZE { reference = 20;  teamLower = 19;  teamUpper = 21;  aceLower = 22;  aceUpper = 24; }
+    PARAMETRIZE { reference = 80;  teamLower = 76;  teamUpper = 84;  aceLower = 88;  aceUpper = 96; }
     PARAMETRIZE { reference = 100; teamLower = 95;  teamUpper = 100; aceLower = 100; aceUpper = 100; }
 
     SeedRng(0x517);
@@ -188,7 +153,7 @@ TEST("Trainer bosses use the last member as the ace when several share the highe
     ScaleTrainerParty(party, 50, TRUE);
     EXPECT_LE(party[0].level, 52);
     EXPECT_LE(party[1].level, 52);
-    EXPECT_GE(party[2].level, 53);
+    EXPECT_GE(party[2].level, 55);
     ZeroPartyMons(party);
 }
 

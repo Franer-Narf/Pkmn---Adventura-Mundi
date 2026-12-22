@@ -7,22 +7,13 @@
 #include "trainer_scaling.h"
 
 // Percentages of the reference level. Lower bounds round up and upper bounds round down.
-#define TRAINER_LEVEL_REFERENCE_MONS  2   // Strongest party members averaged into the reference
+#define TRAINER_LEVEL_REFERENCE_MONS  3   // Strongest party members averaged into the reference
 #define TRAINER_LEVEL_REFERENCE_FLOOR 85  // Share of the strongest member the reference never falls below
-#define BOSS_LEVEL_REFERENCE_FLOOR    95  // Same for bosses, so one strong Pokemon cannot sweep them alone
 #define TRAINER_LEVEL_SPREAD          2   // Levels each Pokemon may differ from its trainer's roll
 
-static const struct TrainerLevelRange sTrainerLevelRange = {85, 110};
-// Bands that split the range above. The chances add up to 100.
-static const struct { struct TrainerLevelRange range; u8 chance; } sTrainerLevelBands[] =
-{
-    {{85, 89}, 5},
-    {{90, 94}, 15},
-    {{95, 105}, 60},
-    {{106, 110}, 20},
-};
+static const struct TrainerLevelRange sTrainerLevelRange = {85, 115};
 static const struct TrainerLevelRange sBossLevelRange = {95, 105};
-static const struct TrainerLevelRange sBossAceLevelRange = {105, 110};
+static const struct TrainerLevelRange sBossAceLevelRange = {110, 120};
 
 static u32 GetLowerTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
 {
@@ -34,8 +25,8 @@ static u32 GetUpperTrainerLevel(u32 reference, const struct TrainerLevelRange *r
     return max(GetLowerTrainerLevel(reference, range), min(MAX_LEVEL, (range->upper * reference) / 100));
 }
 
-// Average of the two strongest party members, or the level of the only one.
-u32 GetTrainerLevelReference(bool32 isBoss)
+// Average of the three strongest party members, or of all of them when there are fewer.
+u32 GetTrainerLevelReference(void)
 {
     u32 strongest[TRAINER_LEVEL_REFERENCE_MONS] = {0};
     u32 sum = 0, count = 0;
@@ -65,9 +56,7 @@ u32 GetTrainerLevelReference(bool32 isBoss)
     }
     if (count == 0)
         return 0;
-
-    u32 floor = isBoss ? BOSS_LEVEL_REFERENCE_FLOOR : TRAINER_LEVEL_REFERENCE_FLOOR;
-    return max((sum + count / 2) / count, (floor * strongest[0] + 99) / 100);
+    return max((sum + count / 2) / count, (TRAINER_LEVEL_REFERENCE_FLOOR * strongest[0] + 99) / 100);
 }
 
 u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
@@ -79,17 +68,6 @@ u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
         return lower;
     // Use the ordinary uniform RNG for team construction, outside turn RNG rigging.
     return RandomUniformDefault(RNG_NONE, lower, upper);
-}
-
-// The first roll picks the band and the second the level within it.
-static u32 RollOrdinaryTeamLevel(u32 reference)
-{
-    u32 roll = RandomUniformDefault(RNG_NONE, 0, 99);
-    u32 band = 0;
-
-    while (band < ARRAY_COUNT(sTrainerLevelBands) - 1 && roll >= sTrainerLevelBands[band].chance)
-        roll -= sTrainerLevelBands[band++].chance;
-    return RollTrainerLevel(reference, &sTrainerLevelBands[band].range);
 }
 
 // Gym leaders, the Elite Four and Champions.
@@ -267,7 +245,7 @@ void ScaleTrainerParty(struct Pokemon *party, u32 reference, bool32 isBoss)
     const struct TrainerLevelRange *range = isBoss ? &sBossLevelRange : &sTrainerLevelRange;
     s32 lower = GetLowerTrainerLevel(reference, range);
     s32 upper = GetUpperTrainerLevel(reference, range);
-    s32 teamLevel = isBoss ? RollTrainerLevel(reference, range) : RollOrdinaryTeamLevel(reference);
+    s32 teamLevel = RollTrainerLevel(reference, range);
     u32 aceSlot = isBoss ? GetTrainerAceSlot(party) : PARTY_SIZE;
 
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)

@@ -38,7 +38,7 @@ Si un regalo no cabe en la mochila, quien lo trae se queda en ese lugar hasta qu
 - El encuentro se calcula con el número de identificación de la partida y el día, así que cargar otra vez no lo cambia.
 - Los seis sitios de la isla están en `sIslandSpots`, con su mapa. Los tres de la casa solo entran en el sorteo con el chalet comprado, y el atardecer sigue siendo siempre en el muelle.
 - Un solo objeto por mapa, con el gráfico variable B. Pueblo Paleta usa también el C.
-- Diez entrenadores nuevos, del 1796 al 1805. El equipo de Aura y Bruno depende del inicial. Los niveles siguen el [escalado común](NIVEL_ENTRENADORES.md): un sorteo por entrenador, entre el 85 % y el 110 % de la media de los dos Pokémon de mayor nivel del jugador.
+- Diez entrenadores nuevos, del 1796 al 1805. El equipo de Aura y Bruno depende del inicial. Los niveles siguen el [escalado común](NIVEL_ENTRENADORES.md): un sorteo por entrenador, entre el 85 % y el 115 % de la media de los tres Pokémon de mayor nivel del jugador.
 - El atardecer usa el tono de tarde que ya tenía el motor (`TIME_EVENING`), solo durante la escena.
 - `RIVAL_BATTLE_HEAL_AFTER` activaba por error el modo de combate de tutorial, en el que el rival podía huir como un Pokémon salvaje. Nadie más usaba esa opción sola. Corregido en `src/battle_setup.c`.
 - Al continuar una partida guardada en un mapa que ahora tiene un objeto más, el juego completa la plantilla que falta (`LoadSaveblockObjEventScripts`). La persona aparece al volver a entrar en el mapa.

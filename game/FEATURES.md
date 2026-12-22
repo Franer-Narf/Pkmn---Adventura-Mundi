@@ -260,13 +260,11 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
   the battle lists every level gained.
 - **Automatic EXP sharing.** Eligible participants earn 100% of base EXP and eligible bench
   members earn 75%, before individual adjustments.
-- **Trainer levels** are set at battle entry from the average of the two highest levels in the
+- **Trainer levels** are set at battle entry from the average of the three highest levels in the
   active party, including fainted Pokémon, and never below 85% of the highest. Each trainer makes
-  one roll for the whole team, with up to two levels of difference per Pokémon: 60% of trainers use
-  95% to 105%, 20% use 106% to 110%, 15% use 90% to 94% and 5% use 85% to 89%.
-- **Gym leaders, the Elite Four and Champions** use at least 95% of the highest
-  level as their reference. They bring a team at 95% to 105% and an ace at 105% to
-  110%. Fixed-level formats such as Lv. 50 retain their rules.
+  one roll between 85% and 115% for the whole team, with up to two levels of difference per Pokémon.
+- **Gym leaders, the Elite Four and Champions** bring a team at 95% to 105% and an ace at 110% to
+  120%. Fixed-level formats such as Lv. 50 retain their rules.
 - **Exp. Share** remains a collectible held item.
 - **Shiny Charm** adds two extra shiny rolls.
 
