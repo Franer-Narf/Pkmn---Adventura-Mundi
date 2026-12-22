@@ -2533,12 +2533,12 @@ src/player_pc.c::sText_DepositItem	Deposit Item	Dejar objeto
 src/player_pc.c::sText_TossItem	Toss Item	Tirar objeto
 src/player_pc.c::sText_SortItems	Sort Items	Ordenar objetos
 src/player_pc.c::sText_Mailbox	Mailbox	Buzón
-src/player_pc.c::sText_WithdrawHowManyItems	Withdraw how many\n{STR_VAR_1}?	¿Cuántos {STR_VAR_1}\nquieres guardar?
-src/player_pc.c::sText_WithdrawXItems	Withdrew {STR_VAR_2}\n{STR_VAR_1}.	Recogiste {STR_VAR_2}\n{STR_VAR_1}.
+src/player_pc.c::sText_WithdrawHowManyItems	Withdraw how many\n{STR_VAR_1}?	¿Cuántos sacar?\n{STR_VAR_1}
+src/player_pc.c::sText_WithdrawXItems	Withdrew {STR_VAR_2}\n{STR_VAR_1}.	Has sacado {STR_VAR_2}:\n{STR_VAR_1}
 src/player_pc.c::sText_NoRoomInBag	There is no more\nroom in the BAG.	No hay espacio en\nla mochila.
 src/player_pc.c::sText_TooImportantToToss	That's much too\nimportant to toss\nout!	¡Eso es demasiado\nimportante para tirarlo!
 src/player_pc.c::sText_ItemsSorted	The items were\nsorted.	Objetos\nordenados.
-src/player_pc.c::sItemStorage_OptionDescriptions[MENU_WITHDRAW]	Take out items from the PC.	Recoge objetos del PC.
+src/player_pc.c::sItemStorage_OptionDescriptions[MENU_WITHDRAW]	Take out items from the PC.	Saca objetos del PC.
 src/player_pc.c::sItemStorage_OptionDescriptions[MENU_DEPOSIT]	Store items in the PC.	Deposita objetos en el PC.
 src/player_pc.c::sItemStorage_OptionDescriptions[MENU_TOSS]	Throw away items stored in the PC.	Tira objetos del PC.
 src/player_pc.c::sItemStorage_OptionDescriptions[MENU_SORT]	Sort items stored in the PC.	Ordena los objetos del PC.
@@ -2629,7 +2629,7 @@ src/pokedex_plus_hgss.c::sText_Stats_eggGroup_DRAGON	DRAGON	Dragón
 src/pokedex_plus_hgss.c::sText_Dex_SEEN	SEEN	Vistos
 src/pokedex_plus_hgss.c::sText_Dex_OWN	OWN	Capturados
 src/pokedex_plus_hgss.c::sText_EVO_Buttons	{DPAD_UPDOWN}EVOs  {A_BUTTON}CHECK	{DPAD_UPDOWN}EVOs {A_BUTTON}MIRAR
-src/pokedex_plus_hgss.c::sText_EVO_Buttons_Decapped	{DPAD_UPDOWN}Evos  {A_BUTTON}Check	{DPAD_UPDOWN}Evos {A_BUTTON}MIRAR
+src/pokedex_plus_hgss.c::sText_EVO_Buttons_Decapped	{DPAD_UPDOWN}Evos  {A_BUTTON}Check	{DPAD_UPDOWN}Evos {A_BUTTON}Mirar
 src/pokedex_plus_hgss.c::sText_EVO_Buttons_PE	{DPAD_UPDOWN}EVOs  {A_BUTTON}CHECK  {START_BUTTON}FORMs	{DPAD_UPDOWN}EVOs {A_BUTTON}MIRAR {START_BUTTON}FORMAS
 src/pokedex_plus_hgss.c::sText_EVO_Buttons_Decapped_PE	{DPAD_UPDOWN}Evos  {A_BUTTON}Check  {START_BUTTON}Forms	{DPAD_UPDOWN}Evos {A_BUTTON}Mirar {START_BUTTON}Formas
 src/pokedex_plus_hgss.c::sText_EVO_PreEvo	{STR_VAR_1} evolves from {STR_VAR_2}	{STR_VAR_1} evoluciona de {STR_VAR_2}.
@@ -2637,9 +2637,9 @@ src/pokedex_plus_hgss.c::sText_EVO_PreEvo_PE_Mega	{STR_VAR_1} Mega Evolves with 
 src/pokedex_plus_hgss.c::sText_EVO_LEVEL_SILCOON	{LV}{UP_ARROW} to {STR_VAR_2}, Silcoon persona	{LV}{UP_ARROW} a {STR_VAR_2}, tipo Silcoon
 src/pokedex_plus_hgss.c::sText_EVO_LEVEL_CASCOON	{LV}{UP_ARROW} to {STR_VAR_2}, Cascoon persona	{LV}{UP_ARROW} a {STR_VAR_2}, tipo Cascoon
 src/pokedex_plus_hgss.c::sText_EVO_MOVE	{LV}{UP_ARROW}, knows {STR_VAR_2}	{UP_ARROW}{LV}, si sabe {STR_VAR_2}.
-src/pokedex_plus_hgss.c::sText_EVO_LEVEL_RAIN	{LV}{UP_ARROW} to {STR_VAR_2} while raining	{UP_ARROW}{LV} a {STR_VAR_2} en lluvia.
+src/pokedex_plus_hgss.c::sText_EVO_LEVEL_RAIN	{LV}{UP_ARROW} to {STR_VAR_2} while raining	{UP_ARROW}{LV} a {STR_VAR_2} con lluvia.
 src/pokedex_plus_hgss.c::sText_EVO_TRADE_SPECIFIC_MON	Traded for {STR_VAR_2}	Cambiado por {STR_VAR_2}.
-src/pokedex_plus_hgss.c::sText_EVO_CRITICAL_HITS	Land {STR_VAR_2} critical hits in\nsingle battle	Hace {STR_VAR_2} golpes críticos\nen una batalla.
+src/pokedex_plus_hgss.c::sText_EVO_CRITICAL_HITS	Land {STR_VAR_2} critical hits in\nsingle battle	Dar {STR_VAR_2} golpes críticos\nen un combate.
 src/pokedex_plus_hgss.c::sText_EVO_SCRIPT_TRIGGER_DMG	Takes at least {STR_VAR_2} HP in damage	Recibiendo {STR_VAR_2} PS de daño.
 src/pokedex_plus_hgss.c::sText_EVO_DARK_SCROLL	ScrllOfDrknss is used	Usando p. oscuro.
 src/pokedex_plus_hgss.c::sText_EVO_WATER_SCROLL	ScrollOfWatrs is used	Usando p. aguas.
@@ -2648,7 +2648,7 @@ src/pokedex_plus_hgss.c::sText_EVO_RECOIL_DAMAGE_MALE	{LV}{UP_ARROW} with {STR_V
 src/pokedex_plus_hgss.c::sText_EVO_RECOIL_DAMAGE_FEMALE	{LV}{UP_ARROW} with {STR_VAR_2} recoil, female	{UP_ARROW}{LV} con {STR_VAR_2} de daño de retroceso, ♀.
 src/pokedex_plus_hgss.c::sText_EVO_DEFEAT_THREE_WITH_ITEM	{LV}{UP_ARROW} defeating 3 {STR_VAR_3} holding {STR_VAR_2}	{UP_ARROW}{LV} derrotando 3 {STR_VAR_3} llevando {STR_VAR_2}.
 src/pokedex_plus_hgss.c::sText_EVO_NONE	{STR_VAR_1} has no evolution.	{STR_VAR_1} no tiene evolución.
-src/pokedex_plus_hgss.c::sText_FORMS_Buttons_PE	{A_BUTTON}FORM MODE  {START_BUTTON}EVOs	{A_BUTTON}MODO FORMAs {START_BUTTON}EVOs
+src/pokedex_plus_hgss.c::sText_FORMS_Buttons_PE	{A_BUTTON}FORM MODE  {START_BUTTON}EVOs	{A_BUTTON}MODO FORMAS {START_BUTTON}EVOs
 src/pokedex_plus_hgss.c::sText_FORMS_Buttons_Decapped_PE	{A_BUTTON}Form Mode  {START_BUTTON}Evos	{A_BUTTON}Ver formas  {START_BUTTON}Evos
 src/pokedex_plus_hgss.c::sText_FORMS_Buttons_Submenu_PE	{DPAD_NONE}FORMs {A_BUTTON}CHECK {START_BUTTON}EVOs	{DPAD_NONE}FORMAS {A_BUTTON}MIRAR {START_BUTTON}EVOs
 src/pokedex_plus_hgss.c::sText_FORMS_Buttons_Submenu_Decapped_PE	{DPAD_NONE}Forms {A_BUTTON}Check {START_BUTTON}Evos	{DPAD_NONE}Formas {A_BUTTON}Ver {START_BUTTON}Evos
@@ -2714,8 +2714,8 @@ src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#55	Galar	Galar
 src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#56	Hisui	Hisui
 src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#57	Paldea	Paldea
 src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#58	 nature	 (naturaleza)
-src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#59	amped natures	naturaleza activa
-src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#60	low-Key natures	naturaleza calmada
+src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#59	amped natures	naturaleza (Aguda)
+src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#60	low-Key natures	naturaleza (Grave)
 src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#61	takes >= 	recibe >= 
 src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#62	 recoil dmg	 de retroceso
 src/pokedex_plus_hgss.c::PrintEvolutionTargetSpeciesAndMethod#63	 current dmg	 de daño
@@ -2865,13 +2865,13 @@ src/pokenav_match_call_data.c::sMrStoneMatchCallHeader.name	MR. STONE	Sr. Peñas
 src/pokenav_match_call_data.c::sNormanMatchCallHeader.desc	RELIABLE ONE	De confianza
 src/pokenav_match_call_data.c::sNormanMatchCallHeader.name	DAD	Papá
 src/pokenav_match_call_data.c::sProfBirchMatchCallHeader.desc	{PKMN} PROF.	Profesor {PKMN}
-src/pokenav_match_call_data.c::sProfBirchMatchCallHeader.name	PROF. BIRCH	Prof. Abedul
+src/pokenav_match_call_data.c::sProfBirchMatchCallHeader.name	PROF. BIRCH	Abedul
 src/pokenav_match_call_data.c::sMomMatchCallHeader.desc	CALM & KIND	Calma y cariño
 src/pokenav_match_call_data.c::sMomMatchCallHeader.name	MOM	Mamá
-src/pokenav_match_call_data.c::sBaobaMatchCallHeader.desc	SAFARI WARDEN	DUEÑO SAFARI
+src/pokenav_match_call_data.c::sBaobaMatchCallHeader.desc	SAFARI WARDEN	Dueño Safari
 src/pokenav_match_call_data.c::sStevenMatchCallHeader.desc	HARD AS ROCK	Como el acero
 src/pokenav_match_call_data.c::sStevenMatchCallHeader.name	STEVEN	Máximo
-src/pokenav_match_call_data.c::gText_MayBrendanMatchCallDesc	RAD NEIGHBOR	VECINO GENIAL
+src/pokenav_match_call_data.c::gText_MayBrendanMatchCallDesc	RAD NEIGHBOR	Del vecindario
 src/pokenav_match_call_data.c::sWallyMatchCallHeader.desc	{PKMN} LOVER	Amante {PKMN}
 src/pokenav_match_call_data.c::sScottMatchCallHeader.desc	ELUSIVE EYES	Ojos huidizos
 src/pokenav_match_call_data.c::sScottMatchCallHeader.name	SCOTT	Treto
@@ -3339,19 +3339,19 @@ src/strings.c::gText_PkmnThawedOut	{STR_VAR_1} was thawed out.{PAUSE_UNTIL_PRESS
 src/strings.c::gText_PPWasRestored	PP was restored.{PAUSE_UNTIL_PRESS}	PP restaurados.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnRegainhedHealth	{STR_VAR_1} regained health.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ha recuperado PS.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnBecameHealthy	{STR_VAR_1} became healthy.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} recuperó su estado.{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_MovesPPIncreased	{STR_VAR_1}'s PP increased.{PAUSE_UNTIL_PRESS}	PP de {STR_VAR_1} subieron.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_MovesPPIncreased	{STR_VAR_1}'s PP increased.{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} tiene más PP!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnElevatedToLvVar2	{STR_VAR_1} was elevated to\nLv. {STR_VAR_2}.	{STR_VAR_1} subió al \nnivel {STR_VAR_2}.
 src/strings.c::gText_PkmnGainedExp	{STR_VAR_1} gained {STR_VAR_2} Exp. Points!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} ganó {STR_VAR_2} Puntos de Experiencia!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnGainedExpAndElevatedToLvVar3	{STR_VAR_1} gained {STR_VAR_2} Exp. Points\nand was elevated to Lv. {STR_VAR_3}!	¡{STR_VAR_1} ganó {STR_VAR_2} Puntos de Experiencia\ny subió al Nv. {STR_VAR_3}!
-src/strings.c::gText_PkmnBaseVar2StatIncreased	{STR_VAR_1}'s base {STR_VAR_2}\nstat was raised.{PAUSE_UNTIL_PRESS}	{STR_VAR_2} de\n{STR_VAR_1} subió.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_PkmnBaseVar2StatIncreased	{STR_VAR_1}'s base {STR_VAR_2}\nstat was raised.{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} tiene más\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnFriendlyBaseVar2Fell	{STR_VAR_1} turned friendly.\nThe base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se ha vuelto amable.\n¡Pero tiene menos {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnAdoresBaseVar2Fell	{STR_VAR_1} adores you!\nThe base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}	{STR_VAR_1} te adora.\n¡Pero tiene menos {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnFriendlyBaseVar2CantFall	{STR_VAR_1} turned friendly.\nThe base {STR_VAR_2} can't fall!{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se ha vuelto amable.\n¡Y no va a perder {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnSnappedOutOfConfusion	{STR_VAR_1} snapped out of its\nconfusion.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya no está\nconfuso.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnGotOverInfatuation	{STR_VAR_1} got over its\ninfatuation.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya no está\nenamorado.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnTransformed	{STR_VAR_1} transformed!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} se transformó!{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_ThrowAwayItem	Throw away this\n{STR_VAR_1}?	¿Tirar el {STR_VAR_1}?
-src/strings.c::gText_ItemThrownAway	The {STR_VAR_1}\nwas thrown away.{PAUSE_UNTIL_PRESS}	Tiraste el\n{STR_VAR_1}.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_ThrowAwayItem	Throw away this\n{STR_VAR_1}?	¿Tirar {STR_VAR_1}?
+src/strings.c::gText_ItemThrownAway	The {STR_VAR_1}\nwas thrown away.{PAUSE_UNTIL_PRESS}	Has tirado:\n{STR_VAR_1}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_TeachWhichPokemon2	Teach which POKéMON?	¿A qué Pokémon enseñárselo?
 src/strings.c::gText_ChoosePokemon	Choose a POKéMON.	Elegir un Pokémon.
 src/strings.c::gText_MoveToWhere	Move to where?	¿Mover a qué posición?
@@ -3378,8 +3378,8 @@ src/strings.c::gText_ChoosePokemonCancel	Choose POKéMON or CANCEL.	Elige Pokém
 src/strings.c::gText_ChoosePokemonConfirm	Choose POKéMON and confirm.	Elige Pokémon y confirma.
 src/strings.c::gText_SendWhichMonToPC	Send which POKéMON to the PC?	¿Qué Pokémon enviar al PC?
 src/strings.c::gText_MoveItemWhere	Move item to where?	¿Dónde quieres mover el objeto?
-src/strings.c::gText_XsYAnd	{STR_VAR_1}'s {STR_VAR_2} and\n	{STR_VAR_1} {STR_VAR_2} y\n
-src/strings.c::gText_XsYWereSwapped	{STR_VAR_1}'s {STR_VAR_2} were swapped!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} {STR_VAR_2} fueron cambiados!{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_XsYAnd	{STR_VAR_1}'s {STR_VAR_2} and\n	Cambias {STR_VAR_2} de {STR_VAR_1}\n
+src/strings.c::gText_XsYWereSwapped	{STR_VAR_1}'s {STR_VAR_2} were swapped!{PAUSE_UNTIL_PRESS}	por {STR_VAR_2} de {STR_VAR_1}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_EnjoyCycling	Let's enjoy cycling!	¡A montar en bici!
 src/strings.c::gText_InUseAlready_PM	This is in use already.	Ya se está utilizando.
 src/strings.c::gText_AlreadyHoldingOne	{STR_VAR_1} is already holding\none {STR_VAR_2}.	¡{STR_VAR_1} ya lleva una\nunidad de {STR_VAR_2}!

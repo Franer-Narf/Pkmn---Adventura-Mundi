@@ -24,7 +24,13 @@ Mirando las pantallas una por una aparecen fallos que esa compilación no detect
 - Los objetos sin plural propio añadían una «s»: «Pocións», «Revivirs». `items.h` tiene ahora el plural de los 527 y cada uno se traduce.
 - El saldo del banco se escribía encima de «Saldo en el banco». Ahora pone «En el banco».
 - En la consola del chalet, los valores tapaban los nombres de las características, y cada fila cortaba la de arriba.
-- 31 megapiedras no tenían su nombre oficial: «Mewtwoita X», «Lucarita», «Raichunita X». «Scovillainita» sigue la misma regla, pero no se ha encontrado su nombre publicado.
+- 30 megapiedras no tenían su nombre oficial: «Mewtwoita X», «Lucarita», «Raichunita X». «Scovillainita» sigue la misma regla, pero no se ha encontrado su nombre publicado.
+
+Los mensajes que se completan con un número o un nombre necesitaban otra lectura, porque solo fallan con el dato puesto:
+
+- Las Bayas: «recogió el 3 Bayas Peragu», «una Zreza ha brotado». Se rehace todo el bloque de plantar, regar y recoger.
+- Sacar y tirar objetos en el PC, renovar el repelente, subir PS o PP con una vitamina y cambiar los objetos de dos Pokémon («Pikachu Poción y Snorlax Restos fueron cambiados»).
+- En la agenda del móvil, «Prof. Abedul» perdía la última letra.
 
 Las campañas automáticas de Hoenn (87 de 87) y Johto (85 de 85) terminan en español con la compilación anterior a la nueva dificultad de los entrenadores. Johto se juega con chica y Hoenn con chico.
 
