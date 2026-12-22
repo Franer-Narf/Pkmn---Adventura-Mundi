@@ -6,51 +6,64 @@
 #include "test/test.h"
 #include "trainer_scaling.h"
 
-TEST("Trainer levels reach both integer bounds for every reference level")
+static void CreateTeam(struct Pokemon *party, u32 count)
 {
-    SeedRng(0x421);
-    for (u32 reference = 1; reference <= MAX_LEVEL; reference++)
-    {
-        u32 lower = reference - (15 * reference) / 100;
-        u32 upper = min(MAX_LEVEL, reference + (15 * reference) / 100);
-        u32 lowest = MAX_LEVEL;
-        u32 highest = 0;
+    ZeroPartyMons(party);
+    // The authored ace has the highest level and is not in the last slot.
+    for (u32 slot = 0; slot < count; slot++)
+        CreateMon(&party[slot], SPECIES_PIKACHU, slot == 3 ? 40 : 30, 0, OTID_STRUCT_PRESET(0));
+}
 
-        for (u32 sample = 0; sample < 512; sample++)
+TEST("Trainer level rolls reach both integer bounds for every reference level")
+{
+    static const struct TrainerLevelRange ranges[] = {{85, 115}, {95, 105}, {110, 120}};
+
+    SeedRng(0x421);
+    for (u32 i = 0; i < ARRAY_COUNT(ranges); i++)
+    {
+        for (u32 reference = 1; reference <= MAX_LEVEL; reference++)
         {
-            u32 level = RollTrainerLevel(reference);
-            lowest = min(lowest, level);
-            highest = max(highest, level);
+            u32 lower = min(MAX_LEVEL, (ranges[i].lower * reference + 99) / 100);
+            u32 upper = max(lower, min(MAX_LEVEL, ranges[i].upper * reference / 100));
+            u32 lowest = MAX_LEVEL;
+            u32 highest = 0;
+
+            for (u32 sample = 0; sample < 512; sample++)
+            {
+                u32 level = RollTrainerLevel(reference, &ranges[i]);
+                lowest = min(lowest, level);
+                highest = max(highest, level);
+            }
+            EXPECT_EQ(lowest, lower);
+            EXPECT_EQ(highest, upper);
         }
-        EXPECT_EQ(lowest, lower);
-        EXPECT_EQ(highest, upper);
     }
 }
 
-TEST("Trainer levels have approximately even frequencies and independently sampled pairs")
+TEST("Trainer level reference averages the three strongest and keeps 85 percent of the highest")
 {
-    u32 bins[15] = {0};
-    u16 nextLevels[15] = {0};
+    static const struct { u8 levels[PARTY_SIZE]; u8 expected; } cases[] =
+    {
+        {{5}, 5},
+        {{50, 40}, 45},
+        {{80, 78, 76, 60, 55, 50}, 78},
+        {{50, 55, 60, 76, 78, 80}, 78},
+        {{80, 5, 5, 5, 5, 5}, 68},
+        {{50, 1}, 43},
+        {{100, 100, 100, 1, 1, 1}, 100},
+        {{10, 10, 11}, 10},
+        {{10, 11, 11}, 11},
+    };
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
 
-    SeedRng(0x283);
-    for (u32 pair = 0; pair < 3072; pair++)
+    for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
     {
-        u32 first = RollTrainerLevel(50);
-        u32 second = RollTrainerLevel(50);
-        EXPECT_GE(first, 43);
-        EXPECT_LE(first, 57);
-        EXPECT_GE(second, 43);
-        EXPECT_LE(second, 57);
-        bins[first - 43]++;
-        bins[second - 43]++;
-        nextLevels[first - 43] |= 1u << (second - 43);
+        ZeroPartyMons(party);
+        for (u32 slot = 0; slot < PARTY_SIZE && cases[i].levels[slot] != 0; slot++)
+            CreateMon(&party[slot], SPECIES_PIKACHU, cases[i].levels[slot], 0, OTID_STRUCT_PRESET(0));
+        EXPECT_EQ(GetTrainerLevelReference(), cases[i].expected);
     }
-    for (u32 bin = 0; bin < ARRAY_COUNT(bins); bin++)
-    {
-        EXPECT_GE(bins[bin], 335);
-        EXPECT_LE(bins[bin], 485);
-        EXPECT_EQ(nextLevels[bin], 0x7FFF);
-    }
+    ZeroPartyMons(party);
 }
 
 TEST("Trainer level reference uses only valid player-party levels and includes fainted Pokemon")
@@ -64,17 +77,103 @@ TEST("Trainer level reference uses only valid player-party levels and includes f
     SetBoxMonAt(0, 0, &boxed.box);
     EXPECT_EQ(GetTrainerLevelReference(), 0);
 
-    CreateMon(&party[0], SPECIES_PIKACHU, 5, 0, OTID_STRUCT_PRESET(0));
-    EXPECT_EQ(GetTrainerLevelReference(), 5);
+    CreateMon(&party[0], SPECIES_PIKACHU, 70, 0, OTID_STRUCT_PRESET(0));
+    EXPECT_EQ(GetTrainerLevelReference(), 70);
     CreateMon(&party[2], SPECIES_LATIAS, 95, 0, OTID_STRUCT_PRESET(0));
     SetMonData(&party[2], MON_DATA_IS_EGG, &isEgg);
     CreateMon(&party[4], SPECIES_RAICHU, 80, 0, OTID_STRUCT_PRESET(0));
     party[4].hp = 0;
     party[5] = boxed;
     party[5].level = MAX_LEVEL + 1;
-    EXPECT_EQ(GetTrainerLevelReference(), 80);
+    EXPECT_EQ(GetTrainerLevelReference(), 75);
     ZeroPartyMons(party);
     ZeroBoxMonAt(0, 0);
+}
+
+TEST("Trainer teams share one roll with at most two levels of difference")
+{
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+    bool32 weakTeam = FALSE, strongTeam = FALSE;
+
+    SeedRng(0x283);
+    for (u32 sample = 0; sample < 200; sample++)
+    {
+        u32 lowest = MAX_LEVEL, highest = 0;
+
+        CreateTeam(party, PARTY_SIZE);
+        ScaleTrainerParty(party, 80, FALSE);
+        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+        {
+            lowest = min(lowest, party[slot].level);
+            highest = max(highest, party[slot].level);
+        }
+        EXPECT_GE(lowest, 68);
+        EXPECT_LE(highest, 92);
+        EXPECT_LE(highest - lowest, 4);
+        weakTeam |= highest < 76;
+        strongTeam |= lowest > 84;
+    }
+    EXPECT(weakTeam);
+    EXPECT(strongTeam);
+    ZeroPartyMons(party);
+}
+
+TEST("Trainer bosses keep an even team and raise the member with the highest authored level")
+{
+    u32 reference, teamLower, teamUpper, aceLower, aceUpper;
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+
+    PARAMETRIZE { reference = 5;   teamLower = 5;   teamUpper = 5;   aceLower = 6;   aceUpper = 6; }
+    PARAMETRIZE { reference = 20;  teamLower = 19;  teamUpper = 21;  aceLower = 22;  aceUpper = 24; }
+    PARAMETRIZE { reference = 80;  teamLower = 76;  teamUpper = 84;  aceLower = 88;  aceUpper = 96; }
+    PARAMETRIZE { reference = 100; teamLower = 95;  teamUpper = 100; aceLower = 100; aceUpper = 100; }
+
+    SeedRng(0x517);
+    for (u32 sample = 0; sample < 200; sample++)
+    {
+        CreateTeam(party, PARTY_SIZE);
+        ScaleTrainerParty(party, reference, TRUE);
+        for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+        {
+            EXPECT_GE(party[slot].level, slot == 3 ? aceLower : teamLower);
+            EXPECT_LE(party[slot].level, slot == 3 ? aceUpper : teamUpper);
+        }
+    }
+    ZeroPartyMons(party);
+}
+
+TEST("Trainer bosses use the last member as the ace when several share the highest authored level")
+{
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+
+    ZeroPartyMons(party);
+    CreateMon(&party[0], SPECIES_CLAYDOL, 41, 0, OTID_STRUCT_PRESET(0));
+    CreateMon(&party[1], SPECIES_LUNATONE, 42, 0, OTID_STRUCT_PRESET(0));
+    CreateMon(&party[2], SPECIES_SOLROCK, 42, 0, OTID_STRUCT_PRESET(0));
+    ScaleTrainerParty(party, 50, TRUE);
+    EXPECT_LE(party[0].level, 52);
+    EXPECT_LE(party[1].level, 52);
+    EXPECT_GE(party[2].level, 55);
+    ZeroPartyMons(party);
+}
+
+// The test ROM has its own trainer list. AdventuraTrainerScaling.lua fights the real ones.
+TEST("Trainer bosses are only the leader, Elite Four and Champion classes of the three regions")
+{
+    static const u8 bosses[] =
+    {
+        TRAINER_CLASS_LEADER, TRAINER_CLASS_LEADER_FRLG, TRAINER_CLASS_LEADER_JOHTO,
+        TRAINER_CLASS_ELITE_FOUR, TRAINER_CLASS_ELITE_FOUR_FRLG, TRAINER_CLASS_ELITE_FOUR_JOHTO,
+        TRAINER_CLASS_CHAMPION, TRAINER_CLASS_CHAMPION_FRLG, TRAINER_CLASS_CHAMPION_JOHTO,
+    };
+
+    for (u32 trainerClass = 0; trainerClass < TRAINER_CLASS_COUNT; trainerClass++)
+    {
+        bool32 expected = FALSE;
+        for (u32 i = 0; i < ARRAY_COUNT(bosses); i++)
+            expected |= bosses[i] == trainerClass;
+        EXPECT_EQ(IsBossTrainerClass(trainerClass), expected);
+    }
 }
 
 TEST("Trainer scaling can lower an evolved Pokemon while keeping its species, item and teachable moves")
@@ -87,9 +186,9 @@ TEST("Trainer scaling can lower an evolved Pokemon while keeping its species, it
     SetMonData(&party[0], MON_DATA_HELD_ITEM, &item);
     SetMonMoveSlot(&party[0], MOVE_SOLAR_BEAM, 0);
     SetMonMoveSlot(&party[0], MOVE_WORRY_SEED, 1);
-    ScaleTrainerParty(party, 0);
+    ScaleTrainerParty(party, 0, FALSE);
     EXPECT_EQ(party[0].level, 80);
-    ScaleTrainerParty(party, 5);
+    ScaleTrainerParty(party, 5, FALSE);
     EXPECT_EQ(party[0].level, 5);
     EXPECT_EQ(GetLevelFromMonExp(&party[0]), 5);
     EXPECT_EQ(GetMonData(&party[0], MON_DATA_SPECIES), SPECIES_VENUSAUR);

@@ -159,7 +159,7 @@ WANT = [
     "sProceduralOpponent", "sProceduralName", "gBattleFrontierMons",
     "sHoennTrainers", "sJohtoTrainers", "sKantoTrainers", "sCatalogs", "gTrainers",
     "sWorldAliases", "sWorldSpecialTrainers",
-    "BattleNet_EventScript_SimRoxanne",
+    "BattleNet_EventScript_SimRoxanne", "RegionalTournament_EventScript_Play",
     "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_ShowVsSeekerResponses",
     "Task_PollVsSeekerEffect", "sOffers", "sOfferCount", "EventScript_VsSeekerRematch",
     "EventScript_VsSeekerChargingDone",

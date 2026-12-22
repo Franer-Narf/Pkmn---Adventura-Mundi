@@ -226,6 +226,13 @@ F.run(function()
   F.check("thrown: the ball was accepted", useFromBag("thrown", POCKET_BALLS, false))
   F.check("thrown: right action menu", waitAction(2, 300))
   fight(2, 1)
+  -- The foe may have used Taunt, which refuses Splash. Close the message and use Psychic,
+  -- which cannot end the battle: the foe that knows Taunt is Poochyena, a Dark type.
+  F.idle(60)
+  if ctrl(0) ~= ctrl(2) and not isAction(0) then
+    for _ = 1, 4 do if isMove(2) then break end F.press("A", 2); F.idle(40) end
+    if isMove(2) then moveCursorTo(2, 0); F.press("A", 2); F.idle(20); if isTarget(2) then F.press("A", 2) end end
+  end
   F.check("thrown: next turn", waitAction(0, 2400))
   F.check("thrown: the blocked ball stays in the Bag", qty(ITEM_POKE_BALL) == b1, string.format("%d -> %d", b1, qty(ITEM_POKE_BALL)))
   F.shot("after_throw")

@@ -667,7 +667,7 @@ void BuildBattleNetProceduralParty(void)
     }
 
     if (fixedLevel == 0)
-        ScaleTrainerParty(party, GetTrainerLevelReference());
+        ScaleTrainerParty(party, GetTrainerLevelReference(), FALSE);
     else
         for (u32 i = 0; i < PARTY_SIZE; i++)
             SetTrainerMonLevel(&party[i], fixedLevel);
