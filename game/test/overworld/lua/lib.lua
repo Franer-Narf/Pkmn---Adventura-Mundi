@@ -615,11 +615,12 @@ function M.new(S, name, opts)
     local halfHours = days and days - 1 or r16(pt) * 2 + r8(pt + 2) // 30
     w16(pt, halfHours // 2); w8(pt + 2, halfHours % 2 * 30 + cycle // 60); w8(pt + 3, cycle % 60); w8(pt + 4, 0)
   end
-  -- Set a saved flag by id: the global bank or Johto's (0x6000 and up).
-  function self.setFlag(id)
+  -- Set a saved flag by id, or clear it with `on` false: the global bank or Johto's (0x6000 and up).
+  function self.setFlag(id, on)
     local addr = id >= 0x6000 and sb3() + S.SaveBlock3.johtoFlags + (id - 0x6000) // 8
       or sb1() + S.SaveBlock1.flags + id // 8
-    w8(addr, r8(addr) | 1 << id % 8)
+    local bit = 1 << id % 8
+    w8(addr, on == false and r8(addr) & ~bit or r8(addr) | bit)
   end
 
   -- The badges of the three regions: every field move is unlocked everywhere.

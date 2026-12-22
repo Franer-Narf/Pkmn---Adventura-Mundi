@@ -67,9 +67,8 @@ WILD_BATTLE_TEST("Capture: Low level catch bonus apply correcly with all gen con
     }
 }
 
-static void SetCaptureTestBadges(u32 count)
+static void SetCaptureTestBadges(enum Region region, u32 count)
 {
-    enum Region region = GetCurrentRegion();
     for (u32 i = 0; i < NUM_BADGES; i++)
     {
         u16 flag = GetBadgeFlag(region, i);
@@ -97,7 +96,7 @@ WILD_BATTLE_TEST("Capture: Missing badge malus apply correcly in gen 8")
     PARAMETRIZE(expectedOdds = 50, playerLevel = 21, numBadges = 8);
 
     GIVEN {
-        SetCaptureTestBadges(numBadges);
+        SetCaptureTestBadges(REGION_HOENN, numBadges);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_8);
         PLAYER(SPECIES_WOBBUFFET) {Level(playerLevel);}
         OPPONENT(SPECIES_CLEFFA);
@@ -128,7 +127,7 @@ WILD_BATTLE_TEST("Capture: Missing badge malus apply correcly in gen 9")
     PARAMETRIZE(expectedOdds = 128, level = 40, numBadges = 0);
 
     GIVEN {
-        SetCaptureTestBadges(numBadges);
+        SetCaptureTestBadges(REGION_HOENN, numBadges);
         WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_9);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_CLEFFA)  {Level(level);};
@@ -137,6 +136,32 @@ WILD_BATTLE_TEST("Capture: Missing badge malus apply correcly in gen 9")
     } SCENE {
         CATCHING_CHANCE(&recordedOdds);
     } THEN {
+        EXPECT_EQ(expectedOdds, recordedOdds);
+    }
+}
+
+WILD_BATTLE_TEST("Capture: Only Hoenn's badges lift the missing badge malus")
+{
+    u32 recordedOdds;
+    u32 expectedOdds = 0;
+    enum Region region = REGION_NONE;
+
+    PARAMETRIZE(region = REGION_HOENN, expectedOdds = 250);
+    PARAMETRIZE(region = REGION_JOHTO, expectedOdds = 40);
+    PARAMETRIZE(region = REGION_KANTO, expectedOdds = 40);
+
+    GIVEN {
+        SetCaptureTestBadges(REGION_HOENN, 0);
+        SetCaptureTestBadges(region, NUM_BADGES);
+        WITH_CONFIG(B_MISSING_BADGE_CATCH_MALUS, GEN_9);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_CLEFFA) { Level(100); };
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_QUICK_BALL); }
+    } SCENE {
+        CATCHING_CHANCE(&recordedOdds);
+    } THEN {
+        SetCaptureTestBadges(region, 0);
         EXPECT_EQ(expectedOdds, recordedOdds);
     }
 }
