@@ -74,10 +74,19 @@ local function readNotice(name, pages)
     F.r8(S.sLockFieldControls) == 0 and F.ow() and before == voyage())
 end
 
+-- Page 1 and the lone Elm page are whole texts; the others are assembled from pieces.
+local L = F.lang
+local TICKET = L("S.S. Ticket", "Ticket del Barco")
+local MAIDEN = L("Maiden voyage: Vermilion City.\n", "Viaje inaugural: Ciudad Carm?n.\n") .. TICKET
+local NEEDED, CLOSED = L(" needed.", " necesario."), L(" held. Route closed.", " en vigor. Ruta cerrada.")
+local READY = L(": ready to sail.", ": listo para zarpar.")
+
 local function regular(southern, birth, faraway, frontier)
-  return {"Olivine departures\nVermilion City: ready to sail.", "Southern Island\nEon Ticket" .. southern,
-    "Birth Island\nAurora Ticket" .. birth, "Faraway Island\nOld Sea Map" .. faraway,
-    "Battle Frontier\nS.S. Ticket" .. frontier}
+  return {"Olivine departures\nVermilion City: ready to sail.",
+    L("Southern Island\nEon Ticket", "Isla del Sur\nTicket E?n") .. southern,
+    L("Birth Island\nAurora Ticket", "Isla Origen\nOri?ticket") .. birth,
+    L("Faraway Island\nOld Sea Map", "Isla Suprema\nMapa Viejo") .. faraway,
+    L("Battle Frontier\n", "Frente de Batalla\n") .. TICKET .. frontier}
 end
 
 F.run(function()
@@ -92,23 +101,22 @@ F.run(function()
   readNotice("AwaitingElm", {"First sailing: Vermilion City.\nAwaiting clearance from Prof. Elm."})
   F.w16(regionVar(LAB_STATE), 11)
   setTicket(tickets[1], false)
-  readNotice("MaidenNoTicket", {"Maiden voyage: Vermilion City.\nS.S. Ticket needed."})
+  readNotice("MaidenNoTicket", {MAIDEN .. NEEDED})
   setTicket(tickets[1], true)
-  readNotice("MaidenReady", {"Maiden voyage: Vermilion City.\nS.S. Ticket: ready to sail."})
+  readNotice("MaidenReady", {MAIDEN .. READY})
 
   F.w16(regionVar(SHIP_STATE), 7)
-  local needed, closed, ready = " needed.", " held. Route closed.", ": ready to sail."
   for _, id in ipairs(routes) do flag(id, true) end
   for _, id in ipairs(tickets) do setTicket(id, false) end
-  readNotice("NoTickets", regular(needed, needed, needed, needed))
+  readNotice("NoTickets", regular(NEEDED, NEEDED, NEEDED, NEEDED))
   for _, id in ipairs(tickets) do setTicket(id, true) end
   for _, id in ipairs(routes) do flag(id, false) end
-  readNotice("ClosedRoutes", regular(closed, closed, closed, ready))
+  readNotice("ClosedRoutes", regular(CLOSED, CLOSED, CLOSED, READY))
   flag(routes[1], true)
   flag(routes[3], true)
-  readNotice("MixedRoutes", regular(ready, closed, ready, ready))
+  readNotice("MixedRoutes", regular(READY, CLOSED, READY, READY))
   flag(routes[2], true)
-  readNotice("AllOpen", regular(ready, ready, ready, ready))
+  readNotice("AllOpen", regular(READY, READY, READY, READY))
   F.check("can walk off after reading", F.leg(8,14))
   F.finish()
 end)

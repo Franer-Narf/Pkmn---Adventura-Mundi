@@ -1562,6 +1562,15 @@ return function(F, S)
   end
   N.connGoal = connGoal
 
+  -- Tiles where a script turns the player back until they carry an item: N.sealed[map] = { item, tiles }.
+  -- The layout shows them open, so without this the planner keeps choosing a way that cannot be walked.
+  local function addSealed(occ, g, m)
+    local sealed = N.sealed and N.sealed[N.mapName(g, m)]
+    if sealed and N.itemCount(sealed.item) == 0 then
+      for _, t in ipairs(sealed.tiles) do occ[t[1] .. ',' .. t[2]] = true end
+    end
+  end
+
   -- Every tile reachable from (sx,sy) on a map, with its step count. Static (layout plus
   -- remembered changes and object templates) for other maps; live for where we stand.
   local flood, floodLive
@@ -1612,6 +1621,7 @@ return function(F, S)
         occ[at.x .. ',' .. at.y] = (o.script == P.EventScript_Whirlpool) and o or true
       end
     end
+    addSealed(occ, info.g, info.m)
     local saved = N.canSurf
     N.canSurf = surf
     local r = floodGrid(grid, sx, sy, e, startSurf and surf, occ)
@@ -1636,6 +1646,7 @@ return function(F, S)
         if BOULDER[t.gfx] and not seen[t.localId] and (t.flag == 0 or not N.flag(t.flag)) then occ[t.x .. ',' .. t.y] = true end
       end
     end
+    addSealed(occ, F.grp(), F.mapn())
     return floodGrid(liveGrid(), x, y, N.elevation(), N.surfing(), occ)
   end
   N.floodLive = function() return floodLive() end

@@ -17,6 +17,8 @@ return function(F, N, S, here)
   local CFG = assert(REGIONS[CAMPAIGN], 'no natural config for ' .. CAMPAIGN)
   local GYM = {}
   for _, g in ipairs(CFG.gyms) do GYM[g.beat] = g end
+  N.sealed = {}
+  for map, s in pairs(CFG.sealed or {}) do N.sealed[map] = { item = C[s.item], tiles = s.tiles } end
 
   local Nat = {}
   local stats = { gyms = {}, grindSteps = 0, catchSteps = 0, centerTrips = 0, potions = 0, whiteouts = 0,

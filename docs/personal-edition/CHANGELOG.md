@@ -1,3 +1,7 @@
+## Textos fijos sin masculino por defecto
+
+Con una protagonista, la ficha pone «CAMPEONA». Las pantallas de continuar y guardar y el diploma ponen «Nombre» en lugar de «Jugador», y el menú pone «Ficha» en lugar de «Entrenador». 15 diálogos dejan de tratar en masculino a quien juega.
+
 ## Clase de las entrenadoras en español
 
 En combate, Aura, Ari, Hoja y Lira salen como «ENTRENADORA» en lugar de «ENTRENADOR». [Informe](AYUDANTES.md#datos-técnicos)

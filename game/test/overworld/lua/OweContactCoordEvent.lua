@@ -23,6 +23,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "OweContactCoordEvent")
+if emu.framelimit then emu.framelimit(700000) end -- the longer Spanish dialogue needs more than the default
 
 local OE = S.ObjectEvent
 local OWE_FIRST, OWE_LAST = 249, 252

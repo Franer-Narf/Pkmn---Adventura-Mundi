@@ -184,7 +184,7 @@ local function driveSave(onOpen)
   F.w16(S.gSaveAttemptStatus, SENTINEL)
   if not openStart() then return "nomenu" end
   if onOpen then onOpen() end
-  if not F.selectStartIcon(USM_ICO_SAVE) then return "noicon" end
+  if not F.selectStartIcon(USM_ICO_SAVE) then F.shot("save_noicon"); return "noicon" end
   for i = 1, 3000 do
     if F.r16(S.gSaveAttemptStatus) ~= SENTINEL then
       F.idle(30)
@@ -353,9 +353,9 @@ F.run(function()
   -- Route 113: the Glass Workshop door is warp 0 at (33,5); ash grass starts at x 36 on row 6.
   case("ash grass", function()
     if not warp(0, 28, 0, "ash") then F.check("ash: warp to Route 113", false); return end
-    F.w16(F.sb1() + S.SaveBlock1.vars + 0x21 * 2, 250)   -- VAR_REPEL_STEP_COUNT: no wild battle in the ash
+    F.w8(S.sWildEncountersDisabled, 1)   -- no wild battle in the ash: a scaled one outlevels a Repel
     awaitControl(600)
-    F.w8(S.sOWESpawnCountdown, 200)   -- nor a visible wild Pokemon walking into the player
+    F.holdWildSpawns()   -- nor a visible wild Pokemon walking into the player
     local function row()
       local t = {}
       for x = 35, 40 do t[#t + 1] = string.format("%03X", tileAt(x, 6)) end
@@ -369,11 +369,13 @@ F.run(function()
     F.check("ash: volcanic ash is falling", weather() == WEATHER_VOLCANIC_ASH, "weather=" .. weather())
     F.check("ash: the walked grass lost its ash", walked ~= fresh)
     if not saveContinue("ash", "power", row) then return end
+    F.w8(S.sWildEncountersDisabled, 1)   -- the power cycle cleared it
     local t0 = tileAt(39, 6)
     F.check("ash: walks on", F.step("Right"), at())
     F.idle(60)
     F.check("ash: the next step still clears the ash", tileAt(39, 6) ~= t0,
       string.format("%03X -> %03X", t0, tileAt(39, 6)))
+    F.w8(S.sWildEncountersDisabled, 0)
   end)
 
   -- Route 111: the Mirage Tower entrance is warp 3 at (19,58), inside the desert; the trigger at

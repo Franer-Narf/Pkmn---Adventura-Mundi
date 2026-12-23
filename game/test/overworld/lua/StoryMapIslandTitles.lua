@@ -60,7 +60,7 @@ F.run(function()
     F.check(c[1] .. ": Story map opens", openPinnedOptional(c[1]))
     local t = title(c[5])
     F.check(c[1] .. ": the title names the Orange Islands " .. c[4],
-      not F.ow() and t:find("Orange") ~= nil and t:find(c[4], 1, true) ~= nil and t:find("Sevii") == nil, "title=" .. t)
+      not F.ow() and t:find(F.lang("Orange", "Naranja")) ~= nil and t:find(c[4], 1, true) ~= nil and t:find("Sevii") == nil, "title=" .. t)
     F.check(c[1] .. ": back to the field", close())
   end
   F.finish()

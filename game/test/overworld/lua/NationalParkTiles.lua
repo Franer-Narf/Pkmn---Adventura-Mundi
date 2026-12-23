@@ -302,8 +302,18 @@ local function main()
   -- The control. 35 steps over tiles that are non-encounter behaviours under BOTH reads: without it,
   -- "a battle happened after walking about the park" would prove nothing about the fix.
   local corridorOk, corridorWhere = true, ""
+  -- The park's own Pokemon wander across the corridor: wait for one to move on. A wall would not.
+  local function corridorLeg(wp)
+    for _ = 1, 8 do
+      if F.leg(wp[1], wp[2]) then return true end
+      if not F.ow() then return true end -- the bump is reported below
+      F.idle(45)
+    end
+    return false
+  end
+  F.holdWildSpawns()
   for i, wp in ipairs(CORRIDOR) do
-    if not F.leg(wp[1], wp[2]) then
+    if not corridorLeg(wp) then
       corridorOk = false; corridorWhere = string.format("blocked at wp%d %s", i, here()); break
     end
     if not F.ow() then
@@ -319,6 +329,7 @@ local function main()
           corridorOk and (CORRIDOR_STEPS .. " non-encounter steps, ended at " .. here())
                       or corridorWhere)
   F.shot("staging_tile")
+  F.holdWildSpawns(false)
 
   -- Walk the band. Every step lands on a tile that only has encounters because of the fix, so the
   -- tile the player is standing on when the battle starts is the attribution. Generated OWEs are

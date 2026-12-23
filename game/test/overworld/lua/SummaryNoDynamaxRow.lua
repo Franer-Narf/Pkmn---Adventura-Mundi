@@ -19,7 +19,7 @@ local S = require("symbols")
 local F = require("lib").new(S, "SummaryNoDynamaxRow")
 
 local MON = S.Pokemon.size
-local ABILITY_LABEL = "07B 07C 07D 07E"
+local ABILITY_LABEL = F.lang("07B 07C 07D 07E", "0C7 0C8 0CD 0CF")
 local ABILITY_WINDOW_BASE_BLOCK = 277
 local ABILITY_WINDOW_TOP = 11
 local PC_MENU_ROWS = 5

@@ -635,7 +635,10 @@ local function launchLeader(style)
   F.w16(F.sb2() + S.SaveBlock2.ratesU16, F.r16(F.sb2() + S.SaveBlock2.ratesU16) | 0x310)
   if not F.route({ { 6, 4 }, { 6, 10 }, { 9, 10 } }, "terminal") then return false end
   F.face("Up"); F.press("A", 2); F.idle(12)
-  if not F.pick(1, "leader", 10) or not F.pick(0, "hoenn", 12) or not F.pick(0, "roxanne", 12) then return false end
+  if not F.pick(1, "leader", 24) or not F.pick(0, "hoenn", 12) or not F.pick(0, "roxanne", 12) then
+    F.shot("terminal_no_menu")
+    return false
+  end
   for _ = 1, 400 do
     if actionReady() then return true end
     F.press("A", 2); F.idle(10)

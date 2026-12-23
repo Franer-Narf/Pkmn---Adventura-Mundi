@@ -70,6 +70,10 @@ function M.new(S, name, opts)
   local self = {}
   self.S = S
   self.name = name
+  -- What the ROM under test shows: the Spanish build runs with PW_TEXT_MAP, which only translates the
+  -- message and battle buffers. Text read anywhere else is compared in the ROM's own language.
+  self.spanish = (os.getenv and os.getenv("PW_TEXT_MAP") or "") ~= ""
+  function self.lang(english, spanish) return self.spanish and spanish or english end
   -- PW_OUT is exported by test/overworld/mgba-run.sh and was read by nothing, so redirecting a run to an
   -- isolated directory silently still wrote into the shared repo _pwtest/ -- overwriting the very
   -- artifacts the redirect was meant to keep apart. Honour it, normalising the trailing separator.
@@ -345,6 +349,21 @@ function M.new(S, name, opts)
   self.step = step
   local function face(dir) for _ = 1, 4 do joypad.set({ [dir] = true }); emu.frameadvance() end; idle(14) end
   self.face = face
+
+  -- Visible wild Pokemon spawn at random and can stand in a one-tile passage or walk into the player.
+  -- A suite that is not about them holds the spawn countdown up while it walks. Pokemon that the map
+  -- places itself are not affected.
+  local spawnsHeld, spawnHook = false, false
+  function self.holdWildSpawns(on)
+    spawnsHeld = on ~= false
+    if spawnHook then return end
+    spawnHook = true
+    local advance = emu.frameadvance
+    emu.frameadvance = function()
+      if spawnsHeld then memory.write_u8(S.sOWESpawnCountdown, 200) end
+      advance()
+    end
+  end
 
   -- greedy axis-first walk to a tile (verify the target is walkable first — it is NOT a pathfinder)
   local function leg(tx, ty)

@@ -63,17 +63,6 @@ local function runScript(bytes)
 end
 local function giveEgg(species) local b = { 0x7A }; le16(b, species); b[#b + 1] = 0x02; runScript(b) end
 
--- Visible wild Pokemon that spawn in Ilex Forest's one-tile passages block the walk and are not
--- under test, so the walks hold the spawn countdown up (the existing harness symbol for it).
-local suppressOWE = false
-do
-  local frameadvance = emu.frameadvance
-  emu.frameadvance = function()
-    if suppressOWE then F.w8(S.sOWESpawnCountdown, 200) end
-    frameadvance()
-  end
-end
-
 local function hasControl()
   return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) ~= CONTEXT_RUNNING
 end
@@ -133,6 +122,7 @@ end
 
 F.run(function()
   if not F.boot(HUB[1]) then F.check("boot", false); F.finish(); return end
+  F.holdWildSpawns() -- the walks go through one-tile passages
   giveEgg(SPECIES_TOGEPI)
   F.check("setup: the party is one Egg", count() == 1, "n=" .. count())
   F.check("setup: FLAG_HIDE_CELEBI found in johto_flags.h", FLAG_HIDE_CELEBI ~= nil)
@@ -157,7 +147,6 @@ F.run(function()
 
   -- Ilex Forest's shrine with the GS Ball (Azalea state 9).
   varSet(VAR_AZALEA_TOWN_STATE, 9)
-  suppressOWE = true
   F.check("warped into Ilex Forest", F.warpTo(0, 8, 0, 0, 0, 3, 0, 0, 1, ILEX_FOREST[1], ILEX_FOREST[2], "ilex"), where())
   local hideBefore = flagGet(FLAG_HIDE_CELEBI)
   ok = walk(ILEX_TO_SHRINE, "to_shrine")

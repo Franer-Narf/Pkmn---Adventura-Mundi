@@ -1510,7 +1510,7 @@ data/maps/Route14_Frlg/scripts.inc::Route14_Text_LukasDefeat	Arrg!\nLost! Get lo
 data/maps/Route14_Frlg/scripts.inc::Route14_Text_LukasPostBattle	What, what, what?\nWhat do you want still?$	¿Qué, qué, qué?\n¿Qué más quieres?$
 data/maps/Route14_Frlg/scripts.inc::Route14_Text_IsaacIntro	I need to burn some time.\nShut up and battle.$	Tengo que matar el rato.\nCalla y combate.$
 data/maps/Route14_Frlg/scripts.inc::Route14_Text_IsaacDefeat	What?\nYou!?$	¿Qué?\n¡¿Tú?!$
-data/maps/Route14_Frlg/scripts.inc::Route14_Text_IsaacPostBattle	Raising POKéMON is a drag, man.$	Criar Pokémon es un rollo, tío.$
+data/maps/Route14_Frlg/scripts.inc::Route14_Text_IsaacPostBattle	Raising POKéMON is a drag, man.$	Criar Pokémon es un rollo, colega.$
 data/maps/Route14_Frlg/scripts.inc::Route14_Text_GeraldIntro	We ride out here because of the\nwide-open spaces.$	Venimos aquí a rodar porque hay\nmucho espacio.$
 data/maps/Route14_Frlg/scripts.inc::Route14_Text_GeraldDefeat	Wipeout!$	¡Menudo batacazo!$
 data/maps/Route14_Frlg/scripts.inc::Route14_Text_GeraldPostBattle	It's cool you made your POKéMON so\nstrong.\pMight is right!\nAnd you know it!$	Mola que hayas hecho tan fuertes a\ntus Pokémon.\p¡La fuerza es lo que cuenta!\n¡Y lo sabes!$
@@ -1627,7 +1627,7 @@ data/maps/Route17_Frlg/scripts.inc::Route17_Text_IsaiahPostBattle	I could belly-
 data/maps/Route17_Frlg/scripts.inc::Route17_Text_VirgilIntro	You heading to FUCHSIA?$	¿Vas hacia FUCSIA?$
 data/maps/Route17_Frlg/scripts.inc::Route17_Text_VirgilDefeat	Crash and burn!$	¡Me has dejado atrás del todo!$
 data/maps/Route17_Frlg/scripts.inc::Route17_Text_VirgilPostBattle	I love racing downhill!$	¡Me encanta correr cuesta abajo!$
-data/maps/Route17_Frlg/scripts.inc::Route17_Text_BillyIntro	We're BIKERS!\nWe rule the roads, man!$	¡Somos MOTORISTAS!\n¡La carretera es nuestra, tío!$
+data/maps/Route17_Frlg/scripts.inc::Route17_Text_BillyIntro	We're BIKERS!\nWe rule the roads, man!$	¡Somos MOTORISTAS!\n¡La carretera es nuestra, colega!$
 data/maps/Route17_Frlg/scripts.inc::Route17_Text_BillyDefeat	Smoked!$	¡Hecho polvo!$
 data/maps/Route17_Frlg/scripts.inc::Route17_Text_BillyPostBattle	Are you looking for adventure?$	¿Buscas aventura?$
 data/maps/Route17_Frlg/scripts.inc::Route17_Text_NikolasIntro	Let VOLTORB electrify you!$	¡Deja que VOLTORB te electrice!$
@@ -2012,9 +2012,9 @@ data/maps/Route8_Frlg/scripts.inc::Route8_Text_AnneIntro	ANNE: We'll shock you w
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_AnneDefeat	ANNE: Our twin power…$	ANNE: Nuestro poder de gemelas…$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_AnnePostBattle	ANNE: I'm raising POKéMON with\nELI.$	ANNE: Crío Pokémon con ELI.$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_AnneNotEnoughMons	ANNE: Hi, hi! Let's battle!\nBut bring two POKéMON.$	ANNE: ¡Hola, hola! ¡A combatir!\nPero trae dos Pokémon.$
-data/maps/Route8_Frlg/scripts.inc::Route8_Text_RicardoIntro	My bike's acting up, man.$	Mi moto va mal, tío.$
-data/maps/Route8_Frlg/scripts.inc::Route8_Text_RicardoDefeat	Aww, man.\nI'm not into this.$	Jo, tío.\nEsto no me va.$
-data/maps/Route8_Frlg/scripts.inc::Route8_Text_RicardoPostBattle	I got grass caught up in my\nspokes, man.$	Se me ha metido hierba en los\nradios, tío.$
+data/maps/Route8_Frlg/scripts.inc::Route8_Text_RicardoIntro	My bike's acting up, man.$	Mi moto va mal, colega.$
+data/maps/Route8_Frlg/scripts.inc::Route8_Text_RicardoDefeat	Aww, man.\nI'm not into this.$	Jo, colega.\nEsto no me va.$
+data/maps/Route8_Frlg/scripts.inc::Route8_Text_RicardoPostBattle	I got grass caught up in my\nspokes, man.$	Se me ha metido hierba en los\nradios, colega.$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_JarenIntro	Clear the way, or I'll run you\ndown!$	¡Quita de en medio o te atropello!$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_JarenDefeat	You for real, kid?$	¿Vas en serio?$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_JarenPostBattle	Don't think you're all special and\nall just because of this.$	No te creas nadie especial solo\npor esto.$
@@ -2576,7 +2576,7 @@ data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_Grunt2Defeat	Fine!\nI los
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_Grunt2PostBattle	Go on home before my BOSS gets\nticked off!$	¡Vete a casa antes de que el JEFE\nse mosquee!$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RivalWhatKeptYou	{RIVAL}: What kept you, {PLAYER}?$	{RIVAL}: ¿Por qué has tardado\ntanto, {PLAYER}?$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RivalIntro	{RIVAL}: Hahaha! I thought you'd\nturn up if I waited here!\pI guess TEAM ROCKET slowed you\ndown! Not that I care!\pI saw you in SAFFRON, so I decided\nto see if you got better!$	{RIVAL}: ¡Ja, ja, ja! ¡Sabía que vendrías\nsi esperaba aquí!\p¡Supongo que el TEAM ROCKET te ha\nentretenido! ¡Aunque me da igual!\p¡Te vi en AZAFRÁN y decidí comprobar si\nhabías mejorado!$
-data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RivalDefeat	Oh, man!\nSo, you are ready for BOSS\lROCKET!$	¡Jo, tío! ¡Pues sí que puedes con el\nJEFE del TEAM ROCKET!$
+data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RivalDefeat	Oh, man!\nSo, you are ready for BOSS\lROCKET!$	¡Jo! ¡Pues sí que puedes con el\nJEFE del TEAM ROCKET!$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RivalPostBattle	Well, {PLAYER}!\nI'm moving on up and ahead!\pBy checking my POKéDEX, I'm\nstarting to see what's strong and\lhow they evolve!\pAm I a genius or what?\pI'm going to the POKéMON LEAGUE to\nboot out the ELITE FOUR.\pI'll become the world's most\npowerful TRAINER!\p{PLAYER}, well, good luck to you!\nDon't sweat it!\lSmell ya!$	¡Bueno, {PLAYER}!\n¡Yo sigo subiendo!\p¡Con la POKéDEX empiezo a ver\nqué Pokémon son fuertes y\lcómo evolucionan!\p¿Soy un genio o no?\pVoy a la LIGA POKéMON a echar al\nALTO MANDO.\p¡Seré el ENTRENADOR más poderoso\ndel mundo!\p¡{PLAYER}, que te vaya bien!\n¡No te agobies!\l¡Ahí te quedas!$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_FloorSign	SILPH CO. HEAD OFFICE\n7F$	OFICINA CENTRAL de SILPH S.A.\nP7$
 data/maps/SilphCo_8F_Frlg/scripts.inc::SilphCo_8F_Text_WonderIfSilphIsFinished	I wonder if SILPH is finished…$	¿Estará acabada SILPH…?$
@@ -2619,7 +2619,7 @@ data/maps/SixIsland_GreenPath_Frlg/scripts.inc::SixIsland_GreenPath_Text_RightRo
 data/maps/SixIsland_House_Frlg/scripts.inc::SixIsland_House_Text_GoodPlaceForNatureAndHistory	There's nothing that young people'd\nfind exciting here on this island.\pBut, this is a good place in terms\nof nature and history.\pRelax and enjoy your stay.$	En esta isla no hay nada que entusiasme\na los jóvenes.\pPero es un buen lugar por su naturaleza\ny su historia.\pRelájate y disfruta de la visita.$
 data/maps/SixIsland_Mart_Frlg/scripts.inc::SixIsland_Mart_Text_AgathaOldestEverEliteFourMember	Play with POKéMON lots and live\na long life!\pTake AGATHA, for example.\pShe set a record for being the\noldest-ever ELITE FOUR member.\pShe spurs me to do bigger things.$	¡Juega mucho con los Pokémon y vivirás\nmuchos años!\pMira a AGATHA, por ejemplo.\pTiene el récord de ser la persona de más\nedad del ALTO MANDO.\pMe anima a hacer cosas más grandes.$
 data/maps/SixIsland_Mart_Frlg/scripts.inc::SixIsland_Mart_Text_ShouldBuyMailAndWriteLetter	I should buy some MAIL and write\nhim a letter…$	Debería comprar una CARTA y escribirle…$
-data/maps/SixIsland_OutcastIsland_Frlg/scripts.inc::SixIsland_OutcastIsland_Text_RocketIntro	There're no rare POKéMON around\nthese parts! Not a one!\pThat burns me up, man.\nI'll take it out on you!$	¡Por aquí no hay Pokémon raros! ¡Ni uno!\pMe pone de los nervios, tío.\n¡Lo pagaré contigo!$
+data/maps/SixIsland_OutcastIsland_Frlg/scripts.inc::SixIsland_OutcastIsland_Text_RocketIntro	There're no rare POKéMON around\nthese parts! Not a one!\pThat burns me up, man.\nI'll take it out on you!$	¡Por aquí no hay Pokémon raros! ¡Ni uno!\pMe pone de los nervios.\n¡Lo pagaré contigo!$
 data/maps/SixIsland_OutcastIsland_Frlg/scripts.inc::SixIsland_OutcastIsland_Text_RocketDefeat	…Huh?$	…¿Eh?$
 data/maps/SixIsland_OutcastIsland_Frlg/scripts.inc::SixIsland_OutcastIsland_Text_RocketPostBattle	So listen, you haven't seen any\nrare POKéMON, have you?$	Oye, no habrás visto algún Pokémon\nraro, ¿verdad?$
 data/maps/SixIsland_OutcastIsland_Frlg/scripts.inc::SixIsland_OutcastIsland_Text_TylorIntro	I'm having no luck at all.\nA battle'd be a change of pace!$	Hoy no pesco nada. ¡Un combate me\nvendría bien para variar!$
@@ -2791,10 +2791,10 @@ data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_WannaMakeSomethingOfYou
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_ThatsSmart	That's smart.\nKeep your nose out of this.$	Bien pensado.\nNo metas las narices en esto.$
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker1Intro	Heh, I like your guts.\nYou'll be losing money to me, but…$	Je, me gustan tus agallas.\nVas a perder dinero, pero…$
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker1Defeat	Wha…\nWhat is this kid?!$	¿Pero qué…?\n¡¿De dónde sale tanto nivel?!$
-data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker1PostBattle	Aww, man…\nDon't you dare laugh!$	Jo, tío…\n¡Ni se te ocurra reírte!$
+data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker1PostBattle	Aww, man…\nDon't you dare laugh!$	Jo…\n¡Ni se te ocurra reírte!$
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker2Intro	Aren't you from KANTO?\nYou should be on our side!$	¿No eres de KANTO?\n¡Deberías estar de nuestro lado!$
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker2Defeat	Stop fooling around!$	¡Deja de hacer el tonto!$
-data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker2PostBattle	What's the matter with you,\ngetting all hot like that?\pTotally uncool, man!$	¿Qué te pasa? ¿A qué viene\nponerse así?\p¡Eso no mola nada, tío!$
+data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker2PostBattle	What's the matter with you,\ngetting all hot like that?\pTotally uncool, man!$	¿Qué te pasa? ¿A qué viene\nponerse así?\p¡Eso no mola nada, colega!$
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker3Intro	We invited the boss out here,\nbut you had to mess it up!\pYou embarrassed us, man!$	¡Invitamos aquí al jefe y tuviste\nque fastidiarlo!\p¡Qué vergüenza nos has hecho pasar!$
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_Biker3PostBattle	Boss, I'm telling you, you've gotta\ndo something about this kid!$	¡Jefe, te lo digo en serio, haz algo!$
 data/maps/ThreeIsland_Frlg/scripts.inc::ThreeIsland_Text_PaxtonIntro	I've been watching you, and I'd say\nyou've done enough.\pWhat are you, their friend or\nsomething?\pThen I guess you'll be battling me\nin their place.$	Te he estado observando y creo que ya\nhas hecho bastante.\p¿Qué pasa, estás de su parte?\pPues entonces combatirás conmigo en\nsu lugar.$
@@ -3730,7 +3730,7 @@ data/text/trainers_frlg.inc::Route16_Text_LeaRematchIntro	LEA: Sometimes, the in
 data/text/trainers_frlg.inc::Route17_Text_RaulRematchIntro	I told you, there's no getting rich\nquick in battling kids.$	Ya te lo dije: combatiendo contra críos\nno se hace uno rico.$
 data/text/trainers_frlg.inc::Route17_Text_IsaiahRematchIntro	I'm mighty proud of my bod, kiddo.\nCome on!$	Estoy muy orgulloso de mi cuerpo.\n¡Venga!$
 data/text/trainers_frlg.inc::Route17_Text_VirgilRematchIntro	You out for a stroll?$	¿Has salido a dar una vuelta?$
-data/text/trainers_frlg.inc::Route17_Text_BillyRematchIntro	We're BIKERS!\nWe rule the roads, man!$	¡Somos MOTORISTAS!\n¡La carretera es nuestra, tío!$
+data/text/trainers_frlg.inc::Route17_Text_BillyRematchIntro	We're BIKERS!\nWe rule the roads, man!$	¡Somos MOTORISTAS!\n¡La carretera es nuestra, colega!$
 data/text/trainers_frlg.inc::Route17_Text_NikolasRematchIntro	VOLTORB's going to seriously\nelectrify you today!$	¡Hoy VOLTORB te va a electrizar\nen serio!$
 data/text/trainers_frlg.inc::Route17_Text_ZeekRematchIntro	I leveled up my POKéMON, but it\nabsolutely won't evolve. Why?$	He subido de nivel a mis Pokémon, pero\nno hay manera de que evolucionen.\l¿Por qué?$
 data/text/trainers_frlg.inc::Route17_Text_JamalRematchIntro	Gaah! I really need to exercise\nand seriously trim some flab!$	¡Aaah! ¡Tengo que hacer ejercicio de\nverdad y quitarme estos michelines!$
