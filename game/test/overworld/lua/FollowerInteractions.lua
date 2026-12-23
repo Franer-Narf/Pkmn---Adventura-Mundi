@@ -241,6 +241,8 @@ F.run(function()
     F.finish()
     return
   end
+  -- Clear by day in Hoenn (see GetDynamicWeather): snowflakes would use up the seeded random numbers.
+  F.setLocalTime(8,0,4); F.idle(300)
   local before = count(berriesHeld())
   local progress = F.r8(stepAddress)
   local unchanged = monBytes(5)

@@ -70,8 +70,9 @@ local function setWeather(w)
   settle()
 end
 local function localTime() return F.rs8(S.gLocalTime + S.Time.hours), F.rs8(S.gLocalTime + S.Time.minutes) end
+local CLEAR_DAY = 4 -- its forecast in Hoenn is a clear sky (see GetDynamicWeather)
 local function setClock(targetHour)
-  F.setLocalTime(targetHour, 30)
+  F.setLocalTime(targetHour, 30, CLEAR_DAY)
   F.w8(S.sHoursOverride, 0)
 end
 

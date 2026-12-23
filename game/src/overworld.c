@@ -1981,7 +1981,7 @@ void CB1_Overworld(void)
         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
 }
 
-#define TINT_NIGHT Q_8_8(0.456) | Q_8_8(0.456) << 8 | Q_8_8(0.615) << 16
+#define TINT_NIGHT Q_8_8(0.55) | Q_8_8(0.55) << 8 | Q_8_8(0.72) << 16
 
 const struct BlendSettings gTimeOfDayBlend[] =
 {
@@ -1995,8 +1995,9 @@ const struct BlendSettings gTimeOfDayBlend[] =
 
 void UpdateTimeOfDay(bool32 updateBlend)
 {
-    // One 30-minute play-time cycle: 20 minutes day, then 10 minutes night. The day ends with the
-    // sunset light, but gTimeOfDay stays TIME_DAY, so encounters, weather and events do not change.
+    // One 30-minute play-time cycle: 20 minutes day, then 10 minutes night. The day starts and
+    // ends with the sunset light, but gTimeOfDay stays TIME_DAY, so encounters, weather and events do
+    // not change.
     // Called only by the existing overworld update path, never from battle.
     RtcCalcLocalTime();
     gTimeOfDay = (sHoursOverride ? IsBetweenHours(sHoursOverride, DAY_START_HOUR, NIGHT_START_HOUR) : AdventuraTime_IsDay()) ? TIME_DAY : TIME_NIGHT;
@@ -2007,7 +2008,7 @@ void UpdateTimeOfDay(bool32 updateBlend)
         gTimeBlend.weight = DEFAULT_WEIGHT;
         // Full weight keeps a tileset's own colors; none swaps in the lit windows of its night palettes.
         gTimeBlend.altWeight = (gTimeOfDay == TIME_DAY) ? DEFAULT_WEIGHT : 0;
-        if (Companions_IsSunset() || (!sHoursOverride && AdventuraTime_IsSunset()))
+        if (Companions_IsSunset() || (!sHoursOverride && (AdventuraTime_IsDawn() || AdventuraTime_IsSunset())))
         {
             gTimeBlend.startBlend = gTimeOfDayBlend[TIME_EVENING];
             gTimeBlend.endBlend = gTimeOfDayBlend[TIME_EVENING];

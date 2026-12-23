@@ -10,6 +10,8 @@ local F=require("lib").new(S,"BagKeepsLight")
 local COMFY_ANIMS_SIZE,COMFY_ANIM_SIZE=8*32,32
 local ITEMS={28,29,30,31,32,33,34,35,36}
 local USM_ICO_BAG,TIME_DAY,TIME_NIGHT=2,1,3
+-- Clear by day and by night in Hoenn (see GetDynamicWeather).
+local CLEAR_DAY=4
 local REVERSE={Up="Down",Down="Up",Left="Right",Right="Left"}
 -- Petalburg City, from the Mart door (25,13) to Route 102.
 local TO_ROUTE={"Right","Right","Down","Down","Down","Right","Right","Right","Right","Right"}
@@ -57,7 +59,7 @@ F.run(function()
  F.holdWildSpawns()
  for _,case in ipairs({{12,TIME_DAY,"day",1,1},{23,TIME_NIGHT,"night",2,#ITEMS}}) do
   local tag=case[3]
-  F.setLocalTime(case[1],0)
+  F.setLocalTime(case[1],0,CLEAR_DAY)
   F.check(tag..": Petalburg",F.warpTo(0,0,0,0,0,0,0,0,5,0,0,tag))
   giveItems(case[4],case[5]);F.idle(200)
   F.check(tag..": hour",F.r8(S.gTimeOfDay)==case[2])

@@ -208,7 +208,8 @@ is clean; keep it that way.
 | [`HofKantoFrames.lua`](#hofkantoframeslua) | fresh new game | The Kanto Hall of Fame trainer panel with all 20 Options frame types (three under a mash): the frame tiles and palette 14 in VRAM are that frame's ROM art, the panel uses them with its text on palette 15; then the Viridian PC's Hall of Fame viewer. |
 | [`BagPartyStates.lua`](#bagpartystateslua) | fresh new game | The SwSh Bag's party slot art with a held item, a fainted Pokemon, an Egg, poison, paralysis and sleep at three and six members, through Potion > Use and Give target walks: every slot's BG2 pixels and palettes read back exact. |
 | [`BagKeepsLight.lua`](#bagkeepslightlua) | fresh new game | Opening the bag by day and by night writes nothing past `gComfyAnims` and leaves the map's light as it was, also after crossing to the next map and back. |
-| [`SunsetLight.lua`](#sunsetlightlua) | fresh new game | The sunset light starts at 19:00 and ends at 22:00 in place, and lasts through a connected map, the bag, a house and Save/Continue, while `gTimeOfDay` stays day. |
+| [`SunsetLight.lua`](#sunsetlightlua) | fresh new game | The sunset light starts at 19:00 and ends at 22:00 in place, and lasts through a connected map, the bag, a house and Save/Continue, while `gTimeOfDay` stays day. The dawn uses the same light from 6:00 to 6:48. |
+| [`WeatherHoennKanto.lua`](#weatherhoennkantolua) | fresh new game | Rain, snow and intense sun reach Hoenn and Kanto; areas with their own weather keep it; a busy rainy map still has room for the Start menu. |
 | [`DexNavFogGrass.lua`](#dexnavfoggrasslua) | fresh new game | DexNav's shaking grass under clear weather, horizontal fog and diagonal fog, by day and by night: the drawn 16x16 target cell's mean colour stays within 20 of the same cell with the sprite hidden (#739). |
 
 Every entry below is **`evidence`**: it asserts a real, load-bearing contract, and where a
@@ -1704,8 +1705,15 @@ compares the 32 bytes after the table and background palettes 1-6. **17/23** on 
 **23/23** with the fix.
 ### `SunsetLight.lua`
 
-Sets the play-time clock just before 19:00 and 22:00 and lets the game change the light by itself.
+Sets the play-time clock just before 19:00, 22:00, 6:00 and 6:48 and lets the game change the light by itself.
 The bag check here passes with the sunset already on, so it does not replace `BagKeepsLight.lua`.
+### `WeatherHoennKanto.lua`
+
+Visits Route 101 and Pallet Town on days whose forecast is rain, snow, clear sky and intense sun, waits
+for a clear night in place, and checks that Route 123 and Sootopolis keep their own weather. Then it
+opens the Start menu on the busiest spots of Route 116 and Slateport City, where the rain fills the 64
+sprite slots: every icon must have its sprite. **24/25** when the rain does not give its slots back,
+**25/25** when it does.
 ### `BagRareCandyMoves.lua`
 
 A Rare Candy used from the Bag must offer every move the new level teaches. Bulbasaur learns

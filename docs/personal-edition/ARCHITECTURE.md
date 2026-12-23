@@ -1,3 +1,9 @@
+## Amanecer y clima en Hoenn y Kanto
+
+`AdventuraTime_IsDawn()` funciona como `AdventuraTime_IsSunset()`, con el mismo tono `TIME_EVENING`, y `gTimeOfDay` sigue en `TIME_DAY`. [Informe](ATARDECER.md)
+
+`IsAdventuraDynamicWeatherMap()` incluye los mapas con `WEATHER_SUNNY`. `ReclaimWeatherSprite()` libera una gota o un copo cuando `CreateSprite` no encuentra sitio, después de `ReclaimAmbientRipples()`. No guarda nada. [Informe](CLIMA.md)
+
 ## Atardecer
 
 `AdventuraTime_IsSunset()` (`src/play_time.c`) dice si el día está en su último tramo y `UpdateTimeOfDay()` (`src/overworld.c`) pone entonces el tono `TIME_EVENING`. `gTimeOfDay` sigue en `TIME_DAY`. No guarda nada. [Informe](ATARDECER.md)

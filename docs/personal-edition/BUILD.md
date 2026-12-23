@@ -1,3 +1,7 @@
+## Versión en el menú principal
+
+Los comandos de compilación no cambian. Antes de cada entrega hay que subir `PW_VERSION` en `src/main_menu.c`, que ahora es `v1.1`, para distinguir las copias. [Informe](ATARDECER.md)
+
 ## Subida de nivel, Golpe Cabeza y simulación
 
 Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](SUBIDA_Y_SIMULACION.md)

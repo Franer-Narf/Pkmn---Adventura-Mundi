@@ -1,10 +1,14 @@
+## Clima en Hoenn y Kanto, amanecer y noche más clara
+
+Están en las dos ROM. Falta la prueba en partida. Franer confirma que el atardecer funciona después de borrar la caché de Lemuroid. [Clima](CLIMA.md) [Luz](ATARDECER.md)
+
 ## Subida de nivel, Golpe Cabeza y simulación
 
 Los tres cambios están en las dos ROM. Falta la prueba de Franer en partida y que confirme si lo que veía al abandonar una simulación era el acompañante equivocado. [Informe](SUBIDA_Y_SIMULACION.md)
 
 ## Atardecer y luz después de la mochila
 
-El fallo que encontró Franer jugando está corregido en las dos ROM. El atardecer antes de cada noche es un añadido que Franer aún no ha visto. [Informe](ATARDECER.md)
+El fallo que encontró Franer jugando está corregido en las dos ROM. Franer lo ha confirmado en partida. [Informe](ATARDECER.md)
 
 ## Rival de Hoenn con nombre propio
 
