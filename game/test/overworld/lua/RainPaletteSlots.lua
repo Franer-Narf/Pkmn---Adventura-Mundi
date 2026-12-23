@@ -45,8 +45,9 @@ end
 
 -- Same clock lever DayNightTint.lua uses: F.setLocalTime puts gLocalTime on
 -- the requested minute, then force the TOD tick.
+local CLEAR_DAY = 4 -- its forecast in Hoenn is a clear sky (see GetDynamicWeather)
 local function setClock(targetHour, targetMin)
-  F.setLocalTime(targetHour, targetMin)
+  F.setLocalTime(targetHour, targetMin, CLEAR_DAY)
   F.w8(S.sHoursOverride, 0)
   F.w16(S.gTimeUpdateCounter, 0)
   F.idle(120)

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "ambient_ripples.h"
+#include "field_weather.h"
 #include "sprite.h"
 #include "main.h"
 #include "overworld.h"
@@ -431,6 +432,12 @@ static void SortSprites(u32 *spritePriorities, s32 n)
     InsertionSort(spritePriorities, n);
 }
 
+// Ripples and weather only decorate the map: they make room for the sprites the game needs.
+static bool32 ReclaimCosmeticSprites(void)
+{
+    return ReclaimAmbientRipples() || ReclaimWeatherSprite();
+}
+
 u32 CreateSprite(const struct SpriteTemplate *template, s16 x, s16 y, u32 subpriority)
 {
     u32 spriteId = CreateSpriteUnchecked(template, x, y, subpriority);
@@ -445,7 +452,7 @@ u32 CreateSpriteUnchecked(const struct SpriteTemplate *template, s16 x, s16 y, u
         for (u32 i = 0; i < MAX_SPRITES; i++)
             if (!gSprites[i].inUse)
                 return CreateSpriteAt(i, template, x, y, subpriority);
-        if (attempt != 0 || !ReclaimAmbientRipples())
+        if (attempt != 0 || !ReclaimCosmeticSprites())
             break;
     }
 
@@ -466,7 +473,7 @@ u32 CreateSpriteAtEndUnchecked(const struct SpriteTemplate *template, s16 x, s16
         for (s32 i = MAX_SPRITES - 1; i >= 0; i--)
             if (!gSprites[i].inUse)
                 return CreateSpriteAt(i, template, x, y, subpriority);
-        if (attempt != 0 || !ReclaimAmbientRipples())
+        if (attempt != 0 || !ReclaimCosmeticSprites())
             break;
     }
 

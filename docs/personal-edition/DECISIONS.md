@@ -1,3 +1,9 @@
+## Clima en Hoenn y Kanto, amanecer y noche más clara
+
+Franer no había visto lluvia ni nieve en Hoenn. La decisión V32-10 limitaba el clima variable a los «mapas sin clima fijo», y casi todo Hoenn y Kanto quedaba fuera por su `WEATHER_SUNNY` de serie. Se interpreta como cielo normal, no como clima fijo. Las probabilidades aprobadas no cambian. [Informe](CLIMA.md)
+
+Franer pide que la luz cambie «del día a la noche y viceversa» y «ligeramente clarear» la noche. El amanecer es «reaprovechar el atardecer para darle un minuto de la mañana»: el primer minuto de juego de cada día. El tono de la noche lo eligió Claude. [Informe](ATARDECER.md)
+
 ## Subida de nivel, Golpe Cabeza y simulación
 
 Franer pide que la ventana de subida de nivel «se ajuste al número de Pokémon que han subido» y que salga solo cuando haga falta. Recuerda que Golpe Cabeza «simplemente se podía utilizar fuera de combate» y pide revisarlo: se quita la condición de la Medalla Colmena o del tutor. Sustituye al acceso original que conservaba la fase 5. Torbellino mantiene su medalla. Decisión técnica: la ventana crece hacia arriba desde el mensaje, para no tapar el texto. [Informe](SUBIDA_Y_SIMULACION.md)
@@ -8,7 +14,7 @@ Franer pide tres cambios después de probar la ROM: que el huevo de Eevee eclosi
 
 ## Atardecer antes de cada noche
 
-Franer avisa de que «el atardecer suele desaparecer y volver a ser de día cuando carga una nueva zona». El ciclo aprobado solo tenía día y noche: lo que vio lo encendía por error la mochila. Como su mensaje da por hecho que hay «día, atardecer y noche», se añade un atardecer en los últimos 3 minutos y 45 segundos del día. Solo cambia la luz: los 20 minutos de día y 10 de noche, los encuentros, el clima y los eventos siguen igual. Lo eligió Claude y **falta que Franer lo confirme**. Para quitarlo basta con la condición de `UpdateTimeOfDay()`. [Informe](ATARDECER.md)
+Franer avisa de que «el atardecer suele desaparecer y volver a ser de día cuando carga una nueva zona». El ciclo aprobado solo tenía día y noche: lo que vio lo encendía por error la mochila. Como su mensaje da por hecho que hay «día, atardecer y noche», se añade un atardecer en los últimos 3 minutos y 45 segundos del día. Solo cambia la luz: los 20 minutos de día y 10 de noche, los encuentros, el clima y los eventos siguen igual. Lo eligió Claude y Franer lo confirma después de verlo en partida. Para quitarlo basta con la condición de `UpdateTimeOfDay()`. [Informe](ATARDECER.md)
 
 ## Rival de Hoenn con nombre propio
 

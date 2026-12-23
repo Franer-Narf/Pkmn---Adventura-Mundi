@@ -368,6 +368,9 @@ static void UpdateDroughtBlend(u8 taskId)
 //------------------------------------------------------------------------------
 
 static void LoadRainSpriteSheet(void);
+// Weather that does not fit is skipped: it must not take the place of other weather.
+static bool8 sCreatingWeatherSprite;
+
 static bool8 CreateRainSprite(void);
 static void UpdateRainSprite(struct Sprite *sprite);
 static bool8 UpdateVisibleRainSprites(void);
@@ -684,8 +687,10 @@ static bool8 CreateRainSprite(void)
         return FALSE;
 
     spriteIndex = gWeatherPtr->rainSpriteCount;
+    sCreatingWeatherSprite = TRUE;
     spriteId = CreateSpriteAtEndUnchecked(&sRainSpriteTemplate,
       sRainSpriteCoords[spriteIndex].x, sRainSpriteCoords[spriteIndex].y, 78);
+    sCreatingWeatherSprite = FALSE;
 
     if (spriteId != MAX_SPRITES)
     {
@@ -926,7 +931,11 @@ static const struct SpriteTemplate sSnowflakeSpriteTemplate =
 
 static bool8 CreateSnowflakeSprite(void)
 {
-    u8 spriteId = CreateSpriteAtEndUnchecked(&sSnowflakeSpriteTemplate, 0, 0, 78);
+    u8 spriteId;
+
+    sCreatingWeatherSprite = TRUE;
+    spriteId = CreateSpriteAtEndUnchecked(&sSnowflakeSpriteTemplate, 0, 0, 78);
+    sCreatingWeatherSprite = FALSE;
     if (spriteId == MAX_SPRITES)
         return FALSE;
 
@@ -943,6 +952,41 @@ static bool8 DestroySnowflakeSprite(void)
     {
         DestroySprite(gWeatherPtr->sprites.s1.snowflakeSprites[--gWeatherPtr->snowflakeSpriteCount]);
         return TRUE;
+    }
+
+    return FALSE;
+}
+
+static bool32 IsWeatherSprite(const struct Sprite *sprite, const struct SpriteTemplate *template)
+{
+    return sprite != NULL && sprite->inUse && sprite->template == template;
+}
+
+// A raindrop or a snowflake gives its slot back when something else needs a sprite and the pool is
+// full. The rest of the shower goes on without it. Menus and battles reset the pool while gWeatherPtr
+// keeps its old pointers, so each sprite is checked before it is destroyed.
+bool32 ReclaimWeatherSprite(void)
+{
+    u32 flakes = gWeatherPtr->snowflakeSpriteCount;
+
+    if (sCreatingWeatherSprite)
+        return FALSE;
+
+    if (flakes != 0 && IsWeatherSprite(gWeatherPtr->sprites.s1.snowflakeSprites[flakes - 1], &sSnowflakeSpriteTemplate))
+    {
+        DestroySnowflakeSprite();
+        gWeatherPtr->targetSnowflakeSpriteCount = min(gWeatherPtr->targetSnowflakeSpriteCount, flakes - 1);
+        return TRUE;
+    }
+
+    for (s32 i = gWeatherPtr->rainSpriteCount - 1; i >= 0; i--)
+    {
+        if (IsWeatherSprite(gWeatherPtr->sprites.s1.rainSprites[i], &sRainSpriteTemplate))
+        {
+            DestroySprite(gWeatherPtr->sprites.s1.rainSprites[i]);
+            gWeatherPtr->sprites.s1.rainSprites[i] = NULL;
+            return TRUE;
+        }
     }
 
     return FALSE;
@@ -2631,12 +2675,13 @@ static const u8 sWeatherCycleRoute123[WEATHER_CYCLE_LENGTH] =
     WEATHER_SUNNY,
 };
 
-// These three WEATHER_NONE outdoor areas run their own weather scripts or
-// coordinate weather events. Their story effects must keep precedence.
+// Outdoor maps without a weather of their own follow the cycle: WEATHER_NONE and WEATHER_DYNAMIC, and
+// WEATHER_SUNNY, which is only the default clear sky of the Hoenn and Kanto headers. The areas below
+// run their own weather scripts or coordinate weather events, which must keep precedence.
 static bool8 IsAdventuraDynamicWeatherMap(void)
 {
     if (!MapHasNaturalLight(gMapHeader.mapType)
-     || (gMapHeader.weather != WEATHER_NONE && gMapHeader.weather != WEATHER_DYNAMIC))
+     || (gMapHeader.weather != WEATHER_NONE && gMapHeader.weather != WEATHER_DYNAMIC && gMapHeader.weather != WEATHER_SUNNY))
         return FALSE;
 
     switch (gMapHeader.regionMapSectionId)
@@ -2645,6 +2690,13 @@ static bool8 IsAdventuraDynamicWeatherMap(void)
     case MAPSEC_SKY_PILLAR:
     case MAPSEC_JAGGED_PASS:
     case MAPSEC_JAGGED_PASS2:
+    case MAPSEC_ROUTE_111: // Desert sandstorm
+    case MAPSEC_ROUTE_113: // Volcanic ash
+    case MAPSEC_ROUTE_119: // Rain cycle
+    case MAPSEC_ROUTE_120: // Rain by area
+    case MAPSEC_ROUTE_123: // Rain cycle
+    case MAPSEC_SOOTOPOLIS_CITY: // Legendary weather
+    case MAPSEC_TIN_TOWER: // Ho-Oh
         return FALSE;
     default:
         return TRUE;
@@ -2655,6 +2707,7 @@ static u8 GetDynamicWeather(void)
 {
     u64 day = AdventuraTime_GetDay();
     bool8 daytime = AdventuraTime_IsDay();
+    u8 clear = (gMapHeader.weather == WEATHER_SUNNY) ? WEATHER_SUNNY : WEATHER_NONE;
     const u32 seedParts[] =
     {
         (u32)day,
@@ -2666,13 +2719,13 @@ static u8 GetDynamicWeather(void)
 
     if (daytime)
     {
-        if (roll < 60) return WEATHER_NONE;
+        if (roll < 60) return clear;
         if (roll < 75) return WEATHER_DROUGHT;
         if (roll < 90) return WEATHER_RAIN;
     }
     else
     {
-        if (roll < 70) return WEATHER_NONE;
+        if (roll < 70) return clear;
         if (roll < 90) return WEATHER_RAIN;
     }
     return WEATHER_SNOW;

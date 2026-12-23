@@ -1,3 +1,7 @@
+## Clima en Hoenn y Kanto, amanecer y noche más clara
+
+La lluvia, la nieve y el sol intenso salen también en Hoenn y Kanto, donde estaban bloqueados. [Informe](CLIMA.md) El primer minuto de cada día tiene luz de amanecer y la noche es algo más clara. El menú principal pone la versión, `v1.1`. [Informe](ATARDECER.md)
+
 ## Subida de nivel, Golpe Cabeza y simulación
 
 La ventana que indica quién ha subido de nivel mide lo justo para los que han subido. Golpe Cabeza ya no pide medalla para golpear árboles. Al volver de una simulación, el equipo ya está recuperado antes de aparecer en el Centro Pokémon, y acompaña al jugador el primer Pokémon aunque se hubiera debilitado. [Informe](SUBIDA_Y_SIMULACION.md)

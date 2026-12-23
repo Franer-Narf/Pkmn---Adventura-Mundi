@@ -75,6 +75,12 @@ bool8 AdventuraTime_IsDay(void)
     return AdventuraTime_GetCycleSecond() < ADVENTURA_NIGHT_START_SECOND;
 }
 
+// The first part of the day.
+bool8 AdventuraTime_IsDawn(void)
+{
+    return AdventuraTime_GetCycleSecond() < ADVENTURA_DAWN_END_SECOND;
+}
+
 // The last part of the day.
 bool8 AdventuraTime_IsSunset(void)
 {

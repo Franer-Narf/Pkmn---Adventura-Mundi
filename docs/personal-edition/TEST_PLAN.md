@@ -1,3 +1,7 @@
+## Clima en Hoenn y Kanto y amanecer
+
+`WeatherHoennKanto.lua` es nuevo y obligatorio, y `SunsetLight.lua` comprueba también el amanecer. La lista queda en 420 recorridos obligatorios. [Informe](CLIMA.md)
+
 ## Subida de nivel, Golpe Cabeza y simulación
 
 `BattleNetForfeit.lua` es nuevo y obligatorio. `LevelUpSummary.lua` comprueba el tamaño de la ventana con uno a seis Pokémon y un combate sin subidas. `JohtoHeadbuttTrees.lua` golpea el árbol sin medalla. La lista queda en 419 recorridos obligatorios. [Informe](SUBIDA_Y_SIMULACION.md)

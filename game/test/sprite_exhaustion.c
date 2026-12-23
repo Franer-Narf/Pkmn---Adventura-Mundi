@@ -77,6 +77,44 @@ TEST("Sprite exhaustion audit: rain initializes, changes intensity and tears dow
         EXPECT(gSprites[i].inUse == (i < MAX_SPRITES - available));
 }
 
+TEST("Sprite exhaustion audit: weather gives its sprites to the rest of the game")
+{
+    bool32 snow;
+    u32 weatherSprites = 0;
+    PARAMETRIZE { snow = FALSE; }
+    PARAMETRIZE { snow = TRUE; }
+    OccupySpriteSlots(MAX_SPRITES - 4);
+    memset(gWeatherPtr, 0, sizeof(*gWeatherPtr));
+    if (snow)
+    {
+        Snow_InitAll();
+        weatherSprites = gWeatherPtr->snowflakeSpriteCount;
+    }
+    else
+    {
+        Rain_InitAll();
+        for (u32 i = 0; i < MAX_RAIN_SPRITES; i++)
+            weatherSprites += gWeatherPtr->sprites.s1.rainSprites[i] != NULL;
+    }
+    EXPECT_EQ(weatherSprites, 4);
+
+    // Each new sprite takes the place of one weather sprite, until none is left.
+    for (u32 i = 0; i < 4; i++)
+        EXPECT_LT(CreateSpriteUnchecked(&gDummySpriteTemplate, 0, 0, 0), MAX_SPRITES);
+    EXPECT_EQ(CreateSpriteUnchecked(&gDummySpriteTemplate, 0, 0, 0), MAX_SPRITES);
+    for (u32 i = 0; i < MAX_SPRITES; i++)
+        EXPECT_EQ(gSprites[i].template, &gDummySpriteTemplate);
+
+    if (snow)
+        while (Snow_Finish())
+            ;
+    else
+        while (Rain_Finish())
+            ;
+    EXPECT_EQ(gWeatherPtr->snowflakeSpriteCount, 0);
+    EXPECT_EQ(gWeatherPtr->rainSpriteCount, 0);
+}
+
 TEST("Sprite exhaustion audit: trainer exclamation must not leave encounters waiting")
 {
     OccupySpriteSlots(MAX_SPRITES);
