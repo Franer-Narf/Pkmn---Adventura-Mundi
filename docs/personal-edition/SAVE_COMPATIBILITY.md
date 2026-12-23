@@ -1,3 +1,7 @@
+## Subida de nivel, Golpe Cabeza y simulación
+
+El guardado v16/AMND no cambia. La marca `FLAG_GET_HEADBUTT` se sigue activando igual, pero Golpe Cabeza ya no la consulta. [Informe](SUBIDA_Y_SIMULACION.md)
+
 ## Rival de Hoenn con nombre propio
 
 El guardado v16/AMND no cambia y no se usan variables ni marcas. Una partida anterior con uno de los dos nombres cambia al cargarla. El huevo solo se recibe si el primer combate de la Ruta 103 estaba pendiente. [Informe](AYUDANTES.md#versión-con-nombre-propio)

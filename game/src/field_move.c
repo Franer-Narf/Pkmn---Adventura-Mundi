@@ -53,8 +53,7 @@ bool32 IsFieldMoveUnlockedInRegion(enum Region region, enum FieldMove fieldMove)
         return HasBadge(region, sFieldMoveBadges[region][fieldMove]);
     if (fieldMove == FIELD_MOVE_WHIRLPOOL)
         return region == REGION_JOHTO && FlagGet(FLAG_JOHTO_BADGE_7);
-    if (fieldMove == FIELD_MOVE_HEADBUTT)
-        return region == REGION_JOHTO && (FlagGet(FLAG_JOHTO_BADGE_2) || FlagGet(FLAG_GET_HEADBUTT));
+    // Headbutt needs no badge, as in the original games: only a tree in front of the player.
     return (u32)fieldMove < FIELD_MOVES_COUNT;
 }
 

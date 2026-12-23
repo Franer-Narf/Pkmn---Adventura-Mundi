@@ -205,11 +205,20 @@ local function summaryPixel(x, y)
   return F.r16(0x05000000 + 2 * ((entry >> 12) * 16 + nibble))
 end
 
-local function checkPanel(tag)
-  -- All four edges and the blank space after the first nickname must match the artwork.
-  local samples = {{160,24,-1},{160,25,0x6F7B},{160,26,0x7FFF},
-                   {113,65,0x6F7B},{114,65,0x7FFF},{238,65,0x6F7B},
-                   {160,117,0x6F7B},{160,118,0x56B5},{160,119,-1},{188,44,0x7FFF},{80,128,-1}}
+-- The window is exactly as tall as `rows` lines need and ends at row 14, whatever its height.
+local function checkPanel(tag, rows)
+  local w = S.gWindows + 26 * S.Window.stride -- B_WIN_LEVEL_UP_SUMMARY
+  local top, height = F.r8(w + S.Window.tilemapTop), F.r8(w + S.Window.height)
+  F.check(tag .. ": the box fits " .. rows .. " Pokemon", height == (13 * rows + 7) // 8 and top + height == 14,
+    string.format("top=%d height=%d", top, height))
+  -- All four edges and the blank space after the first nickname must match the artwork, and
+  -- nothing may be drawn above or below the frame.
+  local y0, y1 = top * 8 - 8, top * 8 + height * 8
+  local mid = y0 + 8 + height * 4
+  local samples = {{160,y0,-1},{160,y0+1,0x6F7B},{160,y0+2,0x7FFF},
+                   {113,mid,0x6F7B},{114,mid,0x7FFF},{238,mid,0x6F7B},
+                   {160,y1+5,0x6F7B},{160,y1+6,0x56B5},{160,y1+7,-1},{188,y0+16,0x7FFF},{80,128,-1}}
+  for y = 4, y0 - 4, 8 do samples[#samples+1] = {160,y,-1} end
   local bad = {}
   for _,v in ipairs(samples) do
     local actual = summaryPixel(v[1], v[2])
@@ -231,13 +240,14 @@ local function runFieldScript(bytes)
   F.w8(S.sGlobalScriptContextStatus, 0)
 end
 
--- Compare the exact rendered name and both levels when the level earner moves to a box.
+-- Compare the exact rendered name and both levels when the level earner moves to a box. The first
+-- line starts one pixel down in a box of one or of six rows, the two sizes compared.
 local function firstRowPixels()
   local window = S.gWindows + 26 * S.Window.stride -- B_WIN_LEVEL_UP_SUMMARY
   local tiles = F.r32(window + S.Window.tileData)
   local width = F.r8(window + S.Window.width)
   local row = {}
-  for y = 0, 12 do
+  for y = 1, 13 do
     for tile = 0, width - 1 do
       row[#row + 1] = F.r32(tiles + (y // 8 * width + tile) * 32 + (y % 8) * 4)
     end
@@ -306,7 +316,7 @@ local function catchAndCheck(tag, acceptNickname, fullParty, swapLead)
   if shown then
     F.idle(90)
     F.shot(tag .. "_box")
-    checkPanel(tag)
+    checkPanel(tag, fullParty and PARTY_SIZE or 1)
     if swapLead then
       local leadLevel = F.r8(S.gParties + S.Pokemon.level)
       F.check(tag .. ": level-ten catch replaced the lead and did not inherit its evolution bit",
@@ -325,6 +335,41 @@ local function catchAndCheck(tag, acceptNickname, fullParty, swapLead)
     F.shot(tag .. "_missing")
   end
   return shown
+end
+
+-- A level-18 Psyduck, low enough to obey without badges, beats a level-2 Magikarp: far too little EXP for the next level.
+local function winWithoutLevels()
+  for off = 0, PARTY_SIZE * S.Pokemon.size - 4, 4 do F.w32(S.gParties + off, 0) end
+  F.w8(S.gPartiesCount, 0)
+  local fn = S.ScrCmd_createmon | 1
+  runFieldScript({0x23,fn & 255,(fn >> 8) & 255,(fn >> 16) & 255,fn >> 24,0,6,54,0,18,0,0,0,0,0,0x02})
+  F.idle(45)
+  local exp = function() local a = S.gParties; return F.r32(a + 32 + F.r8(S.sSubstructOffsets + F.r32(a) % 24) * 12 + 4)
+    ~ F.r32(a) ~ F.r32(a + 4) end
+  local before = exp()
+  runFieldScript({0xB6,129,0,2,0,0,0,0,0,0,0,0xB7,0x02})
+  local sawBox, fought = false, false
+  for i = 1, 6000 do
+    if state() == ST_WAIT_PRESS then sawBox = true; break end
+    if F.battlers() > 0 and not F.ow() then fought = true end
+    if fought and F.ow() then break end
+    if i % 16 == 0 then
+      -- The action menu can open on the row the last battle left it on: go back to Fight.
+      local cb = F.r32(S.gBattlerControllerFuncs) & ~1
+      for _, action in ipairs(S.ActionInputFunctions) do
+        if cb == action & ~1 then
+          F.idle(20)
+          for _ = 1, 2 do F.press("Up", 2); F.idle(8); F.press("Left", 2); F.idle(8) end
+        end
+      end
+      F.press("A", 2)
+    end
+    F.idle(1)
+  end
+  F.check("no_level: the battle was won and gave EXP", fought and F.outcome() == B_OUTCOME_WON and exp() ~= before
+    and F.r8(S.gParties + S.Pokemon.level) == 18, "outcome=" .. F.outcome())
+  F.check("no_level: no summary box", not sawBox and F.ow(), "state=" .. state())
+  F.check("no_level: field control returns", returnToField("no_level"))
 end
 
 F.run(function()
@@ -352,7 +397,7 @@ F.run(function()
   local sawBox, baseline = endBattleAndWatch("seeded")
   F.check("the summary box comes up and waits for a press", sawBox, "state=" .. state())
 
-  if sawBox then checkPanel("victory") end
+  if sawBox then checkPanel("victory", PARTY_SIZE) end
 
   -- Still on WAIT_PRESS here, message fully typed, nothing dismissed yet -- the one frame where
   -- the line can be read. Index 15 must be present as well, or a check that read the wrong
@@ -391,6 +436,25 @@ F.run(function()
   local sawBoxAgain = endBattleAndWatch("control")
   F.check("no summary box when nothing levelled up", not sawBoxAgain, "state=" .. state())
   F.check("field control returns without a summary", returnToField("control"))
+
+  -- ---- one box per size -----------------------------------------------------------------------
+  -- Two to five Pokemon that levelled, never the first ones, among others that did not: a slot with
+  -- nothing recorded and a slot recorded at the level it still has.
+  for rows = 2, 5 do
+    local tag = "rows" .. rows
+    F.check(tag .. ": battle started", startDebugBattle(tag))
+    fillPartyForLayoutCheck()
+    clearLevelUps()
+    for i = PARTY_SIZE - rows, PARTY_SIZE - 1 do F.w8(S.gLevelUpStartLevels + i, SEEDED_FROM_LEVEL) end
+    F.w8(S.gLevelUpStartLevels, F.r8(S.gParties + S.Pokemon.level))
+    local shown = endBattleAndWatch(tag)
+    F.check(tag .. ": the box comes up", shown, "state=" .. state())
+    if shown then checkPanel(tag, rows); F.press("A", 3) end
+    F.check(tag .. ": field control returns", returnToField(tag))
+  end
+
+  -- A won battle whose EXP reaches nobody's next level, fought with real input.
+  winWithoutLevels()
 
   if catchAndCheck("new_capture", false) and catchAndCheck("repeat_capture", true) then
     if catchAndCheck("full_party_capture", false, true) then

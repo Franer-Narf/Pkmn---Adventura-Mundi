@@ -1,3 +1,7 @@
+## Subida de nivel, Golpe Cabeza y simulación
+
+La ventana que indica quién ha subido de nivel mide lo justo para los que han subido. Golpe Cabeza ya no pide medalla para golpear árboles. Al volver de una simulación, el equipo ya está recuperado antes de aparecer en el Centro Pokémon, y acompaña al jugador el primer Pokémon aunque se hubiera debilitado. [Informe](SUBIDA_Y_SIMULACION.md)
+
 ## Huevos del principio y Latios de «censurado»
 
 El huevo de Eevee del rival eclosiona a los 1000 pasos. El Latios o Latias inicial sabe Dragoaliento desde el huevo, y las partidas empezadas lo reciben una vez al continuar. «censurado» lleva un Latios en los encuentros posteriores a la Liga. [Informe](AYUDANTES.md#versión-con-nombre-propio)

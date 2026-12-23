@@ -347,7 +347,7 @@ La matriz usa el orden de las medallas de la campaña. Los números son ordinale
 | Torbellino | N/A | 7 Glaciar | N/A | 30 objetos de Ruta 41 y 10 de Guarida Dragón. Requiere Surf junto a la barrera. Lua cruza con A y desde el submenú y conserva el acceso al santuario. |
 | Treparrocas | N/A | N/A | N/A | Libre en terreno compatible. El censo vuelve a dar cero casillas `MB_ROCK_CLIMB`. Se reutiliza la prueba temporal aprobada de 5.4. |
 | Daño Secreto | Libre en una entrada original | N/A | N/A | Los 13 mapas con entradas de bases están en Hoenn. Evidencia de creación en Ruta 118 en 5.4. |
-| Cabezazo | N/A | 2 Colmena o `FLAG_GET_HEADBUTT` | N/A | 40 mapas con árboles de Cabezazo, todos de Johto. Lua comprueba Azalea. |
+| Golpe Cabeza | N/A | Libre desde el [23 de diciembre de 2026](SUBIDA_Y_SIMULACION.md#golpe-cabeza). Antes, 2 Colmena o `FLAG_GET_HEADBUTT` | N/A | 40 mapas con árboles de Cabezazo, todos de Johto. Lua comprueba Azalea. |
 | Despejar | Libre | Libre | Libre | Efecto solo ante niebla compatible. Lua de Lavacalda de 5.4 reutilizado. |
 | Amortiguador | Libre | Libre | Libre | Transferencia original de PS y coste del donante. Revalidado en 5.5. |
 | Batido | Libre | Libre | Libre | Transferencia original de PS y coste del donante. Revalidado en 5.5. |
@@ -371,7 +371,7 @@ Las 24 banderas se contrastaron con `GetBadgeFlag`, los guiones de entrega de ca
 
 - `IsFieldMoveUnlockedInRegion` unifica menú, comandos, obstáculos y salida segura de los centros. La confirmación de Vuelo vuelve a comprobar medalla y equipo compatible. Los atajos viejos de PokéNav y del mapa de campo permanecen inactivos en la configuración publicada y comparten la confirmación final.
 - Los permisos locales del campo usan `GetCurrentRegion()` y la sección del mapa. Los centros comprueban la región de destino y su equipo propuesto. Los casos con contexto previo de Hoenn en Cataratas Tohjo e Islas Sete se verificaron en C. Las Islas Sete usan Kanto, y Tohjo, Johto. Frente Batalla conserva su mapa de Hoenn y su salida original condicionada. El hub es interior. `RegionalTravel_PhysicalRegion` conserva su clasificación de instalaciones compartidas para registrar viajes y no cambia la tabla de medallas.
-- La bandera de Cabezazo tiene dos productores originales. Bugsy la concede con Colmena, con independencia del aprendizaje. El tutor de Ilex también la activa al completar su enseñanza opcional. Se conserva esa ruta heredada y ningún consumidor exige que el Pokémon seleccionado conserve el movimiento. La barrera de Ilex usa Corte. Los remolinos del museo de Ciudad Portual son un diálogo de exposición.
+- La bandera de Cabezazo ya no abre nada desde el [23 de diciembre de 2026](SUBIDA_Y_SIMULACION.md#golpe-cabeza). Tiene dos productores originales. Bugsy la concede con Colmena, con independencia del aprendizaje. El tutor de Ilex también la activa al completar su enseñanza opcional. Se conserva esa ruta heredada y ningún consumidor exige que el Pokémon seleccionado conserve el movimiento. La barrera de Ilex usa Corte. Los remolinos del museo de Ciudad Portual son un diálogo de exposición.
 - La escena de visitante de Pueblo Primavera conserva sus propias banderas. El aterrizaje de Vuelo mantiene la condición de descubrimiento histórica. La prueba parte de una llegada real por el hub y usa el descubrimiento original de Ciudad Cerezo para un aterrizaje permitido. En Kanto, Pueblo Paleta se registra por su guion de entrada.
 
 ## 5.4 — auditoría dirigida RF-20 y V32-P02, 2026-12-06

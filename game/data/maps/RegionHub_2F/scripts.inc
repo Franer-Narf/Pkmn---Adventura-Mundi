@@ -194,7 +194,6 @@ BattleNet_EventScript_StreakLoop:
 	msgbox BattleNet_Text_StreakWinN, MSGBOX_DEFAULT
 	goto_if_ne VAR_TEMP_2, BNET_STREAK_ROUNDS, BattleNet_EventScript_StreakLoop
 BattleNet_EventScript_StreakOver:
-	special HealPlayerParty
 	copyvar VAR_0x8005, VAR_TEMP_2
 	special UpdateBattleNetStreak
 	special AddBattleNetPoints              @ 1 BP per win (0 wins pays nothing)
@@ -250,7 +249,6 @@ BattleNet_EventScript_RoomCommon:
 	special DoBattleNetSimBattle
 	goto_if_eq VAR_RESULT, 0, BattleNet_EventScript_StreakCantStart
 	waitstate
-	special HealPlayerParty
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleNet_EventScript_RoomLost
 	setvar VAR_0x8005, 2
