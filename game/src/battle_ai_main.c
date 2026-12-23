@@ -26,10 +26,12 @@
 #include "regions.h"
 #include "util.h"
 #include "script.h"
+#include "trainer_scaling.h"
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
 #include "constants/battle_move_effects.h"
 #include "constants/moves.h"
+#include "constants/opponents.h"
 #include "constants/items.h"
 #include "constants/trainers.h"
 
@@ -214,7 +216,7 @@ void BattleAI_SetupItems(void)
     {
         for (u32 itemIndex = 0; itemIndex < MAX_TRAINER_ITEMS; itemIndex++)
         {
-            if (items[itemIndex] != ITEM_NONE)
+            for (u32 copy = 0; items[itemIndex] != ITEM_NONE && copy < TRAINER_ITEM_COPIES; copy++)
             {
                 gBattleHistory->trainerItems[gBattleHistory->itemsNo] = items[itemIndex];
                 gBattleHistory->itemsNo++;
@@ -253,6 +255,66 @@ static bool32 IsSmartBattle(void)
     return gBattleTypeFlags & BATTLE_TYPE_HAS_AI || IsWildMonSmart();
 }
 
+// How often, in percent, a Trainer uses their best move instead of any move that is not useless.
+u32 GetTrainerClassBestMoveChance(enum TrainerClassID trainerClass, u64 aiFlags)
+{
+    switch (trainerClass)
+    {
+    case TRAINER_CLASS_ELITE_FOUR:
+    case TRAINER_CLASS_ELITE_FOUR_FRLG:
+    case TRAINER_CLASS_ELITE_FOUR_JOHTO:
+    case TRAINER_CLASS_CHAMPION:
+    case TRAINER_CLASS_CHAMPION_FRLG:
+    case TRAINER_CLASS_CHAMPION_JOHTO:
+        return 100;
+    case TRAINER_CLASS_LEADER:
+    case TRAINER_CLASS_LEADER_FRLG:
+    case TRAINER_CLASS_LEADER_JOHTO:
+        return 95;
+    case TRAINER_CLASS_RIVAL:
+    case TRAINER_CLASS_RIVAL_EARLY_FRLG:
+    case TRAINER_CLASS_RIVAL_LATE_FRLG:
+    case TRAINER_CLASS_RIVAL_JOHTO:
+    case TRAINER_CLASS_TEAM_AQUA:
+    case TRAINER_CLASS_AQUA_ADMIN:
+    case TRAINER_CLASS_AQUA_LEADER:
+    case TRAINER_CLASS_TEAM_MAGMA:
+    case TRAINER_CLASS_MAGMA_ADMIN:
+    case TRAINER_CLASS_MAGMA_LEADER:
+    case TRAINER_CLASS_TEAM_ROCKET_FRLG:
+    case TRAINER_CLASS_BOSS_FRLG:
+        return 90;
+    default:
+        // Ordinary Trainers whose own flags already look for the best move keep doing it every turn.
+        return aiFlags == AI_FLAG_CHECK_BAD_MOVE ? 85 : 100;
+    }
+}
+
+static u32 GetTrainerBestMoveChance(u16 trainerId)
+{
+    // The first rival keeps their moves, and so do the friends, who use the Rival class.
+    if (IsFirstRivalBattle(trainerId)
+     || (trainerId >= TRAINER_COMPANION_MAY_TREECKO && trainerId <= TRAINER_COMPANION_ETHAN))
+        return 100;
+    return GetTrainerClassBestMoveChance(GetTrainerClassFromId(trainerId), GetTrainerAIFlagsFromId(trainerId));
+}
+
+static bool32 ShouldUseBestMove(enum BattlerId battler)
+{
+    u16 trainerId = TRAINER_BATTLE_PARAM.opponentA;
+
+    // Facilities, links and recordings keep their own rules and random sequence.
+    if (IsOnPlayerSide(battler)
+     || !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     || gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FIRST_BATTLE)
+     || GetBattleNetProceduralTrainer() != NULL)
+        return TRUE;
+    if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && GetBattlerTrainer(battler) == B_TRAINER_OPPONENT_B)
+        trainerId = TRAINER_BATTLE_PARAM.opponentB;
+
+    return RandomPercentage(RNG_AI_BEST_MOVE, GetTrainerBestMoveChance(trainerId));
+}
+
 static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
 {
     const struct Trainer *proceduralTrainer = GetBattleNetProceduralTrainer();
@@ -283,7 +345,12 @@ static u64 GetAiFlags(u16 trainerId, enum BattlerId battler)
         else if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE))
             flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT;
         else
+        {
             flags = GetTrainerAIFlagsFromId(trainerId);
+            // On its own, this flag only rules out useless moves and picks the rest at random.
+            if (flags == AI_FLAG_CHECK_BAD_MOVE)
+                flags = AI_FLAG_BASIC_TRAINER;
+        }
     }
 
     if (IsDoubleBattle() && flags != 0)
@@ -542,6 +609,7 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
 u32 BattleAI_ChooseMoveIndex(enum BattlerId battler)
 {
     u32 chosenMoveIndex;
+    u64 aiFlags = gAiThinkingStruct->aiFlags[battler];
     struct ProtectStruct savedProtect[MAX_BATTLERS_COUNT];
 
     memcpy(savedProtect, gProtectStructs, sizeof(savedProtect));
@@ -551,7 +619,10 @@ u32 BattleAI_ChooseMoveIndex(enum BattlerId battler)
     if (gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_TERA && (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_TERA))
         DecideTerastal(battler);
 
+    if (!ShouldUseBestMove(battler))
+        gAiThinkingStruct->aiFlags[battler] &= AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_DOUBLE_BATTLE;
     chosenMoveIndex = ChooseMoveOrAction(battler);
+    gAiThinkingStruct->aiFlags[battler] = aiFlags;
 
     if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)
         ReconsiderGimmick(battler, gBattlerTarget, gBattleMons[battler].moves[chosenMoveIndex]);

@@ -10,6 +10,7 @@
 #include "debug.h"
 
 #define MAX_TRAINER_ITEMS 4
+#define TRAINER_ITEM_COPIES 2 // Trainers carry each of their items this many times.
 
 #define TRAINER_PIC_WIDTH 64
 #define TRAINER_PIC_HEIGHT 64

@@ -1,3 +1,7 @@
+## Dificultad de líderes y entrenadores
+
+Aprobada por Franer el 23 de diciembre de 2026 y presente en las dos ROM. Falta su prueba en partida. [Informe](DIFICULTAD.md)
+
 ## Clima en Hoenn y Kanto, amanecer y noche más clara
 
 Están en las dos ROM. Falta la prueba en partida. Franer confirma que el atardecer funciona después de borrar la caché de Lemuroid. [Clima](CLIMA.md) [Luz](ATARDECER.md)

@@ -1,3 +1,7 @@
+## Dificultad de líderes y entrenadores
+
+`GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, da a cada clase la frecuencia con la que usa su mejor ataque, y `BattleAI_ChooseMoveIndex()` la sortea en cada turno. `TRAINER_ITEM_COPIES` dobla los objetos al empezar el combate. [Informe](DIFICULTAD.md#datos-técnicos)
+
 ## Amanecer y clima en Hoenn y Kanto
 
 `AdventuraTime_IsDawn()` funciona como `AdventuraTime_IsSunset()`, con el mismo tono `TIME_EVENING`, y `gTimeOfDay` sigue en `TIME_DAY`. [Informe](ATARDECER.md)

@@ -13,17 +13,29 @@
 #define TRAINER_LEVEL_SPREAD          2   // Levels each Pokemon may differ from its trainer's roll
 #define FIRST_RIVAL_MAX_LEVELS_BELOW  2   // Levels the first rival battle may stay below the strongest member
 
+struct TrainerLevelBand
+{
+    struct TrainerLevelRange range;
+    u8 chance;
+};
+
 static const struct TrainerLevelRange sTrainerLevelRange = {85, 110};
 // Bands that split the range above. The chances add up to 100.
-static const struct { struct TrainerLevelRange range; u8 chance; } sTrainerLevelBands[] =
+static const struct TrainerLevelBand sTrainerLevelBands[] =
 {
     {{85, 89}, 5},
     {{90, 94}, 15},
     {{95, 105}, 60},
     {{106, 110}, 20},
 };
-static const struct TrainerLevelRange sBossLevelRange = {95, 105};
-static const struct TrainerLevelRange sBossAceLevelRange = {105, 110};
+static const struct TrainerLevelRange sBossLevelRange = {95, 110};
+// Bosses are usually above the player instead of even.
+static const struct TrainerLevelBand sBossLevelBands[] =
+{
+    {{95, 105}, 25},
+    {{106, 110}, 75},
+};
+static const struct TrainerLevelRange sBossAceLevelRange = {110, 110};
 
 static u32 GetLowerTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
 {
@@ -84,14 +96,14 @@ u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
 }
 
 // The first roll picks the band and the second the level within it.
-static u32 RollOrdinaryTeamLevel(u32 reference)
+static u32 RollTeamLevel(u32 reference, const struct TrainerLevelBand *bands, u32 count)
 {
     u32 roll = RandomUniformDefault(RNG_NONE, 0, 99);
     u32 band = 0;
 
-    while (band < ARRAY_COUNT(sTrainerLevelBands) - 1 && roll >= sTrainerLevelBands[band].chance)
-        roll -= sTrainerLevelBands[band++].chance;
-    return RollTrainerLevel(reference, &sTrainerLevelBands[band].range);
+    while (band < count - 1 && roll >= bands[band].chance)
+        roll -= bands[band++].chance;
+    return RollTrainerLevel(reference, &bands[band].range);
 }
 
 // Gym leaders, the Elite Four and Champions.
@@ -291,7 +303,9 @@ void ScaleTrainerParty(struct Pokemon *party, u32 reference, bool32 isBoss)
     const struct TrainerLevelRange *range = isBoss ? &sBossLevelRange : &sTrainerLevelRange;
     s32 lower = GetLowerTrainerLevel(reference, range);
     s32 upper = GetUpperTrainerLevel(reference, range);
-    s32 teamLevel = isBoss ? RollTrainerLevel(reference, range) : RollOrdinaryTeamLevel(reference);
+    s32 teamLevel = isBoss ? RollTeamLevel(reference, sBossLevelBands, ARRAY_COUNT(sBossLevelBands))
+                           : RollTeamLevel(reference, sTrainerLevelBands, ARRAY_COUNT(sTrainerLevelBands));
+    s32 highest = 0;
     u32 aceSlot = isBoss ? GetTrainerAceSlot(party) : PARTY_SIZE;
 
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
@@ -299,18 +313,19 @@ void ScaleTrainerParty(struct Pokemon *party, u32 reference, bool32 isBoss)
         struct Pokemon *mon = &party[slot];
         s32 level;
 
-        if (GetValidBattlePartySpecies(mon) == SPECIES_NONE)
+        if (slot == aceSlot || GetValidBattlePartySpecies(mon) == SPECIES_NONE)
             continue;
-        if (slot == aceSlot)
-        {
-            level = RollTrainerLevel(reference, &sBossAceLevelRange);
-        }
-        else
-        {
-            level = teamLevel - TRAINER_LEVEL_SPREAD + (s32)RandomUniformDefault(RNG_NONE, 0, 2 * TRAINER_LEVEL_SPREAD);
-            level = min(upper, max(lower, level));
-        }
+        level = teamLevel - TRAINER_LEVEL_SPREAD + (s32)RandomUniformDefault(RNG_NONE, 0, 2 * TRAINER_LEVEL_SPREAD);
+        level = min(upper, max(lower, level));
+        highest = max(highest, level);
         SetTrainerMonLevel(mon, level);
+    }
+    // No teammate stands above the ace.
+    if (aceSlot != PARTY_SIZE)
+    {
+        s32 aceLevel = RollTrainerLevel(reference, &sBossAceLevelRange);
+
+        SetTrainerMonLevel(&party[aceSlot], max(highest, aceLevel));
     }
 }
 

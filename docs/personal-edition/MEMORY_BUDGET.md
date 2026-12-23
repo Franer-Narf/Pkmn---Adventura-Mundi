@@ -1,3 +1,7 @@
+## Dificultad de líderes y entrenadores
+
+La ROM inglesa ocupa 23.139.564 B y la española 23.252.772 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](DIFICULTAD.md#tamaños-y-hashes)
+
 ## Subida de nivel, Golpe Cabeza y simulación
 
 La ROM inglesa ocupa 23.138.240 B y la española 23.251.448 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](SUBIDA_Y_SIMULACION.md)

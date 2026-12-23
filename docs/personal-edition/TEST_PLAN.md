@@ -1,3 +1,7 @@
+## Dificultad de líderes y entrenadores
+
+`test/battle/trainer_scaling.c` tiene doce pruebas y cubre las frecuencias del mejor ataque. `AdventuraTrainerScaling.lua` repite un mismo turno con 60 secuencias al azar para medir qué movimiento elige el rival. [Informe](DIFICULTAD.md#comprobaciones)
+
 ## Clima en Hoenn y Kanto y amanecer
 
 `WeatherHoennKanto.lua` es nuevo y obligatorio, y `SunsetLight.lua` comprueba también el amanecer. La lista queda en 420 recorridos obligatorios. [Informe](CLIMA.md)

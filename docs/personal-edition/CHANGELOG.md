@@ -1,3 +1,7 @@
+## Líderes y entrenadores más difíciles
+
+Los entrenadores eligen su mejor ataque el 85 % de los turnos, los equipos malvados y los rivales el 90 %, los líderes el 95 % y el Alto Mando y los Campeones siempre. Quien llevaba curas lleva el doble. Los líderes, el Alto Mando y los Campeones suelen salir por encima del nivel del jugador, con su Pokémon estrella al 110 %. Siete líderes de Hoenn y el Alto Mando estrenan equipo. [Informe](DIFICULTAD.md)
+
 ## Clima en Hoenn y Kanto, amanecer y noche más clara
 
 La lluvia, la nieve y el sol intenso salen también en Hoenn y Kanto, donde estaban bloqueados. [Informe](CLIMA.md) El primer minuto de cada día tiene luz de amanecer y la noche es algo más clara. El menú principal pone la versión, `v1.1`. [Informe](ATARDECER.md)

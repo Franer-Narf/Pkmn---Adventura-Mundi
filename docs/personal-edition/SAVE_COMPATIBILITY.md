@@ -1,3 +1,7 @@
+## Dificultad de líderes y entrenadores
+
+El guardado v16/AMND no cambia. [Informe](DIFICULTAD.md)
+
 ## Subida de nivel, Golpe Cabeza y simulación
 
 El guardado v16/AMND no cambia. La marca `FLAG_GET_HEADBUTT` se sigue activando igual, pero Golpe Cabeza ya no la consulta. [Informe](SUBIDA_Y_SIMULACION.md)
