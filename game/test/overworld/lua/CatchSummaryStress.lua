@@ -195,13 +195,19 @@ local function cursorPos() return F.r8(S.gBattleCommunication + 1) end
 
 -- ---- the summary window ------------------------------------------------------------------------
 -- Rows are 13 pixels; a row "prints" when its band holds any glyph pixel (index 2 or 3, the dark
--- and light grey of the overworld textbox palette; the fill is 1).
+-- and light grey of the overworld textbox palette; the fill is 1). The window is as tall as its rows
+-- rounded up to tiles, with the spare pixels shared above and below; a blank band counts as odd.
+local function rowLayout(height)
+  local rows = height * 8 // 13
+  return rows, (height * 8 - rows * 13) // 2
+end
 local function summaryRows()
   local w = S.gWindows + B_WIN_LEVEL_UP_SUMMARY * S.Window.stride
   local tiles = F.r32(w + S.Window.tileData)
   local width, height = F.r8(w + S.Window.width), F.r8(w + S.Window.height)
   if tiles < 0x02000000 or tiles >= 0x02040000 then return -1, {}, -1 end
   local bands, odd = {}, 0
+  local rows, top = rowLayout(height)
   for y = 0, height * 8 - 1 do
     local ink = 0
     for t = 0, width - 1 do
@@ -212,11 +218,11 @@ local function summaryRows()
         if idx ~= 1 and idx ~= 2 and idx ~= 3 then odd = odd + 1 end
       end
     end
-    local r = y // 13
+    local r = (y - top) // 13
     bands[r] = (bands[r] or 0) + ink
   end
   local n = 0
-  for r = 0, 5 do if (bands[r] or 0) > 0 then n = n + 1 end end
+  for r = 0, rows - 1 do if (bands[r] or 0) > 0 then n = n + 1 else odd = odd + 1 end end
   return n, bands, odd
 end
 
@@ -226,8 +232,9 @@ local function rowPixels(r)
   local w = S.gWindows + B_WIN_LEVEL_UP_SUMMARY * S.Window.stride
   local tiles = F.r32(w + S.Window.tileData)
   local width = F.r8(w + S.Window.width)
+  local _, top = rowLayout(F.r8(w + S.Window.height))
   local row = {}
-  for y = r * 13, r * 13 + 12 do
+  for y = top + r * 13, top + r * 13 + 12 do
     for t = 0, width - 1 do
       row[#row + 1] = string.format("%08X", F.r32(tiles + ((y // 8) * width + t) * 32 + (y % 8) * 4))
     end

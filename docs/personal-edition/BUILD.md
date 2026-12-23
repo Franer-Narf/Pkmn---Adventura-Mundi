@@ -1,3 +1,7 @@
+## Subida de nivel, Golpe Cabeza y simulación
+
+Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](SUBIDA_Y_SIMULACION.md)
+
 ## Atardecer y luz después de la mochila
 
 Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](ATARDECER.md)

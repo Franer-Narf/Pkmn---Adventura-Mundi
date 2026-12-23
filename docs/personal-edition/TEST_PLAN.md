@@ -1,3 +1,7 @@
+## Subida de nivel, Golpe Cabeza y simulación
+
+`BattleNetForfeit.lua` es nuevo y obligatorio. `LevelUpSummary.lua` comprueba el tamaño de la ventana con uno a seis Pokémon y un combate sin subidas. `JohtoHeadbuttTrees.lua` golpea el árbol sin medalla. La lista queda en 419 recorridos obligatorios. [Informe](SUBIDA_Y_SIMULACION.md)
+
 ## Ficha de la jugadora en la Cúpula Batalla
 
 `DomePlayerCard.lua` es nuevo y obligatorio. La lista queda en 418 recorridos obligatorios. [Informe](REVISION_ESPANOL.md#quién-habla)

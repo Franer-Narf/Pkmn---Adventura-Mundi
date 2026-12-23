@@ -13,6 +13,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "random.h"
+#include "script_pokemon_util.h"
 #include "string_util.h"
 #include "task.h"
 #include "tv.h"
@@ -683,6 +684,9 @@ static void BnetHandleBattleEnd(void)
     // both read sites (getexp is mid-battle) have already happened.
     gBattleScripting.specialTrainerBattleType = 0xFF;
     sProceduralOpponent.trainer = NULL;
+    // Win, lose or walk out, the party is healed before the field loads: the follower is chosen
+    // there, and a fainted lead would leave another Pokémon following until the next map.
+    HealPlayerParty();
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 

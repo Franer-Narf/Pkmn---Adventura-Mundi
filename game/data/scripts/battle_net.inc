@@ -60,7 +60,8 @@ BattleNet_Text_StonePending:
 @ counter attendants, and the hub's own console -- are gone with issue #59, and so are
 @ the 2Fs they stood on.
 @ Sim battles are Battle Tower-type: full EXP (issue #15), no money, no whiteout; the party is healed
-@ before and after every sim, so the simulation never strands a fainted party.
+@ before every sim here, and after it in C before the field loads (BnetHandleBattleEnd and
+@ CB2_EndTrainerBattle), so the simulation never strands a fainted party.
 @ DoBattleNetSimBattle returns VAR_RESULT 0 when it refused to launch (no battle-ready
 @ mon / empty pool) -- in that case there is NO battle, so the script must NOT waitstate.
 @ `lock`, not `lockall`. ScrCmd_lockall only unfreezes the follower behind
@@ -142,7 +143,6 @@ BattleNet_EventScript_ScalingRun::
 	special DoBattleNetSimBattle
 	goto_if_eq VAR_RESULT, 0, BattleNet_EventScript_SimCantStart
 	waitstate
-	special HealPlayerParty
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleNet_EventScript_ScalingLost
 	setvar VAR_0x8005, 1
@@ -266,7 +266,6 @@ BattleNet_EventScript_SimBattleSetup::
 @ this script instead of whiting out.
 BattleNet_EventScript_SimBattleResult::
 	clearflag FLAG_BNET_NO_WHITEOUT
-	special HealPlayerParty
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleNet_EventScript_SimLost
 	setvar VAR_0x8005, 2

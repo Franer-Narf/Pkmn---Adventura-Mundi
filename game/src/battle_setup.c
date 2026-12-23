@@ -1663,6 +1663,10 @@ static void CB2_EndTrainerBattle(void)
             HealPlayerParty();
     }
 
+    // Leader Sims restore the party whatever the result, before the field picks the follower.
+    if (FlagGet(B_FLAG_NO_WHITEOUT))
+        HealPlayerParty();
+
     if (GetTrainerBattleMode() == TRAINER_BATTLE_EARLY_RIVAL)
     {
         if (IsPlayerDefeated(gBattleOutcome) == TRUE)

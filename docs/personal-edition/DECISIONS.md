@@ -1,3 +1,7 @@
+## Subida de nivel, Golpe Cabeza y simulación
+
+Franer pide que la ventana de subida de nivel «se ajuste al número de Pokémon que han subido» y que salga solo cuando haga falta. Recuerda que Golpe Cabeza «simplemente se podía utilizar fuera de combate» y pide revisarlo: se quita la condición de la Medalla Colmena o del tutor. Sustituye al acceso original que conservaba la fase 5. Torbellino mantiene su medalla. Decisión técnica: la ventana crece hacia arriba desde el mensaje, para no tapar el texto. [Informe](SUBIDA_Y_SIMULACION.md)
+
 ## Huevos del principio y Latios de Franer
 
 Franer pide tres cambios después de probar la ROM: que el huevo de Eevee eclosione a los 1000 pasos, que el Latios o Latias inicial tenga Dragoaliento y que Franer lleve un Latios en los encuentros posteriores a los fijos. El primero sustituye la eclosión por ciclos de la sección siguiente. Decisiones técnicas: el huevo de una partida empezada conserva su contador, así que nace en 140 pasos como máximo. En una partida empezada, Dragoaliento ocupa un hueco libre. Si no hay, sustituye a Refuerzo, Viento Afín, Encanto o Poder Reserva, en ese orden, y si no tiene ninguno no cambia nada. Se hace una sola vez, por si alguien prefiere olvidarlo. [Informe](AYUDANTES.md#versión-con-nombre-propio)

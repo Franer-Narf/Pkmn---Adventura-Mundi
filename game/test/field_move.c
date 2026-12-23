@@ -136,31 +136,24 @@ TEST("Each of the three Fly badges unlocks Fly in all three regions independentl
     }
 }
 
-TEST("Johto field obstacles keep their individual gates and other field moves need no badge")
+TEST("Whirlpool keeps its Johto badge and Headbutt and the other field moves need none")
 {
     for (enum Region region = REGION_KANTO; region <= REGION_HOENN; region++)
     {
         SetCampaignBadges(region, FALSE);
         for (u32 move = FIELD_MOVE_TELEPORT; move <= FIELD_MOVE_DEFOG; move++)
             EXPECT(IsFieldMoveUnlockedInRegion(region, move));
+        FlagClear(FLAG_GET_HEADBUTT);
+        EXPECT(IsFieldMoveUnlockedInRegion(region, FIELD_MOVE_HEADBUTT));
         EXPECT(!IsFieldMoveUnlockedInRegion(region, FIELD_MOVES_COUNT));
     }
     SetCampaignBadges(REGION_HOENN, TRUE);
     SetCampaignBadges(REGION_KANTO, TRUE);
-    FlagClear(FLAG_GET_HEADBUTT);
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_JOHTO, FIELD_MOVE_WHIRLPOOL));
-    EXPECT(!IsFieldMoveUnlockedInRegion(REGION_JOHTO, FIELD_MOVE_HEADBUTT));
     FlagSet(FLAG_JOHTO_BADGE_7);
     EXPECT(IsFieldMoveUnlockedInRegion(REGION_JOHTO, FIELD_MOVE_WHIRLPOOL));
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_HOENN, FIELD_MOVE_WHIRLPOOL));
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_KANTO, FIELD_MOVE_WHIRLPOOL));
-    FlagSet(FLAG_JOHTO_BADGE_2);
-    EXPECT(IsFieldMoveUnlockedInRegion(REGION_JOHTO, FIELD_MOVE_HEADBUTT));
-    FlagClear(FLAG_JOHTO_BADGE_2);
-    FlagSet(FLAG_GET_HEADBUTT);
-    EXPECT(IsFieldMoveUnlockedInRegion(REGION_JOHTO, FIELD_MOVE_HEADBUTT));
-    EXPECT(!IsFieldMoveUnlockedInRegion(REGION_HOENN, FIELD_MOVE_HEADBUTT));
-    EXPECT(!IsFieldMoveUnlockedInRegion(REGION_KANTO, FIELD_MOVE_HEADBUTT));
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_NONE, FIELD_MOVE_SURF));
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_SINNOH, FIELD_MOVE_FLY));
 }

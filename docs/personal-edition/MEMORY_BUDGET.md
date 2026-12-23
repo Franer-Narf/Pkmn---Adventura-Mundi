@@ -1,3 +1,7 @@
+## Subida de nivel, Golpe Cabeza y simulación
+
+La ROM inglesa ocupa 23.138.240 B y la española 23.251.448 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](SUBIDA_Y_SIMULACION.md)
+
 ## Huevos del principio y Latios de Franer
 
 La ROM inglesa ocupa 23.137.964 B y la española 23.251.164 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](AYUDANTES.md#versión-con-nombre-propio)

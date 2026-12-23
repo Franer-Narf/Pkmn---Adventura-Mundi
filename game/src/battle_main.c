@@ -5603,6 +5603,9 @@ static void HandleEndTurn_MonFled(void)
 // reveal, both of which are free now that drawlvlupbox is never called. See B_WIN_LEVEL_UP_SUMMARY.
 #define SUMMARY_ROW_HEIGHT 13
 #define SUMMARY_LEVELS_X   72
+// The box grows upwards from here, one row above the message line's frame, and is only as tall as
+// the Pokémon that leveled need. The window template holds the full six rows.
+#define SUMMARY_BOTTOM_TILE 14
 // Immediately after the 14 x 10 summary tiles starting at BG1 tile 0x100.
 #define SUMMARY_FRAME_TILE 0x18C
 #define SUMMARY_FRAME_PALETTE 6 // Old level-up banner palette, free at battle end.
@@ -5610,16 +5613,40 @@ static void HandleEndTurn_MonFled(void)
 static const u8 sText_YourTeamGrewStronger[] = _("Your team grew stronger!");
 static const u8 sText_LevelArrow[] = { CHAR_RIGHT_ARROW, EOS };
 
-static bool32 AnyMonLeveledUpInBattle(void)
+// TRUE if the slot is above the level it came into the battle on, with what its row shows.
+static bool32 GetLevelUpSummaryRow(u32 slot, u8 *nickname, u32 *level)
 {
-    u32 i;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+
+    if (gLevelUpStartLevels[slot] == 0)
+        return FALSE;
+
+    if (gBattleStruct->boxedLevelUp.level != 0 && gBattleStruct->boxedLevelUp.slot == slot)
+    {
+        StringCopy(nickname, gBattleStruct->boxedLevelUp.nickname);
+        *level = gBattleStruct->boxedLevelUp.level;
+    }
+    else
+    {
+        if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
+            return FALSE;
+        GetMonNickname(mon, nickname);
+        *level = GetMonData(mon, MON_DATA_LEVEL);
+    }
+    return *level > gLevelUpStartLevels[slot];
+}
+
+static u32 CountLevelUpSummaryRows(void)
+{
+    u8 nickname[POKEMON_NAME_LENGTH + 1];
+    u32 i, level, rows = 0;
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (gLevelUpStartLevels[i] != 0)
-            return TRUE;
+        if (GetLevelUpSummaryRow(i, nickname, &level))
+            rows++;
     }
-    return FALSE;
+    return rows;
 }
 
 static bool32 ShouldShowLevelUpSummary(void)
@@ -5641,7 +5668,7 @@ static bool32 ShouldShowLevelUpSummary(void)
                           | BATTLE_TYPE_CATCH_TUTORIAL))
         return FALSE;
 
-    return AnyMonLeveledUpInBattle();
+    return CountLevelUpSummaryRows() != 0;
 }
 
 static void DrawLevelUpSummaryWindow(void)
@@ -5649,7 +5676,12 @@ static void DrawLevelUpSummaryWindow(void)
     u8 text[POKEMON_NAME_LENGTH + 1];
     u8 numbers[3 + 1 + 1]; // Three digits, arrow and EOS.
     static const u8 color[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
-    u32 i, row = 0;
+    u32 i, y, level;
+    u32 rows = CountLevelUpSummaryRows();
+    u32 height = DIV_ROUND_UP(SUMMARY_ROW_HEIGHT * rows, TILE_HEIGHT);
+
+    gWindows[B_WIN_LEVEL_UP_SUMMARY].window.height = height;
+    SetWindowAttribute(B_WIN_LEVEL_UP_SUMMARY, WINDOW_TILEMAP_TOP, SUMMARY_BOTTOM_TILE - height);
 
     // Capture registration and nickname screens can replace the battle graphics. Install the
     // same frame and text palette as the SwSh party stats window when the summary opens.
@@ -5657,27 +5689,13 @@ static void DrawLevelUpSummaryWindow(void)
     LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(GetWindowAttribute(B_WIN_LEVEL_UP_SUMMARY, WINDOW_PALETTE_NUM)), PLTT_SIZE_4BPP);
     DrawStdFrameWithCustomTileAndPalette(B_WIN_LEVEL_UP_SUMMARY, FALSE, SUMMARY_FRAME_TILE, SUMMARY_FRAME_PALETTE);
 
+    // Center the rows in the pixels that rounding up to whole tiles leaves over.
+    y = (height * TILE_HEIGHT - SUMMARY_ROW_HEIGHT * rows) / 2;
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
-        u32 y, level;
-
-        if (gLevelUpStartLevels[i] == 0)
+        if (!GetLevelUpSummaryRow(i, text, &level))
             continue;
 
-        if (gBattleStruct->boxedLevelUp.level != 0 && gBattleStruct->boxedLevelUp.slot == i)
-        {
-            StringCopy(text, gBattleStruct->boxedLevelUp.nickname);
-            level = gBattleStruct->boxedLevelUp.level;
-        }
-        else
-        {
-            if (GetMonData(mon, MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
-                continue;
-            GetMonNickname(mon, text);
-            level = GetMonData(mon, MON_DATA_LEVEL);
-        }
-        y = SUMMARY_ROW_HEIGHT * row;
         AddTextPrinterParameterized3(B_WIN_LEVEL_UP_SUMMARY, FONT_SMALL, 0, y, color, TEXT_SKIP_DRAW, text);
 
         // "25{RIGHT_ARROW}26" built by hand -- the level a slot came into the battle on, then the
@@ -5689,7 +5707,7 @@ static void DrawLevelUpSummaryWindow(void)
         ConvertIntToDecimalStringN(numbers, level, STR_CONV_MODE_LEFT_ALIGN, 3);
         AddTextPrinterParameterized3(B_WIN_LEVEL_UP_SUMMARY, FONT_SMALL, SUMMARY_LEVELS_X + 24, y, color, TEXT_SKIP_DRAW, numbers);
 
-        row++;
+        y += SUMMARY_ROW_HEIGHT;
     }
 
     CopyWindowToVram(B_WIN_LEVEL_UP_SUMMARY, COPYWIN_FULL);
@@ -5721,7 +5739,7 @@ static bool32 RunLevelUpSummary(void)
         SetBgAttribute(1, BG_ATTR_PRIORITY, 0);
         ShowBg(0);
         ShowBg(1);
-        // Rows 3..14. It has to stop short of row 15, where B_WIN_MSG starts -- BG1 sits above
+        // Down to row 14. It has to stop short of row 15, where B_WIN_MSG starts -- BG1 sits above
         // BG0 while the box is up, so a taller frame silently covers the "grew stronger!" text.
         DrawLevelUpSummaryWindow();
         sLevelUpSummaryState = LVLUP_SUMMARY_DRAW;

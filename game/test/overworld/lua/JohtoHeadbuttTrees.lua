@@ -7,11 +7,11 @@
 -- Azalea Town is the bed: its only wild table is the Headbutt one (rate 60), it has no grass, and
 -- the single-tile tree at (28,12) is faced from (28,13). The suite walks there with real input:
 --   * control: A at the wall west of (28,13) runs no script;
---   * a Magikarp, which can never learn Headbutt, refuses with and without FLAG_GET_HEADBUTT
---     (Bugsy's win and the Ilex tutor set it): "small tree", no battle;
---   * a Pidgey that can be taught Headbutt but does not know it: refused without the flag; with
---     it, "Pidgey used Headbutt!" and, within 30 tries, a wild battle against a species from
---     Azalea's table. HnS lets a Pokemon the tutor could teach shake trees.
+--   * a Magikarp, which can never learn Headbutt: "small tree", no battle;
+--   * a Pidgey that can be taught Headbutt but does not know it, with no badge and without
+--     FLAG_GET_HEADBUTT (Bugsy's win and the Ilex tutor set it): "Pidgey used Headbutt!" and,
+--     within 30 tries, a wild battle against a species from Azalea's table. HnS lets a Pokemon
+--     the tutor could teach shake trees. The original games ask for no badge.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/JohtoHeadbuttTrees.lua
 
@@ -186,17 +186,12 @@ F.run(function()
   F.check("control: A at the wall west of the tree runs no script", not ranWall, where())
   F.face("Up")
 
-  local ran, texts, battle = pressAt("noflag", "no_flag_message")
-  F.check("no FLAG_GET_HEADBUTT: A at the tree opens a message", ran, table.concat(texts, " / "))
-  F.check("no FLAG_GET_HEADBUTT: it is the small-tree refusal", said(texts, "small tree"),
-    table.concat(texts, " / "))
-  F.check("no FLAG_GET_HEADBUTT: no battle starts", not battle and F.ow(), where())
-
-  johtoFlagSet(FLAG_GET_HEADBUTT, true)
-  ran, texts, battle = pressAt("nomove")
-  F.check("flag but only a Magikarp: the small-tree refusal again",
+  for badge = 0, 7 do johtoFlagSet(FLAG_JOHTO_BASE + 0x3F8 + badge, false) end
+  johtoFlagSet(FLAG_GET_HEADBUTT, false)
+  local ran, texts, battle = pressAt("nomove", "small_tree_message")
+  F.check("only a Magikarp: the small-tree refusal",
     ran and said(texts, "small tree") and not said(texts, "used Headbutt!"), table.concat(texts, " / "))
-  F.check("flag but only a Magikarp: no battle starts", not battle and F.ow(), where())
+  F.check("only a Magikarp: no battle starts", not battle and F.ow(), where())
 
   givePokemon(SPECIES_PIDGEY)
   local pidgey = partyMon(1)
@@ -204,12 +199,6 @@ F.run(function()
     F.r8(S.gPartiesCount) == 2 and pidgey.species == SPECIES_PIDGEY and not knows(pidgey, MOVE_HEADBUTT),
     string.format("count=%d species=%d moves=%d,%d,%d,%d", F.r8(S.gPartiesCount), pidgey.species,
       pidgey.moves[1], pidgey.moves[2], pidgey.moves[3], pidgey.moves[4]))
-
-  johtoFlagSet(FLAG_GET_HEADBUTT, false)
-  ran, texts, battle = pressAt("pidgey_noflag")
-  F.check("Pidgey but no FLAG_GET_HEADBUTT: the small-tree refusal",
-    ran and said(texts, "small tree") and not said(texts, "used Headbutt!"), table.concat(texts, " / "))
-  johtoFlagSet(FLAG_GET_HEADBUTT, true)
 
   local usedHeadbutt, tries, started, heard = false, 0, false, ""
   for i = 1, 30 do
@@ -220,7 +209,7 @@ F.run(function()
     if battle then started = true; break end
     if not ran then break end
   end
-  F.check("the tree says Pidgey used Headbutt!", usedHeadbutt, "tries=" .. tries .. " last: " .. heard)
+  F.check("with no badge the tree says Pidgey used Headbutt!", usedHeadbutt, "tries=" .. tries .. " last: " .. heard)
   F.check("a wild battle starts within 30 Headbutts", started, "tries=" .. tries .. " " .. where())
 
   local foe = 0
