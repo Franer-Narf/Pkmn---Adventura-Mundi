@@ -1,10 +1,12 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_ai_main.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
 #include "test/test.h"
 #include "trainer_scaling.h"
+#include "constants/battle_ai.h"
 #include "constants/opponents.h"
 
 static void CreateTeam(struct Pokemon *party, u32 count)
@@ -17,7 +19,7 @@ static void CreateTeam(struct Pokemon *party, u32 count)
 
 TEST("Trainer level rolls reach both integer bounds for every reference level")
 {
-    static const struct TrainerLevelRange ranges[] = {{85, 110}, {85, 89}, {90, 94}, {95, 105}, {106, 110}, {105, 110}};
+    static const struct TrainerLevelRange ranges[] = {{85, 110}, {85, 89}, {90, 94}, {95, 105}, {106, 110}, {105, 110}, {110, 110}};
 
     SeedRng(0x421);
     for (u32 i = 0; i < ARRAY_COUNT(ranges); i++)
@@ -155,14 +157,14 @@ TEST("Trainer teams are usually even and rarely very weak")
     ZeroPartyMons(party);
 }
 
-TEST("Trainer bosses keep an even team and raise the member with the highest authored level")
+TEST("Trainer bosses stay even or above and no teammate passes the member with the highest authored level")
 {
     u32 reference, teamLower, teamUpper, aceLower, aceUpper;
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
 
     PARAMETRIZE { reference = 5;   teamLower = 5;   teamUpper = 5;   aceLower = 6;   aceUpper = 6; }
-    PARAMETRIZE { reference = 20;  teamLower = 19;  teamUpper = 21;  aceLower = 21;  aceUpper = 22; }
-    PARAMETRIZE { reference = 80;  teamLower = 76;  teamUpper = 84;  aceLower = 84;  aceUpper = 88; }
+    PARAMETRIZE { reference = 20;  teamLower = 19;  teamUpper = 22;  aceLower = 22;  aceUpper = 22; }
+    PARAMETRIZE { reference = 80;  teamLower = 76;  teamUpper = 88;  aceLower = 88;  aceUpper = 88; }
     PARAMETRIZE { reference = 100; teamLower = 95;  teamUpper = 100; aceLower = 100; aceUpper = 100; }
 
     SeedRng(0x517);
@@ -174,6 +176,7 @@ TEST("Trainer bosses keep an even team and raise the member with the highest aut
         {
             EXPECT_GE(party[slot].level, slot == 3 ? aceLower : teamLower);
             EXPECT_LE(party[slot].level, slot == 3 ? aceUpper : teamUpper);
+            EXPECT_LE(party[slot].level, party[3].level);
         }
     }
     ZeroPartyMons(party);
@@ -188,9 +191,28 @@ TEST("Trainer bosses use the last member as the ace when several share the highe
     CreateMon(&party[1], SPECIES_LUNATONE, 42, 0, OTID_STRUCT_PRESET(0));
     CreateMon(&party[2], SPECIES_SOLROCK, 42, 0, OTID_STRUCT_PRESET(0));
     ScaleTrainerParty(party, 50, TRUE);
-    EXPECT_LE(party[0].level, 52);
-    EXPECT_LE(party[1].level, 52);
-    EXPECT_GE(party[2].level, 53);
+    EXPECT_LE(party[0].level, party[2].level);
+    EXPECT_LE(party[1].level, party[2].level);
+    EXPECT_GE(party[2].level, 55);
+    ZeroPartyMons(party);
+}
+
+TEST("Trainer bosses are usually above the player")
+{
+    // At reference 80 the high band is Lv. 85-88, with a chance of 75%.
+    // The two levels of difference per Pokemon leave about 980 of 1500 there.
+    struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
+    u32 high = 0;
+
+    SeedRng(0x733);
+    for (u32 sample = 0; sample < 1500; sample++)
+    {
+        CreateTeam(party, PARTY_SIZE);
+        ScaleTrainerParty(party, 80, TRUE);
+        high += party[0].level >= 85;
+    }
+    EXPECT_GE(high, 905);
+    EXPECT_LE(high, 1055);
     ZeroPartyMons(party);
 }
 
@@ -274,4 +296,19 @@ TEST("Trainer scaling keeps the first rival one or two levels below the stronges
     EXPECT_EQ(rival[0].level, 1);
     ZeroPartyMons(player);
     ZeroPartyMons(rival);
+}
+
+TEST("Trainer best-move chances follow the class and never lower an ordinary Trainer")
+{
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_CHAMPION, AI_FLAG_BASIC_TRAINER), 100);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_ELITE_FOUR, AI_FLAG_BASIC_TRAINER), 100);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_ELITE_FOUR_JOHTO, AI_FLAG_BASIC_TRAINER), 100);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_LEADER, AI_FLAG_BASIC_TRAINER), 95);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_LEADER_FRLG, AI_FLAG_BASIC_TRAINER), 95);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_RIVAL, AI_FLAG_BASIC_TRAINER), 90);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_TEAM_AQUA, AI_FLAG_CHECK_BAD_MOVE), 90);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_TEAM_MAGMA, AI_FLAG_CHECK_BAD_MOVE), 90);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_TEAM_ROCKET_FRLG, AI_FLAG_CHECK_BAD_MOVE), 90);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_YOUNGSTER, AI_FLAG_CHECK_BAD_MOVE), 85);
+    EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_COOLTRAINER, AI_FLAG_BASIC_TRAINER), 100);
 }

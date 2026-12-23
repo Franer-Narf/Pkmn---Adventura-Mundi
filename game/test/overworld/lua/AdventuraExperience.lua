@@ -10,7 +10,7 @@ local wildExpPercent = 30 -- B_WILD_EXP_PERCENT
 local trainerExpPercent = 45 -- B_TRAINER_EXP_PERCENT
 local keyExpPercent = 65 -- B_KEY_TRAINER_EXP_PERCENT
 local calvin, roxanne = 318, 265
-local yields = {[74] = 60, [261] = 56, [299] = 75} -- Geodude, Poochyena, Nosepass
+local yields = {[74] = 60, [261] = 56, [299] = 75, [345] = 71, [347] = 71} -- Geodude, Poochyena, Nosepass, Lileep, Anorith
 local experienceMask = (1 << 21) - 1
 local legacyFlag = 0x21
 local badgeFlags = 0x948 + 7 -- FLAG_BADGE01_GET

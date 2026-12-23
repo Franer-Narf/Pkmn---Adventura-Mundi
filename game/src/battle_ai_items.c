@@ -44,7 +44,7 @@ bool32 ShouldUseItem(enum BattlerId battler)
     if (AiExpectsToFaintPlayer(battler))
         return FALSE;
 
-    for (u32 itemIndex = 0; itemIndex < MAX_TRAINER_ITEMS; itemIndex++)
+    for (u32 itemIndex = 0; itemIndex < ARRAY_COUNT(gBattleHistory->trainerItems); itemIndex++)
     {
         enum Item item;
         const u8 *itemEffects;

@@ -166,10 +166,10 @@ local function verifyBoss(label, trainerId, expected)
   local actual, levels, healthy = roster(trainerId)
   local result = table.concat(levels, ",")
   local bounded = #levels > 1
-  for slot = 1, #levels - 1 do bounded = bounded and levels[slot] >= 46 and levels[slot] <= 50 end
+  for slot = 1, #levels - 1 do bounded = bounded and levels[slot] >= 46 and levels[slot] <= levels[#levels] end
   if expected then F.check(label .. ": existing species and order", actual == expected, actual) end
-  F.check(label .. ": team within 46–50", bounded, result)
-  F.check(label .. ": ace within 51–52", #levels > 0 and levels[#levels] >= 51 and levels[#levels] <= 52, result)
+  F.check(label .. ": team from 46 to the ace", bounded, result)
+  F.check(label .. ": ace at 53", #levels > 0 and levels[#levels] == 53, result)
   F.check(label .. ": initial HP recomputed to maximum", healthy)
   return result
 end
@@ -266,7 +266,7 @@ F.run(function()
 
   if atBattle("Calvin", function() trainerBattle(trainer.calvin) end) then
     local original = verifyTeam("Calvin", 1, tostring(species.poochyena))
-    F.check("Calvin retains the bad-move AI flag", enemyAI() == 1, tostring(enemyAI()))
+    F.check("Calvin looks for the best move", enemyAI() == 7, tostring(enemyAI()))
     -- Keep the fight going while exercising a genuine command/turn, and change
     -- the player's reference in the party only. Enemy level writes are never used.
     F.w8(party(0, 2) + S.Pokemon.level, 90)
@@ -274,6 +274,38 @@ F.run(function()
     local _, afterwards = roster(1)
     F.check("enemy level stays fixed during the turn", table.concat(afterwards, ",") == original)
   end
+
+  -- The same turn with different random sequences shows how often each move is chosen.
+  local intro = F.out .. "intro.ss"
+  local function choices(label, id)
+    client.loadstate(start)
+    F.w32(S.gRngValue, 0x427)
+    trainerBattle(id)
+    local foe = S.gBattleMons + S.BattlePokemon.size
+    for _ = 1, 3000 do
+      if F.cb2() == (S.BattleMainCB2 & ~1) and F.r16(foe + S.BattlePokemon.maxHP) > 0 then break end
+      F.idle(1)
+    end
+    client.savestate(intro)
+    local count, most, total = {}, 0, 60
+    for seed = 1, total do
+      client.loadstate(intro)
+      F.w32(S.gRngValue, seed * 0x9E3779B1 & 0xFFFFFFFF)
+      if not awaitBattle() then break end
+      F.idle(30)
+      local move = F.r16(S.gChosenMoveByBattler + 2)
+      count[move] = (count[move] or 0) + 1
+      most = math.max(most, count[move])
+    end
+    local detail = {}
+    for move, times in pairs(count) do detail[#detail + 1] = move .. "x" .. times end
+    F.L("  " .. label .. " first moves " .. table.concat(detail, " "))
+    return most * 100 // total, table.concat(detail, " ")
+  end
+  local often, detail = choices("Calvin", trainer.calvin)
+  F.check("Calvin usually, but not always, uses the best move", often >= 70 and often < 100, detail)
+  often, detail = choices("Sidney", 261)
+  F.check("Sidney always uses the best move", often == 100, detail)
 
   client.loadstate(start)
   for slot = 0, 5 do F.w8(party(0, slot) + S.Pokemon.level, 0) end
@@ -285,11 +317,11 @@ F.run(function()
 
   local firstRoll
   if atBattle("Roxanne with old Hard bit", function() trainerBattle(trainer.roxanne) end) then
-    firstRoll = verifyBoss("Roxanne normal", 1, "74,74,299")
+    firstRoll = verifyBoss("Roxanne normal", 1, "74,347,345,299")
     F.check("Roxanne retains the normal AI flags", enemyAI() == 7, tostring(enemyAI()))
   end
   if atBattle("Roxanne with old Easy bit", function() var(legacyDifficulty, 0); trainerBattle(trainer.roxanne) end, 0x711) then
-    local secondRoll = verifyBoss("Roxanne later battle", 1, "74,74,299")
+    local secondRoll = verifyBoss("Roxanne later battle", 1, "74,347,345,299")
     F.check("subsequent battle rolls separately", firstRoll ~= nil and secondRoll ~= firstRoll)
   end
   if atBattle("Roxanne while the player levels up", function()
@@ -334,14 +366,14 @@ F.run(function()
   end
   if atBattle("Tate and Liza", function() trainerBattle(trainer.tateLiza) end) then
     F.check("gym battle is doubles", F.battlers() == 4 and F.battleFlags() & 1 ~= 0)
-    verifyBoss("double gym roster", 1, "344,178,337,338")
+    verifyBoss("double gym roster", 1, "344,178,326,97,337,338")
   end
   if atBattle("two trainers", function() trainerBattle(trainer.calvin, trainer.calvinRematch) end) then
     verifyTeam("first trainer in doubles", 1, tostring(species.poochyena))
     verifyTeam("second trainer in doubles", 3, tostring(species.mightyena))
   end
   if atBattle("Sidney", function() trainerBattle(trainer.sidney) end) then
-    verifyBoss("Elite Four", 1, "262,275,332,342,359")
+    verifyBoss("Elite Four", 1, "262,275,332,342,229,359")
   end
   if atBattle("Wallace", function() trainerBattle(trainer.wallace) end) then
     verifyBoss("Champion", 1, nil)

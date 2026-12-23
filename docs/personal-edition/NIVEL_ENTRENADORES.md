@@ -6,14 +6,15 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 
 - Referencia: «el tercer quartil cerca del de mayor nivel» entre los dos Pokémon más fuertes, para «favorecer el crecimiento conjunto del equipo, para que el jugador no aproveche indiscriminadamente un pokemon de alto nivel y se pase el juego sin desafíos». Con un mínimo del 90 % del más fuerte. Antes fue la media de los tres mejores y la de los dos mejores, con un mínimo del 85 %.
 - Entrenadores normales: un sorteo por entrenador, para tener «momentos en los que te sientas superior y otros que te sientas con dificultad». El máximo baja del 115 % al 110 %, y el sorteo se reparte en cuatro tramos con pesos distintos para «evitar excesos de ese sentimiento».
-- Líderes: el equipo sigue en el 95–105 % y la estrella baja del 110–120 % al 105–110 %. Su referencia no baja del 95 % del más fuerte, porque «con la media de pokemons, puedo hacerme un lider entero con 6 pokemon y yo con el de 76».
+- Líderes, el 22 de diciembre: el equipo sigue en el 95–105 % y la estrella baja del 110–120 % al 105–110 %. Su referencia no baja del 95 % del más fuerte, porque «con la media de pokemons, puedo hacerme un lider entero con 6 pokemon y yo con el de 76».
+- Líderes, Alto Mando y Campeones, el 23 de diciembre: «quiero que los niveles altos tengan la mayor probabilidad». El tramo superior sale tres veces más que el similar y la estrella «va a ser 110% en todos los líderes, liga y campeones». Forma parte de la [revisión de la dificultad](DIFICULTAD.md).
 
 ## La regla
 
 | Quién | Equipo | Pokémon estrella |
 |---|---|---|
 | Entrenadores normales | Un sorteo del 85–110 % de la referencia para todo el equipo, por tramos | No tienen |
-| Líderes, Alto Mando y Campeones | Un sorteo del 95–105 % para todo el equipo | Del 105–110 %, con sorteo propio |
+| Líderes, Alto Mando y Campeones | Un sorteo del 95–110 % para todo el equipo, por tramos | Siempre al 110 % |
 
 | Entrenadores normales | Tramo | Frecuencia |
 |---|---|---|
@@ -22,19 +23,24 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 | Igualados | 95–105 % | 60 % |
 | Duros | 106–110 % | 20 % |
 
+| Líderes, Alto Mando y Campeones | Tramo | Frecuencia |
+|---|---|---|
+| Similares | 95–105 % | 25 % |
+| Superiores | 106–110 % | 75 % |
+
 - **Referencia.** Es tres cuartos del nivel del Pokémon más fuerte del equipo más un cuarto del segundo, o el nivel del único que haya, redondeado al nivel más cercano. Nunca baja del 90 % del más fuerte con los entrenadores normales, ni del 95 % con los líderes, el Alto Mando y los Campeones. Cuentan los debilitados. No cuentan los huevos ni el PC.
 - **Variación.** Cada Pokémon se separa como máximo dos niveles del sorteo de su entrenador, sin salirse del intervalo completo. Puede pasar de un tramo al de al lado.
-- **Pokémon estrella.** Es el de mayor nivel en el equipo original, y el último si hay empate. En todos los líderes, Alto Mando y Campeones coincide con el último del equipo.
-- **Redondeo.** El límite inferior se redondea hacia arriba y el superior hacia abajo. El nivel máximo es 100. Por debajo del nivel 20 varios tramos dan el mismo nivel.
+- **Pokémon estrella.** Es el de mayor nivel en el equipo original, y el último si hay empate. Ningún compañero lo supera. En todos los líderes, Alto Mando y Campeones coincide con el último del equipo.
+- **Redondeo.** El límite inferior y la estrella se redondean hacia arriba, y el límite superior hacia abajo. El nivel máximo es 100. Por debajo del nivel 20 varios tramos dan el mismo nivel.
 
 | Equipo del jugador | Referencia normal | Entrenador normal | Referencia de líder | Líder | Estrella |
 |---|---|---|---|---|---|
 | 5 | 5 | 5 | 5 | 5 | 6 |
-| 20, 20, 20 | 20 | 17–22 | 20 | 19–21 | 21–22 |
-| 76, 68, 56 | 74 | 63–81 | 74 | 71–77 | 78–81 |
-| 76, 56, 50 | 71 | 61–78 | 73 | 70–76 | 77–80 |
-| 80, 78, 76, 60, 55, 50 | 80 | 68–88 | 80 | 76–84 | 84–88 |
-| 76 y cinco de nivel 30 | 69 | 59–75 | 73 | 70–76 | 77–80 |
+| 20, 20, 20 | 20 | 17–22 | 20 | 19–22 | 22 |
+| 76, 68, 56 | 74 | 63–81 | 74 | 71–81 | 82 |
+| 76, 56, 50 | 71 | 61–78 | 73 | 70–80 | 81 |
+| 80, 78, 76, 60, 55, 50 | 80 | 68–88 | 80 | 76–88 | 88 |
+| 76 y cinco de nivel 30 | 69 | 59–75 | 73 | 70–80 | 81 |
 | 100, 100, 100 | 100 | 85–100 | 100 | 95–100 | 100 |
 
 ## A quién se aplica
@@ -70,11 +76,11 @@ Es una partida por caso, y el programa juega peor que una persona. La columna «
 
 | Comprobación | Resultado |
 |---|---|
-| `test/battle/trainer_scaling.c` | 10/10. Cubre los intervalos y los tramos en los niveles 1 a 100, las dos referencias, el sorteo común, la frecuencia de cada tramo y la elección de la estrella |
-| `make check TESTS="Trainer"` | 58/58 |
-| `AdventuraTrainerScaling.lua`, en las dos ROM | 87/87 en cada una. Combates reales contra una ruta, un rival, dos entrenadores a la vez, líderes, Alto Mando, Campeón, una revancha, la Simulación de Líderes, la Copa de Hoenn, Battle Net y la Torre Batalla |
+| `test/battle/trainer_scaling.c` | 12/12. Cubre los intervalos y los tramos en los niveles 1 a 100, las dos referencias, el sorteo común, la frecuencia de cada tramo, la elección de la estrella y la frecuencia del mejor ataque |
+| `make check TESTS="Trainer"` | 60/60 |
+| `AdventuraTrainerScaling.lua`, en las dos ROM | 89/89 en cada una. Combates reales contra una ruta, un rival, dos entrenadores a la vez, líderes, Alto Mando, Campeón, una revancha, la Simulación de Líderes, la Copa de Hoenn, Battle Net y la Torre Batalla |
 | `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `LeaderRematchRegions.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
-| `Companions.lua` | 516/516 en la inglesa y 514/514 en la española |
+| `Companions.lua` | 676/676 en la inglesa y 674/674 en la española |
 | `DoubleBattleStress.lua`, en las dos ROM | 331/331 |
 | `LittleCupRules.lua`, en la ROM inglesa | 87/87 |
 | 72 recorridos obligatorios con combates, en la ROM inglesa | PASS con la regla anterior. No se han repetido todos con la nueva |
@@ -92,15 +98,4 @@ Una simulación propia, con equipos parejos del nivel 10 al 80, da como mucho un
 
 ## Tamaños y hashes
 
-| Artefacto | SHA-256 |
-|---|---|
-| ROM inglesa | `b1929a13b8607636f267c72fab7b2aedc7ebb4ec52d9c3c718e5414e3434115d` |
-| ROM española | `99adbd99652ccec5865e1314918b781b7581f5c47e24e2f3936d5a4f0ca8bd52` |
-
-| Recurso | ROM inglesa | ROM española |
-|---|---|---|
-| ROM | 23.103.176 B | 23.216.072 B |
-| EWRAM | 239.564 B | 239.564 B |
-| IWRAM | 28.220 B | 28.220 B |
-
-Las ROM no se publican en el repositorio.
+Están en el informe de la [dificultad](DIFICULTAD.md#tamaños-y-hashes).
