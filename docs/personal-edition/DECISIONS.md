@@ -6,6 +6,8 @@ Franer elige que Golpe Cabeza funcione «en Hoenn y en Kanto», sin palmeras. La
 
 El 23 de diciembre de 2026 Franer pide más dificultad porque el comienzo es sencillo. Elige que los entrenadores usen su mejor ataque el 85 % de los turnos, sin tocar a los que ya lo hacen siempre, los enemigos el 90 %, los líderes el 95 % y el Alto Mando y los Campeones el 100 %. Dobla las curas de quien ya las lleva. Da más peso a los niveles altos de líderes, Alto Mando y Campeones y fija su estrella al 110 %. Aprueba los equipos nuevos y mantiene a Petra y a Nívea sin suavizar. Después pide que ningún rival duro quede rebajado, que Claydol lleve Terremoto y que el Alto Mando obligue a pensar una estrategia. [Informe](DIFICULTAD.md)
 
+Tras probar la v1.2 el mismo día, Franer descarta subir más los niveles y pide IV y EV. Fija los de los entrenadores en el 40–80 % y el 60 %, los de los líderes en el 80–100 % y el 80 %, los del Alto Mando en el 100 % y el 90 % y los de los Campeones en el 100 %. Los reclutas de los equipos malvados tienen 2 IV y ningún EV, porque no cuidan a sus Pokémon. Los salvajes no cambian. Quiere que un rival de nivel inferior sea un placer y uno de nivel superior obligue a usar objetos, curas y estrategia.
+
 ## Clima en Hoenn y Kanto, amanecer y noche más clara
 
 Franer no había visto lluvia ni nieve en Hoenn. La decisión V32-10 limitaba el clima variable a los «mapas sin clima fijo», y casi todo Hoenn y Kanto quedaba fuera por su `WEATHER_SUNNY` de serie. Se interpreta como cielo normal, no como clima fijo. Las probabilidades aprobadas no cambian. El primer día es siempre despejado: Franer lo acepta para que las partidas nuevas empiecen con sol. [Informe](CLIMA.md)

@@ -4,7 +4,7 @@ Los árboles de las tres regiones responden, en las dos ROM. Falta la prueba de 
 
 ## Dificultad de líderes y entrenadores
 
-Aprobada por Franer el 23 de diciembre de 2026 y presente en las dos ROM. Falta su prueba en partida. [Informe](DIFICULTAD.md)
+Aprobada por Franer el 23 de diciembre de 2026 y presente en las dos ROM, con los IV y EV que Franer fijó ese día. Falta la prueba en partida de los IV y EV. [Informe](DIFICULTAD.md)
 
 ## Clima en Hoenn y Kanto, amanecer y noche más clara
 

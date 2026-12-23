@@ -1,6 +1,6 @@
 ## Dificultad de líderes y entrenadores
 
-`GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, da a cada clase la frecuencia con la que usa su mejor ataque, y `BattleAI_ChooseMoveIndex()` la sortea en cada turno. `TRAINER_ITEM_COPIES` dobla los objetos al empezar el combate. [Informe](DIFICULTAD.md#datos-técnicos)
+`GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, da a cada clase la frecuencia con la que usa su mejor ataque, y `BattleAI_ChooseMoveIndex()` la sortea en cada turno. `TRAINER_ITEM_COPIES` dobla los objetos al empezar el combate. `GetTrainerClassTraining()`, en `src/trainer_scaling.c`, da a cada clase sus IV y EV, y `ScaleOpponentParty()` los aplica antes de ajustar el nivel. [Informe](DIFICULTAD.md#datos-técnicos)
 
 ## Amanecer y clima en Hoenn y Kanto
 

@@ -4,7 +4,7 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraTrainerScaling")
 
 local trainer = {calvin = 318, calvinRematch = 328, roxanne = 265, tateLiza = 271,
-  brendan = 520, sidney = 261, wallace = 335}
+  brendan = 520, sidney = 261, wallace = 335, brawly = 266, aquaGrunt = 10}
 local species = {alakazam = 65, geodude = 74, golem = 76, raichu = 26, xatu = 178,
   treecko = 252, poochyena = 261, mightyena = 262, nosepass = 299, latias = 380,
   lunatone = 337, solrock = 338, claydol = 344, cradily = 346, armaldo = 348,
@@ -20,6 +20,38 @@ local function readSpecies(mon)
   local personality = F.r32(mon)
   local growth = F.r8(S.sSubstructOffsets + personality % 24)
   return (F.r32(mon + 32 + growth * 12) ~ personality ~ F.r32(mon + 4)) & 2047
+end
+
+-- Lowest and highest IV and EV of a Trainer's team.
+local function training(trainerId)
+  local ivLow, ivHigh, evLow, evHigh = 99, 0, 999, 0
+  for slot = 0, 5 do
+    local mon = party(trainerId, slot)
+    if readSpecies(mon) ~= 0 then
+      local personality = F.r32(mon)
+      local key = personality ~ F.r32(mon + 4)
+      local function word(substruct, index)
+        local place = F.r8(S.sSubstructOffsets + substruct * 24 + personality % 24)
+        return F.r32(mon + 32 + place * 12 + index * 4) ~ key
+      end
+      local evs = {word(2, 0), word(2, 1)}
+      local ivs = word(3, 1)
+      for stat = 0, 5 do
+        local iv = (ivs >> (stat * 5)) & 31
+        local ev = (evs[stat // 4 + 1] >> (stat % 4 * 8)) & 255
+        ivLow, ivHigh = math.min(ivLow, iv), math.max(ivHigh, iv)
+        evLow, evHigh = math.min(evLow, ev), math.max(evHigh, ev)
+      end
+    end
+  end
+  return ivLow, ivHigh, evLow, evHigh
+end
+
+local function verifyTraining(label, trainerId, ivFrom, ivTo, ev)
+  local ivLow, ivHigh, evLow, evHigh = training(trainerId)
+  F.check(label .. ": IVs " .. ivFrom .. "–" .. ivTo .. " and " .. ev .. " EVs in each stat",
+    ivLow >= ivFrom and ivHigh <= ivTo and evLow == ev and evHigh == ev,
+    string.format("IVs %d-%d EVs %d-%d", ivLow, ivHigh, evLow, evHigh))
 end
 
 local function setExperience(mon, value)
@@ -267,6 +299,7 @@ F.run(function()
   if atBattle("Calvin", function() trainerBattle(trainer.calvin) end) then
     local original = verifyTeam("Calvin", 1, tostring(species.poochyena))
     F.check("Calvin looks for the best move", enemyAI() == 7, tostring(enemyAI()))
+    verifyTraining("Calvin", 1, 12, 25, 51)
     -- Keep the fight going while exercising a genuine command/turn, and change
     -- the player's reference in the party only. Enemy level writes are never used.
     F.w8(party(0, 2) + S.Pokemon.level, 90)
@@ -275,27 +308,31 @@ F.run(function()
     F.check("enemy level stays fixed during the turn", table.concat(afterwards, ",") == original)
   end
 
-  -- The same turn with different random sequences shows how often each move is chosen.
+  -- The same turn with different random sequences shows how often each move is chosen. Each roll
+  -- also gives the Trainer new levels and IVs.
   local intro = F.out .. "intro.ss"
-  local function choices(label, id)
-    client.loadstate(start)
-    F.w32(S.gRngValue, 0x427)
-    trainerBattle(id)
+  local function choices(label, id, rolls)
+    rolls = rolls or 1
     local foe = S.gBattleMons + S.BattlePokemon.size
-    for _ = 1, 3000 do
-      if F.cb2() == (S.BattleMainCB2 & ~1) and F.r16(foe + S.BattlePokemon.maxHP) > 0 then break end
-      F.idle(1)
-    end
-    client.savestate(intro)
-    local count, most, total = {}, 0, 60
-    for seed = 1, total do
-      client.loadstate(intro)
-      F.w32(S.gRngValue, seed * 0x9E3779B1 & 0xFFFFFFFF)
-      if not awaitBattle() then break end
-      F.idle(30)
-      local move = F.r16(S.gChosenMoveByBattler + 2)
-      count[move] = (count[move] or 0) + 1
-      most = math.max(most, count[move])
+    local count, most, total = {}, 0, rolls == 1 and 60 or rolls * 20
+    for roll = 1, rolls do
+      client.loadstate(start)
+      F.w32(S.gRngValue, 0x427 * roll)
+      trainerBattle(id)
+      for _ = 1, 3000 do
+        if F.cb2() == (S.BattleMainCB2 & ~1) and F.r16(foe + S.BattlePokemon.maxHP) > 0 then break end
+        F.idle(1)
+      end
+      client.savestate(intro)
+      for seed = 1, total // rolls do
+        client.loadstate(intro)
+        F.w32(S.gRngValue, seed * 0x9E3779B1 & 0xFFFFFFFF)
+        if not awaitBattle() then break end
+        F.idle(30)
+        local move = F.r16(S.gChosenMoveByBattler + 2)
+        count[move] = (count[move] or 0) + 1
+        most = math.max(most, count[move])
+      end
     end
     local detail = {}
     for move, times in pairs(count) do detail[#detail + 1] = move .. "x" .. times end
@@ -306,10 +343,11 @@ F.run(function()
   F.check("Calvin usually, but not always, uses the best move", often >= 70 and often < 100, detail)
   often, detail = choices("Sidney", 261)
   F.check("Sidney always uses the best move", often == 100, detail)
-  -- Xatu, beside Claydol, is immune to Earthquake (move 89).
-  _, detail = choices("Claydol", trainer.tateLiza)
+  -- Xatu, beside Claydol, is immune to Earthquake (move 89). Psychic also knocks out one of the two
+  -- Alakazam, so Claydol picks it at times.
+  _, detail = choices("Claydol", trainer.tateLiza, 4)
   local quakes = tonumber((" " .. detail):match(" 89x(%d+)")) or 0
-  F.check("Claydol opens with Earthquake beside Xatu", quakes >= 48, detail)
+  F.check("Claydol opens with Earthquake beside Xatu", quakes >= 54, detail)
 
   client.loadstate(start)
   for slot = 0, 5 do F.w8(party(0, slot) + S.Pokemon.level, 0) end
@@ -323,6 +361,7 @@ F.run(function()
   if atBattle("Roxanne with old Hard bit", function() trainerBattle(trainer.roxanne) end) then
     firstRoll = verifyBoss("Roxanne normal", 1, "74,347,345,299")
     F.check("Roxanne retains the normal AI flags", enemyAI() == 7, tostring(enemyAI()))
+    verifyTraining("Roxanne", 1, 25, 25, 68)
   end
   if atBattle("Roxanne with old Easy bit", function() var(legacyDifficulty, 0); trainerBattle(trainer.roxanne) end, 0x711) then
     local secondRoll = verifyBoss("Roxanne later battle", 1, "74,347,345,299")
@@ -368,9 +407,17 @@ F.run(function()
   if atBattle("Route 103 rival", function() trainerBattle(trainer.brendan) end) then
     verifyTeam("Brendan", 1, tostring(species.treecko))
   end
+  if atBattle("Brawly", function() trainerBattle(trainer.brawly) end) then
+    verifyBoss("Brawly", 1, "214,286,302,296")
+    verifyTraining("Brawly", 1, 25, 25, 68)
+  end
+  if atBattle("Team Aqua grunt", function() trainerBattle(trainer.aquaGrunt) end) then
+    verifyTraining("Team Aqua grunt", 1, 2, 2, 0)
+  end
   if atBattle("Tate and Liza", function() trainerBattle(trainer.tateLiza) end) then
     F.check("gym battle is doubles", F.battlers() == 4 and F.battleFlags() & 1 ~= 0)
     verifyBoss("double gym roster", 1, "344,178,337,326,97,338")
+    verifyTraining("Tate and Liza", 1, 30, 30, 68)
   end
   if atBattle("two trainers", function() trainerBattle(trainer.calvin, trainer.calvinRematch) end) then
     verifyTeam("first trainer in doubles", 1, tostring(species.poochyena))
@@ -378,9 +425,11 @@ F.run(function()
   end
   if atBattle("Sidney", function() trainerBattle(trainer.sidney) end) then
     verifyBoss("Elite Four", 1, "262,275,332,342,229,359")
+    verifyTraining("Elite Four", 1, 31, 31, 76)
   end
   if atBattle("Wallace", function() trainerBattle(trainer.wallace) end) then
     verifyBoss("Champion", 1, nil)
+    verifyTraining("Champion", 1, 31, 31, 85)
     local _, levels = roster(1)
     F.check("champion has six opponents", #levels == 6)
   end

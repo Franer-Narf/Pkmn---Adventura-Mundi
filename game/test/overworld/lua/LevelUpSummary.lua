@@ -337,8 +337,10 @@ local function catchAndCheck(tag, acceptNickname, fullParty, swapLead)
   return shown
 end
 
--- A level-18 Psyduck, low enough to obey without badges, beats a level-2 Magikarp: far too little EXP for the next level.
+-- A level-18 Psyduck, which always obeys with the first Hoenn badge, beats a level-2 Magikarp: far too little EXP for the next level.
 local function winWithoutLevels()
+  local badge = F.sb1() + S.SaveBlock1.flags + 0x94F // 8
+  F.w8(badge, F.r8(badge) | 1 << 0x94F % 8) -- FLAG_BADGE01_GET
   for off = 0, PARTY_SIZE * S.Pokemon.size - 4, 4 do F.w32(S.gParties + off, 0) end
   F.w8(S.gPartiesCount, 0)
   local fn = S.ScrCmd_createmon | 1
