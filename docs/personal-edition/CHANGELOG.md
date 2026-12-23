@@ -1,6 +1,6 @@
 ## Ropa de «censurado» y «censurada»
 
-«censurado» viste de negro, con pantalón largo y una gorra negra sin Poké Ball ni franja amarilla. «censurada» viste de blanco, con pantalón largo, cinturón y bolsa negros, toques negros en el pañuelo y el pelo más oscuro y algo rizado. [Informe](ROPA.md)
+«censurado» viste de negro, con pantalón largo y una gorra negra sin Poké Ball ni franja amarilla. «censurada» viste de blanco, con pantalón largo, cinturón y bolsa negros, el ribete del chaleco oscuro, toques negros en el pañuelo y el pelo más oscuro y algo rizado. [Informe](ROPA.md)
 
 ## Seis grupos de dificultad
 

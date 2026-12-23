@@ -14,6 +14,7 @@ Es el aspecto masculino de Johto.
 Es el aspecto femenino de Hoenn.
 
 - Ropa y pantalón largo blancos, con cinturón y bolsa negros.
+- Chaleco con el ribete oscuro donde el original lo llevaba blanco: la línea del centro, que se curva por el pecho y tiene el tono de los bordes del pantalón, y los bordes de abajo, en negro. En las miniaturas de frente solo se ve la línea.
 - Pañuelo blanco con una banda negra en el borde y un toque negro en las puntas.
 - Pelo castaño muy oscuro y algo rizado. En las miniaturas del mapa los rizos son solo reflejos alternos.
 
