@@ -2717,6 +2717,10 @@ static u8 GetDynamicWeather(void)
     };
     u8 roll = Crc32B((const u8 *)seedParts, sizeof(seedParts)) % 100;
 
+    // Every new game starts under a clear sky.
+    if (day == 0 && daytime)
+        return clear;
+
     if (daytime)
     {
         if (roll < 60) return clear;

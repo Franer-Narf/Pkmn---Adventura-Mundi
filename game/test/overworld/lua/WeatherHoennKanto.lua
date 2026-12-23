@@ -10,8 +10,8 @@ local F=require("lib").new(S,"WeatherHoennKanto")
 local SUNNY,RAIN,SNOW,INTENSE_SUN=2,3,4,12
 local MORNING_MINUTE=8
 local USM_ICO_BAG=2
--- Days with that forecast by day (see GetDynamicWeather).
-local HOENN={{0,RAIN},{1,SNOW},{3,SUNNY},{12,INTENSE_SUN}}
+-- Days with that forecast by day (see GetDynamicWeather). The first day is always clear.
+local HOENN={{0,SUNNY},{2,RAIN},{1,SNOW},{3,SUNNY},{12,INTENSE_SUN}}
 local KANTO={{13,RAIN},{3,SNOW},{0,SUNNY},{2,INTENSE_SUN}}
 
 local function saved() return F.r8(F.sb1()+0x2E) end
@@ -71,15 +71,15 @@ F.run(function()
  F.holdWildSpawns()
  forecast("Route 101",HOENN,0,16,10,10)
  forecast("Pallet Town",KANTO,37,0,10,10)
- setDay(0)
+ setDay(5)
  F.check("Route 101 on a rainy day",warp(0,16,10,10) and saved()==RAIN)
- F.setLocalTime(21,58,1);F.idle(500)
+ F.setLocalTime(21,58,6);F.idle(500)
  F.check("clear night after it, in place",saved()==SUNNY,"weather="..saved())
- setDay(0)
+ setDay(2)
  F.check("Route 123 keeps its weather",warp(0,38,20,10) and saved()==SUNNY,"weather="..saved())
  F.check("Sootopolis keeps its weather",warp(0,7,30,30) and saved()==SUNNY,"weather="..saved())
- busyMenu("route116_rain",0,0,31,26,7)
- busyMenu("slateport_rain",0,0,1,26,30)
+ busyMenu("route116_rain",2,0,31,26,7)
+ busyMenu("slateport_rain",2,0,1,26,30)
  busyMenu("slateport_snow",1,0,1,26,30)
  F.finish()
 end)

@@ -1,6 +1,6 @@
 ## Clima en Hoenn y Kanto, amanecer y noche más clara
 
-Franer no había visto lluvia ni nieve en Hoenn. La decisión V32-10 limitaba el clima variable a los «mapas sin clima fijo», y casi todo Hoenn y Kanto quedaba fuera por su `WEATHER_SUNNY` de serie. Se interpreta como cielo normal, no como clima fijo. Las probabilidades aprobadas no cambian. [Informe](CLIMA.md)
+Franer no había visto lluvia ni nieve en Hoenn. La decisión V32-10 limitaba el clima variable a los «mapas sin clima fijo», y casi todo Hoenn y Kanto quedaba fuera por su `WEATHER_SUNNY` de serie. Se interpreta como cielo normal, no como clima fijo. Las probabilidades aprobadas no cambian. El primer día es siempre despejado: Franer lo acepta para que las partidas nuevas empiecen con sol. [Informe](CLIMA.md)
 
 Franer pide que la luz cambie «del día a la noche y viceversa» y «ligeramente clarear» la noche. El amanecer es «reaprovechar el atardecer para darle un minuto de la mañana»: el primer minuto de juego de cada día. El tono de la noche lo eligió Claude. [Informe](ATARDECER.md)
 
