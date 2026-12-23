@@ -1,7 +1,7 @@
--- Pay Day payout message against the real wallet delta.
+-- Pay Day payout message against the real bank delta.
 -- gPaydayMoney is a u16 pot capped at 65535, but Cmd_givepaydaymoney multiplies it by the money
 -- multiplier (Amulet Coin or Luck Incense, Happy Hour) before paying, so the payout can exceed
--- 65535. The "picked up" line must print the amount actually added to the wallet.
+-- 65535. The "picked up" line must print the amount actually added to the bank.
 -- Setup: a level 10 Meowth holding an Amulet Coin knows only Pay Day and faces a level 2 wild
 -- Pidgey. The pot is seeded to 40000 after the battle starts, standing in for many earlier Pay
 -- Day uses in a long battle. Move choice and the post-battle messages use real input.
@@ -76,6 +76,7 @@ F.run(function()
   elseif not F.boot(100) then F.check("boot", false); F.finish(); return end
   giveMeowth()
   F.check("Meowth is the only party member", F.r8(S.gPartiesCount) == 1, "party=" .. F.r8(S.gPartiesCount))
+  if not checkBank then B.put(WALLET, 0) end
   F.w32(F.sb1() + S.SaveBlock1.money, WALLET ~ F.r32(F.sb2() + S.SaveBlock2.encryptionKey))
   if not F.check("wild battle starts", startWild()) then F.finish(); return end
   local ready = false
@@ -105,10 +106,10 @@ F.run(function()
     F.idle(1)
   end
   F.check("battle returns to the field", F.ow())
-  local delta = F.money() - WALLET
+  local delta = B.word() - (0x80000000 | (checkBank and 888 or 0))
+  F.check("Pay Day leaves the wallet alone", F.money() == WALLET, "money=" .. F.money())
   F.check("Amulet Coin doubled a payout past the u16 range", delta >= 2 * SEED, "delta=" .. delta)
   F.check("Pay Day message was shown", printed ~= nil)
-  F.check("Pay Day message prints the wallet delta", printed == delta, "printed=" .. tostring(printed) .. " delta=" .. delta)
-  if checkBank then F.check("Pay Day bypasses the enabled auto-save account",B.word()==0x80000000|888) end
+  F.check("Pay Day message prints the bank delta", printed == delta, "printed=" .. tostring(printed) .. " delta=" .. delta)
   F.finish()
 end)

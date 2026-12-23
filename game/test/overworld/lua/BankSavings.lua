@@ -1,4 +1,5 @@
 -- Toggle the shared account preference and recover two ordinary save generations.
+-- For ROMs up to v1.3: v1.4 removed the preference and its menu row.
 local here=(debug.getinfo(1,"S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path=here.."?.lua;"..package.path
 local S=require("symbols")

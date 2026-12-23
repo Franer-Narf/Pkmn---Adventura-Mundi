@@ -2926,6 +2926,7 @@ BattleScript_LocalBattleLostPrintWhiteOut::
 	printstring STRINGID_PLAYERWHITEOUT
 	waitmessage B_WAIT_TIME_LONG
 .if B_WHITEOUT_MONEY >= GEN_4
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_NO_MONEY_LOST, BattleScript_LocalBattleLostNoMoney
 	jumpifbattletype BATTLE_TYPE_TRAINER, BattleScript_LocalBattleLostEnd
 	printstring STRINGID_PLAYERWHITEOUT2_WILD
 	waitmessage B_WAIT_TIME_LONG
@@ -2935,6 +2936,7 @@ BattleScript_LocalBattleLostPrintWhiteOut::
 BattleScript_LocalBattleLostEnd::
 	printstring STRINGID_PLAYERWHITEOUT2_TRAINER
 	waitmessage B_WAIT_TIME_LONG
+BattleScript_LocalBattleLostNoMoney::
 	printstring STRINGID_PLAYERWHITEOUT3
 	waitmessage B_WAIT_TIME_LONG
 	end2
@@ -4314,7 +4316,7 @@ BattleScript_MoveUsedIsConfusedNoMore::
 	return
 
 BattleScript_PrintPayDayMoneyString::
-	printstring STRINGID_PLAYERPICKEDUPMONEY
+	printfromtable gPayDayMoneyStringIds
 	waitmessage B_WAIT_TIME_LONG
 	return
 
@@ -6291,11 +6293,13 @@ BattleScript_QuestionForfeitBattle::
 BattleScript_ForfeitBattleGaveMoney::
 	getmoneyreward
 .if B_WHITEOUT_MONEY >= GEN_4
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_NO_MONEY_LOST, BattleScript_ForfeitBattleEnd
 	printstring STRINGID_PLAYERWHITEOUT2_TRAINER
 .else
 	printstring STRINGID_PLAYERWHITEOUT3
 .endif
 	waitmessage B_WAIT_TIME_LONG
+BattleScript_ForfeitBattleEnd:
 	end2
 
 BattleScript_Attackstring::

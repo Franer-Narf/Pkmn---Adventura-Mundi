@@ -1,3 +1,7 @@
+## Banco activo desde el inicio
+
+El 23 de diciembre de 2026 Franer pide que el banco comience «activo desde el inicio de la partida», que el ahorro sea «íntegro al banco» y que solo haya efectivo «cuando venda objetos o lo extraiga de la cuenta». Sustituye a la apertura explícita y al ahorro del 25 % con opción de quitarlo (RF-26, V32-09, O-08, 6.2 y 7.7). El interés del 2 %, los topes y los premios de los campeonatos no cambian. Decisiones técnicas: los 3000 ₽ iniciales empiezan en el banco; Día de Pago también ingresa; el Magikarp que compra el pescador del Lago de la Furia es una venta y se cobra en efectivo; si el banco está lleno, lo que no cabe va a la cartera; una partida anterior conserva su efectivo y se le abre la cuenta al continuar. **Falta que Franer confirme** que al perder un combate solo se pierda efectivo, sin tocar el banco. [Informe](BANCO.md)
+
 ## Colores de los montañeros
 
 El 23 de diciembre de 2026 Franer pide cambiar ligeramente a los montañeros, porque sus «colores rositas y claros no tienen nada que ver con su aspecto». Los tonos los eligió Claude a partir de la imagen de combate y Franer los aprobó ese mismo día. [Informe](MONTANEROS.md)

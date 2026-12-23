@@ -17,10 +17,9 @@
 
 enum
 {
-    BANK_MENU_AUTO_SAVE = 2,
-    BANK_MENU_EXIT,
+    BANK_MENU_EXIT = 2,
     BANK_MENU_WIDTH = 18,
-    BANK_MENU_HEIGHT = 12,
+    BANK_MENU_HEIGHT = 10,
     BANK_AMOUNT_X = 8,
     BANK_AMOUNT_Y = 39,
 };
@@ -47,11 +46,7 @@ static const u8 sText_Cash[] = _("Cash");
 static const u8 sText_Balance[] = _("Bank balance");
 static const u8 sText_Deposit[] = _("Deposit");
 static const u8 sText_Withdraw[] = _("Withdraw");
-static const u8 sText_AutoSaveOn[] = _("Auto-save ON");
-static const u8 sText_AutoSaveOff[] = _("Auto-save OFF");
 static const u8 sText_Exit[] = _("Back");
-static const u8 sText_Open[] = _("Open a bank account for free?");
-static const u8 sText_Opened[] = _("Your bank account is open.");
 static const u8 sText_Unavailable[] = _("Bank data is unavailable.");
 static const u8 sText_NoCash[] = _("You have no cash to deposit.");
 static const u8 sText_NoFunds[] = _("Your bank balance is zero.");
@@ -68,7 +63,6 @@ static void BankMenu_Show(u8 taskId);
 static void BankMenu_ProcessInput(u8 taskId);
 static void BankMenu_SelectAmount(u8 taskId);
 static void BankMenu_ConfirmInput(u8 taskId);
-static void BankMenu_OpenInput(u8 taskId);
 
 static void PrintRow(u8 window, const u8 *label, u32 amount, u8 y)
 {
@@ -118,7 +112,7 @@ static void BankMenu_Exit(u8 taskId)
     ReshowPlayerPC(taskId);
 }
 
-static void BankMenu_ShowAt(u8 taskId, u8 cursor)
+static void BankMenu_Show(u8 taskId)
 {
     u8 window = gTasks[taskId].tWindow;
 
@@ -140,58 +134,29 @@ static void BankMenu_ShowAt(u8 taskId, u8 cursor)
     }
     AddTextPrinterParameterized(window, FONT_NORMAL, sText_Deposit, 8, 31, TEXT_SKIP_DRAW, NULL);
     AddTextPrinterParameterized(window, FONT_NORMAL, sText_Withdraw, 8, 47, TEXT_SKIP_DRAW, NULL);
-    AddTextPrinterParameterized(window, FONT_NORMAL, Bank_IsAutoSaveEnabled() ? sText_AutoSaveOn : sText_AutoSaveOff,
-        8, 63, TEXT_SKIP_DRAW, NULL);
-    AddTextPrinterParameterized(window, FONT_NORMAL, sText_Exit, 8, 79, TEXT_SKIP_DRAW, NULL);
-    InitMenuNormal(window, FONT_NORMAL, 0, 31, 16, 4, cursor);
+    AddTextPrinterParameterized(window, FONT_NORMAL, sText_Exit, 8, 63, TEXT_SKIP_DRAW, NULL);
+    InitMenuNormal(window, FONT_NORMAL, 0, 31, 16, 3, 0);
     CopyWindowToVram(window, COPYWIN_FULL);
     gTasks[taskId].func = BankMenu_ProcessInput;
-}
-
-static void BankMenu_Show(u8 taskId)
-{
-    BankMenu_ShowAt(taskId, 0);
 }
 
 static void BankMenu_ShowYesNo(u8 taskId)
 {
     DisplayYesNoMenuWithDefault(1);
-    gTasks[taskId].func = gTasks[taskId].tWindow == WINDOW_NONE ? BankMenu_OpenInput : BankMenu_ConfirmInput;
+    gTasks[taskId].func = BankMenu_ConfirmInput;
 }
 
 void PlayerPC_Bank(u8 taskId)
 {
     gTasks[taskId].tWindow = WINDOW_NONE;
-    switch (Bank_GetAccount(NULL))
+    if (Bank_OpenAccount())
     {
-    case BANK_ACCOUNT_OPEN:
         ClearDialogWindowAndFrameToTransparent(0, TRUE);
         BankMenu_Show(taskId);
-        break;
-    case BANK_ACCOUNT_CLOSED:
-        DisplayItemMessageOnField(taskId, sText_Open, BankMenu_ShowYesNo);
-        break;
-    case BANK_ACCOUNT_INVALID:
-        DisplayItemMessageOnField(taskId, sText_Unavailable, BankMenu_Exit);
-        break;
     }
-}
-
-static void BankMenu_OpenInput(u8 taskId)
-{
-    switch (Menu_ProcessInputNoWrapClearOnChoose())
+    else
     {
-    case MENU_NOTHING_CHOSEN:
-        break;
-    case 0:
-        if (Bank_OpenAccount())
-            DisplayItemMessageOnField(taskId, sText_Opened, BankMenu_Show);
-        else
-            DisplayItemMessageOnField(taskId, sText_Unavailable, BankMenu_Exit);
-        break;
-    default:
-        BankMenu_Exit(taskId);
-        break;
+        DisplayItemMessageOnField(taskId, sText_Unavailable, BankMenu_Exit);
     }
 }
 
@@ -260,12 +225,6 @@ static void BankMenu_ProcessInput(u8 taskId)
     if (choice == MENU_B_PRESSED || choice == BANK_MENU_EXIT)
     {
         BankMenu_Exit(taskId);
-        return;
-    }
-    if (choice == BANK_MENU_AUTO_SAVE)
-    {
-        Bank_SetAutoSaveEnabled(!Bank_IsAutoSaveEnabled());
-        BankMenu_ShowAt(taskId, BANK_MENU_AUTO_SAVE);
         return;
     }
 

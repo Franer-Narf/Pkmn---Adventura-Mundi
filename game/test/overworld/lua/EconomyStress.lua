@@ -10,7 +10,7 @@
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/EconomyStress.lua <rom>
 -- PW_ECON_ONLY=<text> (runner --env) runs only the scenarios whose tag contains <text>.
--- PW_ECON_BANK_SALE=1 uses a Continue fixture and only checks that sales bypass auto-save.
+-- PW_ECON_BANK_SALE=1 uses a Continue fixture and only checks that sales pay cash.
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -300,7 +300,10 @@ local function battleToField(tag, pattern, budget)
     if t ~= lastText then lastText = t; if TRACE then F.L("  text: " .. t) end end
     for _, pat in ipairs(type(pattern) == "table" and pattern or { pattern }) do
       local n = t:match(pat)
-      if n then seen = tonumber(n) end
+      if n then
+        if not seen then F.idle(60); F.shot(tag:gsub("%W", "_") .. "_message") end
+        seen = tonumber(n)
+      end
     end
     if f % 20 == 0 then F.press(leftField and F.ow() and "B" or "A", 2) else F.idle(1) end
     if f % 60 == 0 and F.reportCrash(tag) then return false, seen, "crash screen" end
@@ -359,11 +362,11 @@ F.run(function()
       setSlot(POCKET_ITEMS, 0, ITEM_NUGGET, 2)
       B.put(1000, 888)
       if F.check("the shop opens its real sell bag", openSell(), state()) then
-        sellTopAtMax("sale without auto-save")
+        sellTopAtMax("sale in cash")
         F.check("leaves the shop", leaveShop())
         F.check("both Nuggets were sold for 10000 in the wallet", qty(ITEM_NUGGET) == 0 and F.money() == 11000,
           string.format("held=%d wallet=%d", qty(ITEM_NUGGET), F.money()))
-        F.check("the sale bypasses the enabled auto-save account", B.word() == (0x80000000 | 888))
+        F.check("the sale does not go to the bank", B.word() == (0x80000000 | 888))
       end
     end
     F.finish()
@@ -511,25 +514,23 @@ F.run(function()
   -- Battles need a party.
   F.check("debug Set Party gave a party", setParty() > 0, "n=" .. F.r8(S.gPartiesCount))
 
-  -- Trainer prize money into a full or nearly full wallet.
-  for _, c in ipairs({ { "prize at the cap", MAX_MONEY }, { "prize just under the cap", MAX_MONEY - 9 },
-                       { "prize from empty", 0 } }) do
-    local tag, wallet = c[1], c[2]
+  -- Trainer prize money goes whole to the bank, whatever the wallet holds.
+  for _, c in ipairs({ { "prize with a full wallet", MAX_MONEY, 75000000 }, { "prize from empty", 0, 0 } }) do
+    local tag, wallet, bank = c[1], c[2], c[3]
     scenario(tag, function()
       toHub(); healParty()
       setMoney(wallet)
+      F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0x80000000 | bank)
       if not F.check(tag .. ": trainer battle starts", startDebugTrainerBattle(), state()) then return end
       winTrainerBattle()
       local ok, shown, how = battleToField(tag, "You got%s*(%d+)")
       F.check(tag .. ": control returns", ok, tostring(how))
       F.check(tag .. ": battle won", F.outcome() == 1, "outcome=" .. F.outcome())
-      local prize = moneyBuffer()
-      F.L(string.format("  %s: wallet=%d prize=%d shown=%s money=%d", tag, wallet, prize, tostring(shown), F.money()))
-      local credited = F.money() - wallet
-      F.check(tag .. ": wallet gains the prize up to the cap",
-        wallet == 0 and credited > 0 or wallet > 0 and F.money() == MAX_MONEY,
-        string.format("money=%d credited=%d", F.money(), credited))
-      F.check(tag .. ": the buffer and message show the actual credit", prize == credited and shown == credited,
+      local credited = F.r32(F.sb2() + S.SaveBlock2.bankAccount) - (0x80000000 | bank)
+      F.L(string.format("  %s: wallet=%d shown=%s money=%d credited=%d", tag, wallet, tostring(shown), F.money(), credited))
+      F.check(tag .. ": the bank gains the prize and the wallet does not change",
+        credited > 0 and F.money() == wallet, string.format("money=%d credited=%d", F.money(), credited))
+      F.check(tag .. ": the message shows the actual credit", shown == credited,
         "shown=" .. tostring(shown))
     end)
   end
@@ -554,7 +555,8 @@ F.run(function()
         F.check(tag .. ": control returns", ok, tostring(how))
         F.check(tag .. ": charged min(wallet, rate x base)", F.money() == wallet - want,
           string.format("money=%d want=%d charge=%d", F.money(), wallet - want, charge))
-        F.check(tag .. ": the message shows the amount taken", shown == want, "shown=" .. tostring(shown))
+        -- With nothing to lose the message is skipped.
+        F.check(tag .. ": the message shows the amount taken", want == 0 and shown == nil or want > 0 and shown == want, "shown=" .. tostring(shown))
         F.check(tag .. ": the message buffer holds the amount taken", moneyBuffer() == want,
           "buffer=" .. moneyBuffer())
       end)

@@ -191,6 +191,7 @@ local function runConsole()
   if not F.check("the house opens on the current save version",
     F.grp()==101 and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16) then return end
   local initialCrops=crops()
+  B.put(5000,40) -- under 50 the bank pays no interest, whatever the test clock does
   local cash, bank=F.money(),B.word()
   local count=F.r8(S.gPartiesCount)
   if not F.check("the party has at least three members to exercise the editor",count>=3) then return end

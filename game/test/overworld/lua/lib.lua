@@ -206,6 +206,7 @@ function M.new(S, name, opts)
 
   -- money / BP (money is XORed with the SaveBlock2 encryption key)
   self.money = function() return r32(sb1() + S.SaveBlock1.money) ~ r32(sb2() + S.SaveBlock2.encryptionKey) end
+  self.setMoney = function(v) w32(sb1() + S.SaveBlock1.money, v ~ r32(sb2() + S.SaveBlock2.encryptionKey)) end
   self.bp = function() return r16(sb2() + S.SaveBlock2.bp) end
 
   -- crash screens, READ rather than inferred.

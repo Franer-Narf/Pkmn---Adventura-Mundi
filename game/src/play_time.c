@@ -119,7 +119,7 @@ void PlayTimeCounter_Start(void)
 
     AdventuraTime_Init();
     AdventuraTime_WrapVisibleHours();
-    Bank_UpdateInterest();
+    Bank_OpenAccount(); // Files from before v1.4 may still have it closed. Also settles the interest.
 }
 
 void PlayTimeCounter_Stop(void)

@@ -126,7 +126,6 @@ local function bankVisit(group, map, x, direction, expectedCash, expectedBank, o
   local sx, sy = F.pos()
   local B = bankPC
   if not B.warp(group, map, x, 2) or not B.openBank(false) then return false end
-  if open and not (B.await(B.opening) and B.choose(0)) then return false end
   if not (B.await(B.bank) and B.choose(direction) and B.await(B.selecting)) then return false end
   B.tap(open and "Select" or "Up")
   B.tap("A")
@@ -138,13 +137,14 @@ F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
   if checkBank then
-    F.check("a new game starts with the account closed and zero money in the bank", accountWord() == 0)
+    F.check("a new game starts with 3000 in the bank", accountWord() == (0x80000000 | 3000))
     F.w32(F.sb2() + S.SaveBlock2.bankAccount, bankWord)
   end
   if playBank then
-    initialCash = F.money()
-    if not F.check("Hoenn opens and deposits all cash at a real PC before League flags",
-      initialCash > 0 and accountWord() == 0 and bankVisit(2, 2, 10, 0, 0, initialCash, true)) then F.finish(); return end
+    initialCash = 5000
+    bankPC.put(initialCash, 0)
+    if not F.check("Hoenn deposits all cash at a real PC before League flags",
+      bankVisit(2, 2, 10, 0, 0, initialCash, true)) then F.finish(); return end
   end
   flag(0xDCF);flag(0xDD6);flag(0xDE3);flag(0xA4A);flag(0x94F);flag(0x95F);caught(107)
   F.check("controlled Hoenn party",givePartyMon())

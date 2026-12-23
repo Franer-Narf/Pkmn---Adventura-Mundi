@@ -2,6 +2,7 @@
 #include "vs_seeker.h"
 #include "clock.h"
 #include "new_game.h"
+#include "bank.h"
 #include "random.h"
 #include "renewable_hidden_items.h"
 #include "pokemon.h"
@@ -227,7 +228,8 @@ void NewGameInitData(void)
     ClearSecretBases();
     ClearBerryTrees();
     PrivateGarden_InitCrops();
-    SetMoney(&gSaveBlock1Ptr->money, 3000);
+    SetMoney(&gSaveBlock1Ptr->money, 0);
+    Bank_StartNewGame(); // The starting money is in the bank.
     SetCoins(0);
     ResetLinkContestBoolean();
     ResetGameStats();

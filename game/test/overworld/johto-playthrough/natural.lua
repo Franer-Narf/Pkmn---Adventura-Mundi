@@ -714,7 +714,7 @@ return function(F, N, S, here)
   function Nat.restock(target)
     local stocked = potionsCarried() >= (target or CFG.potionTarget or 6)
     if noDetour() or not N.free() or (stocked and not (shopMap(N.mapName()) and qty(C.ITEM_REVIVE) < 4)) then return end
-    local money = N.money()
+    local money = N.withdraw(60000)
     if money < 1500 then return end
     local here = N.header(F.grp(), F.mapn())
     local hasClerk = false
@@ -874,7 +874,7 @@ return function(F, N, S, here)
   -- of 120 misses more often than not, so top up at the nearest Mart before hunting.
   function Nat.restockBalls()
     if noDetour() or not N.free() or ballsLeft() >= 8 then return end
-    local money = N.money()
+    local money = N.withdraw(60000)
     if money < 1500 then return end
     local map = martMap()
     if not map then return end

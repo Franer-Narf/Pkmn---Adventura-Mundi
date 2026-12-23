@@ -155,7 +155,7 @@ end
 F.run(function()
   if F.check("boots through the real new-game or Continue menu", F.boot(nil,true)) then
     if mode=="fresh" then
-      F.check("new game begins with no account and no ownership",validSave() and B.word()==0 and not flag(ownership))
+      F.check("new game begins with its money in the bank and no ownership",validSave() and B.amounts(0,3000) and not flag(ownership))
     elseif mode=="interest" then
       purchaseWithInterest()
     elseif mode=="recovery" then

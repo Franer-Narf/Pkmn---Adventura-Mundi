@@ -418,9 +418,9 @@ local function run()
     F.check("pending prize forbids another registration without consuming it",
       choose(0) and cupMenu() and state().pending==(1<<desk.id) and state().seed==started.seed)
     if name=="johto" then
-      if not F.check("Save/Continue keeps the pending Johto prize and the closed account",
+      if not F.check("Save/Continue keeps the pending Johto prize and opens the account",
         exit() and B.saveContinue() and state().pending==(1<<desk.id) and state().status==3
-          and state().seed==started.seed and disciplineMoney(nil) and deskMenu(desk) and cupMenu()) then return end
+          and state().seed==started.seed and disciplineMoney(0) and deskMenu(desk) and cupMenu()) then return end
       local other=desks.kanto
       flag(other.league,true)
       if not F.check("a pending Johto prize leaves the Kanto entry available",
@@ -541,7 +541,7 @@ local function runPhase8()
         engineCall("CanEnter",0)==3 and playResults(2) and pair and B.saveContinue()
           and state().status==1 and state().wins==2 and state().seed==seed and state().tried==15
           and state().pending==7 and firstPair()==pair and identity()==members
-          and disciplineMoney(nil)) then return end
+          and disciplineMoney(0)) then return end
       F.shot("active-world-with-prizes")
       if not F.check("conventional Dome menu and cancel leave the World round intact",
         B.warp(26,18,5,11) and (function() F.face("Up");return cupMenu() end)()
@@ -557,16 +557,15 @@ local function runPhase8()
     end
     pending=pending|bit
     if not F.check("isolated prize after the native result transition for Cup "..i,
-      playResults(3) and state().status==3 and state().pending==pending and disciplineMoney(nil)
+      playResults(3) and state().status==3 and state().pending==pending and disciplineMoney(i==4 and 0 or nil)
         and engineCall("CanEnter",d.id)==4) then return end
   end
   if not F.check("one saved generation retains all four pending rights and attempts",
     B.saveContinue() and state().pending==15 and state().tried==15 and state().wins==5
-      and disciplineMoney(nil) and identity()==members) then return end
+      and disciplineMoney(0) and identity()==members) then return end
 
-  if not F.check("ordinary PC opens the account with saving enabled",
-    B.warp(2,2,10,2) and B.openBank(false) and B.await(B.opening)
-      and B.choose(0) and B.await(B.bank) and disciplineMoney(0) and B.leaveBank(false)) then return end
+  if not F.check("ordinary PC shows the empty account",
+    B.warp(2,2,10,2) and B.openBank(false) and B.await(B.bank) and disciplineMoney(0) and B.leaveBank(false)) then return end
   local balance=0
   for i,d in ipairs(sequence) do
     local function claim()

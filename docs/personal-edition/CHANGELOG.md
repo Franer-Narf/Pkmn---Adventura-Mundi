@@ -1,3 +1,7 @@
+## Banco activo desde el inicio
+
+La cuenta del banco está abierta desde el principio de la partida. Los 3000 ₽ iniciales y todo lo que se gana en combate van al banco. El efectivo sale de vender o de retirarlo en un PC. Desaparece la opción de ahorro automático del 25 %. [Informe](BANCO.md)
+
 ## Entrenadores, líderes y Alto Mando algo más suaves
 
 Los Pokémon de los entrenadores y de los líderes de gimnasio tienen menos IV y EV que en la v1.3, y los del Alto Mando, menos EV. Los Campeones no cambian. [Informe](DIFICULTAD.md#iv-y-ev)

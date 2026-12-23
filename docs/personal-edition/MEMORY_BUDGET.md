@@ -1,3 +1,7 @@
+## Banco activo desde el inicio
+
+La ROM inglesa ocupa 23.150.292 B y la española 23.263.488 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](BANCO.md)
+
 ## Colores de los montañeros
 
 La ROM inglesa ocupa 23.150.548 B y la española 23.263.756 B, 40 B más. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. En pantalla se usa como mucho una paleta de personajes más. [Informe](MONTANEROS.md)

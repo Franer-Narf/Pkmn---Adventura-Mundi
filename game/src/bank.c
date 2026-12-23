@@ -5,10 +5,9 @@
 #include "string_util.h"
 
 // A zero word is closed, including the zero-filled tail of older AMND sectors.
-// Bit 31 opens the account. Bit 30 opts out of auto-save, so old accounts
-// with valid balances start enabled. The low 30 bits hold the balance.
+// Bit 31 opens the account. Bit 30 was the auto-save opt-out until v1.3 and is
+// now ignored. The low 30 bits hold the balance.
 #define BANK_INTEREST_DIVISOR 50u // floor(2% of the balance)
-#define BANK_AUTO_SAVE_DIVISOR 4u
 
 STATIC_ASSERT(MAX_BANK_BALANCE <= BANK_BALANCE_MASK, BankBalanceFitsInAccountWord);
 STATIC_ASSERT(MAX_BANK_BALANCE <= UINT32_MAX - MAX_BANK_BALANCE / BANK_INTEREST_DIVISOR, BankInterestFitsInWord);
@@ -89,6 +88,12 @@ bool32 Bank_OpenAccount(void)
     }
 }
 
+void Bank_StartNewGame(void)
+{
+    gSaveBlock2Ptr->bankAccount = BANK_ACCOUNT_OPEN_BIT | BANK_NEW_GAME_BALANCE;
+    SetInterestDay(AdventuraTime_GetDay() + 1);
+}
+
 bool32 Bank_CanCredit(u32 amount)
 {
     u32 balance;
@@ -119,42 +124,24 @@ bool32 Bank_Debit(u32 amount)
     return TRUE;
 }
 
-static bool32 AutoSaveEnabled(void)
-{
-    return !(gSaveBlock2Ptr->bankAccount & BANK_AUTO_SAVE_DISABLED_BIT);
-}
-
-bool32 Bank_IsAutoSaveEnabled(void)
-{
-    return Bank_GetAccount(NULL) == BANK_ACCOUNT_OPEN && AutoSaveEnabled();
-}
-
-bool32 Bank_SetAutoSaveEnabled(bool32 enabled)
-{
-    if (Bank_GetAccount(NULL) != BANK_ACCOUNT_OPEN)
-        return FALSE;
-    if (enabled)
-        gSaveBlock2Ptr->bankAccount &= ~BANK_AUTO_SAVE_DISABLED_BIT;
-    else
-        gSaveBlock2Ptr->bankAccount |= BANK_AUTO_SAVE_DISABLED_BIT;
-    return TRUE;
-}
-
-bool32 Bank_CreditTrainerReward(u32 reward, u32 *cashCredited, u32 *bankCredited)
+enum BankEarnings Bank_CreditEarnings(u32 amount, u32 *cashCredited, u32 *bankCredited)
 {
     u32 balance;
     u32 *wallet = &gSaveBlock1Ptr->money;
     u32 cash = min(GetMoney(wallet), MAX_MONEY);
-    bool32 enabled = Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN && AutoSaveEnabled();
-    u32 saved = enabled ? min(reward / BANK_AUTO_SAVE_DIVISOR, MAX_BANK_BALANCE - balance) : 0;
-    u32 kept = min(reward - saved, MAX_MONEY - cash);
+    bool32 open = Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN;
+    u32 saved = open ? min(amount, MAX_BANK_BALANCE - balance) : 0;
+    u32 kept = min(amount - saved, MAX_MONEY - cash);
 
     if (saved != 0)
         SetBalance(balance + saved);
-    SetMoney(wallet, cash + kept);
+    if (kept != 0)
+        SetMoney(wallet, cash + kept);
     *cashCredited = kept;
     *bankCredited = saved;
-    return enabled;
+    if (!open)
+        return BANK_EARNINGS_CASH;
+    return saved == amount ? BANK_EARNINGS_BANK : BANK_EARNINGS_SPLIT;
 }
 
 enum BankPrizeResult Bank_TryCreditChampionshipPrize(enum BankChampionship championship)

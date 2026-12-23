@@ -18,7 +18,6 @@ return function(F, S)
   local function main() return live(S.Task_HandleMultichoiceInput) end
   local function personal() return live(S.PlayerPCProcessMenuInput) end
   local function bank() return live(S.BankMenu_ProcessInput) end
-  local function opening() return live(S.BankMenu_OpenInput) end
   local function selecting() return live(S.BankMenu_SelectAmount) end
   local function confirming() return live(S.BankMenu_ConfirmInput) end
   local function choose(row)
@@ -74,7 +73,7 @@ return function(F, S)
 
   return {
     tap=tap, await=await, choose=choose, warp=warp, unlocked=unlocked, main=main, personal=personal,
-    bank=bank, opening=opening, selecting=selecting, confirming=confirming, openBank=openBank,
+    bank=bank, selecting=selecting, confirming=confirming, openBank=openBank,
     openPersonal=openPersonal, leaveBank=leaveBank, saveContinue=saveContinue, word=word, put=put, amounts=amounts,
   }
 end

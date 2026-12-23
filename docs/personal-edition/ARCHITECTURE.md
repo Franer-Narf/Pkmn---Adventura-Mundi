@@ -1,3 +1,7 @@
+## Banco activo desde el inicio
+
+`Bank_StartNewGame()` abre la cuenta en `NewGameInitData()` y `PlayTimeCounter_Start()` llama a `Bank_OpenAccount()` al continuar. `Bank_CreditEarnings()` recibe todo lo ganado en combate y `CreditBattleEarnings()`, en `src/battle_script_commands.c`, elige el mensaje. Las ventas siguen usando `AddMoney()`. [Informe](BANCO.md)
+
 ## Dificultad de líderes y entrenadores
 
 `GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, da a cada clase la frecuencia con la que usa su mejor ataque, y `BattleAI_ChooseMoveIndex()` la sortea en cada turno. `TRAINER_ITEM_COPIES` dobla los objetos al empezar el combate. `GetTrainerClassTraining()`, en `src/trainer_scaling.c`, da a cada clase sus IV y EV, y `ScaleOpponentParty()` los aplica antes de ajustar el nivel. [Informe](DIFICULTAD.md#datos-técnicos)

@@ -241,6 +241,8 @@ local function newOwner()
   end
   for _,flag in ipairs({0xA4A,0xDD8,0xDD9}) do F.setFlag(flag) end
   B.put(5000,899999999)
+  F.w32(F.sb2()+S.SaveBlock2.bankInterestDay,0) -- the clock jump below must not pay interest
+  F.w32(F.sb2()+S.SaveBlock2.bankInterestDay+4,0)
   F.setLocalTime(11,30,5)
   return B.warp(101,2,BED[1],BED[2]) and scene(2,BED[1],BED[2])
 end
