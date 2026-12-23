@@ -7,11 +7,14 @@ are no colours, separate garments or modular hair. The full report is
 
 | Look | Sheets used by the game |
 |---|---|
-| Hoenn | `graphics/object_events/pics/people/{brendan,may}` and `TRAINER_PIC_BRENDAN/MAY`, unchanged |
-| Johto | `johto/{brendan,may}`: Ethan (`brendan`) and Lyra (`may`) from Pokémon Heart & Soul |
+| Hoenn | `graphics/object_events/pics/people/{brendan,may}` and `TRAINER_PIC_BRENDAN/MAY`; Brendan unchanged, May redrawn in white |
+| Johto | `johto/{brendan,may}`: Ethan (`brendan`) and Lyra (`may`) from Pokémon Heart & Soul; Ethan redrawn in black |
 | Kanto | FRLG `people/{red,leaf}` for walking, running, Mach Bike and fishing; `kanto/{brendan,may}` for the poses FRLG never drew; `TRAINER_PIC_RED/LEAF` |
 
 The directory names `brendan` and `may` mean "male" and "female" slots.
+
+The black and white clothes are described in
+[`docs/personal-edition/ROPA.md`](../../../docs/personal-edition/ROPA.md).
 
 ## Derived sheets
 

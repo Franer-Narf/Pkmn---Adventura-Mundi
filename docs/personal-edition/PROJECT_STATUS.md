@@ -1,3 +1,7 @@
+## Ropa de Franer y Ari
+
+Hecha en las dos ROM y aprobada por Franer el 23 de diciembre de 2026 para la v1.5. Falta su prueba en partida. [Informe](ROPA.md)
+
 ## Banco activo desde el inicio
 
 Pedido por Franer el 23 de diciembre de 2026 para la v1.4 y presente en las dos ROM. Falta su prueba en partida y que confirme qué se pierde al ser derrotado. [Informe](BANCO.md)
