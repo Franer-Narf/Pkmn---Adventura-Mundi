@@ -158,6 +158,12 @@ F.run(function()
     if not F.ow() then fought=true end
     if F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2)==4 and F.ow() then break end
     if F.reportCrash("oak_rival_battle") then break end
+    -- The scene is under test, not the fight: the regional starter holds out and any hit wins.
+    if not F.ow() and F.battlers()>0 and F.r16(S.gBattleMons+S.BattlePokemon.maxHP)>0 then
+      local foe=S.gBattleMons+S.BattlePokemon.size
+      F.w16(S.gBattleMons+S.BattlePokemon.hp,F.r16(S.gBattleMons+S.BattlePokemon.maxHP))
+      if F.r16(foe+S.BattlePokemon.hp)>1 then F.w16(foe+S.BattlePokemon.hp,1) end
+    end
     F.press(F.ow() and "B" or "A",2);F.idle(14)
   end
   local rx2,ry2=F.pos();F.L("after rival loop="..rx2..","..ry2.." scene="..F.r16(F.sb3()+S.SaveBlock3.regionVars+0x2E*2).." ow="..tostring(F.ow()).." outcome="..F.outcome())

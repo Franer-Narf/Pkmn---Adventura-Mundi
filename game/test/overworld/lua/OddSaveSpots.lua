@@ -352,10 +352,10 @@ F.run(function()
 
   -- Route 113: the Glass Workshop door is warp 0 at (33,5); ash grass starts at x 36 on row 6.
   case("ash grass", function()
-    if not warp(0, 28, 0, "ash") then F.check("ash: warp to Route 113", false); return end
     F.w8(S.sWildEncountersDisabled, 1)   -- no wild battle in the ash: a scaled one outlevels a Repel
+    F.holdWildSpawns()   -- nor a visible wild Pokemon walking into the player, not even one there on arrival
+    if not warp(0, 28, 0, "ash") then F.check("ash: warp to Route 113", false); return end
     awaitControl(600)
-    F.holdWildSpawns()   -- nor a visible wild Pokemon walking into the player
     local function row()
       local t = {}
       for x = 35, 40 do t[#t + 1] = string.format("%03X", tileAt(x, 6)) end

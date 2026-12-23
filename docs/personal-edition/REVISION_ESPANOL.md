@@ -1,6 +1,6 @@
 # Revisión de la ROM española
 
-Franer pide una comprobación intensa de la ROM española. Está terminada el 22 de diciembre de 2026. Falta la prueba en partida de una persona.
+Franer pide una comprobación intensa de la ROM española. Está terminada el 23 de diciembre de 2026. Falta la prueba en partida de una persona.
 
 ## Textos
 
@@ -72,12 +72,20 @@ Los cultivos, la cama, el PC, el banco y la consola de la casa ampliada vuelven 
 
 ## Resultado de los recorridos
 
-De los 414 recorridos obligatorios, 393 pasan sobre la ROM española definitiva. Se han revisado los otros 21 y ninguno señala un fallo del juego:
+Los 415 recorridos obligatorios pasan sobre la ROM española definitiva. De los 21 que no pasaban en la primera vuelta, ninguno señalaba un fallo del juego. Se han adaptado así:
 
-- `NationalParkTiles` y `FrostyGrassFieldEffect` dependen de qué Pokémon salvajes aparecen en el mapa. Pasan enteros al esperar unos fotogramas más antes de andar.
-- `OweContactCoordEvent` pasa 8 de 8 con `PW_MAX_FRAMES=700000`: en español los textos duran más y el límite normal se queda corto.
-- `DefaultBoxCatchMessages` busca «BOX» y el juego dice «CAJA». Con esa palabra cambiada pasa 15 de 15.
-- Los demás comparan palabras o casillas de la pantalla inglesa, o los interrumpe un Pokémon salvaje del mapa: `BattleYesNoFrames`, `CardKeyDescription`, `EggOnlyStaticRefusal`, `FrontierIneligibleText`, `HatchMetLocation`, `InstantTextStress`, `ItemBallFullPocket`, `JohtoPortedMenus`, `JohtoTradeOddEgg`, `KantoPortedScenes`, `OddSaveSpots`, `OlivineJettyNotice`, `OutfitTransitionMash`, `RadioDirectorCardKey`, `RibbonTitles`, `StoryMapIslandTitles` y `SummaryNoDynamaxRow`.
+- Los que comparan una palabra o una casilla de la pantalla usan la española cuando la ROM está en español (`F.lang` y `F.spanish` en `lib.lua`).
+- Los que interrumpía un Pokémon salvaje del mapa lo impiden mientras preparan la escena (`F.holdWildSpawns`).
+- Los que se quedaban sin tiempo tienen un límite mayor, porque los textos duran más en español.
+
+La vuelta completa sobre la ROM definitiva dejó dos fallos de 414, los dos de la prueba:
+
+- `AdventuraKantoStarter` perdía a veces el combate contra el rival de Kanto y no sabía elegir al siguiente Pokémon. Ahora el inicial aguanta, como en la prueba de Johto.
+- `Companions` comparaba los diálogos de Ari con su traducción inglesa y se quedaba sin tiempo. Ahora lee las letras de la ROM y comprueba siempre el nombre en combate: 660/660 en español y 662/662 en inglés.
+
+`PersonalNameTyped` es nuevo: empieza partidas escribiendo Ari, Franer y Nuria en el teclado del juego y llega hasta el huevo de Eevee. También pasa en la ROM para jugar.
+
+La partida automática empezó diez veces con cada uno de esos nombres y siempre llegó a la Pokédex. Sin ayudas, y con una versión anterior de la misma dificultad, completó Hoenn hasta el Alto Mando y ganó a Sixto y a Fátima. Se quedó en Nívea: perdió ocho combates con un equipo de nivel medio 47 a 55. Esa partida elige mal los movimientos y los objetos, así que no mide la dificultad para una persona.
 
 `check.py`, `widths.py`, el inventario de textos y la exclusión de Arceus pasan sobre la misma ROM.
 
@@ -87,5 +95,5 @@ La ROM de pruebas abre menús que pueden estropear una partida si se pulsan por 
 
 | ROM | SHA-256 |
 | --- | --- |
-| `adventuramundi-es.gba` | `af1ef4dbec749136d6ecdf0daad8dcc3ce21b21f16eb91d116134743c610bd53` |
-| `adventuramundi-es-play.gba` | `4ca86e14106fae4b5487b509766673c4bfeea239185852ed81dfa0a6876aa35f` |
+| `adventuramundi-es.gba` | `fa5b5b919bd62d91609330af64304b2854af1503a76bfe96b97557dd84500607` |
+| `adventuramundi-es-play.gba` | `e2f7cf6814ba3b12611a26439e304d4f5c67aa1901b1de64665e4c5a8490c6e7` |

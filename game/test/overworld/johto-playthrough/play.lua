@@ -294,6 +294,13 @@ F.run(function()
     if money then F.w16(b, (F.r16(b) & ~(3 << 8)) | (tonumber(money) << 8)) end
     L(string.format('  family options %s -> %04X/%04X', family, F.r16(a), F.r16(b)))
   end
+  local name = os.getenv('PW_PLAYER_NAME')
+  if name then
+    for i = 1, 8 do
+      local c = name:byte(i)
+      F.w8(F.sb2() + S.SaveBlock2.playerName + i - 1, not c and 0xFF or c >= 97 and 0xD5 + c - 97 or 0xBB + c - 65)
+    end
+  end
   local outfit = tonumber(os.getenv('PW_OUTFIT') or '')
   if outfit then
     N.setVar(C.VAR_PLAYER_PALETTE, outfit)

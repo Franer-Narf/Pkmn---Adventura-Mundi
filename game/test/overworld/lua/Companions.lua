@@ -23,11 +23,12 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "Companions")
 local ONLY, GENDER = os.getenv("PW_COMP_ONLY") or "", tonumber(os.getenv("PW_COMP_GENDER") or "")
 local NAME = os.getenv("PW_COMP_NAME")
+if emu.framelimit then emu.framelimit(700000) end -- the longer Spanish dialogue needs more than the default
 
 local HUB = 100
 local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
 local VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY = 0x4091, 0x409B, 0x409D, 0x40A1
-local VAR_STARTER_MON = 0x4023
+local VAR_STARTER_MON, ACTIVITY_BATTLE = 0x4023, 2
 local MET_KANTO, KANTO_DONE, MET_JOHTO, JOHTO_GIFT, JOHTO_DONE, GIFT_WAITING = 0x31, 0x32, 0x33, 0x34, 0x35, 0x36
 local KANTO_CHAMPION, JOHTO_CHAMPION, HOENN_CHAMPION = 0xA48, 0xA49, 0xA4A
 local HIDE_ROUTE103_RIVAL, SPECIES_EEVEE = 0x2D3, 133
@@ -442,6 +443,8 @@ scenario("bracelet", function(tag, gender)
 end)
 
 -- Which side of gRivalFranerTexts or gRivalAriTexts the message box shows: 1 the usual line, 2 the variant's.
+-- Compared with the ROM's own bytes, so read past the Spanish build's English view, which is byte reads only.
+local function own8(a) local w = F.r16(a & ~1); return a & 1 == 1 and w >> 8 or w & 0xFF end
 local function sideShown(texts)
   local function shows(text)
     local n, at = 0, S.gStringVar4
@@ -453,11 +456,11 @@ local function sideShown(texts)
         for k = 0, 7 do
           local own = F.r8(F.sb2() + S.SaveBlock2.playerName + k)
           if own == 0xFF then break end
-          if F.r8(at) ~= own then return false end
+          if own8(at) ~= own then return false end
           at = at + 1
         end
         text = text + 1
-      elseif F.r8(at) ~= c then return false
+      elseif own8(at) ~= c then return false
       else at, n = at + 1, n + 1 end
     end
     return n >= 8
@@ -474,7 +477,7 @@ local function lineHas(name)
   local b = bytes(name)
   for i = 0, 120 do
     local all = true
-    for k, c in ipairs(b) do if F.r8(S.gDisplayedStringBattle + i + k - 1) ~= c then all = false; break end end
+    for k, c in ipairs(b) do if own8(S.gDisplayedStringBattle + i + k - 1) ~= c then all = false; break end end
     if all then return true end
   end
   return false
@@ -510,21 +513,25 @@ scenario("variant", function(tag, gender)
         F.check(t .. who .. ": the right look", ptag == F.r16(info + 2), string.format("%04X", ptag))
         F.press("A", 2); F.idle(90); F.shot(t .. who)
         local side = sideShown(texts)
+        if who == 1 then F.w8(S.sActivity, ACTIVITY_BATTLE) end -- today's meeting ends in a battle
         if who == 1 then F.check(t .. who .. ": the right words", side == (active and 2 or 1), side)
         else F.check(t .. who .. ": the usual words", side == nil, side) end
-        -- On to the battle, if today is for one.
-        local named, ended = nil, false
+        local named, ended, fought = nil, false, false
+        for i = 0, 119 do F.w8(S.gDisplayedStringBattle + i, 0xFF) end -- not the name of the battle before
         for _ = 1, 1500 do
           if hasControl() then ended = true; break end
           if not F.ow() and named == nil and who == 1 then
             if lineHas(newName) then named = newName elseif lineHas(names[1]) or lineHas(names[2]) then named = "usual" end
             if named then F.idle(20); F.shot(t .. "_battle") end
           end
-          if battleStarted() then F.w8(S.gBattleOutcome, 1) end
+          if battleStarted() then fought = true; F.w8(S.gBattleOutcome, 1) end
           F.press("A", 2); F.idle(6)
         end
         F.check(t .. who .. ": the meeting ends", ended, where())
-        if named then F.check(t .. ": the right name in battle", named == (active and newName or "usual"), named) end
+        if who == 1 then
+          F.check(t .. ": there is a battle", fought)
+          F.check(t .. ": the right name in battle", named == (active and newName or "usual"), named)
+        end
       end
     end
   end
