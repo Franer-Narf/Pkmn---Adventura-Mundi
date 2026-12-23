@@ -41,13 +41,17 @@ Dos nombres de jugador cambian al rival de Hoenn. Da igual escribirlos en mayús
 | Chica llamada «censurada» | Se llama «censurado» en lugar de Bruno | «censurado» y Eco se cambian el aspecto, también en combate, en el POKéNAV y, con otros colores, en los créditos | Los de romance son suyos y más cariñosos. A su padre, el Prof. Abedul, lo llama «el Alcalde del bosque» |
 | Chico llamado «censurado» | Se llama «censurada» en lugar de Aura | Sin cambios | Los de Aura, con el nombre nuevo |
 
-En las dos versiones, el rival da un huevo de Eevee después del primer combate, en la Ruta 103. Tiene los mismos IV (31), EV (85) y naturaleza (Seria) que el huevo de Latias o Latios del principio. Eclosiona por ciclos, como cualquier Eevee, y puede evolucionar.
+En las dos versiones, el rival da un huevo de Eevee después del primer combate, en la Ruta 103. Tiene los mismos IV (31), EV (85) y naturaleza (Seria) que el huevo de Latias o Latios del principio. Eclosiona a los 1000 pasos con el huevo en el equipo, con un margen de 3, y puede evolucionar. Las habilidades no lo aceleran.
+
+Cuando el rival es «censurado», su equipo lleva también un Latios en los encuentros posteriores a la Liga, con Pulso Dragón, Psíquico, Rayo y Recuperación. Bruno, Aura y «censurada» siguen con cinco Pokémon.
 
 ## Datos técnicos
 
 - `src/rival_variant.c` mira el nombre y el sexo cada vez, así que no guarda nada. Las dos tablas de `data/text/rival_variant.inc` emparejan cada texto con el que lo sustituye, y `StringExpandPlaceholders()` hace el cambio. El nombre de combate, el retrato y el gráfico se cambian al leerlos.
 - `GetTrainerClassName()` da el nombre de la clase según el sexo: en español, Aura, «censurada», Hoja y Lira salen como ENTRENADORA. En inglés no cambia.
 - `CreateEggWithStarterStats()` crea tanto el huevo inicial como el de Eevee. Al eclosionar, un huevo conserva sus EV. Los demás huevos no tienen.
+- `IsRivalEgg()` reconoce el huevo de Eevee por su naturaleza, IV y EV, así que no gasta datos. Su contador baja una unidad cada 4 pasos, desde 250 (`RIVAL_EGG_STEPS`). Un huevo recibido con una versión anterior tenía 35 ciclos o menos, que ahora cuentan como un máximo de 140 pasos.
+- `RivalVariant_GetTrainerWithLatios()` añade el Latios a una copia del equipo al empezar el combate. No hay entrenadores nuevos y su nivel sigue el escalado común.
 
 - `src/companions.c` decide quién aparece. `Companions_OnMapLoad()` se ejecuta en cada carga de mapa, antes del guion del mapa y de crear los objetos. Los diálogos y las escenas están en `data/scripts/companions.inc` y `data/text/companions.inc`.
 - El encuentro se calcula con el número de identificación de la partida y el día, así que cargar otra vez no lo cambia.
@@ -60,15 +64,16 @@ En las dos versiones, el rival da un huevo de Eevee después del primer combate,
 
 ## Guardado
 
-El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variables (`0x4091`, `0x409B`, `0x409D`, `0x40A1`) y ocho marcas (`0x2F` a `0x36`) que estaban libres. La Pulsera Gemela es el objeto 894 y no aumenta los datos por objeto.
+El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variables (`0x4091`, `0x409B`, `0x409D`, `0x40A1`) y ocho marcas (`0x2F` a `0x36`) que estaban libres. La Pulsera Gemela es el objeto 894 y no aumenta los datos por objeto. El huevo de Eevee y el Latios no guardan nada nuevo.
 
 ## Comprobaciones
 
 | Comprobación | Resultado |
 |---|---|
-| `Companions.lua`, con jugador chico y chica, los nombres propios y el huevo | 650/650 en la inglesa y 636/636 en la española |
+| `Companions.lua`, con jugador chico y chica, los nombres propios y el huevo | 676/676 en la inglesa y 674/674 en la española |
 | `Companions.lua` con `PW_COMP_NAME` con los nombres «censurada» y «censurado»: pulsera, atardecer e isla completos | 108/108 cada uno, en las dos ROM |
-| `EggHatchMash.lua`, `AdventuraEggHatch.lua`, `AdventuraStarterEgg.lua` y `AdventuraStarterEggSteps.lua` | 41/41, 15/15, 10/10 y 12/12 |
+| `EggHatchMash.lua`, `AdventuraEggHatch.lua`, `AdventuraStarterEgg.lua` y `AdventuraStarterEggSteps.lua` | 41/41, 14/14, 11/11 y 12/12 |
+| `AdventuraStarterEggSteps.lua` con una partida creada en la versión anterior: Lati@s ya nacido y huevo de Eevee | 6/6 al crearla y 4/4 al continuarla, con chico y chica, en las dos ROM |
 | `PrivateIslandHome.lua` y `PrivateIslandJirachi.lua` | 85/85 y 23/23 en las dos ROM |
 | Paletas de sprites en los 12 lugares | Entre 4 y 9 de 16 en uso |
 | Recorridos anteriores de los mapas y sistemas afectados, en la ROM inglesa | 55 de 56 a la primera. `KantoBeforeJohto.lua` pasa después de adaptarlo a la escena nueva de Pueblo Primavera, 28/28 en las dos ROM |
@@ -90,12 +95,12 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `3fac7792820b2709535a24050d01e6eae7c4abe00a40c20e8b7e254849472802` |
-| ROM española | `c87003de57d44325aee3d40a51c1902fb9b432618a14103d20873df3de7d7644` |
+| ROM inglesa | `584ae41b52038477f2fb2bcea7c8801ff78efbb753f8ce8edddecf2948152e9e` |
+| ROM española | `cc794013623486b6b680650d3dd31922b15d8399dba231031a25497bed9855f0` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.136.836 B | 23.250.004 B |
+| ROM | 23.137.964 B | 23.251.164 B |
 | EWRAM | 239.564 B | 239.564 B |
 | IWRAM | 28.220 B | 28.220 B |
 

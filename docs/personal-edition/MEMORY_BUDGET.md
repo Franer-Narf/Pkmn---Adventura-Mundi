@@ -1,3 +1,7 @@
+## Huevos del principio y Latios de «censurado»
+
+La ROM inglesa ocupa 23.137.964 B y la española 23.251.164 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](AYUDANTES.md#versión-con-nombre-propio)
+
 ## Rival de Hoenn con nombre propio
 
 La ROM inglesa ocupa 23.136.836 B y la española 23.250.004 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](AYUDANTES.md#versión-con-nombre-propio)

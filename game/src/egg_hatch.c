@@ -317,26 +317,40 @@ void MarkAdventuraStarterEgg(struct BoxPokemon *egg)
     gSaveBlock2Ptr->starterEggStepsInitialized = TRUE;
 }
 
+// The nature, IVs and EVs of CreateEggWithStarterStats. The EVs are at their limit, so they never change.
+static bool32 HasStarterStats(const struct BoxPokemon *stored, enum Species species)
+{
+    struct BoxPokemon mon;
+
+    if (stored->isBadEgg || GetNatureFromPersonality(stored->personality) != NATURE_SERIOUS)
+        return FALSE;
+    // Secure data getters may flag a damaged Pokémon. Inspect a copy.
+    mon = *stored;
+    if (GetBoxMonData(&mon, MON_DATA_SPECIES) != species || mon.isBadEgg)
+        return FALSE;
+    for (u32 stat = 0; stat < NUM_STATS; stat++)
+    {
+        if (GetBoxMonData(&mon, MON_DATA_HP_IV + stat) != ADVENTURA_STARTER_EGG_IV
+         || GetBoxMonData(&mon, MON_DATA_HP_EV + stat) != ADVENTURA_STARTER_EGG_EV)
+            return FALSE;
+    }
+    return TRUE;
+}
+
 static bool32 IsLegacyAdventuraStarterEgg(const struct BoxPokemon *stored, enum Species species, u32 trainerId)
 {
     struct BoxPokemon egg;
 
-    if (!stored->isEgg || stored->isBadEgg || stored->otId != trainerId
-     || GetNatureFromPersonality(stored->personality) != NATURE_SERIOUS)
+    if (!stored->isEgg || stored->otId != trainerId || !HasStarterStats(stored, species))
         return FALSE;
-    // Secure data getters may flag a damaged Pokémon. Inspect a copy during migration.
     egg = *stored;
-    if (GetBoxMonData(&egg, MON_DATA_SPECIES) != species || egg.isBadEgg
-     || !GetBoxMonData(&egg, MON_DATA_IS_EGG)
-     || GetBoxMonData(&egg, MON_DATA_MET_LEVEL) != 0)
-        return FALSE;
-    for (u32 stat = 0; stat < NUM_STATS; stat++)
-    {
-        if (GetBoxMonData(&egg, MON_DATA_HP_IV + stat) != ADVENTURA_STARTER_EGG_IV
-         || GetBoxMonData(&egg, MON_DATA_HP_EV + stat) != ADVENTURA_STARTER_EGG_EV)
-            return FALSE;
-    }
-    return TRUE;
+    return GetBoxMonData(&egg, MON_DATA_IS_EGG) && GetBoxMonData(&egg, MON_DATA_MET_LEVEL) == 0;
+}
+
+// The Eevee Egg from Route 103. No other Egg has EVs.
+bool32 IsRivalEgg(const struct BoxPokemon *stored)
+{
+    return stored->isEgg && HasStarterStats(stored, SPECIES_EEVEE);
 }
 
 void MigrateAdventuraStarterEgg(void)
@@ -372,6 +386,55 @@ void MigrateAdventuraStarterEgg(void)
     }
     if (starter != NULL)
         MarkAdventuraStarterEgg(starter);
+}
+
+// Takes an empty slot or, without one, the place of its least useful early move.
+void TeachStarterDragonBreath(struct BoxPokemon *starter)
+{
+    static const enum Move sReplaceable[] = {MOVE_NONE, MOVE_HELPING_HAND, MOVE_TAILWIND, MOVE_CHARM, MOVE_STORED_POWER};
+
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        if (GetBoxMonData(starter, MON_DATA_MOVE1 + slot) == MOVE_DRAGON_BREATH)
+            return;
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(sReplaceable); i++)
+    {
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            if (GetBoxMonData(starter, MON_DATA_MOVE1 + slot) == sReplaceable[i])
+            {
+                SetBoxMonMoveSlot(starter, MOVE_DRAGON_BREATH, slot);
+                return;
+            }
+        }
+    }
+}
+
+// Files from before the starter had the move, hatched or not.
+void MigrateStarterDragonBreath(void)
+{
+    enum Species species = gSaveBlock2Ptr->playerGender == FEMALE ? SPECIES_LATIAS : SPECIES_LATIOS;
+    u32 trainerId = GetTrainerId(gSaveBlock2Ptr->playerTrainerId);
+
+    if (gSaveBlock2Ptr->starterLearnedDragonBreath)
+        return;
+    gSaveBlock2Ptr->starterLearnedDragonBreath = TRUE;
+
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        struct BoxPokemon *mon = &gParties[B_TRAINER_PLAYER][i].box;
+
+        if (mon->otId == trainerId && HasStarterStats(mon, species))
+            TeachStarterDragonBreath(mon);
+    }
+    for (u32 i = 0; i < TOTAL_BOXES_COUNT * IN_BOX_COUNT; i++)
+    {
+        struct BoxPokemon *mon = GetBoxedMonPtr(i / IN_BOX_COUNT, i % IN_BOX_COUNT);
+
+        if (mon->otId == trainerId && HasStarterStats(mon, species))
+            TeachStarterDragonBreath(mon);
+    }
 }
 
 static void CreateHatchedMon(struct Pokemon *egg, struct Pokemon *temp)

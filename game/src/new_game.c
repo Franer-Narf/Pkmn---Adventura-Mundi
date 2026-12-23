@@ -338,6 +338,8 @@ static void CreateAdventuraStarterEgg(void)
 
     CreateEggWithStarterStats(egg, species, FALSE);
     MarkAdventuraStarterEgg(&egg->box);
+    TeachStarterDragonBreath(&egg->box);
+    gSaveBlock2Ptr->starterLearnedDragonBreath = TRUE;
     gPartiesCount[B_TRAINER_PLAYER] = 1;
 }
 

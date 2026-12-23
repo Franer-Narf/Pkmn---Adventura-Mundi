@@ -1,3 +1,7 @@
+## Huevos del principio y Latios de «censurado»
+
+Franer pide tres cambios después de probar la ROM: que el huevo de Eevee eclosione a los 1000 pasos, que el Latios o Latias inicial tenga Dragoaliento y que «censurado» lleve un Latios en los encuentros posteriores a los fijos. El primero sustituye la eclosión por ciclos de la sección siguiente. Decisiones técnicas: el huevo de una partida empezada conserva su contador, así que nace en 140 pasos como máximo. En una partida empezada, Dragoaliento ocupa un hueco libre. Si no hay, sustituye a Refuerzo, Viento Afín, Encanto o Poder Reserva, en ese orden, y si no tiene ninguno no cambia nada. Se hace una sola vez, por si alguien prefiere olvidarlo. [Informe](AYUDANTES.md#versión-con-nombre-propio)
+
 ## Atardecer antes de cada noche
 
 Franer avisa de que «el atardecer suele desaparecer y volver a ser de día cuando carga una nueva zona». El ciclo aprobado solo tenía día y noche: lo que vio lo encendía por error la mochila. Como su mensaje da por hecho que hay «día, atardecer y noche», se añade un atardecer en los últimos 3 minutos y 45 segundos del día. Solo cambia la luz: los 20 minutos de día y 10 de noche, los encuentros, el clima y los eventos siguen igual. Lo eligió Claude y **falta que Franer lo confirme**. Para quitarlo basta con la condición de `UpdateTimeOfDay()`. [Informe](ATARDECER.md)

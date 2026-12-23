@@ -1194,7 +1194,8 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
         for (i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
         {
             if (gParties[B_TRAINER_PLAYER][i].box.adventuraStarterEgg
-             || !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+             || !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG)
+             || IsRivalEgg(&gParties[B_TRAINER_PLAYER][i].box))
                 continue;
             if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SANITY_IS_BAD_EGG))
                 continue;
@@ -1226,6 +1227,31 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 // otherwise identical.
 #define sRoute5DaycareMon (gSaveBlock3Ptr->region.route5DayCareMon)
 
+// Also covers the Eggs that counted ordinary cycles before: their counter is lower, so they hatch sooner.
+static bool8 TryHatchRivalEgg(void)
+{
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+    {
+        struct Pokemon *egg = &gParties[B_TRAINER_PLAYER][i];
+        u8 count;
+
+        if (!IsRivalEgg(&egg->box))
+            continue;
+        count = GetMonData(egg, MON_DATA_FRIENDSHIP);
+        if (count != 0 && gSaveBlock1Ptr->daycare.stepCounter % RIVAL_EGG_STEPS_PER_COUNT == 0)
+        {
+            count--;
+            SetMonData(egg, MON_DATA_FRIENDSHIP, &count);
+        }
+        if (count == 0)
+        {
+            gSpecialVar_0x8004 = i;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 bool8 ShouldEggHatch(void)
 {
     bool8 ordinaryHatching;
@@ -1255,7 +1281,9 @@ bool8 ShouldEggHatch(void)
         }
         break;
     }
-    return ordinaryHatching;
+    if (ordinaryHatching)
+        return TRUE;
+    return TryHatchRivalEgg();
 }
 
 static bool8 IsEggPending(struct DayCare *daycare)

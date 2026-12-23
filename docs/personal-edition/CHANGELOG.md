@@ -1,3 +1,7 @@
+## Huevos del principio y Latios de «censurado»
+
+El huevo de Eevee del rival eclosiona a los 1000 pasos. El Latios o Latias inicial sabe Dragoaliento desde el huevo, y las partidas empezadas lo reciben una vez al continuar. «censurado» lleva un Latios en los encuentros posteriores a la Liga. [Informe](AYUDANTES.md#versión-con-nombre-propio)
+
 ## Repaso de las mujeres en español
 
 La ficha de la Cúpula Batalla pone «ENTRENADORA» a una jugadora. Quince mujeres dejan de hablar de sí mismas en masculino y ocho hombres dejan de hacerlo en femenino. [Informe](REVISION_ESPANOL.md#quién-habla)

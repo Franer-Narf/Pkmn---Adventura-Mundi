@@ -135,6 +135,15 @@ local function mixed()
   finishHatch(0, 99, 2)
 end
 
+local DRAGON_BREATH, HELPING_HAND, RECOVER = 225, 270, 105
+local function moves(p)
+  local a, b = read(p,1,0), read(p,1,1)
+  return { a & 0x7FF, a >> 16 & 0x7FF, b & 0x7FF, b >> 16 & 0x7FF }
+end
+local function knows(p, move)
+  for slot, m in ipairs(moves(p)) do if m == move then return slot end end
+end
+
 local function legacyFixture(box)
   if not F.check("old ROM creates its initial unmarked egg", start() and party()==1 and isEgg(mon(0))
     and not marked(mon(0)) and not migrated() and species(mon(0))==expectedSpecies) then return end
@@ -151,6 +160,7 @@ local function migrateLegacy(box)
   local p = box and boxed() or mon(0)
   if not F.check("Continue migrates the unique old egg to 100 steps", migrated() and marked(p)
     and isEgg(p) and steps(p) == 100 and species(p) == expectedSpecies, details(p)) then return end
+  F.check("the old egg learns Dragon Breath in its empty slot", knows(p, DRAGON_BREATH) == 3, table.concat(moves(p), ","))
   local pid = F.r32(p)
   if box and not F.check("the legacy egg can be retrieved from the PC with all 100 steps",
     withdrawFirst(pid) and marked(mon(1)) and steps(mon(1)) == 100) then return end
@@ -179,6 +189,71 @@ local function fresh()
   if not F.check("withdrawing moves the same starter to slot two and keeps all 64 steps",
     withdrawFirst(pid) and steps(mon(1)) == 64 and marked(mon(1)), details(mon(1))) then return end
   finishHatch(1, 64)
+end
+
+-- A file from before Dragon Breath: the starter already hatched, with four moves, and the rival's Egg
+-- still counting cycles. "prepare-breath" needs the older ROM; "breath" clears the bit and the move here.
+local function write(p, sub, word, value)
+  local pid = F.r32(p)
+  local at = p + 32 + F.r8(S.sSubstructOffsets + sub * 24 + pid % 24) * 12 + word * 4
+  local old = read(p, sub, word)
+  F.w32(at, value ~ pid ~ F.r32(p + 4))
+  F.w16(p + 28, F.r16(p + 28) + (value & 0xFFFF) + (value >> 16) - (old & 0xFFFF) - (old >> 16) & 0xFFFF)
+end
+local function breathBit() return F.sb2() + S.SaveBlock2.currentRegion + 2 end
+local function learned() return F.r8(breathBit()) & 0x10 ~= 0 end
+local function forget(p, third)
+  write(p, 1, 0, read(p,1,0)) -- keeps the first two
+  write(p, 1, 1, read(p,1,1) & ~0x07FF07FF | RECOVER << 16 | third)
+  F.w8(breathBit(), F.r8(breathBit()) & ~0x10)
+end
+local function prepareBreath(older)
+  walker()
+  finishHatch(0, 100)
+  handle(string.pack("<BI4B", 0x23, S.RivalVariant_ScrGiveEgg | 1, 2))
+  forget(mon(0), HELPING_HAND)
+  local count = (read(mon(1),0,2) & ~0xFF00) | 35 << 8
+  if not older then write(mon(1), 0, 2, count) end
+  F.check("the file has the hatched starter without the move and the rival's Egg with 35 cycles",
+    B.saveContinue() and party() == 2 and species(mon(1)) == 133 and isEgg(mon(1)) and steps(mon(1)) == 35
+      and (not older or not learned() and not knows(mon(0), DRAGON_BREATH) and knows(mon(0), HELPING_HAND) == 3),
+    table.concat(moves(mon(0)), ",").." / "..steps(mon(1)))
+end
+local function migrateBreath()
+  local p = mon(0)
+  if not F.check("Continue puts Dragon Breath in the place of Helping Hand", learned()
+    and knows(p, DRAGON_BREATH) == 3 and knows(p, RECOVER) == 4 and not knows(p, HELPING_HAND)
+    and not isEgg(p) and steps(p) == 191, table.concat(moves(p), ",")) then return end
+  F.shot("dragon-breath")
+  walker()
+  local n, left = 0, false
+  while n < 150 and B.unlocked() and walk(1) do n = n + 1 end
+  for i = 1, 4200 do
+    left = left or not F.ow()
+    if left and not isEgg(mon(1)) and B.unlocked() then break end
+    if i % 36 == 0 then B.tap("B", 2) else F.idle(1) end
+  end
+  F.check("the rival's Egg from that file hatches within 140 steps", n >= 130 and n <= 144 and not isEgg(mon(1)), n)
+  -- Forgetting the move later is final.
+  write(p, 1, 1, read(p,1,1) & ~0x7FF | HELPING_HAND)
+  F.check("it is taught only once", B.saveContinue() and learned() and not knows(p, DRAGON_BREATH),
+    table.concat(moves(p), ","))
+end
+
+-- The starter still in its Egg, in the party and then in the PC.
+local function breathEgg()
+  addSlugma()
+  for _, box in ipairs({ false, true }) do
+    local pid = F.r32(mon(0))
+    if box and not F.check("the PC takes the starter's Egg", depositLead(pid)) then return end
+    local p = box and boxed() or mon(0)
+    write(p, 1, 1, read(p,1,1) & ~0x07FF07FF)
+    F.w8(breathBit(), F.r8(breathBit()) & ~0x10)
+    F.check("the Egg "..(box and "in the PC" or "in the party").." learns Dragon Breath on Continue",
+      B.saveContinue() and learned() and F.r32(box and boxed() or mon(0)) == pid
+        and knows(box and boxed() or mon(0), DRAGON_BREATH) == 3 and marked(box and boxed() or mon(0)),
+      table.concat(moves(box and boxed() or mon(0)), ","))
+  end
 end
 
 local function travel()
@@ -252,6 +327,8 @@ F.run(function()
     legacyFixture(mode == "prepare-box")
   elseif mode == "migrate-party" or mode == "migrate-box" then
     if F.check("boots through actual Continue", F.boot(nil, true)) then migrateLegacy(mode == "migrate-box") end
+  elseif mode == "migrate-breath" then
+    if F.check("boots through actual Continue", F.boot(nil, true)) then migrateBreath() end
   elseif mode == "legacy-hatched" then
     if F.check("opens the old save with Latios already hatched",
       F.boot(nil, true) and species(mon(0)) == 381 and not isEgg(mon(0)) and not marked(mon(0))
@@ -270,6 +347,10 @@ F.run(function()
     end
   elseif F.check("starts a real new game", start()) then
     if mode == "travel" then travel()
+    elseif mode == "breath-egg" then breathEgg()
+    elseif mode == "breath" or mode == "prepare-breath" then
+      prepareBreath(mode == "prepare-breath")
+      if mode == "breath" then migrateBreath() end
     elseif mode == "mixed" then mixed()
     else fresh() end
   end

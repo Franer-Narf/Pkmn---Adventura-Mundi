@@ -1,4 +1,6 @@
 #include "global.h"
+#include "data.h"
+#include "egg_hatch.h"
 #include "event_data.h"
 #include "new_game.h"
 #include "pokemon.h"
@@ -6,6 +8,7 @@
 #include "strings.h"
 #include "constants/characters.h"
 #include "constants/event_objects.h"
+#include "constants/opponents.h"
 
 // The Hoenn rival changes with two player names. A girl named Ari has Franer, with his own lines, and he
 // and Elm's assistant trade looks. A boy named Franer has Ari, who is May with another name. The name
@@ -56,8 +59,10 @@ void RivalVariant_ScrGet(struct ScriptContext *ctx)
 void RivalVariant_ScrGiveEgg(struct ScriptContext *ctx)
 {
     struct Pokemon egg;
+    u8 count = RIVAL_EGG_STEPS / RIVAL_EGG_STEPS_PER_COUNT;
 
     CreateEggWithStarterStats(&egg, SPECIES_EEVEE, TRUE);
+    SetMonData(&egg, MON_DATA_FRIENDSHIP, &count);
     gSpecialVar_Result = GiveCapturedMonToPlayer(&egg);
 }
 
@@ -75,6 +80,30 @@ const u8 *RivalVariant_GetText(const u8 *text)
             return texts[i][1];
     }
     return text;
+}
+
+// Franer brings a Latios to the meetings after the League. Returns NULL for any other trainer.
+const struct Trainer *RivalVariant_GetTrainerWithLatios(u16 trainerId, struct Trainer *copy, struct TrainerMon *party)
+{
+    static const struct TrainerMon sLatios =
+    {
+        .species = SPECIES_LATIOS,
+        .lvl = 52,
+        .iv = TRAINER_PARTY_IVS(24, 24, 24, 24, 24, 24),
+        .moves = {MOVE_DRAGON_PULSE, MOVE_PSYCHIC, MOVE_THUNDERBOLT, MOVE_RECOVER},
+    };
+    const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+
+    if (trainerId < TRAINER_COMPANION_BRENDAN_TREECKO || trainerId > TRAINER_COMPANION_BRENDAN_MUDKIP
+     || trainer->partySize >= PARTY_SIZE || RivalVariant_Get() != RIVAL_VARIANT_FRANER)
+        return NULL;
+
+    memcpy(copy, trainer, sizeof(*copy));
+    memcpy(party, trainer->party, trainer->partySize * sizeof(*party));
+    memcpy(&party[trainer->partySize], &sLatios, sizeof(sLatios));
+    copy->party = party;
+    copy->partySize++;
+    return copy;
 }
 
 const u8 *RivalVariant_GetTrainerName(enum TrainerPicID pic, const u8 *name)
