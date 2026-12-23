@@ -36,9 +36,10 @@ Es un añadido **pendiente de que Franer lo confirme**. La duración está en `A
 | Atardecer con sol intenso, lluvia, nieve y cielo despejado | Capturas revisadas en la Ruta 37 |
 | `check.py` y `test/validate-host.py` | PASS y 44/44 |
 
+La lista completa, ya de 418 recorridos, pasa entera sobre la ROM española posterior. [Informe](REVISION_ESPANOL.md)
+
 ## Sin comprobar
 
-- La lista completa de 417 recorridos no se ha repetido.
 - No se ha jugado una copa entera usando la mochila.
 
 ## Tamaños y hashes
