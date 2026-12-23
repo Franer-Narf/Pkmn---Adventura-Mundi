@@ -73,7 +73,7 @@ for group in json.loads((ROOT / "src/data/wild_encounters.json").read_text())["w
             continue
         zone = zones[mid]
         counts[zone]["encounter_headers"] += 1
-        for field in ("land_mons", "water_mons", "fishing_mons", "rock_smash_mons", "hidden_mons"):
+        for field in ("land_mons", "water_mons", "fishing_mons", "rock_smash_mons", "hidden_mons", "headbutt_mons"):
             if field in encounter:
                 counts[zone][field + "_tables"] += 1
 

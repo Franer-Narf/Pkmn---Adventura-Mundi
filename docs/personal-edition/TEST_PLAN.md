@@ -1,3 +1,7 @@
+## Golpe Cabeza en Hoenn y Kanto
+
+`HeadbuttHoennKanto.lua` es nuevo y obligatorio. La lista queda en 421 recorridos obligatorios. [Informe](GOLPE_CABEZA.md)
+
 ## Dificultad de líderes y entrenadores
 
 `test/battle/trainer_scaling.c` tiene doce pruebas y cubre las frecuencias del mejor ataque. `AdventuraTrainerScaling.lua` repite un mismo turno con 60 secuencias al azar para medir qué movimiento elige el rival. [Informe](DIFICULTAD.md#comprobaciones)

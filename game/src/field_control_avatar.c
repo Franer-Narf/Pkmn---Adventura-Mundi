@@ -524,7 +524,8 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     }
     if (MetatileBehavior_IsPC(metatileBehavior) == TRUE)
         return EventScript_PC;
-    if (MetatileBehavior_IsHeadbuttTree(metatileBehavior) == TRUE)
+    // Some Hoenn treetops can be walked under. Only a solid tree can be hit.
+    if (MetatileBehavior_IsHeadbuttTree(metatileBehavior) == TRUE && MapGridGetCollisionAt(position->x, position->y))
         return EventScript_Headbutt;
     if (MetatileBehavior_IsClosedSootopolisDoor(metatileBehavior) == TRUE)
         return EventScript_ClosedSootopolisDoor;

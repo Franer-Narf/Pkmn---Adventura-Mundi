@@ -16,7 +16,7 @@ Solo sale si alguno ha subido de nivel. Ya era así: en las pruebas nunca salió
 
 Franer tenía razón. El juego pedía la Medalla Colmena de Johto o haber aprendido el movimiento con el tutor del Encinar, y en Hoenn y Kanto decía siempre que faltaba una medalla. Ya no pide nada. Basta con un Pokémon que pueda aprenderlo, como en las demás habilidades de campo.
 
-Los árboles que se pueden golpear están solo en Johto, en 40 mapas. En Hoenn y Kanto el menú dice ahora que no se puede usar ahí. Cada golpe puede hacer caer un Pokémon salvaje de la tabla del mapa o no provocar nada.
+Los árboles que se podían golpear estaban solo en Johto, en 40 mapas. Desde ese mismo día [responden también los de Hoenn y Kanto](GOLPE_CABEZA.md). Cada golpe puede hacer caer un Pokémon salvaje de la tabla del mapa o no provocar nada.
 
 ## Abandonar una simulación
 
@@ -26,7 +26,7 @@ En más de veinte abandonos de prueba, once de ellos en la misma ROM que tenía 
 
 El equipo se curaba cuando el Centro Pokémon ya estaba en pantalla y el acompañante ya estaba elegido. Ahora se cura antes de volver, al ganar, perder o abandonar, en todas las simulaciones: `BnetHandleBattleEnd()` (`src/battle_net.c`) y, en las de líderes, `CB2_EndTrainerBattle()` (`src/battle_setup.c`).
 
-**Falta que Franer confirme** que era esto lo que veía.
+Franer confirma que era esto lo que veía.
 
 ## Comprobaciones
 

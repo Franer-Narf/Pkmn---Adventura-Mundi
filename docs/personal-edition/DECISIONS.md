@@ -1,3 +1,7 @@
+## Golpe Cabeza en Hoenn y Kanto
+
+Franer elige que Golpe Cabeza funcione «en Hoenn y en Kanto», sin palmeras. La frecuencia es la de Johto. Las especies y su reparto los eligió Claude y **falta que Franer los confirme**. [Informe](GOLPE_CABEZA.md)
+
 ## Dificultad de líderes y entrenadores
 
 El 23 de diciembre de 2026 Franer pide más dificultad porque el comienzo es sencillo. Elige que los entrenadores usen su mejor ataque el 85 % de los turnos, sin tocar a los que ya lo hacen siempre, los enemigos el 90 %, los líderes el 95 % y el Alto Mando y los Campeones el 100 %. Dobla las curas de quien ya las lleva. Da más peso a los niveles altos de líderes, Alto Mando y Campeones y fija su estrella al 110 %. Aprueba los equipos nuevos y mantiene a Petra y a Nívea sin suavizar. Después pide que ningún rival duro quede rebajado, que Claydol lleve Terremoto y que el Alto Mando obligue a pensar una estrategia. [Informe](DIFICULTAD.md)

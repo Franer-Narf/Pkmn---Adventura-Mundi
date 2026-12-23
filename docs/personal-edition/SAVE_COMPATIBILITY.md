@@ -1,3 +1,7 @@
+## Golpe Cabeza en Hoenn y Kanto
+
+El guardado v16/AMND no cambia. Los árboles responden también en las partidas empezadas. [Informe](GOLPE_CABEZA.md)
+
 ## Dificultad de líderes y entrenadores
 
 El guardado v16/AMND no cambia. [Informe](DIFICULTAD.md)

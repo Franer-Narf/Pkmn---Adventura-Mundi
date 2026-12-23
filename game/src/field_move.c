@@ -163,7 +163,7 @@ static bool32 SetUpFieldMove_Headbutt(void)
 {
     s16 x, y;
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-    if (!MetatileBehavior_IsHeadbuttTree(MapGridGetMetatileBehaviorAt(x, y)))
+    if (!MetatileBehavior_IsHeadbuttTree(MapGridGetMetatileBehaviorAt(x, y)) || !MapGridGetCollisionAt(x, y))
         return FALSE;
     gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
     gPostMenuFieldCallback = FieldCallback_Headbutt;

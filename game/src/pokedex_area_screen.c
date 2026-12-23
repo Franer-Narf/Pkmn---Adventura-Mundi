@@ -550,6 +550,8 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *encounterTypes, u32 
         return TRUE;
     if (MonListHasSpecies(ResolveAreaTable(info->rockSmashMonsInfo, fallback->rockSmashMonsInfo), species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
         return TRUE;
+    if (MonListHasSpecies(ResolveAreaTable(info->headbuttMonsInfo, fallback->headbuttMonsInfo), species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
+        return TRUE;
     if (MonListHasSpecies(ResolveAreaTable(info->hiddenMonsInfo, fallback->hiddenMonsInfo), species, NUM_HIDDEN_MONS_ENCOUNTER_SLOTS))
         return TRUE;
     return FALSE;
