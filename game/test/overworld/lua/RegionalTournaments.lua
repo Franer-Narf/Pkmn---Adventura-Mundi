@@ -333,10 +333,9 @@ local function run()
   for _,d in pairs(desks) do
     if d.league then flag(d.league,d.id~=desk.id) end
   end
-  advanceAndAnchorBank(name=="kanto" and MAX-1 or 0)
-  if name=="johto" then setBank(nil) end
-  local startingBalance=name=="kanto" and MAX-1 or 0
-  if name=="johto" then startingBalance=nil end
+  -- Every account is open since v1.4, so a prize only stays pending when the bank is full.
+  local startingBalance=name=="hoenn" and 0 or MAX-1
+  advanceAndAnchorBank(startingBalance)
 
   if name=="hoenn" then
     if not F.check("the reused League terminal still opens the Battle Net menu",
@@ -418,9 +417,9 @@ local function run()
     F.check("pending prize forbids another registration without consuming it",
       choose(0) and cupMenu() and state().pending==(1<<desk.id) and state().seed==started.seed)
     if name=="johto" then
-      if not F.check("Save/Continue keeps the pending Johto prize and opens the account",
+      if not F.check("Save/Continue keeps the pending Johto prize",
         exit() and B.saveContinue() and state().pending==(1<<desk.id) and state().status==3
-          and state().seed==started.seed and disciplineMoney(0) and deskMenu(desk) and cupMenu()) then return end
+          and state().seed==started.seed and disciplineMoney(startingBalance) and deskMenu(desk) and cupMenu()) then return end
       local other=desks.kanto
       flag(other.league,true)
       if not F.check("a pending Johto prize leaves the Kanto entry available",
@@ -675,9 +674,9 @@ local function runWorld()
   end
   if not F.check("each of the three League titles is mandatory at the original registrar",gated) then return end
   advanceAndAnchorBank(0)
-  if pending then setBank(nil); fillBag(); setOwedCaps(2) end
+  if pending then setBank(MAX-1); fillBag(); setOwedCaps(2) end
   local startBalance=0
-  if pending then startBalance=nil end
+  if pending then startBalance=MAX-1 end
   local oldBP=F.r16(F.sb2()+S.SaveBlock2.bp)
   local oldCaps=bottleCaps()
   if not F.check("a six-member level 100 team with a legendary can use the registrar",
@@ -701,7 +700,7 @@ local function runWorld()
       if not F.check("Save/Continue resumes the exact world edition and its third round",
         exit() and B.saveContinue() and state().wins==2 and state().seed==signed.seed
           and identity()==members and openRegistrar() and cupMenu()) then return end
-      setResultClock()
+      advanceAndAnchorBank(startBalance) -- interest on a nearly full account is settled
       F.check("mid-championship day change keeps the selected edition",
         state().wins==2 and state().seed==signed.seed and state().day==signed.day)
     end
@@ -714,12 +713,12 @@ local function runWorld()
   F.shot("world-champion")
 
   if pending then
-    if not F.check("closed account and full bag keep the money and old plus new Gold Caps owed",
+    if not F.check("full account and full bag keep the money and old plus new Gold Caps owed",
       state().pending==8 and worldClaim(0) and worldClaim(1)
-        and owedCaps()==3 and disciplineMoney(nil) and state().pending==8) then return end
+        and owedCaps()==3 and disciplineMoney(startBalance) and state().pending==8) then return end
     if not F.check("Save/Continue preserves both kinds of pending prizes",
       exit() and B.saveContinue() and state().pending==8 and owedCaps()==3
-        and disciplineMoney(nil) and openRegistrar() and cupMenu()) then return end
+        and disciplineMoney(startBalance) and openRegistrar() and cupMenu()) then return end
     F.shot("pending-prizes")
     finishPending(signed.seed, amount)
   else
