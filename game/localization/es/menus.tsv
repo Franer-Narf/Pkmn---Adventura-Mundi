@@ -2397,7 +2397,7 @@ src/main_menu.c::gText_MainMenuMysteryEvents	MYSTERY EVENTS	Evento misterioso
 src/main_menu.c::gText_WirelessNotConnected	The Wireless Adapter is not\nconnected.	El adaptador inalámbrico\nno está conectado.
 src/main_menu.c::gText_MysteryGiftCantUse	MYSTERY GIFT can't be used while\nthe Wireless Adapter is attached.	El regalo misterioso no es compatible\ncon el adaptador inalámbrico.
 src/main_menu.c::gText_MysteryEventsCantUse	MYSTERY EVENTS can't be used while\nthe Wireless Adapter is attached.	No se puede acceder a eventos\ncon el adaptador conectado.
-src/main_menu.c::gText_ContinueMenuPlayer	PLAYER	Jugador
+src/main_menu.c::gText_ContinueMenuPlayer	PLAYER	Nombre
 src/main_menu.c::gText_ContinueMenuTime	TIME	Tiempo
 src/main_menu.c::gText_ContinueMenuPokedex	POKéDEX	Pokédex
 src/main_menu.c::gText_ContinueMenuBadges	BADGES	Medallas
@@ -2442,7 +2442,7 @@ src/main_menu.c::sFemalePresetNames#18	TERRA	TERRA
 src/main_menu.c::sFemalePresetNames#19	LUCY	LUCY
 src/main_menu.c::sFemalePresetNames#20	HALIE	HALIE
 src/main_menu.c::Task_DisplayMainMenu	Adventura Mundi	Adventura Mundi
-src/main_menu.c::MainMenu_FormatSavegamePlayer	Player	Jugador
+src/main_menu.c::MainMenu_FormatSavegamePlayer	Player	Nombre
 src/main_menu.c::MainMenu_FormatSavegameTime	Time	Tiempo
 src/main_menu.c::MainMenu_FormatSavegamePokedex	Pokédex	Pokédex
 src/main_menu.c::MainMenu_FormatSavegameBadges	Badges	Medallas
@@ -3106,7 +3106,7 @@ src/story_progress_menu.c::sProgress	Progress	Progreso
 src/story_progress_menu.c::sOptionalNext	Optional: next action	Opcional: siguiente paso
 src/story_progress_menu.c::sOptionalWhy	Optional: prerequisite	Opcional: requisito
 src/story_progress_menu.c::sLeagueNotCleared	Regional League: not cleared.	Liga regional: sin superar.
-src/story_progress_menu.c::sLeagueCleared	Regional League: Champion.	Liga regional: Campeón.
+src/story_progress_menu.c::sLeagueCleared	Regional League: Champion.	Liga regional: superada.
 src/story_progress_menu.c::sBadges	Badges: 	Medallas: 
 src/story_progress_menu.c::sPage	 - page 	 - pág. 
 src/string_util.c::sDigits	0123456789ABCDEF	0123456789ABCDEF
@@ -3132,7 +3132,7 @@ src/strings.c::gText_ExpandedPlaceholder_Silver	SILVER	Plata
 src/strings.c::gText_ExpandedPlaceholder_Gary	GARY	GARY
 src/strings.c::gText_EggNickname	EGG	Huevo
 src/strings.c::gText_Pokemon	POKéMON	Pokémon
-src/strings.c::gText_Player	PLAYER	JUGADOR
+src/strings.c::gText_Player	PLAYER	NOMBRE
 src/strings.c::gText_Pokedex	Pokédex	Pokédex
 src/strings.c::gText_Time	TIME	Tiempo de juego
 src/strings.c::gText_Badges	BADGES	MEDALLAS
@@ -3933,7 +3933,7 @@ src/strings.c::gText_EventSafelyLoaded	The event was safely loaded.	El evento se
 src/strings.c::gText_LoadErrorEndingSession	Loading error.\nEnding session.	Error al cargar.\nFinalizando la sesión…
 src/strings.c::gText_DexHoenn	HOENN	Hoenn
 src/strings.c::gText_DexNational	NATIONAL	Nacional
-src/strings.c::gText_PokedexDiploma	PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nThis document certifies\nthat you have successfully\ncompleted your\n{STR_VAR_1} POKéDEX.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK	JUGADOR: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nEste documento certifica\nque has completado\ncon éxito tu\nPokédex de {STR_VAR_1}.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK
+src/strings.c::gText_PokedexDiploma	PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nThis document certifies\nthat you have successfully\ncompleted your\n{STR_VAR_1} POKéDEX.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK	NOMBRE: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n\nEste documento certifica\nque has completado\ncon éxito tu\nPokédex de {STR_VAR_1}.\n\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK
 src/strings.c::gText_Hoenn	HOENN	Hoenn
 src/strings.c::gText_Kanto	KANTO	KANTO
 src/strings.c::gText_Johto	JOHTO	JOHTO
@@ -3976,7 +3976,7 @@ src/strings.c::gText_Swap2	SWAP	Swap
 src/strings.c::gText_Accept	Accept	Aceptar
 src/strings.c::gText_AcceptThisPkmn	Accept this POKéMON?	¿Aceptas este Pokémon?
 src/strings.c::gText_SamePkmnInPartyAlready	Same {PKMN} in party already.	Tu equipo ya tiene ese Pokémon.
-src/strings.c::gText_SavingPlayer	PLAYER	Jugador
+src/strings.c::gText_SavingPlayer	PLAYER	Nombre
 src/strings.c::gText_SavingBadges	BADGES	Medallas
 src/strings.c::gText_SavingPokedex	Pokédex	Pokédex
 src/strings.c::gText_SavingTime	TIME	Tiempo J.
@@ -4310,7 +4310,8 @@ src/trader.c::sDefaultTraderNames#4	ROBERTO	ROBER
 src/trainer_card.c::sText_TrainerCardHoenn	HOENN	HOENN
 src/trainer_card.c::sText_TrainerCardKanto	KANTO	KANTO
 src/trainer_card.c::sText_TrainerCardJohto	JOHTO	JOHTO
-src/trainer_card.c::PrintRegionLabelOnCard#3	CHAMPION	CAMPEÓN
+src/trainer_card.c::sText_TrainerCardChampionMale	CHAMPION	CAMPEÓN
+src/trainer_card.c::sText_TrainerCardChampionFemale	CHAMPION	CAMPEONA
 src/trainer_card.c::sText_CardPokemonEvolved	POKéMON EVOLVED	POKéMON EVOLUCIONADOS
 src/trainer_fan_club.c::sText_LtSurge	LT. SURGE	TTE. SURGE
 src/trainer_tower.c::gText_XMinYZSec	{STR_VAR_1}MIN. {STR_VAR_2}.{STR_VAR_3}SEC.	{STR_VAR_1}MIN {STR_VAR_2},{STR_VAR_3}S
@@ -4327,7 +4328,7 @@ src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_POKEDEX]	Pokédex	Pokédex
 src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_PARTY]	Party	Pokémon
 src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_BAG]	Bag	Mochila
 src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_DEXNAV]	Dexnav	DexNav
-src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_TRAINER]	Trainer	Entrenador
+src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_TRAINER]	Trainer	Ficha
 src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_SAVE]	Save	Guardar
 src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_OPTIONS]	Options	Opciones
 src/unbound_start_menu.c::sUsmMenuItems[USM_ICO_DEBUG]	Debug	Depuración

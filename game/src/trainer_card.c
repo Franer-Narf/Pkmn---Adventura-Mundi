@@ -311,6 +311,9 @@ static const u8 sCardRegions[] = { REGION_HOENN, REGION_KANTO, REGION_JOHTO };
 static const u8 sText_TrainerCardHoenn[] = _("HOENN");
 static const u8 sText_TrainerCardKanto[] = _("KANTO");
 static const u8 sText_TrainerCardJohto[] = _("JOHTO");
+// The same word in English; gendered languages need both.
+static const u8 sText_TrainerCardChampionMale[] = _("CHAMPION");
+static const u8 sText_TrainerCardChampionFemale[] = _("CHAMPION");
 static const u8 *const sRegionPageNames[NUM_CARD_REGIONS] =
 {
     sText_TrainerCardHoenn,
@@ -994,7 +997,7 @@ static void PrintRegionLabelOnCard(void)
 
     if (IsRegionChampion(sCardRegions[sData->badgePage]))
     {
-        const u8 *champion = COMPOUND_STRING("CHAMPION");
+        const u8 *champion = sData->trainerCard.gender == FEMALE ? sText_TrainerCardChampionFemale : sText_TrainerCardChampionMale;
         AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_SMALL, GetStringRightAlignXOffset(FONT_SMALL, champion, 216),
                                      101, sTrainerCardStatColors, TEXT_SKIP_DRAW, champion);
     }

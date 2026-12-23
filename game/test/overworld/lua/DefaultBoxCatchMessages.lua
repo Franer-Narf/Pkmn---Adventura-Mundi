@@ -34,7 +34,8 @@ local VAR_DEFAULT_PC_BOX = 0x40F9
 local PC_MENU_ROWS, PC_MOVE_MONS, BOX_MENU_MAKE_DEFAULT = 5, 0, 3
 local AREA_TITLE = 2
 local PARTY_MENU_SLOT = 9   -- struct PartyMenu.slotId
-local CH_B, CH_O, CH_X, CH_0, CH_9 = 0xBC, 0xC9, 0xD2, 0xA1, 0xAA
+local CH_0, CH_9 = 0xA1, 0xAA
+local BOX_WORD = F.lang({ 0xBC, 0xC9, 0xD2 }, { 0xBD, 0xBB, 0xC4, 0xBB }) -- "BOX", or "CAJA" in Spanish
 
 local function party(slot) return S.gParties + slot * MON end
 local function storage() return F.r32(S.gPokemonStoragePtr) end
@@ -155,16 +156,21 @@ local function actionMenu()
 end
 local function atGiveCaughtMon() return F.r32(S.gBattlescriptCurrInstr) == S.BattleScript_GiveCaughtMonAfterNick end
 
+local function boxWordAt(a)
+  for i, c in ipairs(BOX_WORD) do if F.r8(a + i - 1) ~= c then return false end end
+  return true
+end
 -- Every "BOX<n>" box name in a text buffer (the battle text by default).
 local function boxNames(seen, list, a)
   a = a or S.gDisplayedStringBattle
   for i = 0, 300 do
     local c = F.r8(a + i)
     if c == 0xFF then break end
-    if c == CH_B and F.r8(a + i + 1) == CH_O and F.r8(a + i + 2) == CH_X then
-      local n, j = 0, i + 3
+    if boxWordAt(a + i) then
+      local start = i + #BOX_WORD
+      local n, j = 0, start
       while F.r8(a + j) >= CH_0 and F.r8(a + j) <= CH_9 do n = n * 10 + F.r8(a + j) - CH_0; j = j + 1 end
-      if j > i + 3 and not seen[n] then seen[n] = true; list[#list + 1] = n end
+      if j > start and not seen[n] then seen[n] = true; list[#list + 1] = n end
     end
   end
 end

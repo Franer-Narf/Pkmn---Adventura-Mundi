@@ -141,7 +141,8 @@ F.run(function()
   if not F.check("returned to field", F.ow()) then F.finish(); return end
   wildDouble()
   local line
-  local expected = "go!.*willowbranch the model for paintings.*and buffie the champion!"
+  local expected = F.lang("go!.*willowbranch the model for paintings.*and buffie the champion!",
+    "willowbranch el modelo de cuadros.* buffie el campe")
   for frame = 1, 1800 do
     F.idle(1)
     line = battleLine()

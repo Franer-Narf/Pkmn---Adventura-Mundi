@@ -113,10 +113,35 @@ local function talk(path, facing, tag)
   return true
 end
 
+-- Emy wanders one tile around (2,4), so stand next to wherever she is and try again if she walks off.
+local EMY = 1
+local FACING = { ["0,1"] = "Up", ["0,-1"] = "Down", ["1,0"] = "Left", ["-1,0"] = "Right" }
+local function talkToEmy(tag)
+  F.route({ { 4, 6 }, { 3, 6 } }, tag .. "_walk")
+  for _ = 1, 40 do
+    local ex, ey
+    for i = 0, 15 do
+      local b = S.gObjectEvents + i * S.ObjectEvent.stride
+      if F.r8(b) & 1 == 1 and F.r8(b + S.ObjectEvent.localId) == EMY then ex, ey = F.rs16(b + 0x10) - 7, F.rs16(b + 0x12) - 7 end
+    end
+    local x, y = F.pos()
+    local dir = ex and FACING[(x - ex) .. "," .. (y - ey)]
+    if dir then
+      F.face(dir); F.press("A", 2); F.idle(40)
+      if F.r8(S.sLockFieldControls) ~= 0 then return true end
+    elseif ex then
+      for _, d in ipairs({ { 0, 1 }, { 1, 0 }, { 0, -1 } }) do if F.leg(ex + d[1], ey + d[2]) then break end end
+    end
+    F.idle(8)
+  end
+  F.shot(tag .. "_no_talk")
+  return F.check(tag .. ": Emy answers", false)
+end
+
 -- The box chooser is the SwSh storage screen with the cursor in box slot 1: Left lands on party
 -- index 1, A opens the menu and A picks SELECT (as MoneySinkEdges' deposit picker).
 local function pickPartyIndex1(tag)
-  for _ = 1, 12 do
+  for _ = 1, 20 do
     if not F.ow() then break end
     tap("A", 40)
   end
@@ -159,7 +184,7 @@ F.run(function()
   local abraPid = decode(0).pid
   if warp(BLACKTHORN_HOUSE2, "blackthorn_house2") then
     F.idle(60)
-    if talk({ { 4, 6 }, { 2, 6 }, { 2, 5 } }, "Up", "emy") then
+    if talkToEmy("emy") then
       F.shot("emy_offer")
       if pickPartyIndex1("emy") then
         F.check("Emy: the trade ran and the field came back", untilField("emy_trade", 9000, "A"))
@@ -173,7 +198,7 @@ F.run(function()
     F.check("the Abra was not traded", p0.ok and p0.species == SP.abra and p0.pid == abraPid, "species=" .. p0.species)
     F.check("Emy's trade flag is set", flag(FLAG_BLACKTHORN_NPC_TRADE_COMPLETED))
     local count = partyCount()
-    if talk({ { 2, 6 }, { 2, 5 } }, "Up", "emy_again") then untilField("emy_again", 1200, "B") end
+    if talkToEmy("emy_again") then untilField("emy_again", 1200, "B") end
     F.check("a second talk trades nothing", partyCount() == count and decode(1).species == p1.species and decode(1).pid == p1.pid)
     F.check("Emy: back in control", scriptIdle() and not F.reportCrash("emy"))
   end

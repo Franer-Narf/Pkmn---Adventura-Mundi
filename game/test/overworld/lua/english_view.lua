@@ -10,7 +10,7 @@ return function(core, symbols, path)
 
   -- Plantilla -> patrón: FD xx es una variable; el resto, literal.
   local function compile(row)
-    local es, pattern, vars, i, literal = row[1], { "^" }, {}, 1, 0
+    local es, pattern, vars, i, literal, solid = row[1], { "^" }, {}, 1, 0, 0
     while i <= #es do
       local b = es:byte(i)
       if b == 0xFD then
@@ -19,10 +19,11 @@ return function(core, symbols, path)
         local c = es:sub(i, i)
         pattern[#pattern + 1] = c:match("^[%w\x80-\xFF%z]$") and c or "%" .. c
         literal = literal + 1; i = i + 1
+        if b ~= 0 then solid = solid + 1 end
       end
     end
     pattern[#pattern + 1] = "$"
-    return { pattern = table.concat(pattern), vars = vars, en = row[2], literal = literal }
+    return { pattern = table.concat(pattern), vars = vars, en = row[2], literal = literal, solid = solid }
   end
   -- Más texto fijo primero: es la plantilla más concreta. Hacen falta tres letras para fiarse.
   local compiled = {}
@@ -31,32 +32,48 @@ return function(core, symbols, path)
     if t.literal >= 6 and #t.vars < 30 then compiled[#compiled + 1] = t end
   end
   table.sort(compiled, function(a, b)
+    if a.solid ~= b.solid then return a.solid > b.solid end
     if a.literal ~= b.literal then return a.literal > b.literal end
     return a.pattern < b.pattern
   end)
 
+  -- Un nombre dentro de una frase puede llevar saltos o espacios duros donde la traducción pone espacios.
+  local function name(raw)
+    return EXACT[raw] or EXACT[(raw:gsub("[\x39\xFE]", "\0"))] or raw
+  end
+
+  local function known(raw) return name(raw) ~= raw end
+
+  local function fill(t, got)
+    local values = {}
+    for k, id in ipairs(t.vars) do values[id] = values[id] or name(got[k]) end
+    local parts, i, en = {}, 1, t.en
+    while i <= #en do
+      local b = en:byte(i)
+      if b == 0xFD then parts[#parts + 1] = values[en:byte(i + 1)] or ""; i = i + 2
+      else parts[#parts + 1] = en:sub(i, i); i = i + 1 end
+    end
+    return table.concat(parts)
+  end
+
+  -- "¡Obtuvo {A} {B}!" también casa con "¡Obtuvo Llave Magnética!": entre plantillas con las mismas
+  -- letras gana la que deja más nombres conocidos.
   local function whole(raw)
     local out = EXACT[raw]
-    if not out and #raw >= 6 then
-      for _, t in ipairs(compiled) do
-        if t.literal <= #raw then
-          local got = { raw:match(t.pattern) }
-          if got[1] then
-            local values = {}
-            for k, id in ipairs(t.vars) do values[id] = values[id] or EXACT[got[k]] or got[k] end
-            local parts, i, en = {}, 1, t.en
-            while i <= #en do
-              local b = en:byte(i)
-              if b == 0xFD then parts[#parts + 1] = values[en:byte(i + 1)] or ""; i = i + 2
-              else parts[#parts + 1] = en:sub(i, i); i = i + 1 end
-            end
-            out = table.concat(parts)
-            break
-          end
+    if out or #raw < 6 then return out end
+    local best, bestGot, bestKnown
+    for _, t in ipairs(compiled) do
+      if best and t.solid < best.solid then break end
+      if t.literal <= #raw then
+        local got = { raw:match(t.pattern) }
+        if got[1] then
+          local n = 0
+          for _, value in ipairs(got) do if known(value) then n = n + 1 end end
+          if not best or n > bestKnown then best, bestGot, bestKnown = t, got, n end
         end
       end
     end
-    return out
+    return best and fill(best, bestGot)
   end
 
   -- Varios textos seguidos: se busca el tramo de páginas más largo que sea un texto conocido.

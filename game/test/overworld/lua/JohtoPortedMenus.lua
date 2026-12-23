@@ -124,15 +124,20 @@ local function offers(labels, want)
   return false
 end
 
+-- Row labels as romString reads them: an accented letter comes out as "?".
+local WEDNESDAY, SATURDAY = F.lang("WEDNESDAY", "MI?RCOLES"), F.lang("SATURDAY", "S?BADO")
+local CLAW, HELIX, DOME = F.lang("CLAW FOSSIL", "F?SIL GARRA"), F.lang("HELIX FOSSIL", "F?SIL H?LIX"), F.lang("DOME FOSSIL", "F?SIL DOMO")
+local AMBER, EXIT = F.lang("OLD AMBER", "?MBAR VIEJO"), F.lang("EXIT", "SALIR")
+
 F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
 
-  local menu = talk("wesley", WESLEY, "WEDNESDAY")
-  F.check("wesley: the day menu offers WEDNESDAY", offers(menu, "WEDNESDAY"), "")
+  local menu = talk("wesley", WESLEY, WEDNESDAY)
+  F.check("wesley: the day menu offers WEDNESDAY", offers(menu, WEDNESDAY), "")
   F.check("wesley: answering WEDNESDAY gets his Black Belt", F.itemCount(ITEM_BLACK_BELT) == 1,
     "black belt slots=" .. F.itemCount(ITEM_BLACK_BELT))
 
-  menu = talk("santos", SANTOS, "SATURDAY")
+  menu = talk("santos", SANTOS, SATURDAY)
   F.check("santos: answering SATURDAY gets his Spell Tag", F.itemCount(ITEM_SPELL_TAG) == 1,
     "spell tag slots=" .. F.itemCount(ITEM_SPELL_TAG))
 
@@ -140,15 +145,15 @@ F.run(function()
   additem(ITEM_OLD_AMBER)
   F.check("alph: Helix Fossil and Old Amber in the bag",
     F.itemCount(ITEM_HELIX_FOSSIL) == 1 and F.itemCount(ITEM_OLD_AMBER) == 1, "")
-  menu = talk("alph_exit", ALPH, "EXIT")
+  menu = talk("alph_exit", ALPH, EXIT)
   F.check("alph_exit: the fossil menu lists all five fossils",
-    offers(menu, "CLAW FOSSIL") and offers(menu, "HELIX FOSSIL") and offers(menu, "DOME FOSSIL")
-    and offers(menu, "OLD AMBER"), "")
+    offers(menu, CLAW) and offers(menu, HELIX) and offers(menu, DOME)
+    and offers(menu, AMBER), "")
   F.check("alph_exit: EXIT keeps both fossils",
     F.itemCount(ITEM_HELIX_FOSSIL) == 1 and F.itemCount(ITEM_OLD_AMBER) == 1,
     "helix=" .. F.itemCount(ITEM_HELIX_FOSSIL) .. " amber=" .. F.itemCount(ITEM_OLD_AMBER))
 
-  menu = talk("alph_amber", ALPH, "OLD AMBER")
+  menu = talk("alph_amber", ALPH, AMBER)
   F.check("alph_amber: OLD AMBER hands over the Old Amber and keeps the Helix Fossil",
     F.itemCount(ITEM_OLD_AMBER) == 0 and F.itemCount(ITEM_HELIX_FOSSIL) == 1,
     "helix=" .. F.itemCount(ITEM_HELIX_FOSSIL) .. " amber=" .. F.itemCount(ITEM_OLD_AMBER))

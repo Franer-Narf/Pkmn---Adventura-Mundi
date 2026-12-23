@@ -116,6 +116,7 @@ local function pickKey(keys)
 end
 
 local AB = { { "A", 7 }, { "B", 3 } }
+local A_ONLY = { { "A", 1 } } -- for the cases that need a Yes
 local A_HEAVY = { { "A", 9 }, { "B", 1 } }
 local B_HEAVY = { { "A", 4 }, { "B", 6 } }
 local B_ONLY = { { "B", 1 } }
@@ -312,7 +313,7 @@ F.run(function()
   case("Rock Smash, Kanto (Four Island)", talk(37, 15, 5, 12, "Up"), A_HEAVY)
   case("Rock Smash, Johto (Dark Cave)", talk(94, 16, 24, 19, "Left"), A_HEAVY)
   case("Flash, Johto (Dark Cave)", script(S.EventScript_UseFlash), A_HEAVY)
-  case("Strength, Johto (Mt Mortar)", talk(92, 9, 21, 43, "Right"), A_HEAVY)
+  case("Strength, Johto (Mt Mortar)", talk(92, 9, 21, 43, "Right"), A_ONLY) -- a B would answer No: the boulder is pushed next
   if wanted("Strength, Johto") then
     local ok, d = pushAhead("Right")
     F.check("Strength boulder pushes after the Instant prompt", ok, d)
@@ -332,12 +333,12 @@ F.run(function()
     end
   end
   -- A pays 500 to continue (the zone again), B declines and walks out to the gate.
-  case("Hoenn Safari Zone time's up, continue", lastSafariStep({ 23, 0, 9, 6 }, { 26, 3, 32, 33 }), A_HEAVY, 9000, { 26, 3 })
+  case("Hoenn Safari Zone time's up, continue", lastSafariStep({ 23, 0, 9, 6 }, { 26, 3, 32, 33 }), A_ONLY, 9000, { 26, 3 })
   if wanted("Hoenn Safari Zone time's up, continue") then
     F.check("Hoenn Safari: paying to continue refills the steps", F.r16(S.gSafariZoneStepCounter) > 0, "steps=" .. F.r16(S.gSafariZoneStepCounter))
   end
   case("Hoenn Safari Zone time's up, decline", lastSafariStep({ 23, 0, 9, 6 }, { 26, 3, 32, 33 }), B_ONLY, 9000, { 23, 0 })
-  case("Kanto Safari Zone time's up, continue", lastSafariStep({ 45, 0, 4, 4 }, { 35, 63, 26, 30 }), A_HEAVY, 9000, { 35, 63 })
+  case("Kanto Safari Zone time's up, continue", lastSafariStep({ 45, 0, 4, 4 }, { 35, 63, 26, 30 }), A_ONLY, 9000, { 35, 63 })
   case("Kanto Safari Zone time's up, decline", lastSafariStep({ 45, 0, 4, 4 }, { 35, 63, 26, 30 }), B_ONLY, 9000, { 45, 0 })
 
   -- Bug-Catching Contest: entry, a catch, then the time limit, judging and the prize

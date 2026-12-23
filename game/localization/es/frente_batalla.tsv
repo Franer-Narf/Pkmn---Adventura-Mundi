@@ -108,7 +108,7 @@ src/battle_dome.c::sBattleDomeMatchNumberTexts#14	Semifinal Match 2	Semifinal 2
 src/battle_dome.c::sBattleDomeMatchNumberTexts#15	Final Match	Final
 src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_NO_WINNER_YET]	Let the battle begin!	¡Que empiece el combate!
 src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_WON_USING_MOVE]	{STR_VAR_1} won using {STR_VAR_2}!	¡{STR_VAR_1} ganó con {STR_VAR_2}!
-src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_CHAMP_USING_MOVE]	{STR_VAR_1} became the champ!	¡{STR_VAR_1} se proclamó campeón!
+src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_CHAMP_USING_MOVE]	{STR_VAR_1} became the champ!	¡{STR_VAR_1} se llevó el título!
 src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_WON_ON_FORFEIT]	{STR_VAR_1} won by default!	¡{STR_VAR_1} ganó por abandono!
 src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_CHAMP_ON_FORFEIT]	{STR_VAR_1} won outright by default!	¡{STR_VAR_1} es campeón por abandono!
 src/battle_dome.c::sBattleDomeWinTexts[DOME_TEXT_WON_NO_MOVES]	{STR_VAR_1} won without using a move!	¡{STR_VAR_1} ganó sin usar movimientos!

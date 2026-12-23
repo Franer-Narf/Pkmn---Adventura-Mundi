@@ -202,8 +202,8 @@ end
 F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
 
-  readBoard("PSN", "poisoned")
-  readBoard("SLP", "asleep")
+  readBoard(F.lang("PSN", "ENV"), "poisoned")
+  readBoard(F.lang("SLP", "DOR"), "asleep")
   readBoard("PAR", "Paralysis")
 
   local seen = songsDuring("gym_guide", GYM_GUIDE)

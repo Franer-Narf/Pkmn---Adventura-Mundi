@@ -43,6 +43,10 @@ local MOVE_SURF, MOVE_TACKLE, MOVE_PSYCHIC = 57, 33, 94
 local MAPSEC_SPECIAL_AREA, MAPSEC_ECRUTEAK_CITY = 0xC0, 0xE5
 local FLAG_SYS_POKEMON_GET = 0x948
 local METLOC_SPECIAL_EGG = 0xFD
+-- The memo is read from gStringVar3, in the ROM's language ("Área" loses its accented A below).
+local SPECIAL_AREA = F.lang("SPECIAL AREA", "REA ESPECIAL")
+local HATCHED, MET, SEEMS_MET = F.lang("Hatched from an egg", "Sali  de un Huevo"),
+  F.lang("Met when it was", "Encontrado con"), F.lang("Seems to have met", "Encontrado quiz")
 
 local function slot(i) return S.gParties + i * MON end
 local function count() return F.r8(S.gPartiesCount) end
@@ -221,7 +225,7 @@ local function summaryMemo(tag, i)
   F.idle(120)
   for _ = 1, 6 do
     local t = decode(S.gStringVar3, 160)
-    if t:find("atched", 1, true) or t:find("et ", 1, true) or t:find("trade", 1, true) then memo = t; break end
+    if t:find(HATCHED, 1, true) or t:find("Encontrado", 1, true) or t:find("et ", 1, true) or t:find("trade", 1, true) then memo = t; break end
     F.press("Right", 2); F.idle(70)
   end
   F.shot(tag .. "_memo")
@@ -274,13 +278,13 @@ end
 
 -- `dir` is a step from the warp's arrival tile that stays on the map (Route 46's Down is the gate door).
 local HATCHES = {
-  { tag = "Ecruteak City", g = 85, m = 0, w = 11, dir = "Left", met = MAPSEC_ECRUTEAK_CITY, place = "ECRUTEAK" },
-  { tag = "Route 46", g = 93, m = 2, w = 0, dir = "Right", met = MAPSEC_SPECIAL_AREA, place = "SPECIAL AREA" },
-  { tag = "Ice Path", g = 94, m = 7, w = 1, dir = "Left", met = MAPSEC_SPECIAL_AREA, place = "SPECIAL AREA" },
-  { tag = "Dragon's Den", g = 94, m = 12, w = 0, dir = "Left", met = MAPSEC_SPECIAL_AREA, place = "SPECIAL AREA" },
-  { tag = "Mt. Silver", g = 97, m = 0, w = 0, dir = "Left", met = MAPSEC_SPECIAL_AREA, place = "SPECIAL AREA" },
+  { tag = "Ecruteak City", g = 85, m = 0, w = 11, dir = "Left", met = MAPSEC_ECRUTEAK_CITY, place = F.lang("ECRUTEAK", "CIUDAD IRIS") },
+  { tag = "Route 46", g = 93, m = 2, w = 0, dir = "Right", met = MAPSEC_SPECIAL_AREA, place = SPECIAL_AREA },
+  { tag = "Ice Path", g = 94, m = 7, w = 1, dir = "Left", met = MAPSEC_SPECIAL_AREA, place = SPECIAL_AREA },
+  { tag = "Dragon's Den", g = 94, m = 12, w = 0, dir = "Left", met = MAPSEC_SPECIAL_AREA, place = SPECIAL_AREA },
+  { tag = "Mt. Silver", g = 97, m = 0, w = 0, dir = "Left", met = MAPSEC_SPECIAL_AREA, place = SPECIAL_AREA },
   { tag = "Ice Path, Protein in the Region Hub 2F", g = 94, m = 7, w = 1, dir = "Left", met = MAPSEC_SPECIAL_AREA,
-    place = "SPECIAL AREA", proteinIn = { 100, 1, 0 } },
+    place = SPECIAL_AREA, proteinIn = { 100, 1, 0 } },
 }
 
 local function hatchHere(c)
@@ -312,7 +316,7 @@ local function hatchHere(c)
   local memo = summaryMemo(tag:gsub("%W", "_"), 0)
   F.L("  memo: " .. memo)
   F.check(tag .. ": the summary memo says it hatched at " .. c.place,
-    memo:find("Hatched from an egg", 1, true) ~= nil and memo:upper():find(c.place, 1, true) ~= nil, memo)
+    memo:find(HATCHED, 1, true) ~= nil and memo:upper():find(c.place, 1, true) ~= nil, memo)
 
   -- RegionHub_2F's own section is MAPSEC_SPECIAL_AREA, the value stored for every unrepresentable
   -- section, so a special-area Pokemon must not count as met there.
@@ -347,7 +351,7 @@ local function giftHere(c)
   local memo = summaryMemo(tag:gsub("%W", "_"), 0)
   F.L("  memo: " .. memo)
   F.check(tag .. ": the memo says it was met at 15 in the SPECIAL AREA",
-    memo:find("Met when it was", 1, true) ~= nil and memo:find("15", 1, true) ~= nil and memo:upper():find("SPECIAL AREA", 1, true) ~= nil, memo)
+    memo:find(MET, 1, true) ~= nil and memo:find("15", 1, true) ~= nil and memo:upper():find(SPECIAL_AREA, 1, true) ~= nil, memo)
 end
 
 local PLAYER_NAME = "MARSHAL"
@@ -452,12 +456,12 @@ local function otScenario(tag)
   lapras(10)
   local ownMemo = summaryMemo("ot_own", 0)
   F.L("  own memo: " .. ownMemo)
-  F.check(tag .. ": the own Lapras's memo says the player met it", ownMemo:find("Met when it was", 1, true) ~= nil, ownMemo)
+  F.check(tag .. ": the own Lapras's memo says the player met it", ownMemo:find(MET, 1, true) ~= nil, ownMemo)
   lapras(10, OT_PREFIX)
   local prefixMemo = summaryMemo("ot_prefix", 0)
   F.L("  prefix memo: " .. prefixMemo)
   F.check(tag .. ": the OT-prefix Lapras's memo says it only seems to have met there",
-    prefixMemo:find("Seems to have met", 1, true) ~= nil, prefixMemo)
+    prefixMemo:find(SEEMS_MET, 1, true) ~= nil, prefixMemo)
 end
 
 F.run(function()

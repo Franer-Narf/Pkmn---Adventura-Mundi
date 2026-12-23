@@ -250,6 +250,8 @@ local function run(c)
   end
   local hops
   for i = 1, 14400 do
+    -- Pokemon that all appeared on bare tiles fill every slot: arrive again for a new draw.
+    if i % 2400 == 0 and not inBattle() then warpToCoords(grp, map, x, y, tag .. "_again"); F.step(dir) end
     F.idle(1)
     if F.reportCrash(tag) then break end
     if inBattle() then runAway() end

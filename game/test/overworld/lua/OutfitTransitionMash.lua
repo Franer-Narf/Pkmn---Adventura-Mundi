@@ -62,7 +62,8 @@ local function settle(tag)
       if atRest() then return true end
     end
     -- The mash can end in the BAG, whose "nothing to sort" message only closes with A.
-    F.press(not F.ow() and not active() and i % 4 == 0 and "A" or "B", 2); F.idle(30)
+    -- Anywhere else (the Story map) an A would open a page again.
+    F.press(F.cb2() == (S.CB2_BagMenuRun & ~1) and i % 4 == 0 and "A" or "B", 2); F.idle(30)
   end
   F.shot(tag .. "_unsettled")
   return false

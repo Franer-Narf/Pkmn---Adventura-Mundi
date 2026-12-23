@@ -103,7 +103,7 @@ F.run(function()
   for i = 1, 3000 do
     if i % 8 == 0 and F.reportCrash("director") then break end
     local t = decode(S.gStringVar1)
-    if box == "" and t:find("key", 1, true) then
+    if box == "" and t:find(F.lang("key", "Llave"), 1, true) then
       box = t; F.L("  obtain box: " .. t)
       F.idle(20); F.shot("obtain_box"); shot = true
     end
@@ -115,7 +115,7 @@ F.run(function()
   F.check("the Director gave the CARD KEY", F.itemCount(ITEM_CARD_KEY) == 1, "copies=" .. F.itemCount(ITEM_CARD_KEY))
   F.check("the obtain box showed a description", shot and box ~= "", box)
   F.check("the description names no Silph Co.", box ~= "" and not box:find("Silph", 1, true), box)
-  F.check("the description reads as a door key", box:find("door", 1, true) ~= nil, box)
+  F.check("the description reads as a door key", box:find(F.lang("door", "puertas"), 1, true) ~= nil, box)
   F.check("control back", hasControl(), where())
 
   local function bagShot(id, tag)

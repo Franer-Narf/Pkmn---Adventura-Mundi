@@ -88,6 +88,7 @@ end
 
 F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
+  F.holdWildSpawns()
   local opt = F.sb2() + S.SaveBlock2.optionsU16
   F.w16(opt, (F.r16(opt) & ~7) | 3)
   F.check("warp to Sprout Tower 3F", F.warpTo(0, 7, 8, 0, 0, 8, 0, 0, 0, SPROUT_3F.g, SPROUT_3F.m, "sprout3f"), where())

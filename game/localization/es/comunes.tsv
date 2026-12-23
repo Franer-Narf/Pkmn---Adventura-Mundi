@@ -2638,7 +2638,7 @@ data/text/trainers.inc::Route119_Text_JacksonRematchIntro	I'm going to regain my
 data/text/trainers.inc::Route119_Text_JacksonRematchDefeat	You've remained strong!$	¡Sigues fuerte como un toro!$
 data/text/trainers.inc::Route119_Text_JacksonPostRematch	Believe in your POKéMON.\nBelieve in yourself.\pThe road will reveal itself to you.$	Ten confianza en tus Pokémon.\nTen confianza en ti.\pAsí conseguirás todo lo que\nte propongas.$
 data/text/trainers.inc::Route119_Text_CatherineIntro	Oh? Look at you.\pFor someone on an adventure,\nyou're traveling awfully light.$	Huy, qué curioso…\pPara ser alguien que se va de aventura,\nllevas poco equipaje contigo.$
-data/text/trainers.inc::Route119_Text_CatherineDefeat	Accidents happen when you're not\nprepared!$	Las cosas malas pasan cuando no vas\npreparado para cualquier eventualidad.$
+data/text/trainers.inc::Route119_Text_CatherineDefeat	Accidents happen when you're not\nprepared!$	Las cosas malas pasan cuando una no\nestá preparada para cualquier cosa.$
 data/text/trainers.inc::Route119_Text_CatherinePostBattle	You're traveling light but you have\neverything you need.\pYou're on top of things mentally and\nphysically, too.$	Tú no llevas mucho equipaje, pero te\nhas preparado bien.\pY también tienes una buena preparación\nfísica y psicológica. Te felicito.$
 data/text/trainers.inc::Route119_Text_CatherineRegister	Do you have a POKéNAV?\nIt's a must-have for any TRAINER.\pOh, you do have one!\nLet's register each other, then!$	¿Tienes un POKéNAV? Todo ENTRENADOR\nque se precie ha de poseer uno.\p¡Ah, pues sí que lo tienes!\n¡Entonces vamos a registrarnos!$
 data/text/trainers.inc::Route119_Text_CatherineRematchIntro	How's your journey with POKéMON\ngoing?$	¿Qué tal te va en tu viaje con\nlos Pokémon?$

@@ -60,6 +60,12 @@ return {
     noDetour = { 'Sootopolis', 'SeafloorCavern', 'CaveOfOrigin', 'SkyPillar', 'VictoryRoad', 'MossdeepCity_Gym' },
     -- Beats that open with their own travel, so a Center trip need not walk back to the last tile.
     startAnywhere = { 'jagged_pass', 'go_goggles', 'tate_liza' },
+    -- The desert's sandstorm turns the player back without the Go-Goggles. After a whiteout north of
+    -- it, the way back is Fiery Path again.
+    sealed = {
+      Route111 = { item = 'ITEM_GO_GOGGLES', tiles = { { 11, 61 }, { 12, 61 }, { 13, 61 }, { 14, 61 },
+        { 12, 44 }, { 13, 43 }, { 14, 42 }, { 16, 40 }, { 17, 39 }, { 18, 38 } } },
+    },
     done = {},
   },
 }
