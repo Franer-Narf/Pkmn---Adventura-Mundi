@@ -19,7 +19,7 @@ Franer probó después la ROM entregada y vio lo mismo: la mochila encendía el 
 - En la ROM entregada (`7948957d…4f71`) se jugó un día completo del juego, 70 vueltas cruzando zonas y abriendo la mochila, y otros dos días sin abrirla, quieto y andando. La luz siguió siempre al reloj.
 - Lemuroid 1.17 copia cada ROM de GBA a su caché con el nombre del archivo y, si esa copia existe, no vuelve a leer el original (`getGameRomStandard()` en `StorageAccessFrameworkProvider.kt`). Cambiar la ROM por otra con el mismo nombre no tiene efecto. También puede recuperar un estado automático de la ROM anterior al abrir el juego con un toque normal.
 
-Franer borró la caché de la aplicación, sin borrar los datos, y confirma que el atardecer ya funciona bien. Al cambiar de ROM en Lemuroid hay que repetirlo. El menú principal pone ahora la versión, `v1.3` (`PW_VERSION` en `src/main_menu.c`). Hay que subirla en cada entrega.
+Franer borró la caché de la aplicación, sin borrar los datos, y confirma que el atardecer ya funciona bien. Al cambiar de ROM en Lemuroid hay que repetirlo. El menú principal pone ahora la versión, `v1.4` (`PW_VERSION` en `src/main_menu.c`). Hay que subirla en cada entrega.
 
 ## Las luces del día
 
