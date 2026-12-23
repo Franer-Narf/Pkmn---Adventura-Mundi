@@ -8,6 +8,7 @@
 #include "gpu_regs.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "player_outfit.h"
 #include "trig.h"
 #include "overworld.h"
 #include "event_data.h"
@@ -127,6 +128,7 @@ static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/ma
 static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
+static const u16 sRegionMapPlayerIcon_JohtoBrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/johto_brendan_icon.pal", ".gbapal");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_MayPal[] = INCGFX_U16("graphics/pokenav/region_map/may_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_MayGfx[] = INCGFX_U8("graphics/pokenav/region_map/may_icon.png", ".4bpp");
@@ -1716,11 +1718,15 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
     }
     // Deep-review task 23: the merge uses Brendan/May everywhere (Emerald base), so the region-map
     // player icon must too. Dropped the Kanto Red/Leaf branches - the default sheet is Brendan and
-    // FEMALE selects May.
+    // FEMALE selects May. The male Johto look only changes the colors.
     if (gSaveBlock2Ptr->playerGender == FEMALE)
     {
         sheet.data = sRegionMapPlayerIcon_MayGfx;
         palette.data = sRegionMapPlayerIcon_MayPal;
+    }
+    else if (GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_JOHTO)
+    {
+        palette.data = sRegionMapPlayerIcon_JohtoBrendanPal;
     }
     LoadSpriteSheet(&sheet);
     LoadSpritePalette(&palette);
