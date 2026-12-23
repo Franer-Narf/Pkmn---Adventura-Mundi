@@ -1,3 +1,7 @@
+## Seis grupos de dificultad
+
+Los IV y EV de los rivales van por seis grupos, de los equipos malvados a los Ultra Élites. Bajan los entrenadores, los líderes, el Alto Mando y los Campeones. Rojo, Máximo y la revancha de Azul son el último reto, con todo al máximo, y Máximo se puede repetir. [Informe](DIFICULTAD.md#iv-y-ev)
+
 ## Banco activo desde el inicio
 
 La cuenta del banco está abierta desde el principio de la partida. Los 3000 ₽ iniciales y todo lo que se gana en combate van al banco. El efectivo sale de vender o de retirarlo en un PC. Desaparece la opción de ahorro automático del 25 %. [Informe](BANCO.md)

@@ -18,15 +18,28 @@ struct TrainerTraining
     u8 ev; // In each stat
 };
 
+enum TrainerTier
+{
+    TRAINER_TIER_VILLAIN,
+    TRAINER_TIER_ORDINARY,
+    // From here on, bosses.
+    TRAINER_TIER_LEADER,
+    TRAINER_TIER_ELITE_FOUR,
+    TRAINER_TIER_CHAMPION,
+    TRAINER_TIER_ULTRA_ELITE,
+};
+
 u32 GetTrainerLevelReference(bool32 isBoss);
 u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range);
+enum TrainerTier GetTrainerClassTier(enum TrainerClassID trainerClass);
+enum TrainerTier GetTrainerTier(u16 trainerId);
 bool32 IsBossTrainerClass(enum TrainerClassID trainerClass);
 bool32 IsBossTrainer(u16 trainerId);
 bool32 IsFirstRivalBattle(u16 trainerId);
 void SetTrainerMonLevel(struct Pokemon *mon, u32 level);
 void ScaleTrainerParty(struct Pokemon *party, u32 reference, bool32 isBoss);
-struct TrainerTraining GetTrainerClassTraining(enum TrainerClassID trainerClass, u32 aceLevel);
-void TrainTrainerParty(struct Pokemon *party, enum TrainerClassID trainerClass);
+struct TrainerTraining GetTrainerTierTraining(enum TrainerTier tier, u32 aceLevel);
+void TrainTrainerParty(struct Pokemon *party, enum TrainerTier tier);
 void ScaleOpponentParty(struct Pokemon *party, u16 trainerId);
 
 #endif

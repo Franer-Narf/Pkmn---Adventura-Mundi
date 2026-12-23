@@ -19,10 +19,13 @@ MeteorFalls_StevensCave_EventScript_Steven::
 	release
 	end
 
+@ Like Red, Steven battles again every time.
 MeteorFalls_StevensCave_EventScript_Defeated::
 	applymovement LOCALID_METEOR_FALLS_STEVEN, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox MeteorFalls_StevensCave_Text_MyPredictionCameTrue, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_STEVEN, MeteorFalls_StevensCave_Text_StevenDefeat
 	release
 	end
 

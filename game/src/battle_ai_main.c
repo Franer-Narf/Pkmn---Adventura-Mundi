@@ -296,6 +296,8 @@ static u32 GetTrainerBestMoveChance(u16 trainerId)
     if (IsFirstRivalBattle(trainerId)
      || (trainerId >= TRAINER_COMPANION_MAY_TREECKO && trainerId <= TRAINER_COMPANION_ETHAN))
         return 100;
+    if (GetTrainerTier(trainerId) == TRAINER_TIER_ULTRA_ELITE)
+        return 100;
     return GetTrainerClassBestMoveChance(GetTrainerClassFromId(trainerId), GetTrainerAIFlagsFromId(trainerId));
 }
 

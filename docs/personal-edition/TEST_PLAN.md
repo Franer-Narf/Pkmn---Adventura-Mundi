@@ -8,7 +8,7 @@
 
 ## Dificultad de líderes y entrenadores
 
-`test/battle/trainer_scaling.c` tiene catorce pruebas y cubre las frecuencias del mejor ataque y los IV y EV de cada clase. `AdventuraTrainerScaling.lua` comprueba los IV y EV de siete rivales y repite un mismo turno con 60 secuencias al azar para medir qué movimiento elige el rival. En `LevelUpSummary.lua`, el Psyduck que gana sin subir de nivel tiene ya la primera medalla, porque sin ella desobedecía a veces. [Informe](DIFICULTAD.md#comprobaciones)
+`test/battle/trainer_scaling.c` tiene quince pruebas y cubre las frecuencias del mejor ataque y los IV y EV de cada grupo. `AdventuraTrainerScaling.lua` comprueba los IV y EV de ocho rivales y repite un mismo turno con 60 secuencias al azar para medir qué movimiento elige el rival. En `LevelUpSummary.lua`, el Psyduck que gana sin subir de nivel tiene ya la primera medalla, porque sin ella desobedecía a veces. [Informe](DIFICULTAD.md#comprobaciones)
 
 ## Clima en Hoenn y Kanto y amanecer
 

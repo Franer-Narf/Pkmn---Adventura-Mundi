@@ -314,32 +314,32 @@ TEST("Trainer best-move chances follow the class and never lower an ordinary Tra
     EXPECT_EQ(GetTrainerClassBestMoveChance(TRAINER_CLASS_COOLTRAINER, AI_FLAG_BASIC_TRAINER), 100);
 }
 
-TEST("Trainer training gives each class its share of IVs and EVs")
+TEST("Trainer training grows from the start to the end of each tier")
 {
-    static const struct { u8 trainerClass; u8 aceLevel; u8 ivLower; u8 ivUpper; u8 ev; } cases[] =
+    static const struct { u8 tier; u8 aceLevel; u8 ivLower; u8 ivUpper; u8 ev; } cases[] =
     {
-        {TRAINER_CLASS_YOUNGSTER, 5, 9, 22, 34},
-        {TRAINER_CLASS_HIKER_FRLG, 40, 9, 22, 34},
-        {TRAINER_CLASS_RIVAL, 20, 9, 22, 34},
-        {TRAINER_CLASS_TEAM_AQUA, 20, 2, 2, 0},
-        {TRAINER_CLASS_TEAM_MAGMA, 20, 2, 2, 0},
-        {TRAINER_CLASS_TEAM_ROCKET_FRLG, 20, 2, 2, 0},
-        {TRAINER_CLASS_AQUA_LEADER, 30, 0, 0, 0},
-        {TRAINER_CLASS_BOSS_FRLG, 30, 0, 0, 0},
-        {TRAINER_CLASS_LEADER_JOHTO, 11, 22, 22, 51},
-        {TRAINER_CLASS_LEADER, 15, 22, 22, 51},
-        {TRAINER_CLASS_LEADER, 31, 25, 25, 51},
-        {TRAINER_CLASS_LEADER, 46, 28, 28, 51},
-        {TRAINER_CLASS_LEADER_FRLG, 65, 28, 28, 51},
-        {TRAINER_CLASS_ELITE_FOUR, 49, 31, 31, 59},
-        {TRAINER_CLASS_ELITE_FOUR_JOHTO, 50, 31, 31, 59},
-        {TRAINER_CLASS_CHAMPION, 58, 31, 31, 85},
-        {TRAINER_CLASS_CHAMPION_FRLG, 58, 31, 31, 85},
+        {TRAINER_TIER_VILLAIN, 5, 0, 2, 0},
+        {TRAINER_TIER_VILLAIN, 20, 0, 2, 5},
+        {TRAINER_TIER_VILLAIN, 44, 0, 2, 17},
+        {TRAINER_TIER_VILLAIN, 62, 0, 2, 17},
+        {TRAINER_TIER_ORDINARY, 5, 3, 13, 12},
+        {TRAINER_TIER_ORDINARY, 20, 3, 13, 22},
+        {TRAINER_TIER_ORDINARY, 46, 3, 13, 38},
+        {TRAINER_TIER_LEADER, 11, 14, 14, 38},
+        {TRAINER_TIER_LEADER, 15, 14, 14, 38},
+        {TRAINER_TIER_LEADER, 31, 16, 16, 42},
+        {TRAINER_TIER_LEADER, 46, 17, 17, 46},
+        {TRAINER_TIER_LEADER, 65, 17, 17, 46},
+        {TRAINER_TIER_ELITE_FOUR, 49, 18, 18, 46},
+        {TRAINER_TIER_ELITE_FOUR, 55, 21, 21, 55},
+        {TRAINER_TIER_CHAMPION, 58, 22, 22, 55},
+        {TRAINER_TIER_CHAMPION, 63, 25, 25, 63},
+        {TRAINER_TIER_ULTRA_ELITE, 78, 31, 31, 85},
     };
 
     for (u32 i = 0; i < ARRAY_COUNT(cases); i++)
     {
-        struct TrainerTraining training = GetTrainerClassTraining(cases[i].trainerClass, cases[i].aceLevel);
+        struct TrainerTraining training = GetTrainerTierTraining(cases[i].tier, cases[i].aceLevel);
 
         EXPECT_EQ(training.ivLower, cases[i].ivLower);
         EXPECT_EQ(training.ivUpper, cases[i].ivUpper);
@@ -347,7 +347,35 @@ TEST("Trainer training gives each class its share of IVs and EVs")
     }
 }
 
-TEST("Trainer training rolls IVs in range, keeps higher ones and refreshes the stats")
+TEST("Trainer tiers put the villains last and Red, Steven and Blue's rematch first")
+{
+    static const u16 ultraElite[] =
+    {
+        TRAINER_RED_2, TRAINER_STEVEN, TRAINER_CHAMPION_REMATCH_SQUIRTLE,
+        TRAINER_CHAMPION_REMATCH_BULBASAUR, TRAINER_CHAMPION_REMATCH_CHARMANDER,
+    };
+    static const u8 villains[] =
+    {
+        TRAINER_CLASS_TEAM_AQUA, TRAINER_CLASS_AQUA_ADMIN, TRAINER_CLASS_AQUA_LEADER,
+        TRAINER_CLASS_TEAM_MAGMA, TRAINER_CLASS_MAGMA_ADMIN, TRAINER_CLASS_MAGMA_LEADER,
+        TRAINER_CLASS_TEAM_ROCKET_FRLG, TRAINER_CLASS_BOSS_FRLG,
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(ultraElite); i++)
+    {
+        EXPECT_EQ(GetTrainerTier(ultraElite[i]), TRAINER_TIER_ULTRA_ELITE);
+        EXPECT(IsBossTrainer(ultraElite[i]));
+    }
+    for (u32 i = 0; i < ARRAY_COUNT(villains); i++)
+        EXPECT_EQ(GetTrainerClassTier(villains[i]), TRAINER_TIER_VILLAIN);
+    EXPECT_EQ(GetTrainerClassTier(TRAINER_CLASS_YOUNGSTER), TRAINER_TIER_ORDINARY);
+    EXPECT_EQ(GetTrainerClassTier(TRAINER_CLASS_RIVAL), TRAINER_TIER_ORDINARY);
+    EXPECT_EQ(GetTrainerClassTier(TRAINER_CLASS_LEADER_JOHTO), TRAINER_TIER_LEADER);
+    EXPECT_EQ(GetTrainerClassTier(TRAINER_CLASS_ELITE_FOUR_FRLG), TRAINER_TIER_ELITE_FOUR);
+    EXPECT_EQ(GetTrainerClassTier(TRAINER_CLASS_CHAMPION_FRLG), TRAINER_TIER_CHAMPION);
+}
+
+TEST("Trainer training rolls IVs in range, replaces the authored ones and refreshes the stats")
 {
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
     u32 lowest = MAX_PER_STAT_IVS, highest = 0;
@@ -362,21 +390,21 @@ TEST("Trainer training rolls IVs in range, keeps higher ones and refreshes the s
         SetMonData(&party[1], MON_DATA_SPEED_IV, &high);
         u32 untrainedHP = party[0].maxHP;
 
-        TrainTrainerParty(party, TRAINER_CLASS_YOUNGSTER);
+        TrainTrainerParty(party, TRAINER_TIER_ORDINARY);
         u32 iv = GetMonData(&party[0], MON_DATA_HP_IV);
         lowest = min(lowest, iv);
         highest = max(highest, iv);
         for (u32 stat = 0; stat < NUM_STATS; stat++)
         {
             EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP_IV + stat), iv);
-            EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP_EV + stat), 34);
+            EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP_EV + stat), 38);
         }
-        EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPEED_IV), high);
+        EXPECT_LE(GetMonData(&party[1], MON_DATA_SPEED_IV), 13);
         EXPECT_GT(party[0].maxHP, untrainedHP);
         EXPECT_EQ(party[0].hp, party[0].maxHP);
         EXPECT_EQ(GetMonData(&party[2], MON_DATA_SPECIES), SPECIES_NONE);
     }
-    EXPECT_EQ(lowest, 9);
-    EXPECT_EQ(highest, 22);
+    EXPECT_EQ(lowest, 3);
+    EXPECT_EQ(highest, 13);
     ZeroPartyMons(party);
 }
