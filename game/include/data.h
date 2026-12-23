@@ -305,9 +305,11 @@ static inline const enum TrainerClassID GetTrainerClassFromId(u16 trainerId)
     return trainer->trainerClass;
 }
 
+const u8 *GetTrainerClassName(const struct Trainer *trainer);
+
 static inline const u8 *GetTrainerClassNameFromId(u16 trainerId)
 {
-    return gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
+    return GetTrainerClassName(GetTrainerStructFromId(trainerId));
 }
 
 static inline const u8 *GetTrainerNameFromId(u16 trainerId)

@@ -46,6 +46,7 @@ En las dos versiones, el rival da un huevo de Eevee después del primer combate,
 ## Datos técnicos
 
 - `src/rival_variant.c` mira el nombre y el sexo cada vez, así que no guarda nada. `gRivalFranerTexts` y `gRivalAriTexts`, en `data/text/rival_variant.inc`, emparejan cada texto con el que lo sustituye, y `StringExpandPlaceholders()` hace el cambio. El nombre de combate, el retrato y el gráfico se cambian al leerlos.
+- `GetTrainerClassName()` da el nombre de la clase según el sexo: en español, Aura, Ari, Hoja y Lira salen como ENTRENADORA. En inglés no cambia.
 - `CreateEggWithStarterStats()` crea tanto el huevo inicial como el de Eevee. Al eclosionar, un huevo conserva sus EV. Los demás huevos no tienen.
 
 - `src/companions.c` decide quién aparece. `Companions_OnMapLoad()` se ejecuta en cada carga de mapa, antes del guion del mapa y de crear los objetos. Los diálogos y las escenas están en `data/scripts/companions.inc` y `data/text/companions.inc`.
@@ -65,7 +66,7 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 
 | Comprobación | Resultado |
 |---|---|
-| `Companions.lua`, con jugador chico y chica, los nombres propios y el huevo | 646/646 en la inglesa y 632/632 en la española |
+| `Companions.lua`, con jugador chico y chica, los nombres propios y el huevo | 650/650 en la inglesa y 636/636 en la española |
 | `Companions.lua` con `PW_COMP_NAME=Ari` y `Franer`: pulsera, atardecer e isla completos | 108/108 cada uno, en las dos ROM |
 | `EggHatchMash.lua`, `AdventuraEggHatch.lua`, `AdventuraStarterEgg.lua` y `AdventuraStarterEggSteps.lua` | 41/41, 15/15, 10/10 y 12/12 |
 | `PrivateIslandHome.lua` y `PrivateIslandJirachi.lua` | 85/85 y 23/23 en las dos ROM |
@@ -89,12 +90,12 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `7cbe2571082ff2f8c55ad621b631058236e208678c3bf1e2210d8ae667ea7fa7` |
-| ROM española | `985b597cbef6179d6cb40164fa6131fdb751b1c659a42ad70f3656005481d140` |
+| ROM inglesa | `3fac7792820b2709535a24050d01e6eae7c4abe00a40c20e8b7e254849472802` |
+| ROM española | `c87003de57d44325aee3d40a51c1902fb9b432618a14103d20873df3de7d7644` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.136.808 B | 23.249.984 B |
+| ROM | 23.136.836 B | 23.250.004 B |
 | EWRAM | 239.564 B | 239.564 B |
 | IWRAM | 28.220 B | 28.220 B |
 
