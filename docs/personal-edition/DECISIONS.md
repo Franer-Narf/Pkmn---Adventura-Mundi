@@ -1,3 +1,7 @@
+## Atardecer antes de cada noche
+
+Franer avisa de que «el atardecer suele desaparecer y volver a ser de día cuando carga una nueva zona». El ciclo aprobado solo tenía día y noche: lo que vio lo encendía por error la mochila. Como su mensaje da por hecho que hay «día, atardecer y noche», se añade un atardecer en los últimos 3 minutos y 45 segundos del día. Solo cambia la luz: los 20 minutos de día y 10 de noche, los encuentros, el clima y los eventos siguen igual. Lo eligió Claude y **falta que Franer lo confirme**. Para quitarlo basta con la condición de `UpdateTimeOfDay()`. [Informe](ATARDECER.md)
+
 ## Rival de Hoenn con nombre propio
 
 Franer pide las dos versiones, elige los nombres y aprueba los diálogos. Sobre el Eevee aclara que «con las estadísticas de Lati@s» se refiere a los IV y EV del huevo inicial. Decisiones técnicas: el nombre se comprueba al momento y no se guarda; el huevo solo se da en estas dos versiones, lleva también la naturaleza Seria y eclosiona por ciclos como cualquier Eevee. [Informe](AYUDANTES.md#versión-con-nombre-propio)

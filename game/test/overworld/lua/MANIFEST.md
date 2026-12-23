@@ -206,6 +206,8 @@ is clean; keep it that way.
 | [`DexNavHudFrames.lua`](#dexnavhudframeslua) | fresh new game | DexNav's search HUD on a Hoenn, Kanto and Johto route with five Options frame types and four weathers: its frame tiles (0x223..) and palette 13 hold the ROM art, the message box and selected-frame tiles and palettes 14/15 stay untouched, and a sign, a walk and the Start menu leave BG0 clean. |
 | [`HofKantoFrames.lua`](#hofkantoframeslua) | fresh new game | The Kanto Hall of Fame trainer panel with all 20 Options frame types (three under a mash): the frame tiles and palette 14 in VRAM are that frame's ROM art, the panel uses them with its text on palette 15; then the Viridian PC's Hall of Fame viewer. |
 | [`BagPartyStates.lua`](#bagpartystateslua) | fresh new game | The SwSh Bag's party slot art with a held item, a fainted Pokemon, an Egg, poison, paralysis and sleep at three and six members, through Potion > Use and Give target walks: every slot's BG2 pixels and palettes read back exact. |
+| [`BagKeepsLight.lua`](#bagkeepslightlua) | fresh new game | Opening the bag by day and by night writes nothing past `gComfyAnims` and leaves the map's light as it was, also after crossing to the next map and back. |
+| [`SunsetLight.lua`](#sunsetlightlua) | fresh new game | The sunset light starts at 19:00 and ends at 22:00 in place, and lasts through a connected map, the bag, a house and Save/Continue, while `gTimeOfDay` stays day. |
 | [`DexNavFogGrass.lua`](#dexnavfoggrasslua) | fresh new game | DexNav's shaking grass under clear weather, horizontal fog and diagonal fog, by day and by night: the drawn 16x16 target cell's mean colour stays within 20 of the same cell with the sprite hidden (#739). |
 
 Every entry below is **`evidence`**: it asserts a real, load-bearing contract, and where a
@@ -1679,6 +1681,17 @@ carried Oak's "no room for these" line instead of "received five", that Oak keep
 pocket is full, gives exactly five once a slot is free, and gives them only once. Measured
 **24/24** fixed and **18/24** without the `PalletTown_ProfessorOaksLab_Frlg` change, where the
 scene prints "received five POKé BALLS" with no POKé BALL in the bag and no later talk gives any.
+### `BagKeepsLight.lua`
+
+The bag's list moved its cursor animation while loading, before the animation existed, and wrote one
+entry past `gComfyAnims`. The first byte there is `sSunset`: the map came back with the sunset light
+until the next map load. Opens the bag with real input, with one and with nine kinds of item, and
+compares the 32 bytes after the table and background palettes 1-6. **17/23** on the unfixed ROM,
+**23/23** with the fix.
+### `SunsetLight.lua`
+
+Sets the play-time clock just before 19:00 and 22:00 and lets the game change the light by itself.
+The bag check here passes with the sunset already on, so it does not replace `BagKeepsLight.lua`.
 ### `BagRareCandyMoves.lua`
 
 A Rare Candy used from the Bag must offer every move the new level teaches. Bulbasaur learns

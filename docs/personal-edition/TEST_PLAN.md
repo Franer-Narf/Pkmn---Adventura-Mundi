@@ -1,3 +1,7 @@
+## Atardecer y luz después de la mochila
+
+`BagKeepsLight.lua` y `SunsetLight.lua` son nuevos y obligatorios. La lista queda en 417 recorridos obligatorios. [Informe](ATARDECER.md)
+
 ## Recorridos sobre la ROM española definitiva
 
 `PersonalNameTyped.lua` es nuevo y obligatorio. La lista queda en 415 recorridos obligatorios, y todos pasan sobre la ROM española. `run.py --name` empieza la partida automática con otro nombre. [Informe](REVISION_ESPANOL.md#resultado-de-los-recorridos)

@@ -72,7 +72,13 @@ u16 AdventuraTime_GetCycleSecond(void)
 
 bool8 AdventuraTime_IsDay(void)
 {
-    return AdventuraTime_GetCycleSecond() < 1200;
+    return AdventuraTime_GetCycleSecond() < ADVENTURA_NIGHT_START_SECOND;
+}
+
+// The last part of the day.
+bool8 AdventuraTime_IsSunset(void)
+{
+    return AdventuraTime_IsDay() && AdventuraTime_GetCycleSecond() >= ADVENTURA_SUNSET_START_SECOND;
 }
 
 static void AdventuraTime_WrapVisibleHours(void)

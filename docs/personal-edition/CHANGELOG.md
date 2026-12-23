@@ -1,3 +1,7 @@
+## Atardecer y luz después de la mochila
+
+Abrir la mochila encendía por error la luz de atardecer, de día o de noche, hasta entrar en otra zona. Corregido. Además, el día acaba ahora con un atardecer de verdad, de las 19:00 a las 22:00 del reloj del juego, que se mantiene al cambiar de zona. [Informe](ATARDECER.md)
+
 ## Textos fijos sin masculino por defecto
 
 Con una protagonista, la ficha pone «CAMPEONA». Las pantallas de continuar y guardar y el diploma ponen «Nombre» en lugar de «Jugador», y el menú pone «Ficha» en lugar de «Entrenador». 15 diálogos dejan de tratar en masculino a quien juega.
