@@ -2370,7 +2370,10 @@ static void BagMenu_MoveCursorCallback(s32 itemIndex, bool8 onInit, struct ListM
     s16 spriteY = windowTop + list->template.upText_Y + list->selectedRow * rowHeight + 8;
     u32 durationFrames = 8;
 
-    if (!onInit && !gComfyAnims[sCursorAnimId].completed)
+    // The list calls this while the bag loads, before CreateCursorSprite() and CreateScrollThumbSprite()
+    // make the animations at this same position. Their ids are INVALID_COMFY_ANIM until then, which is
+    // one past the end of gComfyAnims: writing there turned on the sunset light of companions.c.
+    if (!onInit && sCursorAnimId != INVALID_COMFY_ANIM && !gComfyAnims[sCursorAnimId].completed)
     {
         if (gMain.heldKeys & (DPAD_UP | DPAD_DOWN))
             durationFrames = 1;
@@ -2378,6 +2381,7 @@ static void BagMenu_MoveCursorCallback(s32 itemIndex, bool8 onInit, struct ListM
             durationFrames = 2;
     }
 
+    if (sCursorAnimId != INVALID_COMFY_ANIM)
     {
         struct ComfyAnimEasingConfig animConfig;
         InitComfyAnimConfig_Easing(&animConfig);
@@ -2390,7 +2394,7 @@ static void BagMenu_MoveCursorCallback(s32 itemIndex, bool8 onInit, struct ListM
 
     {
         u8 total = gBagMenu->numItemStacks[gBagPosition.pocket];
-        if (total > MAX_ITEMS_SHOWN)
+        if (total > MAX_ITEMS_SHOWN && sScrollThumbAnimId != INVALID_COMFY_ANIM)
         {
             struct ComfyAnimEasingConfig animConfig;
             InitComfyAnimConfig_Easing(&animConfig);
