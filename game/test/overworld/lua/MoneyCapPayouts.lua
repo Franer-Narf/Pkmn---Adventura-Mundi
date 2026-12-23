@@ -5,9 +5,8 @@
 -- 100,000 and a smaller one 2,000. From 950,000 the big payout must stop at 999,999, and from
 -- 999,999 the small one must leave it there; the money box must draw all six digits (screenshot)
 -- and close. Pay Day: a level 100 Meowth holding an Amulet Coin uses Pay Day on a wild Pidgey with
--- the pot seeded to 40,000 after the battle starts, from 999,000 and from 999,999. The wallet must
--- end at 999,999, never wrap, and the "picked up" line must print the payout (as trainer prize
--- lines do at the cap).
+-- the pot seeded to 40,000 after the battle starts. The payout goes to the bank, spills into the
+-- wallet when the bank is full, never wraps, and the message must print the amounts credited.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/MoneyCapPayouts.lua <rom.gba>
 
@@ -28,6 +27,7 @@ local SPECIES_MEOWTH, SPECIES_PIDGEY = 52, 16
 local FLAG_BADGE08_GET = 0x956
 local MOVE_PAY_DAY, ITEM_AMULET_COIN = 6, 466
 local MAX_MONEY = 999999
+local MAX_BANK = 999999999
 local SEED = 40000
 local CONTEXT_RUNNING = 0
 
@@ -171,11 +171,13 @@ local function fisher(level, wallet, want, tag)
   F.check(tag .. ": the wallet ends at " .. want, F.money() == want, wallet .. " -> " .. F.money())
 end
 
-local function payday(wallet, tag)
+-- The payout goes to the bank. What does not fit there goes to the wallet, up to its own cap.
+local function payday(bank, wallet, tag)
   clearParty()
   giveMeowth()
   F.check(tag .. ": Meowth is the only party member", count() == 1, "party=" .. count())
   setMoney(wallet)
+  F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0x80000000 | bank)
   if not F.check(tag .. ": wild battle starts", startWild()) then return end
   local ready = false
   for _ = 1, 400 do
@@ -189,8 +191,10 @@ local function payday(wallet, tag)
   F.press("A", 2); F.idle(12)
   local printed
   for i = 1, 9000 do
-    local n = text():match("picked up%D*(%d+)")
-    if n and not printed then printed = tonumber(n); F.shot(tag:gsub("%W", "_") .. "_message") end
+    local shown = text()
+    local n, m = shown:match("picked up%D*(%d+)"), nil
+    if not n then n, m = shown:match("Wallet%D*(%d+)%D+Bank%D*(%d+)") end
+    if n and not printed then printed = m and n .. "/" .. m or n; F.shot(tag:gsub("%W", "_") .. "_message") end
     if F.ow() then break end
     if actionReady() then
       -- The wild Pokemon moved first: pick Pay Day again on the next turn.
@@ -202,9 +206,15 @@ local function payday(wallet, tag)
   end
   if not F.ow() then F.shot(tag:gsub("%W", "_") .. "_stuck") end
   F.check(tag .. ": battle returns to the field", F.ow(), string.format("cb2=%08X outcome=%d", F.cb2(), F.outcome()))
-  F.check(tag .. ": the wallet stops at 999,999", F.money() == MAX_MONEY, wallet .. " -> " .. F.money())
   -- The hit itself adds 5 x level (500) to the seeded pot before the Amulet Coin doubles it.
-  F.check(tag .. ": the line prints the doubled payout", printed == 2 * (SEED + 500), "printed=" .. tostring(printed))
+  local payout = 2 * (SEED + 500)
+  local banked = math.min(payout, MAX_BANK - bank)
+  local cash = math.min(payout - banked, MAX_MONEY - wallet)
+  local account = F.r32(F.sb2() + S.SaveBlock2.bankAccount)
+  F.check(tag .. ": the bank and the wallet stop at their caps", account == (0x80000000 | (bank + banked))
+    and F.money() == wallet + cash, string.format("bank=%08X money=%d", account, F.money()))
+  local want = banked == payout and tostring(payout) or cash .. "/" .. banked
+  F.check(tag .. ": the line prints the amounts credited", printed == want, "printed=" .. tostring(printed) .. " want=" .. want)
 end
 
 F.run(function()
@@ -216,7 +226,8 @@ F.run(function()
   fisher(100, 950000, MAX_MONEY, "big payout from 950,000")
   fisher(20, MAX_MONEY, MAX_MONEY, "small payout at 999,999")
   fisher(100, MAX_MONEY, MAX_MONEY, "big payout at 999,999")
-  payday(999000, "Pay Day from 999,000")
-  payday(MAX_MONEY, "Pay Day at 999,999")
+  payday(0, 999000, "Pay Day into the bank")
+  payday(MAX_BANK - 1000, 0, "Pay Day over the bank cap")
+  payday(MAX_BANK, MAX_MONEY, "Pay Day with both full")
   F.finish()
 end)

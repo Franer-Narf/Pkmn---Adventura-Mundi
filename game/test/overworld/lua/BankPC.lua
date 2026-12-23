@@ -64,11 +64,6 @@ end
 F.run(function()
   if not F.check("boots into a disposable game", F.boot(nil, true)) then F.finish(); return end
   local mode = os.getenv("PW_BANK_PC") or "full"
-  if mode == "write-6.1" then
-    F.check("6.1 writes a closed account through the original Save and Continue flow",
-      B.word() == 0 and B.saveContinue() and B.word() == 0)
-    F.finish(); return
-  end
   if mode == "recovery" then
     F.check("damaged latest slot restores both previous balances", B.amounts(0, 5000))
     F.check("same previous save generation is used for wallet and bank", F.r32(S.gSaveCounter) == tonumber(os.getenv("PW_BANK_COUNTER")))
@@ -97,36 +92,36 @@ F.run(function()
     F.face("Up")
     F.check("post-League PC retains Hall of Fame and the four main rows", B.await(B.main, "A") and F.r8(maxCursor) == 3)
     F.check("post-League row 1 still reaches the bank", B.choose(1) and B.await(B.personal, "A")
-      and B.choose(2) and B.await(B.opening))
+      and B.choose(2) and B.await(B.bank))
     B.tap("B")
     F.check("back from personal into the four-row PC", B.await(B.personal) and B.await(B.main, "B") and F.r8(maxCursor) == 3)
     F.check("post-League row 2 still calls the Hall of Fame viewer", B.choose(2)
       and B.await(function() return F.cb2() == (S.CB2_DoHallOfFamePC & ~1) end))
     F.finish(); return
   end
-  local oldMoney = F.money()
-  F.check("older own save starts with a closed account", B.word() == 0)
-  if not F.check("the actual PC exposes the bank and asks for explicit opening",
-    B.openBank(false) and B.await(B.opening) and F.mcur() == 1) then F.finish(); return end
-  sample("opening confirmation")
-  if mode == "legacy" or mode == "closed61" then
-    F.check("the older file can open an empty free account", yes() and B.amounts(oldMoney, 0))
-    F.check("returns to the field", B.leaveBank(false))
+  if mode == "legacy" then
+    F.check("the older file continues with an open account and its own cash", B.word() & 0x80000000 ~= 0)
     F.finish(); return
   end
-  B.tap("B")
-  F.check("cancel opening preserves both balances and returns to the personal menu",
-    B.await(B.personal) and B.word() == 0 and F.money() == oldMoney)
-  if not F.check("explicit Yes opens a free zero-balance account",
-    B.choose(2) and B.await(B.opening) and yes() and B.amounts(oldMoney, 0)) then F.finish(); return end
+  F.check("a new game starts without cash and with 3000 in the bank", B.amounts(0, 3000),
+    string.format("cash=%d word=%08X", F.money(), B.word()))
+  -- A file from before v1.4 that never visited the bank: a zero word and its cash in the wallet.
+  B.put(5000)
+  F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0)
+  if not F.check("Continue opens the account of an older file and leaves its cash alone",
+    B.saveContinue() and B.amounts(5000, 0)) then F.finish(); return end
+  if not F.check("the actual PC opens the bank without a prompt",
+    B.openBank(false) and atMenu() and F.mcur() == 0 and F.r8(S.sMenu + S.Menu.maxCursorPos) == 2) then F.finish(); return end
+  F.shot("bank_menu")
+  local oldMoney = 5000
   local steady = sample("bank menu")
   F.check("no funds in an empty account", B.choose(1) and atMenu() and B.amounts(oldMoney, 0))
 
   if mode == "persist" then
     local retained = retainedData()
     B.put(5000)
-    F.check("save after opening then Continue", B.leaveBank(false) and B.saveContinue() and B.amounts(5000, 0))
-    F.check("re-enter after opening with no second prompt", B.openBank(false) and atMenu())
+    F.check("save after a visit then Continue", B.leaveBank(false) and B.saveContinue() and B.amounts(5000, 0))
+    F.check("re-enter after Continue", B.openBank(false) and atMenu())
     F.check("deposit entire wallet with the real selector", maximum(0) and B.amounts(0, 5000))
     F.check("save after deposit and Continue", B.leaveBank(false) and B.saveContinue() and B.amounts(0, 5000))
     -- Leave deposit and withdrawal in adjacent generations for the separate fault test.
@@ -182,7 +177,7 @@ F.run(function()
   B.put(99)
   F.check("confirmation revalidates the amount without partial transfer", yes() and B.amounts(99, 0))
   F.check("current resources return to bank baseline", sample("after transfers and cancellations") == steady)
-  F.check("Back, personal PC and main PC return control", B.choose(3) and B.leaveBank(false))
+  F.check("Back, personal PC and main PC return control", B.choose(2) and B.leaveBank(false))
   local baseline = sample("field after bank")
 
   for _ = 1, 3 do

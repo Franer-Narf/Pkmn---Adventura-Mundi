@@ -221,6 +221,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_BATTLERFAINTED]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} fainted!\p"),
     [STRINGID_PLAYERGOTMONEY]                       = COMPOUND_STRING("You got ¥{B_BUFF1} for winning!\p"),
     [STRINGID_TRAINERMONEYSAVED]                    = COMPOUND_STRING("Wallet: ¥{B_BUFF1}\nBank: ¥{B_BUFF2}\p"),
+    [STRINGID_TRAINERMONEYBANKED]                   = COMPOUND_STRING("You got ¥{B_BUFF2} for winning!\nIt went to your bank account.\p"),
+    [STRINGID_PAYDAYMONEYBANKED]                    = COMPOUND_STRING("You picked up ¥{B_BUFF2}!\nIt went to your bank account.\p"),
     [STRINGID_PLAYERWHITEOUT]                       = COMPOUND_STRING("You have no more Pokémon that can fight!\p"),
     [STRINGID_PLAYERWHITEOUT2_WILD]                 = COMPOUND_STRING("You panicked and dropped ¥{B_BUFF1}…"),
     [STRINGID_PLAYERWHITEOUT2_TRAINER]              = COMPOUND_STRING("You gave ¥{B_BUFF1} to the winner…"),
@@ -908,8 +910,16 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
 
 const u16 gTrainerRewardStringIds[] =
 {
-    [B_MSG_TRAINER_REWARD_WALLET] = STRINGID_PLAYERGOTMONEY,
-    [B_MSG_TRAINER_REWARD_SPLIT] = STRINGID_TRAINERMONEYSAVED,
+    [B_MSG_EARNINGS_WALLET] = STRINGID_PLAYERGOTMONEY,
+    [B_MSG_EARNINGS_BANK]   = STRINGID_TRAINERMONEYBANKED,
+    [B_MSG_EARNINGS_SPLIT]  = STRINGID_TRAINERMONEYSAVED,
+};
+
+const u16 gPayDayMoneyStringIds[] =
+{
+    [B_MSG_EARNINGS_WALLET] = STRINGID_PLAYERPICKEDUPMONEY,
+    [B_MSG_EARNINGS_BANK]   = STRINGID_PAYDAYMONEYBANKED,
+    [B_MSG_EARNINGS_SPLIT]  = STRINGID_TRAINERMONEYSAVED,
 };
 
 const u16 gTrainerUsedItemStringIds[] =

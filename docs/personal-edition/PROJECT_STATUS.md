@@ -1,3 +1,7 @@
+## Banco activo desde el inicio
+
+Pedido por Franer el 23 de diciembre de 2026 para la v1.4 y presente en las dos ROM. Falta su prueba en partida y que confirme qué se pierde al ser derrotado. [Informe](BANCO.md)
+
 ## Colores de los montañeros
 
 Hechos en las dos ROM y aprobados por Franer el 23 de diciembre de 2026. [Informe](MONTANEROS.md)

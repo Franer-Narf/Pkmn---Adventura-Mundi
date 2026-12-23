@@ -310,19 +310,18 @@ local function battle(localId, direction, expected, doubles)
     -- Unscaled final party levels from trainers.party. Amulet Coin doubles the single prize.
     local totals = {[318]=80,[328]=432,[329]=480,[287]=544}
     local amount = totals[expected] * (rewardCase=="coin" and 2 or 1)
-    local applied = bank&0xC0000000==0x80000000
-    local saved = applied and math.min(amount//4,999999999-(bank&0x3FFFFFFF)) or 0
+    local saved = math.min(amount,999999999-(bank&0x3FFFFFFF))
     local wallet = math.min(amount-saved,999999-money)
     F.check("victory credits the expected wallet and bank amounts",
       F.money()==money+wallet and B.word()==bank+saved,
       string.format("reward=%d wanted=%d/%d actual=%d/%d", amount,wallet,saved,F.money()-money,B.word()-bank))
     F.check("victory reports the amounts actually credited", rewardText and
-      (applied and rewardText:match("Wallet%D*"..wallet.."%D+Bank%D*"..saved.."%f[%D]")
-       or not applied and rewardText:match("got%D*"..wallet.."%D+for winning")), rewardText)
+      (saved<amount and rewardText:match("Wallet%D*"..wallet.."%D+Bank%D*"..saved.."%f[%D]")
+       or saved==amount and rewardText:match("got%D*"..saved.."%D+for winning")), rewardText)
     F.idle(90)
     F.check("returning to the field does not credit the victory again",F.money()==money+wallet and B.word()==bank+saved)
   else
-    F.check("normal money reward is paid", F.money() > money, money .. " -> " .. F.money())
+    F.check("normal money reward is paid into the bank", F.money() == money and B.word() > bank, bank .. " -> " .. B.word())
   end
   F.check("completed offer is removed", offer(localId) == nil)
   return levelList
@@ -507,7 +506,6 @@ F.run(function()
       local cash = rewardCase=="wallet-full" and 999999 or 420
       local funds = rewardCase=="bank-near-cap" and 999999990 or 200
       B.put(cash,funds)
-      if rewardCase=="closed" then F.w32(F.sb2()+S.SaveBlock2.bankAccount,0) end
       if rewardCase=="disabled" then F.w32(F.sb2()+S.SaveBlock2.bankAccount,B.word()|0x40000000) end
     end
     if mode == "charge" then chargeTest()

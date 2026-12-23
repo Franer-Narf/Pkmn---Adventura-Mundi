@@ -5765,6 +5765,27 @@ static u32 GetTrainerMoneyToGive(u16 trainerId)
     return moneyReward;
 }
 
+// Leaves the amounts and the string choice ready for gTrainerRewardStringIds or gPayDayMoneyStringIds.
+static void CreditBattleEarnings(u32 amount)
+{
+    u32 cash, saved;
+
+    switch (Bank_CreditEarnings(amount, &cash, &saved))
+    {
+    case BANK_EARNINGS_CASH:
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_EARNINGS_WALLET;
+        break;
+    case BANK_EARNINGS_BANK:
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_EARNINGS_BANK;
+        break;
+    case BANK_EARNINGS_SPLIT:
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_EARNINGS_SPLIT;
+        break;
+    }
+    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, cash);
+    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff2, BANK_BALANCE_DIGITS, saved);
+}
+
 static void Cmd_getmoneyreward(void)
 {
     CMD_ARGS();
@@ -5774,25 +5795,10 @@ static void Cmd_getmoneyreward(void)
 
     if (gBattleOutcome == B_OUTCOME_WON)
     {
-        u32 saved = 0;
-        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TRAINER_REWARD_WALLET;
         money = GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentA);
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             money += GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentB);
-        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-         && !(gBattleTypeFlags & (BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL
-                               | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK
-                               | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_POKEDUDE))
-         && TRAINER_BATTLE_PARAM.opponentA != TRAINER_SECRET_BASE)
-        {
-            if (Bank_CreditTrainerReward(money, &money, &saved))
-                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TRAINER_REWARD_SPLIT;
-            PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff2, BANK_BALANCE_DIGITS, saved);
-        }
-        else
-        {
-            AddMoney(&gSaveBlock1Ptr->money, money);
-        }
+        CreditBattleEarnings(money);
     }
     else
     {
@@ -5823,9 +5829,11 @@ static void Cmd_getmoneyreward(void)
         if (!IsEnoughMoney(&gSaveBlock1Ptr->money, money))
             money = GetMoney(&gSaveBlock1Ptr->money);
         RemoveMoney(&gSaveBlock1Ptr->money, money);
+        // Only cash is lost. The scripts skip the message when there was none.
+        gBattleCommunication[MULTISTRING_CHOOSER] = money == 0 ? B_MSG_NO_MONEY_LOST : B_MSG_MONEY_LOST;
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, money);
     }
 
-    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, money);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -7495,11 +7503,7 @@ static void Cmd_givepaydaymoney(void)
 
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK)) && gPaydayMoney != 0)
     {
-        u32 bonusMoney = gPaydayMoney * gBattleStruct->moneyMultiplier;
-        AddMoney(&gSaveBlock1Ptr->money, bonusMoney);
-
-        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 6, bonusMoney)
-
+        CreditBattleEarnings(gPaydayMoney * gBattleStruct->moneyMultiplier);
         BattleScriptPush(cmd->nextInstr);
         gBattlescriptCurrInstr = BattleScript_PrintPayDayMoneyString;
     }

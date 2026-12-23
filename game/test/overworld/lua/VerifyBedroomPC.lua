@@ -265,14 +265,8 @@ local function bedroom(b)
   local before = B.word()
   F.check(tag .. "_bank_entry_from_bedroom_pc", cursorTo(#want - 2) and (function()
     B.tap("A")
-    if before == 0 then
-      if not B.await(B.opening) then return false end
-      B.tap("B")
-    elseif not B.await(B.bank) then
-      return false
-    else
-      B.tap("B")
-    end
+    if before & 0x80000000 == 0 or not B.await(B.bank) then return false end
+    B.tap("B")
     return B.await(B.personal) and B.word() == before
   end)())
 

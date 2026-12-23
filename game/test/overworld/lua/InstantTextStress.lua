@@ -261,6 +261,8 @@ end
 
 F.run(function()
   if not F.boot(100) then F.finish(); return end
+  -- The new game keeps its money in the bank, and the Safari Zones charge cash.
+  F.setMoney(5000)
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (optWord() & ~7) | TEXT_SPEED_INSTANT)
   F.check("text speed set to Instant", (optWord() & 7) == TEXT_SPEED_INSTANT)
   giveParty()

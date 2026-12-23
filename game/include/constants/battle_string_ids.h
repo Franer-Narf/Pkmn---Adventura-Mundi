@@ -712,6 +712,8 @@ enum StringID
     STRINGID_AURORAVEILWOREOFF,
     STRINGID_STICKYWEBDISAPPEAREDFROMYOU,
     STRINGID_TRAINERMONEYSAVED,
+    STRINGID_TRAINERMONEYBANKED,
+    STRINGID_PAYDAYMONEYBANKED,
     STRINGID_COUNT
 };
 
@@ -720,10 +722,19 @@ enum StringID
 // They are assigned to the MULTISTRING_CHOOSER byte of gBattleCommunication
 // and read when e.g. the command printfromtable is used.
 
-enum TrainerRewardStringID
+// gTrainerRewardStringIds and gPayDayMoneyStringIds
+enum EarningsStringID
 {
-    B_MSG_TRAINER_REWARD_WALLET,
-    B_MSG_TRAINER_REWARD_SPLIT,
+    B_MSG_EARNINGS_WALLET,
+    B_MSG_EARNINGS_BANK,
+    B_MSG_EARNINGS_SPLIT,
+};
+
+// Whether the defeat scripts print the lost money
+enum MoneyLostStringID
+{
+    B_MSG_NO_MONEY_LOST,
+    B_MSG_MONEY_LOST,
 };
 
 // gStatUpStringIds and gStatDownStringIds

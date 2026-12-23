@@ -577,8 +577,7 @@ def describe(sv):
     if account == 0:
         p('  bank account   closed (0)')
     elif account & V['BANK_ACCOUNT_OPEN_BIT'] and balance <= V['MAX_BANK_BALANCE']:
-        auto_save = 'off' if account & V['BANK_AUTO_SAVE_DISABLED_BIT'] else 'on'
-        p(f'  bank account   open ({balance}), auto-save {auto_save}')
+        p(f'  bank account   open ({balance})')
         day, = struct.unpack_from('<Q', sv.sb2, V['SB2.bankInterestDay'])
         p(f'  bank day       {day - 1}' if day else '  bank day       uninitialized')
     else:

@@ -244,6 +244,8 @@ src/battle_message.c::gBattleStringsTable[STRINGID_ITDOESNTAFFECTSCR]	It doesn't
 src/battle_message.c::gBattleStringsTable[STRINGID_BATTLERFAINTED]	{B_SCR_NAME_WITH_PREFIX} fainted!\p	¡{B_SCR_NAME_WITH_PREFIX} se debilitó!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERGOTMONEY]	You got ¥{B_BUFF1} for winning!\p	¡Has ganado {B_BUFF1}¥!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_TRAINERMONEYSAVED]	Wallet: ¥{B_BUFF1}\nBank: ¥{B_BUFF2}\p	Cartera: {B_BUFF1}¥\nBanco: {B_BUFF2}¥\p
+src/battle_message.c::gBattleStringsTable[STRINGID_TRAINERMONEYBANKED]	You got ¥{B_BUFF2} for winning!\nIt went to your bank account.\p	¡Has ganado {B_BUFF2}¥!\nYa están en tu cuenta del banco.\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PAYDAYMONEYBANKED]	You picked up ¥{B_BUFF2}!\nIt went to your bank account.\p	¡Has recogido {B_BUFF2}¥!\nYa están en tu cuenta del banco.\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT]	You have no more Pokémon that can fight!\p	¡No te quedan Pokémon que puedan luchar!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_WILD]	You panicked and dropped ¥{B_BUFF1}…	Saliste corriendo y perdiste {B_BUFF1}¥…
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_TRAINER]	You gave ¥{B_BUFF1} to the winner…	Le diste {B_BUFF1}¥ al ganador…

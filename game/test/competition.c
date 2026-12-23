@@ -147,7 +147,6 @@ TEST("Competition retains independent prize rights and only pays the full amount
     EXPECT_EQ(Competition_ClaimPrize(COMPETITION_HOENN), BANK_PRIZE_PENDING_ACCOUNT);
     EXPECT_EQ(Competition_CanEnter(COMPETITION_HOENN), COMPETITION_ENTRY_PENDING);
     EXPECT(Bank_OpenAccount());
-    EXPECT(Bank_SetAutoSaveEnabled(FALSE));
     EXPECT(Bank_Credit(MAX_BANK_BALANCE));
     EXPECT_EQ(Competition_Start(COMPETITION_WORLD, 2, 31, 17), COMPETITION_ENTRY_OK);
     WinBracket(5);
@@ -164,7 +163,6 @@ TEST("Competition retains independent prize rights and only pays the full amount
     EXPECT_EQ(Competition_ClaimPrize(COMPETITION_WORLD), BANK_PRIZE_INVALID);
     EXPECT_EQ(Bank_GetAccount(&bank), BANK_ACCOUNT_OPEN);
     EXPECT_EQ(bank, MAX_BANK_BALANCE);
-    EXPECT(!Bank_IsAutoSaveEnabled());
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 1234);
     EXPECT_EQ(Competition_CanEnter(COMPETITION_WORLD), COMPETITION_ENTRY_USED);
 }

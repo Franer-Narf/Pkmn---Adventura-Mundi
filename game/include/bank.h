@@ -4,8 +4,10 @@
 #define MAX_BANK_BALANCE 999999999u
 #define BANK_BALANCE_DIGITS 9
 #define BANK_ACCOUNT_OPEN_BIT (1u << 31)
-#define BANK_AUTO_SAVE_DISABLED_BIT (1u << 30)
+#define BANK_AUTO_SAVE_DISABLED_BIT (1u << 30) // Ignored since v1.4. Older files may have it set.
 #define BANK_BALANCE_MASK (BANK_AUTO_SAVE_DISABLED_BIT - 1)
+
+#define BANK_NEW_GAME_BALANCE 3000u
 
 #define BANK_REGIONAL_CHAMPIONSHIP_PRIZE 10000000u
 #define BANK_WORLD_CHAMPIONSHIP_PRIZE 30000000u
@@ -21,18 +23,27 @@ enum BankAccountStatus
 void Bank_UpdateInterest(void);
 // Settles pending interest. Closed reports zero; invalid leaves the output untouched.
 enum BankAccountStatus Bank_GetAccount(u32 *balance);
+// Discards the account of the previous file and opens one with the starting money.
+void Bank_StartNewGame(void);
 // Opening starts the interest clock. Reopening retains its existing progress.
+// Every file is opened when play starts, so only an invalid account can fail.
 bool32 Bank_OpenAccount(void);
 // A zero amount succeeds only for an open, valid account and transfers nothing.
 bool32 Bank_CanCredit(u32 amount);
 bool32 Bank_CanDebit(u32 amount);
 bool32 Bank_Credit(u32 amount);
 bool32 Bank_Debit(u32 amount);
-bool32 Bank_IsAutoSaveEnabled(void);
-bool32 Bank_SetAutoSaveEnabled(bool32 enabled);
-// Called only for an ordinary trainer victory, with its final reward.
-// The outputs are the amounts actually credited. Returns whether auto-save was enabled.
-bool32 Bank_CreditTrainerReward(u32 reward, u32 *cashCredited, u32 *bankCredited);
+
+enum BankEarnings
+{
+    BANK_EARNINGS_CASH,  // No usable account.
+    BANK_EARNINGS_BANK,
+    BANK_EARNINGS_SPLIT, // The account is full and the rest went to the wallet.
+};
+
+// Money earned in battle goes to the bank. Sales pay cash and do not use this.
+// The outputs are the amounts actually credited.
+enum BankEarnings Bank_CreditEarnings(u32 amount, u32 *cashCredited, u32 *bankCredited);
 
 enum BankChampionship
 {
