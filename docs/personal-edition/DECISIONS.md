@@ -1,3 +1,7 @@
+## Ropa de «censurado» y «censurada»
+
+El 23 de diciembre de 2026 Franer pide ropa negra y gorra sin Poké Ball para «censurado» y ropa blanca para «censurada», por un motivo «censurado». Después pide pantalones largos para los dos, quitar la franja amarilla, el cinturón y la bolsa de «censurada» en negro, toques negros en el pañuelo y el pelo «más oscuro todavía» y «algo rizado». Entre dos diseños para «censurada» elige el suyo y descarta la chaqueta blanca con camiseta negra. Decisión técnica: los colores van con el aspecto, así que Eco y Aura también los llevan. [Informe](ROPA.md)
+
 ## Banco activo desde el inicio
 
 El 23 de diciembre de 2026 Franer pide que el banco comience «activo desde el inicio de la partida», que el ahorro sea «íntegro al banco» y que solo haya efectivo «cuando venda objetos o lo extraiga de la cuenta». Sustituye a la apertura explícita y al ahorro del 25 % con opción de quitarlo (RF-26, V32-09, O-08, 6.2 y 7.7). El interés del 2 %, los topes y los premios de los campeonatos no cambian. Decisiones técnicas: los 3000 ₽ iniciales empiezan en el banco; Día de Pago también ingresa; el Magikarp que compra el pescador del Lago de la Furia es una venta y se cobra en efectivo; si el banco está lleno, lo que no cabe va a la cartera; una partida anterior conserva su efectivo y se le abre la cuenta al continuar. **Falta que Franer confirme** que al perder un combate solo se pierda efectivo, sin tocar el banco. [Informe](BANCO.md)

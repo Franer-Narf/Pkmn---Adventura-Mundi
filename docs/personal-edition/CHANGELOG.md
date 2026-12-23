@@ -1,3 +1,7 @@
+## Ropa de «censurado» y «censurada»
+
+«censurado» viste de negro, con pantalón largo y una gorra negra sin Poké Ball ni franja amarilla. «censurada» viste de blanco, con pantalón largo, cinturón y bolsa negros, toques negros en el pañuelo y el pelo más oscuro y algo rizado. [Informe](ROPA.md)
+
 ## Seis grupos de dificultad
 
 Los IV y EV de los rivales van por seis grupos, de los equipos malvados a los Ultra Élites. Bajan los entrenadores, los líderes, el Alto Mando y los Campeones. Rojo, Máximo y la revancha de Azul son el último reto, con todo al máximo, y Máximo se puede repetir. [Informe](DIFICULTAD.md#iv-y-ev)
