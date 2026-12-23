@@ -454,7 +454,7 @@ data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_
 data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_GillianIntro	I'm thinking of having a pool\nmade specially for POKéMON.$	Estoy pensando en mandar hacer una\npiscina especial para Pokémon.$
 data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_GillianDefeat	Oh, my goodness gracious!$	¡Válgame el cielo!$
 data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_GillianPostBattle	A pool would be nice, but I must\nsay, a sun-room may be sublime.$	Una piscina estaría bien, pero un\nsolárium sería sublime.$
-data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_DestinIntro	I'm a good runner.\nI'm really fast!$	Se me da bien correr.\n¡Soy rapidísima!$
+data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_DestinIntro	I'm a good runner.\nI'm really fast!$	Se me da bien correr.\n¡Soy rapidísimo!$
 data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_DestinDefeat	Oops!\nI rushed things!$	¡Uy!\n¡Me he precipitado!$
 data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_DestinPostBattle	When I run with the wind, it feels\nlike I could fly!$	¡Cuando corro con el viento, parece que\nvoy a volar!$
 data/maps/FiveIsland_ResortGorgeous_Frlg/scripts.inc::FiveIsland_ResortGorgeous_Text_TobyIntro	I say, this marine life here at\nthis resort agrees with me.$	Vaya, la vida marina de este sitio me\nsienta bien.$
@@ -1282,8 +1282,8 @@ data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_EricIntro	Hit me 
 data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_EricDefeat	Fired away!$	¡Vaya golpe!$
 data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_EricPostBattle	I'll raise my POKéMON to beat\nyours, kid.$	Entrenaré a mis Pokémon para vencer a\nlos tuyos.$
 data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_WinstonIntro	I draw illustrations of POKéMON\nwhen I'm home.$	En casa hago dibujos de Pokémon.$
-data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_WinstonDefeat	Whew…\nI'm exhausted…$	Uf…\nEstoy agotada…$
-data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_WinstonPostBattle	I'm an artist, not a fighter.\nI'll go home to draw.$	Soy artista, no luchadora.\nMe voy a casa a dibujar.$
+data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_WinstonDefeat	Whew…\nI'm exhausted…$	Uf…\nEstoy agotado…$
+data/maps/RockTunnel_B1F_Frlg/scripts.inc::RockTunnel_B1F_Text_WinstonPostBattle	I'm an artist, not a fighter.\nI'll go home to draw.$	Soy artista, no luchador.\nMe voy a casa a dibujar.$
 data/maps/RocketHideout_B1F_Frlg/scripts.inc::RocketHideout_B1F_Text_Grunt1Intro	Who are you?\nHow did you get here?$	¿Quién eres?\n¿Cómo has llegado hasta aquí?$
 data/maps/RocketHideout_B1F_Frlg/scripts.inc::RocketHideout_B1F_Text_Grunt1Defeat	Oww!\nBeaten!$	¡Auuu!\n¡Derrota!$
 data/maps/RocketHideout_B1F_Frlg/scripts.inc::RocketHideout_B1F_Text_Grunt1PostBattle	Blast it… You're dissing TEAM\nROCKET, aren't you?$	Maldición… Te estás burlando del TEAM\nROCKET, ¿verdad?$
@@ -1339,7 +1339,7 @@ data/maps/Route10_Frlg/scripts.inc::Route10_Text_HeidiDefeat	Ohh!\nAfter all my 
 data/maps/Route10_Frlg/scripts.inc::Route10_Text_HeidiPostBattle	I noticed some POKéMANIACS\nprowling around.\pCan you imagine? Them?\nUp here in the mountains?$	He visto rondar por aquí a\nalgunos POKéMANÍACOS.\p¿Te lo imaginas? ¿Ellos?\n¿Aquí, en la montaña?$
 data/maps/Route10_Frlg/scripts.inc::Route10_Text_TrentIntro	Ah!\nThis mountain air is delicious!$	¡Ah!\n¡Qué rico es el aire de la montaña!$
 data/maps/Route10_Frlg/scripts.inc::Route10_Text_TrentDefeat	That cleared my head!$	¡Eso me ha despejado!$
-data/maps/Route10_Frlg/scripts.inc::Route10_Text_TrentPostBattle	I feel bloated on mountain air!$	¡Estoy hinchada de tanto aire\nde montaña!$
+data/maps/Route10_Frlg/scripts.inc::Route10_Text_TrentPostBattle	I feel bloated on mountain air!$	¡Estoy hinchado de tanto aire\nde montaña!$
 data/maps/Route10_Frlg/scripts.inc::Route10_Text_CarolIntro	I'm feeling a bit faint.\nI haven't hiked in some time.$	Estoy algo mareada. Hacía tiempo que no\ncaminaba por el monte.$
 data/maps/Route10_Frlg/scripts.inc::Route10_Text_CarolDefeat	I'm too tired.\nI wasn't up for it.$	Estoy muy cansada.\nNo estaba en forma.$
 data/maps/Route10_Frlg/scripts.inc::Route10_Text_CarolPostBattle	The POKéMON here in the mountains\nare so chunky…\pI wish there were pink POKéMON\nwith a floral pattern!$	Los Pokémon de la montaña son\ntan macizos…\p¡Ojalá hubiera Pokémon rosas con\nestampado de flores!$
@@ -1457,9 +1457,9 @@ data/maps/Route12_NorthEntrance_2F_Frlg/scripts.inc::Route12_NorthEntrance_2F_Te
 data/maps/Route13_Frlg/scripts.inc::Route13_Text_SebastianIntro	My bird POKéMON want to battle\nwith you!$	¡Mis pájaros Pokémon quieren\ncombatir contigo!$
 data/maps/Route13_Frlg/scripts.inc::Route13_Text_SebastianDefeat	My PIDGEY and PIDGEOTTO combo\nlost?$	¿Ha perdido mi dúo de PIDGEY\ny PIDGEOTTO?$
 data/maps/Route13_Frlg/scripts.inc::Route13_Text_SebastianPostBattle	My POKéMON look happy even though\nthey lost.$	Mis Pokémon parecen contentos aunque\nhayan perdido.$
-data/maps/Route13_Frlg/scripts.inc::Route13_Text_SusieIntro	I'm told I'm good for a kid.$	Dicen que soy bueno para mi edad.$
+data/maps/Route13_Frlg/scripts.inc::Route13_Text_SusieIntro	I'm told I'm good for a kid.$	Dicen que soy buena para mi edad.$
 data/maps/Route13_Frlg/scripts.inc::Route13_Text_SusieDefeat	Ohh!\nI lost!$	¡Oh!\n¡He perdido!$
-data/maps/Route13_Frlg/scripts.inc::Route13_Text_SusiePostBattle	I want to become a good TRAINER.\nI'll train hard, just watch.$	Quiero ser un buen ENTRENADOR.\nEntrenaré mucho, ya lo verás.$
+data/maps/Route13_Frlg/scripts.inc::Route13_Text_SusiePostBattle	I want to become a good TRAINER.\nI'll train hard, just watch.$	Quiero ser una buena ENTRENADORA.\nEntrenaré mucho, ya lo verás.$
 data/maps/Route13_Frlg/scripts.inc::Route13_Text_ValerieIntro	Wow!\nYour BADGES are too cool!$	¡Hala!\n¡Cómo molan tus MEDALLAS!$
 data/maps/Route13_Frlg/scripts.inc::Route13_Text_ValerieDefeat	Not enough!$	¡No ha bastado!$
 data/maps/Route13_Frlg/scripts.inc::Route13_Text_ValeriePostBattle	You got those BADGES from GYM\nLEADERS. I know!$	Esas MEDALLAS te las dieron los\nLÍDERES de GIMNASIO. ¡Lo sé!$
@@ -1990,7 +1990,7 @@ data/maps/Route8_Frlg/scripts.inc::Route8_Text_PaigeDefeat	Why?\nWhy??$	¿Por qu
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_PaigePostBattle	When POKéMON grow up, they get\nugly! They shouldn't evolve.$	Cuando los Pokémon crecen, ¡se vuelven\nfeos! No deberían evolucionar.$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_LeslieIntro	School is fun, but so are POKéMON.$	El cole es divertido, pero los\nPokémon también.$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_LeslieDefeat	You made it clear to me that\nI should stick with school.$	Me has dejado claro que tengo que\nseguir en el cole.$
-data/maps/Route8_Frlg/scripts.inc::Route8_Text_LesliePostBattle	I was planning on getting some\nfresh air for a change, but…\pWe're stuck here because of the\ngates at SAFFRON.$	Quería tomar un poco el aire para\nvariar, pero…\pEstamos atrapadas aquí por los\ncontroles de AZAFRÁN.$
+data/maps/Route8_Frlg/scripts.inc::Route8_Text_LesliePostBattle	I was planning on getting some\nfresh air for a change, but…\pWe're stuck here because of the\ngates at SAFFRON.$	Quería tomar un poco el aire para\nvariar, pero…\pEstamos atrapados aquí por los\ncontroles de AZAFRÁN.$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_AndreaIntro	MEOWTH is so cute, meow, meow,\nmeow!$	¡MEOWTH es tan mono, miau, miau, miau!$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_AndreaDefeat	Meeeeyow!$	¡Miaaaaau!$
 data/maps/Route8_Frlg/scripts.inc::Route8_Text_AndreaPostBattle	I think PIDGEY and RATTATA are\ncute, too!$	¡Creo que PIDGEY y RATTATA también\nson monos!$
@@ -2555,7 +2555,7 @@ data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_Lapras	LAPRAS: Kyuu!\pIt 
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_HaveMonForSavingUs	Oh! Hi! You're not a ROCKET!\nYou came to save us?\lWhy, thank you!\pI want you to have this POKéMON\nfor saving us.$	¡Oh! ¡Hola! ¡No eres del TEAM ROCKET!\n¿Has venido a salvarnos?\l¡Vaya, gracias!\pQuiero que te quedes este Pokémon\npor salvarnos.$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_ObtainedLaprasFromEmployee	{PLAYER} obtained a LAPRAS from\nthe SILPH employee!$	¡{PLAYER} ha obtenido un LAPRAS del\nempleado de SILPH!$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_ExplainLapras	It's a LAPRAS.\nIt's a very intelligent POKéMON.\pWe kept it in our lab, but it will\nbe much better off with you.\pI think you will be a good TRAINER\nfor LAPRAS!\pIt's a good swimmer.\nIt'll give you a lift across water!$	Es un LAPRAS.\nEs un Pokémon muy inteligente.\pLo teníamos en el laboratorio, pero\nestará mucho mejor contigo.\p¡Creo que sabrás entrenarlo bien!\pNada de maravilla.\n¡Te llevará por el agua!$
-data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RocketBossWentToBoardroom	TEAM ROCKET's BOSS went to the\nboardroom!\pIs our PRESIDENT okay?\nI'm worried.$	¡El JEFE del TEAM ROCKET ha ido a la sala\nde juntas!\p¿Estará bien nuestro PRESIDENTE?\nEstoy preocupada.$
+data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RocketBossWentToBoardroom	TEAM ROCKET's BOSS went to the\nboardroom!\pIs our PRESIDENT okay?\nI'm worried.$	¡El JEFE del TEAM ROCKET ha ido a la sala\nde juntas!\p¿Estará bien nuestro PRESIDENTE?\nEstoy preocupado.$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_RocketsAfterMasterBall	TEAM ROCKET was after the MASTER\nBALL, which catches any POKéMON.$	El TEAM ROCKET buscaba la MASTER BALL,\nque atrapa a cualquier Pokémon.$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_CanceledMasterBallProject	We canceled the MASTER BALL\nproject because of TEAM ROCKET.$	Cancelamos el proyecto de la MASTER\nBALL por culpa del TEAM ROCKET.$
 data/maps/SilphCo_7F_Frlg/scripts.inc::SilphCo_7F_Text_BadIfTeamRocketTookOver	It would be bad if TEAM ROCKET\ntook over SILPH or our POKéMON.$	Sería terrible que el TEAM ROCKET\nse hiciera con SILPH o con\lnuestros Pokémon.$
@@ -2613,7 +2613,7 @@ data/maps/SixIsland_Frlg/scripts.inc::SixIsland_Text_ThatWayToWaterPathRuinValle
 data/maps/SixIsland_Frlg/scripts.inc::SixIsland_Text_SkyAtNightIsFantastic	When you're this far away from the\ncity, the sky at night is fantastic.$	Tan lejos de la ciudad, el cielo nocturno\nes fantástico.$
 data/maps/SixIsland_GreenPath_Frlg/scripts.inc::SixIsland_GreenPath_Text_JaclynIntro	…Huh?\pI was envisioning my house, but\nthis is where I TELEPORT?$	…¿Eh?\pMe imaginaba mi casa, ¿y mi\nTELETRANSPORTE me trae aquí?$
 data/maps/SixIsland_GreenPath_Frlg/scripts.inc::SixIsland_GreenPath_Text_JaclynDefeat	Big boo-boo!$	¡Menuda metedura de pata!$
-data/maps/SixIsland_GreenPath_Frlg/scripts.inc::SixIsland_GreenPath_Text_JaclynPostBattle	I am so scatterbrained!\pI need to focus so I can TELEPORT\nproperly to my house!$	¡Qué despistado soy!\p¡Tengo que concentrarme para usar\nTELETRANSPORTE y llegar a mi casa!$
+data/maps/SixIsland_GreenPath_Frlg/scripts.inc::SixIsland_GreenPath_Text_JaclynPostBattle	I am so scatterbrained!\pI need to focus so I can TELEPORT\nproperly to my house!$	¡Qué despistada soy!\p¡Tengo que concentrarme para usar\nTELETRANSPORTE y llegar a mi casa!$
 data/maps/SixIsland_GreenPath_Frlg/scripts.inc::SixIsland_GreenPath_Text_LeftRouteSign	GREEN PATH\nPATTERN BUSH AHEAD$	VÍA VERDE\nMÁS ADELANTE, BOSQUEJO$
 data/maps/SixIsland_GreenPath_Frlg/scripts.inc::SixIsland_GreenPath_Text_RightRouteSign	GREEN PATH\nThink Green, Keep Nature Clean!$	VÍA VERDE\n¡Piensa en verde, cuida la naturaleza!$
 data/maps/SixIsland_House_Frlg/scripts.inc::SixIsland_House_Text_GoodPlaceForNatureAndHistory	There's nothing that young people'd\nfind exciting here on this island.\pBut, this is a good place in terms\nof nature and history.\pRelax and enjoy your stay.$	En esta isla no hay nada que entusiasme\na los jóvenes.\pPero es un buen lugar por su naturaleza\ny su historia.\pRelájate y disfruta de la visita.$
@@ -3686,7 +3686,7 @@ data/text/trainers_frlg.inc::Route12_Text_AndrewRematchIntro	What's catching?\pY
 data/text/trainers_frlg.inc::Route12_Text_JesRematchIntro	JES: I'll win here today and\npropose to my GIA.$	JES: Hoy ganaré aquí y le pediré a mi GIA\nque se case conmigo.$
 data/text/trainers_frlg.inc::Route12_Text_GiaRematchIntro	GIA: Hey, JES…\nI've been waiting a long time now.\pIf we win today, I'll marry you!$	GIA: Oye, JES…\nLlevo mucho tiempo esperando.\p¡Si hoy ganamos, me casaré contigo!$
 data/text/trainers_frlg.inc::Route13_Text_SebastianRematchIntro	My bird POKéMON remember you!$	¡Mis Pokémon pájaro se acuerdan de ti!$
-data/text/trainers_frlg.inc::Route13_Text_SusieRematchIntro	I want to be the best TRAINER \nwhile I'm a kid!$	¡Quiero ser el mejor ENTRENADOR antes\nde hacerme mayor!$
+data/text/trainers_frlg.inc::Route13_Text_SusieRematchIntro	I want to be the best TRAINER \nwhile I'm a kid!$	¡Quiero ser la mejor ENTRENADORA\nantes de hacerme mayor!$
 data/text/trainers_frlg.inc::Route13_Text_ValerieRematchIntro	Wow!\nYou got more cool BADGES!$	¡Hala!\n¡Tienes más MEDALLAS chulas!$
 data/text/trainers_frlg.inc::Route13_Text_GwenRematchIntro	My cutely grown POKéMON wish to\nbecome reacquainted with you.$	Mis Pokémon han crecido monísimos y\nquieren volver a saludarte.$
 data/text/trainers_frlg.inc::Route13_Text_AlmaRematchIntro	I cleaned out my savings and\nbought more CARBOS.$	He vaciado mis ahorros y he comprado\nmás CARBURANTES.$
@@ -3749,7 +3749,7 @@ data/text/trainers_frlg.inc::Route19_Text_TonyRematchIntro	I look at the sea to 
 data/text/trainers_frlg.inc::Route19_Text_AnyaRematchIntro	You always get to ride your\nPOKéMON…\pIt looks so relaxing.\nCan I have it if I win?$	Tú siempre vas sobre tu Pokémon…\pTiene pinta de ser muy relajante.\n¿Me lo das si gano?$
 data/text/trainers_frlg.inc::Route19_Text_AliceRematchIntro	Swimming's great!\nSunburns aren't!$	¡Nadar es genial!\n¡Quemarse con el sol, no!$
 data/text/trainers_frlg.inc::Route19_Text_AxleRematchIntro	These waters are treacherous!\nYou shouldn't come back here!$	¡Estas aguas son traicioneras!\n¡No deberías volver por aquí!$
-data/text/trainers_frlg.inc::Route19_Text_ConnieRematchIntro	I swam here with my friends…\nI'm tired…\lMust we really battle again?$	He venido nadando con mis amigos…\nEstoy cansado… ¿De verdad tenemos\lque combatir otra vez?$
+data/text/trainers_frlg.inc::Route19_Text_ConnieRematchIntro	I swam here with my friends…\nI'm tired…\lMust we really battle again?$	He venido nadando con mis amigos…\nEstoy cansada… ¿De verdad tenemos\lque combatir otra vez?$
 data/text/trainers_frlg.inc::Route19_Text_LiaRematchIntro	LIA: You know my brother just\nbecame a TRAINER, right?\pI want to make him better, so I\nneed your help again.$	LIA: Sabes que mi hermano acaba de\nempezar a entrenar Pokémon, ¿no?\pQuiero que mejore, así que necesito que\nme ayudes otra vez.$
 data/text/trainers_frlg.inc::Route19_Text_LucRematchIntro	LUC: My big sis taught me all\nabout POKéMON.\pI wonder if I'm better?$	LUC: Mi hermana mayor me lo ha enseñado\ntodo sobre los Pokémon.\p¿Habré mejorado?$
 data/text/trainers_frlg.inc::Route20_Text_BarryRematchIntro	The water is shallow here.\nThere are many people swimming.$	Aquí el agua es poco profunda.\nHay mucha gente nadando.$
@@ -3785,7 +3785,7 @@ data/text/trainers_frlg.inc::Route24_Text_ShaneRematchIntro	I saw your feat from
 data/text/trainers_frlg.inc::Route24_Text_EthanRematchIntro	Okay!\nI'll stomp you!$	¡Vale!\n¡Te aplastaré!$
 data/text/trainers_frlg.inc::Route24_Text_ReliRematchIntro	You always look so busy…\nAren't you getting tired?$	Siempre andas con mucha prisa…\n¿No te cansas?$
 data/text/trainers_frlg.inc::Route24_Text_TimmyRematchIntro	You really must love coming to\nNUGGET BRIDGE.$	Debe de encantarte venir al\nPUENTE PEPITA.$
-data/text/trainers_frlg.inc::Route24_Text_AliRematchIntro	The time we battled…\pEven though I was the second in\nline, I was the best, wasn't I?$	Aquella vez que combatimos…\pAunque fui el segundo de la fila, fui el\nmejor, ¿verdad?$
+data/text/trainers_frlg.inc::Route24_Text_AliRematchIntro	The time we battled…\pEven though I was the second in\nline, I was the best, wasn't I?$	Aquella vez que combatimos…\pAunque fui la segunda de la fila, fui\nla mejor, ¿verdad?$
 data/text/trainers_frlg.inc::Route24_Text_CaleRematchIntro	People call this the NUGGET\nBRIDGE!\pYou've already beaten us, so you're\nnot allowed to take the challenge…\p…But, you're welcome to battle with\nus again.$	¡La gente llama a esto el PUENTE PEPITA!\pYa nos has vencido, así que no puedes\nrepetir el desafío…\p…Pero puedes combatir otra vez\ncon nosotros.$
 data/text/trainers_frlg.inc::OneIsland_TreasureBeach_Text_AmaraRematchIntro	Lying back, rocked by the waves…\nI don't notice time slipping by…$	Tumbada, mecida por las olas… Ni me doy\ncuenta de cómo pasa el tiempo…$
 data/text/trainers_frlg.inc::OneIsland_KindleRoad_Text_MariaRematchIntro	The weather's gorgeous!\nI'll try not to spoil it.$	Hace un tiempo precioso.\nIntentaré no estropearlo.$

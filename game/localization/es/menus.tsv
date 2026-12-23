@@ -1651,7 +1651,7 @@ src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Isaiah_Intro2	bea
 src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Maria_Strategy	Speed above all!	¡La velocidad manda!
 src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Maria_Pokemon	I use a speedy POKéMON.	Utilizo Pokémon rápidos.
 src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Maria_Intro1	A marathon is a challenge	Una maratón es un reto
-src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Maria_Intro2	against your own self.	contra uno mismo.
+src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Maria_Intro2	against your own self.	contra una misma.
 src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Abigail_Strategy	Defense is crucial.	La defensa es crucial.
 src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Abigail_Pokemon	My POKéMON is solid.	Mi Pokémon es robusto.
 src/data/text/match_call_messages.h::gText_MatchCallTriathlete_Abigail_Intro1	I started this for dieting,	Me metí en esto para
@@ -1735,7 +1735,7 @@ src/data/text/match_call_messages.h::gText_MatchCallPkmnRanger_Catherine_Intro2	
 src/data/text/match_call_messages.h::gText_MatchCallPkmnRanger_Jackson_Strategy	Attack in waves!	¡Atacar en oleadas!
 src/data/text/match_call_messages.h::gText_MatchCallPkmnRanger_Jackson_Pokemon	I use different types.	Uso diferentes tipos.
 src/data/text/match_call_messages.h::gText_MatchCallPkmnRanger_Jackson_Intro1	Those who destroy nature	¡No hay perdón para quien
-src/data/text/match_call_messages.h::gText_MatchCallPkmnRanger_Jackson_Intro2	must never be forgiven!	destruyen la naturaleza!
+src/data/text/match_call_messages.h::gText_MatchCallPkmnRanger_Jackson_Intro2	must never be forgiven!	destruye la naturaleza!
 src/data/text/match_call_messages.h::gText_MatchCallLass_Haley_Strategy	I'll show you some guts!	¡Tener agallas!
 src/data/text/match_call_messages.h::gText_MatchCallLass_Haley_Pokemon	Cute POKéMON are my faves!	¡Adoro los Pokémon dulces!
 src/data/text/match_call_messages.h::gText_MatchCallLass_Haley_Intro1	After a battle, I always	Después de luchar, siempre
@@ -2890,7 +2890,7 @@ src/pokenav_match_call_data.c::gText_MatchCallBrendan_Strategy	Battle with knowl
 src/pokenav_match_call_data.c::gText_MatchCallBrendan_Pokemon	I will use various POKéMON.	Yo usaré varios Pokémon.
 src/pokenav_match_call_data.c::gText_MatchCallBrendan_Intro1	I'll be a better POKéMON	¡Seré un profesor mejor
 src/pokenav_match_call_data.c::gText_MatchCallBrendan_Intro2	prof than my father is!	de lo que es mi padre!
-src/pokenav_match_call_data.c::gText_MatchCallMay_Strategy	I'm not so good at battles.	No soy bueno luchando.
+src/pokenav_match_call_data.c::gText_MatchCallMay_Strategy	I'm not so good at battles.	No soy buena luchando.
 src/pokenav_match_call_data.c::gText_MatchCallMay_Pokemon	I'll use any POKéMON!	¡Uso cualquier Pokémon!
 src/pokenav_match_call_data.c::gText_MatchCallMay_Intro1	My POKéMON and I help	Mis Pokémon y yo ayudamos
 src/pokenav_match_call_data.c::gText_MatchCallMay_Intro2	my father's research.	en la investigación de papá.

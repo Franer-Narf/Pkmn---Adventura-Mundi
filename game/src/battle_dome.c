@@ -4254,10 +4254,8 @@ static void DisplayTrainerInfoOnCard(u8 flags, u8 trainerTourneyId)
     else
         j = GetFrontierOpponentClass(trainerId);
 
-    for (;gTrainerClasses[j].name[i] != EOS; i++)
-        gStringVar1[i] = gTrainerClasses[j].name[i];
-    gStringVar1[i] = CHAR_SPACE;
-    gStringVar1[i + 1] = EOS;
+    StringCopy(gStringVar1, GetTrainerClassNameByGender(j, trainerId == TRAINER_PLAYER && gSaveBlock2Ptr->playerGender == FEMALE));
+    StringAppend(gStringVar1, COMPOUND_STRING(" "));
 
     if (trainerId == TRAINER_PLAYER)
     {

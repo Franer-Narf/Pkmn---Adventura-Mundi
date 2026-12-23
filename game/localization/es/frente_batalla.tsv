@@ -1,8 +1,8 @@
 id	inglés	español
-src/battle_dome.c::sBattleDomePotentialTexts	The best candidate to be a champ!	¡El mejor candidato a campeón!
+src/battle_dome.c::sBattleDomePotentialTexts	The best candidate to be a champ!	¡El mejor equipo para ganar!
 src/battle_dome.c::sBattleDomePotentialTexts#2	A sure-finalist team.	Un equipo con la final asegurada.
 src/battle_dome.c::sBattleDomePotentialTexts#3	A likely top-three finisher.	Seguro que queda entre los tres primeros.
-src/battle_dome.c::sBattleDomePotentialTexts#4	A candidate to finish first.	Un candidato a acabar primero.
+src/battle_dome.c::sBattleDomePotentialTexts#4	A candidate to finish first.	Un equipo que puede ganar el torneo.
 src/battle_dome.c::sBattleDomePotentialTexts#5	A team with top-class potential.	Un equipo con un gran potencial.
 src/battle_dome.c::sBattleDomePotentialTexts#6	The dark horse team this tournament.	El equipo sorpresa de este torneo.
 src/battle_dome.c::sBattleDomePotentialTexts#7	A better-than-average team.	Un equipo mejor que la media.

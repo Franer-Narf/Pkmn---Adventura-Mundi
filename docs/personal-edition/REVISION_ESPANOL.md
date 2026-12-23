@@ -52,6 +52,14 @@ Las campañas automáticas llegan al final de cada región. Las que llevan la nu
 
 Las campañas usan un equipo preparado para la prueba, así que no dicen si la dificultad resulta agradable.
 
+## Quién habla
+
+Se ha cruzado cada texto con el dibujo del personaje que lo dice: 2908 textos de mujeres y 5769 de hombres, más las llamadas y las fichas del POKéNAV. Se han corregido 23 frases con el género cambiado.
+
+`GetTrainerClassNameByGender` da la clase en combate, en el POKéNAV y en la ficha de la Cúpula Batalla. La única clase española que cambia con el sexo y que llevan mujeres es «ENTRENADOR». Las demás tienen una clase femenina propia («NADADORA», «CHICA») o valen para los dos («LÍDER», «ENTRE. GUAY», «POKéGUARDA»).
+
+`DomePlayerCard` abre la ficha de «censurada» y la de «censurado». `PersonalNameTyped` comprueba «ENTRENADORA» y su nombre y «ENTRENADOR» y su nombre en el primer combate.
+
 ## Recorridos en español
 
 Los recorridos de mGBA buscaban frases en inglés, así que casi nunca se habían pasado sobre la ROM española. `test/overworld/EnglishTextMap.py` genera, a partir de `localization/es/`, una tabla que relaciona cada texto español con el inglés. Con esa tabla, cada recorrido lee la pantalla española como si fuera la inglesa, sin tocar el juego.
@@ -95,5 +103,7 @@ La ROM de pruebas abre menús que pueden estropear una partida si se pulsan por 
 
 | ROM | SHA-256 |
 | --- | --- |
-| `adventuramundi-es.gba` | `fa5b5b919bd62d91609330af64304b2854af1503a76bfe96b97557dd84500607` |
-| `adventuramundi-es-play.gba` | `e2f7cf6814ba3b12611a26439e304d4f5c67aa1901b1de64665e4c5a8490c6e7` |
+| `adventuramundi-es.gba` | `dc61f9e89bda7e12e58e94ea728e93cad4eeb949f0b8ac350cdd4a0e08e5e237` |
+| `adventuramundi-es-play.gba` | `7948957d40d0a2181ab35a404c559ce8cecc498bfa1939ce98ff03ee29ea4f71` |
+
+Una partida guardada dentro del juego en Ciudad Petalia con la copia anterior sigue en esta, con el mismo equipo, el mismo nombre y los mismos avances, y se puede volver a guardar. Los estados rápidos del emulador no sirven entre copias distintas.

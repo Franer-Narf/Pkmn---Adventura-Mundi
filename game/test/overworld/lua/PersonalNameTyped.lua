@@ -126,13 +126,15 @@ local function game(g)
 
   local named, battled, done, party = false, false, false, F.r8(S.gPartiesCount)
   -- With PW_TEXT_MAP the messages come back in English, but not a line completed with the class.
+  -- The rival's sex is the opposite of the player's, and the Spanish class follows it.
+  local class = F.lang("TRAINER ", g.female and "ENTRENADOR " or "ENTRENADORA ")
   local function hasRival(t) return t:upper():find(g.rival, 1, true) or g.es and t:upper():find(g.es, 1, true) end
   for _ = 1, 4000 do
     if hasControl() then done = true; break end
     named = named or hasRival(text(S.gStringVar4, 200)) ~= nil
     if F.cb2() == (S.BattleMainCB2 & ~1) then
       local t = text(S.gDisplayedStringBattle, 200)
-      if not battled and hasRival(t) then battled = true; F.idle(40); F.shot(tag .. "_battle") end
+      if not battled and hasRival(t) then battled = t; F.idle(40); F.shot(tag .. "_battle") end
       for _, action in ipairs(S.ActionInputFunctions) do
         if F.r32(S.gBattlerControllerFuncs) & ~1 == action & ~1 then F.w8(S.gBattleOutcome, 1) end
       end
@@ -142,7 +144,9 @@ local function game(g)
   end
   F.check(tag .. ": the scene ends", done)
   F.check(tag .. ": " .. g.rival .. " speaks", named)
-  F.check(tag .. ": " .. g.rival .. " battles", battled)
+  F.check(tag .. ": " .. g.rival .. " battles", battled ~= false)
+  F.check(tag .. ": with the right class", battled and (battled:upper():find(class .. g.rival, 1, true)
+    or g.es and battled:upper():find(class .. g.es, 1, true)) ~= nil, tostring(battled))
   local last, isEgg = species(party - 1)
   if g.egg then
     F.check(tag .. ": the rival gives an Eevee Egg", party == count + 2 and last == SPECIES_EEVEE and isEgg, party .. "/" .. last)

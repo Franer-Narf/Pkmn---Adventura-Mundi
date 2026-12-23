@@ -52,6 +52,10 @@ return function(F, N, S, here)
   Nat.partySpecies, Nat.partyMoves = partySpecies, partyMoves
 
   local function member(slot)
+    -- An Egg counts only while the party is nothing but Eggs, as when the game starts.
+    if N.isEgg(slot) then
+      for i = 0, N.partyCount() - 1 do if not N.isEgg(i) then return false end end
+    end
     local sp = partySpecies(slot)
     for _, ex in ipairs(CFG.exclude or {}) do if sp == C[ex] then return false end end
     return true
