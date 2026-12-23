@@ -1,3 +1,7 @@
+## Colores de los montañeros
+
+`HikerColours.lua` es nuevo y obligatorio. La lista queda en 422 recorridos obligatorios. [Informe](MONTANEROS.md)
+
 ## Golpe Cabeza en Hoenn y Kanto
 
 `HeadbuttHoennKanto.lua` es nuevo y obligatorio. La lista queda en 421 recorridos obligatorios. [Informe](GOLPE_CABEZA.md)

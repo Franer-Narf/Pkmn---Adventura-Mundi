@@ -1,3 +1,7 @@
+## Colores de los montañeros
+
+Hechos en las dos ROM. Falta el visto bueno de Franer a los colores. [Informe](MONTANEROS.md)
+
 ## Golpe Cabeza en Hoenn y Kanto
 
 Los árboles de las tres regiones responden, en las dos ROM. Falta la prueba de Franer en partida y su visto bueno a los Pokémon elegidos. [Informe](GOLPE_CABEZA.md)
