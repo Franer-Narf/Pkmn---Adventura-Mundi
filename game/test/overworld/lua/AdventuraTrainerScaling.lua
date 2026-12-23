@@ -306,6 +306,10 @@ F.run(function()
   F.check("Calvin usually, but not always, uses the best move", often >= 70 and often < 100, detail)
   often, detail = choices("Sidney", 261)
   F.check("Sidney always uses the best move", often == 100, detail)
+  -- Xatu, beside Claydol, is immune to Earthquake (move 89).
+  _, detail = choices("Claydol", trainer.tateLiza)
+  local quakes = tonumber((" " .. detail):match(" 89x(%d+)")) or 0
+  F.check("Claydol opens with Earthquake beside Xatu", quakes >= 48, detail)
 
   client.loadstate(start)
   for slot = 0, 5 do F.w8(party(0, slot) + S.Pokemon.level, 0) end
@@ -366,7 +370,7 @@ F.run(function()
   end
   if atBattle("Tate and Liza", function() trainerBattle(trainer.tateLiza) end) then
     F.check("gym battle is doubles", F.battlers() == 4 and F.battleFlags() & 1 ~= 0)
-    verifyBoss("double gym roster", 1, "344,178,326,97,337,338")
+    verifyBoss("double gym roster", 1, "344,178,337,326,97,338")
   end
   if atBattle("two trainers", function() trainerBattle(trainer.calvin, trainer.calvinRematch) end) then
     verifyTeam("first trainer in doubles", 1, tostring(species.poochyena))

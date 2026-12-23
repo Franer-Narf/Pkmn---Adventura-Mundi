@@ -1,6 +1,6 @@
 # Dificultad de líderes y entrenadores
 
-Franer revisó la dificultad el 23 de diciembre de 2026, porque el comienzo resultaba sencillo: solo había perdido un combate y ganó a Petra sin prepararse. Aprobó los cambios con las tablas de antes y después delante.
+Franer revisó la dificultad el 23 de diciembre de 2026, porque el comienzo resultaba sencillo: solo había perdido un combate y ganó a Petra sin prepararse. Aprobó los cambios con las tablas de antes y después delante. Después pidió que los rivales duros siguieran siendo duros: Vito y Leti y Plubio recuperan la fuerza que se les había rebajado, y Sixto y Fátima suben.
 
 ## Qué cambia
 
@@ -75,12 +75,14 @@ Norman, el Campeón, los líderes de Kanto y Johto y las revanchas conservan su 
 
 | Pokémon | Movimientos |
 |---|---|
-| Claydol | Tierra Viva, Psicorrayo, Poder Pasado, Pantalla Luz |
+| Claydol | Terremoto, Psíquico, Poder Pasado, Pantalla Luz |
 | Xatu | Psíquico, Golpe Aéreo, Rayo Confuso, Día Soleado |
-| Grumpig | Psicorrayo, Joya de Luz, Rayo Confuso, Pantalla Luz |
-| Hypno | Psíquico, Golpe Cabeza, Hipnosis, Reflejo |
 | Lunatone (Baya Zidra) | Psíquico, Avalancha, Hipnosis, Paz Mental |
+| Grumpig | Psíquico, Joya de Luz, Rayo Confuso, Pantalla Luz |
+| Hypno | Psíquico, Golpe Cabeza, Hipnosis, Reflejo |
 | Solrock (Baya Zidra) | Psíquico, Avalancha, Lanzallamas, Día Soleado |
+
+Todos tienen 30 IV. Xatu, Lunatone y Solrock son inmunes al Terremoto de Claydol, y por eso Lunatone va tercero. Con Grumpig o Hypno al lado, la IA resta valor a Terremoto si puede debilitar a su compañero.
 
 ### Plubio
 
@@ -89,20 +91,22 @@ Norman, el Campeón, los líderes de Kanto y Johto y las revanchas conservan su 
 | Luvdisc | Hidropulso, Atracción, Beso Dulce, Azote |
 | Whiscash | Hidropulso, Terremoto, Avalancha, Amnesia |
 | Sealeo | Hidropulso, Rayo Aurora, Golpe Cuerpo, Otra Vez |
-| Crawdaunt | Hidropulso, Desarme, Golpe Aéreo, Danza Espada |
-| Milotic | Hidropulso, Ciclón, Recuperación, Atracción |
+| Crawdaunt | Martillazo, Desarme, Golpe Aéreo, Danza Espada |
+| Milotic | Surf, Rayo Hielo, Recuperación, Atracción |
 | Kingdra (Baya Zidra) | Hidropulso, Rayo Hielo, Dragoaliento, Doble Equipo |
 
 ### Sixto
 
 | Pokémon | Movimientos |
 |---|---|
-| Mightyena | Triturar, Colmillo Ígneo, Derribo, Contoneo |
+| Mightyena | Triturar, Colmillo Ígneo, Doble Filo, Contoneo |
 | Shiftry | Hoja Aguda, Golpe Bajo, Avalancha, Paranormal |
 | Cacturne | Bomba Germen, Golpe Bajo, Drenadoras, Vendetta |
-| Crawdaunt | Surf, Desarme, Golpe Aéreo, Danza Espada |
+| Crawdaunt | Martillazo, Desarme, Golpe Aéreo, Danza Espada |
 | Houndoom | Lanzallamas, Mordisco, Bomba Lodo, Rugido |
-| Absol (Baya Zidra) | Tajo Umbrío, Avalancha, Golpe Aéreo, Danza Espada |
+| Absol | Tajo Umbrío, Avalancha, Golpe Aéreo, Danza Espada |
+
+Los seis llevan Baya Zidra.
 
 ### Fátima
 
@@ -113,7 +117,9 @@ Norman, el Campeón, los líderes de Kanto y Johto y las revanchas conservan su 
 | Sableye | Juego Sucio, Joya de Luz, Tinieblas, Recuperación |
 | Mismagius | Bola Sombra, Rayo, Joya de Luz, Psíquico |
 | Banette | Bola Sombra, Psíquico, Rayo, Imagen |
-| Dusclops (Baya Zidra) | Bola Sombra, Rayo Hielo, Avalancha, Terremoto |
+| Dusclops | Bola Sombra, Rayo Hielo, Avalancha, Terremoto |
+
+Los seis llevan Baya Zidra.
 
 ### Nívea
 
@@ -149,13 +155,22 @@ Son 1.000 combates simulados por casilla contra un equipo de seis con un Latios,
 | Candela | 100 % | 99 % | 100 % |
 | Norman | 59 % | 47 % | 85 % |
 | Alana | 100 % | 66 % | 80 % |
-| Vito y Leti | 100 % | 80 % | 98 % |
-| Plubio | 100 % | 93 % | 98 % |
-| Sixto | 100 % | 64 % | 67 % |
-| Fátima | 100 % | 91 % | 97 % |
+| Vito y Leti | 100 % | 49 % | 89 % |
+| Plubio | 100 % | 50 % | 59 % |
+| Sixto | 100 % | 16 % | 15 % |
+| Fátima | 100 % | 68 % | 82 % |
 | Nívea | 64 % | 13 % | 28 % |
 | Dracón | 100 % | 74 % | 79 % |
 | Campeón | 30 % | 36 % | 62 % |
+
+Los cuatro equipos retocados se midieron también contra dos equipos sin legendarios, con tres curas:
+
+| Rival | Sceptile, Pelipper, Manectric, Machoke, Camerupt y Skarmory | Blaziken, Azumarill, Breloom, Gardevoir, Aggron y Altaria |
+|---|---|---|
+| Vito y Leti | 3 % | 0 % |
+| Plubio | 62 % | 56 % |
+| Sixto | 84 % | 69 % |
+| Fátima | 16 % | 2 % |
 
 En las rutas, un entrenador quita de media un 5,7 % de la vida del equipo con el jugador al nivel 15, frente al 2,9 % anterior.
 
@@ -172,7 +187,7 @@ En las rutas, un entrenador quita de media un 5,7 % de la vida del equipo con el
 |---|---|
 | `make check TESTS="Trainer"` | 60/60 |
 | `make check TESTS="AI"` | 424 pasan, 3 fallos ya conocidos y 4 pendientes de escribir |
-| `AdventuraTrainerScaling.lua`, en las dos ROM | 89/89. Calvin repite el mismo turno con 60 secuencias al azar y elige el mejor ataque casi siempre, pero no siempre. Sixto lo elige las 60 veces |
+| `AdventuraTrainerScaling.lua`, en las dos ROM | 90/90. Calvin repite el mismo turno con 60 secuencias al azar y elige el mejor ataque casi siempre, pero no siempre. Sixto lo elige las 60 veces. Claydol empieza con Terremoto al lado de Xatu en al menos 55 de 60 |
 | `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `BattleNetForfeit.lua`, `LeaderRematchRegions.lua`, `LevelUpSummary.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
 | `Companions.lua` | 676/676 en la inglesa y 674/674 en la española |
 | `DoubleBattleStress.lua`, en las dos ROM | 331/331 |
@@ -180,18 +195,18 @@ En las rutas, un entrenador quita de media un 5,7 % de la vida del equipo con el
 | `BadgeSpeechRules.lua`, `BattleBgSpecialScenes.lua`, `BattleYesNoFrames.lua`, `CatchSummaryStress.lua`, `FamilyBattleOptions.lua`, `FrontierRecordedBattle.lua`, `HubPassEliteFour.lua`, `InputSpamStress.lua`, `KantoBerryOldSaves.lua` y `MatchCallRematch.lua`, en la ROM inglesa | PASS |
 | `test/validate-host.py` | 44/44 |
 
-Las pruebas se hicieron antes de incorporar el cambio del clima del primer día. Con las ROM de los hashes de abajo se repitieron `AdventuraTrainerScaling.lua`, `AdventuraExperience.lua` y `WeatherHoennKanto.lua`, y pasan. No se han repetido los demás recorridos obligatorios.
+Las pruebas se hicieron antes de incorporar el cambio del clima del primer día. Tras incorporarlo pasó `WeatherHoennKanto.lua`. Con los equipos retocados y las ROM de los hashes de abajo se repitieron `AdventuraTrainerScaling.lua`, `AdventuraExperience.lua`, `DoubleBattleStress.lua` y `LeaderRematchRegions.lua` en las dos, `HubPassEliteFour.lua` en la inglesa y `test/validate-host.py`, y pasan. No se han repetido los demás recorridos obligatorios.
 
 ## Sin comprobar
 
-- Una campaña completa con esta dificultad. La opinión de quien juega decide si Nívea y el Campeón quedan demasiado duros.
+- Una campaña completa con esta dificultad. La opinión de quien juega decide si Vito y Leti, Sixto, Nívea y el Campeón quedan demasiado duros.
 
 ## Tamaños y hashes
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `6fd6000fced15c51749a69c4c29305bd35e55308f24257952f64edef935ba71b` |
-| ROM española | `574d73e216030eeefb8a46008d1a64f4151ffbc0654671864681ee964042053a` |
+| ROM inglesa | `60f130056289dd5fff1a8794c325250e88790accc20ca454398da3b54eb50bdf` |
+| ROM española | `ed24466ea9533a17d363cb260941db516205fc6ab94a215d0e031d9c009ad3c6` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|

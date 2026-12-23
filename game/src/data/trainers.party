@@ -4597,15 +4597,15 @@ Double Battle: No
 AI: Basic Trainer / Force Setup First Turn
 Mugshot: Purple
 
-Mightyena
+Mightyena @ Sitrus Berry
 Level: 46
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Crunch
 - Fire Fang
-- Take Down
+- Double Edge
 - Swagger
 
-Shiftry
+Shiftry @ Sitrus Berry
 Level: 46
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Leaf Blade
@@ -4613,7 +4613,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Rock Slide
 - Extrasensory
 
-Cacturne
+Cacturne @ Sitrus Berry
 Level: 46
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Seed Bomb
@@ -4621,15 +4621,15 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Leech Seed
 - Payback
 
-Crawdaunt
+Crawdaunt @ Sitrus Berry
 Level: 48
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Surf
+- Crabhammer
 - Knock Off
 - Aerial Ace
 - Swords Dance
 
-Houndoom
+Houndoom @ Sitrus Berry
 Level: 48
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Flamethrower
@@ -4722,7 +4722,7 @@ Double Battle: No
 AI: Basic Trainer
 Mugshot: Green
 
-Dusclops
+Dusclops @ Sitrus Berry
 Level: 48
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Punch
@@ -4730,7 +4730,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Ice Punch
 - Will-O-Wisp
 
-Banette
+Banette @ Sitrus Berry
 Level: 48
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Ball
@@ -4738,7 +4738,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Sucker Punch
 - Will-O-Wisp
 
-Sableye
+Sableye @ Sitrus Berry
 Level: 49
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Foul Play
@@ -4746,7 +4746,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Night Shade
 - Recover
 
-Mismagius
+Mismagius @ Sitrus Berry
 Level: 49
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Ball
@@ -4754,7 +4754,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Power Gem
 - Psychic
 
-Banette
+Banette @ Sitrus Berry
 Level: 50
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Shadow Ball
@@ -5772,35 +5772,19 @@ AI: Basic Trainer
 
 Claydol
 Level: 41
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Earth Power
-- Psybeam
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Psychic
 - Ancient Power
 - Light Screen
 
 Xatu
 Level: 41
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Psychic
 - Aerial Ace
 - Confuse Ray
 - Sunny Day
-
-Grumpig
-Level: 41
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Psybeam
-- Power Gem
-- Confuse Ray
-- Light Screen
-
-Hypno
-Level: 41
-IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
-- Psychic
-- Headbutt
-- Hypnosis
-- Reflect
 
 Lunatone @ Sitrus Berry
 Level: 42
@@ -5809,6 +5793,22 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Rock Slide
 - Hypnosis
 - Calm Mind
+
+Grumpig
+Level: 41
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Power Gem
+- Confuse Ray
+- Light Screen
+
+Hypno
+Level: 41
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Headbutt
+- Hypnosis
+- Reflect
 
 Solrock @ Sitrus Berry
 Level: 42
@@ -5920,16 +5920,16 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Crawdaunt
 Level: 43
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Water Pulse
+- Crabhammer
 - Knock Off
 - Aerial Ace
 - Swords Dance
 
 Milotic
 Level: 43
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Water Pulse
-- Twister
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Surf
+- Ice Beam
 - Recover
 - Attract
 
