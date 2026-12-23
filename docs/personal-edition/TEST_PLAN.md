@@ -1,3 +1,7 @@
+## Recorridos sobre la ROM española definitiva
+
+`PersonalNameTyped.lua` es nuevo y obligatorio. La lista queda en 415 recorridos obligatorios, y todos pasan sobre la ROM española. `run.py --name` empieza la partida automática con otro nombre. [Informe](REVISION_ESPANOL.md#resultado-de-los-recorridos)
+
 ## Rival de Hoenn con nombre propio
 
 `Companions.lua` añade los casos `variant` y `egg`, y `PW_COMP_NAME` repite cualquier caso con otro nombre. [Informe](AYUDANTES.md#versión-con-nombre-propio)
@@ -8,7 +12,7 @@
 
 ## Repaso de pantallas en español
 
-`widths.py` comprueba también que las listas de premios no pisen el rótulo de las fichas. `PlayerAppearance.lua` usa la posición nueva del armario. La ROM española pasa 393 de los 414 recorridos obligatorios, y el informe explica los otros 21.
+`widths.py` comprueba también que las listas de premios no pisen el rótulo de las fichas. `PlayerAppearance.lua` usa la posición nueva del armario.
 
 `DoubleBattleStress.lua`, `BattleYesNoFrames.lua` y `CatchSummaryStress.lua` dejan a un punto de subir a los Pokémon que deben subir, porque los combates salvajes dan ahora el 30 % de la experiencia. La lista de recorridos no cambia. [Informe](REVISION_ESPANOL.md)
 
