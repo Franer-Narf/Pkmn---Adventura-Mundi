@@ -135,6 +135,11 @@ local function save()
 end
 local function player() return F.r8(F.sb2() + 8) end
 local function isCompanion(o, who) return o and F.r16(o + S.ObjectEvent.graphicsId) == GFX[player()][who] end
+-- For a girl named Ari, Franer and Elm's assistant trade looks. The object keeps its own graphics ID.
+local function shownGfx(who)
+  if player() == 1 and (NAME or ""):lower() == "ari" and who ~= 2 then who = 4 - who end
+  return GFX[player()][who]
+end
 local function paletteUse(o)
   local sprite = S.gSprites + F.r8(o + 0x23) * S.Sprite.stride
   local slot = F.r8(sprite + 5) >> 4
@@ -224,7 +229,7 @@ scenario("places", function(tag, gender)
       F.shot(t)
       if F.check(t .. ": a companion is there", who, o and F.r16(o + S.ObjectEvent.graphicsId)) then
         local slot, ptag, used = paletteUse(o)
-        F.check(t .. ": its own palette", ptag == F.r16(F.r32(S.gObjectEventGraphicsInfoPointers + GFX[player()][who] * 4) + 2), string.format("slot %d tag %04X, %d of 16 in use", slot, ptag, used))
+        F.check(t .. ": its own palette", ptag == F.r16(F.r32(S.gObjectEventGraphicsInfoPointers + shownGfx(who) * 4) + 2), string.format("slot %d tag %04X, %d of 16 in use", slot, ptag, used))
         F.L(string.format("  %s: palettes in use %d/16", t, used))
         F.check(t .. ": the talk ends", play(t, "B").back, where())
         local s, days = state(), var(VAR_NEXT_DAY) - today()

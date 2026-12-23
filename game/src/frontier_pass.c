@@ -15,6 +15,7 @@
 #include "frontier_pass.h"
 #include "international_string_util.h"
 #include "palette.h"
+#include "player_outfit.h"
 #include "window.h"
 #include "decompress.h"
 #include "menu_helpers.h"
@@ -177,6 +178,7 @@ static void ShowHideZoomingArea(bool8, bool8);
 static void SpriteCB_PlayerHead(struct Sprite *);
 
 static const u16 sMaleHead_Pal[]                 = INCGFX_U16("graphics/frontier_pass/map_heads.png", ".gbapal");
+static const u16 sJohtoMaleHead_Pal[]            = INCGFX_U16("graphics/frontier_pass/map_heads_johto_male.pal", ".gbapal");
 static const u16 sFemaleHead_Pal[]               = INCGFX_U16("graphics/frontier_pass/map_heads_female.pal", ".gbapal");
 static const u32 sMapScreen_Gfx[]                = INCGFX_U32("graphics/frontier_pass/map_screen.png", ".4bpp.smol");
 static const u32 sCursor_Gfx[]                   = INCGFX_U32("graphics/frontier_pass/cursor.png", ".4bpp.smol");
@@ -1683,6 +1685,8 @@ static void InitFrontierMapSprites(void)
         }
 
         LoadCompressedSpriteSheet(sHeadsSpriteSheet);
+        if (gSaveBlock2Ptr->playerGender == MALE && GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_JOHTO)
+            LoadPalette(sJohtoMaleHead_Pal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_HEAD_MALE)), PLTT_SIZE_4BPP);
         sprite = sSpriteTemplate_PlayerHead;
         sprite.paletteTag = gSaveBlock2Ptr->playerGender + TAG_HEAD_MALE; // TAG_HEAD_FEMALE if gender is FEMALE
         if (id != 0)

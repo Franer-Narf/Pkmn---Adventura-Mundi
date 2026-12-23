@@ -683,8 +683,8 @@ const struct SpritePalette gSpritePalettes_Credits[] =
     {}
 };
 
-// gSpritePalettes_Credits, with the rival in the colors of rival_variant.c
-const struct SpritePalette gSpritePalettes_CreditsRivalVariant[] =
+// gSpritePalettes_Credits, with Brendan in the colors of the male Johto look (the player or the rival of rival_variant.c)
+const struct SpritePalette gSpritePalettes_CreditsJohtoBrendan[] =
 {
     { .data = sJohtoBrendanCredits_Pal, .tag = TAG_BRENDAN },
     { .data = sMayCredits_Pal,          .tag = TAG_MAY },

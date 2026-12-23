@@ -1,5 +1,6 @@
 #include "global.h"
 #include "palette.h"
+#include "player_outfit.h"
 #include "main.h"
 #include "task.h"
 #include "bg.h"
@@ -1203,7 +1204,7 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBrendan);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalMay);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
-            LoadSpritePalettes(gSpritePalettes_Credits);
+            LoadSpritePalettes(GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_JOHTO ? gSpritePalettes_CreditsJohtoBrendan : gSpritePalettes_Credits);
 
             spriteId = CreateIntroBrendanSprite(120, 46);
             gTasks[taskId].tPlayerSpriteId = spriteId;
@@ -1220,7 +1221,7 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsMay);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalBrendan);
             LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
-            LoadSpritePalettes(RivalVariant_Get() == RIVAL_VARIANT_FRANER ? gSpritePalettes_CreditsRivalVariant : gSpritePalettes_Credits);
+            LoadSpritePalettes(RivalVariant_Get() == RIVAL_VARIANT_FRANER ? gSpritePalettes_CreditsJohtoBrendan : gSpritePalettes_Credits);
 
             spriteId = CreateIntroMaySprite(120, 46);
             gTasks[taskId].tPlayerSpriteId = spriteId;
