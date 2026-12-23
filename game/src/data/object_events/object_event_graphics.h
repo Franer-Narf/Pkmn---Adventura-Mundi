@@ -551,6 +551,7 @@ const u16 gObjectEventPal_Rocket2[] = INCGFX_U16("graphics/object_events/palette
 const u16 gObjectEventPal_Rocket3[] = INCGFX_U16("graphics/object_events/palettes/rocket_3.pal", ".gbapal");
 const u16 gObjectEventPal_Rocket4[] = INCGFX_U16("graphics/object_events/palettes/rocket_4.pal", ".gbapal");
 const u16 gObjectEventPal_Sage[] = INCGFX_U16("graphics/object_events/palettes/sage.pal", ".gbapal");
+const u16 gObjectEventPal_Hiker[] = INCGFX_U16("graphics/object_events/palettes/hiker.pal", ".gbapal");
 const u16 gObjectEventPal_Whirlpool[] = INCGFX_U16("graphics/object_events/palettes/whirlpool.pal", ".gbapal");
 const u16 gObjectEventPal_Lance[] = INCGFX_U16("graphics/object_events/palettes/lance.pal", ".gbapal");
 const u16 gObjectEventPic_LittleBoyFrlg[] = INCGFX_U16("graphics/object_events/pics/people/little_boy_frlg.png", ".4bpp", "-mwidth 2 -mheight 2");

@@ -1,3 +1,7 @@
+## Colores de los montañeros
+
+La ROM inglesa ocupa 23.150.548 B y la española 23.263.756 B, 40 B más. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. En pantalla se usa como mucho una paleta de personajes más. [Informe](MONTANEROS.md)
+
 ## Golpe Cabeza en Hoenn y Kanto
 
 La ROM inglesa ocupa 23.149.468 B y la española 23.262.668 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. Casi todo el aumento son las tablas de encuentros. [Informe](GOLPE_CABEZA.md)

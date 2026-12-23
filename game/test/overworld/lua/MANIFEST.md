@@ -5219,3 +5219,9 @@ the arrival scenes of Pallet Town and New Bark Town; no sunset without the Twin 
 the sunset in Littleroot and on the island, and 15 days of island visits for each of the three; and a
 save made before the map had its companion. It reads flags, vars, objects and items, so it runs on both
 ROMs. `PW_COMP_ONLY=<text>` picks scenarios.
+
+### `HikerColours.lua`
+
+The Hiker of Hoenn and Johto uses his own palette, with its colours, in eight maps, among them the
+busiest ones for object palettes. The shared NPC_1 palette keeps its colours for whoever wears it, and
+nobody on screen is left without a palette. Screenshots of each map. It runs on both ROMs.

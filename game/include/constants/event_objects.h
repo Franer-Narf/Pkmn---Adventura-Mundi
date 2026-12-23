@@ -720,6 +720,7 @@ enum
 // Goldenrod magnet train (consumed unconditionally in sObjectEventSpritePalettes)
 #define OBJ_EVENT_PAL_TAG_MAGNET_TRAIN            0x116B
 #define OBJ_EVENT_PAL_TAG_WARDROBE 0x1176
+#define OBJ_EVENT_PAL_TAG_HIKER 0x1177
 #define OBJ_EVENT_PAL_TAG_KANTO_BRENDAN 0x1170
 #define OBJ_EVENT_PAL_TAG_KANTO_MAY 0x1171
 #define OBJ_EVENT_PAL_TAG_JOHTO_BRENDAN 0x1172

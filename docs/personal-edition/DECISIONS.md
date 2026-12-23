@@ -1,3 +1,7 @@
+## Colores de los montañeros
+
+El 23 de diciembre de 2026 Franer pide cambiar ligeramente a los montañeros, porque sus «colores rositas y claros no tienen nada que ver con su aspecto». Los tonos los eligió Claude a partir de la imagen de combate y **falta que Franer los confirme**. [Informe](MONTANEROS.md)
+
 ## Golpe Cabeza en Hoenn y Kanto
 
 Franer elige que Golpe Cabeza funcione «en Hoenn y en Kanto», sin palmeras. La frecuencia es la de Johto. Las especies y su reparto los eligió Claude y **falta que Franer los confirme**. [Informe](GOLPE_CABEZA.md)

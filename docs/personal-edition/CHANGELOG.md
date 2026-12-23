@@ -1,3 +1,7 @@
+## Colores de los montañeros
+
+Los montañeros de Hoenn y Johto llevan en el mapa sombrero pardo, camisa verde y pantalón marrón, como en su imagen de combate. Antes salían con sombrero rosa y camisa celeste. [Informe](MONTANEROS.md)
+
 ## Golpe Cabeza en Hoenn y Kanto
 
 Los árboles de Hoenn y Kanto responden a Golpe Cabeza, y cada zona tiene sus Pokémon. [Informe](GOLPE_CABEZA.md)
