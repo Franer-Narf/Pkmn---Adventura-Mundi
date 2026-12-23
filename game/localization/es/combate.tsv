@@ -131,6 +131,7 @@ src/battle_main.c::gTrainerClasses[TRAINER_CLASS_LEADER_JOHTO]	LEADER	LÍDER
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_CHAMPION_JOHTO]	CHAMPION	CAMPEÓN
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_ELITE_FOUR_JOHTO]	ELITE FOUR	ALTO MANDO
 src/battle_main.c::gTrainerClasses[TRAINER_CLASS_RIVAL_JOHTO]	{PKMN} TRAINER	ENTRENADOR
+src/battle_main.c::sTrainerClassNameFemale	{PKMN} TRAINER	ENTRENADORA
 src/battle_main.c::sText_YourTeamGrewStronger	Your team grew stronger!	¡Tu equipo se ha hecho más fuerte!
 src/battle_message.c::gText_PkmnShroudedInMist	{B_ATK_TEAM1} team became shrouded in mist!	¡La neblina ha cubierto a {B_ATK_TEAM1}!
 src/battle_message.c::gText_PkmnGettingPumped	{B_DEF_NAME_WITH_PREFIX} is getting pumped!	¡{B_DEF_NAME_WITH_PREFIX} se está preparando para luchar!

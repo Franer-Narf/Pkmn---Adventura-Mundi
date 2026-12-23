@@ -554,15 +554,21 @@ scenario("egg", function(tag, gender)
     setName(name); setVar(VAR_STARTER_MON, 0); setFlag(HIDE_ROUTE103_RIVAL, false)
     warp({ "Route103", 0, 18 }, 11, 3)
     F.face("Left"); F.press("A", 2)
-    local done, before = false, 1
+    local done, before, class = false, 1, nil
     for _ = 1, 3000 do
       if hasControl() then done = true; break end
+      if not class and not F.ow() and (lineHas("TRAINER") or lineHas("ENTRENADOR")) then
+        class = lineHas("TRAINER") and "TRAINER" or lineHas("ENTRENADORA") and "ENTRENADORA" or "ENTRENADOR"
+        F.idle(60); F.shot(t .. "_class")
+      end
       if battleStarted() then F.w8(S.gBattleOutcome, 1) end
       local n = F.r8(S.gPartiesCount)
       if n > before then before = n; F.idle(90); F.shot(t) end
       F.press("A", 2); F.idle(6)
     end
     F.check(t .. ": the scene ends", done, where())
+    -- Spanish has a feminine form (GetTrainerClassName); English does not.
+    F.check(t .. ": the class agrees with the rival", class == "TRAINER" or class == (gender == 0 and "ENTRENADORA" or "ENTRENADOR"), class)
     F.check(t .. ": the rival leaves", flag(HIDE_ROUTE103_RIVAL))
     F.check(t .. ": the Egg", F.r8(S.gPartiesCount) == (name == "Lea" and 1 or 2), F.r8(S.gPartiesCount))
     if name ~= "Lea" then

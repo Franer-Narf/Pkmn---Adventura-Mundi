@@ -1,3 +1,7 @@
+## Clase de las entrenadoras en español
+
+En combate, Aura, «censurada», Hoja y Lira salen como «ENTRENADORA» en lugar de «ENTRENADOR». [Informe](AYUDANTES.md#datos-técnicos)
+
 ## Rival de Hoenn con nombre propio
 
 Si la jugadora se llama «censurada», el rival de Hoenn es «censurado», con el aspecto de Eco y diálogos propios. Si el jugador se llama «censurado», su rival es «censurada». En los dos casos el rival regala un huevo de Eevee tras el primer combate, con los IV y EV del huevo inicial. [Informe](AYUDANTES.md#versión-con-nombre-propio)
