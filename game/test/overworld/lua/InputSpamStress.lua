@@ -151,8 +151,14 @@ local function battleKey(n)
 end
 
 -- Back out to a walkable field: mostly B, with A to advance text.
+-- A wild battle met by the step that proves control would hold the next warp, so a Repel covers the
+-- way back to the hub. The mash itself still meets wild Pokemon.
+local VAR_REPEL_STEP_COUNT = 0x4021
+local function setRepel(steps) F.w16(F.sb1() + S.SaveBlock1.vars + (VAR_REPEL_STEP_COUNT - 0x4000) * 2, steps) end
+
 local function recover(tag, budget)
   for i = 1, budget or 4000 do
+    if i % 90 == 0 then setRepel(250) end
     if F.reportCrash(tag) then return false, "crash" end
     if F.ow() and i % 90 == 0 and free() then return true, "free after " .. i end
     local p = i % 24
@@ -257,6 +263,7 @@ end
 
 local function toHub()
   local ok = F.warpTo(1, 0, 0, 0, 0, 0, 0, 0, 0, HUB_GROUP, 0, "hub")
+  setRepel(0)
   setup()
   return ok
 end
