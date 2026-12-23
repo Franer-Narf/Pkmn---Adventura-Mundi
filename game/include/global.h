@@ -645,7 +645,8 @@ struct SaveBlock2
              // The travel-pass/hub-access "leave-lock" bits that lived here were never read
              // (the shipped hub gate allows unconditional travel); dropped 2026-07-21 (#10).
              u8 starterEggStepsInitialized:1;
-             u8 regionBitsUnused:4;
+             u8 starterLearnedDragonBreath:1;
+             u8 regionBitsUnused:3;
     /*0x93*/ u8 followerSlot;       // chosen follower Pokémon: 0 = first eligible, else party slot + 1
     // Integrity reference for SaveBlock3's region banks (save format v7+). Carved from the SAME
     // 0x90 reserve as the fields above, so SaveBlock2 keeps its upstream size — appending instead

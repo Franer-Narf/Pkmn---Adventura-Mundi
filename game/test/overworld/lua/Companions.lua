@@ -31,7 +31,8 @@ local VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY = 0x4091, 0x409B, 0x409
 local VAR_STARTER_MON, ACTIVITY_BATTLE = 0x4023, 2
 local MET_KANTO, KANTO_DONE, MET_JOHTO, JOHTO_GIFT, JOHTO_DONE, GIFT_WAITING = 0x31, 0x32, 0x33, 0x34, 0x35, 0x36
 local KANTO_CHAMPION, JOHTO_CHAMPION, HOENN_CHAMPION = 0xA48, 0xA49, 0xA4A
-local HIDE_ROUTE103_RIVAL, SPECIES_EEVEE = 0x2D3, 133
+local HIDE_ROUTE103_RIVAL, SPECIES_EEVEE, SPECIES_LATIOS = 0x2D3, 133, 381
+local RIVAL_EGG_STEPS, OLD_EGG_CYCLES = 1000, 35
 local HIDE_COMPANION, ISLAND_OWNED, ISLAND_CHALET = 0x2F, 0xDD8, 0xDD9
 local ITEM_LUXURY_BALL, ITEM_SOOTHE_BELL, ITEM_TWIN_BRACELET = 14, 463, 894
 local GIFTS = { 3, 10, 152, 71, 102, 144 } -- sGifts in src/companions.c
@@ -483,6 +484,22 @@ local function lineHas(name)
   return false
 end
 
+local function decodeMon(mon)
+  local personality = F.r32(mon)
+  local key = personality ~ F.r32(mon + 4)
+  local function word(sub, at) return F.r32(mon + 32 + F.r8(S.sSubstructOffsets + sub * 24 + personality % 24) * 12 + at) ~ key end
+  local ev, iv = { word(2, 0), word(2, 4) }, word(3, 4)
+  local out = { species = word(0, 0) & 0x7FF, count = (word(0, 8) >> 8) & 255, isEgg = (iv >> 30) & 1 == 1, nature = personality % 25, iv = {}, ev = {} }
+  for i = 0, 5 do
+    out.iv[i + 1] = (iv >> (i * 5)) & 31
+    out.ev[i + 1] = (ev[1 + i // 4] >> (i % 4 * 8)) & 255
+  end
+  out.moves = {}
+  for i = 0, 3 do out.moves[i + 1] = (word(1, i // 2 * 4) >> (i % 2 * 16)) & 0x7FF end
+  out.iv, out.ev = table.concat(out.iv, ","), table.concat(out.ev, ",")
+  return out
+end
+
 scenario("variant", function(tag, gender)
   setFlag(MET_KANTO); setFlag(MET_JOHTO)
   if F.r8(S.gPartiesCount) == 0 then createMon(150, 60) end
@@ -524,7 +541,17 @@ scenario("variant", function(tag, gender)
             if lineHas(newName) then named = newName elseif lineHas(names[1]) or lineHas(names[2]) then named = "usual" end
             if named then F.idle(20); F.shot(t .. "_battle") end
           end
-          if battleStarted() then fought = true; F.w8(S.gBattleOutcome, 1) end
+          if battleStarted() then
+            if not fought and who == 1 then
+              local first = S.gParties + 6 * S.Pokemon.size -- the first opponent's party
+              local size, last = F.r8(S.gPartiesCount + 1), nil
+              last = decodeMon(first + (size - 1) * S.Pokemon.size)
+              local latios = active and gender == 1
+              F.check(t .. ": Latios only comes with Franer", size == (latios and 6 or 5) and (last.species == SPECIES_LATIOS) == latios,
+                string.format("%d, last %d (%s)", size, last.species, table.concat(last.moves, ",")))
+            end
+            fought = true; F.w8(S.gBattleOutcome, 1)
+          end
           F.press("A", 2); F.idle(6)
         end
         F.check(t .. who .. ": the meeting ends", ended, where())
@@ -538,18 +565,13 @@ scenario("variant", function(tag, gender)
   for i = 0, 7 do F.w8(F.sb2() + S.SaveBlock2.playerName + i, usual[i]) end
 end)
 
-local function decodeMon(mon)
+local function setCount(mon, count)
   local personality = F.r32(mon)
-  local key = personality ~ F.r32(mon + 4)
-  local function word(sub, at) return F.r32(mon + 32 + F.r8(S.sSubstructOffsets + sub * 24 + personality % 24) * 12 + at) ~ key end
-  local ev, iv = { word(2, 0), word(2, 4) }, word(3, 4)
-  local out = { species = word(0, 0) & 0x7FF, isEgg = (iv >> 30) & 1 == 1, nature = personality % 25, iv = {}, ev = {} }
-  for i = 0, 5 do
-    out.iv[i + 1] = (iv >> (i * 5)) & 31
-    out.ev[i + 1] = (ev[1 + i // 4] >> (i % 4 * 8)) & 255
-  end
-  out.iv, out.ev = table.concat(out.iv, ","), table.concat(out.ev, ",")
-  return out
+  local at = mon + 32 + F.r8(S.sSubstructOffsets + personality % 24) * 12 + 8
+  local old = (F.r32(at) ~ personality ~ F.r32(mon + 4))
+  local new = old & ~0xFF00 | count << 8
+  F.w32(at, new ~ personality ~ F.r32(mon + 4))
+  F.w16(mon + 28, (F.r16(mon + 28) + (new & 0xFFFF) - (old & 0xFFFF)) & 0xFFFF)
 end
 -- The first battle on Route 103. With either name the rival gives an Egg afterwards.
 scenario("egg", function(tag, gender)
@@ -584,10 +606,17 @@ scenario("egg", function(tag, gender)
       F.check(t .. ": an Eevee in an Egg", egg.species == SPECIES_EEVEE and egg.isEgg, egg.species)
       F.check(t .. ": 31 in every IV and 85 in every EV", egg.iv == "31,31,31,31,31,31" and egg.ev == "85,85,85,85,85,85", egg.iv .. " / " .. egg.ev)
       F.check(t .. ": Serious nature", egg.nature == 12, egg.nature)
-      F.w16(S.gSpecialVar_0x8004, 1)
-      local b = { 0x23 }; le32(b, S.EggHatch | 1); b[#b + 1] = 0x02
-      runScript(b)
-      local left = false
+      -- Franer's girl walks the whole way; the boy's Egg has the counter of one from before the change.
+      local at, limit = S.gParties + S.Pokemon.size, RIVAL_EGG_STEPS
+      if gender == 0 then setCount(at, OLD_EGG_CYCLES); limit = OLD_EGG_CYCLES * 4 end
+      warp({ "Inn", 101, 1 }, 6, 8)
+      local steps, left = 0, false
+      while steps < limit + 8 and hasControl() do
+        local x = F.pos()
+        if not F.step(x == 6 and "Right" or "Left") then break end
+        steps = steps + 1
+      end
+      F.check(t .. ": it hatches after " .. limit .. " steps", steps >= limit - 4 and steps <= limit + 4, steps)
       for _ = 1, 1500 do
         F.press("B", 2); F.idle(6)
         if not F.ow() then left = true elseif left and hasControl() then break end

@@ -938,6 +938,7 @@ u8 LoadGameSave(u8 saveType)
                 ResyncClearedObstacleTable();
                 CopyPartyAndObjectsFromSave();
                 MigrateAdventuraStarterEgg();
+                MigrateStarterDragonBreath();
             }
         }
         else if (status == SAVE_STATUS_CORRUPT && (IsIntactOlderSlot(0) || IsIntactOlderSlot(1)))

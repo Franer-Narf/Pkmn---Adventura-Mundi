@@ -57,6 +57,10 @@ F.run(function()
   for _,v in ipairs(evs()) do if v~=85 then allEV=false end end
   F.check("all six EVs are 85",allEV,table.concat(evs(),","))
   F.check("encrypted data checksum valid",checksum())
-  F.check("natural first move exists",(dec(sub(1))&0x7FF)~=0)
+  local first,second=dec(sub(1)),dec(sub(1)+4)
+  F.check("natural first move exists",(first&0x7FF)~=0)
+  local moves,breath={first&0x7FF,first>>16&0x7FF,second&0x7FF,second>>16&0x7FF},0
+  for _,m in ipairs(moves) do if m==225 then breath=breath+1 end end
+  F.check("knows Dragon Breath once",breath==1,table.concat(moves,","))
   F.finish()
 end)
