@@ -1,6 +1,6 @@
 ## Colores de los montañeros
 
-Hechos en las dos ROM. Falta el visto bueno de Franer a los colores. [Informe](MONTANEROS.md)
+Hechos en las dos ROM y aprobados por Franer el 23 de diciembre de 2026. [Informe](MONTANEROS.md)
 
 ## Golpe Cabeza en Hoenn y Kanto
 
