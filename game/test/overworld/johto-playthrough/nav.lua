@@ -65,6 +65,7 @@ return function(F, S)
     local b = P.gParties + i * O.mon_size
     return { hp = r16(b + O.mon_hp), maxHP = r16(b + O.mon_maxHP), level = r8(b + O.mon_level) }
   end
+  function N.isEgg(i) return r8(P.gParties + i * O.mon_size + 19) & 4 ~= 0 end   -- BoxPokemon.isEgg
   function N.itemCount(id) return F.itemCount(id) end
 
   ---------------------------------------------------------------- text
@@ -832,8 +833,13 @@ return function(F, S)
     duds, lastPick = {}, nil
     -- A natural Elite Four battle with weather and Potions runs well past the debug team's battles.
     local frameLimit = 60 * 60 * (N.natural and 40 or 12)
+    local opening = not trainer   -- who challenges, with the class: the log answers for its text and gender
     while frames < frameLimit do
       if N.natural then N.natural.trace() end
+      if not opening then
+        local m = decode(P.gDisplayedStringBattle, 120)
+        if m:find('desaf') or m:find('challenged') then opening = true; L('  opening: ' .. m) end
+      end
       if F.cb2() ~= (P.CB2_UpdatePartyMenu & ~1) then N.menuRefused = nil end   -- refusals are per menu visit
       if F.cb2() == (P.CB2_UpdatePartyMenu & ~1) then
         -- In-battle party screen: send out the first member TrySwitchInPokemon would accept.
@@ -856,7 +862,7 @@ return function(F, S)
         local target
         for i = 0, N.partyCount() - 1 do
           local pm = N.partyMon(i)
-          if pm.hp > 0 and pm.level > 0 and open(i) and not target then target = i end
+          if pm.hp > 0 and pm.level > 0 and not N.isEgg(i) and open(i) and not target then target = i end
         end
         if N.natural and not partner then target = N.natural.pickSendOut(open) or target end
         -- Refusals only steer the choice: a forced send-out can't be backed out of, so with every member
@@ -865,7 +871,7 @@ return function(F, S)
           refused = {}
           for i = 0, N.partyCount() - 1 do
             local pm = N.partyMon(i)
-            if pm.hp > 0 and pm.level > 0 and open(i) and not target then target = i end
+            if pm.hp > 0 and pm.level > 0 and not N.isEgg(i) and open(i) and not target then target = i end
           end
           N.menuRefused = nil
         end

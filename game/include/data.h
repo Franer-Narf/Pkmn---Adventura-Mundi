@@ -305,6 +305,7 @@ static inline const enum TrainerClassID GetTrainerClassFromId(u16 trainerId)
     return trainer->trainerClass;
 }
 
+const u8 *GetTrainerClassNameByGender(enum TrainerClassID trainerClass, bool32 isFemale);
 const u8 *GetTrainerClassName(const struct Trainer *trainer);
 
 static inline const u8 *GetTrainerClassNameFromId(u16 trainerId)

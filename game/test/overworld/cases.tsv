@@ -454,6 +454,7 @@ SavePayloadPersistence	lua/SavePayloadPersistence.lua	personal	0	manual
 SpanishKeyboard	lua/SpanishKeyboard.lua	fresh	0	manual
 Companions	lua/Companions.lua	fresh	0	required
 PersonalNameTyped	lua/PersonalNameTyped.lua	fresh	0	required
+DomePlayerCard	lua/DomePlayerCard.lua	fresh	0	required
 PlayRomNoDebugMenus	lua/PlayRomNoDebugMenus.lua	fresh	0	manual
 BagKeepsLight	lua/BagKeepsLight.lua	fresh	0	required
 SunsetLight	lua/SunsetLight.lua	fresh	0	required

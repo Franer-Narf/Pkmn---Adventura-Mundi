@@ -1,3 +1,7 @@
+## Ficha de la jugadora en la Cúpula Batalla
+
+`DomePlayerCard.lua` es nuevo y obligatorio. La lista queda en 418 recorridos obligatorios. [Informe](REVISION_ESPANOL.md#quién-habla)
+
 ## Atardecer y luz después de la mochila
 
 `BagKeepsLight.lua` y `SunsetLight.lua` son nuevos y obligatorios. La lista queda en 417 recorridos obligatorios. [Informe](ATARDECER.md)

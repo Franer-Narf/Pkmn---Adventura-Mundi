@@ -1,3 +1,7 @@
+## Repaso de las mujeres en español
+
+La ficha de la Cúpula Batalla pone «ENTRENADORA» a una jugadora. Quince mujeres dejan de hablar de sí mismas en masculino y ocho hombres dejan de hacerlo en femenino. [Informe](REVISION_ESPANOL.md#quién-habla)
+
 ## Atardecer y luz después de la mochila
 
 Abrir la mochila encendía por error la luz de atardecer, de día o de noche, hasta entrar en otra zona. Corregido. Además, el día acaba ahora con un atardecer de verdad, de las 19:00 a las 22:00 del reloj del juego, que se mantiene al cambiar de zona. [Informe](ATARDECER.md)

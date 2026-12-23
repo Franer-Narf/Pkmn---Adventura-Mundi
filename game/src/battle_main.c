@@ -460,12 +460,16 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
 static const u8 sTrainerClassNameFemale[] = _("{PKMN} TRAINER");
 
 // {PKMN} TRAINER is the one class name with women and men whose translation can change with gender.
+const u8 *GetTrainerClassNameByGender(enum TrainerClassID trainerClass, bool32 isFemale)
+{
+    if (isFemale && (trainerClass == TRAINER_CLASS_RIVAL || trainerClass == TRAINER_CLASS_RS_PROTAG))
+        return sTrainerClassNameFemale;
+    return gTrainerClasses[trainerClass].name;
+}
+
 const u8 *GetTrainerClassName(const struct Trainer *trainer)
 {
-    if (trainer->gender == TRAINER_GENDER_FEMALE
-     && (trainer->trainerClass == TRAINER_CLASS_RIVAL || trainer->trainerClass == TRAINER_CLASS_RS_PROTAG))
-        return sTrainerClassNameFemale;
-    return gTrainerClasses[trainer->trainerClass].name;
+    return GetTrainerClassNameByGender(trainer->trainerClass, trainer->gender == TRAINER_GENDER_FEMALE);
 }
 
 static void (*const sTurnActionsFuncsTable[])(void) =
