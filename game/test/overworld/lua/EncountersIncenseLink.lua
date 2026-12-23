@@ -10,9 +10,9 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "EncountersIncenseLink")
 
-local HEADER_STRIDE = 84          -- u8+u8+pad + 4 * (5 pointers)
+local HEADER_STRIDE = 100         -- u8+u8+pad + 4 * (6 pointers)
 local ENC_TYPES_OFF = 4
-local ENC_TYPE_STRIDE = 20        -- land/water/rocks/fishing/hidden
+local ENC_TYPE_STRIDE = 24        -- land/water/rocks/fishing/hidden/headbutt
 local INFO_MONS_OFF = 4
 local WILD_MON_STRIDE = 4
 local LAND_SLOTS = 12

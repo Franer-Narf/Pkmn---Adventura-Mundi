@@ -347,7 +347,7 @@ La matriz usa el orden de las medallas de la campaña. Los números son ordinale
 | Torbellino | N/A | 7 Glaciar | N/A | 30 objetos de Ruta 41 y 10 de Guarida Dragón. Requiere Surf junto a la barrera. Lua cruza con A y desde el submenú y conserva el acceso al santuario. |
 | Treparrocas | N/A | N/A | N/A | Libre en terreno compatible. El censo vuelve a dar cero casillas `MB_ROCK_CLIMB`. Se reutiliza la prueba temporal aprobada de 5.4. |
 | Daño Secreto | Libre en una entrada original | N/A | N/A | Los 13 mapas con entradas de bases están en Hoenn. Evidencia de creación en Ruta 118 en 5.4. |
-| Golpe Cabeza | N/A | Libre desde el [23 de diciembre de 2026](SUBIDA_Y_SIMULACION.md#golpe-cabeza). Antes, 2 Colmena o `FLAG_GET_HEADBUTT` | N/A | 40 mapas con árboles de Cabezazo, todos de Johto. Lua comprueba Azalea. |
+| Golpe Cabeza | Libre desde el [23 de diciembre de 2026](GOLPE_CABEZA.md) | Libre desde el [23 de diciembre de 2026](SUBIDA_Y_SIMULACION.md#golpe-cabeza). Antes, 2 Colmena o `FLAG_GET_HEADBUTT` | Libre desde el [23 de diciembre de 2026](GOLPE_CABEZA.md) | 40 mapas con árboles en Johto, 40 en Hoenn y 40 en Kanto. Lua comprueba Azalea y cinco mapas de Hoenn y Kanto. |
 | Despejar | Libre | Libre | Libre | Efecto solo ante niebla compatible. Lua de Lavacalda de 5.4 reutilizado. |
 | Amortiguador | Libre | Libre | Libre | Transferencia original de PS y coste del donante. Revalidado en 5.5. |
 | Batido | Libre | Libre | Libre | Transferencia original de PS y coste del donante. Revalidado en 5.5. |

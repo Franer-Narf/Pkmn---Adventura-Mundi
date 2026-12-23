@@ -460,3 +460,4 @@ BagKeepsLight	lua/BagKeepsLight.lua	fresh	0	required
 SunsetLight	lua/SunsetLight.lua	fresh	0	required
 BattleNetForfeit	lua/BattleNetForfeit.lua	fresh	0	required
 WeatherHoennKanto	lua/WeatherHoennKanto.lua	fresh	0	required
+HeadbuttHoennKanto	lua/HeadbuttHoennKanto.lua	fresh	0	required

@@ -1,3 +1,7 @@
+## Golpe Cabeza en Hoenn y Kanto
+
+Los árboles de las tres regiones responden, en las dos ROM. Falta la prueba de Franer en partida y su visto bueno a los Pokémon elegidos. [Informe](GOLPE_CABEZA.md)
+
 ## Dificultad de líderes y entrenadores
 
 Aprobada por Franer el 23 de diciembre de 2026 y presente en las dos ROM. Falta su prueba en partida. [Informe](DIFICULTAD.md)
@@ -8,7 +12,7 @@ Están en las dos ROM. Falta la prueba en partida. Franer confirma que el atarde
 
 ## Subida de nivel, Golpe Cabeza y simulación
 
-Los tres cambios están en las dos ROM. Falta la prueba de Franer en partida y que confirme si lo que veía al abandonar una simulación era el acompañante equivocado. [Informe](SUBIDA_Y_SIMULACION.md)
+Los tres cambios están en las dos ROM. Franer confirma que el fallo de la simulación era el acompañante equivocado. Falta su prueba en partida. [Informe](SUBIDA_Y_SIMULACION.md)
 
 ## Atardecer y luz después de la mochila
 

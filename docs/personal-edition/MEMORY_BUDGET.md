@@ -1,3 +1,7 @@
+## Golpe Cabeza en Hoenn y Kanto
+
+La ROM inglesa ocupa 23.149.468 B y la española 23.262.668 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. Casi todo el aumento son las tablas de encuentros. [Informe](GOLPE_CABEZA.md)
+
 ## Dificultad de líderes y entrenadores
 
 La ROM inglesa ocupa 23.139.564 B y la española 23.252.772 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](DIFICULTAD.md#tamaños-y-hashes)

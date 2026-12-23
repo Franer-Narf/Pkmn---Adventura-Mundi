@@ -10,7 +10,8 @@ counts what the player can do there and what wild_encounters.json gives back:
             elevation 3 facing fishable water at another elevation, or surfing facing open
             surfable water;
   * smash   Rock Smash rocks (object events running EventScript_RockSmash);
-  * tree    reached cells facing an MB_HEADBUTT_TREE (EventScript_Headbutt reads rock_smash_mons).
+  * tree    reached cells facing a solid MB_HEADBUTT_TREE (HeadbuttWildEncounter reads headbutt_mons, and
+            rock_smash_mons on the Johto maps that keep their tree Pokemon there).
 
 Flags print as `<KIND> <map> ...`. A missing table is not a crash (fishing says "Not even a
 nibble", RockSmashWildEncounter returns FALSE), so a flag is a lead to check against the source
@@ -33,7 +34,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ValidateReachability import DIRS, DIVE, FOOT, SURF, Reach  # noqa: E402
 
-TABLES = ("water_mons", "fishing_mons", "rock_smash_mons", "land_mons")
+TABLES = ("water_mons", "fishing_mons", "rock_smash_mons", "headbutt_mons", "land_mons")
 
 
 def load_tables(path):
@@ -91,7 +92,7 @@ class Audit:
                     fish = True
                 if mode == SURF and ((tbeh in self.surfable and coll == 0) or tbeh in self.bridge_no_edge):
                     fish = True
-                if mode == FOOT and tbeh == self.tree:
+                if mode == FOOT and tbeh == self.tree and coll:
                     tree = True
             if fish:
                 per[mid]["fish"] += 1
@@ -123,7 +124,7 @@ def main():
     per = audit.activity()
     hns = load_tables(os.path.join(args.hns, "src/data/wild_encounters.json")) if args.hns else {}
     rows = []
-    need = {"surf": "water_mons", "fish": "fishing_mons", "smash": "rock_smash_mons", "tree": "rock_smash_mons"}
+    need = {"surf": "water_mons", "fish": "fishing_mons", "smash": "rock_smash_mons", "tree": "headbutt_mons"}
     failing = 0
     for mid in sorted(set(audit.reach.world.maps) | set(audit.tables)):
         if args.map and args.map not in (mid, audit.reach.world.maps.get(mid, {}).get("name")):
@@ -133,6 +134,8 @@ def main():
         region = audit.region(mid) if mid in audit.reach.world.maps else "?"
         name = audit.reach.world.maps.get(mid, {}).get("name", mid)
         for kind, table in need.items():
+            if kind == "tree" and region == "JOHTO" and not enc.get(table):
+                table = "rock_smash_mons"
             if act[kind] and not enc.get(table):
                 src = hns.get(mid, {}).get(table) if region == "JOHTO" else None
                 tag = "MISSING-SRC" if src else "MISSING"
@@ -140,7 +143,8 @@ def main():
                 rows.append(f"{tag} {region} {name} {kind}={act[kind]} no {table}"
                             + (f" (HnS has {sorted(summary(src)[0])})" if src else ""))
         for table, kinds in (("water_mons", ("surf",)), ("fishing_mons", ("fish",)),
-                             ("rock_smash_mons", ("smash", "tree"))):
+                             ("rock_smash_mons", ("smash", "tree") if region == "JOHTO" else ("smash",)),
+                             ("headbutt_mons", ("tree",))):
             if enc.get(table) and not any(act[k] for k in kinds):
                 rows.append(f"UNUSED {region} {name} {table} with no reachable {'/'.join(kinds)}")
         if region == "JOHTO" and hns and mid in hns:

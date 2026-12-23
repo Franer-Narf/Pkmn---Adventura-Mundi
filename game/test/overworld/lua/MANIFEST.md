@@ -133,6 +133,7 @@ is clean; keep it that way.
 | [`GoldenrodElevatorRides.lua`](#goldenrodelevatorrideslua) | fresh new game | The Goldenrod Department Store elevator to every floor and the basement, the current floor, both cancels, and seeded mashes through the doors and fades. |
 | [`AlphSlidingPuzzles.lua`](#alphslidingpuzzleslua) | fresh new game | All four Ruins of Alph sliding puzzles solved with real input: quit-and-retry, the floor drop to B1F, each reward picked up, and the Kabuto sensor and reward-room door. |
 | [`JohtoHeadbuttTrees.lua`](#johtoheadbutttreeslua) | fresh new game | A Johto tree answers A: the small-tree refusal without a Pokemon that could know Headbutt, then, with no badge, "used Headbutt!" and a wild battle from the map's Headbutt table. |
+| [`HeadbuttHoennKanto.lua`](#headbutthoennkantolua) | fresh new game | Ordinary trees of Hoenn and Kanto answer Headbutt with their own map's table; walk-under treetops and Dewford palms do not. |
 | [`JohtoViridianIndigoTiles.lua`](#johtoviridianindigotileslua) | fresh new game | Route 28, Route 26 North and the Johto Indigo Plateau draw pokemonHnS's art, and their window glass is blue by day and amber at night. |
 | [`JohtoBerrySlots.lua`](#johtoberryslotslua) | fresh new game | Nine Johto berry trees no longer share save slots with nine other Johto trees. |
 | [`KantoBerryOldSaves.lua`](#kantoberryoldsaveslua) | fresh new game | A save made beside a Kanto berry tree before the 5fac7e7f4d revision, resumed by Continue: every moved tree answers on its new tile and nothing stays on the old one, the added Route 6 and Route 25 plots appear, each harvest empties only its own slot, and a second save, reload and map change agree. |
@@ -2236,6 +2237,14 @@ table starts within 30 tries (HnS accepts a Pokemon the tutor could teach). `Hns
 the Johto tilesets. The behaviour fix took an
 earlier version of the suite from **11/18** to **18/18**; asking for a
 badge again fails 3 of its 11 current checks.
+
+### `HeadbuttHoennKanto.lua`
+
+Headbutt on the ordinary trees of Route 101, Route 111, Mossdeep City, Route 1 and Viridian Forest with real
+input. A Magikarp alone gets the small-tree refusal. With a Pidgey the tree says "Pidgey used Headbutt!" and
+a wild battle against a species of that map's `headbutt_mons` starts within 40 tries; Route 111 also has
+breakable rocks, whose table must not be read. A treetop that can be walked under, a Dewford palm and open
+ground run no script. `AuditWaterEncounters.py` lists the maps with reachable trees and no table.
 
 ### `JohtoViridianIndigoTiles.lua`
 

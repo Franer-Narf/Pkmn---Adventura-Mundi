@@ -223,7 +223,8 @@ Text_CantSmash:
 	.string "It's a rugged rock, but a POKéMON\n"
 	.string "may be able to smash it.$"
 
-@ pokemonHnS's Headbutt tree. The Johto maps keep their Headbutt Pokemon in rock_smash_mons.
+@ pokemonHnS's Headbutt tree, also on every ordinary Hoenn tree. Hoenn maps keep their tree Pokemon
+@ in headbutt_mons and the Johto maps in rock_smash_mons.
 EventScript_Headbutt::
 	checkfieldmove FIELD_MOVE_HEADBUTT, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantHeadbutt
@@ -235,7 +236,7 @@ EventScript_HeadbuttSelected::
 	closemessage
 	playse SE_M_HEADBUTT
 	waitse
-	special RockSmashWildEncounter
+	special HeadbuttWildEncounter
 	goto_if_eq VAR_RESULT, FALSE, EventScript_EndSmash
 	waitstate
 	releaseall

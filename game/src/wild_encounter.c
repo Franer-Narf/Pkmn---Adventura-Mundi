@@ -552,6 +552,9 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
     case WILD_AREA_HIDDEN:
         wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].hiddenMonsInfo;
         break;
+    case WILD_AREA_HEADBUTT:
+        wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].headbuttMonsInfo;
+        break;
     }
 
     if (wildMonInfo == NULL && !OW_TIME_OF_DAY_DISABLE_FALLBACK)
@@ -950,46 +953,53 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     return FALSE;
 }
 
-void RockSmashWildEncounter(void)
+// Headbutt trees use the odds of the rock table: both have the same five slots.
+static void StartRockOrTreeEncounter(const struct WildPokemonInfo *wildPokemonInfo)
 {
-    u32 headerId = GetCurrentMapWildMonHeaderId();
-    enum TimeOfDay timeOfDay;
+    gSpecialVar_Result = FALSE;
+    if (wildPokemonInfo == NULL)
+        return;
+    if (WildEncounterCheck(wildPokemonInfo->encounterRate, TRUE, ENCOUNTER_RATE_UNCHANGED) != TRUE
+     || TryGenerateWildMon(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) != TRUE)
+        return;
 
-    if (headerId != HEADER_NONE)
+    if (TryDoDoubleWildBattle())
     {
-        timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_ROCKS);
-
-        const struct WildPokemonInfo *wildPokemonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo;
-
-        if (wildPokemonInfo == NULL)
-        {
-            gSpecialVar_Result = FALSE;
-        }
-        else if (WildEncounterCheck(wildPokemonInfo->encounterRate, TRUE, ENCOUNTER_RATE_UNCHANGED) == TRUE
-         && TryGenerateWildMon(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
-        {
-            if (TryDoDoubleWildBattle())
-            {
-                struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
-                TryGenerateWildMon(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
-                gParties[B_TRAINER_OPPONENT_A][1] = mon1;
-                BattleSetup_StartDoubleWildBattle();
-                gSpecialVar_Result = TRUE;
-            }
-            else {
-                BattleSetup_StartWildBattle();
-                gSpecialVar_Result = TRUE;
-            }
-        }
-        else
-        {
-            gSpecialVar_Result = FALSE;
-        }
+        struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
+        TryGenerateWildMon(wildPokemonInfo, WILD_AREA_ROCKS, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE);
+        gParties[B_TRAINER_OPPONENT_A][1] = mon1;
+        BattleSetup_StartDoubleWildBattle();
     }
     else
     {
-        gSpecialVar_Result = FALSE;
+        BattleSetup_StartWildBattle();
     }
+    gSpecialVar_Result = TRUE;
+}
+
+void RockSmashWildEncounter(void)
+{
+    const struct WildPokemonInfo *wildPokemonInfo = NULL;
+    u32 headerId = GetCurrentMapWildMonHeaderId();
+
+    if (headerId != HEADER_NONE)
+        wildPokemonInfo = gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_ROCKS)].rockSmashMonsInfo;
+    StartRockOrTreeEncounter(wildPokemonInfo);
+}
+
+// Hoenn maps have their own tree table, because some also have breakable rocks. The Johto maps
+// keep pokemonHnS's, which holds the tree Pokémon in the rock table.
+void HeadbuttWildEncounter(void)
+{
+    const struct WildPokemonInfo *wildPokemonInfo = NULL;
+    u32 headerId = GetCurrentMapWildMonHeaderId();
+
+    if (headerId != HEADER_NONE)
+        wildPokemonInfo = gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_HEADBUTT)].headbuttMonsInfo;
+    if (wildPokemonInfo != NULL)
+        StartRockOrTreeEncounter(wildPokemonInfo);
+    else
+        RockSmashWildEncounter();
 }
 
 bool8 SweetScentWildEncounter(void)

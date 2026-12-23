@@ -39,7 +39,7 @@ for encounter in encounters:
         "SOUTHERN_ISLAND", "FARAWAY_ISLAND", "BIRTH_ISLAND", "NAVEL_ROCK",
     )):
         continue
-    for field in ("land_mons", "water_mons", "rock_smash_mons", "fishing_mons"):
+    for field in ("land_mons", "water_mons", "rock_smash_mons", "fishing_mons", "headbutt_mons"):
         table = encounter.get(field)
         if table and table.get("encounter_rate", 0) > 0:
             direct.update(
@@ -47,7 +47,7 @@ for encounter in encounters:
                 for mon in table["mons"]
                 if mon["species"].removeprefix("SPECIES_") in dex
             )
-assert len(direct) == 105, len(direct)
+assert len(direct) == 106, len(direct)  # Heracross joined from the Headbutt trees
 assert {"SILCOON", "CASCOON"} <= direct
 assert {"BEAUTIFLY", "DUSTOX"} <= dex - direct
 evolutions = (ROOT / "src/data/pokemon/species_info/gen_3_families.h").read_text()

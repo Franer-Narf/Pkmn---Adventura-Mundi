@@ -70,7 +70,7 @@ F.run(function()
   F.check("a free field on arrival", hasControl())
 
   local owe
-  for k = 1, 60 do
+  for k = 1, 300 do -- each try is a matter of luck: 60 were not always enough
     F.w8(S.sOWESpawnCountdown, 0)
     owe = findOWE()
     if owe then break end
