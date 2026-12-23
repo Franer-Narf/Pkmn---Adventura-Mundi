@@ -1,3 +1,7 @@
+## Atardecer
+
+`AdventuraTime_IsSunset()` (`src/play_time.c`) dice si el día está en su último tramo y `UpdateTimeOfDay()` (`src/overworld.c`) pone entonces el tono `TIME_EVENING`. `gTimeOfDay` sigue en `TIME_DAY`. No guarda nada. [Informe](ATARDECER.md)
+
 ## Rival de Hoenn con nombre propio
 
 `src/rival_variant.c` decide si está activa y sustituye textos, nombre, retrato y gráfico en el punto donde se leen. Los guiones originales no cambian, salvo la entrega del huevo en la Ruta 103. [Informe](AYUDANTES.md#versión-con-nombre-propio)

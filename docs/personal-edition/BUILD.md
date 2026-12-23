@@ -1,3 +1,7 @@
+## Atardecer y luz después de la mochila
+
+Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](ATARDECER.md)
+
 ## Nivel de los entrenadores
 
 Los comandos de compilación no cambian. Los hashes nuevos están en el informe. [Informe](NIVEL_ENTRENADORES.md)

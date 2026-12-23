@@ -2,6 +2,8 @@
 #define GUARD_PLAY_TIME_H
 
 #define ADVENTURA_DAY_SECONDS 1800 // Play time of a game day: 20 minutes of day and 10 of night
+#define ADVENTURA_NIGHT_START_SECOND 1200 // 22:00
+#define ADVENTURA_SUNSET_START_SECOND 975 // 19:00. Only the light changes: the rules still see day.
 
 void PlayTimeCounter_Reset(void);
 void PlayTimeCounter_Start(void);
@@ -15,5 +17,6 @@ u64 AdventuraTime_GetDay(void);
 u16 AdventuraTime_GetElapsedHours16(void);
 u16 AdventuraTime_GetCycleSecond(void);
 bool8 AdventuraTime_IsDay(void);
+bool8 AdventuraTime_IsSunset(void);
 
 #endif // GUARD_PLAY_TIME_H

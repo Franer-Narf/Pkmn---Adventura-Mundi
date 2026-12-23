@@ -1,3 +1,7 @@
+## Atardecer y luz después de la mochila
+
+El fallo que encontró Franer jugando está corregido en las dos ROM. El atardecer antes de cada noche es un añadido que Franer aún no ha visto. [Informe](ATARDECER.md)
+
 ## Rival de Hoenn con nombre propio
 
 Las dos versiones están en el juego, en las dos ROM. Falta su prueba en partida. [Informe](AYUDANTES.md#versión-con-nombre-propio)
