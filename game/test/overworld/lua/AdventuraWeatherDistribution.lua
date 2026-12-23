@@ -21,7 +21,7 @@ F.run(function()
   w=weather();if night[w]==nil then valid=false;break end;night[w]=night[w]+1
  end
  F.check("all sampled weather states recognized",valid)
- F.check("1000 Johto days match deterministic distribution",day[0]==592 and day[12]==162 and day[3]==148 and day[4]==98,countsString(day))
+ F.check("1000 Johto days match deterministic distribution",day[0]==593 and day[12]==161 and day[3]==148 and day[4]==98,countsString(day))
  F.check("1000 Johto nights match deterministic distribution",night[0]==712 and night[12]==0 and night[3]==195 and night[4]==93,countsString(night))
  F.check("sun never selected at night",night[12]==0)
  F.finish()

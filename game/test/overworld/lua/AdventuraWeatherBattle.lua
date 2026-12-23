@@ -7,8 +7,9 @@ local function bg()
  for i=16,207 do local c=F.r16(S.gPlttBufferFaded+i*2);t[#t+1]=string.char(c&255,c>>8) end
  return table.concat(t)
 end
+-- Day 3: intense sun by day and a clear night in Johto (see GetDynamicWeather).
 local function clock(m,s)
- local b=F.sb2();F.w16(b+14,0);F.w8(b+16,m);F.w8(b+17,s);F.w8(b+18,0)
+ local b=F.sb2();F.w16(b+14,1);F.w8(b+16,30+m);F.w8(b+17,s);F.w8(b+18,0)
 end
 local function inBattle() return F.cb2()==(S.BattleMainCB2&~1) end
 local function ctrl()return F.r32(S.gBattlerControllerFuncs)&~1 end
@@ -64,7 +65,7 @@ F.run(function()
  end
  F.check("wild battle action ready",inBattle() and isAction())
  clock(19,59);F.idle(180)
- F.check("battle crosses minute 20",inBattle() and F.r8(F.sb2()+16)>=20)
+ F.check("battle crosses minute 20",inBattle() and F.r8(F.sb2()+16)%30>=20)
  F.check("battle remains uninterrupted with prior weather",inBattle() and F.r8(F.sb1()+0x2E)==12)
  local back=false
  for _=1,4 do

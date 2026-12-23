@@ -1709,11 +1709,11 @@ Sets the play-time clock just before 19:00, 22:00, 6:00 and 6:48 and lets the ga
 The bag check here passes with the sunset already on, so it does not replace `BagKeepsLight.lua`.
 ### `WeatherHoennKanto.lua`
 
-Visits Route 101 and Pallet Town on days whose forecast is rain, snow, clear sky and intense sun, waits
+Visits Route 101 and Pallet Town on the first day, always clear, and on days whose forecast is rain, snow, clear sky and intense sun, waits
 for a clear night in place, and checks that Route 123 and Sootopolis keep their own weather. Then it
 opens the Start menu on the busiest spots of Route 116 and Slateport City, where the rain fills the 64
-sprite slots: every icon must have its sprite. **24/25** when the rain does not give its slots back,
-**25/25** when it does.
+sprite slots: every icon must have its sprite. **25/26** when the rain does not give its slots back,
+**26/26** when it does.
 ### `BagRareCandyMoves.lua`
 
 A Rare Candy used from the Bag must offer every move the new level teaches. Bulbasaur learns

@@ -2,7 +2,7 @@ local here=(debug.getinfo(1,"S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path=here.."?.lua;"..package.path
 local S=require("symbols")
 local F=require("lib").new(S,"AdventuraWeatherCombat")
-local C={normal={1,0,0},sun={0,12,8},rain={16,3,1},hail={18,4,64},trainer={16,3,1},script={0,5,1}}
+local C={normal={1,0,0},sun={3,12,8},rain={16,3,1},hail={18,4,64},trainer={16,3,1},script={0,5,1}}
 local name=os.getenv("WEATHER_CASE") or "normal"
 local c=C[name]
 if not c then error("unknown case "..name) end
@@ -94,8 +94,8 @@ F.run(function()
  F.shot(name.."_battle")
  if name=="trainer" then F.finish();return end
  if name=="sun" then
-  clock(0,19);F.idle(180);clock(0,20);F.idle(180)
-  F.check("period changes inside battle",inBattle() and F.r8(F.sb2()+16)>=20)
+  clock(3,19);F.idle(180);clock(3,20);F.idle(180)
+  F.check("period changes inside battle",inBattle() and F.r8(F.sb2()+16)%30>=20)
   F.check("battle sun not overwritten",F.r16(S.gBattleWeather)==c[3])
  end
  for _=1,8 do
