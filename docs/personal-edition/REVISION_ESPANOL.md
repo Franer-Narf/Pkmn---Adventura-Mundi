@@ -86,7 +86,9 @@ Los 415 recorridos obligatorios pasan sobre la ROM española definitiva. De los 
 - Los que interrumpía un Pokémon salvaje del mapa lo impiden mientras preparan la escena (`F.holdWildSpawns`).
 - Los que se quedaban sin tiempo tienen un límite mayor, porque los textos duran más en español.
 
-Sobre la ROM con el atardecer y los textos de este repaso pasan los 418 recorridos obligatorios, sin ningún fallo.
+Sobre la ROM española de pruebas de la v1.2 pasan los 421 recorridos obligatorios, sin ningún fallo. `PlayRomNoDebugMenus`, `PersonalNameTyped`, `HoennStart` y `HoennStartFemale` pasan también en la ROM para jugar.
+
+Con la dificultad de `0bad377b`, la partida automática completa Hoenn, Kanto y Johto con ayudas. Johto se atascó una vez en la Ruta 39, por un fallo de la prueba al moverse, y se retomó desde ese punto. Sin ayudas ganó a los ocho líderes de Hoenn: perdió tres veces en el gimnasio de Petra, una en el de Norman, una en el de Vito y Leti y dos con Sixto, donde se paró. Esa partida es anterior a los equipos de `d5bb017d`.
 
 La vuelta anterior dejó dos fallos de 414, los dos de la prueba:
 
@@ -105,7 +107,7 @@ La ROM de pruebas abre menús que pueden estropear una partida si se pulsan por 
 
 | ROM | SHA-256 |
 | --- | --- |
-| `adventuramundi-es.gba` | `dc61f9e89bda7e12e58e94ea728e93cad4eeb949f0b8ac350cdd4a0e08e5e237` |
-| `adventuramundi-es-play.gba` | `7948957d40d0a2181ab35a404c559ce8cecc498bfa1939ce98ff03ee29ea4f71` |
+| `adventuramundi-es.gba` | `ea86a66cc0babdb0f4138b92047128823dd96cdae2f755e7998db31134b0bbb8` |
+| `adventuramundi-es-play.gba` | `d654dc01c95b3e33ec5c71b700e6e342cf70de5d219edb46e44c191caa9d910c` |
 
-Una partida guardada dentro del juego en Ciudad Petalia con la copia anterior sigue en esta, con el mismo equipo, el mismo nombre y los mismos avances, y se puede volver a guardar. Los estados rápidos del emulador no sirven entre copias distintas.
+Son las de la v1.2, y el menú principal muestra ese número. Una partida guardada dentro del juego en Ciudad Petalia con cualquiera de las dos copias anteriores sigue en esta, con el mismo equipo, el mismo nombre y los mismos avances, y se puede volver a guardar. El Lati@s inicial recibe Dragoaliento al continuar. Los estados rápidos del emulador no sirven entre copias distintas.
