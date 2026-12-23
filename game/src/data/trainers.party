@@ -5203,21 +5203,13 @@ Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
 
-Machop
+Heracross
 Level: 16
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Low Sweep
+- Arm Thrust
+- Aerial Ace
+- Pursuit
 - Rock Tomb
-- Knock Off
-- Bulk Up
-
-Meditite
-Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Confusion
-- Rock Tomb
-- Bulk Up
-- Light Screen
 
 Breloom
 Level: 16
@@ -5227,11 +5219,19 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Headbutt
 - Stun Spore
 
+Sableye
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Shadow Sneak
+- Sucker Punch
+- Fake Out
+- Rock Tomb
+
 Makuhita @ Sitrus Berry
 Level: 19
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Arm Thrust
-- Fake Out
+- Feint Attack
 - Rock Tomb
 - Bulk Up
 

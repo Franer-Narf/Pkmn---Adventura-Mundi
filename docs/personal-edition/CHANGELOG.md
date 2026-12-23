@@ -4,7 +4,7 @@ Los árboles de Hoenn y Kanto responden a Golpe Cabeza, y cada zona tiene sus Po
 
 ## Líderes y entrenadores más difíciles
 
-Los entrenadores eligen su mejor ataque el 85 % de los turnos, los equipos malvados y los rivales el 90 %, los líderes el 95 % y el Alto Mando y los Campeones siempre. Quien llevaba curas lleva el doble. Los líderes, el Alto Mando y los Campeones suelen salir por encima del nivel del jugador, con su Pokémon estrella al 110 %. Siete líderes de Hoenn y el Alto Mando estrenan equipo. [Informe](DIFICULTAD.md)
+Los entrenadores eligen su mejor ataque el 85 % de los turnos, los equipos malvados y los rivales el 90 %, los líderes el 95 % y el Alto Mando y los Campeones siempre. Quien llevaba curas lleva el doble. Los líderes, el Alto Mando y los Campeones suelen salir por encima del nivel del jugador, con su Pokémon estrella al 110 %. Siete líderes de Hoenn y el Alto Mando estrenan equipo. Los Pokémon de los entrenadores, los líderes, el Alto Mando y los Campeones tienen además IV y EV altos, y Marcial lleva a Heracross y a Sableye. [Informe](DIFICULTAD.md)
 
 ## Clima en Hoenn y Kanto, amanecer y noche más clara
 
