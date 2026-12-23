@@ -86,7 +86,9 @@ Los 415 recorridos obligatorios pasan sobre la ROM española definitiva. De los 
 - Los que interrumpía un Pokémon salvaje del mapa lo impiden mientras preparan la escena (`F.holdWildSpawns`).
 - Los que se quedaban sin tiempo tienen un límite mayor, porque los textos duran más en español.
 
-La vuelta completa sobre la ROM definitiva dejó dos fallos de 414, los dos de la prueba:
+Sobre la ROM con el atardecer y los textos de este repaso pasan los 418 recorridos obligatorios, sin ningún fallo.
+
+La vuelta anterior dejó dos fallos de 414, los dos de la prueba:
 
 - `AdventuraKantoStarter` perdía a veces el combate contra el rival de Kanto y no sabía elegir al siguiente Pokémon. Ahora el inicial aguanta, como en la prueba de Johto.
 - `Companions` comparaba los diálogos de «censurada» con su traducción inglesa y se quedaba sin tiempo. Ahora lee las letras de la ROM y comprueba siempre el nombre en combate: 660/660 en español y 662/662 en inglés.
