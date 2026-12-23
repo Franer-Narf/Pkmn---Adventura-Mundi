@@ -33,12 +33,12 @@ El juego admite 64 sprites a la vez y se detiene si necesita otro y no queda sit
 | Los 111 mapas de Hoenn y Kanto con cielo normal de serie, en días de cielo normal, lluvia, nieve y sol intenso, prueba aparte | El clima esperado en todos. Como mucho, 60 de 64 sprites |
 | `test/sprite_exhaustion.c`, con un caso nuevo para la lluvia y la nieve | 7/7 |
 | `test/validate-host.py` | 44/44 |
-| Los 420 recorridos obligatorios en la ROM española | En curso. Pasan los de luz y clima |
+| Los 420 recorridos obligatorios en la ROM española | Pasan los 420, repartidos entre las compilaciones de este trabajo. Los de luz y clima, sobre la última |
 | 15 recorridos de luz y clima en la ROM inglesa | 12 pasan. `AdventuraVisualCycle`, `AdventuraTimeCycle` y `DexNavFogGrass` fallan igual en la ROM inglesa anterior y pasan en la española |
 
 Los recorridos `AdventuraWeather*` que usaban el primer día usan ahora otro con el mismo clima.
 
-Cuatro recorridos contaban con cielo despejado en Hoenn y ahora fijan un día así: `BagKeepsLight`, `RainPaletteSlots`, `DexNavFogGrass` y `FollowerInteractions`. En `BirchBagFullParty`, un Pokémon salvaje cerraba el paso y ahora no aparecen durante ese tramo.
+Cuatro recorridos contaban con cielo despejado en Hoenn y ahora fijan un día así: `BagKeepsLight`, `RainPaletteSlots`, `DexNavFogGrass` y `FollowerInteractions`. En `BirchBagFullParty` y `SafariActionMenu`, un Pokémon salvaje que sale al azar interrumpía el recorrido, y ahora no aparecen durante esos tramos.
 
 ## Sin comprobar
 

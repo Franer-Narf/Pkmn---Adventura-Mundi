@@ -268,6 +268,7 @@ F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot", false); F.finish(); return end
   giveMon(SPECIES_MARSHTOMP)
   F.check("one Pokemon in the party", F.r8(S.gPartiesCount) >= 1, "n=" .. F.r8(S.gPartiesCount))
+  F.holdWildSpawns() -- a visible wild Pokemon can attack the level 5 party between regions
   local only = os.getenv("SAFARI_ZONE")
   for _, z in ipairs(ZONES) do
     if only and not only:find(z.name) then goto continue end
