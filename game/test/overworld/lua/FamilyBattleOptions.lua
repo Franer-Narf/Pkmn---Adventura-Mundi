@@ -129,6 +129,8 @@ end
 
 local function knockout(style)
  local opponent=F.r16(S.gBattlerPartyIndexes+2)
+ -- The leader may move first (Custap Berry); her Earthquake must not end the case.
+ for _,o in ipairs({S.BattlePokemon.hp,S.BattlePokemon.maxHP}) do F.w16(S.gBattleMons+o,999) end
  F.w16(S.gBattleMons+S.BattlePokemon.moves,129)
  F.w8(S.gBattleMons+S.BattlePokemon.pp,20)
  F.w16(S.gBattleMons+S.BattlePokemon.size+S.BattlePokemon.hp,1)
