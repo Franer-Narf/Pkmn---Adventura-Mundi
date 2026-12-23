@@ -45,8 +45,8 @@ Franer aprobó esta regla el 22 de diciembre de 2026 y la ajustó esa misma noch
 
 ## A quién se aplica
 
-- **Con Pokémon estrella:** las clases de Líder, Alto Mando y Campeón de las tres regiones, también en sus revanchas y en la Simulación de Líderes.
-- **Como entrenadores normales:** rivales, ayudantes, Máximo, Rojo y los jefes de los equipos Magma, Aqua y Rocket.
+- **Con Pokémon estrella:** las clases de Líder, Alto Mando y Campeón de las tres regiones, también en sus revanchas y en la Simulación de Líderes, y Rojo y Máximo.
+- **Como entrenadores normales:** rivales, ayudantes y los jefes de los equipos Magma, Aqua y Rocket.
 - **Copas y Mundial:** no tienen escalado propio. Usan el común, así que heredan la regla. Sus rivales son sobre todo líderes, Alto Mando y Campeones, que llevan su Pokémon estrella.
 - **Battle Net y Frente Batalla:** las salas abiertas usan la regla de los entrenadores normales.
 - **Sin cambios:** los Pokémon salvajes y los formatos de nivel fijo, como nivel 50 y Little Cup.

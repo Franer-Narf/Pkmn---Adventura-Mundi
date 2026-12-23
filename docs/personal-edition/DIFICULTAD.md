@@ -14,7 +14,7 @@ Franer revisó la dificultad el 23 de diciembre de 2026, porque el comienzo resu
 | Entrenadores normales | 85 % |
 | Equipos Magma, Aqua y Rocket, y rivales | 90 % |
 | Líderes de gimnasio | 95 % |
-| Alto Mando y Campeones | 100 % |
+| Alto Mando, Campeones y Ultra Élites | 100 % |
 
 Los entrenadores normales que ya buscaban siempre el mejor ataque siguen igual, y también los ayudantes y el primer combate contra el rival de Hoenn. Battle Net, el Frente Batalla, las bases secretas y los combates por cable conservan sus reglas.
 
@@ -22,19 +22,22 @@ Norman, el Campeón, los líderes de Kanto y Johto y las revanchas conservan su 
 
 ## IV y EV
 
-Los rivales de la aventura no tenían EV y la mayoría de los entrenadores tenía menos de 5 IV. Franer fijó estos valores el 23 de diciembre de 2026, después de probar la v1.2, y ese mismo día suavizó un poco los de entrenadores, líderes y Alto Mando para la v1.4. Los porcentajes son sobre 31 IV por estadística y 510 EV por Pokémon, repartidos por igual entre las seis.
+En el juego de partida, los rivales no tenían EV y la mayoría de los entrenadores tenía menos de 5 IV. Franer fijó unos primeros valores el 23 de diciembre de 2026, los suavizó para la v1.4 y ese mismo día los cambió por estos seis grupos. Antes de publicarlos los suavizó un poco más, salvo los Malos y los Ultra Élites. Los porcentajes son sobre 510 EV por Pokémon, repartidos por igual entre las seis estadísticas.
 
-| Quién | IV | EV por estadística |
-|---|---|---|
-| Entrenadores normales y rivales | Del 30 al 70 %: de 9 a 22, al azar para cada Pokémon | 40 %: 34 |
-| Reclutas de los equipos Magma, Aqua y Rocket | 2 | 0 |
-| Administradores y jefes de esos equipos | Los que tenían | 0 |
-| Líderes de gimnasio | Del 70 al 90 %: de 22 en el primer gimnasio a 28 en el último | 60 %: 51 |
-| Alto Mando | 100 %: 31 | 70 %: 59 |
-| Campeones | 100 %: 31 | 100 %: 85 |
+| Grupo | IV | EV | EV por estadística | Nivel original del más fuerte, del principio al final del grupo |
+|---|---|---|---|---|
+| Malos: equipos Magma, Aqua y Rocket, con administradores y jefes | De 0 a 2, al azar | 0–20 % | De 0 a 17 | 9–44 |
+| Entrenadores normales y rivales | De 3 a 13, al azar | 15–45 % | De 12 a 38 | 5–45 |
+| Líderes de gimnasio | De 14 a 17 | 45–55 % | De 38 a 46 | 15–46 |
+| Alto Mando | De 18 a 21 | 55–65 % | De 46 a 55 | 49–55 |
+| Campeones | De 22 a 25 | 65–75 % | De 55 a 63 | 58–63 |
+| Ultra Élites: Rojo, Máximo y la revancha de Azul | 31 | 100 % | 85 | Siempre igual |
 
-- Quien ya tenía más IV los conserva.
-- El nivel escrito de la estrella de cada líder indica qué lugar ocupa entre el primer gimnasio (15) y el último (46).
+- Dentro de cada grupo, los valores crecen con el nivel original del Pokémon más fuerte del equipo. Los IV al azar se sortean una vez por Pokémon.
+- Estos valores sustituyen a los que cada equipo tenía escritos, también en las revanchas y en la Simulación de Líderes.
+- Franer define a los Ultra Élites como combates voluntarios que se repiten y son el último reto. Azul es el Campeón de Kanto y hay que ganarle para superar esa Liga, así que en su primer combate cuenta como Campeón y en los siguientes como Ultra Élite. Franer lo aprobó así.
+- Los Ultra Élites eligen siempre el mejor ataque y su Pokémon estrella sale al 110 %, como los Campeones.
+- Máximo, en las Cascadas Meteoro, solo se podía combatir una vez. Ahora repite cada vez que se le habla, como Rojo.
 - El primer combate contra el rival de Hoenn, las salas generadas de Battle Net, el Frente Batalla, las bases secretas y los combates por cable no cambian.
 - Los Pokémon salvajes siguen con IV al azar de 0 a 31 y sin EV.
 - El Latios o Latias inicial ya nacía con 31 IV y 85 EV en cada estadística, que es el máximo repartido.
@@ -168,39 +171,39 @@ Los seis llevan Baya Zidra.
 
 El equipo 1 es el que llevaba Franer, con Latios. El 2 es Sceptile, Pelipper, Manectric, Machoke, Camerupt y Skarmory, y el 3 es Blaziken, Azumarill, Breloom, Gardevoir, Aggron y Altaria. El programa cambia de Pokémon peor que una persona. En el combate doble de Vito y Leti simula duelos individuales, así que es la cifra menos fiable.
 
-Victorias con tres curas, en 250 combates simulados por casilla, 200 con el Alto Mando. Los valores del Campeón no cambian desde la v1.3:
+Victorias con tres curas, en 500 combates simulados por casilla, salvo los de la v1.4, que son 250:
 
-| Rival | Equipo 1 | Equipo 2 | Equipo 3 |
-|---|---|---|---|
-| Petra | 4 % | 85 % | 0 % |
-| Marcial | 24 % | 97 % | 18 % |
-| Erico | 32 % | 0 % | 0 % |
-| Candela | 98 % | 10 % | 11 % |
-| Norman | 14 % | 45 % | 62 % |
-| Alana | 16 % | 57 % | 88 % |
-| Vito y Leti | 7 % | 5 % | 0 % |
-| Plubio | 21 % | 57 % | 48 % |
-| Sixto | 5 % | 51 % | 65 % |
-| Fátima | 68 % | 12 % | 0 % |
-| Nívea | 14 % | 0 % | 0 % |
-| Dracón | 46 % | 0 % | 2 % |
-| Campeón | 8 % | 1 % | 0 % |
+| Rival | Equipo 1 en la v1.4 | Equipo 1 | Equipo 2 | Equipo 3 |
+|---|---|---|---|---|
+| Petra | 4 % | 28 % | 96 % | 0 % |
+| Marcial | 22 % | 57 % | 100 % | 33 % |
+| Erico | 32 % | 62 % | 2 % | 0 % |
+| Candela | 98 % | 100 % | 56 % | 35 % |
+| Norman | 16 % | 59 % | 82 % | 71 % |
+| Alana | 16 % | 48 % | 86 % | 100 % |
+| Vito y Leti | 8 % | 35 % | 17 % | 4 % |
+| Plubio | 28 % | 61 % | 97 % | 68 % |
+| Sixto | 4 % | 37 % | 99 % | 97 % |
+| Fátima | 61 % | 97 % | 52 % | 6 % |
+| Nívea | 14 % | 57 % | 6 % | 5 % |
+| Dracón | 44 % | 63 % | 0 % | 6 % |
+| Campeón | 4 % | 28 % | 24 % | 2 % |
 
-Combates de ruta al nivel 23, solo con Mudkip y Torchic evolucionados y sin curarse, en 1.500 combates por casilla:
+Combates de ruta al nivel 23, solo con Mudkip y Torchic evolucionados y sin curarse, en 1.000 combates por casilla:
 
 | Nivel del rival | Victorias | Vida que se pierde |
 |---|---|---|
-| Por debajo | 93 % | 31 % |
-| Parecido | 83 % | 43 % |
-| Por encima | 66 % | 55 % |
+| Por debajo | 94 % | 26 % |
+| Parecido | 87 % | 39 % |
+| Por encima | 73 % | 51 % |
 
-Franer eligió un punto intermedio entre los valores de la v1.3 y una propuesta más suave, y después bajó los EV otros cinco puntos porque en Pokémon Esmeralda los entrenadores no tienen EV. Dejó a criterio de Claude rebajar también la Liga, y el Alto Mando pasa del 90 al 70 % de EV.
+Franer vio las cifras del equipo 1 antes de aprobar la publicación.
 
 ## Datos técnicos
 
 - `GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, reúne las frecuencias. El sorteo se hace en cada turno y en los turnos al azar solo queda activo `AI_FLAG_CHECK_BAD_MOVE`.
 - `TRAINER_ITEM_COPIES`, en `include/data.h`, multiplica los objetos al empezar el combate. Los datos de los entrenadores no se tocan.
-- `GetTrainerClassTraining()`, en `src/trainer_scaling.c`, reúne los IV y EV de cada clase. `TrainTrainerParty()` los aplica antes de ajustar el nivel.
+- `sTrainerTierRules`, en `src/trainer_scaling.c`, reúne los IV y EV de cada grupo. `GetTrainerTier()` asigna el grupo por la clase, y a Rojo, Máximo y la revancha de Azul por su identificador. `TrainTrainerParty()` aplica los valores antes de ajustar el nivel.
 - Los equipos están en `src/data/trainers.party`.
 - El guardado no cambia.
 
@@ -208,14 +211,15 @@ Franer eligió un punto intermedio entre los valores de la v1.3 y una propuesta 
 
 | Comprobación | Resultado |
 |---|---|
-| `make check TESTS="Trainer"` | 62/62 |
+| `make check TESTS="Trainer"` | 62/62. Quince son de `trainer_scaling.c` |
 | `make check TESTS="AI"` | 424 pasan, 3 fallos ya conocidos y 4 pendientes de escribir. Es de antes de los IV y EV |
-| `AdventuraTrainerScaling.lua`, en las dos ROM | 103/103. Lee los IV y EV de Calvin, Petra, Marcial, un recluta del Equipo Aqua, Vito y Leti, el Alto Mando y el Campeón. Calvin repite el mismo turno con 60 secuencias al azar y elige el mejor ataque casi siempre, pero no siempre. Sixto lo elige las 60 veces. Claydol empieza con Terremoto al lado de Xatu en 79 de 80 en la inglesa y en 57 de 80 en la española. Casi todas las demás veces usa Psíquico, que también debilita a uno de los dos rivales |
+| `AdventuraTrainerScaling.lua`, en las dos ROM | 108/108. Lee los IV y EV de Calvin, Petra, Marcial, un recluta del Equipo Aqua, Vito y Leti, el Alto Mando, el Campeón y Máximo. Calvin repite el mismo turno con 60 secuencias al azar y elige el mejor ataque casi siempre, pero no siempre. Sixto lo elige las 60 veces. Claydol empieza con Terremoto al lado de Xatu en 79 de 80 en la inglesa y en 77 de 80 en la española. Casi todas las demás veces usa Psíquico, que también debilita a uno de los dos rivales |
 | `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `BattleNetForfeit.lua`, `LeaderRematchRegions.lua`, `LevelUpSummary.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
 | `Companions.lua` | 676/676 en la inglesa y 674/674 en la española |
 | `DoubleBattleStress.lua`, en las dos ROM | 331/331 |
 | `LittleCupRules.lua`, en la ROM inglesa | 87/87 |
 | `BadgeSpeechRules.lua`, `BattleBgSpecialScenes.lua`, `BattleYesNoFrames.lua`, `CatchSummaryStress.lua`, `FamilyBattleOptions.lua`, `FrontierRecordedBattle.lua`, `HubPassEliteFour.lua`, `InputSpamStress.lua`, `KantoBerryOldSaves.lua` y `MatchCallRematch.lua`, en la ROM inglesa | PASS |
+| Recorrido temporal con Máximo, en las dos ROM | 7/7. Se le gana tres veces seguidas, las tres pagan y el control vuelve |
 | `test/validate-host.py` | 44/44 |
 
 Con los IV y EV y las ROM de los hashes de abajo se repitieron `AdventuraTrainerScaling.lua`, `AdventuraExperience.lua`, `LeaderRematchRegions.lua`, `DoubleBattleStress.lua`, `TrainerDoubleBallRefund.lua`, `BattleNetProcedural.lua`, `BattleNetForfeit.lua`, `LevelUpSummary.lua` y `Companions.lua` en las dos, y `HubPassEliteFour.lua`, `LittleCupRules.lua`, `MatchCallRematch.lua`, `FrontierRecordedBattle.lua` y `FamilyBattleOptions.lua` en la inglesa. Pasan, igual que `test/validate-host.py`. Los demás recorridos son de antes de los IV y EV.
@@ -228,13 +232,13 @@ Con los IV y EV y las ROM de los hashes de abajo se repitieron `AdventuraTrainer
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `3cfa5e6741964dc844eed078531ca47dda2dba17b8706059378def88d40e2cf7` |
-| ROM española | `f712aafd486ddd910b6852b83c215d195a0754f9877a9808ab99657f39af4a9b` |
+| ROM inglesa | `1c53d45bc1b4a218fa91bf0593a87e9bb56fb0d0d3df0e4c1780be890173cf07` |
+| ROM española | `2808f02ee5b0c00e6b4f51fd4ebd36b3c165eda73a79466dae250d0d4469aeba` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.150.548 B | 23.263.756 B |
+| ROM | 23.150.000 B | 23.263.188 B |
 | EWRAM | 239.564 B | 239.564 B |
 | IWRAM | 28.220 B | 28.220 B |
 
-Son de antes de cambiar la versión del menú a `v1.4`. Las ROM no se publican en el repositorio.
+Son de antes de cambiar la versión del menú para la siguiente copia. Las ROM no se publican en el repositorio.

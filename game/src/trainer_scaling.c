@@ -13,13 +13,27 @@
 #define TRAINER_LEVEL_SPREAD          2   // Levels each Pokemon may differ from its trainer's roll
 #define FIRST_RIVAL_MAX_LEVELS_BELOW  2   // Levels the first rival battle may stay below the strongest member
 
-// The authored level of the ace places each gym between the first badge and the last.
-#define FIRST_GYM_ACE_LEVEL 15
-#define LAST_GYM_ACE_LEVEL  46
+// The authored level of a team's strongest member places it between the start and the end of its tier.
+struct TrainerTierRule
+{
+    u8 firstLevel;
+    u8 lastLevel;
+    struct TrainerTraining first;
+    struct TrainerTraining last;
+};
 
-// Shares of MAX_PER_STAT_IVS, rounded to the nearest, and of MAX_TOTAL_EVS, spread over the six stats.
-#define IV_SHARE(percent) ((MAX_PER_STAT_IVS * (percent) + 50) / 100)
-#define EV_SHARE(percent) (MAX_TOTAL_EVS * (percent) / 100 / NUM_STATS)
+#define FIXED_IVS(iv) iv, iv
+
+// IVs, and percentages of MAX_TOTAL_EVS spread over the six stats.
+static const struct TrainerTierRule sTrainerTierRules[] =
+{
+    [TRAINER_TIER_VILLAIN]     = { 9, 44, {0, 2, 0},            {0, 2, 20}},
+    [TRAINER_TIER_ORDINARY]    = { 5, 45, {3, 13, 15},          {3, 13, 45}},
+    [TRAINER_TIER_LEADER]      = {15, 46, {FIXED_IVS(14), 45},  {FIXED_IVS(17), 55}},
+    [TRAINER_TIER_ELITE_FOUR]  = {49, 55, {FIXED_IVS(18), 55},  {FIXED_IVS(21), 65}},
+    [TRAINER_TIER_CHAMPION]    = {58, 63, {FIXED_IVS(22), 65},  {FIXED_IVS(25), 75}},
+    [TRAINER_TIER_ULTRA_ELITE] = { 1,  2, {FIXED_IVS(31), 100}, {FIXED_IVS(31), 100}},
+};
 
 struct TrainerLevelBand
 {
@@ -114,24 +128,40 @@ static u32 RollTeamLevel(u32 reference, const struct TrainerLevelBand *bands, u3
     return RollTrainerLevel(reference, &bands[band].range);
 }
 
-// Gym leaders, the Elite Four and Champions.
-bool32 IsBossTrainerClass(enum TrainerClassID trainerClass)
+enum TrainerTier GetTrainerClassTier(enum TrainerClassID trainerClass)
 {
     switch (trainerClass)
     {
+    case TRAINER_CLASS_TEAM_AQUA:
+    case TRAINER_CLASS_AQUA_ADMIN:
+    case TRAINER_CLASS_AQUA_LEADER:
+    case TRAINER_CLASS_TEAM_MAGMA:
+    case TRAINER_CLASS_MAGMA_ADMIN:
+    case TRAINER_CLASS_MAGMA_LEADER:
+    case TRAINER_CLASS_TEAM_ROCKET_FRLG:
+    case TRAINER_CLASS_BOSS_FRLG:
+        return TRAINER_TIER_VILLAIN;
     case TRAINER_CLASS_LEADER:
     case TRAINER_CLASS_LEADER_FRLG:
     case TRAINER_CLASS_LEADER_JOHTO:
+        return TRAINER_TIER_LEADER;
     case TRAINER_CLASS_ELITE_FOUR:
     case TRAINER_CLASS_ELITE_FOUR_FRLG:
     case TRAINER_CLASS_ELITE_FOUR_JOHTO:
+        return TRAINER_TIER_ELITE_FOUR;
     case TRAINER_CLASS_CHAMPION:
     case TRAINER_CLASS_CHAMPION_FRLG:
     case TRAINER_CLASS_CHAMPION_JOHTO:
-        return TRUE;
+        return TRAINER_TIER_CHAMPION;
     default:
-        return FALSE;
+        return TRAINER_TIER_ORDINARY;
     }
+}
+
+// Gym leaders, the Elite Four and Champions.
+bool32 IsBossTrainerClass(enum TrainerClassID trainerClass)
+{
+    return GetTrainerClassTier(trainerClass) >= TRAINER_TIER_LEADER;
 }
 
 // Facility opponents use their own numbering, so their IDs say nothing about who they are.
@@ -140,9 +170,27 @@ static bool32 IsFacilityBattle(void)
     return (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_EREADER_TRAINER)) != 0;
 }
 
+// Red, Steven and Blue's rematch are optional, repeatable and the last challenge. Their classes do not tell.
+enum TrainerTier GetTrainerTier(u16 trainerId)
+{
+    if (IsFacilityBattle())
+        return TRAINER_TIER_ORDINARY;
+    switch (trainerId)
+    {
+    case TRAINER_RED_2:
+    case TRAINER_STEVEN:
+    case TRAINER_CHAMPION_REMATCH_SQUIRTLE:
+    case TRAINER_CHAMPION_REMATCH_BULBASAUR:
+    case TRAINER_CHAMPION_REMATCH_CHARMANDER:
+        return TRAINER_TIER_ULTRA_ELITE;
+    default:
+        return GetTrainerClassTier(GetTrainerClassFromId(trainerId));
+    }
+}
+
 bool32 IsBossTrainer(u16 trainerId)
 {
-    return !IsFacilityBattle() && IsBossTrainerClass(GetTrainerClassFromId(trainerId));
+    return GetTrainerTier(trainerId) >= TRAINER_TIER_LEADER;
 }
 
 // The rival on Route 103, whose starter always has the type advantage.
@@ -354,52 +402,35 @@ static void ScaleFirstRivalParty(struct Pokemon *party)
     }
 }
 
-struct TrainerTraining GetTrainerClassTraining(enum TrainerClassID trainerClass, u32 aceLevel)
+static u32 InterpolateTraining(u32 first, u32 last, u32 step, u32 steps)
 {
-    switch (trainerClass)
-    {
-    case TRAINER_CLASS_CHAMPION:
-    case TRAINER_CLASS_CHAMPION_FRLG:
-    case TRAINER_CLASS_CHAMPION_JOHTO:
-        return (struct TrainerTraining){IV_SHARE(100), IV_SHARE(100), EV_SHARE(100)};
-    case TRAINER_CLASS_ELITE_FOUR:
-    case TRAINER_CLASS_ELITE_FOUR_FRLG:
-    case TRAINER_CLASS_ELITE_FOUR_JOHTO:
-        return (struct TrainerTraining){IV_SHARE(100), IV_SHARE(100), EV_SHARE(70)};
-    case TRAINER_CLASS_LEADER:
-    case TRAINER_CLASS_LEADER_FRLG:
-    case TRAINER_CLASS_LEADER_JOHTO:
-    {
-        u32 level = min(LAST_GYM_ACE_LEVEL, max(FIRST_GYM_ACE_LEVEL, aceLevel));
-        u32 iv = IV_SHARE(70) + (IV_SHARE(90) - IV_SHARE(70)) * (level - FIRST_GYM_ACE_LEVEL) / (LAST_GYM_ACE_LEVEL - FIRST_GYM_ACE_LEVEL);
-
-        return (struct TrainerTraining){iv, iv, EV_SHARE(60)};
-    }
-    // The villains neglect their Pokémon.
-    case TRAINER_CLASS_TEAM_AQUA:
-    case TRAINER_CLASS_TEAM_MAGMA:
-    case TRAINER_CLASS_TEAM_ROCKET_FRLG:
-        return (struct TrainerTraining){2, 2, 0};
-    case TRAINER_CLASS_AQUA_ADMIN:
-    case TRAINER_CLASS_AQUA_LEADER:
-    case TRAINER_CLASS_MAGMA_ADMIN:
-    case TRAINER_CLASS_MAGMA_LEADER:
-    case TRAINER_CLASS_BOSS_FRLG:
-        return (struct TrainerTraining){0, 0, 0};
-    default:
-        return (struct TrainerTraining){IV_SHARE(30), IV_SHARE(70), EV_SHARE(40)};
-    }
+    return first + ((last - first) * step + steps / 2) / steps;
 }
 
-// Each Pokémon rolls its IVs once. Higher authored IVs and EVs stay.
-void TrainTrainerParty(struct Pokemon *party, enum TrainerClassID trainerClass)
+struct TrainerTraining GetTrainerTierTraining(enum TrainerTier tier, u32 aceLevel)
+{
+    const struct TrainerTierRule *rule = &sTrainerTierRules[tier];
+    u32 steps = rule->lastLevel - rule->firstLevel;
+    u32 step = min(rule->lastLevel, max(rule->firstLevel, aceLevel)) - rule->firstLevel;
+    u32 evPercent = InterpolateTraining(rule->first.ev, rule->last.ev, step, steps);
+
+    return (struct TrainerTraining)
+    {
+        .ivLower = InterpolateTraining(rule->first.ivLower, rule->last.ivLower, step, steps),
+        .ivUpper = InterpolateTraining(rule->first.ivUpper, rule->last.ivUpper, step, steps),
+        .ev = MAX_TOTAL_EVS * evPercent / 100 / NUM_STATS,
+    };
+}
+
+// Replaces the authored IVs and EVs. Each Pokémon rolls its IVs once.
+void TrainTrainerParty(struct Pokemon *party, enum TrainerTier tier)
 {
     u32 aceSlot = GetTrainerAceSlot(party);
 
     if (aceSlot == PARTY_SIZE)
         return;
 
-    struct TrainerTraining training = GetTrainerClassTraining(trainerClass, party[aceSlot].level);
+    struct TrainerTraining training = GetTrainerTierTraining(tier, party[aceSlot].level);
 
     for (u32 slot = 0; slot < PARTY_SIZE; slot++)
     {
@@ -408,18 +439,13 @@ void TrainTrainerParty(struct Pokemon *party, enum TrainerClassID trainerClass)
         if (GetValidBattlePartySpecies(mon) == SPECIES_NONE)
             continue;
 
-        u32 roll = training.ivLower;
+        u32 iv = training.ivLower;
         if (training.ivLower != training.ivUpper)
-            roll = RandomUniformDefault(RNG_NONE, training.ivLower, training.ivUpper);
+            iv = RandomUniformDefault(RNG_NONE, training.ivLower, training.ivUpper);
         for (u32 stat = 0; stat < NUM_STATS; stat++)
         {
-            u32 iv = GetMonData(mon, MON_DATA_HP_IV + stat);
-            u8 ev = GetMonData(mon, MON_DATA_HP_EV + stat);
-
-            iv = max(iv, roll);
-            ev = max(ev, training.ev);
             SetMonData(mon, MON_DATA_HP_IV + stat, &iv);
-            SetMonData(mon, MON_DATA_HP_EV + stat, &ev);
+            SetMonData(mon, MON_DATA_HP_EV + stat, &training.ev);
         }
         CalculateMonStats(mon);
         if (mon->hp != 0)
@@ -432,7 +458,7 @@ void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
     bool32 isBoss = IsBossTrainer(trainerId);
 
     if (!IsFacilityBattle() && !IsFirstRivalBattle(trainerId))
-        TrainTrainerParty(party, GetTrainerClassFromId(trainerId));
+        TrainTrainerParty(party, GetTrainerTier(trainerId));
 
     if (IsFirstRivalBattle(trainerId))
         ScaleFirstRivalParty(party);

@@ -4,7 +4,7 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraTrainerScaling")
 
 local trainer = {calvin = 318, calvinRematch = 328, roxanne = 265, tateLiza = 271,
-  brendan = 520, sidney = 261, wallace = 335, brawly = 266, aquaGrunt = 10}
+  brendan = 520, sidney = 261, wallace = 335, brawly = 266, aquaGrunt = 10, steven = 804}
 local species = {alakazam = 65, geodude = 74, golem = 76, raichu = 26, xatu = 178,
   treecko = 252, poochyena = 261, mightyena = 262, nosepass = 299, latias = 380,
   lunatone = 337, solrock = 338, claydol = 344, cradily = 346, armaldo = 348,
@@ -299,7 +299,7 @@ F.run(function()
   if atBattle("Calvin", function() trainerBattle(trainer.calvin) end) then
     local original = verifyTeam("Calvin", 1, tostring(species.poochyena))
     F.check("Calvin looks for the best move", enemyAI() == 7, tostring(enemyAI()))
-    verifyTraining("Calvin", 1, 9, 22, 34)
+    verifyTraining("Calvin", 1, 3, 13, 12)
     -- Keep the fight going while exercising a genuine command/turn, and change
     -- the player's reference in the party only. Enemy level writes are never used.
     F.w8(party(0, 2) + S.Pokemon.level, 90)
@@ -361,7 +361,7 @@ F.run(function()
   if atBattle("Roxanne with old Hard bit", function() trainerBattle(trainer.roxanne) end) then
     firstRoll = verifyBoss("Roxanne normal", 1, "74,347,345,299")
     F.check("Roxanne retains the normal AI flags", enemyAI() == 7, tostring(enemyAI()))
-    verifyTraining("Roxanne", 1, 22, 24, 51)
+    verifyTraining("Roxanne", 1, 14, 14, 38)
   end
   if atBattle("Roxanne with old Easy bit", function() var(legacyDifficulty, 0); trainerBattle(trainer.roxanne) end, 0x711) then
     local secondRoll = verifyBoss("Roxanne later battle", 1, "74,347,345,299")
@@ -409,15 +409,15 @@ F.run(function()
   end
   if atBattle("Brawly", function() trainerBattle(trainer.brawly) end) then
     verifyBoss("Brawly", 1, "214,286,302,296")
-    verifyTraining("Brawly", 1, 22, 24, 51)
+    verifyTraining("Brawly", 1, 14, 14, 39)
   end
   if atBattle("Team Aqua grunt", function() trainerBattle(trainer.aquaGrunt) end) then
-    verifyTraining("Team Aqua grunt", 1, 2, 2, 0)
+    verifyTraining("Team Aqua grunt", 1, 0, 2, 0)
   end
   if atBattle("Tate and Liza", function() trainerBattle(trainer.tateLiza) end) then
     F.check("gym battle is doubles", F.battlers() == 4 and F.battleFlags() & 1 ~= 0)
     verifyBoss("double gym roster", 1, "344,178,337,326,97,338")
-    verifyTraining("Tate and Liza", 1, 30, 30, 51)
+    verifyTraining("Tate and Liza", 1, 17, 17, 45)
   end
   if atBattle("two trainers", function() trainerBattle(trainer.calvin, trainer.calvinRematch) end) then
     verifyTeam("first trainer in doubles", 1, tostring(species.poochyena))
@@ -425,13 +425,17 @@ F.run(function()
   end
   if atBattle("Sidney", function() trainerBattle(trainer.sidney) end) then
     verifyBoss("Elite Four", 1, "262,275,332,342,229,359")
-    verifyTraining("Elite Four", 1, 31, 31, 59)
+    verifyTraining("Elite Four", 1, 18, 18, 46)
   end
   if atBattle("Wallace", function() trainerBattle(trainer.wallace) end) then
     verifyBoss("Champion", 1, nil)
-    verifyTraining("Champion", 1, 31, 31, 85)
+    verifyTraining("Champion", 1, 22, 22, 55)
     local _, levels = roster(1)
     F.check("champion has six opponents", #levels == 6)
+  end
+  if atBattle("Steven", function() trainerBattle(trainer.steven) end) then
+    verifyBoss("Ultra Elite", 1, nil)
+    verifyTraining("Ultra Elite", 1, 31, 31, 85)
   end
   if atBattle("Roxanne post-League rematch", function()
     flag(hoennChampion, true); var(legacyDifficulty, 0); trainerBattle(trainer.roxanne)
