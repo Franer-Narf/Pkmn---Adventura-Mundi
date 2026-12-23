@@ -86,7 +86,7 @@ Los 415 recorridos obligatorios pasan sobre la ROM española definitiva. De los 
 - Los que interrumpía un Pokémon salvaje del mapa lo impiden mientras preparan la escena (`F.holdWildSpawns`).
 - Los que se quedaban sin tiempo tienen un límite mayor, porque los textos duran más en español.
 
-Sobre la ROM española de pruebas de la v1.2 pasan los 421 recorridos obligatorios, sin ningún fallo. `PlayRomNoDebugMenus`, `PersonalNameTyped`, `HoennStart` y `HoennStartFemale` pasan también en la ROM para jugar.
+Sobre la ROM española de pruebas de la v1.3 pasan los 422 recorridos obligatorios, sin ningún fallo. `FamilyBattleOptions` falló antes en una compilación intermedia, porque el Terremoto de la revancha de Petra debilitaba ahora al Pokémon de la prueba. La prueba le da más PS. `PlayRomNoDebugMenus`, `PersonalNameTyped`, `HoennStart` y `HoennStartFemale` pasan también en la ROM para jugar.
 
 Con la dificultad de `0bad377b`, la partida automática completa Hoenn, Kanto y Johto con ayudas. Johto se atascó una vez en la Ruta 39, por un fallo de la prueba al moverse, y se retomó desde ese punto. Sin ayudas ganó a los ocho líderes de Hoenn: perdió tres veces en el gimnasio de Petra, una en el de Norman, una en el de Vito y Leti y dos con Sixto, donde se paró. Esa partida es anterior a los equipos de `d5bb017d`.
 
@@ -107,7 +107,7 @@ La ROM de pruebas abre menús que pueden estropear una partida si se pulsan por 
 
 | ROM | SHA-256 |
 | --- | --- |
-| `adventuramundi-es.gba` | `ea86a66cc0babdb0f4138b92047128823dd96cdae2f755e7998db31134b0bbb8` |
-| `adventuramundi-es-play.gba` | `d654dc01c95b3e33ec5c71b700e6e342cf70de5d219edb46e44c191caa9d910c` |
+| `adventuramundi-es.gba` | `8d8df5367c81f6ca293708e765c8c6442df8d2e3747bcc3a4deee9ccb1d03478` |
+| `adventuramundi-es-play.gba` | `2ab511793d81b131240301746815ac73b2a461270f841d212291b996145d0ded` |
 
-Son las de la v1.2, y el menú principal muestra ese número. Una partida guardada dentro del juego en Ciudad Petalia con cualquiera de las dos copias anteriores sigue en esta, con el mismo equipo, el mismo nombre y los mismos avances, y se puede volver a guardar. El Lati@s inicial recibe Dragoaliento al continuar. Los estados rápidos del emulador no sirven entre copias distintas.
+Son las de la v1.3, y el menú principal muestra ese número. La v1.2 para jugar, anterior a los IV y EV de los entrenadores, es `d654dc01c95b3e33ec5c71b700e6e342cf70de5d219edb46e44c191caa9d910c` y sale de `f8d3ba52`. Una partida guardada dentro del juego en Ciudad Petalia con las copias anteriores sigue en esta, con el mismo equipo, el mismo nombre y los mismos avances, y se puede volver a guardar. El Lati@s inicial recibe Dragoaliento al continuar. Los estados rápidos del emulador no sirven entre copias distintas.
