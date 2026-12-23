@@ -1,6 +1,6 @@
 ## Colores de los montañeros
 
-El 23 de diciembre de 2026 Franer pide cambiar ligeramente a los montañeros, porque sus «colores rositas y claros no tienen nada que ver con su aspecto». Los tonos los eligió Claude a partir de la imagen de combate y **falta que Franer los confirme**. [Informe](MONTANEROS.md)
+El 23 de diciembre de 2026 Franer pide cambiar ligeramente a los montañeros, porque sus «colores rositas y claros no tienen nada que ver con su aspecto». Los tonos los eligió Claude a partir de la imagen de combate y Franer los aprobó ese mismo día. [Informe](MONTANEROS.md)
 
 ## Golpe Cabeza en Hoenn y Kanto
 

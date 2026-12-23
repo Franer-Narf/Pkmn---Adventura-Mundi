@@ -2,7 +2,7 @@
 
 > «¿podemos cambiar ligeramente la skin de los entrenadores de montaña? Que esos colores rositas y claros no tienen nada que ver con su aspecto.»
 
-En el mapa, el montañero de Hoenn y Johto usaba una paleta compartida con otros personajes y salía con sombrero rosa y camisa celeste. Desde el 23 de diciembre de 2026 tiene una paleta propia, sacada de su imagen de combate: sombrero pardo, camisa verde y pantalón marrón. El dibujo no cambia. Los tonos los eligió Claude y **falta que Franer los confirme**.
+En el mapa, el montañero de Hoenn y Johto usaba una paleta compartida con otros personajes y salía con sombrero rosa y camisa celeste. Desde el 23 de diciembre de 2026 tiene una paleta propia, sacada de su imagen de combate: sombrero pardo, camisa verde y pantalón marrón. El dibujo no cambia. Los tonos los eligió Claude y Franer los aprobó ese mismo día.
 
 El montañero de Kanto ya llevaba sombrero pardo y chaleco rojo, así que sigue igual. Las imágenes de combate tampoco cambian.
 
