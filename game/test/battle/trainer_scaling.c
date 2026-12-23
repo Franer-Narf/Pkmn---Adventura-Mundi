@@ -318,21 +318,21 @@ TEST("Trainer training gives each class its share of IVs and EVs")
 {
     static const struct { u8 trainerClass; u8 aceLevel; u8 ivLower; u8 ivUpper; u8 ev; } cases[] =
     {
-        {TRAINER_CLASS_YOUNGSTER, 5, 12, 25, 51},
-        {TRAINER_CLASS_HIKER_FRLG, 40, 12, 25, 51},
-        {TRAINER_CLASS_RIVAL, 20, 12, 25, 51},
+        {TRAINER_CLASS_YOUNGSTER, 5, 9, 22, 34},
+        {TRAINER_CLASS_HIKER_FRLG, 40, 9, 22, 34},
+        {TRAINER_CLASS_RIVAL, 20, 9, 22, 34},
         {TRAINER_CLASS_TEAM_AQUA, 20, 2, 2, 0},
         {TRAINER_CLASS_TEAM_MAGMA, 20, 2, 2, 0},
         {TRAINER_CLASS_TEAM_ROCKET_FRLG, 20, 2, 2, 0},
         {TRAINER_CLASS_AQUA_LEADER, 30, 0, 0, 0},
         {TRAINER_CLASS_BOSS_FRLG, 30, 0, 0, 0},
-        {TRAINER_CLASS_LEADER_JOHTO, 11, 25, 25, 68},
-        {TRAINER_CLASS_LEADER, 15, 25, 25, 68},
-        {TRAINER_CLASS_LEADER, 31, 28, 28, 68},
-        {TRAINER_CLASS_LEADER, 46, 31, 31, 68},
-        {TRAINER_CLASS_LEADER_FRLG, 65, 31, 31, 68},
-        {TRAINER_CLASS_ELITE_FOUR, 49, 31, 31, 76},
-        {TRAINER_CLASS_ELITE_FOUR_JOHTO, 50, 31, 31, 76},
+        {TRAINER_CLASS_LEADER_JOHTO, 11, 22, 22, 51},
+        {TRAINER_CLASS_LEADER, 15, 22, 22, 51},
+        {TRAINER_CLASS_LEADER, 31, 25, 25, 51},
+        {TRAINER_CLASS_LEADER, 46, 28, 28, 51},
+        {TRAINER_CLASS_LEADER_FRLG, 65, 28, 28, 51},
+        {TRAINER_CLASS_ELITE_FOUR, 49, 31, 31, 59},
+        {TRAINER_CLASS_ELITE_FOUR_JOHTO, 50, 31, 31, 59},
         {TRAINER_CLASS_CHAMPION, 58, 31, 31, 85},
         {TRAINER_CLASS_CHAMPION_FRLG, 58, 31, 31, 85},
     };
@@ -369,14 +369,14 @@ TEST("Trainer training rolls IVs in range, keeps higher ones and refreshes the s
         for (u32 stat = 0; stat < NUM_STATS; stat++)
         {
             EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP_IV + stat), iv);
-            EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP_EV + stat), 51);
+            EXPECT_EQ(GetMonData(&party[0], MON_DATA_HP_EV + stat), 34);
         }
         EXPECT_EQ(GetMonData(&party[1], MON_DATA_SPEED_IV), high);
         EXPECT_GT(party[0].maxHP, untrainedHP);
         EXPECT_EQ(party[0].hp, party[0].maxHP);
         EXPECT_EQ(GetMonData(&party[2], MON_DATA_SPECIES), SPECIES_NONE);
     }
-    EXPECT_EQ(lowest, 12);
-    EXPECT_EQ(highest, 25);
+    EXPECT_EQ(lowest, 9);
+    EXPECT_EQ(highest, 22);
     ZeroPartyMons(party);
 }

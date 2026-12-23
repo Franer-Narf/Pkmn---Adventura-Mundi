@@ -299,7 +299,7 @@ F.run(function()
   if atBattle("Calvin", function() trainerBattle(trainer.calvin) end) then
     local original = verifyTeam("Calvin", 1, tostring(species.poochyena))
     F.check("Calvin looks for the best move", enemyAI() == 7, tostring(enemyAI()))
-    verifyTraining("Calvin", 1, 12, 25, 51)
+    verifyTraining("Calvin", 1, 9, 22, 34)
     -- Keep the fight going while exercising a genuine command/turn, and change
     -- the player's reference in the party only. Enemy level writes are never used.
     F.w8(party(0, 2) + S.Pokemon.level, 90)
@@ -361,7 +361,7 @@ F.run(function()
   if atBattle("Roxanne with old Hard bit", function() trainerBattle(trainer.roxanne) end) then
     firstRoll = verifyBoss("Roxanne normal", 1, "74,347,345,299")
     F.check("Roxanne retains the normal AI flags", enemyAI() == 7, tostring(enemyAI()))
-    verifyTraining("Roxanne", 1, 25, 25, 68)
+    verifyTraining("Roxanne", 1, 22, 24, 51)
   end
   if atBattle("Roxanne with old Easy bit", function() var(legacyDifficulty, 0); trainerBattle(trainer.roxanne) end, 0x711) then
     local secondRoll = verifyBoss("Roxanne later battle", 1, "74,347,345,299")
@@ -409,7 +409,7 @@ F.run(function()
   end
   if atBattle("Brawly", function() trainerBattle(trainer.brawly) end) then
     verifyBoss("Brawly", 1, "214,286,302,296")
-    verifyTraining("Brawly", 1, 25, 25, 68)
+    verifyTraining("Brawly", 1, 22, 24, 51)
   end
   if atBattle("Team Aqua grunt", function() trainerBattle(trainer.aquaGrunt) end) then
     verifyTraining("Team Aqua grunt", 1, 2, 2, 0)
@@ -417,7 +417,7 @@ F.run(function()
   if atBattle("Tate and Liza", function() trainerBattle(trainer.tateLiza) end) then
     F.check("gym battle is doubles", F.battlers() == 4 and F.battleFlags() & 1 ~= 0)
     verifyBoss("double gym roster", 1, "344,178,337,326,97,338")
-    verifyTraining("Tate and Liza", 1, 30, 30, 68)
+    verifyTraining("Tate and Liza", 1, 30, 30, 51)
   end
   if atBattle("two trainers", function() trainerBattle(trainer.calvin, trainer.calvinRematch) end) then
     verifyTeam("first trainer in doubles", 1, tostring(species.poochyena))
@@ -425,7 +425,7 @@ F.run(function()
   end
   if atBattle("Sidney", function() trainerBattle(trainer.sidney) end) then
     verifyBoss("Elite Four", 1, "262,275,332,342,229,359")
-    verifyTraining("Elite Four", 1, 31, 31, 76)
+    verifyTraining("Elite Four", 1, 31, 31, 59)
   end
   if atBattle("Wallace", function() trainerBattle(trainer.wallace) end) then
     verifyBoss("Champion", 1, nil)

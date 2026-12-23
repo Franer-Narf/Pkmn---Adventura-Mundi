@@ -1,3 +1,7 @@
+## Entrenadores, líderes y Alto Mando algo más suaves
+
+Los Pokémon de los entrenadores y de los líderes de gimnasio tienen menos IV y EV que en la v1.3, y los del Alto Mando, menos EV. Los Campeones no cambian. [Informe](DIFICULTAD.md#iv-y-ev)
+
 ## Colores de los montañeros
 
 Los montañeros de Hoenn y Johto llevan en el mapa sombrero pardo, camisa verde y pantalón marrón, como en su imagen de combate. Antes salían con sombrero rosa y camisa celeste. [Informe](MONTANEROS.md)
