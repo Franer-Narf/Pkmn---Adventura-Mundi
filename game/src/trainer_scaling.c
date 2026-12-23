@@ -365,15 +365,15 @@ struct TrainerTraining GetTrainerClassTraining(enum TrainerClassID trainerClass,
     case TRAINER_CLASS_ELITE_FOUR:
     case TRAINER_CLASS_ELITE_FOUR_FRLG:
     case TRAINER_CLASS_ELITE_FOUR_JOHTO:
-        return (struct TrainerTraining){IV_SHARE(100), IV_SHARE(100), EV_SHARE(90)};
+        return (struct TrainerTraining){IV_SHARE(100), IV_SHARE(100), EV_SHARE(70)};
     case TRAINER_CLASS_LEADER:
     case TRAINER_CLASS_LEADER_FRLG:
     case TRAINER_CLASS_LEADER_JOHTO:
     {
         u32 level = min(LAST_GYM_ACE_LEVEL, max(FIRST_GYM_ACE_LEVEL, aceLevel));
-        u32 iv = IV_SHARE(80) + (IV_SHARE(100) - IV_SHARE(80)) * (level - FIRST_GYM_ACE_LEVEL) / (LAST_GYM_ACE_LEVEL - FIRST_GYM_ACE_LEVEL);
+        u32 iv = IV_SHARE(70) + (IV_SHARE(90) - IV_SHARE(70)) * (level - FIRST_GYM_ACE_LEVEL) / (LAST_GYM_ACE_LEVEL - FIRST_GYM_ACE_LEVEL);
 
-        return (struct TrainerTraining){iv, iv, EV_SHARE(80)};
+        return (struct TrainerTraining){iv, iv, EV_SHARE(60)};
     }
     // The villains neglect their Pokémon.
     case TRAINER_CLASS_TEAM_AQUA:
@@ -387,7 +387,7 @@ struct TrainerTraining GetTrainerClassTraining(enum TrainerClassID trainerClass,
     case TRAINER_CLASS_BOSS_FRLG:
         return (struct TrainerTraining){0, 0, 0};
     default:
-        return (struct TrainerTraining){IV_SHARE(40), IV_SHARE(80), EV_SHARE(60)};
+        return (struct TrainerTraining){IV_SHARE(30), IV_SHARE(70), EV_SHARE(40)};
     }
 }
 
