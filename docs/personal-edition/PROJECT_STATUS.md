@@ -1,3 +1,7 @@
+## Boda de «censurado» y «censurada»
+
+Hecha en las dos ROM, y aprobada por Franer el 24 de diciembre de 2026 después de jugar la ROM de prueba. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)
+
 ## Menú del banco más cómodo
 
 Pedido por Franer el 24 de diciembre de 2026 y presente en las dos ROM. Falta que Franer lo pruebe. [Informe](BANCO.md#menú-del-pc)

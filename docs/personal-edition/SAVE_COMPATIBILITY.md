@@ -1,3 +1,7 @@
+## Boda de «censurado» y «censurada»
+
+El guardado v16/AMND no cambia de tamaño ni de posiciones. Dos bits libres de `0x409D` guardan que la petición está lista y que están casados. En una partida anterior valen cero. La iglesia es el último mapa de su grupo y nunca se guarda la partida dentro. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)
+
 ## Pagar con efectivo y banco
 
 El guardado v16/AMND no cambia. Se conservan el efectivo y el saldo. [Informe](BANCO.md)

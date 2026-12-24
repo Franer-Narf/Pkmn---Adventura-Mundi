@@ -10,7 +10,8 @@ from PIL import Image
 from RenderPrivateIsland import tiles
 from ValidateBorderTerrain import World, behaviour_values
 from VerifyPrivateIsland import (
-    FLOORS, GARDEN, GARDEN_LAYOUT, GARDEN_MAP, HOUSE, LAYOUT, PHASE6, ROOT, neighbors, reachable, snapshot,
+    FLOORS, GARDEN, GARDEN_LAYOUT, GARDEN_MAP, HOUSE, LAYOUT, PHASE6, ROOT, before_headbutt, neighbors, reachable,
+    snapshot,
 )
 
 
@@ -154,7 +155,7 @@ def check_graphics(world):
     behaviour = behaviour_values(str(ROOT))
     struct.pack_into("<H", corrected_attrs, (FRONT_DOOR - 512) * 2, behaviour["MB_ANIMATED_DOOR"])
     assert defs.startswith(corrected) and first < end <= 1024
-    assert attrs.startswith(corrected_attrs) and len(defs) == 8 * len(attrs)
+    assert before_headbutt(attrs).startswith(corrected_attrs) and len(defs) == 8 * len(attrs)
     before = io.BytesIO(previous("tiles.png"))
     after = path / "tiles.png"
     assert Image.open(before).getpalette() == Image.open(after).getpalette()

@@ -13650,6 +13650,19 @@
       "border_filepath": "data/layouts/PrivateIsland_Caverns/border.bin",
       "blockdata_filepath": "data/layouts/PrivateIsland_Caverns/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_WEDDING",
+      "name": "PrivateIsland_Wedding_Layout",
+      "width": 15,
+      "height": 31,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_WeddingChurch",
+      "secondary_tileset": "gTileset_WeddingChurchSecondary",
+      "border_filepath": "data/layouts/PrivateIsland_Wedding/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Wedding/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

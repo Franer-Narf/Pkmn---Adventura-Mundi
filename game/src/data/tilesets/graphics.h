@@ -4402,3 +4402,45 @@ const u16 gTilesetPalettes_PrivateChalet[][16] =
 };
 
 const u32 gTilesetTiles_PrivateGarden[] = INCGFX_U32("data/tilesets/secondary/private_garden/tiles.png", ".4bpp.fastSmol");
+
+const u32 gTilesetTiles_WeddingChurch[] = INCGFX_U32("data/tilesets/primary/wedding_church/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_WeddingChurch[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wedding_church/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WeddingChurchSecondary[] = INCGFX_U32("data/tilesets/secondary/wedding_church/tiles.png", ".4bpp.fastSmol");
+const u16 gTilesetPalettes_WeddingChurchSecondary[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wedding_church/palettes/15.pal", ".gbapal"),
+};

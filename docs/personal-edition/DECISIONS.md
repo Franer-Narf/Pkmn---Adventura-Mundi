@@ -1,3 +1,7 @@
+## Boda de «censurado» y «censurada»
+
+El 24 de diciembre de 2026 Franer pide que, solo cuando se juega como «censurada» o como «censurado», se casen: «censurado» pide matrimonio siempre, en la cima de la isla, cuando se acaban los diálogos de pareja. Si la respuesta es sí, hay una escena en una iglesia que recorre la nave de arriba abajo, se guarda la partida y se vuelve a la casa de la isla. Después pide un sacerdote, una vidriera con la Virgen María y una cruz gloriosa detrás, ningún Pokémon en la iglesia y un «censurado» mejor dibujado. Decisiones técnicas: hace falta tener la casa comprada, porque la escena termina en ella; un no se puede pensar mejor sin límite. Después de jugar la ROM de prueba pide que se describa cómo «censurado» se arrodilla, y más frases de casados en casa y en los encuentros mientras se explora. También que, una vez casados, la pareja esté siempre en la casa, en la isla o en el patio cuando el jugador visite la isla, sin quitar los encuentros mientras explora, y que todos los encuentros lleguen cada 2 a 4 días en lugar de 2 a 7. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)
+
 ## Menú del banco más cómodo
 
 El 24 de diciembre de 2026 Franer pide «mejorar el menú de ingreso de dinero (las acciones)», sin decir qué falla. Claude interpreta que elegir la cantidad era incómodo. Se quita la confirmación porque ingresar y retirar no cuesta nada y se puede deshacer. [Informe](BANCO.md#menú-del-pc)

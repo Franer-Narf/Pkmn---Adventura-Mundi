@@ -596,3 +596,9 @@ const u16 gMetatileAttributes_PrivateChalet[] = INCBIN_U16("data/tilesets/second
 
 const u16 gMetatiles_PrivateGarden[] = INCBIN_U16("data/tilesets/secondary/private_garden/metatiles.bin");
 const u16 gMetatileAttributes_PrivateGarden[] = INCBIN_U16("data/tilesets/secondary/private_garden/metatile_attributes.bin");
+
+const u16 gMetatiles_WeddingChurch[] = INCBIN_U16("data/tilesets/primary/wedding_church/metatiles.bin");
+const u16 gMetatileAttributes_WeddingChurch[] = INCBIN_U16("data/tilesets/primary/wedding_church/metatile_attributes.bin");
+
+const u16 gMetatiles_WeddingChurchSecondary[] = INCBIN_U16("data/tilesets/secondary/wedding_church/metatiles.bin");
+const u16 gMetatileAttributes_WeddingChurchSecondary[] = INCBIN_U16("data/tilesets/secondary/wedding_church/metatile_attributes.bin");

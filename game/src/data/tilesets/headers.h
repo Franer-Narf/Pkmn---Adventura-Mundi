@@ -2172,3 +2172,23 @@ const struct Tileset gTileset_PrivateGarden =
     TILESET_METATILES(gMetatiles_PrivateGarden, gMetatileAttributes_PrivateGarden),
     .callback = NULL,
 };
+
+const struct Tileset gTileset_WeddingChurch =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WeddingChurch,
+    .palettes = gTilesetPalettes_WeddingChurch,
+    TILESET_METATILES(gMetatiles_WeddingChurch, gMetatileAttributes_WeddingChurch),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WeddingChurchSecondary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WeddingChurchSecondary,
+    .palettes = gTilesetPalettes_WeddingChurchSecondary,
+    TILESET_METATILES(gMetatiles_WeddingChurchSecondary, gMetatileAttributes_WeddingChurchSecondary),
+    .callback = NULL,
+};

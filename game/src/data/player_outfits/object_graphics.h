@@ -72,3 +72,6 @@ const u32 gObjectEventPic_AriCoatUnderwater[] = INCGFX_U32("graphics/player_outf
 const u32 gObjectEventPic_AriCoatDecorating[] = INCGFX_U32("graphics/player_outfits/ari_coat/decorating.png", ".4bpp");
 const u32 gObjectEventPic_Wardrobe[] = INCGFX_U32("graphics/player_outfits/wardrobe.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Wardrobe[] = INCGFX_U16("graphics/player_outfits/wardrobe.pal", ".gbapal");
+const u32 gObjectEventPic_WeddingAri[] = INCGFX_U32("graphics/wedding/ari.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_WeddingFraner[] = INCGFX_U32("graphics/wedding/franer.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_WeddingPriest[] = INCGFX_U32("graphics/wedding/priest.png", ".4bpp", "-mwidth 2 -mheight 4");

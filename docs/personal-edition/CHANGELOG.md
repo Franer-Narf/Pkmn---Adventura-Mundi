@@ -1,3 +1,7 @@
+## Boda de «censurado» y «censurada»
+
+Quien juega como «censurada» o como «censurado» puede casarse. Cuando se acaban los diálogos de pareja, la pareja espera en la cima de la Isla Privada y «censurado» pide matrimonio. Un sí lleva a la boda en la iglesia, guarda la partida y vuelve a la casa, con diálogos nuevos de casados. Los encuentros con los ayudantes llegan ahora cada 2 a 4 días del juego. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)
+
 ## Menú del banco más cómodo
 
 Al ingresar o retirar se elige «Todo», «La mitad» u «Otra cantidad», y cada opción enseña su importe. Ya no hay que confirmar. En «Otra cantidad» el cursor empieza en la cifra más alta. [Informe](BANCO.md#menú-del-pc)

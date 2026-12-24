@@ -1,6 +1,18 @@
 PrivateIsland_Chalet1F_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, PrivateIsland_Chalet1F_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, PrivateIsland_Chalet1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PrivateIsland_Chalet1F_OnFrame
 	.byte 0
+
+@ Only right after the wedding.
+PrivateIsland_Chalet1F_OnTransition:
+	callnative Companion_ScrTryArriveMarried
+	copyvar VAR_TEMP_1, VAR_RESULT
+	end
+
+PrivateIsland_Chalet1F_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, Companion_EventScript_ArriveMarried
+	.2byte 0
 
 PrivateIsland_Chalet1F_OnLoad:
 	callnative PrivateIsland_ScrHasChalet

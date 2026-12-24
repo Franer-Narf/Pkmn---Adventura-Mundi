@@ -474,3 +474,31 @@ static const struct SpriteFrameImage sPicTable_AriCoatDecorating[] = {
     obj_frame_tiles(gObjectEventPic_AriCoatDecorating),
 };
 static const struct SpriteFrameImage sPicTable_Wardrobe[] = { overworld_ascending_frames(gObjectEventPic_Wardrobe, 2, 4) };
+// Front, back and side. The wedding needs no steps.
+static const struct SpriteFrameImage sPicTable_WeddingAri[] = {
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingAri, 4, 4, 2),
+};
+// Front, back and side. The wedding needs no steps.
+static const struct SpriteFrameImage sPicTable_WeddingFraner[] = {
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 2),
+};
+// He only faces the pews.
+static const struct SpriteFrameImage sPicTable_WeddingPriest[] = {
+    overworld_frame(gObjectEventPic_WeddingPriest, 2, 4, 0),
+};

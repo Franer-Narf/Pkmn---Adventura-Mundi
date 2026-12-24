@@ -1265,6 +1265,7 @@ gStdScripts_End::
 	.include "data/maps/PrivateIsland_Garden/scripts.inc"
 	.include "data/maps/PrivateIsland_Underwater/scripts.inc"
 	.include "data/maps/PrivateIsland_Caverns/scripts.inc"
+	.include "data/maps/PrivateIsland_Wedding/scripts.inc"
 	.include "data/maps/RegionHub_2F/scripts.inc"
 
 	.include "data/scripts/trainer_tower.inc"
@@ -2132,6 +2133,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/companions.inc"
 	.include "data/text/companions.inc"
 	.include "data/text/rival_variant.inc"
+	.include "data/text/wedding.inc"
 	.include "data/scripts/cable_club.inc"
 	.include "data/text/cable_club.inc"
 	.include "data/scripts/contest_hall.inc"

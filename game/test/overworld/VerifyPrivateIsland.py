@@ -27,6 +27,7 @@ REDESIGN = "33c4d6da44e2e9e607a8abd592520cc61dfbbc7a"
 NORTH_STRIP = "fd61689bf317c40f33aa626563320c2208a570d8"
 HOUSE = "afbe05bacdd8482f19a11b0d1dd33af8033bb768"  # The island before the route and the new mountain edges.
 UNDERWATER, CAVERNS = "PrivateIsland_Underwater", "PrivateIsland_Caverns"
+WEDDING, WEDDING_LAYOUT = "PrivateIsland_Wedding", "LAYOUT_PRIVATE_ISLAND_WEDDING"
 ROUTE_MAPS = ("MAP_PRIVATE_ISLAND_UNDERWATER", "MAP_PRIVATE_ISLAND_CAVERNS")
 ROUTE_LAYOUTS = ("LAYOUT_PRIVATE_ISLAND_UNDERWATER", "LAYOUT_PRIVATE_ISLAND_CAVERNS")
 DECORATIVE_CAVE = 0x383
@@ -77,6 +78,12 @@ def snapshot(revision, file):
 
 def registries(file):
     return json.loads(snapshot(BASE, file)), json.loads((ROOT / file).read_bytes())
+
+
+def before_headbutt(attrs):
+    """Attributes as they were before Headbutt marked the trees, which had no behaviour."""
+    tree = behaviour_values(str(ROOT))["MB_HEADBUTT_TREE"]
+    return b"".join(struct.pack("<H", a & ~0xFF if a & 0xFF == tree else a) for a, in struct.iter_unpack("<H", attrs))
 
 
 def neighbors(cell):
@@ -142,13 +149,15 @@ def check_transitions(world, layout, blocks):
     before = struct.unpack(f"<{len(blocks)}H", prev)
     dark = set(definitions[0x171][:4])
     light = set(definitions[0x170][:4])
+    normal, tree = (behaviour_values(str(ROOT))[name] for name in ("MB_NORMAL", "MB_HEADBUTT_TREE"))
     ocean = set()
     trees = 0
     for i, (a, b) in enumerate(zip(before, blocks)):
         cell = i % layout["width"], i // layout["width"]
         assert (a ^ b) & 0xFC00 == 0, cell
         if not b & 0xC00:
-            assert world.behaviour(layout, a) == world.behaviour(layout, b), cell
+            behaviours = {world.behaviour(layout, a), world.behaviour(layout, b)}
+            assert len(behaviours - {tree} | ({normal} if tree in behaviours else set())) == 1, cell
         tile = b & 0x3FF
         # Only one corner of a boundary cell can switch water tones. The pier
         # can use the same graphic as deep water, but has a different behavior.
@@ -368,7 +377,7 @@ def check_route(world, layout, previous, blocks, clearings):
     first, end = 512 + len(old) // 16, 512 + len(new) // 16
     assert new.startswith(old) and end <= 1024
     attrs = snapshot(HOUSE, path.relative_to(ROOT) / "metatile_attributes.bin")
-    assert (path / "metatile_attributes.bin").read_bytes().startswith(attrs)
+    assert before_headbutt((path / "metatile_attributes.bin").read_bytes()).startswith(attrs)
     added = {ref & 0x3FF for ref, in struct.iter_unpack("<H", new[len(old):])}
     before = list(tiles(io.BytesIO(snapshot(HOUSE, path.relative_to(ROOT) / "tiles.png"))))
     changed = {512 + i for i, (a, b) in enumerate(zip(before, tiles(path / "tiles.png"))) if a.tobytes() != b.tobytes()}
@@ -543,13 +552,14 @@ def main():
     assert new["group_order"] == old["group_order"] + ["gMapGroup_PrivateIsland"]
     for group in old["group_order"]:
         assert old[group] == new[group], group
-    assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS, GARDEN, UNDERWATER, CAVERNS]
+    assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS, GARDEN, UNDERWATER, CAVERNS, WEDDING]
     names = [name for group in new["group_order"] for name in new[group]]
     assert len(set(names)) == len(names)
     old, new = registries("data/layouts/layouts.json")
-    assert new["layouts"][:-6] == old["layouts"]
-    assert [row["id"] for row in new["layouts"][-6:]] == [
-        LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F", GARDEN_LAYOUT, *ROUTE_LAYOUTS]
+    assert new["layouts"][:-7] == old["layouts"]
+    assert [row["id"] for row in new["layouts"][-7:]] == [
+        LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F", GARDEN_LAYOUT, *ROUTE_LAYOUTS,
+        WEDDING_LAYOUT]
     ids = [row["id"] for row in new["layouts"] if row]
     assert len(set(ids)) == len(ids)
     old, new = registries("src/data/region_map/region_map_sections.json")
