@@ -4,7 +4,7 @@ Hecha en las dos ROM, y aprobada por Franer el 24 de diciembre de 2026 después 
 
 ## Menú del banco más cómodo
 
-Pedido por Franer el 24 de diciembre de 2026 y presente en las dos ROM. Falta que Franer lo pruebe. [Informe](BANCO.md#menú-del-pc)
+Pedido por Franer el 24 de diciembre de 2026 y presente en las dos ROM. Franer da por bueno el menú; falta que pruebe el acceso desde la primera lista del PC. [Informe](BANCO.md#menú-del-pc)
 
 ## Pagar con efectivo y banco
 

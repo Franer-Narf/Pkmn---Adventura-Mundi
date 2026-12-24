@@ -68,11 +68,11 @@ F.run(function()
   if mode == "services" then
     local maxCursor = S.sMenu + S.Menu.maxCursorPos
     F.face("Up")
-    F.check("pre-League PC keeps the three original main rows", B.await(B.main, "A") and F.r8(maxCursor) == 2)
+    F.check("pre-League PC lists the bank with the three original main rows", B.await(B.main, "A") and F.r8(maxCursor) == 3)
     F.check("main PC row 0 still starts Pokémon Storage", B.choose(0)
       and B.await(function() return F.taskLive(S.Task_PCMainMenu) end, "A"))
     F.check("Pokémon Storage returns to main PC", B.await(B.main, "B"))
-    F.check("personal row 0 still starts Item Storage", B.choose(1) and B.await(B.personal, "A")
+    F.check("personal row 0 still starts Item Storage", B.choose(1) and B.await(B.personal, "A") and F.r8(maxCursor) == 2
       and B.choose(0) and B.await(function() return F.taskLive(S.ItemStorageMenuProcessInput) end))
     F.check("Item Storage returns to personal PC", B.await(B.personal, "B"))
     if F.check("personal row 1 still starts Mailbox", B.choose(1)
@@ -80,17 +80,23 @@ F.run(function()
       -- Mailbox is empty in this fixture; the original message waits for acknowledgement.
       F.check("Mailbox returns to personal PC", B.await(B.personal, "B"))
     end
-    F.check("PC shuts down and releases field controls", B.leaveBank(false))
+    F.check("back from personal into the main PC", B.await(B.main, "B") and F.r8(maxCursor) == 3)
+    F.check("main row 2 opens the bank with nothing in between", B.choose(2) and B.await(B.bank, nil, 60))
+    B.tap("B")
+    F.check("back from the bank into the main PC", B.await(B.main) and F.r8(maxCursor) == 3)
+    F.check("the last main row logs off", B.choose(3) and B.await(B.unlocked))
     local id = 0x94C
     local flag = F.sb1() + S.SaveBlock1.flags + id // 8
     F.w8(flag, F.r8(flag) | (1 << (id % 8)))
     F.face("Up")
-    F.check("post-League PC retains Hall of Fame and the four main rows", B.await(B.main, "A") and F.r8(maxCursor) == 3)
-    F.check("post-League row 1 still reaches the bank", B.choose(1) and B.await(B.personal, "A")
-      and B.choose(2) and B.await(B.bank))
+    F.check("post-League PC adds the Hall of Fame", B.await(B.main, "A") and F.r8(maxCursor) == 4)
+    F.idle(8); F.shot("pc_main_champion")
+    F.check("post-League row 2 opens the bank", B.choose(2) and B.await(B.bank, nil, 60))
     B.tap("B")
-    F.check("back from personal into the four-row PC", B.await(B.personal) and B.await(B.main, "B") and F.r8(maxCursor) == 3)
-    F.check("post-League row 2 still calls the Hall of Fame viewer", B.choose(2)
+    F.check("back from the bank into the five-row PC", B.await(B.main) and F.r8(maxCursor) == 4)
+    F.check("the last post-League row logs off", B.choose(4) and B.await(B.unlocked))
+    F.face("Up")
+    F.check("post-League row 3 calls the Hall of Fame viewer", B.await(B.main, "A") and B.choose(3)
       and B.await(function() return F.cb2() == (S.CB2_DoHallOfFamePC & ~1) end))
     F.finish(); return
   end
@@ -207,7 +213,7 @@ F.run(function()
     and B.amounts(after, 0), string.format("bank=%d cash=%d", after, F.money()))
   B.put(99, 0)
   F.check("current resources return to bank baseline", sample("after transfers and cancellations") == steady)
-  F.check("Back, personal PC and main PC return control", B.choose(2) and B.leaveBank(false))
+  F.check("Back and the main PC return control", B.choose(2) and B.leaveBank(false))
   local baseline = sample("field after bank")
 
   for _ = 1, 3 do
@@ -216,7 +222,7 @@ F.run(function()
   end
   F.check("repeated bank visits release the same windows and heap", sample("after repeated visits") == baseline)
   F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0xFFFFFFFF)
-  F.check("invalid account reports failure and returns to the PC", B.openBank(false) and B.await(B.personal)
+  F.check("invalid account reports failure and returns to the PC", B.openBank(false) and B.await(B.main)
     and B.word() == 0xFFFFFFFF and F.money() == 99 and B.leaveBank(false))
   F.finish()
 end)

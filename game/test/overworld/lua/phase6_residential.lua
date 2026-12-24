@@ -137,7 +137,7 @@ return function(F, S, B, map, restore)
       and B.await(B.main,"B") and F.r8(S.gPartiesCount)==5 and intact()) then return end
   F.shot("domestic-storage")
   if not F.check("withdraw one unit in the domestic PC from the account used for the purchases",
-      B.choose(1) and B.await(B.personal,"A") and B.choose(F.r8(S.sMenu+S.Menu.maxCursorPos)-1)
+      B.choose(2)
       and B.await(B.bank) and B.amounts(5000,799999999) and transfer(1)
       and B.amounts(5001,799999998) and B.leaveBank(false) and intact()) then return end
 

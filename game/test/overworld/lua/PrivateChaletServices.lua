@@ -197,7 +197,7 @@ local function pc()
       return F.taskLive(S.Task_ContinueTaskAfterMessagePrints) or F.taskLive(S.Mailbox_ProcessInput)
     end) and B.await(B.personal,"B"))
   if not F.check("bank opens with the same global balance and wallet",
-      B.choose(F.r8(S.sMenu+S.Menu.maxCursorPos)-1) and B.await(B.bank) and B.amounts(5000,899999999)) then return end
+      B.await(B.main,"B") and B.choose(2) and B.await(B.bank) and B.amounts(5000,899999999)) then return end
   F.shot("bank-balance")
   follower.resources("chalet bank menu")
   F.check("canceling the amount leaves both balances alone",B.openUnits(0)
@@ -211,7 +211,7 @@ local function pc()
   F.check("deposit one unit into the global account",transfer(0) and B.amounts(4999,900000000))
   F.check("withdraw one unit back into the wallet",transfer(1) and B.amounts(5000,899999999))
   F.check("a final withdrawal distinguishes the saved generation",transfer(1) and B.amounts(5001,899999998))
-  F.check("bank returns to both PC menus and the monitor turns off",B.leaveBank(false)
+  F.check("bank returns to the PC menu and the monitor turns off",B.leaveBank(false)
     and pcTile()==off and scene(1,PC[1],PC[2]))
   F.check("a follower walks out again after the storage visit",
     F.leg(5,9) and F.leg(PC[1],PC[2]) and follower.visibleCount()==1)
@@ -223,7 +223,7 @@ local function pc()
   F.w8(address,F.r8(address) | 1<<(clearFlag%8))
   F.face("Up")
   F.check("Hall of Fame is available from the chalet under the existing game-clear flag",
-    B.await(B.main,"A") and F.r8(S.sMenu+S.Menu.maxCursorPos)==3 and B.choose(2)
+    B.await(B.main,"A") and F.r8(S.sMenu+S.Menu.maxCursorPos)==4 and B.choose(3)
     and B.await(function()return F.cb2() == (S.CB2_DoHallOfFamePC & ~1) end))
 end
 

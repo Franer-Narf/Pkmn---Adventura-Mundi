@@ -56,7 +56,17 @@ Pedido por Franer el 24 de diciembre de 2026, después de probar la v1.7. Antes 
 - Al terminar, los saldos cambian a la vez que sale el mensaje con el importe, y el cursor se queda en la última acción.
 - Si el banco paga interés con el menú abierto, los importes se actualizan.
 
-`BankPC` pasa 38 de 38 en las dos ROM. También pasan otros 11 recorridos que usan el banco, tiendas o PC, en las dos. `validate-host.py` pasa 44 de 44, y `check.py` y `widths.py` pasan. `PrivateGarden`, `phase6_residential` y `BankInterest` se han adaptado al menú, pero no se han ejecutado, porque dependen de partidas que no están en el repositorio. No se ha repetido la lista completa.
+### Acceso
+
+> «Lo que era incómodo era el acceso y los movimientos dentro del menú»
+
+«Banco» está ahora en la primera lista del PC, debajo del PC del jugador, y se abre al pulsar A, sin mensajes en medio. Antes había que entrar en el PC del jugador, leer dos mensajes y buscarlo allí. Al salir del banco se vuelve a la primera lista. En los PC de dormitorio, que abren directamente la lista del jugador, el banco sigue en ella.
+
+La lista la dibuja `CreatePCMultichoice()`, en `src/script_menu.c`, y el guion `EventScript_AccessBank` llama a `BankPC()`, en `src/bank_menu.c`.
+
+### Comprobaciones
+
+Con el acceso nuevo, `BankPC` pasa 38 de 38 en las dos ROM, y su modo `services`, 18 de 18: orden de la lista antes y después de la Liga, almacenamiento, objetos, correo, banco, Hall de la Fama y apagado. Pasan otros 22 recorridos de PC, cajas, banco y textos en la inglesa y 23 en la española. `validate-host.py` pasa 44 de 44, y `check.py` y `widths.py` pasan. `PrivateGarden`, `phase6_residential` y `BankInterest` se han adaptado al menú, pero no se han ejecutado, porque dependen de partidas que no están en el repositorio. No se ha repetido la lista completa.
 
 ## Decisiones de Claude
 

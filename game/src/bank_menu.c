@@ -9,6 +9,7 @@
 #include "item_menu.h"
 #include "money.h"
 #include "player_pc.h"
+#include "script.h"
 #include "sound.h"
 #include "string_util.h"
 #include "task.h"
@@ -38,6 +39,7 @@ enum
 #define tWindow    data[6]
 #define tDirection data[7]
 #define tPlace     data[8]
+#define tFromScript data[9]
 #define AMOUNT_ARG 10
 #define LIMIT_ARG  12
 #define BALANCE_ARG 14
@@ -130,6 +132,20 @@ static bool32 BalanceChanged(u8 taskId)
         && balance != GetWordTaskArg(taskId, BALANCE_ARG);
 }
 
+// A bedroom PC opens the bank from its own menu. Every other PC opens it from the first menu, which is a script.
+static void BankMenu_Leave(u8 taskId)
+{
+    if (gTasks[taskId].tFromScript)
+    {
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+    }
+    else
+    {
+        ReshowPlayerPC(taskId);
+    }
+}
+
 static void BankMenu_Exit(u8 taskId)
 {
     u8 window = gTasks[taskId].tWindow;
@@ -141,7 +157,7 @@ static void BankMenu_Exit(u8 taskId)
         RemoveWindow(window);
         ScheduleBgCopyTilemapToVram(0);
     }
-    ReshowPlayerPC(taskId);
+    BankMenu_Leave(taskId);
 }
 
 static void BankMenu_Show(u8 taskId)
@@ -153,7 +169,7 @@ static void BankMenu_Show(u8 taskId)
         window = AddWindow(&sBankWindow);
         if (window == WINDOW_NONE)
         {
-            ReshowPlayerPC(taskId);
+            BankMenu_Leave(taskId);
             return;
         }
         gTasks[taskId].tWindow = window;
@@ -172,7 +188,7 @@ static void BankMenu_Show(u8 taskId)
     gTasks[taskId].func = BankMenu_ProcessInput;
 }
 
-void PlayerPC_Bank(u8 taskId)
+static void OpenBankMenu(u8 taskId)
 {
     gTasks[taskId].tWindow = WINDOW_NONE;
     gTasks[taskId].tDirection = BANK_DEPOSIT;
@@ -185,6 +201,20 @@ void PlayerPC_Bank(u8 taskId)
     {
         DisplayItemMessageOnField(taskId, sText_Unavailable, BankMenu_Exit);
     }
+}
+
+void PlayerPC_Bank(u8 taskId)
+{
+    gTasks[taskId].tFromScript = FALSE;
+    OpenBankMenu(taskId);
+}
+
+void BankPC(void)
+{
+    u8 taskId = CreateTask(TaskDummy, 0);
+
+    gTasks[taskId].tFromScript = TRUE;
+    OpenBankMenu(taskId);
 }
 
 static const u8 *BankMenu_Error(enum BankTransferResult result, enum BankTransfer direction)
