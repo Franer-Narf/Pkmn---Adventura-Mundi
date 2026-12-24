@@ -38,7 +38,7 @@ En la ROM española, con el emulador:
 | `Companions`, pulsera, como Franer y como Ari | 108 de 108 cada una |
 | `Companions`, huevo, chico y chica | 14 de 14 cada una |
 | `Companions`, lugares, como Ari | 108 de 108 |
-| `FishingAcrossRegions` | 164 de 164 |
+| `FishingAcrossRegions`, con el chaleco definitivo | 164 de 164 |
 | `test/validate-host.py` | 44 de 44 |
 | `tools/localization/check.py` | Sin errores |
 
