@@ -116,7 +116,7 @@ local function seq(a, b)
   return table.concat(t, ",")
 end
 
--- Walk-free PC use: stand below the PC, face it, boot it, pick HALL OF FAME (row 2) by reading
+-- Walk-free PC use: stand below the PC, face it, boot it, pick HALL OF FAME (row 3) by reading
 -- the cursor, then read the records the viewer loaded and the team it opened on.
 local function viewHallOfFame(pc, total, tag)
   if not warpScript(pc[1], pc[2], pc[3], pc[4]) then F.check(tag .. ": reached the PC", false); return end
@@ -127,7 +127,7 @@ local function viewHallOfFame(pc, total, tag)
   local live = false
   for _ = 1, 120 do
     F.idle(10)
-    if F.r8(S.sMenu + S.Menu.maxCursorPos) == 3 then live = true; break end
+    if F.r8(S.sMenu + S.Menu.maxCursorPos) == 4 then live = true; break end
     F.press("A", 2)
   end
   if not F.check(tag .. ": PC menu with HALL OF FAME opened", live,
@@ -136,10 +136,10 @@ local function viewHallOfFame(pc, total, tag)
   end
   F.idle(20)
   for _ = 1, 8 do
-    if F.mcur() == 2 then break end
+    if F.mcur() == 3 then break end
     F.press("Down", 2); F.idle(12)
   end
-  F.check(tag .. ": cursor on HALL OF FAME", F.mcur() == 2, "cursor=" .. F.mcur())
+  F.check(tag .. ": cursor on HALL OF FAME", F.mcur() == 3, "cursor=" .. F.mcur())
   F.press("A", 2)
   local team
   for _ = 1, 600 do

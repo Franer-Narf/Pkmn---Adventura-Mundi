@@ -29,7 +29,6 @@ local SPECIES_CATERPIE, SPECIES_METAPOD, SPECIES_SPEAROW, SPECIES_PIDGEY = 10, 1
 local SPECIES_ABRA, SPECIES_MR_MIME, SPECIES_TOGEPI, SPECIES_SQUIRTLE_SQUAD = 63, 122, 175, 1576
 local ITEM_RARE_CANDY, ITEM_HUB_PASS = 102, 893
 local SPECIAL_POKEMON_SQUAD = 3
-local SPECIAL_SPECIAL_POKEMON_GIVE = 667
 local FLAG_SPECIAL_COLLECTED_SQUAD, FLAG_SPECIAL_UNLOCKED_SQUAD = 0xDD3, 0xDDD
 
 local gates = {
@@ -155,7 +154,7 @@ end
 -- The gift path the special Pokemon NPCs use: setvar VAR_0x8004, id; special SpecialPokemon_Give.
 local function giveSpecial(id)
   local b = { 0x16 }; le16(b, 0x8004); le16(b, id)
-  b[#b + 1] = 0x25; le16(b, SPECIAL_SPECIAL_POKEMON_GIVE)
+  b[#b + 1] = 0x25; le16(b, S.SPECIAL_SpecialPokemon_Give)
   b[#b + 1] = 0x02
   runScript(b); F.idle(30)
   return count()

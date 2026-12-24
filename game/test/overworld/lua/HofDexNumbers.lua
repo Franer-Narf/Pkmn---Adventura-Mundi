@@ -23,7 +23,6 @@ local F = require("lib").new(S, "HofDexNumbers")
 local PARTY_SIZE, MON = 6, S.Pokemon.size
 local SPECIES_NIDOQUEEN, SPECIES_WOBBUFFET = 31, 202
 local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
-local SPECIAL_ENABLE_NATIONAL_POKEDEX = 503
 local VAR_NATIONAL_DEX = 0x4046
 local HOF_TEAM_SIZE = 24 * 6
 local TASK_SIZE, TASK_ACTIVE, TASK_DATA = 40, 4, 8
@@ -142,13 +141,13 @@ local function viewDexLine(pc, pageNo, tag)
   local live = false
   for _ = 1, 120 do
     F.idle(10)
-    if F.r8(S.sMenu + S.Menu.maxCursorPos) == 3 then live = true; break end
+    if F.r8(S.sMenu + S.Menu.maxCursorPos) == 4 then live = true; break end
     F.press("A", 2)
   end
   if not F.check(tag .. ": PC menu with HALL OF FAME opened", live) then F.shot(tag .. "_no_pc_menu"); settle(); return nil end
   F.idle(20)
   for _ = 1, 8 do
-    if F.mcur() == 2 then break end
+    if F.mcur() == 3 then break end
     F.press("Down", 2); F.idle(12)
   end
   F.press("A", 2)
@@ -169,7 +168,7 @@ end
 F.run(function()
   if not F.boot(100) then F.finish(); return end
   instantText()
-  local b = { 0x25 }; le16(b, SPECIAL_ENABLE_NATIONAL_POKEDEX); b[#b + 1] = 0x02
+  local b = { 0x25 }; le16(b, S.SPECIAL_EnableNationalPokedex); b[#b + 1] = 0x02
   runScript(b); F.idle(30)
   F.check("setup: the National Pokedex is on", var(VAR_NATIONAL_DEX) == 0x302, string.format("var=%04X", var(VAR_NATIONAL_DEX)))
 
