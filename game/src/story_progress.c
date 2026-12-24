@@ -24,7 +24,7 @@
 
 STORY_OBJECTIVE(sKantoNotStarted, "kanto.not_started", STORY_PIN(LITTLEROOT_TOWN), "Not started",
     "Kanto comes after Hoenn.", "Win the Hoenn League.",
-    "Then see Prof. Birch with\n107 Hoenn Pokemon caught.", "He clears your trip to Kanto.");
+    "Then see Prof. Birch with\n106 Hoenn Pokemon caught.", "He clears your trip to Kanto.");
 STORY_OBJECTIVE(sKantoReady, "kanto.ready", STORY_NO_PIN(HUB), "Not started",
     "Your Kanto journey awaits.", "Visit the Kanto gate.",
     "World Transit: Kanto attendant", "The gate takes you to Pallet.");

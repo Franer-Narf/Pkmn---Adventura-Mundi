@@ -256,9 +256,9 @@ return function(F, N, C, log, B, ctx)
     return F.r8(P.gParties + C.B_TRAINER_OPPONENT_A * 6 * O.mon_size + O.mon_level)
   end
   local LEADERS = {
-    roxanne = { region = 'hoenn', map = 'RustboroCity_Gym', at = { 5, 2 }, shard = 'ITEM_GREEN_SHARD', stone = 'ITEM_AGGRONITE', stoneIdx = 0, beatenIdx = 0, shards = 1 },
-    brock = { region = 'kanto', map = 'PewterCity_Gym_Frlg', at = { 6, 5 }, shard = 'ITEM_GREEN_SHARD', stone = 'ITEM_AERODACTYLITE', stoneIdx = 22, beatenIdx = 26, shards = 1 },
-    falkner = { region = 'johto', map = 'VioletCity_Gym', at = { 9, 4 }, shard = 'ITEM_BLUE_SHARD', stone = 'ITEM_PIDGEOTITE', stoneIdx = 13, beatenIdx = 13, shards = 1 },
+    roxanne = { region = 'hoenn', map = 'RustboroCity_Gym', at = { 5, 2 }, shard = 'ITEM_GREEN_SHARD', stone = 'ITEM_STONE_PLATE', stoneIdx = 0, beatenIdx = 0, shards = 1 },
+    brock = { region = 'kanto', map = 'PewterCity_Gym_Frlg', at = { 6, 5 }, shard = 'ITEM_GREEN_SHARD', stone = 'ITEM_SMOOTH_ROCK', stoneIdx = 22, beatenIdx = 26, shards = 1 },
+    falkner = { region = 'johto', map = 'VioletCity_Gym', at = { 9, 4 }, shard = 'ITEM_BLUE_SHARD', stone = 'ITEM_GRIP_CLAW', stoneIdx = 13, beatenIdx = 13, shards = 1 },
   }
   local function rematch(who)
     local l = LEADERS[who]

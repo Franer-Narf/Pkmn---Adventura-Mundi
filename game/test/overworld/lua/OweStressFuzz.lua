@@ -19,6 +19,7 @@ local S = require("symbols")
 local F = require("lib").new(S, "OweStressFuzz")
 
 local CONTEXT_RUNNING = 0
+local MOVE_SURF = 57
 local SPECIES_MEWTWO = 150
 local ACTIONS = tonumber(os.getenv("PW_FUZZ_ACTIONS") or "300")
 local SETTLE_BUDGET = 3600
@@ -68,8 +69,9 @@ local function settle(tag)
     if not inBattle() and f > SETTLE_BUDGET and not battled then break end
     if inBattle() then
       battled = true
-      -- How a battle is won is not under test. A level 100 Mewtwo's first move is Mist, so aim at
-      -- the second, Psystrike, and keep its 10 PP from running out over a long fuzz.
+      -- How a battle is won is not under test. None of a level 100 Mewtwo's first moves is a
+      -- plain attack, so its second becomes Surf, with the 10 PP topped up over a long fuzz.
+      F.w16(S.gBattleMons + S.BattlePokemon.moves + 2, MOVE_SURF)
       F.w8(S.gMoveSelectionCursor, 1)
       F.w8(S.gBattleMons + S.BattlePokemon.pp + 1, 10)
       if f % 10 == 0 then F.press(f % 70 == 0 and "B" or "A", 2) else F.idle(1) end

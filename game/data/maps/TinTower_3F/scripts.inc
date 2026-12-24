@@ -43,5 +43,5 @@ TinTower_8F_EventScript_Item_MaxElixir::
     end
 
 TinTower_8F_EventScript_Item_BigNugget::
-    finditem ITEM_BIG_NUGGET
+    finditem ITEM_NUGGET
     end

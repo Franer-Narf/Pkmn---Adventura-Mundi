@@ -2,12 +2,12 @@
 @ calls this with VAR_0x8004 = the trainer id that was just defeated (set by each of the 41 call
 @ sites; do NOT rely on post-battle globals -- ResetTrainerOpponentIds() makes them unreliable).
 @
-@ Issue #5 (Battle Net + Mega Economy P1) attaches the rewards HERE, not at the 41 sites:
+@ Issue #5 (Battle Net rewards) attaches the rewards HERE, not at the 41 sites:
 @   - TryBattleNetRematchReward checks champion status in the active region (the 5 Hoenn league sites also fire
 @     on FIRST clears) and looks the trainer up in sBattleNetRewards (src/battle_net.c).
 @   - Shards pay out on every qualifying win: VAR_0x8006 = shard item, VAR_0x8007 = count.
-@   - A signature mega stone drops once per leader: VAR_0x8008 (and VAR_0x8009 for the Kanto
-@     champion trio's Mewtwonite X/Y). The guard flag is set via ClaimBattleNetStone only AFTER a
+@   - A signature item drops once per leader: VAR_0x8008 (and VAR_0x8009 for the Kanto
+@     champion trio's second item). The guard flag is set via ClaimBattleNetStone only AFTER a
 @     confirmed give, so a full bag leaves it reclaimable (the World Championship Cap idiom).
 @ Stays a call-safe subroutine ending in return; a no-op on the Hoenn first-clear paths.
 BattleNet_EventScript_OnLeaderRematchWin::
@@ -49,7 +49,7 @@ BattleNet_Text_ShardsForfeited:
 	.string "Make room before your next rematch.$"
 
 BattleNet_Text_StonePending:
-	.string "The Battle Net is holding a MEGA STONE\n"
+	.string "The Battle Net is holding an item\n"
 	.string "for you, but your BAG is full.\p"
 	.string "Make room and win here again to claim it.$"
 
@@ -90,9 +90,10 @@ BattleNet_EventScript_TerminalBye::
 	release
 	end
 
-@ Type picker subroutine: three 6-type pages in sBnetTypes order (src/battle_net.c).
-@ Out: VAR_RESULT = 1 and VAR_0x8005 = type ordinal 0..17, or VAR_RESULT = 0 (cancelled).
-@ In each page index 6 turns the page and anything higher (EXIT / B press) cancels.
+@ Type picker subroutine: pages of 6, 6 and 5 types in sBnetTypes order (src/battle_net.c).
+@ Out: VAR_RESULT = 1 and VAR_0x8005 = type ordinal 0..16, or VAR_RESULT = 0 (cancelled).
+@ The row after the types (6, or 5 on the last page) turns the page; anything higher
+@ (EXIT / B press) cancels.
 @ The eight-row pages reach tile row 17, over the message box, so close the message first.
 BattleNet_EventScript_PickType::
 	closemessage
@@ -112,8 +113,8 @@ BattleNet_EventScript_PickType2:
 	return
 BattleNet_EventScript_PickType3:
 	multichoice 0, 0, MULTI_BNET_TYPE_3, FALSE
-	goto_if_eq VAR_RESULT, 6, BattleNet_EventScript_PickType
-	goto_if_ge VAR_RESULT, 7, BattleNet_EventScript_PickTypeCancel
+	goto_if_eq VAR_RESULT, 5, BattleNet_EventScript_PickType
+	goto_if_ge VAR_RESULT, 6, BattleNet_EventScript_PickTypeCancel
 	copyvar VAR_0x8005, VAR_RESULT
 	addvar VAR_0x8005, 12
 	setvar VAR_RESULT, 1

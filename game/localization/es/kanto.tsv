@@ -4742,7 +4742,7 @@ src/data/trainers_frlg.party::TRAINER_ROCKET_JAMES_2	JAMES	JAMES
 src/story_progress.c::sKantoNotStarted.0	Not started	Sin empezar
 src/story_progress.c::sKantoNotStarted.1	Kanto comes after Hoenn.	Kanto viene después de Hoenn.
 src/story_progress.c::sKantoNotStarted.2	Win the Hoenn League.	Gana la Liga de Hoenn.
-src/story_progress.c::sKantoNotStarted.3	Then see Prof. Birch with\n107 Hoenn Pokemon caught.	Después, ve al Prof. Abedul con\n107 Pokémon de Hoenn atrapados.
+src/story_progress.c::sKantoNotStarted.3	Then see Prof. Birch with\n106 Hoenn Pokemon caught.	Después, ve al Prof. Abedul con\n106 Pokémon de Hoenn atrapados.
 src/story_progress.c::sKantoNotStarted.4	He clears your trip to Kanto.	Él autoriza tu viaje a Kanto.
 src/story_progress.c::sKantoReady.0	Not started	Sin empezar
 src/story_progress.c::sKantoReady.1	Your Kanto journey awaits.	Tu viaje por Kanto te espera.

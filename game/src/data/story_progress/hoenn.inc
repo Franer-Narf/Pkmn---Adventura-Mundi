@@ -338,13 +338,13 @@ STORY_OBJECTIVE(sHoennLeague, "hoenn.league", STORY_PIN(EVER_GRANDE_CITY),
 STORY_OBJECTIVE(sHoennResearch, "hoenn.research", STORY_PIN(LITTLEROOT_TOWN),
     "Birch's research",
     "You became Hoenn Champion.",
-    "Catch 107 Hoenn Pokemon.",
+    "Catch 106 Hoenn Pokemon.",
     "Anywhere in Hoenn. Prof. Birch\ntells you how many are left.",
     "He then clears your trip to\nKanto.");
 
 STORY_OBJECTIVE(sHoennReport, "hoenn.report", STORY_PIN(LITTLEROOT_TOWN),
     "Birch's research",
-    "You caught 107 Hoenn Pokemon.",
+    "You caught 106 Hoenn Pokemon.",
     "Talk to Prof. Birch.",
     "Littleroot Town\nProf. Birch's Lab",
     "He clears your trip to Kanto.");

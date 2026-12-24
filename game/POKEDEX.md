@@ -1,17 +1,19 @@
 # Pokédex and item guide
 
 This guide describes Pokémon and items using the linked game data, wild tables, map events and scripts.
-The [Adventura Mundi 9.2 report](docs/personal-edition/PHASE9_2.md) records the current roster and the additional acquisition routes. All 430 enabled national entries are obtainable in solo play, including the 426 required for completion. The individual listings below reflect the earlier guide snapshot.
+The game stops at Generation 4: 415 Pokédex entries, which are the 386 of Generations 1 to 3 and 29 Generation 4
+relatives of those lines. All of them are obtainable in solo play, including Mew, Celebi, Jirachi and Deoxys, which
+completion does not require. The [Generation 4 report](../docs/personal-edition/CUARTA_GENERACION.md) explains the cut.
 
-- At the time of this guide snapshot, **404 Pokémon** were obtainable: 383 of the 386 from Generations 1 to 3, plus 21 later-generation relatives of those lines.
-- **435 items** have at least one source.
+- The individual listings below come from an earlier guide snapshot. The later additions (Meditite, Jirachi and the
+  Generation 4 stone and item evolutions) are in the [9.2 report](docs/personal-edition/PHASE9_2.md).
+- **386 items** are listed with at least one source.
 
 ## Contents
 
 - [How to read this](#how-to-read-this)
 - [Pokémon](#pokémon)
 - [Costume Pokémon](#costume-pokémon)
-- [Mega Evolutions](#mega-evolutions)
 - [In the data but not obtainable](#in-the-data-but-not-obtainable)
 - [Items](#items)
 
@@ -289,7 +291,7 @@ Poison / Ground · 81 / 102 / 77 / 85 / 75 / 85 (505) · Poison Point or Rivalry
 
 ### #035 Clefairy
 
-Fairy · 70 / 45 / 48 / 60 / 65 / 35 (323) · Cute Charm or Magic Guard; hidden: Friend Guard
+Normal · 70 / 45 / 48 / 60 / 65 / 35 (323) · Cute Charm or Magic Guard; hidden: Friend Guard
 
 - **Evolves:** Clefable (use Moon Stone)
 - **Evolves from:** Cleffa
@@ -297,7 +299,7 @@ Fairy · 70 / 45 / 48 / 60 / 65 / 35 (323) · Cute Charm or Magic Guard; hidden:
 
 ### #036 Clefable
 
-Fairy · 95 / 70 / 73 / 95 / 90 / 60 (483) · Cute Charm or Magic Guard; hidden: Unaware
+Normal · 95 / 70 / 73 / 95 / 90 / 60 (483) · Cute Charm or Magic Guard; hidden: Unaware
 
 - **Evolves:** does not evolve.
 - **Evolves from:** Clefairy
@@ -320,7 +322,7 @@ Fire · 73 / 76 / 75 / 81 / 100 / 100 (505) · Flash Fire; hidden: Drought
 
 ### #039 Jigglypuff
 
-Normal / Fairy · 115 / 45 / 20 / 45 / 25 / 20 (270) · Cute Charm or Competitive; hidden: Friend Guard
+Normal · 115 / 45 / 20 / 45 / 25 / 20 (270) · Cute Charm or Competitive; hidden: Friend Guard
 
 - **Evolves:** Wigglytuff (use Moon Stone)
 - **Evolves from:** Igglybuff
@@ -328,7 +330,7 @@ Normal / Fairy · 115 / 45 / 20 / 45 / 25 / 20 (270) · Cute Charm or Competitiv
 
 ### #040 Wigglytuff
 
-Normal / Fairy · 140 / 70 / 45 / 85 / 50 / 45 (435) · Cute Charm or Competitive; hidden: Frisk
+Normal · 140 / 70 / 45 / 85 / 50 / 45 (435) · Cute Charm or Competitive; hidden: Frisk
 
 - **Evolves:** does not evolve.
 - **Evolves from:** Jigglypuff
@@ -458,7 +460,7 @@ Fighting · 40 / 80 / 35 / 35 / 45 / 70 (305) · Vital Spirit or Anger Point; hi
 
 Fighting · 65 / 105 / 60 / 60 / 70 / 95 (455) · Vital Spirit or Anger Point; hidden: Defiant
 
-- **Evolves:** Annihilape (level up (used move x times) or Lv. 35)
+- **Evolves:** does not evolve.
 - **Evolves from:** Mankey
 - **Found:** **Kanto:** Cerulean Cave (walk Lv. 52-61); Route 23 (walk Lv. 42); Victory Road (walk Lv. 42)
 
@@ -946,7 +948,7 @@ Water / Psychic · 60 / 75 / 85 / 100 / 85 / 115 (520) · Illuminate or Natural 
 
 ### #122 Mr. Mime
 
-Psychic / Fairy · 40 / 45 / 65 / 100 / 120 / 90 (460) · Soundproof or Filter; hidden: Technician
+Psychic · 40 / 45 / 65 / 100 / 120 / 90 (460) · Soundproof or Filter; hidden: Technician
 
 - **Evolves:** does not evolve.
 - **Evolves from:** Mime Jr.
@@ -1328,28 +1330,28 @@ Electric · 20 / 40 / 15 / 35 / 35 / 60 (205) · Static; hidden: Lightning Rod
 
 ### #173 Cleffa
 
-Fairy · 50 / 25 / 28 / 45 / 55 / 15 (218) · Cute Charm or Magic Guard; hidden: Friend Guard
+Normal · 50 / 25 / 28 / 45 / 55 / 15 (218) · Cute Charm or Magic Guard; hidden: Friend Guard
 
 - **Evolves:** Clefairy (level up (friendship 160+) or Lv. 12)
 - **Found:** **Johto:** Route 34 (Odd Egg from the Day-Care (one of seven))
 
 ### #174 Igglybuff
 
-Normal / Fairy · 90 / 30 / 15 / 40 / 20 / 15 (210) · Cute Charm or Competitive; hidden: Friend Guard
+Normal · 90 / 30 / 15 / 40 / 20 / 15 (210) · Cute Charm or Competitive; hidden: Friend Guard
 
 - **Evolves:** Jigglypuff (level up (friendship 160+) or Lv. 12)
 - **Found:** **Johto:** Route 34 (Odd Egg from the Day-Care (one of seven))
 
 ### #175 Togepi
 
-Fairy · 35 / 20 / 65 / 40 / 65 / 20 (245) · Hustle or Serene Grace; hidden: Super Luck
+Normal · 35 / 20 / 65 / 40 / 65 / 20 (245) · Hustle or Serene Grace; hidden: Super Luck
 
 - **Evolves:** Togetic (level up (friendship 160+) or Lv. 15)
 - **Found:** **Kanto:** Water Labyrinth (egg gift) **Johto:** Violet City (egg gift)
 
 ### #176 Togetic
 
-Fairy / Flying · 55 / 40 / 85 / 80 / 105 / 40 (405) · Hustle or Serene Grace; hidden: Super Luck
+Normal / Flying · 55 / 40 / 85 / 80 / 105 / 40 (405) · Hustle or Serene Grace; hidden: Super Luck
 
 - **Evolves:** does not evolve.
 - **Evolves from:** Togepi
@@ -1403,7 +1405,7 @@ Grass · 75 / 80 / 95 / 90 / 100 / 50 (490) · Chlorophyll; hidden: Healer
 
 ### #183 Marill
 
-Water / Fairy · 70 / 20 / 50 / 20 / 50 / 40 (250) · Thick Fat or Huge Power; hidden: Sap Sipper
+Water · 70 / 20 / 50 / 20 / 50 / 40 (250) · Thick Fat or Huge Power; hidden: Sap Sipper
 
 - **Evolves:** Azumarill (Lv. 18)
 - **Evolves from:** Azurill
@@ -1411,7 +1413,7 @@ Water / Fairy · 70 / 20 / 50 / 20 / 50 / 40 (250) · Thick Fat or Huge Power; h
 
 ### #184 Azumarill
 
-Water / Fairy · 100 / 50 / 80 / 60 / 80 / 50 (420) · Thick Fat or Huge Power; hidden: Sap Sipper
+Water · 100 / 50 / 80 / 60 / 80 / 50 (420) · Thick Fat or Huge Power; hidden: Sap Sipper
 
 - **Evolves:** does not evolve.
 - **Evolves from:** Marill
@@ -1557,7 +1559,7 @@ Psychic · 190 / 33 / 58 / 33 / 58 / 33 (405) · Shadow Tag; hidden: Telepathy
 
 Normal / Psychic · 70 / 80 / 65 / 90 / 65 / 85 (455) · Inner Focus or Early Bird; hidden: Sap Sipper
 
-- **Evolves:** Farigiraf (level up (knowing Twin Beam) or Lv. 32)
+- **Evolves:** does not evolve.
 - **Found:** **Johto:** Route 43 (walk Lv. 22); Route 47 (DexNav Lv. 41-43); Route 48 (walk Lv. 22-26) **Hoenn:** Safari Zone (walk Lv. 25-27)
 
 ### #204 Pineco
@@ -1579,7 +1581,7 @@ Bug / Steel · 75 / 90 / 140 / 60 / 60 / 40 (465) · Sturdy; hidden: Overcoat
 
 Normal · 100 / 70 / 70 / 65 / 65 / 45 (415) · Serene Grace or Run Away; hidden: Rattled
 
-- **Evolves:** Dudunsparce (level up (knowing Hyper Drill, decided by personality value) or Lv. 32 (decided by personality value)); Dudunsparce (level up (knowing Hyper Drill, decided by personality value) or Lv. 32 (decided by personality value))
+- **Evolves:** does not evolve.
 - **Found:** **Kanto:** Three Isle Port (walk Lv. 5-35) **Johto:** Dark Cave (walk Lv. 2-4)
 
 ### #207 Gligar
@@ -1599,14 +1601,14 @@ Steel / Ground · 75 / 85 / 200 / 55 / 65 / 30 (510) · Rock Head or Sturdy; hid
 
 ### #209 Snubbull
 
-Fairy · 60 / 80 / 50 / 40 / 40 / 30 (300) · Intimidate or Run Away; hidden: Rattled
+Normal · 60 / 80 / 50 / 40 / 40 / 30 (300) · Intimidate or Run Away; hidden: Rattled
 
 - **Evolves:** Granbull (Lv. 23)
 - **Found:** **Johto:** Route 34 (walk Lv. 14); Route 35 (walk Lv. 15) **Hoenn:** Safari Zone (walk Lv. 34)
 
 ### #210 Granbull
 
-Fairy · 90 / 120 / 75 / 60 / 60 / 45 (450) · Intimidate or Quick Feet; hidden: Rattled
+Normal · 90 / 120 / 75 / 60 / 60 / 45 (450) · Intimidate or Quick Feet; hidden: Rattled
 
 - **Evolves:** does not evolve.
 - **Evolves from:** Snubbull
@@ -1787,7 +1789,7 @@ Normal · 85 / 80 / 90 / 105 / 95 / 60 (515) · Trace or Download; hidden: Analy
 
 Normal · 73 / 95 / 62 / 85 / 65 / 85 (465) · Intimidate or Frisk; hidden: Sap Sipper
 
-- **Evolves:** Wyrdeer (level up (used move x times) or Lv. 30)
+- **Evolves:** does not evolve.
 - **Found:** **Kanto:** Altering Cave (walk Lv. 18-28) **Johto:** Route 37 (walk Lv. 16-18) **Hoenn:** Altering Cave (walk Lv. 18-28); Safari Zone (walk Lv. 36-39)
 
 ### #235 Smeargle
@@ -2129,14 +2131,14 @@ Water / Flying · 60 / 50 / 100 / 95 / 70 / 65 (440) · Keen Eye or Drizzle; hid
 
 ### #280 Ralts
 
-Psychic / Fairy · 28 / 25 / 25 / 45 / 35 / 40 (198) · Synchronize or Trace; hidden: Telepathy
+Psychic · 28 / 25 / 25 / 45 / 35 / 40 (198) · Synchronize or Trace; hidden: Telepathy
 
 - **Evolves:** Kirlia (Lv. 20)
 - **Found:** **Hoenn:** Route 102 (walk Lv. 4)
 
 ### #281 Kirlia
 
-Psychic / Fairy · 38 / 35 / 35 / 65 / 55 / 50 (278) · Synchronize or Trace; hidden: Telepathy
+Psychic · 38 / 35 / 35 / 65 / 55 / 50 (278) · Synchronize or Trace; hidden: Telepathy
 
 - **Evolves:** Gardevoir (Lv. 30)
 - **Evolves from:** Ralts
@@ -2144,7 +2146,7 @@ Psychic / Fairy · 38 / 35 / 35 / 65 / 55 / 50 (278) · Synchronize or Trace; hi
 
 ### #282 Gardevoir
 
-Psychic / Fairy · 68 / 65 / 65 / 125 / 115 / 80 (518) · Synchronize or Trace; hidden: Telepathy
+Psychic · 68 / 65 / 65 / 125 / 115 / 80 (518) · Synchronize or Trace; hidden: Telepathy
 
 - **Evolves:** does not evolve.
 - **Evolves from:** Kirlia
@@ -2266,7 +2268,7 @@ Fighting · 144 / 120 / 60 / 40 / 60 / 50 (474) · Thick Fat or Guts; hidden: Sh
 
 ### #298 Azurill
 
-Normal / Fairy · 50 / 20 / 40 / 20 / 40 / 20 (190) · Thick Fat or Huge Power; hidden: Sap Sipper
+Normal · 50 / 20 / 40 / 20 / 40 / 20 (190) · Thick Fat or Huge Power; hidden: Sap Sipper
 
 - **Evolves:** Marill (level up (friendship 160+) or Lv. 12)
 - **Found:** Breed Marill at a Day Care.
@@ -2302,7 +2304,7 @@ Dark / Ghost · 50 / 75 / 75 / 65 / 65 / 50 (380) · Keen Eye or Stall; hidden: 
 
 ### #303 Mawile
 
-Steel / Fairy · 50 / 85 / 85 / 55 / 55 / 50 (380) · Hyper Cutter or Intimidate; hidden: Sheer Force
+Steel · 50 / 85 / 85 / 55 / 55 / 50 (380) · Hyper Cutter or Intimidate; hidden: Sheer Force
 
 - **Evolves:** does not evolve.
 - **Found:** **Hoenn:** Victory Road (walk Lv. 38-44)
@@ -2929,7 +2931,7 @@ Rock · 50 / 80 / 95 / 10 / 45 / 10 (290) · Sturdy or Rock Head; hidden: Rattle
 
 ### #439 Mime Jr.
 
-Psychic / Fairy · 20 / 25 / 45 / 70 / 90 / 60 (310) · Soundproof or Filter; hidden: Technician
+Psychic · 20 / 25 / 45 / 70 / 90 / 60 (310) · Soundproof or Filter; hidden: Technician
 
 - **Evolves:** Mr. Mime (level up (knowing Mimic) or Lv. 18)
 - **Found:** Breed Mr. Mime at a Day Care.
@@ -3027,37 +3029,9 @@ Rock / Steel · 60 / 55 / 145 / 75 / 150 / 40 (525) · Sturdy or Magnet Pull; hi
 - **Evolves from:** Nosepass
 - **Found:** Evolve Nosepass.
 
-### #899 Wyrdeer
 
-Normal / Psychic · 103 / 105 / 72 / 105 / 75 / 65 (525) · Intimidate or Frisk; hidden: Sap Sipper
 
-- **Evolves:** does not evolve.
-- **Evolves from:** Stantler
-- **Found:** Evolve Stantler.
 
-### #979 Annihilape
-
-Fighting / Ghost · 110 / 115 / 80 / 50 / 90 / 90 (535) · Vital Spirit or Inner Focus; hidden: Defiant
-
-- **Evolves:** does not evolve.
-- **Evolves from:** Primeape
-- **Found:** Evolve Primeape.
-
-### #981 Farigiraf
-
-Normal / Psychic · 120 / 90 / 70 / 110 / 70 / 60 (520) · Cud Chew or Armor Tail; hidden: Sap Sipper
-
-- **Evolves:** does not evolve.
-- **Evolves from:** Girafarig
-- **Found:** Evolve Girafarig.
-
-### #982 Dudunsparce
-
-Normal · 125 / 100 / 80 / 85 / 75 / 55 (520) · Serene Grace or Run Away; hidden: Rattled
-
-- **Evolves:** does not evolve.
-- **Evolves from:** Dunsparce
-- **Found:** Evolve Dunsparce.
 
 ## Costume Pokémon
 
@@ -3073,88 +3047,10 @@ Seven one-off costume forms, tracked on the Special Pokémon screen. Each knows 
 | Flower Crown Eevee | Kanto: Celadon City | Help the florist. Deliver to both nearby residents, then return for your Eevee. | 20 | Charm |
 | Pirate Totodile | Johto: Olivine waterfront | Meet the waterfront sailor, then catch Totodile outside the ship terminal. | 20 | Thief |
 
-## Mega Evolutions
-
-Mega Evolution needs the Mega Ring from the Battle Net Director (hub 2F, after any championship) and the matching stone.
-
-| Mega | Type | Stats | Ability | Stone | Stone source |
-|---|---|---|---|---|---|
-| Mega Venusaur | Grass / Poison | 80 / 100 / 123 / 122 / 120 / 80 (625) | Thick Fat | Venusaurite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Mega Charizard X | Fire / Dragon | 78 / 130 / 111 / 130 / 85 / 100 (634) | Tough Claws | Charizardite X | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Mega Charizard Y | Fire / Flying | 78 / 104 / 78 / 159 / 115 / 100 (634) | Drought | Charizardite Y | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Mega Blastoise | Water | 79 / 103 / 120 / 135 / 115 / 78 (630) | Mega Launcher | Blastoisinite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Mega Beedrill | Bug / Poison | 65 / 150 / 40 / 15 / 80 / 145 (495) | Adaptability | Beedrillite | Drop: first HARD rematch win vs. Koga |
-| Mega Pidgeot | Normal / Flying | 83 / 80 / 80 / 135 / 80 / 121 (579) | No Guard | Pidgeotite | Drop: first HARD rematch win vs. Falkner |
-| Mega Alakazam | Psychic | 55 / 50 / 65 / 175 / 105 / 150 (600) | Trace | Alakazite | Drop: first HARD rematch win vs. Sabrina |
-| Mega Slowbro | Water / Psychic | 95 / 75 / 180 / 130 / 80 / 30 (590) | Shell Armor | Slowbronite | Drop: first HARD rematch win vs. Will |
-| Mega Gengar | Ghost / Poison | 60 / 65 / 80 / 170 / 95 / 130 (600) | Shadow Tag | Gengarite | Drop: first HARD rematch win vs. Agatha |
-| Mega Kangaskhan | Normal | 105 / 125 / 100 / 60 / 100 / 100 (590) | Parental Bond | Kangaskhanite | Drop: first HARD rematch win vs. Norman |
-| Mega Pinsir | Bug / Flying | 65 / 155 / 120 / 65 / 90 / 105 (600) | Aerilate | Pinsirite | Shards: Hub: Battle Net stone vendor |
-| Mega Gyarados | Water / Dark | 95 / 155 / 109 / 70 / 130 / 81 (640) | Mold Breaker | Gyaradosite | Drop: first HARD rematch win vs. Misty |
-| Mega Aerodactyl | Rock / Flying | 80 / 135 / 85 / 70 / 95 / 150 (615) | Tough Claws | Aerodactylite | Drop: first HARD rematch win vs. Brock |
-| Mega Mewtwo X | Psychic / Fighting | 106 / 190 / 100 / 154 / 100 / 130 (780) | Steadfast | Mewtwonite X | Drop: first HARD rematch win vs. Gary (Kanto Champion) |
-| Mega Mewtwo Y | Psychic | 106 / 150 / 70 / 194 / 120 / 140 (780) | Insomnia | Mewtwonite Y | Drop: first HARD rematch win vs. Gary (Kanto Champion) |
-| Mega Ampharos | Electric / Dragon | 90 / 95 / 105 / 165 / 110 / 45 (610) | Mold Breaker | Ampharosite | Drop: first HARD rematch win vs. Clair |
-| Mega Steelix | Steel / Ground | 75 / 125 / 230 / 55 / 95 / 30 (610) | Sand Force | Steelixite | Drop: first HARD rematch win vs. Jasmine |
-| Mega Scizor | Bug / Steel | 70 / 150 / 140 / 65 / 100 / 75 (600) | Technician | Scizorite | Drop: first HARD rematch win vs. Bugsy |
-| Mega Heracross | Bug / Fighting | 80 / 185 / 115 / 40 / 105 / 75 (600) | Skill Link | Heracronite | Drop: first HARD rematch win vs. Chuck |
-| Mega Houndoom | Dark / Fire | 75 / 90 / 90 / 140 / 90 / 115 (600) | Solar Power | Houndoominite | Drop: first HARD rematch win vs. Blaine |
-| Mega Tyranitar | Rock / Dark | 100 / 164 / 150 / 95 / 120 / 71 (700) | Sand Stream | Tyranitarite | Drop: first HARD rematch win vs. Sidney |
-| Mega Sceptile | Grass / Dragon | 70 / 110 / 75 / 145 / 85 / 145 (630) | Lightning Rod | Sceptilite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Mega Blaziken | Fire / Fighting | 80 / 160 / 80 / 130 / 80 / 100 (630) | Speed Boost | Blazikenite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Mega Swampert | Water / Ground | 100 / 150 / 110 / 95 / 110 / 70 (635) | Swift Swim | Swampertite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Mega Gardevoir | Psychic / Fairy | 68 / 85 / 65 / 165 / 135 / 100 (618) | Pixilate | Gardevoirite | Shards: Hub: Battle Net stone vendor |
-| Mega Sableye | Dark / Ghost | 50 / 85 / 125 / 85 / 115 / 20 (480) | Magic Bounce | Sablenite | Drop: first HARD rematch win vs. Morty |
-| Mega Mawile | Steel / Fairy | 50 / 105 / 125 / 55 / 95 / 50 (480) | Huge Power | Mawilite | Shards: Hub: Battle Net stone vendor |
-| Mega Aggron | Steel | 70 / 140 / 230 / 60 / 80 / 50 (630) | Filter | Aggronite | Drop: first HARD rematch win vs. Roxanne |
-| Mega Manectric | Electric | 70 / 75 / 80 / 135 / 80 / 135 (575) | Intimidate | Manectite | Drop: first HARD rematch win vs. Wattson |
-| Mega Sharpedo | Water / Dark | 70 / 140 / 70 / 110 / 65 / 105 (560) | Strong Jaw | Sharpedonite | Drop: first HARD rematch win vs. Juan |
-| Mega Camerupt | Fire / Ground | 70 / 120 / 100 / 145 / 105 / 20 (560) | Sheer Force | Cameruptite | Drop: first HARD rematch win vs. Flannery |
-| Mega Altaria | Dragon / Fairy | 75 / 110 / 110 / 110 / 105 / 80 (590) | Pixilate | Altarianite | Drop: first HARD rematch win vs. Winona |
-| Mega Banette | Ghost | 64 / 165 / 75 / 93 / 83 / 75 (555) | Prankster | Banettite | Drop: first HARD rematch win vs. Phoebe |
-| Mega Absol | Dark | 65 / 150 / 60 / 115 / 60 / 115 (565) | Magic Bounce | Absolite | Drop: first HARD rematch win vs. Karen |
-| Mega Glalie | Ice | 80 / 120 / 80 / 120 / 80 / 100 (580) | Refrigerate | Glalitite | Drop: first HARD rematch win vs. Glacia |
-| Mega Salamence | Dragon / Flying | 95 / 145 / 130 / 120 / 90 / 120 (700) | Aerilate | Salamencite | Drop: first HARD rematch win vs. Lance |
-| Mega Metagross | Steel / Psychic | 80 / 145 / 150 / 105 / 110 / 110 (700) | Tough Claws | Metagrossite | Drop: first HARD rematch win vs. Tate and Liza |
-| Mega Latias | Dragon / Psychic | 80 / 100 / 120 / 140 / 150 / 110 (700) | Levitate | Latiasite | Drop: first HARD rematch win vs. Wallace |
-| Mega Latios | Dragon / Psychic | 80 / 130 / 100 / 160 / 120 / 110 (700) | Levitate | Latiosite | Drop: first HARD rematch win vs. Drake |
-
-Primal Reversion, Z-Moves, Dynamax and Terastallization are not available: the Red and Blue Orbs and Z-Crystals are not placed anywhere, and Dynamax and Tera are compiled out.
-
 ## In the data but not obtainable
 
-These species are enabled in the ROM (trainers may use some of them) but the player has no way to get them.
-
-| Pokémon | Why |
-|---|---|
-| #307 Meditite | No wild table, gift, static encounter or trade provides it. |
-| #308 Medicham | Meditite is not obtainable. |
-| #385 Jirachi | No wild table, gift, static encounter or trade provides it. |
-| #407 Roserade | Roselia needs the Shiny Stone, which has no source. |
-| #429 Mismagius | Misdreavus needs the Dusk Stone, which has no source. |
-| #430 Honchkrow | Murkrow needs the Dusk Stone, which has no source. |
-| #464 Rhyperior | Rhydon needs the Protector, which has no source. |
-| #466 Electivire | Electabuzz needs the Electirizer used on it, but that item cannot be used from the Bag (it is only a rare wild held item). |
-| #467 Magmortar | Magmar needs the Magmarizer used on it, but that item cannot be used from the Bag (it is only a rare wild held item). |
-| #468 Togekiss | Togetic needs the Shiny Stone, which has no source. |
-| #471 Glaceon | Eevee needs the Ice Stone, which has no source. |
-| #474 Porygon-Z | Porygon2 needs the Dubious Disc, which has no source. |
-| #475 Gallade | Kirlia needs the Dawn Stone, which has no source. |
-| #477 Dusknoir | Dusclops needs the Reaper Cloth, which has no source. |
-| #478 Froslass | Snorunt needs the Dawn Stone, which has no source. |
-| #700 Sylveon | Eevee needs the Shiny Stone, which has no source. |
-| #862 Obstagoon | Evolves only from a regional form or in a region that is not in the game (Linoone). |
-| #863 Perrserker | Evolves only from a regional form or in a region that is not in the game (Meowth). |
-| #864 Cursola | Evolves only from a regional form or in a region that is not in the game (Corsola). |
-| #865 Sirfetch'd | Evolves only from a regional form or in a region that is not in the game (Farfetch'd). |
-| #866 Mr. Rime | Evolves only from a regional form or in a region that is not in the game (Mr. Mime). |
-| #900 Kleavor | Scyther needs the Black Augurite, which has no source. |
-| #901 Ursaluna | Evolves only from a regional form or in a region that is not in the game (Ursaring). |
-| #903 Sneasler | Evolves only from a regional form or in a region that is not in the game (Sneasel). |
-| #904 Overqwil | Evolves only from a regional form or in a region that is not in the game (Qwilfish). |
-| #980 Clodsire | Evolves only from a regional form or in a region that is not in the game (Wooper). |
-
-Regional forms (Alolan, Galarian, Hisuian, Paldean), the cap and cosplay Pikachu other than the costume gifts above, and Mega Stones not listed above are also in the data without a source.
+Every Pokédex entry in the game can be obtained. Mega Evolutions, regional forms and everything that came
+after Generation 4 are compiled out.
 
 ## Items
 
@@ -3164,65 +3060,43 @@ Shops list every place that stocks the item. Key items and HMs already in your B
 
 | Item | Where |
 |---|---|
-| Absolite | Drop: first HARD rematch win vs. Karen |
-| Absorb Bulb | Wild held item: Gloom (5%), Oddish (5%) |
-| Adamant Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Aerodactylite | Drop: first HARD rematch win vs. Brock |
-| Aggronite | Drop: first HARD rematch win vs. Roxanne |
-| Air Balloon | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
-| Alakazite | Drop: first HARD rematch win vs. Sabrina |
-| Altarianite | Drop: first HARD rematch win vs. Winona |
-| Ampharosite | Drop: first HARD rematch win vs. Clair |
 | Amulet Coin | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Johto: Goldenrod City. Gift or event: Kanto: Route 16, event: players house |
 | Antidote | Shop: Kanto: Celadon City, Cerulean City, Lavender Town, Pewter City, Vermilion City, Viridian City, Johto: Cherrygrove City, Hoenn: Fallarbor Town, Fortree City, Lavaridge Town, Lilycove City, Mauville City, Oldale Town, Petalburg City, Rustboro City, Slateport City, Trainer Hill, Verdanturf Town. Item ball: Kanto: Mt. Moon, Viridian Forest, Johto: Goldenrod City, Route 31. Hidden: Kanto: Underground Path, Viridian Forest, Hoenn: Route 104 |
-| Assault Vest | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City |
 | Awakening | Shop: Kanto: Celadon City, Cerulean City, Pewter City, Vermilion City, Hoenn: Fortree City, Lavaridge Town, Lilycove City, Mauville City, Oldale Town, Petalburg City, Trainer Hill, Verdanturf Town. Item ball: Kanto: Pokémon Tower, Route 11, Johto: Union Cave. Hidden: Kanto: Underground Path |
-| Balm Mushroom | Pickup ability |
-| Banettite | Drop: first HARD rematch win vs. Phoebe |
 | Bead Mail | Item ball: Hoenn: Route 110 |
-| Beedrillite | Drop: first HARD rematch win vs. Koga |
 | Berry Juice | Wild held item: Shuckle (100%) |
 | Big Mushroom | Item ball: Johto: Ecruteak City. Hidden: Kanto: Mt. Moon, Pokémon Tower. Pickup ability. Wild held item: Paras (5%), Parasect (5%), Shroomish (5%) |
-| Big Nugget | Item ball: Johto: Rocket Hideout, Route 35, Route 39, Tin Tower, Whirl Islands. Pickup ability |
-| Big Pearl | Item ball: Kanto: Rocket Warehouse, Seafoam Islands, Hoenn: Route 125, Route 133, Safari Zone, Shoal Cave. Hidden: Kanto: Memorial Pillar, Trainer Tower, Treasure Beach, Hoenn: Route 105, Underwater. Wild held item: Clamperl (5%), Shellder (5%) |
+| Big Pearl | Item ball: Kanto: Rocket Warehouse, Seafoam Islands, Hoenn: Route 125, Route 133, Safari Zone, Shoal Cave. Hidden: Kanto: Memorial Pillar, Trainer Tower, Treasure Beach, Hoenn: Route 105, Underwater. Wild held item: Clamperl (5%), Shellder (5%). Pickup ability |
 | Big Root | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Black Belt | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Gift or event: Johto: Lake of Rage. Wild held item: Makuhita (5%) |
 | Black Flute | Item ball: Johto: Dark Cave. Gift or event: Hoenn: Route 113 |
 | Black Glasses | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Kanto: Rocket Hideout. Hidden: Hoenn: Route 116. Gift or event: Johto: Dark Cave |
-| Black Sludge | Wild held item: Grimer (5%) |
-| Blastoisinite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Blazikenite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
+| Black Sludge | Wild held item: Grimer (5%). Drop: first HARD rematch win vs. Agatha |
 | Blue Flute | Gift or event: Hoenn: Route 113 |
 | Blue Scarf | Gift or event: Hoenn: Slateport City |
 | Blue Shard | Item ball: Hoenn: Route 124. Hidden: Kanto: Seafoam Islands, Hoenn: Underwater. Gift or event: Hoenn: Route 124. Reward: HARD rematch wins and Battle Net sims |
-| Bold Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Bottle Cap | Pickup ability |
-| Brave Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Bright Powder | Shop: Hoenn: Battle Frontier. Battle Points: Hoenn: Battle Frontier Exchange Corner. Gift or event: Johto: Goldenrod City. Wild held item: Illumise (5%), Volbeat (5%), Wurmple (5%) |
+| Bright Powder | Shop: Hoenn: Battle Frontier. Battle Points: Hoenn: Battle Frontier Exchange Corner. Gift or event: Johto: Goldenrod City. Wild held item: Illumise (5%), Volbeat (5%), Wurmple (5%). Shards: Hub: Battle Net vendor |
 | Burn Heal | Shop: Kanto: Celadon City, Cerulean City, Lavender Town, Pewter City, Hoenn: Lavaridge Town, Lilycove City, Verdanturf Town. Item ball: Kanto: Route 9, Hoenn: Jagged Pass. Hidden: Kanto: Underground Path |
 | Calcium | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Safari Zone Gate, Hoenn: Battle Frontier, Lilycove City, Slateport City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Pokémon Mansion, Rocket Hideout, Silph Co., Johto: Whirl Islands, Hoenn: Route 123, Safari Zone. Hidden: Kanto: Silph Co., Hoenn: Artisan Cave, Route 119, Underwater. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
-| Calm Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Cameruptite | Drop: first HARD rematch win vs. Flannery |
 | Carbos | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Safari Zone Gate, Hoenn: Battle Frontier, Lilycove City, Slateport City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Kindle Road, Pokémon Mansion, Silph Co., Johto: Ice Path, Mt. Mortar, Tin Tower, Whirl Islands, Hoenn: Artisan Cave, Route 121, Route 127, Route 134. Hidden: Kanto: Silph Co., Hoenn: Route 114, Underwater. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
-| Careful Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Cell Battery | Wild held item: Minun (5%), Plusle (5%) |
 | Charcoal | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Game Corner prize: Kanto: Celadon City. Item ball: Johto: Ruins of Alph. Gift or event: Johto: Azalea Town, Hoenn: Lavaridge Town. Wild held item: Torkoal (5%), Vulpix (5%) |
-| Charizardite X | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Charizardite Y | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Choice Band | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner |
-| Choice Scarf | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City |
-| Choice Specs | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City |
+| Choice Band | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Free pick: Hub: Battle Net Director |
+| Choice Scarf | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Free pick: Hub: Battle Net Director |
+| Choice Specs | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Free pick: Hub: Battle Net Director |
 | Claw Fossil | Gift or event: Hoenn: Desert Underpass, Mirage Tower |
 | Cleanse Tag | Item ball: Kanto: Pokémon Tower. Gift or event: Hoenn: Mt. Pyre. Wild held item: Chimecho (5%) |
-| Clever Feather | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Damp Rock | Drop: first HARD rematch win vs. Wallace |
 | Deep Sea Scale | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Gift or event: Hoenn: Slateport City. Wild held item: Chinchou (5%), Lanturn (5%), Relicanth (5%) |
 | Deep Sea Tooth | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Gift or event: Hoenn: Slateport City. Wild held item: Carvanha (5%), Sharpedo (5%) |
-| Destiny Knot | Pickup ability |
+| Destiny Knot | Pickup ability. Drop: first HARD rematch win vs. Morty |
 | Dire Hit | Shop: Kanto: Celadon City, Hoenn: Fallarbor Town, Lilycove City, Mauville City, Trainer Hill. Item ball: Kanto: Mt. Ember, Johto: Mt. Silver, Hoenn: Route 110 |
 | Dome Fossil | Item ball: Johto: Ruins of Alph. Gift or event: Kanto: Mt. Moon |
+| Draco Plate | Drop: first HARD rematch win vs. Lance (Johto Champion) |
 | Dragon Fang | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Johto: Dragon's Den. Wild held item: Bagon (5%) |
 | Dragon Scale | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Water Path, Johto: Mt. Mortar. Wild held item: Dragonair (5%), Dratini (5%), Horsea (5%), Seadra (5%) |
+| Dread Plate | Drop: first HARD rematch win vs. Sidney |
 | Dream Mail | Shop: Kanto: Six Island |
+| Earth Plate | Drop: first HARD rematch win vs. Drake |
 | Electirizer | Wild held item: Electabuzz (5%) |
 | Elixir | Item ball: Kanto: Pokémon Tower, Power Plant, Water Path, Johto: Dark Cave, Mt. Mortar, Route 44, Route 45, Hoenn: Route 110, Route 111, Route 119, Route 123. Hidden: Kanto: Pokémon Mansion, Route 25, Silph Co., Johto: Victory Road, Hoenn: Victory Road. Gift or event: Hoenn: Sootopolis City. Pickup ability |
 | Energy Powder | Shop: Hoenn: Lavaridge Town. Item ball: Johto: Ruins of Alph, Hoenn: Route 114. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
@@ -3230,182 +3104,155 @@ Shops list every place that stocks the item. Key items and HMs already in your B
 | Escape Rope | Shop: Kanto: Cerulean City, Cinnabar Island, Four Island, Lavender Town, Pewter City, Saffron City, Seven Island, Six Island, Three Island, Trainer Tower, Hoenn: Fallarbor Town, Lilycove City, Petalburg City, Rustboro City, Slateport City. Item ball: Kanto: Mt. Moon, Pokémon Mansion, Pokémon Tower, Rock Tunnel, Rocket Hideout, Silph Co., Johto: Mt. Mortar, Sprout Tower, Tin Tower, Whirl Islands, Hoenn: Abandoned Ship, Granite Cave, Magma Hideout, New Mauville. Hidden: Kanto: Route 11 |
 | Ether | Item ball: Kanto: Celadon City, Kindle Road, Route 2, S.S. Anne, Johto: Burned Tower, Goldenrod City, Ilex Forest, Lighthouse, Mt. Mortar, Union Cave, Hoenn: Petalburg City, Petalburg Woods, Route 116. Hidden: Kanto: Mt. Moon, Route 9, Route 25, Underground Path, Hoenn: Route 109, Route 113. Pickup ability |
 | Everstone | Shop: Hub: World Transit hub. Hidden: Hoenn: Granite Cave. Gift or event: Kanto: Route 10, Johto: New Bark Town. Wild held item: Geodude (5%), Golem (5%), Graveler (5%) |
-| Eviolite | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City |
 | Exp. Share | Gift or event: Kanto: Route 15, Hoenn: Rustboro City |
-| Expert Belt | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
+| Expert Belt | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Free pick: Hub: Battle Net Director |
 | Fab Mail | Held by an in-game trade Pokémon |
 | Fire Stone | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Mt. Ember, Hoenn: Fiery Path. Hidden: Kanto: Mt. Ember. Gift or event: Hoenn: Route 124 |
+| Fist Plate | Drop: first HARD rematch win vs. Brawly |
+| Flame Orb | Drop: first HARD rematch win vs. Chuck |
+| Flame Plate | Drop: first HARD rematch win vs. Blaine |
 | Fluffy Tail | Shop: Hoenn: Lilycove City, Verdanturf Town |
-| Focus Band | Shop: Hoenn: Battle Frontier. Battle Points: Hoenn: Battle Frontier Exchange Corner. Gift or event: Hoenn: Shoal Cave. Wild held item: Machoke (5%), Machop (5%) |
-| Focus Sash | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City |
+| Focus Band | Shop: Hoenn: Battle Frontier. Battle Points: Hoenn: Battle Frontier Exchange Corner. Gift or event: Hoenn: Shoal Cave. Wild held item: Machoke (5%), Machop (5%). Shards: Hub: Battle Net vendor |
+| Focus Sash | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Free pick: Hub: Battle Net Director |
 | Fresh Water | Shop: Kanto: Two Island. Gift or event: Kanto: Celadon City, Hoenn: Lilycove City |
 | Full Heal | Shop: Hub: World Transit hub, Kanto: Cinnabar Island, Four Island, Fuchsia City, Indigo Plateau, Saffron City, Seven Island, Six Island, Three Island, Trainer Tower, Hoenn: Battle Frontier, Ever Grande City, Lilycove City, Mossdeep City, Sootopolis City, Trainer Hill. Item ball: Kanto: Berry Forest, Silph Co., Victory Road, Johto: Ice Path, Ilex Forest, Rocket Hideout, Route 45, Slowpoke Well, Tin Tower, Victory Road, Hoenn: Meteor Falls, New Mauville, Route 120, Victory Road. Hidden: Hoenn: Jagged Pass, Route 110, Route 119, Route 121. Pickup ability |
+| Full Incense | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Full Restore | Shop: Hub: World Transit hub, Kanto: Four Island, Indigo Plateau, Seven Island, Six Island, Trainer Tower, Hoenn: Battle Frontier, Ever Grande City, Trainer Hill. Item ball: Kanto: Cerulean Cave, Icefall Cave, Pokémon Mansion, Ruin Valley, Safari Zone, Johto: Lake of Rage, Mt. Silver, Tin Tower, Victory Road, Whirl Islands, Hoenn: Magma Hideout, Victory Road. Hidden: Kanto: Route 17, Route 23, Victory Road, Hoenn: Safari Zone. Gift or event: Kanto: Three Island |
-| Gardevoirite | Shards: Hub: Battle Net stone vendor |
-| Gengarite | Drop: first HARD rematch win vs. Agatha |
-| Genius Feather | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Gentle Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Glalitite | Drop: first HARD rematch win vs. Glacia |
 | Glitter Mail | Item ball: Hoenn: Route 110 |
-| Gold Bottle Cap | Gift or event: Hoenn: Battle Frontier |
 | Green Scarf | Gift or event: Hoenn: Slateport City |
 | Green Shard | Item ball: Hoenn: Route 126. Hidden: Kanto: Rock Tunnel, Johto: Union Cave, Hoenn: Underwater. Gift or event: Hoenn: Route 124. Reward: HARD rematch wins and Battle Net sims |
-| Grip Claw | Wild held item: Sandshrew (5%), Sandslash (5%) |
+| Grip Claw | Wild held item: Sandshrew (5%), Sandslash (5%). Drop: first HARD rematch win vs. Falkner |
 | Guard Spec. | Shop: Kanto: Celadon City, Hoenn: Fallarbor Town, Lilycove City, Mauville City, Trainer Hill. Item ball: Kanto: Victory Road, Johto: Rocket Hideout, Whirl Islands, Hoenn: Route 103 |
-| Gyaradosite | Drop: first HARD rematch win vs. Misty |
 | Harbor Mail | Shop: Hoenn: Slateport City. Item ball: Hoenn: Abandoned Ship, Route 110 |
 | Hard Stone | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Gift or event: Johto: Route 36, Hoenn: Route 110. Wild held item: Aron (5%), Lairon (5%) |
-| Hasty Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Heal Powder | Shop: Hoenn: Lavaridge Town. Item ball: Johto: Ruins of Alph, Hoenn: Route 115. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
-| Health Feather | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Heart Scale | Item ball: Johto: Tohjo Falls. Hidden: Kanto: Tanoby Ruins, Hoenn: Lilycove City, Route 104, Route 105, Route 106, Route 109, Route 115, Route 118, Route 128, Underwater. Wild held item: Luvdisc (50%) |
+| Heat Rock | Drop: first HARD rematch win vs. Flannery |
 | Helix Fossil | Item ball: Johto: Ruins of Alph. Gift or event: Kanto: Mt. Moon |
-| Heracronite | Drop: first HARD rematch win vs. Chuck |
 | Honey | Wild held item: Surskit (5%), Teddiursa (5%) |
-| Houndoominite | Drop: first HARD rematch win vs. Blaine |
 | HP Up | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Safari Zone Gate, Hoenn: Battle Frontier, Lilycove City, Slateport City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Pokémon Mansion, Ruin Valley, Silph Co., Johto: Burned Tower, Hoenn: Artisan Cave, Route 111, Route 116. Hidden: Kanto: Silph Co., Hoenn: Route 121, Underwater. Gift or event: Kanto: Cerulean City, Johto: Route 35, Hoenn: Slateport City |
 | Hyper Potion | Shop: Kanto: Cinnabar Island, Saffron City, Seven Island, Three Island, Trainer Tower, Hoenn: Battle Frontier, Ever Grande City, Fortree City, Lilycove City, Mossdeep City, Sootopolis City, Trainer Hill. Item ball: Kanto: Rocket Hideout, Silph Co., Johto: Lighthouse, Mt. Mortar, Rocket Hideout, Union Cave, Violet City, Hoenn: Route 113, Route 118, Route 119, Route 120. Hidden: Kanto: Route 12, S.S. Anne, Hoenn: Route 123. Pickup ability |
 | Ice Heal | Shop: Kanto: Celadon City, Four Island, Lavender Town, Vermilion City, Hoenn: Lilycove City, Verdanturf Town. Item ball: Kanto: Seafoam Islands, Johto: Rocket Hideout, Hoenn: Shoal Cave. Hidden: Kanto: Underground Path, Hoenn: Lavaridge Town |
-| Impish Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Icicle Plate | Drop: first HARD rematch win vs. Glacia |
+| Icy Rock | Drop: first HARD rematch win vs. Misty |
+| Insect Plate | Drop: first HARD rematch win vs. Bugsy |
 | Iron | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Safari Zone Gate, Hoenn: Battle Frontier, Lilycove City, Slateport City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Pokémon Mansion, Route 12, Silph Co., Johto: Ice Path, Mt. Mortar, Hoenn: Route 105, Route 115. Hidden: Kanto: Silph Co., Hoenn: Artisan Cave, Route 118, Underwater. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
 | Iron Ball | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Wild held item: Mawile (5%) |
-| Jolly Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Kangaskhanite | Drop: first HARD rematch win vs. Norman |
+| Iron Plate | Drop: first HARD rematch win vs. Jasmine |
 | King's Rock | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Sevault Canyon, Johto: Mt. Mortar, Slowpoke Well. Gift or event: Hoenn: Mossdeep City. Wild held item: Hariyama (5%), Poliwhirl (5%), Slowbro (5%) |
-| Lagging Tail | Wild held item: Lickitung (5%), Slowpoke (5%) |
-| Latiasite | Drop: first HARD rematch win vs. Wallace |
-| Latiosite | Drop: first HARD rematch win vs. Drake |
+| Lagging Tail | Wild held item: Lickitung (5%), Slowpoke (5%). Drop: first HARD rematch win vs. Clair |
 | Lava Cookie | Shop: Kanto: Two Island. Hidden: Kanto: S.S. Anne. Gift or event: Hoenn: Mt. Chimney |
-| Lax Incense | Shop: Johto: Safari Zone Gate. Item ball: Kanto: Lost Cave, Johto: Route 38, Hoenn: Mt. Pyre |
-| Lax Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Lax Incense | Shop: Johto: Safari Zone Gate. Item ball: Kanto: Lost Cave, Johto: Route 38, Hoenn: Mt. Pyre. Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Leaf Stone | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Safari Zone, Hoenn: Route 119. Hidden: Kanto: Safari Zone. Gift or event: Hoenn: Route 124 |
 | Leek | Held by an in-game trade Pokémon. Wild held item: Farfetch'd (5%) |
-| Leftovers | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Hidden: Kanto: Route 12, Route 16, Hoenn: S.S. Tidal. Pickup ability. Wild held item: Snorlax (100%) |
+| Leftovers | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Hidden: Kanto: Route 12, Route 16, Hoenn: S.S. Tidal. Pickup ability. Wild held item: Snorlax (100%). Shards: Hub: Battle Net vendor. Free pick: Hub: Battle Net Director |
 | Lemonade | Shop: Kanto: Two Island. Gift or event: Kanto: Celadon City, Hoenn: Lilycove City |
-| Life Orb | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City |
+| Life Orb | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Free pick: Hub: Battle Net Director |
 | Light Ball | Wild held item: Pikachu (5%) |
-| Light Clay | Wild held item: Baltoy (5%), Claydol (5%) |
+| Light Clay | Wild held item: Baltoy (5%), Claydol (5%). Drop: first HARD rematch win vs. Sabrina |
 | Linking Cord | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City |
-| Lonely Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Luck Incense | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
+| Lucky Egg | Drop: first HARD rematch win vs. Gary (Kanto Champion). Shards: Hub: Battle Net vendor |
 | Lucky Punch | Item ball: Kanto: Sevault Canyon, Johto: Route 47 |
-| Luminous Moss | Wild held item: Corsola (5%) |
 | Macho Brace | Hidden: Kanto: Viridian City. Gift or event: Hoenn: Route 111. Held by an in-game trade Pokémon |
 | Magmarizer | Wild held item: Magmar (5%) |
 | Magnet | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Gift or event: Johto: Route 37, Hoenn: Route 110. Wild held item: Nosepass (5%) |
-| Manectite | Drop: first HARD rematch win vs. Wattson |
-| Mawilite | Shards: Hub: Battle Net stone vendor |
 | Max Elixir | Item ball: Kanto: Berry Forest, Cerulean Cave, Sevault Canyon, Johto: Tin Tower, Victory Road, Hoenn: Aqua Hideout, Magma Hideout, Victory Road. Hidden: Kanto: Power Plant, Route 17, Route 23. Pickup ability |
 | Max Ether | Item ball: Kanto: Berry Forest, Rock Tunnel, Rocket Hideout, Johto: Goldenrod City, Mt. Mortar, Route 43, Hoenn: Route 113, Rusturf Tunnel. Hidden: Kanto: Route 10, Route 23, Vermilion City, Hoenn: Mt. Pyre, Route 119. Pickup ability |
 | Max Potion | Shop: Hub: World Transit hub, Kanto: Four Island, Indigo Plateau, Seven Island, Six Island, Trainer Tower, Hoenn: Battle Frontier, Ever Grande City, Lilycove City, Sootopolis City, Trainer Hill. Item ball: Kanto: Five Isle Meadow, Pokémon Mansion, Power Plant, Safari Zone, Johto: Dragon's Den, Goldenrod City, Ice Path, Mt. Mortar, Mt. Silver, Route 45, Tin Tower, Hoenn: Mt. Pyre. Hidden: Kanto: Silph Co.. Pickup ability |
 | Max Repel | Shop: Hub: World Transit hub, Kanto: Cinnabar Island, Four Island, Fuchsia City, Indigo Plateau, Saffron City, Seven Island, Six Island, Three Island, Trainer Tower, Hoenn: Battle Frontier, Ever Grande City, Lilycove City, Mossdeep City, Sootopolis City. Item ball: Kanto: Kindle Road, Johto: Mt. Mortar, Route 44, Hoenn: Lilycove City. Hidden: Kanto: Bond Bridge, Johto: Victory Road, Hoenn: Victory Road. Pickup ability |
 | Max Revive | Shop: Hub: World Transit hub. Item ball: Kanto: Cerulean Cave, Lost Cave, Safari Zone, Silph Co., Victory Road, Johto: Dark Cave, Goldenrod City, Lake of Rage, Mt. Mortar, Ruins of Alph, Tin Tower, Union Cave, Whirl Islands, Hoenn: Magma Hideout, Petalburg City, Route 133, Safari Zone. Hidden: Kanto: Fuchsia City, Route 17, Hoenn: Route 121. Pickup ability. Wild held item: Linoone (5%) |
+| Meadow Plate | Drop: first HARD rematch win vs. Will |
 | Mech Mail | Shop: Hoenn: Lilycove City. Item ball: Hoenn: Route 110 |
-| Medichamite | Drop: first HARD rematch win vs. Brawly |
 | Mental Herb | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Gift or event: Hoenn: Fortree City. Pickup ability. Wild held item: Lombre (5%), Lotad (5%) |
-| Metagrossite | Drop: first HARD rematch win vs. Tate and Liza |
 | Metal Coat | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Memorial Pillar. Gift or event: Johto: S.S. Aqua. Wild held item: Magnemite (5%), Magneton (5%), Skarmory (5%), Steelix (5%) |
 | Metal Powder | Wild held item: Ditto (5%) |
 | Metronome | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
-| Mewtwonite X | Drop: first HARD rematch win vs. Gary (Kanto Champion) |
-| Mewtwonite Y | Drop: first HARD rematch win vs. Gary (Kanto Champion) |
-| Mild Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Mind Plate | Drop: first HARD rematch win vs. Tate and Liza |
 | Miracle Seed | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Game Corner prize: Kanto: Celadon City. Gift or event: Johto: Route 32, Hoenn: Petalburg Woods |
-| Modest Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City. Item ball: Johto: Route 42 |
 | Moomoo Milk | Shop: Kanto: Two Island. Gift or event: Johto: Route 39. Wild held item: Miltank (100%) |
 | Moon Stone | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Mt. Moon, Rocket Hideout, Johto: Route 27, Ruins of Alph, Hoenn: Meteor Falls. Hidden: Kanto: Mt. Moon, Pokémon Mansion. Gift or event: Kanto: Two Island. Pickup ability. Wild held item: Clefairy (5%), Jigglypuff (5%), Lunatone (5%) |
 | Muscle Band | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
-| Muscle Feather | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Mystic Water | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Game Corner prize: Kanto: Celadon City. Gift or event: Johto: Cherrygrove City. Held by a gift or static Pokémon: Hoenn: Route 119. Wild held item: Goldeen (5%), Lapras (100%), Seaking (5%) |
-| Naive Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Naughty Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Never-Melt Ice | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Icefall Cave, Johto: Ice Path, Mt. Silver, Hoenn: Shoal Cave |
-| Nugget | Item ball: Kanto: Cerulean Cave, Pokémon Tower, Safari Zone, Sevault Canyon, Johto: Mt. Mortar, Route 45, Hoenn: Aqua Hideout, Magma Hideout, Route 112, Route 119, Route 120, Safari Zone. Hidden: Kanto: Rocket Hideout, Saffron City, Seafoam Islands, Silph Co., Three Isle Path, Hoenn: Fallarbor Town, Route 110, Route 113, Route 121. Gift or event: Kanto: Route 24, Three Isle Path. Pickup ability |
+| Nugget | Item ball: Kanto: Cerulean Cave, Pokémon Tower, Safari Zone, Sevault Canyon, Johto: Mt. Mortar, Rocket Hideout, Route 35, Route 39, Route 45, Tin Tower, Whirl Islands, Hoenn: Aqua Hideout, Magma Hideout, Route 112, Route 119, Route 120, Safari Zone. Hidden: Kanto: Rocket Hideout, Saffron City, Seafoam Islands, Silph Co., Three Isle Path, Hoenn: Fallarbor Town, Route 110, Route 113, Route 121. Gift or event: Kanto: Route 24, Three Isle Path. Pickup ability |
+| Odd Incense | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Old Amber | Item ball: Johto: Ruins of Alph. Gift or event: Kanto: Pewter City |
 | Orange Mail | Shop: Hoenn: Petalburg City. Item ball: Hoenn: Route 110 |
 | Oval Stone | Wild held item: Chansey (50%) |
 | Paralyze Heal | Shop: Kanto: Celadon City, Cerulean City, Lavender Town, Pewter City, Vermilion City, Viridian City, Johto: Cherrygrove City, Hoenn: Fallarbor Town, Fortree City, Lavaridge Town, Lilycove City, Mauville City, Oldale Town, Petalburg City, Rustboro City, Slateport City, Trainer Hill, Verdanturf Town. Item ball: Kanto: Mt. Moon, Route 2, Johto: Goldenrod City, Route 35, Sprout Tower, Hoenn: New Mauville, Petalburg Woods. Hidden: Kanto: Underground Path |
 | Pearl | Item ball: Kanto: Rock Tunnel, Rocket Warehouse, Johto: Route 47. Hidden: Kanto: Bond Bridge, Four Island, Route 21, Trainer Tower, Treasure Beach, Hoenn: Underwater. Wild held item: Clamperl (50%), Shellder (50%) |
-| Pidgeotite | Drop: first HARD rematch win vs. Falkner |
 | Pink Scarf | Gift or event: Hoenn: Slateport City |
-| Pinsirite | Shards: Hub: Battle Net stone vendor |
 | Poison Barb | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Gift or event: Johto: Route 32. Wild held item: Beedrill (5%), Qwilfish (5%), Roselia (5%), Tentacool (5%), Tentacruel (5%) |
 | Poké Doll | Shop: Kanto: Celadon City. Pickup ability |
 | Potion | Shop: Kanto: Cerulean City, Pewter City, Viridian City, Johto: Cherrygrove City, Hoenn: Lilycove City, Oldale Town, Petalburg City, Rustboro City, Slateport City. Item ball: Kanto: Mt. Moon, Viridian City, Viridian Forest, Johto: Dark Cave, Route 29, Route 32, Sprout Tower, Union Cave, Hoenn: Route 102, Route 104, Route 109, Route 116. Hidden: Kanto: Underground Path, Viridian Forest, Hoenn: Petalburg Woods, Route 104. Gift or event: Kanto: Route 1, Johto: New Bark Town, Hoenn: Oldale Town. Pickup ability. Wild held item: Linoone (50%), Zigzagoon (50%) |
+| Power Anklet | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Power Band | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Power Belt | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Power Bracer | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Power Herb | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Pickup ability. Wild held item: Nuzleaf (5%), Seedot (5%) |
-| PP Max | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Johto: Dragon's Den, Whirl Islands, Hoenn: Magma Hideout. Hidden: Kanto: Cape Brink. Gift or event: Hub: World Transit hub, Hoenn: Route 110 |
-| PP Up | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Kanto: Cerulean Cave, Five Isle Meadow, Outcast Island, Johto: Ice Path, Mt. Mortar, Victory Road, Hoenn: Meteor Falls, Route 103, Route 104, Route 109, Route 115, Route 123, Victory Road. Hidden: Kanto: Celadon City, Rocket Hideout, Route 13, Route 17, Silph Co., Three Island, Hoenn: Lilycove City, Route 123, Safari Zone. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City. Pickup ability |
-| Pretty Feather | Wild held item: Pelipper (50%), Wingull (50%) |
+| Power Lens | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Power Weight | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| PP Max | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Johto: Dragon's Den, Whirl Islands, Hoenn: Magma Hideout. Hidden: Kanto: Cape Brink. Gift or event: Hub: World Transit hub, Hoenn: Route 110. Shards: Hub: Battle Net vendor. Pickup ability. World Championship prize |
+| PP Up | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Kanto: Cerulean Cave, Five Isle Meadow, Outcast Island, Johto: Ice Path, Mt. Mortar, Route 42, Victory Road, Hoenn: Meteor Falls, Route 103, Route 104, Route 109, Route 115, Route 123, Victory Road. Hidden: Kanto: Celadon City, Rocket Hideout, Route 13, Route 17, Silph Co., Three Island, Hoenn: Lilycove City, Route 123, Safari Zone. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City. Pickup ability |
 | Prism Scale | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City |
 | Protein | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Safari Zone Gate, Hoenn: Battle Frontier, Lilycove City, Slateport City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Pokémon Mansion, Safari Zone, Silph Co., Johto: Ice Path, Lighthouse, Rocket Hideout, Hoenn: Route 106, Route 114, Route 132. Hidden: Kanto: Silph Co., Hoenn: Artisan Cave, Route 111, Underwater. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
-| Psychic Seed | Wild held item: Exeggcute (5%) |
+| Pure Incense | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Quick Claw | Shop: Kanto: Celadon City, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Safari Zone. Gift or event: Johto: National Park, Hoenn: Rustboro City. Wild held item: Meowth (5%), Persian (5%), Sneasel (5%), Zangoose (5%) |
 | Quick Powder | Wild held item: Ditto (50%) |
-| Quiet Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Rage Candy Bar | Gift or event: Johto: Mahogany Town |
-| Rare Candy | Item ball: Kanto: Fuchsia City, Lost Cave, Mt. Moon, Pokémon Tower, Rocket Hideout, Silph Co., Victory Road, Johto: Ecruteak City, Lighthouse, Mt. Mortar, Mt. Silver, Route 27, Route 34, Tin Tower, Violet City, Whirl Islands, Hoenn: Granite Cave, Magma Hideout, Route 110, Route 114, Route 119, Route 127, Route 132, Shoal Cave. Hidden: Kanto: Cape Brink, Cerulean City, Pokémon Mansion, Route 6, Route 9, Route 12, Route 17, Hoenn: Mt. Pyre, Petalburg City, Route 108, Route 111, Route 120, Route 123, Safari Zone. Gift or event: Hub: World Transit hub, Hoenn: Route 110. Pickup ability |
-| Rash Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Rare Candy | Item ball: Kanto: Fuchsia City, Lost Cave, Mt. Moon, Pokémon Tower, Rocket Hideout, Silph Co., Victory Road, Johto: Ecruteak City, Lighthouse, Mt. Mortar, Mt. Silver, Route 27, Route 34, Tin Tower, Violet City, Whirl Islands, Hoenn: Granite Cave, Magma Hideout, Route 110, Route 114, Route 119, Route 127, Route 132, Shoal Cave. Hidden: Kanto: Cape Brink, Cerulean City, Pokémon Mansion, Route 6, Route 9, Route 12, Route 17, Hoenn: Mt. Pyre, Petalburg City, Route 108, Route 111, Route 120, Route 123, Safari Zone. Gift or event: Hub: World Transit hub, Hoenn: Route 110. Pickup ability. Shards: Hub: Battle Net vendor |
 | Razor Claw | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City |
 | Razor Fang | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City |
 | Red Flute | Item ball: Johto: Lake of Rage. Gift or event: Hoenn: Route 113 |
 | Red Scarf | Gift or event: Hoenn: Slateport City |
-| Red Shard | Item ball: Hoenn: Route 124. Hidden: Kanto: Cerulean Cave, Johto: Mt. Mortar, Hoenn: Underwater. Gift or event: Hoenn: Route 124. Reward: HARD rematch wins and Battle Net sims |
-| Relaxed Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Red Shard | Item ball: Hoenn: Route 124. Hidden: Kanto: Cerulean Cave, Johto: Mt. Mortar, Hoenn: Underwater. Gift or event: Hoenn: Route 124. Reward: HARD rematch wins and Battle Net sims. Gift: ten from the Battle Net Director |
 | Repel | Shop: Kanto: Cerulean City, Pewter City, Vermilion City, Hoenn: Lilycove City, Petalburg City, Rustboro City, Slateport City, Verdanturf Town. Item ball: Kanto: Rock Tunnel, Hoenn: Granite Cave, Route 116. Hidden: Hoenn: Route 117. Pickup ability |
-| Resist Feather | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Retro Mail | Shop: Kanto: Celadon City. Held by an in-game trade Pokémon |
 | Revival Herb | Shop: Hoenn: Lavaridge Town. Item ball: Hoenn: Route 123. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
 | Revive | Shop: Kanto: Celadon City, Cinnabar Island, Four Island, Fuchsia City, Indigo Plateau, Lavender Town, Saffron City, Seven Island, Six Island, Three Island, Trainer Tower, Hoenn: Battle Frontier, Ever Grande City, Fortree City, Lavaridge Town, Lilycove City, Mossdeep City, Sootopolis City, Trainer Hill. Item ball: Kanto: Mt. Moon, Rock Tunnel, Seafoam Islands, Two Island, Johto: Dark Cave, Ice Path, Mt. Mortar, Rocket Hideout, Route 27, Route 46, Route 47, Hoenn: Abandoned Ship, Route 117, Route 120, Route 121. Hidden: Kanto: Safari Zone, Silph Co., Hoenn: Route 109, Route 110, Route 114, Route 120, Route 123. Pickup ability. Wild held item: Zigzagoon (5%) |
-| Rocky Helmet | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Lilycove City |
+| Rock Incense | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Root Fossil | Gift or event: Hoenn: Desert Underpass, Mirage Tower |
-| Rose Incense | Shop: Johto: Goldenrod City |
-| Sablenite | Drop: first HARD rematch win vs. Morty |
-| Sacred Ash | Item ball: Johto: Ruins of Alph. Hidden: Kanto: Navel Rock, Hoenn: Navel Rock. Wild held item: Ho-Oh (100%) |
-| Safety Goggles | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
-| Salamencite | Drop: first HARD rematch win vs. Lance |
-| Sassy Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
-| Sceptilite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Scizorite | Drop: first HARD rematch win vs. Bugsy |
-| Scope Lens | Shop: Hoenn: Battle Frontier. Battle Points: Hoenn: Battle Frontier Exchange Corner |
-| Sea Incense | Shop: Johto: Safari Zone Gate. Item ball: Kanto: Lost Cave, Hoenn: Mt. Pyre |
-| Serious Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
+| Rose Incense | Shop: Johto: Goldenrod City. Shop: Kanto: Celadon City, Hoenn: Lilycove City |
+| Sacred Ash | Item ball: Johto: Ruins of Alph. Hidden: Kanto: Navel Rock, Hoenn: Navel Rock. Wild held item: Ho-Oh (100%). Shards: Hub: Battle Net vendor |
+| Scope Lens | Shop: Hoenn: Battle Frontier. Battle Points: Hoenn: Battle Frontier Exchange Corner. Shards: Hub: Battle Net vendor |
+| Sea Incense | Shop: Johto: Safari Zone Gate. Item ball: Kanto: Lost Cave, Hoenn: Mt. Pyre. Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Shadow Mail | Shop: Hoenn: Sootopolis City. Item ball: Hoenn: Route 110 |
 | Sharp Beak | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Gift or event: Johto: Route 40. Wild held item: Dodrio (5%), Doduo (5%), Fearow (5%), Spearow (5%) |
-| Sharpedonite | Drop: first HARD rematch win vs. Juan |
-| Shed Shell | Wild held item: Seviper (5%), Venomoth (5%) |
+| Shed Shell | Wild held item: Seviper (5%), Venomoth (5%). Shards: Hub: Battle Net vendor |
 | Shell Bell | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Gift or event: Hoenn: Shoal Cave |
 | Shoal Salt | Gift or event: Hoenn: Shoal Cave |
 | Shoal Shell | Gift or event: Hoenn: Shoal Cave |
 | Silk Scarf | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Kanto: Lost Cave. Gift or event: Johto: Route 29, Hoenn: Dewford Town |
 | Silver Powder | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Wild held item: Butterfree (5%) |
-| Slowbronite | Drop: first HARD rematch win vs. Will |
+| Sky Plate | Drop: first HARD rematch win vs. Winona |
 | Smoke Ball | Game Corner prize: Kanto: Celadon City. Item ball: Johto: Goldenrod City. Gift or event: Hoenn: Route 110. Held by an in-game trade Pokémon. Wild held item: Koffing (5%), Weezing (5%) |
-| Snowball | Wild held item: Snorunt (5%) |
+| Smooth Rock | Drop: first HARD rematch win vs. Brock |
 | Soda Pop | Shop: Kanto: Two Island. Gift or event: Kanto: Celadon City, Hoenn: Lilycove City, Route 109 |
 | Soft Sand | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Item ball: Johto: Route 34. Gift or event: Hoenn: Route 109. Wild held item: Diglett (5%), Dugtrio (5%), Nincada (5%), Trapinch (5%) |
 | Soothe Bell | Item ball: Johto: National Park. Hidden: Kanto: Pokémon Tower. Gift or event: Hoenn: Slateport City |
-| Soul Dew | Held by a gift or static Pokémon: Hoenn: Southern Island |
+| Soul Dew | Held by a gift or static Pokémon: Hoenn: Southern Island. Shards: Hub: Battle Net vendor |
 | Spell Tag | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Johto: Mt. Silver. Gift or event: Johto: Blackthorn City. Wild held item: Banette (5%), Duskull (5%), Shuppet (5%) |
-| Star Piece | Item ball: Kanto: Four Island, Mt. Moon, Johto: Dark Cave, Ruins of Alph, Hoenn: Route 108, Route 133, Route 134. Hidden: Kanto: Outcast Island, Resort Gorgeous, Treasure Beach, Hoenn: Underwater. Wild held item: Staryu (5%) |
+| Splash Plate | Drop: first HARD rematch win vs. Juan |
+| Spooky Plate | Drop: first HARD rematch win vs. Phoebe |
+| Star Piece | Item ball: Kanto: Four Island, Mt. Moon, Johto: Dark Cave, Ruins of Alph, Hoenn: Route 108, Route 133, Route 134. Hidden: Kanto: Outcast Island, Resort Gorgeous, Treasure Beach, Hoenn: Underwater. Wild held item: Staryu (5%). Pickup ability |
 | Stardust | Item ball: Kanto: Four Island, S.S. Anne, Johto: Route 47, Ruins of Alph, Hoenn: Route 111. Hidden: Kanto: Bond Bridge, Resort Gorgeous, Route 20, Treasure Beach, Hoenn: Route 106, Route 111, Underwater. Held by an in-game trade Pokémon. Wild held item: Lunatone (50%), Solrock (50%), Staryu (50%) |
-| Steelixite | Drop: first HARD rematch win vs. Jasmine |
 | Sticky Barb | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Wild held item: Cacnea (5%) |
+| Stone Plate | Drop: first HARD rematch win vs. Roxanne |
 | Sun Stone | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Ruin Valley. Gift or event: Hoenn: Mossdeep City. Pickup ability. Wild held item: Solrock (5%) |
 | Super Potion | Shop: Kanto: Celadon City, Cerulean City, Fuchsia City, Lavender Town, Vermilion City, Hoenn: Fallarbor Town, Fortree City, Lavaridge Town, Lilycove City, Mauville City, Petalburg City, Rustboro City, Slateport City, Trainer Hill, Verdanturf Town. Item ball: Kanto: Rocket Hideout, S.S. Anne, Johto: Goldenrod City, Ilex Forest, Route 32, Route 34, Route 42, Slowpoke Well, Hoenn: Route 115. Hidden: Kanto: Route 10, Hoenn: Route 104, Route 116. Pickup ability |
 | Super Repel | Shop: Kanto: Celadon City, Lavender Town, Hoenn: Fallarbor Town, Fortree City, Lavaridge Town, Lilycove City. Item ball: Hoenn: Mt. Pyre, Route 113, Route 119. Hidden: Hoenn: Route 123. Pickup ability |
-| Swampertite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
-| Swift Feather | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Thick Club | Wild held item: Cubone (5%), Marowak (5%) |
 | Thunder Stone | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Power Plant, Hoenn: New Mauville. Hidden: Kanto: Power Plant. Gift or event: Hoenn: Route 124 |
-| Timid Mint | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Goldenrod City, Hoenn: Lilycove City |
 | Tiny Mushroom | Hidden: Kanto: Mt. Moon, Hoenn: Petalburg Woods. Pickup ability. Held by an in-game trade Pokémon. Wild held item: Paras (50%), Parasect (50%), Shroomish (50%) |
+| Toxic Orb | Drop: first HARD rematch win vs. Karen |
+| Toxic Plate | Drop: first HARD rematch win vs. Koga |
 | Tropic Mail | Item ball: Hoenn: Route 110 |
 | Twisted Spoon | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Wild held item: Abra (5%), Kadabra (5%) |
-| Tyranitarite | Drop: first HARD rematch win vs. Sidney |
 | Upgrade | Shop: Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Rocket Warehouse |
-| Venusaurite | Shards: Hub: Battle Net stone vendor. Free starter-line pick: Hub: Battle Net Director |
 | Water Stone | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Mahogany Town, Hoenn: Lilycove City. Item ball: Kanto: Seafoam Islands, Johto: Ruins of Alph, Hoenn: Abandoned Ship. Hidden: Kanto: Seafoam Islands. Gift or event: Hoenn: Route 124 |
+| Wave Incense | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | Wave Mail | Shop: Hoenn: Lilycove City. Item ball: Hoenn: Route 110. Held by an in-game trade Pokémon |
-| Weakness Policy | Shop: Kanto: Celadon City, Hoenn: Lilycove City |
 | White Flute | Item ball: Johto: Route 47. Gift or event: Hoenn: Route 113 |
 | White Herb | Shop: Hub: World Transit hub, Kanto: Celadon City, Hoenn: Battle Frontier, Lilycove City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Gift or event: Hoenn: Route 104. Pickup ability |
 | Wide Lens | Shop: Kanto: Celadon City, Hoenn: Lilycove City. Wild held item: Sableye (5%), Yanma (5%) |
@@ -3419,7 +3266,9 @@ Shops list every place that stocks the item. Key items and HMs already in your B
 | Yellow Flute | Game Corner prize: Kanto: Celadon City. Gift or event: Hoenn: Route 113 |
 | Yellow Scarf | Gift or event: Hoenn: Slateport City |
 | Yellow Shard | Item ball: Hoenn: Route 124. Hidden: Johto: Victory Road, Hoenn: Underwater. Gift or event: Hoenn: Route 124. Reward: HARD rematch wins and Battle Net sims |
+| Zap Plate | Drop: first HARD rematch win vs. Wattson |
 | Zinc | Shop: Hub: World Transit hub, Kanto: Celadon City, Johto: Safari Zone Gate, Hoenn: Battle Frontier, Lilycove City, Slateport City. Battle Points: Hoenn: Battle Frontier Exchange Corner. Item ball: Kanto: Pokémon Mansion, Silph Co., Three Island, Hoenn: Route 119, Route 121, Route 127. Hidden: Kanto: Route 14, Silph Co., Hoenn: Artisan Cave, Mt. Pyre, Route 120, Safari Zone. Gift or event: Kanto: Cerulean City, Hoenn: Slateport City |
+| Zoom Lens | Drop: first HARD rematch win vs. Norman |
 
 ### Poké Balls
 
@@ -3436,7 +3285,7 @@ Shops list every place that stocks the item. Key items and HMs already in your B
 | Love Ball | Gift or event: Johto: Azalea Town |
 | Lure Ball | Gift or event: Johto: Azalea Town |
 | Luxury Ball | Shop: Hub: World Transit hub. Item ball: Hoenn: Abandoned Ship. Gift or event: event: contest hall |
-| Master Ball | Item ball: Hoenn: Aqua Hideout. Gift or event: Hub: World Transit hub, Kanto: Silph Co., Johto: New Bark Town |
+| Master Ball | Item ball: Hoenn: Aqua Hideout. Drop: first HARD rematch win vs. Gary (Kanto Champion). Gift or event: Hub: World Transit hub, Kanto: Silph Co., Johto: New Bark Town |
 | Moon Ball | Gift or event: Johto: Azalea Town |
 | Nest Ball | Shop: Hub: World Transit hub, Hoenn: Verdanturf Town. Item ball: Hoenn: Aqua Hideout, Route 120. Hidden: Kanto: Resort Gorgeous, Rocket Hideout, Rocket Warehouse. Gift or event: Kanto: Water Path |
 | Net Ball | Shop: Hub: World Transit hub, Hoenn: Mossdeep City. Item ball: Hoenn: Mossdeep City. Hidden: Kanto: Outcast Island, Rocket Hideout, Rocket Warehouse. Gift or event: Kanto: Route 12 |
@@ -3583,7 +3432,6 @@ Shops list every place that stocks the item. Key items and HMs already in your B
 | Lift Key | Gift or event: Kanto: Rocket Hideout |
 | Mach Bike | Gift or event: Johto: Goldenrod City, Hoenn: Mauville City |
 | Magma Emblem | Gift or event: Hoenn: Mt. Pyre |
-| Mega Ring | Gift or event: Hub: World Transit hub 2F |
 | Meteorite | Gift or event: Kanto: One Island, Hoenn: Fallarbor Town, Mt. Chimney |
 | Mystery Egg | Gift or event: Johto: Route 30 |
 | Mystic Ticket | Gift or event: Hub: World Transit hub |

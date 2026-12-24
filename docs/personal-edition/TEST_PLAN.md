@@ -1,3 +1,7 @@
+## El juego termina en la 4.ª generación
+
+`AuditGenerationCap.py` es nuevo y `AuditPokedex.py` espera 415 entradas. Cambian los recorridos que usaban megapiedras, mentas, formas regionales o ataques modernos: `BattleNetShardEdges`, `BagRareCandyMoves`, `RelearnerLongLearnset`, `HeldItemTradeEvolution`, `LevelUpSummary`, `EvoMoveLearnChord`, `EvolutionMashStress`, `BattleYesNoFrames`, `ServiceNpcStress`, `RelearnerDeclineHeartScale`, `CutGrassStubble`, `OweApproachLatency`, `OweContactCoordEvent`, `OweStressFuzz`, `LegendWorldGuards`, `SpecialFormsIdentity` y `MartEvoStock`, y las campañas posteriores a la Liga. La lista sigue en 423 recorridos obligatorios. [Informe](CUARTA_GENERACION.md)
+
 ## Isla y casa mejoradas tras la prueba
 
 La lista de recorridos no cambia. `PrivateChaletStats.lua` recorre las explicaciones del ordenador, y `PrivateIslandHome.lua`, los muebles nuevos y el terreno abierto. `VerifyPrivateIsland.py` comprueba que cada roca va con su suelo, que ninguna pared queda suelta, que no hay arena bajo la cascada, que las macetas están en el suelo y que las estanterías tienen sus dos mitades. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)

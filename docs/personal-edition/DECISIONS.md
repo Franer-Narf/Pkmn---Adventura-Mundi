@@ -1,3 +1,7 @@
+## El juego termina en la 4.ª generación
+
+El 24 de diciembre de 2026 Franer pide dejar «hasta la 4° generación de los pokemon que hay», con los opcionales capturables, y quitar megas, formas regionales y el tipo Hada. Después añade que «los objetos y ataques posteriores a la 4 se pueden quitar sin problema» y que no hay que preocuparse de las partidas guardadas. Sustituye al plantel de 430 entradas. Decisiones técnicas: no se añade ninguna especie de la 4.ª que no estuviera; se conservan Cordón Unión, Escama Bella y Piedra Hielo, porque sin ellos no se completa la Pokédex; las habilidades y los Pokémon con disfraz no cambian, salvo el tipo del Eevee con flores; los remolinos los cruza cualquier usuario de Surf, porque pocos Pokémon aprenden Torbellino en la 4.ª y la Guarida Dragón lo exige. [Informe](CUARTA_GENERACION.md)
+
 ## Isla y casa mejoradas tras la prueba
 
 El 24 de diciembre de 2026 Franer juega la ROM de prueba y pide definir mejor las montañas pequeñas de la isla, quitar las rocas que no son de su zona y la arena de la base de la cascada, recolocar cuadros y macetas, completar las estanterías y «ayudar a entender un poco el ordenador del cuarto». No señala sitios concretos, así que Claude revisa la isla y la casa enteras. Decisiones técnicas: ninguna casilla exterior por la que se podía andar se cierra; la explicación va en un menú del propio ordenador, con «Ajustar un Pokémon» como primera opción. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)

@@ -1087,24 +1087,24 @@ src/data/script_menu.h::MultichoiceList_OlivineHarbor#2	SOUTHERN ISLAND	ISLA DEL
 src/data/script_menu.h::MultichoiceList_OlivineHarbor#3	BIRTH ISLAND	ISLA ORIGEN
 src/data/script_menu.h::MultichoiceList_OlivineHarbor#4	FARAWAY ISLAND	ISLA SUPREMA
 src/data/script_menu.h::MultichoiceList_OlivineHarbor#5	BATTLE FRONTIER	FRENTE de BATALLA
-src/data/script_menu.h::MultichoiceList_BnetStarterStone	VENUSAURITE	Venusaurita
-src/data/script_menu.h::MultichoiceList_BnetStarterStone#2	CHARIZARDITE X	Charizardita X
-src/data/script_menu.h::MultichoiceList_BnetStarterStone#3	CHARIZARDITE Y	Charizardita Y
-src/data/script_menu.h::MultichoiceList_BnetStarterStone#4	BLASTOISINITE	Blastoisita
-src/data/script_menu.h::MultichoiceList_BnetStarterStone#5	SCEPTILITE	Sceptilita
-src/data/script_menu.h::MultichoiceList_BnetStarterStone#6	BLAZIKENITE	Blazikenita
-src/data/script_menu.h::MultichoiceList_BnetStarterStone#7	SWAMPERTITE	Swampertita
-src/data/script_menu.h::MultichoiceList_BnetVendorStone	VENUSAURITE{CLEAR_TO 88}35	Venusaurita{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone#2	CHARIZARDITE X{CLEAR_TO 88}35	Charizardita X{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone#3	CHARIZARDITE Y{CLEAR_TO 88}35	Charizardita Y{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone#4	BLASTOISINITE{CLEAR_TO 88}35	Blastoisita{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone#5	SCEPTILITE{CLEAR_TO 88}35	Sceptilita{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone#6	More Stones	Más piedras
-src/data/script_menu.h::MultichoiceList_BnetVendorStone2	BLAZIKENITE{CLEAR_TO 88}35	Blazikenita{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone2#2	SWAMPERTITE{CLEAR_TO 88}35	Swampertita{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone2#3	GARDEVOIRITE{CLEAR_TO 88}35	Gardevoirita{CLEAR_TO 88}35
-src/data/script_menu.h::MultichoiceList_BnetVendorStone2#4	PINSIRITE{CLEAR_TO 88}20	Pinsirita{CLEAR_TO 88}20
-src/data/script_menu.h::MultichoiceList_BnetVendorStone2#5	MAWILITE{CLEAR_TO 88}20	Mawilita{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetStarterStone	LEFTOVERS	Restos
+src/data/script_menu.h::MultichoiceList_BnetStarterStone#2	LIFE ORB	Vidasfera
+src/data/script_menu.h::MultichoiceList_BnetStarterStone#3	CHOICE BAND	Cinta Elección
+src/data/script_menu.h::MultichoiceList_BnetStarterStone#4	CHOICE SPECS	Gafas Elección
+src/data/script_menu.h::MultichoiceList_BnetStarterStone#5	CHOICE SCARF	Bufanda Elección
+src/data/script_menu.h::MultichoiceList_BnetStarterStone#6	FOCUS SASH	Banda Aguante
+src/data/script_menu.h::MultichoiceList_BnetStarterStone#7	EXPERT BELT	Cinta Experto
+src/data/script_menu.h::MultichoiceList_BnetVendorStone	LUCKY EGG{CLEAR_TO 88}35	Huevo Suerte{CLEAR_TO 88}35
+src/data/script_menu.h::MultichoiceList_BnetVendorStone#2	SOUL DEW{CLEAR_TO 88}35	Rocío Bondad{CLEAR_TO 88}35
+src/data/script_menu.h::MultichoiceList_BnetVendorStone#3	PP MAX{CLEAR_TO 88}20	PP Máximos{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetVendorStone#4	RARE CANDY{CLEAR_TO 88}20	Caramelo Raro{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetVendorStone#5	SACRED ASH{CLEAR_TO 88}20	Ceniza Sagrada{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetVendorStone#6	More items	Más objetos
+src/data/script_menu.h::MultichoiceList_BnetVendorStone2	LEFTOVERS{CLEAR_TO 88}20	Restos{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetVendorStone2#2	SCOPE LENS{CLEAR_TO 88}20	Periscopio{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetVendorStone2#3	BRIGHTPOWDER{CLEAR_TO 88}20	Polvo Brillo{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetVendorStone2#4	FOCUS BAND{CLEAR_TO 88}20	Cinta Aguante{CLEAR_TO 88}20
+src/data/script_menu.h::MultichoiceList_BnetVendorStone2#5	SHED SHELL{CLEAR_TO 88}20	Muda Concha{CLEAR_TO 88}20
 src/data/script_menu.h::MultichoiceList_BnetVendorStone2#6	Back	Volver
 src/data/script_menu.h::MultichoiceList_BnetShardColor	RED SHARD	Parte Roja
 src/data/script_menu.h::MultichoiceList_BnetShardColor#2	BLUE SHARD	Parte Azul
@@ -1135,8 +1135,7 @@ src/data/script_menu.h::MultichoiceList_BnetType3#2	PSYCHIC	Psíquico
 src/data/script_menu.h::MultichoiceList_BnetType3#3	ICE	Hielo
 src/data/script_menu.h::MultichoiceList_BnetType3#4	DRAGON	Dragón
 src/data/script_menu.h::MultichoiceList_BnetType3#5	DARK	Siniestro
-src/data/script_menu.h::MultichoiceList_BnetType3#6	FAIRY	Hada
-src/data/script_menu.h::MultichoiceList_BnetType3#7	Back	Volver
+src/data/script_menu.h::MultichoiceList_BnetType3#6	Back	Volver
 src/data/script_menu.h::MultichoiceList_BnetRegion	HOENN	HOENN
 src/data/script_menu.h::MultichoiceList_BnetRegion#2	JOHTO	JOHTO
 src/data/script_menu.h::MultichoiceList_BnetRegion#3	KANTO	KANTO

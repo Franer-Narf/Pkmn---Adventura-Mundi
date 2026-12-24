@@ -1,6 +1,10 @@
+## El juego termina en la 4.ª generación
+
+Los comandos de compilación no cambian. Después de compilar, `python3 test/overworld/AuditGenerationCap.py` comprueba el límite sobre la ROM y las fuentes. [Informe](CUARTA_GENERACION.md)
+
 ## Versión en el menú principal
 
-Los comandos de compilación no cambian. Antes de cada entrega hay que subir `PW_VERSION` en `src/main_menu.c`, que ahora es `v1.8`, para distinguir las copias. [Informe](ATARDECER.md)
+Los comandos de compilación no cambian. Antes de cada entrega hay que subir `PW_VERSION` en `src/main_menu.c`, que ahora es `v1.9`, para distinguir las copias. [Informe](ATARDECER.md)
 
 ## Subida de nivel, Golpe Cabeza y simulación
 

@@ -1252,10 +1252,14 @@ static const struct MenuAction MultichoiceList_OlivineHarbor[] =
 // matching change here.
 static const struct MenuAction MultichoiceList_BnetStarterStone[] =
 {
-    {COMPOUND_STRING("VENUSAURITE")},   {COMPOUND_STRING("CHARIZARDITE X")},
-    {COMPOUND_STRING("CHARIZARDITE Y")},{COMPOUND_STRING("BLASTOISINITE")},
-    {COMPOUND_STRING("SCEPTILITE")},    {COMPOUND_STRING("BLAZIKENITE")},
-    {COMPOUND_STRING("SWAMPERTITE")},   {gText_Exit},
+    {COMPOUND_STRING("LEFTOVERS")},
+    {COMPOUND_STRING("LIFE ORB")},
+    {COMPOUND_STRING("CHOICE BAND")},
+    {COMPOUND_STRING("CHOICE SPECS")},
+    {COMPOUND_STRING("CHOICE SCARF")},
+    {COMPOUND_STRING("FOCUS SASH")},
+    {COMPOUND_STRING("EXPERT BELT")},
+    {gText_Exit},
 };
 
 // Split across two pages on purpose. A static multichoice window is count * 2 tile rows
@@ -1267,18 +1271,22 @@ static const struct MenuAction MultichoiceList_BnetStarterStone[] =
 // BEFORE calling BattleNetVendorStoneFromChoice, since 6 is otherwise a valid stone index.
 static const struct MenuAction MultichoiceList_BnetVendorStone[] =
 {
-    {COMPOUND_STRING("VENUSAURITE{CLEAR_TO 88}35")},    {COMPOUND_STRING("CHARIZARDITE X{CLEAR_TO 88}35")},
-    {COMPOUND_STRING("CHARIZARDITE Y{CLEAR_TO 88}35")}, {COMPOUND_STRING("BLASTOISINITE{CLEAR_TO 88}35")},
-    {COMPOUND_STRING("SCEPTILITE{CLEAR_TO 88}35")},
-    {COMPOUND_STRING("More Stones")},
+    {COMPOUND_STRING("LUCKY EGG{CLEAR_TO 88}35")},
+    {COMPOUND_STRING("SOUL DEW{CLEAR_TO 88}35")},
+    {COMPOUND_STRING("PP MAX{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("RARE CANDY{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("SACRED ASH{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("More items")},
     {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_BnetVendorStone2[] =
 {
-    {COMPOUND_STRING("BLAZIKENITE{CLEAR_TO 88}35")},    {COMPOUND_STRING("SWAMPERTITE{CLEAR_TO 88}35")},
-    {COMPOUND_STRING("GARDEVOIRITE{CLEAR_TO 88}35")},   {COMPOUND_STRING("PINSIRITE{CLEAR_TO 88}20")},
-    {COMPOUND_STRING("MAWILITE{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("LEFTOVERS{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("SCOPE LENS{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("BRIGHTPOWDER{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("FOCUS BAND{CLEAR_TO 88}20")},
+    {COMPOUND_STRING("SHED SHELL{CLEAR_TO 88}20")},
     {COMPOUND_STRING("Back")},
     {gText_Exit},
 };
@@ -1291,8 +1299,9 @@ static const struct MenuAction MultichoiceList_BnetShardColor[] =
 };
 
 // Battle Net P3 menus. The type pages hold 6 types each in sBnetTypes order
-// (src/battle_net.c) - the scripts turn (page, index) into ordinal 0..17, so
-// order here is load-bearing. Index 6 pages, index 7 exits, like the vendor.
+// (src/battle_net.c) - the scripts turn (page, index) into ordinal 0..16, so
+// order here is load-bearing. The row after the types pages and the last one exits;
+// page 3 has five types, so there they are 5 and 6.
 static const struct MenuAction MultichoiceList_BnetSimMenu[] =
 {
     {COMPOUND_STRING("Type Trainer")}, {COMPOUND_STRING("Leader Sim")},
@@ -1326,8 +1335,8 @@ static const struct MenuAction MultichoiceList_BnetType3[] =
 {
     {COMPOUND_STRING("ELECTRIC")}, {COMPOUND_STRING("PSYCHIC")},
     {COMPOUND_STRING("ICE")},      {COMPOUND_STRING("DRAGON")},
-    {COMPOUND_STRING("DARK")},     {COMPOUND_STRING("FAIRY")},
-    {COMPOUND_STRING("Back")},     {gText_Exit},
+    {COMPOUND_STRING("DARK")},     {COMPOUND_STRING("Back")},
+    {gText_Exit},
 };
 
 static const struct MenuAction MultichoiceList_BnetRegion[] =

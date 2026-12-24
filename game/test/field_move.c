@@ -25,6 +25,14 @@ TEST("Field moves use their native learnsets and form-specific compatibility")
     EXPECT(!FieldMove_SpeciesCanUse(SPECIES_LATIOS, FIELD_MOVES_COUNT));
 }
 
+TEST("Whirlpool works for every Surf user and not for land Pokemon")
+{
+    EXPECT(FieldMove_SpeciesCanUse(SPECIES_GYARADOS, FIELD_MOVE_WHIRLPOOL));
+    EXPECT(FieldMove_SpeciesCanUse(SPECIES_KINGDRA, FIELD_MOVE_WHIRLPOOL));
+    EXPECT(FieldMove_SpeciesCanUse(SPECIES_FERALIGATR, FIELD_MOVE_WHIRLPOOL));
+    EXPECT(!FieldMove_SpeciesCanUse(SPECIES_DIGLETT, FIELD_MOVE_WHIRLPOOL));
+}
+
 TEST("The Lati twins retain native field abilities in addition to the three exceptions")
 {
     enum Species species[] = { SPECIES_LATIAS, SPECIES_LATIOS };

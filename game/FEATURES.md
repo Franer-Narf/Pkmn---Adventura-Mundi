@@ -16,7 +16,7 @@ are in [INSTALL.md](INSTALL.md), and every Pokémon and item is in [POKEDEX.md](
 - [Pokémon](#pokémon)
 - [Rematches](#rematches)
 - [Battle Net](#battle-net)
-- [Mega Evolution](#mega-evolution)
+- [Signature items and Shards](#signature-items-and-shards)
 - [World Championship](#world-championship)
 - [Team Rocket ambushes](#team-rocket-ambushes)
 - [Facilities and side activities](#facilities-and-side-activities)
@@ -37,8 +37,7 @@ are in [INSTALL.md](INSTALL.md), and every Pokémon and item is in [POKEDEX.md](
 | Regions | Kanto, Johto and Hoenn, plus the Sevii Islands and the World Transit hub |
 | Badges | 24, eight per region |
 | Leagues | Three Elite Fours and Champions, each with a Hall of Fame |
-| Pokémon | 404 obtainable (383 of the 386 from Generations 1 to 3, plus 21 later relatives) |
-| Mega Evolutions | 39 |
+| Pokémon | 415 obtainable (the 386 from Generations 1 to 3, plus 29 Generation 4 relatives) |
 | Maps | 1,151 (Hoenn 501, Kanto and Sevii 399, Johto 249, hub 2) |
 | Save format | 14 |
 
@@ -70,8 +69,8 @@ the hub. The Charm Curator offers an optional tour.
 | Nurse and PC | Heals the party and opens Pokémon storage. |
 | Front desk | Twelve ball types (Great to Premier, no plain Poké Balls), Full Restore, Max Potion, Max Revive, Full Heal, Max Repel and a free Town Map. |
 | TM vendor | 16 TMs, including Earthquake, Ice Beam, Thunderbolt, Flamethrower, Psychic and Shadow Ball. |
-| Training vendor | Vitamins, PP Up, PP Max, the six feathers and all 21 nature mints. |
-| Battle Depot | Six evolution stones, Everstone, Linking Cord and held items such as Leftovers, the Choice items, Life Orb and Eviolite. |
+| Training vendor | Vitamins, PP Up, PP Max, and the six Power items for EV training. |
+| Battle Depot | Six evolution stones, Everstone, Linking Cord and held items such as Leftovers, the Choice items and Life Orb. |
 | World Tour board | Your badge total out of 24, split by region. |
 | Wardrobe | Change outfit style and colour for free. |
 | Battle Net | A wall terminal, and stairs to the flagship floor after any one championship. |
@@ -132,12 +131,12 @@ Press A to show the destination on the map. Details are in
 
 ## Pokémon
 
-- **Roster.** Generations 1 to 3 only. All 339 Gen 4 to 9 families are compiled out, and
-  `make validate` fails if anything obtainable references one.
-- **Later relatives.** 21 later-generation members of Gen 1 to 3 lines can be obtained, such as
-  Weavile, Magnezone, Leafeon, Gliscor, Mamoswine and Annihilape. A few others (for example
-  Togekiss and Sylveon) are in the data but their evolution item has no source.
-  [POKEDEX.md](POKEDEX.md) has the full list.
+- **Roster.** Generations 1 to 3 with their Generation 4 relatives. All 339 Gen 4 to 9 families are
+  compiled out, and `make validate` fails if anything obtainable references one. Mega Evolutions, regional
+  forms, the Fairy type and every later move and item are left out too.
+- **Generation 4 relatives.** 29 members of Gen 1 to 3 lines, such as Weavile, Magnezone, Leafeon,
+  Togekiss and Gallade. [POKEDEX.md](POKEDEX.md) has the full list.
+- **Learnsets.** Every Pokémon learns its HeartGold and SoulSilver level-up moves.
 - **Catchable starters.** Each region's three starters appear on its first route (Route 1, Route
   29 and Route 101) at about 10% each.
 - **Both choices.** You can take both Mt. Moon fossils and both Saffron Dojo Pokémon.
@@ -154,14 +153,14 @@ Press A to show the destination on the map. Details are in
   Bag like a stone.
 - **Level alternatives.** Friendship, move and partner evolutions also happen at a set level, for
   example Golbat at 32, Chansey at 40 and Piloswine at 45.
-- **Eevee** evolves by stone only: Thunder, Water, Fire, Sun (Espeon), Moon (Umbreon) and Leaf.
+- **Eevee** evolves by stone only: Thunder, Water, Fire, Sun (Espeon), Moon (Umbreon), Leaf and Ice (Glaceon).
 - **Held-item evolutions** (Gligar, Sneasel, Happiny) work at any time of day.
 - **Magneton and Nosepass** evolve with a Thunder Stone, or by levelling up in New Mauville.
 
 ## Rematches
 
 - **Gym leaders.** Once you are a region's Champion, all eight leaders offer rematches with their
-  existing post-League teams. Nineteen of the 24 leaders can Mega Evolve.
+  existing post-League teams.
 - **Leagues.** The Elite Four and Champions retain their regional rematch teams. Steven retains
   his post-League team.
 - **Hoenn Match Call.** Leaders still phone for rematches, and the champion rematch answers them.
@@ -183,26 +182,27 @@ out, and no prize money changes hands.
 - **Terminals.** 50 Pokémon Center lobbies across the three regions, the Sevii Islands, the League
   lobbies, the Battle Frontier and the hub have a wall terminal next to the PC. The old Center
   second floors are sealed.
-- **Flagship floor.** Upstairs in the hub after any one championship: the Director, the stone
+- **Flagship floor.** Upstairs in the hub after any one championship: the Director, the prize
   vendor, the BP clerk, the streak attendant and a records board.
 
-## Mega Evolution
+## Signature items and Shards
 
-- The Battle Net **Director** gives the Mega Ring and one free starter stone of your choice (the
-  seven Kanto and Hoenn starter stones).
-- **Stone drops.** The first HARD win over each of 28 stone-holding leaders and League members
-  gives the stone their team uses. The Kanto Champion rematch adds Mewtwonite X and Y, for 30 stones.
+- The Battle Net **Director** gives ten Red Shards and one free item of your choice: Leftovers, Life
+  Orb, Choice Band, Choice Specs, Choice Scarf, Focus Sash or Expert Belt.
+- **Signature items.** The first HARD win over each of 28 leaders and League members gives one held item
+  that suits their team, such as a type plate, a weather rock or a Toxic Orb. The Kanto Champion rematch gives a
+  Master Ball and a Lucky Egg.
 - **Shards.** HARD leader wins pay one Shard and League wins pay two, every time. The BP clerk
   sells Shards for 4 BP each, and a few are hidden in the world.
-- **Vendor.** Ten stones for Shards: the starter stones and Gardevoirite at 35, Pinsirite and
-  Mawilite at 20.
+- **Vendor.** Ten prizes for Shards: Lucky Egg and Soul Dew at 35; PP Max, Rare Candy, Sacred Ash,
+  Leftovers, Scope Lens, Bright Powder, Focus Band and Shed Shell at 20.
 
 ## World Championship
 
 After all three championships, the registrar in the Battle Dome lobby runs a fixed 15-trainer
 bracket: Red, Blue, Lance, Steven, Wallace, eight Elite Four members, Sabrina and Team Rocket. Red
-is always the other finalist. Each win pays one **Gold Bottle Cap** and the normal Battle Points.
-If the Bag is full the caps wait with the registrar.
+is always the other finalist. Each win pays one **PP Max** and the normal Battle Points.
+If the Bag is full the prizes wait with the registrar.
 
 ## Team Rocket ambushes
 
@@ -228,7 +228,8 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
   badge, the fifth Johto badge or the sixth Hoenn badge.
 - **HM moves can be forgotten** like any other move.
 - **Cut trees and smashed rocks stay cleared** after you leave the map.
-- **Whirlpool** works by walking into a whirlpool after the seventh Johto badge.
+- **Whirlpool** works by walking into a whirlpool after the seventh Johto badge. Any party Pokémon
+  that can Surf can cross it.
 - **Surfing** shows your own Pokémon carrying you.
 - **Fly.** Use the field move to travel to destinations already available on the regional map.
 - **Pokévial.** A key item that fully heals the party twice per charge. Any Pokémon Center nurse
@@ -315,7 +316,7 @@ wardrobe.
 ## Convenience
 
 - **Reusable TMs.**
-- **Nature mints and feathers** at the hub, Lilycove and Goldenrod.
+- **Power items** for EV training at the hub, Celadon, Goldenrod and Lilycove, and berries at the Goldenrod Flower Shop.
 - **Evolution items** on one shelf at the Celadon and Lilycove department stores and in Mahogany.
 - **Move relearner** in the summary screen, including TM moves.
 - **Tutors and in-game trades** can pick a Pokémon from the PC.
@@ -328,7 +329,8 @@ wardrobe.
 
 | Missing | Why |
 |---|---|
-| Gen 4 to 9 Pokémon families | Compiled out. |
+| Gen 4 to 9 Pokémon families, Mega Evolutions and regional forms | Compiled out. |
+| Fairy type, and moves and items from Generation 5 on | No Pokémon, trainer or shop uses them. The Linking Cord, Prism Scale and Ice Stone stay, because offline evolutions need them. |
 | Primal Reversion, Z-Moves, Dynamax, Terastallization | Dynamax and Tera are compiled out. The orbs and Z-Crystals are not placed. |
 | Link play: trading, link battles, Union Room, record mixing, Mystery Gift, wireless minigames | Removed. Pokémon Center second floors are sealed. |
 | Sevii Trainer Tower, Mossdeep Game Corner, Two Island game corner | Closed. |
@@ -354,5 +356,5 @@ game gives them out.
 | `test/overworld/johto-playthrough/run.py --campaign world` | A full three-region playthrough on one save. |
 
 Everything not described here is inherited from pokeemerald-expansion: the modern battle engine
-with the physical and special split, the Fairy type, later-generation moves, abilities and items,
+with the physical and special split and later-generation abilities,
 and its testing tools.

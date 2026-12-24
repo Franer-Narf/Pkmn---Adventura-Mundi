@@ -3,7 +3,7 @@
 
 // Battle Net sim modes (issue #5 P3), passed to DoBattleNetSimBattle /
 // CheckBattleNetRuleParty in VAR_0x8004. Scaling/Monotype also take a type
-// ordinal (0..17, an index into sBnetTypes in src/battle_net.c) in VAR_0x8005.
+// ordinal (0..16, an index into sBnetTypes in src/battle_net.c) in VAR_0x8005.
 #define BNET_MODE_SCALING   0  // player-picked type, 2-4 mons, scaled levels
 #define BNET_MODE_STREAK    1  // random type per round, otherwise like SCALING
 #define BNET_MODE_LV50      2  // any type, 3 mons at Lv50; party must all be <= Lv50
@@ -19,5 +19,8 @@
 // evolution pass recognize a sim: tower-type battles normally pay no EXP, but the sims
 // are the game's training grounds, so they do (money stays untouched).
 #define SPECIAL_BATTLE_BNET_SIM 0xFE
+
+// Shards handed over by the flagship floor Director on the first visit.
+#define BNET_DIRECTOR_SHARDS 10
 
 #endif // GUARD_CONSTANTS_BATTLE_NET_H

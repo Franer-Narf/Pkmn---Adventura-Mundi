@@ -337,14 +337,14 @@ local function catchAndCheck(tag, acceptNickname, fullParty, swapLead)
   return shown
 end
 
--- A level-18 Psyduck, which always obeys with the first Hoenn badge, beats a level-2 Magikarp: far too little EXP for the next level.
+-- A level-18 Squirtle, which always obeys with the first Hoenn badge, beats a level-2 Magikarp: far too little EXP for the next level.
 local function winWithoutLevels()
   local badge = F.sb1() + S.SaveBlock1.flags + 0x94F // 8
   F.w8(badge, F.r8(badge) | 1 << 0x94F % 8) -- FLAG_BADGE01_GET
   for off = 0, PARTY_SIZE * S.Pokemon.size - 4, 4 do F.w32(S.gParties + off, 0) end
   F.w8(S.gPartiesCount, 0)
   local fn = S.ScrCmd_createmon | 1
-  runFieldScript({0x23,fn & 255,(fn >> 8) & 255,(fn >> 16) & 255,fn >> 24,0,6,54,0,18,0,0,0,0,0,0x02})
+  runFieldScript({0x23,fn & 255,(fn >> 8) & 255,(fn >> 16) & 255,fn >> 24,0,6,7,0,18,0,0,0,0,0,0x02})
   F.idle(45)
   local exp = function() local a = S.gParties; return F.r32(a + 32 + F.r8(S.sSubstructOffsets + F.r32(a) % 24) * 12 + 4)
     ~ F.r32(a) ~ F.r32(a + 4) end

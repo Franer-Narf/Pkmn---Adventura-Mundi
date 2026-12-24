@@ -25,7 +25,7 @@ local DEAD = {
   [244] = "RIBBON_SWEET", [236] = "SACHET", [770] = "SCROLL_OF_DARKNESS",
   [771] = "SCROLL_OF_WATERS", [243] = "STAR_SWEET", [238] = "STRAWBERRY_SWEET",
   [221] = "SWEET_APPLE", [800] = "SYRUPY_APPLE", [222] = "TART_APPLE", [801] = "UNREMARKABLE_TEACUP",
-  [235] = "WHIPPED_DREAM",
+  [235] = "WHIPPED_DREAM", [797] = "BLACK_AUGURITE", [795] = "PEAT_BLOCK",
 }
 local MAHOGANY_STATE = S.gSaveblock3 + S.SaveBlock3.regionVars + (0xA080 + 0x11 - 0xA000) * 2
 
@@ -37,7 +37,6 @@ local MARTS = {
   { name = "lilycove_2f", group = 13, map = 17, tiles = { { 7, 4 }, { 7, 5 } }, face = "Down", razor = true,
     new = {218, 219, 220, 215} },
   { name = "mahogany", group = 92, map = 3, tiles = { { 4, 5 }, { 3, 5 } }, face = "Left", razor = true,
-    new = {797, 795},
     setup = function() F.w16(MAHOGANY_STATE, 14) end },
   { name = "hub_depot", group = 100, map = 0, tiles = { { 23, 13 }, { 23, 12 } }, face = "Up", razor = false },
 }

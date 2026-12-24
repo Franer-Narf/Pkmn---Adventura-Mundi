@@ -61,7 +61,7 @@ BattleFrontier_BattleDomeLobby_EventScript_WonChampionship::
 
 BattleFrontier_BattleDomeLobby_EventScript_ClaimChampionshipPrizes::
 	goto_if_eq VAR_WORLD_CHAMPIONSHIP_PRIZES, 0, BattleFrontier_BattleDomeLobby_EventScript_ChampionshipPrizesDone
-	giveitem ITEM_GOLD_BOTTLE_CAP
+	giveitem ITEM_PP_MAX
 	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_BattleDomeLobby_EventScript_ChampionshipPrizePending
 	subvar VAR_WORLD_CHAMPIONSHIP_PRIZES, 1
 	goto BattleFrontier_BattleDomeLobby_EventScript_ClaimChampionshipPrizes
@@ -720,10 +720,10 @@ BattleFrontier_BattleDomeLobby_Text_WonChampionship:
 	.string "CHAMPIONSHIP!\p"
 	.string "You stand unrivaled across all three\n"
 	.string "regions. A true WORLD CHAMPION!\p"
-	.string "You have earned a GOLD BOTTLE CAP!$"
+	.string "You have earned a PP MAX!$"
 
 BattleFrontier_BattleDomeLobby_Text_ChampionshipBagFull:
-	.string "We'd present your GOLD BOTTLE CAP, but\n"
+	.string "We'd present your PP MAX, but\n"
 	.string "your BAG is full!\p"
 	.string "We will keep every unclaimed prize.\p"
 	.string "Make room, then speak to the registrar\n"

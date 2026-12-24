@@ -27,6 +27,7 @@ local S = require("symbols")
 local F = require("lib").new(S, "OweApproachLatency")
 
 local CONTEXT_RUNNING, CONTEXT_WAITING, CONTEXT_SHUTDOWN = 0, 1, 2
+local MOVE_SURF = 57
 local SPECIES_MEWTWO = 150
 local ACTIONS = tonumber(os.getenv("PW_LATENCY_ACTIONS") or "250")
 local CONTACT_BUDGET = 600
@@ -172,7 +173,7 @@ local function walksAfterWildBattle(tag)
 end
 
 local function settle(tag)
-  local battled, wild = false, false
+  local battled, wild, turns = false, false, 0
   for f = 1, SETTLE_BUDGET + BATTLE_BUDGET do
     if not inBattle() and f > SETTLE_BUDGET and not battled then break end
     if inBattle() then
@@ -180,9 +181,12 @@ local function settle(tag)
       battled = true
       if isAction() then
         F.idle(20)
-        if steer(wild and ACTION_RUN or ACTION_FIGHT) then F.press("A", 2) end
+        -- A foe with Mean Look blocks the way out: after three tries, fight instead.
+        turns = turns + 1
+        if steer(wild and turns <= 3 and ACTION_RUN or ACTION_FIGHT) then F.press("A", 2) end
         F.idle(20)
       end
+      F.w16(S.gBattleMons + S.BattlePokemon.moves + 2, MOVE_SURF)
       F.w8(S.gMoveSelectionCursor, 1)
       F.w8(S.gBattleMons + S.BattlePokemon.pp + 1, 10)
       if f % 10 == 0 then F.press("A", 2) else F.idle(1) end

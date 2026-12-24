@@ -544,18 +544,19 @@ local function buildParty(count, lv)
 end
 
 local function scenarioLearn()
-  buildParty(1, 14)
-  if not F.check("learn: wild battle starts", startWild(SPECIES_CHANSEY, 62)) then return end
+  buildParty(1, 12)
+  if not F.check("learn: wild battle starts", startWild(SPECIES_CHANSEY, 68)) then return end
   -- P_ASK_MOVE_CONFIRMATION is FALSE, so No never asks "stop learning?" (Cmd_yesnoboxstoplearningmove
   -- and the evolution scene's MVSTATE_ASK_CANCEL are compiled out of every flow).
   prompts = {
-    -- Level 15 Poison Powder: Yes into the summary, then B out of it with no move picked.
+    -- Level 13 Poison Powder: Yes into the summary, then B out of it with no move picked.
     { match = "Poison", tag = "learn_pp_summary_back", keys = { "Up", "Up", "A" } },
     { match = "Sleep", tag = "learn_sp_b", keys = { "B" } },
-    -- Level 18 Seed Bomb: A and B on the same frame with the cursor on No.
-    { match = "Seed", tag = "learn_sb_chord_no", keys = { "Down", "Down", "AB" } },
-    -- Evolution into Ivysaur at 20 offers Seed Bomb in the evolution scene: Yes, forget move 2.
-    { match = "Seed", tag = "evo_sb_yes", keys = { "Up", "Up", "A" } },
+    { match = "TakeDown", tag = "learn_td_b", keys = { "B" } },
+    -- Level 19 Razor Leaf: A and B on the same frame with the cursor on No.
+    { match = "RazorLeaf", tag = "learn_rl_chord_no", keys = { "Down", "Down", "AB" } },
+    -- Evolution into Ivysaur at 20 offers Razor Leaf in the evolution scene: Yes, forget move 2.
+    { match = "RazorLeaf", tag = "evo_rl_yes", keys = { "Up", "Up", "A" } },
   }
   promptLog = {}
   local h = screens({ "B", "forget2" })
@@ -691,7 +692,7 @@ local function scenarioTrainer()
 end
 
 -- Rare Candy from the bag on an Ivysaur at 31: it evolves in a bag-started evolution scene and
--- Venusaur asks to learn Petal Blizzard over a full moveset. First candy: Yes, then B out of the
+-- Venusaur asks to learn Petal Dance over a full moveset. First candy: Yes, then B out of the
 -- summary. Second candy on the same Venusaur (32 to 33) needs no evolution; a third Ivysaur run
 -- answers Yes and forgets a move.
 local POCKET_ITEMS, ITEM_RARE_CANDY, USM_ICO_BAG = 0, 102, 2

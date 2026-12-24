@@ -27,6 +27,7 @@ if emu.framelimit then emu.framelimit(700000) end -- the longer Spanish dialogue
 
 local OE = S.ObjectEvent
 local OWE_FIRST, OWE_LAST = 249, 252
+local MOVE_SURF = 57
 local SPECIES_MEWTWO = 150
 local VICTORY_ROAD_1F = { 24, 43 }
 local VAR_VICTORY_ROAD_1F_STATE = 0x40C3
@@ -160,7 +161,9 @@ local function trial(state, oweId, k, live)
     local free = hasControl() and not midStep()
     if inBattle() then
       r.battle = true
-      -- How the battle is won is not under test: aim the level 100 Mewtwo at Psystrike.
+      -- How the battle is won is not under test: give the level 100 Mewtwo Surf and
+      -- aim at it.
+      F.w16(S.gBattleMons + S.BattlePokemon.moves + 2, MOVE_SURF)
       F.w8(S.gMoveSelectionCursor, 1)
       if f % 10 == 0 then F.press(f % 70 == 0 and "B" or "A", 2) else F.idle(1) end
     elseif free and onTrigger and live then

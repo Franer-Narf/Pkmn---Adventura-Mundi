@@ -5093,7 +5093,7 @@ Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Sheer Force
 - Earth Power
-- Sludge Wave
+- Sludge Bomb
 - Ice Beam
 - Fire Blast
 
@@ -5102,7 +5102,7 @@ Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Sheer Force
 - Earth Power
-- Sludge Wave
+- Sludge Bomb
 - Ice Beam
 - Thunderbolt
 
@@ -5124,7 +5124,7 @@ Ability: Levitate
 - Crunch
 - Dragon Claw
 
-Rhydon @ Weakness Policy
+Rhydon @ Life Orb
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Rock Head
@@ -7130,7 +7130,7 @@ Double Battle: No
 AI: Basic Trainer / Try To Faint / Check Bad Move / Check Viability / Smart Switching / Force Setup First Turn
 Mugshot: Green
 
-Aerodactyl @ Aerodactylite
+Aerodactyl @ Focus Sash
 Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Rock Head
@@ -7139,11 +7139,11 @@ Ability: Rock Head
 - Earthquake
 - Taunt
 
-Omastar @ White Herb
+Omastar @ Leftovers
 Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Swift Swim
-- Shell Smash
+- Earth Power
 - Hydro Pump
 - Ancient Power
 - Ice Beam
@@ -7166,7 +7166,7 @@ Ability: Sturdy
 - Sucker Punch
 - Explosion
 
-Rhydon @ Eviolite
+Rhydon @ Leftovers
 Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Rock Head
@@ -7227,7 +7227,7 @@ Cloyster @ Focus Sash
 Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Skill Link
-- Shell Smash
+- Surf
 - Icicle Spear
 - Rock Blast
 - Ice Shard
@@ -7250,7 +7250,7 @@ Ability: Water Absorb
 - Thunderbolt
 - Psychic
 
-Gyarados @ Gyaradosite
+Gyarados @ Leftovers
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Intimidate
@@ -7329,7 +7329,7 @@ Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Static
 - Thunderbolt
-- Volt Switch
+- Thunder Wave
 - Taunt
 - Explosion
 
@@ -7339,7 +7339,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Magnet Pull
 - Thunderbolt
 - Flash Cannon
-- Volt Switch
+- Tri Attack
 - Thunder
 
 Jolteon @ Life Orb
@@ -7348,7 +7348,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Volt Absorb
 - Thunderbolt
 - Shadow Ball
-- Volt Switch
+- Signal Beam
 - Thunder Wave
 
 Manectric @ Leftovers
@@ -7357,8 +7357,8 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Lightning Rod
 - Thunderbolt
 - Flamethrower
-- Volt Switch
-- Snarl
+- Thunder Wave
+- Crunch
 
 Electabuzz @ Expert Belt
 Level: 62
@@ -7443,7 +7443,7 @@ Ability: Chlorophyll
 - Sludge Bomb
 - Sleep Powder
 
-Tangela @ Eviolite
+Tangela @ Leftovers
 Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Chlorophyll
@@ -7476,7 +7476,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Effect Spore
 - Giga Drain
 - Sludge Bomb
-- Moonblast
+- Moonlight
 - Sleep Powder
 
 === TRAINER_LEADER_KOGA ===
@@ -7552,7 +7552,7 @@ Ability: Poison Touch
 - Fire Punch
 - Shadow Sneak
 
-Beedrill @ Beedrillite
+Beedrill @ Life Orb
 Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Swarm
@@ -7565,7 +7565,7 @@ Tentacruel @ Black Sludge
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Liquid Ooze
-- Scald
+- Surf
 - Sludge Bomb
 - Rapid Spin
 - Toxic Spikes
@@ -7656,11 +7656,11 @@ Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Flash Fire
 - Flare Blitz
-- Wild Charge
+- Iron Tail
 - Megahorn
 - Bounce
 
-Camerupt @ Weakness Policy
+Camerupt @ Life Orb
 Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Solid Rock
@@ -7669,7 +7669,7 @@ Ability: Solid Rock
 - Flamethrower
 - Ancient Power
 
-Houndoom @ Houndoominite
+Houndoom @ Life Orb
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Flash Fire
@@ -7692,7 +7692,7 @@ Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Intimidate
 - Flare Blitz
-- Wild Charge
+- Thunder Fang
 - Extreme Speed
 - Close Combat
 
@@ -7756,7 +7756,7 @@ Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Regenerator
 - Calm Mind
-- Scald
+- Surf
 - Psychic
 - Slack Off
 
@@ -7766,7 +7766,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Soundproof
 - Nasty Plot
 - Psychic
-- Dazzling Gleam
+- Shadow Ball
 - Baton Pass
 
 Xatu @ Life Orb
@@ -7785,18 +7785,18 @@ Ability: Magic Bounce
 - Calm Mind
 - Psychic
 - Shadow Ball
-- Dazzling Gleam
+- Signal Beam
 
 Gardevoir @ Choice Specs
 Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Trace
 - Psychic
-- Moonblast
+- Thunderbolt
 - Focus Blast
 - Shadow Ball
 
-Alakazam @ Alakazite
+Alakazam @ Life Orb
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Magic Guard
@@ -13991,22 +13991,22 @@ Ability: Thick Fat
 - Toxic
 - Protect
 
-Cloyster @ White Herb
+Cloyster @ Leftovers
 Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Skill Link
-- Shell Smash
+- Surf
 - Icicle Spear
 - Rock Blast
-- Razor Shell
+- Spikes
 
-Piloswine @ Eviolite
+Piloswine @ Leftovers
 Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Thick Fat
 - Stealth Rock
 - Earthquake
-- Icicle Crash
+- Avalanche
 - Ice Shard
 
 Jynx @ Focus Sash
@@ -14105,7 +14105,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Sturdy
 - Stealth Rock
 - Earthquake
-- Heavy Slam
+- Gyro Ball
 - Roar
 
 Hitmonchan @ Life Orb
@@ -14126,7 +14126,7 @@ Ability: Limber
 - Stone Edge
 - Blaze Kick
 
-Steelix @ Rocky Helmet
+Steelix @ Leftovers
 Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Sturdy
@@ -14234,7 +14234,7 @@ Ability: Inner Focus
 - Toxic
 - Roost
 
-Misdreavus @ Eviolite
+Misdreavus @ Leftovers
 Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Levitate
@@ -14247,7 +14247,7 @@ Arbok @ Life Orb
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Intimidate
-- Coil
+- Sucker Punch
 - Gunk Shot
 - Earthquake
 - Crunch
@@ -14261,7 +14261,7 @@ Ability: Levitate
 - Will O Wisp
 - Explosion
 
-Gengar @ Gengarite
+Gengar @ Life Orb
 Level: 75
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Cursed Body
@@ -14378,7 +14378,7 @@ Ability: Multiscale
 - Thunderbolt
 - Roost
 
-Dragonite @ Weakness Policy
+Dragonite @ Life Orb
 Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Multiscale
@@ -14491,7 +14491,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Intimidate
 - Flare Blitz
 - Extreme Speed
-- Wild Charge
+- Thunder Fang
 - Morning Sun
 
 Exeggutor @ Leftovers
@@ -14507,7 +14507,7 @@ Blastoise @ Sitrus Berry
 Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Torrent
-- Shell Smash
+- Flash Cannon
 - Hydro Pump
 - Ice Beam
 - Earthquake
@@ -14625,7 +14625,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Intimidate
 - Flare Blitz
 - Extreme Speed
-- Wild Charge
+- Thunder Fang
 - Morning Sun
 
 Venusaur @ Sitrus Berry

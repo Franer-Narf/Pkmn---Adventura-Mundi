@@ -63,8 +63,8 @@ return function(F, N, C, H)
   -- Vermilion's trash cans and Cinnabar's quiz doors stay open after the first clear.
   rematch('surge', 'VermilionCity_Gym_Frlg', 1, 'ITEM_YELLOW_SHARD', nil)
   rematch('erika', 'CeladonCity_Gym_Frlg', 7, 'ITEM_GREEN_SHARD', nil)
-  rematch('sabrina', 'SaffronCity_Gym_Frlg', 7, 'ITEM_YELLOW_SHARD', 'ITEM_ALAKAZITE', function() return N.goFar(14, 12) end)
-  rematch('koga', 'FuchsiaCity_Gym_Frlg', 7, 'ITEM_GREEN_SHARD', 'ITEM_BEEDRILLITE')
+  rematch('sabrina', 'SaffronCity_Gym_Frlg', 7, 'ITEM_YELLOW_SHARD', 'ITEM_LIGHT_CLAY', function() return N.goFar(14, 12) end)
+  rematch('koga', 'FuchsiaCity_Gym_Frlg', 7, 'ITEM_GREEN_SHARD', 'ITEM_TOXIC_PLATE')
 
   -- A full Items pocket forfeits the shard and holds the stone; the next win pays both.
   beat('pg_misty_full_bag', function()
@@ -82,15 +82,15 @@ return function(F, N, C, H)
     local forfeited, pending = false, false
     for i = seen + 1, #N.transcript do
       forfeited = forfeited or (N.transcript[i]:find('forfeited', 1, true) or N.transcript[i]:find('has perdido las PARTES', 1, true)) ~= nil
-      pending = pending or (N.transcript[i]:find('holding a MEGA STONE', 1, true) or N.transcript[i]:find('te guarda una MEGAPIEDRA', 1, true)) ~= nil
+      pending = pending or (N.transcript[i]:find('holding an item', 1, true) or N.transcript[i]:find('de COMBATE te guarda', 1, true)) ~= nil
     end
     local after = encKey() & 0xFFFF
     for s = 0, cap - 1 do F.w16(ptr + s * 4, saved[s][1]); F.w16(ptr + s * 4 + 2, saved[s][2] ~ after) end
     F.check('full bag: rematch won', wonLast())
     F.check('full bag: shard forfeited', forfeited and qty(C.ITEM_BLUE_SHARD) == s0, tostring(forfeited))
-    F.check('full bag: stone held, not lost', pending and not N.flag(C.FLAG_BNET_STONE_BASE + 23) and N.itemCount(C.ITEM_GYARADOSITE) == 0, tostring(pending))
+    F.check('full bag: stone held, not lost', pending and not N.flag(C.FLAG_BNET_STONE_BASE + 23) and N.itemCount(C.ITEM_ICY_ROCK) == 0, tostring(pending))
   end, function() return F.ow() and N.free() and wonLast() end)
-  rematch('misty', 'CeruleanCity_Gym_Frlg', 3, 'ITEM_BLUE_SHARD', 'ITEM_GYARADOSITE')
+  rematch('misty', 'CeruleanCity_Gym_Frlg', 3, 'ITEM_BLUE_SHARD', 'ITEM_ICY_ROCK')
 
   ------------------------------------------------------------------ Cerulean Cave
   beat('pg_cerulean_cave', function()
@@ -101,20 +101,20 @@ return function(F, N, C, H)
     N.settle()
   end, function() return FL('FLAG_FOUGHT_MEWTWO') and at('CeruleanCave_B1F_Frlg') and F.ow() and N.free() end)
 
-  rematch('brock', 'PewterCity_Gym_Frlg', 1, 'ITEM_GREEN_SHARD', 'ITEM_AERODACTYLITE')
+  rematch('brock', 'PewterCity_Gym_Frlg', 1, 'ITEM_GREEN_SHARD', 'ITEM_SMOOTH_ROCK')
 
   -- Same leader again: the shard pays every win, the stone only once.
   beat('pg_brock_second', function()
     moves()
-    local s0, st0 = qty(C.ITEM_GREEN_SHARD), N.itemCount(C.ITEM_AERODACTYLITE)
+    local s0, st0 = qty(C.ITEM_GREEN_SHARD), N.itemCount(C.ITEM_SMOOTH_ROCK)
     assert(N.talk(1, { side = 1 }), 'Brock')
     N.settle()
     F.check('second rematch shard +1', qty(C.ITEM_GREEN_SHARD) - s0 == 1, string.format('%d -> %d', s0, qty(C.ITEM_GREEN_SHARD)))
-    F.check('second rematch no second stone', N.itemCount(C.ITEM_AERODACTYLITE) == st0, tostring(N.itemCount(C.ITEM_AERODACTYLITE)))
+    F.check('second rematch no second stone', N.itemCount(C.ITEM_SMOOTH_ROCK) == st0, tostring(N.itemCount(C.ITEM_SMOOTH_ROCK)))
   end, function() return F.ow() and N.free() and wonLast() end)
 
   rematch('giovanni', 'ViridianCity_Gym_Frlg', 8, 'ITEM_RED_SHARD', nil)
-  rematch('blaine', 'CinnabarIsland_Gym_Frlg', 8, 'ITEM_RED_SHARD', 'ITEM_HOUNDOOMINITE')
+  rematch('blaine', 'CinnabarIsland_Gym_Frlg', 8, 'ITEM_RED_SHARD', 'ITEM_FLAME_PLATE')
 
   ------------------------------------------------------------------ The League again
   beat('pg_to_league', function()
@@ -132,7 +132,7 @@ return function(F, N, C, H)
   local function leagueRoom(room, member, next)
     local map = 'PokemonLeague_' .. room .. '_Frlg'
     local flag = 'FLAG_DEFEATED_' .. member
-    local stone = member == 'AGATHA' and 'ITEM_GENGARITE' or nil
+    local stone = member == 'AGATHA' and 'ITEM_BLACK_SLUDGE' or nil
     beat('pg_' .. room, function()
       moves()
       if not at(map) then assert(N.travel(map)) end

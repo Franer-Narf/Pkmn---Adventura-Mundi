@@ -652,7 +652,7 @@ function M.new(S, name, opts)
     end
   end
 
-  -- The state that opens World Transit in play: the Hoenn title and 107 Hoenn species, plus the
+  -- The state that opens World Transit in play: the Hoenn title and 106 Hoenn species, plus the
   -- recommendation Oak gives after the Kanto League, which opens the Johto gate.
   function self.grantInternational()
     local flags = sb1() + S.SaveBlock1.flags

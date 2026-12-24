@@ -1,3 +1,7 @@
+## El juego termina en la 4.ª generación
+
+El censo de la ROM acredita 472 IDs habilitados y 415 entradas nacionales, todas obtenibles, con 411 obligatorias. `AuditGenerationCap.py` no encuentra nada posterior a la 4.ª generación en Pokémon, rivales, tiendas, premios ni encuentros, salvo los objetos que se conservan a propósito. [Informe](CUARTA_GENERACION.md)
+
 ## Isla Privada — Auditoría de la isla
 
 La auditoría encontró cinco fallos en la isla y la casa, ya corregidos. [Informe](ISLA_PRIVADA.md)

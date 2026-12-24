@@ -33,16 +33,16 @@ Transit hub**.
 - **Story screen:** open **Story** from the Start menu in the hub or any region. It shows each
   region's status, badges, current chapter, next step and where to go.
   [Controls and coverage](docs/story-progress/README.md).
-- **Roster:** Generations 1 to 3, with family trees intact. All 339 Gen 4 to 9 families are
-  compiled out, and `make validate` fails if a wild table, gift or trainer party references one.
+- **Roster:** Generations 1 to 3 with their Generation 4 relatives. Mega Evolutions, regional forms, the
+  Fairy type and every later Pokémon, move and item are left out. `make validate` fails if a wild table,
+  gift or trainer party references a Gen 4 to 9 family, and `test/overworld/AuditGenerationCap.py` checks the ROM.
   [POKEDEX.md](POKEDEX.md) lists every Pokémon and item with where to get it.
 
 | | |
 |---|---|
 | Regions | 3 (Kanto, Johto, Hoenn), plus the World Transit hub and the Sevii Islands |
 | Badges | 24 (8 per region) |
-| Pokémon | 404 obtainable: 383 of the 386 from Gen 1 to 3, plus 21 later-generation relatives such as Weavile, Magnezone and Leafeon |
-| Mega Evolutions | 39 |
+| Pokémon | 415 obtainable: the 386 from Gen 1 to 3, plus 29 Gen 4 relatives such as Weavile, Magnezone and Leafeon |
 | Maps | 1,151 |
 | Engine | pokeemerald-expansion 1.16.4 dev, untagged upstream master `82598c4d88` (2026-08-23), past the 1.16.3 release (`include/constants/expansion.h`) |
 | ROM | English `adventuramundi.gba` and Spanish `adventuramundi-es.gba`, title `ADV MUNDI`, code `BPEE` |
@@ -58,7 +58,8 @@ Transit hub**.
   teams once you are that region's Champion.
 - **Battle Net.** Simulated battles at a wall terminal in 50 Pokémon Center lobbies, plus a
   flagship floor in the hub with streak and rule rooms.
-- **Mega Evolution.** 39 Megas. Stones come from leader rematch wins and a Shard vendor.
+- **Signature items.** Leaders hand over one held item on the first rematch win, and a vendor trades more
+  for Shards.
 - **World Championship.** A 15-trainer bracket of champions, open after all three Leagues.
 - **Team Rocket ambushes.** Five one-against-two battles with Jessie and James.
 - **Costume Pokémon.** Seven one-off costume Pikachu, Squirtle, Eevee and Totodile to collect.

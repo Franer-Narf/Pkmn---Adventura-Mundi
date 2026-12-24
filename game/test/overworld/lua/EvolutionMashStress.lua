@@ -51,7 +51,7 @@ local SPECIES = {
   NINCADA = 290, NINJASK = 291, SHEDINJA = 292,
 }
 local ITEM_POKE_BALL, ITEM_RARE_CANDY, ITEM_THUNDER_STONE = 1, 102, 213
-local MOVE_PETAL_BLIZZARD, PETAL_BLIZZARD_PP = 572, 15
+local MOVE_PETAL_DANCE, PETAL_DANCE_PP = 80, 10
 local POCKET_ITEMS, POCKET_BALLS = 0, 1
 
 -- Task_EvolutionScene's tState enum (src/evolution_scene.c).
@@ -592,7 +592,7 @@ F.run(function()
     end
   end)
 
-  -- 3. Evolution move into a full moveset: Ivysaur 32 -> Venusaur learns Petal Blizzard.
+  -- 3. Evolution move into a full moveset: Ivysaur 32 -> Venusaur learns Petal Dance.
   for k, variant in ipairs({ { "mashed", nil }, { "B declines", { A = 10, B = 60, dir = 20 } } }) do
     local tag = "forget-move prompt " .. variant[1]
     scenario(tag, function()
@@ -609,13 +609,13 @@ F.run(function()
         local known, foreign, slot = {}, 0, nil
         for _, mv in ipairs(templateMoves.ivy32) do known[mv] = true end
         for s = 1, 4 do
-          if m.moves[s] == MOVE_PETAL_BLIZZARD then slot = s
+          if m.moves[s] == MOVE_PETAL_DANCE then slot = s
           elseif not known[m.moves[s]] then foreign = foreign + 1 end
         end
         F.check(tag .. ": every move is an old move or the offered one", foreign == 0, describe(0))
         if slot then
           F.check(tag .. ": the learned move has its base PP and no inherited PP bonus",
-            m.pp[slot] == PETAL_BLIZZARD_PP and ((m.ppBonuses >> ((slot - 1) * 2)) & 3) == 0,
+            m.pp[slot] == PETAL_DANCE_PP and ((m.ppBonuses >> ((slot - 1) * 2)) & 3) == 0,
             describe(0))
         else
           F.check(tag .. ": declining kept the old moveset intact", m.moves[4] ~= 0, describe(0))

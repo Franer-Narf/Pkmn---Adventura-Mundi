@@ -12,7 +12,7 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "WorldChampionshipStress")
 
-local CAP, TITLE, PENDING, MODE = 134, 0xD73, 0x40E5, 0x40F7
+local PRIZE, TITLE, PENDING, MODE = 72, 0xD73, 0x40E5, 0x40F7
 local STATUS, FRONTIER_FLAGS = 0xCA8, 0xCA9
 local HUB_PASS = 893
 local CHAMPION_FLAGS = { 0xA48, 0xA49, 0xA4A }
@@ -35,10 +35,10 @@ end
 
 local function key() return F.r32(F.sb2() + S.SaveBlock2.encryptionKey) & 0xFFFF end
 
-local function capCount()
+local function prizeCount()
   local ptr, total = F.r32(S.gBagPockets), 0
   for slot = 0, F.pocketCap(0) - 1 do
-    if F.r16(ptr + slot * 4) == CAP then total = total + (F.r16(ptr + slot * 4 + 2) ~ key()) end
+    if F.r16(ptr + slot * 4) == PRIZE then total = total + (F.r16(ptr + slot * 4 + 2) ~ key()) end
   end
   return total
 end
@@ -210,8 +210,8 @@ F.run(function()
     local ok = acceptThenCancel(sc[1], sc[1])
     F.check(sc[2] .. ": dialogue closes", ok)
     F.check(sc[2] .. ": championship mode cleared", var(MODE) == 0, "mode=" .. var(MODE))
-    F.check(sc[2] .. ": no prize or title granted", capCount() == 0 and var(PENDING) == 0 and not flag(TITLE),
-      string.format("caps=%d pending=%d title=%s", capCount(), var(PENDING), tostring(flag(TITLE))))
+    F.check(sc[2] .. ": no prize or title granted", prizeCount() == 0 and var(PENDING) == 0 and not flag(TITLE),
+      string.format("prizes=%d pending=%d title=%s", prizeCount(), var(PENDING), tostring(flag(TITLE))))
     local reached = hubPassReachesHub(sc[1])
     F.check(sc[2] .. ": HUB PASS still reaches the hub", reached,
       string.format("grp=%d map=%d mode=%d", F.grp(), F.mapn(), var(MODE)))
@@ -220,10 +220,10 @@ F.run(function()
   end
 
   result(1, 4)
-  F.check("championship loss grants no cap", capCount() == 0 and var(PENDING) == 0, "caps=" .. capCount())
+  F.check("championship loss grants no prize", prizeCount() == 0 and var(PENDING) == 0, "prizes=" .. prizeCount())
   result(1, 3)
-  F.check("win after a loss grants exactly one cap and the title", capCount() == 1 and var(PENDING) == 0 and flag(TITLE),
-    string.format("caps=%d pending=%d", capCount(), var(PENDING)))
+  F.check("win after a loss grants exactly one prize and the title", prizeCount() == 1 and var(PENDING) == 0 and flag(TITLE),
+    string.format("prizes=%d pending=%d", prizeCount(), var(PENDING)))
   F.check("win clears the championship mode", var(MODE) == 0)
   F.check("HUB PASS works after a completed championship", hubPassReachesHub("after_win"))
   backToLobby("lobby_legacy")

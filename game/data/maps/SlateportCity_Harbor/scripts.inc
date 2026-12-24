@@ -197,7 +197,7 @@ SlateportCity_Harbor_Text_InternationalLocked:
 	.string "TRANSIT, the gateway to KANTO, but\l"
 	.string "you need PROF. BIRCH's permission.\p"
 	.string "He gives it to HOENN LEAGUE\n"
-	.string "CHAMPIONS who have caught 107\l"
+	.string "CHAMPIONS who have caught 106\l"
 	.string "POKéMON from the HOENN POKéDEX.\p"
 	.string "Talk to him in LITTLEROOT TOWN. He'll\n"
 	.string "tell you how many you are missing.$"

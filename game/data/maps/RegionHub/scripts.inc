@@ -328,7 +328,7 @@ RegionHub_EventScript_JohtoLocked::
 RegionHub_Text_InternationalLocked:
 	.string "You need PROF. BIRCH's\n"
 	.string "permission to pass this gate.\p"
-	.string "Win the HOENN LEAGUE, catch 107\n"
+	.string "Win the HOENN LEAGUE, catch 106\n"
 	.string "POKéMON from its POKéDEX and\l"
 	.string "talk to him in LITTLEROOT TOWN.$"
 
@@ -1109,16 +1109,12 @@ RegionHub_Items_BattleDepot::
 	.2byte ITEM_CHOICE_SCARF
 	.2byte ITEM_LIFE_ORB
 	.2byte ITEM_FOCUS_SASH
-	.2byte ITEM_ASSAULT_VEST
-	.2byte ITEM_ROCKY_HELMET
-	.2byte ITEM_EVIOLITE
 	.2byte ITEM_MENTAL_HERB
 	.2byte ITEM_POWER_HERB
 	.2byte ITEM_WHITE_HERB
 	pokemartlistend
 
-@ East-counter Training vendor: vitamins + PP Up/Max + all feathers + all mints
-@ (FLAG_MINTS enable owned by another lane).
+@ East-counter Training vendor: vitamins + PP Up/Max + the six Power items.
 RegionHub_EventScript_VitaminVendor::
 	lock
 	faceplayer
@@ -1139,33 +1135,12 @@ RegionHub_Items_Vitamins::
 	.2byte ITEM_CARBOS
 	.2byte ITEM_PP_UP
 	.2byte ITEM_PP_MAX
-	.2byte ITEM_HEALTH_FEATHER
-	.2byte ITEM_MUSCLE_FEATHER
-	.2byte ITEM_RESIST_FEATHER
-	.2byte ITEM_GENIUS_FEATHER
-	.2byte ITEM_CLEVER_FEATHER
-	.2byte ITEM_SWIFT_FEATHER
-	.2byte ITEM_LONELY_MINT
-	.2byte ITEM_ADAMANT_MINT
-	.2byte ITEM_NAUGHTY_MINT
-	.2byte ITEM_BRAVE_MINT
-	.2byte ITEM_BOLD_MINT
-	.2byte ITEM_IMPISH_MINT
-	.2byte ITEM_LAX_MINT
-	.2byte ITEM_RELAXED_MINT
-	.2byte ITEM_MODEST_MINT
-	.2byte ITEM_MILD_MINT
-	.2byte ITEM_RASH_MINT
-	.2byte ITEM_QUIET_MINT
-	.2byte ITEM_CALM_MINT
-	.2byte ITEM_GENTLE_MINT
-	.2byte ITEM_CAREFUL_MINT
-	.2byte ITEM_SASSY_MINT
-	.2byte ITEM_TIMID_MINT
-	.2byte ITEM_HASTY_MINT
-	.2byte ITEM_JOLLY_MINT
-	.2byte ITEM_NAIVE_MINT
-	.2byte ITEM_SERIOUS_MINT
+	.2byte ITEM_POWER_WEIGHT
+	.2byte ITEM_POWER_BRACER
+	.2byte ITEM_POWER_BELT
+	.2byte ITEM_POWER_LENS
+	.2byte ITEM_POWER_BAND
+	.2byte ITEM_POWER_ANKLET
 	pokemartlistend
 
 

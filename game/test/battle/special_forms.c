@@ -23,7 +23,7 @@ TEST("Special collection forms have their themed types and abilities")
     EXPECT_EQ(GetSpeciesAbility(SPECIES_SQUIRTLE_FIREFIGHTER, 0), ABILITY_FLASH_FIRE);
 
     EXPECT_EQ(GetSpeciesType(SPECIES_EEVEE_FLOWER_CROWN, 0), TYPE_NORMAL);
-    EXPECT_EQ(GetSpeciesType(SPECIES_EEVEE_FLOWER_CROWN, 1), TYPE_FAIRY);
+    EXPECT_EQ(GetSpeciesType(SPECIES_EEVEE_FLOWER_CROWN, 1), TYPE_GRASS);
 
     EXPECT_EQ(GetSpeciesType(SPECIES_TOTODILE_PIRATE, 0), TYPE_WATER);
     EXPECT_EQ(GetSpeciesType(SPECIES_TOTODILE_PIRATE, 1), TYPE_GHOST);
@@ -217,7 +217,6 @@ SINGLE_BATTLE_TEST("Special forms take their second type's immunities")
 
     PARAMETRIZE { species = SPECIES_TOTODILE_PIRATE;    move = MOVE_TACKLE; }
     PARAMETRIZE { species = SPECIES_PIKACHU_BALLOONS;   move = MOVE_EARTHQUAKE; }
-    PARAMETRIZE { species = SPECIES_EEVEE_FLOWER_CROWN; move = MOVE_DRAGON_CLAW; }
     PARAMETRIZE { species = SPECIES_SQUIRTLE_SQUAD;     move = MOVE_PSYCHIC; }
 
     GIVEN {

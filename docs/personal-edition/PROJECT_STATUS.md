@@ -1,3 +1,7 @@
+## El juego termina en la 4.ª generación
+
+Pedido por Franer el 24 de diciembre de 2026 como consulta previa y aprobado por Franer el mismo día. Entra en la v1.9. [Informe](CUARTA_GENERACION.md)
+
 ## Isla y casa mejoradas tras la prueba
 
 Pedido por Franer el 24 de diciembre de 2026 y presente en las dos ROM. Falta que Franer lo pruebe. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)

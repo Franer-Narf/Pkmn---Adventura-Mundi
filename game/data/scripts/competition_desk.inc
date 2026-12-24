@@ -220,13 +220,13 @@ RegionalTournament_Text_WorldLocked:
 	.string "to enter the WORLD CHAMPIONSHIP.$"
 RegionalTournament_Text_WorldAwards:
 	.string "You earned the world title, BP\n"
-	.string "and a GOLD BOTTLE CAP!\p"
-	.string "A CAP that won't fit in your BAG\n"
+	.string "and a PP MAX!\p"
+	.string "A PP MAX that won't fit in your BAG\n"
 	.string "can be collected here later.$"
 RegionalTournament_Text_CapDelivered:
-	.string "You received a GOLD BOTTLE CAP.$"
+	.string "You received a PP MAX.$"
 RegionalTournament_Text_CapUnavailable:
-	.string "Either no CAP is owed, or your\n"
+	.string "Either no prize is owed, or your\n"
 	.string "BAG has no room.$"
 RegionalTournament_Text_Locked:
 	.string "Win this region's POKéMON LEAGUE\n"
