@@ -1,3 +1,7 @@
+## Boda de Franer y Ari
+
+La ROM inglesa ocupa 23.335.792 B y la española 23.448.528 B. EWRAM 239.568 B e IWRAM 28.220 B. La iglesia es un mapa pequeño con sus propios dibujos. [Informe](AYUDANTES.md#boda-de-franer-y-ari)
+
 ## Pagar con efectivo y banco
 
 La ROM inglesa ocupa 23.301.292 B y la española 23.414.500 B. EWRAM 239.564 B e IWRAM 28.216 B. [Informe](BANCO.md)

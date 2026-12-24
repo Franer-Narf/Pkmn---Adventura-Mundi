@@ -1,3 +1,7 @@
+## Boda de Franer y Ari
+
+`Companions.lua` tiene un escenario nuevo, `wedding`. No hay recorridos nuevos en la lista. `VerifyPrivateIsland.py` conoce el mapa de la iglesia, y junto con `VerifyPrivateGarden.py` acepta ya los árboles marcados para Golpe Cabeza, que los hacían fallar. [Informe](AYUDANTES.md#boda-de-franer-y-ari)
+
 ## Colores de los montañeros
 
 `HikerColours.lua` es nuevo y obligatorio. La lista queda en 422 recorridos obligatorios. [Informe](MONTANEROS.md)

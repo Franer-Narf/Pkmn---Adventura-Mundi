@@ -80,3 +80,6 @@
     [OBJ_EVENT_GFX_HOENN_MAY_UNDERWATER] = &gObjectEventGraphicsInfo_MayUnderwater,
     [OBJ_EVENT_GFX_HOENN_MAY_DECORATING] = &gObjectEventGraphicsInfo_MayDecorating,
     [OBJ_EVENT_GFX_WARDROBE] = &gObjectEventGraphicsInfo_Wardrobe,
+    [OBJ_EVENT_GFX_WEDDING_ARI] = &gObjectEventGraphicsInfo_WeddingAri,
+    [OBJ_EVENT_GFX_WEDDING_FRANER] = &gObjectEventGraphicsInfo_WeddingFraner,
+    [OBJ_EVENT_GFX_WEDDING_PRIEST] = &gObjectEventGraphicsInfo_WeddingPriest,

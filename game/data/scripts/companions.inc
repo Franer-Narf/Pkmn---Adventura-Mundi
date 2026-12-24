@@ -15,6 +15,7 @@ Companion_EventScript_Talk::
 	faceplayer
 	callnative Companion_ScrStart
 	goto_if_eq VAR_RESULT, COMPANION_TALK_SUNSET, Companion_EventScript_Sunset
+	goto_if_eq VAR_RESULT, COMPANION_TALK_PROPOSAL, Companion_EventScript_Proposal
 	goto_if_eq VAR_RESULT, COMPANION_TALK_GIFT, Companion_EventScript_Gift
 	goto_if_eq VAR_RESULT, COMPANION_TALK_AGAIN, Companion_EventScript_Again
 	companion_line COMPANION_LINE_GREETING
@@ -45,6 +46,19 @@ Companion_EventScript_Activity:
 
 Companion_EventScript_Goodbye:
 	companion_line COMPANION_LINE_GOODBYE
+	callnative Companion_ScrLeaveForSummit
+	goto_if_eq VAR_RESULT, TRUE, Companion_EventScript_LeaveForSummit
+	release
+	end
+
+Companion_EventScript_LeaveForSummit:
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	setflag FLAG_HIDE_COMPANION
+	removeobject VAR_LAST_TALKED
+	callnative Companion_ScrWaitOnSummit
+	delay 20
+	fadescreenswapbuffers FADE_FROM_BLACK
 	release
 	end
 
@@ -143,14 +157,7 @@ Companion_EventScript_Sunset:
 	companion_text COMPANION_TEXT_SUNSET_ASK, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Companion_EventScript_SunsetNo
 	closemessage
-	fadescreenswapbuffers FADE_TO_BLACK
-	setweather WEATHER_NONE
-	doweather
-	callnative Companion_ScrStartSunset
-	playbgm MUS_HG_NATIONAL_PARK, FALSE
-	delay 40
-	fadescreenswapbuffers FADE_FROM_BLACK
-	delay 60
+	call Companion_EventScript_StartSunset
 	companion_text COMPANION_TEXT_SUNSET_YES
 	closemessage
 	applymovement VAR_LAST_TALKED, Companion_Movement_Heart
@@ -182,6 +189,76 @@ Companion_EventScript_ReadyLine:
 Companion_EventScript_SunsetNo:
 	companion_text COMPANION_TEXT_SUNSET_NO
 	release
+	end
+
+@ Franer and Ari, when they have run out of talks as a couple. Franer proposes, whoever the player is,
+@ and a no can always be thought over: they wait here until the answer is yes.
+Companion_EventScript_Proposal:
+	companion_text COMPANION_TEXT_SUMMIT
+	closemessage
+	call Companion_EventScript_StartSunset
+	companion_text COMPANION_TEXT_PROPOSAL, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Companion_EventScript_ProposalNo
+	setvar VAR_0x8004, (COMPANION_LINES_COUNT + COMPANION_TEXT_PROPOSE)
+	callnative Companion_ScrGetText
+	call_if_eq VAR_RESULT, TRUE, Companion_EventScript_ReadyLine
+	closemessage
+	delay 30
+	applymovement VAR_LAST_TALKED, Companion_Movement_Heart
+	waitmovement 0
+	companion_text COMPANION_TEXT_ACCEPT
+	closemessage
+	applymovement VAR_LAST_TALKED, Companion_Movement_Heart
+	applymovement LOCALID_PLAYER, Companion_Movement_Heart
+	waitmovement 0
+	delay 30
+	callnative Companion_ScrGetMarried
+	fadescreenspeed FADE_TO_BLACK, 4
+	warpsilent MAP_PRIVATE_ISLAND_WEDDING, 7, 5
+	waitstate
+	release
+	end
+
+Companion_EventScript_ProposalNo:
+	companion_text COMPANION_TEXT_NO
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	callnative Companion_ScrEndSunset
+	resetweather
+	doweather
+	fadedefaultbgm
+	delay 40
+	fadescreenswapbuffers FADE_FROM_BLACK
+	release
+	end
+
+@ Evening light and their song, behind a black screen.
+Companion_EventScript_StartSunset:
+	fadescreenswapbuffers FADE_TO_BLACK
+	setweather WEATHER_NONE
+	doweather
+	callnative Companion_ScrStartSunset
+	playbgm MUS_HG_NATIONAL_PARK, FALSE
+	delay 40
+	fadescreenswapbuffers FADE_FROM_BLACK
+	delay 60
+	return
+
+@ Home from the church: the game is saved before the first words of the newlyweds.
+Companion_EventScript_ArriveMarried::
+	setvar VAR_TEMP_1, 0
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_PRIVATE_CHALET1F_COMPANION, Common_Movement_FaceLeft
+	waitmovement 0
+	delay 30
+	forcesave
+	delay 20
+	companion_text COMPANION_TEXT_HOME
+	closemessage
+	applymovement LOCALID_PRIVATE_CHALET1F_COMPANION, Companion_Movement_Heart
+	waitmovement 0
+	releaseall
 	end
 
 Companion_Movement_Heart:

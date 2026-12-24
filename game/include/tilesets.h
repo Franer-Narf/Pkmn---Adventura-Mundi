@@ -11,6 +11,8 @@ extern const struct Tileset gTileset_Building;
 extern const struct Tileset gTileset_BuildingFrlg;
 extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_PrivateChalet;
+extern const struct Tileset gTileset_WeddingChurch;
+extern const struct Tileset gTileset_WeddingChurchSecondary;
 extern const struct Tileset gTileset_PrivateGarden;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_PlayersHouse;

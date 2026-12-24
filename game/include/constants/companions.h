@@ -6,6 +6,7 @@
 #define COMPANION_TALK_MEETING  1
 #define COMPANION_TALK_GIFT     2 // A gift that did not fit in the Bag.
 #define COMPANION_TALK_SUNSET   3
+#define COMPANION_TALK_PROPOSAL 4 // Franer and Ari, on the summit of the island.
 
 // What Companion_ScrGetActivity leaves in VAR_RESULT.
 #define COMPANION_ACTIVITY_CHAT   0
@@ -84,5 +85,41 @@
 #define COMPANION_TEXT_SUNSET_YES            52
 #define COMPANION_TEXT_SUNSET_END            53
 #define COMPANION_TEXTS_COUNT                54
+
+// Columns of gCompanionWeddingTexts (data/text/wedding.inc), only for Franer and Ari.
+#define COMPANION_TEXT_INVITE                        (COMPANION_TEXTS_COUNT + 0)
+#define COMPANION_TEXT_HINT                          (COMPANION_TEXTS_COUNT + 1) // They need the house first.
+#define COMPANION_TEXT_SUMMIT                        (COMPANION_TEXTS_COUNT + 2)
+#define COMPANION_TEXT_PROPOSAL                      (COMPANION_TEXTS_COUNT + 3) // Ends with the question for the player.
+#define COMPANION_TEXT_NO                            (COMPANION_TEXTS_COUNT + 4)
+#define COMPANION_TEXT_PROPOSE                       (COMPANION_TEXTS_COUNT + 5) // Said by a player named Franer.
+#define COMPANION_TEXT_ACCEPT                        (COMPANION_TEXTS_COUNT + 6)
+#define COMPANION_TEXT_HOME                          (COMPANION_TEXTS_COUNT + 7) // Right after the wedding.
+#define COMPANION_TEXT_MARRIED1                      (COMPANION_TEXTS_COUNT + 8)
+#define COMPANION_TEXT_MARRIED2                      (COMPANION_TEXTS_COUNT + 9)
+#define COMPANION_TEXT_MARRIED3                      (COMPANION_TEXTS_COUNT + 10)
+#define COMPANION_TEXT_MARRIED4                      (COMPANION_TEXTS_COUNT + 11)
+#define COMPANION_TEXT_MARRIED5                      (COMPANION_TEXTS_COUNT + 12)
+#define COMPANION_TEXT_MARRIED6                      (COMPANION_TEXTS_COUNT + 13)
+#define COMPANION_TEXT_MARRIED7                      (COMPANION_TEXTS_COUNT + 14)
+#define COMPANION_TEXT_MARRIED8                      (COMPANION_TEXTS_COUNT + 15)
+#define COMPANION_TEXT_GOODBYE_MARRIED1              (COMPANION_TEXTS_COUNT + 16)
+#define COMPANION_TEXT_GOODBYE_MARRIED2              (COMPANION_TEXTS_COUNT + 17)
+#define COMPANION_TEXT_GOODBYE_MARRIED3              (COMPANION_TEXTS_COUNT + 18)
+#define COMPANION_TEXT_GOODBYE_MARRIED4              (COMPANION_TEXTS_COUNT + 19)
+#define COMPANION_TEXT_AGAIN_MARRIED1                (COMPANION_TEXTS_COUNT + 20) // Same day again, away from home.
+#define COMPANION_TEXT_AGAIN_MARRIED2                (COMPANION_TEXTS_COUNT + 21)
+#define COMPANION_TEXT_AGAIN_MARRIED3                (COMPANION_TEXTS_COUNT + 22)
+#define COMPANION_TEXT_AT_HOME1                      (COMPANION_TEXTS_COUNT + 23) // Same day again, in the house.
+#define COMPANION_TEXT_AT_HOME2                      (COMPANION_TEXTS_COUNT + 24)
+#define COMPANION_TEXT_AT_HOME3                      (COMPANION_TEXTS_COUNT + 25)
+#define COMPANION_TEXT_AT_HOME4                      (COMPANION_TEXTS_COUNT + 26)
+#define COMPANION_TEXT_AT_HOME5                      (COMPANION_TEXTS_COUNT + 27)
+#define COMPANION_TEXT_AT_HOME6                      (COMPANION_TEXTS_COUNT + 28)
+#define COMPANION_TEXT_AWAY1                         (COMPANION_TEXTS_COUNT + 29) // Instead of MARRIED* in the meetings around the regions.
+#define COMPANION_TEXT_AWAY2                         (COMPANION_TEXTS_COUNT + 30)
+#define COMPANION_TEXT_AWAY3                         (COMPANION_TEXTS_COUNT + 31)
+#define COMPANION_TEXT_AWAY4                         (COMPANION_TEXTS_COUNT + 32)
+#define COMPANION_WEDDING_TEXTS_COUNT        33
 
 #endif // GUARD_CONSTANTS_COMPANIONS_H

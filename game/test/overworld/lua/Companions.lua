@@ -3,7 +3,7 @@
 --
 --   gate      nobody shows up before the Hoenn League
 --   places    each of the 12 places: the companion stands there with its own palette, talks, the next
---             meeting is booked 2 to 7 game days ahead, a second talk changes nothing, and leaving
+--             meeting is booked 2 to 4 game days ahead, a second talk changes nothing, and leaving
 --             and coming back finds nobody
 --   actions   meetings on many days give all three actions: chat, gift and battle. A gift that does
 --             not fit waits; a lost battle heals the party and leaves the player where they were
@@ -12,6 +12,9 @@
 --   nobody    without the bracelet given, three won Leagues bring no sunset
 --   bracelet  the bracelet, the sunset in Littleroot or on the island, and the days on the island:
 --             outdoors only without the chalet, and also inside it once it is bought
+--   wedding   only Franer and Ari: after their last talk as a couple they meet on the summit, a no can
+--             be thought over, a yes leads to the church, the save and the house, and the talks of
+--             the married couple start. Nobody else is ever asked
 --   oldsave   a save made on a map before it had its companion gets it repaired on Continue
 --
 -- Setup writes story flags, vars and play time and warps; every trigger is real input.
@@ -238,7 +241,7 @@ scenario("places", function(tag, gender)
         F.check(t .. ": the talk ends", play(t, "B").back, where())
         local s, days = state(), var(VAR_NEXT_DAY) - today()
         F.check(t .. ": the meeting is recorded", s.companion == who and s.place == i, string.format("%d at %d", s.companion, s.place))
-        F.check(t .. ": the next one is 2 to 7 days away", days >= 2 and days <= 7, days)
+        F.check(t .. ": the next one is 2 to 4 days away", days >= 2 and days <= 4, days)
         local talks, st, nextDay = var(VAR_TALKS), var(VAR_STATE), var(VAR_NEXT_DAY)
         F.check(t .. ": the second talk ends", play(t, "B").back, where())
         F.check(t .. ": the second talk changes nothing", talks == var(VAR_TALKS) and st == var(VAR_STATE) and nextDay == var(VAR_NEXT_DAY))
@@ -276,7 +279,7 @@ scenario("actions", function(tag, gender)
     if seen.gift and seen.won and seen.lost and seen.chat and i >= 12 then break end
   end
   F.check(tag .. ": chat, gift and battle all happen", seen.chat and seen.gift and seen.won and seen.lost)
-  local n = 0; for d in pairs(days) do n = n + 1; F.check(tag .. ": booked within 2 to 7 days", d >= 2 and d <= 7, d) end
+  local n = 0; for d in pairs(days) do n = n + 1; F.check(tag .. ": booked within 2 to 4 days", d >= 2 and d <= 4, d) end
   F.check(tag .. ": the wait changes", n >= 3, n)
 
   -- A gift that did not fit: whoever has it stays there until it is taken.
@@ -432,6 +435,8 @@ scenario("bracelet", function(tag, gender)
         F.check(t .. ": stands at spot " .. s, isCompanion(objectAt(q[3], q[4]), who))
         F.shot(t .. "_island" .. s)
         F.face("Up")
+        -- Franer and Ari leave for the summit after their fifth talk; the wedding scenario covers that.
+        setVar(VAR_STATE, var(VAR_STATE) & ~(7 << 11))
         F.check(t .. ": a talk at spot " .. s .. " ends", play(t .. "_isla" .. s, "B").back and var(VAR_ISLAND_DAY) == today(), where())
         F.check(t .. ": the island does not book the meetings", var(VAR_NEXT_DAY) == 200)
       end
@@ -571,6 +576,147 @@ scenario("variant", function(tag, gender)
       end
     end
   end
+  for i = 0, 7 do F.w8(F.sb2() + S.SaveBlock2.playerName + i, usual[i]) end
+end)
+
+-- struct CompanionTalks: proposalReady and married, and the state's togetherTalk.
+local function vows() local v = var(VAR_TALKS); return { ready = (v >> 14) & 1, married = (v >> 15) & 1, goodbye = (v >> 9) & 3 } end
+local function talkNumber() return (var(VAR_STATE) >> 11) & 7 end
+local SCRIPT_DATA = 100 -- ScriptContext.data, whose first word is the line on screen
+local SUMMIT, CHURCH, HOME = { 47, 8 }, 6, { 12, 4 }
+local OBJECT_INVISIBLE = 1 << 5 -- second byte of the object's flags
+scenario("wedding", function(tag, gender)
+  local usual = {}
+  for i = 0, 7 do usual[i] = F.r8(F.sb2() + S.SaveBlock2.playerName + i) end
+  for _, id in ipairs({ MET_KANTO, MET_JOHTO, KANTO_DONE, JOHTO_DONE, JOHTO_CHAMPION, ISLAND_OWNED }) do setFlag(id) end
+  -- A couple with one talk left.
+  local function couple(name, chalet)
+    setName(name); setFlag(ISLAND_CHALET, chalet); setFlag(GIFT_WAITING, false)
+    setVar(VAR_STATE, 1 | 1 << 2 | 5 << 8 | 4 << 11 | 1 << 14); setVar(VAR_TALKS, 0); setVar(VAR_ISLAND_DAY, 0)
+    setDay(50)
+  end
+  -- Meets them somewhere in the world, with or without the last talk.
+  local function meet(t)
+    local n, p, o = 0, nil, nil
+    repeat
+      n = n + 1; p = PLACES[1 + n % 2]
+      setVar(VAR_NEXT_DAY, n); visit(p); o = objectAt(p[4], p[5])
+    until isCompanion(o, 1) or n > 30
+    return play(t, "B").back
+  end
+  local function atSummit(t) warp(ISLAND, SUMMIT[1], SUMMIT[2] + 1); F.face("Up"); return isCompanion(objectAt(SUMMIT[1], SUMMIT[2]), 1) end
+
+  couple("Lea", true)
+  F.check(tag .. ": anyone else has the last talk", meet(tag .. "_lea") and talkNumber() == 0, talkNumber())
+  F.check(tag .. ": and no wedding", vows().ready == 0 and not atSummit())
+
+  local name = gender == 1 and "Ari" or "Franer"
+  local t = tag .. "_" .. name
+  couple(name, false)
+  F.check(t .. ": the last talk ends", meet(t .. "_hint"), where())
+  F.check(t .. ": ready, but there is no house yet", vows().ready == 1 and not atSummit())
+  setFlag(ISLAND_CHALET)
+
+  -- The last talk on the island itself: they leave for the summit at once.
+  couple(name, true); setVar(VAR_NEXT_DAY, 200)
+  local spot
+  for d = 1, 30 do
+    setDay(50 + d)
+    spot = SPOTS[islandSpots()[1] or 0]
+    if spot and spot[1] == 0 then break end
+  end
+  warp(ISLAND, spot[3], spot[4] + 1); F.face("Up")
+  F.check(t .. ": the last talk on the island ends", play(t .. "_invite", "B").back and vows().ready == 1, where())
+  F.check(t .. ": they leave the spot", not objectAt(spot[3], spot[4]))
+  local template = F.sb1() + TEMPLATES + (spot[2] - 1) * TEMPLATE_SIZE
+  F.check(t .. ": for the summit", F.r16(template + 4) == SUMMIT[1] and F.r16(template + 6) == SUMMIT[2] and not flag(HIDE_COMPANION))
+  F.check(t .. ": where they wait", atSummit())
+  F.shot(t .. "_summit")
+  local at = {}
+  for _, s in ipairs(islandSpots()) do at[#at + 1] = s end
+  F.check(t .. ": and nowhere else", #at == 0, #at)
+
+  atSummit()
+  F.check(t .. ": a no ends the talk", play(t .. "_no", "B").back, where())
+  F.check(t .. ": and can be thought over", vows().married == 0 and F.r8(S.sSunset) == 0 and isCompanion(objectAt(SUMMIT[1], SUMMIT[2]), 1))
+  F.shot(t .. "_after_no")
+
+  F.w16(S.gSaveAttemptStatus, SENTINEL)
+  F.press("A", 2)
+  local church, hidden, shots, saved, ended, last = false, true, 0, false, false, nil
+  for i = 1, 6000 do
+    -- Control flickers between the arrival and the last scene, which saves.
+    if saved and hasControl() and F.mapn() == 1 then ended = true; break end
+    if i % 40 == 0 and F.reportCrash(t) then break end
+    if F.mapn() == CHURCH and F.ow() then
+      church = true
+      if i % 8 == 0 and F.r8(S.gPaletteFade + 7) & 0x80 == 0 then
+        local o = S.gObjectEvents + F.r8(S.gPlayerAvatar + 5) * S.ObjectEvent.stride
+        hidden = hidden and F.r8(o + 1) & OBJECT_INVISIBLE ~= 0
+      end
+    end
+    saved = saved or F.r16(S.gSaveAttemptStatus) == 1
+    if i % 10 == 0 and shots < 60 then shots = shots + 1; F.shot(string.format("%s_scene%02d", t, shots)) end
+    F.press("A", 2); F.idle(6)
+  end
+  F.check(t .. ": a yes leads to the church", church)
+  F.check(t .. ": the player is only the camera there", hidden)
+  local x, y = F.pos()
+  F.check(t .. ": and home again", ended and F.grp() == 101 and x == HOME[1] and y == HOME[2], where())
+  F.check(t .. ": the game is saved", saved)
+  F.check(t .. ": the partner is there", isCompanion(objectAt(13, 4), 1))
+  F.check(t .. ": in the light of the day", F.r8(S.sSunset) == 0)
+  F.shot(t .. "_home")
+
+  client.reboot_core()
+  F.idle(60)
+  F.check(t .. ": Continue starts at home", F.boot(nil, true) and F.grp() == 101 and F.mapn() == 1, where())
+  F.idle(60); free()
+  F.check(t .. ": married, and the scene does not repeat", vows().married == 1 and hasControl() and F.mapn() == 1, where())
+  F.shot(t .. "_continue")
+  F.check(t .. ": nobody waits on the summit", not atSummit())
+
+  -- They live together: every day in the house or outside it, and another line each time they talk.
+  local function linesAt(spot, tries)
+    local seen, count = {}, 0
+    setVar(VAR_ISLAND_DAY, today())
+    warp({ "Spot", 101, spot[1] }, spot[3], spot[4] + 1); F.face("Up")
+    for i = 1, tries do
+      F.press("A", 2); F.idle(60)
+      local line = F.r32(S.sGlobalScriptContext + SCRIPT_DATA)
+      if i == 1 then F.shot(t .. "_again" .. spot[1]) end
+      if not seen[line] then seen[line] = true; count = count + 1 end
+      free()
+    end
+    return count
+  end
+  local days, inside, outside = 0, nil, nil
+  for d = 1, 12 do
+    setDay(100 + d)
+    local found = islandSpots()
+    local spot = SPOTS[found[1] or 0]
+    if #found == 1 then
+      days = days + 1
+      if spot[1] == 0 then outside = outside or linesAt(spot, 3) else inside = inside or linesAt(spot, 6) end
+    end
+  end
+  F.check(t .. ": on the island every day", days == 12, days)
+  F.check(t .. ": six lines for talking again in the house", inside == 6, inside)
+  F.check(t .. ": three outside", outside == 3, outside)
+
+  setDay(200)
+  for k = 1, 8 do
+    F.check(t .. ": married talk " .. k, talkNumber() == k - 1 and vows().goodbye == (k - 1) % 4, talkNumber())
+    local n, p, o = 0, nil, nil
+    repeat
+      n = n + 1; p = PLACES[1 + (n + k) % 2]
+      setVar(VAR_NEXT_DAY, 10 * k + n); visit(p); o = objectAt(p[4], p[5])
+    until isCompanion(o, 1) or n > 30
+    F.press("A", 2); F.idle(100); F.press("A", 2); F.idle(100); F.shot(t .. "_married" .. k)
+    free(200)
+  end
+  F.check(t .. ": the talks start over", talkNumber() == 0 and vows().goodbye == 0 and vows().married == 1, talkNumber())
+  setVar(VAR_STATE, 0); setVar(VAR_TALKS, 0); setFlag(ISLAND_CHALET, false); setFlag(ISLAND_OWNED, false)
   for i = 0, 7 do F.w8(F.sb2() + S.SaveBlock2.playerName + i, usual[i]) end
 end)
 

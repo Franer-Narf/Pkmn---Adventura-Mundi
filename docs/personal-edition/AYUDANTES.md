@@ -6,7 +6,7 @@ Franer pidió encuentros al azar para mantener la amistad con el rival, con un t
 
 - Los encuentros son con los ayudantes de los tres profesores, no solo con el rival de Hoenn. Felicitan, dan objetos y desafían.
 - Un objeto clave, que se da a quien sea especial, activa los diálogos románticos con esa persona, y acaban juntos.
-- Los encuentros llegan cada 2 a 7 días del juego.
+- Los encuentros llegan cada 2 a 4 días del juego. Al principio eran de 2 a 7; Franer lo cambió el 24 de diciembre de 2026.
 - Si no se da la pulsera, no hay ninguna escena de atardecer.
 - Cuando son pareja se despiden con algún «te quiero», y se la puede encontrar en la isla al azar pero con mucha frecuencia, simplemente estando, con una de las acciones habituales. También puede estar dentro de la casa.
 
@@ -45,6 +45,25 @@ En las dos versiones, el rival da un huevo de Eevee después del primer combate,
 
 Cuando el rival es Franer, su equipo lleva también un Latios en los encuentros posteriores a la Liga, con Pulso Dragón, Psíquico, Rayo y Recuperación. Bruno, Aura y Ari siguen con cinco Pokémon.
 
+## Boda de Franer y Ari
+
+Solo existe en las dos versiones con nombre propio: una chica llamada Ari o un chico llamado Franer. Con cualquier otro nombre, los diálogos de pareja vuelven a empezar como antes.
+
+1. **La invitación** llega al acabar el quinto diálogo de pareja. Pide verse en la cima de la isla. Si el chalet no está comprado, el texto da una pista y la cita espera hasta que lo esté, porque la escena termina en la casa.
+2. **En la cima** la pareja espera siempre, sin sorteo ni otros sitios en la isla. Los encuentros por las regiones continúan. Franer es quien pide matrimonio, lo lleve el jugador o no. El texto cuenta cómo se arrodilla y abre la cajita del anillo. Un no se puede pensar mejor las veces que haga falta.
+3. **La boda** es un paseo de la cámara por la iglesia, de la vidriera al último banco. Oficia un sacerdote, Ari y Franer van vestidos de boda y los bancos están llenos de gente. No hay ningún Pokémon.
+4. **Al terminar** se guarda la partida y se aparece en la planta baja de la casa, con la pareja al lado.
+5. **Casados**, la pareja vive en la isla: está allí todos los días, dentro de la casa, en el patio de delante, junto al lago o en el muelle. La primera charla del día sale de ocho conversaciones, con cuatro despedidas, que se repiten en orden. Si se vuelve a hablar ese día, hay seis frases más en la casa y tres fuera, y nunca sale la misma dos veces seguidas. También valen justo después de la boda.
+6. **De viaje**, los encuentros por las regiones siguen llegando, como los demás, cada 2 a 4 días, con cuatro conversaciones propias de casados.
+
+Cómo está hecho:
+
+- La propuesta y el estado de casados usan los dos bits libres de `struct CompanionTalks`, `proposalReady` y `married`.
+- `Companion_EventScript_Proposal`, en `data/scripts/companions.inc`, lleva la escena de la cima. El mapa `PrivateIsland_Wedding` lleva la de la iglesia, con el jugador invisible como cámara.
+- `PrivateIsland_Chalet1F` guarda con `forcesave` después de la llegada, así que la partida nunca queda dentro de la iglesia.
+- Los textos están en `data/text/wedding.inc`, y su traducción, en `localization/es`.
+- La vidriera y la nave están en los tilesets `wedding_church`, primario y secundario. Los trajes y el sacerdote, en `graphics/wedding`.
+
 ## Datos técnicos
 
 - `src/rival_variant.c` mira el nombre y el sexo cada vez, así que no guarda nada. `gRivalFranerTexts` y `gRivalAriTexts`, en `data/text/rival_variant.inc`, emparejan cada texto con el que lo sustituye, y `StringExpandPlaceholders()` hace el cambio. El nombre de combate, el retrato y el gráfico se cambian al leerlos.
@@ -72,6 +91,8 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 |---|---|
 | `Companions.lua`, con jugador chico y chica, los nombres propios y el huevo | 676/676 en la inglesa y 674/674 en la española |
 | `Companions.lua` con `PW_COMP_NAME=Ari` y `Franer`: pulsera, atardecer e isla completos | 108/108 cada uno, en las dos ROM |
+| Boda: `Companions.lua` completa, con el escenario `wedding` (petición, no, sí, iglesia, guardado, casa, Continuar y diálogos de casados), con chico, con chica y con los nombres Ari y Franer | 367/367 cada uno, en las dos ROM |
+| Boda: `PersonalNameTyped.lua`, `PrivateIslandHome.lua`, `PrivateIslandRoute.lua`, `PrivateIslandJirachi.lua`, `SunsetLight.lua` y `PlayerAppearance.lua` | 48/48, 85/85, 39/39, 23/23, 23/23 y 55/55 en las dos ROM |
 | `EggHatchMash.lua`, `AdventuraEggHatch.lua`, `AdventuraStarterEgg.lua` y `AdventuraStarterEggSteps.lua` | 41/41, 14/14, 11/11 y 12/12 |
 | `AdventuraStarterEggSteps.lua` con una partida creada en la versión anterior: Lati@s ya nacido y huevo de Eevee | 6/6 al crearla y 4/4 al continuarla, con chico y chica, en las dos ROM |
 | `PrivateIslandHome.lua` y `PrivateIslandJirachi.lua` | 85/85 y 23/23 en las dos ROM |
