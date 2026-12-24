@@ -90,7 +90,7 @@ Sobre la ROM española de pruebas de la v1.5 (`9f45b381`) pasan los 422 recorrid
 
 Con la dificultad de `0bad377b`, la partida automática completa Hoenn, Kanto y Johto con ayudas. Johto se atascó una vez en la Ruta 39, por un fallo de la prueba al moverse, y se retomó desde ese punto. Sin ayudas ganó a los ocho líderes de Hoenn: perdió tres veces en el gimnasio de Petra, una en el de Norman, una en el de Vito y Leti y dos con Sixto, donde se paró. Esa partida es anterior a los equipos de `d5bb017d`.
 
-Con los seis grupos de dificultad de la v1.5 (`dae795c6`), la partida automática sin ayudas ganó otra vez a los ocho líderes de Hoenn. Perdió cuatro veces en el gimnasio de Marcial, cinco en el de Norman, dos en el de Alana y una en el del octavo líder, y ninguna en los otros cuatro. Llegó a la Liga con niveles 54 a 58, donde ganó una vez a Sixto y perdió cinco combates, tres con Sixto y dos con Fátima. Se paró ahí, sin terminar la Liga.
+Con los seis grupos de dificultad de la v1.5 (`dae795c6`), la partida automática sin ayudas ganó otra vez a los ocho líderes de Hoenn. Perdió cuatro veces en el gimnasio de Marcial, cinco en el de Norman, dos en el de Alana y una en el del octavo líder, y ninguna en los otros cuatro. Llegó a la Liga con niveles 54 a 58, donde ganó dos veces a Sixto y perdió cinco combates, tres con Sixto y dos con Fátima. Se paró ahí, sin terminar la Liga.
 
 La vuelta anterior dejó dos fallos de 414, los dos de la prueba:
 
