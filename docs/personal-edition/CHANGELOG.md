@@ -1,3 +1,7 @@
+## Barba completa de Night en miniatura
+
+En el mapa, la barba de Night sigue el dibujo de Franer: sube por las patillas y ya no parece una perilla. También pasan a negro los píxeles marrones que quedaban en las piernas. [Informe](ROPA.md)
+
 ## Nueve apariencias
 
 Una chica elige entre cinco apariencias y un chico entre cuatro. Vuelven Aura y Eco con su ropa original, y hay tres opciones más: Summer (Ari de blanco), Winter (Ari de negro con gabardina) y Night (Franer de negro, con el pelo castaño oscuro y barba). Si el jugador es un chico llamado Franer, la rival Ari lleva la gabardina. [Informe](ROPA.md)
