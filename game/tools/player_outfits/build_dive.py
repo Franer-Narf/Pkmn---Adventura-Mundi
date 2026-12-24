@@ -34,9 +34,9 @@ LOOKS = {
 
 RAISE = 8               # the rider sits this much higher than on a Surf mount
 BLOB_FRONT_ROW = 19     # facing the camera or away, the shape hides the legs from here down
-WATER = np.array([24, 72, 152])
-WATER_AMOUNT = 0.12
-LIGHT = np.array([0.90, 0.92, 0.94])
+WATER = np.array([16, 48, 112])
+WATER_AMOUNT = 0.14
+LIGHT = np.array([0.56, 0.62, 0.70])
 SHAPE_COLOUR = (24, 41, 82)     # Emerald's own two tones
 OUTLINE_COLOUR = (0, 0, 0)
 
