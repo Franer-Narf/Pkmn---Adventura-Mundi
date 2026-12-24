@@ -228,8 +228,8 @@ void NewGameInitData(void)
     ClearSecretBases();
     ClearBerryTrees();
     PrivateGarden_InitCrops();
-    SetMoney(&gSaveBlock1Ptr->money, 0);
-    Bank_StartNewGame(); // The starting money is in the bank.
+    SetMoney(&gSaveBlock1Ptr->money, 3000);
+    Bank_StartNewGame();
     SetCoins(0);
     ResetLinkContestBoolean();
     ResetGameStats();

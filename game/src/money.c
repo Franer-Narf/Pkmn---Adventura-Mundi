@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bank.h"
 #include "money.h"
 #include "graphics.h"
 #include "event_data.h"
@@ -6,6 +7,7 @@
 #include "string_util.h"
 #include "text.h"
 #include "menu.h"
+#include "international_string_util.h"
 #include "window.h"
 #include "sprite.h"
 #include "strings.h"
@@ -66,6 +68,8 @@ static const struct SpritePalette sSpritePalette_MoneyLabel =
     .tag = MONEY_LABEL_TAG
 };
 
+static const u8 sText_Bank[] = _("Bank");
+
 u32 GetMoney(u32 *moneyPtr)
 {
     return *moneyPtr ^ gSaveBlock2Ptr->encryptionKey;
@@ -119,12 +123,12 @@ void RemoveMoney(u32 *moneyPtr, u32 toSub)
 
 bool8 IsEnoughForCostInVar0x8005(void)
 {
-    return IsEnoughMoney(&gSaveBlock1Ptr->money, gSpecialVar_0x8005);
+    return Bank_CanPay(gSpecialVar_0x8005);
 }
 
 void SubtractMoneyFromVar0x8005(void)
 {
-    RemoveMoney(&gSaveBlock1Ptr->money, gSpecialVar_0x8005);
+    Bank_Pay(gSpecialVar_0x8005);
 }
 
 void PrintMoneyAmountInMoneyBox(u8 windowId, int amount, u8 speed)
@@ -142,7 +146,7 @@ void PrintMoneyAmount(u8 windowId, u8 x, u8 y, int amount, u8 speed)
 {
     u8 *txtPtr = gStringVar4;
     u32 numDigits = CountDigits(amount);
-    u32 maxDigits = (numDigits > 6) ? MAX_MONEY_DIGITS: 6;
+    u32 maxDigits = max(numDigits, 6); // A total paid from the bank can exceed MAX_MONEY.
     u32 leadingSpaces;
 
     ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, maxDigits);
@@ -168,6 +172,25 @@ void PrintMoneyAmountInMoneyBoxWithBorder(u8 windowId, u16 tileStart, u8 pallete
 void ChangeAmountInMoneyBox(int amount)
 {
     PrintMoneyAmountInMoneyBox(sMoneyBoxWindowId, amount, 0);
+    PrintBankBalanceInMoneyBox(sMoneyBoxWindowId);
+}
+
+// Second line of a four-tile-high money box. The first one is the cash.
+void PrintBankBalanceInMoneyBox(u8 windowId)
+{
+    u32 balance = 0;
+    u32 width = GetWindowAttribute(windowId, WINDOW_WIDTH) * 8;
+    u32 labelWidth = GetStringWidth(FONT_NORMAL, sText_Bank, 0);
+    u32 fontId;
+
+    Bank_GetAccount(&balance);
+    Bank_FormatBalance(gStringVar1, balance);
+    StringExpandPlaceholders(gStringVar4, gText_PokedollarVar1);
+    fontId = GetFontIdToFit(gStringVar4, FONT_NORMAL, 0, width - labelWidth - 2);
+    FillWindowPixelRect(windowId, PIXEL_FILL(1), 0, 16, width, 16);
+    AddTextPrinterParameterized(windowId, FONT_NORMAL, sText_Bank, 0, 17, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(windowId, fontId, gStringVar4,
+        GetStringRightAlignXOffset(fontId, gStringVar4, width), 17, 0, NULL);
 }
 
 u32 CalculateMoneyTextHorizontalPosition(u32 amount)
@@ -179,12 +202,13 @@ void DrawMoneyBox(int amount, u8 x, u8 y)
 {
     struct WindowTemplate template;
 
-    SetWindowTemplateFields(&template, 0, x + 1, y + 1, 10, 2, 15, 8);
+    SetWindowTemplateFields(&template, 0, x + 1, y + 1, 10, 4, 15, 8);
     sMoneyBoxWindowId = AddWindow(&template);
     FillWindowPixelBuffer(sMoneyBoxWindowId, PIXEL_FILL(0));
     PutWindowTilemap(sMoneyBoxWindowId);
     CopyWindowToVram(sMoneyBoxWindowId, COPYWIN_MAP);
     PrintMoneyAmountInMoneyBoxWithBorder(sMoneyBoxWindowId, STD_WINDOW_BASE_TILE_NUM, 14, amount);
+    PrintBankBalanceInMoneyBox(sMoneyBoxWindowId);
     AddMoneyLabelObject((8 * x) + 19, (8 * y) + 11);
 }
 

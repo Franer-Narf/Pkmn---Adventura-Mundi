@@ -146,9 +146,6 @@ local function visit(key, tag)
   return F.check(string.format("%s: %s's gym reached", tag, g.name), warpToCoords(g.g, g.m, g.x, g.y, tag .. "_" .. key), where())
 end
 
--- Prizes go to the bank, not to the cash.
-local function savings() return F.r32(F.sb2() + S.SaveBlock2.bankAccount) & 0x3FFFFFFF end
-
 local function expectNoOffer(key, tag)
   local g = GYMS[key]
   if not visit(key, tag) then return end
@@ -171,17 +168,17 @@ local function expectRematch(key, tag, refuseFirst)
     F.check(string.format("%s: NO to %s starts no battle and keeps the money", tag, g.name),
       r.prompted and not r.battled and F.money() == m0 and hasControl(), where())
   end
-  local m1 = savings()
+  local m1 = F.money()
   local r = talk("yes", tag .. "_" .. key .. "_yes")
   F.check(string.format("%s: %s's rematch is fought and won", tag, g.name), r.prompted and r.battled and r.opp == g.leader and r.outcome == 1,
     string.format("opp=%s outcome=%d", tostring(r.opp), r.outcome))
   F.check(string.format("%s: %s fields a team near the party's level", tag, g.name), r.foeLv >= SCALED_LEVEL, tostring(r.foeLv))
-  local m2 = savings()
+  local m2 = F.money()
   F.check(string.format("%s: %s's rematch pays", tag, g.name), m2 > m1, string.format("%d -> %d", m1, m2))
   F.check(string.format("%s: control returns after %s", tag, g.name), hasControl(), where())
   local again = talk("no", tag .. "_" .. key .. "_again")
   F.check(string.format("%s: %s offers the rematch again, nothing paid twice", tag, g.name),
-    again.prompted and not again.battled and savings() == m2)
+    again.prompted and not again.battled and F.money() == m2)
 end
 
 F.run(function()

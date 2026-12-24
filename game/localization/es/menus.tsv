@@ -2461,6 +2461,7 @@ src/menu_specialized.c::sText_Switch	{SELECT_BUTTON} Switch	{SELECT_BUTTON} Camb
 src/menu_specialized.c::MoveRelearnerDrawHeader	 moves	 
 src/menu_specialized.c::MoveRelearnerDrawHeader#2	Relearn Moves	Recordar movs.
 src/menu_specialized.c::InitMoveRelearnerWindows	Relearn Moves	Recordar movs.
+src/money.c::sText_Bank	Bank	Banco
 src/move_relearner.c::sRelearnTypes[MOVE_RELEARNER_LEVEL_UP_MOVES].label	Level-up	Movs. nivel
 src/move_relearner.c::sRelearnTypes[MOVE_RELEARNER_EGG_MOVES].label	Egg	Movs. huevo
 src/move_relearner.c::sRelearnTypes[MOVE_RELEARNER_TM_MOVES].label	TM	Movs. MT

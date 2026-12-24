@@ -20,7 +20,7 @@ MauvilleCity_GameCorner_EventScript_CoinsClerkOffer::
 	message MauvilleCity_GameCorner_Text_WereYouLookingForCoins
 	waitmessage
 	showmoneybox 0, 0
-	showcoinsbox 1, 6
+	showcoinsbox 1, 7
 	goto MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50
 
 MauvilleCity_GameCorner_EventScript_ChooseCoinsDefault50::

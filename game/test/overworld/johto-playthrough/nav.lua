@@ -2147,14 +2147,9 @@ return function(F, S)
     return F.r32(F.sb1() + O.sb1_money) ~ F.r32(F.r32(P.gSaveBlock2Ptr) + O.sb2_encryptionKey)
   end
 
-  -- Prizes go to the bank. Stands in for the withdrawal at a Center's PC, whose menus BankPC covers.
-  function N.withdraw(limit)
-    local account = F.r32(P.gSaveBlock2Ptr) + O.sb2_bankAccount
-    local cash = N.money()
-    local amount = math.min(F.r32(account) & 0x3FFFFFFF, math.max(0, math.min(limit, 999999) - cash))
-    F.w32(account, F.r32(account) - amount)
-    F.w32(F.sb1() + O.sb1_money, (cash + amount) ~ F.r32(F.r32(P.gSaveBlock2Ptr) + O.sb2_encryptionKey))
-    return N.money()
+  -- Purchases take the cash first and the rest from the bank.
+  function N.spendable()
+    return N.money() + (F.r32(F.r32(P.gSaveBlock2Ptr) + O.sb2_bankAccount) & 0x3FFFFFFF)
   end
 
   function N.debugHeal()

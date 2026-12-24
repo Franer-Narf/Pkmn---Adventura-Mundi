@@ -1,3 +1,7 @@
+## Pagar con efectivo y banco
+
+`Bank_CanPay()` y `Bank_Pay()`, en `src/bank.c`, son la única regla de pago: primero el efectivo y después el banco. Un pago nuevo debe usarlas, no `RemoveMoney()`, que solo queda para lo que se pierde al ser derrotado. `Bank_CreditEarnings()` llena la cartera y pasa el resto al banco. [Informe](BANCO.md)
+
 ## Banco activo desde el inicio
 
 `Bank_StartNewGame()` abre la cuenta en `NewGameInitData()` y `PlayTimeCounter_Start()` llama a `Bank_OpenAccount()` al continuar. `Bank_CreditEarnings()` recibe todo lo ganado en combate y `CreditBattleEarnings()`, en `src/battle_script_commands.c`, elige el mensaje. Las ventas siguen usando `AddMoney()`. [Informe](BANCO.md)

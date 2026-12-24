@@ -35,13 +35,17 @@ local function enterGate(tag)
   return F.ensureFree()
 end
 
-local function toll(start, want, tag)
+local function toll(start, want, tag, bank, wantBank)
+  F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0x80000000 | (bank or 0))
   setVar(VAR_MAHOGANY_TOWN_STATE, 1)
   setMoney(start)
   local free = enterGate(tag)
   F.shot(tag)
+  local account = F.r32(F.sb2() + S.SaveBlock2.bankAccount)
   F.check(string.format("toll with %d leaves %d", start, want), F.money() == want,
     string.format("money=%d at %s", F.money(), where()))
+  F.check(string.format("toll with %d in the bank leaves %d", bank or 0, wantBank or 0),
+    account == (0x80000000 | (wantBank or 0)), string.format("bank=%08X", account))
   F.check(string.format("player is free to move after the toll with %d", start), free, where())
   return free
 end
@@ -52,6 +56,7 @@ F.run(function()
 
   toll(2000, 1500, "pays_full")
   toll(300, 0, "pays_all")
+  toll(300, 0, "pays_with_bank", 1000, 800)
   if toll(0, 0, "broke") then
     F.leg(6, 2)
     F.leg(7, 2)

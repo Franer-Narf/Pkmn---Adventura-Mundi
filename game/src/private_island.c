@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bank.h"
 #include "event_data.h"
+#include "money.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
 #include "overworld.h"
@@ -115,7 +116,7 @@ static u16 GetPurchaseStatus(u16 propertyFlag, u32 price, u32 *balance)
     case BANK_ACCOUNT_INVALID:
         return PRIVATE_ISLAND_PURCHASE_BANK_INVALID;
     case BANK_ACCOUNT_OPEN:
-        return Bank_CanDebit(price) ? PRIVATE_ISLAND_PURCHASE_READY : PRIVATE_ISLAND_PURCHASE_NO_FUNDS;
+        return Bank_CanPay(price) ? PRIVATE_ISLAND_PURCHASE_READY : PRIVATE_ISLAND_PURCHASE_NO_FUNDS;
     }
 
     return PRIVATE_ISLAND_PURCHASE_BANK_INVALID;
@@ -127,8 +128,7 @@ static u16 TryPurchase(u16 propertyFlag, u32 price)
 
     if (status != PRIVATE_ISLAND_PURCHASE_READY)
         return status;
-    if (!Bank_Debit(price))
-        return PRIVATE_ISLAND_PURCHASE_NO_FUNDS;
+    Bank_Pay(price);
 
     // A newly acquired island cannot already have a paid chalet.
     if (propertyFlag == FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED)
@@ -155,7 +155,8 @@ static void Quote(u16 propertyFlag, u32 price)
     if (gSpecialVar_Result == PRIVATE_ISLAND_PURCHASE_READY || gSpecialVar_Result == PRIVATE_ISLAND_PURCHASE_NO_FUNDS)
     {
         Bank_FormatBalance(gStringVar1, price);
-        Bank_FormatBalance(gStringVar2, balance);
+        Bank_FormatBalance(gStringVar2, GetMoney(&gSaveBlock1Ptr->money));
+        Bank_FormatBalance(gStringVar3, balance);
     }
 }
 

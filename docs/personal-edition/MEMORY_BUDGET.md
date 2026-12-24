@@ -1,3 +1,7 @@
+## Pagar con efectivo y banco
+
+La ROM inglesa ocupa 23.301.292 B y la española 23.414.500 B. EWRAM 239.564 B e IWRAM 28.216 B. [Informe](BANCO.md)
+
 ## Banco activo desde el inicio
 
 La ROM inglesa ocupa 23.150.292 B y la española 23.263.488 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios. [Informe](BANCO.md)

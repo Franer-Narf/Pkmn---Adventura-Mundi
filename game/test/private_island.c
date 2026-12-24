@@ -18,7 +18,7 @@ TEST("Private Island rejects purchases without changing the bank, cash or owners
     PARAMETRIZE { bank = 0; champion = TRUE; owned = FALSE; result = PRIVATE_ISLAND_PURCHASE_BANK_CLOSED; }
     PARAMETRIZE { bank = 1; champion = TRUE; owned = FALSE; result = PRIVATE_ISLAND_PURCHASE_BANK_INVALID; }
     PARAMETRIZE { bank = 0xFFFFFFFFu; champion = TRUE; owned = FALSE; result = PRIVATE_ISLAND_PURCHASE_BANK_INVALID; }
-    PARAMETRIZE { bank = 0x80000000u | (PRIVATE_ISLAND_PRICE - 1); champion = TRUE; owned = FALSE; result = PRIVATE_ISLAND_PURCHASE_NO_FUNDS; }
+    PARAMETRIZE { bank = 0x80000000u | (PRIVATE_ISLAND_PRICE - MAX_MONEY - 1); champion = TRUE; owned = FALSE; result = PRIVATE_ISLAND_PURCHASE_NO_FUNDS; }
     PARAMETRIZE { bank = 0x80000000u | PRIVATE_ISLAND_PRICE; champion = TRUE; owned = TRUE; result = PRIVATE_ISLAND_PURCHASE_OWNED; }
 
     if (champion)
@@ -39,9 +39,10 @@ TEST("Private Island rejects purchases without changing the bank, cash or owners
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), MAX_MONEY);
 }
 
-TEST("Private Island charges the bank exactly once without an international permit")
+TEST("Private Island takes the cash and the rest from the bank exactly once without an international permit")
 {
     u32 funds, balance;
+    PARAMETRIZE { funds = PRIVATE_ISLAND_PRICE - 12345; }
     PARAMETRIZE { funds = PRIVATE_ISLAND_PRICE; }
     PARAMETRIZE { funds = PRIVATE_ISLAND_PRICE + 1; }
     PARAMETRIZE { funds = MAX_BANK_BALANCE; }
@@ -59,8 +60,8 @@ TEST("Private Island charges the bank exactly once without an international perm
     EXPECT(PrivateIsland_CanTravel());
     EXPECT_EQ(PrivateIsland_TryPurchase(), PRIVATE_ISLAND_PURCHASE_OWNED);
     EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
-    EXPECT_EQ(balance, funds - PRIVATE_ISLAND_PRICE);
-    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 12345);
+    EXPECT_EQ(balance, funds - (PRIVATE_ISLAND_PRICE - 12345));
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 0);
     EXPECT(!FlagGet(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED));
 }
 
@@ -75,7 +76,7 @@ TEST("Chalet requires the League, owned island, valid account and full funds")
     PARAMETRIZE { champion = TRUE; island = FALSE; chalet = TRUE; bank = 0x80000000u | PRIVATE_ISLAND_CHALET_PRICE; result = PRIVATE_ISLAND_PURCHASE_ISLAND_NEEDED; }
     PARAMETRIZE { champion = TRUE; island = TRUE; chalet = FALSE; bank = 0; result = PRIVATE_ISLAND_PURCHASE_BANK_CLOSED; }
     PARAMETRIZE { champion = TRUE; island = TRUE; chalet = FALSE; bank = 1; result = PRIVATE_ISLAND_PURCHASE_BANK_INVALID; }
-    PARAMETRIZE { champion = TRUE; island = TRUE; chalet = FALSE; bank = 0x80000000u | (PRIVATE_ISLAND_CHALET_PRICE - 1); result = PRIVATE_ISLAND_PURCHASE_NO_FUNDS; }
+    PARAMETRIZE { champion = TRUE; island = TRUE; chalet = FALSE; bank = 0x80000000u | (PRIVATE_ISLAND_CHALET_PRICE - MAX_MONEY - 1); result = PRIVATE_ISLAND_PURCHASE_NO_FUNDS; }
     PARAMETRIZE { champion = TRUE; island = TRUE; chalet = TRUE; bank = 0x80000000u | PRIVATE_ISLAND_CHALET_PRICE; result = PRIVATE_ISLAND_PURCHASE_OWNED; }
 
     if (champion)
@@ -101,9 +102,10 @@ TEST("Chalet requires the League, owned island, valid account and full funds")
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), MAX_MONEY);
 }
 
-TEST("Chalet is paid exactly once and keeps island ownership and cash")
+TEST("Chalet is paid exactly once, cash first, and keeps island ownership")
 {
     u32 funds, balance;
+    PARAMETRIZE { funds = PRIVATE_ISLAND_CHALET_PRICE - 12345; }
     PARAMETRIZE { funds = PRIVATE_ISLAND_CHALET_PRICE; }
     PARAMETRIZE { funds = MAX_BANK_BALANCE; }
 
@@ -121,8 +123,8 @@ TEST("Chalet is paid exactly once and keeps island ownership and cash")
     EXPECT(PrivateIsland_CanTravel());
     EXPECT_EQ(PrivateIsland_TryPurchaseChalet(), PRIVATE_ISLAND_PURCHASE_OWNED);
     EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
-    EXPECT_EQ(balance, funds - PRIVATE_ISLAND_CHALET_PRICE);
-    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 12345);
+    EXPECT_EQ(balance, funds - (PRIVATE_ISLAND_CHALET_PRICE - 12345));
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 0);
     EXPECT(!FlagGet(FLAG_ADVENTURA_INTERNATIONAL_UNLOCKED));
 }
 

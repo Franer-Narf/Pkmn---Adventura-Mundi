@@ -7,8 +7,6 @@
 #define BANK_AUTO_SAVE_DISABLED_BIT (1u << 30) // Ignored since v1.4. Older files may have it set.
 #define BANK_BALANCE_MASK (BANK_AUTO_SAVE_DISABLED_BIT - 1)
 
-#define BANK_NEW_GAME_BALANCE 3000u
-
 #define BANK_REGIONAL_CHAMPIONSHIP_PRIZE 10000000u
 #define BANK_WORLD_CHAMPIONSHIP_PRIZE 30000000u
 
@@ -23,7 +21,7 @@ enum BankAccountStatus
 void Bank_UpdateInterest(void);
 // Settles pending interest. Closed reports zero; invalid leaves the output untouched.
 enum BankAccountStatus Bank_GetAccount(u32 *balance);
-// Discards the account of the previous file and opens one with the starting money.
+// Discards the account of the previous file and opens an empty one.
 void Bank_StartNewGame(void);
 // Opening starts the interest clock. Reopening retains its existing progress.
 // Every file is opened when play starts, so only an invalid account can fail.
@@ -36,14 +34,20 @@ bool32 Bank_Debit(u32 amount);
 
 enum BankEarnings
 {
-    BANK_EARNINGS_CASH,  // No usable account.
-    BANK_EARNINGS_BANK,
-    BANK_EARNINGS_SPLIT, // The account is full and the rest went to the wallet.
+    BANK_EARNINGS_CASH,
+    BANK_EARNINGS_BANK,  // The wallet was already full.
+    BANK_EARNINGS_SPLIT, // The wallet filled up and the rest went to the bank.
 };
 
-// Money earned in battle goes to the bank. Sales pay cash and do not use this.
+// Money earned in battle is cash. What does not fit in the wallet goes to the bank.
 // The outputs are the amounts actually credited.
 enum BankEarnings Bank_CreditEarnings(u32 amount, u32 *cashCredited, u32 *bankCredited);
+
+// Purchases take the cash first and the rest from the bank.
+u32 Bank_GetSpendable(void);
+bool32 Bank_CanPay(u32 cost);
+// Takes everything when the cost is higher than the spendable money.
+void Bank_Pay(u32 cost);
 
 enum BankChampionship
 {

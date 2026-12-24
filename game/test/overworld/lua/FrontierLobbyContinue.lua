@@ -182,7 +182,7 @@ F.run(function()
 
   case("Safari soft reset", function()
     local z = SAFARI
-    F.setMoney(5000) -- The new game keeps its money in the bank.
+    F.setMoney(5000)
     if not F.check("Safari: warp to the Hoenn entrance", warp(z.entG, z.entM, 2, "safari_ent"), where()) then return end
     awaitControl(600)
     -- The Hoenn attendant wants a Pokeblock case.

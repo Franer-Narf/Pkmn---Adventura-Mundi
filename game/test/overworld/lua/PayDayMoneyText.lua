@@ -1,7 +1,7 @@
--- Pay Day payout message against the real bank delta.
+-- Pay Day payout message against the real wallet delta.
 -- gPaydayMoney is a u16 pot capped at 65535, but Cmd_givepaydaymoney multiplies it by the money
 -- multiplier (Amulet Coin or Luck Incense, Happy Hour) before paying, so the payout can exceed
--- 65535. The "picked up" line must print the amount actually added to the bank.
+-- 65535. The "picked up" line must print the amount actually added to the wallet.
 -- Setup: a level 10 Meowth holding an Amulet Coin knows only Pay Day and faces a level 2 wild
 -- Pidgey. The pot is seeded to 40000 after the battle starts, standing in for many earlier Pay
 -- Day uses in a long battle. Move choice and the post-battle messages use real input.
@@ -106,10 +106,10 @@ F.run(function()
     F.idle(1)
   end
   F.check("battle returns to the field", F.ow())
-  local delta = B.word() - (0x80000000 | (checkBank and 888 or 0))
-  F.check("Pay Day leaves the wallet alone", F.money() == WALLET, "money=" .. F.money())
+  local delta = F.money() - WALLET
+  F.check("Pay Day leaves the bank alone", B.word() == (0x80000000 | (checkBank and 888 or 0)), string.format("bank=%08X", B.word()))
   F.check("Amulet Coin doubled a payout past the u16 range", delta >= 2 * SEED, "delta=" .. delta)
   F.check("Pay Day message was shown", printed ~= nil)
-  F.check("Pay Day message prints the bank delta", printed == delta, "printed=" .. tostring(printed) .. " delta=" .. delta)
+  F.check("Pay Day message prints the wallet delta", printed == delta, "printed=" .. tostring(printed) .. " delta=" .. delta)
   F.finish()
 end)

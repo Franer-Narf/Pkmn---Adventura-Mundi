@@ -1,4 +1,5 @@
 #include "global.h"
+#include "bank.h"
 #include "coins.h"
 #include "event_data.h"
 #include "money.h"
@@ -96,14 +97,14 @@ void BuyGameCornerCoins(void)
     {
         gSpecialVar_Result = BUY_COINS_CASE_FULL;
     }
-    else if (!IsEnoughMoney(&gSaveBlock1Ptr->money, cost))
+    else if (!Bank_CanPay(cost))
     {
         gSpecialVar_Result = BUY_COINS_NO_MONEY;
     }
     else
     {
         AddCoins(coins);
-        RemoveMoney(&gSaveBlock1Ptr->money, cost);
+        Bank_Pay(cost);
         gSpecialVar_Result = BUY_COINS_OK;
     }
 }

@@ -703,7 +703,8 @@ LilycoveCity_Harbor_Text_PleaseBoard:
 
 LilycoveCity_Harbor_Text_PrivateIslandQuote:
 	.string "Price: ¥{STR_VAR_1}\n"
-	.string "Bank balance: ¥{STR_VAR_2}\p"
+	.string "Cash: ¥{STR_VAR_2}\l"
+	.string "Bank balance: ¥{STR_VAR_3}\p"
 	.string "Would you like to buy\n"
 	.string "PRIVATE ISLAND?$"
 
@@ -721,12 +722,13 @@ LilycoveCity_Harbor_Text_PrivateIslandBankInvalid:
 	.string "You have not been charged.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandNoFunds:
-	.string "Your bank balance isn't enough\n"
+	.string "You don't have enough money\n"
 	.string "for this purchase.$"
 
 LilycoveCity_Harbor_Text_ChaletQuote:
 	.string "Price: ¥{STR_VAR_1}\n"
-	.string "Bank balance: ¥{STR_VAR_2}\p"
+	.string "Cash: ¥{STR_VAR_2}\l"
+	.string "Bank balance: ¥{STR_VAR_3}\p"
 	.string "Would you like to buy the chalet?$"
 
 LilycoveCity_Harbor_Text_ChaletPurchased:

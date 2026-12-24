@@ -336,8 +336,8 @@ F.run(function()
   F.check("over: the outfit is the intro's pick, not the played file's", F.r16(F.sb1() + S.SaveBlock1.vars
     + (VAR_PLAYER_PALETTE - 0x4000) * 2) == 18)
   F.check("over: party is empty", F.r8(S.gPartiesCount) == 0, "count=" .. F.r8(S.gPartiesCount))
-  F.check("over: no cash and the new-game 3000 in the bank", F.money() == 0
-    and F.r32(F.sb2() + S.SaveBlock2.bankAccount) == (0x80000000 | 3000),
+  F.check("over: the new-game 3000 in cash and an empty bank", F.money() == 3000
+    and F.r32(F.sb2() + S.SaveBlock2.bankAccount) == 0x80000000,
     string.format("money=%d bank=%08X", F.money(), F.r32(F.sb2() + S.SaveBlock2.bankAccount)))
   F.check("over: region is unset until a gate", F.r8(F.sb2() + S.SaveBlock2.currentRegion) == 0,
     "region=" .. F.r8(F.sb2() + S.SaveBlock2.currentRegion))

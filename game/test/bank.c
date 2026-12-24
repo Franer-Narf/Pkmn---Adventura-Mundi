@@ -115,7 +115,7 @@ TEST("Bank preserves invalid account words and refuses all operations")
     EXPECT_EQ(gSaveBlock2Ptr->bankAccount, word);
 }
 
-TEST("A new game discards the previous account and starts with the money in the bank")
+TEST("A new game discards the previous account and opens an empty one")
 {
     u32 word, balance;
     PARAMETRIZE { word = 0; }
@@ -127,29 +127,26 @@ TEST("A new game discards the previous account and starts with the money in the 
     gSaveBlock2Ptr->bankInterestDay.low = 5000;
     Bank_StartNewGame();
     EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
-    EXPECT_EQ(balance, 3000);
-
-    gSaveBlock2Ptr->playTimeMinutes = 30;
-    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
-    EXPECT_EQ(balance, 3060);
+    EXPECT_EQ(balance, 0);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, BANK_ACCOUNT_OPEN_BIT);
 }
 
-TEST("Battle earnings go whole to the bank and only overflow into the wallet")
+TEST("Battle earnings are cash and only overflow into the bank")
 {
     u32 word, amount, wallet, expectedBank, expectedCash, saved, kept;
     enum BankEarnings expected;
     u32 open = BANK_ACCOUNT_OPEN_BIT;
     u32 optedOut = BANK_ACCOUNT_OPEN_BIT | BANK_AUTO_SAVE_DISABLED_BIT;
-    PARAMETRIZE { word = open; amount = 101; wallet = 11; expectedBank = 101; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
-    PARAMETRIZE { word = open | 19; amount = 1; wallet = 0; expectedBank = 1; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
-    PARAMETRIZE { word = optedOut | 19; amount = 101; wallet = 11; expectedBank = 101; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
-    PARAMETRIZE { word = open; amount = 0; wallet = 11; expectedBank = 0; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
-    PARAMETRIZE { word = open; amount = 101; wallet = MAX_MONEY; expectedBank = 101; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
-    PARAMETRIZE { word = open | (MAX_BANK_BALANCE - 101); amount = 101; wallet = 0; expectedBank = 101; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
-    PARAMETRIZE { word = open | (MAX_BANK_BALANCE - 1); amount = 101; wallet = 0; expectedBank = 1; expectedCash = 100; expected = BANK_EARNINGS_SPLIT; }
-    PARAMETRIZE { word = open | MAX_BANK_BALANCE; amount = 101; wallet = 0; expectedBank = 0; expectedCash = 101; expected = BANK_EARNINGS_SPLIT; }
+    PARAMETRIZE { word = open; amount = 101; wallet = 11; expectedBank = 0; expectedCash = 101; expected = BANK_EARNINGS_CASH; }
+    PARAMETRIZE { word = open | MAX_BANK_BALANCE; amount = 101; wallet = 0; expectedBank = 0; expectedCash = 101; expected = BANK_EARNINGS_CASH; }
+    PARAMETRIZE { word = open; amount = 0; wallet = 11; expectedBank = 0; expectedCash = 0; expected = BANK_EARNINGS_CASH; }
+    PARAMETRIZE { word = open; amount = 101; wallet = MAX_MONEY - 101; expectedBank = 0; expectedCash = 101; expected = BANK_EARNINGS_CASH; }
+    PARAMETRIZE { word = open | 19; amount = 101; wallet = MAX_MONEY - 1; expectedBank = 100; expectedCash = 1; expected = BANK_EARNINGS_SPLIT; }
+    PARAMETRIZE { word = open | 19; amount = 101; wallet = MAX_MONEY; expectedBank = 101; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
+    PARAMETRIZE { word = optedOut | 19; amount = 101; wallet = MAX_MONEY; expectedBank = 101; expectedCash = 0; expected = BANK_EARNINGS_BANK; }
     PARAMETRIZE { word = open | (MAX_BANK_BALANCE - 3); amount = 101; wallet = MAX_MONEY - 2; expectedBank = 3; expectedCash = 2; expected = BANK_EARNINGS_SPLIT; }
-    PARAMETRIZE { word = 1; amount = 101; wallet = 11; expectedBank = 0; expectedCash = 101; expected = BANK_EARNINGS_CASH; }
+    PARAMETRIZE { word = open | MAX_BANK_BALANCE; amount = 101; wallet = MAX_MONEY; expectedBank = 0; expectedCash = 0; expected = BANK_EARNINGS_CASH; }
+    PARAMETRIZE { word = 1; amount = 101; wallet = MAX_MONEY - 1; expectedBank = 0; expectedCash = 1; expected = BANK_EARNINGS_CASH; }
 
     ClearSav2();
     gSaveBlock2Ptr->encryptionKey = 0x10F632AA;
@@ -163,26 +160,55 @@ TEST("Battle earnings go whole to the bank and only overflow into the wallet")
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), wallet + expectedCash);
 }
 
-TEST("Interest settles before battle earnings and transfers")
+TEST("Payments take the cash first and the rest from the bank")
 {
-    u32 cash, saved, balance;
+    u32 word, wallet, cost, expectedWord, expectedCash;
+    bool32 enough;
+    u32 open = BANK_ACCOUNT_OPEN_BIT;
+    PARAMETRIZE { word = open | 500; wallet = 300; cost = 0;    enough = TRUE;  expectedCash = 300; expectedWord = open | 500; }
+    PARAMETRIZE { word = open | 500; wallet = 300; cost = 300;  enough = TRUE;  expectedCash = 0;   expectedWord = open | 500; }
+    PARAMETRIZE { word = open | 500; wallet = 300; cost = 301;  enough = TRUE;  expectedCash = 0;   expectedWord = open | 499; }
+    PARAMETRIZE { word = open | 500; wallet = 300; cost = 800;  enough = TRUE;  expectedCash = 0;   expectedWord = open; }
+    PARAMETRIZE { word = open | 500; wallet = 0;   cost = 200;  enough = TRUE;  expectedCash = 0;   expectedWord = open | 300; }
+    PARAMETRIZE { word = open | 500; wallet = 300; cost = 801;  enough = FALSE; expectedCash = 0;   expectedWord = open; }
+    PARAMETRIZE { word = 0;          wallet = 300; cost = 301;  enough = FALSE; expectedCash = 0;   expectedWord = 0; }
+    PARAMETRIZE { word = 1;          wallet = 300; cost = 200;  enough = TRUE;  expectedCash = 100; expectedWord = 1; }
+    PARAMETRIZE { word = 1;          wallet = 300; cost = 301;  enough = FALSE; expectedCash = 0;   expectedWord = 1; }
+    PARAMETRIZE { word = open | MAX_BANK_BALANCE; wallet = MAX_MONEY; cost = MAX_MONEY + MAX_BANK_BALANCE; enough = TRUE; expectedCash = 0; expectedWord = open; }
+
+    ClearSav2();
+    gSaveBlock2Ptr->encryptionKey = 0x10F632AA;
+    SetMoney(&gSaveBlock1Ptr->money, wallet);
+    gSaveBlock2Ptr->bankAccount = word;
+
+    EXPECT_EQ(Bank_CanPay(cost), enough);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), wallet);
+    Bank_Pay(cost);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), expectedCash);
+    EXPECT_EQ(gSaveBlock2Ptr->bankAccount, expectedWord);
+}
+
+TEST("Interest settles before payments and transfers")
+{
+    u32 balance;
     ClearSav2();
     SetMoney(&gSaveBlock1Ptr->money, 500);
     ASSUME(Bank_OpenAccount());
     ASSUME(Bank_Credit(1000));
 
     gSaveBlock2Ptr->playTimeMinutes = 30;
-    EXPECT_EQ(Bank_CreditEarnings(403, &cash, &saved), BANK_EARNINGS_BANK);
-    EXPECT_EQ(cash, 0);
-    EXPECT_EQ(saved, 403);
+    EXPECT(Bank_CanPay(1520));
+    Bank_Pay(903);
+    EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 0);
     EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
-    EXPECT_EQ(balance, 1423);
+    EXPECT_EQ(balance, 617); // 1000 + 20 of interest - 403
+    SetMoney(&gSaveBlock1Ptr->money, 500);
     gSaveBlock2Ptr->playTimeHours = 1;
     gSaveBlock2Ptr->playTimeMinutes = 0;
     EXPECT_EQ(Bank_Transfer(BANK_DEPOSIT, 4), BANK_TRANSFER_OK);
     EXPECT_EQ(Bank_Transfer(BANK_WITHDRAW, 2), BANK_TRANSFER_OK);
     EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
-    EXPECT_EQ(balance, 1453); // 1423 + 28 of interest + 4 - 2
+    EXPECT_EQ(balance, 631); // 617 + 12 of interest + 4 - 2
     EXPECT_EQ(GetMoney(&gSaveBlock1Ptr->money), 498);
 }
 

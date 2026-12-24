@@ -672,7 +672,6 @@ local function scenarioTrainer()
   if not backToField("shift") then return end
 
   for id = 0x94F, 0x956 do flag(id, false) end
-  F.setMoney(5000) -- a new game starts without cash, and only cash is lost
   local money = F.money()
   if not F.check("forfeit: leader battle starts", launchLeader(1)) then return end
   prompts = { { match = "give up", tag = "forfeit_chord_yes", cursor = "controller", keys = { "Up", "Up", "AB" } } }

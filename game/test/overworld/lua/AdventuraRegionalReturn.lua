@@ -137,7 +137,7 @@ F.run(function()
   F.check("own new game starts in Hoenn",F.boot(25,true))
   F.idle(1100)
   if checkBank then
-    F.check("a new game starts with 3000 in the bank", accountWord() == (0x80000000 | 3000))
+    F.check("a new game starts with an open and empty account", accountWord() == 0x80000000)
     F.w32(F.sb2() + S.SaveBlock2.bankAccount, bankWord)
   end
   if playBank then

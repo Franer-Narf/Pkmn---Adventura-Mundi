@@ -90,7 +90,7 @@ bool32 Bank_OpenAccount(void)
 
 void Bank_StartNewGame(void)
 {
-    gSaveBlock2Ptr->bankAccount = BANK_ACCOUNT_OPEN_BIT | BANK_NEW_GAME_BALANCE;
+    gSaveBlock2Ptr->bankAccount = BANK_ACCOUNT_OPEN_BIT;
     SetInterestDay(AdventuraTime_GetDay() + 1);
 }
 
@@ -129,19 +129,45 @@ enum BankEarnings Bank_CreditEarnings(u32 amount, u32 *cashCredited, u32 *bankCr
     u32 balance;
     u32 *wallet = &gSaveBlock1Ptr->money;
     u32 cash = min(GetMoney(wallet), MAX_MONEY);
-    bool32 open = Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN;
-    u32 saved = open ? min(amount, MAX_BANK_BALANCE - balance) : 0;
-    u32 kept = min(amount - saved, MAX_MONEY - cash);
+    u32 kept = min(amount, MAX_MONEY - cash);
+    u32 saved = 0;
 
-    if (saved != 0)
-        SetBalance(balance + saved);
     if (kept != 0)
         SetMoney(wallet, cash + kept);
+    if (kept != amount && Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN)
+    {
+        saved = min(amount - kept, MAX_BANK_BALANCE - balance);
+        SetBalance(balance + saved);
+    }
     *cashCredited = kept;
     *bankCredited = saved;
-    if (!open)
+    if (saved == 0)
         return BANK_EARNINGS_CASH;
-    return saved == amount ? BANK_EARNINGS_BANK : BANK_EARNINGS_SPLIT;
+    return kept == 0 ? BANK_EARNINGS_BANK : BANK_EARNINGS_SPLIT;
+}
+
+u32 Bank_GetSpendable(void)
+{
+    u32 balance;
+    u32 cash = GetMoney(&gSaveBlock1Ptr->money);
+
+    return Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN ? cash + balance : cash;
+}
+
+bool32 Bank_CanPay(u32 cost)
+{
+    return Bank_GetSpendable() >= cost;
+}
+
+void Bank_Pay(u32 cost)
+{
+    u32 balance;
+    u32 *wallet = &gSaveBlock1Ptr->money;
+    u32 fromCash = min(cost, GetMoney(wallet));
+
+    RemoveMoney(wallet, fromCash);
+    if (fromCash != cost && Bank_GetAccount(&balance) == BANK_ACCOUNT_OPEN)
+        SetBalance(balance - min(cost - fromCash, balance));
 }
 
 enum BankPrizeResult Bank_TryCreditChampionshipPrize(enum BankChampionship championship)

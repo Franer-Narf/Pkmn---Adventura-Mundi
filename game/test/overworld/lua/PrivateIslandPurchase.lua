@@ -89,45 +89,46 @@ local function checkPurchase()
     and B.await(atHarbor,"A") and B.amounts(cash,funds) and not flag(ownership))
 
   flag(champion,true)
-  for _, rejection in ipairs({{0,"closed account"},{1,"invalid account"},{0x80000000 | (price-1),"one unit short"}}) do
+  for _, rejection in ipairs({{0,"closed account"},{1,"invalid account"},{0x80000000 | (price-cash-1),"one unit short with the cash included"}}) do
     F.w32(account(),rejection[1])
     F.check(rejection[2].." is refused by the clerk",service() and not yesNo()
       and B.await(atHarbor,"A") and not flag(ownership) and F.money()==cash and B.word()==rejection[1])
   end
   B.put(cash,funds)
-  if not F.check("without international permission or a ticket, quote shows exact price and bank balance",
+  if not F.check("without international permission or a ticket, quote shows exact price, cash and bank balance",
     not flag(international) and F.itemCount(727)==0 and service() and confirmPrompt()
-    and digits(S.gStringVar1)==tostring(price) and digits(S.gStringVar2)==tostring(funds)) then return end
+    and digits(S.gStringVar1)==tostring(price) and digits(S.gStringVar2)==tostring(cash)
+    and digits(S.gStringVar3)==tostring(funds)) then return end
   F.shot("bank_quote")
   B.tap("B")
   F.check("cancelling the quote preserves both balances and no ownership",
     B.await(atHarbor) and not flag(ownership) and B.amounts(cash,funds))
   if not F.check("confirmation rechecks the available balance",service() and confirmPrompt()) then return end
-  B.put(cash,price-1)
+  B.put(cash,price-cash-1)
   F.check("a stale quote cannot buy the property",B.choose(0) and B.await(atHarbor,"A")
-    and not flag(ownership) and B.amounts(cash,price-1))
+    and not flag(ownership) and B.amounts(cash,price-cash-1))
   B.put(cash,funds)
 
   local before = F.r32(S.gSaveCounter)
   if not F.check("Save/Continue before purchase keeps a coherent unowned account",B.saveContinue() and atHarbor()
     and validSave() and F.r32(S.gSaveCounter)==before+1 and not flag(ownership) and B.amounts(cash,funds)) then return end
   if not F.check("player explicitly buys from the clerk, without also boarding",service() and confirmPrompt()
-    and B.choose(0) and B.await(atHarbor,"A") and flag(ownership) and B.amounts(cash,funds-price)) then return end
+    and B.choose(0) and B.await(atHarbor,"A") and flag(ownership) and B.amounts(0,funds-(price-cash))) then return end
   F.check("purchase does not save automatically or change the ticket return record",
     F.r32(S.gSaveCounter)==before+1 and F.r16(voyage())==2 and not flag(international))
   F.check("owned property is a travel option; cancelling it makes no new purchase",
     service() and confirmPrompt() and B.choose(1) and B.await(B.main,"A")
-    and B.await(atHarbor,"B") and B.amounts(cash,funds-price) and flag(ownership))
+    and B.await(atHarbor,"B") and B.amounts(0,funds-(price-cash)) and flag(ownership))
   if not F.check("free ferry goes from the clerk to the private dock",sail() and F.r16(voyage())==2) then return end
   F.shot("arrival")
   F.check("walks to the beach with the same Pikachu following", F.leg(45,63) and follower.visibleCount()==1
     and companion and identity()==companion and F.r8(S.gCurrentRegion)==3)
   if not F.check("Save/Continue on the island retains the paid ownership and the same companion",
     F.leg(45,68) and B.saveContinue() and atDock() and validSave() and F.r32(S.gSaveCounter)==before+2
-    and flag(ownership) and B.amounts(cash,funds-price) and identity()==companion) then return end
+    and flag(ownership) and B.amounts(0,funds-(price-cash)) and identity()==companion) then return end
   F.check("original island sailor still returns to the fixed harbor berth",mainland() and F.r16(voyage())==2)
   F.check("repeat ferry is free and keeps ownership, Hoenn context and companion",sail() and flag(ownership)
-    and B.amounts(cash,funds-price) and F.r16(voyage())==2 and identity()==companion
+    and B.amounts(0,funds-(price-cash)) and F.r16(voyage())==2 and identity()==companion
     and F.r8(S.gCurrentRegion)==3 and not flag(international))
 end
 
@@ -147,15 +148,16 @@ local function purchaseWithInterest()
   F.w16(sb+14,F.r16(sb+14)+1)
   F.w8(sb+16,F.r8(sb+16)//30*30+10); F.w8(sb+17,0); F.w8(sb+18,0)
   if not F.check("the ferry quote settles pending interest before checking affordability",
-    service() and confirmPrompt() and digits(S.gStringVar2)=="51000408" and B.amounts(cash,51000408)) then return end
-  F.check("the confirmed purchase debits the exact price from the credited balance",
-    B.choose(0) and B.await(atHarbor,"A") and flag(ownership) and B.amounts(cash,1000408))
+    service() and confirmPrompt() and digits(S.gStringVar3)=="51000408" and B.amounts(cash,51000408)) then return end
+  F.shot("quote")
+  F.check("the confirmed purchase takes the cash and the rest from the credited balance",
+    B.choose(0) and B.await(atHarbor,"A") and flag(ownership) and B.amounts(0,1005408))
 end
 
 F.run(function()
   if F.check("boots through the real new-game or Continue menu", F.boot(nil,true)) then
     if mode=="fresh" then
-      F.check("new game begins with its money in the bank and no ownership",validSave() and B.amounts(0,3000) and not flag(ownership))
+      F.check("new game begins with 3000 in cash, an empty account and no ownership",validSave() and B.amounts(3000,0) and not flag(ownership))
     elseif mode=="interest" then
       purchaseWithInterest()
     elseif mode=="recovery" then
@@ -163,7 +165,7 @@ F.run(function()
         atHarbor() and validSave() and not flag(ownership) and B.amounts(cash,999999999)
         and F.r16(voyage())==2 and identity())
       F.check("the restored account is offered the purchase again with the original funds",
-        service() and confirmPrompt() and digits(S.gStringVar2)=="999999999")
+        service() and confirmPrompt() and digits(S.gStringVar3)=="999999999")
       B.tap("B")
       F.check("cancelling the recovered quote keeps the previous generation intact",B.await(atHarbor)
         and not flag(ownership) and B.amounts(cash,999999999))

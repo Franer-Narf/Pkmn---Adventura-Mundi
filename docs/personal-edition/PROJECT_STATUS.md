@@ -1,3 +1,7 @@
+## Pagar con efectivo y banco
+
+Pedido por Franer el 24 de diciembre de 2026 para la v1.7 y presente en las dos ROM. Falta su prueba en partida. [Informe](BANCO.md)
+
 ## Nueve apariencias
 
 Hechas en las dos ROM y aprobadas por Franer el 24 de diciembre de 2026. Falta su prueba en partida. [Informe](ROPA.md)
@@ -8,7 +12,7 @@ Hecha en las dos ROM y aprobada por Franer el 23 de diciembre de 2026 para la v1
 
 ## Banco activo desde el inicio
 
-Pedido por Franer el 23 de diciembre de 2026 para la v1.4 y presente en las dos ROM. Falta su prueba en partida y que confirme qué se pierde al ser derrotado. [Informe](BANCO.md)
+Pedido por Franer el 23 de diciembre de 2026 para la v1.4 y presente en las dos ROM. La v1.7 cambia los premios y los pagos. [Informe](BANCO.md)
 
 ## Colores de los montañeros
 
