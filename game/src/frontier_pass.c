@@ -178,11 +178,15 @@ static void ShowHideZoomingArea(bool8, bool8);
 static void SpriteCB_PlayerHead(struct Sprite *);
 
 static const u16 sMaleHead_Pal[]                 = INCGFX_U16("graphics/frontier_pass/map_heads.png", ".gbapal");
-static const u16 sJohtoMaleHead_Pal[]            = INCGFX_U16("graphics/frontier_pass/map_heads_johto_male.pal", ".gbapal");
+static const u16 sFranerHead_Pal[]               = INCGFX_U16("graphics/frontier_pass/map_heads_franer.pal", ".gbapal");
+static const u16 sAriHead_Pal[]                  = INCGFX_U16("graphics/frontier_pass/map_heads_ari.pal", ".gbapal");
+static const u16 sAriCoatHead_Pal[]              = INCGFX_U16("graphics/frontier_pass/map_heads_ari_coat.pal", ".gbapal");
 static const u16 sFemaleHead_Pal[]               = INCGFX_U16("graphics/frontier_pass/map_heads_female.pal", ".gbapal");
 static const u32 sMapScreen_Gfx[]                = INCGFX_U32("graphics/frontier_pass/map_screen.png", ".4bpp.smol");
 static const u32 sCursor_Gfx[]                   = INCGFX_U32("graphics/frontier_pass/cursor.png", ".4bpp.smol");
 static const u32 sHeads_Gfx[]                    = INCGFX_U32("graphics/frontier_pass/map_heads.png", ".4bpp.smol");
+static const u32 sFranerAriHeads_Gfx[]           = INCGFX_U32("graphics/frontier_pass/map_heads_franer_ari.png", ".4bpp.smol");
+static const u32 sAriCoatHeads_Gfx[]             = INCGFX_U32("graphics/frontier_pass/map_heads_ari_coat.png", ".4bpp.smol");
 static const u32 sMapCursor_Gfx[]                = INCGFX_U32("graphics/frontier_pass/map_cursor.png", ".4bpp.smol");
 static const u32 sMapScreen_Tilemap[]            = INCGFX_U32("graphics/frontier_pass/map_screen.bin", ".smolTM");
 static const u32 sMapAndCard_ZoomedOut_Tilemap[] = INCGFX_U32("graphics/frontier_pass/small_map_and_card.bin", ".smolTM");
@@ -372,6 +376,18 @@ static const struct CompressedSpriteSheet sCursorSpriteSheets[] =
 static const struct CompressedSpriteSheet sHeadsSpriteSheet[] =
 {
     {sHeads_Gfx, 0x100, TAG_HEAD_MALE},
+    {}
+};
+
+static const struct CompressedSpriteSheet sFranerAriHeadsSpriteSheet[] =
+{
+    {sFranerAriHeads_Gfx, 0x100, TAG_HEAD_MALE},
+    {}
+};
+
+static const struct CompressedSpriteSheet sAriCoatHeadsSpriteSheet[] =
+{
+    {sAriCoatHeads_Gfx, 0x100, TAG_HEAD_MALE},
     {}
 };
 
@@ -1684,9 +1700,21 @@ static void InitFrontierMapSprites(void)
             }
         }
 
-        LoadCompressedSpriteSheet(sHeadsSpriteSheet);
-        if (gSaveBlock2Ptr->playerGender == MALE && GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_JOHTO)
-            LoadPalette(sJohtoMaleHead_Pal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_HEAD_MALE)), PLTT_SIZE_4BPP);
+        if (GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_PERSONAL)
+        {
+            LoadCompressedSpriteSheet(sFranerAriHeadsSpriteSheet);
+            LoadPalette(sFranerHead_Pal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_HEAD_MALE)), PLTT_SIZE_4BPP);
+            LoadPalette(sAriHead_Pal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_HEAD_FEMALE)), PLTT_SIZE_4BPP);
+        }
+        else if (GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_COAT)
+        {
+            LoadCompressedSpriteSheet(sAriCoatHeadsSpriteSheet);
+            LoadPalette(sAriCoatHead_Pal, OBJ_PLTT_ID(IndexOfSpritePaletteTag(TAG_HEAD_FEMALE)), PLTT_SIZE_4BPP);
+        }
+        else
+        {
+            LoadCompressedSpriteSheet(sHeadsSpriteSheet);
+        }
         sprite = sSpriteTemplate_PlayerHead;
         sprite.paletteTag = gSaveBlock2Ptr->playerGender + TAG_HEAD_MALE; // TAG_HEAD_FEMALE if gender is FEMALE
         if (id != 0)

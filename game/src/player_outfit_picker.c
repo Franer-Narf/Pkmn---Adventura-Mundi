@@ -69,11 +69,11 @@ static const struct WindowTemplate sIntroWindow =
     .baseBlock = INTRO_BASE_BLOCK,
 };
 static const u8 sTitle[] = _("CHOOSE YOUR LOOK");
-static const u8 sControls[] = _("{UP_ARROW}{DOWN_ARROW} Preview");
 static const u8 sIntroHelp[] = _("A: Confirm");
 static const u8 sWardrobeHelp[] = _("A: Apply  B: Cancel");
 static const u8 sCursor[] = _("{RIGHT_ARROW}");
-static const u8 sTextColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+// The lines are closer than the font is tall, so the text has no background.
+static const u8 sTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 
 static EWRAM_DATA struct SpriteTemplate sPreviewTemplate = {0};
 
@@ -93,13 +93,15 @@ static void DrawPicker(void)
 {
     u32 i;
     u8 window = gPlayerOutfitPicker.windowId;
-    u8 current = GetPlayerAppearanceIndex(gPlayerOutfitPicker.selection);
+    u32 count = GetPlayerAppearanceCount();
+    u32 current = GetPlayerAppearanceIndex(gPlayerOutfitPicker.selection);
+    u32 top = count > 4 ? 13 : 15;
+    u32 step = count > 4 ? 11 : 13;
     FillWindowPixelBuffer(window, PIXEL_FILL(TEXT_COLOR_WHITE));
     AddTextPrinterParameterized3(window, FONT_NORMAL, 8, 0, sTextColors, 0, sTitle);
-    AddTextPrinterParameterized3(window, FONT_SMALL, 8, 14, sTextColors, 0, sControls);
-    for (i = 0; i < PLAYER_APPEARANCE_COUNT; i++)
-        AddTextPrinterParameterized3(window, FONT_NORMAL, 20, 26 + i * 14, sTextColors, 0, GetOutfitStyleName(GetPlayerAppearanceByIndex(i)));
-    AddTextPrinterParameterized3(window, FONT_NORMAL, 7, 26 + current * 14, sTextColors, 0, sCursor);
+    for (i = 0; i < count; i++)
+        AddTextPrinterParameterized3(window, FONT_NORMAL, 20, top + i * step, sTextColors, 0, GetOutfitStyleName(GetPlayerAppearanceByIndex(i), gSaveBlock2Ptr->playerGender));
+    AddTextPrinterParameterized3(window, FONT_NORMAL, 7, top + current * step, sTextColors, 0, sCursor);
     AddTextPrinterParameterized3(window, FONT_SMALL, 8, 68, sTextColors, 0, gPlayerOutfitPicker.intro ? sIntroHelp : sWardrobeHelp);
     PutWindowTilemap(window);
     CopyWindowToVram(window, COPYWIN_FULL);
@@ -195,9 +197,9 @@ static void Task_OutfitPicker(u8 taskId)
         return;
     }
     if (JOY_NEW(DPAD_UP | DPAD_LEFT))
-        index = (index + PLAYER_APPEARANCE_COUNT - 1) % PLAYER_APPEARANCE_COUNT;
+        index = (index + GetPlayerAppearanceCount() - 1) % GetPlayerAppearanceCount();
     else if (JOY_NEW(DPAD_DOWN | DPAD_RIGHT))
-        index = (index + 1) % PLAYER_APPEARANCE_COUNT;
+        index = (index + 1) % GetPlayerAppearanceCount();
     gPlayerOutfitPicker.selection = GetPlayerAppearanceByIndex(index);
     if (selection != gPlayerOutfitPicker.selection)
     {

@@ -2520,8 +2520,10 @@ src/overworld.c::sText_Autosaving	SAVING…	Guardando…
 src/player_outfit.c::sName_Kanto	Kanto	Kanto
 src/player_outfit.c::sName_Johto	Johto	Johto
 src/player_outfit.c::sName_Hoenn	Hoenn	Hoenn
+src/player_outfit.c::sName_Night	Night	Night
+src/player_outfit.c::sName_Summer	Summer	Summer
+src/player_outfit.c::sName_Winter	Winter	Winter
 src/player_outfit_picker.c::sTitle	CHOOSE YOUR LOOK	ELIGE TU ASPECTO
-src/player_outfit_picker.c::sControls	{UP_ARROW}{DOWN_ARROW} Preview	{UP_ARROW}{DOWN_ARROW} Ver
 src/player_outfit_picker.c::sIntroHelp	A: Confirm	A: Confirmar
 src/player_outfit_picker.c::sWardrobeHelp	A: Apply  B: Cancel	A: Aplicar  B: Salir
 src/player_pc.c::sText_WithdrawItem	Withdraw Item	Sacar objeto

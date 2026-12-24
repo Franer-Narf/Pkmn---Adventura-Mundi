@@ -26,17 +26,13 @@ extern const struct CompressedSpriteSheet gSpriteSheet_IntroMay[];
 extern const struct CompressedSpriteSheet gSpriteSheet_IntroBicycle[];
 extern const struct CompressedSpriteSheet gSpriteSheet_IntroFlygon[];
 extern const struct SpritePalette gSpritePalettes_IntroPlayerFlygon[];
-extern const struct CompressedSpriteSheet gSpriteSheet_CreditsBrendan[];
-extern const struct CompressedSpriteSheet gSpriteSheet_CreditsMay[];
 extern const struct CompressedSpriteSheet gSpriteSheet_CreditsBicycle[];
-extern const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalBrendan[];
-extern const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalMay[];
 extern const struct SpritePalette gSpritePalettes_Credits[];
-extern const struct SpritePalette gSpritePalettes_CreditsJohtoBrendan[];
 
 void LoadIntroPart2Graphics(u8 scenery);
 void SetIntroPart2BgCnt(u8 scenery);
 void LoadCreditsSceneGraphics(u8 scene);
+void LoadCreditsPlayerAndRival(void);
 void SetCreditsSceneBgCnt(u8 scene);
 u8 CreateBicycleBgAnimationTask(u8 mode, u16 bg1Speed, u16 bg2Speed, u16 bg3Speed);
 void CycleSceneryPalette(u8 mode);

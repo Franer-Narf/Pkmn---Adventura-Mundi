@@ -39,6 +39,7 @@ local GIFTS = { 3, 10, 152, 71, 102, 144 } -- sGifts in src/companions.c
 local TEMPLATES, TEMPLATE_SIZE = 3988, 24  -- SaveBlock1.objectEventTemplates
 local USM_ICO_SAVE, SENTINEL = 7, 0xFFFF
 -- OBJ_EVENT_GFX_* of Hoenn, Kanto and Johto, for a male and a female player.
+local GFX_FRANER, GFX_ARI_COAT = 495, 513
 local GFX = { [0] = { 105, 251, 456 }, { 100, 243, 447 } }
 local PLACES = {
   { "Route104", 0, 19, 18, 61 }, { "Verdanturf", 0, 14, 14, 10 }, { "Dewford", 0, 11, 15, 12 },
@@ -135,9 +136,12 @@ local function save()
 end
 local function player() return F.r8(F.sb2() + 8) end
 local function isCompanion(o, who) return o and F.r16(o + S.ObjectEvent.graphicsId) == GFX[player()][who] end
--- For a girl named Ari, Franer and Elm's assistant trade looks. The object keeps its own graphics ID.
+-- A girl named Ari meets Franer and a boy named Franer meets Ari, with their own looks. The object keeps its own
+-- graphics ID.
 local function shownGfx(who)
-  if player() == 1 and (NAME or ""):lower() == "ari" and who ~= 2 then who = 4 - who end
+  local name = (NAME or ""):lower()
+  if who == 1 and player() == 1 and name == "ari" then return GFX_FRANER end
+  if who == 1 and player() == 0 and name == "franer" then return GFX_ARI_COAT end
   return GFX[player()][who]
 end
 local function paletteUse(o)
@@ -511,11 +515,11 @@ scenario("variant", function(tag, gender)
   setVar(VAR_STARTER_MON, 0)
   local usual = {}
   for i = 0, 7 do usual[i] = F.r8(F.sb2() + S.SaveBlock2.playerName + i) end
-  local looks = { [100] = 447, [447] = 100 } -- Brendan's and Ethan's normal graphics
+  local looks = { [100] = GFX_FRANER } -- Brendan's normal graphics
   local texts, newName, names = S.gRivalFranerTexts, "FRANER", { "BRENDAN", "BRUNO" }
   local cases = { { "Ari", true }, { "ARI", true }, { "ari", true }, { "Aria", false }, { "Ar", false }, { "Franer", false } }
   if gender == 0 then
-    looks, texts, newName, names = {}, S.gRivalAriTexts, "ARI", { "MAY", "AURA" }
+    looks, texts, newName, names = { [105] = GFX_ARI_COAT }, S.gRivalAriTexts, "ARI", { "MAY", "AURA" }
     cases = { { "Franer", true }, { "FRANER", true }, { "franer", true }, { "Franerx", false }, { "Frane", false }, { "Ari", false } }
   end
   for _, c in ipairs(cases) do

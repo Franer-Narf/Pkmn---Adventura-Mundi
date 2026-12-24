@@ -38,8 +38,8 @@ Dos nombres de jugador cambian al rival de Hoenn. Da igual escribirlos en mayús
 
 | Jugador | Rival de Hoenn | Aspecto | Diálogos |
 |---|---|---|---|
-| Chica llamada «censurada» | Se llama «censurado» en lugar de Bruno | «censurado» y Eco se cambian el aspecto, también en combate, en el POKéNAV y, con otros colores, en los créditos | Los de romance son suyos y más cariñosos. A su padre, el Prof. Abedul, lo llama «el Alcalde del bosque» |
-| Chico llamado «censurado» | Se llama «censurada» en lugar de Aura | Sin cambios | Los de Aura, con el nombre nuevo |
+| Chica llamada «censurada» | Se llama «censurado» en lugar de Bruno | Viste de negro, con el [aspecto de «censurado»](ROPA.md), también en combate, en el POKéNAV y en los créditos | Los de romance son suyos y más cariñosos. A su padre, el Prof. Abedul, lo llama «el Alcalde del bosque» |
+| Chico llamado «censurado» | Se llama «censurada» en lugar de Aura | Viste de negro con gabardina, también en combate, en el POKéNAV y en los créditos | Los de Aura, con el nombre nuevo |
 
 En las dos versiones, el rival da un huevo de Eevee después del primer combate, en la Ruta 103. Tiene los mismos IV (31), EV (85) y naturaleza (Seria) que el huevo de Latias o Latios del principio. Eclosiona a los 1000 pasos con el huevo en el equipo, con un margen de 3, y puede evolucionar. Las habilidades no lo aceleran.
 

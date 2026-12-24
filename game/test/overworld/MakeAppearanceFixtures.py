@@ -23,7 +23,7 @@ import SavePatch as P  # noqa: E402
 VAR_PLAYER_PALETTE = 0x40FC
 SB1_VARS = 6042
 VAR_OFFSET = SB1_VARS + (VAR_PLAYER_PALETTE - 0x4000) * 2
-LEGACY = [0, 3, 6, 9, 12, 17, 18, 23, 24, 0xFFFF]
+LEGACY = [0, 3, 6, 9, 12, 17, 18, 23, 24, 30, 36, 0xFFFF]
 DEFAULT_SOURCE = HERE.parents[2] / "docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav"
 
 

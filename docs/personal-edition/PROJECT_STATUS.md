@@ -1,3 +1,7 @@
+## Nueve apariencias
+
+Hechas en las dos ROM y aprobadas por Franer el 24 de diciembre de 2026. Falta su prueba en partida. [Informe](ROPA.md)
+
 ## Ropa de «censurado» y «censurada»
 
 Hecha en las dos ROM y aprobada por Franer el 23 de diciembre de 2026 para la v1.5. Falta su prueba en partida. [Informe](ROPA.md)

@@ -1,3 +1,7 @@
+## Nueve apariencias
+
+El 24 de diciembre de 2026 Franer pide otra «censurada», de negro con gabardina larga, sin pañuelo y con el pelo largo y rizado, y la quiere con todos sus movimientos y sin quitar ninguna otra. Decide que haya cinco apariencias de chica y cuatro de chico, con Aura y Eco como eran, y que la rival «censurada» lleve la gabardina cuando el jugador es un chico llamado «censurado». Pone los nombres del selector: Summer, Winter y Night. Para Night pide todos los grises más oscuros, el pelo castaño oscuro y una barba completa y perfilada. La ropa del 23 de diciembre deja así de sustituir a Aura y a Eco. [Informe](ROPA.md)
+
 ## Ropa de «censurado» y «censurada»
 
 El 23 de diciembre de 2026 Franer pide ropa negra y gorra sin Poké Ball para «censurado» y ropa blanca para «censurada», por un motivo «censurado». Después pide pantalones largos para los dos, quitar la franja amarilla, el cinturón y la bolsa de «censurada» en negro, toques negros en el pañuelo y el pelo «más oscuro todavía» y «algo rizado». Entre dos diseños para «censurada» elige el suyo y descarta la chaqueta blanca con camiseta negra. Decisión técnica: los colores van con el aspecto, así que Eco y Aura también los llevan. [Informe](ROPA.md)

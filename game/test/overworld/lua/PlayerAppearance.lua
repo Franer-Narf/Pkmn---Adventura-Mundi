@@ -1,6 +1,8 @@
--- Subtask 9.4: the six protagonist appearances (Hoenn, Johto and Kanto for each gender).
+-- Subtask 9.4: the protagonist appearances (Hoenn, Johto and Kanto for each gender, Franer for a boy and
+-- the two of Ari for a girl).
 --
--- PW_GENDER (0 male, 1 female) and PW_LOOK (0 Hoenn, 1 Johto, 2 Kanto) choose the case.
+-- PW_GENDER (0 male, 1 female) and PW_LOOK (0 Hoenn, 1 Johto, 2 Kanto, 3 Franer or Ari in white,
+-- 4 Ari in black, only for a girl) choose the case.
 --
 -- Real controls: the Birch intro (gender menu and appearance picker), both wardrobes (chalet
 -- bedroom and World Transit hub), the cancel path and the Save menu.
@@ -15,11 +17,12 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PlayerAppearance")
 local GENDER = tonumber(os.getenv("PW_GENDER") or "0")
 local LOOK = tonumber(os.getenv("PW_LOOK") or "0")
 local VAR_PLAYER_PALETTE = 0x40FC
-local APPEARANCES = { 18, 12, 6 } -- picker order Hoenn, Johto, Kanto (style * 6)
-local NAMES = { "hoenn", "johto", "kanto" }
+local APPEARANCES = { 18, 12, 6, 24, 30 } -- picker order (style * 6)
+local NAMES = { "hoenn", "johto", "kanto", GENDER == 0 and "franer" or "ari_white", "ari_black" }
+local COUNT = GENDER == 0 and 4 or 5
 local INFO = {
-  [0] = { S.gObjectEventGraphicsInfo_BrendanNormal, S.gObjectEventGraphicsInfo_JohtoBrendanNormal, S.gObjectEventGraphicsInfo_KantoBrendanNormal },
-  [1] = { S.gObjectEventGraphicsInfo_MayNormal, S.gObjectEventGraphicsInfo_JohtoMayNormal, S.gObjectEventGraphicsInfo_KantoMayNormal },
+  [0] = { S.gObjectEventGraphicsInfo_BrendanNormal, S.gObjectEventGraphicsInfo_JohtoBrendanNormal, S.gObjectEventGraphicsInfo_KantoBrendanNormal, S.gObjectEventGraphicsInfo_FranerNormal },
+  [1] = { S.gObjectEventGraphicsInfo_MayNormal, S.gObjectEventGraphicsInfo_JohtoMayNormal, S.gObjectEventGraphicsInfo_KantoMayNormal, S.gObjectEventGraphicsInfo_AriNormal, S.gObjectEventGraphicsInfo_AriCoatNormal },
 }
 local FLAG_ISLAND_OWNED, FLAG_ISLAND_CHALET = 0xDD8, 0xDD9
 local SPECIES_ZIGZAGOON = 263
@@ -90,7 +93,7 @@ local function waitClosed()
   return waitFor(function() return not pickerActive() and awake() end, nil, 600)
 end
 local function choose(index)
-  for _ = 1, 4 do
+  for _ = 1, COUNT do
     if lookIndex(preview()) == index then break end
     F.press("Down", 2); F.idle(30)
   end
@@ -134,6 +137,8 @@ F.run(function()
       F.idle(40)
       F.check("intro picker opens on Hoenn", lookIndex(preview()) == 0, "preview=" .. preview())
       F.shot("intro_picker_hoenn")
+      for _ = 1, COUNT do F.press("Down", 2); F.idle(20) end
+      F.check("intro picker has " .. COUNT .. " looks", lookIndex(preview()) == 0, "preview=" .. preview())
       F.check("intro picker reaches the chosen look", choose(LOOK), "preview=" .. preview())
       F.idle(30)
       F.shot("intro_picker_" .. NAMES[LOOK + 1])
@@ -197,7 +202,7 @@ F.run(function()
   F.check("chalet wardrobe opens", openWardrobe("chalet"))
   F.check("chalet wardrobe opens on the current look", lookIndex(preview()) == LOOK, "preview=" .. preview())
   F.shot("chalet_picker_" .. NAMES[LOOK + 1])
-  local other = (LOOK + 1) % 3
+  local other = (LOOK + 1) % COUNT
   choose(other); F.idle(20)
   F.shot("chalet_preview_" .. NAMES[other + 1])
   F.check("preview does not commit", var() == APPEARANCES[LOOK + 1], "var=" .. var())
