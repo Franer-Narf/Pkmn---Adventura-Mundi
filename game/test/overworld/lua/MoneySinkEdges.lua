@@ -2,7 +2,8 @@
 -- price and exactly the price (plus a comfortable amount where it is cheap), then the purchase runs
 -- through the real script with real input: walking, talking, Yes/No and menus. Short wallets must
 -- be refused with the money unchanged and nothing handed over; the exact wallet must end at 0 with
--- the purchase delivered once. Money, items, Pokemon and Safari state are read from RAM.
+-- the purchase delivered once. A last case has part of the price in cash and the rest in the bank:
+-- the cash must go first and the bank must pay only what is missing. Money, items, Pokemon and Safari state are read from RAM.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/MoneySinkEdges.lua <rom>
 -- PW_SINK_ONLY=<text> (runner --env) runs only the sinks whose tag contains <text>.
@@ -42,6 +43,8 @@ local DAYCARE_MIN_FEE, DAYCARE_MAX_STEPS = 400, 600
 -- ---- RAM ------------------------------------------------------------------------------------
 local function key32() return F.r32(F.sb2() + S.SaveBlock2.encryptionKey) end
 local function setMoney(v) F.w32(F.sb1() + S.SaveBlock1.money, v ~ key32()) end
+local function bankBalance() return F.r32(F.sb2() + S.SaveBlock2.bankAccount) & 0x3FFFFFFF end
+local function setBank(v) F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0x80000000 | v) end
 local function flag(id, on)
   local a, m = F.sb1() + S.SaveBlock1.flags + (id // 8), 1 << (id % 8)
   if on == nil then return (F.r8(a) & m) ~= 0 end
@@ -241,6 +244,8 @@ local function walk(path)
 end
 
 -- ---- sinks -------------------------------------------------------------------------------------
+-- `once` marks a purchase that cannot be repeated in the same place: its only sale is the cash and
+-- bank case.
 -- A sink knows how to reach its counter, how to start the purchase, which answers buy it, and how
 -- to read what it delivers. `snap()` returns a table of observations; `delivered(before, after)`
 -- says how many units the purchase handed over (0 = nothing), and `ready()` restores any one-time
@@ -310,6 +315,7 @@ end
 -- then asks the fee once and declines, so every wallet case is priced by the game.
 local function dayCare(d)
   local sink = d
+  sink.once = true
   local function pid() return F.r32(sink.slot()) end
   local function seeFee(i)
     if i == sink.quote then
@@ -417,7 +423,7 @@ SINKS[#SINKS + 1] = dayCare({
 })
 
 SINKS[#SINKS + 1] = {
-  tag = "magikarp", price = 500, comfortable = 2000,
+  tag = "magikarp", once = true, price = 500, comfortable = 2000,
   warp = { 0, 5, 0, 0, 0, 0, 0, 0, 0 }, g = 50, m = 0,
   path = { { 1, 8 }, { 1, 4 } }, face = "Up",
   answers = { "yes", "no" },
@@ -463,15 +469,15 @@ local function safari(z)
 end
 
 SINKS[#SINKS + 1] = safari({
-  tag = "safari kanto", warp = { 0, 4, 5, 0, 0, 0, 0, 0, 2 }, g = 45, m = 0, zoneG = 35, zoneM = 63,
+  tag = "safari kanto", once = true, warp = { 0, 4, 5, 0, 0, 0, 0, 0, 2 }, g = 45, m = 0, zoneG = 35, zoneM = 63,
   path = { { 4, 4 } }, trigger = "Up",
 })
 SINKS[#SINKS + 1] = safari({
-  tag = "safari hoenn", warp = { 0, 2, 3, 0, 0, 0, 0, 0, 2 }, g = 23, m = 0, zoneG = 26, zoneM = 3,
+  tag = "safari hoenn", once = true, warp = { 0, 2, 3, 0, 0, 0, 0, 0, 2 }, g = 23, m = 0, zoneG = 26, zoneM = 3,
   path = { { 14, 4 }, { 9, 4 } }, trigger = "Left",
 })
 SINKS[#SINKS + 1] = safari({
-  tag = "safari johto", warp = { 0, 9, 6, 0, 0, 2, 0, 0, 1 }, g = 96, m = 2, zoneG = 96, zoneM = 4,
+  tag = "safari johto", once = true, warp = { 0, 9, 6, 0, 0, 2, 0, 0, 1 }, g = 96, m = 2, zoneG = 96, zoneM = 4,
   path = { { 9, 3 } }, trigger = "Up",
 })
 
@@ -558,7 +564,7 @@ SINKS[#SINKS + 1] = counter({
   ready = function() flag(FLAG_DELIVERED_DEVON_GOODS, true); setVar(VAR_SLATEPORT_MUSEUM_1F_STATE, 0) end,
 })
 SINKS[#SINKS + 1] = counter({
-  tag = "museum pewter", price = 50, what = "museumScene", unit = 1,
+  tag = "museum pewter", once = true, price = 50, what = "museumScene", unit = 1,
   warp = { 0, 4, 0, 0, 0, 0, 0, 0, 0 }, g = 40, m = 0, path = { { 13, 6 } },
   start = function() F.step("Up") end, answers = { "yes" },
   read = function() return getVar(VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F) end,
@@ -657,11 +663,12 @@ SINKS[#SINKS + 1] = haircut({
 })
 
 -- ---- the edge cases ---------------------------------------------------------------------------
-local function attempt(sink, wallet, shotTag)
+local function attempt(sink, wallet, bank, shotTag)
   sink.ready()
   local ok, err = goTo(sink)
   if not ok then return nil, err end
   setMoney(wallet)
+  setBank(bank)
   local before = sink.snap()
   if sink.start then sink.start() else F.press("A", 2) end
   local used, back, prompts = converse({ answers = sink.answers, shot = shotTag, onPrompt = sink.onPrompt,
@@ -670,19 +677,21 @@ local function attempt(sink, wallet, shotTag)
   return { before = before, after = after, back = back, used = used, prompts = table.concat(prompts, ",") }
 end
 
-local function edge(sink, wallet, label)
+local function edge(sink, wallet, label, bank)
+  bank = bank or 0
   local tag = string.format("%s %s (%d)", sink.tag, label, wallet)
   F.L("== " .. tag .. " ==")
-  local r, err = attempt(sink, wallet, (sink.tag .. "_" .. label):gsub("%W", "_"))
+  local r, err = attempt(sink, wallet, bank, (sink.tag .. "_" .. label):gsub("%W", "_"))
   if not r then F.check(tag .. ": reached the counter", false, err); return end
   local got = sink.delivered(r.before, r.after)
-  local paid = wallet >= sink.price
-  local detail = string.format("money=%d %s -> %s prompts=%s", F.money(), sink.describe(r.before), sink.describe(r.after), r.prompts)
+  local paid = wallet + bank >= sink.price
+  local detail = string.format("money=%d bank=%d %s -> %s prompts=%s", F.money(), bankBalance(), sink.describe(r.before), sink.describe(r.after), r.prompts)
   if paid then
-    F.check(tag .. ": charged exactly the price", F.money() == wallet - sink.price, detail)
+    F.check(tag .. ": charged exactly the price, cash first", F.money() == math.max(0, wallet - sink.price)
+      and bankBalance() == bank - math.max(0, sink.price - wallet), detail)
     F.check(tag .. ": delivered once", got == 1, detail)
   else
-    F.check(tag .. ": refused, money unchanged", F.money() == wallet, detail)
+    F.check(tag .. ": refused, money unchanged", F.money() == wallet and bankBalance() == bank, detail)
     F.check(tag .. ": refused, nothing delivered", got == 0, detail)
   end
   if sink.quote then
@@ -702,7 +711,8 @@ local function run(sink)
   end
   edge(sink, 0, "broke")
   edge(sink, sink.price - 1, "one short")
-  edge(sink, sink.price, "exact")
+  if not sink.once then edge(sink, sink.price, "exact") end
+  edge(sink, sink.price // 2, "cash and bank", sink.price - sink.price // 2 + 7)
   if sink.comfortable then edge(sink, sink.comfortable, "comfortable") end
   if sink.cleanup then sink.cleanup() end
 end

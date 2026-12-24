@@ -103,7 +103,7 @@ F.run(function()
     F.check("the older file continues with an open account and its own cash", B.word() & 0x80000000 ~= 0)
     F.finish(); return
   end
-  F.check("a new game starts without cash and with 3000 in the bank", B.amounts(0, 3000),
+  F.check("a new game starts with 3000 in cash and an empty account", B.amounts(3000, 0),
     string.format("cash=%d word=%08X", F.money(), B.word()))
   -- A file from before v1.4 that never visited the bank: a zero word and its cash in the wallet.
   B.put(5000)

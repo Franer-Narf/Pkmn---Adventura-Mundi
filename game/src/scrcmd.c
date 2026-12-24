@@ -62,6 +62,7 @@
 #include "window.h"
 #include "list_menu.h"
 #include "malloc.h"
+#include "bank.h"
 #include "battle.h"
 #include "constants/comparison_operators.h"
 #include "constants/event_objects.h"
@@ -2436,7 +2437,7 @@ bool8 ScrCmd_removemoney(struct ScriptContext *ctx)
     {
         Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
-        RemoveMoney(&gSaveBlock1Ptr->money, amount);
+        Bank_Pay(amount);
     }
     return FALSE;
 }
@@ -2450,7 +2451,7 @@ bool8 ScrCmd_checkmoney(struct ScriptContext *ctx)
     {
         Script_RequestEffects(SCREFF_V1);
 
-        gSpecialVar_Result = IsEnoughMoney(&gSaveBlock1Ptr->money, amount);
+        gSpecialVar_Result = Bank_CanPay(amount);
     }
     return FALSE;
 }

@@ -377,7 +377,7 @@ Adversarial mashing through the evolution flow. Each scenario arms a real evolut
 
 ### `EconomyStress.lua`
 
-Money and items at their edges, every amount read from RAM. **Mart (hub front desk):** one short of a Great Ball is refused before the quantity window and changes nothing; exactly 600 buys one with a spinner capped at 1 (Up, Down and Right stay put); 999,999 caps the spinner at 999, Down from 1 wraps to 999 and Up wraps back, 999 cost 599,400 with 99 bonus Premier Balls, and a 1,000th ball spills into a new slot; a Balls pocket full of 999-stacks refuses the purchase without taking money. **Selling (the shop's SwSh bag):** every Nugget that leaves the bag must be paid in full and the sale is limited to what the wallet can absorb, from 0, 990,000, 997,000 and 999,999. **Mashing:** a seeded mash of the shop at Instant text (Start included, so it can leave and come back) with an empty bag and 0, 19 and 50,000 must not crash, must hand control back, and a wallet under the cheapest price (the 20 Premier Ball) buys nothing. **Prizes:** a debug trainer win with a full and with an empty wallet must add the whole prize to the bank, leave the wallet alone, and print the prize in the "You got" line. **Whiteouts:** a debug-battle defeat at every Money Loss rate with wallets 0, 1, 2, 3 and 50,000 must take `min(wallet, 8 x top level x rate)` and print exactly that amount, or skip the line when the wallet is empty. **Coins:** the Mauville desk with 9,998, 9,990 and 9,999 coins and with exactly or one short of 100,000. **Discrimination measured:** with the sell clamp reverted the three over-the-cap sell scenarios fail (ten Nuggets for 9,999, three Nuggets for nothing at the cap); with `BuyGameCornerCoins` reverted, a near-full case pays 100,000 for one coin. `PW_ECON_ONLY=<text>` runs matching scenarios, `PW_ECON_SEED=<n>` reseeds the mash and `PW_ECON_TRACE=1` logs the battle text.
+Money and items at their edges, every amount read from RAM. **Mart (hub front desk):** one short of a Great Ball is refused before the quantity window and changes nothing; exactly 600 buys one with a spinner capped at 1 (Up, Down and Right stay put); 999,999 caps the spinner at 999, Down from 1 wraps to 999 and Up wraps back, 999 cost 599,400 with 99 bonus Premier Balls, and a 1,000th ball spills into a new slot; a Balls pocket full of 999-stacks refuses the purchase without taking money. **Selling (the shop's SwSh bag):** every Nugget that leaves the bag must be paid in full and the sale is limited to what the wallet can absorb, from 0, 990,000, 997,000 and 999,999. **Mashing:** a seeded mash of the shop at Instant text (Start included, so it can leave and come back) with an empty bag and 0, 19 and 50,000 must not crash, must hand control back, and a wallet under the cheapest price (the 20 Premier Ball) buys nothing. **Prizes:** a debug trainer win with a full and with an empty wallet must pay it in cash, or into the bank when the wallet is full, and print the prize in the "You got" line. **Cash and bank:** the mart must cap the spinner on both together, take the cash first and only the rest from the bank, refuse one short of both, and print totals over six digits; the coin desk must do the same. **Whiteouts:** a debug-battle defeat at every Money Loss rate with wallets 0, 1, 2, 3 and 50,000 must take `min(wallet, 8 x top level x rate)` and print exactly that amount, or skip the line when the wallet is empty. **Coins:** the Mauville desk with 9,998, 9,990 and 9,999 coins and with exactly or one short of 100,000. **Discrimination measured:** with the sell clamp reverted the three over-the-cap sell scenarios fail (ten Nuggets for 9,999, three Nuggets for nothing at the cap); with `BuyGameCornerCoins` reverted, a near-full case pays 100,000 for one coin. `PW_ECON_ONLY=<text>` runs matching scenarios, `PW_ECON_SEED=<n>` reseeds the mash and `PW_ECON_TRACE=1` logs the battle text.
 
 ### `DoorAnimsRegistered.lua`
 
@@ -1406,7 +1406,7 @@ Hub Pass refused in that room (measured with a debug warp in with all four beate
 
 ### `PayDayMoneyText.lua`
 
-Pay Day's "picked up" line against the bank delta: since v1.4 battle earnings go to the bank and the wallet must not change. A level 100 Meowth holding an Amulet Coin uses
+Pay Day's "picked up" line against the wallet delta. The bank must not change. A level 100 Meowth holding an Amulet Coin uses
 Pay Day on a level 2 wild Pidgey with the u16 pot seeded to 40000 after battle start, so the
 doubled payout is 81000. Measured **7/7** fixed and **6/7** on the unfixed ROM, which printed
 15464 (81000 truncated to 16 bits) while paying 81000.
@@ -1912,8 +1912,9 @@ POKéMON" verdict and no Egg in 1600 steps, while ordinary Pikachu with the same
 Script money sinks at the wallet's edges, driven with real input: walking, talking, Yes/No, menus
 and the Day Care deposit picker. Each sink runs with 0, one short of the price and exactly the
 price (plus a comfortable wallet where it is cheap). A short wallet must be refused with the money
-unchanged and nothing handed over; the exact wallet must end at 0 with one delivery; the field
-must come back. Money, items, Pokemon, flags, vars and Safari state are read from RAM. Sinks: the
+unchanged and nothing handed over; the exact wallet must end at 0 with one delivery; half the price
+in cash and the rest in the bank must empty the wallet and take only the difference from the bank; the
+field must come back. Money, items, Pokemon, flags, vars and Safari state are read from RAM. Sinks: the
 Day Care withdrawal at Route 117, Route 5, Four Island and Route 34, after a real deposit and a
 walk until the fee reaches 400 (`VAR_0x8005` and the printed fee must both equal 100 plus 100 per
 level, modelled from the Rattata's Exp and step count), and the Route 117 level menu's second slot
@@ -2832,8 +2833,8 @@ of Rage fisherman (after the Rocket event; talk, Yes and the party pick are real
 for a level 100 Magikarp and 2,000 for a smaller one: from 950,000 the big payout must stop at
 999,999, and at 999,999 both must leave it there, with the money box drawing all six digits
 (screenshots). Pay Day with an Amulet Coin, the pot seeded to 40,000 after the battle starts, into an
-empty account, into one 1,000 short of its 999,999,999 cap, and with bank and wallet both full: the
-bank takes what fits, the rest goes to the wallet up to its own cap, and the line must print the
+empty wallet, into one 999 short of its cap, into a full one, and with wallet and bank both full: the
+wallet takes what fits, the rest goes to the bank up to its own cap, and the line must print the
 amounts credited.
 ### `JohtoGiftReceipts.lua`
 

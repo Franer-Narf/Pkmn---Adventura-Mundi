@@ -1665,7 +1665,7 @@ F.run(function()
       partyCount() == 4 and monHp(1) == 0 and monHp(2) == 0 and monHp(3) == 0,
       string.format("n=%d hp=%d,%d,%d", partyCount(), monHp(1), monHp(2), monHp(3)))
     local bank = F.r32(F.sb2() + S.SaveBlock2.bankAccount)
-    F.check("trainer: prize money was paid into the bank", bank > (0x80000000 | 3000) and F.money() == 1000,
+    F.check("trainer: prize money was paid in cash", F.money() > 1000 and bank == 0x80000000,
       string.format("money=%d bank=%08X", F.money(), bank))
   end)
 

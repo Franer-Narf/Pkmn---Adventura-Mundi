@@ -1,3 +1,7 @@
+## Pagar con efectivo y banco
+
+El guardado v16/AMND no cambia. Se conservan el efectivo y el saldo. [Informe](BANCO.md)
+
 ## Banco activo desde el inicio
 
 El guardado v16/AMND no cambia. Una partida anterior sin cuenta la recibe abierta y vacía al continuar, y conserva su efectivo. El bit 30 de `bankAccount`, que quitaba el ahorro automático, se ignora. Una partida de la v1.4 sigue cargando en la v1.3. [Informe](BANCO.md)

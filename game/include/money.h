@@ -24,6 +24,7 @@ void PrintMoneyAmountInMoneyBox(u8 windowId, int amount, u8 speed);
 void PrintMoneyAmount(u8 windowId, u8 x, u8 y, int amount, u8 speed);
 void PrintMoneyAmountInMoneyBoxWithBorder(u8 windowId, u16 tileStart, u8 pallete, int amount);
 void ChangeAmountInMoneyBox(int amount);
+void PrintBankBalanceInMoneyBox(u8 windowId);
 void DrawMoneyBox(int amount, u8 x, u8 y);
 void HideMoneyBox(void);
 void AddMoneyLabelObject(u16 x, u16 y);

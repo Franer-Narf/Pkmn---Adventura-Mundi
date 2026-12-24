@@ -1,10 +1,77 @@
-# Banco activo desde el inicio
+# Banco y efectivo
+
+> «Para la 1.7 vamos a simplificar y que también se pueda pagar con el banco, tiene prioridad el efectivo en los oagos y lo que no se pueda solo con efectivo, se complementa con el banco. Se modifica la dinámica, lo que se gana en combate va en efectivo.»
+
+Pedido por Franer el 24 de diciembre de 2026 para la v1.7. Está en las dos ROM. Cambia lo que la v1.4 hacía con los premios, que se cuenta más abajo.
+
+## Cómo funciona desde la v1.7
+
+| | De la v1.4 a la v1.6 | Desde la v1.7 |
+|---|---|---|
+| Cuenta | Abierta desde el principio | Igual |
+| Dinero inicial | 3000 ₽ en el banco | 3000 ₽ en efectivo |
+| Premios de combate y Día de Pago | Banco | Efectivo |
+| Pagos | Solo efectivo, salvo la isla y la casa | Primero el efectivo y el resto del banco |
+| Isla y casa | Solo banco | Primero el efectivo y el resto del banco |
+| Premios de los campeonatos | Banco | Igual |
+| Interés del 2 % por día de juego | Igual | Igual |
+| Al perder un combate | Se pierde efectivo | Se pierde efectivo. El banco no se toca |
+
+La regla de pago vale para tiendas, máquinas de bebidas, guarderías, zonas safari, museos, fichas del casino, peluqueros, vendedores ambulantes y el peaje del Team Rocket. En la tienda, la cantidad máxima cuenta el efectivo y el banco juntos.
+
+El recuadro de dinero de las tiendas y de los demás pagos tiene una segunda línea con el saldo del banco. El vendedor de la isla enseña el precio, el efectivo y el saldo.
+
+Si la cartera llega a su tope de 999.999 ₽, lo que se gana de más va al banco y el mensaje lo dice.
+
+## Decisiones de Claude
+
+- Los 3000 ₽ iniciales vuelven a ser efectivo, como los premios.
+- Al perder un combate se pierde solo efectivo. Ingresar dinero sirve para protegerlo y para cobrar interés.
+- El peaje del Team Rocket también cobra del banco si falta efectivo.
+
+## Partidas empezadas
+
+El guardado no cambia. Al continuar se conservan el efectivo y el saldo.
+
+## Datos técnicos
+
+- `Bank_GetSpendable()`, `Bank_CanPay()` y `Bank_Pay()`, en `src/bank.c`, son la única regla de pago. Las usan `checkmoney`, `removemoney`, `src/shop.c`, `src/coins.c`, las guarderías y `src/private_island.c`.
+- `Bank_CreditEarnings()` llena primero la cartera y pasa el resto al banco.
+- `PrintBankBalanceInMoneyBox()`, en `src/money.c`, dibuja la segunda línea. El recuadro mide cuatro casillas de alto. En los casinos, el de las fichas baja una casilla.
+- La cantidad máxima de la tienda se calcula en 32 bits, porque con el banco puede pasar de 65.535. Los totales admiten más de seis cifras.
+
+## Comprobaciones de la v1.7
+
+| Prueba | Resultado |
+|---|---|
+| 112 recorridos que tocan dinero, tiendas, banco o PC en la ROM española | 112 de 112, antes de unir la miniatura de Night y el número de versión |
+| 24 de esos recorridos en la ROM inglesa | 24 de 24, igual |
+| 10 recorridos de dinero en las dos ROM definitivas | 10 de 10 en cada una |
+| `MoneySinkEdges`: cada pago con parte en efectivo y el resto en el banco | PASS |
+| `EconomyStress`: tienda con efectivo, con banco, con los dos y con el banco lleno | PASS |
+| `PrivateIslandPurchase`, modo `interest`, en la ROM española | 5 de 5 |
+| Pruebas C de banco, pagos, isla, casa, campeonatos, Día de Pago y derrota | 35 de 35 |
+| `validate-host.py` | 44 de 44 |
+| `check.py` y `widths.py` | PASS |
+
+En `MoneySinkEdges`, las compras que no se pueden repetir (guarderías, safaris, museo de Ciudad Plateada y el vendedor de Magikarp) solo se prueban con efectivo y banco, no con el importe justo en efectivo.
+
+Faltan la lista completa en la ROM española, los demás modos de `PrivateIslandPurchase` y `RegionalTournaments`, que necesitan partidas preparadas. La partida automática cuenta el banco como dinero disponible con `N.spendable()`, pero no se ha ejecutado.
+
+La ROM inglesa ocupa 23.301.292 B y la española 23.414.500 B. EWRAM 239.564 B e IWRAM 28.216 B.
+
+| ROM de pruebas | SHA-256 |
+|---|---|
+| Inglesa | `be6c50198671c36e5aa21b56f53f70108a1f925b2f4ab6887cb6cb43bcb7e668` |
+| Española | `3f2812d199015f6d5b591f04061c096a893554a76de9d1170cfa754b57119c4b` |
+
+# Versión 1.4: banco activo desde el inicio
 
 > «El banco, vamos a cambiar la forma, va a comenzar activo desde el inicio de la partida, asi el jugador, aunque no lo consulte, podrá ir ahorrando (además de la isla, pociones y pokeballs van a ser necesarias); y el ahorro va a ser íntegro al banco. Solo tendrá efectivo cuando venda objetos o lo extraiga de la cuenta.»
 
 Pedido por Franer el 23 de diciembre de 2026 para la v1.4. Está en las dos ROM.
 
-## Cómo funciona
+## Cómo funciona en la v1.4
 
 | | Hasta la v1.3 | Desde la v1.4 |
 |---|---|---|
@@ -21,15 +88,11 @@ El dinero se retira en el PC del dormitorio, disponible desde el primer momento,
 
 Después de cada victoria, el mensaje dice cuánto se ha ganado y que ya está en el banco. Si no hay efectivo que perder, el juego se salta el mensaje de «Le diste 0 ₽ al ganador». Si el banco llega a su tope de 999.999.999 ₽, lo que no cabe va a la cartera.
 
-## Partidas empezadas
+## Partidas empezadas en la v1.4
 
 Al continuar una partida anterior se abre la cuenta si no lo estaba. El efectivo que llevaba el jugador sigue en su cartera, y puede ingresarlo cuando quiera. Quien había quitado el ahorro automático pasa también al ingreso íntegro.
 
-## Pendiente de Franer
-
-Que al perder un combate solo se pierda efectivo lo eligió Claude. La alternativa es cobrar del banco lo que falte.
-
-## Datos técnicos
+## Datos técnicos en la v1.4
 
 - `NewGameInitData()` llama a `Bank_StartNewGame()`. También borra el saldo de la partida anterior cuando se empieza una nueva encima, algo que antes no se hacía.
 - `PlayTimeCounter_Start()` llama a `Bank_OpenAccount()`, que abre la cuenta de una partida anterior y liquida el interés.
@@ -37,7 +100,7 @@ Que al perder un combate solo se pierda efectivo lo eligió Claude. La alternati
 - El bit 30 de `bankAccount` se ignora. El formato de guardado no cambia.
 - La partida automática sin ayudas retira dinero con `N.withdraw()` antes de comprar.
 
-## Comprobaciones
+## Comprobaciones en la v1.4
 
 | Prueba | Resultado |
 |---|---|
@@ -58,7 +121,7 @@ La partida automática sin ayudas llega a retirar dinero y a comprar, pero no se
 
 `RegionalTournaments.lua` esperaba la cuenta cerrada después de guardar y continuar. Ahora comprueba los premios pendientes con el banco casi lleno, que es el único caso en el que un premio queda sin cobrar. Se corrigió la prueba, no el juego. No se han repetido `phase8`, `phase8-recovery`, `pending-retry` ni `recovery`, que siguen contando con una cuenta cerrada.
 
-## Tamaños y hashes
+## Tamaños y hashes en la v1.4
 
 La ROM inglesa ocupa 23.150.292 B y la española 23.263.488 B. EWRAM 239.564 B e IWRAM 28.220 B, sin cambios.
 

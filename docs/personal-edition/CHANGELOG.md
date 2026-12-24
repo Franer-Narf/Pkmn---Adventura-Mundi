@@ -1,3 +1,7 @@
+## Pagar con efectivo y banco
+
+Los premios de combate y los 3000 ₽ iniciales son efectivo. Todos los pagos cobran primero el efectivo y completan con el banco lo que falte, también la isla y la casa. El recuadro de dinero enseña el saldo del banco. [Informe](BANCO.md)
+
 ## Barba completa de Night en miniatura
 
 En el mapa, la barba de Night sigue el dibujo de Franer: sube por las patillas y ya no parece una perilla. También pasan a negro los píxeles marrones que quedaban en las piernas. [Informe](ROPA.md)

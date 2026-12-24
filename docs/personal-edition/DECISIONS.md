@@ -1,3 +1,7 @@
+## Pagar con efectivo y banco
+
+El 24 de diciembre de 2026 Franer pide para la v1.7 «simplificar y que también se pueda pagar con el banco», con prioridad para el efectivo, y que «lo que se gana en combate» sea efectivo. Sustituye al ingreso íntegro de la v1.4. Decisiones técnicas: los 3000 ₽ iniciales vuelven a ser efectivo; lo que no cabe en la cartera va al banco; el peaje del Team Rocket sigue la misma regla de pago; al perder un combate solo se pierde efectivo. La cuenta sigue abierta desde el inicio y no vuelve el ahorro automático. [Informe](BANCO.md)
+
 ## Nueve apariencias
 
 El 24 de diciembre de 2026 Franer pide otra Ari, de negro con gabardina larga, sin pañuelo y con el pelo largo y rizado, y la quiere con todos sus movimientos y sin quitar ninguna otra. Decide que haya cinco apariencias de chica y cuatro de chico, con Aura y Eco como eran, y que la rival Ari lleve la gabardina cuando el jugador es un chico llamado Franer. Pone los nombres del selector: Summer, Winter y Night. Para Night pide todos los grises más oscuros, el pelo castaño oscuro y una barba completa y perfilada. La ropa del 23 de diciembre deja así de sustituir a Aura y a Eco. [Informe](ROPA.md)
@@ -8,7 +12,7 @@ El 23 de diciembre de 2026 Franer pide ropa negra y gorra sin Poké Ball para Fr
 
 ## Banco activo desde el inicio
 
-El 23 de diciembre de 2026 Franer pide que el banco comience «activo desde el inicio de la partida», que el ahorro sea «íntegro al banco» y que solo haya efectivo «cuando venda objetos o lo extraiga de la cuenta». Sustituye a la apertura explícita y al ahorro del 25 % con opción de quitarlo (RF-26, V32-09, O-08, 6.2 y 7.7). El interés del 2 %, los topes y los premios de los campeonatos no cambian. Decisiones técnicas: los 3000 ₽ iniciales empiezan en el banco; Día de Pago también ingresa; el Magikarp que compra el pescador del Lago de la Furia es una venta y se cobra en efectivo; si el banco está lleno, lo que no cabe va a la cartera; una partida anterior conserva su efectivo y se le abre la cuenta al continuar. **Falta que Franer confirme** que al perder un combate solo se pierda efectivo, sin tocar el banco. [Informe](BANCO.md)
+El 23 de diciembre de 2026 Franer pide que el banco comience «activo desde el inicio de la partida», que el ahorro sea «íntegro al banco» y que solo haya efectivo «cuando venda objetos o lo extraiga de la cuenta». Sustituye a la apertura explícita y al ahorro del 25 % con opción de quitarlo (RF-26, V32-09, O-08, 6.2 y 7.7). El interés del 2 %, los topes y los premios de los campeonatos no cambian. Decisiones técnicas: los 3000 ₽ iniciales empiezan en el banco; Día de Pago también ingresa; el Magikarp que compra el pescador del Lago de la Furia es una venta y se cobra en efectivo; si el banco está lleno, lo que no cabe va a la cartera; una partida anterior conserva su efectivo y se le abre la cuenta al continuar. Al perder un combate solo se pierde efectivo, sin tocar el banco. Lo cambia en la v1.7 la sección de arriba. [Informe](BANCO.md)
 
 ## Colores de los montañeros
 

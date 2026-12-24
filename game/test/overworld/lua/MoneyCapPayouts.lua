@@ -5,8 +5,8 @@
 -- 100,000 and a smaller one 2,000. From 950,000 the big payout must stop at 999,999, and from
 -- 999,999 the small one must leave it there; the money box must draw all six digits (screenshot)
 -- and close. Pay Day: a level 100 Meowth holding an Amulet Coin uses Pay Day on a wild Pidgey with
--- the pot seeded to 40,000 after the battle starts. The payout goes to the bank, spills into the
--- wallet when the bank is full, never wraps, and the message must print the amounts credited.
+-- the pot seeded to 40,000 after the battle starts. The payout goes to the wallet, spills into the
+-- bank when the wallet is full, never wraps, and the message must print the amounts credited.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/MoneyCapPayouts.lua <rom.gba>
 
@@ -171,7 +171,7 @@ local function fisher(level, wallet, want, tag)
   F.check(tag .. ": the wallet ends at " .. want, F.money() == want, wallet .. " -> " .. F.money())
 end
 
--- The payout goes to the bank. What does not fit there goes to the wallet, up to its own cap.
+-- The payout goes to the wallet. What does not fit there goes to the bank, up to its own cap.
 local function payday(bank, wallet, tag)
   clearParty()
   giveMeowth()
@@ -208,12 +208,12 @@ local function payday(bank, wallet, tag)
   F.check(tag .. ": battle returns to the field", F.ow(), string.format("cb2=%08X outcome=%d", F.cb2(), F.outcome()))
   -- The hit itself adds 5 x level (500) to the seeded pot before the Amulet Coin doubles it.
   local payout = 2 * (SEED + 500)
-  local banked = math.min(payout, MAX_BANK - bank)
-  local cash = math.min(payout - banked, MAX_MONEY - wallet)
+  local cash = math.min(payout, MAX_MONEY - wallet)
+  local banked = math.min(payout - cash, MAX_BANK - bank)
   local account = F.r32(F.sb2() + S.SaveBlock2.bankAccount)
   F.check(tag .. ": the bank and the wallet stop at their caps", account == (0x80000000 | (bank + banked))
     and F.money() == wallet + cash, string.format("bank=%08X money=%d", account, F.money()))
-  local want = banked == payout and tostring(payout) or cash .. "/" .. banked
+  local want = (cash == 0 or banked == 0) and tostring(cash + banked) or cash .. "/" .. banked
   F.check(tag .. ": the line prints the amounts credited", printed == want, "printed=" .. tostring(printed) .. " want=" .. want)
 end
 
@@ -226,8 +226,9 @@ F.run(function()
   fisher(100, 950000, MAX_MONEY, "big payout from 950,000")
   fisher(20, MAX_MONEY, MAX_MONEY, "small payout at 999,999")
   fisher(100, MAX_MONEY, MAX_MONEY, "big payout at 999,999")
-  payday(0, 999000, "Pay Day into the bank")
-  payday(MAX_BANK - 1000, 0, "Pay Day over the bank cap")
+  payday(0, 0, "Pay Day into the wallet")
+  payday(0, 999000, "Pay Day over the wallet cap")
+  payday(75000000, MAX_MONEY, "Pay Day with a full wallet")
   payday(MAX_BANK, MAX_MONEY, "Pay Day with both full")
   F.finish()
 end)

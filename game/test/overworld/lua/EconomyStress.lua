@@ -29,6 +29,8 @@ local ITEM_COIN_CASE = 718
 -- ---- RAM helpers -----------------------------------------------------------------------------
 local function key16() return F.r32(F.sb2() + S.SaveBlock2.encryptionKey) & 0xFFFF end
 local function setMoney(v) F.w32(F.sb1() + S.SaveBlock1.money, v ~ F.r32(F.sb2() + S.SaveBlock2.encryptionKey)) end
+local function bankBalance() return F.r32(F.sb2() + S.SaveBlock2.bankAccount) & 0x3FFFFFFF end
+local function setBank(v) F.w32(F.sb2() + S.SaveBlock2.bankAccount, 0x80000000 | v) end
 
 local function pocket(p)
   local ptr = F.r32(S.gBagPockets + p * S.BagPocket.stride)
@@ -406,6 +408,66 @@ F.run(function()
     leaveShop()
   end)
 
+  -- The cash goes first and the bank pays the rest.
+  for _, c in ipairs({ { "mart cash and bank", 1000, 5000, 3, 0, 4200 }, { "mart cash alone", 1000, 5000, 1, 400, 5000 },
+                       { "mart bank alone", 0, 1799, 2, 0, 599 } }) do
+    local tag, wallet, bank, n, wantMoney, wantBank = c[1], c[2], c[3], c[4], c[5], c[6]
+    scenario(tag, function()
+      clearPocket(POCKET_BALLS)
+      setMoney(wallet); setBank(bank)
+      if not F.check(tag .. ": buy list opens", openBuy(), state()) then return end
+      F.shot(tag:gsub("%W", "_") .. "_list")
+      local r = chooseItem()
+      if not F.check(tag .. ": quantity window opens", r == "howmany", r .. " " .. state()) then leaveShop(); return end
+      F.check(tag .. ": the spinner cap counts both", maxQty() == (wallet + bank) // 600, "max=" .. maxQty())
+      for _ = 2, n do tap("Up") end
+      F.shot(tag:gsub("%W", "_") .. "_quantity")
+      F.check(tag .. ": purchase completes", confirmPurchase(), state())
+      F.check(tag .. ": the cash goes first", F.money() == wantMoney and bankBalance() == wantBank,
+        string.format("money=%d bank=%d", F.money(), bankBalance()))
+      F.check(tag .. ": the balls arrive", qty(ITEM_GREAT_BALL) == n, "qty=" .. qty(ITEM_GREAT_BALL))
+      F.shot(tag:gsub("%W", "_") .. "_paid")
+      leaveShop()
+      setBank(0)
+    end)
+  end
+
+  scenario("mart both one short", function()
+    clearPocket(POCKET_BALLS)
+    setMoney(300); setBank(299)
+    if not F.check("mart both one short: buy list opens", openBuy(), state()) then return end
+    local r = chooseItem()
+    F.check("mart both one short: refused with both untouched", r == "list" and F.money() == 300 and bankBalance() == 299,
+      string.format("%s money=%d bank=%d", r, F.money(), bankBalance()))
+    leaveShop()
+    setBank(0)
+  end)
+
+  -- 65,536 Great Balls or more would wrap a 16-bit quantity, and the total no longer fits in six digits.
+  scenario("mart with a full bank", function()
+    clearPocket(POCKET_BALLS)
+    setMoney(MAX_MONEY); setBank(999999999)
+    if not F.check("mart with a full bank: buy list opens", openBuy(), state()) then return end
+    F.shot("full_bank_list")
+    for _ = 1, 12 do tap("Down", 20) end
+    local r = chooseItem()
+    if F.check("mart with a full bank: quantity window opens", r == "howmany", r .. " " .. state()) then
+      F.check("mart with a full bank: spinner cap is 999", maxQty() == 999, "max=" .. maxQty())
+      tap("Down")
+      F.shot("full_bank_quantity")
+      local cost = totalCost()
+      F.check("mart with a full bank: the total is over the wallet cap", cost > MAX_MONEY, "cost=" .. cost)
+      tap("A", 90)
+      F.shot("full_bank_confirm")
+      F.check("mart with a full bank: purchase completes", pump(function() return findTask(S.Task_BuyMenu) ~= nil end, "A", 900, 25), state())
+      F.check("mart with a full bank: both add up", F.money() + bankBalance() == MAX_MONEY + 999999999 - cost
+        and F.money() == math.max(0, MAX_MONEY - cost), string.format("money=%d bank=%d cost=%d", F.money(), bankBalance(), cost))
+    end
+    leaveShop()
+    clearPocket(POCKET_BALLS)
+    setBank(0)
+  end)
+
   scenario("mart at the cap", function()
     clearPocket(POCKET_BALLS)
     setMoney(MAX_MONEY)
@@ -514,8 +576,8 @@ F.run(function()
   -- Battles need a party.
   F.check("debug Set Party gave a party", setParty() > 0, "n=" .. F.r8(S.gPartiesCount))
 
-  -- Trainer prize money goes whole to the bank, whatever the wallet holds.
-  for _, c in ipairs({ { "prize with a full wallet", MAX_MONEY, 75000000 }, { "prize from empty", 0, 0 } }) do
+  -- Trainer prize money is cash. A full wallet sends it to the bank.
+  for _, c in ipairs({ { "prize with a full wallet", MAX_MONEY, 75000000 }, { "prize from empty", 0, 888 } }) do
     local tag, wallet, bank = c[1], c[2], c[3]
     scenario(tag, function()
       toHub(); healParty()
@@ -527,9 +589,13 @@ F.run(function()
       F.check(tag .. ": control returns", ok, tostring(how))
       F.check(tag .. ": battle won", F.outcome() == 1, "outcome=" .. F.outcome())
       local credited = F.r32(F.sb2() + S.SaveBlock2.bankAccount) - (0x80000000 | bank)
+      if wallet == 0 then
+        F.check(tag .. ": the bank does not change", credited == 0, "credited=" .. credited)
+        credited = F.money()
+      end
       F.L(string.format("  %s: wallet=%d shown=%s money=%d credited=%d", tag, wallet, tostring(shown), F.money(), credited))
-      F.check(tag .. ": the bank gains the prize and the wallet does not change",
-        credited > 0 and F.money() == wallet, string.format("money=%d credited=%d", F.money(), credited))
+      F.check(tag .. ": the prize is paid and the wallet stays within its cap", credited > 0 and F.money() <= MAX_MONEY
+        and (wallet == 0 or F.money() == wallet), string.format("money=%d credited=%d", F.money(), credited))
       F.check(tag .. ": the message shows the actual credit", shown == credited,
         "shown=" .. tostring(shown))
     end)
@@ -598,14 +664,16 @@ F.run(function()
                        { "coins partial fill", 9990, 180, 0, 9999, 0 },
                        { "coins full", 9999, 200000, 2, 9999, 200000 },
                        { "coins one short", 0, 99999, 2, 0, 99999 },
-                       { "coins exact", 0, 100000, 2, 5000, 0 } }) do
-    local tag, have, wallet, row, wantCoins, wantMoney = c[1], c[2], c[3], c[4], c[5], c[6]
+                       { "coins exact", 0, 100000, 2, 5000, 0 },
+                       { "coins with the bank", 0, 99000, 2, 5000, 0, 1500, 500 } }) do
+    local tag, have, wallet, row, wantCoins, wantMoney, bank, wantBank = c[1], c[2], c[3], c[4], c[5], c[6], c[7] or 0, c[8] or 0
     scenario(tag, function()
       giveCoinCase()
-      setCoins(have); setMoney(wallet)
+      setCoins(have); setMoney(wallet); setBank(bank)
       F.check(tag .. ": bought through the desk", buyCoins(row), state())
       F.check(tag .. ": coins", coins() == wantCoins, string.format("coins=%d want=%d", coins(), wantCoins))
       F.check(tag .. ": money", F.money() == wantMoney, string.format("money=%d want=%d", F.money(), wantMoney))
+      F.check(tag .. ": bank", bankBalance() == wantBank, string.format("bank=%d want=%d", bankBalance(), wantBank))
     end)
   end
 
