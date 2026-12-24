@@ -1826,7 +1826,7 @@ RegionHub_EventScript_Wardrobe::
 
 RegionHub_Text_Wardrobe:
     .string "World Transit Wardrobe.\n"
-    .string "Changing your look is free!$"
+    .string "Try on a different look!$"
 
 RegionHub_Text_JohtoLocked::
 	.string "This gate is bound for\n"

@@ -10,11 +10,14 @@ enum {
     // Only the surf blob/mon should bob up and down
     // For when the player has jumped/flown off
     BOB_JUST_MON,
+    // As BOB_PLAYER_AND_MON, while the rider comes down to jump off
+    BOB_LOWER_RIDER,
 };
 
 u8 CreateWarpArrowSprite(void);
 u8 StartUnderwaterSurfBlobBobbing(u8 blobSpriteId);
 void SetSurfBlob_BobState(u8 spriteId, u8 state);
+bool32 LowerSurfRider(u8 spriteId);
 void SetSurfBlob_DontSyncAnim(u8 spriteId, bool8 dontSync);
 void SetSurfBlob_PlayerOffset(u8 spriteId, bool8 hasOffset, s16 offset);
 bool8 UpdateRevealDisguise(struct ObjectEvent *objectEvent);
@@ -42,8 +45,6 @@ void UpdateBubblesFieldEffect(struct Sprite *sprite);
 void UpdateSparkleFieldEffect(struct Sprite *sprite);
 void SetSpriteInvisible(u8 spriteId);
 void ShowWarpArrowSprite(u8 spriteId, enum Direction direction, s16 x, s16 y);
-u8 CreateMountOverlaySprite(u8 mountSpriteId);
-void SyncMountOverlaySprite(struct Sprite *overlay, struct Sprite *mount, struct Sprite *rider);
 
 bool32 IsFrostyGrassAt(s16 x, s16 y);
 const struct SpritePalette *GetGrassFieldEffectPalette(s16 x, s16 y);

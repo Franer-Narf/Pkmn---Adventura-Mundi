@@ -2,6 +2,10 @@
 
 Quien juega como «censurada» o como «censurado» puede casarse. Cuando se acaban los diálogos de pareja, la pareja espera en la cima de la Isla Privada y «censurado» pide matrimonio. Un sí lleva a la boda en la iglesia, guarda la partida y vuelve a la casa, con diálogos nuevos de casados. Los encuentros con los ayudantes llegan ahora cada 2 a 4 días del juego. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)
 
+## Surf, buceo y armario
+
+Al hacer surf, el personaje va sentado sobre el lomo del Pokémon: de frente asoma por detrás de su cabeza, y de lado y de espaldas se le ve entero. Al bucear, las nueve apariencias conservan su ropa y sus colores. Los armarios ya no dicen que cambiar de aspecto es gratis. [Informe](ROPA.md#al-hacer-surf-y-al-bucear)
+
 ## Menú del banco más cómodo
 
 «Banco» está en la primera lista del PC, sin pasar por el PC del jugador. Al ingresar o retirar se elige «Todo», «La mitad» u «Otra cantidad», y cada opción enseña su importe. Ya no hay que confirmar. En «Otra cantidad» el cursor empieza en la cifra más alta. [Informe](BANCO.md#menú-del-pc)

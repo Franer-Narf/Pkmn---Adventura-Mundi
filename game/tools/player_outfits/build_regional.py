@@ -3,12 +3,12 @@
 
 Subtask 9.4. Kanto: Sources are the FRLG Red and Leaf overworld sheets already in the
 project (graphics/object_events/pics/people/{red,leaf}). Sheets with a direct
-FRLG equivalent are copied frame for frame. The four poses FRLG never drew
-(Acro Bike tricks, watering, Dive and decorating) are derived from Red/Leaf's
+FRLG equivalent are copied frame for frame. The three poses FRLG never drew
+(Acro Bike tricks, watering and decorating; Dive is build_dive.py's) are derived from Red/Leaf's
 own frames, using the matching Emerald Brendan/May pose only as a placement and
 prop guide. See graphics/player_outfits/README.md.
 
-Johto: walking, running, Mach Bike, fishing, surfing, field move, Dive and the
+Johto: walking, running, Mach Bike, fishing, surfing, field move and the
 trainer pics come unchanged from the HnS Ethan/Lyra sheets. HnS left three poses
 unfinished (Ethan's Acro Bike tricks are blank, Lyra's are Emerald May's, and both
 watering/decorating sheets are Emerald Brendan/May), so those are derived from
@@ -109,24 +109,6 @@ def overlay_prop(base, em_pose, em_stand, cmap):
     return out
 
 
-def lum_to_underwater(fr, pal):
-    p = np.array(pal).reshape(16, 3)
-    out = np.zeros_like(fr)
-    for i in range(1, 16):
-        r, g, b = p[i]
-        l = 0.3 * r + 0.59 * g + 0.11 * b
-        if l < 40:
-            v = 15
-        elif l < 110:
-            v = 8
-        elif l < 175:
-            v = 5
-        else:
-            v = 9
-        out[fr == i] = v
-    return out
-
-
 def build(em, frlg, prefix):
     src = f"{PEOPLE}/{frlg}/{prefix}_"
     epath = f"{PEOPLE}/{em}"
@@ -135,7 +117,7 @@ def build(em, frlg, prefix):
     surf, _ = load(src + "surf.png")
     item, _ = load(src + "item.png")
     e = {k: load(f"{epath}/{k}.png") for k in (
-        "walking", "mach_bike", "acro_bike", "surfing", "field_move", "watering", "underwater", "decorating")}
+        "walking", "mach_bike", "acro_bike", "surfing", "field_move", "watering", "decorating")}
     epal = e["walking"][1]
     cmap = colour_map(epal, pal)
     walk = frames(normal, 16)
@@ -187,27 +169,7 @@ def build(em, frlg, prefix):
     dec = e["decorating"][0]
     base = walk[2].copy()
     out["decorating"] = overlay_prop(base, dec, estand[2], cmap)
-
-    # Dive: Emerald's blob and body, Red/Leaf's head and cap in the Dive ramp.
-    eu = frames(e["underwater"][0], 32)
-    heads = {0: rs[6], 1: rs[6], 2: rs[8], 3: rs[8]}
-    under = []
-    for k, fr in enumerate(eu):
-        rows = np.where((fr == 9).any(1))[0]
-        head_top = rows.min()
-        cut = head_top + 6
-        head = lum_to_underwater(heads[k], pal)
-        hrows = np.where(head.any(1))[0]
-        head = shift(head, 0, head_top - hrows.min())
-        cols_e = np.where(fr[head_top:cut].any(0))[0]
-        cols_h = np.where(head[head_top:cut].any(0))[0]
-        head = shift(head, int(round(cols_e.mean() - cols_h.mean())), 0)
-        new = fr.copy()
-        new[:cut][fr[:cut] != 0] = 0
-        new[:cut] = np.where(head[:cut] != 0, head[:cut], new[:cut])
-        under.append(new)
-    out["underwater"] = sheet(under)
-    return out, pal, e["underwater"][1]
+    return out, pal
 
 
 def build_johto(em):
@@ -263,13 +225,13 @@ def main():
     if "kanto" not in which:
         return
     for em, frlg, prefix in PAIRS:
-        out, pal, upal = build(em, frlg, prefix)
+        out, pal = build(em, frlg, prefix)
         d = f"{OUT}/{em}"
         os.makedirs(d, exist_ok=True)
         for name, arr in out.items():
             ref = np.array(Image.open(f"{PEOPLE}/{em}/{name}.png"))
             assert arr.shape == ref.shape, (name, arr.shape, ref.shape)
-            save(arr, upal if name == "underwater" else pal, f"{d}/{name}.png")
+            save(arr, pal, f"{d}/{name}.png")
         print("built", d)
 
 

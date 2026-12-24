@@ -49,7 +49,7 @@ PrivateIsland_Chalet2F_Text_Rested:
 
 PrivateIsland_Chalet2F_Text_Wardrobe:
 	.string "It's your wardrobe.\n"
-	.string "Change your look for free?$"
+	.string "Would you like to change your look?$"
 
 PrivateIsland_Chalet2F_EventScript_Desk::
 	msgbox PrivateIsland_Chalet2F_Text_Desk, MSGBOX_SIGN

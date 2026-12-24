@@ -19,7 +19,7 @@ Obras derivadas, por decisión del usuario («Derivarlas de Red/Leaf»), generad
 | Bici Acrobática, figuras | Fotogramas de bici de Red/Leaf desplazados a la posición de cada figura de Emerald | Ethan tenía las figuras vacías y Lyra las de May: se derivan de sus fotogramas de Bici Carrera del mismo modo |
 | Regar bayas | Fotograma de pie de Red/Leaf con la regadera y el brazo de Emerald | HnS conservaba las de Brendan/May: se derivan de Ethan/Lyra igual que en Kanto |
 | Decorar base secreta | Fotograma lateral de Red/Leaf con el objeto transportado de Emerald | Igual, desde Ethan/Lyra |
-| Buceo | Burbuja y cuerpo de Emerald con la cabeza y la gorra de Red/Leaf en la rampa de buceo | Hoja de HnS sin cambios |
+| Buceo (sustituido en la v1.8: [ROPA.md](ROPA.md#al-hacer-surf-y-al-bucear)) | Burbuja y cuerpo de Emerald con la cabeza y la gorra de Red/Leaf en la rampa de buceo | Hoja de HnS sin cambios |
 
 Las hojas de referencia están en la galería de hojas (`sprite-sheets-9.4.png`). `CREDITS.md` acredita a HnS por Ethan y Lyra y documenta las derivaciones.
 

@@ -40,6 +40,23 @@ Es la quinta opción de una chica.
 - Pelo largo y rizado, que también cae por detrás de la cabeza. Franer pidió estrecharlo por los lados y, en el retrato, rellenar el hueco a la altura de los oídos.
 - Tiene todos los dibujos de un protagonista: retrato de frente y de espaldas, caminar, correr, las dos bicis, surf, movimientos de campo, pesca, riego, decoración, buceo, bici de los créditos, icono del mapa y cara del Pase Frontera.
 
+## Al hacer surf y al bucear
+
+Pedido por Franer el 24 de diciembre, tras probar la ROM.
+
+**Surf.** La montura es el dibujo del Pokémon que acompaña al jugador. Antes el personaje iba siempre a la misma altura y la mitad de abajo del Pokémon se pintaba encima, así que parecían dos dibujos superpuestos. Ahora cada especie tiene medido el sitio del lomo:
+
+- De lado, el personaje va sentado detrás de la cabeza, con las piernas a la vista.
+- De frente, la cabeza del Pokémon va delante y el personaje asoma por detrás.
+- De espaldas, el personaje va delante y se le ve entero.
+- Con un Pokémon alto, como Gyarados, el personaje sube poco a poco al montar y baja antes de saltar a tierra.
+
+`tools/surf_mounts/generate_seats.py` mide las 1216 especies con dibujo propio y escribe `src/data/object_events/surf_mount_seats.h`. Las formas sin dibujo propio usan una posición común. Hay que ejecutarlo si cambia el dibujo de un Pokémon en el mapa. El código está en `src/field_effect_helpers.c`.
+
+**Buceo.** Night, Eco, Bruno, Summer, Lira y Aura buceaban con la silueta azul de Bruno o de Aura, y Rojo, Hoja y Winter con una silueta azul propia. Ahora las nueve apariencias tienen su dibujo (`underwater.png`) y su paleta (`underwater.pal`), con la ropa de cada una algo apagada por el agua. Salen de los dibujos de surf con `tools/player_outfits/build_dive.py`.
+
+**Armario.** Los de Villa Raíz, el chalé y el Hub ya no mencionan que sea gratis.
+
 ## Quién la lleva
 
 La elige quien juega, al empezar o en un armario. El nombre solo decide el aspecto del rival (`src/rival_variant.c`):
@@ -65,6 +82,24 @@ El armario de Villa Raíz ocupa el sitio del mapa de la pared, que no se podía 
 La ROM española ocupa 22.864 KB de 32 MB. La memoria de trabajo no cambia.
 
 ## Comprobaciones
+
+Del surf, el buceo y el armario, en la ROM española y con el emulador:
+
+| Prueba | Resultado |
+|---|---|
+| `WaterFieldMoves`, con Night y con Winter: surf, cascadas de las tres regiones y buceo | 74 de 74 cada una |
+| `WaterFieldMoves`, surf con otro acompañante y surf desde la bici | 54 de 54 y 53 de 53 |
+| `ContinueOddMoments`, guardar y continuar en surf y bajo el agua, con Summer | 71 de 71 |
+| `FishingAcrossRegions`, también pescando en surf, con `PW_TEXT_MAP` | 164 de 164 |
+| `Route41SurfArrival` y `OweSurfLedgeFuzz` | 15 de 15 y 18 de 18 |
+| `PlayerAppearance`, Bruno, Night, Aura y Winter | 55 de 55 cada una |
+| `Phase9Appearance`, Night | 38 de 38 |
+| `WaterFieldMoves` en la ROM inglesa, con Night | 74 de 74 |
+| `test/sprite_exhaustion_field_effects.c` | 70 de 70 |
+
+Las nueve apariencias se han visto bucear en el emulador. En surf se han visto once Pokémon en las cuatro direcciones; los demás que aprenden Surf se han revisado en láminas hechas con los mismos dibujos y posiciones.
+
+### Las nueve apariencias
 
 Con las nueve apariencias, en la ROM española y con el emulador:
 
