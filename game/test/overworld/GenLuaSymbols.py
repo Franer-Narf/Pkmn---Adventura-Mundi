@@ -153,6 +153,8 @@ WANT = [
     "SPECIAL_Special_CompetitionNextBattle", "SPECIAL_Special_CompetitionReadMatch",
     "SPECIAL_Special_CompetitionRecordResult", "SPECIAL_Special_CompetitionClaimPrize",
     "SPECIAL_Special_CompetitionClaimWorldCap",
+    # GateRecallTrades.lua and HofDexNumbers.lua call these from a script.
+    "SPECIAL_SpecialPokemon_Give", "SPECIAL_EnableNationalPokedex",
     # VsSeekerRematch.lua / MatchCallRematch.lua: the trainer a battle was set up for, the Kanto
     # rematch states held in EWRAM (table ids >= MAX_REMATCH_ENTRIES), and the seeker's tasks.
     "gTrainerBattleParameter", "sMatchCallState",
