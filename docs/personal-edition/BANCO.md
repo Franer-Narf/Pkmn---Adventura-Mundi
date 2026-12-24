@@ -77,7 +77,16 @@ El guardado no cambia. Al continuar se conservan el efectivo y el saldo.
 
 En `MoneySinkEdges`, las compras que no se pueden repetir (guarderías, safaris, museo de Ciudad Plateada y el vendedor de Magikarp) solo se prueban con efectivo y banco, no con el importe justo en efectivo.
 
-Faltan la lista completa en la ROM española, los demás modos de `PrivateIslandPurchase` y `RegionalTournaments`, que necesitan partidas preparadas. La partida automática cuenta el banco como dinero disponible con `N.spendable()`, pero no se ha ejecutado.
+Con la v1.7 definitiva, que añade el armario de Villa Raíz y los precios de la Liga, pasan los 422 recorridos obligatorios en la ROM española (`85ffcbaf…`). Antes de añadir eso, y con el mismo código de pagos, pasaron en `3f2812d1…`:
+
+| Prueba con una partida preparada | Resultado |
+|---|---|
+| `PrivateIslandPurchase`, modos `funded` y `exact` | 20 de 20 cada uno |
+| `RegionalTournaments`: Hoenn, Kanto, Johto, mundial y mundial con premio pendiente | 18, 14, 16, 17 y 18, todas |
+
+El modo `fresh` de la isla, que empieza una partida nueva, pasa 2 de 2 en la definitiva.
+
+Una partida guardada en la v1.6 continúa en la ROM para jugar con el mismo equipo, efectivo y saldo. La partida automática cuenta el banco como dinero disponible con `N.spendable()`, pero no se ha ejecutado.
 
 La ROM inglesa ocupa 23.301.292 B y la española 23.414.500 B. EWRAM 239.564 B e IWRAM 28.216 B.
 
