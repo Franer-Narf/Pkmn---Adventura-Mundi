@@ -6,6 +6,8 @@
 #include "task.h"
 #include "main.h"
 #include "graphics.h"
+#include "player_outfit.h"
+#include "rival_variant.h"
 #include "constants/rgb.h"
 
 /*
@@ -22,6 +24,19 @@
 #define TAG_MAY     1003
 #define TAG_FLYGON_LATIOS  1004
 #define TAG_FLYGON_LATIAS  1005
+
+#define PLAYER_SHEET_SIZE 0x3800
+#define RIVAL_SHEET_SIZE 0x2000
+
+enum
+{
+    CREDITS_LOOK_BRENDAN,
+    CREDITS_LOOK_JOHTO_BRENDAN,
+    CREDITS_LOOK_FRANER,
+    CREDITS_LOOK_MAY,
+    CREDITS_LOOK_ARI,
+    CREDITS_LOOK_ARI_COAT,
+};
 
 // Used for the Clouds/Trees/Houses sprites that pass by in the background
 #define TAG_MOVING_SCENERY 2000
@@ -66,6 +81,12 @@ static const u32 sBrendanCredits_Gfx[]    = INCGFX_U32("graphics/intro/scene_2/b
 static const u16 sMayCredits_Pal[]        = INCGFX_U16("graphics/intro/scene_2/may_credits.png", ".gbapal");
 static const u16 sUnused[0xF0]            = {0};
 static const u32 sMayCredits_Gfx[]        = INCGFX_U32("graphics/intro/scene_2/may_credits.png", ".4bpp.smol");
+static const u16 sFranerCredits_Pal[]     = INCGFX_U16("graphics/intro/scene_2/franer_credits.png", ".gbapal");
+static const u32 sFranerCredits_Gfx[]     = INCGFX_U32("graphics/intro/scene_2/franer_credits.png", ".4bpp.smol");
+static const u16 sAriCredits_Pal[]        = INCGFX_U16("graphics/intro/scene_2/ari_credits.png", ".gbapal");
+static const u32 sAriCredits_Gfx[]        = INCGFX_U32("graphics/intro/scene_2/ari_credits.png", ".4bpp.smol");
+static const u16 sAriCoatCredits_Pal[]    = INCGFX_U16("graphics/intro/scene_2/ari_coat_credits.png", ".gbapal");
+static const u32 sAriCoatCredits_Gfx[]    = INCGFX_U32("graphics/intro/scene_2/ari_coat_credits.png", ".4bpp.smol");
 static const u32 sBicycle_Gfx[]           = INCGFX_U32("graphics/intro/scene_2/bicycle.png", ".4bpp.smol");
 static const u16 sLatios_Pal[]            = INCGFX_U16("graphics/intro/scene_2/latios.png", ".gbapal");
 static const u32 sLatios_Gfx[]            = INCGFX_U32("graphics/intro/scene_2/latios.png", ".4bpp.smol");
@@ -622,26 +643,6 @@ const struct SpritePalette gSpritePalettes_IntroPlayerFlygon[] =
     {}
 };
 
-const struct CompressedSpriteSheet gSpriteSheet_CreditsBrendan[] =
-{
-    {
-        .data = sBrendanCredits_Gfx,
-        .size = 0x3800,
-        .tag = TAG_BRENDAN
-    },
-    {}
-};
-
-const struct CompressedSpriteSheet gSpriteSheet_CreditsMay[] =
-{
-    {
-        .data = sMayCredits_Gfx,
-        .size = 0x3800,
-        .tag = TAG_MAY
-    },
-    {}
-};
-
 const struct CompressedSpriteSheet gSpriteSheet_CreditsBicycle[] =
 {
     {
@@ -676,41 +677,23 @@ static const struct CompressedSpriteSheet sSpriteSheet_Latias[] =
 
 const struct SpritePalette gSpritePalettes_Credits[] =
 {
-    { .data = sBrendanCredits_Pal, .tag = TAG_BRENDAN },
-    { .data = sMayCredits_Pal,     .tag = TAG_MAY },
-    { .data = sLatios_Pal,         .tag = TAG_FLYGON_LATIOS },
-    { .data = sLatias_Pal,         .tag = TAG_FLYGON_LATIAS },
+    { .data = sLatios_Pal, .tag = TAG_FLYGON_LATIOS },
+    { .data = sLatias_Pal, .tag = TAG_FLYGON_LATIAS },
     {}
 };
 
-// gSpritePalettes_Credits, with Brendan in the colors of the male Johto look (the player or the rival of rival_variant.c)
-const struct SpritePalette gSpritePalettes_CreditsJohtoBrendan[] =
+static const struct
 {
-    { .data = sJohtoBrendanCredits_Pal, .tag = TAG_BRENDAN },
-    { .data = sMayCredits_Pal,          .tag = TAG_MAY },
-    { .data = sLatios_Pal,              .tag = TAG_FLYGON_LATIOS },
-    { .data = sLatias_Pal,              .tag = TAG_FLYGON_LATIAS },
-    {}
-};
-
-const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalBrendan[] =
+    const u32 *gfx;
+    const u16 *palette;
+} sCreditsLooks[] =
 {
-    {
-        .data = sBrendanCredits_Gfx,
-        .size = 0x2000,
-        .tag = TAG_BRENDAN
-    },
-    {}
-};
-
-const struct CompressedSpriteSheet gSpriteSheet_CreditsRivalMay[] =
-{
-    {
-        .data = sMayCredits_Gfx,
-        .size = 0x2000,
-        .tag = TAG_MAY
-    },
-    {}
+    [CREDITS_LOOK_BRENDAN]       = {sBrendanCredits_Gfx, sBrendanCredits_Pal},
+    [CREDITS_LOOK_JOHTO_BRENDAN] = {sBrendanCredits_Gfx, sJohtoBrendanCredits_Pal},
+    [CREDITS_LOOK_FRANER]        = {sFranerCredits_Gfx, sFranerCredits_Pal},
+    [CREDITS_LOOK_MAY]           = {sMayCredits_Gfx, sMayCredits_Pal},
+    [CREDITS_LOOK_ARI]           = {sAriCredits_Gfx, sAriCredits_Pal},
+    [CREDITS_LOOK_ARI_COAT]      = {sAriCoatCredits_Gfx, sAriCoatCredits_Pal},
 };
 
 EWRAM_DATA u16 gIntroCredits_MovingSceneryVBase = 0;
@@ -1109,6 +1092,43 @@ static void SpriteCB_Bicycle(struct Sprite *sprite)
     sprite->y = gSprites[sprite->sPlayerSpriteId].y + 8;
     sprite->x2 = gSprites[sprite->sPlayerSpriteId].x2;
     sprite->y2 = gSprites[sprite->sPlayerSpriteId].y2;
+}
+
+static void LoadCreditsLook(u32 look, u32 size, u16 tag)
+{
+    struct CompressedSpriteSheet sheet = {sCreditsLooks[look].gfx, size, tag};
+    struct SpritePalette palette = {sCreditsLooks[look].palette, tag};
+
+    LoadCompressedSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+}
+
+// The rival only rides, so the rival's sheet stops before the frames where the player looks back.
+void LoadCreditsPlayerAndRival(void)
+{
+    u32 outfit = GetEquippedPlayerOutfit();
+    u32 variant = RivalVariant_Get();
+    u32 male = variant == RIVAL_VARIANT_FRANER ? CREDITS_LOOK_FRANER : CREDITS_LOOK_BRENDAN;
+    u32 female = variant == RIVAL_VARIANT_ARI ? CREDITS_LOOK_ARI_COAT : CREDITS_LOOK_MAY;
+
+    if (gSaveBlock2Ptr->playerGender == MALE)
+    {
+        if (outfit == PLAYER_APPEARANCE_JOHTO)
+            male = CREDITS_LOOK_JOHTO_BRENDAN;
+        else if (outfit == PLAYER_APPEARANCE_PERSONAL)
+            male = CREDITS_LOOK_FRANER;
+        LoadCreditsLook(male, PLAYER_SHEET_SIZE, TAG_BRENDAN);
+        LoadCreditsLook(female, RIVAL_SHEET_SIZE, TAG_MAY);
+    }
+    else
+    {
+        if (outfit == PLAYER_APPEARANCE_PERSONAL)
+            female = CREDITS_LOOK_ARI;
+        else if (outfit == PLAYER_APPEARANCE_COAT)
+            female = CREDITS_LOOK_ARI_COAT;
+        LoadCreditsLook(female, PLAYER_SHEET_SIZE, TAG_MAY);
+        LoadCreditsLook(male, RIVAL_SHEET_SIZE, TAG_BRENDAN);
+    }
 }
 
 u8 CreateIntroBrendanSprite(s16 x, s16 y)

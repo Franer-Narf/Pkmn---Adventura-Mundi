@@ -1,3 +1,7 @@
+## Nueve apariencias
+
+Una chica elige entre cinco apariencias y un chico entre cuatro. Vuelven Aura y Eco con su ropa original, y hay tres opciones más: Summer (Ari de blanco), Winter (Ari de negro con gabardina) y Night (Franer de negro, con el pelo castaño oscuro y barba). Si el jugador es un chico llamado Franer, la rival Ari lleva la gabardina. [Informe](ROPA.md)
+
 ## Ropa de Franer y Ari
 
 Franer viste de negro, con pantalón largo y una gorra negra sin Poké Ball ni franja amarilla. Ari viste de blanco, con pantalón largo, cinturón y bolsa negros, el ribete del chaleco oscuro, toques negros en el pañuelo y el pelo más oscuro y algo rizado. [Informe](ROPA.md)

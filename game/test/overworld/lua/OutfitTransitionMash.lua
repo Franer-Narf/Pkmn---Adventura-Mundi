@@ -114,7 +114,7 @@ F.run(function()
     F.check("round " .. round .. ": field settles with the picker closed", settle("round" .. round))
     local saved = outfit()
     committed[#committed + 1] = saved
-    F.check("round " .. round .. ": committed outfit is valid", saved < 24, "saved=" .. saved)
+    F.check("round " .. round .. ": committed outfit is valid", saved <= 30, "saved=" .. saved)
     F.check("round " .. round .. ": follower still out", objectByLocalId(FOLLOWER) ~= nil)
     F.check("round " .. round .. ": tasks back to the field's own", activeTasks() == tasks0,
       string.format("tasks %d -> %d", tasks0, activeTasks()))

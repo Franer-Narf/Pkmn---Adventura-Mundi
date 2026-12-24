@@ -128,10 +128,15 @@ static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/ma
 static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
-static const u16 sRegionMapPlayerIcon_JohtoBrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/johto_brendan_icon.pal", ".gbapal");
+static const u16 sRegionMapPlayerIcon_FranerPal[] = INCGFX_U16("graphics/pokenav/region_map/franer_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_FranerGfx[] = INCGFX_U8("graphics/pokenav/region_map/franer_icon.png", ".4bpp");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_MayPal[] = INCGFX_U16("graphics/pokenav/region_map/may_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_MayGfx[] = INCGFX_U8("graphics/pokenav/region_map/may_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_AriPal[] = INCGFX_U16("graphics/pokenav/region_map/ari_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_AriGfx[] = INCGFX_U8("graphics/pokenav/region_map/ari_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_AriCoatPal[] = INCGFX_U16("graphics/pokenav/region_map/ari_coat_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_AriCoatGfx[] = INCGFX_U8("graphics/pokenav/region_map/ari_coat_icon.png", ".4bpp");
 // Kanto Red/Leaf region-map icons removed (deep-review task 23): the merge is Brendan/May-only.
 
 #include "data/region_map/region_map_layout.h"
@@ -1718,15 +1723,29 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
     }
     // Deep-review task 23: the merge uses Brendan/May everywhere (Emerald base), so the region-map
     // player icon must too. Dropped the Kanto Red/Leaf branches - the default sheet is Brendan and
-    // FEMALE selects May. The male Johto look only changes the colors.
+    // FEMALE selects May. Franer and Ari have their own icons.
     if (gSaveBlock2Ptr->playerGender == FEMALE)
     {
-        sheet.data = sRegionMapPlayerIcon_MayGfx;
-        palette.data = sRegionMapPlayerIcon_MayPal;
+        switch (GetEquippedPlayerOutfit())
+        {
+        case PLAYER_APPEARANCE_PERSONAL:
+            sheet.data = sRegionMapPlayerIcon_AriGfx;
+            palette.data = sRegionMapPlayerIcon_AriPal;
+            break;
+        case PLAYER_APPEARANCE_COAT:
+            sheet.data = sRegionMapPlayerIcon_AriCoatGfx;
+            palette.data = sRegionMapPlayerIcon_AriCoatPal;
+            break;
+        default:
+            sheet.data = sRegionMapPlayerIcon_MayGfx;
+            palette.data = sRegionMapPlayerIcon_MayPal;
+            break;
+        }
     }
-    else if (GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_JOHTO)
+    else if (GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_PERSONAL)
     {
-        palette.data = sRegionMapPlayerIcon_JohtoBrendanPal;
+        sheet.data = sRegionMapPlayerIcon_FranerGfx;
+        palette.data = sRegionMapPlayerIcon_FranerPal;
     }
     LoadSpriteSheet(&sheet);
     LoadSpritePalette(&palette);

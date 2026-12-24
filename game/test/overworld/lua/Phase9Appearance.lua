@@ -1,4 +1,4 @@
--- Subtask 9.5: the six protagonist appearances in the places 9.4 left unobserved.
+-- Subtask 9.5: the protagonist appearances in the places 9.4 left unobserved.
 --
 -- Run with PW_APPEARANCE=<gender>:<look> (lib.lua forces the look at boot and samples the
 -- player's graphics id on every 4th overworld frame) against the 9.5 chalet fixture made by
@@ -20,23 +20,30 @@ local follower = require("follower_interaction_lib")(F, S, B.unlocked)
 local GENDER, LOOK = (os.getenv("PW_APPEARANCE") or "0:0"):match("^(%d):(%d)$")
 GENDER, LOOK = tonumber(GENDER), tonumber(LOOK)
 local VAR_PLAYER_PALETTE = 0x40FC
-local VALUES = { [0] = 18, [1] = 12, [2] = 6 }
-local NAMES = { [0] = "hoenn", [1] = "johto", [2] = "kanto" }
+local VALUES = { [0] = 18, [1] = 12, [2] = 6, [3] = 24, [4] = 30 }
+local NAMES = { [0] = "hoenn", [1] = "johto", [2] = "kanto", [3] = GENDER == 0 and "franer" or "ari_white", [4] = "ari_black" }
+local COUNT = GENDER == 0 and 4 or 5
 local FIELD_PAL = {
   [0] = { [0] = S.gObjectEventPal_Brendan, [1] = S.gObjectEventPal_May },
   [1] = { [0] = S.gObjectEventPal_JohtoBrendan, [1] = S.gObjectEventPal_JohtoMay },
   [2] = { [0] = S.gObjectEventPal_PlayerFrlg, [1] = S.gObjectEventPal_PlayerFrlg },
+  [3] = { [0] = S.gObjectEventPal_Franer, [1] = S.gObjectEventPal_May },
+  [4] = { [1] = S.gObjectEventPal_AriCoat },
 }
 -- Hoenn keeps the original Brendan/May tags; 0x1174/0x1175 are the legacy Hoenn aliases.
 local FIELD_TAGS = {
   [0] = { [0] = { [0x1100] = true, [0x1174] = true }, [1] = { [0x1110] = true, [0x1175] = true } },
   [1] = { [0] = { [0x1172] = true }, [1] = { [0x1173] = true } },
   [2] = { [0] = { [0x1170] = true }, [1] = { [0x1171] = true } },
+  [3] = { [0] = { [0x1179] = true }, [1] = { [0x1110] = true } },
+  [4] = { [1] = { [0x1178] = true } },
 }
 local CARD_PAL = {
   [0] = { [0] = S.gTrainerPalette_Brendan, [1] = S.gTrainerPalette_May },
   [1] = { [0] = S.gTrainerPalette_JohtoBrendan, [1] = S.gTrainerPalette_JohtoMay },
   [2] = { [0] = S.gTrainerPalette_Red, [1] = S.gTrainerPalette_Leaf },
+  [3] = { [0] = S.gTrainerPalette_Franer, [1] = S.gTrainerPalette_Ari },
+  [4] = { [1] = S.gTrainerPalette_AriCoat },
 }
 local WEATHER_RAIN, WEATHER_SNOW, WEATHER_NONE = 3, 4, 0
 local USM_ICO_TRAINER = 5
@@ -44,7 +51,7 @@ local group, ground, upstairs, exterior = 101, 1, 2, 0
 
 local function var() return F.r16(F.sb1() + S.SaveBlock1.vars + (VAR_PLAYER_PALETTE - 0x4000) * 2) end
 local function lookIndex(value)
-  for i = 0, 2 do if VALUES[i] == value then return i end end
+  for i = 0, 4 do if VALUES[i] == value then return i end end
   return -1
 end
 local function pickerActive() return F.r8(S.gPlayerOutfitPicker + 2) ~= 0 end
@@ -134,7 +141,7 @@ local function openWardrobe(tag)
   return false
 end
 local function choose(index)
-  for _ = 1, 4 do
+  for _ = 1, COUNT do
     if lookIndex(preview()) == index then break end
     F.press("Down", 2); F.idle(30)
   end
@@ -189,8 +196,8 @@ F.run(function()
   F.shot("indoors_" .. NAMES[LOOK])
 
   -- 2. Wardrobe: change to the next look and back, with the follower out.
-  if F.check("reaches the bedroom wardrobe", warp(group, upstairs, 1, 2, "chalet bedroom")) then
-    local other = (LOOK + 1) % 3
+  if F.check("reaches the bedroom wardrobe", warp(group, upstairs, 6, 2, "chalet bedroom")) then
+    local other = (LOOK + 1) % COUNT
     walk("Down", 1); walk("Up", 1)
     local upstairsFollower = followerState()
     before = upstairsFollower
@@ -224,7 +231,7 @@ F.run(function()
   end
 
   -- 4. Real door out of the chalet; day, night, rain and snow on the island.
-  if F.check("returns to the chalet ground floor", warp(group, ground, 6, 7, "chalet ground floor")) then
+  if F.check("returns to the chalet ground floor", warp(group, ground, 8, 7, "chalet ground floor")) then
     walk("Down", 2)
     F.press("Down", 18)
     F.check("walks out through the chalet door", B.await(function()

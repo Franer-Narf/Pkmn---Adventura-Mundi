@@ -10,19 +10,23 @@
 #include "constants/event_objects.h"
 #include "constants/opponents.h"
 
-// The Hoenn rival changes with two player names. A girl named Ari has Franer, with his own lines, and he
-// and Elm's assistant trade looks. A boy named Franer has Ari, who is May with another name. The name
-// decides it, so nothing is saved.
+// The Hoenn rival changes with two player names. A girl named Ari has Franer, with his own look and lines.
+// A boy named Franer has Ari, who is May with another name and a black trench coat. The name decides it,
+// so nothing is saved.
 
 // Each text and the one that replaces it. Both end with NULL.
 extern const u8 *const gRivalFranerTexts[][2];
 extern const u8 *const gRivalAriTexts[][2];
 
 #define GFX_LOOKS_COUNT (OBJ_EVENT_GFX_RIVAL_BRENDAN_FIELD_MOVE - OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL + 1)
-STATIC_ASSERT(OBJ_EVENT_GFX_JOHTO_BRENDAN_MACH_BIKE - OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL == OBJ_EVENT_GFX_RIVAL_BRENDAN_MACH_BIKE - OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
-           && OBJ_EVENT_GFX_JOHTO_BRENDAN_ACRO_BIKE - OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL == OBJ_EVENT_GFX_RIVAL_BRENDAN_ACRO_BIKE - OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
-           && OBJ_EVENT_GFX_JOHTO_BRENDAN_SURFING - OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL == OBJ_EVENT_GFX_RIVAL_BRENDAN_SURFING - OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
-           && OBJ_EVENT_GFX_JOHTO_BRENDAN_FIELD_MOVE - OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL == GFX_LOOKS_COUNT - 1, BothLooksHaveTheSameOrder);
+#define SAME_ORDER(look, rival)    \
+    (OBJ_EVENT_GFX_##look##_MACH_BIKE - OBJ_EVENT_GFX_##look##_NORMAL == OBJ_EVENT_GFX_##rival##_MACH_BIKE - OBJ_EVENT_GFX_##rival##_NORMAL    \
+  && OBJ_EVENT_GFX_##look##_ACRO_BIKE - OBJ_EVENT_GFX_##look##_NORMAL == OBJ_EVENT_GFX_##rival##_ACRO_BIKE - OBJ_EVENT_GFX_##rival##_NORMAL    \
+  && OBJ_EVENT_GFX_##look##_SURFING - OBJ_EVENT_GFX_##look##_NORMAL == OBJ_EVENT_GFX_##rival##_SURFING - OBJ_EVENT_GFX_##rival##_NORMAL    \
+  && OBJ_EVENT_GFX_##look##_FIELD_MOVE - OBJ_EVENT_GFX_##look##_NORMAL == GFX_LOOKS_COUNT - 1    \
+  && OBJ_EVENT_GFX_##rival##_FIELD_MOVE - OBJ_EVENT_GFX_##rival##_NORMAL == GFX_LOOKS_COUNT - 1)
+STATIC_ASSERT(SAME_ORDER(FRANER, RIVAL_BRENDAN), FranerHasTheOrderOfBrendan);
+STATIC_ASSERT(SAME_ORDER(ARI_COAT, RIVAL_MAY), AriHasTheOrderOfMay);
 
 static bool32 IsPlayerNamed(const u8 *lowercaseName)
 {
@@ -117,17 +121,21 @@ const u8 *RivalVariant_GetTrainerName(enum TrainerPicID pic, const u8 *name)
 
 enum TrainerPicID RivalVariant_GetTrainerPic(enum TrainerPicID pic)
 {
-    if ((pic != TRAINER_PIC_BRENDAN && pic != TRAINER_PIC_JOHTO_BRENDAN) || RivalVariant_Get() != RIVAL_VARIANT_FRANER)
-        return pic;
-    return pic == TRAINER_PIC_BRENDAN ? TRAINER_PIC_JOHTO_BRENDAN : TRAINER_PIC_BRENDAN;
+    if (pic == TRAINER_PIC_BRENDAN && RivalVariant_Get() == RIVAL_VARIANT_FRANER)
+        return TRAINER_PIC_FRANER;
+    if (pic == TRAINER_PIC_MAY && RivalVariant_Get() == RIVAL_VARIANT_ARI)
+        return TRAINER_PIC_ARI_COAT;
+    return pic;
 }
 
 u32 RivalVariant_GetGraphicsId(u32 graphicsId)
 {
-    u32 rival = graphicsId - OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
-    u32 johto = graphicsId - OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL;
+    u32 brendan = graphicsId - OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL;
+    u32 may = graphicsId - OBJ_EVENT_GFX_RIVAL_MAY_NORMAL;
 
-    if ((rival >= GFX_LOOKS_COUNT && johto >= GFX_LOOKS_COUNT) || RivalVariant_Get() != RIVAL_VARIANT_FRANER)
-        return graphicsId;
-    return rival < GFX_LOOKS_COUNT ? OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL + rival : OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL + johto;
+    if (brendan < GFX_LOOKS_COUNT && RivalVariant_Get() == RIVAL_VARIANT_FRANER)
+        return OBJ_EVENT_GFX_FRANER_NORMAL + brendan;
+    if (may < GFX_LOOKS_COUNT && RivalVariant_Get() == RIVAL_VARIANT_ARI)
+        return OBJ_EVENT_GFX_ARI_COAT_NORMAL + may;
+    return graphicsId;
 }

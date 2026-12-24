@@ -90,6 +90,8 @@ Sin cambios en el guardado v16/AMND. Se recomienda conservar `GAME_LANGUAGE` en 
 
 Se reutiliza `VAR_PLAYER_PALETTE` (`0x40FC`). Los valores antiguos se interpretan al leerlos sin reescribirse: estilo Kanto → Kanto (6), Johto → Johto (12), Hoenn, Original o inválido → Hoenn (18). Los armarios guardan el valor canónico. Se conservan v16/AMND, tamaño, offsets, ambos slots y checksums. [Conversión y pruebas](PHASE9_4.md#guardado-y-conversión)
 
+El 24 de diciembre de 2026 se añaden dos valores: 24 (Franer o Ari de blanco) y 30 (Ari de negro; en un chico se lee como Hoenn). Los valores 6, 12 y 18 significan lo mismo que antes. Una ROM anterior lee 24 y 30 como Hoenn. [Apariencias](ROPA.md)
+
 ## 9.2 — Reservas usadas por los encuentros únicos
 
 SaveBlock1 asigna las banderas `0xDE0` y `0xDE2` a la captura de Jirachi y la derrota recuperable del errante de Hoenn. Las variables comunes `0x40DB–0x40DC` registran la noche del último combate de Jirachi. Se conservan la estructura, el tamaño, el formato v16/AMND y los checksums. [Persistencia](PHASE9_2.md#jirachi-y-persistencia)

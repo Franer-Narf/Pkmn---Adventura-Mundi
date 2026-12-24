@@ -1,6 +1,5 @@
 #include "global.h"
 #include "palette.h"
-#include "player_outfit.h"
 #include "main.h"
 #include "task.h"
 #include "bg.h"
@@ -24,7 +23,6 @@
 #include "pokedex.h"
 #include "event_data.h"
 #include "random.h"
-#include "rival_variant.h"
 
 #define COLOR_DARK_GREEN RGB(7, 11, 6)
 #define COLOR_LIGHT_GREEN RGB(13, 20, 12)
@@ -1199,13 +1197,11 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
         gMain.state++;
         break;
     case 2:
+        LoadCreditsPlayerAndRival();
+        LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
+        LoadSpritePalettes(gSpritePalettes_Credits);
         if (gSaveBlock2Ptr->playerGender == MALE)
         {
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsBrendan);
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalMay);
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
-            LoadSpritePalettes(GetEquippedPlayerOutfit() == PLAYER_APPEARANCE_JOHTO ? gSpritePalettes_CreditsJohtoBrendan : gSpritePalettes_Credits);
-
             spriteId = CreateIntroBrendanSprite(120, 46);
             gTasks[taskId].tPlayerSpriteId = spriteId;
             gSprites[spriteId].callback = SpriteCB_Player;
@@ -1218,11 +1214,6 @@ static bool8 LoadBikeScene(u8 scene, u8 taskId)
         }
         else
         {
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsMay);
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsRivalBrendan);
-            LoadCompressedSpriteSheet(gSpriteSheet_CreditsBicycle);
-            LoadSpritePalettes(RivalVariant_Get() == RIVAL_VARIANT_FRANER ? gSpritePalettes_CreditsJohtoBrendan : gSpritePalettes_Credits);
-
             spriteId = CreateIntroMaySprite(120, 46);
             gTasks[taskId].tPlayerSpriteId = spriteId;
             gSprites[spriteId].callback = SpriteCB_Player;

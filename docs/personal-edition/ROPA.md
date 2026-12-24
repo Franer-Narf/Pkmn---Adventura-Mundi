@@ -1,49 +1,85 @@
 # Ropa de Franer y Ari
 
-Pedida y aprobada por Franer el 23 de diciembre de 2026 para la v1.5. Cambian dibujos y paletas, y qué paleta usan los créditos, el icono del mapa y el Pase Frontera. No cambian las partidas guardadas.
+Pedida y aprobada por Franer el 23 de diciembre de 2026 para la v1.5. El 24 de diciembre pidió además a Ari de negro con gabardina, y que las apariencias normales de Aura y Eco volvieran a la selección junto a las nuevas.
 
-## Franer
+## Las nueve apariencias
 
-Es el aspecto masculino de Johto.
+| Selector | Chica | Chico |
+|---|---|---|
+| Hoenn | Aura, con su ropa original | Bruno |
+| Johto | Lira | Eco, con su ropa original |
+| Kanto | Hoja | Rojo |
+| Cuarta | Summer: Ari de blanco | Night: Franer de negro |
+| Quinta | Winter: Ari de negro con gabardina | No hay |
+
+Franer puso los nombres Summer, Winter y Night, que son iguales en las dos ROM. Solo salen en el selector: el rival se sigue llamando Ari o Franer.
+
+## Franer (Night)
+
+Es la cuarta opción de un chico. Parte del dibujo de Eco.
 
 - Gorra toda negra, sin Poké Ball ni franja amarilla.
-- Chaqueta negra y pantalón largo negro. En el mapa el pantalón apenas cambia, porque el corto ya llegaba a las zapatillas.
+- Todo lo demás también es negro: chaqueta, camiseta, cuello, puños, zapatillas, mochila y pantalón largo. El cuello, los puños, las zapatillas y la mochila son algo más claros que la chaqueta para que las prendas se distingan, y el bajo de la camiseta es casi como el pantalón.
+- Pelo castaño oscuro, que asoma bajo la gorra por delante y por la nuca.
+- Barba completa y perfilada del mismo castaño: patillas, mandíbula y barbilla, con la nariz y la boca despejadas. Está en el retrato, de espaldas, en las miniaturas, en el icono del mapa, en la cara del Pase Frontera y en la bici de los créditos.
 
-## Ari
+## Ari de blanco (Summer)
 
-Es el aspecto femenino de Hoenn.
+Es la cuarta opción de una chica. Parte del dibujo de Aura.
 
 - Ropa y pantalón largo blancos, con cinturón y bolsa negros.
 - Chaleco con el ribete oscuro donde el original lo llevaba blanco: la línea del centro, que se curva por el pecho y tiene el tono de los bordes del pantalón, y los bordes de abajo, en negro. En las miniaturas de frente solo se ve la línea.
 - Pañuelo blanco con una banda negra en el borde y un toque negro en las puntas.
 - Pelo castaño muy oscuro y algo rizado. En las miniaturas del mapa los rizos son solo reflejos alternos.
 
-## A quién afecta
+## Ari de negro (Winter)
 
-Los colores van con el aspecto, no con el nombre. Quien elija el aspecto masculino de Johto o el femenino de Hoenn lleva esta ropa, y también Eco y Aura cuando aparecen con esos aspectos. Cambian los retratos de combate y las poses de caminar, correr, bicicleta, surf, pesca, riego, decoración y movimientos de campo. También cambian la bicicleta de los créditos, el icono del mapa y la cara del Pase Frontera. Las figuras de buceo no cambian.
+Es la quinta opción de una chica.
 
-Los créditos, el icono del mapa y el Pase Frontera usaban siempre al protagonista de Hoenn. Con el aspecto masculino de Johto usan ahora sus mismos dibujos en negro: `johto_brendan_credits.pal`, `region_map/johto_brendan_icon.pal` y `frontier_pass/map_heads_johto_male.pal`.
+- Gabardina negra larga y abierta por delante, con cinturón gris, y pantalón, botas y guantes negros. No lleva pañuelo.
+- Pelo largo y rizado, que también cae por detrás de la cabeza. Franer pidió estrecharlo por los lados y, en el retrato, rellenar el hueco a la altura de los oídos.
+- Tiene todos los dibujos de un protagonista: retrato de frente y de espaldas, caminar, correr, las dos bicis, surf, movimientos de campo, pesca, riego, decoración, buceo, bici de los créditos, icono del mapa y cara del Pase Frontera.
 
-`object_events/palettes/may.pal` la usan también otros dibujos del mapa, así que no se ha tocado: las miniaturas de Ari cambian de índice de color dentro de la misma paleta.
+## Quién la lleva
+
+La elige quien juega, al empezar o en un armario. El nombre solo decide el aspecto del rival (`src/rival_variant.c`):
+
+- Un chico llamado Franer tiene de rival a Ari, vestida de negro con la gabardina.
+- Una chica llamada Ari tiene de rival a Franer, vestido de negro.
+- Con cualquier otro nombre, Aura y Bruno llevan su ropa original.
+
+Eco conserva su ropa original y ya no se cambia el aspecto con Franer.
+
+Las partidas no cambian de formato. `VAR_PLAYER_PALETTE` guarda 24 para la cuarta opción y 30 para la quinta. Una partida que ya usaba a la chica de Hoenn o al chico de Johto vuelve a mostrar a Aura o a Eco, y Ari de blanco y Franer se eligen en el armario.
+
+## Dónde está
+
+- `graphics/player_outfits/{franer,ari,ari_coat}`: los dibujos. Los de Aura y Eco son otra vez los originales.
+- `src/player_outfit.c`: la lista, los nombres y los gráficos. `src/player_outfit_picker.c` muestra cuatro o cinco filas en la misma ventana, así que se quitó la línea «Ver» de las flechas.
+- `src/intro_credits_graphics.c`, `src/region_map.c` y `src/frontier_pass.c`: la bici de los créditos, el icono del mapa y la cara del pase.
+
+`object_events/palettes/may.pal` la usan también otros dibujos del mapa, así que no se ha tocado. Ari de blanco usa esa misma paleta con otros índices, y Ari de negro tiene la suya. Franer también tiene su paleta de mapa (`franer/ow.pal`), así que la de Eco no cambia.
+
+La ROM española ocupa 22.864 KB de 32 MB. La memoria de trabajo no cambia.
 
 ## Comprobaciones
 
-En la ROM española, con el emulador:
+Con las nueve apariencias, en la ROM española y con el emulador:
 
 | Prueba | Resultado |
 |---|---|
-| `PlayerAppearance`, como Franer y como Ari | 42 de 42 cada una |
-| `AdventuraBikes` (Ari) | 84 de 84 |
-| `WaterFieldMoves` (Ari) | 74 de 74 |
-| `Companions`, pulsera, como Franer y como Ari | 108 de 108 cada una |
-| `Companions`, huevo, chico y chica | 14 de 14 cada una |
-| `Companions`, lugares, como Ari | 108 de 108 |
-| `FishingAcrossRegions`, con el chaleco definitivo | 164 de 164 |
+| `PlayerAppearance`, las cinco de chica y las cuatro de chico | 43 de 43 cada una |
+| `Phase9Appearance`, Ari de negro, Ari de blanco, Franer y Aura | 38 de 38 cada una |
+| `WaterFieldMoves`, Ari de negro, Ari de blanco y Franer | 74 de 74 cada una |
+| `AdventuraBikes`, Ari de negro, Ari de blanco y Franer | 84 de 84 cada una |
+| `Companions`, nombres y aspectos del rival, chico y chica | 66 de 66 cada una |
+| `Companions`, huevo, como Franer y como Ari | 14 de 14 cada una |
+| `Companions`, pulsera, como Franer | 108 de 108 |
+| `OutfitPickerStress` y `OutfitTransitionMash` | 18 de 18 y 52 de 52 |
+| `AppearanceLegacy`, valores 12, 18, 24, 30 y 36 en partidas de chico | 3 de 3 cada una |
 | `test/validate-host.py` | 44 de 44 |
 | `tools/localization/check.py` | Sin errores |
 
-`FishingAcrossRegions` da dos fallos en el texto del consejero si se lanza sin `PW_TEXT_MAP`, porque compara con el inglés. Los diálogos españoles son los correctos: Elm en Pueblo Primavera y Papá en la Ruta 104. `Companions` contaba los colores de Franer y Eco sin el intercambio de aspecto de `rival_variant.c`, y se ha corregido la prueba.
+El icono del mapa, el mapa del Frente Batalla y los créditos se han visto en el emulador con Ari de negro, Ari de blanco y Franer. La bici del rival en los créditos no se ha visto, ni la barba de Franer en el mapa del Frente Batalla. `Phase9Appearance` buscaba el armario y la puerta del chalé donde estaban antes de la reforma, y se han corregido sus coordenadas.
 
-El riego, la decoración, la bici de los créditos, el icono del mapa y el Pase Frontera se han visto en el emulador como Franer y como Ari.
-
-La ROM inglesa compila, pero no se ha probado en el emulador con este cambio. Falta la prueba de Franer en partida.
+La ROM inglesa compila, pero no se ha probado en el emulador con este cambio. `FishingAcrossRegions` da 161 de 163 con Franer: fallan dos textos del consejero, que la prueba espera en inglés, y los mismos dos fallan con el aspecto de Hoenn. Falta la prueba de Franer en partida.

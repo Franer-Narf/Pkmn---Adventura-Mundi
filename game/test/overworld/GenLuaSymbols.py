@@ -281,12 +281,14 @@ WANT = [
     "gObjectEventGraphicsInfoPointers", "gObjectEventGraphicsInfo_BrendanNormal",
     "gObjectEventGraphicsInfo_MayNormal", "gObjectEventGraphicsInfo_KantoBrendanNormal",
     "gObjectEventGraphicsInfo_KantoMayNormal", "gObjectEventGraphicsInfo_JohtoBrendanNormal",
-    "gObjectEventGraphicsInfo_JohtoMayNormal",
+    "gObjectEventGraphicsInfo_JohtoMayNormal", "gObjectEventGraphicsInfo_FranerNormal",
+    "gObjectEventGraphicsInfo_AriNormal", "gObjectEventGraphicsInfo_AriCoatNormal",
     # Phase9Appearance.lua (9.5) compares the loaded player palettes with each look's ROM data.
     "gObjectEventPal_Brendan", "gObjectEventPal_May", "gObjectEventPal_PlayerFrlg",
-    "gObjectEventPal_JohtoBrendan", "gObjectEventPal_JohtoMay",
+    "gObjectEventPal_JohtoBrendan", "gObjectEventPal_JohtoMay", "gObjectEventPal_AriCoat", "gObjectEventPal_Franer",
     "gTrainerPalette_Brendan", "gTrainerPalette_May", "gTrainerPalette_Red", "gTrainerPalette_Leaf",
     "gTrainerPalette_JohtoBrendan", "gTrainerPalette_JohtoMay",
+    "gTrainerPalette_Franer", "gTrainerPalette_Ari", "gTrainerPalette_AriCoat",
     # SecretBaseMoveStress.lua (9.5) reads the decoration placement camera sprite.
     "sDecor_CameraSpriteObjectIdx2", "Task_SelectLocation",
     # DexMenuChord.lua tells the Pokedex screen from the Special Pokemon checklist by CB2.

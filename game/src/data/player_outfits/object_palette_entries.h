@@ -2,4 +2,6 @@
     {gObjectEventPal_PlayerFrlg, OBJ_EVENT_PAL_TAG_KANTO_MAY},
     {gObjectEventPal_JohtoBrendan, OBJ_EVENT_PAL_TAG_JOHTO_BRENDAN},
     {gObjectEventPal_JohtoMay, OBJ_EVENT_PAL_TAG_JOHTO_MAY},
+    {gObjectEventPal_AriCoat, OBJ_EVENT_PAL_TAG_ARI_COAT},
+    {gObjectEventPal_Franer, OBJ_EVENT_PAL_TAG_FRANER},
     {gObjectEventPal_Wardrobe, OBJ_EVENT_PAL_TAG_WARDROBE},

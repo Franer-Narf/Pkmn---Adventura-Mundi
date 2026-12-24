@@ -1,15 +1,20 @@
 # Regional player looks
 
-Subtask 9.4 (RF-14, RF-35, V32-03). The player picks one of three fixed looks for
-their gender: Hoenn (Brendan/May), Johto (Ethan/Lyra) or Kanto (Red/Leaf). There
+Subtask 9.4 (RF-14, RF-35, V32-03). The player picks a fixed look for
+their gender: Hoenn (Brendan/May), Johto (Ethan/Lyra) or Kanto (Red/Leaf). A boy also
+has Night (Franer in black), and a girl has Summer (Ari in white) and Winter (Ari in a
+black trench coat). There
 are no colours, separate garments or modular hair. The full report is
 [`docs/personal-edition/PHASE9_4.md`](../../../docs/personal-edition/PHASE9_4.md).
 
 | Look | Sheets used by the game |
 |---|---|
-| Hoenn | `graphics/object_events/pics/people/{brendan,may}` and `TRAINER_PIC_BRENDAN/MAY`; Brendan unchanged, May redrawn in white |
-| Johto | `johto/{brendan,may}`: Ethan (`brendan`) and Lyra (`may`) from Pokémon Heart & Soul; Ethan redrawn in black |
+| Hoenn | `graphics/object_events/pics/people/{brendan,may}` and `TRAINER_PIC_BRENDAN/MAY` |
+| Johto | `johto/{brendan,may}`: Ethan (`brendan`) and Lyra (`may`) from Pokémon Heart & Soul |
 | Kanto | FRLG `people/{red,leaf}` for walking, running, Mach Bike and fishing; `kanto/{brendan,may}` for the poses FRLG never drew; `TRAINER_PIC_RED/LEAF` |
+| Night (Franer in black) | `franer`: Ethan redrawn all in black with brown hair and a beard: every sheet but Dive (`johto/brendan`), `ow.pal`, `trainer.pal` and `trainer_back.pal` |
+| Summer (Ari in white) | `ari`: May redrawn in white, with her overworld palette and Dive sheet |
+| Winter (Ari in black) | `ari_coat`: every sheet, `ow.pal` and `trainer.pal` |
 
 The directory names `brendan` and `may` mean "male" and "female" slots.
 

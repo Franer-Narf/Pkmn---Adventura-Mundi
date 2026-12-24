@@ -24,3 +24,15 @@
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_May, gTrainerPalette_May),
         .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_May, gTrainerPalette_May, sBackAnims_Hoenn),
     },
+    [TRAINER_PIC_FRANER] = {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Franer, gTrainerPalette_Franer),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Franer, gTrainerBackPicPalette_Franer, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_ARI] = {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Ari, gTrainerPalette_Ari),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Ari, gTrainerPalette_Ari, sBackAnims_Hoenn),
+    },
+    [TRAINER_PIC_ARI_COAT] = {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AriCoat, gTrainerPalette_AriCoat),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_AriCoat, gTrainerPalette_AriCoat, sBackAnims_Hoenn),
+    },
