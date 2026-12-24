@@ -21,7 +21,7 @@ Es la cuarta opción de un chico. Parte del dibujo de Eco.
 - Gorra toda negra, sin Poké Ball ni franja amarilla.
 - Todo lo demás también es negro: chaqueta, camiseta, cuello, puños, zapatillas, mochila y pantalón largo. El cuello, los puños, las zapatillas y la mochila son algo más claros que la chaqueta para que las prendas se distingan, y el bajo de la camiseta es casi como el pantalón.
 - Pelo castaño oscuro, que asoma bajo la gorra por delante y por la nuca.
-- Barba completa y perfilada del mismo castaño: patillas, mandíbula y barbilla, con la nariz y la boca despejadas. Está en el retrato, de espaldas, en las miniaturas, en el icono del mapa, en la cara del Pase Frontera y en la bici de los créditos.
+- Barba completa y perfilada del mismo castaño: patillas, mandíbula y barbilla, con la nariz y la boca despejadas. En las miniaturas de frente sigue el trazo que dibujó Franer para la v1.7: patillas junto a las orejas, parte baja de las mejillas, mandíbula y barbilla, con un píxel más de piel junto al ojo. Los píxeles granates que quedaban de la ropa de Eco en las piernas, las mangas y la espalda son negros.
 
 ## «censurada» de blanco (Summer)
 
