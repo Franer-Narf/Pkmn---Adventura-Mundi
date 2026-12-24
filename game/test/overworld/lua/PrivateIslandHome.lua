@@ -65,6 +65,13 @@ local function blockedStep(x, y, dir)
   return at(OUTSIDE, x, y)
 end
 
+local function pushes(dir)
+  local x, y = F.pos()
+  F.face(dir); F.press(dir, 20); F.idle(20)
+  local px, py = F.pos()
+  return px == x and py == y
+end
+
 local function island()
   for _, x in ipairs({ 34, 40, 47 }) do
     F.check(string.format("the hedge behind the house is solid at x=%d", x), blockedStep(x, 26, "Up"))
@@ -72,6 +79,11 @@ local function island()
   F.shot("hedge")
   F.check("the western rock face is solid", blockedStep(28, 35, "Up"))
   F.check("the rock beside the house is solid", blockedStep(53, 33, "Right"))
+  F.check("the foot of the redrawn outcrops is grass", place(OUTSIDE, 54, 37) and F.step("Right") and pushes("Up")
+    and place(OUTSIDE, 70, 35) and F.step("Right") and pushes("Up"))
+  for name, spot in pairs({ outcrops = { 30, 48 }, falls = { 23, 40 }, coast = { 73, 39 }, west = { 18, 47 }, sand = { 21, 55 }, pond = { 63, 34 } }) do
+    if place(OUTSIDE, spot[1], spot[2]) then F.shot("terrain-" .. name) end
+  end
   F.check("the upper tall grass can be crossed", place(OUTSIDE, 35, 34)
     and F.step("Right") and F.step("Right") and (F.shot("upper-grass") or true) and F.step("Right") and at(OUTSIDE, 38, 34))
   F.check("the lower tall grass can be crossed", place(OUTSIDE, 47, 47)
@@ -178,7 +190,7 @@ local function house()
     return message
   end
   for _, f in ipairs({ { GROUND, 1, 2, "Up", "fridge" }, { GROUND, 3, 2, "Up", "sink" }, { GROUND, 4, 2, "Up", "stove" },
-      { GROUND, 5, 2, "Up", "cupboard" }, { GROUND, 9, 2, "Up", "shelf" }, { GROUND, 11, 3, "Up", "fireplace" },
+      { GROUND, 5, 2, "Up", "cupboard" }, { GROUND, 7, 2, "Up", "shelf" }, { GROUND, 11, 3, "Up", "fireplace" },
       { GROUND, 13, 2, "Up", "painting" }, { GROUND, 4, 7, "Up", "table" }, { GROUND, 11, 6, "Left", "sofa" },
       { UPSTAIRS, 8, 2, "Up", "picture-books" }, { UPSTAIRS, 6, 8, "Up", "desk" }, { UPSTAIRS, 10, 8, "Down", "dresser" },
       { UPSTAIRS, 2, 2, "Up", "washbasin" }, { UPSTAIRS, 3, 2, "Right", "toilet" }, { UPSTAIRS, 3, 7, "Left", "bathtub" } }) do
@@ -187,10 +199,13 @@ local function house()
     if message then said[message] = true end
   end
   furniture(GROUND, 13, 6, "Right", "tv")
-  furniture(GROUND, 15, 8, "Down", "corner-shelf")
+  furniture(GROUND, 2, 9, "Up", "corner-shelf")
   F.check("the PC starts from the south", place(GROUND, 3, 9) and talk("Up") ~= nil and B.await(B.unlocked, "B", 1800))
   furniture(UPSTAIRS, 15, 2, "Up", "study-shelf")
-  furniture(UPSTAIRS, 20, 8, "Down", "study-corner-shelf")
+  furniture(UPSTAIRS, 16, 2, "Up", "study-shelf-right")
+  furniture(UPSTAIRS, 12, 2, "Up", "bedroom-painting")
+  F.check("the plants and the back of the bookcase stop the player", place(GROUND, 9, 2) and pushes("Right")
+    and place(GROUND, 7, 8) and pushes("Down") and place(GROUND, 1, 6) and pushes("Down") and place(UPSTAIRS, 13, 3) and pushes("Up"))
 
   local UP = 5 -- The bathroom moves the rest of the upper floor to the right.
   for _, x in ipairs({ 14, 15 }) do

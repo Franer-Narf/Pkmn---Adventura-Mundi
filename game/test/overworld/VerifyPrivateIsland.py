@@ -41,6 +41,8 @@ SUMMIT = {(x, y) for x in range(44, 52) for y in range(8, 11)} | {(x, 7) for x i
 CUT_TREE = (41, 25)
 MEADOW_CAVE = {CUT_TREE, (41, 22), (41, 23), (42, 23), (41, 24), (42, 24)}
 ROUTE_LAND = INNER_SHORE | SUMMIT | MEADOW_CAVE
+# The foot of three redrawn outcrops and the end of a cliff, which became grass.
+CLEARED = {(x, 35) for x in range(68, 74)} | {(x, 37) for x in range(54, 59)} | {(x, 40) for x in range(31, 34)} | {(76, 37)}
 ROUTE_DOORS = {(31, 21), (41, 22), (45, 8)}
 NAME = "PrivateIsland_Exterior"
 FLOORS = ("PrivateIsland_Chalet1F", "PrivateIsland_Chalet2F")
@@ -49,21 +51,22 @@ GROUND_SCRIPT, UPPER_SCRIPT = (f"{floor}_EventScript_" for floor in FLOORS)
 FURNITURE = (
     {GROUND_SCRIPT + "Fridge": {(1, 1)}, GROUND_SCRIPT + "Sink": {(2, 1), (3, 1)}, GROUND_SCRIPT + "Stove": {(4, 1)},
      GROUND_SCRIPT + "Cupboard": {(5, 1)}, GROUND_SCRIPT + "Fireplace": {(11, 2), (12, 2)},
-     GROUND_SCRIPT + "Painting": {(13, 1)}, "EventScript_BookShelf": {(9, 1), (2, 8), (15, 9)},
+     GROUND_SCRIPT + "Painting": {(13, 1)}, "EventScript_BookShelf": {(6, 1), (7, 1), (1, 8), (2, 8)},
      "EventScript_TV": {(14, 6)}, GROUND_SCRIPT + "Table": {(4, 5), (5, 5), (4, 6), (5, 6)},
      GROUND_SCRIPT + "Sofa": {(10, 6), (10, 7)}},
     {UPPER_SCRIPT + "Rest": {(10, 4), (11, 4), (10, 5), (11, 5)}, UPPER_SCRIPT + "StatConsole": {(15, 4)},
      UPPER_SCRIPT + "Wardrobe": {(6, 1), (7, 1)}, "EventScript_PictureBookShelf": {(8, 1)},
-     GROUND_SCRIPT + "Painting": {(11, 1), (18, 1)}, UPPER_SCRIPT + "Desk": {(6, 7), (7, 7)},
-     UPPER_SCRIPT + "Dresser": {(10, 9), (11, 9)}, "EventScript_BookShelf": {(15, 1), (16, 1), (18, 9), (20, 9)},
+     GROUND_SCRIPT + "Painting": {(12, 1), (18, 1)}, UPPER_SCRIPT + "Desk": {(6, 7), (7, 7)},
+     UPPER_SCRIPT + "Dresser": {(10, 9), (11, 9)}, "EventScript_BookShelf": {(15, 1), (16, 1)},
      UPPER_SCRIPT + "Washbasin": {(1, 1), (2, 1)}, UPPER_SCRIPT + "Toilet": {(4, 2)},
      UPPER_SCRIPT + "Bathtub": {(1, 6), (2, 6), (2, 7), (1, 8), (2, 8)}},
 )
 FREE_STANDING = (
-    {(14, 6), (4, 5), (5, 5), (4, 6), (5, 6), (10, 6), (10, 7), (2, 8), (15, 9)},
-    {(10, 4), (11, 4), (10, 5), (11, 5), (6, 7), (7, 7), (10, 9), (11, 9), (18, 9), (20, 9), (4, 2)}
+    {(14, 6), (4, 5), (5, 5), (4, 6), (5, 6), (10, 6), (10, 7), (1, 8), (2, 8)},
+    {(10, 4), (11, 4), (10, 5), (11, 5), (6, 7), (7, 7), (10, 9), (11, 9), (4, 2)}
     | {(1, 6), (2, 6), (2, 7), (1, 8), (2, 8)},
 )
+POTS = ({(10, 2), (7, 9), (9, 9), (15, 9)}, {(13, 2), (6, 9), (13, 9), (15, 9), (20, 9)})
 ROOM_SIZES = ((17, 11), (22, 11))
 PC = (3, 8)
 STAIRS = ({(14, 2), (15, 2)}, {(19, 2), (20, 2)})
@@ -369,6 +372,24 @@ def check_terrain(world, layout, blocks):
     return land
 
 
+def check_rocks(cells, width):
+    """Every boulder stands on its own ground, no rock face hangs and the river has no sand."""
+    rock = set(range(0x68, 0x76)) | {0x78, 0x79, 0x7A, 0x7B, 0x7C, 0x7D, 0x88, 0x89, 0x8A, 0x90, 0x91, 0x92, 0xA9, 0xE1}
+    route = {cell for x, y in ROUTE_LAND for cell in ((x, y), *neighbors((x, y)))}
+    for i, tile in enumerate(cells):
+        y, x = divmod(i, width)
+        if not 25 <= y < 79 or (x, y) in route:
+            continue
+        around = {cells[i + step] for step in (-1, 1, -width, width)}
+        if tile == 0xE1:
+            assert around <= rock, (x, y)
+        elif tile in (0xE0, 0xE2):
+            assert not around & {0x71}, (x, y)
+        elif tile == 0x91:
+            assert cells[i - width] in rock, (x, y)
+    assert cells[40 * width + 19:40 * width + 22] == [0x190, 0x170, 0x192]
+
+
 def check_route(world, layout, previous, blocks, clearings):
     """The route adds land and water but takes none away, so that no older save is inside a rock."""
     width = layout["width"]
@@ -392,9 +413,10 @@ def check_route(world, layout, previous, blocks, clearings):
             assert not b & 0xC00 and a >> 12 == b >> 12, cell
         elif not b & 0xC00:
             opened.add(cell)
-    # The new land is the route; the other opened cells are the cove and one more of the lake.
-    assert {cell for cell in opened if blocks[cell[1] * width + cell[0]] >> 12 != 1} == ROUTE_LAND
+    # The new land is the route and the foot of the outcrops; the other opened cells are the cove and one more of the lake.
+    assert {cell for cell in opened if blocks[cell[1] * width + cell[0]] >> 12 != 1} == ROUTE_LAND | CLEARED
     assert ROUTE_DOORS == {(x, y) for x, y in ROUTE_DOORS if not blocks[y * width + x] & 0xC00}
+    check_rocks([block & 0x3FF for block in blocks], width)
     broken = [i for i, b in enumerate(blocks) if b & 0x3FF in range(0x1D4, 0x1D8)
               and blocks[i + width] & 0x3FF != (b & 0x3FF) + 16]
     assert not broken, [divmod(i, width) for i in broken]
@@ -523,6 +545,14 @@ def check_interiors(world):
         for script, cells in FURNITURE[floor].items():
             for x, y in cells:
                 assert ({(x, y + 1)} if (x, y) not in FREE_STANDING[floor] else set(neighbors((x, y)))) & land, (script, x, y)
+        # Every plant stands on the floor, and every bookcase has its upper and lower halves.
+        definitions = list(struct.iter_unpack("<8H", (ROOT / asset_dir / "metatiles.bin").read_bytes()))
+        furniture = {(i % width, i // width): definitions[(block & 0x3FF) - 512][4:] for i, block in enumerate(blocks)}
+        plant = furniture[min(POTS[floor])]
+        assert {cell for cell, over in furniture.items() if over == plant} == POTS[floor] and not POTS[floor] & land
+        assert all(set(neighbors(cell)) & land for cell in POTS[floor])
+        shelves = {cell for script, cells in FURNITURE[floor].items() if "BookShelf" in script for cell in cells}
+        assert all(any(furniture[x, y - 1]) and (x, y - 1) not in land for x, y in shelves)
         for i, block in enumerate(blocks):
             cell = i % width, i // width
             expected = "MB_NORMAL"

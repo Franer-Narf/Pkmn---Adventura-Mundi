@@ -149,6 +149,46 @@ Los recorridos manuales de la parcela siguen con las coordenadas anteriores y no
 | Inglesa | `5a0ca86e3c764b75d787417b0ac54a7a66e6c54449b07f07b73ce2f8715afddc` |
 | Española | `911768b6a03185d3702766f9451768e2898d73ff22c94e3839ce668127366e3b` |
 
+## Mejoras tras la ROM de prueba
+
+Franer pide el 24 de diciembre de 2026: «Hay pequeñas montañas en la isla que no están bien definidas, lo mismo ocurre con ciertas rocas que no son de la zona en la que están y la cascada tiene en su base una animación con arena». Y en la casa, «revisar cuadros, macetas y estanterías» y «ayudar a entender un poco el ordenador del cuarto que permite mejorar los IV y EV».
+
+**Isla**
+
+- Los montículos se redibujan con la pared de una casilla de los mapas originales. El de dos alturas tiene la terraza superior completa.
+- El montículo que se montaba sobre el acantilado, al oeste de la cascada, es ahora bosque.
+- Los acantilados acaban en esquina o llegan a la costa. Se corrigen también dos piezas sueltas.
+- Las rocas con fondo de montaña que estaban sobre la hierba usan el fondo de hierba.
+- La cascada cae sobre agua normal y sus paredes laterales están cerradas.
+- Ninguna casilla por la que se podía andar se cierra. Se abren 15, al pie de tres montículos y de un acantilado.
+
+**Casa**
+
+- Los cuadros cuelgan a media pared, por encima del zócalo.
+- Las macetas están en el suelo: junto a la puerta y la chimenea en la planta baja, y en las esquinas del dormitorio y del estudio.
+- Las estanterías son de madera, de dos casillas de alto, con tres baldas y base. En la planta baja, una va contra la pared y otra separa el rincón del PC del comedor. En la alta hay una en el dormitorio y otra en el estudio.
+- El tileset `private_chalet` queda en 156 de 512 metatiles y 415 de 512 gráficos.
+
+**Ordenador del estudio**
+
+Abre un menú con cinco opciones: «Ajustar un Pokémon», «¿Qué son los IV?», «¿Qué son los EV?», «¿Cómo funciona?» y «Salir». La ventana de ajuste enseña los controles con palabras, en lugar de las abreviaturas de antes. El ajuste funciona igual y sigue siendo gratis.
+
+| Comprobación, en las dos ROM | Resultado |
+|---|---|
+| `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PrivateIslandJirachi.lua` | 88/88, 39/39 y 23/23 |
+| `PrivateChaletStats.lua` y `PrivateChaletServices.lua` | 43/43 y 36/36 |
+| `PrivateGardenPlot.lua`, `PrivateGardenCrops.lua` y `PrivateGardenWell.lua` | 35/35, 49/49 y sin fallos (36 en la inglesa y 40 en la española) |
+| `Companions.lua`: boda con cada protagonista y pulsera | 32/32, 32/32 y 216/216 |
+| `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py` y los validadores de mapas y textos | PASS |
+| `check.py`, `widths.py`, `inventory.py --verify-rom` y `verify_arceus_exclusion.py` | PASS |
+
+| ROM con estas mejoras | SHA-256 |
+|---|---|
+| Inglesa | `1f86ad3b9d3a6a4bb65af7776286d4188fac3bb24630a38368563af275a9f4b9` |
+| Española | `62f17b90752a3b8bd53834d84f4b2e7ab15a1bc6a65b483b3a4e47d42088131b` |
+
+Los hashes incluyen la boda y el menú del banco (`c19f7ed6`), pero no el cambio de surf y buceo (`3a624c3d`), que llegó después. Con todo unido se repitieron las compilaciones, `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PrivateChaletStats.lua`.
+
 ## Pozo de la parcela
 
 Franer propone que el pozo dé, al azar, bayas raras que hayan caído en él. Cada día del juego hay un 50 % de probabilidad de que haya una, y solo se puede sacar una al día. El resto de los días solo hay agua.

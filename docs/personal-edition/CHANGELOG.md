@@ -1,3 +1,7 @@
+## Isla y casa mejoradas tras la prueba
+
+Las montañas pequeñas y los extremos de los acantilados de la Isla Privada tienen el borde bien cerrado, cada roca va con su suelo y la cascada cae sobre agua, sin arena. En la casa, los cuadros cuelgan de la pared, las macetas están en el suelo y las estanterías son de cuerpo entero. El ordenador del estudio explica qué son los IV y los EV y cómo se usa. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)
+
 ## Boda de «censurado» y «censurada»
 
 Quien juega como «censurada» o como «censurado» puede casarse. Cuando se acaban los diálogos de pareja, la pareja espera en la cima de la Isla Privada y «censurado» pide matrimonio. Un sí lleva a la boda en la iglesia, guarda la partida y vuelve a la casa, con diálogos nuevos de casados. Los encuentros con los ayudantes llegan ahora cada 2 a 4 días del juego. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)

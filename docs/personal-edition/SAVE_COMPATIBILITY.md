@@ -1,3 +1,7 @@
+## Isla y casa mejoradas tras la prueba
+
+El guardado v16/AMND no cambia. En la isla no se cierra ninguna casilla. Una partida guardada en la casa donde ahora hay un mueble continúa en la entrada de esa planta. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)
+
 ## Boda de «censurado» y «censurada»
 
 El guardado v16/AMND no cambia de tamaño ni de posiciones. Dos bits libres de `0x409D` guardan que la petición está lista y que están casados. En una partida anterior valen cero. La iglesia es el último mapa de su grupo y nunca se guarda la partida dentro. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)

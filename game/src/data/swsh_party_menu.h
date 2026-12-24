@@ -932,6 +932,18 @@ static const struct WindowTemplate sEvIvChangerWindowTemplate =
     .baseBlock = 0x283,
 };
 
+// The chalet's editor spells its controls out in three more rows. 160 tiles end at 0x322.
+static const struct WindowTemplate sChaletEvIvWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 19,
+    .tilemapTop = 1,
+    .width = 10,
+    .height = 16,
+    .paletteNum = 14,
+    .baseBlock = 0x283,
+};
+
 static const struct WindowTemplate sGiveHowManyItemsWindowTemplate =
 {
     .bg = 0,

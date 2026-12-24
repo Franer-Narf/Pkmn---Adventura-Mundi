@@ -123,7 +123,7 @@ local function walkToPC()
   if not (F.leg(8,4) and F.leg(8,6) and F.leg(16,6) and F.leg(16,5) and F.leg(19,5) and F.leg(19,2)) then return false end
   F.press("Up",18)
   return B.await(function()return F.mapn()==1 and B.unlocked()end,nil,1200) and F.leg(13,3) and F.leg(13,4)
-    and F.leg(10,4) and F.leg(10,5) and F.leg(9,5) and F.leg(9,9) and F.leg(PC[1],PC[2])
+    and F.leg(10,4) and F.leg(10,5) and F.leg(9,5) and F.leg(9,8) and F.leg(5,8) and F.leg(5,9) and F.leg(PC[1],PC[2])
 end
 
 local function pcTile()
