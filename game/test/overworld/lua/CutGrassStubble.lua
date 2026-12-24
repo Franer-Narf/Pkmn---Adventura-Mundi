@@ -100,8 +100,11 @@ local function runScript(bytes)
   F.idle(30)
 end
 
+local runAway
+
 local function warpToCoords(grp, map, x, y, tag)
   for _ = 1, 4 do
+    if inBattle() then runAway() end -- an overworld encounter can walk into the player
     F.dbg(); F.sel(0); F.sel(1); F.idle(20)
     F.spin(d(grp)); F.spin(d(map))
     F.press("A", 2)
@@ -186,7 +189,7 @@ local function steer(want)
   return F.r8(S.gActionSelectionCursor) == want
 end
 
-local function runAway()
+function runAway()
   for _ = 1, 6 do
     if not inBattle() then break end
     if isAction() then

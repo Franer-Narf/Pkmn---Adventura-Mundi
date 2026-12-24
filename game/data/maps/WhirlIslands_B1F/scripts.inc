@@ -17,7 +17,7 @@ WhirlIslands_B1F_Trigger_Rain::
 	end
 
 WhirlIslands_B1F_EventScript_Item_Big_Nugget::
-	finditem ITEM_BIG_NUGGET
+	finditem ITEM_NUGGET
 	end
 
 WhirlIslands_B1F_EventScript_Item_Full_Restore::

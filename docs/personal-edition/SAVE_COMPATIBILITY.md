@@ -1,3 +1,7 @@
+## El juego termina en la 4.ª generación
+
+El guardado v16/AMND no cambia de tamaño ni de posiciones, porque `P_GEN_9_POKEMON` sigue encendido. Franer descarta adaptar las partidas anteriores: si una guarda un Pokémon retirado, el juego puede detenerse al enseñarlo. [Informe](CUARTA_GENERACION.md)
+
 ## Isla y casa mejoradas tras la prueba
 
 El guardado v16/AMND no cambia. En la isla no se cierra ninguna casilla. Una partida guardada en la casa donde ahora hay un mueble continúa en la entrada de esa planta. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)

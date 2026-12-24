@@ -6,27 +6,21 @@
 RegionHub_2F_MapScripts::
 	.byte 0
 
-@ ---------- Director: free Mega Ring + one starter-line stone, first visit as a champion ----------
+@ ---------- Director: free SHARDS + one held item to choose, first visit as a champion ----------
 BattleNet_EventScript_Director::
 	lock
 	faceplayer
 	goto_if_set FLAG_BNET_DIRECTOR_INTRO, BattleNet_EventScript_DirectorRepeat
 	msgbox BattleNet_Text_DirectorIntro, MSGBOX_DEFAULT
-	@ The MEGA RING is POCKET_KEY_ITEMS and this is its ONLY source in the ROM, so a silent
-	@ giveitem failure would kill Mega Evolution permanently. Check space before giving.
-	@ Ring failures get their own text: the player was just offered the MEGA RING, and the
-	@ shared "free stone" line left it ambiguous whether the RING was given.
-	checkitemspace ITEM_MEGA_RING, 1
-	goto_if_eq VAR_RESULT, FALSE, BattleNet_EventScript_DirectorRingBagFull
-	giveitem ITEM_MEGA_RING
-	goto_if_eq VAR_RESULT, FALSE, BattleNet_EventScript_DirectorRingBagFull
-	@ The ring is handed over HERE, so its guard flag advances HERE. It used to be set only
-	@ after a confirmed stone give, so both non-give exits below returned with the flag clear
-	@ and the next talk re-ran the intro and printed another ring. checkitemspace does not
-	@ stop that: BagPocket_GetFreeSpaceForItem uses MAX_BAG_ITEM_CAPACITY for KEY ITEMS too,
-	@ so already holding a ring still reports space.
+	@ A full bag gets its own text, so it is clear that the SHARDS were not handed over.
+	checkitemspace ITEM_RED_SHARD, BNET_DIRECTOR_SHARDS
+	goto_if_eq VAR_RESULT, FALSE, BattleNet_EventScript_DirectorShardsBagFull
+	giveitem ITEM_RED_SHARD, BNET_DIRECTOR_SHARDS
+	goto_if_eq VAR_RESULT, FALSE, BattleNet_EventScript_DirectorShardsBagFull
+	@ The SHARDS are handed over HERE, so their guard flag advances HERE: the two non-give
+	@ exits below must not let the next talk hand out a second bundle.
 	setflag FLAG_BNET_DIRECTOR_INTRO
-@ The starter stone gets its OWN flag so declining it (or hitting a full pocket) leaves it
+@ The free item gets its OWN flag so declining it (or hitting a full pocket) leaves it
 @ claimable on a later talk. Re-entered from DirectorRepeat.
 BattleNet_EventScript_DirectorStoneOffer::
 	msgbox BattleNet_Text_DirectorStoneOffer, MSGBOX_DEFAULT
@@ -51,18 +45,18 @@ BattleNet_EventScript_DirectorBagFull::
 	msgbox BattleNet_Text_DirectorBagFull, MSGBOX_DEFAULT
 	release
 	end
-BattleNet_EventScript_DirectorRingBagFull::
-	msgbox BattleNet_Text_DirectorRingBagFull, MSGBOX_DEFAULT
+BattleNet_EventScript_DirectorShardsBagFull::
+	msgbox BattleNet_Text_DirectorShardsBagFull, MSGBOX_DEFAULT
 	release
 	end
 BattleNet_EventScript_DirectorRepeat::
-	@ Stone still unclaimed (declined, or a full pocket last time) -> re-offer it.
+	@ Item still unclaimed (declined, or a full pocket last time) -> re-offer it.
 	goto_if_unset FLAG_BNET_DIRECTOR_STONE, BattleNet_EventScript_DirectorStoneOffer
 	msgbox BattleNet_Text_DirectorRepeat, MSGBOX_DEFAULT
 	release
 	end
 
-@ ---------- Stone vendor: the 10 non-drop stones for shards (any color mix) ----------
+@ ---------- Vendor: 10 held items and boosters for shards (any color mix) ----------
 BattleNet_EventScript_StoneVendor::
 	lock
 	faceplayer
@@ -70,10 +64,10 @@ BattleNet_EventScript_StoneVendor::
 @ Two pages: a single 11-row list rendered 22 tile rows tall on a 20-row screen. In each list
 @ index 5 is the page toggle and index 6 is EXIT (and MULTI_B_PRESSED = 127 also lands >= 6).
 @ The gotos below keep the menu flow readable, but they are NO LONGER the only thing standing
-@ between a page-toggle row and a free stone: VAR_RESULT now stays PAGE-LOCAL and the page goes
+@ between a page-toggle row and a free item: VAR_RESULT now stays PAGE-LOCAL and the page goes
 @ in VAR_0x8005, so BattleNetVendorStoneFromChoice range-checks the row itself. (Previously the
 @ script rebased page 2 with `addvar VAR_RESULT, 5` and the special saw an absolute index, where
-@ rows 5 and 6 were valid sVendorStones[] entries - BLAZIKENITE and SWAMPERTITE.)
+@ rows 5 and 6 were valid sVendorStones[] entries.)
 @ Both seven-row pages reach tile row 15, over the message box, so close the message first.
 BattleNet_EventScript_VendorLoop::
 	setvar VAR_0x8005, 0
@@ -148,7 +142,7 @@ BattleNet_EventScript_BpClerkBagFull::
 @ ---------- Records board ----------
 BattleNet_EventScript_RecordsBoard::
 	lockall
-	special BufferBattleNetRecords          @ STR_VAR_1 = HARD wins, STR_VAR_2 = leaders beaten /39, STR_VAR_3 = stones claimed /30
+	special BufferBattleNetRecords          @ STR_VAR_1 = HARD wins, STR_VAR_2 = leaders beaten /39, STR_VAR_3 = signature items claimed /30
 	msgbox BattleNet_Text_Records, MSGBOX_DEFAULT
 	special BufferBattleNetStreak           @ STR_VAR_1 = best Tower Streak
 	msgbox BattleNet_Text_Records2, MSGBOX_DEFAULT
@@ -280,31 +274,31 @@ BattleNet_Text_DirectorIntro:
 	.string "Welcome to the BATTLE NET!\p"
 	.string "This floor's old link hardware now runs\n"
 	.string "a battle simulation network.\p"
-	.string "A Champion like you deserves the full\n"
-	.string "toolkit. Take this MEGA RING!$"
+	.string "A Champion like you deserves a good\n"
+	.string "start. Take these SHARDS!$"
 BattleNet_Text_DirectorStoneOffer:
-	.string "A ring needs a stone.\p"
-	.string "Pick one MEGA STONE for a starter\n"
-	.string "POKéMON line - on the house!$"
+	.string "SHARDS alone don't win battles.\p"
+	.string "Pick one item for your POKéMON\n"
+	.string "to hold - on the house!$"
 BattleNet_Text_DirectorDone:
-	.string "Shards buy the rest at our vendor.\n"
-	.string "Leaders in rematches drop their\l"
-	.string "signature stones - go collect them all!$"
+	.string "Shards buy even more at our vendor.\n"
+	.string "Leaders in rematches hand over their\l"
+	.string "signature items - go collect them all!$"
 BattleNet_Text_DirectorStoneLater:
 	.string "Changed your mind? Come back anytime\n"
-	.string "for your free starter stone.$"
+	.string "for your free item.$"
 BattleNet_Text_DirectorBagFull:
 	.string "Your BAG is full! Make room and\n"
-	.string "come back for your free stone.$"
-BattleNet_Text_DirectorRingBagFull:
+	.string "come back for your free item.$"
+BattleNet_Text_DirectorShardsBagFull:
 	.string "Your BAG is full! Make room so\n"
-	.string "I can hand you the MEGA RING.$"
+	.string "I can hand you the SHARDS.$"
 BattleNet_Text_DirectorRepeat:
-	.string "How's the MEGA RING treating you?\p"
-	.string "Rematch wins pay shards, and\n"
-	.string "each leader's first drops a stone.$"
+	.string "How are the rematches going?\p"
+	.string "Winning pays shards, and each\n"
+	.string "leader's first win gives an item.$"
 BattleNet_Text_VendorIntro:
-	.string "MEGA STONES for SHARDS - any color\n"
+	.string "Rare items for SHARDS - any color\n"
 	.string "spends the same here.$"
 BattleNet_Text_VendorPoor:
 	.string "Not enough SHARDS, sorry.\p"
@@ -315,7 +309,7 @@ BattleNet_Text_VendorBagFull:
 BattleNet_Text_VendorAnother:
 	.string "Anything else?$"
 BattleNet_Text_VendorBye:
-	.string "Go mega-size something!$"
+	.string "Put it to good use!$"
 BattleNet_Text_BpClerkIntro:
 	.string "I exchange BATTLE POINTS for SHARDS.\n"
 	.string "4 BP per SHARD, any color.$"
@@ -326,13 +320,13 @@ BattleNet_Text_BpClerkAnother:
 BattleNet_Text_BpClerkBye:
 	.string "Spend them well!$"
 @ Denominators glossed: 39 = 24 leaders + 12 ELITE FOUR + 3 champions; 30 = 28 signature
-@ stones + the champion trio's MEWTWONITE pair. Opaque "/39" and "/30" read as noise.
+@ items + the champion trio's pair. Opaque "/39" and "/30" read as noise.
 BattleNet_Text_Records:
 	.string "BATTLE NET RECORDS\p"
 	.string "Leader rematch wins: {STR_VAR_1}\p"
 	.string "Leaders, ELITE FOUR and champions\n"
 	.string "bested: {STR_VAR_2}/39\p"
-	.string "Signature MEGA STONES claimed:\n"
+	.string "Signature items claimed:\n"
 	.string "{STR_VAR_3}/30$"
 BattleNet_Text_Records2:
 	.string "Best TOWER STREAK: {STR_VAR_1}/7$"

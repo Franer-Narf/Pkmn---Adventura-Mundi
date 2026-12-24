@@ -31,7 +31,7 @@ local REGION_KANTO, REGION_JOHTO, REGION_HOENN = 1, 2, 3
 local CONTEXT_SHUTDOWN = 2
 local MOVE = { POUND = 1, MEGA_PUNCH = 5, SURF = 57, SEISMIC_TOSS = 69, PSYCHIC = 94, METRONOME = 118, ROLLOUT = 205,
   FURY_CUTTER = 210 }
-local BASE_PP = { [1] = 35, [5] = 20, [57] = 15, [69] = 20, [94] = 10, [118] = 10, [205] = 20, [210] = 20, [513] = 15 }
+local BASE_PP = { [1] = 35, [5] = 20, [57] = 15, [69] = 20, [94] = 10, [118] = 10, [144] = 10, [205] = 20, [210] = 20, [513] = 15 }
 
 local function instantText()
   local a = F.sb2() + S.SaveBlock2.optionsU16

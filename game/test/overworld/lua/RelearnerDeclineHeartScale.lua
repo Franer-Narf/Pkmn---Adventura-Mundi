@@ -99,7 +99,7 @@ end
 -- From the relearner's list, A on the first move opens "Teach X?"; answer NO with the cursor or B.
 local function declineFirstMove(tag, keys)
   F.press("A", 2)
-  local asked = waitFor(function() return message():find("TEACH SAFEGUARD") ~= nil end, 200)
+  local asked = waitFor(function() return message():find("TEACH COUNTER") ~= nil end, 200)
   F.idle(120)
   F.shot(tag .. "_prompt")
   F.check(tag .. ": the relearner asks to teach the move", asked, message())

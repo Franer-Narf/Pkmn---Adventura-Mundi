@@ -1,10 +1,9 @@
 -- The Move Relearner must list every level-up move of the longest learnsets, scroll to both ends
 -- and teach the last one into a full moveset.
 --
--- MAX_LEVEL_UP_MOVES caps how far GetRelearnerLevelUpMoves walks a learnset. It was 20, which hid
--- the tail of 33 enabled species' learnsets; Gallade's 33 moves are the longest. At level 100 with
--- the default moveset (Heal Pulse, Wide Guard, Quick Guard, Close Combat) Gallade has 29 moves to
--- relearn, ending in Swords Dance and Psycho Cut; Zangoose at 50 has 24 of its 28.
+-- MAX_LEVEL_UP_MOVES caps how far GetRelearnerLevelUpMoves walks a learnset; a cap that is too low
+-- hides the tail. Steelix's 20 rows are the longest of the generation 4 learnsets. At level 100 with
+-- the default moveset it has 16 moves to relearn; Zangoose at 50 has 9.
 --
 -- Each case gives the Pokemon (createmon, default moveset), warps into the Fallarbor relearner's
 -- house with Heart Scales in the bag and drives the real script with input: talk, YES, pick the lead
@@ -34,23 +33,21 @@ local FALLARBOR_RELEARNER_GROUP, FALLARBOR_RELEARNER_MAP = 5, 5
 local CONTEXT_RUNNING = 0
 local LIST_CANCEL = 0xFFFFFFFE
 
-local SPECIES_GALLADE, SPECIES_ZANGOOSE = 475, 335
+local SPECIES_STEELIX, SPECIES_ZANGOOSE = 208, 335
 
--- Learnset order (src/data/pokemon/level_up_learnsets/gen_9.h) minus the default moveset.
+-- Learnset order (src/data/pokemon/level_up_learnsets/gen_4.h) minus the default moveset.
 local CASES = {
   {
-    tag = "Gallade 100", species = SPECIES_GALLADE, level = 100,
-    known = { 505, 469, 501, 370 },
-    list = { 163, 400, 286, 719, 248, 210, 533, 204, 574, 347, 348, 104, 577, 95, 94, 93, 60, 45, 43, 138,
-             821, 270, 364, 100, 332, 206, 182, 14, 427 },
-    lastPP = 20,
+    tag = "Steelix 100", species = SPECIES_STEELIX, level = 100,
+    known = { 231, 242, 38, 444 },
+    list = { 424, 423, 422, 300, 33, 106, 20, 103, 88, 99, 317, 201, 21, 397, 225, 174 },
+    lastPP = 10,
   },
   {
     tag = "Zangoose 50", species = SPECIES_ZANGOOSE, level = 50,
-    known = { 404, 269, 14, 370 },
-    list = { 24, 50, 68, 154, 174, 175, 187, 364, 400, 458, 501, 515, 10, 43, 98, 210, 232, 468, 163, 644,
-             306, 206, 415, 197 },
-    lastPP = 5,
+    known = { 269, 197, 206, 404 },
+    list = { 10, 43, 98, 14, 210, 163, 228, 373, 306 },
+    lastPP = 10,
   },
 }
 

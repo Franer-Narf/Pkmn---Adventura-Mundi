@@ -91,7 +91,7 @@ class Lobby:
             elif command == "end":
                 return None
             elif command == "giveitem":
-                assert args == ["ITEM_GOLD_BOTTLE_CAP"], "Delivery must use one cap at a time"
+                assert args == ["ITEM_PP_MAX"], "Delivery must use one cap at a time"
                 self.vars["VAR_RESULT"] = int(self.room > 0)
                 if self.room:
                     self.caps += 1

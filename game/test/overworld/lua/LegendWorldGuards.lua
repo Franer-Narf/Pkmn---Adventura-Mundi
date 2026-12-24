@@ -1,7 +1,7 @@
 -- The event-island legendaries that have a twin in another region (Deoxys on both Birth Islands,
 -- Ho-Oh and Lugia on both Navel Rocks), played with real input.
 --
--- Deoxys knows Teleport at level 30 under the Gen 9 learnsets. When it teleports away the battle
+-- Deoxys knows Teleport at level 30 under the generation 4 learnsets. When it teleports away the battle
 -- ends with B_OUTCOME_MON_TELEPORTED, which is neither caught nor beaten: Deoxys must leave the
 -- field, stay unmarked and come back on the next visit. Then a Master Ball (the R shortcut) catches
 -- it, and the other region's Birth Island must not offer a second Deoxys. Kanto's Navel Rock Ho-Oh
@@ -258,6 +258,8 @@ local function deoxysIsland(tag, island, harbor, rockFlag, markFlag)
 
   local turns = 0
   while turns < 60 and awaitAction() do
+    -- Teleport comes up at random: keep Snorlax standing until Deoxys rolls it.
+    F.w16(S.gBattleMons + S.BattlePokemon.hp, F.r16(S.gBattleMons + S.BattlePokemon.maxHP))
     fightFirstMove()
     turns = turns + 1
   end
@@ -420,35 +422,6 @@ F.run(function()
 
   if os.getenv("PW_LEGEND_ONLY") == "southern" then
     southernLati()
-    F.finish(); return
-  end
-
-  if os.getenv("PW_LEGEND_ONLY") == "sirfetchd" then
-    for off = 0, MON * 6 - 4, 4 do F.w32(S.gParties + off, 0) end
-    F.w8(S.gPartiesCount, 0)
-    -- Wicked Blow always crits. Shuckle is a defensive dummy with one non-damaging move.
-    createMon(979, 30, {745})
-    setMetLevelOne(0)
-    createMon(213, 65, {MOVE_CELEBRATE}, true)
-    setMasterBalls(2)
-    runScript({0xB7, 0x02})
-    if F.check("Galarian Farfetch'd starts a real wild battle", awaitBattle("sirfetchd", 213)) then
-      local landed = 0
-      for _ = 1, 3 do
-        if not awaitAction() then break end
-        fightFirstMove()
-        landed = landed + 1
-      end
-      F.check("Farfetch'd uses three guaranteed critical moves", landed == 3 and awaitAction())
-      F.press("R", 4); F.idle(240)
-      F.check("catch ends the battle and triggers Sirfetch'd's evolution",
-        B.await(B.unlocked, "A", 6000) and F.outcome() == OUTCOME_CAUGHT)
-      local pid, ot = F.r32(S.gParties), F.r32(S.gParties + 4)
-      local sub = F.r8(S.sSubstructOffsets + pid % 24)
-      F.check("the original party slot contains Sirfetch'd",
-        ((F.r32(S.gParties + 32 + 12 * sub) ~ pid ~ ot) & 0x7FF) == 865)
-      F.shot("sirfetchd-after-battle")
-    end
     F.finish(); return
   end
 

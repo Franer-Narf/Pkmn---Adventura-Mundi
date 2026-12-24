@@ -164,7 +164,7 @@ LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign:
 	.string "    EVOLUTION AND HELD ITEMS\p"
 	.string "3F: VITAMINS\n"
 	.string "    X ITEMS\p"
-	.string "4F: FEATHERS, MINTS\n"
+	.string "4F: TRAINING ITEMS, INCENSE\n"
 	.string "    TMS\p"
 	.string "5F: DECORATIONS\p"
 	.string "ROOFTOP: ROOFTOP PLAZA$"

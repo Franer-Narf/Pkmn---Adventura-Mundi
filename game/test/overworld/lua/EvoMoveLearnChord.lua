@@ -4,10 +4,10 @@
 -- screen and began a fade to black, then a separate B branch on the same frame overwrote that
 -- state with the NO path while the fade ran on. The rest of the scene ("did not learn", which waits
 -- for a press) then played on a black screen. This drives the real flow: a Rare Candy from the bag
--- levels Ivysaur 31 to 32, it evolves into Venusaur, Venusaur tries to learn Petal Blizzard with
+-- levels Ivysaur 31 to 32, it evolves into Venusaur, Venusaur tries to learn Petal Dance with
 -- four moves known, and on the prompt A and B go down together for one frame. The summary's
 -- move-select screen must open, the screen must not sit black, and choosing the first move there
--- must teach Petal Blizzard.
+-- must teach Petal Dance.
 --
 -- Run via: test/overworld/mgba-run.sh test/overworld/lua/EvoMoveLearnChord.lua <rom.gba>
 
@@ -20,7 +20,7 @@ local HUB_GROUP = 100
 local MON = S.Pokemon.size
 local SPECIES_IVYSAUR, SPECIES_VENUSAUR = 2, 3
 local ITEM_RARE_CANDY, POCKET_ITEMS = 102, 0
-local MOVE_PETAL_BLIZZARD = 572
+local MOVE_PETAL_DANCE = 80
 local USM_ICO_BAG = 2
 -- Task_EvolutionScene: tState is data[0], tLearnMoveState data[6] (src/evolution_scene.c).
 local EVOSTATE_REPLACE_MOVE = 22
@@ -133,8 +133,8 @@ F.run(function()
   giveMon(SPECIES_IVYSAUR, 31)
   local before = decode(S.gParties)
   F.L("  given: " .. describe(before))
-  local full = before.moves[4] ~= 0 and not knows(before, MOVE_PETAL_BLIZZARD)
-  if not F.check("setup: Ivysaur 31 with four moves, Petal Blizzard not among them",
+  local full = before.moves[4] ~= 0 and not knows(before, MOVE_PETAL_DANCE)
+  if not F.check("setup: Ivysaur 31 with four moves, Petal Dance not among them",
       before.species == SPECIES_IVYSAUR and before.level == 31 and full, describe(before)) then
     F.finish(); return
   end
@@ -185,8 +185,8 @@ F.run(function()
   local after = decode(S.gParties)
   F.L("  after: " .. describe(after))
   F.check("Ivysaur became Venusaur at 32", after.species == SPECIES_VENUSAUR and after.level == 32, describe(after))
-  F.check("Venusaur learned Petal Blizzard over its first move",
-    after.moves[1] == MOVE_PETAL_BLIZZARD and after.moves[2] == before.moves[2]
+  F.check("Venusaur learned Petal Dance over its first move",
+    after.moves[1] == MOVE_PETAL_DANCE and after.moves[2] == before.moves[2]
       and after.moves[3] == before.moves[3] and after.moves[4] == before.moves[4], describe(after))
   F.check("exactly one Rare Candy was spent", candies() == 4, "candies=" .. candies())
   F.finish()

@@ -65,7 +65,7 @@ Route35_EventScript_Item_RockTomb::
 	end
 
 Route35_EventScript_Item_Nugget::
-	finditem ITEM_BIG_NUGGET
+	finditem ITEM_NUGGET
 	end
 
 Route35_EventScript_Item_ParalyzeHeal::

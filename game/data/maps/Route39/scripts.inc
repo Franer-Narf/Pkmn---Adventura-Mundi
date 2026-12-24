@@ -34,7 +34,7 @@ Route39_EventScript_Item_TM::
 	end
 
 Route39_EventScript_Item_Nugget::
-	finditem ITEM_BIG_NUGGET
+	finditem ITEM_NUGGET
 	end
 
 Route39_EventScript_LegendaryTrigger::

@@ -14,8 +14,8 @@
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/HeldItemTradeEvolution.lua <rom>
 -- PW_EVO_ONLY=<text> (runner --env) runs only the scenarios whose tag contains <text>.
--- PW_EVO_SET=phase92 tests the new Bag paths and the Peat Block's night restriction.
--- PW_EVO_SET=regional tests the level-up paths from the newly obtainable forms.
+-- PW_EVO_SET=phase92 tests the evolution stones and items the shops sell.
+-- PW_EVO_SET=level tests a plain level-up evolution from the Bag.
 
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -176,7 +176,6 @@ local ROWS = {
 local COLLECTION_ROWS = {
   { "Roselia + Shiny Stone", 315, 218, 407 },
   { "Togetic + Shiny Stone", 176, 218, 468 },
-  { "Eevee + Shiny Stone", 133, 218, 700 },
   { "Misdreavus + Dusk Stone", 200, 219, 429 },
   { "Murkrow + Dusk Stone", 198, 219, 430 },
   { "Kirlia + Dawn Stone", 281, 220, 475, "male" },
@@ -187,39 +186,11 @@ local COLLECTION_ROWS = {
   { "Magmar + Magmarizer", 126, 231, 467 },
   { "Porygon2 + Dubious Disc", 233, 232, 474 },
   { "Dusclops + Reaper Cloth", 356, 233, 477 },
-  { "Scyther + Black Augurite", 123, 795, 900 },
-  { "Ursaring + Peat Block", 217, 797, 901 },
 }
 
 local LEVEL_ROWS = {
   { "Meditite", 307, 102, 308, nil, 36 },
-  { "Linoone de Galar", 988, 102, 862, nil, 34, 23 },
-  { "Meowth de Galar", 974, 102, 863, nil, 27 },
-  { "Corsola de Galar", 986, 102, 864, nil, 37 },
-  { "Mr. Mime de Galar", 981, 102, 866, nil, 41 },
-  { "Sneasel de Hisui", 999, 102, 903, nil, 30, 12, 492 },
-  { "Qwilfish de Hisui", 998, 102, 904, nil, 28 },
-  { "Wooper de Paldea", 1405, 102, 1371, nil, 19 },
 }
-
-local function giveHeldItem(item)
-  local addr = slotAddr(0)
-  local mon = decode(addr)
-  local index = mon.o[0]
-  local before = mon.words[index]
-  local after = (before & ~(0x3FF << 16)) | (item << 16)
-  local key = F.r32(addr) ~ F.r32(addr + 4)
-  F.w32(addr + 32 + index * 4, after ~ key)
-  F.w16(addr + 28, (F.r16(addr + 28) + (after >> 16) - (before >> 16)) & 0xFFFF)
-end
-
-local function setClock(minutes)
-  local sb = F.sb2()
-  F.w16(sb + 14, minutes // 60)
-  F.w8(sb + 16, minutes % 60)
-  F.w8(sb + 17, 0)
-  F.idle(240)
-end
 
 local function selectUse(tag)
   if not openBagOnFirstItem() then F.check(tag .. ": the bag opened", false); return false end
@@ -233,22 +204,11 @@ F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
   instantText()
 
-  for _, row in ipairs(SET == "regional" and LEVEL_ROWS or SET == "phase92" and COLLECTION_ROWS or ROWS) do
+  for _, row in ipairs(SET == "level" and LEVEL_ROWS or SET == "phase92" and COLLECTION_ROWS or ROWS) do
     local name, base, item, target = row[1], row[2], row[3], row[4]
     scenario(name, function(tag)
       if not giveMon(base, row[6] or LEVEL, row[5]) then F.check(tag .. ": the debug Give made the base species", false, describe(0)); return end
-      if row[7] then setClock(row[7]) end
-      if row[8] then giveHeldItem(row[8]) end
       setPocket(POCKET_ITEMS, item, 1)
-      if item == 797 then
-        setClock(12)
-        if not selectUse(tag) then return end
-        local day = evolve(tag .. " during the day", 600)
-        F.check(tag .. ": daytime refuses use without spending the item", not day.evolved
-          and decode(slotAddr(0)).species == base and countItem(item) == 1)
-        if not backToField() then return end
-        setClock(23)
-      end
       if not selectUse(tag) then return end
       F.shot(tag:gsub("%W", "_") .. "_use")
       local cb, used = F.r32(S.gItemUseCB) & ~1, F.r16(S.gSpecialVar_ItemId)

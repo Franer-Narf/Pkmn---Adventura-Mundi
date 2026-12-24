@@ -300,7 +300,7 @@ F.run(function()
     F.finish()
     return
   end
-  for _, sp in ipairs({1, 25, 380, 381, 961, 25}) do give(sp, 25, sp == 381) end
+  for _, sp in ipairs({1, 25, 380, 381, 37, 25}) do give(sp, 25, sp == 381) end
   if not F.check("six Pokémon in the active party", count() == 6, partyList()) then F.finish(); return end
   if mode == "save-prior" then
     local originalPid = pid(2)
@@ -363,9 +363,9 @@ F.run(function()
   F.check("after healing the original choice reappears", refresh(0, 10, 5, 8) and F.step("Down")
     and followerSlot() == 2 and pid(1) == latiosPid and displayed(381, true))
   local normal = resources("Latios in Oldale")
-  F.check("the original Alolan Vulpix sprite follows", species(2) == 961 and partyFollow(2)
-    and refresh(0, 10, 5, 8) and F.step("Down") and displayed(961, false))
-  resources("Alolan Vulpix in Oldale")
+  F.check("the original Vulpix sprite follows", species(2) == 37 and partyFollow(2)
+    and refresh(0, 10, 5, 8) and F.step("Down") and displayed(37, false))
+  resources("Vulpix in Oldale")
 
   give(321, 25)
   F.check("selects Wailord and uses its large sprite", count() == 6 and species(5) == 321 and partyFollow(5)

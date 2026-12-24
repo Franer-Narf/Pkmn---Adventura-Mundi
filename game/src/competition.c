@@ -229,7 +229,7 @@ bool32 Competition_ClaimWorldCap(void)
     struct CompetitionSave *save = &gSaveBlock2Ptr->competition;
     u16 pending = VarGet(VAR_WORLD_CHAMPIONSHIP_PRIZES);
 
-    if ((pending == 0 && save->extraWorldCaps == 0) || !AddBagItem(ITEM_GOLD_BOTTLE_CAP, 1))
+    if ((pending == 0 && save->extraWorldCaps == 0) || !AddBagItem(ITEM_PP_MAX, 1))
         return FALSE;
     if (save->extraWorldCaps != 0)
         save->extraWorldCaps--;
@@ -241,7 +241,7 @@ bool32 Competition_ClaimWorldCap(void)
 static void AwardWorldSecondaryPrizes(struct CompetitionSave *save)
 {
     FlagSet(FLAG_WORLD_CHAMPION);
-    if (!AddBagItem(ITEM_GOLD_BOTTLE_CAP, 1))
+    if (!AddBagItem(ITEM_PP_MAX, 1))
     {
         u16 pending = VarGet(VAR_WORLD_CHAMPIONSHIP_PRIZES);
         if (pending == 0xFFFF)

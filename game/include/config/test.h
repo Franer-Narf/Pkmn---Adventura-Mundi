@@ -1145,4 +1145,22 @@
 //  Move animation testing
 #define T_SHOULD_RUN_MOVE_ANIM  FALSE       //  If TRUE, enables the move animation tests, these are very computationally heavy and takes a long time to run.
 
+// The engine tests cover every generation, while the game stops at the fourth.
+#undef P_UPDATED_TYPES
+#define P_UPDATED_TYPES                  GEN_LATEST
+#undef P_LVL_UP_LEARNSETS
+#define P_LVL_UP_LEARNSETS               GEN_LATEST
+#undef B_UPDATED_MOVE_TYPES
+#define B_UPDATED_MOVE_TYPES             GEN_LATEST
+#undef B_METRONOME_MOVES
+#define B_METRONOME_MOVES                GEN_LATEST
+#undef B_SECRET_POWER_EFFECT
+#define B_SECRET_POWER_EFFECT            GEN_LATEST
+#undef B_SECRET_POWER_ANIMATION
+#define B_SECRET_POWER_ANIMATION         GEN_LATEST
+#undef B_NATURE_POWER_MOVES
+#define B_NATURE_POWER_MOVES             GEN_LATEST
+#undef B_CAMOUFLAGE_TYPES
+#define B_CAMOUFLAGE_TYPES               GEN_LATEST
+
 #endif // GUARD_CONFIG_TEST_H

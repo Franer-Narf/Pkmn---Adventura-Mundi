@@ -431,8 +431,8 @@ BlackthornGym_Text_GuideText:
     .string "Dragons are supposed to be\n"
     .string "weak against ICE-type moves,\l"
     .string "but you'll need some DRAGON-type\l"
-	.string "or FAIRY-type moves of your own if\l"
-    .string "you want to win.\l"
+    .string "moves of your own if you want to\l"
+    .string "win.\l"
     .string "You got this!$"
 
 BlackthornGym_EventScript_Statue::

@@ -1,48 +1,36 @@
 GoldenrodCity_FlowerShop_MapScripts::
 	.byte 0
 
-GoldenrodCity_FlowerShop_EventScript_MintClerk::
+GoldenrodCity_FlowerShop_EventScript_BerryClerk::
 	lock
 	faceplayer
-	msgbox GoldenrodCity_FlowerShop_Text_MintClerkIntro, MSGBOX_DEFAULT
+	msgbox GoldenrodCity_FlowerShop_Text_BerryClerkIntro, MSGBOX_DEFAULT
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart GoldenrodCity_FlowerShop_Pokemart_Mints
+	pokemart GoldenrodCity_FlowerShop_Pokemart_Berries
 	msgbox gText_PleaseComeAgain, MSGBOX_DEFAULT
 	release
 	end
 
 	.align 2
-GoldenrodCity_FlowerShop_Pokemart_Mints::
-	.2byte ITEM_LONELY_MINT
-	.2byte ITEM_ADAMANT_MINT
-	.2byte ITEM_NAUGHTY_MINT
-	.2byte ITEM_BRAVE_MINT
-	.2byte ITEM_BOLD_MINT
-	.2byte ITEM_IMPISH_MINT
-	.2byte ITEM_LAX_MINT
-	.2byte ITEM_RELAXED_MINT
-	.2byte ITEM_MODEST_MINT
-	.2byte ITEM_MILD_MINT
-	.2byte ITEM_RASH_MINT
-	.2byte ITEM_QUIET_MINT
-	.2byte ITEM_CALM_MINT
-	.2byte ITEM_GENTLE_MINT
-	.2byte ITEM_CAREFUL_MINT
-	.2byte ITEM_SASSY_MINT
-	.2byte ITEM_TIMID_MINT
-	.2byte ITEM_HASTY_MINT
-	.2byte ITEM_JOLLY_MINT
-	.2byte ITEM_NAIVE_MINT
-	.2byte ITEM_SERIOUS_MINT
+GoldenrodCity_FlowerShop_Pokemart_Berries::
+	.2byte ITEM_CHERI_BERRY
+	.2byte ITEM_CHESTO_BERRY
+	.2byte ITEM_PECHA_BERRY
+	.2byte ITEM_RAWST_BERRY
+	.2byte ITEM_ASPEAR_BERRY
+	.2byte ITEM_LEPPA_BERRY
+	.2byte ITEM_ORAN_BERRY
+	.2byte ITEM_PERSIM_BERRY
+	.2byte ITEM_LUM_BERRY
+	.2byte ITEM_SITRUS_BERRY
 	pokemartlistend
 
-GoldenrodCity_FlowerShop_Text_MintClerkIntro:
-	.string "Our mints are grown right here in\n"
+GoldenrodCity_FlowerShop_Text_BerryClerkIntro:
+	.string "Our BERRIES are grown right here in\n"
 	.string "GOLDENROD.\p"
-	.string "One will coax a POKéMON's nature\n"
-	.string "toward a new temperament - though it\l"
-	.string "never forgets the one it was born with.$"
+	.string "Let a POKéMON hold one, and it will\n"
+	.string "eat it by itself when it needs to.$"
 
 GoldenrodCity_FlowerShop_EventScript_Owner::
 	lock

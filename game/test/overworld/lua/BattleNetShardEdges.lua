@@ -1,12 +1,12 @@
--- The Battle Net floor's currencies at their edges: the BP clerk (4 BP for a shard), the stone
--- vendor (35 or 20 shards of any colour for a Mega Stone) and the Director's free starter stone,
+-- The Battle Net floor's currencies at their edges: the BP clerk (4 BP for a shard), the prize
+-- vendor (35 or 20 shards of any colour for an item) and the Director's shards and free item,
 -- each against a short balance, an exact balance, a full Items pocket and a 999 stack.
 --
 -- These are hack-specific C specials (TryBuyBattleNetShard, GetBattleNetShardCount,
 -- DeductBattleNetShards) that AuditCapacity.py only reviews by hand, and no suite drove them.
 -- A refusal must take nothing and give nothing; a purchase must take exactly the price once and
 -- give exactly one item; a seeded mash of the menus must conserve value (BP spent = 4 x shards
--- received, shards spent = the listed price of each stone received).
+-- received, shards spent = the listed price of each item received).
 --
 -- Setup writes BP, the bag and the Director's flags in RAM and warps to the counter. Talking,
 -- every menu row, Yes/No and the mashes are real input.
@@ -24,11 +24,13 @@ local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
 local TEXT_INSTANT = 3
 local RED, BLUE, YELLOW, GREEN = 148, 149, 150, 151
 local SHARDS = { RED, BLUE, YELLOW, GREEN }
-local VENUSAURITE, PINSIRITE, MAWILITE = 292, 302, 318
-local MEGA_RING = 703
+local LUCKY_EGG, FOCUS_BAND, CHOICE_SCARF = 470, 469, 444
+local DIRECTOR_SHARDS = 10
+-- The vendor's ten prizes with their prices, then the Director's other six (never sold).
 local STONE_PRICE = {
-  [292] = 35, [293] = 35, [294] = 35, [295] = 35, [313] = 35, [314] = 35, [315] = 35, [316] = 35,
-  [302] = 20, [318] = 20,
+  [LUCKY_EGG] = 35, [400] = 35,
+  [72] = 20, [102] = 20, [54] = 20, [472] = 20, [471] = 20, [459] = 20, [FOCUS_BAND] = 20, [490] = 20,
+  [479] = 0, [442] = 0, [443] = 0, [CHOICE_SCARF] = 0, [481] = 0, [477] = 0,
 }
 local FLAG_BNET_DIRECTOR_INTRO, FLAG_BNET_DIRECTOR_STONE = 0xDC4, 0xDCE
 local ONLY = os.getenv("PW_BNET_ONLY") or ""
@@ -270,8 +272,8 @@ scenario("vendor_35_shards", function(tag)
   local said, back = talk(tag, { 0 })
   F.check(tag .. ": control returns", back)
   local n = stones()
-  F.check(tag .. ": 35 mixed shards buy exactly one Venusaurite", shards() == 0 and qty(VENUSAURITE) == 1 and n == 1,
-    string.format("shards=%d venusaurite=%d stones=%d", shards(), qty(VENUSAURITE), n))
+  F.check(tag .. ": 35 mixed shards buy exactly one Lucky Egg", shards() == 0 and qty(LUCKY_EGG) == 1 and n == 1,
+    string.format("shards=%d egg=%d stones=%d", shards(), qty(LUCKY_EGG), n))
   F.check(tag .. ": the vendor offers another", saidAny(said, "ANYTHING ELSE"), table.concat(said, " | "))
 end)
 
@@ -280,8 +282,8 @@ scenario("vendor_page2_20", function(tag)
   if not at(tag, VENDOR) then return end
   local said, back = talk(tag, { 5, 3 })
   F.check(tag .. ": control returns", back)
-  F.check(tag .. ": 20 shards buy the second page's Pinsirite", shards() == 0 and qty(PINSIRITE) == 1,
-    string.format("shards=%d pinsirite=%d", shards(), qty(PINSIRITE)))
+  F.check(tag .. ": 20 shards buy the second page's Focus Band", shards() == 0 and qty(FOCUS_BAND) == 1,
+    string.format("shards=%d band=%d", shards(), qty(FOCUS_BAND)))
 end)
 
 scenario("vendor_page2_back", function(tag)
@@ -309,26 +311,36 @@ scenario("director_pocket_full", function(tag)
   if not at(tag, DIRECTOR) then return end
   local said, back = talk(tag, { 0 })
   F.check(tag .. ": control returns", back)
-  local n = stones()
-  F.check(tag .. ": the Mega Ring is given once", qty(MEGA_RING) == 1, "ring=" .. qty(MEGA_RING))
-  F.check(tag .. ": the director says to make room", saidAny(said, "YOUR BAG IS FULL"), table.concat(said, " | "))
-  F.check(tag .. ": no stone, and the stone stays claimable", n == 0 and not flag(FLAG_BNET_DIRECTOR_STONE),
-    string.format("stones=%d flag=%s", n, tostring(flag(FLAG_BNET_DIRECTOR_STONE))))
+  F.check(tag .. ": the director says to make room", saidAny(said, "BAG"), table.concat(said, " | "))
+  F.check(tag .. ": nothing given, and the welcome gift stays claimable",
+    shards() == 0 and stones() == 0 and not flag(FLAG_BNET_DIRECTOR_INTRO) and not flag(FLAG_BNET_DIRECTOR_STONE),
+    string.format("shards=%d items=%d", shards(), (stones())))
+
+  -- One free slot: the shards take it, so the item to choose has to wait.
+  setItems({ { 0, 0 } }, true)
+  if not at(tag .. " one slot", DIRECTOR) then return end
+  said, back = talk(tag .. " one slot", { 0 })
+  F.check(tag .. " one slot: control returns", back)
+  F.check(tag .. " one slot: ten Red Shards, given once", qty(RED) == DIRECTOR_SHARDS and flag(FLAG_BNET_DIRECTOR_INTRO),
+    "red=" .. qty(RED))
+  F.check(tag .. " one slot: the director says to make room", saidAny(said, "YOUR BAG IS FULL"), table.concat(said, " | "))
+  F.check(tag .. " one slot: no item, and the item stays claimable", stones() == 0 and not flag(FLAG_BNET_DIRECTOR_STONE),
+    string.format("items=%d flag=%s", (stones()), tostring(flag(FLAG_BNET_DIRECTOR_STONE))))
 
   setItems({})
   if not at(tag .. " again", DIRECTOR) then return end
   said, back = talk(tag .. " again", { 4 })
   F.check(tag .. " again: control returns", back)
-  n = stones()
-  F.check(tag .. " again: with room the Sceptilite is given once", n == 1 and qty(313) == 1 and flag(FLAG_BNET_DIRECTOR_STONE),
-    string.format("stones=%d sceptilite=%d", n, qty(313)))
-  F.check(tag .. " again: no second Mega Ring", qty(MEGA_RING) == 1, "ring=" .. qty(MEGA_RING))
+  local n = stones()
+  F.check(tag .. " again: with room the Choice Scarf is given once", n == 1 and qty(CHOICE_SCARF) == 1 and flag(FLAG_BNET_DIRECTOR_STONE),
+    string.format("items=%d scarf=%d", n, qty(CHOICE_SCARF)))
+  F.check(tag .. " again: no second bundle of shards", shards() == 0, "shards=" .. shards())
 
   if not at(tag .. " third", DIRECTOR) then return end
   said, back = talk(tag .. " third", { 0 })
   F.check(tag .. " third: control returns", back)
   n = stones()
-  F.check(tag .. " third: no second stone", n == 1, "stones=" .. n)
+  F.check(tag .. " third: no second item", n == 1, "items=" .. n)
 end)
 
 -- Value must be conserved however the menus are mashed.

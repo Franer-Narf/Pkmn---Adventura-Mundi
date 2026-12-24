@@ -1,3 +1,7 @@
+## El juego termina en la 4.ª generación
+
+La ROM inglesa ocupa 21.737.372 B y la española 21.851.576 B, unos 1,6 MB menos. EWRAM 239.576 B e IWRAM 28.220 B. [Informe](CUARTA_GENERACION.md)
+
 ## Boda de «censurado» y «censurada»
 
 La ROM inglesa ocupa 23.335.792 B y la española 23.448.528 B. EWRAM 239.568 B e IWRAM 28.220 B. La iglesia es un mapa pequeño con sus propios dibujos. [Informe](AYUDANTES.md#boda-de-censurado-y-censurada)

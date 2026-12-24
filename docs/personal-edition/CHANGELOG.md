@@ -1,3 +1,7 @@
+## El juego termina en la 4.ª generación
+
+La Pokédex tiene 415 entradas y todas se consiguen en el juego. Salen las megaevoluciones, las formas de Galar, Hisui y Paldea, el tipo Hada y los Pokémon, ataques y objetos de la 5.ª en adelante. Los Pokémon aprenden sus ataques de HeartGold y SoulSilver. La Red de Combate, las tiendas y los campeonatos dan otros premios en lugar de megapiedras, mentas, plumas y chapas. [Informe](CUARTA_GENERACION.md)
+
 ## Isla y casa mejoradas tras la prueba
 
 Las montañas pequeñas y los extremos de los acantilados de la Isla Privada tienen el borde bien cerrado, cada roca va con su suelo y la cascada cae sobre agua, sin arena. En la casa, los cuadros cuelgan de la pared, las macetas están en el suelo y las estanterías son de cuerpo entero. El ordenador del estudio explica qué son los IV y los EV y cómo se usa. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)

@@ -2206,7 +2206,7 @@
               {
                 "min_level": 27,
                 "max_level": 27,
-                "species": "SPECIES_LINOONE_GALAR"
+                "species": "SPECIES_WINGULL"
               },
               {
                 "min_level": 25,
@@ -4391,7 +4391,7 @@
               {
                 "min_level": 27,
                 "max_level": 29,
-                "species": "SPECIES_MEOWTH_GALAR"
+                "species": "SPECIES_MAGNETON"
               }
             ]
           }
@@ -17874,7 +17874,7 @@
               {
                 "min_level": 36,
                 "max_level": 38,
-                "species": "SPECIES_MR_MIME_GALAR"
+                "species": "SPECIES_GOLDUCK"
               }
             ]
           }
@@ -18137,7 +18137,7 @@
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_CORSOLA_GALAR"
+                "species": "SPECIES_DEWGONG"
               }
             ]
           }
@@ -31822,7 +31822,7 @@
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_SNEASEL_HISUI"
+                "species": "SPECIES_SNEASEL"
               }
             ]
           }
@@ -36715,7 +36715,7 @@
               {
                 "min_level": 7,
                 "max_level": 7,
-                "species": "SPECIES_WOOPER_PALDEA"
+                "species": "SPECIES_BELLSPROUT"
               }
             ]
           },
@@ -37976,7 +37976,7 @@
               {
                 "min_level": 21,
                 "max_level": 25,
-                "species": "SPECIES_QWILFISH_HISUI"
+                "species": "SPECIES_HORSEA"
               }
             ]
           },
@@ -38304,7 +38304,7 @@
               {
                 "min_level": 24,
                 "max_level": 24,
-                "species": "SPECIES_FARFETCHD_GALAR"
+                "species": "SPECIES_SKARMORY"
               }
             ]
           },

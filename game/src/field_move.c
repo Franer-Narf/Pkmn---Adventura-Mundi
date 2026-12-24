@@ -82,6 +82,10 @@ bool32 FieldMove_SpeciesCanUse(enum Species species, enum FieldMove fieldMove)
     enum Move move = FieldMove_GetMoveId(fieldMove);
     if (CanLearnTeachableMove(species, move))
         return TRUE;
+    // Whirlpool has no HM here and few level-up learnsets hold it, but Dragon's Den needs it for the
+    // last Johto badge. The Pokemon that carries the player across the water can cross it too.
+    if (fieldMove == FIELD_MOVE_WHIRLPOOL && FieldMove_SpeciesCanUse(species, FIELD_MOVE_SURF))
+        return TRUE;
 
     if (SpeciesCanLearnEggMove(species, move))
         return TRUE;

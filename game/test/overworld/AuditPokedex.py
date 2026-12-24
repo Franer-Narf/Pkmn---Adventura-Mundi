@@ -25,7 +25,7 @@ NAT, DESC, FLAGS, EVOS, FORMS, FORM_CHANGES = 60, 76, 140, 160, 164, 168
 LEVEL_UP_LEARNSET = 148
 MYTHICAL, FORCE_REQUIRED = 1 << 2, 1 << 19
 MEGA, REGIONAL = 1 << 6, 0x7800
-ENCOUNTER_AREAS = (("land", 12), ("surf", 5), ("rock/tree", 5), ("rod", 10), ("dexnav", 3))
+ENCOUNTER_AREAS = (("land", 12), ("surf", 5), ("rock/tree", 5), ("rod", 10), ("dexnav", 3), ("headbutt", 0))
 # Linked scripts with ordinary entry points; the literal operands for the
 # prize counters are chosen in their preceding selection branches.
 SPECIAL_SOURCES = {
@@ -133,7 +133,7 @@ class Cartridge:
 def encounter_sites(cart, maps, playable):
     seen = set()
     encounters = defaultdict(set)
-    for header in cart.records("gWildMonHeaders", 84):
+    for header in cart.records("gWildMonHeaders", 100):
         group, number = cart.rom[header:header+2]
         if (group, number) in seen or (group, number) == (255, 255):
             continue
@@ -142,7 +142,7 @@ def encounter_sites(cart, maps, playable):
         if map_name not in playable:
             continue
         for time in range(4):
-            table = header + 4 + 20*time
+            table = header + 4 + 24*time
             for i, (method, count) in enumerate(ENCOUNTER_AREAS):
                 info = cart.pointer(table + 4*i)
                 if info is None or (i != 4 and cart.rom[info] == 0):
@@ -508,7 +508,6 @@ def main():
     # Known representative ABI values deliberately fail if a new build shifts the layout.
     assert nat[1] == 1 and nat[species_ids["SPECIES_LATIOS"]] == 381
     assert flags[species_ids["SPECIES_MEW"]] & MYTHICAL
-    assert flags[species_ids["SPECIES_CHARIZARD_MEGA_X"]] & MEGA
     required = {nat[sp] for sp in enabled if not flags[sp] & MYTHICAL or flags[sp] & FORCE_REQUIRED}
     hoenn = {cart.word(at) for at in cart.records("sHoennToNationalOrder", 4)}
     assert len(hoenn) == len(cart.records("sHoennToNationalOrder", 4)) and 0 not in hoenn
@@ -560,10 +559,10 @@ def main():
     for arceus in [493, *range(1073, 1090)]:
         assert not nat[arceus] and arceus not in enabled
     if args.require_complete:
-        assert len(required) == 426 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 430
+        assert len(required) == 411 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 415
         assert set(result["optional"]) == {151, 251, 385, 386}
         assert not result["cyclic_missing_dependencies"] and not result["hoenn_missing"]
-        assert len(hoenn) == 214
+        assert len(hoenn) == 211
 
 
 if __name__ == "__main__":

@@ -1,20 +1,20 @@
 -- A Rare Candy used from the Bag must offer every move the new level teaches.
 --
--- Bulbasaur learns Poison Powder and Sleep Powder at level 15. The Bag runs its own Rare Candy
+-- Bulbasaur learns Poison Powder and Sleep Powder at level 13. The Bag runs its own Rare Candy
 -- flow (SWSH_ITEM_MENU_ACTION_IN_BAG, BagMenu_RareCandyDoLearnMoveStep in src/swsh_item_menu.c),
 -- separate from the party menu's. Each scenario gives a real Bulbasaur through the debug Give
 -- menu, uses candies on it from the Bag with real input, and records every move the game tries
 -- to teach (gMoveToLearn) while it does:
 --
---   1. one candy at level 14 with two free move slots, A mashed: both powders learned;
---   2. one candy at level 14 with four moves, every prompt accepted: both powders offered;
---   3. one candy at level 14 with four moves, every prompt cancelled with B: both offered,
+--   1. one candy at level 12 with two free move slots, A mashed: both powders learned;
+--   2. one candy at level 12 with four moves, every prompt accepted: both powders offered;
+--   3. one candy at level 12 with four moves, every prompt cancelled with B: both offered,
 --      neither learned, the old moveset untouched;
---   4. three candies at level 13 with two free slots: both powders learned on the way, then the
+--   4. four candies at level 12 with two free slots: both powders learned on the way, then the
 --      evolution into Ivysaur at 16 runs from the Bag;
---   5. eight candies at once on a level 40 Cradily with four moves, every prompt accepted: the jump
---      crosses level 43, which teaches three moves (Stockpile, Spit Up, Swallow), and level 48
---      (Energy Ball); all four are offered in learnset order and the last one ends in slot 1.
+--   5. eight candies at once on a level 37 Swalot with four moves, every prompt accepted: the jump
+--      crosses level 38, which teaches three moves (Stockpile, Spit Up, Swallow), and level 45
+--      (Sludge Bomb); all four are offered in learnset order and the last one ends in slot 1.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/BagRareCandyMoves.lua <rom>
 -- PW_CANDY_ONLY=<text> (runner --env) runs only the scenarios whose tag contains <text>.
@@ -32,8 +32,8 @@ local USM_ICO_BAG = 2
 local POCKET_ITEMS = 0
 
 local BULBASAUR, IVYSAUR = 1, 2
-local CRADILY = 346
-local MOVE_STOCKPILE, MOVE_SPIT_UP, MOVE_SWALLOW, MOVE_ENERGY_BALL = 254, 255, 256, 412
+local SWALOT = 317
+local MOVE_STOCKPILE, MOVE_SPIT_UP, MOVE_SWALLOW, MOVE_SLUDGE_BOMB = 254, 255, 256, 188
 local ITEM_RARE_CANDY = 102
 local MOVE_VINE_WHIP, MOVE_GROWTH, MOVE_LEECH_SEED, MOVE_RAZOR_LEAF = 22, 74, 73, 75
 local MOVE_POISON_POWDER, MOVE_SLEEP_POWDER = 77, 79
@@ -243,14 +243,14 @@ F.run(function()
   instantText()
 
   scenario("one candy, two free slots", function(tag)
-    if not useCandiesOn(BULBASAUR, tag, 14, 1, 1, true) then return end
+    if not useCandiesOn(BULBASAUR, tag, 12, 1, 1, true) then return end
     local r = drive(tag, "A", 1500)
     local m = decode(slotAddr(0))
     F.L("  after " .. describe(0))
     F.check(tag .. ": no crash screen", not r.crash)
     F.check(tag .. ": Poison Powder was offered", r.offered[MOVE_POISON_POWDER] == true, "offered=" .. r.list)
     F.check(tag .. ": Sleep Powder was offered", r.offered[MOVE_SLEEP_POWDER] == true, "offered=" .. r.list)
-    F.check(tag .. ": Bulbasaur is level 15 and knows both powders", m.species == BULBASAUR and m.level == 15
+    F.check(tag .. ": Bulbasaur is level 13 and knows both powders", m.species == BULBASAUR and m.level == 13
       and knows(m, MOVE_POISON_POWDER) and knows(m, MOVE_SLEEP_POWDER), describe(0))
     local ok, why = movesetSane(m)
     F.check(tag .. ": the moveset is unique with sane PP", ok and m.checksumOk, why)
@@ -258,7 +258,7 @@ F.run(function()
   end)
 
   scenario("one candy, four moves, accept", function(tag)
-    if not useCandiesOn(BULBASAUR, tag, 14, 1, 1, false) then return end
+    if not useCandiesOn(BULBASAUR, tag, 12, 1, 1, false) then return end
     local r = drive(tag, "A", 2400)
     local m = decode(slotAddr(0))
     F.L("  after " .. describe(0))
@@ -268,11 +268,11 @@ F.run(function()
     F.check(tag .. ": the last accepted move is known", knows(m, MOVE_SLEEP_POWDER), describe(0))
     local ok, why = movesetSane(m)
     F.check(tag .. ": four unique moves with sane PP", ok and m.checksumOk and m.moves[4] ~= 0, why)
-    F.check(tag .. ": level 15", m.level == 15, describe(0))
+    F.check(tag .. ": level 13", m.level == 13, describe(0))
   end)
 
   scenario("one candy, four moves, cancel", function(tag)
-    if not useCandiesOn(BULBASAUR, tag, 14, 1, 1, false) then return end
+    if not useCandiesOn(BULBASAUR, tag, 12, 1, 1, false) then return end
     local before = decode(slotAddr(0)).moves
     local r = drive(tag, "B", 700)
     local m = decode(slotAddr(0))
@@ -283,11 +283,11 @@ F.run(function()
     local same = true
     for k = 1, 4 do if m.moves[k] ~= before[k] then same = false end end
     F.check(tag .. ": the old moveset is untouched", same and m.checksumOk, describe(0))
-    F.check(tag .. ": level 15", m.level == 15, describe(0))
+    F.check(tag .. ": level 13", m.level == 13, describe(0))
   end)
 
-  scenario("three candies through 15 into Ivysaur", function(tag)
-    if not useCandiesOn(BULBASAUR, tag, 13, 5, 3, true) then return end
+  scenario("four candies through 13 into Ivysaur", function(tag)
+    if not useCandiesOn(BULBASAUR, tag, 12, 6, 4, true) then return end
     local r = drive(tag, "A", 4000)
     local m = decode(slotAddr(0))
     F.L("  after " .. describe(0))
@@ -299,22 +299,22 @@ F.run(function()
       and knows(m, MOVE_POISON_POWDER) and knows(m, MOVE_SLEEP_POWDER), describe(0))
     local ok, why = movesetSane(m)
     F.check(tag .. ": the moveset is unique with sane PP", ok and m.checksumOk, why)
-    F.check(tag .. ": exactly three candies spent", countItem(ITEM_RARE_CANDY) == 2,
+    F.check(tag .. ": exactly four candies spent", countItem(ITEM_RARE_CANDY) == 2,
       "candies=" .. countItem(ITEM_RARE_CANDY))
   end)
 
-  scenario("eight candies through Cradily's three level 43 moves", function(tag)
-    if not useCandiesOn(CRADILY, tag, 40, 8, 8, false) then return end
+  scenario("eight candies through Swalot's three level 38 moves", function(tag)
+    if not useCandiesOn(SWALOT, tag, 37, 8, 8, false) then return end
     local before = decode(slotAddr(0)).moves
     local r = drive(tag, "A", 6000)
     local m = decode(slotAddr(0))
     F.L("  after " .. describe(0))
     F.check(tag .. ": no crash screen", not r.crash)
-    F.check(tag .. ": Stockpile, Spit Up, Swallow and Energy Ball were offered in that order",
+    F.check(tag .. ": Stockpile, Spit Up, Swallow and Sludge Bomb were offered in that order",
       r.order[1] == MOVE_STOCKPILE and r.order[2] == MOVE_SPIT_UP and r.order[3] == MOVE_SWALLOW
-      and r.order[4] == MOVE_ENERGY_BALL and #r.order == 4, "offered=" .. r.list)
-    F.check(tag .. ": Cradily is level 48 with Energy Ball in slot 1 and the rest untouched",
-      m.species == CRADILY and m.level == 48 and m.moves[1] == MOVE_ENERGY_BALL and m.moves[2] == before[2]
+      and r.order[4] == MOVE_SLUDGE_BOMB and #r.order == 4, "offered=" .. r.list)
+    F.check(tag .. ": Swalot is level 45 with Sludge Bomb in slot 1 and the rest untouched",
+      m.species == SWALOT and m.level == 45 and m.moves[1] == MOVE_SLUDGE_BOMB and m.moves[2] == before[2]
       and m.moves[3] == before[3] and m.moves[4] == before[4], describe(0))
     local ok, why = movesetSane(m)
     F.check(tag .. ": the moveset is unique with sane PP", ok and m.checksumOk, why)

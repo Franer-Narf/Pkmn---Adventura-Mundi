@@ -104,18 +104,18 @@ return function(F, N, C, B, beat, fieldMoves)
     end)
   end
 
-  rematch('falkner', 'VioletCity_Gym', 'ITEM_BLUE_SHARD', 1, 'ITEM_PIDGEOTITE', 13, function() assert(N.talk(1, { side = 1 })) end)
+  rematch('falkner', 'VioletCity_Gym', 'ITEM_BLUE_SHARD', 1, 'ITEM_GRIP_CLAW', 13, function() assert(N.talk(1, { side = 1 })) end)
 
   -- The second win against a leader pays the shard again and no second stone.
   local shards2, stones2
   beat('pg_rematch_falkner_again', function()
     fieldMoves()
-    shards2, stones2 = N.itemQty(C.ITEM_BLUE_SHARD), N.itemQty(C.ITEM_PIDGEOTITE)
+    shards2, stones2 = N.itemQty(C.ITEM_BLUE_SHARD), N.itemQty(C.ITEM_GRIP_CLAW)
     assert(N.talk(1, { side = 1 }))
-    L(string.format('  second rematch: shards %d -> %d, stones %d -> %d', shards2, N.itemQty(C.ITEM_BLUE_SHARD), stones2, N.itemQty(C.ITEM_PIDGEOTITE)))
-  end, function() return N.itemQty(C.ITEM_BLUE_SHARD) == shards2 + 1 and N.itemQty(C.ITEM_PIDGEOTITE) == stones2 end)
+    L(string.format('  second rematch: shards %d -> %d, stones %d -> %d', shards2, N.itemQty(C.ITEM_BLUE_SHARD), stones2, N.itemQty(C.ITEM_GRIP_CLAW)))
+  end, function() return N.itemQty(C.ITEM_BLUE_SHARD) == shards2 + 1 and N.itemQty(C.ITEM_GRIP_CLAW) == stones2 end)
 
-  rematch('bugsy', 'AzaleaTown_Gym', 'ITEM_GREEN_SHARD', 1, 'ITEM_SCIZORITE', 14, function()
+  rematch('bugsy', 'AzaleaTown_Gym', 'ITEM_GREEN_SHARD', 1, 'ITEM_INSECT_PLATE', 14, function()
     assert(N.go(6, 39)); N.settle()
     assert(N.go(16, 23)); N.settle()
     assert(N.talk(2, { side = 1 }))
@@ -127,7 +127,7 @@ return function(F, N, C, B, beat, fieldMoves)
   end, function() return at('AzaleaTown') end)
 
   rematch('whitney', 'GoldenrodCity_Gym', 'ITEM_YELLOW_SHARD', 1, nil, 15, function() assert(N.talk(4, { side = 1 })) end)
-  rematch('morty', 'EcruteakCity_Gym', 'ITEM_YELLOW_SHARD', 1, 'ITEM_SABLENITE', 16, function() assert(N.talk(8, { side = 1 })) end)
+  rematch('morty', 'EcruteakCity_Gym', 'ITEM_YELLOW_SHARD', 1, 'ITEM_DESTINY_KNOT', 16, function() assert(N.talk(8, { side = 1 })) end)
 
   ------------------------------------------------------------------ Ho-Oh, caught this time
   beat('pg_hooh_catch', function()
@@ -143,8 +143,8 @@ return function(F, N, C, B, beat, fieldMoves)
     report('after Ho-Oh', { 'VAR_COMPLETED_HO_OH', 'FLAG_HIDE_HO_OH', 'FLAG_CAUGHT_HO_OH' })
   end, function() return FL('FLAG_CAUGHT_HO_OH') and FL('FLAG_HIDE_HO_OH') and V('VAR_COMPLETED_HO_OH') == 3 and N.free() end)
 
-  rematch('jasmine', 'OlivineCity_Gym', 'ITEM_YELLOW_SHARD', 1, 'ITEM_STEELIXITE', 18, function() assert(N.talk(1, { side = 1 })) end)
-  rematch('chuck', 'CianwoodGym', 'ITEM_RED_SHARD', 1, 'ITEM_HERACRONITE', 17, function()
+  rematch('jasmine', 'OlivineCity_Gym', 'ITEM_YELLOW_SHARD', 1, 'ITEM_IRON_PLATE', 18, function() assert(N.talk(1, { side = 1 })) end)
+  rematch('chuck', 'CianwoodGym', 'ITEM_RED_SHARD', 1, 'ITEM_FLAME_ORB', 17, function()
     boulders()
     assert(N.talkFrom(10, 3, 2))
   end)
@@ -174,7 +174,7 @@ return function(F, N, C, B, beat, fieldMoves)
     baseBeat('ice_path_lower').run()
   end, function() return at('IcePath_1F') end)
 
-  rematch('clair', 'BlackthornCity_Gym', 'ITEM_RED_SHARD', 1, 'ITEM_AMPHAROSITE', 20, function()
+  rematch('clair', 'BlackthornCity_Gym', 'ITEM_RED_SHARD', 1, 'ITEM_LAGGING_TAIL', 20, function()
     assert(N.go(20, 55)); N.settle()
     assert(N.go(19, 41)); N.settle()
     assert(N.go(25, 27)); N.settle()

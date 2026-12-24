@@ -34,7 +34,7 @@ BattleFrontier_OutsideWest_EventScript_HubShuttleLocked::
 BattleFrontier_OutsideWest_Text_HubShuttleLocked:
 	.string "You need PROF. BIRCH's permission\n"
 	.string "to travel to WORLD TRANSIT.\p"
-	.string "Catch 107 POKéMON from\n"
+	.string "Catch 106 POKéMON from\n"
 	.string "the HOENN POKéDEX and talk\l"
 	.string "to him in LITTLEROOT TOWN.$"
 

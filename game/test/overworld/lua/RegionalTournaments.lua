@@ -465,7 +465,7 @@ end
 local function fillBag()
   local pointer,count,key=itemPocket()
   for i=0,count-1 do
-    F.w16(pointer+4*i,28) -- Potion, no GOLD BOTTLE CAP stack to merge into.
+    F.w16(pointer+4*i,28) -- Potion, no PP MAX stack to merge into.
     F.w16(pointer+4*i+2,1~key)
   end
 end
@@ -474,7 +474,7 @@ local function bottleCaps()
   local pointer,count,key=itemPocket()
   local caps=0
   for i=0,count-1 do
-    if F.r16(pointer+4*i)==134 then caps=caps+(F.r16(pointer+4*i+2)~key) end
+    if F.r16(pointer+4*i)==72 then caps=caps+(F.r16(pointer+4*i+2)~key) end
   end
   return caps
 end

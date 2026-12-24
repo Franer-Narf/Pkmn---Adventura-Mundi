@@ -334,7 +334,7 @@ MahoganyHideout_B1F_EventScript_Rocket16::
 	end
 
 MahoganyHideout_B1F_EventScript_Item_BigNugget::
-	finditem ITEM_BIG_NUGGET
+	finditem ITEM_NUGGET
 	end
 
 MahoganyHideout_B1F_EventScript_Item_HyperPotion::

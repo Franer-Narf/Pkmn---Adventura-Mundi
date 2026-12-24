@@ -22,7 +22,7 @@ local FORMS = {
   { name = "balloons",    species = 1575, types = { T.ELECTRIC, T.FLYING } },
   { name = "squad",       species = 1576, types = { T.WATER, T.DARK } },
   { name = "firefighter", species = 1577, types = { T.WATER, T.WATER } },
-  { name = "flower",      species = 1578, types = { T.NORMAL, T.FAIRY } },
+  { name = "flower",      species = 1578, types = { T.NORMAL, T.GRASS } },
   { name = "pirate",      species = 1580, types = { T.WATER, T.GHOST } },
 }
 

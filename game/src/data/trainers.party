@@ -35,7 +35,7 @@ If a field is not specified, it will use it's default value.
 Required fields for Pokemon:
     - Species (Either as SPECIES_ABRA or Abra)
       This line also specifies Gender, Nickname and Held item.
-      Alfred (Abra) (M) @ Eviolite
+      Alfred (Abra) (M) @ Leftovers
       Roberta (SPECIES_ABRA) (F) @ ITEM_CHOICE_SPECS
       Both lines are valid. Gender (M) or (F) must use a capital letter.
       Nickname length is limited to 10 characters using standard letters.
@@ -4662,7 +4662,7 @@ Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Intimidate
 - Crunch
-- Play Rough
+- Iron Tail
 - Sucker Punch
 - Fire Fang
 
@@ -4700,9 +4700,9 @@ Ability: Super Luck
 - Swords Dance
 - Night Slash
 - Sucker Punch
-- Play Rough
+- Zen Headbutt
 
-Tyranitar @ Tyranitarite
+Tyranitar @ Lum Berry
 Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Sand Stream
@@ -4741,7 +4741,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Sableye @ Sitrus Berry
 Level: 49
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Foul Play
+- Dark Pulse
 - Power Gem
 - Night Shade
 - Recover
@@ -4788,7 +4788,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Prankster
 - Will O Wisp
 - Recover
-- Foul Play
+- Dark Pulse
 - Taunt
 
 Banette @ Life Orb
@@ -4818,7 +4818,7 @@ Ability: Levitate
 - Psychic
 - Power Gem
 
-Banette @ Banettite
+Banette @ Life Orb
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Insomnia
@@ -4925,12 +4925,12 @@ Ability: Inner Focus
 - Shadow Ball
 - Crunch
 
-Glalie @ Glalitite
+Glalie @ Life Orb
 Level: 63
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Ice Body
 - Ice Beam
-- Freeze-Dry
+- Crunch
 - Shadow Ball
 - Earthquake
 
@@ -5059,7 +5059,7 @@ Ability: Swift Swim
 - Draco Meteor
 - Ice Beam
 
-Latios @ Latiosite
+Latios @ Soul Dew
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Levitate
@@ -5068,7 +5068,7 @@ Ability: Levitate
 - Dragon Claw
 - Thunderbolt
 
-Dragonite @ Weakness Policy
+Dragonite @ Life Orb
 Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Multiscale
@@ -5100,7 +5100,7 @@ Geodude
 Level: 12
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Rock Tomb
-- Bulldoze
+- Magnitude
 - Tackle
 - Defense Curl
 
@@ -5166,7 +5166,7 @@ Ability: Battle Armor
 - X-Scissor
 - Swords Dance
 
-Aggron @ Aggronite
+Aggron @ Leftovers
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Rock Head
@@ -5175,7 +5175,7 @@ Ability: Rock Head
 - Iron Head
 - Fire Punch
 
-Rhydon @ Weakness Policy
+Rhydon @ Life Orb
 Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Rock Head
@@ -5273,7 +5273,7 @@ Ability: Moxie
 - Rock Slide
 - Knock Off
 
-Medicham @ Medichamite
+Medicham @ Life Orb
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Pure Power
@@ -5365,9 +5365,9 @@ Electrode @ Focus Sash
 Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Static
-- Volt Switch
+- Thunder Wave
 - Thunderbolt
-- Foul Play
+- Sucker Punch
 - Taunt
 
 Raichu @ Life Orb
@@ -5383,12 +5383,12 @@ Lanturn @ Leftovers
 Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Volt Absorb
-- Volt Switch
-- Scald
+- Ice Beam
+- Surf
 - Thunderbolt
 - Thunder Wave
 
-Ampharos @ Assault Vest
+Ampharos @ Leftovers
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Static
@@ -5397,21 +5397,21 @@ Ability: Static
 - Power Gem
 - Focus Blast
 
-Magneton @ Air Balloon
+Magneton @ Leftovers
 Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Magnet Pull
 - Thunderbolt
 - Flash Cannon
-- Volt Switch
+- Tri Attack
 - Thunder Wave
 
-Manectric @ Manectite
+Manectric @ Life Orb
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Lightning Rod
 - Thunderbolt
-- Volt Switch
+- Crunch
 - Flamethrower
 - Thunder Wave
 
@@ -5437,7 +5437,7 @@ Numel
 Level: 24
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Lava Plume
-- Bulldoze
+- Magnitude
 - Rock Tomb
 - Sunny Day
 
@@ -5490,7 +5490,7 @@ Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Flame Body
 - Flare Blitz
-- Wild Charge
+- Bounce
 - Megahorn
 - Morning Sun
 
@@ -5512,7 +5512,7 @@ Ability: Flash Fire
 - Nasty Plot
 - Sludge Bomb
 
-Camerupt @ Cameruptite
+Camerupt @ Leftovers
 Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Solid Rock
@@ -5528,7 +5528,7 @@ Ability: Drought
 - Eruption
 - Earth Power
 - Solar Beam
-- Body Press
+- Body Slam
 
 === TRAINER_NORMAN_1 ===
 Name: NORMAN
@@ -5583,7 +5583,7 @@ Difficulty: Hard
 Double Battle: No
 AI: Basic Trainer / Try To Faint / Check Bad Move / Check Viability / Smart Switching / Force Setup First Turn
 
-Kangaskhan @ Kangaskhanite
+Kangaskhan @ Silk Scarf
 Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Scrappy
@@ -5601,11 +5601,11 @@ Ability: Intimidate
 - Zen Headbutt
 - Rock Slide
 
-Exploud @ Throat Spray
+Exploud @ Life Orb
 Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Scrappy
-- Boomburst
+- Hyper Voice
 - Fire Blast
 - Focus Blast
 - Ice Beam
@@ -5719,8 +5719,8 @@ Pelipper @ Damp Rock
 Level: 59
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Drizzle
-- Hurricane
-- Scald
+- Air Slash
+- Surf
 - U-turn
 - Roost
 
@@ -5742,7 +5742,7 @@ Ability: Intimidate
 - Earthquake
 - Roost
 
-Skarmory @ Rocky Helmet
+Skarmory @ Leftovers
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Sturdy
@@ -5751,7 +5751,7 @@ Ability: Sturdy
 - Roost
 - Whirlwind
 
-Altaria @ Altarianite
+Altaria @ Leftovers
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Natural Cure
@@ -5847,7 +5847,7 @@ Ability: Levitate
 - Light Screen
 - Reflect
 
-Xatu @ Rocky Helmet
+Xatu @ Leftovers
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Magic Bounce
@@ -5870,11 +5870,11 @@ Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Trace
 - Psychic
-- Moonblast
-- Dazzling Gleam
+- Shadow Ball
+- Focus Blast
 - Thunderbolt
 
-Metagross @ Metagrossite
+Metagross @ Leftovers
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Clear Body
@@ -5970,7 +5970,7 @@ Ability: Oblivious
 - Dragon Dance
 - Stone Edge
 
-Sharpedo @ Sharpedonite
+Sharpedo @ Life Orb
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Rough Skin
@@ -5992,7 +5992,7 @@ Milotic @ Flame Orb
 Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Marvel Scale
-- Scald
+- Surf
 - Ice Beam
 - Recover
 - Haze
@@ -7193,7 +7193,7 @@ Double Battle: No
 AI: Basic Trainer / Smart Switching / Check Bad Move / Try To Faint / Check Viability / Force Setup First Turn
 Mugshot: Yellow
 
-Latias @ Latiasite
+Latias @ Soul Dew
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Levitate
@@ -7211,11 +7211,11 @@ Ability: Swift Swim
 - Ice Beam
 - Leech Seed
 
-Tentacruel @ Assault Vest
+Tentacruel @ Leftovers
 Level: 64
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Clear Body
-- Scald
+- Surf
 - Sludge Bomb
 - Ice Beam
 - Rapid Spin
@@ -7243,7 +7243,7 @@ Level: 68
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Marvel Scale
 - Recover
-- Scald
+- Surf
 - Ice Beam
 - Toxic
 
@@ -16908,7 +16908,7 @@ Ability: Storm Drain
 - Recover
 - Curse
 
-Armaldo @ Weakness Policy
+Armaldo @ Life Orb
 Level: 80
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: Battle Armor
@@ -17965,11 +17965,11 @@ Ability: ABILITY_INSOMNIA
 - MOVE_NIGHT_SHADE
 - MOVE_CONFUSE_RAY
 
-SPECIES_PIDGEOT @ ITEM_PIDGEOTITE
+SPECIES_PIDGEOT @ ITEM_LIFE_ORB
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_KEEN_EYE
-- MOVE_HURRICANE
+- MOVE_U_TURN
 - MOVE_AIR_SLASH
 - MOVE_HEAT_WAVE
 - MOVE_ROOST
@@ -18318,7 +18318,7 @@ Ability: ABILITY_GUTS
 - MOVE_ROCK_SLIDE
 - MOVE_SWORDS_DANCE
 
-SPECIES_SCIZOR @ ITEM_SCIZORITE
+SPECIES_SCIZOR @ ITEM_LIFE_ORB
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_TECHNICIAN
@@ -19660,7 +19660,7 @@ SPECIES_CLEFABLE @ ITEM_SITRUS_BERRY
 Level: 61
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_MAGIC_GUARD
-- MOVE_MOONBLAST
+- MOVE_BODY_SLAM
 - MOVE_THUNDERBOLT
 - MOVE_ICE_BEAM
 - MOVE_SOFT_BOILED
@@ -19671,7 +19671,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_SCRAPPY
 - MOVE_BODY_SLAM
 - MOVE_MILK_DRINK
-- MOVE_STOMPING_TANTRUM
+- MOVE_EARTHQUAKE
 - MOVE_HEAL_BELL
 
 === TRAINER_EUGENE ===
@@ -19841,7 +19841,7 @@ Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE / AI_FLAG_TRY_TO_FAINT / AI_FLAG_CHECK_VIABILITY / AI_FLAG_SMART_SWITCHING / AI_FLAG_FORCE_SETUP_FIRST_TURN
 Mugshot: Purple
 
-SPECIES_SABLEYE @ ITEM_SABLENITE
+SPECIES_SABLEYE @ ITEM_LEFTOVERS
 Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_PRANKSTER
@@ -20315,7 +20315,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_MAGNET_PULL
 - MOVE_THUNDERBOLT
 - MOVE_FLASH_CANNON
-- MOVE_VOLT_SWITCH
+- MOVE_TRI_ATTACK
 - MOVE_THUNDER_WAVE
 
 SPECIES_SCIZOR @ ITEM_LIFE_ORB
@@ -20327,7 +20327,7 @@ Ability: ABILITY_TECHNICIAN
 - MOVE_SUPERPOWER
 - MOVE_SWORDS_DANCE
 
-SPECIES_METAGROSS @ ITEM_ASSAULT_VEST
+SPECIES_METAGROSS @ ITEM_LEFTOVERS
 Level: 62
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_CLEAR_BODY
@@ -20336,14 +20336,14 @@ Ability: ABILITY_CLEAR_BODY
 - MOVE_ZEN_HEADBUTT
 - MOVE_BULLET_PUNCH
 
-SPECIES_STEELIX @ ITEM_STEELIXITE
+SPECIES_STEELIX @ ITEM_LEFTOVERS
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_STURDY
 - MOVE_IRON_TAIL
 - MOVE_EARTHQUAKE
 - MOVE_STONE_EDGE
-- MOVE_DRAGON_TAIL
+- MOVE_CRUNCH
 
 === TRAINER_JASMINE_1_2 ===
 Name: JASMINE
@@ -20581,7 +20581,7 @@ Ability: ABILITY_NO_GUARD
 - MOVE_ICE_PUNCH
 - MOVE_BULK_UP
 
-SPECIES_HERACROSS @ ITEM_HERACRONITE
+SPECIES_HERACROSS @ ITEM_LIFE_ORB
 Level: 65
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_GUTS
@@ -21315,7 +21315,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_SKILL_LINK
 - MOVE_ICICLE_SPEAR
 - MOVE_ROCK_BLAST
-- MOVE_SHELL_SMASH
+- MOVE_ICE_BEAM
 - MOVE_HYDRO_PUMP
 
 SPECIES_JYNX @ ITEM_LIFE_ORB
@@ -21700,7 +21700,7 @@ Double Battle: No
 AI: AI_FLAG_CHECK_BAD_MOVE / AI_FLAG_TRY_TO_FAINT / AI_FLAG_CHECK_VIABILITY / AI_FLAG_SMART_SWITCHING / AI_FLAG_FORCE_SETUP_FIRST_TURN
 Mugshot: Purple
 
-SPECIES_AMPHAROS @ ITEM_AMPHAROSITE
+SPECIES_AMPHAROS @ ITEM_LIFE_ORB
 Level: 58
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_STATIC
@@ -21723,7 +21723,7 @@ Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_NATURAL_CURE
 - MOVE_DRAGON_PULSE
-- MOVE_MOONBLAST
+- MOVE_HYPER_VOICE
 - MOVE_FLAMETHROWER
 - MOVE_ROOST
 
@@ -22648,7 +22648,7 @@ Level: 60
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_EARTHQUAKE
 - MOVE_SANDSTORM
-- MOVE_PLAY_ROUGH
+- MOVE_ROCK_SLIDE
 - MOVE_DOUBLE_EDGE
 
 SPECIES_NIDOKING
@@ -23486,7 +23486,7 @@ Level: 66
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_PSYCHIC
 - MOVE_HYPER_VOICE
-- MOVE_MOONBLAST
+- MOVE_SHADOW_BALL
 - MOVE_REFLECT
 
 SPECIES_JYNX
@@ -23546,7 +23546,7 @@ Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_TRACE
 - MOVE_PSYCHIC
-- MOVE_MOONBLAST
+- MOVE_THUNDERBOLT
 - MOVE_FOCUS_BLAST
 - MOVE_SHADOW_BALL
 
@@ -23577,12 +23577,12 @@ Ability: ABILITY_THICK_FAT
 - MOVE_PSYCHIC
 - MOVE_FOCUS_BLAST
 
-SPECIES_SLOWBRO @ ITEM_SLOWBRONITE
+SPECIES_SLOWBRO @ ITEM_LEFTOVERS
 Level: 72
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_REGENERATOR
 - MOVE_CALM_MIND
-- MOVE_SCALD
+- MOVE_SURF
 - MOVE_PSYCHIC
 - MOVE_SLACK_OFF
 
@@ -23722,7 +23722,7 @@ Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_CLEAR_BODY
 - MOVE_TOXIC_SPIKES
-- MOVE_SCALD
+- MOVE_SURF
 - MOVE_SLUDGE_BOMB
 - MOVE_ICE_BEAM
 
@@ -23730,7 +23730,7 @@ SPECIES_VENOMOTH @ ITEM_FOCUS_SASH
 Level: 71
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_TINTED_LENS
-- MOVE_QUIVER_DANCE
+- MOVE_PSYCHIC
 - MOVE_BUG_BUZZ
 - MOVE_SLUDGE_BOMB
 - MOVE_SLEEP_POWDER
@@ -23758,7 +23758,7 @@ Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_SHEER_FORCE
 - MOVE_EARTH_POWER
-- MOVE_SLUDGE_WAVE
+- MOVE_SLUDGE_BOMB
 - MOVE_ICE_BEAM
 - MOVE_FLAMETHROWER
 
@@ -23899,7 +23899,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_STURDY
 - MOVE_STEALTH_ROCK
 - MOVE_EARTHQUAKE
-- MOVE_HEAVY_SLAM
+- MOVE_GYRO_BALL
 - MOVE_ROAR
 
 SPECIES_HITMONTOP @ ITEM_FOCUS_SASH
@@ -24073,7 +24073,7 @@ SPECIES_UMBREON @ ITEM_LEFTOVERS
 Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_SYNCHRONIZE
-- MOVE_FOUL_PLAY
+- MOVE_DARK_PULSE
 - MOVE_TOXIC
 - MOVE_MOONLIGHT
 - MOVE_PROTECT
@@ -24092,7 +24092,7 @@ Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_TECHNICIAN
 - MOVE_FAKE_OUT
-- MOVE_PLAY_ROUGH
+- MOVE_NIGHT_SLASH
 - MOVE_KNOCK_OFF
 - MOVE_U_TURN
 
@@ -24105,7 +24105,7 @@ Ability: ABILITY_SAND_STREAM
 - MOVE_EARTHQUAKE
 - MOVE_DRAGON_DANCE
 
-SPECIES_ABSOL @ ITEM_ABSOLITE
+SPECIES_ABSOL @ ITEM_LIFE_ORB
 Level: 74
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_SUPER_LUCK
@@ -24237,7 +24237,7 @@ SPECIES_ALTARIA @ ITEM_SILK_SCARF
 Level: 70
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - MOVE_DRAGON_DANCE
-- MOVE_PLAY_ROUGH
+- MOVE_DRAGON_CLAW
 - MOVE_SAFEGUARD
 - MOVE_SKY_ATTACK
 
@@ -24271,7 +24271,7 @@ Ability: ABILITY_BLAZE
 - MOVE_DRAGON_PULSE
 - MOVE_FOCUS_BLAST
 
-SPECIES_SALAMENCE @ ITEM_SALAMENCITE
+SPECIES_SALAMENCE @ ITEM_LIFE_ORB
 Level: 76
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_INTIMIDATE
@@ -24294,7 +24294,7 @@ Level: 77
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Ability: ABILITY_NATURAL_CURE
 - MOVE_DRAGON_PULSE
-- MOVE_MOONBLAST
+- MOVE_HYPER_VOICE
 - MOVE_FLAMETHROWER
 - MOVE_ROOST
 

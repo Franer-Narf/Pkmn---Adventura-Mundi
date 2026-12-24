@@ -173,7 +173,7 @@ TEST("Competition keeps earned world caps if the bag cannot accept them")
     gSaveBlock2Ptr->encryptionKey = 0;
     SetBagItemsPointers();
     VarSet(VAR_WORLD_CHAMPIONSHIP_PRIZES, 10);
-    u32 pocket = gItemsInfo[ITEM_GOLD_BOTTLE_CAP].pocket;
+    u32 pocket = gItemsInfo[ITEM_PP_MAX].pocket;
     // Fill the pocket with other items so AddBagItem cannot merge a stack.
     for (u32 i = 0; i < gBagPockets[pocket].capacity; i++)
     {
@@ -188,7 +188,7 @@ TEST("Competition keeps earned world caps if the bag cannot accept them")
     gBagPockets[pocket].itemSlots[0].quantity = 0;
     EXPECT(Competition_ClaimWorldCap());
     EXPECT_EQ(VarGet(VAR_WORLD_CHAMPIONSHIP_PRIZES), 10);
-    EXPECT(CheckBagHasItem(ITEM_GOLD_BOTTLE_CAP, 1));
+    EXPECT(CheckBagHasItem(ITEM_PP_MAX, 1));
 }
 
 TEST("Competition keeps a Cap when the original pending ledger fills after entry")

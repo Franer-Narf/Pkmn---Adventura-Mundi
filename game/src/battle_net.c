@@ -26,17 +26,18 @@
 #include "constants/battle_frontier_trainers.h"
 #include "constants/moves.h"
 
-// Battle Net (issue #5) Mega Economy P1: shard + signature mega-stone rewards on HARD gym /
-// Elite Four / Champion rematch wins. Reached from data/scripts/battle_net.inc, which is called
-// by the 41 rematch victory sites, each setting VAR_0x8004 to the defeated trainer id.
+// Battle Net (issue #5) reward economy: shard + signature item rewards on HARD gym /
+// Elite Four / Champion rematch wins. The game stops at generation 4, so there are no mega stones:
+// the "stones" of the identifiers below are held items, with the flags and the order unchanged.
+// Reached from data/scripts/battle_net.inc, which is called by the 41 rematch victory sites, each
+// setting VAR_0x8004 to the defeated trainer id.
 //
 //  - Requires the active region’s Champion flag: the 5 Hoenn league sites also fire on first clears.
 //  - Shards pay out on every HARD rematch win (repeatable), colored by the leader's type line.
 //  - A signature stone drops ONCE per leader (guarded by FLAG_BNET_STONE_BASE + n); the script
 //    sets the guard flag only after a confirmed give, so a full bag stays reclaimable.
-//  - Stone drops are THEMATIC type-matches (the issue assigns champions Mewtwonite X/Y though
-//    no trainer fields Mewtwo); where possible the leader actually fields the mega's species.
-//    ONE drop source per stone; starter stones and the leftovers are flagship-vendor-only (P2).
+//  - Signature items are thematic and, except for the champion's Lucky Egg, have no other
+//    source. The free pick and the vendor stock are separate lists (P2).
 //  - beatenFlag + battleNetHardWins feed the P2 records board; the champion trio (only one of
 //    the three rival ids is ever fought per save) shares one beaten identity.
 //  - The trainer id is read from gSpecialVar_0x8004; post-battle globals are never touched
@@ -60,7 +61,7 @@ struct BattleNetReward
     u16 shardItem;
     u8  shardCount;
     u16 stone1;
-    u16 stone2;     // ITEM_NONE except the Kanto champion trio (Mewtwonite X + Y)
+    u16 stone2;     // ITEM_NONE except the Kanto champion trio
     u16 stoneFlag;  // guard flag for stone1; stone2 uses stoneFlag + 1
     u16 beatenFlag; // records-board marker: won at least one HARD rematch
 };
@@ -68,58 +69,58 @@ struct BattleNetReward
 static const struct BattleNetReward sBattleNetRewards[] =
 {
     // Hoenn gyms (1 shard)
-    { TRAINER_ROXANNE_1,        ITEM_GREEN_SHARD,  1, ITEM_AGGRONITE,      ITEM_NONE, STONE(0),  BEATEN(0) },
-    { TRAINER_BRAWLY_1,         ITEM_RED_SHARD,    1, ITEM_MEDICHAMITE,    ITEM_NONE, STONE(1),  BEATEN(1) },
-    { TRAINER_WATTSON_1,        ITEM_YELLOW_SHARD, 1, ITEM_MANECTITE,      ITEM_NONE, STONE(2),  BEATEN(2) },
-    { TRAINER_FLANNERY_1,       ITEM_RED_SHARD,    1, ITEM_CAMERUPTITE,    ITEM_NONE, STONE(3),  BEATEN(3) },
-    { TRAINER_NORMAN_1,         ITEM_YELLOW_SHARD, 1, ITEM_KANGASKHANITE,  ITEM_NONE, STONE(4),  BEATEN(4) },
-    { TRAINER_WINONA_1,         ITEM_BLUE_SHARD,   1, ITEM_ALTARIANITE,    ITEM_NONE, STONE(5),  BEATEN(5) },
-    { TRAINER_TATE_AND_LIZA_1,  ITEM_YELLOW_SHARD, 1, ITEM_METAGROSSITE,   ITEM_NONE, STONE(6),  BEATEN(6) },
-    { TRAINER_JUAN_1,           ITEM_BLUE_SHARD,   1, ITEM_SHARPEDONITE,   ITEM_NONE, STONE(7),  BEATEN(7) },
+    { TRAINER_ROXANNE_1,        ITEM_GREEN_SHARD,  1, ITEM_STONE_PLATE,    ITEM_NONE, STONE(0),  BEATEN(0) },
+    { TRAINER_BRAWLY_1,         ITEM_RED_SHARD,    1, ITEM_FIST_PLATE,     ITEM_NONE, STONE(1),  BEATEN(1) },
+    { TRAINER_WATTSON_1,        ITEM_YELLOW_SHARD, 1, ITEM_ZAP_PLATE,      ITEM_NONE, STONE(2),  BEATEN(2) },
+    { TRAINER_FLANNERY_1,       ITEM_RED_SHARD,    1, ITEM_HEAT_ROCK,      ITEM_NONE, STONE(3),  BEATEN(3) },
+    { TRAINER_NORMAN_1,         ITEM_YELLOW_SHARD, 1, ITEM_ZOOM_LENS,      ITEM_NONE, STONE(4),  BEATEN(4) },
+    { TRAINER_WINONA_1,         ITEM_BLUE_SHARD,   1, ITEM_SKY_PLATE,      ITEM_NONE, STONE(5),  BEATEN(5) },
+    { TRAINER_TATE_AND_LIZA_1,  ITEM_YELLOW_SHARD, 1, ITEM_MIND_PLATE,     ITEM_NONE, STONE(6),  BEATEN(6) },
+    { TRAINER_JUAN_1,           ITEM_BLUE_SHARD,   1, ITEM_SPLASH_PLATE,   ITEM_NONE, STONE(7),  BEATEN(7) },
     // Hoenn Elite Four + Champion (2 shards)
-    { TRAINER_SIDNEY,           ITEM_YELLOW_SHARD, 2, ITEM_TYRANITARITE,   ITEM_NONE, STONE(8),  BEATEN(8) },
-    { TRAINER_PHOEBE,           ITEM_YELLOW_SHARD, 2, ITEM_BANETTITE,      ITEM_NONE, STONE(9),  BEATEN(9) },
-    { TRAINER_GLACIA,           ITEM_BLUE_SHARD,   2, ITEM_GLALITITE,      ITEM_NONE, STONE(10), BEATEN(10) },
-    { TRAINER_DRAKE,            ITEM_RED_SHARD,    2, ITEM_LATIOSITE,      ITEM_NONE, STONE(11), BEATEN(11) },
-    { TRAINER_WALLACE,          ITEM_BLUE_SHARD,   2, ITEM_LATIASITE,      ITEM_NONE, STONE(12), BEATEN(12) },
+    { TRAINER_SIDNEY,           ITEM_YELLOW_SHARD, 2, ITEM_DREAD_PLATE,    ITEM_NONE, STONE(8),  BEATEN(8) },
+    { TRAINER_PHOEBE,           ITEM_YELLOW_SHARD, 2, ITEM_SPOOKY_PLATE,   ITEM_NONE, STONE(9),  BEATEN(9) },
+    { TRAINER_GLACIA,           ITEM_BLUE_SHARD,   2, ITEM_ICICLE_PLATE,   ITEM_NONE, STONE(10), BEATEN(10) },
+    { TRAINER_DRAKE,            ITEM_RED_SHARD,    2, ITEM_EARTH_PLATE,    ITEM_NONE, STONE(11), BEATEN(11) },
+    { TRAINER_WALLACE,          ITEM_BLUE_SHARD,   2, ITEM_DAMP_ROCK,      ITEM_NONE, STONE(12), BEATEN(12) },
     // Johto gyms (1 shard)
-    { TRAINER_FALKNER_1,        ITEM_BLUE_SHARD,   1, ITEM_PIDGEOTITE,     ITEM_NONE, STONE(13), BEATEN(13) },
-    { TRAINER_BUGSY_1,          ITEM_GREEN_SHARD,  1, ITEM_SCIZORITE,      ITEM_NONE, STONE(14), BEATEN(14) },
+    { TRAINER_FALKNER_1,        ITEM_BLUE_SHARD,   1, ITEM_GRIP_CLAW,      ITEM_NONE, STONE(13), BEATEN(13) },
+    { TRAINER_BUGSY_1,          ITEM_GREEN_SHARD,  1, ITEM_INSECT_PLATE,   ITEM_NONE, STONE(14), BEATEN(14) },
     { TRAINER_WHITNEY_1,        ITEM_YELLOW_SHARD, 1, ITEM_NONE,           ITEM_NONE, 0,         BEATEN(15) },
-    { TRAINER_MORTY_1,          ITEM_YELLOW_SHARD, 1, ITEM_SABLENITE,      ITEM_NONE, STONE(15), BEATEN(16) },
-    { TRAINER_CHUCK_1,          ITEM_RED_SHARD,    1, ITEM_HERACRONITE,    ITEM_NONE, STONE(16), BEATEN(17) },
-    { TRAINER_JASMINE_1,        ITEM_YELLOW_SHARD, 1, ITEM_STEELIXITE,     ITEM_NONE, STONE(17), BEATEN(18) },
+    { TRAINER_MORTY_1,          ITEM_YELLOW_SHARD, 1, ITEM_DESTINY_KNOT,   ITEM_NONE, STONE(15), BEATEN(16) },
+    { TRAINER_CHUCK_1,          ITEM_RED_SHARD,    1, ITEM_FLAME_ORB,      ITEM_NONE, STONE(16), BEATEN(17) },
+    { TRAINER_JASMINE_1,        ITEM_YELLOW_SHARD, 1, ITEM_IRON_PLATE,     ITEM_NONE, STONE(17), BEATEN(18) },
     { TRAINER_PRYCE_1,          ITEM_BLUE_SHARD,   1, ITEM_NONE,           ITEM_NONE, 0,         BEATEN(19) },
-    { TRAINER_CLAIR_1,          ITEM_RED_SHARD,    1, ITEM_AMPHAROSITE,    ITEM_NONE, STONE(18), BEATEN(20) },
+    { TRAINER_CLAIR_1,          ITEM_RED_SHARD,    1, ITEM_LAGGING_TAIL,   ITEM_NONE, STONE(18), BEATEN(20) },
     // Johto Elite Four + Champion (2 shards)
-    { TRAINER_WILL_2,           ITEM_YELLOW_SHARD, 2, ITEM_SLOWBRONITE,    ITEM_NONE, STONE(19), BEATEN(21) },
+    { TRAINER_WILL_2,           ITEM_YELLOW_SHARD, 2, ITEM_MEADOW_PLATE,   ITEM_NONE, STONE(19), BEATEN(21) },
     { TRAINER_KOGA_2,           ITEM_YELLOW_SHARD, 2, ITEM_NONE,           ITEM_NONE, 0,         BEATEN(22) },
     { TRAINER_BRUNO_2,          ITEM_RED_SHARD,    2, ITEM_NONE,           ITEM_NONE, 0,         BEATEN(23) },
-    { TRAINER_KAREN_2_JT,       ITEM_YELLOW_SHARD, 2, ITEM_ABSOLITE,       ITEM_NONE, STONE(20), BEATEN(24) },
-    { TRAINER_LANCE_2,          ITEM_RED_SHARD,    2, ITEM_SALAMENCITE,    ITEM_NONE, STONE(21), BEATEN(25) },
+    { TRAINER_KAREN_2_JT,       ITEM_YELLOW_SHARD, 2, ITEM_TOXIC_ORB,      ITEM_NONE, STONE(20), BEATEN(24) },
+    { TRAINER_LANCE_2,          ITEM_RED_SHARD,    2, ITEM_DRACO_PLATE,    ITEM_NONE, STONE(21), BEATEN(25) },
     // Kanto gyms (1 shard)
-    { TRAINER_LEADER_BROCK,     ITEM_GREEN_SHARD,  1, ITEM_AERODACTYLITE,  ITEM_NONE, STONE(22), BEATEN(26) },
-    { TRAINER_LEADER_MISTY,     ITEM_BLUE_SHARD,   1, ITEM_GYARADOSITE,    ITEM_NONE, STONE(23), BEATEN(27) },
+    { TRAINER_LEADER_BROCK,     ITEM_GREEN_SHARD,  1, ITEM_SMOOTH_ROCK,    ITEM_NONE, STONE(22), BEATEN(26) },
+    { TRAINER_LEADER_MISTY,     ITEM_BLUE_SHARD,   1, ITEM_ICY_ROCK,       ITEM_NONE, STONE(23), BEATEN(27) },
     { TRAINER_LEADER_LT_SURGE,  ITEM_YELLOW_SHARD, 1, ITEM_NONE,           ITEM_NONE, 0,         BEATEN(28) },
     { TRAINER_LEADER_ERIKA,     ITEM_GREEN_SHARD,  1, ITEM_NONE,           ITEM_NONE, 0,         BEATEN(29) },
-    { TRAINER_LEADER_KOGA,      ITEM_GREEN_SHARD,  1, ITEM_BEEDRILLITE,    ITEM_NONE, STONE(24), BEATEN(30) },
-    { TRAINER_LEADER_BLAINE,    ITEM_RED_SHARD,    1, ITEM_HOUNDOOMINITE,  ITEM_NONE, STONE(25), BEATEN(31) },
-    { TRAINER_LEADER_SABRINA,   ITEM_YELLOW_SHARD, 1, ITEM_ALAKAZITE,      ITEM_NONE, STONE(26), BEATEN(32) },
+    { TRAINER_LEADER_KOGA,      ITEM_GREEN_SHARD,  1, ITEM_TOXIC_PLATE,    ITEM_NONE, STONE(24), BEATEN(30) },
+    { TRAINER_LEADER_BLAINE,    ITEM_RED_SHARD,    1, ITEM_FLAME_PLATE,    ITEM_NONE, STONE(25), BEATEN(31) },
+    { TRAINER_LEADER_SABRINA,   ITEM_YELLOW_SHARD, 1, ITEM_LIGHT_CLAY,     ITEM_NONE, STONE(26), BEATEN(32) },
     { TRAINER_LEADER_GIOVANNI,  ITEM_RED_SHARD,    1, ITEM_NONE,           ITEM_NONE, 0,         BEATEN(33) },
     // Kanto Elite Four (2 shards)
     { TRAINER_ELITE_FOUR_LORELEI_2, ITEM_BLUE_SHARD,   2, ITEM_NONE,       ITEM_NONE, 0,         BEATEN(34) },
-    { TRAINER_ELITE_FOUR_AGATHA_2,  ITEM_YELLOW_SHARD, 2, ITEM_GENGARITE,  ITEM_NONE, STONE(27), BEATEN(35) },
+    { TRAINER_ELITE_FOUR_AGATHA_2,  ITEM_YELLOW_SHARD, 2, ITEM_BLACK_SLUDGE,   ITEM_NONE, STONE(27), BEATEN(35) },
     { TRAINER_ELITE_FOUR_BRUNO_2,   ITEM_RED_SHARD,    2, ITEM_NONE,       ITEM_NONE, 0,         BEATEN(36) },
     { TRAINER_ELITE_FOUR_LANCE_2,   ITEM_RED_SHARD,    2, ITEM_NONE,       ITEM_NONE, 0,         BEATEN(37) },
     // Kanto Champion rematch: starter-matched rival; only one of the three ids is ever fought
-    // per save, so the trio shares the Mewtwonite X/Y guard pair STONE(28)/STONE(29) and one
+    // per save, so the trio shares the guard pair STONE(28)/STONE(29) and one
     // beaten identity BEATEN(38).
-    { TRAINER_CHAMPION_REMATCH_SQUIRTLE,   ITEM_BLUE_SHARD, 2, ITEM_MEWTWONITE_X, ITEM_MEWTWONITE_Y, STONE(28), BEATEN(38) },
-    { TRAINER_CHAMPION_REMATCH_BULBASAUR,  ITEM_BLUE_SHARD, 2, ITEM_MEWTWONITE_X, ITEM_MEWTWONITE_Y, STONE(28), BEATEN(38) },
-    { TRAINER_CHAMPION_REMATCH_CHARMANDER, ITEM_BLUE_SHARD, 2, ITEM_MEWTWONITE_X, ITEM_MEWTWONITE_Y, STONE(28), BEATEN(38) },
+    { TRAINER_CHAMPION_REMATCH_SQUIRTLE,   ITEM_BLUE_SHARD, 2, ITEM_MASTER_BALL,  ITEM_LUCKY_EGG,    STONE(28), BEATEN(38) },
+    { TRAINER_CHAMPION_REMATCH_BULBASAUR,  ITEM_BLUE_SHARD, 2, ITEM_MASTER_BALL,  ITEM_LUCKY_EGG,    STONE(28), BEATEN(38) },
+    { TRAINER_CHAMPION_REMATCH_CHARMANDER, ITEM_BLUE_SHARD, 2, ITEM_MASTER_BALL,  ITEM_LUCKY_EGG,    STONE(28), BEATEN(38) },
 };
 
-// Highest stone guard used is STONE(29) (Mewtwonite Y); the flag block reserves 32.
+// Highest stone guard used is STONE(29); the flag block reserves 32.
 // Highest beaten marker is BEATEN(38); the block reserves 40.
 STATIC_ASSERT(FLAG_BNET_STONE_BASE + 29 < FLAG_BNET_STONE_END, BattleNetStoneFlagsFit);
 STATIC_ASSERT(FLAG_BNET_BEATEN_BASE + 38 < FLAG_BNET_BEATEN_END, BattleNetBeatenFlagsFit);
@@ -219,17 +220,17 @@ static const u16 sShardItems[] = { ITEM_RED_SHARD, ITEM_BLUE_SHARD, ITEM_YELLOW_
 
 static const u16 sStarterStones[] =
 {
-    ITEM_VENUSAURITE, ITEM_CHARIZARDITE_X, ITEM_CHARIZARDITE_Y, ITEM_BLASTOISINITE,
-    ITEM_SCEPTILITE,  ITEM_BLAZIKENITE,    ITEM_SWAMPERTITE,
+    ITEM_LEFTOVERS,    ITEM_LIFE_ORB,   ITEM_CHOICE_BAND, ITEM_CHOICE_SPECS,
+    ITEM_CHOICE_SCARF, ITEM_FOCUS_SASH, ITEM_EXPERT_BELT,
 };
 
 static const struct { u16 item; u16 price; } sVendorStones[] =
 {
-    { ITEM_VENUSAURITE,    SHARD_PRICE_STRONG }, { ITEM_CHARIZARDITE_X, SHARD_PRICE_STRONG },
-    { ITEM_CHARIZARDITE_Y, SHARD_PRICE_STRONG }, { ITEM_BLASTOISINITE,  SHARD_PRICE_STRONG },
-    { ITEM_SCEPTILITE,     SHARD_PRICE_STRONG }, { ITEM_BLAZIKENITE,    SHARD_PRICE_STRONG },
-    { ITEM_SWAMPERTITE,    SHARD_PRICE_STRONG }, { ITEM_GARDEVOIRITE,   SHARD_PRICE_STRONG },
-    { ITEM_PINSIRITE,      SHARD_PRICE_COMMON }, { ITEM_MAWILITE,       SHARD_PRICE_COMMON },
+    { ITEM_LUCKY_EGG,     SHARD_PRICE_STRONG }, { ITEM_SOUL_DEW,      SHARD_PRICE_STRONG },
+    { ITEM_PP_MAX,        SHARD_PRICE_COMMON }, { ITEM_RARE_CANDY,    SHARD_PRICE_COMMON },
+    { ITEM_SACRED_ASH,    SHARD_PRICE_COMMON }, { ITEM_LEFTOVERS,     SHARD_PRICE_COMMON },
+    { ITEM_SCOPE_LENS,    SHARD_PRICE_COMMON }, { ITEM_BRIGHT_POWDER, SHARD_PRICE_COMMON },
+    { ITEM_FOCUS_BAND,    SHARD_PRICE_COMMON }, { ITEM_SHED_SHELL,    SHARD_PRICE_COMMON },
 };
 
 STATIC_ASSERT(ARRAY_COUNT(sStarterStones) == 7, BattleNetStarterStoneCount);
@@ -254,8 +255,7 @@ void BattleNetStarterStoneFromChoice(void)
 // out: VAR_RESULT 1 picked / 0 cancelled, VAR_0x8008 = stone, VAR_0x8009 = price in shards.
 //
 // Both vendor pages render VENDOR_ROWS_PER_PAGE stones, then a page-toggle row and an EXIT row.
-// Those two rows are page-local indices 5 and 6 - and both are VALID sVendorStones[] indices
-// (BLAZIKENITE, SWAMPERTITE). The old signature took an already-rebased absolute index and only
+// Those two rows are page-local indices 5 and 6 - and both are VALID sVendorStones[] indices. The old signature took an already-rebased absolute index and only
 // rejected `>= 10`, so the entire defence against handing out a free stone lived in the .inc's
 // two goto guards. Any future caller - a second vendor, a debug entry, a reordered menu - that
 // failed to replicate BOTH guards got a free stone. Taking the page separately lets the row be
@@ -405,16 +405,16 @@ void BufferBattleNetRecords(void)
 // (real gTrainers HARD parties); only its BP payout comes through here.
 // ---------------------------------------------------------------------------
 
-// Menu ordinal (0..17) -> type. Keep in the same order as the three
-// MultichoiceList_BnetType* pages in src/data/script_menu.h (6 per page).
+// Menu ordinal (0..16) -> type. Keep in the same order as the three
+// MultichoiceList_BnetType* pages in src/data/script_menu.h (6, 6 and 5 rows).
 static const u8 sBnetTypes[] =
 {
     TYPE_NORMAL,   TYPE_FIGHTING, TYPE_FLYING,  TYPE_POISON, TYPE_GROUND, TYPE_ROCK,
     TYPE_BUG,      TYPE_GHOST,    TYPE_STEEL,   TYPE_FIRE,   TYPE_WATER,  TYPE_GRASS,
-    TYPE_ELECTRIC, TYPE_PSYCHIC,  TYPE_ICE,     TYPE_DRAGON, TYPE_DARK,   TYPE_FAIRY,
+    TYPE_ELECTRIC, TYPE_PSYCHIC,  TYPE_ICE,     TYPE_DRAGON, TYPE_DARK,
 };
 
-STATIC_ASSERT(ARRAY_COUNT(sBnetTypes) == 18, BattleNetTypeMenuCount);
+STATIC_ASSERT(ARRAY_COUNT(sBnetTypes) == 17, BattleNetTypeMenuCount);
 
 // Marks every species 1..386 that has an enabled pre-evolution (a bit per id).
 // One pass over the evolution tables instead of GetSpeciesPreEvolution per

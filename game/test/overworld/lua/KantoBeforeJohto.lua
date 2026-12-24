@@ -1,5 +1,5 @@
 -- The Hoenn Champion goes to Kanto first; Johto opens when Oak recommends them after the Kanto League.
---   1. Birch and the rival count the captures still missing, and Birch signs at 107.
+--   1. Birch and the rival count the captures still missing, and Birch signs at 106.
 --   2. Before the recommendation, neither the hub gate nor the Vermilion launch leads to Johto.
 --   3. Oak congratulates the Kanto Champion, hands over the S.S. TICKET and opens Johto, only once.
 --   4. The launch and the gate both land in New Bark Town, and an earlier Johto save keeps its access.
@@ -90,10 +90,10 @@ F.run(function()
   -- 1. The research before the trip.
   F.check("Birch's lab", facing(BIRCH, 6, 5))
   local asked, seen = talk("B", "birch_pending")
-  F.check("Birch tells the goal and what is missing", asked ~= nil and seen[107] and seen[0] and not flag(INTERNATIONAL))
+  F.check("Birch tells the goal and what is missing", asked ~= nil and seen[106] and seen[0] and not flag(INTERNATIONAL))
   F.check("rival's side of the lab", facing(BIRCH, 7, 5))
   asked, seen = talk("B", "rival_pending")
-  F.check("the rival mentions the research too", asked ~= nil and seen[107])
+  F.check("the rival mentions the research too", asked ~= nil and seen[106])
   F.check("hub before Birch's permission", facing(HUB, 11, 3))
   asked = talk("B", "kanto_locked")
   F.check("the Kanto gate waits for Birch", asked == false and on(HUB))

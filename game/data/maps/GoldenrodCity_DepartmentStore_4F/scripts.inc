@@ -7,46 +7,25 @@ GoldenrodDeptStore4_EventScript_Cooltrainer::
 	faceplayer
 	message gText_HowMayIServeYou
 	waitmessage
-	pokemart GoldenrodDeptStore4_Pokemart_FeathersAndMints
+	pokemart GoldenrodDeptStore4_Pokemart_TrainingItems
 	msgbox gText_PleaseComeAgain
 	release
 	end
 
 	.align 2
-GoldenrodDeptStore4_Pokemart_FeathersAndMints::
+GoldenrodDeptStore4_Pokemart_TrainingItems::
 	@ Rose Incense is the ONLY route to Budew and therefore to Roserade: Budew appears in no wild
 	@ table, and AlterEggSpeciesWithIncenseItem downgrades a Budew egg back to Roselia unless a
 	@ parent holds this. It had zero references outside its own item definition -- no mart, no
 	@ ground item, no gift -- so both were unobtainable. Sold here because the Day Care this
 	@ serves is next door on Route 34. (The other incenses are sold at SafariZoneGate.)
 	.2byte ITEM_ROSE_INCENSE
-	.2byte ITEM_HEALTH_FEATHER
-	.2byte ITEM_MUSCLE_FEATHER
-	.2byte ITEM_RESIST_FEATHER
-	.2byte ITEM_GENIUS_FEATHER
-	.2byte ITEM_CLEVER_FEATHER
-	.2byte ITEM_SWIFT_FEATHER
-	.2byte ITEM_LONELY_MINT
-	.2byte ITEM_ADAMANT_MINT
-	.2byte ITEM_NAUGHTY_MINT
-	.2byte ITEM_BRAVE_MINT
-	.2byte ITEM_BOLD_MINT
-	.2byte ITEM_IMPISH_MINT
-	.2byte ITEM_LAX_MINT
-	.2byte ITEM_RELAXED_MINT
-	.2byte ITEM_MODEST_MINT
-	.2byte ITEM_MILD_MINT
-	.2byte ITEM_RASH_MINT
-	.2byte ITEM_QUIET_MINT
-	.2byte ITEM_CALM_MINT
-	.2byte ITEM_GENTLE_MINT
-	.2byte ITEM_CAREFUL_MINT
-	.2byte ITEM_SASSY_MINT
-	.2byte ITEM_TIMID_MINT
-	.2byte ITEM_HASTY_MINT
-	.2byte ITEM_JOLLY_MINT
-	.2byte ITEM_NAIVE_MINT
-	.2byte ITEM_SERIOUS_MINT
+	.2byte ITEM_POWER_WEIGHT
+	.2byte ITEM_POWER_BRACER
+	.2byte ITEM_POWER_BELT
+	.2byte ITEM_POWER_LENS
+	.2byte ITEM_POWER_BAND
+	.2byte ITEM_POWER_ANKLET
 	pokemartlistend
 
 GoldenrodDeptStore4_EventScript_BugCatcher::

@@ -240,7 +240,7 @@
     [SPECIES_EEVEE_FLOWER_CROWN] =
     {
         SPECIAL_EEVEE_INFO
-        .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
+        .types = MON_TYPES(TYPE_NORMAL, TYPE_GRASS),
         .abilities = EEVEE_ABILITIES,
         SPECIAL_GRAPHICS(FlowerCrown, 2)
         SPECIAL_BATTLE_COORDS(40, 48, 11, 56, 48, 10)

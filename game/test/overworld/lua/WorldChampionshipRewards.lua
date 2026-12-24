@@ -2,7 +2,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "WorldChampionshipRewards")
-local CAP, TITLE, PENDING, MODE = 134, 0xD73, 0x40E5, 0x40F7
+local PRIZE, TITLE, PENDING, MODE = 72, 0xD73, 0x40E5, 0x40F7
 local STATUS, FRONTIER_FLAGS = 0xCA8, 0xCA9
 
 local function var(id, value)
@@ -20,11 +20,11 @@ local function title(value)
   return (F.r8(address) & bit) ~= 0
 end
 
-local function capCount()
+local function prizeCount()
   local ptr, total = F.r32(S.gBagPockets), 0
   local key = F.r32(F.sb2() + S.SaveBlock2.encryptionKey) & 0xFFFF
   for slot = 0, F.pocketCap(0) - 1 do
-    if F.r16(ptr + slot * 4) == CAP then total = total + (F.r16(ptr + slot * 4 + 2) ~ key) end
+    if F.r16(ptr + slot * 4) == PRIZE then total = total + (F.r16(ptr + slot * 4 + 2) ~ key) end
   end
   return total
 end
@@ -37,7 +37,7 @@ local function bag(count, full)
     F.w16(ptr + slot * 4 + 2, (full and 999 or 0) ~ key)
   end
   if count > 0 then
-    F.w16(ptr, CAP)
+    F.w16(ptr, PRIZE)
     F.w16(ptr + 2, count ~ key)
   end
 end
@@ -68,8 +68,8 @@ end
 local function reload(expectedCaps, expectedPending)
   client.reboot_core()
   assert(F.boot(26), "Continue did not reach Dome lobby")
-  F.check("Continue preserves caps and pending debt", capCount() == expectedCaps and var(PENDING) == expectedPending,
-    string.format("caps=%d pending=%d", capCount(), var(PENDING)))
+  F.check("Continue preserves prizes and pending debt", prizeCount() == expectedCaps and var(PENDING) == expectedPending,
+    string.format("prizes=%d pending=%d", prizeCount(), var(PENDING)))
   F.check("Continue keeps result consumed and mode cleared", F.r8(F.sb2() + STATUS) == 0 and var(MODE) == 0)
 end
 
@@ -122,39 +122,39 @@ F.run(function()
   save()
 
   result(1, 3)
-  F.check("first victory awards cap and title", capCount() == 1 and title() and var(PENDING) == 0)
+  F.check("first victory awards prize and title", prizeCount() == 1 and title() and var(PENDING) == 0)
   result(1, 3)
-  F.check("repeat victory awards another cap", capCount() == 2 and title() and var(PENDING) == 0)
+  F.check("repeat victory awards another prize", prizeCount() == 2 and title() and var(PENDING) == 0)
   reload(2, 0)
 
   bag(0, false); title(true); var(PENDING, 0)
   registrar()
-  F.check("legacy title grants no retroactive cap", capCount() == 0 and var(PENDING) == 0)
+  F.check("legacy title grants no retroactive prize", prizeCount() == 0 and var(PENDING) == 0)
   result(1, 3)
-  F.check("legacy champion earns next victory cap", capCount() == 1 and var(PENDING) == 0)
+  F.check("legacy champion earns next victory prize", prizeCount() == 1 and var(PENDING) == 0)
 
   bag(999, true); title(false)
   result(1, 3)
-  F.check("full stack retains reward and grants title", capCount() == 999 and var(PENDING) == 1 and title())
+  F.check("full stack retains reward and grants title", prizeCount() == 999 and var(PENDING) == 1 and title())
   result(1, 3)
-  F.check("another full-bag win accumulates debt", capCount() == 999 and var(PENDING) == 2)
+  F.check("another full-bag win accumulates debt", prizeCount() == 999 and var(PENDING) == 2)
   reload(999, 2)
   registrar(); registrar()
-  F.check("failed retries retain both caps", capCount() == 999 and var(PENDING) == 2)
+  F.check("failed retries retain both prizes", prizeCount() == 999 and var(PENDING) == 2)
   bag(998, true)
   registrar()
-  F.check("partial backlog collection debits exactly one", capCount() == 999 and var(PENDING) == 1)
+  F.check("partial backlog collection debits exactly one", prizeCount() == 999 and var(PENDING) == 1)
   save(); reload(999, 1)
   bag(0, false)
   registrar(); registrar()
-  F.check("remaining cap is delivered only once", capCount() == 1 and var(PENDING) == 0)
+  F.check("remaining prize is delivered only once", prizeCount() == 1 and var(PENDING) == 0)
   save(); reload(1, 0)
 
-  local beforeCaps, beforeDebt = capCount(), var(PENDING)
+  local beforeCaps, beforeDebt = prizeCount(), var(PENDING)
   result(0, 3)
-  F.check("ordinary Dome win grants no cap", capCount() == beforeCaps and var(PENDING) == beforeDebt)
+  F.check("ordinary Dome win grants no prize", prizeCount() == beforeCaps and var(PENDING) == beforeDebt)
   result(1, 4)
-  F.check("championship loss grants no cap", capCount() == beforeCaps and var(PENDING) == beforeDebt)
+  F.check("championship loss grants no prize", prizeCount() == beforeCaps and var(PENDING) == beforeDebt)
   F.shot("completed")
   F.finish()
 end)
