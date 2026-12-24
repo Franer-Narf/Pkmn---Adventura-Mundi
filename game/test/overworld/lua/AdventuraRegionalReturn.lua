@@ -126,10 +126,10 @@ local function bankVisit(group, map, x, direction, expectedCash, expectedBank, o
   local sx, sy = F.pos()
   local B = bankPC
   if not B.warp(group, map, x, 2) or not B.openBank(false) then return false end
-  if not (B.await(B.bank) and B.choose(direction) and B.await(B.selecting)) then return false end
+  if not (B.await(B.bank) and B.openUnits(direction)) then return false end
   B.tap(open and "Select" or "Up")
   B.tap("A")
-  return B.await(B.confirming) and B.choose(0) and B.await(B.bank) and B.amounts(expectedCash, expectedBank)
+  return B.await(B.bank) and B.amounts(expectedCash, expectedBank)
     and B.leaveBank(false) and B.warp(sourceGroup, sourceMap, sx, sy)
 end
 

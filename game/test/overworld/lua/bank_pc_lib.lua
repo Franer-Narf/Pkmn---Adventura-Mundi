@@ -19,7 +19,7 @@ return function(F, S)
   local function personal() return live(S.PlayerPCProcessMenuInput) end
   local function bank() return live(S.BankMenu_ProcessInput) end
   local function selecting() return live(S.BankMenu_SelectAmount) end
-  local function confirming() return live(S.BankMenu_ConfirmInput) end
+  local function choosing() return live(S.BankMenu_ChooseAmount) end
   local function choose(row)
     for _ = 1, 10 do
       if F.mcur() == row then tap("A"); return true end
@@ -49,6 +49,17 @@ return function(F, S)
     return openPersonal(bedroom) and choose(F.r8(S.sMenu + S.Menu.maxCursorPos) - 1)
   end
 
+  -- Deposit is row 0 and withdraw is row 1. The amount rows are all (or the maximum), half, other and back.
+  local function openAmounts(row, key, budget)
+    return choose(row) and await(choosing, key, budget)
+  end
+  -- The digit selector opens on the highest digit; this moves it to the units.
+  local function openUnits(row, key, budget)
+    if not (openAmounts(row, key, budget) and choose(2) and await(selecting, nil, budget)) then return false end
+    for _ = 1, 6 do tap("Right") end
+    return true
+  end
+
   local function leaveBank(bedroom)
     if not await(personal, "B") then return false end
     if not bedroom and not await(main, "B") then return false end
@@ -73,7 +84,7 @@ return function(F, S)
 
   return {
     tap=tap, await=await, choose=choose, warp=warp, unlocked=unlocked, main=main, personal=personal,
-    bank=bank, selecting=selecting, confirming=confirming, openBank=openBank,
+    bank=bank, selecting=selecting, choosing=choosing, openAmounts=openAmounts, openUnits=openUnits, openBank=openBank,
     openPersonal=openPersonal, leaveBank=leaveBank, saveContinue=saveContinue, word=word, put=put, amounts=amounts,
   }
 end

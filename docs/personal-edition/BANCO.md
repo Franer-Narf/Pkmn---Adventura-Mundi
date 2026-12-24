@@ -44,6 +44,20 @@ Desde la v1.7 vende también Revivir Máximo, y todo cuesta 1,15 veces su precio
 
 `HoennLeagueShop` comprueba los ocho precios, la compra de un Revivir Máximo y que Ciudad Calagua sigue cobrando el precio normal: 16 de 16 en la ROM española.
 
+## Menú del PC
+
+> «Hay que mejorar el menú de ingreso de dinero (las acciones).»
+
+Pedido por Franer el 24 de diciembre de 2026, después de probar la v1.7. Antes había que escribir la cantidad cifra a cifra, desde las unidades, y confirmarla.
+
+- Después de «Ingresar» o «Retirar» se elige «Todo», «La mitad», «Otra cantidad» o «Volver». Las dos primeras enseñan su importe y se hacen al pulsar A.
+- Si no cabe todo en la cartera o en el banco, la primera opción se llama «Máximo».
+- «Otra cantidad» enseña solo las cifras necesarias y empieza en la más alta. SELECT sigue poniendo el máximo.
+- Al terminar, los saldos cambian a la vez que sale el mensaje con el importe, y el cursor se queda en la última acción.
+- Si el banco paga interés con el menú abierto, los importes se actualizan.
+
+`BankPC` pasa 38 de 38 en las dos ROM. También pasan otros 11 recorridos que usan el banco, tiendas o PC, en las dos. `validate-host.py` pasa 44 de 44, y `check.py` y `widths.py` pasan. `PrivateGarden`, `phase6_residential` y `BankInterest` se han adaptado al menú, pero no se han ejecutado, porque dependen de partidas que no están en el repositorio. No se ha repetido la lista completa.
+
 ## Decisiones de Claude
 
 - Los 3000 ₽ iniciales vuelven a ser efectivo, como los premios.

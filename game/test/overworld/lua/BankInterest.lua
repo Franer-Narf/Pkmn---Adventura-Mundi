@@ -47,11 +47,11 @@ local function open()
   return B.openBank(false) and B.await(B.bank,"A",600)
 end
 local function transfer(action, amount)
-  if not (B.choose(action) and B.await(B.selecting,"A",800)) then return false end
+  if not B.openUnits(action) then return false end
   if amount=="max" then B.tap("Select")
   else for _=1,amount do B.tap("Up",5) end end
   B.tap("A")
-  return B.await(B.confirming,"A",700) and B.choose(0) and B.await(B.bank,"A",700)
+  return B.await(B.bank,nil,700)
 end
 local function cross()
   prepareClock(day(),1799)

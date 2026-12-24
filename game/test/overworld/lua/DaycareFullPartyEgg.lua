@@ -704,9 +704,8 @@ F.run(function()
         oldBank~=nil) then F.finish(); return end
     end
     if not F.check("a real PC withdrawal after collection sets a distinct money generation",
-      B.choose(1)
-        and B.await(B.selecting, "A") and (function() B.tap("Up", 5); B.tap("A"); return true end)()
-        and B.await(B.confirming, "A") and B.choose(0) and B.await(B.bank, "A")
+      B.openUnits(1) and (function() B.tap("Up", 5); B.tap("A"); return true end)()
+        and B.await(B.bank)
         and F.money() == oldCash + 1 and B.word() == oldBank - 1 and B.leaveBank(false)) then F.finish(); return end
     F.check("the collected ordinary Pidgey egg remains in the same slot after Save/Continue",
       B.saveContinue() and offspringPid() == 0 and isEgg(slot(5))
