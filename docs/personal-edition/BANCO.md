@@ -68,6 +68,8 @@ La lista la dibuja `CreatePCMultichoice()`, en `src/script_menu.c`, y el guion `
 
 Con el acceso nuevo, `BankPC` pasa 38 de 38 en las dos ROM, y su modo `services`, 18 de 18: orden de la lista antes y después de la Liga, almacenamiento, objetos, correo, banco, Hall de la Fama y apagado. Pasan otros 22 recorridos de PC, cajas, banco y textos en la inglesa y 23 en la española. `validate-host.py` pasa 44 de 44, y `check.py` y `widths.py` pasan. `PrivateGarden`, `phase6_residential` y `BankInterest` se han adaptado al menú, pero no se han ejecutado, porque dependen de partidas que no están en el repositorio. No se ha repetido la lista completa.
 
+Con la v1.8 completa pasan en la ROM española los 423 recorridos obligatorios, la compra de la isla y los cinco campeonatos. [Resultados](REVISION_ESPANOL.md#resultado-de-los-recorridos)
+
 ## Decisiones de Claude
 
 - Los 3000 ₽ iniciales vuelven a ser efectivo, como los premios.
