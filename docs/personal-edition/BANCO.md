@@ -23,6 +23,27 @@ El recuadro de dinero de las tiendas y de los demás pagos tiene una segunda lí
 
 Si la cartera llega a su tope de 999.999 ₽, lo que se gana de más va al banco y el mensaje lo dice.
 
+## La tienda de la Liga de Hoenn
+
+> «Ahh, perdona, si puedes, añade ambos, que el precio del revivir máximo sea más caro, por estar en la liga propiamente, de hecho, que los objetos de la liga sean más caros.»
+>
+> «Que los precios suban un 115% en total, decir, 1.15 del precio original.»
+
+Desde la v1.7 vende también Revivir Máximo, y todo cuesta 1,15 veces su precio normal. Las demás tiendas no cambian. El precio lo calcula `GetMartItemPrice()`, en `src/shop.c`.
+
+| Objeto | Normal | En la Liga |
+|---|---|---|
+| Ultra Ball | 800 ₽ | 920 ₽ |
+| Hiperpoción | 1500 ₽ | 1725 ₽ |
+| Poción Máxima | 2500 ₽ | 2875 ₽ |
+| Restaurar Todo | 3000 ₽ | 3450 ₽ |
+| Cura Total | 400 ₽ | 460 ₽ |
+| Revivir | 2000 ₽ | 2300 ₽ |
+| Revivir Máximo | 4000 ₽ | 4600 ₽ |
+| Repelente Máximo | 900 ₽ | 1035 ₽ |
+
+`HoennLeagueShop` comprueba los ocho precios, la compra de un Revivir Máximo y que Ciudad Calagua sigue cobrando el precio normal: 16 de 16 en la ROM española.
+
 ## Decisiones de Claude
 
 - Los 3000 ₽ iniciales vuelven a ser efectivo, como los premios.

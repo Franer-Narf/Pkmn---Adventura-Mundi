@@ -233,6 +233,12 @@ LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanEast:
 	walk_in_place_faster_left
 	step_end
 
+LittlerootTown_BrendansHouse_2F_EventScript_Wardrobe::
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, PlayersHouse_2F_EventScript_Wardrobe
+	msgbox RivalsHouse_2F_Text_Wardrobe, MSGBOX_SIGN
+	end
+
 LittlerootTown_BrendansHouse_2F_EventScript_PC::
 	lockall
 	checkplayergender
@@ -261,6 +267,15 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC::
 	releaseall
 	end
 
+PlayersHouse_2F_EventScript_Wardrobe::
+	lockall
+	msgbox PlayersHouse_2F_Text_Wardrobe, MSGBOX_DEFAULT
+	closemessage
+	special ShowPlayerWardrobe
+	waitstate
+	releaseall
+	end
+
 PlayersHouse_2F_EventScript_Notebook::
 	msgbox PlayersHouse_2F_Text_Notebook, MSGBOX_SIGN
 	end
@@ -282,6 +297,14 @@ PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
 	.string "POKéMON movers are so convenient!\p"
 	.string "Oh, you should make sure that\n"
 	.string "everything's all there on your desk.$"
+
+PlayersHouse_2F_Text_Wardrobe:
+	.string "It's your wardrobe.\n"
+	.string "Change your look for free?$"
+
+RivalsHouse_2F_Text_Wardrobe:
+	.string "It's {RIVAL}'s wardrobe.\n"
+	.string "Better not to touch it.$"
 
 PlayersHouse_2F_Text_Notebook:
 	.string "{PLAYER} flipped open the notebook.\p"

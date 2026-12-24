@@ -279,6 +279,12 @@ RivalsHouse_2F_EventScript_BrendanWhereShouldIGoNext::
 	msgbox RivalsHouse_2F_Text_BrendanWhereShouldIGoNext, MSGBOX_DEFAULT
 	return
 
+LittlerootTown_MaysHouse_2F_EventScript_Wardrobe::
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, PlayersHouse_2F_EventScript_Wardrobe
+	msgbox RivalsHouse_2F_Text_Wardrobe, MSGBOX_SIGN
+	end
+
 LittlerootTown_MaysHouse_2F_EventScript_PC::
 	lockall
 	checkplayergender
