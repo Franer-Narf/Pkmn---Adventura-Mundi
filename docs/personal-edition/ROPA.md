@@ -50,7 +50,7 @@ La elige quien juega, al empezar o en un armario. El nombre solo decide el aspec
 
 Eco conserva su ropa original y ya no se cambia el aspecto con Franer.
 
-Las partidas no cambian de formato. `VAR_PLAYER_PALETTE` guarda 24 para la cuarta opción y 30 para la quinta. Una partida que ya usaba a la chica de Hoenn o al chico de Johto vuelve a mostrar a Aura o a Eco, y Ari de blanco y Franer se eligen en el armario.
+Las partidas no cambian de formato. `VAR_PLAYER_PALETTE` guarda 24 para la cuarta opción y 30 para la quinta. Una partida que ya usaba a la chica de Hoenn o al chico de Johto vuelve a mostrar a Aura o a Eco, y Ari de blanco y Franer se eligen en el armario. Los armarios están en el Hub, al que se llega tras ganar la Liga de Hoenn, y en el chalé.
 
 ## Dónde está
 
@@ -80,6 +80,6 @@ Con las nueve apariencias, en la ROM española y con el emulador:
 | `test/validate-host.py` | 44 de 44 |
 | `tools/localization/check.py` | Sin errores |
 
-El icono del mapa, el mapa del Frente Batalla y los créditos se han visto en el emulador con Ari de negro, Ari de blanco y Franer. La bici del rival en los créditos no se ha visto, ni la barba de Franer en el mapa del Frente Batalla. `Phase9Appearance` buscaba el armario y la puerta del chalé donde estaban antes de la reforma, y se han corregido sus coordenadas.
+El riego, la decoración, el icono del mapa, el mapa del Frente Batalla y los créditos se han visto en el emulador con Ari de negro, Ari de blanco y Franer. En los créditos también se han visto Franer y Ari de negro como rivales. `Phase9Appearance` buscaba el armario y la puerta del chalé donde estaban antes de la reforma, y se han corregido sus coordenadas.
 
-La ROM inglesa compila, pero no se ha probado en el emulador con este cambio. `FishingAcrossRegions` da 161 de 163 con Franer: fallan dos textos del consejero, que la prueba espera en inglés, y los mismos dos fallan con el aspecto de Hoenn. Falta la prueba de Franer en partida.
+La ROM inglesa compila, pero no se ha probado en el emulador con este cambio. `FishingAcrossRegions` pasa entero con `PW_TEXT_MAP`. Sin esa tabla compara los textos del consejero con el inglés y da dos fallos. Falta la prueba de Franer en partida.
