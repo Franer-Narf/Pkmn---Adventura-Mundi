@@ -32,6 +32,19 @@ RIDER_LAST_ROW = 29
 SOUTH_MAX_DROP = 10     # how much lower than in profile the mount may be, facing south
 NORTH_DROP = 2
 
+# The part of the rider that has to touch the mount: columns and rows of the frame, and pixels.
+TOUCH_COLUMNS = slice(10, 22)
+TOUCH_ROWS = slice(25, 30)
+TOUCH_MAX_LIFT = 6
+SIDE_TOUCH = 24
+SOUTH_TOUCH = 20
+
+# Raised wings hide the back in profile: how many rows below the wing tip it is.
+BACK_BELOW_WINGS = {
+    "graphics/pokemon/lugia/overworld.png": 16,
+    "graphics/pokemon/swanna/overworld.png": 7,
+}
+
 
 def follower_sheets():
     """species constant -> overworld.png, for every species that names its own sheet"""
@@ -79,15 +92,31 @@ def find_saddle(opaque):
     return best[1], max(best[2], solid_top(opaque, best[1]))
 
 
+def settle(opaque, x, y, enough):
+    """Lifts the mount until the rider does not float over a thin crest or a hollow back.
+
+    x, y: column and row of the rider's frame where the sheet starts."""
+    canvas = np.zeros((224, 224), bool)
+    for lift in range(TOUCH_MAX_LIFT + 1):
+        canvas[:] = False
+        canvas[96 + y - lift:96 + y - lift + opaque.shape[0], 96 + x:96 + x + opaque.shape[1]] = opaque
+        if canvas[96:, 96:][TOUCH_ROWS, TOUCH_COLUMNS].sum() >= enough:
+            return y - lift
+    return y - TOUCH_MAX_LIFT
+
+
 def seat(path):
     sheet = np.array(Image.open(path))
     size = sheet.shape[0]
     south, north, west = (sheet[:, i * size:(i + 1) * size] > 0 for i in (0, 2, 4))
     centre = size // 2
     column, row = find_saddle(west)
+    row += BACK_BELOW_WINGS.get(path, 0)
     side = RIDER_SEAT_ROW - row
     front = max(side, min(side + SOUTH_MAX_DROP, RIDER_CHIN_ROW - solid_top(south, centre, enough=4)))
     back = min(side + NORTH_DROP, RIDER_LAST_ROW - 3 - solid_top(north, centre))
+    side = settle(west, RIDER_SEAT_COLUMN - column, side, SIDE_TOUCH)
+    front = settle(south, RIDER_CENTRE - centre, front, SOUTH_TOUCH)
     to_centre = centre - RIDER_CENTRE
     return (RIDER_SEAT_COLUMN - column + to_centre, side + to_centre, front + to_centre, back + to_centre)
 

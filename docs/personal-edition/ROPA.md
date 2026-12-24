@@ -53,7 +53,7 @@ Pedido por Franer el 24 de diciembre, tras probar la ROM.
 
 `tools/surf_mounts/generate_seats.py` mide las 1216 especies con dibujo propio y escribe `src/data/object_events/surf_mount_seats.h`. Las formas sin dibujo propio usan una posición común. Hay que ejecutarlo si cambia el dibujo de un Pokémon en el mapa. El código está en `src/field_effect_helpers.c`.
 
-**Buceo.** Night, Eco, Bruno, Summer, Lira y Aura buceaban con la silueta azul de Bruno o de Aura, y Rojo, Hoja y Winter con una silueta azul propia. Ahora las nueve apariencias tienen su dibujo (`underwater.png`) y su paleta (`underwater.pal`), con la ropa de cada una algo apagada por el agua. Salen de los dibujos de surf con `tools/player_outfits/build_dive.py`.
+**Buceo.** Night, Eco, Bruno, Summer, Lira y Aura buceaban con la silueta azul de Bruno o de Aura, y Rojo, Hoja y Winter con una silueta azul propia. Ahora las nueve apariencias tienen su dibujo (`underwater.png`) y su paleta (`underwater.pal`), con la ropa de cada una oscurecida por el agua. Salen de los dibujos de surf con `tools/player_outfits/build_dive.py`.
 
 **Armario.** Los de Villa Raíz, el chalé y el Hub ya no mencionan que sea gratis.
 
@@ -97,7 +97,7 @@ Del surf, el buceo y el armario, en la ROM española y con el emulador:
 | `WaterFieldMoves` en la ROM inglesa, con Night | 74 de 74 |
 | `test/sprite_exhaustion_field_effects.c` | 70 de 70 |
 
-Las nueve apariencias se han visto bucear en el emulador. En surf se han visto once Pokémon en las cuatro direcciones; los demás que aprenden Surf se han revisado en láminas hechas con los mismos dibujos y posiciones.
+Las nueve apariencias se han visto bucear en el emulador. En surf se han visto diecisiete Pokémon en las cuatro direcciones, de Poliwag a Wailord. Los 143 dibujos de Pokémon activos en el juego que pueden usar Surf se han revisado uno a uno en láminas hechas con los mismos dibujos y posiciones, y se subió la montura de los que dejaban al personaje en el aire.
 
 ### Las nueve apariencias
 
