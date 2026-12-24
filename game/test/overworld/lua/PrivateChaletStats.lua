@@ -222,6 +222,23 @@ local function runConsole()
   duplicate=bytes(mon(1),S.Pokemon.size)
   egg=bytes(mon(2),S.Pokemon.size)
   intact=protected(mon(0))
+  -- The explanations return to the menu, which B closes.
+  F.face("Up")
+  local menu = B.await(B.main,"A",600)
+  F.idle(30); F.shot("console-menu")
+  for row,name in ipairs({"what are IVs","what are EVs","how it works"}) do
+    local pages = 0
+    menu = menu and B.choose(row) and B.await(function() return not B.main() end)
+    while menu and pages < 20 do
+      F.idle(200)
+      if B.main() then break end
+      pages = pages + 1
+      F.shot("console-" .. row .. "-" .. pages)
+      B.tap("A", 4)
+    end
+    menu = F.check("the console explains " .. name, menu and B.main() and pages > 0, "pages=" .. pages)
+  end
+  if not F.check("B leaves the console menu",menu and B.await(B.unlocked,"B",600) and at(2,X,Y)) then return end
   if not F.check("A opens the ordinary selector at the chalet without the portable item",
     openConsole() and slot()==0 and F.itemCount(changer)==0) then F.shot("open-failed"); return end
   F.check("egg cannot enter the editor and is byte-identical",selectSlot(2) and picker() and not editor()

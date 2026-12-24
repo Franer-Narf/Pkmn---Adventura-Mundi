@@ -104,14 +104,6 @@
     },
     {
       "type": "sign",
-      "x": 9,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "EventScript_BookShelf"
-    },
-    {
-      "type": "sign",
       "x": 11,
       "y": 2,
       "elevation": 0,
@@ -200,8 +192,24 @@
     },
     {
       "type": "sign",
-      "x": 15,
-      "y": 9,
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "EventScript_BookShelf"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "EventScript_BookShelf"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "EventScript_BookShelf"

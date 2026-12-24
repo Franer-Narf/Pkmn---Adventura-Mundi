@@ -1,3 +1,7 @@
+## Isla y casa mejoradas tras la prueba
+
+Pedido por Franer el 24 de diciembre de 2026 y presente en las dos ROM. Falta que Franer lo pruebe. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)
+
 ## Boda de Franer y Ari
 
 Hecha en las dos ROM, y aprobada por Franer el 24 de diciembre de 2026 después de jugar la ROM de prueba. [Informe](AYUDANTES.md#boda-de-franer-y-ari)

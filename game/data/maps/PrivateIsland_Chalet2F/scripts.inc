@@ -5,9 +5,38 @@ PrivateIsland_Chalet2F_EventScript_StatConsole::
 	lockall
 	callnative PrivateIsland_ScrHasChalet
 	goto_if_eq VAR_RESULT, FALSE, PrivateIsland_Chalet2F_EventScript_EndConsole
+	message PrivateIsland_Chalet2F_Text_Console
+	waitmessage
+PrivateIsland_Chalet2F_EventScript_ConsoleMenu:
+	multichoice 0, 0, MULTI_CHALET_STAT_CONSOLE, FALSE
+	switch VAR_RESULT
+	case 0, PrivateIsland_Chalet2F_EventScript_ConsoleAdjust
+	case 1, PrivateIsland_Chalet2F_EventScript_ConsoleIvs
+	case 2, PrivateIsland_Chalet2F_EventScript_ConsoleEvs
+	case 3, PrivateIsland_Chalet2F_EventScript_ConsoleHelp
+	goto PrivateIsland_Chalet2F_EventScript_EndConsole
+
+PrivateIsland_Chalet2F_EventScript_ConsoleIvs:
+	message PrivateIsland_Chalet2F_Text_ConsoleIvs
+	waitmessage
+	goto PrivateIsland_Chalet2F_EventScript_ConsoleMenu
+
+PrivateIsland_Chalet2F_EventScript_ConsoleEvs:
+	message PrivateIsland_Chalet2F_Text_ConsoleEvs
+	waitmessage
+	goto PrivateIsland_Chalet2F_EventScript_ConsoleMenu
+
+PrivateIsland_Chalet2F_EventScript_ConsoleHelp:
+	message PrivateIsland_Chalet2F_Text_ConsoleHelp
+	waitmessage
+	goto PrivateIsland_Chalet2F_EventScript_ConsoleMenu
+
+PrivateIsland_Chalet2F_EventScript_ConsoleAdjust:
+	closemessage
 	callnative OpenChaletEvIvChanger
 	waitstate
 PrivateIsland_Chalet2F_EventScript_EndConsole:
+	closemessage
 	releaseall
 	end
 
@@ -39,6 +68,44 @@ PrivateIsland_Chalet2F_EventScript_EndRest:
 	closemessage
 	releaseall
 	end
+
+PrivateIsland_Chalet2F_Text_Console:
+	.string "This computer adjusts the IVs and EVs\n"
+	.string "of your POKéMON. What will you do?$"
+
+PrivateIsland_Chalet2F_Text_ConsoleIvs:
+	.string "IVs are the talent a POKéMON is born\n"
+	.string "with. Each stat has its own.\p"
+	.string "They go from 0 to 31. At Lv. 100,\n"
+	.string "each IV is one more point in its stat.\p"
+	.string "Battles never change them, but this\n"
+	.string "computer does. 31 is the best!$"
+
+PrivateIsland_Chalet2F_Text_ConsoleEvs:
+	.string "EVs are training. A POKéMON earns\n"
+	.string "them by battling.\p"
+	.string "At Lv. 100, every 4 EVs are one more\n"
+	.string "point in their stat.\p"
+	.string "A stat holds up to 252, and all six\n"
+	.string "share 510. You have to choose!\p"
+	.string "For a fast attacker, put 252 in SPEED\n"
+	.string "and 252 in the attack it uses.\p"
+	.string "ATTACK is for physical moves and\n"
+	.string "SP. ATK for special moves.\p"
+	.string "For a tough POKéMON, put 252 in HP and\n"
+	.string "252 in DEFENSE or SP. DEF.$"
+
+PrivateIsland_Chalet2F_Text_ConsoleHelp:
+	.string "Choose a POKéMON. NOW is what it has\n"
+	.string "and SET is what it will have.\p"
+	.string "Up and down pick a stat. Left and right\n"
+	.string "change it. Hold them to go faster.\p"
+	.string "The R Button switches between EVs and\n"
+	.string "IVs. SELECT shares the EVs evenly.\p"
+	.string "The A Button saves the changes. The\n"
+	.string "B Button leaves everything as it was.\p"
+	.string "It's free, and you can come back as\n"
+	.string "often as you like. EGGS can't use it.$"
 
 PrivateIsland_Chalet2F_Text_Rest:
 	.string "Would you like to rest and heal\n"

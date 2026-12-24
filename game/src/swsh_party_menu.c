@@ -7479,12 +7479,14 @@ static const u8 sText_EvIvChangerTotal[] = _("TOTAL");
 static const u8 sText_EvIvChangerSlash510[] = _("/510");
 static const u8 sText_EvIvChangerPageEvs[] = _("EVs {R_BUTTON}/{START_BUTTON}IVs");
 static const u8 sText_EvIvChangerPageIvs[] = _("IVs {R_BUTTON}/{START_BUTTON}EVs");
-static const u8 sText_ChaletEvLimit[] = _("EV 0-252 {R_BUTTON}");
-static const u8 sText_ChaletIvLimit[] = _("IV 0-31 {R_BUTTON}");
+static const u8 sText_ChaletEvLimit[] = _("EVs: 0 to 252");
+static const u8 sText_ChaletIvLimit[] = _("IVs: 0 to 31");
 static const u8 sText_ChaletCurrent[] = _("NOW");
 static const u8 sText_ChaletTarget[] = _("SET");
-static const u8 sText_ChaletEvControls[] = _("{A_BUTTON}OK {B_BUTTON}X SEL:85");
-static const u8 sText_ChaletIvControls[] = _("{A_BUTTON}OK {B_BUTTON}CANCEL");
+static const u8 sText_ChaletToIvs[] = _("{LEFT_ARROW}{RIGHT_ARROW} SET  R: IVs");
+static const u8 sText_ChaletToEvs[] = _("{LEFT_ARROW}{RIGHT_ARROW} SET  R: EVs");
+static const u8 sText_ChaletShareEvs[] = _("SELECT: 85 EACH");
+static const u8 sText_ChaletConfirm[] = _("A: SAVE  B: EXIT");
 
 #define tEvCursor  data[0]
 #define tEvPage    data[1] // 0 = EVs, 1 = IVs
@@ -7549,7 +7551,10 @@ static void PrintChaletEvIvStats(u8 taskId, u8 windowId, struct Pokemon *mon)
         PrintEvIvChangerText(windowId, FONT_SMALL, sText_EvIvChangerTotal, 8, 82);
         PrintEvIvChangerText(windowId, FONT_SMALL, text, 42, 82);
     }
-    PrintEvIvChangerText(windowId, FONT_SMALL, ivPage ? sText_ChaletIvControls : sText_ChaletEvControls, 3, 93);
+    PrintEvIvChangerText(windowId, FONT_SMALL, ivPage ? sText_ChaletToEvs : sText_ChaletToIvs, 3, ivPage ? 105 : 95);
+    if (!ivPage)
+        PrintEvIvChangerText(windowId, FONT_SMALL, sText_ChaletShareEvs, 3, 105);
+    PrintEvIvChangerText(windowId, FONT_SMALL, sText_ChaletConfirm, 3, 115);
 }
 
 static u16 EvIvChangerTotalEvs(struct Pokemon *mon)
@@ -7810,7 +7815,7 @@ static void StartEvIvChanger(u8 taskId, TaskFunc task, bool32 chalet)
         return;
     }
     PlaySE(SE_SELECT);
-    sPartyMenuInternal->windowId[0] = AddWindow(&sEvIvChangerWindowTemplate);
+    sPartyMenuInternal->windowId[0] = AddWindow(chalet ? &sChaletEvIvWindowTemplate : &sEvIvChangerWindowTemplate);
     DrawStdFrameWithCustomTileAndPalette(sPartyMenuInternal->windowId[0], FALSE, 0x63, 13);
     gTasks[taskId].tEvCursor = 0;
     gTasks[taskId].tEvPage = 0;

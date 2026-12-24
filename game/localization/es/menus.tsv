@@ -1185,6 +1185,11 @@ src/data/script_menu.h::sMultichoiceList_WorldTournamentRounds#6	Back	Volver
 src/data/script_menu.h::sMultichoiceList_WorldTournamentPrizes	Bank prize	Premio en banco
 src/data/script_menu.h::sMultichoiceList_WorldTournamentPrizes#2	Gold Bottle Cap	Chapa Dorada
 src/data/script_menu.h::sMultichoiceList_WorldTournamentPrizes#3	Back	Volver
+src/data/script_menu.h::sMultichoiceList_ChaletStatConsole	Adjust a POKéMON	Ajustar un Pokémon
+src/data/script_menu.h::sMultichoiceList_ChaletStatConsole#2	What are IVs?	¿Qué son los IV?
+src/data/script_menu.h::sMultichoiceList_ChaletStatConsole#3	What are EVs?	¿Qué son los EV?
+src/data/script_menu.h::sMultichoiceList_ChaletStatConsole#4	How does it work?	¿Cómo funciona?
+src/data/script_menu.h::sMultichoiceList_ChaletStatConsole#5	Exit	Salir
 src/data/script_menu.h::gStdStrings[STDSTRING_SUPER]	SUPER	SÚPER
 src/data/script_menu.h::gStdStrings[STDSTRING_HYPER]	HYPER	HÍPER
 src/data/script_menu.h::gStdStrings[STDSTRING_MASTER]	MASTER	MASTER
@@ -4214,12 +4219,14 @@ src/swsh_party_menu.c::sText_EvIvChangerSpeed	SPEED	Veloc.
 src/swsh_party_menu.c::sText_EvIvChangerTotal	TOTAL	TOTAL
 src/swsh_party_menu.c::sText_EvIvChangerPageEvs	EVs {R_BUTTON}/{START_BUTTON}IVs	EV {R_BUTTON}/{START_BUTTON}IV
 src/swsh_party_menu.c::sText_EvIvChangerPageIvs	IVs {R_BUTTON}/{START_BUTTON}EVs	IV {R_BUTTON}/{START_BUTTON}EV
-src/swsh_party_menu.c::sText_ChaletEvLimit	EV 0-252 {R_BUTTON}	EV 0-252 {R_BUTTON}
-src/swsh_party_menu.c::sText_ChaletIvLimit	IV 0-31 {R_BUTTON}	IV 0-31 {R_BUTTON}
+src/swsh_party_menu.c::sText_ChaletEvLimit	EVs: 0 to 252	EV: de 0 a 252
+src/swsh_party_menu.c::sText_ChaletIvLimit	IVs: 0 to 31	IV: de 0 a 31
 src/swsh_party_menu.c::sText_ChaletCurrent	NOW	ANT.
 src/swsh_party_menu.c::sText_ChaletTarget	SET	NUE.
-src/swsh_party_menu.c::sText_ChaletEvControls	{A_BUTTON}OK {B_BUTTON}X SEL:85	{A_BUTTON}OK {B_BUTTON}X SEL:85
-src/swsh_party_menu.c::sText_ChaletIvControls	{A_BUTTON}OK {B_BUTTON}CANCEL	{A_BUTTON}OK {B_BUTTON}SALIR
+src/swsh_party_menu.c::sText_ChaletToIvs	{LEFT_ARROW}{RIGHT_ARROW} SET  R: IVs	{LEFT_ARROW}{RIGHT_ARROW} Valor  R: IV
+src/swsh_party_menu.c::sText_ChaletToEvs	{LEFT_ARROW}{RIGHT_ARROW} SET  R: EVs	{LEFT_ARROW}{RIGHT_ARROW} Valor  R: EV
+src/swsh_party_menu.c::sText_ChaletShareEvs	SELECT: 85 EACH	SELECT: repartir
+src/swsh_party_menu.c::sText_ChaletConfirm	A: SAVE  B: EXIT	A: guardar B: no
 src/swsh_party_menu.c::sText_doneText#3	{STR_VAR_1}'s Dynamax Level\nincreased by 1!{PAUSE_UNTIL_PRESS}	¡El nivel Dinamax de {STR_VAR_1}\nha subido 1 punto!{PAUSE_UNTIL_PRESS}
 src/swsh_party_menu.c::DisplayGiveHowManyMessage	Give how many {STR_VAR_1}\nto {STR_VAR_2}?	¿Cuántas unidades de {STR_VAR_1}\ndar a {STR_VAR_2}?
 src/swsh_summary_screen.c::sEggStepsLayout	{DYNAMIC 0} steps	{DYNAMIC 0} pasos

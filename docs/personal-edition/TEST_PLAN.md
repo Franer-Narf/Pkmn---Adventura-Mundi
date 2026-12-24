@@ -1,3 +1,7 @@
+## Isla y casa mejoradas tras la prueba
+
+La lista de recorridos no cambia. `PrivateChaletStats.lua` recorre las explicaciones del ordenador, y `PrivateIslandHome.lua`, los muebles nuevos y el terreno abierto. `VerifyPrivateIsland.py` comprueba que cada roca va con su suelo, que ninguna pared queda suelta, que no hay arena bajo la cascada, que las macetas están en el suelo y que las estanterías tienen sus dos mitades. [Informe](ISLA_PRIVADA.md#mejoras-tras-la-rom-de-prueba)
+
 ## Boda de Franer y Ari
 
 `Companions.lua` tiene un escenario nuevo, `wedding`. No hay recorridos nuevos en la lista. `VerifyPrivateIsland.py` conoce el mapa de la iglesia, y junto con `VerifyPrivateGarden.py` acepta ya los árboles marcados para Golpe Cabeza, que los hacían fallar. [Informe](AYUDANTES.md#boda-de-franer-y-ari)

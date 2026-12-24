@@ -1426,6 +1426,15 @@ static const struct MenuAction sMultichoiceList_WorldTournamentPrizes[] =
     {COMPOUND_STRING("Back")},
 };
 
+static const struct MenuAction sMultichoiceList_ChaletStatConsole[] =
+{
+    {COMPOUND_STRING("Adjust a POKéMON")},
+    {COMPOUND_STRING("What are IVs?")},
+    {COMPOUND_STRING("What are EVs?")},
+    {COMPOUND_STRING("How does it work?")},
+    {COMPOUND_STRING("Exit")},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1626,6 +1635,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_REGIONAL_TOURNAMENT_ROUNDS] = MULTICHOICE(sMultichoiceList_RegionalTournamentRounds),
     [MULTI_WORLD_TOURNAMENT_ROUNDS] = MULTICHOICE(sMultichoiceList_WorldTournamentRounds),
     [MULTI_WORLD_TOURNAMENT_PRIZES] = MULTICHOICE(sMultichoiceList_WorldTournamentPrizes),
+    [MULTI_CHALET_STAT_CONSOLE] = MULTICHOICE(sMultichoiceList_ChaletStatConsole),
 };
 
 const u8 *const gStdStrings[] =
