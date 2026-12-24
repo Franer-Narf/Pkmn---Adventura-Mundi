@@ -1,3 +1,7 @@
+## Menú del banco más cómodo
+
+Pedido por Franer el 24 de diciembre de 2026 y presente en las dos ROM. Falta que Franer lo pruebe. [Informe](BANCO.md#menú-del-pc)
+
 ## Pagar con efectivo y banco
 
 Pedido por Franer el 24 de diciembre de 2026 para la v1.7 y presente en las dos ROM. Falta su prueba en partida. [Informe](BANCO.md)

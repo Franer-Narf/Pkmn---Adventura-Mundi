@@ -69,10 +69,10 @@ return function(F, S, B, map, restore)
   local record, selected = fixtureRecords(), companion()
   local function intact() return fixtureRecords()==record and companion()==selected end
   local function transfer(row)
-    if not B.choose(row) or not B.await(B.selecting) then return false end
+    if not B.openUnits(row) then return false end
     B.tap("Up")
     B.tap("A")
-    return B.await(B.confirming) and B.choose(0) and B.await(B.bank)
+    return B.await(B.bank)
   end
 
   if not F.check("the conventional PC opens the same account",B.warp(2,2,10,2)

@@ -1,3 +1,7 @@
+## Menú del banco más cómodo
+
+Al ingresar o retirar se elige «Todo», «La mitad» u «Otra cantidad», y cada opción enseña su importe. Ya no hay que confirmar. En «Otra cantidad» el cursor empieza en la cifra más alta. [Informe](BANCO.md#menú-del-pc)
+
 ## Armario en Villa Raíz y tienda de la Liga de Hoenn
 
 La habitación del protagonista en Villa Raíz tiene un armario para cambiar de apariencia gratis desde el principio. La tienda de la Liga de Hoenn vende Revivir Máximo y cobra 1,15 veces el precio normal. [Armario](ROPA.md#quién-la-lleva) · [Tienda](BANCO.md#la-tienda-de-la-liga-de-hoenn)

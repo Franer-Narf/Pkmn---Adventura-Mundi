@@ -10,11 +10,15 @@ src/bank_menu.c::sText_NoFunds	Your bank balance is zero.	El saldo de tu cuenta 
 src/bank_menu.c::sText_BankFull	Your bank account is full.	Tu cuenta está llena.
 src/bank_menu.c::sText_WalletFull	Your wallet is full.	Tu cartera está llena.
 src/bank_menu.c::sText_BadAmount	That amount is unavailable.	Esa cantidad no está disponible.
-src/bank_menu.c::sText_Deposited	Deposit completed.	Ingreso realizado.
-src/bank_menu.c::sText_Withdrawn	Withdrawal completed.	Retirada realizada.
-src/bank_menu.c::sText_Limit	Limit	Límite
-src/bank_menu.c::sText_ChooseAmount	Choose digits with {LEFT_ARROW}{RIGHT_ARROW}.\nChange with {UP_ARROW}{DOWN_ARROW}. SELECT: max.	Elige la cifra con {LEFT_ARROW}{RIGHT_ARROW}.\nCámbiala con {UP_ARROW}{DOWN_ARROW}. SELECT: máx.
-src/bank_menu.c::sText_Confirm	Confirm this transfer?	¿Confirmas la operación?
+src/bank_menu.c::sText_Deposited	You deposited ¥{STR_VAR_1}.	Has ingresado {STR_VAR_1}¥.
+src/bank_menu.c::sText_Withdrawn	You withdrew ¥{STR_VAR_1}.	Has retirado {STR_VAR_1}¥.
+src/bank_menu.c::sText_HowMuchDeposit	How much do you want to deposit?	¿Cuánto quieres ingresar?
+src/bank_menu.c::sText_HowMuchWithdraw	How much do you want to withdraw?	¿Cuánto quieres retirar?
+src/bank_menu.c::sText_All	All	Todo
+src/bank_menu.c::sText_Most	Maximum	Máximo
+src/bank_menu.c::sText_Half	Half	La mitad
+src/bank_menu.c::sText_Custom	Other amount	Otra cantidad
+src/bank_menu.c::sText_AmountHelp	{UP_ARROW}{DOWN_ARROW} change the digit. {LEFT_ARROW}{RIGHT_ARROW} move.\n{A_BUTTON} accept. {B_BUTTON} go back.	{UP_ARROW}{DOWN_ARROW} cambia la cifra. {LEFT_ARROW}{RIGHT_ARROW} pasa a otra.\n{A_BUTTON} aceptar. {B_BUTTON} volver.
 src/berry.c::gBerries[BERRY_ID_CHERI].name	Cheri	Zreza
 src/berry.c::gBerries[BERRY_ID_CHERI].description1	Blooms with delicate pretty flowers.	Da unas flores bonitas y delicadas.
 src/berry.c::gBerries[BERRY_ID_CHERI].description2	The bright red Berry is very spicy.	Esta baya de color rojo es muy picante.

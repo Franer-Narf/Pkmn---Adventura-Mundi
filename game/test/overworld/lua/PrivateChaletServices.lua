@@ -200,13 +200,13 @@ local function pc()
       B.choose(F.r8(S.sMenu+S.Menu.maxCursorPos)-1) and B.await(B.bank) and B.amounts(5000,899999999)) then return end
   F.shot("bank-balance")
   follower.resources("chalet bank menu")
-  F.check("canceling the amount leaves both balances alone",B.choose(0) and B.await(B.selecting)
+  F.check("canceling the amount leaves both balances alone",B.openUnits(0)
     and B.await(B.bank,"B") and B.amounts(5000,899999999))
   local function transfer(row)
-    if not B.choose(row) or not B.await(B.selecting) then return false end
+    if not B.openUnits(row) then return false end
     B.tap("Up")
     B.tap("A")
-    return B.await(B.confirming) and B.choose(0) and B.await(B.bank)
+    return B.await(B.bank)
   end
   F.check("deposit one unit into the global account",transfer(0) and B.amounts(4999,900000000))
   F.check("withdraw one unit back into the wallet",transfer(1) and B.amounts(5000,899999999))

@@ -1,3 +1,7 @@
+## Menú del banco más cómodo
+
+El 24 de diciembre de 2026 Franer pide «mejorar el menú de ingreso de dinero (las acciones)», sin decir qué falla. Claude interpreta que elegir la cantidad era incómodo. Se quita la confirmación porque ingresar y retirar no cuesta nada y se puede deshacer. [Informe](BANCO.md#menú-del-pc)
+
 ## Pagar con efectivo y banco
 
 El 24 de diciembre de 2026 Franer pide para la v1.7 «simplificar y que también se pueda pagar con el banco», con prioridad para el efectivo, y que «lo que se gana en combate» sea efectivo. Sustituye al ingreso íntegro de la v1.4. Decisiones técnicas: los 3000 ₽ iniciales vuelven a ser efectivo; lo que no cabe en la cartera va al banco; el peaje del Team Rocket sigue la misma regla de pago; al perder un combate solo se pierde efectivo. La cuenta sigue abierta desde el inicio y no vuelve el ahorro automático. [Informe](BANCO.md)

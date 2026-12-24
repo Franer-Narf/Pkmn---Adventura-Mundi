@@ -275,11 +275,11 @@ local function run()
   F.check("the same follower reappears on the first step back indoors", F.leg(6,3) and correctPartyRepresentation())
   if not F.check("the original domestic PC is intact and a real withdrawal changes only the two balances",
     F.route({{6,8},{2,8}}, "domestic-pc") and B.openBank(false) and B.await(B.bank)
-    and B.choose(1) and B.await(B.selecting)) then return end
+    and B.openUnits(1)) then return end
   B.tap("Up")
   B.tap("A")
   if not F.check("the withdrawal confirms and the revised bank generation differs from the earlier save",
-    B.await(B.confirming) and B.choose(0) and B.await(B.bank) and B.leaveBank(false)
+    B.await(B.bank) and B.leaveBank(false)
     and compatible(5002, 799999997, 17) and retained() == state) then return end
   if not F.check("re-enters through the same door and reaches the meadow on foot",
     F.route({{6,8},{6,2}}, "garden-revisit") and door(ground, garden, 10, 4, "revisit")
