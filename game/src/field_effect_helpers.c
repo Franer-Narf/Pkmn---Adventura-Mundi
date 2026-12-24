@@ -1391,94 +1391,74 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #define sPrevX        data[6]
 #define sPrevY        data[7]
 
-// Surf overlay, after the dynamic_surf_ows reference:
-// the mount's base sprite stays BEHIND the rider, and the bottom half of the
-// mount's current frame is drawn a second time just in FRONT of the rider, so
-// the player sits IN the mount instead of perched wholly on top of it. The
-// overlay aliases the mount's live tiles/palette (same trick as reflections),
-// so it needs no extra art and tracks anims, shininess and hFlip for free.
-static const struct Subsprite sMountOverlaySubsprites_32x32[] = {
-    { .x = -16, .y = 0, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tileOffset = 8, .priority = 2 },
-};
-static const struct Subsprite sMountOverlaySubsprites_64x64[] = {
-    { .x = -32, .y = 0, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_3, .tileOffset = 32, .priority = 2 },
-};
-static const struct SubspriteTable sMountOverlayTable_32x32[] = {
-    { ARRAY_COUNT(sMountOverlaySubsprites_32x32), sMountOverlaySubsprites_32x32 },
-};
-static const struct SubspriteTable sMountOverlayTable_64x64[] = {
-    { ARRAY_COUNT(sMountOverlaySubsprites_64x64), sMountOverlaySubsprites_64x64 },
+#define SURF_MOUNT_HAS_SEAT (1 << 12) // in sBitfield
+
+// The mount is the Pokémon's own follower sprite, so each species has its back somewhere else.
+// The table places the mount around the rider for every facing, and the drawing order does the
+// rest: facing south the mount's head comes first and the rider looks over it; on every other
+// facing the rider is nearer and sits in full view on its back.
+struct SurfMountSeat
+{
+    s8 westX; // mirrored for east
+    s8 sideY;
+    s8 southY;
+    s8 northY;
 };
 
-void SyncMountOverlaySprite(struct Sprite *overlay, struct Sprite *mount, struct Sprite *rider)
+#include "data/object_events/surf_mount_seats.h"
+
+#define SURF_MOUNT_WATERLINE    8 // the mount's centre below the player's tile position
+#define SURF_RIDER_MAX_RAISE    12
+
+// For species that name no follower sheet of their own.
+static const struct SurfMountSeat sDefaultSurfMountSeat = {-3, 14, 15, 14};
+
+// Only the player rides a species mount, so there is one at most.
+static EWRAM_DATA const struct SurfMountSeat *sSurfMountSeat = NULL;
+static EWRAM_DATA u8 sSurfRiderRaise = 0;
+
+static const struct SurfMountSeat *GetSurfMountSeat(u16 graphicsId)
 {
-    overlay->x = mount->x;
-    overlay->y = mount->y;
-    overlay->x2 = mount->x2;
-    overlay->y2 = mount->y2;
-    overlay->oam.tileNum = mount->oam.tileNum;
-    overlay->oam.paletteNum = mount->oam.paletteNum;
-    overlay->oam.matrixNum = mount->oam.matrixNum; // carries the hFlip bit
-    overlay->oam.priority = mount->oam.priority;
-    overlay->subpriority = rider->subpriority - 1;
-    overlay->invisible = mount->invisible;
+    u32 species = graphicsId & OBJ_EVENT_MON_SPECIES_MASK;
+
+    if (species >= NUM_SPECIES || sSurfMountSeats[species].southY == 0)
+        return &sDefaultSurfMountSeat;
+    return &sSurfMountSeats[species];
 }
 
-u8 CreateMountOverlaySprite(u8 mountSpriteId)
+static void GetSurfMountOffset(enum Direction direction, s32 *x, s32 *y)
 {
-    struct Sprite *mount = &gSprites[mountSpriteId];
-    struct Sprite *overlay;
-    const struct SubspriteTable *table;
-    u8 overlayId;
-
-    if (mount->oam.shape == ST_OAM_SQUARE && mount->oam.size == ST_OAM_SIZE_2)
-        table = sMountOverlayTable_32x32;
-    else if (mount->oam.shape == ST_OAM_SQUARE && mount->oam.size == ST_OAM_SIZE_3)
-        table = sMountOverlayTable_64x64;
-    else
-        return MAX_SPRITES; // unusual gfx dims: base layer only
-
-    overlayId = CreateCopySpriteAt(mount, mount->x, mount->y, 30);
-    if (overlayId == MAX_SPRITES)
-        return MAX_SPRITES;
-
-    overlay = &gSprites[overlayId];
-    overlay->callback = SpriteCallbackDummy;
-    // Never stream or animate its own frames; the synced tileNum is the frame.
-    overlay->usingSheet = TRUE;
-    overlay->anims = gDummySpriteAnimTable;
-    StartSpriteAnim(overlay, 0);
-    overlay->affineAnims = gDummySpriteAffineAnimTable;
-    overlay->affineAnimBeginning = TRUE;
-    overlay->subspriteTables = table;
-    overlay->subspriteTableNum = 0;
-    overlay->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
-    overlay->coordOffsetEnabled = TRUE;
-    return overlayId;
-}
-
-#define sOvlMountId data[3]
-
-static void UpdateSurfMountOverlay(struct Sprite *sprite)
-{
-    struct Sprite *mount = &gSprites[sprite->sOvlMountId];
-
-    if (!mount->inUse || mount->callback != UpdateSurfBlobFieldEffect)
+    *x = 0;
+    switch (direction)
     {
-        u8 paletteNum = sprite->oam.paletteNum;
-
-        DestroySprite(sprite);
-        FieldEffectFreePaletteIfUnused(paletteNum);
-        return;
+    case DIR_NORTH:
+        *y = sSurfMountSeat->northY;
+        break;
+    case DIR_WEST:
+    case DIR_NORTHWEST:
+    case DIR_SOUTHWEST:
+        *x = sSurfMountSeat->westX;
+        *y = sSurfMountSeat->sideY;
+        break;
+    case DIR_EAST:
+    case DIR_NORTHEAST:
+    case DIR_SOUTHEAST:
+        *x = -sSurfMountSeat->westX;
+        *y = sSurfMountSeat->sideY;
+        break;
+    default:
+        *y = sSurfMountSeat->southY;
+        break;
     }
-    SyncMountOverlaySprite(sprite, mount, &gSprites[gObjectEvents[mount->sPlayerObjId].spriteId]);
 }
+
+#define sShadowMountId data[3]
 
 // Dark blended shadow on the water under the surf mount. Holds the waterline
 // (no bob) behind the mount base; self-destroys with the mount.
 static void UpdateSurfMountShadow(struct Sprite *sprite)
 {
-    struct Sprite *mount = &gSprites[sprite->sOvlMountId];
+    struct Sprite *mount = &gSprites[sprite->sShadowMountId];
 
     // noShadows: battle transitions blank every shadow to free sprite slots and
     // then reprogram the blend registers - a surviving BLEND sprite renders as
@@ -1493,7 +1473,7 @@ static void UpdateSurfMountShadow(struct Sprite *sprite)
     sprite->y = mount->y + 8;
     sprite->y2 = 0;
     sprite->oam.priority = mount->oam.priority;
-    sprite->subpriority = mount->subpriority + 1;
+    sprite->subpriority = mount->subpriority + 2; // behind the rider too
     sprite->invisible = mount->invisible;
 }
 
@@ -1514,7 +1494,7 @@ static void CreateSurfMountShadow(u8 mountSpriteId, u16 monGfxId)
     gSprites[shadowId].callback = UpdateSurfMountShadow;
     gSprites[shadowId].oam.objMode = ST_OAM_OBJ_BLEND;
     gSprites[shadowId].coordOffsetEnabled = TRUE;
-    gSprites[shadowId].sOvlMountId = mountSpriteId;
+    gSprites[shadowId].sShadowMountId = mountSpriteId;
 }
 
 u32 FldEff_SurfBlob(void)
@@ -1549,18 +1529,18 @@ u32 FldEff_SurfBlob(void)
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;
-        // Mon mounts get the rider-in-front bottom strip and a waterline
-        // shadow; the generic blob's art already reads as a bowl and needs
-        // neither.
+        // Mon mounts get a seat for the rider and a waterline shadow; the
+        // generic blob's art already reads as a bowl and needs neither.
         if (monGfxId != OBJ_EVENT_GFX_SPECIES(NONE))
         {
-            u8 overlayId = CreateMountOverlaySprite(spriteId);
+            s32 x, y;
 
-            if (overlayId != MAX_SPRITES)
-            {
-                gSprites[overlayId].callback = UpdateSurfMountOverlay;
-                gSprites[overlayId].sOvlMountId = spriteId;
-            }
+            sSurfMountSeat = GetSurfMountSeat(monGfxId);
+            sSurfRiderRaise = 0;
+            GetSurfMountOffset(gObjectEvents[sprite->sPlayerObjId].movementDirection, &x, &y);
+            sprite->sBitfield |= SURF_MOUNT_HAS_SEAT;
+            sprite->x += x;
+            sprite->y += y - SURF_MOUNT_WATERLINE;
             CreateSurfMountShadow(spriteId, monGfxId);
         }
     }
@@ -1574,6 +1554,15 @@ void SetSurfBlob_BobState(u8 spriteId, u8 state)
     if (spriteId >= MAX_SPRITES)
         return;
     gSprites[spriteId].sBitfield = (gSprites[spriteId].sBitfield & ~0xF) | (state & 0xF);
+}
+
+// Brings a raised rider back down to the waterline, so that a jump off the mount starts from there.
+bool32 LowerSurfRider(u8 spriteId)
+{
+    if (spriteId >= MAX_SPRITES || !(gSprites[spriteId].sBitfield & SURF_MOUNT_HAS_SEAT))
+        return TRUE;
+    SetSurfBlob_BobState(spriteId, BOB_LOWER_RIDER);
+    return sSurfRiderRaise == 0;
 }
 
 void SetSurfBlob_DontSyncAnim(u8 spriteId, bool8 dontSync)
@@ -1607,12 +1596,35 @@ static u8 GetSurfBlob_HasPlayerOffset(struct Sprite *sprite)
     return (sprite->sBitfield & 0xF00) >> 8;
 }
 
+static void UpdateSurfRider(struct ObjectEvent *playerObj, struct Sprite *playerSprite, struct Sprite *sprite)
+{
+    u32 bobState = GetSurfBlob_BobState(sprite);
+    bool32 riding = bobState == BOB_PLAYER_AND_MON || bobState == BOB_LOWER_RIDER;
+    s32 x, y, raise = 0;
+
+    // Tall mounts lift the rider instead of sinking below the tile they are on.
+    GetSurfMountOffset(playerObj->movementDirection, &x, &y);
+    if (bobState == BOB_PLAYER_AND_MON)
+        raise = min(max(y - SURF_MOUNT_WATERLINE, 0), SURF_RIDER_MAX_RAISE);
+    if (riding && sSurfRiderRaise < raise)
+        sSurfRiderRaise++;
+    else if (riding && sSurfRiderRaise > raise)
+        sSurfRiderRaise--;
+
+    if (riding && playerObj->movementDirection == DIR_SOUTH)
+        sprite->subpriority = playerSprite->subpriority - 1;
+    else
+        sprite->subpriority = playerSprite->subpriority + 1;
+}
+
 void UpdateSurfBlobFieldEffect(struct Sprite *sprite)
 {
     struct ObjectEvent *playerObj = &gObjectEvents[sprite->sPlayerObjId];
     struct Sprite *playerSprite = &gSprites[playerObj->spriteId];
     SynchronizeSurfAnim(playerObj, sprite);
     SynchronizeSurfPosition(playerObj, sprite);
+    if (sprite->sBitfield & SURF_MOUNT_HAS_SEAT)
+        UpdateSurfRider(playerObj, playerSprite, sprite);
     UpdateBobbingEffect(playerObj, playerSprite, sprite);
     sprite->oam.priority = playerSprite->oam.priority;
 }
@@ -1687,7 +1699,16 @@ static void UpdateBobbingEffect(struct ObjectEvent *playerObj, struct Sprite *pl
             else
                 playerSprite->y2 = sprite->sPlayerOffset + sprite->y2;
             sprite->x = playerSprite->x;
-            sprite->y = playerSprite->y + 8;
+            sprite->y = playerSprite->y + SURF_MOUNT_WATERLINE;
+            if (sprite->sBitfield & SURF_MOUNT_HAS_SEAT)
+            {
+                s32 x, y;
+
+                GetSurfMountOffset(playerObj->movementDirection, &x, &y);
+                sprite->x += x;
+                sprite->y = playerSprite->y + y - sSurfRiderRaise;
+                playerSprite->y2 -= sSurfRiderRaise;
+            }
         }
     }
 }
@@ -1700,7 +1721,7 @@ static void UpdateBobbingEffect(struct ObjectEvent *playerObj, struct Sprite *pl
 #undef sIntervalIdx
 #undef sPrevX
 #undef sPrevY
-#undef sOvlMountId
+#undef sShadowMountId
 
 #define sSpriteId data[0]
 #define sBobY     data[1]

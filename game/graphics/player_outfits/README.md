@@ -12,8 +12,8 @@ are no colours, separate garments or modular hair. The full report is
 | Hoenn | `graphics/object_events/pics/people/{brendan,may}` and `TRAINER_PIC_BRENDAN/MAY` |
 | Johto | `johto/{brendan,may}`: Ethan (`brendan`) and Lyra (`may`) from Pokémon Heart & Soul |
 | Kanto | FRLG `people/{red,leaf}` for walking, running, Mach Bike and fishing; `kanto/{brendan,may}` for the poses FRLG never drew; `TRAINER_PIC_RED/LEAF` |
-| Night (Franer in black) | `franer`: Ethan redrawn all in black with brown hair and a beard: every sheet but Dive (`johto/brendan`), `ow.pal`, `trainer.pal` and `trainer_back.pal` |
-| Summer (Ari in white) | `ari`: May redrawn in white, with her overworld palette and Dive sheet |
+| Night (Franer in black) | `franer`: Ethan redrawn all in black with brown hair and a beard: every sheet, `ow.pal`, `trainer.pal` and `trainer_back.pal` |
+| Summer (Ari in white) | `ari`: May redrawn in white, with her overworld palette |
 | Winter (Ari in black) | `ari_coat`: every sheet, `ow.pal` and `trainer.pal` |
 
 The directory names `brendan` and `may` mean "male" and "female" slots.
@@ -25,15 +25,19 @@ The black and white clothes are described in
 
 `tools/player_outfits/build_regional.py` (run from `game/`) regenerates:
 
-- `kanto/*/{acro_bike,surfing,field_move,watering,decorating,underwater}.png` from Red/Leaf.
+- `kanto/*/{acro_bike,surfing,field_move,watering,decorating}.png` from Red/Leaf.
 - `johto/*/{acro_bike,watering,decorating}.png` from Ethan/Lyra. HnS shipped Ethan's
   Acro Bike tricks blank, Lyra's as May's, and both watering/decorating sheets as Brendan/May.
 
 Every derived frame starts from the character's own pixels. Emerald's Brendan/May
-sheets only decide where a frame sits and supply the watering can, carried
-decoration and Dive bubble. The script asserts that every sheet has the Emerald
+sheets only decide where a frame sits and supply the watering can and carried
+decoration. The script asserts that every sheet has the Emerald
 layout. Running it twice gives identical files.
 
-Kanto Dive uses the shared underwater palette. Kanto overworld sheets use
+`tools/player_outfits/build_dive.py` builds `underwater.png` and `underwater.pal` for all nine looks
+(Hoenn's are in `hoenn/{brendan,may}`) from their surfing sheets and overworld palettes, on the
+dark shape Emerald dives on.
+
+Kanto overworld sheets use
 `gObjectEventPal_PlayerFrlg`. Johto uses `johto/*/ow.pal`, `trainer.pal` and
 `trainer_back.pal`.

@@ -339,6 +339,17 @@ static const struct SpriteFrameImage sPicTable_FranerWatering[] = {
     overworld_frame(gObjectEventPic_FranerWatering, 4, 4, 5),
     overworld_frame(gObjectEventPic_FranerWatering, 4, 4, 5),
 };
+static const struct SpriteFrameImage sPicTable_FranerUnderwater[] = {
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_FranerUnderwater, 4, 4, 2),
+};
 static const struct SpriteFrameImage sPicTable_FranerDecorating[] = {
     obj_frame_tiles(gObjectEventPic_FranerDecorating),
 };
@@ -398,6 +409,17 @@ static const struct SpriteFrameImage sPicTable_AriWatering[] = {
     overworld_frame(gObjectEventPic_AriWatering, 4, 4, 3),
     overworld_frame(gObjectEventPic_AriWatering, 4, 4, 5),
     overworld_frame(gObjectEventPic_AriWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPicTable_AriUnderwater[] = {
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 0),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 1),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 2),
+    overworld_frame(gObjectEventPic_AriUnderwater, 4, 4, 2),
 };
 static const struct SpriteFrameImage sPicTable_AriDecorating[] = {
     obj_frame_tiles(gObjectEventPic_AriDecorating),

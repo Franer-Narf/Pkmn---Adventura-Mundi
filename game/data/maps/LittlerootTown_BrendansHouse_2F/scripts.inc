@@ -300,7 +300,7 @@ PlayersHouse_2F_Text_HowDoYouLikeYourRoom:
 
 PlayersHouse_2F_Text_Wardrobe:
 	.string "It's your wardrobe.\n"
-	.string "Change your look for free?$"
+	.string "Would you like to change your look?$"
 
 RivalsHouse_2F_Text_Wardrobe:
 	.string "It's {RIVAL}'s wardrobe.\n"

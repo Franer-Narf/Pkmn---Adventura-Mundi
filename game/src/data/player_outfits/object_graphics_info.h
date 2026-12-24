@@ -119,7 +119,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoBrendanWateri
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoBrendanUnderwater = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_KANTO_BRENDAN_UNDERWATER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -272,7 +272,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoMayWatering =
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KantoMayUnderwater = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_KANTO_MAY_UNDERWATER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -425,7 +425,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoBrendanWateri
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoBrendanUnderwater = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JOHTO_BRENDAN_UNDERWATER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -578,7 +578,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMayWatering =
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JohtoMayUnderwater = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JOHTO_MAY_UNDERWATER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -731,7 +731,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FranerWatering = {
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FranerUnderwater = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FRANER_UNDERWATER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -744,7 +744,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FranerUnderwater =
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_JohtoBrendanUnderwater,
+    .images = sPicTable_FranerUnderwater,
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FranerDecorating = {
     .tileTag = TAG_NONE,
@@ -884,7 +884,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AriWatering = {
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AriUnderwater = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ARI_UNDERWATER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,
@@ -897,7 +897,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AriUnderwater = {
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
-    .images = sPicTable_MayUnderwater,
+    .images = sPicTable_AriUnderwater,
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AriDecorating = {
     .tileTag = TAG_NONE,
@@ -1037,7 +1037,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AriCoatWatering = 
 };
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AriCoatUnderwater = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ARI_COAT_UNDERWATER,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,

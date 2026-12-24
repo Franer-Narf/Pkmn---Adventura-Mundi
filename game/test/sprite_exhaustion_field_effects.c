@@ -1143,7 +1143,7 @@ TEST("Sprite exhaustion recovery: encounter decoration skips a full pool")
     ExpectFullPoolUnchanged();
 }
 
-TEST("Sprite exhaustion recovery: surf mount tolerates missing overlay and shadow")
+TEST("Sprite exhaustion recovery: surf mount tolerates a missing shadow")
 {
     u32 available;
     u32 spriteId;
