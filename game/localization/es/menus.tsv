@@ -805,6 +805,7 @@ src/data/party_menu.h::sText_Trade4[MENU_CATALOG_FAN]	Electric Fan	Ventilador
 src/data/party_menu.h::sText_Trade4[MENU_CATALOG_MOWER]	Lawn Mower	Cortacésped
 src/data/party_menu.h::sText_Trade4[MENU_CHANGE_FORM]	Change Form	Cambiar forma
 src/data/party_menu.h::sText_Trade4[MENU_CHANGE_ABILITY]	Change Ability	Cambiar habilidad
+src/data/script_menu.h::sText_BankPC	Bank	Banco
 src/data/script_menu.h::MultichoiceList_RegionalTeam	Use regional team	Usar equipo regional
 src/data/script_menu.h::MultichoiceList_RegionalTeam#2	Keep current party	Mantener equipo actual
 src/data/script_menu.h::MultichoiceList_RegionalArrival	Resume at CENTER	Seguir en el Centro

@@ -1688,11 +1688,14 @@ static const u8 *const sPCCreatorNames[] =
     [PC_CREATOR_BILL]    = gText_BillsPc,
 };
 
+static const u8 sText_BankPC[] = _("Bank");
+
 static const u8 *const sPCNameStrings[] =
 {
     gText_SomeonesPC,
     gText_LanettesPC,
     gText_PlayersPC,
+    sText_BankPC,
     gText_LogOff,
 };
 

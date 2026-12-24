@@ -111,7 +111,7 @@ local function closed()
     B.openBank(false) and B.await(B.opening) and F.mcur()==1 and B.word()==0 and lastDay()==-1) then return end
   B.tap("B")
   if not F.check("cancelling opening leaves the reserved day uninitialized",
-    B.await(B.personal) and B.word()==0 and lastDay()==-1 and B.leaveBank(false)) then return end
+    B.await(B.main) and B.word()==0 and lastDay()==-1 and B.leaveBank(false)) then return end
   if not F.check("creating an account anchors day 421 with zero balance",
     B.openBank(false) and B.await(B.opening) and B.choose(0)
     and B.await(B.bank,"A",700) and B.amounts(49,0) and lastDay()==421) then return end
@@ -144,7 +144,7 @@ local function long()
   prepareClock(distant+3,1799); F.idle(65)
   F.check("invalid account receives no interest and keeps its timestamp unchanged",
     B.word()==0xFFFFFFFF and lastDay()==distant+2
-    and B.openBank(false) and B.await(B.personal,"A",550) and B.word()==0xFFFFFFFF and lastDay()==distant+2)
+    and B.openBank(false) and B.await(B.main,"A",550) and B.word()==0xFFFFFFFF and lastDay()==distant+2)
 end
 
 local function savePair()

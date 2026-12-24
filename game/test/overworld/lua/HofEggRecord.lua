@@ -204,13 +204,13 @@ local function openViewer(pc, tag)
   local live = false
   for _ = 1, 120 do
     F.idle(10)
-    if F.r8(S.sMenu + S.Menu.maxCursorPos) == 3 then live = true; break end
+    if F.r8(S.sMenu + S.Menu.maxCursorPos) == 4 then live = true; break end
     F.press("A", 2)
   end
   if not F.check(tag .. ": PC menu with HALL OF FAME opened", live) then F.shot(tag .. "_no_pc_menu"); settle(); return nil end
   F.idle(20)
   for _ = 1, 8 do
-    if F.mcur() == 2 then break end
+    if F.mcur() == 3 then break end
     F.press("Down", 2); F.idle(12)
   end
   F.press("A", 2)

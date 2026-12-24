@@ -4,7 +4,7 @@ Quien juega como «censurada» o como «censurado» puede casarse. Cuando se aca
 
 ## Menú del banco más cómodo
 
-Al ingresar o retirar se elige «Todo», «La mitad» u «Otra cantidad», y cada opción enseña su importe. Ya no hay que confirmar. En «Otra cantidad» el cursor empieza en la cifra más alta. [Informe](BANCO.md#menú-del-pc)
+«Banco» está en la primera lista del PC, sin pasar por el PC del jugador. Al ingresar o retirar se elige «Todo», «La mitad» u «Otra cantidad», y cada opción enseña su importe. Ya no hay que confirmar. En «Otra cantidad» el cursor empieza en la cifra más alta. [Informe](BANCO.md#menú-del-pc)
 
 ## Armario en Villa Raíz y tienda de la Liga de Hoenn
 

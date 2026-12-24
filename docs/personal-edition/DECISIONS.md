@@ -4,7 +4,7 @@ El 24 de diciembre de 2026 Franer pide que, solo cuando se juega como «censurad
 
 ## Menú del banco más cómodo
 
-El 24 de diciembre de 2026 Franer pide «mejorar el menú de ingreso de dinero (las acciones)», sin decir qué falla. Claude interpreta que elegir la cantidad era incómodo. Se quita la confirmación porque ingresar y retirar no cuesta nada y se puede deshacer. [Informe](BANCO.md#menú-del-pc)
+El 24 de diciembre de 2026 Franer pide «mejorar el menú de ingreso de dinero (las acciones)», sin decir qué falla. Claude interpreta que elegir la cantidad era incómodo. Se quita la confirmación porque ingresar y retirar no cuesta nada y se puede deshacer. Franer aclara después que lo incómodo «era el acceso y los movimientos dentro del menú», y da por bueno el menú. Para el acceso, Claude pasa «Banco» a la primera lista del PC y lo quita de la lista del jugador, para no tenerlo dos veces; los PC de dormitorio no cambian. [Informe](BANCO.md#menú-del-pc)
 
 ## Pagar con efectivo y banco
 

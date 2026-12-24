@@ -46,7 +46,10 @@ return function(F, S)
   end
 
   local function openBank(bedroom)
-    return openPersonal(bedroom) and choose(F.r8(S.sMenu + S.Menu.maxCursorPos) - 1)
+    if bedroom then return openPersonal(true) and choose(F.r8(S.sMenu + S.Menu.maxCursorPos) - 1) end
+    -- Every other PC lists the bank in its first menu, after the storage and the player's PC.
+    F.face("Up")
+    return await(main, "A") and choose(2)
   end
 
   -- Deposit is row 0 and withdraw is row 1. The amount rows are all (or the maximum), half, other and back.
@@ -61,8 +64,7 @@ return function(F, S)
   end
 
   local function leaveBank(bedroom)
-    if not await(personal, "B") then return false end
-    if not bedroom and not await(main, "B") then return false end
+    if not await(bedroom and personal or main, "B") then return false end
     return await(unlocked, "B")
   end
 

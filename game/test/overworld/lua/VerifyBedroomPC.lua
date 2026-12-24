@@ -1,6 +1,6 @@
 -- Exercise the regional bedroom PC tables, their dynamically fitted windows, and shutdown scripts.
--- Johto and Kanto use the no-decoration table. Its contents match the ordinary personal PC,
--- so only the table identity distinguishes their shutdown path.
+-- Johto and Kanto use the no-decoration table. Its row count once matched the ordinary personal PC,
+-- so the shutdown path is chosen by the table identity, never by the row count.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
