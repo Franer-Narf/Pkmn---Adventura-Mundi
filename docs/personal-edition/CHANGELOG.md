@@ -1,3 +1,7 @@
+## Armario en Villa Raíz y tienda de la Liga de Hoenn
+
+La habitación del protagonista en Villa Raíz tiene un armario para cambiar de apariencia gratis desde el principio. La tienda de la Liga de Hoenn vende Revivir Máximo y cobra 1,15 veces el precio normal. [Armario](ROPA.md#quién-la-lleva) · [Tienda](BANCO.md#la-tienda-de-la-liga-de-hoenn)
+
 ## Pagar con efectivo y banco
 
 Los premios de combate y los 3000 ₽ iniciales son efectivo. Todos los pagos cobran primero el efectivo y completan con el banco lo que falte, también la isla y la casa. El recuadro de dinero enseña el saldo del banco. [Informe](BANCO.md)

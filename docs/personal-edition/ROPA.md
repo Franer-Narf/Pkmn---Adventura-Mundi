@@ -50,7 +50,9 @@ La elige quien juega, al empezar o en un armario. El nombre solo decide el aspec
 
 Eco conserva su ropa original y ya no se cambia el aspecto con Franer.
 
-Las partidas no cambian de formato. `VAR_PLAYER_PALETTE` guarda 24 para la cuarta opción y 30 para la quinta. Una partida que ya usaba a la chica de Hoenn o al chico de Johto vuelve a mostrar a Aura o a Eco, y Ari de blanco y Franer se eligen en el armario. Los armarios están en el Hub, al que se llega tras ganar la Liga de Hoenn, y en el chalé.
+Las partidas no cambian de formato. `VAR_PLAYER_PALETTE` guarda 24 para la cuarta opción y 30 para la quinta. Una partida que ya usaba a la chica de Hoenn o al chico de Johto vuelve a mostrar a Aura o a Eco, y Ari de blanco y Franer se eligen en el armario. Hay armarios en la habitación del protagonista en Villa Raíz, desde la v1.7, en el Hub, al que se llega tras ganar la Liga de Hoenn, y en el chalé.
+
+El armario de Villa Raíz ocupa el sitio del mapa de la pared, que no se podía leer. La habitación del rival tiene otro, que solo muestra un texto. Los dos son personajes del mapa (`OBJ_EVENT_GFX_WARDROBE`, el mismo dibujo del Hub), así que no cambian los gráficos de la casa.
 
 ## Dónde está
 
@@ -68,7 +70,7 @@ Con las nueve apariencias, en la ROM española y con el emulador:
 
 | Prueba | Resultado |
 |---|---|
-| `PlayerAppearance`, las cinco de chica y las cuatro de chico | 43 de 43 cada una |
+| `PlayerAppearance`, las cinco de chica y las cuatro de chico | 43 de 43 cada una. Con el armario de Villa Raíz, 55 de 55 con Night y con Winter |
 | `Phase9Appearance`, Ari de negro, Ari de blanco, Franer y Aura | 38 de 38 cada una |
 | `WaterFieldMoves`, Ari de negro, Ari de blanco y Franer | 74 de 74 cada una |
 | `AdventuraBikes`, Ari de negro, Ari de blanco y Franer | 84 de 84 cada una |

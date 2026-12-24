@@ -100,6 +100,7 @@ is clean; keep it that way.
 | [`VerifyBedroomPC.lua`](#verifybedroompclua) | fresh new game | All four bedroom PCs, and the table-*pointer* test that distinguishes them. |
 | [`VerifyPCScreen.lua`](#verifypcscreenlua) | fresh new game | Building-PC screen animation on the two layouts that were broken. |
 | [`OwMonSprites.lua`](#owmonspriteslua) | fresh new game | Map-placed overworld Pokémon carry the `OBJ_EVENT_MON` bit, on seven Johto maps. |
+| [`HoennLeagueShop.lua`](#hoennleagueshoplua) | fresh new game | The Hoenn League shop stocks the Max Revive and charges 1.15 times the usual price. |
 | [`VioletMart.lua`](#violetmartlua) | fresh new game | Violet City's mart clerk stocks both tiers instead of blue-screening. |
 | [`JohtoDayNightWorld.lua`](#johtodaynightworldlua) | fresh new game | The remaining day/night layout swaps, and three NPCs that had never spawned. |
 | [`JohtoDayNightLive.lua`](#johtodaynightlivelua) | fresh new game | Johto's day/night world updates with no map reload, both directions, and on Continue. |
@@ -5227,3 +5228,9 @@ ROMs. `PW_COMP_ONLY=<text>` picks scenarios.
 The Hiker of Hoenn and Johto uses his own palette, with its colours, in eight maps, among them the
 busiest ones for object palettes. The shared NPC_1 palette keeps its colours for whoever wears it, and
 nobody on screen is left without a palette. Screenshots of each map. It runs on both ROMs.
+
+### `HoennLeagueShop.lua`
+
+The Hoenn League shop charges 1.15 times the usual price and stocks the Max Revive. It asks for each
+of the eight items with real input and reads the running cost, buys one Max Revive, and checks that a
+Lilycove counter still charges the usual price. It runs on both ROMs.

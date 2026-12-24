@@ -4,8 +4,8 @@
 -- PW_GENDER (0 male, 1 female) and PW_LOOK (0 Hoenn, 1 Johto, 2 Kanto, 3 Franer or Ari in white,
 -- 4 Ari in black, only for a girl) choose the case.
 --
--- Real controls: the Birch intro (gender menu and appearance picker), both wardrobes (chalet
--- bedroom and World Transit hub), the cancel path and the Save menu.
+-- Real controls: the Birch intro (gender menu and appearance picker), the wardrobes (chalet
+-- bedroom, Littleroot bedroom and World Transit hub), the cancel path and the Save menu.
 -- Instrumented: the debug menu gives a party, a script buffer starts one wild battle and the
 -- warps to the chalet, the hub and Pallet Town, and the chalet ownership flags are written
 -- directly. Each instrumented step is logged as such.
@@ -216,6 +216,30 @@ F.run(function()
   F.idle(60)
   expectLook(other, "chalet apply")
   F.shot("chalet_applied_" .. NAMES[other + 1])
+
+  -- The bedroom wardrobes in Littleroot: the player's own opens the picker, the rival's only shows text.
+  local bedroom, rivalRoom = GENDER == 0 and { 1, 2 } or { 3, 6 }, GENDER == 0 and { 3, 6 } or { 1, 2 }
+  F.check("warp to the player's bedroom", warp(1, bedroom[1], bedroom[2], 2, "bedroom"))
+  F.face("Up"); F.idle(20)
+  F.shot("bedroom")
+  F.check("bedroom wardrobe opens", openWardrobe("bedroom"))
+  F.check("bedroom wardrobe opens on the current look", lookIndex(preview()) == other, "preview=" .. preview())
+  choose(LOOK); F.idle(20)
+  F.press("A", 2)
+  F.check("A closes the bedroom wardrobe", waitClosed())
+  F.idle(60)
+  expectLook(LOOK, "bedroom apply")
+  F.check("bedroom wardrobe reopens", openWardrobe("bedroom2"))
+  choose(other); F.idle(20)
+  F.press("A", 2)
+  F.check("A closes the bedroom wardrobe again", waitClosed())
+  F.check("warp to the rival's bedroom", warp(1, rivalRoom[1], rivalRoom[2], 2, "rival bedroom"))
+  F.face("Up"); F.idle(20)
+  F.press("A", 2); F.idle(120)
+  F.shot("rival_wardrobe")
+  F.check("the rival's wardrobe shows its text", F.r8(S.sLockFieldControls) ~= 0 and not pickerActive())
+  F.press("A", 2); F.idle(60)
+  F.check("the rival's wardrobe does not open the picker", not pickerActive() and waitFor(awake, "B", 300))
 
   -- 4. Hub wardrobe back to the intro look.
   F.check("warp to the hub wardrobe", warp(100, 0, 7, 8, "hub"))
