@@ -6,8 +6,8 @@
 #define SLOW_MOVEMENT_ON_STAIRS     FALSE       // If enabled, the player will move slower up/down stairs like in FR
 
 // Other settings
-#define OW_POISON_DAMAGE                GEN_4      // In Gen4, Pokémon no longer faint from Poison in the overworld. In Gen5+, they no longer take damage at all.
-#define OW_BURN_DAMAGE                  TRUE       // If enabled, burns hurt in the overworld under the same rules as poison. Requires OW_POISON_DAMAGE below GEN_5. No official game does this.
+#define OW_POISON_DAMAGE                GEN_3      // In Gen4, Pokémon no longer faint from Poison in the overworld. In Gen5+, they no longer take damage at all.
+#define OW_BURN_DAMAGE                  TRUE       // If enabled, burns hurt in the overworld under the same rules as poison. Requires OW_POISON_DAMAGE below GEN_4, because the Gen4 message only talks about poison. No official game does this.
 #define OW_POISON_DAMAGE_STEPS          4          // Steps between each HP lost to poison in the overworld.
 #define OW_BURN_DAMAGE_STEPS            8          // Steps between each HP lost to a burn in the overworld. Must be a multiple of OW_POISON_DAMAGE_STEPS.
 #define OW_DOUBLE_APPROACH_WITH_ONE_MON FALSE      // If enabled, you can be spotted by two trainers at the same time even if you only have one eligible Pokémon in your party.

@@ -3692,9 +3692,8 @@ src/strings.c::gText_Mixed	MIXED	MIXTO
 src/strings.c::gText_First	first	premio gordo
 src/strings.c::gText_Second	second	segundo premio
 src/strings.c::gText_Third	third	tercer premio
-src/strings.c::gText_PkmnFainted_FldPsn	{STR_VAR_1} fainted…\p\n	{STR_VAR_1} se debilitó…\p\n
+src/strings.c::gText_PkmnFainted_FldPsn	{STR_VAR_1} fainted…\p\n	{STR_VAR_1} se ha debilitado…\p\n
 src/strings.c::gText_PkmnFainted_FldPsn#2	{STR_VAR_1} survived the poisoning.\nThe poison faded away!\p	{STR_VAR_1} ha superado el veneno.\n¡Ya no está envenenado!\p
-src/strings.c::gText_PkmnSurvivedBurn_Fld	{STR_VAR_1} endured the burn.\nThe burn faded away!\p	{STR_VAR_1} ha superado la quemadura.\n¡Ya no está quemado!\p
 src/strings.c::gText_Marco	MARCO	Marco
 src/strings.c::gText_TrainerCardName	NAME: 	Nombre 
 src/strings.c::gText_TrainerCardIDNo	IDNo.	ID 

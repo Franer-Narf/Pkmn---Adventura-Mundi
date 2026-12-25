@@ -8,7 +8,7 @@ Se han vuelto a leer los textos propios del juego y cambian unos 600. Los avisos
 
 ## Veneno y quemaduras fuera del combate
 
-Al caminar, el veneno quita 1 PS cada 4 pasos y la quemadura 1 PS cada 8. Nadie se debilita: al llegar a 1 PS el estado desaparece y un mensaje lo avisa. Los personajes que hablaban del veneno explican la regla nueva. Entra en la v2.2. [Informe](VENENO_Y_QUEMADURAS.md)
+Al caminar, el veneno quita 1 PS cada 4 pasos y la quemadura 1 PS cada 8, y los dos pueden debilitar. Si cae todo el equipo, el jugador despierta en el último Centro Pokémon. Los personajes que hablaban del veneno explican la regla nueva. Es la v2.2. [Informe](VENENO_Y_QUEMADURAS.md)
 
 ## Entrenadores más difíciles
 
