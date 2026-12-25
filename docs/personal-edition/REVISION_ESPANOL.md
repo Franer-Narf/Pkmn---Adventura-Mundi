@@ -80,6 +80,12 @@ Los cultivos, la cama, el PC, el banco y la consola de la casa ampliada vuelven 
 
 ## Resultado de los recorridos
 
+Sobre la ROM española de pruebas de la v2.2 sin los Pokémon de la isla (`ea9a00b3`, SHA-256 `238a32878df1b9d3b441bf4b89078dad4f37996e2917576510be8041a1c3e7ea`) pasan los 425 recorridos obligatorios. Seis se han adaptado y ninguno señalaba un fallo del juego:
+
+- `TowerMultiRoomMenu`, `TowerMultiRoomBoxes`, `BattleBgMultiIntro` y `PyramidSummaryRelearn` seguían pulsando A en la sala de compañeros de la Torre y volvían a hablar con la encargada una y otra vez. Con los textos nuevos, los tiempos coincidían siempre.
+- `GoldenrodPrizeClerk` distinguía dos frases inglesas que en español son ya la misma.
+- `CutGrassStubble` no encontraba ningún combate al pisar la hierba del Bosque Verde, porque los Pokémon del mapa llegaban antes. Ahora deja de sacar Pokémon del mapa tras 100 pasos, y el combate de la hierba sale.
+
 Los 415 recorridos obligatorios pasan sobre la ROM española definitiva. De los 21 que no pasaban en la primera vuelta, ninguno señalaba un fallo del juego. Se han adaptado así:
 
 - Los que comparan una palabra o una casilla de la pantalla usan la española cuando la ROM está en español (`F.lang` y `F.spanish` en `lib.lua`).
