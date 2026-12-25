@@ -1,11 +1,11 @@
-@ Hurdle Dash attendant. The race returns the final place in VAR_RESULT.
+@ Hurdle Dash attendant. The race returns the final place in VAR_RESULT, or 3 if it was cancelled,
+@ and the chosen party slot in VAR_0x8005.
 Pokeathlon_EventScript_HurdleDash::
 	lock
 	faceplayer
+	setvar VAR_0x8005, 0
 	msgbox Pokeathlon_Text_Welcome, MSGBOX_DEFAULT
 Pokeathlon_EventScript_Ask:
-	callnative Pokeathlon_ScrCanEnter
-	goto_if_eq VAR_RESULT, FALSE, Pokeathlon_EventScript_NeedThree
 	message Pokeathlon_Text_Ask
 	waitmessage
 	dynmultichoice 18, 2, FALSE, 4, 1, DYN_MULTICHOICE_CB_NONE, Pokeathlon_Text_Easy, Pokeathlon_Text_Normal, Pokeathlon_Text_Hard, Pokeathlon_Text_Exit
@@ -17,10 +17,10 @@ Pokeathlon_EventScript_Ask:
 	callnative Pokeathlon_ScrHurdleDash
 	waitstate
 	copyvar VAR_0x8004, VAR_RESULT
+	goto_if_eq VAR_0x8004, 3, Pokeathlon_EventScript_Bye
 	call_if_eq VAR_0x8004, 0, Pokeathlon_EventScript_First
-	call_if_eq VAR_0x8004, 1, Pokeathlon_EventScript_Podium
-	call_if_eq VAR_0x8004, 2, Pokeathlon_EventScript_Podium
-	call_if_eq VAR_0x8004, 3, Pokeathlon_EventScript_Last
+	call_if_eq VAR_0x8004, 1, Pokeathlon_EventScript_Second
+	call_if_eq VAR_0x8004, 2, Pokeathlon_EventScript_Last
 	msgbox Pokeathlon_Text_Again, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Pokeathlon_EventScript_Ask
 Pokeathlon_EventScript_Bye:
@@ -32,47 +32,36 @@ Pokeathlon_EventScript_First:
 	msgbox Pokeathlon_Text_First, MSGBOX_DEFAULT
 	return
 
-Pokeathlon_EventScript_Podium:
-	msgbox Pokeathlon_Text_Podium, MSGBOX_DEFAULT
+Pokeathlon_EventScript_Second:
+	msgbox Pokeathlon_Text_Second, MSGBOX_DEFAULT
 	return
 
 Pokeathlon_EventScript_Last:
 	msgbox Pokeathlon_Text_Last, MSGBOX_DEFAULT
 	return
 
-Pokeathlon_EventScript_NeedThree:
-	msgbox Pokeathlon_Text_NeedThree, MSGBOX_DEFAULT
-	release
-	end
-
 Pokeathlon_Text_Welcome:
 	.string "Welcome to the POKéATHLON!\n"
 	.string "This is the Hurdle Dash.\p"
-	.string "Your first three POKéMON run on their\n"
-	.string "own, one in each lane.\p"
-	.string "Press Up, Right or Down to make\n"
-	.string "the one in that lane jump.\p"
+	.string "Choose a POKéMON and run against\n"
+	.string "two rivals.\p"
+	.string "It runs on its own. Press A to make\n"
+	.string "it jump the hurdles.\p"
 	.string "Jump right before the hurdle to gain\n"
-	.string "speed. Hit it, and you lose it all.\p"
-	.string "The team with the lowest total time\n"
-	.string "wins.$"
+	.string "speed. Hit it, and you lose it all.$"
 
 Pokeathlon_Text_Ask:
 	.string "Which rivals do you want?$"
 
-Pokeathlon_Text_NeedThree:
-	.string "You need three POKéMON that\n"
-	.string "can run. Eggs don't count!$"
-
 Pokeathlon_Text_First:
 	.string "First place! What a race!$"
 
-Pokeathlon_Text_Podium:
-	.string "Well run! You were very close.$"
+Pokeathlon_Text_Second:
+	.string "Second! You were very close.$"
 
 Pokeathlon_Text_Last:
-	.string "Last this time… Try jumping a little\n"
-	.string "closer to the hurdles.$"
+	.string "Third this time… Try jumping a\n"
+	.string "little closer to the hurdles.$"
 
 Pokeathlon_Text_Again:
 	.string "Do you want to run again?$"
