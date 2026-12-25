@@ -258,14 +258,14 @@ src/berry_tag_screen.c::sBerryFirmnessStrings[BERRY_FIRMNESS_SUPER_HARD]	Super h
 src/berry_tag_screen.c::sText_SizeSlash	SIZE /	TAMAÑO /
 src/berry_tag_screen.c::sText_FirmSlash	FIRM /	DUREZA /
 src/berry_tag_screen.c::sText_BerryTag	BERRY TAG	FICHA BAYA
-src/bw_battle_ui.c::BattleUI_DisplayZMoveBox	Reset Lowered Stats	Anula bajadas de stats
-src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#2	+ All Stats	+ Todos los stats
+src/bw_battle_ui.c::BattleUI_DisplayZMoveBox	Reset Lowered Stats	Anula bajadas de caract.
+src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#2	+ All Stats	+ Todas las caract.
 src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#3	+ Critical Hit Chance	+ Prob. de golpe crítico
 src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#4	Follow Me	Señuelo
 src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#5	Recover HP	Recupera PS
 src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#6	Heal Replacement HP	Cura PS del sustituto
 src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#7	No Additional Effect	Sin efecto adicional
-src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#8	++ All Stats	++ Todos los stats
+src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#8	++ All Stats	++ Todas las caract.
 src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#9	Power: 	Potencia: 
 src/bw_battle_ui.c::BattleUI_DisplayZMoveBox#10	PP: 	PP: 
 src/competition_desk.c::GetEntrantName	Pending	Pendiente
@@ -990,7 +990,7 @@ src/data/script_menu.h::MultichoiceList_BattlePyramidRules#3	PYRAMID: MAZE	PIRÁ
 src/data/script_menu.h::MultichoiceList_BattlePyramidRules#4	BATTLE BAG	MOCHILA BATALLA
 src/data/script_menu.h::MultichoiceList_BattlePikeRules	POKéNAV AND BAG	POKéNAV Y MOCHILA
 src/data/script_menu.h::MultichoiceList_BattlePikeRules#2	HELD ITEMS	OBJETOS EQUIPADOS
-src/data/script_menu.h::MultichoiceList_BattlePikeRules#3	POKéMON ORDER	ORDEN Pokémon
+src/data/script_menu.h::MultichoiceList_BattlePikeRules#3	POKéMON ORDER	ORDEN POKéMON
 src/data/script_menu.h::gText_GoOn	Go On	Continuar
 src/data/script_menu.h::MultichoiceList_TVLati	RED	Rojo
 src/data/script_menu.h::MultichoiceList_TVLati#2	BLUE	Azul
@@ -1115,7 +1115,7 @@ src/data/script_menu.h::MultichoiceList_BnetSimMenu#2	Leader Sim	Simulador de L�
 src/data/script_menu.h::MultichoiceList_BnetStreakMenu	TOWER STREAK	Racha de la Torre
 src/data/script_menu.h::MultichoiceList_BnetStreakMenu#2	LV50 ROOM	Sala Nv. 50
 src/data/script_menu.h::MultichoiceList_BnetStreakMenu#3	MONOTYPE ROOM	Sala Monotipo
-src/data/script_menu.h::MultichoiceList_BnetStreakMenu#4	LITTLE CUP ROOM	Sala Copa Little
+src/data/script_menu.h::MultichoiceList_BnetStreakMenu#4	LITTLE CUP ROOM	Sala Copa Infantil
 src/data/script_menu.h::MultichoiceList_BnetType1	NORMAL	Normal
 src/data/script_menu.h::MultichoiceList_BnetType1#2	FIGHTING	Lucha
 src/data/script_menu.h::MultichoiceList_BnetType1#3	FLYING	Volador
@@ -1471,9 +1471,9 @@ src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_2004Global
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_2005RegionalTourney	2005 REGIONAL TOURNEY	TORNEO REGIONAL 2005
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_2005NationalTourney	2005 NATIONAL TOURNEY	TORNEO NACIONAL 2005
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_2005GlobalCup	2005 GLOBAL CUP	COPA DEL MUNDO 2005
-src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonBattleCup	POKéMON BATTLE CUP	COPA BATALLA Pokémon
+src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonBattleCup	POKéMON BATTLE CUP	COPA BATALLA POKéMON
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart2_Participation	Participation RIBBON	CINTA de participación
-src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonLeague	POKéMON LEAGUE	LIGA Pokémon
+src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonLeague	POKéMON LEAGUE	LIGA POKéMON
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_AdvanceCup	ADVANCE CUP	COPA AVANZADA
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonTournament	POKéMON Tournament	Certamen Pokémon
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart2_Participation2	Participation RIBBON	CINTA de participación
@@ -1489,10 +1489,10 @@ src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_RedTower	R
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_BlackironTower	BLACKIRON TOWER Clear	TORRE FÉRREA superada.
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_FinalTower	FINAL TOWER Clear	TORRE FINAL superada.
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_LegendMaking	Legend-making	Legendario
-src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterTokyo	POKéMON CENTER TOKYO	CENTRO Pokémon TOKIO
-src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterOsaka	POKéMON CENTER OSAKA	CENTRO Pokémon OSAKA
-src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterNagoya	POKéMON CENTER NAGOYA	CENTRO Pokémon NAGOYA
-src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterNY	POKéMON CENTER NY	CENTRO Pokémon NY
+src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterTokyo	POKéMON CENTER TOKYO	CENTRO POKéMON TOKIO
+src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterOsaka	POKéMON CENTER OSAKA	CENTRO POKéMON OSAKA
+src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterNagoya	POKéMON CENTER NAGOYA	CENTRO POKéMON NAGOYA
+src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_PokemonCenterNY	POKéMON CENTER NY	CENTRO POKéMON NY
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_SummerHolidays	Summer Holidays RIBBON	CINTA vacac. verano
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_WinterHolidays	Winter Holidays RIBBON	CINTA vacac. invierno
 src/data/text/gift_ribbon_descriptions.h::gGiftRibbonDescriptionPart1_SpringHolidays	Spring Holidays RIBBON	CINTA vacac. primavera
@@ -1536,7 +1536,7 @@ src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Cristin_Intro2	T
 src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Brooke_Strategy	Exploit the foe's weakness.	Buscar los puntos débiles.
 src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Brooke_Pokemon	Balance is crucial.	Un equipo equilibrado.
 src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Brooke_Intro1	My goal is to become the	Mi meta es convertirme en
-src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Brooke_Intro2	POKéMON CHAMPION.	CAMPEONA Pokémon.
+src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Brooke_Intro2	POKéMON CHAMPION.	CAMPEONA POKéMON.
 src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Wilton_Strategy	Upset the opponent.	Fastidiar al oponente.
 src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Wilton_Pokemon	Type doesn't matter.	El tipo no importa.
 src/data/text/match_call_messages.h::gText_MatchCallCooltrainer_Wilton_Intro1	I'm a top student at the	Soy de los mejores en la
@@ -2077,7 +2077,7 @@ src/data/union_room.h::sText_ChooseLeaderMultiBattle	Please choose the LEADER\nf
 src/data/union_room.h::sText_ChooseTrainerToTradeWith	Please choose the TRAINER to\ntrade with.	Selecciona a un ENTRENADOR\npara realizar un intercambio.
 src/data/union_room.h::sText_ChooseTrainerToShareWonderCards	Please choose the TRAINER who is\nsharing WONDER CARDS.	Selecciona al ENTRENADOR que\ncomparte TARJETAS MISTERIOSAS.
 src/data/union_room.h::sText_ChooseTrainerToShareWonderNews	Please choose the TRAINER who is\nsharing WONDER NEWS.	Selecciona al ENTRENADOR que\ncomparte NOTICIAS MISTERIOSAS.
-src/data/union_room.h::sText_ChooseLeaderPokemonJump	Jump with mini POKéMON!\nPlease choose the LEADER.	¡SALTO Pokémon!\nSelecciona al LÍDER.
+src/data/union_room.h::sText_ChooseLeaderPokemonJump	Jump with mini POKéMON!\nPlease choose the LEADER.	¡SALTO POKéMON!\nSelecciona al LÍDER.
 src/data/union_room.h::sText_ChooseLeaderBerryCrush	BERRY CRUSH!\nPlease choose the LEADER.	¡MACHACABAYAS!\nSelecciona al LÍDER.
 src/data/union_room.h::sText_ChooseLeaderBerryPicking	DODRIO BERRY-PICKING!\nPlease choose the LEADER.	¡DODRIO A POR BAYAS!\nSelecciona al LÍDER.
 src/data/union_room.h::sText_ChooseLeaderBerryBlender	BERRY BLENDER!\nPlease choose the LEADER.	¡LICUABAYAS!\nSelecciona al LÍDER.
@@ -2112,7 +2112,7 @@ src/data/union_room.h::sText_Chat	CHAT	CHARLA
 src/data/union_room.h::sText_Cards	CARDS	TARJETAS
 src/data/union_room.h::sText_WonderCards	WONDER CARDS	TARJETAS MIST.
 src/data/union_room.h::sText_WonderNews	WONDER NEWS	NOTICIAS MIST.
-src/data/union_room.h::sText_PokemonJump	POKéMON JUMP	SALTO Pokémon
+src/data/union_room.h::sText_PokemonJump	POKéMON JUMP	SALTO POKéMON
 src/data/union_room.h::sText_BerryCrush	BERRY CRUSH	MACHACABAYAS
 src/data/union_room.h::sText_BerryPicking	BERRY-PICKING	A POR BAYAS
 src/data/union_room.h::sText_Search	SEARCH	BUSCAR
@@ -2322,7 +2322,7 @@ src/follower_helper.c::sCondMsg51	{STR_VAR_1} is sniffing at the open\nair.	{STR
 src/follower_helper.c::sCondMsg52	The breeze ruffled {STR_VAR_1}\nand it looked pleased.	La brisa ha despeinado a {STR_VAR_1},\nque parece encantarle.
 src/follower_helper.c::sCondMsg53	Your POKéMON took a deep breath of\nfresh air.	Tu Pokémon ha respirado hondo\npara tomar aire fresco.
 src/item_use.c::sText_CantDismountBike	You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}	¡No puedes bajarte de la BICI aquí!{PAUSE_UNTIL_PRESS}
-src/item_use.c::sText_HubPassCantUseHere	The HUB PASS won't respond here.{PAUSE_UNTIL_PRESS}	El Pase del Hub no funciona aquí.{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_HubPassCantUseHere	The HUB PASS won't respond here.{PAUSE_UNTIL_PRESS}	El Pase Mundial no funciona aquí.{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_HubPassNotUnlocked	PROF. BIRCH has not cleared\nyour international trip yet.{PAUSE_UNTIL_PRESS}	El PROF. ABEDUL aún no ha aprobado\ntu viaje internacional.{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_ItemFinderNearby	Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}	¿Eh?\n¡El zahorí está reaccionando!\p¡Debe de haber un objeto enterrado\npor aquí!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_ItemFinderOnTop	Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}	¡Oh!\n¡El zahorí vibra con fuerza!{PAUSE_UNTIL_PRESS}
@@ -2332,12 +2332,12 @@ src/item_use.c::sText_PowderQty	POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}	Cant.
 src/item_use.c::sText_BootedUpTM	Booted up a TM.	Activaste una MT.
 src/item_use.c::sText_BootedUpHM	Booted up an HM.	Activaste una MO.
 src/item_use.c::sText_TMHMContainedVar1	It contained\n{STR_VAR_1}.\pTeach {STR_VAR_1}\nto a POKéMON?	Contiene\n{STR_VAR_1}.\p¿Quieres enseñar {STR_VAR_1}\na un Pokémon?
-src/item_use.c::sText_UsedVar2WildLured	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}	{PLAYER} usó\n{STR_VAR_2}.\pAtraerá a los Pokémon salvajes.{PAUSE_UNTIL_PRESS}
-src/item_use.c::sText_UsedVar2WildRepelled	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}	{PLAYER} usó\n{STR_VAR_2}.\pAhuyentará a los Pokémon salvajes.{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_UsedVar2WildLured	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}	{PLAYER} ha usado\n{STR_VAR_2}.\pAtraerá a los Pokémon salvajes.{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_UsedVar2WildRepelled	{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}	{PLAYER} ha usado\n{STR_VAR_2}.\pAhuyentará a los Pokémon salvajes.{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_PlayedPokeFluteCatchy	Played the POKé FLUTE.\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}	Tocaste la Pokéflauta.\p¡Vaya melodía pegadiza!{PAUSE_UNTIL_PRESS}
 src/item_use.c::sText_PlayedPokeFlute	Played the POKé FLUTE.	Tocaste la Pokéflauta.
-src/item_use.c::sText_PokeFluteAwakenedMon	The POKé FLUTE awakened sleeping\nPOKéMON.{PAUSE_UNTIL_PRESS}	La Pokéflauta despertó a los\nPokémon dormidos.{PAUSE_UNTIL_PRESS}
-src/item_use.c::sText_HubPassConfirm	Warp to the WORLD TRANSIT hub?\pThis is a one-way trip - you'll\nre-enter through the hub gates,\lnot back here.	¿Ir al Hub de Tránsito Mundial?\pEs un viaje solo de ida: volverás\na entrar por las puertas del Hub,\lno a este lugar.
+src/item_use.c::sText_PokeFluteAwakenedMon	The POKé FLUTE awakened sleeping\nPOKéMON.{PAUSE_UNTIL_PRESS}	La Pokéflauta ha despertado a los\nPokémon dormidos.{PAUSE_UNTIL_PRESS}
+src/item_use.c::sText_HubPassConfirm	Warp to the WORLD TRANSIT hub?\pThis is a one-way trip - you'll\nre-enter through the hub gates,\lnot back here.	¿Ir a Tránsito Mundial?\pEs un viaje solo de ida: volverás\na entrar por sus puertas,\lno a este lugar.
 src/item_use.c::sText_HubTeamUnavailable	This team cannot be remembered safely.\nCheck the party and PC before travel.	No es seguro recordar este equipo.\nRevisa el equipo y el PC antes de ir.
 src/item_use.c::sText_CantThrowPokeBall_TwoMons	Cannot throw a ball!\nThere are two Pokémon out there!\p	¡No puedes lanzar la Poké Ball!\n¡Hay dos Pokémon en combate!\p
 src/item_use.c::sText_CantThrowPokeBall_SemiInvulnerable	Cannot throw a ball!\nThere's no Pokémon in sight!\p	¡No puedes lanzar la Poké Ball!\n¡No hay ningún Pokémon a la vista!\p
@@ -2361,7 +2361,7 @@ src/landmark.c::Landmark_WeatherInstitute	WEATHER INSTITUTE	INST. METEOROLÓGICO
 src/landmark.c::Landmark_MeteorFalls	METEOR FALLS	CASCADA METEORO
 src/landmark.c::Landmark_TunnelersRestHouse	TUNNELER'S RESTHOUSE	POSADA del TUNELERO
 src/landmark.c::Landmark_RusturfTunnel	RUSTURF TUNNEL	TÚNEL FERVERGAL
-src/landmark.c::Landmark_PokemonDayCare	POKéMON DAY CARE	GUARDERÍA Pokémon
+src/landmark.c::Landmark_PokemonDayCare	POKéMON DAY CARE	GUARDERÍA POKéMON
 src/landmark.c::Landmark_SafariZoneEntrance	SAFARI ZONE ENTRANCE	ENTRADA al SAFARI
 src/landmark.c::Landmark_MtPyre	MT. PYRE	MONTE PÍRICO
 src/landmark.c::Landmark_ShoalCave	SHOAL CAVE	CUEVA CARDUMEN
@@ -2792,7 +2792,7 @@ src/pokemon_storage_system.c::sMessages[MSG_HOLDING_POKE]	You're holding a POKé
 src/pokemon_storage_system.c::sMessages[MSG_WHICH_ONE_WILL_TAKE]	Which one will you take?	¿Cuál quieres llevar?
 src/pokemon_storage_system.c::sMessages[MSG_CANT_RELEASE_EGG]	You can't release an EGG.	No puedes soltar un huevo.
 src/pokemon_storage_system.c::sMessages[MSG_CONTINUE_BOX]	Continue BOX operations?	¿Hacer más cambios?
-src/pokemon_storage_system.c::sMessages[MSG_CAME_BACK]	{DYNAMIC 0} came back!	¡{DYNAMIC 0} volvió!
+src/pokemon_storage_system.c::sMessages[MSG_CAME_BACK]	{DYNAMIC 0} came back!	¡{DYNAMIC 0} ha vuelto!
 src/pokemon_storage_system.c::sMessages[MSG_WORRIED]	Was it worried about you?	¿Estaba preocupado por ti?
 src/pokemon_storage_system.c::sMessages[MSG_PLEASE_REMOVE_MAIL]	Please remove the MAIL.	Por favor, borra el correo.
 src/pokemon_storage_system.c::sMessages[MSG_GIVE_TO_MON]	GIVE to a POKéMON?	¿Dar a un Pokémon?
@@ -3174,7 +3174,7 @@ src/strings.c::gText_HTHeight	HT	Altura
 src/strings.c::gText_WTWeight	WT	Peso
 src/strings.c::gText_SearchingPleaseWait	Searching…\nPlease wait.	Buscando…\nEspera un instante.
 src/strings.c::gText_SearchCompleted	Search completed.	Búsqueda realizada.
-src/strings.c::gText_NoMatchingPkmnWereFound	No matching POKéMON were found.	No se encontraron Pokémon coincidentes.
+src/strings.c::gText_NoMatchingPkmnWereFound	No matching POKéMON were found.	No hay Pokémon que coincidan.
 src/strings.c::gText_SearchForPkmnBasedOnParameters	Search for POKéMON based on\nselected parameters.	Buscar Pokémon según los\nparámetros seleccionados.
 src/strings.c::gText_SwitchPokedexListings	Switch POKéDEX listings.	Cambiar el orden de la Pokédex.
 src/strings.c::gText_ReturnToPokedex	Return to the POKéDEX.	Volver a la Pokédex.
@@ -3262,7 +3262,7 @@ src/strings.c::gText_PressAnyDpadKey	Press any {DPAD_NONE} key\nto register item
 src/strings.c::gText_DadsAdvice	DAD's advice…\n{PLAYER}, there's a time and place for\leverything!{PAUSE_UNTIL_PRESS}	Consejo de Papá:\n¡{PLAYER}, cada cosa en su\lmomento!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_ElmsAdvice	ELM's advice…\n{PLAYER}, there's a time and place for\leverything!{PAUSE_UNTIL_PRESS}	Consejo de ELM…\n¡{PLAYER}, cada cosa tiene su\lmomento y su lugar!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_OakForbidsUseOfItemHere	OAK: {PLAYER}!\nThis isn't the time to use that!{PAUSE_UNTIL_PRESS}	OAK: ¡{PLAYER}!\n¡No es momento de usar eso!{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_PlayerUsedVar2	{PLAYER} used the\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}	{PLAYER} usó\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_PlayerUsedVar2	{PLAYER} used the\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}	{PLAYER} ha usado\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_RepelEffectsLingered	But the effects of a REPEL\nlingered from earlier.{PAUSE_UNTIL_PRESS}	Pero el Repelente que usaste \nantes sigue haciendo efecto.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_LureEffectsLingered	But the effects of a Lure\nlingered from earlier.{PAUSE_UNTIL_PRESS}	Pero el Cebo que usaste \nantes sigue haciendo efecto.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_BoxFull	The BOX is full.{PAUSE_UNTIL_PRESS}	Las cajas están llenas.{PAUSE_UNTIL_PRESS}
@@ -3332,36 +3332,36 @@ src/strings.c::gText_SwitchedPkmnItem	The {STR_VAR_2} was taken and\nreplaced wi
 src/strings.c::gText_PkmnHoldingItemCantHoldMail	This POKéMON is holding an\nitem. It cannot hold MAIL.{PAUSE_UNTIL_PRESS}	Este Pokémon lleva un objeto.\nNo puede llevar una carta.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_MailTransferredFromMailbox	MAIL was transferred from\nthe MAILBOX.{PAUSE_UNTIL_PRESS}	Se ha enviado la carta\ndesde el buzón.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_BagFullCouldNotRemoveItem	The BAG is full. The POKéMON's\nitem could not be removed.{PAUSE_UNTIL_PRESS}	Mochila llena. El Pokémon no\npudo desprenderse del objeto.{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_PkmnLearnedMove3	{STR_VAR_1} learned\n{STR_VAR_2}!	¡{STR_VAR_1} aprendió\n{STR_VAR_2}!
+src/strings.c::gText_PkmnLearnedMove3	{STR_VAR_1} learned\n{STR_VAR_2}!	¡{STR_VAR_1} ha aprendido\n{STR_VAR_2}!
 src/strings.c::gText_PkmnLearnedMove4	{STR_VAR_1} learned\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} ha aprendido\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnCantLearnMove	{STR_VAR_1} and {STR_VAR_2}\nare not compatible.\p{STR_VAR_2} can't be\nlearned.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} y {STR_VAR_2}\nson incompatibles.\pNo puede aprender\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnNeedsToReplaceMove	{STR_VAR_1} wants to learn the\nmove {STR_VAR_2}.\pHowever, {STR_VAR_1} already\nknows four moves.\pShould a move be deleted and\nreplaced with {STR_VAR_2}?	{STR_VAR_1} quiere aprender el\nmovimiento {STR_VAR_2}.\pPero {STR_VAR_1} ya conoce\ncuatro movimientos.\p¿Quieres sustituir uno de esos\nmovimientos por {STR_VAR_2}?
 src/strings.c::gText_StopLearningMove2	Stop trying to teach\n{STR_VAR_2}?	¿Deja de aprender\n{STR_VAR_2}?
-src/strings.c::gText_MoveNotLearned	{STR_VAR_1} did not learn the\nmove {STR_VAR_2}.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} no aprendió \n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_MoveNotLearned	{STR_VAR_1} did not learn the\nmove {STR_VAR_2}.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} no ha aprendido \n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_WhichMoveToForget	Which move should be forgotten?{PAUSE_UNTIL_PRESS}	¿Qué movimiento debe olvidar?{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_12PoofForgotMove	1, {PAUSE 15}2, and{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd…{PAUSE_UNTIL_PRESS}	1, {PAUSE 15}2, y{PAUSE 15} … {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}¡puf!\p{STR_VAR_1} olvidó cómo \nutilizar {STR_VAR_2}.\pY…{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_12PoofForgotMove	1, {PAUSE 15}2, and{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p{STR_VAR_1} forgot how to\nuse {STR_VAR_2}.\pAnd…{PAUSE_UNTIL_PRESS}	1, {PAUSE 15}2, y{PAUSE 15} … {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}¡puf!\p{STR_VAR_1} ha olvidado cómo \nutilizar {STR_VAR_2}.\pY…{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnAlreadyKnows	{STR_VAR_1} already knows\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya conoce\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnHPRestoredByVar2	{STR_VAR_1}'s HP was restored\nby {STR_VAR_2} point(s).{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ha recuperado\n{STR_VAR_2} PS.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnCuredOfPoison	{STR_VAR_1} was cured of its\npoisoning.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se ha curado \ndel envenenamiento.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnCuredOfParalysis	{STR_VAR_1} was cured of\nparalysis.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se ha curado de\nla parálisis.{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_PkmnWokeUp2	{STR_VAR_1} woke up.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se despertó.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_PkmnWokeUp2	{STR_VAR_1} woke up.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se ha despertado.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnBurnHealed	{STR_VAR_1}'s burn was healed.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya no está quemado.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnFrostbiteHealed	{STR_VAR_1}'s frostbite was healed.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya no está congelado.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnThawedOut	{STR_VAR_1} was thawed out.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya no está\ncongelado.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PPWasRestored	PP was restored.{PAUSE_UNTIL_PRESS}	PP restaurados.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnRegainhedHealth	{STR_VAR_1} regained health.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ha recuperado PS.{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_PkmnBecameHealthy	{STR_VAR_1} became healthy.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} recuperó su estado.{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_PkmnBecameHealthy	{STR_VAR_1} became healthy.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ha recuperado la salud.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_MovesPPIncreased	{STR_VAR_1}'s PP increased.{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} tiene más PP!{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_PkmnElevatedToLvVar2	{STR_VAR_1} was elevated to\nLv. {STR_VAR_2}.	{STR_VAR_1} subió al \nnivel {STR_VAR_2}.
-src/strings.c::gText_PkmnGainedExp	{STR_VAR_1} gained {STR_VAR_2} Exp. Points!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} ganó {STR_VAR_2} Puntos de Experiencia!{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_PkmnGainedExpAndElevatedToLvVar3	{STR_VAR_1} gained {STR_VAR_2} Exp. Points\nand was elevated to Lv. {STR_VAR_3}!	¡{STR_VAR_1} ganó {STR_VAR_2} Puntos de Experiencia\ny subió al Nv. {STR_VAR_3}!
+src/strings.c::gText_PkmnElevatedToLvVar2	{STR_VAR_1} was elevated to\nLv. {STR_VAR_2}.	{STR_VAR_1} ha subido al \nnivel {STR_VAR_2}.
+src/strings.c::gText_PkmnGainedExp	{STR_VAR_1} gained {STR_VAR_2} Exp. Points!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} ha ganado\n{STR_VAR_2} Puntos de Experiencia!{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_PkmnGainedExpAndElevatedToLvVar3	{STR_VAR_1} gained {STR_VAR_2} Exp. Points\nand was elevated to Lv. {STR_VAR_3}!	¡{STR_VAR_1} ha ganado {STR_VAR_2} Exp.\ny ha subido al Nv. {STR_VAR_3}!
 src/strings.c::gText_PkmnBaseVar2StatIncreased	{STR_VAR_1}'s base {STR_VAR_2}\nstat was raised.{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} tiene más\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnFriendlyBaseVar2Fell	{STR_VAR_1} turned friendly.\nThe base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se ha vuelto amable.\n¡Pero tiene menos {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnAdoresBaseVar2Fell	{STR_VAR_1} adores you!\nThe base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}	{STR_VAR_1} te adora.\n¡Pero tiene menos {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnFriendlyBaseVar2CantFall	{STR_VAR_1} turned friendly.\nThe base {STR_VAR_2} can't fall!{PAUSE_UNTIL_PRESS}	{STR_VAR_1} se ha vuelto amable.\n¡Y no va a perder {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnSnappedOutOfConfusion	{STR_VAR_1} snapped out of its\nconfusion.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya no está\nconfuso.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PkmnGotOverInfatuation	{STR_VAR_1} got over its\ninfatuation.{PAUSE_UNTIL_PRESS}	{STR_VAR_1} ya no está\nenamorado.{PAUSE_UNTIL_PRESS}
-src/strings.c::gText_PkmnTransformed	{STR_VAR_1} transformed!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} se transformó!{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_PkmnTransformed	{STR_VAR_1} transformed!{PAUSE_UNTIL_PRESS}	¡{STR_VAR_1} se ha transformado!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_ThrowAwayItem	Throw away this\n{STR_VAR_1}?	¿Tirar {STR_VAR_1}?
 src/strings.c::gText_ItemThrownAway	The {STR_VAR_1}\nwas thrown away.{PAUSE_UNTIL_PRESS}	Has tirado:\n{STR_VAR_1}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_TeachWhichPokemon2	Teach which POKéMON?	¿A qué Pokémon enseñárselo?
@@ -3750,7 +3750,7 @@ src/strings.c::gText_LeaderLeftEndingChat	The LEADER, {DYNAMIC 0}, has\nleft, en
 src/strings.c::gText_RegisteredTextChangedOKToSave	The registered text has been changed.\nIs it okay to save the game?	Se ha cambiado el texto registrado.\n¿Quieres guardar la partida?
 src/strings.c::gText_AlreadySavedFile_Chat	There is already a saved file.\nIs it okay to overwrite it?	Ya hay una partida guardada.\n¿Quieres sobrescribirla?
 src/strings.c::gText_SavingDontTurnOff_Chat	SAVING…\nDON'T TURN OFF THE POWER.	Guardando…\nNo apagues la consola.
-src/strings.c::gText_PlayerSavedGame_Chat	{DYNAMIC 0} saved the game.	{DYNAMIC 0} guardó la partida.
+src/strings.c::gText_PlayerSavedGame_Chat	{DYNAMIC 0} saved the game.	{DYNAMIC 0} ha guardado la partida.
 src/strings.c::gText_IfLeaderLeavesChatEnds	If the LEADER leaves, the chat\nwill end. Is that okay?	Si el líder se desconecta,\nse acabará el chat, ¿de acuerdo?
 src/strings.c::gText_Hello	HELLO	¡Hola!
 src/strings.c::gText_Pokemon2	POKéMON	Pokémon
@@ -3947,7 +3947,7 @@ src/strings.c::gText_Kanto	KANTO	KANTO
 src/strings.c::gText_Johto	JOHTO	JOHTO
 src/strings.c::gText_XWillBeSentToY	{STR_VAR_2} will be\nsent to {STR_VAR_1}.	{STR_VAR_2} se enviará a {STR_VAR_1}.
 src/strings.c::gText_ByeByeVar1	Bye-bye, {STR_VAR_2}!	¡Adiós, {STR_VAR_2}!
-src/strings.c::gText_XSentOverY	{STR_VAR_1} sent over {STR_VAR_3}.	{STR_VAR_1} envió a {STR_VAR_3}.
+src/strings.c::gText_XSentOverY	{STR_VAR_1} sent over {STR_VAR_3}.	{STR_VAR_1} ha enviado a {STR_VAR_3}.
 src/strings.c::gText_TakeGoodCareOfX	Take good care of {STR_VAR_3}!	¡Cuida bien de {STR_VAR_3}!
 src/strings.c::gText_MaxHP	MAX. HP	PS Máx.
 src/strings.c::gText_Attack	ATTACK	Ataque
@@ -4072,11 +4072,11 @@ src/strings.c::gText_XMinYDotZSec	{STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.	
 src/strings.c::gText_TeachWhichMoveToPkmn	Teach which {STR_VAR_3} to\n{STR_VAR_1}?	¿Enseñar a {STR_VAR_1} qué\n{STR_VAR_3}?
 src/strings.c::gText_MoveRelearnerTeachMoveConfirm	Teach {STR_VAR_2}?	¿Le enseñas {STR_VAR_2}?
 src/strings.c::gText_MoveRelearnerTeachMoveConfirmUseTm	Teach {STR_VAR_2}?\nThis will consume one {STR_VAR_3}.	¿Enseñar {STR_VAR_2}?\nSe gastará una {STR_VAR_3}.
-src/strings.c::gText_MoveRelearnerPkmnLearnedMove	{STR_VAR_1} learned\n{STR_VAR_2}!	¡{STR_VAR_1} aprendió\n{STR_VAR_2}!
+src/strings.c::gText_MoveRelearnerPkmnLearnedMove	{STR_VAR_1} learned\n{STR_VAR_2}!	¡{STR_VAR_1} ha aprendido\n{STR_VAR_2}!
 src/strings.c::gText_MoveRelearnerPkmnTryingToLearnMove	{STR_VAR_1} is trying to learn\n{STR_VAR_2}.\pBut {STR_VAR_1} can't learn more\nthan four moves.\pDelete an older move to make\nroom for {STR_VAR_2}?	{STR_VAR_1} intenta\naprender {STR_VAR_2}.\pPero {STR_VAR_1} solo puede\naprender cuatro movimientos.\p¿Quieres borrar un movimiento\npara hacer sitio a {STR_VAR_2}?
 src/strings.c::gText_MoveRelearnerStopTryingToTeachMove	Stop trying to teach\n{STR_VAR_2}?	¿Deja de aprender\n{STR_VAR_2}?
 src/strings.c::gText_MoveRelearnerAndPoof	{PAUSE 32}1, {PAUSE 15}2, and {PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p	{PAUSE 32}1, {PAUSE 15}2 y{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}¡Puf!\p
-src/strings.c::gText_MoveRelearnerPkmnForgotMoveAndLearnedNew	{STR_VAR_1} forgot {STR_VAR_3}.\pAnd…\p{STR_VAR_1} learned {STR_VAR_2}.	{STR_VAR_1} olvidó\n{STR_VAR_3}.\pY…\paprendió {STR_VAR_2}.
+src/strings.c::gText_MoveRelearnerPkmnForgotMoveAndLearnedNew	{STR_VAR_1} forgot {STR_VAR_3}.\pAnd…\p{STR_VAR_1} learned {STR_VAR_2}.	{STR_VAR_1} ha olvidado\n{STR_VAR_3}.\pY…\pha aprendido {STR_VAR_2}.
 src/strings.c::gText_MoveRelearnedPkmnDidNotLearnMove	{STR_VAR_1} did not learn the\nmove {STR_VAR_2}.	{STR_VAR_1} no ha aprendido\n{STR_VAR_2}.
 src/strings.c::gText_MoveRelearnerGiveUp	Give up trying to teach a new\nmove to {STR_VAR_1}?	¿Dejas de enseñar un\nmovimiento nuevo a {STR_VAR_1}?
 src/strings.c::gText_MoveRelearnerStop	Stop trying to learn new\nmoves for {STR_VAR_1}?	¿Dejar de enseñar movimientos\na {STR_VAR_1}?
@@ -4096,7 +4096,7 @@ src/strings.c::gText_Confirm3	Confirm	Confirmar
 src/strings.c::gText_Cancel4	Cancel	Salir
 src/strings.c::gText_CommStandbyAwaitingOtherPlayer	Communication standby…\nAwaiting another player to choose.	Comunicación en espera…\nFalta elegir a un jugador.
 src/strings.c::gText_BattleWasRefused	The battle was refused.{PAUSE 60}	No se ha aceptado el combate.{PAUSE 60}
-src/strings.c::gText_RefusedBattle	Refused the battle.{PAUSE 60}	Rechazó el combate.{PAUSE 60}
+src/strings.c::gText_RefusedBattle	Refused the battle.{PAUSE 60}	Ha rechazado el combate.{PAUSE 60}
 src/strings.c::gText_NoWeather	NO WEATHER	SIN CLIMA
 src/strings.c::gText_Sunny	SUNNY	SOL
 src/strings.c::gText_Sunny2	SUNNY2	SOL 2
