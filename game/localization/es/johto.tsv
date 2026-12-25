@@ -2667,3 +2667,15 @@ src/story_progress.c::sJohtoReady.1	Your Johto journey awaits.	Tu viaje por Joht
 src/story_progress.c::sJohtoReady.2	Visit the Johto gate.	Ve a la puerta de Johto.
 src/story_progress.c::sJohtoReady.3	World Transit: Johto attendant	Tránsito Mundial: personal de Johto
 src/story_progress.c::sJohtoReady.4	The gate takes you to New Bark.	La puerta te lleva a Pueblo Primavera.
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Welcome	Welcome to the POKéATHLON!\nThis is the Hurdle Dash.\pYour first three POKéMON run on their\nown, one in each lane.\pPress Up, Right or Down to make\nthe one in that lane jump.\pJump right before the hurdle to gain\nspeed. Hit it, and you lose it all.\pThe team with the lowest total time\nwins.$	¡Bienvenido al Pokéathlon!\nEsto es Saltaobstáculos.\pTus tres primeros Pokémon corren\nsolos, cada uno en su calle.\pPulsa Arriba, Derecha o Abajo para\nque salte el de esa calle.\pSi saltas justo antes de la valla,\nganas velocidad. Si chocas, la pierdes.\pGana el equipo que menos tiempo\nsume entre los tres.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Ask	Which rivals do you want?$	¿Contra qué rivales quieres correr?$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_NeedThree	You need three POKéMON that\ncan run. Eggs don't count!$	Necesitas tres Pokémon que puedan\ncorrer. ¡Los Huevos no cuentan!$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_First	First place! What a race!$	¡Primer puesto! ¡Menuda carrera!$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Podium	Well run! You were very close.$	¡Buena carrera! Has estado muy cerca.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Last	Last this time… Try jumping a little\ncloser to the hurdles.$	Esta vez, el último… Prueba a saltar\nun poco más cerca de las vallas.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Again	Do you want to run again?$	¿Quieres correr otra vez?$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Bye	Come back whenever you like!$	¡Vuelve cuando quieras!$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Easy	Easy$	Fáciles$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Normal	Normal$	Normales$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Hard	Hard$	Difíciles$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Exit	Exit$	Salir$

@@ -4362,3 +4362,15 @@ src/menu.c::sWeekdayNames[WEEKDAY_WED]	Wednesday	Miércoles
 src/menu.c::sWeekdayNames[WEEKDAY_THU]	Thursday	Jueves
 src/menu.c::sWeekdayNames[WEEKDAY_FRI]	Friday	Viernes
 src/menu.c::sWeekdayNames[WEEKDAY_SAT]	Saturday	Sábado
+src/pokeathlon.c::sText_Speed	Speed	Velocidad
+src/pokeathlon.c::sText_Jump	Jump	Salto
+src/pokeathlon.c::sText_Skill	Skill	Técnica
+src/pokeathlon.c::sText_PressA	Press A	Pulsa A
+src/pokeathlon.c::sText_Results	Results	Resultados
+src/pokeathlon.c::sText_YourTimes	Your times	Tus tiempos
+src/pokeathlon.c::sText_Crashes	Hurdles hit: {STR_VAR_1}	Vallas derribadas: {STR_VAR_1}
+src/pokeathlon.c::sText_Seconds	{STR_VAR_1}.{STR_VAR_2}	{STR_VAR_1},{STR_VAR_2}
+src/pokeathlon.c::sText_Place	{STR_VAR_1}.	{STR_VAR_1}.º
+src/pokeathlon.c::sText_TeamBlue	Blue Team	Equipo azul
+src/pokeathlon.c::sText_TeamGreen	Green Team	Equipo verde
+src/pokeathlon.c::sText_TeamYellow	Yellow Team	Equipo amarillo
