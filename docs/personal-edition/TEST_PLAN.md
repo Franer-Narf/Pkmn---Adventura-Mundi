@@ -1,3 +1,7 @@
+## Entrenadores más difíciles
+
+`test/battle/trainer_scaling.c` tiene veintitrés pruebas y `test/battle/ai/ai_check_viability.c` dos más, sobre bajar la velocidad. `AdventuraTrainerScaling.lua` comprueba los Pokémon al azar y que el rival no pasa dos turnos seguidos sin atacar. `AdventuraExperience.lua` lee de la ROM la experiencia de cada especie, porque los equipos cambian en cada combate. La lista de recorridos no cambia. [Informe](DIFICULTAD.md#comprobaciones)
+
 ## Diálogos en las revanchas
 
 `VsSeekerRematch.lua` comprueba que el entrenador habla antes de la revancha y al perderla, y que cada caso carga la frase que le toca. La lista obligatoria no cambia. [Informe](REVANCHAS.md)

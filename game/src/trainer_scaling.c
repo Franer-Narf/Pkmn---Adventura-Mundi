@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "data.h"
 #include "move.h"
+#include "party_menu.h"
 #include "pokemon.h"
 #include "random.h"
 #include "trainer_scaling.h"
@@ -13,6 +14,13 @@
 #define TRAINER_LEVEL_SPREAD          2   // Levels each Pokemon may differ from its trainer's roll
 #define FIRST_RIVAL_MAX_LEVELS_BELOW  2   // Levels the first rival battle may stay below the strongest member
 
+#define MAX_TRAINER_EVOLUTIONS         2
+#define MAX_GROWTH_TARGETS             8
+#define FIRST_SPECIAL_EVOLUTION_LEVEL  30  // With a stone, a trade or friendship
+#define SECOND_SPECIAL_EVOLUTION_LEVEL 36
+#define OUTGROWN_MOVES_LEVELS          10  // Levels above the original from which written moves are replaced
+#define TRAINER_STRONG_MOVES           3   // Attacks of different types; the other slot may keep a status move
+
 // The authored level of a team's strongest member places it between the start and the end of its tier.
 struct TrainerTierRule
 {
@@ -22,18 +30,34 @@ struct TrainerTierRule
     struct TrainerTraining last;
 };
 
+// The strongest attacks each level allows: TMs and tutors for everyone, and any attack for Leaders and stronger bosses.
+static const struct TrainerMovePowerLimit { u8 lastLevel; u8 taught; u8 leader; } sTrainerMovePowerLimits[] =
+{
+    {15, 0, 60},
+    {25, 60, 60},
+    {35, 80, 70},
+    {45, 100, 90},
+    {MAX_LEVEL, UINT8_MAX, UINT8_MAX},
+};
+
 #define FIXED_IVS(iv) iv, iv
 
 // IVs, and percentages of MAX_TOTAL_EVS spread over the six stats.
 static const struct TrainerTierRule sTrainerTierRules[] =
 {
-    [TRAINER_TIER_VILLAIN]     = { 9, 44, {0, 2, 0},            {0, 2, 20}},
-    [TRAINER_TIER_ORDINARY]    = { 5, 45, {3, 13, 15},          {3, 13, 45}},
-    [TRAINER_TIER_LEADER]      = {15, 46, {FIXED_IVS(14), 45},  {FIXED_IVS(17), 55}},
-    [TRAINER_TIER_ELITE_FOUR]  = {49, 55, {FIXED_IVS(18), 55},  {FIXED_IVS(21), 65}},
-    [TRAINER_TIER_CHAMPION]    = {58, 63, {FIXED_IVS(22), 65},  {FIXED_IVS(25), 75}},
+    [TRAINER_TIER_VILLAIN]     = { 9, 44, {2, 4, 10},           {2, 4, 30}},
+    [TRAINER_TIER_ORDINARY]    = { 5, 45, {8, 18, 45},          {8, 18, 55}},
+    [TRAINER_TIER_RIVAL]       = {15, 46, {FIXED_IVS(19), 55},  {FIXED_IVS(22), 65}},
+    [TRAINER_TIER_LEADER]      = {15, 46, {FIXED_IVS(19), 55},  {FIXED_IVS(22), 65}},
+    [TRAINER_TIER_ELITE_FOUR]  = {49, 55, {FIXED_IVS(23), 65},  {FIXED_IVS(26), 75}},
+    [TRAINER_TIER_CHAMPION]    = {58, 63, {FIXED_IVS(27), 75},  {FIXED_IVS(30), 85}},
     [TRAINER_TIER_ULTRA_ELITE] = { 1,  2, {FIXED_IVS(31), 100}, {FIXED_IVS(31), 100}},
 };
+
+#include "data/trainer_extra_mons.h"
+
+// Chances, in percent, of one, two, three and four extra Pokémon.
+static const u8 sExtraMonChances[MAX_TRAINER_EXTRA_MONS] = {15, 40, 35, 10};
 
 struct TrainerLevelBand
 {
@@ -46,9 +70,9 @@ static const struct TrainerLevelRange sTrainerLevelRange = {85, 110};
 static const struct TrainerLevelBand sTrainerLevelBands[] =
 {
     {{85, 89}, 5},
-    {{90, 94}, 15},
-    {{95, 105}, 60},
-    {{106, 110}, 20},
+    {{90, 94}, 25},
+    {{95, 105}, 35},
+    {{106, 110}, 35},
 };
 static const struct TrainerLevelRange sBossLevelRange = {95, 110};
 // Bosses are usually above the player instead of even.
@@ -57,7 +81,7 @@ static const struct TrainerLevelBand sBossLevelBands[] =
     {{95, 105}, 25},
     {{106, 110}, 75},
 };
-static const struct TrainerLevelRange sBossAceLevelRange = {110, 110};
+static const struct TrainerLevelRange sBossAceLevelRange = {113, 113};
 
 static u32 GetLowerTrainerLevel(u32 reference, const struct TrainerLevelRange *range)
 {
@@ -141,6 +165,11 @@ enum TrainerTier GetTrainerClassTier(enum TrainerClassID trainerClass)
     case TRAINER_CLASS_TEAM_ROCKET_FRLG:
     case TRAINER_CLASS_BOSS_FRLG:
         return TRAINER_TIER_VILLAIN;
+    case TRAINER_CLASS_RIVAL:
+    case TRAINER_CLASS_RIVAL_EARLY_FRLG:
+    case TRAINER_CLASS_RIVAL_LATE_FRLG:
+    case TRAINER_CLASS_RIVAL_JOHTO:
+        return TRAINER_TIER_RIVAL;
     case TRAINER_CLASS_LEADER:
     case TRAINER_CLASS_LEADER_FRLG:
     case TRAINER_CLASS_LEADER_JOHTO:
@@ -158,10 +187,16 @@ enum TrainerTier GetTrainerClassTier(enum TrainerClassID trainerClass)
     }
 }
 
-// Gym leaders, the Elite Four and Champions.
+// Everyone but ordinary Trainers: villains, rivals, Gym leaders, the Elite Four and Champions.
 bool32 IsBossTrainerClass(enum TrainerClassID trainerClass)
 {
-    return GetTrainerClassTier(trainerClass) >= TRAINER_TIER_LEADER;
+    return GetTrainerClassTier(trainerClass) != TRAINER_TIER_ORDINARY;
+}
+
+// The friends found on the road, who use the Rival class.
+bool32 IsCompanionTrainer(u16 trainerId)
+{
+    return trainerId >= TRAINER_COMPANION_MAY_TREECKO && trainerId <= TRAINER_COMPANION_ETHAN;
 }
 
 // Facility opponents use their own numbering, so their IDs say nothing about who they are.
@@ -173,7 +208,7 @@ static bool32 IsFacilityBattle(void)
 // Red, Steven and Blue's rematch are optional, repeatable and the last challenge. Their classes do not tell.
 enum TrainerTier GetTrainerTier(u16 trainerId)
 {
-    if (IsFacilityBattle())
+    if (IsFacilityBattle() || IsCompanionTrainer(trainerId))
         return TRAINER_TIER_ORDINARY;
     switch (trainerId)
     {
@@ -190,7 +225,7 @@ enum TrainerTier GetTrainerTier(u16 trainerId)
 
 bool32 IsBossTrainer(u16 trainerId)
 {
-    return GetTrainerTier(trainerId) >= TRAINER_TIER_LEADER;
+    return GetTrainerTier(trainerId) != TRAINER_TIER_ORDINARY;
 }
 
 // The rival on Route 103, whose starter always has the type advantage.
@@ -453,15 +488,367 @@ void TrainTrainerParty(struct Pokemon *party, enum TrainerTier tier)
     }
 }
 
+// Pokémon that evolve without a level, such as with a stone or a trade, do it at these ones.
+static u32 GetGrowthLevel(const struct Evolution *evolution, bool32 isSecondStage)
+{
+    if (evolution->method == EVO_LEVEL && evolution->param > 1)
+        return evolution->param;
+    return isSecondStage ? SECOND_SPECIAL_EVOLUTION_LEVEL : FIRST_SPECIAL_EVOLUTION_LEVEL;
+}
+
+// The species that this one has become by a level. Several targets are told apart by the personality.
+enum Species GetGrownSpecies(enum Species species, u32 level, u32 personality)
+{
+    for (u32 stage = 0; stage < MAX_TRAINER_EVOLUTIONS; stage++)
+    {
+        const struct Evolution *evolutions = GetSpeciesEvolutions(species);
+        enum Species targets[MAX_GROWTH_TARGETS];
+        bool32 isSecondStage = GetSpeciesPreEvolution(species) != SPECIES_NONE;
+        u32 count = 0, lowest = MAX_LEVEL + 1;
+
+        if (evolutions == NULL)
+            break;
+        // The earliest level wins, so a stone never beats a Pokémon's usual evolution.
+        for (u32 i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+        {
+            u32 growthLevel = GetGrowthLevel(&evolutions[i], isSecondStage);
+
+            if (evolutions[i].method == EVO_NONE || !IsSpeciesEnabled(evolutions[i].targetSpecies) || growthLevel > lowest)
+                continue;
+            if (growthLevel < lowest)
+            {
+                lowest = growthLevel;
+                count = 0;
+            }
+            if (count < ARRAY_COUNT(targets))
+                targets[count++] = evolutions[i].targetSpecies;
+        }
+        if (count == 0 || level < lowest)
+            break;
+        species = targets[(personality >> 8) % count];
+    }
+    return species;
+}
+
+// Attacks that need luck, a setup or several turns to be worth their power.
+static bool32 IsUnreliableTrainerMove(enum Move move)
+{
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_FOCUS_PUNCH:
+    case EFFECT_DREAM_EATER:
+    case EFFECT_BELCH:
+    case EFFECT_BIDE:
+    case EFFECT_SNORE:
+    case EFFECT_FALSE_SWIPE:
+    case EFFECT_ROLLOUT:
+    case EFFECT_FUTURE_SIGHT:
+    case EFFECT_HIDDEN_POWER:
+    case EFFECT_FIRST_TURN_ONLY:
+    case EFFECT_SPIT_UP:
+    case EFFECT_STEAL_ITEM:
+    case EFFECT_FLING:
+    case EFFECT_NATURAL_GIFT:
+    case EFFECT_LAST_RESORT:
+    case EFFECT_SYNCHRONOISE:
+        return TRUE;
+    default:
+        return IsExplosionMove(move)
+            || MoveHasAdditionalEffectSelf(move, MOVE_EFFECT_RAGE)
+            || MoveHasAdditionalEffectSelf(move, MOVE_EFFECT_THRASH)
+            || MoveHasAdditionalEffect(move, MOVE_EFFECT_UPROAR);
+    }
+}
+
+static u32 GetTrainerMovePower(enum Move move)
+{
+    u32 power = GetMovePower(move);
+
+    if (power <= 1)
+        return 0;
+    if (IsMultiHitMove(move))
+        return power * 3;
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_TWO_TURNS_ATTACK:
+    case EFFECT_SOLAR_BEAM:
+    case EFFECT_SEMI_INVULNERABLE:
+        return power / 2;
+    default:
+        return MoveHasAdditionalEffectSelf(move, MOVE_EFFECT_RECHARGE) ? power / 2 : power;
+    }
+}
+
+static u32 GetTrainerMoveScore(enum Species species, enum Move move)
+{
+    u32 power = GetTrainerMovePower(move);
+    enum Type type = GetMoveType(move);
+
+    if (power == 0 || IsUnreliableTrainerMove(move))
+        return 0;
+    if (GetMoveAccuracy(move) != 0)
+        power = power * GetMoveAccuracy(move) / 100;
+    if (GetMoveCategory(move) == DAMAGE_CATEGORY_PHYSICAL)
+        power *= gSpeciesInfo[species].baseAttack;
+    else
+        power *= gSpeciesInfo[species].baseSpAttack;
+    if (type == gSpeciesInfo[species].types[0] || type == gSpeciesInfo[species].types[1])
+        power += power / 2;
+    return power;
+}
+
+static const struct TrainerMovePowerLimit *GetTrainerMovePowerLimit(u32 level)
+{
+    u32 i = 0;
+
+    while (level > sTrainerMovePowerLimits[i].lastLevel)
+        i++;
+    return &sTrainerMovePowerLimits[i];
+}
+
+struct TrainerMoveSearch
+{
+    enum Species species;
+    u32 excludedTypes; // One bit for each type
+    u32 minPower;      // Not included
+    enum Move best;
+    u32 bestScore;
+};
+
+static void ConsiderTrainerMove(struct TrainerMoveSearch *search, enum Move move, u32 maxPower)
+{
+    if (GetMovePower(move) > maxPower || GetTrainerMovePower(move) <= search->minPower || search->excludedTypes & (1u << GetMoveType(move)))
+        return;
+
+    u32 score = GetTrainerMoveScore(search->species, move);
+    if (score > search->bestScore)
+    {
+        search->best = move;
+        search->bestScore = score;
+    }
+}
+
+// Its best attack from the levels it has been through and from the TMs and tutors its species can use.
+static void FindBestTrainerMove(struct TrainerMoveSearch *search, u32 level, bool32 isLeader)
+{
+    const struct TrainerMovePowerLimit *limit = GetTrainerMovePowerLimit(level);
+    u32 maxPower = isLeader ? limit->leader : UINT8_MAX;
+
+    for (enum Species form = search->species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(form);
+
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        {
+            if (learnset[i].level <= level)
+                ConsiderTrainerMove(search, learnset[i].move, maxPower);
+        }
+    }
+
+    const u16 *teachable = GetSpeciesTeachableLearnset(search->species);
+    for (u32 i = 0; teachable[i] != MOVE_UNAVAILABLE; i++)
+        ConsiderTrainerMove(search, teachable[i], min(maxPower, limit->taught));
+}
+
+// Its strongest attacks of different types, in place of its least useful moves.
+static void TeachStrongestMoves(struct Pokemon *mon, enum Species species, u32 level, bool32 isLeader)
+{
+    enum Move taught[TRAINER_STRONG_MOVES] = {MOVE_NONE};
+    struct TrainerMoveSearch search = {.species = species};
+
+    for (u32 i = 0; i < TRAINER_STRONG_MOVES; i++)
+    {
+        search.best = MOVE_NONE;
+        search.bestScore = 0;
+        FindBestTrainerMove(&search, level, isLeader);
+        if (search.best == MOVE_NONE)
+            break;
+        taught[i] = search.best;
+        search.excludedTypes |= 1u << GetMoveType(search.best);
+
+        u32 slot, worstSlot = 0, worstScore = UINT32_MAX;
+        for (slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move known = GetMonData(mon, MON_DATA_MOVE1 + slot);
+            u32 score = GetTrainerMoveScore(species, known);
+            bool32 isTaught = FALSE;
+
+            if (known == search.best || known == MOVE_NONE)
+                break;
+            for (u32 k = 0; k < i; k++)
+                isTaught |= known == taught[k];
+            if (!isTaught && score < worstScore)
+            {
+                worstSlot = slot;
+                worstScore = score;
+            }
+        }
+        SetMonMoveSlot(mon, search.best, slot < MAX_MON_MOVES ? slot : worstSlot);
+    }
+}
+
+// Trades each written attack for a stronger one of its type, so the team keeps the plan it was written with.
+static void ImproveWrittenMoves(struct Pokemon *mon, enum Species species, u32 level, bool32 isLeader)
+{
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        enum Move known = GetMonData(mon, MON_DATA_MOVE1 + slot);
+        struct TrainerMoveSearch search = {
+            .species = species,
+            .excludedTypes = ~(1u << GetMoveType(known)),
+            .minPower = GetTrainerMovePower(known),
+            .bestScore = GetTrainerMoveScore(species, known),
+        };
+
+        if (search.bestScore == 0 || GetMovePriority(known) > 0)
+            continue;
+        FindBestTrainerMove(&search, level, isLeader);
+        if (search.best != MOVE_NONE && !MonKnowsMove(mon, search.best))
+            SetMonMoveSlot(mon, search.best, slot);
+    }
+}
+
+static bool32 HasInitialMoveset(struct Pokemon *mon)
+{
+    struct Pokemon initial = *mon;
+
+    GiveMonInitialMoveset(&initial);
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        if (GetMonData(mon, MON_DATA_MOVE1 + slot) != GetMonData(&initial, MON_DATA_MOVE1 + slot))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// Evolves a scaled Pokémon that is above its original level and gives it better moves. Moves written for a similar
+// level are only improved. The attacks of Leaders and stronger bosses have a lower power limit.
+void GrowTrainerMon(struct Pokemon *mon, u32 authoredLevel, bool32 hasInitialMoveset, bool32 isLeader)
+{
+    enum Species species = GetValidBattlePartySpecies(mon);
+    u32 level = mon->level;
+
+    if (species == SPECIES_NONE)
+        return;
+
+    enum Species grown = level <= authoredLevel ? species : GetGrownSpecies(species, level, GetMonData(mon, MON_DATA_PERSONALITY));
+    if (grown != species)
+    {
+        SetMonData(mon, MON_DATA_SPECIES, &grown);
+        EvolutionRenameMon(mon, species, grown);
+        SetMonData(mon, MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[grown].growthRate][level]);
+        CalculateMonStats(mon);
+        if (mon->hp != 0)
+            SetMonData(mon, MON_DATA_HP, &mon->maxHP);
+    }
+    if (hasInitialMoveset || level >= authoredLevel + OUTGROWN_MOVES_LEVELS)
+    {
+        GiveMonInitialMoveset(mon);
+        TeachStrongestMoves(mon, grown, level, isLeader);
+    }
+    else
+    {
+        ImproveWrittenMoves(mon, grown, level, isLeader);
+    }
+}
+
+static bool32 HasLaterMagikarp(struct Pokemon *party, u32 slot)
+{
+    while (++slot < PARTY_SIZE)
+    {
+        if (GetValidBattlePartySpecies(&party[slot]) == SPECIES_MAGIKARP)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static u32 RollExtraMonCount(void)
+{
+    u32 roll = RandomUniformDefault(RNG_NONE, 0, 99);
+    u32 index = 0;
+
+    while (index < ARRAY_COUNT(sExtraMonChances) - 1 && roll >= sExtraMonChances[index])
+        roll -= sExtraMonChances[index++];
+    return index + 1;
+}
+
+// Each battle adds some of the Trainer's extra Pokémon, as far as they fit, just before the last member.
+// Returns how many it added.
+u32 AddExtraTrainerMons(struct Pokemon *party, u16 trainerId)
+{
+    enum Species extras[MAX_TRAINER_EXTRA_MONS];
+    // Two Trainers side by side bring half a team each.
+    u32 room = gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS ? MULTI_PARTY_SIZE : PARTY_SIZE;
+    u32 size = 0, available = 0;
+
+    if (trainerId >= ARRAY_COUNT(sTrainerExtraMons))
+        return 0;
+    while (size < PARTY_SIZE && GetValidBattlePartySpecies(&party[size]) != SPECIES_NONE)
+        size++;
+    while (available < MAX_TRAINER_EXTRA_MONS && sTrainerExtraMons[trainerId][available] != SPECIES_NONE)
+    {
+        extras[available] = sTrainerExtraMons[trainerId][available];
+        available++;
+    }
+    if (size == 0 || size >= room || available == 0)
+        return 0;
+
+    u32 level = party[size - 1].level;
+    u32 count = RollExtraMonCount();
+
+    count = min(count, min(available, room - size));
+    for (u32 i = 0; i < count; i++)
+    {
+        u32 pick = RandomUniformDefault(RNG_NONE, 0, available - 1);
+
+        party[size] = party[size - 1];
+        ZeroMonData(&party[size - 1]);
+        CreateRandomMon(&party[size - 1], extras[pick], level);
+        extras[pick] = extras[--available];
+        size++;
+    }
+    return count;
+}
+
 void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
 {
     bool32 isBoss = IsBossTrainer(trainerId);
+    bool32 isFirstRival = IsFirstRivalBattle(trainerId);
+    bool32 isLeader = GetTrainerTier(trainerId) >= TRAINER_TIER_LEADER;
+    u32 extras = IsFacilityBattle() ? 0 : AddExtraTrainerMons(party, trainerId);
+    u32 last = PARTY_SIZE - 1;
+    u32 authoredLevels[PARTY_SIZE];
+    bool32 hasInitialMoveset[PARTY_SIZE];
 
-    if (!IsFacilityBattle() && !IsFirstRivalBattle(trainerId))
+    while (last != 0 && GetValidBattlePartySpecies(&party[last]) == SPECIES_NONE)
+        last--;
+
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        bool32 isExtra = slot < last && slot + extras >= last;
+
+        // Extra Pokémon come as the first stage of their line at any level. Leaders, the Elite Four and Champions
+        // keep the species written for them.
+        authoredLevels[slot] = isExtra ? 0 : isLeader ? MAX_LEVEL : party[slot].level;
+        hasInitialMoveset[slot] = isExtra || (GetValidBattlePartySpecies(&party[slot]) != SPECIES_NONE && HasInitialMoveset(&party[slot]));
+    }
+
+    if (!IsFacilityBattle() && !isFirstRival)
         TrainTrainerParty(party, GetTrainerTier(trainerId));
 
-    if (IsFirstRivalBattle(trainerId))
+    if (isFirstRival)
         ScaleFirstRivalParty(party);
     else
         ScaleTrainerParty(party, GetTrainerLevelReference(isBoss), isBoss);
+
+    if (IsFacilityBattle() || isFirstRival)
+        return;
+
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        // Only the last Magikarp of a fisherman's team becomes a Gyarados.
+        if (GetValidBattlePartySpecies(&party[slot]) == SPECIES_MAGIKARP && HasLaterMagikarp(party, slot))
+            continue;
+        GrowTrainerMon(&party[slot], authoredLevels[slot], hasInitialMoveset[slot], isLeader);
+    }
 }

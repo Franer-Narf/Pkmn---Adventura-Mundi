@@ -4,7 +4,7 @@
 -- cancel-partner refund in HandleInputChooseAction (src/battle_controller_player.c) adds the item
 -- back whenever it is consumable, so every BAG -> ball -> B round grew the stack by one.
 --
--- The trainer double comes from the debug Trainers menu (Trainer 1 + Trainer 2, one Pokemon each).
+-- The trainer double comes from the debug Trainers menu (Trainer 1 + Trainer 2, left with one Pokemon each).
 -- The player's two Pokemon come from createmon, as givemon makes them. Turn 1 is real input: the
 -- left Pokemon uses Psychic on a foe, the right one Splash, so one foe faints and a Poke Ball may
 -- be thrown. Then, with real input: BAG, the Balls pocket, the ball, USE; on the right Pokemon's
@@ -102,7 +102,14 @@ local function startTrainerDouble()
   tapDown(4); F.press("A", 3); F.idle(30)
   F.press("Down", 3); F.idle(16)
   F.press("A", 3)
-  return waitFor(function() return inBattle() and F.battlers() >= 4 end, 1500)
+  if not waitFor(function() return inBattle() and F.battlers() >= 4 end, 1500) then return false end
+  -- Each battle adds Pokemon to the Trainers' teams. Without reserves, the first one to faint leaves one foe.
+  for _, trainer in ipairs({1, 3}) do
+    for slot = 1, PARTY_SIZE - 1 do
+      F.w16(S.gParties + (trainer * PARTY_SIZE + slot) * S.Pokemon.size + S.Pokemon.hp, 0)
+    end
+  end
+  return true
 end
 
 local function steer(b, want)
@@ -184,6 +191,8 @@ F.run(function()
   F.check("it is a trainer double", (fl & B_DOUBLE) ~= 0 and (fl & B_TRAINER) ~= 0, string.format("flags=%X", fl))
 
   F.check("turn 1: left action menu", waitAction(0))
+  -- The Trainers' Pokemon evolve for their level, so Psychic alone may not be enough.
+  for _, foe in ipairs({1, 3}) do F.w16(S.gBattleMons + foe * BM.size + BM.hp, 1) end
   fight(0, 0)
   F.check("turn 1: right action menu", waitAction(2, 300))
   fight(2, 1)
@@ -222,6 +231,9 @@ F.run(function()
   F.check("control: the cancelled Potion came back", qty(ITEM_POTION) == pot0, string.format("%d -> %d", pot0, qty(ITEM_POTION)))
 
   -- The ball turn itself: blocked by the trainer, not consumed.
+  -- Full HP again, so that the left Pokemon lasts the foe's turn.
+  F.w16(S.gBattleMons + BM.hp, F.r16(S.gBattleMons + BM.maxHP))
+  F.w16(S.gParties + S.Pokemon.hp, F.r16(S.gParties + S.Pokemon.maxHP))
   local b1 = qty(ITEM_POKE_BALL)
   F.check("thrown: the ball was accepted", useFromBag("thrown", POCKET_BALLS, false))
   F.check("thrown: right action menu", waitAction(2, 300))

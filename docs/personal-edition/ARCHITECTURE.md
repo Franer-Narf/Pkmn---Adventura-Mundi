@@ -12,7 +12,7 @@ El límite se decide en `include/config/species_enabled.h`, `pokemon.h` y `battl
 
 ## Dificultad de líderes y entrenadores
 
-`GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, da a cada clase la frecuencia con la que usa su mejor ataque, y `BattleAI_ChooseMoveIndex()` la sortea en cada turno. `TRAINER_ITEM_COPIES` dobla los objetos al empezar el combate. `GetTrainerTier()`, en `src/trainer_scaling.c`, asigna a cada rival uno de seis grupos, `sTrainerTierRules` da a cada grupo sus IV y EV, y `ScaleOpponentParty()` los aplica antes de ajustar el nivel. [Informe](DIFICULTAD.md#datos-técnicos)
+`GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, da a cada clase la frecuencia con la que usa su mejor ataque, y `BattleAI_ChooseMoveIndex()` la sortea en cada turno. `TRAINER_ITEM_COPIES` dobla los objetos al empezar el combate. `GetTrainerTier()`, en `src/trainer_scaling.c`, asigna a cada rival uno de seis grupos, `sTrainerTierRules` da a cada grupo sus IV y EV, y `ScaleOpponentParty()` los aplica antes de ajustar el nivel. La misma función añade Pokémon al azar, desde `src/data/trainer_extra_mons.h`, y `GrowTrainerMon()` hace evolucionar al equipo y le da mejores ataques. `AvoidStatusMovesInARow()` revisa la elección de la IA solo en los combates de campaña. No se guarda nada nuevo. [Informe](DIFICULTAD.md#datos-técnicos)
 
 ## Amanecer y clima en Hoenn y Kanto
 

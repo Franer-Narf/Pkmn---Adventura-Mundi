@@ -2350,6 +2350,18 @@ s32 ProtectChecks(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Mov
 }
 
 // stat stages
+// Lowering the Speed of a target that already moves after the whole side doesn't give any
+static bool32 IsLoweringSpeedUseless(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+{
+    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
+    enum BattlerId partner = GetPartnerBattler(battlerAtk);
+
+    if (HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_ELECTRO_BALL))
+        return FALSE;
+    return AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, DONT_CONSIDER_PRIORITY)
+        && (!HasPartner(battlerAtk) || AI_IsFaster(partner, battlerDef, MOVE_NONE, predictedMove, DONT_CONSIDER_PRIORITY));
+}
+
 bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct AiLogicData *aiData, enum Stat stat)
 {
     if (gBattleMons[battlerDef].statStages[stat] == MIN_STAT_STAGE)
@@ -2407,13 +2419,7 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
     }
 
     if (stat == STAT_SPEED)
-    {
-        enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
-        // If AI is faster and doesn't have any mons left, lowering speed doesn't give any
-        return !(AI_IsFaster(battlerAtk, battlerDef, move, predictedMove, DONT_CONSIDER_PRIORITY)
-            && CountUsablePartyMons(battlerAtk) == 0
-            && !HasBattlerSideMoveWithEffect(battlerAtk, EFFECT_ELECTRO_BALL));
-    }
+        return !IsLoweringSpeedUseless(battlerAtk, battlerDef, move);
 
     return TRUE;
 }
@@ -2456,7 +2462,7 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
     {
         enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
         if (AI_IsSlower(battlerAtk, battlerDef, MOVE_NONE, predictedMove, DONT_CONSIDER_PRIORITY)
-        || AI_IsSlower(GetPartnerBattler(battlerAtk), battlerDef, MOVE_NONE, predictedMove, DONT_CONSIDER_PRIORITY))
+        || (HasPartner(battlerAtk) && AI_IsSlower(GetPartnerBattler(battlerAtk), battlerDef, MOVE_NONE, predictedMove, DONT_CONSIDER_PRIORITY)))
             tempScore += DECENT_EFFECT;
         break;
     }
@@ -6620,6 +6626,9 @@ bool32 AI_CanAnyStatChange(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 st.stage = -1 * st.stage;
 
             st.stage = AI_GetAdjustedStatStage(battlerDef, move, st.stage);
+
+            if (stat == STAT_SPEED && st.stage < 0 && !IsBattlerAlly(battlerAtk, battlerDef) && IsLoweringSpeedUseless(battlerAtk, battlerDef, move))
+                continue;
 
             if (CanStatChange(&cv, &st))
                 return TRUE;

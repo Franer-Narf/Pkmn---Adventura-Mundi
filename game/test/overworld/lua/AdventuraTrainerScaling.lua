@@ -4,7 +4,7 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraTrainerScaling")
 
 local trainer = {calvin = 318, calvinRematch = 328, roxanne = 265, tateLiza = 271,
-  brendan = 520, sidney = 261, wallace = 335, brawly = 266, aquaGrunt = 10, steven = 804}
+  brendan = 520, sidney = 261, wallace = 335, brawly = 266, aquaGrunt = 10, rival = 593, steven = 804}
 local species = {alakazam = 65, geodude = 74, golem = 76, raichu = 26, xatu = 178,
   treecko = 252, poochyena = 261, mightyena = 262, nosepass = 299, latias = 380,
   lunatone = 337, solrock = 338, claydol = 344, cradily = 346, armaldo = 348,
@@ -144,8 +144,10 @@ local function frontier(mode)
   script(bytes)
 end
 
-local function awaitBattle()
+-- `lastMove` stands for the move that the opponent has just used.
+local function awaitBattle(lastMove)
   for i = 1, 5000 do
+    if lastMove then F.w16(S.gLastMoves + 2, lastMove) end
     if F.cb2() == (S.BattleMainCB2 & ~1) then
       local controller = F.r32(S.gBattlerControllerFuncs) & ~1
       for _, action in ipairs(S.ActionInputFunctions) do
@@ -184,24 +186,40 @@ local function verifyRoster(label, trainerId, expected, lower, upper)
 end
 
 -- The two strongest valid members are Lv50 and Lv25. Three quarters of the way up is 44,
--- raised to 90% of the strongest, so the reference is 45. Bosses use 95%, which gives 48.
+-- raised to 90% of the strongest, so the reference is 45. Bosses use 95%, which gives 48. Their ace is at 113%.
+-- `expected` is the whole roster, or the last member and how many others may join at random.
 local function verifyTeam(label, trainerId, expected)
-  local result = verifyRoster(label, trainerId, expected, 39, 49)
-  local _, levels = roster(trainerId)
+  local whole = type(expected) ~= "table" and expected or nil
+  local result = verifyRoster(label, trainerId, whole, 39, 49)
+  local actual, levels = roster(trainerId)
+  if type(expected) == "table" then
+    F.check(label .. ": evolved last member after one to " .. expected.extras .. " others",
+      #levels >= 2 and #levels <= expected.extras + 1 and actual:match("(%d+)$") == tostring(expected.last), actual)
+  end
   table.sort(levels)
   F.check(label .. ": one roll for the team, two levels either way",
     #levels > 0 and levels[#levels] - levels[1] <= 4, result)
   return result
 end
 
-local function verifyBoss(label, trainerId, expected)
+-- `expected` is the whole roster, or the written one with some others before its last member.
+local function verifyBoss(label, trainerId, expected, extras)
   local actual, levels, healthy = roster(trainerId)
+  if extras then
+    local first, ace = expected:match("^(.*),(%d+)$")
+    local _, commas = actual:gsub(",", "")
+    local _, written = expected:gsub(",", "")
+    F.check(label .. ": one to " .. extras .. " others before the ace",
+      actual:sub(1, #first + 1) == first .. "," and actual:match("(%d+)$") == ace
+      and commas > written and commas <= written + extras, actual)
+    expected = nil
+  end
   local result = table.concat(levels, ",")
   local bounded = #levels > 1
   for slot = 1, #levels - 1 do bounded = bounded and levels[slot] >= 46 and levels[slot] <= levels[#levels] end
   if expected then F.check(label .. ": existing species and order", actual == expected, actual) end
   F.check(label .. ": team from 46 to the ace", bounded, result)
-  F.check(label .. ": ace at 53", #levels > 0 and levels[#levels] == 53, result)
+  F.check(label .. ": ace at 55", #levels > 0 and levels[#levels] == 55, result)
   F.check(label .. ": initial HP recomputed to maximum", healthy)
   return result
 end
@@ -297,9 +315,9 @@ F.run(function()
   end
 
   if atBattle("Calvin", function() trainerBattle(trainer.calvin) end) then
-    local original = verifyTeam("Calvin", 1, tostring(species.poochyena))
+    local original = verifyTeam("Calvin", 1, {last = species.mightyena, extras = 4})
     F.check("Calvin looks for the best move", enemyAI() == 7, tostring(enemyAI()))
-    verifyTraining("Calvin", 1, 3, 13, 12)
+    verifyTraining("Calvin", 1, 8, 18, 38)
     -- Keep the fight going while exercising a genuine command/turn, and change
     -- the player's reference in the party only. Enemy level writes are never used.
     F.w8(party(0, 2) + S.Pokemon.level, 90)
@@ -311,11 +329,12 @@ F.run(function()
   -- The same turn with different random sequences shows how often each move is chosen. Each roll
   -- also gives the Trainer new levels and IVs.
   local intro = F.out .. "intro.ss"
-  local function choices(label, id, rolls)
+  local function choices(label, id, rolls, lastMove)
     rolls = rolls or 1
     local foe = S.gBattleMons + S.BattlePokemon.size
     local count, most, total = {}, 0, rolls == 1 and 60 or rolls * 20
     for roll = 1, rolls do
+      local inRoll, favourite = {}, 0 -- each roll brings other Pokemon, with their own best move
       client.loadstate(start)
       F.w32(S.gRngValue, 0x427 * roll)
       trainerBattle(id)
@@ -327,20 +346,28 @@ F.run(function()
       for seed = 1, total // rolls do
         client.loadstate(intro)
         F.w32(S.gRngValue, seed * 0x9E3779B1 & 0xFFFFFFFF)
-        if not awaitBattle() then break end
+        if not awaitBattle(lastMove) then break end
         F.idle(30)
         local move = F.r16(S.gChosenMoveByBattler + 2)
         count[move] = (count[move] or 0) + 1
-        most = math.max(most, count[move])
+        inRoll[move] = (inRoll[move] or 0) + 1
+        favourite = math.max(favourite, inRoll[move])
       end
+      most = most + favourite
     end
     local detail = {}
     for move, times in pairs(count) do detail[#detail + 1] = move .. "x" .. times end
     F.L("  " .. label .. " first moves " .. table.concat(detail, " "))
     return most * 100 // total, table.concat(detail, " ")
   end
-  local often, detail = choices("Calvin", trainer.calvin)
+  local often, detail = choices("Calvin", trainer.calvin, 3)
   F.check("Calvin usually, but not always, uses the best move", often >= 70 and often < 100, detail)
+  -- Mightyena's moves without damage: Sand Attack (28), Howl (336) and Odor Sleuth (316).
+  local function withoutDamage(text)
+    return (" " .. text):match(" 28x") or (" " .. text):match(" 336x") or (" " .. text):match(" 316x")
+  end
+  _, detail = choices("Calvin after Howl", trainer.calvin, 3, 336)
+  F.check("Calvin never spends two turns in a row without attacking", detail ~= "" and not withoutDamage(detail), detail)
   often, detail = choices("Sidney", 261)
   F.check("Sidney always uses the best move", often == 100, detail)
   -- Xatu, beside Claydol, is immune to Earthquake (move 89). Psychic also knocks out one of the two
@@ -359,12 +386,12 @@ F.run(function()
 
   local firstRoll
   if atBattle("Roxanne with old Hard bit", function() trainerBattle(trainer.roxanne) end) then
-    firstRoll = verifyBoss("Roxanne normal", 1, "74,347,345,299")
+    firstRoll = verifyBoss("Roxanne normal", 1, "74,347,345,299", 2)
     F.check("Roxanne retains the normal AI flags", enemyAI() == 7, tostring(enemyAI()))
-    verifyTraining("Roxanne", 1, 14, 14, 38)
+    verifyTraining("Roxanne", 1, 19, 19, 46)
   end
   if atBattle("Roxanne with old Easy bit", function() var(legacyDifficulty, 0); trainerBattle(trainer.roxanne) end, 0x711) then
-    local secondRoll = verifyBoss("Roxanne later battle", 1, "74,347,345,299")
+    local secondRoll = verifyBoss("Roxanne later battle", 1, "74,347,345,299", 2)
     F.check("subsequent battle rolls separately", firstRoll ~= nil and secondRoll ~= firstRoll)
   end
   if atBattle("Roxanne while the player levels up", function()
@@ -408,28 +435,33 @@ F.run(function()
     verifyTeam("Brendan", 1, tostring(species.treecko))
   end
   if atBattle("Brawly", function() trainerBattle(trainer.brawly) end) then
-    verifyBoss("Brawly", 1, "214,286,302,296")
-    verifyTraining("Brawly", 1, 14, 14, 39)
+    verifyBoss("Brawly", 1, "214,286,302,296", 2)
+    verifyTraining("Brawly", 1, 19, 19, 47)
   end
   if atBattle("Team Aqua grunt", function() trainerBattle(trainer.aquaGrunt) end) then
-    verifyTraining("Team Aqua grunt", 1, 0, 2, 0)
+    verifyBoss("Team Aqua grunt", 1, nil)
+    verifyTraining("Team Aqua grunt", 1, 2, 4, 8)
+  end
+  if atBattle("Rustboro rival", function() trainerBattle(trainer.rival) end) then
+    verifyBoss("Rustboro rival", 1, nil)
+    verifyTraining("Rustboro rival", 1, 19, 19, 46)
   end
   if atBattle("Tate and Liza", function() trainerBattle(trainer.tateLiza) end) then
     F.check("gym battle is doubles", F.battlers() == 4 and F.battleFlags() & 1 ~= 0)
     verifyBoss("double gym roster", 1, "344,178,337,326,97,338")
-    verifyTraining("Tate and Liza", 1, 17, 17, 45)
+    verifyTraining("Tate and Liza", 1, 22, 22, 54)
   end
   if atBattle("two trainers", function() trainerBattle(trainer.calvin, trainer.calvinRematch) end) then
-    verifyTeam("first trainer in doubles", 1, tostring(species.poochyena))
-    verifyTeam("second trainer in doubles", 3, tostring(species.mightyena))
+    verifyTeam("first trainer in doubles", 1, {last = species.mightyena, extras = 2})
+    verifyTeam("second trainer in doubles", 3, {last = species.mightyena, extras = 2})
   end
   if atBattle("Sidney", function() trainerBattle(trainer.sidney) end) then
     verifyBoss("Elite Four", 1, "262,275,332,342,229,359")
-    verifyTraining("Elite Four", 1, 18, 18, 46)
+    verifyTraining("Elite Four", 1, 23, 23, 55)
   end
   if atBattle("Wallace", function() trainerBattle(trainer.wallace) end) then
     verifyBoss("Champion", 1, nil)
-    verifyTraining("Champion", 1, 22, 22, 55)
+    verifyTraining("Champion", 1, 27, 27, 63)
     local _, levels = roster(1)
     F.check("champion has six opponents", #levels == 6)
   end

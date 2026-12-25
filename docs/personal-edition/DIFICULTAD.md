@@ -1,6 +1,8 @@
 # Dificultad de líderes y entrenadores
 
-Franer revisó la dificultad el 23 de diciembre de 2026, porque el comienzo resultaba sencillo: solo había perdido un combate y ganó a Petra sin prepararse. Aprobó los cambios con las tablas de antes y después delante. Después pidió que los rivales duros siguieran siendo duros: Vito y Leti y Plubio recuperan la fuerza que se les había rebajado, y Sixto y Fátima suben.
+Franer volvió a subir la dificultad el 25 de diciembre de 2026, tras jugar la v2.0 hasta Petra. Es lo que describen las secciones «Pokémon de los entrenadores», «Movimientos sin daño» e «IV y EV».
+
+Franer revisó la dificultad por primera vez el 23 de diciembre de 2026, porque el comienzo resultaba sencillo: solo había perdido un combate y ganó a Petra sin prepararse. Aprobó los cambios con las tablas de antes y después delante. Después pidió que los rivales duros siguieran siendo duros: Vito y Leti y Plubio recuperan la fuerza que se les había rebajado, y Sixto y Fátima suben.
 
 ## Qué cambia
 
@@ -12,31 +14,63 @@ Franer revisó la dificultad el 23 de diciembre de 2026, porque el comienzo resu
 | Quién | Elige el mejor ataque |
 |---|---|
 | Entrenadores normales | 85 % |
-| Equipos Magma, Aqua y Rocket, y rivales | 90 % |
-| Líderes de gimnasio | 95 % |
+| Equipos Magma, Aqua y Rocket | 90 % |
+| Líderes de gimnasio y rivales | 95 % |
 | Alto Mando, Campeones y Ultra Élites | 100 % |
 
 Los entrenadores normales que ya buscaban siempre el mejor ataque siguen igual, y también los ayudantes y el primer combate contra el rival de Hoenn. Battle Net, el Frente Batalla, las bases secretas y los combates por cable conservan sus reglas.
 
 Norman, el Campeón, los líderes de Kanto y Johto y las revanchas conservan su equipo.
 
+## Pokémon de los entrenadores
+
+En la v2.0, un entrenador subía de nivel sin evolucionar ni aprender nada: un Poochyena de nivel 5 llegaba al 40 con Placaje y Aullido.
+
+- **Evolución.** Los Pokémon de los entrenadores normales, los rivales y los equipos Magma, Aqua y Rocket evolucionan según el nivel del combate. Los que necesitan piedra, intercambio o amistad lo hacen al nivel 30 en su primera evolución y al 36 en la segunda.
+- **Ataques.** Todos los entrenadores, también los líderes, el Alto Mando y los Campeones, llevan hasta tres ataques fuertes de tipos distintos. El otro movimiento puede ser de estado. Salen de los que la especie aprende por nivel y de las MT y los tutores que puede usar, con el tope de potencia de la tabla.
+- **Ataques escritos a mano.** Un equipo con movimientos propios conserva su estrategia: solo cambia un ataque por otro más fuerte del mismo tipo. Los entrenadores normales, los malos y los rivales pasan a los ataques de su nivel cuando superan en 10 el original.
+- **Pokémon al azar.** En cada combate se añaden uno (15 %), dos (40 %), tres (35 %) o cuatro (10 %), si hay hueco hasta 6. Salen de cuatro especies elegidas para cada entrenador por la región, la ruta, su clase y su tipo. El último del equipo original sigue siendo el último. En los combates contra dos entrenadores, cada uno llega a 3 como máximo.
+- **Líderes.** También los añaden, de su especialidad, y conservan sin evolucionar el equipo escrito.
+- **Sin cambios.** El primer combate contra cada rival no añade Pokémon, y tampoco lo hacen el Alto Mando, los Campeones, los ayudantes, los equipos de 6, Battle Net y el Frente Batalla.
+
+| Nivel del Pokémon | MT y tutores | Cualquier ataque de líderes, Alto Mando y Campeones |
+|---|---|---|
+| Hasta 15 | Ninguno | 60 |
+| 16–25 | 60 | 60 |
+| 26–35 | 80 | 70 |
+| 36–45 | 100 | 90 |
+| 46 o más | Sin tope | Sin tope |
+
+El tope de los líderes solo limita los ataques nuevos; los que ya tenían escritos se quedan. No cuentan como buenos los ataques que dependen de la suerte, de un objeto o de varios turnos, como Poder Oculto, Furia o Premonición. Los Pokémon salvajes no cambian.
+
+Franer pidió que la cantidad no dependiera de los Pokémon que lleve el jugador, «porque quiero que la decisión del jugador repercuta independientemente en la dificultad».
+
+## Movimientos sin daño
+
+Franer avisó de ataques «muy deficientes». En la v2.0, los rivales gastaban en movimientos sin daño más de la mitad de los turnos.
+
+- **Velocidad.** El juego creía siempre que convenía bajarla en los combates individuales, porque contaba con un compañero que no existe. Ahora no la baja a quien ya ataca después.
+- **Nunca dos seguidos.** Tras un movimiento sin daño, el siguiente turno usan el ataque que más daño haga al Pokémon que tienen delante, si tienen alguno útil. Vale para todas las campañas. Las instalaciones y Battle Net conservan sus reglas.
+
+En los mismos combates, los turnos sin atacar bajan del 54 % al 28 %.
+
 ## IV y EV
 
-En el juego de partida, los rivales no tenían EV y la mayoría de los entrenadores tenía menos de 5 IV. Franer fijó unos primeros valores el 23 de diciembre de 2026, los suavizó para la v1.4 y ese mismo día los cambió por estos seis grupos. Antes de publicarlos los suavizó un poco más, salvo los Malos y los Ultra Élites. Los porcentajes son sobre 510 EV por Pokémon, repartidos por igual entre las seis estadísticas.
+En el juego de partida, los rivales no tenían EV y la mayoría de los entrenadores tenía menos de 5 IV. Franer fijó unos primeros valores el 23 de diciembre de 2026, los suavizó para la v1.4 y ese mismo día los cambió por estos seis grupos. Antes de publicarlos los suavizó un poco más, salvo los Malos y los Ultra Élites. El 25 de diciembre sumó 2 IV y 10 puntos de EV a todos los rangos. Después sumó otros 3 IV de los entrenadores normales para arriba, fijó en el 45 % el mínimo de EV de un entrenador normal y puso a los rivales con los líderes. Los Ultra Élites ya estaban al máximo. Los porcentajes son sobre 510 EV por Pokémon, repartidos por igual entre las seis estadísticas.
 
 | Grupo | IV | EV | EV por estadística | Nivel original del más fuerte, del principio al final del grupo |
 |---|---|---|---|---|
-| Malos: equipos Magma, Aqua y Rocket, con administradores y jefes | De 0 a 2, al azar | 0–20 % | De 0 a 17 | 9–44 |
-| Entrenadores normales y rivales | De 3 a 13, al azar | 15–45 % | De 12 a 38 | 5–45 |
-| Líderes de gimnasio | De 14 a 17 | 45–55 % | De 38 a 46 | 15–46 |
-| Alto Mando | De 18 a 21 | 55–65 % | De 46 a 55 | 49–55 |
-| Campeones | De 22 a 25 | 65–75 % | De 55 a 63 | 58–63 |
+| Malos: equipos Magma, Aqua y Rocket, con administradores y jefes | De 2 a 4, al azar | 10–30 % | De 8 a 25 | 9–44 |
+| Entrenadores normales | De 8 a 18, al azar | 45–55 % | De 38 a 46 | 5–45 |
+| Rivales y líderes de gimnasio | De 19 a 22 | 55–65 % | De 46 a 55 | 15–46 |
+| Alto Mando | De 23 a 26 | 65–75 % | De 55 a 63 | 49–55 |
+| Campeones | De 27 a 30 | 75–85 % | De 63 a 72 | 58–63 |
 | Ultra Élites: Rojo, Máximo y la revancha de Azul | 31 | 100 % | 85 | Siempre igual |
 
 - Dentro de cada grupo, los valores crecen con el nivel original del Pokémon más fuerte del equipo. Los IV al azar se sortean una vez por Pokémon.
 - Estos valores sustituyen a los que cada equipo tenía escritos, también en las revanchas y en la Simulación de Líderes.
 - Franer define a los Ultra Élites como combates voluntarios que se repiten y son el último reto. Azul es el Campeón de Kanto y hay que ganarle para superar esa Liga, así que en su primer combate cuenta como Campeón y en los siguientes como Ultra Élite. Franer lo aprobó así.
-- Los Ultra Élites eligen siempre el mejor ataque y su Pokémon estrella sale al 110 %, como los Campeones.
+- Los Ultra Élites eligen siempre el mejor ataque y su Pokémon estrella sale al 113 %, como los Campeones.
 - Máximo, en las Cascadas Meteoro, solo se podía combatir una vez. Ahora repite cada vez que se le habla, como Rojo.
 - El primer combate contra el rival de Hoenn, las salas generadas de Battle Net, el Frente Batalla, las bases secretas y los combates por cable no cambian.
 - Los Pokémon salvajes siguen con IV al azar de 0 a 31 y sin EV.
@@ -169,76 +203,81 @@ Los seis llevan Baya Zidra.
 
 ## Estimación
 
-El equipo 1 es el que llevaba Franer, con Latios. El 2 es Sceptile, Pelipper, Manectric, Machoke, Camerupt y Skarmory, y el 3 es Blaziken, Azumarill, Breloom, Gardevoir, Aggron y Altaria. El programa cambia de Pokémon peor que una persona. En el combate doble de Vito y Leti simula duelos individuales, así que es la cifra menos fiable.
+El 25 de diciembre de 2026 Franer jugó la v2.0 hasta Petra y le resultó «muy fácil todo». Las cifras que había aquí eran erróneas: la simulación daba a los rivales ataques de su nivel que no tenían y suponía que atacaban en todos los turnos. La nueva usa los movimientos reales y la frecuencia de turnos sin atacar medida en 306 combates de mGBA. Con ella, la v2.0 da lo mismo que cuenta Franer.
 
-Victorias con tres curas, en 500 combates simulados por casilla, salvo los de la v1.4, que son 250:
+El equipo es el de su captura: Latios, Marshtomp, Combusken, Grovyle, Poochyena y Eevee, que evolucionan con el nivel. «Latios solo» significa que los demás no combaten, pero cuentan para el nivel. Victorias y vida perdida, sin curas:
 
-| Rival | Equipo 1 en la v1.4 | Equipo 1 | Equipo 2 | Equipo 3 |
+| Rival y nivel original | Latios solo, v2.0 | Latios solo, ahora | Equipo entero, v2.0 | Equipo entero, ahora |
 |---|---|---|---|---|
-| Petra | 4 % | 28 % | 96 % | 0 % |
-| Marcial | 22 % | 57 % | 100 % | 33 % |
-| Erico | 32 % | 62 % | 2 % | 0 % |
-| Candela | 98 % | 100 % | 56 % | 35 % |
-| Norman | 16 % | 59 % | 82 % | 71 % |
-| Alana | 16 % | 48 % | 86 % | 100 % |
-| Vito y Leti | 8 % | 35 % | 17 % | 4 % |
-| Plubio | 28 % | 61 % | 97 % | 68 % |
-| Sixto | 4 % | 37 % | 99 % | 97 % |
-| Fátima | 61 % | 97 % | 52 % | 6 % |
-| Nívea | 14 % | 57 % | 6 % | 5 % |
-| Dracón | 44 % | 63 % | 0 % | 6 % |
-| Campeón | 4 % | 28 % | 24 % | 2 % |
+| Normales, 1–9 | 100 %, 13 % | 97 %, 32 % | 100 %, 3 % | 100 %, 7 % |
+| Normales, 10–19 | 100 %, 8 % | 75 %, 58 % | 100 %, 2 % | 98 %, 18 % |
+| Normales, 20–34 | 99 %, 9 % | 51 %, 73 % | 100 %, 2 % | 90 %, 31 % |
+| Normales, 35 o más | 99 %, 8 % | 60 %, 66 % | 100 %, 2 % | 100 %, 21 % |
+| Equipos Magma, Aqua y Rocket | 99 %, 9 % | 37 %, 85 % | 100 %, 3 % | 83 %, 41 % |
+| Rivales, 1–15 | 100 %, 4 % | 72 %, 51 % | 100 %, 1 % | 99 %, 16 % |
+| Rivales, 16–30 | 92 %, 27 % | 13 %, 94 % | 100 %, 9 % | 48 %, 72 % |
+| Rivales, 31 o más | 100 %, 13 % | 7 %, 99 % | 100 %, 7 % | 90 %, 57 % |
 
-Combates de ruta al nivel 23, solo con Mudkip y Torchic evolucionados y sin curarse, en 1.000 combates por casilla:
+Líderes, Alto Mando y Campeones, con el equipo entero y tres curas. Se dan Petra y los que más cambian:
 
-| Nivel del rival | Victorias | Vida que se pierde |
+| Rival | v2.0 | Ahora |
 |---|---|---|
-| Por debajo | 94 % | 26 % |
-| Parecido | 87 % | 39 % |
-| Por encima | 73 % | 51 % |
+| Petra | 100 %, 21 % | 99 %, 31 % |
+| Marcial | 99 %, 37 % | 51 %, 79 % |
+| Norman | 99 %, 16 % | 17 %, 95 % |
+| Dracón | 100 %, 29 % | 64 %, 88 % |
+| Antón | 97 %, 24 % | 40 %, 75 % |
+| Morti | 100 %, 7 % | 15 %, 78 % |
+| Aníbal | 38 %, 79 % | 4 %, 98 % |
+| Débora | 100 %, 37 % | 58 %, 76 % |
+| Erika | 100 %, 7 % | 55 %, 63 % |
+| Lance, en la revancha de Johto | 91 %, 48 % | 55 %, 77 % |
+| Lance, en la revancha de Kanto | 76 %, 46 % | 53 %, 63 % |
 
-Franer vio las cifras del equipo 1 antes de aprobar la publicación.
+La simulación no cuenta el efecto de los movimientos sin daño, así que el juego puede ser algo más difícil. Misty, Surge, Koga, Blaine y Giovanni siguen siendo fáciles.
 
 ## Datos técnicos
 
 - `GetTrainerClassBestMoveChance()`, en `src/battle_ai_main.c`, reúne las frecuencias. El sorteo se hace en cada turno y en los turnos al azar solo queda activo `AI_FLAG_CHECK_BAD_MOVE`.
+- `AvoidStatusMovesInARow()` y `GetStrongestAttackIndex()`, en `src/battle_ai_main.c`, evitan dos turnos seguidos sin atacar. `IsLoweringSpeedUseless()`, en `src/battle_ai_util.c`, descarta bajar la velocidad.
+- `GrowTrainerMon()` y `AddExtraTrainerMons()`, en `src/trainer_scaling.c`, hacen evolucionar y añaden Pokémon. Las especies están en `src/data/trainer_extra_mons.h`.
+- `TeachStrongestMoves()` e `ImproveWrittenMoves()`, en `src/trainer_scaling.c`, eligen los ataques. Los topes están en `sTrainerMovePowerLimits`.
 - `TRAINER_ITEM_COPIES`, en `include/data.h`, multiplica los objetos al empezar el combate. Los datos de los entrenadores no se tocan.
-- `sTrainerTierRules`, en `src/trainer_scaling.c`, reúne los IV y EV de cada grupo. `GetTrainerTier()` asigna el grupo por la clase, y a Rojo, Máximo y la revancha de Azul por su identificador. `TrainTrainerParty()` aplica los valores antes de ajustar el nivel.
+- `sTrainerTierRules`, en `src/trainer_scaling.c`, reúne los IV y EV de cada grupo. `GetTrainerTier()` asigna el grupo por la clase, salvo a los ayudantes, que cuentan como entrenadores normales, y a Rojo, Máximo y la revancha de Azul por su identificador. `TrainTrainerParty()` aplica los valores antes de ajustar el nivel.
 - Los equipos están en `src/data/trainers.party`.
 - El guardado no cambia.
 
 ## Comprobaciones
 
+Con las ROM de los hashes de abajo, que ya incluyen los [diálogos de las revanchas](REVANCHAS.md):
+
 | Comprobación | Resultado |
 |---|---|
-| `make check TESTS="Trainer"` | 62/62. Quince son de `trainer_scaling.c` |
-| `make check TESTS="AI"` | 424 pasan, 3 fallos ya conocidos y 4 pendientes de escribir. Es de antes de los IV y EV |
-| `AdventuraTrainerScaling.lua`, en las dos ROM | 108/108. Lee los IV y EV de Calvin, Petra, Marcial, un recluta del Equipo Aqua, Vito y Leti, el Alto Mando, el Campeón y Máximo. Calvin repite el mismo turno con 60 secuencias al azar y elige el mejor ataque casi siempre, pero no siempre. Sixto lo elige las 60 veces. Claydol empieza con Terremoto al lado de Xatu en 79 de 80 en la inglesa y en 77 de 80 en la española. Casi todas las demás veces usa Psíquico, que también debilita a uno de los dos rivales |
-| `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `BattleNetForfeit.lua`, `LeaderRematchRegions.lua`, `LevelUpSummary.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
-| `Companions.lua` | 676/676 en la inglesa y 674/674 en la española |
-| `DoubleBattleStress.lua`, en las dos ROM | 331/331 |
-| `LittleCupRules.lua`, en la ROM inglesa | 87/87 |
-| `BadgeSpeechRules.lua`, `BattleBgSpecialScenes.lua`, `BattleYesNoFrames.lua`, `CatchSummaryStress.lua`, `FamilyBattleOptions.lua`, `FrontierRecordedBattle.lua`, `HubPassEliteFour.lua`, `InputSpamStress.lua`, `KantoBerryOldSaves.lua` y `MatchCallRematch.lua`, en la ROM inglesa | PASS |
-| Recorrido temporal con Máximo, en las dos ROM | 7/7. Se le gana tres veces seguidas, las tres pagan y el control vuelve |
+| `make check TESTS="Trainer"` | 68/68. Veintitrés son de `trainer_scaling.c` |
+| `make check TESTS="AI"` | 426 pasan y las 7 restantes ya estaban marcadas como fallos conocidos o pendientes. Dos son nuevas, sobre bajar la velocidad |
+| `AdventuraTrainerScaling.lua`, en las dos ROM | 117/117. Lee niveles, IV, EV y Pokémon añadidos de rutas, líderes, Alto Mando y Campeón, y repite 60 veces un turno posterior a Aullido, en el que Calvin siempre ataca |
+| `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `BattleNetForfeit.lua`, `Companions.lua`, `DoubleBattleStress.lua`, `LeaderRematchRegions.lua`, `LevelUpSummary.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
+| `EconomyStress.lua`, `FamilyBattleOptions.lua`, `FrontierRecordedBattle.lua`, `HubPassEliteFour.lua`, `LanceMultiOutcome.lua`, `LittleCupRules.lua`, `MatchCallRematch.lua` y `VsSeekerRematch.lua`, en la ROM inglesa | PASS |
 | `test/validate-host.py` | 44/44 |
 
-Con los IV y EV y las ROM de los hashes de abajo se repitieron `AdventuraTrainerScaling.lua`, `AdventuraExperience.lua`, `LeaderRematchRegions.lua`, `DoubleBattleStress.lua`, `TrainerDoubleBallRefund.lua`, `BattleNetProcedural.lua`, `BattleNetForfeit.lua`, `LevelUpSummary.lua` y `Companions.lua` en las dos, y `HubPassEliteFour.lua`, `LittleCupRules.lua`, `MatchCallRematch.lua`, `FrontierRecordedBattle.lua` y `FamilyBattleOptions.lua` en la inglesa. Pasan, igual que `test/validate-host.py`. Los demás recorridos son de antes de los IV y EV.
+`AdventuraExperience.lua` y `TrainerDoubleBallRefund.lua` se adaptan porque suponían equipos fijos y que nadie debilita al jugador de un golpe. No eran fallos del juego.
 
 ## Sin comprobar
 
-- Una campaña completa con esta dificultad. La opinión de quien juega decide si Vito y Leti, Sixto, Nívea y el Campeón quedan demasiado duros.
+- Una campaña completa con esta dificultad. La opinión de quien juega decide si Aníbal, Morti, Norman, Antón o Lance quedan demasiado duros.
+- La experiencia que se gana en una campaña. Cada entrenador lleva más Pokémon, así que da más que antes, y los rivales suben con el equipo.
 
 ## Tamaños y hashes
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `1c53d45bc1b4a218fa91bf0593a87e9bb56fb0d0d3df0e4c1780be890173cf07` |
-| ROM española | `2808f02ee5b0c00e6b4f51fd4ebd36b3c165eda73a79466dae250d0d4469aeba` |
+| ROM inglesa | `c8fcc3f8fb5a00ed5c72d5503f90facb1ff98868459d5ba5a241f5a36199c0d1` |
+| ROM española | `01d86fe717927ed79bc04b9836af6a89f411a6d3f559fda95c7837318f66de26` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 23.150.000 B | 23.263.188 B |
-| EWRAM | 239.564 B | 239.564 B |
+| ROM | 21.761.864 B | 21.876.196 B |
+| EWRAM | 239.576 B | 239.576 B |
 | IWRAM | 28.220 B | 28.220 B |
 
-Son de antes de cambiar la versión del menú para la siguiente copia. Las ROM no se publican en el repositorio.
+Las ROM no se publican en el repositorio.
