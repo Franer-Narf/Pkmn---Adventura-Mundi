@@ -255,8 +255,8 @@ CeladonCity_Gym_Text_RematchAsk::
 	.string "the flowers again?$"
 
 CeladonCity_Gym_Text_RematchDefeat::
-	.string "My garden's fragrance\n"
-	.string "has lulled you to sleep.$"
+	.string "Oh, my…\n"
+	.string "My flowers have wilted again.$"
 
 CeladonCity_Gym_Text_RematchPost::
 	.string "How splendid you've\n"

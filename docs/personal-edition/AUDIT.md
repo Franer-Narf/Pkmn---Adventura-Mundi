@@ -468,7 +468,7 @@ El guardado mantiene v16/AMND, tamaños, offsets, dos slots, checksums y `teams[
 
 RF-17 reutiliza el objeto, las animaciones, el contador y los equipos originales. El motor identifica los combates directos desde el comando de eventos. Los scripts indirectos se vinculan a sus entrenadores originales con `tools/gen_vs_seeker_trainers.py`. Al hablar con un entrenador que aceptó se ejecuta un combate normal independiente del script de historia. Conserva composición, IA, variantes, dinero, escalado y EXP. La victoria solo registra las variantes que avanzan una familia de revanchas y retira su solicitud. Los efectos únicos siguen en los scripts originales.
 
-Match Call y PokéNav conservan contactos y diálogos. Las solicitudes se originan en el Buscapelea y las interfaces consultan el estado temporal. Los desafíos de posliga ligados al simulador de Battle Net y sus desbloqueos originales conservan sus rutas propias. Las revanchas del Buscapelea prescinden de sus guiones de premios. Los formatos de competición y las 42 variantes preservadas en 4.2 conservan sus datos.
+Match Call y PokéNav conservan contactos y diálogos. Las solicitudes se originan en el Buscapelea y las interfaces consultan el estado temporal. Los desafíos de posliga ligados al simulador de Battle Net y sus desbloqueos originales conservan sus rutas propias. Las revanchas del Buscapelea prescinden de sus guiones de premios. Desde la v2.1 conservan los diálogos de antes del combate y de derrota ([informe](REVANCHAS.md)). Los formatos de competición y las 42 variantes preservadas en 4.2 conservan sus datos.
 
 | Personaje o grupo | Disponibilidad fuera de la competición y evidencia |
 |---|---|

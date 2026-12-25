@@ -179,8 +179,8 @@ CeruleanCity_Gym_Text_RematchAsk::
 	.string "a second time?$"
 
 CeruleanCity_Gym_Text_RematchDefeat::
-	.string "Hah! I washed you right\n"
-	.string "out to sea!$"
+	.string "You washed me away again!\n"
+	.string "You really are good!$"
 
 CeruleanCity_Gym_Text_RematchPost::
 	.string "Wow, you're the best!\p"

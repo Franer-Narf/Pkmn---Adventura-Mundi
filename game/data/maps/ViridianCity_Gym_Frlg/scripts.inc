@@ -306,8 +306,8 @@ ViridianCity_Gym_Text_RematchAsk::
 	.string "TRAINER once more!$"
 
 ViridianCity_Gym_Text_RematchDefeat::
-	.string "Fwahaha! Still no match\n"
-	.string "for GIOVANNI!$"
+	.string "What?!\n"
+	.string "Beaten again?!$"
 
 ViridianCity_Gym_Text_RematchPost::
 	.string "Bested by the CHAMPION\n"

@@ -1,3 +1,7 @@
+## Diálogos en las revanchas y «Lucha» sin exclamaciones
+
+Las revanchas del Buscarrevanchas tienen diálogo antes del combate y al ganar, en las tres regiones. Los líderes de Kanto ya no presumen de ganar cuando pierden la revancha. En el menú de combate pone «LUCHA». Es la v2.1. [Informe](REVANCHAS.md)
+
 ## Armarios de Villa Raíz y personaje al escribir el nombre
 
 Los armarios de las dos habitaciones de Villa Raíz están apoyados en el suelo, en línea con el resto de los muebles. Al empezar partida, la pantalla del nombre enseña la apariencia elegida, y no siempre la de Hoenn. Es la v2.0. [Informe](ROPA.md#retoques-de-la-v20)

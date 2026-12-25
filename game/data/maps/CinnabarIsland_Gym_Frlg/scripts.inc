@@ -919,8 +919,8 @@ CinnabarIsland_Gym_Text_RematchAsk::
 	.string "once more?$"
 
 CinnabarIsland_Gym_Text_RematchDefeat::
-	.string "Booyah! Burnt to a\n"
-	.string "crisp!$"
+	.string "Burned out again!\n"
+	.string "Not even an ember is left!$"
 
 CinnabarIsland_Gym_Text_RematchPost::
 	.string "Yeeouch! You doused\n"

@@ -169,7 +169,7 @@ data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_MaryPostBattle	
 data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_GymStatue	CELADON POKéMON GYM\nLEADER: ERIKA\pWINNING TRAINERS:\n{RIVAL}$	GIMNASIO POKéMON AZULONA\nLÍDER: ERIKA\pENTRENADORES VENCEDORES:\n{RIVAL}$
 data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_GymStatuePlayerWon	CELADON POKéMON GYM\nLEADER: ERIKA\pWINNING TRAINERS:\n{RIVAL}, {PLAYER}$	GIMNASIO POKéMON AZULONA\nLÍDER: ERIKA\pENTRENADORES VENCEDORES:\n{RIVAL}, {PLAYER}$
 data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_RematchAsk	Welcome back, CHAMPION.\pShall we dance among\nthe flowers again?$	Qué alegría verte de nuevo.\p¿Bailamos otra vez entre las flores?$
-data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_RematchDefeat	My garden's fragrance\nhas lulled you to sleep.$	La fragancia de mi jardín te\nha adormecido.$
+data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_RematchDefeat	Oh, my…\nMy flowers have wilted again.$	Ay, madre…\nMis flores se han vuelto a marchitar.$
 data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_RematchPost	How splendid you've\nbecome.\pMy blossoms yield to you.\nVisit my garden again.$	Qué esplendor has alcanzado.\pMis flores se inclinan ante ti.\nVuelve a visitar mi jardín.$
 data/maps/CeladonCity_Gym_Frlg/scripts.inc::CeladonCity_Gym_Text_RematchDecline	The flowers and I shall\nawait your return.$	Las flores y yo aguardaremos\ntu regreso.$
 data/maps/CeladonCity_Hotel_Frlg/scripts.inc::CeladonCity_Hotel_Text_ThisHotelIsForPeople	POKéMON?\nNo, this is a hotel for people.\pWe're full up, unfortunately.$	¿Pokémon?\nNo, este hotel es para personas.\pPor desgracia, estamos al completo.$
@@ -255,7 +255,7 @@ data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_WeMakePrettyG
 data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_GymStatue	CERULEAN POKéMON GYM\nLEADER: MISTY\pWINNING TRAINERS:\n{RIVAL}$	GIMNASIO POKéMON CELESTE\nLÍDER: MISTY\pENTRENADORES VENCEDORES:\n{RIVAL}$
 data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_GymStatuePlayerWon	CERULEAN POKéMON GYM\nLEADER: MISTY\pWINNING TRAINERS:\n{RIVAL}, {PLAYER}$	GIMNASIO POKéMON CELESTE\nLÍDER: MISTY\pENTRENADORES VENCEDORES:\n{RIVAL}, {PLAYER}$
 data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_RematchAsk	Oh, it's the CHAMPION!\pThink you can handle me\na second time?$	¡Anda, quien ganó la LIGA!\p¿Crees que podrás conmigo otra vez?$
-data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_RematchDefeat	Hah! I washed you right\nout to sea!$	¡Ja! ¡Te ha arrastrado la corriente!$
+data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_RematchDefeat	You washed me away again!\nYou really are good!$	¡Me has vuelto a arrastrar!\n¡Qué bien luchas!$
 data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_RematchPost	Wow, you're the best!\pMy STARMIE never stood\na chance. Splash by!$	¡Guau, eres genial!\pMi STARMIE no ha tenido nada que hacer.\n¡Pásate otro día!$
 data/maps/CeruleanCity_Gym_Frlg/scripts.inc::CeruleanCity_Gym_Text_RematchDecline	Chicken? Come back when\nyou're ready to swim!$	¿Te da miedo? ¡Vuelve cuando estés a\npunto para nadar!$
 data/maps/CeruleanCity_House1_Frlg/scripts.inc::CeruleanCity_House1_Text_BadgesHaveAmazingSecrets	Only skilled TRAINERS can collect\nPOKéMON BADGES.\pI see you have at least one.\pThose BADGES have amazing secrets,\ndid you know?$	Solo los mejores ENTRENADORES reúnen\nMEDALLAS Pokémon.\pVeo que tienes al menos una.\pEsas MEDALLAS guardan secretos\nasombrosos, ¿lo sabías?$
@@ -355,7 +355,7 @@ data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_QuizQuest
 data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_CorrectGoOnThrough	You're absolutely correct!\pGo on through!$	¡Respuesta correcta!\p¡Puedes pasar!$
 data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_SorryBadCall	Sorry!\nBad call!$	¡Lo siento!\n¡Respuesta incorrecta!$
 data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_RematchAsk	Hah! The CHAMPION!\pReady to feel the heat\nonce more?$	¡Ja! ¡Has vuelto a la hoguera!\p¿Quieres sentir otra vez el calor?$
-data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_RematchDefeat	Booyah! Burnt to a\ncrisp!$	¡Toma ya! ¡Churruscado del todo!$
+data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_RematchDefeat	Burned out again!\nNot even an ember is left!$	¡Me he consumido otra vez!\n¡No queda ni una brasa!$
 data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_RematchPost	Yeeouch! You doused\nmy flames!\pCome reignite this\nbattle anytime!$	¡Aaay! ¡Has apagado mis llamas!\p¡Ven a reavivar este combate\ncuando quieras!$
 data/maps/CinnabarIsland_Gym_Frlg/scripts.inc::CinnabarIsland_Gym_Text_RematchDecline	Cooled your feet, hm?\nMy fire will wait!$	¿Se te han enfriado los pies?\n¡Mi fuego puede esperar!$
 data/maps/CinnabarIsland_Mart_Frlg/scripts.inc::CinnabarIsland_Mart_Text_DontTheyHaveXAttack	Don't they have X ATTACK?\pI like it because it raises the\nATTACK stat in battle.$	¿No tienen ATAQUE X?\pMe gusta porque sube el ATAQUE\nen combate.$
@@ -592,7 +592,7 @@ data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_GymGuyPostVicto
 data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_GymStatue	FUCHSIA POKéMON GYM\nLEADER: KOGA\pWINNING TRAINERS:\n{RIVAL}$	GIMNASIO POKéMON FUCSIA\nLÍDER: KOGA\pENTRENADORES VENCEDORES:\n{RIVAL}$
 data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_GymStatuePlayerWon	FUCHSIA POKéMON GYM\nLEADER: KOGA\pWINNING TRAINERS:\n{RIVAL}, {PLAYER}$	GIMNASIO POKéMON FUCSIA\nLÍDER: KOGA\pENTRENADORES VENCEDORES:\n{RIVAL}, {PLAYER}$
 data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_RematchAsk	Fwahaha! The CHAMPION\pseeks the ninja's way?\nThen face my poison!$	¡Fuajaja! ¿Has ganado la LIGA y buscas\nla senda ninja?\p¡Entonces enfréntate a mi veneno!$
-data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_RematchDefeat	The ninja's poison\nreigns supreme!$	¡El veneno ninja reina sobre todo!$
+data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_RematchDefeat	Humph!\nYou found the antidote again!$	¡Hum!\n¡Has vuelto a dar con el antídoto!$
 data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_RematchPost	You pierced every\nillusion I cast!\pReturn when you dare,\nCHAMPION!$	¡Has descubierto todas mis ilusiones!\p¡Vuelve cuando te atrevas!$
 data/maps/FuchsiaCity_Gym_Frlg/scripts.inc::FuchsiaCity_Gym_Text_RematchDecline	Vanish, and return when\nyour resolve sharpens.$	Desaparece y vuelve con\nmás determinación.$
 data/maps/FuchsiaCity_House1_Frlg/scripts.inc::FuchsiaCity_House1_Text_WardenIsOldHasFalseTeeth	The SAFARI ZONE's WARDEN is old, \nbut he's still very much active.\pAll his teeth are false, though.$	El GUARDA de la ZONA SAFARI es mayor,\npero sigue muy activo.\pEso sí, todos sus dientes son postizos.$
@@ -1064,7 +1064,7 @@ data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_YoureChampMateria
 data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_GymStatue	PEWTER POKéMON GYM\nLEADER: BROCK\pWINNING TRAINERS:\n{RIVAL}$	GIMNASIO POKéMON PLATEADA\nLÍDER: BROCK\pENTRENADORES VENCEDORES:\n{RIVAL}$
 data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_GymStatuePlayerWon	PEWTER POKéMON GYM\nLEADER: BROCK\pWINNING TRAINERS:\n{RIVAL}, {PLAYER}$	GIMNASIO POKéMON PLATEADA\nLÍDER: BROCK\pENTRENADORES VENCEDORES:\n{RIVAL}, {PLAYER}$
 data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_RematchAsk	So, you've returned,\nCHAMPION.\pShall we test your will\nagain?$	Así que has vuelto tras ganar la LIGA.\p¿Ponemos a prueba tu voluntad\notra vez?$
-data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_RematchDefeat	Rock hard as ever!\nYou still have cracks.$	¡Sigo duro como una roca!\nTú aún tienes grietas.$
+data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_RematchDefeat	You cracked my defenses again…\nWell fought!$	Has vuelto a agrietar mis defensas…\n¡Buen combate!$
 data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_RematchPost	Your spirit outshines\nany stone I know.\pReturn for a rock-solid\nrematch anytime.$	Tu espíritu brilla más que cualquier\npiedra que conozca.\pVuelve cuando quieras para una\nrevancha a prueba de rocas.$
 data/maps/PewterCity_Gym_Frlg/scripts.inc::PewterCity_Gym_Text_RematchDecline	Come back when your heart\nis set in stone.$	Vuelve cuando tu decisión sea firme\ncomo una piedra.$
 data/maps/PewterCity_House1_Frlg/scripts.inc::PewterCity_House1_Text_Nidoran	NIDORAN♂: Bowbow!$	NIDORAN♂: ¡Buaubuau!$
@@ -2274,7 +2274,7 @@ data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_GymGuyPostVicto
 data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_GymStatue	SAFFRON POKéMON GYM\nLEADER: SABRINA\pWINNING TRAINERS:\n{RIVAL}$	GIMNASIO POKéMON AZAFRÁN\nLÍDER: SABRINA\pENTRENADORES VENCEDORES:\n{RIVAL}$
 data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_GymStatuePlayerWon	SAFFRON POKéMON GYM\nLEADER: SABRINA\pWINNING TRAINERS:\n{RIVAL}, {PLAYER}$	GIMNASIO POKéMON AZAFRÁN\nLÍDER: SABRINA\pENTRENADORES VENCEDORES:\n{RIVAL}, {PLAYER}$
 data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_RematchAsk	I foresaw your return.\pMy power hungers for\nanother duel. Shall we?$	Preví tu regreso.\pMi poder ansía otro duelo. ¿Empezamos?$
-data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_RematchDefeat	As I foresaw…\nYour mind yields to mine.$	Tal como preví…\nTu mente se rinde ante la mía.$
+data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_RematchDefeat	I foresaw this, too…\nYour mind overcame mine again.$	Esto también lo había previsto…\nTu mente ha vencido otra vez a la mía.$
 data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_RematchPost	You defied my every\nprediction.\pSeek me again whenever\nyou wish.$	Has desafiado todas mis predicciones.\pVen a buscarme cuando lo desees.$
 data/maps/SaffronCity_Gym_Frlg/scripts.inc::SaffronCity_Gym_Text_RematchDecline	I knew you would\ndecline. Return ready.$	Sabía que dirías que no.\nVuelve cuando estés a punto.$
 data/maps/SaffronCity_House_Frlg/scripts.inc::SaffronCity_House_Text_DontLookAtMyLetter	…Thank you for writing.\nI hope to see you soon!\p…Hey!\nDon't look at my letter!$	…Gracias por escribirme.\n¡Espero verte pronto!\p…¡Eh!\n¡No leas mi carta!$
@@ -2958,7 +2958,7 @@ data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_SwitchUnder
 data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_SecondLockOpened	The second electric lock opened!\nThe motorized door opened!$	¡Se ha abierto el segundo cierre\neléctrico! ¡Se ha abierto la puerta!$
 data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_OnlyTrashLocksWereReset	Nope!\nThere's only trash here.\pHey!\nThe electric locks were reset!$	¡No!\nAquí solo hay basura.\p¡Eh! ¡Los cierres eléctricos se\nhan reiniciado!$
 data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_RematchAsk	Hey, CHAMPION!\pBack for another jolt,\nsoldier?$	¡Eh, si ganaste la LIGA!\p¿Has vuelto a por otra\ndescarga, soldado?$
-data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_RematchDefeat	Bzzzt! You got fried!\nTrain harder, soldier!$	¡Bzzzt! ¡Te has achicharrado!\n¡Entrena más, soldado!$
+data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_RematchDefeat	Aargh!\nYou shorted me out again!$	¡Aaargh!\n¡Me has vuelto a fundir los plomos!$
 data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_RematchPost	Whoa! You shorted out\nmy whole platoon!\pDrop by for a shock\nanytime!$	¡Hala! ¡Has provocado un cortocircuito\nen todo mi pelotón!\p¡Pásate cuando quieras a por\notra descarga!$
 data/maps/VermilionCity_Gym_Frlg/scripts.inc::VermilionCity_Gym_Text_RematchDecline	Ha! Retreat while you\ncan, soldier!$	¡Ja! ¡Retírate mientras\npuedas, soldado!$
 data/maps/VermilionCity_House1_Frlg/scripts.inc::VermilionCity_House1_Text_ImFishingGuruDoYouLikeToFish	I'm the FISHING GURU!\pI simply looove fishing!\nI can't bear to go without.\pTell me, do you like to fish?$	¡Soy el GURÚ PESCADOR!\p¡Me encaaanta pescar!\nNo puedo vivir sin ello.\pDime, ¿te gusta pescar?$
@@ -3114,7 +3114,7 @@ data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_GymGuyPostVic
 data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_GymStatue	VIRIDIAN POKéMON GYM\nLEADER: ?\pWINNING TRAINERS:\n{RIVAL}$	GIMNASIO POKéMON VERDE\nLÍDER: ?\pENTRENADORES VENCEDORES:\n{RIVAL}$
 data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_GymStatuePlayerWon	VIRIDIAN POKéMON GYM\nLEADER: GIOVANNI\pWINNING TRAINERS:\n{RIVAL}, {PLAYER}$	GIMNASIO POKéMON VERDE\nLÍDER: GIOVANNI\pENTRENADORES VENCEDORES:\n{RIVAL}, {PLAYER}$
 data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_RematchAsk	So, the CHAMPION dares\ndisturb me again.\pFace the greatest\nTRAINER once more!$	Así que te atreves a molestarme otra\nvez después de ganar la LIGA.\p¡Enfréntate de nuevo al\nmejor ENTRENADOR!$
-data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_RematchDefeat	Fwahaha! Still no match\nfor GIOVANNI!$	¡Fuajaja! ¡Aún no eres rival\npara GIOVANNI!$
+data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_RematchDefeat	What?!\nBeaten again?!$	¡¿Qué?!\n¡¿Otra derrota?!$
 data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_RematchPost	Bested by the CHAMPION\nonce more…\pReturn for another\nlesson in power!$	Me has superado una vez más…\p¡Vuelve a por otra lección de poder!$
 data/maps/ViridianCity_Gym_Frlg/scripts.inc::ViridianCity_Gym_Text_RematchDecline	Coward. Waste my time\nno further.$	Cobarde. No me hagas perder más tiempo.$
 data/maps/ViridianCity_House_Frlg/scripts.inc::ViridianCity_House_Text_NicknamingIsFun	Coming up with nicknames is fun,\nbut it's not so easy to do.\pClever names are nice, but simple\nnames are easier to remember.$	Inventar motes es divertido, pero no es\ntan fácil.\pLos ingeniosos están bien, pero los\nsencillos se recuerdan mejor.$

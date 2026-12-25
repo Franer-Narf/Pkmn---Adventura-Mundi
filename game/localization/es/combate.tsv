@@ -1037,7 +1037,7 @@ src/data/battle_environment.h::gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_VOLCANO
 src/data/battle_environment.h::gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_DISTORTION_WORLD].name	Distortion World	Mundo Distorsión
 src/data/battle_environment.h::gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_SPACE].name	Space	Espacio
 src/data/battle_environment.h::gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_ULTRA_SPACE].name	Ultra Space	Ultraespacio
-src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]	FIGHT!	¡LUCHA!
+src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]	FIGHT!	LUCHA
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#2	BAG	MOCHILA
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#3	POKÉMON	POKÉMON
 src/data/bw_battle_ui.h::sBWBattleUI_ActionBoxFields[ACTION_BOX_BATTLE]#4	RUN	HUIDA

@@ -1,3 +1,7 @@
+## Versión 2.1
+
+Pedida por Franer el 25 de diciembre de 2026, tras jugar hasta Petra: diálogos en las revanchas, «Lucha» sin exclamaciones y más dificultad. Lo primero y lo segundo están hechos en las dos ROM; la dificultad va aparte y entra en la misma versión. [Informe](REVANCHAS.md)
+
 ## Versión 2.0
 
 Pedida por Franer el 25 de diciembre de 2026: armarios de Villa Raíz bien colocados y apariencia elegida en la pantalla del nombre. Hecha en las dos ROM. Falta que Franer la pruebe. [Informe](ROPA.md#retoques-de-la-v20)
