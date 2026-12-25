@@ -3,7 +3,7 @@ src/data/decoration/header.h::gDecorations[DECOR_NONE].name	SMALL DESK	MESA PEQU
 src/data/decoration/header.h::gDecorations[DECOR_NONE].description	A small desk built\nfor one.	Mesa pequeña para\nuna sola persona.
 src/data/decoration/header.h::gDecorations[DECOR_SMALL_DESK].name	SMALL DESK	MESA PEQUEÑA
 src/data/decoration/header.h::gDecorations[DECOR_SMALL_DESK].description	A small desk built\nfor one.	Mesa pequeña para\nuna sola persona.
-src/data/decoration/header.h::gDecorations[DECOR_POKEMON_DESK].name	POKéMON DESK	MESA Pokémon
+src/data/decoration/header.h::gDecorations[DECOR_POKEMON_DESK].name	POKéMON DESK	MESA POKéMON
 src/data/decoration/header.h::gDecorations[DECOR_POKEMON_DESK].description	A small desk built in\nthe shape of a POKé\nBALL.	Mesa pequeña con\nforma de Poké Ball.
 src/data/decoration/header.h::gDecorations[DECOR_HEAVY_DESK].name	HEAVY DESK	MESA PESADA
 src/data/decoration/header.h::gDecorations[DECOR_HEAVY_DESK].description	A large desk made\nof steel. Put some\ndecorations on it.	Mesa grande de\nacero. Decórala.
@@ -21,7 +21,7 @@ src/data/decoration/header.h::gDecorations[DECOR_HARD_DESK].name	HARD DESK	MESA 
 src/data/decoration/header.h::gDecorations[DECOR_HARD_DESK].description	A huge desk made\nof rocks. Holds\nmany decorations.	Mesa enorme de\npiedra. Decórala\ncon muchas cosas.
 src/data/decoration/header.h::gDecorations[DECOR_SMALL_CHAIR].name	SMALL CHAIR	SILLA PEQUEÑA
 src/data/decoration/header.h::gDecorations[DECOR_SMALL_CHAIR].description	A small chair made\nfor one.	Silla pequeña para\nuna persona.
-src/data/decoration/header.h::gDecorations[DECOR_POKEMON_CHAIR].name	POKéMON CHAIR	SILLA Pokémon
+src/data/decoration/header.h::gDecorations[DECOR_POKEMON_CHAIR].name	POKéMON CHAIR	SILLA POKéMON
 src/data/decoration/header.h::gDecorations[DECOR_POKEMON_CHAIR].description	A small chair built\nin the shape of a\nPOKé BALL.	Silla pequeña con\nforma de Poké Ball.
 src/data/decoration/header.h::gDecorations[DECOR_HEAVY_CHAIR].name	HEAVY CHAIR	SILLA PESADA
 src/data/decoration/header.h::gDecorations[DECOR_HEAVY_CHAIR].description	A small chair made\nof steel.	Silla pequeña de\nacero.
@@ -652,7 +652,7 @@ src/data/items.h::gItemsInfo[ITEM_DIRE_HIT].pluralName	Dire Hits	Directos
 src/data/items.h::gItemsInfo[ITEM_DIRE_HIT].description	Raises the\ncritical-hit ratio\nduring one battle.	Aumenta ratio de\ncríticos durante\nuna batalla.
 src/data/items.h::gItemsInfo[ITEM_GUARD_SPEC].name	Guard Spec.	Guardia Especial
 src/data/items.h::gItemsInfo[ITEM_GUARD_SPEC].pluralName	Guard Specs.	Guardias Especiales
-src/data/items.h::gItemsInfo[ITEM_GUARD_SPEC].description	Prevents stat\nreduction when\nused in battle.	Previene reducción\nde estadísticas en\ncombate.
+src/data/items.h::gItemsInfo[ITEM_GUARD_SPEC].description	Prevents stat\nreduction when\nused in battle.	Impide que bajen las\ncaracterísticas en\ncombate.
 src/data/items.h::gItemsInfo[ITEM_POKE_DOLL].name	Poké Doll	Poké Muñeco
 src/data/items.h::gItemsInfo[ITEM_POKE_DOLL].pluralName	Poké Dolls	Poké Muñecos
 src/data/items.h::gItemsInfo[ITEM_FLUFFY_TAIL].name	Fluffy Tail	Cola Skitty
@@ -661,13 +661,13 @@ src/data/items.h::gItemsInfo[ITEM_POKE_TOY].name	Poké Toy	Pokéseñuelo
 src/data/items.h::gItemsInfo[ITEM_POKE_TOY].pluralName	Poké Toys	Pokéseñuelos
 src/data/items.h::gItemsInfo[ITEM_MAX_MUSHROOMS].name	Max Mushrooms	Maxiseta
 src/data/items.h::gItemsInfo[ITEM_MAX_MUSHROOMS].pluralName	Max Mushrooms	Maxisetas
-src/data/items.h::gItemsInfo[ITEM_MAX_MUSHROOMS].description	Raises every stat\nduring one battle\nby one stage.	Aumenta stats\ndurante combate en\nun nivel.
+src/data/items.h::gItemsInfo[ITEM_MAX_MUSHROOMS].description	Raises every stat\nduring one battle\nby one stage.	Sube un nivel todas\nlas características\nen combate.
 src/data/items.h::gItemsInfo[ITEM_BOTTLE_CAP].name	Bottle Cap	Chapa Plateada
 src/data/items.h::gItemsInfo[ITEM_BOTTLE_CAP].pluralName	Bottle Caps	Chapas Plateadas
-src/data/items.h::gItemsInfo[ITEM_BOTTLE_CAP].description	A beautiful bottle\ncap that gives off\na silver gleam.	Aumenta una stat de\nPokémon al 100 como si\ntuviera 31 IVs.
+src/data/items.h::gItemsInfo[ITEM_BOTTLE_CAP].description	A beautiful bottle\ncap that gives off\na silver gleam.	Sube al máximo una\ncaracterística, como\nsi entrenaras.
 src/data/items.h::gItemsInfo[ITEM_GOLD_BOTTLE_CAP].name	Gold Bottle Cap	Chapa Dorada
 src/data/items.h::gItemsInfo[ITEM_GOLD_BOTTLE_CAP].pluralName	Gold Bottle Caps	Chapas Doradas
-src/data/items.h::gItemsInfo[ITEM_GOLD_BOTTLE_CAP].description	A beautiful bottle\ncap that gives off\na golden gleam.	Aumenta stats de\nPokémon al 100 como\nsi tuviera 31 IVs.
+src/data/items.h::gItemsInfo[ITEM_GOLD_BOTTLE_CAP].description	A beautiful bottle\ncap that gives off\na golden gleam.	Sube al máximo las\ncaracterísticas, como\nsi entrenaras.
 src/data/items.h::gItemsInfo[ITEM_NUGGET].name	Nugget	Pepita
 src/data/items.h::gItemsInfo[ITEM_NUGGET].pluralName	Nuggets	Pepitas
 src/data/items.h::gItemsInfo[ITEM_NUGGET].description	A nugget of pure\ngold. Can be sold at\na high price.	Una pepita de oro puro.\nSe puede vender a un\nalto precio.
@@ -1849,7 +1849,7 @@ src/data/items.h::gItemsInfo[ITEM_WEAKNESS_POLICY].pluralName	Weakness Policies	
 src/data/items.h::gItemsInfo[ITEM_WEAKNESS_POLICY].description	If hit by a super-\neffective move,\nups Atk and Sp. Atk.	Un golpe\nsupereficaz sube el\nAtaque y el At. Esp.
 src/data/items.h::gItemsInfo[ITEM_ASSAULT_VEST].name	Assault Vest	Chaleco Asalto
 src/data/items.h::gItemsInfo[ITEM_ASSAULT_VEST].pluralName	Assault Vests	Chalecos Asalto
-src/data/items.h::gItemsInfo[ITEM_ASSAULT_VEST].description	Raises Sp. Def but\nprevents the use\nof status moves.	Sube la Def. Esp.,\npero impide usar los\nde estado.
+src/data/items.h::gItemsInfo[ITEM_ASSAULT_VEST].description	Raises Sp. Def but\nprevents the use\nof status moves.	Sube la Def. Esp.,\npero no deja usar mov.\nde estado.
 src/data/items.h::gItemsInfo[ITEM_SAFETY_GOGGLES].name	Safety Goggles	Gafa Protectora
 src/data/items.h::gItemsInfo[ITEM_SAFETY_GOGGLES].pluralName	Safety Goggles	Gafas Protectoras
 src/data/items.h::gItemsInfo[ITEM_SAFETY_GOGGLES].description	Protect from\nweather damage and\npowder moves.	Protege contra daño\ndel clima y movimientos\nde polvos.
@@ -1867,7 +1867,7 @@ src/data/items.h::gItemsInfo[ITEM_THROAT_SPRAY].pluralName	Throat Sprays	Esprái
 src/data/items.h::gItemsInfo[ITEM_THROAT_SPRAY].description	Raises Sp. Atk. if\nthe holder uses a\nsound-based move.	Sube el At. Esp. si\nusa un movimiento\nde sonido.
 src/data/items.h::gItemsInfo[ITEM_EJECT_PACK].name	Eject Pack	Mochila Escape
 src/data/items.h::gItemsInfo[ITEM_EJECT_PACK].pluralName	Eject Packs	Mochilas Escape
-src/data/items.h::gItemsInfo[ITEM_EJECT_PACK].description	Forces the user to\nswitch if its stats\nare lowered.	Fuerza al usuario a cambiar\nsi sus estadísticas son\nbajadas.
+src/data/items.h::gItemsInfo[ITEM_EJECT_PACK].description	Forces the user to\nswitch if its stats\nare lowered.	Cambia al portador si\nle bajan alguna\ncaracterística.
 src/data/items.h::gItemsInfo[ITEM_HEAVY_DUTY_BOOTS].name	Heavy-Duty Boots	Botas Gruesas
 src/data/items.h::gItemsInfo[ITEM_HEAVY_DUTY_BOOTS].pluralName	Heavy-Duty Boots	Botas Gruesas
 src/data/items.h::gItemsInfo[ITEM_HEAVY_DUTY_BOOTS].description	Boots that prevent\neffects of traps\nset in the field.	Botas que protegen\nde las trampas del\ncampo.
@@ -2349,7 +2349,7 @@ src/data/items.h::gItemsInfo[ITEM_RAINBOW_WING].name	Rainbow Wing	Ala Arcoíris
 src/data/items.h::gItemsInfo[ITEM_RAINBOW_WING].description	A mystical feather\nthat shines in\nrainbow colors.	Pluma mística que\nbrilla con los colores\ndel arcoíris.
 src/data/items.h::gItemsInfo[ITEM_SKY_CHARM].name	Sky Charm	Amuleto Celeste
 src/data/items.h::gItemsInfo[ITEM_SKY_CHARM].description	A keepsake from\nWORLD TRANSIT.	Un recuerdo de\nTránsito Mundial.
-src/data/items.h::gItemsInfo[ITEM_HUB_RETURN].name	Hub Pass	Pase del Hub
+src/data/items.h::gItemsInfo[ITEM_HUB_RETURN].name	Hub Pass	Pase Mundial
 src/data/items.h::gItemsInfo[ITEM_HUB_RETURN].description	A one-way warp\nback to the WORLD\nTRANSIT hub.	Viaje de ida al\ncentro de Tránsito\nMundial.
 src/data/items.h::gItemsInfo[ITEM_TWIN_BRACELET].name	Twin Bracelet	Pulsera Gemela
 src/data/items.h::gItemsInfo[ITEM_TWIN_BRACELET].description	One of two matching\nbracelets. Give it to\nsomeone special.	Una de dos iguales.\nDásela a alguien\nespecial para ti.

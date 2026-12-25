@@ -57,7 +57,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_EFFECT_SPORE].description	Leaves sp
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SYNCHRONIZE].name	Synchronize	Sincronía
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SYNCHRONIZE].description	Passes on status problems.	Pasa sus problemas de estado.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_CLEAR_BODY].name	Clear Body	Cuerpo Puro
-src/data/abilities.h::gAbilitiesInfo[ABILITY_CLEAR_BODY].description	Prevents ability reduction.	Evita que bajen sus stats.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_CLEAR_BODY].description	Prevents ability reduction.	Evita que bajen sus caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_NATURAL_CURE].name	Natural Cure	Cura Natural
 src/data/abilities.h::gAbilitiesInfo[ABILITY_NATURAL_CURE].description	Heals upon switching out.	Se cura al salir.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_LIGHTNING_ROD].name	Lightning Rod	Pararrayos
@@ -145,7 +145,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_ARENA_TRAP].description	Prevents fl
 src/data/abilities.h::gAbilitiesInfo[ABILITY_VITAL_SPIRIT].name	Vital Spirit	Espíritu Vital
 src/data/abilities.h::gAbilitiesInfo[ABILITY_VITAL_SPIRIT].description	Prevents sleep.	Evita quedarse dormido.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_WHITE_SMOKE].name	White Smoke	Humo Blanco
-src/data/abilities.h::gAbilitiesInfo[ABILITY_WHITE_SMOKE].description	Prevents ability reduction.	Evita que bajen sus stats.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_WHITE_SMOKE].description	Prevents ability reduction.	Evita que bajen sus caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PURE_POWER].name	Pure Power	Energía Pura
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PURE_POWER].description	Raises Attack.	Aumenta el ataque.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SHELL_ARMOR].name	Shell Armor	Caparazón
@@ -170,7 +170,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_UNBURDEN].name	Unburden	Liviano
 src/data/abilities.h::gAbilitiesInfo[ABILITY_UNBURDEN].description	Using a hold item ups Speed.	Sin su objeto, es más veloz.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_HEATPROOF].name	Heatproof	Ignífugo
 src/data/abilities.h::gAbilitiesInfo[ABILITY_HEATPROOF].description	Heat and burn protection.	Resiste calor y quemaduras.
-src/data/abilities.h::gAbilitiesInfo[ABILITY_SIMPLE].description	Prone to wild stat changes.	Duplica cambios de stats.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_SIMPLE].description	Prone to wild stat changes.	Duplica cambios de caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DRY_SKIN].name	Dry Skin	Piel Seca
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DRY_SKIN].description	Prefers moisture to heat.	Pierde PS si hace calor.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DOWNLOAD].name	Download	Descarga
@@ -251,11 +251,11 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_PICKPOCKET].description	Steals the 
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SHEER_FORCE].name	Sheer Force	Potencia Bruta
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SHEER_FORCE].description	Trades effects for power.	Cambia efecto por potencia.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_CONTRARY].name	Contrary	Respondón
-src/data/abilities.h::gAbilitiesInfo[ABILITY_CONTRARY].description	Inverts stat changes.	Invierte cambios de stats.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_CONTRARY].description	Inverts stat changes.	Invierte cambios de caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_UNNERVE].name	Unnerve	Nerviosismo
 src/data/abilities.h::gAbilitiesInfo[ABILITY_UNNERVE].description	Foes can't eat Berries.	Rival no puede comer baya.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DEFIANT].name	Defiant	Competitivo
-src/data/abilities.h::gAbilitiesInfo[ABILITY_DEFIANT].description	Lowered stats up Attack.	Si pierde stats, sube ataque.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_DEFIANT].description	Lowered stats up Attack.	Si baja una caract., sube At.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DEFEATIST].name	Defeatist	Flaqueza
 src/data/abilities.h::gAbilitiesInfo[ABILITY_DEFEATIST].description	Gives up at half HP.	Se rinde con mitad de PS.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_CURSED_BODY].name	Cursed Body	Cuerpo Maldito
@@ -265,7 +265,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_HEALER].description	Heals partner P
 src/data/abilities.h::gAbilitiesInfo[ABILITY_FRIEND_GUARD].name	Friend Guard	Compiescolta
 src/data/abilities.h::gAbilitiesInfo[ABILITY_FRIEND_GUARD].description	Lowers damage to partner.	Reduce el daño a aliados.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_WEAK_ARMOR].name	Weak Armor	Armadura Frágil
-src/data/abilities.h::gAbilitiesInfo[ABILITY_WEAK_ARMOR].description	Its stats change when hit.	Los golpes cambian sus datos.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_WEAK_ARMOR].description	Its stats change when hit.	Los golpes varían sus caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_HEAVY_METAL].name	Heavy Metal	Metal Pesado
 src/data/abilities.h::gAbilitiesInfo[ABILITY_HEAVY_METAL].description	Doubles weight.	Duplica su peso.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_LIGHT_METAL].name	Light Metal	Metal Liviano
@@ -281,7 +281,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_HARVEST].description	May recycle a 
 src/data/abilities.h::gAbilitiesInfo[ABILITY_TELEPATHY].name	Telepathy	Telepatía
 src/data/abilities.h::gAbilitiesInfo[ABILITY_TELEPATHY].description	Can't be damaged by an ally.	Elude los ataques aliados.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_MOODY].name	Moody	Veleta
-src/data/abilities.h::gAbilitiesInfo[ABILITY_MOODY].description	Stats change gradually.	Sube estadística al azar.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_MOODY].description	Stats change gradually.	Sube una caract. al azar.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_OVERCOAT].name	Overcoat	Funda
 src/data/abilities.h::gAbilitiesInfo[ABILITY_OVERCOAT].description	Blocks weather and powder.	Bloquea clima y polvo.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_POISON_TOUCH].name	Poison Touch	Toque Tóxico
@@ -343,7 +343,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_MAGICIAN].description	Steals the fo
 src/data/abilities.h::gAbilitiesInfo[ABILITY_BULLETPROOF].name	Bulletproof	Antibalas
 src/data/abilities.h::gAbilitiesInfo[ABILITY_BULLETPROOF].description	Avoids some projectiles.	Evita algunos proyectiles.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_COMPETITIVE].name	Competitive	Tenacidad
-src/data/abilities.h::gAbilitiesInfo[ABILITY_COMPETITIVE].description	Lowered stats up Sp. Atk.	Bajar datos sube el At. Esp.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_COMPETITIVE].description	Lowered stats up Sp. Atk.	Bajar caract. sube At. Esp.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_STRONG_JAW].name	Strong Jaw	Mandíbula Fuerte
 src/data/abilities.h::gAbilitiesInfo[ABILITY_STRONG_JAW].description	Boosts biting moves.	Potencia mordiscos.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_REFRIGERATE].name	Refrigerate	Piel Helada
@@ -447,7 +447,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_RECEIVER].description	Copies ally's
 src/data/abilities.h::gAbilitiesInfo[ABILITY_POWER_OF_ALCHEMY].name	Power Of Alchemy	Reacción Química
 src/data/abilities.h::gAbilitiesInfo[ABILITY_POWER_OF_ALCHEMY].description	Copies ally's ability.	Copia habilidad de aliado.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_BEAST_BOOST].name	Beast Boost	Ultraimpulso
-src/data/abilities.h::gAbilitiesInfo[ABILITY_BEAST_BOOST].description	KOs boost best stat.	KO sube mejor estadística.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_BEAST_BOOST].description	KOs boost best stat.	KO sube su mejor caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_RKS_SYSTEM].name	RKS System	Sistema Alfa
 src/data/abilities.h::gAbilitiesInfo[ABILITY_RKS_SYSTEM].description	Memories change its type.	Disco cambia su tipo.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_ELECTRIC_SURGE].name	Electric Surge	Electrogénesis
@@ -459,7 +459,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_MISTY_SURGE].description	Field beco
 src/data/abilities.h::gAbilitiesInfo[ABILITY_GRASSY_SURGE].name	Grassy Surge	Herbogénesis
 src/data/abilities.h::gAbilitiesInfo[ABILITY_GRASSY_SURGE].description	Field becomes grassy.	Pone Campo de Hierba.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_FULL_METAL_BODY].name	Full Metal Body	Guardia Metálica
-src/data/abilities.h::gAbilitiesInfo[ABILITY_FULL_METAL_BODY].description	Prevents stat reduction.	Evita que bajen sus stats.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_FULL_METAL_BODY].description	Prevents stat reduction.	Evita que bajen sus caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SHADOW_SHIELD].name	Shadow Shield	Guardia Espectro
 src/data/abilities.h::gAbilitiesInfo[ABILITY_SHADOW_SHIELD].description	Halves damage at full HP.	Reduce daño si PS 100%.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PRISM_ARMOR].name	Prism Armor	Armadura Prisma
@@ -479,7 +479,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_COTTON_DOWN].description	Lower Spee
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PROPELLER_TAIL].name	Propeller Tail	Hélice Caudal
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PROPELLER_TAIL].description	Ignores foe's redirection.	Ignora cambios de posición.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_MIRROR_ARMOR].name	Mirror Armor	Coraza Reflejo
-src/data/abilities.h::gAbilitiesInfo[ABILITY_MIRROR_ARMOR].description	Reflect stat decreases.	Refleja bajadas de stats.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_MIRROR_ARMOR].description	Reflect stat decreases.	Refleja bajadas de caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_GULP_MISSILE].name	Gulp Missile	Tragamisil
 src/data/abilities.h::gAbilitiesInfo[ABILITY_GULP_MISSILE].description	If hit, spits prey from sea.	Si lo hieren, escupe su presa.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_STALWART].name	Stalwart	Acérrimo
@@ -560,7 +560,7 @@ src/data/abilities.h::gAbilitiesInfo[ABILITY_COMMANDER].description	Commands fro
 src/data/abilities.h::gAbilitiesInfo[ABILITY_ELECTROMORPHOSIS].name	Electromorphosis	Dinamo
 src/data/abilities.h::gAbilitiesInfo[ABILITY_ELECTROMORPHOSIS].description	Gets Charged when hit.	Se recarga al contacto.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_PROTOSYNTHESIS].name	Protosynthesis	Paleosíntesis
-src/data/abilities.h::gAbilitiesInfo[ABILITY_PROTOSYNTHESIS].description	Sun boosts best stat.	Sol sube mejor estadística.
+src/data/abilities.h::gAbilitiesInfo[ABILITY_PROTOSYNTHESIS].description	Sun boosts best stat.	El sol sube su mejor caract.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_QUARK_DRIVE].name	Quark Drive	Carga Cuark
 src/data/abilities.h::gAbilitiesInfo[ABILITY_QUARK_DRIVE].description	Elec. field ups best stat.	El campo eléct. lo refuerza.
 src/data/abilities.h::gAbilitiesInfo[ABILITY_GOOD_AS_GOLD].name	Good as Gold	Cuerpo Áureo

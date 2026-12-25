@@ -113,7 +113,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_EMBER].description	A weak fire attack tha
 src/data/moves_info.h::gMovesInfo[MOVE_FLAMETHROWER].name	Flamethrower	Lanzallamas
 src/data/moves_info.h::gMovesInfo[MOVE_FLAMETHROWER].description	A powerful fire attack that\nmay inflict a burn.	Ataque ígneo que puede\ncausar quemaduras.
 src/data/moves_info.h::gMovesInfo[MOVE_MIST].name	Mist	Neblina
-src/data/moves_info.h::gMovesInfo[MOVE_MIST].description	Creates a mist that stops\nreduction of stats.	Crea una niebla que impide\nbajar los stats.
+src/data/moves_info.h::gMovesInfo[MOVE_MIST].description	Creates a mist that stops\nreduction of stats.	Crea una niebla que evita\nperder características.
 src/data/moves_info.h::gMovesInfo[MOVE_WATER_GUN].name	Water Gun	Pistola Agua
 src/data/moves_info.h::gMovesInfo[MOVE_WATER_GUN].description	Squirts water to attack\nthe foe.	Rocía agua para atacar.
 src/data/moves_info.h::gMovesInfo[MOVE_HYDRO_PUMP].name	Hydro Pump	Hidrobomba
@@ -513,7 +513,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_CRUNCH].description@else	Crunches with sh
 src/data/moves_info.h::gMovesInfo[MOVE_MIRROR_COAT].name	Mirror Coat	Manto Espejo
 src/data/moves_info.h::gMovesInfo[MOVE_MIRROR_COAT].description	Counters the foe's special\nattack at double the power.	Responde a un ataque\nespecial con doble fuerza.
 src/data/moves_info.h::gMovesInfo[MOVE_PSYCH_UP].name	Psych Up	Más Psique
-src/data/moves_info.h::gMovesInfo[MOVE_PSYCH_UP].description	Copies foe's stat changes\nand gives to the user.	Copia cambios de\nestadísticas del rival.
+src/data/moves_info.h::gMovesInfo[MOVE_PSYCH_UP].description	Copies foe's stat changes\nand gives to the user.	Copia cambios de\ncaracterísticas del rival.
 src/data/moves_info.h::gMovesInfo[MOVE_EXTREME_SPEED].name	Extreme Speed	Veloc. Extrema
 src/data/moves_info.h::gMovesInfo[MOVE_EXTREME_SPEED].description	An extremely fast and\npowerful attack.	Ataque extremadamente\nrápido y demoledor.
 src/data/moves_info.h::gMovesInfo[MOVE_ANCIENT_POWER].name	Ancient Power	Poder Pasado
@@ -764,7 +764,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_TAILWIND].name	Tailwind	Viento Afín
 src/data/moves_info.h::gMovesInfo[MOVE_TAILWIND].description	Whips up a breeze, doubling\nally Speed for 4 turns.	Un viento que dobla la\nvelocidad aliada 4 turnos.
 src/data/moves_info.h::gMovesInfo[MOVE_TAILWIND].description@else	Whips up a breeze, doubling\nally Speed for 3 turns.	Un viento que dobla la\nvelocidad aliada 3 turnos.
 src/data/moves_info.h::gMovesInfo[MOVE_ACUPRESSURE].name	Acupressure	Acupresión
-src/data/moves_info.h::gMovesInfo[MOVE_ACUPRESSURE].description	The user sharply raises\none of its stats.	Sube mucho una de las\nestadísticas al azar.
+src/data/moves_info.h::gMovesInfo[MOVE_ACUPRESSURE].description	The user sharply raises\none of its stats.	Sube mucho una de las\ncaracterísticas al azar.
 src/data/moves_info.h::gMovesInfo[MOVE_METAL_BURST].name	Metal Burst	Represión Metal
 src/data/moves_info.h::gMovesInfo[MOVE_METAL_BURST].description	Retaliates any hit with\ngreater power.	Devuelve cualquier golpe\ncon mayor potencia.
 src/data/moves_info.h::gMovesInfo[MOVE_U_TURN].name	U-turn	Ida y Vuelta
@@ -811,7 +811,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_SUCKER_PUNCH].description	Strikes first i
 src/data/moves_info.h::gMovesInfo[MOVE_TOXIC_SPIKES].name	Toxic Spikes	Púas Tóxicas
 src/data/moves_info.h::gMovesInfo[MOVE_TOXIC_SPIKES].description	Sets spikes that poison a\nfoe switching in.	Esparce púas que envenenan\na los Pokémon que entran.
 src/data/moves_info.h::gMovesInfo[MOVE_HEART_SWAP].name	Heart Swap	Cambia Almas
-src/data/moves_info.h::gMovesInfo[MOVE_HEART_SWAP].description	Swaps any stat changes\nwith the foe.	Intercambia los cambios de\nestadísticas con el enemigo.
+src/data/moves_info.h::gMovesInfo[MOVE_HEART_SWAP].description	Swaps any stat changes\nwith the foe.	Intercambia los cambios de\ncaract. con el enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_AQUA_RING].name	Aqua Ring	Acua Aro
 src/data/moves_info.h::gMovesInfo[MOVE_AQUA_RING].description	Forms a veil of water\nthat restores HP.	Crea un velo acuoso\nque restaura PS.
 src/data/moves_info.h::gMovesInfo[MOVE_MAGNET_RISE].name	Magnet Rise	Levitón
@@ -956,7 +956,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_SPACIAL_REND].description	Tears the foe, 
 src/data/moves_info.h::gMovesInfo[MOVE_LUNAR_DANCE].name	Lunar Dance	Danza Lunar
 src/data/moves_info.h::gMovesInfo[MOVE_LUNAR_DANCE].description	The user faints to heal up\nthe recipient.	El usuario se debilita y sana\nal siguiente que sale.
 src/data/moves_info.h::gMovesInfo[MOVE_CRUSH_GRIP].name	Crush Grip	Agarrón
-src/data/moves_info.h::gMovesInfo[MOVE_CRUSH_GRIP].description	The higher the foe's HP\nthe more damage caused.	Hace más daño a más altos\nsean los PS del enemigo.
+src/data/moves_info.h::gMovesInfo[MOVE_CRUSH_GRIP].description	The higher the foe's HP\nthe more damage caused.	Cuantos más PS tenga el\nenemigo, más daño causa.
 src/data/moves_info.h::gMovesInfo[MOVE_MAGMA_STORM].name	Magma Storm	Lluvia Ígnea
 src/data/moves_info.h::gMovesInfo[MOVE_MAGMA_STORM].description	Traps the foe in a vortex\nof fire for <BINDING_TURNS> turns.	Atrapa en un vórtice de\nllamas <BINDING_TURNS> turnos.
 src/data/moves_info.h::gMovesInfo[MOVE_DARK_VOID].name	Dark Void	Brecha Negra
@@ -964,7 +964,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_DARK_VOID].description	Drags the foes int
 src/data/moves_info.h::gMovesInfo[MOVE_SEED_FLARE].name	Seed Flare	Fogonazo
 src/data/moves_info.h::gMovesInfo[MOVE_SEED_FLARE].description	Generates a shock wave that\nsharply reduces Sp. Def.	Genera una onda de choque\nque baja mucho Def. Esp.
 src/data/moves_info.h::gMovesInfo[MOVE_OMINOUS_WIND].name	Ominous Wind	Viento Aciago
-src/data/moves_info.h::gMovesInfo[MOVE_OMINOUS_WIND].description	A repulsive attack that may\nraise all stats.	Ataque repulsivo que puede\nsubir las estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_OMINOUS_WIND].description	A repulsive attack that may\nraise all stats.	Ataque repulsivo que puede\nsubir las características.
 src/data/moves_info.h::gMovesInfo[MOVE_SHADOW_FORCE].name	Shadow Force	Golpe Umbrío
 src/data/moves_info.h::gMovesInfo[MOVE_SHADOW_FORCE].description	Vanishes on the first turn\nthen strikes the next turn.	Desaparece en el primer\nturno y golpea al siguiente.
 src/data/moves_info.h::gMovesInfo[MOVE_HONE_CLAWS].name	Hone Claws	Afilagarras
@@ -1028,11 +1028,11 @@ src/data/moves_info.h::gMovesInfo[MOVE_ROUND].description	A song that inflicts d
 src/data/moves_info.h::gMovesInfo[MOVE_ECHOED_VOICE].name	Echoed Voice	Eco Voz
 src/data/moves_info.h::gMovesInfo[MOVE_ECHOED_VOICE].description	Does more damage every turn\nit is used.	A cada turno que se use,\nhará más daño.
 src/data/moves_info.h::gMovesInfo[MOVE_CHIP_AWAY].name	Chip Away	Guardia Baja
-src/data/moves_info.h::gMovesInfo[MOVE_CHIP_AWAY].description	Strikes through the foe's\nstat changes.	Golpea sin tener en cuenta\ncambios de estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_CHIP_AWAY].description	Strikes through the foe's\nstat changes.	Golpea sin tener en cuenta\ncambios de características.
 src/data/moves_info.h::gMovesInfo[MOVE_CLEAR_SMOG].name	Clear Smog	Niebla Clara
-src/data/moves_info.h::gMovesInfo[MOVE_CLEAR_SMOG].description	Attacks with white haze that\neliminates all stat changes.	Haz de luz que elimina los\ncambios de estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_CLEAR_SMOG].description	Attacks with white haze that\neliminates all stat changes.	Haz de luz que elimina los\ncambios de características.
 src/data/moves_info.h::gMovesInfo[MOVE_STORED_POWER].name	Stored Power	Poder Reserva
-src/data/moves_info.h::gMovesInfo[MOVE_STORED_POWER].description	The higher the user's stats\nthe more damage caused.	Más daño si el usuario\nse ha subido estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_STORED_POWER].description	The higher the user's stats\nthe more damage caused.	Más daño si el usuario ha\nsubido características.
 src/data/moves_info.h::gMovesInfo[MOVE_QUICK_GUARD].name	Quick Guard	Anticipo
 src/data/moves_info.h::gMovesInfo[MOVE_QUICK_GUARD].description	Evades priority attacks\nfor one turn.	Evita ataques de prioridad\ndurante 1 turno.
 src/data/moves_info.h::gMovesInfo[MOVE_ALLY_SWITCH].name	Ally Switch	Cambio Banda
@@ -1098,7 +1098,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_HEART_STAMP].description	A sudden blow af
 src/data/moves_info.h::gMovesInfo[MOVE_HORN_LEECH].name	Horn Leech	Asta Drenaje
 src/data/moves_info.h::gMovesInfo[MOVE_HORN_LEECH].description	An attack that absorbs\nhalf the damage inflicted.	Absorbe la mitad del daño\nproducido.
 src/data/moves_info.h::gMovesInfo[MOVE_SACRED_SWORD].name	Sacred Sword	Espada Santa
-src/data/moves_info.h::gMovesInfo[MOVE_SACRED_SWORD].description	Strikes through the foe's\nstat changes.	Golpea sin tener en cuenta\ncambios de estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_SACRED_SWORD].description	Strikes through the foe's\nstat changes.	Golpea sin tener en cuenta\ncambios de características.
 src/data/moves_info.h::gMovesInfo[MOVE_RAZOR_SHELL].name	Razor Shell	Concha Filo
 src/data/moves_info.h::gMovesInfo[MOVE_RAZOR_SHELL].description	Tears at the foe with sharp\nshells. May lower Defense.	Lanza conchas afiladas\ny puede bajar defensa.
 src/data/moves_info.h::gMovesInfo[MOVE_HEAT_CRASH].name	Heat Crash	Golpe Calor
@@ -1185,7 +1185,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_DISARMING_VOICE].description	Lets out a c
 src/data/moves_info.h::gMovesInfo[MOVE_PARTING_SHOT].name	Parting Shot	Última Palabra
 src/data/moves_info.h::gMovesInfo[MOVE_PARTING_SHOT].description	Lowers the foe's Attack and\nSp. Atk, then switches out.	Baja ataque y ataque\nespecial rival y luego cambia.
 src/data/moves_info.h::gMovesInfo[MOVE_TOPSY_TURVY].name	Topsy-Turvy	Reversión
-src/data/moves_info.h::gMovesInfo[MOVE_TOPSY_TURVY].description	Swaps all stat changes that\naffect the target.	Intercambia los cambios de\nestadísticas del objetivo.
+src/data/moves_info.h::gMovesInfo[MOVE_TOPSY_TURVY].description	Swaps all stat changes that\naffect the target.	Invierte los cambios de\ncaract. del objetivo.
 src/data/moves_info.h::gMovesInfo[MOVE_DRAINING_KISS].name	Draining Kiss	Beso Drenaje
 src/data/moves_info.h::gMovesInfo[MOVE_DRAINING_KISS].description	An attack that absorbs over\nhalf the damage inflicted.	Ataque que absorbe la mitad\ndel daño que inflige.
 src/data/moves_info.h::gMovesInfo[MOVE_CRAFTY_SHIELD].name	Crafty Shield	Truco Defensa
@@ -1286,7 +1286,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_BANEFUL_BUNKER].description	Protects user
 src/data/moves_info.h::gMovesInfo[MOVE_SPIRIT_SHACKLE].name	Spirit Shackle	Puntada Sombría
 src/data/moves_info.h::gMovesInfo[MOVE_SPIRIT_SHACKLE].description	After being hit, foes can\nno longer escape.	Impide escapar al enemigo\nque recibe el golpe.
 src/data/moves_info.h::gMovesInfo[MOVE_DARKEST_LARIAT].name	Darkest Lariat	Lariat Oscuro
-src/data/moves_info.h::gMovesInfo[MOVE_DARKEST_LARIAT].description	Swings the arms to strike\nIt ignores stat changes.	Golpea e ignora cambios\nde estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_DARKEST_LARIAT].description	Swings the arms to strike\nIt ignores stat changes.	Golpea e ignora cambios\nde características.
 src/data/moves_info.h::gMovesInfo[MOVE_SPARKLING_ARIA].name	Sparkling Aria	Aria Burbuja
 src/data/moves_info.h::gMovesInfo[MOVE_SPARKLING_ARIA].description	Sings with bubbles. Cures\nburns on contact.	Canta con burbujas. Cura\nquemaduras al contacto.
 src/data/moves_info.h::gMovesInfo[MOVE_ICE_HAMMER].name	Ice Hammer	Martillo Hielo
@@ -1368,7 +1368,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_LIQUIDATION].description	Slams the foe wi
 src/data/moves_info.h::gMovesInfo[MOVE_PRISMATIC_LASER].name	Prismatic Laser	Láser Prisma
 src/data/moves_info.h::gMovesInfo[MOVE_PRISMATIC_LASER].description	A high power laser that\nforces recharge next turn.	Poderoso rayo de luz que\nte inmoviliza 1 turno.
 src/data/moves_info.h::gMovesInfo[MOVE_SPECTRAL_THIEF].name	Spectral Thief	Robasombra
-src/data/moves_info.h::gMovesInfo[MOVE_SPECTRAL_THIEF].description	Steals the target's stat\nboosts, then attacks.	Roba cambio de estadística\ny luego ataca.
+src/data/moves_info.h::gMovesInfo[MOVE_SPECTRAL_THIEF].description	Steals the target's stat\nboosts, then attacks.	Roba las mejoras de caract.\ndel objetivo y ataca.
 src/data/moves_info.h::gMovesInfo[MOVE_SUNSTEEL_STRIKE].name	Sunsteel Strike	Meteoimpacto
 src/data/moves_info.h::gMovesInfo[MOVE_SUNSTEEL_STRIKE].description	A sun-fueled strike that\nignores abilities.	Golpe solar que ignora\nlas habilidades.
 src/data/moves_info.h::gMovesInfo[MOVE_MOONGEIST_BEAM].name	Moongeist Beam	Rayo Umbrío
@@ -1410,7 +1410,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_BADDY_BAD].description	Acting badly, atta
 src/data/moves_info.h::gMovesInfo[MOVE_SAPPY_SEED].name	Sappy Seed	Leafitobomba
 src/data/moves_info.h::gMovesInfo[MOVE_SAPPY_SEED].description	Giant stalk scatters seeds\nthat drain HP every turn.	Esparce semillas que drenan\nPS cada turno.
 src/data/moves_info.h::gMovesInfo[MOVE_FREEZY_FROST].name	Freezy Frost	Glaceoprisma
-src/data/moves_info.h::gMovesInfo[MOVE_FREEZY_FROST].description	Crystal from cold haze hits.\nEliminates all stat changes.	Cristal brumoso. Elimina los\ncambios de estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_FREEZY_FROST].description	Crystal from cold haze hits.\nEliminates all stat changes.	Cristal brumoso. Elimina los\ncambios de características.
 src/data/moves_info.h::gMovesInfo[MOVE_SPARKLY_SWIRL].name	Sparkly Swirl	Sylveotornado
 src/data/moves_info.h::gMovesInfo[MOVE_SPARKLY_SWIRL].description	Wrap foe with whirlwind of\nscent. Heals party's status.	Torbellino aromático. Cura\nlos estados del equipo.
 src/data/moves_info.h::gMovesInfo[MOVE_VEEVEE_VOLLEY].name	Veevee Volley	Eevimpacto
@@ -1426,7 +1426,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_JAW_LOCK].description	Prevents the user a
 src/data/moves_info.h::gMovesInfo[MOVE_STUFF_CHEEKS].name	Stuff Cheeks	Atiborrar
 src/data/moves_info.h::gMovesInfo[MOVE_STUFF_CHEEKS].description	Consumes the user's Berry,\nthen sharply raises Def.	El usuario se come la Baya\ny sube mucho la defensa.
 src/data/moves_info.h::gMovesInfo[MOVE_NO_RETREAT].name	No Retreat	Bastión Final
-src/data/moves_info.h::gMovesInfo[MOVE_NO_RETREAT].description	Raises all of the user's\nstats but prevents escape.	Sube todas las estadísticas\npero no deja escapar.
+src/data/moves_info.h::gMovesInfo[MOVE_NO_RETREAT].description	Raises all of the user's\nstats but prevents escape.	Sube todas las caract.,\npero no deja escapar.
 src/data/moves_info.h::gMovesInfo[MOVE_TAR_SHOT].name	Tar Shot	Alquitranazo
 src/data/moves_info.h::gMovesInfo[MOVE_TAR_SHOT].description	Lowers the foe's Speed and\nmakes it weak to Fire.	Baja velocidad del enemigo\ny lo hace débil al Fuego.
 src/data/moves_info.h::gMovesInfo[MOVE_MAGIC_POWDER].name	Magic Powder	Polvo Mágico
@@ -1444,7 +1444,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_FISHIOUS_REND].description	Double power i
 src/data/moves_info.h::gMovesInfo[MOVE_COURT_CHANGE].name	Court Change	Cambio de Cancha
 src/data/moves_info.h::gMovesInfo[MOVE_COURT_CHANGE].description	The user swaps effects on\neither side of the field.	Intercambia los efectos\nen cada lado del campo.
 src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOUL].name	Clangorous Soul	Estruendo Escama
-src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOUL].description	The user uses some of its\nHP to raise all its stats.	Usa algunos PS para subir\ntodas las estadísticas.
+src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOUL].description	The user uses some of its\nHP to raise all its stats.	Usa algunos PS para subir\ntodas las características.
 src/data/moves_info.h::gMovesInfo[MOVE_BODY_PRESS].name	Body Press	Plancha Corporal
 src/data/moves_info.h::gMovesInfo[MOVE_BODY_PRESS].description	Does more damage the\nhigher the user's Def.	Hace más daño en función\nde la defensa del usuario.
 src/data/moves_info.h::gMovesInfo[MOVE_DECORATE].name	Decorate	Decoración
@@ -1508,9 +1508,9 @@ src/data/moves_info.h::gMovesInfo[MOVE_TERRAIN_PULSE].description	Type and power
 src/data/moves_info.h::gMovesInfo[MOVE_SKITTER_SMACK].name	Skitter Smack	Golpe Rastrero
 src/data/moves_info.h::gMovesInfo[MOVE_SKITTER_SMACK].description	User skitters behind foe to\nattack. Lowers foe's Sp. Atk.	Se desliza por detrás.\nBaja ataque especial rival.
 src/data/moves_info.h::gMovesInfo[MOVE_BURNING_JEALOUSY].name	Burning Jealousy	Envidia Ardiente
-src/data/moves_info.h::gMovesInfo[MOVE_BURNING_JEALOUSY].description	Foes that have stats upped\nduring the turn get burned.	Quema a los enemigos con\nestadísticas potenciadas.
+src/data/moves_info.h::gMovesInfo[MOVE_BURNING_JEALOUSY].description	Foes that have stats upped\nduring the turn get burned.	Quema a los rivales que han\nsubido características.
 src/data/moves_info.h::gMovesInfo[MOVE_LASH_OUT].name	Lash Out	Desahogo
-src/data/moves_info.h::gMovesInfo[MOVE_LASH_OUT].description	If user's stats were lowered\nthis turn, power is doubled.	Su poder se duplica si bajan\nestadísticas ese turno.
+src/data/moves_info.h::gMovesInfo[MOVE_LASH_OUT].description	If user's stats were lowered\nthis turn, power is doubled.	Potencia doble si le han\nbajado características.
 src/data/moves_info.h::gMovesInfo[MOVE_POLTERGEIST].description	Control foe's item to attack.\nFails if foe has no item.	Controla el objeto del\nenemigo y lo ataca con él.
 src/data/moves_info.h::gMovesInfo[MOVE_CORROSIVE_GAS].name	Corrosive Gas	Gas Corrosivo
 src/data/moves_info.h::gMovesInfo[MOVE_CORROSIVE_GAS].description	Highly acidic gas melts items\nheld by surrounding Pokémon.	Gas corrosivo que derrite\ntodos los objetos equipados.
@@ -1606,7 +1606,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_LAST_RESPECTS].description	This move deal
 src/data/moves_info.h::gMovesInfo[MOVE_LUMINA_CRASH].name	Lumina Crash	Fotocolisión
 src/data/moves_info.h::gMovesInfo[MOVE_LUMINA_CRASH].description	A mind-affecting light\nharshly lowers Sp. Def.	Luz enajenadora que reduce\ndrásticamente Def. Esp.
 src/data/moves_info.h::gMovesInfo[MOVE_ORDER_UP].name	Order Up	Oído Cocina
-src/data/moves_info.h::gMovesInfo[MOVE_ORDER_UP].description	Boosts a user's stats\ndepending on Tatsugiri.	Aumenta stats de usuario\nsegún el tipo de Tatsugiri.
+src/data/moves_info.h::gMovesInfo[MOVE_ORDER_UP].description	Boosts a user's stats\ndepending on Tatsugiri.	Sube características\nsegún el tipo de Tatsugiri.
 src/data/moves_info.h::gMovesInfo[MOVE_JET_PUNCH].name	Jet Punch	Puño Jet
 src/data/moves_info.h::gMovesInfo[MOVE_JET_PUNCH].description	A punch is thrown at blinding\nspeed to strike first.	Puño a la velocidad de la luz\nque tiene alta prioridad.
 src/data/moves_info.h::gMovesInfo[MOVE_SPICY_EXTRACT].name	Spicy Extract	Extracto Picante
@@ -1719,7 +1719,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_HARD_PRESS].description	The higher the fo
 src/data/moves_info.h::gMovesInfo[MOVE_DRAGON_CHEER].name	Dragon Cheer	Bramido Dragón
 src/data/moves_info.h::gMovesInfo[MOVE_DRAGON_CHEER].description	Increases allies' critical hit\nratio, especially if Dragons.	Más golpes críticos aliados,\nsobre todo si son Dragón.
 src/data/moves_info.h::gMovesInfo[MOVE_ALLURING_VOICE].name	Alluring Voice	Canto Encantador
-src/data/moves_info.h::gMovesInfo[MOVE_ALLURING_VOICE].description	Confuses foe if its stats\nwere boosted this turn.	Confunde si estadísticas\nsubieron este turno.
+src/data/moves_info.h::gMovesInfo[MOVE_ALLURING_VOICE].description	Confuses foe if its stats\nwere boosted this turn.	Confunde al rival que haya\nsubido características.
 src/data/moves_info.h::gMovesInfo[MOVE_TEMPER_FLARE].name	Temper Flare	Cólera Ardiente
 src/data/moves_info.h::gMovesInfo[MOVE_TEMPER_FLARE].description	A desperation attack. Power\ndoubles if last move failed.	Dobla su fuerza si falló el\núltimo movimiento.
 src/data/moves_info.h::gMovesInfo[MOVE_SUPERCELL_SLAM].name	Supercell Slam	Plancha Voltaica
@@ -1773,7 +1773,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_10000000_VOLT_THUNDERBOLT].description	Ca
 src/data/moves_info.h::gMovesInfo[MOVE_STOKED_SPARKSURFER].name	Stoked Sparksurfer	Surfeo Galvánico
 src/data/moves_info.h::gMovesInfo[MOVE_STOKED_SPARKSURFER].description	Alolan Raichu attacks with\nfull force. Causes paralysis.	Raichu de Alola ataca con\ntodo. Provoca parálisis.
 src/data/moves_info.h::gMovesInfo[MOVE_EXTREME_EVOBOOST].name	Extreme Evoboost	Novena Potencia
-src/data/moves_info.h::gMovesInfo[MOVE_EXTREME_EVOBOOST].description	Eevee gets energy from\nits friends. Boosts stats.	Sus amigos dan energía a\nEevee. Suben sus stats.
+src/data/moves_info.h::gMovesInfo[MOVE_EXTREME_EVOBOOST].description	Eevee gets energy from\nits friends. Boosts stats.	Eevee recibe energía y sube\nmucho sus características.
 src/data/moves_info.h::gMovesInfo[MOVE_PULVERIZING_PANCAKE].name	Pulverizing Pancake	Arrojo Intempestivo
 src/data/moves_info.h::gMovesInfo[MOVE_PULVERIZING_PANCAKE].description	Snorlax energetically moves\nand attacks with full force.	Snorlax se mueve con energía\ny ataca con toda su fuerza.
 src/data/moves_info.h::gMovesInfo[MOVE_GENESIS_SUPERNOVA].name	Genesis Supernova	Supernova Original
@@ -1789,7 +1789,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_SPLINTERED_STORMSHARDS].description	Lycan
 src/data/moves_info.h::gMovesInfo[MOVE_LETS_SNUGGLE_FOREVER].name	Let's Snuggle Forever	Somanta Amistosa
 src/data/moves_info.h::gMovesInfo[MOVE_LETS_SNUGGLE_FOREVER].description	Mimikyu punches the target\nwith full force.	Mimikyu golpea al enemigo\ncon todo su cariño brutal.
 src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOULBLAZE].name	Clangorous Soulblaze	Estruendo Implacable
-src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOULBLAZE].description	Kommo-o attacks with full\nforce. Boosts all stats.	Kommo-o ataca con toda su\nfuerza y sube sus stats.
+src/data/moves_info.h::gMovesInfo[MOVE_CLANGOROUS_SOULBLAZE].description	Kommo-o attacks with full\nforce. Boosts all stats.	Kommo-o ataca con fuerza y\nsube sus características.
 src/data/moves_info.h::gMovesInfo[MOVE_GUARDIAN_OF_ALOLA].name	Guardian of Alola	Cólera del Guardián
 src/data/moves_info.h::gMovesInfo[MOVE_GUARDIAN_OF_ALOLA].description	The Land Spirit Pokémon\ngreatly reduces the foe's HP.	Los Guardianes reducen gran\nparte de los PS del enemigo.
 src/data/moves_info.h::gMovesInfo[MOVE_SEARING_SUNRAZE_SMASH].name	Searing Sunraze Smash	Embestida Solar
@@ -1797,7 +1797,7 @@ src/data/moves_info.h::gMovesInfo[MOVE_SEARING_SUNRAZE_SMASH].description	Solgal
 src/data/moves_info.h::gMovesInfo[MOVE_MENACING_MOONRAZE_MAELSTROM].name	Menacing Moonraze Maelstrom	Deflagración Lunar
 src/data/moves_info.h::gMovesInfo[MOVE_MENACING_MOONRAZE_MAELSTROM].description	Lunala attacks with full\nforce. Ignores abilities.	Lunala lanza un ataque total\nque ignora habilidades.
 src/data/moves_info.h::gMovesInfo[MOVE_LIGHT_THAT_BURNS_THE_SKY].name	Light That Burns the Sky	Fotodestrucción Apocalíptica
-src/data/moves_info.h::gMovesInfo[MOVE_LIGHT_THAT_BURNS_THE_SKY].description	Uses Necrozma's highest\nattack. Ignores abilities.	Usa el mejor stat de ataque.\nIgnora habilidades.
+src/data/moves_info.h::gMovesInfo[MOVE_LIGHT_THAT_BURNS_THE_SKY].description	Uses Necrozma's highest\nattack. Ignores abilities.	Usa su mejor ataque (físico\no esp.). Ignora habilidades.
 src/data/moves_info.h::gMovesInfo[MOVE_SOUL_STEALING_7_STAR_STRIKE].name	Soul-Stealing 7-Star Strike	Constelación Robaalmas
 src/data/moves_info.h::gMovesInfo[MOVE_SOUL_STEALING_7_STAR_STRIKE].description	Marshadow punches and\nkicks with full force.	Marshadow golpea con puños\ny patadas a máxima potencia.
 src/data/moves_info.h::gMovesInfo[MOVE_MAX_GUARD].name	Max Guard	Maxibarrera

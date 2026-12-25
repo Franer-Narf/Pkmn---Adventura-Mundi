@@ -19,7 +19,7 @@ src/battle_dome.c::sBattleDomePotentialTexts#17	The perfect, invincible supersta
 src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_RISKY]	Willing to risk total disaster at times.	A veces se arriesga a un desastre total.
 src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_STALL]	Skilled at enduring long battles.	Domina los combates largos.
 src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_VARIED]	Varies tactics to suit the opponent.	Cambia de táctica según el rival.
-src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_COMBO_HIGH]	Has a tough winning pattern.	Tiene una combinación ganadora dura.
+src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_COMBO_HIGH]	Has a tough winning pattern.	Tiene una combinación temible.
 src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_RARE_MOVES]	Occasionally uses a very rare move.	A veces usa un movimiento muy raro.
 src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_RARE_MOVE]	Uses startling and disruptive moves.	Usa movimientos molestos y poco vistos.
 src/battle_dome.c::sBattleDomeOpponentStyleTexts[DOME_BATTLE_STYLE_HP]	Constantly watches HP in battle.	Vigila siempre los PS en combate.

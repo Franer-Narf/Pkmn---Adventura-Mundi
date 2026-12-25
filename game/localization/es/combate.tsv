@@ -141,7 +141,7 @@ src/battle_message.c::gText_StatRose	rose!	sube
 src/battle_message.c::gText_StatFell	fell!	baja
 src/battle_message.c::gText_DefendersStatRose	{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} rose{B_BUFF2}!	¡Ha subido{B_BUFF2} {B_BUFF1} de {B_DEF_NAME_WITH_PREFIX}!
 src/battle_message.c::sText_GotAwaySafely	{PLAY_SE SE_FLEE}You got away safely!\p	{PLAY_SE SE_FLEE}¡Escapaste sin problemas!\p
-src/battle_message.c::sText_PlayerDefeatedLinkTrainer	You defeated {B_LINK_OPPONENT1_NAME}!	¡Derrotaste a {B_LINK_OPPONENT1_NAME}!
+src/battle_message.c::sText_PlayerDefeatedLinkTrainer	You defeated {B_LINK_OPPONENT1_NAME}!	¡Has derrotado a {B_LINK_OPPONENT1_NAME}!
 src/battle_message.c::sText_TwoLinkTrainersDefeated	You defeated {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!	¡Has derrotado a {B_LINK_OPPONENT1_NAME} y {B_LINK_OPPONENT2_NAME}!
 src/battle_message.c::sText_PlayerLostAgainstLinkTrainer	You lost against {B_LINK_OPPONENT1_NAME}!	¡Has perdido contra {B_LINK_OPPONENT1_NAME}!
 src/battle_message.c::sText_PlayerLostToTwo	You lost to {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!	¡Has perdido contra {B_LINK_OPPONENT1_NAME} y {B_LINK_OPPONENT2_NAME}!
@@ -150,7 +150,7 @@ src/battle_message.c::sText_PlayerBattledToDrawVsTwo	You battled to a draw again
 src/battle_message.c::sText_WildFled	{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} fled!	{PLAY_SE SE_FLEE}¡{B_LINK_OPPONENT1_NAME} ha huido!
 src/battle_message.c::sText_TwoWildFled	{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME} fled!	{PLAY_SE SE_FLEE}¡{B_LINK_OPPONENT1_NAME} y {B_LINK_OPPONENT2_NAME} han huido!
 src/battle_message.c::sText_PlayerDefeatedLinkTrainerTrainer1	You defeated {B_TRAINER1_NAME_WITH_CLASS}!\p	¡Has derrotado a {B_TRAINER1_NAME_WITH_CLASS}!\p
-src/battle_message.c::sText_OpponentMon1Appeared	{B_OPPONENT_MON1_NAME} appeared!\p	¡{B_OPPONENT_MON1_NAME} apareció!\p
+src/battle_message.c::sText_OpponentMon1Appeared	{B_OPPONENT_MON1_NAME} appeared!\p	¡{B_OPPONENT_MON1_NAME} ha aparecido!\p
 src/battle_message.c::sText_WildPkmnAppeared	You encountered a wild {B_OPPONENT_MON1_NAME}!\p	¡Un {B_OPPONENT_MON1_NAME} salvaje!\p
 src/battle_message.c::sText_LegendaryPkmnAppeared	You encountered a wild {B_OPPONENT_MON1_NAME}!\p	¡Un {B_OPPONENT_MON1_NAME} salvaje!\p
 src/battle_message.c::sText_WildPkmnAppearedPause	You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}	¡Un {B_OPPONENT_MON1_NAME} salvaje!{PAUSE 127}
@@ -205,7 +205,7 @@ src/battle_message.c::sText_FoePkmnPrefix3	Opposing	enemigo
 src/battle_message.c::sText_AllyPkmnPrefix2	Ally	aliado
 src/battle_message.c::sText_FoePkmnPrefix4	Opposing	enemigo
 src/battle_message.c::sText_AllyPkmnPrefix3	Ally	aliado
-src/battle_message.c::sText_AttackerUsedX	{B_ATK_NAME_WITH_PREFIX} used {B_BUFF3}!	¡{B_ATK_NAME_WITH_PREFIX} usó {B_BUFF3}!
+src/battle_message.c::sText_AttackerUsedX	{B_ATK_NAME_WITH_PREFIX} used {B_BUFF3}!	¡{B_ATK_NAME_WITH_PREFIX} ha usado {B_BUFF3}!
 src/battle_message.c::sText_HP	HP	PS
 src/battle_message.c::sText_Attack	Attack	Ataque
 src/battle_message.c::sText_Defense	Defense	Defensa
@@ -230,18 +230,18 @@ src/battle_message.c::gText_severely	severely 	 muchísimo
 src/battle_message.c::sText_TerrainReturnedToNormal	The terrain returned to normal!	¡El terreno ha vuelto a la normalidad!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGAINEDEXP]	{B_BUFF1} gained{B_BUFF2} {B_BUFF3} Exp. Points!\p	¡{B_BUFF1} ha ganado {B_BUFF3} puntos de experiencia{B_BUFF2}!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGREWTOLV]	{B_BUFF1} grew to Lv. {B_BUFF2}!{WAIT_SE}\p	¡{B_BUFF1} ha subido al nivel {B_BUFF2}!{WAIT_SE}\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE]	{B_BUFF1} learned {B_BUFF2}!{WAIT_SE}\p	¡{B_BUFF1} aprendió {B_BUFF2}!{WAIT_SE}\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE]	{B_BUFF1} learned {B_BUFF2}!{WAIT_SE}\p	¡{B_BUFF1} ha aprendido {B_BUFF2}!{WAIT_SE}\p
 src/battle_message.c::gBattleStringsTable[STRINGID_TRYTOLEARNMOVE1]	{B_BUFF1} wants to learn the move {B_BUFF2}.\p	{B_BUFF1} intenta aprender {B_BUFF2}.\p
 src/battle_message.c::gBattleStringsTable[STRINGID_TRYTOLEARNMOVE2]	However, {B_BUFF1} already knows four moves.\p	Pero {B_BUFF1} no puede aprender más de cuatro movimientos.\p
 src/battle_message.c::gBattleStringsTable[STRINGID_TRYTOLEARNMOVE3]	Should another move be forgotten and replaced with {B_BUFF2}?	¿Quieres sustituir uno de esos movimientos por {B_BUFF2}?
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFORGOTMOVE]	{B_BUFF1} forgot {B_BUFF2}…\p	{B_BUFF1} olvidó {B_BUFF2}.\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFORGOTMOVE]	{B_BUFF1} forgot {B_BUFF2}…\p	{B_BUFF1} ha olvidado {B_BUFF2}.\p
 src/battle_message.c::gBattleStringsTable[STRINGID_STOPLEARNINGMOVE]	{PAUSE 32}Do you want to give up on having {B_BUFF1} learn {B_BUFF2}?	{PAUSE 32}¿Quieres que {B_BUFF1} renuncie a aprender {B_BUFF2}?
-src/battle_message.c::gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE]	{B_BUFF1} did not learn {B_BUFF2}.\p	{B_BUFF1} no aprendió {B_BUFF2}.\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE2]	{B_ATK_NAME_WITH_PREFIX} learned {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} aprendió {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_DIDNOTLEARNMOVE]	{B_BUFF1} did not learn {B_BUFF2}.\p	{B_BUFF1} no ha aprendido {B_BUFF2}.\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE2]	{B_ATK_NAME_WITH_PREFIX} learned {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} ha aprendido {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPROTECTEDITSELF]	{B_SCR_NAME_WITH_PREFIX} protected itself!	¡{B_SCR_NAME_WITH_PREFIX} se ha protegido!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITDOESNTAFFECT]	It doesn't affect {B_DEF_NAME_WITH_PREFIX2}…	No afecta a {B_DEF_NAME_WITH_PREFIX}…
 src/battle_message.c::gBattleStringsTable[STRINGID_ITDOESNTAFFECTSCR]	It doesn't affect {B_SCR_NAME_WITH_PREFIX2}…	No afecta a {B_SCR_NAME_WITH_PREFIX}…
-src/battle_message.c::gBattleStringsTable[STRINGID_BATTLERFAINTED]	{B_SCR_NAME_WITH_PREFIX} fainted!\p	¡{B_SCR_NAME_WITH_PREFIX} se debilitó!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_BATTLERFAINTED]	{B_SCR_NAME_WITH_PREFIX} fainted!\p	¡{B_SCR_NAME_WITH_PREFIX} se ha debilitado!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERGOTMONEY]	You got ¥{B_BUFF1} for winning!\p	¡Has ganado {B_BUFF1}¥!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_TRAINERMONEYSAVED]	Wallet: ¥{B_BUFF1}\nBank: ¥{B_BUFF2}\p	Cartera: {B_BUFF1}¥\nBanco: {B_BUFF2}¥\p
 src/battle_message.c::gBattleStringsTable[STRINGID_TRAINERMONEYBANKED]	You got ¥{B_BUFF2} for winning!\nIt went to your bank account.\p	¡Has ganado {B_BUFF2}¥!\nYa están en tu cuenta del banco.\p
@@ -252,26 +252,26 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT2_TRAINER]	You 
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERWHITEOUT3]	You were overwhelmed by your defeat!	¡La derrota te ha dejado sin fuerzas!
 src/battle_message.c::gBattleStringsTable[STRINGID_PREVENTSESCAPE]	{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\p	¡{B_SCR_NAME_WITH_PREFIX} impide escapar con {B_SCR_ABILITY}!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_HITXTIMES]	The Pokémon was hit {B_BUFF1} time(s)!	N.º de golpes: {B_BUFF1}.
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFELLASLEEP]	{B_EFF_NAME_WITH_PREFIX} fell asleep!	¡{B_EFF_NAME_WITH_PREFIX} se durmió!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADESLEEP]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} made {B_EFF_NAME_WITH_PREFIX2} sleep!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} durmió a {B_EFF_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFELLASLEEP]	{B_EFF_NAME_WITH_PREFIX} fell asleep!	¡{B_EFF_NAME_WITH_PREFIX} se ha dormido!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADESLEEP]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} made {B_EFF_NAME_WITH_PREFIX2} sleep!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} ha dormido a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNALREADYASLEEP]	{B_SCR_NAME_WITH_PREFIX} is already asleep!	¡{B_SCR_NAME_WITH_PREFIX} ya está dormido!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNALREADYASLEEP2]	{B_ATK_NAME_WITH_PREFIX} is already asleep!	¡{B_ATK_NAME_WITH_PREFIX} ya está dormido!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASPOISONED]	{B_EFF_NAME_WITH_PREFIX} was poisoned!	¡{B_EFF_NAME_WITH_PREFIX} fue envenenado!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPOISONEDBY]	{B_EFF_NAME_WITH_PREFIX} was poisoned by {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} envenenó a {B_EFF_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASPOISONED]	{B_EFF_NAME_WITH_PREFIX} was poisoned!	¡{B_EFF_NAME_WITH_PREFIX} ha sido envenenado!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPOISONEDBY]	{B_EFF_NAME_WITH_PREFIX} was poisoned by {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} ha envenenado a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHURTBYPOISON]	{B_ATK_NAME_WITH_PREFIX} was hurt by its poisoning!	¡El veneno resta salud a {B_ATK_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNALREADYPOISONED]	{B_SCR_NAME_WITH_PREFIX} is already poisoned!	¡{B_SCR_NAME_WITH_PREFIX} ya está envenenado!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBADLYPOISONED]	{B_EFF_NAME_WITH_PREFIX} was badly poisoned!	¡{B_EFF_NAME_WITH_PREFIX} fue gravemente envenenado!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBADLYPOISONED]	{B_EFF_NAME_WITH_PREFIX} was badly poisoned!	¡{B_EFF_NAME_WITH_PREFIX} ha sido gravemente envenenado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNENERGYDRAINED]	{B_DEF_NAME_WITH_PREFIX} had its energy drained!	¡{B_DEF_NAME_WITH_PREFIX} ha perdido energía!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASBURNED]	{B_EFF_NAME_WITH_PREFIX} was burned!	¡{B_EFF_NAME_WITH_PREFIX} se ha quemado!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBURNEDBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} burned {B_EFF_NAME_WITH_PREFIX2}!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} quemó a {B_EFF_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBURNEDBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} burned {B_EFF_NAME_WITH_PREFIX2}!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} ha quemado a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHURTBYBURN]	{B_ATK_NAME_WITH_PREFIX} was hurt by its burn!	¡{B_ATK_NAME_WITH_PREFIX} se resiente de la quemadura!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASFROZEN]	{B_EFF_NAME_WITH_PREFIX} was frozen solid!	¡{B_EFF_NAME_WITH_PREFIX} fue congelado!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFROZENBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} froze {B_EFF_NAME_WITH_PREFIX2} solid!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} congeló a {B_EFF_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASFROZEN]	{B_EFF_NAME_WITH_PREFIX} was frozen solid!	¡{B_EFF_NAME_WITH_PREFIX} ha sido congelado!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFROZENBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} froze {B_EFF_NAME_WITH_PREFIX2} solid!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} ha congelado a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNISFROZEN]	{B_ATK_NAME_WITH_PREFIX} is frozen solid!	¡{B_ATK_NAME_WITH_PREFIX} está congelado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASDEFROSTED]	{B_SCR_NAME_WITH_PREFIX} thawed out!	¡{B_SCR_NAME_WITH_PREFIX} ya no está congelado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASDEFROSTEDBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE} melted the ice!	¡{B_CURRENT_MOVE} de {B_SCR_NAME_WITH_PREFIX} ha derretido el hielo!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASPARALYZED]	{B_EFF_NAME_WITH_PREFIX} is paralyzed, so it may be unable to move!	¡{B_EFF_NAME_WITH_PREFIX} está paralizado! ¡Quizás no se mueva!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASPARALYZEDBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} paralyzed {B_EFF_NAME_WITH_PREFIX2}, so it may be unable to move!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} paralizó a {B_EFF_NAME_WITH_PREFIX}! ¡Quizás no se mueva!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASPARALYZEDBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} paralyzed {B_EFF_NAME_WITH_PREFIX2}, so it may be unable to move!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} ha paralizado a {B_EFF_NAME_WITH_PREFIX}! ¡Quizás no se mueva!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNISPARALYZED]	{B_ATK_NAME_WITH_PREFIX} couldn't move because it's paralyzed!	¡{B_ATK_NAME_WITH_PREFIX} está paralizado! ¡No se puede mover!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNISALREADYPARALYZED]	{B_SCR_NAME_WITH_PREFIX} is already paralyzed!	¡{B_SCR_NAME_WITH_PREFIX} ya está paralizado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHEALEDPARALYSIS]	{B_DEF_NAME_WITH_PREFIX} was cured of paralysis!	¡{B_DEF_NAME_WITH_PREFIX} ya no está paralizado!
@@ -285,8 +285,8 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFELLINLOVE]	{B_DEF_NAME_W
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNINLOVE]	{B_ATK_NAME_WITH_PREFIX} is in love with {B_SCR_NAME_WITH_PREFIX2}!	¡{B_ATK_NAME_WITH_PREFIX} está enamorado de {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIMMOBILIZEDBYLOVE]	{B_ATK_NAME_WITH_PREFIX} is immobilized by love!	¡El amor impide que {B_ATK_NAME_WITH_PREFIX} ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCHANGEDTYPE]	{B_ATK_NAME_WITH_PREFIX} transformed into the {B_BUFF1} type!	¡{B_ATK_NAME_WITH_PREFIX} ha cambiado al tipo {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLINCHED]	{B_ATK_NAME_WITH_PREFIX} flinched and couldn't move!	¡{B_ATK_NAME_WITH_PREFIX} retrocedió!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNREGAINEDHEALTH]	{B_DEF_NAME_WITH_PREFIX}'s HP was restored.	¡{B_DEF_NAME_WITH_PREFIX} recuperó salud!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLINCHED]	{B_ATK_NAME_WITH_PREFIX} flinched and couldn't move!	¡{B_ATK_NAME_WITH_PREFIX} ha retrocedido!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNREGAINEDHEALTH]	{B_DEF_NAME_WITH_PREFIX}'s HP was restored.	¡{B_DEF_NAME_WITH_PREFIX} ha recuperado salud!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHPFULL]	{B_DEF_NAME_WITH_PREFIX}'s HP is full!	¡Los PS de {B_DEF_NAME_WITH_PREFIX} están al máximo!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNRAISEDSPDEF]	Light Screen made {B_ATK_TEAM2} team stronger against special moves!	¡Pantalla de Luz hace a {B_ATK_TEAM2} más fuerte contra los movimientos especiales!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNRAISEDDEF]	Reflect made {B_ATK_TEAM2} team stronger against physical moves!	¡Reflejo hace a {B_ATK_TEAM2} más fuerte contra los movimientos físicos!
@@ -294,59 +294,59 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNAURORAVEIL]	Aurora Veil m
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCOVEREDBYVEIL]	{B_ATK_TEAM1} team cloaked itself in a mystical veil!	¡{B_ATK_TEAM1} se ha cubierto con un velo místico!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUSEDSAFEGUARD]	{B_SCR_NAME_WITH_PREFIX} is protected by Safeguard!	¡Velo Sagrado protege a {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSAFEGUARDEXPIRED]	{B_ATK_TEAM1} team is no longer protected by Safeguard!	¡Velo Sagrado ya no protege a {B_ATK_TEAM2}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWENTTOSLEEP]	{B_ATK_NAME_WITH_PREFIX} went to sleep!	¡{B_ATK_NAME_WITH_PREFIX} se fue a dormir!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSLEPTHEALTHY]	{B_ATK_NAME_WITH_PREFIX} slept and restored its HP!	¡{B_ATK_NAME_WITH_PREFIX} recuperó salud durmiendo!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWHIPPEDWHIRLWIND]	{B_ATK_NAME_WITH_PREFIX} whipped up a whirlwind!	¡{B_ATK_NAME_WITH_PREFIX} provocó un remolino!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTOOKSUNLIGHT]	{B_ATK_NAME_WITH_PREFIX} absorbed light!	¡{B_ATK_NAME_WITH_PREFIX} absorbió luz solar!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLOWEREDHEAD]	{B_ATK_NAME_WITH_PREFIX} tucked in its head!	¡{B_ATK_NAME_WITH_PREFIX} bajó la cabeza!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEWHIGH]	{B_ATK_NAME_WITH_PREFIX} flew up high!	¡{B_ATK_NAME_WITH_PREFIX} voló muy alto!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNDUGHOLE]	{B_ATK_NAME_WITH_PREFIX} burrowed its way under the ground!	¡{B_ATK_NAME_WITH_PREFIX} se ocultó en un agujero!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWENTTOSLEEP]	{B_ATK_NAME_WITH_PREFIX} went to sleep!	¡{B_ATK_NAME_WITH_PREFIX} se ha echado a dormir!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSLEPTHEALTHY]	{B_ATK_NAME_WITH_PREFIX} slept and restored its HP!	¡{B_ATK_NAME_WITH_PREFIX} ha recuperado salud durmiendo!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWHIPPEDWHIRLWIND]	{B_ATK_NAME_WITH_PREFIX} whipped up a whirlwind!	¡{B_ATK_NAME_WITH_PREFIX} ha provocado un remolino!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTOOKSUNLIGHT]	{B_ATK_NAME_WITH_PREFIX} absorbed light!	¡{B_ATK_NAME_WITH_PREFIX} ha absorbido luz solar!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLOWEREDHEAD]	{B_ATK_NAME_WITH_PREFIX} tucked in its head!	¡{B_ATK_NAME_WITH_PREFIX} ha bajado la cabeza!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEWHIGH]	{B_ATK_NAME_WITH_PREFIX} flew up high!	¡{B_ATK_NAME_WITH_PREFIX} ha volado muy alto!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNDUGHOLE]	{B_ATK_NAME_WITH_PREFIX} burrowed its way under the ground!	¡{B_ATK_NAME_WITH_PREFIX} se ha ocultado bajo tierra!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSQUEEZEDBYBIND]	{B_EFF_NAME_WITH_PREFIX} was squeezed by {B_SCR_NAME_WITH_PREFIX2}!	¡{B_SCR_NAME_WITH_PREFIX} oprime a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRAPPEDINVORTEX]	{B_EFF_NAME_WITH_PREFIX} became trapped in the vortex!	¡{B_EFF_NAME_WITH_PREFIX} ha quedado atrapado en el torbellino!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWRAPPEDBY]	{B_EFF_NAME_WITH_PREFIX} was wrapped by {B_SCR_NAME_WITH_PREFIX2}!	¡{B_SCR_NAME_WITH_PREFIX} ha envuelto a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCLAMPED]	{B_SCR_NAME_WITH_PREFIX} clamped down on {B_EFF_NAME_WITH_PREFIX2}!	¡{B_SCR_NAME_WITH_PREFIX} ha atenazado a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHURTBY]	{B_ATK_NAME_WITH_PREFIX} is hurt by {B_BUFF1}!	¡{B_BUFF1} ha herido a {B_ATK_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFREEDFROM]	{B_ATK_NAME_WITH_PREFIX} was freed from {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} se liberó de {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCRASHED]	{B_ATK_NAME_WITH_PREFIX} kept going and crashed!	¡{B_ATK_NAME_WITH_PREFIX} falló y se cayó!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFREEDFROM]	{B_ATK_NAME_WITH_PREFIX} was freed from {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} se ha liberado de {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCRASHED]	{B_ATK_NAME_WITH_PREFIX} kept going and crashed!	¡{B_ATK_NAME_WITH_PREFIX} ha fallado y se ha caído!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPROTECTEDBYMIST]	{B_SCR_NAME_WITH_PREFIX} is protected by the mist!	¡{B_SCR_NAME_WITH_PREFIX} se ha protegido con Neblina!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHITWITHRECOIL]	{B_ATK_NAME_WITH_PREFIX} was damaged by the recoil!	¡{B_ATK_NAME_WITH_PREFIX} también se ha hecho daño!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPROTECTEDITSELF2]	{B_ATK_NAME_WITH_PREFIX} protected itself!	¡{B_ATK_NAME_WITH_PREFIX} se está protegiendo!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBUFFETEDBYSANDSTORM]	{B_ATK_NAME_WITH_PREFIX} is buffeted by the sandstorm!	¡Tormenta Arena zarandea a {B_ATK_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPELTEDBYHAIL]	{B_ATK_NAME_WITH_PREFIX} is buffeted by the hail!	¡Granizo golpea a {B_ATK_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSEEDED]	{B_DEF_NAME_WITH_PREFIX} was seeded!	¡{B_DEF_NAME_WITH_PREFIX} fue infectado!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSEEDED]	{B_DEF_NAME_WITH_PREFIX} was seeded!	¡{B_DEF_NAME_WITH_PREFIX} ha sido infectado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNAVOIDEDATTACK]	{B_DEF_NAME_WITH_PREFIX} avoided the attack!	¡{B_DEF_NAME_WITH_PREFIX} ha evitado el ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_BATTLERAVOIDEDATTACK]	{B_SCR_NAME_WITH_PREFIX} avoided the attack!	¡{B_SCR_NAME_WITH_PREFIX} ha evitado el ataque!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSAPPEDBYLEECHSEED]	{B_ATK_NAME_WITH_PREFIX}'s health is sapped by Leech Seed!	¡Drenadoras restó salud a {B_ATK_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSAPPEDBYLEECHSEED]	{B_ATK_NAME_WITH_PREFIX}'s health is sapped by Leech Seed!	¡Drenadoras ha restado salud a {B_ATK_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFASTASLEEP]	{B_ATK_NAME_WITH_PREFIX} is fast asleep.	{B_ATK_NAME_WITH_PREFIX} está dormido como un tronco.
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWOKEUP]	{B_ATK_NAME_WITH_PREFIX} woke up!	¡{B_ATK_NAME_WITH_PREFIX} se despertó!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWOKEUPINUPROAR]	The uproar woke {B_EFF_NAME_WITH_PREFIX2}!	¡Alboroto despertó a {B_EFF_NAME_WITH_PREFIX2}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWOKEUP]	{B_ATK_NAME_WITH_PREFIX} woke up!	¡{B_ATK_NAME_WITH_PREFIX} se ha despertado!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWOKEUPINUPROAR]	The uproar woke {B_EFF_NAME_WITH_PREFIX2}!	¡Alboroto ha despertado a {B_EFF_NAME_WITH_PREFIX2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCAUSEDUPROAR]	{B_EFF_NAME_WITH_PREFIX} caused an uproar!	¡{B_EFF_NAME_WITH_PREFIX} ha montado un alboroto!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMAKINGUPROAR]	{B_ATK_NAME_WITH_PREFIX} is making an uproar!	¡{B_ATK_NAME_WITH_PREFIX} está montando un Alboroto!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCALMEDDOWN]	{B_ATK_NAME_WITH_PREFIX} calmed down.	{B_ATK_NAME_WITH_PREFIX} se tranquilizó.
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTOCKPILED]	{B_ATK_NAME_WITH_PREFIX} stockpiled {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} reservó {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCALMEDDOWN]	{B_ATK_NAME_WITH_PREFIX} calmed down.	{B_ATK_NAME_WITH_PREFIX} se ha tranquilizado.
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTOCKPILED]	{B_ATK_NAME_WITH_PREFIX} stockpiled {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} ha reservado {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTSLEEPINUPROAR2]	But {B_DEF_NAME_WITH_PREFIX2} can't sleep in an uproar!	¡Pero {B_DEF_NAME_WITH_PREFIX} no puede dormir con el Alboroto!
 src/battle_message.c::gBattleStringsTable[STRINGID_UPROARKEPTPKMNAWAKE]	But the uproar kept {B_DEF_NAME_WITH_PREFIX2} awake!	¡Pero el Alboroto mantuvo despierto a {B_DEF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTAYEDAWAKEUSING]	{B_DEF_NAME_WITH_PREFIX} stayed awake!	¡{B_DEF_NAME_WITH_PREFIX} sigue despierto!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTORINGENERGY]	{B_ATK_NAME_WITH_PREFIX} is storing energy!	¡{B_ATK_NAME_WITH_PREFIX} está acumulando energía!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUNLEASHEDENERGY]	{B_ATK_NAME_WITH_PREFIX} unleashed its energy!	¡{B_ATK_NAME_WITH_PREFIX} liberó energía!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUNLEASHEDENERGY]	{B_ATK_NAME_WITH_PREFIX} unleashed its energy!	¡{B_ATK_NAME_WITH_PREFIX} ha liberado la energía!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFATIGUECONFUSION]	{B_SCR_NAME_WITH_PREFIX} became confused due to fatigue!	¡El cansancio ha confundido a {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PLAYERPICKEDUPMONEY]	You picked up ¥{B_BUFF1}!\p	¡Has recogido {B_BUFF1}¥!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUNAFFECTED]	{B_DEF_NAME_WITH_PREFIX} is unaffected!	¡No afectó a {B_DEF_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRANSFORMEDINTO]	{B_ATK_NAME_WITH_PREFIX} transformed into {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} se transformó en {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADESUBSTITUTE]	{B_ATK_NAME_WITH_PREFIX} put in a substitute!	¡{B_ATK_NAME_WITH_PREFIX} creó un Sustituto!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUNAFFECTED]	{B_DEF_NAME_WITH_PREFIX} is unaffected!	¡No ha afectado a {B_DEF_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRANSFORMEDINTO]	{B_ATK_NAME_WITH_PREFIX} transformed into {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} se ha transformado en {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADESUBSTITUTE]	{B_ATK_NAME_WITH_PREFIX} put in a substitute!	¡{B_ATK_NAME_WITH_PREFIX} ha creado un Sustituto!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHASSUBSTITUTE]	{B_ATK_NAME_WITH_PREFIX} already has a substitute!	¡{B_ATK_NAME_WITH_PREFIX} ya tiene un Sustituto!
 src/battle_message.c::gBattleStringsTable[STRINGID_SUBSTITUTEDAMAGED]	The substitute took damage for {B_DEF_NAME_WITH_PREFIX2}!\p	¡El Sustituto recibe el daño en lugar de {B_DEF_NAME_WITH_PREFIX}!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSUBSTITUTEFADED]	{B_SCR_NAME_WITH_PREFIX}'s substitute faded!\p	¡El sustituto de {B_SCR_NAME_WITH_PREFIX} se ha desvanecido!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMUSTRECHARGE]	{B_ATK_NAME_WITH_PREFIX} must recharge!	¡{B_ATK_NAME_WITH_PREFIX} necesita recuperarse de su ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNRAGEBUILDING]	{B_DEF_NAME_WITH_PREFIX}'s rage is building!	¡La Furia de {B_DEF_NAME_WITH_PREFIX} está creciendo!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMOVEWASDISABLED]	{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} was disabled!	¡{B_BUFF1} de {B_DEF_NAME_WITH_PREFIX} fue desactivado por Anulación!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMOVEWASDISABLED]	{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} was disabled!	¡{B_BUFF1} de {B_DEF_NAME_WITH_PREFIX} ha sido desactivado por Anulación!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMOVEISDISABLED]	{B_ATK_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE} is disabled!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede usar {B_CURRENT_MOVE} por culpa de Anulación!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMOVEDISABLEDNOMORE]	{B_SCR_NAME_WITH_PREFIX}'s move is no longer disabled!	¡{B_SCR_NAME_WITH_PREFIX} ya puede volver a usar su movimiento!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGOTENCORE]	{B_DEF_NAME_WITH_PREFIX} must do an encore!	¡{B_DEF_NAME_WITH_PREFIX} sufrió los efectos de Otra Vez!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGOTENCORE]	{B_DEF_NAME_WITH_PREFIX} must do an encore!	¡{B_DEF_NAME_WITH_PREFIX} ha sufrido los efectos de Otra Vez!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGOTENCOREDMOVE]	{B_SCR_NAME_WITH_PREFIX} can only use {B_CURRENT_MOVE}!\p	¡{B_SCR_NAME_WITH_PREFIX} solo puede usar {B_CURRENT_MOVE}!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNENCOREENDED]	{B_SCR_NAME_WITH_PREFIX} ended its encore!	¡Otra Vez ya no hace efecto en {B_SCR_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTOOKAIM]	{B_ATK_NAME_WITH_PREFIX} took aim at {B_DEF_NAME_WITH_PREFIX2}!	¡{B_ATK_NAME_WITH_PREFIX} apuntó a {B_DEF_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSKETCHEDMOVE]	{B_ATK_NAME_WITH_PREFIX} sketched {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} usó Esquema en {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTOOKAIM]	{B_ATK_NAME_WITH_PREFIX} took aim at {B_DEF_NAME_WITH_PREFIX2}!	¡{B_ATK_NAME_WITH_PREFIX} ha apuntado a {B_DEF_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSKETCHEDMOVE]	{B_ATK_NAME_WITH_PREFIX} sketched {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} ha usado Esquema en {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRYINGTOTAKEFOE]	{B_ATK_NAME_WITH_PREFIX} is hoping to take its attacker down with it!	¡{B_ATK_NAME_WITH_PREFIX} intenta llevarse a su rival!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTOOKFOE]	{B_DEF_NAME_WITH_PREFIX} took its attacker down with it!	¡{B_DEF_NAME_WITH_PREFIX} se ha llevado consigo a su atacante!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNREDUCEDPP]	{B_DEF_NAME_WITH_PREFIX} lost {B_BUFF2} PP from {B_BUFF1}!	¡{B_BUFF1} de {B_DEF_NAME_WITH_PREFIX} ha perdido {B_BUFF2} PP!
@@ -361,47 +361,47 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHURTBYSPIKES]	{B_SCR_NAME
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIDENTIFIED]	{B_DEF_NAME_WITH_PREFIX} was identified!	¡{B_DEF_NAME_WITH_PREFIX} ha sido identificado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPERISHCOUNTFELL]	{B_ATK_NAME_WITH_PREFIX}'s perish count fell to {B_BUFF1}!	¡A {B_ATK_NAME_WITH_PREFIX} le quedan {B_BUFF1} turnos!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBRACEDITSELF]	{B_ATK_NAME_WITH_PREFIX} braced itself!	¡{B_ATK_NAME_WITH_PREFIX} se ha fortalecido!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNENDUREDHIT]	{B_DEF_NAME_WITH_PREFIX} endured the hit!	¡{B_DEF_NAME_WITH_PREFIX} aguantó el golpe!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNENDUREDHIT]	{B_DEF_NAME_WITH_PREFIX} endured the hit!	¡{B_DEF_NAME_WITH_PREFIX} ha aguantado el golpe!
 src/battle_message.c::gBattleStringsTable[STRINGID_MAGNITUDESTRENGTH]	Magnitude {B_BUFF1}!	¡Magnitud {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCUTHPMAXEDATTACK]	{B_ATK_NAME_WITH_PREFIX} cut its own HP and maximized its Attack!	¡{B_ATK_NAME_WITH_PREFIX} redujo sus PS y mejoró su Ataque!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCUTHPMAXEDATTACK]	{B_ATK_NAME_WITH_PREFIX} cut its own HP and maximized its Attack!	¡{B_ATK_NAME_WITH_PREFIX} ha reducido sus PS y ha mejorado su Ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCOPIEDSTATCHANGES]	{B_SCR_NAME_WITH_PREFIX} copied {B_EFF_NAME_WITH_PREFIX2}'s stat changes!	¡{B_SCR_NAME_WITH_PREFIX} ha copiado los cambios en las características de {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGOTFREE]	{B_ATK_NAME_WITH_PREFIX} was freed from {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} se ha liberado de {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSHEDLEECHSEED]	{B_ATK_NAME_WITH_PREFIX} was freed from Leech Seed!	¡{B_ATK_NAME_WITH_PREFIX} se ha liberado de Drenadoras!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBLEWAWAYSPIKES]	{B_ATK_NAME_WITH_PREFIX} blew away Spikes!	¡{B_ATK_NAME_WITH_PREFIX} se liberó de Púas!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEDFROMBATTLE]	{B_ATK_NAME_WITH_PREFIX} fled from battle!	¡{B_ATK_NAME_WITH_PREFIX} huyó del combate!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFORESAWATTACK]	{B_ATK_NAME_WITH_PREFIX} foresaw an attack!	¡{B_ATK_NAME_WITH_PREFIX} previó un ataque!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBLEWAWAYSPIKES]	{B_ATK_NAME_WITH_PREFIX} blew away Spikes!	¡{B_ATK_NAME_WITH_PREFIX} se ha liberado de Púas!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEDFROMBATTLE]	{B_ATK_NAME_WITH_PREFIX} fled from battle!	¡{B_ATK_NAME_WITH_PREFIX} ha huido del combate!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFORESAWATTACK]	{B_ATK_NAME_WITH_PREFIX} foresaw an attack!	¡{B_ATK_NAME_WITH_PREFIX} ha previsto un ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTOOKATTACK]	{B_DEF_NAME_WITH_PREFIX} took the {B_BUFF1} attack!	¡{B_DEF_NAME_WITH_PREFIX} ha recibido el ataque {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNATTACK]	{B_BUFF1}'s attack!	¡Ataque de {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCENTERATTENTION]	{B_DEF_NAME_WITH_PREFIX} became the center of attention!	¡{B_DEF_NAME_WITH_PREFIX} se ha convertido en el centro de atención!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCHARGINGPOWER]	{B_ATK_NAME_WITH_PREFIX} began charging power!	¡{B_ATK_NAME_WITH_PREFIX} comenzó a cargar energía!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCHARGINGPOWER]	{B_ATK_NAME_WITH_PREFIX} began charging power!	¡{B_ATK_NAME_WITH_PREFIX} ha empezado a cargar energía!
 src/battle_message.c::gBattleStringsTable[STRINGID_NATUREPOWERTURNEDINTO]	{B_ATK_NAME_WITH_PREFIX}'s Nature Power turned into {B_CURRENT_MOVE}!	¡Adaptación de {B_ATK_NAME_WITH_PREFIX} se ha convertido en {B_CURRENT_MOVE}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTATUSNORMAL]	{B_ATK_NAME_WITH_PREFIX}'s status returned to normal!	¡El estado de {B_ATK_NAME_WITH_PREFIX} regresó a la normalidad!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSTATUSNORMAL]	{B_ATK_NAME_WITH_PREFIX}'s status returned to normal!	¡El estado de {B_ATK_NAME_WITH_PREFIX} ha vuelto a la normalidad!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHASNOMOVESLEFT]	{B_ATK_NAME_WITH_PREFIX} has no moves left that it can use!\p	¡A {B_ATK_NAME_WITH_PREFIX} no le quedan movimientos para usar!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSUBJECTEDTOTORMENT]	{B_DEF_NAME_WITH_PREFIX} was subjected to torment!	¡{B_DEF_NAME_WITH_PREFIX} es víctima de Tormento!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTUSEMOVETORMENT]	{B_ATK_NAME_WITH_PREFIX} can't use the same move twice in a row due to the torment!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede usar dos veces seguidas el movimiento por Tormento!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTUSEMOVETORMENT]	{B_ATK_NAME_WITH_PREFIX} can't use the same move twice in a row due to the torment!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede repetir movimiento por culpa de Tormento!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTIGHTENINGFOCUS]	{B_ATK_NAME_WITH_PREFIX} is tightening its focus!	¡{B_ATK_NAME_WITH_PREFIX} está reforzando su concentración!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFELLFORTAUNT]	{B_DEF_NAME_WITH_PREFIX} fell for the taunt!	¡{B_DEF_NAME_WITH_PREFIX} se dejó engañar por Mofa!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTUSEMOVETAUNT]	{B_ATK_NAME_WITH_PREFIX} can't use {B_CURRENT_MOVE} after the taunt!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede usar {B_CURRENT_MOVE} después de Mofa!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFELLFORTAUNT]	{B_DEF_NAME_WITH_PREFIX} fell for the taunt!	¡{B_DEF_NAME_WITH_PREFIX} ha caído en la provocación!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTUSEMOVETAUNT]	{B_ATK_NAME_WITH_PREFIX} can't use {B_CURRENT_MOVE} after the taunt!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede usar {B_CURRENT_MOVE} por culpa de Mofa!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNREADYTOHELP]	{B_ATK_NAME_WITH_PREFIX} is ready to help {B_DEF_NAME_WITH_PREFIX2}!	¡{B_ATK_NAME_WITH_PREFIX} está listo para ayudar a {B_DEF_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSWITCHEDITEMS]	{B_ATK_NAME_WITH_PREFIX} switched items with its target!	¡{B_ATK_NAME_WITH_PREFIX} provocó un cambio de objeto!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSWITCHEDITEMS]	{B_ATK_NAME_WITH_PREFIX} switched items with its target!	¡{B_ATK_NAME_WITH_PREFIX} ha provocado un cambio de objeto!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCOPIEDFOE]	{B_ATK_NAME_WITH_PREFIX} copied {B_DEF_NAME_WITH_PREFIX2}'s Ability!	¡{B_ATK_NAME_WITH_PREFIX} ha copiado la habilidad de {B_DEF_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWISHCAMETRUE]	{B_BUFF1}'s wish came true!	¡El Deseo de {B_BUFF1} se hizo realidad!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPLANTEDROOTS]	{B_ATK_NAME_WITH_PREFIX} planted its roots!	¡{B_ATK_NAME_WITH_PREFIX} echó raíces!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNABSORBEDNUTRIENTS]	{B_ATK_NAME_WITH_PREFIX} absorbed nutrients with its roots!	¡{B_ATK_NAME_WITH_PREFIX} absorbió nutrientes con las raíces!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWISHCAMETRUE]	{B_BUFF1}'s wish came true!	¡El Deseo de {B_BUFF1} se ha hecho realidad!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPLANTEDROOTS]	{B_ATK_NAME_WITH_PREFIX} planted its roots!	¡{B_ATK_NAME_WITH_PREFIX} ha echado raíces!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNABSORBEDNUTRIENTS]	{B_ATK_NAME_WITH_PREFIX} absorbed nutrients with its roots!	¡{B_ATK_NAME_WITH_PREFIX} ha absorbido nutrientes con las raíces!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNANCHOREDITSELF]	{B_EFF_NAME_WITH_PREFIX} is anchored in place with its roots!	¡{B_EFF_NAME_WITH_PREFIX} está anclado con sus raíces!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASMADEDROWSY]	{B_DEF_NAME_WITH_PREFIX} grew drowsy!	¡{B_DEF_NAME_WITH_PREFIX} comenzó a sentirse somnoliento!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASMADEDROWSY]	{B_DEF_NAME_WITH_PREFIX} grew drowsy!	¡{B_DEF_NAME_WITH_PREFIX} ha empezado a sentirse somnoliento!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNKNOCKEDOFF]	{B_ATK_NAME_WITH_PREFIX} knocked off {B_EFF_NAME_WITH_PREFIX2}'s {B_LAST_ITEM}!	¡{B_ATK_NAME_WITH_PREFIX} ha hecho caer {B_LAST_ITEM} de {B_EFF_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSWAPPEDABILITIES]	{B_ATK_NAME_WITH_PREFIX} swapped Abilities with its target!	¡{B_ATK_NAME_WITH_PREFIX} intercambió habilidades con su objetivo!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSEALEDOPPONENTMOVE]	{B_ATK_NAME_WITH_PREFIX} sealed any moves its target shares with it!	¡{B_ATK_NAME_WITH_PREFIX} selló cualquier movimiento que comparte con su objetivo!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSWAPPEDABILITIES]	{B_ATK_NAME_WITH_PREFIX} swapped Abilities with its target!	¡{B_ATK_NAME_WITH_PREFIX} ha intercambiado habilidades con su objetivo!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSEALEDOPPONENTMOVE]	{B_ATK_NAME_WITH_PREFIX} sealed any moves its target shares with it!	¡{B_ATK_NAME_WITH_PREFIX} ha sellado los movimientos que comparte con su objetivo!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTUSEMOVESEALED]	{B_ATK_NAME_WITH_PREFIX} can't use its sealed {B_CURRENT_MOVE}!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede usar su movimiento sellado {B_CURRENT_MOVE}!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWANTSGRUDGE]	{B_ATK_NAME_WITH_PREFIX} wants its target to bear a grudge!	¡{B_ATK_NAME_WITH_PREFIX} quiere que su objetivo guarde rencor!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLOSTPPGRUDGE]	{B_ATK_NAME_WITH_PREFIX} lost all of {B_BUFF1}'s PP due to the grudge!	¡El rencor ha dejado sin PP {B_BUFF1} de {B_ATK_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSHROUDEDITSELF]	{B_ATK_NAME_WITH_PREFIX} shrouded itself with Magic Coat!	¡{B_ATK_NAME_WITH_PREFIX} se envolvió con Capa Mágica!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSHROUDEDITSELF]	{B_ATK_NAME_WITH_PREFIX} shrouded itself with Magic Coat!	¡{B_ATK_NAME_WITH_PREFIX} se ha envuelto con Capa Mágica!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMOVEBOUNCED]	{B_ATK_NAME_WITH_PREFIX} bounced the {B_CURRENT_MOVE} back!	¡{B_ATK_NAME_WITH_PREFIX} ha devuelto {B_CURRENT_MOVE}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWAITSFORTARGET]	{B_ATK_NAME_WITH_PREFIX} is waiting for a target to make a move!	¡{B_ATK_NAME_WITH_PREFIX} está esperando a que un objetivo use un movimiento!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSNATCHEDMOVE]	{B_ATK_NAME_WITH_PREFIX} snatched {B_SCR_NAME_WITH_PREFIX2}'s move!	¡{B_ATK_NAME_WITH_PREFIX} ha robado el movimiento de {B_SCR_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADEITRAIN]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} made it rain!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} provocó la lluvia!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPROTECTEDBY]	{B_DEF_NAME_WITH_PREFIX} was protected by {B_DEF_ABILITY}!	¡{B_DEF_NAME_WITH_PREFIX} fue protegido por {B_DEF_ABILITY}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADEITRAIN]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} made it rain!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} ha provocado la lluvia!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPROTECTEDBY]	{B_DEF_NAME_WITH_PREFIX} was protected by {B_DEF_ABILITY}!	¡{B_DEF_NAME_WITH_PREFIX} ha sido protegido por {B_DEF_ABILITY}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPREVENTSUSAGE]	{B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY} prevents {B_ATK_NAME_WITH_PREFIX2} from using {B_CURRENT_MOVE}!	¡{B_DEF_NAME_WITH_PREFIX}, con {B_DEF_ABILITY}, impide que {B_ATK_NAME_WITH_PREFIX} use {B_CURRENT_MOVE}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNRESTOREDHPUSING]	{B_SCR_NAME_WITH_PREFIX} had its HP restored.	{B_SCR_NAME_WITH_PREFIX} ha recuperado PS.
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCHANGEDTYPEWITH]	{B_EFF_NAME_WITH_PREFIX}'s type changed to {B_BUFF1}!	¡El tipo de {B_EFF_NAME_WITH_PREFIX} ha cambiado a {B_BUFF1}!
@@ -410,7 +410,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPREVENTSCONFUSIONWITH]	{B
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNRAISEDFIREPOWERWITH]	The power of {B_SCR_NAME_WITH_PREFIX}'s Fire-type moves rose!	¡Ha aumentado el poder de los movimientos de tipo Fuego de {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNANCHORSITSELFWITH]	{B_EFF_NAME_WITH_PREFIX} is anchored in place with its suction cups!	¡{B_EFF_NAME_WITH_PREFIX} está anclado con sus ventosas!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPREVENTSSTATLOSSWITH]	{B_SCR_NAME_WITH_PREFIX}'s stats were not lowered!	¡Las características de {B_SCR_NAME_WITH_PREFIX} no han bajado!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHURTSWITH]	{B_ATK_NAME_WITH_PREFIX} was hurt by {B_DEF_NAME_WITH_PREFIX2}'s {B_BUFF1}!	¡{B_BUFF1} de {B_DEF_NAME_WITH_PREFIX} hirió a {B_ATK_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHURTSWITH]	{B_ATK_NAME_WITH_PREFIX} was hurt by {B_DEF_NAME_WITH_PREFIX2}'s {B_BUFF1}!	¡{B_BUFF1} de {B_DEF_NAME_WITH_PREFIX} ha herido a {B_ATK_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRACED]	It traced {B_BUFF1}'s {B_BUFF2}!	¡Ha rastreado {B_BUFF2} de {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_STATHARSHLY]	harshly 	 mucho
 src/battle_message.c::gBattleStringsTable[STRINGID_STATROSE]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} rose{B_BUFF2}!	¡Ha subido{B_BUFF2} {B_BUFF1} de {B_SCR_NAME_WITH_PREFIX}!
@@ -425,17 +425,17 @@ src/battle_message.c::gBattleStringsTable[STRINGID_WILDPKMNFLED]	{PLAY_SE SE_FLE
 src/battle_message.c::gBattleStringsTable[STRINGID_NORUNNINGFROMTRAINERS]	No! There's no running from a Trainer battle!\p	¡No puedes huir de un combate contra un Entrenador!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_CANTESCAPE]	You can't escape!\p	¡No puedes huir!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_DONTLEAVEBIRCH]	PROF. BIRCH: Don't leave me like this!\p	PROF. ABEDUL: ¡No me dejes así!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_BUTNOTHINGHAPPENED]	But nothing happened!	¡Pero no tuvo ningún efecto!
-src/battle_message.c::gBattleStringsTable[STRINGID_BUTITFAILED]	But it failed!	¡Pero falló!
-src/battle_message.c::gBattleStringsTable[STRINGID_ITHURTCONFUSION]	It hurt itself in its confusion!	¡Está tan confuso que se hirió a sí mismo!
+src/battle_message.c::gBattleStringsTable[STRINGID_BUTNOTHINGHAPPENED]	But nothing happened!	¡Pero no ha tenido ningún efecto!
+src/battle_message.c::gBattleStringsTable[STRINGID_BUTITFAILED]	But it failed!	¡Pero ha fallado!
+src/battle_message.c::gBattleStringsTable[STRINGID_ITHURTCONFUSION]	It hurt itself in its confusion!	¡Está tan confuso que se ha herido a sí mismo!
 src/battle_message.c::gBattleStringsTable[STRINGID_STARTEDTORAIN]	It started to rain!	¡Ha empezado a llover!
-src/battle_message.c::gBattleStringsTable[STRINGID_DOWNPOURSTARTED]	A downpour started!	¡Comenzó a caer un chaparrón!
+src/battle_message.c::gBattleStringsTable[STRINGID_DOWNPOURSTARTED]	A downpour started!	¡Ha empezado a caer un chaparrón!
 src/battle_message.c::gBattleStringsTable[STRINGID_RAINCONTINUES]	Rain continues to fall.	Sigue lloviendo…
 src/battle_message.c::gBattleStringsTable[STRINGID_DOWNPOURCONTINUES]	The downpour continues.	El chaparrón continúa…
 src/battle_message.c::gBattleStringsTable[STRINGID_RAINSTOPPED]	The rain stopped.	Ha dejado de llover.
 src/battle_message.c::gBattleStringsTable[STRINGID_SANDSTORMBREWED]	A sandstorm kicked up!	¡Se acerca una tormenta de arena!
 src/battle_message.c::gBattleStringsTable[STRINGID_SANDSTORMRAGES]	The sandstorm is raging.	La tormenta de arena arrecia…
-src/battle_message.c::gBattleStringsTable[STRINGID_SANDSTORMSUBSIDED]	The sandstorm subsided.	La tormenta de arena amainó.
+src/battle_message.c::gBattleStringsTable[STRINGID_SANDSTORMSUBSIDED]	The sandstorm subsided.	La tormenta de arena ha amainado.
 src/battle_message.c::gBattleStringsTable[STRINGID_SUNLIGHTGOTBRIGHT]	The sunlight turned harsh!	¡El sol está brillando!
 src/battle_message.c::gBattleStringsTable[STRINGID_SUNLIGHTSTRONG]	The sunlight is strong.	Hace mucho sol…
 src/battle_message.c::gBattleStringsTable[STRINGID_SUNLIGHTFADED]	The sunlight faded.	Se ha ido el sol.
@@ -456,7 +456,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_DONTBEATHIEF]	Don't be a thie
 src/battle_message.c::gBattleStringsTable[STRINGID_ITDODGEDBALL]	It dodged your thrown Poké Ball! This Pokémon can't be caught!	¡Ha esquivado la Poké Ball! ¡No se puede atrapar a este Pokémon!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBROKEFREE]	Oh no! The Pokémon broke free!	¡Oh, no! ¡El Pokémon se ha escapado!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITAPPEAREDCAUGHT]	Aww! It appeared to be caught!	¡Vaya! ¡Parecía que lo habías atrapado!
-src/battle_message.c::gBattleStringsTable[STRINGID_AARGHALMOSTHADIT]	Aargh! Almost had it!	¡Qué pena! ¡Te faltó poco!
+src/battle_message.c::gBattleStringsTable[STRINGID_AARGHALMOSTHADIT]	Aargh! Almost had it!	¡Qué pena! ¡Te ha faltado poco!
 src/battle_message.c::gBattleStringsTable[STRINGID_SHOOTSOCLOSE]	Gah! It was so close, too!	¡Uy! ¡Casi lo consigues!
 src/battle_message.c::gBattleStringsTable[STRINGID_GOTCHAPKMNCAUGHTPLAYER]	Gotcha! {B_DEF_NAME} was caught!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p	¡Ya está! ¡{B_DEF_NAME} atrapado!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p
 src/battle_message.c::gBattleStringsTable[STRINGID_GOTCHAPKMNCAUGHTWALLY]	Gotcha! {B_DEF_NAME} was caught!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}	¡Ya está! ¡{B_DEF_NAME} atrapado!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}
@@ -465,49 +465,49 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNDATAADDEDTODEX]	{B_DEF_NA
 src/battle_message.c::gBattleStringsTable[STRINGID_ITISRAINING]	It's raining!	Está lloviendo…
 src/battle_message.c::gBattleStringsTable[STRINGID_SANDSTORMISRAGING]	The sandstorm is raging!	La tormenta de arena cobra fuerza…
 src/battle_message.c::gBattleStringsTable[STRINGID_CANTESCAPE2]	You couldn't get away!\p	¡No puedes huir!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIGNORESASLEEP]	{B_ATK_NAME_WITH_PREFIX} ignored orders and kept sleeping!	¡{B_ATK_NAME_WITH_PREFIX} ignoró las órdenes porque está dormido!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIGNOREDORDERS]	{B_ATK_NAME_WITH_PREFIX} ignored orders!	¡{B_ATK_NAME_WITH_PREFIX} ignoró las órdenes!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBEGANTONAP]	{B_ATK_NAME_WITH_PREFIX} began to nap!	¡{B_ATK_NAME_WITH_PREFIX} se fue a dormir!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIGNORESASLEEP]	{B_ATK_NAME_WITH_PREFIX} ignored orders and kept sleeping!	¡{B_ATK_NAME_WITH_PREFIX} ha ignorado las órdenes y sigue durmiendo!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIGNOREDORDERS]	{B_ATK_NAME_WITH_PREFIX} ignored orders!	¡{B_ATK_NAME_WITH_PREFIX} ha ignorado las órdenes!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBEGANTONAP]	{B_ATK_NAME_WITH_PREFIX} began to nap!	¡{B_ATK_NAME_WITH_PREFIX} se ha echado una siesta!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLOAFING]	{B_ATK_NAME_WITH_PREFIX} is loafing around!	¡{B_ATK_NAME_WITH_PREFIX} está holgazaneando!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWONTOBEY]	{B_ATK_NAME_WITH_PREFIX} won't obey!	¡{B_ATK_NAME_WITH_PREFIX} no quiere obedecer!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTURNEDAWAY]	{B_ATK_NAME_WITH_PREFIX} turned away!	¡{B_ATK_NAME_WITH_PREFIX} se alejó!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPRETENDNOTNOTICE]	{B_ATK_NAME_WITH_PREFIX} pretended not to notice!	¡{B_ATK_NAME_WITH_PREFIX} fingió no darse cuenta!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTURNEDAWAY]	{B_ATK_NAME_WITH_PREFIX} turned away!	¡{B_ATK_NAME_WITH_PREFIX} se ha alejado!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPRETENDNOTNOTICE]	{B_ATK_NAME_WITH_PREFIX} pretended not to notice!	¡{B_ATK_NAME_WITH_PREFIX} ha fingido no darse cuenta!
 src/battle_message.c::gBattleStringsTable[STRINGID_ENEMYABOUTTOSWITCHPKMN]	{B_TRAINER1_NAME_WITH_CLASS} is about to send out {B_BUFF2}. Will you switch your Pokémon?	{B_TRAINER1_NAME_WITH_CLASS} va a sacar a {B_BUFF2}. ¿Quieres cambiar de Pokémon?
-src/battle_message.c::gBattleStringsTable[STRINGID_CREPTCLOSER]	{B_PLAYER_NAME} crept closer to {B_OPPONENT_MON1_NAME}!	¡{B_PLAYER_NAME} se acercó sigilosamente a {B_OPPONENT_MON1_NAME}!
+src/battle_message.c::gBattleStringsTable[STRINGID_CREPTCLOSER]	{B_PLAYER_NAME} crept closer to {B_OPPONENT_MON1_NAME}!	¡{B_PLAYER_NAME} se ha acercado sigilosamente a {B_OPPONENT_MON1_NAME}!
 src/battle_message.c::gBattleStringsTable[STRINGID_CANTGETCLOSER]	{B_PLAYER_NAME} can't get any closer!	¡{B_PLAYER_NAME} no se puede acercar más!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWATCHINGCAREFULLY]	{B_OPPONENT_MON1_NAME} is watching carefully!	¡{B_OPPONENT_MON1_NAME} te observa atentamente!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCURIOUSABOUTX]	{B_OPPONENT_MON1_NAME} is curious about the {B_BUFF1}!	¡{B_OPPONENT_MON1_NAME} siente curiosidad por el {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNENTHRALLEDBYX]	{B_OPPONENT_MON1_NAME} is enthralled by the {B_BUFF1}!	¡{B_OPPONENT_MON1_NAME} está embelesado con el {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIGNOREDX]	{B_OPPONENT_MON1_NAME} completely ignored the {B_BUFF1}!	¡{B_OPPONENT_MON1_NAME} ignoró completamente el {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_THREWPOKEBLOCKATPKMN]	{B_PLAYER_NAME} threw a {POKEBLOCK} at the {B_OPPONENT_MON1_NAME}!	¡{B_PLAYER_NAME} lanzó un Pokécubo a {B_OPPONENT_MON1_NAME}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNIGNOREDX]	{B_OPPONENT_MON1_NAME} completely ignored the {B_BUFF1}!	¡{B_OPPONENT_MON1_NAME} ha ignorado por completo el {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_THREWPOKEBLOCKATPKMN]	{B_PLAYER_NAME} threw a {POKEBLOCK} at the {B_OPPONENT_MON1_NAME}!	¡{B_PLAYER_NAME} ha lanzado un Pokécubo a {B_OPPONENT_MON1_NAME}!
 src/battle_message.c::gBattleStringsTable[STRINGID_OUTOFSAFARIBALLS]	{PLAY_SE SE_DING_DONG}ANNOUNCER: You're out of Safari Balls! Game over!\p	{PLAY_SE SE_DING_DONG}MEGAFONÍA: ¡No te quedan más Safari Balls! ¡Se acabó el juego!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMCUREDPARALYSIS]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its paralysis!	¡{B_SCR_NAME_WITH_PREFIX} se curó de la parálisis con {B_LAST_ITEM}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMCUREDPOISON]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its poison!	¡{B_SCR_NAME_WITH_PREFIX} se curó del envenenamiento con {B_LAST_ITEM}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMHEALEDBURN]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its burn!	¡{B_SCR_NAME_WITH_PREFIX} se curó las quemaduras con {B_LAST_ITEM}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMDEFROSTEDIT]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} defrosted it!	¡{B_SCR_NAME_WITH_PREFIX} se descongeló con {B_LAST_ITEM}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMWOKEIT]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} woke it up!	¡{B_SCR_NAME_WITH_PREFIX} se despertó con {B_LAST_ITEM}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMSNAPPEDOUT]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} snapped it out of its confusion!	¡{B_SCR_NAME_WITH_PREFIX} se libró de la confusión con {B_LAST_ITEM}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMCUREDPROBLEM]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its {B_BUFF1} problem!	¡{B_LAST_ITEM} de {B_SCR_NAME_WITH_PREFIX} curó su problema de {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMRESTOREDHEALTH]	{B_SCR_NAME_WITH_PREFIX} restored its health using its {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} restauró salud con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMCUREDPARALYSIS]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its paralysis!	¡{B_SCR_NAME_WITH_PREFIX} se ha curado de la parálisis con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMCUREDPOISON]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its poison!	¡{B_SCR_NAME_WITH_PREFIX} se ha curado del envenenamiento con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMHEALEDBURN]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its burn!	¡{B_SCR_NAME_WITH_PREFIX} se ha curado las quemaduras con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMDEFROSTEDIT]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} defrosted it!	¡{B_SCR_NAME_WITH_PREFIX} se ha descongelado con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMWOKEIT]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} woke it up!	¡{B_SCR_NAME_WITH_PREFIX} se ha despertado con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMSNAPPEDOUT]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} snapped it out of its confusion!	¡{B_SCR_NAME_WITH_PREFIX} se ha librado de la confusión con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMCUREDPROBLEM]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its {B_BUFF1} problem!	¡{B_LAST_ITEM} de {B_SCR_NAME_WITH_PREFIX} ha curado su problema de {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMRESTOREDHEALTH]	{B_SCR_NAME_WITH_PREFIX} restored its health using its {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} ha recuperado salud con {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMRESTOREDPP]	{B_SCR_NAME_WITH_PREFIX} restored PP to its move {B_BUFF1} using its {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} ha recuperado PP de {B_BUFF1} con {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMRESTOREDSTATUS]	{B_SCR_NAME_WITH_PREFIX} returned its stats to normal using its {B_LAST_ITEM}!	¡{B_LAST_ITEM} ha normalizado las características de {B_SCR_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMRESTOREDHPALITTLE]	{B_SCR_NAME_WITH_PREFIX} restored a little HP using its {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} restauró algo sus PS con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMRESTOREDHPALITTLE]	{B_SCR_NAME_WITH_PREFIX} restored a little HP using its {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} ha recuperado algo sus PS con {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITEMALLOWSONLYYMOVE]	{B_LAST_ITEM} only allows the use of {B_CURRENT_MOVE}!\p	¡{B_LAST_ITEM} solo permite el uso de {B_CURRENT_MOVE}!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHUNGONWITHX]	{B_DEF_NAME_WITH_PREFIX} hung on using its {B_LAST_ITEM}!	¡{B_DEF_NAME_WITH_PREFIX} resistió usando su {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHUNGONWITHX]	{B_DEF_NAME_WITH_PREFIX} hung on using its {B_LAST_ITEM}!	¡{B_DEF_NAME_WITH_PREFIX} ha resistido usando su {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXRESTOREDHPALITTLE2]	{B_ATK_NAME_WITH_PREFIX} had its HP restored.	{B_ATK_NAME_WITH_PREFIX} ha recuperado PS.
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXWHIPPEDUPSANDSTORM]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} whipped up a sandstorm!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} levantó la tormenta de arena!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXWHIPPEDUPSANDSTORM]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} whipped up a sandstorm!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} ha levantado la tormenta de arena!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXPREVENTSYLOSS]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} was not lowered!	¡No ha bajado {B_BUFF1} de {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXINFATUATEDY]	{B_ATK_NAME_WITH_PREFIX} fell in love!	¡{B_ATK_NAME_WITH_PREFIX} se ha enamorado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXMADEYINEFFECTIVE]	{B_SCR_NAME_WITH_PREFIX}'s item cannot be removed!	¡No se puede quitar el objeto de {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITSUCKEDLIQUIDOOZE]	{B_ATK_NAME_WITH_PREFIX} sucked up the liquid ooze!	¡{B_ATK_NAME_WITH_PREFIX} ha absorbido el lodo líquido!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRANSFORMED]	{B_SCR_NAME_WITH_PREFIX} transformed!	¡{B_SCR_NAME_WITH_PREFIX} se transformó!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRANSFORMED]	{B_SCR_NAME_WITH_PREFIX} transformed!	¡{B_SCR_NAME_WITH_PREFIX} se ha transformado!
 src/battle_message.c::gBattleStringsTable[STRINGID_ELECTRICITYWEAKENED]	Electricity's power was weakened!	¡Se han debilitado los ataques Eléctricos!
 src/battle_message.c::gBattleStringsTable[STRINGID_FIREWEAKENED]	Fire's power was weakened!	¡Se han debilitado los ataques de Fuego!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHIDUNDERWATER]	{B_ATK_NAME_WITH_PREFIX} hid underwater!	¡{B_ATK_NAME_WITH_PREFIX} se ocultó bajo el agua!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSPRANGUP]	{B_ATK_NAME_WITH_PREFIX} sprang up!	¡{B_ATK_NAME_WITH_PREFIX} dio un gran salto!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHIDUNDERWATER]	{B_ATK_NAME_WITH_PREFIX} hid underwater!	¡{B_ATK_NAME_WITH_PREFIX} se ha ocultado bajo el agua!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSPRANGUP]	{B_ATK_NAME_WITH_PREFIX} sprang up!	¡{B_ATK_NAME_WITH_PREFIX} ha dado un gran salto!
 src/battle_message.c::gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN]	HM moves can't be forgotten now.\p	Los movimientos MO no se pueden olvidar así.\p
 src/battle_message.c::gBattleStringsTable[STRINGID_XFOUNDONEY]	{B_ATK_NAME_WITH_PREFIX} found one {B_LAST_ITEM}!	¡{B_ATK_NAME_WITH_PREFIX} ha encontrado {B_LAST_ITEM}!
-src/battle_message.c::gBattleStringsTable[STRINGID_SOOTHINGAROMA]	A soothing aroma wafted through the area!	¡Un balsámico aroma impregnó la zona!
+src/battle_message.c::gBattleStringsTable[STRINGID_SOOTHINGAROMA]	A soothing aroma wafted through the area!	¡Un balsámico aroma ha impregnado la zona!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITEMSCANTBEUSEDNOW]	Items can't be used now.{PAUSE 64}	Aquí no se pueden usar objetos.{PAUSE 64}
 src/battle_message.c::gBattleStringsTable[STRINGID_USINGITEMSTATOFPKMNROSE]	The {B_LAST_ITEM}{B_BUFF2} boosted {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!	¡{B_LAST_ITEM} ha subido{B_BUFF2} {B_BUFF1} de {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_USINGITEMSTATOFPKMNFELL]	The {B_LAST_ITEM}{B_BUFF2} lowered {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!	¡{B_LAST_ITEM} ha bajado{B_BUFF2} {B_BUFF1} de {B_SCR_NAME_WITH_PREFIX}!
@@ -515,16 +515,16 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNUSEDXTOGETPUMPED]	{B_SCR_
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXMADEYUSELESS]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} made {B_CURRENT_MOVE} useless!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} ha inutilizado {B_CURRENT_MOVE}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTRAPPEDBYSANDTOMB]	{B_EFF_NAME_WITH_PREFIX} became trapped by the quicksand!	¡Las arenas movedizas han atrapado a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_ABOOSTED]	 a boosted	 adicionales
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXINTENSIFIEDSUN]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} intensified the sun's rays!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} intensificó los rayos solares!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXINTENSIFIEDSUN]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} intensified the sun's rays!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} ha intensificado los rayos solares!
 src/battle_message.c::gBattleStringsTable[STRINGID_YOUTHROWABALLNOWRIGHT]	You throw a Ball now, right? I… I'll do my best!	Ahora tengo que lanzar una Ball, ¿no? ¡Lo… lo haré lo mejor que pueda!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXTOOKATTACK]	{B_DEF_NAME_WITH_PREFIX} took the attack!	¡{B_DEF_NAME_WITH_PREFIX} ha recibido el ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCHOSEXASDESTINY]	{B_ATK_NAME_WITH_PREFIX} chose Doom Desire as its destiny!	¡{B_ATK_NAME_WITH_PREFIX} ha elegido Deseo Oculto como su destino!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLOSTFOCUS]	{B_ATK_NAME_WITH_PREFIX} lost its focus and couldn't move!	¡{B_ATK_NAME_WITH_PREFIX} se desconcentró y quedó inmovilizado!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNLOSTFOCUS]	{B_ATK_NAME_WITH_PREFIX} lost its focus and couldn't move!	¡{B_ATK_NAME_WITH_PREFIX} se ha desconcentrado y no se puede mover!
 src/battle_message.c::gBattleStringsTable[STRINGID_USENEXTPKMN]	Use next Pokémon?	¿Usas el siguiente Pokémon?
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEDUSINGITS]	{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using its {B_LAST_ITEM}!\p	{PLAY_SE SE_FLEE}¡{B_ATK_NAME_WITH_PREFIX} escapó usando su {B_LAST_ITEM}!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEDUSING]	{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using {B_ATK_ABILITY}!\p	{PLAY_SE SE_FLEE}¡{B_ATK_NAME_WITH_PREFIX} escapó usando su {B_ATK_ABILITY}!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASDRAGGEDOUT]	{B_DEF_NAME_WITH_PREFIX} was dragged out!\p	¡{B_DEF_NAME_WITH_PREFIX} fue arrastrado al combate!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMNORMALIZEDSTATUS]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} normalized its status!	¡{B_SCR_NAME_WITH_PREFIX} normalizó su estado con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEDUSINGITS]	{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using its {B_LAST_ITEM}!\p	{PLAY_SE SE_FLEE}¡{B_ATK_NAME_WITH_PREFIX} ha escapado usando su {B_LAST_ITEM}!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLEDUSING]	{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using {B_ATK_ABILITY}!\p	{PLAY_SE SE_FLEE}¡{B_ATK_NAME_WITH_PREFIX} ha escapado usando su {B_ATK_ABILITY}!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNWASDRAGGEDOUT]	{B_DEF_NAME_WITH_PREFIX} was dragged out!\p	¡{B_DEF_NAME_WITH_PREFIX} ha sido arrastrado al combate!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMNORMALIZEDSTATUS]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} normalized its status!	¡{B_SCR_NAME_WITH_PREFIX} ha normalizado su estado con {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_TRAINER1USEDITEM]	{B_ATK_TRAINER_NAME_WITH_CLASS} used {B_LAST_ITEM}!	¡{B_ATK_TRAINER_NAME_WITH_CLASS} ha usado {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_BOXISFULL]	The Box is full! You can't catch any more!\p	¡La caja está llena! ¡No puedes atrapar ninguno más!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXMADEITINEFFECTIVE]	{B_SCR_NAME_WITH_PREFIX} made it ineffective!	¡{B_SCR_NAME_WITH_PREFIX} ha anulado el efecto!
@@ -532,13 +532,13 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXPREVENTSFLINCHING]	{B_E
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNALREADYHASBURN]	{B_DEF_NAME_WITH_PREFIX} is already burned!	{B_DEF_NAME_WITH_PREFIX} ya está quemado.
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXBLOCKSY]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} blocks {B_CURRENT_MOVE}!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} bloquea {B_CURRENT_MOVE}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXWOREOFF]	{B_ATK_TEAM1} team's {B_BUFF1} wore off!	¡{B_BUFF1} ya no protege a {B_ATK_TEAM2}!
-src/battle_message.c::gBattleStringsTable[STRINGID_THEWALLSHATTERED]	The wall shattered!	¡Destruyó la protección!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXCUREDITSYPROBLEM]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} cured its {B_BUFF1} problem!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} curó su problema de {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_THEWALLSHATTERED]	The wall shattered!	¡Ha destruido la protección!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSXCUREDITSYPROBLEM]	{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} cured its {B_BUFF1} problem!	¡{B_SCR_ABILITY} de {B_SCR_NAME_WITH_PREFIX} ha curado su problema de {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKERCANTESCAPE]	{B_ATK_NAME_WITH_PREFIX} can't escape!	¡{B_ATK_NAME_WITH_PREFIX} no puede escapar!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDX]	{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.	¡{B_ATK_NAME_WITH_PREFIX} obtuvo {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDX2]	{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}.	{B_DEF_NAME_WITH_PREFIX} obtuvo {B_BUFF2}.
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDXYOBTAINEDZ]	{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}.	{B_ATK_NAME_WITH_PREFIX} obtuvo {B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} obtuvo {B_BUFF2}.
-src/battle_message.c::gBattleStringsTable[STRINGID_BUTNOEFFECT]	But it had no effect!	¡Pero no surtió efecto!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDX]	{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.	¡{B_ATK_NAME_WITH_PREFIX} ha obtenido {B_BUFF1}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDX2]	{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}.	{B_DEF_NAME_WITH_PREFIX} ha obtenido {B_BUFF2}.
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNOBTAINEDXYOBTAINEDZ]	{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}.	{B_ATK_NAME_WITH_PREFIX} ha obtenido {B_BUFF1}.\p{B_DEF_NAME_WITH_PREFIX} ha obtenido {B_BUFF2}.
+src/battle_message.c::gBattleStringsTable[STRINGID_BUTNOEFFECT]	But it had no effect!	¡Pero no ha surtido efecto!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNINCAPABLEOFPOWER]	{B_ATK_NAME_WITH_PREFIX} appears incapable of using its power!	¡Parece que {B_ATK_NAME_WITH_PREFIX} no es capaz de usar su poder!
 src/battle_message.c::gBattleStringsTable[STRINGID_GLINTAPPEARSINEYE]	A glint appears in {B_SCR_NAME_WITH_PREFIX2}'s eyes!	¡A {B_SCR_NAME_WITH_PREFIX} se le ha encendido la mirada!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGETTINGINTOPOSITION]	{B_SCR_NAME_WITH_PREFIX} is getting into position!	¡{B_SCR_NAME_WITH_PREFIX} está preparándose!
@@ -549,7 +549,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_LOSTTOOPPONENTBYREFEREE]	{B_P
 src/battle_message.c::gBattleStringsTable[STRINGID_TIEDOPPONENTBYREFEREE]	{B_PLAYER_MON1_NAME} tied the opponent {B_OPPONENT_MON1_NAME} in a REFEREE's decision!	Por decisión del Juez, ¡{B_PLAYER_MON1_NAME} y {B_OPPONENT_MON1_NAME} han empatado!
 src/battle_message.c::gBattleStringsTable[STRINGID_QUESTIONFORFEITMATCH]	Would you like to forfeit the match and quit now?	¿Quieres abandonar el encuentro y salir?
 src/battle_message.c::gBattleStringsTable[STRINGID_FORFEITEDMATCH]	The match was forfeited.	Has abandonado el encuentro.
-src/battle_message.c::gBattleStringsTable[STRINGID_ENDUREDSTURDY]	{B_DEF_NAME_WITH_PREFIX} endured the hit using {B_DEF_ABILITY}!	¡{B_DEF_NAME_WITH_PREFIX} aguantó el golpe con {B_DEF_ABILITY}!
+src/battle_message.c::gBattleStringsTable[STRINGID_ENDUREDSTURDY]	{B_DEF_NAME_WITH_PREFIX} endured the hit using {B_DEF_ABILITY}!	¡{B_DEF_NAME_WITH_PREFIX} ha aguantado el golpe con {B_DEF_ABILITY}!
 src/battle_message.c::gBattleStringsTable[STRINGID_POWERHERB]	{B_ATK_NAME_WITH_PREFIX} became fully charged due to its {B_LAST_ITEM}!	¡{B_LAST_ITEM} ha cargado por completo a {B_ATK_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_HURTBYITEM]	{B_ATK_NAME_WITH_PREFIX} was hurt by the {B_LAST_ITEM}!	¡{B_ATK_NAME_WITH_PREFIX} ha resultado herido por {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_GRAVITYINTENSIFIED]	Gravity intensified!	¡La gravedad se ha incrementado!
@@ -560,9 +560,9 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTUSEITEMSANYMORE]	{B_D
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFLUNG]	{B_EFF_NAME_WITH_PREFIX} flung its {B_LAST_ITEM}!	¡{B_EFF_NAME_WITH_PREFIX} ha lanzado {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNPREVENTEDFROMHEALING]	{B_DEF_NAME_WITH_PREFIX} was prevented from healing!	¡{B_DEF_NAME_WITH_PREFIX} no puede curarse!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSWITCHEDATKANDDEF]	{B_ATK_NAME_WITH_PREFIX} switched its Attack and Defense!	¡{B_ATK_NAME_WITH_PREFIX} ha intercambiado su Ataque y su Defensa!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSABILITYSUPPRESSED]	{B_DEF_NAME_WITH_PREFIX}'s Ability was suppressed!	¡La habilidad de {B_DEF_NAME_WITH_PREFIX} fue suprimida!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSABILITYSUPPRESSED]	{B_DEF_NAME_WITH_PREFIX}'s Ability was suppressed!	¡La habilidad de {B_DEF_NAME_WITH_PREFIX} ha sido anulada!
 src/battle_message.c::gBattleStringsTable[STRINGID_SHIELDEDFROMCRITICALHITS]	Lucky Chant shielded {B_ATK_TEAM2} team from critical hits!	¡Conjuro protege a {B_ATK_TEAM2} de los golpes críticos!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNACQUIREDABILITY]	{B_DEF_NAME_WITH_PREFIX} acquired {B_DEF_ABILITY}!	¡{B_DEF_NAME_WITH_PREFIX} obtuvo {B_DEF_ABILITY}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNACQUIREDABILITY]	{B_DEF_NAME_WITH_PREFIX} acquired {B_DEF_ABILITY}!	¡{B_DEF_NAME_WITH_PREFIX} ha obtenido {B_DEF_ABILITY}!
 src/battle_message.c::gBattleStringsTable[STRINGID_POISONSPIKESSCATTERED]	Poison spikes were scattered on the ground all around {B_DEF_TEAM2} team!	¡{B_DEF_TEAM1} ha quedado rodeado de púas tóxicas!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSWITCHEDSTATCHANGES]	{B_ATK_NAME_WITH_PREFIX} switched stat changes with its target!	¡{B_ATK_NAME_WITH_PREFIX} ha intercambiado los cambios de características con su objetivo!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSURROUNDEDWITHVEILOFWATER]	{B_ATK_NAME_WITH_PREFIX} surrounded itself with a veil of water!	¡{B_ATK_NAME_WITH_PREFIX} se ha rodeado con un velo de agua!
@@ -571,7 +571,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTWISTEDDIMENSIONS]	{B_ATK
 src/battle_message.c::gBattleStringsTable[STRINGID_POINTEDSTONESFLOAT]	Pointed stones float in the air around {B_DEF_TEAM2} team!	¡Unas piedras puntiagudas flotan sobre {B_DEF_TEAM2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_TRAPPEDBYSWIRLINGMAGMA]	{B_EFF_NAME_WITH_PREFIX} became trapped by swirling magma!	¡Un torbellino de magma ha atrapado a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_VANISHEDINSTANTLY]	{B_ATK_NAME_WITH_PREFIX} vanished instantly!	¡{B_ATK_NAME_WITH_PREFIX} desaparece en un abrir y cerrar de ojos!
-src/battle_message.c::gBattleStringsTable[STRINGID_PROTECTEDTEAM]	{B_CURRENT_MOVE} protected {B_ATK_TEAM2} team!	¡{B_CURRENT_MOVE} protegió a {B_ATK_TEAM2}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PROTECTEDTEAM]	{B_CURRENT_MOVE} protected {B_ATK_TEAM2} team!	¡{B_CURRENT_MOVE} ha protegido a {B_ATK_TEAM2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_SHAREDITSGUARD]	{B_ATK_NAME_WITH_PREFIX} shared its guard with the target!	¡{B_ATK_NAME_WITH_PREFIX} ha compartido sus defensas con el objetivo!
 src/battle_message.c::gBattleStringsTable[STRINGID_SHAREDITSPOWER]	{B_ATK_NAME_WITH_PREFIX} shared its power with the target!	¡{B_ATK_NAME_WITH_PREFIX} ha compartido su poder con el objetivo!
 src/battle_message.c::gBattleStringsTable[STRINGID_SWAPSDEFANDSPDEFOFALLPOKEMON]	It created a bizarre area in which Defense and Sp. Def stats are swapped!	¡Se ha creado una zona extraña que invierte la Defensa y la Def. Esp.!
@@ -587,7 +587,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_REFLECTTARGETSTYPE]	{B_ATK_NA
 src/battle_message.c::gBattleStringsTable[STRINGID_EMBARGOENDS]	{B_ATK_NAME_WITH_PREFIX} can use items again!	¡{B_ATK_NAME_WITH_PREFIX} ya puede usar objetos de nuevo!
 src/battle_message.c::gBattleStringsTable[STRINGID_ELECTROMAGNETISM]	electromagnetism	electromagnetismo
 src/battle_message.c::gBattleStringsTable[STRINGID_BUFFERENDS]	{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} wore off!	¡{B_BUFF1} de {B_SCR_NAME_WITH_PREFIX} ha dejado de hacer efecto!
-src/battle_message.c::gBattleStringsTable[STRINGID_TELEKINESISENDS]	{B_ATK_NAME_WITH_PREFIX} was freed from the telekinesis!	¡{B_ATK_NAME_WITH_PREFIX} se liberó de la telequinesis!
+src/battle_message.c::gBattleStringsTable[STRINGID_TELEKINESISENDS]	{B_ATK_NAME_WITH_PREFIX} was freed from the telekinesis!	¡{B_ATK_NAME_WITH_PREFIX} se ha liberado de la telequinesis!
 src/battle_message.c::gBattleStringsTable[STRINGID_TAILWINDENDS]	{B_ATK_TEAM1} team's Tailwind petered out!	¡Ha dejado de soplar el viento que favorecía a {B_ATK_TEAM1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_LUCKYCHANTENDS]	{B_ATK_TEAM1} team's Lucky Chant wore off!	¡Conjuro ya no protege a {B_ATK_TEAM1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_TRICKROOMENDS]	The twisted dimensions returned to normal!	¡Se han restaurado las dimensiones alteradas!
@@ -625,7 +625,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_SYMBIOSISITEMPASS]	{B_SCR_NAM
 src/battle_message.c::gBattleStringsTable[STRINGID_STEALTHROCKDMG]	Pointed stones dug into {B_SCR_NAME_WITH_PREFIX2}!	¡Unas piedras puntiagudas han dañado a {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_TOXICSPIKESABSORBED]	The poison spikes disappeared from the ground around {B_EFF_TEAM2} team!	¡Han desaparecido las púas tóxicas que rodeaban a {B_EFF_TEAM2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_TOXICSPIKESPOISONED]	{B_SCR_NAME_WITH_PREFIX} was poisoned!	¡{B_SCR_NAME_WITH_PREFIX} ha sido envenenado!
-src/battle_message.c::gBattleStringsTable[STRINGID_TOXICSPIKESBADLYPOISONED]	{B_SCR_NAME_WITH_PREFIX} was badly poisoned!	¡{B_SCR_NAME_WITH_PREFIX} fue gravemente envenenado!
+src/battle_message.c::gBattleStringsTable[STRINGID_TOXICSPIKESBADLYPOISONED]	{B_SCR_NAME_WITH_PREFIX} was badly poisoned!	¡{B_SCR_NAME_WITH_PREFIX} ha sido gravemente envenenado!
 src/battle_message.c::gBattleStringsTable[STRINGID_STICKYWEBSWITCHIN]	{B_EFF_NAME_WITH_PREFIX} was caught in a sticky web!	¡{B_EFF_NAME_WITH_PREFIX} ha caído en una red viscosa!
 src/battle_message.c::gBattleStringsTable[STRINGID_HEALINGWISHCAMETRUE]	The healing wish came true for {B_SCR_NAME_WITH_PREFIX2}!	¡El deseo de curación se ha cumplido para {B_SCR_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_HEALINGWISHHEALED]	{B_SCR_NAME_WITH_PREFIX} regained health!	¡{B_SCR_NAME_WITH_PREFIX} ha recuperado salud!
@@ -639,7 +639,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_IMPOSTERTRANSFORM]	{B_ATK_NAM
 src/battle_message.c::gBattleStringsTable[STRINGID_ASSAULTVESTDOESNTALLOW]	The effects of the {B_LAST_ITEM} prevent status moves from being used!\p	¡{B_LAST_ITEM} impide usar movimientos de estado!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_GRAVITYPREVENTSUSAGE]	{B_ATK_NAME_WITH_PREFIX} can't use {B_CURRENT_MOVE} because of gravity!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede usar {B_CURRENT_MOVE} debido a la fuerza de la gravedad!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_HEALBLOCKPREVENTSUSAGE]	{B_ATK_NAME_WITH_PREFIX} was prevented from healing!\p	¡{B_ATK_NAME_WITH_PREFIX} no puede curarse debido a Anticura!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_NOTDONEYET]	This move effect is not done yet!\p	¡El efecto de este movimiento aún no está hecho!\p
+src/battle_message.c::gBattleStringsTable[STRINGID_NOTDONEYET]	This move effect is not done yet!\p	¡El efecto de este movimiento aún no está programado!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_STICKYWEBUSED]	A sticky web has been laid out on the ground around {B_DEF_TEAM2} team!	¡Una red viscosa se extiende a los pies de {B_DEF_TEAM2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_QUASHSUCCESS]	{B_DEF_NAME_WITH_PREFIX}'s move was postponed!	¡El movimiento de {B_DEF_NAME_WITH_PREFIX} ha sido aplazado!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBLEWAWAYTOXICSPIKES]	{B_ATK_NAME_WITH_PREFIX} blew away Toxic Spikes!	¡{B_ATK_NAME_WITH_PREFIX} ha retirado las púas tóxicas!
@@ -675,7 +675,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_FLOWERVEILPROTECTED]	{B_SCR_N
 src/battle_message.c::gBattleStringsTable[STRINGID_FLOWERVEILPROTECTEDTARGET]	{B_DEF_NAME_WITH_PREFIX} surrounded itself with a veil of petals!	¡{B_DEF_NAME_WITH_PREFIX} se ha rodeado de un velo de pétalos!
 src/battle_message.c::gBattleStringsTable[STRINGID_AROMAVEILPROTECTED]	{B_DEF_NAME_WITH_PREFIX} is protected by an aromatic veil!	¡Velo Aroma ha protegido a {B_DEF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_CELEBRATEMESSAGE]	Congratulations, {B_PLAYER_NAME}!	¡Felicidades, {B_PLAYER_NAME}!
-src/battle_message.c::gBattleStringsTable[STRINGID_USEDINSTRUCTEDMOVE]	{B_DEF_NAME_WITH_PREFIX} followed {B_ATK_NAME_WITH_PREFIX2}'s instructions!	¡{B_DEF_NAME_WITH_PREFIX} siguió las instrucciones de {B_ATK_NAME_WITH_PREFIX2}!
+src/battle_message.c::gBattleStringsTable[STRINGID_USEDINSTRUCTEDMOVE]	{B_DEF_NAME_WITH_PREFIX} followed {B_ATK_NAME_WITH_PREFIX2}'s instructions!	¡{B_DEF_NAME_WITH_PREFIX} ha seguido las instrucciones de {B_ATK_NAME_WITH_PREFIX2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_THROATCHOPENDS]	{B_ATK_NAME_WITH_PREFIX} can use sound-based moves again!	¡{B_ATK_NAME_WITH_PREFIX} ya puede volver a usar movimientos sonoros!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNCANTUSEMOVETHROATCHOP]	The effects of Throat Chop prevent {B_ATK_NAME_WITH_PREFIX2} from using certain moves!\p	¡Golpe Mordaza impide que {B_ATK_NAME_WITH_PREFIX} use ciertos movimientos!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_LASERFOCUS]	{B_ATK_NAME_WITH_PREFIX} concentrated intensely!	¡{B_ATK_NAME_WITH_PREFIX} agudiza la mente!
@@ -711,11 +711,11 @@ src/battle_message.c::gBattleStringsTable[STRINGID_AURAFLAREDTOLIFE]	{B_ATK_NAME
 src/battle_message.c::gBattleStringsTable[STRINGID_ASONEENTERS]	{B_SCR_NAME_WITH_PREFIX} has two Abilities!	¡{B_SCR_NAME_WITH_PREFIX} tiene dos habilidades!
 src/battle_message.c::gBattleStringsTable[STRINGID_CURIOUSMEDICINEENTERS]	{B_EFF_NAME_WITH_PREFIX}'s stat changes were removed!	¡Se han eliminado los cambios en las características de {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_CANACTFASTERTHANKSTO]	{B_ATK_NAME_WITH_PREFIX} can act faster than normal, thanks to its {B_BUFF1}!	¡{B_ATK_NAME_WITH_PREFIX} puede actuar antes gracias a {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_MICLEBERRYACTIVATES]	{B_SCR_NAME_WITH_PREFIX} boosted the accuracy of its next move using {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} mejoró la precisión de su próximo movimiento usando {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_MICLEBERRYACTIVATES]	{B_SCR_NAME_WITH_PREFIX} boosted the accuracy of its next move using {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} ha mejorado la precisión de su próximo movimiento usando {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSHOOKOFFTHETAUNT]	{B_SCR_NAME_WITH_PREFIX} shook off the taunt!	¡{B_SCR_NAME_WITH_PREFIX} ya no sufre Mofa!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGOTOVERITSINFATUATION]	{B_SCR_NAME_WITH_PREFIX} got over its infatuation!	¡{B_SCR_NAME_WITH_PREFIX} superó su enamoramiento!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGOTOVERITSINFATUATION]	{B_SCR_NAME_WITH_PREFIX} got over its infatuation!	¡{B_SCR_NAME_WITH_PREFIX} ha superado su enamoramiento!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITEMCANNOTBEREMOVED]	{B_ATK_NAME_WITH_PREFIX}'s item cannot be removed!	¡No se puede quitar el objeto de {B_ATK_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_STICKYBARBTRANSFER]	The {B_LAST_ITEM} attached itself to {B_ATK_NAME_WITH_PREFIX2}!	¡{B_LAST_ITEM} se adhirió a {B_ATK_NAME_WITH_PREFIX}!
+src/battle_message.c::gBattleStringsTable[STRINGID_STICKYBARBTRANSFER]	The {B_LAST_ITEM} attached itself to {B_ATK_NAME_WITH_PREFIX2}!	¡{B_LAST_ITEM} se ha adherido a {B_ATK_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNBURNHEALED]	{B_DEF_NAME_WITH_PREFIX}'s burn was cured!	¡{B_DEF_NAME_WITH_PREFIX} se ha curado de las quemaduras!
 src/battle_message.c::gBattleStringsTable[STRINGID_REDCARDACTIVATE]	{B_SCR_NAME_WITH_PREFIX} held up its Red Card against {B_ATK_NAME_WITH_PREFIX2}!	¡{B_SCR_NAME_WITH_PREFIX} ha sacado su Tarjeta Roja contra {B_ATK_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_EJECTBUTTONACTIVATE]	{B_SCR_NAME_WITH_PREFIX} is switched out with the {B_LAST_ITEM}!	¡{B_SCR_NAME_WITH_PREFIX} se retira gracias a {B_LAST_ITEM}!
@@ -724,13 +724,13 @@ src/battle_message.c::gBattleStringsTable[STRINGID_TORMENTEDNOMORE]	{B_SCR_NAME_
 src/battle_message.c::gBattleStringsTable[STRINGID_HEALBLOCKEDNOMORE]	{B_SCR_NAME_WITH_PREFIX} is no longer prevented from healing!	¡{B_SCR_NAME_WITH_PREFIX} ya puede volver a curarse!
 src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKERBECAMEFULLYCHARGED]	{B_ATK_NAME_WITH_PREFIX} became fully charged due to its bond with its trainer!\p	¡{B_ATK_NAME_WITH_PREFIX} se ha cargado al máximo gracias al vínculo con su Entrenador!\p
 src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKERBECAMEASHSPECIES]	{B_ATK_NAME_WITH_PREFIX} became Ash-Greninja!\p	¡{B_ATK_NAME_WITH_PREFIX} se ha convertido en Greninja Ash!\p
-src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMELYHARSHSUNLIGHT]	The sunlight turned extremely harsh!	¡La luz del sol se volvió extremadamente intensa!
-src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMESUNLIGHTFADED]	The extremely harsh sunlight faded!	La luz solar extrema se desvaneció.
-src/battle_message.c::gBattleStringsTable[STRINGID_MOVEEVAPORATEDINTHEHARSHSUNLIGHT]	The Water-type attack evaporated in the extremely harsh sunlight!	El ataque de tipo Agua se evaporó bajo la luz solar intensa.
+src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMELYHARSHSUNLIGHT]	The sunlight turned extremely harsh!	¡La luz del sol se ha vuelto extremadamente intensa!
+src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMESUNLIGHTFADED]	The extremely harsh sunlight faded!	La luz solar extrema se ha desvanecido.
+src/battle_message.c::gBattleStringsTable[STRINGID_MOVEEVAPORATEDINTHEHARSHSUNLIGHT]	The Water-type attack evaporated in the extremely harsh sunlight!	El ataque de tipo Agua se ha evaporado bajo la luz solar intensa.
 src/battle_message.c::gBattleStringsTable[STRINGID_EXTREMELYHARSHSUNLIGHTWASNOTLESSENED]	The extremely harsh sunlight was not lessened at all!	¡La luz del sol sigue siendo extremadamente intensa!
-src/battle_message.c::gBattleStringsTable[STRINGID_HEAVYRAIN]	A heavy rain began to fall!	¡Comenzó a caer una intensa lluvia!
+src/battle_message.c::gBattleStringsTable[STRINGID_HEAVYRAIN]	A heavy rain began to fall!	¡Ha empezado a caer una lluvia intensa!
 src/battle_message.c::gBattleStringsTable[STRINGID_HEAVYRAINLIFTED]	The heavy rain has lifted!	¡La intensa lluvia ha cesado!
-src/battle_message.c::gBattleStringsTable[STRINGID_MOVEFIZZLEDOUTINTHEHEAVYRAIN]	The Fire-type attack fizzled out in the heavy rain!	¡El ataque de tipo Fuego se disipó en la fuerte lluvia!
+src/battle_message.c::gBattleStringsTable[STRINGID_MOVEFIZZLEDOUTINTHEHEAVYRAIN]	The Fire-type attack fizzled out in the heavy rain!	¡El ataque de tipo Fuego se ha disipado en la fuerte lluvia!
 src/battle_message.c::gBattleStringsTable[STRINGID_NORELIEFROMHEAVYRAIN]	There is no relief from this heavy rain!	¡La intensa lluvia no amaina!
 src/battle_message.c::gBattleStringsTable[STRINGID_MYSTERIOUSAIRCURRENT]	Mysterious strong winds are protecting Flying-type Pokémon!	¡Una corriente de aire misteriosa protege a los Pokémon de tipo Volador!
 src/battle_message.c::gBattleStringsTable[STRINGID_STRONGWINDSDISSIPATED]	The mysterious strong winds have dissipated!	¡Los fuertes vientos misteriosos se han disipado!
@@ -756,7 +756,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_TARGETTOOHEAVY]	{B_DEF_NAME_W
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTOOKTARGETHIGH]	{B_ATK_NAME_WITH_PREFIX} took {B_DEF_NAME_WITH_PREFIX2} into the sky!	¡{B_ATK_NAME_WITH_PREFIX} se ha llevado a {B_DEF_NAME_WITH_PREFIX} por los aires!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNINSNAPTRAP]	{B_EFF_NAME_WITH_PREFIX} got trapped by a snap trap!	¡{B_EFF_NAME_WITH_PREFIX} ha caído en un cepo!
 src/battle_message.c::gBattleStringsTable[STRINGID_METEORBEAMCHARGING]	{B_ATK_NAME_WITH_PREFIX} is overflowing with space power!	¡{B_ATK_NAME_WITH_PREFIX} rebosa energía cósmica!
-src/battle_message.c::gBattleStringsTable[STRINGID_HEATUPBEAK]	{B_ATK_NAME_WITH_PREFIX} started heating up its beak!	¡{B_ATK_NAME_WITH_PREFIX} comenzó a calentar su pico!
+src/battle_message.c::gBattleStringsTable[STRINGID_HEATUPBEAK]	{B_ATK_NAME_WITH_PREFIX} started heating up its beak!	¡{B_ATK_NAME_WITH_PREFIX} ha empezado a calentar su pico!
 src/battle_message.c::gBattleStringsTable[STRINGID_COURTCHANGE]	{B_ATK_NAME_WITH_PREFIX} swapped the battle effects affecting each side of the field!	¡{B_ATK_NAME_WITH_PREFIX} ha intercambiado los efectos del campo!
 src/battle_message.c::gBattleStringsTable[STRINGID_ZPOWERSURROUNDS]	{B_ATK_NAME_WITH_PREFIX} surrounded itself with its Z-Power!	¡{B_ATK_NAME_WITH_PREFIX} se ha rodeado de su Poder Z!
 src/battle_message.c::gBattleStringsTable[STRINGID_ZMOVEUNLEASHED]	{B_ATK_NAME_WITH_PREFIX} unleashes its full-force Z-Move!	¡{B_ATK_NAME_WITH_PREFIX} desata su movimiento Z a máxima potencia!
@@ -800,7 +800,7 @@ src/battle_message.c::gBattleStringsTable[STRINGID_ITEMRESTOREDSPECIESPP]	The PP
 src/battle_message.c::gBattleStringsTable[STRINGID_THUNDERCAGETRAPPED]	{B_SCR_NAME_WITH_PREFIX} trapped {B_EFF_NAME_WITH_PREFIX2}!	¡{B_SCR_NAME_WITH_PREFIX} ha atrapado a {B_EFF_NAME_WITH_PREFIX}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNHURTBYFROSTBITE]	{B_ATK_NAME_WITH_PREFIX} was hurt by its frostbite!	¡{B_ATK_NAME_WITH_PREFIX} se resiente de la congelación!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGOTFROSTBITE]	{B_EFF_NAME_WITH_PREFIX} got frostbite!	¡{B_EFF_NAME_WITH_PREFIX} sufre congelación!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMHEALEDFROSTBITE]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its frostbite!	¡{B_SCR_NAME_WITH_PREFIX} se curó de la congelación con {B_LAST_ITEM}!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNSITEMHEALEDFROSTBITE]	{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its frostbite!	¡{B_SCR_NAME_WITH_PREFIX} se ha curado de la congelación con {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKERHEALEDITSFROSTBITE]	{B_ATK_NAME_WITH_PREFIX} cured its frostbite through sheer determination so you wouldn't worry!	¡{B_ATK_NAME_WITH_PREFIX} se ha curado la congelación con pura voluntad para no preocuparte!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFROSTBITEHEALED]	{B_SCR_NAME_WITH_PREFIX}'s frostbite was cured!	¡{B_SCR_NAME_WITH_PREFIX} se ha curado de la congelación!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNFROSTBITEHEALEDBY]	{B_SCR_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE} cured its frostbite!	¡{B_CURRENT_MOVE} de {B_SCR_NAME_WITH_PREFIX} le ha curado la congelación!
@@ -842,21 +842,21 @@ src/battle_message.c::gBattleStringsTable[STRINGID_SWAMPENVELOPEDSIDE]	A swamp e
 src/battle_message.c::gBattleStringsTable[STRINGID_THESWAMPDISAPPEARED]	The swamp around {B_ATK_TEAM2} team disappeared!	¡Ha desaparecido la ciénaga que rodeaba a {B_ATK_TEAM2}!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTELLCHILLINGRECEPTIONJOKE]	{B_ATK_NAME_WITH_PREFIX} is preparing to tell a chillingly bad joke!	¡{B_ATK_NAME_WITH_PREFIX} se prepara para contar un chiste tan malo que da escalofríos!
 src/battle_message.c::gBattleStringsTable[STRINGID_HOSPITALITYRESTORATION]	{B_EFF_NAME_WITH_PREFIX} drank down all the matcha that {B_SCR_NAME_WITH_PREFIX2} made!	¡{B_EFF_NAME_WITH_PREFIX} se ha bebido todo el té que ha preparado {B_SCR_NAME_WITH_PREFIX}!
-src/battle_message.c::gBattleStringsTable[STRINGID_ELECTROSHOTCHARGING]	{B_ATK_NAME_WITH_PREFIX} absorbed electricity!	¡{B_ATK_NAME_WITH_PREFIX} absorbió la electricidad!
+src/battle_message.c::gBattleStringsTable[STRINGID_ELECTROSHOTCHARGING]	{B_ATK_NAME_WITH_PREFIX} absorbed electricity!	¡{B_ATK_NAME_WITH_PREFIX} ha absorbido la electricidad!
 src/battle_message.c::gBattleStringsTable[STRINGID_ITEMWASUSEDUP]	The {B_LAST_ITEM} was used up…	{B_LAST_ITEM} se ha gastado…
 src/battle_message.c::gBattleStringsTable[STRINGID_ATTACKERLOSTITSTYPE]	{B_EFF_NAME_WITH_PREFIX} lost its {B_BUFF1} type!	¡{B_EFF_NAME_WITH_PREFIX} ha perdido el tipo {B_BUFF1}!
 src/battle_message.c::gBattleStringsTable[STRINGID_SHEDITSTAIL]	{B_ATK_NAME_WITH_PREFIX} shed its tail to create a decoy!	¡{B_ATK_NAME_WITH_PREFIX} se deshizo de su cola para crear un señuelo!
-src/battle_message.c::gBattleStringsTable[STRINGID_CLOAKEDINAHARSHLIGHT]	{B_ATK_NAME_WITH_PREFIX} became cloaked in a harsh light!	¡{B_ATK_NAME_WITH_PREFIX} se envolvió en una luz cegadora!
+src/battle_message.c::gBattleStringsTable[STRINGID_CLOAKEDINAHARSHLIGHT]	{B_ATK_NAME_WITH_PREFIX} became cloaked in a harsh light!	¡{B_ATK_NAME_WITH_PREFIX} se ha envuelto en una luz cegadora!
 src/battle_message.c::gBattleStringsTable[STRINGID_SUPERSWEETAROMAWAFTS]	A supersweet aroma is wafting from the syrup covering {B_EFF_NAME_WITH_PREFIX2}!	¡El sirope que cubre a {B_EFF_NAME_WITH_PREFIX} desprende un aroma dulcísimo!
 src/battle_message.c::gBattleStringsTable[STRINGID_DIMENSIONSWERETWISTED]	The dimensions were twisted!	¡Se han alterado las dimensiones!
 src/battle_message.c::gBattleStringsTable[STRINGID_BIZARREARENACREATED]	A bizarre area was created in which Pokémon's held items lose their effects!	¡Se ha creado una zona extraña que anula el efecto de los objetos!
 src/battle_message.c::gBattleStringsTable[STRINGID_BIZARREAREACREATED]	A bizarre area was created in which Defense and Sp. Def stats are swapped!	¡Se ha creado una zona extraña que invierte la Defensa y la Def. Esp.!
 src/battle_message.c::gBattleStringsTable[STRINGID_TIDYINGUPCOMPLETE]	Tidying up complete!	¡Limpieza completada!
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNTERASTALLIZEDINTO]	{B_ATK_NAME_WITH_PREFIX} terastallized into the {B_BUFF1} type!	¡{B_ATK_NAME_WITH_PREFIX} se ha teracristalizado en el tipo {B_BUFF1}!
-src/battle_message.c::gBattleStringsTable[STRINGID_BOOSTERENERGYACTIVATES]	{B_SCR_NAME_WITH_PREFIX} used its {B_LAST_ITEM} to activate {B_SCR_ABILITY}!	¡{B_SCR_NAME_WITH_PREFIX} usó su {B_LAST_ITEM} para activar {B_SCR_ABILITY}!
+src/battle_message.c::gBattleStringsTable[STRINGID_BOOSTERENERGYACTIVATES]	{B_SCR_NAME_WITH_PREFIX} used its {B_LAST_ITEM} to activate {B_SCR_ABILITY}!	¡{B_SCR_NAME_WITH_PREFIX} ha usado su {B_LAST_ITEM} para activar {B_SCR_ABILITY}!
 src/battle_message.c::gBattleStringsTable[STRINGID_FOGCREPTUP]	Fog crept up as thick as soup!	¡Ha aparecido una niebla espesísima!
 src/battle_message.c::gBattleStringsTable[STRINGID_FOGISDEEP]	The fog is deep…	La niebla es densa…
-src/battle_message.c::gBattleStringsTable[STRINGID_FOGLIFTED]	The fog lifted.	La niebla se disipó.
+src/battle_message.c::gBattleStringsTable[STRINGID_FOGLIFTED]	The fog lifted.	La niebla se ha disipado.
 src/battle_message.c::gBattleStringsTable[STRINGID_PKMNMADESHELLGLEAM]	{B_DEF_NAME_WITH_PREFIX} made its shell gleam! It's distorting type matchups!	¡{B_DEF_NAME_WITH_PREFIX} hace brillar su caparazón! ¡Está alterando la eficacia de los tipos!
 src/battle_message.c::gBattleStringsTable[STRINGID_FICKLEBEAMDOUBLED]	{B_ATK_NAME_WITH_PREFIX} is going all out for this attack!	¡{B_ATK_NAME_WITH_PREFIX} lo da todo en este ataque!
 src/battle_message.c::gBattleStringsTable[STRINGID_COMMANDERACTIVATES]	{B_SCR_NAME_WITH_PREFIX} was swallowed by {B_BUFF1} and became {B_BUFF1}'s commander!	¡{B_BUFF1} se ha tragado a {B_SCR_NAME_WITH_PREFIX}, que ahora es el comandante de {B_BUFF1}!
@@ -875,13 +875,13 @@ src/battle_message.c::gBattleStringsTable[STRINGID_BLOCKEDBYSLEEPCLAUSE]	Sleep C
 src/battle_message.c::gBattleStringsTable[STRINGID_SUPEREFFECTIVETWOFOES]	It's super effective on {B_DEF_NAME_WITH_PREFIX2} and {B_DEF_PARTNER_NAME}!	¡Es muy eficaz contra {B_DEF_NAME_WITH_PREFIX} y {B_DEF_PARTNER_NAME}!
 src/battle_message.c::gBattleStringsTable[STRINGID_NOTVERYEFFECTIVETWOFOES]	It's not very effective on {B_DEF_NAME_WITH_PREFIX2} and {B_DEF_PARTNER_NAME}!	No es muy eficaz contra {B_DEF_NAME_WITH_PREFIX} y {B_DEF_PARTNER_NAME}…
 src/battle_message.c::gBattleStringsTable[STRINGID_SENDCAUGHTMONPARTYORBOX]	Add {B_DEF_NAME} to your party?	¿Quieres añadir a {B_DEF_NAME} al equipo?
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNDYNAMAXED]	{B_ATK_NAME_WITH_PREFIX} grew huge into its Dynamax form!	¡{B_ATK_NAME_WITH_PREFIX} creció enormemente adoptando su forma Dinamax!
-src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGIGANTAMAXED]	{B_ATK_NAME_WITH_PREFIX} grew huge into its Gigantamax form!	¡{B_ATK_NAME_WITH_PREFIX} creció enormemente adoptando su forma Gigamax!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNDYNAMAXED]	{B_ATK_NAME_WITH_PREFIX} grew huge into its Dynamax form!	¡{B_ATK_NAME_WITH_PREFIX} ha crecido enormemente adoptando su forma Dinamax!
+src/battle_message.c::gBattleStringsTable[STRINGID_PKMNGIGANTAMAXED]	{B_ATK_NAME_WITH_PREFIX} grew huge into its Gigantamax form!	¡{B_ATK_NAME_WITH_PREFIX} ha crecido enormemente adoptando su forma Gigamax!
 src/battle_message.c::gBattleStringsTable[STRINGID_TIMETODYNAMAX]	Time to Dynamax!	¡Es hora de Dinamaxizar!
 src/battle_message.c::gBattleStringsTable[STRINGID_TIMETOGIGANTAMAX]	Time to Gigantamax!	¡Es hora de Gigamaxizar!
 src/battle_message.c::gBattleStringsTable[STRINGID_QUESTIONFORFEITBATTLE]	Would you like to give up on this battle and quit now? Quitting the battle is the same as losing the battle.	¿Quieres rendirte y abandonar el combate ahora? Abandonar el combate cuenta como una derrota.
 src/battle_message.c::gBattleStringsTable[STRINGID_POWERCONSTRUCTPRESENCEOFMANY]	You sense the presence of many!	¡Sientes la presencia de muchos!
-src/battle_message.c::gBattleStringsTable[STRINGID_POWERCONSTRUCTTRANSFORM]	{B_ATK_NAME_WITH_PREFIX} transformed into its Complete Forme!	¡{B_ATK_NAME_WITH_PREFIX} se transformó en su Forma Completa!
+src/battle_message.c::gBattleStringsTable[STRINGID_POWERCONSTRUCTTRANSFORM]	{B_ATK_NAME_WITH_PREFIX} transformed into its Complete Forme!	¡{B_ATK_NAME_WITH_PREFIX} se ha transformado en su Forma Completa!
 src/battle_message.c::gBattleStringsTable[STRINGID_ABILITYSHIELDPROTECTS]	{B_ATK_NAME_WITH_PREFIX}'s Ability is protected by the effects of its {B_LAST_ITEM}!	¡La habilidad de {B_ATK_NAME_WITH_PREFIX} está protegida por los efectos de su {B_LAST_ITEM}!
 src/battle_message.c::gBattleStringsTable[STRINGID_MONTOOSCAREDTOMOVE]	{B_ATK_NAME_WITH_PREFIX} is too scared to move!	¡{B_ATK_NAME_WITH_PREFIX} tiene demasiado miedo para moverse!
 src/battle_message.c::gBattleStringsTable[STRINGID_GHOSTGETOUTGETOUT]	GHOST: Get out…… Get out……	FANTASMA: Fuera…… Fuera……
@@ -993,7 +993,7 @@ src/battle_message.c::sText_Opposing2	the opposing	el equipo rival
 src/battle_message.c::BattleStringExpandPlaceholders	The old man	El anciano
 src/battle_message.c::BattleStringExpandPlaceholders#2	WALLY	BLASCO
 src/battle_setup.c::BattleSetup_StartCompetitionDeskBattle	Well played!	¡Bien jugado!
-src/battle_z_move.c::sText_ResetStats	Reset Lowered Stats	Reinicia caract. bajadas
+src/battle_z_move.c::sText_ResetStats	Reset Lowered Stats	Anula bajadas de caract.
 src/battle_z_move.c::sText_StatsPlus	+ All Stats	+ todas las caract.
 src/battle_z_move.c::sText_StatsPlus2	++ All Stats	++ todas las caract.
 src/battle_z_move.c::sText_CritHitsPlus	+ Critical Hit Chance	+ prob. de golpe crítico

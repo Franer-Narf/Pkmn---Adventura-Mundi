@@ -117,6 +117,20 @@ La partida automática empezó diez veces con cada uno de esos nombres y siempre
 
 `check.py`, `widths.py`, el inventario de textos y la exclusión de Arceus pasan sobre la misma ROM.
 
+## Lectura de la v2.2
+
+Franer pide el 25 de diciembre de 2026 revisar la traducción para mejorar los textos. Se han leído enteros los textos propios del juego, unos 725 000 caracteres. El resto viene de Pokeemerald Base Hispana y se ha repasado con búsquedas. Cambian unos 600 textos:
+
+- **Un solo pasado.** Unos avisos decían «ha recibido» y otros «recibió». Los que cuentan algo que acaba de pasar van ahora en pretérito perfecto: «¡Pikachu ha usado Rayo!», «¡Pikachu se ha debilitado!», «{PLAYER} ha recibido la MEDALLA PIEDRA». Los concursos y los programas de televisión conservan «Intentó asustar…», porque narran.
+- **Nombres en mayúsculas.** «LIGA Pokémon» y «LIGA POKéMON» convivían. Queda la segunda, también en gimnasios, centros, tiendas, concursos, guardería, lotería y noticias.
+- **Restos de inglés.** El «Pase del Hub» es el «Pase Mundial», «HUB DE TRÁNSITO MUNDIAL» es «TRÁNSITO MUNDIAL» y los «stats» son «características». En movimientos y habilidades se abrevia en «caract.» cuando no cabe.
+- **Frases literales.** Los líderes ya no saludan con «¡Quien ganó la LIGA!», sino con «¡Has ganado la LIGA!». Cambian también «Esperamos que destaques», «¡Derribado en llamas!», «¡No hay sed!» o «Estaba bajo una posesión».
+- **Nombres que no coincidían.** HALL DE LA FAMA, REY del KÁRATE, REVISTA FAN POKéMON, BOLSILLO DE BAYAS y el lema del TEAM ROCKET.
+- **Pausas a mitad de frase.** 18 diálogos de Johto cortaban la frase al pasar de página.
+- **Ganar experiencia con caramelos.** El aviso del equipo no cabía en su ventana con nombres largos. Ahora ocupa dos líneas.
+
+`check.py` y `widths.py` pasan sin avisos sobre los textos cambiados.
+
 ## ROM para jugar
 
 La ROM de pruebas abre menús que pueden estropear una partida si se pulsan por accidente: R + START en el mapa, SELECT en combate y SELECT en la ficha de un Pokémon. `build_es.py --play` y `make modern DEBUG_MENUS=0` hacen la misma ROM sin ellos. `PlayRomNoDebugMenus.lua` pasa 10/10 en esa ROM y detecta los menús en la de pruebas.
