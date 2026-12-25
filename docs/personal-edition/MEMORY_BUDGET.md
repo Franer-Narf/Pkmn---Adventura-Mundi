@@ -1,3 +1,7 @@
+## Entrenadores más difíciles
+
+La ROM inglesa ocupa 21.761.864 B y la española 21.876.196 B. EWRAM 239.576 B e IWRAM 28.220 B, sin cambios. La tabla de Pokémon al azar ocupa unos 14 KB. [Informe](DIFICULTAD.md)
+
 ## El juego termina en la 4.ª generación
 
 La ROM inglesa ocupa 21.737.372 B y la española 21.851.576 B, unos 1,6 MB menos. EWRAM 239.576 B e IWRAM 28.220 B. [Informe](CUARTA_GENERACION.md)

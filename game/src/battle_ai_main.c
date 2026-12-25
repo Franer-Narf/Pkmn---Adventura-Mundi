@@ -270,11 +270,11 @@ u32 GetTrainerClassBestMoveChance(enum TrainerClassID trainerClass, u64 aiFlags)
     case TRAINER_CLASS_LEADER:
     case TRAINER_CLASS_LEADER_FRLG:
     case TRAINER_CLASS_LEADER_JOHTO:
-        return 95;
     case TRAINER_CLASS_RIVAL:
     case TRAINER_CLASS_RIVAL_EARLY_FRLG:
     case TRAINER_CLASS_RIVAL_LATE_FRLG:
     case TRAINER_CLASS_RIVAL_JOHTO:
+        return 95;
     case TRAINER_CLASS_TEAM_AQUA:
     case TRAINER_CLASS_AQUA_ADMIN:
     case TRAINER_CLASS_AQUA_LEADER:
@@ -293,23 +293,27 @@ u32 GetTrainerClassBestMoveChance(enum TrainerClassID trainerClass, u64 aiFlags)
 static u32 GetTrainerBestMoveChance(u16 trainerId)
 {
     // The first rival keeps their moves, and so do the friends, who use the Rival class.
-    if (IsFirstRivalBattle(trainerId)
-     || (trainerId >= TRAINER_COMPANION_MAY_TREECKO && trainerId <= TRAINER_COMPANION_ETHAN))
+    if (IsFirstRivalBattle(trainerId) || IsCompanionTrainer(trainerId))
         return 100;
     if (GetTrainerTier(trainerId) == TRAINER_TIER_ULTRA_ELITE)
         return 100;
     return GetTrainerClassBestMoveChance(GetTrainerClassFromId(trainerId), GetTrainerAIFlagsFromId(trainerId));
 }
 
+// Facilities, links and recordings keep their own rules and random sequence.
+static bool32 IsCampaignOpponent(enum BattlerId battler)
+{
+    return !IsOnPlayerSide(battler)
+        && gBattleTypeFlags & BATTLE_TYPE_TRAINER
+        && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FIRST_BATTLE))
+        && GetBattleNetProceduralTrainer() == NULL;
+}
+
 static bool32 ShouldUseBestMove(enum BattlerId battler)
 {
     u16 trainerId = TRAINER_BATTLE_PARAM.opponentA;
 
-    // Facilities, links and recordings keep their own rules and random sequence.
-    if (IsOnPlayerSide(battler)
-     || !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-     || gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FIRST_BATTLE)
-     || GetBattleNetProceduralTrainer() != NULL)
+    if (!IsCampaignOpponent(battler))
         return TRUE;
     if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && GetBattlerTrainer(battler) == B_TRAINER_OPPONENT_B)
         trainerId = TRAINER_BATTLE_PARAM.opponentB;
@@ -608,6 +612,63 @@ void AI_TrySwitchOrUseItem(enum BattlerId battler)
     BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_MOVE, GetOppositeBattler(battler) << 8);
 }
 
+// The attack expected to deal the most damage, leaving out those the AI considers bad ones.
+u32 GetStrongestAttackIndex(enum BattlerId battlerAtk, enum BattlerId battlerDef)
+{
+    enum Move *moves = GetMovesArray(battlerAtk);
+    u32 strongest = MAX_MON_MOVES, mostDamage = 0;
+
+    for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    {
+        if (moves[moveIndex] == MOVE_NONE
+         || IsBattleMoveStatus(moves[moveIndex])
+         || IsExplosionMove(moves[moveIndex])
+         || IsMoveUnusable(moveIndex, moves[moveIndex], gAiLogicData->moveLimitations[battlerAtk])
+         || gAiBattleData->finalScore[battlerAtk][battlerDef][moveIndex] < AI_SCORE_DEFAULT)
+            continue;
+
+        u32 damage = AI_GetDamage(battlerAtk, battlerDef, moveIndex, AI_ATTACKING, gAiLogicData)
+                   * min(gAiLogicData->moveAccuracy[battlerAtk][battlerDef][moveIndex], 100);
+        if (IsTwoTurnNotSemiInvulnerableMove(battlerAtk, moves[moveIndex]))
+            damage /= 2;
+        if (damage > mostDamage)
+        {
+            mostDamage = damage;
+            strongest = moveIndex;
+        }
+    }
+    return strongest;
+}
+
+// A Pokemon that has just used a move without damage attacks this time.
+static u32 AvoidStatusMovesInARow(enum BattlerId battler, u32 chosenMoveIndex)
+{
+    enum Move lastMove = gAiLogicData->lastUsedMove[battler];
+    enum Move move = gBattleMons[battler].moves[chosenMoveIndex];
+
+    if (!IsCampaignOpponent(battler)
+     || lastMove == MOVE_NONE || !IsBattleMoveStatus(lastMove)
+     || move == MOVE_NONE || !IsBattleMoveStatus(move)
+     || GetMoveEffect(move) == EFFECT_SLEEP_TALK)
+        return chosenMoveIndex;
+
+    enum BattlerId target = IsDoubleBattle() ? gBattlerTarget : GetOppositeBattler(battler);
+    if (IsBattlerAlly(battler, target))
+        target = GetOppositeBattler(battler);
+    if (!IsBattlerAlive(target))
+        target = GetPartnerBattler(target);
+
+    u32 attackIndex = GetStrongestAttackIndex(battler, target);
+    if (attackIndex == MAX_MON_MOVES)
+        return chosenMoveIndex;
+    if (IsDoubleBattle())
+    {
+        gBattlerTarget = target;
+        gAiBattleData->chosenTarget[battler] = target;
+    }
+    return attackIndex;
+}
+
 u32 BattleAI_ChooseMoveIndex(enum BattlerId battler)
 {
     u32 chosenMoveIndex;
@@ -623,7 +684,7 @@ u32 BattleAI_ChooseMoveIndex(enum BattlerId battler)
 
     if (!ShouldUseBestMove(battler))
         gAiThinkingStruct->aiFlags[battler] &= AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_DOUBLE_BATTLE;
-    chosenMoveIndex = ChooseMoveOrAction(battler);
+    chosenMoveIndex = AvoidStatusMovesInARow(battler, ChooseMoveOrAction(battler));
     gAiThinkingStruct->aiFlags[battler] = aiFlags;
 
     if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)

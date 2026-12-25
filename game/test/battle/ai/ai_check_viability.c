@@ -625,3 +625,33 @@ AI_DOUBLE_BATTLE_TEST("AI scores Order Up's stat boost only with Commander")
         }
     }
 }
+
+AI_SINGLE_BATTLE_TEST("AI does not lower the Speed of a target that already moves after it")
+{
+    u32 speed;
+    enum Move expected;
+
+    PARAMETRIZE { speed = 50;  expected = MOVE_SCARY_FACE; }
+    PARAMETRIZE { speed = 150; expected = MOVE_SCRATCH; }
+
+    GIVEN {
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(speed); Moves(MOVE_SCRATCH, MOVE_SCARY_FACE); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, expected); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("AI stops lowering the target's Speed once it moves first")
+{
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SCARY_FACE) == EFFECT_STAT_CHANGE);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(100); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(60); Moves(MOVE_SCRATCH, MOVE_SCARY_FACE); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, MOVE_SCARY_FACE); }
+        TURN { EXPECT_MOVE(opponent, MOVE_SCRATCH); }
+    }
+}

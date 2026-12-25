@@ -10,7 +10,6 @@ local wildExpPercent = 30 -- B_WILD_EXP_PERCENT
 local trainerExpPercent = 45 -- B_TRAINER_EXP_PERCENT
 local keyExpPercent = 65 -- B_KEY_TRAINER_EXP_PERCENT
 local calvin, roxanne = 318, 265
-local yields = {[74] = 60, [261] = 56, [299] = 75, [345] = 71, [347] = 71} -- Geodude, Poochyena, Nosepass, Lileep, Anorith
 local experienceMask = (1 << 21) - 1
 local legacyFlag = 0x21
 local badgeFlags = 0x948 + 7 -- FLAG_BADGE01_GET
@@ -116,7 +115,7 @@ local function verifyTrainer(tag, trainerId, percent, lead, bench)
             and (F.r32(growthOffset(foe)) ~ F.r32(foe) ~ F.r32(foe + 4)) & 2047 or 0
           if species ~= 0 then
             local foeLevel = F.r8(foe + S.Pokemon.level)
-            local base = (yields[species] or 0) * foeLevel // 5
+            local base = F.r16(S.gSpeciesInfo + species * S.SpeciesInfo.stride + S.SpeciesInfo.expYield) * foeLevel // 5
             local function expected(share)
               return math.max(1, share * percent // 100) * scale(foeLevel * 2 + 10) // scale(foeLevel + level + 10) + 1
             end
@@ -130,6 +129,9 @@ local function verifyTrainer(tag, trainerId, percent, lead, bench)
       if fought and F.r16(foeHp) > 1 then F.w16(foeHp, 1) end
       if fought then
         F.w16(S.gBattleMons + S.BattlePokemon.hp, F.r16(S.gBattleMons + S.BattlePokemon.maxHP))
+        if F.r16(lead + S.Pokemon.hp) == 0 then -- a knocked-out participant would earn nothing
+          F.w16(lead + S.Pokemon.hp, F.r16(lead + S.Pokemon.maxHP))
+        end
         F.w32(S.gBattleMons + S.BattlePokemon.status1, 0)
         F.w8(S.gBattleScripting + S.BattleScripting.battleStyle, 1) -- no switch question between Pokemon
       end
@@ -266,7 +268,7 @@ F.run(function()
       F.w8(address, F.r8(address) | 1 << (flag % 8))
     end
     -- Two high-level recipients gain no level, so the level scaling stays constant.
-    -- Surf also hits Poochyena, which is immune to Psychic.
+    -- Surf also hits Mightyena, which is immune to Psychic.
     for i = 0, S.Pokemon.size * 6 - 1 do F.w8(S.gParties + i, 0) end
     F.w8(S.gPartiesCount, 0)
     createRecipient(alakazam, 60, 57)

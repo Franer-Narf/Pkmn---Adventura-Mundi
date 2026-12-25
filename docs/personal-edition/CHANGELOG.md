@@ -1,3 +1,7 @@
+## Entrenadores más difíciles
+
+Los Pokémon de los entrenadores evolucionan. Todos los equipos, también los de líderes, llevan mejores ataques según su nivel, con las MT y los tutores que cada especie puede usar. Además, en cada combate se añaden de 1 a 4 al azar si hay hueco, también a los líderes. Suben los IV y EV de todos y salen más entrenadores por encima del jugador. Los rivales cuentan como líderes y los equipos Magma, Aqua y Rocket salen con niveles de líder. Los rivales ya no bajan la velocidad de quien ataca después ni pasan dos turnos seguidos sin atacar. Es la v2.1. [Informe](DIFICULTAD.md)
+
 ## Diálogos en las revanchas y «Lucha» sin exclamaciones
 
 Las revanchas del Buscarrevanchas tienen diálogo antes del combate y al ganar, en las tres regiones. Los líderes de Kanto ya no presumen de ganar cuando pierden la revancha. En el menú de combate pone «LUCHA». Es la v2.1. [Informe](REVANCHAS.md)

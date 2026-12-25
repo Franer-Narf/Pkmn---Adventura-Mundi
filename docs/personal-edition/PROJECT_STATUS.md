@@ -1,6 +1,6 @@
 ## Versión 2.1
 
-Pedida por Franer el 25 de diciembre de 2026, tras jugar hasta Petra: diálogos en las revanchas, «Lucha» sin exclamaciones y más dificultad. Lo primero y lo segundo están hechos en las dos ROM; la dificultad va aparte y entra en la misma versión. [Informe](REVANCHAS.md)
+Pedida por Franer el 25 de diciembre de 2026, tras jugar hasta Petra: diálogos en las revanchas, «Lucha» sin exclamaciones y más dificultad. Hechos en las dos ROM. Falta que Franer la pruebe. [Revanchas](REVANCHAS.md) y [dificultad](DIFICULTAD.md)
 
 ## Versión 2.0
 

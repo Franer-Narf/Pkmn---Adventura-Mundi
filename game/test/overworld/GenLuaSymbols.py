@@ -59,7 +59,7 @@ WANT = [
     "BattleMainCB2", "SetActionsAndBattlersTurnOrder", "CB2_QuitRecordedBattle", "CB2_FrontierPass",
     # FrontierRecordedBattle.lua: each battler's recorded byte count and the bytes that did not fit.
     "sBattlerRecordSizes", "sDroppedRecordBytes",
-    "gProtectStructs", "gChosenMoveByBattler",
+    "gProtectStructs", "gChosenMoveByBattler", "gLastMoves",
     "gBattleTypeFlags", "gBattlersCount", "gBattleOutcome", "gBattleMons", "gBattleHistory",
     # Issue #120 playtests A/B. gDisplayedStringBattle is the expanded battle line
     # (u8[425]); CatchTutorial pokeStrs it for "old man" vs "WALLY". gNumSafariBalls
@@ -481,7 +481,7 @@ OPTIONAL = {
 # accepts. That is a test suite reporting green while proving nothing.
 OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe if a struct changes)
   Pokemon      = { size = 100, status = 80, level = 84, hp = 86, maxHP = 88 },
-  SpeciesInfo  = { stride = 264, baseHP = 0, natDexNum = 60, formSpeciesIdTable = 164 },
+  SpeciesInfo  = { stride = 264, baseHP = 0, expYield = 10, natDexNum = 60, formSpeciesIdTable = 164 },
                                                             -- offsetof probe with the modern CFLAGS;
                                                             --   natDexNum is a u16 bitfield, read
                                                             --   as the halfword before height (62).
