@@ -83,3 +83,4 @@
     [OBJ_EVENT_GFX_WEDDING_ARI] = &gObjectEventGraphicsInfo_WeddingAri,
     [OBJ_EVENT_GFX_WEDDING_FRANER] = &gObjectEventGraphicsInfo_WeddingFraner,
     [OBJ_EVENT_GFX_WEDDING_PRIEST] = &gObjectEventGraphicsInfo_WeddingPriest,
+    [OBJ_EVENT_GFX_WALL_WARDROBE] = &gObjectEventGraphicsInfo_WallWardrobe,

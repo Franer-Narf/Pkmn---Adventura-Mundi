@@ -1,3 +1,7 @@
+## Versión 2.0
+
+Pedida por Franer el 25 de diciembre de 2026: armarios de Villa Raíz bien colocados y apariencia elegida en la pantalla del nombre. Hecha en las dos ROM. Falta que Franer la pruebe. [Informe](ROPA.md#retoques-de-la-v20)
+
 ## El juego termina en la 4.ª generación
 
 Pedido por Franer el 24 de diciembre de 2026 como consulta previa y aprobado por Franer el mismo día. Entra en la v1.9. [Informe](CUARTA_GENERACION.md)

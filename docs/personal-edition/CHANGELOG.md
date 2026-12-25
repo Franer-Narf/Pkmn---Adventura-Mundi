@@ -1,3 +1,7 @@
+## Armarios de Villa Raíz y personaje al escribir el nombre
+
+Los armarios de las dos habitaciones de Villa Raíz están apoyados en el suelo, en línea con el resto de los muebles. Al empezar partida, la pantalla del nombre enseña la apariencia elegida, y no siempre la de Hoenn. Es la v2.0. [Informe](ROPA.md#retoques-de-la-v20)
+
 ## El juego termina en la 4.ª generación
 
 La Pokédex tiene 415 entradas y todas se consiguen en el juego. Salen las megaevoluciones, las formas de Galar, Hisui y Paldea, el tipo Hada y los Pokémon, ataques y objetos de la 5.ª en adelante. Los Pokémon aprenden sus ataques de HeartGold y SoulSilver. La Red de Combate, las tiendas y los campeonatos dan otros premios en lugar de megapiedras, mentas, plumas y chapas. [Informe](CUARTA_GENERACION.md)
