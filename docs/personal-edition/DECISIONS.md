@@ -1,3 +1,7 @@
+## Combates sin Pokémon añadidos
+
+El 25 de diciembre de 2026 Franer cambia la cantidad de Pokémon añadidos a ninguno (10 %), uno (15 %), dos (35 %), tres (30 %) o cuatro (10 %). Vale para entrenadores normales, malos, rivales y líderes, como antes. [Informe](DIFICULTAD.md#pokémon-de-los-entrenadores)
+
 ## Pokémon salvajes en la Isla Privada
 
 El 25 de diciembre de 2026 Franer pide para la v2.2 que en la Isla Privada aparezcan Beldum, Pokémon dragón y «los iniciales de todos los continentes», con un ratio de encuentros más bajo «para no sobrecargar la isla». Los iniciales de Sinnoh no existían en el juego. Franer elige añadirlos junto con Gible, y es una excepción expresa a la norma de limitarse al plantel existente. Decisiones técnicas: «todos los continentes» son Kanto, Johto, Hoenn y Sinnoh, porque el juego termina en la 4.ª generación; los iniciales van en la hierba con la misma probabilidad, Beldum y los dragones en las cavernas y los dragones de agua al surfear; un solo Pokémon a la vista; sin legendarios; los niveles siguen la regla general. Completar la Pokédex exige ahora comprar la isla. [Informe](ISLA_PRIVADA.md#pokémon-salvajes)

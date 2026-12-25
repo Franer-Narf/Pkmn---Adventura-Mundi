@@ -3,6 +3,8 @@ package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraTrainerScaling")
 
+if emu.framelimit then emu.framelimit(450000) end -- it plays the same turns many times
+
 local trainer = {calvin = 318, calvinRematch = 328, roxanne = 265, tateLiza = 271,
   brendan = 520, sidney = 261, wallace = 335, brawly = 266, aquaGrunt = 10, rival = 593, steven = 804}
 local species = {alakazam = 65, geodude = 74, golem = 76, raichu = 26, xatu = 178,
@@ -193,8 +195,8 @@ local function verifyTeam(label, trainerId, expected)
   local result = verifyRoster(label, trainerId, whole, 39, 49)
   local actual, levels = roster(trainerId)
   if type(expected) == "table" then
-    F.check(label .. ": evolved last member after one to " .. expected.extras .. " others",
-      #levels >= 2 and #levels <= expected.extras + 1 and actual:match("(%d+)$") == tostring(expected.last), actual)
+    F.check(label .. ": evolved last member after up to " .. expected.extras .. " others",
+      #levels >= 1 and #levels <= expected.extras + 1 and actual:match("(%d+)$") == tostring(expected.last), actual)
   end
   table.sort(levels)
   F.check(label .. ": one roll for the team, two levels either way",
@@ -209,9 +211,9 @@ local function verifyBoss(label, trainerId, expected, extras)
     local first, ace = expected:match("^(.*),(%d+)$")
     local _, commas = actual:gsub(",", "")
     local _, written = expected:gsub(",", "")
-    F.check(label .. ": one to " .. extras .. " others before the ace",
+    F.check(label .. ": up to " .. extras .. " others before the ace",
       actual:sub(1, #first + 1) == first .. "," and actual:match("(%d+)$") == ace
-      and commas > written and commas <= written + extras, actual)
+      and commas >= written and commas <= written + extras, actual)
     expected = nil
   end
   local result = table.concat(levels, ",")

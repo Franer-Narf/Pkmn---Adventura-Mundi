@@ -29,7 +29,7 @@ En la v2.0, un entrenador subía de nivel sin evolucionar ni aprender nada: un P
 - **Evolución.** Los Pokémon de los entrenadores normales, los rivales y los equipos Magma, Aqua y Rocket evolucionan según el nivel del combate. Los que necesitan piedra, intercambio o amistad lo hacen al nivel 30 en su primera evolución y al 36 en la segunda.
 - **Ataques.** Todos los entrenadores, también los líderes, el Alto Mando y los Campeones, llevan hasta tres ataques fuertes de tipos distintos. El otro movimiento puede ser de estado. Salen de los que la especie aprende por nivel y de las MT y los tutores que puede usar, con el tope de potencia de la tabla.
 - **Ataques escritos a mano.** Un equipo con movimientos propios conserva su estrategia: solo cambia un ataque por otro más fuerte del mismo tipo. Los entrenadores normales, los malos y los rivales pasan a los ataques de su nivel cuando superan en 10 el original.
-- **Pokémon al azar.** En cada combate se añaden uno (15 %), dos (40 %), tres (35 %) o cuatro (10 %), si hay hueco hasta 6. Salen de cuatro especies elegidas para cada entrenador por la región, la ruta, su clase y su tipo. El último del equipo original sigue siendo el último. En los combates contra dos entrenadores, cada uno llega a 3 como máximo.
+- **Pokémon al azar.** En cada combate se añaden cero (10 %), uno (15 %), dos (35 %), tres (30 %) o cuatro (10 %), si hay hueco hasta 6. En la v2.1 siempre había al menos uno. Salen de cuatro especies elegidas para cada entrenador por la región, la ruta, su clase y su tipo. El último del equipo original sigue siendo el último. En los combates contra dos entrenadores, cada uno llega a 3 como máximo.
 - **Líderes.** También los añaden, de su especialidad, y conservan sin evolucionar el equipo escrito.
 - **Sin cambios.** El primer combate contra cada rival no añade Pokémon, y tampoco lo hacen el Alto Mando, los Campeones, los ayudantes, los equipos de 6, Battle Net y el Frente Batalla.
 - **Campeonatos.** Sus rivales son entrenadores de las campañas, así que también evolucionan y añaden Pokémon.
@@ -225,28 +225,28 @@ El equipo es el de su captura: Latios, Marshtomp, Combusken, Grovyle, Poochyena 
 
 | Rival y nivel original | Latios solo, v2.0 | Latios solo, ahora | Equipo entero, v2.0 | Equipo entero, ahora |
 |---|---|---|---|---|
-| Normales, 1–9 | 100 %, 13 % | 97 %, 32 % | 100 %, 3 % | 100 %, 7 % |
-| Normales, 10–19 | 100 %, 8 % | 75 %, 58 % | 100 %, 2 % | 98 %, 18 % |
-| Normales, 20–34 | 99 %, 9 % | 51 %, 73 % | 100 %, 2 % | 90 %, 31 % |
-| Normales, 35 o más | 99 %, 8 % | 60 %, 66 % | 100 %, 2 % | 100 %, 21 % |
-| Equipos Magma, Aqua y Rocket | 99 %, 9 % | 37 %, 85 % | 100 %, 3 % | 83 %, 41 % |
-| Rivales, 1–15 | 100 %, 4 % | 72 %, 51 % | 100 %, 1 % | 99 %, 16 % |
-| Rivales, 16–30 | 92 %, 27 % | 13 %, 94 % | 100 %, 9 % | 48 %, 72 % |
-| Rivales, 31 o más | 100 %, 13 % | 7 %, 99 % | 100 %, 7 % | 90 %, 57 % |
+| Normales, 1–9 | 100 %, 13 % | 98 %, 30 % | 100 %, 3 % | 100 %, 7 % |
+| Normales, 10–19 | 100 %, 8 % | 81 %, 54 % | 100 %, 2 % | 98 %, 17 % |
+| Normales, 20–34 | 99 %, 9 % | 55 %, 70 % | 100 %, 2 % | 92 %, 28 % |
+| Normales, 35 o más | 99 %, 8 % | 63 %, 63 % | 100 %, 2 % | 100 %, 20 % |
+| Equipos Magma, Aqua y Rocket | 99 %, 9 % | 40 %, 83 % | 100 %, 3 % | 85 %, 39 % |
+| Rivales, 1–15 | 100 %, 4 % | 74 %, 49 % | 100 %, 1 % | 99 %, 16 % |
+| Rivales, 16–30 | 92 %, 27 % | 15 %, 93 % | 100 %, 9 % | 54 %, 68 % |
+| Rivales, 31 o más | 100 %, 13 % | 8 %, 98 % | 100 %, 7 % | 92 %, 56 % |
 
 Líderes, Alto Mando y Campeones, con el equipo entero y tres curas. Se dan Petra y los que más cambian:
 
 | Rival | v2.0 | Ahora |
 |---|---|---|
-| Petra | 100 %, 21 % | 99 %, 31 % |
-| Marcial | 99 %, 37 % | 51 %, 79 % |
-| Norman | 99 %, 16 % | 17 %, 95 % |
+| Petra | 100 %, 21 % | 100 %, 30 % |
+| Marcial | 99 %, 37 % | 50 %, 80 % |
+| Norman | 99 %, 16 % | 21 %, 93 % |
 | Dracón | 100 %, 29 % | 64 %, 88 % |
-| Antón | 97 %, 24 % | 40 %, 75 % |
-| Morti | 100 %, 7 % | 15 %, 78 % |
+| Antón | 97 %, 24 % | 45 %, 68 % |
+| Morti | 100 %, 7 % | 19 %, 76 % |
 | Aníbal | 38 %, 79 % | 4 %, 98 % |
-| Débora | 100 %, 37 % | 58 %, 76 % |
-| Erika | 100 %, 7 % | 55 %, 63 % |
+| Débora | 100 %, 37 % | 64 %, 73 % |
+| Erika | 100 %, 7 % | 60 %, 56 % |
 | Lance, en la revancha de Johto | 91 %, 48 % | 55 %, 77 % |
 | Lance, en la revancha de Kanto | 76 %, 46 % | 53 %, 63 % |
 
@@ -266,7 +266,7 @@ La simulación no cuenta el efecto de los movimientos sin daño, así que el jue
 
 ## Comprobaciones
 
-En las dos ROM. Con los hashes de abajo, que incluyen el repaso de textos y el veneno de la v2.2, se repiten `AdventuraTrainerScaling.lua` y `AdventuraExperience.lua`; el resto se pasa justo antes de unir el cambio del veneno:
+Con las ROM de los hashes de abajo, que incluyen los textos y el veneno de la v2.2, pero no los Pokémon de la Isla Privada. Las pruebas de IA, `make check TESTS="AI"`, son de antes de cambiar las probabilidades de Pokémon añadidos, que no tocan la IA:
 
 | Comprobación | Resultado |
 |---|---|
@@ -289,12 +289,12 @@ En las dos ROM. Con los hashes de abajo, que incluyen el repaso de textos y el v
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `25a077bc1c9fbcad14ce8b0bcdb488a4670108bdfc68d030798a5e90198f8393` |
-| ROM española | `3846865983a02259a42ee91a2a4f79d55b1c0e99175bb9bbaf30e3cae7c92f30` |
+| ROM inglesa | `038d263b5c1597a3c9b09d805ceabcee73bba18c3ffd5e858bd5f3087a12a8fc` |
+| ROM española | `b0d698579ff8914b2db949d8b17fa21d5061275f3d2f4cba1418d439ee769fb2` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 21.763.308 B | 21.878.896 B |
+| ROM | 21.763.372 B | 21.878.912 B |
 | EWRAM | 239.576 B | 239.576 B |
 | IWRAM | 28.220 B | 28.220 B |
 
