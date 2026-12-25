@@ -12,7 +12,8 @@ or `make validate`.
 Two invariants are checked, not one:
 
   A. No obtainable content references a world-stripped family.
-  B. Every family defined in gen_4..9_families.h IS world-stripped.
+  B. Every family defined in gen_4..9_families.h IS world-stripped, except the ones in
+     APPROVED_FAMILIES, which must be enabled.
 
 B exists because A alone is satisfiable the wrong way: the P_GEN_4..9_POKEMON master flags
 are still TRUE and the strip is per-family, so "turn the script green by re-enabling the
@@ -33,6 +34,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 # script into a no-op that still prints OK. Floors are set well under the real counts.
 MIN_DISABLED_FAMILIES = 300
 MIN_SPECIES_MAPPED = 800
+
+# Families the owner asked for by name: the Sinnoh starters and Gible, wild on the private island
+# (docs/personal-edition/ISLA_PRIVADA.md, v2.2). Not a place to park a family that failed A or B.
+APPROVED_FAMILIES = {"P_FAMILY_TURTWIG", "P_FAMILY_CHIMCHAR", "P_FAMILY_PIPLUP", "P_FAMILY_GIBLE"}
 
 def read(path):
     with open(os.path.join(ROOT, path), encoding="utf-8", errors="replace") as f:
@@ -181,17 +186,21 @@ for path in glob.glob(os.path.join(ROOT, "data/**/*.inc"), recursive=True) + [os
         for m in GIVE.finditer(line):
             check(m.group(2), f"{rel}:{ln}")
 
-# 7. Invariant B: every Gen 4+ family must be world-stripped.
+# 7. Invariant B: every Gen 4+ family must be world-stripped, save the approved ones.
 enabled_late = []
 for gen in sorted(g for g in families_by_gen if g >= 4):
     for fam in sorted(families_by_gen[gen]):
-        if fam not in disabled_families:
+        if fam not in disabled_families and fam not in APPROVED_FAMILIES:
             enabled_late.append((gen, fam))
 
 print(f"families disabled: {len(disabled_families)} | species mapped: {len(species_family)} "
       f"(+{len(name_family)} names) | wild entries: {wild_species_seen}")
 
 failed = False
+missing = sorted(APPROVED_FAMILIES & disabled_families)
+if missing:
+    failed = True
+    print(f"FAIL — approved family/families disabled again: {', '.join(missing)}")
 if enabled_late:
     failed = True
     print(f"FAIL — {len(enabled_late)} Gen 4+ family/families are NOT world-stripped:")
@@ -206,4 +215,4 @@ if violations:
         print(f"  {where}: {token} ({fam} is FALSE)")
 if failed:
     sys.exit(1)
-print("OK — no disabled-species references in obtainable content; all Gen 4+ families stripped.")
+print("OK — no disabled-species references in obtainable content; only the approved Gen 4+ families enabled.")

@@ -12,6 +12,7 @@
 #include "script.h"
 #include "string_util.h"
 #include "constants/flags.h"
+#include "constants/layouts.h"
 #include "constants/map_event_ids.h"
 #include "constants/maps.h"
 #include "constants/region_flags.h"
@@ -24,6 +25,12 @@ bool32 PrivateIsland_CanTravel(void)
 bool32 PrivateIsland_HasChalet(void)
 {
     return FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED) && FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+}
+
+// Wild Pokemon are kept scarce here: see GetOWESpawnLimit and ChooseWildMonIndex_Land.
+bool32 PrivateIsland_IsWildArea(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_EXTERIOR || gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_CAVERNS;
 }
 
 static bool32 CanMeetJirachi(void)

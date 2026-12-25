@@ -6,6 +6,8 @@
 
 Pedido por Franer el 24 de diciembre de 2026 como consulta previa y aprobado el mismo día: «Lo apruebo». Entra en la v1.9.
 
+Desde la v2.2 se añaden los iniciales de Sinnoh y Gible en la [Isla Privada](ISLA_PRIVADA.md#pokémon-salvajes), y la Pokédex pasa a 427 entradas, 423 obligatorias. Este informe describe la v1.9.
+
 ## Qué cambia
 
 | | Antes | Ahora |

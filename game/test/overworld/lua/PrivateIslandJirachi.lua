@@ -113,6 +113,7 @@ end
 
 F.run(function()
   if not F.check("loads own v16 fixture", F.boot(nil, true)) then F.finish(); return end
+  F.noWildPokemon() -- PrivateIslandWild.lua covers them
   if os.getenv("PW_JIRACHI_RECOVERY") then
     F.check("older generation remembers the failed night without catch", dayStamp() == 2 and not flag(CAUGHT)
       and not dex(S.SaveBlock1.dexCaught) and not visible())

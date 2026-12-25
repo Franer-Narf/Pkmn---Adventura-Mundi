@@ -1,3 +1,7 @@
+## Pokémon salvajes en la Isla Privada
+
+El 25 de diciembre de 2026 Franer pide para la v2.2 que en la Isla Privada aparezcan Beldum, Pokémon dragón y «los iniciales de todos los continentes», con un ratio de encuentros más bajo «para no sobrecargar la isla». Los iniciales de Sinnoh no existían en el juego. Franer elige añadirlos junto con Gible, y es una excepción expresa a la norma de limitarse al plantel existente. Decisiones técnicas: «todos los continentes» son Kanto, Johto, Hoenn y Sinnoh, porque el juego termina en la 4.ª generación; los iniciales van en la hierba con la misma probabilidad, Beldum y los dragones en las cavernas y los dragones de agua al surfear; un solo Pokémon a la vista; sin legendarios; los niveles siguen la regla general. Completar la Pokédex exige ahora comprar la isla. [Informe](ISLA_PRIVADA.md#pokémon-salvajes)
+
 ## Ataques acordes al nivel
 
 El 25 de diciembre de 2026 Franer cuenta que un Lotad de nivel 8 usó Terremoto y pide que los ataques sean acordes «a los niveles medios de aprendizaje natural», con 10 niveles de margen en su ejemplo. El Terremoto venía de Adaptación, un movimiento natural de Lotad. Decisiones técnicas: la media sale de las cuatro primeras generaciones, sin contar los movimientos de nivel 1; lo que cada especie aprende por nivel se respeta; los equipos escritos a mano no cambian; Adaptación usa Rapidez o Destructor hasta que toca el ataque del lugar, para todos los Pokémon. [Informe](DIFICULTAD.md#pokémon-de-los-entrenadores)

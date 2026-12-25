@@ -174,6 +174,7 @@ end
 
 F.run(function()
   if not F.check("a fresh game reaches the field", F.boot(100)) then return F.finish() end
+  F.noWildPokemon() -- PrivateIslandWild.lua covers them
   for i = 0, S.Pokemon.size * 6 - 1 do F.w8(S.gParties + i, 0) end
   F.w8(S.gPartiesCount, 0)
   local create, buffer, context = S.ScrCmd_createmon | 1, S.gStringVar4 + 960, S.sGlobalScriptContext

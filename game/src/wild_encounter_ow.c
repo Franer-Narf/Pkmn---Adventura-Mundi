@@ -14,6 +14,7 @@
 #include "follower_npc.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
+#include "private_island.h"
 #include "random.h"
 #include "roamer.h"
 #include "script.h"
@@ -55,6 +56,7 @@
 #define OWE_SPAWN_TIME_LURE             0
 #define OWE_SPAWN_TIME_MINIMUM          30  // The minimum value the spawn wait time can be reset to. Prevents spawn attempts every frame.
 #define OWE_SPAWN_TIME_PER_ACTIVE       30  // The number of frames that will be added to the countdown per currently active spawn.
+#define OWE_SPAWN_TIME_PRIVATE_ISLAND   240 // The number of frames between spawns on the private island, where only one is active at a time.
 
 #define OWE_DEFAULT_CHASE_RANGE         5
 #define OWE_RESTORED_MOVEMENT_FUNC_ID   10
@@ -1039,14 +1041,26 @@ void SetInstantOWESpawnTimer(void)
     sOWESpawnCountdown = 0;
 }
 
+static u32 GetOWESpawnLimit(void)
+{
+    return PrivateIsland_IsWildArea() ? 1 : OWE_SPAWNS_MAX;
+}
+
 void SetMinimumOWESpawnTimer(void)
 {
     if (!WE_OW_ENCOUNTERS)
         return;
 
     sOWESpawnCountdown = OWE_SPAWN_TIME_MINIMUM;
-    if (LURE_STEP_COUNT && GetNumberOfActiveOWEs(OWE_GENERATED) < OWE_SPAWNS_MAX)
-        sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;
+    if (GetNumberOfActiveOWEs(OWE_GENERATED) < GetOWESpawnLimit())
+    {
+        if (LURE_STEP_COUNT)
+            sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;
+    }
+    else if (PrivateIsland_IsWildArea())
+    {
+        sOWESpawnCountdown = OWE_SPAWN_TIME_PRIVATE_ISLAND;
+    }
 }
 
 static void StartContact(struct ObjectEvent *wildMon)
@@ -1190,7 +1204,7 @@ static u32 GetNextOWESpawnSlot(void)
     u32 spawnSlot;
 
     // All mon slots are in use
-    if (GetNumberOfActiveOWEs(OWE_GENERATED) >= OWE_SPAWNS_MAX)
+    if (GetNumberOfActiveOWEs(OWE_GENERATED) >= GetOWESpawnLimit())
     {
         if (WE_OWE_SPAWN_REPLACEMENT)
         {
@@ -1662,6 +1676,8 @@ static void SetNewOWESpawnCountdown(void)
 
     if (WE_OWE_SPAWN_REPLACEMENT && numActive >= OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_REPLACEMENT;
+    else if (PrivateIsland_IsWildArea())
+        SetMinimumOWESpawnTimer();
     else if (LURE_STEP_COUNT && numActive < OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;
     else

@@ -37,7 +37,7 @@ are in [INSTALL.md](INSTALL.md), and every Pokémon and item is in [POKEDEX.md](
 | Regions | Kanto, Johto and Hoenn, plus the Sevii Islands and the World Transit hub |
 | Badges | 24, eight per region |
 | Leagues | Three Elite Fours and Champions, each with a Hall of Fame |
-| Pokémon | 415 obtainable (the 386 from Generations 1 to 3, plus 29 Generation 4 relatives) |
+| Pokémon | 427 obtainable (the 386 from Generations 1 to 3, 29 Generation 4 relatives, and the Sinnoh starters and Gible with their evolutions) |
 | Maps | 1,151 (Hoenn 501, Kanto and Sevii 399, Johto 249, hub 2) |
 | Save format | 14 |
 
@@ -131,11 +131,13 @@ Press A to show the destination on the map. Details are in
 
 ## Pokémon
 
-- **Roster.** Generations 1 to 3 with their Generation 4 relatives. All 339 Gen 4 to 9 families are
+- **Roster.** Generations 1 to 3 with their Generation 4 relatives, the Sinnoh starters and Gible. The other 335 Gen 4 to 9 families are
   compiled out, and `make validate` fails if anything obtainable references one. Mega Evolutions, regional
   forms, the Fairy type and every later move and item are left out too.
 - **Generation 4 relatives.** 29 members of Gen 1 to 3 lines, such as Weavile, Magnezone, Leafeon,
   Togekiss and Gallade. [POKEDEX.md](POKEDEX.md) has the full list.
+- **Private island.** The starters of the four regions live in its grass, Beldum and Dragon types in its caverns, and
+  Dragon types on its water. Turtwig, Chimchar, Piplup and Gible are found nowhere else.
 - **Learnsets.** Every Pokémon learns its HeartGold and SoulSilver level-up moves.
 - **Catchable starters.** Each region's three starters appear on its first route (Route 1, Route
   29 and Route 101) at about 10% each.
@@ -329,7 +331,7 @@ wardrobe.
 
 | Missing | Why |
 |---|---|
-| Gen 4 to 9 Pokémon families, Mega Evolutions and regional forms | Compiled out. |
+| Most Gen 4 to 9 Pokémon families, Mega Evolutions and regional forms | Compiled out. |
 | Fairy type, and moves and items from Generation 5 on | No Pokémon, trainer or shop uses them. The Linking Cord, Prism Scale and Ice Stone stay, because offline evolutions need them. |
 | Primal Reversion, Z-Moves, Dynamax, Terastallization | Dynamax and Tera are compiled out. The orbs and Z-Crystals are not placed. |
 | Link play: trading, link battles, Union Room, record mixing, Mystery Gift, wireless minigames | Removed. Pokémon Center second floors are sealed. |
