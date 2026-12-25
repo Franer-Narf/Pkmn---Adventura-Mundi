@@ -48,7 +48,8 @@ Pokeathlon_Text_Welcome:
 	.string "It runs on its own. Press A to make\n"
 	.string "it jump the hurdles.\p"
 	.string "Jump right before the hurdle to gain\n"
-	.string "speed. Hit it, and you lose it all.$"
+	.string "speed. Hit it, and you lose it all.\p"
+	.string "Clear double hurdles in one jump.$"
 
 Pokeathlon_Text_Ask:
 	.string "Which rivals do you want?$"
