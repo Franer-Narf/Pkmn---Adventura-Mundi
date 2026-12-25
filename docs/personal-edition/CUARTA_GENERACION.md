@@ -145,4 +145,24 @@ Son 27 familias y 52 Pokémon. La cifra es la frecuencia con la que salen en cad
 
 El guardado no cambia.
 
-@@TESTS@@
+| Comprobación de la v2.3 | Resultado |
+|---|---|
+| Los 428 recorridos obligatorios, en la ROM española de pruebas `7d3c4732`, que solo se diferencia de la definitiva en las zonas de Snover y Abomasnow | Pasan todos |
+| 21 de ellos, en la española definitiva: isla, Rotom, Pokémon a la vista, pesca, Pokédex y clima | Pasan todos |
+| `ChaletRotom`, `PrivateIslandHome` y `PrivateIslandWild`, en la inglesa definitiva | 45/45, 88/88 y 33/33 |
+| `ChaletRotom` y `PlayRomNoDebugMenus`, en la ROM para jugar | 45/45 y 10/10 |
+| Combate con cada uno de los 52 nuevos y con Shellos y Gastrodon este | Los 54 con su dibujo, su nombre y su nivel |
+| Pokémon a la vista en 12 zonas de las tres regiones, unos 100 en cada una | Salen todos los buscados, con frecuencias parecidas a las de la tabla |
+| Gruta Desértica, donde se encuentran al caminar | Sale Shieldon en 3 de 14 combates. Cranidos no salió en esa muestra |
+| Casillas de encuentro alcanzables en cada zona elegida | Todas tienen |
+| Partida de la v2.2, en la ROM para jugar: continuar, pelear con Rotom, guardar y volver a continuar | 6/6. Conserva nombre, dinero, equipo, Pokédex y sitio |
+| `AuditPokedex.py --require-complete` | 479 entradas, 475/475 obligatorias. Hoenn, 211 |
+| `AuditGenerationCap.py`, `verify_arceus_exclusion.py` y `VerifyPrivateIsland.py` | PASS |
+| `validate-host.py` | 45/45 |
+| `check.py`, `widths.py` e `inventory.py --es --verify-rom` | PASS |
+
+| ROM de la v2.3 | SHA-256 |
+|---|---|
+| Inglesa de pruebas | `a161e572ed034e1b921315f6a7d919c42984c794ce8a1ea0f188b39b8f7bc6e3` |
+| Española de pruebas | `fcb2f4cb6475f4124eb6b8e7193f979f37fe0f47a0004b06090eebca42f96cb8` |
+| Española para jugar | `d27dae0fd633ae4c9ab691786a9f0b7f26bfcbd64df78418bb5b90ecdabcff5f` |
