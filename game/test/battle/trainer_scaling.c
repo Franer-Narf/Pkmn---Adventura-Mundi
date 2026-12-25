@@ -470,12 +470,12 @@ TEST("Trainer growth teaches the moves of the new level and keeps written ones f
     ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
 }
 
-TEST("Trainer battles add from one to four extra Pokemon before the last member while there is room")
+TEST("Trainer battles add up to four extra Pokemon before the last member while there is room")
 {
     struct Pokemon *player = gParties[B_TRAINER_PLAYER];
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
     static const struct { u8 playerSize; u8 ownSize; u8 fewest; u8 most; } cases[] = {
-        {6, 1, 2, 5}, {6, 3, 4, 6}, {6, 5, 6, 6}, {6, 6, 6, 6}, {1, 1, 2, 5}, {1, 2, 3, 6},
+        {6, 1, 1, 5}, {6, 3, 3, 6}, {6, 5, 5, 6}, {6, 6, 6, 6}, {1, 1, 1, 5}, {1, 2, 2, 6},
     };
 
     SeedRng(0x222);
@@ -550,20 +550,20 @@ TEST("Extra Pokemon of a Leader grow and stay below the ace, and the written one
     ZeroPartyMons(player);
 }
 
-TEST("Trainer battles add one, two, three and four extra Pokemon 15%, 40%, 35% and 10% of the time")
+TEST("Trainer battles add zero to four extra Pokemon 10%, 15%, 35%, 30% and 10% of the time")
 {
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
-    static const u16 expected[MAX_TRAINER_EXTRA_MONS] = {225, 600, 525, 150};
-    u32 counts[MAX_TRAINER_EXTRA_MONS] = {0};
+    static const u16 expected[MAX_TRAINER_EXTRA_MONS + 1] = {150, 225, 525, 450, 150};
+    u32 counts[MAX_TRAINER_EXTRA_MONS + 1] = {0};
 
     SeedRng(0x444);
     for (u32 sample = 0; sample < 1500; sample++)
     {
         ZeroPartyMons(party);
         CreateMon(&party[0], SPECIES_WOBBUFFET, 5, 0, OTID_STRUCT_PRESET(0));
-        counts[AddExtraTrainerMons(party, TRAINER_CALVIN_1) - 1]++;
+        counts[AddExtraTrainerMons(party, TRAINER_CALVIN_1)]++;
     }
-    for (u32 i = 0; i < MAX_TRAINER_EXTRA_MONS; i++)
+    for (u32 i = 0; i <= MAX_TRAINER_EXTRA_MONS; i++)
     {
         EXPECT_GE(counts[i], expected[i] - 80);
         EXPECT_LE(counts[i], expected[i] + 80);

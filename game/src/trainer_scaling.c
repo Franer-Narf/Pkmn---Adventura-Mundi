@@ -58,8 +58,8 @@ static const struct TrainerTierRule sTrainerTierRules[] =
 #include "data/trainer_extra_mons.h"
 #include "data/move_natural_levels.h"
 
-// Chances, in percent, of one, two, three and four extra Pokémon.
-static const u8 sExtraMonChances[MAX_TRAINER_EXTRA_MONS] = {15, 40, 35, 10};
+// Chances, in percent, of no extra Pokémon and of one, two, three and four.
+static const u8 sExtraMonChances[MAX_TRAINER_EXTRA_MONS + 1] = {10, 15, 35, 30, 10};
 
 struct TrainerLevelBand
 {
@@ -812,14 +812,14 @@ static bool32 HasLaterMagikarp(struct Pokemon *party, u32 slot)
 static u32 RollExtraMonCount(void)
 {
     u32 roll = RandomUniformDefault(RNG_NONE, 0, 99);
-    u32 index = 0;
+    u32 count = 0;
 
-    while (index < ARRAY_COUNT(sExtraMonChances) - 1 && roll >= sExtraMonChances[index])
-        roll -= sExtraMonChances[index++];
-    return index + 1;
+    while (count < MAX_TRAINER_EXTRA_MONS && roll >= sExtraMonChances[count])
+        roll -= sExtraMonChances[count++];
+    return count;
 }
 
-// Each battle adds some of the Trainer's extra Pokémon, as far as they fit, just before the last member.
+// Most battles add some of the Trainer's extra Pokémon, as far as they fit, just before the last member.
 // Returns how many it added.
 u32 AddExtraTrainerMons(struct Pokemon *party, u16 trainerId)
 {
