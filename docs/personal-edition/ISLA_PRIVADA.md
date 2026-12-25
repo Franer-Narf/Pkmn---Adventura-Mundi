@@ -204,7 +204,9 @@ Pedido por Franer el 25 de diciembre de 2026 para la v2.2: «vamos a añadir que
 - **Sin legendarios.** Latios, Latias y Rayquaza no salen aquí. Jirachi sigue en la cima con sus condiciones de siempre.
 - **La pesca no cambia** y bajo el agua no hay Pokémon.
 
-**Iniciales de Sinnoh y Gible.** Turtwig, Chimchar, Piplup y Gible estaban apagados en el juego. Franer elige añadirlos con sus evoluciones. Solo se encuentran en la isla, y la Pokédex pasa de 415 a 427 entradas, 423 obligatorias. Completarla exige por tanto comprar la isla.
+**Iniciales de Sinnoh y Gible.** Turtwig, Chimchar, Piplup y Gible estaban apagados en el juego. Franer elige añadirlos con sus evoluciones. Solo se encuentran en la isla, y la Pokédex pasa de 415 a 427 entradas, 423 obligatorias. Completarla exige por tanto comprar la isla. Desde la v2.3 son 479.
+
+**Rotom.** Desde la v2.3 aparece una de cada diez veces al tocar la nevera, el fregadero, la cocina o el armario de la casa. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)
 
 **Dónde está**
 

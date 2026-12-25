@@ -35,9 +35,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 MIN_DISABLED_FAMILIES = 300
 MIN_SPECIES_MAPPED = 800
 
-# Families the owner asked for by name: the Sinnoh starters and Gible, wild on the private island
-# (docs/personal-edition/ISLA_PRIVADA.md, v2.2). Not a place to park a family that failed A or B.
-APPROVED_FAMILIES = {"P_FAMILY_TURTWIG", "P_FAMILY_CHIMCHAR", "P_FAMILY_PIPLUP", "P_FAMILY_GIBLE"}
+# Families the owner asked for: the Sinnoh starters and Gible on the private island (v2.2), and the
+# rest of Generation 4 without its legendary and mythical Pokemon (v2.3), in the wild of the three
+# regions (docs/personal-edition/CUARTA_GENERACION.md). Not a place to park a family that failed A or B.
+APPROVED_FAMILIES = {"P_FAMILY_" + family for family in """
+    TURTWIG CHIMCHAR PIPLUP GIBLE STARLY BIDOOF KRICKETOT SHINX CRANIDOS SHIELDON BURMY COMBEE
+    PACHIRISU BUIZEL CHERUBI SHELLOS DRIFLOON BUNEARY GLAMEOW STUNKY BRONZOR CHATOT SPIRITOMB
+    RIOLU HIPPOPOTAS SKORUPI CROAGUNK CARNIVINE FINNEON SNOVER ROTOM
+""".split()}
 
 def read(path):
     with open(os.path.join(ROOT, path), encoding="utf-8", errors="replace") as f:

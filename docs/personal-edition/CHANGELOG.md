@@ -1,3 +1,7 @@
+## Toda la 4.ª generación sin legendarios
+
+Entran los 52 Pokémon de la 4.ª generación que faltaban, sin legendarios ni singulares, repartidos por Hoenn, Johto y Kanto en zonas que encajan con su tipo. Riolu sale en la Cueva Granito. Rotom, en su forma normal, aparece al azar al tocar la cocina de la casa de la Isla Privada. La Pokédex nacional pasa a 479 entradas y la de Hoenn sigue en 211, con la misma condición para viajar. Es la v2.3. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)
+
 ## Opciones de cada Pokémon en círculo
 
 En el menú de Pokémon, arriba en la primera opción lleva a la última, y abajo en la última, a la primera. Antes solo pasaba con listas de 4 a 9 opciones. Ahora también en las largas, que se desplazan, y en las de 3 o menos, como la del combate. Al mantener pulsado, la lista sigue dando vueltas. Está en `Task_HandleSelectionMenuInput` y lo comprueba `PartyActionWrap`. Es la v2.2.

@@ -438,6 +438,7 @@ HoennStarter	lua/HoennStarter.lua	fresh	0	required
 Phase7Recovery	lua/Phase7Recovery.lua	personal	0	manual
 Phase9Appearance	lua/Phase9Appearance.lua	personal	0	manual
 Phase9Fixtures	lua/Phase9Fixtures.lua	fresh	0	required
+ChaletRotom	lua/ChaletRotom.lua	fresh	0	required
 PrivateChalet	lua/PrivateChalet.lua	personal	0	manual
 PrivateChaletServices	lua/PrivateChaletServices.lua	fresh	0	required
 PrivateChaletStats	lua/PrivateChaletStats.lua	fresh	0	required
