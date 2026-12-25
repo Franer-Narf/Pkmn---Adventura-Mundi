@@ -3078,6 +3078,7 @@ data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Fridge
 data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Sink	The sink is spotless. Not a single\ndirty dish.$	El fregadero está impecable.\nNi un plato por lavar.$
 data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Stove	Last night's stew still smells\ndelicious.$	El guiso de anoche todavía huele\nde maravilla.$
 data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Cupboard	Plates, cups and a big bag of\nPOKéMON food.$	Platos, tazas y una bolsa enorme\nde comida para Pokémon.$
+data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Rotom	Sparks crackle all over the kitchen…\nSomething jumps out at you!$	Saltan chispas por toda la cocina…\n¡Algo se te echa encima!$
 data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Fireplace	The fire crackles softly. It keeps\nthe whole house warm.$	El fuego crepita despacio y calienta\ntoda la casa.$
 data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Painting	It's a painting of a green mountain\nunder a quiet sky.$	Es un cuadro de una montaña verde\nbajo un cielo tranquilo.$
 data/maps/PrivateIsland_Chalet1F/scripts.inc::PrivateIsland_Chalet1F_Text_Table	The flowers on the table are fresh.\nThere's room for company.$	Las flores de la mesa están frescas.\nHay sitio para las visitas.$

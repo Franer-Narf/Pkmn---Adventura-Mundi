@@ -261,34 +261,34 @@
 #define P_FAMILY_TURTWIG                 P_GEN_4_POKEMON // Only on the private island
 #define P_FAMILY_CHIMCHAR                P_GEN_4_POKEMON // Only on the private island
 #define P_FAMILY_PIPLUP                  P_GEN_4_POKEMON // Only on the private island
-#define P_FAMILY_STARLY                  FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_BIDOOF                  FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_KRICKETOT               FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_SHINX                   FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_CRANIDOS                FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_SHIELDON                FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_BURMY                   FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_COMBEE                  FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_PACHIRISU               FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_BUIZEL                  FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_CHERUBI                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_SHELLOS                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_DRIFLOON                FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_BUNEARY                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_GLAMEOW                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_STUNKY                  FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_BRONZOR                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_CHATOT                  FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_SPIRITOMB               FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
+#define P_FAMILY_STARLY                  P_GEN_4_POKEMON
+#define P_FAMILY_BIDOOF                  P_GEN_4_POKEMON
+#define P_FAMILY_KRICKETOT               P_GEN_4_POKEMON
+#define P_FAMILY_SHINX                   P_GEN_4_POKEMON
+#define P_FAMILY_CRANIDOS                P_GEN_4_POKEMON
+#define P_FAMILY_SHIELDON                P_GEN_4_POKEMON
+#define P_FAMILY_BURMY                   P_GEN_4_POKEMON
+#define P_FAMILY_COMBEE                  P_GEN_4_POKEMON
+#define P_FAMILY_PACHIRISU               P_GEN_4_POKEMON
+#define P_FAMILY_BUIZEL                  P_GEN_4_POKEMON
+#define P_FAMILY_CHERUBI                 P_GEN_4_POKEMON
+#define P_FAMILY_SHELLOS                 P_GEN_4_POKEMON
+#define P_FAMILY_DRIFLOON                P_GEN_4_POKEMON
+#define P_FAMILY_BUNEARY                 P_GEN_4_POKEMON
+#define P_FAMILY_GLAMEOW                 P_GEN_4_POKEMON
+#define P_FAMILY_STUNKY                  P_GEN_4_POKEMON
+#define P_FAMILY_BRONZOR                 P_GEN_4_POKEMON
+#define P_FAMILY_CHATOT                  P_GEN_4_POKEMON
+#define P_FAMILY_SPIRITOMB               P_GEN_4_POKEMON
 #define P_FAMILY_GIBLE                   P_GEN_4_POKEMON // Only on the private island
-#define P_FAMILY_RIOLU                   FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_HIPPOPOTAS              FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_SKORUPI                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_CROAGUNK                FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_CARNIVINE               FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_FINNEON                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_SNOVER                  FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
-#define P_FAMILY_ROTOM                   FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
+#define P_FAMILY_RIOLU                   P_GEN_4_POKEMON
+#define P_FAMILY_HIPPOPOTAS              P_GEN_4_POKEMON
+#define P_FAMILY_SKORUPI                 P_GEN_4_POKEMON
+#define P_FAMILY_CROAGUNK                P_GEN_4_POKEMON
+#define P_FAMILY_CARNIVINE               P_GEN_4_POKEMON
+#define P_FAMILY_FINNEON                 P_GEN_4_POKEMON
+#define P_FAMILY_SNOVER                  P_GEN_4_POKEMON
+#define P_FAMILY_ROTOM                   P_GEN_4_POKEMON // Only on the private island
 #define P_FAMILY_UXIE                    FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
 #define P_FAMILY_MESPRIT                 FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)
 #define P_FAMILY_AZELF                   FALSE // world-strip: unreferenced in all 3 campaigns (was P_GEN_4_POKEMON)

@@ -33,7 +33,7 @@ Transit hub**.
 - **Story screen:** open **Story** from the Start menu in the hub or any region. It shows each
   region's status, badges, current chapter, next step and where to go.
   [Controls and coverage](docs/story-progress/README.md).
-- **Roster:** Generations 1 to 3 with their Generation 4 relatives, the Sinnoh starters and Gible. Mega Evolutions,
+- **Roster:** Generations 1 to 3, and Generation 4 without its legendary and mythical Pokémon. Mega Evolutions,
   regional forms, the Fairy type and every later Pokémon, move and item are left out. `make validate` fails if a
   wild table, gift or trainer party references any other Gen 4 to 9 family, and `test/overworld/AuditGenerationCap.py` checks the ROM.
   [POKEDEX.md](POKEDEX.md) lists every Pokémon and item with where to get it.
@@ -42,7 +42,7 @@ Transit hub**.
 |---|---|
 | Regions | 3 (Kanto, Johto, Hoenn), plus the World Transit hub and the Sevii Islands |
 | Badges | 24 (8 per region) |
-| Pokémon | 427 obtainable: the 386 from Gen 1 to 3, plus 29 Gen 4 relatives such as Weavile, Magnezone and Leafeon, and the Sinnoh starters and Gible with their evolutions |
+| Pokémon | 479 obtainable: the 386 from Gen 1 to 3 and the 93 from Gen 4 that are not legendary or mythical |
 | Maps | 1,151 |
 | Engine | pokeemerald-expansion 1.16.4 dev, untagged upstream master `82598c4d88` (2026-08-23), past the 1.16.3 release (`include/constants/expansion.h`) |
 | ROM | English `adventuramundi.gba` and Spanish `adventuramundi-es.gba`, title `ADV MUNDI`, code `BPEE` |
