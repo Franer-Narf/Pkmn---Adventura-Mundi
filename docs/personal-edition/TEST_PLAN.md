@@ -1,3 +1,7 @@
+## Veneno y quemaduras fuera del combate
+
+`FieldPoisonText.lua` comprueba ahora los PS paso a paso y los dos mensajes, además de los diálogos. `test/field_poison.c` es nuevo y tiene cinco pruebas. La lista obligatoria no cambia. [Informe](VENENO_Y_QUEMADURAS.md)
+
 ## Entrenadores más difíciles
 
 `test/battle/trainer_scaling.c` tiene veintitrés pruebas y `test/battle/ai/ai_check_viability.c` dos más, sobre bajar la velocidad. `AdventuraTrainerScaling.lua` comprueba los Pokémon al azar y que el rival no pasa dos turnos seguidos sin atacar. `AdventuraExperience.lua` lee de la ROM la experiencia de cada especie, porque los equipos cambian en cada combate. La lista de recorridos no cambia. [Informe](DIFICULTAD.md#comprobaciones)

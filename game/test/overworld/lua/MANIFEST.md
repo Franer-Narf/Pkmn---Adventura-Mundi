@@ -3633,13 +3633,13 @@ diploma text is read from `gStringVar4` and each diploma is shot, then a step pr
 `AuditEngineRegionText.py` lists the other engine strings that name a region.
 ### `FieldPoisonText.lua`
 
-Field-poison advice must match `OW_POISON_DAMAGE` (`GEN_LATEST`: no damage outside battle). A party
-POKéMON is poisoned the way a battle leaves it and walks 40 steps in the Petalburg Mart with real
-input: its HP and poison must be unchanged. Then the Petalburg Mart man, the Vermilion Pokemon Center
-man (chased along his wander row) and the Cherrygrove Mart boy are talked to with real input; their
-lines, read from `gStringVar4`, must name poison and claim no HP loss or fainting while walking.
-Measured **13/16** on the unfixed ROM (all three said it) and **16/16** fixed. The Rustboro school
-notebook line is covered by `ValidateConfigRules.py`.
+Poison and burns hurt outside battle (`OW_POISON_DAMAGE` is `GEN_4`, `OW_BURN_DAMAGE` is on). A poisoned,
+a burned and a fainted-but-poisoned party POKéMON walk 40 steps in the Petalburg Mart with real input: the
+first loses 1 HP every 4 steps, the second 1 every 8 and the third stays at 0. Then each status is walked
+down to 1 HP, where its message must appear and the status go away. Last, the Petalburg Mart man, the
+Vermilion Pokemon Center man (chased along his wander row) and the Cherrygrove Mart boy are talked to with
+real input; their lines, read from `gStringVar4`, must say that poison hurts while walking and not that it
+kills. Passes **22/22** on both ROMs. The Rustboro school notebook line is covered by `ValidateConfigRules.py`.
 ### `HmTmRulesText.lua`
 
 The Rustboro Cutter's HM speech must match this build's move rules: TMs are reusable

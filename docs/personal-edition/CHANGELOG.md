@@ -2,6 +2,10 @@
 
 Se han vuelto a leer los textos propios del juego y cambian unos 600. Los avisos usan un solo pasado («ha usado», «ha recibido»), los nombres en mayúsculas se escriben siempre igual, desaparecen restos de inglés («Pase del Hub» es ahora «Pase Mundial») y suenan naturales las frases que eran literales. Entra en la v2.2. [Informe](REVISION_ESPANOL.md#lectura-de-la-v22)
 
+## Veneno y quemaduras fuera del combate
+
+Al caminar, el veneno quita 1 PS cada 4 pasos y la quemadura 1 PS cada 8. Nadie se debilita: al llegar a 1 PS el estado desaparece y un mensaje lo avisa. Los personajes que hablaban del veneno explican la regla nueva. Entra en la v2.2. [Informe](VENENO_Y_QUEMADURAS.md)
+
 ## Entrenadores más difíciles
 
 Los Pokémon de los entrenadores evolucionan. Todos los equipos, también los de líderes, llevan mejores ataques según su nivel, con las MT y los tutores que cada especie puede usar. Además, en cada combate se añaden de 1 a 4 al azar si hay hueco, también a los líderes. Suben los IV y EV de todos y salen más entrenadores por encima del jugador. Los rivales cuentan como líderes y los equipos Magma, Aqua y Rocket salen con niveles de líder. Los rivales ya no bajan la velocidad de quien ataca después ni pasan dos turnos seguidos sin atacar. Es la v2.1. [Informe](DIFICULTAD.md)

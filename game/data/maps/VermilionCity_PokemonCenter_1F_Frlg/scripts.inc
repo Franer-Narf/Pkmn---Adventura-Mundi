@@ -54,7 +54,7 @@ VermilionCity_PokemonCenter_1F_Text_TrainerMonsStrongerThanWild::
 
 VermilionCity_PokemonCenter_1F_Text_PoisonedMonFaintedNextBattle::
 	.string "My POKéMON was poisoned!\n"
-	.string "It fainted in the very next battle!$"
+	.string "It lost HP all the way here!$"
 
 VermilionCity_PokemonCenter_1F_Text_AllMonWeakToSpecificTypes::
 	.string "It is true that a higher-level\n"

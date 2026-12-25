@@ -41,6 +41,19 @@ static bool32 AllMonsFainted(void)
     return TRUE;
 }
 
+static bool32 IsHurtByFieldStatus(struct Pokemon *pokemon, bool32 hurtBurned)
+{
+    switch (GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)))
+    {
+    case AILMENT_PSN:
+        return TRUE;
+    case AILMENT_BRN:
+        return OW_BURN_DAMAGE && hurtBurned;
+    default:
+        return FALSE;
+    }
+}
+
 static void FaintFromFieldPoison(u8 partyIdx)
 {
     struct Pokemon *pokemon = &gParties[B_TRAINER_PLAYER][partyIdx];
@@ -57,7 +70,7 @@ static void FaintFromFieldPoison(u8 partyIdx)
 static bool32 MonFaintedFromPoison(u8 partyIdx)
 {
     struct Pokemon *pokemon = &gParties[B_TRAINER_PLAYER][partyIdx];
-    if (IsMonValidSpecies(pokemon) && GetMonData(pokemon, MON_DATA_HP) == ((OW_POISON_DAMAGE < GEN_4) ? 0 : 1) && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
+    if (IsMonValidSpecies(pokemon) && GetMonData(pokemon, MON_DATA_HP) == ((OW_POISON_DAMAGE < GEN_4) ? 0 : 1) && IsHurtByFieldStatus(pokemon, TRUE))
         return TRUE;
 
     return FALSE;
@@ -76,8 +89,13 @@ static void Task_TryFieldPoisonWhiteOut(u8 taskId)
         {
             if (MonFaintedFromPoison(tPartyIdx))
             {
+                bool32 burned = GetAilmentFromStatus(GetMonData(&gParties[B_TRAINER_PLAYER][tPartyIdx], MON_DATA_STATUS)) == AILMENT_BRN;
+
                 FaintFromFieldPoison(tPartyIdx);
-                ShowFieldMessage(gText_PkmnFainted_FldPsn);
+                if (OW_POISON_DAMAGE >= GEN_4 && burned)
+                    ShowFieldMessage(gText_PkmnSurvivedBurn_Fld);
+                else
+                    ShowFieldMessage(gText_PkmnFainted_FldPsn);
                 tState++;
                 return;
             }
@@ -122,7 +140,8 @@ void TryFieldPoisonWhiteOut(void)
     ScriptContext_Stop();
 }
 
-s32 DoPoisonFieldEffect(void)
+// Poison always hurts. Burns only do so when hurtBurned is set, because they act less often.
+s32 DoPoisonFieldEffect(bool32 hurtBurned)
 {
     int i;
     u32 hp;
@@ -132,10 +151,12 @@ s32 DoPoisonFieldEffect(void)
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && GetAilmentFromStatus(GetMonData(pokemon, MON_DATA_STATUS)) == AILMENT_PSN)
+        hp = GetMonData(pokemon, MON_DATA_HP);
+        // From Gen4 on, a fainted Pokémon has no HP left to lose.
+        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && IsHurtByFieldStatus(pokemon, hurtBurned)
+         && (OW_POISON_DAMAGE < GEN_4 || hp != 0))
         {
-            // Apply poison damage
-            hp = GetMonData(pokemon, MON_DATA_HP);
+            // Apply poison or burn damage
             if (OW_POISON_DAMAGE < GEN_4 && (hp == 0 || --hp == 0))
             {
                 TryFormChange(&gParties[B_TRAINER_PLAYER][i], FORM_CHANGE_FAINT, B_TRAINER_PLAYER);
