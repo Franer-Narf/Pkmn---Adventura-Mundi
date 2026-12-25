@@ -44,3 +44,14 @@ No pasan enteros cuatro casos dirigidos, que no están en la lista obligatoria:
 - `pending`: el recorrido se queda en Pueblo Paleta y no vuelve a la Ruta 3. En la v2.0 falla igual.
 
 La lista completa de recorridos no se ha repetido con este cambio.
+
+## Entrega de la v2.1
+
+Compilada con la [dificultad nueva](DIFICULTAD.md) (`cdd24d1a`). `adventuramundi-es-play.gba`: SHA-256 `dd1734d505c21d98503c9e19b23c5cb929acc32e47acb2c16593db14a8b68c04`.
+
+| Prueba | Resultado |
+|---|---|
+| Los diez casos de `VsSeekerRematch` de la tabla de arriba, en la ROM española de pruebas | 201 de 201 |
+| `PlayRomNoDebugMenus` y `VsSeekerRematch` `gym`, en la ROM para jugar | 10 de 10 y 18 de 18 |
+| Partida de la v2.0, en las dos: continuar, guardar en la v2.1 y volver a continuar | Conserva nombre, dinero, equipo, sitio y progreso |
+| Revancha de Calvin con esa partida, en las dos | Habla y lleva tres Pokémon, uno suyo y dos añadidos |
