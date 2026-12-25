@@ -43,7 +43,7 @@ No pasan enteros cuatro casos dirigidos, que no están en la lista obligatoria:
 - `charge`: la partida de prueba no había visitado Johto, y la escena de bienvenida de Pueblo Primavera corta el paseo. En la v2.0 falla igual.
 - `pending`: el recorrido se queda en Pueblo Paleta y no vuelve a la Ruta 3. En la v2.0 falla igual.
 
-La lista completa de recorridos no se ha repetido con este cambio.
+La lista completa en español se ha repetido después con la v2.1: [resultado](REVISION_ESPANOL.md#resultado-de-los-recorridos).
 
 ## Entrega de la v2.1
 

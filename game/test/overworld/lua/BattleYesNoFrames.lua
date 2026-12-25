@@ -394,7 +394,8 @@ end
 
 local function takePrompt(text)
   for i, p in ipairs(prompts) do
-    if not p.match or text:find(p.match, 1, true) then return table.remove(prompts, i) end
+    -- The space inside a move's name reads as nothing in English and as a space through the text map.
+    if not p.match or text:gsub("%s", ""):find(p.match:gsub("%s", ""), 1, true) then return table.remove(prompts, i) end
   end
 end
 

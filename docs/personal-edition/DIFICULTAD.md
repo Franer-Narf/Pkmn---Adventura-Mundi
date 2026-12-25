@@ -32,6 +32,7 @@ En la v2.0, un entrenador subía de nivel sin evolucionar ni aprender nada: un P
 - **Pokémon al azar.** En cada combate se añaden uno (15 %), dos (40 %), tres (35 %) o cuatro (10 %), si hay hueco hasta 6. Salen de cuatro especies elegidas para cada entrenador por la región, la ruta, su clase y su tipo. El último del equipo original sigue siendo el último. En los combates contra dos entrenadores, cada uno llega a 3 como máximo.
 - **Líderes.** También los añaden, de su especialidad, y conservan sin evolucionar el equipo escrito.
 - **Sin cambios.** El primer combate contra cada rival no añade Pokémon, y tampoco lo hacen el Alto Mando, los Campeones, los ayudantes, los equipos de 6, Battle Net y el Frente Batalla.
+- **Campeonatos.** Sus rivales son entrenadores de las campañas, así que también evolucionan y añaden Pokémon.
 
 | Nivel del Pokémon | MT y tutores | Cualquier ataque de líderes, Alto Mando y Campeones |
 |---|---|---|

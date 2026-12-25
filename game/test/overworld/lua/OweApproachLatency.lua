@@ -27,7 +27,7 @@ local S = require("symbols")
 local F = require("lib").new(S, "OweApproachLatency")
 
 local CONTEXT_RUNNING, CONTEXT_WAITING, CONTEXT_SHUTDOWN = 0, 1, 2
-local MOVE_SURF = 57
+local ATTACKS = { 57, 58 } -- Surf and Ice Beam, so that Disable cannot block both.
 local SPECIES_MEWTWO = 150
 local ACTIONS = tonumber(os.getenv("PW_LATENCY_ACTIONS") or "250")
 local CONTACT_BUDGET = 600
@@ -186,9 +186,15 @@ local function settle(tag)
         if steer(wild and turns <= 3 and ACTION_RUN or ACTION_FIGHT) then F.press("A", 2) end
         F.idle(20)
       end
-      F.w16(S.gBattleMons + S.BattlePokemon.moves + 2, MOVE_SURF)
-      F.w8(S.gMoveSelectionCursor, 1)
-      F.w8(S.gBattleMons + S.BattlePokemon.pp + 1, 10)
+      for slot, move in ipairs(ATTACKS) do
+        F.w16(S.gBattleMons + S.BattlePokemon.moves + 2 * slot, move)
+        F.w8(S.gBattleMons + S.BattlePokemon.pp + slot, 10)
+      end
+      F.w8(S.gMoveSelectionCursor, 1 + f // 600 % #ATTACKS)
+      -- A long battle would exceed its budget, and a lost one would move the player to another map.
+      F.w16(S.gBattleMons + S.BattlePokemon.hp, F.r16(S.gBattleMons + S.BattlePokemon.maxHP))
+      local foe = S.gBattleMons + S.BattlePokemon.size
+      if F.r16(foe + S.BattlePokemon.hp) > 1 then F.w16(foe + S.BattlePokemon.hp, 1) end
       if f % 10 == 0 then F.press("A", 2) else F.idle(1) end
     elseif F.ow() and hasControl() then
       if battled and wild then walksAfterWildBattle(tag) end
