@@ -78,6 +78,21 @@ python3 test/overworld/NativeRunner.py run test/overworld/lua/RECORRIDO.lua \
 
 Los cultivos, la cama, el PC, el banco y la consola de la casa ampliada vuelven a tener recorridos obligatorios: `PrivateGardenCrops`, `PrivateChaletServices` y `PrivateChaletStats`.
 
+## Entrega de la v2.2
+
+Compilada desde `c6cf92f6`. `adventuramundi-es-play.gba`: SHA-256 `1080320d6db69c4ed21c25006d951be5a6832e54273bd3996b8d9aa65919ca34`.
+
+| Prueba | Resultado |
+|---|---|
+| Los 426 recorridos obligatorios, en la ROM española de pruebas de `8b56d2f8` (`8a24393784dd705225a2a58800a27ac850d92d5078b2c71d45135d0169242ed2`), que solo se diferencia en el menú de cada Pokémon | Pasan todos |
+| Los 66 obligatorios que usan el menú de Pokémon, con `PartyActionWrap`, que es nuevo, en `c6cf92f6` | Pasan todos |
+| `PlayRomNoDebugMenus`, `PartyActionWrap` y `VsSeekerRematch` `gym`, en la ROM para jugar | 10 de 10, 35 de 35 y 18 de 18 |
+| Partida de la v2.1, en la ROM para jugar: continuar, caminar con veneno y quemadura, guardar y volver a continuar | 23 de 23. Conserva nombre, dinero, equipo, cajas, Pokédex y sitio |
+
+`VsSeekerRematch` `koga` no termina en la ROM para jugar: el combate automático agota su tiempo con los equipos nuevos. La frase de antes del combate sí sale. No está en la lista obligatoria.
+
+**Sonido en Lemuroid.** No se ha cambiado nada en la ROM. Con estados guardados en la misma versión, el sonido vuelve siempre en el emulador que usa Lemuroid, en más de 200 cargas con la v2.1. No se ha probado en un móvil. Un estado guardado con otra versión de la ROM sí puede dejar el juego mudo, congelado o en negro. Al cambiar de versión hay que guardar desde el juego y entrar con «Continuar».
+
 ## Resultado de los recorridos
 
 Sobre la ROM española de pruebas de la v2.2 sin los Pokémon de la isla (`ea9a00b3`, SHA-256 `238a32878df1b9d3b441bf4b89078dad4f37996e2917576510be8041a1c3e7ea`) pasan los 425 recorridos obligatorios. Seis se han adaptado y ninguno señalaba un fallo del juego:
