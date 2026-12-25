@@ -1,3 +1,7 @@
+## Versión 2.2
+
+Pedida por Franer el 25 de diciembre de 2026 y entregada ese día desde `c6cf92f6`. Reúne los apartados siguientes hasta la 2.1, los combates sin Pokémon añadidos y los ataques acordes al nivel. Falta que Franer la pruebe. [Entrega y pruebas](REVISION_ESPANOL.md#entrega-de-la-v22)
+
 ## Opciones de cada Pokémon en círculo
 
 Pedido por Franer el 25 de diciembre de 2026 para la v2.2 y presente en las dos ROM. Falta que Franer lo pruebe en partida. [Cambio](CHANGELOG.md#opciones-de-cada-pokémon-en-círculo)
