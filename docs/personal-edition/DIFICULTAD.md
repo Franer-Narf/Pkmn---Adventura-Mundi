@@ -42,6 +42,21 @@ En la v2.0, un entrenador subía de nivel sin evolucionar ni aprender nada: un P
 | 36–45 | 100 | 90 |
 | 46 o más | Sin tope | Sin tope |
 
+Desde la v2.2, además, ningún ataque nuevo llega demasiado pronto. Se calcula el nivel medio al que las especies aprenden cada movimiento por nivel, y un entrenador no lo recibe 10 niveles o más por debajo de esa media. Lo pidió Franer: «si de media terremoto se aprende a nivel 35, que pokemons de nivel 25 para abajo no lo aprendan».
+
+| Movimiento | Media natural | Primer nivel posible por MT o tutor |
+|---|---|---|
+| Golpe Aéreo | 24 | 16, por el tope de potencia |
+| Rapidez | 23 | 16, por el tope de potencia |
+| Bola Sombra | 39 | 30 |
+| Terremoto | 42 | 36, por el tope de potencia |
+| Rayo Hielo | 45 | 36 |
+
+- Lo que la especie aprende por nivel a ese nivel se conserva, porque es su ritmo natural. Los movimientos de nivel 1 de las evoluciones no cuentan como naturales.
+- Los movimientos que ninguna especie aprende por nivel, como Surf, solo siguen el tope de potencia.
+- Los equipos escritos a mano conservan sus movimientos.
+- **Adaptación.** Lotad la aprende al nivel 7 y en terreno llano se convertía en Terremoto. Ahora, si el ataque del lugar no toca todavía por nivel, sale Rapidez, y Destructor por debajo del nivel 14. En llano, Terremoto aparece desde el 33. Vale para todos los Pokémon, también los salvajes y los del jugador.
+
 El tope de los líderes solo limita los ataques nuevos; los que ya tenían escritos se quedan. No cuentan como buenos los ataques que dependen de la suerte, de un objeto o de varios turnos, como Poder Oculto, Furia o Premonición. Los Pokémon salvajes no cambian.
 
 Franer pidió que la cantidad no dependiera de los Pokémon que lleve el jugador, «porque quiero que la decisión del jugador repercuta independientemente en la dificultad».
@@ -243,6 +258,7 @@ La simulación no cuenta el efecto de los movimientos sin daño, así que el jue
 - `AvoidStatusMovesInARow()` y `GetStrongestAttackIndex()`, en `src/battle_ai_main.c`, evitan dos turnos seguidos sin atacar. `IsLoweringSpeedUseless()`, en `src/battle_ai_util.c`, descarta bajar la velocidad.
 - `GrowTrainerMon()` y `AddExtraTrainerMons()`, en `src/trainer_scaling.c`, hacen evolucionar y añaden Pokémon. Las especies están en `src/data/trainer_extra_mons.h`.
 - `TeachStrongestMoves()` e `ImproveWrittenMoves()`, en `src/trainer_scaling.c`, eligen los ataques. Los topes están en `sTrainerMovePowerLimits`.
+- `IsMoveNaturalAtLevel()`, en `src/trainer_scaling.c`, compara el nivel con `src/data/move_natural_levels.h`, que genera `tools/learnset_helpers/make_move_natural_levels.py`. `GetNaturePowerMove()` la usa para Adaptación.
 - `TRAINER_ITEM_COPIES`, en `include/data.h`, multiplica los objetos al empezar el combate. Los datos de los entrenadores no se tocan.
 - `sTrainerTierRules`, en `src/trainer_scaling.c`, reúne los IV y EV de cada grupo. `GetTrainerTier()` asigna el grupo por la clase, salvo a los ayudantes, que cuentan como entrenadores normales, y a Rojo, Máximo y la revancha de Azul por su identificador. `TrainTrainerParty()` aplica los valores antes de ajustar el nivel.
 - Los equipos están en `src/data/trainers.party`.
@@ -250,16 +266,17 @@ La simulación no cuenta el efecto de los movimientos sin daño, así que el jue
 
 ## Comprobaciones
 
-Con las ROM de los hashes de abajo, que ya incluyen los [diálogos de las revanchas](REVANCHAS.md):
+En las dos ROM. Con los hashes de abajo, que incluyen el repaso de textos y el veneno de la v2.2, se repiten `AdventuraTrainerScaling.lua` y `AdventuraExperience.lua`; el resto se pasa justo antes de unir el cambio del veneno:
 
 | Comprobación | Resultado |
 |---|---|
-| `make check TESTS="Trainer"` | 68/68. Veintitrés son de `trainer_scaling.c` |
+| `make check TESTS="Trainer"` | 69/69 |
+| `trainer_scaling.c`, `nature_power.c` | 25 pruebas y 3 pruebas. Pasan todas |
 | `make check TESTS="AI"` | 426 pasan y las 7 restantes ya estaban marcadas como fallos conocidos o pendientes. Dos son nuevas, sobre bajar la velocidad |
-| `AdventuraTrainerScaling.lua`, en las dos ROM | 117/117. Lee niveles, IV, EV y Pokémon añadidos de rutas, líderes, Alto Mando y Campeón, y repite 60 veces un turno posterior a Aullido, en el que Calvin siempre ataca |
+| `AdventuraTrainerScaling.lua`, en las dos ROM | 125/125. Lee niveles, IV, EV y Pokémon añadidos de rutas, líderes, Alto Mando y Campeón, y repite 60 veces un turno posterior a Aullido, en el que Calvin siempre ataca. Comprueba qué ataque da Adaptación en llano a los niveles 8, 20, 32 y 33 |
 | `AdventuraExperience.lua`, `BattleNetProcedural.lua`, `BattleNetForfeit.lua`, `Companions.lua`, `DoubleBattleStress.lua`, `LeaderRematchRegions.lua`, `LevelUpSummary.lua` y `TrainerDoubleBallRefund.lua`, en las dos ROM | PASS |
 | `EconomyStress.lua`, `FamilyBattleOptions.lua`, `FrontierRecordedBattle.lua`, `HubPassEliteFour.lua`, `LanceMultiOutcome.lua`, `LittleCupRules.lua`, `MatchCallRematch.lua` y `VsSeekerRematch.lua`, en la ROM inglesa | PASS |
-| `test/validate-host.py` | 44/44 |
+| `test/validate-host.py` | 45/45 |
 
 `AdventuraExperience.lua` y `TrainerDoubleBallRefund.lua` se adaptan porque suponían equipos fijos y que nadie debilita al jugador de un golpe. No eran fallos del juego.
 
@@ -272,12 +289,12 @@ Con las ROM de los hashes de abajo, que ya incluyen los [diálogos de las revanc
 
 | Artefacto | SHA-256 |
 |---|---|
-| ROM inglesa | `c8fcc3f8fb5a00ed5c72d5503f90facb1ff98868459d5ba5a241f5a36199c0d1` |
-| ROM española | `01d86fe717927ed79bc04b9836af6a89f411a6d3f559fda95c7837318f66de26` |
+| ROM inglesa | `25a077bc1c9fbcad14ce8b0bcdb488a4670108bdfc68d030798a5e90198f8393` |
+| ROM española | `3846865983a02259a42ee91a2a4f79d55b1c0e99175bb9bbaf30e3cae7c92f30` |
 
 | Recurso | ROM inglesa | ROM española |
 |---|---|---|
-| ROM | 21.761.864 B | 21.876.196 B |
+| ROM | 21.763.308 B | 21.878.896 B |
 | EWRAM | 239.576 B | 239.576 B |
 | IWRAM | 28.220 B | 28.220 B |
 

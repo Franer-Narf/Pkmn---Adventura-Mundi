@@ -326,6 +326,29 @@ F.run(function()
     F.check("enemy level stays fixed during the turn", table.concat(afterwards, ",") == original)
   end
 
+  -- Nature Power (267) is a natural move of Lotad from level 7. On plain ground it becomes Earthquake (89),
+  -- but a young user gets Pound (1) or Swift (129) instead.
+  for _, case in ipairs({{8, 1}, {20, 129}, {32, 129}, {33, 89}}) do
+    local level, expected = case[1], case[2]
+    local label = "Nature Power at level " .. level
+    if atBattle(label, function() trainerBattle(trainer.calvin) end) then
+      local foe = S.gBattleMons + S.BattlePokemon.size
+      for slot = 0, 3 do F.w16(foe + S.BattlePokemon.moves + slot * 2, 267) end
+      F.w8(foe + S.BattlePokemon.level, level)
+      F.w16(foe + S.BattlePokemon.hp, F.r16(foe + S.BattlePokemon.maxHP))
+      F.w8(S.gBattleEnvironment, 9) -- BATTLE_ENVIRONMENT_PLAIN
+      local seen = {}
+      F.press("A", 2); F.idle(25); F.press("A", 2)
+      for i = 1, 900 do
+        F.w16(foe + S.BattlePokemon.hp, F.r16(foe + S.BattlePokemon.maxHP))
+        F.w16(S.gBattleMons + S.BattlePokemon.hp, F.r16(S.gBattleMons + S.BattlePokemon.maxHP))
+        seen[F.r16(S.gCurrentMove)] = true
+        if i % 25 == 1 then F.press("A", 2) else F.idle(1) end
+      end
+      F.check(label .. " becomes the attack of its age", seen[expected] and (expected == 89 or not seen[89]))
+    end
+  end
+
   -- The same turn with different random sequences shows how often each move is chosen. Each roll
   -- also gives the Trainer new levels and IVs.
   local intro = F.out .. "intro.ss"

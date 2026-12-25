@@ -2616,9 +2616,9 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         break;
     case EFFECT_NATURE_POWER:
-        incomingMove = GetNaturePowerMove();
+        incomingMove = GetNaturePowerMove(battlerAtk);
         if (GetMoveEffect(incomingMove) != GetMoveEffect(move))
-            return AI_CheckBadMove(battlerAtk, battlerDef, GetNaturePowerMove(), score);
+            return AI_CheckBadMove(battlerAtk, battlerDef, GetNaturePowerMove(battlerAtk), score);
         break;
     case EFFECT_TAUNT:
         if (gBattleMons[battlerDef].volatiles.tauntTimer > 0

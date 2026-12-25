@@ -637,3 +637,51 @@ TEST("Leaders have a lower power limit than ordinary Trainers for the attacks of
     }
     ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
 }
+
+TEST("Moves are out of place ten levels or more below their natural average")
+{
+    EXPECT(!IsMoveNaturalAtLevel(MOVE_EARTHQUAKE, 8));
+    EXPECT(!IsMoveNaturalAtLevel(MOVE_EARTHQUAKE, 32));
+    EXPECT(IsMoveNaturalAtLevel(MOVE_EARTHQUAKE, 33));
+    EXPECT(IsMoveNaturalAtLevel(MOVE_TACKLE, 1));
+    EXPECT(IsMoveNaturalAtLevel(MOVE_SURF, 1)); // No species learns it by level, so only its power limits it
+}
+
+TEST("Trainer Pokemon only know moves near their natural level or from their own learnset")
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][0];
+    static const enum Species sSpecies[] = {
+        SPECIES_LOTAD, SPECIES_GEODUDE, SPECIES_RALTS, SPECIES_POOCHYENA, SPECIES_ARCANINE, SPECIES_GYARADOS,
+        SPECIES_MACHOKE, SPECIES_URSARING, SPECIES_NIDOKING, SPECIES_MAGMAR, SPECIES_ZUBAT, SPECIES_SABLEYE,
+    };
+    u32 level;
+
+    PARAMETRIZE { level = 8; }
+    PARAMETRIZE { level = 18; }
+    PARAMETRIZE { level = 28; }
+    PARAMETRIZE { level = 40; }
+
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+    for (u32 i = 0; i < ARRAY_COUNT(sSpecies); i++)
+    {
+        CreateMon(mon, sSpecies[i], level, 0, OTID_STRUCT_PRESET(0));
+        GiveMonInitialMoveset(mon);
+        GrowTrainerMon(mon, MAX_LEVEL, TRUE, FALSE);
+        EXPECT_NE(GetMonData(mon, MON_DATA_MOVE1), MOVE_NONE);
+        for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            enum Move move = GetMonData(mon, MON_DATA_MOVE1 + slot);
+            bool32 isOwn = move == MOVE_NONE || IsMoveNaturalAtLevel(move, level);
+
+            for (enum Species form = sSpecies[i]; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
+            {
+                const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(form);
+
+                for (u32 j = 0; learnset[j].move != LEVEL_UP_MOVE_END; j++)
+                    isOwn |= learnset[j].move == move && learnset[j].level > 1 && learnset[j].level <= level;
+            }
+            EXPECT(isOwn);
+        }
+    }
+    ZeroPartyMons(gParties[B_TRAINER_OPPONENT_A]);
+}

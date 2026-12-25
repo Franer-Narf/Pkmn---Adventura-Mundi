@@ -1,3 +1,7 @@
+## Ataques acordes al nivel
+
+`trainer_scaling.c` comprueba que los Pokémon de entrenador solo conocen movimientos cercanos a su nivel natural o de su propia lista, y `nature_power.c` qué ataque da Adaptación a cada nivel. `AdventuraTrainerScaling.lua` lo repite en la ROM, en terreno llano. `validate-host.py` comprueba que la tabla de niveles está al día. [Informe](DIFICULTAD.md#comprobaciones)
+
 ## Veneno y quemaduras fuera del combate
 
 `FieldPoisonText.lua` comprueba ahora los PS paso a paso y los dos mensajes, además de los diálogos. `test/field_poison.c` es nuevo y tiene cinco pruebas. La lista obligatoria no cambia. [Informe](VENENO_Y_QUEMADURAS.md)

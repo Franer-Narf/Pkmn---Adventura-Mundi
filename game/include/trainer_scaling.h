@@ -32,6 +32,7 @@ enum TrainerTier
     TRAINER_TIER_ULTRA_ELITE,
 };
 
+bool32 IsMoveNaturalAtLevel(enum Move move, u32 level);
 u32 GetTrainerLevelReference(bool32 isBoss);
 u32 RollTrainerLevel(u32 reference, const struct TrainerLevelRange *range);
 enum TrainerTier GetTrainerClassTier(enum TrainerClassID trainerClass);

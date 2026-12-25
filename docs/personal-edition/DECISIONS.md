@@ -1,3 +1,7 @@
+## Ataques acordes al nivel
+
+El 25 de diciembre de 2026 Franer cuenta que un Lotad de nivel 8 usó Terremoto y pide que los ataques sean acordes «a los niveles medios de aprendizaje natural», con 10 niveles de margen en su ejemplo. El Terremoto venía de Adaptación, un movimiento natural de Lotad. Decisiones técnicas: la media sale de las cuatro primeras generaciones, sin contar los movimientos de nivel 1; lo que cada especie aprende por nivel se respeta; los equipos escritos a mano no cambian; Adaptación usa Rapidez o Destructor hasta que toca el ataque del lugar, para todos los Pokémon. [Informe](DIFICULTAD.md#pokémon-de-los-entrenadores)
+
 ## Veneno y quemaduras fuera del combate
 
 El 25 de diciembre de 2026 Franer pide que el veneno y la quemadura «tengan repercusión fuera de la batalla». No fija cifras. Decisiones técnicas, revisables por Franer: 1 PS cada 4 pasos con veneno y cada 8 con quemadura, y nadie se debilita al caminar, como en la 4.ª generación. La alternativa es la regla de Esmeralda, en la que sí se debilitan. [Informe](VENENO_Y_QUEMADURAS.md)
