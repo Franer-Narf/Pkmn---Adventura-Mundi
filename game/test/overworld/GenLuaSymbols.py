@@ -481,7 +481,8 @@ OPTIONAL = {
 # accepts. That is a test suite reporting green while proving nothing.
 OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe if a struct changes)
   Pokemon      = { size = 100, status = 80, level = 84, hp = 86, maxHP = 88 },
-  SpeciesInfo  = { stride = 264, baseHP = 0, expYield = 10, natDexNum = 60, formSpeciesIdTable = 164 },
+  SpeciesInfo  = { stride = 264, baseHP = 0, expYield = 10, natDexNum = 60, evolutions = 160, formSpeciesIdTable = 164 },
+  Evolution    = { stride = 16, targetSpecies = 4, endMethod = 0xFFFF },
                                                             -- offsetof probe with the modern CFLAGS;
                                                             --   natDexNum is a u16 bitfield, read
                                                             --   as the halfword before height (62).
