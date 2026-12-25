@@ -190,6 +190,16 @@ local function tableView()
   return n==(name=="world" and 32 or 8) and B.main() and choose(name=="world" and 5 or 3) and cupMenu()
 end
 
+local function hasGrownFrom(species,original)
+  if species==original then return true end
+  local evolution=F.r32(S.gSpeciesInfo+original*S.SpeciesInfo.stride+S.SpeciesInfo.evolutions)
+  while evolution~=0 and F.r16(evolution)~=S.Evolution.endMethod do
+    if hasGrownFrom(species,F.r16(evolution+S.Evolution.targetSpecies)) then return true end
+    evolution=evolution+S.Evolution.stride
+  end
+  return false
+end
+
 local function verifyParty(reference)
   local id=F.r16(S.gTrainerBattleParameter+2)
   local found=false
@@ -212,27 +222,32 @@ local function verifyParty(reference)
   if not found or F.r32(S.gBattleTypeFlags)&~4~=8 or F.r8(S.gBattlersCount)~=2 then return false end
   local t=S.gTrainers+id*52
   local pointer=F.r32(t+8)
-  local count=(F.r8(t+30)>>3)&7
-  if count<1 or count>6 then return false end
-  for i=0,5 do
+  local written=(F.r8(t+30)>>3)&7
+  if written<1 or written>6 then return false end
+  local count=0
+  while count<6 and subword(mon(1,count),0,0)&0x7FF~=0 do count=count+1 end
+  -- Ordinary Trainers' Pokemon evolve, and up to four others may join just before the last one.
+  if count<written or count>math.min(6,written+4) then
+    F.L(string.format("written=%d actual=%d",written,count))
+    return false
+  end
+  for i=0,count-1 do
     local addr=mon(1,i)
     local speciesItem=subword(addr,0,0)
     local species=speciesItem&0x7FF
-    if i>=count then
-      if species~=0 then return false end
-    else
-      local level=F.r8(addr+S.Pokemon.level)
-      local src=pointer+i*36
-      if species~=F.r16(src+20) or speciesItem>>16~=F.r16(src+22)
-        or level<(85*reference+99)//100 or level>math.min(100,(115*reference)//100)
-        or F.r32(S.gSpeciesInfo+species*S.SpeciesInfo.stride+140)&0x200007~=0 then
-        F.L(string.format("slot=%d src=%d/%d actual=%d/%d level=%d reference=%d",
-          i,F.r16(src+20),F.r16(src+22),species,speciesItem>>16,level,reference))
-        return false
-      end
+    local level=F.r8(addr+S.Pokemon.level)
+    local slot=i==count-1 and written-1 or i<written-1 and i or nil
+    local src=slot and pointer+slot*36
+    local expected,item=src and F.r16(src+20) or 0,src and F.r16(src+22) or 0
+    if (src and not hasGrownFrom(species,expected)) or speciesItem>>16~=item
+      or level<(85*reference+99)//100 or level>math.min(100,(115*reference)//100)
+      or F.r32(S.gSpeciesInfo+species*S.SpeciesInfo.stride+140)&0x200007~=0 then
+      F.L(string.format("slot=%d src=%d/%d actual=%d/%d level=%d reference=%d",
+        i,expected,item,species,speciesItem>>16,level,reference))
+      return false
     end
   end
-  F.L("trainer="..id.." party="..count.." reference="..reference)
+  F.L("trainer="..id.." party="..count.." written="..written.." reference="..reference)
   return true
 end
 
