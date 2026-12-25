@@ -1,3 +1,7 @@
+## Pokémon salvajes en la Isla Privada
+
+Pedido por Franer el 25 de diciembre de 2026 para la v2.2 y presente en las dos ROM. Falta que Franer lo pruebe en partida. [Informe](ISLA_PRIVADA.md#pokémon-salvajes)
+
 ## Textos en castellano de la v2.2
 
 Pedido por Franer el 25 de diciembre de 2026. Los cambios están hechos y salen con la v2.2. Falta que Franer los lea en partida. [Informe](REVISION_ESPANOL.md#lectura-de-la-v22)

@@ -5026,6 +5026,14 @@ nickname, OT and checksum; the NPC printed the expected lines; no crash; control
 base PP. Unfixed 411/414 (Fury Cutter 16/20, Rollout 0/20, the boxed Mew's Fury Cutter 16/20), fixed
 414/414. The Kanto tutor (party menu, `SetMonMoveSlot`) and the relearners (which set the bit on every
 init) are the controls and pass both ways.
+### `PrivateIslandWild.lua`
+
+The wild Pokemon of the private island. Thirty arrivals each in the grass, the caverns and on the water read
+the first Pokemon in view: only the table's species, inside the level range of their stage. With the spawn
+wait held at zero a second one never joins the first, and with the game's own timer the next wait is four
+seconds. One of each place is touched with real input: the battle keeps the species and level shown, and
+running returns to the island. `PW_WILD_SAMPLES` changes the number of arrivals.
+
 ### Phase 6 residential integration (`PrivateIsland.lua`)
 
 PW_ISLAND_CASE=phase6-residential uses a disposable decorated 6.8 save for conventional banking,

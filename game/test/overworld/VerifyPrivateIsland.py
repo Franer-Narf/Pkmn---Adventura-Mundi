@@ -71,6 +71,11 @@ ROOM_SIZES = ((17, 11), (22, 11))
 PC = (3, 8)
 STAIRS = ({(14, 2), (15, 2)}, {(19, 2), (20, 2)})
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
+STARTERS = ("BULBASAUR", "CHARMANDER", "SQUIRTLE", "CHIKORITA", "CYNDAQUIL", "TOTODILE",
+            "TREECKO", "TORCHIC", "MUDKIP", "TURTWIG", "CHIMCHAR", "PIPLUP")
+WATER_DRAGONS = {"DRATINI", "DRAGONAIR", "KINGDRA", "DRAGONITE"}
+CAVE_SPECIES = {"BELDUM", "METANG", "BAGON", "SHELGON", "SALAMENCE", "GIBLE", "GABITE", "GARCHOMP",
+                "VIBRAVA", "FLYGON", "ALTARIA"}
 LAYOUT = "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
 SECTION = "MAPSEC_PRIVATE_ISLAND"
 
@@ -661,8 +666,15 @@ def main():
     assert MAP not in (ROOT / "src/data/heal_locations.h").read_text()
     assert SECTION not in (ROOT / "src/region_map.c").read_text()
     encounters = json.loads((ROOT / "src/data/wild_encounters.json").read_text())
-    tables = [row for group in encounters["wild_encounter_groups"] for row in group["encounters"] if row.get("map") == MAP]
-    assert len(tables) == 1 and {key for key in tables[0] if key.endswith("_mons")} == {"fishing_mons"}
+    tables = {row["map"]: {key: [mon["species"].removeprefix("SPECIES_") for mon in value["mons"]]
+                           for key, value in row.items() if key.endswith("_mons")}
+              for row in encounters["wild_encounter_groups"][0]["encounters"] if row["map"].startswith("MAP_PRIVATE_ISLAND")}
+    assert set(tables) == {MAP, "MAP_PRIVATE_ISLAND_CAVERNS"}
+    assert set(tables[MAP]) == {"land_mons", "water_mons", "fishing_mons"}
+    assert sorted(tables[MAP]["land_mons"]) == sorted(STARTERS), "each starter has one slot, so all are equally likely"
+    assert set(tables[MAP]["water_mons"]) == WATER_DRAGONS
+    assert set(tables["MAP_PRIVATE_ISLAND_CAVERNS"]) == {"land_mons"}
+    assert set(tables["MAP_PRIVATE_ISLAND_CAVERNS"]["land_mons"]) == CAVE_SPECIES
     assert 'warp MAP_LILYCOVE_CITY_HARBOR, 8, 11' in (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
     path = f"data/maps/{NAME}/map.json"
     expected = json.loads(snapshot(APPROVED, path))
@@ -672,7 +684,8 @@ def main():
         snapshot(APPROVED, path).decode().split("PrivateIsland_Exterior_EventScript_Sailor::", 1)[1])
     assert border == snapshot(APPROVED, layout["border_filepath"])
     print("PASS: single guarded incoming ferry and one fixed Lilycove return")
-    print("PASS: only the residential doorway and the caverns lead back; no Fly or heal point, and only fishing encounters")
+    print("PASS: only the residential doorway and the caverns lead back; no Fly or heal point")
+    print("PASS: starters in the grass, Beldum and Dragon types in the caverns, Dragon types on the water")
 
 
 if __name__ == "__main__":

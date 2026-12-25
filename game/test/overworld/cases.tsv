@@ -449,6 +449,7 @@ PrivateIsland	lua/PrivateIsland.lua	personal	0	manual
 PrivateIslandJirachi	lua/PrivateIslandJirachi.lua	fresh	0	required
 PrivateIslandHome	lua/PrivateIslandHome.lua	fresh	0	required
 PrivateIslandRoute	lua/PrivateIslandRoute.lua	fresh	0	required
+PrivateIslandWild	lua/PrivateIslandWild.lua	fresh	0	required
 PrivateIslandPurchase	lua/PrivateIslandPurchase.lua	personal	0	manual
 RecoverAdventuraSlot	lua/RecoverAdventuraSlot.lua	../../../docs/personal-edition/phase1-1-fixtures/derived/latest-corrupt-older-own.sav	0	required
 RefuseAdventuraSave	lua/RefuseAdventuraSave.lua	../../../docs/personal-edition/phase1-1-fixtures/original-v15-story.sav	0	required

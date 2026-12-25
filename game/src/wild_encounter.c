@@ -183,8 +183,13 @@ u32 ChooseWildMonIndex_Land(void)
 {
     u8 wildMonIndex = 0;
     bool8 swap = FALSE;
-    u8 rand = Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL;
+    u8 rand;
 
+    // The island's grass holds one starter per slot, all equally likely.
+    if (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_EXTERIOR)
+        return Random() % NUM_LAND_MONS_ENCOUNTER_SLOTS;
+
+    rand = Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL;
     if (rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_0)
         wildMonIndex = 0;
     else if (rand >= ENCOUNTER_CHANCE_LAND_MONS_SLOT_0 && rand < ENCOUNTER_CHANCE_LAND_MONS_SLOT_1)

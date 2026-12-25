@@ -366,6 +366,16 @@ function M.new(S, name, opts)
     end
   end
 
+  -- The same for suites that must not meet any wild Pokemon, visible or not, while they walk.
+  function self.noWildPokemon()
+    self.holdWildSpawns(true)
+    local advance = emu.frameadvance
+    emu.frameadvance = function()
+      memory.write_u8(S.sWildEncountersDisabled, 1)
+      advance()
+    end
+  end
+
   -- greedy axis-first walk to a tile (verify the target is walkable first — it is NOT a pathfinder)
   local function leg(tx, ty)
     for _ = 1, 80 do

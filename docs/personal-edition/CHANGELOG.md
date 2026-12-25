@@ -1,3 +1,7 @@
+## Pokémon salvajes en la Isla Privada
+
+En la hierba de la Isla Privada salen los doce iniciales de Kanto, Johto, Hoenn y Sinnoh. En las cavernas, Beldum y dragones como Bagon, Gible o Altaria, y al surfear, Dratini y otros dragones de agua. Solo hay uno a la vista cada vez. Turtwig, Chimchar, Piplup, Gible y sus evoluciones son nuevos en el juego, y la Pokédex pasa a 427 entradas. Es la v2.2. [Informe](ISLA_PRIVADA.md#pokémon-salvajes)
+
 ## Ataques acordes al nivel
 
 Los entrenadores ya no reciben por MT o tutor ataques muy por encima de su nivel. Adaptación deja de convertirse en Terremoto con nivel bajo, también en los Pokémon salvajes y del jugador. Es la v2.2. [Informe](DIFICULTAD.md#pokémon-de-los-entrenadores)

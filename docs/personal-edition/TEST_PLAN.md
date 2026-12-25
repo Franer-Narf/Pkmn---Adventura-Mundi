@@ -1,3 +1,7 @@
+## Pokémon salvajes en la Isla Privada
+
+`PrivateIslandWild.lua` es nuevo y obligatorio, y la lista queda en 426 recorridos obligatorios. Comprueba las especies y los niveles de las tres zonas, que nunca hay más de un Pokémon a la vista y que se puede combatir, huir y seguir andando. `PrivateIslandHome`, `PrivateIslandRoute`, `PrivateIslandJirachi` y `Companions` apagan los Pokémon salvajes para que no los interrumpan. `AuditPokedex.py` espera 427 entradas, `VerifyPrivateIsland.py` lee las tablas de la isla y `ValidateGen13.py` acepta solo las cuatro familias aprobadas. [Informe](ISLA_PRIVADA.md#pokémon-salvajes)
+
 ## Ataques acordes al nivel
 
 `trainer_scaling.c` comprueba que los Pokémon de entrenador solo conocen movimientos cercanos a su nivel natural o de su propia lista, y `nature_power.c` qué ataque da Adaptación a cada nivel. `AdventuraTrainerScaling.lua` lo repite en la ROM, en terreno llano. `validate-host.py` comprueba que la tabla de niveles está al día. [Informe](DIFICULTAD.md#comprobaciones)

@@ -14,7 +14,7 @@ La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede
 |---|---|
 | Se podía andar sobre los 14 arbustos del seto, detrás de la casa | Son sólidos |
 | Se podía entrar en tres bordes de roca | Son sólidos |
-| La hierba alta frenaba como un muro | Se puede cruzar en las 65 casillas unidas al terreno accesible; no hay Pokémon salvajes en ella |
+| La hierba alta frenaba como un muro | Se puede cruzar en las 65 casillas unidas al terreno accesible. Desde la v2.2 hay [Pokémon salvajes](#pokémon-salvajes) en ella |
 | Tres jardineras de la fachada tenían piezas de otro color | Usan las piezas correctas |
 | El armario solo respondía en su mitad izquierda | Responde en las dos |
 
@@ -22,7 +22,7 @@ Una partida guardada en la isla conserva una copia del terreno cercano. Al conti
 
 ## Pesca
 
-Se pesca en el mar, el lago y el río. No hay encuentros al surfear.
+Se pesca en el mar, el lago y el río. Al surfear hay [otros Pokémon](#pokémon-salvajes) desde la v2.2.
 
 | Caña | Pokémon |
 |---|---|
@@ -94,7 +94,7 @@ La ruta sigue las ideas de Franer:
 4. Un salto de terreno baja a la salida de la pradera. Desde la cueva de la pradera no se puede subir.
 5. En el seto de la pradera, un arbusto es ahora un árbol que se corta para entrar o salir. Una vez cortado, no vuelve a crecer.
 
-Si nadie del equipo puede usar Corte, el árbol se abre desde el lado de la cueva. Sin eso, una partida que baje el salto quedaría atrapada. No hay Pokémon salvajes en la ruta.
+Si nadie del equipo puede usar Corte, el árbol se abre desde el lado de la cueva. Sin eso, una partida que baje el salto quedaría atrapada. Desde la v2.2 hay [Pokémon salvajes](#pokémon-salvajes) en las cavernas.
 
 Los bordes de la montaña están rehechos con las piezas del juego original: paredes de dos casillas de alto, esquinas interiores y filas traseras en cada altura. Se aplican también a las rocas pequeñas de la isla.
 
@@ -188,6 +188,54 @@ Abre un menú con cinco opciones: «Ajustar un Pokémon», «¿Qué son los IV?�
 | Española | `62f17b90752a3b8bd53834d84f4b2e7ab15a1bc6a65b483b3a4e47d42088131b` |
 
 Los hashes incluyen la boda y el menú del banco (`c19f7ed6`), pero no el cambio de surf y buceo (`3a624c3d`), que llegó después. Con todo unido se repitieron las compilaciones, `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PrivateChaletStats.lua`.
+
+## Pokémon salvajes
+
+Pedido por Franer el 25 de diciembre de 2026 para la v2.2: «vamos a añadir que aparezcan pokemons en la isla privada, estos pokemons van a ser beldum y pokemon dragon (según «censurada» que sean dragones XD) y me gustaría también los iniciales de todos los continentes». Después añade: «Se puede bajar el ratio de encuentros en la isla para no sobrecargar la isla».
+
+| Zona | Pokémon |
+|---|---|
+| Hierba alta | Bulbasaur, Charmander, Squirtle, Chikorita, Cyndaquil, Totodile, Treecko, Torchic, Mudkip, Turtwig, Chimchar y Piplup, todos con la misma probabilidad |
+| Cavernas | Beldum 30 %, Bagon 20 %, Gible, Vibrava y Altaria 10 % cada uno, Metang y Shelgon 5 %, Gabite y Flygon 4 %, Salamence y Garchomp 1 % |
+| Al surfear | Dratini 60 %, Dragonair 30 %, Kingdra 9 %, Dragonite 1 % |
+
+- **Niveles.** Siguen la regla del resto del juego: se acercan a la media del equipo, hasta el 15 en los que no han evolucionado, el 35 en las evoluciones intermedias y el 75 en las finales.
+- **Pocos encuentros.** Solo hay un Pokémon a la vista cada vez, y el siguiente tarda unos cuatro segundos. En el resto del juego puede haber hasta cuatro.
+- **Sin legendarios.** Latios, Latias y Rayquaza no salen aquí. Jirachi sigue en la cima con sus condiciones de siempre.
+- **La pesca no cambia** y bajo el agua no hay Pokémon.
+
+**Iniciales de Sinnoh y Gible.** Turtwig, Chimchar, Piplup y Gible estaban apagados en el juego. Franer elige añadirlos con sus evoluciones. Solo se encuentran en la isla, y la Pokédex pasa de 415 a 427 entradas, 423 obligatorias. Completarla exige por tanto comprar la isla.
+
+**Dónde está**
+
+- `src/data/wild_encounters.json`: las tablas de la isla y de las cavernas.
+- `include/config/species_enabled.h`: las cuatro familias. `ValidateGen13.py` las acepta por su nombre y rechaza cualquier otra.
+- `PrivateIsland_IsWildArea`, en `src/private_island.c`: las zonas con el límite de un Pokémon, que aplica `src/wild_encounter_ow.c`.
+- `ChooseWildMonIndex_Land`, en `src/wild_encounter.c`: el reparto igual entre los doce iniciales.
+
+El guardado no cambia.
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateIslandWild.lua`, en las dos ROM: 30 apariciones en cada zona, un combate en cada una, huir y seguir andando | 33/33 en cada una |
+| `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PrivateIslandJirachi.lua`, en las dos ROM | 88/88, 39/39 y 23/23 |
+| `Companions.lua` y `OweEggOnlyParty.lua`, en las dos ROM | 734/734 y 11/11 |
+| `OweStressFuzz`, `OweApproachLatency`, `OweContactCoordEvent`, `OweSurfLedgeFuzz`, `BagRepelFlow`, `DexNavHudFrames`, `SummaryDexNumberNoDex`, `HofDexNumbers`, `PokedexAreaAfterBattle`, `SpecialDexFormsNav` y `FishingAcrossRegions`, en la inglesa | Pasan los once |
+| `VerifyPrivateIsland.py`, `AuditWaterEncounters.py --check` y `verify_arceus_exclusion.py` | PASS |
+| `AuditPokedex.py --require-complete` | 427 entradas, 423/423 obligatorias |
+| `AuditGenerationCap.py` | 484 IDs, nada posterior a la 4.ª |
+| `validate-host.py` | 45/45 |
+| `check.py`, `widths.py` e `inventory.py --es --verify-rom` | PASS |
+| `make check` con `species.c`, `pokemon.c`, `wild_encounter_ow.c` y `text.c` | 7/7, 32/32, 2/2 y 39/40. El fallo es el de las pulseras de la boda, que ya estaba |
+
+Los recorridos manuales `AdventuraWildScaling`, en sus casos `grass`, `cave` y `surf`, y `CollectionEncounters` fallan igual con este cambio y sin él. Los casos `owe`, `swarm` y `dexnav` pasan.
+
+La ROM inglesa crece 180.161 B, casi todo por los dibujos y gritos de las 12 especies. La memoria RAM no cambia.
+
+| ROM con los Pokémon salvajes | SHA-256 |
+|---|---|
+| Inglesa | `0b9f06ae5ae7d20d81884a09d54398c3e0c92d418a4cc278d20a3b89451d7579` |
+| Española | `3105dc6da9d1ede7a86aceef4d1a882611f53e08511e5f8ba6d78a1c95332315` |
 
 ## Pozo de la parcela
 

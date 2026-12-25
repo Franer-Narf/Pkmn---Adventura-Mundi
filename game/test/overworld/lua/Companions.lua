@@ -807,6 +807,7 @@ end)
 
 F.run(function()
   if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
+  F.noWildPokemon() -- the companions also wait on the private island
   for gender = 0, 1 do
     if not GENDER or GENDER == gender then
       for _, s in ipairs(SCENARIOS) do

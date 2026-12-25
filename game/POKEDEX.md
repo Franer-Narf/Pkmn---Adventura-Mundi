@@ -1,12 +1,14 @@
 # Pokédex and item guide
 
 This guide describes Pokémon and items using the linked game data, wild tables, map events and scripts.
-The game stops at Generation 4: 415 Pokédex entries, which are the 386 of Generations 1 to 3 and 29 Generation 4
-relatives of those lines. All of them are obtainable in solo play, including Mew, Celebi, Jirachi and Deoxys, which
+The game stops at Generation 4: 427 Pokédex entries, which are the 386 of Generations 1 to 3, 29 Generation 4
+relatives of those lines, and the 12 of the Turtwig, Chimchar, Piplup and Gible lines, wild only on the
+[private island](../docs/personal-edition/ISLA_PRIVADA.md#pokémon-salvajes). All of them are obtainable in solo play, including Mew, Celebi, Jirachi and Deoxys, which
 completion does not require. The [Generation 4 report](../docs/personal-edition/CUARTA_GENERACION.md) explains the cut.
 
 - The individual listings below come from an earlier guide snapshot. The later additions (Meditite, Jirachi and the
   Generation 4 stone and item evolutions) are in the [9.2 report](docs/personal-edition/PHASE9_2.md).
+- The private island also has every starter, Beldum and several Dragon types, which the listings do not show.
 - **386 items** are listed with at least one source.
 
 ## Contents
