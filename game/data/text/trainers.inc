@@ -4794,3 +4794,112 @@ VSSeeker_Text_TrainersNotReady::
 	.string "The other Trainers don't appear\n"
 	.string "to be ready for battle.\p"
 	.string "Let's wait till later.{PAUSE_UNTIL_PRESS}$"
+
+@ Rematch lines for trainers whose own scripts only speak of a first battle or a League title.
+VSSeeker_Text_FalknerIntro::
+	.string "Back again?\p"
+	.string "My FLYING POKéMON have been\n"
+	.string "training hard.\p"
+	.string "Can you best the power of the skies\n"
+	.string "once more?$"
+
+VSSeeker_Text_BugsyIntro::
+	.string "Oh, you're back!\p"
+	.string "I have new research findings on\n"
+	.string "BUG POKéMON.\p"
+	.string "Let me test them against you!$"
+
+VSSeeker_Text_WhitneyIntro::
+	.string "Hi! It's you again!\p"
+	.string "I won't cry this time!\n"
+	.string "Let's battle!$"
+
+VSSeeker_Text_MortyIntro::
+	.string "Good of you to have come again.\p"
+	.string "I've kept training with my\n"
+	.string "GHOST POKéMON.\p"
+	.string "Let's see if you can overcome the\n"
+	.string "shadows once more.$"
+
+VSSeeker_Text_ChuckIntro::
+	.string "WAHAHAH!\n"
+	.string "Back for more, are you?\p"
+	.string "I can tell you've gotten stronger.\n"
+	.string "So have I! Let's go!$"
+
+VSSeeker_Text_JasmineIntro::
+	.string "…Oh, hello again.\p"
+	.string "I wonder if I have improved, too…\p"
+	.string "May I find out by battling you?$"
+
+VSSeeker_Text_PryceIntro::
+	.string "Ah, you have returned.\p"
+	.string "We still have much to learn from\n"
+	.string "each other.\p"
+	.string "I, PRYCE, still have a trick or two\n"
+	.string "left. Come!$"
+
+VSSeeker_Text_ClairIntro::
+	.string "You again?\p"
+	.string "As a dragon master, I will not\n"
+	.string "hold back.\p"
+	.string "Not this time!$"
+
+VSSeeker_Text_BrockIntro::
+	.string "Back for more?\n"
+	.string "My rock-hard willpower stands firm.\p"
+	.string "Let's put yours to the test again!$"
+
+VSSeeker_Text_MistyIntro::
+	.string "Oh, it's you again!\p"
+	.string "My WATER POKéMON and I have been\n"
+	.string "practicing. You're going to get soaked!$"
+
+VSSeeker_Text_LtSurgeIntro::
+	.string "Hey, soldier!\n"
+	.string "Back for another jolt?\p"
+	.string "This time I'm at full voltage!$"
+
+VSSeeker_Text_ErikaIntro::
+	.string "Hello again…\n"
+	.string "It is lovely to see you.\p"
+	.string "Shall we dance among the flowers\n"
+	.string "once more?$"
+
+VSSeeker_Text_KogaIntro::
+	.string "Fwahaha!\n"
+	.string "You seek the ninja's way again?\p"
+	.string "Then face my poison once more!$"
+
+VSSeeker_Text_BlaineIntro::
+	.string "Hah! Back to the fire?\p"
+	.string "Ready to feel the heat once more?$"
+
+VSSeeker_Text_GiovanniIntro::
+	.string "So, you dare disturb me again.\p"
+	.string "Face the greatest TRAINER once more!$"
+
+VSSeeker_Text_WinonaIntro::
+	.string "WINONA: You have taken to the\n"
+	.string "skies again.\p"
+	.string "My bird POKéMON and I have been\n"
+	.string "waiting for you.\p"
+	.string "Show me how high you can soar!$"
+
+VSSeeker_Text_MayIntro::
+	.string "Want to battle again, {PLAYER}{KUN}?\p"
+	.string "I've been training, too!\n"
+	.string "I won't lose this time!$"
+
+VSSeeker_Text_BrendanIntro::
+	.string "Hey, {PLAYER}! Battle me again!\p"
+	.string "I've been training, too.\n"
+	.string "I won't go easy on you!$"
+
+VSSeeker_Text_LoreleiIntro::
+	.string "LORELEI: Oh, you came to visit?\p"
+	.string "My ICE POKéMON could use some\n"
+	.string "exercise. Shall we battle again?$"
+
+VSSeeker_Text_LoreleiDefeat::
+	.string "You've melted my ice once again…$"

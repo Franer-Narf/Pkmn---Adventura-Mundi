@@ -265,8 +265,8 @@ FuchsiaCity_Gym_Text_RematchAsk::
 	.string "Then face my poison!$"
 
 FuchsiaCity_Gym_Text_RematchDefeat::
-	.string "The ninja's poison\n"
-	.string "reigns supreme!$"
+	.string "Humph!\n"
+	.string "You found the antidote again!$"
 
 FuchsiaCity_Gym_Text_RematchPost::
 	.string "You pierced every\n"

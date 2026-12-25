@@ -220,8 +220,8 @@ PewterCity_Gym_Text_RematchAsk::
 	.string "again?$"
 
 PewterCity_Gym_Text_RematchDefeat::
-	.string "Rock hard as ever!\n"
-	.string "You still have cracks.$"
+	.string "You cracked my defenses again…\n"
+	.string "Well fought!$"
 
 PewterCity_Gym_Text_RematchPost::
 	.string "Your spirit outshines\n"

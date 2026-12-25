@@ -1,3 +1,7 @@
+## Diálogos en las revanchas
+
+`VsSeekerRematch.lua` comprueba que el entrenador habla antes de la revancha y al perderla, y que cada caso carga la frase que le toca. La lista obligatoria no cambia. [Informe](REVANCHAS.md)
+
 ## El juego termina en la 4.ª generación
 
 `AuditGenerationCap.py` es nuevo y `AuditPokedex.py` espera 415 entradas. Cambian los recorridos que usaban megapiedras, mentas, formas regionales o ataques modernos: `BattleNetShardEdges`, `BagRareCandyMoves`, `RelearnerLongLearnset`, `HeldItemTradeEvolution`, `LevelUpSummary`, `EvoMoveLearnChord`, `EvolutionMashStress`, `BattleYesNoFrames`, `ServiceNpcStress`, `RelearnerDeclineHeartScale`, `CutGrassStubble`, `OweApproachLatency`, `OweContactCoordEvent`, `OweStressFuzz`, `LegendWorldGuards`, `SpecialFormsIdentity` y `MartEvoStock`, y las campañas posteriores a la Liga. La lista sigue en 423 recorridos obligatorios. [Informe](CUARTA_GENERACION.md)

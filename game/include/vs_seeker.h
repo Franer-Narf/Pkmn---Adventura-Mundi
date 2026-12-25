@@ -17,6 +17,7 @@ void VsSeekerFinishBattle(u8 localId);
 void VsSeekerRecordVariantDefeated(u16 trainer);
 u16 GetRematchTrainerIdVSSeeker(u16 trainer);
 bool32 IsVsSeekerEnabled(void);
+void PrepareVsSeekerRematch(struct ScriptContext *ctx);
 void StartVsSeekerRematch(struct ScriptContext *ctx);
 void NativeVsSeekerRematchId(struct ScriptContext *ctx);
 

@@ -1,3 +1,7 @@
+## Diálogos en las revanchas y «Lucha» sin exclamaciones
+
+El 25 de diciembre de 2026 Franer pide que las revanchas del Buscarrevanchas tengan diálogo y quitar las exclamaciones de «Lucha» en el menú de combate. Decisiones técnicas: se usa el diálogo de revancha de cada entrenador y, si no tiene, el del primer combate. Se escriben frases nuevas solo para quienes hablaban de la medalla, de la Liga o de un primer encuentro. Las revanchas siguen sin repetir premios ni escenas. [Informe](REVANCHAS.md)
+
 ## El juego termina en la 4.ª generación
 
 El 24 de diciembre de 2026 Franer pide dejar «hasta la 4° generación de los pokemon que hay», con los opcionales capturables, y quitar megas, formas regionales y el tipo Hada. Después añade que «los objetos y ataques posteriores a la 4 se pueden quitar sin problema» y que no hay que preocuparse de las partidas guardadas. Sustituye al plantel de 430 entradas. Decisiones técnicas: no se añade ninguna especie de la 4.ª que no estuviera; se conservan Cordón Unión, Escama Bella y Piedra Hielo, porque sin ellos no se completa la Pokédex; las habilidades y los Pokémon con disfraz no cambian, salvo el tipo del Eevee con flores; los remolinos los cruza cualquier usuario de Surf, porque pocos Pokémon aprenden Torbellino en la 4.ª y la Guarida Dragón lo exige. [Informe](CUARTA_GENERACION.md)

@@ -213,6 +213,35 @@ local function getBattleState()
     F.r8(S.gBattleMons + S.BattlePokemon.pp), F.r8(S.gActionSelectionCursor), F.r8(S.gMoveSelectionCursor))
 end
 
+-- Whether a buffer shows the start of a ROM line. The battle window places its own breaks and
+-- non-breaking spaces (0x39), so they all count as a space. A line stops at its first other code.
+local function plain(byte) return (byte == 0x39 or byte == 0xFA or byte == 0xFB or byte == 0xFE) and 0 or byte end
+
+local function holdsLine(buffer, size, address)
+  local line, shown = {}, {}
+  for i = 0, 23 do
+    local byte = plain(F.r8(address + i))
+    if byte >= 0xF7 then break end
+    line[#line + 1] = string.char(byte)
+  end
+  for i = 0, size - 1 do shown[#shown + 1] = string.char(plain(F.r8(buffer + i))) end
+  return #line > 0 and table.concat(shown):find(table.concat(line), 1, true) ~= nil
+end
+
+local speeches = {
+  hoenn = {"Route102_Text_CalvinRematchIntro", "Route102_Text_CalvinRematchDefeated"},
+  kanto = {"Route3_Text_BenRematchIntro", "Route3_Text_BenDefeat"},
+  cave = {"VictoryRoad_1F_Text_EdgarIntro", "VictoryRoad_1F_Text_EdgarDefeat"},
+  johto = {"SproutTower_Text_SageLi_Seen", "SproutTower_Text_SageLi_Beaten"},
+  gym = {"RustboroCity_Gym_Text_RoxannePreRematch", "RustboroCity_Gym_Text_RoxanneRematchDefeat"},
+  lorelei = {"VSSeeker_Text_LoreleiIntro", "VSSeeker_Text_LoreleiDefeat"},
+  koga = {"VSSeeker_Text_KogaIntro", "FuchsiaCity_Gym_Text_RematchDefeat"},
+  double = {"Route117_Text_MegRematchIntro", "Route117_Text_MegRematchDefeat"},
+  rival = {"VictoryRoad_1F_Text_WallyIntro", "VictoryRoad_1F_Text_WallyDefeat"},
+  story = {"MeteorFalls_StevensCave_Text_MyPredictionCameTrue", "MeteorFalls_StevensCave_Text_StevenDefeat"},
+}
+speeches.last = speeches.kanto
+
 local function displayedRewardText()
   local text = {}
   for i=0,127 do
@@ -229,9 +258,16 @@ end
 local function finishBattle(originalLevels)
   local lastTurn, stable = -1, true
   local rewardText
+  local defeatLine, defeatSaid = F.r32(S.gTrainerBattleParameter + 8), false
   local budget = (mode == "story" or phase7) and 24000 or 12500
   for frame = 1, budget do
-    if awake() then return true, stable, rewardText end
+    if awake() then return true, stable, rewardText, defeatSaid end
+    if not defeatSaid and defeatLine ~= 0 and F.outcome() == 1 and inBattle()
+     and holdsLine(S.gDisplayedStringBattle, 200, defeatLine) then
+      defeatSaid = true
+      F.idle(100)
+      F.shot("defeat_line")
+    end
     if rewardCase and not rewardText and inBattle() and F.outcome() == 1 then
       local text = displayedRewardText()
       if text:find("Wallet",1,true) or text:find("for winning",1,true) then
@@ -260,7 +296,7 @@ local function finishBattle(originalLevels)
     end
   end
   F.shot("battle_timeout")
-  return false, stable, rewardText
+  return false, stable, rewardText, defeatSaid
 end
 
 local function experience(slot)
@@ -278,6 +314,17 @@ local function battle(localId, direction, expected, doubles)
   local group, map = F.grp(), F.mapn()
   F.face(direction)
   F.press("A", 2)
+  if mode ~= "ordinary" then
+    local speech = speeches[mode]
+    local said = waitFor(function()
+      return not awake() and F.r32(S.gTrainerBattleParameter + 4) == S[speech[1]]
+        and holdsLine(S.gStringVar4, 200, S[speech[1]])
+    end, nil, 200)
+    F.check("the trainer speaks before the rematch", said and F.ow(), speech[1])
+    F.check("the rematch loads its defeat line", F.r32(S.gTrainerBattleParameter + 8) == S[speech[2]], speech[2])
+    F.idle(150)
+    F.shot("intro_line")
+  end
   if not F.check(mode .. " real battle starts", waitFor(activeBattle, "A", 2400),
       "pending=" .. offerCount() .. " trainer=" .. F.r16(S.gTrainerBattleParameter + 2)) then return end
   F.L(string.format("SETUP hp=%d atk=%d spatk=%d move=%d pp=%d enemy=%d",
@@ -292,10 +339,11 @@ local function battle(localId, direction, expected, doubles)
   if mode ~= "ordinary" then F.check("scaled enemy levels are within 43–57", bounded, table.concat(levels, ",")) end
   resources("battle")
   local levelList = table.concat(levels, ",")
-  local returned, stable, rewardText = finishBattle(levelList)
+  local returned, stable, rewardText, defeatSaid = finishBattle(levelList)
   F.check("battle returns safely to same field", returned and F.outcome() == 1 and F.grp() == group and F.mapn() == map,
     getBattleState())
   F.check("opponent levels stay fixed during battle", stable)
+  if mode ~= "ordinary" then F.check("the defeated trainer speaks at the end of the battle", defeatSaid) end
   if not doubles and mode ~= "ordinary" then
     local deltaLead, deltaBench = experience(0) - lead, experience(1) - bench
     local totals = deltaLead .. "/" .. deltaBench

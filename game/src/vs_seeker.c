@@ -42,6 +42,16 @@ struct ScriptedRematch
     const u8 *script;
     u16 trainerA;
     u16 trainerBAndFormat;
+    const u8 *introText;
+    const u8 *defeatTextA;
+    const u8 *defeatTextB;
+};
+
+struct RematchSpeech
+{
+    const u8 *script;
+    const u8 *introText;
+    const u8 *defeatText;
 };
 
 struct RematchOffer
@@ -56,6 +66,7 @@ STATIC_ASSERT(TRAINERS_COUNT <= (1 << 11), TrainersMustFitInRematchOffer);
 STATIC_ASSERT(sizeof(struct RematchOffer) == 4, RematchOfferMustStayCompact);
 
 extern const struct ScriptedRematch gVsSeekerScriptedRematches[];
+extern const struct RematchSpeech gVsSeekerRematchSpeeches[];
 
 static EWRAM_DATA struct RematchOffer sOffers[OBJECT_EVENTS_COUNT];
 static EWRAM_DATA u8 sOfferCount;
@@ -429,7 +440,44 @@ void VsSeekerRecordVariantDefeated(u16 trainer)
         SetTrainerFlag(trainer);
 }
 
-void StartVsSeekerRematch(struct ScriptContext *ctx)
+// Loads the lines said before the battle and on defeat. As when identifying the trainer,
+// the original script is only read: it may already be past the battle on this save.
+static void LoadRematchSpeech(const u8 *script, const struct RematchOffer *offer)
+{
+    if (script == NULL)
+        return;
+
+    if (*script == SCR_OP_TRAINERBATTLE)
+    {
+        const TrainerBattleParameter *battle = (const TrainerBattleParameter *)(script + 1);
+        TRAINER_BATTLE_PARAM.introTextA = battle->params.introTextA;
+        TRAINER_BATTLE_PARAM.defeatTextA = battle->params.defeatTextA;
+        TRAINER_BATTLE_PARAM.defeatTextB = battle->params.defeatTextB;
+        for (const struct RematchSpeech *entry = gVsSeekerRematchSpeeches; entry->script != NULL; entry++)
+        {
+            if (entry->script == script)
+            {
+                TRAINER_BATTLE_PARAM.introTextA = (u8 *)entry->introText;
+                TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)entry->defeatText;
+                break;
+            }
+        }
+        return;
+    }
+
+    for (const struct ScriptedRematch *entry = gVsSeekerScriptedRematches; entry->script != NULL; entry++)
+    {
+        if (entry->script == script && entry->trainerA == offer->trainerA)
+        {
+            TRAINER_BATTLE_PARAM.introTextA = (u8 *)entry->introText;
+            TRAINER_BATTLE_PARAM.defeatTextA = (u8 *)entry->defeatTextA;
+            TRAINER_BATTLE_PARAM.defeatTextB = (u8 *)entry->defeatTextB;
+            break;
+        }
+    }
+}
+
+void PrepareVsSeekerRematch(struct ScriptContext *ctx)
 {
     const struct RematchOffer *offer = FindOffer(gSpecialVar_LastTalked);
     Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
@@ -445,7 +493,13 @@ void StartVsSeekerRematch(struct ScriptContext *ctx)
     if (second != TRAINER_NONE)
         TRAINER_BATTLE_PARAM.opponentB = GetRematchTrainerIdVSSeeker(second);
     TRAINER_BATTLE_PARAM.isDoubleBattle = offer->doubles;
+    LoadRematchSpeech(GetObjectEventScriptPointerByObjectEventId(gSelectedObjectEvent), offer);
     gSpecialVar_Result = TRUE;
+}
+
+void StartVsSeekerRematch(struct ScriptContext *ctx)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
     BattleSetup_StartVsSeekerBattle();
     ctx->waitAfterCallNative = TRUE;
 }

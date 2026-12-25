@@ -439,8 +439,8 @@ VermilionCity_Gym_Text_RematchAsk::
 	.string "soldier?$"
 
 VermilionCity_Gym_Text_RematchDefeat::
-	.string "Bzzzt! You got fried!\n"
-	.string "Train harder, soldier!$"
+	.string "Aargh!\n"
+	.string "You shorted me out again!$"
 
 VermilionCity_Gym_Text_RematchPost::
 	.string "Whoa! You shorted out\n"

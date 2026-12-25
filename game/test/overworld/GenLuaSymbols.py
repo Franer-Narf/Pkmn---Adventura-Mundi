@@ -166,6 +166,17 @@ WANT = [
     "Task_InitVsSeekerAndCheckForTrainersOnScreen", "Task_ShowVsSeekerResponses",
     "Task_PollVsSeekerEffect", "sOffers", "sOfferCount", "EventScript_VsSeekerRematch",
     "EventScript_VsSeekerChargingDone",
+    # The lines each kind of rematch must load: its own, the first battle's or the seeker's.
+    "Route102_Text_CalvinRematchIntro", "Route102_Text_CalvinRematchDefeated",
+    "Route3_Text_BenRematchIntro", "Route3_Text_BenDefeat",
+    "VictoryRoad_1F_Text_EdgarIntro", "VictoryRoad_1F_Text_EdgarDefeat",
+    "SproutTower_Text_SageLi_Seen", "SproutTower_Text_SageLi_Beaten",
+    "RustboroCity_Gym_Text_RoxannePreRematch", "RustboroCity_Gym_Text_RoxanneRematchDefeat",
+    "VSSeeker_Text_LoreleiIntro", "VSSeeker_Text_LoreleiDefeat",
+    "VSSeeker_Text_KogaIntro", "FuchsiaCity_Gym_Text_RematchDefeat",
+    "Route117_Text_MegRematchIntro", "Route117_Text_MegRematchDefeat",
+    "VictoryRoad_1F_Text_WallyIntro", "VictoryRoad_1F_Text_WallyDefeat",
+    "MeteorFalls_StevensCave_Text_MyPredictionCameTrue", "MeteorFalls_StevensCave_Text_StevenDefeat",
     # MoneySinkEdges.lua: the Day Care withdrawal fee GetDaycareCostAndPrepareString leaves for
     # IsEnoughForCostInVar0x8005 and SubtractMoneyFromVar0x8005.
     "gSpecialVar_0x8005",
@@ -455,6 +466,8 @@ OPTIONAL = {
     "sPartyMenuInternal", "gFieldEffectArguments", "Task_HandleSelectionMenuInput",  # present in 5.4 and later
     "gFieldEffectObjectPicTable_SmallLight",  # absent before the street-lamp light existed
     "sDroppedRecordBytes",  # absent before Frontier recordings counted overflow
+    # absent before the VS Seeker had rematch lines of its own
+    "VSSeeker_Text_LoreleiIntro", "VSSeeker_Text_LoreleiDefeat", "VSSeeker_Text_KogaIntro",
 }
 
 # Struct offsets are ABI-fixed (they only change if the struct changes, which is a source edit,

@@ -4,7 +4,7 @@ Los comandos de compilación no cambian. Después de compilar, `python3 test/ove
 
 ## Versión en el menú principal
 
-Los comandos de compilación no cambian. Antes de cada entrega hay que subir `PW_VERSION` en `src/main_menu.c`, que ahora es `v2.0`, para distinguir las copias. [Informe](ATARDECER.md)
+Los comandos de compilación no cambian. Antes de cada entrega hay que subir `PW_VERSION` en `src/main_menu.c`, que ahora es `v2.1`, para distinguir las copias. [Informe](ATARDECER.md)
 
 ## Subida de nivel, Golpe Cabeza y simulación
 

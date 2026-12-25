@@ -2037,8 +2037,15 @@ Common_EventScript_LegendaryFlewAway::
 EventScript_VsSeekerRematch::
     lock
     faceplayer
-    callnative StartVsSeekerRematch, requests_effects=1
+    callnative PrepareVsSeekerRematch, requests_effects=1
     goto_if_eq VAR_RESULT, FALSE, EventScript_VsSeekerCannotBattle
+    call EventScript_RevealTrainer
+    special PlayTrainerEncounterMusic
+    special SetTrainerFacingDirection
+    special ShowTrainerIntroSpeech
+    waitmessage
+    waitbuttonpress
+    callnative StartVsSeekerRematch, requests_effects=1
     releaseall
     end
 

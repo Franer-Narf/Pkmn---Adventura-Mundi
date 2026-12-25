@@ -3,168 +3,564 @@
 gVsSeekerScriptedRematches::
 	.4byte AzaleaTown_Gym_EventScript_Bugsy
 	.2byte TRAINER_BUGSY_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BugsyIntro, AzaleaTown_Gym_Text_BugsyRematchDefeat, NULL
 	.4byte BlackthornGym_EventScript_Clair
 	.2byte TRAINER_CLAIR_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_ClairIntro, BlackthornGym_Text_ClairRematchDefeatText, NULL
 	.4byte CeladonCity_Gym_EventScript_Erika
 	.2byte TRAINER_LEADER_ERIKA, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_ErikaIntro, CeladonCity_Gym_Text_RematchDefeat, NULL
 	.4byte CeruleanCity_EventScript_Grunt
 	.2byte TRAINER_TEAM_ROCKET_GRUNT_5, TRAINER_NONE | (FALSE << 15)
+	.4byte CeruleanCity_Text_GruntIntro, CeruleanCity_Text_GruntDefeat, NULL
 	.4byte CeruleanCity_Gym_EventScript_Misty
 	.2byte TRAINER_LEADER_MISTY, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MistyIntro, CeruleanCity_Gym_Text_RematchDefeat, NULL
 	.4byte CianwoodGym_EventScript_Chuck
 	.2byte TRAINER_CHUCK_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_ChuckIntro, CianwoodGym_Text_ChuckRematchDefeat, NULL
 	.4byte CianwoodGym_EventScript_Chuck
 	.2byte TRAINER_CHUCK_1_3, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_ChuckIntro, CianwoodGym_Text_ChuckRematchDefeat, NULL
 	.4byte CianwoodGym_EventScript_Chuck
 	.2byte TRAINER_CHUCK_1_2, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_ChuckIntro, CianwoodGym_Text_ChuckRematchDefeat, NULL
 	.4byte CinnabarIsland_Gym_EventScript_Blaine
 	.2byte TRAINER_LEADER_BLAINE, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BlaineIntro, CinnabarIsland_Gym_Text_RematchDefeat, NULL
 	.4byte EcruteakCity_Gym_EventScript_Morty
 	.2byte TRAINER_MORTY_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MortyIntro, Morty_RematchDefeatText, NULL
 	.4byte EcruteakCity_Theater_EventScript_Rocket
 	.2byte TRAINER_GRUNT_33, TRAINER_NONE | (FALSE << 15)
+	.4byte EcruteakCity_Theater_Text_RocketSeen, EcruteakCity_Theater_Text_RocketBeaten, NULL
 	.4byte EcruteakCity_Theater_EventScript_Zuki
 	.2byte TRAINER_ZUKI, TRAINER_NONE | (FALSE << 15)
+	.4byte EcruteakCity_Theater_Text_ZukiSeenAgain, EcruteakCity_Theater_Text_KimonoGirlBeaten, NULL
 	.4byte FourIsland_LoreleisHouse_EventScript_Lorelei
 	.2byte TRAINER_ELITE_FOUR_LORELEI, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_LoreleiIntro, VSSeeker_Text_LoreleiDefeat, NULL
 	.4byte FuchsiaCity_Gym_EventScript_Koga
 	.2byte TRAINER_LEADER_KOGA, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_KogaIntro, FuchsiaCity_Gym_Text_RematchDefeat, NULL
 	.4byte GoldenrodCity_Gym_EventScript_Whitney
 	.2byte TRAINER_WHITNEY_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_WhitneyIntro, GoldenrodCity_Gym_Text_WhitneyRematchDefeat, NULL
 	.4byte GoldenrodCity_RadioTower_5F_EventScript_Archer
 	.2byte TRAINER_ARCHER, TRAINER_NONE | (FALSE << 15)
+	.4byte GoldenrodCity_RadioTower_5F_Text_RocketBossSeen, GoldenrodCity_RadioTower_5F_Text_RocketBossBeaten, NULL
 	.4byte GoldenrodCity_RadioTower_5F_EventScript_Petrel
 	.2byte TRAINER_PETREL_2, TRAINER_NONE | (FALSE << 15)
+	.4byte GoldenrodCity_RadioTower_5F_Text_FakeDirector2, GoldenrodCity_RadioTower_5F_Text_FakeDirectorWin, NULL
 	.4byte JaggedPass_EventScript_MagmaHideoutGuard
 	.2byte TRAINER_GRUNT_JAGGED_PASS, TRAINER_NONE | (FALSE << 15)
+	.4byte JaggedPass_Text_GruntIntro, JaggedPass_Text_GruntDefeat, NULL
 	.4byte JohtoIndigoPlateau_EventScript_Silver
 	.2byte TRAINER_RIVAL_CYNDAQUIL_7, TRAINER_NONE | (FALSE << 15)
+	.4byte JohtoIndigoPlateau_Text_RivalEntrance1, JohtoIndigoPlateau_Text_RivalWin, NULL
 	.4byte JohtoIndigoPlateau_EventScript_Silver
 	.2byte TRAINER_RIVAL_TOTODILE_7, TRAINER_NONE | (FALSE << 15)
+	.4byte JohtoIndigoPlateau_Text_RivalEntrance1, JohtoIndigoPlateau_Text_RivalWin, NULL
 	.4byte JohtoIndigoPlateau_EventScript_Silver
 	.2byte TRAINER_RIVAL_CHIKORITA_7, TRAINER_NONE | (FALSE << 15)
+	.4byte JohtoIndigoPlateau_Text_RivalEntrance1, JohtoIndigoPlateau_Text_RivalWin, NULL
 	.4byte LilycoveCity_EventScript_Rival
 	.2byte TRAINER_MAY_LILYCOVE_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte LilycoveCity_Text_MayWontBeBeaten, LilycoveCity_Text_MayDefeat, NULL
 	.4byte LilycoveCity_EventScript_Rival
 	.2byte TRAINER_MAY_LILYCOVE_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte LilycoveCity_Text_MayWontBeBeaten, LilycoveCity_Text_MayDefeat, NULL
 	.4byte LilycoveCity_EventScript_Rival
 	.2byte TRAINER_MAY_LILYCOVE_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte LilycoveCity_Text_MayWontBeBeaten, LilycoveCity_Text_MayDefeat, NULL
 	.4byte LilycoveCity_EventScript_Rival
 	.2byte TRAINER_BRENDAN_LILYCOVE_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte LilycoveCity_Text_BrendanWontBeBeaten, LilycoveCity_Text_BrendanDefeat, NULL
 	.4byte LilycoveCity_EventScript_Rival
 	.2byte TRAINER_BRENDAN_LILYCOVE_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte LilycoveCity_Text_BrendanWontBeBeaten, LilycoveCity_Text_BrendanDefeat, NULL
 	.4byte LilycoveCity_EventScript_Rival
 	.2byte TRAINER_BRENDAN_LILYCOVE_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte LilycoveCity_Text_BrendanWontBeBeaten, LilycoveCity_Text_BrendanDefeat, NULL
 	.4byte MagmaHideout_4F_EventScript_Maxie
 	.2byte TRAINER_MAXIE_MAGMA_HIDEOUT, TRAINER_NONE | (FALSE << 15)
+	.4byte MagmaHideout_4F_Text_MaxieOhItWasYou, MagmaHideout_4F_Text_MaxieDefeat, NULL
 	.4byte MahoganyHideout_B3F_EventScript_Giovanni
 	.2byte TRAINER_PETREL_1, TRAINER_NONE | (FALSE << 15)
+	.4byte MahoganyHideout_B3F_Text_PetrelReveal, MahoganyHideout_B3F_Text_PetrelBeaten, NULL
 	.4byte MahoganyTown_Gym_EventScript_Pryce
 	.2byte TRAINER_PRYCE_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_PryceIntro, MahoganyTown_Gym_Text_PryceRematchDefeat, NULL
 	.4byte MahoganyTown_Gym_EventScript_Pryce
 	.2byte TRAINER_PRYCE_1_3, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_PryceIntro, MahoganyTown_Gym_Text_PryceRematchDefeat, NULL
 	.4byte MahoganyTown_Gym_EventScript_Pryce
 	.2byte TRAINER_PRYCE_1_2, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_PryceIntro, MahoganyTown_Gym_Text_PryceRematchDefeat, NULL
 	.4byte MauvilleCity_EventScript_Wally
 	.2byte TRAINER_WALLY_MAUVILLE, TRAINER_NONE | (FALSE << 15)
+	.4byte MauvilleCity_Text_WallyHereICome, MauvilleCity_Text_WallyDefeat, NULL
 	.4byte MeteorFalls_StevensCave_EventScript_Steven
 	.2byte TRAINER_STEVEN, TRAINER_NONE | (FALSE << 15)
+	.4byte MeteorFalls_StevensCave_Text_MyPredictionCameTrue, MeteorFalls_StevensCave_Text_StevenDefeat, NULL
 	.4byte MossdeepCity_Gym_EventScript_TateAndLiza
 	.2byte TRAINER_TATE_AND_LIZA_1, TRAINER_NONE | (TRUE << 15)
+	.4byte MossdeepCity_Gym_Text_TateAndLizaPreRematch, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, NULL
 	.4byte MossdeepCity_SpaceCenter_1F_EventScript_Grunt2
 	.2byte TRAINER_GRUNT_SPACE_CENTER_2, TRAINER_NONE | (FALSE << 15)
+	.4byte MossdeepCity_SpaceCenter_1F_Text_Grunt2Intro, MossdeepCity_SpaceCenter_1F_Text_Grunt2Defeat, NULL
 	.4byte MountMortar4_EventScript_Kiyo
 	.2byte TRAINER_KIYO_JT, TRAINER_NONE | (FALSE << 15)
+	.4byte MountMortar4_Text_KiyoIntro, MountMortar4_Text_KiyoWin, NULL
 	.4byte MtChimney_EventScript_Maxie
 	.2byte TRAINER_MAXIE_MT_CHIMNEY, TRAINER_NONE | (FALSE << 15)
+	.4byte MtChimney_Text_MaxieIntro, MtChimney_Text_MaxieDefeat, NULL
 	.4byte MtEmber_Exterior_EventScript_Grunt1
 	.2byte TRAINER_TEAM_ROCKET_GRUNT_43, TRAINER_NONE | (FALSE << 15)
+	.4byte MtEmber_Exterior_Text_Grunt1Intro, MtEmber_Exterior_Text_Grunt1Defeat, NULL
 	.4byte MtEmber_Exterior_EventScript_Grunt2
 	.2byte TRAINER_TEAM_ROCKET_GRUNT_44, TRAINER_NONE | (FALSE << 15)
+	.4byte MtEmber_Exterior_Text_Grunt2Intro, MtEmber_Exterior_Text_Grunt2Defeat, NULL
 	.4byte MtMoon_B2F_EventScript_JessieJames
 	.2byte TRAINER_ROCKET_JESSIE, TRAINER_ROCKET_JAMES | (TRUE << 15)
+	.4byte MtMoon_B2F_Text_JessieJamesMotto, MtMoon_B2F_Text_JessieDefeat, MtMoon_B2F_Text_JamesDefeat
 	.4byte MtMoon_B2F_EventScript_Miguel
 	.2byte TRAINER_SUPER_NERD_MIGUEL, TRAINER_NONE | (FALSE << 15)
+	.4byte MtMoon_B2F_Text_MiguelIntro, MtMoon_B2F_Text_MiguelDefeat, NULL
 	.4byte MtSilver_SummitDay_EventScript_Red
 	.2byte TRAINER_RED_2, TRAINER_NONE | (FALSE << 15)
+	.4byte MtSilver_SummitDay_Text_Red, MtSilver_SummitDay_Text_RedBeaten, NULL
 	.4byte OlivineCity_Gym_EventScript_Jasmine
 	.2byte TRAINER_JASMINE_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_JasmineIntro, OlivineCity_Gym_Text_JasmineRematchDefeatText, NULL
 	.4byte OlivineCity_Gym_EventScript_Jasmine
 	.2byte TRAINER_JASMINE_1_3, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_JasmineIntro, OlivineCity_Gym_Text_JasmineRematchDefeatText, NULL
 	.4byte OlivineCity_Gym_EventScript_Jasmine
 	.2byte TRAINER_JASMINE_1_2, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_JasmineIntro, OlivineCity_Gym_Text_JasmineRematchDefeatText, NULL
 	.4byte PetalburgCity_Gym_EventScript_Norman
 	.2byte TRAINER_NORMAN_1, TRAINER_NONE | (FALSE << 15)
+	.4byte PetalburgCity_Gym_Text_NormanPreRematch, PetalburgCity_Gym_Text_NormanRematchDefeat, NULL
 	.4byte PewterCity_Gym_EventScript_Brock
 	.2byte TRAINER_LEADER_BROCK, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrockIntro, PewterCity_Gym_Text_RematchDefeat, NULL
 	.4byte RadioTower1F_EventScript_Grunt
 	.2byte TRAINER_GRUNT_2, TRAINER_NONE | (FALSE << 15)
+	.4byte RadioTower1F_Text_GruntM3Seen, RadioTower1F_Text_GruntM3Beaten, NULL
 	.4byte RadioTower1F_EventScript_JessieJames
 	.2byte TRAINER_ROCKET_JESSIE_2, TRAINER_ROCKET_JAMES_2 | (TRUE << 15)
+	.4byte RadioTower1F_Text_JessieJamesMotto, RadioTower1F_Text_JessieDefeat, RadioTower1F_Text_JamesDefeat
 	.4byte RocketHideout_B1F_EventScript_JessieJames
 	.2byte TRAINER_ROCKET_JESSIE_2, TRAINER_ROCKET_JAMES_2 | (TRUE << 15)
+	.4byte RocketHideout_B1F_Text_JessieJamesMotto, RocketHideout_B1F_Text_JessieDefeat, RocketHideout_B1F_Text_JamesDefeat
 	.4byte RocketHideout_B4F_EventScript_Giovanni
 	.2byte TRAINER_BOSS_GIOVANNI, TRAINER_NONE | (FALSE << 15)
+	.4byte RocketHideout_B4F_Text_GiovanniIntro, RocketHideout_B4F_Text_GiovanniDefeat, NULL
 	.4byte Route103_EventScript_Rival
 	.2byte TRAINER_MAY_ROUTE_103_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, Route103_Text_MayDefeated, NULL
 	.4byte Route103_EventScript_Rival
 	.2byte TRAINER_MAY_ROUTE_103_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, Route103_Text_MayDefeated, NULL
 	.4byte Route103_EventScript_Rival
 	.2byte TRAINER_MAY_ROUTE_103_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, Route103_Text_MayDefeated, NULL
 	.4byte Route103_EventScript_Rival
 	.2byte TRAINER_BRENDAN_ROUTE_103_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, Route103_Text_BrendanDefeated, NULL
 	.4byte Route103_EventScript_Rival
 	.2byte TRAINER_BRENDAN_ROUTE_103_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, Route103_Text_BrendanDefeated, NULL
 	.4byte Route103_EventScript_Rival
 	.2byte TRAINER_BRENDAN_ROUTE_103_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, Route103_Text_BrendanDefeated, NULL
 	.4byte Route104_EventScript_Rival
 	.2byte TRAINER_MAY_RUSTBORO_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, Route104_Text_MayDefeat, NULL
 	.4byte Route104_EventScript_Rival
 	.2byte TRAINER_MAY_RUSTBORO_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, Route104_Text_MayDefeat, NULL
 	.4byte Route104_EventScript_Rival
 	.2byte TRAINER_MAY_RUSTBORO_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, Route104_Text_MayDefeat, NULL
 	.4byte Route104_EventScript_Rival
 	.2byte TRAINER_BRENDAN_RUSTBORO_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, Route104_Text_BrendanDefeat, NULL
 	.4byte Route104_EventScript_Rival
 	.2byte TRAINER_BRENDAN_RUSTBORO_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, Route104_Text_BrendanDefeat, NULL
 	.4byte Route104_EventScript_Rival
 	.2byte TRAINER_BRENDAN_RUSTBORO_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, Route104_Text_BrendanDefeat, NULL
 	.4byte Route111_EventScript_Victor
 	.2byte TRAINER_VICTOR, TRAINER_NONE | (FALSE << 15)
+	.4byte Route111_Text_VictorIntro, Route111_Text_VictorDefeat, NULL
 	.4byte Route118_EventScript_JessieJames
 	.2byte TRAINER_ROCKET_JESSIE_2, TRAINER_ROCKET_JAMES_2 | (TRUE << 15)
+	.4byte Route118_Text_JessieJamesMotto, Route118_Text_JessieDefeat, Route118_Text_JamesDefeat
 	.4byte Route24_EventScript_Rocket
 	.2byte TRAINER_TEAM_ROCKET_GRUNT_6, TRAINER_NONE | (FALSE << 15)
+	.4byte Route24_Text_JoinTeamRocket, Route24_Text_RocketDefeat, NULL
 	.4byte RustboroCity_EventScript_Rival
 	.2byte TRAINER_MAY_RUSTBORO_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, RustboroCity_Text_MayDefeat, NULL
 	.4byte RustboroCity_EventScript_Rival
 	.2byte TRAINER_MAY_RUSTBORO_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, RustboroCity_Text_MayDefeat, NULL
 	.4byte RustboroCity_EventScript_Rival
 	.2byte TRAINER_MAY_RUSTBORO_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_MayIntro, RustboroCity_Text_MayDefeat, NULL
 	.4byte RustboroCity_EventScript_Rival
 	.2byte TRAINER_BRENDAN_RUSTBORO_TREECKO, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, RustboroCity_Text_BrendanDefeat, NULL
 	.4byte RustboroCity_EventScript_Rival
 	.2byte TRAINER_BRENDAN_RUSTBORO_TORCHIC, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, RustboroCity_Text_BrendanDefeat, NULL
 	.4byte RustboroCity_EventScript_Rival
 	.2byte TRAINER_BRENDAN_RUSTBORO_MUDKIP, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_BrendanIntro, RustboroCity_Text_BrendanDefeat, NULL
 	.4byte RusturfTunnel_EventScript_Grunt
 	.2byte TRAINER_GRUNT_RUSTURF_TUNNEL, TRAINER_NONE | (FALSE << 15)
+	.4byte RusturfTunnel_Text_GruntIntro, RusturfTunnel_Text_GruntDefeat, NULL
 	.4byte SSAqua_RoomNW_EventScript_Stanly
 	.2byte TRAINER_STANLY, TRAINER_NONE | (FALSE << 15)
+	.4byte SSAqua_RoomNW_Text_SailorStanlySeen, SSAqua_RoomNW_Text_SailorStanlyBeaten, NULL
 	.4byte SaffronCity_Gym_EventScript_Sabrina
 	.2byte TRAINER_LEADER_SABRINA, TRAINER_NONE | (FALSE << 15)
+	.4byte SaffronCity_Gym_Text_RematchAsk, SaffronCity_Gym_Text_RematchDefeat, NULL
 	.4byte SlowpokeWell_B1F_EventScript_JessieJames
 	.2byte TRAINER_ROCKET_JESSIE, TRAINER_ROCKET_JAMES | (TRUE << 15)
+	.4byte SlowpokeWell_B1F_Text_JessieJamesMotto, SlowpokeWell_B1F_Text_JessieDefeat, SlowpokeWell_B1F_Text_JamesDefeat
 	.4byte SlowpokeWell_B1F_EventScript_Proton
 	.2byte TRAINER_PROTON_1, TRAINER_NONE | (FALSE << 15)
+	.4byte SlowpokeWell_B1F_Text_ProtonSeen, SlowpokeWell_B1F_Text_ProtonBeaten, NULL
 	.4byte SproutTower_3F_EventScript_SageLi
 	.2byte TRAINER_LI, TRAINER_NONE | (FALSE << 15)
+	.4byte SproutTower_Text_SageLi_Seen, SproutTower_Text_SageLi_Beaten, NULL
 	.4byte VermilionCity_Gym_EventScript_LtSurge
 	.2byte TRAINER_LEADER_LT_SURGE, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_LtSurgeIntro, VermilionCity_Gym_Text_RematchDefeat, NULL
 	.4byte VictoryRoad_1F_EventScript_EntranceWally
 	.2byte TRAINER_WALLY_VR_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat, NULL
 	.4byte VioletCity_Gym_EventScript_Falkner
 	.2byte TRAINER_FALKNER_1, TRAINER_NONE | (FALSE << 15)
+	.4byte VSSeeker_Text_FalknerIntro, VioletGym_Text_Falkner_RematchLoss, NULL
 	.4byte ViridianCity_Gym_EventScript_Giovanni
 	.2byte TRAINER_LEADER_GIOVANNI, TRAINER_NONE | (FALSE << 15)
-	.4byte 0, 0
+	.4byte VSSeeker_Text_GiovanniIntro, ViridianCity_Gym_Text_RematchDefeat, NULL
+	.4byte 0, 0, 0, 0, 0
+
+gVsSeekerRematchSpeeches::
+	.4byte AbandonedShip_Rooms2_1F_EventScript_Dan, AbandonedShip_Rooms2_1F_Text_DanRematchIntro, AbandonedShip_Rooms2_1F_Text_DanRematchDefeat
+	.4byte AbandonedShip_Rooms2_1F_EventScript_Kira, AbandonedShip_Rooms2_1F_Text_KiraRematchIntro, AbandonedShip_Rooms2_1F_Text_KiraRematchDefeat
+	.4byte AbandonedShip_Rooms_1F_EventScript_Thalia, AbandonedShip_Rooms_1F_Text_ThaliaRematchIntro, AbandonedShip_Rooms_1F_Text_ThaliaRematchDefeat
+	.4byte DewfordTown_Gym_EventScript_Brawly, DewfordTown_Gym_Text_BrawlyPreRematch, DewfordTown_Gym_Text_BrawlyRematchDefeat
+	.4byte FiveIsland_MemorialPillar_EventScript_Chaz, FiveIsland_MemorialPillar_Text_ChazRematchIntro, FiveIsland_MemorialPillar_Text_ChazDefeat
+	.4byte FiveIsland_MemorialPillar_EventScript_Harold, FiveIsland_MemorialPillar_Text_HaroldRematchIntro, FiveIsland_MemorialPillar_Text_HaroldDefeat
+	.4byte FiveIsland_MemorialPillar_EventScript_Milo, FiveIsland_MemorialPillar_Text_MiloRematchIntro, FiveIsland_MemorialPillar_Text_MiloDefeat
+	.4byte FiveIsland_ResortGorgeous_EventScript_Celina, FiveIsland_ResortGorgeous_Text_CelinaRematchIntro, FiveIsland_ResortGorgeous_Text_CelinaDefeat
+	.4byte FiveIsland_ResortGorgeous_EventScript_Daisy, FiveIsland_ResortGorgeous_Text_DaisyRematchIntro, FiveIsland_ResortGorgeous_Text_DaisyDefeat
+	.4byte FiveIsland_ResortGorgeous_EventScript_Destin, FiveIsland_ResortGorgeous_Text_DestinRematchIntro, FiveIsland_ResortGorgeous_Text_DestinDefeat
+	.4byte FiveIsland_ResortGorgeous_EventScript_Gillian, FiveIsland_ResortGorgeous_Text_GillianRematchIntro, FiveIsland_ResortGorgeous_Text_GillianDefeat
+	.4byte FiveIsland_ResortGorgeous_EventScript_Jacki, FiveIsland_ResortGorgeous_Text_JackiRematchIntro, FiveIsland_ResortGorgeous_Text_JackiDefeat
+	.4byte FiveIsland_ResortGorgeous_EventScript_Rayna, FiveIsland_ResortGorgeous_Text_RaynaRematchIntro, FiveIsland_ResortGorgeous_Text_RaynaDefeat
+	.4byte FiveIsland_ResortGorgeous_EventScript_Toby, FiveIsland_ResortGorgeous_Text_TobyRematchIntro, FiveIsland_ResortGorgeous_Text_TobyDefeat
+	.4byte FiveIsland_WaterLabyrinth_EventScript_Alize, FiveIsland_WaterLabyrinth_Text_AlizeRematchIntro, FiveIsland_WaterLabyrinth_Text_AlizeDefeat
+	.4byte FortreeCity_Gym_EventScript_Winona, VSSeeker_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaRematchDefeat
+	.4byte JaggedPass_EventScript_Diana, JaggedPass_Text_DianaRematchIntro, JaggedPass_Text_DianaRematchDefeat
+	.4byte JaggedPass_EventScript_Ethan, JaggedPass_Text_EthanRematchIntro, JaggedPass_Text_EthanRematchDefeat
+	.4byte LavaridgeTown_Gym_1F_EventScript_Flannery, LavaridgeTown_Gym_1F_Text_FlanneryPreRematch, LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat
+	.4byte MauvilleCity_Gym_EventScript_Wattson, MauvilleCity_Gym_Text_WattsonPreRematch, MauvilleCity_Gym_Text_WattsonRematchDefeat
+	.4byte MeteorFalls_1F_2R_EventScript_Jay, MeteorFalls_1F_2R_Text_JayRematchIntro, MeteorFalls_1F_2R_Text_JayRematchDefeat
+	.4byte MeteorFalls_1F_2R_EventScript_John, MeteorFalls_1F_2R_Text_JohnRematchIntro, MeteorFalls_1F_2R_Text_JohnRematchDefeat
+	.4byte MeteorFalls_1F_2R_EventScript_Nicolas, MeteorFalls_1F_2R_Text_NicolasRematchIntro, MeteorFalls_1F_2R_Text_NicolasRematchDefeat
+	.4byte MtChimney_EventScript_Sawyer, MtChimney_Text_SawyerRematchIntro, MtChimney_Text_SawyerRematchDefeat
+	.4byte MtChimney_EventScript_Shelby, MtChimney_Text_ShelbyRematchIntro, MtChimney_Text_ShelbyRematchDefeat
+	.4byte MtPyre_3F_EventScript_Gabrielle, MtPyre_3F_Text_GabrielleRematchIntro, MtPyre_3F_Text_GabrielleRematchDefeat
+	.4byte MtPyre_6F_EventScript_Valerie, MtPyre_6F_Text_ValerieRematchIntro, MtPyre_6F_Text_ValerieRematchDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Abigail, OneIsland_KindleRoad_Text_AbigailRematchIntro, OneIsland_KindleRoad_Text_AbigailDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Bryce, OneIsland_KindleRoad_Text_BryceRematchIntro, OneIsland_KindleRoad_Text_BryceDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Claire, OneIsland_KindleRoad_Text_ClaireRematchIntro, OneIsland_KindleRoad_Text_ClaireDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Finn, OneIsland_KindleRoad_Text_FinnRematchIntro, OneIsland_KindleRoad_Text_FinnDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Garrett, OneIsland_KindleRoad_Text_GarrettRematchIntro, OneIsland_KindleRoad_Text_GarrettDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Hugh, OneIsland_KindleRoad_Text_HughRematchIntro, OneIsland_KindleRoad_Text_HughDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Kia, OneIsland_KindleRoad_Text_KiaRematchIntro, OneIsland_KindleRoad_Text_KiaDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Maria, OneIsland_KindleRoad_Text_MariaRematchIntro, OneIsland_KindleRoad_Text_MariaDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Mik, OneIsland_KindleRoad_Text_MikRematchIntro, OneIsland_KindleRoad_Text_MikDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Sharon, OneIsland_KindleRoad_Text_SharonRematchIntro, OneIsland_KindleRoad_Text_SharonDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Shea, OneIsland_KindleRoad_Text_SheaRematchIntro, OneIsland_KindleRoad_Text_SheaDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Tanya, OneIsland_KindleRoad_Text_TanyaRematchIntro, OneIsland_KindleRoad_Text_TanyaDefeat
+	.4byte OneIsland_KindleRoad_EventScript_Tommy, OneIsland_KindleRoad_Text_TommyRematchIntro, OneIsland_KindleRoad_Text_TommyDefeat
+	.4byte OneIsland_TreasureBeach_EventScript_Amara, OneIsland_TreasureBeach_Text_AmaraRematchIntro, OneIsland_TreasureBeach_Text_AmaraDefeat
+	.4byte PetalburgWoods_EventScript_James, PetalburgWoods_Text_MyPokemonHaveGrown, PetalburgWoods_Text_CantBePopularIfLose
+	.4byte Route102_EventScript_Calvin, Route102_Text_CalvinRematchIntro, Route102_Text_CalvinRematchDefeated
+	.4byte Route103_EventScript_Amy, Route103_Text_AmyRematchIntro, Route103_Text_AmyRematchDefeated
+	.4byte Route103_EventScript_Liv, Route103_Text_LivRematchIntro, Route103_Text_LivRematchDefeated
+	.4byte Route103_EventScript_Miguel, Route103_Text_MiguelRematchIntro, Route103_Text_MiguelRematchDefeated
+	.4byte Route104_EventScript_Cindy, Route104_Text_CindyRematchIntro, Route104_Text_CindyRematchDefeat
+	.4byte Route104_EventScript_Haley, Route104_Text_HaleyRematchIntro, Route104_Text_HaleyRematchDefeat
+	.4byte Route104_EventScript_Winston, Route104_Text_WinstonRematchIntro, Route104_Text_WinstonRematchDefeat
+	.4byte Route105_EventScript_Andres, Route105_Text_AndresRematchIntro, Route105_Text_AndresRematchDefeated
+	.4byte Route106_EventScript_Elliot, Route106_Text_ElliotRematchIntro, Route106_Text_ElliotRematchDefeated
+	.4byte Route107_EventScript_Tony, Route107_Text_TonyRematchIntro, Route107_Text_TonyRematchDefeated
+	.4byte Route108_EventScript_Cory, Route108_Text_CoryRematchIntro, Route108_Text_CoryRematchDefeated
+	.4byte Route109_EventScript_Lola, Route109_Text_LolaRematchIntro, Route109_Text_LolaRematchDefeated
+	.4byte Route109_EventScript_Ricky, Route109_Text_RickyRematchIntro, Route109_Text_RickyRematchDefeated
+	.4byte Route10_EventScript_Carol, Route10_Text_CarolRematchIntro, Route10_Text_CarolDefeat
+	.4byte Route10_EventScript_Clark, Route10_Text_ClarkRematchIntro, Route10_Text_ClarkDefeat
+	.4byte Route10_EventScript_Heidi, Route10_Text_HeidiRematchIntro, Route10_Text_HeidiDefeat
+	.4byte Route10_EventScript_Herman, Route10_Text_HermanRematchIntro, Route10_Text_HermanDefeat
+	.4byte Route10_EventScript_Mark, Route10_Text_MarkRematchIntro, Route10_Text_MarkDefeat
+	.4byte Route10_EventScript_Trent, Route10_Text_TrentRematchIntro, Route10_Text_TrentDefeat
+	.4byte Route110_EventScript_Abigail, Route110_Text_AbigailRematchIntro, Route110_Text_AbigailRematchDefeated
+	.4byte Route110_EventScript_Benjamin, Route110_Text_BenjaminRematchIntro, Route110_Text_BenjaminRematchDefeated
+	.4byte Route110_EventScript_Edwin, Route110_Text_EdwinRematchIntro, Route110_Text_EdwinRematchDefeated
+	.4byte Route110_EventScript_Isabel, Route110_Text_IsabelRematchIntro, Route110_Text_IsabelRematchDefeated
+	.4byte Route111_EventScript_Brooke, Route111_Text_BrookeRematchIntro, Route111_Text_BrookeRematchDefeat
+	.4byte Route111_EventScript_Dusty, Route111_Text_DustyRematchIntro, Route111_Text_DustyRematchDefeat
+	.4byte Route111_EventScript_Wilton, Route111_Text_WiltonRematchIntro, Route111_Text_WiltonRematchDefeat
+	.4byte Route112_EventScript_Trent, Route112_Text_TrentRematchIntro, Route112_Text_TrentRematchDefeat
+	.4byte Route113_EventScript_Lao, Route113_Text_LaoRematchIntro, Route113_Text_LaoRematchDefeat
+	.4byte Route113_EventScript_Madeline, Route113_Text_MadelineRematchIntro, Route113_Text_MadelineRematchDefeat
+	.4byte Route114_EventScript_Bernie, Route114_Text_BernieRematchIntro, Route114_Text_BernieRematchDefeat
+	.4byte Route114_EventScript_Steve, Route114_Text_SteveRematchIntro, Route114_Text_SteveRematchDefeat
+	.4byte Route115_EventScript_Cyndy, Route115_Text_CyndyRematchIntro, Route115_Text_CyndyRematchDefeat
+	.4byte Route115_EventScript_Nob, Route115_Text_NobRematchIntro, Route115_Text_NobRematchDefeat
+	.4byte Route115_EventScript_Timothy, Route115_Text_TimothyRematchIntro, Route115_Text_TimothyRematchDefeat
+	.4byte Route116_EventScript_Jerry, Route116_Text_JerryRematchIntro, Route116_Text_JerryRematchDefeat
+	.4byte Route116_EventScript_Karen, Route116_Text_KarenRematchIntro, Route116_Text_KarenRematchDefeat
+	.4byte Route117_EventScript_Anna, Route117_Text_AnnaRematchIntro, Route117_Text_AnnaRematchDefeat
+	.4byte Route117_EventScript_Dylan, Route117_Text_DylanRematchIntro, Route117_Text_DylanRematchDefeat
+	.4byte Route117_EventScript_Isaac, Route117_Text_IsaacRematchIntro, Route117_Text_IsaacRematchDefeat
+	.4byte Route117_EventScript_Lydia, Route117_Text_LydiaRematchIntro, Route117_Text_LydiaRematchDefeat
+	.4byte Route117_EventScript_Maria, Route117_Text_MariaRematchIntro, Route117_Text_MariaRematchDefeat
+	.4byte Route117_EventScript_Meg, Route117_Text_MegRematchIntro, Route117_Text_MegRematchDefeat
+	.4byte Route118_EventScript_Dalton, Route118_Text_DaltonRematchIntro, Route118_Text_DaltonRematchDefeat
+	.4byte Route118_EventScript_Rose, Route118_Text_RoseRematchIntro, Route118_Text_RoseRematchDefeat
+	.4byte Route119_EventScript_Catherine, Route119_Text_CatherineRematchIntro, Route119_Text_CatherineRematchDefeat
+	.4byte Route119_EventScript_Jackson, Route119_Text_JacksonRematchIntro, Route119_Text_JacksonRematchDefeat
+	.4byte Route11_EventScript_Bernie, Route11_Text_BernieRematchIntro, Route11_Text_BernieDefeat
+	.4byte Route11_EventScript_Braxton, Route11_Text_BraxtonRematchIntro, Route11_Text_BraxtonDefeat
+	.4byte Route11_EventScript_Darian, Route11_Text_DarianRematchIntro, Route11_Text_DarianDefeat
+	.4byte Route11_EventScript_Dave, Route11_Text_DaveRematchIntro, Route11_Text_DaveDefeat
+	.4byte Route11_EventScript_Dillon, Route11_Text_DillonRematchIntro, Route11_Text_DillonDefeat
+	.4byte Route11_EventScript_Dirk, Route11_Text_DirkRematchIntro, Route11_Text_DirkDefeat
+	.4byte Route11_EventScript_Eddie, Route11_Text_EddieRematchIntro, Route11_Text_EddieDefeat
+	.4byte Route11_EventScript_Hugo, Route11_Text_HugoRematchIntro, Route11_Text_HugoDefeat
+	.4byte Route11_EventScript_Jasper, Route11_Text_JasperRematchIntro, Route11_Text_JasperDefeat
+	.4byte Route11_EventScript_Yasu, Route11_Text_YasuRematchIntro, Route11_Text_YasuDefeat
+	.4byte Route120_EventScript_Jeffrey, Route120_Text_JeffreyRematchIntro, Route120_Text_JeffreyRematchDefeat
+	.4byte Route120_EventScript_Robert, Route120_Text_RobertRematchIntro, Route120_Text_RobertRematchDefeat
+	.4byte Route121_EventScript_Cristin, Route121_Text_CristinRematchIntro, Route121_Text_CristinRematchDefeat
+	.4byte Route121_EventScript_Jessica, Route121_Text_JessicaRematchIntro, Route121_Text_JessicaRematchDefeat
+	.4byte Route121_EventScript_Walter, Route121_Text_WalterRematchIntro, Route121_Text_WalterRematchDefeat
+	.4byte Route123_EventScript_Cameron, Route123_Text_CameronRematchIntro, Route123_Text_CameronRematchDefeat
+	.4byte Route123_EventScript_Fernando, Route123_Text_FernandoRematchIntro, Route123_Text_FernandoRematchDefeat
+	.4byte Route123_EventScript_Jacki, Route123_Text_JackiRematchIntro, Route123_Text_JackiRematchDefeat
+	.4byte Route124_EventScript_Jenny, Route124_Text_JennyRematchIntro, Route124_Text_JennyRematchDefeat
+	.4byte Route124_EventScript_Lila, Route124_Text_LilaRematchIntro, Route124_Text_LilaRematchDefeat
+	.4byte Route124_EventScript_Roy, Route124_Text_RoyRematchIntro, Route124_Text_RoyRematchDefeat
+	.4byte Route125_EventScript_Ernest, Route125_Text_ErnestRematchIntro, Route125_Text_ErnestRematchDefeat
+	.4byte Route126_EventScript_Pablo, Route126_Text_PabloRematchIntro, Route126_Text_PabloRematchDefeat
+	.4byte Route127_EventScript_Koji, Route127_Text_KojiRematchIntro, Route127_Text_KojiRematchDefeat
+	.4byte Route128_EventScript_Isaiah, Route128_Text_IsaiahRematchIntro, Route128_Text_IsaiahRematchDefeat
+	.4byte Route128_EventScript_Katelyn, Route128_Text_KatelynRematchIntro, Route128_Text_KatelynRematchDefeat
+	.4byte Route12_EventScript_Andrew, Route12_Text_AndrewRematchIntro, Route12_Text_AndrewDefeat
+	.4byte Route12_EventScript_Chip, Route12_Text_ChipRematchIntro, Route12_Text_ChipDefeat
+	.4byte Route12_EventScript_Elliot, Route12_Text_ElliotRematchIntro, Route12_Text_ElliotDefeat
+	.4byte Route12_EventScript_Gia, Route12_Text_GiaRematchIntro, Route12_Text_GiaDefeat
+	.4byte Route12_EventScript_Hank, Route12_Text_HankRematchIntro, Route12_Text_HankDefeat
+	.4byte Route12_EventScript_Jes, Route12_Text_JesRematchIntro, Route12_Text_JesDefeat
+	.4byte Route12_EventScript_Justin, Route12_Text_JustinRematchIntro, Route12_Text_JustinDefeat
+	.4byte Route12_EventScript_Luca, Route12_Text_LucaRematchIntro, Route12_Text_LucaDefeat
+	.4byte Route12_EventScript_Ned, Route12_Text_NedRematchIntro, Route12_Text_NedDefeat
+	.4byte Route13_EventScript_Alma, Route13_Text_AlmaRematchIntro, Route13_Text_AlmaDefeat
+	.4byte Route13_EventScript_Gwen, Route13_Text_GwenRematchIntro, Route13_Text_GwenDefeat
+	.4byte Route13_EventScript_Jared, Route13_Text_JaredRematchIntro, Route13_Text_JaredDefeat
+	.4byte Route13_EventScript_Lola, Route13_Text_LolaRematchIntro, Route13_Text_LolaDefeat
+	.4byte Route13_EventScript_Perry, Route13_Text_PerryRematchIntro, Route13_Text_PerryDefeat
+	.4byte Route13_EventScript_Robert, Route13_Text_RobertRematchIntro, Route13_Text_RobertDefeat
+	.4byte Route13_EventScript_Sebastian, Route13_Text_SebastianRematchIntro, Route13_Text_SebastianDefeat
+	.4byte Route13_EventScript_Sheila, Route13_Text_SheilaRematchIntro, Route13_Text_SheilaDefeat
+	.4byte Route13_EventScript_Susie, Route13_Text_SusieRematchIntro, Route13_Text_SusieDefeat
+	.4byte Route13_EventScript_Valerie, Route13_Text_ValerieRematchIntro, Route13_Text_ValerieDefeat
+	.4byte Route14_EventScript_Beck, Route14_Text_BeckRematchIntro, Route14_Text_BeckDefeat
+	.4byte Route14_EventScript_Benny, Route14_Text_BennyRematchIntro, Route14_Text_BennyDefeat
+	.4byte Route14_EventScript_Carter, Route14_Text_CarterRematchIntro, Route14_Text_CarterDefeat
+	.4byte Route14_EventScript_Donald, Route14_Text_DonaldRematchIntro, Route14_Text_DonaldDefeat
+	.4byte Route14_EventScript_Gerald, Route14_Text_GeraldRematchIntro, Route14_Text_GeraldDefeat
+	.4byte Route14_EventScript_Isaac, Route14_Text_IsaacRematchIntro, Route14_Text_IsaacDefeat
+	.4byte Route14_EventScript_Jan, Route14_Text_JanRematchIntro, Route14_Text_JanDefeat
+	.4byte Route14_EventScript_Kiri, Route14_Text_KiriRematchIntro, Route14_Text_KiriDefeat
+	.4byte Route14_EventScript_Lukas, Route14_Text_LukasRematchIntro, Route14_Text_LukasDefeat
+	.4byte Route14_EventScript_Malik, Route14_Text_MalikRematchIntro, Route14_Text_MalikDefeat
+	.4byte Route14_EventScript_Marlon, Route14_Text_MarlonRematchIntro, Route14_Text_MarlonDefeat
+	.4byte Route14_EventScript_Mitch, Route14_Text_MitchRematchIntro, Route14_Text_MitchDefeat
+	.4byte Route15_EventScript_Alex, Route15_Text_AlexRematchIntro, Route15_Text_AlexDefeat
+	.4byte Route15_EventScript_Becky, Route15_Text_BeckyRematchIntro, Route15_Text_BeckyDefeat
+	.4byte Route15_EventScript_Celia, Route15_Text_CeliaRematchIntro, Route15_Text_CeliaDefeat
+	.4byte Route15_EventScript_Chester, Route15_Text_ChesterRematchIntro, Route15_Text_ChesterDefeat
+	.4byte Route15_EventScript_Edwin, Route15_Text_EdwinRematchIntro, Route15_Text_EdwinDefeat
+	.4byte Route15_EventScript_Ernest, Route15_Text_ErnestRematchIntro, Route15_Text_ErnestDefeat
+	.4byte Route15_EventScript_Grace, Route15_Text_GraceRematchIntro, Route15_Text_GraceDefeat
+	.4byte Route15_EventScript_Kindra, Route15_Text_KindraRematchIntro, Route15_Text_KindraDefeat
+	.4byte Route15_EventScript_Mya, Route15_Text_MyaRematchIntro, Route15_Text_MyaDefeat
+	.4byte Route15_EventScript_Olivia, Route15_Text_OliviaRematchIntro, Route15_Text_OliviaDefeat
+	.4byte Route15_EventScript_Ron, Route15_Text_RonRematchIntro, Route15_Text_RonDefeat
+	.4byte Route15_EventScript_Yazmin, Route15_Text_YazminRematchIntro, Route15_Text_YazminDefeat
+	.4byte Route16_EventScript_Camron, Route16_Text_CamronRematchIntro, Route16_Text_CamronDefeat
+	.4byte Route16_EventScript_Hideo, Route16_Text_HideoRematchIntro, Route16_Text_HideoDefeat
+	.4byte Route16_EventScript_Jed, Route16_Text_JedRematchIntro, Route16_Text_JedDefeat
+	.4byte Route16_EventScript_Koji, Route16_Text_KojiRematchIntro, Route16_Text_KojiDefeat
+	.4byte Route16_EventScript_Lao, Route16_Text_LaoRematchIntro, Route16_Text_LaoDefeat
+	.4byte Route16_EventScript_Lea, Route16_Text_LeaRematchIntro, Route16_Text_LeaDefeat
+	.4byte Route16_EventScript_Luke, Route16_Text_LukeRematchIntro, Route16_Text_LukeDefeat
+	.4byte Route16_EventScript_Ruben, Route16_Text_RubenRematchIntro, Route16_Text_RubenDefeat
+	.4byte Route17_EventScript_Billy, Route17_Text_BillyRematchIntro, Route17_Text_BillyDefeat
+	.4byte Route17_EventScript_Corey, Route17_Text_CoreyRematchIntro, Route17_Text_CoreyDefeat
+	.4byte Route17_EventScript_Isaiah, Route17_Text_IsaiahRematchIntro, Route17_Text_IsaiahDefeat
+	.4byte Route17_EventScript_Jamal, Route17_Text_JamalRematchIntro, Route17_Text_JamalDefeat
+	.4byte Route17_EventScript_Jaxon, Route17_Text_JaxonRematchIntro, Route17_Text_JaxonDefeat
+	.4byte Route17_EventScript_Nikolas, Route17_Text_NikolasRematchIntro, Route17_Text_NikolasDefeat
+	.4byte Route17_EventScript_Raul, Route17_Text_RaulRematchIntro, Route17_Text_RaulDefeat
+	.4byte Route17_EventScript_Virgil, Route17_Text_VirgilRematchIntro, Route17_Text_VirgilDefeat
+	.4byte Route17_EventScript_William, Route17_Text_WilliamRematchIntro, Route17_Text_WilliamDefeat
+	.4byte Route17_EventScript_Zeek, Route17_Text_ZeekRematchIntro, Route17_Text_ZeekDefeat
+	.4byte Route18_EventScript_Jacob, Route18_Text_JacobRematchIntro, Route18_Text_JacobDefeat
+	.4byte Route18_EventScript_Ramiro, Route18_Text_RamiroRematchIntro, Route18_Text_RamiroDefeat
+	.4byte Route18_EventScript_Wilton, Route18_Text_WiltonRematchIntro, Route18_Text_WiltonDefeat
+	.4byte Route19_EventScript_Alice, Route19_Text_AliceRematchIntro, Route19_Text_AliceDefeat
+	.4byte Route19_EventScript_Anya, Route19_Text_AnyaRematchIntro, Route19_Text_AnyaDefeat
+	.4byte Route19_EventScript_Axle, Route19_Text_AxleRematchIntro, Route19_Text_AxleDefeat
+	.4byte Route19_EventScript_Connie, Route19_Text_ConnieRematchIntro, Route19_Text_ConnieDefeat
+	.4byte Route19_EventScript_David, Route19_Text_DavidRematchIntro, Route19_Text_DavidDefeat
+	.4byte Route19_EventScript_Douglas, Route19_Text_DouglasRematchIntro, Route19_Text_DouglasDefeat
+	.4byte Route19_EventScript_Lia, Route19_Text_LiaRematchIntro, Route19_Text_LiaDefeat
+	.4byte Route19_EventScript_Luc, Route19_Text_LucRematchIntro, Route19_Text_LucDefeat
+	.4byte Route19_EventScript_Matthew, Route19_Text_MatthewRematchIntro, Route19_Text_MatthewDefeat
+	.4byte Route19_EventScript_Reece, Route19_Text_ReeceRematchIntro, Route19_Text_ReeceDefeat
+	.4byte Route19_EventScript_Richard, Route19_Text_RichardRematchIntro, Route19_Text_RichardDefeat
+	.4byte Route19_EventScript_Tony, Route19_Text_TonyRematchIntro, Route19_Text_TonyDefeat
+	.4byte Route20_EventScript_Barry, Route20_Text_BarryRematchIntro, Route20_Text_BarryDefeat
+	.4byte Route20_EventScript_Darrin, Route20_Text_DarrinRematchIntro, Route20_Text_DarrinDefeat
+	.4byte Route20_EventScript_Dean, Route20_Text_DeanRematchIntro, Route20_Text_DeanDefeat
+	.4byte Route20_EventScript_Irene, Route20_Text_IreneRematchIntro, Route20_Text_IreneDefeat
+	.4byte Route20_EventScript_Melissa, Route20_Text_MelissaRematchIntro, Route20_Text_MelissaDefeat
+	.4byte Route20_EventScript_Missy, Route20_Text_MissyRematchIntro, Route20_Text_MissyDefeat
+	.4byte Route20_EventScript_Nora, Route20_Text_NoraRematchIntro, Route20_Text_NoraDefeat
+	.4byte Route20_EventScript_Roger, Route20_Text_RogerRematchIntro, Route20_Text_RogerDefeat
+	.4byte Route20_EventScript_Shirley, Route20_Text_ShirleyRematchIntro, Route20_Text_ShirleyDefeat
+	.4byte Route20_EventScript_Tiffany, Route20_Text_TiffanyRematchIntro, Route20_Text_TiffanyDefeat
+	.4byte Route21_North_EventScript_Ian, Route21_North_Text_IanRematchIntro, Route21_North_Text_IanDefeat
+	.4byte Route21_North_EventScript_Lil, Route21_North_Text_LilRematchIntro, Route21_North_Text_LilDefeat
+	.4byte Route21_North_EventScript_Ronald, Route21_North_Text_RonaldRematchIntro, Route21_North_Text_RonaldDefeat
+	.4byte Route21_North_EventScript_Spencer, Route21_North_Text_SpencerRematchIntro, Route21_North_Text_SpencerDefeat
+	.4byte Route21_North_EventScript_Wade, Route21_North_Text_WadeRematchIntro, Route21_North_Text_WadeDefeat
+	.4byte Route21_South_EventScript_Claude, Route21_South_Text_ClaudeRematchIntro, Route21_South_Text_ClaudeDefeat
+	.4byte Route21_South_EventScript_Jack, Route21_South_Text_JackRematchIntro, Route21_South_Text_JackDefeat
+	.4byte Route21_South_EventScript_Jerome, Route21_South_Text_JeromeRematchIntro, Route21_South_Text_JeromeDefeat
+	.4byte Route21_South_EventScript_Nolan, Route21_South_Text_NolanRematchIntro, Route21_South_Text_NolanDefeat
+	.4byte Route21_South_EventScript_Roland, Route21_South_Text_RolandRematchIntro, Route21_South_Text_RolandDefeat
+	.4byte Route24_EventScript_Ali, Route24_Text_AliRematchIntro, Route24_Text_AliDefeat
+	.4byte Route24_EventScript_Cale, Route24_Text_CaleRematchIntro, Route24_Text_CaleDefeat
+	.4byte Route24_EventScript_Ethan, Route24_Text_EthanRematchIntro, Route24_Text_EthanDefeat
+	.4byte Route24_EventScript_Reli, Route24_Text_ReliRematchIntro, Route24_Text_ReliDefeat
+	.4byte Route24_EventScript_Shane, Route24_Text_ShaneRematchIntro, Route24_Text_ShaneDefeat
+	.4byte Route24_EventScript_Timmy, Route24_Text_TimmyRematchIntro, Route24_Text_TimmyDefeat
+	.4byte Route25_EventScript_Chad, Route25_Text_ChadRematchIntro, Route25_Text_ChadDefeat
+	.4byte Route25_EventScript_Dan, Route25_Text_DanRematchIntro, Route25_Text_DanDefeat
+	.4byte Route25_EventScript_Flint, Route25_Text_FlintRematchIntro, Route25_Text_FlintDefeat
+	.4byte Route25_EventScript_Franklin, Route25_Text_FranklinRematchIntro, Route25_Text_FranklinDefeat
+	.4byte Route25_EventScript_Haley, Route25_Text_HaleyRematchIntro, Route25_Text_HaleyDefeat
+	.4byte Route25_EventScript_Joey, Route25_Text_JoeyRematchIntro, Route25_Text_JoeyDefeat
+	.4byte Route25_EventScript_Kelsey, Route25_Text_KelseyRematchIntro, Route25_Text_KelseyDefeat
+	.4byte Route25_EventScript_Nob, Route25_Text_NobRematchIntro, Route25_Text_NobDefeat
+	.4byte Route25_EventScript_Wayne, Route25_Text_WayneRematchIntro, Route25_Text_WayneDefeat
+	.4byte Route3_EventScript_Ben, Route3_Text_BenRematchIntro, Route3_Text_BenDefeat
+	.4byte Route3_EventScript_Calvin, Route3_Text_CalvinRematchIntro, Route3_Text_CalvinDefeat
+	.4byte Route3_EventScript_Colton, Route3_Text_ColtonRematchIntro, Route3_Text_ColtonDefeat
+	.4byte Route3_EventScript_Greg, Route3_Text_GregRematchIntro, Route3_Text_GregDefeat
+	.4byte Route3_EventScript_James, Route3_Text_JamesRematchIntro, Route3_Text_JamesDefeat
+	.4byte Route3_EventScript_Janice, Route3_Text_JaniceRematchIntro, Route3_Text_JaniceDefeat
+	.4byte Route3_EventScript_Robin, Route3_Text_RobinRematchIntro, Route3_Text_RobinDefeat
+	.4byte Route3_EventScript_Sally, Route3_Text_SallyRematchIntro, Route3_Text_SallyDefeat
+	.4byte Route4_EventScript_Crissy, Route4_Text_CrissyRematchIntro, Route4_Text_CrissyDefeat
+	.4byte Route6_EventScript_Elijah, Route6_Text_ElijahRematchIntro, Route6_Text_ElijahDefeat
+	.4byte Route6_EventScript_Isabelle, Route6_Text_IsabelleRematchIntro, Route6_Text_IsabelleDefeat
+	.4byte Route6_EventScript_Jeff, Route6_Text_JeffRematchIntro, Route6_Text_JeffDefeat
+	.4byte Route6_EventScript_Keigo, Route6_Text_KeigoRematchIntro, Route6_Text_KeigoDefeat
+	.4byte Route6_EventScript_Nancy, Route6_Text_NancyRematchIntro, Route6_Text_NancyDefeat
+	.4byte Route6_EventScript_Ricky, Route6_Text_RickyRematchIntro, Route6_Text_RickyDefeat
+	.4byte Route8_EventScript_Aidan, Route8_Text_AidanRematchIntro, Route8_Text_AidanDefeat
+	.4byte Route8_EventScript_Andrea, Route8_Text_AndreaRematchIntro, Route8_Text_AndreaDefeat
+	.4byte Route8_EventScript_Anne, Route8_Text_AnneRematchIntro, Route8_Text_AnneDefeat
+	.4byte Route8_EventScript_Eli, Route8_Text_EliRematchIntro, Route8_Text_EliDefeat
+	.4byte Route8_EventScript_Glenn, Route8_Text_GlennRematchIntro, Route8_Text_GlennDefeat
+	.4byte Route8_EventScript_Jaren, Route8_Text_JarenRematchIntro, Route8_Text_JarenDefeat
+	.4byte Route8_EventScript_Julia, Route8_Text_JuliaRematchIntro, Route8_Text_JuliaDefeat
+	.4byte Route8_EventScript_Leslie, Route8_Text_LeslieRematchIntro, Route8_Text_LeslieDefeat
+	.4byte Route8_EventScript_Megan, Route8_Text_MeganRematchIntro, Route8_Text_MeganDefeat
+	.4byte Route8_EventScript_Paige, Route8_Text_PaigeRematchIntro, Route8_Text_PaigeDefeat
+	.4byte Route8_EventScript_Ricardo, Route8_Text_RicardoRematchIntro, Route8_Text_RicardoDefeat
+	.4byte Route8_EventScript_Rich, Route8_Text_RichRematchIntro, Route8_Text_RichDefeat
+	.4byte Route8_EventScript_Stan, Route8_Text_StanRematchIntro, Route8_Text_StanDefeat
+	.4byte Route9_EventScript_Alan, Route9_Text_AlanRematchIntro, Route9_Text_AlanDefeat
+	.4byte Route9_EventScript_Alicia, Route9_Text_AliciaRematchIntro, Route9_Text_AliciaDefeat
+	.4byte Route9_EventScript_Brent, Route9_Text_BrentRematchIntro, Route9_Text_BrentDefeat
+	.4byte Route9_EventScript_Brice, Route9_Text_BriceRematchIntro, Route9_Text_BriceDefeat
+	.4byte Route9_EventScript_Caitlin, Route9_Text_CaitlinRematchIntro, Route9_Text_CaitlinDefeat
+	.4byte Route9_EventScript_Chris, Route9_Text_ChrisRematchIntro, Route9_Text_ChrisDefeat
+	.4byte Route9_EventScript_Conner, Route9_Text_ConnerRematchIntro, Route9_Text_ConnerDefeat
+	.4byte Route9_EventScript_Drew, Route9_Text_DrewRematchIntro, Route9_Text_DrewDefeat
+	.4byte Route9_EventScript_Jeremy, Route9_Text_JeremyRematchIntro, Route9_Text_JeremyDefeat
+	.4byte RustboroCity_Gym_EventScript_Roxanne, RustboroCity_Gym_Text_RoxannePreRematch, RustboroCity_Gym_Text_RoxanneRematchDefeat
+	.4byte SevenIsland_SevaultCanyon_Entrance_EventScript_Eve, SevenIsland_SevaultCanyon_Entrance_Text_EveRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_EveDefeat
+	.4byte SevenIsland_SevaultCanyon_Entrance_EventScript_Jon, SevenIsland_SevaultCanyon_Entrance_Text_JonRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_JonDefeat
+	.4byte SevenIsland_SevaultCanyon_Entrance_EventScript_Madeline, SevenIsland_SevaultCanyon_Entrance_Text_MadelineRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_MadelineDefeat
+	.4byte SevenIsland_SevaultCanyon_Entrance_EventScript_Mason, SevenIsland_SevaultCanyon_Entrance_Text_MasonRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_MasonDefeat
+	.4byte SevenIsland_SevaultCanyon_Entrance_EventScript_Miah, SevenIsland_SevaultCanyon_Entrance_Text_MiahRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_MiahDefeat
+	.4byte SevenIsland_SevaultCanyon_Entrance_EventScript_Nicolas, SevenIsland_SevaultCanyon_Entrance_Text_NicolasRematchIntro, SevenIsland_SevaultCanyon_Entrance_Text_NicolasDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Cyndy, SevenIsland_SevaultCanyon_Text_CyndyRematchIntro, SevenIsland_SevaultCanyon_Text_CyndyDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Evan, SevenIsland_SevaultCanyon_Text_EvanRematchIntro, SevenIsland_SevaultCanyon_Text_EvanDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Jackson, SevenIsland_SevaultCanyon_Text_JacksonRematchIntro, SevenIsland_SevaultCanyon_Text_JacksonDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Katelyn, SevenIsland_SevaultCanyon_Text_KatelynRematchIntro, SevenIsland_SevaultCanyon_Text_KatelynDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Leroy, SevenIsland_SevaultCanyon_Text_LeroyRematchIntro, SevenIsland_SevaultCanyon_Text_LeroyDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Lex, SevenIsland_SevaultCanyon_Text_LexRematchIntro, SevenIsland_SevaultCanyon_Text_LexDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Michelle, SevenIsland_SevaultCanyon_Text_MichelleRematchIntro, SevenIsland_SevaultCanyon_Text_MichelleDefeat
+	.4byte SevenIsland_SevaultCanyon_EventScript_Nya, SevenIsland_SevaultCanyon_Text_NyaRematchIntro, SevenIsland_SevaultCanyon_Text_NyaDefeat
+	.4byte SevenIsland_TanobyRuins_EventScript_Benjamin, SevenIsland_TanobyRuins_Text_BenjaminRematchIntro, SevenIsland_TanobyRuins_Text_BenjaminDefeat
+	.4byte SevenIsland_TanobyRuins_EventScript_Brandon, SevenIsland_TanobyRuins_Text_BrandonRematchIntro, SevenIsland_TanobyRuins_Text_BrandonDefeat
+	.4byte SevenIsland_TanobyRuins_EventScript_Clifford, SevenIsland_TanobyRuins_Text_CliffordRematchIntro, SevenIsland_TanobyRuins_Text_CliffordDefeat
+	.4byte SevenIsland_TanobyRuins_EventScript_Edna, SevenIsland_TanobyRuins_Text_EdnaRematchIntro, SevenIsland_TanobyRuins_Text_EdnaDefeat
+	.4byte SevenIsland_TrainerTower_EventScript_Dario, SevenIsland_TrainerTower_Text_DarioRematchIntro, SevenIsland_TrainerTower_Text_DarioDefeat
+	.4byte SevenIsland_TrainerTower_EventScript_Rodette, SevenIsland_TrainerTower_Text_RodetteRematchIntro, SevenIsland_TrainerTower_Text_RodetteDefeat
+	.4byte SixIsland_GreenPath_EventScript_Jaclyn, SixIsland_GreenPath_Text_JaclynRematchIntro, SixIsland_GreenPath_Text_JaclynDefeat
+	.4byte SixIsland_OutcastIsland_EventScript_Ava, SixIsland_OutcastIsland_Text_AvaRematchIntro, SixIsland_OutcastIsland_Text_AvaDefeat
+	.4byte SixIsland_OutcastIsland_EventScript_Geb, SixIsland_OutcastIsland_Text_GebRematchIntro, SixIsland_OutcastIsland_Text_GebDefeat
+	.4byte SixIsland_OutcastIsland_EventScript_Mymo, SixIsland_OutcastIsland_Text_MymoRematchIntro, SixIsland_OutcastIsland_Text_MymoDefeat
+	.4byte SixIsland_OutcastIsland_EventScript_Nicole, SixIsland_OutcastIsland_Text_NicoleRematchIntro, SixIsland_OutcastIsland_Text_NicoleDefeat
+	.4byte SixIsland_OutcastIsland_EventScript_Tylor, SixIsland_OutcastIsland_Text_TylorRematchIntro, SixIsland_OutcastIsland_Text_TylorDefeat
+	.4byte SixIsland_RuinValley_EventScript_Daryl, SixIsland_RuinValley_Text_DarylRematchIntro, SixIsland_RuinValley_Text_DarylDefeat
+	.4byte SixIsland_RuinValley_EventScript_Foster, SixIsland_RuinValley_Text_FosterRematchIntro, SixIsland_RuinValley_Text_FosterDefeat
+	.4byte SixIsland_RuinValley_EventScript_Hector, SixIsland_RuinValley_Text_HectorRematchIntro, SixIsland_RuinValley_Text_HectorDefeat
+	.4byte SixIsland_RuinValley_EventScript_Larry, SixIsland_RuinValley_Text_LarryRematchIntro, SixIsland_RuinValley_Text_LarryDefeat
+	.4byte SixIsland_RuinValley_EventScript_Stanly, SixIsland_RuinValley_Text_StanlyRematchIntro, SixIsland_RuinValley_Text_StanlyDefeat
+	.4byte SixIsland_WaterPath_EventScript_Denise, SixIsland_WaterPath_Text_DeniseRematchIntro, SixIsland_WaterPath_Text_DeniseDefeat
+	.4byte SixIsland_WaterPath_EventScript_Earl, SixIsland_WaterPath_Text_EarlRematchIntro, SixIsland_WaterPath_Text_EarlDefeat
+	.4byte SixIsland_WaterPath_EventScript_Edward, SixIsland_WaterPath_Text_EdwardRematchIntro, SixIsland_WaterPath_Text_EdwardDefeat
+	.4byte SixIsland_WaterPath_EventScript_Mia, SixIsland_WaterPath_Text_MiaRematchIntro, SixIsland_WaterPath_Text_MiaDefeat
+	.4byte SixIsland_WaterPath_EventScript_Miu, SixIsland_WaterPath_Text_MiuRematchIntro, SixIsland_WaterPath_Text_MiuDefeat
+	.4byte SixIsland_WaterPath_EventScript_Rose, SixIsland_WaterPath_Text_RoseRematchIntro, SixIsland_WaterPath_Text_RoseDefeat
+	.4byte SixIsland_WaterPath_EventScript_Samir, SixIsland_WaterPath_Text_SamirRematchIntro, SixIsland_WaterPath_Text_SamirDefeat
+	.4byte SootopolisCity_Gym_1F_EventScript_Juan, SootopolisCity_Gym_1F_Text_JuanPreRematch, SootopolisCity_Gym_1F_Text_JuanRematchDefeat
+	.4byte ThreeIsland_BondBridge_EventScript_Alexis, ThreeIsland_BondBridge_Text_AlexisRematchIntro, ThreeIsland_BondBridge_Text_AlexisDefeat
+	.4byte ThreeIsland_BondBridge_EventScript_Amira, ThreeIsland_BondBridge_Text_AmiraRematchIntro, ThreeIsland_BondBridge_Text_AmiraDefeat
+	.4byte ThreeIsland_BondBridge_EventScript_Joy, ThreeIsland_BondBridge_Text_JoyRematchIntro, ThreeIsland_BondBridge_Text_JoyDefeat
+	.4byte ThreeIsland_BondBridge_EventScript_Meg, ThreeIsland_BondBridge_Text_MegRematchIntro, ThreeIsland_BondBridge_Text_MegDefeat
+	.4byte ThreeIsland_BondBridge_EventScript_Nikki, ThreeIsland_BondBridge_Text_NikkiRematchIntro, ThreeIsland_BondBridge_Text_NikkiDefeat
+	.4byte ThreeIsland_BondBridge_EventScript_Tisha, ThreeIsland_BondBridge_Text_TishaRematchIntro, ThreeIsland_BondBridge_Text_TishaDefeat
+	.4byte ThreeIsland_BondBridge_EventScript_Violet, ThreeIsland_BondBridge_Text_VioletRematchIntro, ThreeIsland_BondBridge_Text_VioletDefeat
+	.4byte VictoryRoad_1F_EventScript_ExitWally, VictoryRoad_1F_Text_WallyIntro, VictoryRoad_1F_Text_WallyDefeat
+	.4byte 0, 0, 0
