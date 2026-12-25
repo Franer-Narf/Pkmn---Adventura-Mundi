@@ -559,7 +559,7 @@ def main():
     for arceus in [493, *range(1073, 1090)]:
         assert not nat[arceus] and arceus not in enabled
     if args.require_complete:
-        assert len(required) == 423 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 427
+        assert len(required) == 475 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 479
         assert set(result["optional"]) == {151, 251, 385, 386}
         assert not result["cyclic_missing_dependencies"] and not result["hoenn_missing"]
         assert len(hoenn) == 211

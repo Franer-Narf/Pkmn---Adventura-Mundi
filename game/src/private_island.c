@@ -10,7 +10,9 @@
 #include "private_island.h"
 #include "rtc.h"
 #include "script.h"
+#include "script_pokemon_util.h"
 #include "string_util.h"
+#include "wild_scaling.h"
 #include "constants/flags.h"
 #include "constants/layouts.h"
 #include "constants/map_event_ids.h"
@@ -195,6 +197,12 @@ void PrivateIsland_ScrCanTravel(void)
 void PrivateIsland_ScrHasChalet(void)
 {
     gSpecialVar_Result = PrivateIsland_HasChalet();
+}
+
+// Gives the kitchen's Rotom the level of any other wild Pokemon, near the party's.
+void PrivateIsland_ScrScaleRotom(void)
+{
+    CreateScriptedWildMon(SPECIES_ROTOM, RollScaledWildLevel(SPECIES_ROTOM, GetWildLevelReference()), ITEM_NONE);
 }
 
 static const u16 sChaletMetatiles[] = INCBIN_U16("data/maps/PrivateIsland_Exterior/chalet.bin");

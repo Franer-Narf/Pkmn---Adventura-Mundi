@@ -37,7 +37,7 @@ are in [INSTALL.md](INSTALL.md), and every Pokémon and item is in [POKEDEX.md](
 | Regions | Kanto, Johto and Hoenn, plus the Sevii Islands and the World Transit hub |
 | Badges | 24, eight per region |
 | Leagues | Three Elite Fours and Champions, each with a Hall of Fame |
-| Pokémon | 427 obtainable (the 386 from Generations 1 to 3, 29 Generation 4 relatives, and the Sinnoh starters and Gible with their evolutions) |
+| Pokémon | 479 obtainable (the 386 from Generations 1 to 3 and the 93 of Generation 4 that are not legendary or mythical) |
 | Maps | 1,151 (Hoenn 501, Kanto and Sevii 399, Johto 249, hub 2) |
 | Save format | 14 |
 
@@ -131,13 +131,17 @@ Press A to show the destination on the map. Details are in
 
 ## Pokémon
 
-- **Roster.** Generations 1 to 3 with their Generation 4 relatives, the Sinnoh starters and Gible. The other 335 Gen 4 to 9 families are
+- **Roster.** Generations 1 to 3, and Generation 4 without its legendary and mythical Pokémon. The other 308 Gen 4 to 9 families are
   compiled out, and `make validate` fails if anything obtainable references one. Mega Evolutions, regional
   forms, the Fairy type and every later move and item are left out too.
 - **Generation 4 relatives.** 29 members of Gen 1 to 3 lines, such as Weavile, Magnezone, Leafeon,
   Togekiss and Gallade. [POKEDEX.md](POKEDEX.md) has the full list.
+- **The rest of Generation 4.** 26 more families, such as Shinx, Riolu and Snover, live in the wild of Hoenn, Johto and
+  Kanto, in places that suit their type. The [Generation 4 report](../docs/personal-edition/CUARTA_GENERACION.md#los-que-faltaban-v23)
+  lists them. They count for the National Pokédex only.
 - **Private island.** The starters of the four regions live in its grass, Beldum and Dragon types in its caverns, and
   Dragon types on its water. Turtwig, Chimchar, Piplup and Gible are found nowhere else.
+  Touching the kitchen of its chalet has a one in ten chance of waking a wild Rotom.
 - **Learnsets.** Every Pokémon learns its HeartGold and SoulSilver level-up moves.
 - **Catchable starters.** Each region's three starters appear on its first route (Route 1, Route
   29 and Route 101) at about 10% each.
@@ -331,7 +335,7 @@ wardrobe.
 
 | Missing | Why |
 |---|---|
-| Most Gen 4 to 9 Pokémon families, Mega Evolutions and regional forms | Compiled out. |
+| Gen 4 legendary and mythical Pokémon, every Pokémon from Generation 5 on, Mega Evolutions and regional forms | Compiled out. |
 | Fairy type, and moves and items from Generation 5 on | No Pokémon, trainer or shop uses them. The Linking Cord, Prism Scale and Ice Stone stay, because offline evolutions need them. |
 | Primal Reversion, Z-Moves, Dynamax, Terastallization | Dynamax and Tera are compiled out. The orbs and Z-Crystals are not placed. |
 | Link play: trading, link battles, Union Room, record mixing, Mystery Gift, wireless minigames | Removed. Pokémon Center second floors are sealed. |

@@ -1,6 +1,6 @@
 ## El juego termina en la 4.ª generación
 
-El censo de la ROM acredita 484 IDs habilitados y 427 entradas nacionales, todas obtenibles, con 423 obligatorias. Las 12 últimas son los iniciales de Sinnoh y Gible con sus evoluciones, que solo salen en la [Isla Privada](ISLA_PRIVADA.md#pokémon-salvajes) desde la v2.2. `AuditGenerationCap.py` no encuentra nada posterior a la 4.ª generación en Pokémon, rivales, tiendas, premios ni encuentros, salvo los objetos que se conservan a propósito. [Informe](CUARTA_GENERACION.md)
+El censo de la ROM acredita 550 IDs habilitados y 479 entradas nacionales, todas obtenibles, con 475 obligatorias. Desde la v2.3 están todas las familias de la 4.ª generación sin legendarios ni singulares. Los iniciales de Sinnoh, Gible y Rotom solo salen en la [Isla Privada](ISLA_PRIVADA.md#pokémon-salvajes). La Pokédex de Hoenn no cambia: 211 entradas. `AuditGenerationCap.py` no encuentra nada posterior a la 4.ª generación en Pokémon, rivales, tiendas, premios ni encuentros, salvo los objetos que se conservan a propósito. [Informe](CUARTA_GENERACION.md)
 
 ## Isla Privada — Auditoría de la isla
 

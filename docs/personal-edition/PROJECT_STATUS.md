@@ -1,3 +1,7 @@
+## Versión 2.3
+
+Pedida por Franer el 25 de diciembre de 2026. Añade el resto de la 4.ª generación sin legendarios, con Rotom en la cocina de la casa. Falta que Franer la pruebe. [Entrega y pruebas](CUARTA_GENERACION.md#los-que-faltaban-v23)
+
 ## Versión 2.2
 
 Pedida por Franer el 25 de diciembre de 2026 y entregada ese día desde `c6cf92f6`. Reúne los apartados siguientes hasta la 2.1, los combates sin Pokémon añadidos y los ataques acordes al nivel. Falta que Franer la pruebe. [Entrega y pruebas](REVISION_ESPANOL.md#entrega-de-la-v22)

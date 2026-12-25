@@ -23,18 +23,36 @@ PrivateIsland_Chalet1F_End:
 
 PrivateIsland_Chalet1F_EventScript_Fridge::
 	msgbox PrivateIsland_Chalet1F_Text_Fridge, MSGBOX_SIGN
-	end
+	goto PrivateIsland_Chalet1F_EventScript_TryRotom
 
 PrivateIsland_Chalet1F_EventScript_Sink::
 	msgbox PrivateIsland_Chalet1F_Text_Sink, MSGBOX_SIGN
-	end
+	goto PrivateIsland_Chalet1F_EventScript_TryRotom
 
 PrivateIsland_Chalet1F_EventScript_Stove::
 	msgbox PrivateIsland_Chalet1F_Text_Stove, MSGBOX_SIGN
-	end
+	goto PrivateIsland_Chalet1F_EventScript_TryRotom
 
 PrivateIsland_Chalet1F_EventScript_Cupboard::
 	msgbox PrivateIsland_Chalet1F_Text_Cupboard, MSGBOX_SIGN
+	goto PrivateIsland_Chalet1F_EventScript_TryRotom
+
+@ One touch in ten of anything in the kitchen wakes a wild Rotom. It never stops coming back.
+PrivateIsland_Chalet1F_EventScript_TryRotom:
+	specialvar VAR_RESULT, CountPartyNonEggMons
+	goto_if_eq VAR_RESULT, 0, PrivateIsland_Chalet1F_End
+	random 10
+	goto_if_ne VAR_RESULT, 0, PrivateIsland_Chalet1F_End
+	lockall
+	playse SE_M_CHARGE
+	msgbox PrivateIsland_Chalet1F_Text_Rotom, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_ROTOM, CRY_MODE_ENCOUNTER
+	waitmoncry
+	setwildbattle SPECIES_ROTOM, 50
+	callnative PrivateIsland_ScrScaleRotom
+	dowildbattle
+	releaseall
 	end
 
 PrivateIsland_Chalet1F_EventScript_Fireplace::
@@ -68,6 +86,10 @@ PrivateIsland_Chalet1F_Text_Stove:
 PrivateIsland_Chalet1F_Text_Cupboard:
 	.string "Plates, cups and a big bag of\n"
 	.string "POKéMON food.$"
+
+PrivateIsland_Chalet1F_Text_Rotom:
+	.string "Sparks crackle all over the kitchen…\n"
+	.string "Something jumps out at you!$"
 
 PrivateIsland_Chalet1F_Text_Fireplace:
 	.string "The fire crackles softly. It keeps\n"

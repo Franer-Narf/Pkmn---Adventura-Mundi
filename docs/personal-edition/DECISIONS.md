@@ -1,3 +1,7 @@
+## Toda la 4.ª generación sin legendarios
+
+El 25 de diciembre de 2026 Franer pide para la v2.3 a Rotom, a Riolu con su evolución y después «a todos los de la 4° si no son legendarios», distribuidos en las tres regiones «en zonas con sentido según su tipo». Es una excepción expresa a la norma de limitarse al plantel existente. Rotom va «en su forma normal» y «saldrá de forma aleatoria cuando toques la cocina de la casa». La Pokédex de Hoenn «se mantiene con las mismas condiciones para poder viajar al otro continente», y los nuevos solo van en la nacional. Siguen fuera los legendarios y singulares: Uxie, Mesprit, Azelf, Dialga, Palkia, Heatran, Regigigas, Giratina, Cresselia, Phione, Manaphy, Darkrai, Shaymin y Arceus. Decisiones técnicas: cada nuevo ocupa un hueco de un Pokémon que ya salía en otro de la misma zona, así que ninguno desaparece; Rotom sale una de cada diez veces y vuelve siempre; los niveles siguen la regla general; Cranidos y Shieldon salen salvajes en la Gruta Desértica. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)
+
 ## Combates sin Pokémon añadidos
 
 El 25 de diciembre de 2026 Franer cambia la cantidad de Pokémon añadidos a ninguno (10 %), uno (15 %), dos (35 %), tres (30 %) o cuatro (10 %). Vale para entrenadores normales, malos, rivales y líderes, como antes. [Informe](DIFICULTAD.md#pokémon-de-los-entrenadores)
