@@ -2657,6 +2657,12 @@ Start menu, presses R, and counts the lead's action rows through `sMenu` (Summar
 Control: after retiring at the exit, the same R opens the PC. Measured **8/8** on master and **6/8**
 with `0829014ec0`'s contest gates reverted (the PC opened and the lead had five rows).
 
+### `BugContestFieldFaint.lua`
+
+Poison and burns hurt while walking, so the only POKéMON inside the Bug-Catching Contest can faint without a
+battle. The lead enters with real input, gets poison and 1 HP, and real steps finish it: the contest must end
+as after a lost battle, back at the gate with the whole parked team, contest mode off and the player in control.
+
 ### `BugContestLeadKeeps.lua`
 
 The Bug-Catching Contest's lead is the player's own Pokemon, so what the Bag does to it during the
@@ -3633,13 +3639,14 @@ diploma text is read from `gStringVar4` and each diploma is shot, then a step pr
 `AuditEngineRegionText.py` lists the other engine strings that name a region.
 ### `FieldPoisonText.lua`
 
-Poison and burns hurt outside battle (`OW_POISON_DAMAGE` is `GEN_4`, `OW_BURN_DAMAGE` is on). A poisoned,
+Poison and burns hurt outside battle (`OW_POISON_DAMAGE` is `GEN_3`, `OW_BURN_DAMAGE` is on). A poisoned,
 a burned and a fainted-but-poisoned party POKéMON walk 40 steps in the Petalburg Mart with real input: the
-first loses 1 HP every 4 steps, the second 1 every 8 and the third stays at 0. Then each status is walked
-down to 1 HP, where its message must appear and the status go away. Last, the Petalburg Mart man, the
-Vermilion Pokemon Center man (chased along his wander row) and the Cherrygrove Mart boy are talked to with
-real input; their lines, read from `gStringVar4`, must say that poison hurts while walking and not that it
-kills. Passes **22/22** on both ROMs. The Rustboro school notebook line is covered by `ValidateConfigRules.py`.
+first loses 1 HP every 4 steps, the second 1 every 8 and the third stays at 0. Then each status takes the last
+HP of a POKéMON, which must faint with its message. The Petalburg Mart man, the Vermilion Pokemon Center man
+(chased along his wander row) and the Cherrygrove Mart boy are talked to with real input; their lines, read
+from `gStringVar4`, must say that walking makes a poisoned POKéMON faint. Last, a burn takes the last HP of the
+team: the player must white out, come back healed and be in control. The Rustboro school notebook line is
+covered by `ValidateConfigRules.py`.
 ### `HmTmRulesText.lua`
 
 The Rustboro Cutter's HM speech must match this build's move rules: TMs are reusable

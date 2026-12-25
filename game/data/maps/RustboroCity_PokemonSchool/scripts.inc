@@ -212,7 +212,7 @@ RustboroCity_PokemonSchool_Text_ExplainPoison:
 	.string "The effects of poison remain after\n"
 	.string "a battle.\p"
 	.string "A poisoned POKéMON loses HP while\n"
-	.string "it is traveling, until it has 1 left.\p"
+	.string "it is traveling, and it may faint.\p"
 	.string "Heal a poisoning using an ANTIDOTE.$"
 
 RustboroCity_PokemonSchool_Text_ExplainParalysis:
@@ -234,9 +234,9 @@ RustboroCity_PokemonSchool_Text_ExplainSleep:
 RustboroCity_PokemonSchool_Text_ExplainBurn:
 	.string "A burn reduces ATTACK power, and it\n"
 	.string "steadily reduces the victim's HP.\p"
-	.string "A burn lingers after battle. It also\n"
-	.string "hurts while traveling, but more\l"
-	.string "slowly than poison.\p"
+	.string "A burn lingers after battle. While\n"
+	.string "traveling it hurts more slowly than\l"
+	.string "poison, but the POKéMON may faint.\p"
 	.string "Cure a burn using a BURN HEAL.$"
 
 RustboroCity_PokemonSchool_Text_ExplainFreeze:

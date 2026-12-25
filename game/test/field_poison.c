@@ -45,19 +45,19 @@ TEST("Burns take 1 HP in the field only on burn turns")
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP), 9);
 }
 
-TEST("Poison and burns never take the last HP in the field")
+TEST("Poison and burns can take the last HP in the field")
 {
-    u32 status, hp;
-    PARAMETRIZE { status = STATUS1_POISON; hp = 2; }
-    PARAMETRIZE { status = STATUS1_POISON; hp = 1; }
-    PARAMETRIZE { status = STATUS1_BURN; hp = 2; }
-    PARAMETRIZE { status = STATUS1_BURN; hp = 1; }
-    MakeStatusParty(status, hp);
-    EXPECT_EQ(WalkFieldStatusTurn(TRUE), FLDPSN_FNT);
+    u32 status;
+    PARAMETRIZE { status = STATUS1_POISON; }
+    PARAMETRIZE { status = STATUS1_BURN; }
+    MakeStatusParty(status, 2);
+    EXPECT_EQ(WalkFieldStatusTurn(TRUE), FLDPSN_PSN);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP), 1);
+    EXPECT_EQ(WalkFieldStatusTurn(TRUE), FLDPSN_FNT);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP), 0);
 }
 
-TEST("A fainted Pokémon that kept its status stays fainted in the field")
+TEST("A fainted Pokémon that kept its status loses it without fainting again")
 {
     u32 status;
     PARAMETRIZE { status = STATUS1_POISON; }
@@ -65,6 +65,7 @@ TEST("A fainted Pokémon that kept its status stays fainted in the field")
     MakeStatusParty(status, 0);
     EXPECT_EQ(WalkFieldStatusTurn(TRUE), FLDPSN_NONE);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP), 0);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_STATUS), STATUS1_NONE);
 }
 
 TEST("Sleep, paralysis and freeze do not hurt in the field")

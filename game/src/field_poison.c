@@ -89,13 +89,8 @@ static void Task_TryFieldPoisonWhiteOut(u8 taskId)
         {
             if (MonFaintedFromPoison(tPartyIdx))
             {
-                bool32 burned = GetAilmentFromStatus(GetMonData(&gParties[B_TRAINER_PLAYER][tPartyIdx], MON_DATA_STATUS)) == AILMENT_BRN;
-
                 FaintFromFieldPoison(tPartyIdx);
-                if (OW_POISON_DAMAGE >= GEN_4 && burned)
-                    ShowFieldMessage(gText_PkmnSurvivedBurn_Fld);
-                else
-                    ShowFieldMessage(gText_PkmnFainted_FldPsn);
+                ShowFieldMessage(gText_PkmnFainted_FldPsn);
                 tState++;
                 return;
             }
@@ -108,7 +103,12 @@ static void Task_TryFieldPoisonWhiteOut(u8 taskId)
             tState--;
         break;
     case 2:
-        if (AllMonsFainted())
+        if (FlagGet(FLAG_SYS_BUG_CONTEST_MODE) && GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP) == 0)
+        {
+            // The contest ends when the Pokémon that entered it faints, as it does after a battle
+            gSpecialVar_Result = FLDPSN_CONTEST_WHITEOUT;
+        }
+        else if (AllMonsFainted())
         {
             // Battle facilities have their own white out script to handle the challenge loss
 #ifdef BUGFIX
@@ -152,12 +152,17 @@ s32 DoPoisonFieldEffect(bool32 hurtBurned)
     for (i = 0; i < PARTY_SIZE; i++)
     {
         hp = GetMonData(pokemon, MON_DATA_HP);
-        // From Gen4 on, a fainted Pokémon has no HP left to lose.
-        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && IsHurtByFieldStatus(pokemon, hurtBurned)
-         && (OW_POISON_DAMAGE < GEN_4 || hp != 0))
+        if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && IsHurtByFieldStatus(pokemon, TRUE) && hp == 0)
+        {
+            // Already fainted: it must not lose HP or faint again
+            u32 status = STATUS1_NONE;
+
+            SetMonData(pokemon, MON_DATA_STATUS, &status);
+        }
+        else if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && IsHurtByFieldStatus(pokemon, hurtBurned))
         {
             // Apply poison or burn damage
-            if (OW_POISON_DAMAGE < GEN_4 && (hp == 0 || --hp == 0))
+            if (OW_POISON_DAMAGE < GEN_4 && --hp == 0)
             {
                 TryFormChange(&gParties[B_TRAINER_PLAYER][i], FORM_CHANGE_FAINT, B_TRAINER_PLAYER);
                 numFainted++;

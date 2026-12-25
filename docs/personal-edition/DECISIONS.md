@@ -4,7 +4,7 @@ El 25 de diciembre de 2026 Franer cuenta que un Lotad de nivel 8 usó Terremoto 
 
 ## Veneno y quemaduras fuera del combate
 
-El 25 de diciembre de 2026 Franer pide que el veneno y la quemadura «tengan repercusión fuera de la batalla». No fija cifras. Decisiones técnicas, revisables por Franer: 1 PS cada 4 pasos con veneno y cada 8 con quemadura, y nadie se debilita al caminar, como en la 4.ª generación. La alternativa es la regla de Esmeralda, en la que sí se debilitan. [Informe](VENENO_Y_QUEMADURAS.md)
+El 25 de diciembre de 2026 Franer pide que el veneno y la quemadura «tengan repercusión fuera de la batalla» y, tras ver una versión en la que nadie se debilitaba, decide que «Quemadura y veneno pueden debilitar» fuera de combate. Decisiones técnicas: 1 PS cada 4 pasos con veneno, como en Esmeralda, y cada 8 con quemadura; perder así a todo el equipo no cuesta dinero; en el concurso de bichos cuenta como perder un combate. [Informe](VENENO_Y_QUEMADURAS.md)
 
 ## Entrenadores más difíciles
 

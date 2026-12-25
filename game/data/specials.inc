@@ -735,3 +735,4 @@ gSpecials::
 	def_special Special_CompetitionDeskClaimCap
 	def_special Special_CompetitionDeskPrizeAmount
 	def_special HeadbuttWildEncounter
+	def_special SetCB2BugContestWhiteOut, waitstate=1

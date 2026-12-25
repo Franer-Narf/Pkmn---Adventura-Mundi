@@ -3,6 +3,7 @@ EventScript_FieldPoison::
 	special TryFieldPoisonWhiteOut
 	goto_if_eq VAR_RESULT, FLDPSN_WHITEOUT, EventScript_FieldWhiteOut
 	goto_if_eq VAR_RESULT, FLDPSN_FRONTIER_WHITEOUT, EventScript_FrontierFieldWhiteOut
+	goto_if_eq VAR_RESULT, FLDPSN_CONTEST_WHITEOUT, EventScript_ContestFieldWhiteOut
 	releaseall
 	end
 
@@ -14,6 +15,12 @@ EventScript_FieldWhiteOut::
 	fadescreen FADE_TO_BLACK
 	call_if_set FLAG_WHITEOUT_TO_LAVARIDGE, EventScript_SetRespawnLavaridgePkmnCenter
 	special SetCB2WhiteOut
+	end
+
+EventScript_ContestFieldWhiteOut::
+	special Script_FadeOutMapMusic
+	fadescreen FADE_TO_BLACK
+	special SetCB2BugContestWhiteOut
 	end
 
 EventScript_SetRespawnLavaridgePkmnCenter::

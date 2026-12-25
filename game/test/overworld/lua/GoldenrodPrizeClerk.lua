@@ -144,7 +144,7 @@ F.run(function()
 
   setCoins(120)
   s = ask("abra_with_120", 0, false)
-  F.check("abra_with_120: Abra is handed over", saidAny(s, "got Abra"), "")
+  F.check("abra_with_120: Abra is handed over", saidAny(s, F.lang("got Abra", "received Abra")), "")
   F.check("abra_with_120: exactly 120 coins taken", coins() == 0, "coins=" .. coins())
   F.check("abra_with_120: Abra joins the party", party() == 2 and monSpecies(S.gParties + S.Pokemon.size) == SPECIES_ABRA,
     "party=" .. party())

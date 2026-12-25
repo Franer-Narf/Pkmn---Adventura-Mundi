@@ -104,6 +104,12 @@ bool8 SetCB2WhiteOut(void)
     return FALSE;
 }
 
+bool8 SetCB2BugContestWhiteOut(void)
+{
+    SetMainCallback2(CB2_BugContestWhiteOut);
+    return FALSE;
+}
+
 bool8 EnterHallOfFame(void)
 {
     bool8 ribbonState;

@@ -1,13 +1,14 @@
 -- Poison and burns hurt outside battle, and what people say about poison must match.
 --
--- OW_POISON_DAMAGE is GEN_4 and OW_BURN_DAMAGE is on: while the player walks, poison takes 1 HP every
--- four steps and a burn 1 HP every eight (src/field_poison.c). Nobody faints: at 1 HP the POKéMON
--- stays there, a message says so and the status is gone.
+-- OW_POISON_DAMAGE is GEN_3 and OW_BURN_DAMAGE is on: while the player walks, poison takes 1 HP every
+-- four steps and a burn 1 HP every eight (src/field_poison.c), until the POKéMON faints. When the
+-- whole team is down, the player whites out.
 --
 -- The suite gives a poisoned, a burned and a fainted-but-poisoned POKéMON (status written the way a
--- battle leaves it), walks with real input and checks the HP of each one step by step, then both
--- messages. After that it talks to the Petalburg, Vermilion and Cherrygrove NPCs. Oracle: their
--- lines, read from gStringVar4, name poison and say that it hurts while walking, not that it kills.
+-- battle leaves it), walks with real input and checks the HP of each one step by step, then how each
+-- status makes a POKéMON faint, then the Petalburg, Vermilion and Cherrygrove NPCs, whose lines, read
+-- from gStringVar4, must say that walking with a poisoned POKéMON makes it faint. Last, a burn takes
+-- the last HP of the team, which must white out, come back healed and hand control over.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -120,7 +121,7 @@ local function pace()
   return F.step(heading)
 end
 
--- Walks until the message about the last HP appears and closes it. Returns the text and the steps.
+-- Walks until the message about the fainted POKéMON appears and closes it. Returns the text and the steps.
 local function walkToMessage(word, tag)
   for i = 1, 2 * BURN_STEPS do
     pace(); F.idle(20)
@@ -161,27 +162,29 @@ F.run(function()
   F.check("both are still poisoned and burned", status(0) == STATUS1_POISON and status(1) == STATUS1_BURN)
   F.check("the fainted POKéMON stays at 0 HP", hp(2) == 0, "hp=" .. hp(2))
 
+  F.check("the fainted POKéMON is not poisoned any more", status(2) == 0)
+
   afflict(2, 0, 20)
   afflict(1, 0)
-  afflict(0, STATUS1_POISON, 3)
+  afflict(0, STATUS1_POISON, 2)
   resetSteps()
-  local shown, count, text = walkToMessage("The poison faded away", "poison_message")
-  F.check("poison: the message appears at 1 HP, on step 8", shown and count == 2 * POISON_STEPS, count .. ": " .. text)
-  F.check("poison: 1 HP left and cured", hp(0) == 1 and status(0) == 0, hp(0) .. "/" .. status(0))
-  afflict(1, STATUS1_BURN, 2)
+  local shown, count, text = walkToMessage("fainted", "poison_message")
+  F.check("poison: the POKéMON faints on step 8", shown and count == 2 * POISON_STEPS, count .. ": " .. text)
+  F.check("poison: 0 HP and no status", hp(0) == 0 and status(0) == 0, hp(0) .. "/" .. status(0))
+  afflict(1, STATUS1_BURN, 1)
   resetSteps()
-  shown, count, text = walkToMessage("The burn faded away", "burn_message")
-  F.check("burn: the message appears at 1 HP, on step 8", shown and count == BURN_STEPS, count .. ": " .. text)
-  F.check("burn: 1 HP left and cured", hp(1) == 1 and status(1) == 0, hp(1) .. "/" .. status(1))
+  shown, count, text = walkToMessage("fainted", "burn_message")
+  F.check("burn: the POKéMON faints on step 8", shown and count == BURN_STEPS, count .. ": " .. text)
+  F.check("burn: 0 HP and no status", hp(1) == 0 and status(1) == 0, hp(1) .. "/" .. status(1))
   local after0, after1 = hp(0), hp(1)
   for _ = 1, BURN_STEPS do pace() end
-  F.check("cured POKéMON lose nothing more", hp(0) == after0 and hp(1) == after1 and hp(2) == 20)
+  F.check("nobody else loses HP and there is no white out", hp(0) == after0 and hp(1) == after1 and hp(2) == 20
+    and F.grp() == PETALBURG_MART_G and F.mapn() == PETALBURG_MART_M)
 
   F.check("walk to the Petalburg Mart man", F.route({ { 9, 7 }, { 9, 5 } }, "petalburg_man"), where())
   local t = talkUntilControl("Up", "petalburg_man")
   F.check("Petalburg: the poison advice was read", t:find("ANTIDOTES", 1, true) ~= nil, t)
-  F.check("Petalburg: poison hurts while walking and does not kill", t:find("keeps losing HP as you walk", 1, true) ~= nil
-    and not t:find("faint", 1, true), t)
+  F.check("Petalburg: walking makes it faint", t:find("lose HP until it faints", 1, true) ~= nil, t)
 
   F.check("warp to the Vermilion Pokemon Center", F.warpTo(0, 4, 3, 0, 0, 1, 0, 0, 0, VERMILION_PC_G, VERMILION_PC_M, "vermilion_pc"))
   instantText()
@@ -204,15 +207,34 @@ F.run(function()
     end
   end
   F.check("Vermilion: the poison story was read", t:find("was poisoned", 1, true) ~= nil, t)
-  F.check("Vermilion: lost HP on the way, without fainting", t:find("lost HP all the way", 1, true) ~= nil
-    and not t:find("fainted", 1, true), t)
+  F.check("Vermilion: it fainted while walking", t:find("while we were walking", 1, true) ~= nil, t)
 
   F.check("warp to the Cherrygrove Mart", F.warpTo(0, 7, 7, 0, 0, 1, 0, 0, 0, CHERRYGROVE_MART_G, CHERRYGROVE_MART_M, "cherrygrove_mart"))
   instantText()
   F.check("walk to the Cherrygrove boy", F.route({ { 4, 5 } }, "cherrygrove_boy"), where())
   t = talkUntilControl("Left", "cherrygrove_boy")
   F.check("Cherrygrove: the poison story was read", t:find("poisoned my", 1, true) ~= nil, t)
-  F.check("Cherrygrove: left with 1 HP, without fainting", t:find("only 1 HP", 1, true) ~= nil
-    and not t:find("fainted", 1, true), t)
+  F.check("Cherrygrove: it fainted from walking on", t:find("kept going", 1, true) ~= nil and t:find("fainted", 1, true) ~= nil, t)
+
+  -- The last POKéMON standing faints from a burn.
+  F.check("control before the white out", backToControl())
+  afflict(0, 0, 0); afflict(1, 0, 0); afflict(2, STATUS1_BURN, 1)
+  F.w16(F.sb1() + S.SaveBlock1.vars + (VAR_POISON_STEP_COUNTER - 0x4000) * 2, BURN_STEPS - 1)
+  local whited, fainted, healed = false, false, false
+  if not F.step("Down") then F.step("Right") end
+  for i = 1, 3000 do
+    if i % 8 == 0 and F.reportCrash("whiteout") then break end
+    local text4 = decode(S.gStringVar4)
+    if text4:find("fainted", 1, true) and not fainted then fainted = true; F.idle(40); F.shot("last_faints") end
+    if text4:find("whited out", 1, true) and not whited then whited = true; F.idle(60); F.shot("whiteout") end
+    healed = hp(0) > 1 and hp(1) > 1 and hp(2) > 1
+    if healed and hasControl() then break end
+    if i % 30 == 0 then F.press("A", 2) else F.idle(1) end
+  end
+  F.check("the last POKéMON faints and the player whites out", fainted and whited)
+  F.check("the team comes back healed", healed and status(2) == 0, string.format("%d/%d/%d", hp(0), hp(1), hp(2)))
+  F.check("out of the Mart and in control", backToControl()
+    and not (F.grp() == CHERRYGROVE_MART_G and F.mapn() == CHERRYGROVE_MART_M), where())
+  F.shot("after_whiteout")
   F.finish()
 end)

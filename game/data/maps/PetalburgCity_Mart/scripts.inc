@@ -76,7 +76,8 @@ PetalburgCity_Mart_Text_RepelIsUseful:
 PetalburgCity_Mart_Text_TakeSomeAntidotesWithYou:
 	.string "Do you have any ANTIDOTES with\n"
 	.string "you?\p"
-	.string "A poisoned POKéMON keeps losing HP\n"
-	.string "as you walk, even after a battle.\p"
+	.string "If you walk around with a poisoned\n"
+	.string "POKéMON, it will lose HP until it\l"
+	.string "faints.\p"
 	.string "Take some ANTIDOTES with you.$"
 
