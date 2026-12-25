@@ -13,6 +13,7 @@
 #include "battle_controllers.h"
 #include "move.h"
 #include "regions.h"
+#include "trainer_scaling.h"
 #include "constants/battle_move_resolution.h"
 
 static void ValidateBattlers(void);
@@ -542,7 +543,7 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
         calledMove = GetAssistMove();
         break;
     case EFFECT_NATURE_POWER:
-        calledMove = GetNaturePowerMove();
+        calledMove = GetNaturePowerMove(gBattlerAttacker);
         battleScript = BattleScript_NaturePowerAttackstring;
         break;
     case EFFECT_SLEEP_TALK:
@@ -5153,7 +5154,8 @@ static enum Move GetAssistMove(void)
     return move;
 }
 
-enum Move GetNaturePowerMove(void)
+// A Pokémon too young for the attack of the place uses a weaker one, so Nature Power isn't an early Earthquake.
+enum Move GetNaturePowerMove(enum BattlerId battler)
 {
     enum Move move = gBattleEnvironmentInfo[gBattleEnvironment].naturePower;
     if (gFieldStatuses & STATUS_FIELD_MISTY_TERRAIN)
@@ -5167,6 +5169,8 @@ enum Move GetNaturePowerMove(void)
     else if (gBattleEnvironmentInfo[gBattleEnvironment].naturePower == MOVE_NONE)
         move = B_NATURE_POWER_MOVES >= GEN_4 ? MOVE_TRI_ATTACK : MOVE_SWIFT;
 
+    if (!IsMoveNaturalAtLevel(move, gBattleMons[battler].level))
+        move = IsMoveNaturalAtLevel(MOVE_SWIFT, gBattleMons[battler].level) ? MOVE_SWIFT : MOVE_POUND;
     return move;
 }
 

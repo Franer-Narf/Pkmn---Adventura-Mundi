@@ -27,6 +27,27 @@ SINGLE_BATTLE_TEST("Nature power plays a move correctly in any background")
     }
 }
 
+SINGLE_BATTLE_TEST("Nature Power uses a weaker attack while the user is too young for the one of the place")
+{
+    u32 level;
+    enum Move move;
+
+    PARAMETRIZE { level = 8;  move = MOVE_POUND; }
+    PARAMETRIZE { level = 13; move = MOVE_POUND; }
+    PARAMETRIZE { level = 14; move = MOVE_SWIFT; }
+    PARAMETRIZE { level = 37; move = MOVE_SWIFT; }
+    PARAMETRIZE { level = 38; move = MOVE_TRI_ATTACK; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_LOTAD) { Level(level); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_NATURE_POWER); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, move, opponent);
+    }
+}
+
 #if B_UPDATED_MOVE_FLAGS >= GEN_6
 DOUBLE_BATTLE_TEST("Nature Power can target ally (Gen6+)")
 {

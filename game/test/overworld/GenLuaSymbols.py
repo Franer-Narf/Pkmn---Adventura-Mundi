@@ -59,7 +59,7 @@ WANT = [
     "BattleMainCB2", "SetActionsAndBattlersTurnOrder", "CB2_QuitRecordedBattle", "CB2_FrontierPass",
     # FrontierRecordedBattle.lua: each battler's recorded byte count and the bytes that did not fit.
     "sBattlerRecordSizes", "sDroppedRecordBytes",
-    "gProtectStructs", "gChosenMoveByBattler", "gLastMoves",
+    "gProtectStructs", "gChosenMoveByBattler", "gLastMoves", "gCurrentMove",
     "gBattleTypeFlags", "gBattlersCount", "gBattleOutcome", "gBattleMons", "gBattleHistory",
     # Issue #120 playtests A/B. gDisplayedStringBattle is the expanded battle line
     # (u8[425]); CatchTutorial pokeStrs it for "old man" vs "WALLY". gNumSafariBalls
@@ -494,7 +494,7 @@ OFFSETS_LUA = """  -- struct offsets (ABI-fixed; verify with an offsetof probe i
   DexNavSearch = { monLevel = 15, tileX = 18, tileY = 20 },
   BoxPokemon   = { size = 80 },
   ProtectStruct= { size = 12, palaceUnableToUseMove = 0x4000 },
-  BattlePokemon= { size = 140, attack = 2, spAttack = 8, moves = 12, pp = 37, hp = 42, maxHP = 46, status1 = 80 },
+  BattlePokemon= { size = 140, attack = 2, spAttack = 8, moves = 12, pp = 37, hp = 42, level = 44, maxHP = 46, status1 = 80 },
   BattleScripting = { battleStyle = 29 },
   AiThinkingStruct = { aiFlags = 20 },
   BattlePresentation = { dayPalette = 16, tintWithTime = 22, time = 24 },

@@ -905,7 +905,7 @@ struct SimulatedDamage AI_CalcDamage(enum Move move, enum BattlerId battlerAtk, 
 
     if (moveEffect == EFFECT_NATURE_POWER)
     {
-        move = baseMove = GetNaturePowerMove();
+        move = baseMove = GetNaturePowerMove(battlerAtk);
         moveEffect = GetMoveEffect(move);
     }
 
@@ -3192,7 +3192,7 @@ bool32 HasDamagingMoveOfType(enum BattlerId battler, enum Type type)
                 return TRUE;
             if (GetMoveType(moves[moveIndex]) == type)
                 return TRUE;
-            if (GetMoveEffect(moves[moveIndex]) == EFFECT_NATURE_POWER && GetMoveType(GetNaturePowerMove()) == type)
+            if (GetMoveEffect(moves[moveIndex]) == EFFECT_NATURE_POWER && GetMoveType(GetNaturePowerMove(battler)) == type)
                 return TRUE;
         }
     }

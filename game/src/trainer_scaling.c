@@ -18,6 +18,7 @@
 #define MAX_GROWTH_TARGETS             8
 #define FIRST_SPECIAL_EVOLUTION_LEVEL  30  // With a stone, a trade or friendship
 #define SECOND_SPECIAL_EVOLUTION_LEVEL 36
+#define NATURAL_MOVE_MARGIN            10  // Levels below its natural average from which a move is out of place
 #define OUTGROWN_MOVES_LEVELS          10  // Levels above the original from which written moves are replaced
 #define TRAINER_STRONG_MOVES           3   // Attacks of different types; the other slot may keep a status move
 
@@ -55,6 +56,7 @@ static const struct TrainerTierRule sTrainerTierRules[] =
 };
 
 #include "data/trainer_extra_mons.h"
+#include "data/move_natural_levels.h"
 
 // Chances, in percent, of one, two, three and four extra Pokémon.
 static const u8 sExtraMonChances[MAX_TRAINER_EXTRA_MONS] = {15, 40, 35, 10};
@@ -530,6 +532,30 @@ enum Species GetGrownSpecies(enum Species species, u32 level, u32 personality)
     return species;
 }
 
+// Whether a level is close to the one at which species usually learn a move, or past it.
+bool32 IsMoveNaturalAtLevel(enum Move move, u32 level)
+{
+    return level + NATURAL_MOVE_MARGIN > sMoveNaturalLevels[move] || sMoveNaturalLevels[move] == 0;
+}
+
+// Its own learnset sets the pace, except for the moves of any strength that evolved species relearn at level 1.
+static bool32 CanTrainerMonKnowMove(enum Species species, enum Move move, u32 level)
+{
+    if (IsMoveNaturalAtLevel(move, level))
+        return TRUE;
+    for (enum Species form = species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(form);
+
+        for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+        {
+            if (learnset[i].move == move && learnset[i].level > 1 && learnset[i].level <= level)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 // Attacks that need luck, a setup or several turns to be worth their power.
 static bool32 IsUnreliableTrainerMove(enum Move move)
 {
@@ -640,14 +666,17 @@ static void FindBestTrainerMove(struct TrainerMoveSearch *search, u32 level, boo
 
         for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
         {
-            if (learnset[i].level <= level)
+            if (learnset[i].level <= level && (learnset[i].level > 1 || IsMoveNaturalAtLevel(learnset[i].move, level)))
                 ConsiderTrainerMove(search, learnset[i].move, maxPower);
         }
     }
 
     const u16 *teachable = GetSpeciesTeachableLearnset(search->species);
     for (u32 i = 0; teachable[i] != MOVE_UNAVAILABLE; i++)
-        ConsiderTrainerMove(search, teachable[i], min(maxPower, limit->taught));
+    {
+        if (IsMoveNaturalAtLevel(teachable[i], level))
+            ConsiderTrainerMove(search, teachable[i], min(maxPower, limit->taught));
+    }
 }
 
 // Its strongest attacks of different types, in place of its least useful moves.
@@ -708,6 +737,24 @@ static void ImproveWrittenMoves(struct Pokemon *mon, enum Species species, u32 l
     }
 }
 
+// Its latest moves by level, without the ones that are out of place, unless it has no others.
+static void GiveTrainerMonLevelMoves(struct Pokemon *mon, enum Species species, u32 level)
+{
+    enum Move kept[MAX_MON_MOVES] = {MOVE_NONE};
+    u32 count = 0;
+
+    GiveMonInitialMoveset(mon);
+    for (u32 slot = 0; slot < MAX_MON_MOVES; slot++)
+    {
+        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + slot);
+
+        if (move != MOVE_NONE && CanTrainerMonKnowMove(species, move, level))
+            kept[count++] = move;
+    }
+    for (u32 slot = 0; slot < MAX_MON_MOVES && count != 0; slot++)
+        SetMonMoveSlot(mon, kept[slot], slot);
+}
+
 static bool32 HasInitialMoveset(struct Pokemon *mon)
 {
     struct Pokemon initial = *mon;
@@ -743,7 +790,7 @@ void GrowTrainerMon(struct Pokemon *mon, u32 authoredLevel, bool32 hasInitialMov
     }
     if (hasInitialMoveset || level >= authoredLevel + OUTGROWN_MOVES_LEVELS)
     {
-        GiveMonInitialMoveset(mon);
+        GiveTrainerMonLevelMoves(mon, grown, level);
         TeachStrongestMoves(mon, grown, level, isLeader);
     }
     else

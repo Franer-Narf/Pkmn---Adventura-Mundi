@@ -1,3 +1,7 @@
+## Ataques acordes al nivel
+
+Los entrenadores ya no reciben por MT o tutor ataques muy por encima de su nivel. Adaptación deja de convertirse en Terremoto con nivel bajo, también en los Pokémon salvajes y del jugador. Es la v2.2. [Informe](DIFICULTAD.md#pokémon-de-los-entrenadores)
+
 ## Textos en castellano repasados
 
 Se han vuelto a leer los textos propios del juego y cambian unos 600. Los avisos usan un solo pasado («ha usado», «ha recibido»), los nombres en mayúsculas se escriben siempre igual, desaparecen restos de inglés («Pase del Hub» es ahora «Pase Mundial») y suenan naturales las frases que eran literales. Entra en la v2.2. [Informe](REVISION_ESPANOL.md#lectura-de-la-v22)

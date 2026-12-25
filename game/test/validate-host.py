@@ -25,6 +25,7 @@ CHECKS = (
     ("ValidateLandings.py",),
     ("ValidateAmbientBlockers.py",),
     ("../../tools/mapjson/GenObstacleTable.py", "--check"),
+    ("../../tools/learnset_helpers/make_move_natural_levels.py", "--check"),
     ("ValidateDoorAnims.py", "--max", "0"),
     ("ValidateTilesetAnimBounds.py",),
     ("ValidateTilesetPalettes.py",),
