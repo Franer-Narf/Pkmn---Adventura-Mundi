@@ -284,7 +284,10 @@ local function encounters(tag, sx, sy, toGrass)
   if not F.check(tag .. ": walks onto the stubble", goTo(sx, sy), string.format("at %d,%d", F.pos())) then return false end
   local onStubble, onGrass, stubbleSteps, contact, blocked, shot = 0, 0, 0, 0, 0, false
   local dir = toGrass
-  for _ = 1, 160 do
+  for i = 1, 400 do
+    -- Overworld Pokemon that reach the player also restart the steps without encounters. If they keep
+    -- the grass from starting a battle of its own, no new ones appear.
+    if i == 100 then F.holdWildSpawns() end
     local res, moved, scripted = walk(dir)
     local x, y = F.pos()
     local onS = x == sx and y == sy
@@ -306,6 +309,7 @@ local function encounters(tag, sx, sy, toGrass)
     if onS then dir = toGrass else dir = OPPOSITE[toGrass] end
     if onGrass >= 1 and stubbleSteps >= 40 then break end
   end
+  F.holdWildSpawns(false)
   goTo(sx, sy)
   F.L(string.format("%s: %d steps onto stubble, %d step battles on stubble, %d on grass, %d by an overworld Pokemon",
     tag, stubbleSteps, onStubble, onGrass, contact))

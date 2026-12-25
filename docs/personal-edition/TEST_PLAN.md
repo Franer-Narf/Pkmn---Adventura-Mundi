@@ -4,7 +4,7 @@
 
 ## Veneno y quemaduras fuera del combate
 
-`FieldPoisonText.lua` comprueba los PS paso a paso, cómo se debilita un Pokémon con cada estado, los diálogos y la caída del equipo entero. `BugContestFieldFaint.lua` es nuevo y obligatorio, y la lista queda en 425 recorridos obligatorios. `test/field_poison.c` es nuevo y tiene cinco pruebas. `TowerMultiRoomMenu`, `TowerMultiRoomBoxes` y `GoldenrodPrizeClerk` se adaptan a los textos españoles de la v2.2. [Informe](VENENO_Y_QUEMADURAS.md)
+`FieldPoisonText.lua` comprueba los PS paso a paso, cómo se debilita un Pokémon con cada estado, los diálogos y la caída del equipo entero. `BugContestFieldFaint.lua` es nuevo y obligatorio, y la lista queda en 425 recorridos obligatorios. `test/field_poison.c` es nuevo y tiene cinco pruebas. Seis recorridos se adaptan a los textos y los tiempos de la v2.2. [Cuáles](REVISION_ESPANOL.md#resultado-de-los-recorridos) [Informe](VENENO_Y_QUEMADURAS.md)
 
 ## Entrenadores más difíciles
 

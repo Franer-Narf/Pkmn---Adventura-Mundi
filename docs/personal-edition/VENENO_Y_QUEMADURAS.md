@@ -44,5 +44,6 @@ El guardado no cambia.
 | `BugContestFieldFaint`, en las dos ROM | Pasa en las dos |
 | `make check TESTS="test/field_poison.c"` | 5 de 5 |
 | `validate-host.py`, `check.py` y `widths.py` | 45 de 45, PASS y PASS |
+| Los 425 recorridos obligatorios, en la ROM española con los textos y los ataques de la v2.2 | [Pasan todos](REVISION_ESPANOL.md#resultado-de-los-recorridos) |
 
 No se ha visto en el emulador la caída del equipo entero dentro de la Sierpe, la Pirámide o la Colina Entrenador. Falta que Franer lo pruebe en partida.

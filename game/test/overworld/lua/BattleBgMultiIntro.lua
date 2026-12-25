@@ -145,7 +145,9 @@ F.run(function()
       arrived = true
       break
     end
-    if i % 40 == 1 then joypad.set({ A = true }) else joypad.set({}) end
+    -- With control back, A would talk to the attendant again.
+    local there = F.grp() == FRONTIER and F.mapn() == PARTNER_ROOM and F.r8(S.sLockFieldControls) == 0
+    if i % 40 == 1 and not there then joypad.set({ A = true }) else joypad.set({}) end
     emu.frameadvance()
   end
   if not F.check("reached the partner room in control", arrived, where()) then F.finish(); return end
