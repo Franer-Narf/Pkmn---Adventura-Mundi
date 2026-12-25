@@ -69,7 +69,26 @@ Eco conserva su ropa original y ya no se cambia el aspecto con «censurado».
 
 Las partidas no cambian de formato. `VAR_PLAYER_PALETTE` guarda 24 para la cuarta opción y 30 para la quinta. Una partida que ya usaba a la chica de Hoenn o al chico de Johto vuelve a mostrar a Aura o a Eco, y «censurada» de blanco y «censurado» se eligen en el armario. Hay armarios en la habitación del protagonista en Villa Raíz, desde la v1.7, en el Hub, al que se llega tras ganar la Liga de Hoenn, y en el chalé.
 
-El armario de Villa Raíz ocupa el sitio del mapa de la pared, que no se podía leer. La habitación del rival tiene otro, que solo muestra un texto. Los dos son personajes del mapa (`OBJ_EVENT_GFX_WARDROBE`, el mismo dibujo del Hub), así que no cambian los gráficos de la casa.
+El armario de Villa Raíz ocupa el sitio del mapa de la pared, que no se podía leer. La habitación del rival tiene otro, que solo muestra un texto. Los dos son personajes del mapa (`OBJ_EVENT_GFX_WALL_WARDROBE` desde la v2.0, con el mismo dibujo del Hub), así que no cambian los gráficos de la casa.
+
+## Retoques de la v2.0
+
+Pedidos por Franer el 25 de diciembre de 2026.
+
+**Armarios de Villa Raíz.** Se pintaban dentro de la casilla de la pared, así que quedaban colgados por encima del suelo y rozaban el techo. `OBJ_EVENT_GFX_WALL_WARDROBE` usa el mismo dibujo, 8 píxeles más abajo y sin sombra, y las patas quedan a la altura del televisor y la mesa. La casilla que ocupa y la forma de usarlo no cambian. El del Hub está en medio de la sala y sigue igual. Una partida guardada dentro de la habitación con la v1.9 enseña el armario en su sitio antiguo hasta que se sale y se vuelve a entrar, porque el juego guarda los personajes del mapa.
+
+**Pantalla del nombre.** El muñeco que camina junto al nombre salía de los gráficos del rival, que no conocen las apariencias, y siempre era Bruno o Aura. Ahora sale de los del jugador (`NamingScreen_CreatePlayerIcon`, en `src/naming_screen.c`).
+
+| Prueba, en la ROM española | Resultado |
+|---|---|
+| `NamingScreenLook` (nueva), las nueve apariencias: teclado, pantalla de Abedul y primer mapa | 81 de 81, también en la ROM para jugar. En la v1.9 fallan las siete que no son de Hoenn |
+| `PlayerAppearance`, las nueve apariencias | 55 de 55 cada una |
+| `PersonalNameTyped`, `HubWardrobeSprite`, `VerifyBedroomPC` | 48 de 48, 9 de 9 y 77 de 77 |
+| `OutfitPickerStress`, `OutfitTransitionMash`, `HoennIntroClock` | 18 de 18, 52 de 52 y 8 de 8 |
+| `FrontEndSoftReset`, `StoryProgress`, `SmokeBoot` | 74 de 74, 31 de 31 y 10 de 10 |
+| Partida de la v1.9 guardada en la habitación: continuar, guardar y volver a continuar | Conserva nombre, apariencia y equipo |
+
+También se ha visto en el emulador responder «No» al nombre y elegir otro género y otra apariencia. La lista completa de recorridos no se ha repetido con este cambio.
 
 ## Dónde está
 

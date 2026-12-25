@@ -5234,3 +5234,11 @@ nobody on screen is left without a palette. Screenshots of each map. It runs on 
 The Hoenn League shop charges 1.15 times the usual price and stocks the Max Revive. It asks for each
 of the eight items with real input and reads the running cost, buys one Max Revive, and checks that a
 Lilycove counter still charges the usual price. It runs on both ROMs.
+
+### `NamingScreenLook.lua`
+
+The name keyboard of a new game must show the look chosen a moment before. Its walking figure came
+from the rival's graphics, so it was always the Hoenn boy or girl. For each of the nine looks, with
+real input, the suite compares the figure and its palette with the look's own, and then checks
+Birch's screen and the first map. `PW_GENDER` and `PW_LOOK` select a case. Measured **81/81** fixed
+and **67/81** on the v1.9 ROM. It runs on both ROMs.

@@ -463,3 +463,4 @@ BattleNetForfeit	lua/BattleNetForfeit.lua	fresh	0	required
 WeatherHoennKanto	lua/WeatherHoennKanto.lua	fresh	0	required
 HeadbuttHoennKanto	lua/HeadbuttHoennKanto.lua	fresh	0	required
 HikerColours	lua/HikerColours.lua	fresh	0	required
+NamingScreenLook	lua/NamingScreenLook.lua	fresh	0	required

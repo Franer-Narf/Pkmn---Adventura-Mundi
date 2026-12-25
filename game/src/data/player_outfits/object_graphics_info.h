@@ -1086,6 +1086,43 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wardrobe = {
     .anims = sAnimTable_Inanimate,
     .images = sPicTable_Wardrobe,
 };
+// A wardrobe against a wall. Its tile is the wall's, so it is drawn half a tile lower to stand on the floor
+// in line with the rest of the furniture.
+static const struct Subsprite sOamTable_WallWardrobe[] = {
+    {
+        .x = -8,
+        .y = -8,
+        .shape = SPRITE_SHAPE(16x32),
+        .size = SPRITE_SIZE(16x32),
+        .tileOffset = 0,
+        .priority = 2
+    }
+};
+static const struct SubspriteTable sOamTables_WallWardrobe[] = {
+    {},
+    {ARRAY_COUNT(sOamTable_WallWardrobe), sOamTable_WallWardrobe},
+    {ARRAY_COUNT(sOamTable_WallWardrobe), sOamTable_WallWardrobe},
+    {ARRAY_COUNT(sOamTable_WallWardrobe), sOamTable_WallWardrobe},
+    {ARRAY_COUNT(sOamTable_WallWardrobe), sOamTable_WallWardrobe},
+    {ARRAY_COUNT(sOamTable_WallWardrobe), sOamTable_WallWardrobe}
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WallWardrobe = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_WARDROBE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_WallWardrobe,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_Wardrobe,
+};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WeddingAri = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_ARI_COAT,
