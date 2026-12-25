@@ -182,6 +182,7 @@ local function house()
   F.check("and again on the way out", doorFrames("Down", OUTSIDE, 48, 34, "door-out") >= 4)
 
   local said = {}
+  F.holdRandom(1) -- no Rotom in the kitchen: ChaletRotom.lua covers it
   local function furniture(map, x, y, dir, name)
     local message = place(map, x, y) and talk(dir) or nil
     F.L("  " .. name .. ": " .. tostring(message))
@@ -198,6 +199,7 @@ local function house()
     F.check(f[5] .. " has its own text", message ~= nil and not said[message])
     if message then said[message] = true end
   end
+  F.holdRandom(nil)
   furniture(GROUND, 13, 6, "Right", "tv")
   furniture(GROUND, 2, 9, "Up", "corner-shelf")
   F.check("the PC starts from the south", place(GROUND, 3, 9) and talk("Up") ~= nil and B.await(B.unlocked, "B", 1800))

@@ -5041,6 +5041,15 @@ wait held at zero a second one never joins the first, and with the game's own ti
 seconds. One of each place is touched with real input: the battle keeps the species and level shown, and
 running returns to the island. `PW_WILD_SAMPLES` changes the number of arrivals.
 
+### `ChaletRotom.lua`
+
+The Rotom of the chalet's kitchen. The fridge, both halves of the sink, the stove and the cupboard only show
+their text on nine rolls in ten and start a wild battle against Rotom's usual form on the tenth, at a level
+near the party's, with a level 60 and a level 5 party. A hundred touches with the game's own rolls meet it
+between 3 and 22 times. Running, catching it, and Save/Continue leave the kitchen working and it comes back;
+without a Pokemon in the party only the text appears. `F.holdRandom` fixes a roll while the script reads it;
+`PrivateIslandHome.lua` uses it to keep the kitchen quiet while it checks the furniture.
+
 ### Phase 6 residential integration (`PrivateIsland.lua`)
 
 PW_ISLAND_CASE=phase6-residential uses a disposable decorated 6.8 save for conventional banking,

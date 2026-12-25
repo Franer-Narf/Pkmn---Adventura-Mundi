@@ -6,7 +6,7 @@
 
 Pedido por Franer el 24 de diciembre de 2026 como consulta previa y aprobado el mismo día: «Lo apruebo». Entra en la v1.9.
 
-Desde la v2.2 se añaden los iniciales de Sinnoh y Gible en la [Isla Privada](ISLA_PRIVADA.md#pokémon-salvajes), y la Pokédex pasa a 427 entradas, 423 obligatorias. Este informe describe la v1.9.
+Desde la v2.2 se añaden los iniciales de Sinnoh y Gible en la [Isla Privada](ISLA_PRIVADA.md#pokémon-salvajes), y desde la v2.3, [todos los demás que no son legendarios](#los-que-faltaban-v23). La Pokédex nacional tiene 479 entradas, 475 obligatorias. El resto de este informe describe la v1.9.
 
 ## Qué cambia
 
@@ -88,3 +88,61 @@ Quedan tres fallos que ya tiene la v1.8 y que este cambio no toca:
 - `DexNavFogGrass` mide en la ROM inglesa una diferencia de color de 22 en la hierba con niebla al atardecer. En la española pasa.
 
 Varios recorridos esperaban ataques modernos, megapiedras o formas regionales y se han adaptado. Otros dos eran frágiles ante el azar: `CutGrassStubble` no contaba con que un Pokémon salvaje alcanzara al jugador y `OweApproachLatency` no contaba con el Mal de Ojo de Gastly, que impide huir.
+
+## Los que faltaban (v2.3)
+
+Pedido por Franer el 25 de diciembre de 2026: «mete a todos los de la 4° si no son legendarios, y distribuyelos en las 3 regiones, rotom estará en la isla y saldrá de forma aleatoria cuando toques la cocina de la casa». Después precisa: «Rotom en su forma normal», «que se ubiquen en zonas con sentido según su tipo» y «La pokedex de Hoenn se mantiene con las mismas condiciones para poder viajar al otro continente, los de la gen 4 se añaden a la nacional».
+
+Son 27 familias y 52 Pokémon. La cifra es la frecuencia con la que salen en cada zona.
+
+| Pokémon | Tipo | Dónde sale |
+|---|---|---|
+| **Hoenn** | | |
+| Shinx | Eléctrico | Rutas 110 y 118 y Malvalanova, 10 % |
+| Buizel | Agua | Al surfear en las rutas 117, 118, 119 y 120, 30 % |
+| Shellos oeste, rosa | Agua | Costa de las rutas 103 y 115, 10 % |
+| Shellos este, azul | Agua | Costa de las rutas 110, 5 %, y 118, 10 % |
+| Finneon | Agua | Al surfear en las rutas 105 a 109, 5 %, y 124 a 127, 30 % |
+| Hippopotas | Tierra | Desierto de la ruta 111 y Torre Espejismo, 10 % |
+| Skorupi | Veneno y Bicho | Desierto de la ruta 111 y Torre Espejismo, 10 % |
+| Cranidos y Shieldon | Roca | Gruta Desértica, que se abre tras la Liga de Hoenn, 10 % cada uno |
+| Riolu | Lucha | Cueva Granito, 10 % |
+| Carnivine | Planta | Selva de las rutas 119 y 120, 10 % |
+| **Johto** | | |
+| Starly | Normal y Volador | Ruta 29, 20 %, y rutas 32 y 46, 10 % |
+| Kricketot | Bicho | Rutas 30 y 31 y Encinar, 10 % |
+| Burmy | Bicho | Rutas 36 y 37 y Encinar, 10 % |
+| Combee | Bicho y Volador | Parque Nacional y ruta 35, 10 % |
+| Cherubi | Planta | Rutas 38 y 39, 10 % |
+| Buneary | Normal | Rutas 34 y 43, 10 % |
+| Bronzor | Acero y Psíquico | Torre Hojalata, de la segunda planta a la novena, y Monte Mortero, 10 % |
+| Snover y Abomasnow | Planta y Hielo | Nieve del Monte Plateado, 5 % y 4 %. Snover sale también en la Cueva Cardumen de Hoenn, en la sala helada con marea baja, y en la Cueva Glaciada de Kanto, 10 % |
+| **Kanto** | | |
+| Bidoof | Normal | Rutas 1, 2 y 22, 10 % |
+| Pachirisu | Eléctrico | Bosque Verde y Central de energía, 10 % |
+| Glameow | Normal | Rutas 5, 6 y 7, 10 % |
+| Stunky | Veneno y Siniestro | Mansión Pokémon y ruta 16, 10 % |
+| Drifloon | Fantasma y Volador | Rutas 8, 10 y 12 y plantas tercera y cuarta de la Torre Pokémon, 10 % |
+| Spiritomb | Fantasma y Siniestro | Plantas quinta a séptima de la Torre Pokémon, 4 % |
+| Croagunk | Veneno y Lucha | Rutas 13, 14 y 15, 10 % |
+| Chatot | Normal y Volador | Costa de las rutas 17 y 18 y Puente Unión, 10 % |
+| **Isla Privada** | | |
+| Rotom | Eléctrico y Fantasma | Nevera, fregadero, cocina y armario de la casa, una de cada diez veces |
+
+- **Evoluciones.** Las demás especies se consiguen evolucionando. Riolu evoluciona de día y con amistad, Buneary con amistad, Combee solo si es hembra y Burmy en Wormadam si es hembra y en Mothim si es macho.
+- **Nadie desaparece.** Cada nuevo ocupa un hueco de un Pokémon que ya salía en otro de la misma zona.
+- **Niveles.** Siguen la regla del resto del juego: cerca de la media del equipo, hasta el 15 en los que no han evolucionado.
+- **Rotom.** Después del texto del mueble saltan chispas y empieza el combate. Se puede huir o capturar, y vuelve a salir siempre. Solo existe la forma normal.
+- **Pokédex.** Los 52 van en la nacional, que pasa de 427 a 479 entradas, 475 obligatorias. La de Hoenn sigue en 211. Para viajar hace falta lo mismo que antes: ganar la Liga de Hoenn y capturar 106 de esas 211.
+
+**Ruta Helada.** En sus cinco plantas no salta ningún Pokémon al caminar, tampoco en la v2.2: el suelo no está marcado como zona de encuentros, aunque la tabla existe. Por eso Snover no está ahí. No se ha tocado, y queda para que Franer decida.
+
+**Dónde está**
+
+- `src/data/wild_encounters.json`: los huecos de cada zona.
+- `include/config/species_enabled.h`: las 27 familias. `ValidateGen13.py` las acepta por su nombre y rechaza cualquier otra.
+- `data/maps/PrivateIsland_Chalet1F/scripts.inc`: los muebles de la cocina. `PrivateIsland_ScrScaleRotom`, en `src/private_island.c`, da a Rotom el nivel de un salvaje normal.
+
+El guardado no cambia.
+
+@@TESTS@@

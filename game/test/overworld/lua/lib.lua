@@ -376,6 +376,24 @@ function M.new(S, name, opts)
     end
   end
 
+  -- Every Random() returns the value while it is held; nil lets the game roll again. Only for the
+  -- moment of one roll: creating a Pokemon with it can loop forever.
+  local heldRoll, rollHook
+  function self.holdRandom(value)
+    heldRoll = value
+    if rollHook then return end
+    rollHook = true
+    local advance = emu.frameadvance
+    emu.frameadvance = function()
+      if heldRoll then
+        for i = 0, 2 do w32(S.gRngValue + 4 * i, 0) end
+        w32(S.gRngValue + 12, heldRoll << 16)
+        w8(S.sRngLoopUnlocked, 0)
+      end
+      advance()
+    end
+  end
+
   -- greedy axis-first walk to a tile (verify the target is walkable first — it is NOT a pathfinder)
   local function leg(tx, ty)
     for _ = 1, 80 do
