@@ -3895,26 +3895,44 @@ static void Task_HandleSelectionMenuInput(u8 taskId)
     u8 rows = GetVisibleSelectionRows();
     u8 cursor = Menu_GetCursorPos();
     u8 *offset = &sPartyMenuInternal->actionOffset;
+    // A list taller than the window scrolls at its edges, and both ends lead to each other.
     if (count > rows && !JOY_NEW(A_BUTTON | B_BUTTON))
     {
-        if (JOY_REPEAT(DPAD_ANY) == DPAD_UP && cursor == 0 && *offset > 0)
+        u8 lastOffset = count - rows;
+
+        if (JOY_REPEAT(DPAD_ANY) == DPAD_UP && cursor == 0)
         {
-            --*offset;
+            if (*offset > 0)
+            {
+                --*offset;
+            }
+            else
+            {
+                *offset = lastOffset;
+                cursor = rows - 1;
+            }
             DrawSelectionActions(cursor);
             PlaySE(SE_SELECT);
             return;
         }
-        if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN && cursor == rows - 1 && *offset + rows < count)
+        if (JOY_REPEAT(DPAD_ANY) == DPAD_DOWN && cursor == rows - 1)
         {
-            ++*offset;
+            if (*offset < lastOffset)
+            {
+                ++*offset;
+            }
+            else
+            {
+                *offset = 0;
+                cursor = 0;
+            }
             DrawSelectionActions(cursor);
             PlaySE(SE_SELECT);
             return;
         }
     }
 
-    s8 input = count <= 3 || count > rows
-             ? Menu_ProcessInputNoWrapAround_other() : ProcessMenuInput_other();
+    s8 input = ProcessMenuInput_other();
     gTasks[taskId].data[0] = *offset + Menu_GetCursorPos();
     if (input == MENU_NOTHING_CHOSEN)
         return;
