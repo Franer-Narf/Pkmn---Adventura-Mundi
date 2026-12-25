@@ -297,7 +297,7 @@ static const u8 gText_ContinueMenuBadges[] = _("BADGES");
 // The fallback below covers a source drop with no .git, and it is what clangd sees
 // when it parses this file through compile_flags.txt, which carries no -DPW_VERSION.
 #ifndef PW_VERSION
-#define PW_VERSION "v2.1"
+#define PW_VERSION "v2.2"
 #endif
 
 static const u8 sText_BuildStamp[] = _(PW_VERSION);

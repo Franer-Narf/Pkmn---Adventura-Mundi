@@ -2,6 +2,10 @@
 
 Pedido por Franer el 25 de diciembre de 2026. Los cambios están hechos y salen con la v2.2. Falta que Franer los lea en partida. [Informe](REVISION_ESPANOL.md#lectura-de-la-v22)
 
+## Veneno y quemaduras fuera del combate
+
+Pedido por Franer el 25 de diciembre de 2026 para la v2.2 y presente en las dos ROM. Falta su prueba en partida. [Informe](VENENO_Y_QUEMADURAS.md)
+
 ## Versión 2.1
 
 Pedida por Franer el 25 de diciembre de 2026, tras jugar hasta Petra: diálogos en las revanchas, «Lucha» sin exclamaciones y más dificultad. Hechos en las dos ROM. Falta que Franer la pruebe. [Revanchas](REVANCHAS.md) y [dificultad](DIFICULTAD.md)

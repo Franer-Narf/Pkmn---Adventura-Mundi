@@ -820,6 +820,13 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {
+        // Eggs go first so that a poison message never costs them a step.
+        if (ShouldEggHatch())
+        {
+            IncrementGameStat(GAME_STAT_HATCHED_EGGS);
+            ScriptContext_SetupScript(EventScript_EggHatch);
+            return TRUE;
+        }
     #if OW_POISON_DAMAGE < GEN_5
         if (UpdatePoisonStepCounter() == TRUE)
         {
@@ -827,12 +834,6 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             return TRUE;
         }
     #endif
-        if (ShouldEggHatch())
-        {
-            IncrementGameStat(GAME_STAT_HATCHED_EGGS);
-            ScriptContext_SetupScript(EventScript_EggHatch);
-            return TRUE;
-        }
         if (AbnormalWeatherHasExpired() == TRUE)
         {
             ScriptContext_SetupScript(AbnormalWeather_EventScript_EndEventAndCleanup_1);
@@ -919,6 +920,8 @@ void ClearPoisonStepCounter(void)
 }
 
 #if OW_POISON_DAMAGE < GEN_5
+STATIC_ASSERT(OW_BURN_DAMAGE_STEPS % OW_POISON_DAMAGE_STEPS == 0, BurnStepsMustBeMultipleOfPoisonSteps);
+
 static bool8 UpdatePoisonStepCounter(void)
 {
     u16 *ptr;
@@ -927,10 +930,10 @@ static bool8 UpdatePoisonStepCounter(void)
     {
         ptr = GetVarPointer(VAR_POISON_STEP_COUNTER);
         (*ptr)++;
-        (*ptr) %= 4;
-        if (*ptr == 0)
+        (*ptr) %= OW_BURN_DAMAGE_STEPS;
+        if (*ptr % OW_POISON_DAMAGE_STEPS == 0)
         {
-            switch (DoPoisonFieldEffect())
+            switch (DoPoisonFieldEffect(*ptr == 0))
             {
             case FLDPSN_NONE:
                 return FALSE;

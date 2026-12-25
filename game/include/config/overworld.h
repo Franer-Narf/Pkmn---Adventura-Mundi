@@ -6,7 +6,10 @@
 #define SLOW_MOVEMENT_ON_STAIRS     FALSE       // If enabled, the player will move slower up/down stairs like in FR
 
 // Other settings
-#define OW_POISON_DAMAGE                GEN_LATEST // In Gen4, Pokémon no longer faint from Poison in the overworld. In Gen5+, they no longer take damage at all.
+#define OW_POISON_DAMAGE                GEN_4      // In Gen4, Pokémon no longer faint from Poison in the overworld. In Gen5+, they no longer take damage at all.
+#define OW_BURN_DAMAGE                  TRUE       // If enabled, burns hurt in the overworld under the same rules as poison. Requires OW_POISON_DAMAGE below GEN_5. No official game does this.
+#define OW_POISON_DAMAGE_STEPS          4          // Steps between each HP lost to poison in the overworld.
+#define OW_BURN_DAMAGE_STEPS            8          // Steps between each HP lost to a burn in the overworld. Must be a multiple of OW_POISON_DAMAGE_STEPS.
 #define OW_DOUBLE_APPROACH_WITH_ONE_MON FALSE      // If enabled, you can be spotted by two trainers at the same time even if you only have one eligible Pokémon in your party.
 #define OW_HIDE_REPEAT_MAP_POPUP        FALSE      // If enabled, map popups will not appear if entering a map with the same Map Section Id as the last.
 #define OW_WHITEOUT_CUTSCENE            GEN_LATEST // In Gen4+, whiting out shows an additional message and post whiteout event script cutscene with a healing NPC. (While this change was also in FRLG, for the sake of simplicity, setting this to GEN_3 will result in RSE behavior.)
