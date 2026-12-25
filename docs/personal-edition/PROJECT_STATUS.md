@@ -1,3 +1,7 @@
+## Opciones de cada Pokémon en círculo
+
+Pedido por Franer el 25 de diciembre de 2026 para la v2.2 y presente en las dos ROM. Falta que Franer lo pruebe en partida. [Cambio](CHANGELOG.md#opciones-de-cada-pokémon-en-círculo)
+
 ## Pokémon salvajes en la Isla Privada
 
 Pedido por Franer el 25 de diciembre de 2026 para la v2.2 y presente en las dos ROM. Falta que Franer lo pruebe en partida. [Informe](ISLA_PRIVADA.md#pokémon-salvajes)

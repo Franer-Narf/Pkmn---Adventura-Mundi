@@ -1760,6 +1760,13 @@ Give menu is put to sleep, then the Bag, Use, the party select and the message r
 input: the Blue Flute must clear the sleep and leave one flute in the Bag; an Awakening (control)
 must clear the sleep and be used up. Before the fix `BagMenu_UseMedicine` removed every medicine it
 used, flutes included: **5/6** on the unfixed ROM, **6/6** with the fix.
+### `PartyActionWrap.lua`
+
+The option list of a party POKéMON wraps at both ends. Real input opens Smeargle's 24 options, which scroll
+in a nine-row window, Item's four options and the three options of the in-battle party screen. In each list,
+Up on the first option must reach the last, Down on the last must reach the first, and both directions must
+visit every option in order. Cancel and Send Out are then chosen with A after wrapping.
+
 ### `PartyGiveSwitchDecline.lua`
 
 Declining the party menu's "switch the two items?" prompt must leave the Bag and the held item

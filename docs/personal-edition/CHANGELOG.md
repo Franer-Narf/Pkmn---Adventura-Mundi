@@ -1,3 +1,7 @@
+## Opciones de cada Pokémon en círculo
+
+En el menú de Pokémon, arriba en la primera opción lleva a la última, y abajo en la última, a la primera. Antes solo pasaba con listas de 4 a 9 opciones. Ahora también en las largas, que se desplazan, y en las de 3 o menos, como la del combate. Al mantener pulsado, la lista sigue dando vueltas. Está en `Task_HandleSelectionMenuInput` y lo comprueba `PartyActionWrap`. Es la v2.2.
+
 ## Combates sin Pokémon añadidos
 
 Uno de cada diez combates ya no añade ningún Pokémon al equipo del entrenador. El resto añade de 1 a 4. Es la v2.2. [Informe](DIFICULTAD.md#pokémon-de-los-entrenadores)
