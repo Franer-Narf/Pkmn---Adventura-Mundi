@@ -5,6 +5,10 @@ PokeathlonDome_EventScript_Sign::
 	msgbox PokeathlonDome_Text_Sign, MSGBOX_SIGN
 	end
 
+PokeathlonDome_EventScript_Podium::
+	msgbox PokeathlonDome_Text_Podium, MSGBOX_SIGN
+	end
+
 PokeathlonDome_EventScript_Triathlete::
 	msgbox PokeathlonDome_Text_Triathlete, MSGBOX_NPC
 	end
@@ -62,3 +66,7 @@ PokeathlonDome_Text_Doduo:
 
 PokeathlonDome_Text_Jolteon:
 	.string "JOLTEON: Joool!$"
+
+PokeathlonDome_Text_Podium:
+	.string "A podium for the champions.\n"
+	.string "The top step shines!$"
