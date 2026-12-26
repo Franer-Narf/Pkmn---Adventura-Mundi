@@ -70,9 +70,9 @@ Route114_LanettesHouse_Text_ResearchNotesPage1:
 Route114_LanettesHouse_Text_ResearchNotesPage2:
 	.string "A marking system should be added to\n"
 	.string "make POKéMON easier to organize.\p"
-	.string "The name and wallpaper design of each\n"
-	.string "BOX will be made changeable to please\l"
-	.string "the stored POKéMON.\p"
+	.string "The name of each BOX will be made\n"
+	.string "changeable to please the stored\l"
+	.string "POKéMON.\p"
 	.string "Keep reading?$"
 
 Route114_LanettesHouse_Text_ResearchNotesPage3:

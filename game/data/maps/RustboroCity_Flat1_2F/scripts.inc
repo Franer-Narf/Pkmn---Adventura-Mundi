@@ -52,7 +52,7 @@ RustboroCity_Flat1_2F_EventScript_WaldaLikesPhrase::
 	msgbox RustboroCity_Flat1_2F_Text_OhShesLaughing, MSGBOX_DEFAULT
 	applymovement LOCALID_WALDAS_DAD, Common_Movement_FacePlayer
 	waitmovement 0
-	msgbox RustboroCity_Flat1_2F_Text_ThankYouIllGiveYouWallpaper, MSGBOX_DEFAULT
+	msgbox RustboroCity_Flat1_2F_Text_ThankYouWaldaLaughed, MSGBOX_DEFAULT
 	release
 	end
 
@@ -153,22 +153,17 @@ RustboroCity_Flat1_2F_Text_OhYouDontKnowAny:
 	.string "Anyways, if you have a good suggestion,\n"
 	.string "don't hesitate in telling me, okay?$"
 
-RustboroCity_Flat1_2F_Text_ThankYouIllGiveYouWallpaper:
+RustboroCity_Flat1_2F_Text_ThankYouWaldaLaughed:
 	.string "Thank you!\p"
 	.string "Thanks to you, my darling WALDA\n"
 	.string "laughed for me!\p"
 	.string "Actually, I may not look all that\n"
 	.string "special, but I'm one of DEVON\l"
 	.string "CORPORATION's top researchers.\p"
-	.string "So, how about I do something in return\n"
-	.string "for you?\p"
-	.string "I know, I'll add some new wallpaper\n"
-	.string "patterns for the BOXES in the PC\l"
-	.string "POKéMON Storage System.\p"
-	.string "In the wallpaper pattern menu,\n"
-	.string "select “FRIENDS.”\p"
-	.string "That will give you access to the new\n"
-	.string "wallpaper patterns.$"
+	.string "And yet none of my inventions ever\n"
+	.string "made me as happy as that laugh.\p"
+	.string "I'll be telling her that one\n"
+	.string "every day!$"
 
 RustboroCity_Flat1_2F_Text_ItsAPokemonPlushDoll:
 	.string "It's a POKéMON plush DOLL!$"
