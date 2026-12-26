@@ -1,3 +1,7 @@
+## Obediencia según la amistad
+
+Pedida por Franer el 26 de diciembre de 2026 para la v2.4 y presente en las dos ROM. Falta que Franer la pruebe en partida. [Informe](OBEDIENCIA.md)
+
 ## Huevo de Latios o Latias solo para «censurada» y «censurado»
 
 Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Falta que salga en la v2.4 y que Franer lo pruebe. [Informe](AYUDANTES.md#huevo-del-principio)

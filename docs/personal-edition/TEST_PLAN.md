@@ -1,3 +1,7 @@
+## Obediencia según la amistad
+
+`GlobalObedience.lua` comprueba ahora que con 50 de amistad se obedece sin medallas en las tres regiones y que con 0 se desobedece también con las 24. `test/pokemon.c` cubre los porcentajes y la subida única de las partidas anteriores. `BadgeSpeechRules` y `ValidateConfigRules.py` fallan si una medalla promete obediencia. `HatchMetLocation` ya no espera que desobedezca un Pokémon de otro entrenador. `F.setFriendship` en `lib.lua` fija la amistad de un Pokémon. [Informe](OBEDIENCIA.md)
+
 ## Toda la 4.ª generación sin legendarios
 
 `ChaletRotom.lua` es nuevo y obligatorio, y la lista queda en 428 recorridos obligatorios. Toca los cinco puntos de la cocina, comprueba que Rotom sale una de cada diez veces, su nivel, huir, capturarlo y que vuelve. `PrivateIslandHome` fija el azar (`F.holdRandom`) mientras mira los muebles. `AuditPokedex.py` espera 479 entradas y `ValidateGen13.py` acepta las 31 familias aprobadas. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)

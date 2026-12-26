@@ -84,7 +84,7 @@ F.run(function()
   F.idle(1100)
   flag(0xDCF);flag(0xDD6);flag(0xA4A);caught(106)
   F.check("controlled Hoenn party",givePartyMon())
-  F.w8(S.gParties+S.Pokemon.level,5) -- disposable fixture remains obedient without Kanto badges
+  F.w8(S.gParties+S.Pokemon.level,5)
   local original=bytes(S.gParties,100)
   local boxes=bytes(F.r32(S.gPokemonStoragePtr),34144)
   F.check("hub fixture prepared",F.warpTo(1,0,0,0,0,0,0,0,0,100,0,"hub_oak"))

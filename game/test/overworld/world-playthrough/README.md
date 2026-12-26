@@ -77,7 +77,7 @@ checks Roxanne's reward and Brock's full bag, including claiming the stone later
 final story checkpoint (Hoenn for A, Johto for B and J), the run checks Falkner's rematch, a gate
 swap with a PC one slot short and one with exact room (nothing lost or cloned), the Battle Tower from entry to a win, retire and rest-and-resume, and the Exchange Corner
 with a full bag. Only `--world J` plays Elm's ticket, the S.S. Aqua in both directions and obedience by
-badges. Orders A and B check Fly from the Frontier to Mauville after visiting it in Hoenn.
+friendship. Orders A and B check Fly from the Frontier to Mauville after visiting it in Hoenn.
 `--world B` sails from the Frontier with the active region's tier set by a non-champion
 region.
 

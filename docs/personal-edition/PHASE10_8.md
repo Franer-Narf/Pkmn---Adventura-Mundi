@@ -14,6 +14,8 @@ La guía de juego recoge los preparativos, lo que solo puede juzgar una persona,
 
 ## Obediencia fuera de Hoenn
 
+La v2.4 sustituye esta regla por la [amistad](OBEDIENCIA.md).
+
 **Fallo.** Un Pokémon obedece según el nivel al que se obtuvo y las medallas de quien juega. El juego miraba las de la región activa, así que un equipo campeón de Hoenn llegaba a Johto o Kanto como si no tuviera ninguna. Afectaba a las dos ROM. Las pruebas automáticas no lo detectaban porque sus Pokémon constan como obtenidos a nivel 5 o menos.
 
 **Regla nueva.** Solo cuentan las medallas de Hoenn, la región donde empieza la partida, y valen en las tres regiones. Las de Johto y Kanto no cambian la obediencia. Como para viajar hace falta la Liga de Hoenn, un equipo que sale de allí obedece siempre.

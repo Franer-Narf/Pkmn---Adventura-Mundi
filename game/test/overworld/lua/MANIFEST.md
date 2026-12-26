@@ -171,7 +171,7 @@ is clean; keep it that way.
 | [`TextWidthTour.lua`](#textwidthtourlua) | fresh new game | One fixed-input pass over 211 screenshots of the screens that centre or size text with `GetStringWidth`, for pixel-diffing two builds; the BW battle action labels (normal, Hoenn Safari, Kanto Safari) are centred in their buttons. |
 | [`AlphSlidingPuzzleMash.lua`](#alphslidingpuzzlemashlua) | fresh new game | Seeded mashes on all four Ruins of Alph sliding puzzles keep every board invariant; B beats A on one frame; a final placement with A and L leaves the cursor upright and the board solved. |
 | [`RevisedHintLines.lua`](#revisedhintlineslua) | fresh new game | The six rewritten NPC and sign lines (Elm, both Goldenrod bike clerks, the 2F youngster, the Radio Tower quiz, the Pallet notice, the Six Island old man) through their real triggers, with the bike gift's refuse, bag-full and accept branches. |
-| [`HatchMetLocation.lua`](#hatchmetlocationlua) | fresh new game | Eggs hatched in Ecruteak and in four Johto sections at or past 0xFD record the right met location, summary memo and Protein friendship bonus; no bonus for a special area, even in the Hub 2F; gifts there read SPECIAL AREA; an OT that is a prefix of a seven-letter player name is an outsider (EXP, obedience, memo). |
+| [`HatchMetLocation.lua`](#hatchmetlocationlua) | fresh new game | Eggs hatched in Ecruteak and in four Johto sections at or past 0xFD record the right met location, summary memo and Protein friendship bonus; no bonus for a special area, even in the Hub 2F; gifts there read SPECIAL AREA; an OT that is a prefix of a seven-letter player name is an outsider (EXP, memo). |
 | [`RelearnerLongLearnset.lua`](#relearnerlonglearnsetlua) | fresh new game | Fallarbor's relearner lists all 29 of Gallade's and 24 of Zangoose's relearnable moves, scrolls to both ends, survives a mash and teaches the last one into a full moveset. |
 | [`CapacityArrivals.lua`](#capacityarrivalslua) | fresh new game | Nineteen Pokémon givers in three regions with the party and every PC box full, accepted and mashed at Instant and Mid text: nothing given or moved, control back; with one free slot the gift lands there once and takes the typed nickname. |
 | [`BattleNetShardEdges.lua`](#battlenetshardedgeslua) | fresh new game | The Battle Net BP clerk, stone vendor and Director at short, exact and full-pocket balances, and menu mashes that must conserve BP and shards. |
@@ -920,8 +920,8 @@ frame set. A call it cannot parse fails rather than passing unchecked.
 [`ValidateConfigRules.py`](../ValidateConfigRules.py) pairs each `include/config` toggle that
 diverges from a source game with the script and text shapes that assume the old rule: TMs called
 single-use or a "learned only once" prompt with its flag compiled out (`I_REUSABLE_TMS`), a sellable
-fossil taken without `checkitem` (`I_KEY_FOSSILS`), badge stat boosts (`B_BADGE_BOOST`), obedience
-levels against `GetAttackerObedienceForAction`, field-poison damage (`OW_POISON_DAMAGE`), unforgettable
+fossil taken without `checkitem` (`I_KEY_FOSSILS`), badge stat boosts (`B_BADGE_BOOST`), badges
+that promise obedience (`B_OBEDIENCE_FRIENDSHIP`), field-poison damage (`OW_POISON_DAMAGE`), unforgettable
 HM moves (`P_CAN_FORGET_HIDDEN_MOVE`), a field move that must be known (`QOL_FIELD_MOVES_NO_TEACH`),
 Gen 1-3 evolutions with no route that works without a link cable, and NPC claims about evolution
 levels and held items against the species table. A rule runs only while its toggle still diverges.
@@ -1537,8 +1537,8 @@ approach. The spawn countdown is zeroed before each of 250 seeded actions per ma
 A presses that accept a Surf prompt, Start, wait). Every action must return to a free field with
 no crash screen, and the party must come out as Lapras and the two Togepi (a long run hatches them). The run must also see water
 encounters while surfing and at least one Surf mount or dismount. Battles pin the action cursor to
-FIGHT (a wrapped Pokemon that keeps choosing RUN is refused forever) and the lead's met level is
-lowered to 5 (at met level 100 it disobeys and naps through every battle). `PW_FUZZ_SEED` and
+FIGHT (a wrapped Pokemon that keeps choosing RUN is refused forever) and the lead's friendship is
+raised to 60 (at 0 it disobeys half the time). `PW_FUZZ_SEED` and
 `PW_FUZZ_ACTIONS` reseed and lengthen it (pass them with `--env`). Seed 777 found the Start menu
 sprite exhaustion pinned by `StartMenuSpriteLoad`.
 
@@ -1894,8 +1894,8 @@ and underwater refusals scores **31/37**, naming both.
 ### `SpecialPokemonCatchRecovery.lua`
 
 Every recovery path of the two visible special catches, Surfboard Pikachu on Route 19 and Pirate
-Totodile at Olivine, with real input. A level 100 Mewtwo from the debug Give menu leads (met level
-set to 1 so it obeys without badges). For each source: the target offers no battle before its intro
+Totodile at Olivine, with real input. A level 100 Mewtwo from the debug Give menu leads (friendship
+set to 60, so it obeys). For each source: the target offers no battle before its intro
 NPC speaks, the offer can be declined, running and knocking the target out leave it uncollected and
 available, a battle with no Poké Balls hides the ball shortcut and R throws nothing, and Poké Balls
 are thrown until one holds (break-outs included, one ball spent per throw); the catch must set the
@@ -3627,11 +3627,10 @@ faces him and presses A. **Oracle:** a trainer battle starts (`gBattlersCount` >
 ### `BadgeSpeechRules.lua`
 
 Badge speeches must state this build's badge rules: `B_BADGE_BOOST` is `GEN_LATEST`, so no badge
-raises a stat, and `GetAttackerObedienceForAction` raises the obedience cap by 10 with every badge of
-Hoenn and no other. The Cerulean badge describer is talked to four times with real input and its
+raises a stat, and `GetAttackerObedienceForAction` follows friendship, so no badge grants obedience. The Cerulean badge describer is talked to four times with real input and its
 BOULDER, THUNDER, SOUL and VOLCANO rows must name their field move and promise no obedience and no
 stat; Roxanne is talked to and battled (the win is forced once the battle starts, her gym trainers'
-flags are set) and her STONE BADGE speech must quote level 20 and no ATTACK boost. Text is read
+flags are set) and her STONE BADGE speech must name CUT and promise no obedience and no ATTACK boost. Text is read
 from `gStringVar4`. Measured **11/21** on the unfixed ROM (every row promised a stat boost) and
 **21/21** fixed. `ValidateConfigRules.py` covers the other leaders' lines.
 ### `DiplomaRegionName.lua`
@@ -4455,9 +4454,8 @@ hatches in Ice Path and gets its Protein in the Region Hub 2F, whose own section
 level, and the memo must read "Met when it was Lv. 15 / Location: SPECIAL AREA". The OT case sets a
 seven-letter player name and gives Lapras whose OT name is a four-letter prefix of it with the
 player's ID: in a scripted wild battle it must gain 1.5 times an identical own Lapras's EXP; at
-level 100 with a met level of 5 the own Lapras must knock its foe out on the first turn three times
-while the prefix one must disobey under the no-badge cap (obedience here is the Gen 8+ rule, met level
-for one's own Pokemon); and its memo must say it only "seems to have met" there. Measured **65/66** on
+level 100, without badges, both must knock their foe out on the first turn three times (obedience
+follows friendship, and a fresh Lapras has enough); and its memo must say it only "seems to have met" there. Measured **65/66** on
 ce646ce30b (the Hub 2F bonus) and **66/66** with the fix. Against the parent of ce646ce30b, before the
 met-location and `IsOtherTrainer` changes, it scores **51/66**: Route 46, Ice Path and Dragon's Den store their raw sections (0xFD, 0xFE,
 0xFF, the special met codes), the memos name those places, the Protein adds the bonus on a special

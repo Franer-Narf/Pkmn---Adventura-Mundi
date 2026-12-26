@@ -62,21 +62,6 @@ local function giveMon(species, level)
   return F.r8(S.gPartiesCount)
 end
 
--- Gen 8+ obedience reads the met level; lower it the way the campaign harness does (substruct 3,
--- encrypted with personality ^ otId, checksum adjusted).
-local SUB3 = { 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0 }
-local function setMetLevel(slot, lvl)
-  local b = S.gParties + slot * S.Pokemon.size
-  local pid, otid = F.r32(b), F.r32(b + 4)
-  local key = pid ~ otid
-  local addr = b + 32 + 12 * SUB3[(pid % 24) + 1]
-  local old = F.r32(addr) ~ key
-  local new = (old & ~(0x7F << 16)) | ((lvl & 0x7F) << 16)
-  local function halves(v) return (v & 0xFFFF) + (v >> 16) end
-  F.w32(addr, new ~ key)
-  F.w16(b + 28, (F.r16(b + 28) - halves(old) + halves(new)) & 0xFFFF)
-end
-
 -- A debug warp with sWarpDestination's warp id held at WARP_ID_NONE, so SetPlayerCoordsFromWarp
 -- takes its x,y.
 local function warpToCoords(map, x, y, tag)
@@ -221,7 +206,7 @@ local PLACES = { { 3, 23 }, { 3, 22 } }
 F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   F.check("debug Give gave a level 100 Mewtwo", giveMon(SPECIES_MEWTWO, 100) == 1)
-  setMetLevel(0, 5)
+  F.setFriendship(0, 60) -- enough to obey
   local base = F.out .. "OweContactCoordEvent_base.ss"
   -- Walks into Victory Road and waits for a generated encounter, with the player above the trigger.
   local function meetEncounter()

@@ -206,8 +206,7 @@ end
 
 -- createmon (src/script_pokemon_util.c) for the player's side into the first free slot, or the
 -- PC when the party is full, exactly as `givemon` does, with the four moves pinned so a battle
--- policy knows what each move slot does. A player-OT mon also obeys at any level, which the debug
--- party's Wobbuffet (a trainer-OT mon) does not without badges.
+-- policy knows what each move slot does.
 local MOVE_FLAMETHROWER, MOVE_SPLASH, MOVE_CELEBRATE, MOVE_TACKLE, MOVE_PROTECT = 53, 150, 606, 33, 182
 local MOVE_FINAL_GAMBIT = 515
 local function scriptGiveMon(species, level, moves)

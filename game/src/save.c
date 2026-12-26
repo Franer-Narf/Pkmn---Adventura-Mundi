@@ -939,6 +939,7 @@ u8 LoadGameSave(u8 saveType)
                 CopyPartyAndObjectsFromSave();
                 MigrateAdventuraStarterEgg();
                 MigrateStarterDragonBreath();
+                MigrateFriendshipObedience();
             }
         }
         else if (status == SAVE_STATUS_CORRUPT && (IsIntactOlderSlot(0) || IsIntactOlderSlot(1)))

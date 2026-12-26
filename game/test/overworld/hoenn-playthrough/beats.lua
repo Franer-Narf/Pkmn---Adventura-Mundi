@@ -109,8 +109,8 @@ return function(F, N, C, log)
     N.settle()
   end, function() return V('VAR_BIRCH_LAB_STATE') >= 3 and (not STARTER or V('VAR_STARTER_MON') == STARTER) end)
 
-  -- Lv100 Mewtwo, Rayquaza and Ho-Oh from the debug Give menu, met level lowered to 5 for
-  -- obedience. Opponents scale to the average of the party's three best levels.
+  -- Lv100 Mewtwo, Rayquaza and Ho-Oh from the debug Give menu, with enough friendship
+  -- to obey. Opponents scale to the average of the party's three best levels.
   beat('party', function()
     local first = N.partyCount()   -- the starter comes first
     assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100, evs = { 4, 0, 0, 252, 252, 0 },
@@ -120,7 +120,7 @@ return function(F, N, C, log)
     assert(N.giveMon({ species = C.SPECIES_HO_OH, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_SACRED_FIRE, C.MOVE_BRAVE_BIRD, C.MOVE_CRUNCH, C.MOVE_EARTHQUAKE } }))
     for i = 0, 2 do
-      N.setMetLevel(first + i, 5)
+      N.setFriendship(first + i, 60)
       N.swapParty(i, first + i)   -- the three lead; the starter stays behind them
     end
   end, function() return N.partyCount() == 4 and N.partyMon(0).level == 100 end)
@@ -132,7 +132,7 @@ return function(F, N, C, log)
       assert(N.giveMon({ species = C.SPECIES_TORCHIC, level = 15, evs = { 0, 0, 0, 0, 0, 0 },
         moves = { C.MOVE_SCRATCH, C.MOVE_GROWL, C.MOVE_FOCUS_ENERGY, C.MOVE_EMBER } }))
       local slot = N.partyCount() - 1
-      N.setMetLevel(slot, 5)
+      N.setFriendship(slot, 60)
       N.setExp(slot, 2534)
       N.swapParty(0, slot)
       N.acceptPrompts = true   -- answer YES to the move replacement, the path that froze

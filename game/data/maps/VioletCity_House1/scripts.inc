@@ -57,5 +57,5 @@ VioletCity_House1_Text_After:
 VioletCity_House1_Text_PokefanM:
 	.string "A POKéMON you get in a trade\n"
 	.string "grows quickly.\p"
-	.string "But if you don't have the right\n"
-	.string "GYM BADGE, they may disobey you.$"
+	.string "But until it grows friendly with\n"
+	.string "you, it may disobey you.$"

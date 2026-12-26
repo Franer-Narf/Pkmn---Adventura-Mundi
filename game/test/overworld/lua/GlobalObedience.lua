@@ -1,12 +1,10 @@
--- The Hoenn champion's own team keeps obeying after crossing to Johto and Kanto (10.8).
+-- Obedience follows friendship, not badges or levels (v2.4).
 --
--- The team travels between regions, and Pokemon of the player's own obey by the level they were met
--- at. While the active region's badges were the ones counted, a Pokemon met at Lv. 60 disobeyed most
--- orders on the first day in Johto or Kanto. Now only Hoenn's badges count, wherever the battle is. Each case fights a harmless Lv. 5 Magikarp with a Lv. 60 lead met
--- at Lv. 60 that only knows Splash: a turn that spends no PP is a turn it refused.
---   * no badges at all: it refuses, in any region;
---   * Johto's and Kanto's sixteen badges without Hoenn's: it still refuses;
---   * Hoenn's eight badges: it always obeys, in Hoenn, Johto and Kanto.
+-- A Pokemon with B_OBEDIENCE_FRIENDSHIP (50) or more always obeys; below it, it disobeys 1% of the
+-- time for every point missing. Each case fights a harmless Lv. 5 Magikarp with a Lv. 60 lead met at
+-- Lv. 60 that only knows Splash: a turn that spends no PP is a turn it refused.
+--   * friendship 0: it refuses, without badges and with the twenty-four of the three regions;
+--   * friendship 50, no badges: it always obeys, in Hoenn, Johto and Kanto.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/GlobalObedience.lua
 
@@ -18,8 +16,7 @@ local F = require("lib").new(S, "GlobalObedience")
 local HUB = 100
 local KANTO, JOHTO, HOENN = 1, 2, 3
 local SPECIES_SNORLAX, SPECIES_MAGIKARP, MOVE_SPLASH = 143, 129, 150
-local FLAG_BADGE01_GET, FLAG_JOHTO_BADGE_1, FLAG_KANTO_BADGE_1 = 0x94F, 0x63F8, 0xA4B
-local TURNS = 12
+local TURNS = 30
 local SCRIPT_BUF = S.gStringVar4 + 960
 
 local function le16(t, v) t[#t + 1] = v & 0xFF; t[#t + 1] = (v >> 8) & 0xFF end
@@ -95,16 +92,18 @@ end
 F.run(function()
   if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
   F.check("a Lv. 60 lead met at Lv. 60", giveLead())
-  local n = refusals("no_badges", HOENN)
-  F.check("no badges: a Pokemon met at Lv. 60 refuses orders", n > 0, n .. " of " .. TURNS)
-  for i = 0, 7 do F.setFlag(FLAG_JOHTO_BADGE_1 + i); F.setFlag(FLAG_KANTO_BADGE_1 + i) end
-  n = refusals("johto_kanto_badges", JOHTO)
-  F.check("Johto's and Kanto's badges do not count", n > 0, n .. " of " .. TURNS)
-  for i = 0, 7 do F.setFlag(FLAG_JOHTO_BADGE_1 + i, false); F.setFlag(FLAG_KANTO_BADGE_1 + i, false) end
-  for i = 0, 7 do F.setFlag(FLAG_BADGE01_GET + i) end
   for _, c in ipairs({ { "hoenn", HOENN }, { "johto", JOHTO }, { "kanto", KANTO } }) do
-    n = refusals(c[1], c[2])
-    F.check(c[1] .. ": Hoenn's eight badges keep the team obedient", n == 0, "refused " .. n .. " of " .. TURNS)
+    F.setFriendship(0, 50)
+    local n = refusals(c[1] .. "_friendly", c[2])
+    F.check(c[1] .. ": friendship 50 obeys without badges", n == 0, "refused " .. n .. " of " .. TURNS)
   end
+  -- Half of the disobedient turns use a move anyway, so about a quarter spend no PP.
+  F.setFriendship(0, 0)
+  local n = refusals("unfriendly", HOENN)
+  F.check("friendship 0 refuses orders", n > 0 and n < TURNS, n .. " of " .. TURNS)
+  F.grantBadges()
+  F.setFriendship(0, 0)
+  n = refusals("unfriendly_badges", HOENN)
+  F.check("badges do not make it obey", n > 0 and n < TURNS, n .. " of " .. TURNS)
   F.finish()
 end)
