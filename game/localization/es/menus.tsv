@@ -4367,8 +4367,10 @@ src/pokeathlon.c::sText_Jump	Jump	Salto
 src/pokeathlon.c::sText_Skill	Skill	Técnica
 src/pokeathlon.c::sText_Stamina	Stamina	Aguante
 src/pokeathlon.c::sText_Power	Power	Fuerza
-src/pokeathlon.c::sText_ChooseTeam	Choose three, in order	Elige a tres por orden
-src/pokeathlon.c::sText_Ready	Ready? Press A to start	¿Listo? Pulsa A
+src/pokeathlon.c::sText_ChooseTeam	Choose runner no. {STR_VAR_1}	Elige al {STR_VAR_1}.º
+src/pokeathlon.c::sText_Ready	Your team is ready!	¡Equipo listo!
+src/pokeathlon.c::sText_Start	Start the race!	¡Empezar la carrera!
+src/pokeathlon.c::sText_Undo	Choose again	Cambiar al último
 src/pokeathlon.c::sText_RocksHit	Rocks hit: {STR_VAR_1}	Choques: {STR_VAR_1}
 src/pokeathlon.c::sText_GoodRelays	Perfect changes: {STR_VAR_1}	Relevos perfectos: {STR_VAR_1}
 src/pokeathlon.c::sText_Skip	Skip	Terminar
