@@ -160,7 +160,7 @@ F.run(function()
   flag(FLAG_HOENN_CHAMPION,false)   -- the cases below start before the title and add it at the end
   flag(0xDCF,true)
   flag(0x51,true)
-  F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
+  F.w8(F.sb2()+S.SaveBlock2.introDoneBits, F.r8(F.sb2()+S.SaveBlock2.introDoneBits) | 7)
   for badge=0,4 do flag(FLAG_BADGE01_GET+badge,true) end
   flag(FLAG_VISITED_SLATEPORT,true)
   F.check("debug prerequisite creates one Pokemon",debugParty())

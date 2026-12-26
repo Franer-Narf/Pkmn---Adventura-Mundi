@@ -56,7 +56,7 @@
 #define OWE_SPAWN_TIME_LURE             0
 #define OWE_SPAWN_TIME_MINIMUM          30  // The minimum value the spawn wait time can be reset to. Prevents spawn attempts every frame.
 #define OWE_SPAWN_TIME_PER_ACTIVE       30  // The number of frames that will be added to the countdown per currently active spawn.
-#define OWE_SPAWN_TIME_PRIVATE_ISLAND   240 // The number of frames between spawns on the private island, where only one is active at a time.
+#define OWE_SPAWN_TIME_SCARCE           240 // The number of frames between spawns where only one is active at a time (see IsScarceWildArea).
 
 #define OWE_DEFAULT_CHASE_RANGE         5
 #define OWE_RESTORED_MOVEMENT_FUNC_ID   10
@@ -1041,9 +1041,15 @@ void SetInstantOWESpawnTimer(void)
     sOWESpawnCountdown = 0;
 }
 
+// The private island and the Ice Path show a single wild Pokemon at a time.
+static bool32 IsScarceWildArea(void)
+{
+    return PrivateIsland_IsWildArea() || gMapHeader.regionMapSectionId == MAPSEC_ICE_PATH;
+}
+
 static u32 GetOWESpawnLimit(void)
 {
-    return PrivateIsland_IsWildArea() ? 1 : OWE_SPAWNS_MAX;
+    return IsScarceWildArea() ? 1 : OWE_SPAWNS_MAX;
 }
 
 void SetMinimumOWESpawnTimer(void)
@@ -1057,9 +1063,9 @@ void SetMinimumOWESpawnTimer(void)
         if (LURE_STEP_COUNT)
             sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;
     }
-    else if (PrivateIsland_IsWildArea())
+    else if (IsScarceWildArea())
     {
-        sOWESpawnCountdown = OWE_SPAWN_TIME_PRIVATE_ISLAND;
+        sOWESpawnCountdown = OWE_SPAWN_TIME_SCARCE;
     }
 }
 
@@ -1676,7 +1682,7 @@ static void SetNewOWESpawnCountdown(void)
 
     if (WE_OWE_SPAWN_REPLACEMENT && numActive >= OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_REPLACEMENT;
-    else if (PrivateIsland_IsWildArea())
+    else if (IsScarceWildArea())
         SetMinimumOWESpawnTimer();
     else if (LURE_STEP_COUNT && numActive < OWE_SPAWNS_MAX)
         sOWESpawnCountdown = OWE_SPAWN_TIME_LURE;

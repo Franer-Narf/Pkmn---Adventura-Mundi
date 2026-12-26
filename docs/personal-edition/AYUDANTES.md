@@ -34,7 +34,7 @@ Si un regalo no cabe en la mochila, quien lo trae se queda en ese lugar hasta qu
 
 ## Versión con nombre propio
 
-Dos nombres de jugador cambian al rival de Hoenn. Da igual escribirlos en mayúsculas o en minúsculas. Con cualquier otro nombre, el juego queda igual.
+Dos nombres de jugador cambian al rival de Hoenn. Da igual escribirlos en mayúsculas o en minúsculas. Con cualquier otro nombre, el rival es el de siempre y no hay [huevo del principio](#huevo-del-principio).
 
 | Jugador | Rival de Hoenn | Aspecto | Diálogos |
 |---|---|---|---|
@@ -44,6 +44,36 @@ Dos nombres de jugador cambian al rival de Hoenn. Da igual escribirlos en mayús
 En las dos versiones, el rival da un huevo de Eevee después del primer combate, en la Ruta 103. Tiene los mismos IV (31), EV (85) y naturaleza (Seria) que el huevo de Latias o Latios del principio. Eclosiona a los 1000 pasos con el huevo en el equipo, con un margen de 3, y puede evolucionar. Las habilidades no lo aceleran.
 
 Cuando el rival es Franer, su equipo lleva también un Latios en los encuentros posteriores a la Liga, con Pulso Dragón, Psíquico, Rayo y Recuperación. Bruno, Aura y Ari siguen con cinco Pokémon.
+
+## Huevo del principio
+
+Pedido por Franer el 26 de diciembre de 2026 para la v2.4: «quitar el huevo de Lati@s cuando el jugador no sea Ari o Franer».
+
+| Jugador | Empieza con |
+|---|---|
+| Chica llamada Ari | Huevo de Latias |
+| Chico llamado Franer | Huevo de Latios |
+| Cualquier otro, también un chico llamado Ari o una chica llamada Franer | Ningún Pokémon |
+
+- **Criterio.** Es el mismo que cambia al rival y permite la boda, `RivalVariant_Get()`: el nombre, en mayúsculas o minúsculas, y el sexo. La apariencia elegida no cuenta.
+- **Sin huevo**, el equipo está vacío hasta elegir el inicial en la bolsa de Abedul, que ocupa el primer puesto.
+- **Partidas empezadas.** El huevo se crea solo al empezar partida nueva, así que las anteriores conservan el suyo, eclosionado o no.
+- **Latios y Latias** siguen al alcance de todos en Hoenn después de la Liga: uno en la Isla del Sur y el otro errante. `AuditPokedex.py` ya no cuenta el huevo como forma de conseguirlos.
+- **Dónde está.** `CreateAdventuraStarterEgg()`, en `src/new_game.c`. Toda partida nueva marca como hechas las dos migraciones del huevo antiguo, lo tenga o no. El guardado no cambia.
+
+| Comprobación | ROM inglesa | ROM española |
+|---|---|---|
+| `PersonalNameTyped`, con el nombre escrito en el teclado: Ari y Franer con chica y con chico, y Nuria | 13/13 cada una, menos la chica llamada Franer, que solo se probó en la española | 65/65 |
+| `AdventuraStarterEgg`, Latios y Latias | 11/11 y 12/12 | 11/11 y 12/12 |
+| `HoennStarter`, del camión al laboratorio, guardar y continuar, sin huevo y con él | 45/45 y 45/45 | 45/45 y 45/45 |
+| `HoennStart` sin huevo, y `HoennStartFemale` sin él y con él | 17/17, 20/20 y 20/20 | 17/17, 20/20 y 20/20 |
+| `AdventuraStarterEggSteps` y `AdventuraEggHatch` | PASS | PASS |
+| Otros 61 recorridos obligatorios que empiezan partida nueva | Pasan todos | Repetidos cinco, sin fallos |
+| Comienzo de la historia jugado sin huevo: Hoenn hasta ganar a Petra, Kanto hasta Ciudad Plateada y Johto hasta salir de Pueblo Primavera con el inicial | Pasan los tres | No repetido |
+| `AuditPokedex.py --require-complete` | 475/475 obligatorias sin contar el huevo | |
+| `validate-host.py` y exclusión de Arceus | 45/45 y PASS | |
+
+Los recorridos que necesitan el huevo ponen `F.starterEgg = true` antes de `F.boot()`, que cambia el nombre por Ari o Franer. `HoennStart`, `HoennStartFemale` y `HoennStarter` empiezan sin huevo, y con él si se les pasa `PW_STARTER_EGG=1`.
 
 ## Boda de Franer y Ari
 

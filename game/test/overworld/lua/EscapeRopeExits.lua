@@ -198,7 +198,7 @@ F.run(function()
   if not F.boot(HUB_GROUP) then F.check("boot to the hub", false); F.finish(); return end
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (F.r16(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | 3)
   for _, id in ipairs({ 0xDCF, 0x51, 0xA4B, 0x63F8, 0x94F, 0x95F, 0x63FC, 0x63FD, 0x948, 0x61E5 }) do flag(id, true) end
-  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, F.r8(F.sb2() + S.SaveBlock2.introDoneBits) | 7)
   createMon(SPECIES_ABRA, 30, { MOVE_TELEPORT })
   createMon(SPECIES_DIGLETT, 30, { MOVE_DIG })   -- the party menu lists what a species can learn
   ropeFirst(20)

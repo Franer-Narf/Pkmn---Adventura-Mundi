@@ -94,26 +94,9 @@ local function createMon(species, level, moves, opponent)
   runScript(b)
   return partyCount()
 end
--- Gen 8 obedience goes by met level for the player's own Pokemon, so a met level of 1 lets a
--- level 100 lead act with no badges.
-local function setMetLevelOne(slot)
-  local a = S.gParties + slot * MON
-  local pers, otid = F.r32(a), F.r32(a + 4)
-  local key = pers ~ otid
-  local w = {}
-  for k = 0, 11 do w[k] = F.r32(a + 32 + k * 4) ~ key end
-  local s3 = F.r8(S.sSubstructOffsets + 72 + pers % 24) * 3
-  w[s3] = (w[s3] & ~(0x7F << 16)) | (1 << 16)
-  local sum = 0
-  for k = 0, 11 do
-    sum = sum + (w[k] & 0xFFFF) + ((w[k] >> 16) & 0xFFFF)
-    F.w32(a + 32 + k * 4, (w[k] ~ key) & 0xFFFFFFFF)
-  end
-  F.w16(a + 28, sum & 0xFFFF)
-end
 local function party(n, move)
   F.dbg(); F.sel(2); F.sel(8); F.bOut(4)   -- Party > Clear Party
-  for i = 1, n do createMon(SPECIES_SNORLAX, 100, { move or MOVE_CELEBRATE }); setMetLevelOne(i - 1) end
+  for i = 1, n do createMon(SPECIES_SNORLAX, 100, { move or MOVE_CELEBRATE }) end
   return partyCount() == n
 end
 

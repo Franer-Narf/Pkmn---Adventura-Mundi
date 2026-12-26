@@ -310,7 +310,7 @@ local function setup()
   flag(0x94F,true)
   flag(0x95F,true) -- visited Slateport, so the standard Hoenn arrival is its harbor
   flag(FLAG_SYS_POKEMON_GET,true)
-  F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
+  F.w8(F.sb2()+S.SaveBlock2.introDoneBits, F.r8(F.sb2()+S.SaveBlock2.introDoneBits) | 7)
   if not debugParty() then return false end
   template=bytes(party(),100)
   local seen={}

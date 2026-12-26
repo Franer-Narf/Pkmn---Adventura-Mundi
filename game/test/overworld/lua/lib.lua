@@ -376,6 +376,28 @@ function M.new(S, name, opts)
     end
   end
 
+  -- Most species start at 50 friendship and would disobey half the time, so when a battle starts every
+  -- party Pokemon rises to B_OBEDIENCE_FRIENDSHIP. Suites about friendship set self.ownFriendship.
+  -- Battle Frontier battles always obey and hand the party back untouched, so they are left alone.
+  local OBEDIENCE_FRIENDSHIP, BATTLE_TYPE_FRONTIER = 100, 0x3F0100
+  if S.BattleMainCB2 and S.sSubstructOffsets then
+    local wasInBattle = false
+    local advance = emu.frameadvance
+    emu.frameadvance = function()
+      advance()
+      local inBattle = cb2() == (S.BattleMainCB2 & ~1)
+      if inBattle and not wasInBattle and not self.ownFriendship and self.battleFlags() & BATTLE_TYPE_FRONTIER == 0 then
+        for slot = 0, r8(S.gPartiesCount) - 1 do
+          -- BoxPokemon flags byte: bit 1 hasSpecies, bit 2 isEgg.
+          if r8(S.gParties + slot * S.Pokemon.size + 19) & 6 == 2 and self.friendship(slot) < OBEDIENCE_FRIENDSHIP then
+            self.setFriendship(slot, OBEDIENCE_FRIENDSHIP)
+          end
+        end
+      end
+      wasInBattle = inBattle
+    end
+  end
+
   -- Every Random() returns the value while it is held; nil lets the game roll again. Only for the
   -- moment of one roll: creating a Pokemon with it can loop forever.
   local heldRoll, rollHook
@@ -628,7 +650,8 @@ function M.new(S, name, opts)
   -- Pass keepScene = true to skip it — for a suite whose SUBJECT is the arrival scene, which must
   -- see the prompt still open (test/overworld/lua/HubIntroTour*.lua).
   --
-  -- Adventura Mundi starts every new game in the Hoenn moving truck with the starter Egg. The suites
+  -- Adventura Mundi starts every new game in the Hoenn moving truck. Only a girl named Ari or a boy named
+  -- Franer has the starter Egg: a suite that needs it sets F.starterEgg = true before boot(). The suites
   -- written for the older start ask for the hub (group 100) and an empty party, so a truck start is
   -- carried to the hub crest here. That is a fixture, not play: international travel stays locked.
   -- A suite that has to walk through a hub gate calls grantInternational().
@@ -671,6 +694,24 @@ function M.new(S, name, opts)
     w8(addr, on == false and r8(addr) & ~bit or r8(addr) | bit)
   end
 
+  -- A party Pokemon's friendship. It lives in the encrypted growth substruct; the checksum follows.
+  local function friendshipWord(addr)
+    local pid = r32(addr)
+    return addr + 32 + r8(S.sSubstructOffsets + pid % 24) * 12 + 8, pid ~ r32(addr + 4)
+  end
+  function self.friendship(slot)
+    local word, key = friendshipWord(S.gParties + slot * S.Pokemon.size)
+    return ((r32(word) ~ key) >> 8) & 0xFF
+  end
+  function self.setFriendship(slot, value)
+    local addr = S.gParties + slot * S.Pokemon.size
+    local word, key = friendshipWord(addr)
+    local before = r32(word) ~ key
+    local after = (before & ~0xFF00) | (value << 8)
+    w16(addr + 28, (r16(addr + 28) + (after & 0xFFFF) - (before & 0xFFFF)) & 0xFFFF)
+    w32(word, after ~ key)
+  end
+
   -- The badges of the three regions: every field move is unlocked everywhere.
   function self.grantBadges()
     for i = 0, 7 do
@@ -693,10 +734,21 @@ function M.new(S, name, opts)
     end
   end
 
+  -- Replaces the preset name with the one that brings the starter Egg to the chosen gender.
+  local function writeStarterEggName()
+    local name = r8(sb2() + S.SaveBlock2.playerGender) == 1 and "Ari" or "Franer"
+    for i = 1, #name do
+      local c = name:byte(i)
+      w8(sb2() + S.SaveBlock2.playerName + i - 1, c >= 97 and c - 97 + 0xD5 or c - 65 + 0xBB)
+    end
+    w8(sb2() + S.SaveBlock2.playerName + #name, 0xFF)
+  end
+
   local function boot(expectGroup, keepScene)
     client.speedmode(self.speed)
     idle(300)
     local f = 0
+    local named = false
     while f < 120000 and not (ow() and (not expectGroup or grp() == expectGroup)) do
       if expectGroup == HUB_GROUP and ow() and grp() == TRUCK_GROUP then truckToHub(); break end
       local p = f % 30
@@ -704,6 +756,10 @@ function M.new(S, name, opts)
       -- this pulse supplies, so it would vanish unread and the suite would pass. Read the screen
       -- right before each pulse; finish() fails the run if one was ever seen (noteCrash).
       if p == 15 and self.noteCrash("boot") then break end
+      if self.starterEgg then
+        if self.cb2() == S.CB2_NamingScreen & ~1 then named = true
+        elseif named and not ow() then writeStarterEggName() end
+      end
       if p < 3 then joypad.set({ A = true }) elseif p >= 15 and p < 17 then joypad.set({ Start = true }) else joypad.set({}) end
       emu.frameadvance(); f = f + 1
     end

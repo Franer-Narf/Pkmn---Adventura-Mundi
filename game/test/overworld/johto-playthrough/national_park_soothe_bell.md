@@ -19,8 +19,8 @@ python3 test/overworld/johto-playthrough/run.py --suite national_park_soothe_bel
 ```
 
 The fixture starts a disposable save, sets Johto and its first badge, gives a
-level-100 Chikorita with Cut through the debug menu, and lowers its met level for
-obedience. It enters National Park through a debug warp. The tree interaction,
+level-100 Chikorita with Cut through the debug menu, and raises its friendship to
+60 so that it obeys. It enters National Park through a debug warp. The tree interaction,
 Cut, corridor movement, item collection, and return walk use controller input.
 The test checks exactly one Soothe Bell in the Bag and the item's hide flag.
 

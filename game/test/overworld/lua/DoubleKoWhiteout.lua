@@ -151,7 +151,6 @@ F.run(function()
   local rates = F.sb2() + S.SaveBlock2.ratesU16
   F.w16(rates, (F.r16(rates) & ~S.SaveBlock2.moneyLossMask) | (RATE_2X << 8))
 
-  -- Level 10 is the most that obeys without badges.
   for _, c in ipairs({
     { name = "Explosion", lead = { species = SPECIES_ELECTRODE, level = 10, moves = { MOVE_EXPLOSION } },
       policy = function() return 0 end },

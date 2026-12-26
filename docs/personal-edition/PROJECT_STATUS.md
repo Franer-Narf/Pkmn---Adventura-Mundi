@@ -1,3 +1,15 @@
+## Pokémon en la Ruta Helada
+
+Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Falta que salga en la v2.4 y que Franer lo pruebe. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+
+## Obediencia según la amistad
+
+Pedida por Franer el 26 de diciembre de 2026 para la v2.4 y presente en las dos ROM. Falta que Franer la pruebe en partida. [Informe](OBEDIENCIA.md)
+
+## Huevo de Latios o Latias solo para Ari y Franer
+
+Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Falta que salga en la v2.4 y que Franer lo pruebe. [Informe](AYUDANTES.md#huevo-del-principio)
+
 ## Versión 2.3
 
 Pedida por Franer el 25 de diciembre de 2026. Añade el resto de la 4.ª generación sin legendarios, con Rotom en la cocina de la casa. Falta que Franer la pruebe. [Entrega y pruebas](CUARTA_GENERACION.md#los-que-faltaban-v23)

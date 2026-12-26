@@ -156,7 +156,7 @@ local function setup()
   flag(0x63F8, true)
   flag(0x94F, true)
   flag(0x95F, true)
-  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, F.r8(F.sb2() + S.SaveBlock2.introDoneBits) | 7)
   F.dbg(); F.idle(40); F.sel(2); F.idle(40)
   for _ = 1, 9 do F.press("Down", 3); F.idle(16) end
   F.press("A", 3); F.idle(180)

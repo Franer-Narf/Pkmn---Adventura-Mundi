@@ -57,6 +57,7 @@
 #include "constants/items.h"
 #include "follower_npc.h"
 #include "regions.h"
+#include "rival_variant.h"
 #include "constants/johto_flags.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
@@ -210,6 +211,7 @@ void NewGameInitData(void)
     gSaveBlock2Ptr->kantoIntroDone = FALSE;
     gSaveBlock2Ptr->johtoIntroDone = FALSE;
     gSaveBlock2Ptr->hoennIntroDone = FALSE;
+    gSaveBlock2Ptr->friendshipObedienceReady = TRUE; // nothing to migrate
     gSaveBlock2Ptr->regionBitsUnused = 0;
     gSaveBlock2Ptr->followerSlot = 0;
     gCurrentRegion = REGION_HOENN;
@@ -333,15 +335,21 @@ void NewGameInitData(void)
     CreateAdventuraStarterEgg();
 }
 
+// Only a girl named Ari or a boy named Franer starts with the Egg. Anyone else starts with an empty party.
 static void CreateAdventuraStarterEgg(void)
 {
     enum Species species = gSaveBlock2Ptr->playerGender == FEMALE ? SPECIES_LATIAS : SPECIES_LATIOS;
     struct Pokemon *egg = &gParties[B_TRAINER_PLAYER][0];
 
+    // A new file never needs the migrations for older Eggs, whether or not it has one.
+    gSaveBlock2Ptr->starterEggStepsInitialized = TRUE;
+    gSaveBlock2Ptr->starterLearnedDragonBreath = TRUE;
+    if (RivalVariant_Get() == RIVAL_VARIANT_NONE)
+        return;
+
     CreateEggWithStarterStats(egg, species, FALSE);
     MarkAdventuraStarterEgg(&egg->box);
     TeachStarterDragonBreath(&egg->box);
-    gSaveBlock2Ptr->starterLearnedDragonBreath = TRUE;
     gPartiesCount[B_TRAINER_PLAYER] = 1;
 }
 

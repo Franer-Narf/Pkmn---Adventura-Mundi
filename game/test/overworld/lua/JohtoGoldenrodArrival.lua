@@ -123,7 +123,7 @@ local function setup()
   flag(FLAG_JOHTO_BADGE(0),true)
   flag(0x94F,true)
   flag(0x95F,true) -- FLAG_VISITED_SLATEPORT_CITY: the Hoenn harbor arrival is open
-  F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
+  F.w8(F.sb2()+S.SaveBlock2.introDoneBits, F.r8(F.sb2()+S.SaveBlock2.introDoneBits) | 7)
   if not debugParty() then return false end
   local seen={}
   for _,id in ipairs(select(2,F.keyItemSlot(0xFFFF))) do seen[id]=true end

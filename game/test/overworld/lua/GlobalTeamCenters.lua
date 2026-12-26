@@ -236,7 +236,7 @@ F.run(function()
   flag(0x63F8,true); flag(0x63F9,true)
   F.w16(F.sb3()+S.SaveBlock3.regionVars+0x8C*2,7)
   flag(0x94F,true); flag(0x95F,true)
-  F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
+  F.w8(F.sb2()+S.SaveBlock2.introDoneBits, F.r8(F.sb2()+S.SaveBlock2.introDoneBits) | 7)
   F.check("one live Pokemon fixture",setParty())
   F.w16(party()+S.Pokemon.hp,7)
   local seen={}

@@ -1,5 +1,5 @@
--- Where a Pokemon was met, as hatching, gifts and OT names record it and the summary, friendship,
--- EXP and obedience read it.
+-- Where a Pokemon was met, as hatching, gifts and OT names record it and the summary, friendship and
+-- EXP read it.
 --
 -- Met location is a u8 in the box data, but Johto's map sections run past 255 and three of them land
 -- on the special met codes: Route 46 is 0xFD (METLOC_SPECIAL_EGG), Ice Path 0xFE (METLOC_IN_GAME_TRADE)
@@ -18,8 +18,8 @@
 -- MAPSEC_SPECIAL_AREA at the gift's level and the memo must say it was met there.
 -- OT name: the player's name is seven letters. A Lapras whose OT name is a prefix of it (same ID) is an
 -- outsider: in a scripted wild battle it gains 1.5 times the EXP of an identical own Lapras; at level
--- 100 (met at 5) it disobeys under the no-badge cap while the own one knocks its foe out on the first
--- turn three times; and its memo says it only "seems to have met" there.
+-- 100 and without badges it obeys like the own one, knocking its foe out on the first turn three times;
+-- and its memo says it only "seems to have met" there.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/HatchMetLocation.lua <rom>
 -- PW_MET_ONLY=<text> (runner --env) runs only the scenarios whose tag contains <text>.
@@ -369,11 +369,10 @@ end
 
 -- A scripted wild battle (setwildbattle + dowildbattle) against a level 2 Rattata, driven with A
 -- alone (FIGHT, first move). Psychic from a level 100 Lapras always knocks it out on the first
--- turn, so a battle that reaches the end of turn 1 means the Lapras disobeyed; with `flee` the
--- driver then runs (B puts the cursor on RUN in a wild battle). Returns the outcome, the EXP slot 0
--- gained and whether a turn ended with the battle still going.
-local B_OUTCOME_WON, B_OUTCOME_RAN = 1, 4
-local function wildBattle(tag, flee)
+-- turn, so a battle that reaches the end of turn 1 means the Lapras disobeyed. Returns the outcome,
+-- the EXP slot 0 gained and whether a turn ended with the battle still going.
+local B_OUTCOME_WON = 1
+local function wildBattle(tag)
   local exp0 = info(0).exp
   F.w16(S.gBattleTurnCounter, 0)
   local b = { 0xB6 }; le16(b, SPECIES_RATTATA); b[#b + 1] = 2; le16(b, 0); le16(b, 0); b[#b + 1] = 0; le16(b, 0)
@@ -388,7 +387,6 @@ local function wildBattle(tag, flee)
       and F.r16(S.gBattleMons + S.BattlePokemon.size + S.BattlePokemon.hp) > 0 then outlasted = true end
     local keys = {}
     if i % 16 < 2 then keys = { A = true } end
-    if outlasted and flee and i % 32 == 8 then keys = { B = true } end
     joypad.set(keys)
     emu.frameadvance()
   end
@@ -398,20 +396,10 @@ local function wildBattle(tag, flee)
   return outcome, info(0).exp - exp0, outlasted
 end
 
-local function setMetLevel(i, lv)
-  local a = slot(i)
-  local w, o = words(a)
-  writeWord(a, o[3], (w[o[3]] & ~(0x7F << 16)) | ((lv & 0x7F) << 16))
-end
-
--- Obedience here follows the Gen 8+ rule (B_OBEDIENCE_MECHANICS): the player's own Pokemon are
--- judged by the level they were met at, an outsider by its current level. The level 100 Lapras are
--- given a met level of 5, as if caught young and raised.
-local function lapras(level, otName, metLevel)
+local function lapras(level, otName)
   clearParty()
   createMon(SPECIES_LAPRAS, level, { MOVE_PSYCHIC })
   if otName then setOtName(0, otName) end
-  if metLevel then setMetLevel(0, metLevel) end
 end
 
 local function otScenario(tag)
@@ -421,7 +409,6 @@ local function otScenario(tag)
   local name = decode(F.sb2() + S.SaveBlock2.playerName, 8)
   F.check(tag .. ": the player's name is seven letters", name == PLAYER_NAME, name)
 
-  -- Level 10 obeys with no badges either way, so the EXP comparison is clean.
   lapras(10)
   local o1, ownGain = wildBattle(tag .. "_own_exp")
   lapras(10, OT_PREFIX)
@@ -432,26 +419,17 @@ local function otScenario(tag)
   F.check(tag .. ": an OT that is a prefix of the player's name gets the traded 1.5x EXP",
     math.abs(prefixGain - (ownGain * 150) // 100) <= 1 and prefixGain > ownGain, string.format("own=%d prefix=%d", ownGain, prefixGain))
 
-  -- Level 100, met at 5, against the no-badge cap of 10: an outsider obeys about one turn in ten,
-  -- the player's own Pokemon always.
-  local ownLog, ownOk = {}, true
-  for k = 1, 3 do
-    lapras(100, nil, 5)
-    local o, _, outlasted = wildBattle(tag .. "_own_obey" .. k, false)
-    ownLog[k] = string.format("%d/%s", o, tostring(outlasted))
-    ownOk = ownOk and o == B_OUTCOME_WON and not outlasted
+  -- Level 100 without badges: a fresh Lapras has enough friendship to obey, whoever its OT is.
+  for _, c in ipairs({ { "own" }, { "prefix", OT_PREFIX } }) do
+    local log, ok = {}, true
+    for k = 1, 3 do
+      lapras(100, c[2])
+      local o, _, outlasted = wildBattle(tag .. "_" .. c[1] .. "_obey" .. k)
+      log[k] = string.format("%d/%s", o, tostring(outlasted))
+      ok = ok and o == B_OUTCOME_WON and not outlasted
+    end
+    F.check(tag .. ": the " .. c[1] .. " level 100 Lapras obeys (three first-turn knockouts)", ok, table.concat(log, ","))
   end
-  local prefixLog, disobeyed = {}, false
-  for k = 1, 3 do
-    lapras(100, OT_PREFIX, 5)
-    local o, _, outlasted = wildBattle(tag .. "_prefix_obey" .. k, true)
-    prefixLog[k] = string.format("%d/%s", o, tostring(outlasted))
-    if outlasted and o == B_OUTCOME_RAN then disobeyed = true; break end
-  end
-  F.L("  level 100 battles (outcome/outlasted turn 1): own=" .. table.concat(ownLog, ",") .. " OT " .. OT_PREFIX .. "="
-    .. table.concat(prefixLog, ","))
-  F.check(tag .. ": the player's own level 100 Lapras obeys (three first-turn knockouts)", ownOk, table.concat(ownLog, ","))
-  F.check(tag .. ": the OT-prefix level 100 Lapras disobeys (its foe outlasts a turn)", disobeyed, table.concat(prefixLog, ","))
 
   lapras(10)
   local ownMemo = summaryMemo("ot_own", 0)

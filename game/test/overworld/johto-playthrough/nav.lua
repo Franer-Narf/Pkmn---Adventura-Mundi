@@ -2068,23 +2068,6 @@ return function(F, S)
     return N.itemCount(item) > 0
   end
 
-  -- Lower a party member's met level (substruct 3, encrypted, checksummed). The game recalculates
-  -- every party member's stats after each battle, so the level must be real; Gen 8+ obedience then
-  -- keys off the met level, which the debug Give menu sets equal to the given level.
-  local SUB3 = { 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0 }
-  function N.setMetLevel(slot, lvl)
-    local b = P.gParties + slot * O.mon_size
-    local pid, otid = r32(b), r32(b + 4)
-    local key = pid ~ otid
-    local addr = b + 32 + 12 * SUB3[(pid % 24) + 1]
-    local old = r32(addr) ~ key
-    local new = (old & ~(0x7F << 16)) | ((lvl & 0x7F) << 16)
-    local function halves(v) return (v & 0xFFFF) + (v >> 16) end
-    local sum = (r16(b + 28) - halves(old) + halves(new)) & 0xFFFF
-    F.w32(addr, new ~ key)
-    w16(b + 28, sum)
-    L(string.format('  setMetLevel slot %d: met level %d -> %d', slot, (old >> 16) & 0x7F, lvl))
-  end
 
   -- Experience, the low 21 bits of the growth substruct's second word.
   local SUBSTRUCT_ORDER = { 'GAEM', 'GAME', 'GEAM', 'GEMA', 'GMAE', 'GMEA', 'AGEM', 'AGME', 'AEGM', 'AEMG', 'AMGE', 'AMEG',

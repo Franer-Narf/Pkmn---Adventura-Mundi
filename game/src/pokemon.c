@@ -4994,6 +4994,33 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
     }
 }
 
+static void RaiseFriendshipToObey(struct BoxPokemon *mon)
+{
+    u8 friendship = B_OBEDIENCE_FRIENDSHIP;
+
+    // An Egg keeps its remaining cycles in the friendship field.
+    if (GetBoxMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetBoxMonData(mon, MON_DATA_IS_EGG))
+        return;
+    if (GetBoxMonData(mon, MON_DATA_FRIENDSHIP) < friendship)
+        SetBoxMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+}
+
+// Files from before obedience followed friendship: no Pokémon already owned starts disobeying.
+void MigrateFriendshipObedience(void)
+{
+    if (gSaveBlock2Ptr->friendshipObedienceReady)
+        return;
+    gSaveBlock2Ptr->friendshipObedienceReady = TRUE;
+
+    for (u32 i = 0; i < gPartiesCount[B_TRAINER_PLAYER]; i++)
+        RaiseFriendshipToObey(&gParties[B_TRAINER_PLAYER][i].box);
+    for (u32 i = 0; i < TOTAL_BOXES_COUNT * IN_BOX_COUNT; i++)
+        RaiseFriendshipToObey(GetBoxedMonPtr(i / IN_BOX_COUNT, i % IN_BOX_COUNT));
+    for (u32 i = 0; i < DAYCARE_MON_COUNT; i++)
+        RaiseFriendshipToObey(&gSaveBlock1Ptr->daycare.mons[i].mon);
+    RaiseFriendshipToObey(&gSaveBlock3Ptr->region.route5DayCareMon.mon);
+}
+
 s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffect itemHoldEffect)
 {
     s32 bonus = 0;

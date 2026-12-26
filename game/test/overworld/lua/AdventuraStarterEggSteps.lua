@@ -3,6 +3,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraStarterEggSteps")
+F.starterEgg = true
 local B = require("bank_pc_lib")(F, S)
 local mode = os.getenv("PW_STARTER_STEPS") or "fresh"
 local female = os.getenv("PW_STARTER_FEMALE") == "1"

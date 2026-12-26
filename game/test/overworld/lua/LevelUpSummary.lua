@@ -337,7 +337,7 @@ local function catchAndCheck(tag, acceptNickname, fullParty, swapLead)
   return shown
 end
 
--- A level-18 Squirtle, which always obeys with the first Hoenn badge, beats a level-2 Magikarp: far too little EXP for the next level.
+-- A level-18 Squirtle beats a level-2 Magikarp: far too little EXP for the next level.
 local function winWithoutLevels()
   local badge = F.sb1() + S.SaveBlock1.flags + 0x94F // 8
   F.w8(badge, F.r8(badge) | 1 << 0x94F % 8) -- FLAG_BADGE01_GET

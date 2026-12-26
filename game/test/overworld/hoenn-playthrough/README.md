@@ -36,8 +36,8 @@ code makes older checkpoints crash on load, so after one, run the campaign from 
 ## Concessions (what is not natural play)
 
 The same two as Johto. After the starter is chosen on Route 101, a Lv100 Mewtwo, Rayquaza and Ho-Oh
-are added through the debug Give menu, with met level lowered to 5 so Gen 8+ obedience lets them
-act. They lead; the starter Egg and the starter stay in the party. Three are needed because
+are added through the debug Give menu and the harness raises their friendship to
+100 when a battle starts, so that they obey. They lead; the starter stays in the party. Three are needed because
 opponents always scale to 85-115 % of the party's best level: with two, the Mossdeep double battle
 is lost. HP and PP are restored with the debug menu's Heal Party after battles. Everything else is
 walking, talking and battling through the game's scripts.

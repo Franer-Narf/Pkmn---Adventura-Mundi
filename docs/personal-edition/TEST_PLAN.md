@@ -1,3 +1,11 @@
+## Pokémon en la Ruta Helada
+
+`IcePathWild.lua` es nuevo y obligatorio, y la lista queda en 429 recorridos obligatorios. Comprueba en las cinco plantas las especies, los niveles, que hay uno a la vista, la pausa y los combates al caminar. `DexNavHudFrames` ya no compara la ventana de mensajes al final si la búsqueda avisó antes de que no encontraba nada, como hacía en los demás pasos. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+
+## Obediencia según la amistad
+
+`GlobalObedience.lua` comprueba ahora que con 100 de amistad se obedece siempre sin medallas en las tres regiones, que con 50 se desobedece cerca de la mitad de los turnos y que con 0 se desobedece siempre, también con las 24. `test/pokemon.c` cubre los porcentajes y la subida única de las partidas anteriores. `BadgeSpeechRules` y `ValidateConfigRules.py` fallan si una medalla promete obediencia. `HatchMetLocation` ya no espera que desobedezca un Pokémon de otro entrenador. Como casi todos los Pokémon empiezan en 50, `lib.lua` sube a 100 la amistad del equipo al empezar cada combate para que los demás recorridos no dependan del azar. Los que prueban la amistad lo evitan con `F.ownFriendship = true`. `F.setFriendship` fija la de un Pokémon. [Informe](OBEDIENCIA.md)
+
 ## Toda la 4.ª generación sin legendarios
 
 `ChaletRotom.lua` es nuevo y obligatorio, y la lista queda en 428 recorridos obligatorios. Toca los cinco puntos de la cocina, comprueba que Rotom sale una de cada diez veces, su nivel, huir, capturarlo y que vuelve. `PrivateIslandHome` fija el azar (`F.holdRandom`) mientras mira los muebles. `AuditPokedex.py` espera 479 entradas y `ValidateGen13.py` acepta las 31 familias aprobadas. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)

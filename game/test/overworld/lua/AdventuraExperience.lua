@@ -2,6 +2,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraExperience")
+F.starterEgg = true
 
 local priorSave = os.getenv("PW_EXP_PRIOR_SAVE") == "1"
 local playerLevel, opponentLevel = 10, 9
@@ -262,7 +263,7 @@ F.run(function()
     F.check("a benched Caterpie gains level 7 and evolves to Metapod",
       F.r8(evolving + S.Pokemon.level) == 7 and species == 11)
 
-    -- Every Hoenn Badge, so that the high-level recipients obey.
+    -- Every Hoenn Badge.
     for flag = badgeFlags, badgeFlags + 7 do
       local address = F.sb1() + S.SaveBlock1.flags + flag // 8
       F.w8(address, F.r8(address) | 1 << (flag % 8))

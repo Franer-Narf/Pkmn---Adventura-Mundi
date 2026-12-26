@@ -273,20 +273,6 @@ end
 
 local function d(n) return (n // 100) % 10, (n // 10) % 10, n % 10 end
 
--- Gen 8+ obedience reads the met level of a Pokemon the player caught (see OweStressFuzz.lua).
-local SUB3 = { 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0 }
-local function setMetLevel(slot, lvl)
-  local b = S.gParties + slot * S.Pokemon.size
-  local pid, otid = F.r32(b), F.r32(b + 4)
-  local key = pid ~ otid
-  local addr = b + 32 + 12 * SUB3[(pid % 24) + 1]
-  local old = F.r32(addr) ~ key
-  local new = (old & ~(0x7F << 16)) | ((lvl & 0x7F) << 16)
-  local function halves(v) return (v & 0xFFFF) + (v >> 16) end
-  F.w32(addr, new ~ key)
-  F.w16(b + 28, (F.r16(b + 28) - halves(old) + halves(new)) & 0xFFFF)
-end
-
 local function percentile(list, p)
   if #list == 0 then return 0 end
   local s = {}
@@ -298,7 +284,6 @@ end
 F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   F.check("debug Give gave a level 100 Mewtwo", giveMon(SPECIES_MEWTWO, 100) == 1)
-  setMetLevel(0, 5)
   for _, r in ipairs(MAPS) do
     local gh, gt, go = d(r.g)
     local mh, mt, mo = d(r.m)

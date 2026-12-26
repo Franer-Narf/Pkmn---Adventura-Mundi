@@ -144,7 +144,7 @@ F.run(function()
   flag(0xDCF,true)
   flag(0x51,true)
   flag(FLAG_HOENN_STONE_BADGE,true)
-  F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
+  F.w8(F.sb2()+S.SaveBlock2.introDoneBits, F.r8(F.sb2()+S.SaveBlock2.introDoneBits) | 7)
   F.check("debug prerequisite creates one Pokemon",setParty())
 
   -- The first mature Hoenn trip supplies the Hub Pass; it also proves the standard-arrival contract.

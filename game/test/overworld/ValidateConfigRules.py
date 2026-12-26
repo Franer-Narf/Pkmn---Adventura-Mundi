@@ -420,21 +420,11 @@ def check_nickname_target(ctx):
     return out
 
 
-def obedience_table():
-    src = read("src/battle_util.c")
-    body = src[src.index("GetAttackerObedienceForAction(void)"):]
-    body = body[:body.index("levelReferenced <= obedienceLevel")]
-    full = {int(n) for n in re.findall(r"HasBadge\(REGION_HOENN, (\d)\)\)[^\n]*\n\s*return OBEYS", body)}
-    levels = {int(n): int(v) for n, v in re.findall(r"HasBadge\(REGION_HOENN, (\d)\)\)[^\n]*\n\s*obedienceLevel = (\d+);", body)}
-    return levels, full
-
-
 BADGES = {
     "BOULDER": 0, "CASCADE": 1, "THUNDER": 2, "RAINBOW": 3, "SOUL": 4, "MARSH": 5, "VOLCANO": 6, "EARTH": 7,
     "ZEPHYR": 0, "HIVE": 1, "PLAIN": 2, "FOG": 3, "STORM": 4, "MINERAL": 5, "GLACIER": 6, "RISING": 7,
     "STONE": 0, "KNUCKLE": 1, "DYNAMO": 2, "HEAT": 3, "BALANCE": 4, "FEATHER": 5, "MIND": 6, "RAIN": 7,
 }
-HOENN_BADGES = {"STONE", "KNUCKLE", "DYNAMO", "HEAT", "BALANCE", "FEATHER", "MIND", "RAIN"}
 BADGE_IN_TEXT = re.compile(r"\b(" + "|".join(BADGES) + r") ?BADGE\b")
 BADGE_IN_LABEL = re.compile(r"(" + "|".join(b.capitalize() for b in BADGES) + r")Badge")
 
@@ -450,33 +440,18 @@ def badge_of(ctx, lab):
     return None
 
 
-def check_obedience_levels(ctx):
-    """Only Hoenn's badges grant obedience: its speeches quote the level GetAttackerObedienceForAction
-    grants, and Johto's and Kanto's promise none."""
-    levels, full = obedience_table()
+def check_badge_obedience(ctx):
+    """Obedience follows friendship (GetAttackerObedienceForAction), so no badge may promise it."""
     out = []
     for lab in ctx.corpus.texts():
-        if not re.search(r"\bobey", lab.text, re.I):
+        if not re.search(r"\b(?:dis)?obe(?:y|dien)", lab.text, re.I):
             continue
         badge = badge_of(ctx, lab)
-        if badge is None:
-            continue
-        if badge not in HOENN_BADGES:
-            out.append(Finding("obedience level", f"{lab.path}:{lab.name}",
-                               f"{badge} BADGE promises obedience; only Hoenn's badges grant it"))
-            continue
-        idx = BADGES[badge]
-        m = re.search(r"up to (?:Lv\.|LV|L|Level) ?(\d+)", lab.text)
-        if m:
-            said = int(m.group(1))
-            real = "every level" if idx in full else levels.get(idx, 10)
-            if said != real:
-                out.append(Finding("obedience level", f"{lab.path}:{lab.name}",
-                                   f"{badge} BADGE (badge {idx + 1}) says level {said}; the build grants {real}"))
-        elif re.search(r"any level|full obedience|All POK\S?MON will obey|obey your every command without question", lab.text, re.I):
-            if idx not in full:
-                out.append(Finding("obedience level", f"{lab.path}:{lab.name}",
-                                   f"{badge} BADGE (badge {idx + 1}) promises every level; the build grants {levels.get(idx, 10)}"))
+        if badge is None and re.search(r"\bBADGES?\b", lab.text):
+            badge = "a"
+        if badge is not None:
+            out.append(Finding("badge obedience", f"{lab.path}:{lab.name}",
+                               f"{badge} BADGE promises obedience; only friendship grants it"))
     return out
 
 
@@ -573,10 +548,9 @@ RULES = [
              rf"\b(make|makes) your {MON} (a little bit faster|more powerful|stronger)",
              rf"{STAT} of {MON}",
          ], scope=r"BADGE|stat of all your")),
-    Rule("obedience level", "obedience table in src/battle_util.c", lambda c: True,
-         "each badge of Hoenn raises the cap by 10 (src/battle_util.c)",
-         "Gen 3 caps moved only at the 2nd, 4th, 6th and 8th badge; GSC's STORMBADGE gave 70",
-         check_obedience_levels),
+    Rule("badge obedience", "GetAttackerObedienceForAction in src/battle_util.c", lambda c: True,
+         "only friendship decides obedience (B_OBEDIENCE_FRIENDSHIP)", "badges raised the level that obeys",
+         check_badge_obedience),
     Rule("field poison", "OW_POISON_DAMAGE", lambda c: c.value("OW_POISON_DAMAGE") <= GENS["GEN_3"],
          "poison drains HP while walking until the POKéMON faints", "poison only hurts in battle, or stops at 1 HP",
          text_rule("field poison", [

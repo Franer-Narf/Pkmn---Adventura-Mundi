@@ -3,6 +3,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraNoFreeFlight")
+F.starterEgg = true
 local mode = os.getenv("PW_FLIGHT_CASE") or "fresh"
 local charm, mach, acro, seeker = 891, 707, 708, 714
 local onFoot, machBike, acroBike, dash = 1, 2, 4, 128

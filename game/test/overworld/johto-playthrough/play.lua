@@ -266,9 +266,9 @@ F.run(function()
     F.idle(30 + (tonumber(os.getenv('PW_JITTER') or '') or 0))   -- --jitter shifts timing to shake out races
     N.debugHeal()   -- the in-memory heal bookkeeping does not survive a restore
   else
-    -- Adventura Mundi's new game starts in the Hoenn moving truck and hands over the starter Egg.
+    -- Adventura Mundi's new game starts in the Hoenn moving truck. The preset names bring no starter Egg.
     assert(F.boot(require('pwsym').MAP_INSIDE_OF_TRUCK >> 8), 'fresh boot')
-    F.check('fresh save party holds 1 Egg', N.partyCount() == 1)
+    F.check('fresh save party is empty', N.partyCount() == 0)
     if CAMPAIGN ~= 'hoenn' then
       -- World Transit opens with the Hoenn title and half the Hoenn Pokedex. Grant that end state
       -- (Hoenn has its own campaign) and stand in the hub.
