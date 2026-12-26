@@ -31,7 +31,6 @@ return function(F, N, C, log)
     assert(N.giveMon({ species = C.SPECIES_GYARADOS, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_WATERFALL, C.MOVE_EARTHQUAKE, C.MOVE_CRUNCH, C.MOVE_ICE_FANG } }))
     for i = 0, 2 do
-      N.setFriendship(first + i, 60)
       if first > 0 then N.swapParty(i, first + i) end
     end
   end, function() return N.partyCount() == 3 and N.partyMon(0).level == 100 end)

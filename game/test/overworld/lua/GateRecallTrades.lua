@@ -337,7 +337,7 @@ F.run(function()
   for _, id in ipairs({ 0xDCF, 0x51, 0xA4B, 0x94F, 0x95F, 0x948, FLAG_SPECIAL_UNLOCKED_SQUAD }) do flag(id, true) end
   johtoFlag(0x63F8)
   johtoFlag(0x63FD) -- past Ilex, so the standard Johto arrival is Goldenrod station
-  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, F.r8(F.sb2() + S.SaveBlock2.introDoneBits) | 7)
 
   createMon(SPECIES_CATERPIE, 6, { 33, 81 })
   giveSpecial(SPECIAL_POKEMON_SQUAD)

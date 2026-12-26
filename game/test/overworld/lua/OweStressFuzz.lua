@@ -144,7 +144,6 @@ local function d(n) return (n // 100) % 10, (n // 10) % 10, n % 10 end
 F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   F.check("debug Give gave a level 100 Mewtwo", giveMon(SPECIES_MEWTWO, 100) == 1)
-  F.setFriendship(0, 60) -- enough to obey
   for _, r in ipairs(ROUTES) do
     local gh, gt, go = d(r.g)
     local mh, mt, mo = d(r.m)

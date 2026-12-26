@@ -81,8 +81,8 @@ return function(name)
     return table.concat(t, ",")
   end
 
-  -- Rewrite one party Pokemon's encrypted substructs: enough friendship to
-  -- obey, and optionally a new move list (SpecialPokemonCatchRecovery.giveLead).
+  -- Rewrite one party Pokemon's encrypted substructs with an optional new
+  -- move list (SpecialPokemonCatchRecovery.giveLead).
   function X.patch(i, moves)
     local a = S.gParties + i * MON
     local pers, otid = F.r32(a), F.r32(a + 4)
@@ -101,7 +101,6 @@ return function(name)
       F.w32(a + 32 + k * 4, (w[k] ~ key) & 0xFFFFFFFF)
     end
     F.w16(a + 28, sum & 0xFFFF)
-    F.setFriendship(i, 60)
   end
 
   -- Debug Give X > Pokemon (Basic): 4-digit species spinner, then the level spinner.

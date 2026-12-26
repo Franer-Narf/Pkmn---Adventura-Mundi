@@ -563,7 +563,7 @@ local function setup()
   -- badge and one more visited town for the Fly map.
   for _, id in ipairs({ 0xDCF, 0x51, 0xA4B, 0x63F8, 0x94F, 0x95F, 0xA4D, 0x63FC, 0x63FD, 0x954, 0x948,
                         0xD40, 0xD45, 0x6088, 0x60EA, 0x957, 0x95C, 0xA4A }) do flag(id, true) end
-  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, F.r8(F.sb2() + S.SaveBlock2.introDoneBits) | 7)
   -- Frontier already visited once, so Scott's first-visit scene does not take the arrival.
   flag(0x9BA, true)
   F.w16(F.sb1() + S.SaveBlock1.vars + (0x40D0 - 0x4000) * 2, 1)

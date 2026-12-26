@@ -143,7 +143,6 @@ F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
   -- A roamer flees on its first turn, and running beats any move, so the beast is held by Arena Trap.
   giveMon(SPECIES_DUGTRIO, 100, ABILITY_SLOT_ARENA_TRAP, { MOVE_EARTHQUAKE })
-  F.setFriendship(0, 60) -- enough to obey
   F.check("setup: a level 100 Arena Trap Dugtrio leads", count() == 1, "n=" .. count())
   laTiTvScene(0)
   local lati = slotOf(SPECIES_LATIAS)

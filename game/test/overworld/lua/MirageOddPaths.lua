@@ -754,7 +754,7 @@ F.run(function()
   local textSpeed = tonumber(os.getenv("PW_MIRAGE_TEXT") or "") or 3
   F.w16(F.sb2() + S.SaveBlock2.optionsU16, (F.r16(F.sb2() + S.SaveBlock2.optionsU16) & ~7) | textSpeed)
   if os.getenv("PW_MIRAGE_FEMALE") == "1" then F.w8(F.sb2() + S.SaveBlock2.playerGender, 1) end
-  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, F.r8(F.sb2() + S.SaveBlock2.introDoneBits) | 7)
   F.grantBadges()
   flagSet(FLAG_SYS_POKEMON_GET, true)
   for _, id in ipairs(SEA_TRAINERS) do flagSet(TRAINER_FLAGS_START + id, true) end

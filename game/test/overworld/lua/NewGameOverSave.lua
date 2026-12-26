@@ -311,7 +311,7 @@ F.run(function()
   -- Openings and first badges in all three regions, as TravelSaveContinue seeds them.
   for _, id in ipairs({ 0xDCF, 0x51, 0xA4B, 0x63F8, 0x94F, 0x95F, 0xA4D, 0x63FD, 0x954, 0x948,
                         0xD40, 0xD45, 0x6088, 0x60EA, 0x957, 0x95C, 0xA4A }) do flag(id) end
-  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, F.r8(F.sb2() + S.SaveBlock2.introDoneBits) | 7)
   F.check("played: crossed the World Transit gate into Johto", crossToJohto(),
     string.format("%d/%d", F.grp(), F.mapn()))
   F.check("played: the region is Johto", F.r8(F.sb2() + S.SaveBlock2.currentRegion) == 2,

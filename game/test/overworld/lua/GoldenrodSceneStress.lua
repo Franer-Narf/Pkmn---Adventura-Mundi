@@ -123,7 +123,7 @@ F.run(function()
   F.grantInternational()   -- World Transit opens with the Hoenn League (1.3)
   -- As JohtoGoldenrodArrival.lua: the hub is open, the intros are done, Johto's gate admits.
   flag(0xDCF, true); flag(0x51, true); flag(0xA4B, true); flag(0x94F, true); flag(0x95F, true)
-  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, 7)
+  F.w8(F.sb2() + S.SaveBlock2.introDoneBits, F.r8(F.sb2() + S.SaveBlock2.introDoneBits) | 7)
   F.check("setup: debug party", debugParty(), "n=" .. count())
   flag(FLAG_JOHTO_BADGE(0), true); flag(FLAG_JOHTO_BADGE(1), true)
   var(VAR_AZALEA_TOWN_STATE, 7); var(VAR_ILEX_FOREST_FARFETCHD, 3); var(VAR_GOLDENROD_CITY_STATE, 0)

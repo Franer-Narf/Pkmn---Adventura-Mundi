@@ -120,7 +120,6 @@ return function(F, N, C, log)
     assert(N.giveMon({ species = C.SPECIES_HO_OH, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_SACRED_FIRE, C.MOVE_BRAVE_BIRD, C.MOVE_CRUNCH, C.MOVE_EARTHQUAKE } }))
     for i = 0, 2 do
-      N.setFriendship(first + i, 60)
       N.swapParty(i, first + i)   -- the three lead; the starter stays behind them
     end
   end, function() return N.partyCount() == 4 and N.partyMon(0).level == 100 end)
@@ -132,7 +131,6 @@ return function(F, N, C, log)
       assert(N.giveMon({ species = C.SPECIES_TORCHIC, level = 15, evs = { 0, 0, 0, 0, 0, 0 },
         moves = { C.MOVE_SCRATCH, C.MOVE_GROWL, C.MOVE_FOCUS_ENERGY, C.MOVE_EMBER } }))
       local slot = N.partyCount() - 1
-      N.setFriendship(slot, 60)
       N.setExp(slot, 2534)
       N.swapParty(0, slot)
       N.acceptPrompts = true   -- answer YES to the move replacement, the path that froze

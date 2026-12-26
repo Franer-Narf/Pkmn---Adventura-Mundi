@@ -181,7 +181,6 @@ F.run(function()
   clearParty()
   F.check("setup: two Pokemon", giveMon(SPECIES_MEWTWO, 80, { MOVE_PSYCHIC, MOVE_SPLASH })
     and giveMon(SPECIES_MEWTWO, 80, { MOVE_PSYCHIC, MOVE_SPLASH }))
-  F.setFriendship(0, 60); F.setFriendship(1, 60) -- enough to obey
   addItem(ITEM_POKE_BALL, 10)
   addItem(ITEM_POTION, 5)
   F.check("trainer double started", startTrainerDouble())

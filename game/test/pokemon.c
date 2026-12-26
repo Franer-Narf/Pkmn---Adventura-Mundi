@@ -191,9 +191,9 @@ TEST("Met-location friendship bonus applies where the Pokemon was met, never for
 
 TEST("Disobedience falls 1% per friendship point and stops at the obedience threshold")
 {
-    EXPECT_EQ(GetDisobedienceChance(0), 50);
-    EXPECT_EQ(GetDisobedienceChance(35), 15);
-    EXPECT_EQ(GetDisobedienceChance(49), 1);
+    EXPECT_EQ(GetDisobedienceChance(0), 100);
+    EXPECT_EQ(GetDisobedienceChance(50), 50);
+    EXPECT_EQ(GetDisobedienceChance(99), 1);
     EXPECT_EQ(GetDisobedienceChance(B_OBEDIENCE_FRIENDSHIP), 0);
     EXPECT_EQ(GetDisobedienceChance(MAX_FRIENDSHIP), 0);
 }
@@ -222,10 +222,10 @@ TEST("Files from before friendship obedience raise every owned Pokémon to the t
     SetTestBoxMon(party, 0, FALSE);
     SetTestBoxMon(egg, 7, TRUE);
     gPartiesCount[B_TRAINER_PLAYER] = 2;
-    SetTestBoxMon(first, 49, FALSE);
+    SetTestBoxMon(first, 99, FALSE);
     SetTestBoxMon(last, 200, FALSE);
     SetTestBoxMon(daycare, 35, FALSE);
-    SetTestBoxMon(route5, 20, FALSE);
+    SetTestBoxMon(route5, 50, FALSE);
     gSaveBlock2Ptr->friendshipObedienceReady = FALSE;
 
     MigrateFriendshipObedience();

@@ -1,10 +1,11 @@
 -- Obedience follows friendship, not badges or levels (v2.4).
 --
--- A Pokemon with B_OBEDIENCE_FRIENDSHIP (50) or more always obeys; below it, it disobeys 1% of the
+-- A Pokemon with B_OBEDIENCE_FRIENDSHIP (100) or more always obeys; below it, it disobeys 1% of the
 -- time for every point missing. Each case fights a harmless Lv. 5 Magikarp with a Lv. 60 lead met at
 -- Lv. 60 that only knows Splash: a turn that spends no PP is a turn it refused.
---   * friendship 0: it refuses, without badges and with the twenty-four of the three regions;
---   * friendship 50, no badges: it always obeys, in Hoenn, Johto and Kanto.
+--   * friendship 100, no badges: it always obeys, in Hoenn, Johto and Kanto;
+--   * friendship 50: it refuses about half the turns;
+--   * friendship 0: it refuses every turn, without badges and with the twenty-four of the three regions.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/GlobalObedience.lua
 
@@ -89,21 +90,24 @@ local function refusals(tag, region)
   return refused
 end
 
+F.ownFriendship = true
 F.run(function()
   if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
   F.check("a Lv. 60 lead met at Lv. 60", giveLead())
   for _, c in ipairs({ { "hoenn", HOENN }, { "johto", JOHTO }, { "kanto", KANTO } }) do
-    F.setFriendship(0, 50)
+    F.setFriendship(0, 100)
     local n = refusals(c[1] .. "_friendly", c[2])
-    F.check(c[1] .. ": friendship 50 obeys without badges", n == 0, "refused " .. n .. " of " .. TURNS)
+    F.check(c[1] .. ": friendship 100 obeys without badges", n == 0, "refused " .. n .. " of " .. TURNS)
   end
-  -- Half of the disobedient turns use a move anyway, so about a quarter spend no PP.
+  F.setFriendship(0, 50)
+  local n = refusals("half", HOENN)
+  F.check("friendship 50 refuses about half the orders", n >= 5 and n <= 25, n .. " of " .. TURNS)
   F.setFriendship(0, 0)
-  local n = refusals("unfriendly", HOENN)
-  F.check("friendship 0 refuses orders", n > 0 and n < TURNS, n .. " of " .. TURNS)
+  n = refusals("unfriendly", HOENN)
+  F.check("friendship 0 refuses every order", n == TURNS, n .. " of " .. TURNS)
   F.grantBadges()
   F.setFriendship(0, 0)
   n = refusals("unfriendly_badges", HOENN)
-  F.check("badges do not make it obey", n > 0 and n < TURNS, n .. " of " .. TURNS)
+  F.check("badges do not make it obey", n == TURNS, n .. " of " .. TURNS)
   F.finish()
 end)

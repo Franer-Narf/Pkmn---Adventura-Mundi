@@ -206,7 +206,6 @@ local PLACES = { { 3, 23 }, { 3, 22 } }
 F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   F.check("debug Give gave a level 100 Mewtwo", giveMon(SPECIES_MEWTWO, 100) == 1)
-  F.setFriendship(0, 60) -- enough to obey
   local base = F.out .. "OweContactCoordEvent_base.ss"
   -- Walks into Victory Road and waits for a generated encounter, with the player above the trigger.
   local function meetEncounter()
