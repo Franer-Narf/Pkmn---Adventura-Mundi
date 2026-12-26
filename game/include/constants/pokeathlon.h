@@ -6,6 +6,7 @@
 
 #define POKEATHLON_COMPETE     0
 #define POKEATHLON_TRAIN       1
+#define POKEATHLON_BET         2 // on others, from the stands
 
 #define POKEATHLON_CANCELLED   3
 

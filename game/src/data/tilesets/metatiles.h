@@ -486,6 +486,9 @@ const u16 gMetatileAttributes_Goldenrod[] = INCBIN_U16("data/tilesets/secondary/
 const u16 gMetatiles_PokeathlonDome[] = INCBIN_U16("data/tilesets/secondary/pokeathlon_dome/metatiles.bin");
 const u16 gMetatileAttributes_PokeathlonDome[] = INCBIN_U16("data/tilesets/secondary/pokeathlon_dome/metatile_attributes.bin");
 
+const u16 gMetatiles_PokeathlonInterior[] = INCBIN_U16("data/tilesets/secondary/pokeathlon_interior/metatiles.bin");
+const u16 gMetatileAttributes_PokeathlonInterior[] = INCBIN_U16("data/tilesets/secondary/pokeathlon_interior/metatile_attributes.bin");
+
 const u16 gMetatiles_IlexForest[] = INCBIN_U16("data/tilesets/secondary/ilex_forest/metatiles.bin");
 const u16 gMetatileAttributes_IlexForest[] = INCBIN_U16("data/tilesets/secondary/ilex_forest/metatile_attributes.bin");
 

@@ -4354,7 +4354,6 @@ src/pokeathlon.c::sText_Undo	Choose again	Cambiar al último
 src/pokeathlon.c::sText_Friendship	Friendship +{STR_VAR_1}	Amistad +{STR_VAR_1}
 src/pokeathlon.c::sText_Dodge	{UP_ARROW}{DOWN_ARROW}: dodge	{UP_ARROW}{DOWN_ARROW}: esquivar
 src/pokeathlon.c::sText_JumpOver	A: jump	A: saltar
-src/pokeathlon.c::sText_Change	L, R or {RIGHT_ARROW}: change	L, R o {RIGHT_ARROW}: dar el relevo
 src/pokeathlon.c::sText_RocksHit	Rocks hit: {STR_VAR_1}	Choques: {STR_VAR_1}
 src/pokeathlon.c::sText_GoodRelays	Perfect changes: {STR_VAR_1}	Relevos perfectos: {STR_VAR_1}
 src/pokeathlon.c::sText_Skip	Skip	Terminar
@@ -4367,3 +4366,14 @@ src/pokeathlon.c::sText_Crashes	Hurdles hit: {STR_VAR_1}	Vallas derribadas: {STR
 src/pokeathlon.c::sText_Perfects	Perfect jumps: {STR_VAR_1}	Saltos perfectos: {STR_VAR_1}
 src/pokeathlon.c::sText_Seconds	{STR_VAR_1}.{STR_VAR_2}	{STR_VAR_1},{STR_VAR_2}
 src/pokeathlon.c::sText_Place	{STR_VAR_1}.	{STR_VAR_1}.º
+src/pokeathlon.c::sText_Change	B: change runner	B: dar el relevo
+src/pokeathlon.c::sText_TeamRed	Red team	Equipo rojo
+src/pokeathlon.c::sText_ChooseBet	Who will win?	¿Quién ganará?
+src/pokeathlon.c::sText_Odds	x{STR_VAR_1}.{STR_VAR_2}	x{STR_VAR_1},{STR_VAR_2}
+src/pokeathlon.c::sText_Stake	Bet: ¥{STR_VAR_1}	Apuesta: {STR_VAR_1}¥
+src/pokeathlon.c::sText_LeftArrow	{LEFT_ARROW}	{LEFT_ARROW}
+src/pokeathlon.c::sText_RightArrow	{RIGHT_ARROW}	{RIGHT_ARROW}
+src/pokeathlon.c::sText_JustWatch	Just watch	Solo mirar
+src/pokeathlon.c::sText_Money	Money: ¥{STR_VAR_1}	Dinero: {STR_VAR_1}¥
+src/pokeathlon.c::sText_BetWon	You win ¥{STR_VAR_1}!	¡Ganas {STR_VAR_1}¥!
+src/pokeathlon.c::sText_BetLost	You lose ¥{STR_VAR_1}.	Pierdes {STR_VAR_1}¥.

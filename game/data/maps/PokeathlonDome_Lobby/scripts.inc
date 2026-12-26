@@ -17,6 +17,10 @@ PokeathlonDome_Lobby_EventScript_StarsBoard::
 	msgbox Pokeathlon_Text_RulesStars, MSGBOX_SIGN
 	end
 
+PokeathlonDome_Lobby_EventScript_Podium::
+	msgbox PokeathlonDome_Lobby_Text_Podium, MSGBOX_SIGN
+	end
+
 PokeathlonDome_Lobby_EventScript_Triathlete::
 	msgbox PokeathlonDome_Lobby_Text_Triathlete, MSGBOX_NPC
 	end
@@ -92,3 +96,7 @@ PokeathlonDome_Lobby_Text_HowToUseCase:
 	.string "and its condition gives it stars.\p"
 	.string "Bring me BERRIES, and we will make\n"
 	.string "some together.$"
+
+PokeathlonDome_Lobby_Text_Podium:
+	.string "A podium for the champions.\n"
+	.string "The top step shines!$"
