@@ -43,6 +43,7 @@ Pokeathlon_EventScript_Bye:
 Pokeathlon_EventScript_Rules:
 	msgbox Pokeathlon_Text_RulesHurdles, MSGBOX_DEFAULT
 	msgbox Pokeathlon_Text_RulesRelay, MSGBOX_DEFAULT
+	msgbox Pokeathlon_Text_RulesFriendship, MSGBOX_DEFAULT
 	goto Pokeathlon_EventScript_AskRace
 
 Pokeathlon_EventScript_NeedThree:
@@ -105,6 +106,10 @@ Pokeathlon_Text_RulesRelay:
 	.string "recovers them. Press A to change.\p"
 	.string "Change on a blue strip, and the next\n"
 	.string "one starts off faster!$"
+
+Pokeathlon_Text_RulesFriendship:
+	.string "Every race brings your POKéMON closer\n"
+	.string "to you, even more so if you win!$"
 
 Pokeathlon_Text_NeedThree:
 	.string "You need three POKéMON that can run\n"

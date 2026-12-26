@@ -4371,6 +4371,7 @@ src/pokeathlon.c::sText_ChooseTeam	Choose runner no. {STR_VAR_1}	Elige al {STR_V
 src/pokeathlon.c::sText_Ready	Your team is ready!	¡Equipo listo!
 src/pokeathlon.c::sText_Start	Start the race!	¡Empezar la carrera!
 src/pokeathlon.c::sText_Undo	Choose again	Cambiar al último
+src/pokeathlon.c::sText_Friendship	Friendship up!	¡Sube la amistad!
 src/pokeathlon.c::sText_RocksHit	Rocks hit: {STR_VAR_1}	Choques: {STR_VAR_1}
 src/pokeathlon.c::sText_GoodRelays	Perfect changes: {STR_VAR_1}	Relevos perfectos: {STR_VAR_1}
 src/pokeathlon.c::sText_Skip	Skip	Terminar
