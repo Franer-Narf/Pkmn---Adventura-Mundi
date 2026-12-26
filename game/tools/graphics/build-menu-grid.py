@@ -18,7 +18,7 @@ from PIL import Image
 G = Path('graphics')
 ES = Path('localization/es/files/graphics')
 BASE, FINE, STRONG = [(v, v, v) for v in (247, 239, 214)]
-AMBER, AMBER_DARK = (206, 123, 0), (165, 90, 0)  # AMBER is WORLD_MENU_ACCENT in world_menu_theme.h
+AMBER, AMBER_DARK = (214, 140, 8), (173, 107, 0)  # AMBER is WORLD_MENU_ACCENT in world_menu_theme.h
 SLOT_EDGE = (189, 189, 189)
 SCREEN = 32
 SLOT_WHITE, SLOT_BORDER = 4, 9  # colours of the bag slots inside a palette bank
