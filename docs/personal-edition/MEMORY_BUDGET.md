@@ -1,3 +1,7 @@
+## Boda con cualquier ayudante
+
+La ROM inglesa ocupa 22.927.332 B y la española 23.039.124 B, unos 38 KB más que la v2.4. EWRAM 239.580 B e IWRAM 28.220 B, sin cambios. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
+
 ## Versión 2.4
 
 La ROM inglesa ocupa 22.888.524 B y la española 23.001.400 B. La española para jugar, sin menú de depuración, ocupa 22.983.048 B. EWRAM 239.580 B e IWRAM 28.220 B. Incluye los Pokémon de las versiones 2.2 y 2.3 y el Pokéathlon. [Informe](POKEATHLON.md)

@@ -1,3 +1,7 @@
+## Boda con cualquier ayudante
+
+Quien complete el recorrido romántico puede casarse con su pareja, con cualquier nombre de jugador y con cualquiera de los seis ayudantes: Aura, Hoja, Lira, Bruno, Rojo o Eco. Cada uno pide matrimonio a su manera y tiene sus votos, sus diálogos de casados y su traje. El jugador va vestido según su aspecto. La boda de «censurado» y «censurada» no cambia. Es posterior a la v2.4. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
+
 ## Pokéathlon en la Ruta 35
 
 Al oeste de la Ruta 35 está la Carpa Pokéathlon, con dos carreras: Saltaobstáculos y Carrera Relevos. Se compite una vez al día, con cuota y premio, y se entrena gratis. Correr sube la amistad, y los Pokécubos mejoran las estrellas de cada Pokémon. Arriba, desde las gradas, se apuesta por un Pokémon o un equipo y se ve la carrera. Los Pokémon ya no dejan de comer Pokécubos, tampoco para los concursos. Va en la v2.4. [Informe](POKEATHLON.md)

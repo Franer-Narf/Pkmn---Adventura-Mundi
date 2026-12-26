@@ -191,8 +191,8 @@ Companion_EventScript_SunsetNo:
 	release
 	end
 
-@ Franer and Ari, when they have run out of talks as a couple. Franer proposes, whoever the player is,
-@ and a no can always be thought over: they wait here until the answer is yes.
+@ When they have run out of talks as a couple. The partner proposes, except Ari, who gets the question
+@ from the player, and a no can always be thought over: they wait here until the answer is yes.
 Companion_EventScript_Proposal:
 	companion_text COMPANION_TEXT_SUMMIT
 	closemessage

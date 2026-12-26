@@ -55,7 +55,7 @@ Pedido por Franer el 26 de diciembre de 2026 para la v2.4: «quitar el huevo de 
 | Chico llamado «censurado» | Huevo de Latios |
 | Cualquier otro, también un chico llamado «censurada» o una chica llamada «censurado» | Ningún Pokémon |
 
-- **Criterio.** Es el mismo que cambia al rival y permite la boda, `RivalVariant_Get()`: el nombre, en mayúsculas o minúsculas, y el sexo. La apariencia elegida no cuenta.
+- **Criterio.** Es el mismo que cambia al rival y decide qué boda toca, `RivalVariant_Get()`: el nombre, en mayúsculas o minúsculas, y el sexo. La apariencia elegida no cuenta.
 - **Sin huevo**, el equipo está vacío hasta elegir el inicial en la bolsa de Abedul, que ocupa el primer puesto.
 - **Partidas empezadas.** El huevo se crea solo al empezar partida nueva, así que las anteriores conservan el suyo, eclosionado o no.
 - **Latios y Latias** siguen al alcance de todos en Hoenn después de la Liga: uno en la Isla del Sur y el otro errante. `AuditPokedex.py` ya no cuenta el huevo como forma de conseguirlos.
@@ -75,9 +75,29 @@ Pedido por Franer el 26 de diciembre de 2026 para la v2.4: «quitar el huevo de 
 
 Los recorridos que necesitan el huevo ponen `F.starterEgg = true` antes de `F.boot()`, que cambia el nombre por «censurada» o «censurado». `HoennStart`, `HoennStartFemale` y `HoennStarter` empiezan sin huevo, y con él si se les pasa `PW_STARTER_EGG=1`.
 
+## Boda con cualquier ayudante
+
+Franer la pidió el 26 de diciembre de 2026: «que se estandarize la boda para todo aquél que cumpla con el recorrido romántico, con los personajes estandar y con unos diálogos correspondientes a los personajes». Ese día aclaró que vale para los seis ayudantes, no solo para Aura y Bruno. Es posterior a la v2.4 y no lleva ROM entregada, porque Franer no la necesita.
+
+- **Quién puede casarse.** Cualquier jugador, se llame como se llame, con la persona que lleva su Pulsera Gemela: Aura, Hoja o Lira si es chico, y Bruno, Rojo o Eco si es chica.
+- **Recorrido.** Es el de la [boda de «censurado» y «censurada»](#boda-de-censurado-y-censurada): quinto diálogo de pareja, cita en la cima con la casa ya comprada, petición, iglesia, guardado y vida de casados en la isla y de viaje.
+- **Quién lo pide.** Siempre la pareja, así que el jugador contesta sí o no.
+- **Diálogos.** Cada ayudante tiene 33 propios, en español y en inglés: invitación, pista, cima, petición, respuesta al no y al sí, llegada a casa, ocho conversaciones, cuatro despedidas, tres frases fuera, seis en casa, cuatro de viaje y los votos. Aura apunta todo en sus cuadernos, Hoja habla poco y se fija en la luz, Lira no para de hacer listas, Bruno ya no corre por ganar, Rojo busca las palabras y Eco no tiene prisa.
+- **Edad.** Los ayudantes son muy jóvenes, así que la boda sucede «años después, ya mayores». El guion sigue siendo solo de cariño.
+- **Trajes.** Cada ayudante tiene el suyo. El jugador va vestido según su aspecto: el de Hoenn usa el traje de Bruno o Aura, el de Kanto el de Rojo u Hoja, y el de Johto el de Eco o Lira. Con los aspectos propios de la [ropa](ROPA.md) usa los trajes que ya había.
+- **Las dos versiones con nombre propio** conservan su boda entera con el rival de Hoenn. Si dan la pulsera a otra persona, tienen la boda de esa persona.
+- **Partidas empezadas.** Una pareja que ya lo era recibe la invitación al acabar el quinto diálogo de la vuelta en la que esté.
+
+Cómo está hecho:
+
+- `CanGetMarried()` ya no mira el nombre. `IsPersonalWedding()` decide si la boda es la de nombre propio, y con ella los textos y los trajes.
+- `gCompanionWeddingTexts` tiene una fila por ayudante, en el mismo orden que `gCompanionTexts`. `gCompanionPersonalWeddingTexts` guarda las dos filas con nombre propio. Los votos y la frase que abre la iglesia son dos columnas más.
+- En la iglesia, la novia usa el gráfico variable B y el novio el C. `DressNewlyweds()` los pone al cargar el mapa.
+- Los seis trajes están en `graphics/wedding`, con su paleta. Sus números de gráfico van al final de la lista para no mover los que guardan las partidas.
+
 ## Boda de «censurado» y «censurada»
 
-Solo existe en las dos versiones con nombre propio: una chica llamada «censurada» o un chico llamado «censurado». Con cualquier otro nombre, los diálogos de pareja vuelven a empezar como antes.
+Es la de las dos versiones con nombre propio: una chica llamada «censurada» o un chico llamado «censurado», con el rival de Hoenn. Con otro nombre u otra pareja la boda es la de [cualquier ayudante](#boda-con-cualquier-ayudante).
 
 1. **La invitación** llega al acabar el quinto diálogo de pareja. Pide verse en la cima de la isla. Si el chalet no está comprado, el texto da una pista y la cita espera hasta que lo esté, porque la escena termina en la casa.
 2. **En la cima** la pareja espera siempre, sin sorteo ni otros sitios en la isla. Los encuentros por las regiones continúan. «censurado» es quien pide matrimonio, lo lleve el jugador o no. El texto cuenta cómo se arrodilla y abre la cajita del anillo. Un no se puede pensar mejor las veces que haga falta.
@@ -122,6 +142,9 @@ El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cuatro variab
 | `Companions.lua`, con jugador chico y chica, los nombres propios y el huevo | 676/676 en la inglesa y 674/674 en la española |
 | `Companions.lua` con `PW_COMP_NAME` con los nombres «censurada» y «censurado»: pulsera, atardecer e isla completos | 108/108 cada uno, en las dos ROM |
 | Boda: `Companions.lua` completa, con el escenario `wedding` (petición, no, sí, iglesia, guardado, casa, Continuar y diálogos de casados), con chico, con chica y con los nombres «censurada» y «censurado» | 367/367 cada uno, en las dos ROM |
+| Boda con cualquier ayudante: escenario `wedding` con cada una de las seis parejas, y con los nombres «censurada» y «censurado» con el rival de Hoenn y con otra pareja. También comprueba los trajes de la iglesia | 31/31 cada una de las diez bodas, en las dos ROM |
+| Boda con cualquier ayudante: `Companions.lua` completa, antes de los últimos retoques de texto | 980/980 en la inglesa y 490/490 con chico y con chica en la española |
+| Boda con cualquier ayudante: `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PlayerAppearance.lua`, también antes de esos retoques | 88/88, 39/39 y 55/55 en la española, y 55/55 la última en la inglesa |
 | Boda: `PersonalNameTyped.lua`, `PrivateIslandHome.lua`, `PrivateIslandRoute.lua`, `PrivateIslandJirachi.lua`, `SunsetLight.lua` y `PlayerAppearance.lua` | 48/48, 85/85, 39/39, 23/23, 23/23 y 55/55 en las dos ROM |
 | `EggHatchMash.lua`, `AdventuraEggHatch.lua`, `AdventuraStarterEgg.lua` y `AdventuraStarterEggSteps.lua` | 41/41, 14/14, 11/11 y 12/12 |
 | `AdventuraStarterEggSteps.lua` con una partida creada en la versión anterior: Lati@s ya nacido y huevo de Eevee | 6/6 al crearla y 4/4 al continuarla, con chico y chica, en las dos ROM |

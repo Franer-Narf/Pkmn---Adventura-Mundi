@@ -1,3 +1,7 @@
+## Boda con cualquier ayudante
+
+Pedida por Franer el 26 de diciembre de 2026, después de la v2.4. Hecha y probada en las dos ROM con las seis parejas. No se entrega ROM porque Franer no la necesita. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
+
 ## Versión 2.4
 
 Pedida por Franer el 26 de diciembre de 2026 como una entrega conjunta. Reúne el Pokéathlon, los menús nuevos, los Pokémon de la Ruta Helada, la obediencia por amistad y el huevo solo para «censurada» y «censurado». Compilada y probada. Falta que Franer la pruebe. [Entrega y pruebas](POKEATHLON.md#entrega-de-la-v24)

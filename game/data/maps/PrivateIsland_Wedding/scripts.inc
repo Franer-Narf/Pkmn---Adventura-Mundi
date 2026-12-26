@@ -1,4 +1,4 @@
-@ The wedding of Franer and Ari. Only their proposal leads here (data/scripts/companions.inc), and the
+@ The wedding of the player and the partner. Only the proposal leads here (data/scripts/companions.inc), and the
 @ game is not saved until they are back home, so this scene never starts halfway.
 PrivateIsland_Wedding_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PrivateIsland_Wedding_OnTransition
@@ -26,21 +26,25 @@ PrivateIsland_Wedding_OnFrame:
 PrivateIsland_Wedding_EventScript_Wedding:
 	lockall
 	delay 90
-	msgbox PrivateIsland_Wedding_Text_Later
+	setvar VAR_0x8004, (COMPANION_LINES_COUNT + COMPANION_TEXT_LATER)
+	callnative Companion_ScrGetText
+	callstd MSGBOX_DEFAULT
 	closemessage
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, PrivateIsland_Wedding_Movement_PanToAltar
 	waitmovement 0
 	delay 30
-	msgbox PrivateIsland_Wedding_Text_Vows
+	setvar VAR_0x8004, (COMPANION_LINES_COUNT + COMPANION_TEXT_VOWS)
+	callnative Companion_ScrGetText
+	callstd MSGBOX_DEFAULT
 	msgbox PrivateIsland_Wedding_Text_Married
 	closemessage
 	playse SE_SUCCESS
-	applymovement LOCALID_WEDDING_ARI, Companion_Movement_Heart
-	applymovement LOCALID_WEDDING_FRANER, Companion_Movement_Heart
+	applymovement LOCALID_WEDDING_BRIDE, Companion_Movement_Heart
+	applymovement LOCALID_WEDDING_GROOM, Companion_Movement_Heart
 	waitmovement 0
-	applymovement LOCALID_WEDDING_ARI, Common_Movement_FaceDown
-	applymovement LOCALID_WEDDING_FRANER, Common_Movement_FaceDown
+	applymovement LOCALID_WEDDING_BRIDE, Common_Movement_FaceDown
+	applymovement LOCALID_WEDDING_GROOM, Common_Movement_FaceDown
 	waitmovement 0
 	delay 60
 	applymovement LOCALID_CAMERA, PrivateIsland_Wedding_Movement_PanToLastPews
@@ -67,6 +71,7 @@ PrivateIsland_Wedding_Movement_PanToLastPews:
 	.endr
 	step_end
 
+@ The texts of Franer and Ari. The others are in data/text/wedding.inc.
 PrivateIsland_Wedding_Text_Later:
 	.string "Some time later, in a church full\n"
 	.string "of flowers…$"

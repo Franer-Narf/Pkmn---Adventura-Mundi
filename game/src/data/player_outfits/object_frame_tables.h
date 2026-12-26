@@ -520,6 +520,78 @@ static const struct SpriteFrameImage sPicTable_WeddingFraner[] = {
     overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 2),
     overworld_frame(gObjectEventPic_WeddingFraner, 4, 4, 2),
 };
+
+static const struct SpriteFrameImage sPicTable_WeddingMay[] = {
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingMay, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_WeddingLeaf[] = {
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingLeaf, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_WeddingLyra[] = {
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingLyra, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_WeddingBrendan[] = {
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingBrendan, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_WeddingRed[] = {
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingRed, 4, 4, 2),
+};
+
+static const struct SpriteFrameImage sPicTable_WeddingEthan[] = {
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 1),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WeddingEthan, 4, 4, 2),
+};
 // He only faces the pews.
 static const struct SpriteFrameImage sPicTable_WeddingPriest[] = {
     overworld_frame(gObjectEventPic_WeddingPriest, 2, 4, 0),

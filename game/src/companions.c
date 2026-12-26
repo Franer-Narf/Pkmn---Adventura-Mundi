@@ -4,6 +4,7 @@
 #include "item.h"
 #include "overworld.h"
 #include "play_time.h"
+#include "player_outfit.h"
 #include "pokemon.h"
 #include "private_island.h"
 #include "random.h"
@@ -64,7 +65,7 @@ struct CompanionTalks // VAR_COMPANION_TALKS
     u16 congratulated:3; // 1 bit for each companion
     u16 goodbye:2;
     u16 gift:3;          // Index in sGifts of the last gift
-    u16 proposalReady:1; // Franer and Ari have had all their talks as a couple
+    u16 proposalReady:1; // They have had all their talks as a couple
     u16 married:1;
 } __attribute__((packed, aligned(2)));
 
@@ -81,7 +82,8 @@ struct Encounter
 };
 
 extern const u8 *const gCompanionTexts[2 * (COMPANIONS_COUNT - 1)][COMPANION_TEXTS_COUNT];
-extern const u8 *const gCompanionWeddingTexts[2][COMPANION_WEDDING_TEXTS_COUNT]; // Spoken by Franer and by Ari
+extern const u8 *const gCompanionWeddingTexts[2 * (COMPANIONS_COUNT - 1)][COMPANION_WEDDING_TEXTS_COUNT];
+extern const u8 *const gCompanionPersonalWeddingTexts[2][COMPANION_WEDDING_TEXTS_COUNT]; // Spoken by Franer and by Ari
 extern const u8 *const gCompanionNames[2 * (COMPANIONS_COUNT - 1)];
 
 // In the order of COMPANION_TEXT_GREET_*.
@@ -98,6 +100,12 @@ static const u16 sGraphics[] =
 {
     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL,
     OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL, OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL,
+};
+
+static const u16 sWeddingGraphics[] =
+{
+    OBJ_EVENT_GFX_WEDDING_MAY, OBJ_EVENT_GFX_WEDDING_LEAF, OBJ_EVENT_GFX_WEDDING_LYRA,
+    OBJ_EVENT_GFX_WEDDING_BRENDAN, OBJ_EVENT_GFX_WEDDING_RED, OBJ_EVENT_GFX_WEDDING_ETHAN,
 };
 
 static const u8 sBattles[] =
@@ -141,7 +149,7 @@ static const struct IslandSpot sIslandSpots[] =
 STATIC_ASSERT(COMPANION_TEXT_GREET_HOME1 == COMPANION_TEXT_GREET_ISLAND1 + SPOTS_OUTSIDE
            && COMPANION_TEXT_FRIEND1 == COMPANION_TEXT_GREET_ISLAND1 + ARRAY_COUNT(sIslandSpots), OneGreetingPerIslandSpot);
 
-// Where Franer proposes.
+// Where the proposal takes place.
 static const struct IslandSpot sSummit = {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 47, 8, 4};
 
 static EWRAM_DATA bool8 sSunset = FALSE;
@@ -193,15 +201,20 @@ static bool32 IsSunsetReady(void)
 
 static bool32 IsMarried(void)
 {
-    return GetTalks()->married && RivalVariant_Get() != RIVAL_VARIANT_NONE && GetState()->partner == COMPANION_HOENN;
+    return GetTalks()->married && GetState()->partner != COMPANION_NONE;
 }
 
-// Only Franer and Ari get married.
 static bool32 CanGetMarried(void)
 {
     const struct CompanionState *state = GetState();
 
-    return RivalVariant_Get() != RIVAL_VARIANT_NONE && state->together && state->partner == COMPANION_HOENN && !GetTalks()->married;
+    return state->together && state->partner != COMPANION_NONE && !GetTalks()->married;
+}
+
+// Franer and Ari have a wedding of their own.
+static bool32 IsPersonalWedding(void)
+{
+    return RivalVariant_Get() != RIVAL_VARIANT_NONE && GetState()->partner == COMPANION_HOENN;
 }
 
 // The wedding ends in the house of the island.
@@ -336,6 +349,40 @@ static void OnIslandLoad(void)
         ShowOnIsland(visit.companion, &sIslandSpots[visit.spot]);
 }
 
+// The player dresses for the wedding after their own appearance.
+static u32 GetPlayerWeddingGraphics(void)
+{
+    // A girl looks like one of the companions of a boy, and the other way round.
+    const u16 *graphics = &sWeddingGraphics[gSaveBlock2Ptr->playerGender == MALE ? COMPANIONS_COUNT - 1 : 0];
+
+    if (!IsPersonalWedding())
+    {
+        switch (GetEquippedPlayerOutfit())
+        {
+        case PLAYER_APPEARANCE_HOENN: return graphics[0];
+        case PLAYER_APPEARANCE_KANTO: return graphics[1];
+        case PLAYER_APPEARANCE_JOHTO: return graphics[2];
+        }
+    }
+    return gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_WEDDING_FRANER : OBJ_EVENT_GFX_WEDDING_ARI;
+}
+
+static u32 GetPartnerWeddingGraphics(void)
+{
+    if (IsPersonalWedding())
+        return gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_WEDDING_ARI : OBJ_EVENT_GFX_WEDDING_FRANER;
+    return sWeddingGraphics[GetCharacter(GetState()->partner)];
+}
+
+// The bride is VAR_OBJ_GFX_ID_B and the groom VAR_OBJ_GFX_ID_C.
+static void DressNewlyweds(void)
+{
+    bool32 isPlayerGroom = gSaveBlock2Ptr->playerGender == MALE;
+
+    VarSet(isPlayerGroom ? VAR_OBJ_GFX_ID_C : VAR_OBJ_GFX_ID_B, GetPlayerWeddingGraphics());
+    VarSet(isPlayerGroom ? VAR_OBJ_GFX_ID_B : VAR_OBJ_GFX_ID_C, GetPartnerWeddingGraphics());
+}
+
 // Runs in every map load, before the map's own transition script and the first objects.
 void Companions_OnMapLoad(void)
 {
@@ -378,6 +425,10 @@ void Companions_OnMapLoad(void)
     case MAP_PRIVATE_ISLAND_CHALET1F:
     case MAP_PRIVATE_ISLAND_CHALET2F:
         OnIslandLoad();
+        return;
+    case MAP_PRIVATE_ISLAND_WEDDING:
+        if (state->partner != COMPANION_NONE)
+            DressNewlyweds();
         return;
     }
 
@@ -575,8 +626,10 @@ void Companion_ScrGetText(struct ScriptContext *ctx)
 
     if (id < COMPANION_TEXTS_COUNT)
         text = gCompanionTexts[GetCharacter(state->companion)][id];
+    else if (IsPersonalWedding())
+        text = gCompanionPersonalWeddingTexts[RivalVariant_Get() == RIVAL_VARIANT_ARI][id - COMPANION_TEXTS_COUNT];
     else
-        text = gCompanionWeddingTexts[RivalVariant_Get() == RIVAL_VARIANT_ARI][id - COMPANION_TEXTS_COUNT];
+        text = gCompanionWeddingTexts[GetCharacter(state->partner)][id - COMPANION_TEXTS_COUNT];
     BufferPartnerName(state->partner);
     ctx->data[0] = (u32)text;
     gSpecialVar_Result = text != NULL;

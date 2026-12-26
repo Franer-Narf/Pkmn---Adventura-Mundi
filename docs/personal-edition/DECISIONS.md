@@ -1,3 +1,7 @@
+## Boda con cualquier ayudante
+
+El 26 de diciembre de 2026 Franer pide «que se estandarize la boda para todo aquél que cumpla con el recorrido romántico, con los personajes estandar y con unos diálogos correspondientes a los personajes», y aclara que no se limita a Bruno y Aura: «pueden ser con los otros también». No pide ROM. Decisiones técnicas: la petición la hace siempre la pareja; la escena de la iglesia dice «años después, ya mayores», porque los ayudantes son muy jóvenes; el traje del jugador sale de su aspecto; la boda con nombre propio se queda como estaba. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
+
 ## Pokéathlon en la Ruta 35
 
 El 25 y el 26 de diciembre de 2026 Franer pide el Pokéathlon con solo dos pruebas, los relevos y el saltaobstáculos, y lo ajusta en diez ROM de prueba. Decide la cuota, los premios, la amistad por puesto, «una vez cada día» para competir, restar una estrella de base a todos los Pokémon, dar el relevo con B y las apuestas desde las gradas. También pide «no limitar la cantidad de pokecubos que un pokemon come», y lo aprueba para la v2.4. Decisiones técnicas: la carpa está junto a la Ruta 35 para no rehacer un mapa; la competición diaria es una sola para las dos carreras; las apuestas van de 500 a 10000, sin límite diario, y a la larga se pierde alrededor de un 10 %; quitar el límite del lustre vale para todo el juego. [Informe](POKEATHLON.md)

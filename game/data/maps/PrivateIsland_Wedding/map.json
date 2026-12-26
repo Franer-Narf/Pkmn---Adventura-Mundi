@@ -16,8 +16,8 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_WEDDING_ARI",
-      "graphics_id": "OBJ_EVENT_GFX_WEDDING_ARI",
+      "local_id": "LOCALID_WEDDING_BRIDE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_B",
       "x": 6,
       "y": 12,
       "elevation": 3,
@@ -30,8 +30,8 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_WEDDING_FRANER",
-      "graphics_id": "OBJ_EVENT_GFX_WEDDING_FRANER",
+      "local_id": "LOCALID_WEDDING_GROOM",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_C",
       "x": 8,
       "y": 12,
       "elevation": 3,

@@ -1,3 +1,7 @@
+## Boda con cualquier ayudante
+
+El escenario `wedding` de `Companions.lua` recorre cinco bodas por jugador: las tres parejas con un nombre cualquiera, y el nombre propio con el rival de Hoenn y con otra pareja. Comprueba también los trajes de la iglesia. `PW_COMP_WEDDING=1..5` elige una. La lista de recorridos no cambia. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
+
 ## Entrega de la v2.4
 
 `VerifyPrivateIsland.py` acepta mapas y diseños nuevos si van al final de su lista, como los de la Carpa Pokéathlon, y sigue fallando si se mueve uno que ya estaba, porque las partidas guardan su número. `PokeblockFeedScene` comprueba que un Pokémon lleno sigue comiendo, y `BoxRenameStress` ya no espera la opción «Fondo» de las cajas. Otros seis recorridos dejan de depender del azar o de la entrada del combate. La lista sigue en 429 recorridos obligatorios. [Resultados](POKEATHLON.md#entrega-de-la-v24)

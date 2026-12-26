@@ -1,5 +1,7 @@
-@ The wedding of Franer and Ari: lines of whoever is the partner (src/companions.c). Franer speaks to
-@ a player named Ari, and Ari to a player named Franer. Franer always proposes.
+@ The weddings: lines of whoever is the partner (src/companions.c). They are more columns of
+@ gCompanionTexts, from COMPANION_TEXT_INVITE on.
+
+@ Franer speaks to a player named Ari, and Ari to a player named Franer. Franer always proposes.
 
 Wedding_Text_Franer_Invite::
 	.string "FRANER: Honey, I need to ask you\n"
@@ -426,9 +428,1548 @@ Wedding_Text_Ari_Away4::
 	.string "And I found a very rare species!\n"
 	.string "A handsome husband. There's only one!$"
 
+@ The standard wedding, for any other couple. The partner proposes. MAY, LEAF and LYRA speak to a boy,
+@ and BRENDAN, RED and ETHAN to a girl.
+
+Wedding_Text_Later::
+	.string "Years later, all grown up, in a church\n"
+	.string "full of flowers…$"
+
+Wedding_Text_May_Invite::
+	.string "MAY: I've got a surprise! Well, almost.\n"
+	.string "Don't ask me anything, or my face will\l"
+	.string "give it away.\p"
+	.string "Do you know the summit of the island?\n"
+	.string "You get there by diving in the lake\l"
+	.string "above the waterfall.\p"
+	.string "I'll wait for you at the top, okay?\n"
+	.string "Don't be long!$"
+
+Wedding_Text_May_Hint::
+	.string "MAY: I want to ask you something\n"
+	.string "important, but first I need an island,\l"
+	.string "a house and a fireplace.\p"
+	.string "You want to know why? I can't tell you!\n"
+	.string "Just start thinking about the house.$"
+
+Wedding_Text_May_Summit::
+	.string "MAY: {PLAYER}! You made it! You can see\n"
+	.string "the whole sea from up here.\p"
+	.string "I got here an hour ago. Well, three.\n"
+	.string "I couldn't just wait at home.\p"
+	.string "Come and stand next to me.\n"
+	.string "The sun's about to set.$"
+
+Wedding_Text_May_Proposal::
+	.string "MAY: Do you remember the day you moved\n"
+	.string "in? I ran up to my room, and there\l"
+	.string "you were.\p"
+	.string "I thought you'd be just another\n"
+	.string "neighbor. What a terrible researcher!\p"
+	.string "Then I watched you grow, win three\n"
+	.string "LEAGUES and always come back to tell\l"
+	.string "me about it.\p"
+	.string "I've observed lots of POKéMON.\n"
+	.string "I can tell when two of them don't want\l"
+	.string "to be apart. That's me with you.\p"
+	.string "(MAY gets down on one knee.\n"
+	.string "The little box shakes in her hands.\l"
+	.string "There's a ring inside.)\p"
+	.string "MAY: Oh, I'll just say it! {PLAYER}, will\n"
+	.string "you marry me?$"
+
+Wedding_Text_May_No::
+	.string "(MAY closes the little box and quickly\n"
+	.string "gets up.)\p"
+	.string "MAY: It's all right! Really.\n"
+	.string "A researcher knows how to wait.\p"
+	.string "I'll stay here and look at the sea.\n"
+	.string "If you change your mind, you know\l"
+	.string "where I am.$"
+
+Wedding_Text_May_Accept::
+	.string "MAY: Yes? You said yes? He said yes!\p"
+	.string "(MAY puts the ring on your finger and\n"
+	.string "hugs you so hard that you both nearly\l"
+	.string "fall over.)\p"
+	.string "MAY: Wait, I have to write it down!\n"
+	.string "The date, the time, the weather…\p"
+	.string "… … …\p"
+	.string "No. I'm never going to forget this.\n"
+	.string "I love you, {PLAYER}.$"
+
+Wedding_Text_May_Home::
+	.string "MAY: We're home! We used to be\n"
+	.string "neighbors, and now we share the same\l"
+	.string "front door.\p"
+	.string "I won't have to look out of the window\n"
+	.string "anymore to see if you're back. Hee-hee!$"
+
+Wedding_Text_May_Married1::
+	.string "MAY: Good morning, husband! It sounds\n"
+	.string "funny, doesn't it? Well, I love it!\p"
+	.string "I'll keep saying it until it sounds\n"
+	.string "normal. And after that, too.$"
+
+Wedding_Text_May_Married2::
+	.string "MAY: Dad has called three times today.\n"
+	.string "He says it's about his research.\p"
+	.string "Then he asks if we're eating well.\n"
+	.string "All three times!$"
+
+Wedding_Text_May_Married3::
+	.string "MAY: I've started studying the POKéMON\n"
+	.string "on the island. They follow me down the\l"
+	.string "path now.\p"
+	.string "I think they're the ones studying me.\n"
+	.string "I hope I get a good grade.$"
+
+Wedding_Text_May_Married4::
+	.string "MAY: Do you know what I've found out?\n"
+	.string "You talk in your sleep.\p"
+	.string "Yesterday, on the sofa, you said, “Use\n"
+	.string "SURF!” I moved away, just in case.$"
+
+Wedding_Text_May_Married5::
+	.string "MAY: Your mom told me stories from when\n"
+	.string "you were little. She even had photos!\p"
+	.string "I won't tell you which ones.\n"
+	.string "But you were adorable.$"
+
+Wedding_Text_May_Married6::
+	.string "MAY: Some WINGULL flew by today, and\n"
+	.string "one of them stayed with me for a while.\p"
+	.string "I told it that my husband was on a trip.\n"
+	.string "It looked at me as if it\l"
+	.string "understood everything.$"
+
+Wedding_Text_May_Married7::
+	.string "MAY: In LITTLEROOT, I had a map with\n"
+	.string "pins in all the places I wanted to see.\p"
+	.string "It's here now, in our house.\n"
+	.string "And we put in every pin together.$"
+
+Wedding_Text_May_Married8::
+	.string "MAY: Are you happy? I'm asking\n"
+	.string "seriously. It's for my research.\p"
+	.string "… … …\p"
+	.string "Answer recorded! Well, I'm even happier.\n"
+	.string "I've recorded that, too.$"
+
+Wedding_Text_May_GoodbyeMarried1::
+	.string "MAY: Have a good trip! Keep your eyes\n"
+	.string "open, because I'll want to hear all\l"
+	.string "about it. I love you!$"
+
+Wedding_Text_May_GoodbyeMarried2::
+	.string "MAY: Have you got your POTIONS? And\n"
+	.string "your ring? Then you've got everything!\l"
+	.string "I love you.$"
+
+Wedding_Text_May_GoodbyeMarried3::
+	.string "MAY: Come back whenever you\n"
+	.string "like, as long as it's soon.\l"
+	.string "A kiss for you, husband!$"
+
+Wedding_Text_May_GoodbyeMarried4::
+	.string "MAY: I love you, {PLAYER}. Today, too.\n"
+	.string "Especially today!$"
+
+Wedding_Text_May_AgainMarried::
+	.string "MAY: A little longer? Great!\n"
+	.string "Let's count WINGULL. Whoever counts\l"
+	.string "fewer makes dinner.$"
+
+Wedding_Text_May_AgainMarried2::
+	.string "MAY: Look at that sky! I could stay here\n"
+	.string "with you until tomorrow.$"
+
+Wedding_Text_May_AgainMarried3::
+	.string "MAY: I saw you smile. Don't deny it! I'm a\n"
+	.string "researcher, and I notice everything.$"
+
+Wedding_Text_May_AtHome1::
+	.string "MAY: I've filled half the bookshelf with\n"
+	.string "my notebooks. And the other half, too.\p"
+	.string "Yours? Um… Let's buy another one!$"
+
+Wedding_Text_May_AtHome2::
+	.string "MAY: Can you smell that? I didn't burn\n"
+	.string "anything today!\p"
+	.string "Well, just one thing. But I hid it\n"
+	.string "really well.$"
+
+Wedding_Text_May_AtHome3::
+	.string "MAY: When it rains, I like listening to it\n"
+	.string "from in here.\p"
+	.string "I used to wonder if you were getting\n"
+	.string "wet. Now you're right next to me, nice\l"
+	.string "and dry.$"
+
+Wedding_Text_May_AtHome4::
+	.string "MAY: I put two hooks by the door.\n"
+	.string "One for your bag and one for mine.\p"
+	.string "It's silly, but it makes me happy every\n"
+	.string "time I see them.$"
+
+Wedding_Text_May_AtHome5::
+	.string "MAY: Sit down and tell me about your\n"
+	.string "trip! From the beginning, and don't\l"
+	.string "skip anything.\p"
+	.string "Were there any POKéMON sleeping?\n"
+	.string "In what position?$"
+
+Wedding_Text_May_AtHome6::
+	.string "MAY: Shall we stay home today?\n"
+	.string "No maps, no battles and no hurry.\p"
+	.string "A whole day of doing nothing with you!\n"
+	.string "It's my favorite plan.$"
+
+Wedding_Text_May_Away1::
+	.string "MAY: {PLAYER}! What a coincidence!\n"
+	.string "I came to study the POKéMON\l"
+	.string "around here.\p"
+	.string "Okay, and because I knew you'd come by.\n"
+	.string "But I am studying them, too!$"
+
+Wedding_Text_May_Away2::
+	.string "MAY: A little boy asked me if you're\n"
+	.string "famous. I told him yes, you're\l"
+	.string "my husband.\p"
+	.string "He said that wasn't why. What does\n"
+	.string "he know?$"
+
+Wedding_Text_May_Away3::
+	.string "MAY: I brought food for two.\n"
+	.string "I always do, in case I run into you.\p"
+	.string "When you don't show up, my team eats it.\n"
+	.string "They're going to be so\l"
+	.string "disappointed today.$"
+
+Wedding_Text_May_Away4::
+	.string "MAY: I like running into you on your\n"
+	.string "travels. You get the same look you had\l"
+	.string "when you started out.\p"
+	.string "Go on, go. I'll watch you a little longer,\n"
+	.string "and then I'll head home.$"
+
+Wedding_Text_May_Vows::
+	.string "PRIEST: Dear friends, we are gathered\n"
+	.string "here today to celebrate the love of\l"
+	.string "{PLAYER} and MAY.\p"
+	.string "You began as neighbors, and you've\n"
+	.string "traveled the world, always telling\l"
+	.string "each other everything.\p"
+	.string "{PLAYER}, MAY, do you promise to love\n"
+	.string "and take care of each other in every\l"
+	.string "adventure to come?\p"
+	.string "{PLAYER}: I do!\p"
+	.string "MAY: Yes, yes, yes! I mean… I do!$"
+
+Wedding_Text_Leaf_Invite::
+	.string "LEAF: I found a place I don't want\n"
+	.string "to photograph alone. The summit of\l"
+	.string "the island.\p"
+	.string "You get there by diving in the lake\n"
+	.string "above the waterfall.\p"
+	.string "I'll wait for you up there. Bring a coat.\n"
+	.string "It's windy.$"
+
+Wedding_Text_Leaf_Hint::
+	.string "LEAF: There's a page in my notebook\n"
+	.string "with only a drawing on it.\l"
+	.string "An island, and a house.\p"
+	.string "It isn't a place I've been to. Not yet.\p"
+	.string "When we have that house, I'll tell you\n"
+	.string "the rest.$"
+
+Wedding_Text_Leaf_Summit::
+	.string "LEAF: You came. I watched you climb up.\n"
+	.string "You stopped twice to look at the sea.\p"
+	.string "I did the same.\p"
+	.string "Stay here. The good light is about\n"
+	.string "to start.$"
+
+Wedding_Text_Leaf_Proposal::
+	.string "LEAF: I kept a leaf from the start\n"
+	.string "of my journey. The first one.\l"
+	.string "It was still green.\p"
+	.string "Every time I turn that page, I think\n"
+	.string "of everything that came after it.\l"
+	.string "Almost all of it is you.\p"
+	.string "I'm not good at speeches.\n"
+	.string "So I brought something.\p"
+	.string "(LEAF gets down on one knee and opens\n"
+	.string "her notebook to the last page.\l"
+	.string "Between two dry leaves, there's\l"
+	.string "a ring.)\p"
+	.string "LEAF: I have one blank page left.\n"
+	.string "I don't want to fill it alone.\p"
+	.string "{PLAYER}, will you marry me?$"
+
+Wedding_Text_Leaf_No::
+	.string "(LEAF slowly closes the notebook with\n"
+	.string "the ring inside.)\p"
+	.string "LEAF: That's fine. The page can wait.\n"
+	.string "Good leaves take time to dry.\p"
+	.string "I'll be here. The view never gets old.$"
+
+Wedding_Text_Leaf_Accept::
+	.string "LEAF: … … …\p"
+	.string "You said yes.\p"
+	.string "(LEAF puts the ring on your finger.\n"
+	.string "It takes her a moment, because she\l"
+	.string "can't stop looking at you.)\p"
+	.string "LEAF: My camera's in my bag, and I'm not\n"
+	.string "taking it out.\p"
+	.string "I don't want to see this moment through\n"
+	.string "anything. I love you, {PLAYER}.$"
+
+Wedding_Text_Leaf_Home::
+	.string "LEAF: We're home. Listen. There isn't\n"
+	.string "a sound.\p"
+	.string "It's the best silence I've ever had.\n"
+	.string "Welcome home, husband.$"
+
+Wedding_Text_Leaf_Married1::
+	.string "LEAF: I hung a photo of the wedding in\n"
+	.string "the hallway. Just one.\p"
+	.string "I have two hundred. But in that one, you\n"
+	.string "were looking at me.$"
+
+Wedding_Text_Leaf_Married2::
+	.string "LEAF: When people asked where I was\n"
+	.string "from, I used to say KANTO.\p"
+	.string "Now I say I live on an island with my\n"
+	.string "husband. I like that better.$"
+
+Wedding_Text_Leaf_Married3::
+	.string "LEAF: I planted a seed in front of the\n"
+	.string "house. I don't know what kind of tree\l"
+	.string "it is.\p"
+	.string "That way, we'll have something to\n"
+	.string "discover together in ten years.$"
+
+Wedding_Text_Leaf_Married4::
+	.string "LEAF: I didn't go out looking for photos\n"
+	.string "today. They came to me.\p"
+	.string "A PIDGEY at the window. The low tide.\n"
+	.string "You, coming home.$"
+
+Wedding_Text_Leaf_Married5::
+	.string "LEAF: PROF. OAK sent us a letter. He's\n"
+	.string "asking if marriage is what I expected.\p"
+	.string "I answered with one word. Better.$"
+
+Wedding_Text_Leaf_Married6::
+	.string "LEAF: I have a new habit. When the boat\n"
+	.string "comes in, I drop whatever I'm doing.\p"
+	.string "It's almost never you. But today it was.$"
+
+Wedding_Text_Leaf_Married7::
+	.string "LEAF: I looked through my old\n"
+	.string "notebooks. The first ones only have\l"
+	.string "places in them.\p"
+	.string "Then you start showing up. And from\n"
+	.string "then on, the places matter less.$"
+
+Wedding_Text_Leaf_Married8::
+	.string "LEAF: Do you know when I knew I wanted\n"
+	.string "to marry you?\p"
+	.string "It got dark on us on the road, and I\n"
+	.string "didn't care. I always check the time.$"
+
+Wedding_Text_Leaf_GoodbyeMarried1::
+	.string "LEAF: Take care. And bring me a leaf\n"
+	.string "from wherever you go. I love you.$"
+
+Wedding_Text_Leaf_GoodbyeMarried2::
+	.string "LEAF: I'm not saying goodbye.\n"
+	.string "I'm saying see you at dinner.\l"
+	.string "Even if it's another day's.$"
+
+Wedding_Text_Leaf_GoodbyeMarried3::
+	.string "LEAF: I love you. Look back when you\n"
+	.string "reach the pier. I'll be at the window.$"
+
+Wedding_Text_Leaf_GoodbyeMarried4::
+	.string "LEAF: Have a good trip, husband.\n"
+	.string "Your cup stays right where it is.$"
+
+Wedding_Text_Leaf_AgainMarried::
+	.string "LEAF: Staying? Good. You don't need to\n"
+	.string "say anything.$"
+
+Wedding_Text_Leaf_AgainMarried2::
+	.string "LEAF: Look at your shadow and mine.\n"
+	.string "From here, they look like one.$"
+
+Wedding_Text_Leaf_AgainMarried3::
+	.string "LEAF: Hold still. You've got a leaf in\n"
+	.string "your hair. … I'm keeping it.$"
+
+Wedding_Text_Leaf_AtHome1::
+	.string "LEAF: I made tea. Your cup didn't have\n"
+	.string "to wait today.$"
+
+Wedding_Text_Leaf_AtHome2::
+	.string "LEAF: Your books and mine are all mixed\n"
+	.string "up now. I put them away together.\p"
+	.string "We had four of the same. I didn't get rid\n"
+	.string "of any.$"
+
+Wedding_Text_Leaf_AtHome3::
+	.string "LEAF: At this time of day, the light\n"
+	.string "comes in over there and reaches\l"
+	.string "the armchair.\p"
+	.string "That's why I moved it. Try it.$"
+
+Wedding_Text_Leaf_AtHome4::
+	.string "LEAF: I've always slept with my bag\n"
+	.string "packed, just in case.\p"
+	.string "I emptied it yesterday. I only noticed\n"
+	.string "this morning.$"
+
+Wedding_Text_Leaf_AtHome5::
+	.string "LEAF: Shall we play cards?\n"
+	.string "The loser does the dishes.\p"
+	.string "I should warn you that it shows when\n"
+	.string "you have a good hand.$"
+
+Wedding_Text_Leaf_AtHome6::
+	.string "LEAF: I like hearing you walk around\n"
+	.string "the house. I know your steps on\l"
+	.string "the stairs.\p"
+	.string "It's the first time a noise has kept\n"
+	.string "me company.$"
+
+Wedding_Text_Leaf_Away1::
+	.string "LEAF: I was waiting for the perfect\n"
+	.string "light. You got here first.\p"
+	.string "I'm not complaining. The photo came\n"
+	.string "out better.$"
+
+Wedding_Text_Leaf_Away2::
+	.string "LEAF: I picked two leaves here.\n"
+	.string "They're for today's page.\p"
+	.string "I'll write the date and our names.\n"
+	.string "Nothing else.$"
+
+Wedding_Text_Leaf_Away3::
+	.string "LEAF: People look at the scenery. I look\n"
+	.string "at the people looking at the scenery.\p"
+	.string "And at you. I always look at you.$"
+
+Wedding_Text_Leaf_Away4::
+	.string "LEAF: I asked if anyone had seen you\n"
+	.string "go by. They said yes, and that you\l"
+	.string "were smiling.\p"
+	.string "That's how I knew I was on the\n"
+	.string "right track.$"
+
+Wedding_Text_Leaf_Vows::
+	.string "PRIEST: Dear friends, we are gathered\n"
+	.string "here today to celebrate the love of\l"
+	.string "{PLAYER} and LEAF.\p"
+	.string "Your paths crossed in KANTO, and you\n"
+	.string "knew to stop and look at each other.\p"
+	.string "{PLAYER}, LEAF, do you promise to love\n"
+	.string "and take care of each other in every\l"
+	.string "adventure to come?\p"
+	.string "{PLAYER}: I do!\p"
+	.string "LEAF: … I do.$"
+
+Wedding_Text_Lyra_Invite::
+	.string "LYRA: {PLAYER}! I've got a secret! A huge\n"
+	.string "secret! And I can't tell you here!\p"
+	.string "You have to go up to the summit of the\n"
+	.string "island! You dive in the lake above\l"
+	.string "the waterfall.\p"
+	.string "I'm running there now! MARILL, don't say\n"
+	.string "a word!$"
+
+Wedding_Text_Lyra_Hint::
+	.string "LYRA: I made another list!\n"
+	.string "“Things we need for the surprise.”\p"
+	.string "An island. A house. And that's all!\n"
+	.string "It's such a short list!\p"
+	.string "Don't ask! I'll tell you when we have\n"
+	.string "the house!$"
+
+Wedding_Text_Lyra_Summit::
+	.string "LYRA: You came! You came!\n"
+	.string "I practiced with MARILL all afternoon.\p"
+	.string "He played you. He's pretty good at it,\n"
+	.string "but you're more handsome.\p"
+	.string "Look, look! The sun's setting!$"
+
+Wedding_Text_Lyra_Proposal::
+	.string "LYRA: Do you remember my list of\n"
+	.string "beautiful places? I finished it today.\l"
+	.string "All of it!\p"
+	.string "And I found something out. The places\n"
+	.string "weren't beautiful. Well, they were!\l"
+	.string "But it was because of you.\p"
+	.string "I'd prepared a song, two poems and\n"
+	.string "a dance.\p"
+	.string "… … …\p"
+	.string "But I think this should be said quietly.\p"
+	.string "(LYRA gets down on one knee and shows\n"
+	.string "you a ring. For once, she doesn't make\l"
+	.string "a sound.)\p"
+	.string "LYRA: {PLAYER}, will you marry me?$"
+
+Wedding_Text_Lyra_No::
+	.string "LYRA: Not now? Okay! That's fine! It\n"
+	.string "gives me time to practice the dance!\p"
+	.string "(LYRA puts the ring away\n"
+	.string "very carefully.)\p"
+	.string "LYRA: I'll wait for you here!\n"
+	.string "There's no hurry! Well, maybe a little.$"
+
+Wedding_Text_Lyra_Accept::
+	.string "LYRA: … … …\p"
+	.string "Yes!!! He said yes! MARILL! He said yes!\p"
+	.string "(LYRA puts the ring on your finger and\n"
+	.string "spins you around three times.)\p"
+	.string "LYRA: Did you hear me shout? I bet they\n"
+	.string "heard me all the way in NEW BARK TOWN!\p"
+	.string "I love you. I'm saying that quietly,\n"
+	.string "because it's just for you.$"
+
+Wedding_Text_Lyra_Home::
+	.string "LYRA: Our house! With my husband!\n"
+	.string "And with MARILL, who's already picked\l"
+	.string "an armchair!\p"
+	.string "He picked mine. We'll have to have a talk\n"
+	.string "with him!$"
+
+Wedding_Text_Lyra_Married1::
+	.string "LYRA: Hello, husband! Husband, husband,\n"
+	.string "husband! It's such a fun word!\p"
+	.string "You try! Say “wife”! … … … Again, again!$"
+
+Wedding_Text_Lyra_Married2::
+	.string "LYRA: My new list is called “Breakfasts\n"
+	.string "with {PLAYER}”! There are already\l"
+	.string "so many!\p"
+	.string "The best one is the pancakes.\n"
+	.string "The worst one is the pancakes I made.$"
+
+Wedding_Text_Lyra_Married3::
+	.string "LYRA: MARILL isn't jealous anymore. He\n"
+	.string "gets so happy when you come home now!\p"
+	.string "So happy that maybe I'm the\n"
+	.string "jealous one!$"
+
+Wedding_Text_Lyra_Married4::
+	.string "LYRA: PROF. ELM came to see us!\n"
+	.string "He had some tea and studied the sofa.\p"
+	.string "He fell asleep. He needed it!\n"
+	.string "I put a blanket over him.$"
+
+Wedding_Text_Lyra_Married5::
+	.string "LYRA: Do you know what I do when\n"
+	.string "you're away? I talk to the plants!\l"
+	.string "They've grown so much!\p"
+	.string "I tell them about you. They must know\n"
+	.string "you really well by now.$"
+
+Wedding_Text_Lyra_Married6::
+	.string "LYRA: I finished your song!\n"
+	.string "It has two choruses now!\p"
+	.string "La, la, laaa! That's the old one. La, la,\n"
+	.string "laaa, my husband! That's the new one.$"
+
+Wedding_Text_Lyra_Married7::
+	.string "LYRA: I was quiet for a whole hour\n"
+	.string "today. A whole hour! MARILL saw it!\p"
+	.string "I was thinking about the wedding.\n"
+	.string "And the time just flew by.$"
+
+Wedding_Text_Lyra_Married8::
+	.string "LYRA: Want to hear a secret? I bought\n"
+	.string "the ring long before the surprise.\p"
+	.string "I hid it in my hat! Every time I waved\n"
+	.string "hello, it almost fell out!$"
+
+Wedding_Text_Lyra_GoodbyeMarried1::
+	.string "LYRA: I love you! I love you!\n"
+	.string "And the third one is for the road!$"
+
+Wedding_Text_Lyra_GoodbyeMarried2::
+	.string "LYRA: Have a good trip! I'll wave until I\n"
+	.string "can't see you! And then a little longer!$"
+
+Wedding_Text_Lyra_GoodbyeMarried3::
+	.string "LYRA: Come back soon, husband! MARILL\n"
+	.string "and I will save you some dinner!\l"
+	.string "Well, I will! I don't know about him!$"
+
+Wedding_Text_Lyra_GoodbyeMarried4::
+	.string "LYRA: I love you, {PLAYER}. … Did you see\n"
+	.string "that? I said it quietly on the first try!$"
+
+Wedding_Text_Lyra_AgainMarried::
+	.string "LYRA: A little longer? Yes! I'll race you!\n"
+	.string "No! A hug is better!$"
+
+Wedding_Text_Lyra_AgainMarried2::
+	.string "LYRA: Listen! Can you hear it? It's\n"
+	.string "the waves! They're going “splash”!\l"
+	.string "To me, they go “splash, LYRA”!$"
+
+Wedding_Text_Lyra_AgainMarried3::
+	.string "LYRA: This place is going on the\n"
+	.string "list, too! It's already on it?\l"
+	.string "Then I'll add it again!$"
+
+Wedding_Text_Lyra_AtHome1::
+	.string "LYRA: I'm cooking today!\n"
+	.string "Don't make that face! I've gotten so\l"
+	.string "much better!\p"
+	.string "The smoke alarm only went off once.$"
+
+Wedding_Text_Lyra_AtHome2::
+	.string "LYRA: It's story night by the fireplace!\n"
+	.string "Tonight it's the one about the\l"
+	.string "brave SLOWPOKE!\p"
+	.string "It takes four hours. Well, he was\n"
+	.string "a SLOWPOKE!$"
+
+Wedding_Text_Lyra_AtHome3::
+	.string "LYRA: I put notes all over the house!\n"
+	.string "They all say I love you!\p"
+	.string "One of them says “buy milk.”\n"
+	.string "But I wrote it with just as much love.$"
+
+Wedding_Text_Lyra_AtHome4::
+	.string "LYRA: Shall we dance? MARILL keeps the\n"
+	.string "beat with his tail!\p"
+	.string "One, two, three! Ow! That was my foot!\n"
+	.string "Never mind, keep going!$"
+
+Wedding_Text_Lyra_AtHome5::
+	.string "LYRA: Shh! MARILL's asleep! Keep your\n"
+	.string "voice down! That's what I'm doing, too!\p"
+	.string "… No? This isn't quiet?$"
+
+Wedding_Text_Lyra_AtHome6::
+	.string "LYRA: Do you know what I like best\n"
+	.string "about this house? The door!\p"
+	.string "Because sometimes it opens, and\n"
+	.string "it's you!$"
+
+Wedding_Text_Lyra_Away1::
+	.string "LYRA: Husband ahead! MARILL, I told\n"
+	.string "you! I told you it was him!\p"
+	.string "I recognized the way you walk from\n"
+	.string "miles away!$"
+
+Wedding_Text_Lyra_Away2::
+	.string "LYRA: I've shown my ring to everyone!\n"
+	.string "I showed it to one fisherman twice!\p"
+	.string "The second time, I'd forgotten he was\n"
+	.string "the same one. But he still liked it!$"
+
+Wedding_Text_Lyra_Away3::
+	.string "LYRA: I'm making a list of “Places where\n"
+	.string "I've run into my husband”!\p"
+	.string "This one's new! Stay right there while I\n"
+	.string "write it down!$"
+
+Wedding_Text_Lyra_Away4::
+	.string "LYRA: I missed you, so I thought, “Well,\n"
+	.string "I'll go and find him.”\p"
+	.string "And here you are! It's the best plan\n"
+	.string "I've had all week!$"
+
+Wedding_Text_Lyra_Vows::
+	.string "PRIEST: Dear friends, we are gathered\n"
+	.string "here today to celebrate the love of\l"
+	.string "{PLAYER} and LYRA.\p"
+	.string "JOHTO brought you together, and every\n"
+	.string "place has been more beautiful with\l"
+	.string "the two of you in it.\p"
+	.string "{PLAYER}, LYRA, do you promise to love\n"
+	.string "and take care of each other in every\l"
+	.string "adventure to come?\p"
+	.string "{PLAYER}: I do!\p"
+	.string "LYRA: I do! I said it right! I do! Again!$"
+
+Wedding_Text_Brendan_Invite::
+	.string "BRENDAN: Hey, have you got a while?\n"
+	.string "It isn't for a battle. Not this time.\p"
+	.string "Go up to the summit of the island.\n"
+	.string "You get there by diving in the lake\l"
+	.string "above the waterfall.\p"
+	.string "I'll go ahead. And no, it isn't a race.$"
+
+Wedding_Text_Brendan_Hint::
+	.string "BRENDAN: I've been thinking about the\n"
+	.string "future. Me, and I never plan more than\l"
+	.string "two routes ahead.\p"
+	.string "I picture an island. And a house with a\n"
+	.string "fireplace, with the two of us in it.\p"
+	.string "When that house is real, there's\n"
+	.string "something I have to ask you.$"
+
+Wedding_Text_Brendan_Summit::
+	.string "BRENDAN: You made it. I ran all the\n"
+	.string "way up, and I'm out of breath.\l"
+	.string "Don't tell anyone.\p"
+	.string "You can see the whole way from here.\n"
+	.string "Everywhere you've been.\p"
+	.string "Stay and watch the sunset.$"
+
+Wedding_Text_Brendan_Proposal::
+	.string "BRENDAN: Ever since you came to\n"
+	.string "LITTLEROOT, I've been trying to catch\l"
+	.string "up with you.\p"
+	.string "You'd win a BADGE, and I'd run off to get\n"
+	.string "mine. I was always one step behind.\p"
+	.string "One day, I stopped running after you.\n"
+	.string "I realized that what I wanted was to\l"
+	.string "walk beside you.\p"
+	.string "I asked my dad for advice. He told me\n"
+	.string "not to look for the perfect words.\l"
+	.string "What a relief.\p"
+	.string "(BRENDAN takes a deep breath, gets\n"
+	.string "down on one knee and opens a little\l"
+	.string "box with a ring.)\p"
+	.string "BRENDAN: {PLAYER}, will you marry me?$"
+
+Wedding_Text_Brendan_No::
+	.string "(BRENDAN closes the little box and\n"
+	.string "stands up. He smiles, though it\l"
+	.string "isn't easy.)\p"
+	.string "BRENDAN: Okay. I'd rather you were\n"
+	.string "honest with me.\p"
+	.string "I've lost to you lots of times, and I've\n"
+	.string "never given up. I'll be up here.$"
+
+Wedding_Text_Brendan_Accept::
+	.string "BRENDAN: Yes? Wait. Really, yes?\p"
+	.string "(BRENDAN puts the ring on your finger.\n"
+	.string "A laugh escapes him, and he hugs you.)\p"
+	.string "BRENDAN: I had an answer ready in case\n"
+	.string "you said no. I didn't have anything\l"
+	.string "planned for this.\p"
+	.string "I love you, {PLAYER}.\n"
+	.string "This is the best day of my life.\l"
+	.string "And I won't hear any arguments.$"
+
+Wedding_Text_Brendan_Home::
+	.string "BRENDAN: Well, that's it.\n"
+	.string "Home, and married. My dad cried more\l"
+	.string "than anyone.\p"
+	.string "I didn't. I had something in my eye.\n"
+	.string "In both of them.$"
+
+Wedding_Text_Brendan_Married1::
+	.string "BRENDAN: Hi. My wife. … I still smile\n"
+	.string "every time I say it.\p"
+	.string "Dad says my face is going to get stuck\n"
+	.string "like this.$"
+
+Wedding_Text_Brendan_Married2::
+	.string "BRENDAN: Your dad invited me to the GYM\n"
+	.string "again. I lost again.\p"
+	.string "But he calls me son now. So I think\n"
+	.string "I won.$"
+
+Wedding_Text_Brendan_Married3::
+	.string "BRENDAN: I used to want to be the best\n"
+	.string "in HOENN. Then the second best, right\l"
+	.string "behind you.\p"
+	.string "Now I want to be the one waiting for you\n"
+	.string "at home. It's a good spot.$"
+
+Wedding_Text_Brendan_Married4::
+	.string "BRENDAN: I fixed the fence in the yard.\n"
+	.string "Well, I moved it.\p"
+	.string "Okay, I broke it. But you can see the\n"
+	.string "sea better now.$"
+
+Wedding_Text_Brendan_Married5::
+	.string "BRENDAN: People ask me what it's like to\n"
+	.string "be married to a CHAMPION.\p"
+	.string "I tell them it's like being married to\n"
+	.string "anyone. And then I brag for an hour.$"
+
+Wedding_Text_Brendan_Married6::
+	.string "BRENDAN: Do you remember ROUTE 103?\n"
+	.string "Our first battle. I lost, and I said I\l"
+	.string "didn't care.\p"
+	.string "I did care. I was up all night thinking\n"
+	.string "about you.$"
+
+Wedding_Text_Brendan_Married7::
+	.string "BRENDAN: I started writing a report\n"
+	.string "about the island. Dad corrected it\l"
+	.string "for me.\p"
+	.string "He crossed out every part about you.\n"
+	.string "There were two pages left.$"
+
+Wedding_Text_Brendan_Married8::
+	.string "BRENDAN: I'm not one for saying\n"
+	.string "sweet things in the morning.\l"
+	.string "But I woke up early today.\p"
+	.string "I thought about how lucky I am.\n"
+	.string "And I wanted you to know.$"
+
+Wedding_Text_Brendan_GoodbyeMarried1::
+	.string "BRENDAN: Be careful. And if anyone\n"
+	.string "challenges you, beat them once for me,\l"
+	.string "too. I love you.$"
+
+Wedding_Text_Brendan_GoodbyeMarried2::
+	.string "BRENDAN: Don't worry about a thing.\n"
+	.string "The house is in good hands. …\l"
+	.string "The fence isn't.$"
+
+Wedding_Text_Brendan_GoodbyeMarried3::
+	.string "BRENDAN: I love you.\n"
+	.string "I used to have trouble saying it.\l"
+	.string "Now I have trouble stopping.$"
+
+Wedding_Text_Brendan_GoodbyeMarried4::
+	.string "BRENDAN: See you later, {PLAYER}.\n"
+	.string "I'll be waiting at home. That sounds\l"
+	.string "nice, doesn't it?$"
+
+Wedding_Text_Brendan_AgainMarried::
+	.string "BRENDAN: Staying a little longer?\n"
+	.string "Perfect. I had no other plans.\l"
+	.string "I canceled them.$"
+
+Wedding_Text_Brendan_AgainMarried2::
+	.string "BRENDAN: Race you to the pier?\n"
+	.string "Just kidding. It's nicer to stay still,\l"
+	.string "here with you.$"
+
+Wedding_Text_Brendan_AgainMarried3::
+	.string "BRENDAN: Give me your hand.\n"
+	.string "There's no reason. I just feel like it.$"
+
+Wedding_Text_Brendan_AtHome1::
+	.string "BRENDAN: I made dinner. You can look at\n"
+	.string "the kitchen this time.\p"
+	.string "This side is better. Not that one.$"
+
+Wedding_Text_Brendan_AtHome2::
+	.string "BRENDAN: I put my old BIKE in storage.\n"
+	.string "I don't need it to catch up with\l"
+	.string "you anymore.\p"
+	.string "I might take it out someday, though.\n"
+	.string "For old times' sake.$"
+
+Wedding_Text_Brendan_AtHome3::
+	.string "BRENDAN: I put your books back in order\n"
+	.string "by region. You'll mix them up again.\p"
+	.string "It's our weekly battle. And I don't want\n"
+	.string "it to end.$"
+
+Wedding_Text_Brendan_AtHome4::
+	.string "BRENDAN: Sit here, by the fire.\n"
+	.string "I'll do the dishes today.\p"
+	.string "I did them yesterday, too.\n"
+	.string "I'm not keeping count. That's twelve.$"
+
+Wedding_Text_Brendan_AtHome5::
+	.string "BRENDAN: I didn't like this time of day\n"
+	.string "when I was little. My dad was always\l"
+	.string "away doing fieldwork.\p"
+	.string "Now it's my favorite. The lights are on,\n"
+	.string "and you're here.$"
+
+Wedding_Text_Brendan_AtHome6::
+	.string "BRENDAN: Do you know what I'm good at?\n"
+	.string "Being here with you, doing nothing.\p"
+	.string "Finally, something where we tie.$"
+
+Wedding_Text_Brendan_Away1::
+	.string "BRENDAN: I ran into you by pure chance.\n"
+	.string "… Okay, I didn't.\p"
+	.string "I asked about you at the POKéMON\n"
+	.string "CENTER. Old habits die hard.$"
+
+Wedding_Text_Brendan_Away2::
+	.string "BRENDAN: A TRAINER challenged me.\n"
+	.string "I told him I was in a hurry to see\l"
+	.string "my wife.\p"
+	.string "He wished me luck. Nice guy.$"
+
+Wedding_Text_Brendan_Away3::
+	.string "BRENDAN: I brought two sandwiches.\n"
+	.string "Yours is the big one.\p"
+	.string "Okay, they're the same. But I tried\n"
+	.string "harder with yours.$"
+
+Wedding_Text_Brendan_Away4::
+	.string "BRENDAN: Years ago, we'd meet on the\n"
+	.string "road, and I'd pretend I wasn't looking\l"
+	.string "for you.\p"
+	.string "Now I just come looking for you.\n"
+	.string "It's so much easier.$"
+
+Wedding_Text_Brendan_Vows::
+	.string "PRIEST: Dear friends, we are gathered\n"
+	.string "here today to celebrate the love of\l"
+	.string "{PLAYER} and BRENDAN.\p"
+	.string "You began as rivals. And somewhere\n"
+	.string "along the way, you took each other by\l"
+	.string "the hand.\p"
+	.string "{PLAYER}, BRENDAN, do you promise to\n"
+	.string "love and take care of each other in\l"
+	.string "every adventure to come?\p"
+	.string "{PLAYER}: I do!\p"
+	.string "BRENDAN: I do. And this time, I'm not\n"
+	.string "beating around the bush.$"
+
+Wedding_Text_Red_Invite::
+	.string "RED: {PLAYER}. I want to show\n"
+	.string "you something.\p"
+	.string "On the summit of the island. You dive in\n"
+	.string "the lake above the waterfall.\p"
+	.string "… I'll wait for you up there.$"
+
+Wedding_Text_Red_Hint::
+	.string "RED: I lived on a mountain.\n"
+	.string "I had a bag and PIKACHU.\p"
+	.string "Now I think about a house. On an island.\p"
+	.string "When there is one, I'll tell you why.$"
+
+Wedding_Text_Red_Summit::
+	.string "RED: … You came up.\p"
+	.string "I've always been alone on summits.\n"
+	.string "I didn't want to be on this one.\p"
+	.string "The sun's setting. Stay.$"
+
+Wedding_Text_Red_Proposal::
+	.string "RED: … … …\p"
+	.string "I looked for the words. For three weeks.\n"
+	.string "PIKACHU helped me.\p"
+	.string "I've reached the top many times.\n"
+	.string "I'd look around, and there was\l"
+	.string "nobody there.\p"
+	.string "With you, I understood something.\n"
+	.string "The summit wasn't what mattered.\l"
+	.string "It was who to come back down with.\p"
+	.string "(RED gets down on one knee and opens\n"
+	.string "his hand. Inside is a small ring\l"
+	.string "that he's been holding tight all the\l"
+	.string "way here.)\p"
+	.string "RED: {PLAYER}. … … …\p"
+	.string "Will you marry me?$"
+
+Wedding_Text_Red_No::
+	.string "(RED closes his hand and slowly nods.)\p"
+	.string "RED: … It's all right.\p"
+	.string "I've waited in colder places.\n"
+	.string "It's nice here.$"
+
+Wedding_Text_Red_Accept::
+	.string "RED: … … …\p"
+	.string "… Yes. You said yes.\p"
+	.string "(RED puts the ring on your finger.\n"
+	.string "He doesn't say anything, but he\l"
+	.string "doesn't let go of your hand.)\p"
+	.string "RED: I'm looking for a word.\n"
+	.string "I can't find it.\p"
+	.string "… Happy. That's the one.\n"
+	.string "I love you, {PLAYER}.$"
+
+Wedding_Text_Red_Home::
+	.string "RED: Our house. … … …\p"
+	.string "I spoke in front of a lot of people\n"
+	.string "today. I'd do it again for you.$"
+
+Wedding_Text_Red_Married1::
+	.string "RED: Hello, wife. … … …\p"
+	.string "I practiced that. Did it sound right?$"
+
+Wedding_Text_Red_Married2::
+	.string "RED: My mom asks about you.\n"
+	.string "She calls every Sunday.\p"
+	.string "She used to complain that I didn't talk.\n"
+	.string "Now she talks to you.$"
+
+Wedding_Text_Red_Married3::
+	.string "RED: PIKACHU sleeps in your armchair\n"
+	.string "when you're away.\p"
+	.string "I told him it's your spot. …\n"
+	.string "I understand him.$"
+
+Wedding_Text_Red_Married4::
+	.string "RED: PROF. OAK asked me how things were.\n"
+	.string "I answered him.\p"
+	.string "In a full sentence. He had to sit down.$"
+
+Wedding_Text_Red_Married5::
+	.string "RED: Some people climb the mountain to\n"
+	.string "look for me.\p"
+	.string "I'm not there anymore. I left them a\n"
+	.string "note: “At home.”$"
+
+Wedding_Text_Red_Married6::
+	.string "RED: I trained today. I won.\p"
+	.string "Then I made soup. That didn't go as well.\n"
+	.string "I want to get better.$"
+
+Wedding_Text_Red_Married7::
+	.string "RED: I used to look at the map and pick\n"
+	.string "the farthest place.\p"
+	.string "Now I look for the shortest way back.$"
+
+Wedding_Text_Red_Married8::
+	.string "RED: I like the way you tell me things.\n"
+	.string "I can't do it like that.\p"
+	.string "… Go on. I'm listening.$"
+
+Wedding_Text_Red_GoodbyeMarried1::
+	.string "RED: Be careful. … I love you.$"
+
+Wedding_Text_Red_GoodbyeMarried2::
+	.string "RED: Take my cap. … I was joking.\n"
+	.string "But come back.$"
+
+Wedding_Text_Red_GoodbyeMarried3::
+	.string "RED: I love you, {PLAYER}.\n"
+	.string "I said it before you left today.$"
+
+Wedding_Text_Red_GoodbyeMarried4::
+	.string "RED: … … …\p"
+	.string "Not goodbye. See you later.$"
+
+Wedding_Text_Red_AgainMarried::
+	.string "RED: … Stay. It's nice.$"
+
+Wedding_Text_Red_AgainMarried2::
+	.string "RED: The wind's from the east.\n"
+	.string "It'll be nice tomorrow. …\l"
+	.string "We could go out. Together.$"
+
+Wedding_Text_Red_AgainMarried3::
+	.string "RED: I'm not saying anything.\n"
+	.string "But I'm happy.$"
+
+Wedding_Text_Red_AtHome1::
+	.string "RED: I made dinner. There's extra.\p"
+	.string "I always make extra. In case you come\n"
+	.string "home early.$"
+
+Wedding_Text_Red_AtHome2::
+	.string "RED: The fireplace gives off a lot of\n"
+	.string "heat. On the mountain, I slept in\l"
+	.string "my coat.\p"
+	.string "I don't miss it.$"
+
+Wedding_Text_Red_AtHome3::
+	.string "RED: I hung my cap by the door.\n"
+	.string "Next to your things.\p"
+	.string "It's the first time I've ever hung\n"
+	.string "it anywhere.$"
+
+Wedding_Text_Red_AtHome4::
+	.string "RED: PIKACHU wants to play with you. …\n"
+	.string "So do I.\p"
+	.string "But he's better at asking.$"
+
+Wedding_Text_Red_AtHome5::
+	.string "RED: … … …\p"
+	.string "Sorry. I was looking at you.$"
+
+Wedding_Text_Red_AtHome6::
+	.string "RED: This house makes noises at night.\n"
+	.string "I used to get up for things like that.\p"
+	.string "Now I remember that you're home, and I\n"
+	.string "go back to sleep.$"
+
+Wedding_Text_Red_Away1::
+	.string "RED: I saw you. … I walked faster.\p"
+	.string "Don't tell PIKACHU. He thinks I'm slow.$"
+
+Wedding_Text_Red_Away2::
+	.string "RED: Someone asked me for a battle.\n"
+	.string "I said I was busy.\p"
+	.string "I was. I was waiting for you.$"
+
+Wedding_Text_Red_Away3::
+	.string "RED: They asked me about my ring.\n"
+	.string "I talked about you.\p"
+	.string "… For ten minutes. I think that's\n"
+	.string "my record.$"
+
+Wedding_Text_Red_Away4::
+	.string "RED: I walked this way alone years ago.\n"
+	.string "I remembered it being longer.\p"
+	.string "… With you, it's too short.$"
+
+Wedding_Text_Red_Vows::
+	.string "PRIEST: Dear friends, we are gathered\n"
+	.string "here today to celebrate the love of\l"
+	.string "{PLAYER} and RED.\p"
+	.string "You met on the roads of KANTO, and\n"
+	.string "neither of you has walked alone\l"
+	.string "ever since.\p"
+	.string "{PLAYER}, RED, do you promise to love\n"
+	.string "and take care of each other in every\l"
+	.string "adventure to come?\p"
+	.string "{PLAYER}: I do!\p"
+	.string "RED: … … …\p"
+	.string "I do.$"
+
+Wedding_Text_Ethan_Invite::
+	.string "ETHAN: I found the best spot on\n"
+	.string "the island for watching clouds.\l"
+	.string "It's the summit.\p"
+	.string "You get there by diving in the\n"
+	.string "lake above the waterfall.\l"
+	.string "It took me two days.\p"
+	.string "Come up whenever you like. I'll wait\n"
+	.string "there. I have something to tell you.$"
+
+Wedding_Text_Ethan_Hint::
+	.string "ETHAN: I saw a cloud shaped like a house\n"
+	.string "today. It was alone in the sky, like\l"
+	.string "an island.\p"
+	.string "It got me thinking about the two of us.\p"
+	.string "If we ever have one like it, I'll tell you\n"
+	.string "what I was thinking.$"
+
+Wedding_Text_Ethan_Summit::
+	.string "ETHAN: You came. You didn't need to run.\n"
+	.string "But I'm glad you did.\p"
+	.string "I came up early today. I've been here\n"
+	.string "since this morning.\p"
+	.string "Sit down. The sun's taking its time, just\n"
+	.string "the way I like it.$"
+
+Wedding_Text_Ethan_Proposal::
+	.string "ETHAN: All my life, people have told me\n"
+	.string "to hurry up. That if you stop, you\l"
+	.string "miss things.\p"
+	.string "I stopped one day, and I found you.\p"
+	.string "You taught me that you can take it slow\n"
+	.string "and still be sure. Very sure.\p"
+	.string "I've been thinking about this question\n"
+	.string "for months. I don't want to leave it\l"
+	.string "for tomorrow.\p"
+	.string "(ETHAN calmly gets down on one\n"
+	.string "knee and opens a little box.\l"
+	.string "The ring shines in the last light.)\p"
+	.string "ETHAN: {PLAYER}, will you marry me?$"
+
+Wedding_Text_Ethan_No::
+	.string "(ETHAN closes the little box, taking his\n"
+	.string "time, and sits down again.)\p"
+	.string "ETHAN: Don't worry. You know I'm good\n"
+	.string "at waiting.\p"
+	.string "I'll stay here with the clouds.\n"
+	.string "There are some very good ones today.$"
+
+Wedding_Text_Ethan_Accept::
+	.string "ETHAN: … … …\p"
+	.string "You said yes. Give me a moment.\n"
+	.string "I want this one to last, too.\p"
+	.string "(ETHAN puts the ring on your finger\n"
+	.string "and holds your hand in his for a\l"
+	.string "long while.)\p"
+	.string "ETHAN: I was going to say something\n"
+	.string "beautiful, and I've forgotten all\l"
+	.string "of it.\p"
+	.string "I'll stick to what matters.\n"
+	.string "I love you, {PLAYER}.$"
+
+Wedding_Text_Ethan_Home::
+	.string "ETHAN: Home. And married. Today was the\n"
+	.string "only day of my life that went by fast.\p"
+	.string "It's a good thing we have all the\n"
+	.string "others now.$"
+
+Wedding_Text_Ethan_Married1::
+	.string "ETHAN: Hello, wife of mine.\n"
+	.string "I was coming out to meet you, but I\l"
+	.string "stopped to watch a BUTTERFREE.\p"
+	.string "When it flew off, you were already here.\n"
+	.string "All three of us did very well.$"
+
+Wedding_Text_Ethan_Married2::
+	.string "ETHAN: My mom thinks I've gotten faster\n"
+	.string "since I got married.\p"
+	.string "I told her I haven't. I just have\n"
+	.string "somewhere to go now.$"
+
+Wedding_Text_Ethan_Married3::
+	.string "ETHAN: I put up a hammock in the yard.\n"
+	.string "It took me a week.\p"
+	.string "I hung it in one day. The other six were\n"
+	.string "for testing it.$"
+
+Wedding_Text_Ethan_Married4::
+	.string "ETHAN: PROF. ELM asked me for a report\n"
+	.string "on married life.\p"
+	.string "I sent him a page that said “good.”\n"
+	.string "He says it's the clearest one I've\l"
+	.string "ever written.$"
+
+Wedding_Text_Ethan_Married5::
+	.string "ETHAN: You fell asleep in the\n"
+	.string "middle of a sentence last night.\l"
+	.string "I've been wondering ever since.\p"
+	.string "I waited all day for you to finish it.\n"
+	.string "What happened with the SNORLAX?$"
+
+Wedding_Text_Ethan_Married6::
+	.string "ETHAN: I counted waves for a while.\n"
+	.string "I lost my place at two hundred.\p"
+	.string "It's all right. There'll be more tomorrow.\n"
+	.string "That's the good thing about living here.$"
+
+Wedding_Text_Ethan_Married7::
+	.string "ETHAN: People say time flies when\n"
+	.string "you're happy.\p"
+	.string "Well, it can't with me. I make it go\n"
+	.string "slowly, so we can have more of it.$"
+
+Wedding_Text_Ethan_Married8::
+	.string "ETHAN: Do you remember the cloud I\n"
+	.string "named after you? I saw another one\l"
+	.string "just like it.\p"
+	.string "I wasn't sad to see it go this time.\n"
+	.string "You were at home.$"
+
+Wedding_Text_Ethan_GoodbyeMarried1::
+	.string "ETHAN: Have a good trip. Go at your\n"
+	.string "own pace. You'll find me right here.\l"
+	.string "I love you.$"
+
+Wedding_Text_Ethan_GoodbyeMarried2::
+	.string "ETHAN: I love you. Don't be long. Well,\n"
+	.string "take as long as you like. But come back.$"
+
+Wedding_Text_Ethan_GoodbyeMarried3::
+	.string "ETHAN: A kiss for the road.\n"
+	.string "The slow ones last the longest.$"
+
+Wedding_Text_Ethan_GoodbyeMarried4::
+	.string "ETHAN: See you later, {PLAYER}.\n"
+	.string "I'll save you a place in the hammock.$"
+
+Wedding_Text_Ethan_AgainMarried::
+	.string "ETHAN: A little longer? Of course.\n"
+	.string "I wasn't planning to move.$"
+
+Wedding_Text_Ethan_AgainMarried2::
+	.string "ETHAN: Look, that cloud looks like a\n"
+	.string "MAREEP. And that other one… does, too.\l"
+	.string "It's an easy day.$"
+
+Wedding_Text_Ethan_AgainMarried3::
+	.string "ETHAN: It's so nice here that I don't\n"
+	.string "know what time it is. Or what day.\l"
+	.string "With you, it doesn't matter.$"
+
+Wedding_Text_Ethan_AtHome1::
+	.string "ETHAN: I put the water on for tea.\n"
+	.string "I remembered this time.\p"
+	.string "… I remembered to put it on.\n"
+	.string "I didn't remember to light the stove.$"
+
+Wedding_Text_Ethan_AtHome2::
+	.string "ETHAN: I finished the book.\n"
+	.string "The one with the good first page.\p"
+	.string "The inside was even better.\n"
+	.string "I'm going to start it again.$"
+
+Wedding_Text_Ethan_AtHome3::
+	.string "ETHAN: The sofa has a dent in the shape\n"
+	.string "of me. And next to it, one in the shape\l"
+	.string "of you.\p"
+	.string "It was a long job, but it turned\n"
+	.string "out perfectly.$"
+
+Wedding_Text_Ethan_AtHome4::
+	.string "ETHAN: Can you hear the rain? No?\n"
+	.string "That's because it isn't raining.\l"
+	.string "I was remembering the other day.\p"
+	.string "We didn't do anything that afternoon.\n"
+	.string "It was one of the best.$"
+
+Wedding_Text_Ethan_AtHome5::
+	.string "ETHAN: I was going to tidy up the house.\n"
+	.string "I started with this chair.\p"
+	.string "I sat down to see how it looked.\n"
+	.string "It looks good.$"
+
+Wedding_Text_Ethan_AtHome6::
+	.string "ETHAN: When you come through the door,\n"
+	.string "you always say “I'm home.”\p"
+	.string "It's my favorite moment of the day.\n"
+	.string "And I really like naps.$"
+
+Wedding_Text_Ethan_Away1::
+	.string "ETHAN: I left three days ago to\n"
+	.string "surprise you. I stopped a little along\l"
+	.string "the way.\p"
+	.string "Are you surprised? So am I.\n"
+	.string "I didn't know today was today.$"
+
+Wedding_Text_Ethan_Away2::
+	.string "ETHAN: Look at this stone.\n"
+	.string "It's completely ordinary.\l"
+	.string "But I saw it and thought of you.\p"
+	.string "Almost everything makes me think of\n"
+	.string "you. I can't fit any more stones in\l"
+	.string "my bag.$"
+
+Wedding_Text_Ethan_Away3::
+	.string "ETHAN: A lady asked me if I was lost.\n"
+	.string "I told her I wasn't.\p"
+	.string "I said I was waiting for my wife. She sat\n"
+	.string "down and waited with me for a while.$"
+
+Wedding_Text_Ethan_Away4::
+	.string "ETHAN: We could go home together\n"
+	.string "the long way. Or the short way, but\l"
+	.string "very slowly.\p"
+	.string "Whichever you like. I'm happy with both.$"
+
+Wedding_Text_Ethan_Vows::
+	.string "PRIEST: Dear friends, we are gathered\n"
+	.string "here today to celebrate the love of\l"
+	.string "{PLAYER} and ETHAN.\p"
+	.string "In JOHTO, you learned to wait for each\n"
+	.string "other, which is a lovely way to love.\p"
+	.string "{PLAYER}, ETHAN, do you promise to love\n"
+	.string "and take care of each other in every\l"
+	.string "adventure to come?\p"
+	.string "{PLAYER}: I do!\p"
+	.string "ETHAN: I do. I didn't even need to think\n"
+	.string "about it.$"
+
 	.align 2
-@ In the order of COMPANION_TEXT_INVITE and the next ones.
+@ In the order of gCompanionTexts.
 gCompanionWeddingTexts::
+	@ May
+	.4byte Wedding_Text_May_Invite
+	.4byte Wedding_Text_May_Hint
+	.4byte Wedding_Text_May_Summit
+	.4byte Wedding_Text_May_Proposal
+	.4byte Wedding_Text_May_No
+	.4byte 0
+	.4byte Wedding_Text_May_Accept
+	.4byte Wedding_Text_May_Home
+	.4byte Wedding_Text_May_Married1
+	.4byte Wedding_Text_May_Married2
+	.4byte Wedding_Text_May_Married3
+	.4byte Wedding_Text_May_Married4
+	.4byte Wedding_Text_May_Married5
+	.4byte Wedding_Text_May_Married6
+	.4byte Wedding_Text_May_Married7
+	.4byte Wedding_Text_May_Married8
+	.4byte Wedding_Text_May_GoodbyeMarried1
+	.4byte Wedding_Text_May_GoodbyeMarried2
+	.4byte Wedding_Text_May_GoodbyeMarried3
+	.4byte Wedding_Text_May_GoodbyeMarried4
+	.4byte Wedding_Text_May_AgainMarried
+	.4byte Wedding_Text_May_AgainMarried2
+	.4byte Wedding_Text_May_AgainMarried3
+	.4byte Wedding_Text_May_AtHome1
+	.4byte Wedding_Text_May_AtHome2
+	.4byte Wedding_Text_May_AtHome3
+	.4byte Wedding_Text_May_AtHome4
+	.4byte Wedding_Text_May_AtHome5
+	.4byte Wedding_Text_May_AtHome6
+	.4byte Wedding_Text_May_Away1
+	.4byte Wedding_Text_May_Away2
+	.4byte Wedding_Text_May_Away3
+	.4byte Wedding_Text_May_Away4
+	.4byte Wedding_Text_May_Vows
+	.4byte Wedding_Text_Later
+	@ Leaf
+	.4byte Wedding_Text_Leaf_Invite
+	.4byte Wedding_Text_Leaf_Hint
+	.4byte Wedding_Text_Leaf_Summit
+	.4byte Wedding_Text_Leaf_Proposal
+	.4byte Wedding_Text_Leaf_No
+	.4byte 0
+	.4byte Wedding_Text_Leaf_Accept
+	.4byte Wedding_Text_Leaf_Home
+	.4byte Wedding_Text_Leaf_Married1
+	.4byte Wedding_Text_Leaf_Married2
+	.4byte Wedding_Text_Leaf_Married3
+	.4byte Wedding_Text_Leaf_Married4
+	.4byte Wedding_Text_Leaf_Married5
+	.4byte Wedding_Text_Leaf_Married6
+	.4byte Wedding_Text_Leaf_Married7
+	.4byte Wedding_Text_Leaf_Married8
+	.4byte Wedding_Text_Leaf_GoodbyeMarried1
+	.4byte Wedding_Text_Leaf_GoodbyeMarried2
+	.4byte Wedding_Text_Leaf_GoodbyeMarried3
+	.4byte Wedding_Text_Leaf_GoodbyeMarried4
+	.4byte Wedding_Text_Leaf_AgainMarried
+	.4byte Wedding_Text_Leaf_AgainMarried2
+	.4byte Wedding_Text_Leaf_AgainMarried3
+	.4byte Wedding_Text_Leaf_AtHome1
+	.4byte Wedding_Text_Leaf_AtHome2
+	.4byte Wedding_Text_Leaf_AtHome3
+	.4byte Wedding_Text_Leaf_AtHome4
+	.4byte Wedding_Text_Leaf_AtHome5
+	.4byte Wedding_Text_Leaf_AtHome6
+	.4byte Wedding_Text_Leaf_Away1
+	.4byte Wedding_Text_Leaf_Away2
+	.4byte Wedding_Text_Leaf_Away3
+	.4byte Wedding_Text_Leaf_Away4
+	.4byte Wedding_Text_Leaf_Vows
+	.4byte Wedding_Text_Later
+	@ Lyra
+	.4byte Wedding_Text_Lyra_Invite
+	.4byte Wedding_Text_Lyra_Hint
+	.4byte Wedding_Text_Lyra_Summit
+	.4byte Wedding_Text_Lyra_Proposal
+	.4byte Wedding_Text_Lyra_No
+	.4byte 0
+	.4byte Wedding_Text_Lyra_Accept
+	.4byte Wedding_Text_Lyra_Home
+	.4byte Wedding_Text_Lyra_Married1
+	.4byte Wedding_Text_Lyra_Married2
+	.4byte Wedding_Text_Lyra_Married3
+	.4byte Wedding_Text_Lyra_Married4
+	.4byte Wedding_Text_Lyra_Married5
+	.4byte Wedding_Text_Lyra_Married6
+	.4byte Wedding_Text_Lyra_Married7
+	.4byte Wedding_Text_Lyra_Married8
+	.4byte Wedding_Text_Lyra_GoodbyeMarried1
+	.4byte Wedding_Text_Lyra_GoodbyeMarried2
+	.4byte Wedding_Text_Lyra_GoodbyeMarried3
+	.4byte Wedding_Text_Lyra_GoodbyeMarried4
+	.4byte Wedding_Text_Lyra_AgainMarried
+	.4byte Wedding_Text_Lyra_AgainMarried2
+	.4byte Wedding_Text_Lyra_AgainMarried3
+	.4byte Wedding_Text_Lyra_AtHome1
+	.4byte Wedding_Text_Lyra_AtHome2
+	.4byte Wedding_Text_Lyra_AtHome3
+	.4byte Wedding_Text_Lyra_AtHome4
+	.4byte Wedding_Text_Lyra_AtHome5
+	.4byte Wedding_Text_Lyra_AtHome6
+	.4byte Wedding_Text_Lyra_Away1
+	.4byte Wedding_Text_Lyra_Away2
+	.4byte Wedding_Text_Lyra_Away3
+	.4byte Wedding_Text_Lyra_Away4
+	.4byte Wedding_Text_Lyra_Vows
+	.4byte Wedding_Text_Later
+	@ Brendan
+	.4byte Wedding_Text_Brendan_Invite
+	.4byte Wedding_Text_Brendan_Hint
+	.4byte Wedding_Text_Brendan_Summit
+	.4byte Wedding_Text_Brendan_Proposal
+	.4byte Wedding_Text_Brendan_No
+	.4byte 0
+	.4byte Wedding_Text_Brendan_Accept
+	.4byte Wedding_Text_Brendan_Home
+	.4byte Wedding_Text_Brendan_Married1
+	.4byte Wedding_Text_Brendan_Married2
+	.4byte Wedding_Text_Brendan_Married3
+	.4byte Wedding_Text_Brendan_Married4
+	.4byte Wedding_Text_Brendan_Married5
+	.4byte Wedding_Text_Brendan_Married6
+	.4byte Wedding_Text_Brendan_Married7
+	.4byte Wedding_Text_Brendan_Married8
+	.4byte Wedding_Text_Brendan_GoodbyeMarried1
+	.4byte Wedding_Text_Brendan_GoodbyeMarried2
+	.4byte Wedding_Text_Brendan_GoodbyeMarried3
+	.4byte Wedding_Text_Brendan_GoodbyeMarried4
+	.4byte Wedding_Text_Brendan_AgainMarried
+	.4byte Wedding_Text_Brendan_AgainMarried2
+	.4byte Wedding_Text_Brendan_AgainMarried3
+	.4byte Wedding_Text_Brendan_AtHome1
+	.4byte Wedding_Text_Brendan_AtHome2
+	.4byte Wedding_Text_Brendan_AtHome3
+	.4byte Wedding_Text_Brendan_AtHome4
+	.4byte Wedding_Text_Brendan_AtHome5
+	.4byte Wedding_Text_Brendan_AtHome6
+	.4byte Wedding_Text_Brendan_Away1
+	.4byte Wedding_Text_Brendan_Away2
+	.4byte Wedding_Text_Brendan_Away3
+	.4byte Wedding_Text_Brendan_Away4
+	.4byte Wedding_Text_Brendan_Vows
+	.4byte Wedding_Text_Later
+	@ Red
+	.4byte Wedding_Text_Red_Invite
+	.4byte Wedding_Text_Red_Hint
+	.4byte Wedding_Text_Red_Summit
+	.4byte Wedding_Text_Red_Proposal
+	.4byte Wedding_Text_Red_No
+	.4byte 0
+	.4byte Wedding_Text_Red_Accept
+	.4byte Wedding_Text_Red_Home
+	.4byte Wedding_Text_Red_Married1
+	.4byte Wedding_Text_Red_Married2
+	.4byte Wedding_Text_Red_Married3
+	.4byte Wedding_Text_Red_Married4
+	.4byte Wedding_Text_Red_Married5
+	.4byte Wedding_Text_Red_Married6
+	.4byte Wedding_Text_Red_Married7
+	.4byte Wedding_Text_Red_Married8
+	.4byte Wedding_Text_Red_GoodbyeMarried1
+	.4byte Wedding_Text_Red_GoodbyeMarried2
+	.4byte Wedding_Text_Red_GoodbyeMarried3
+	.4byte Wedding_Text_Red_GoodbyeMarried4
+	.4byte Wedding_Text_Red_AgainMarried
+	.4byte Wedding_Text_Red_AgainMarried2
+	.4byte Wedding_Text_Red_AgainMarried3
+	.4byte Wedding_Text_Red_AtHome1
+	.4byte Wedding_Text_Red_AtHome2
+	.4byte Wedding_Text_Red_AtHome3
+	.4byte Wedding_Text_Red_AtHome4
+	.4byte Wedding_Text_Red_AtHome5
+	.4byte Wedding_Text_Red_AtHome6
+	.4byte Wedding_Text_Red_Away1
+	.4byte Wedding_Text_Red_Away2
+	.4byte Wedding_Text_Red_Away3
+	.4byte Wedding_Text_Red_Away4
+	.4byte Wedding_Text_Red_Vows
+	.4byte Wedding_Text_Later
+	@ Ethan
+	.4byte Wedding_Text_Ethan_Invite
+	.4byte Wedding_Text_Ethan_Hint
+	.4byte Wedding_Text_Ethan_Summit
+	.4byte Wedding_Text_Ethan_Proposal
+	.4byte Wedding_Text_Ethan_No
+	.4byte 0
+	.4byte Wedding_Text_Ethan_Accept
+	.4byte Wedding_Text_Ethan_Home
+	.4byte Wedding_Text_Ethan_Married1
+	.4byte Wedding_Text_Ethan_Married2
+	.4byte Wedding_Text_Ethan_Married3
+	.4byte Wedding_Text_Ethan_Married4
+	.4byte Wedding_Text_Ethan_Married5
+	.4byte Wedding_Text_Ethan_Married6
+	.4byte Wedding_Text_Ethan_Married7
+	.4byte Wedding_Text_Ethan_Married8
+	.4byte Wedding_Text_Ethan_GoodbyeMarried1
+	.4byte Wedding_Text_Ethan_GoodbyeMarried2
+	.4byte Wedding_Text_Ethan_GoodbyeMarried3
+	.4byte Wedding_Text_Ethan_GoodbyeMarried4
+	.4byte Wedding_Text_Ethan_AgainMarried
+	.4byte Wedding_Text_Ethan_AgainMarried2
+	.4byte Wedding_Text_Ethan_AgainMarried3
+	.4byte Wedding_Text_Ethan_AtHome1
+	.4byte Wedding_Text_Ethan_AtHome2
+	.4byte Wedding_Text_Ethan_AtHome3
+	.4byte Wedding_Text_Ethan_AtHome4
+	.4byte Wedding_Text_Ethan_AtHome5
+	.4byte Wedding_Text_Ethan_AtHome6
+	.4byte Wedding_Text_Ethan_Away1
+	.4byte Wedding_Text_Ethan_Away2
+	.4byte Wedding_Text_Ethan_Away3
+	.4byte Wedding_Text_Ethan_Away4
+	.4byte Wedding_Text_Ethan_Vows
+	.4byte Wedding_Text_Later
+
+gCompanionPersonalWeddingTexts::
 	@ Franer
 	.4byte Wedding_Text_Franer_Invite
 	.4byte Wedding_Text_Franer_Hint
@@ -463,6 +2004,8 @@ gCompanionWeddingTexts::
 	.4byte Wedding_Text_Franer_Away2
 	.4byte Wedding_Text_Franer_Away3
 	.4byte Wedding_Text_Franer_Away4
+	.4byte PrivateIsland_Wedding_Text_Vows
+	.4byte PrivateIsland_Wedding_Text_Later
 	@ Ari
 	.4byte Wedding_Text_Ari_Invite
 	.4byte Wedding_Text_Ari_Hint
@@ -497,3 +2040,5 @@ gCompanionWeddingTexts::
 	.4byte Wedding_Text_Ari_Away2
 	.4byte Wedding_Text_Ari_Away3
 	.4byte Wedding_Text_Ari_Away4
+	.4byte PrivateIsland_Wedding_Text_Vows
+	.4byte PrivateIsland_Wedding_Text_Later

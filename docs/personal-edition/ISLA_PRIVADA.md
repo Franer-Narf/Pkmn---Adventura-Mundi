@@ -116,7 +116,7 @@ Los bordes de la montaña están rehechos con las piezas del juego original: par
 | Inglesa | `9e158bbffce46900d7836687a13eb871ce3b7f8cae61ff460a5eb4d4c4f4bee0` |
 | Española | `44fe9a22db5a85efead2e4f4960effbeb02c3118014c7fd8f715fdc7f5911002` |
 
-La cima es también el lugar de la petición de matrimonio, y `PrivateIsland_Wedding` es la iglesia de la [boda](AYUDANTES.md#boda-de-censurado-y-censurada). Solo se llega a ella con la escena.
+La cima es también el lugar de la petición de matrimonio, y `PrivateIsland_Wedding` es la iglesia de la [boda](AYUDANTES.md#boda-con-cualquier-ayudante). Solo se llega a ella con la escena.
 
 ## Parcela ampliada
 

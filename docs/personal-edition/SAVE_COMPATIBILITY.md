@@ -1,3 +1,7 @@
+## Boda con cualquier ayudante
+
+El guardado v16/AMND no cambia de tamaño ni de posiciones. Usa los dos mismos bits de `0x409D` que la boda anterior. Las partidas que ya tenían pareja pueden llegar a la boda, y las que ya estaban casadas siguen igual. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
+
 ## Obediencia según la amistad
 
 El guardado v16/AMND no cambia de tamaño ni de posiciones. El bit 5 de `0x92` en SaveBlock2, que estaba libre y vale cero en las partidas anteriores, indica que los Pokémon con menos de 100 de amistad ya subieron a 100. [Informe](OBEDIENCIA.md)

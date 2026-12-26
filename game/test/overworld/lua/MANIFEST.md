@@ -5254,8 +5254,9 @@ each of the 12 places, with the companion's own palette, the next meeting 2 to 4
 the way back; chat, gift and battle (a won one is written in, a lost one is played and heals the party);
 the arrival scenes of Pallet Town and New Bark Town; no sunset without the Twin Bracelet; the bracelet,
 the sunset in Littleroot and on the island, and 15 days of island visits for each of the three; and a
-save made before the map had its companion. It reads flags, vars, objects and items, so it runs on both
-ROMs. `PW_COMP_ONLY=<text>` picks scenarios.
+save made before the map had its companion. The wedding runs with each of the three partners, and with the
+personal names, from the last talk as a couple to the talks once married. It reads flags, vars, objects and
+items, so it runs on both ROMs. `PW_COMP_ONLY=<text>` picks scenarios and `PW_COMP_WEDDING=1..5` a wedding.
 
 ### `HikerColours.lua`
 

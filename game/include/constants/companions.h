@@ -86,7 +86,7 @@
 #define COMPANION_TEXT_SUNSET_END            53
 #define COMPANION_TEXTS_COUNT                54
 
-// Columns of gCompanionWeddingTexts (data/text/wedding.inc), only for Franer and Ari.
+// Columns of gCompanionWeddingTexts and gCompanionPersonalWeddingTexts (data/text/wedding.inc).
 #define COMPANION_TEXT_INVITE                        (COMPANION_TEXTS_COUNT + 0)
 #define COMPANION_TEXT_HINT                          (COMPANION_TEXTS_COUNT + 1) // They need the house first.
 #define COMPANION_TEXT_SUMMIT                        (COMPANION_TEXTS_COUNT + 2)
@@ -120,6 +120,8 @@
 #define COMPANION_TEXT_AWAY2                         (COMPANION_TEXTS_COUNT + 30)
 #define COMPANION_TEXT_AWAY3                         (COMPANION_TEXTS_COUNT + 31)
 #define COMPANION_TEXT_AWAY4                         (COMPANION_TEXTS_COUNT + 32)
-#define COMPANION_WEDDING_TEXTS_COUNT        33
+#define COMPANION_TEXT_VOWS                          (COMPANION_TEXTS_COUNT + 33) // In the church.
+#define COMPANION_TEXT_LATER                         (COMPANION_TEXTS_COUNT + 34) // Before the church.
+#define COMPANION_WEDDING_TEXTS_COUNT        35
 
 #endif // GUARD_CONSTANTS_COMPANIONS_H
