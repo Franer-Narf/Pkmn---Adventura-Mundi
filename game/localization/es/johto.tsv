@@ -2667,14 +2667,23 @@ src/story_progress.c::sJohtoReady.1	Your Johto journey awaits.	Tu viaje por Joht
 src/story_progress.c::sJohtoReady.2	Visit the Johto gate.	Ve a la puerta de Johto.
 src/story_progress.c::sJohtoReady.3	World Transit: Johto attendant	Tránsito Mundial: personal de Johto
 src/story_progress.c::sJohtoReady.4	The gate takes you to New Bark.	La puerta te lleva a Pueblo Primavera.
-data/scripts/pokeathlon.inc::Pokeathlon_Text_Welcome	Welcome to the POKéATHLON!\nThis is the Hurdle Dash.\pChoose a POKéMON and run against\ntwo rivals.\pIt runs on its own. Press A to make\nit jump the hurdles.\pJump right before the hurdle to gain\nspeed. Hit it, and you lose it all.\pClear double hurdles in one jump.$	¡Bienvenido al Pokéathlon!\nEsto es Saltaobstáculos.\pElige un Pokémon y corre contra\ndos rivales.\pTu Pokémon corre solo. Pulsa A para\nque salte las vallas.\pSi saltas justo antes de la valla,\nganas velocidad. Si chocas, la pierdes.\pLas vallas dobles se pasan\nde un solo salto.$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_Ask	Which rivals do you want?$	¿Contra qué rivales quieres correr?$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Welcome	Welcome to the POKéATHLON!$	¡Bienvenido al Pokéathlon!$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_AskRace	What would you like to run?$	¿Qué prueba quieres correr?$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_HurdleDash	Hurdle Dash$	Saltaobstáculos$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_RelayRun	Relay Run$	Carrera Relevos$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Rules	How to play$	Cómo se juega$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Exit	Exit$	Salir$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Back	Back$	Volver$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesHurdles	Hurdle Dash: one POKéMON against two\nrivals.\pIt runs on its own. Press A to make\nit jump the hurdles.\pJump right before the hurdle to gain\nspeed. Hit it, and you lose it all.\pClear double hurdles in one jump.$	Saltaobstáculos: un Pokémon contra\ndos rivales.\pTu Pokémon corre solo. Pulsa A para\nque salte las vallas.\pSi saltas justo antes de la valla,\nganas velocidad. Si chocas, la pierdes.\pLas vallas dobles se pasan\nde un solo salto.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesRelay	Relay Run: three POKéMON per team,\none on the track at a time.\pDodge rocks and gravel with up\nand down.\pRunning tires them, and resting\nrecovers them. Press A to change.\pChange on a blue strip, and the next\none starts off faster!$	Carrera Relevos: tres Pokémon por\nequipo, y corren de uno en uno.\pEsquiva las rocas y la grava\ncon arriba y abajo.\pCorrer cansa y esperar recupera.\nPulsa A para dar el relevo.\pSi lo das sobre una franja azul,\n¡el siguiente sale lanzado!$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_NeedThree	You need three POKéMON that can run\nfor the Relay Run.$	Para la Carrera Relevos necesitas\ntres Pokémon que puedan correr.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_AskRivals	Which rivals do you want?$	¿Contra qué rivales quieres correr?$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_First	First place! What a race!$	¡Primer puesto! ¡Menuda carrera!$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Second	Second! You were very close.$	¡Segundo! Has estado muy cerca.$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_Last	Third this time… Try jumping a\nlittle closer to the hurdles.$	Esta vez, tercero… Prueba a saltar\nun poco más cerca de las vallas.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_LastHurdles	Third this time… Try jumping a\nlittle closer to the hurdles.$	Esta vez, tercero… Prueba a saltar\nun poco más cerca de las vallas.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_LastRelay	Third this time… Try changing on the\nblue strips, before they get tired.$	Esta vez, tercero… Prueba a dar el\nrelevo en las franjas azules.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Again	Do you want to run again?$	¿Quieres correr otra vez?$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Bye	Come back whenever you like!$	¡Vuelve cuando quieras!$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Easy	Easy$	Fáciles$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Normal	Normal$	Normales$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Hard	Hard$	Difíciles$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_Exit	Exit$	Salir$

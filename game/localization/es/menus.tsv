@@ -4365,6 +4365,16 @@ src/menu.c::sWeekdayNames[WEEKDAY_SAT]	Saturday	Sábado
 src/pokeathlon.c::sText_Speed	Speed	Velocidad
 src/pokeathlon.c::sText_Jump	Jump	Salto
 src/pokeathlon.c::sText_Skill	Skill	Técnica
+src/pokeathlon.c::sText_Stamina	Stamina	Aguante
+src/pokeathlon.c::sText_Power	Power	Fuerza
+src/pokeathlon.c::sText_ChooseTeam	Choose three, in order	Elige a tres por orden
+src/pokeathlon.c::sText_Ready	Ready? Press A to start	¿Listo? Pulsa A
+src/pokeathlon.c::sText_RocksHit	Rocks hit: {STR_VAR_1}	Choques: {STR_VAR_1}
+src/pokeathlon.c::sText_GoodRelays	Perfect changes: {STR_VAR_1}	Relevos perfectos: {STR_VAR_1}
+src/pokeathlon.c::sText_Skip	Skip	Terminar
+src/pokeathlon.c::sText_TeamYou	Your team	Tu equipo
+src/pokeathlon.c::sText_TeamBlue	Blue team	Equipo azul
+src/pokeathlon.c::sText_TeamGreen	Green team	Equipo verde
 src/pokeathlon.c::sText_Choose	Who will run?	¿Quién corre?
 src/pokeathlon.c::sText_Results	Results	Resultados
 src/pokeathlon.c::sText_Crashes	Hurdles hit: {STR_VAR_1}	Vallas derribadas: {STR_VAR_1}
