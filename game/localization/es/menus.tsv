@@ -4333,7 +4333,6 @@ src/unbound_start_menu.c::Usm_BuildPyramidFloorText#2	Floor 	Piso
 src/use_pokeblock.c::sText_GetsAPokeBlockQuestion	 gets a {POKEBLOCK}?	: ¿darle un Pokécubo?
 src/use_pokeblock.c::sText_WasEnhanced	was enhanced!	ha mejorado.
 src/use_pokeblock.c::sText_NothingChanged	Nothing changed!	¡No ha cambiado nada!
-src/use_pokeblock.c::sText_WontEatAnymore	It won't eat anymore…	Ya no quiere comer más…
 src/use_pokeblock.c::sText_NatureSlash	NATURE/	NATUR./
 src/menu.c::sWeekdayNames[WEEKDAY_SUN]	Sunday	Domingo
 src/menu.c::sWeekdayNames[WEEKDAY_MON]	Monday	Lunes
@@ -4356,7 +4355,6 @@ src/pokeathlon.c::sText_Dodge	{UP_ARROW}{DOWN_ARROW}: dodge	{UP_ARROW}{DOWN_ARRO
 src/pokeathlon.c::sText_JumpOver	A: jump	A: saltar
 src/pokeathlon.c::sText_RocksHit	Rocks hit: {STR_VAR_1}	Choques: {STR_VAR_1}
 src/pokeathlon.c::sText_GoodRelays	Perfect changes: {STR_VAR_1}	Relevos perfectos: {STR_VAR_1}
-src/pokeathlon.c::sText_Skip	Skip	Terminar
 src/pokeathlon.c::sText_TeamYou	Your team	Tu equipo
 src/pokeathlon.c::sText_TeamBlue	Blue team	Equipo azul
 src/pokeathlon.c::sText_TeamGreen	Green team	Equipo verde

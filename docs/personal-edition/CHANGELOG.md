@@ -1,3 +1,7 @@
+## Pokéathlon en la Ruta 35
+
+Al oeste de la Ruta 35 está la Carpa Pokéathlon, con dos carreras: Saltaobstáculos y Carrera Relevos. Se compite una vez al día, con cuota y premio, y se entrena gratis. Correr sube la amistad, y los Pokécubos mejoran las estrellas de cada Pokémon. Arriba, desde las gradas, se apuesta por un Pokémon o un equipo y se ve la carrera. Los Pokémon ya no dejan de comer Pokécubos, tampoco para los concursos. Va en la v2.4. [Informe](POKEATHLON.md)
+
 ## Menús con fondo de papel milimetrado
 
 Los menús ya no tienen fondos en movimiento. Detrás queda una cuadrícula fija en blanco y gris claro, y el rojo pasa a ser un ámbar oscurecido. Cambian el menú principal, las opciones, el progreso de la historia, recordar movimientos, la mochila, el equipo, los datos del Pokémon y las cajas del PC. En el menú START cambia solo el rojo. Todas las cajas del PC comparten el fondo, así que desaparece la opción «Fondo» de cada caja. El padre de Anapel, en Ciudad Férrica, ya no promete un fondo nuevo y solo da las gracias, y las notas de Aredia hablan solo del nombre de las cajas. Los huecos del equipo en la mochila llevan un borde gris fino para que se distingan. El PokéNav y el Domo de Batalla siguen igual. La cuadrícula y los colores salen de `game/tools/graphics/build-menu-grid.py`. Va en la v2.4.
