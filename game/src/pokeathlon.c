@@ -39,9 +39,9 @@
     that stacks up to four times and is lost on a crash. Some hurdles are double: one jump has to
     clear both.
 
-    Relay Run: three Pokémon per team, up and down to dodge rocks and mud, A to change runner.
-    Running tires, resting recovers. A change on a blue strip gives a boost, and one anywhere else
-    costs a moment.
+    Relay Run: three Pokémon per team, up and down to dodge rocks and mud, A to jump over the mud,
+    L, R or right to change runner. Running tires, jumping more so, and resting recovers. A change
+    on a blue strip gives a boost, and one anywhere else costs a moment.
 
     Everyone follows the same rules: rivals only decide how well they jump, dodge and change.
 */
@@ -86,9 +86,12 @@
 #define RELAY_BOOST   140
 #define BOOST_FRAMES  90
 #define CONDITION_PER_STAR 60 // of the 255 a condition can reach
+#define CONDITION_STARS 3 // that any Pokémon of the player can gain, even past the original limit
 #define HANDOVER      48  // frames at half speed after a change off the strip
 #define RELAY_DELAY   16  // frames between two changes
-#define RELAY_BUFFER  12  // frames that A waits for its turn if it comes too early
+#define RELAY_BUFFER  12  // frames that a button waits for its turn if it comes too early
+#define RELAY_JUMP    26  // frames in the air
+#define JUMP_ENERGY   400
 #define ROW_FRAMES    4   // to move to the other row
 #define ROW_HEIGHT    16
 
@@ -143,6 +146,7 @@ struct Team
     u8 strip;        // next strip
     u8 aiRow;        // rivals: the row they will take...
     u8 aiLead;       // ...this far from the obstacle, in pixels
+    u8 aiJump;       // pixels before the mud at which they jump, 0 if they do not
     u8 aiRelay;      // and pixels into the strip at which they change
 };
 
@@ -169,6 +173,7 @@ struct Race
     u8 order[RUNNERS];
     u8 buttonTimer;
     u8 relayBuffer;
+    u8 jumpBuffer;
     u8 monSprites[RUNNERS];
     u8 shadowSprites[RUNNERS];
     u8 windSprites[RUNNERS];
@@ -238,10 +243,13 @@ static const u8 sText_ChooseTeam[] = _("Choose runner no. {STR_VAR_1}");
 static const u8 sText_Ready[] = _("Your team is ready!");
 static const u8 sText_Start[] = _("Start the race!");
 static const u8 sText_Undo[] = _("Choose again");
+static const u8 sText_Dodge[] = _("{UP_ARROW}{DOWN_ARROW}: dodge");
+static const u8 sText_JumpOver[] = _("A: jump");
+static const u8 sText_Change[] = _("L, R or {RIGHT_ARROW}: change");
 static const u8 sText_ButtonA[] = _("{A_BUTTON}");
 static const u8 sText_ButtonB[] = _("{B_BUTTON}");
 static const u8 sText_Results[] = _("Results");
-static const u8 sText_Friendship[] = _("Friendship up!");
+static const u8 sText_Friendship[] = _("Friendship +{STR_VAR_1}");
 static const u8 sText_Crashes[] = _("Hurdles hit: {STR_VAR_1}");
 static const u8 sText_Perfects[] = _("Perfect jumps: {STR_VAR_1}");
 static const u8 sText_RocksHit[] = _("Rocks hit: {STR_VAR_1}");
@@ -270,20 +278,21 @@ static const struct
     {25, 11, 83, 5, {SPECIES_ARCANINE, SPECIES_RAPIDASH, SPECIES_JOLTEON, SPECIES_DODRIO, SPECIES_MANECTRIC, SPECIES_HOUNDOOM, SPECIES_TAUROS, SPECIES_LINOONE}},
 };
 
-// The same for the relay. Percentages: mud instead of a rock, mud next to the rock, and
-// rivals that dodge and that change on the strip.
+// The same for the relay. Percentages: mud instead of a rock, mud in the other row too, and
+// rivals that dodge, that jump over the mud they are left with and that change on the strip.
 static const struct
 {
     u8 gap;
     u8 mud;
     u8 pairs;
     u8 dodge;
+    u8 jump;
     u8 relay;
 } sRelayLevels[] =
 {
-    {230, 45, 0, 60, 25},
-    {185, 30, 20, 75, 48},
-    {155, 20, 45, 85, 68},
+    {230, 45, 12, 60, 35, 25},
+    {185, 30, 25, 75, 60, 48},
+    {155, 20, 45, 84, 78, 66},
 };
 
 #include "data/pokeathlon_performance.h"
@@ -418,6 +427,12 @@ static u32 GetMostStars(enum Species species, u32 stat)
     return sPerformance[species][stat] >> 4;
 }
 
+// The original limits leave most species with one star to gain or none, so the player gets more.
+static u32 GetPlayerMostStars(enum Species species, u32 stat)
+{
+    return min(5, max(GetMostStars(species, stat), GetBaseStars(species, stat) + CONDITION_STARS));
+}
+
 // Whose data to use: forms without their own go by the species.
 static enum Species GetPerformanceSpecies(enum Species species)
 {
@@ -428,7 +443,8 @@ static enum Species GetPerformanceSpecies(enum Species species)
 }
 
 // The conditions of a Pokémon of the player add stars to the base of its species. The rivals
-// have none on the first level, half of what they can get on the second and all of it on the last.
+// have none on the first level, half of what they originally could on the second and all of it on
+// the last.
 static void GetStats(u8 *stats, enum Species species, struct Pokemon *mon)
 {
     static const u8 sConditions[PERFORMANCE_COUNT] =
@@ -446,7 +462,7 @@ static void GetStats(u8 *stats, enum Species species, struct Pokemon *mon)
         u32 base = GetBaseStars(species, i), most = GetMostStars(species, i);
 
         if (mon != NULL)
-            stats[i] = min(most, base + GetMonData(mon, sConditions[i]) / CONDITION_PER_STAR);
+            stats[i] = min(GetPlayerMostStars(species, i), base + GetMonData(mon, sConditions[i]) / CONDITION_PER_STAR);
         else
             stats[i] = base + (most - base) * sRace->level / (ARRAY_COUNT(sLevels) - 1);
     }
@@ -603,7 +619,7 @@ static bool32 MoveToRow(struct Team *team, u32 row)
 
 static bool32 IsInMud(const struct Runner *runner, const struct Team *team)
 {
-    return runner->second && sRace->obstacles[runner->jump][GetRow(team)] == OBSTACLE_MUD;
+    return runner->second && !runner->airTotal && sRace->obstacles[runner->jump][GetRow(team)] == OBSTACLE_MUD;
 }
 
 static s32 GetStrip(u32 strip)
@@ -625,7 +641,7 @@ static s32 GetRelaySpeed(const struct Runner *runner, const struct Team *team)
     if (team->handover)
         speed /= 2;
     if (IsInMud(runner, team))
-        speed = speed * 11 / 20;
+        speed = speed * 9 / 20;
     return speed;
 }
 
@@ -633,7 +649,22 @@ static bool32 CanRelay(u32 i)
 {
     const struct Runner *runner = &sRace->runners[i];
 
-    return !sRace->teams[i].delay && !runner->stun && !runner->finishFrame;
+    return !sRace->teams[i].delay && !runner->stun && !runner->airTotal && !runner->finishFrame;
+}
+
+// Only good for the mud: rocks are too tall. It takes more out of them than moving aside.
+static bool32 TryRelayJump(u32 i)
+{
+    struct Runner *runner = &sRace->runners[i];
+    struct Team *team = &sRace->teams[i];
+    u16 *energy = &team->energy[team->active];
+
+    if (runner->airTotal || runner->stun || runner->finishFrame || *energy == 0 || IsInMud(runner, team))
+        return FALSE;
+    runner->airTotal = RELAY_JUMP;
+    runner->airAge = 0;
+    *energy -= min(*energy, JUMP_ENERGY);
+    return TRUE;
 }
 
 // Sends out the next one of the team. Returns whether it was on a strip.
@@ -690,6 +721,7 @@ static u32 StepRelayRunner(u32 i)
             {
                 sRace->broken[runner->jump] |= 1 << runner->lane;
                 team->boostTimer = 0;
+                runner->airTotal = 0;
                 team->energy[team->active] -= min(team->energy[team->active], 1700 - runner->stats[PERFORMANCE_POWER] * 200);
                 runner->stun = 52 - runner->stats[PERFORMANCE_POWER] * 4;
                 runner->speed = FP / 2;
@@ -706,6 +738,8 @@ static u32 StepRelayRunner(u32 i)
 
     if (runner->stun)
         runner->stun--;
+    if (runner->airTotal && ++runner->airAge >= runner->airTotal)
+        runner->airTotal = 0;
     if (team->rowTimer)
         team->rowTimer--;
     if (team->boostTimer)
@@ -724,10 +758,12 @@ static void PlanRivalRow(u32 i)
 
     team->aiRow = team->row;
     team->aiLead = 40 + Random() % 60;
-    if (rows[team->row] == OBSTACLE_NONE || Random() % 100 >= sRelayLevels[sRace->level].dodge)
-        return;
-    if (rows[team->row ^ 1] == OBSTACLE_NONE || rows[team->row] == OBSTACLE_ROCK)
+    team->aiJump = 0;
+    if (rows[team->row] != OBSTACLE_NONE && Random() % 100 < sRelayLevels[sRace->level].dodge
+     && (rows[team->row ^ 1] == OBSTACLE_NONE || rows[team->row] == OBSTACLE_ROCK))
         team->aiRow ^= 1;
+    if (rows[team->aiRow] == OBSTACLE_MUD && Random() % 100 < sRelayLevels[sRace->level].jump)
+        team->aiJump = 6 + Random() % 24;
 }
 
 static void PlanRivalRelay(struct Team *team)
@@ -745,8 +781,15 @@ static void ThinkRelayRival(u32 i)
     s32 pos = runner->pos / FP;
     u32 energy = team->energy[team->active], next = team->energy[(team->active + 1) % TEAM_SIZE];
 
-    if (runner->jump < sRace->jumps && !runner->second && pos + team->aiLead >= sRace->obstacleX[runner->jump])
-        MoveToRow(team, team->aiRow);
+    if (runner->jump < sRace->jumps && !runner->second)
+    {
+        s32 left = sRace->obstacleX[runner->jump] - pos;
+
+        if (left <= team->aiLead && !runner->airTotal)
+            MoveToRow(team, team->aiRow);
+        if (left <= team->aiJump && energy > TIRED_ENERGY && TryRelayJump(i))
+            team->aiJump = 0;
+    }
     if (team->strip < STRIPS && pos >= GetStrip(team->strip) + team->aiRelay)
     {
         if (next > energy && CanRelay(i))
@@ -840,7 +883,7 @@ static void PlaceObstacles(void)
         u8 *rows = sRace->obstacles[sRace->jumps];
         u32 row = Random() % 2;
         rows[row] = Random() % 100 < sRelayLevels[sRace->level].mud ? OBSTACLE_MUD : OBSTACLE_ROCK;
-        if (rows[row] == OBSTACLE_ROCK && Random() % 100 < sRelayLevels[sRace->level].pairs)
+        if (Random() % 100 < sRelayLevels[sRace->level].pairs)
             rows[row ^ 1] = OBSTACLE_MUD;
         sRace->obstacleX[sRace->jumps++] = x;
         x += gap + Random() % (gap / 5);
@@ -961,7 +1004,7 @@ static void DrawStat(u32 x, u32 y, u32 stat)
 {
     const struct Runner *runner = &sRace->runners[PLAYER];
     enum Species species = GetPerformanceSpecies(runner->species);
-    u32 most = GetMostStars(species, stat);
+    u32 most = GetPlayerMostStars(species, stat);
 
     Print(WIN_PANEL, FONT_SMALL_NARROW, x, y, sColor_White, sText_Stats[stat]);
     for (u32 i = 0; i < most; i++)
@@ -1001,8 +1044,11 @@ static void DrawChoice(void)
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
         u32 pick = GetPick(i);
-        if (!CanRun(mon))
+        // The team alone once it is ready, to make room for the controls.
+        if (!CanRun(mon) || (ready && pick == sRace->picks))
             continue;
+        if (ready)
+            y = 13 + pick * 12;
         bool32 selected = !ready && i == sRace->partySlot;
         if (selected)
             FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(4), 7, y + 5, 4, 4);
@@ -1019,6 +1065,9 @@ static void DrawChoice(void)
     }
     if (ready)
     {
+        Print(WIN_PANEL, FONT_SMALL, 6, 53, sColor_White, sText_JumpOver);
+        PrintRight(WIN_PANEL, FONT_SMALL, 146, 53, sColor_White, sText_Dodge);
+        Print(WIN_PANEL, FONT_SMALL, 6, 67, sColor_White, sText_Change);
         // What to do now takes the place of the stats.
         FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(4), 0, 85, 152, 27);
         FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(1), 1, 86, 150, 25);
@@ -1064,10 +1113,17 @@ static void DrawCount(u32 y, const u8 *text, u32 count)
     Print(WIN_PANEL, FONT_SMALL, 6, y, sColor_White, gStringVar4);
 }
 
-// Whoever has run gets closer to the player, more so after a win. Returns whether anybody did.
-static bool32 RaiseFriendship(void)
+// Whoever has run gets closer to the player: the more, the harder the rivals and the better the
+// place, and much more without hitting any hurdle or rock. Returns by how much, 0 if nobody could.
+static u32 RaiseFriendship(void)
 {
-    u32 event = sRace->result == 0 ? FRIENDSHIP_EVENT_POKEATHLON_WIN : FRIENDSHIP_EVENT_POKEATHLON;
+    static const u8 sFriendship[ARRAY_COUNT(sLevels)][2][RUNNERS] =
+    {
+        {{15, 10, 5}, {5, 3, 1}},
+        {{30, 20, 10}, {7, 5, 3}},
+        {{50, 30, 10}, {10, 7, 5}},
+    };
+    u32 gain = sFriendship[sRace->level][sRace->runners[PLAYER].crashes != 0][sRace->result];
     u32 count = sRace->event == POKEATHLON_RELAY_RUN ? TEAM_SIZE : 1;
     bool32 raised = FALSE;
 
@@ -1076,14 +1132,15 @@ static bool32 RaiseFriendship(void)
         u32 slot = sRace->event == POKEATHLON_RELAY_RUN ? sRace->slots[i] : sRace->partySlot;
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
         u32 before = GetMonData(mon, MON_DATA_FRIENDSHIP);
+        u8 after = min(MAX_FRIENDSHIP, before + gain);
 
-        AdjustFriendship(mon, event);
-        raised |= GetMonData(mon, MON_DATA_FRIENDSHIP) > before;
+        SetMonData(mon, MON_DATA_FRIENDSHIP, &after);
+        raised |= after > before;
     }
-    return raised;
+    return raised ? gain : 0;
 }
 
-static void DrawResults(bool32 friendship)
+static void DrawResults(u32 friendship)
 {
     bool32 relay = sRace->event == POKEATHLON_RELAY_RUN;
 
@@ -1102,7 +1159,11 @@ static void DrawResults(bool32 friendship)
     FillWindowPixelBuffer(WIN_PANEL, PIXEL_FILL(1));
     Print(WIN_PANEL, FONT_SMALL, 6, 2, sColor_White, sText_Results);
     if (friendship)
-        PrintRight(WIN_PANEL, FONT_SMALL, 146, 2, sColor_Yellow, sText_Friendship);
+    {
+        ConvertIntToDecimalStringN(gStringVar1, friendship, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(gStringVar4, sText_Friendship);
+        PrintRight(WIN_PANEL, FONT_SMALL, 146, 2, sColor_Yellow, gStringVar4);
+    }
     for (u32 place = 0; place < RUNNERS; place++)
     {
         const struct Runner *runner = &sRace->runners[sRace->order[place]];
@@ -1667,6 +1728,20 @@ static void HandleRaceInput(void)
             PlaySE(SE_LEDGE);
         return;
     }
+    // L also counts as A with the L=A option, but here it only changes.
+    if (JOY_NEW(L_BUTTON | R_BUTTON) || (JOY_NEW(DPAD_RIGHT) && !JOY_HELD(DPAD_UP | DPAD_DOWN)))
+        sRace->relayBuffer = RELAY_BUFFER;
+    else if (sRace->relayBuffer && !runner->airTotal)
+        sRace->relayBuffer--;
+    if (JOY_NEW(A_BUTTON) && !JOY_NEW(L_BUTTON))
+        sRace->jumpBuffer = RELAY_BUFFER;
+    else if (sRace->jumpBuffer)
+        sRace->jumpBuffer--;
+    if (sRace->jumpBuffer && TryRelayJump(PLAYER))
+    {
+        sRace->jumpBuffer = 0;
+        PlaySE(SE_LEDGE);
+    }
     // Held is enough. With both, the last one pressed wins.
     if (JOY_NEW(DPAD_UP | DPAD_DOWN))
         row = JOY_NEW(DPAD_UP) ? 0 : 1;
@@ -1674,12 +1749,8 @@ static void HandleRaceInput(void)
         row = 0;
     else if (JOY_HELD(DPAD_UP | DPAD_DOWN) == DPAD_DOWN)
         row = 1;
-    if (MoveToRow(team, row))
+    if (!runner->airTotal && MoveToRow(team, row))
         PlaySE(SE_LEDGE);
-    if (JOY_NEW(A_BUTTON))
-        sRace->relayBuffer = RELAY_BUFFER;
-    else if (sRace->relayBuffer)
-        sRace->relayBuffer--;
     if (sRace->relayBuffer && CanRelay(PLAYER))
     {
         sRace->relayBuffer = 0;
