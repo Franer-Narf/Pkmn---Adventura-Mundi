@@ -486,7 +486,7 @@ static const u16 sMainMenuTextPal[] = INCGFX_U16("graphics/interface/main_menu_t
 
 static const u8 sTextColor_Headers[] = {TEXT_DYNAMIC_COLOR_1, TEXT_COLOR_DARK_GRAY, TEXT_DYNAMIC_COLOR_3};
 static const u8 sTextColor_MenuInfo[] = {TEXT_DYNAMIC_COLOR_1, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3};
-// Transparent backing lets the scrolling background show through the build stamp.
+// Transparent backing lets the background show through the build stamp.
 static const u8 sTextColor_BuildStamp[] = {TEXT_COLOR_TRANSPARENT, TEXT_DYNAMIC_COLOR_2, TEXT_DYNAMIC_COLOR_3};
 
 static const struct BgTemplate sMainMenuBgTemplates[] = {
@@ -611,7 +611,6 @@ enum
 
 static void CB2_MainMenu(void)
 {
-    WorldMenu_UpdateBackground();
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
@@ -1034,7 +1033,7 @@ static void Task_DisplayMainMenu(u8 taskId)
         WorldMenu_LoadTextPalette(15);
         // Keep save details dark on white; selection accents only the action label.
         WorldMenu_LoadTextPalette(13);
-        palette = RGB(26, 6, 10);
+        palette = WORLD_MENU_ACCENT;
         LoadPalette(&palette, BG_PLTT_ID(13) + TEXT_COLOR_DARK_GRAY, PLTT_SIZEOF(1));
         WorldMenu_DrawHeader(MENU_WIN_HEADER, COMPOUND_STRING("Adventura Mundi"));
         gTasks[taskId].func = Task_HighlightSelectedMainMenuItem;

@@ -6,8 +6,8 @@
 -- real input it opens the Bag, then Potion > Use (the HP bars and status icons follow the target)
 -- and Potion > Give (the held-item icons follow it) and walks the target down and back up through
 -- every slot, cancelling at the end. At each stop BG2 is read back from VRAM: every occupied slot
--- must be the rounded silhouette on palette 0, the target on palette 2, empty slots and everything
--- between them the untouched diagonal. Screenshots of each stop are for review; the HP bar, the
+-- must be the rounded, thinly edged silhouette on palette 0, the target on palette 2, empty slots
+-- and everything between them the untouched diagonal. Screenshots of each stop are for review; the HP bar, the
 -- status and item icons and the egg icon must sit inside their slot.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -81,6 +81,19 @@ local function framePixels()
   return pixels
 end
 local SLOT_PIXELS = 48 * 24
+-- The slot's rounded silhouette is white (4), with a thin grey edge (9) wherever it meets the empty
+-- grid (0). The lower slots lean on the yellow diagonal and have no edge there.
+local function slotPixel(empty, mask, i)
+  local at = (i - 1) % SLOT_PIXELS
+  if not mask[at + 1] then return nil end
+  local x, y = at % 48, (i - 1) // 48
+  local function grid(px, py)
+    if px < 0 or px > 47 then return true end
+    local n = py * 48 + px
+    return empty[n + 1] == 0 and not mask[n % SLOT_PIXELS + 1]
+  end
+  return (grid(x - 1, y) or grid(x + 1, y) or grid(x, y - 1) or grid(x, y + 1)) and 9 or 4
+end
 local empty, mask
 local function checkFrame(tag, count, selected)
   local actual = framePixels()
@@ -89,7 +102,7 @@ local function checkFrame(tag, count, selected)
     local slot = (i - 1) // SLOT_PIXELS
     local expected = background
     if slot < count then
-      if mask[(i - 1) % SLOT_PIXELS + 1] then expected = 4 end
+      expected = slotPixel(empty, mask, i) or expected
       if slot == selected then expected = expected | 0x20 end
     end
     if expected ~= actual[i] then bad = bad + 1 end
@@ -131,7 +144,10 @@ F.run(function()
   openBag()
   local first, filled = framePixels(), 0
   mask = {}
-  for i = 1, SLOT_PIXELS do mask[i] = first[i] == 4; if mask[i] then filled = filled + 1 end end
+  for i = 1, SLOT_PIXELS do
+    mask[i] = first[i] == 4 or first[i] == 9
+    if mask[i] then filled = filled + 1 end
+  end
   F.check("one member draws the rounded slot", filled > 0 and filled < SLOT_PIXELS, filled .. " pixels")
   closeBag()
 

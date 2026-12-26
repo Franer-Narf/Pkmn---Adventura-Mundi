@@ -1815,11 +1815,6 @@ void VBlankCB_BagMenuRun(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    if(SWSH_ITEM_MENU_SCROLLING_BG)
-    {
-        ChangeBgX(3, 64, BG_COORD_ADD);
-        ChangeBgY(3, 64, BG_COORD_ADD);
-    }
 }
 
 #define tListTaskId             data[0]
@@ -2070,7 +2065,7 @@ static void BagMenu_InitBGs(void)
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sBgTemplates_ItemMenu, ARRAY_COUNT(sBgTemplates_ItemMenu));
     SetBgTilemapBuffer(2, gBagMenu->mainTilemapBuffer);
-    SetBgTilemapBuffer(3, gBagMenu->scrollingBgTilemapBuffer);
+    SetBgTilemapBuffer(3, gBagMenu->gridBgTilemapBuffer);
     ResetAllBgsCoordinates();
     ScheduleBgCopyTilemapToVram(2);
     ScheduleBgCopyTilemapToVram(3);
@@ -2095,7 +2090,7 @@ static bool8 LoadBagMenu_Graphics(void)
         if (FreeTempTileDataBuffersIfPossible() != TRUE)
         {
             DecompressDataWithHeaderWram(sBagScreen_BG2TileMap, gBagMenu->mainTilemapBuffer);
-            DecompressDataWithHeaderWram(sBagScreen_BG3TileMap, gBagMenu->scrollingBgTilemapBuffer);
+            DecompressDataWithHeaderWram(sBagScreen_BG3TileMap, gBagMenu->gridBgTilemapBuffer);
 #if SWSH_ITEM_MENU_ACTION_IN_BATTLE
             LoadBgTiles(2, sMultiBattleSwapPrompt_Gfx, sizeof(sMultiBattleSwapPrompt_Gfx), 256);
 #endif

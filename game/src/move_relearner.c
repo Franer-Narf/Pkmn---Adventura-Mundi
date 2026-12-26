@@ -509,7 +509,6 @@ static void InitMoveRelearnerBackgroundLayers(void)
 
 static void CB2_MoveRelearnerMain(void)
 {
-    WorldMenu_UpdateBackground();
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();
