@@ -4364,9 +4364,9 @@ src/menu.c::sWeekdayNames[WEEKDAY_FRI]	Friday	Viernes
 src/menu.c::sWeekdayNames[WEEKDAY_SAT]	Saturday	Sábado
 src/pokeathlon.c::sText_Speed	Speed	Velocidad
 src/pokeathlon.c::sText_Jump	Jump	Salto
-src/pokeathlon.c::sText_Skill	Skill	Técnica
-src/pokeathlon.c::sText_Stamina	Stamina	Aguante
-src/pokeathlon.c::sText_Power	Power	Fuerza
+src/pokeathlon.c::sText_Skill	Skill	Precisión
+src/pokeathlon.c::sText_Stamina	Stamina	Resistencia
+src/pokeathlon.c::sText_Power	Power	Fortaleza
 src/pokeathlon.c::sText_ChooseTeam	Choose runner no. {STR_VAR_1}	Elige al {STR_VAR_1}.º
 src/pokeathlon.c::sText_Ready	Your team is ready!	¡Equipo listo!
 src/pokeathlon.c::sText_Start	Start the race!	¡Empezar la carrera!
