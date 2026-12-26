@@ -1,26 +1,41 @@
-@ Pokéathlon attendant. A race returns the final place in VAR_RESULT, or POKEATHLON_CANCELLED, and
-@ the chosen party slot in VAR_0x8005. VAR_0x8006 holds the race, and VAR_0x8007 the rivals.
-Pokeathlon_EventScript_Attendant::
+@ Pokéathlon attendants, one for each race. A race returns the final place in VAR_RESULT, or
+@ POKEATHLON_CANCELLED, and the chosen party slot in VAR_0x8005. VAR_0x8006 holds the race,
+@ VAR_0x8007 the rivals, and VAR_0x8009 whether it's the day's competition or just training.
+@ There is one competition a day for both races, with fee and prize. Training is free.
+Pokeathlon_EventScript_HurdleAttendant::
 	lock
 	faceplayer
+	setvar VAR_0x8006, POKEATHLON_HURDLE_DASH
+	msgbox Pokeathlon_Text_WelcomeHurdles, MSGBOX_DEFAULT
+	goto Pokeathlon_EventScript_AskMode
+
+Pokeathlon_EventScript_RelayAttendant::
+	lock
+	faceplayer
+	setvar VAR_0x8006, POKEATHLON_RELAY_RUN
+	msgbox Pokeathlon_Text_WelcomeRelay, MSGBOX_DEFAULT
+Pokeathlon_EventScript_AskMode:
 	setvar VAR_0x8005, 0
-	msgbox Pokeathlon_Text_Welcome, MSGBOX_DEFAULT
-Pokeathlon_EventScript_AskRace:
-	message Pokeathlon_Text_AskRace
+	message Pokeathlon_Text_AskMode
 	waitmessage
-	dynmultichoice 15, 2, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Pokeathlon_Text_HurdleDash, Pokeathlon_Text_RelayRun, Pokeathlon_Text_Rules, Pokeathlon_Text_Exit
+	dynmultichoice 15, 2, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, Pokeathlon_Text_Compete, Pokeathlon_Text_Train, Pokeathlon_Text_Rules, Pokeathlon_Text_Exit
 	goto_if_eq VAR_RESULT, 2, Pokeathlon_EventScript_Rules
 	goto_if_gt VAR_RESULT, 2, Pokeathlon_EventScript_Bye
-	copyvar VAR_0x8006, VAR_RESULT
-	goto_if_eq VAR_0x8006, POKEATHLON_HURDLE_DASH, Pokeathlon_EventScript_AskRivals
+	copyvar VAR_0x8009, VAR_RESULT
+	goto_if_eq VAR_0x8006, POKEATHLON_HURDLE_DASH, Pokeathlon_EventScript_CheckDay
 	callnative Pokeathlon_ScrCountRunners
 	goto_if_lt VAR_RESULT, 3, Pokeathlon_EventScript_NeedThree
+Pokeathlon_EventScript_CheckDay:
+	goto_if_eq VAR_0x8009, POKEATHLON_TRAIN, Pokeathlon_EventScript_AskRivals
+	dotimebasedevents
+	goto_if_set FLAG_DAILY_POKEATHLON_COMPETED, Pokeathlon_EventScript_AlreadyCompeted
 Pokeathlon_EventScript_AskRivals:
 	message Pokeathlon_Text_AskRivals
 	waitmessage
 	dynmultichoice 18, 2, FALSE, 4, 1, DYN_MULTICHOICE_CB_NONE, Pokeathlon_Text_Easy, Pokeathlon_Text_Normal, Pokeathlon_Text_Hard, Pokeathlon_Text_Back
-	goto_if_gt VAR_RESULT, 2, Pokeathlon_EventScript_AskRace
+	goto_if_gt VAR_RESULT, 2, Pokeathlon_EventScript_AskMode
 	copyvar VAR_0x8007, VAR_RESULT
+	goto_if_eq VAR_0x8009, POKEATHLON_TRAIN, Pokeathlon_EventScript_Train
 	call_if_eq VAR_0x8007, 0, Pokeathlon_EventScript_BufferPrizeEasy
 	call_if_eq VAR_0x8007, 1, Pokeathlon_EventScript_BufferPrizeNormal
 	call_if_eq VAR_0x8007, 2, Pokeathlon_EventScript_BufferPrizeHard
@@ -35,19 +50,36 @@ Pokeathlon_EventScript_AskRivals:
 	playse SE_SHOP
 	waitse
 	hidemoneybox
+	call Pokeathlon_EventScript_Run
+	goto_if_eq VAR_0x8004, POKEATHLON_CANCELLED, Pokeathlon_EventScript_Cancelled
+	setflag FLAG_DAILY_POKEATHLON_COMPETED
+	call_if_eq VAR_0x8004, 0, Pokeathlon_EventScript_First
+	call_if_eq VAR_0x8004, 1, Pokeathlon_EventScript_Second
+	call_if_eq VAR_0x8004, 2, Pokeathlon_EventScript_Last
+	goto Pokeathlon_EventScript_AskMode
+
+Pokeathlon_EventScript_Train:
+	call Pokeathlon_EventScript_Run
+	goto_if_eq VAR_0x8004, POKEATHLON_CANCELLED, Pokeathlon_EventScript_AskMode
+	call_if_eq VAR_0x8004, 0, Pokeathlon_EventScript_TrainedFirst
+	call_if_eq VAR_0x8004, 1, Pokeathlon_EventScript_TrainedSecond
+	call_if_eq VAR_0x8004, 2, Pokeathlon_EventScript_Last
+	msgbox Pokeathlon_Text_Again, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Pokeathlon_EventScript_AskRivals
+	goto Pokeathlon_EventScript_AskMode
+
+Pokeathlon_EventScript_Run:
 	closemessage
 	fadescreen FADE_TO_BLACK
 	copyvar VAR_RESULT, VAR_0x8007
 	callnative Pokeathlon_ScrStart
 	waitstate
 	copyvar VAR_0x8004, VAR_RESULT
-	goto_if_eq VAR_0x8004, POKEATHLON_CANCELLED, Pokeathlon_EventScript_Cancelled
-	call_if_eq VAR_0x8004, 0, Pokeathlon_EventScript_First
-	call_if_eq VAR_0x8004, 1, Pokeathlon_EventScript_Second
-	call_if_eq VAR_0x8004, 2, Pokeathlon_EventScript_Last
-	msgbox Pokeathlon_Text_Again, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, Pokeathlon_EventScript_AskRivals
-	goto Pokeathlon_EventScript_AskRace
+	return
+
+Pokeathlon_EventScript_AlreadyCompeted:
+	msgbox Pokeathlon_Text_AlreadyCompeted, MSGBOX_DEFAULT
+	goto Pokeathlon_EventScript_AskMode
 
 Pokeathlon_EventScript_Bye:
 	msgbox Pokeathlon_Text_Bye, MSGBOX_DEFAULT
@@ -55,20 +87,28 @@ Pokeathlon_EventScript_Bye:
 	end
 
 Pokeathlon_EventScript_Rules:
-	msgbox Pokeathlon_Text_RulesHurdles, MSGBOX_DEFAULT
-	msgbox Pokeathlon_Text_RulesRelay, MSGBOX_DEFAULT
+	call_if_eq VAR_0x8006, POKEATHLON_HURDLE_DASH, Pokeathlon_EventScript_RulesHurdles
+	call_if_eq VAR_0x8006, POKEATHLON_RELAY_RUN, Pokeathlon_EventScript_RulesRelay
 	msgbox Pokeathlon_Text_RulesFee, MSGBOX_DEFAULT
 	msgbox Pokeathlon_Text_RulesStars, MSGBOX_DEFAULT
 	msgbox Pokeathlon_Text_RulesFriendship, MSGBOX_DEFAULT
-	goto Pokeathlon_EventScript_AskRace
+	goto Pokeathlon_EventScript_AskMode
+
+Pokeathlon_EventScript_RulesHurdles:
+	msgbox Pokeathlon_Text_RulesHurdles, MSGBOX_DEFAULT
+	return
+
+Pokeathlon_EventScript_RulesRelay:
+	msgbox Pokeathlon_Text_RulesRelay, MSGBOX_DEFAULT
+	return
 
 Pokeathlon_EventScript_NeedThree:
 	msgbox Pokeathlon_Text_NeedThree, MSGBOX_DEFAULT
-	goto Pokeathlon_EventScript_AskRace
+	goto Pokeathlon_EventScript_AskMode
 
 Pokeathlon_EventScript_NoFee:
 	hidemoneybox
-	goto Pokeathlon_EventScript_AskRace
+	goto Pokeathlon_EventScript_AskMode
 
 Pokeathlon_EventScript_NoMoney:
 	msgbox Pokeathlon_Text_NoMoney, MSGBOX_DEFAULT
@@ -77,7 +117,7 @@ Pokeathlon_EventScript_NoMoney:
 Pokeathlon_EventScript_Cancelled:
 	addmoney POKEATHLON_FEE
 	msgbox Pokeathlon_Text_Cancelled, MSGBOX_DEFAULT
-	goto Pokeathlon_EventScript_AskRace
+	goto Pokeathlon_EventScript_AskMode
 
 Pokeathlon_EventScript_BufferPrizeEasy:
 	setvar VAR_0x8008, POKEATHLON_PRIZE_EASY
@@ -132,6 +172,14 @@ Pokeathlon_EventScript_Second:
 	hidemoneybox
 	return
 
+Pokeathlon_EventScript_TrainedFirst:
+	msgbox Pokeathlon_Text_First, MSGBOX_DEFAULT
+	return
+
+Pokeathlon_EventScript_TrainedSecond:
+	msgbox Pokeathlon_Text_Second, MSGBOX_DEFAULT
+	return
+
 Pokeathlon_EventScript_Last:
 	goto_if_eq VAR_0x8006, POKEATHLON_RELAY_RUN, Pokeathlon_EventScript_LastRelay
 	msgbox Pokeathlon_Text_LastHurdles, MSGBOX_DEFAULT
@@ -141,17 +189,27 @@ Pokeathlon_EventScript_LastRelay:
 	msgbox Pokeathlon_Text_LastRelay, MSGBOX_DEFAULT
 	return
 
-Pokeathlon_Text_Welcome:
-	.string "Welcome to the POKéATHLON!$"
+Pokeathlon_Text_WelcomeHurdles:
+	.string "Welcome to the POKéATHLON!\n"
+	.string "This is the Hurdle Dash counter.$"
 
-Pokeathlon_Text_AskRace:
-	.string "What would you like to run?$"
+Pokeathlon_Text_WelcomeRelay:
+	.string "Welcome to the POKéATHLON!\n"
+	.string "This is the Relay Run counter.$"
 
-Pokeathlon_Text_HurdleDash:
-	.string "Hurdle Dash$"
+Pokeathlon_Text_AskMode:
+	.string "Will you compete, or train?$"
 
-Pokeathlon_Text_RelayRun:
-	.string "Relay Run$"
+Pokeathlon_Text_Compete:
+	.string "Compete$"
+
+Pokeathlon_Text_Train:
+	.string "Train$"
+
+Pokeathlon_Text_AlreadyCompeted:
+	.string "You have already competed today!\p"
+	.string "Come back tomorrow to compete again.\n"
+	.string "Until then, train all you like.$"
 
 Pokeathlon_Text_Rules:
 	.string "How to play$"
@@ -185,7 +243,7 @@ Pokeathlon_Text_RulesRelay:
 
 Pokeathlon_Text_RulesStars:
 	.string "Every species has its own stars, and\n"
-	.string "a POKéMON's condition adds more.\p"
+	.string "a POKéMON's condition adds up to four.\p"
 	.string "Cuteness raises Speed, Coolness\n"
 	.string "raises Power, and Smartness, Skill.\p"
 	.string "Toughness raises Stamina,\n"
@@ -200,9 +258,13 @@ Pokeathlon_Text_RulesFriendship:
 	.string "rock, much more!$"
 
 Pokeathlon_Text_RulesFee:
+	.string "You can compete once a day, in either\n"
+	.string "race. You pay a fee to enter.\p"
 	.string "The first gets the prize and the fee\n"
 	.string "back. The second, just the fee.\p"
-	.string "The third loses it.$"
+	.string "The third loses it.\p"
+	.string "Training is free and has no limit,\n"
+	.string "but there is no prize.$"
 
 Pokeathlon_Text_AskFee:
 	.string "The fee is ¥{STR_VAR_1}, and the prize,\n"
@@ -243,7 +305,7 @@ Pokeathlon_Text_LastRelay:
 	.string "blue strips, before they get tired.$"
 
 Pokeathlon_Text_Again:
-	.string "Do you want to run again?$"
+	.string "Do you want to train again?$"
 
 Pokeathlon_Text_Bye:
 	.string "Come back whenever you like!$"

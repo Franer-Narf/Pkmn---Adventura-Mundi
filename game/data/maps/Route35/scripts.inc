@@ -173,7 +173,8 @@ Route35_Text_OfficerDirkAfter:
 	.string "But don't overdo it, OK?$"
 
 Route35_Text_Sign:
-	.string "ROUTE 35$"
+	.string "ROUTE 35\n"
+	.string "West: POKéATHLON DOME$"
 
 Route35_Text_Sign2:
 	.string "NATIONAL PARK GATE$"

@@ -1274,6 +1274,7 @@
 
 // Region merge (Johto port, less-common towns): door metatiles (verified MB_ANIMATED_DOOR in each tileset).
 #define METATILE_Goldenrod_Goldenrod         0x284 // gTileset_Goldenrod
+#define METATILE_PokeathlonDome_Door         0x2D1 // gTileset_PokeathlonDome
 #define METATILE_CianwoodSafariGate_Cianwood 0x29A // gTileset_CianwoodCity
 #define METATILE_Olivine_6_Door              0x312 // gTileset_OlivineCity
 #define METATILE_Ecruteak_City_Door          0x333 // gTileset_Ecruteak_City

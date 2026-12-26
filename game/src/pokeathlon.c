@@ -86,7 +86,7 @@
 #define RELAY_BOOST   140
 #define BOOST_FRAMES  90
 #define CONDITION_PER_STAR 60 // of the 255 a condition can reach
-#define CONDITION_STARS 3 // that any Pokémon of the player can gain, even past the original limit
+#define CONDITION_STARS 3 // over the original base that any Pokémon of the player can reach, even past the original limit
 #define HANDOVER      48  // frames at half speed after a change off the strip
 #define RELAY_DELAY   16  // frames between two changes
 #define RELAY_BUFFER  12  // frames that a button waits for its turn if it comes too early
@@ -116,7 +116,7 @@ struct Runner
     s32 pos;
     s16 speed;
     u16 finishFrame; // 0 while running
-    u8 stats[PERFORMANCE_COUNT]; // stars, 1 to 5
+    u8 stats[PERFORMANCE_COUNT]; // stars, 0 to 5
     u8 boost;
     u8 airTotal;     // 0 on the ground
     u8 airAge;
@@ -417,9 +417,17 @@ void Pokeathlon_ScrCountRunners(struct ScriptContext *ctx)
 
 static void ShowRelay(u32 i);
 
-static u32 GetBaseStars(enum Species species, u32 stat)
+static u32 GetOriginalStars(enum Species species, u32 stat)
 {
     return sPerformance[species][stat] & 0xF;
+}
+
+// Every species starts with one star less than originally, and its conditions can win it back.
+static u32 GetBaseStars(enum Species species, u32 stat)
+{
+    u32 stars = GetOriginalStars(species, stat);
+
+    return stars != 0 ? stars - 1 : 0;
 }
 
 static u32 GetMostStars(enum Species species, u32 stat)
@@ -430,7 +438,7 @@ static u32 GetMostStars(enum Species species, u32 stat)
 // The original limits leave most species with one star to gain or none, so the player gets more.
 static u32 GetPlayerMostStars(enum Species species, u32 stat)
 {
-    return min(5, max(GetMostStars(species, stat), GetBaseStars(species, stat) + CONDITION_STARS));
+    return min(5, max(GetMostStars(species, stat), GetOriginalStars(species, stat) + CONDITION_STARS));
 }
 
 // Whose data to use: forms without their own go by the species.
@@ -699,7 +707,7 @@ static u32 StepRelayRunner(u32 i)
 {
     struct Runner *runner = &sRace->runners[i];
     struct Team *team = &sRace->teams[i];
-    u32 tiring = 27 - runner->stats[PERFORMANCE_STAMINA] * 3, result = STEP_NOTHING;
+    u32 tiring = 24 - runner->stats[PERFORMANCE_STAMINA] * 3, result = STEP_NOTHING;
 
     Accelerate(runner, GetRelaySpeed(runner, team), 20);
     for (u32 member = 0; member < TEAM_SIZE; member++)

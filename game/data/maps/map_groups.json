@@ -1232,7 +1232,8 @@
     "NationalPark_Normal",
     "NationalPark_BugContest",
     "Gate_GoldenrodCity_Route35",
-    "Gate_NationalPark"
+    "Gate_NationalPark",
+    "PokeathlonDome"
   ],
   "gMapGroup_IndoorGoldenrod": [
     "GoldenrodCity_BikeShop",
@@ -1262,7 +1263,8 @@
     "GoldenrodCity_UndergroundEntrance",
     "GoldenrodCity_UndergroundStorage",
     "GoldenrodCity_UndergroundSwitches",
-    "GoldenrodCity_UndergroundTunnel"
+    "GoldenrodCity_UndergroundTunnel",
+    "PokeathlonDome_Lobby"
   ],
   "gMapGroup_JohtoEcruteak": [
     "EcruteakCity",

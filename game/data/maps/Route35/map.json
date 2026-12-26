@@ -22,6 +22,11 @@
       "map": "MAP_GOLDENROD_CITY",
       "offset": -20,
       "direction": "down"
+    },
+    {
+      "map": "MAP_POKEATHLON_DOME",
+      "offset": 21,
+      "direction": "left"
     }
   ],
   "object_events": [

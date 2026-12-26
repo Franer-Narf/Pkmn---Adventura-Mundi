@@ -1677,7 +1677,7 @@ data/maps/Route35/scripts.inc::Route35_Text_FirebreatherWaltAfter	The POKéMON M
 data/maps/Route35/scripts.inc::Route35_Text_OfficerDirkSeen	Danger lurks in the night!$	¡El peligro acecha en la noche!$
 data/maps/Route35/scripts.inc::Route35_Text_OfficerDirkBeaten	Whoops!$	¡Uy!$
 data/maps/Route35/scripts.inc::Route35_Text_OfficerDirkAfter	You know, night time is fun in its\nown ways.\pBut don't overdo it, OK?$	La noche también tiene su\ngracia, ¿sabes?\pPero no te pases, ¿vale?$
-data/maps/Route35/scripts.inc::Route35_Text_Sign	ROUTE 35$	RUTA 35$
+data/maps/Route35/scripts.inc::Route35_Text_Sign	ROUTE 35\nWest: POKéATHLON DOME$	RUTA 35\nAl oeste: Carpa Pokéathlon$
 data/maps/Route35/scripts.inc::Route35_Text_Sign2	NATIONAL PARK GATE$	PUERTA DEL PARQUE NACIONAL$
 data/maps/Route36/scripts.inc::Route36_Text_UseSquirtbottle	Use SQUIRTBOTTLE?$	¿Usar la REGADERA?$
 data/maps/Route36/scripts.inc::Route36_Text_UsedSquirtbottle	{PLAYER} used the SQUIRTBOTTLE.$	{PLAYER} ha usado la REGADERA.$
@@ -2667,18 +2667,20 @@ src/story_progress.c::sJohtoReady.1	Your Johto journey awaits.	Tu viaje por Joht
 src/story_progress.c::sJohtoReady.2	Visit the Johto gate.	Ve a la puerta de Johto.
 src/story_progress.c::sJohtoReady.3	World Transit: Johto attendant	Tránsito Mundial: personal de Johto
 src/story_progress.c::sJohtoReady.4	The gate takes you to New Bark.	La puerta te lleva a Pueblo Primavera.
-data/scripts/pokeathlon.inc::Pokeathlon_Text_Welcome	Welcome to the POKéATHLON!$	¡Bienvenido al Pokéathlon!$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_AskRace	What would you like to run?$	¿Qué prueba quieres correr?$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_HurdleDash	Hurdle Dash$	Saltaobstáculos$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_RelayRun	Relay Run$	Carrera Relevos$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_WelcomeHurdles	Welcome to the POKéATHLON!\nThis is the Hurdle Dash counter.$	¡Hola! ¡Esto es el Pokéathlon!\nAquí se corre el Saltaobstáculos.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_WelcomeRelay	Welcome to the POKéATHLON!\nThis is the Relay Run counter.$	¡Hola! ¡Esto es el Pokéathlon!\nAquí se corre la Carrera Relevos.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_AskMode	Will you compete, or train?$	¿Vas a competir o a entrenar?$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Compete	Compete$	Competir$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Train	Train$	Entrenar$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_AlreadyCompeted	You have already competed today!\pCome back tomorrow to compete again.\nUntil then, train all you like.$	¡Hoy ya has competido!\pVuelve mañana para competir de nuevo.\nHasta entonces, entrena cuanto quieras.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Rules	How to play$	Cómo se juega$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Exit	Exit$	Salir$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Back	Back$	Volver$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesHurdles	Hurdle Dash: one POKéMON against two\nrivals.\pIt runs on its own. Press A to make\nit jump the hurdles.\pJump right before the hurdle to gain\nspeed. Hit it, and you lose it all.\pClear double hurdles in one jump.$	Saltaobstáculos: un Pokémon contra\ndos rivales.\pTu Pokémon corre solo. Pulsa A para\nque salte las vallas.\pSi saltas justo antes de la valla,\nganas velocidad. Si chocas, la pierdes.\pLas vallas dobles se pasan\nde un solo salto.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesRelay	Relay Run: three POKéMON per team,\none on the track at a time.\pDodge rocks and mud with up\nand down.\pPress A to jump over mud, though it\ntires them more than dodging.\pResting recovers them. Press L, R or\nright to change.\pChange on a blue strip, and the next\none starts off faster!$	Carrera Relevos: tres Pokémon por\nequipo, y corren de uno en uno.\pEsquiva las rocas y el barro\ncon arriba y abajo.\pCon A saltas el barro, pero cansa\nmás que esquivarlo.\pEsperar recupera. Pulsa L, R o la\nflecha derecha para dar el relevo.\pSi lo das sobre una franja azul,\n¡el siguiente sale lanzado!$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesStars	Every species has its own stars, and\na POKéMON's condition adds more.\pCuteness raises Speed, Coolness\nraises Power, and Smartness, Skill.\pToughness raises Stamina,\nand Beauty raises Jump.$	Cada especie tiene sus estrellas,\ny la condición del Pokémon añade más.\pLa Dulzura sube la Velocidad,\ny el Carisma, la Fortaleza.\pEl Ingenio sube la Precisión;\nla Dureza, la Resistencia,\ly la Belleza, el Salto.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesStars	Every species has its own stars, and\na POKéMON's condition adds up to four.\pCuteness raises Speed, Coolness\nraises Power, and Smartness, Skill.\pToughness raises Stamina,\nand Beauty raises Jump.$	Cada especie tiene sus estrellas, y la\ncondición del Pokémon añade hasta\lcuatro más.\pLa Dulzura sube la Velocidad,\ny el Carisma, la Fortaleza.\pEl Ingenio sube la Precisión;\nla Dureza, la Resistencia,\ly la Belleza, el Salto.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesFriendship	Every race brings your POKéMON closer\nto you.\pThe harder the rivals and the better\nyour place, the more so.\pAnd without hitting any hurdle or\nrock, much more!$	Correr juntos sube la amistad\nde tus Pokémon.\pSube más cuanto más difíciles sean\nlos rivales y mejor sea tu puesto.\pY si no chocas con ninguna valla\nni roca, ¡muchísimo más!$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesFee	The first gets the prize and the fee\nback. The second, just the fee.\pThe third loses it.$	El primero gana el premio y recupera\nla cuota. El segundo, solo la cuota.\pEl tercero la pierde.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_RulesFee	You can compete once a day, in either\nrace. You pay a fee to enter.\pThe first gets the prize and the fee\nback. The second, just the fee.\pThe third loses it.\pTraining is free and has no limit,\nbut there is no prize.$	Se compite una vez al día, en una\nde las dos pruebas, y hay una cuota.\pEl primero gana el premio y recupera\nla cuota. El segundo, solo la cuota.\pEl tercero la pierde.\pEntrenar es gratis y sin límite,\npero no hay premio.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_AskFee	The fee is ¥{STR_VAR_1}, and the prize,\n¥{STR_VAR_2}. Will you run?$	La cuota es de {STR_VAR_1}¥, y el premio,\nde {STR_VAR_2}¥. ¿Quieres correr?$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_NoMoney	You don't have enough money…$	No tienes suficiente dinero…$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Cancelled	Not running? Here is your fee back.$	¿No corres? Te devuelvo la cuota.$
@@ -2690,8 +2692,20 @@ data/scripts/pokeathlon.inc::Pokeathlon_Text_First	First place! What a race!$	¡
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Second	Second! You were very close.$	¡Segundo! Has estado muy cerca.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_LastHurdles	Third this time… Try jumping a\nlittle closer to the hurdles.$	Esta vez, tercero… Prueba a saltar\nun poco más cerca de las vallas.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_LastRelay	Third this time… Try changing on the\nblue strips, before they get tired.$	Esta vez, tercero… Prueba a dar el\nrelevo en las franjas azules.$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_Again	Do you want to run again?$	¿Quieres correr otra vez?$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_Again	Do you want to train again?$	¿Quieres entrenar otra vez?$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Bye	Come back whenever you like!$	¡Vuelve cuando quieras!$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Easy	Easy$	Fáciles$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Normal	Normal$	Normales$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Hard	Hard$	Difíciles$
+data/maps/PokeathlonDome/scripts.inc::PokeathlonDome_Text_Sign	POKéATHLON DOME\nRun together, grow together!$	CARPA POKÉATHLON\n¡Correr juntos, crecer juntos!$
+data/maps/PokeathlonDome/scripts.inc::PokeathlonDome_Text_Triathlete	My POKéMON are warming up on the\ntrack. The real races are inside!$	Mis Pokémon calientan en la pista.\n¡Las carreras de verdad son dentro!$
+data/maps/PokeathlonDome/scripts.inc::PokeathlonDome_Text_BlackBelt	I used to think only battles made\nPOKéMON stronger.\pBut a POKéMON fed with {POKEBLOCK}S runs\nand jumps like a champion!$	Antes creía que solo los combates\nhacían más fuertes a los Pokémon.\pPero un Pokémon bien alimentado\ncon Pokécubos corre y salta\lcomo un campeón.$
+data/maps/PokeathlonDome/scripts.inc::PokeathlonDome_Text_Ponyta	PONYTA: Pooonyta!$	PONYTA: ¡Pooonyta!$
+data/maps/PokeathlonDome/scripts.inc::PokeathlonDome_Text_Doduo	DODUO: Gwagaga!$	DODUO: ¡Guagaga!$
+data/maps/PokeathlonDome/scripts.inc::PokeathlonDome_Text_Jolteon	JOLTEON: Joool!$	JOLTEON: ¡Yooolt!$
+data/maps/PokeathlonDome_Lobby/scripts.inc::PokeathlonDome_Lobby_Text_Triathlete	Only one competition a day, so I save\nit for when my team is ready.\pUntil then, we train!$	Solo se compite una vez al día, así\nque espero a tener listo el equipo.\p¡Hasta entonces, a entrenar!$
+data/maps/PokeathlonDome_Lobby/scripts.inc::PokeathlonDome_Lobby_Text_Lass	Training is free, and my POKéMON and\nI get along better every time.\pThey even listen to me more\nin battle!$	Entrenar es gratis, y cada vez me\nllevo mejor con mis Pokémon.\p¡Hasta me obedecen más\nen los combates!$
+data/maps/PokeathlonDome_Lobby/scripts.inc::PokeathlonDome_Lobby_Text_Man	Every POKéMON can earn up to four\nstars in each stat, never past five.\pThe board by the Relay Run counter\ntells you how.$	Un Pokémon puede ganar hasta cuatro\nestrellas por característica,\ly nunca pasa de cinco.\pEl tablón del mostrador de Relevos\nexplica cómo se hace.$
+data/maps/PokeathlonDome_Lobby/scripts.inc::PokeathlonDome_Lobby_Text_Pikachu	PIKACHU: Pika, pika!$	PIKACHU: ¡Pika, pika!$
+data/maps/PokeathlonDome_Lobby/scripts.inc::PokeathlonDome_Lobby_Text_TakeCase	What? A POKéATHLON athlete without\na {POKEBLOCK} CASE? Take this one!$	¿Cómo? ¿Vienes al Pokéathlon sin\nTubo Pokécubos? ¡Toma este!$
+data/maps/PokeathlonDome_Lobby/scripts.inc::PokeathlonDome_Lobby_Text_HowToUseCase	{POKEBLOCK}S raise a POKéMON's condition,\nand its condition gives it stars.\pBring me BERRIES, and we will make\nsome together.$	Los Pokécubos mejoran la condición de\ntus Pokémon, y eso les da estrellas.\pTráeme bayas y los hacemos juntos.$

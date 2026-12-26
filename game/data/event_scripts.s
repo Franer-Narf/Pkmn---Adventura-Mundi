@@ -1057,6 +1057,8 @@ gStdScripts_End::
 	@ Region merge (Johto port): Goldenrod area scripts.
 	.include "data/maps/GoldenrodCity/scripts.inc"
 	.include "data/maps/Route35/scripts.inc"
+	.include "data/maps/PokeathlonDome/scripts.inc"
+	.include "data/maps/PokeathlonDome_Lobby/scripts.inc"
 	.include "data/maps/Route36/scripts.inc"
 	.include "data/maps/Route37/scripts.inc"
 	.include "data/maps/NationalPark_Normal/scripts.inc"
