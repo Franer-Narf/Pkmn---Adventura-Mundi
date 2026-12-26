@@ -117,7 +117,9 @@ Travel never heals the party, and the hub is never a white-out point.
 | One National Pokédex | Trainer defeats |
 | Options and the clock | Remembered team and return point |
 
-- Obedience and field moves follow the badges of the region you are standing in.
+- Field moves follow the badges of the region you are standing in.
+- Obedience follows friendship, not badges or levels. A Pokémon with 50 or more always obeys; below
+  that, it disobeys 1% of the time for every point missing.
 - Key items and HMs are not handed out twice. Later givers skip an item you already own.
 - The trainer card has three badge pages. L and R flip between Hoenn, Kanto and Johto.
 

@@ -73,9 +73,10 @@ return function(F, N, C, log, B, ctx)
     return seen
   end
 
-  -- Lead with met level above the badge limit, fight one wild battle on the live map's grass.
-  local function wildBattle(map, tag, skipSetup)
-    if not skipSetup then N.setMetLevel(0, 70); warpMap(map) end
+  -- Lead with just enough friendship to obey, fight one wild battle on the live map's grass.
+  local function wildBattle(map, tag)
+    F.setFriendship(0, 50)
+    warpMap(map)
     local grid, tx, ty, best = N.liveGrid(), nil, nil, 1e9
     for k, d in pairs(N.floodLive()) do
       local x, y = k:match('(-?%d+),(-?%d+)')
@@ -645,18 +646,12 @@ return function(F, N, C, log, B, ctx)
     F.check('maiden voyage lands in Vermilion', N.mapName() == 'VermilionCity_PortInside', N.mapName())
     F.check('maiden voyage: party not boxed', N.partyCount() == n0, N.partyCount())
     F.check('maiden voyage: no Kanto badges yet', not N.flag(C.FLAG_KANTO_BADGE_1), '')
-    local hoennBadges = N.flag(C.FLAG_BADGE08_GET)   -- the only ones that decide obedience
     tier('maiden voyage', 'kanto')
     F.check('maiden voyage: arrival scene advanced the ferry', N.var(C.VAR_SSAQUA_STATE) == 7, N.var(C.VAR_SSAQUA_STATE))
     L('  respawn group ' .. respawnGroup())
     ctx.enter('kanto')
     local kanto = wildBattle('Route1_Frlg', 'kanto obedience')
-    for _ = 1, 8 do                   -- an obeying first move ends the battle, so keep fighting
-      if hoennBadges or kanto > 0 then break end
-      kanto = kanto + wildBattle('Route1_Frlg', 'kanto obedience', true)
-    end
-    F.check('obedience in Kanto follows Hoenn\'s badges', (kanto == 0) == hoennBadges, kanto .. ' lines')
-    N.setMetLevel(0, 5)
+    F.check('obedience in Kanto needs no Kanto badges', kanto == 0, kanto .. ' lines')
     warpMap('VermilionCity_PortInside')
     local n1 = N.partyCount()
     talkAt(8, 17, 2)
@@ -665,8 +660,7 @@ return function(F, N, C, log, B, ctx)
     tier('return ferry', 'johto')
     ctx.enter('johto')
     local johto = wildBattle('Route29', 'johto obedience')
-    if hoennBadges then F.check('obedience in Johto follows Hoenn\'s badges', johto == 0, johto .. ' lines') end
-    N.setMetLevel(0, 5)
+    F.check('obedience in Johto needs no Johto badges', johto == 0, johto .. ' lines')
     warpMap('OlivineCity_PortInside')
     talkAt(8, 17, 2)
     F.check('repeat crossing lands in Vermilion', N.mapName() == 'VermilionCity_PortInside', N.mapName())

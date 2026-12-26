@@ -391,8 +391,6 @@ MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
 	.string "With the DYNAMO BADGE, POKéMON can\n"
 	.string "use ROCK SMASH out of battle.\p"
-	.string "And, POKéMON up to Level 40 will obey\n"
-	.string "you, too.\p"
 	.string "Hmm…\n"
 	.string "You should take this, too!$"
 

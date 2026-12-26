@@ -81,8 +81,8 @@ return function(name)
     return table.concat(t, ",")
   end
 
-  -- Rewrite one party Pokemon's encrypted substructs: met level 1 so Gen 8 obedience lets it act
-  -- with no badges, and optionally a new move list (SpecialPokemonCatchRecovery.giveLead).
+  -- Rewrite one party Pokemon's encrypted substructs: enough friendship to
+  -- obey, and optionally a new move list (SpecialPokemonCatchRecovery.giveLead).
   function X.patch(i, moves)
     local a = S.gParties + i * MON
     local pers, otid = F.r32(a), F.r32(a + 4)
@@ -90,19 +90,18 @@ return function(name)
     local w = {}
     for k = 0, 11 do w[k] = F.r32(a + 32 + k * 4) ~ key end
     local s1 = F.r8(S.sSubstructOffsets + 24 + pers % 24) * 3
-    local s3 = F.r8(S.sSubstructOffsets + 72 + pers % 24) * 3
     if moves then
       w[s1] = (moves[1] or 0) | ((moves[2] or 0) << 16)
       w[s1 + 1] = (moves[3] or 0) | ((moves[4] or 0) << 16)
       w[s1 + 2] = 35 | (35 << 8) | (35 << 16) | (35 << 24)
     end
-    w[s3] = (w[s3] & ~(0x7F << 16)) | (1 << 16)
     local sum = 0
     for k = 0, 11 do
       sum = sum + (w[k] & 0xFFFF) + ((w[k] >> 16) & 0xFFFF)
       F.w32(a + 32 + k * 4, (w[k] ~ key) & 0xFFFFFFFF)
     end
     F.w16(a + 28, sum & 0xFFFF)
+    F.setFriendship(i, 60)
   end
 
   -- Debug Give X > Pokemon (Basic): 4-digit species spinner, then the level spinner.

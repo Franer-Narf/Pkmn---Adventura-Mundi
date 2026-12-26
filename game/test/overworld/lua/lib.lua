@@ -672,6 +672,18 @@ function M.new(S, name, opts)
     w8(addr, on == false and r8(addr) & ~bit or r8(addr) | bit)
   end
 
+  -- A party Pokemon's friendship. It lives in the encrypted growth substruct; the checksum follows.
+  function self.setFriendship(slot, value)
+    local addr = S.gParties + slot * S.Pokemon.size
+    local pid = r32(addr)
+    local key = pid ~ r32(addr + 4)
+    local word = addr + 32 + r8(S.sSubstructOffsets + pid % 24) * 12 + 8
+    local before = r32(word) ~ key
+    local after = (before & ~0xFF00) | (value << 8)
+    w16(addr + 28, (r16(addr + 28) + (after & 0xFFFF) - (before & 0xFFFF)) & 0xFFFF)
+    w32(word, after ~ key)
+  end
+
   -- The badges of the three regions: every field move is unlocked everywhere.
   function self.grantBadges()
     for i = 0, 7 do

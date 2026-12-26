@@ -98,8 +98,8 @@ return function(F, N, C, log)
     N.settle()
   end, function() return V(LAB) == 3 and V('VAR_STARTER_MON_FRLG') == STARTER and species(N.partyCount() - 1) == STARTER_SPECIES[STARTER] end)
 
-  -- Lv100 Mewtwo, Rayquaza and Ho-Oh from the debug Give menu, met level lowered to 5 for
-  -- obedience, after the starter is chosen normally. Opponents scale to the party's best level.
+  -- Lv100 Mewtwo, Rayquaza and Ho-Oh from the debug Give menu, with enough friendship
+  -- to obey, after the starter is chosen normally. Opponents scale to the party's best level.
   -- PW_DETOUR=empty: bank the party by crossing to Johto, come home without withdrawing it, and
   -- walk into the rival's lab fight. The starter stays boxed, so run this with --to detour_empty.
   if DETOUR == 'empty' then
@@ -130,7 +130,7 @@ return function(F, N, C, log)
     assert(N.giveMon({ species = C.SPECIES_HO_OH, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_SACRED_FIRE, C.MOVE_BRAVE_BIRD, C.MOVE_CRUNCH, C.MOVE_EARTHQUAKE } }))
     for i = 0, 2 do
-      N.setMetLevel(first + i, 5)
+      N.setFriendship(first + i, 60)
       N.swapParty(i, first + i)   -- the three lead; the starter stays behind them
     end
   end, function() return N.partyCount() == 4 and N.partyMon(0).level == 100 end)

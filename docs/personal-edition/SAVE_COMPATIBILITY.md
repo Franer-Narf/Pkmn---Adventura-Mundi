@@ -1,3 +1,7 @@
+## Obediencia según la amistad
+
+El guardado v16/AMND no cambia de tamaño ni de posiciones. El bit 5 de `0x92` en SaveBlock2, que estaba libre y vale cero en las partidas anteriores, indica que los Pokémon con menos de 50 de amistad ya subieron a 50. [Informe](OBEDIENCIA.md)
+
 ## El juego termina en la 4.ª generación
 
 El guardado v16/AMND no cambia de tamaño ni de posiciones, porque `P_GEN_9_POKEMON` sigue encendido. Franer descarta adaptar las partidas anteriores: si una guarda un Pokémon retirado, el juego puede detenerse al enseñarlo. [Informe](CUARTA_GENERACION.md)

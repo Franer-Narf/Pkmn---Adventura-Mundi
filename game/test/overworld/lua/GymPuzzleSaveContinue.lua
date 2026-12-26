@@ -10,7 +10,7 @@
 -- Ecruteak: standing on the invisible floor. Goldenrod, Azalea, Olivine, Cianwood: a few steps in.
 -- Every save is a real Start-menu save and a soft reset; the state compared is the map, tile and the
 -- puzzle's metatiles or vars. Unrelated trainer battles on the way are won by setting the foe's HP
--- to 1 (the player's Lv. 10 Charmander obeys without badges).
+-- to 1.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/GymPuzzleSaveContinue.lua <rom>
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""

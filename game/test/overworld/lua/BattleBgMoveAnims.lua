@@ -11,7 +11,7 @@
 -- a plain-ground trainer at night, a double battle, and Hoenn and Johto Leader stadiums. Safari
 -- battles in Kanto, Johto and Hoenn check the intro and the return.
 --
--- Setup: debug gives two Lv. 5 Pokemon (obedient with no badges) and warps; wild battles start by
+-- Setup: debug gives two Lv. 5 Pokemon and warps; wild battles start by
 -- walking on encounter tiles and trainer battles by talking. Each turn, before the move is chosen,
 -- the suite writes the move into the battler's four slots and makes both sides sturdy (No Guard,
 -- 1 Atk, a Focus Sash on the foe) so the battle lasts; the move is then picked with real input. The

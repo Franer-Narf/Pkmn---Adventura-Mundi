@@ -119,7 +119,7 @@ local function sell(slot, tag)
 end
 
 local function giveMeowth()
-  -- A Meowth met at level 100 needs Hoenn’s eighth badge to obey every turn.
+  -- The badges of a player this rich.
   local b = { 0x29 }  -- setflag
   le16(b, FLAG_BADGE08_GET)
   b[#b + 1] = 0x23; le32(b, S.ScrCmd_createmon | 1)

@@ -18,8 +18,8 @@ return function(F, N, C, log)
   end, function() return N.mapName():find('^NewBarkTown') ~= nil end)
 
   -- Party: Lv100 Mewtwo, Rayquaza and Gyarados from the debug Give menu, so story battles need no
-  -- grinding: opponents scale to the party's best level. Their met level is then set to 5 so
-  -- Gen 8+ obedience (met level vs. badges) lets them act. They lead the party;
+  -- grinding: opponents scale to the party's best level. Their friendship is then set to 60 so
+  -- that they obey. They lead the party;
   -- the Johto starter is still chosen and carried normally.
   beat('party', function()
     local first = N.partyCount()
@@ -31,7 +31,7 @@ return function(F, N, C, log)
     assert(N.giveMon({ species = C.SPECIES_GYARADOS, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_WATERFALL, C.MOVE_EARTHQUAKE, C.MOVE_CRUNCH, C.MOVE_ICE_FANG } }))
     for i = 0, 2 do
-      N.setMetLevel(first + i, 5)
+      N.setFriendship(first + i, 60)
       if first > 0 then N.swapParty(i, first + i) end
     end
   end, function() return N.partyCount() == 3 and N.partyMon(0).level == 100 end)

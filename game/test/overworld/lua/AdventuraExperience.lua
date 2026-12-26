@@ -263,7 +263,7 @@ F.run(function()
     F.check("a benched Caterpie gains level 7 and evolves to Metapod",
       F.r8(evolving + S.Pokemon.level) == 7 and species == 11)
 
-    -- Every Hoenn Badge, so that the high-level recipients obey.
+    -- Every Hoenn Badge.
     for flag = badgeFlags, badgeFlags + 7 do
       local address = F.sb1() + S.SaveBlock1.flags + flag // 8
       F.w8(address, F.r8(address) | 1 << (flag % 8))

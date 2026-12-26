@@ -1,3 +1,7 @@
+## Obediencia según la amistad
+
+Un Pokémon con 50 o más de amistad obedece siempre. Por debajo, desobedece un 1 % más por cada punto que falta. Las medallas y los niveles ya no cuentan. En las partidas anteriores, los Pokémon que tengan menos de 50 suben a 50 al continuar por primera vez. Cambian los 12 diálogos que hablaban de obediencia y medallas. Va en la v2.4. [Informe](OBEDIENCIA.md)
+
 ## Huevo de Latios o Latias solo para Ari y Franer
 
 La partida nueva empieza con el huevo de Latias si es una chica llamada Ari y con el de Latios si es un chico llamado Franer. Con cualquier otro nombre empieza sin Pokémon, y el primero es el inicial de Abedul. Las partidas ya empezadas conservan su huevo. Entra en la v2.4. [Informe](AYUDANTES.md#huevo-del-principio)

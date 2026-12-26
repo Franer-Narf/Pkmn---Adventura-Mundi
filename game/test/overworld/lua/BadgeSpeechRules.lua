@@ -1,17 +1,16 @@
 -- Badge speeches must state this build's badge rules.
 --
 -- B_BADGE_BOOST is GEN_LATEST, so no badge raises a stat, and GetAttackerObedienceForAction
--- (src/battle_util.c) raises the obedience cap by 10 with every badge of Hoenn and no other. The
+-- (src/battle_util.c) follows friendship, so no badge grants obedience. The
 -- FRLG, Emerald and HnS speeches kept their own games' rules: Brock, Surge, Koga, Blaine, Falkner,
 -- Whitney, Jasmine, Pryce, Roxanne, Wattson, Norman and Tate & Liza promised a stat boost, the
--- Cerulean badge describer promised four, and Chuck quoted GSC's level 70 for the 5th badge, which
--- grants 60 here.
+-- Cerulean badge describer promised four, and all of them promised obedience.
 --
 -- Two real-input drives cover the class (ValidateConfigRules.py covers every line):
 --   1. the Cerulean badge describer (Kanto): the BOULDER, THUNDER, SOUL and VOLCANO rows must
 --      name their field move, promise no obedience and claim no stat;
 --   2. Roxanne (Hoenn): talk, battle (the win is forced once it starts), and her STONE BADGE speech
---      must quote level 20 and no ATTACK boost.
+--      must name CUT and promise no obedience and no ATTACK boost.
 -- Oracle: the field message, read from gStringVar4 where the game expands it.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -170,7 +169,8 @@ F.run(function()
   for _, t in ipairs(seen) do if t:find("STONE BADGE,", 1, true) or t:find("STONE BADGE ", 1, true) then speech = speech .. t .. " | " end end
   F.shot("roxanne_after")
   F.check("Roxanne's STONE BADGE speech was read", speech ~= "", table.concat(seen, " | "):sub(1, 400))
-  F.check("Roxanne quotes obedience up to level 20", speech:find("up to Level 20 will obey", 1, true) ~= nil, speech)
+  F.check("Roxanne names CUT", speech:find("CUT", 1, true) ~= nil, speech)
+  F.check("Roxanne promises no obedience", not speech:find("obey", 1, true), speech)
   F.check("Roxanne claims no ATTACK boost", not speech:find("ATTACK", 1, true), speech)
   backToControl()
   F.finish()

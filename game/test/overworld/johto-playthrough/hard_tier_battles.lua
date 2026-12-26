@@ -127,7 +127,7 @@ F.run(function()
   for i, spec in ipairs(TEAM) do
     spec.level = 100
     assert(N.giveMon(spec), 'give ' .. spec.species)
-    N.setMetLevel(i - 1, 5)
+    N.setFriendship(i - 1, 60)
   end
   setFlag(C.FLAG_KANTO_CHAMPION); setFlag(C.FLAG_JOHTO_CHAMPION); setFlag(C.FLAG_HOENN_CHAMPION)
   N.setVar(C.VAR_DIFFICULTY, DIFFICULTY_HARD)

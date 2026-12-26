@@ -211,6 +211,7 @@ void NewGameInitData(void)
     gSaveBlock2Ptr->kantoIntroDone = FALSE;
     gSaveBlock2Ptr->johtoIntroDone = FALSE;
     gSaveBlock2Ptr->hoennIntroDone = FALSE;
+    gSaveBlock2Ptr->friendshipObedienceReady = TRUE; // nothing to migrate
     gSaveBlock2Ptr->regionBitsUnused = 0;
     gSaveBlock2Ptr->followerSlot = 0;
     gCurrentRegion = REGION_HOENN;

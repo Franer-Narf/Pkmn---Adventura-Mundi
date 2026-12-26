@@ -1,10 +1,12 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_util.h"
 #include "egg_hatch.h"
 #include "event_data.h"
 #include "new_game.h"
 #include "overworld.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "string_util.h"
 #include "test/overworld_script.h"
 #include "test/test.h"
@@ -185,6 +187,64 @@ TEST("Met-location friendship bonus applies where the Pokemon was met, never for
     EXPECT_EQ(GetCurrentRegionMapSectionId(), MAPSEC_SPECIAL_AREA);
     EXPECT_EQ(CalculateFriendshipBonuses(&mon, 1, HOLD_EFFECT_NONE), 1);
     gSaveBlock1Ptr->location = savedLocation;
+}
+
+TEST("Disobedience falls 1% per friendship point and stops at the obedience threshold")
+{
+    EXPECT_EQ(GetDisobedienceChance(0), 50);
+    EXPECT_EQ(GetDisobedienceChance(35), 15);
+    EXPECT_EQ(GetDisobedienceChance(49), 1);
+    EXPECT_EQ(GetDisobedienceChance(B_OBEDIENCE_FRIENDSHIP), 0);
+    EXPECT_EQ(GetDisobedienceChance(MAX_FRIENDSHIP), 0);
+}
+
+static void SetTestBoxMon(struct BoxPokemon *boxMon, u32 friendship, bool32 isEgg)
+{
+    struct Pokemon mon;
+
+    CreateMon(&mon, SPECIES_DRATINI, 30, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&mon, MON_DATA_FRIENDSHIP, &friendship);
+    SetMonData(&mon, MON_DATA_IS_EGG, &isEgg);
+    *boxMon = mon.box;
+}
+
+TEST("Files from before friendship obedience raise every owned Pokémon to the threshold once")
+{
+    struct BoxPokemon *party = &gParties[B_TRAINER_PLAYER][0].box;
+    struct BoxPokemon *egg = &gParties[B_TRAINER_PLAYER][1].box;
+    struct BoxPokemon *first = GetBoxedMonPtr(0, 0);
+    struct BoxPokemon *last = GetBoxedMonPtr(TOTAL_BOXES_COUNT - 1, IN_BOX_COUNT - 1);
+    struct BoxPokemon *daycare = &gSaveBlock1Ptr->daycare.mons[0].mon;
+    struct BoxPokemon *route5 = &gSaveBlock3Ptr->region.route5DayCareMon.mon;
+
+    ZeroPlayerPartyMons();
+    ResetPokemonStorageSystem();
+    SetTestBoxMon(party, 0, FALSE);
+    SetTestBoxMon(egg, 7, TRUE);
+    gPartiesCount[B_TRAINER_PLAYER] = 2;
+    SetTestBoxMon(first, 49, FALSE);
+    SetTestBoxMon(last, 200, FALSE);
+    SetTestBoxMon(daycare, 35, FALSE);
+    SetTestBoxMon(route5, 20, FALSE);
+    gSaveBlock2Ptr->friendshipObedienceReady = FALSE;
+
+    MigrateFriendshipObedience();
+    EXPECT_EQ(GetBoxMonData(party, MON_DATA_FRIENDSHIP), B_OBEDIENCE_FRIENDSHIP);
+    EXPECT_EQ(GetBoxMonData(egg, MON_DATA_FRIENDSHIP), 7);
+    EXPECT_EQ(GetBoxMonData(first, MON_DATA_FRIENDSHIP), B_OBEDIENCE_FRIENDSHIP);
+    EXPECT_EQ(GetBoxMonData(last, MON_DATA_FRIENDSHIP), 200);
+    EXPECT_EQ(GetBoxMonData(daycare, MON_DATA_FRIENDSHIP), B_OBEDIENCE_FRIENDSHIP);
+    EXPECT_EQ(GetBoxMonData(route5, MON_DATA_FRIENDSHIP), B_OBEDIENCE_FRIENDSHIP);
+    EXPECT_EQ(GetBoxMonData(GetBoxedMonPtr(0, 1), MON_DATA_SPECIES), SPECIES_NONE);
+
+    // A Pokémon caught afterwards keeps its own friendship.
+    SetTestBoxMon(party, 0, FALSE);
+    MigrateFriendshipObedience();
+    EXPECT_EQ(GetBoxMonData(party, MON_DATA_FRIENDSHIP), 0);
+
+    ZeroPlayerPartyMons();
+    ZeroBoxMonData(daycare);
+    ZeroBoxMonData(route5);
 }
 
 TEST("Hyper Training increases stats without affecting IVs")

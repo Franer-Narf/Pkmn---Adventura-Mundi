@@ -5636,12 +5636,20 @@ u32 GetBattleMoveTarget(enum Move move, enum MoveTarget moveTarget)
     return targetBattler;
 }
 
+// Badges and levels play no part: only a Pokémon that is not yet used to its Trainer disobeys, and
+// it does so less often as its friendship grows.
+u32 GetDisobedienceChance(u32 friendship)
+{
+    if (friendship >= B_OBEDIENCE_FRIENDSHIP)
+        return 0;
+    return B_OBEDIENCE_FRIENDSHIP - friendship;
+}
+
 enum Obedience GetAttackerObedienceForAction(void)
 {
-    s32 rnd;
-    s32 calc;
-    u8 obedienceLevel = 0;
-    u8 levelReferenced;
+    u32 chance;
+    u32 roll;
+    u32 unusableMoves;
 
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
         return OBEYS;
@@ -5654,42 +5662,10 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         return OBEYS;
-    if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
-        return OBEYS;
-    // One team travels through every region and it learns to obey in the first one: only Hoenn's
-    // badges count, wherever the battle is. Its 8th badge grants full obedience everywhere.
-    if (HasBadge(REGION_HOENN, 7)) // 8th badge, ignore obedience altogether
-        return OBEYS;
 
-    obedienceLevel = 10;
-
-    if (HasBadge(REGION_HOENN, 0)) // 1st badge
-        obedienceLevel = 20;
-    if (HasBadge(REGION_HOENN, 1)) // 2nd badge
-        obedienceLevel = 30;
-    if (HasBadge(REGION_HOENN, 2)) // 3rd badge
-        obedienceLevel = 40;
-    if (HasBadge(REGION_HOENN, 3)) // 4th badge
-        obedienceLevel = 50;
-    if (HasBadge(REGION_HOENN, 4)) // 5th badge
-        obedienceLevel = 60;
-    if (HasBadge(REGION_HOENN, 5)) // 6th badge
-        obedienceLevel = 70;
-    if (HasBadge(REGION_HOENN, 6)) // 7th badge
-        obedienceLevel = 80;
-
-    if (B_OBEDIENCE_MECHANICS >= GEN_8
-     && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
-        levelReferenced = gBattleMons[gBattlerAttacker].metLevel;
-    else
-        levelReferenced = gBattleMons[gBattlerAttacker].level;
-
-    if (levelReferenced <= obedienceLevel)
-        return OBEYS;
-
-    rnd = Random();
-    calc = (levelReferenced + obedienceLevel) * (rnd & 255) >> 8;
-    if (calc < obedienceLevel)
+    // The party keeps the friendship gained during the battle; gBattleMons does not.
+    chance = GetDisobedienceChance(GetMonData(GetBattlerMon(gBattlerAttacker), MON_DATA_FRIENDSHIP));
+    if (!RandomPercentage(RNG_NONE, chance))
         return OBEYS;
 
     //  Clear the Z-Move flags if the battler is disobedient as to not waste the Z-Move
@@ -5706,39 +5682,33 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (gBattleMons[gBattlerAttacker].status1 & STATUS1_SLEEP && IsUsableWhileAsleepEffect(moveEffect))
         return DISOBEYS_WHILE_ASLEEP;
 
-    calc = (levelReferenced + obedienceLevel) * ((rnd >> 8) & 255) >> 8;
-    if (calc < obedienceLevel)
+    if (RandomPercentage(RNG_NONE, 50))
     {
-        calc = CheckMoveLimitations(gBattlerAttacker, 1u << gCurrMovePos, MOVE_LIMITATIONS_ALL);
-        if (calc == ALL_MOVES_MASK) // all moves cannot be used
+        unusableMoves = CheckMoveLimitations(gBattlerAttacker, 1u << gCurrMovePos, MOVE_LIMITATIONS_ALL);
+        if (unusableMoves == ALL_MOVES_MASK) // all moves cannot be used
             return DISOBEYS_LOAFS;
         else // use a random move
             do
                 gCurrMovePos = gChosenMovePos = MOD(Random(), MAX_MON_MOVES);
-            while ((1u << gCurrMovePos) & calc);
+            while ((1u << gCurrMovePos) & unusableMoves);
         return DISOBEYS_RANDOM_MOVE;
     }
-    else
-    {
-        obedienceLevel = levelReferenced - obedienceLevel;
 
-        calc = ((rnd >> 16) & 255);
-        if (calc < obedienceLevel && CanBeSlept(gBattlerAttacker, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), NOT_BLOCKED_BY_SLEEP_CLAUSE))
-        {
-            // try putting asleep
-            enum BattlerId i;
-            for (i = 0; i < gBattlersCount; i++)
-                if (gBattleMons[i].volatiles.uproarTurns)
-                    break;
-            if (i == gBattlersCount)
-                return DISOBEYS_FALL_ASLEEP;
-        }
-        calc -= obedienceLevel;
-        if (calc < obedienceLevel)
-            return DISOBEYS_HITS_SELF;
-        else
-            return DISOBEYS_LOAFS;
+    // The less friendly, the likelier a nap or a blow to itself instead of loafing around.
+    roll = RandomUniform(RNG_NONE, 0, 255);
+    if (roll < chance && CanBeSlept(gBattlerAttacker, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), NOT_BLOCKED_BY_SLEEP_CLAUSE))
+    {
+        // try putting asleep
+        enum BattlerId i;
+        for (i = 0; i < gBattlersCount; i++)
+            if (gBattleMons[i].volatiles.uproarTurns)
+                break;
+        if (i == gBattlersCount)
+            return DISOBEYS_FALL_ASLEEP;
     }
+    if (roll >= chance && roll < chance * 2)
+        return DISOBEYS_HITS_SELF;
+    return DISOBEYS_LOAFS;
 }
 
 enum HoldEffect GetBattlerHoldEffect(enum BattlerId battler)

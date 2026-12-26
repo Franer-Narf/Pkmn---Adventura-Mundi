@@ -373,11 +373,6 @@ RegionHub_EventScript_HubPassBagFull::
 	setvar VAR_RESULT, FALSE
 	return
 
-@ The obedience line is not flavour. battle_util.c checks obedience against the ACTIVE region's
-@ badge bank - intentional, and documented in FEATURES.md - but nothing in the game ever told the
-@ player. Eight KANTO badges, step into JOHTO with zero, withdraw a favourite, send it out:
-@ "won't obey!" with nothing connecting it to a gate crossing made an hour earlier. The shared PC
-@ is the headline feature, so the game actively encourages the exact move that triggers this.
 @ The return line is here because the travel prompts never said the choice was reversible either
 @ (return warps exist at :71-75, :93-97, :127-131), and a cautious player can freeze on a
 @ decision that does not actually matter. The question goes LAST so it sits above the YES/NO box.
