@@ -217,7 +217,7 @@ static void Task_StoryInput(u8 taskId)
 static void VBlank_Story(void) { LoadOam(); ProcessSpriteCopyRequests(); TransferPlttBuffer(); }
 static void CB2_Story(void)
 {
-    RunTasks(); AnimateSprites(); BuildOamBuffer(); UpdatePaletteFade(); WorldMenu_UpdateBackground();
+    RunTasks(); AnimateSprites(); BuildOamBuffer(); UpdatePaletteFade();
 }
 
 static void CB2_InitStory(void)

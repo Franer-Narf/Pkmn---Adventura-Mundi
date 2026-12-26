@@ -777,16 +777,8 @@ static void VBlankCB_PartyMenu(void)
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
-    ChangeBgX(3, 64, BG_COORD_ADD);
-    ChangeBgY(3, 64, BG_COORD_ADD);
     if (sMonSpriteId != 0 && sMonSpriteId != MAX_SPRITES)
         RunMonAnimTimer();
-}
-
-static void VBlankCB_ReloadPartyMenu(void)
-{
-    ChangeBgX(3, 64, BG_COORD_ADD);
-    ChangeBgY(3, 64, BG_COORD_ADD);
 }
 
 static void CB2_InitPartyMenu(void)
@@ -979,7 +971,7 @@ static bool8 ReloadPartyMenu(void)
     switch (gMain.state)
     {
     case 0:
-        SetVBlankCallback(VBlankCB_ReloadPartyMenu);
+        SetVBlankCallback(NULL);
         SetHBlankCallback(NULL);
         ClearScheduledBgCopiesToVram();
         gMain.state++;

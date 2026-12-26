@@ -1,3 +1,7 @@
+## Menús con fondo de papel milimetrado
+
+Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho en las dos ROM. En la española se ha visto cada menú en el emulador, también la mochila y el equipo en combate, y en la inglesa pasan 20 pruebas de menús. Falta que salga en la v2.4 y que Franer lo pruebe. Un vecino de Ciudad Férrica, el padre de Walda, todavía promete un fondo para las cajas del PC. [Cambio](CHANGELOG.md#menús-con-fondo-de-papel-milimetrado)
+
 ## Pokémon en la Ruta Helada
 
 Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Falta que salga en la v2.4 y que Franer lo pruebe. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)

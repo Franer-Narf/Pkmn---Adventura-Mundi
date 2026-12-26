@@ -1,3 +1,7 @@
+## Menús con fondo de papel milimetrado
+
+El 26 de diciembre de 2026 Franer pide quitar los fondos en movimiento de los menús, con «fondos en blanco o escala de grises que sean más tácticos» y el rojo cambiado por «un color amarillo anaranjado algo oscurecido». De las propuestas elige el ámbar de tono medio, y su prometida, la cuadrícula milimetrada. Decisiones técnicas: el cambio llega también a los menús con el mismo fondo o el mismo rojo que no estaban en sus capturas; el fondo es una sola cuadrícula de líneas cada 8 píxeles, más marcadas cada 32; la mochila conserva su amarillo y las cajas del PC, su franja verde; se retiran los fondos de caja, porque taparían la cuadrícula, y el dato de cada caja sigue en la partida guardada sin usarse, para no cambiar el formato.
+
 ## Pokémon en la Ruta Helada
 
 El 26 de diciembre de 2026 Franer acepta arreglar la Ruta Helada y pide para esa zona «añade algún otro pokemon ya incluido» y «baja en esa zona la frecuencia de aparición de pokemons». Decisiones técnicas: los añadidos son de tipo Hielo, no desaparece ninguno de la tabla, y la zona sigue la regla de la Isla Privada, con un solo Pokémon a la vista. Sobre el hielo que resbala no salen. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)

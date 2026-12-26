@@ -12,7 +12,6 @@
 #define SWSH_STORAGE_CHOOSE_BOX_GRID TRUE  // manually turns grid on or off
 #endif
 
-#define SWSH_STORAGE_SCROLLING_BG    TRUE
 
 void ShowPokemonStorageSystemPC_SwSh(void);
 void ShowPokemonPCFromParty_SwSh(void);

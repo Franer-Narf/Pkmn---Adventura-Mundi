@@ -2,42 +2,9 @@
 // PC Storage System - Data
 // ============================================================================
 
-// Wallpaper IDs
-enum {
-    WALLPAPER_BASE,
-    WALLPAPER_NORMAL,
-    WALLPAPER_FIGHTING,
-    WALLPAPER_FLYING,
-    WALLPAPER_POISON,
-    WALLPAPER_GROUND,
-    WALLPAPER_ROCK,
-    WALLPAPER_BUG,
-    WALLPAPER_GHOST,
-    WALLPAPER_STEEL,
-    WALLPAPER_FIRE,
-    WALLPAPER_WATER,
-    WALLPAPER_GRASS,
-    WALLPAPER_ELECTRIC,
-    WALLPAPER_PSYCHIC,
-    WALLPAPER_ICE,
-    WALLPAPER_DRAGON,
-    WALLPAPER_DARK,
-    WALLPAPER_FAIRY,
-    WALLPAPER_STELLAR,
-    WALLPAPER_COUNT
-};
-#define MAX_DEFAULT_WALLPAPER WALLPAPER_FLYING
-
 // ============================================================================
 // Structs
 // ============================================================================
-
-struct Wallpaper
-{
-    const u32 *tiles;
-    const u32 *tilemap;
-    const u16 *palettes;
-};
 
 struct StorageMessage
 {
@@ -74,115 +41,10 @@ static const u32 sStatLabels_Gfx[]            = INCBIN_U32("graphics/pokemon_sto
 static const ALIGNED(4) u8 sTypeIcons_Gfx[]   = INCBIN_U8("graphics/pokemon_storage/swsh/type_icons.4bpp");
 static const u16 sTypeIcons_Pal[]             = INCBIN_U16("graphics/pokemon_storage/swsh/type_icons.gbapal");
 
-// ============================================================================
-// Graphics - Wallpapers
-// ============================================================================
-
-static const u32 sWallpaperTiles_Base[]       = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/base.4bpp.smol");
-static const u32 sWallpaperTilemap_Base[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/base.bin.smolTM");
-static const u16 sWallpaperPalette_Base[]     = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/base.gbapal");
-
-static const u32 sWallpaperTiles_Normal[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/normal.4bpp.smol");
-static const u32 sWallpaperTilemap_Normal[]   = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/normal.bin.smolTM");
-static const u16 sWallpaperPalette_Normal[]   = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/normal.gbapal");
-
-static const u32 sWallpaperTiles_Fighting[]   = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/fighting.4bpp.smol");
-static const u32 sWallpaperTilemap_Fighting[] = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/fighting.bin.smolTM");
-static const u16 sWallpaperPalette_Fighting[] = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/fighting.gbapal");
-
-static const u32 sWallpaperTiles_Flying[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/flying.4bpp.smol");
-static const u32 sWallpaperTilemap_Flying[]   = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/flying.bin.smolTM");
-static const u16 sWallpaperPalette_Flying[]   = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/flying.gbapal");
-
-static const u32 sWallpaperTiles_Poison[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/poison.4bpp.smol");
-static const u32 sWallpaperTilemap_Poison[]   = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/poison.bin.smolTM");
-static const u16 sWallpaperPalette_Poison[]   = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/poison.gbapal");
-
-static const u32 sWallpaperTiles_Ground[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/ground.4bpp.smol");
-static const u32 sWallpaperTilemap_Ground[]   = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/ground.bin.smolTM");
-static const u16 sWallpaperPalette_Ground[]   = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/ground.gbapal");
-
-static const u32 sWallpaperTiles_Rock[]       = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/rock.4bpp.smol");
-static const u32 sWallpaperTilemap_Rock[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/rock.bin.smolTM");
-static const u16 sWallpaperPalette_Rock[]     = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/rock.gbapal");
-
-static const u32 sWallpaperTiles_Bug[]        = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/bug.4bpp.smol");
-static const u32 sWallpaperTilemap_Bug[]      = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/bug.bin.smolTM");
-static const u16 sWallpaperPalette_Bug[]      = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/bug.gbapal");
-
-static const u32 sWallpaperTiles_Ghost[]      = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/ghost.4bpp.smol");
-static const u32 sWallpaperTilemap_Ghost[]    = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/ghost.bin.smolTM");
-static const u16 sWallpaperPalette_Ghost[]    = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/ghost.gbapal");
-
-static const u32 sWallpaperTiles_Steel[]      = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/steel.4bpp.smol");
-static const u32 sWallpaperTilemap_Steel[]    = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/steel.bin.smolTM");
-static const u16 sWallpaperPalette_Steel[]    = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/steel.gbapal");
-
-static const u32 sWallpaperTiles_Fire[]       = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/fire.4bpp.smol");
-static const u32 sWallpaperTilemap_Fire[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/fire.bin.smolTM");
-static const u16 sWallpaperPalette_Fire[]     = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/fire.gbapal");
-
-static const u32 sWallpaperTiles_Water[]      = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/water.4bpp.smol");
-static const u32 sWallpaperTilemap_Water[]    = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/water.bin.smolTM");
-static const u16 sWallpaperPalette_Water[]    = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/water.gbapal");
-
-static const u32 sWallpaperTiles_Grass[]      = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/grass.4bpp.smol");
-static const u32 sWallpaperTilemap_Grass[]    = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/grass.bin.smolTM");
-static const u16 sWallpaperPalette_Grass[]    = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/grass.gbapal");
-
-static const u32 sWallpaperTiles_Electric[]   = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/electric.4bpp.smol");
-static const u32 sWallpaperTilemap_Electric[] = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/electric.bin.smolTM");
-static const u16 sWallpaperPalette_Electric[] = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/electric.gbapal");
-
-static const u32 sWallpaperTiles_Psychic[]    = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/psychic.4bpp.smol");
-static const u32 sWallpaperTilemap_Psychic[]  = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/psychic.bin.smolTM");
-static const u16 sWallpaperPalette_Psychic[]  = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/psychic.gbapal");
-
-static const u32 sWallpaperTiles_Ice[]        = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/ice.4bpp.smol");
-static const u32 sWallpaperTilemap_Ice[]      = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/ice.bin.smolTM");
-static const u16 sWallpaperPalette_Ice[]      = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/ice.gbapal");
-
-static const u32 sWallpaperTiles_Dragon[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/dragon.4bpp.smol");
-static const u32 sWallpaperTilemap_Dragon[]   = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/dragon.bin.smolTM");
-static const u16 sWallpaperPalette_Dragon[]   = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/dragon.gbapal");
-
-static const u32 sWallpaperTiles_Dark[]       = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/dark.4bpp.smol");
-static const u32 sWallpaperTilemap_Dark[]     = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/dark.bin.smolTM");
-static const u16 sWallpaperPalette_Dark[]     = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/dark.gbapal");
-
-static const u32 sWallpaperTiles_Fairy[]      = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/fairy.4bpp.smol");
-static const u32 sWallpaperTilemap_Fairy[]    = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/fairy.bin.smolTM");
-static const u16 sWallpaperPalette_Fairy[]    = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/fairy.gbapal");
-
-static const u32 sWallpaperTiles_Stellar[]    = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/stellar.4bpp.smol");
-static const u32 sWallpaperTilemap_Stellar[]  = INCBIN_U32("graphics/pokemon_storage/swsh/wallpapers/stellar.bin.smolTM");
-static const u16 sWallpaperPalette_Stellar[]  = INCBIN_U16("graphics/pokemon_storage/swsh/wallpapers/stellar.gbapal");
-
-#define WALLPAPER_ENTRY(name) {sWallpaperTiles_##name, sWallpaperTilemap_##name, sWallpaperPalette_##name}
-
-static const struct Wallpaper sSwShWallpapers[] =
-{
-    [WALLPAPER_BASE]     = WALLPAPER_ENTRY(Base),
-    [WALLPAPER_NORMAL]   = WALLPAPER_ENTRY(Normal),
-    [WALLPAPER_FIGHTING] = WALLPAPER_ENTRY(Fighting),
-    [WALLPAPER_FLYING]   = WALLPAPER_ENTRY(Flying),
-    [WALLPAPER_POISON]   = WALLPAPER_ENTRY(Poison),
-    [WALLPAPER_GROUND]   = WALLPAPER_ENTRY(Ground),
-    [WALLPAPER_ROCK]     = WALLPAPER_ENTRY(Rock),
-    [WALLPAPER_BUG]      = WALLPAPER_ENTRY(Bug),
-    [WALLPAPER_GHOST]    = WALLPAPER_ENTRY(Ghost),
-    [WALLPAPER_STEEL]    = WALLPAPER_ENTRY(Steel),
-    [WALLPAPER_FIRE]     = WALLPAPER_ENTRY(Fire),
-    [WALLPAPER_WATER]    = WALLPAPER_ENTRY(Water),
-    [WALLPAPER_GRASS]    = WALLPAPER_ENTRY(Grass),
-    [WALLPAPER_ELECTRIC] = WALLPAPER_ENTRY(Electric),
-    [WALLPAPER_PSYCHIC]  = WALLPAPER_ENTRY(Psychic),
-    [WALLPAPER_ICE]      = WALLPAPER_ENTRY(Ice),
-    [WALLPAPER_DRAGON]   = WALLPAPER_ENTRY(Dragon),
-    [WALLPAPER_DARK]     = WALLPAPER_ENTRY(Dark),
-    [WALLPAPER_FAIRY]    = WALLPAPER_ENTRY(Fairy),
-    [WALLPAPER_STELLAR]  = WALLPAPER_ENTRY(Stellar),
-};
+// Fixed background shared by every box and the other menus (world_menu_theme.c)
+static const u32 sMenuGrid_Gfx[]              = INCBIN_U32("graphics/interface/menu_grid.4bpp.smol");
+static const u32 sMenuGrid_Tilemap[]          = INCBIN_U32("graphics/pokemon_storage/swsh/menu_grid.bin.smolTM");
+static const u16 sMenuGrid_Pal[]              = INCBIN_U16("graphics/interface/menu_grid.gbapal");
 
 // ============================================================================
 // Text Strings
@@ -224,7 +86,6 @@ static const u8 *const sMenuTexts[] =
     [MENU_RELEASE]    = COMPOUND_STRING("Release"),
     [MENU_MARK]       = COMPOUND_STRING("Mark"),
     [MENU_JUMP]       = COMPOUND_STRING("Jump"),
-    [MENU_WALLPAPER]  = COMPOUND_STRING("Wallpaper"),
     [MENU_NAME]       = COMPOUND_STRING("Name"),
     [MENU_TAKE]       = COMPOUND_STRING("Take"),
     [MENU_GIVE]       = gPCText_Give,
@@ -233,26 +94,6 @@ static const u8 *const sMenuTexts[] =
     [MENU_BAG]        = COMPOUND_STRING("Bag"),
     [MENU_SELECT]     = COMPOUND_STRING("Select"),
     [MENU_MAKE_DEFAULT] = COMPOUND_STRING("Make Default"),
-    [MENU_BASE]       = COMPOUND_STRING("Default"),
-    [MENU_NORMAL]     = COMPOUND_STRING("Normal"),
-    [MENU_FIGHTING]   = COMPOUND_STRING("Fighting"),
-    [MENU_FLYING]     = COMPOUND_STRING("Flying"),
-    [MENU_POISON]     = COMPOUND_STRING("Poison"),
-    [MENU_GROUND]     = COMPOUND_STRING("Ground"),
-    [MENU_ROCK]       = COMPOUND_STRING("Rock"),
-    [MENU_BUG]        = COMPOUND_STRING("Bug"),
-    [MENU_GHOST]      = COMPOUND_STRING("Ghost"),
-    [MENU_STEEL]      = COMPOUND_STRING("Steel"),
-    [MENU_FIRE]       = COMPOUND_STRING("Fire"),
-    [MENU_WATER]      = COMPOUND_STRING("Water"),
-    [MENU_GRASS]      = COMPOUND_STRING("Grass"),
-    [MENU_ELECTRIC]   = COMPOUND_STRING("Electric"),
-    [MENU_PSYCHIC]    = COMPOUND_STRING("Psychic"),
-    [MENU_ICE]        = COMPOUND_STRING("Ice"),
-    [MENU_DRAGON]     = COMPOUND_STRING("Dragon"),
-    [MENU_DARK]       = COMPOUND_STRING("Dark"),
-    [MENU_FAIRY]      = COMPOUND_STRING("Fairy"),
-    [MENU_STELLAR]    = COMPOUND_STRING("Stellar"),
     [MENU_COUNT]      = gText_EmptyString2,
 };
 

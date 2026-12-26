@@ -181,7 +181,6 @@ static const u16 sOptionMenuBg_Pal[] = {RGB(17, 18, 31)};
 
 static void MainCB2(void)
 {
-    WorldMenu_UpdateBackground();
     RunTasks();
     AnimateSprites();
     BuildOamBuffer();

@@ -82,7 +82,7 @@ struct BagMenu
 {
     MainCallback newScreenCallback;
     u8 mainTilemapBuffer[BG_SCREEN_SIZE];
-    u8 scrollingBgTilemapBuffer[BG_SCREEN_SIZE];
+    u8 gridBgTilemapBuffer[BG_SCREEN_SIZE];
     u8 spriteIds[ITEMMENUSPRITE_COUNT];
     u8 windowIds[ITEMWIN_COUNT];
     u8 toSwapPos;
