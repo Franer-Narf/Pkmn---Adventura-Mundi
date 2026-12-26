@@ -2,6 +2,9 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "HoennStartFemale")
+-- PW_STARTER_EGG=1 plays the names that bring the special Egg. Any other name starts with no Pokémon.
+local EGGS = os.getenv("PW_STARTER_EGG") == "1" and 1 or 0
+F.starterEgg = EGGS == 1
 
 F.run(function()
   client.speedmode(800)
@@ -22,7 +25,7 @@ F.run(function()
     "map="..F.grp().."/"..F.mapn())
   if not reached then F.finish(); return end
   F.check("new game records Hoenn active region", F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3)
-  F.check("new game begins with special egg", F.r8(S.gPartiesCount)==1 and (F.r8(S.gParties+19)&4)~=0)
+  F.check("only the named player begins with the special egg", F.r8(S.gPartiesCount)==EGGS and (F.r8(S.gParties+19)&4)==4*EGGS)
   F.shot("hoenn_truck")
   F.idle(1100)
   F.check("truck introduction releases player", F.ensureFree())

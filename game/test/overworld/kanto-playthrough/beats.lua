@@ -122,7 +122,7 @@ return function(F, N, C, log)
   end
 
   beat('party', function()
-    local first = N.partyCount()   -- the starter Egg and the starter come first
+    local first = N.partyCount()   -- the starter comes first
     assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100, evs = { 4, 0, 0, 252, 252, 0 },
       moves = { C.MOVE_PSYSTRIKE, C.MOVE_AURA_SPHERE, C.MOVE_ICE_BEAM, C.MOVE_FLAMETHROWER } }))
     assert(N.giveMon({ species = C.SPECIES_RAYQUAZA, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
@@ -131,9 +131,9 @@ return function(F, N, C, log)
       moves = { C.MOVE_SACRED_FIRE, C.MOVE_BRAVE_BIRD, C.MOVE_CRUNCH, C.MOVE_EARTHQUAKE } }))
     for i = 0, 2 do
       N.setMetLevel(first + i, 5)
-      N.swapParty(i, first + i)   -- the three lead; the Egg and the starter stay behind them
+      N.swapParty(i, first + i)   -- the three lead; the starter stays behind them
     end
-  end, function() return N.partyCount() == 5 and N.partyMon(0).level == 100 end)
+  end, function() return N.partyCount() == 4 and N.partyMon(0).level == 100 end)
 
   beat('rival_lab', function()
     moves()

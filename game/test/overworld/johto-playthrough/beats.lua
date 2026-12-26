@@ -19,8 +19,8 @@ return function(F, N, C, log)
 
   -- Party: Lv100 Mewtwo, Rayquaza and Gyarados from the debug Give menu, so story battles need no
   -- grinding: opponents scale to the party's best level. Their met level is then set to 5 so
-  -- Gen 8+ obedience (met level vs. badges) lets them act. They lead the party, ahead of the
-  -- starter Egg every game begins with; the Johto starter is still chosen and carried normally.
+  -- Gen 8+ obedience (met level vs. badges) lets them act. They lead the party;
+  -- the Johto starter is still chosen and carried normally.
   beat('party', function()
     local first = N.partyCount()
     assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100, evs = { 4, 0, 0, 252, 252, 0 },
@@ -34,7 +34,7 @@ return function(F, N, C, log)
       N.setMetLevel(first + i, 5)
       if first > 0 then N.swapParty(i, first + i) end
     end
-  end, function() return N.partyCount() == 4 and N.partyMon(0).level == 100 end)
+  end, function() return N.partyCount() == 3 and N.partyMon(0).level == 100 end)
 
   beat('leave_home', function()
     if not at('NewBarkTown') then assert(N.travel('NewBarkTown')) end   -- the first visit lands outdoors
@@ -64,7 +64,7 @@ return function(F, N, C, log)
 
   beat('starter', function()
     assert(N.talk(4, { side = 1 }))     -- Chikorita's ball at (8,4), from below
-  end, function() return FL('FLAG_JOHTO_STARTER_CHOSEN') and N.partyCount() == 5 end)
+  end, function() return FL('FLAG_JOHTO_STARTER_CHOSEN') and N.partyCount() == 4 end)
 
   beat('elm_errand', function()
     if V('VAR_NEWBARKTOWN_LABSTATE') < 2 then assert(N.talk(2, { side = 1 })) end

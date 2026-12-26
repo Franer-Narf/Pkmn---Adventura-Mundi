@@ -1,10 +1,10 @@
 -- The two player names that change the Hoenn rival (src/rival_variant.c), typed on the real keyboard of
--- a new game: Ari with the girl, Franer with the boy, and two games that must stay as usual, Ari with
--- the boy and Nuria with the girl.
+-- a new game: Ari with the girl, Franer with the boy, and three games that must stay as usual, Ari with
+-- the boy, and Nuria and Franer with the girl.
 --
 -- Presentation, gender, look and name are real input. Setup then warps to Route 103 with the party the
--- game starts with (the special Egg) and the chosen starter; the first battle is won by writing its
--- outcome. The rival's name on the battle and message text, and the Eevee Egg, decide.
+-- game starts with (the special Egg, or nothing) and the chosen starter; the first battle is won by writing its
+-- outcome. The rival's name on the battle and message text, and both Eggs, decide.
 --
 -- `PW_NAME=Ari_f` runs one game.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
@@ -22,6 +22,7 @@ local GAMES = {
   { name = "Franer", female = false, rival = "ARI", egg = true },
   { name = "Ari", female = false, rival = "MAY", es = "AURA" },
   { name = "Nuria", female = true, rival = "BRENDAN", es = "BRUNO" },
+  { name = "Franer", female = true, rival = "BRENDAN", es = "BRUNO" },
 }
 
 local function hasControl()
@@ -106,13 +107,20 @@ local function game(g)
   for _ = 1, 300 do if hasControl() then break end F.press("B", 2); F.idle(12) end
 
   local count = F.r8(S.gPartiesCount)
+  if g.egg then
+    local first, isEgg = species(0)
+    F.check(tag .. ": starts with the Latias or Latios Egg", count == 1 and isEgg and first == (g.female and 380 or 381),
+      count .. "/" .. first)
+  else
+    F.check(tag .. ": starts with no Pokemon", count == 0, count)
+  end
   local fn = S.ScrCmd_createmon | 1
   local b = { 0x23, fn & 255, (fn >> 8) & 255, (fn >> 16) & 255, fn >> 24, 0, 6 }
   le16(b, SPECIES_TORCHIC); le16(b, 5)
   for _ = 1, 4 do b[#b + 1] = 0 end
   b[#b + 1] = 0x02
   runScript(b)
-  F.check(tag .. ": the starting Egg and a starter", F.r8(S.gPartiesCount) == count + 1, F.r8(S.gPartiesCount))
+  F.check(tag .. ": a starter joins", F.r8(S.gPartiesCount) == count + 1, F.r8(S.gPartiesCount))
   local hide = F.sb1() + S.SaveBlock1.flags + HIDE_ROUTE103_RIVAL // 8
   F.w8(hide, F.r8(hide) & ~(1 << HIDE_ROUTE103_RIVAL % 8))
   b = { 0x39, ROUTE103[1], ROUTE103[2], 0xFF }
