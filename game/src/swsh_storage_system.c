@@ -18,7 +18,6 @@
 #include "item.h"
 #include "item_icon.h"
 #include "item_menu.h"
-#include "list_menu.h"
 #include "mail.h"
 #include "main.h"
 #include "menu.h"
@@ -127,7 +126,6 @@ enum {
     MENU_RELEASE,
     MENU_MARK,
     MENU_JUMP,
-    MENU_WALLPAPER,
     MENU_NAME,
     MENU_TAKE,
     MENU_GIVE,
@@ -136,26 +134,6 @@ enum {
     MENU_BAG,
     MENU_SELECT,
     MENU_MAKE_DEFAULT,
-    MENU_BASE,
-    MENU_NORMAL,
-    MENU_FIGHTING,
-    MENU_FLYING,
-    MENU_POISON,
-    MENU_GROUND,
-    MENU_ROCK,
-    MENU_BUG,
-    MENU_GHOST,
-    MENU_STEEL,
-    MENU_FIRE,
-    MENU_WATER,
-    MENU_GRASS,
-    MENU_ELECTRIC,
-    MENU_PSYCHIC,
-    MENU_ICE,
-    MENU_DRAGON,
-    MENU_DARK,
-    MENU_FAIRY,
-    MENU_STELLAR,
     MENU_COUNT,
 };
 
@@ -238,7 +216,6 @@ enum {
     PALTAG_ITEM_ICON_1, // Used implicitly in CreateItemIconSprites
     PALTAG_ITEM_ICON_2, // Used implicitly in CreateItemIconSprites
     PALTAG_MARKING_MENU,
-    PALTAG_LIST_MENU_SCROLL_ARROW,
 };
 
 enum {
@@ -258,7 +235,6 @@ enum {
     GFXTAG_CHOOSE_BOX_MENU_BOX_NAME,
 #endif
     GFXTAG_CHOOSE_BOX_MON_COUNT,
-    GFXTAG_LIST_MENU_ARROW,
     GFXTAG_MARKING_MENU,
     GFXTAG_MESSAGE_WINDOW,
     GFXTAG_15, // Unused
@@ -456,9 +432,7 @@ struct PokemonStorageSystemData
     struct Sprite *arrowSprites[2];
     u32 wallpaperPalBits;
     s16 wallpaperSetId;
-    s16 wallpaperId;
     u16 wallpaperTilemap[360];
-    u8 wallpaperChangeState;
     u8 scrollState;
     u8 scrollToBoxId;
     s8 scrollDirection;
@@ -485,11 +459,6 @@ struct PokemonStorageSystemData
     u8 iconScrollState;
     struct WindowTemplate menuWindow;
     struct StorageMenu menuItems[20];
-    struct ListMenuTemplate listMenuTemplate;
-    u16 listMenuScrollRow;
-    u16 listMenuSelectedRow;
-    u8 listMenuTaskId;
-    u8 listMenuScrollArrowTaskId;
     u8 menuItemsCount;
     u8 menuWidth;
     u16 menuWindowId;
@@ -615,11 +584,9 @@ static void Task_ReshowPokeStorage(u8);
 static void Task_PokeStorageMain(u8);
 static void Task_JumpBox(u8);
 static void Task_MakeDefaultBox(u8);
-static void Task_HandleWallpapers(u8);
 static void Task_NameBox(u8);
 static void Task_PrintCantStoreMail(u8);
 static void Task_HandleMovingMonFromParty(u8);
-static void Task_WallpaperChange(u8);
 
 // Input handlers
 static u8 InBoxInput_Normal(void);
@@ -792,16 +759,11 @@ static void InitBoxTitle(u8);
 static void RenderBoxTitleCentered(const u8 *);
 
 // Wallpaper
-static void SetWallpaperForCurrentBox(u8);
-static bool8 DoWallpaperGfxChange(void);
 static void LoadWallpaperGfx(u8, s8);
 static void StartLoadWallpaperGfx(u8, s8);
 static void UpdateWallpaperGfx(u8, s8);
 static bool32 WaitForWallpaperGfxLoad(void);
-static void AddWallpaperMenu(void);
 
-static u8 GetBoxWallpaper(u8);
-static void SetBoxWallpaper(u8, u8);
 
 // General box
 static void CreateInitBoxTask(u8);
@@ -821,11 +783,10 @@ static void UpdateMonInfoTilemap(void);
 static void CreateMainMenu(u8, s16 *);
 static void EnterPokeStorage(u8 boxOption);
 static u8 GetCurrentBoxOption(void);
-static void ScrollBackground(void);
 static void GiveChosenBagItem(void);
 static void LoadPokeStorageMenuGfx(void);
 static void InitPokeStorageBg0(void);
-static void SetScrollingBackground(void);
+static void SetMenuBackground(void);
 static void UpdateBoxToSendMons(void);
 static void InitCursorItemIcon(void);
 static bool8 InitPalettesAndSprites(void);
@@ -1753,7 +1714,6 @@ static void CB2_PokeStorage(void)
 {
     RunTasks();
     DoScheduledBgTilemapCopiesToVram();
-    ScrollBackground();
     AnimateSprites();
     BuildOamBuffer();
 }
@@ -1919,7 +1879,7 @@ static void Task_InitPokeStorage(u8 taskId)
         }
         else
         {
-            SetScrollingBackground();
+            SetMenuBackground();
             InitPokeStorageBg0();
         }
         break;
@@ -3381,10 +3341,6 @@ static void Task_HandleBoxOptions(u8 taskId)
             PlaySE(SE_SELECT);
             SetPokeStorageTask(Task_NameBox);
             break;
-        case MENU_WALLPAPER:
-            PlaySE(SE_SELECT);
-            SetPokeStorageTask(Task_HandleWallpapers);
-            break;
         case MENU_JUMP:
             PlaySE(SE_SELECT);
             SetPokeStorageTask(Task_JumpBox);
@@ -3395,79 +3351,6 @@ static void Task_HandleBoxOptions(u8 taskId)
             break;
         }
         break;
-    }
-}
-
-static void Task_HandleWallpapers(u8 taskId)
-{
-    s32 input;
-    u8 maxPage = (MENU_COUNT - MENU_BASE - 1) / 5;
-
-    switch (sStorage->state)
-    {
-    case 0:
-        sStorage->listMenuScrollRow = 0;
-        sStorage->listMenuSelectedRow = 0;
-        AddWallpaperMenu();
-        sStorage->state++;
-        break;
-    case 1:
-        if (JOY_NEW(DPAD_LEFT) && sStorage->listMenuScrollRow > 0)
-        {
-            PlaySE(SE_SELECT);
-            sStorage->listMenuScrollRow--;
-            sStorage->listMenuSelectedRow = 0;
-            DestroyListMenuTask(sStorage->listMenuTaskId, NULL, NULL);
-            RemoveScrollIndicatorArrowPair(sStorage->listMenuScrollArrowTaskId);
-            RemoveMenu();
-            AddWallpaperMenu();
-        }
-        else if (JOY_NEW(DPAD_RIGHT) && sStorage->listMenuScrollRow < maxPage)
-        {
-            PlaySE(SE_SELECT);
-            sStorage->listMenuScrollRow++;
-            sStorage->listMenuSelectedRow = 0;
-            DestroyListMenuTask(sStorage->listMenuTaskId, NULL, NULL);
-            RemoveScrollIndicatorArrowPair(sStorage->listMenuScrollArrowTaskId);
-            RemoveMenu();
-            AddWallpaperMenu();
-        }
-        else
-        {
-            input = ListMenu_ProcessInput(sStorage->listMenuTaskId);
-            ListMenuGetScrollAndRow(sStorage->listMenuTaskId, NULL, &sStorage->listMenuSelectedRow);
-            if (input != LIST_NOTHING_CHOSEN)
-            {
-                if (input == LIST_CANCEL)
-                {
-                    DestroyListMenuTask(sStorage->listMenuTaskId, NULL, NULL);
-                    RemoveScrollIndicatorArrowPair(sStorage->listMenuScrollArrowTaskId);
-                    RemoveMenu();
-                    ClearBottomWindow();
-                    SetPokeStorageTask(Task_PokeStorageMain);
-                }
-                else
-                {
-                    PlaySE(SE_SELECT);
-                    DestroyListMenuTask(sStorage->listMenuTaskId, NULL, NULL);
-                    RemoveScrollIndicatorArrowPair(sStorage->listMenuScrollArrowTaskId);
-                    RemoveMenu();
-                    sStorage->wallpaperId = input - MENU_BASE;
-                    SetWallpaperForCurrentBox(sStorage->wallpaperId);
-                    ClearBottomWindow();
-                    SetPokeStorageTask(Task_WallpaperChange);
-                }
-            }
-        }
-        break;
-    }
-}
-
-static void Task_WallpaperChange(u8 taskId)
-{
-    if (DoWallpaperGfxChange() == FALSE)
-    {
-        SetPokeStorageTask(Task_PokeStorageMain);
     }
 }
 
@@ -3782,22 +3665,12 @@ static void FreePokeStorageData(void)
 //------------------------------------------------------------------------------
 
 
-static void SetScrollingBackground(void)
+static void SetMenuBackground(void)
 {
-    u8 wallpaperId = GetBoxWallpaper(StorageGetCurrentBox());
     SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(3) | BGCNT_16COLOR | BGCNT_SCREENBASE(31));
-    DecompressAndLoadBgGfxUsingHeap(3, sSwShWallpapers[wallpaperId].tiles, 0, 0, 0);
-    DecompressDataWithHeaderVram(sSwShWallpapers[wallpaperId].tilemap, (void *)BG_SCREEN_ADDR(31));
-    LoadPalette(sSwShWallpapers[wallpaperId].palettes, BG_PLTT_ID(PAL_STORAGE_WALLPAPER), PLTT_SIZE_4BPP);
-}
-
-static void ScrollBackground(void)
-{
-    if (SWSH_STORAGE_SCROLLING_BG)
-    {
-        ChangeBgX(3, 64, BG_COORD_ADD);
-        ChangeBgY(3, 64, BG_COORD_ADD);
-    }
+    DecompressAndLoadBgGfxUsingHeap(3, sMenuGrid_Gfx, 0, 0, 0);
+    DecompressDataWithHeaderVram(sMenuGrid_Tilemap, (void *)BG_SCREEN_ADDR(31));
+    LoadPalette(sMenuGrid_Pal, BG_PLTT_ID(PAL_STORAGE_WALLPAPER), PLTT_SIZE_4BPP);
 }
 
 static void LoadPokeStorageMenuGfx(void)
@@ -4688,73 +4561,6 @@ static void DestroyMessageWindowSprite(void)
         }
     }
     FreeSpriteTilesByTag(GFXTAG_MESSAGE_WINDOW);
-}
-
-static void AddWallpaperMenu(void)
-{
-    u16 i;
-    u8 currentPage = sStorage->listMenuScrollRow;
-    u8 itemsPerPage = 5;
-    u8 maxPage = (MENU_COUNT - MENU_BASE - 1) / itemsPerPage;
-    u8 startIdx = MENU_BASE + (currentPage * itemsPerPage);
-    u8 endIdx = startIdx + itemsPerPage;
-    u8 maxWidth = 0;
-    u8 len;
-
-    if (endIdx > MENU_COUNT)
-        endIdx = MENU_COUNT;
-
-    for (i = MENU_BASE; i < MENU_COUNT; i++)
-    {
-        len = GetStringWidth(FONT_NORMAL, sMenuTexts[i], 0);
-        if (len > maxWidth)
-            maxWidth = len;
-    }
-
-    InitMenu();
-    for (i = startIdx; i < endIdx; i++)
-    {
-        SetMenuText(i);
-    }
-    sStorage->menuItems[sStorage->menuItemsCount].text = NULL;
-    sStorage->menuItems[sStorage->menuItemsCount].textId = 0;
-
-    sStorage->menuWindow.width = (8 + maxWidth + 8 + 7) / 8;
-    if (sStorage->menuWindow.width > 28)
-        sStorage->menuWindow.width = 28;
-
-    sStorage->menuWindow.height = 10;
-    sStorage->menuWindow.tilemapLeft = 29 - sStorage->menuWindow.width;
-    sStorage->menuWindow.tilemapTop = 5;
-    sStorage->menuWindowId = AddWindow(&sStorage->menuWindow);
-    ClearMonInfoTilemap();
-    DrawStdFrameWithCustomTileAndPalette(sStorage->menuWindowId, FALSE, 192, PAL_STORAGE_FRAME);
-
-    sStorage->listMenuTemplate.items = (struct ListMenuItem *)sStorage->menuItems;
-    sStorage->listMenuTemplate.moveCursorFunc = ListMenuDefaultCursorMoveFunc;
-    sStorage->listMenuTemplate.itemPrintFunc = NULL;
-    sStorage->listMenuTemplate.totalItems = sStorage->menuItemsCount;
-    sStorage->listMenuTemplate.maxShowed = sStorage->menuItemsCount;
-    sStorage->listMenuTemplate.windowId = sStorage->menuWindowId;
-    sStorage->listMenuTemplate.header_X = 0;
-    sStorage->listMenuTemplate.item_X = 8;
-    sStorage->listMenuTemplate.cursor_X = 0;
-    sStorage->listMenuTemplate.upText_Y = 1;
-    sStorage->listMenuTemplate.cursorPal = 2;
-    sStorage->listMenuTemplate.fillValue = 1;
-    sStorage->listMenuTemplate.cursorShadowPal = 3;
-    sStorage->listMenuTemplate.lettersSpacing = 1;
-    sStorage->listMenuTemplate.itemVerticalPadding = 0;
-    sStorage->listMenuTemplate.scrollMultiple = LIST_NO_MULTIPLE_SCROLL;
-    sStorage->listMenuTemplate.fontId = FONT_NORMAL;
-    sStorage->listMenuTemplate.cursorKind = 0;
-
-    sStorage->listMenuTaskId = ListMenuInit(&sStorage->listMenuTemplate, 0, sStorage->listMenuSelectedRow);
-    sStorage->listMenuScrollArrowTaskId = AddScrollIndicatorArrowPairParameterized(
-        SCROLL_ARROW_LEFT, 80, 168, 232, maxPage,
-        GFXTAG_LIST_MENU_ARROW, PALTAG_LIST_MENU_SCROLL_ARROW, &sStorage->listMenuScrollRow);
-
-    ScheduleBgCopyTilemapToVram(0);
 }
 
 static u8 GetCurrentBoxOption(void)
@@ -5740,52 +5546,6 @@ static s8 DetermineBoxScrollDirection(u8 boxId)
 //------------------------------------------------------------------------------
 
 
-static void SetWallpaperForCurrentBox(u8 wallpaperId)
-{
-    u8 boxId = StorageGetCurrentBox();
-    SetBoxWallpaper(boxId, wallpaperId);
-    sStorage->wallpaperChangeState = 0;
-}
-
-static bool8 DoWallpaperGfxChange(void)
-{
-    switch (sStorage->wallpaperChangeState)
-    {
-    case 0:
-        BeginNormalPaletteFade(1 << PAL_STORAGE_WALLPAPER, 0, 0, 16, RGB_WHITEALPHA);
-        sStorage->wallpaperChangeState++;
-        break;
-    case 1:
-        if (!UpdatePaletteFade())
-        {
-            u8 curBox = StorageGetCurrentBox();
-            LoadWallpaperGfx(curBox, 0);
-            sStorage->wallpaperChangeState++;
-        }
-        break;
-    case 2:
-        if (WaitForWallpaperGfxLoad() == TRUE)
-        {
-            if (sStorage->wallpaperTiles != NULL)
-            {
-                Free(sStorage->wallpaperTiles);
-                sStorage->wallpaperTiles = NULL;
-            }
-            BeginNormalPaletteFade(1 << PAL_STORAGE_WALLPAPER, 0, 16, 0, RGB_WHITEALPHA);
-            sStorage->wallpaperChangeState++;
-        }
-        break;
-    case 3:
-        if (!UpdatePaletteFade())
-            sStorage->wallpaperChangeState++;
-        break;
-    case 4:
-        return FALSE;
-    }
-
-    return TRUE;
-}
-
 static void LoadWallpaperGfx(u8 boxId, s8 direction)
 {
     StartLoadWallpaperGfx(boxId, direction);
@@ -5794,8 +5554,7 @@ static void LoadWallpaperGfx(u8 boxId, s8 direction)
 
 static void StartLoadWallpaperGfx(u8 boxId, s8 direction)
 {
-    u8 wallpaperId = GetBoxWallpaper(boxId);
-    const void *src = sSwShWallpapers[wallpaperId].tiles;
+    const void *src = sMenuGrid_Gfx;
     u32 size = GetDecompressedDataSize(src);
 
     if (sStorage->wallpaperTiles != NULL)
@@ -5809,15 +5568,14 @@ static void StartLoadWallpaperGfx(u8 boxId, s8 direction)
 
 static void UpdateWallpaperGfx(u8 boxId, s8 direction)
 {
-    u8 wallpaperId = GetBoxWallpaper(boxId);
     if (sStorage->wallpaperTiles != NULL)
     {
-        u32 size = GetDecompressedDataSize(sSwShWallpapers[wallpaperId].tiles);
+        u32 size = GetDecompressedDataSize(sMenuGrid_Gfx);
         LoadBgTiles(3, sStorage->wallpaperTiles, size, 0);
     }
-    DecompressDataWithHeaderWram(sSwShWallpapers[wallpaperId].tilemap, sStorage->wallpaperBgTilemapBuffer);
+    DecompressDataWithHeaderWram(sMenuGrid_Tilemap, sStorage->wallpaperBgTilemapBuffer);
     RequestDma3Copy(sStorage->wallpaperBgTilemapBuffer, (void *)BG_SCREEN_ADDR(31), 0x800, 1);
-    LoadPalette(sSwShWallpapers[wallpaperId].palettes, BG_PLTT_ID(PAL_STORAGE_WALLPAPER), PLTT_SIZE_4BPP);
+    LoadPalette(sMenuGrid_Pal, BG_PLTT_ID(PAL_STORAGE_WALLPAPER), PLTT_SIZE_4BPP);
 }
 
 static bool32 WaitForWallpaperGfxLoad(void)
@@ -7892,7 +7650,6 @@ static void AddBoxOptionsMenu(void)
 {
     InitMenu();
     SetMenuText(MENU_JUMP);
-    SetMenuText(MENU_WALLPAPER);
     SetMenuText(MENU_NAME);
     SetMenuText(MENU_MAKE_DEFAULT);
 }
@@ -9514,25 +9271,6 @@ static struct BoxPokemon *GetCursorBoxMon(void)
         boxmon = GetBoxedMonPtr(StorageGetCurrentBox(), sCursorPosition);
     return boxmon;
 }
-
-static u8 GetBoxWallpaper(u8 boxId)
-{
-    if (boxId < TOTAL_BOXES_COUNT)
-    {
-        u8 wallpaperId = gPokemonStoragePtr->boxWallpapers[boxId];
-        if (wallpaperId >= WALLPAPER_COUNT)
-            return WALLPAPER_BASE;
-        return wallpaperId;
-    }
-    return WALLPAPER_BASE;
-}
-
-static void SetBoxWallpaper(u8 boxId, u8 wallpaperId)
-{
-    if (boxId < TOTAL_BOXES_COUNT && wallpaperId < WALLPAPER_COUNT)
-        gPokemonStoragePtr->boxWallpapers[boxId] = wallpaperId;
-}
-
 
 //------------------------------------------------------------------------------
 //  SECTION: TilemapUtil

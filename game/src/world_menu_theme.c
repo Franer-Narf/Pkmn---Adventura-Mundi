@@ -10,11 +10,11 @@
 
 #define PANEL RGB(31, 31, 31)
 #define INK RGB(5, 6, 9)
-#define ACCENT RGB(26, 6, 10)
+#define ACCENT WORLD_MENU_ACCENT
 
-static const u32 sBackgroundTiles[] = INCGFX_U32("graphics/pokemon_storage/scrolling_bg.png", ".4bpp.smol");
-static const u32 sBackgroundMap[] = INCGFX_U32("graphics/pokemon_storage/scrolling_bg.bin", ".smolTM");
-static const u16 sBackgroundPalette[16] = {[8] = PANEL, [9] = RGB(29, 30, 30), [10] = RGB(27, 28, 29)};
+static const u32 sBackgroundTiles[] = INCGFX_U32("graphics/interface/menu_grid.png", ".4bpp.smol");
+static const u32 sBackgroundMap[] = INCGFX_U32("graphics/interface/menu_grid.bin", ".smolTM");
+static const u16 sBackgroundPalette[] = INCGFX_U16("graphics/interface/menu_grid.png", ".gbapal");
 static const u16 sTextPalette[16] = {
     0, PANEL, INK, PANEL, ACCENT, PANEL, INK, PANEL,
     INK, PANEL, PANEL, INK, PANEL, INK, INK, PANEL
@@ -34,13 +34,6 @@ void WorldMenu_InitBackground(u8 charBaseIndex)
     ChangeBgX(3, 0, BG_COORD_SET);
     ChangeBgY(3, 0, BG_COORD_SET);
     ShowBg(3);
-}
-
-void WorldMenu_UpdateBackground(void)
-{
-    // Match the PC box's half-pixel diagonal scroll per frame.
-    ChangeBgX(3, 128, BG_COORD_ADD);
-    ChangeBgY(3, 128, BG_COORD_SUB);
 }
 
 void WorldMenu_LoadTextPalette(u8 palette)
@@ -69,7 +62,7 @@ void WorldMenu_RoundWindowTopCorners(u8 window)
     static const u8 cutouts[] = {3, 1};
 
     // Round only the top corners so footers stay flush with the screen bottom.
-    // Transparent pixels reveal the moving background without extra frame tiles.
+    // Transparent pixels reveal the background without extra frame tiles.
     // Apply after text printing, which may paint its background into the corners.
     for (u32 y = 0; y < ARRAY_COUNT(cutouts); y++)
     {
