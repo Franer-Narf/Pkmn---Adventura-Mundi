@@ -10,6 +10,8 @@ completion does not require. The [Generation 4 report](../docs/personal-edition/
   Generation 4 stone and item evolutions) are in the [9.2 report](docs/personal-edition/PHASE9_2.md).
 - The [Generation 4 report](../docs/personal-edition/CUARTA_GENERACION.md#los-que-faltaban-v23) says where the 27 families
   added in v2.3 are found. The listings do not show them or the few slots they took from species that keep another one.
+- The changes of v2.4 in Ice Path are in the listings of Sneasel, Delibird and Snorunt. Snover, which has no listing, is
+  there too at Lv. 22-36.
 - The private island also has every starter, Beldum and several Dragon types, which the listings do not show.
 - **386 items** are listed with at least one source.
 
@@ -1652,7 +1654,7 @@ Bug / Fighting · 80 / 125 / 75 / 40 / 95 / 85 (500) · Swarm or Guts; hidden: M
 Dark / Ice · 55 / 95 / 55 / 35 / 75 / 115 (430) · Inner Focus or Keen Eye; hidden: Pickpocket
 
 - **Evolves:** Weavile (level up (holding Razor Claw))
-- **Found:** **Johto:** Ice Path (walk Lv. 34); Mt. Silver (walk Lv. 68)
+- **Found:** **Johto:** Ice Path (walk Lv. 22-34); Mt. Silver (walk Lv. 68)
 
 ### #216 Teddiursa
 
@@ -1726,7 +1728,7 @@ Water · 75 / 105 / 75 / 105 / 75 / 45 (480) · Suction Cups or Sniper; hidden: 
 Ice / Flying · 45 / 55 / 45 / 65 / 45 / 75 (330) · Vital Spirit or Hustle; hidden: Insomnia
 
 - **Evolves:** does not evolve.
-- **Found:** **Kanto:** Icefall Cave (walk Lv. 30)
+- **Found:** **Kanto:** Icefall Cave (walk Lv. 30); **Johto:** Ice Path (walk Lv. 21-35)
 
 ### #226 Mantine
 
@@ -2725,7 +2727,7 @@ Psychic · 95 / 23 / 48 / 23 / 48 / 23 (260) · Shadow Tag; hidden: Telepathy
 Ice · 50 / 50 / 50 / 50 / 50 / 50 (300) · Inner Focus or Ice Body; hidden: Moody
 
 - **Evolves:** Glalie (Lv. 42)
-- **Found:** **Hoenn:** Shoal Cave (walk Lv. 26-30)
+- **Found:** **Johto:** Ice Path (walk Lv. 22-34); **Hoenn:** Shoal Cave (walk Lv. 26-30)
 
 ### #362 Glalie
 

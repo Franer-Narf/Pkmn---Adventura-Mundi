@@ -57,15 +57,15 @@ Pedida por Franer el 26 de diciembre de 2026 como una entrega conjunta. Reúne e
 
 | ROM | SHA-256 |
 |---|---|
-| Para jugar | `407bb42162d6a6b893b32bde0071331dd7f6560c833ed896fccf0faae516be77` |
-| Española de pruebas | `72b97217a42f13c830fbaa9cb56b243bc7abcee37c8debcf76f88d0af0c7c08c` |
-| Inglesa de pruebas | `6c3d8943d4f4eec33136ee5293aa115bfe35bfe010892a00ee287e9168357e78` |
+| Para jugar | `c3f7bdd98ab6d092c63feeb3d20201c1e8a144d42cd327ec662c4c0dcc547ebb` |
+| Española de pruebas | `057f0b6f99ca66c4b667404f0e314a30e4a0f191a0381e5eeaef1601fd086bfd` |
+| Inglesa de pruebas | `c1db66b28669c533c62f4ac37ed16724decdf0afb838bba58330d3430d8a19ef` |
 
-El mismo día se entrega de nuevo con el mismo número, porque Franer pide el ámbar de los menús más oscuro y vivo (`a611fdb6`). Los SHA-256 son los de esta segunda entrega, y solo cambian colores. En ella se han repetido 16 recorridos de menús en la ROM española y, en la ROM para jugar, la partida de la v2.3 y `PlayRomNoDebugMenus`. Pasan todos. El resto de la tabla es de la primera, cuya ROM para jugar era `c3f7bdd9`.
+Salen de `6ead0906`. El mismo día Franer prueba un ámbar más oscuro y vivo en los menús, lo descarta y se queda con el de esta entrega. El código de `35074635` vuelve a dar la misma ROM para jugar, byte a byte.
 
 | Prueba | Resultado |
 |---|---|
-| Los 429 recorridos obligatorios, en la ROM española de pruebas `acfd75fb`, que solo se diferencia de la primera entrega en una frase del Pokéathlon | 421 pasan a la primera y los otros ocho tras corregir las pruebas |
+| Los 429 recorridos obligatorios, en la ROM española de pruebas `acfd75fb`, que solo se diferencia de la entregada en una frase del Pokéathlon | 421 pasan a la primera y los otros ocho tras corregir las pruebas |
 | Los ocho corregidos, en la ROM española, y siete de ellos también en la inglesa | Pasan todos |
 | Partida de la v2.3, en la ROM para jugar: continuar, caminar, guardar y volver a continuar | 3 de 3. Conserva nombre, dinero, equipo, Pokédex y sitio, y los cuatro Pokémon, con 50 o 35 de amistad, suben a 100 |
 | Saltaobstáculos y Carrera Relevos de principio a fin, en la ROM para jugar: cuota, amistad y guardar después | 6 de 6 cada una |

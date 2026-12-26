@@ -43,7 +43,8 @@ Transit hub**.
 | Regions | 3 (Kanto, Johto, Hoenn), plus the World Transit hub and the Sevii Islands |
 | Badges | 24 (8 per region) |
 | Pokémon | 479 obtainable: the 386 from Gen 1 to 3 and the 93 from Gen 4 that are not legendary or mythical |
-| Maps | 1,151 |
+| Version | v2.4 (26 December 2026) |
+| Maps | 1,161 |
 | Engine | pokeemerald-expansion 1.16.4 dev, untagged upstream master `82598c4d88` (2026-08-23), past the 1.16.3 release (`include/constants/expansion.h`) |
 | ROM | English `adventuramundi.gba` and Spanish `adventuramundi-es.gba`, title `ADV MUNDI`, code `BPEE` |
 
@@ -58,6 +59,9 @@ Transit hub**.
   teams once you are that region's Champion.
 - **Battle Net.** Simulated battles at a wall terminal in 50 Pokémon Center lobbies, plus a
   flagship floor in the hub with streak and rule rooms.
+- **Pokéathlon.** Two races in a tent west of Johto's Route 35, with one paid competition a day, free training and
+  betting from the stands.
+- **Private island.** An island of your own with a chalet, diving, caverns and wild Pokémon found nowhere else.
 - **Signature items.** Leaders hand over one held item on the first rematch win, and a vendor trades more
   for Shards.
 - **World Championship.** A 15-trainer bracket of champions, open after all three Leagues.
@@ -74,7 +78,8 @@ Transit hub**.
 - **Presentation.** Black/White-style battle screen, Sword/Shield-style party, Bag, summary and PC,
   an icon Start menu, an HGSS-style Pokédex, a key-item wheel and a three-page trainer card.
 
-[FEATURES.md](FEATURES.md) describes each one.
+[FEATURES.md](FEATURES.md) describes each one. The changes of each version are in the
+[personal edition changelog](../docs/personal-edition/CHANGELOG.md), in Spanish.
 
 <details>
 <summary><b>Region by region</b></summary>
@@ -162,7 +167,7 @@ pokeemerald-expansion conventions.
 |---|---|
 | `src/`, `include/` | Game and engine C source and headers. |
 | `include/config/` | Feature-toggle headers. Start here to turn a feature on, off or tune it. |
-| `data/` | Event, battle and field scripts; 1,151 registered maps across Hoenn, Kanto and Johto; `layouts/`, `tilesets/`, `text/`. |
+| `data/` | Event, battle and field scripts; 1,161 registered maps across Hoenn, Kanto and Johto; `layouts/`, `tilesets/`, `text/`. |
 | `graphics/`, `sound/` | Image and audio assets, converted at build time. Branding and screenshots are in `graphics/branding/`. |
 | `asm/`, `constants/`, `libagbsyscall/` | Hand-written assembly and macros, constant includes, and the GBA BIOS syscall library. |
 | `tools/` | Build tools. The Makefile compiles them. |

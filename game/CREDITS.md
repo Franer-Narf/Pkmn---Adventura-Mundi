@@ -189,6 +189,12 @@ the underlying compositions are Nintendo/Creatures/GAME FREAK's.
 As further HnS content lands here — NPC sprites, the badge sheet — extend
 this block rather than starting a new one.
 
+### Pokéathlon — idea and species data from HeartGold/SoulSilver
+
+The two races follow the Pokéathlon of *Pokémon HeartGold* and *SoulSilver*, by GAME FREAK, Nintendo
+and Creatures. The star ratings in `src/data/pokeathlon_performance.h` start from the ones in those
+games, with one star less. The race code, maps and scripts were written for Adventura Mundi.
+
 ### Kanto region — FRLG content (pret lineage)
 
 The Kanto campaign uses the FireRed/LeafGreen maps, scripts, and trainer data

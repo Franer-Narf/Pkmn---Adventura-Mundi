@@ -1,3 +1,7 @@
+## Versión 2.4
+
+La ROM inglesa ocupa 22.888.524 B y la española 23.001.400 B. La española para jugar, sin menú de depuración, ocupa 22.983.048 B. EWRAM 239.580 B e IWRAM 28.220 B. Incluye los Pokémon de las versiones 2.2 y 2.3 y el Pokéathlon. [Informe](POKEATHLON.md)
+
 ## Entrenadores más difíciles
 
 La ROM inglesa ocupa 21.761.864 B y la española 21.876.196 B. EWRAM 239.576 B e IWRAM 28.220 B, sin cambios. La tabla de Pokémon al azar ocupa unos 14 KB. [Informe](DIFICULTAD.md)

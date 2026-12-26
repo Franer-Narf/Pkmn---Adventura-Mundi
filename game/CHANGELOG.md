@@ -3,7 +3,23 @@
 All notable player-facing changes. For the full feature reference see
 [FEATURES.md](FEATURES.md); for credits see [CREDITS.md](CREDITS.md).
 
-## Unreleased
+## Adventura Mundi v2.4 — 2026-12-26
+
+The versions of Adventura Mundi, from v1.0 to v2.4, are recorded in the
+[personal edition changelog](../docs/personal-edition/CHANGELOG.md), in Spanish. Version numbers below
+the next section belong to Pokémon World, the game it is based on.
+
+- **Pokéathlon** west of Johto's Route 35: Hurdle Dash and Relay Run, one paid competition a day, free training and
+  bets from the stands.
+- **Pokéblocks without a limit.** Sheen no longer stops a Pokémon from eating.
+- **Still menus.** A white and grey grid replaces the moving backgrounds, and amber replaces red. PC boxes lose their
+  wallpapers.
+- **Obedience follows friendship** instead of badges and levels. On an older save, Pokémon below 100 rise to 100 once.
+- **Ice Path has wild Pokémon again**, with Snover, Snorunt and Delibird on all five floors.
+
+Saves from v2.3 continue in v2.4.
+
+## Before Adventura Mundi v1.0
 
 **The game is now Pokémon Adventura Mundi.** The title screen, the main menu and the ROM files carry the new name: `adventuramundi.gba` (English) and `adventuramundi-es.gba` (Spanish). Rename an existing `.sav` once so the emulator finds it.
 

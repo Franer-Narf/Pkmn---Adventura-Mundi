@@ -38,8 +38,8 @@ are in [INSTALL.md](INSTALL.md), and every Pokémon and item is in [POKEDEX.md](
 | Badges | 24, eight per region |
 | Leagues | Three Elite Fours and Champions, each with a Hall of Fame |
 | Pokémon | 479 obtainable (the 386 from Generations 1 to 3 and the 93 of Generation 4 that are not legendary or mythical) |
-| Maps | 1,151 (Hoenn 501, Kanto and Sevii 399, Johto 249, hub 2) |
-| Save format | 14 |
+| Maps | 1,161 (Hoenn 501, Kanto and Sevii 399, Johto 252, private island 7, hub 2) |
+| Save format | 16 |
 
 ## The three campaigns
 
@@ -72,7 +72,7 @@ the hub. The Charm Curator offers an optional tour.
 | Training vendor | Vitamins, PP Up, PP Max, and the six Power items for EV training. |
 | Battle Depot | Six evolution stones, Everstone, Linking Cord and held items such as Leftovers, the Choice items and Life Orb. |
 | World Tour board | Your badge total out of 24, split by region. |
-| Wardrobe | Change outfit style and colour for free. |
+| Wardrobe | Change your look for free. |
 | Battle Net | A wall terminal, and stairs to the flagship floor after any one championship. |
 
 Four staff members give rewards:
@@ -145,6 +145,8 @@ Press A to show the destination on the map. Details are in
 - **Private island.** The starters of the four regions live in its grass, Beldum and Dragon types in its caverns, and
   Dragon types on its water. Turtwig, Chimchar, Piplup and Gible are found nowhere else.
   Touching the kitchen of its chalet has a one in ten chance of waking a wild Rotom.
+- **Ice Path.** Its five floors have wild Pokémon again, with Snover, Snorunt, Delibird and Sneasel among them. Only one
+  is in sight at a time.
 - **Learnsets.** Every Pokémon learns its HeartGold and SoulSilver level-up moves.
 - **Catchable starters.** Each region's three starters appear on its first route (Route 1, Route
   29 and Route 101) at about 10% each.
@@ -225,7 +227,12 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
 - **Safari Zones** in Kanto, Johto and Hoenn. When time or Safari Balls run out you can pay ¥500
   to continue.
 - **Bug-Catching Contest** in the National Park.
-- **Pokémon Contests** in Lilycove, with Pokéblocks and berry blending.
+- **Pokémon Contests** in Lilycove, with Pokéblocks and berry blending. A Pokémon never gets too full to eat another
+  Pokéblock.
+- **Pokéathlon**, in a tent west of Johto's Route 35. Hurdle Dash is run with one Pokémon and Relay Run with three,
+  against two rival teams. You compete once a day for ¥3000 and prizes up to ¥30000, and train for free. Races raise
+  friendship, and contest conditions raise each species' stars. Upstairs you can bet on a race and watch it.
+  [Report](../docs/personal-edition/POKEATHLON.md), in Spanish.
 - **Game Corners** in Mauville, Celadon and Goldenrod, with prize Pokémon in the last two.
 - **Day Cares**, move tutors, and move relearners in Fallarbor, Blackthorn and Two Island.
 
@@ -256,7 +263,9 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
   same at every hour.
 - **Autosave** (off by default) saves shortly after you change maps, at most once every 10 minutes.
 - **Chain fishing**, a Repel prompt when one runs out, and item descriptions on pickup.
-- **Running indoors**, and no poison damage in the field.
+- **Running indoors.**
+- **Poison and burns in the field.** Poison takes 1 HP every 4 steps and a burn 1 HP every 8, and both can make a
+  Pokémon faint.
 - Kanto keeps its dungeon preview screens.
 
 ## Battles
@@ -270,14 +279,15 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
   the battle lists every level gained.
 - **Automatic EXP sharing.** Eligible participants earn 100% of base EXP and eligible bench
   members earn 75%, before individual adjustments.
-- **Trainer levels** are set at battle entry from the two highest levels in the active party,
-  including fainted Pokémon: three quarters of the way from the second highest to the highest, and
-  never below 90% of the highest. Each trainer makes one roll for the whole team, with up to two
-  levels of difference per Pokémon: 60% of trainers use 95% to 105%, 20% use 106% to 110%, 15% use
-  90% to 94% and 5% use 85% to 89%.
-- **Gym leaders, the Elite Four and Champions** use at least 95% of the highest
-  level as their reference. They bring a team at 95% to 105% and an ace at 105% to
-  110%. Fixed-level formats such as Lv. 50 retain their rules.
+- **Trainer levels** follow the two highest levels in your party, fainted Pokémon included: three quarters of the
+  highest plus a quarter of the second. Each trainer makes one roll for the whole team, with up to two levels of
+  difference per Pokémon: 35% of trainers use 95% to 105%, 35% use 106% to 110%, 25% use 90% to 94% and 5% use 85%
+  to 89%.
+- **Rivals, Team Magma, Aqua and Rocket, gym leaders, the Elite Four and Champions** use 95% to 110%, three times out of
+  four above 105%, and their ace is at 113%. Fixed-level formats such as Lv. 50 keep their rules.
+- **Trainer teams.** Trainer Pokémon evolve and get moves that suit their level, and most trainers add one to four
+  Pokémon to their written team. The [difficulty report](../docs/personal-edition/DIFICULTAD.md), in Spanish, has the
+  exceptions.
 - **Exp. Share** remains a collectible held item.
 - **Shiny Charm** adds two extra shiny rolls.
 
@@ -298,12 +308,15 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
 | Encounter Rate | 0.5x, 1x, 1.5x, 2x | 1x |
 | Money Loss | 0.5x, 1x, 1.5x, 2x | 1x |
 
-Exp Rate multiplies a base of 35% of the calculated experience (`B_BASE_EXP_PERCENT`).
+Exp Rate multiplies a base of 30% of the calculated experience from wild Pokémon, 45% from ordinary trainers
+and 65% from gym leaders, Leagues, rivals and story bosses.
 Encounter Rate covers ordinary walking and surfing encounters. Money Loss scales what you pay
 after a defeat.
 
 ## Menus and presentation
 
+- **Fixed backgrounds.** The main menu, Options, Story, move relearner, Bag, party, summary and PC share a still
+  graph-paper grid in white and light grey, with amber instead of red. PC boxes have names but no wallpapers.
 - **Start menu.** An icon menu with up to six entries on screen. Press SELECT to rearrange it.
 - **Party, Bag, summary and PC** in the Sword/Shield style. The party menu reaches the PC, and the
   summary shows nature colours, IV grades and EVs, and can rename a Pokémon or relearn moves.
@@ -317,10 +330,9 @@ after a defeat.
 
 ## Player customization
 
-You play as Brendan or May. There are four outfit styles (Original, Kanto Classic, Johto Classic
-and Hoenn Classic) in six colours (Red, Blue, Green, Purple, Black and Pink). The outfit shows in
-the overworld, in battle and on the trainer card. Pick it in the intro and change it at the hub
-wardrobe.
+A girl chooses between five looks (Hoenn, Johto, Kanto, Summer and Winter) and a boy between four
+(Hoenn, Johto, Kanto and Night). The look shows in the overworld, in battle and on the trainer card.
+Pick it in the intro and change it at the wardrobes in Littleroot Town, the hub and the chalet.
 
 ## Convenience
 
@@ -358,7 +370,7 @@ game gives them out.
 
 | Command | Covers |
 |---|---|
-| `make validate` | 44 host-side checks with no build: the Gen 1 to 3 rule, evolution routes, map events, warps, scripts, text width and more. |
+| `make validate` | 45 host-side checks with no build: the Gen 1 to 3 rule, evolution routes, map events, warps, scripts, text width and more. |
 | `make check` | The battle-engine test suite. |
 | `python3 test/verify.py smoke` or `full` | Builds, then runs startup, travel, save and gameplay checks. |
 | `test/overworld/run-all.sh` | The Lua overworld suites on a patched headless mGBA. |
