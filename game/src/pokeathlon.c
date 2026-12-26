@@ -114,7 +114,7 @@
 #define BAR_WIDTH     168
 
 enum { TAG_HURDLE = 0x5400, TAG_BUTTON, TAG_POINTER, TAG_PLACE, TAG_MARKER, TAG_WIND, TAG_SHADOW, TAG_SPARK, TAG_FINISH, TAG_OBSTACLE, TAG_STRIP, TAG_ENERGY, TAG_COUNTDOWN, TAG_OBJECTS, TAG_OBSTACLE_PAL };
-enum { WIN_CLOCK, WIN_PANEL, WIN_SKIP, WIN_TEAM, WIN_COUNT };
+enum { WIN_CLOCK, WIN_PANEL, WIN_TEAM, WIN_COUNT };
 enum { OBSTACLE_NONE, OBSTACLE_ROCK, OBSTACLE_MUD };
 enum { PERFORMANCE_SPEED, PERFORMANCE_POWER, PERFORMANCE_SKILL, PERFORMANCE_STAMINA, PERFORMANCE_JUMP, PERFORMANCE_COUNT };
 enum { STATE_FADE_IN, STATE_CHOOSE, STATE_READY, STATE_COUNTDOWN, STATE_RACE, STATE_WAIT_RIVALS, STATE_RESULTS, STATE_FADE_OUT };
@@ -237,7 +237,6 @@ static const u16 sObjects_Pal[] = INCGFX_U16("graphics/pokeathlon/hurdle.png", "
 static const u16 sText_Pal[16] = {RGB(6, 7, 11), RGB(6, 7, 11), RGB(31, 31, 31), RGB(2, 2, 5), RGB(31, 26, 9), RGB(12, 15, 20), RGB(12, 28, 14), RGB(31, 11, 11), RGB(13, 19, 31), RGB(13, 26, 13)};
 static const u8 sColor_White[] = {1, 2, 3};
 static const u8 sColor_Yellow[] = {1, 4, 3};
-static const u8 sColor_OnTrack[] = {0, 2, 3};
 
 static const u8 sText_Speed[] = _("Speed");
 static const u8 sText_Jump[] = _("Jump");
@@ -268,7 +267,6 @@ static const u8 sText_Crashes[] = _("Hurdles hit: {STR_VAR_1}");
 static const u8 sText_Perfects[] = _("Perfect jumps: {STR_VAR_1}");
 static const u8 sText_RocksHit[] = _("Rocks hit: {STR_VAR_1}");
 static const u8 sText_GoodRelays[] = _("Perfect changes: {STR_VAR_1}");
-static const u8 sText_Skip[] = _("Skip");
 static const u8 sText_TeamYou[] = _("Your team");
 static const u8 sText_TeamBlue[] = _("Blue team");
 static const u8 sText_TeamGreen[] = _("Green team");
@@ -355,8 +353,7 @@ static const struct WindowTemplate sWindowTemplates[] =
 {
     [WIN_CLOCK] = {.bg = 0, .tilemapLeft = 0, .tilemapTop = 0, .width = 7, .height = 2, .paletteNum = 15, .baseBlock = 1},
     [WIN_PANEL] = {.bg = 0, .tilemapLeft = 11, .tilemapTop = 6, .width = 19, .height = 14, .paletteNum = 15, .baseBlock = 15},
-    [WIN_SKIP] = {.bg = 0, .tilemapLeft = 3, .tilemapTop = 7, .width = 8, .height = 2, .paletteNum = 15, .baseBlock = 281},
-    [WIN_TEAM] = {.bg = 0, .tilemapLeft = 18, .tilemapTop = 2, .width = 12, .height = 4, .paletteNum = 15, .baseBlock = 297},
+    [WIN_TEAM] = {.bg = 0, .tilemapLeft = 18, .tilemapTop = 2, .width = 12, .height = 4, .paletteNum = 15, .baseBlock = 281},
     DUMMY_WIN_TEMPLATE,
 };
 
@@ -1337,15 +1334,6 @@ static void DrawTeam(void)
     CopyWindowToVram(WIN_TEAM, COPYWIN_FULL);
 }
 
-static void ShowSkip(void)
-{
-    SetWindowAttribute(WIN_SKIP, WINDOW_TILEMAP_TOP, 7 + sRace->runners[sRace->focus].lane * 5);
-    FillWindowPixelBuffer(WIN_SKIP, PIXEL_FILL(0));
-    Print(WIN_SKIP, FONT_SMALL, 0, 1, sColor_OnTrack, sText_Skip);
-    PutWindowTilemap(WIN_SKIP);
-    CopyWindowToVram(WIN_SKIP, COPYWIN_FULL);
-}
-
 static void DrawCount(u32 y, const u8 *text, u32 count)
 {
     ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
@@ -1404,7 +1392,6 @@ static void DrawResults(u32 friendship, u32 won)
                 gSprites[sRace->teams[i].leftSprite].invisible = TRUE;
         }
     }
-    ClearWindowTilemap(WIN_SKIP);
     FillWindowPixelBuffer(WIN_PANEL, PIXEL_FILL(1));
     Print(WIN_PANEL, FONT_SMALL, 6, 2, sColor_White, sText_Results);
     if (friendship)
@@ -2233,11 +2220,7 @@ static void Task_Pokeathlon(u8 taskId)
             SkipRace();
         StepRace();
         if (sRace->runners[sRace->focus].finishFrame)
-        {
             sRace->state = STATE_WAIT_RIVALS;
-            if (!HaveAllFinished())
-                ShowSkip();
-        }
         if (sRace->frame % 6 == 0)
             DrawClock();
         break;

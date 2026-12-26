@@ -131,10 +131,7 @@ static void UpdateSelection(bool8);
 static void CloseUsePokeblockMenu(void);
 static void AskUsePokeblock(void);
 static s8 HandleAskUsePokeblockInput(void);
-static bool8 IsSheenMaxed(void);
-static void PrintWontEatAnymore(void);
 static void FeedPokeblockToMon(void);
-static void EraseMenuWindow(void);
 static u8 GetPartyIdFromSelectionId(u8);
 static void ShowPokeblockResults(void);
 static void CalculateConditionEnhancements(void);
@@ -159,7 +156,6 @@ static void SpriteCB_Condition(struct Sprite *);
 static const u8 sText_GetsAPokeBlockQuestion[] = _(" gets a {POKEBLOCK}?");
 static const u8 sText_WasEnhanced[] = _("was enhanced!");
 static const u8 sText_NothingChanged[] = _("Nothing changed!");
-static const u8 sText_WontEatAnymore[] = _("It won't eat anymore…");
 static const u8 sText_NatureSlash[] = _("NATURE/");
 
 extern const u16 gConditionGraphData_Pal[];
@@ -602,7 +598,6 @@ enum {
     STATE_4, // unused state
     STATE_CONFIRM_SELECTION,
     STATE_HANDLE_CONFIRMATION,
-    STATE_WAIT_MSG,
 };
 
 static void UsePokeblockMenu(void)
@@ -666,23 +661,8 @@ static void UsePokeblockMenu(void)
             sInfo->mainState = STATE_HANDLE_INPUT;
             break;
         case 0: // YES
-            if (IsSheenMaxed())
-            {
-                PrintWontEatAnymore();
-                sInfo->mainState = STATE_WAIT_MSG;
-            }
-            else
-            {
-                SetUsePokeblockCallback(FeedPokeblockToMon);
-            }
+            SetUsePokeblockCallback(FeedPokeblockToMon);
             break;
-        }
-        break;
-    case STATE_WAIT_MSG:
-        if (JOY_NEW(A_BUTTON | B_BUTTON))
-        {
-            EraseMenuWindow();
-            sInfo->mainState = STATE_HANDLE_INPUT;
         }
         break;
     }
@@ -946,22 +926,6 @@ static bool8 TryPrintNextEnhancement(void)
     return TRUE;
 }
 
-static void PrintWontEatAnymore(void)
-{
-    FillWindowPixelBuffer(WIN_TEXT, 17);
-    DrawTextBorderOuter(WIN_TEXT, 151, 14);
-    AddTextPrinterParameterized(WIN_TEXT, FONT_NORMAL, sText_WontEatAnymore, 0, 1, 0, NULL);
-    PutWindowTilemap(WIN_TEXT);
-    CopyWindowToVram(WIN_TEXT, COPYWIN_FULL);
-}
-
-static void EraseMenuWindow(void)
-{
-    rbox_fill_rectangle(WIN_TEXT);
-    ClearWindowTilemap(WIN_TEXT);
-    CopyWindowToVram(WIN_TEXT, COPYWIN_FULL);
-}
-
 static void PrintMenuWindowText(const u8 *message)
 {
     AddTextPrinterParameterized(WIN_TEXT, FONT_NORMAL, gStringVar4, 0, 1, 0, NULL);
@@ -1000,28 +964,26 @@ static void AddPokeblockToConditions(struct Pokeblock *pokeblock, struct Pokemon
     s16 stat;
     u8 data;
 
-    if (GetMonData(mon, MON_DATA_SHEEN) != MAX_SHEEN)
+    // A Pokémon never gets full: at the most sheen, it still eats and its conditions still go up.
+    CalculatePokeblockEffectiveness(pokeblock, mon);
+    for (i = 0; i < CONDITION_COUNT; i++)
     {
-        CalculatePokeblockEffectiveness(pokeblock, mon);
-        for (i = 0; i < CONDITION_COUNT; i++)
-        {
-            data = GetMonData(mon, sConditionToMonData[i]);
-            stat = data +  sInfo->pokeblockStatBoosts[i];
-            if (stat < 0)
-                stat = 0;
-            if (stat > MAX_CONDITION)
-                stat = MAX_CONDITION;
-            data = stat;
-            SetMonData(mon, sConditionToMonData[i], &data);
-        }
-
-        stat = (u8)(GetMonData(mon, MON_DATA_SHEEN)) + pokeblock->feel;
-        if (stat > MAX_SHEEN)
-            stat = MAX_SHEEN;
-
+        data = GetMonData(mon, sConditionToMonData[i]);
+        stat = data +  sInfo->pokeblockStatBoosts[i];
+        if (stat < 0)
+            stat = 0;
+        if (stat > MAX_CONDITION)
+            stat = MAX_CONDITION;
         data = stat;
-        SetMonData(mon, MON_DATA_SHEEN, &data);
+        SetMonData(mon, sConditionToMonData[i], &data);
     }
+
+    stat = (u8)(GetMonData(mon, MON_DATA_SHEEN)) + pokeblock->feel;
+    if (stat > MAX_SHEEN)
+        stat = MAX_SHEEN;
+
+    data = stat;
+    SetMonData(mon, MON_DATA_SHEEN, &data);
 }
 
 static void CalculateConditionEnhancements(void)
@@ -1066,17 +1028,6 @@ static void CalculatePokeblockEffectiveness(struct Pokeblock *pokeblock, struct 
         if (flavor == direction)
             sInfo->pokeblockStatBoosts[i] += boost * flavor;
     }
-}
-
-static bool8 IsSheenMaxed(void)
-{
-    if (GetBoxOrPartyMonData(sMenu->party[sMenu->info.curSelection].boxId,
-                             sMenu->party[sMenu->info.curSelection].monId,
-                             MON_DATA_SHEEN,
-                             NULL) == MAX_SHEEN)
-        return TRUE;
-    else
-        return FALSE;
 }
 
 static u8 GetPartyIdFromSelectionId(u8 selectionId)

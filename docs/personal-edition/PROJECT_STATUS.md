@@ -1,3 +1,7 @@
+## Pokéathlon en la Ruta 35
+
+Pedido por Franer el 25 de diciembre de 2026, probado por él en diez ROM aparte y aprobado el 26 para la v2.4. Falta que salga en la v2.4 y que Franer pruebe los dos últimos retoques: sin la palabra «Terminar» y Pokécubos sin límite. [Informe](POKEATHLON.md)
+
 ## Menús con fondo de papel milimetrado
 
 Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho en las dos ROM. En la española se ha visto cada menú en el emulador, también la mochila y el equipo en combate, y en la inglesa pasan 20 pruebas de menús. Falta que salga en la v2.4 y que Franer lo pruebe. [Cambio](CHANGELOG.md#menús-con-fondo-de-papel-milimetrado)
