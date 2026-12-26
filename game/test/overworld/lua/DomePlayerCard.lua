@@ -49,13 +49,14 @@ F.run(function()
     runScript(dome(FUNC_SHOW_TREE, 0x27, 0x02))
     F.idle(200); F.shot(name .. "_tree")
     local tree, title = F.cb2(), nil
-    for _ = 1, 16 do
+    for i = 1, 16 do
       F.press("A", 2); F.idle(150)
       local t = text(S.gStringVar1, 40)
-      if t:find(name, 1, true) then title = t; F.shot(name .. "_card") end
+      if t:find(" " .. name .. "$") then title = t; F.shot(name .. "_card") end
       F.press("B", 2); F.idle(150)
       if title then break end
-      F.press("Down", 2); F.idle(20)
+      -- Down the eight Trainers on the left, across to the last one on the right, and up.
+      F.press(i < 8 and "Down" or i == 8 and "Left" or "Up", 2); F.idle(20)
     end
     F.check(name .. ": the card has the right class", title and title:find(class .. name, 1, true) ~= nil, title)
     for _ = 1, 20 do if F.ow() then break end F.press("B", 2); F.idle(60) end

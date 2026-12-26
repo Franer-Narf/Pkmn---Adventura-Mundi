@@ -26,7 +26,9 @@ local VAR_DEXNAV_SPECIES, VAR_REPEL_STEP_COUNT = 0x40FE, 0x4021
 local SPECIES_ZIGZAGOON = 263
 local SCRIPT_BUF = S.gStringVar4 + 960
 local SP = S.Sprite
-local TOLERANCE = 20 -- 8-bit channel units of the cell's mean colour
+-- 8-bit channel units of the cell's mean colour. The sprite takes the fog's average, and the fog
+-- has thicker rows: the lowest cells differ by up to 22.
+local TOLERANCE = 25
 
 local function hasControl()
   return F.ow() and F.r8(S.sLockFieldControls) == 0 and F.r8(S.sGlobalScriptContextStatus) == CONTEXT_SHUTDOWN

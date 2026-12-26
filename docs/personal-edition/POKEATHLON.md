@@ -50,3 +50,29 @@ Los Pokémon que corren en la pista de las gradas y el que anima cambian en cada
 - Código en `game/src/pokeathlon.c`, guiones en `game/data/scripts/pokeathlon.inc` y en los mapas `PokeathlonDome`, `PokeathlonDome_Lobby` y `PokeathlonDome_Stands`.
 - El formato de la partida guardada no cambia. La competición del día usa `FLAG_DAILY_POKEATHLON_COMPETED`, que antes estaba libre.
 - Las cuotas se ajustaron con miles de carreras simuladas. En el emulador, 392 carreras apostadas dieron las victorias esperadas con un margen normal, y el dinero cuadró en todas.
+
+## Entrega de la v2.4
+
+Pedida por Franer el 26 de diciembre de 2026 como una entrega conjunta. Reúne el Pokéathlon, los Pokécubos sin límite, los [menús con fondo de papel milimetrado](CHANGELOG.md#menús-con-fondo-de-papel-milimetrado), los [Pokémon de la Ruta Helada](CUARTA_GENERACION.md#ruta-helada-v24), la [obediencia por amistad](OBEDIENCIA.md) y el [huevo solo para «censurada» y «censurado»](AYUDANTES.md#huevo-del-principio).
+
+| ROM | SHA-256 |
+|---|---|
+| Para jugar | `c3f7bdd98ab6d092c63feeb3d20201c1e8a144d42cd327ec662c4c0dcc547ebb` |
+| Española de pruebas | `057f0b6f99ca66c4b667404f0e314a30e4a0f191a0381e5eeaef1601fd086bfd` |
+| Inglesa de pruebas | `c1db66b28669c533c62f4ac37ed16724decdf0afb838bba58330d3430d8a19ef` |
+
+| Prueba | Resultado |
+|---|---|
+| Los 429 recorridos obligatorios, en la ROM española de pruebas `acfd75fb`, que solo se diferencia de la final en una frase del Pokéathlon | 421 pasan a la primera y los otros ocho tras corregir las pruebas |
+| Los ocho corregidos, en la ROM española, y siete de ellos también en la inglesa | Pasan todos |
+| Partida de la v2.3, en la ROM para jugar: continuar, caminar, guardar y volver a continuar | 3 de 3. Conserva nombre, dinero, equipo, Pokédex y sitio, y los cuatro Pokémon, con 50 o 35 de amistad, suben a 100 |
+| Saltaobstáculos y Carrera Relevos de principio a fin, en la ROM para jugar: cuota, amistad y guardar después | 6 de 6 cada una |
+| Intentar competir otra vez el mismo día | Avisa y no cobra |
+| `PlayRomNoDebugMenus`, en la ROM para jugar | 10 de 10 |
+| `validate-host.py` | 45 de 45 |
+
+Las ocho pruebas corregidas no señalaban ningún fallo del juego:
+
+- `BoxRenameStress` y `PokeblockFeedScene` esperaban lo que la v2.4 cambia a propósito: la opción «Fondo» de las cajas y que un Pokémon lleno no comiera más. La segunda comprueba ahora que sigue comiendo con el lustre y las cinco condiciones al máximo.
+- `BattleBgMoveAnims` mantenía B al terminar la entrada del combate, que sirve para huir. Le pasa con Snover, cuya nieve alarga la entrada.
+- `BirchBagFullParty`, `FrlgStepCounters`, `TrainerDoubleBallRefund`, `DexNavFogGrass` y `DomePlayerCard` dependían del azar: un Pokémon salvaje en la hierba, Daisy en medio del paso, un rival que cae por su propio ataque, la zona de niebla más espesa y el lado del cuadro del torneo.

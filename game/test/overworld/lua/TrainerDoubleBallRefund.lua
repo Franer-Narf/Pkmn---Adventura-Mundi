@@ -189,13 +189,14 @@ F.run(function()
 
   F.check("turn 1: left action menu", waitAction(0))
   -- The Trainers' Pokemon evolve for their level, so Psychic alone may not be enough.
-  for _, foe in ipairs({1, 3}) do F.w16(S.gBattleMons + foe * BM.size + BM.hp, 1) end
+  -- Only its target: the other one could faint too, from the recoil of its own move.
+  F.w16(S.gBattleMons + BM.size + BM.hp, 1)
   fight(0, 0)
   F.check("turn 1: right action menu", waitAction(2, 300))
   fight(2, 1)
   F.check("turn 2: left action menu", waitAction(0, 2400))
   local foesUp = (bhp(1) > 0 and 1 or 0) + (bhp(3) > 0 and 1 or 0)
-  F.check("one foe left on the field", foesUp == 1, string.format("hp1=%d hp3=%d", bhp(1), bhp(3)))
+  F.check("one foe left on the field", foesUp == 1 and bhp(1) == 0, string.format("hp1=%d hp3=%d", bhp(1), bhp(3)))
   F.shot("one_foe_left")
 
   local balls0 = qty(ITEM_POKE_BALL)

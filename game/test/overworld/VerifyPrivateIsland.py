@@ -586,13 +586,15 @@ def main():
     old, new = registries("data/maps/map_groups.json")
     assert new["group_order"] == old["group_order"] + ["gMapGroup_PrivateIsland"]
     for group in old["group_order"]:
-        assert old[group] == new[group], group
+        # Maps may only be appended: saves hold the number of the map inside its group.
+        assert old[group] == new[group][:len(old[group])], group
     assert new["gMapGroup_PrivateIsland"] == [NAME, *FLOORS, GARDEN, UNDERWATER, CAVERNS, WEDDING]
     names = [name for group in new["group_order"] for name in new[group]]
     assert len(set(names)) == len(names)
     old, new = registries("data/layouts/layouts.json")
-    assert new["layouts"][:-7] == old["layouts"]
-    assert [row["id"] for row in new["layouts"][-7:]] == [
+    count = len(old["layouts"])
+    assert new["layouts"][:count] == old["layouts"]
+    assert [row["id"] for row in new["layouts"][count:count + 7]] == [
         LAYOUT, "LAYOUT_PRIVATE_ISLAND_CHALET1F", "LAYOUT_PRIVATE_ISLAND_CHALET2F", GARDEN_LAYOUT, *ROUTE_LAYOUTS,
         WEDDING_LAYOUT]
     ids = [row["id"] for row in new["layouts"] if row]

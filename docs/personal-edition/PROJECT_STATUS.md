@@ -1,14 +1,18 @@
+## Versión 2.4
+
+Pedida por Franer el 26 de diciembre de 2026 como una entrega conjunta. Reúne el Pokéathlon, los menús nuevos, los Pokémon de la Ruta Helada, la obediencia por amistad y el huevo solo para «censurada» y «censurado». Compilada y probada. Falta que Franer la pruebe. [Entrega y pruebas](POKEATHLON.md#entrega-de-la-v24)
+
 ## Pokéathlon en la Ruta 35
 
-Pedido por Franer el 25 de diciembre de 2026, probado por él en diez ROM aparte y aprobado el 26 para la v2.4. Falta que salga en la v2.4 y que Franer pruebe los dos últimos retoques: sin la palabra «Terminar» y Pokécubos sin límite. [Informe](POKEATHLON.md)
+Pedido por Franer el 25 de diciembre de 2026, probado por él en diez ROM aparte y aprobado el 26 para la v2.4. Sale en la v2.4. Falta que Franer pruebe los dos últimos retoques: sin la palabra «Terminar» y Pokécubos sin límite. [Informe](POKEATHLON.md)
 
 ## Menús con fondo de papel milimetrado
 
-Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho en las dos ROM. En la española se ha visto cada menú en el emulador, también la mochila y el equipo en combate, y en la inglesa pasan 20 pruebas de menús. Falta que salga en la v2.4 y que Franer lo pruebe. [Cambio](CHANGELOG.md#menús-con-fondo-de-papel-milimetrado)
+Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho en las dos ROM. En la española se ha visto cada menú en el emulador, también la mochila y el equipo en combate, y en la inglesa pasan 20 pruebas de menús. Sale en la v2.4. Falta que Franer lo pruebe. [Cambio](CHANGELOG.md#menús-con-fondo-de-papel-milimetrado)
 
 ## Pokémon en la Ruta Helada
 
-Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Falta que salga en la v2.4 y que Franer lo pruebe. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Sale en la v2.4. Falta que Franer lo pruebe. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
 
 ## Obediencia según la amistad
 
@@ -16,7 +20,7 @@ Pedida por Franer el 26 de diciembre de 2026 para la v2.4 y presente en las dos 
 
 ## Huevo de Latios o Latias solo para «censurada» y «censurado»
 
-Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Falta que salga en la v2.4 y que Franer lo pruebe. [Informe](AYUDANTES.md#huevo-del-principio)
+Pedido por Franer el 26 de diciembre de 2026 para la v2.4. Hecho y probado en las dos ROM. Sale en la v2.4. Falta que Franer lo pruebe. [Informe](AYUDANTES.md#huevo-del-principio)
 
 ## Versión 2.3
 

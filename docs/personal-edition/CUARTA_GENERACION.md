@@ -190,4 +190,4 @@ En negrita, los añadidos. Los niveles siguen la regla general.
 | 24 recorridos más de Johto, Pokémon a la vista, DexNav, cuevas e isla, en la española | Pasan todos. `DexNavHudFrames` se ha adaptado |
 | `AuditPokedex.py --require-complete` y `validate-host.py` | 479 entradas y 45/45 |
 
-La lista completa se pasará al preparar la v2.4.
+La lista completa se pasó al preparar la [v2.4](POKEATHLON.md#entrega-de-la-v24).

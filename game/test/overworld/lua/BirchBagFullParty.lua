@@ -114,7 +114,7 @@ F.run(function()
   F.check("setup: party of " .. (FULL and 6 or 0), count() == (FULL and 6 or 0) and partyCount(SPECIES_PIDGEY) == count(),
     string.format("count=%d pidgey=%d", count(), partyCount(SPECIES_PIDGEY)))
 
-  F.holdWildSpawns() -- a wild Pokemon can stand on the way
+  F.noWildPokemon() -- a wild Pokemon can stand on the way or jump out of the tall grass
   setVar(VAR_ROUTE101_STATE, 1)
   setVar(VAR_BIRCH_LAB_STATE, 0)
   for _, flag in ipairs(HIDE_FLAGS) do sb1Flag(flag, false) end

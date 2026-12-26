@@ -46,7 +46,7 @@ end
 local function openNaming(tag)
   if F.r8(S.sCursorArea) ~= CURSOR_AREA_BOX_TITLE then F.press("Up", 2); F.idle(30) end
   F.press("A", 2); F.idle(40)
-  F.press("Down", 2); F.idle(15); F.press("Down", 2); F.idle(15); F.press("A", 2); F.idle(150)
+  F.press("Down", 2); F.idle(15); F.press("A", 2); F.idle(150)
   F.shot(tag .. "_naming")
 end
 

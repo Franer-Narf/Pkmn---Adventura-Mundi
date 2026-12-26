@@ -1,3 +1,7 @@
+## Entrega de la v2.4
+
+`VerifyPrivateIsland.py` acepta mapas y diseños nuevos si van al final de su lista, como los de la Carpa Pokéathlon, y sigue fallando si se mueve uno que ya estaba, porque las partidas guardan su número. `PokeblockFeedScene` comprueba que un Pokémon lleno sigue comiendo, y `BoxRenameStress` ya no espera la opción «Fondo» de las cajas. Otros seis recorridos dejan de depender del azar o de la entrada del combate. La lista sigue en 429 recorridos obligatorios. [Resultados](POKEATHLON.md#entrega-de-la-v24)
+
 ## Pokémon en la Ruta Helada
 
 `IcePathWild.lua` es nuevo y obligatorio, y la lista queda en 429 recorridos obligatorios. Comprueba en las cinco plantas las especies, los niveles, que hay uno a la vista, la pausa y los combates al caminar. `DexNavHudFrames` ya no compara la ventana de mensajes al final si la búsqueda avisó antes de que no encontraba nada, como hacía en los demás pasos. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)

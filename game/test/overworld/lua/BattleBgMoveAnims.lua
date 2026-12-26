@@ -287,7 +287,8 @@ local function battleBody(tag, moves, terrain)
     if not seen[key] then seen[key] = true; states[#states + 1] = i end
     if i % 6 == 0 and i < 150 then F.shot(tag .. "_intro") end
     if isAction() then ready = true; break end
-    if i > 300 and i % 30 == 0 then F.press("B", 2) end
+    -- Not B: held as the intro ends, it flees. Snow Warning makes an intro last this long.
+    if i > 300 and i % 30 == 0 then F.press("A", 2) end
   end
   if not F.check(tag .. ": the action menu opens", ready) then F.shot(tag .. "_noaction"); return end
   F.idle(30)

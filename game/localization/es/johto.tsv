@@ -2672,7 +2672,7 @@ data/scripts/pokeathlon.inc::Pokeathlon_Text_WelcomeRelay	Welcome to the POKéAT
 data/scripts/pokeathlon.inc::Pokeathlon_Text_AskMode	Will you compete, or train?$	¿Vas a competir o a entrenar?$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Compete	Compete$	Competir$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Train	Train$	Entrenar$
-data/scripts/pokeathlon.inc::Pokeathlon_Text_AlreadyCompeted	You have already competed today!\pCome back tomorrow to compete again.\nUntil then, train all you like.$	¡Hoy ya has competido!\pVuelve mañana para competir de nuevo.\nHasta entonces, entrena cuanto quieras.$
+data/scripts/pokeathlon.inc::Pokeathlon_Text_AlreadyCompeted	You have already competed today!\pCome back tomorrow to compete again.\nUntil then, train all you like.$	¡Hoy ya has competido!\pVuelve mañana para competir de nuevo.\nHasta entonces, entrena sin límite.$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Rules	How to play$	Cómo se juega$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Exit	Exit$	Salir$
 data/scripts/pokeathlon.inc::Pokeathlon_Text_Back	Back$	Volver$

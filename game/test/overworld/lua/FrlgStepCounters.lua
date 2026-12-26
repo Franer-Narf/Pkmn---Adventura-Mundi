@@ -158,8 +158,16 @@ local function daisy()
   F.check("Daisy grooms the Pokemon", ok and offered and var(VAR_MASSAGE_COOLDOWN) == 0,
     string.format("offered=%s cooldown=%d", tostring(offered), var(VAR_MASSAGE_COOLDOWN)))
 
-  local x = F.pos() -- below the table first: Daisy may have led the player beside it
-  F.check("back to the walking row", F.route({ { x, 7 }, { 4, 7 } }, "row"), where())
+  -- Below the table first: Daisy may have led the player beside it. She may also stand on the way
+  -- until she wanders off.
+  local back = false
+  for _ = 1, 8 do
+    local x = F.pos()
+    back = F.route({ { x, 7 }, { 4, 7 } }, "row")
+    if back then break end
+    F.idle(120)
+  end
+  F.check("back to the walking row", back, where())
   F.check("walk 500 steps", walkSteps(500, 7, 1, 7), where())
   F.check("the cooldown has run out", var(VAR_MASSAGE_COOLDOWN) == 500, "cooldown=" .. var(VAR_MASSAGE_COOLDOWN))
   ok, offered = talkDaisy("again", "B", "B")

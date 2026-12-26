@@ -6,7 +6,8 @@
 -- YES and the scene itself are real input. Each feed must run the scene, take the block out of the
 -- case, raise the Pokemon's condition by the block's flavour and its sheen by the block's feel, show
 -- the condition results and come back to the case. Mashed feeds (A, B and Start) must end the same
--- way. Feeding past the sheen cap must be refused with "won't eat anymore" and keep the block.
+-- way. A Pokemon at the sheen cap must keep eating: its conditions still rise, and once they are
+-- full too the block is eaten all the same.
 -- Screenshots of the background, the toss, the results and the case are left for review.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
@@ -97,7 +98,7 @@ local MASH = { "A", "B", "Start" }
 -- watch the scene. Returns what was seen.
 local function feed(tag, row, monRow, mash)
   local shotTag = tag:gsub("%W", "_")
-  local seen = { feed = false, results = false, back = false, wontEat = false }
+  local seen = { feed = false, results = false, back = false }
   F.press("Select", 2)
   if not awaitCb("CB2_PokeblockMenu", 600) then F.L("  " .. tag .. ": the case never opened"); return seen end
   for _ = 1, row do F.press("Down", 2); F.idle(12) end
@@ -106,7 +107,7 @@ local function feed(tag, row, monRow, mash)
   if not awaitCb("CB2_UsePokeblockMenu", 600) then F.L("  " .. tag .. ": USE did not open the party"); return seen end
   F.idle(40)
   for _ = 1, monRow do F.press("Down", 2); F.idle(20) end
-  F.press("A", 2); F.idle(40)         -- the Pokemon: YES/NO, or "won't eat"
+  F.press("A", 2); F.idle(40)         -- the Pokemon: YES/NO
   if F.cb2() == S.CB2_UsePokeblockMenu then F.shot(shotTag .. "_ask") end
   F.press("A", 2)                     -- YES
   for i = 1, 300 do
@@ -114,13 +115,8 @@ local function feed(tag, row, monRow, mash)
     F.idle(1)
   end
   if not seen.feed then
-    seen.wontEat = true
-    F.shot(shotTag .. "_wont_eat")
-    F.press("A", 2); F.idle(30)
-    F.press("B", 2)
-    seen.back = awaitCb("CB2_PokeblockMenu", 600)
-    F.press("B", 2)
-    awaitCb("CB2_Overworld", 900)
+    F.shot(shotTag .. "_no_scene")
+    for _ = 1, 20 do if F.ow() then break end F.press("B", 2); F.idle(40) end
     return seen
   end
   local shots = { [60] = "bg", [200] = "toss", [700] = "ate" }
@@ -150,7 +146,7 @@ local function feed(tag, row, monRow, mash)
   return seen
 end
 
-local function feedCase(tag, row, monRow, block, mash)
+local function feedCase(tag, row, monRow, block, mash, full)
   local slot = monRow
   local before, n0 = condition(slot), blockCount()
   local seen = feed(tag, row, monRow, mash)
@@ -160,7 +156,7 @@ local function feedCase(tag, row, monRow, block, mash)
   F.check(tag .. ": the condition results followed and the case came back", seen.results and seen.back)
   F.check(tag .. ": one Pokeblock left the case", n1 == n0 - 1, n0 .. " -> " .. n1)
   F.check(tag .. ": the condition rose by the block's flavour and the sheen by its feel",
-    condSum(after) > condSum(before) and after.sheen == math.min(255, before.sheen + block[7]), fmtCond(after))
+    (full and condSum(after) == 5 * 255 or condSum(after) > condSum(before)) and after.sheen == math.min(255, before.sheen + block[7]), fmtCond(after))
   F.check(tag .. ": control returns on the field", hasControl() or (F.idle(60) or hasControl()))
 end
 
@@ -176,8 +172,10 @@ F.run(function()
   local RED = { 1, 20, 0, 0, 0, 0, 10 }
   local BLUE = { 2, 0, 20, 0, 0, 0, 10 }
   local GOLD = { 14, 30, 30, 30, 30, 30, 90 }
+  local BIG = { 14, 200, 200, 200, 200, 200, 90 }
   setBlock(0, RED); setBlock(1, BLUE)
-  for i = 2, 6 do setBlock(i, GOLD) end
+  for i = 2, 5 do setBlock(i, GOLD) end
+  for i = 6, 8 do setBlock(i, BIG) end
   F.w16(F.sb1() + S.SaveBlock1.registeredItem, ITEM_POKEBLOCK_CASE)
 
   F.check("warped to Route 117", F.warpTo(0, 0, 0, 0, 3, 2, 0, 0, 0, 0, 32, "route117"))
@@ -191,10 +189,10 @@ F.run(function()
   feedCase("gold to Zigzagoon, sheen to the cap", 0, 0, GOLD, true)
   local full = condition(0)
   F.check("Zigzagoon's sheen is at the cap", full.sheen == 255, fmtCond(full))
-  local n0 = blockCount()
-  local seen = feed("a fourth gold to a full Zigzagoon", 0, 0, true)
-  F.check("a full Zigzagoon won't eat: no scene, the block stays, the case comes back",
-    seen.wontEat and not seen.feed and blockCount() == n0 and seen.back, string.format("blocks %d -> %d", n0, blockCount()))
-  F.check("control returns on the field", hasControl())
+  feedCase("a fourth gold with the sheen at the cap", 0, 0, GOLD, true)
+  feedCase("a strong block fills every condition", 0, 0, BIG, false)
+  full = condition(0)
+  F.check("Zigzagoon is full", condSum(full) == 5 * 255 and full.sheen == 255, fmtCond(full))
+  feedCase("a full Zigzagoon still eats", 0, 0, BIG, false, true)
   F.finish()
 end)
