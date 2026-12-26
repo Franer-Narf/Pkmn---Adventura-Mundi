@@ -324,6 +324,8 @@ if 1 not in pointer_slots.get("pokemart", ()):
 # 3. Scan the event-script sources for bare integers in those slots.
 # ---------------------------------------------------------------------------
 NUMERIC = re.compile(r"^(?:0[xX][0-9a-fA-F]+|\d+)$")
+# A named amount, such as POKEATHLON_FEE: constants are upper case, and labels never are.
+CONSTANT = re.compile(r"^[A-Z][A-Z0-9_]*$")
 
 def walk_suffix(root, suffix, pool):
     """Recursive file listing, one thread per directory level. See the IO_THREADS note."""
@@ -390,7 +392,7 @@ def scan(rel, text):
                 continue
             arg = args[idx - 1]
             key = (name, idx)
-            if NUMERIC.match(arg):
+            if NUMERIC.match(arg) or (key in VALUE_SLOTS and CONSTANT.match(arg)):
                 numeric_count[key] = numeric_count.get(key, 0) + 1
                 waived = key in VALUE_SLOTS or (key in NULL_OK_SLOTS and ZERO.match(arg))
                 if not waived:

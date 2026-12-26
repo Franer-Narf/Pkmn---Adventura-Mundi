@@ -88,6 +88,7 @@ extern const struct Tileset gTileset_VioletCity;
 // so it needs naming here -- door lookup matches on the tileset pointer, not the metatile alone.
 extern const struct Tileset gTileset_Cave_DragonsDen;
 extern const struct Tileset gTileset_Goldenrod;
+extern const struct Tileset gTileset_PokeathlonDome;
 extern const struct Tileset gTileset_CianwoodCity;
 extern const struct Tileset gTileset_OlivineCity;
 extern const struct Tileset gTileset_Ecruteak_City;

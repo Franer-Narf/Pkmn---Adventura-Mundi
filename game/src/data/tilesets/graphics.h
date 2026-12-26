@@ -3539,6 +3539,25 @@ const u16 gTilesetPalettes_Goldenrod[][16] =
     INCGFX_U16("data/tilesets/secondary/goldenrod/palettes/12.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_PokeathlonDome[] = INCGFX_U32("data/tilesets/secondary/pokeathlon_dome/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_PokeathlonDome[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/pokeathlon_dome/palettes/12.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_IlexForest[] = INCGFX_U32("data/tilesets/secondary/ilex_forest/tiles.png", ".4bpp.fastSmol");
 
 const u16 gTilesetPalettes_IlexForest[][16] =

@@ -1707,6 +1707,16 @@ const struct Tileset gTileset_Goldenrod =
     .callback = InitTilesetAnim_Goldenrod,
 };
 
+const struct Tileset gTileset_PokeathlonDome =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokeathlonDome,
+    .palettes = gTilesetPalettes_PokeathlonDome,
+    TILESET_METATILES(gMetatiles_PokeathlonDome, gMetatileAttributes_PokeathlonDome),
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_IlexForest =
 {
     .isCompressed = TRUE,
