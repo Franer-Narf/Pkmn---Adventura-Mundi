@@ -2,7 +2,7 @@
 
 ## Cierre estable
 
-El 2026-12-18 se autorizó publicar el candidato `79fc5d74` como `adventura-7.4-stable`. La etiqueta estable y `adventura-7.4-cultivo-bayas-WIP` identifican el mismo commit validado, sobre `adventura-7.3-stable` (`f3d3282c`). El cierre documental queda en su commit posterior en `main`.
+El 2026-12-18 se autorizó publicar el candidato `d81fe785` como `adventura-7.4-stable`. La etiqueta estable y `adventura-7.4-cultivo-bayas-WIP` identifican el mismo commit validado, sobre `adventura-7.3-stable` (`9ac1344b`). El cierre documental queda en su commit posterior en `main`.
 
 Se conservaron la implementación y los recursos gráficos. Se verificaron los tres SHA-256 de la compilación validada y se reutilizaron sus 192/192 comprobaciones de mGBA y las 50/50 del ciclo repetido con el RTC desactivado. [Criterios y resultados](#validación-dirigida)
 

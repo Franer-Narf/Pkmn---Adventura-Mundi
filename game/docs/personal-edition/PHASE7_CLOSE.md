@@ -1,6 +1,6 @@
 # Fase 7 — cierre dirigido de servicios domésticos
 
-7.9 consolida la parcela, sus servicios, el banco y la crianza en una misma partida. La referencia jugable es `fd6b8b14` (`adventura-7.8-stable`). La comparación acumulada parte de `e4099e67` (`adventura-6.9-stable`). El cierre incorpora pruebas y documentación y reutiliza la ROM, el ELF y el mapa de enlace de 7.8 byte por byte.
+7.9 consolida la parcela, sus servicios, el banco y la crianza en una misma partida. La referencia jugable es `ae3b447b` (`adventura-7.8-stable`). La comparación acumulada parte de `9aeedc99` (`adventura-6.9-stable`). El cierre incorpora pruebas y documentación y reutiliza la ROM, el ELF y el mapa de enlace de 7.8 byte por byte.
 
 ## Subtareas y trazabilidad
 

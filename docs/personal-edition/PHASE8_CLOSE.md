@@ -1,6 +1,6 @@
 # 8.5 — Cierre de la Fase 8
 
-La Fase 8 queda acreditada en alcance dirigido. La regresión parte de `adventura-8.4-stable` (`38c6663c`) y conserva byte por byte su ROM, ELF y mapa de enlace. El cierre incorpora pruebas y documentación. La base para comparar recursos es `adventura-7.9-stable` (`49d9697b`).
+La Fase 8 queda acreditada en alcance dirigido. La regresión parte de `adventura-8.4-stable` (`6fcb11aa`) y conserva byte por byte su ROM, ELF y mapa de enlace. El cierre incorpora pruebas y documentación. La base para comparar recursos es `adventura-7.9-stable` (`fd7af8d2`).
 
 | Subtarea | Resultado y trazabilidad |
 |---|---|

@@ -52,19 +52,19 @@ El mueble del dormitorio abre el editor del equipo activo. La interfaz muestra v
 
 ## 7.4 — jardín y cultivo de bayas estable
 
-`adventura-7.4-stable` identifica el candidato `79fc5d74`, aprobado el 2026-12-18. Se habilitan 28 cultivos independientes, riego con la Regadera Wailmer y cosecha madura persistente, con guardado v16/AMND del mismo tamaño. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
+`adventura-7.4-stable` identifica el candidato `d81fe785`, aprobado el 2026-12-18. Se habilitan 28 cultivos independientes, riego con la Regadera Wailmer y cosecha madura persistente, con guardado v16/AMND del mismo tamaño. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
 
 ## 7.3 — interacción individual en la parcela estable
 
-Aprobación visual y funcional del 2026-12-18 sobre `5275a62a`. `adventura-7.3-stable` cierra las reacciones por ranura, la vuelta al paseo y la oportunidad de regalo compartida. El cierre documental reutiliza la compilación validada y las 180/180 comprobaciones de mGBA. [Evidencia y hashes](PHASE7_3.md#cierre-estable)
+Aprobación visual y funcional del 2026-12-18 sobre `c5b06449`. `adventura-7.3-stable` cierra las reacciones por ranura, la vuelta al paseo y la oportunidad de regalo compartida. El cierre documental reutiliza la compilación validada y las 180/180 comprobaciones de mGBA. [Evidencia y hashes](PHASE7_3.md#cierre-estable)
 
 ## 7.2 — equipo activo en la parcela
 
-Aprobación visual del 2026-12-18 sobre `88883a9a`. `adventura-7.2-stable` cierra el movimiento y la representación de hasta seis Pokémon del equipo activo y la restauración del acompañante al regresar al chalet. El cierre documental reutiliza la compilación y las 97/97 comprobaciones del candidato en mGBA. [Evidencia y hashes](PHASE7_2.md#cierre-estable)
+Aprobación visual del 2026-12-18 sobre `30b27d1b`. `adventura-7.2-stable` cierra el movimiento y la representación de hasta seis Pokémon del equipo activo y la restauración del acompañante al regresar al chalet. El cierre documental reutiliza la compilación y las 97/97 comprobaciones del candidato en mGBA. [Evidencia y hashes](PHASE7_2.md#cierre-estable)
 
 ## 7.1 — parcela trasera estable
 
-Aprobación visual del 2026-12-14 sobre `acbbd6ad`. Parcela de 20 × 16, fachada posterior de seis filas con sombras laterales suavizadas, pozo ornamental y cuatro bancales con las 28 posiciones accesibles. La puerta norte se habilita con la propiedad residencial y enlaza en ambos sentidos con animación. `adventura-7.1-stable` cierra la integración física de la parcela. [Evidencia y reproducción](PHASE7_1.md#cierre-estable).
+Aprobación visual del 2026-12-14 sobre `7ecfebc9`. Parcela de 20 × 16, fachada posterior de seis filas con sombras laterales suavizadas, pozo ornamental y cuatro bancales con las 28 posiciones accesibles. La puerta norte se habilita con la propiedad residencial y enlaza en ambos sentidos con animación. `adventura-7.1-stable` cierra la integración física de la parcela. [Evidencia y reproducción](PHASE7_1.md#cierre-estable).
 
 ## 6.9 — cierre dirigido de la Fase 6
 
@@ -86,7 +86,7 @@ Aprobación visual del 2026-12-14 sobre `acbbd6ad`. Parcela de 20 × 16, fachada
 
 ## 6.6 — chalet amueblado de dos plantas estable
 
-Aprobación visual expresa del 2026-12-14 para `94260dc9`. Cierre en `adventura-6.6-stable`.
+Aprobación visual expresa del 2026-12-14 para `37475225`. Cierre en `adventura-6.6-stable`.
 
 - Cerradas las paredes bajas de ambas estancias y señalado el acceso principal con un umbral de un metatile y felpudo.
 - Representadas las puertas entre plantas como puertas de madera con el ciclo original de apertura y cierre.

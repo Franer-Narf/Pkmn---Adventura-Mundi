@@ -1,6 +1,6 @@
 # 7.5 — Consola doméstica de IV y EV
 
-Base de implementación `2ee8fe97` con `adventura-7.4-stable` en `79fc5d74`. El cierre automático de 7.5 se aplica por la autorización del 2026-12-18 y por la validación del editor existente. 7.6 queda pendiente de autorización.
+Base de implementación `1272635a` con `adventura-7.4-stable` en `d81fe785`. El cierre automático de 7.5 se aplica por la autorización del 2026-12-18 y por la validación del editor existente. 7.6 queda pendiente de autorización.
 
 ## Acceso y edición
 

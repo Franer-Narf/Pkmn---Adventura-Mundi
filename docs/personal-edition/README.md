@@ -21,4 +21,6 @@ Los informes de cada función, como [POKEATHLON.md](POKEATHLON.md) o [ISLA_PRIVA
 
 ## Datos personales
 
+El 26 de diciembre de 2026, por decisión de Franer, se reescribió el historial de `main` para quitar el correo de los commits y los datos personales de las versiones antiguas de los documentos. Los archivos del juego son los mismos en cada commit, pero cambian los identificadores. Los que citan estos documentos son ya los nuevos. Los registros `phase*` conservan los antiguos.
+
 El repositorio es público. «censurado» y «censurada» sustituyen a los datos personales, y donde nombran a un personaje se refieren a los que solo aparecen con un nombre propio concreto. Las menciones antiguas al «remoto privado» son de cuando se escribieron.

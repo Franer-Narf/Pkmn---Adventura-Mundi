@@ -2,7 +2,7 @@
 
 ## Cierre estable
 
-El usuario aprobó visualmente `acbbd6ad` el 2026-12-14. `adventura-7.1-stable` conserva el código, los datos, los gráficos y los artefactos de ese candidato. El cierre añade el registro de aprobación y reutiliza la compilación validada. D-04 queda resuelta en dimensiones, distribución y conexión de la parcela. La función del pozo y las subtareas 7.2–7.9 siguen pendientes.
+El usuario aprobó visualmente `7ecfebc9` el 2026-12-14. `adventura-7.1-stable` conserva el código, los datos, los gráficos y los artefactos de ese candidato. El cierre añade el registro de aprobación y reutiliza la compilación validada. D-04 queda resuelta en dimensiones, distribución y conexión de la parcela. La función del pozo y las subtareas 7.2–7.9 siguen pendientes.
 
 - Verificación final de la ROM sobre los archivos de salida. SHA-256 `8d2b79f0227e3ea38263b96ec85f955bfdbb6e1bf9abf195503922ca85df739e`. ELF `8f52bc1ea39d391337f1d2d4dcdc2a268f8116c30951aa0bb185739962f80d78`. Mapa de enlace `d0ba6d573d5e5188b5877152cdcf2e91a6aa1d949b5f4eba419283ddce7d0897`.
 - ROM enlazada 23.175.580 B, EWRAM 239.484 B e IWRAM 28.204 B. Guardado v16/AMND sin bytes añadidos. Se verificaron 28 posiciones accesibles, la puerta y el tejado, 24/24 comprobaciones del recorrido en mGBA, ABI 63/63 y exclusión de Arceus 18/18. Se reutilizan las comprobaciones de recuperación y de compatibilidad de las revisiones anteriores.
@@ -10,13 +10,13 @@ El usuario aprobó visualmente `acbbd6ad` el 2026-12-14. `adventura-7.1-stable` 
 
 ## Sombreado de la fachada posterior
 
-Candidato local `adventura-7.1-parcela-sombras-WIP`, sobre `bc5ff89b`. En ambos laterales se usaron tonos de teja y piedra de la propia paleta para aclarar el contorno oscuro. La comparación del mapa renderizado limita los cambios a 488 píxeles de los dos bordes. Se conservan la huella gráfica de seis filas, el mapa jugable, los accesos del huerto y las paletas. Se reutilizan las definiciones de metatiles existentes.
+Candidato local `adventura-7.1-parcela-sombras-WIP`, sobre `b9483163`. En ambos laterales se usaron tonos de teja y piedra de la propia paleta para aclarar el contorno oscuro. La comparación del mapa renderizado limita los cambios a 488 píxeles de los dos bordes. Se conservan la huella gráfica de seis filas, el mapa jugable, los accesos del huerto y las paletas. Se reutilizan las definiciones de metatiles existentes.
 
 Compilación incremental. ROM enlazada 23.175.580 B (+96 B), EWRAM 239.484 B e IWRAM 28.204 B. El coste de guardado y la cantidad de metatiles se mantienen. Verificadores de la isla y la parcela superados y 24/24 comprobaciones del recorrido en mGBA. Comparativa, mapa y captura real en `/workspace/shared/Adventura-7.1-Sombras/`. Pendiente de aprobación visual.
 
 ## Altura de la fachada y acceso a los bancales
 
-Candidato local `adventura-7.1-parcela-altura-WIP`, sobre `6fab1251`. La fachada posterior recupera la huella gráfica de **9 × 6 metatiles** de la principal aprobada. El tejado gana dos filas y conserva la inclinación, los aleros de teja y la chimenea de piedra. La chimenea queda a la izquierda al mirar la cara opuesta del chalet. El mapa jugable sigue en **20 × 16**. Las dos filas añadidas solo se dibujan en el margen norte, que es intransitable. Por eso el plano completo con el margen mide 320 × 288 px. La puerta, el pozo y las cuatro superficies de cultivo conservan los metatiles y coordenadas del candidato anterior.
+Candidato local `adventura-7.1-parcela-altura-WIP`, sobre `261bb6cf`. La fachada posterior recupera la huella gráfica de **9 × 6 metatiles** de la principal aprobada. El tejado gana dos filas y conserva la inclinación, los aleros de teja y la chimenea de piedra. La chimenea queda a la izquierda al mirar la cara opuesta del chalet. El mapa jugable sigue en **20 × 16**. Las dos filas añadidas solo se dibujan en el margen norte, que es intransitable. Por eso el plano completo con el margen mide 320 × 288 px. La puerta, el pozo y las cuatro superficies de cultivo conservan los metatiles y coordenadas del candidato anterior.
 
 Cada bancal tiene un perímetro continuo de un metatile, libre de vegetación y conectado con el chalet. Al oeste y este de los bancales inferiores se abrieron ocho casillas, en X 1 y X 18, Y 8–11. Los árboles cercanos ocupan ahora la columna exterior y se retiraron flores o arbustos de las franjas de aproximación. Se mantienen las 28 posiciones y las 24 casillas despejadas del prado, con 118 casillas de paso conectadas en total.
 
@@ -24,7 +24,7 @@ Cada bancal tiene un perímetro continuo de un metatile, libre de vegetación y 
 - Se comprobó el perímetro de cada bancal con todas las posiciones de plantación bloqueadas por la colisión del suelo. Se conservan las pruebas anteriores de acceso con propiedad y de regresión del chalet que mantienen sus dependencias.
 - ROM enlazada **23.175.484 B** (+496 B). EWRAM 239.484 B, IWRAM 28.204 B y guardado v16/AMND sin variación. El tejado usa 36 B de disposición para el margen. Rustboro pasó de 488 a 500 metatiles y de 71 a 81 posiciones gráficas añadidas respecto a 6.9. Paletas y muestras de heap, sprites, OAM y tareas conservadas.
 
-Compilación incremental con `make modern -j8`. Repetir PrivateGarden.lua con los pasos de reproducción de esta ficha. Para el caso `art-legacy` se usaron los primeros 131.072 B del guardado final del recorrido en `6fab1251`.
+Compilación incremental con `make modern -j8`. Repetir PrivateGarden.lua con los pasos de reproducción de esta ficha. Para el caso `art-legacy` se usaron los primeros 131.072 B del guardado final del recorrido en `261bb6cf`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -36,7 +36,7 @@ Comparativa de altura, plano de accesos y capturas reales en `/workspace/shared/
 
 ## Revisión gráfica del candidato
 
-Candidato local `adventura-7.1-parcela-revision-WIP`, sobre `e5e6cc92`. Reutiliza el dibujo de las tejas, las contraventanas, los cristales y la hoja de la fachada principal aprobada en 6.5. La piedra trasera forma hiladas continuas con esquinas y zócalo. Las cuatro jardineras se dibujan en una capa sobre la piedra, conservando el color de los cristales. La puerta de un metatile conserva su comportamiento, coordenadas y animación de campo. Su imagen cerrada coincide píxel a píxel con el primer fotograma.
+Candidato local `adventura-7.1-parcela-revision-WIP`, sobre `565df032`. Reutiliza el dibujo de las tejas, las contraventanas, los cristales y la hoja de la fachada principal aprobada en 6.5. La piedra trasera forma hiladas continuas con esquinas y zócalo. Las cuatro jardineras se dibujan en una capa sobre la piedra, conservando el color de los cristales. La puerta de un metatile conserva su comportamiento, coordenadas y animación de campo. Su imagen cerrada coincide píxel a píxel con el primer fotograma.
 
 Los bancales usan seis combinaciones de cuadrantes de tierra y césped de los metatiles 0x14B–0x14D de GeneralNight. 0x14C es el metatile de tierra fértil que usa la Ruta 104. El gráfico original forma las superficies de 3 × 2 y 4 × 2, con bordes invertidos al sur. Las seis combinaciones son decorativas y las 28 casillas siguen siendo sólidas y accesibles desde sus aproximaciones. El mapa mantiene 20 × 16 y su pozo conserva los mismos metatiles y píxeles.
 
@@ -59,7 +59,7 @@ Mapa, comparativas y capturas reales en `/workspace/shared/Adventura-7.1-Revisio
 
 ## Primer candidato — referencia histórica
 
-Candidato para aprobación visual sobre `e4099e67` (`adventura-6.9-stable`). Hoenn, Isla Privada. La parcela forma parte del chalet adquirido y reutiliza sus dos banderas de propiedad. El mapa es explorable y conserva al acompañante ordinario.
+Candidato para aprobación visual sobre `9aeedc99` (`adventura-6.9-stable`). Hoenn, Isla Privada. La parcela forma parte del chalet adquirido y reutiliza sus dos banderas de propiedad. El mapa es explorable y conserva al acompañante ordinario.
 
 ## Mapa y accesos
 

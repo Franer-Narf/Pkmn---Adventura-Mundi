@@ -72,7 +72,7 @@ RF-25 queda acreditado para las 28 posiciones de cultivo, su persistencia y el u
 | 6.2 Banco desde PC, ingresos y retiradas | Completada en alcance dirigido. O-08 y V32-P05 acreditados. RF-26 parcial. |
 | 6.3 Diseño, ubicación y acceso a la isla | Completada en alcance dirigido con aprobación visual expresa. Exterior de 92 × 80, navegación y retorno probados. Referencia `adventura-6.3-redisenio-stable`. RF-11 y D-04 parciales. |
 | 6.4 Compra y acceso a la isla | Completada en alcance dirigido. Adquisición atómica por 50.000.000 ₽, ferri gratuito desde Calagua para propietarios y guardado v16/AMND. RF-11 parcial hasta el chalet. |
-| 6.5 Compra y construcción instantánea del chalet | Completada en alcance dirigido. Fachada de `5a6891d6` aprobada expresamente, con cierre en `adventura-6.5-stable`. |
+| 6.5 Compra y construcción instantánea del chalet | Completada en alcance dirigido. Fachada de `37ecef2f` aprobada expresamente, con cierre en `adventura-6.5-stable`. |
 | 6.6 Chalet amueblado de dos plantas | Completada en alcance dirigido y aprobada visualmente en `adventura-6.6-stable`. Dos plantas amuebladas y conectadas mediante puertas animadas. |
 | 6.7 Cama matrimonial y PC doméstico | Completada en alcance dirigido en `adventura-6.7-stable`. RF-13 acreditado. RF-26 incluye el acceso doméstico. |
 | 6.8 Bases secretas originales y coexistencia con la vivienda | Completada en alcance dirigido en `adventura-6.8-stable`. RF-12 acreditado en la ROM de 6.7. |

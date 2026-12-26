@@ -1,6 +1,6 @@
 # 9.2 — Colección en solitario
 
-La base de implementación es `76003633`, que retiró el acceso remoto al PC. La referencia de auditoría es `adventura-9.1-stable` (`c007d02a`). El alcance es RF-15, RF-36, V32-13, O-12 y P-01.
+La base de implementación es `66ada59d`, que retiró el acceso remoto al PC. La referencia de auditoría es `adventura-9.1-stable` (`cb66bced`). El alcance es RF-15, RF-36, V32-13, O-12 y P-01.
 
 ## Encuentros
 
@@ -107,13 +107,13 @@ El inventario generado separa las formas del plantel necesario. Acredita nueve d
 
 La preparación instrumental configuró el equipo, las condiciones argumentales, el reloj y los puntos de partida. La prueba de Jirachi visitó mapas de Johto y Kanto mediante una transición de mapa instrumental. El transporte se ejecutó por sus rutas de juego en las suites de acceso internacional y ferri. Las tablas enlazadas acreditan las nueve incorporaciones de campo. La captura de Wooper se ejecutó de principio a fin mediante DexNav y Meditite se verificó en el visor. No se repitió la captura manual de cada forma en cada hábitat.
 
-La prueba amplia heredada `TohjoCelebi` conserva 9/11 tanto en `76003633` como en la ROM final. Sus dos pasos de seguimiento por Tohjo presentan el mismo bloqueo previo al santuario. El encuentro de Celebi, su requisito de GS Ball y su captura única se verificaron por separado en el santuario. La suite exploratoria heredada `EggOnlyIslandLegends` conserva el 26/35 de 9.1, con el tramo de Isla del Sur condicionado por el estado instrumental del combate anterior. El recorrido dirigido de Latios parte de la señal de Isla del Sur en una sesión independiente.
+La prueba amplia heredada `TohjoCelebi` conserva 9/11 tanto en `66ada59d` como en la ROM final. Sus dos pasos de seguimiento por Tohjo presentan el mismo bloqueo previo al santuario. El encuentro de Celebi, su requisito de GS Ball y su captura única se verificaron por separado en el santuario. La suite exploratoria heredada `EggOnlyIslandLegends` conserva el 26/35 de 9.1, con el tramo de Isla del Sur condicionado por el estado instrumental del combate anterior. El recorrido dirigido de Latios parte de la señal de Isla del Sur en una sesión independiente.
 
 ABI 85/85, constantes 26/26, Arceus y sus 17 formas excluidos (18/18). La verificación del guardado de Jirachi leyó las generaciones 27 y 28, cada una con 14/14 sectores, formato AMND y checksum regional válido. Al invalidar la 28, los cuatro bloques de la 27 se recuperaron íntegros. La auditoría de encuentros deja cero incidencias sin clasificar. Las comprobaciones de Isla Privada conservan su blockdata, rutas, colisiones y elevaciones, la fachada, el chalet y el recorrido hasta la nueva casilla del encuentro.
 
 ## Recursos y hashes
 
-| Medida | Base `76003633` | 9.2 | Cambio |
+| Medida | Base `66ada59d` | 9.2 | Cambio |
 |---|---:|---:|---:|
 | ROM enlazada | 23.192.400 B | 23.193.728 B | +1.328 B |
 | EWRAM | 239.552 B | 239.552 B | 0 B |

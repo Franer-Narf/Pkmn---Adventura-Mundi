@@ -1,6 +1,6 @@
 # 7.7 — Ahorro automático y servicio de premios bancarios
 
-Base estable `3a19a164` (`adventura-7.6-stable`). Cierre en alcance dirigido con publicación autorizada tras la validación.
+Base estable `a7479b89` (`adventura-7.6-stable`). Cierre en alcance dirigido con publicación autorizada tras la validación.
 
 ## Comportamiento y trazabilidad
 

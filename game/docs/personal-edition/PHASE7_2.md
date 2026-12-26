@@ -2,7 +2,7 @@
 
 ## Cierre estable
 
-La aprobación visual expresa del 2026-12-18 corresponde al commit `88883a9a` (`adventura-7.2-pokemon-parcela-WIP`), sobre `4da46802` (`adventura-7.1-stable`). Se acepta el solapamiento visual ocasional de los Pokémon grandes con el movimiento y las colisiones ya acreditados. La etiqueta `adventura-7.2-stable` identifica el cierre documental de ese candidato.
+La aprobación visual expresa del 2026-12-18 corresponde al commit `30b27d1b` (`adventura-7.2-pokemon-parcela-WIP`), sobre `34eed0b3` (`adventura-7.1-stable`). Se acepta el solapamiento visual ocasional de los Pokémon grandes con el movimiento y las colisiones ya acreditados. La etiqueta `adventura-7.2-stable` identifica el cierre documental de ese candidato.
 
 Se verificaron los SHA-256 de la ROM, el ELF y el mapa de enlace contra la compilación validada. Los diez registros existentes corresponden a la misma ROM y suman 97/97 comprobaciones en mGBA. El cierre solo modifica documentación. La parcela de 20 × 16 y sus recursos mantienen la identidad de los archivos aprobados.
 

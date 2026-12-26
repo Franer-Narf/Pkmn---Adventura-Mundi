@@ -187,7 +187,7 @@ Abre un menú con cinco opciones: «Ajustar un Pokémon», «¿Qué son los IV?�
 | Inglesa | `1f86ad3b9d3a6a4bb65af7776286d4188fac3bb24630a38368563af275a9f4b9` |
 | Española | `62f17b90752a3b8bd53834d84f4b2e7ab15a1bc6a65b483b3a4e47d42088131b` |
 
-Los hashes incluyen la boda y el menú del banco (`c19f7ed6`), pero no el cambio de surf y buceo (`3a624c3d`), que llegó después. Con todo unido se repitieron las compilaciones, `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PrivateChaletStats.lua`.
+Los hashes incluyen la boda y el menú del banco (`5b89269e`), pero no el cambio de surf y buceo (`c35edf63`), que llegó después. Con todo unido se repitieron las compilaciones, `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PrivateChaletStats.lua`.
 
 ## Pokémon salvajes
 
@@ -268,9 +268,9 @@ La baya depende del día y de una semilla guardada en la partida, así que recar
 
 `PrivateIslandHome.lua` es nuevo y obligatorio. Recorre los arreglos, pesca con las tres cañas, cruza la puerta en los dos sentidos, usa cada mueble, guarda y continúa en la isla y captura las fachadas de día y de noche. Los recorridos manuales del chalet y la parcela necesitan partidas que no están en el repositorio y no se han repetido.
 
-`VerifyPrivateGarden.py` tomaba como referencia una etiqueta que no está en el repositorio remoto. Usa ahora el commit equivalente, `6fab1251`.
+`VerifyPrivateGarden.py` tomaba como referencia una etiqueta que no está en el repositorio remoto. Usa ahora el commit equivalente, `261bb6cf`.
 
-Los hashes y tamaños incluyen el arreglo de obediencia de la 10.8 (`ee990f87`), pero no su cambio posterior de textos de medallas (`99d9317e`). Con las dos cosas unidas se repitieron la compilación inglesa, `PrivateIslandHome.lua` y `check.py`.
+Los hashes y tamaños incluyen el arreglo de obediencia de la 10.8 (`1d6f1d2f`), pero no su cambio posterior de textos de medallas (`a4fd6176`). Con las dos cosas unidas se repitieron la compilación inglesa, `PrivateIslandHome.lua` y `check.py`.
 
 | Artefacto | SHA-256 |
 |---|---|

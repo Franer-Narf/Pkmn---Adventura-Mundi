@@ -1,6 +1,6 @@
 # 9.5 — Cierre de la Fase 9
 
-La Fase 9 queda acreditada en alcance dirigido. La regresión parte de `adventura-9.4-stable` (`c40c3d87`) y conserva byte por byte su ROM, ELF y mapa de enlace. El cierre añade pruebas, ajustes de oráculos de prueba y documentación. No cambia código del juego, datos, gráficos ni el formato de guardado.
+La Fase 9 queda acreditada en alcance dirigido. La regresión parte de `adventura-9.4-stable` (`deb4c76c`) y conserva byte por byte su ROM, ELF y mapa de enlace. El cierre añade pruebas, ajustes de oráculos de prueba y documentación. No cambia código del juego, datos, gráficos ni el formato de guardado.
 
 | Subtarea | Resultado y trazabilidad |
 |---|---|

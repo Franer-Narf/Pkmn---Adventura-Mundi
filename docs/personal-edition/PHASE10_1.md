@@ -44,7 +44,7 @@ La propuesta inicial atribuía a Base Hispana 14.200 palabras de Kanto y dejaba 
 
 ## Comprobador
 
-`tools/localization/check.py` compara cada texto con la última revisión inglesa (`9004ad76`). `--require 10.x` falla si a esa subtarea le quedan textos pendientes. Siempre fallan los códigos de control perdidos o inventados, los caracteres inexistentes, los finales de script ausentes, los nombres demasiado largos, las líneas de más, el inglés residual, la falta de «¿» o «¡» y las menciones excluidas de Arceus. Los textos que son iguales en ambos idiomas se justifican en `unchanged.tsv`.
+`tools/localization/check.py` compara cada texto con la última revisión inglesa (`51986151`). `--require 10.x` falla si a esa subtarea le quedan textos pendientes. Siempre fallan los códigos de control perdidos o inventados, los caracteres inexistentes, los finales de script ausentes, los nombres demasiado largos, las líneas de más, el inglés residual, la falta de «¿» o «¡» y las menciones excluidas de Arceus. Los textos que son iguales en ambos idiomas se justifican en `unchanged.tsv`.
 
 En la revisión actual no hay infracciones y todo está pendiente salvo términos que ya coinciden con el glosario (1.404 textos de 10.2 y 29 de 10.4). Doce mutaciones de control dieron el resultado esperado.
 
@@ -85,7 +85,7 @@ No se ejecutaron pruebas de emulador, porque la ROM es idéntica a la acreditada
 
 ## Reproducción
 
-Desde `game/`, con el historial que incluya `9004ad76`:
+Desde `game/`, con el historial que incluya `51986151`:
 
 ```sh
 make modern -j4

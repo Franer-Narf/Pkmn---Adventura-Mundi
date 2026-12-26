@@ -1,6 +1,6 @@
 # 8.1 — Battle Net procedural
 
-RF-16, V32-11 y O-01. Base estable `49d9697b` (`adventura-7.9-stable`). La ampliación parte del candidato `86c4da3e` (`adventura-8.1-battle-net-WIP`), que incorporó equipos completos a Nivel 50 y Little Cup. La autorización posterior completa los huecos de los formatos por tipo y excluye legendarios y singulares de todos los adversarios procedurales.
+RF-16, V32-11 y O-01. Base estable `fd7af8d2` (`adventura-7.9-stable`). La ampliación parte del candidato `426a8e2d` (`adventura-8.1-battle-net-WIP`), que incorporó equipos completos a Nivel 50 y Little Cup. La autorización posterior completa los huecos de los formatos por tipo y excluye legendarios y singulares de todos los adversarios procedurales.
 
 ## Modalidades y fuentes
 

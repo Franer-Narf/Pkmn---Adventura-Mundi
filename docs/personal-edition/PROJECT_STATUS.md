@@ -28,7 +28,7 @@ Pedida por Franer el 25 de diciembre de 2026. Añade el resto de la 4.ª generac
 
 ## Versión 2.2
 
-Pedida por Franer el 25 de diciembre de 2026 y entregada ese día desde `c6cf92f6`. Reúne los apartados siguientes hasta la 2.1, los combates sin Pokémon añadidos y los ataques acordes al nivel. Falta que Franer la pruebe. [Entrega y pruebas](REVISION_ESPANOL.md#entrega-de-la-v22)
+Pedida por Franer el 25 de diciembre de 2026 y entregada ese día desde `a4a3cf24`. Reúne los apartados siguientes hasta la 2.1, los combates sin Pokémon añadidos y los ataques acordes al nivel. Falta que Franer la pruebe. [Entrega y pruebas](REVISION_ESPANOL.md#entrega-de-la-v22)
 
 ## Opciones de cada Pokémon en círculo
 
@@ -249,19 +249,19 @@ Motor validado para los cuadros de ocho y 32 participantes. Las inscripciones, e
 
 ## 7.4 — cultivo de bayas aprobado y cerrado
 
-`adventura-7.4-stable` identifica el candidato aprobado `79fc5d74`. Las 28 posiciones de cultivo quedan acreditadas para RF-25 y D-06. El cierre documental reutiliza la compilación validada y las comprobaciones de mGBA. La consola doméstica se acredita en 7.5. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
+`adventura-7.4-stable` identifica el candidato aprobado `d81fe785`. Las 28 posiciones de cultivo quedan acreditadas para RF-25 y D-06. El cierre documental reutiliza la compilación validada y las comprobaciones de mGBA. La consola doméstica se acredita en 7.5. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
 
 ## 7.3 — interacciones individuales aprobadas y cerradas
 
-`adventura-7.3-stable` cierra la interacción individual con A y la oportunidad compartida de regalo cada 128 pasos. La aprobación visual y funcional del 2026-12-18 corresponde a `5275a62a`. Se reutilizan las 180/180 comprobaciones de mGBA de la compilación validada. El cultivo queda registrado en 7.4. [Cierre, resultados y hashes](PHASE7_3.md#cierre-estable)
+`adventura-7.3-stable` cierra la interacción individual con A y la oportunidad compartida de regalo cada 128 pasos. La aprobación visual y funcional del 2026-12-18 corresponde a `c5b06449`. Se reutilizan las 180/180 comprobaciones de mGBA de la compilación validada. El cultivo queda registrado en 7.4. [Cierre, resultados y hashes](PHASE7_3.md#cierre-estable)
 
 ## 7.2 — equipo activo en la parcela, aprobado y cerrado
 
-`adventura-7.2-stable` cierra la representación y el movimiento autónomo de hasta seis Pokémon del equipo activo en la pradera, en el alcance de RF-24 y V32-06. La aprobación visual del 2026-12-18 corresponde a `88883a9a`. Se reutilizan la compilación validada y las 97/97 comprobaciones en mGBA. Las interacciones individuales se registran en 7.3. [Cierre, resultados y hashes](PHASE7_2.md#cierre-estable)
+`adventura-7.2-stable` cierra la representación y el movimiento autónomo de hasta seis Pokémon del equipo activo en la pradera, en el alcance de RF-24 y V32-06. La aprobación visual del 2026-12-18 corresponde a `30b27d1b`. Se reutilizan la compilación validada y las 97/97 comprobaciones en mGBA. Las interacciones individuales se registran en 7.3. [Cierre, resultados y hashes](PHASE7_2.md#cierre-estable)
 
 ## 7.1 — parcela trasera aprobada y cerrada
 
-Aprobación visual expresa del 2026-12-14 para `acbbd6ad`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.4–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)
+Aprobación visual expresa del 2026-12-14 para `7ecfebc9`. La referencia `adventura-7.1-stable` conserva la parcela de 20 × 16, la fachada posterior de seis filas, el pozo lateral y las 28 posiciones con perímetros accesibles. Se acreditan 24/24 comprobaciones del recorrido en mGBA, guardado compatible y exclusión de Arceus. D-04 queda resuelta para dimensiones, distribución y conexión de la parcela. 7.4–7.9 siguen pendientes. [Alcance y pruebas](PHASE7_1.md#cierre-estable)
 
 ## Historial de candidatos de 7.1
 
@@ -299,7 +299,7 @@ RF-13 acredita la curación y el acceso doméstico al PC. RF-26 acredita su acce
 
 ## 6.6 — chalet amueblado de dos plantas completado
 
-El usuario aprobó expresamente los dos interiores de 13 × 10 de `94260dc9` el 2026-12-14. `adventura-6.6-stable` cierra la subtarea en alcance dirigido con los gráficos y el comportamiento aprobados. La planta baja tiene cierre sur, umbral en (6,9), cocina con electrodomésticos diferenciados, comedor con cuatro sillas, salón tapizado y PC sobre escritorio. En la planta alta se distinguen la cama matrimonial, dos almohadas, mesillas, armario, estanterías, escritorios y cómoda. El paso de un metatile junto al PC sigue siendo transitable.
+El usuario aprobó expresamente los dos interiores de 13 × 10 de `37475225` el 2026-12-14. `adventura-6.6-stable` cierra la subtarea en alcance dirigido con los gráficos y el comportamiento aprobados. La planta baja tiene cierre sur, umbral en (6,9), cocina con electrodomésticos diferenciados, comedor con cuatro sillas, salón tapizado y PC sobre escritorio. En la planta alta se distinguen la cama matrimonial, dos almohadas, mesillas, armario, estanterías, escritorios y cómoda. El paso de un metatile junto al PC sigue siendo transitable.
 
 Las puertas de madera entre plantas reutilizan la animación del motor en ambos sentidos. Conservan (10,1) y las llegadas en (10,2). La puerta trasera del jardín sigue cerrada. La fachada y el mapa exterior conservan exactamente los recursos aprobados. Los dos layouts interiores mantienen las colisiones y elevaciones de sus 260 casillas.
 
@@ -307,7 +307,7 @@ La compilación enlaza 23.170.796 B en ROM, 239.484 B en EWRAM y 28.204 B en IWR
 
 ## 6.6 — candidato inicial de chalet amueblado
 
-Base estable `046d3bb77d65b444873d371ffc02c721843e9397`, publicada junto con `adventura-6.5-stable` en el remoto privado `adventura`. La fachada aprobada de `5a6891d6` conserva su huella, gráficos y dimensiones.
+Base estable `0233164916755aca32e1d059af9e996973cc7964`, publicada junto con `adventura-6.5-stable` en el remoto privado `adventura`. La fachada aprobada de `37ecef2f` conserva su huella, gráficos y dimensiones.
 
 Las dos plantas tienen 13 × 10 metatiles cada una, con una zona interior útil de 11 × 7. La puerta de la isla en (48,33) abre solo para propietarios del conjunto. La planta baja reúne cocina, comedor y salón, con pasillo de un metatile y acceso frontal al PC. La planta alta ofrece el dormitorio con cama matrimonial, armario y consola. La conexión noreste utiliza puertas de un metatile y warps originales. La puerta norte central queda cerrada hasta la parcela.
 
@@ -315,17 +315,17 @@ La validación dirigida acredita acceso y navegación con acompañante, el reloj
 
 ## 6.5 — compra y construcción exterior del chalet completadas
 
-Base `175a0267a999adc40d947d5cdd7321945fd241b9` y `adventura-6.4-stable`, coincidentes con `main` en el remoto privado `adventura`. Las dos referencias de 6.3 se conservan.
+Base `b42668da6298d474e51e125823ece2bb4484eb5a` y `adventura-6.4-stable`, coincidentes con `main` en el remoto privado `adventura`. Las dos referencias de 6.3 se conservan.
 
 El puerto de Ciudad Calagua permite comprar el chalet por 50.000.000 ₽ desde el banco a quien haya superado la Liga de Hoenn y posea Isla Privada. Tras la confirmación, el exterior aparece al cargar el mapa. El ferri sigue siendo una acción separada. El edificio ocupa 9 × 6 casillas del solar de 13 × 8 y se llega por el camino original hasta su puerta de un metatile. La puerta queda cerrada hasta que exista la planta baja de 6.6.
 
 El candidato acredita 5/5 grupos C y 87/87 aserciones Lua, incluida la recuperación de la generación anterior con la isla adquirida, el solar vacío y los 50.000.000 ₽ restituidos al saldo anterior. Se reutilizan las 61/61 comprobaciones de exploración de 6.3. ABI 56/56, constantes 26/26, ambos slots, checksums y Arceus excluido 18/18. ROM enlazada 23.163.252 B, EWRAM 239.484 B e IWRAM 28.204 B. El guardado conserva v16/AMND y sus dimensiones.
 
-El usuario aprobó expresamente la fachada de `5a6891d6`. El cierre documental `adventura-6.5-stable` conserva su ROM y todos los recursos aprobados. RF-11 acredita adquisición, acceso a la isla y construcción exterior. El interior y el mobiliario corresponden a 6.6. D-04 sigue parcial hasta la parcela. Las imágenes se conservan en `/workspace/shared/Adventura-6.5/`.
+El usuario aprobó expresamente la fachada de `37ecef2f`. El cierre documental `adventura-6.5-stable` conserva su ROM y todos los recursos aprobados. RF-11 acredita adquisición, acceso a la isla y construcción exterior. El interior y el mobiliario corresponden a 6.6. D-04 sigue parcial hasta la parcela. Las imágenes se conservan en `/workspace/shared/Adventura-6.5/`.
 
 ## 6.4 — compra y acceso a Isla Privada completados en alcance dirigido
 
-Base `e6a1442e59d5a55c9ddb63f0b1e878b77f645737`, `main` y `adventura-6.3-redisenio-stable` cotejados con el remoto privado `adventura`. La etiqueta histórica `adventura-6.3-stable` permanece en `dc4517d6`.
+Base `f62a84292b2896ca06873f899635655764a8251b`, `main` y `adventura-6.3-redisenio-stable` cotejados con el remoto privado `adventura`. La etiqueta histórica `adventura-6.3-stable` permanece en `c7dee506`.
 
 Tras la Liga de Hoenn, el tablero regular del puerto de Ciudad Calagua ofrece comprar Isla Privada por 50.000.000 ₽ desde el banco. Al confirmar, el débito exacto y el registro de propiedad se completan juntos sin tocar el efectivo. La opción pasa a ofrecer viajes gratuitos al muelle de la isla en (45,68). El marinero insular regresa al puerto en (8,11). El exterior aprobado y su navegación conservan sus datos.
 
@@ -335,17 +335,17 @@ Referencia estable `adventura-6.4-stable`. RF-11 acredita adquisición y acceso.
 
 ## 6.3 — rediseño de Isla Privada completado
 
-Base de referencia `adventura-6.2-stable` (`c24a178c3fcaec044f66c8a0f258a6d1506796db`). Al reabrir la tarea, `main` y la etiqueta ya publicada `adventura-6.3-stable` coincidían con el remoto privado `adventura` en `dc4517d608c1ced1203a00ed3800c31b926db866`. Esa versión conserva el exterior anterior de 40 × 32 y su evidencia. El checkpoint local `adventura-6.3-redesign-WIP` conserva la integración y sustituye la distribución. Sobre él, `adventura-6.3-transiciones-WIP` corrige las uniones de terreno y conserva las 7.360 colisiones y elevaciones. La etiqueta local `adventura-6.3-revision-grafica-WIP` registra el acabado sobre ese checkpoint. Corrige el relieve, completa los árboles pequeños y remata la cascada y las orillas. Sobre ese punto, `adventura-6.3-piedemonte-WIP` recompone el contacto entre el bosque y las paredes de la montaña en 302 casillas bloqueadas. El checkpoint local `adventura-6.3-revision-v3-WIP` incorpora las anotaciones del documento v3 sobre los volúmenes de roca y el arbolado. El apartado 2 señala nueve montículos. Se corrigieron también las dos repeticiones del mismo montaje, los tres sectores de montaña y las incidencias A–D. La indicación posterior sustituye esa mezcla de roca y árboles en la banda marcada por una pared rocosa sobre un bosque separado. El cambio queda en `adventura-6.3-franja-norte-WIP`. Sobre ese WIP se aplicó la elección de la tercera propuesta y sus marcas con la etiqueta `adventura-6.3-fila-mixta-WIP`. El frente de roca incorpora una cueva decorativa, la línea amarilla lleva árboles grandes y la azul, compactos. Se conserva la rejilla de colisiones.
+Base de referencia `adventura-6.2-stable` (`804197c47b2588b687aab2ad6559e732a7ee3700`). Al reabrir la tarea, `main` y la etiqueta ya publicada `adventura-6.3-stable` coincidían con el remoto privado `adventura` en `c7dee506219bf9fdbe5ac896f8e1eda074d68f98`. Esa versión conserva el exterior anterior de 40 × 32 y su evidencia. El checkpoint local `adventura-6.3-redesign-WIP` conserva la integración y sustituye la distribución. Sobre él, `adventura-6.3-transiciones-WIP` corrige las uniones de terreno y conserva las 7.360 colisiones y elevaciones. La etiqueta local `adventura-6.3-revision-grafica-WIP` registra el acabado sobre ese checkpoint. Corrige el relieve, completa los árboles pequeños y remata la cascada y las orillas. Sobre ese punto, `adventura-6.3-piedemonte-WIP` recompone el contacto entre el bosque y las paredes de la montaña en 302 casillas bloqueadas. El checkpoint local `adventura-6.3-revision-v3-WIP` incorpora las anotaciones del documento v3 sobre los volúmenes de roca y el arbolado. El apartado 2 señala nueve montículos. Se corrigieron también las dos repeticiones del mismo montaje, los tres sectores de montaña y las incidencias A–D. La indicación posterior sustituye esa mezcla de roca y árboles en la banda marcada por una pared rocosa sobre un bosque separado. El cambio queda en `adventura-6.3-franja-norte-WIP`. Sobre ese WIP se aplicó la elección de la tercera propuesta y sus marcas con la etiqueta `adventura-6.3-fila-mixta-WIP`. El frente de roca incorpora una cueva decorativa, la línea amarilla lleva árboles grandes y la azul, compactos. Se conserva la rejilla de colisiones.
 
 Isla Privada pertenece a Hoenn. Su exterior de 92 × 80 incluye cinco escaleras, un solar elevado de 13 × 8, bosque, montaña inaccesible, estanque, cascada occidental y costa navegable. Llegada instrumental y regreso real a Calagua. En la compilación incremental se verificaron `PrivateIsland` 61/61, evidencia reutilizada de `PrivateIslandFerry` 10/10, ABI 56/56, constantes 26/26, ambos slots y exclusión de Arceus 18/18. ROM enlazada 23.158.036 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
-**Cierre.** Aprobación visual expresa del 13 de diciembre de 2026 sobre `d8f3288b`. La etiqueta `adventura-6.3-redisenio-stable` identifica el exterior aprobado. La etiqueta histórica `adventura-6.3-stable` conserva el exterior de 40 × 32. El cierre es documental y reutiliza la ROM validada de la fila mixta. El mapa y las capturas se conservan en `/workspace/shared/Adventura-6.3-fila-mixta/`.
+**Cierre.** Aprobación visual expresa del 13 de diciembre de 2026 sobre `bfceb57e`. La etiqueta `adventura-6.3-redisenio-stable` identifica el exterior aprobado. La etiqueta histórica `adventura-6.3-stable` conserva el exterior de 40 × 32. El cierre es documental y reutiliza la ROM validada de la fila mixta. El mapa y las capturas se conservan en `/workspace/shared/Adventura-6.3-fila-mixta/`.
 
 En el cierre de 6.3, RF-11 y D-04 quedaban parciales. La compra y el acceso normal correspondían a 6.4. Continúan pendientes `SecretBaseTerrains`, campañas completas, suite general de combate, máximos dinámicos globales y clasificación de 42 suites heredadas.
 
 ## 6.2 — banco desde PC completado en alcance dirigido
 
-Base `adventura-6.1-stable`, commit `30259ef287ec181e8130668998f21a2b3a205ca1`. Desde un PC convencional o doméstico, Banco permite abrir la cuenta, consultar ambos saldos y transferir dinero con confirmación. Las operaciones usan el guardado ordinario v16/AMND. La palabra de 6.1 y todos los offsets mantienen su representación.
+Base `adventura-6.1-stable`, commit `1db7c1663848de761735bbbc299d517725e4a7a6`. Desde un PC convencional o doméstico, Banco permite abrir la cuenta, consultar ambos saldos y transferir dinero con confirmación. Las operaciones usan el guardado ordinario v16/AMND. La palabra de 6.1 y todos los offsets mantienen su representación.
 
 Build incremental, 8/8 casos C y 231/231 aserciones Lua sobre el candidato final. Incluyen partida nueva, guardados propios de 5.9 y 6.1, ingreso y retirada en tres regiones, PC personales y domésticos, capacidades máximas y recuperación coherente de ambos saldos. ABI 56/56 y Arceus excluido 18/18. ROM enlazada 23.142.368 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
@@ -353,7 +353,7 @@ Punto estable `adventura-6.2-stable`. O-08 y V32-P05 quedan acreditados en alcan
 
 ## 6.1 — contrato bancario completado en alcance dirigido
 
-Base `adventura-5.9-stable`, commit `e0d13c3a7e3d85b36da80921be0b0c306d7daf25`. La cuenta global se representa con un `u32` al final de SaveBlock2, en 0xF30. Comienza cerrada y con saldo cero. La capacidad acreditada es de 999.999.999. El efectivo conserva su límite de 999.999.
+Base `adventura-5.9-stable`, commit `df8dd359cf7025897d30322be51a7ff27901aa43`. La cuenta global se representa con un `u32` al final de SaveBlock2, en 0xF30. Comienza cerrada y con saldo cero. La capacidad acreditada es de 999.999.999. El efectivo conserva su límite de 999.999.
 
 Build incremental y 13/13 casos C, 72/72 aserciones Lua, ABI 56/56 y exclusión de Arceus 18/18. Los guardados propios previos cargan como v16/AMND. La nueva palabra se incluye en el checksum habitual, que permitió recuperar el otro slot después de invalidar el reciente. Se validó la ruta de pausa de la Sierpe Batalla. El contrato detallado está en `AUDIT.md` y `SAVE_COMPATIBILITY.md`.
 
@@ -391,7 +391,7 @@ Se validaron el submenú real, reordenación seguida inmediatamente de guardar, 
 
 **Completada en alcance dirigido.** La Medalla Pluma de Hoenn, la Medalla Tormenta de Johto o la Medalla Trueno de Kanto habilitan Vuelo en las tres regiones. Es el único permiso de campo global. La confirmación conserva la carta de origen y comprueba destino descubierto, contexto y Pokémon compatible. Se mantienen los 24 gimnasios y sus requisitos de campaña, las Ligas y el acceso internacional. RF-20 y P-06 quedan cerrados en alcance dirigido. RF-06 y V32-P02 conservan su acreditación.
 
-Build incremental desde `21fbd2eb022e4a8561eda582d9d182c91a4846bc`, código 0. ROM enlazada **23.138.312 B** (+80 B), EWRAM **239.476 B** e IWRAM **28.204 B**. Pasaron **20/20 C** y **380/380 aserciones Lua** en 13 ejecuciones. Se verificaron viajes por ferri y hub, Continue en Kanto con la medalla de Hoenn, reconocimiento de una partida guardada por 5.4, guardado v16/AMND y exclusión de Arceus. La matriz de 18 habilidades está en `AUDIT.md`. Resultados y comandos en `TEST_PLAN.md` y `BUILD.md`.
+Build incremental desde `e6934ce978b4d7d2ea2a7e9fd92088ca747e971a`, código 0. ROM enlazada **23.138.312 B** (+80 B), EWRAM **239.476 B** e IWRAM **28.204 B**. Pasaron **20/20 C** y **380/380 aserciones Lua** en 13 ejecuciones. Se verificaron viajes por ferri y hub, Continue en Kanto con la medalla de Hoenn, reconocimiento de una partida guardada por 5.4, guardado v16/AMND y exclusión de Arceus. La matriz de 18 habilidades está en `AUDIT.md`. Resultados y comandos en `TEST_PLAN.md` y `BUILD.md`.
 
 Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar. Las subtareas 5.6–5.9 requieren autorización individual.
 
@@ -401,7 +401,7 @@ Siguen pendientes las campañas completas, la suite general de combate, los máx
 
 Se comprobó la ejecución de las 18 habilidades. Treparrocas se probó sobre dos casillas temporales en el emulador, según la decisión aprobada para los mapas publicados. Se conservaron los requisitos de medalla, la carta de origen de Vuelo y Teletransporte al último punto de cura. RF-20 queda acreditado para independencia, repertorio y ejecución. Las equivalencias generales de medallas de P-06 siguen en 5.5. V32-P02 incorpora la evidencia del submenú y las habilidades.
 
-Compilación incremental desde `d4b46b49b004137aea3efed62b218675ed20a513`, código 0. ROM enlazada **23.138.232 B** (+64 B), EWRAM **239.476 B**, IWRAM **28.204 B**. Pasaron **15/15 casos C** y **320/320 aserciones Lua** en 16 ejecuciones. Se verificaron v16/AMND, `teams[3]`, Continue, la exclusión de Arceus y los 32 extractos del maestro histórico. Consultar `AUDIT.md`, `TEST_PLAN.md`, `BUILD.md` y `MEMORY_BUDGET.md`.
+Compilación incremental desde `e667f61656bc2db6a975c0eec078e2c76254bf63`, código 0. ROM enlazada **23.138.232 B** (+64 B), EWRAM **239.476 B**, IWRAM **28.204 B**. Pasaron **15/15 casos C** y **320/320 aserciones Lua** en 16 ejecuciones. Se verificaron v16/AMND, `teams[3]`, Continue, la exclusión de Arceus y los 32 extractos del maestro histórico. Consultar `AUDIT.md`, `TEST_PLAN.md`, `BUILD.md` y `MEMORY_BUDGET.md`.
 
 Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar. Las subtareas 5.5–5.9 requieren autorización individual.
 
@@ -411,7 +411,7 @@ Siguen pendientes las campañas completas, la suite general de combate, los máx
 
 El selector sigue limitado a la carta de origen. El visor de objetivos basta para mostrar una carta específica, pero la auditoría identificó trabajo adicional de interfaz y de progresión para viajar entre campañas. Se conserva la salida original del Frente Batalla hacia Hoenn cuando el acceso internacional ya está autorizado. El desbloqueo inicial de Abedul y los ferris y el hub conservan sus rutas. RF-20 queda pendiente para 5.4 y 5.5. RF-06 conserva su cierre dirigido.
 
-Build incremental desde `fc8542746f71329ccf11a7128d6500da7dd270a9`, código 0. ROM enlazada **23.138.168 B** (−384 B), EWRAM **239.476 B**, IWRAM **28.204 B**. Pasaron **190/190 aserciones Lua** en ocho ejecuciones, la auditoría de aterrizajes **50/50** y la exclusión de Arceus **18/18**. Dos slots válidos tras guardar después del Vuelo, v16/AMND y `teams[3]` verificados. Los comandos, hashes y muestras de memoria están en `BUILD.md` y `MEMORY_BUDGET.md`.
+Build incremental desde `4fddf38a61598973625af0d45df3111f344a8633`, código 0. ROM enlazada **23.138.168 B** (−384 B), EWRAM **239.476 B**, IWRAM **28.204 B**. Pasaron **190/190 aserciones Lua** en ocho ejecuciones, la auditoría de aterrizajes **50/50** y la exclusión de Arceus **18/18**. Dos slots válidos tras guardar después del Vuelo, v16/AMND y `teams[3]` verificados. Los comandos, hashes y muestras de memoria están en `BUILD.md` y `MEMORY_BUDGET.md`.
 
 5.4–5.9 requieren autorización individual. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar.
 
@@ -419,7 +419,7 @@ Build incremental desde `fc8542746f71329ccf11a7128d6500da7dd270a9`, código 0. R
 
 **Completada en alcance dirigido.** La Bicicleta, la Bici Mach y la Bici Acro comparten la aceleración Mach y las acrobacias Acro. Se conservaron los objetos, accesos, apariencias y reglas de los carriles originales de las tres regiones. RF-06 queda cerrado en el alcance acreditado conjuntamente con 5.1. V32-P02 acredita bicicletas y sprites de Johto. Submenús y habilidades de campo quedan pendientes para sus subtareas correspondientes.
 
-La compilación incremental desde la base `4d89f57005f999db37467b516c91865d0d2d82c9`, conservando el commit documental posterior `aaf8e525`, terminó con código 0. ROM enlazada **23.138.552 B** (−960 B respecto a 5.1), EWRAM **239.476 B** e IWRAM **28.204 B** (iguales). Pasaron **306/306 aserciones** en 11 ejecuciones Lua sobre 5.2 y 9/9 en dos controles sobre 5.1. Se verificaron v16/AMND, Continue de una partida con las tres bicicletas originales y exclusión de Arceus 18/18. Evidencias y comandos en `TEST_PLAN.md` y `BUILD.md`.
+La compilación incremental desde la base `9fbabb46ca314f2f4a2baa641000f36ff79ee4a1`, conservando el commit documental posterior `96abafd2`, terminó con código 0. ROM enlazada **23.138.552 B** (−960 B respecto a 5.1), EWRAM **239.476 B** e IWRAM **28.204 B** (iguales). Pasaron **306/306 aserciones** en 11 ejecuciones Lua sobre 5.2 y 9/9 en dos controles sobre 5.1. Se verificaron v16/AMND, Continue de una partida con las tres bicicletas originales y exclusión de Arceus 18/18. Evidencias y comandos en `TEST_PLAN.md` y `BUILD.md`.
 
 5.3–5.9 requieren autorización individual. Siguen pendientes las campañas completas, la suite general de combate, los máximos dinámicos globales y las 42 suites heredadas sin clasificar.
 
@@ -427,13 +427,13 @@ La compilación incremental desde la base `4d89f57005f999db37467b516c91865d0d2d8
 
 **Completada en alcance dirigido.** La única ruta jugable independiente localizada en 4.6 era el vuelo libre de Sky Charm. Se retiraron su entrega opcional, sus controles y sus efectos exclusivos. En partidas propias anteriores, Sky Charm queda como objeto clave inerte y Continue despeja solo sus accesos de Select. El guía del hub conserva su posición y orienta sobre las rutas normales. Se conservan las bicicletas, el Vuelo tradicional, Teletransporte, las habilidades acuáticas, el acompañante, los ferris y los accesos regionales.
 
-La compilación incremental desde `0a463566086eb750ac67e9ccfb7beddf06f39f55` terminó con código 0. ROM enlazada **23.139.512 B** (−3.936 B), EWRAM **239.476 B** (−8 B), IWRAM **28.204 B** (igual). `TEST_PLAN.md` registra **236/236 aserciones Lua** en nueve ejecuciones sobre 5.1 y seis aserciones de preparación sobre 4.6. `BUILD.md` recoge hashes, comandos y mediciones. Guardado propio v16/AMND verificado con partida nueva y Continue de una partida anterior guardada con Sky Charm. Exclusión de Arceus 18/18.
+La compilación incremental desde `e38d6aafda239d15455cd046facab6be309eb70b` terminó con código 0. ROM enlazada **23.139.512 B** (−3.936 B), EWRAM **239.476 B** (−8 B), IWRAM **28.204 B** (igual). `TEST_PLAN.md` registra **236/236 aserciones Lua** en nueve ejecuciones sobre 5.1 y seis aserciones de preparación sobre 4.6. `BUILD.md` recoge hashes, comandos y mediciones. Guardado propio v16/AMND verificado con partida nueva y Continue de una partida anterior guardada con Sky Charm. Exclusión de Arceus 18/18.
 
 RF-06 queda acreditado parcialmente. La unificación funcional de bicicletas se reserva a 5.2 y cada subtarea posterior requiere autorización. Siguen pendientes las campañas completas, la suite general de combate y los máximos dinámicos globales.
 
 # Estado vigente — Fase 4 cerrada en alcance dirigido, 2026-12-06
 
-4.6 consolida RF-07, RF-08, RF-09, RF-10, RF-17, RF-21 y RF-33. Se reutilizó sin recompilar la ROM de `adventura-4.5-stable` (`5b8109cd26f18d17538d74733077991357daf29c`). El cierre consta de documentación y validación de integridad. Las pruebas dirigidas no reprodujeron ninguna regresión material y no se aplicaron correcciones funcionales.
+4.6 consolida RF-07, RF-08, RF-09, RF-10, RF-17, RF-21 y RF-33. Se reutilizó sin recompilar la ROM de `adventura-4.5-stable` (`487eaf0f1df5fe6eefabedfdf2192cb9eb3f7caa`). El cierre consta de documentación y validación de integridad. Las pruebas dirigidas no reprodujeron ninguna regresión material y no se aplicaron correcciones funcionales.
 
 En 4.6 pasaron 9 ejecuciones Lua con **123/123 aserciones** sobre esa ROM. Se reutilizaron los **24/24 casos C y 230/230 aserciones Lua** de 4.5 y las evidencias históricas aplicables de 4.1–4.4. `TEST_PLAN.md` identifica sus candidatos y el solapamiento entre fases. Se comprobó el contrato v16/AMND, incluida la lectura de los dos slots y sus checksums tras guardar, además del maestro v3.3 y sus 32 extractos.
 
@@ -451,7 +451,7 @@ Campañas completas, suite general de combate y máximos dinámicos globales sig
 
 ## Histórico de 4.5 — checkpoint interrumpido, 2026-12-06
 
-4.5 quedó en WIP por orden de parada al 4 %. Base verificada en `adventura` al comienzo, `a7efe0ead05e405f396d1c342fc419b3084259e4` y `adventura-4.4-stable`. El checkpoint incorpora el Buscapelea inicial cargado, contador universal, solicitudes temporales de 64 B más control de mapa, asociación de entrenadores a partir de sus scripts, selección de variantes y retorno independiente del combate. Las lecturas de PokéNav y Match Call pasan por las solicitudes temporales. Los campos binarios de v16/AMND conservan su disposición.
+4.5 quedó en WIP por orden de parada al 4 %. Base verificada en `adventura` al comienzo, `c4cafa3bf45707358cb2cebd6c0cc726f73bfe20` y `adventura-4.4-stable`. El checkpoint incorpora el Buscapelea inicial cargado, contador universal, solicitudes temporales de 64 B más control de mapa, asociación de entrenadores a partir de sus scripts, selección de variantes y retorno independiente del combate. Las lecturas de PokéNav y Match Call pasan por las solicitudes temporales. Los campos binarios de v16/AMND conservan su disposición.
 
 En candidatos anteriores se superaron 2/2 casos C y las ejecuciones Lua `VsSeeker-fresh` (2/2), `VsSeeker-charge` (14/14) y `VsSeeker-hoenn-obey` (12/12). La última comprobó una revancha real y escalada, victoria, vuelta al campo, dinero y retirada de la solicitud. Hubo entradas reales a combates en Johto, Kanto, cueva y gimnasio, con la resolución aún sin certificar. La última compilación incremental terminó con 23.144.552 B de ROM enlazada, 239.484 B de EWRAM y 28.204 B de IWRAM. El checkpoint incluye ediciones posteriores a esa compilación y está pendiente de compilar y validar. Las evidencias locales existentes están en `game/.cache/phase4-5/`.
 
@@ -498,19 +498,19 @@ Campañas completas, suite general de combate y máximos dinámicos globales pen
 
 # Estado vigente — 4.2 completada en alcance dirigido, 2026-12-06
 
-Base `main` en `632b74ec674bc335c07092110e3d91be7f8a28a7`, `adventura-4.1-stable`. La dificultad de entrenadores es única. Los combates abiertos sortean el 85–115 % del máximo del equipo una vez por combate. Se conservan las 42 variantes existentes de posliga y revancha ligadas a sus desbloqueos. Las modalidades de nivel fijo mantienen sus reglas por confirmación del usuario.
+Base `main` en `fdc1d5c429ecb4063d8c8f225328da7b9ff9ad36`, `adventura-4.1-stable`. La dificultad de entrenadores es única. Los combates abiertos sortean el 85–115 % del máximo del equipo una vez por combate. Se conservan las 42 variantes existentes de posliga y revancha ligadas a sus desbloqueos. Las modalidades de nivel fijo mantienen sus reglas por confirmación del usuario.
 
 Build incremental código 0. ROM enlazada **23.144.544 B** (−178.160 B respecto a 4.1), EWRAM 239.480 B e IWRAM 28.204 B. Validación C **40/40** y Lua **147/147**, incluida la regresión de 4.1. Se comprobó que una subida real a nivel 51 no vuelve a sortear a los oponentes pendientes. Guardado v16/AMND, `teams[3]` y exclusión de Arceus verificados. Comandos, hashes y límites en `BUILD.md` y `TEST_PLAN.md`. 4.3–4.6 requieren autorización individual.
 
 # Estado vigente — 4.1 completada en alcance dirigido, 2026-12-06
 
-Base `main` en `fd1199df0063b2cbede9ebac2bc46625ebc27cd6`, `adventura-3.3-stable`. Reparto permanente del 100 % a participantes aptos y del 75 % a observadores aptos, por adversario y antes de ajustes individuales. Se retiró el selector Shared Exp, se conservó el objeto sin efecto sobre el reparto y el bit antiguo quedó reservado. Exp Rate mantiene ×0,5, ×1, ×1,5 y ×2. La estructura de v16/AMND y `teams[3]` permanecen intactas.
+Base `main` en `8abeb9c95629715f5a23e7db410e28024c2c25ea`, `adventura-3.3-stable`. Reparto permanente del 100 % a participantes aptos y del 75 % a observadores aptos, por adversario y antes de ajustes individuales. Se retiró el selector Shared Exp, se conservó el objeto sin efecto sobre el reparto y el bit antiguo quedó reservado. Exp Rate mantiene ×0,5, ×1, ×1,5 y ×2. La estructura de v16/AMND y `teams[3]` permanecen intactas.
 
 Build incremental código 0. ROM enlazada 23.322.704 B (−896 B frente a la base compilada en el mismo entorno), EWRAM 239.480 B, IWRAM 28.204 B. C **17/17** (16 de EXP y 1 de Repartir Exp) y Lua **32/32** con veredictos y resultados auditados. Una partida nueva midió 65/48 puntos y la partida previa propia, tras Save/Continue con ×2, midió 129/96. Se verificaron el aprendizaje, una evolución de observador y la exclusión de Arceus 18/18. Hashes y reproducción en `BUILD.md`. El alcance de 4.2–4.6 queda pendiente de autorización individual.
 
 # Estado vigente — 3.3 y Fase 3 completadas en alcance dirigido, 2026-12-06
 
-**Punto:** `main` desde `ef0d5dec6c38eb05e414490dce8e5304190d9eaa` / `adventura-3.2-stable`; cierre de esta sesión `adventura-3.3-stable`. Maestro v3.3 intacto. 3.1, 3.2 y 3.3 completadas en el alcance acreditado; **Fase 4 pendiente de autorización, no iniciada**. No hubo cambio funcional, build ni prueba funcional nueva en 3.3.
+**Punto:** `main` desde `28c47f1d7db0284f46b19765fbb8cd26f85de21c` / `adventura-3.2-stable`; cierre de esta sesión `adventura-3.3-stable`. Maestro v3.3 intacto. 3.1, 3.2 y 3.3 completadas en el alcance acreditado; **Fase 4 pendiente de autorización, no iniciada**. No hubo cambio funcional, build ni prueba funcional nueva en 3.3.
 
 **Integridad:** `game/docs/personal-edition/phase3-3-integrity.log` confirma SHA-256 ROM `058927d2e46fd5535b928fff705f880f504bdb41e97d3a9fbde5ec05fd96cc2e`, ELF `23eeca4b08d5240fc9c4a22db8f2cf3f3cf113db139225c870ef0743e9ad43aa` y mapa `ec506aacba5168fabdc3c596d99abfeab7f86578eab6bd3781984d3f51c6db89`. Diferencia funcional 3.1→3.2 vacía. Presupuesto enlazado vigente: ROM 23.323.688 B, EWRAM 239.480 B, IWRAM 28.204 B. Guardado propio v16/AMND intacto; `teams[3]` no reasignado.
 
@@ -524,7 +524,7 @@ Las secciones siguientes son checkpoints anteriores; prevalece el estado de Fase
 
 # Estado vigente — 3.2 completada en auditoría dirigida, 2026-12-05
 
-**Punto:** `main` desde `5181b93a44a4830edf277b9e14dc55c1d7692000` / `adventura-3.1-stable`; cierre de esta sesión `adventura-3.2-stable`. Maestro v3.3 intacto. 3.1 y 3.2 completadas en alcance dirigido; **3.3 pendiente de autorización, no iniciada**. No hubo modificación funcional ni build nuevo. Se añadió únicamente `game/tools/verify_arceus_exclusion.py` como comprobación reproducible.
+**Punto:** `main` desde `05b5ac457af27fabd1764465d5403352ff6861d8` / `adventura-3.1-stable`; cierre de esta sesión `adventura-3.2-stable`. Maestro v3.3 intacto. 3.1 y 3.2 completadas en alcance dirigido; **3.3 pendiente de autorización, no iniciada**. No hubo modificación funcional ni build nuevo. Se añadió únicamente `game/tools/verify_arceus_exclusion.py` como comprobación reproducible.
 
 **Resultado RF-02:** `P_FAMILY_ARCEUS=FALSE`; ROM de 3.1 con 18/18 entradas de Arceus y formas sin HP ni número Pokédex; cero referencias directas en datos de mapas, entrenadores, Frente Batalla y encuentros; sin diálogo accesible de Arceus identificado. La Pokédex no resuelve el n.º 493 a especie habilitada. Placas, IDs, gráficos y texto Pokédex internos se conservan por sus usos compartidos o por evitar cambios innecesarios. `TESTING=1` puede activar Arceus solo en pruebas de host, no en la ROM de juego. Detalle, rutas y límites en `AUDIT.md`.
 
@@ -540,7 +540,7 @@ Las secciones siguientes son checkpoints anteriores; prevalece el estado 3.2 de 
 
 **Punto de cierre:** etiqueta local `adventura-3.1-stable` sobre el commit de esta sesión; publicar solo main y esa etiqueta en adventura.
 
-**Base:** `main` / `5fbca813d321c7e40a3b794a41ba97280e62ab25` / `adventura-2.4-stable`. Maestro v3.3 intacto; decisión posterior aprobada de huevo directo al equipo, naturaleza Seria y eclosión original en `DECISIONS.md`. 3.2 no iniciada ni autorizada. Código: `game/src/new_game.c`, `daycare.c`, `egg_hatch.c` y cabeceras `new_game.h`, `daycare.h`. Creación única al final de NewGameInitData; eclosión del patrón propio conserva EV y fija amistad 191. Sin estructura, bandera ni contador persistente nuevos.
+**Base:** `main` / `111de4c4595a54354018866f3bda0dd675a2cc9a` / `adventura-2.4-stable`. Maestro v3.3 intacto; decisión posterior aprobada de huevo directo al equipo, naturaleza Seria y eclosión original en `DECISIONS.md`. 3.2 no iniciada ni autorizada. Código: `game/src/new_game.c`, `daycare.c`, `egg_hatch.c` y cabeceras `new_game.h`, `daycare.h`. Creación única al final de NewGameInitData; eclosión del patrón propio conserva EV y fija amistad 191. Sin estructura, bandera ni contador persistente nuevos.
 
 **Build:** `game/docs/personal-edition/phase3-1-build-v1.log`, `make modern -j8` incremental, código 0. ROM SHA-256 `058927d2e46fd5535b928fff705f880f504bdb41e97d3a9fbde5ec05fd96cc2e`; ELF `23eeca4b08d5240fc9c4a22db8f2cf3f3cf113db139225c870ef0743e9ad43aa`; mapa `ec506aacba5168fabdc3c596d99abfeab7f86578eab6bd3781984d3f51c6db89`. ROM enlazada 23.323.688 B (+320); EWRAM 239.480 B, IWRAM 28.204 B (sin cambio). `SavePatch.py --check` código 0; ABI sin cambio estructural, no repetida. ROM/ELF/mapa/objetos, bundle y capturas locales conservados.
 
@@ -554,7 +554,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 # Estado vigente — 2.4 y Fase 2 completadas en alcance dirigido, 2026-12-05
 
-**Punto:** `main`, base `5da7bcce5fc8bad71269f60ac905e87b9ba5dd6c` / `adventura-2.3-stable`; cierre `adventura-2.4-stable`. La especificación maestra v3.3 permanece intacta. Fase 3 no iniciada ni autorizada. Código funcional modificado únicamente en `game/include/config/battle.h`: `B_OVERWORLD_SNOW=GEN_8`. `src/battle_util.c` ya traduce nieve exterior a granizo con esa configuración; no se cambió. Pruebas nuevas: `game/test/adventura_weather_battle.c` y `game/test/overworld/lua/AdventuraWeatherCombat.lua`.
+**Punto:** `main`, base `dea2df8062b57f2b8b0249d6c66a04e6d5c5f6aa` / `adventura-2.3-stable`; cierre `adventura-2.4-stable`. La especificación maestra v3.3 permanece intacta. Fase 3 no iniciada ni autorizada. Código funcional modificado únicamente en `game/include/config/battle.h`: `B_OVERWORLD_SNOW=GEN_8`. `src/battle_util.c` ya traduce nieve exterior a granizo con esa configuración; no se cambió. Pruebas nuevas: `game/test/adventura_weather_battle.c` y `game/test/overworld/lua/AdventuraWeatherCombat.lua`.
 
 **Build:** `make modern -j8` incremental, código 0, log `game/docs/personal-edition/phase2-4-build-v1.log`, con advertencias heredadas en módulos ajenos. ROM SHA-256 `aaaab2afa01c062c572fc4e8acc1f281956a5245eb1fc62e568e23faf33dd445`; ELF `622112200e2e0eb6d1a19964530aa3086455cd645bf2657c6ca46459d759ae05`; mapa `32a18d2dd4169ef5d4179c6976bc1341cb876b922107b56df9bd74a87e90eef8`. ROM enlazada 23.323.368 B, EWRAM 239.480 B, IWRAM 28.204 B: sin delta frente a 2.3. Guardado v16/AMND, offsets, tamaños y `teams[3]` intactos; `SavePatch.py --check` código 0. No se repitió ABI sin cambio de estructura. Bundle local `game/.cache/phase2-4-bundle-v1`; ROM, ELF, mapa, objetos, logs, fixture propia y capturas permanecen locales.
 
@@ -568,7 +568,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 # Estado vigente — 2.3 completada en pruebas dirigidas, 2026-12-05
 
-**2.3 cerrada en alcance dirigido.** Rama única `main`, base `eadd02051650ed1b53625c94059f88d75d737e6f` / `adventura-2.2-stable`; nuevo punto `adventura-2.3-stable`. La v3.3 y la decisión posterior de tiempo jugado permanecen intactas. 2.4 no se inició ni está autorizada.
+**2.3 cerrada en alcance dirigido.** Rama única `main`, base `6659e7f4296cfdae0ab5674c7603e80dd17aaee8` / `adventura-2.2-stable`; nuevo punto `adventura-2.3-stable`. La v3.3 y la decisión posterior de tiempo jugado permanecen intactas. 2.4 no se inició ni está autorizada.
 
 **Implementación:** `src/field_weather_effect.c`, `src/overworld.c` y `include/field_weather.h`. Exteriores naturales con cabecera `WEATHER_NONE` o `WEATHER_DYNAMIC` reciben un clima determinista por día lógico u64, región y periodo de 20/10 min. De 68 mapas `WEATHER_NONE` exteriores candidatos, 64 quedan elegibles; se protegen Mt. Pyre exterior, Sky Pillar exterior/cima y Jagged Pass por sus scripts/eventos meteorológicos. Los climas fijos y las imposiciones explícitas de scripts mantienen prioridad. El cambio de periodo se difiere mientras hay escena, control bloqueado o fade; si el resultado no cambia no se reinicia el efecto. Aritmética entera/CRC32 local, sin sorteo RNG general ni nuevo estado de guardado. `WEATHER_DROUGHT` representa sol intenso, `WEATHER_RAIN` lluvia y `WEATHER_SNOW` nieve; sus efectos originales se reutilizan. Combate climático y semántica nieve/granizo se validarán en 2.4, sin alterar sus reglas aquí.
 
@@ -584,7 +584,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 # Estado histórico — 2.2 completada en pruebas dirigidas, 2026-12-05
 
-**2.2 cerrada.** Rama `main`, base `83cac1e225799221ac579c89f206d7aba19fe563` / `adventura-2.1-stable`. La ROM de 2.1 ya enlazaba `UpdateTimeOfDay()` con la iluminación; no se modificó código funcional ni se compiló. La v3.3 y la decisión posterior de tiempo jugado siguen intactas. 2.3 no iniciada ni autorizada.
+**2.2 cerrada.** Rama `main`, base `5143c344d3fc728147dfd47ae17def6be3842b74` / `adventura-2.1-stable`. La ROM de 2.1 ya enlazaba `UpdateTimeOfDay()` con la iluminación; no se modificó código funcional ni se compiló. La v3.3 y la decisión posterior de tiempo jugado siguen intactas. 2.3 no iniciada ni autorizada.
 
 **Validación nueva:** `AdventuraVisualCycle.lua` 22/22 PASS: día y noche, límites 20/30 min, paleta diurna restaurada, casa y cueva sin tinte, Johto/Kanto/Hoenn, guardado y Continue nocturno. `AdventuraVisualBattle.lua` 11/11 PASS: combate salvaje real cruza el minuto 20, sigue activo, retorno a Ruta 101 con tinte nocturno. Capturas y logs locales en `game/.cache/phase2-2-visual-v2`, `game/.cache/phase2-2-visual-battle-v7` y `game/docs/personal-edition/phase2-2-visual*.log`. `AdventuraTimeScene.lua` 4/4 de 2.1 sigue vigente para no interrupción de escena Hoenn. No se repitieron 99 aserciones de 2.1. Intentos de batalla v1-v6 fallaron por preparación del caso y fixture sin equipo; v7 añadió un Pokémon desechable y pasó sin corrección del motor.
 
@@ -596,7 +596,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 # Estado histórico — 2.1 completada en pruebas dirigidas, 2026-12-05
 
-**2.1 cerrada.** Rama operativa `main`; checkpoint anterior `fa61348ff3959015e3814f77e5ad6da3d3af268e` y etiqueta WIP conservados. Nuevo punto estable `adventura-2.1-stable` (hash: `git rev-parse adventura-2.1-stable`). La especificación v3.3 permanece intacta y rige además la decisión posterior de tiempo jugado de `DECISIONS.md`. 2.2–2.4 no autorizadas; no se inició meteorología.
+**2.1 cerrada.** Rama operativa `main`; checkpoint anterior `b4ea04257fba86b6a6d59ec759fa4dd43f8aed8d` y etiqueta WIP conservados. Nuevo punto estable `adventura-2.1-stable` (hash: `git rev-parse adventura-2.1-stable`). La especificación v3.3 permanece intacta y rige además la decisión posterior de tiempo jugado de `DECISIONS.md`. 2.2–2.4 no autorizadas; no se inició meteorología.
 
 **Corrección final:** `SaveBlock2.adventuraLastDailyDay` ocupa los cuatro bytes reservados en offset 0xA4 (u32). `VAR_DAYS` permanece como vista u16. `src/clock.c` compara el día completo y procesa todo intervalo pendiente en tramos de hasta 1.000 días; saturar a 65.535 no era seguro para clima, estado de Abedul, Mirage ni rotaciones del Frente. Flags, semilla diaria, Shoal y reinicio de albaricoques se aplican una sola vez por transición procesada. El marcador interno pasa de WIP 0x4D41 a 0x4D42; al cargar una v16 propia anterior o WIP se inicializa 0xA4 desde el día lógico actual sin conceder progreso ficticio ni interpretar bytes antiguos. Los reajustes acumulados y el minuto de bayas WIP se conservan. v16/AMND, offsets, tamaños, checksums y dos slots se mantienen; `teams[3]` (156 B) no se reasignó.
 
@@ -611,7 +611,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 # Estado histórico — 2.1 WIP, interrupción por límite de recursos, 2026-12-04
 
-**2.1 implementada parcialmente y no cerrada.** Rama `main`, base WIP `9e7599918b4ceae588e372fa2ceb4ec0532ffba6`, nuevo checkpoint `adventura-2.1-wip-interrupted-20261204` (hash: `git rev-parse adventura-2.1-wip-interrupted-20261204`). Especificación v3.3 y decisión posterior de tiempo jugado intactas; 2.2 no autorizada. Código, tests y documentos conservados en el commit WIP; ROM/ELF/mapa, objetos, bundles, emulador, fixtures, cachés y logs locales permanecen ignorados por Git. No hay procesos de build/prueba activos.
+**2.1 implementada parcialmente y no cerrada.** Rama `main`, base WIP `554e89f189eff205e881e84f5a240592ff55a4ed`, nuevo checkpoint `adventura-2.1-wip-interrupted-20261204` (hash: `git rev-parse adventura-2.1-wip-interrupted-20261204`). Especificación v3.3 y decisión posterior de tiempo jugado intactas; 2.2 no autorizada. Código, tests y documentos conservados en el commit WIP; ROM/ELF/mapa, objetos, bundles, emulador, fixtures, cachés y logs locales permanecen ignorados por Git. No hay procesos de build/prueba activos.
 
 **Implementado:** servicio de tiempo de juego con día virtual 30 min (20 día/10 noche), reajuste visible 998→620 y contador lógico acumulado; RTC sintético sin hardware ni avance offline, evento diario modular, bayas al ritmo original y adaptación de temporizadores de fans/TM. Se reutilizaron bytes existentes de SaveBlock2: marcador 0x96, contador 0x98, último minuto de bayas 0xA0; cuatro bytes 0xA4 siguen reservados. v16/AMND, tamaño y offsets permanecen; `teams[3]` 156 B intactos. `src/main.c` adapta la semilla RNG a fecha sintética binaria. Archivos funcionales: `include/global.h`, `include/play_time.h`, `src/{play_time,rtc,clock,overworld,main,field_specials,trainer_fan_club,reset_rtc_screen,load_save}.c`; `test/overworld/SavePatch.py` y seis casos Lua nuevos.
 
@@ -625,7 +625,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 # Estado vigente — 2.1 WIP: viabilidad de guardado pendiente, 2026-12-04
 
-**2.1 autorizada, todavía sin implementación funcional ni validación.** Base `main` `70e719920f79a3f1a6976a7afa9e179a4a2c36ec` / `adventura-1.4-stable`; punto WIP `adventura-2.1-wip-layout-review-20261204`. Fase 1 sigue cerrada en alcance dirigido; 2.2–2.4 no iniciadas. Decisión nueva de tiempo de juego registrada en `DECISIONS.md`; maestro v3.3 intacto.
+**2.1 autorizada, todavía sin implementación funcional ni validación.** Base `main` `211eff9a0b780401c3de49bb43ec08ff6fc82663` / `adventura-1.4-stable`; punto WIP `adventura-2.1-wip-layout-review-20261204`. Fase 1 sigue cerrada en alcance dirigido; 2.2–2.4 no iniciadas. Decisión nueva de tiempo de juego registrada en `DECISIONS.md`; maestro v3.3 intacto.
 
 **Hallazgos acotados:** `src/play_time.c` incrementa los campos de SaveBlock2 a 60 VBlanks/segundo, incluso desde el bucle principal que continúa durante combate, y se detiene a 999:59:59. `src/rtc.c` usa RTC real; el fake RTC está desactivado y activarlo inserta `fakeRTC` al inicio de SaveBlock3, desplazando offsets fijados. `localTimeOffset` y `lastBerryTreeUpdate` de SaveBlock2 son `struct Time` con `days` de 16 bits con signo; `VAR_DAYS` es 16 bits. `filler_96[2]` es una reserva pequeña, pero reutilizarla sin marcar y probar migración de nuestras partidas v16 sería inseguro. `src/trainer_fan_club.c` y `src/field_specials.c` comparan directamente `playTimeHours`; reducir 998 a 620 alteraría esos temporizadores si no se adaptan. Los 156 B de `teams[3]` siguen ocupados. No se modificaron estructuras ni se ejecutaron ABI, build o pruebas.
 
@@ -635,7 +635,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 ## Histórico — Fase 1 cerrada en pruebas dirigidas, 2026-12-04
 
-**Subtarea 1.4 completada en su alcance dirigido; Fase 1 completada en ese mismo alcance.** Rama operativa `main` en Ubuntu nativo; cierre `adventura-1.4-stable`. La v3.3 normativa, v16/AMND y el layout persistente permanecen intactos. Fase 2 no iniciada ni autorizada. El checkpoint WIP `9f57c7455ebee7b15ed8216b0d89d452907b83a6` y todos los anteriores se conservan.
+**Subtarea 1.4 completada en su alcance dirigido; Fase 1 completada en ese mismo alcance.** Rama operativa `main` en Ubuntu nativo; cierre `adventura-1.4-stable`. La v3.3 normativa, v16/AMND y el layout persistente permanecen intactos. Fase 2 no iniciada ni autorizada. El checkpoint WIP `56bd4edb42706afa9071d278c97648490c3f9e45` y todos los anteriores se conservan.
 
 **Evidencia funcional:** la ROM anterior al texto final pasó siete casos dirigidos, **161/161**: entradas 11, Johto 31, Kanto 21, capacidad Johto 26, capacidad Kanto 24, retornos 35 y tren 13. El único cambio funcional posterior fue `RegionHub_Text_TourClosing`; las otras diferencias de scripts fueron comentarios. La ROM final pasó `AdventuraTourClosing.lua` **13/13**, `VERDICT` y `case-result` aprobados; captura `AdventuraTourClosing_13_tour_page_12.png` muestra «JOHTO makes a natural next stop, or you can explore KANTO.» y el recorrido termina libre en (4,13), sin cambios de equipo, cajas, identidad ni variables argumentales regionales comprobadas. La fixture usa una partida propia desechable y el Curador real; el acceso por ambas puertas ya estaba acreditado en los siete casos previos. Los intentos de fixture del tour v1 (10/13) y capturas v2/v3 se conservan como diagnóstico; v4 es el resultado final.
 
@@ -649,7 +649,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 ## Estado vigente — checkpoint WIP de 1.4, 2026-12-04
 
-**1.4 interrumpida por indicación del usuario; NO completada.** Rama única `main`, copia operativa Ubuntu nativa `/home/censurado/Proyectos/Pkmn-Adventura-Mundi`; checkpoint anterior `118a8d3924b4a90927717b9335951ca922283c75` / `adventura-1.4-wip-entry-20261204`. Nuevo punto identificable: `adventura-1.4-wip-interrupted-20261204` (commit exacto: `git rev-parse adventura-1.4-wip-interrupted-20261204`). Norma v3.3 y decisiones aprobadas intactas; Fase 2 no iniciada. No había procesos `make`, `mgba-headless` ni `NativeRunner.py` activos al detenerse.
+**1.4 interrumpida por indicación del usuario; NO completada.** Rama única `main`, copia operativa Ubuntu nativa `/home/censurado/Proyectos/Pkmn-Adventura-Mundi`; checkpoint anterior `022b0d3d8fc3146600529e0c43b8f2a99f552e2d` / `adventura-1.4-wip-entry-20261204`. Nuevo punto identificable: `adventura-1.4-wip-interrupted-20261204` (commit exacto: `git rev-parse adventura-1.4-wip-interrupted-20261204`). Norma v3.3 y decisiones aprobadas intactas; Fase 2 no iniciada. No había procesos `make`, `mgba-headless` ni `NativeRunner.py` activos al detenerse.
 
 **Código y datos funcionales ya compilados en el checkpoint anterior:** entradas del hub directas a New Bark y Pallet, alojamientos de visitantes, diálogos activos del hub adaptados a equipo global y origen Hoenn, sin escenas familiares repetidas. Scripts de Elm/Oak e iniciales originales reutilizados. El único cambio de texto posterior a la ROM probada es el cierre del tour del hub: recomienda Johto como siguiente parada y permite Kanto, sin imponer orden; además se corrigieron comentarios obsoletos. **Este cambio de texto aún NO está compilado ni probado.** Tests modificados/nuevos: `AdventuraJohtoStarter.lua`, `AdventuraKantoStarter.lua`, `AdventuraJohtoCapacity.lua`, `AdventuraKantoCapacity.lua`, `AdventuraRegionalReturn.lua`, `AdventuraMagnetTrain.lua`.
 
@@ -663,7 +663,7 @@ Las secciones siguientes preservan checkpoints anteriores; prevalece el estado 3
 
 ## Histórico — inicio de 1.4, 2026-12-04
 
-El usuario autorizó exclusivamente conectar Johto y Kanto. Base limpia `main` en `a2b95031126671162be1ff7a3f0e4bc58f6430b5` / `adventura-roadmap-v3.3-consolidated`; última ROM funcional validada de 1.3, sin build 1.4 todavía. Se conserva v16/AMND, equipo global y desbloqueo Hoenn 107/214. Primera acción: inventario acotado de entradas, profesores, iniciales y rutas; después cambios pequeños y pruebas dirigidas. **1.4 en ejecución, aún no validada**. No iniciar Fase 2.
+El usuario autorizó exclusivamente conectar Johto y Kanto. Base limpia `main` en `ca01a2789f55be7efd9f706519c0f3c0b46d5880` / `adventura-roadmap-v3.3-consolidated`; última ROM funcional validada de 1.3, sin build 1.4 todavía. Se conserva v16/AMND, equipo global y desbloqueo Hoenn 107/214. Primera acción: inventario acotado de entradas, profesores, iniciales y rutas; después cambios pequeños y pruebas dirigidas. **1.4 en ejecución, aún no validada**. No iniciar Fase 2.
 
 **Checkpoint de validación inicial:** llegada del hub directa a New Bark y Pallet, sin pasar por las habitaciones familiares; alojamientos de visitantes y diálogos activos del hub adaptados. Build incremental `make modern -j8` código 0, log `phase1-4-build-entry-v1.log`, ROM SHA-256 `9b1416b5fe3587c4cc435e2582ac56d4147422a6d5e5307e85e5c583af027116`, ELF `04e3a492c2bd276562b36dc4bfd781faf87d393338de73528f50a8c06123ac90`, mapa `a73d364c560ebd000e09fc1e6d080f6239902696dfe9da8406ae9e6d6764a022`; ROM enlazada 23.323.296 B, EWRAM 239.468 B, IWRAM 28.212 B. Bundle local `game/.cache/phase1-4-entry-bundle`. Lua `AdventuraRegionalEntry` 11/11, `AdventuraJohtoStarter` 14/14 y `AdventuraKantoStarter` 12/12, con `VERDICT` y `case-result` aprobados. Pruebas iniciales diagnosticaron dos offsets incorrectos de fixture; los logs fallidos se conservaron. No se repitieron 1.1–1.3.
 
@@ -677,7 +677,7 @@ Contradicciones aclaradas: múltiples estados WIP de 1.1/1.2 en el antiguo roadm
 
 ## Histórico — cierre de subtarea 1.3, 2026-12-03
 
-Especificación v3.3; rama única `main` en Ubuntu nativo. 1.0–1.3 completadas; **1.4 no iniciada ni autorizada**. Punto de partida de esta pasada: `3e84938cad53d2271d9f505d4432b23f80ee0ece` / `adventura-1.3-wip-interrupted-20261203`. Las entradas inferiores WIP son fotografías históricas, no el estado vigente. Cierre identificado por `adventura-1.3-stable` (resolver commit con `git rev-parse adventura-1.3-stable`). Copia Windows inactiva; única copia operativa `/home/censurado/Proyectos/Pkmn-Adventura-Mundi`.
+Especificación v3.3; rama única `main` en Ubuntu nativo. 1.0–1.3 completadas; **1.4 no iniciada ni autorizada**. Punto de partida de esta pasada: `da164e3ba9b9e1788a485093ae3bb642b767e8c2` / `adventura-1.3-wip-interrupted-20261203`. Las entradas inferiores WIP son fotografías históricas, no el estado vigente. Cierre identificado por `adventura-1.3-stable` (resolver commit con `git rev-parse adventura-1.3-stable`). Copia Windows inactiva; única copia operativa `/home/censurado/Proyectos/Pkmn-Adventura-Mundi`.
 
 **Resultado:** partida nueva arranca por presentación de Abedul, sexo/nombre y camión de Hoenn, sin selección regional ni hub inicial. Introducción femenina 20/20 y masculina 17/17; continuación masculina hasta elección real de Torchic, combate inicial, entrega en laboratorio, guardado/reinicio/Continue 44/44. Familia y Norman se verificaron en las escenas originales. El selector adicional de apariencias no se amplió en 1.3; las seis apariencias siguen en su fase futura. No se recorrió la campaña íntegra.
 
@@ -693,7 +693,7 @@ Especificación v3.3; rama única `main` en Ubuntu nativo. 1.0–1.3 completadas
 
 ## Histórico — checkpoint 1.3 interrumpido, 2026-12-03
 
-Especificación v3.3 vigente. Subtareas 1.0–1.2 cerradas; **1.3 autorizada, implementada parcialmente y NO validada ni completada**. 1.4 no iniciada. Única rama activa `main`, repositorio operativo /home/censurado/Proyectos/Pkmn-Adventura-Mundi (Ubuntu nativo); base `45d764ae4147eba1e2819ebdef14a2105668fae2` / `adventura-1.2-stable`. Este checkpoint se identifica mediante `adventura-1.3-wip-interrupted-20261203`; el commit exacto se obtiene con `git rev-parse adventura-1.3-wip-interrupted-20261203`. La copia Windows sigue inactiva. No se modificó Makefile, formato de guardado v16/AMND ni `RegionalTravelSave.teams[3]`.
+Especificación v3.3 vigente. Subtareas 1.0–1.2 cerradas; **1.3 autorizada, implementada parcialmente y NO validada ni completada**. 1.4 no iniciada. Única rama activa `main`, repositorio operativo /home/censurado/Proyectos/Pkmn-Adventura-Mundi (Ubuntu nativo); base `ce4c6909ffbc238edb8c864a9a1e6f0be7b33723` / `adventura-1.2-stable`. Este checkpoint se identifica mediante `adventura-1.3-wip-interrupted-20261203`; el commit exacto se obtiene con `git rev-parse adventura-1.3-wip-interrupted-20261203`. La copia Windows sigue inactiva. No se modificó Makefile, formato de guardado v16/AMND ni `RegionalTravelSave.teams[3]`.
 
 **Implementado, todavía sujeto a validación:** título dirige a la introducción original de Abedul, nueva partida al camión de Hoenn y escena familiar original; se suprime la elección de región y el comienzo en hub. Condición compartida: Liga Hoenn + capturadas >=107; Abedul establece bandera persistente de autorización. Ferri de Slateport, pase del hub, asistentes de Kanto/Johto y núcleo RegionalTravel comprueban el desbloqueo; la ruta doméstica del S.S. Tidal se conserva. Archivos funcionales modificados: `game/src/{main_menu,new_game,overworld,region_switch,regional_travel,item_use}.c`, `game/include/{regions,regional_travel}.h`, `game/include/constants/flags.h`, scripts de `InsideOfTruck`, laboratorio de Abedul, `SlateportCity_Harbor` y `RegionHub`. Pruebas nuevas: `game/test/{hoenn_dex_reachability.py,international_unlock.c}`, `game/test/overworld/lua/{HoennStart,HoennInternational}.lua`; generador `GenLuaSymbols.py` ajustado a la ruta de Abedul.
 
@@ -717,7 +717,7 @@ Límite de alcance: se probaron accesos a las introducciones y conservación inm
 
 ## Checkpoint histórico — 1.2 en Ubuntu nativo, 2026-12-03
 
-**Git:** `main` desde merge `510c41355c4e4c16e95db9f16eaa9bf4655d87b9`; commit de esta pasada identificado por `adventura-1.2-wip-native-validation-20261203`. Ramas/etiquetas anteriores conservadas, sin reescritura.
+**Git:** `main` desde merge `704285f3b1fb61618e522159550257f2b3db63c2`; commit de esta pasada identificado por `adventura-1.2-wip-native-validation-20261203`. Ramas/etiquetas anteriores conservadas, sin reescritura.
 
 **Ubicación operativa única:** `/home/censurado/Proyectos/Pkmn-Adventura-Mundi` (Ubuntu WSL); la copia Windows en `C:\Users\censurado\Proyectos\Pkmn - Adventura Mundi` se conserva como respaldo inactivo. Acceso desde Windows: `wsl.exe -d Ubuntu --cd /home/censurado/Proyectos/Pkmn-Adventura-Mundi -- bash`. Copia `rsync -aH` de 80.204 archivos, 1.744.681.009 bytes, con Git/ramas/etiquetas, objetos, ROM/ELF/mapa, cachés, emulador, fixtures y logs. ROM/ELF/mapa de 1.1 conservaron hashes. Git Ubuntu configurado localmente con `core.autocrlf=input`; `git ls-remote adventura main` pasó mediante gestor de credenciales Windows. Sin cambios globales.
 
@@ -734,7 +734,7 @@ Límite de alcance: se probaron accesos a las introducciones y conservación inm
 
 
 
-1.2 está autorizada pero **no validada**. Rama local `codex/phase1-2-global-team` desde `adventura-1.1-stable` (`b06cfd42526907333ece77463d2090a379dd898e`). Se cambiaron `game/src/regional_travel.c`, `game/src/region_switch.c` y `game/data/maps/RegionHub/scripts.inc`: el hub ya no deposita equipo ni exige espacio de PC, los viajes completados eligen KEEP y la captura de salida conserva identidades sin escribir `teams[3]`. Funciones heredadas de recuperación siguen en el binario pero no en las rutas activas; no se ha demostrado aún ausencia total de dependencias, por lo que los 156 B no están recuperados. No se modificó el layout v16.
+1.2 está autorizada pero **no validada**. Rama local `codex/phase1-2-global-team` desde `adventura-1.1-stable` (`1332fb163be30ffccc7dad2408e57ed5e7d0396c`). Se cambiaron `game/src/regional_travel.c`, `game/src/region_switch.c` y `game/data/maps/RegionHub/scripts.inc`: el hub ya no deposita equipo ni exige espacio de PC, los viajes completados eligen KEEP y la captura de salida conserva identidades sin escribir `teams[3]`. Funciones heredadas de recuperación siguen en el binario pero no en las rutas activas; no se ha demostrado aún ausencia total de dependencias, por lo que los 156 B no están recuperados. No se modificó el layout v16.
 
 `make modern -j8` incremental en Ubuntu WSL no terminó: permaneció varios minutos en generación de dependencias y se detuvo de forma controlada (salida 1), log `phase1-2-build.log`. `Makefile` se restauró, su diff está vacío. La ROM existente conserva SHA-256 `74f228d5d8d209b1bc55edf332e25f6b00fcfb957cf2b14296dccb55424ee303` y es de **1.1**, no de 1.2. No hay ROM, medición ni prueba dinámica válidas de 1.2. Objetos existentes y log se conservan.
 
@@ -765,7 +765,7 @@ Validación conservada: ROM propia y ABI 44/44 aprobadas; `SavePatch.py --check`
 
 **Conseguido desde el checkpoint:** `SavePatch.py --check` e inspector CLI v16/v15, código 0 tras añadir cinco offsets de warp; `SavePayloadPersistence.lua` 13/13 con Potion ×7 en PC, Potion ×9 en bolsa, correo no vacío y 11 identidades regionales, guardado en slot alterno y Continue tras reinicio. Postflight de flash confirma contador 5→6 y campos. Primer intento de guion 11/13 y ambas compilaciones interrumpidas se conservan, sin contarlos como aprobación. Fixture v14 auténtica ausente; la propuesta de aceptación alternativa en `SAVE_COMPATIBILITY.md` requiere autorización. No se repitieron builds de ROM, ABI, 50 cortes, recuperación ni rechazos ya pasados. No se inició 1.2.
 
-**Git:** repositorio integrado en la raíz, rama local `phase1-1-save-contract` desde `b30a4626dd10760b46f884047d74dcbd4b4e7962`; el commit del antiguo submódulo `25ceea8da3e9980a1944232bcab85c36e5e7e06f` consta como gitlink del commit raíz `55d625d9`. Etiqueta de entrada `adventura-1.1-wip-validation-20261202-integrated`; checkpoint de esta pasada: etiqueta local WIP `adventura-1.1-wip-20261203` (commit exacto: `git rev-parse adventura-1.1-wip-20261203`). Sin publicación. Código modificado: solo `game/test/overworld/SavePatch.py` y nueva prueba `game/test/overworld/lua/SavePayloadPersistence.lua`; documentos vivos actualizados en raíz y `game/`. Logs y fixtures nuevos permanecen locales, fuera del commit.
+**Git:** repositorio integrado en la raíz, rama local `phase1-1-save-contract` desde `a35d7914c93fcd1c4732b0f613e5dfe870e59769`; el commit del antiguo submódulo `25ceea8da3e9980a1944232bcab85c36e5e7e06f` consta como gitlink del commit raíz `96ae8f23`. Etiqueta de entrada `adventura-1.1-wip-validation-20261202-integrated`; checkpoint de esta pasada: etiqueta local WIP `adventura-1.1-wip-20261203` (commit exacto: `git rev-parse adventura-1.1-wip-20261203`). Sin publicación. Código modificado: solo `game/test/overworld/SavePatch.py` y nueva prueba `game/test/overworld/lua/SavePayloadPersistence.lua`; documentos vivos actualizados en raíz y `game/`. Logs y fixtures nuevos permanecen locales, fuera del commit.
 
 **Reanudación concreta:** comprobar `git status --short --branch`, `git rev-parse HEAD`, `git tag --points-at HEAD` y el log `game/docs/personal-edition/phase1-1-test-save-directed-slim.log`. Continuar *solo* la compilación/ejecución filtrada de `test/save.c`, aprovechando `game/build/emerald-test/` sin `make clean`. Desde `game/` en PowerShell, guardar bytes de Makefile, cambiar temporalmente únicamente la línea `PW_VERSION := $(shell test ...` por `PW_VERSION := adventura-1.1`, ejecutar `wsl.exe -d Ubuntu -- bash -lc 'make check -j8 TESTS=test/save.c TEST_SRCS="test/save.c test/test_runner.c test/test_runner_battle.c test/test_runner_args.c" > docs/personal-edition/phase1-1-test-save-resume.log 2>&1'`, y restaurar siempre los bytes originales en `finally`. El comando completo se conserva inmediatamente debajo. Verificar código de salida, casos ejecutados y `git diff -- game/Makefile` vacío. No repetir pruebas exitosas. Luego decidir sobre la v14 auténtica o solicitar aprobación expresa de la cobertura alternativa; solo entonces valorar etiqueta estable.
 
@@ -792,7 +792,7 @@ Write-Output "DIRECTED_TEST_EXIT=$testExit"
 
 ## Reanudación vigente — 2026-12-03 (1.1 en validación)
 
-- El repositorio Git fue integrado en la raíz entre sesiones: `main`/`b30a4626dd10760b46f884047d74dcbd4b4e7962` contiene el árbol del antiguo submódulo fijado en `25ceea8da3e9980a1944232bcab85c36e5e7e06f` (gitlink del commit raíz `55d625d9`). La rama local `phase1-1-save-contract` y la etiqueta **WIP integrada** `adventura-1.1-wip-validation-20261202-integrated` parten de `b30a4626`; el objeto/tag del submódulo ya no está en `.git`. Sin publicación. Las afirmaciones antiguas sobre `game/.git` son históricas.
+- El repositorio Git fue integrado en la raíz entre sesiones: `main`/`a35d7914c93fcd1c4732b0f613e5dfe870e59769` contiene el árbol del antiguo submódulo fijado en `25ceea8da3e9980a1944232bcab85c36e5e7e06f` (gitlink del commit raíz `96ae8f23`). La rama local `phase1-1-save-contract` y la etiqueta **WIP integrada** `adventura-1.1-wip-validation-20261202-integrated` parten de `a35d7914`; el objeto/tag del submódulo ya no está en `.git`. Sin publicación. Las afirmaciones antiguas sobre `game/.git` son históricas.
 - La v3.3 sigue vigente; solo 1.1 está autorizada. Código funcional, layout, ROM/ELF/mapa y bundle de la pasada anterior no se modificaron ni recompilaron en esta reanudación. `RegionalTravelSave.teams[3]` sigue intacto.
 - `test/overworld/SavePatch.py` recibió los cinco offsets `SaveBlock1` que faltaban para el inspector. `--check` e inspección CLI de una partida v16 y una v15 original terminaron con código 0; logs `phase1-1-savepatch-recheck.log` y `phase1-1-savepatch-inspector.log`. No se repitió la sonda ABI 44/44, pues no cambió ningún struct.
 - Prueba nueva `SavePayloadPersistence.lua`: fixture desechable derivada del guardado propio de `RegionalTravelStorage` con Potion ×7 en PC, Potion ×9 en bolsa, correo no vacío y 11 identidades regionales no nulas. Guardó en slot alterno y, tras reinicio/Continue, pasó **13/13** aserciones de persistencia (`phase1-1-save-payload-persistence2.log`). La clave de cifrado cambió al guardar; la cantidad de bolsa se comparó descifrada. El primer intento 11/13 no había completado el diálogo de guardar; log conservado, no se cuenta como aprobado. Base y variante están en `phase1-1-fixtures/`, con hashes en `TEST_PLAN.md`.

@@ -47,7 +47,7 @@ La lista completa en español se ha repetido después con la v2.1: [resultado](R
 
 ## Entrega de la v2.1
 
-Compilada con la [dificultad nueva](DIFICULTAD.md) (`cdd24d1a`). `adventuramundi-es-play.gba`: SHA-256 `dd1734d505c21d98503c9e19b23c5cb929acc32e47acb2c16593db14a8b68c04`.
+Compilada con la [dificultad nueva](DIFICULTAD.md) (`a90058ad`). `adventuramundi-es-play.gba`: SHA-256 `dd1734d505c21d98503c9e19b23c5cb929acc32e47acb2c16593db14a8b68c04`.
 
 | Prueba | Resultado |
 |---|---|

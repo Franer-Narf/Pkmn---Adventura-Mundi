@@ -61,7 +61,7 @@ Pedida por Franer el 26 de diciembre de 2026 como una entrega conjunta. Reúne e
 | Española de pruebas | `057f0b6f99ca66c4b667404f0e314a30e4a0f191a0381e5eeaef1601fd086bfd` |
 | Inglesa de pruebas | `c1db66b28669c533c62f4ac37ed16724decdf0afb838bba58330d3430d8a19ef` |
 
-Salen de `6ead0906`. El mismo día Franer prueba un ámbar más oscuro y vivo en los menús, lo descarta y se queda con el de esta entrega. El código de `35074635` vuelve a dar la misma ROM para jugar, byte a byte.
+Salen de `d5229a7a`. El mismo día Franer prueba un ámbar más oscuro y vivo en los menús, lo descarta y se queda con el de esta entrega. El código de `e6e44d35` vuelve a dar la misma ROM para jugar, byte a byte.
 
 | Prueba | Resultado |
 |---|---|

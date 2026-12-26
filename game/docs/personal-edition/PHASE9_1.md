@@ -1,6 +1,6 @@
 # 9.1 — Auditoría del plantel y la Pokédex
 
-Auditoría de `adventura-8.5-stable` (`95f5d4d6`). La ROM, el ELF y el mapa de enlace son los mismos que en 8.5. El cierre añade el analizador, las pruebas dirigidas y la documentación de RF-15, RF-36, V32-13, O-12 y P-01.
+Auditoría de `adventura-8.5-stable` (`88b500a5`). La ROM, el ELF y el mapa de enlace son los mismos que en 8.5. El cierre añade el analizador, las pruebas dirigidas y la documentación de RF-15, RF-36, V32-13, O-12 y P-01.
 
 ## Censo del cartucho
 

@@ -60,7 +60,7 @@ Compilación incremental desde `game/` mediante `make modern -j8`. Enlace de 23.
 
 ## 7.4 — compilación estable verificada
 
-La referencia `adventura-7.4-stable` reutiliza la compilación incremental de `79fc5d74`. Se verificaron los SHA-256 de la ROM, el ELF y el mapa de enlace. Enlace de 23.181.332 B de ROM, 239.484 B de EWRAM y 28.204 B de IWRAM. Los artefactos y guardados de mGBA permanecen en la caché local. [SHA-256 y reproducción](PHASE7_4.md#compilación-y-reproducción)
+La referencia `adventura-7.4-stable` reutiliza la compilación incremental de `d81fe785`. Se verificaron los SHA-256 de la ROM, el ELF y el mapa de enlace. Enlace de 23.181.332 B de ROM, 239.484 B de EWRAM y 28.204 B de IWRAM. Los artefactos y guardados de mGBA permanecen en la caché local. [SHA-256 y reproducción](PHASE7_4.md#compilación-y-reproducción)
 
 ## 7.1 — compilación incremental y evidencia
 
@@ -68,7 +68,7 @@ Candidato creado en Debian con el entorno compartido y `make modern -j8`. [Coman
 
 ## 6.9 — reproducción del cierre de la Fase 6
 
-Base `0c8335fa` (`adventura-6.8-stable`). Se verificó la identidad de los tres artefactos de 6.7 y 6.8. Se usó Debian 13.7 de Codex Cloud y el paquete mGBA existente. No se recompiló.
+Base `3b7a634f` (`adventura-6.8-stable`). Se verificó la identidad de los tres artefactos de 6.7 y 6.8. Se usó Debian 13.7 de Codex Cloud y el paquete mGBA existente. No se recompiló.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -109,7 +109,7 @@ Las capturas de la ejecución se conservan en /workspace/shared/Adventura-6.9/. 
 
 ## 6.8 — artefactos conservados y reproducción
 
-Base `90b535df` (`adventura-6.7-stable`). Los cambios se limitan a pruebas y documentación. Se reutilizan la ROM, el ELF y el mapa de 6.7 con identidad SHA-256 verificada.
+Base `108b1748` (`adventura-6.7-stable`). Los cambios se limitan a pruebas y documentación. Se reutilizan la ROM, el ELF y el mapa de 6.7 con identidad SHA-256 verificada.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -161,7 +161,7 @@ run_lua SecretBaseSlotRecovery --env PW_SB_CASE=restore test/overworld/lua/Secre
 
 ## 6.7 — compilación de los servicios del chalet
 
-Base `adventura-6.6-stable` (`e71eff0a`), Debian 13.7 de Codex Cloud. Desde game/, ejecutar la compilación incremental con las herramientas del proyecto.
+Base `adventura-6.6-stable` (`2e83531b`), Debian 13.7 de Codex Cloud. Desde game/, ejecutar la compilación incremental con las herramientas del proyecto.
 
 ~~~bash
 source /workspace/.adventura-tools/activate.sh
@@ -188,9 +188,9 @@ Para la prueba doméstica, extraer la flash de 131.072 B del Verify1.sav final d
 
 ## 6.6 — compilación de la revisión gráfica aprobada
 
-Cierre documental de `94260dc9` en `adventura-6.6-stable`. Se cotejaron los tres hashes del artefacto validado. Los archivos del juego son idénticos a los del candidato aprobado.
+Cierre documental de `37475225` en `adventura-6.6-stable`. Se cotejaron los tres hashes del artefacto validado. Los archivos del juego son idénticos a los del candidato aprobado.
 
-Base 3c9cde2f (adventura-6.6-interiores-WIP). Debian 13.7 de Codex Cloud. **make modern -j8** incremental desde game/ terminó con código 0 y reutilizó objetos. ROM enlazada de 23.170.796 B, EWRAM de 239.484 B e IWRAM de 28.204 B. Los mapas completos de 208 × 160 se reproducen con el renderizador de las habitaciones.
+Base f93599a3 (adventura-6.6-interiores-WIP). Debian 13.7 de Codex Cloud. **make modern -j8** incremental desde game/ terminó con código 0 y reutilizó objetos. ROM enlazada de 23.170.796 B, EWRAM de 239.484 B e IWRAM de 28.204 B. Los mapas completos de 208 × 160 se reproducen con el renderizador de las habitaciones.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -210,7 +210,7 @@ Para la recuperación, preparar la copia dañada a partir del recorrido de la co
 
 ## 6.6 — reproducción del candidato amueblado
 
-Base `046d3bb77d65b444873d371ffc02c721843e9397` (`adventura-6.5-stable`). Los hashes y recursos de referencia coinciden con el candidato aprobado de 6.5. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.168.132 B, cartucho de 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
+Base `0233164916755aca32e1d059af9e996973cc7964` (`adventura-6.5-stable`). Los hashes y recursos de referencia coinciden con el candidato aprobado de 6.5. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.168.132 B, cartucho de 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -272,7 +272,7 @@ Los cuatro casos suman 47/47 aserciones Lua y salida 0. Los PNG completos reprod
 
 ## 6.5 — reproducción del chalet aprobado
 
-Base `175a0267a999adc40d947d5cdd7321945fd241b9`. El cierre de 6.5 es documental. Los hashes de la ROM, ELF y mapa coinciden con la compilación validada del candidato aprobado `5a6891d6`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.163.252 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
+Base `b42668da6298d474e51e125823ece2bb4484eb5a`. El cierre de 6.5 es documental. Los hashes de la ROM, ELF y mapa coinciden con la compilación validada del candidato aprobado `37ecef2f`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental `make modern -j8`, salida 0. ROM enlazada 23.163.252 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -339,7 +339,7 @@ Los cinco casos finales suman 87/87 aserciones Lua y salida 0. Las capturas prov
 
 ## 6.4 — reproducción de compra, ferri y recuperación
 
-Base `e6a1442e59d5a55c9ddb63f0b1e878b77f645737`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental final desde `game/`, código 0, con reutilización de objetos. ROM enlazada 23.159.124 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
+Base `f62a84292b2896ca06873f899635655764a8251b`. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental final desde `game/`, código 0, con reutilización de objetos. ROM enlazada 23.159.124 B, cartucho 33.554.432 B, EWRAM 239.484 B e IWRAM 28.204 B.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -399,7 +399,7 @@ Los cinco casos finales suman 60/60 aserciones Lua y salida 0. El registro local
 
 ## 6.3 — reproducción del rediseño aprobado
 
-Base histórica 6.2 `c24a178c`, integración anterior `dc4517d6`. El cierre `adventura-6.3-redisenio-stable` conserva el contenido jugable aprobado de `d8f3288b`. Se cotejaron los tres hashes y la comprobación estática del mapa. La ejecución de mGBA se reutilizó por identidad de la ROM. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo y ambas tablas de Rustboro, incluidas las transiciones.
+Base histórica 6.2 `804197c4`, integración anterior `c7dee506`. El cierre `adventura-6.3-redisenio-stable` conserva el contenido jugable aprobado de `bfceb57e`. Se cotejaron los tres hashes y la comprobación estática del mapa. La ejecución de mGBA se reutilizó por identidad de la ROM. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. Compilación incremental desde `game/` con `make modern -j8`, salida 0. Se comprobó que la ROM contiene el blockdata completo y ambas tablas de Rustboro, incluidas las transiciones.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -451,7 +451,7 @@ El renderizador lee el layout, las dos capas de cada metatile y sus paletas orig
 
 ## 6.2 — compilación y reproducción bancaria
 
-Se verificó la base `30259ef287ec181e8130668998f21a2b3a205ca1` en la rama, la etiqueta y el remoto, y los tres hashes publicados de 6.1. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. `make modern -j8` incremental, código 0.
+Se verificó la base `1db7c1663848de761735bbbc299d517725e4a7a6` en la rama, la etiqueta y el remoto, y los tres hashes publicados de 6.1. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1 y mGBA 0.11.0 con Lua. `make modern -j8` incremental, código 0.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -577,7 +577,7 @@ El maestro histórico y sus 32 extractos conservan su integridad. Los artefactos
 
 ## 5.9 — cierre de la Fase 5 sobre el artefacto de 5.8
 
-Base `988d90f750565e424847167185fb6794aa41ba81`, `main` y `adventura-5.8-stable` verificados también en el remoto privado `adventura`. Debian 13.7 de Codex Cloud y mGBA 0.11.0 con Lua. Se reutilizaron ROM, ELF, mapa, herramientas y fixtures. La compilación de 5.8, GNU Arm GCC 14.2.1, fue la última del artefacto. El cierre solo modifica pruebas y documentación.
+Base `4c3f5b9ab1042e3f08881507df0cb586ab067d6a`, `main` y `adventura-5.8-stable` verificados también en el remoto privado `adventura`. Debian 13.7 de Codex Cloud y mGBA 0.11.0 con Lua. Se reutilizaron ROM, ELF, mapa, herramientas y fixtures. La compilación de 5.8, GNU Arm GCC 14.2.1, fue la última del artefacto. El cierre solo modifica pruebas y documentación.
 
 | Artefacto | SHA-256 verificado |
 |---|---|
@@ -618,7 +618,7 @@ Para verificar ambos guardados, pasar a `SavePatch.py` el `emulator/Verify1.sav`
 
 ## 5.8 — compilación de la corrección direccional
 
-Base verificada en `main`, etiqueta `adventura-5.7-stable` y remoto privado `adventura` en `5a82ccab1851695b794e5a030c63a26f2358be6b`. Los tres hashes de 5.7 coincidieron antes del cambio. Compilación incremental `make modern -j8`, código 0, reutilizando Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua.
+Base verificada en `main`, etiqueta `adventura-5.7-stable` y remoto privado `adventura` en `3315db399f94830fa79df1948403b0789c79ad04`. Los tres hashes de 5.7 coincidieron antes del cambio. Compilación incremental `make modern -j8`, código 0, reutilizando Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -657,7 +657,7 @@ Los artefactos y los resultados de la sesión se conservan localmente en `game/.
 
 ## 5.7 — compilación de interacciones naturales
 
-La rama, la etiqueta y el remoto privado `adventura` partían de `cd2c261c9d52d679d4a629454307825f2df23786`. Compilación incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. GCC Arm 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron los objetos y las cachés. El ensamblador repitió los avisos heredados de `waitstate`.
+La rama, la etiqueta y el remoto privado `adventura` partían de `3cd8e004ff58be8f57598d4b4762c7e594d6b537`. Compilación incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. GCC Arm 14.2.1, binutils 2.44, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron los objetos y las cachés. El ensamblador repitió los avisos heredados de `waitstate`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -698,7 +698,7 @@ La ROM, el mapa, el ELF, los guardados y los logs de evidencia quedan en el ento
 
 ## 5.6 — compilación de la elección del acompañante, 2026-12-07
 
-Se compararon `main`, la etiqueta `adventura-5.5-stable` y ambas referencias en el remoto privado `adventura`. Las cuatro identificaban `c8160f5a6315d43edb558b91bf93010a53a2238c`. Build incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se conservaron los objetos y las cachés. El build emitió los avisos heredados de API de equipo obsoleta y funciones de fusión sin consumidor.
+Se compararon `main`, la etiqueta `adventura-5.5-stable` y ambas referencias en el remoto privado `adventura`. Las cuatro identificaban `65b5ee041d5ddaed89fb690701b014aed74458e3`. Build incremental `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se conservaron los objetos y las cachés. El build emitió los avisos heredados de API de equipo obsoleta y funciones de fusión sin consumidor.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -756,7 +756,7 @@ Los logs, guardados, objetos, ROM y ELF se conservan localmente en `game/.cache/
 
 ## 5.5 — compilación de medallas regionales y Vuelo, 2026-12-06
 
-La rama `main`, la etiqueta `adventura-5.4-stable` y ambas referencias en el remoto privado `adventura` partían de `21fbd2eb022e4a8561eda582d9d182c91a4846bc`. Build incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos y herramientas de 5.4 con GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-5/`.
+La rama `main`, la etiqueta `adventura-5.4-stable` y ambas referencias en el remoto privado `adventura` partían de `e6934ce978b4d7d2ea2a7e9fd92088ca747e971a`. Build incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos y herramientas de 5.4 con GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-5/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -816,7 +816,7 @@ La copia extraída del guardado 5.4 descarta el sufijo RTC que añade mGBA. La R
 
 ## 5.4 — compilación de habilidades de campo, 2026-12-06
 
-La rama `main`, la etiqueta `adventura-5.3-stable` y ambas referencias en el remoto privado `adventura` partían de `d4b46b49b004137aea3efed62b218675ed20a513`. Build incremental `make modern -j8` desde `game/`, código 0, con objetos y cachés existentes en Debian 13.7 de Codex Cloud. Se usaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias de ejecución se conservan localmente en `game/.cache/phase5-4/`.
+La rama `main`, la etiqueta `adventura-5.3-stable` y ambas referencias en el remoto privado `adventura` partían de `e667f61656bc2db6a975c0eec078e2c76254bf63`. Build incremental `make modern -j8` desde `game/`, código 0, con objetos y cachés existentes en Debian 13.7 de Codex Cloud. Se usaron GCC Arm 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias de ejecución se conservan localmente en `game/.cache/phase5-4/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -877,7 +877,7 @@ Las entradas de partida nueva de `JohtoBadgeFieldMoves`, `JohtoHeadbuttTrees`, `
 
 ## 5.3 — compilación de Vuelo tradicional, 2026-12-06
 
-`main` y `adventura-5.2-stable` coincidían localmente y en el remoto privado `adventura` en `fc8542746f71329ccf11a7128d6500da7dd270a9`. Compilación incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.2, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-3/`.
+`main` y `adventura-5.2-stable` coincidían localmente y en el remoto privado `adventura` en `4fddf38a61598973625af0d45df3111f344a8633`. Compilación incremental `make modern -j8` desde `game/`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.2, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Evidencias locales en `game/.cache/phase5-3/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -928,7 +928,7 @@ Pasaron 190/190 aserciones Lua sobre 5.3 con `VERDICT`, `case-result` y código 
 
 ## 5.2 — compilación de bicicletas, 2026-12-06
 
-Se verificó `4d89f57005f999db37467b516c91865d0d2d82c9` como base de `adventura-5.1-stable` y de `main` en el remoto privado `adventura`. El `main` local incorporaba además `aaf8e525`, un registro documental que se conservó. Build incremental `make modern -j8` con código 0 en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.1, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-2/`.
+Se verificó `9fbabb46ca314f2f4a2baa641000f36ff79ee4a1` como base de `adventura-5.1-stable` y de `main` en el remoto privado `adventura`. El `main` local incorporaba además `96abafd2`, un registro documental que se conservó. Build incremental `make modern -j8` con código 0 en Debian 13.7 de Codex Cloud. Se reutilizaron los objetos de 5.1, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-2/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -995,7 +995,7 @@ Pasaron 306/306 aserciones Lua sobre 5.2 con `VERDICT`, `case-result` y código 
 
 ## 5.1 — compilación de campo, 2026-12-06
 
-La base local y remota de `main` y `adventura-4.6-stable` coincidía en `0a463566086eb750ac67e9ccfb7beddf06f39f55`. Compilación incremental desde `game/` con `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron cachés y objetos de 4.6, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-1/`.
+La base local y remota de `main` y `adventura-4.6-stable` coincidía en `e38d6aafda239d15455cd046facab6be309eb70b`. Compilación incremental desde `game/` con `make modern -j8`, código 0, en Debian 13.7 de Codex Cloud. Se reutilizaron cachés y objetos de 4.6, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Las evidencias locales quedan en `game/.cache/phase5-1/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -1057,7 +1057,7 @@ Pasaron las nueve ejecuciones dirigidas de 5.1 con **236/236 aserciones** y el e
 
 ## 4.6 — integridad y cierre dirigido de la Fase 4, 2026-12-06
 
-Se verificó `5b8109cd26f18d17538d74733077991357daf29c` en `main`, `adventura-4.5-stable` y el remoto privado `adventura`. Debian 13.7 de Codex Cloud. Se reutilizaron la ROM y el paquete Lua finales de 4.5, compilados con GNU Arm GCC 14.2.1, binutils 2.44 y newlib 4.5.0. Las reejecuciones usan mGBA 0.11.0 con Lua. 4.6 no necesitó compilar ni enlazar el juego.
+Se verificó `487eaf0f1df5fe6eefabedfdf2192cb9eb3f7caa` en `main`, `adventura-4.5-stable` y el remoto privado `adventura`. Debian 13.7 de Codex Cloud. Se reutilizaron la ROM y el paquete Lua finales de 4.5, compilados con GNU Arm GCC 14.2.1, binutils 2.44 y newlib 4.5.0. Las reejecuciones usan mGBA 0.11.0 con Lua. 4.6 no necesitó compilar ni enlazar el juego.
 
 | Artefacto 4.5 reutilizado en 4.6 | SHA-256 verificado |
 |---|---|
@@ -1111,7 +1111,7 @@ La validación de 4.6 registró **123/123 aserciones Lua** en 9 ejecuciones acep
 
 ## 4.5 — Buscapelea universal, 2026-12-06
 
-Reanudación en el checkpoint local y remoto `a1ff3a3743ec7b7221d889f010b986e33d069ecb`. Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron cachés y las herramientas, objetos y fixtures de 4.4. Los avisos del ensamblador corresponden a guiones preexistentes. Evidencias locales en `game/.cache/phase4-5/resume/`.
+Reanudación en el checkpoint local y remoto `122726a46129f6cba8cd8df2aa9c70a73959be1f`. Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con Lua. Se reutilizaron cachés y las herramientas, objetos y fixtures de 4.4. Los avisos del ensamblador corresponden a guiones preexistentes. Evidencias locales en `game/.cache/phase4-5/resume/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -1166,7 +1166,7 @@ Resultado final 24/24 C y 230/230 Lua, con `VERDICT` y `case-result`. Se conserv
 
 ## 4.4 — máquinas técnicas reutilizables, 2026-12-06
 
-Base local y remota `ff1a1ea5190c31a6ef26dfc7a5cf03b98562222f` (`adventura-4.3-stable`). Los hashes de la ROM, ELF y mapa de 4.3 coincidieron con el registro y se reutilizaron para reproducir la entrega duplicada de Semilladora. El cambio funcional requirió un build incremental `make modern -j8` desde `game/`, código 0, con las herramientas de 4.3. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron objetos y fixtures. Evidencias locales en `game/.cache/phase4-4/`.
+Base local y remota `5c32fc152305d7d8bfa1d972d51a4095c2b52551` (`adventura-4.3-stable`). Los hashes de la ROM, ELF y mapa de 4.3 coincidieron con el registro y se reutilizaron para reproducir la entrega duplicada de Semilladora. El cambio funcional requirió un build incremental `make modern -j8` desde `game/`, código 0, con las herramientas de 4.3. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron objetos y fixtures. Evidencias locales en `game/.cache/phase4-4/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -1214,7 +1214,7 @@ Pasaron 8/8 casos C y 76/76 aserciones Lua, con `VERDICT`, `case-result` y códi
 
 ## 4.3 — escalado de Pokémon salvajes, 2026-12-06
 
-Base local y remota `ac03b82a16250fd9cb6b881e44afeecc4ae2b300` (`adventura-4.2-stable`). Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron herramientas, objetos, emulador y fixtures. La compilación de fuentes registró advertencias conocidas de scripts sin cambios. Evidencias locales en `game/.cache/phase4-3/`.
+Base local y remota `e5a11ebfc360b8bf1f3685924af56b1fd6509ff4` (`adventura-4.2-stable`). Build incremental `make modern -j8` desde `game/`, código 0. Debian 13.7 de Codex Cloud, GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5.0, GNU Make 4.4.1, Python 3.12.14 y mGBA 0.11.0 con soporte Lua. Se reutilizaron herramientas, objetos, emulador y fixtures. La compilación de fuentes registró advertencias conocidas de scripts sin cambios. Evidencias locales en `game/.cache/phase4-3/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -1272,7 +1272,7 @@ Pasaron los cuatro casos C de 4.3, los cuatro de entrenadores y los dieciséis d
 
 ## 4.2 — dificultad y escalado de entrenadores, 2026-12-06
 
-Base local y remota `632b74ec674bc335c07092110e3d91be7f8a28a7` (`adventura-4.1-stable`). GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5, Debian 13 de Codex Cloud y mGBA 0.11.0 con su parche Lua. Build incremental `make modern -j8`, código 0, con objetos y herramientas reutilizados. Logs de compilación y casos bajo `game/.cache/phase4-2/`.
+Base local y remota `fdc1d5c429ecb4063d8c8f225328da7b9ff9ad36` (`adventura-4.1-stable`). GNU Arm GCC 14.2.1, binutils 2.44, newlib 4.5, Debian 13 de Codex Cloud y mGBA 0.11.0 con su parche Lua. Build incremental `make modern -j8`, código 0, con objetos y herramientas reutilizados. Logs de compilación y casos bajo `game/.cache/phase4-2/`.
 
 | Artefacto | SHA-256 |
 |---|---|
@@ -1317,7 +1317,7 @@ C: **4/4** de escalado, **20/20** de control de entrenadores y **16/16** de regr
 
 ## 4.1 — experiencia y multiplicadores, 2026-12-06
 
-Base autorizada `fd1199df0063b2cbede9ebac2bc46625ebc27cd6` (`adventura-3.3-stable`). Compilación incremental `make modern -j8` desde `game/`, código 0, con GNU Arm 14.2.1, newlib 4.5 y binutils 2.44 en Debian 13 de Codex Cloud. Se reutilizaron los objetos disponibles y se recompilaron dependencias de las cabeceras tocadas. Evidencias locales bajo `game/.cache/phase4-1/`.
+Base autorizada `8abeb9c95629715f5a23e7db410e28024c2c25ea` (`adventura-3.3-stable`). Compilación incremental `make modern -j8` desde `game/`, código 0, con GNU Arm 14.2.1, newlib 4.5 y binutils 2.44 en Debian 13 de Codex Cloud. Se reutilizaron los objetos disponibles y se recompilaron dependencias de las cabeceras tocadas. Evidencias locales bajo `game/.cache/phase4-1/`.
 
 | Artefacto | SHA-256 |
 |---|---|

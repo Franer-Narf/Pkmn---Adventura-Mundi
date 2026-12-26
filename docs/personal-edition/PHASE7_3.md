@@ -2,7 +2,7 @@
 
 ## Cierre estable
 
-La aprobación visual y funcional del 2026-12-18 corresponde a `5275a62a` (`adventura-7.3-interacciones-parcela-WIP`), sobre `e215f0c0` (`adventura-7.2-stable`). `adventura-7.3-stable` identifica el cierre documental de ese candidato. La implementación, el mapa y los recursos gráficos conservan exactamente los archivos aprobados.
+La aprobación visual y funcional del 2026-12-18 corresponde a `c5b06449` (`adventura-7.3-interacciones-parcela-WIP`), sobre `b3fc5cbd` (`adventura-7.2-stable`). `adventura-7.3-stable` identifica el cierre documental de ese candidato. La implementación, el mapa y los recursos gráficos conservan exactamente los archivos aprobados.
 
 Se verificaron los SHA-256 de la ROM, el ELF y el mapa de enlace. Los 14 registros existentes de mGBA corresponden a esa ROM y suman 180/180 comprobaciones. El cultivo de 7.4 queda pendiente de autorización expresa.
 

@@ -54,7 +54,7 @@ La consola habilita la edición inmediata con el selector y la ventana existente
 
 ## 7.4 — cierre aprobado y D-06
 
-Se aprueba publicar `79fc5d74` como `adventura-7.4-stable`. La asignación técnica mantiene los registros 125–127, los 204 B del antiguo chat inalámbrico para 25 registros y el marcador, y los 8 B de reserva libres. D-06 queda resuelta para 7.4 con las fórmulas originales de Gen 3 y la conservación de plantas maduras. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
+Se aprueba publicar `d81fe785` como `adventura-7.4-stable`. La asignación técnica mantiene los registros 125–127, los 204 B del antiguo chat inalámbrico para 25 registros y el marcador, y los 8 B de reserva libres. D-06 queda resuelta para 7.4 con las fórmulas originales de Gen 3 y la conservación de plantas maduras. [Cierre y evidencias](PHASE7_4.md#cierre-estable)
 
 ## Cierre y publicación de subtareas autorizadas
 
@@ -62,15 +62,15 @@ Desde la aprobación de 7.4, una subtarea autorizada puede cerrarse y publicarse
 
 ## 7.3 — aprobación visual y funcional de las interacciones
 
-La aprobación expresa de `5275a62a` cierra las interacciones individuales del equipo en la parcela. Para respetar las colisiones, las reacciones que recorrerían una casilla vecina se ejecutan en el sitio. El crédito de regalo se comparte con el acompañante según las reglas de 5.8. [Registro del cierre](PHASE7_3.md#cierre-estable)
+La aprobación expresa de `c5b06449` cierra las interacciones individuales del equipo en la parcela. Para respetar las colisiones, las reacciones que recorrerían una casilla vecina se ejecutan en el sitio. El crédito de regalo se comparte con el acompañante según las reglas de 5.8. [Registro del cierre](PHASE7_3.md#cierre-estable)
 
 ## 7.2 — aprobación de la representación y el movimiento
 
-La aprobación expresa de `88883a9a` acepta el solapamiento visual ocasional de los Pokémon grandes con las garantías de movimiento y colisión verificadas en la pradera. El alcance aprobado de RF-24 y V32-06 corresponde al equipo activo visible en 7.2. Las interacciones individuales siguen en 7.3. [Registro del cierre](PHASE7_2.md#cierre-estable)
+La aprobación expresa de `30b27d1b` acepta el solapamiento visual ocasional de los Pokémon grandes con las garantías de movimiento y colisión verificadas en la pradera. El alcance aprobado de RF-24 y V32-06 corresponde al equipo activo visible en 7.2. Las interacciones individuales siguen en 7.3. [Registro del cierre](PHASE7_2.md#cierre-estable)
 
 ## 7.1 — D-04, parcela trasera aprobada
 
-La aprobación visual de `acbbd6ad` fija las dimensiones de 20 × 16, la distribución y la conexión definitiva de la parcela. La puerta norte (6,1) de la planta baja comunica con (10,3) de la parcela. La fachada posterior de seis filas, los cuatro bancales con 28 posiciones accesibles y el pozo ornamental de 2 × 2 quedan en `adventura-7.1-stable`. La función del pozo corresponde a la decisión de cultivo. [Plano aprobado](PHASE7_1.md#cierre-estable)
+La aprobación visual de `7ecfebc9` fija las dimensiones de 20 × 16, la distribución y la conexión definitiva de la parcela. La puerta norte (6,1) de la planta baja comunica con (10,3) de la parcela. La fachada posterior de seis filas, los cuatro bancales con 28 posiciones accesibles y el pozo ornamental de 2 × 2 quedan en `adventura-7.1-stable`. La función del pozo corresponde a la decisión de cultivo. [Plano aprobado](PHASE7_1.md#cierre-estable)
 
 ## 6.9 — alcance del cierre y referencia de la parcela
 
@@ -86,7 +86,7 @@ La cama aplica la curación original a cada miembro del equipo activo. Preserva 
 
 ## 6.6 — acabado gráfico y puertas de los interiores aprobados
 
-La aprobación visual expresa de 2026-12-14 corresponde a `94260dc9`, base gráfica y jugable de `adventura-6.6-stable`.
+La aprobación visual expresa de 2026-12-14 corresponde a `37475225`, base gráfica y jugable de `adventura-6.6-stable`.
 
 Se conserva la distribución de los planos aprobados y se representa con madera cálida, zócalos y cierres sur con ventanas. El acceso principal de un metatile combina el umbral con el felpudo al pie del paso existente. Para las puertas entre plantas se adapta la hoja de madera de Ciudad Calagua al marco residencial y se reutiliza el ciclo nativo de apertura y cierre. La puerta central trasera queda cerrada para la futura parcela.
 
@@ -102,7 +102,7 @@ Las posiciones de uso quedan accesibles desde el suelo transitable. La cama, el 
 
 El precio del chalet es de 50.000.000 ₽. Tras superar la Liga de Hoenn y adquirir Isla Privada, el tablero de Calagua ofrece «Comprar chalet» al lado de «Isla Privada». Se elimina la fila de compra al construirlo y se mantiene el viaje gratuito. El inmueble queda terminado al confirmar y efectuar el débito. Al cargar la isla, una bandera global hace visible la fachada.
 
-El plano exterior conserva las dos plantas, piedra, tejado rojo, chimenea, contraventanas y jardineras. La fachada de `5a6891d6`, aprobada expresamente, adapta las texturas a píxel GBA con una fachada de 9 × 6 en (44,28)–(52,33) y puerta centrada en (48,33). El camino original llega a su frente en (48,34). Hasta 6.6, la puerta permanece cerrada.
+El plano exterior conserva las dos plantas, piedra, tejado rojo, chimenea, contraventanas y jardineras. La fachada de `37ecef2f`, aprobada expresamente, adapta las texturas a píxel GBA con una fachada de 9 × 6 en (44,28)–(52,33) y puerta centrada en (48,33). El camino original llega a su frente en (48,34). Hasta 6.6, la puerta permanece cerrada.
 
 Los otros planos quedan vinculados a su alcance futuro. En la planta baja, cocina y comedor al oeste y salón al este. El PC suroeste exige un pasillo de un metatile y una silla que permita interactuar. Las conexiones son al exterior por la puerta sur, a la parcela por la puerta norte central y a la planta superior por la esquina noreste, con preferencia por una puerta norte de un metatile. La planta alta conserva su puerta norte derecha de retorno al piso inferior, con la cama, los muebles y la consola según la lámina.
 
@@ -120,7 +120,7 @@ Isla Privada es una isla exterior de Hoenn. Su conexión residencial parte del p
 
 El usuario sustituye la distribución anterior por un enclave amplio, montañoso y de carácter mítico. La playa meridional conduce a praderas elevadas entre formaciones rocosas. Un bosque septentrional protege la montaña inaccesible. Surf permite explorar la costa, el estanque y el curso de agua con Cascada. Los límites marítimos utilizan agua exterior oscura con colisión local, sin cinturón perimetral de rocas. Se conservan las comprobaciones normales de especie, forma y medalla.
 
-D-04 queda parcialmente resuelta. La propuesta de 92 × 80 reserva un solar de 13 × 8 y mantiene el muelle al sur. El usuario aprobó expresamente el exterior el 13 de diciembre de 2026 sobre la revisión `d8f3288b`, con la cueva decorativa y las hileras de árboles grandes y compactos al norte. La parcela trasera será un mapa independiente conectado por la puerta trasera del chalet. Sus dimensiones, distribución y coordenadas se decidirán en la subtarea correspondiente. Se conservan las bases secretas originales. Los destinos residenciales de Vuelo y Teletransporte corresponden a su futura integración.
+D-04 queda parcialmente resuelta. La propuesta de 92 × 80 reserva un solar de 13 × 8 y mantiene el muelle al sur. El usuario aprobó expresamente el exterior el 13 de diciembre de 2026 sobre la revisión `bfceb57e`, con la cueva decorativa y las hileras de árboles grandes y compactos al norte. La parcela trasera será un mapa independiente conectado por la puerta trasera del chalet. Sus dimensiones, distribución y coordenadas se decidirán en la subtarea correspondiente. Se conservan las bases secretas originales. Los destinos residenciales de Vuelo y Teletransporte corresponden a su futura integración.
 
 ## 6.2 — acceso bancario desde el menú personal
 

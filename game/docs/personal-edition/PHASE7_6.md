@@ -1,6 +1,6 @@
 # 7.6 — Intereses bancarios
 
-Base estable `0e7e7aed` (`adventura-7.5-stable`). La autorización del 2026-12-18 incluye el cierre y publicación automáticos tras la validación. 7.7 requiere autorización para comenzar.
+Base estable `1302356d` (`adventura-7.5-stable`). La autorización del 2026-12-18 incluye el cierre y publicación automáticos tras la validación. 7.7 requiere autorización para comenzar.
 
 ## Reglas y trazabilidad
 

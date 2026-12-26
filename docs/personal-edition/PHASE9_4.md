@@ -1,6 +1,6 @@
 # 9.4 — Personalización del protagonista
 
-La base de implementación es `main` en `8d3a795d` (`adventura-9.2-stable`). 9.3 se eliminó con la retirada del PC remoto. El alcance es RF-14, RF-35 y V32-03: seis apariencias completas (Hoenn, Johto y Kanto para cada género), sin editor modular, con armario doméstico.
+La base de implementación es `main` en `294b91da` (`adventura-9.2-stable`). 9.3 se eliminó con la retirada del PC remoto. El alcance es RF-14, RF-35 y V32-03: seis apariencias completas (Hoenn, Johto y Kanto para cada género), sin editor modular, con armario doméstico.
 
 ## Apariencias y procedencia de los gráficos
 

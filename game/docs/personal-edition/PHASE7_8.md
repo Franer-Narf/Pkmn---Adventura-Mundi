@@ -2,7 +2,7 @@
 
 ## Cierre estable y regla de 100 pasos
 
-La autorización posterior recupera la eclosión del huevo inicial de Latios o Latias al completar exactamente 100 pasos válidos. La implementación parte de `ea14b956` (`adventura-7.8-guarderias-WIP`). El estado de la guardería y las reglas de crianza del checkpoint se conservan.
+La autorización posterior recupera la eclosión del huevo inicial de Latios o Latias al completar exactamente 100 pasos válidos. La implementación parte de `a19bd2e8` (`adventura-7.8-guarderias-WIP`). El estado de la guardería y las reglas de crianza del checkpoint se conservan.
 
 ### Identidad, migración y guardado
 
@@ -99,7 +99,7 @@ sha256sum pokemonworld.{gba,elf,map}
 ~~~
 
 
-Base de la validación de guarderías `a100b4dc` (`adventura-7.7-stable`). El cierre incorpora la regla de 100 pasos autorizada después del checkpoint.
+Base de la validación de guarderías `8915d35b` (`adventura-7.7-stable`). El cierre incorpora la regla de 100 pasos autorizada después del checkpoint.
 
 ## RF-37 y V32-08
 
