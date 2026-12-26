@@ -2,6 +2,13 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, "HoennStarter")
+-- PW_STARTER_EGG=1 plays the names that bring the special Egg. Any other name starts with no Pokémon.
+local EGGS = os.getenv("PW_STARTER_EGG") == "1" and 1 or 0
+local STARTER = S.gParties + EGGS * S.Pokemon.size
+F.starterEgg = EGGS == 1
+local function partyIsRight()
+  return F.r8(S.gPartiesCount) == EGGS + 1 and (EGGS == 0 or F.r8(S.gParties + 19) & 4 ~= 0) and F.r8(STARTER + 19) & 4 == 0
+end
 
 F.run(function()
   local reached = F.boot(25, true)
@@ -9,7 +16,7 @@ F.run(function()
     "map="..F.grp().."/"..F.mapn())
   if not reached then F.finish(); return end
   F.check("new game records Hoenn active region", F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3)
-  F.check("new game begins with only the special egg", F.r8(S.gPartiesCount)==1 and (F.r8(S.gParties+19)&4)~=0)
+  F.check("only the named player begins with the special egg", F.r8(S.gPartiesCount)==EGGS and (F.r8(S.gParties+19)&4)==4*EGGS)
   F.shot("hoenn_truck")
   F.idle(1100)
   F.check("truck introduction releases player", F.ensureFree())
@@ -138,7 +145,7 @@ F.run(function()
   F.L(string.format("after choosing starter cb2=%08X party=%d battlers=%d battleSpecies=%d",
     F.cb2(),F.r8(S.gPartiesCount),F.battlers(),F.r16(S.gBattleMons)))
   F.check("traditional starter is Torchic in first battle",
-    F.r8(S.gPartiesCount)==2 and F.r16(S.gBattleMons)==255)
+    F.r8(S.gPartiesCount)==EGGS+1 and F.r16(S.gBattleMons)==255)
   F.check("Birch rescue stays a wild tutorial with a level 2 Zigzagoon",
     F.battleFlags() & (1 << 4) ~= 0 and F.battleFlags() & (1 << 3) == 0
     and F.r8(S.gParties + 6 * S.Pokemon.size + S.Pokemon.level) == 2)
@@ -150,7 +157,7 @@ F.run(function()
     F.grp(),F.mapn(),F.outcome(),F.r8(S.gPartiesCount)))
   F.check("first battle is won",F.outcome()==1)
   F.check("first rescue battle leads to Birch lab",F.grp()==1 and F.mapn()==4)
-  F.check("egg and starter remain in global party",F.r8(S.gPartiesCount)==2 and (F.r8(S.gParties+19)&4)~=0 and (F.r8(S.gParties+100+19)&4)==0)
+  F.check("the starter, and the egg if any, remain in global party",partyIsRight())
   local yesno=0
   for _=1,160 do
     local labState=F.r16(F.sb1()+S.SaveBlock1.vars+(0x4084-0x4000)*2)
@@ -168,7 +175,7 @@ F.run(function()
   local labState=F.r16(F.sb1()+S.SaveBlock1.vars+(0x4084-0x4000)*2)
   F.L(string.format("lab state=%d yesno=%d lock=%d",labState,yesno,F.r8(S.sLockFieldControls)))
   F.check("Birch gives starter and directs first Hoenn campaign",labState>=3 and F.r8(S.sLockFieldControls)==0)
-  F.check("egg and starter stay in party after delivery",F.r8(S.gPartiesCount)==2 and (F.r8(S.gParties+19)&4)~=0)
+  F.check("the starter, and the egg if any, stay in party after delivery",partyIsRight())
   local before={}
   for i=0,199 do before[i]=F.r8(S.gParties+i) end
   F.press("Start",2);F.idle(60)
@@ -184,9 +191,9 @@ F.run(function()
       and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16
       and F.r8(F.sb2()+0xF2C)==65 and F.r8(F.sb2()+0xF2D)==77
       and F.r8(F.sb2()+0xF2E)==78 and F.r8(F.sb2()+0xF2F)==68)
-    local same=F.r8(S.gPartiesCount)==2
+    local same=partyIsRight()
     for i=0,199 do if before[i]~=F.r8(S.gParties+i) then same=false;break end end
-    F.check("Continue preserves egg and starter byte-for-byte",same)
+    F.check("Continue preserves the party byte-for-byte",same)
   end
   F.shot("starter_continue")
   F.finish()

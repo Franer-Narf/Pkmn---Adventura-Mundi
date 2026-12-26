@@ -63,7 +63,6 @@ F.run(function()
   F.w8(addr, F.r8(addr) | (1 << (badge & 7)))
   assert(N.giveMon({ species = C.SPECIES_CHIKORITA, level = 100,
     moves = { C.MOVE_CUT, C.MOVE_TACKLE, C.MOVE_RAZOR_LEAF, C.MOVE_SYNTHESIS } }), 'fixture Cut user')
-  N.setMetLevel(0, 5)
   N.knowMove(C.MOVE_CUT, C.TYPE_NORMAL, 50)
   N.knowMove(C.MOVE_TACKLE, C.TYPE_NORMAL, 40)
   N.knowMove(C.MOVE_RAZOR_LEAF, C.TYPE_GRASS, 55)

@@ -69,7 +69,7 @@ and `--resume-dir` naming that previous case directory; new evidence stays separ
 ### Concessions (what is not natural play)
 
 - **Party.** A Lv100 Mewtwo, Rayquaza and Gyarados are added through the debug Give menu on arrival in
-  Johto. Their met level is then lowered to 5 so Gen 8+ obedience lets them act. The menu's
+  Johto. The harness raises their friendship to 100 when a battle starts, so that they obey. The menu's
   numeric field is written directly, not dialled in. The real starter (Chikorita), the Togepi
   Egg and every gift are still received normally. Rayquaza and Chikorita are the Surf/Strength/
   Waterfall/Fly and Cut learners the field moves require. Gyarados is the Whirlpool learner that

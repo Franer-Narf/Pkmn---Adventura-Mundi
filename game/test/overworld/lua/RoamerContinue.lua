@@ -80,18 +80,6 @@ local function giveMon(species, level, abilityNum, moves)
   b[#b + 1] = 0x02
   runScript(b)
 end
-local SUB3 = { 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0 }
-local function setMetLevel(slotIdx, lvl)
-  local b = S.gParties + slotIdx * S.Pokemon.size
-  local pid, otid = F.r32(b), F.r32(b + 4)
-  local key = pid ~ otid
-  local addr = b + 32 + 12 * SUB3[(pid % 24) + 1]
-  local old = F.r32(addr) ~ key
-  local new = (old & ~(0x7F << 16)) | ((lvl & 0x7F) << 16)
-  local function halves(v) return (v & 0xFFFF) + (v >> 16) end
-  F.w32(addr, new ~ key)
-  F.w16(b + 28, (F.r16(b + 28) - halves(old) + halves(new)) & 0xFFFF)
-end
 local function laTiTvScene(colour)
   local b = { 0x16 }; le16(b, VAR_0x8004); le16(b, colour)
   b[#b + 1] = 0x23; le32(b, S.InitRoamer | 1)
@@ -249,7 +237,6 @@ F.run(function()
     F.w8(S.gPartiesCount, 0)
   end
   giveMon(SPECIES_JOLTEON, 100, 0, { RETRY and 58 or MOVE_NUZZLE })
-  setMetLevel(0, 5)
   F.check("setup: a level 100 Jolteon leads", F.r8(S.gPartiesCount) == 1)
   laTiTvScene(0)
   local slot = latiSlot()

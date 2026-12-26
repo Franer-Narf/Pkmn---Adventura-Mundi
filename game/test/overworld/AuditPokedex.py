@@ -29,7 +29,6 @@ ENCOUNTER_AREAS = (("land", 12), ("surf", 5), ("rock/tree", 5), ("rod", 10), ("d
 # Linked scripts with ordinary entry points; the literal operands for the
 # prize counters are chosen in their preceding selection branches.
 SPECIAL_SOURCES = {
-    "Nuevo juego, huevo inicial según sexo": ["LATIOS", "LATIAS"],
     "Mamá y su TV tras la Liga, selección de errante": ["LATIOS", "LATIAS"],
     "BurnedTower_B1F, liberación de errantes": ["RAIKOU", "ENTEI"],
     "Route119, seis casillas de pesca de Feebas": ["FEEBAS"],

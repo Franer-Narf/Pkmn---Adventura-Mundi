@@ -31564,7 +31564,7 @@
           "map": "MAP_ICE_PATH_1F",
           "base_label": "gIcePath_1F",
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 3,
             "mons": [
               {
                 "min_level": 21,
@@ -31589,17 +31589,17 @@
               {
                 "min_level": 22,
                 "max_level": 22,
-                "species": "SPECIES_ZUBAT"
+                "species": "SPECIES_SNOVER"
               },
               {
                 "min_level": 22,
                 "max_level": 24,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_SNORUNT"
               },
               {
                 "min_level": 21,
                 "max_level": 23,
-                "species": "SPECIES_SWINUB"
+                "species": "SPECIES_DELIBIRD"
               },
               {
                 "min_level": 22,
@@ -31614,7 +31614,7 @@
               {
                 "min_level": 22,
                 "max_level": 24,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_SNEASEL"
               },
               {
                 "min_level": 22,
@@ -31653,7 +31653,7 @@
           "map": "MAP_ICE_PATH_B1F",
           "base_label": "gIcePath_B1F",
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 3,
             "mons": [
               {
                 "min_level": 32,
@@ -31678,17 +31678,17 @@
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_SWINUB"
+                "species": "SPECIES_SNOVER"
               },
               {
                 "min_level": 33,
                 "max_level": 33,
-                "species": "SPECIES_JYNX"
+                "species": "SPECIES_SNORUNT"
               },
               {
                 "min_level": 33,
                 "max_level": 33,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_DELIBIRD"
               },
               {
                 "min_level": 34,
@@ -31742,7 +31742,7 @@
           "map": "MAP_ICE_PATH_B2F",
           "base_label": "gIcePath_B2F",
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 3,
             "mons": [
               {
                 "min_level": 32,
@@ -31767,17 +31767,17 @@
               {
                 "min_level": 32,
                 "max_level": 32,
-                "species": "SPECIES_SWINUB"
+                "species": "SPECIES_SNOVER"
               },
               {
                 "min_level": 33,
                 "max_level": 33,
-                "species": "SPECIES_JYNX"
+                "species": "SPECIES_SNORUNT"
               },
               {
                 "min_level": 33,
                 "max_level": 33,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_DELIBIRD"
               },
               {
                 "min_level": 34,
@@ -31831,7 +31831,7 @@
           "map": "MAP_ICE_PATH_B3F",
           "base_label": "gIcePath_B3F",
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 3,
             "mons": [
               {
                 "min_level": 32,
@@ -31856,17 +31856,17 @@
               {
                 "min_level": 32,
                 "max_level": 36,
-                "species": "SPECIES_JYNX"
+                "species": "SPECIES_SNOVER"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_SNORUNT"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_DELIBIRD"
               },
               {
                 "min_level": 36,
@@ -31920,7 +31920,7 @@
           "map": "MAP_ICE_PATH_B4F",
           "base_label": "gIcePath_B4F",
           "land_mons": {
-            "encounter_rate": 10,
+            "encounter_rate": 3,
             "mons": [
               {
                 "min_level": 32,
@@ -31945,17 +31945,17 @@
               {
                 "min_level": 32,
                 "max_level": 36,
-                "species": "SPECIES_JYNX"
+                "species": "SPECIES_SNOVER"
               },
               {
                 "min_level": 34,
                 "max_level": 34,
-                "species": "SPECIES_SNEASEL"
+                "species": "SPECIES_SNORUNT"
               },
               {
                 "min_level": 35,
                 "max_level": 35,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_DELIBIRD"
               },
               {
                 "min_level": 36,

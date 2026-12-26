@@ -92,20 +92,6 @@ local function giveMon(species, level, abilityNum, moves)
   b[#b + 1] = 0x02
   runScript(b)
 end
--- Gen 8+ obedience reads the met level; lower it as OweContactCoordEvent.lua does (substruct 3,
--- encrypted with personality ^ otId, checksum adjusted).
-local SUB3 = { 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0 }
-local function setMetLevel(slotIdx, lvl)
-  local b = S.gParties + slotIdx * S.Pokemon.size
-  local pid, otid = F.r32(b), F.r32(b + 4)
-  local key = pid ~ otid
-  local addr = b + 32 + 12 * SUB3[(pid % 24) + 1]
-  local old = F.r32(addr) ~ key
-  local new = (old & ~(0x7F << 16)) | ((lvl & 0x7F) << 16)
-  local function halves(v) return (v & 0xFFFF) + (v >> 16) end
-  F.w32(addr, new ~ key)
-  F.w16(b + 28, (F.r16(b + 28) - halves(old) + halves(new)) & 0xFFFF)
-end
 -- players_house.inc: multichoice -> copyvar VAR_0x8004 -> special InitRoamer -> copyvar VAR_ROAMER_POKEMON
 local function laTiTvScene(colour)
   local b = { 0x16 }; le16(b, VAR_0x8004); le16(b, colour)          -- setvar
@@ -157,7 +143,6 @@ F.run(function()
   if not F.boot(100) then F.check("boot", false); F.finish(); return end
   -- A roamer flees on its first turn, and running beats any move, so the beast is held by Arena Trap.
   giveMon(SPECIES_DUGTRIO, 100, ABILITY_SLOT_ARENA_TRAP, { MOVE_EARTHQUAKE })
-  setMetLevel(0, 5)
   F.check("setup: a level 100 Arena Trap Dugtrio leads", count() == 1, "n=" .. count())
   laTiTvScene(0)
   local lati = slotOf(SPECIES_LATIAS)

@@ -1,3 +1,11 @@
+## Pokémon en la Ruta Helada
+
+El 26 de diciembre de 2026 Franer acepta arreglar la Ruta Helada y pide para esa zona «añade algún otro pokemon ya incluido» y «baja en esa zona la frecuencia de aparición de pokemons». Decisiones técnicas: los añadidos son de tipo Hielo, no desaparece ninguno de la tabla, y la zona sigue la regla de la Isla Privada, con un solo Pokémon a la vista. Sobre el hielo que resbala no salen. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+
+## Obediencia según la amistad
+
+El 26 de diciembre de 2026 Franer pide que la desobediencia dependa de la amistad, «sin perjudicar partidas de versiones anteriores guardadas», y decide «que sustituya a las medallas». Sustituye a la decisión de la 10.8, «Las medallas iniciales bastarán, las demás no cuentan». Después fija la escala: «En 0% desobedecen siempre, en 50 de amistad es 50% y 100 de amistad es 100% de obediencia, asi te obliga a cuidar más de los pokemon antes de luchar.» Decisiones técnicas: 1 % de desobediencia por cada punto que falta para 100; también vale para el inicial y los primeros combates; no cuentan el nivel ni el entrenador original; al continuar una partida anterior, los Pokémon con menos de 100 suben a 100 una sola vez; la penalización de captura por medallas no cambia. [Informe](OBEDIENCIA.md)
+
 ## Toda la 4.ª generación sin legendarios
 
 El 25 de diciembre de 2026 Franer pide para la v2.3 a Rotom, a Riolu con su evolución y después «a todos los de la 4° si no son legendarios», distribuidos en las tres regiones «en zonas con sentido según su tipo». Es una excepción expresa a la norma de limitarse al plantel existente. Rotom va «en su forma normal» y «saldrá de forma aleatoria cuando toques la cocina de la casa». La Pokédex de Hoenn «se mantiene con las mismas condiciones para poder viajar al otro continente», y los nuevos solo van en la nacional. Siguen fuera los legendarios y singulares: Uxie, Mesprit, Azelf, Dialga, Palkia, Heatran, Regigigas, Giratina, Cresselia, Phione, Manaphy, Darkrai, Shaymin y Arceus. Decisiones técnicas: cada nuevo ocupa un hueco de un Pokémon que ya salía en otro de la misma zona, así que ninguno desaparece; Rotom sale una de cada diez veces y vuelve siempre; los niveles siguen la regla general; Cranidos y Shieldon salen salvajes en la Gruta Desértica. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)
@@ -81,6 +89,10 @@ Franer pide que la luz cambie «del día a la noche y viceversa» y «ligerament
 ## Subida de nivel, Golpe Cabeza y simulación
 
 Franer pide que la ventana de subida de nivel «se ajuste al número de Pokémon que han subido» y que salga solo cuando haga falta. Recuerda que Golpe Cabeza «simplemente se podía utilizar fuera de combate» y pide revisarlo: se quita la condición de la Medalla Colmena o del tutor. Sustituye al acceso original que conservaba la fase 5. Torbellino mantiene su medalla. Decisión técnica: la ventana crece hacia arriba desde el mensaje, para no tapar el texto. [Informe](SUBIDA_Y_SIMULACION.md)
+
+## Huevo de Latios o Latias solo para «censurada» y «censurado»
+
+El 26 de diciembre de 2026 Franer pide «quitar el huevo de Lati@s cuando el jugador no sea «censurada» o «censurado»». Sustituye la entrega a todos los jugadores de RF-01. Decisiones técnicas: «censurada» y «censurado» se reconocen como en el resto del juego, por el nombre y el sexo, y no por la apariencia elegida; los demás no reciben nada a cambio; las partidas ya empezadas conservan su huevo. [Informe](AYUDANTES.md#huevo-del-principio)
 
 ## Huevos del principio y Latios de «censurado»
 

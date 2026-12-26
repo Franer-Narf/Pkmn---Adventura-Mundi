@@ -216,11 +216,16 @@ local function berryMan()
   if not F.check("route114: beside the berry man", warp(0, 29, 26, 42)) then return end
   local got
   for attempt = 1, 12 do
-    local man
-    for _, o in ipairs(F.objdump()) do
-      if o.x == 27 and o.y >= 41 and o.y <= 43 then man = o end
+    -- He walks up and down three tiles, so wait beside the middle one until he stops there.
+    local beside = false
+    if warp(0, 29, 26, 42) then
+      for _ = 1, 600 do
+        for _, o in ipairs(F.objdump()) do beside = beside or o.x == 27 and o.y == 42 end
+        if beside then break end
+        F.idle(1)
+      end
     end
-    if man and warp(0, 29, 26, man.y) then
+    if beside then
       F.face("Right")
       local ran, back = pressA("route114_" .. attempt)
       if ran then

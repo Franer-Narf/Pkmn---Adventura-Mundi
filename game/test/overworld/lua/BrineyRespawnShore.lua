@@ -210,7 +210,7 @@ F.run(function()
   flag(FLAG_RECEIVED_POKENAV,true)
   flag(FLAG_SYS_POKEMON_GET,true)
   flag(FLAG_DEFEATED_PETALBURG_GYM,false)
-  F.w8(F.sb2()+S.SaveBlock2.introDoneBits,7)
+  F.w8(F.sb2()+S.SaveBlock2.introDoneBits, F.r8(F.sb2()+S.SaveBlock2.introDoneBits) | 7)
   F.check("debug prerequisite creates one Pokemon",debugParty())
   setSpeciesMove(S.gParties,SPECIES_ABRA,MOVE_TELEPORT)
 

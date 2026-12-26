@@ -192,7 +192,7 @@ local function runScript(bytes)
 end
 local function le16(t, v) t[#t + 1] = v & 0xFF; t[#t + 1] = (v >> 8) & 0xFF end
 local function le32(t, v) le16(t, v & 0xFFFF); le16(t, (v >> 16) & 0xFFFF) end
--- createmon for the player, moves pinned; a player-OT Pokemon obeys at any level.
+-- createmon for the player, moves pinned.
 local function createMon(species, level, moves)
   local b = { 0x23 }; le32(b, S.ScrCmd_createmon | 1)
   b[#b + 1] = 0; b[#b + 1] = PARTY_SIZE
@@ -205,22 +205,6 @@ local function createMon(species, level, moves)
 end
 local function addItem(id, qty)
   runScript({ 0x44, id & 0xFF, id >> 8, qty & 0xFF, qty >> 8, 0x02 }); F.idle(10)
-end
-
--- Gen 8+ obedience reads the met level against the badge cap, so a level 100 met at 100 naps
--- through every battle. Lower it to 5 the way the campaign harness does (substruct 3, encrypted
--- with personality ^ otId, checksum adjusted).
-local SUB3 = { 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 3, 2, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0 }
-local function setMetLevel(slot, lvl)
-  local b = partyAddr(slot)
-  local pid, otid = F.r32(b), F.r32(b + 4)
-  local key = pid ~ otid
-  local addr = b + 32 + 12 * SUB3[(pid % 24) + 1]
-  local old = F.r32(addr) ~ key
-  local new = (old & ~(0x7F << 16)) | ((lvl & 0x7F) << 16)
-  local function halves(v) return (v & 0xFFFF) + (v >> 16) end
-  F.w32(addr, new ~ key)
-  F.w16(b + 28, (F.r16(b + 28) - halves(old) + halves(new)) & 0xFFFF)
 end
 
 local function d(n) return (n // 100) % 10, (n // 10) % 10, n % 10 end
@@ -238,7 +222,6 @@ end
 F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   F.check("a level 100 Lapras leads", createMon(SPECIES_LAPRAS, 100, { MOVE_SURF, MOVE_ICE_BEAM }) == 1)
-  setMetLevel(0, 5)
   F.check("two Eggs behind it", giveMon(SPECIES_TOGEPI) == 2 and giveMon(SPECIES_TOGEPI) == 3)
   addItem(ITEM_SURF_TOOL, 1)
   F.grantBadges()

@@ -1,3 +1,15 @@
+## Pokémon en la Ruta Helada
+
+En las cinco plantas de la Ruta Helada vuelven a salir Pokémon. El suelo no estaba marcado como zona de encuentros y su tabla no se usaba. Se añaden Snover, Snorunt y Delibird, y Sneasel también en la primera planta. Salen menos que en otras cuevas: uno a la vista cada vez y un combate cada 40 o 50 pasos, más o menos. Es la v2.4. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+
+## Obediencia según la amistad
+
+Un Pokémon con 0 de amistad desobedece siempre, con 50 la mitad de las veces y con 100 o más obedece siempre. Las medallas y los niveles ya no cuentan. En las partidas anteriores, los Pokémon que tengan menos de 100 suben a 100 al continuar por primera vez. Cambian los 12 diálogos que hablaban de obediencia y medallas. Va en la v2.4. [Informe](OBEDIENCIA.md)
+
+## Huevo de Latios o Latias solo para «censurada» y «censurado»
+
+La partida nueva empieza con el huevo de Latias si es una chica llamada «censurada» y con el de Latios si es un chico llamado «censurado». Con cualquier otro nombre empieza sin Pokémon, y el primero es el inicial de Abedul. Las partidas ya empezadas conservan su huevo. Entra en la v2.4. [Informe](AYUDANTES.md#huevo-del-principio)
+
 ## Toda la 4.ª generación sin legendarios
 
 Entran los 52 Pokémon de la 4.ª generación que faltaban, sin legendarios ni singulares, repartidos por Hoenn, Johto y Kanto en zonas que encajan con su tipo. Riolu sale en la Cueva Granito. Rotom, en su forma normal, aparece al azar al tocar la cocina de la casa de la Isla Privada. La Pokédex nacional pasa a 479 entradas y la de Hoenn sigue en 211, con la misma condición para viajar. Es la v2.3. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)

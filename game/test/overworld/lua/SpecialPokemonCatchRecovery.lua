@@ -158,9 +158,8 @@ local function finishBattle(tag)
   return false
 end
 
--- Debug Give X > Pokemon (Basic): species 150 at level 100 into an empty party. Its met level is
--- set to 1 so Gen 8 obedience (own Pokemon go by met level) lets it act with no badges, and its
--- moves become Earthquake, Flamethrower and Celebrate (slot 2, for losing on purpose).
+-- Debug Give X > Pokemon (Basic): species 150 at level 100 into an empty party. It gets
+-- enough friendship to obey, and its moves become Earthquake, Flamethrower and Celebrate (slot 2, for losing on purpose).
 local function spin4(n)
   n = n - 1
   local d = { n // 1000, (n // 100) % 10, (n // 10) % 10, n % 10 }
@@ -189,11 +188,9 @@ local function giveLead()
   local w = {}
   for k = 0, 11 do w[k] = F.r32(a + 32 + k * 4) ~ key end
   local s1 = F.r8(S.sSubstructOffsets + 24 + pers % 24) * 3
-  local s3 = F.r8(S.sSubstructOffsets + 72 + pers % 24) * 3
   w[s1] = 89 | (53 << 16)
   w[s1 + 1] = 606
   w[s1 + 2] = 10 | (15 << 8) | (40 << 16)
-  w[s3] = (w[s3] & ~(0x7F << 16)) | (1 << 16)
   local sum = 0
   for k = 0, 11 do
     sum = sum + (w[k] & 0xFFFF) + ((w[k] >> 16) & 0xFFFF)
