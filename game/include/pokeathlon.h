@@ -14,4 +14,10 @@ void Pokeathlon_ScrStart(struct ScriptContext *ctx);
 // Out: VAR_RESULT = Pokémon in the party that can run.
 void Pokeathlon_ScrCountRunners(struct ScriptContext *ctx);
 
+// Out: VAR_OBJ_GFX_ID_0 to 3 = random Pokémon for the map of the stands.
+void Pokeathlon_ScrPickStandsMons(struct ScriptContext *ctx);
+
+// Out: VAR_RESULT and STR_VAR_1 = species and name of the last one.
+void Pokeathlon_ScrBufferCheeringMon(struct ScriptContext *ctx);
+
 #endif // GUARD_POKEATHLON_H

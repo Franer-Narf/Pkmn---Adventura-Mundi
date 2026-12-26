@@ -4377,3 +4377,7 @@ src/pokeathlon.c::sText_JustWatch	Just watch	Solo mirar
 src/pokeathlon.c::sText_Money	Money: ¥{STR_VAR_1}	Dinero: {STR_VAR_1}¥
 src/pokeathlon.c::sText_BetWon	You win ¥{STR_VAR_1}!	¡Ganas {STR_VAR_1}¥!
 src/pokeathlon.c::sText_BetLost	You lose ¥{STR_VAR_1}.	Pierdes {STR_VAR_1}¥.
+src/pokeathlon.c::sText_ChooseStake	How much will you bet?	¿Cuánto apuestas?
+src/pokeathlon.c::sText_IfWins	If it wins: ¥{STR_VAR_1}	Si gana: {STR_VAR_1}¥
+src/pokeathlon.c::sText_ChooseKeys	A: choose  B: exit	A: elegir  B: salir
+src/pokeathlon.c::sText_StakeKeys	A: start  B: back	A: empezar  B: volver

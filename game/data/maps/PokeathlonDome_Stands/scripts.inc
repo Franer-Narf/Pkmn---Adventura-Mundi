@@ -1,5 +1,11 @@
 PokeathlonDome_Stands_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PokeathlonDome_Stands_OnTransition
 	.byte 0
+
+@ Other Pokémon every time, on the track and among the public.
+PokeathlonDome_Stands_OnTransition:
+	callnative Pokeathlon_ScrPickStandsMons
+	end
 
 @ Bets have no daily limit. The race itself takes the money, pays, and returns the place of the
 @ runner or team that the bet was on in VAR_RESULT, or POKEATHLON_CANCELLED.
@@ -62,11 +68,12 @@ PokeathlonDome_Stands_EventScript_OldWoman::
 	msgbox PokeathlonDome_Stands_Text_OldWoman, MSGBOX_NPC
 	end
 
-PokeathlonDome_Stands_EventScript_Marill::
+PokeathlonDome_Stands_EventScript_CheeringMon::
 	lock
 	faceplayer
-	playmoncry SPECIES_MARILL, CRY_MODE_NORMAL
-	msgbox PokeathlonDome_Stands_Text_Marill, MSGBOX_DEFAULT
+	callnative Pokeathlon_ScrBufferCheeringMon
+	playmoncry VAR_RESULT, CRY_MODE_NORMAL
+	msgbox PokeathlonDome_Stands_Text_CheeringMon, MSGBOX_DEFAULT
 	waitmoncry
 	release
 	end
@@ -99,8 +106,8 @@ PokeathlonDome_Stands_Text_Bye:
 PokeathlonDome_Stands_Text_Rules:
 	.string "Three POKéMON run, or three teams,\n"
 	.string "and you bet on one.\p"
-	.string "Up and down choose who, and left and\n"
-	.string "right, how much, or just watch.\p"
+	.string "First, choose who. Then, how much,\n"
+	.string "or just watch.\p"
 	.string "If it comes in first, you win your\n"
 	.string "bet times its odds. If not, you lose it.\p"
 	.string "Press B to skip to the end\n"
@@ -130,5 +137,6 @@ PokeathlonDome_Stands_Text_OldWoman:
 	.string "Those seats are taken, dear, but the\n"
 	.string "best view is by the railing.$"
 
-PokeathlonDome_Stands_Text_Marill:
-	.string "MARILL: Mari, marill!$"
+PokeathlonDome_Stands_Text_CheeringMon:
+	.string "{STR_VAR_1} cheers with all\n"
+	.string "its might!$"
