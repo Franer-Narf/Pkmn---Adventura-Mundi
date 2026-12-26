@@ -986,6 +986,11 @@ static void DrawResults(void)
         ClearWindowTilemap(WIN_TEAM);
         for (u32 i = 0; i < TEAM_SIZE; i++)
             gSprites[sRace->iconSprites[i]].invisible = gSprites[sRace->energySprites[i]].invisible = TRUE;
+        for (u32 i = 0; i < RUNNERS; i++)
+        {
+            if (sRace->teams[i].leftSprite != SPRITE_NONE)
+                gSprites[sRace->teams[i].leftSprite].invisible = TRUE;
+        }
     }
     ClearWindowTilemap(WIN_SKIP);
     FillWindowPixelBuffer(WIN_PANEL, PIXEL_FILL(1));
