@@ -43,6 +43,7 @@ Pokeathlon_EventScript_Bye:
 Pokeathlon_EventScript_Rules:
 	msgbox Pokeathlon_Text_RulesHurdles, MSGBOX_DEFAULT
 	msgbox Pokeathlon_Text_RulesRelay, MSGBOX_DEFAULT
+	msgbox Pokeathlon_Text_RulesStars, MSGBOX_DEFAULT
 	msgbox Pokeathlon_Text_RulesFriendship, MSGBOX_DEFAULT
 	goto Pokeathlon_EventScript_AskRace
 
@@ -106,6 +107,14 @@ Pokeathlon_Text_RulesRelay:
 	.string "recovers them. Press A to change.\p"
 	.string "Change on a blue strip, and the next\n"
 	.string "one starts off faster!$"
+
+Pokeathlon_Text_RulesStars:
+	.string "Every species has its own stars, and\n"
+	.string "a POKéMON's condition adds more.\p"
+	.string "Cuteness raises Speed, Coolness\n"
+	.string "raises Power, and Smartness, Skill.\p"
+	.string "Toughness raises Stamina,\n"
+	.string "and Beauty raises Jump.$"
 
 Pokeathlon_Text_RulesFriendship:
 	.string "Every race brings your POKéMON closer\n"

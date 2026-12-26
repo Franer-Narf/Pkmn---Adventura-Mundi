@@ -28,6 +28,7 @@
 #include "constants/pokemon.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/species.h"
 
 /*
     Two Pokéathlon races after HeartGold/SoulSilver, for the player and two rival teams. Each one
@@ -84,6 +85,7 @@
 #define ENERGY_LEVELS 12
 #define RELAY_BOOST   140
 #define BOOST_FRAMES  90
+#define CONDITION_PER_STAR 60 // of the 255 a condition can reach
 #define HANDOVER      48  // frames at half speed after a change off the strip
 #define RELAY_DELAY   16  // frames between two changes
 #define RELAY_BUFFER  12  // frames that A waits for its turn if it comes too early
@@ -103,6 +105,7 @@
 enum { TAG_HURDLE = 0x5400, TAG_BUTTON, TAG_POINTER, TAG_PLACE, TAG_MARKER, TAG_WIND, TAG_SHADOW, TAG_SPARK, TAG_FINISH, TAG_OBSTACLE, TAG_STRIP, TAG_ENERGY, TAG_COUNTDOWN, TAG_OBJECTS, TAG_OBSTACLE_PAL };
 enum { WIN_CLOCK, WIN_PANEL, WIN_SKIP, WIN_TEAM, WIN_COUNT };
 enum { OBSTACLE_NONE, OBSTACLE_ROCK, OBSTACLE_MUD };
+enum { PERFORMANCE_SPEED, PERFORMANCE_POWER, PERFORMANCE_SKILL, PERFORMANCE_STAMINA, PERFORMANCE_JUMP, PERFORMANCE_COUNT };
 enum { STATE_FADE_IN, STATE_CHOOSE, STATE_READY, STATE_COUNTDOWN, STATE_RACE, STATE_WAIT_RIVALS, STATE_RESULTS, STATE_FADE_OUT };
 
 struct Runner
@@ -110,11 +113,7 @@ struct Runner
     s32 pos;
     s16 speed;
     u16 finishFrame; // 0 while running
-    u8 speedStat;    // 1 to 5
-    u8 jumpStat;
-    u8 skillStat;
-    u8 staminaStat;
-    u8 powerStat;
+    u8 stats[PERFORMANCE_COUNT]; // stars, 1 to 5
     u8 boost;
     u8 airTotal;     // 0 on the ground
     u8 airAge;
@@ -131,6 +130,7 @@ struct Runner
 struct Team
 {
     enum Species species[TEAM_SIZE];
+    u8 stats[TEAM_SIZE][PERFORMANCE_COUNT];
     u16 energy[TEAM_SIZE];
     s32 leftAt;      // where the last one to be relieved stays
     u8 leftSprite;
@@ -215,7 +215,7 @@ static const u32 sStrip_Gfx[] = INCGFX_U32("graphics/pokeathlon/strip.png", ".4b
 static const u32 sEnergy_Gfx[] = INCGFX_U32("graphics/pokeathlon/energy.png", ".4bpp.smol");
 static const u16 sObjects_Pal[] = INCGFX_U16("graphics/pokeathlon/hurdle.png", ".gbapal");
 
-static const u16 sText_Pal[16] = {RGB(6, 7, 11), RGB(6, 7, 11), RGB(31, 31, 31), RGB(2, 2, 5), RGB(31, 26, 9), RGB(12, 15, 20)};
+static const u16 sText_Pal[16] = {RGB(6, 7, 11), RGB(6, 7, 11), RGB(31, 31, 31), RGB(2, 2, 5), RGB(31, 26, 9), RGB(12, 15, 20), RGB(12, 28, 14)};
 static const u8 sColor_White[] = {1, 2, 3};
 static const u8 sColor_Yellow[] = {1, 4, 3};
 static const u8 sColor_OnTrack[] = {0, 2, 3};
@@ -225,6 +225,14 @@ static const u8 sText_Jump[] = _("Jump");
 static const u8 sText_Skill[] = _("Skill");
 static const u8 sText_Stamina[] = _("Stamina");
 static const u8 sText_Power[] = _("Power");
+static const u8 *const sText_Stats[PERFORMANCE_COUNT] =
+{
+    [PERFORMANCE_SPEED] = sText_Speed,
+    [PERFORMANCE_POWER] = sText_Power,
+    [PERFORMANCE_SKILL] = sText_Skill,
+    [PERFORMANCE_STAMINA] = sText_Stamina,
+    [PERFORMANCE_JUMP] = sText_Jump,
+};
 static const u8 sText_Choose[] = _("Who will run?");
 static const u8 sText_ChooseTeam[] = _("Choose runner no. {STR_VAR_1}");
 static const u8 sText_Ready[] = _("Your team is ready!");
@@ -273,10 +281,12 @@ static const struct
     u8 relay;
 } sRelayLevels[] =
 {
-    {230, 45, 0, 80, 66},
-    {185, 30, 20, 91, 84},
-    {155, 20, 45, 90, 81},
+    {230, 45, 0, 60, 25},
+    {185, 30, 20, 75, 48},
+    {155, 20, 45, 85, 68},
 };
+
+#include "data/pokeathlon_performance.h"
 
 static const struct BgTemplate sBgTemplates[] =
 {
@@ -398,39 +408,72 @@ void Pokeathlon_ScrCountRunners(struct ScriptContext *ctx)
 
 static void ShowRelay(u32 i);
 
-static u8 StatToStars(u32 value, u32 first, u32 step)
+static u32 GetBaseStars(enum Species species, u32 stat)
 {
-    return value < first ? 1 : min(5, 2 + (value - first) / step);
+    return sPerformance[species][stat] & 0xF;
 }
 
-// The games of this generation have no Pokéathlon stats for every species, so they come from
-// the battle ones: speed, speed and lightness for the jump, the mean of both specials for the
-// skill, bulk for the stamina, and attack and weight for the power.
-static void SetRunnerSpecies(struct Runner *runner, enum Species species)
+static u32 GetMostStars(enum Species species, u32 stat)
 {
-    const struct SpeciesInfo *info = &gSpeciesInfo[species];
-    u32 weight = min(info->weight / 20, 60); // hectograms
+    return sPerformance[species][stat] >> 4;
+}
 
-    runner->species = species;
-    runner->speedStat = StatToStars(info->baseSpeed, 40, 25);
-    runner->jumpStat = StatToStars(info->baseSpeed / 2 + 60 - weight, 45, 17);
-    runner->skillStat = StatToStars((info->baseSpAttack + info->baseSpDefense) / 2, 45, 18);
-    runner->staminaStat = StatToStars((info->baseHP + info->baseDefense) / 2, 45, 14);
-    runner->powerStat = StatToStars(info->baseAttack + weight / 2, 55, 20);
+// Whose data to use: forms without their own go by the species.
+static enum Species GetPerformanceSpecies(enum Species species)
+{
+    if (species < ARRAY_COUNT(sPerformance) && sPerformance[species][0])
+        return species;
+    species = GET_BASE_SPECIES_ID(species);
+    return species < ARRAY_COUNT(sPerformance) && sPerformance[species][0] ? species : SPECIES_NONE;
+}
+
+// The conditions of a Pokémon of the player add stars to the base of its species. The rivals
+// have none on the first level, half of what they can get on the second and all of it on the last.
+static void GetStats(u8 *stats, enum Species species, struct Pokemon *mon)
+{
+    static const u8 sConditions[PERFORMANCE_COUNT] =
+    {
+        [PERFORMANCE_SPEED] = MON_DATA_CUTE,
+        [PERFORMANCE_POWER] = MON_DATA_COOL,
+        [PERFORMANCE_SKILL] = MON_DATA_SMART,
+        [PERFORMANCE_STAMINA] = MON_DATA_TOUGH,
+        [PERFORMANCE_JUMP] = MON_DATA_BEAUTY,
+    };
+
+    species = GetPerformanceSpecies(species);
+    for (u32 i = 0; i < PERFORMANCE_COUNT; i++)
+    {
+        u32 base = GetBaseStars(species, i), most = GetMostStars(species, i);
+
+        if (mon != NULL)
+            stats[i] = min(most, base + GetMonData(mon, sConditions[i]) / CONDITION_PER_STAR);
+        else
+            stats[i] = base + (most - base) * sRace->level / (ARRAY_COUNT(sLevels) - 1);
+    }
+}
+
+// The one of the team whose turn it is.
+static void SendOutRunner(u32 i)
+{
+    struct Runner *runner = &sRace->runners[i];
+    const struct Team *team = &sRace->teams[i];
+
+    runner->species = team->species[team->active];
+    memcpy(runner->stats, team->stats[team->active], sizeof(runner->stats));
 }
 
 static s32 GetHurdleSpeed(const struct Runner *runner)
 {
     if (runner->stun)
         return FP * 3 / 4;
-    return FP * 182 / 100 + runner->speedStat * 22 + runner->boost * BOOST_STEP;
+    return FP * 182 / 100 + runner->stats[PERFORMANCE_SPEED] * 22 + runner->boost * BOOST_STEP;
 }
 
 static bool32 TryJump(struct Runner *runner)
 {
     if (runner->airTotal || runner->stun || runner->finishFrame)
         return FALSE;
-    runner->airTotal = 26 + runner->jumpStat * 2;
+    runner->airTotal = 26 + runner->stats[PERFORMANCE_JUMP] * 2;
     runner->airAge = 0;
     return TRUE;
 }
@@ -447,7 +490,7 @@ static void PlanRivalJump(struct Runner *runner)
     if (roll < sLevels[sRace->level].perfect)
         runner->aiLead = 5 + Random() % 5;
     else if (roll >= 100u - sLevels[sRace->level].early)
-        runner->aiLead = 29 + runner->jumpStat * 2 + Random() % 6; // lands right in front of it
+        runner->aiLead = 29 + runner->stats[PERFORMANCE_JUMP] * 2 + Random() % 6; // lands right in front of it
     else if (IsDouble(runner->jump))
         runner->aiLead = 11 + Random() % 5; // slow runners do not reach over the second one
     else
@@ -492,7 +535,7 @@ static u32 StepHurdler(struct Runner *runner)
 {
     u32 result = STEP_NOTHING;
 
-    Accelerate(runner, GetHurdleSpeed(runner), 4 + runner->skillStat * 2);
+    Accelerate(runner, GetHurdleSpeed(runner), 4 + runner->stats[PERFORMANCE_SKILL] * 2);
     if (runner->jump < sRace->jumps
      && runner->pos >= (sRace->hurdleX[runner->jump] + (runner->second ? DOUBLE_GAP : 0)) * FP)
     {
@@ -570,7 +613,7 @@ static s32 GetStrip(u32 strip)
 
 static s32 GetRelaySpeed(const struct Runner *runner, const struct Team *team)
 {
-    s32 speed = FP * 262 / 100 + runner->speedStat * 15;
+    s32 speed = FP * 262 / 100 + runner->stats[PERFORMANCE_SPEED] * 15;
     u32 energy = team->energy[team->active];
 
     if (runner->stun)
@@ -606,7 +649,7 @@ static bool32 Relay(u32 i)
             onStrip = TRUE;
     team->active = (team->active + 1) % TEAM_SIZE;
     team->delay = RELAY_DELAY;
-    SetRunnerSpecies(runner, team->species[team->active]);
+    SendOutRunner(i);
     if (onStrip)
     {
         team->boostTimer = BOOST_FRAMES;
@@ -625,7 +668,7 @@ static u32 StepRelayRunner(u32 i)
 {
     struct Runner *runner = &sRace->runners[i];
     struct Team *team = &sRace->teams[i];
-    u32 tiring = 27 - runner->staminaStat * 3, result = STEP_NOTHING;
+    u32 tiring = 27 - runner->stats[PERFORMANCE_STAMINA] * 3, result = STEP_NOTHING;
 
     Accelerate(runner, GetRelaySpeed(runner, team), 20);
     for (u32 member = 0; member < TEAM_SIZE; member++)
@@ -647,8 +690,8 @@ static u32 StepRelayRunner(u32 i)
             {
                 sRace->broken[runner->jump] |= 1 << runner->lane;
                 team->boostTimer = 0;
-                team->energy[team->active] -= min(team->energy[team->active], 1700 - runner->powerStat * 200);
-                runner->stun = 52 - runner->powerStat * 4;
+                team->energy[team->active] -= min(team->energy[team->active], 1700 - runner->stats[PERFORMANCE_POWER] * 200);
+                runner->stun = 52 - runner->stats[PERFORMANCE_POWER] * 4;
                 runner->speed = FP / 2;
                 runner->crashes++;
                 result = STEP_CRASH;
@@ -826,12 +869,15 @@ static void SetUpRunners(void)
             team->energy[member] = MAX_ENERGY;
             // An odd stride goes through the eight, so nobody runs twice.
             if (i != PLAYER)
+            {
                 team->species[member] = sLevels[sRace->level].species[species];
+                GetStats(team->stats[member], team->species[member], NULL);
+            }
             species = (species + stride) % ARRAY_COUNT(sLevels[0].species);
         }
         if (i == PLAYER)
             continue;
-        SetRunnerSpecies(runner, team->species[0]);
+        SendOutRunner(i);
         if (sRace->event == POKEATHLON_RELAY_RUN)
         {
             PlanRivalRow(i);
@@ -910,11 +956,22 @@ static void HidePanel(void)
     CopyWindowToVram(WIN_PANEL, COPYWIN_MAP);
 }
 
-static void DrawStat(u32 x, u32 y, const u8 *label, u32 stars)
+// The base stars, the ones its conditions add and, hollow, the ones it can still get.
+static void DrawStat(u32 x, u32 y, u32 stat)
 {
-    Print(WIN_PANEL, FONT_SMALL_NARROW, x, y, sColor_White, label);
-    for (u32 i = 0; i < 5; i++)
-        FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(i < stars ? 4 : 5), x + i * 7, y + 14, 6, 4);
+    const struct Runner *runner = &sRace->runners[PLAYER];
+    enum Species species = GetPerformanceSpecies(runner->species);
+    u32 most = GetMostStars(species, stat);
+
+    Print(WIN_PANEL, FONT_SMALL_NARROW, x, y, sColor_White, sText_Stats[stat]);
+    for (u32 i = 0; i < most; i++)
+    {
+        u32 color = i < GetBaseStars(species, stat) ? 4 : i < runner->stats[stat] ? 6 : 5;
+
+        FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(color), x + i * 8, y + 13, 7, 6);
+        if (i >= runner->stats[stat])
+            FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(1), x + i * 8 + 1, y + 14, 5, 4);
+    }
 }
 
 static struct Pokemon *GetChosenMon(void)
@@ -933,7 +990,6 @@ static u32 GetPick(u32 slot)
 
 static void DrawChoice(void)
 {
-    const struct Runner *runner = &sRace->runners[PLAYER];
     bool32 relay = sRace->event == POKEATHLON_RELAY_RUN;
     bool32 ready = relay && sRace->picks == TEAM_SIZE;
 
@@ -973,9 +1029,9 @@ static void DrawChoice(void)
         ShowPanel();
         return;
     }
-    DrawStat(6, 88, sText_Speed, runner->speedStat);
-    DrawStat(55, 88, relay ? sText_Stamina : sText_Jump, relay ? runner->staminaStat : runner->jumpStat);
-    DrawStat(104, 88, relay ? sText_Power : sText_Skill, relay ? runner->powerStat : runner->skillStat);
+    DrawStat(4, 88, PERFORMANCE_SPEED);
+    DrawStat(50, 88, relay ? PERFORMANCE_STAMINA : PERFORMANCE_JUMP);
+    DrawStat(105, 88, relay ? PERFORMANCE_POWER : PERFORMANCE_SKILL);
     ShowPanel();
 }
 
@@ -1124,10 +1180,14 @@ static u32 GetPartyGraphicsId(u32 slot)
 
 static void ChooseMon(u32 slot)
 {
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    struct Runner *runner = &sRace->runners[PLAYER];
+
     if (sRace->monSprites[PLAYER] != SPRITE_NONE)
         DestroyMonSprite(sRace->monSprites[PLAYER]);
     sRace->partySlot = slot;
-    SetRunnerSpecies(&sRace->runners[PLAYER], GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_SPECIES));
+    runner->species = GetMonData(mon, MON_DATA_SPECIES);
+    GetStats(runner->stats, runner->species, mon);
     CreateMonSprite(PLAYER, GetPartyGraphicsId(slot));
 }
 
@@ -1139,6 +1199,7 @@ static void PickMon(void)
 
     sRace->slots[pick] = sRace->partySlot;
     sRace->teams[PLAYER].species[pick] = species;
+    memcpy(sRace->teams[PLAYER].stats[pick], sRace->runners[PLAYER].stats, sizeof(sRace->runners[PLAYER].stats));
     LoadMonIconPalettePersonality(species, GetMonData(mon, MON_DATA_PERSONALITY));
     sRace->iconSprites[pick] = CreateMonIcon(species, SpriteCallbackDummy, TEAM_X + pick * 32, 27, 1, GetMonData(mon, MON_DATA_PERSONALITY));
     gSprites[sRace->iconSprites[pick]].oam.priority = 0;
