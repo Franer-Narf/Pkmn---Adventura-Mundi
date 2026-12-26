@@ -99,7 +99,7 @@ Pokeathlon_Text_RulesHurdles:
 Pokeathlon_Text_RulesRelay:
 	.string "Relay Run: three POKéMON per team,\n"
 	.string "one on the track at a time.\p"
-	.string "Dodge rocks and gravel with up\n"
+	.string "Dodge rocks and mud with up\n"
 	.string "and down.\p"
 	.string "Running tires them, and resting\n"
 	.string "recovers them. Press A to change.\p"
