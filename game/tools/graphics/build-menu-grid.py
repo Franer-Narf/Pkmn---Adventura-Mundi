@@ -11,7 +11,6 @@ The Spanish tilesets under localization/es get the same changes.
 Run from the game directory: python3 tools/graphics/build-menu-grid.py
 """
 from pathlib import Path
-import re
 import struct
 
 from PIL import Image
@@ -19,7 +18,7 @@ from PIL import Image
 G = Path('graphics')
 ES = Path('localization/es/files/graphics')
 BASE, FINE, STRONG = [(v, v, v) for v in (247, 239, 214)]
-AMBER, AMBER_DARK = (214, 140, 8), (173, 107, 0)
+AMBER, AMBER_DARK = (206, 123, 0), (165, 90, 0)  # AMBER is WORLD_MENU_ACCENT in world_menu_theme.h
 SLOT_EDGE = (189, 189, 189)
 SCREEN = 32
 SLOT_WHITE, SLOT_BORDER = 4, 9  # colours of the bag slots inside a palette bank
@@ -127,10 +126,11 @@ def main():
     write_map(G / 'summary_screen/swsh/scroll_bg.bin', 242)
 
     path = G / 'unbound_start_menu/bg/background_bank14.pal'
-    lines = path.read_bytes().decode()
-    lines = re.sub(r'184 40 56', '%d %d %d' % AMBER_DARK, lines)
-    lines = re.sub(r'216 48 64', '%d %d %d' % AMBER, lines)
-    path.write_bytes(lines.encode())
+    lines = path.read_bytes().decode().splitlines(keepends=True)
+    for index, colour in {12: AMBER_DARK, 13: AMBER}.items():
+        line = lines[3 + index]  # three header lines
+        lines[3 + index] = '%d %d %d' % colour + line[len(line.rstrip()):]
+    path.write_bytes(''.join(lines).encode())
 
 
 if __name__ == '__main__':
