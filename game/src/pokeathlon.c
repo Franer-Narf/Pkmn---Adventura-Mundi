@@ -25,6 +25,7 @@
 #include "text.h"
 #include "window.h"
 #include "constants/event_objects.h"
+#include "constants/pokemon.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -232,6 +233,7 @@ static const u8 sText_Undo[] = _("Choose again");
 static const u8 sText_ButtonA[] = _("{A_BUTTON}");
 static const u8 sText_ButtonB[] = _("{B_BUTTON}");
 static const u8 sText_Results[] = _("Results");
+static const u8 sText_Friendship[] = _("Friendship up!");
 static const u8 sText_Crashes[] = _("Hurdles hit: {STR_VAR_1}");
 static const u8 sText_Perfects[] = _("Perfect jumps: {STR_VAR_1}");
 static const u8 sText_RocksHit[] = _("Rocks hit: {STR_VAR_1}");
@@ -1006,7 +1008,26 @@ static void DrawCount(u32 y, const u8 *text, u32 count)
     Print(WIN_PANEL, FONT_SMALL, 6, y, sColor_White, gStringVar4);
 }
 
-static void DrawResults(void)
+// Whoever has run gets closer to the player, more so after a win. Returns whether anybody did.
+static bool32 RaiseFriendship(void)
+{
+    u32 event = sRace->result == 0 ? FRIENDSHIP_EVENT_POKEATHLON_WIN : FRIENDSHIP_EVENT_POKEATHLON;
+    u32 count = sRace->event == POKEATHLON_RELAY_RUN ? TEAM_SIZE : 1;
+    bool32 raised = FALSE;
+
+    for (u32 i = 0; i < count; i++)
+    {
+        u32 slot = sRace->event == POKEATHLON_RELAY_RUN ? sRace->slots[i] : sRace->partySlot;
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+        u32 before = GetMonData(mon, MON_DATA_FRIENDSHIP);
+
+        AdjustFriendship(mon, event);
+        raised |= GetMonData(mon, MON_DATA_FRIENDSHIP) > before;
+    }
+    return raised;
+}
+
+static void DrawResults(bool32 friendship)
 {
     bool32 relay = sRace->event == POKEATHLON_RELAY_RUN;
 
@@ -1024,6 +1045,8 @@ static void DrawResults(void)
     ClearWindowTilemap(WIN_SKIP);
     FillWindowPixelBuffer(WIN_PANEL, PIXEL_FILL(1));
     Print(WIN_PANEL, FONT_SMALL, 6, 2, sColor_White, sText_Results);
+    if (friendship)
+        PrintRight(WIN_PANEL, FONT_SMALL, 146, 2, sColor_Yellow, sText_Friendship);
     for (u32 place = 0; place < RUNNERS; place++)
     {
         const struct Runner *runner = &sRace->runners[sRace->order[place]];
@@ -1764,7 +1787,7 @@ static void Task_Pokeathlon(u8 taskId)
             break;
         }
         RankRunners();
-        DrawResults();
+        DrawResults(RaiseFriendship());
         if (sRace->result == 0)
             PlayFanfare(MUS_LEVEL_UP);
         else

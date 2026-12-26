@@ -646,6 +646,8 @@ static const s8 sFriendshipEventModifiers[][3] =
     [FRIENDSHIP_EVENT_FAINT_FIELD_PSN] = {-5, -5, -10},
     [FRIENDSHIP_EVENT_FAINT_LARGE]     = {-5, -5, -10},
     [FRIENDSHIP_EVENT_MASSAGE]         = { 3,  3,  3 },
+    [FRIENDSHIP_EVENT_POKEATHLON]      = { 3,  2,  1},
+    [FRIENDSHIP_EVENT_POKEATHLON_WIN]  = { 5,  3,  2},
 };
 
 static const struct SpeciesItem sAlteringCaveWildMonHeldItems[] =
