@@ -628,7 +628,8 @@ function M.new(S, name, opts)
   -- Pass keepScene = true to skip it — for a suite whose SUBJECT is the arrival scene, which must
   -- see the prompt still open (test/overworld/lua/HubIntroTour*.lua).
   --
-  -- Adventura Mundi starts every new game in the Hoenn moving truck with the starter Egg. The suites
+  -- Adventura Mundi starts every new game in the Hoenn moving truck. Only a girl named Ari or a boy named
+  -- Franer has the starter Egg: a suite that needs it sets F.starterEgg = true before boot(). The suites
   -- written for the older start ask for the hub (group 100) and an empty party, so a truck start is
   -- carried to the hub crest here. That is a fixture, not play: international travel stays locked.
   -- A suite that has to walk through a hub gate calls grantInternational().
@@ -693,10 +694,21 @@ function M.new(S, name, opts)
     end
   end
 
+  -- Replaces the preset name with the one that brings the starter Egg to the chosen gender.
+  local function writeStarterEggName()
+    local name = r8(sb2() + S.SaveBlock2.playerGender) == 1 and "Ari" or "Franer"
+    for i = 1, #name do
+      local c = name:byte(i)
+      w8(sb2() + S.SaveBlock2.playerName + i - 1, c >= 97 and c - 97 + 0xD5 or c - 65 + 0xBB)
+    end
+    w8(sb2() + S.SaveBlock2.playerName + #name, 0xFF)
+  end
+
   local function boot(expectGroup, keepScene)
     client.speedmode(self.speed)
     idle(300)
     local f = 0
+    local named = false
     while f < 120000 and not (ow() and (not expectGroup or grp() == expectGroup)) do
       if expectGroup == HUB_GROUP and ow() and grp() == TRUCK_GROUP then truckToHub(); break end
       local p = f % 30
@@ -704,6 +716,10 @@ function M.new(S, name, opts)
       -- this pulse supplies, so it would vanish unread and the suite would pass. Read the screen
       -- right before each pulse; finish() fails the run if one was ever seen (noteCrash).
       if p == 15 and self.noteCrash("boot") then break end
+      if self.starterEgg then
+        if self.cb2() == S.CB2_NamingScreen & ~1 then named = true
+        elseif named and not ow() then writeStarterEggName() end
+      end
       if p < 3 then joypad.set({ A = true }) elseif p >= 15 and p < 17 then joypad.set({ Start = true }) else joypad.set({}) end
       emu.frameadvance(); f = f + 1
     end

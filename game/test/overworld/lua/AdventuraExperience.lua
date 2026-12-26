@@ -2,6 +2,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraExperience")
+F.starterEgg = true
 
 local priorSave = os.getenv("PW_EXP_PRIOR_SAVE") == "1"
 local playerLevel, opponentLevel = 10, 9

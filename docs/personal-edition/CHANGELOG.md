@@ -1,3 +1,7 @@
+## Huevo de Latios o Latias solo para Ari y Franer
+
+La partida nueva empieza con el huevo de Latias si es una chica llamada Ari y con el de Latios si es un chico llamado Franer. Con cualquier otro nombre empieza sin Pokémon, y el primero es el inicial de Abedul. Las partidas ya empezadas conservan su huevo. Entra en la v2.4. [Informe](AYUDANTES.md#huevo-del-principio)
+
 ## Toda la 4.ª generación sin legendarios
 
 Entran los 52 Pokémon de la 4.ª generación que faltaban, sin legendarios ni singulares, repartidos por Hoenn, Johto y Kanto en zonas que encajan con su tipo. Riolu sale en la Cueva Granito. Rotom, en su forma normal, aparece al azar al tocar la cocina de la casa de la Isla Privada. La Pokédex nacional pasa a 479 entradas y la de Hoenn sigue en 211, con la misma condición para viajar. Es la v2.3. [Informe](CUARTA_GENERACION.md#los-que-faltaban-v23)

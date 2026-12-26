@@ -140,7 +140,7 @@ Continuar admite las partidas propias probadas de 6.9 y 7.7. Ambos slots moderno
 
 El huevo inicial ocupa el antiguo bit Block Box RS de `BoxPokemon` y reutiliza su contador de incubación. El bit 3 de SaveBlock2 0x92 indica migración aplicada. Se mantienen v16/AMND, offsets y tamaños. Una ROM anterior interpreta el contador de pasos como ciclos mientras el huevo esté pendiente. [Informe y evidencias](PHASE7_8.md#cierre-estable-y-regla-de-100-pasos)
 
-El bit 4 del mismo byte (`starterLearnedDragonBreath`) indica que el Latios o Latias inicial ya recibió Dragoaliento. Estaba a cero en las partidas anteriores, que lo reciben al continuar, en el equipo o en el PC. Quedan libres los bits 5 a 7. Se mantienen v16/AMND, offsets y tamaños. [Decisión](DECISIONS.md#huevos-del-principio-y-latios-de-franer)
+Desde la v2.4, una partida nueva sin huevo inicial también marca los dos bits, porque no tiene nada que migrar. El bit 4 del mismo byte (`starterLearnedDragonBreath`) indica que el Latios o Latias inicial ya recibió Dragoaliento. Estaba a cero en las partidas anteriores, que lo reciben al continuar, en el equipo o en el PC. Quedan libres los bits 5 a 7. Se mantienen v16/AMND, offsets y tamaños. [Decisión](DECISIONS.md#huevos-del-principio-y-latios-de-franer)
 
 `SaveBlock1.daycare` (0x3434, 288 B) y `SaveBlock3.region.route5DayCareMon` (0x3E8 desde SaveBlock3, 140 B) conservan sus intervalos. Ambos estados, el huevo pendiente y los saldos se recuperan como una sola generación.
 

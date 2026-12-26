@@ -35,7 +35,7 @@ search) and, for a Squirtle run, catching a Rattata as the Cut learner.
 The new game starts in Hoenn, and World Transit opens with the Hoenn title and half the Hoenn
 Pokedex, so the harness grants both and starts in the hub. After the starter is chosen in Oak's lab,
 a Lv100 Mewtwo, Rayquaza and Ho-Oh are added through the debug Give menu, with met level lowered to
-5 so Gen 8+ obedience lets them act. They lead; the starter Egg and the starter stay in the party.
+5 so Gen 8+ obedience lets them act. They lead; the starter stays in the party.
 Opponents always scale to 85-115 % of the party's best level. HP and PP are restored with the debug
 menu's Heal Party after battles. Everything else is walking, talking and battling through the
 game's scripts.

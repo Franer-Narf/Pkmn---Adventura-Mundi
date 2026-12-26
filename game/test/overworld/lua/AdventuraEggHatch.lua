@@ -2,6 +2,7 @@ local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "AdventuraEggHatch")
+F.starterEgg = true
 local BASE = 0xE66
 local fromDaycare = os.getenv("PW_EGG_FROM_DAYCARE") == "1"
 local ordinary = fromDaycare or os.getenv("PW_EGG_ORDINARY") == "1"
