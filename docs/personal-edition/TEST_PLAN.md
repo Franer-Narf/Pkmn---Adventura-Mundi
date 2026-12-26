@@ -1,3 +1,7 @@
+## Pokémon en la Ruta Helada
+
+`IcePathWild.lua` es nuevo y obligatorio, y la lista queda en 429 recorridos obligatorios. Comprueba en las cinco plantas las especies, los niveles, que hay uno a la vista, la pausa y los combates al caminar. `DexNavHudFrames` ya no compara la ventana de mensajes al final si la búsqueda avisó antes de que no encontraba nada, como hacía en los demás pasos. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+
 ## Obediencia según la amistad
 
 `GlobalObedience.lua` comprueba ahora que con 50 de amistad se obedece sin medallas en las tres regiones y que con 0 se desobedece también con las 24. `test/pokemon.c` cubre los porcentajes y la subida única de las partidas anteriores. `BadgeSpeechRules` y `ValidateConfigRules.py` fallan si una medalla promete obediencia. `HatchMetLocation` ya no espera que desobedezca un Pokémon de otro entrenador. `F.setFriendship` en `lib.lua` fija la amistad de un Pokémon. [Informe](OBEDIENCIA.md)

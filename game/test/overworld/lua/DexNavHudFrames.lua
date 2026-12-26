@@ -239,7 +239,7 @@ local function runPass(r, p, dexTiles, dexPal)
   local rows = tilemapRows(0, 19)
   local d2 = diffRows(rows, before.map)
   F.check(tag .. ": BG0 tilemap clean after the Start menu", d2 == "", "rows " .. d2)
-  sameFieldWindows(tag .. " end", before)
+  if not retried then sameFieldWindows(tag .. " end", before) end
   F.check(tag .. ": no crash", not F.crashScreen())
   if p.weather ~= 0 then setWeather(0) end
 end
