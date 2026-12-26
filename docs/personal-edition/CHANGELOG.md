@@ -1,3 +1,7 @@
+## Menús con fondo de papel milimetrado
+
+Los menús ya no tienen fondos en movimiento. Detrás queda una cuadrícula fija en blanco y gris claro, y el rojo pasa a ser un ámbar oscurecido. Cambian el menú principal, las opciones, el progreso de la historia, recordar movimientos, la mochila, el equipo, los datos del Pokémon y las cajas del PC. En el menú START cambia solo el rojo. Todas las cajas del PC comparten el fondo, así que desaparece la opción «Fondo» de cada caja. Los huecos del equipo en la mochila llevan un borde gris fino para que se distingan. El PokéNav y el Domo de Batalla siguen igual. La cuadrícula y los colores salen de `game/tools/graphics/build-menu-grid.py`. Va en la v2.4.
+
 ## Pokémon en la Ruta Helada
 
 En las cinco plantas de la Ruta Helada vuelven a salir Pokémon. El suelo no estaba marcado como zona de encuentros y su tabla no se usaba. Se añaden Snover, Snorunt y Delibird, y Sneasel también en la primera planta. Salen menos que en otras cuevas: uno a la vista cada vez y un combate cada 40 o 50 pasos, más o menos. Es la v2.4. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)

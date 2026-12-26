@@ -1984,11 +1984,6 @@ static void VBlank(void)
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
     ScanlineEffect_InitHBlankDmaTransfer();
-    if (SWSH_SUMMARY_SCROLLING_BG)
-    {
-        ChangeBgX(3, 64, BG_COORD_ADD);
-        ChangeBgY(3, 64, BG_COORD_ADD);
-    }
     // CloseSummaryScreen frees sMonSummaryScreen before the next screen replaces this callback.
     if (SWSH_SUMMARY_MON_IDLE_ANIMS && sMonSummaryScreen != NULL && !sMonSummaryScreen->summary.isEgg)
     {

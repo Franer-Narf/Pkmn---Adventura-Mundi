@@ -2,6 +2,8 @@
 
 Selective backport onto World's installed expansion revision. The native before/after gallery page was removed on 2026-11-16. The test fixture enters production screens from a disposable, freshly generated game; it is never linked into the delivered ROM.
 
+> Since Adventura Mundi v2.4 the PC boxes no longer have wallpapers and the Bag background and slot edges are drawn by `tools/graphics/build-menu-grid.py`. The wallpaper steps and the byte-for-byte Bag and wallpaper checks below describe the earlier state and no longer apply.
+
 ## Scope and provenance
 
 Donor: [montmoguri/pokeemerald-expansion](https://github.com/montmoguri/pokeemerald-expansion). World's comparison baseline is `8f98876d0237b5e845707471b2f4e821bb61cc82`, including the approved #329/#332/#333 work. The prerequisite PR is #337.

@@ -1277,32 +1277,12 @@ src/data/swsh_storage_system.h::sMenuTexts[MENU_SUMMARY]	Summary	Datos
 src/data/swsh_storage_system.h::sMenuTexts[MENU_RELEASE]	Release	Liberar
 src/data/swsh_storage_system.h::sMenuTexts[MENU_MARK]	Mark	Marcar
 src/data/swsh_storage_system.h::sMenuTexts[MENU_JUMP]	Jump	Saltar
-src/data/swsh_storage_system.h::sMenuTexts[MENU_WALLPAPER]	Wallpaper	Fondo
 src/data/swsh_storage_system.h::sMenuTexts[MENU_NAME]	Name	Nombre
 src/data/swsh_storage_system.h::sMenuTexts[MENU_TAKE]	Take	Quitar
 src/data/swsh_storage_system.h::sMenuTexts[MENU_SWITCH]	Switch	Mover
 src/data/swsh_storage_system.h::sMenuTexts[MENU_BAG]	Bag	Mochila
 src/data/swsh_storage_system.h::sMenuTexts[MENU_SELECT]	Select	Elegir
 src/data/swsh_storage_system.h::sMenuTexts[MENU_MAKE_DEFAULT]	Make Default	Fijar inicial
-src/data/swsh_storage_system.h::sMenuTexts[MENU_BASE]	Default	Básicos
-src/data/swsh_storage_system.h::sMenuTexts[MENU_FIGHTING]	Fighting	Lucha
-src/data/swsh_storage_system.h::sMenuTexts[MENU_FLYING]	Flying	Volador
-src/data/swsh_storage_system.h::sMenuTexts[MENU_POISON]	Poison	Veneno
-src/data/swsh_storage_system.h::sMenuTexts[MENU_GROUND]	Ground	Tierra
-src/data/swsh_storage_system.h::sMenuTexts[MENU_ROCK]	Rock	Roca
-src/data/swsh_storage_system.h::sMenuTexts[MENU_BUG]	Bug	Bicho
-src/data/swsh_storage_system.h::sMenuTexts[MENU_GHOST]	Ghost	Fantasma
-src/data/swsh_storage_system.h::sMenuTexts[MENU_STEEL]	Steel	Acero
-src/data/swsh_storage_system.h::sMenuTexts[MENU_FIRE]	Fire	Fuego
-src/data/swsh_storage_system.h::sMenuTexts[MENU_WATER]	Water	Agua
-src/data/swsh_storage_system.h::sMenuTexts[MENU_GRASS]	Grass	Planta
-src/data/swsh_storage_system.h::sMenuTexts[MENU_ELECTRIC]	Electric	Eléctrico
-src/data/swsh_storage_system.h::sMenuTexts[MENU_PSYCHIC]	Psychic	Psíquico
-src/data/swsh_storage_system.h::sMenuTexts[MENU_ICE]	Ice	Hielo
-src/data/swsh_storage_system.h::sMenuTexts[MENU_DRAGON]	Dragon	Dragón
-src/data/swsh_storage_system.h::sMenuTexts[MENU_DARK]	Dark	Siniestro
-src/data/swsh_storage_system.h::sMenuTexts[MENU_FAIRY]	Fairy	Hada
-src/data/swsh_storage_system.h::sMenuTexts[MENU_STELLAR]	Stellar	Astral
 src/data/swsh_storage_system.h::sMessages[MSG_BOX_IS_FULL]	The box is full.	La caja está llena.
 src/data/swsh_storage_system.h::sMessages[MSG_RELEASE_POKE]	Release this Pokémon?	¿Liberar a este Pokémon?
 src/data/swsh_storage_system.h::sMessages[MSG_WAS_RELEASED]	{DYNAMIC 0} was released.	{DYNAMIC 0} fue liberado.

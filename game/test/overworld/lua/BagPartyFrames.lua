@@ -34,6 +34,21 @@ local function framePixels()
   return pixels
 end
 
+local SLOT_PIXELS = 48 * 24
+-- The slot's rounded silhouette is white (4), with a thin grey edge (9) wherever it meets the empty
+-- grid (0). The lower slots lean on the yellow diagonal and have no edge there.
+local function slotPixel(empty, mask, i)
+  local at = (i - 1) % SLOT_PIXELS
+  if not mask[at + 1] then return nil end
+  local x, y = at % 48, (i - 1) // 48
+  local function grid(px, py)
+    if px < 0 or px > 47 then return true end
+    local n = py * 48 + px
+    return empty[n + 1] == 0 and not mask[n % SLOT_PIXELS + 1]
+  end
+  return (grid(x - 1, y) or grid(x + 1, y) or grid(x, y - 1) or grid(x, y + 1)) and 9 or 4
+end
+
 F.run(function()
   assert(F.boot(100), "fresh hub")
   assert(F.r8(S.gPartiesCount) == 0, "expected a fresh party")
@@ -50,16 +65,15 @@ F.run(function()
   F.dbg(); F.sel(3); F.sel(1); F.idle(20)
   F.spin(0, 0, 0); F.idle(20); F.spin(0, 1, 9); F.idle(60); F.bOut(4)
   assert(F.r8(S.gPartiesCount) == 1, "debug Give did not create the lead")
-  local slotPixels = 48 * 24
   local mask
   local function checkFrame(tag, count, selected)
     local actual = framePixels()
     local bad = 0
     for i, background in ipairs(empty) do
-      local slot = (i - 1) // slotPixels
+      local slot = (i - 1) // SLOT_PIXELS
       local expected = background
       if slot < count then
-        if mask[(i - 1) % slotPixels + 1] then expected = 4 end
+        expected = slotPixel(empty, mask, i) or expected
         if slot == selected then expected = expected | 0x20 end
       end
       if expected ~= actual[i] then bad = bad + 1 end
@@ -77,11 +91,11 @@ F.run(function()
     if count == 1 then
       mask = {}
       local first, filled = framePixels(), 0
-      for i = 1, slotPixels do
-        mask[i] = first[i] == 4
+      for i = 1, SLOT_PIXELS do
+        mask[i] = first[i] == 4 or first[i] == 9
         if mask[i] then filled = filled + 1 end
       end
-      assert(filled > 0 and filled < slotPixels, "missing rounded slot silhouette")
+      assert(filled > 0 and filled < SLOT_PIXELS, "missing rounded slot silhouette")
     end
     checkFrame("party of " .. count, count)
     if count == 6 then

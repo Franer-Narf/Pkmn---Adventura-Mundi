@@ -5196,8 +5196,8 @@ The SwSh Bag's party slot art (`graphics/bag/swsh/party_slots.bin`, `tiles.png`,
 Bulbasaur, a Charmander Egg, then a poisoned, a paralysed and a sleeping member holding a Potion. At
 three and at six members it opens the Bag with real input, then Potion > Use and Potion > Give, walks
 the target down and back up through every slot and cancels. At each stop BG2 is read back from VRAM
-as in `BagPartyFrames.lua`: occupied slots are the rounded silhouette on palette 0, the target on
-palette 2, everything else the untouched diagonal. Each stop is screenshotted for the HP bar, status,
+as in `BagPartyFrames.lua`: occupied slots are the rounded silhouette with its thin grey edge on
+palette 0, the target on palette 2, everything else the untouched diagonal. Each stop is screenshotted for the HP bar, status,
 held-item and egg icons.
 
 ### `DexNavFogGrass.lua`
