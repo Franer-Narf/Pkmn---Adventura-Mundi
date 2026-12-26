@@ -13685,9 +13685,22 @@
       "border_width": 0,
       "border_height": 0,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BattleDome",
+      "secondary_tileset": "gTileset_PokeathlonInterior",
       "border_filepath": "data/layouts/PokeathlonDome_Lobby/border.bin",
       "blockdata_filepath": "data/layouts/PokeathlonDome_Lobby/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_POKEATHLON_DOME_STANDS",
+      "name": "PokeathlonDome_Stands_Layout",
+      "width": 23,
+      "height": 16,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokeathlonInterior",
+      "border_filepath": "data/layouts/PokeathlonDome_Stands/border.bin",
+      "blockdata_filepath": "data/layouts/PokeathlonDome_Stands/map.bin",
       "layout_version": "emerald"
     }
   ]

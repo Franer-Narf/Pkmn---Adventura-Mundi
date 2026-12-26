@@ -236,8 +236,8 @@ Pokeathlon_Text_RulesRelay:
 	.string "and down.\p"
 	.string "Press A to jump over mud, though it\n"
 	.string "tires them more than dodging.\p"
-	.string "Resting recovers them. Press L, R or\n"
-	.string "right to change.\p"
+	.string "Resting recovers them. Press B\n"
+	.string "to change runner.\p"
 	.string "Change on a blue strip, and the next\n"
 	.string "one starts off faster!$"
 

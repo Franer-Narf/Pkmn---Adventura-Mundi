@@ -9,6 +9,7 @@
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
+#include "money.h"
 #include "minigame_countdown.h"
 #include "overworld.h"
 #include "palette.h"
@@ -40,10 +41,13 @@
     clear both.
 
     Relay Run: three Pokémon per team, up and down to dodge rocks and mud, A to jump over the mud,
-    L, R or right to change runner. Running tires, jumping more so, and resting recovers. A change
+    B to change runner. Running tires, jumping more so, and resting recovers. A change
     on a blue strip gives a boost, and one anywhere else costs a moment.
 
     Everyone follows the same rules: rivals only decide how well they jump, dodge and change.
+
+    From the stands, the player bets on one of the three and watches: then all of them are rivals,
+    and the focus, which is otherwise the player, is whoever the bet is on.
 */
 
 #define RUNNERS       3
@@ -101,6 +105,9 @@
 #define HIT_X         10  // the hurdle is crossed this far ahead of the centre
 #define JUMP_HEIGHT   22
 #define TEAM_X        160 // centre of the first icon of the team
+
+#define MIN_ODDS      11  // in tenths, what a winning bet pays per ¥
+#define MAX_ODDS      99
 
 #define BAR_LEFT      62
 #define BAR_WIDTH     168
@@ -170,6 +177,11 @@ struct Race
     u8 level;
     u8 result;
     u8 partySlot;
+    bool8 watching;          // nobody is the player's
+    bool8 skipping;
+    u8 focus;                // PLAYER, or whoever the bet is on
+    u8 stake;                // index of sStakes
+    u8 odds[RUNNERS];        // in tenths
     u8 order[RUNNERS];
     u8 buttonTimer;
     u8 relayBuffer;
@@ -220,7 +232,7 @@ static const u32 sStrip_Gfx[] = INCGFX_U32("graphics/pokeathlon/strip.png", ".4b
 static const u32 sEnergy_Gfx[] = INCGFX_U32("graphics/pokeathlon/energy.png", ".4bpp.smol");
 static const u16 sObjects_Pal[] = INCGFX_U16("graphics/pokeathlon/hurdle.png", ".gbapal");
 
-static const u16 sText_Pal[16] = {RGB(6, 7, 11), RGB(6, 7, 11), RGB(31, 31, 31), RGB(2, 2, 5), RGB(31, 26, 9), RGB(12, 15, 20), RGB(12, 28, 14)};
+static const u16 sText_Pal[16] = {RGB(6, 7, 11), RGB(6, 7, 11), RGB(31, 31, 31), RGB(2, 2, 5), RGB(31, 26, 9), RGB(12, 15, 20), RGB(12, 28, 14), RGB(31, 11, 11), RGB(13, 19, 31), RGB(13, 26, 13)};
 static const u8 sColor_White[] = {1, 2, 3};
 static const u8 sColor_Yellow[] = {1, 4, 3};
 static const u8 sColor_OnTrack[] = {0, 2, 3};
@@ -245,7 +257,7 @@ static const u8 sText_Start[] = _("Start the race!");
 static const u8 sText_Undo[] = _("Choose again");
 static const u8 sText_Dodge[] = _("{UP_ARROW}{DOWN_ARROW}: dodge");
 static const u8 sText_JumpOver[] = _("A: jump");
-static const u8 sText_Change[] = _("L, R or {RIGHT_ARROW}: change");
+static const u8 sText_Change[] = _("B: change runner");
 static const u8 sText_ButtonA[] = _("{A_BUTTON}");
 static const u8 sText_ButtonB[] = _("{B_BUTTON}");
 static const u8 sText_Results[] = _("Results");
@@ -259,6 +271,16 @@ static const u8 sText_TeamYou[] = _("Your team");
 static const u8 sText_TeamBlue[] = _("Blue team");
 static const u8 sText_TeamGreen[] = _("Green team");
 static const u8 *const sText_Teams[RUNNERS] = {sText_TeamYou, sText_TeamBlue, sText_TeamGreen};
+static const u8 sText_TeamRed[] = _("Red team");
+static const u8 sText_ChooseBet[] = _("Who will win?");
+static const u8 sText_Odds[] = _("x{STR_VAR_1}.{STR_VAR_2}");
+static const u8 sText_Stake[] = _("Bet: ¥{STR_VAR_1}");
+static const u8 sText_LeftArrow[] = _("{LEFT_ARROW}");
+static const u8 sText_RightArrow[] = _("{RIGHT_ARROW}");
+static const u8 sText_JustWatch[] = _("Just watch");
+static const u8 sText_Money[] = _("Money: ¥{STR_VAR_1}");
+static const u8 sText_BetWon[] = _("You win ¥{STR_VAR_1}!");
+static const u8 sText_BetLost[] = _("You lose ¥{STR_VAR_1}.");
 static const u8 sText_Seconds[] = _("{STR_VAR_1}.{STR_VAR_2}");
 static const u8 sText_Place[] = _("{STR_VAR_1}.");
 
@@ -293,6 +315,26 @@ static const struct
     {230, 45, 12, 60, 35, 25},
     {185, 30, 25, 75, 60, 48},
     {155, 20, 45, 84, 78, 66},
+};
+
+static const u16 sStakes[] = {0, 500, 1000, 2000, 5000, 10000};
+
+// How much each star counts towards winning, from thousands of simulated races of rivals. The
+// chances of two of them are e to 1 for every 32 points between them.
+static const u8 sOddsPoints[][ARRAY_COUNT(sLevels)][PERFORMANCE_COUNT] =
+{
+    [POKEATHLON_HURDLE_DASH] =
+    {
+        {[PERFORMANCE_SPEED] = 13, [PERFORMANCE_JUMP] = 1, [PERFORMANCE_SKILL] = 3},
+        {[PERFORMANCE_SPEED] = 15, [PERFORMANCE_JUMP] = 1, [PERFORMANCE_SKILL] = 2},
+        {[PERFORMANCE_SPEED] = 18, [PERFORMANCE_JUMP] = 1, [PERFORMANCE_SKILL] = 4},
+    },
+    [POKEATHLON_RELAY_RUN] =
+    {
+        {[PERFORMANCE_SPEED] = 8, [PERFORMANCE_STAMINA] = 8, [PERFORMANCE_POWER] = 2},
+        {[PERFORMANCE_SPEED] = 7, [PERFORMANCE_STAMINA] = 8},
+        {[PERFORMANCE_SPEED] = 10, [PERFORMANCE_STAMINA] = 6, [PERFORMANCE_POWER] = 1},
+    },
 };
 
 #include "data/pokeathlon_performance.h"
@@ -394,6 +436,11 @@ OBJECT_TEMPLATE(sStripTemplate, TAG_STRIP, sOam_64x32, sAnims_Single);
 OBJECT_TEMPLATE(sEnergyTemplate, TAG_ENERGY, sOam_Energy, sAnims_Energy);
 
 // Entry
+
+static bool32 IsRival(u32 i)
+{
+    return i != PLAYER || sRace->watching;
+}
 
 static bool32 CanRun(struct Pokemon *mon)
 {
@@ -826,12 +873,51 @@ static u32 StepRunner(u32 i)
     return CheckFinish(runner) ? STEP_FINISH : result;
 }
 
+static void ShowSpark(void)
+{
+    struct Sprite *spark = &gSprites[sRace->sparkSprites[sRace->focus]];
+
+    spark->invisible = FALSE;
+    StartSpriteAnim(spark, 0);
+}
+
+static void PlayStep(u32 result, bool32 justAtMaxBoost)
+{
+    if (sRace->skipping)
+        return;
+    switch (result)
+    {
+    case STEP_PERFECT:
+        PlaySE(justAtMaxBoost ? SE_SUCCESS : SE_PIN);
+        ShowSpark();
+        break;
+    case STEP_CRASH:
+        PlaySE(SE_WALL_HIT);
+        break;
+    case STEP_FINISH:
+        PlaySE(SE_DING_DONG);
+        break;
+    }
+}
+
+static void StepAndPlay(u32 i)
+{
+    const struct Runner *runner = &sRace->runners[i];
+    u32 boost = runner->boost, result = StepRunner(i);
+
+    if (i == sRace->focus)
+        PlayStep(result, runner->boost == MAX_BOOST && boost < MAX_BOOST);
+}
+
 static void StepRivals(void)
 {
-    for (u32 i = PLAYER + 1; i < RUNNERS; i++)
+    for (u32 i = 0; i < RUNNERS; i++)
     {
         struct Runner *runner = &sRace->runners[i];
         u32 jump = runner->jump;
+
+        if (!IsRival(i))
+            continue;
 
         if (sRace->event == POKEATHLON_RELAY_RUN)
         {
@@ -844,7 +930,7 @@ static void StepRivals(void)
         {
             runner->aiLead = 0;
         }
-        StepRunner(i);
+        StepAndPlay(i);
         if (runner->jump == jump)
             continue;
         if (sRace->event == POKEATHLON_HURDLE_DASH)
@@ -918,15 +1004,15 @@ static void SetUpRunners(void)
         for (u32 member = 0; member < TEAM_SIZE; member++)
         {
             team->energy[member] = MAX_ENERGY;
-            // An odd stride goes through the eight, so nobody runs twice.
-            if (i != PLAYER)
+            // An odd stride goes through the eight, so nobody runs twice, or just one with three teams.
+            if (IsRival(i))
             {
                 team->species[member] = sLevels[sRace->level].species[species];
                 GetStats(team->stats[member], team->species[member], NULL);
             }
             species = (species + stride) % ARRAY_COUNT(sLevels[0].species);
         }
-        if (i == PLAYER)
+        if (!IsRival(i))
             continue;
         SendOutRunner(i);
         if (sRace->event == POKEATHLON_RELAY_RUN)
@@ -961,9 +1047,42 @@ static void RankRunners(void)
             if (other != i && IsAhead(other, i))
                 place++;
         sRace->order[place] = i;
-        if (i == PLAYER)
+        if (i == sRace->focus)
             sRace->result = place;
     }
+}
+
+// All the stars that count for the race, for the whole team in a relay.
+static u32 SumStars(u32 i, u32 stat)
+{
+    const struct Team *team = &sRace->teams[i];
+    u32 sum = 0;
+
+    for (u32 member = 0; member < (sRace->event == POKEATHLON_RELAY_RUN ? TEAM_SIZE : 1); member++)
+        sum += team->stats[member][stat];
+    return sum;
+}
+
+// A bet pays a tenth less than it would take to break even in the long run.
+static void SetOdds(void)
+{
+    u32 points[RUNNERS] = {0}, chances[RUNNERS], best = 0, total = 0;
+
+    for (u32 i = 0; i < RUNNERS; i++)
+    {
+        for (u32 stat = 0; stat < PERFORMANCE_COUNT; stat++)
+            points[i] += SumStars(i, stat) * sOddsPoints[sRace->event][sRace->level][stat];
+        best = max(best, points[i]);
+    }
+    for (u32 i = 0; i < RUNNERS; i++)
+    {
+        chances[i] = 0x10000;
+        for (u32 behind = best - points[i]; behind != 0; behind--)
+            chances[i] = chances[i] * 31 / 32;
+        total += chances[i];
+    }
+    for (u32 i = 0; i < RUNNERS; i++)
+        sRace->odds[i] = min(MAX_ODDS, max(MIN_ODDS, 9 * total / max(1, chances[i])));
 }
 
 // Drawing
@@ -1007,22 +1126,48 @@ static void HidePanel(void)
     CopyWindowToVram(WIN_PANEL, COPYWIN_MAP);
 }
 
-// The base stars, the ones its conditions add and, hollow, the ones it can still get.
-static void DrawStat(u32 x, u32 y, u32 stat)
+static void DrawStars(u32 x, u32 stat, u32 base, u32 stars, u32 most)
+{
+    Print(WIN_PANEL, FONT_SMALL_NARROW, x, 88, sColor_White, sText_Stats[stat]);
+    for (u32 i = 0; i < most; i++)
+    {
+        u32 color = i < base ? 4 : i < stars ? 6 : 5;
+
+        FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(color), x + i * 8, 101, 7, 6);
+        if (i >= stars)
+            FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(1), x + i * 8 + 1, 102, 5, 4);
+    }
+}
+
+// The base stars, the ones its conditions add and, hollow, the ones it can still get. For a bet,
+// just the ones it has, or the average of the team, out of five.
+static void DrawStat(u32 x, u32 stat)
 {
     const struct Runner *runner = &sRace->runners[PLAYER];
     enum Species species = GetPerformanceSpecies(runner->species);
-    u32 most = GetPlayerMostStars(species, stat);
 
-    Print(WIN_PANEL, FONT_SMALL_NARROW, x, y, sColor_White, sText_Stats[stat]);
-    for (u32 i = 0; i < most; i++)
+    if (sRace->watching)
     {
-        u32 color = i < GetBaseStars(species, stat) ? 4 : i < runner->stats[stat] ? 6 : 5;
+        u32 stars = SumStars(sRace->focus, stat);
 
-        FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(color), x + i * 8, y + 13, 7, 6);
-        if (i >= runner->stats[stat])
-            FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(1), x + i * 8 + 1, y + 14, 5, 4);
+        if (sRace->event == POKEATHLON_RELAY_RUN)
+            stars = (stars + TEAM_SIZE / 2) / TEAM_SIZE;
+        DrawStars(x, stat, stars, stars, 5);
     }
+    else
+    {
+        DrawStars(x, stat, GetBaseStars(species, stat), runner->stats[stat], GetPlayerMostStars(species, stat));
+    }
+}
+
+// The three that count for the race.
+static void DrawStats(void)
+{
+    bool32 relay = sRace->event == POKEATHLON_RELAY_RUN;
+
+    DrawStat(4, PERFORMANCE_SPEED);
+    DrawStat(50, relay ? PERFORMANCE_STAMINA : PERFORMANCE_JUMP);
+    DrawStat(105, relay ? PERFORMANCE_POWER : PERFORMANCE_SKILL);
 }
 
 static struct Pokemon *GetChosenMon(void)
@@ -1086,16 +1231,58 @@ static void DrawChoice(void)
         ShowPanel();
         return;
     }
-    DrawStat(4, 88, PERFORMANCE_SPEED);
-    DrawStat(50, 88, relay ? PERFORMANCE_STAMINA : PERFORMANCE_JUMP);
-    DrawStat(105, 88, relay ? PERFORMANCE_POWER : PERFORMANCE_SKILL);
+    DrawStats();
+    ShowPanel();
+}
+
+static const u8 *GetTeamName(u32 i)
+{
+    return sRace->watching && i == PLAYER ? sText_TeamRed : sText_Teams[i];
+}
+
+static void ExpandAmount(const u8 *text, u32 amount)
+{
+    ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 6);
+    StringExpandPlaceholders(gStringVar4, text);
+}
+
+static void DrawBet(void)
+{
+    u32 stake = sStakes[sRace->stake];
+
+    FillWindowPixelBuffer(WIN_PANEL, PIXEL_FILL(1));
+    Print(WIN_PANEL, FONT_SMALL, 6, 0, sColor_White, sText_ChooseBet);
+    for (u32 i = 0; i < RUNNERS; i++)
+    {
+        const u8 *color = i == sRace->focus ? sColor_Yellow : sColor_White;
+        u32 y = 13 + i * 13;
+
+        if (i == sRace->focus)
+            FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(4), 7, y + 5, 4, 4);
+        FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(7 + i), 15, y + 4, 6, 6); // as its marker
+        Print(WIN_PANEL, FONT_SMALL, 26, y, color,
+              sRace->event == POKEATHLON_RELAY_RUN ? GetTeamName(i) : GetSpeciesName(sRace->runners[i].species));
+        ConvertIntToDecimalStringN(gStringVar1, sRace->odds[i] / 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+        ConvertIntToDecimalStringN(gStringVar2, sRace->odds[i] % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+        StringExpandPlaceholders(gStringVar4, sText_Odds);
+        PrintRight(WIN_PANEL, FONT_SMALL, 146, y, color, gStringVar4);
+    }
+    FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(5), 6, 54, 140, 1);
+    ExpandAmount(stake ? sText_Stake : sText_JustWatch, stake);
+    Print(WIN_PANEL, FONT_SMALL, 16, 57, sColor_Yellow, gStringVar4);
+    Print(WIN_PANEL, FONT_SMALL, 6, 57, sColor_White, sText_LeftArrow);
+    Print(WIN_PANEL, FONT_SMALL, 20 + GetStringWidth(FONT_SMALL, gStringVar4, 0), 57, sColor_White, sText_RightArrow);
+    ExpandAmount(sText_Money, GetMoney(&gSaveBlock1Ptr->money));
+    Print(WIN_PANEL, FONT_SMALL, 6, 70, sColor_White, gStringVar4);
+    FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(5), 6, 85, 140, 1);
+    DrawStats();
     ShowPanel();
 }
 
 // The strip at the top right with the icons of the team, the one who runs highlighted.
 static void DrawTeam(void)
 {
-    u32 active = sRace->teams[PLAYER].active;
+    u32 active = sRace->teams[sRace->focus].active;
 
     FillWindowPixelBuffer(WIN_TEAM, PIXEL_FILL(1));
     FillWindowPixelRect(WIN_TEAM, PIXEL_FILL(5), active * 32, 0, 32, 30);
@@ -1107,7 +1294,7 @@ static void DrawTeam(void)
 
 static void ShowSkip(void)
 {
-    SetWindowAttribute(WIN_SKIP, WINDOW_TILEMAP_TOP, 7 + sRace->runners[PLAYER].lane * 5);
+    SetWindowAttribute(WIN_SKIP, WINDOW_TILEMAP_TOP, 7 + sRace->runners[sRace->focus].lane * 5);
     FillWindowPixelBuffer(WIN_SKIP, PIXEL_FILL(0));
     Print(WIN_SKIP, FONT_SMALL, 0, 1, sColor_OnTrack, sText_Skip);
     PutWindowTilemap(WIN_SKIP);
@@ -1148,7 +1335,16 @@ static u32 RaiseFriendship(void)
     return raised ? gain : 0;
 }
 
-static void DrawResults(u32 friendship)
+// The stake was paid before the race. Returns what the bet pays back.
+static u32 SettleBet(void)
+{
+    u32 won = sRace->result == 0 ? sStakes[sRace->stake] * sRace->odds[sRace->focus] / 10 : 0;
+
+    AddMoney(&gSaveBlock1Ptr->money, won);
+    return won;
+}
+
+static void DrawResults(u32 friendship, u32 won)
 {
     bool32 relay = sRace->event == POKEATHLON_RELAY_RUN;
 
@@ -1175,7 +1371,7 @@ static void DrawResults(u32 friendship)
     for (u32 place = 0; place < RUNNERS; place++)
     {
         const struct Runner *runner = &sRace->runners[sRace->order[place]];
-        bool32 player = sRace->order[place] == PLAYER;
+        bool32 player = sRace->order[place] == sRace->focus;
         const u8 *color = player ? sColor_Yellow : sColor_White;
         u32 y = 19 + place * 15;
 
@@ -1184,9 +1380,9 @@ static void DrawResults(u32 friendship)
         Print(WIN_PANEL, FONT_SMALL, 6, y, color, gStringVar4);
         if (relay)
         {
-            StringCopy(gStringVar4, sText_Teams[sRace->order[place]]);
+            StringCopy(gStringVar4, GetTeamName(sRace->order[place]));
         }
-        else if (!player)
+        else if (IsRival(sRace->order[place]))
         {
             StringCopy(gStringVar4, GetSpeciesName(runner->species));
         }
@@ -1200,8 +1396,18 @@ static void DrawResults(u32 friendship)
         PrintRight(WIN_PANEL, FONT_SMALL, 146, y, color, gStringVar4);
     }
     FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(5), 6, 68, 140, 1);
-    DrawCount(74, relay ? sText_GoodRelays : sText_Perfects, sRace->runners[PLAYER].perfects);
-    DrawCount(89, relay ? sText_RocksHit : sText_Crashes, sRace->runners[PLAYER].crashes);
+    if (!sRace->watching)
+    {
+        DrawCount(74, relay ? sText_GoodRelays : sText_Perfects, sRace->runners[PLAYER].perfects);
+        DrawCount(89, relay ? sText_RocksHit : sText_Crashes, sRace->runners[PLAYER].crashes);
+    }
+    else if (sRace->stake)
+    {
+        ExpandAmount(won ? sText_BetWon : sText_BetLost, won ? won : sStakes[sRace->stake]);
+        Print(WIN_PANEL, FONT_SMALL, 6, 74, won ? sColor_Yellow : sColor_White, gStringVar4);
+        ExpandAmount(sText_Money, GetMoney(&gSaveBlock1Ptr->money));
+        Print(WIN_PANEL, FONT_SMALL, 6, 89, sColor_White, gStringVar4);
+    }
     ShowPanel();
 }
 
@@ -1260,6 +1466,14 @@ static void ChooseMon(u32 slot)
     CreateMonSprite(PLAYER, GetPartyGraphicsId(slot));
 }
 
+static void CreateTeamIcon(u32 member, enum Species species, u32 personality)
+{
+    LoadMonIconPalettePersonality(species, personality);
+    sRace->iconSprites[member] = CreateMonIcon(species, SpriteCallbackDummy, TEAM_X + member * 32, 27, 1, personality);
+    gSprites[sRace->iconSprites[member]].oam.priority = 0;
+    gSprites[sRace->energySprites[member]].invisible = FALSE;
+}
+
 static void PickMon(void)
 {
     struct Pokemon *mon = GetChosenMon();
@@ -1269,10 +1483,7 @@ static void PickMon(void)
     sRace->slots[pick] = sRace->partySlot;
     sRace->teams[PLAYER].species[pick] = species;
     memcpy(sRace->teams[PLAYER].stats[pick], sRace->runners[PLAYER].stats, sizeof(sRace->runners[PLAYER].stats));
-    LoadMonIconPalettePersonality(species, GetMonData(mon, MON_DATA_PERSONALITY));
-    sRace->iconSprites[pick] = CreateMonIcon(species, SpriteCallbackDummy, TEAM_X + pick * 32, 27, 1, GetMonData(mon, MON_DATA_PERSONALITY));
-    gSprites[sRace->iconSprites[pick]].oam.priority = 0;
-    gSprites[sRace->energySprites[pick]].invisible = FALSE;
+    CreateTeamIcon(pick, species, GetMonData(mon, MON_DATA_PERSONALITY));
 }
 
 static void UndoPick(void)
@@ -1295,14 +1506,30 @@ static void ShowRelay(u32 i)
     team->leftAt = sRace->runners[i].pos / FP;
     left->invisible = FALSE;
     StartSpriteAnim(left, ANIM_STD_FACE_EAST);
-    if (i == PLAYER)
-    {
-        CreateMonSprite(i, GetPartyGraphicsId(sRace->slots[team->active]));
-        DrawTeam();
-    }
-    else
-    {
+    if (IsRival(i))
         CreateMonSprite(i, sRace->runners[i].species | OBJ_EVENT_MON);
+    else
+        CreateMonSprite(i, GetPartyGraphicsId(sRace->slots[team->active]));
+    if (i == sRace->focus)
+        DrawTeam();
+}
+
+// Who the bet is on, or was.
+static void SetFocus(u32 i)
+{
+    const struct Team *team = &sRace->teams[i];
+    u32 ground = GetLaneGround(sRace->runners[i].lane);
+
+    sRace->focus = i;
+    gSprites[sRace->pointerSprite].y = ground - 36;
+    if (sRace->event == POKEATHLON_HURDLE_DASH)
+        return;
+    gSprites[sRace->energySprites[TEAM_SIZE]].y = ground - 1;
+    for (u32 member = 0; member < TEAM_SIZE; member++)
+    {
+        if (sRace->iconSprites[member] != SPRITE_NONE)
+            FreeAndDestroyMonIconSprite(&gSprites[sRace->iconSprites[member]]);
+        CreateTeamIcon(member, team->species[member], 0);
     }
 }
 
@@ -1327,7 +1554,7 @@ static void CreateSprites(void)
         u32 ground = GetLaneGround(lane), depth = (RUNNERS - 1 - lane) * 8;
 
         sRace->monSprites[i] = SPRITE_NONE;
-        if (i != PLAYER)
+        if (IsRival(i))
             CreateMonSprite(i, sRace->runners[i].species | OBJ_EVENT_MON);
         sRace->shadowSprites[i] = CreateSprite(&sShadowTemplate, RUNNER_X, ground, depth + 6);
         sRace->windSprites[i] = CreateSprite(&sWindTemplate, RUNNER_X - 30, ground - 16, depth + 6);
@@ -1361,6 +1588,14 @@ static void CreateSprites(void)
         sRace->energySprites[i] = CreateSprite(&sEnergyTemplate, inLane ? 20 : TEAM_X + i * 32, inLane ? ground - 1 : 41, 0);
         gSprites[sRace->energySprites[i]].invisible = TRUE;
         StartSpriteAnim(&gSprites[sRace->energySprites[i]], ENERGY_LEVELS);
+    }
+
+    if (sRace->watching)
+    {
+        memset(sRace->iconSprites, SPRITE_NONE, sizeof(sRace->iconSprites));
+        gSprites[sRace->buttonSprite].invisible = TRUE;
+        SetFocus(0);
+        return;
     }
 
     u32 slot = min(gSpecialVar_0x8005, PARTY_SIZE - 1);
@@ -1471,7 +1706,7 @@ static s32 DrawTeamRunner(u32 i)
 
 static void DrawEnergy(void)
 {
-    const struct Team *team = &sRace->teams[PLAYER];
+    const struct Team *team = &sRace->teams[sRace->focus];
 
     for (u32 i = 0; i <= TEAM_SIZE; i++)
     {
@@ -1480,7 +1715,7 @@ static void DrawEnergy(void)
         u32 level = (energy * ENERGY_LEVELS + MAX_ENERGY - 1) / MAX_ENERGY;
 
         if (i == TEAM_SIZE)
-            sprite->invisible = !IsRacing() || sRace->runners[PLAYER].finishFrame;
+            sprite->invisible = !IsRacing() || sRace->runners[sRace->focus].finishFrame;
         if (sprite->animNum != level)
             StartSpriteAnim(sprite, level);
     }
@@ -1533,7 +1768,7 @@ static void DrawRunners(void)
         if (hidden || spark->animEnded)
             spark->invisible = TRUE;
         gSprites[sRace->markerSprites[i]].x = BAR_LEFT + min(runner->pos / FP, sRace->goal) * BAR_WIDTH / sRace->goal;
-        if (i == PLAYER)
+        if (i == sRace->focus)
         {
             struct Sprite *pointer = &gSprites[sRace->pointerSprite];
             pointer->x2 = x;
@@ -1568,7 +1803,7 @@ static void DrawTrack(void)
         if (y < 16)
             buffer[y] = 0;
         else if (y < LANE_TOP)
-            buffer[y] = GetCamera(&sRace->runners[PLAYER]) / 3;
+            buffer[y] = GetCamera(&sRace->runners[sRace->focus]) / 3;
         else
             buffer[y] = offsets[(y - LANE_TOP) / LANE_HEIGHT];
     }
@@ -1594,6 +1829,11 @@ static void CB2_Pokeathlon(void)
     UpdatePaletteFade();
 }
 
+static bool32 CanBet(u32 stake)
+{
+    return stake < ARRAY_COUNT(sStakes) && IsEnoughMoney(&gSaveBlock1Ptr->money, sStakes[stake]);
+}
+
 static void CB2_InitPokeathlon(void)
 {
     switch (gMain.state)
@@ -1614,7 +1854,16 @@ static void CB2_InitPokeathlon(void)
         sRace = AllocZeroed(sizeof(*sRace));
         sRace->event = gSpecialVar_0x8006 == POKEATHLON_RELAY_RUN ? POKEATHLON_RELAY_RUN : POKEATHLON_HURDLE_DASH;
         sRace->level = min(gSpecialVar_Result, ARRAY_COUNT(sLevels) - 1);
+        sRace->watching = gSpecialVar_0x8009 == POKEATHLON_BET;
+        if (sRace->watching)
+            sRace->level = Random() % ARRAY_COUNT(sLevels);
         SetUpRunners();
+        if (sRace->watching)
+        {
+            SetOdds();
+            while (sRace->stake < 2 && CanBet(sRace->stake + 1))
+                sRace->stake++;
+        }
         gMain.state++;
         break;
     case 1:
@@ -1667,7 +1916,10 @@ static void CB2_InitPokeathlon(void)
         CreateSprites();
         PutWindowTilemap(WIN_CLOCK);
         DrawClock();
-        DrawChoice();
+        if (sRace->watching)
+            DrawBet();
+        else
+            DrawChoice();
         CopyBgTilemapBufferToVram(0);
         CopyBgTilemapBufferToVram(1);
         gMain.state++;
@@ -1711,14 +1963,6 @@ static void EndPokeathlon(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-static void ShowSpark(void)
-{
-    struct Sprite *spark = &gSprites[sRace->sparkSprites[PLAYER]];
-
-    spark->invisible = FALSE;
-    StartSpriteAnim(spark, 0);
-}
-
 static void HandleRaceInput(void)
 {
     struct Runner *runner = &sRace->runners[PLAYER];
@@ -1736,8 +1980,8 @@ static void HandleRaceInput(void)
             PlaySE(SE_LEDGE);
         return;
     }
-    // L also counts as A with the L=A option, but here it only changes.
-    if (JOY_NEW(L_BUTTON | R_BUTTON) || (JOY_NEW(DPAD_RIGHT) && !JOY_HELD(DPAD_UP | DPAD_DOWN)))
+    // L and R do as well. L also counts as A with the L=A option, but here it only changes.
+    if (JOY_NEW(B_BUTTON | L_BUTTON | R_BUTTON))
         sRace->relayBuffer = RELAY_BUFFER;
     else if (sRace->relayBuffer && !runner->airTotal)
         sRace->relayBuffer--;
@@ -1774,26 +2018,6 @@ static void HandleRaceInput(void)
     }
 }
 
-static void StepPlayer(void)
-{
-    struct Runner *runner = &sRace->runners[PLAYER];
-    u32 boost = runner->boost;
-
-    switch (StepRunner(PLAYER))
-    {
-    case STEP_PERFECT:
-        PlaySE(runner->boost == MAX_BOOST && boost < MAX_BOOST ? SE_SUCCESS : SE_PIN);
-        ShowSpark();
-        break;
-    case STEP_CRASH:
-        PlaySE(SE_WALL_HIT);
-        break;
-    case STEP_FINISH:
-        PlaySE(SE_DING_DONG);
-        break;
-    }
-}
-
 static bool32 HaveAllLeft(void)
 {
     for (u32 i = 0; i < RUNNERS; i++)
@@ -1814,7 +2038,8 @@ static void StepRace(void)
 {
     sRace->frame++;
     StepRivals();
-    StepPlayer();
+    if (!sRace->watching)
+        StepAndPlay(PLAYER);
 }
 
 static void StartCountdown(void)
@@ -1830,6 +2055,42 @@ static void StartFadeOut(void)
     sRace->state = STATE_FADE_OUT;
 }
 
+// Whoever is left finishes at once, by the same rules.
+static void SkipRace(void)
+{
+    sRace->skipping = TRUE;
+    while (!HaveAllFinished())
+        StepRace();
+}
+
+static void HandleBetInput(void)
+{
+    if (JOY_NEW(A_BUTTON))
+    {
+        RemoveMoney(&gSaveBlock1Ptr->money, sStakes[sRace->stake]);
+        PlaySE(sRace->stake ? SE_SHOP : SE_SELECT);
+        StartCountdown();
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        sRace->result = POKEATHLON_CANCELLED;
+        StartFadeOut();
+    }
+    else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
+    {
+        PlaySE(SE_SELECT);
+        SetFocus((sRace->focus + (JOY_REPEAT(DPAD_UP) ? RUNNERS - 1 : 1)) % RUNNERS);
+        DrawBet();
+    }
+    else if ((JOY_REPEAT(DPAD_LEFT) && sRace->stake) || (JOY_REPEAT(DPAD_RIGHT) && CanBet(sRace->stake + 1)))
+    {
+        PlaySE(SE_SELECT);
+        sRace->stake += JOY_REPEAT(DPAD_LEFT) ? -1 : 1;
+        DrawBet();
+    }
+}
+
 static void Task_Pokeathlon(u8 taskId)
 {
     switch (sRace->state)
@@ -1839,7 +2100,9 @@ static void Task_Pokeathlon(u8 taskId)
             sRace->state = STATE_CHOOSE;
         break;
     case STATE_CHOOSE:
-        if (JOY_NEW(A_BUTTON))
+        if (sRace->watching)
+            HandleBetInput();
+        else if (JOY_NEW(A_BUTTON))
         {
             if (sRace->event == POKEATHLON_HURDLE_DASH)
             {
@@ -1901,9 +2164,12 @@ static void Task_Pokeathlon(u8 taskId)
             sRace->state = STATE_RACE;
         break;
     case STATE_RACE:
-        HandleRaceInput();
+        if (!sRace->watching)
+            HandleRaceInput();
+        else if (JOY_NEW(B_BUTTON))
+            SkipRace();
         StepRace();
-        if (sRace->runners[PLAYER].finishFrame)
+        if (sRace->runners[sRace->focus].finishFrame)
         {
             sRace->state = STATE_WAIT_RIVALS;
             if (!HaveAllFinished())
@@ -1916,18 +2182,19 @@ static void Task_Pokeathlon(u8 taskId)
         StepRace();
         if (sRace->frame % 6 == 0 && !HaveAllFinished())
             DrawClock();
-        if (JOY_NEW(A_BUTTON) && sRace->frame > sRace->runners[PLAYER].finishFrame + SKIP_DELAY)
+        if (sRace->skipping || (JOY_NEW(A_BUTTON) && sRace->frame > sRace->runners[sRace->focus].finishFrame + SKIP_DELAY))
         {
-            // Whoever is left finishes at once, by the same rules.
-            while (!HaveAllFinished())
-                StepRace();
+            SkipRace();
         }
         else if (!HaveAllLeft() && sRace->frame < MAX_FRAMES + FINISH_RUN)
         {
             break;
         }
         RankRunners();
-        DrawResults(RaiseFriendship());
+        if (sRace->watching)
+            DrawResults(0, SettleBet());
+        else
+            DrawResults(RaiseFriendship(), 0);
         if (sRace->result == 0)
             PlayFanfare(MUS_LEVEL_UP);
         else
