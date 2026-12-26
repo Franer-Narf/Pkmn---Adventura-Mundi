@@ -6,4 +6,10 @@
 
 #define POKEATHLON_CANCELLED   3
 
+// The first place gets the prize and the fee back, the second the fee and the third nothing.
+#define POKEATHLON_FEE          3000
+#define POKEATHLON_PRIZE_EASY   6000
+#define POKEATHLON_PRIZE_NORMAL 12500
+#define POKEATHLON_PRIZE_HARD   30000
+
 #endif // GUARD_CONSTANTS_POKEATHLON_H
