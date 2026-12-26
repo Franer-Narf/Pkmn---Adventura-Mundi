@@ -1,13 +1,17 @@
 #ifndef GUARD_POKEATHLON_H
 #define GUARD_POKEATHLON_H
 
+#include "constants/pokeathlon.h"
+
 struct ScriptContext;
 
-#define HURDLE_DASH_CANCELLED 3
-
-// Hurdle Dash. In: VAR_RESULT = rival level (0-2), VAR_0x8005 = party slot to start the choice at.
+// Starts a race. In: VAR_RESULT = rival level (0-2), VAR_0x8005 = party slot to start the choice at,
+// VAR_0x8006 = POKEATHLON_HURDLE_DASH or POKEATHLON_RELAY_RUN, which needs three Pokémon.
 // The caller fades the screen out first and waits with waitstate.
-// Out: VAR_RESULT = final place, 0 to 2, or HURDLE_DASH_CANCELLED; VAR_0x8005 = chosen slot.
-void Pokeathlon_ScrHurdleDash(struct ScriptContext *ctx);
+// Out: VAR_RESULT = final place, 0 to 2, or POKEATHLON_CANCELLED; VAR_0x8005 = chosen slot.
+void Pokeathlon_ScrStart(struct ScriptContext *ctx);
+
+// Out: VAR_RESULT = Pokémon in the party that can run.
+void Pokeathlon_ScrCountRunners(struct ScriptContext *ctx);
 
 #endif // GUARD_POKEATHLON_H
