@@ -5039,6 +5039,13 @@ wait held at zero a second one never joins the first, and with the game's own ti
 seconds. One of each place is touched with real input: the battle keeps the species and level shown, and
 running returns to the island. `PW_WILD_SAMPLES` changes the number of arrivals.
 
+### `IcePathWild.lua`
+
+The wild Pokemon of the Ice Path, whose floor used to carry a behaviour without encounters. Twenty-four arrivals
+on each of the five floors read the Pokemon in view: only the table's species, inside the level range of their
+stage, and never a second one. The next one waits four seconds. Four hundred steps on B1F with the visible ones
+held back meet between 1 and 20 battles, and running returns to the cave. `PW_WILD_SAMPLES` changes the arrivals.
+
 ### `ChaletRotom.lua`
 
 The Rotom of the chalet's kitchen. The fridge, both halves of the sink, the stove and the cupboard only show

@@ -135,7 +135,7 @@ Son 27 familias y 52 Pokémon. La cifra es la frecuencia con la que salen en cad
 - **Rotom.** Después del texto del mueble saltan chispas y empieza el combate. Se puede huir o capturar, y vuelve a salir siempre. Solo existe la forma normal.
 - **Pokédex.** Los 52 van en la nacional, que pasa de 427 a 479 entradas, 475 obligatorias. La de Hoenn sigue en 211. Para viajar hace falta lo mismo que antes: ganar la Liga de Hoenn y capturar 106 de esas 211.
 
-**Ruta Helada.** En sus cinco plantas no salta ningún Pokémon al caminar, tampoco en la v2.2: el suelo no está marcado como zona de encuentros, aunque la tabla existe. Por eso Snover no está ahí. No se ha tocado, y queda para que Franer decida.
+**Ruta Helada.** En la v2.3 no salta allí ningún Pokémon al caminar, y por eso Snover no está en ella. Se corrige en la [v2.4](#ruta-helada-v24).
 
 **Dónde está**
 
@@ -166,3 +166,28 @@ El guardado no cambia.
 | Inglesa de pruebas | `a161e572ed034e1b921315f6a7d919c42984c794ce8a1ea0f188b39b8f7bc6e3` |
 | Española de pruebas | `fcb2f4cb6475f4124eb6b8e7193f979f37fe0f47a0004b06090eebca42f96cb8` |
 | Española para jugar | `d27dae0fd633ae4c9ab691786a9f0b7f26bfcbd64df78418bb5b90ecdabcff5f` |
+
+## Ruta Helada (v2.4)
+
+Pedido por Franer el 26 de diciembre de 2026: «Muy bien, y añade agún otro pokemon ya incluido, baja en esa zona la frecuencia de aparición de pokemons».
+
+El suelo de la Ruta Helada tenía el comportamiento `MB_MOUNTAIN_TOP`, sin encuentros, y las tablas de sus cinco plantas no se usaban. Ahora tiene `MB_CAVE`. El hielo que resbala no cambia y sobre él no salen Pokémon.
+
+| Planta | Pokémon |
+|---|---|
+| Primera | Swinub 30 %, Zubat 26 %, Golbat 15 %, **Snover** 10 %, **Snorunt** 10 %, **Delibird** 5 %, **Sneasel** 4 % |
+| Sótanos 1 y 2 | Jynx 21 %, Swinub 20 %, Sneasel 19 %, Golbat 15 %, **Snover** 10 %, **Snorunt** 10 %, **Delibird** 5 % |
+| Sótanos 3 y 4 | Sneasel 24 %, Jynx 21 %, Swinub 20 %, Golbat 10 %, **Snover** 10 %, **Snorunt** 10 %, **Delibird** 5 % |
+
+En negrita, los añadidos. Los niveles siguen la regla general.
+
+- **Menos frecuencia.** Solo hay un Pokémon a la vista cada vez y el siguiente tarda unos cuatro segundos, como en la Isla Privada (`IsScarceWildArea`, en `src/wild_encounter_ow.c`). La frecuencia al caminar es 3, cuando lo habitual en las cuevas es 10.
+
+| Comprobación | Resultado |
+|---|---|
+| `IcePathWild.lua`, en las dos ROM | 23/23 en cada una. Al caminar, 11 combates en 403 pasos en la inglesa y 7 en 402 en la española |
+| `IcePathStrength` e `ice_path_ladder`, el puzle de rocas y la bajada con los controles, en la inglesa | 49/49 y 6/6 |
+| 24 recorridos más de Johto, Pokémon a la vista, DexNav, cuevas e isla, en la española | Pasan todos. `DexNavHudFrames` se ha adaptado |
+| `AuditPokedex.py --require-complete` y `validate-host.py` | 479 entradas y 45/45 |
+
+La lista completa se pasará al preparar la v2.4.

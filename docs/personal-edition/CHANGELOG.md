@@ -1,3 +1,7 @@
+## Pokémon en la Ruta Helada
+
+En las cinco plantas de la Ruta Helada vuelven a salir Pokémon. El suelo no estaba marcado como zona de encuentros y su tabla no se usaba. Se añaden Snover, Snorunt y Delibird, y Sneasel también en la primera planta. Salen menos que en otras cuevas: uno a la vista cada vez y un combate cada 40 o 50 pasos, más o menos. Es la v2.4. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+
 ## Obediencia según la amistad
 
 Un Pokémon con 50 o más de amistad obedece siempre. Por debajo, desobedece un 1 % más por cada punto que falta. Las medallas y los niveles ya no cuentan. En las partidas anteriores, los Pokémon que tengan menos de 50 suben a 50 al continuar por primera vez. Cambian los 12 diálogos que hablaban de obediencia y medallas. Va en la v2.4. [Informe](OBEDIENCIA.md)

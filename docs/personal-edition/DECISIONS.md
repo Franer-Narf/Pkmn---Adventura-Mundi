@@ -1,3 +1,7 @@
+## Pokémon en la Ruta Helada
+
+El 26 de diciembre de 2026 Franer acepta arreglar la Ruta Helada y pide para esa zona «añade algún otro pokemon ya incluido» y «baja en esa zona la frecuencia de aparición de pokemons». Decisiones técnicas: los añadidos son de tipo Hielo, no desaparece ninguno de la tabla, y la zona sigue la regla de la Isla Privada, con un solo Pokémon a la vista. Sobre el hielo que resbala no salen. [Informe](CUARTA_GENERACION.md#ruta-helada-v24)
+
 ## Obediencia según la amistad
 
 El 26 de diciembre de 2026 Franer pide que la desobediencia dependa de la amistad, «sin perjudicar partidas de versiones anteriores guardadas», y decide «que sustituya a las medallas». Sustituye a la decisión de la 10.8, «Las medallas iniciales bastarán, las demás no cuentan». Decisiones técnicas: obediencia total desde 50, que es la amistad inicial de la mayoría; 1 % de desobediencia por cada punto que falta; no cuentan el nivel ni el entrenador original; al continuar una partida anterior, los Pokémon con menos de 50 suben a 50 una sola vez; la penalización de captura por medallas no cambia. [Informe](OBEDIENCIA.md)
