@@ -23,7 +23,6 @@ F.run(function()
   F.w32(S.gCurrentRegion, 2)
   assert(N.giveMon({ species = C.SPECIES_MEWTWO, level = 100,
     moves = { C.MOVE_PSYSTRIKE, C.MOVE_AURA_SPHERE, C.MOVE_ICE_BEAM, C.MOVE_FLAMETHROWER } }), 'fixture party')
-  N.setFriendship(0, 60)
   if not F.check('warp onto Ice Path B3F at the B1F ladder', F.warpTo(0, 9, 4, 0, 1, 0, 0, 0, 1, 94, 10, 'b3f')) then
     F.finish(); return
   end

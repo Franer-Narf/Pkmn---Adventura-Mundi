@@ -4,7 +4,7 @@ En las cinco plantas de la Ruta Helada vuelven a salir Pokémon. El suelo no est
 
 ## Obediencia según la amistad
 
-Un Pokémon con 50 o más de amistad obedece siempre. Por debajo, desobedece un 1 % más por cada punto que falta. Las medallas y los niveles ya no cuentan. En las partidas anteriores, los Pokémon que tengan menos de 50 suben a 50 al continuar por primera vez. Cambian los 12 diálogos que hablaban de obediencia y medallas. Va en la v2.4. [Informe](OBEDIENCIA.md)
+Un Pokémon con 0 de amistad desobedece siempre, con 50 la mitad de las veces y con 100 o más obedece siempre. Las medallas y los niveles ya no cuentan. En las partidas anteriores, los Pokémon que tengan menos de 100 suben a 100 al continuar por primera vez. Cambian los 12 diálogos que hablaban de obediencia y medallas. Va en la v2.4. [Informe](OBEDIENCIA.md)
 
 ## Huevo de Latios o Latias solo para Ari y Franer
 

@@ -10,7 +10,7 @@
 -- own ON_TRANSITION script then picks WEATHER_ABNORMAL, and Task_DoAbnormalWeather flips it to
 -- drought after 600 frames. The clock lever is F.setLocalTime (DayNightTint.lua).
 --
--- Oracle: within one drought phase, palettes sampled at 22:30 and at 14:30 at the same drought
+-- Oracle: palettes sampled during drought at 22:30 and at 14:30 at the same drought
 -- stage (gWeather.colorMapIndex) must differ, night darker. Unfixed they are identical, because
 -- nothing in the drought path reads the clock. Then a warp into Route 126 during drought replays
 -- the drought fade-in at night: no fade-in frame may be brighter than the settled night drought.
@@ -164,13 +164,15 @@ F.run(function()
   F.L(string.format("  night drought stages: %s", stageList(night)))
   F.shot("night_drought")
 
+  -- The day samples come from the start of the next drought phase, so the weather cannot flip halfway.
   setClock(14, 30)
-  waitFor(function() return tod() == TIME_DAY end, 60)
+  waitFor(function() return curWeather() == WEATHER_DOWNPOUR end, 1500)
+  waitFor(inDrought, 1500)
+  F.check("day_at_sootopolis", tod() == TIME_DAY, "tod=" .. tod())
   local day = sampleStages(100)
-  waitFor(function() return inDrought() and cmi() == -6 end, 60)
+  F.check("day_samples_from_one_drought_phase", curWeather() == WEATHER_DROUGHT, "weather=" .. curWeather())
   F.L(string.format("  day drought stages: %s", stageList(day)))
   F.shot("day_drought")
-  F.check("still_one_drought_phase", curWeather() == WEATHER_DROUGHT, "weather=" .. curWeather())
 
   local compared, bgDarker, objDarker, detail = 0, 0, 0, {}
   for s, n in pairs(night) do
@@ -198,6 +200,7 @@ F.run(function()
   F.spin(d(ROUTE126.grp)); F.spin(d(ROUTE126.map))
   F.press("Right", 2); F.idle(8); F.press("Right", 2); F.idle(8)
   for _ = 1, 6 do F.press("Down", 2); F.idle(8) end
+  waitFor(function() return curWeather() == WEATHER_DOWNPOUR end, 1500)
   F.check("drought_when_route126_warp_confirmed",
     waitFor(function() return curWeather() == WEATHER_DROUGHT end, 1500), "weather=" .. curWeather())
   F.press("A", 2)

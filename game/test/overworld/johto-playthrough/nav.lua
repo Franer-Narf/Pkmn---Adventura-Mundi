@@ -2068,7 +2068,6 @@ return function(F, S)
     return N.itemCount(item) > 0
   end
 
-  N.setFriendship = F.setFriendship
 
   -- Experience, the low 21 bits of the growth substruct's second word.
   local SUBSTRUCT_ORDER = { 'GAEM', 'GAME', 'GEAM', 'GEMA', 'GMAE', 'GMEA', 'AGEM', 'AGME', 'AEGM', 'AEMG', 'AMGE', 'AMEG',

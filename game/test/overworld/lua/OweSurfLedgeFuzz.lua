@@ -222,7 +222,6 @@ end
 F.run(function()
   if not F.boot(100) then F.check("boot to the hub", false); F.finish(); return end
   F.check("a level 100 Lapras leads", createMon(SPECIES_LAPRAS, 100, { MOVE_SURF, MOVE_ICE_BEAM }) == 1)
-  F.setFriendship(0, 60) -- enough to obey
   F.check("two Eggs behind it", giveMon(SPECIES_TOGEPI) == 2 and giveMon(SPECIES_TOGEPI) == 3)
   addItem(ITEM_SURF_TOOL, 1)
   F.grantBadges()

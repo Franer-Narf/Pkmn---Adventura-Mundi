@@ -1537,8 +1537,7 @@ approach. The spawn countdown is zeroed before each of 250 seeded actions per ma
 A presses that accept a Surf prompt, Start, wait). Every action must return to a free field with
 no crash screen, and the party must come out as Lapras and the two Togepi (a long run hatches them). The run must also see water
 encounters while surfing and at least one Surf mount or dismount. Battles pin the action cursor to
-FIGHT (a wrapped Pokemon that keeps choosing RUN is refused forever) and the lead's friendship is
-raised to 60 (at 0 it disobeys half the time). `PW_FUZZ_SEED` and
+FIGHT (a wrapped Pokemon that keeps choosing RUN is refused forever). `PW_FUZZ_SEED` and
 `PW_FUZZ_ACTIONS` reseed and lengthen it (pass them with `--env`). Seed 777 found the Start menu
 sprite exhaustion pinned by `StartMenuSpriteLoad`.
 
@@ -1894,8 +1893,7 @@ and underwater refusals scores **31/37**, naming both.
 ### `SpecialPokemonCatchRecovery.lua`
 
 Every recovery path of the two visible special catches, Surfboard Pikachu on Route 19 and Pirate
-Totodile at Olivine, with real input. A level 100 Mewtwo from the debug Give menu leads (friendship
-set to 60, so it obeys). For each source: the target offers no battle before its intro
+Totodile at Olivine, with real input. A level 100 Mewtwo from the debug Give menu leads. For each source: the target offers no battle before its intro
 NPC speaks, the offer can be declined, running and knocking the target out leave it uncollected and
 available, a battle with no Poké Balls hides the ball shortcut and R throws nothing, and Poké Balls
 are thrown until one holds (break-outs included, one ball spent per throw); the catch must set the
@@ -4455,7 +4453,7 @@ level, and the memo must read "Met when it was Lv. 15 / Location: SPECIAL AREA".
 seven-letter player name and gives Lapras whose OT name is a four-letter prefix of it with the
 player's ID: in a scripted wild battle it must gain 1.5 times an identical own Lapras's EXP; at
 level 100, without badges, both must knock their foe out on the first turn three times (obedience
-follows friendship, and a fresh Lapras has enough); and its memo must say it only "seems to have met" there. Measured **65/66** on
+follows friendship, which `lib.lua` raises to 100); and its memo must say it only "seems to have met" there. Measured **65/66** on
 ce646ce30b (the Hub 2F bonus) and **66/66** with the fix. Against the parent of ce646ce30b, before the
 met-location and `IsOtherTrainer` changes, it scores **51/66**: Route 46, Ice Path and Dragon's Den store their raw sections (0xFD, 0xFE,
 0xFF, the special met codes), the memos name those places, the Protein adds the bonus on a special

@@ -4,7 +4,7 @@ El 26 de diciembre de 2026 Franer acepta arreglar la Ruta Helada y pide para esa
 
 ## Obediencia según la amistad
 
-El 26 de diciembre de 2026 Franer pide que la desobediencia dependa de la amistad, «sin perjudicar partidas de versiones anteriores guardadas», y decide «que sustituya a las medallas». Sustituye a la decisión de la 10.8, «Las medallas iniciales bastarán, las demás no cuentan». Decisiones técnicas: obediencia total desde 50, que es la amistad inicial de la mayoría; 1 % de desobediencia por cada punto que falta; no cuentan el nivel ni el entrenador original; al continuar una partida anterior, los Pokémon con menos de 50 suben a 50 una sola vez; la penalización de captura por medallas no cambia. [Informe](OBEDIENCIA.md)
+El 26 de diciembre de 2026 Franer pide que la desobediencia dependa de la amistad, «sin perjudicar partidas de versiones anteriores guardadas», y decide «que sustituya a las medallas». Sustituye a la decisión de la 10.8, «Las medallas iniciales bastarán, las demás no cuentan». Después fija la escala: «En 0% desobedecen siempre, en 50 de amistad es 50% y 100 de amistad es 100% de obediencia, asi te obliga a cuidar más de los pokemon antes de luchar.» Decisiones técnicas: 1 % de desobediencia por cada punto que falta para 100; también vale para el inicial y los primeros combates; no cuentan el nivel ni el entrenador original; al continuar una partida anterior, los Pokémon con menos de 100 suben a 100 una sola vez; la penalización de captura por medallas no cambia. [Informe](OBEDIENCIA.md)
 
 ## Toda la 4.ª generación sin legendarios
 

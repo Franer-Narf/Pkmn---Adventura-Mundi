@@ -100,7 +100,14 @@ F.run(function()
   F.dismiss(10)
   assert(F.route({ { 11, 15 }, { 20, 15 } }, "florist"), "Could not reach the florist")
   F.check("florist starts the delivery", talk("Down", "start") and flag(FLAG_STARTED))
-  assert(F.route({ { 19, 15 }, { 19, 20 }, { 20, 20 } }, "resident2"), "Could not reach resident two")
+  -- The same passer-by can stand in the way: wait and walk on from there.
+  local reached = false
+  for i = 1, 5 do
+    reached = F.route(i == 1 and { { 19, 15 }, { 19, 20 }, { 20, 20 } } or { { 19, 20 }, { 20, 20 } }, "resident2_" .. i)
+    if reached then break end
+    F.idle(90)
+  end
+  assert(reached, "Could not reach resident two")
   F.check("second resident takes flowers", talk("Right", "res2") and flag(FLAG_TWO))
   -- A passer-by wanders in front of the fountain, so there are two ways round.
   assert(F.route({ { 17, 23 } }, "resident1") or F.route({ { 20, 20 }, { 20, 23 }, { 17, 23 } }, "resident1_round"), "Could not reach resident one")

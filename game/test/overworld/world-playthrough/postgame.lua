@@ -73,9 +73,8 @@ return function(F, N, C, log, B, ctx)
     return seen
   end
 
-  -- Lead with just enough friendship to obey, fight one wild battle on the live map's grass.
+  -- Fight one wild battle on the live map's grass.
   local function wildBattle(map, tag)
-    F.setFriendship(0, 50)
     warpMap(map)
     local grid, tx, ty, best = N.liveGrid(), nil, nil, 1e9
     for k, d in pairs(N.floodLive()) do

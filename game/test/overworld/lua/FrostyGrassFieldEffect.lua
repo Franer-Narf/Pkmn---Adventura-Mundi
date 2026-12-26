@@ -297,7 +297,11 @@ local function run(c)
     ended = ended and not flag(FLAG_SYS_DEXNAV_SEARCHING)
     if #shaking > 0 then break end
   end
-  shakeOff()
+  for _ = 1, 30 do -- one can also walk in now, and its battle takes a moment to start
+    shakeOff()
+    if F.ow() then break end
+    F.idle(20)
+  end
   F.check(tag .. ": R starts a DexNav search", searched)
   F.check(tag .. ": a search shakes the grass", #shaking > 0)
   F.check(tag .. ": the Start menu ends each search", ended)

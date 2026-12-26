@@ -376,6 +376,28 @@ function M.new(S, name, opts)
     end
   end
 
+  -- Most species start at 50 friendship and would disobey half the time, so when a battle starts every
+  -- party Pokemon rises to B_OBEDIENCE_FRIENDSHIP. Suites about friendship set self.ownFriendship.
+  -- Battle Frontier battles always obey and hand the party back untouched, so they are left alone.
+  local OBEDIENCE_FRIENDSHIP, BATTLE_TYPE_FRONTIER = 100, 0x3F0100
+  if S.BattleMainCB2 and S.sSubstructOffsets then
+    local wasInBattle = false
+    local advance = emu.frameadvance
+    emu.frameadvance = function()
+      advance()
+      local inBattle = cb2() == (S.BattleMainCB2 & ~1)
+      if inBattle and not wasInBattle and not self.ownFriendship and self.battleFlags() & BATTLE_TYPE_FRONTIER == 0 then
+        for slot = 0, r8(S.gPartiesCount) - 1 do
+          -- BoxPokemon flags byte: bit 1 hasSpecies, bit 2 isEgg.
+          if r8(S.gParties + slot * S.Pokemon.size + 19) & 6 == 2 and self.friendship(slot) < OBEDIENCE_FRIENDSHIP then
+            self.setFriendship(slot, OBEDIENCE_FRIENDSHIP)
+          end
+        end
+      end
+      wasInBattle = inBattle
+    end
+  end
+
   -- Every Random() returns the value while it is held; nil lets the game roll again. Only for the
   -- moment of one roll: creating a Pokemon with it can loop forever.
   local heldRoll, rollHook
@@ -673,11 +695,17 @@ function M.new(S, name, opts)
   end
 
   -- A party Pokemon's friendship. It lives in the encrypted growth substruct; the checksum follows.
+  local function friendshipWord(addr)
+    local pid = r32(addr)
+    return addr + 32 + r8(S.sSubstructOffsets + pid % 24) * 12 + 8, pid ~ r32(addr + 4)
+  end
+  function self.friendship(slot)
+    local word, key = friendshipWord(S.gParties + slot * S.Pokemon.size)
+    return ((r32(word) ~ key) >> 8) & 0xFF
+  end
   function self.setFriendship(slot, value)
     local addr = S.gParties + slot * S.Pokemon.size
-    local pid = r32(addr)
-    local key = pid ~ r32(addr + 4)
-    local word = addr + 32 + r8(S.sSubstructOffsets + pid % 24) * 12 + 8
+    local word, key = friendshipWord(addr)
     local before = r32(word) ~ key
     local after = (before & ~0xFF00) | (value << 8)
     w16(addr + 28, (r16(addr + 28) + (after & 0xFFFF) - (before & 0xFFFF)) & 0xFFFF)

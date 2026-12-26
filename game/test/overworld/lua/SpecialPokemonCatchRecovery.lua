@@ -197,7 +197,6 @@ local function giveLead()
     F.w32(a + 32 + k * 4, (w[k] ~ key) & 0xFFFFFFFF)
   end
   F.w16(a + 28, sum & 0xFFFF)
-  F.setFriendship(0, 60)
   local m = decode(0)
   return m.level == 100 and m.moves[1] == 89 and m.moves[3] == 606
 end

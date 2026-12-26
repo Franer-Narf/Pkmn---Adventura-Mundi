@@ -237,7 +237,6 @@ F.run(function()
     F.w8(S.gPartiesCount, 0)
   end
   giveMon(SPECIES_JOLTEON, 100, 0, { RETRY and 58 or MOVE_NUZZLE })
-  F.setFriendship(0, 60) -- enough to obey
   F.check("setup: a level 100 Jolteon leads", F.r8(S.gPartiesCount) == 1)
   laTiTvScene(0)
   local slot = latiSlot()

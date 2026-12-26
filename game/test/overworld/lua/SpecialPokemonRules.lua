@@ -204,7 +204,6 @@ local function battleCase()
     lead.words[lead.so[1]] = 89 | (53 << 16)                              -- Earthquake, Flamethrower
     lead.words[lead.so[1] + 2] = (lead.words[lead.so[1] + 2] & ~0xFFFF) | 10 | (15 << 8)
     encode(0, lead)
-    F.setFriendship(0, 60) -- enough to obey
     setExp(1, 2534); setExp(2, 2534); setExp(3, 3797)                     -- 1 EXP short of 16 / 16 / 18
     if not warp(87, 0, 7, "olivine") then F.check(tag .. ": Olivine", false); return end
     F.dismiss(10)

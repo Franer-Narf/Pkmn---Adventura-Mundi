@@ -130,7 +130,6 @@ return function(F, N, C, log)
     assert(N.giveMon({ species = C.SPECIES_HO_OH, level = 100, evs = { 4, 252, 0, 252, 0, 0 },
       moves = { C.MOVE_SACRED_FIRE, C.MOVE_BRAVE_BIRD, C.MOVE_CRUNCH, C.MOVE_EARTHQUAKE } }))
     for i = 0, 2 do
-      N.setFriendship(first + i, 60)
       N.swapParty(i, first + i)   -- the three lead; the starter stays behind them
     end
   end, function() return N.partyCount() == 4 and N.partyMon(0).level == 100 end)
