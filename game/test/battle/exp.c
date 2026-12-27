@@ -519,3 +519,22 @@ TEST("Experience percentage depends on who owns the fainted Pokemon")
     TRAINER_BATTLE_PARAM.opponentB = opponentB;
     gBattleTypeFlags = flags;
 }
+
+WILD_BATTLE_TEST("Party EXP applies the final reduction after scaling at both wild level extremes")
+{
+    u32 level = 0, full = 0, shared = 0;
+    // Mean 50. Shuckle yields 177. Apply the level factors and +1 before taking 80%.
+    PARAMETRIZE { level = 20; full = 52; shared = 40; }
+    PARAMETRIZE { level = 80; full = 1104; shared = 828; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        OPPONENT(SPECIES_SHUCKLE) { Level(level); HP(1); Ability(ABILITY_GLUTTONY); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(50) + full);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), WobbuffetExpAtLevel(50) + shared);
+    }
+}

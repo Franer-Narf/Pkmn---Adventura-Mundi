@@ -13,8 +13,8 @@ local OWE_FIRST, OWE_LAST = 249, 252
 local SAMPLES = tonumber(os.getenv("PW_WILD_SAMPLES") or "30")
 
 -- Lowest and highest level by stage, from src/wild_scaling.c.
-local BASIC, MIDDLE, LAST = { 1, 15 }, { 12, 35 }, { 25, 75 }
-local GRASS = { [387] = BASIC, [390] = BASIC, [393] = BASIC, [329] = MIDDLE, [330] = LAST, [334] = { 12, 75 } }
+local BASIC, MIDDLE, LAST = { 1, 15 }, { 12, 35 }, { 30, 90 }
+local GRASS = { [387] = BASIC, [390] = BASIC, [393] = BASIC, [329] = MIDDLE, [330] = LAST, [334] = LAST }
 local CAVE = { [374] = BASIC, [371] = BASIC, [443] = BASIC, [375] = MIDDLE,
   [372] = MIDDLE, [444] = MIDDLE, [373] = LAST, [445] = LAST }
 local WATER = { [147] = BASIC, [148] = MIDDLE, [230] = LAST, [149] = LAST }

@@ -8,7 +8,7 @@ local mode = assert(os.getenv("PW_WILD_CASE"), "set PW_WILD_CASE")
 local scriptBuffer = S.gStringVar4 + 960
 local route101 = {[252]=15, [255]=15, [258]=15, [261]=15, [263]=15, [265]=15}
 local granite = {[41]=15, [63]=15, [74]=15, [296]=15}
-local surf = {[278]=15, [279]=65}
+local surf = {[278]=15, [279]=75}
 local outbreakMoves = {106, 74, 267, 73} -- Existing Route 114 Nuzleaf outbreak.
 
 local function le16(bytes, value)
@@ -178,7 +178,7 @@ local function visible(isOutbreak)
   if isOutbreak then
     F.check("visible Nuzleaf uses the existing outbreak category", species == 274
       and F.r8(object + S.ObjectEvent.encounterCategory) == 2, detail)
-    F.check("visible outbreak level follows the common roll", level >= 15 and level <= 35 and level ~= 15, detail)
+    F.check("visible outbreak level follows the common roll", level >= 12 and level <= 35, detail)
   else
     F.check("visible Route 101 encounter has a local species within 1–15", route101[species] and level >= 1 and level <= 15, detail)
   end

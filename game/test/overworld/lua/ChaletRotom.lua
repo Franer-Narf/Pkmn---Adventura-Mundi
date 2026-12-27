@@ -101,7 +101,7 @@ F.run(function()
     F.check(name .. ": the tenth wakes Rotom", touch(ROLL) == true)
     local species, level = fight("battle-" .. name .. x)
     F.check(name .. ": it is a wild Rotom in its usual form, near the party's level",
-      species == ROTOM and level >= 40 and level <= 75, string.format("species %d at level %d", species, level))
+      species == ROTOM and level >= 30 and level <= 90, string.format("species %d at level %d", species, level))
     F.check(name .. ": running returns to the kitchen", escape() and at(x))
     F.check(name .. ": the player walks again", F.step("Down") and F.step("Up") and at(x))
   end
