@@ -10,7 +10,7 @@ local B = require("bank_pc_lib")(F, S)
 
 local ISLAND, GROUND = 101, 1
 local HOENN_CHAMPION, OWNED, CHALET = 0xA4A, 0xDD8, 0xDD9
-local ROTOM, LAPRAS, MASTER_BALL = 479, 131, 4
+local ROTOM, LAPRAS, MASTER_BALL, SMOKE_BALL = 479, 131, 4, 468
 local KITCHEN = { { "fridge", 1 }, { "sink", 2 }, { "sink", 3 }, { "stove", 4 }, { "cupboard", 5 } }
 local ROLL = 10 -- a multiple of ten
 local FOE = S.gBattleMons + S.BattlePokemon.size
@@ -27,9 +27,10 @@ local function party(level)
   for i = 0, S.Pokemon.size * 6 - 1 do F.w8(S.gParties + i, 0) end
   F.w8(S.gPartiesCount, 0)
   if not level then return true end
+  -- Guarantee escape even when a faster Rotom is 30 levels above Lapras.
   local create = S.ScrCmd_createmon | 1
   return run({ 0x23, create & 255, create >> 8 & 255, create >> 16 & 255, create >> 24, 0, 6, LAPRAS, 0, level,
-    0, 0, 0, 0, 0, 2 }) and F.r8(S.gPartiesCount) == 1
+    0, 1, 0, 0, 0, SMOKE_BALL & 255, SMOKE_BALL >> 8, 2 }) and F.r8(S.gPartiesCount) == 1
 end
 
 local function at(x)
@@ -120,7 +121,15 @@ F.run(function()
     if battle == nil then F.check("every touch answers", false); break end
     if battle then
       battles = battles + 1
-      if fight() ~= ROTOM or not escape() then F.check("every battle is against Rotom", false); break end
+      local species, level = fight()
+      if species ~= ROTOM or level < 30 or level > 90 then
+        F.check("every battle is against Rotom in the party's range", false, string.format("species %d level %d", species, level))
+        break
+      end
+      if not escape() or not at(1) then
+        F.check("return to the fridge after escaping", false, string.format("level %d, outcome %d", level, F.outcome()))
+        break
+      end
     end
   end
   F.check("the game's own rolls wake it now and then", battles >= 3 and battles <= 22,
