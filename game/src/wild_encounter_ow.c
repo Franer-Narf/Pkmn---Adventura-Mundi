@@ -57,7 +57,8 @@
 #define OWE_SPAWN_TIME_LURE             0
 #define OWE_SPAWN_TIME_MINIMUM          30  // The minimum value the spawn wait time can be reset to. Prevents spawn attempts every frame.
 #define OWE_SPAWN_TIME_PER_ACTIVE       30  // The number of frames that will be added to the countdown per currently active spawn.
-#define OWE_SPAWN_TIME_SCARCE           240 // The number of frames between spawns where only one is active at a time (see IsScarceWildArea).
+#define OWE_SPAWN_TIME_SCARCE           240 // Retry while the only slot is occupied.
+#define OWE_SPAWN_TIME_REGIO            480 // Eight seconds between successful visible wild spawns.
 
 #define OWE_DEFAULT_CHASE_RANGE         5
 #define OWE_RESTORED_MOVEMENT_FUNC_ID   10
@@ -182,6 +183,8 @@ static void Task_OWEApproachForBattle(u8 taskId);
 static bool32 CheckValidOWESpecies(enum Species speciesId);
 
 static EWRAM_DATA u8 sOWESpawnCountdown = 0;
+// Independent of map entry, lure and retry resets. No save data.
+static EWRAM_DATA u16 sRegioSpawnCooldown = 0;
 static EWRAM_DATA u8 sContactLocalId = LOCALID_NONE;
 
 struct AgeSort
@@ -236,6 +239,26 @@ const struct FieldEffectInfoOWE gOverworldWildEncounterFieldEffectInfo[] =
 };
 
 
+static bool32 IsWaitingForOWESpawn(void)
+{
+    bool32 waiting = sOWESpawnCountdown != 0;
+    if (waiting)
+        sOWESpawnCountdown--;
+
+    if (sRegioSpawnCooldown && PrivateIsland_IsWildArea())
+    {
+        sRegioSpawnCooldown--;
+        return TRUE;
+    }
+    return waiting;
+}
+
+static void StartWildOWESpawnCooldown(void)
+{
+    if (PrivateIsland_IsWildArea())
+        sRegioSpawnCooldown = OWE_SPAWN_TIME_REGIO;
+}
+
 void UpdateOverworldWildEncounter(void)
 {
     //Check if possible to spawn.
@@ -265,11 +288,8 @@ void UpdateOverworldWildEncounter(void)
         SetMinimumOWESpawnTimer();
     }
 
-    if (sOWESpawnCountdown)
-    {
-        sOWESpawnCountdown--;
+    if (IsWaitingForOWESpawn())
         return;
-    }
     
     struct ObjectEvent* player = &gObjectEvents[gPlayerAvatar.objectEventId];
     // Don't spawn if player is mid step.
@@ -334,6 +354,8 @@ void UpdateOverworldWildEncounter(void)
     owe->sOverworldEncounterCategory = infoOWE.category;
 
     ObjectEventTurn(owe, gStandardDirections[Random() & 3]);
+    if (infoOWE.category == OWE_CATEGORY_WILD)
+        StartWildOWESpawnCooldown();
     SetNewOWESpawnCountdown();
 }
 
@@ -2404,6 +2426,16 @@ bool32 CanRemoveObjectForOWEMovement(struct ObjectEvent *objectEvent)
 #undef sOverworldEncounterCategory
 
 #if TESTING
+void Test_StartWildOWESpawnCooldown(void)
+{
+    StartWildOWESpawnCooldown();
+}
+
+bool32 Test_IsWaitingForOWESpawn(void)
+{
+    return IsWaitingForOWESpawn();
+}
+
 u32 Test_GetOWESpawnLimit(void)
 {
     return GetOWESpawnLimit();

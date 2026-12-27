@@ -191,6 +191,10 @@ Los hashes incluyen la boda y el menú del banco (`5b89269e`), pero no el cambio
 
 ## Pokémon salvajes
 
+Desde la 2.5 rigen [la rotación y el buceo de Regio](sinnoh/isla.md). Hay un solo Pokémon visible y se esperan 480 fotogramas de campo, unos ocho segundos, entre apariciones. Cambiar de mapa no borra el tiempo pendiente. La pesca y los eventos singulares siguen sus propias reglas.
+
+### Registro de la v2.2
+
 Pedido por Franer el 25 de diciembre de 2026 para la v2.2: «vamos a añadir que aparezcan pokemons en la isla privada, estos pokemons van a ser beldum y pokemon dragon (según «censurada» que sean dragones XD) y me gustaría también los iniciales de todos los continentes». Después añade: «Se puede bajar el ratio de encuentros en la isla para no sobrecargar la isla».
 
 | Zona | Pokémon |

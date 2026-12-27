@@ -181,7 +181,7 @@ El suelo de la Ruta Helada tenía el comportamiento `MB_MOUNTAIN_TOP`, sin encue
 
 En negrita, los añadidos. Los niveles siguen la regla general.
 
-- **Menos frecuencia.** Solo hay un Pokémon a la vista cada vez y el siguiente tarda unos cuatro segundos, como en Regio (`IsScarceWildArea`, en `src/wild_encounter_ow.c`). La frecuencia al caminar es 3, cuando lo habitual en las cuevas es 10.
+- **Menos frecuencia.** Solo hay un Pokémon a la vista cada vez y el siguiente tarda unos cuatro segundos en la Ruta Helada (`IsScarceWildArea`, en `src/wild_encounter_ow.c`). La frecuencia al caminar es 3, cuando lo habitual en las cuevas es 10.
 
 | Comprobación | Resultado |
 |---|---|
