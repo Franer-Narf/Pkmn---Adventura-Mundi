@@ -126,6 +126,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-1 | `56bc1a0d` | Guías idénticas, adjunto cotejado antes del registro, 22 decisiones iguales, O-12 sustituida y S-19 pendiente, git diff --check | Compilación y ROM exentas por ser documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 | CX-2 | `0a68ae90` | make modern -j8, build_es.py --play, exclusión EN/ES, 7 activaciones en memoria, 27 registros, textos, check.py, widths.py y AuditGenerationCap EN | Sin partida manual ni recompilar familias activadas | por repasar | ROM EN/ES 22.929.952/23.023.496 B, EWRAM 239.948 B, IWRAM 28.228 B. GCC 14.2.1, compresSmol local de RHH 3796c722. Sin cambio de guardado |
 | CX-3 | `91d6d45f` | 130 mapas únicos con propuesta, 143 especies base, 152 en Platino, límite IV y S-02, JSON intacto | Equivalencia física de salas y pruebas en juego pendientes · solo documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
+| CX-4 | `482c2758` | 204 entradas únicas cotejadas con pret 25e2ded8, constantes y ROM EN. 203 activas y Manaphy opcional | Activación en CX-14 · solo documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 
 ## 7. Peticiones a Claude
 
