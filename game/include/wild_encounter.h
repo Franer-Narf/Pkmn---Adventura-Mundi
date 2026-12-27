@@ -48,6 +48,7 @@ struct WildPokemonHeader
 
 
 extern const struct WildPokemonHeader gWildMonHeaders[];
+const struct WildPokemonInfo *GetLocalLandMons(u32 headerId, enum TimeOfDay timeOfDay);
 extern const struct WildPokemonHeader gBattlePikeWildMonHeaders[];
 extern const struct WildPokemonHeader gBattlePyramidWildMonHeaders[];
 extern const struct WildPokemon gWildFeebas;

@@ -8,7 +8,7 @@ La especificación funcional normativa vigente es `docs/personal-edition/v3.3/DE
 
 - Priorizar la estabilidad y la compatibilidad con GBA.
 - Conservar las tres campañas existentes.
-- Mantener excluidos a Arceus, sus formas, eventos y mitología de la creación. Conservar componentes técnicos internos necesarios. Limitar a tres regiones y plantel existente.
+- Mantener excluidos a Arceus, sus formas, eventos y mitología de la creación. Conservar componentes técnicos internos necesarios. Para la versión 2.5 se añade Sinnoh a Hoenn, Kanto y Johto. S-01 a S-22 de `docs/personal-edition/DECISIONS.md` sustituyen O-12 para esta versión. Se excluyen también Dialga, Palkia, Giratina, Azelf, Uxie y Mesprit, incluidas sus formas. Respetar las decisiones pendientes.
 - Reutilizar funcionalidades existentes antes de crear otras nuevas.
 - Consultar proyectos compatibles antes de implementar sistemas complejos.
 - Revisar licencias, autorizaciones y créditos de todos los componentes incorporados.
@@ -28,6 +28,8 @@ La especificación funcional normativa vigente es `docs/personal-edition/v3.3/DE
 - Registrar las decisiones pendientes antes de implementar comportamientos ambiguos.
 
 ## Flujo y optimización de recursos
+
+**Excepción para la versión 2.5.** Seguir el reparto y los archivos reservados de `docs/personal-edition/SINNOH.md`. Claude integra en `sinnoh-2.5`. Codex trabaja y publica solo en `sinnoh-2.5-codex`, creada desde esa rama. Antes y al cierre de cada bloque, incorporar con fetch y merge los cambios de Claude. Probar, registrar y subir cada bloque por separado para su repaso. Sin force push. No tocar `main` ni publicar la versión hasta completar la 2.5 y recibir aprobación.
 
 **Git y entorno permanentes:** usar `main` como única rama activa; no crear ramas sin autorización expresa. Conservar ramas y etiquetas históricas. Crear commits y etiquetas locales para restauración: `WIP` si una subtarea está incompleta y `stable` solo tras validarla. Sincronizar `main` con el repositorio `adventura` al cerrar una subtarea autorizada según sus criterios de aceptación, sin force push ni reescribir historial. No publicar ROM, partidas, ejecutables, cachés ni artefactos de compilación. Mantener una única copia operativa; priorizar el sistema de archivos nativo de Ubuntu para builds cuando rinda mejor. La copia Windows se conserva como respaldo inactivo tras verificar la copia Ubuntu. No reorganizar el historial por estas reglas.
 

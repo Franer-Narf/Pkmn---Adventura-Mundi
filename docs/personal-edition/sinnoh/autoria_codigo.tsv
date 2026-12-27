@@ -1,0 +1,152 @@
+ruta	frente_a_RHH_1.17	integración_en_762efac5	base_previa	permiso_específico
+asm/macros/event.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/event_scripts.s	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/scripts/new_game.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/scripts/safari_zone.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/specials.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/berries.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/blend_master.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/match_call.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/pc.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/pokedex_rating.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/pokemon_news.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/rowan_intro.inc	nuevo	LiderMorti00	sin comprobar	sin comprobar
+data/text/trainers.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+data/text/tv.inc	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/battle_environment.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/config/battle.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/config/follower_npc.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/config/item.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/config/overworld.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/battle_partner.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/berry.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/event_objects.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/flags.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/global.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/items.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/mass_outbreak.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/metatile_labels.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/opponents.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/pokedex.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/rematches.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/sinnoh_scene.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+include/constants/songs.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/tms_hms.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/trade.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/trainers.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/vars.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/constants/weather.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/field_weather.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/global.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/graphics.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/item_use.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/mass_outbreak.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/regions.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/roamer.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/rowan_intro.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+include/rtc.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/sinnoh_opening.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+include/sinnoh_radar.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+include/sinnoh_scene.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+include/sinnoh_specials.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+include/sinnoh_title.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+include/strings.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/tileset_anims.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+include/tilesets.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+migration_scripts/1.9/battle_anim_moves_refactor.py	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_anim_mons.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_anim_normal.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_anim_throw.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_bg.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_controller_opponent.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_controller_wally.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_controllers.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_main.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_message.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_script_commands.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_setup.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_util.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/battle_util2.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/bike.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/battle_environment.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/battle_frontier/battle_frontier_mons.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/battle_partners.party	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/contest_opponents.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/field_effects/field_effect_objects.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/graphics/battle_environment.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/graphics/trainers.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/items.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/object_events/object_event_graphics.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/object_events/object_event_graphics_info.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/object_events/object_event_graphics_info_pointers.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/object_events/object_event_pic_tables.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/pokemon/species_info/gen_1_families.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/pokemon/species_info/gen_3_families.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/pokemon/species_info/gen_7_families.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/region_map/region_map_layout.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/region_map/region_map_layout_kanto.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/region_map/region_map_layout_sevii123.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/region_map/region_map_layout_sevii45.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/region_map/region_map_layout_sevii67.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/rowan_intro_gfx.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/data/script_menu.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/sinnoh_opening_gfx.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/data/sinnoh_opening_gfx2.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/data/sinnoh_postgame_encounters.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/data/sinnoh_title_gfx.h	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/data/tilesets/graphics.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/tilesets/headers.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/tilesets/metatiles.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/trade.h	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/data/trainers.party	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/event_data.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/event_object_movement.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_control_avatar.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_door.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_effect.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_effect_helpers.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_move.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_player_avatar.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_specials.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_weather.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/field_weather_effect.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/intro.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/item_use.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/m4a.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/main_menu.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/map_name_popup.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/map_preview_screen.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/mass_outbreak.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/mystery_event_msg.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/naming_screen.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/new_game.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/oras_dowse.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/overworld.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/play_time.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/pokeball.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/pokedex.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/pokemon.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/pokenav_menu_handler_gfx.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/quickstart.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/region_map.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/regions.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/roamer.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/rowan_intro.c	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/rtc.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/save_location.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/sinnoh_opening.c	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/sinnoh_radar.c	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/sinnoh_scene.c	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/sinnoh_specials.c	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/sinnoh_title.c	nuevo	LiderMorti00	sin comprobar	sin comprobar
+src/start_menu.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/starter_choose.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/string_util.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/strings.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/tileset_anims.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/title_screen.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/trainer_see.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/tv.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/vs_seeker.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+src/wild_encounter.c	modificado	LiderMorti00	RHH / pret	sin comprobar
+tools/mapjson/mapjson.cpp	modificado	LiderMorti00	RHH / pret	sin comprobar

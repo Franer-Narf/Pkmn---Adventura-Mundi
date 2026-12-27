@@ -43601,47 +43601,47 @@
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_BULBASAUR"
+                "species": "SPECIES_TURTWIG"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_CHARMANDER"
+                "species": "SPECIES_CHIMCHAR"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_SQUIRTLE"
+                "species": "SPECIES_PIPLUP"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_CHIKORITA"
+                "species": "SPECIES_TURTWIG"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_CYNDAQUIL"
+                "species": "SPECIES_CHIMCHAR"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_TOTODILE"
+                "species": "SPECIES_PIPLUP"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_TREECKO"
+                "species": "SPECIES_TURTWIG"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_TORCHIC"
+                "species": "SPECIES_CHIMCHAR"
               },
               {
                 "min_level": 5,
                 "max_level": 15,
-                "species": "SPECIES_MUDKIP"
+                "species": "SPECIES_PIPLUP"
               },
               {
                 "min_level": 5,
@@ -44321,6 +44321,40 @@
                 "min_level": 30,
                 "max_level": 34,
                 "species": "SPECIES_HERACROSS"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_PRIVATE_ISLAND_UNDERWATER",
+          "base_label": "gPrivateIsland_Underwater",
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_DRATINI"
+              },
+              {
+                "min_level": 30,
+                "max_level": 35,
+                "species": "SPECIES_DRAGONAIR"
+              },
+              {
+                "min_level": 5,
+                "max_level": 15,
+                "species": "SPECIES_BELDUM"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_KINGDRA"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_KINGDRA"
               }
             ]
           }

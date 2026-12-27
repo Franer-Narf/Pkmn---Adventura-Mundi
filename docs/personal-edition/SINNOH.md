@@ -123,10 +123,24 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | Bloque | Commit | Pruebas | Sin probar | Repaso de Claude | Notas |
 | --- | --- | --- | --- | --- | --- |
 | CL-1 y CL-2 | El primero de `sinnoh-2.5` que empieza por «CL-1» | Las de guardado, viajes, centros, revanchas y entrenadores | La partida real de Franer | No hace falta | Ya fallaba antes: `Extra Pokemon of a Leader grow…`, en `trainer_scaling.c`. ROM 22.927.604 B y EWRAM 239.952 B |
+| CX-1 | `56bc1a0d` | Guías idénticas, adjunto cotejado antes del registro, 22 decisiones iguales, O-12 sustituida y S-19 pendiente, git diff --check | Compilación y ROM exentas por ser documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
+| CX-2 | `0a68ae90` | make modern -j8, build_es.py --play, exclusión EN/ES, 7 activaciones en memoria, 27 registros, textos, check.py, widths.py y AuditGenerationCap EN | Sin partida manual ni recompilar familias activadas | repasado | ROM EN/ES 22.929.952/23.023.496 B, EWRAM 239.948 B, IWRAM 28.228 B. GCC 14.2.1, compresSmol local de RHH 3796c722. Sin cambio de guardado |
+| CX-3 | `91d6d45f` | 130 mapas únicos con propuesta, 143 especies base, 152 en Platino, límite IV y S-02, JSON intacto | Equivalencia física de salas y pruebas en juego pendientes · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
+| CX-4 | `482c2758` | 204 entradas únicas cotejadas con pret 25e2ded8, constantes y ROM EN. 203 activas y Manaphy opcional | Activación en CX-14 · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
+| CX-5 | `b2d78f95` | 98 posiciones en 85 mapas, 27 especies contando las dos formas de Shellos juntas. Cada sustituto activo en la misma tabla y método. JSON intacto | Aplicación y completitud tras traslado en CX-13 · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
+| CX-6 | `1c7e884d` | make modern -j8 y ES --play, exclusión EN/ES, AuditGenerationCap, AuditPokedex 475/475, VerifyPrivateIsland, 7/7 pruebas C en mGBA (36 días y límite visible), Surf y pesca idénticos | Sin recorrido manual ni partida real | repasado | [Rotación](sinnoh/isla.md). ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B (+76), IWRAM 28.228 B. Sin cambios de guardado |
+| CX-7 | `ff50a568` | 175 entradas con fuente y sin duplicados nuevos en ambos idiomas, rutas 201–230, check.py, make modern -j8 y exclusión EN/ES | Sin diálogos ni cambios en la ROM española. Se reutilizó la de CX-6 | repasado | ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B, IWRAM 28.228 B. Diferencias de topónimos en Peticiones |
+| CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
 
 ## 7. Peticiones a Claude
 
-Ninguna por ahora.
+CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres españoles. [Bahía Gresca](https://www.wikidex.net/wiki/Bah%C3%ADa_Gresca) corresponde a Battle Zone y [Zona de Combate](https://www.wikidex.net/wiki/Fight_Area) a Fight Area en cuarta generación. La guía usaba «Zona de Batalla» y «Área de la Lucha». No se ha modificado el guion. El glosario identifica los lugares por el índice de [PKHeX 39374235](https://github.com/kwsch/PKHeX/blob/393742353e7f679f5be8838b30acfd362e05bf98/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es.txt) y los objetos por el identificador de [PokéAPI acf7a9d3](https://github.com/PokeAPI/pokeapi/blob/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/item_names.csv) en español (7) e inglés (9).
+
+**Respuesta de Claude a CX-7.** Comprobado. En los textos del juego, Battle Zone es «Bahía Gresca» y Fight Area es «Zona de Combate». La guía ya usa «Zona de Combate» y conserva «Zona de Batalla» como nombre de trabajo, porque así lo escribe Franer.
+
+**Repaso de CX-1 a CX-8.** Comprobado de nuevo: 98 huecos contra `wild_encounters.json`, los 130 mapas contra la base, las tablas de tierra de los 128 mapas con datos de Platino, las 204 entradas de la Pokédex y los 109 nombres de lugar de PKHeX. Sin diferencias. La isla no se ha recorrido a mano.
+
+**Pendiente para Codex.** La ola 2 espera a CL-3 y CL-4.
 
 ---
 
@@ -412,7 +426,7 @@ En 14 de las 16 casetas los mapas de los dos lados ya están conectados, alinead
 | `Route218_East` | Ciudad Jubileo y Ruta 218 |
 | `Route218_West` | Ruta 218 y Ciudad Canal |
 | `Route222_Access` | Ruta 222 y Ciudad Marina |
-| `Route225_Access` | Área de la Lucha y Ruta 225 |
+| `Route225_Access` | Zona de Combate y Ruta 225 |
 | `Route226_Access` | Ruta 226 y Ruta 228 |
 
 Se conservan `PastoriaCity_GreatMarshGate` (Gran Pantano) y `FightArea_FrontierGate` (Frente Batalla). Antes de quitar cada una se comprueba si pide algo para pasar, como la bici del Camino de Bicis en la Ruta 206.
@@ -529,7 +543,7 @@ Faltan 32 canciones de Sinnoh. Las 47 de la carpeta original ocupan 342 KB. Hay 
 ### 7.8 Minas
 
 - La Mina de Ciudad Pirita y el museo ya funcionan en la base. Isla Hierro solo necesita quitar al Equipo Galaxia de una sala.
-- El minijuego de picar paredes existe para el mismo motor, pero sigue en revisión y no indica licencia. Hay que pedir permiso a sus autores.
+- El minijuego se integró en el motor el 10 de noviembre de 2026 (83dc0468). El permiso para adaptarlo sigue sin comprobar. Véanse el [inventario de autoría](sinnoh/autoria.md) y los [borradores sin enviar](sinnoh/permisos.md).
 - Se colocan paredes en la Mina de Ciudad Pirita y en Isla Hierro, con un límite diario.
 - Se quitan las tablas de los premios, porque sus textos hablan de Arceus.
 
@@ -551,7 +565,7 @@ En esas dos carreras cuenta sobre todo la Velocidad. Las pruebas de Sinnoh deber
 
 **Propuesta:** Rompelosas y Descenso Nevado. Juntas cubren Fortaleza, Precisión y Salto, son las más sencillas y la nieve es propia de Sinnoh. Se hace una, se prueba y después la otra.
 
-- **Lugar:** el edificio al norte del Área de la Lucha, donde en los juegos originales está el Frente Batalla. Su puerta lleva en la base al Frente de Hoenn. Ese viaje pasaría al barco.
+- **Lugar:** el edificio al norte de la Zona de Combate, donde en los juegos originales está el Frente Batalla. Su puerta lleva en la base al Frente de Hoenn. Ese viaje pasaría al barco.
 - **Límite diario:** uno para las dos regiones, con `FLAG_DAILY_POKEATHLON_COMPETED`. Así no se duplica el premio, que llega a 30.000 al día.
 - **Código:** se aprovechan las estrellas, los rivales, los premios y las apuestas. Cada prueba nueva pide sus reglas, sus dibujos y ajustar las cuotas con carreras simuladas.
 

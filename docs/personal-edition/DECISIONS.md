@@ -1,3 +1,34 @@
+## Sinnoh en la versión 2.5 · 27 de diciembre de 2026
+
+O-12 queda **sustituida para la 2.5** en el alcance de RF-19. Se permite añadir Sinnoh, su infraestructura y el plantel de S-03. RF-02 se amplía con S-02. Se conservan las tres campañas y las partidas de Adventura Mundi. S-10, S-17 y S-21 sustituyen la distribución de iniciales de la Isla Privada del 25 de diciembre. CX-6 conserva allí los de Sinnoh hasta que CX-13 garantice su captura en los lagos.
+
+Los apartados citados en la tabla corresponden a la parte 2 de [la guía de Sinnoh](SINNOH.md). Las propuestas de su apartado 10.1 siguen pendientes.
+
+| Código | Decisión | Estado |
+| --- | --- | --- |
+| S-01 | La historia de Sinnoh se escribe de nuevo, sin el Equipo Galaxia ni mitos de la creación | Aprobada |
+| S-02 | Quedan excluidos Arceus, Dialga, Palkia, Giratina, Azelf, Uxie y Mesprit | Aprobada |
+| S-03 | Salen Regigigas, Cresselia, Darkrai, Heatran, Shaymin, Manaphy y Phione | Aprobada |
+| S-04 | Los miembros del Team Rocket que no se rindieron se reúnen en Sinnoh para recuperar su poder | Aprobada |
+| S-05 | Aqua y Magma, retirados tras lo de Rayquaza, combaten al Team Rocket y ayudan al jugador | Aprobada |
+| S-06 | Las instalaciones se disputan después en batallas periódicas sin final (apartado 4) | Aprobada |
+| S-07 | Se entra por la Zona de Batalla, invitado por Israel desde el Frente Batalla. Una misión en la isla abre el resto | Aprobada |
+| S-08 | Israel es el rival. León y Maya aparecen los dos, como ayudantes de Serbal | Aprobada |
+| S-09 | La primera versión incluye la Liga y la Zona de Batalla | Aprobada |
+| S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en la Isla Privada | Aprobada |
+| S-11 | La Zona de Batalla se une al Frente Batalla de Hoenn | Aprobada |
+| S-12 | Se parte del Sinnoh de LiderMorti, citándolo y revisando el origen de gráficos y música | Aprobada |
+| S-13 | Se quitan 14 de las 16 casetas. | Aprobada |
+| S-14 | Sinnoh tiene su copa en los torneos al ganar su Liga | Aprobada |
+| S-15 | Se puede picar en la Mina de Ciudad Pirita y en Isla Hierro, con límite diario y sin tablas | Aprobada |
+| S-16 | Un jefe nuevo dirige al Team Rocket en Sinnoh | Aprobada |
+| S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de la Isla Privada los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
+| S-18 | Al hacerlo, los Pokémon de la cuarta generación dejan de salir en Hoenn, Kanto y Johto | Aprobada |
+| S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con pruebas nuevas. Falta elegir cuáles (apartado 7.9) | Pendiente |
+| S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
+| S-21 | En la Isla Privada, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
+| S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
+
 ## Boda con cualquier ayudante
 
 El 26 de diciembre de 2026 Franer pide «que se estandarize la boda para todo aquél que cumpla con el recorrido romántico, con los personajes estandar y con unos diálogos correspondientes a los personajes», y aclara que no se limita a Bruno y Aura: «pueden ser con los otros también». No pide ROM. Decisiones técnicas: la petición la hace siempre la pareja; la escena de la iglesia dice «años después, ya mayores», porque los ayudantes son muy jóvenes; el traje del jugador sale de su aspecto; la boda con nombre propio se queda como estaba. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
@@ -472,7 +503,7 @@ El usuario descartó definitivamente toda compatibilidad y migración de partida
 | O-09 | Habilidades de campo de v3.2 intactas; no recortar cobertura. |
 | O-10 | Exclusión jugable/narrativa de Arceus, conservar componentes internos necesarios. |
 | O-11 | Sustituida por decisión expresa. El almacenamiento Pokémon se usa desde los PC físicos del juego, incluido el doméstico del chalet. Se retira el acceso remoto por menú o por objeto. |
-| O-12 | Solo tres regiones y plantel existente; no infraestructura específica para ampliaciones. |
+| O-12 | **Sustituida para la 2.5 por S-01 a S-22.** Solo tres regiones y plantel existente; no infraestructura específica para ampliaciones. |
 | O-13 | Resolución histórica sustituida en 3.1: huevo directo al equipo, naturaleza Seria y eclosión original. |
 
 ## Revisión de decisiones D-01–D-12

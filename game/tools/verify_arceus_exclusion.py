@@ -1,63 +1,97 @@
 #!/usr/bin/env python3
-"""Directed read-only check of the shipping Arceus exclusion (subtask 3.2).
-
-Checks the English ROM; with --es, the Spanish one (10.6).
-"""
+"""Read-only S-02 checks for the English or Spanish (--es) shipping ROM."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-cfg = (ROOT / "include/config/species_enabled.h").read_text()
-assert re.search(r"#define\s+P_FAMILY_ARCEUS\s+FALSE\b", cfg)
-makefile = (ROOT / "Makefile").read_text()
-assert re.search(r"^TEST\s*\?=\s*0\s*$", makefile, re.M)
+# Number of distinct records including the base form. Numeric aliases in
+# species.h share a record and must not hide a missing form.
+FAMILIES = {"Arceus": 18, "Dialga": 2, "Palkia": 2, "Giratina": 2,
+            "Azelf": 1, "Uxie": 1, "Mesprit": 1}
+PATHS = ("data", "src/data/battle_frontier", "src/data/trainers.party",
+         "src/data/trainers_frlg.party", "src/data/wild_encounters.json")
 
-spanish = "--es" in sys.argv[1:]
-symbols = (ROOT / ("build/es" if spanish else ".") / "test/overworld/lua/symbols.lua").read_text()
-rom = (ROOT / ("adventuramundi-es.gba" if spanish else "adventuramundi.gba")).read_bytes()
-expected_md5 = re.search(r'romMD5\s*=\s*"([0-9a-fA-F]+)"', symbols).group(1)
-assert hashlib.md5(rom).hexdigest().lower() == expected_md5.lower(), "ROM/symbol mismatch"
-species_address = int(re.search(r"gSpeciesInfo\s*=\s*0x([0-9a-fA-F]+)", symbols).group(1), 16)
-stride = int(re.search(r"SpeciesInfo\s*=\s*\{\s*stride\s*=\s*(\d+)", symbols).group(1))
-assert stride == 264
-offset = species_address - 0x08000000
 
-def info(species: int) -> tuple[int, int]:
-    at = offset + species * stride
-    return rom[at], int.from_bytes(rom[at + 60:at + 62], "little")
+def check_config(cfg: str) -> None:
+    for name in FAMILIES:
+        macro = "P_FAMILY_" + name.upper()
+        values = re.findall(rf"^[ \t]*#\s*define\s+{macro}\b([^\n]*)", cfg, re.M)
+        if len(values) != 1 or values[0].split("//")[0].strip() != "FALSE":
+            raise ValueError(f"{macro} must be FALSE")
 
-assert info(1)[0] > 0 and info(381)[0] > 0, "positive controls failed"
-arceus_ids = [493, *range(1073, 1090)]
-assert all(info(species) == (0, 0) for species in arceus_ids), "Arceus enabled in ROM"
 
-paths = (
-    "data",
-    "src/data/battle_frontier",
-    "src/data/trainers.party",
-    "src/data/trainers_frlg.party",
-    "src/data/wild_encounters.json",
-)
-scan = subprocess.run(
-    ["git", "grep", "-n", "-i", "arceus", "--", *paths],
-    cwd=ROOT, text=True, capture_output=True, check=False,
-)
-assert scan.returncode == 1 and not scan.stdout, scan.stdout or scan.stderr
+def check_records(rom: bytes, offset: int, stride: int) -> None:
+    def info(species: int) -> tuple[int, int]:
+        at = offset + species * stride
+        return rom[at], int.from_bytes(rom[at + 60:at + 62], "little")
 
-# In-game text: A-Z start at 0xBB and a-z at 0xD5 in charmap.txt.
-def encode(text: str) -> bytes:
-    return bytes(ord(c) - ord("A") + 0xBB if c.isupper() else ord(c) - ord("a") + 0xD5 for c in text)
+    if offset < 0 or stride != 264 or not (info(1)[0] and info(381)[0]):
+        raise ValueError("unexpected SpeciesInfo layout or missing controls")
+    header = (ROOT / "include/constants/species.h").read_text()
+    for name, count in FAMILIES.items():
+        pattern = rf"\bSPECIES_{name.upper()}(?:_\w+)?\s*=\s*(\d+)\s*,"
+        ids = {int(n) for n in re.findall(pattern, header)}
+        if len(ids) != count:
+            raise ValueError(f"review {name} forms in species.h: {sorted(ids)}")
+        for species in ids:
+            if info(species) != (0, 0):
+                raise ValueError(f"{name} enabled in ROM (species {species})")
 
-assert encode("Pikachu") in rom, "text encoding control failed"
-assert not any(encode(word) in rom for word in ("Arceus", "ARCEUS")), "Arceus text in ROM"
 
-print("PASS: P_FAMILY_ARCEUS=FALSE; TEST defaults to 0")
-print(f"PASS: ROM/symbol MD5 match; ROM SHA-256={hashlib.sha256(rom).hexdigest()}")
-print("PASS: compiled Arceus base and 17 forms have baseHP=0 and natDexNum=0 (18/18)")
-print("PASS: enabled control species remain present")
-print("PASS: no Arceus reference in tracked game data, trainer, frontier or encounter files")
-print("PASS: the ROM holds no text naming Arceus")
+def check_data() -> None:
+    # '_' delimits species constants. A substring search for Mesprit would
+    # also match gLavaPlumeSpriteTemplate and other unrelated symbols.
+    pattern = "(^|[^a-z])(" + "|".join(FAMILIES) + ")([^a-z]|$)"
+    scan = subprocess.run(["git", "grep", "-inE", pattern, "--", *PATHS],
+                          cwd=ROOT, text=True, capture_output=True)
+    if scan.returncode != 1:
+        raise ValueError(scan.stdout or scan.stderr or "git grep failed")
+
+
+def check_text(rom: bytes) -> None:
+    # In charmap.txt the two alphabets start at 0xBB and 0xD5.
+    folded = rom.translate(bytes.maketrans(bytes(range(0xBB, 0xD5)), bytes(range(0xD5, 0xEF))))
+
+    def encode(name: str) -> bytes:
+        return bytes(ord(c) - ord("a") + 0xD5 for c in name.lower())
+
+    if encode("Pikachu") not in folded:
+        raise ValueError("text encoding control failed")
+    for name in FAMILIES:
+        if encode(name) in folded:
+            raise ValueError(f"{name} text in ROM")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--es", action="store_true")
+    spanish = parser.parse_args().es
+    check_config((ROOT / "include/config/species_enabled.h").read_text())
+    if not re.search(r"^TEST\s*\?=\s*0\s*$", (ROOT / "Makefile").read_text(), re.M):
+        raise ValueError("TEST must default to 0")
+    symbols = (ROOT / ("build/es" if spanish else ".") / "test/overworld/lua/symbols.lua").read_text()
+    rom_name = re.search(r'romName\s*=\s*"([^"]+)"', symbols).group(1)
+    allowed = ("adventuramundi-es.gba", "adventuramundi-es-play.gba") if spanish else ("adventuramundi.gba",)
+    if rom_name not in allowed:
+        raise ValueError(f"unexpected ROM: {rom_name}")
+    rom = (ROOT / rom_name).read_bytes()
+    expected = re.search(r'romMD5\s*=\s*"([0-9a-fA-F]+)"', symbols).group(1)
+    if hashlib.md5(rom).hexdigest() != expected.lower():
+        raise ValueError("ROM/symbol mismatch")
+    address = int(re.search(r"gSpeciesInfo\s*=\s*0x([0-9a-fA-F]+)", symbols).group(1), 16)
+    stride = int(re.search(r"SpeciesInfo\s*=\s*\{\s*stride\s*=\s*(\d+)", symbols).group(1))
+    check_records(rom, address - 0x08000000, stride)
+    check_data()
+    check_text(rom)
+    print(f"PASS: {len(FAMILIES)} families disabled, {sum(FAMILIES.values())} empty records,"
+          " no references in checked data or ROM text, controls OK")
+    print(f"PASS: ROM/symbol MD5 match, ROM SHA-256={hashlib.sha256(rom).hexdigest()}")
+
+
+if __name__ == "__main__":
+    main()

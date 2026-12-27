@@ -955,7 +955,7 @@ static bool32 DexNavSpeciesInCurrentMapEncounters(enum Species species, u32 head
         return FALSE;
 
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-    info = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    info = GetLocalLandMons(headerId, timeOfDay);
     if (info != NULL && info->encounterRate != 0)
         for (i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
             if (info->wildPokemon[i].species == species)
@@ -1503,7 +1503,7 @@ static u8 DexNavTryGenerateMonLevel(enum Species species, enum EncounterType env
     switch (environment)
     {
     case ENCOUNTER_TYPE_LAND:
-        info = gWildMonHeaders[headerId].encounterTypes[GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND)].landMonsInfo;
+        info = GetLocalLandMons(headerId, GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND));
         slots = NUM_LAND_MONS_ENCOUNTER_SLOTS;
         break;
     case ENCOUNTER_TYPE_WATER:
@@ -1692,7 +1692,7 @@ static bool8 CapturedAllLandMons(u32 headerId)
     int count = 0;
     enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
-    const struct WildPokemonInfo *landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    const struct WildPokemonInfo *landMonsInfo = GetLocalLandMons(headerId, timeOfDay);
 
     if (landMonsInfo != NULL)
     {
@@ -1910,7 +1910,7 @@ static void DexNavLoadEncounterData(void)
         return;
 
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-    const struct WildPokemonInfo *landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    const struct WildPokemonInfo *landMonsInfo = GetLocalLandMons(headerId, timeOfDay);
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
     const struct WildPokemonInfo *waterMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_HIDDEN);
@@ -2564,7 +2564,7 @@ bool32 TryFindHiddenPokemon(void)
                 // be NULL independently -- a map may define hidden mons and no land table. The
                 // timeOfDay here was resolved for WILD_AREA_HIDDEN, so it is not even guaranteed to
                 // be the bucket this slot is populated under. Guard it rather than deref blind.
-                const struct WildPokemonInfo *landInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+                const struct WildPokemonInfo *landInfo = GetLocalLandMons(headerId, timeOfDay);
 
                 if (landInfo == NULL)
                     return FALSE;

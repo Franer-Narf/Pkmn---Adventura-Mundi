@@ -1555,13 +1555,13 @@ src/data/items.h::gItemsInfo[ITEM_SOUL_DEW].description	Powers up Latios' &\nLat
 src/data/items.h::gItemsInfo[ITEM_SOUL_DEW].description@else	Hold item: raises\nSp. Atk & Sp. Def of\nLatios & Latias.	Potencia a Latios y\na Latias si lo\nllevan.
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_ORB].name	Adamant Orb	Diamansfera
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_ORB].pluralName	Adamant Orbs	Diamansferas
-src/data/items.h::gItemsInfo[ITEM_ADAMANT_ORB].description	Powers up Dialga's\nDragon and Steel-\ntype moves.	Potencia los\nataques Dragón y\nAcero de Dialga.
+src/data/items.h::gItemsInfo[ITEM_ADAMANT_ORB].description	An orb linked to\nDragon and Steel\ntypes.	Esfera ligada a\nlos tipos Dragón\ny Acero.
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_ORB].name	Lustrous Orb	Lustresfera
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_ORB].pluralName	Lustrous Orbs	Lustresferas
-src/data/items.h::gItemsInfo[ITEM_LUSTROUS_ORB].description	Powers up Palkia's\nDragon and Water-\ntype moves.	Potencia los\nataques Dragón y\nAgua de Palkia.
+src/data/items.h::gItemsInfo[ITEM_LUSTROUS_ORB].description	An orb linked to\nDragon and Water\ntypes.	Esfera ligada a\nlos tipos Dragón\ny Agua.
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_ORB].name	Griseous Orb	Griseosfera
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_ORB].pluralName	Griseous Orbs	Griseosferas
-src/data/items.h::gItemsInfo[ITEM_GRISEOUS_ORB].description	Boosts Giratina's\nDragon and Ghost-\ntype moves.	Potencia los ataques\nDragón y Fantasma de\nGiratina.
+src/data/items.h::gItemsInfo[ITEM_GRISEOUS_ORB].description	An orb linked to\nDragon and Ghost\ntypes.	Esfera ligada a\nlos tipos Dragón\ny Fantasma.
 src/data/items.h::gItemsInfo[ITEM_SEA_INCENSE].name	Sea Incense	Incienso Marino
 src/data/items.h::gItemsInfo[ITEM_SEA_INCENSE].pluralName	Sea Incenses	Inciensos Marinos
 src/data/items.h::gItemsInfo[ITEM_LAX_INCENSE].name	Lax Incense	Incienso Suave
@@ -2509,13 +2509,13 @@ src/data/items.h::gItemsInfo[ITEM_WATER_TERA_SHARD].name	Water Tera Shard	Terali
 src/data/items.h::gItemsInfo[ITEM_WATER_TERA_SHARD].pluralName	Water Tera Shards	Teralitos Agua
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_CRYSTAL].name	Adamant Crystal	Gran Diamansfera
 src/data/items.h::gItemsInfo[ITEM_ADAMANT_CRYSTAL].pluralName	Adamant Crystals	Grandes Diamansferas
-src/data/items.h::gItemsInfo[ITEM_ADAMANT_CRYSTAL].description	A large, glowing gem\nthat lets Dialga\nchange form.	Gran gema brillante\nque hace cambiar de\nforma a Dialga.
+src/data/items.h::gItemsInfo[ITEM_ADAMANT_CRYSTAL].description	A large gem that\nglows brightly.	Una gran gema\nde intenso brillo.
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_CORE].name	Griseous Core	Gran Griseosfera
 src/data/items.h::gItemsInfo[ITEM_GRISEOUS_CORE].pluralName	Griseous Cores	Grandes Griseosferas
-src/data/items.h::gItemsInfo[ITEM_GRISEOUS_CORE].description	A large, glowing gem\nthat lets Giratina\nchange form.	Gran gema brillante\nque cambia la forma\nde Giratina.
+src/data/items.h::gItemsInfo[ITEM_GRISEOUS_CORE].description	A large gem that\nglows brightly.	Una gran gema\nde intenso brillo.
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_GLOBE].name	Lustrous Globe	Gran Lustresfera
 src/data/items.h::gItemsInfo[ITEM_LUSTROUS_GLOBE].pluralName	Lustrous Globes	Grandes Lustresferas
-src/data/items.h::gItemsInfo[ITEM_LUSTROUS_GLOBE].description	A large, glowing gem\nthat lets Palkia\nchange form.	Gran gema brillante\nque hace cambiar de\nforma a Palkia.
+src/data/items.h::gItemsInfo[ITEM_LUSTROUS_GLOBE].description	A large gem that\nglows brightly.	Una gran gema\nde intenso brillo.
 src/data/items.h::gItemsInfo[ITEM_BLACK_AUGURITE].name	Black Augurite	Mineral Negro
 src/data/items.h::gItemsInfo[ITEM_BLACK_AUGURITE].pluralName	Black Augurites	Minerales Negros
 src/data/items.h::gItemsInfo[ITEM_BLACK_AUGURITE].description	A black stone that\nmakes some Pokémon\nevolve.	Una piedra negra que\nhace que algunos\nPokémon evolucionen.

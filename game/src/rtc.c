@@ -308,7 +308,7 @@ void RtcCalcTimeDifference(struct SiiRtcInfo *rtc, struct Time *result, struct T
 void RtcCalcLocalTime(void)
 {
     u32 virtualSecond = GetVirtualSecondOfDay();
-    gLocalTime.days = 1 + (AdventuraTime_GetDay() % 30000);
+    gLocalTime.days = 1 + (AdventuraTime_GetDay() % ADVENTURA_CALENDAR_DAYS);
     gLocalTime.hours = virtualSecond / 3600;
     gLocalTime.minutes = (virtualSecond / 60) % 60;
     gLocalTime.seconds = virtualSecond % 60;
