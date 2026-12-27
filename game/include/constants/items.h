@@ -1096,6 +1096,7 @@ enum __attribute__((packed)) Item
 
     ITEM_HUB_RETURN,    // Task 6: key item, warps the player one-way to the World Transit hub
     ITEM_TWIN_BRACELET, // Key item for one of the companions (src/companions.c)
+    ITEM_BLACK_BIKE,    // The Acro Bike in black, a gift from the three bike shops (data/scripts/black_bike.inc)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
@@ -1147,6 +1148,7 @@ enum BerryId
 #define MACH_BIKE 0
 #define ACRO_BIKE 1
 #define STANDARD_BIKE 2
+#define BLACK_BIKE 3
 
 // Item parameters for EXP Candies
 #define EXP_100   1

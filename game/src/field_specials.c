@@ -5577,7 +5577,14 @@ void ForcePlayerOntoBike(void)
     bool32 machOnly = !CheckBagHasItem(ITEM_BICYCLE, 1) && CheckBagHasItem(ITEM_MACH_BIKE, 1);
 
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT)
+    {
+        // The Black Bike comes out if it was the last one used or is the only one at hand.
+        if (!CheckBagHasItem(ITEM_BLACK_BIKE, 1))
+            FlagClear(FLAG_BLACK_BIKE);
+        else if (!CheckBagHasItem(ITEM_BICYCLE, 1) && !CheckBagHasItem(ITEM_MACH_BIKE, 1) && !CheckBagHasItem(ITEM_ACRO_BIKE, 1))
+            FlagSet(FLAG_BLACK_BIKE);
         SetPlayerAvatarTransitionFlags(machOnly ? PLAYER_AVATAR_FLAG_MACH_BIKE : PLAYER_AVATAR_FLAG_ACRO_BIKE);
+    }
     Overworld_PlayBikeMusic();
 }
 

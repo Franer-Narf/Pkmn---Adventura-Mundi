@@ -38,6 +38,9 @@ layout. Running it twice gives identical files.
 (Hoenn's are in `hoenn/{brendan,may}`) from their surfing sheets and overworld palettes, on the
 dark shape Emerald dives on.
 
+`tools/player_outfits/build_black_bike.py` builds `black_bike.png` for all nine looks from their Acro
+Bike sheets: only the bike's pixels move, to the dark colours of the same palette.
+
 Kanto overworld sheets use
 `gObjectEventPal_PlayerFrlg`. Johto uses `johto/*/ow.pal`, `trainer.pal` and
 `trainer_back.pal`.

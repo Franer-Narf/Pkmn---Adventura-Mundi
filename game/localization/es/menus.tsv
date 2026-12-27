@@ -4154,7 +4154,7 @@ src/swsh_item_menu.c::sText_ConfirmTossItems	Throw away {STR_VAR_2}\n{STR_VAR_1}
 src/swsh_item_menu.c::sText_NothingToSort	There's nothing to sort!	¡No hay nada que ordenar!
 src/swsh_item_menu.c::sItemMenuActions[ACTION_CHECK]	Check	Ver
 src/swsh_item_menu.c::sItemMenuActions[ACTION_WALK]	Walk	Caminar
-src/swsh_item_menu.c::sItemMenuActions[ACTION_DESELECT]	Deselect	Anular
+src/swsh_item_menu.c::sItemMenuActions[ACTION_DESELECT]	Deselect	Desasignar
 src/swsh_item_menu.c::sItemMenuActions[ACTION_CHECK_TAG]	Check Tag	Ver ficha
 src/swsh_item_menu.c::sItemMenuActions[ACTION_SHOW]	Show	Mostrar
 src/swsh_item_menu.c::sItemMenuActions[ACTION_BY_NAME]	Name	Nombre

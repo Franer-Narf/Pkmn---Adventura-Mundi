@@ -14855,6 +14855,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_TwinBracelet,
     },
 
+    [ITEM_BLACK_BIKE] =
+    {
+        .name = ITEM_NAME("Black Bike"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A folding bicycle,\n"
+            "black from end to\n"
+            "end."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Bike,
+        .secondaryId = BLACK_BIKE,
+        .iconPic = gItemIcon_Bicycle,
+        .iconPalette = gItemIconPalette_BlackBike,
+    },
+
     [ITEM_GS_BALL] =
     {
         .name = ITEM_NAME("GS Ball"),

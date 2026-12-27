@@ -1,3 +1,10 @@
+## 2.5 — Bicicletas
+
+- **Desasignar:** «Desasignar» quita la bici de todas las direcciones de SELECT. Antes solo quitaba la primera, y la bici seguía asignada si ocupaba dos. Eso pasaba al cambiar de bici en Malvalona con las dos asignadas, y el cambio ya no deja repetida la nueva. La opción se llamaba «Anular».
+- **Bici Negra:** `ITEM_BLACK_BIKE` (895), con dibujo propio en las nueve apariencias. La regala el personal de las tiendas de Malvalona, Trigal y Celeste a quien ya tiene una bici suya, una sola vez. Corre y hace las mismas maniobras que las demás, y vale para el Camino de Bicis.
+- **Guardado:** no cambia el formato. `FLAG_BLACK_BIKE` (0x37, antes sin usar) recuerda si la última bici usada fue la negra. Los nueve gráficos nuevos van al final de su lista.
+- **Pruebas:** `BikeRegister` da 21 de 24 antes del arreglo y 32 de 32 después. `BlackBike` pasa con las nueve apariencias en la ROM inglesa y con una en la española. También pasan `BikeShopsAcrossRegions`, `CyclingRoadAnyBike` y `SelectWheelStaleSlot`. Falta la prueba de Franer en su partida.
+
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
 Sinnoh tiene sus propias marcas, variables y entrenadores, separados de los de Hoenn, Kanto y Johto. Todavía no hay nada nuevo que ver en el juego. Está en la rama `sinnoh-2.5`. [Guía](SINNOH.md)

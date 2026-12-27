@@ -30,7 +30,10 @@ GoldenrodCity_BikeShop_EventScript_Clerk_BikeReceived::
 GoldenrodCity_BikeShop_EventScript_Clerk2::
 	lock
 	faceplayer
+	call BlackBike_EventScript_TryGive
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodCity_BikeShop_EventScript_Clerk2End
 	msgbox GoldenrodCity_BikeShop_Text_Clerk2, MSGBOX_DEFAULT
+GoldenrodCity_BikeShop_EventScript_Clerk2End::
 	closemessage
 	release
 	end

@@ -138,6 +138,8 @@ data/scripts/berry_blender.inc::BerryBlender_Text_LinkBlenderOutOfService	A dust
 data/scripts/berry_blender.inc::BerryBlender_Text_BlenderForTwo	BERRY BLENDER for 2\nYou and one partner.$	LICUABAYAS para 2\nTú y otra persona.$
 data/scripts/berry_blender.inc::BerryBlender_Text_BlenderForThree	BERRY BLENDER for 3\nYou and two partners.$	LICUABAYAS para 3\nTú y otras dos personas.$
 data/scripts/berry_blender.inc::BerryBlender_Text_BlenderForFour	BERRY BLENDER for 4\nYou and three partners.$	LICUABAYAS para 4\nTú y otras tres personas.$
+data/scripts/black_bike.inc::BlackBike_Text_TakeBlackOne	You ride one of our BIKES!\pWe've just had one in, all in black.\nTake it, it's a present!$	¡Vas en una de nuestras BICIS!\pNos acaba de llegar una toda negra.\n¡Llévatela, es un regalo!$
+data/scripts/black_bike.inc::BlackBike_Text_RidesTheSame	It rides just like your other BIKE.\nUse whichever you like best!$	Corre igual que tu otra BICI.\n¡Usa la que más te guste!$
 data/scripts/berry_tree.inc::BerryTree_Text_ItsSoftLoamySoil	It's soft, loamy soil.$	Es un suelo suave y fértil.$
 data/scripts/berry_tree.inc::BerryTree_Text_WantToPlant	It's soft, loamy soil.\nWant to plant a BERRY?$	Es un suelo suave y fértil.\n¿Quieres plantar una BAYA?$
 data/scripts/berry_tree.inc::BerryTree_Text_PlantedOneBerry	{PLAYER} planted one {STR_VAR_1} in\nthe soft, loamy soil.$	{PLAYER} ha plantado una {STR_VAR_1}\nen el suelo suave y fértil.$

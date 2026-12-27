@@ -139,6 +139,7 @@ u16 GetRegisteredItem(u32 slot);
 void SetRegisteredItem(u32 slot, u16 item);
 s32 RegisteredItemIndex(u16 item);
 u32 CountRegisteredItems(void);
+void DeselectRegisteredItem(u16 item);
 void SwapRegisteredBikeMultiSlot(void);
 #endif //I_KEY_ITEM_WHEEL
 

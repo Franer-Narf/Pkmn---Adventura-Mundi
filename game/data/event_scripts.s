@@ -2088,6 +2088,8 @@ EventScript_CyclingRoadGateCheckBike::
 	goto_if_eq VAR_RESULT, TRUE, EventScript_CyclingRoadGateHasBike
 	checkitem ITEM_ACRO_BIKE
 	goto_if_eq VAR_RESULT, TRUE, EventScript_CyclingRoadGateHasBike
+	checkitem ITEM_BLACK_BIKE
+	goto_if_eq VAR_RESULT, TRUE, EventScript_CyclingRoadGateHasBike
 	return
 
 EventScript_CyclingRoadGateHasBike::
@@ -2215,5 +2217,6 @@ Common_Text_RegionalDepartureRefused:
 	.string "This team cannot be remembered safely.\nCheck your party and PC before travel.$"
 
 	.include "data/scripts/special_pokemon.inc"
+	.include "data/scripts/black_bike.inc"
 
 	.include "data/scripts/vs_seeker_trainers.inc"

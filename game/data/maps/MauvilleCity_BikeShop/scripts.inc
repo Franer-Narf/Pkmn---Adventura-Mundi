@@ -97,7 +97,14 @@ MauvilleCity_BikeShop_EventScript_SwitchMachForAcro::
 	end
 
 MauvilleCity_BikeShop_EventScript_Assistant::
-	msgbox MauvilleCity_BikeShop_Text_HandbooksAreInBack, MSGBOX_NPC
+	lock
+	faceplayer
+	call BlackBike_EventScript_TryGive
+	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_AssistantEnd
+	msgbox MauvilleCity_BikeShop_Text_HandbooksAreInBack, MSGBOX_DEFAULT
+MauvilleCity_BikeShop_EventScript_AssistantEnd::
+	closemessage
+	release
 	end
 
 MauvilleCity_BikeShop_EventScript_MachBikeHandbook::

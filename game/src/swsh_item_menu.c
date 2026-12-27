@@ -3377,7 +3377,7 @@ static void OpenContextMenu(u8 taskId)
                 if (gSaveBlock1Ptr->registeredItem == gSpecialVar_ItemId)
 #endif //I_KEY_ITEM_WHEEL
                     gBagMenu->contextMenuItemsBuffer[1] = ACTION_DESELECT;
-                if (gSpecialVar_ItemId == ITEM_MACH_BIKE || gSpecialVar_ItemId == ITEM_ACRO_BIKE || gSpecialVar_ItemId == ITEM_BICYCLE)
+                if (GetItemFieldFunc(gSpecialVar_ItemId) == ItemUseOutOfBattle_Bike)
                 {
                     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
                         gBagMenu->contextMenuItemsBuffer[0] = ACTION_WALK;
@@ -3725,13 +3725,12 @@ static void Task_RegisterUsingDpad(u8 taskId)
 
 static void ItemMenu_Register(u8 taskId)
 {
-    s32 index = RegisteredItemIndex(gSpecialVar_ItemId);
     u32 count = CountRegisteredItems();
 
     // Already registered: deselect it.
-    if (index >= 0)
+    if (RegisteredItemIndex(gSpecialVar_ItemId) >= 0)
     {
-        SetRegisteredItem(index, ITEM_NONE);
+        DeselectRegisteredItem(gSpecialVar_ItemId);
         RefreshBagAfterRegister(taskId);
         return;
     }

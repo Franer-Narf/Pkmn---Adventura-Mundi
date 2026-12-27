@@ -801,7 +801,7 @@ function M.new(S, name, opts)
   -- Instrumented: boot() writes SaveBlock2.playerGender and VAR_PLAYER_PALETTE and reloads the
   -- map with a script warp to the same tile, only when either value differs (so a Continue that
   -- already carries the look is left untouched). Every 4th overworld frame afterwards the
-  -- player's graphicsId must belong to that appearance's nine poses; finish() turns the samples
+  -- player's graphicsId must belong to that appearance's ten poses; finish() turns the samples
   -- into one assertion, so a pose that falls back to another set fails the suite that drove it.
   local lookEnv = os.getenv and os.getenv("PW_APPEARANCE") or nil
   local forcedGender, forcedLook = nil, nil
@@ -816,12 +816,12 @@ function M.new(S, name, opts)
   local LOOK_NAMES = { [0] = "Hoenn", [1] = "Johto", [2] = "Kanto", [3] = "Franer/Ari", [4] = "Ari in black" }
   -- enum values from include/constants/event_objects.h, poses in sOutfitGraphics order
   local LOOK_POSES = {
-    [0] = { [0] = { 0, 1, 63, 2, 3, 137, 191, 111, 193, 465, 466, 467, 468, 469, 470, 471, 472, 473 },
-            [1] = { 89, 90, 91, 92, 93, 138, 192, 112, 194, 474, 475, 476, 477, 478, 479, 480, 481, 482 } },
-    [1] = { [0] = { 447, 448, 449, 450, 451, 452, 453, 454, 455 }, [1] = { 456, 457, 458, 459, 460, 461, 462, 463, 464 } },
-    [2] = { [0] = { 429, 430, 431, 432, 433, 434, 435, 436, 437 }, [1] = { 438, 439, 440, 441, 442, 443, 444, 445, 446 } },
-    [3] = { [0] = { 495, 496, 497, 498, 499, 500, 501, 502, 503 }, [1] = { 504, 505, 506, 507, 508, 509, 510, 511, 512 } },
-    [4] = { [1] = { 513, 514, 515, 516, 517, 518, 519, 520, 521 } },
+    [0] = { [0] = { 0, 1, 63, 2, 3, 137, 191, 111, 193, 465, 466, 467, 468, 469, 470, 471, 472, 473, 532 },
+            [1] = { 89, 90, 91, 92, 93, 138, 192, 112, 194, 474, 475, 476, 477, 478, 479, 480, 481, 482, 533 } },
+    [1] = { [0] = { 447, 448, 449, 450, 451, 452, 453, 454, 455, 536 }, [1] = { 456, 457, 458, 459, 460, 461, 462, 463, 464, 537 } },
+    [2] = { [0] = { 429, 430, 431, 432, 433, 434, 435, 436, 437, 534 }, [1] = { 438, 439, 440, 441, 442, 443, 444, 445, 446, 535 } },
+    [3] = { [0] = { 495, 496, 497, 498, 499, 500, 501, 502, 503, 538 }, [1] = { 504, 505, 506, 507, 508, 509, 510, 511, 512, 539 } },
+    [4] = { [1] = { 513, 514, 515, 516, 517, 518, 519, 520, 521, 540 } },
   }
   local VAR_PLAYER_PALETTE = 0x40FC
   local lookSet, lookStats = {}, { samples = 0, bad = 0, first = nil, seen = {} }

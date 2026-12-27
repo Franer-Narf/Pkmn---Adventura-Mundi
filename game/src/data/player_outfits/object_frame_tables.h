@@ -596,3 +596,30 @@ static const struct SpriteFrameImage sPicTable_WeddingEthan[] = {
 static const struct SpriteFrameImage sPicTable_WeddingPriest[] = {
     overworld_frame(gObjectEventPic_WeddingPriest, 2, 4, 0),
 };
+static const struct SpriteFrameImage sPicTable_BrendanBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_BrendanBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_MayBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_MayBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_KantoBrendanBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_KantoBrendanBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_KantoMayBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_KantoMayBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_JohtoBrendanBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_JohtoBrendanBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_JohtoMayBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_JohtoMayBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_FranerBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_FranerBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_AriBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_AriBlackBike, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_AriCoatBlackBike[] = {
+    overworld_ascending_frames(gObjectEventPic_AriCoatBlackBike, 4, 4),
+};

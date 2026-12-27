@@ -1093,12 +1093,35 @@ u32 CountRegisteredItems(void)
     return count;
 }
 
+// Clears every slot that holds the item: a save can carry the same bike in two directions.
+void DeselectRegisteredItem(u16 item)
+{
+    u32 i;
+    for (i = 0; i < MAX_REGISTERED_ITEMS; i++)
+    {
+        if (GetRegisteredItem(i) == item)
+            SetRegisteredItem(i, ITEM_NONE);
+    }
+}
+
+// Rydel took one shop bike and gave the other. The first slot that names either keeps the one in the
+// Bag, and any other slot is freed so that the wheel never shows the same bike twice.
 void SwapRegisteredBikeMultiSlot(void)
 {
-    s32 index;
-    if ((index = RegisteredItemIndex(ITEM_ACRO_BIKE)) >= 0)
-        SetRegisteredItem(index, ITEM_MACH_BIKE);
-    else if ((index = RegisteredItemIndex(ITEM_MACH_BIKE)) >= 0)
-        SetRegisteredItem(index, ITEM_ACRO_BIKE);
+    u32 i;
+    bool32 hasMach = CheckBagHasItem(ITEM_MACH_BIKE, 1);
+    u16 bike = hasMach ? ITEM_MACH_BIKE : ITEM_ACRO_BIKE;
+
+    if (hasMach == CheckBagHasItem(ITEM_ACRO_BIKE, 1))
+        return;
+    for (i = 0; i < MAX_REGISTERED_ITEMS; i++)
+    {
+        u16 regItem = GetRegisteredItem(i);
+        if (regItem == ITEM_MACH_BIKE || regItem == ITEM_ACRO_BIKE)
+        {
+            SetRegisteredItem(i, bike);
+            bike = ITEM_NONE;
+        }
+    }
 }
 #endif //I_KEY_ITEM_WHEEL

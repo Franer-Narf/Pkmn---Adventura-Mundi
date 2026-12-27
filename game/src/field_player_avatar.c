@@ -288,6 +288,13 @@ static const u16 sPlayerAvatarGfxIds[][GENDER_COUNT] =
     [PLAYER_AVATAR_STATE_VSSEEKER]   = {PLAYER_AVATAR_GFX_MALE_VSSEEKER,   PLAYER_AVATAR_GFX_FEMALE_VSSEEKER},
 };
 
+// The Black Bike rides like the others. Only the sprite changes, for as long as FLAG_BLACK_BIKE is set.
+static const u16 sBlackBikeGfxIds[GENDER_COUNT] =
+{
+    [MALE]   = OBJ_EVENT_GFX_BRENDAN_BLACK_BIKE,
+    [FEMALE] = OBJ_EVENT_GFX_MAY_BLACK_BIKE
+};
+
 static const u8 sFRLGAvatarGfxIds[GENDER_COUNT] =
 {
     [MALE]   = OBJ_EVENT_GFX_RED,
@@ -1619,6 +1626,8 @@ u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
     // Region merge: the player is Brendan/May in every region now (Kanto no longer uses
     // the FRLG Red/Leaf overworld sprites; Red's sprites are reused for the Johto rival).
+    if ((state == PLAYER_AVATAR_STATE_MACH_BIKE || state == PLAYER_AVATAR_STATE_ACRO_BIKE) && FlagGet(FLAG_BLACK_BIKE))
+        return GetOutfitGraphicsId(GetEquippedPlayerOutfit(), sBlackBikeGfxIds[gender]);
     return GetOutfitGraphicsId(GetEquippedPlayerOutfit(), sPlayerAvatarGfxIds[state][gender]);
 }
 
@@ -1645,6 +1654,7 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_MAY_NORMAL:
     case OBJ_EVENT_GFX_MAY_MACH_BIKE:
     case OBJ_EVENT_GFX_MAY_ACRO_BIKE:
+    case OBJ_EVENT_GFX_MAY_BLACK_BIKE:
     case OBJ_EVENT_GFX_MAY_SURFING:
     case OBJ_EVENT_GFX_MAY_FIELD_MOVE:
     case OBJ_EVENT_GFX_MAY_UNDERWATER:
@@ -1709,6 +1719,8 @@ static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
     const struct PlayerAvatarGfxToStateFlag (*table)[5] = sPlayerAvatarGfxToStateFlag;
 
     graphicsId = GetOriginalOutfitGraphicsId(graphicsId);
+    if (graphicsId == sBlackBikeGfxIds[gender])
+        return PLAYER_AVATAR_FLAG_ACRO_BIKE;
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (table[gender][i].graphicsId == graphicsId)
@@ -1723,6 +1735,8 @@ u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
     u8 flags = gPlayerAvatar.flags;
     const struct PlayerAvatarGfxToStateFlag (*table)[5] = sPlayerAvatarGfxToStateFlag;
 
+    if (flags & PLAYER_AVATAR_FLAG_BIKE)
+        return GetPlayerAvatarGraphicsIdByStateId(flags & PLAYER_AVATAR_FLAG_MACH_BIKE ? PLAYER_AVATAR_STATE_MACH_BIKE : PLAYER_AVATAR_STATE_ACRO_BIKE);
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (table[gPlayerAvatar.gender][i].playerFlag & flags)

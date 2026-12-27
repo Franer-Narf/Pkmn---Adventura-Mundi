@@ -3560,6 +3560,23 @@ bike the player reaches the road on that bike (`gPlayerAvatar` Mach or Acro flag
 still turns them back. **Discrimination:** unfixed 6/10 (both bike owners stopped at the counter),
 fixed 10/10. Screenshots show the Mach and Acro riders on Routes 16 and 18.
 
+### `BikeRegister.lua`
+
+A registered bike must come off the SELECT wheel from the Bag. Each of the four bikes is registered
+and deselected through the real menu alone, beside a rod, while riding it, and from a wheel that holds
+it twice, the state Rydel's switch left when both of his bikes were registered. **Oracle:**
+`registeredItem` and `registeredItemsExtra`. **Discrimination:** with the three bikes of the time the
+unfixed ROM gives 21/24 (each bike held twice stays registered); the fixed ROM gives 32/32 with four.
+
+### `BlackBike.lua`
+
+The Black Bike, a present from the staff of the Mauville, Goldenrod and Cerulean bike shops. A player
+without a bike gets nothing, one with a bike gets one, and nobody gets two. SELECT then mounts it, and
+the suite rides it, opens the Bag, saves, continues, alternates it with the three red bikes and crosses
+the Route 16 gate with no other bike. **Oracle:** Bag quantities, `gPlayerAvatar` and the player's
+`graphicsId` against the black sheet of the look in use, which `PW_APPEARANCE` selects. 38/38, and
+40/40 with each forced look.
+
 ### `PokegearKeepsHoennPokenav.lua`
 
 Johto's mother gave the PokeGear by setting `FLAG_RECEIVED_POKENAV`, Hoenn's flag for Devon's PokeNav

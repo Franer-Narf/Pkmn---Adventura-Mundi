@@ -41,7 +41,10 @@ CeruleanCity_BikeShop_EventScript_ExchangeBikeVoucher::
 	end
 
 CeruleanCity_BikeShop_EventScript_AlreadyGotBicycle::
+	call BlackBike_EventScript_TryGive
+	goto_if_eq VAR_RESULT, TRUE, CeruleanCity_BikeShop_EventScript_AlreadyGotBicycleEnd
 	msgbox CeruleanCity_BikeShop_Text_HowDoYouLikeNewBicycle
+CeruleanCity_BikeShop_EventScript_AlreadyGotBicycleEnd::
 	release
 	end
 

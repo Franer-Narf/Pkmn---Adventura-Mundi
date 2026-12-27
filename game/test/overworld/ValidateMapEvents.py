@@ -300,6 +300,7 @@ SHARED_STATE_OK = {
     # Rydel's Cycles and the Goldenrod bike shop give one shop bike across both regions (#602
     # stopped Goldenrod's first visit clearing it).
     "FLAG_RECEIVED_BIKE": "one shop bike across Rydel's Cycles and the Goldenrod bike shop",
+    "FLAG_GOT_BICYCLE": "written only by Cerulean's shop; all three bike shops read it to give the Black Bike to a bike owner",
     # #576 gives the Ruins of Alph lab its own regenerator; Alph still reads Devon's pair once to
     # adopt a Johto fossil an older save left there. Before #576 lands, the two labs share them.
     "FLAG_RECEIVED_REVIVED_FOSSIL_MON": "Hoenn's Fossil Maniac only remarks that a fossil was revived somewhere",

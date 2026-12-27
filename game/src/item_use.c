@@ -336,9 +336,14 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
 
 static void ItemUseOnFieldCB_Bike(u8 taskId)
 {
+    if (GetItemSecondaryId(gSpecialVar_ItemId) == BLACK_BIKE)
+        FlagSet(FLAG_BLACK_BIKE);
+    else
+        FlagClear(FLAG_BLACK_BIKE);
+
     if (GetItemSecondaryId(gSpecialVar_ItemId) == MACH_BIKE)
         GetOnOffBike(PLAYER_AVATAR_FLAG_MACH_BIKE);
-    else // Acro Bike and Bicycle use the original Acro appearance.
+    else // Acro Bike, Black Bike and Bicycle use the original Acro appearance.
         GetOnOffBike(PLAYER_AVATAR_FLAG_ACRO_BIKE);
 
     FollowerNPC_HandleBike();

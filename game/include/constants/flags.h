@@ -70,7 +70,7 @@
 #define FLAG_COMPANION_JOHTO_GIFT      0x34 // Their welcome gift is in the Bag
 #define FLAG_COMPANION_JOHTO_DONE      0x35 // The Twin Bracelet is in the Bag
 #define FLAG_COMPANION_GIFT_WAITING    0x36 // The last gift did not fit in the Bag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
+#define FLAG_BLACK_BIKE      0x37 // The last bike the player got on was the Black Bike. Was FLAG_UNUSED_0x037.
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
