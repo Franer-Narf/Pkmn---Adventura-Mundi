@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+Se corrige la presentación de Ari para Franer y se adopta el nombre Regio en ambos idiomas. En Regio transcurren al menos ocho segundos de campo entre apariciones visibles. Cada Pokémon recibe el 80 % de su recompensa anterior en combate. Los encuentros escalables admiten hasta ±30 niveles con los límites de las etapas no finales intactos. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
 Sinnoh tiene sus propias marcas, variables y entrenadores, separados de los de Hoenn, Kanto y Johto. Todavía no hay nada nuevo que ver en el juego. Está en la rama `sinnoh-2.5`. [Guía](SINNOH.md)

@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+A01, A03, A05, A10 y A12 están implementadas y validadas en `sinnoh-2.5-codex`, sobre `c7b8337b`. Queda pendiente su revisión e integración. Esta entrega no inicia la ola 2 ni modifica las ramas de integración. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
 Franer pide el 27 de diciembre de 2026 empezar la versión 2.5, repartir el trabajo entre Codex y Claude y hacerlo en ramas para poder repasarlo antes de llevarlo a `main`. Hecha la preparación de la partida guardada en `sinnoh-2.5`. [Guía](SINNOH.md)

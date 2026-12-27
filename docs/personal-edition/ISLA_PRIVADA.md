@@ -191,7 +191,7 @@ Los hashes incluyen la boda y el menú del banco (`5b89269e`), pero no el cambio
 
 ## Pokémon salvajes
 
-Desde la 2.5 rigen [la rotación y el buceo de Regio](sinnoh/isla.md). Hay un solo Pokémon visible y se esperan 480 fotogramas de campo, unos ocho segundos, entre apariciones. Cambiar de mapa no borra el tiempo pendiente. La pesca y los eventos singulares siguen sus propias reglas.
+Desde la 2.5 rigen [la rotación y el buceo de Regio](sinnoh/isla.md). Hay un solo Pokémon visible y se esperan 480 fotogramas de campo, unos ocho segundos, entre apariciones. Cambiar de mapa no borra el tiempo pendiente. La pesca y los eventos singulares siguen sus propias reglas. Los niveles se rigen por [el escalado de la 2.5](AJUSTES_2_5.md), con un margen de hasta ±30.
 
 ### Registro de la v2.2
 

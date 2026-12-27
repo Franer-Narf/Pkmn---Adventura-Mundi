@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+A10 aplica cuatro quintos al resultado positivo final por destinatario, con mínimo de uno. A12 sustituye el rango de ±20 por ±30 y los límites de las etapas finales y especies sin evolución por 1–100. Conserva los intervalos 1–15 y 12–35 de las etapas no finales y la protección inicial. A05 reserva la espera de 480 fotogramas a Regio. La Ruta Helada conserva su temporizador. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Sinnoh en la versión 2.5 · 27 de diciembre de 2026
 
 O-12 queda **sustituida para la 2.5** en el alcance de RF-19. Se permite añadir Sinnoh, su infraestructura y el plantel de S-03. RF-02 se amplía con S-02. Se conservan las tres campañas y las partidas de Adventura Mundi. S-10, S-17 y S-21 sustituyen la distribución de iniciales de Regio del 25 de diciembre. CX-6 conserva allí los de Sinnoh hasta que CX-13 garantice su captura en los lagos.

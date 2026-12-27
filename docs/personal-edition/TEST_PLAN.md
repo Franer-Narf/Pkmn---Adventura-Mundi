@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+La regresión dirigida cubre la tarjeta de Ari, el acceso y la espera de Regio, la experiencia por destinatario, la distribución de niveles y la carga de v16. Al integrar mapas de Sinnoh, repetir los casos de encuentros ordinarios, exclusiones y recompensas sobre sus rutas reales. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Boda con cualquier ayudante
 
 El escenario `wedding` de `Companions.lua` recorre cinco bodas por jugador: las tres parejas con un nombre cualquiera, y el nombre propio con el rival de Hoenn y con otra pareja. Comprueba también los trajes de la iglesia. `PW_COMP_WEDDING=1..5` elige una. La lista de recorridos no cambia. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)
