@@ -1,3 +1,11 @@
+## Versión 2.5 · Sinnoh
+
+Partida en `ecb5a409`. [Plan, dependencias, pruebas y estado](SINNOH.md). RF-19 se amplía a cuatro regiones y RF-02 cubre las siete familias de S-02. La versión se entrega completa tras la aprobación final.
+
+- Ola 1 de Codex, CX-1 a CX-8, en orden. Documentación, exclusiones, propuestas de encuentros, Pokédex y sustituciones, Isla Privada, glosario y permisos.
+- Claude prepara el guion, los identificadores, el guardado, el importador y la zona de prueba. La ola 2 requiere CL-3 y CL-4 terminados. La ola 3 depende de CL-5.
+- Cada bloque se prueba y se publica en `sinnoh-2.5-codex` para que Claude lo revise e integre en `sinnoh-2.5`. Las decisiones abiertas y los permisos pendientes quedan fuera de la ejecución hasta su resolución.
+
 ## 10.1 — Preparación de la localización
 
 Completadas la 10.1 ([informe](PHASE10_1.md)), la 10.2 ([informe](PHASE10_2.md)), la 10.3 ([informe](PHASE10_3.md)), la 10.4 ([informe](PHASE10_4.md)), la 10.5 ([informe](PHASE10_5.md)), la 10.6 ([informe](PHASE10_6.md)) y la 10.7 ([informe](PHASE10_7.md)). La 10.8 está autorizada y abierta ([informe](PHASE10_8.md)). Las demás subtareas requieren autorización propia.
