@@ -1,5 +1,11 @@
 # Ritmo de la experiencia
 
+## Versión 2.5 · A10
+
+Cada destinatario con una recompensa positiva recibe el 80 % del resultado anterior, truncado y con mínimo de un punto. En `Cmd_getexp`, `ReduceBattleExp` actúa una vez después del reparto, las bonificaciones, la opción, los porcentajes de origen, el ajuste por nivel y el límite de experiencia restante. Los remanentes tras subir de nivel no vuelven a reducirse. Cero sigue siendo cero. El guardado conserva la experiencia acumulada. Las proyecciones y pruebas siguientes corresponden al ritmo anterior.
+
+## Base de cálculo anterior
+
 Franer quiere que un equipo llegue al nivel 100 cerca de la tercera Liga, que con solo lo obligatorio se acabe Johto cerca del 70 y que poner al día a un Pokémon nuevo no se haga eterno. El 22 de diciembre de 2026 eligió dar el 65 % de la experiencia en los combates clave, el 45 % con los demás entrenadores y el 30 % con los salvajes. Ese mismo día había elegido antes el 40 % y el 35 % para todo, y el 70 % y 25 %.
 
 ## Qué cambia
