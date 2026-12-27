@@ -71,8 +71,7 @@ ROOM_SIZES = ((17, 11), (22, 11))
 PC = (3, 8)
 STAIRS = ({(14, 2), (15, 2)}, {(19, 2), (20, 2)})
 MAP = "MAP_PRIVATE_ISLAND_EXTERIOR"
-STARTERS = ("BULBASAUR", "CHARMANDER", "SQUIRTLE", "CHIKORITA", "CYNDAQUIL", "TOTODILE",
-            "TREECKO", "TORCHIC", "MUDKIP", "TURTWIG", "CHIMCHAR", "PIPLUP")
+STARTERS = ("TURTWIG", "CHIMCHAR", "PIPLUP")
 WATER_DRAGONS = {"DRATINI", "DRAGONAIR", "KINGDRA", "DRAGONITE"}
 CAVE_SPECIES = {"BELDUM", "METANG", "BAGON", "SHELGON", "SALAMENCE", "GIBLE", "GABITE", "GARCHOMP",
                 "VIBRAVA", "FLYGON", "ALTARIA"}
@@ -443,6 +442,11 @@ def check_route(world, layout, previous, blocks, clearings):
 
     # Each clearing of the lake bed rises to deep water of its own lake, and each lake dives to it.
     bed = area(lake_bed)
+    seaweed = {p for p, tile in bed.items() if tile in (behavior["MB_SEAWEED"], behavior["MB_SEAWEED_NO_SURFACING"])}
+    assert len(seaweed) == 8, seaweed
+    # Water OWE samples both axes outside the close-distance exclusion.
+    for x, y in seaweed:
+        assert any(3 <= abs(x - px) <= 7 and 3 <= abs(y - py) <= 4 for px, py in bed), (x, y)
     script = (ROOT / f"data/maps/{UNDERWATER}/scripts.inc").read_text()
     exits = [tuple(map(int, cell)) for cell in re.findall(rf"setdivewarp {MAP}, (\d+), (\d+)", script)]
     script = (ROOT / f"data/maps/{NAME}/scripts.inc").read_text()
@@ -671,9 +675,11 @@ def main():
     tables = {row["map"]: {key: [mon["species"].removeprefix("SPECIES_") for mon in value["mons"]]
                            for key, value in row.items() if key.endswith("_mons")}
               for row in encounters["wild_encounter_groups"][0]["encounters"] if row["map"].startswith("MAP_PRIVATE_ISLAND")}
-    assert set(tables) == {MAP, "MAP_PRIVATE_ISLAND_CAVERNS"}
+    assert set(tables) == {MAP, *ROUTE_MAPS}
+    assert set(tables[ROUTE_MAPS[0]]) == {"water_mons"}
+    assert set(tables[ROUTE_MAPS[0]]["water_mons"]) == {"DRATINI", "DRAGONAIR", "KINGDRA", "BELDUM"}
     assert set(tables[MAP]) == {"land_mons", "water_mons", "fishing_mons"}
-    assert sorted(tables[MAP]["land_mons"]) == sorted(STARTERS), "each starter has one slot, so all are equally likely"
+    assert tables[MAP]["land_mons"] == list(STARTERS) * 4  # Last three slots reserved until CX-13.
     assert set(tables[MAP]["water_mons"]) == WATER_DRAGONS
     assert set(tables["MAP_PRIVATE_ISLAND_CAVERNS"]) == {"land_mons"}
     assert set(tables["MAP_PRIVATE_ISLAND_CAVERNS"]["land_mons"]) == CAVE_SPECIES
@@ -687,7 +693,7 @@ def main():
     assert border == snapshot(APPROVED, layout["border_filepath"])
     print("PASS: single guarded incoming ferry and one fixed Lilycove return")
     print("PASS: only the residential doorway and the caverns lead back; no Fly or heal point")
-    print("PASS: starters in the grass, Beldum and Dragon types in the caverns, Dragon types on the water")
+    print("PASS: Sinnoh starters, cavern families, surface dragons and four species in reachable seaweed")
 
 
 if __name__ == "__main__":

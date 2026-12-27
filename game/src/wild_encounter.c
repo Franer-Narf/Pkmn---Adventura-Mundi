@@ -24,6 +24,7 @@
 #include "wild_encounter.h"
 #include "wild_scaling.h"
 #include "option_rates.h"
+#include "play_time.h"
 #include "battle_debug.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -178,6 +179,75 @@ static void FeebasSeedRng(u16 seed)
     sFeebasRngValue = seed;
 }
 
+// The save menu starts on Sunday. Its bounded calendar restarts on Sunday
+// too, so count complete calendar spans before counting the current weeks.
+static u32 IslandRotation(u64 day, enum Weekday weekday)
+{
+    const u32 activeDays = WEEKDAY_COUNT - 1;
+    const u32 span = ADVENTURA_CALENDAR_DAYS;
+    const u32 perSpan = span - (span + WEEKDAY_COUNT - 1) / WEEKDAY_COUNT;
+    u64 played = day / span * perSpan + day % span / WEEKDAY_COUNT * activeDays;
+    return (played + weekday - WEEKDAY_MON) % 5;
+}
+
+// Filter before abilities, level selection and DexNav. This scratch table
+// belongs to the current map only and is never part of a save.
+const struct WildPokemonInfo *GetLocalLandMons(u32 headerId, enum TimeOfDay timeOfDay)
+{
+    const struct WildPokemonInfo *info = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    bool32 meadow = info == &gPrivateIsland_Exterior_LandMonsInfo;
+    static EWRAM_DATA struct WildPokemon slots[NUM_LAND_MONS_ENCOUNTER_SLOTS];
+    static EWRAM_DATA struct WildPokemonInfo daily;
+    static EWRAM_DATA const struct WildPokemonInfo *source;
+    static EWRAM_DATA u64 cachedDay;
+
+    if (!meadow && info != &gPrivateIsland_Caverns_LandMonsInfo)
+        return info;
+
+    u64 day = AdventuraTime_GetDay();
+    if (source == info && cachedDay == day)
+        return daily.wildPokemon == NULL ? NULL : &daily;
+
+    source = info;
+    cachedDay = day;
+    enum Weekday weekday = GetDayOfWeek();
+    daily.encounterRate = info->encounterRate;
+    daily.wildPokemon = slots;
+    if (weekday == WEEKDAY_SUN)
+    {
+        daily.wildPokemon = meadow ? NULL : gPrivateIsland_Caverns_LandMons;
+        return meadow ? NULL : &daily;
+    }
+
+    u32 first = IslandRotation(day, weekday);
+    u32 count = 0;
+    for (u32 i = 0; i < ARRAY_COUNT(gPrivateIsland_Caverns_LandMons); i++)
+    {
+        const struct WildPokemon *mon = &gPrivateIsland_Caverns_LandMons[i];
+        u32 family;
+        switch (mon->species)
+        {
+        case SPECIES_BELDUM: case SPECIES_METANG: family = 0; break;
+        case SPECIES_BAGON: case SPECIES_SHELGON: case SPECIES_SALAMENCE: family = 1; break;
+        case SPECIES_GIBLE: case SPECIES_GABITE: case SPECIES_GARCHOMP: family = 2; break;
+        case SPECIES_VIBRAVA: case SPECIES_FLYGON: family = 3; break;
+        case SPECIES_ALTARIA: family = 4; break;
+        default: continue;
+        }
+        if (meadow == (family == first || family == (first + 1) % 5))
+            slots[count++] = *mon;
+    }
+
+    // Repeat eligible slots, preserving both Beldum slots. Remove the
+    // starter reservation in CX-13 when the lakes become available.
+    u32 rotating = meadow ? ARRAY_COUNT(slots) - 3 : ARRAY_COUNT(slots);
+    for (u32 i = count; i < rotating; i++)
+        slots[i] = slots[i - count];
+    for (u32 i = rotating; i < ARRAY_COUNT(slots); i++)
+        slots[i] = gPrivateIsland_Exterior_LandMons[i];
+    return &daily;
+}
+
 // NUM_LAND_MONS_ENCOUNTER_SLOTS
 u32 ChooseWildMonIndex_Land(void)
 {
@@ -185,7 +255,7 @@ u32 ChooseWildMonIndex_Land(void)
     bool8 swap = FALSE;
     u8 rand;
 
-    // The island's grass holds one starter per slot, all equally likely.
+    // Each of the three remaining starters keeps one of the twelve slots.
     if (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_EXTERIOR)
         return Random() % NUM_LAND_MONS_ENCOUNTER_SLOTS;
 
@@ -864,11 +934,12 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
-            if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo == NULL)
+            const struct WildPokemonInfo *land = GetLocalLandMons(headerId, timeOfDay);
+            if (land == NULL)
                 return FALSE;
             else if (prevMetatileBehavior != curMetatileBehavior && !AllowWildCheckOnNewMetatile())
                 return FALSE;
-            else if (WildEncounterCheck(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->encounterRate, FALSE, ENCOUNTER_RATE_ORDINARY) != TRUE)
+            else if (WildEncounterCheck(land->encounterRate, FALSE, ENCOUNTER_RATE_ORDINARY) != TRUE)
                 return FALSE;
 
             if (TryStartRoamerEncounter())
@@ -889,12 +960,12 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 }
 
                 // try a regular wild land encounter
-                if (TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
+                if (TryGenerateWildMon(land, WILD_AREA_LAND, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE) == TRUE)
                 {
                     if (TryDoDoubleWildBattle())
                     {
                         struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
-                        TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_KEEN_EYE);
+                        TryGenerateWildMon(land, WILD_AREA_LAND, WILD_CHECK_KEEN_EYE);
                         gParties[B_TRAINER_OPPONENT_A][1] = mon1;
                         BattleSetup_StartDoubleWildBattle();
                     }
@@ -1054,7 +1125,8 @@ bool8 SweetScentWildEncounter(void)
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
-            if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo == NULL)
+            const struct WildPokemonInfo *land = GetLocalLandMons(headerId, timeOfDay);
+            if (land == NULL)
                 return FALSE;
 
             if (TryStartRoamerEncounter())
@@ -1066,7 +1138,7 @@ bool8 SweetScentWildEncounter(void)
             if (DoMassOutbreakEncounterTest() == TRUE)
                 SetUpMassOutbreakEncounter(0);
             else
-                TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, 0);
+                TryGenerateWildMon(land, WILD_AREA_LAND, 0);
 
             BattleSetup_StartWildBattle();
             return TRUE;
@@ -1161,7 +1233,7 @@ u16 GetLocalWildMon(bool8 *isWaterMon)
         return SPECIES_NONE;
 
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
-    landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    landMonsInfo = GetLocalLandMons(headerId, timeOfDay);
 
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
     waterMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
@@ -1395,7 +1467,8 @@ bool8 StandardWildEncounter_Debug(void)
 
     timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
-    if (TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, 0) != TRUE)
+    const struct WildPokemonInfo *land = GetLocalLandMons(headerId, timeOfDay);
+    if (land == NULL || !TryGenerateWildMon(land, WILD_AREA_LAND, 0))
         return FALSE;
 
     DoStandardWildBattle_Debug();

@@ -1,6 +1,7 @@
 #ifndef GUARD_PLAY_TIME_H
 #define GUARD_PLAY_TIME_H
 
+#define ADVENTURA_CALENDAR_DAYS 30000 // RtcCalcLocalTime wraps the save menu calendar here.
 #define ADVENTURA_DAY_SECONDS 1800 // Play time of a game day: 20 minutes of day and 10 of night
 #define ADVENTURA_NIGHT_START_SECOND 1200 // 22:00
 // Dawn and sunset only change the light: the rules still see day.

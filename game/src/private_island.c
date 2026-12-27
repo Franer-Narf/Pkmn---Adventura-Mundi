@@ -32,7 +32,9 @@ bool32 PrivateIsland_HasChalet(void)
 // Wild Pokemon are kept scarce here: see GetOWESpawnLimit and ChooseWildMonIndex_Land.
 bool32 PrivateIsland_IsWildArea(void)
 {
-    return gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_EXTERIOR || gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_CAVERNS;
+    return gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_EXTERIOR
+        || gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_CAVERNS
+        || gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_UNDERWATER;
 }
 
 static bool32 CanMeetJirachi(void)

@@ -3,6 +3,8 @@
 #include "event_data.h"
 #include "money.h"
 #include "private_island.h"
+#include "wild_encounter.h"
+#include "constants/layouts.h"
 #include "constants/flags.h"
 #include "constants/region_flags.h"
 #include "test/test.h"
@@ -139,4 +141,84 @@ TEST("Buying the island cannot grandfather an orphaned chalet flag")
     EXPECT(PrivateIsland_CanTravel());
     EXPECT(!PrivateIsland_HasChalet());
     EXPECT(!FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET));
+}
+
+extern u32 Test_GetOWESpawnLimit(void);
+
+static u32 IslandHeader(u16 map)
+{
+    gSaveBlock1Ptr->location.mapGroup = MAP_GROUP(map);
+    gSaveBlock1Ptr->location.mapNum = MAP_NUM(map);
+    return GetCurrentMapWildMonHeaderId();
+}
+
+static u32 IslandFamilyMask(const struct WildPokemonInfo *info)
+{
+    u32 mask = 0;
+    if (info == NULL)
+        return 0;
+    for (u32 i = 0; i < NUM_LAND_MONS_ENCOUNTER_SLOTS; i++)
+    {
+        switch (info->wildPokemon[i].species)
+        {
+        case SPECIES_BELDUM: case SPECIES_METANG: mask |= 1; break;
+        case SPECIES_BAGON: case SPECIES_SHELGON: case SPECIES_SALAMENCE: mask |= 2; break;
+        case SPECIES_GIBLE: case SPECIES_GABITE: case SPECIES_GARCHOMP: mask |= 4; break;
+        case SPECIES_VIBRAVA: case SPECIES_FLYGON: mask |= 8; break;
+        case SPECIES_ALTARIA: mask |= 16; break;
+        case SPECIES_TURTWIG: mask |= 32; break;
+        case SPECIES_CHIMCHAR: mask |= 64; break;
+        case SPECIES_PIPLUP: mask |= 128; break;
+        default: return 256;
+        }
+    }
+    return mask;
+}
+
+TEST("Private Island rotates one family per non-Sunday, including Saturday to Monday")
+{
+    u32 meadow = IslandHeader(MAP_PRIVATE_ISLAND_EXTERIOR);
+    u32 caves = IslandHeader(MAP_PRIVATE_ISLAND_CAVERNS);
+    ASSUME(meadow != HEADER_NONE && caves != HEADER_NONE);
+    gSaveBlock2Ptr->playTimeSeconds = 0;
+    gSaveBlock2Ptr->adventuraTime.rollovers = 0;
+    gSaveBlock2Ptr->adventuraTime.rolloverHigh = 0;
+    u32 turn = 0;
+    for (u32 day = 0; day < 36; day++)
+    {
+        gSaveBlock2Ptr->playTimeHours = day / 2;
+        gSaveBlock2Ptr->playTimeMinutes = day % 2 * 30;
+        EXPECT_EQ(GetDayOfWeek(), day % WEEKDAY_COUNT);
+        const struct WildPokemonInfo *grass = GetLocalLandMons(meadow, TIME_OF_DAY_DEFAULT);
+        EXPECT(GetLocalLandMons(meadow, TIME_OF_DAY_DEFAULT) == grass);
+        u32 pair = 0;
+        if (GetDayOfWeek() == WEEKDAY_SUN)
+        {
+            EXPECT(grass == NULL);
+        }
+        else
+        {
+            pair = (1 << (turn % 5)) | (1 << ((turn + 1) % 5));
+            EXPECT_EQ(IslandFamilyMask(grass), pair | 32 | 64 | 128);
+            turn++;
+        }
+        EXPECT_EQ(IslandFamilyMask(GetLocalLandMons(caves, TIME_OF_DAY_DEFAULT)), 31 ^ pair);
+    }
+}
+
+TEST("Private Island limits visible wild Pokemon to one on land and underwater")
+{
+    u16 saved = gMapHeader.mapLayoutId;
+    gMapHeader.mapLayoutId = LAYOUT_PRIVATE_ISLAND_EXTERIOR;
+    EXPECT_EQ(Test_GetOWESpawnLimit(), 1);
+    gMapHeader.mapLayoutId = LAYOUT_PRIVATE_ISLAND_CAVERNS;
+    EXPECT_EQ(Test_GetOWESpawnLimit(), 1);
+    gMapHeader.mapLayoutId = LAYOUT_PRIVATE_ISLAND_UNDERWATER;
+    EXPECT_EQ(Test_GetOWESpawnLimit(), 1);
+    u32 header = IslandHeader(MAP_PRIVATE_ISLAND_UNDERWATER);
+    ASSUME(header != HEADER_NONE);
+    const struct WildEncounterTypes *types = &gWildMonHeaders[header].encounterTypes[TIME_OF_DAY_DEFAULT];
+    EXPECT(types->landMonsInfo == NULL);
+    EXPECT(types->waterMonsInfo != NULL);
+    gMapHeader.mapLayoutId = saved;
 }
