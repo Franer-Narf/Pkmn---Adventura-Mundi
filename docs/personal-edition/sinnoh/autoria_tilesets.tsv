@@ -1,0 +1,44 @@
+conjunto	directorio	mapas	frente_a_RHH_1.17	integración	origen_individual_y_permiso
+gTileset_BikeShop	data/tilesets/secondary/bike_shop	2	modificado	LiderMorti00	sin comprobar
+gTileset_BrendansMaysHouse	data/tilesets/secondary/brendans_mays_house	6	idéntico	RHH / pret	sin comprobar
+gTileset_Building	data/tilesets/primary/building	238	modificado	LiderMorti00	sin comprobar
+gTileset_CableClub	data/tilesets/secondary/cable_club	1	idéntico	RHH / pret	sin comprobar
+gTileset_Canalave	data/tilesets/secondary/canalave	1	nuevo	LiderMorti00	sin comprobar
+gTileset_CanalaveCityGym	data/tilesets/secondary/canalave_city_gym	1	nuevo	LiderMorti00	sin comprobar
+gTileset_Cave	data/tilesets/secondary/cave	76	modificado	LiderMorti00	sin comprobar
+gTileset_Celestic	data/tilesets/secondary/celestic	7	nuevo	LiderMorti00	sin comprobar
+gTileset_Church	data/tilesets/secondary/church	1	nuevo	LiderMorti00	sin comprobar
+gTileset_DewfordGym	data/tilesets/secondary/dewford_gym	1	idéntico	RHH / pret	sin comprobar
+gTileset_EliteFour	data/tilesets/secondary/elite_four	5	idéntico	RHH / pret	sin comprobar
+gTileset_EternaGym	data/tilesets/secondary/eterna_gym	1	nuevo	LiderMorti00	sin comprobar
+gTileset_EverGrande	data/tilesets/secondary/ever_grande	2	modificado	LiderMorti00	sin comprobar
+gTileset_Facility	data/tilesets/secondary/facility	25	modificado	LiderMorti00	sin comprobar
+gTileset_General	data/tilesets/primary/general	165	modificado	LiderMorti00	sin comprobar
+gTileset_GenericBuilding	data/tilesets/secondary/generic_building	108	modificado	LiderMorti00	sin comprobar
+gTileset_Hearthome	data/tilesets/secondary/hearthome	1	nuevo	LiderMorti00	sin comprobar
+gTileset_HearthomeCityGym	data/tilesets/secondary/hearthome_city_gym	1	nuevo	LiderMorti00	sin comprobar
+gTileset_Jubilife	data/tilesets/secondary/jubilife	8	nuevo	LiderMorti00	sin comprobar
+gTileset_Lavaridge	data/tilesets/secondary/lavaridge	2	modificado	LiderMorti00	sin comprobar
+gTileset_Lilycove	data/tilesets/secondary/lilycove	5	modificado	LiderMorti00	sin comprobar
+gTileset_LilycoveMuseum	data/tilesets/secondary/lilycove_museum	1	modificado	LiderMorti00	sin comprobar
+gTileset_Mauville	data/tilesets/secondary/mauville	12	modificado	LiderMorti00	sin comprobar
+gTileset_MauvilleGameCorner	data/tilesets/secondary/mauville_game_corner	1	idéntico	RHH / pret	sin comprobar
+gTileset_MauvilleGym	data/tilesets/secondary/mauville_gym	1	idéntico	RHH / pret	sin comprobar
+gTileset_OreburghGym	data/tilesets/secondary/oreburgh_gym	1	nuevo	LiderMorti00	sin comprobar
+gTileset_OreburghMuseum	data/tilesets/secondary/oreburgh_museum	2	nuevo	LiderMorti00	sin comprobar
+gTileset_Pasos	data/tilesets/secondary/pasos	18	nuevo	LiderMorti00	sin comprobar
+gTileset_PastoriaCityGym	data/tilesets/secondary/pastoria_city_gym	1	nuevo	LiderMorti00	sin comprobar
+gTileset_Petalburg	data/tilesets/secondary/petalburg	10	modificado	LiderMorti00	sin comprobar
+gTileset_PokemonCenter	data/tilesets/secondary/pokemon_center	36	idéntico	RHH / pret	sin comprobar
+gTileset_PokemonDayCare	data/tilesets/secondary/pokemon_day_care	1	idéntico	RHH / pret	sin comprobar
+gTileset_PokemonFanClub	data/tilesets/secondary/pokemon_fan_club	1	idéntico	RHH / pret	sin comprobar
+gTileset_PokemonSchool	data/tilesets/secondary/pokemon_school	1	idéntico	RHH / pret	sin comprobar
+gTileset_PrettyPetalFlowerShop	data/tilesets/secondary/pretty_petal_flower_shop	1	idéntico	RHH / pret	sin comprobar
+gTileset_Rustboro	data/tilesets/secondary/rustboro	4	modificado	LiderMorti00	sin comprobar
+gTileset_Shop	data/tilesets/secondary/shop	20	modificado	LiderMorti00	sin comprobar
+gTileset_Snowpoint	data/tilesets/secondary/snowpoint	8	nuevo	LiderMorti00	sin comprobar
+gTileset_SootopolisGym	data/tilesets/secondary/sootopolis_gym	2	idéntico	RHH / pret	sin comprobar
+gTileset_Sunnyshore	data/tilesets/secondary/sunnyshore	3	nuevo	LiderMorti00	sin comprobar
+gTileset_Valor	data/tilesets/secondary/valor	18	nuevo	LiderMorti00	sin comprobar
+gTileset_Veilstone	data/tilesets/secondary/veilstone	1	nuevo	LiderMorti00	sin comprobar
+gTileset_VeilstoneDepartmentStore	data/tilesets/secondary/veilstone_department_store	6	nuevo	LiderMorti00	sin comprobar

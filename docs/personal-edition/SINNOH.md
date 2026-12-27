@@ -536,7 +536,7 @@ Faltan 32 canciones de Sinnoh. Las 47 de la carpeta original ocupan 342 KB. Hay 
 ### 7.8 Minas
 
 - La Mina de Ciudad Pirita y el museo ya funcionan en la base. Isla Hierro solo necesita quitar al Equipo Galaxia de una sala.
-- El minijuego de picar paredes existe para el mismo motor, pero sigue en revisión y no indica licencia. Hay que pedir permiso a sus autores.
+- El minijuego se integró en el motor el 10 de noviembre de 2026 (83dc0468). El permiso para adaptarlo sigue sin comprobar. Véanse el [inventario de autoría](sinnoh/autoria.md) y los [borradores sin enviar](sinnoh/permisos.md).
 - Se colocan paredes en la Mina de Ciudad Pirita y en Isla Hierro, con un límite diario.
 - Se quitan las tablas de los premios, porque sus textos hablan de Arceus.
 

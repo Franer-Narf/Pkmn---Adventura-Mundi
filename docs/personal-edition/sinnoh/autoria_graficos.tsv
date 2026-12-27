@@ -1,0 +1,31 @@
+directorio	archivos_nuevos	archivos_modificados	integración	referencia	origen_individual_y_permiso
+graphics/battle_environment/sinnoh_building	5	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_cave	5	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_long_grass	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_plain	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_pond_water	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_rock	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_sand	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_snow	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_tall_grass	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/battle_environment/sinnoh_water	7	0	LiderMorti00	291a9b49	sin comprobar
+graphics/door_anims	0	27	LiderMorti00	a8147c51	sin comprobar
+graphics/door_anims/sinnoh	10	0	LiderMorti00	a8147c51	sin comprobar
+graphics/intro/scene_2	0	3	LiderMorti00	762efac5	sin comprobar
+graphics/object_events/palettes	1	4	LiderMorti00	762efac5	sin comprobar
+graphics/object_events/palettes/sinnoh	109	0	LiderMorti00	762efac5	sin comprobar
+graphics/object_events/pics/people/brendan	0	10	LiderMorti00	762efac5	sin comprobar
+graphics/object_events/pics/people/may	0	10	LiderMorti00	762efac5	sin comprobar
+graphics/object_events/pics/people/sinnoh	81	0	LiderMorti00	e52eb815, 09f1df01, 6428ca8c	sin comprobar
+graphics/object_events/pics/pokemon_sinnoh	26	0	LiderMorti00	291a9b49	sin comprobar
+graphics/object_events/pics/sinnoh_misc	2	0	LiderMorti00	762efac5	sin comprobar
+graphics/pokedex	0	5	LiderMorti00	762efac5	sin comprobar
+graphics/pokenav/left_headers	0	1	LiderMorti00	762efac5	sin comprobar
+graphics/pokenav/options	0	1	LiderMorti00	762efac5	sin comprobar
+graphics/pokenav/region_map	0	5	LiderMorti00	762efac5	sin comprobar
+graphics/rowan_intro	31	0	LiderMorti00	5a67774c	sin comprobar
+graphics/sinnoh_opening	101	0	LiderMorti00	2b1bc039, 75b428af	sin comprobar
+graphics/sinnoh_title	9	0	LiderMorti00	ffb691ba	sin comprobar
+graphics/trainer_card	0	1	LiderMorti00	762efac5	sin comprobar
+graphics/trainers/back_pics/sinnoh	16	0	LiderMorti00	291a9b49	sin comprobar
+graphics/trainers/front_pics/sinnoh	61	0	LiderMorti00	291a9b49	sin comprobar
