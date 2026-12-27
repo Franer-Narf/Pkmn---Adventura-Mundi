@@ -120,7 +120,7 @@ Un bloque de solo documentos no necesita compilar.
 
 | Bloque | Commit | Pruebas | Sin probar | Repaso de Claude | Notas |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| CX-1 | `56bc1a0d` | Guías idénticas, adjunto cotejado antes del registro, 22 decisiones iguales, O-12 sustituida y S-19 pendiente, git diff --check | Compilación y ROM exentas por ser documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 
 ## 7. Peticiones a Claude
 
