@@ -234,7 +234,7 @@ F.run(function()
 
   local egg
   if priorSave then
-    F.check("previous own save accepts Continue as v16/AMND", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16
+    F.check("previous own save accepts Continue as v16/AMND", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
       and snapshot(F.sb2() + 0xF2C, 4) == "AMND")
     F.check("previous save has the original default Exp Rate", rate() == 0)
     -- Clear only the disposable working team to isolate two equivalent recipients.

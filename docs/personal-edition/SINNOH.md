@@ -48,10 +48,10 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 | Bloque | Qué hace | Depende de |
 | --- | --- | --- |
 | CL-0 | Propuesta de guion: comienzo, escenas del apartado 3.2 y final. La aprueba Franer | Nada |
-| CL-1 | Bancos propios de marcas, variables, entrenadores y obstáculos, con una prueba que detecta los compartidos con Hoenn (5.3) | Nada |
-| CL-2 | `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
-| CL-3 | Programa que trae una zona de la base y cambia sus identificadores por los propios | CL-1 |
-| CL-4 | Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo | CL-2 y CL-3 |
+| CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
+| CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
+| CL-3 | Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn | CL-1 |
+| CL-4 | Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan | CL-2 y CL-3 |
 | CL-5 | Cuarta región en el código: viajes, centros, equipo, medallas, Vuelo y Liga (5.5) | CL-4 |
 | CL-6 | Entrada: Torre Batalla, Israel, barcos y misión de la isla (6.3) | CL-5 |
 | CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4) | Guion aprobado y mapas |
@@ -63,7 +63,7 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 
 | Bloque | Qué hace | Termina cuando |
 | --- | --- | --- |
-| CX-1 | Guarda este archivo como `docs/personal-edition/SINNOH.md`. Cambia la norma de tres regiones en `AGENTS.md` y en `game/AGENTS.md`, que son iguales, y añade ahí las dos ramas de la 2.5. Anota S-01 a S-22 en `docs/personal-edition/DECISIONS.md` y la versión 2.5 en `ROADMAP.md`, sin tocar los documentos aprobados de `v3.3/` | Los dos `AGENTS.md` siguen iguales y O-12 consta como sustituida para la 2.5 |
+| CX-1 | Este archivo ya está en `docs/personal-edition/SINNOH.md`, y esa copia es la que se actualiza. Cambia la norma de tres regiones en `AGENTS.md` y en `game/AGENTS.md`, que son iguales, y añade ahí las dos ramas de la 2.5. Anota S-01 a S-22 en `docs/personal-edition/DECISIONS.md` y la versión 2.5 en `ROADMAP.md`, sin tocar los documentos aprobados de `v3.3/` | Los dos `AGENTS.md` siguen iguales y O-12 consta como sustituida para la 2.5 |
 | CX-2 | Amplía `game/tools/verify_arceus_exclusion.py` a Dialga, Palkia, Giratina, Azelf, Uxie y Mesprit | Pasa en las dos ROM actuales y falla si se activa a propósito cualquiera de las siete familias |
 | CX-3 | Compara las tablas principales de Pokémon salvajes de la base con las de Platino, zona a zona (7.1). El resultado va a `docs/personal-edition/sinnoh/encuentros.tsv` | Están los 130 mapas, cada diferencia tiene una propuesta y no hay especies posteriores a la cuarta generación. No se cambia `wild_encounters.json` |
 | CX-4 | Prepara la lista de la Pokédex de Sinnoh a partir de la de Platino, sin los excluidos (7.2). Va a `docs/personal-edition/sinnoh/pokedex.tsv` | Cada entrada existe en el juego y sigue el orden de Platino. Se indica cuáles son legendarios opcionales |
@@ -108,6 +108,8 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 
 Un bloque de solo documentos no necesita compilar.
 
+Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador da «Permission denied», hay que ejecutar antes `chmod +x tools/mgba/mgba-rom-test`, sin subir ese cambio.
+
 ## 5. Cuándo parar y preguntar
 
 - Lo pide una decisión pendiente del apartado 10.1.
@@ -120,6 +122,7 @@ Un bloque de solo documentos no necesita compilar.
 
 | Bloque | Commit | Pruebas | Sin probar | Repaso de Claude | Notas |
 | --- | --- | --- | --- | --- | --- |
+| CL-1 y CL-2 | El primero de `sinnoh-2.5` que empieza por «CL-1» | Las de guardado, viajes, centros, revanchas y entrenadores | La partida real de Franer | No hace falta | Ya fallaba antes: `Extra Pokemon of a Leader grow…`, en `trainer_scaling.c`. ROM 22.927.604 B y EWRAM 239.952 B |
 | CX-1 | `56bc1a0d` | Guías idénticas, adjunto cotejado antes del registro, 22 decisiones iguales, O-12 sustituida y S-19 pendiente, git diff --check | Compilación y ROM exentas por ser documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 
 ## 7. Peticiones a Claude
@@ -345,7 +348,7 @@ Este es el punto más delicado. De los 526 entrenadores de Sinnoh, 517 usan nomb
 | Árboles y rocas que se quitan | Tabla propia | 320 | 294 |
 | Mapas, diseños, objetos y canciones | Al final de cada lista | Sin límite fijo | 403 mapas |
 
-Los números son una propuesta. No se renumera nada de lo que ya existe, porque las partidas guardan esos números.
+Las tres primeras filas y los entrenadores ya están en el código. Al añadir un entrenador se sube `SINNOH_TRAINERS_COUNT`. Los árboles de bayas y los obstáculos llegan con CL-4. No se renumera nada de lo que ya existe, porque las partidas guardan esos números.
 
 ### 5.4 Partida guardada
 
@@ -353,13 +356,14 @@ Los datos nuevos van al final de dos bloques que tienen hueco. Ese hueco se guar
 
 | Bloque | Libre | Sinnoh | Contenido |
 | --- | --- | --- | --- |
-| `SaveBlock1`, estructura `SinnohSave` | 1.120 bytes | Unos 490 bytes | Marcas, variables, equipo y centro de la región, batallas y minas |
+| `SaveBlock1`, estructura `SinnohSave` | 1.120 bytes | 372 bytes ahora, unos 490 al final | Marcas y variables. Después, equipo y centro de la región, batallas y minas |
 | `PokemonStorage` | 1.568 bytes | 880 bytes | 110 árboles de bayas |
 
 - **Probado:** cuatro partidas de prueba cargan igual en una ROM ampliada. Se escribieron datos, se guardaron desde el menú y se volvieron a leer. Cajas, bolsa, dinero y progreso no cambiaron.
 - **Sin probar:** la partida real de Franer y una ROM con los mapas de Sinnoh.
-- **Versión:** subir `SAVE_FORMAT_VERSION` de 16 a 17 y aceptar las partidas de la 16. Así una ROM anterior debería rechazar la partida con un aviso, en vez de darla por dañada.
-- **Control:** ampliar los `STATIC_ASSERT` de `src/load_save.c` para fijar la posición de los datos nuevos.
+- **Versión:** `SAVE_FORMAT_VERSION` ya es la 17 y acepta las partidas de la 16. La primera palabra de `SinnohSave` equilibra la suma de control. Así una ROM anterior avisa de que la partida es más nueva, en vez de darla por dañada, y no la modifica. Está probado.
+- **Campos nuevos:** se añaden al final de `SinnohSave`. No hace falta otra versión, porque ese espacio siempre se ha guardado a cero.
+- **Control:** los `STATIC_ASSERT` de `src/load_save.c` fijan la posición de los datos nuevos.
 - `SaveBlock3` está casi lleno. No se usa para Sinnoh.
 
 ### 5.5 Región
@@ -568,8 +572,8 @@ Las fases dicen cuándo está terminada cada parte. El orden del trabajo y quié
 
 ### Fase 1. Prueba pequeña
 
-- [ ] Crear los bancos de identificadores y `SinnohSave`, sin contenido.
-- [ ] Subir el formato de guardado a la versión 17.
+- [x] Crear los bancos de identificadores y `SinnohSave`, sin contenido.
+- [x] Subir el formato de guardado a la versión 17.
 - [ ] Escribir el programa que cambia los identificadores de la base por los propios.
 - [ ] Traer de Pueblo Hojaverde a Ciudad Jubileo, sus gráficos y sus interiores.
 - [ ] Quitar la caseta de la Ruta 218 en Ciudad Jubileo.

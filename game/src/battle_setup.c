@@ -1206,6 +1206,8 @@ static void CB2_EndFirstBattle(void)
 // shifts. Every trainer-id -> defeat-flag conversion MUST go through this helper.
 u16 TrainerIdToDefeatFlag(u16 trainerId)
 {
+    if (trainerId >= SINNOH_TRAINER_ID_OFFSET)
+        return FLAG_SINNOH_TRAINER_BASE + (trainerId - SINNOH_TRAINER_ID_OFFSET);
     // Highest block first: the Johto route/dungeon trainers (v9) sit above the Kanto block,
     // so testing Kanto first would swallow them and alias their flags onto Kanto trainers.
     if (trainerId >= JOHTO_EXT_TRAINER_ID_OFFSET)
@@ -1220,7 +1222,10 @@ u16 TrainerIdToDefeatFlag(u16 trainerId)
 // moment a Johto trainer is added.
 STATIC_ASSERT(JOHTO_EXT_TRAINER_ID_OFFSET - KANTO_TRAINER_ID_OFFSET <= KANTO_TRAINER_FLAG_BANK_SIZE, KantoTrainerDefeatFlagsExceedSaveBlock3Bank);
 STATIC_ASSERT(KANTO_TRAINER_ID_OFFSET == TRAINERS_COUNT_HOENN_JOHTO, KantoTrainerBlockMustStartAtFrozenInlineWindow);
-STATIC_ASSERT(TRAINERS_COUNT - JOHTO_EXT_TRAINER_ID_OFFSET <= JOHTO_TRAINER_FLAG_BANK_SIZE, JohtoTrainerDefeatFlagsExceedSaveBlock3Bank);
+STATIC_ASSERT(SINNOH_TRAINER_ID_OFFSET - JOHTO_EXT_TRAINER_ID_OFFSET <= JOHTO_TRAINER_FLAG_BANK_SIZE, JohtoTrainerDefeatFlagsExceedSaveBlock3Bank);
+STATIC_ASSERT(SINNOH_TRAINER_ID_OFFSET == JOHTO_EXT_TRAINER_ID_OFFSET + JOHTO_EXT_TRAINERS_COUNT, SinnohTrainerBlockMustStartAfterJohtoBlock);
+STATIC_ASSERT(MAX_TRAINERS_COUNT == SINNOH_TRAINER_ID_OFFSET + SINNOH_TRAINER_FLAG_BANK_SIZE, PartnerIdsMustStartAfterSinnohBank);
+STATIC_ASSERT(TRAINERS_COUNT <= MAX_TRAINERS_COUNT, SinnohTrainersExceedTheirBank);
 STATIC_ASSERT(JOHTO_EXT_TRAINER_ID_OFFSET == KANTO_TRAINER_ID_OFFSET + TRAINERS_COUNT_FRLG, JohtoTrainerBlockMustStartAfterKantoBlock);
 // The two SaveBlock3 trainer banks must not overlap.
 STATIC_ASSERT(FLAG_JOHTO_TRAINER_BASE > FLAG_KANTO_TRAINER_END, JohtoTrainerBankOverlapsKantoTrainerBank);

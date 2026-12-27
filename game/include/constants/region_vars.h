@@ -29,6 +29,12 @@
 #define NUM_REGION_VARS            (NUM_REGION_VAR_BANKS * REGION_VAR_BANK_SIZE)   // 384 vars -> 768 bytes
 #define REGION_VARS_END            (REGION_VARS_START + NUM_REGION_VARS - 1)       // 0xA17F
 
+// Sinnoh's window (save format v17) is smaller and lives in SaveBlock1.sinnoh, because
+// SaveBlock3 is full.
+#define VAR_SINNOH_BASE            0xA180
+#define NUM_SINNOH_VARS            64
+#define VAR_SINNOH_END             (VAR_SINNOH_BASE + NUM_SINNOH_VARS - 1)         // 0xA1BF
+
 // The reserved global customization vars (VAR_PLAYER_CHARACTER / VAR_PLAYER_PALETTE,
 // Lane K) live in the shared SaveBlock1.vars[] pool — see include/constants/vars.h.
 // They are global (one chosen character + outfit across every region), so they are

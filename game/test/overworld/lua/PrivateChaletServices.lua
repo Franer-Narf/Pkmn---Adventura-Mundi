@@ -51,7 +51,7 @@ end
 
 local function protected()
   return F.r8(F.sb1()+S.SaveBlock1.flags+0xDD8//8)&3==3
-    and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16 and F.r32(F.sb2()+0xF2C)==0x444E4D41
+    and F.r8(F.sb2()+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and F.r32(F.sb2()+0xF2C)==0x444E4D41
 end
 
 local function bed()

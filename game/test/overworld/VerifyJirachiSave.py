@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from SavePatch import ID_SB1_START, SECTOR_DATA_SIZE, SECTOR_SIZE, Save, V
+from SavePatch import ID_SB1_START, SECTOR_DATA_SIZE, SECTOR_SIZE, SUPPORTED_VERSIONS, Save, V
 
 ATTEMPT_OFFSET = V["SB1.vars"] + (0x40DB - 0x4000) * 2
 JIRACHI_DEX_BIT = 384
@@ -12,7 +12,7 @@ JIRACHI_DEX_BIT = 384
 def verify(save, stamp, caught):
     slot = save.slots[save.active]
     assert slot["status"] == "OK" and len(save.holder) == 14
-    assert save.sb2[V["SB2.saveVersion"]] == 16
+    assert save.sb2[V["SB2.saveVersion"]] in SUPPORTED_VERSIONS
     magic = V["SB2.adventuraMagic"]
     assert save.sb2[magic:magic + 4] == b"AMND"
     assert save.u16(save.sb2, V["SB2.regionChecksum"]) == save.region_checksum()

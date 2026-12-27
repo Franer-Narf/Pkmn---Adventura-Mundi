@@ -28,15 +28,16 @@ FLASH_SIZE = SECTOR_SIZE * 32                            # 131072
 ID_SB2, ID_SB1_START, ID_SB1_END = 0, 1, 4
 ID_PK_START, ID_PK_END = 5, 13
 
-SAVE_FORMAT_VERSION = 16
+SAVE_FORMAT_VERSION = 17
 SAVE_FORMAT_LAYOUT_MIN = 16
+SUPPORTED_VERSIONS = range(SAVE_FORMAT_LAYOUT_MIN, SAVE_FORMAT_VERSION + 1)
 
 # --- probed values ------------------------------------------------------------
 # name -> (C expression, value). --probe compiles the expressions and diffs the values, so
 # this table is both the source of truth used below AND the probe's own script. Do not add a
 # value here without its expression; an unprobeable entry is an unverifiable one.
 PROBED = {
-    'SB1_SIZE':            ('sizeof(struct SaveBlock1)', 14752),
+    'SB1_SIZE':            ('sizeof(struct SaveBlock1)', 15124),
     'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3924),
     'SB3_SIZE':            ('sizeof(struct SaveBlock3)', 1408),
     'PK_SIZE':             ('sizeof(struct PokemonStorage)', 34144),
@@ -78,6 +79,10 @@ PROBED = {
     'SB1.privateGardenTrees': ('offsetof(struct SaveBlock1, privateGardenTrees)', 0x38A0),
     'SB1.privateGardenMarker': ('offsetof(struct SaveBlock1, privateGardenMarker)', 0x3968),
     'SB1.reservedAfterPrivateGarden': ('offsetof(struct SaveBlock1, reservedAfterPrivateGarden)', 0x396C),
+    'SB1.sinnoh':          ('offsetof(struct SaveBlock1, sinnoh)', 14752),
+    'Sinnoh.size':         ('sizeof(struct SinnohSave)', 372),
+    'Sinnoh.flags':        ('offsetof(struct SinnohSave, flags)', 132),
+    'Sinnoh.trainerFlags': ('offsetof(struct SinnohSave, trainerFlags)', 292),
     'NUM_DEX_FLAG_BYTES':  ('NUM_DEX_FLAG_BYTES', 129),
 
 
@@ -123,6 +128,9 @@ PROBED = {
     'FLAG_KANTO_BADGE_1':  ('FLAG_KANTO_BADGE_1', 2635),
     'FLAG_JOHTO_BADGE_1':  ('FLAG_JOHTO_BADGE_1', 25592),
     'FLAG_JOHTO_BASE':     ('FLAG_JOHTO_BASE', 0x6000),
+    'FLAG_SINNOH_BASE':    ('FLAG_SINNOH_BASE', 0x6780),
+    'FLAG_SINNOH_BADGE_1': ('FLAG_SINNOH_BADGE_1', 0x6C78),
+    'FLAG_SINNOH_CHAMPION': ('FLAG_SINNOH_CHAMPION', 0x6C77),
     'FLAG_KANTO_CHAMPION': ('FLAG_KANTO_CHAMPION', 2632),
     'FLAG_JOHTO_CHAMPION': ('FLAG_JOHTO_CHAMPION', 2633),
     'FLAG_HOENN_CHAMPION': ('FLAG_HOENN_CHAMPION', 2634),
@@ -477,7 +485,10 @@ class Save:
 
     def flag(self, fid):
         """GetFlagPointer's split: the Johto bank lives in SaveBlock3, everything below it
-        is inline in SaveBlock1.flags[]."""
+        is inline in SaveBlock1.flags[]. The Sinnoh bank is at the end of SaveBlock1."""
+        if fid >= V['FLAG_SINNOH_BASE']:
+            idx = fid - V['FLAG_SINNOH_BASE']
+            return (self.sb1[V['SB1.sinnoh'] + V['Sinnoh.flags'] + idx // 8] >> (idx & 7)) & 1
         if fid >= V['FLAG_JOHTO_BASE']:
             base = SB3_REGION_OFF + V['RS.johtoFlags']
             idx = fid - V['FLAG_JOHTO_BASE']
@@ -600,6 +611,11 @@ def describe(sv):
       f'Johto={sv.badges(V["FLAG_JOHTO_BADGE_1"])} Kanto={sv.badges(V["FLAG_KANTO_BADGE_1"])}'
       f'   champion H={sv.flag(V["FLAG_HOENN_CHAMPION"])} J={sv.flag(V["FLAG_JOHTO_CHAMPION"])} '
       f'K={sv.flag(V["FLAG_KANTO_CHAMPION"])}')
+    sinnoh = bytes(sv.sb1[V['SB1.sinnoh']:V['SB1.sinnoh'] + V['Sinnoh.size']])
+    total = sum(struct.unpack(f'<{len(sinnoh) // 4}I', sinnoh)) & 0xFFFFFFFF
+    p(f'  sinnoh         badges={sv.badges(V["FLAG_SINNOH_BADGE_1"])} '
+      f'champion={sv.flag(V["FLAG_SINNOH_CHAMPION"])} non-zero bytes={sum(map(bool, sinnoh[4:]))} '
+      + ('balanced' if total == 0 else 'NOT BALANCED -> builds before v17 call the save damaged'))
     for field in WARPS:
         g, m, wid, x, y = sv.warp(field)
         p(f'  {field:18s} {g}/{m} warpId={wid} ({x},{y})')

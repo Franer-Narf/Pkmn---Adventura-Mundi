@@ -56,13 +56,14 @@ struct RematchSpeech
 
 struct RematchOffer
 {
-    u32 trainerA:11;
-    u32 trainerB:11;
-    u32 localId:8;
+    u32 trainerA:12;
+    u32 trainerB:12;
+    u32 localId:7; // only map trainers get an offer, never the player
     u32 doubles:1;
 };
 
-STATIC_ASSERT(TRAINERS_COUNT <= (1 << 11), TrainersMustFitInRematchOffer);
+STATIC_ASSERT(MAX_TRAINERS_COUNT <= (1 << 12), TrainersMustFitInRematchOffer);
+STATIC_ASSERT(OBJECT_EVENT_TEMPLATES_COUNT < (1 << 7), LocalIdsMustFitInRematchOffer);
 STATIC_ASSERT(sizeof(struct RematchOffer) == 4, RematchOfferMustStayCompact);
 
 extern const struct ScriptedRematch gVsSeekerScriptedRematches[];

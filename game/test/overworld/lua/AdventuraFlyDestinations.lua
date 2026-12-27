@@ -236,7 +236,7 @@ local function saveContinue()
   if not F.selectStartIcon(7) or not waitFor(function() return F.r16(S.gSaveAttemptStatus) == 1 end, 1000, "A") then return false end
   F.idle(100)
   client.reboot_core(); F.idle(240)
-  return F.boot(nil, true) and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16
+  return F.boot(nil, true) and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
     and F.r32(F.sb2() + 0xF2C) == 0x444E4D41
 end
 
@@ -512,7 +512,7 @@ end
 
 local function existingSave()
   if not F.check("the 5.4 save already contains only the Hoenn Fly badge",
-    F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and flag(0x954)
+    F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and flag(0x954)
     and not flag(0xA4D) and not flag(0x63FC)) then return end
   -- Controlled Kanto origin; preserve the saved badges.
   F.check("positions the existing file at a Kanto outdoor location", warp(37, 1, 13, 20))

@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from SavePatch import ID_SB2, SECTOR_SIZE, Save, V, require_intact_slot
+from SavePatch import ID_SB2, SECTOR_SIZE, SUPPORTED_VERSIONS, Save, V, require_intact_slot
 
 
 def main():
@@ -19,7 +19,7 @@ def main():
     flags = V["SB2.currentRegion"] + 2
     for saved in (prior, latest):
         require_intact_slot(saved)
-        assert saved.sb2[V["SB2.saveVersion"]] == 16
+        assert saved.sb2[V["SB2.saveVersion"]] in SUPPORTED_VERSIONS
         magic = V["SB2.adventuraMagic"]
         assert saved.sb2[magic:magic + 4] == b"AMND" and saved.sb2[flags] & 8
         assert saved.u16(saved.sb2, V["SB2.regionChecksum"]) == saved.region_checksum()

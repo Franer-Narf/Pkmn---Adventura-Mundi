@@ -98,7 +98,7 @@ local function saveContinue()
   if not F.selectStartIcon(7) or not waitFor(function() return F.r16(S.gSaveAttemptStatus) == 1 end, 1000, "A") then return false end
   F.idle(100)
   client.reboot_core(); F.idle(240)
-  return F.boot(nil, true) and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16
+  return F.boot(nil, true) and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
     and F.r32(F.sb2() + 0xF2C) == 0x444E4D41
 end
 local function heapUsed()

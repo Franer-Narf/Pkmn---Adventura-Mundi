@@ -8,7 +8,7 @@ return function(F, S, B, map, restore)
     return map.flag(0xDD8)==island and map.flag(0xDD9)==chalet and not map.flag(0xDD6)
   end
   local function formatOK()
-    return F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16 and F.r32(F.sb2()+0xF2C)==0x444E4D41
+    return F.r8(F.sb2()+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and F.r32(F.sb2()+0xF2C)==0x444E4D41
   end
   local function party()
     return map.bytes(S.gParties,F.r8(S.gPartiesCount)*S.Pokemon.size)

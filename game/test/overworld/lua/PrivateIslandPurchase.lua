@@ -34,7 +34,7 @@ end
 local function atHarbor() return at(13,harbor,8,11) end
 local function atDock() return at(island,0,45,68) end
 local function validSave()
-  return F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16 and F.r32(F.sb2()+0xF2C)==0x444E4D41
+  return F.r8(F.sb2()+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and F.r32(F.sb2()+0xF2C)==0x444E4D41
 end
 local function identity()
   local slot = F.r8(F.sb2()+S.SaveBlock2.followerSlot)

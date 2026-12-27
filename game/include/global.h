@@ -1243,6 +1243,15 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+// Sinnoh progress (save format v17). A v16 save has zeros here. Only append fields.
+struct SinnohSave
+{
+    u32 balance; // makes the words of this struct add up to zero, see StampSinnohBalance
+    u16 vars[NUM_SINNOH_VARS];
+    u8 flags[NUM_SINNOH_FLAG_BYTES];
+    u8 trainerFlags[NUM_SINNOH_TRAINER_FLAG_BYTES];
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1376,7 +1385,8 @@ struct SaveBlock1
 #endif //FREE_TRAINER_HILL
     /*0x3???*/ struct WaldaPhrase waldaPhrase;
     u8 rivalName[PLAYER_NAME_LENGTH + 1];
-    // sizeof: 0x3???
+    /*0x39A0*/ struct SinnohSave sinnoh; // the v16 block ended here
+    // sizeof: 0x3B14
 };
 
 extern struct SaveBlock1 *gSaveBlock1Ptr;

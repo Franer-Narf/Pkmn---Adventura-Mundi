@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import struct
 
-from SavePatch import Save, SECTOR_DATA_SIZE, SECTOR_SIZE, V
+from SavePatch import SECTOR_DATA_SIZE, SECTOR_SIZE, SUPPORTED_VERSIONS, Save, V
 
 ROOT = Path(__file__).resolve().parents[2]
 TREES = 0x1A9C
@@ -49,7 +49,7 @@ def audit_background():
 def inject_legacy(path, output):
     save = Save(path)
     assert save.slots[save.active]["status"] == "OK"
-    assert save.sb2[145] == 16 and save.sb2[3884:3888] == b"AMND"
+    assert save.sb2[145] in SUPPORTED_VERSIONS and save.sb2[3884:3888] == b"AMND"
     save.sb1[EXTRA:RESERVE] = bytes([0xCC]) * (RESERVE - EXTRA)
     save.sb1[TAIL:TAIL + 24] = bytes([0xEE]) * 24
     save.sb1[RESERVE:RESERVE + 8] = b"n" * 8
@@ -66,7 +66,7 @@ def decoded(path, slot):
     save = Save(path, slot=slot)
     record = save.slots[slot]
     assert record["status"] == "OK" and record["flags"].bit_count() == 14
-    assert save.sb2[145] == 16 and save.sb2[3884:3888] == b"AMND"
+    assert save.sb2[145] in SUPPORTED_VERSIONS and save.sb2[3884:3888] == b"AMND"
     assert struct.unpack_from("<I", save.sb1, INIT)[0] == MARKER
     key = struct.unpack_from("<H", save.sb2, V["SB2.encryptionKey"])[0]
     qty = sum(q ^ key for berry, q in struct.iter_unpack("<HH", save.sb1[BERRIES:BERRIES + 46 * 4]) if berry == CHERI)

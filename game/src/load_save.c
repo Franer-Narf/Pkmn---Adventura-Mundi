@@ -107,6 +107,19 @@ void StampRegionSaveChecksum(void)
     gSaveBlock2Ptr->regionChecksum = RegionSaveChecksum();
 }
 
+// A build older than v17 adds up only the part of the block it knows. With this struct adding
+// up to zero, its checksum still matches, so it reaches the version check and says that the
+// save is newer instead of calling it damaged.
+void StampSinnohBalance(void)
+{
+    const u32 *words = (const u32 *)&gSaveBlock1Ptr->sinnoh;
+    u32 sum = 0;
+
+    for (u32 i = 1; i < sizeof(struct SinnohSave) / sizeof(u32); i++)
+        sum += words[i];
+    gSaveBlock1Ptr->sinnoh.balance = -sum;
+}
+
 // TRUE if SaveBlock3's region banks are intact. Deliberately NOT auto-repairing: the banks hold
 // Johto/Kanto story progress, and blanket-zeroing a playthrough on a single flipped bit is worse
 // than the corruption. The obstacle bits are the one part that is safely re-derivable, and
@@ -185,7 +198,14 @@ STATIC_ASSERT(offsetof(struct SaveBlock1, gameStats) == 6556, SaveBlock1GameStat
 // repo CFLAGS (-mabi=apcs-gnu -march=armv4t); sizeof(struct BerryTree) is 8, so slot N is at
 // berryTrees + 8*N.
 STATIC_ASSERT(offsetof(struct SaveBlock1, berryTrees) == 6812, SaveBlock1BerryTreesMoved_RegenLuaSymbols);
-STATIC_ASSERT(sizeof(struct SaveBlock1) == 14752, PrivateGardenSaveBlock1Size);
+// The v16 block was 14752 bytes long. Sinnoh starts there and must stay there.
+STATIC_ASSERT(offsetof(struct SaveBlock1, sinnoh) == 14752, SinnohSaveMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(offsetof(struct SinnohSave, balance) == 0, SinnohBalanceMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(offsetof(struct SinnohSave, vars) == 4, SinnohVarsMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(offsetof(struct SinnohSave, flags) == 132, SinnohFlagsMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(offsetof(struct SinnohSave, trainerFlags) == 292, SinnohTrainerFlagsMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(sizeof(struct SinnohSave) == 372, SinnohSaveSize);
+STATIC_ASSERT(sizeof(struct SaveBlock1) == 15124, SaveBlock1Size);
 STATIC_ASSERT(offsetof(struct SaveBlock1, privateGardenTrees) == 0x38A0, PrivateGardenTreeOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock1, privateGardenMarker) == 0x3968, PrivateGardenMarkerOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock1, reservedAfterPrivateGarden) == 0x396C, PrivateGardenReserveOffset);
@@ -441,6 +461,7 @@ void CopyPartyAndObjectsToSave(void)
     // SaveBlock3 checksum can be stamped without chasing each write entry point individually.
     // It must run BEFORE the sectors are written, which is exactly where this sits.
     StampRegionSaveChecksum();
+    StampSinnohBalance();
 }
 
 // All persistent full Pokémon records live in these containers. Temporary
@@ -467,6 +488,8 @@ void CopyPartyAndObjectsFromSave(void)
 {
     if (gSaveBlock2Ptr->saveVersion == 14)
         MigrateV14RibbonTitles();
+    // v16 needs no conversion: the Sinnoh bank already reads as zeros.
+    gSaveBlock2Ptr->saveVersion = SAVE_FORMAT_VERSION;
     LoadPlayerParty();
     SetFollowerSlot(gSaveBlock2Ptr->followerSlot);
     LoadObjectEvents();

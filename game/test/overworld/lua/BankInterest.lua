@@ -183,7 +183,7 @@ F.run(function()
     elseif mode=="save" then savePair()
     elseif mode=="fresh" then
       F.check("a new game starts closed with no processed interest day",
-        B.word()==0 and lastDay()==-1 and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16)
+        B.word()==0 and lastDay()==-1 and F.r8(F.sb2()+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION)
     else persisted() end
   end
   F.finish()

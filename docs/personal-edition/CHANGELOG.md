@@ -1,3 +1,7 @@
+## Sinnoh: espacio propio en la partida (versión 2.5)
+
+Sinnoh tiene sus propias marcas, variables y entrenadores, separados de los de Hoenn, Kanto y Johto. Todavía no hay nada nuevo que ver en el juego. Está en la rama `sinnoh-2.5`. [Guía](SINNOH.md)
+
 ## Boda con cualquier ayudante
 
 Quien complete el recorrido romántico puede casarse con su pareja, con cualquier nombre de jugador y con cualquiera de los seis ayudantes: Aura, Hoja, Lira, Bruno, Rojo o Eco. Cada uno pide matrimonio a su manera y tiene sus votos, sus diálogos de casados y su traje. El jugador va vestido según su aspecto. La boda de «censurado» y «censurada» no cambia. Es posterior a la v2.4. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)

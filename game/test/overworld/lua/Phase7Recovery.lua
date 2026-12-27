@@ -20,7 +20,7 @@ F.run(function()
   for value in (os.getenv("PW_PHASE7_ORACLE") or ""):gmatch("%S+") do expect[#expect+1]=value end
   if not F.check("Continue selects the older intact AMND generation",
     #expect==10 and F.boot(nil,true) and F.r32(S.gSaveCounter)==tonumber(expect[1])
-      and F.grp()==101 and F.mapn()==1 and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16
+      and F.grp()==101 and F.mapn()==1 and F.r8(F.sb2()+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
       and F.r32(F.sb2()+0xF2C)==0x444E4D41) then F.finish(); return end
   local a,b,c = F.sb1(),F.sb2(),F.sb3()
   local x,y = F.pos()

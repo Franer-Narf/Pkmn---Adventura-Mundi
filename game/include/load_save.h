@@ -59,6 +59,7 @@ void ApplyNewEncryptionKeyToHword(u16 *hWord, u32 newKey);
 void ApplyNewEncryptionKeyToWord(u32 *word, u32 newKey);
 void ResyncClearedObstacleTable(void);
 void StampRegionSaveChecksum(void);
+void StampSinnohBalance(void);
 bool32 VerifyRegionSaveChecksum(void);
 // TRUE when the last load found SaveBlock3's region banks checksum-mismatched. RAM-only and
 // never persisted: it describes the load, not the save. Nothing auto-repairs on it — the banks

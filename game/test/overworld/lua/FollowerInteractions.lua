@@ -345,7 +345,7 @@ F.run(function()
   F.w8(stepAddress, 128)
   F.check("Save/Continue keeps the berry and the chosen individual, with zero free chances",
     saveContinue() and F.r8(stepAddress) == 0 and F.r8(slotAddress()) == 5 and F.r32(mon(4)) == pid and F.r32(mon(4) + 4) == ot
-      and count(berriesHeld()) == before + 1 and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16)
+      and count(berriesHeld()) == before + 1 and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION)
   local moved = F.step("Down")
   local line, nick
   if moved then line, nick = talk(0) end

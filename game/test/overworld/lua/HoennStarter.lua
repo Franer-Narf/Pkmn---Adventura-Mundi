@@ -188,7 +188,7 @@ F.run(function()
     F.check("Continue loads own Hoenn game",F.boot(1,true) and F.grp()==1 and F.mapn()==4)
     F.check("Continue retains Hoenn identity and format",
       F.r8(F.sb2()+S.SaveBlock2.currentRegion)==3
-      and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16
+      and F.r8(F.sb2()+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
       and F.r8(F.sb2()+0xF2C)==65 and F.r8(F.sb2()+0xF2D)==77
       and F.r8(F.sb2()+0xF2E)==78 and F.r8(F.sb2()+0xF2F)==68)
     local same=partyIsRight()
