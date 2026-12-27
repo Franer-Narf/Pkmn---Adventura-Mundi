@@ -142,7 +142,7 @@ end
 
 local function legacy()
   F.check("Continue loads the outdoor legacy v16/AMND save", F.grp() == 0 and F.mapn() == 16
-    and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and F.r32(F.sb2() + 0xF2C) == 0x444E4D41)
+    and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and F.r32(F.sb2() + 0xF2C) == 0x444E4D41)
   F.check("bag keeps the charm and unrelated items", F.itemCount(charm) == 1 and F.itemCount(mach) == 1
     and F.itemCount(seeker) == 1)
   F.check("only the retired registration is cleared", slot(0) == 0 and slot(1) == mach and slot(2) == seeker)

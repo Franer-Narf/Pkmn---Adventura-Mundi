@@ -50,7 +50,7 @@ F.run(function()
     F.finish()
     return
   end
-  F.check("AMND v16 loads a closed account with no balance", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16
+  F.check("AMND v16 loads a closed account with no balance", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
     and F.r32(F.sb2() + 0xF2C) == 0x444E4D41 and F.r32(account()) == 0)
   local cash, bag = F.money(), inventory()
   local party = bytes(S.gParties, 6 * S.Pokemon.size)

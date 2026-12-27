@@ -4,14 +4,14 @@
 import argparse
 from pathlib import Path
 
-from SavePatch import ID_SB2, SECTOR_SIZE, Save, V
+from SavePatch import ID_SB2, SECTOR_SIZE, SUPPORTED_VERSIONS, Save, V
 
 
 def verify_slot(save, generation, location, money, balance, owned, team_size, auto_save=True):
     slot = save.slots[save.active]
     assert slot["status"] == "OK" and slot["counter"] == generation
     assert slot["flags"].bit_count() == 14
-    assert save.sb2[V["SB2.saveVersion"]] == 16
+    assert save.sb2[V["SB2.saveVersion"]] in SUPPORTED_VERSIONS
     magic = V["SB2.adventuraMagic"]
     assert save.sb2[magic:magic + 4] == b"AMND"
     assert save.u16(save.sb2, V["SB2.regionChecksum"]) == save.region_checksum()

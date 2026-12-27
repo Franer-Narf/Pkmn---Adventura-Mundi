@@ -1,3 +1,7 @@
+## Sinnoh: espacio propio en la partida (versión 2.5)
+
+El guardado pasa a la versión 17. `SaveBlock1` crece 372 B al final, hasta 15.124 B, y nada anterior se mueve. Las partidas v16/AMND cargan sin conversión: en cuatro partidas de prueba solo cambia el número de versión, y Sinnoh empieza a cero. La versión anterior del juego rechaza una partida v17 con el aviso de que es más nueva y no la modifica. Falta probar la partida real de Franer. [Guía](SINNOH.md)
+
 ## Boda con cualquier ayudante
 
 El guardado v16/AMND no cambia de tamaño ni de posiciones. Usa los dos mismos bits de `0x409D` que la boda anterior. Las partidas que ya tenían pareja pueden llegar a la boda, y las que ya estaban casadas siguen igual. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)

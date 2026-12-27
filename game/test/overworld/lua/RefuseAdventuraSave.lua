@@ -46,7 +46,7 @@ F.run(function()
   F.check("correct refusal reason", F.r8(S.gSaveVersionRefusal) == expected,
     "reason=" .. F.r8(S.gSaveVersionRefusal))
   local sb2 = F.sb2()
-  F.check("new game stamps version 16", F.r8(sb2 + S.SaveBlock2.saveVersion) == 16)
+  F.check("new game stamps version 16", F.r8(sb2 + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION)
   local marker = ""
   for i = 0, 3 do marker = marker .. string.char(F.r8(sb2 + 0xF2C + i)) end
   F.check("new game stamps AMND", marker == "AMND", marker)

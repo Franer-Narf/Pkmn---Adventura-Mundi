@@ -9,7 +9,7 @@ F.run(function()
   if not F.check("Continue loads own intact slot", F.boot(expectedGroup)) then F.finish(); return end
   F.check("no version refusal", F.r8(S.gSaveVersionRefusal) == 0)
   local sb2 = F.sb2()
-  F.check("recovered version 16", F.r8(sb2 + S.SaveBlock2.saveVersion) == 16)
+  F.check("recovered version 16", F.r8(sb2 + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION)
   local marker = ""
   for i = 0, 3 do marker = marker .. string.char(F.r8(sb2 + 0xF2C + i)) end
   F.check("recovered AMND", marker == "AMND", marker)

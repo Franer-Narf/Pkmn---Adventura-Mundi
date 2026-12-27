@@ -1,10 +1,17 @@
 #include "global.h"
 #include "agb_flash.h"
+#include "battle_setup.h"
+#include "event_data.h"
 #include "load_save.h"
+#include "malloc.h"
 #include "pokemon_storage_system.h"
 #include "save.h"
+#include "gba/flash_internal.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
+#include "constants/region_flags.h"
+#include "constants/region_vars.h"
+#include "constants/trainers.h"
 #include "test/test.h"
 
 static u32 IndexOfByteNotEqual(const void *buf, u8 value, u32 size)
@@ -48,7 +55,7 @@ static void WriteValidSlot1WithOddCounter(void)
 }
 
 // Pin the save ABI. SavePatch also reads these constants for its sector checks.
-#define T_SAVEBLOCK1_SIZE 14752
+#define T_SAVEBLOCK1_SIZE 15124
 #define T_SAVEBLOCK2_SIZE 3924
 #define T_SAVEBLOCK3_SIZE 1408
 #define T_POKEMONSTORAGE_SIZE 34144
@@ -141,7 +148,7 @@ TEST("Save version refusal distinguishes intact older layouts from damaged slots
         {
             gSaveDataBuffer.data[offsetof(struct SaveBlock2, saveVersion)] = version;
             gSaveDataBuffer.checksum = version << 8;
-            if (version == SAVE_FORMAT_VERSION)
+            if (version >= SAVE_FORMAT_LAYOUT_MIN)
             {
                 const u32 magicWord = 'A' | ('M' << 8) | ('N' << 16) | ('D' << 24);
                 memcpy(&gSaveDataBuffer.data[offsetof(struct SaveBlock2, adventuraMagic)], ADVENTURA_SAVE_MAGIC, ADVENTURA_SAVE_MAGIC_SIZE);
@@ -210,6 +217,92 @@ TEST("Original v14 saves are refused without migration")
     ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
     EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_EMPTY);
     EXPECT_EQ(gSaveVersionRefusal, SAVE_VERSION_REFUSAL_TOO_OLD);
+}
+
+static void StartOwnSave(u32 version)
+{
+    if (!gFlashMemoryPresent)
+        CheckForFlashMemory();
+    ASSUME(gFlashMemoryPresent);
+    ClearSaveData();
+    ClearSav1();
+    gSaveBlock2Ptr->saveVersion = version;
+    memcpy(gSaveBlock2Ptr->adventuraMagic, ADVENTURA_SAVE_MAGIC, ADVENTURA_SAVE_MAGIC_SIZE);
+}
+
+TEST("A v16 save loads with an empty Sinnoh and becomes v17")
+{
+    StartOwnSave(16);
+    FlagSet(FLAG_BADGE01_GET);
+    VarSet(VAR_HOENN_BASE, 1234);
+    ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
+    ClearSav1();
+    memset(&gSaveBlock1Ptr->sinnoh, 0xA5, sizeof(gSaveBlock1Ptr->sinnoh));
+
+    EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
+    EXPECT_EQ(gSaveVersionRefusal, SAVE_VERSION_REFUSAL_NONE);
+    EXPECT_EQ(gSaveBlock2Ptr->saveVersion, SAVE_FORMAT_VERSION);
+    EXPECT(FlagGet(FLAG_BADGE01_GET));
+    EXPECT_EQ(VarGet(VAR_HOENN_BASE), 1234);
+    EXPECT_EQ(IndexOfByteNotEqual(&gSaveBlock1Ptr->sinnoh, 0, sizeof(gSaveBlock1Ptr->sinnoh)), sizeof(gSaveBlock1Ptr->sinnoh));
+}
+
+// v2.4 checks the last SaveBlock1 sector over 14752 - 3 * 3968 bytes. The checksum must
+// match there too, or that build calls the save damaged instead of newer.
+TEST("Sinnoh progress survives a reload and older builds still read the sector")
+{
+    const u32 oldChunkSize = 14752 - 3 * SECTOR_DATA_SIZE;
+    u32 checksum = 0, sectorsFound = 0;
+
+    StartOwnSave(SAVE_FORMAT_VERSION);
+    FlagSet(FLAG_SINNOH_BASE);
+    FlagSet(FLAG_SINNOH_BADGE_8);
+    FlagSet(TrainerIdToDefeatFlag(SINNOH_TRAINER_ID_OFFSET));
+    FlagSet(TrainerIdToDefeatFlag(MAX_TRAINERS_COUNT - 1));
+    VarSet(VAR_SINNOH_BASE, 0xFFFF);
+    VarSet(VAR_SINNOH_END, 31);
+    ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
+
+    for (u32 i = 0; i < NUM_SECTORS_PER_SLOT * NUM_SAVE_SLOTS; i++)
+    {
+        ReadFlash(i, 0, (u8 *)&gSaveDataBuffer, SECTOR_SIZE);
+        if (gSaveDataBuffer.signature != SECTOR_SIGNATURE || gSaveDataBuffer.id != SECTOR_ID_SAVEBLOCK1_END)
+            continue;
+        sectorsFound++;
+        checksum = 0;
+        for (u32 j = 0; j < oldChunkSize; j += sizeof(u32))
+            checksum += *(u32 *)&gSaveDataBuffer.data[j];
+        EXPECT_EQ((u16)((checksum >> 16) + checksum), gSaveDataBuffer.checksum);
+    }
+    EXPECT_EQ(sectorsFound, 1);
+
+    ClearSav1();
+    EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
+    EXPECT(FlagGet(FLAG_SINNOH_BASE));
+    EXPECT(HasBadge(REGION_SINNOH, 7));
+    EXPECT(!HasBadge(REGION_HOENN, 7));
+    EXPECT(FlagGet(FLAG_SINNOH_TRAINER_BASE));
+    EXPECT(FlagGet(FLAG_SINNOH_TRAINER_END));
+    EXPECT(!FlagGet(FLAG_SINNOH_TRAINER_BASE + 1));
+    EXPECT_EQ(VarGet(VAR_SINNOH_BASE), 0xFFFF);
+    EXPECT_EQ(VarGet(VAR_SINNOH_END), 31);
+}
+
+// Writing every Sinnoh id must leave the rest of the save alone, and the other way round.
+TEST("Sinnoh flags and variables share no bytes with the other regions")
+{
+    ClearSav1();
+    ClearSav3();
+    struct SaveBlock1 *before = Alloc(sizeof(*before));
+    *before = *gSaveBlock1Ptr;
+    for (u32 flag = FLAG_SINNOH_BASE; flag <= FLAG_SINNOH_TRAINER_END; flag++)
+        FlagSet(flag);
+    for (u32 var = VAR_SINNOH_BASE; var <= VAR_SINNOH_END; var++)
+        VarSet(var, 0xFFFF);
+    EXPECT_EQ(memcmp(before, gSaveBlock1Ptr, offsetof(struct SaveBlock1, sinnoh)), 0);
+    EXPECT_EQ(IndexOfByteNotEqual(&gSaveBlock3Ptr->region, 0, sizeof(gSaveBlock3Ptr->region)), sizeof(gSaveBlock3Ptr->region));
+    EXPECT_EQ(IndexOfByteNotEqual(gSaveBlock1Ptr->sinnoh.vars, 0xFF, sizeof(struct SinnohSave) - 4), sizeof(struct SinnohSave) - 4);
+    Free(before);
 }
 
 TEST("Ribbon titles set and clear on a boxed Pokemon across a flash reload")

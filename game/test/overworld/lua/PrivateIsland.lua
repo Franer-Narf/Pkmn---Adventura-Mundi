@@ -238,7 +238,7 @@ end
 
 local function explore()
   if not F.check("the 6.2 save loads in Oldale with its real wallet and open bank", arrived(2,2)
-    and B.amounts(5000,0) and F.r8(F.sb2()+S.SaveBlock2.saveVersion)==16) then return end
+    and B.amounts(5000,0) and F.r8(F.sb2()+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION) then return end
   F.check("original follower is chosen in slot 5",F.r8(F.sb2()+S.SaveBlock2.followerSlot)==5)
   F.check("fixture has Lapras, Mach Bike and Old Rod", giveLapras() and give(707) and give(709))
   flag(0x956,true) -- Hoenn Waterfall
@@ -450,7 +450,7 @@ local function chalet(mode)
   local sb2 = S.SaveBlock2
   local function protected(balance, built)
     return flag(0xDD8) and flag(0xDD9)==built and flag(0xA4A) and not flag(0xDD6)
-      and B.amounts(5000,balance) and F.r8(F.sb2()+sb2.saveVersion)==16 and F.r8(F.sb2()+sb2.followerSlot)==5
+      and B.amounts(5000,balance) and F.r8(F.sb2()+sb2.saveVersion)==S.SAVE_FORMAT_VERSION and F.r8(F.sb2()+sb2.followerSlot)==5
   end
   if not F.check("the 6.4 slot loads with island ownership and without a built chalet",
     arrived(island,0) and protected(949999999,false) and F.r8(S.gCurrentRegion)==3) then return end

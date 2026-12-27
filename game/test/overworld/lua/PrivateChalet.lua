@@ -97,7 +97,7 @@ end
 local function protected()
   local block = F.sb2()
   return B.amounts(5000,899999999) and flag(0xDD8) and flag(0xDD9) and not flag(0xDD6)
-    and F.r8(block+S.SaveBlock2.saveVersion)==16 and F.r32(block+0xF2C)==0x444E4D41
+    and F.r8(block+S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and F.r32(block+0xF2C)==0x444E4D41
     and F.r8(block+S.SaveBlock2.followerSlot)==5 and F.r8(S.gCurrentRegion)==3
 end
 

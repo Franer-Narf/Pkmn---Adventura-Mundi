@@ -1,3 +1,7 @@
+## Sinnoh: espacio propio en la partida (versión 2.5)
+
+Franer pide el 27 de diciembre de 2026 empezar la versión 2.5, repartir el trabajo entre Codex y Claude y hacerlo en ramas para poder repasarlo antes de llevarlo a `main`. Hecha la preparación de la partida guardada en `sinnoh-2.5`. [Guía](SINNOH.md)
+
 ## Boda con cualquier ayudante
 
 Pedida por Franer el 26 de diciembre de 2026, después de la v2.4. Hecha y probada en las dos ROM con las seis parejas. No se entrega ROM porque Franer no la necesita. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)

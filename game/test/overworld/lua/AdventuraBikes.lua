@@ -330,7 +330,7 @@ local function regional()
   F.idle(90)
   client.reboot_core(); F.idle(240)
   F.check("Continue preserves v16/AMND, the party and the original items and shortcut", F.boot(nil, true)
-    and F.grp() == 0 and F.mapn() == 16 and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16
+    and F.grp() == 0 and F.mapn() == 16 and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
     and F.r32(F.sb2() + 0xF2C) == 0x444E4D41 and F.r8(S.gPartiesCount) == 1
     and F.r8(S.gParties + S.Pokemon.level) == 30
     and F.itemCount(706) == 1 and F.itemCount(707) == 1 and F.itemCount(708) == 1

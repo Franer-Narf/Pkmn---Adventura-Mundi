@@ -9,7 +9,7 @@ damaged and confirm the previous generation is what a load would restore.
 import argparse
 from pathlib import Path
 
-from SavePatch import ID_SB1_START, SECTOR_DATA_SIZE, SECTOR_SIZE, Save, V
+from SavePatch import ID_SB1_START, SECTOR_DATA_SIZE, SECTOR_SIZE, SUPPORTED_VERSIONS, Save, V
 
 VAR_PLAYER_PALETTE = 0x40FC
 LOOK_OFFSET = V["SB1.vars"] + (VAR_PLAYER_PALETTE - 0x4000) * 2
@@ -19,7 +19,7 @@ FLASH_SIZE = 131072
 def check_slot(save, label):
     slot = save.slots[save.active]
     assert slot["status"] == "OK" and len(save.holder) == 14, f"{label}: {slot}"
-    assert save.sb2[V["SB2.saveVersion"]] == 16, f"{label}: version"
+    assert save.sb2[V["SB2.saveVersion"]] in SUPPORTED_VERSIONS, f"{label}: version"
     magic = V["SB2.adventuraMagic"]
     assert save.sb2[magic:magic + 4] == b"AMND", f"{label}: magic"
     assert save.u16(save.sb2, V["SB2.regionChecksum"]) == save.region_checksum(), f"{label}: region checksum"

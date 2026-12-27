@@ -49,6 +49,20 @@
 #define FLAG_JOHTO_TRAINER_END       (FLAG_JOHTO_TRAINER_BASE + JOHTO_TRAINER_FLAG_BANK_SIZE - 1) // 0x677F
 #define NUM_JOHTO_TRAINER_FLAG_BYTES (JOHTO_TRAINER_FLAG_BANK_SIZE / 8) // 32
 
+// Sinnoh story, item and badge flags (save format v17). SaveBlock3 is full, so they live in
+// SaveBlock1.sinnoh, after everything a v16 save uses. No Sinnoh map may use a flag of
+// another region.
+#define FLAG_SINNOH_BASE             0x6780 // directly above the Johto trainer bank
+#define SINNOH_FLAG_BANK_SIZE        0x500  // 1,280 flags -> SaveBlock1.sinnoh.flags[160]
+#define FLAG_SINNOH_END              (FLAG_SINNOH_BASE + SINNOH_FLAG_BANK_SIZE - 1) // 0x6C7F
+#define NUM_SINNOH_FLAG_BYTES        (SINNOH_FLAG_BANK_SIZE / 8) // 160
+
+// Sinnoh trainer defeat flags (save format v17), in SaveBlock1.sinnoh as well.
+#define FLAG_SINNOH_TRAINER_BASE     0x6C80
+#define SINNOH_TRAINER_FLAG_BANK_SIZE 0x280 // 640 flags -> SaveBlock1.sinnoh.trainerFlags[80]
+#define FLAG_SINNOH_TRAINER_END      (FLAG_SINNOH_TRAINER_BASE + SINNOH_TRAINER_FLAG_BANK_SIZE - 1) // 0x6EFF
+#define NUM_SINNOH_TRAINER_FLAG_BYTES (SINNOH_TRAINER_FLAG_BANK_SIZE / 8) // 80
+
 // Per-region gym badges (8 each). Hoenn keeps the native FLAG_BADGE01..08_GET system flags.
 // Kanto and Johto store their 8 badges in a FREE slice of their per-region bank; every badge
 // consumer goes through GetBadgeFlag()/FLAG_*_BADGE(i). Kanto badges occupy the
@@ -93,5 +107,18 @@
 #define FLAG_KANTO_CHAMPION        (FLAG_KANTO_BASE + 0x08)  // 0xA48
 #define FLAG_JOHTO_CHAMPION        (FLAG_KANTO_BASE + 0x09)  // 0xA49
 #define FLAG_HOENN_CHAMPION        (FLAG_KANTO_BASE + 0x0A)  // 0xA4A
+
+// Sinnoh badges and title take the top of the Sinnoh flag bank, like Johto's.
+// Map and gym scripts use the literal names below.
+#define FLAG_SINNOH_BADGE(i)       (FLAG_SINNOH_BASE + 0x4F8 + (i)) // i = 0..7
+#define FLAG_SINNOH_CHAMPION       (FLAG_SINNOH_BASE + 0x4F7)
+#define FLAG_SINNOH_BADGE_1        (FLAG_SINNOH_BASE + 0x4F8)
+#define FLAG_SINNOH_BADGE_2        (FLAG_SINNOH_BASE + 0x4F9)
+#define FLAG_SINNOH_BADGE_3        (FLAG_SINNOH_BASE + 0x4FA)
+#define FLAG_SINNOH_BADGE_4        (FLAG_SINNOH_BASE + 0x4FB)
+#define FLAG_SINNOH_BADGE_5        (FLAG_SINNOH_BASE + 0x4FC)
+#define FLAG_SINNOH_BADGE_6        (FLAG_SINNOH_BASE + 0x4FD)
+#define FLAG_SINNOH_BADGE_7        (FLAG_SINNOH_BASE + 0x4FE)
+#define FLAG_SINNOH_BADGE_8        (FLAG_SINNOH_BASE + 0x4FF)
 
 #endif // GUARD_CONSTANTS_REGION_FLAGS_H

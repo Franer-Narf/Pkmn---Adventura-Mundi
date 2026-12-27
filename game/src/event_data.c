@@ -75,6 +75,9 @@ STATIC_ASSERT(FLAG_KANTO_BADGE_8 < DAILY_FLAGS_START || FLAG_KANTO_BADGE_1 > DAI
 // The inline flag bank is exactly full: the top defined flag is 0x102F with FLAGS_COUNT 0x1030.
 // Adding a flag past it without growing FLAGS_COUNT would (before GetFlagPointer's bound) have
 // written into SaveBlock1.vars[]. Grow FLAGS_COUNT (and NUM_FLAG_BYTES with it) first.
+STATIC_ASSERT(FLAG_SINNOH_BASE > FLAG_JOHTO_TRAINER_END, SinnohFlagBankOverlapsJohtoTrainerBank);
+STATIC_ASSERT(FLAG_SINNOH_TRAINER_BASE > FLAG_SINNOH_END, SinnohTrainerBankOverlapsSinnohFlagBank);
+STATIC_ASSERT(VAR_SINNOH_BASE > REGION_VARS_END, SinnohVarBankOverlapsRegionVars);
 STATIC_ASSERT(FLAG_BNET_HIDDEN_SHARD_6 < FLAGS_COUNT, InlineFlagBankFull_GrowFlagsCountBeforeAddingFlags);
 
 void ClearDailyFlags(void)
@@ -206,6 +209,8 @@ u16 *GetVarPointer(u16 id)
     // Region merge: per-region story var bank, stored in SaveBlock3 (see region_vars.h).
     else if (id >= REGION_VARS_START && id <= REGION_VARS_END)
         return &gSaveBlock3Ptr->region.regionVars[id - REGION_VARS_START];
+    else if (id >= VAR_SINNOH_BASE && id <= VAR_SINNOH_END)
+        return &gSaveBlock1Ptr->sinnoh.vars[id - VAR_SINNOH_BASE];
 #if TESTING
     // Bounded above too: branch ordering routes every id >= the last real bank here in TESTING
     // builds, and sTestVars is only TEST_VARS_SIZE entries — unbounded, VarSet wrote through it.
@@ -273,6 +278,10 @@ u8 *GetFlagPointer(u16 id)
     // share a Hoenn trainer id. Stored in SaveBlock3, same pattern as the Kanto bank above.
     else if (id >= FLAG_JOHTO_TRAINER_BASE && id <= FLAG_JOHTO_TRAINER_END)
         return &gSaveBlock3Ptr->region.johtoTrainerFlags[(id - FLAG_JOHTO_TRAINER_BASE) / 8];
+    else if (id >= FLAG_SINNOH_BASE && id <= FLAG_SINNOH_END)
+        return &gSaveBlock1Ptr->sinnoh.flags[(id - FLAG_SINNOH_BASE) / 8];
+    else if (id >= FLAG_SINNOH_TRAINER_BASE && id <= FLAG_SINNOH_TRAINER_END)
+        return &gSaveBlock1Ptr->sinnoh.trainerFlags[(id - FLAG_SINNOH_TRAINER_BASE) / 8];
 #if TESTING
     // Bounded above too, same reasoning as the TESTING vars branch: sTestFlags is 1 byte.
     else if (id >= TESTING_FLAGS_START && id < TESTING_FLAGS_START + TEST_FLAGS_SIZE * 8)
@@ -338,6 +347,7 @@ u16 GetBadgeFlag(enum Region region, u8 badgeIndex)
     {
     case REGION_KANTO: return FLAG_KANTO_BADGE(badgeIndex);
     case REGION_JOHTO: return FLAG_JOHTO_BADGE(badgeIndex); // NOT bank base — see region_flags.h
+    case REGION_SINNOH: return FLAG_SINNOH_BADGE(badgeIndex);
     default:           return FLAG_BADGE01_GET + badgeIndex; // Hoenn / native
     }
 }

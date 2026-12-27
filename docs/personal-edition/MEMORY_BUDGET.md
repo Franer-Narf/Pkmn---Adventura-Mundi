@@ -1,3 +1,7 @@
+## Sinnoh: espacio propio en la partida (versión 2.5)
+
+La ROM inglesa ocupa 22.927.604 B, 272 B más. EWRAM 239.952 B, 372 B más, e IWRAM 28.220 B, sin cambios. No se ha compilado la española. [Guía](SINNOH.md)
+
 ## Boda con cualquier ayudante
 
 La ROM inglesa ocupa 22.927.332 B y la española 23.039.124 B, unos 38 KB más que la v2.4. EWRAM 239.580 B e IWRAM 28.220 B, sin cambios. [Informe](AYUDANTES.md#boda-con-cualquier-ayudante)

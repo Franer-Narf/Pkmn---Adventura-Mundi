@@ -1234,8 +1234,14 @@
 #define TRAINER_COMPANION_ETHAN                   1805
 #define JOHTO_EXT_TRAINERS_COUNT           79
 
-#define TRAINERS_COUNT_EMERALD     (JOHTO_EXT_TRAINER_ID_OFFSET + JOHTO_EXT_TRAINERS_COUNT) // 1806
-#define MAX_TRAINERS_COUNT_EMERALD TRAINERS_COUNT_EMERALD
+// Sinnoh trainers (save format v17). Their defeat flags use FLAG_SINNOH_TRAINER_BASE.
+// Use literal ids from 1806 up, for the same reason as the Johto block, and raise the count.
+#define SINNOH_TRAINER_ID_OFFSET           1806 // == JOHTO_EXT_TRAINER_ID_OFFSET + JOHTO_EXT_TRAINERS_COUNT
+#define SINNOH_TRAINERS_COUNT              0
+
+#define TRAINERS_COUNT_EMERALD     (SINNOH_TRAINER_ID_OFFSET + SINNOH_TRAINERS_COUNT)
+// Partner ids start here. The full Sinnoh bank is counted so that they do not move as trainers are added.
+#define MAX_TRAINERS_COUNT_EMERALD (SINNOH_TRAINER_ID_OFFSET + 640)
 
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD

@@ -337,7 +337,7 @@ end
 
 F.run(function()
   if not F.check("previous own save accepts Continue as v16/AMND", F.boot()
-      and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and F.r32(F.sb2() + 0xF2C) == 0x444E4D41) then
+      and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and F.r32(F.sb2() + 0xF2C) == 0x444E4D41) then
     F.finish(); return
   end
   if mode == "grants" then

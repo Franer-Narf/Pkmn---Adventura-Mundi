@@ -1,0 +1,712 @@
+# Adventura Mundi 2.5: Sinnoh. Encargo para Codex
+
+Fecha: 27 de diciembre de 2026. Commit de partida: `ecb5a409`. Rama de Codex: `sinnoh-2.5-codex`.
+
+Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los bloques **CX** y Claude, los bloques **CL**, que son los más delicados. La parte 1 dice cómo trabajar y qué hacer. La parte 2 es la guía técnica completa.
+
+## Texto para empezar
+
+Franer puede pegar esto en Codex junto con este archivo:
+
+> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Haz solo los bloques CX de la ola 1, en orden, empezando por CX-1. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a la rama `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados a Claude ni empieces la ola 2 hasta que CL-3 y CL-4 consten como terminados en `docs/personal-edition/SINNOH.md`. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
+
+---
+
+# Parte 1. Cómo trabajar
+
+## 1. Normas
+
+1. Manda `AGENTS.md`. Las decisiones S-01 a S-22 de la parte 2 son posteriores y sustituyen a lo que las contradiga, también a la norma de «tres regiones».
+2. Franer autoriza dos ramas para la versión 2.5, en lugar de la norma de usar solo `main`:
+   - `sinnoh-2.5-codex` es la de Codex. Se crea desde `sinnoh-2.5`.
+   - `sinnoh-2.5` es la de Claude. Ahí une cada bloque de Codex después de repasarlo.
+   - `main` no se toca hasta que la 2.5 esté terminada y Franer lo apruebe.
+
+   Sin force push. Antes de cada bloque, `git fetch` y `git merge` de la rama `sinnoh-2.5` del remoto, para recibir lo ya repasado. Commits pequeños que empiecen por el código del bloque, por ejemplo `CX-3: compara los Pokémon salvajes con Platino`.
+3. El repositorio es público. Sin datos personales, correos, enlaces privados, ROM ni partidas. En su lugar, «censurado».
+4. No se cambia el número de nada que ya exista: marcas, variables, entrenadores, especies, mapas, objetos ni canciones. Lo nuevo va al final de cada lista.
+5. Los repositorios de referencia solo se leen. Se citan el autor y el commit de todo lo que se traiga.
+6. No se publica ninguna versión. La 2.5 sale entera y con el visto bueno de Franer.
+7. Un dato que no se haya comprobado se escribe como «sin comprobar».
+
+## 2. Archivos reservados a Claude
+
+Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «Peticiones a Claude».
+
+- **Guardado:** `include/global.h`, `src/load_save.c`, `src/save.c`, `include/constants/global.h`.
+- **Marcas y variables:** `src/event_data.c`, `include/constants/flags.h`, `vars.h`, `region_flags.h` y `region_vars.h`.
+- **Regiones y viajes:** `include/regions.h`, `src/region_switch.c`, `src/regional_travel.c`, `src/regional_centers.c`.
+- **Combates:** `src/battle_setup.c`, `src/battle_tower.c`, `include/constants/battle_partner.h`.
+- **Pokéathlon:** `src/pokeathlon.c` y sus guiones.
+
+Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_groups.json` y `data/layouts/layouts.json` también son de Claude. En la ola 2 pasan a Codex.
+
+## 3. Reparto
+
+### Claude
+
+| Bloque | Qué hace | Depende de |
+| --- | --- | --- |
+| CL-0 | Propuesta de guion: comienzo, escenas del apartado 3.2 y final. La aprueba Franer | Nada |
+| CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
+| CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
+| CL-3 | Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn | CL-1 |
+| CL-4 | Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan | CL-2 y CL-3 |
+| CL-5 | Cuarta región en el código: viajes, centros, equipo, medallas, Vuelo y Liga (5.5) | CL-4 |
+| CL-6 | Entrada: Torre Batalla, Israel, barcos y misión de la isla (6.3) | CL-5 |
+| CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4) | Guion aprobado y mapas |
+| CL-8 | Batallas por las instalaciones (4) | CL-7 |
+| CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
+| CL-10 | Campaña automática de Sinnoh y revisión final | Todo lo anterior |
+
+### Codex, ola 1. Se puede empezar ya
+
+| Bloque | Qué hace | Termina cuando |
+| --- | --- | --- |
+| CX-1 | Este archivo ya está en `docs/personal-edition/SINNOH.md`, y esa copia es la que se actualiza. Cambia la norma de tres regiones en `AGENTS.md` y en `game/AGENTS.md`, que son iguales, y añade ahí las dos ramas de la 2.5. Anota S-01 a S-22 en `docs/personal-edition/DECISIONS.md` y la versión 2.5 en `ROADMAP.md`, sin tocar los documentos aprobados de `v3.3/` | Los dos `AGENTS.md` siguen iguales y O-12 consta como sustituida para la 2.5 |
+| CX-2 | Amplía `game/tools/verify_arceus_exclusion.py` a Dialga, Palkia, Giratina, Azelf, Uxie y Mesprit | Pasa en las dos ROM actuales y falla si se activa a propósito cualquiera de las siete familias |
+| CX-3 | Compara las tablas principales de Pokémon salvajes de la base con las de Platino, zona a zona (7.1). El resultado va a `docs/personal-edition/sinnoh/encuentros.tsv` | Están los 130 mapas, cada diferencia tiene una propuesta y no hay especies posteriores a la cuarta generación. No se cambia `wild_encounters.json` |
+| CX-4 | Prepara la lista de la Pokédex de Sinnoh a partir de la de Platino, sin los excluidos (7.2). Va a `docs/personal-edition/sinnoh/pokedex.tsv` | Cada entrada existe en el juego y sigue el orden de Platino. Se indica cuáles son legendarios opcionales |
+| CX-5 | Propone qué especie ocupa cada hueco que dejarán las 27 especies prestadas en Hoenn, Kanto y Johto (7.1). Va a `docs/personal-edition/sinnoh/huecos.tsv` | Cada hueco tiene una especie propia de su ruta. No se aplica todavía |
+| CX-6 | Hace la rotación de la Isla Privada y los encuentros al bucear (7.3) | Pasan las pruebas de la isla y los casos de abajo |
+| CX-7 | Añade a `game/tools/localization/glossary.tsv` los nombres oficiales en español de las ciudades, rutas, personajes y objetos de Sinnoh | Cada nombre lleva su fuente y no se repite ninguno |
+| CX-8 | Hace el inventario de autores de la música, los gráficos y el código de la base. Redacta los mensajes para pedir permiso a LiderMorti y a los autores del minijuego de minas | Los mensajes quedan como borrador. Los envía Franer, no Codex |
+
+**Detalles de CX-6**
+
+- De la pradera se quitan ya los nueve iniciales de Kanto, Johto y Hoenn, porque salen en sus regiones.
+- Turtwig, Chimchar y Piplup se quedan en la pradera hasta CX-13. Sin ellos la Pokédex no se puede completar mientras no haya lagos.
+- Las familias son Beldum, Bagon, Gible, Vibrava y Altaria, con sus evoluciones de la tabla actual. De lunes a sábado hay dos en la pradera y tres en las cavernas. El domingo están las cinco en las cavernas.
+- La pareja se calcula contando los días del juego que no son domingo. Cada uno de esos días entra una familia y sale otra. No se guarda nada nuevo.
+- Casos que probar: los siete días de la semana, el paso del sábado al lunes, que cada familia salga en algún momento en la pradera y un solo Pokémon a la vista, también bajo el agua.
+
+### Codex, ola 2. Cuando CL-3 y CL-4 estén terminados
+
+| Bloque | Qué hace |
+| --- | --- |
+| CX-9 | Trae el resto de los mapas con el programa de CL-3, una zona por commit: oeste, centro, este, norte, Liga y Zona de Batalla (6.1). Quedan fuera los 16 mapas del apartado 6.1 |
+| CX-10 | Quita las casetas de cada zona al traerla y recoloca a la gente que había dentro (6.2) |
+| CX-11 | Pone las tablas de Pokémon salvajes aprobadas de CX-3 y la música revisada |
+| CX-12 | Traduce los diálogos por zonas, cambia los esbirros del Equipo Galaxia por los del Team Rocket y quita los mitos y la bomba. No cambia `VAR_SINNOH_STORY` ni las marcas de la historia, que son de CL-7 |
+
+### Codex, ola 3. Cuando CL-5 esté terminado
+
+| Bloque | Qué hace |
+| --- | --- |
+| CX-13 | En un mismo commit: pone los iniciales en los lagos, los quita de la isla y aplica los huecos de CX-5. `AuditPokedex.py` debe seguir completando la Pokédex |
+| CX-14 | Pone los legendarios opcionales, con el encuentro nuevo de Manaphy y Phione (7.4) |
+| CX-15 | Mapa de la región, árboles de bayas, objetos del suelo y revanchas |
+| CX-16 | Copa de Sinnoh |
+| CX-17 | Amplía las pruebas del apartado 9 marcadas como «Añadir» y pone al día los documentos vivos |
+
+## 4. Al cerrar cada bloque
+
+1. `make modern -j8` desde `game/`. Si cambian textos o datos del juego, también la ROM en español.
+2. Las pruebas del apartado 9 que toquen lo cambiado y la exclusión de los siete Pokémon.
+3. Una línea en la tabla «Estado» de `SINNOH.md`: bloque, commit, pruebas pasadas, pruebas no hechas y espacio de ROM y de memoria.
+4. Unir lo último de `sinnoh-2.5` y subir a `sinnoh-2.5-codex`. En «Estado», el bloque queda «por repasar». Solo Claude lo marca como «repasado». Codex puede seguir con el siguiente bloque de la ola mientras tanto. Si hay conflicto con un archivo reservado, vale la versión de Claude.
+
+Un bloque de solo documentos no necesita compilar.
+
+Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador da «Permission denied», hay que ejecutar antes `chmod +x tools/mgba/mgba-rom-test`, sin subir ese cambio.
+
+## 5. Cuándo parar y preguntar
+
+- Lo pide una decisión pendiente del apartado 10.1.
+- Haría falta cambiar un archivo reservado o el tamaño de la partida guardada.
+- Falta el permiso de un autor.
+- Falla una prueba de Hoenn, Kanto o Johto que antes pasaba.
+- El guion de una escena no está aprobado por Franer.
+
+## 6. Estado
+
+| Bloque | Commit | Pruebas | Sin probar | Repaso de Claude | Notas |
+| --- | --- | --- | --- | --- | --- |
+| CL-1 y CL-2 | El primero de `sinnoh-2.5` que empieza por «CL-1» | Las de guardado, viajes, centros, revanchas y entrenadores | La partida real de Franer | No hace falta | Ya fallaba antes: `Extra Pokemon of a Leader grow…`, en `trainer_scaling.c`. ROM 22.927.604 B y EWRAM 239.952 B |
+
+## 7. Peticiones a Claude
+
+Ninguna por ahora.
+
+---
+
+# Parte 2. Guía técnica
+
+Los números de apartado que cita la parte 1 entre paréntesis son los de esta parte. La base de Sinnoh es [sinnoh-pokeemerald-expansion](https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion), en el commit `762efac5`.
+
+## 1. Alcance y objetivos
+
+Sinnoh sale en la versión 2.5, con todos los cambios juntos. Llega hasta la Liga e incluye la Zona de Batalla.
+
+1. **Región completa.** Ciudades, rutas, ocho gimnasios, la Liga con Cintia y la Zona de Batalla.
+2. **Historia propia.** El Team Rocket ocupa el lugar del Equipo Galaxia. Aqua y Magma son aliados del jugador.
+3. **Partidas conservadas.** Una partida actual carga en la versión nueva sin perder nada.
+4. **Mapas continuos.** Se pasa andando de un mapa a otro, sin casetas donde el mapa lo permita.
+5. **Dos idiomas.** Todos los textos en castellano y en inglés.
+6. **Las otras regiones, igual.** Hoenn, Kanto y Johto funcionan como ahora. Solo cambia dónde salen los Pokémon de la cuarta generación (apartado 7.1).
+7. **Los mismos sistemas.** Dificultad, banco, acompañante, viajes y guardado también valen en Sinnoh.
+
+**Queda fuera:**
+
+- El Equipo Galaxia.
+- Arceus, Dialga, Palkia, Giratina, Azelf, Uxie y Mesprit.
+- Cualquier texto que presente otra versión de la creación, también en libros, estatuas y descripciones.
+- Un Frente Batalla nuevo. Se usa el de Hoenn.
+- Los túneles multijugador del Subsuelo.
+
+**Cómo leer los datos.** «Medido» sale de compilar, contar o probar. «Estimado» es un cálculo. «Propuesto» es una recomendación que Franer todavía no ha confirmado con palabras.
+
+## 2. Decisiones
+
+Las decisiones aprobadas mandan sobre el resto del documento. Las propuestas se siguen mientras Franer no diga otra cosa.
+
+| Código | Decisión | Estado |
+| --- | --- | --- |
+| S-01 | La historia de Sinnoh se escribe de nuevo, sin el Equipo Galaxia ni mitos de la creación | Aprobada |
+| S-02 | Quedan excluidos Arceus, Dialga, Palkia, Giratina, Azelf, Uxie y Mesprit | Aprobada |
+| S-03 | Salen Regigigas, Cresselia, Darkrai, Heatran, Shaymin, Manaphy y Phione | Aprobada |
+| S-04 | Los miembros del Team Rocket que no se rindieron se reúnen en Sinnoh para recuperar su poder | Aprobada |
+| S-05 | Aqua y Magma, retirados tras lo de Rayquaza, combaten al Team Rocket y ayudan al jugador | Aprobada |
+| S-06 | Las instalaciones se disputan después en batallas periódicas sin final (apartado 4) | Aprobada |
+| S-07 | Se entra por la Zona de Batalla, invitado por Israel desde el Frente Batalla. Una misión en la isla abre el resto | Aprobada |
+| S-08 | Israel es el rival. León y Maya aparecen los dos, como ayudantes de Serbal | Aprobada |
+| S-09 | La primera versión incluye la Liga y la Zona de Batalla | Aprobada |
+| S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en la Isla Privada | Aprobada |
+| S-11 | La Zona de Batalla se une al Frente Batalla de Hoenn | Aprobada |
+| S-12 | Se parte del Sinnoh de LiderMorti, citándolo y revisando el origen de gráficos y música | Aprobada |
+| S-13 | Se quitan 14 de las 16 casetas. | Aprobada |
+| S-14 | Sinnoh tiene su copa en los torneos al ganar su Liga | Aprobada |
+| S-15 | Se puede picar en la Mina de Ciudad Pirita y en Isla Hierro, con límite diario y sin tablas | Aprobada |
+| S-16 | Un jefe nuevo dirige al Team Rocket en Sinnoh | Aprobada |
+| S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de la Isla Privada los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
+| S-18 | Al hacerlo, los Pokémon de la cuarta generación dejan de salir en Hoenn, Kanto y Johto | Aprobada |
+| S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con pruebas nuevas. Falta elegir cuáles (apartado 7.9) | Pendiente |
+| S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
+| S-21 | En la Isla Privada, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
+| S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
+
+La norma actual del proyecto limita el juego a tres regiones. La cambia el bloque CX-1.
+
+## 3. Historia
+
+El jugador llega a Sinnoh por invitación, ayuda a Serbal con la Pokédex y se une a Aqua y Magma contra el Team Rocket.
+
+### 3.1 Comienzo
+
+La idea es de Franer. Los detalles de cada escena son una propuesta que se cierra en el guion.
+
+1. **El combate.** En la Torre Batalla de Hoenn, tras varias victorias, el siguiente rival es Israel. Tiene prisa y apenas se presenta.
+2. **La invitación.** Si pierde, espera fuera. Cuenta que el puerto con la Zona de Batalla está recién terminado y que allí está su padre, Jericor.
+3. **La isla.** Jericor recibe al jugador y le propone conocer la isla y sus Pokémon antes de seguir viaje.
+4. **El profesor.** Al completar parte de la Pokédex de Sinnoh, Israel presenta a Serbal. El profesor conoce a Abedul e invita al jugador a su laboratorio.
+5. **El laboratorio.** Un barco lleva a Pueblo Arena. Allí están León y Maya. Serbal da a elegir un inicial y pide ayuda con la Pokédex.
+6. **El Team Rocket.** En Ciudad Jubileo, dos esbirros exigen a Serbal su investigación. El jugador los vence en un combate doble junto a León o Maya.
+7. **Los aliados.** Llegan Aqua y Magma, reconocen al jugador de Hoenn y lo saludan con cordialidad. Explican qué busca el Team Rocket y piden ayuda.
+8. **La aventura.** Empieza el camino de los gimnasios, con Israel como rival.
+
+### 3.2 Escenas que hay que sustituir
+
+En la base, la variable `VAR_SINNOH_STORY` marca el avance y 40 mapas la leen o la cambian. Cada escena del Equipo Galaxia que se quite necesita otra que deje la variable en el mismo valor. Si no, el camino siguiente no se abre.
+
+| Mapa de la base | Valor | Qué abre hoy | Escena nueva propuesta |
+| --- | --- | --- | --- |
+| `LakeVerity` | 7 | La llegada a Pueblo Arena, tras ver a Helio y oír a Mesprit | Se elimina. El comienzo nuevo llega a Pueblo Arena en barco y fija el valor allí |
+| `JubilifeCity` | 20 | El camino hacia el norte | Escenas 6 y 7 del comienzo |
+| `Route205_South`, `FloaromaMeadow`, `ValleyWindoworks_Indoor` | 21 y 22 | La llave de la central (`ITEM_WORKS_KEY`) y el paso al Bosque Vetusto | El Team Rocket ocupa el Valle Eólico para tener energía. Aqua ayuda a recuperarlo |
+| `EternaCity`, `EternaCity_GalacticBuilding_4F` | 25 a 28 | La tienda de bicis, al liberar a su dueño | El Team Rocket guarda allí Pokémon robados. Magma ayuda a entrar |
+| `MtCoronet_1F_South` | Desde 28 | Encuentro con Helio | Encuentro con el jefe del Team Rocket, sin combate |
+| `VeilstoneCity`, `VeilstoneCity_GalacticWarehouse` | Antes de 32 | La MO Vuelo | Se recupera un cargamento robado con León y Maya |
+| `PastoriaCity`, `ValorLakefront` | Sin valor propio | La Poción Secreta de Cintia, que aparta a los Psyduck de la Ruta 210 | Persecución de un esbirro del Team Rocket con Israel |
+| `CelesticTown_Ruins` | Sin valor propio | La MO Surf, que da la anciana | La anciana habla del pueblo y de su gente. Se quita la pintura |
+| `CanalaveCity_Library_F3` | 31 | Los tres lagos y la sede de Rocavelo | El Team Rocket ocupa los tres lagos, sin explosión (apartado 3.4) |
+| `GalacticHQ_4F`, `GalacticHQ_ControlRoom` | 32 | La Master Ball y la Columna Lanza | Asalto final junto a Aqua y Magma. Se vence al jefe |
+| `SpearPillar` | 33 | El paso de la Orilla Valor hacia la Ruta 222 y Ciudad Marina | Se elimina. El valor 33 se da al salir de la sede |
+
+### 3.3 Reglas para el guion
+
+- Aqua y Magma siempre conocen al jugador. Para entrar en el Frente Batalla hay que haber ganado la Liga de Hoenn, posterior a su historia.
+- El Team Rocket puede no haber caído todavía en Kanto y Johto. Sus frases consultan `IsRegionChampion(REGION_KANTO)` e `IsRegionChampion(REGION_JOHTO)`.
+- Cintia habla de su viaje y de sus Pokémon, nunca de mitos.
+- Los tres lagos y el Monte Corona no tienen leyendas. En cada lago sale un inicial de Sinnoh.
+- Regigigas aparece sin la leyenda de los continentes.
+- La persona que juega ya es Campeona o Campeón. Nadie la trata como novata.
+
+### 3.4 Los tres lagos sin explosión
+
+El Team Rocket ocupa los lagos para llevarse sus Pokémon raros, los iniciales de Sinnoh. No hay bomba, el Lago Valor no se vacía y nadie busca a Azelf, Uxie ni Mesprit. Franer ha aprobado este cambio de escenas.
+
+| Paso en la base | Qué ocurre hoy | Sustitución |
+| --- | --- | --- |
+| `PastoriaCity`, `Route213` | Prueban la Bomba Galaxia en el Gran Pantano | Prueban una señal de radio que atrae Pokémon. La persecución se conserva |
+| `CanalaveCity_Library_F3` | Tiembla la biblioteca y explota el Lago Valor. Fija el valor 31 | Un aviso interrumpe a Serbal: el Team Rocket ha tomado los tres lagos. Fija el mismo valor |
+| `LakeValor_Drained`, `LakeValor_Cavern` | Tres esbirros en el lago vacío y Saturno en la cueva | Los cuatro combates pasan a la orilla de `LakeValor`, que sigue con agua. Ayuda Aqua |
+| `LakeVerity` | Venus y cuatro esbirros capturan a Mesprit | Un alto mando y cuatro esbirros. Ayudan León o Maya |
+| `LakeAcuity` | Israel pierde ante Ceres, que se lleva a Uxie | Israel pierde ante un alto mando, que huye con Pokémon capturados. Magma llega tarde |
+| `VeilstoneCity` | Un esbirro pierde la llave de la sede | Igual, con la llave del Team Rocket |
+
+**Lo que no se puede perder.** El valor 31 activa las escenas de los lagos y al jefe en la sede. La escena del Lago Agudeza activa después `FLAG_SN_RECEIVED_GALACTIC_KEY`, y sin esa marca no aparece la llave de la sede. Los lagos Valor y Veraz no abren nada por sí solos en la base.
+
+**Qué se quita**
+
+- El temblor y el sonido de la explosión en la biblioteca.
+- Las cuatro marcas `FLAG_SN_LAKE_VALOR_EXPLODED` y las frases que dependen de ellas en Ciudad Canal y las tres plantas de su biblioteca.
+- Las menciones a la bomba en Ciudad Pradera, la Ruta 213, la Orilla Valor y Pueblo Caelestis.
+- El mapa `LakeValor_Drained` y las tres cuevas de los lagos. La entrada desde `ValorLakefront` lleva siempre a `LakeValor`.
+- Los libros de mitos de la biblioteca. En su lugar, libros sobre la fauna y las rutas de Sinnoh.
+
+Al terminar, los iniciales siguen saliendo en los lagos (apartado 7.3).
+
+## 4. Batallas por las instalaciones
+
+Terminada la historia, el Team Rocket y sus rivales se disputan cuatro lugares como en un «rey de la pista». El jugador puede inclinar cada batalla.
+
+El ciclo de cada instalación:
+
+1. **Día N, batalla.** Si vence el jugador, el lugar queda para sus aliados. Si no, se sortea.
+2. **Día N+1, ocupación.** Si manda el Team Rocket, el jugador puede echarlo y el lugar pasa a los aliados.
+3. **Día N+2, nueva batalla.** Desafía el bando que no ocupa el lugar.
+
+Un día del juego son 30 minutos jugados. El tiempo no avanza con la consola apagada.
+
+### 4.1 Reglas
+
+| Situación | Gana el Team Rocket | Ganan los aliados |
+| --- | --- | --- |
+| El jugador vence a los altos mandos | Nunca | Siempre |
+| El jugador no participa y lucha solo Aqua o solo Magma | 70 % | 30 % |
+| El jugador no participa y luchan Aqua y Magma juntos | 40 % | 60 % |
+
+- El jugador ayuda de dos formas: vence a los esbirros y altos mandos él solo, o combate en dobles junto a un aliado.
+- El día N+1, si manda el Team Rocket, solo el jugador puede echarlo.
+- El día N+2 desafía el bando que no ocupa el lugar.
+
+### 4.2 Detalles propuestos
+
+- **Lugares:** Valle Eólico, edificio de Ciudad Vetusta, almacén de Ciudad Rocavelo y sede de Ciudad Rocavelo.
+- **Turno:** hay una sola batalla a la vez y cambia de lugar en cada ciclo. Cada lugar conserva a su dueño hasta la siguiente.
+- **Quién lucha:** Aqua, Magma o los dos, con la misma probabilidad. Sin ayuda, el Team Rocket gana 6 de cada 10 batallas.
+- **Si el jugador pierde:** cuenta como no haber participado. Puede volver a intentarlo ese mismo día.
+- **Si pasan varios días:** el juego resuelve en orden las batallas pendientes.
+- **Aviso:** una persona en cada Centro Pokémon de Sinnoh dice dónde se lucha y quién ocupa cada lugar.
+
+### 4.3 Implementación
+
+- Usar `AdventuraTime_GetDay()` como único reloj.
+- Calcular el sorteo con el número de la partida, el lugar y el día, como las llamadas de `src/match_call.c`. Así no cambia al guardar y volver a cargar.
+- Resolver al entrar en un mapa y al continuar la partida, nunca en mitad de una escena.
+- Reutilizar los combates con aliado `multi_2_vs_2`, que ya se usan con Máximo y con Lance. Hay que añadir compañeros a `battle_partner.h`, que hoy solo tiene esos dos.
+- Borrar las marcas de derrota de los entrenadores del lugar al empezar cada batalla.
+- Guardar 12 bytes:
+
+| Campo | Tamaño | Contenido |
+| --- | --- | --- |
+| `cycleDay` | 2 bytes | Día en que empezó el ciclo |
+| `owner[4]` | 4 bytes | Dueño de cada lugar: nadie, Rocket, Aqua, Magma o Aqua y Magma |
+| `activeSite` | 1 byte | Lugar en disputa |
+| `challengers` | 1 byte | Quién lucha contra el Team Rocket |
+| `state` | 1 byte | Ciclo activo, batalla resuelta y ayuda del jugador |
+| `reserved` | 3 bytes | Reserva a cero |
+
+## 5. Base técnica
+
+Sinnoh cabe en el cartucho y en la partida guardada. Lo que no se puede hacer es copiar los archivos tal cual, porque la base reutiliza los identificadores de Hoenn.
+
+### 5.1 Punto de partida
+
+| Dato | Adventura Mundi | Base de Sinnoh |
+| --- | --- | --- |
+| Versión de pokeemerald-expansion | 1.16.4 | 1.17.0 |
+| Commit estudiado | `ecb5a409` | `762efac5` |
+| Regiones | Hoenn, Kanto y Johto | Sinnoh sobre los datos de Hoenn |
+| Mapas | 1.161 en 102 grupos | 403 de Sinnoh en 22 grupos |
+
+Las dos versiones no coinciden. Cada macro o función de la base se comprueba antes de traerla. Ejemplos propios de la base: `trainerbattle_two_trainers_sn`, `sn_walkto` y los especiales de `src/sinnoh_specials.c`.
+
+### 5.2 Memoria
+
+| Recurso | Uso actual | Con Sinnoh | Origen |
+| --- | --- | --- | --- |
+| ROM española v2.4 | 22,98 MB de 33,55 | De 25,5 a 26,5 MB | Medido y estimado |
+| EWRAM | 239.580 bytes de 262.144 | Unos 1.350 bytes más | Medido y probado |
+| Mapa más grande | Límite de 10.240 casillas | 9.506 casillas | Medido |
+| Grupos de mapas | 102 de 127 | 124 de 127 | Medido |
+
+### 5.3 Identificadores
+
+Este es el punto más delicado. De los 526 entrenadores de Sinnoh, 517 usan nombres que ya existen en Adventura Mundi. Por ejemplo, `TRAINER_DYLAN_1` es un esbirro del Equipo Galaxia en la base y un entrenador de Hoenn aquí. De las 991 marcas, 521 apuntan a otra marca, y las medallas son las de Hoenn.
+
+**Regla:** todo identificador de Sinnoh recibe un nombre y un número propios antes de entrar en el proyecto. Un programa hace el cambio de nombres y una prueba comprueba que no queda ninguno compartido.
+
+| Elemento | Dónde va | Tamaño reservado | Uso en la base |
+| --- | --- | --- | --- |
+| Marcas de historia, objetos y medallas | `FLAG_SINNOH_BASE` 0x6780 a 0x6C7F | 1.280 | 991 |
+| Marcas de entrenadores | `FLAG_SINNOH_TRAINER_BASE` 0x6C80 a 0x6EFF | 640 | 526 |
+| Variables | `VAR_SINNOH_BASE` 0xA180 a 0xA1BF | 64 | 34, con las temporales |
+| Entrenadores | A partir del 1806, al final de la lista | 640 | 526 |
+| Árboles de bayas | Banco propio | 110 | 110 |
+| Árboles y rocas que se quitan | Tabla propia | 320 | 294 |
+| Mapas, diseños, objetos y canciones | Al final de cada lista | Sin límite fijo | 403 mapas |
+
+Las tres primeras filas y los entrenadores ya están en el código. Al añadir un entrenador se sube `SINNOH_TRAINERS_COUNT`. Los árboles de bayas y los obstáculos llegan con CL-4. No se renumera nada de lo que ya existe, porque las partidas guardan esos números.
+
+### 5.4 Partida guardada
+
+Los datos nuevos van al final de dos bloques que tienen hueco. Ese hueco se guarda siempre a cero, así que una partida actual se lee como «Sinnoh sin empezar».
+
+| Bloque | Libre | Sinnoh | Contenido |
+| --- | --- | --- | --- |
+| `SaveBlock1`, estructura `SinnohSave` | 1.120 bytes | 372 bytes ahora, unos 490 al final | Marcas y variables. Después, equipo y centro de la región, batallas y minas |
+| `PokemonStorage` | 1.568 bytes | 880 bytes | 110 árboles de bayas |
+
+- **Probado:** cuatro partidas de prueba cargan igual en una ROM ampliada. Se escribieron datos, se guardaron desde el menú y se volvieron a leer. Cajas, bolsa, dinero y progreso no cambiaron.
+- **Sin probar:** la partida real de Franer y una ROM con los mapas de Sinnoh.
+- **Versión:** `SAVE_FORMAT_VERSION` ya es la 17 y acepta las partidas de la 16. La primera palabra de `SinnohSave` equilibra la suma de control. Así una ROM anterior avisa de que la partida es más nueva, en vez de darla por dañada, y no la modifica. Está probado.
+- **Campos nuevos:** se añaden al final de `SinnohSave`. No hace falta otra versión, porque ese espacio siempre se ha guardado a cero.
+- **Control:** los `STATIC_ASSERT` de `src/load_save.c` fijan la posición de los datos nuevos.
+- `SaveBlock3` está casi lleno. No se usa para Sinnoh.
+
+### 5.5 Región
+
+`REGION_SINNOH` ya existe en `include/constants/regions.h`, pero el juego no la usa. La lógica por regiones aparece en 60 archivos y 291 líneas. Hay que revisarlas todas. Las principales:
+
+| Archivo | Cambio |
+| --- | --- |
+| `include/regions.h` | `GetRegionForSectionId` devuelve Hoenn por defecto. Añadir el tramo de Sinnoh |
+| `include/constants/region_flags.h`, `region_vars.h`, `src/event_data.c` | Bancos nuevos de marcas y variables |
+| `src/battle_setup.c` | Relación entre entrenador y marca de derrota |
+| `include/global.h`, `src/regional_travel.c`, `src/regional_centers.c` | `teams[3]` y `center[3]` solo admiten tres regiones. La cuarta se guarda en `SinnohSave` |
+| `src/region_switch.c` | Acceso, región activa y Campeón de región |
+| `src/region_map.c`, `src/field_region_map.c` | Mapa de la región y destinos de Vuelo |
+| `src/story_progress.c`, `src/data/story_progress/` | Diario de Historia de Sinnoh |
+| `src/trainer_card.c`, `src/hall_of_fame.c`, `src/diploma.c` | Medallas, Liga y Pokédex de Sinnoh |
+| `src/competition.c` | Copa de Sinnoh |
+| `src/vs_seeker.c` | Revanchas |
+
+## 6. Mapas y accesos
+
+Los mapas entran por zonas, siempre al final de las listas y con sus propios gráficos.
+
+### 6.1 Mapas
+
+- La base trae 403 mapas: 55 de pueblos, ciudades y rutas, 26 zonas especiales, 86 de cuevas y edificios grandes y 236 interiores.
+- Sus 43 juegos de gráficos son nuevos o distintos de los de Hoenn con el mismo nombre. Se copian con nombre propio y no se toca ninguno de Hoenn.
+- Las conexiones entre mapas ya son continuas en el motor. No hace falta código nuevo.
+- Conviene juntar interiores pequeños en un solo grupo, para no llegar a 124 de 127 grupos.
+
+**No entran 16 mapas (propuesto):** `HallOfOrigin`, `SpearPillar`, `SendoffSpring`, `SpringPath`, los ocho de `TurnbackCave`, las tres cuevas de los lagos y `LakeValor_Drained`. Hay que cerrar las puertas que llevan a ellos.
+
+### 6.2 Casetas
+
+En 14 de las 16 casetas los mapas de los dos lados ya están conectados, alineados y con los mismos gráficos principales. Basta con abrir de 2 a 6 casillas por lado, quitar el edificio y mover a la gente que había dentro.
+
+| Caseta de la base | Une |
+| --- | --- |
+| `Route206_North` | Ciudad Vetusta y Ruta 206 |
+| `Route208_Access` | Ruta 208 y Ciudad Corazón |
+| `Route209_Access` | Ciudad Corazón y Ruta 209 |
+| `Route212_Access` | Ciudad Corazón y Ruta 212 |
+| `HearthomeCity_WestGate`, `HearthomeCity_EastGate` | Ciudad Corazón y Plaza Amistad |
+| `Route213_Access` | Ciudad Pradera y Ruta 213 |
+| `Route214_Access` | Ciudad Rocavelo y Ruta 214 |
+| `Route215_Access` | Ciudad Rocavelo y Ruta 215 |
+| `Route218_East` | Ciudad Jubileo y Ruta 218 |
+| `Route218_West` | Ruta 218 y Ciudad Canal |
+| `Route222_Access` | Ruta 222 y Ciudad Marina |
+| `Route225_Access` | Área de la Lucha y Ruta 225 |
+| `Route226_Access` | Ruta 226 y Ruta 228 |
+
+Se conservan `PastoriaCity_GreatMarshGate` (Gran Pantano) y `FightArea_FrontierGate` (Frente Batalla). Antes de quitar cada una se comprueba si pide algo para pasar, como la bici del Camino de Bicis en la Ruta 206.
+
+### 6.3 Entrada a Sinnoh
+
+1. **Aparición de Israel.** Se añade en `SetNextTowerOpponent` (`src/battle_tower.c`), antes de elegir al rival al azar. Sale en el séptimo combate de una serie individual, mientras no se le haya vencido. Si el jugador pierde, vuelve a salir en otra serie.
+2. **Invitación.** Al salir de la Torre, Israel espera en `BattleFrontier_OutsideEast`. La escena guarda la marca que abre el puerto, situado en la otra mitad del Frente Batalla.
+3. **Atajo propuesto.** Con las tres Ligas ganadas, Israel espera fuera sin necesidad de la Torre.
+4. **Acceso.** Una función `Adventura_GetSinnohAccess()`, como la de Johto, devuelve tres estados: cerrado, solo la isla o toda la región. La consultan barcos, Vuelo, Tránsito Mundial y Diario.
+5. **Misión de la isla.** Cuenta las especies atrapadas de la Pokédex de Sinnoh, también las anteriores. Al llegar al número pedido, Israel presenta a Serbal.
+6. **Barco a Pueblo Arena.** En la base, el barco de `FightArea` va a Ciudad Puntaneva. Se cambia el destino, porque llegar allí rompe el orden de los gimnasios.
+7. **Viajes normales.** Después de la primera llegada se usa el puerto de Ciudad Canal y se añade la puerta de Sinnoh en el Tránsito Mundial.
+
+## 7. Contenido
+
+### 7.1 Pokémon salvajes
+
+Los Pokémon de la cuarta generación vuelven, en líneas generales, a los lugares donde salían en Diamante, Perla y Platino. La base trae dos juegos de tablas, y solo uno sirve.
+
+| Tablas de la base (medido) | Mapas | Especies | De la quinta generación o posteriores |
+| --- | --- | --- | --- |
+| Principales | 130 | 143 | 0 |
+| Las que acaban en `_PostGame` | 123 | 434 | 170 |
+
+**Cómo se hacen**
+
+1. Partir de las tablas principales y descartar las `_PostGame`. En ellas están también los Prinplup, Empoleon y Shieldon salvajes.
+2. Comparar cada zona con las de Platino, que se pueden consultar en el proyecto [pokeplatinum](https://github.com/pret/pokeplatinum). Esta comparación no está hecha.
+3. Añadir lo que falta. Drifloon, Glameow, Stunky, Cherubi y Carnivine no salen en ninguna tabla. Burmy y Combee solo salen en los árboles de miel.
+4. Ajustar los niveles con `src/wild_scaling.c`.
+5. Pasar `test/overworld/AuditGenerationCap.py` al cerrar cada zona. Los equipos de los entrenadores y los regalos tampoco pasan de la cuarta generación.
+
+**Qué cambia en las otras regiones**
+
+Hoy salen 33 especies de la cuarta generación en estado salvaje. Seis están en la Isla Privada: los tres iniciales, Gible, Gabite y Garchomp. Las otras 27 ocupan sitios prestados en Hoenn, Kanto y Johto. Por ejemplo, Starly sale en la Ruta 29 y Shinx en la Ruta 110.
+
+- Esas 27 dejan sus sitios prestados en la misma versión en que llega Sinnoh, y sus huecos se rellenan con especies propias de cada ruta.
+- Los Pokémon que el jugador ya tenga no cambian.
+- Riolu, Spiritomb, Cranidos y Shieldon no eran salvajes en los juegos originales. Necesitan otra vía, como un huevo, un encuentro especial o fósiles. Si los fósiles dependieran solo de las minas, la fase 5 dejaría de ser opcional.
+- `AuditPokedex.py` debe confirmar que la Pokédex se sigue completando.
+
+### 7.2 Pokédex de Sinnoh
+
+La base no la trae. Se crea a partir de la de Platino, que tiene 210 entradas, sin los siete excluidos. Se define en `include/constants/pokedex.h`, igual que las de Hoenn y Kanto, y se usa para la misión de la isla.
+
+### 7.3 Iniciales
+
+Serbal ofrece Turtwig, Chimchar o Piplup en el laboratorio de Pueblo Arena. Después, los tres salen salvajes en los lagos, uno en cada lago.
+
+| Lago | Inicial propuesto | Cuándo se llega |
+| --- | --- | --- |
+| Lago Veraz | Turtwig | Al principio, desde la Ruta 201 |
+| Lago Valor | Chimchar | Hacia la mitad, cerca de Ciudad Rocavelo |
+| Lago Agudeza | Piplup | Al final, junto a Ciudad Puntaneva |
+
+- Los tres lagos tienen hierba en la base. La del Lago Agudeza no tiene tabla de Pokémon y hay que crearla.
+- Probabilidad propuesta: 10 %, la que tiene cada inicial en la hierba de la Ruta 101 de Hoenn.
+
+**Isla Privada.** Se quitan los doce iniciales de su hierba. Los otros nueve ya salen salvajes en su región: los de Hoenn en la Ruta 101, los de Kanto en la Ruta 1 y los de Johto en la Ruta 29. No se pierde ninguno.
+
+- Los de Sinnoh se quitan en la versión 2.5, la misma que añade Sinnoh. Hasta entonces la isla es el único sitio donde salen, y sin ellos la Pokédex no se puede completar.
+- Su sitio en la pradera lo ocupan los Pokémon de las cavernas, que rotan.
+- Al surfear y al pescar no cambia nada.
+- Hay que cambiar `src/data/wild_encounters.json`, `ChooseWildMonIndex_Land` y `VerifyPrivateIsland.py`. También hay que anotar en `DECISIONS.md` que esta decisión sustituye a la del 25 de diciembre de 2026.
+
+**Rotación en la isla**
+
+| Zona | Qué sale |
+| --- | --- |
+| Pradera | De lunes a sábado, dos de las cinco familias de las cavernas: Beldum, Bagon, Gible, Vibrava y Altaria. El domingo, ninguna |
+| Cavernas | Las otras tres familias. El domingo, las cinco |
+| Hierba del fondo al bucear | Dratini, Dragonair, Kingdra y Beldum. Son los que encajan bajo el agua |
+
+- La rotación es continua: cada día entra una familia y sale otra. El lunes sigue donde quedó el sábado, así que las parejas no caen siempre en el mismo día de la semana.
+- El domingo es el del juego, el que se ve en el menú de guardar. Una semana del juego son tres horas y media jugadas. Se calcula con `GetDayOfWeek()` y `AdventuraTime_GetDay()`. No ocupa espacio en la partida.
+- `PrivateIsland_Underwater` ya tiene ocho casillas de hierba que admiten encuentros. Le falta la tabla de Pokémon.
+- Se añade ese mapa a `PrivateIsland_IsWildArea`, para que también haya un solo Pokémon a la vista.
+- Todo llega junto en la versión 2.5: Sinnoh, los iniciales en los lagos y la rotación. Así no se pierde ningún Pokémon por el camino.
+
+### 7.4 Legendarios opcionales
+
+Los legendarios de Sinnoh están apagados en `include/config/species_enabled.h`. Se activan solo las familias de esta tabla. La de Manaphy incluye a Phione.
+
+| Pokémon | Mapa de la base | Estado en la base |
+| --- | --- | --- |
+| Regigigas | `SnowpointTemple_B5F` | Encuentro tras la Liga, a nivel 1 |
+| Heatran | `StarkMountain_Room3` | Encuentro tras la Liga, a nivel 50 |
+| Cresselia | `FullmoonIsland_Forest` | Encuentro tras la Liga |
+| Darkrai | `NewmoonIsland_Forest` | Encuentro tras la Liga, a nivel 50 |
+| Shaymin | `Route224` | Encuentro a nivel 30, con Oak y una losa |
+| Manaphy y Phione | Ninguno | Hay que crear el encuentro |
+
+Todos son opcionales y no cuentan para completar la Pokédex (propuesto). Sus textos no mencionan mitos.
+
+### 7.5 Entrenadores y dificultad
+
+- Los 526 entrenadores usan `src/trainer_scaling.c` y los salvajes, `src/wild_scaling.c`, con las reglas actuales de nivel, equipo y ataques.
+- Los esbirros y altos mandos del Equipo Galaxia pasan a clases del Team Rocket, que ya tienen dificultad propia.
+- El juego ya tiene gráficos de esbirros y jefes de Rocket, Aqua y Magma. Hay que crear al jefe nuevo.
+- De los 167 dibujos de personajes que usa Sinnoh, 104 no están en el juego. Entre ellos, Israel, Jericor, Serbal, León y Maya. Se añaden al final de la lista.
+
+### 7.6 Textos
+
+- La base tiene unos 425.000 caracteres de diálogo en inglés, antes de reescribir la historia.
+- El castellano va en un archivo nuevo, `localization/es/sinnoh.tsv`.
+- Después de cada zona se ejecutan `check.py` y `widths.py`, de `tools/localization/`.
+- Los nombres de personajes, ciudades y objetos siguen los oficiales en español. Se añaden a `glossary.tsv`.
+
+### 7.7 Música
+
+Faltan 32 canciones de Sinnoh. Las 47 de la carpeta original ocupan 342 KB. Hay que revisar su autoría antes de incluirlas.
+
+### 7.8 Minas
+
+- La Mina de Ciudad Pirita y el museo ya funcionan en la base. Isla Hierro solo necesita quitar al Equipo Galaxia de una sala.
+- El minijuego de picar paredes existe para el mismo motor, pero sigue en revisión y no indica licencia. Hay que pedir permiso a sus autores.
+- Se colocan paredes en la Mina de Ciudad Pirita y en Isla Hierro, con un límite diario.
+- Se quitan las tablas de los premios, porque sus textos hablan de Arceus.
+
+### 7.9 Pokéathlon
+
+La Zona de Batalla tendrá su propio Pokéathlon con pruebas nuevas. Johto conserva Saltaobstáculos y Carrera Relevos.
+
+En esas dos carreras cuenta sobre todo la Velocidad. Las pruebas de Sinnoh deberían dar valor a la Fortaleza, la Precisión y el Salto. La dificultad es una estimación a partir del código actual, `src/pokeathlon.c`, que mueve a tres corredores por calles.
+
+| Prueba | Cómo se juega con botones | Estrellas | Dificultad |
+| --- | --- | --- | --- |
+| Rompelosas, de HeartGold y SoulSilver | Pulsar A cuando la barra llega al centro para romper más losas. 30 segundos | Fortaleza, Precisión y Resistencia | Baja. Una pantalla fija |
+| Descenso Nevado, idea nueva | Bajar una pista y pasar entre banderas con arriba y abajo. A salta los montículos | Precisión, Velocidad y Salto | Baja. Aprovecha Carrera Relevos |
+| Travesía, idea nueva | Nadar en la costa, bucear con A bajo los obstáculos y subir a respirar | Resistencia y Velocidad | Media. Aprovecha Carrera Relevos |
+| Tira y Afloja, idea nueva | Pulsar L y R al ritmo para arrastrar al rival | Fortaleza y Resistencia | Baja. Una pantalla fija |
+| Botaluces, de HeartGold y SoulSilver | Saltar en una cama elástica y apuntar a las luces | Salto, Precisión y Resistencia | Media. Movimiento nuevo |
+| Atrapadiscos, de HeartGold y SoulSilver | Moverse por un muelle y saltar a por los discos | Velocidad, Salto y Fortaleza | Media. Movimiento libre |
+| Fuera del ring, Nieve cruzada, Pisacírculos, Atrapabanderas y Metegoles | Varios Pokémon moviéndose y chocando a la vez | Varias | Alta. No se recomiendan |
+
+**Propuesta:** Rompelosas y Descenso Nevado. Juntas cubren Fortaleza, Precisión y Salto, son las más sencillas y la nieve es propia de Sinnoh. Se hace una, se prueba y después la otra.
+
+- **Lugar:** el edificio al norte del Área de la Lucha, donde en los juegos originales está el Frente Batalla. Su puerta lleva en la base al Frente de Hoenn. Ese viaje pasaría al barco.
+- **Límite diario:** uno para las dos regiones, con `FLAG_DAILY_POKEATHLON_COMPETED`. Así no se duplica el premio, que llega a 30.000 al día.
+- **Código:** se aprovechan las estrellas, los rivales, los premios y las apuestas. Cada prueba nueva pide sus reglas, sus dibujos y ajustar las cuotas con carreras simuladas.
+
+## 8. Fases de desarrollo
+
+Las fases dicen cuándo está terminada cada parte. El orden del trabajo y quién lo hace están en la parte 1.
+
+### Fase 0. Preparar
+
+- [ ] Cerrar las decisiones pendientes del apartado 10.
+- [ ] Escribir el guion: comienzo, escenas del apartado 3.2, batallas y final.
+- [ ] Pedir confirmación a LiderMorti y revisar la autoría de música y gráficos.
+- [ ] Pedir permiso a los autores del minijuego de minas.
+- [ ] Cambiar la norma de «tres regiones» (bloque CX-1).
+
+**Termina cuando** Franer aprueba el guion y no queda ninguna decisión que bloquee la fase 1.
+
+### Fase 1. Prueba pequeña
+
+- [x] Crear los bancos de identificadores y `SinnohSave`, sin contenido.
+- [x] Subir el formato de guardado a la versión 17.
+- [ ] Escribir el programa que cambia los identificadores de la base por los propios.
+- [ ] Traer de Pueblo Hojaverde a Ciudad Jubileo, sus gráficos y sus interiores.
+- [ ] Quitar la caseta de la Ruta 218 en Ciudad Jubileo.
+- [ ] Probar la ROM con una copia de la partida real de Franer.
+
+**Termina cuando** la partida real carga sin cambios, se recorre la zona en los dos sentidos y Hoenn, Kanto y Johto siguen pasando sus pruebas.
+
+### Fase 2. Mapas
+
+- [ ] Traer el resto por zonas: oeste, centro, este, norte, Liga y Zona de Batalla.
+- [ ] Dejar fuera los 16 mapas del apartado 6.1 y cerrar sus entradas.
+- [ ] Quitar las otras 13 casetas.
+- [ ] Usar las tablas principales de Pokémon salvajes, completarlas según Platino y descartar las posteriores a la Liga.
+- [ ] Unir el Frente Batalla, la Zona de Batalla y Pueblo Arena por barco.
+- [ ] Añadir la música revisada.
+
+**Termina cuando** se puede recorrer toda la región sin quedarse atrapado y ninguna prueba encuentra especies fuera de límite.
+
+### Fase 3. Historia y textos
+
+- [ ] Montar el comienzo: Torre Batalla, Israel, Jericor, misión, Serbal y laboratorio.
+- [ ] Sustituir las escenas del apartado 3.2 y conservar lo que abre cada una.
+- [ ] Quitar todos los textos sobre los siete excluidos y los mitos.
+- [ ] Traducir los diálogos por zonas.
+
+**Termina cuando** la historia se completa del Frente Batalla a la Liga sin ayudas de prueba.
+
+### Fase 4. Sistemas
+
+- [ ] Viajes, Vuelo, centros, equipo de la región y mapa.
+- [ ] Medallas, Liga, Campeón, Ficha y Diario.
+- [ ] Pokédex de Sinnoh, iniciales y legendarios opcionales.
+- [ ] Dificultad, revanchas, bayas, árboles y rocas.
+- [ ] Batallas por las instalaciones.
+- [ ] Copa de Sinnoh.
+- [ ] Iniciales en los lagos, rotación en la Isla Privada y huecos de la cuarta generación rellenados en las otras regiones.
+- [ ] Pokéathlon de la Zona de Batalla.
+
+**Termina cuando** cada sistema de la lista funciona en las cuatro regiones y se conserva al guardar.
+
+### Fase 5. Minas
+
+- [ ] Adaptar el minijuego, si hay permiso.
+- [ ] Colocar las paredes y el límite diario.
+- [ ] Quitar las tablas y revisar los premios.
+
+**Termina cuando** se puede picar, guardar y volver al día siguiente. Esta fase es opcional y no retrasa la entrega.
+
+### Fase 6. Pruebas y entrega
+
+- [ ] Pasar todas las pruebas del apartado 9.
+- [ ] Jugar la región entera en la ROM en español.
+- [ ] Actualizar créditos, registro de cambios y documentos del proyecto.
+- [ ] Publicar el parche, nunca la ROM ni partidas.
+
+**Termina cuando** Franer da el visto bueno a la versión candidata.
+
+## 9. Pruebas
+
+Cada cambio compila y pasa las pruebas de su zona antes de seguir. Al cerrar una fase se pasan todas.
+
+| Qué se comprueba | Herramienta | Estado |
+| --- | --- | --- |
+| Compilación normal | `make modern -j8`, desde `game/` | Existe |
+| ROM en español para jugar | `tools/localization/build_es.py --play` | Existe |
+| Arceus excluido | `tools/verify_arceus_exclusion.py`, también con `--es` | Ampliar a los siete |
+| Límite de cuarta generación | `AuditGenerationCap.py` | Existe |
+| Pokémon salvajes de Sinnoh comparados con Platino | Prueba nueva | Crear |
+| Pokédex completable | `AuditPokedex.py` | Añadir Sinnoh |
+| Legendarios | `AuditLegends.py` | Añadir los opcionales |
+| Eventos, guiones y marcas de ocultar | `ValidateMapEvents.py`, `ValidateScripts.py`, `AuditHideFlags.py` | Existe |
+| Zonas accesibles y sin encierros | `ValidateReachability.py`, `ValidateZoneStructure.py` | Añadir Sinnoh |
+| Gráficos de los mapas | `ValidateTilesetPalettes.py`, `ValidateMetatileBounds.py` | Existe |
+| Mapa de la región y centros | `ValidateRegionMap.py`, `ValidateRegionalCenters.py` | Añadir la cuarta región |
+| Ancho de los textos | `ValidateTextWidth.py`, `widths.py` | Existe |
+| Identificadores compartidos con Hoenn | Prueba nueva | Crear |
+| Paso del guardado 16 al 17 | Prueba nueva, sobre `SavePatch.py` | Crear |
+| Ciclo de batallas | Simulación nueva | Crear |
+| Campaña de Sinnoh completa | Casos nuevos de `NativeRunner.py` en mGBA | Crear |
+| Pokéathlon de Sinnoh: premios, límite diario y apuestas | Casos nuevos de `NativeRunner.py` | Crear |
+
+Las pruebas sin ruta están en `test/overworld/`.
+
+**Casos obligatorios de la partida guardada**
+
+1. Una partida de la versión 16 carga con equipo, cajas, bolsa, dinero, medallas y Pokédex iguales.
+2. Sinnoh empieza a cero en esa partida.
+3. El progreso de Sinnoh se conserva después de guardar, apagar y cargar.
+4. Vencer a un entrenador de Sinnoh no cambia ninguna marca de Hoenn.
+5. Una ROM anterior avisa de que la partida es más nueva y no la borra.
+
+**Casos obligatorios del ciclo**
+
+1. Con el jugador ausente, el Team Rocket gana cerca del 70 % ante un equipo y cerca del 40 % ante los dos.
+2. El resultado no cambia al guardar y volver a cargar.
+3. Dejar pasar muchos días del juego no da premios repetidos ni bloquea un lugar.
+4. Ninguna ocupación cierra un gimnasio, un centro o un paso necesario.
+
+## 10. Riesgos y decisiones pendientes
+
+### 10.1 Decisiones pendientes
+
+Ninguna impide empezar la fase 0. La primera debe cerrarse antes de escribir el guion. El número de especies de la misión se elige al probar la isla.
+
+| Pendiente | Propuesta |
+| --- | --- |
+| Victorias en la Torre Batalla antes de Israel | Seis seguidas, e Israel es la séptima |
+| Especies que pide la misión de la isla | Empezar las pruebas con unas 30, contando las ya atrapadas |
+| Si Sinnoh pide las 107 capturas de Hoenn del viaje internacional | No. Basta con ser Campeón de Hoenn |
+| Premio por ayudar en las batallas | Dinero y un objeto al día por lugar |
+| Cada cuánto ayudan Aqua, Magma o los dos | Lo indicado en el apartado 4 |
+| Quitar también las cuatro casetas fáciles del juego actual (Trigal con 35, Caoba con 43, Malva con 31 y Ruta 22 con 23) | Decidirlo después de la fase 1 |
+| Qué pruebas tiene el Pokéathlon de Sinnoh | Rompelosas y Descenso Nevado. Johto conserva las dos suyas |
+| Qué inicial sale en cada lago | Turtwig en el Veraz, Chimchar en el Valor y Piplup en el Agudeza |
+
+### 10.2 Riesgos
+
+| Riesgo | Cómo se reduce |
+| --- | --- |
+| Un identificador compartido daña el progreso de Hoenn | Nombres propios desde la fase 1 y prueba automática |
+| La historia se bloquea al quitar una escena | Conservar lo que abre cada escena, según el apartado 3.2 |
+| Una partida pasada a la versión nueva no vuelve a la anterior | Aviso claro y copia del `.sav` antes de actualizar |
+| Fallos propios de la base, cuyo autor avisa de que los eventos son básicos | Prueba por zonas y partida completa en la fase 6 |
+| Diferencias entre las versiones 1.17.0 y 1.16.4 | Traer mapas y datos, y adaptar el código a mano |
+| Solo quedan tres grupos de mapas libres | Juntar interiores pequeños |
+| La memoria EWRAM ya está al 91 % | Medirla en cada fase |
+| Falta un permiso de música, gráficos o minijuego | Sustituir ese elemento o dejarlo fuera |
+
+## 11. Créditos y fuentes
+
+El autor de la base solo pide que se le cite. Su repositorio no incluye un archivo de licencia, así que conviene pedirle confirmación por escrito.
+
+- **Base de Sinnoh:** LiderMorti, [hilo de PokéCommunity](https://www.pokecommunity.com/threads/sinnoh-pokeemerald-expansion.535472/) y [repositorio](https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion).
+- **Motor:** pokeemerald-expansion, de RHH, [repositorio](https://github.com/rh-hideout/pokeemerald-expansion).
+- **Minijuego de minas:** [guía](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame) y [propuesta 6692](https://github.com/rh-hideout/pokeemerald-expansion/pull/6692).
+- **Nombres en español:** WikiDex, [Israel](https://www.wikidex.net/wiki/Israel), [León](https://www.wikidex.net/wiki/León) y [Pokédex de Sinnoh](https://www.wikidex.net/wiki/Pok%C3%A9dex_de_Sinnoh).
+- **Medidas:** hechas sobre Adventura Mundi `ecb5a409` y la base `762efac5`. Los datos marcados como estimados se vuelven a medir en la fase 1.

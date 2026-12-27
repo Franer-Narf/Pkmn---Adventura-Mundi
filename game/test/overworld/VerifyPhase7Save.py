@@ -5,7 +5,7 @@ import argparse
 from pathlib import Path
 from struct import unpack_from
 
-from SavePatch import ID_SB2, SECTOR_SIZE, Save, V, require_intact_slot
+from SavePatch import ID_SB2, SECTOR_SIZE, SUPPORTED_VERSIONS, Save, V, require_intact_slot
 
 
 def section(block, offset, size):
@@ -46,7 +46,7 @@ def verify_slot(save):
     require_intact_slot(save)
     generation = save.slots[save.active]["counter"]
     assert save.slots[save.active]["flags"].bit_count() == 14
-    assert save.sb2[V["SB2.saveVersion"]] == 16
+    assert save.sb2[V["SB2.saveVersion"]] in SUPPORTED_VERSIONS
     assert section(save.sb2, V["SB2.adventuraMagic"], 4) == b"AMND"
     assert save.u16(save.sb2, V["SB2.regionChecksum"]) == save.region_checksum()
     assert save.warp("location")[:2] == (101, 1)

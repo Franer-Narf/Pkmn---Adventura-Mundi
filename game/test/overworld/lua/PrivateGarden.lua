@@ -92,7 +92,7 @@ end
 
 local function compatible(cash, balance, generation)
   return flag(0xDD8) and flag(0xDD9) and B.amounts(cash, balance)
-    and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16
+    and F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION
     and F.r32(F.sb2() + 0xF2C) == 0x444E4D41
     and F.r8(S.gCurrentRegion) == 3 and F.r32(S.gSaveCounter) == generation
 end

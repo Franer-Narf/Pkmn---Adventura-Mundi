@@ -3,7 +3,8 @@
 
 // Adventura Mundi starts a distinct save lineage at v16. This is independent of
 // the game and design-specification versions. Older Adventura Mundi and Pokemon World saves are not loaded.
-#define SAVE_FORMAT_VERSION 16
+// v17 adds Sinnoh in space that v16 always wrote as zero, so v16 saves load as they are.
+#define SAVE_FORMAT_VERSION 17
 #define SAVE_FORMAT_LAYOUT_MIN 16
 #define ADVENTURA_SAVE_MAGIC "AMND"
 #define ADVENTURA_SAVE_MAGIC_SIZE 4

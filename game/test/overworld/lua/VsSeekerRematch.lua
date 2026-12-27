@@ -543,7 +543,7 @@ F.run(function()
   if mode == "fresh" then
     fresh()
   else
-    F.check("older own v16/AMND save loads", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == 16 and F.r32(F.sb2() + 0xF2C) == 0x444E4D41)
+    F.check("older own v16/AMND save loads", F.r8(F.sb2() + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION and F.r32(F.sb2() + 0xF2C) == 0x444E4D41)
     if phase7 then
       if not F.check("the domestic bank credits one day of 2 percent before the actual battle",phase7Interest()) then F.finish(); return end
       setRecords({}, {0x94F, 0x950, 0x951, 0x952})
