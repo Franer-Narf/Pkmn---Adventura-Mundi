@@ -132,7 +132,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 
 ## 7. Peticiones a Claude
 
-Ninguna por ahora.
+CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres españoles. [Bahía Gresca](https://www.wikidex.net/wiki/Bah%C3%ADa_Gresca) corresponde a Battle Zone y [Zona de Combate](https://www.wikidex.net/wiki/Fight_Area) a Fight Area en cuarta generación. La guía usa «Zona de Batalla» y «Área de la Lucha». No se ha modificado el guion. El glosario identifica los lugares por el índice de [PKHeX 39374235](https://github.com/kwsch/PKHeX/blob/393742353e7f679f5be8838b30acfd362e05bf98/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es.txt) y los objetos por el identificador de [PokéAPI acf7a9d3](https://github.com/PokeAPI/pokeapi/blob/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/item_names.csv) en español (7) e inglés (9).
 
 ---
 
