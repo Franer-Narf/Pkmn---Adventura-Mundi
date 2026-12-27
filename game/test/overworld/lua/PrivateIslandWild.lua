@@ -7,10 +7,10 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PrivateIslandWild"
 local B = require("bank_pc_lib")(F, S)
 
 local ISLAND, OUTSIDE, CAVERNS = 101, 0, 5
-local OWNED, HOENN_CHAMPION = 0xDD8, 0xA48
+local OWNED, HOENN_CHAMPION = 0xDD8, 0xA4A
 local OE = S.ObjectEvent
 local OWE_FIRST, OWE_LAST = 249, 252
-local SAMPLES = tonumber(os.getenv("PW_WILD_SAMPLES") or "30")
+local SAMPLES = tonumber(os.getenv("PW_WILD_SAMPLES") or "64")
 
 -- Lowest and highest level by stage, from src/wild_scaling.c.
 local BASIC, MIDDLE, LAST = { 1, 15 }, { 12, 35 }, { 30, 90 }
@@ -105,6 +105,17 @@ local function pause()
   F.idle(2)
   local remaining = F.r16(S.sRegioSpawnCooldown)
   F.check("Regio: eight seconds after spawning", remaining > 470 and remaining <= 480, "countdown=" .. remaining)
+  if not F.check("Regio: return to the meadow", B.warp(ISLAND, OUTSIDE, 43, 36)) then return end
+  local pending = F.r16(S.sRegioSpawnCooldown)
+  F.check("Regio: changing maps preserves the remaining delay",
+    pending > 0 and pending <= remaining and wild() == nil, "countdown=" .. pending)
+  local early = false
+  for _ = 1, pending do
+    F.idle(1)
+    if wild() then early = true; break end
+  end
+  F.check("Regio: no early replacement after the warp", not early)
+  F.check("Regio: spawning resumes after the delay", waitWild(2400) ~= nil)
 end
 
 local function battle(tag, map, x, y, dir, dx, dy, expected)

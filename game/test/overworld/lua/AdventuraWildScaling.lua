@@ -8,7 +8,8 @@ local mode = assert(os.getenv("PW_WILD_CASE"), "set PW_WILD_CASE")
 local scriptBuffer = S.gStringVar4 + 960
 local route101 = {[252]=15, [255]=15, [258]=15, [261]=15, [263]=15, [265]=15}
 local granite = {[41]=15, [63]=15, [74]=15, [296]=15}
-local surf = {[278]=15, [279]=75}
+-- A team averaging 5 keeps the scaled interval disjoint from the local 10–30.
+local surf = {[278]=7, [279]=7}
 local outbreakMoves = {106, 74, 267, 73} -- Existing Route 114 Nuzleaf outbreak.
 
 local function le16(bytes, value)
@@ -296,12 +297,14 @@ F.run(function()
   flag(0x949)
   for i = 0, 6 * S.Pokemon.size - 1 do F.w8(S.gParties + i, 0) end
   F.w8(S.gPartiesCount, 0)
-  createLead(30)
-  createLead(60)
+  local first, second = 30, 60
+  if mode == "surf" then first, second = 4, 6 end
+  createLead(first)
+  createLead(second)
   F.w16(S.gParties + S.Pokemon.size + S.Pokemon.hp, 0)
-  F.check("active party has average 45, including the fainted level 60",
-    F.r8(S.gParties + S.Pokemon.level) == 30
-    and F.r8(S.gParties + S.Pokemon.size + S.Pokemon.level) == 60
+  F.check("active party includes the fainted member, mean " .. (first + second) // 2,
+    F.r8(S.gParties + S.Pokemon.level) == first
+    and F.r8(S.gParties + S.Pokemon.size + S.Pokemon.level) == second
     and F.r16(S.gParties + S.Pokemon.size + S.Pokemon.hp) == 0)
 
   if mode == "owe" or mode == "swarm" then
