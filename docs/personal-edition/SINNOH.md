@@ -68,7 +68,7 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 | CX-3 | Compara las tablas principales de Pokémon salvajes de la base con las de Platino, zona a zona (7.1). El resultado va a `docs/personal-edition/sinnoh/encuentros.tsv` | Están los 130 mapas, cada diferencia tiene una propuesta y no hay especies posteriores a la cuarta generación. No se cambia `wild_encounters.json` |
 | CX-4 | Prepara la lista de la Pokédex de Sinnoh a partir de la de Platino, sin los excluidos (7.2). Va a `docs/personal-edition/sinnoh/pokedex.tsv` | Cada entrada existe en el juego y sigue el orden de Platino. Se indica cuáles son legendarios opcionales |
 | CX-5 | Propone qué especie ocupa cada hueco que dejarán las 27 especies prestadas en Hoenn, Kanto y Johto (7.1). Va a `docs/personal-edition/sinnoh/huecos.tsv` | Cada hueco tiene una especie propia de su ruta. No se aplica todavía |
-| CX-6 | Hace la rotación de la Isla Privada y los encuentros al bucear (7.3) | Pasan las pruebas de la isla y los casos de abajo |
+| CX-6 | Hace la rotación de Regio y los encuentros al bucear (7.3) | Pasan las pruebas de la isla y los casos de abajo |
 | CX-7 | Añade a `game/tools/localization/glossary.tsv` los nombres oficiales en español de las ciudades, rutas, personajes y objetos de Sinnoh | Cada nombre lleva su fuente y no se repite ninguno |
 | CX-8 | Hace el inventario de autores de la música, los gráficos y el código de la base. Redacta los mensajes para pedir permiso a LiderMorti y a los autores del minijuego de minas | Los mensajes quedan como borrador. Los envía Franer, no Codex |
 
@@ -179,18 +179,18 @@ Las decisiones aprobadas mandan sobre el resto del documento. Las propuestas se 
 | S-07 | Se entra por la Zona de Batalla, invitado por Israel desde el Frente Batalla. Una misión en la isla abre el resto | Aprobada |
 | S-08 | Israel es el rival. León y Maya aparecen los dos, como ayudantes de Serbal | Aprobada |
 | S-09 | La primera versión incluye la Liga y la Zona de Batalla | Aprobada |
-| S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en la Isla Privada | Aprobada |
+| S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en Regio | Aprobada |
 | S-11 | La Zona de Batalla se une al Frente Batalla de Hoenn | Aprobada |
 | S-12 | Se parte del Sinnoh de LiderMorti, citándolo y revisando el origen de gráficos y música | Aprobada |
 | S-13 | Se quitan 14 de las 16 casetas. | Aprobada |
 | S-14 | Sinnoh tiene su copa en los torneos al ganar su Liga | Aprobada |
 | S-15 | Se puede picar en la Mina de Ciudad Pirita y en Isla Hierro, con límite diario y sin tablas | Aprobada |
 | S-16 | Un jefe nuevo dirige al Team Rocket en Sinnoh | Aprobada |
-| S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de la Isla Privada los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
+| S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de Regio los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
 | S-18 | Al hacerlo, los Pokémon de la cuarta generación dejan de salir en Hoenn, Kanto y Johto | Aprobada |
 | S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con pruebas nuevas. Falta elegir cuáles (apartado 7.9) | Pendiente |
 | S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
-| S-21 | En la Isla Privada, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
+| S-21 | En Regio, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
 | S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
 
 La norma actual del proyecto limita el juego a tres regiones. La cambia el bloque CX-1.
@@ -456,7 +456,7 @@ Los Pokémon de la cuarta generación vuelven, en líneas generales, a los lugar
 
 **Qué cambia en las otras regiones**
 
-Hoy salen 33 especies de la cuarta generación en estado salvaje. Seis están en la Isla Privada: los tres iniciales, Gible, Gabite y Garchomp. Las otras 27 ocupan sitios prestados en Hoenn, Kanto y Johto. Por ejemplo, Starly sale en la Ruta 29 y Shinx en la Ruta 110.
+Hoy salen 33 especies de la cuarta generación en estado salvaje. Seis están en Regio: los tres iniciales, Gible, Gabite y Garchomp. Las otras 27 ocupan sitios prestados en Hoenn, Kanto y Johto. Por ejemplo, Starly sale en la Ruta 29 y Shinx en la Ruta 110.
 
 - Esas 27 dejan sus sitios prestados en la misma versión en que llega Sinnoh, y sus huecos se rellenan con especies propias de cada ruta.
 - Los Pokémon que el jugador ya tenga no cambian.
@@ -480,7 +480,7 @@ Serbal ofrece Turtwig, Chimchar o Piplup en el laboratorio de Pueblo Arena. Desp
 - Los tres lagos tienen hierba en la base. La del Lago Agudeza no tiene tabla de Pokémon y hay que crearla.
 - Probabilidad propuesta: 10 %, la que tiene cada inicial en la hierba de la Ruta 101 de Hoenn.
 
-**Isla Privada.** Se quitan los doce iniciales de su hierba. Los otros nueve ya salen salvajes en su región: los de Hoenn en la Ruta 101, los de Kanto en la Ruta 1 y los de Johto en la Ruta 29. No se pierde ninguno.
+**Regio.** Se quitan los doce iniciales de su hierba. Los otros nueve ya salen salvajes en su región: los de Hoenn en la Ruta 101, los de Kanto en la Ruta 1 y los de Johto en la Ruta 29. No se pierde ninguno.
 
 - Los de Sinnoh se quitan en la versión 2.5, la misma que añade Sinnoh. Hasta entonces la isla es el único sitio donde salen, y sin ellos la Pokédex no se puede completar.
 - Su sitio en la pradera lo ocupan los Pokémon de las cavernas, que rotan.
@@ -616,7 +616,7 @@ Las fases dicen cuándo está terminada cada parte. El orden del trabajo y quié
 - [ ] Dificultad, revanchas, bayas, árboles y rocas.
 - [ ] Batallas por las instalaciones.
 - [ ] Copa de Sinnoh.
-- [ ] Iniciales en los lagos, rotación en la Isla Privada y huecos de la cuarta generación rellenados en las otras regiones.
+- [ ] Iniciales en los lagos, rotación en Regio y huecos de la cuarta generación rellenados en las otras regiones.
 - [ ] Pokéathlon de la Zona de Batalla.
 
 **Termina cuando** cada sistema de la lista funciona en las cuatro regiones y se conserva al guardar.

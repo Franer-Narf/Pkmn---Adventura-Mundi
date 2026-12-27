@@ -3014,8 +3014,8 @@ src/scrcmd_johto_compat.c::sKenyaOtName	RUDY	RUDY
 src/scrcmd_johto_compat.c::sShuckieNickname	SHUCKIE	SHUCKIE
 src/scrcmd_johto_compat.c::sShuckieOtName	KIRK	KIRK
 src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText	Buy chalet	Comprar chalé
-src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#2	Private Island	Isla Privada
-src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#3	Buy island	Comprar isla
+src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#2	Regio	Regio
+src/script_menu.c::ScriptMenu_GetLilycoveSSTidalText#3	Buy Regio	Comprar Regio
 src/script_menu.c::sText_Other	OTHER	OTRO
 src/sliding_puzzle.c::sText_MoveQuit	{DPAD_NONE} Move {B_BUTTON} Quit	{DPAD_NONE} Mover {B_BUTTON} Salir
 src/sliding_puzzle.c::sText_MovePickUpQuit	{DPAD_NONE} Move {A_BUTTON} Pick Up {B_BUTTON} Quit	{DPAD_NONE} Mover {A_BUTTON} Coger {B_BUTTON} Salir

@@ -6,7 +6,7 @@
 
 Pedido por Franer el 24 de diciembre de 2026 como consulta previa y aprobado el mismo día: «Lo apruebo». Entra en la v1.9.
 
-Desde la v2.2 se añaden los iniciales de Sinnoh y Gible en la [Isla Privada](ISLA_PRIVADA.md#pokémon-salvajes), y desde la v2.3, [todos los demás que no son legendarios](#los-que-faltaban-v23). La Pokédex nacional tiene 479 entradas, 475 obligatorias. El resto de este informe describe la v1.9.
+Desde la v2.2 se añaden los iniciales de Sinnoh y Gible en [Regio](ISLA_PRIVADA.md#pokémon-salvajes), y desde la v2.3, [todos los demás que no son legendarios](#los-que-faltaban-v23). La Pokédex nacional tiene 479 entradas, 475 obligatorias. El resto de este informe describe la v1.9.
 
 ## Qué cambia
 
@@ -126,7 +126,7 @@ Son 27 familias y 52 Pokémon. La cifra es la frecuencia con la que salen en cad
 | Spiritomb | Fantasma y Siniestro | Plantas quinta a séptima de la Torre Pokémon, 4 % |
 | Croagunk | Veneno y Lucha | Rutas 13, 14 y 15, 10 % |
 | Chatot | Normal y Volador | Costa de las rutas 17 y 18 y Puente Unión, 10 % |
-| **Isla Privada** | | |
+| **Regio** | | |
 | Rotom | Eléctrico y Fantasma | Nevera, fregadero, cocina y armario de la casa, una de cada diez veces |
 
 - **Evoluciones.** Las demás especies se consiguen evolucionando. Riolu evoluciona de día y con amistad, Buneary con amistad, Combee solo si es hembra y Burmy en Wormadam si es hembra y en Mothim si es macho.
@@ -181,7 +181,7 @@ El suelo de la Ruta Helada tenía el comportamiento `MB_MOUNTAIN_TOP`, sin encue
 
 En negrita, los añadidos. Los niveles siguen la regla general.
 
-- **Menos frecuencia.** Solo hay un Pokémon a la vista cada vez y el siguiente tarda unos cuatro segundos, como en la Isla Privada (`IsScarceWildArea`, en `src/wild_encounter_ow.c`). La frecuencia al caminar es 3, cuando lo habitual en las cuevas es 10.
+- **Menos frecuencia.** Solo hay un Pokémon a la vista cada vez y el siguiente tarda unos cuatro segundos, como en Regio (`IsScarceWildArea`, en `src/wild_encounter_ow.c`). La frecuencia al caminar es 3, cuando lo habitual en las cuevas es 10.
 
 | Comprobación | Resultado |
 |---|---|

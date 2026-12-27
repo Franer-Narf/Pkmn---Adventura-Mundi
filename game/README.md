@@ -61,7 +61,7 @@ Transit hub**.
   flagship floor in the hub with streak and rule rooms.
 - **Pokéathlon.** Two races in a tent west of Johto's Route 35, with one paid competition a day, free training and
   betting from the stands.
-- **Private island.** An island of your own with a chalet, diving, caverns and wild Pokémon found nowhere else.
+- **Regio.** An island of your own with a chalet, diving, caverns and wild Pokémon found nowhere else.
 - **Signature items.** Leaders hand over one held item on the first rematch win, and a vendor trades more
   for Shards.
 - **World Championship.** A 15-trainer bracket of champions, open after all three Leagues.

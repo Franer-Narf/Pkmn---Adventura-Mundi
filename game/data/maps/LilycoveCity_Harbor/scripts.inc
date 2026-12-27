@@ -705,11 +705,10 @@ LilycoveCity_Harbor_Text_PrivateIslandQuote:
 	.string "Price: ¥{STR_VAR_1}\n"
 	.string "Cash: ¥{STR_VAR_2}\l"
 	.string "Bank balance: ¥{STR_VAR_3}\p"
-	.string "Would you like to buy\n"
-	.string "PRIVATE ISLAND?$"
+	.string "Would you like to buy Regio?$"
 
 LilycoveCity_Harbor_Text_PrivateIslandPurchased:
-	.string "PRIVATE ISLAND is now yours!\p"
+	.string "Regio is now yours!\p"
 	.string "You can sail there from this harbor\n"
 	.string "free of charge.$"
 
@@ -734,10 +733,10 @@ LilycoveCity_Harbor_Text_ChaletQuote:
 LilycoveCity_Harbor_Text_ChaletPurchased:
 	.string "The chalet has been built!\p"
 	.string "You'll see it on your next trip\n"
-	.string "to PRIVATE ISLAND.$"
+	.string "to Regio.$"
 
 LilycoveCity_Harbor_Text_PrivateIslandTrip:
-	.string "Set sail for PRIVATE ISLAND?$"
+	.string "Set sail for Regio?$"
 
 LilycoveCity_Harbor_Text_WhereWouldYouLikeToGo:
 	.string "Then, where would you like to go?$"

@@ -789,8 +789,8 @@ const u8 *ScriptMenu_GetLilycoveSSTidalText(u8 row)
     if (selection == SSTIDAL_SELECTION_PRIVATE_ISLAND)
     {
         if (FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED))
-            return COMPOUND_STRING("Private Island");
-        return COMPOUND_STRING("Buy island");
+            return COMPOUND_STRING("Regio");
+        return COMPOUND_STRING("Buy Regio");
     }
 
     return sLilycoveSSTidalDestinations[selection];

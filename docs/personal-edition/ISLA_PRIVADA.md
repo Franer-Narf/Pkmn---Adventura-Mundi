@@ -1,4 +1,4 @@
-# Isla Privada — Revisión de la isla y la casa
+# Regio — Revisión de la isla y la casa
 
 La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado. La isla conserva su tamaño y gana una ruta de buceo, cavernas y cima. La parcela es más amplia y tiene un muro de piedra.
 
