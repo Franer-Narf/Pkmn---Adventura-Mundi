@@ -130,6 +130,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-5 | `b2d78f95` | 98 posiciones en 85 mapas, 27 especies contando las dos formas de Shellos juntas. Cada sustituto activo en la misma tabla y método. JSON intacto | Aplicación y completitud tras traslado en CX-13 · solo documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 | CX-6 | `1c7e884d` | make modern -j8 y ES --play, exclusión EN/ES, AuditGenerationCap, AuditPokedex 475/475, VerifyPrivateIsland, 7/7 pruebas C en mGBA (36 días y límite visible), Surf y pesca idénticos | Sin recorrido manual ni partida real | por repasar | [Rotación](sinnoh/isla.md). ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B (+76), IWRAM 28.228 B. Sin cambios de guardado |
 | CX-7 | `ff50a568` | 175 entradas con fuente y sin duplicados nuevos en ambos idiomas, rutas 201–230, check.py, make modern -j8 y exclusión EN/ES | Sin diálogos ni cambios en la ROM española. Se reutilizó la de CX-6 | por repasar | ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B, IWRAM 28.228 B. Diferencias de topónimos en Peticiones |
+| CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 
 ## 7. Peticiones a Claude
 
