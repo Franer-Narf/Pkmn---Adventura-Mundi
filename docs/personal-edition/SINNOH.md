@@ -125,6 +125,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CL-1 y CL-2 | El primero de `sinnoh-2.5` que empieza por «CL-1» | Las de guardado, viajes, centros, revanchas y entrenadores | La partida real de Franer | No hace falta | Ya fallaba antes: `Extra Pokemon of a Leader grow…`, en `trainer_scaling.c`. ROM 22.927.604 B y EWRAM 239.952 B |
 | CX-1 | `56bc1a0d` | Guías idénticas, adjunto cotejado antes del registro, 22 decisiones iguales, O-12 sustituida y S-19 pendiente, git diff --check | Compilación y ROM exentas por ser documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 | CX-2 | `0a68ae90` | make modern -j8, build_es.py --play, exclusión EN/ES, 7 activaciones en memoria, 27 registros, textos, check.py, widths.py y AuditGenerationCap EN | Sin partida manual ni recompilar familias activadas | por repasar | ROM EN/ES 22.929.952/23.023.496 B, EWRAM 239.948 B, IWRAM 28.228 B. GCC 14.2.1, compresSmol local de RHH 3796c722. Sin cambio de guardado |
+| CX-3 | `91d6d45f` | 130 mapas únicos con propuesta, 143 especies base, 152 en Platino, límite IV y S-02, JSON intacto | Equivalencia física de salas y pruebas en juego pendientes · solo documentación (§4) | por repasar | Sin cambios en ROM, RAM ni guardado |
 
 ## 7. Peticiones a Claude
 
