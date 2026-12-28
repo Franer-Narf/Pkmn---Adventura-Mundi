@@ -138,6 +138,10 @@ La regla aprobada por Franer el 22 de diciembre de 2026, con los intervalos ajus
 
 La experiencia elegida por Franer está en el juego. La revisión intensa de la ROM española está terminada: los textos están leídos y corregidos, las tres regiones se completan en español y los 415 recorridos obligatorios pasan. Falta la prueba en partida. [Revisión del español](REVISION_ESPANOL.md)
 
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+Hechos en la rama `romance-2.5`, sobre `sinnoh-2.5`, para los seis ayudantes y los dos nombres propios. Faltan Maya y León, los lugares de Sinnoh y los sitios nuevos de Regio, que dependen de sus mapas, y la prueba de Franer en partida. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
 ## Encuentros con los ayudantes de los profesores
 
 Los encuentros aprobados por Franer el 22 de diciembre de 2026 están en el juego, en las dos ROM. Falta su prueba en partida. [Informe](AYUDANTES.md)

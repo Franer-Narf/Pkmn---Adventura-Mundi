@@ -1,3 +1,7 @@
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+Los ayudantes aparecen cada 1 a 3 días del juego y en nueve lugares más de Hoenn, Kanto y Johto. Cada uno tiene el triple de conversaciones de amistad, de pareja y de casados, que no se repiten hasta haberlas oído todas, y frases para la noche, la lluvia y la vuelta de un viaje. Lo que hace falta para la pulsera, el atardecer y la boda no cambia. «censurada» habla ya con su propia voz. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
 ## 2.5 · Tipo en los combates y pista del Pokéathlon
 
 Aspecto aprobado por Franer. Al elegir un ataque, los iconos de tipo ya no quedan detrás de la barra del Pokémon: van en la línea del nombre, pegados al nivel. Además se ven enteros. Frente a la Carpa Pokéathlon, las tres calles de la entrada quedan centradas con la puerta. No cambia el guardado. [Informe y pruebas](TIPO_Y_PISTA.md)
