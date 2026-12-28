@@ -1,6 +1,6 @@
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
-Compiladas ambas ROM sobre los cambios de A01, A03, A05, A10 y A12. Los comandos de construcción siguen vigentes. El informe recoge los SHA-256 de los binarios y mapas locales. [Informe y pruebas](AJUSTES_2_5.md).
+Compiladas ambas ROM sobre los cambios de A01, A03, A05, A10 y A12. Los comandos de construcción siguen vigentes. Los [SHA-256 de la revisión de A10 a ×0,3](EXPERIENCIA.md) sustituyen a los de la entrega inicial. [Informe y pruebas](AJUSTES_2_5.md).
 
 ## El juego termina en la 4.ª generación
 

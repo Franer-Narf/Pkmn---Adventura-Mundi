@@ -12,7 +12,7 @@ local trainerExpPercent = 45 -- B_TRAINER_EXP_PERCENT
 local keyExpPercent = 65 -- B_KEY_TRAINER_EXP_PERCENT
 local calvin, roxanne = 318, 265
 local function reduced(previous)
-  return previous == 0 and 0 or math.max(1, previous * 4 // 5)
+  return previous == 0 and 0 or math.max(1, previous * 30 // 100)
 end
 
 local experienceMask = (1 << 21) - 1
@@ -147,7 +147,7 @@ local function verifyTrainer(tag, trainerId, percent, lead, bench)
   if not F.check(tag .. ": real trainer battle won", fought and returned and F.outcome() == 1,
     string.format("fought=%s returned=%s outcome=%d", fought, returned, F.outcome())) then return end
   local leadDelta, benchDelta = experience(lead) - leadBefore, experience(bench) - benchBefore
-  F.check(tag .. ": participant and observer get 80% after scaling at " .. percent .. "%",
+  F.check(tag .. ": participant and observer get 30% after scaling at " .. percent .. "%",
     foes > 0 and leadDelta == leadExpected and benchDelta == benchExpected,
     string.format("foes=%d actual=%d/%d expected=%d/%d", foes, leadDelta, benchDelta, leadExpected, benchExpected))
 end

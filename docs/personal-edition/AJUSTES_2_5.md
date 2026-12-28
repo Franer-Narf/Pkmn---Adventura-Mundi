@@ -1,5 +1,7 @@
 # Correcciones, dificultad y escalado de la 2.5
 
+> **Actualización de A10.** El factor final vigente es ×0,3. Los resultados y hashes de este informe corresponden a la entrega inicial con ×0,8 en `68ea9bcd`. Véase la [validación del nuevo factor](EXPERIENCIA.md).
+
 ## Resultado por subtarea
 
 Base `c7b8337b` de `sinnoh-2.5-codex`. Se revisaron las implementaciones existentes y las reglas de la 2.5 antes de modificar el código. Los cinco cambios afectan a RF-07, RF-08, RF-11, RF-18 y RF-21, con controles de RF-02 y RF-15. No incluyen fusiones, etiquetas, cambios del equipo de entrenadores ni rediseño de Regio.

@@ -3881,7 +3881,7 @@ static
 #endif
 u32 ReduceBattleExp(u32 award)
 {
-    return award == 0 ? 0 : max(1u, award * 4 / 5);
+    return award == 0 ? 0 : max(1u, award * 3 / 10);
 }
 
 static void Cmd_getexp(void)
