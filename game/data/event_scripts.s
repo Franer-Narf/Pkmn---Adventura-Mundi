@@ -2148,6 +2148,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/text/rival_variant.inc"
 	.include "data/text/wedding.inc"
 	.include "data/text/companions_more.inc"
+	.include "data/text/companions_sinnoh.inc"
 	.include "data/scripts/cable_club.inc"
 	.include "data/text/cable_club.inc"
 	.include "data/scripts/contest_hall.inc"

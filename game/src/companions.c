@@ -21,7 +21,7 @@
 #include "constants/vars.h"
 #include "constants/weather.h"
 
-// The young assistants of Birch, Oak and Elm. Each save meets the three of the other gender: they
+// The young assistants of Birch, Oak, Elm and Rowan. Each save meets the ones of the other gender: they
 // turn up now and then in quiet places, and the player can give one of them the Twin Bracelet.
 
 #define FIRST_ENCOUNTER_DAYS 2
@@ -55,6 +55,7 @@ enum CompanionId
     COMPANION_HOENN,
     COMPANION_KANTO,
     COMPANION_JOHTO,
+    COMPANION_SINNOH,
     COMPANIONS_COUNT,
 };
 
@@ -125,22 +126,24 @@ STATIC_ASSERT(ARRAY_COUNT(sPlaces) - FIRST_PLACES == COMPANION_TEXT_GREET_FLOARO
 STATIC_ASSERT(ARRAY_COUNT(sPlaces) < 32, PlaceFitsInItsBits);
 
 // In the order of gCompanionTexts: companions of a male player and then of a female player.
+// HasMet keeps Dawn and Lucas away until Sinnoh brings their sprites, outfits and rosters. The last
+// column of these three tables only holds their place.
 static const u16 sGraphics[] =
 {
-    OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL,
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL, OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL,
+    OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL,
+    OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL, OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL,
 };
 
 static const u16 sWeddingGraphics[] =
 {
-    OBJ_EVENT_GFX_WEDDING_MAY, OBJ_EVENT_GFX_WEDDING_LEAF, OBJ_EVENT_GFX_WEDDING_LYRA,
-    OBJ_EVENT_GFX_WEDDING_BRENDAN, OBJ_EVENT_GFX_WEDDING_RED, OBJ_EVENT_GFX_WEDDING_ETHAN,
+    OBJ_EVENT_GFX_WEDDING_MAY, OBJ_EVENT_GFX_WEDDING_LEAF, OBJ_EVENT_GFX_WEDDING_LYRA, OBJ_EVENT_GFX_WEDDING_LYRA,
+    OBJ_EVENT_GFX_WEDDING_BRENDAN, OBJ_EVENT_GFX_WEDDING_RED, OBJ_EVENT_GFX_WEDDING_ETHAN, OBJ_EVENT_GFX_WEDDING_ETHAN,
 };
 
 static const u8 sBattles[] =
 {
-    COMPANION_BATTLE_MAY, COMPANION_BATTLE_LEAF, COMPANION_BATTLE_LYRA,
-    COMPANION_BATTLE_BRENDAN, COMPANION_BATTLE_RED, COMPANION_BATTLE_ETHAN,
+    COMPANION_BATTLE_MAY, COMPANION_BATTLE_LEAF, COMPANION_BATTLE_LYRA, COMPANION_BATTLE_LYRA,
+    COMPANION_BATTLE_BRENDAN, COMPANION_BATTLE_RED, COMPANION_BATTLE_ETHAN, COMPANION_BATTLE_ETHAN,
 };
 
 static const struct
@@ -249,7 +252,7 @@ static bool32 HasMet(enum CompanionId companion)
     case COMPANION_HOENN: return TRUE;
     case COMPANION_KANTO: return FlagGet(FLAG_COMPANION_MET_KANTO);
     case COMPANION_JOHTO: return FlagGet(FLAG_COMPANION_MET_JOHTO);
-    default:              return FALSE;
+    default:              return FALSE; // COMPANION_SINNOH, until the meeting in Sandgem Town has a flag
     }
 }
 

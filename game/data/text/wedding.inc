@@ -1860,6 +1860,42 @@ gCompanionWeddingTexts::
 	.4byte Wedding_Text_Lyra_Away4
 	.4byte Wedding_Text_Lyra_Vows
 	.4byte Wedding_Text_Later
+	@ Dawn
+	.4byte Companion_Text_Dawn_Invite
+	.4byte Companion_Text_Dawn_Hint
+	.4byte Companion_Text_Dawn_Summit
+	.4byte Companion_Text_Dawn_Proposal
+	.4byte Companion_Text_Dawn_No
+	.4byte 0
+	.4byte Companion_Text_Dawn_Accept
+	.4byte Companion_Text_Dawn_Home
+	.4byte Companion_Text_Dawn_Married1
+	.4byte Companion_Text_Dawn_Married2
+	.4byte Companion_Text_Dawn_Married3
+	.4byte Companion_Text_Dawn_Married4
+	.4byte Companion_Text_Dawn_Married5
+	.4byte Companion_Text_Dawn_Married6
+	.4byte Companion_Text_Dawn_Married7
+	.4byte Companion_Text_Dawn_Married8
+	.4byte Companion_Text_Dawn_GoodbyeMarried1
+	.4byte Companion_Text_Dawn_GoodbyeMarried2
+	.4byte Companion_Text_Dawn_GoodbyeMarried3
+	.4byte Companion_Text_Dawn_GoodbyeMarried4
+	.4byte Companion_Text_Dawn_AgainMarried1
+	.4byte Companion_Text_Dawn_AgainMarried2
+	.4byte Companion_Text_Dawn_AgainMarried3
+	.4byte Companion_Text_Dawn_AtHome1
+	.4byte Companion_Text_Dawn_AtHome2
+	.4byte Companion_Text_Dawn_AtHome3
+	.4byte Companion_Text_Dawn_AtHome4
+	.4byte Companion_Text_Dawn_AtHome5
+	.4byte Companion_Text_Dawn_AtHome6
+	.4byte Companion_Text_Dawn_Away1
+	.4byte Companion_Text_Dawn_Away2
+	.4byte Companion_Text_Dawn_Away3
+	.4byte Companion_Text_Dawn_Away4
+	.4byte Companion_Text_Dawn_Vows
+	.4byte Wedding_Text_Later
 	@ Brendan
 	.4byte Wedding_Text_Brendan_Invite
 	.4byte Wedding_Text_Brendan_Hint
@@ -1967,6 +2003,42 @@ gCompanionWeddingTexts::
 	.4byte Wedding_Text_Ethan_Away3
 	.4byte Wedding_Text_Ethan_Away4
 	.4byte Wedding_Text_Ethan_Vows
+	.4byte Wedding_Text_Later
+	@ Lucas
+	.4byte Companion_Text_Lucas_Invite
+	.4byte Companion_Text_Lucas_Hint
+	.4byte Companion_Text_Lucas_Summit
+	.4byte Companion_Text_Lucas_Proposal
+	.4byte Companion_Text_Lucas_No
+	.4byte 0
+	.4byte Companion_Text_Lucas_Accept
+	.4byte Companion_Text_Lucas_Home
+	.4byte Companion_Text_Lucas_Married1
+	.4byte Companion_Text_Lucas_Married2
+	.4byte Companion_Text_Lucas_Married3
+	.4byte Companion_Text_Lucas_Married4
+	.4byte Companion_Text_Lucas_Married5
+	.4byte Companion_Text_Lucas_Married6
+	.4byte Companion_Text_Lucas_Married7
+	.4byte Companion_Text_Lucas_Married8
+	.4byte Companion_Text_Lucas_GoodbyeMarried1
+	.4byte Companion_Text_Lucas_GoodbyeMarried2
+	.4byte Companion_Text_Lucas_GoodbyeMarried3
+	.4byte Companion_Text_Lucas_GoodbyeMarried4
+	.4byte Companion_Text_Lucas_AgainMarried1
+	.4byte Companion_Text_Lucas_AgainMarried2
+	.4byte Companion_Text_Lucas_AgainMarried3
+	.4byte Companion_Text_Lucas_AtHome1
+	.4byte Companion_Text_Lucas_AtHome2
+	.4byte Companion_Text_Lucas_AtHome3
+	.4byte Companion_Text_Lucas_AtHome4
+	.4byte Companion_Text_Lucas_AtHome5
+	.4byte Companion_Text_Lucas_AtHome6
+	.4byte Companion_Text_Lucas_Away1
+	.4byte Companion_Text_Lucas_Away2
+	.4byte Companion_Text_Lucas_Away3
+	.4byte Companion_Text_Lucas_Away4
+	.4byte Companion_Text_Lucas_Vows
 	.4byte Wedding_Text_Later
 
 gCompanionPersonalWeddingTexts::

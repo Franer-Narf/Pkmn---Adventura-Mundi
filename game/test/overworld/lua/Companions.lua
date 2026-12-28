@@ -833,7 +833,7 @@ local function columnsOf(texts, who, count, first, seen, line)
   for i = 0, count - 1 do if F.r32(texts + (who * count + i) * 4) == line then seen[first + i] = true end end
 end
 local function listen(tag, gender)
-  local who, seen, last, back = gender * 3, {}, nil, false
+  local who, seen, last, back = gender * 4, {}, nil, false
   F.press("A", 2)
   for _ = 1, 1500 do
     F.idle(2)

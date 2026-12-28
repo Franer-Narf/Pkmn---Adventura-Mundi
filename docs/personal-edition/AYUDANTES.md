@@ -56,11 +56,13 @@ Puntos A06, A07, A08, A09 y A17 de la 2.5. Franer aprobó la propuesta entera el
 - **Voces.** Cada ayudante conserva la suya. «censurada» deja de usar las frases de Aura: escribe y dibuja, es más alegre y tiene sus propios saludos.
 - **Tono.** Todo es cariño. Los besos y las frases de deseo solo aparecen después de la boda, que sucede «años después, ya mayores».
 
-Quedan para cuando estén sus mapas: seis lugares de Sinnoh y seis sitios de Regio y del chalet (playa, cima, huerto, comedor, sofá y dormitorio). Sus saludos ya están escritos para los ocho personajes. También quedan Maya y León, los ayudantes de Sinnoh.
+Quedan para cuando estén sus mapas: seis lugares de Sinnoh y seis sitios de Regio y del chalet (playa, cima, huerto, comedor, sofá y dormitorio). Sus saludos ya están escritos. Maya y León tienen los textos escritos, pero aún no aparecen.
+
+**Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena, sus dibujos, sus equipos y sus trajes de boda, que Franer verá antes de que entren. Mientras tanto, sus columnas en `sGraphics`, `sWeddingGraphics` y `sBattles` solo guardan el sitio.
 
 Cómo está hecho:
 
-- `gCompanionMoreTexts`, en `data/text/companions_more.inc`, tiene una fila por ayudante y dos más para los nombres propios. Sus 94 columnas siguen la numeración de `COMPANION_TEXT_*`.
+- `gCompanionMoreTexts`, en `data/text/companions_more.inc`, tiene una fila por ayudante, con los de Sinnoh, y dos más para los nombres propios. Sus 94 columnas siguen la numeración de `COMPANION_TEXT_*`.
 - `VAR_COMPANION_EXTRA` (`0x40B8`) guarda en qué vuelta va cada conversación y los bits altos que necesitan Sinnoh y los lugares nuevos (`struct CompanionExtra`).
 - Las conversaciones de amistad y de casados salen en orden, primero las que ya había. En los pasos hacia el atardecer y la petición, el número de la partida elige cuál de las tres versiones de cada paso sale antes.
 - `GetWeatherOfTheDay()`, en `src/field_weather_effect.c`, dice qué tiempo toca en Regio aunque la charla sea dentro de la casa.
@@ -70,15 +72,17 @@ Cómo está hecho:
 | `places`: los 21 lugares, su paleta, la charla y el siguiente encuentro | 189/189 con chico y con chica | 189/189 con chico y con chica |
 | `rounds`: cantidades, orden, ninguna repetición, noche, lluvia y vuelta | 22/22 con chico y con chica | 22/22 con chico y con chica |
 | `bracelet`: de la pulsera a la pareja en la isla | 108/108 con chico y con chica | 108/108 con chico |
-| `wedding`: las bodas | 175/175 con chico y con chica | 175/175 con chica |
+| `wedding`: las bodas | 175/175 con chico y con chica | 175/175 con chico y con chica |
 | `variant`: los nombres propios | 66/66 con chico y con chica | 66/66 con chico y con chica |
 | `gate`, `actions`, `nobody`, `egg`, `pallet`, `newbark` y `oldsave` | Pasan todos | No repetidos |
-| `check.py` y `widths.py` | | PASS, 704 textos nuevos y 32 reescritos |
+| Con los textos de Maya y León dentro: `places`, `rounds`, `bracelet`, `wedding`, `variant`, `pallet`, `newbark` y `oldsave` | Pasan todos | `rounds`, `wedding` y `variant`, pasan |
+| Prueba suelta con Maya o León como pareja, forzada desde fuera: cinco charlas de pareja, veinticuatro de casados, noche, lluvia, vuelta y ocho despedidas | 8/8 con cada uno | No repetida |
+| `check.py` y `widths.py` | | PASS, 704 textos nuevos, 32 reescritos y 320 de Maya y León |
 | `validate-host.py`, `VerifyPrivateIsland.py` y exclusión de Arceus | 45/45, PASS y PASS | PASS la última |
 
 Sin comprobar: una partida real de una versión anterior, y la opinión de una persona sobre los textos dentro del juego.
 
-La ROM inglesa ocupa 23.141.476 B y la española 23.250.880 B. EWRAM 240.032 B e IWRAM 28.220 B, sin cambios.
+La ROM inglesa ocupa 23.186.344 B y la española 23.294.704 B. EWRAM 240.032 B e IWRAM 28.220 B, sin cambios.
 
 ## Versión con nombre propio
 

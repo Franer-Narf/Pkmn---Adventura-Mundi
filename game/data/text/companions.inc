@@ -1826,6 +1826,61 @@ gCompanionTexts::
 	.4byte Companion_Text_Lyra_SunsetNo
 	.4byte Companion_Text_Lyra_SunsetYes
 	.4byte Companion_Text_Lyra_SunsetEnd
+	@ Dawn
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetAbroad
+	.4byte Companion_Text_Dawn_GreetIsland1
+	.4byte Companion_Text_Dawn_GreetIsland2
+	.4byte Companion_Text_Dawn_GreetIsland3
+	.4byte Companion_Text_Dawn_GreetHome1
+	.4byte Companion_Text_Dawn_GreetHome2
+	.4byte Companion_Text_Dawn_GreetHome3
+	.4byte Companion_Text_Dawn_Friend1
+	.4byte Companion_Text_Dawn_Friend2
+	.4byte Companion_Text_Dawn_Friend3
+	.4byte Companion_Text_Dawn_Friend4
+	.4byte Companion_Text_Dawn_Special1
+	.4byte Companion_Text_Dawn_Special2
+	.4byte Companion_Text_Dawn_Special3
+	.4byte Companion_Text_Dawn_Special4
+	.4byte Companion_Text_Dawn_Special5
+	.4byte Companion_Text_Dawn_Together1
+	.4byte Companion_Text_Dawn_Together2
+	.4byte Companion_Text_Dawn_Together3
+	.4byte Companion_Text_Dawn_Together4
+	.4byte Companion_Text_Dawn_Together5
+	.4byte Companion_Text_Dawn_Congratulations
+	.4byte Companion_Text_Dawn_Bracelet
+	.4byte Companion_Text_Dawn_AskBattle
+	.4byte Companion_Text_Dawn_AcceptBattle
+	.4byte Companion_Text_Dawn_DeclineBattle
+	.4byte Companion_Text_Dawn_Defeat
+	.4byte Companion_Text_Dawn_AfterBattle
+	.4byte Companion_Text_Dawn_Gift
+	.4byte Companion_Text_Dawn_BagFull
+	.4byte Companion_Text_Dawn_Again
+	.4byte Companion_Text_Dawn_GoodbyeFriend
+	.4byte Companion_Text_Dawn_GoodbyeSpecial
+	.4byte Companion_Text_Dawn_GoodbyeInvite
+	.4byte Companion_Text_Dawn_GoodbyeTogether1
+	.4byte Companion_Text_Dawn_GoodbyeTogether2
+	.4byte Companion_Text_Dawn_GoodbyeTogether3
+	.4byte 0
+	.4byte 0
+	.4byte Companion_Text_Dawn_SunsetAsk
+	.4byte Companion_Text_Dawn_SunsetNo
+	.4byte Companion_Text_Dawn_SunsetYes
+	.4byte Companion_Text_Dawn_SunsetEnd
 	@ Brendan
 	.4byte Companion_Text_Brendan_GreetRoute104
 	.4byte Companion_Text_Brendan_GreetVerdanturf
@@ -1991,11 +2046,68 @@ gCompanionTexts::
 	.4byte Companion_Text_Ethan_SunsetNo
 	.4byte Companion_Text_Ethan_SunsetYes
 	.4byte Companion_Text_Ethan_SunsetEnd
+	@ Lucas
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetAbroad
+	.4byte Companion_Text_Lucas_GreetIsland1
+	.4byte Companion_Text_Lucas_GreetIsland2
+	.4byte Companion_Text_Lucas_GreetIsland3
+	.4byte Companion_Text_Lucas_GreetHome1
+	.4byte Companion_Text_Lucas_GreetHome2
+	.4byte Companion_Text_Lucas_GreetHome3
+	.4byte Companion_Text_Lucas_Friend1
+	.4byte Companion_Text_Lucas_Friend2
+	.4byte Companion_Text_Lucas_Friend3
+	.4byte Companion_Text_Lucas_Friend4
+	.4byte Companion_Text_Lucas_Special1
+	.4byte Companion_Text_Lucas_Special2
+	.4byte Companion_Text_Lucas_Special3
+	.4byte Companion_Text_Lucas_Special4
+	.4byte Companion_Text_Lucas_Special5
+	.4byte Companion_Text_Lucas_Together1
+	.4byte Companion_Text_Lucas_Together2
+	.4byte Companion_Text_Lucas_Together3
+	.4byte Companion_Text_Lucas_Together4
+	.4byte Companion_Text_Lucas_Together5
+	.4byte Companion_Text_Lucas_Congratulations
+	.4byte Companion_Text_Lucas_Bracelet
+	.4byte Companion_Text_Lucas_AskBattle
+	.4byte Companion_Text_Lucas_AcceptBattle
+	.4byte Companion_Text_Lucas_DeclineBattle
+	.4byte Companion_Text_Lucas_Defeat
+	.4byte Companion_Text_Lucas_AfterBattle
+	.4byte Companion_Text_Lucas_Gift
+	.4byte Companion_Text_Lucas_BagFull
+	.4byte Companion_Text_Lucas_Again
+	.4byte Companion_Text_Lucas_GoodbyeFriend
+	.4byte Companion_Text_Lucas_GoodbyeSpecial
+	.4byte Companion_Text_Lucas_GoodbyeInvite
+	.4byte Companion_Text_Lucas_GoodbyeTogether1
+	.4byte Companion_Text_Lucas_GoodbyeTogether2
+	.4byte Companion_Text_Lucas_GoodbyeTogether3
+	.4byte 0
+	.4byte 0
+	.4byte Companion_Text_Lucas_SunsetAsk
+	.4byte Companion_Text_Lucas_SunsetNo
+	.4byte Companion_Text_Lucas_SunsetYes
+	.4byte Companion_Text_Lucas_SunsetEnd
 
 gCompanionNames::
 	.4byte Companion_Text_May_Name
 	.4byte Companion_Text_Leaf_Name
 	.4byte Companion_Text_Lyra_Name
+	.4byte Companion_Text_Dawn_Name
 	.4byte Companion_Text_Brendan_Name
 	.4byte Companion_Text_Red_Name
 	.4byte Companion_Text_Ethan_Name
+	.4byte Companion_Text_Lucas_Name
