@@ -11,7 +11,7 @@ local B = require("bank_pc_lib")(F, S)
 local ISLAND, GROUND = 101, 1
 local HOENN_CHAMPION, OWNED, CHALET = 0xA4A, 0xDD8, 0xDD9
 local ROTOM, LAPRAS, MASTER_BALL, SMOKE_BALL = 479, 131, 4, 468
-local KITCHEN = { { "fridge", 1 }, { "sink", 2 }, { "sink", 3 }, { "stove", 4 }, { "cupboard", 5 } }
+local KITCHEN = { { "fridge", 1 }, { "sink", 2 }, { "sink", 3 }, { "stove", 4 }, { "cupboard", 5 }, { "cupboard", 6 } }
 local ROLL = 10 -- a multiple of ten
 local FOE = S.gBattleMons + S.BattlePokemon.size
 
@@ -104,7 +104,7 @@ F.run(function()
     F.check(name .. ": it is a wild Rotom in its usual form, near the party's level",
       species == ROTOM and level >= 30 and level <= 90, string.format("species %d at level %d", species, level))
     F.check(name .. ": running returns to the kitchen", escape() and at(x))
-    F.check(name .. ": the player walks again", F.step("Down") and F.step("Up") and at(x))
+    F.check(name .. ": the player walks again", F.step(x == 1 and "Down" or "Left") and F.step(x == 1 and "Up" or "Right") and at(x))
   end
 
   F.check("a level 5 party arrives", party(5) and stand(4))

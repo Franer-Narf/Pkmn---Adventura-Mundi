@@ -1,6 +1,73 @@
-# Regio — Revisión de la isla y la casa
+# Regio — Isla, casa y barco
 
-La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado. La isla conserva su tamaño y gana una ruta de buceo, cavernas y cima. La parcela es más amplia y tiene un muro de piedra.
+Este informe va por entregas. El estado actual es el de la **[versión 2.5](#versión-25-desniveles-casa-de-siete-estancias-y-barco)**. Los apartados que siguen a esa entrega son el registro de las anteriores, y donde se contradicen vale el primero.
+
+## Versión 2.5: desniveles, casa de siete estancias y barco
+
+A04, A13, A14 y A15 del anexo. Franer revisó las láminas en tres vueltas y las aprobó el 28 de diciembre de 2026: «Sí, pásalas al juego». Están en la rama `regio-2.5`, sobre `sinnoh-2.5`. Falta que Franer las pruebe en su partida.
+
+### Isla (A04)
+
+- La isla queda por encima del mar. Solo se entra al agua por la playa del sur: 77 casillas de orilla, todas a su nivel. El resto es acantilado cerrado, con paredes, esquinas y laterales redibujados.
+- Las alturas solo se unen por escaleras. El lago, el río, la cascada, la ruta de buceo, las cavernas, la cima y el árbol que se corta siguen como estaban.
+- La isla tiene su propio tileset, `private_island`, con 193 metatiles. Ya no usa Rustboro. Los metatiles que la isla había añadido allí se quedan sin uso, para no mover los de Hoenn.
+
+### Casa y parcela (A13 y A14)
+
+La fachada, el muro de piedra y los árboles que la rodean se dibujan al comprar el chalet (`chalet.bin`, 36×12 casillas). La casa pasa de dos mapas a siete.
+
+| Mapa del grupo 101 | Tamaño | Contenido |
+|---|---|---|
+| `PrivateIsland_Chalet1F` (1) | 21×13 | Cocina con paredes y puerta abierta, comedor, salón con chimenea, tele y PC, salida a la parcela |
+| `PrivateIsland_Corridor` (7) | 21×8 | Pasillo de la planta alta, sin carteles en las puertas |
+| `PrivateIsland_Chalet2F` (2) | 22×11 | Dormitorio principal con baño, tocador, escritorio y la consola de estadísticas |
+| `PrivateIsland_BoysRoom` (8), `PrivateIsland_GirlsRoom` (9) | 13×10 | Habitaciones de los niños y de las niñas |
+| `PrivateIsland_GuestRoom` (10) | 13×10 | Habitación de invitados |
+| `PrivateIsland_Bathroom` (11) | 11×9 | Baño común |
+
+- Los muebles responden en los dos idiomas. Las cinco piezas de la cocina siguen pudiendo despertar a Rotom.
+- La casa vista desde la parcela mide 13 casillas de ancho, como la fachada. El muro y los bancales no cambian.
+- Los sitios de los ayudantes se han movido a casillas libres de la casa nueva.
+
+### Barco, mar y Vuelo (A15)
+
+- **Barco:** es blanco y está en el embarcadero. Al hablarle desde la rampa abre directamente la lista de puertos. El marinero y el transbordador ya no están. En Ciudad Calagua se sigue embarcando como antes.
+- **Puertos:** Calagua siempre. Portual, si se ha visitado. Carmín y Olivo, si se han visitado y está abierto el viaje internacional, con el acceso a Johto en el caso de Olivo. Viajar es gratis. El puerto de Sinnoh se añadirá cuando su mapa exista. Regio no abre Sinnoh por su cuenta.
+- **Mar abierto:** hay tres salidas entre boyas, al sur, al oeste y al este. Al cruzarlas surfeando se pregunta si se quiere salir de Regio. Con «Sí» sale la misma lista. Con «No» o B el jugador se queda en su casilla, dentro del agua, y no se vuelve a preguntar hasta que se aleja de las boyas y vuelve. Más allá, el mar profundo está cerrado.
+- **Llegada:** se llega a pie, con la música y la región del puerto y con el acompañante fuera.
+- **Vuelo:** Regio aparece en el mapa de Hoenn, al noreste de Calagua, después de la primera visita. Antes, su casilla es mar. Se aterriza en (48,34), delante de la casa.
+
+### Partidas anteriores
+
+El formato de guardado no cambia. La marca `0xDEC`, que estaba libre, recuerda la primera visita. Al continuar una partida guardada en la isla o en la casa se usa el terreno nuevo. Si la casilla ahora es un muro, o ha cambiado entre agua y tierra, el jugador pasa a la casilla libre más cercana, y si estaba en la parcela de la fachada, delante de la puerta (`PrivateIsland_TryUpdateSavedMap`, en `src/private_island.c`).
+
+### Pruebas
+
+En mGBA, con partidas preparadas por las propias pruebas:
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateIslandBoat.lua`, nuevo y obligatorio, en las dos ROM: los cuatro puertos, las tres salidas al mar, guardar entre las boyas y el Vuelo | 67/67 en cada una |
+| `PrivateIslandHome.lua`, en las dos ROM: todas las puertas, 39 textos de muebles, pesca, continuar y fachadas de día y de noche | 148/148 en cada una |
+| `PrivateIslandRoute.lua` y `PrivateIslandJirachi.lua`, en las dos ROM | 39/39 y 23/23 en cada una |
+| `PrivateChaletStats.lua`, `PrivateChaletServices.lua` y `PrivateGardenPlot.lua`, en las dos ROM | 43/43, 36/36 y 35/35 en cada una |
+| `PrivateGardenWell.lua` | 29/29 en la inglesa y 36/36 en la española. El número depende de los días con baya |
+| `PrivateIslandWild.lua`, `PrivateGardenCrops.lua` y `ChaletRotom.lua`, en la inglesa | 37/37, 49/49 y 51/51 |
+| `Companions.lua`, en la inglesa: pulsera, huevo, boda, nadie y rival propio | 108/108 y 108/108, 28/28, 155/155 y 155/155, 10/10 y 132/132 |
+| 17 partidas creadas con la versión anterior en la isla, la casa, la parcela y el mar, abiertas en la nueva | Las 17 continúan en su sitio o en una casilla segura, y se puede andar y guardar. La que estaba junto a la salida al mar recibe la pregunta al avanzar |
+| `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py` y `VerifyFlyDestinations.py`, adaptados a la isla nueva, y `validate-host.py` | PASS, 45/45 |
+| `check.py`, `widths.py`, `inventory.py --verify-rom` en las dos ROM, `verify_arceus_exclusion.py` y `check_ids.py` | PASS |
+
+Sin comprobar: consola, partida real de Franer y los recorridos manuales antiguos del chalet, la parcela y la isla, que necesitan partidas que no están en el repositorio.
+
+| ROM, con los mapas de Sinnoh de `014bc463` | SHA-256 |
+|---|---|
+| Inglesa | `10992a8a37980d612df6357146032cfd833794f6c244880ae72c2e25161cef26` |
+| Española | `25b993b5514e4b1bd4c2078ff3ceb04851016e17af2c52e055f8877c5bf99eb1` |
+
+---
+
+# Registro de las entregas anteriores
 
 ## Decisiones de Franer
 

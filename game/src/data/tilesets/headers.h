@@ -2182,6 +2182,59 @@ const struct Tileset gTileset_PrivateChalet =
     .callback = InitTilesetAnim_PrivateChalet,
 };
 
+// The other rooms of the house: corridor, guests and bathroom share one.
+const struct Tileset gTileset_PrivateRooms =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateRooms,
+    .palettes = gTilesetPalettes_PrivateRooms,
+    TILESET_METATILES(gMetatiles_PrivateRooms, gMetatileAttributes_PrivateRooms),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PrivateBedroom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateBedroom,
+    .palettes = gTilesetPalettes_PrivateBedroom,
+    TILESET_METATILES(gMetatiles_PrivateBedroom, gMetatileAttributes_PrivateBedroom),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PrivateBoys =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateBoys,
+    .palettes = gTilesetPalettes_PrivateBoys,
+    TILESET_METATILES(gMetatiles_PrivateBoys, gMetatileAttributes_PrivateBoys),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PrivateGirls =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateGirls,
+    .palettes = gTilesetPalettes_PrivateGirls,
+    TILESET_METATILES(gMetatiles_PrivateGirls, gMetatileAttributes_PrivateGirls),
+    .callback = NULL,
+};
+
+// Regio's coast, estate wall, house front, jetty and boat. Bank 6 holds the lit windows.
+const struct Tileset gTileset_PrivateIsland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .swapPalettes = (1 << 0),
+    .tiles = gTilesetTiles_PrivateIsland,
+    .palettes = gTilesetPalettes_PrivateIsland,
+    TILESET_METATILES(gMetatiles_PrivateIsland, gMetatileAttributes_PrivateIsland),
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PrivateGarden =
 {
     .isCompressed = TRUE,
@@ -2212,3 +2265,105 @@ const struct Tileset gTileset_WeddingChurchSecondary =
     TILESET_METATILES(gMetatiles_WeddingChurchSecondary, gMetatileAttributes_WeddingChurchSecondary),
     .callback = NULL,
 };
+
+// BEGIN tools/sinnoh tilesets
+const struct Tileset gTileset_SinnohGeneral =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SinnohGeneral,
+    .palettes = gTilesetPalettes_SinnohGeneral,
+    TILESET_METATILES(gMetatiles_SinnohGeneral, gMetatileAttributes_SinnohGeneral),
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_SinnohBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_InsideBuilding,
+    .palettes = gTilesetPalettes_SinnohInsideBuilding,
+    TILESET_METATILES(gMetatiles_InsideBuilding, gMetatileAttributes_InsideBuilding),
+    .callback = InitTilesetAnim_Building,
+};
+
+const struct Tileset gTileset_SinnohPetalburg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohPetalburg,
+    .palettes = gTilesetPalettes_SinnohPetalburg,
+    TILESET_METATILES(gMetatiles_SinnohPetalburg, gMetatileAttributes_SinnohPetalburg),
+    .callback = InitTilesetAnim_Petalburg,
+};
+
+const struct Tileset gTileset_SinnohRustboro =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohRustboro,
+    .palettes = gTilesetPalettes_SinnohRustboro,
+    TILESET_METATILES(gMetatiles_SinnohRustboro, gMetatileAttributes_SinnohRustboro),
+    .callback = InitTilesetAnim_Rustboro,
+};
+
+const struct Tileset gTileset_SinnohBrendansMaysHouse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BrendansMaysHouse,
+    .palettes = gTilesetPalettes_BrendansMaysHouse,
+    TILESET_METATILES(gMetatiles_BrendansMaysHouse, gMetatileAttributes_BrendansMaysHouse),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohGenericBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohGenericBuilding,
+    .palettes = gTilesetPalettes_GenericBuilding,
+    TILESET_METATILES(gMetatiles_SinnohGenericBuilding, gMetatileAttributes_SinnohGenericBuilding),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohPokemonCenter =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohPokemonCenter,
+    .palettes = gTilesetPalettes_SinnohPokemonCenter,
+    TILESET_METATILES(gMetatiles_SinnohPokemonCenter, gMetatileAttributes_SinnohPokemonCenter),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohShop =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohShop,
+    .palettes = gTilesetPalettes_SinnohShop,
+    TILESET_METATILES(gMetatiles_SinnohShop, gMetatileAttributes_SinnohShop),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohPokemonSchool =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonSchool,
+    .palettes = gTilesetPalettes_PokemonSchool,
+    TILESET_METATILES(gMetatiles_PokemonSchool, gMetatileAttributes_PokemonSchool),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohFacility =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohFacility,
+    .palettes = gTilesetPalettes_Facility,
+    TILESET_METATILES(gMetatiles_SinnohFacility, gMetatileAttributes_SinnohFacility),
+    .callback = NULL,
+};
+// END tools/sinnoh tilesets

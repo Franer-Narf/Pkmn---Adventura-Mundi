@@ -71,14 +71,14 @@
 #define FLAG_COMPANION_JOHTO_DONE      0x35 // The Twin Bracelet is in the Bag
 #define FLAG_COMPANION_GIFT_WAITING    0x36 // The last gift did not fit in the Bag
 #define FLAG_BLACK_BIKE      0x37 // The last bike the player got on was the Black Bike. Was FLAG_UNUSED_0x037.
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
-#define FLAG_UNUSED_0x03E    0x3E // Unused Flag
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_ARI_MOM_GIFTS             0x38 // Mom gave Ari her first gifts; the next four tell which ones she has
+#define FLAG_ARI_GOT_LAPRAS            0x39
+#define FLAG_ARI_GOT_TM_EARTHQUAKE     0x3A
+#define FLAG_ARI_GOT_TM_ICE_BEAM       0x3B
+#define FLAG_ARI_GOT_TM_DARK_PULSE     0x3C
+#define FLAG_ARI_MOON_STONE_WAITING    0x3D // Birch's Moon Stone did not fit in the Bag
+#define FLAG_RIVAL_MUSEUM_CALL         0x3E // Franer or Ari called after the DYNAMO BADGE and waits in the Oceanic Museum
+#define FLAG_RIVAL_MUSEUM_DONE         0x3F // The player has the Pokémon given there
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag
@@ -4210,7 +4210,8 @@
 #define FLAG_ADVENTURA_CAUGHT_JIRACHI         0xDE0
 #define FLAG_ADVENTURA_DEFEATED_LATI_ROAMER   0xDE2
 #define FLAG_ADVENTURA_JOHTO_UNLOCKED         0xDE3 // Oak recommended the Kanto Champion to Elm
-// Free in the world-map window: 0xDEC onward.
+#define FLAG_ADVENTURA_PRIVATE_ISLAND_VISITED  0xDEC // Regio is a Fly destination from then on
+// Free in the world-map window: 0xDED onward.
 
 // The island object's visibility is rebuilt on every load. Only the catch and attempt date persist.
 #define FLAG_HIDE_PRIVATE_ISLAND_JIRACHI FLAG_TEMP_5

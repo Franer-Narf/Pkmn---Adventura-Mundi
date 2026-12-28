@@ -17,7 +17,7 @@ PrivateIsland_Chalet1F_OnFrame:
 PrivateIsland_Chalet1F_OnLoad:
 	callnative PrivateIsland_ScrHasChalet
 	goto_if_eq VAR_RESULT, FALSE, PrivateIsland_Chalet1F_End
-	setmetatile 8, 1, METATILE_PrivateChalet_Door, FALSE
+	setmetatile 10, 1, METATILE_PrivateChalet_Door, FALSE
 PrivateIsland_Chalet1F_End:
 	end
 
@@ -35,6 +35,10 @@ PrivateIsland_Chalet1F_EventScript_Stove::
 
 PrivateIsland_Chalet1F_EventScript_Cupboard::
 	msgbox PrivateIsland_Chalet1F_Text_Cupboard, MSGBOX_SIGN
+	goto PrivateIsland_Chalet1F_EventScript_TryRotom
+
+PrivateIsland_Chalet1F_EventScript_Island::
+	msgbox PrivateIsland_Chalet1F_Text_Island, MSGBOX_SIGN
 	goto PrivateIsland_Chalet1F_EventScript_TryRotom
 
 @ One touch in ten of anything in the kitchen wakes a wild Rotom. It never stops coming back.
@@ -86,6 +90,10 @@ PrivateIsland_Chalet1F_Text_Stove:
 PrivateIsland_Chalet1F_Text_Cupboard:
 	.string "Plates, cups and a big bag of\n"
 	.string "POKéMON food.$"
+
+PrivateIsland_Chalet1F_Text_Island:
+	.string "There's a bowl of ripe fruit and a\n"
+	.string "BERRY cut in half.$"
 
 PrivateIsland_Chalet1F_Text_Rotom:
 	.string "Sparks crackle all over the kitchen…\n"

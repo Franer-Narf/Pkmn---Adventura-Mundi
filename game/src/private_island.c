@@ -4,10 +4,12 @@
 #include "money.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
+#include "metatile_behavior.h"
 #include "overworld.h"
 #include "palette.h"
 #include "play_time.h"
 #include "private_island.h"
+#include "regions.h"
 #include "rtc.h"
 #include "script.h"
 #include "script_pokemon_util.h"
@@ -47,8 +49,9 @@ static bool32 CanMeetJirachi(void)
 
 void PrivateIsland_ScrInitObjects(void)
 {
-    // Continue from an older island save lacks the newest object templates, or has Jirachi elsewhere.
-    static const u8 sLocalIds[] = {LOCALID_PRIVATE_ISLAND_JIRACHI, LOCALID_PRIVATE_ISLAND_CUT_TREE};
+    // Continue from an older island save lacks the newest object templates, has Jirachi elsewhere, or
+    // still has the sailor and the ferry of before the player's boat.
+    static const u8 sLocalIds[] = {LOCALID_PRIVATE_ISLAND_SAILOR, LOCALID_PRIVATE_ISLAND_FERRY, LOCALID_PRIVATE_ISLAND_JIRACHI, LOCALID_PRIVATE_ISLAND_CUT_TREE};
 
     for (u32 i = 0; i < ARRAY_COUNT(sLocalIds); i++)
         gSaveBlock1Ptr->objectEventTemplates[sLocalIds[i] - 1] = gMapHeader.events->objectEvents[sLocalIds[i] - 1];
@@ -207,42 +210,181 @@ void PrivateIsland_ScrScaleRotom(void)
     CreateScriptedWildMon(SPECIES_ROTOM, RollScaledWildLevel(SPECIES_ROTOM, GetWildLevelReference()), ITEM_NONE);
 }
 
-static const u16 sChaletMetatiles[] = INCBIN_U16("data/maps/PrivateIsland_Exterior/chalet.bin");
-STATIC_ASSERT(ARRAY_COUNT(sChaletMetatiles) == PRIVATE_ISLAND_CHALET_WIDTH * PRIVATE_ISLAND_CHALET_HEIGHT, ChaletFootprint);
+// The ports of the player's boat and of the sea exits: only the ones already visited, and only while
+// their region lets the player in. LILYCOVE sold the island, so it is always there.
+static bool32 IsPortOpen(u32 port)
+{
+    switch (port)
+    {
+    case PRIVATE_ISLAND_PORT_LILYCOVE:
+        return TRUE;
+    case PRIVATE_ISLAND_PORT_SLATEPORT:
+        return FlagGet(FLAG_VISITED_SLATEPORT_CITY);
+    case PRIVATE_ISLAND_PORT_VERMILION:
+        return FlagGet(FLAG_WORLD_MAP_VERMILION_CITY) && Adventura_InternationalTravelUnlocked();
+    case PRIVATE_ISLAND_PORT_OLIVINE:
+        return FlagGet(FLAG_VISITED_OLIVINE_CITY) && Adventura_InternationalTravelUnlocked()
+            && Adventura_GetJohtoAccess() != JOHTO_ACCESS_LOCKED;
+    default:
+        return FALSE;
+    }
+}
+
+// VAR_0x8004 = PRIVATE_ISLAND_PORT_*
+void PrivateIsland_ScrIsPortOpen(void)
+{
+    gSpecialVar_Result = IsPortOpen(gSpecialVar_0x8004);
+}
+
+bool32 PrivateIsland_CanFlyTo(void)
+{
+    return PrivateIsland_CanTravel() && FlagGet(FLAG_ADVENTURA_PRIVATE_ISLAND_VISITED);
+}
+
+// Their layouts always come from the ROM: a saved view can hold the art or the walls of an older version.
+bool32 PrivateIsland_HasFixedLayout(void)
+{
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_PRIVATE_ISLAND_EXTERIOR:
+    case LAYOUT_PRIVATE_ISLAND_CHALET1F:
+    case LAYOUT_PRIVATE_ISLAND_CHALET2F:
+    case LAYOUT_PRIVATE_ISLAND_GARDEN:
+    case LAYOUT_PRIVATE_ISLAND_CORRIDOR:
+    case LAYOUT_PRIVATE_ISLAND_BOYS_ROOM:
+    case LAYOUT_PRIVATE_ISLAND_GIRLS_ROOM:
+    case LAYOUT_PRIVATE_ISLAND_GUEST_ROOM:
+    case LAYOUT_PRIVATE_ISLAND_BATHROOM:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool32 IsWallAt(s32 x, s32 y)
+{
+    return MapGridGetCollisionAt(x + MAP_OFFSET, y + MAP_OFFSET) != 0;
+}
+
+static bool32 IsWaterAt(s32 x, s32 y)
+{
+    return MetatileBehavior_IsSurfableWaterOrUnderwater(MapGridGetMetatileBehaviorAt(x + MAP_OFFSET, y + MAP_OFFSET));
+}
+
+static bool32 IsSavedPlayerSurfing(void)
+{
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].isPlayer)
+            return gObjectEvents[i].currentElevation == 1;
+    }
+    return FALSE;
+}
+
+// The closest open tile, on land for who walks and in the water for who surfs.
+static bool32 MoveToOpenTile(struct Coords16 *pos, bool32 surfing)
+{
+    s32 width = gMapHeader.mapLayout->width;
+    s32 height = gMapHeader.mapLayout->height;
+
+    for (s32 radius = 1; radius < 16; radius++)
+    {
+        for (s32 y = pos->y + radius; y >= pos->y - radius; y--) // South first, where the ways down are.
+        {
+            for (s32 x = pos->x - radius; x <= pos->x + radius; x++)
+            {
+                if (abs(x - pos->x) != radius && abs(y - pos->y) != radius)
+                    continue;
+                if (x < 0 || y < 0 || x >= width || y >= height || IsWallAt(x, y) || IsWaterAt(x, y) != surfing)
+                    continue;
+                pos->x = x;
+                pos->y = y;
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+
+static bool32 IsInsideEstate(const struct Coords16 *pos)
+{
+    return PrivateIsland_HasChalet()
+        && pos->x >= PRIVATE_ISLAND_ESTATE_X && pos->x < PRIVATE_ISLAND_ESTATE_X + PRIVATE_ISLAND_ESTATE_WIDTH
+        && pos->y >= PRIVATE_ISLAND_ESTATE_Y && pos->y <= PRIVATE_ISLAND_CHALET_DOOR_Y;
+}
+
+// A save from another version of these maps has other metatiles in its view.
+static bool32 IsSavedViewOutdated(void)
+{
+    const u16 *view = gSaveBlock1Ptr->mapView;
+
+    for (s32 y = 0; y < MAP_OFFSET_H; y++)
+    {
+        for (s32 x = 0; x < MAP_OFFSET_W; x++, view++)
+        {
+            u32 saved = *view & MAPGRID_METATILE_ID_MASK;
+
+            // Outside the map there is nothing to compare.
+            if (saved != MAPGRID_UNDEFINED && saved != MapGridGetMetatileIdAt(gSaveBlock1Ptr->pos.x + x, gSaveBlock1Ptr->pos.y + y))
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// On Continue. Returns whether the map has to load again, because the save is from an older version of it:
+// its objects are in other places, and the player may be where there is a wall now.
+bool32 PrivateIsland_TryUpdateSavedMap(void)
+{
+    struct Coords16 *pos = &gSaveBlock1Ptr->pos;
+    const struct WarpEvent *entrance = &gMapHeader.events->warps[0];
+
+    bool32 surfing;
+
+    if (!PrivateIsland_HasFixedLayout())
+        return FALSE;
+    surfing = IsSavedPlayerSurfing();
+    if (!IsWallAt(pos->x, pos->y) && IsWaterAt(pos->x, pos->y) == surfing)
+        return IsSavedViewOutdated();
+
+    if (gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_EXTERIOR)
+    {
+        pos->x = entrance->x;
+        pos->y = entrance->y + (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_GARDEN); // Below the closed door.
+    }
+    else if (IsInsideEstate(pos) || !MoveToOpenTile(pos, surfing))
+    {
+        pos->x = PRIVATE_ISLAND_CHALET_DOOR_X;
+        pos->y = PRIVATE_ISLAND_CHALET_DOOR_Y + 1;
+    }
+    return TRUE;
+}
+
+// Only the cells that change have a value. Each one brings its own collision and elevation.
+static const u16 sEstateMetatiles[] = INCBIN_U16("data/maps/PrivateIsland_Exterior/chalet.bin");
+STATIC_ASSERT(ARRAY_COUNT(sEstateMetatiles) == PRIVATE_ISLAND_ESTATE_WIDTH * PRIVATE_ISLAND_ESTATE_HEIGHT, EstateFootprint);
 
 void PrivateIsland_ScrDrawChalet(void)
 {
     s32 x, y;
-    const s32 doorX = MAP_OFFSET + PRIVATE_ISLAND_CHALET_X + PRIVATE_ISLAND_CHALET_WIDTH / 2;
-    const s32 doorY = MAP_OFFSET + PRIVATE_ISLAND_CHALET_Y + PRIVATE_ISLAND_CHALET_HEIGHT - 1;
 
     if (!PrivateIsland_HasChalet())
-    {
-        // Continue can reload a cached view before this script. Only ownership opens the door.
-        const struct MapLayout *layout = gMapHeader.mapLayout;
-        MapGridSetMetatileIdAt(doorX, doorY, layout->map[(doorY - MAP_OFFSET) * layout->width + doorX - MAP_OFFSET]);
         return;
-    }
 
-    for (y = 0; y < PRIVATE_ISLAND_CHALET_HEIGHT; y++)
+    for (y = 0; y < PRIVATE_ISLAND_ESTATE_HEIGHT; y++)
     {
-        for (x = 0; x < PRIVATE_ISLAND_CHALET_WIDTH; x++)
+        for (x = 0; x < PRIVATE_ISLAND_ESTATE_WIDTH; x++)
         {
-            u16 tile = sChaletMetatiles[x + y * PRIVATE_ISLAND_CHALET_WIDTH];
+            u16 tile = sEstateMetatiles[x + y * PRIVATE_ISLAND_ESTATE_WIDTH];
+
             if (tile != 0)
-            {
-                s32 mapX = MAP_OFFSET + PRIVATE_ISLAND_CHALET_X + x;
-                s32 mapY = MAP_OFFSET + PRIVATE_ISLAND_CHALET_Y + y;
-                if (mapX != doorX || mapY != doorY)
-                    tile |= MAPGRID_IMPASSABLE;
-                MapGridSetMetatileIdAt(mapX, mapY, tile);
-            }
+                MapGridSetMetatileEntryAt(MAP_OFFSET + PRIVATE_ISLAND_ESTATE_X + x, MAP_OFFSET + PRIVATE_ISLAND_ESTATE_Y + y, tile);
         }
     }
 }
 
 static const u16 sPrivateGardenRoofMetatiles[] = INCBIN_U16("data/layouts/PrivateIsland_Garden/roof.bin");
-STATIC_ASSERT(ARRAY_COUNT(sPrivateGardenRoofMetatiles) == PRIVATE_ISLAND_CHALET_WIDTH * PRIVATE_ISLAND_GARDEN_ROOF_ROWS, GardenRoofFootprint);
+STATIC_ASSERT(ARRAY_COUNT(sPrivateGardenRoofMetatiles) == PRIVATE_ISLAND_GARDEN_ROOF_WIDTH * PRIVATE_ISLAND_GARDEN_ROOF_ROWS, GardenRoofFootprint);
 
 void PrivateIsland_ScrDrawGardenRoof(void)
 {
@@ -252,11 +394,11 @@ void PrivateIsland_ScrDrawGardenRoof(void)
     // dimensions and coordinates intact and every margin tile impassable.
     for (y = 0; y < PRIVATE_ISLAND_GARDEN_ROOF_ROWS; y++)
     {
-        for (x = 0; x < PRIVATE_ISLAND_CHALET_WIDTH; x++)
+        for (x = 0; x < PRIVATE_ISLAND_GARDEN_ROOF_WIDTH; x++)
         {
             s32 mapX = MAP_OFFSET + PRIVATE_ISLAND_GARDEN_ROOF_X + x;
             s32 mapY = MAP_OFFSET - PRIVATE_ISLAND_GARDEN_ROOF_ROWS + y;
-            MapGridSetMetatileEntryAt(mapX, mapY, sPrivateGardenRoofMetatiles[y * PRIVATE_ISLAND_CHALET_WIDTH + x]);
+            MapGridSetMetatileEntryAt(mapX, mapY, sPrivateGardenRoofMetatiles[y * PRIVATE_ISLAND_GARDEN_ROOF_WIDTH + x]);
         }
     }
 }

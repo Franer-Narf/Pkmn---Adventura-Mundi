@@ -1,6 +1,6 @@
 # Procedencia y permisos de Sinnoh
 
-Revisión de la [base de LiderMorti00 en 762efac5](https://github.com/LiderMorti00/Sinnoh-pokeemerald-expansion/tree/762efac5) frente a [RHH 1.17.0 en e8bd1cd7](https://github.com/rh-hideout/pokeemerald-expansion/tree/e8bd1cd7). Se compararon nombres e identificadores de objetos Git. La columna de integración identifica al responsable de la adaptación en la base. La autoría original y el permiso específico se consignan por separado. Los identificadores abreviados de las tablas se refieren a la base. No se incorporó ningún recurso.
+Revisión de la [base de LiderMorti00 en 762efac5](https://github.com/LiderMorti00/Sinnoh-pokeemerald-expansion/tree/762efac5) frente a [RHH 1.17.0 en e8bd1cd7](https://github.com/rh-hideout/pokeemerald-expansion/tree/e8bd1cd7). Se compararon nombres e identificadores de objetos Git. La columna de integración identifica al responsable de la adaptación en la base. La autoría original y el permiso específico se consignan por separado. Los identificadores abreviados de las tablas se refieren a la base. En esta revisión no se incorporó ningún recurso.
 
 ## Mapas y gráficos
 
@@ -21,5 +21,23 @@ La referencia posible se da como disco.pista del [catálogo de Diamante y Perla]
 [Inventario de código](autoria_codigo.tsv) con 151 archivos nuevos o modificados de código, datos y guiones comunes, fuera de las carpetas de mapas y sonido. El motor procede de [pret](https://github.com/pret/pokeemerald) y [Rom Hacking Hideout](https://github.com/rh-hideout/pokeemerald-expansion). Conservar los [créditos de la base](https://github.com/LiderMorti00/Sinnoh-pokeemerald-expansion/blob/762efac5/CREDITS.md). LiderMorti00 integra 1.17 en `f3c9e86b`, los sistemas regionales en `80d18a84` y los árboles de miel y encuentros diarios en `97513ad6`. La revisión de NPC de `291a9b49` cita también a [pret, pokeplatinum](https://github.com/pret/pokeplatinum). La licencia general de la base está sin comprobar. Las licencias de herramientas concretas solo cubren sus respectivos componentes.
 
 La [propuesta 6692](https://github.com/rh-hideout/pokeemerald-expansion/pull/6692) de outside08, rama de volromhacking, se integró el 10 de noviembre de 2026 en [83dc0468](https://github.com/rh-hideout/pokeemerald-expansion/commit/83dc0468d65c6cef958eeca223b1ff4ea4a8c3f8). La [guía del minijuego](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame) atribuye contribuciones directas a vol y psf (pkmnsnfrn) e indirectas a Skeli y sbird. El [código integrado](https://github.com/rh-hideout/pokeemerald-expansion/blob/83dc0468/src/mining_minigame.c) también cita a PSF y Skeli. El permiso para portar módulo, gráficos y efectos por separado a esta versión está sin comprobar. La fase de minas sigue siendo opcional.
+
+## Lo que ya está publicado
+
+Franer aprobó el 28 de diciembre de 2026 subir los mapas con créditos. Si un autor se opone, retirará el material o hará privado el repositorio.
+
+La zona de Pueblo Hojaverde a Ciudad Jubileo trae 37 mapas, sus guiones y equipos de entrenadores, ocho tilesets, una puerta y 21 personajes y Pokémon de mapa. De los ocho tilesets y los 21 dibujos de mapa no se conoce el autor pieza a pieza. No trae música, retratos, fondos de combate, nieve ni nada de las minas.
+
+## Contacto
+
+| Autor | Qué hizo | Dónde escribirle |
+| --- | --- | --- |
+| Lider Morti | Base de Sinnoh | [Perfil](https://www.pokecommunity.com/members/lider-morti.560855/) e [hilo](https://www.pokecommunity.com/threads/sinnoh-pokeemerald-expansion.535472/) |
+| Jaizu | Hoenn FR Style | [Repositorio](https://github.com/Jaizu/Hoenn_FR_Style) y [web](https://jaizu.moe) |
+| Citrus Bolt, Poffin_Case y Syreldar | Hoenn FR Style | Sin encontrar. Preguntar a Jaizu |
+| TheDeadHeroAlistair | Hoenn FR Style | Sin confirmar. Hay una [copia de su galería](https://art.cleberg.net/post/thedeadheroalistair/Project-Heliodor-Tileset-866752039) |
+| vol y psf | Minas, sin incorporar | [vol](https://github.com/volromhacking), [psf](https://github.com/pkmnsnfrn) y el Discord que enlaza [su guía](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame) |
+| Skeli y sbird | Minas, sin incorporar | [Skeli](https://github.com/Skeli789). De sbird no hay enlace en la guía |
+| Splash y Fanking Omega | Nieve, sin incorporar | Sin encontrar. Splash publicó en PokéCommunity |
 
 **Estado de permisos.** [Borradores para Franer](permisos.md) pendientes de envío. Conservar las respuestas antes de incorporar material. Para cualquier componente sin permiso confirmado, dejarlo fuera o emplear recursos autorizados del proyecto.

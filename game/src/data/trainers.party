@@ -26033,3 +26033,67 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Typhlosion
 Level: 52
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+/* BEGIN tools/sinnoh entrenadores */
+
+=== TRAINER_SINNOH_BILLY ===
+Name: TRISTAN
+Class: TRAINER_CLASS_YOUNGSTER
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Starly
+Level: 5
+
+=== TRAINER_SINNOH_JOEY ===
+Name: NATALIE
+Class: TRAINER_CLASS_LASS
+Pic: Lass Frlg
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Bidoof
+Level: 5
+
+=== TRAINER_SINNOH_TIMMY ===
+Name: LOGAN
+Class: TRAINER_CLASS_YOUNGSTER
+Pic: Youngster Frlg
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Burmy
+Level: 5
+
+=== TRAINER_SINNOH_DAISY ===
+Name: HARRISON
+Class: TRAINER_CLASS_SCHOOL_KID
+Pic: School Kid M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Starly
+Level: 6
+
+=== TRAINER_SINNOH_JOHANNA ===
+Name: CHRISTINE
+Class: TRAINER_CLASS_SCHOOL_KID
+Pic: School Kid F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+Bidoof
+Level: 6
+
+/* END tools/sinnoh entrenadores */

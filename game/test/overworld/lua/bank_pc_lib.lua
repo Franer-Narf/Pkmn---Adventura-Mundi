@@ -45,10 +45,10 @@ return function(F, S)
     return await(main, "A") and choose(1) and await(personal, "A")
   end
 
-  local function openBank(bedroom)
+  local function openBank(bedroom, dir)
     if bedroom then return openPersonal(true) and choose(F.r8(S.sMenu + S.Menu.maxCursorPos) - 1) end
     -- Every other PC lists the bank in its first menu, after the storage and the player's PC.
-    F.face("Up")
+    F.face(dir or "Up")
     return await(main, "A") and choose(2)
   end
 

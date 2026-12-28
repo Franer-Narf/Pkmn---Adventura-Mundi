@@ -95,7 +95,7 @@ Dos nombres de jugador cambian al rival de Hoenn. Da igual escribirlos en mayús
 
 En las dos versiones, el rival da un huevo de Eevee después del primer combate, en la Ruta 103. Tiene los mismos IV (31), EV (85) y naturaleza (Seria) que el huevo de Latias o Latios del principio. Eclosiona a los 1000 pasos con el huevo en el equipo, con un margen de 3, y puede evolucionar. Las habilidades no lo aceleran.
 
-Cuando el rival es «censurado», su equipo lleva también un Latios en los encuentros posteriores a la Liga, con Pulso Dragón, Psíquico, Rayo y Recuperación. Bruno, Aura y «censurada» siguen con cinco Pokémon.
+Desde la 2.5, el rival de estas dos versiones hace regalos y lleva [dos Pokémon fijos](REGALOS_Y_EQUIPOS.md) desde el segundo combate. Bruno y Aura siguen con los suyos.
 
 ## Huevo del principio
 
@@ -172,7 +172,7 @@ Cómo está hecho:
 - `GetTrainerClassName()` da el nombre de la clase según el sexo: en español, Aura, «censurada», Hoja y Lira salen como ENTRENADORA. En inglés no cambia.
 - `CreateEggWithStarterStats()` crea tanto el huevo inicial como el de Eevee. Al eclosionar, un huevo conserva sus EV. Los demás huevos no tienen.
 - `IsRivalEgg()` reconoce el huevo de Eevee por su naturaleza, IV y EV, así que no gasta datos. Su contador baja una unidad cada 4 pasos, desde 250 (`RIVAL_EGG_STEPS`). Un huevo recibido con una versión anterior tenía 35 ciclos o menos, que ahora cuentan como un máximo de 140 pasos.
-- `RivalVariant_GetTrainerWithLatios()` añade el Latios a una copia del equipo al empezar el combate. No hay entrenadores nuevos y su nivel sigue el escalado común.
+- `RivalVariant_GetTrainer()` añade los dos Pokémon fijos a una copia del equipo al empezar el combate. No hay entrenadores nuevos y su nivel sigue el escalado común.
 
 - `src/companions.c` decide quién aparece. `Companions_OnMapLoad()` se ejecuta en cada carga de mapa, antes del guion del mapa y de crear los objetos. Los diálogos y las escenas están en `data/scripts/companions.inc` y `data/text/companions.inc`.
 - El encuentro se calcula con el número de identificación de la partida y el día, así que cargar otra vez no lo cambia.
@@ -185,7 +185,7 @@ Cómo está hecho:
 
 ## Guardado
 
-El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cinco variables (`0x4091`, `0x409B`, `0x409D`, `0x40A1` y, desde la 2.5, `0x40B8`) y ocho marcas (`0x2F` a `0x36`) que estaban libres. La Pulsera Gemela es el objeto 894 y no aumenta los datos por objeto. El huevo de Eevee y el Latios no guardan nada nuevo.
+El formato v16/AMND no cambia de tamaño ni de posiciones. Se usan cinco variables (`0x4091`, `0x409B`, `0x409D`, `0x40A1` y, desde la 2.5, `0x40B8`) y ocho marcas (`0x2F` a `0x36`) que estaban libres. La Pulsera Gemela es el objeto 894 y no aumenta los datos por objeto. El huevo de Eevee y los Pokémon fijos del rival no guardan nada nuevo.
 
 ## Comprobaciones
 

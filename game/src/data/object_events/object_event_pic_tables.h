@@ -3363,3 +3363,7 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 };
 
 #include "../player_outfits/object_frame_tables.h"
+
+// BEGIN tools/sinnoh personajes
+#include "sinnoh_pic_tables.h"
+// END tools/sinnoh personajes

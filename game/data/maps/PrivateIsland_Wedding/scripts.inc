@@ -53,7 +53,7 @@ PrivateIsland_Wedding_EventScript_Wedding:
 	fadescreen FADE_TO_BLACK
 	special RemoveCameraObject
 	callnative Companion_ScrGoHomeMarried
-	warpsilent MAP_PRIVATE_ISLAND_CHALET1F, 12, 4
+	warpsilent MAP_PRIVATE_ISLAND_CHALET1F, 15, 4
 	waitstate
 	releaseall
 	end

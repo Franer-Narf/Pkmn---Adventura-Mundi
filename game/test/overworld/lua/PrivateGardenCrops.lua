@@ -188,11 +188,11 @@ end
 local function leave()
   if not routeTo(14,4) then return false end
   F.press("Up",18)
-  return B.await(function()return at(chalet,8,2)end,nil,800)
+  return B.await(function()return at(chalet,10,2)end,nil,800)
 end
 local function enter()
   local x,y=F.pos()
-  if (x~=8 or y~=2) and not B.warp(group,chalet,8,2) then return false end
+  if (x~=10 or y~=2) and not B.warp(group,chalet,10,2) then return false end
   F.press("Up",18)
   return B.await(function()return at(garden,14,4)end,nil,800)
 end
@@ -311,7 +311,7 @@ local function allPlots()
   if routeTo(9,10) then F.shot("mature-west") end
   if routeTo(20,10) then F.shot("mature-east") end
   F.check("mature crops remain after saving in the chalet and continuing",
-    leave() and B.saveContinue() and at(chalet,8,2) and stages(5)==28)
+    leave() and B.saveContinue() and at(chalet,10,2) and stages(5)==28)
 end
 
 local function generation(phase)
@@ -361,7 +361,7 @@ local function phase7Growth()
   if not F.check("the harvested plot accepts Lum and matures with the other 27 plants",
     plant(1,LUM) and clock(minutes()+4*timer(1)) and stages(5)==28 and berry(1)==9) then return end
   F.check("the 28 plants still have their mature fruit after saving inside the chalet",
-    leave() and F.route({{6,8},{2,8}},"chalet-PC") and B.saveContinue() and stages(5)==28 and berry(1)==9)
+    leave() and F.route({{10,3},{9,3},{9,10},{3,10}},"chalet-PC") and B.saveContinue() and stages(5)==28 and berry(1)==9)
 end
 
 local function phase7Upgrade77()
@@ -502,11 +502,11 @@ local function travel()
   if checkBank then F.check("Kanto departure and return retain bank balance and interest day",bankState()==beforeBank) end
   if checkParty then F.check("Kanto trip preserves the original and edited boxed Pokémon records",partyBoxes()==beforeTeam) end
   F.check("real Hoenn gate and the garden door preserve all mature crops",
-    gate(21,3) and B.warp(group,chalet,2,8) and enter() and signature()==original)
+    gate(21,3) and B.warp(group,chalet,3,10) and enter() and signature()==original)
   checkDaycareAfter("Hoenn return")
   if checkBank then
     F.check("after Hoenn return the chalet bank shows the same balance and keeps the interest day",
-      leave() and F.route({{6,8},{2,8}},"chalet-PC") and B.openBank(false) and B.await(B.bank) and bankState()==beforeBank)
+      leave() and F.route({{10,3},{9,3},{9,10},{3,10}},"chalet-PC") and B.openBank(false,"Down") and B.await(B.bank) and bankState()==beforeBank)
   end
   if checkParty then
     local current=partyBoxes(false,true)

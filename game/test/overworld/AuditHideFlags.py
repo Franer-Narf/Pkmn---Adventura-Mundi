@@ -169,6 +169,8 @@ INTENDED = {
         "HnS shows him after the first Hall of Fame to turn challengers away until Kanto's 16 badges. "
         "This tree's Kanto keeps its own League, so Route 27's first steps hide him for good; he stood "
         "on the only tile in front of the Elite Four door (2026-10-24 fix).",
+    ("UNSET-FLAG", "FLAG_SINNOH_BADGE_1"): "Provisional: la pone el gimnasio de Pirita, que llega con el resto de Sinnoh (CX-9).",
+    ("UNSET-FLAG", "FLAG_SINNOH_CHAMPION"): "Provisional: la pone la Liga de Sinnoh (CL-7).",
     ("UNSET-FLAG", "FLAG_MOSSDEEP_GYM_SWITCH_1"): "pokeemerald sets the R/S switch flags only in unreferenced labels too.",
     ("UNSET-FLAG", "FLAG_MOSSDEEP_GYM_SWITCH_2"): "pokeemerald sets the R/S switch flags only in unreferenced labels too.",
     ("UNSET-FLAG", "FLAG_MOSSDEEP_GYM_SWITCH_3"): "pokeemerald sets the R/S switch flags only in unreferenced labels too.",

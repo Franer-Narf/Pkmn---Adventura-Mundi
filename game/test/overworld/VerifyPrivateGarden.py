@@ -7,7 +7,7 @@ import struct
 
 from PIL import Image
 
-from RenderPrivateIsland import tiles
+from RenderPrivateIsland import constants, tiles
 from ValidateBorderTerrain import World, behaviour_values
 from VerifyPrivateIsland import (
     FLOORS, GARDEN, GARDEN_LAYOUT, GARDEN_MAP, HOUSE, LAYOUT, PHASE6, ROOT, before_headbutt, neighbors, reachable,
@@ -27,9 +27,9 @@ DOOR = (14, 3)
 WELL = {(x, y) for x in (22, 23) for y in (5, 6)}
 BEDS = [(5, 8, 3), (22, 9, 3), (4, 14, 4), (22, 14, 4)]
 TREES = [(9, 6), (25, 4), (10, 15), (19, 13)]
-HOUSE_X = 10
+HOUSE_X, HOUSE_WIDTH = 8, 13
 # The wall stands on these cells. The posts of the south side also show in the two cells above them.
-WALL = ({(x, 3) for x in (*range(2, 10), *range(19, 28))} | {(x, 18) for x in range(2, 28)}
+WALL = ({(x, 3) for x in (*range(2, HOUSE_X), *range(HOUSE_X + HOUSE_WIDTH, 28))} | {(x, 18) for x in range(2, 28)}
         | {(x, y) for x in (2, 27) for y in range(3, 19)})
 POST_TOPS = {(2, 2), (27, 2), (9, 17), (20, 17)}
 
@@ -60,7 +60,7 @@ def artwork(metatiles, sheet):
 
 
 def check_art(layout, cells, fields):
-    """The house, the well and the soil are the approved ones, drawn from the garden's own tileset."""
+    """The house joins its roof and its wall; the well and the soil are the approved ones."""
     path = ROOT / PRIVATE_GARDEN
     metatiles, attrs = (path / "metatiles.bin").read_bytes(), (path / "metatile_attributes.bin").read_bytes()
     sheet = (path / "tiles.png").read_bytes()
@@ -82,11 +82,6 @@ def check_art(layout, cells, fields):
         assert new(tile) == old(before), cell
         assert tile < 512 or attribute(attrs, tile) == attribute(old_attrs, before), cell
 
-    facade = {(HOUSE_X + x, y): (6 + x, y) for x in range(9) for y in range(4)}
-    joints = {(HOUSE_X, 3), (HOUSE_X + 8, 3)}
-    for cell, source in facade.items():
-        if cell not in joints:
-            same(cell, source)
     for x, y in WELL:
         same((x, y), (x - 6, y - 3))
     soil = {}
@@ -99,27 +94,24 @@ def check_art(layout, cells, fields):
     for tile in soil:
         assert not new(tile)[1], tile  # crops are drawn on the empty top layer
 
-    # The wall only adds palette 6 pixels, none of them lit at night, over grass or the ends of the house.
+    # The wall only adds palette 6 pixels, none of them lit at night, over grass.
     for cell in WALL | POST_TOPS:
         below, wall = new(cells[cell] & 1023)
         assert below == grass[0] and wall, cell
         assert all(palette == 6 and colour not in WINDOW_COLOURS for palette, colour in wall.values()), cell
         assert attribute(attrs, cells[cell] & 1023) == 0x1000, cell  # covered: the player walks in front
-    for cell in joints:
-        block, before = cells[cell] & 1023, previous[3 * 20 + facade[cell][0]] & 1023
-        (below, wall), (old_below, house) = new(block), old(before)
-        assert below == old_below and attribute(attrs, block) == attribute(old_attrs, before)
-        assert house.items() <= wall.items()
-        assert all(palette == 6 and colour not in WINDOW_COLOURS for palette, colour in dict(wall.items() - house.items()).values())
 
-    roof_path = "data/layouts/PrivateIsland_Garden/roof.bin"
-    roof = struct.unpack("<18H", (ROOT / roof_path).read_bytes())
-    old_roof = struct.unpack("<18H", snapshot(HOUSE, roof_path))
+    rows = 2
+    roof = struct.unpack(f"<{rows * HOUSE_WIDTH}H", (ROOT / "data/layouts/PrivateIsland_Garden/roof.bin").read_bytes())
     assert all(value & 0xFC00 == 0x3C00 for value in roof)
-    assert all(new(a & 1023) == old(b & 1023) for a, b in zip(roof, old_roof))
-    assert f"PRIVATE_ISLAND_GARDEN_ROOF_X {HOUSE_X}\n" in (ROOT / "include/constants/private_island.h").read_text()
+    assert constants("GARDEN_ROOF") == {"X": HOUSE_X, "WIDTH": HOUSE_WIDTH, "ROWS": rows}
+    front = {(x, y) for x in range(HOUSE_X, HOUSE_X + HOUSE_WIDTH) for y in range(4)}
+    # The house only uses its own palette and the one of the grass and the trees behind it.
+    assert all(cells[cell] & 1023 >= 512 for cell in front)
+    assert {palette for cell in front for palette, _ in new(cells[cell] & 1023)[1].values()} <= {2, 6}
     in_map = {block & 1023 for block in (*cells.values(), *roof) if block & 1023 >= 512}
-    assert in_map == set(range(512, 512 + count))
+    # The pieces of the previous, narrower house are still in the tileset.
+    assert in_map <= set(range(512, 512 + count))
 
     door = cells[DOOR] & 1023
     labels = (ROOT / "include/constants/metatile_labels.h").read_text()
@@ -135,7 +127,7 @@ def check_art(layout, cells, fields):
         assert animation.size == (16, 96)
         assert animation.crop((0, 0, 16, 32)).tobytes() == still.tobytes()
         assert len({animation.crop((0, y, 16, y + 32)).tobytes() for y in (0, 32, 64)}) == 3
-    print(f"PASS: house, well and soil keep their approved graphics; {len(WALL)} wall cells; {count} metatiles, all in use")
+    print(f"PASS: well and soil keep their approved graphics; {len(WALL)} wall cells; {len(in_map)} of {count} metatiles in use")
 
 
 def check_graphics(world):
@@ -189,14 +181,14 @@ def main():
     assert {(sign["x"], sign["y"]) for sign in room["bg_events"]} == WELL and len(room["bg_events"]) == len(WELL)
     assert all(sign["script"] == "PrivateIsland_Garden_EventScript_Well" for sign in room["bg_events"])
     assert room["warp_events"] == [{"x": DOOR[0], "y": DOOR[1], "elevation": 3, "dest_map": ground["id"], "dest_warp_id": "2"}]
-    assert ground["warp_events"][2] == {"x": 8, "y": 1, "elevation": 0, "dest_map": GARDEN_MAP, "dest_warp_id": "0"}
+    assert ground["warp_events"][2] == {"x": 10, "y": 1, "elevation": 0, "dest_map": GARDEN_MAP, "dest_warp_id": "0"}
     for map_id, area in world.maps.items():
         assert sum(warp["dest_map"] == GARDEN_MAP for warp in area.get("warp_events", [])) == (map_id == ground["id"])
     for file in ("src/data/heal_locations.h", "src/data/wild_encounters.json", "data/event_scripts.s"):
         assert GARDEN_MAP not in (ROOT / file).read_text()
     script = (ROOT / f"data/maps/{FLOORS[0]}/scripts.inc").read_text()
     assert "callnative PrivateIsland_ScrHasChalet\n\tgoto_if_eq VAR_RESULT, FALSE," in script
-    assert "setmetatile 8, 1, METATILE_PrivateChalet_Door, FALSE" in script
+    assert "setmetatile 10, 1, METATILE_PrivateChalet_Door, FALSE" in script
     assert "PrivateIsland_HasChalet();" in (ROOT / "src/private_island.c").read_text()
     print("PASS: one bidirectional, guarded warp; no direct access, encounters, connections, or heal point")
 

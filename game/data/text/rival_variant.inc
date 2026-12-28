@@ -1656,6 +1656,116 @@ Rival_Text_ReceivedEgg::
 	.string "{PLAYER} received an EGG\n"
 	.string "from {RIVAL}!$"
 
+RivalVariant_Text_MomBoughtPokemon::
+	.string "By the way, your ol' ma has bought you\n"
+	.string "a POKéMON because she's a millionaire.$"
+
+RivalVariant_Text_MomLeftTMs::
+	.string "Oh, I almost forgot. She's left you\n"
+	.string "these TMs, too.\p"
+	.string "I'm sure they'll help you on your\n"
+	.string "adventure.$"
+
+RivalVariant_Text_MomKeepsTheRest::
+	.string "You have no room for everything, honey.\p"
+	.string "I'll keep the rest here for you. Come\n"
+	.string "and see me when you've made some room.$"
+
+RivalVariant_Text_MomKeptGifts::
+	.string "I've been keeping this for you, honey.$"
+
+RivalVariant_Text_BirchMoonStone::
+	.string "And take this, my girl. I'm sure you'll\n"
+	.string "find it useful.$"
+
+RivalVariant_Text_BirchKeepsMoonStone::
+	.string "Oh, your BAG is full.\p"
+	.string "I'll keep it for you. Come and see me\n"
+	.string "when you've made some room.$"
+
+RivalVariant_Text_FranerCall::
+	.string "… … … … … …\n"
+	.string "… … … … … Beep!\p"
+	.string "FRANER: Congratulations on your\n"
+	.string "BADGE, {PLAYER}! I knew you'd do it.\p"
+	.string "Could you come to the museum in\n"
+	.string "SLATEPORT CITY?\p"
+	.string "There's something I'd like to share\n"
+	.string "with you.\p"
+	.string "I'll be waiting. No rush!\p"
+	.string "… … … … … …\n"
+	.string "… … … … … Click!$"
+
+RivalVariant_Text_AriCall::
+	.string "… … … … … …\n"
+	.string "… … … … … Beep!\p"
+	.string "ARI: Congratulations on your BADGE,\n"
+	.string "{PLAYER}!\p"
+	.string "Hey, could you come to the museum in\n"
+	.string "SLATEPORT CITY?\p"
+	.string "There's something I'd like to share\n"
+	.string "with you.\p"
+	.string "I'll wait for you there, okay?\p"
+	.string "… … … … … …\n"
+	.string "… … … … … Click!$"
+
+RivalVariant_Text_FranerMuseum::
+	.string "FRANER: {PLAYER}! I heard you won the\n"
+	.string "DYNAMO BADGE. I'm so happy for you.\p"
+	.string "Look at all there is here.\p"
+	.string "Sometimes we go so fast that we don't\n"
+	.string "stop to think how precious life is.\p"
+	.string "God made an incredible world, and we\n"
+	.string "still have so much of it to discover.$"
+
+RivalVariant_Text_FranerGift::
+	.string "FRANER: I wanted to give you something\n"
+	.string "you could take with you.\p"
+	.string "It's a very special RIOLU.$"
+
+RivalVariant_Text_FranerNoRoom::
+	.string "FRANER: You have no room for it, not\n"
+	.string "even in your BOXES!\p"
+	.string "Don't worry. I'll wait for you here,\n"
+	.string "with the sea and with RIOLU.$"
+
+RivalVariant_Text_FranerGoodbye::
+	.string "FRANER: I hope it keeps you company,\n"
+	.string "and reminds you that even when we're\l"
+	.string "far apart, I'm always thinking of you.\p"
+	.string "Take good care of it, okay?\p"
+	.string "Keep enjoying your journey. I'm sure\n"
+	.string "we'll see each other again soon.$"
+
+RivalVariant_Text_AriMuseum::
+	.string "ARI: Congratulations, {PLAYER}!\n"
+	.string "I knew you'd make it. It's so good to\l"
+	.string "see you.\p"
+	.string "I love this museum. When I see all\n"
+	.string "there is in the sea, I think of how\l"
+	.string "valuable life is.\p"
+	.string "God made things so well…\p"
+	.string "There's so much to discover and to\n"
+	.string "take care of.$"
+
+RivalVariant_Text_AriGift::
+	.string "ARI: I wanted to give you something\n"
+	.string "special. Here, it's a LATIAS.$"
+
+RivalVariant_Text_AriNoRoom::
+	.string "ARI: Oh, you have no room for her, not\n"
+	.string "even in your BOXES!\p"
+	.string "It's okay. I'll wait for you here. I\n"
+	.string "could look at the sea all day.$"
+
+RivalVariant_Text_AriGoodbye::
+	.string "ARI: When you travel to faraway places,\n"
+	.string "I hope you'll remember me.\p"
+	.string "That way you can take a little of me\n"
+	.string "with you on all your adventures.\p"
+	.string "Take good care of yourself, okay? See\n"
+	.string "you soon.$"
+
 	.align 2
 gRivalFranerTexts::
 	.4byte gText_ExpandedPlaceholder_Brendan, gText_ExpandedPlaceholder_Franer

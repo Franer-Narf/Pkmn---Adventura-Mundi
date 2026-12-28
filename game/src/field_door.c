@@ -42,6 +42,8 @@ static const u16 sDoorNullPalette4[16] = {};
 static const u8 sDoorAnimTiles_LilycoveWooden[] = INCGFX_U8("graphics/door_anims/lilycove_wooden.png", ".4bpp");
 static const u8 sDoorAnimTiles_PrivateGarden[] = INCGFX_U8("graphics/door_anims/private_garden.png", ".4bpp");
 static const u8 sDoorAnimTiles_PrivateChaletFront[] = INCGFX_U8("graphics/door_anims/private_chalet_front.png", ".4bpp");
+static const u8 sDoorAnimTiles_PrivateChaletDoubleLeft[] = INCGFX_U8("graphics/door_anims/private_chalet_double_left.png", ".4bpp");
+static const u8 sDoorAnimTiles_PrivateChaletDoubleRight[] = INCGFX_U8("graphics/door_anims/private_chalet_double_right.png", ".4bpp");
 static const u8 sDoorAnimTiles_PrivateChalet[] = INCGFX_U8("graphics/door_anims/private_chalet.png", ".4bpp");
 static const u16 sDoorNullPalette5[16] = {};
 static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/general.png", ".4bpp");
@@ -363,8 +365,27 @@ static const u8 sDoorAnimPalettes_JohtoSafariZone_Door[] = {9, 9, 9, 9, 9, 9, 9,
 static const u8 sDoorAnimPalettes_JohtoDeptStore_Door[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_RocketElevator[] = {2, 2, 2, 2, 2, 2, 2, 2};
 
+// BEGIN tools/sinnoh datos de puertas
+static const u8 sDoorAnimTiles_SinnohPetalburg594[] = INCGFX_U8("graphics/door_anims/sinnoh/petalburg_594.png", ".4bpp");
+static const u8 sDoorAnimPalettes_SinnohPetalburg594[] = {9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10};
+// END tools/sinnoh datos de puertas
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
+// BEGIN tools/sinnoh tabla de puertas
+    {0x252, &gTileset_SinnohPetalburg, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_SinnohPetalburg594, sDoorAnimPalettes_SinnohPetalburg594},
+    {METATILE_General_Door, &gTileset_SinnohGeneral, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_General, sDoorAnimPalettes_General},
+    {METATILE_General_Door_PokeCenter, &gTileset_SinnohGeneral, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_PokeCenter, sDoorAnimPalettes_PokeCenter},
+    {METATILE_General_Door_Gym, &gTileset_SinnohGeneral, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_Gym, sDoorAnimPalettes_Gym},
+    {METATILE_General_Door_PokeMart, &gTileset_SinnohGeneral, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_PokeMart, sDoorAnimPalettes_PokeMart},
+    {METATILE_Petalburg_Door_Littleroot, &gTileset_SinnohPetalburg, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Littleroot, sDoorAnimPalettes_Littleroot},
+    {METATILE_Petalburg_Door_BirchsLab, &gTileset_SinnohPetalburg, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_BirchsLab, sDoorAnimPalettes_BirchsLab},
+    {METATILE_Rustboro_Door_Tan, &gTileset_SinnohRustboro, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_RustboroTan, sDoorAnimPalettes_RustboroTan},
+    {METATILE_Rustboro_Door_Gray, &gTileset_SinnohRustboro, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_RustboroGray, sDoorAnimPalettes_RustboroGray},
+    {METATILE_Petalburg_Door_Oldale, &gTileset_SinnohPetalburg, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Oldale, sDoorAnimPalettes_Oldale},
+    {METATILE_General_Door_Contest, &gTileset_SinnohGeneral, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_Contest, sDoorAnimPalettes_Contest},
+    {METATILE_PokemonCenter_Door_CableClub, &gTileset_SinnohPokemonCenter, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_CableClub, sDoorAnimPalettes_CableClub},
+    {METATILE_Shop_Door_Elevator, &gTileset_SinnohShop, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_LilycoveDeptStoreElevator, sDoorAnimPalettes_LilycoveDeptStoreElevator},
+// END tools/sinnoh tabla de puertas
     {METATILE_General_Door,                                 &gTileset_General, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_General, sDoorAnimPalettes_General},
     {METATILE_General_Door,                                 &gTileset_GeneralNight, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_General, sDoorAnimPalettes_General},
     {METATILE_General_Door_PokeCenter,                      &gTileset_General, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_PokeCenter, sDoorAnimPalettes_PokeCenter},
@@ -388,7 +409,10 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     {METATILE_Lilycove_Door,                                &gTileset_Lilycove, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Lilycove, sDoorAnimPalettes_Lilycove},
     {METATILE_Lilycove_Door_Wooden,                         &gTileset_Lilycove, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_LilycoveWooden, sDoorAnimPalettes_LilycoveWooden},
     {METATILE_PrivateGarden_Door,                           &gTileset_PrivateGarden, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateGarden, sDoorAnimPalettes_PrivateGarden},
-    {METATILE_PrivateChalet_FrontDoor,                      &gTileset_Rustboro, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChaletFront, sDoorAnimPalettes_PrivateGarden},
+    {METATILE_PrivateIsland_Door,                           &gTileset_PrivateIsland, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChaletFront, sDoorAnimPalettes_PrivateGarden},
+    {METATILE_PrivateRooms_Door,                            &gTileset_PrivateRooms, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChalet, sDoorAnimPalettes_PrivateChalet},
+    {METATILE_PrivateRooms_Door_Left,                       &gTileset_PrivateRooms, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChaletDoubleLeft, sDoorAnimPalettes_PrivateChalet},
+    {METATILE_PrivateRooms_Door_Right,                      &gTileset_PrivateRooms, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChaletDoubleRight, sDoorAnimPalettes_PrivateChalet},
     {METATILE_PrivateChalet_Door,                           &gTileset_PrivateChalet, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_PrivateChalet, sDoorAnimPalettes_PrivateChalet},
     {METATILE_Mossdeep_Door,                                &gTileset_Mossdeep, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_Mossdeep, sDoorAnimPalettes_Mossdeep},
     {METATILE_Sootopolis_Door_PeakedRoof,                   &gTileset_Sootopolis, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_SootopolisPeakedRoof, sDoorAnimPalettes_SootopolisPeakedRoof},

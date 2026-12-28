@@ -600,6 +600,21 @@ const u16 gMetatileAttributes_JohtoIndigoPlateau[] = INCBIN_U16("data/tilesets/s
 const u16 gMetatiles_PrivateChalet[] = INCBIN_U16("data/tilesets/secondary/private_chalet/metatiles.bin");
 const u16 gMetatileAttributes_PrivateChalet[] = INCBIN_U16("data/tilesets/secondary/private_chalet/metatile_attributes.bin");
 
+const u16 gMetatiles_PrivateRooms[] = INCBIN_U16("data/tilesets/secondary/private_rooms/metatiles.bin");
+const u16 gMetatileAttributes_PrivateRooms[] = INCBIN_U16("data/tilesets/secondary/private_rooms/metatile_attributes.bin");
+
+const u16 gMetatiles_PrivateBedroom[] = INCBIN_U16("data/tilesets/secondary/private_bedroom/metatiles.bin");
+const u16 gMetatileAttributes_PrivateBedroom[] = INCBIN_U16("data/tilesets/secondary/private_bedroom/metatile_attributes.bin");
+
+const u16 gMetatiles_PrivateBoys[] = INCBIN_U16("data/tilesets/secondary/private_boys/metatiles.bin");
+const u16 gMetatileAttributes_PrivateBoys[] = INCBIN_U16("data/tilesets/secondary/private_boys/metatile_attributes.bin");
+
+const u16 gMetatiles_PrivateGirls[] = INCBIN_U16("data/tilesets/secondary/private_girls/metatiles.bin");
+const u16 gMetatileAttributes_PrivateGirls[] = INCBIN_U16("data/tilesets/secondary/private_girls/metatile_attributes.bin");
+
+const u16 gMetatiles_PrivateIsland[] = INCBIN_U16("data/tilesets/secondary/private_island/metatiles.bin");
+const u16 gMetatileAttributes_PrivateIsland[] = INCBIN_U16("data/tilesets/secondary/private_island/metatile_attributes.bin");
+
 const u16 gMetatiles_PrivateGarden[] = INCBIN_U16("data/tilesets/secondary/private_garden/metatiles.bin");
 const u16 gMetatileAttributes_PrivateGarden[] = INCBIN_U16("data/tilesets/secondary/private_garden/metatile_attributes.bin");
 
@@ -608,3 +623,33 @@ const u16 gMetatileAttributes_WeddingChurch[] = INCBIN_U16("data/tilesets/primar
 
 const u16 gMetatiles_WeddingChurchSecondary[] = INCBIN_U16("data/tilesets/secondary/wedding_church/metatiles.bin");
 const u16 gMetatileAttributes_WeddingChurchSecondary[] = INCBIN_U16("data/tilesets/secondary/wedding_church/metatile_attributes.bin");
+
+// BEGIN tools/sinnoh tilesets
+const u16 gMetatiles_SinnohGeneral[] = INCBIN_U16("data/tilesets/primary/sinnoh_general/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohGeneral[] = INCBIN_U16("data/tilesets/primary/sinnoh_general/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohPetalburg[] = INCBIN_U16("data/tilesets/secondary/sinnoh_petalburg/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohPetalburg[] = INCBIN_U16("data/tilesets/secondary/sinnoh_petalburg/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohRustboro[] = INCBIN_U16("data/tilesets/secondary/sinnoh_rustboro/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohRustboro[] = INCBIN_U16("data/tilesets/secondary/sinnoh_rustboro/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohGenericBuilding[] = INCBIN_U16("data/tilesets/secondary/sinnoh_generic_building/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohGenericBuilding[] = INCBIN_U16("data/tilesets/secondary/sinnoh_generic_building/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohPokemonCenter[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pokemon_center/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohPokemonCenter[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pokemon_center/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohShop[] = INCBIN_U16("data/tilesets/secondary/sinnoh_shop/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohShop[] = INCBIN_U16("data/tilesets/secondary/sinnoh_shop/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohFacility[] = INCBIN_U16("data/tilesets/secondary/sinnoh_facility/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohFacility[] = INCBIN_U16("data/tilesets/secondary/sinnoh_facility/metatile_attributes.bin");
+// END tools/sinnoh tilesets

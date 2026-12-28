@@ -11,9 +11,14 @@ extern const struct Tileset gTileset_Building;
 extern const struct Tileset gTileset_BuildingFrlg;
 extern const struct Tileset gTileset_BrendansMaysHouse;
 extern const struct Tileset gTileset_PrivateChalet;
+extern const struct Tileset gTileset_PrivateRooms;
+extern const struct Tileset gTileset_PrivateBedroom;
+extern const struct Tileset gTileset_PrivateBoys;
+extern const struct Tileset gTileset_PrivateGirls;
 extern const struct Tileset gTileset_WeddingChurch;
 extern const struct Tileset gTileset_WeddingChurchSecondary;
 extern const struct Tileset gTileset_PrivateGarden;
+extern const struct Tileset gTileset_PrivateIsland;
 extern const struct Tileset gTileset_GenericBuilding1;
 extern const struct Tileset gTileset_PlayersHouse;
 extern const struct Tileset gTileset_General;
@@ -118,6 +123,18 @@ extern const struct Tileset gTileset_NationalPark;
 extern const struct Tileset gTileset_Route38_Farmland;
 extern const struct Tileset gTileset_ViridianForest;
 
+// BEGIN tools/sinnoh tilesets
+extern const struct Tileset gTileset_SinnohGeneral;
+extern const struct Tileset gTileset_SinnohBuilding;
+extern const struct Tileset gTileset_SinnohPetalburg;
+extern const struct Tileset gTileset_SinnohRustboro;
+extern const struct Tileset gTileset_SinnohBrendansMaysHouse;
+extern const struct Tileset gTileset_SinnohGenericBuilding;
+extern const struct Tileset gTileset_SinnohPokemonCenter;
+extern const struct Tileset gTileset_SinnohShop;
+extern const struct Tileset gTileset_SinnohPokemonSchool;
+extern const struct Tileset gTileset_SinnohFacility;
+// END tools/sinnoh tilesets
 #endif //GUARD_tilesets_H
 extern const struct Tileset gTileset_JohtoDayCare;
 extern const struct Tileset gTileset_MahoganyTownGym;

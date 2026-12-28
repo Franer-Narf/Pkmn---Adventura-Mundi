@@ -2091,7 +2091,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     {
         struct Trainer copy;
         struct TrainerMon copyParty[PARTY_SIZE];
-        const struct Trainer *trainer = RivalVariant_GetTrainerWithLatios(trainerNum, &copy, copyParty);
+        const struct Trainer *trainer = RivalVariant_GetTrainer(trainerNum, &copy, copyParty, halfTeam ? MULTI_PARTY_SIZE : PARTY_SIZE);
 
         if (trainer == NULL)
             trainer = GetTrainerStructFromId(trainerNum);

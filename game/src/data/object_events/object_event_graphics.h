@@ -693,3 +693,7 @@ const u16 gObjectEventPic_PidgeyOld[] = INCGFX_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pics/pokemon_old/clefairy.png", ".4bpp", "-mwidth 2 -mheight 2");
 
 #include "../player_outfits/object_graphics.h"
+
+// BEGIN tools/sinnoh personajes
+#include "sinnoh_graphics.h"
+// END tools/sinnoh personajes
