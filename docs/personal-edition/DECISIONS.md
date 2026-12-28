@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+El 28 de diciembre de 2026 Franer pide: «Ajuste: la obediencia entra en juego después del primer gimnasio.» Decisión técnica: vale la primera medalla de cualquier región, porque el equipo es el mismo en todas, y el combate contra ese primer líder se juega aún sin desobediencia. La penalización de captura, que mira las medallas de Hoenn, no cambia. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
 Franer aprueba las láminas el 28 de diciembre de 2026, tras pedir que no haya acceso al mar desde las zonas altas, paredes en la cocina con la puerta abierta, habitaciones sin carteles y un barco blanco y moderno. Decisiones técnicas: viajar es gratis, los puertos siguen las reglas de viaje que ya tenía cada región, la isla usa su propio tileset en lugar del de Rustboro y el marinero y el transbordador conservan su número en la lista de personajes, ocultos, para no mover a los demás. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)

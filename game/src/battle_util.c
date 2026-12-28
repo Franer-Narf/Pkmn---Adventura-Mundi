@@ -5636,8 +5636,8 @@ u32 GetBattleMoveTarget(enum Move move, enum MoveTarget moveTarget)
     return targetBattler;
 }
 
-// Badges and levels play no part: only a Pokémon that is not yet used to its Trainer disobeys, and
-// it does so less often as its friendship grows.
+// Applies from the first badge on. More badges and levels play no part: only a Pokémon that is not yet
+// used to its Trainer disobeys, and it does so less often as its friendship grows.
 u32 GetDisobedienceChance(u32 friendship)
 {
     if (friendship >= B_OBEDIENCE_FRIENDSHIP)
@@ -5661,6 +5661,10 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (gBattleTypeFlags & BATTLE_TYPE_FRONTIER)
         return OBEYS;
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
+        return OBEYS;
+
+    // Everyone obeys until the player beats a first Gym, in any region.
+    if (!HasAnyBadge())
         return OBEYS;
 
     // The party keeps the friendship gained during the battle; gBattleMons does not.

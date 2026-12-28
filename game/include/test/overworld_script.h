@@ -62,7 +62,10 @@ asm(".set FALSE, 0\n"
     ".set MON_GENDER_MAY_CUTE_CHARM, " STR(MON_GENDER_MAY_CUTE_CHARM) "\n"
     ".set NATURE_MAY_SYNCHRONIZE, " STR(NATURE_MAY_SYNCHRONIZE) "\n"
     ".set SPECIAL_VARS_START, " STR(SPECIAL_VARS_START) "\n"
-    ".set SPECIAL_VARS_END, " STR(SPECIAL_VARS_END) "\n");
+    ".set SPECIAL_VARS_END, " STR(SPECIAL_VARS_END) "\n"
+    // event.inc compares every variable argument with Sinnoh's range too.
+    ".set VAR_SINNOH_BASE, " STR(VAR_SINNOH_BASE) "\n"
+    ".set VAR_SINNOH_END, " STR(VAR_SINNOH_END) "\n");
 
 // Make overworld script macros available.
 asm(".include \"constants/gba_constants.inc\"\n"

@@ -1,6 +1,10 @@
+## 2.5 · Obediencia desde la primera medalla
+
+Hecha y probada en las dos ROM, y unida a `sinnoh-2.5`. Falta que Franer la pruebe. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
-A04, A13, A14 y A15 están hechas en la rama `regio-2.5`, con las láminas aprobadas por Franer, y probadas en las dos ROM junto con los mapas de Sinnoh. Faltan la unión a `sinnoh-2.5` y la prueba de Franer en su partida. El puerto de Sinnoh se añade cuando exista su mapa. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+A04, A13, A14 y A15 están hechas, con las láminas aprobadas por Franer, probadas en las dos ROM y unidas a `sinnoh-2.5`. Falta la prueba de Franer en su partida. El puerto de Sinnoh se añade cuando exista su mapa. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
 
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
