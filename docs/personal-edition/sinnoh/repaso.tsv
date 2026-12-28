@@ -60,3 +60,18 @@ norte	Route216	SKY-ONLY	Terraza nevada aislada de la cabecera del puente por un 
 norte	Route216	SKY-ONLY	Terraza nevada aislada de la cabecera del puente por un desnivel	Prolongar la subida con escalones a altura 0 en (44–45,16) sin mover el evento	obj 16 (90,14) ITEM_TM13
 norte	IcebergRuins	SALTO	No hay puerta de entrada. La salida apunta a la escalera 0 de MtCoronet_1F_North_Room2 hacia el sótano	Propuesta sin ejecutar. Abrir una puerta propia del Monte Corona junto a la salida a la Ruta 216 y enlazar la vuelta	Como en Platino. Regice, Regirock y Registeel ya se encuentran en Hoenn. No duplicarlos ni darles marcas nuevas. Pendiente de decisión
 norte	SnowpointTemple_B1F	mGBA	El recorrido prevé girar en (4,8) pero el hielo arrastra hasta (4,14)	Conservar el rompecabezas. Pedir que recorrido.py calcule el final del deslizamiento	mGBA desde (5,7) con el objeto presente. Bajar a (5,14), derecha a (12,14), arriba a (12,8), derecha a (15,8), subir a (15,3) y entrar por (14,3)
+liga	SinnohVictoryRoad_1F_Room1	SALTO	La planta baja de Calle Victoria está dividida. El enlace por el sótano atraviesa agua	Conservar	Surf y Cascada en SinnohVictoryRoad_B1F, salida de 1F por (43,32)
+liga	PokemonLeague_HallOfFameRoom	SALTO	La entrada del Hall depende del desenlace del combate de Campeón	Conservar	CL-5 y CL-7, no abrir la puerta de antemano
+liga	PokemonLeague_NorthPokemonCenter_1F	SALTO	El tramo desde la boca norte de Calle Victoria incluye agua y cascada	Conservar	Puerta de PokmonLeague (16,13)
+liga	Route224	SALTO	El ramal oriental de Calle Victoria tiene agua en 1F_Room2	Conservar	Surf y escena de acompañamiento, salida a la ruta desde 1F_Room3
+liga	PokemonLeague_BerthaRoom	SALTO	La puerta norte de la primera sala está cerrada al entrar	Conservar	La victoria anterior abre (6,2) por guion
+liga	PokemonLeague_FlintRoom	SALTO	La segunda sala abre el paso al vencer	Conservar	SetAdvanceToNextRoomMetatiles
+liga	PokemonLeague_LucianRoom	SALTO	La tercera sala abre el paso al vencer	Conservar	SetAdvanceToNextRoomMetatiles
+liga	PokemonLeague_SouthPokemonCenter_1F	SALTO	Se llega por la Ruta 223, de agua	Conservar	Surf y Cascada. Puerta (11,58)
+liga	FlowerParadise	SIN CAMINO	Solo tiene conexión con el norte del sendero	Conservar	No adelantar el encuentro de Shaymin, CX-14
+liga	Route223	SIN CAMINO	Mar entre Ciudad Marina y la Liga, sin puertas que sirvan de punto de partida	Conservar	Surf
+liga	SeabreakPath_North	SIN CAMINO	Solo enlaza el tramo sur y Paraíso Floral	Conservar	Sin acceso de tierra desde la Ruta 224
+liga	SeabreakPath_South	SIN CAMINO	En el borde norte de Ruta 224 frente a (13–17,127) hay agua, no un paso abierto	Conservar	El evento de la piedra y el acceso de Shaymin corresponden a CX-14
+liga	PokemonLeague_AaronRoom	SIN SALIDA	La puerta se cierra al entrar en el desafío	Conservar	La victoria abre el paso siguiente. No hay vuelta a pie
+liga	PokemonLeague_ChampionRoom	SIN SALIDA	La sala de Campeón espera el desenlace de la Liga	Conservar	El guion importado solo gira al jugador. Pendiente CL-5 y CL-7
+liga	PokemonLeague_HallOfFameRoom	SIN SALIDA	El final de la Liga requiere una salida por guion	Conservar	El guion importado solo gira al jugador. Pendiente CL-5 y CL-7
