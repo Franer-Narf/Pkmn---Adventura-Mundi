@@ -198,18 +198,21 @@ TEST("Disobedience falls 1% per friendship point and stops at the obedience thre
     EXPECT_EQ(GetDisobedienceChance(MAX_FRIENDSHIP), 0);
 }
 
-TEST("Obedience starts with the first badge of any region")
+TEST("Obedience starts once the first talk with the father in the Petalburg Gym ends")
 {
-    const u16 badges[] = {FLAG_KANTO_BADGE(0), FLAG_JOHTO_BADGE(7), FLAG_BADGE01_GET, FLAG_SINNOH_BADGE(3)};
-
-    EXPECT(!HasAnyBadge());
-    for (u32 i = 0; i < ARRAY_COUNT(badges); i++)
+    // 1 is the catching lesson with Wally, 2 the end of the talk, 7 and 8 come after beating Norman.
+    VarSet(VAR_PETALBURG_GYM_STATE, 0);
+    FlagSet(FLAG_BADGE01_GET);
+    EXPECT(!HasObedienceStarted());
+    FlagClear(FLAG_BADGE01_GET);
+    VarSet(VAR_PETALBURG_GYM_STATE, 1);
+    EXPECT(!HasObedienceStarted());
+    for (u32 state = 2; state <= 8; state++)
     {
-        FlagSet(badges[i]);
-        EXPECT(HasAnyBadge());
-        FlagClear(badges[i]);
-        EXPECT(!HasAnyBadge());
+        VarSet(VAR_PETALBURG_GYM_STATE, state);
+        EXPECT(HasObedienceStarted());
     }
+    VarSet(VAR_PETALBURG_GYM_STATE, 0);
 }
 
 static void SetTestBoxMon(struct BoxPokemon *boxMon, u32 friendship, bool32 isEgg)

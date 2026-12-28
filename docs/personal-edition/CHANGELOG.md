@@ -1,6 +1,6 @@
-## 2.5 · Obediencia desde la primera medalla
+## 2.5 · Obediencia desde la primera charla con el padre
 
-Todos los Pokémon obedecen siempre hasta ganar la primera medalla, sea de la región que sea. Desde entonces obedecen según su amistad, igual que en la v2.4. [Informe y pruebas](OBEDIENCIA.md)
+Todos los Pokémon obedecen siempre hasta que el jugador habla por primera vez con su padre en el Gimnasio de Ciudad Petalia. Desde entonces obedecen según su amistad, igual que en la v2.4. [Informe y pruebas](OBEDIENCIA.md)
 
 ## 2.5 · Más encuentros y diálogos con los ayudantes
 

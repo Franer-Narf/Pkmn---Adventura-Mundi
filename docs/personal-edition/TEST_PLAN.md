@@ -1,6 +1,6 @@
-## 2.5 · Obediencia desde la primera medalla
+## 2.5 · Obediencia desde la primera charla con el padre
 
-`GlobalObedience.lua` comprueba ahora que sin medallas se obedece siempre, también con 0 de amistad, que la primera medalla de cualquiera de las cuatro regiones activa la desobediencia y que desde entonces se cumplen los porcentajes. `test/pokemon.c` cubre `HasAnyBadge`. La lista de recorridos no cambia. [Informe y pruebas](OBEDIENCIA.md)
+`GlobalObedience.lua` comprueba ahora que antes de la charla se obedece siempre, también con 0 de amistad, juega la charla y la lección de Blasco, y comprueba que desde entonces se cumplen los porcentajes en las cuatro regiones. `test/pokemon.c` cubre `HasObedienceStarted`. La lista de recorridos no cambia. [Informe y pruebas](OBEDIENCIA.md)
 
 ## 2.5 · Regio: desniveles, casa y barco
 

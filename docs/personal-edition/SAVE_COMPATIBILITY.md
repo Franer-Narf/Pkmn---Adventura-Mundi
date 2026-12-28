@@ -1,6 +1,6 @@
-## 2.5 · Obediencia desde la primera medalla
+## 2.5 · Obediencia desde la primera charla con el padre
 
-El guardado v17 no cambia. Se leen las medallas que la partida ya guarda. [Informe y pruebas](OBEDIENCIA.md)
+El guardado v17 no cambia. Se lee `VAR_PETALBURG_GYM_STATE`, que ya guardaban las partidas anteriores. [Informe y pruebas](OBEDIENCIA.md)
 
 ## 2.5 · Regio: desniveles, casa y barco
 

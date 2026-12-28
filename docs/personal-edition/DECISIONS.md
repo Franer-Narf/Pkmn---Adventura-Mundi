@@ -1,6 +1,6 @@
-## 2.5 · Obediencia desde la primera medalla
+## 2.5 · Obediencia desde la primera charla con el padre
 
-El 28 de diciembre de 2026 Franer pide: «Ajuste: la obediencia entra en juego después del primer gimnasio.» Decisión técnica: vale la primera medalla de cualquier región, porque el equipo es el mismo en todas, y el combate contra ese primer líder se juega aún sin desobediencia. La penalización de captura, que mira las medallas de Hoenn, no cambia. [Informe y pruebas](OBEDIENCIA.md)
+El 28 de diciembre de 2026 Franer pide primero que la obediencia empiece «después del primer gimnasio» y ese mismo día lo cambia: «Ma obediencia mejor hasta que el jugador habla por primera vez con su padre.» Decisión técnica: empieza cuando acaba la charla, después de la lección de Blasco, porque hasta ahí es una sola escena. La penalización de captura, que mira las medallas de Hoenn, no cambia. [Informe y pruebas](OBEDIENCIA.md)
 
 ## 2.5 · Regio: desniveles, casa y barco
 
