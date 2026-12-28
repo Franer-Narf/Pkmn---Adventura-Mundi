@@ -155,15 +155,15 @@ class Layout:
         return self.cache[key]
 
     def ground_layers(self):
-        """The bottom and top layers that metatiles other than grass draw."""
+        """How many metatiles other than grass draw each bottom and each top layer."""
         key = ("ground", self.tilesets, self.split)
         if key not in self.cache:
-            seen = (set(), set())
+            seen = (collections.Counter(), collections.Counter())
             for c in range(self.split + 1024):
                 e = self.entry(c)
                 if e and e[0] not in GRASS:
                     for k, layer in enumerate(self.layers(c)):
-                        seen[k].add(layer)
+                        seen[k][layer] += 1
             self.cache[key] = seen
         return self.cache[key]
 
@@ -208,10 +208,11 @@ def quads(layer):
 
 def grass_layer(L, metatile):
     """0 when the grass is drawn on the bottom layer, 1 when on the top layer: the grass layer is the
-    one no other metatile shares, and a bottom layer other metatiles draw too is ground."""
+    one no other metatile shares, or fewer do (Sinnoh's Valor Lakefront has the same plant as a mere
+    decoration), and a bottom layer other metatiles draw too is ground."""
     bottom, top = L.layers(metatile)
     bottoms, tops = L.ground_layers()
-    return 1 if bottom in bottoms and top not in tops and any(top) else 0
+    return 1 if bottoms[bottom] > tops[top] and any(top) else 0
 
 
 def ground_ok(L, grass, cut, gk, encounters=None):
