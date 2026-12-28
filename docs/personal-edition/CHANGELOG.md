@@ -1,3 +1,7 @@
+## 2.5 · Colores de los árboles de bayas
+
+Los árboles de bayas de Hoenn, Kanto y Johto vuelven a tener sus colores. Desde que entraron los mapas de Sinnoh, 123 árboles salían pintados con los colores de personajes de allí, porque el juego elegía la paleta por su posición en la tabla. Ahora la busca por su etiqueta, en `SetBerryTreeGraphicsById`. No afectaba a la v2.4 ni al huerto de Regio. No cambia el guardado.
+
 ## 2.5 · Obediencia desde la primera medalla
 
 Todos los Pokémon obedecen siempre hasta ganar la primera medalla, sea de la región que sea. Desde entonces obedecen según su amistad, igual que en la v2.4. [Informe y pruebas](OBEDIENCIA.md)
