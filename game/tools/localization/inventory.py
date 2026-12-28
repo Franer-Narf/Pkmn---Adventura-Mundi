@@ -44,7 +44,7 @@ SUBTASK = {"Hoenn": "10.3", "comunes": "10.3", "Kanto": "10.4", "Johto": "10.5",
 
 def map_regions(root=texts.ROOT):
     """Los mapas de Johto portados de HnS carecen del campo region."""
-    names = {"REGION_HOENN": "Hoenn", "REGION_KANTO": "Kanto", "REGION_JOHTO": "Johto", "REGION_NONE": "comunes"}
+    names = {"REGION_HOENN": "Hoenn", "REGION_KANTO": "Kanto", "REGION_JOHTO": "Johto", "REGION_SINNOH": "Sinnoh", "REGION_NONE": "comunes"}
     out = {}
     for path in (Path(root) / "data/maps").glob("*/map.json"):
         out[path.parent.name] = names[json.loads(path.read_text(encoding="utf-8")).get("region", "REGION_JOHTO")]

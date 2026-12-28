@@ -73,6 +73,7 @@
 #include "constants/seagallop.h"
 #include "constants/secret_bases.h"
 #include "constants/siirtc.h"
+#include "constants/sinnoh_scene.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 #include "constants/species.h"
