@@ -70,11 +70,11 @@ e61859a332b8130912cce05979292c02ebe2879a575502b2ef54dc4bd08ba694  adventuramundi
 
 `RivalGifts.lua` escribe el nombre, las marcas de la historia y los objetos, y va de un mapa a otro con saltos. Las conversaciones, los pasos y los menús usan los controles normales. Incluye guardar en las dos ranuras y continuar, equipo, cajas y mochila llenos, y los equipos de los 18 combates de cada rival.
 
-**Unión con los mapas de Sinnoh (`507cba0c`).** Se repitieron en las dos ROM `RivalGifts.lua`, `RivalGiftsPlayed.lua`, los textos y la exclusión, y las pruebas en C pasan todas. ROM inglesa 23.287.080 B y española con menús de pruebas 23.398.704 B, EWRAM 240.288 B e IWRAM 28.220 B.
+**Unión con los mapas de Sinnoh y la ola 1B (`37d0ef17`).** Se repitieron en las dos ROM `RivalGifts.lua`, `RivalGiftsPlayed.lua`, los textos y la exclusión, y las pruebas en C pasan todas. ROM inglesa 23.288.116 B y española con menús de pruebas 23.399.740 B, EWRAM 240.288 B e IWRAM 28.220 B.
 
 ```text
-e24af7383eda3d570408a7eb8aa69d457fc4ee514462ff3f893050ddcfd70935  adventuramundi.gba
-f3c22040f2c673635ec5f654a36cc951ebdadff9e60d09a0312ecbe1433a969d  adventuramundi-es.gba
+58f7e13e90c7b7ee572af63569b859db21898f132a8e39a95deab8f477618d6d  adventuramundi.gba
+8ad2fcd423efbbd3a4619ebacb0bb508bc39ad3d93ef0c4061f75703c3648cc9  adventuramundi-es.gba
 ```
 
 **Las primeras capturas del laboratorio** tenían el fondo negro y no salía el rival. Era de la prueba: repetía la escena con la jugadora ya dentro y no quitaba la marca que oculta al rival. En la partida jugada, los dos están en su sitio. La jugadora se para una casilla por debajo de Abedul, como en el juego original, y su cabeza tapa parte de la bata.
