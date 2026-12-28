@@ -9,6 +9,7 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "player_outfit.h"
+#include "private_island.h"
 #include "trig.h"
 #include "overworld.h"
 #include "event_data.h"
@@ -455,6 +456,7 @@ static const u8 sFlyHealLocations[] =
     [MAPSEC_MAHOGANY_TOWN] = HEAL_LOCATION_MAHOGANYTOWN,
     [MAPSEC_BLACKTHORN_CITY] = HEAL_LOCATION_BLACKTHORN_CITY,
     [MAPSEC_JOHTO_INDIGO_PLATEAU] = HEAL_LOCATION_JOHTO_INDIGO_PLATEAU,
+    [MAPSEC_PRIVATE_ISLAND] = HEAL_LOCATION_PRIVATE_ISLAND,
 };
 
 static const u8 *const sEverGrandeCityNames[] =
@@ -703,7 +705,7 @@ bool8 LoadRegionMapGfx(void)
         sRegionMap->playerIconSpritePosY = sRegionMap->cursorPosY;
         sRegionMap->mapSecId = CorrectSpecialMapSecId_Internal(sRegionMap->mapSecId);
         sRegionMap->playerOnMap = gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_REGION_HUB)
-            && sRegionMap->mapSecId < MAPSEC_NONE
+            && (sRegionMap->mapSecId < MAPSEC_NONE || sRegionMap->mapSecId == MAPSEC_PRIVATE_ISLAND)
             && GetRegionMapType(sRegionMap->mapSecId) == sRegionMap->mapType
             && GetRegionMapSecIdAtForType(sRegionMap->mapType, sRegionMap->cursorPosX, sRegionMap->cursorPosY) == sRegionMap->mapSecId;
         sRegionMap->mapSecType = GetMapsecType(sRegionMap->mapSecId);
@@ -1127,6 +1129,10 @@ mapsec_u16_t GetRegionMapSecIdAtForType(enum RegionMapType type, u16 x, u16 y)
         return MAPSEC_NONE;
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+    // Regio is a secret: open sea until the player goes there. (Its id does not fit in the u8 layouts, either.)
+    if (type == REGION_MAP_HOENN && PrivateIsland_CanFlyTo()
+     && x == gRegionMapEntries[MAPSEC_PRIVATE_ISLAND].x && y == gRegionMapEntries[MAPSEC_PRIVATE_ISLAND].y)
+        return MAPSEC_PRIVATE_ISLAND;
     switch (type)
     {
     case REGION_MAP_KANTO: return sRegionMapSections_Kanto[y][x];
@@ -1253,7 +1259,7 @@ static void InitMapBasedOnPlayerLocation(void)
         break;
     }
 
-    if (sRegionMap->mapSecId >= MAPSEC_NONE
+    if ((sRegionMap->mapSecId >= MAPSEC_NONE && sRegionMap->mapSecId != MAPSEC_PRIVATE_ISLAND)
         || gRegionMapEntries[sRegionMap->mapSecId].width == 0
         || gRegionMapEntries[sRegionMap->mapSecId].height == 0)
     {
@@ -1417,6 +1423,8 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
         return FlagGet(FLAG_LANDMARK_BATTLE_FRONTIER) ? MAPSECTYPE_BATTLE_FRONTIER : MAPSECTYPE_NONE;
     case MAPSEC_SOUTHERN_ISLAND:
         return FlagGet(FLAG_LANDMARK_SOUTHERN_ISLAND) ? MAPSECTYPE_ROUTE : MAPSECTYPE_NONE;
+    case MAPSEC_PRIVATE_ISLAND:
+        return PrivateIsland_CanFlyTo() ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_NONE;
     case MAPSEC_PALLET_TOWN:
         return FlagGet(FLAG_WORLD_MAP_PALLET_TOWN) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     case MAPSEC_VIRIDIAN_CITY:
@@ -2144,6 +2152,8 @@ static void CreateFlyDestIcons(void)
     for (i = 0; i < ARRAY_COUNT(sFlyHealLocations); i++)
     {
         if (sFlyHealLocations[i] == HEAL_LOCATION_NONE || GetRegionMapType(i) != regionMapType)
+            continue;
+        if (GetMapsecType(i) == MAPSECTYPE_NONE) // Not on the map yet
             continue;
 
         GetMapSecDimensions(i, &x, &y, &width, &height);

@@ -2091,8 +2091,10 @@
     {
       "id": "MAPSEC_PRIVATE_ISLAND",
       "name": "Regio",
-      "width": 0,
-      "height": 0
+      "x": 22,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_TWINLEAF_TOWN",

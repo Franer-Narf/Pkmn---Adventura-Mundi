@@ -1,3 +1,7 @@
+## 2.5 · Regio: desniveles, casa y barco
+
+El guardado v17 no cambia de tamaño ni de posiciones. Se usa la marca `0xDEC`, que estaba libre. Los cinco mapas nuevos van al final de su grupo y de la lista de diseños. Con 17 partidas creadas en la versión anterior dentro de la isla, la casa, la parcela y el mar, todas continúan en una casilla válida. Sin comprobar con una partida real. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 El guardado v17 no cambia de tamaño ni de posiciones. Se usan ocho marcas que estaban libres, de `0x38` a `0x3F`. En una partida anterior valen cero: no hay regalos iniciales, y la llamada del museo llega si ya se tiene la Medalla Dinamo. Sin comprobar con una partida real de la v16. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

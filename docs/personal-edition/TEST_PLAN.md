@@ -1,3 +1,7 @@
+## 2.5 · Regio: desniveles, casa y barco
+
+`PrivateIslandBoat.lua` es nuevo y obligatorio, y la lista queda en 435 recorridos obligatorios. `PrivateIslandHome.lua` recorre las siete estancias. `VerifyPrivateIsland.py` falla si se puede entrar al mar fuera de la playa, si dos alturas se tocan sin escalera, si una puerta no vuelve a su sitio o si un mueble no se puede usar. `VerifyFlyDestinations.py` cuenta 51 destinos. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 `RivalGifts.lua` y `RivalGiftsPlayed.lua` son nuevos y obligatorios, y la lista queda en 434 recorridos obligatorios. El segundo juega sin preparación desde el camión hasta la Pokédex. El primero prueba cada regalo por separado. Comprueba los regalos, una sola vez y sin sitio, la cita del museo y los equipos de los 18 combates de cada rival. `test/battle/rival_signature_mons.c` cubre los equipos sin la ROM. `PW_GIFTS_ONLY=<texto>` elige escenarios. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

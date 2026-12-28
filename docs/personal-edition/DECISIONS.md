@@ -1,3 +1,7 @@
+## 2.5 · Regio: desniveles, casa y barco
+
+Franer aprueba las láminas el 28 de diciembre de 2026, tras pedir que no haya acceso al mar desde las zonas altas, paredes en la cocina con la puerta abierta, habitaciones sin carteles y un barco blanco y moderno. Decisiones técnicas: viajar es gratis, los puertos siguen las reglas de viaje que ya tenía cada región, la isla usa su propio tileset en lugar del de Rustboro y el marinero y el transbordador conservan su número en la lista de personajes, ocultos, para no mover a los demás. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 B01 a B04, pedidos por Franer. El 28 de diciembre de 2026 confirma que los Pokémon obligatorios van desde el segundo combate, que «hieja» es un mote a propósito y que no hace falta dar los regalos iniciales en partidas empezadas. Decisiones técnicas: la MT de Pulso Umbrío ocupa un hueco de objeto vacío, los entrenadores no la usan, los textos dicen «Medalla Dinamo» en lugar de «tercera medalla», el inicial pelea el primer combate aunque ya haya un Lapras y, en un equipo lleno, los fijos sustituyen a los primeros. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

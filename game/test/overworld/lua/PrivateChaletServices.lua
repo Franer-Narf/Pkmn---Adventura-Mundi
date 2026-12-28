@@ -7,7 +7,7 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PrivateChaletServi
 local B = require("bank_pc_lib")(F, S)
 local follower = require("follower_interaction_lib")(F, S, B.unlocked)
 local mode = os.getenv("PW_CHALET_SERVICES")
-local BED, PC = {9,4}, {3,9} -- where the player stands; the bed is to the right, the PC above
+local BED, PC = {9,4}, {3,10} -- where the player stands; the bed is to the right, the PC below
 local function bytes(addr, n)
   local out = {}
   for i = 0, n-1 do out[#out+1] = string.char(F.r8(addr+i)) end
@@ -118,18 +118,20 @@ local function bed()
     B.saveContinue() and scene(2,BED[1],BED[2]) and party()==healed and protected())
 end
 
--- Down the stairs of the upper floor and across the living room.
+-- Out of the bedroom, along the corridor, down the stairs and across the living room.
 local function walkToPC()
-  if not (F.leg(8,4) and F.leg(8,6) and F.leg(16,6) and F.leg(16,5) and F.leg(19,5) and F.leg(19,2)) then return false end
-  F.press("Up",18)
-  return B.await(function()return F.mapn()==1 and B.unlocked()end,nil,1200) and F.leg(13,3) and F.leg(13,4)
-    and F.leg(10,4) and F.leg(10,5) and F.leg(9,5) and F.leg(9,8) and F.leg(5,8) and F.leg(5,9) and F.leg(PC[1],PC[2])
+  local function through(key,map)
+    F.press(key,30)
+    return B.await(function()return F.mapn()==map and B.unlocked()end,nil,1200)
+  end
+  return F.leg(8,4) and F.leg(8,9) and through("Down",7) and F.leg(2,4) and F.leg(18,4) and F.leg(18,3)
+    and through("Up",1) and F.leg(18,3) and F.leg(9,3) and F.leg(9,10) and F.leg(PC[1],PC[2])
 end
 
 local function pcTile()
   local grid=F.r32(S.gBackupMapLayout+S.BackupMapLayout.map)
   local width=F.r32(S.gBackupMapLayout+S.BackupMapLayout.width)
-  return F.r16(grid+2*((PC[2]-1+7)*width+PC[1]+7)) & 1023
+  return F.r16(grid+2*((PC[2]+1+7)*width+PC[1]+7)) & 1023
 end
 
 local function storage()
@@ -139,7 +141,7 @@ end
 local function pc()
   if not F.check("walk from the bedroom to the PC, including the aisle with a follower",
       walkToPC() and follower.visibleCount()==1) then return end
-  F.face("Up")
+  F.face("Down")
   local off=pcTile()
   F.shot("pc-approach")
   if not F.check("A starts the conventional PC and lights its screen",
@@ -214,14 +216,14 @@ local function pc()
   F.check("bank returns to the PC menu and the monitor turns off",B.leaveBank(false)
     and pcTile()==off and scene(1,PC[1],PC[2]))
   F.check("a follower walks out again after the storage visit",
-    F.leg(5,9) and F.leg(PC[1],PC[2]) and follower.visibleCount()==1)
+    F.leg(5,10) and F.leg(PC[1],PC[2]) and follower.visibleCount()==1)
   F.check("Save/Continue retains PC changes, ownership and the off monitor",
     B.saveContinue() and scene(1,PC[1],PC[2]) and pcTile()==off and B.amounts(5001,899999998) and protected())
   -- Exercise the vanilla post-League menu gate without modifying the saved generations.
   local clearFlag = 0x94C
   local address = F.sb1()+S.SaveBlock1.flags+clearFlag//8
   F.w8(address,F.r8(address) | 1<<(clearFlag%8))
-  F.face("Up")
+  F.face("Down")
   F.check("Hall of Fame is available from the chalet under the existing game-clear flag",
     B.await(B.main,"A") and F.r8(S.sMenu+S.Menu.maxCursorPos)==4 and B.choose(3)
     and B.await(function()return F.cb2() == (S.CB2_DoHallOfFamePC & ~1) end))

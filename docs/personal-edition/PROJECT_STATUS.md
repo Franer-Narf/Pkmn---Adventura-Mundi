@@ -1,3 +1,7 @@
+## 2.5 · Regio: desniveles, casa y barco
+
+A04, A13, A14 y A15 están hechas en la rama `regio-2.5`, con las láminas aprobadas por Franer, y probadas en las dos ROM junto con los mapas de Sinnoh. Faltan la unión a `sinnoh-2.5` y la prueba de Franer en su partida. El puerto de Sinnoh se añade cuando exista su mapa. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 B01 a B04 están terminados, con las escenas aprobadas por Franer, y unidos a `sinnoh-2.5`. Falta que Franer los pruebe en su partida. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

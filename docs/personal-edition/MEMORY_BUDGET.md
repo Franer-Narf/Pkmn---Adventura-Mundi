@@ -1,3 +1,7 @@
+## 2.5 · Regio: desniveles, casa y barco
+
+La ROM inglesa pasa de 23.053.553 B a 23.107.036 B antes de unir los mapas de Sinnoh. Con ellos ocupa 23.341.604 B, y la española 23.453.260 B. EWRAM 240.288 B e IWRAM 28.220 B. El cambio no usa memoria RAM nueva. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 Respecto a `298d232a`, la ROM inglesa ocupa 23.057.796 B (+4.436) y la española para jugar 23.151.064 B (+4.264). EWRAM 240.032 B e IWRAM 28.220 B, sin cambios. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

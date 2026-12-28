@@ -452,6 +452,7 @@ PrivateGardenPlot	lua/PrivateGardenPlot.lua	fresh	0	required
 PrivateGardenWell	lua/PrivateGardenWell.lua	fresh	0	required
 PrivateIsland	lua/PrivateIsland.lua	personal	0	manual
 PrivateIslandJirachi	lua/PrivateIslandJirachi.lua	fresh	0	required
+PrivateIslandBoat	lua/PrivateIslandBoat.lua	fresh	0	required
 PrivateIslandHome	lua/PrivateIslandHome.lua	fresh	0	required
 PrivateIslandRoute	lua/PrivateIslandRoute.lua	fresh	0	required
 PrivateIslandWild	lua/PrivateIslandWild.lua	fresh	0	required

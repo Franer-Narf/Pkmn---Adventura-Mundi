@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Render the exterior from its real blockdata, without field sprites or weather."""
+"""Render the island, a room of the house or the garden from the real blockdata, without sprites or weather."""
 import argparse
 from functools import cache
 import json
 from pathlib import Path
+import re
 import struct
 
 from PIL import Image
@@ -12,7 +13,13 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 GENERAL = ROOT / "data/tilesets/primary/general"
 RUSTBORO = ROOT / "data/tilesets/secondary/rustboro"
+ISLAND = ROOT / "data/tilesets/secondary/private_island"
 GARDEN = ROOT / "data/tilesets/secondary/private_garden"
+# Rooms of the house: layout and secondary tileset.
+ROOMS = {"ground": ("CHALET1F", "private_chalet"), "bedroom": ("CHALET2F", "private_bedroom"),
+         "corridor": ("CORRIDOR", "private_rooms"), "guests": ("GUEST_ROOM", "private_rooms"),
+         "bathroom": ("BATHROOM", "private_rooms"), "boys": ("BOYS_ROOM", "private_boys"),
+         "girls": ("GIRLS_ROOM", "private_girls")}
 
 
 def tiles(sheet):
@@ -23,31 +30,26 @@ def tiles(sheet):
                 yield image.crop((x, y, x + 8, y + 8))
 
 
-def chalet_overlay(blocks, width):
-    """Apply the same ROM footprint as the island's load script."""
+def constants(prefix):
     header = (ROOT / "include/constants/private_island.h").read_text()
-    dimensions = dict(line.split()[1:] for line in header.splitlines()
-                      if line.startswith("#define PRIVATE_ISLAND_CHALET_"))
-    x, y, w, h = (int(dimensions[f"PRIVATE_ISLAND_CHALET_{key}"]) for key in ("X", "Y", "WIDTH", "HEIGHT"))
-    footprint = (ROOT / "data/maps/PrivateIsland_Exterior/chalet.bin").read_bytes()
-    tiles = struct.unpack(f"<{w*h}H", footprint)
+    return {name: int(value) for name, value in re.findall(rf"#define PRIVATE_ISLAND_{prefix}_(\w+)\s+(\d+)", header)}
+
+
+def chalet_overlay(blocks, width):
+    """Apply the estate as the island's load script does: each cell that changes brings its whole entry."""
+    estate = constants("ESTATE")
+    x, y, w, h = (estate[key] for key in ("X", "Y", "WIDTH", "HEIGHT"))
+    cells = struct.unpack(f"<{w*h}H", (ROOT / "data/maps/PrivateIsland_Exterior/chalet.bin").read_bytes())
     result = list(blocks)
-    for i, tile in enumerate(tiles):
+    for i, tile in enumerate(cells):
         if tile:
-            cell = (y + i // w)*width + x + i % w
-            collision = 0 if i == (h-1)*w + w//2 else 0xC00
-            result[cell] = (result[cell] & 0xF000) | collision | tile
+            result[(y + i // w)*width + x + i % w] = tile
     return result
 
 
 def garden_roof_overlay(blocks, width, border):
-    header = (ROOT / "include/constants/private_island.h").read_text()
-    constants = dict(line.split()[1:] for line in header.splitlines()
-                     if line.startswith(("#define PRIVATE_ISLAND_CHALET_WIDTH",
-                                         "#define PRIVATE_ISLAND_GARDEN_ROOF_")))
-    x = int(constants["PRIVATE_ISLAND_GARDEN_ROOF_X"])
-    rows = int(constants["PRIVATE_ISLAND_GARDEN_ROOF_ROWS"])
-    roof_width = int(constants["PRIVATE_ISLAND_CHALET_WIDTH"])
+    roof_box = constants("GARDEN_ROOF")
+    x, rows, roof_width = (roof_box[key] for key in ("X", "ROWS", "WIDTH"))
     data = ROOT / "data/layouts/PrivateIsland_Garden/roof.bin"
     roof = struct.unpack(f"<{rows * roof_width}H", data.read_bytes())
     north = [border[(row % 2) * 2 + col % 2] for row in range(rows) for col in range(width)]
@@ -57,16 +59,16 @@ def garden_roof_overlay(blocks, width, border):
     return [*north, *blocks]
 
 
-def render(output, built=False, floor=None, garden=False):
+def render(output, built=False, room=None, garden=False):
     layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
-    if floor is None:
+    if room is None:
         layout_id = "LAYOUT_PRIVATE_ISLAND_GARDEN" if garden else "LAYOUT_PRIVATE_ISLAND_EXTERIOR"
-        primary, secondary = GENERAL, GARDEN if garden else RUSTBORO
+        primary, secondary = GENERAL, GARDEN if garden else ISLAND
         primary_metatiles = "night_metatiles.bin"
     else:
-        layout_id = f"LAYOUT_PRIVATE_ISLAND_CHALET{floor}F"
+        layout_id = f"LAYOUT_PRIVATE_ISLAND_{ROOMS[room][0]}"
         primary = ROOT / "data/tilesets/primary/building"
-        secondary = ROOT / "data/tilesets/secondary/private_chalet"
+        secondary = ROOT / "data/tilesets/secondary" / ROOMS[room][1]
         primary_metatiles = "metatiles.bin"
     layout = next(row for row in layouts if row and row["id"] == layout_id)
     blocks = (ROOT / layout["blockdata_filepath"]).read_bytes()
@@ -74,7 +76,7 @@ def render(output, built=False, floor=None, garden=False):
     graphics = list(tiles(primary / "tiles.png"))
     graphics.extend([Image.new("P", (8, 8))] * (512 - len(graphics)))
     graphics.extend(tiles(secondary / "tiles.png"))
-    if floor is None:
+    if room is None:
         # Tile destinations from src/tileset_anims.c. Show the surf at the shoreline.
         for offset, name, frame in ((432, "water", 0), (464, "sand_water_edge", 3),
                                     (480, "land_water_edge", 3), (496, "waterfall", 0), (508, "flower", 0)):
@@ -119,7 +121,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--chalet", action="store_true", help="show the constructed facade")
-    modes.add_argument("--floor", type=int, choices=(1, 2), help="render the selected chalet floor")
+    modes.add_argument("--room", choices=ROOMS, help="render a room of the house")
     modes.add_argument("--garden", action="store_true", help="render the rear garden")
     args = parser.parse_args()
-    render(args.output, args.chalet, args.floor, args.garden)
+    render(args.output, args.chalet, args.room, args.garden)

@@ -1271,6 +1271,11 @@ gStdScripts_End::
 	.include "data/maps/PrivateIsland_Underwater/scripts.inc"
 	.include "data/maps/PrivateIsland_Caverns/scripts.inc"
 	.include "data/maps/PrivateIsland_Wedding/scripts.inc"
+	.include "data/maps/PrivateIsland_Corridor/scripts.inc"
+	.include "data/maps/PrivateIsland_BoysRoom/scripts.inc"
+	.include "data/maps/PrivateIsland_GirlsRoom/scripts.inc"
+	.include "data/maps/PrivateIsland_GuestRoom/scripts.inc"
+	.include "data/maps/PrivateIsland_Bathroom/scripts.inc"
 @ BEGIN tools/sinnoh mapas
 	.include "data/maps/TwinleafTown/scripts.inc"
 	.include "data/maps/SandgemTown/scripts.inc"

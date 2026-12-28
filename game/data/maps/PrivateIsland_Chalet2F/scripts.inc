@@ -126,6 +126,14 @@ PrivateIsland_Chalet2F_EventScript_Dresser::
 	msgbox PrivateIsland_Chalet2F_Text_Dresser, MSGBOX_SIGN
 	end
 
+PrivateIsland_Chalet2F_EventScript_Vanity::
+	msgbox PrivateIsland_Chalet2F_Text_Vanity, MSGBOX_SIGN
+	end
+
+PrivateIsland_Chalet2F_Text_Vanity:
+	.string "Combs, perfume and a round mirror\n"
+	.string "without a single smudge.$"
+
 PrivateIsland_Chalet2F_Text_Desk:
 	.string "Your travel notes cover the whole\n"
 	.string "desk.$"

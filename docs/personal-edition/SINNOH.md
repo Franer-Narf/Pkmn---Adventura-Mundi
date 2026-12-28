@@ -43,7 +43,7 @@ Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «P
 **Otros trabajos en marcha para la 2.5.** Cada uno va en su rama. Codex tampoco toca estos archivos, para no chocar:
 
 - **Ari y Franer** (regalos y equipos): `data/text/rival_variant.inc`, `src/rival_variant.c`, `src/data/trainers.party` y los guiones de los rivales de Hoenn.
-- **Regio y el chalet:** los mapas `PrivateIsland_*`, `src/private_island.c` y `LilycoveCity_Harbor`.
+- **Regio y el chalet:** los mapas `PrivateIsland_*`, los tilesets `private_*`, `src/private_island.c` y `LilycoveCity_Harbor`.
 - **Romance y ayudantes:** los guiones y textos `Companion*` y `src/companions.c`.
 - **Pantalla de combate y Pokéathlon:** `src/battle_interface.c`, `graphics/battle_interface/` y el exterior del Pokéathlon.
 
@@ -181,6 +181,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CL-3 | `4a23a879` | `check_ids.py` y su prueba negativa, `make modern`, 24 pruebas C de guardado y las del ejecutor, eventos, guiones, textos y centros. Con la zona de prueba: ROM EN y ES, 37 mapas y 858 pasos a pie y un combate en el emulador, 41 de 41 en cada idioma | Las demás zonas. En ellas hay 13 guiones que revisar a mano | No hace falta | ROM EN sin mapas 23.056.840 B y con la zona 23.282.452 B. EWRAM 240.288 B, IWRAM 28.220 B. Sin cambio de guardado. Las dos pruebas de `trainer_scaling` que fallaban ya pasan. El fallo era de las pruebas: suponían siempre un Pokémon añadido, que falta en uno de cada diez combates, y Petra no figuraba en la tabla de entrenadores de prueba |
 | CX-22 | `7699013a` | 1.537 filas de 403 mapas, 348 objetos de suelo, 233 ocultos, 112 árboles, 713 posiciones de tienda por surtido, 3 intercambios, 16 tablas y 4 orbes con alternativa, ninguna megapiedra. Exclusión EN/ES previa a CL-3 y check_ids tras incorporarlo | Acceso real, funcionamiento de fichas de MT provisionales y entregas en Sinnoh | repasado | Solo documentación (§4). Sin variación de ROM, RAM ni guardado. Existencia según ficha, no disponibilidad. 72 árboles con alias de Hoenn en la base. Riolu, Spiritomb y los dos fósiles tienen propuesta sin minijuego |
 | CX-23 | `e68d4818`, `96898f1b`, `04059703`, `9c18d158`, `d21b1b1a`, `e2001783`, `dbfa4a34` | 4.130 etiquetas cotejadas, 3.125 bilingües, 825 de guion y 180 para retirar. check.py y widths.py por zona, 10.412 páginas. Cierre con CL-3, compilación y exclusión EN/ES, órdenes regionales, límite IV, 475/475 y check_ids | Ventanas reales y menús tras importar. S-19 pendiente | repasado | Solo documentación. Sin coste de ROM, RAM ni guardado. Cifras y SHA-256 de cierre en §7.6 |
+| A04, A13, A14 y A15 | Rama `regio-2.5` | [Informe](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco). Con los mapas de Sinnoh de `014bc463`: ROM EN y ES, `PrivateIslandBoat.lua` 67/67 y `PrivateIslandHome.lua` 148/148 en las dos, 17 partidas de la versión anterior, `SinnohWalk.lua` 41/41 y `validate-host.py` 45/45 | Partida real de Franer. Puerto de Sinnoh en el barco, cuando exista su mapa | Trabajo de Claude. Falta unirla | ROM EN/ES 23.341.604/23.453.260 B, EWRAM 240.288 B, IWRAM 28.220 B. Cinco mapas y cinco diseños al final de sus listas y marca `0xDEC`. Sin cambio de guardado |
 
 ## 7. Peticiones a Claude
 

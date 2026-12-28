@@ -9,5 +9,8 @@ bool32 PrivateIsland_IsWildArea(void);
 u16 PrivateIsland_TryPurchase(void);
 u16 PrivateIsland_TryPurchaseChalet(void);
 void PrivateIsland_TryRefreshJirachi(void);
+bool32 PrivateIsland_CanFlyTo(void);
+bool32 PrivateIsland_HasFixedLayout(void);
+bool32 PrivateIsland_TryUpdateSavedMap(void);
 
 #endif

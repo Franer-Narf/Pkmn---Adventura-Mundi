@@ -15,6 +15,7 @@
 #include "palette.h"
 #include "pokenav.h"
 #include "private_garden.h"
+#include "private_island.h"
 #include "script.h"
 #include "secret_base.h"
 #include "trainer_hill.h"
@@ -154,10 +155,7 @@ void InitMapFromSavedGame(void)
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     // The island, the furnished rooms and the garden use fixed layouts. Older save views
     // can still contain metatile IDs or collisions from previous artwork, so keep the ROM layout.
-    if (gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_EXTERIOR
-     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET1F
-     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_CHALET2F
-     && gMapHeader.mapLayoutId != LAYOUT_PRIVATE_ISLAND_GARDEN)
+    if (!PrivateIsland_HasFixedLayout())
         LoadSavedMapView();
     RunOnLoadMapScript();
     UpdateHarvestMarkers();
