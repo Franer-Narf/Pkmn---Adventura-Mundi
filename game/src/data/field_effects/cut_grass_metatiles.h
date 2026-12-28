@@ -59,4 +59,7 @@
 {&gTileset_Route38_Farmland, 0x309, 0x3CA}, // stubble on the field under it
 {&gTileset_Route38_Farmland, 0x30A, 0x3CB}, // stubble on the field under it
 {&gTileset_Route38_Farmland, 0x30B, 0x3CC}, // stubble on the field under it
+{&gTileset_SinnohGeneral, 0x00D, 0x1FB}, // stubble on pokefirered
+{&gTileset_SinnohGeneral, 0x1C6, 0x1FA}, // stubble on the ground plain grass grows on
+{&gTileset_SinnohGeneral, 0x1C7, 0x1F9}, // stubble on the ground plain grass grows on
 {&gTileset_ViridianForest, 0x284, 0x297}, // stubble on the ground plain grass grows on

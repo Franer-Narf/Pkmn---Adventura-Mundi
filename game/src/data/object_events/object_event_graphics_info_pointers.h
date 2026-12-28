@@ -437,7 +437,53 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 
+// BEGIN tools/sinnoh personajes-extern
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMiddleAgedWoman;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFatMan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohGuitarist;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBreederM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohAceTrainerF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohAceTrainerM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohClown;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLass;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPokefanF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohSchoolKidF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBeauty;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohAceTrainerSnowF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohHiker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBattleGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohReceptionist;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohScientistM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPokefanM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonClefairy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonPachirisu;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonPikachu;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBugCatcher;
+// END tools/sinnoh personajes-extern
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
+// BEGIN tools/sinnoh personajes
+    [OBJ_EVENT_GFX_SINNOH_MIDDLE_AGED_WOMAN] = &gObjectEventGraphicsInfo_SinnohMiddleAgedWoman,
+    [OBJ_EVENT_GFX_SINNOH_FAT_MAN] = &gObjectEventGraphicsInfo_SinnohFatMan,
+    [OBJ_EVENT_GFX_SINNOH_GUITARIST] = &gObjectEventGraphicsInfo_SinnohGuitarist,
+    [OBJ_EVENT_GFX_SINNOH_BREEDER_M] = &gObjectEventGraphicsInfo_SinnohBreederM,
+    [OBJ_EVENT_GFX_SINNOH_ACE_TRAINER_F] = &gObjectEventGraphicsInfo_SinnohAceTrainerF,
+    [OBJ_EVENT_GFX_SINNOH_ACE_TRAINER_M] = &gObjectEventGraphicsInfo_SinnohAceTrainerM,
+    [OBJ_EVENT_GFX_SINNOH_CLOWN] = &gObjectEventGraphicsInfo_SinnohClown,
+    [OBJ_EVENT_GFX_SINNOH_LASS] = &gObjectEventGraphicsInfo_SinnohLass,
+    [OBJ_EVENT_GFX_SINNOH_POKEFAN_F] = &gObjectEventGraphicsInfo_SinnohPokefanF,
+    [OBJ_EVENT_GFX_SINNOH_SCHOOL_KID_F] = &gObjectEventGraphicsInfo_SinnohSchoolKidF,
+    [OBJ_EVENT_GFX_SINNOH_BEAUTY] = &gObjectEventGraphicsInfo_SinnohBeauty,
+    [OBJ_EVENT_GFX_SINNOH_ACE_TRAINER_SNOW_F] = &gObjectEventGraphicsInfo_SinnohAceTrainerSnowF,
+    [OBJ_EVENT_GFX_SINNOH_HIKER] = &gObjectEventGraphicsInfo_SinnohHiker,
+    [OBJ_EVENT_GFX_SINNOH_BATTLE_GIRL] = &gObjectEventGraphicsInfo_SinnohBattleGirl,
+    [OBJ_EVENT_GFX_SINNOH_RECEPTIONIST] = &gObjectEventGraphicsInfo_SinnohReceptionist,
+    [OBJ_EVENT_GFX_SINNOH_SCIENTIST_M] = &gObjectEventGraphicsInfo_SinnohScientistM,
+    [OBJ_EVENT_GFX_SINNOH_POKEFAN_M] = &gObjectEventGraphicsInfo_SinnohPokefanM,
+    [OBJ_EVENT_GFX_SINNOH_MON_CLEFAIRY] = &gObjectEventGraphicsInfo_SinnohMonClefairy,
+    [OBJ_EVENT_GFX_SINNOH_MON_PACHIRISU] = &gObjectEventGraphicsInfo_SinnohMonPachirisu,
+    [OBJ_EVENT_GFX_SINNOH_MON_PIKACHU] = &gObjectEventGraphicsInfo_SinnohMonPikachu,
+    [OBJ_EVENT_GFX_SINNOH_BUG_CATCHER] = &gObjectEventGraphicsInfo_SinnohBugCatcher,
+// END tools/sinnoh personajes
 #include "../player_outfits/object_graphics_pointers.h"
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,

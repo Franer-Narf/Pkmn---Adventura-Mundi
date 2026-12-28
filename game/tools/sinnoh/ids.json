@@ -3782,15 +3782,15 @@
     },
     "TRAINER_BILLY": {
       "name": "TRAINER_SINNOH_BILLY",
-      "id": null
+      "id": 0
     },
     "TRAINER_JOEY": {
       "name": "TRAINER_SINNOH_JOEY",
-      "id": null
+      "id": 1
     },
     "TRAINER_TIMMY": {
       "name": "TRAINER_SINNOH_TIMMY",
-      "id": null
+      "id": 2
     },
     "TRAINER_BARRY_ROUTE203_CHIMCHAR": {
       "name": "TRAINER_SINNOH_BARRY_ROUTE203_CHIMCHAR",
@@ -5350,11 +5350,11 @@
     },
     "TRAINER_DAISY": {
       "name": "TRAINER_SINNOH_DAISY",
-      "id": null
+      "id": 3
     },
     "TRAINER_JOHANNA": {
       "name": "TRAINER_SINNOH_JOHANNA",
-      "id": null
+      "id": 4
     },
     "TRAINER_ROARK_1": {
       "name": "TRAINER_SINNOH_ROARK_1",

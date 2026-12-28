@@ -1,0 +1,150 @@
+-- Anda por todos los mapas de Sinnoh que ya han llegado, casilla a casilla, por el camino que calcula
+-- tools/sinnoh/recorrido.py. Entra y sale por cada puerta y cada borde. Después entra por las demás
+-- puertas con un salto de guion, y termina con un entrenador de la Ruta 202 que ve al jugador.
+local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
+package.path = here .. "?.lua;" .. package.path
+local S = require("symbols")
+local F = require("lib").new(S, "SinnohWalk")
+local T = require("sinnoh_recorrido")
+local KEYS = { U = "Up", D = "Down", L = "Left", R = "Right" }
+local TRAINER_BASE, SINNOH_TRAINERS = 1806, 640
+
+local function at(m) return F.grp() == m.grp and F.mapn() == m.num end
+local function settle(test, frames)
+  local f = 0
+  while f < frames do
+    if F.ow() and test() then return true end
+    F.idle(1); f = f + 1
+  end
+  return false
+end
+local function warpTo(m, warp, x, y)
+  F.runBytes({ 0x39, m.grp, m.num, warp, x & 255, x >> 8, y & 255, y >> 8, 0x27, 0x02 })
+  local f = 0
+  while F.ow() and f < 200 do F.idle(1); f = f + 1 end
+  return settle(function() return at(m) end, 600) and (F.idle(40) or true)
+end
+local function isAt(p)
+  local x, y = F.pos()
+  return at(T.maps[p[2]]) and x == p[3] and y == p[4]
+end
+
+-- Una puerta puede saltar al pisarla o al empujar hacia ella.
+local function door(p)
+  local m = T.maps[p[2]]
+  if settle(function() return isAt(p) end, 40) then return true end
+  for _, key in ipairs({ KEYS[p[1]:sub(2)], "Down", "Up", "Left", "Right" }) do
+    local x0, y0 = F.pos()
+    local g, n = F.grp(), F.mapn()
+    for _ = 1, 24 do joypad.set({ [key] = true }); emu.frameadvance() end
+    F.idle(8)
+    local x, y = F.pos()
+    -- El jugador pisa la puerta y, tras la animación, cambia el mapa.
+    if x ~= x0 or y ~= y0 or not F.ow() or F.grp() ~= g or F.mapn() ~= n then
+      local moved = settle(function()
+        local a, b = F.pos()
+        return at(m) and (F.grp() ~= g or F.mapn() ~= n or (a - p[3]) ^ 2 + (b - p[4]) ^ 2 <= 4)
+      end, 400)
+      F.idle(60)
+      return moved
+    end
+  end
+  return false
+end
+
+-- Al llegar por una puerta o una escalera el juego da un paso más. En vez de volver a pisarla, se va
+-- a la casilla siguiente. Devuelve si va bien y si esa casilla ya está hecha.
+local function follow(p, nxt)
+  if isAt(p) or not nxt then return true, false end
+  if isAt(nxt) then return true, true end
+  if not at(T.maps[p[2]]) then return false, false end
+  if #nxt[1] == 1 and nxt[2] == p[2] then return F.leg(nxt[3], nxt[4]), true end
+  -- Es entrar y salir: se vuelve a pisar la puerta.
+  local g, n = F.grp(), F.mapn()
+  local x, y = F.pos()
+  for _ = 1, 3 do
+    F.step(x < p[3] and "Right" or x > p[3] and "Left" or y < p[4] and "Down" or "Up")
+    if settle(function() return at(T.maps[nxt[2]]) end, 200) then F.idle(60); return true, true end
+    x, y = F.pos()
+    if isAt(p) then return true, false end
+  end
+  return false, false
+end
+
+F.run(function()
+  if not F.boot(100) then return F.finish() end
+  F.noWildPokemon()
+  -- createmon: jugador, primer hueco libre, Bidoof, nivel 20
+  local f = S.ScrCmd_createmon | 1
+  F.runBytes({ 0x23, f & 255, f >> 8 & 255, f >> 16 & 255, f >> 24, 0, 6, 399 & 255, 399 >> 8, 20, 0, 0, 0, 0, 0, 0x02 })
+  F.idle(10)
+  for id = TRAINER_BASE, TRAINER_BASE + SINNOH_TRAINERS - 1 do
+    if id < TRAINER_BASE + 32 then F.runBytes({ 0x61, id & 255, id >> 8, 0x02 }); F.idle(3) end
+  end
+  local first = T.maps[T.start[1]]
+  F.check("se llega al primer mapa", warpTo(first, 255, T.start[2], T.start[3]))
+  F.shot(first.name)
+
+  local seen, walked, skip = { [T.start[1]] = true }, 0, false
+  local function arrive(p)
+    if seen[p[2]] or not at(T.maps[p[2]]) then return end
+    seen[p[2]] = true
+    F.idle(20)
+    F.shot(T.maps[p[2]].name)
+    F.check("a pie hasta " .. T.maps[p[2]].name, true)
+  end
+  for i, p in ipairs(T.steps) do
+    local ok
+    if skip or isAt(p) then
+      ok = true -- La puerta ya nos ha dejado en la casilla siguiente
+      skip = false
+    elseif p[1]:sub(1, 1) == "W" then
+      ok = door(p)
+      F.idle(20)
+      arrive(p)
+      if ok then ok, skip = follow(p, T.steps[i + 1]) end
+    else
+      for _ = 1, 25 do
+        F.step(KEYS[p[1]])
+        ok = settle(function() return isAt(p) end, 30)
+        if ok then break end
+        if not F.ow() or not at(T.maps[T.steps[math.max(i - 1, 1)][2]]) then ok = settle(function() return isAt(p) end, 300); break end
+        F.idle(30) -- Alguien está en medio
+      end
+    end
+    if not ok then
+      local x, y = F.pos()
+      F.shot("atascado")
+      F.check("el camino sigue", false, string.format("paso %d (%s) hacia %s %d,%d; está en %d.%d %d,%d", i, p[1],
+        T.maps[p[2]].name, p[3], p[4], F.grp(), F.mapn(), x, y))
+      return F.finish()
+    end
+    walked = walked + 1
+    arrive(p)
+  end
+  F.check("todo el camino andado", walked == #T.steps, walked .. " pasos")
+
+  local bad = {}
+  for _, m in ipairs(T.maps) do
+    for w = 0, m.warps - 1 do
+      if not warpTo(m, w, 255, 255) then bad[#bad + 1] = m.name .. ":" .. w end
+    end
+  end
+  F.check("se llega bien por todas las puertas", #bad == 0, table.concat(bad, " "))
+
+  -- El primero de la Ruta 202, que está en 4,13 y mira hacia abajo.
+  local route
+  for _, m in ipairs(T.maps) do if m.name == "Route202" then route = m end end
+  F.check("el jugador lleva un Pokémon", F.r8(S.gPartiesCount) == 1)
+  F.runBytes({ 0x62, TRAINER_BASE & 255, TRAINER_BASE >> 8, 0x02 }); F.idle(5) -- cleartrainerflag
+  warpTo(route, 255, 4, 16)
+  local fought = false
+  for _ = 1, 120 do
+    if F.cb2() == S.BattleMainCB2 & ~1 then fought = true; break end
+    F.press("A", 2); F.idle(20)
+  end
+  F.idle(400)
+  F.shot("combate")
+  F.check("el entrenador de la Ruta 202 ve al jugador y combate", fought and F.battleFlags() & 8 ~= 0)
+  F.finish()
+end)

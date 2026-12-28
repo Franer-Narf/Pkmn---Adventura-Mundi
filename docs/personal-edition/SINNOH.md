@@ -61,7 +61,7 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 | CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
 | CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
 | CL-3 | Hecho. Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn ([cómo se usa](sinnoh/importador.md)) | CL-1 |
-| CL-4 | En marcha. Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan. Los 37 mapas ya se recorren a pie en el emulador. Se suben cuando Franer decida lo del permiso de los gráficos | CL-2 y CL-3 |
+| CL-4 | En marcha. Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan. Los 37 mapas ya se recorren a pie en el emulador. Franer aprobó subirlos con créditos el 28 de diciembre de 2026. Faltan los Pokémon salvajes, que llegan con CX-11, y los árboles y obstáculos, que esta zona no tiene | CL-2 y CL-3 |
 | CL-5 | Cuarta región en el código: viajes, centros, equipo, medallas, Vuelo y Liga (5.5) | CL-4 |
 | CL-6 | Entrada: Torre Batalla, Israel, barcos y misión de la isla (6.3) | CL-5 |
 | CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5) | Guion aprobado y mapas |
@@ -174,7 +174,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
 | A01, A03, A05, A10 y A12 | `7c7dc5a6` a `bcaa6714` | [Informe](AJUSTES_2_5.md). Al unir: ROM EN y ES, 61 pruebas C con las del ejecutor, textos, anchos, exclusión, guiones, eventos e isla | `AdventuraExperience.lua` con los porcentajes nuevos (CX-18) | repasado | A10 queda en el 10, 20 y 30 % que fijó Franer, sin multiplicador final. ROM EN/ES 23.053.360/23.146.800 B y EWRAM 240.032 B, con la Bici Negra |
 
-| CL-3 | `4a23a879` | `check_ids.py` y su prueba negativa, `make modern`, 24 pruebas C de guardado y las del ejecutor, eventos, guiones, textos y centros. Con la zona de prueba sin subir: ROM EN y ES, 37 mapas y 858 pasos a pie y un combate en el emulador, 41 de 41 en cada idioma | Las demás zonas. En ellas hay 13 guiones que revisar a mano | No hace falta | ROM EN sin mapas 23.056.840 B y con la zona 23.282.452 B. EWRAM 240.288 B, IWRAM 28.220 B. Sin cambio de guardado. Las dos pruebas de `trainer_scaling` que fallaban ya pasan. El fallo era de las pruebas: suponían siempre un Pokémon añadido, que falta en uno de cada diez combates, y Petra no figuraba en la tabla de entrenadores de prueba |
+| CL-3 | `4a23a879` | `check_ids.py` y su prueba negativa, `make modern`, 24 pruebas C de guardado y las del ejecutor, eventos, guiones, textos y centros. Con la zona de prueba: ROM EN y ES, 37 mapas y 858 pasos a pie y un combate en el emulador, 41 de 41 en cada idioma | Las demás zonas. En ellas hay 13 guiones que revisar a mano | No hace falta | ROM EN sin mapas 23.056.840 B y con la zona 23.282.452 B. EWRAM 240.288 B, IWRAM 28.220 B. Sin cambio de guardado. Las dos pruebas de `trainer_scaling` que fallaban ya pasan. El fallo era de las pruebas: suponían siempre un Pokémon añadido, que falta en uno de cada diez combates, y Petra no figuraba en la tabla de entrenadores de prueba |
 
 ## 7. Peticiones a Claude
 
@@ -184,7 +184,7 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 
 **Repaso de CX-1 a CX-8.** Comprobado de nuevo: 98 huecos contra `wild_encounters.json`, los 130 mapas contra la base, las tablas de tierra de los 128 mapas con datos de Platino, las 204 entradas de la Pokédex y los 109 nombres de lugar de PKHeX. Sin diferencias. La isla no se ha recorrido a mano.
 
-**Pendiente para Codex.** La ola 1B. La ola 2 espera a CL-3 y CL-4.
+**Pendiente para Codex.** La ola 1B. La ola 2 espera a que Claude la abra aquí tras repasar la 1B.
 
 ---
 
@@ -430,7 +430,7 @@ Este es el punto más delicado. De los 526 entrenadores de Sinnoh, 517 usan nomb
 | Árboles y rocas que se quitan | Tabla propia | 320 | 294 |
 | Mapas, diseños, objetos y canciones | Al final de cada lista | Sin límite fijo | 403 mapas |
 
-Las tres primeras filas y los entrenadores ya están en el código. Al añadir un entrenador se sube `SINNOH_TRAINERS_COUNT`. Los árboles de bayas y los obstáculos llegan con CL-4. No se renumera nada de lo que ya existe, porque las partidas guardan esos números.
+Las tres primeras filas y los entrenadores ya están en el código. `SINNOH_TRAINERS_COUNT` lo escribe `tools/sinnoh/ids.py`, no se cambia a mano. Los árboles de bayas y los obstáculos llegan con CL-4. No se renumera nada de lo que ya existe, porque las partidas guardan esos números.
 
 ### 5.4 Partida guardada
 

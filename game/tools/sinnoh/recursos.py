@@ -236,6 +236,12 @@ def sprites(base, names):
 
     note = "// NO EDITAR A MANO. Lo escribe tools/sinnoh/import_zone.py\n\n"
     write(folder + "sinnoh_graphics.h", note + "\n".join(out["asset"]) + "\n")
+    # En estas carpetas solo escribe este programa: se borra lo que ya no usa ningún personaje.
+    used = {GAME / path for row in out["asset"] for path in paths(row)}
+    for own in ("pics/people/sinnoh", "pics/pokemon_sinnoh", "palettes/sinnoh"):
+        for path in (GAME / "graphics/object_events" / own).glob("*"):
+            if path not in used and path.with_suffix(".png") not in used and path.with_suffix(".pal") not in used:
+                path.unlink()
     write(folder + "sinnoh_pic_tables.h", note + "\n".join(out["table"]))
     write(folder + "sinnoh_graphics_info.h", note + "\n".join(out["info"]))
     block(folder + "object_event_graphics.h", "personajes", ['#include "sinnoh_graphics.h"'])
