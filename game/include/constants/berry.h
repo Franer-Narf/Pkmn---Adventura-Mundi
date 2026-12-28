@@ -217,4 +217,8 @@ enum __attribute__((__packed__)) Flavor
 #define BERRY_TREE_PRIVATE_GARDEN_COUNT (BERRY_TREE_PRIVATE_GARDEN_LEGACY_COUNT + BERRY_TREE_PRIVATE_GARDEN_EXTRA_COUNT)
 #define BERRY_TREES_COUNT 128
 
+// The ids from here on are Sinnoh's. Its trees live in PokemonStorage.sinnohBerries, not in berryTrees.
+#define SINNOH_BERRY_TREE_ID_OFFSET BERRY_TREES_COUNT
+#define SINNOH_BERRY_TREES_COUNT 110
+
 #endif // GUARD_CONSTANTS_BERRY_H

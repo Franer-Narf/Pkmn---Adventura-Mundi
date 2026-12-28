@@ -5,6 +5,7 @@ void SetEnigmaBerry(u8 *src);
 bool32 IsEnigmaBerryValid(void);
 const struct BerryInfo *GetBerryInfo(enum BerryId berry);
 struct BerryTree *GetBerryTreeInfo(u8 id);
+void PlantSinnohBerryTrees(void);
 bool32 ObjectEventInteractionWaterBerryTree(void);
 bool8 IsPlayerFacingEmptyBerryTreePatch(void);
 bool8 TryToWaterBerryTree(void);

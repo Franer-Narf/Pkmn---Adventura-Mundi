@@ -1,6 +1,7 @@
 #include "global.h"
 #include "agb_flash.h"
 #include "battle_setup.h"
+#include "berry.h"
 #include "event_data.h"
 #include "load_save.h"
 #include "main.h"
@@ -57,10 +58,10 @@ static void WriteValidSlot1WithOddCounter(void)
 }
 
 // Pin the save ABI. SavePatch also reads these constants for its sector checks.
-#define T_SAVEBLOCK1_SIZE 15124
+#define T_SAVEBLOCK1_SIZE 15164
 #define T_SAVEBLOCK2_SIZE 3924
 #define T_SAVEBLOCK3_SIZE 1408
-#define T_POKEMONSTORAGE_SIZE 34144
+#define T_POKEMONSTORAGE_SIZE 35032
 
 TEST("SaveBlock1 is backwards compatible")
 {
@@ -238,6 +239,7 @@ static void StartOwnSave(u32 version)
     ClearSav1();
     gSaveBlock2Ptr->saveVersion = version;
     memcpy(gSaveBlock2Ptr->adventuraMagic, ADVENTURA_SAVE_MAGIC, ADVENTURA_SAVE_MAGIC_SIZE);
+    memset(&gPokemonStoragePtr->sinnohBerries, 0, sizeof(gPokemonStoragePtr->sinnohBerries));
 }
 
 TEST("A v16 save loads with an empty Sinnoh and becomes v17")
@@ -248,6 +250,7 @@ TEST("A v16 save loads with an empty Sinnoh and becomes v17")
     ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
     ClearSav1();
     memset(&gSaveBlock1Ptr->sinnoh, 0xA5, sizeof(gSaveBlock1Ptr->sinnoh));
+    gPokemonStoragePtr->sinnohBerries.trees[0].berry = BERRY_ID_ENIGMA;
 
     EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
     EXPECT_EQ(gSaveVersionRefusal, SAVE_VERSION_REFUSAL_NONE);
@@ -255,11 +258,12 @@ TEST("A v16 save loads with an empty Sinnoh and becomes v17")
     EXPECT(FlagGet(FLAG_BADGE01_GET));
     EXPECT_EQ(VarGet(VAR_HOENN_BASE), 1234);
     EXPECT_EQ(IndexOfByteNotEqual(&gSaveBlock1Ptr->sinnoh, 0, sizeof(gSaveBlock1Ptr->sinnoh)), sizeof(gSaveBlock1Ptr->sinnoh));
+    // new_game.inc does not run for this player, so loading plants the trees.
+    EXPECT_EQ(GetBerryTypeByBerryTreeId(BERRY_TREE_SINNOH_FLOAROMATOWN_1), BERRY_ID_ORAN);
+    EXPECT_EQ(GetStageByBerryTreeId(BERRY_TREE_SINNOH_FLOAROMATOWN_1), BERRY_STAGE_BERRIES);
     EndFlashTest();
 }
 
-// v2.4 checks the last SaveBlock1 sector over 14752 - 3 * 3968 bytes. The checksum must
-// match there too, or that build calls the save damaged instead of newer.
 TEST("A new day clears the daily flags of Sinnoh and nothing else in its bank")
 {
     memset(gSaveBlock1Ptr->sinnoh.flags, 0xFF, sizeof(gSaveBlock1Ptr->sinnoh.flags));
@@ -271,11 +275,26 @@ TEST("A new day clears the daily flags of Sinnoh and nothing else in its bank")
     memset(gSaveBlock1Ptr->sinnoh.flags, 0, sizeof(gSaveBlock1Ptr->sinnoh.flags));
 }
 
+// v2.4 adds up fewer bytes of the last sector of SaveBlock1 and of PokemonStorage. The checksum
+// must match there too, or that build calls the save damaged instead of newer.
+static bool32 OldBuildReadsSector(u32 sectorId, u32 oldChunkSize)
+{
+    for (u32 i = 0; i < NUM_SECTORS_PER_SLOT * NUM_SAVE_SLOTS; i++)
+    {
+        u32 checksum = 0;
+
+        ReadFlash(i, 0, (u8 *)&gSaveDataBuffer, SECTOR_SIZE);
+        if (gSaveDataBuffer.signature != SECTOR_SIGNATURE || gSaveDataBuffer.id != sectorId)
+            continue;
+        for (u32 j = 0; j < oldChunkSize; j += sizeof(u32))
+            checksum += *(u32 *)&gSaveDataBuffer.data[j];
+        return (u16)((checksum >> 16) + checksum) == gSaveDataBuffer.checksum;
+    }
+    return FALSE;
+}
+
 TEST("Sinnoh progress survives a reload and older builds still read the sector")
 {
-    const u32 oldChunkSize = 14752 - 3 * SECTOR_DATA_SIZE;
-    u32 checksum = 0, sectorsFound = 0;
-
     StartOwnSave(SAVE_FORMAT_VERSION);
     FlagSet(FLAG_SINNOH_BASE);
     FlagSet(FLAG_SINNOH_BADGE_8);
@@ -285,18 +304,7 @@ TEST("Sinnoh progress survives a reload and older builds still read the sector")
     VarSet(VAR_SINNOH_END, 31);
     ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
 
-    for (u32 i = 0; i < NUM_SECTORS_PER_SLOT * NUM_SAVE_SLOTS; i++)
-    {
-        ReadFlash(i, 0, (u8 *)&gSaveDataBuffer, SECTOR_SIZE);
-        if (gSaveDataBuffer.signature != SECTOR_SIGNATURE || gSaveDataBuffer.id != SECTOR_ID_SAVEBLOCK1_END)
-            continue;
-        sectorsFound++;
-        checksum = 0;
-        for (u32 j = 0; j < oldChunkSize; j += sizeof(u32))
-            checksum += *(u32 *)&gSaveDataBuffer.data[j];
-        EXPECT_EQ((u16)((checksum >> 16) + checksum), gSaveDataBuffer.checksum);
-    }
-    EXPECT_EQ(sectorsFound, 1);
+    EXPECT(OldBuildReadsSector(SECTOR_ID_SAVEBLOCK1_END, 14752 - 3 * SECTOR_DATA_SIZE));
 
     ClearSav1();
     EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
@@ -308,6 +316,36 @@ TEST("Sinnoh progress survives a reload and older builds still read the sector")
     EXPECT(!FlagGet(FLAG_SINNOH_TRAINER_BASE + 1));
     EXPECT_EQ(VarGet(VAR_SINNOH_BASE), 0xFFFF);
     EXPECT_EQ(VarGet(VAR_SINNOH_END), 31);
+    EndFlashTest();
+}
+
+TEST("Sinnoh berry trees grow, survive a reload and are not planted twice")
+{
+    const u32 picked = BERRY_TREE_SINNOH_FLOAROMATOWN_1, grown = BERRY_TREE_SINNOH_FLOAROMATOWN_2;
+
+    StartOwnSave(SAVE_FORMAT_VERSION);
+    ClearBerryTrees();
+    PlantSinnohBerryTrees();
+    struct BerryTree *hoenn = Alloc(sizeof(gSaveBlock1Ptr->berryTrees));
+    memcpy(hoenn, gSaveBlock1Ptr->berryTrees, sizeof(gSaveBlock1Ptr->berryTrees));
+    for (u32 i = 0; i < SINNOH_BERRY_TREES_COUNT; i++)
+        EXPECT_EQ(GetStageByBerryTreeId(SINNOH_BERRY_TREE_ID_OFFSET + i), BERRY_STAGE_BERRIES);
+
+    RemoveBerryTree(picked);
+    RemoveBerryTree(grown);
+    PlantBerryTree(grown, BERRY_ID_PECHA, BERRY_STAGE_PLANTED, TRUE);
+    BerryTreeTimeUpdate(GetBerryTreeInfo(grown)->minutesUntilNextStage);
+    EXPECT_EQ(GetStageByBerryTreeId(grown), BERRY_STAGE_SPROUTED);
+    EXPECT_EQ(memcmp(hoenn, gSaveBlock1Ptr->berryTrees, sizeof(gSaveBlock1Ptr->berryTrees)), 0);
+    Free(hoenn);
+
+    ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
+    EXPECT(OldBuildReadsSector(SECTOR_ID_PKMN_STORAGE_END, 34144 - 8 * SECTOR_DATA_SIZE));
+    memset(&gPokemonStoragePtr->sinnohBerries, 0, sizeof(gPokemonStoragePtr->sinnohBerries));
+    EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
+    EXPECT_EQ(GetStageByBerryTreeId(picked), BERRY_STAGE_NO_BERRY);
+    EXPECT_EQ(GetBerryTypeByBerryTreeId(grown), BERRY_ID_PECHA);
+    EXPECT_EQ(GetStageByBerryTreeId(grown), BERRY_STAGE_SPROUTED);
     EndFlashTest();
 }
 
@@ -324,7 +362,9 @@ TEST("Sinnoh flags and variables share no bytes with the other regions")
         VarSet(var, 0xFFFF);
     EXPECT_EQ(memcmp(before, gSaveBlock1Ptr, offsetof(struct SaveBlock1, sinnoh)), 0);
     EXPECT_EQ(IndexOfByteNotEqual(&gSaveBlock3Ptr->region, 0, sizeof(gSaveBlock3Ptr->region)), sizeof(gSaveBlock3Ptr->region));
-    EXPECT_EQ(IndexOfByteNotEqual(gSaveBlock1Ptr->sinnoh.vars, 0xFF, sizeof(struct SinnohSave) - 4), sizeof(struct SinnohSave) - 4);
+    const u32 banks = offsetof(struct SinnohSave, clearedObstacleBits) - offsetof(struct SinnohSave, vars);
+    EXPECT_EQ(IndexOfByteNotEqual(gSaveBlock1Ptr->sinnoh.vars, 0xFF, banks), banks);
+    EXPECT_EQ(IndexOfByteNotEqual(gSaveBlock1Ptr->sinnoh.clearedObstacleBits, 0, SINNOH_OBSTACLE_BYTES), SINNOH_OBSTACLE_BYTES);
     Free(before);
 }
 

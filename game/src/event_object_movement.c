@@ -527,6 +527,32 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SinnohMonPachirisu, OBJ_EVENT_PAL_TAG_SINNOH_MON_PACHIRISU},
     {gObjectEventPal_SinnohMonPikachu, OBJ_EVENT_PAL_TAG_SINNOH_MON_PIKACHU},
     {gObjectEventPal_SinnohBugCatcher, OBJ_EVENT_PAL_TAG_SINNOH_BUG_CATCHER},
+    {gObjectEventPal_SinnohWorker, OBJ_EVENT_PAL_TAG_SINNOH_WORKER},
+    {gObjectEventPal_SinnohMonMachop, OBJ_EVENT_PAL_TAG_SINNOH_MON_MACHOP},
+    {gObjectEventPal_SinnohBreederF, OBJ_EVENT_PAL_TAG_SINNOH_BREEDER_F},
+    {gObjectEventPal_SinnohMonPsyduck, OBJ_EVENT_PAL_TAG_SINNOH_MON_PSYDUCK},
+    {gObjectEventPal_SinnohAromaLady, OBJ_EVENT_PAL_TAG_SINNOH_AROMA_LADY},
+    {gObjectEventPal_SinnohCyclistM, OBJ_EVENT_PAL_TAG_SINNOH_CYCLIST_M},
+    {gObjectEventPal_SinnohCollector, OBJ_EVENT_PAL_TAG_SINNOH_COLLECTOR},
+    {gObjectEventPal_SinnohMonDrifloon, OBJ_EVENT_PAL_TAG_SINNOH_MON_DRIFLOON},
+    {gObjectEventPal_SinnohCheryl, OBJ_EVENT_PAL_TAG_SINNOH_CHERYL},
+    {gObjectEventPal_SinnohPsychicF, OBJ_EVENT_PAL_TAG_SINNOH_PSYCHIC_F},
+    {gObjectEventPal_SinnohPsychicM, OBJ_EVENT_PAL_TAG_SINNOH_PSYCHIC_M},
+    {gObjectEventPal_SinnohGardenia, OBJ_EVENT_PAL_TAG_SINNOH_GARDENIA},
+    {gObjectEventPal_SinnohMossRock, OBJ_EVENT_PAL_TAG_SINNOH_MOSS_ROCK},
+    {gObjectEventPal_SinnohRiley, OBJ_EVENT_PAL_TAG_SINNOH_RILEY},
+    {gObjectEventPal_SinnohMonCresselia, OBJ_EVENT_PAL_TAG_SINNOH_MON_CRESSELIA},
+    {gObjectEventPal_SinnohMonDarkrai, OBJ_EVENT_PAL_TAG_SINNOH_MON_DARKRAI},
+    {gObjectEventPal_SinnohRoark, OBJ_EVENT_PAL_TAG_SINNOH_ROARK},
+    {gObjectEventPal_SinnohRuinManiac, OBJ_EVENT_PAL_TAG_SINNOH_RUIN_MANIAC},
+    {gObjectEventPal_SinnohMira, OBJ_EVENT_PAL_TAG_SINNOH_MIRA},
+    {gObjectEventPal_SinnohPoliceman, OBJ_EVENT_PAL_TAG_SINNOH_POLICEMAN},
+    {gObjectEventPal_SinnohByron, OBJ_EVENT_PAL_TAG_SINNOH_BYRON},
+    {gObjectEventPal_SinnohGentleman, OBJ_EVENT_PAL_TAG_SINNOH_GENTLEMAN},
+    {gObjectEventPal_SinnohMonBuneary, OBJ_EVENT_PAL_TAG_SINNOH_MON_BUNEARY},
+    {gObjectEventPal_SinnohLucian, OBJ_EVENT_PAL_TAG_SINNOH_LUCIAN},
+    {gObjectEventPal_SinnohScientistF, OBJ_EVENT_PAL_TAG_SINNOH_SCIENTIST_F},
+    {gObjectEventPal_SinnohLady, OBJ_EVENT_PAL_TAG_SINNOH_LADY},
 // END tools/sinnoh paletas
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
@@ -2008,14 +2034,51 @@ static s32 ObstacleIndex(u8 mapGroup, u8 mapNum, u8 localId)
     return -1;
 }
 
-// A cut tree / smashed rock stays cleared across rezone if its generated index bit is set.
-static bool32 IsClearedObstacle(u8 mapGroup, u8 mapNum, u8 localId)
+// The same for Sinnoh, whose table holds a fixed bit next to each key instead of using its position.
+static s32 SinnohObstacleBit(u8 mapGroup, u8 mapNum, u8 localId)
+{
+    u32 key = ((u32)mapGroup << 16) | ((u32)mapNum << 8) | localId;
+    s32 lo = 0, hi = SINNOH_OBSTACLE_COUNT - 1;
+
+    while (lo <= hi)
+    {
+        s32 mid = (lo + hi) / 2;
+        u32 k = sSinnohObstacles[mid] >> SINNOH_OBSTACLE_BIT_WIDTH;
+
+        if (k == key)
+            return sSinnohObstacles[mid] & ((1 << SINNOH_OBSTACLE_BIT_WIDTH) - 1);
+        else if (k < key)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return -1;
+}
+
+// Finds the saved byte and bit of an obstacle, or NULL if it is in neither table.
+static u8 *ObstacleSaveByte(u8 mapGroup, u8 mapNum, u8 localId, u8 *mask)
 {
     s32 idx = ObstacleIndex(mapGroup, mapNum, localId);
+    u8 *bits = gSaveBlock3Ptr->region.clearedObstacleBits;
 
     if (idx < 0)
-        return FALSE;
-    return (gSaveBlock3Ptr->region.clearedObstacleBits[idx / 8] & (1 << (idx & 7))) != 0;
+    {
+        idx = SinnohObstacleBit(mapGroup, mapNum, localId);
+        bits = gSaveBlock1Ptr->sinnoh.clearedObstacleBits;
+    }
+    if (idx < 0)
+        return NULL;
+    *mask = 1 << (idx & 7);
+    return &bits[idx / 8];
+}
+
+// A cut tree / smashed rock stays cleared across rezone if its bit is set.
+static bool32 IsClearedObstacle(u8 mapGroup, u8 mapNum, u8 localId)
+{
+    u8 mask;
+    u8 *byte = ObstacleSaveByte(mapGroup, mapNum, localId, &mask);
+
+    return byte != NULL && (*byte & mask);
 }
 
 // callnative from EventScript_CutTree / EventScript_RockSmash after removeobject: record the
@@ -2047,14 +2110,14 @@ void RecordClearedObstacleFromScript(struct ScriptContext *ctx)
         }
     }
     // No cap and no eviction to get wrong: every obstacle in the map data owns a bit. An obstacle
-    // absent from the generated table (idx < 0) simply does not persist, which is the same
+    // absent from the generated tables simply does not persist, which is the same
     // outcome the old list gave once it was full — but now it takes a stale table to cause it,
     // and ResyncClearedObstacleTable() makes that state loud rather than silent.
-    s32 idx = ObstacleIndex(mapGroup, mapNum, localId);
+    u8 mask;
+    u8 *byte = ObstacleSaveByte(mapGroup, mapNum, localId, &mask);
 
-    if (idx < 0)
-        return;
-    gSaveBlock3Ptr->region.clearedObstacleBits[idx / 8] |= 1 << (idx & 7);
+    if (byte != NULL)
+        *byte |= mask;
 }
 
 u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemplate, u8 mapNum, u8 mapGroup, s16 cameraX, s16 cameraY)

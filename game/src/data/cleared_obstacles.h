@@ -382,3 +382,77 @@ static const u32 sClearedObstacleKeys[CLEARED_OBSTACLE_COUNT] =
     // PrivateIsland_Exterior
     0x650004, // group 101, map 0, localId 4
 };
+
+// Sinnoh. Same key, sorted the same way, but in the upper 23 bits. The lower 9 are the save bit, a fixed
+// number from tools/sinnoh/ids.json.
+#define SINNOH_OBSTACLE_BIT_WIDTH 9
+static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
+{
+    0xCC0E1400, // EternaCity:15,8, bit 0
+    0xCC0E1601, // EternaCity:16,8, bit 1
+    0xCC0E1802, // EternaCity:17,8, bit 2
+    0xCC0E1A03, // EternaCity:24,3, bit 3
+    0xCC1A1604, // Route206:18,103, bit 4
+    0xCC1A1805, // Route206:19,103, bit 5
+    0xCC1A1A06, // Route206:22,95, bit 6
+    0xCE061647, // EternaForest:58,23, bit 71
+    0xCE061848, // EternaForest:59,23, bit 72
+    0xCE061A49, // EternaForest:61,23, bit 73
+    0xCE061C4A, // EternaForest:24,56, bit 74
+    0xCE061E4B, // EternaForest:24,57, bit 75
+    0xCE160A59, // OreburghGate_1F:15,4, bit 89
+    0xCE160C5A, // OreburghGate_1F:10,4, bit 90
+    0xCE160E5B, // OreburghGate_1F:8,8, bit 91
+    0xCE16105C, // OreburghGate_1F:7,7, bit 92
+    0xCE16125D, // OreburghGate_1F:7,21, bit 93
+    0xCE16145E, // OreburghGate_1F:9,22, bit 94
+    0xCE16165F, // OreburghGate_1F:11,22, bit 95
+    0xCE161860, // OreburghGate_1F:21,22, bit 96
+    0xCE181061, // OreburghGate_B1F:6,12, bit 97
+    0xCE181662, // OreburghGate_B1F:35,19, bit 98
+    0xCE181863, // OreburghGate_B1F:25,18, bit 99
+    0xCE181A64, // OreburghGate_B1F:36,13, bit 100
+    0xCE181C65, // OreburghGate_B1F:40,13, bit 101
+    0xCE181E66, // OreburghGate_B1F:44,13, bit 102
+    0xCE182067, // OreburghGate_B1F:50,10, bit 103
+    0xCE182268, // OreburghGate_B1F:52,8, bit 104
+    0xCE1C1269, // OreburghMine_B2F:19,25, bit 105
+    0xCE1C146A, // OreburghMine_B2F:17,25, bit 106
+    0xCE1E026B, // RavagedPath:23,35, bit 107
+    0xCE1E046C, // RavagedPath:22,34, bit 108
+    0xCE1E066D, // RavagedPath:17,32, bit 109
+    0xCE1E086E, // RavagedPath:12,33, bit 110
+    0xCE1E0A6F, // RavagedPath:13,31, bit 111
+    0xCE1E0C70, // RavagedPath:9,32, bit 112
+    0xCE1E0E71, // RavagedPath:7,32, bit 113
+    0xCE1E1072, // RavagedPath:22,33, bit 114
+    0xCE1E1273, // RavagedPath:10,30, bit 115
+    0xCE1E1474, // RavagedPath:8,30, bit 116
+    0xCE1E1675, // RavagedPath:7,30, bit 117
+    0xCE1E1876, // RavagedPath:12,29, bit 118
+    0xCE1E1A77, // RavagedPath:11,29, bit 119
+    0xCE1E1C78, // RavagedPath:5,18, bit 120
+    0xCE1E1E79, // RavagedPath:3,16, bit 121
+    0xCE1E207A, // RavagedPath:2,14, bit 122
+    0xCE1E227B, // RavagedPath:3,11, bit 123
+    0xCE1E247C, // RavagedPath:4,8, bit 124
+    0xCE1E267D, // RavagedPath:3,7, bit 125
+    0xCE1E287E, // RavagedPath:5,3, bit 126
+    0xCE1E2A7F, // RavagedPath:11,7, bit 127
+    0xCE1E2C80, // RavagedPath:12,7, bit 128
+    0xCE1E2E81, // RavagedPath:13,7, bit 129
+    0xCE1E3082, // RavagedPath:11,8, bit 130
+    0xCE1E3283, // RavagedPath:12,8, bit 131
+    0xCE1E3484, // RavagedPath:13,8, bit 132
+    0xCE2C20A2, // WaywardCave_1F:39,43, bit 162
+    0xCE2C22A3, // WaywardCave_1F:36,30, bit 163
+    0xCE2C24A4, // WaywardCave_1F:17,30, bit 164
+    0xCE2C26A5, // WaywardCave_1F:5,45, bit 165
+    0xCE2C28A6, // WaywardCave_1F:27,17, bit 166
+    0xCE2C2AA7, // WaywardCave_1F:10,4, bit 167
+    0xCE2C2CA8, // WaywardCave_1F:32,4, bit 168
+    0xCE2C2EA9, // WaywardCave_1F:55,30, bit 169
+    0xCE2C30AA, // WaywardCave_1F:58,41, bit 170
+    0xCE2C32AB, // WaywardCave_1F:67,53, bit 171
+    0xCE2C34AC, // WaywardCave_1F:89,28, bit 172
+};
