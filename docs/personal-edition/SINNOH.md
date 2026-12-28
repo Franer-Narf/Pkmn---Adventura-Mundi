@@ -173,8 +173,11 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
 | A01, A03, A05, A10 y A12 | `7c7dc5a6` a `bcaa6714` | [Informe](AJUSTES_2_5.md). Al unir: ROM EN y ES, 61 pruebas C con las del ejecutor, textos, anchos, exclusión, guiones, eventos e isla | `AdventuraExperience.lua` con los porcentajes nuevos (CX-18) | repasado | A10 queda en el 10, 20 y 30 % que fijó Franer, sin multiplicador final. ROM EN/ES 23.053.360/23.146.800 B y EWRAM 240.032 B, con la Bici Negra |
 | CX-18 | `85586319` | Compilación y exclusión EN/ES. mGBA 20/20 y 21/21 con v16 por ROM. [24 escenarios × 32 simulaciones](EXPERIENCIA.md) | Sin campañas completas ni partida personal | por repasar | ROM EN/ES 23.055.880/23.149.432 B, EWRAM 240.028 B, IWRAM 28.228 B con GCC 14.2.1. Solo pruebas y documentación, sin cambio de guardado |
+| CX-19 | `78d1edc8`, integrado con `536c7526` | mGBA C 3/3, 204 entradas cotejadas con TSV en ambas ROM, órdenes anteriores idénticos, exclusión EN/ES, límite IV, 475/475 y guardado 92/92 | Sin interfaz hasta CL-5. Comprobación antigua de Hoenn fallida también en la base (§7) | por repasar | CX-19 +1.024 B por ROM. Tras A11/A02, EN/ES 23.057.072/23.150.640 B. EWRAM 240.028 B, IWRAM 28.228 B y guardado sin cambios |
 
 ## 7. Peticiones a Claude
+
+CX-19 · `test/hoenn_dex_reachability.py` falla en `P_REGIONAL_FORMS` también sobre `9b6ab790`. Presupone formas regionales activas y 214 entradas. La ROM ya tenía 211 y el umbral efectivo es 106, frente a los 107 de la documentación histórica. Se conserva el comportamiento. Conviene tenerlo en cuenta en CL-5.
 
 CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres españoles. [Bahía Gresca](https://www.wikidex.net/wiki/Bah%C3%ADa_Gresca) corresponde a Battle Zone y [Zona de Combate](https://www.wikidex.net/wiki/Fight_Area) a Fight Area en cuarta generación. La guía usaba «Zona de Batalla» y «Área de la Lucha». No se ha modificado el guion. El glosario identifica los lugares por el índice de [PKHeX 39374235](https://github.com/kwsch/PKHeX/blob/393742353e7f679f5be8838b30acfd362e05bf98/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es.txt) y los objetos por el identificador de [PokéAPI acf7a9d3](https://github.com/PokeAPI/pokeapi/blob/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/item_names.csv) en español (7) e inglés (9).
 
@@ -538,7 +541,9 @@ Hoy salen 33 especies de la cuarta generación en estado salvaje. Seis están en
 
 ### 7.2 Pokédex de Sinnoh
 
-La base no la trae. Se crea a partir de la de Platino, que tiene 210 entradas, sin los siete excluidos. Se define en `include/constants/pokedex.h`, igual que las de Hoenn y Kanto, y se usa para la misión de la isla.
+El orden en `include/constants/pokedex.h` sigue las 204 filas de [la tabla de CX-4](sinnoh/pokedex.tsv). Los índices válidos son 1–204. `SinnohToNationalOrder` y `NationalToSinnohOrder` devuelven cero para una entrada ausente. La comprobación de ida y vuelta usa una lista independiente de números nacionales en `test/sinnoh_dex.c`.
+
+`GetSinnohPokedexCount` lee las marcas nacionales de vistos o capturados, incluidas las anteriores al viaje. `GetRequiredSinnohPokedexCount` descuenta a Manaphy si consta en la partida. `HasAllSinnohMons` exige las 203 capturas obligatorias. No se activa la especie, no se registra un modo de pantalla y no se fija el umbral de la misión de la isla.
 
 ### 7.3 Iniciales
 
