@@ -5,13 +5,14 @@ local F = require("lib").new(S, "KantoBerrySites")
 
 local KANTO_ROUTES = 37
 local CONTEXT_RUNNING = 0
--- Route number, map number in KANTO_ROUTES, tree x, tree y, object local ID, optional facing direction.
+-- Route number, map number in KANTO_ROUTES, tree x, tree y, object local ID, NPC palette (1-4),
+-- optional facing direction.
 local sites = {
-  { 3, 21, 66, 10, 10}, { 4, 22, 92, 17,  8},
-  { 6, 24,  2,  5,  7},
-  { 6, 24,  3,  5,  8}, { 7, 25,  5,  2,  1},
-  { 8, 26, 65,  6, 16}, {11, 29, 13,  6, 14}, {13, 31,  1, 14, 12, "Down"},
-  {16, 34, 17,  8, 11}, {24, 43,  3,  7,  9}, {25, 44, 56,  6, 16, "Left"}, {25, 44, 56,  7, 15},
+  { 3, 21, 66, 10, 10, 1}, { 4, 22, 92, 17,  8, 3},
+  { 6, 24,  2,  5,  7, 3},
+  { 6, 24,  3,  5,  8, 3}, { 7, 25,  5,  2,  1, 1},
+  { 8, 26, 65,  6, 16, 3}, {11, 29, 13,  6, 14, 1}, {13, 31,  1, 14, 12, 3, "Down"},
+  {16, 34, 17,  8, 11, 3}, {24, 43,  3,  7,  9, 3}, {25, 44, 56,  6, 16, 3, "Left"}, {25, 44, 56,  7, 15, 3},
 }
 
 local approachOffsets = {Up = {0, 1}, Down = {0, -1}, Left = {1, 0}}
@@ -48,6 +49,18 @@ local function groundBlock(x, y)
   return F.r16(blocks + 2 * ((y + offset) * width + x + offset))
 end
 
+-- The tag of the palette that a tree is drawn with. The four NPC palettes are 0x1103 to 0x1106.
+local function treePalette(localId)
+  for i = 0, 15 do
+    local obj = S.gObjectEvents + i * S.ObjectEvent.stride
+    if (F.r8(obj) & 1) == 1 and F.r8(obj + S.ObjectEvent.localId) == localId then
+      local sprite = S.gSprites + F.r8(obj + 0x23) * S.Sprite.stride
+      return F.r16(S.sSpritePaletteTags + 2 * (F.r8(sprite + 5) >> 4))
+    end
+  end
+  return 0
+end
+
 local function checkClearedPlots(route, map, xs, y)
   if F.check("arrive at former Route " .. route .. " plots", warp(map, xs[1], y + 1)) then
     F.face("Up")
@@ -69,7 +82,7 @@ F.run(function()
     checkClearedPlots(1, 19, {12}, 17)
     checkClearedPlots(5, 23, {15, 16}, 21)
     for _, site in ipairs(sites) do
-      local route, map, x, y, localId, facing = table.unpack(site)
+      local route, map, x, y, localId, palette, facing = table.unpack(site)
       facing = facing or "Up"
       local offset = approachOffsets[facing]
       local tag = "route_" .. route
@@ -79,6 +92,8 @@ F.run(function()
 
       local block = groundBlock(x, y)
       F.check(tag .. " tree on passable elevation-3 ground", (block & 0x0C00) == 0 and (block >> 12) == 3, string.format("block=%04x", block))
+      local color = treePalette(localId)
+      F.check(tag .. " tree has its own colors", color == 0x1102 + palette, string.format("palette=%04x", color))
       F.face(facing)
       F.shot(tag .. "_tree")
       F.press("A", 2)
