@@ -177,7 +177,7 @@
 
 	@ Copies the value of source into destination.
 	.macro copyvar destination:req, source:req, warn=TRUE
-	.if \warn && !((\source >= VARS_START && \source <= VARS_END) || (\source >= SPECIAL_VARS_START && \source <= SPECIAL_VARS_END))
+	.if \warn && !((\source >= VARS_START && \source <= VARS_END) || (\source >= SPECIAL_VARS_START && \source <= SPECIAL_VARS_END) || (\source >= VAR_SINNOH_BASE && \source <= VAR_SINNOH_END))
 	.warning "copyvar with a value that is not a VAR_ constant; did you mean setvar instead?"
 	.endif
 	.byte SCR_OP_COPYVAR
@@ -259,7 +259,7 @@
 	@ Generic compare macro which attempts to deduce argument types based on their values
 	@ Any values between VARS_START to VARS_END and SPECIAL_VARS_START to SPECIAL_VARS_END are considered event variable identifiers
 	.macro compare var:req, arg:req
-		.if ((\arg >= VARS_START && \arg <= VARS_END) || (\arg >= SPECIAL_VARS_START && \arg <= SPECIAL_VARS_END))
+		.if ((\arg >= VARS_START && \arg <= VARS_END) || (\arg >= SPECIAL_VARS_START && \arg <= SPECIAL_VARS_END) || (\arg >= VAR_SINNOH_BASE && \arg <= VAR_SINNOH_END))
 			compare_var_to_var \var, \arg
 		.else
 			compare_var_to_value \var, \arg
@@ -3008,4 +3008,68 @@
 	callnative RegionHub_ScrSetIntroDone
 	setvar VAR_REGION_ARRIVAL, 0
 #endif
+	.endm
+
+	@ Movimientos de escena calculados al vuelo (ver src/sinnoh_scene.c).
+	@ El NPC anda hasta quedar junto al jugador y lo mira.
+	.macro sn_walktoplayer localid:req, speed=SN_SPEED_NORMAL, flags=0, buf=0
+	.if \localid >= 0x4000
+	copyvar VAR_0x8004, \localid
+	.else
+	setvar VAR_0x8004, \localid
+	.endif
+	setvar VAR_0x8005, \buf
+	setvar VAR_0x8006, \speed
+	setvar VAR_0x8007, \flags
+	special SinnohPathToPlayer
+	applymovement \localid, gSinnohMoveBuf\buf
+	.endm
+
+	@ El NPC (o OBJ_EVENT_ID_PLAYER) anda hasta (x, y) y al final mira hacia face (DIR_* o SN_FACE_PLAYER).
+	.macro sn_walkto localid:req, x:req, y:req, speed=SN_SPEED_NORMAL, face=0, flags=0, buf=0
+	.if \localid >= 0x4000
+	copyvar VAR_0x8004, \localid
+	.else
+	setvar VAR_0x8004, \localid
+	.endif
+	setvar VAR_0x8005, \buf
+	setvar VAR_0x8006, \speed
+	setvar VAR_0x8007, \flags
+	setvar VAR_0x8008, \x
+	setvar VAR_0x8009, \y
+	setvar VAR_0x800A, \face
+	special SinnohPathTo
+	applymovement \localid, gSinnohMoveBuf\buf
+	.endm
+
+	@ El jugador se gira hacia el NPC.
+	.macro sn_playerface localid:req, buf=3
+	.if \localid >= 0x4000
+	copyvar VAR_0x8004, \localid
+	.else
+	setvar VAR_0x8004, \localid
+	.endif
+	setvar VAR_0x8005, \buf
+	special SinnohPlayerFaceObject
+	applymovement OBJ_EVENT_ID_PLAYER, gSinnohMoveBuf\buf
+	.endm
+
+	@ Igual que sn_walkto, pero el destino ya está en VAR_0x8008 / VAR_0x8009 (p. ej. con getplayerxy).
+	.macro sn_walkto_vars localid:req, speed=SN_SPEED_NORMAL, face=0, flags=0, buf=0
+	.if \localid >= 0x4000
+	copyvar VAR_0x8004, \localid
+	.else
+	setvar VAR_0x8004, \localid
+	.endif
+	setvar VAR_0x8005, \buf
+	setvar VAR_0x8006, \speed
+	setvar VAR_0x8007, \flags
+	setvar VAR_0x800A, \face
+	special SinnohPathTo
+	applymovement \localid, gSinnohMoveBuf\buf
+	.endm
+
+	@ Dos entrenadores sin presentación desde cualquier script. El script sigue después.
+	.macro trainerbattle_two_trainers_sn trainer_a:req, lose_text_a:req, trainer_b:req, lose_text_b:req
+	trainerbattle_two_trainers \trainer_a, \lose_text_a, \trainer_b, \lose_text_b
 	.endm

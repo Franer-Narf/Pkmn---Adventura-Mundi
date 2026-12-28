@@ -60,6 +60,7 @@ e61859a332b8130912cce05979292c02ebe2879a575502b2ef54dc4bd08ba694  adventuramundi
 | Prueba | Resultado |
 | --- | --- |
 | `RivalGifts.lua`, nuevo | 151/151 en la inglesa y 151/151 en la española |
+| `RivalGiftsPlayed.lua`, nuevo, con la chica desde la pantalla de título hasta la Pokédex, sin preparar nada | 28/28 en la inglesa y 28/28 en la española |
 | `test/battle/rival_signature_mons.c`, nuevo | Pasa. Cuándo hay Pokémon fijos, equipo completo o de media pareja, sin repetidos, IV y EV tras escalar y niveles por debajo del inicial |
 | `Companions.lua`: nombre propio, puerta y acciones | 132/132, 8/8 y 26/26 en la inglesa |
 | `HoennStarter.lua` sin huevo y con él, `PersonalNameTyped.lua` y `BagTMCancelMessage.lua` | 45/45, 45/45, 65/65 y 7/7 en la inglesa |
@@ -69,6 +70,13 @@ e61859a332b8130912cce05979292c02ebe2879a575502b2ef54dc4bd08ba694  adventuramundi
 
 `RivalGifts.lua` escribe el nombre, las marcas de la historia y los objetos, y va de un mapa a otro con saltos. Las conversaciones, los pasos y los menús usan los controles normales. Incluye guardar en las dos ranuras y continuar, equipo, cajas y mochila llenos, y los equipos de los 18 combates de cada rival.
 
-**Ya fallaban antes**, igual en `298d232a`: `Extra Pokemon of a Leader grow…`, en `trainer_scaling.c`, y «Team Aqua grunt: team from 46 to the ace», en `AdventuraTrainerScaling.lua`, que da 124/125.
+**Unión con los mapas de Sinnoh (`507cba0c`).** Se repitieron en las dos ROM `RivalGifts.lua`, `RivalGiftsPlayed.lua`, los textos y la exclusión, y las pruebas en C pasan todas. ROM inglesa 23.287.080 B y española con menús de pruebas 23.398.704 B, EWRAM 240.288 B e IWRAM 28.220 B.
 
-**Sin comprobar:** el recorrido seguido desde el camión hasta el museo, una partida real de la v16 con la Medalla Dinamo, la vista de los regalos en las cajas del PC y el combate por parejas con el rival en la ROM.
+```text
+e24af7383eda3d570408a7eb8aa69d457fc4ee514462ff3f893050ddcfd70935  adventuramundi.gba
+f3c22040f2c673635ec5f654a36cc951ebdadff9e60d09a0312ecbe1433a969d  adventuramundi-es.gba
+```
+
+**Las primeras capturas del laboratorio** tenían el fondo negro y no salía el rival. Era de la prueba: repetía la escena con la jugadora ya dentro y no quitaba la marca que oculta al rival. En la partida jugada, los dos están en su sitio. La jugadora se para una casilla por debajo de Abedul, como en el juego original, y su cabeza tapa parte de la bata.
+
+**Sin comprobar:** el recorrido seguido de la Pokédex al museo, una partida real de la v16 con la Medalla Dinamo, la vista de los regalos en las cajas del PC y el combate por parejas con el rival en la ROM.

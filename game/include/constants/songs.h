@@ -617,6 +617,8 @@
 #define MUS_HG_ENCOUNTER_SUSPICIOUS_1 675
 #define MUS_HG_ENCOUNTER_SUSPICIOUS_2 676
 
+#include "constants/sinnoh_pending.h"
+
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
 #define MUS_NONE                    0xFFFF

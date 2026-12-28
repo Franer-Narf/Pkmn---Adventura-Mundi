@@ -736,3 +736,7 @@ gSpecials::
 	def_special Special_CompetitionDeskPrizeAmount
 	def_special HeadbuttWildEncounter
 	def_special SetCB2BugContestWhiteOut, waitstate=1
+	def_special SinnohPathToPlayer
+	def_special SinnohPathTo
+	def_special SinnohPlayerFaceObject
+	def_special SinnohGetObjectPos

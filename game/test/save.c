@@ -260,6 +260,17 @@ TEST("A v16 save loads with an empty Sinnoh and becomes v17")
 
 // v2.4 checks the last SaveBlock1 sector over 14752 - 3 * 3968 bytes. The checksum must
 // match there too, or that build calls the save damaged instead of newer.
+TEST("A new day clears the daily flags of Sinnoh and nothing else in its bank")
+{
+    memset(gSaveBlock1Ptr->sinnoh.flags, 0xFF, sizeof(gSaveBlock1Ptr->sinnoh.flags));
+    ClearDailyFlags();
+    EXPECT(!FlagGet(SINNOH_DAILY_FLAGS_START));
+    EXPECT(!FlagGet(SINNOH_DAILY_FLAGS_START + SINNOH_DAILY_FLAGS_SIZE * 8 - 1));
+    EXPECT(FlagGet(SINNOH_DAILY_FLAGS_START + SINNOH_DAILY_FLAGS_SIZE * 8));
+    EXPECT(FlagGet(FLAG_SINNOH_BADGE_8));
+    memset(gSaveBlock1Ptr->sinnoh.flags, 0, sizeof(gSaveBlock1Ptr->sinnoh.flags));
+}
+
 TEST("Sinnoh progress survives a reload and older builds still read the sector")
 {
     const u32 oldChunkSize = 14752 - 3 * SECTOR_DATA_SIZE;

@@ -217,7 +217,8 @@ local function verifyBoss(label, trainerId, expected, extras)
     expected = nil
   end
   local result = table.concat(levels, ",")
-  local bounded = #levels > 1
+  -- One battle in ten adds nobody, and then a grunt written with one Pokemon has only the ace.
+  local bounded = #levels > 0
   for slot = 1, #levels - 1 do bounded = bounded and levels[slot] >= 46 and levels[slot] <= levels[#levels] end
   if expected then F.check(label .. ": existing species and order", actual == expected, actual) end
   F.check(label .. ": team from 46 to the ace", bounded, result)

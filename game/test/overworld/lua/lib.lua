@@ -677,6 +677,7 @@ function M.new(S, name, opts)
     L("  boot: new game carried from the truck to the hub crest with an empty party")
   end
   self.truckToHub = truckToHub
+  self.runBytes = runBytes
   -- The world clock is play time: 30 real minutes make a day, which starts at 6:00; 6:00-22:00 is daylight
   -- (src/play_time.c). Move it to hour:minute of the current day, or of gLocalTime day `days`.
   -- As with the old RTC lever, gLocalTime and the world follow on the next tick or warp.

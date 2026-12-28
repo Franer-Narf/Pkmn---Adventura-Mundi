@@ -505,6 +505,29 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_graphics_info_followers.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
+// BEGIN tools/sinnoh paletas
+    {gObjectEventPal_SinnohMiddleAgedWoman, OBJ_EVENT_PAL_TAG_SINNOH_MIDDLE_AGED_WOMAN},
+    {gObjectEventPal_SinnohFatMan, OBJ_EVENT_PAL_TAG_SINNOH_FAT_MAN},
+    {gObjectEventPal_SinnohGuitarist, OBJ_EVENT_PAL_TAG_SINNOH_GUITARIST},
+    {gObjectEventPal_SinnohBreederM, OBJ_EVENT_PAL_TAG_SINNOH_BREEDER_M},
+    {gObjectEventPal_SinnohAceTrainerF, OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_F},
+    {gObjectEventPal_SinnohAceTrainerM, OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_M},
+    {gObjectEventPal_SinnohClown, OBJ_EVENT_PAL_TAG_SINNOH_CLOWN},
+    {gObjectEventPal_SinnohLass, OBJ_EVENT_PAL_TAG_SINNOH_LASS},
+    {gObjectEventPal_SinnohPokefanF, OBJ_EVENT_PAL_TAG_SINNOH_POKEFAN_F},
+    {gObjectEventPal_SinnohSchoolKidF, OBJ_EVENT_PAL_TAG_SINNOH_SCHOOL_KID_F},
+    {gObjectEventPal_SinnohBeauty, OBJ_EVENT_PAL_TAG_SINNOH_BEAUTY},
+    {gObjectEventPal_SinnohAceTrainerSnowF, OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_SNOW_F},
+    {gObjectEventPal_SinnohHiker, OBJ_EVENT_PAL_TAG_SINNOH_HIKER},
+    {gObjectEventPal_SinnohBattleGirl, OBJ_EVENT_PAL_TAG_SINNOH_BATTLE_GIRL},
+    {gObjectEventPal_SinnohReceptionist, OBJ_EVENT_PAL_TAG_SINNOH_RECEPTIONIST},
+    {gObjectEventPal_SinnohScientistM, OBJ_EVENT_PAL_TAG_SINNOH_SCIENTIST_M},
+    {gObjectEventPal_SinnohPokefanM, OBJ_EVENT_PAL_TAG_SINNOH_POKEFAN_M},
+    {gObjectEventPal_SinnohMonClefairy, OBJ_EVENT_PAL_TAG_SINNOH_MON_CLEFAIRY},
+    {gObjectEventPal_SinnohMonPachirisu, OBJ_EVENT_PAL_TAG_SINNOH_MON_PACHIRISU},
+    {gObjectEventPal_SinnohMonPikachu, OBJ_EVENT_PAL_TAG_SINNOH_MON_PIKACHU},
+    {gObjectEventPal_SinnohBugCatcher, OBJ_EVENT_PAL_TAG_SINNOH_BUG_CATCHER},
+// END tools/sinnoh paletas
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},

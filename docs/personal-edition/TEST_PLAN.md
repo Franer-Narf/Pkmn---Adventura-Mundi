@@ -1,6 +1,6 @@
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
-`RivalGifts.lua` es nuevo y obligatorio, y la lista queda en 432 recorridos obligatorios. Comprueba los regalos, una sola vez y sin sitio, la cita del museo y los equipos de los 18 combates de cada rival. `test/battle/rival_signature_mons.c` cubre los equipos sin la ROM. `PW_GIFTS_ONLY=<texto>` elige escenarios. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+`RivalGifts.lua` y `RivalGiftsPlayed.lua` son nuevos y obligatorios, y la lista queda en 434 recorridos obligatorios. El segundo juega sin preparación desde el camión hasta la Pokédex. El primero prueba cada regalo por separado. Comprueba los regalos, una sola vez y sin sitio, la cita del museo y los equipos de los 18 combates de cada rival. `test/battle/rival_signature_mons.c` cubre los equipos sin la ROM. `PW_GIFTS_ONLY=<texto>` elige escenarios. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
 
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 

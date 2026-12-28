@@ -26,7 +26,7 @@ local HOUSE, LAB, ROUTE101 = { 1, 2 }, { 1, 4 }, { 0, 16 }
 local MAUVILLE, GYM, MUSEUM, PALLET, ROUTE1 = { 0, 2 }, { 10, 0 }, { 9, 7 }, { 37, 0 }, { 37, 19 }
 local INTRO_STATE, LAB_STATE, ROUTE101_STATE = 0x4092, 0x4084, 0x4060
 local MOM_GIFTS, GOT_LAPRAS, STONE_WAITING, CALLED, DONE = 0x38, 0x39, 0x3D, 0x3E, 0x3F
-local HIDE_COMPANION, GRUNTS_GONE, NO_VISITORS, BIRCH_AWAY = 0x2F, 0x373, 0x3C1, 0x2D1
+local HIDE_COMPANION, GRUNTS_GONE, NO_VISITORS, BIRCH_AWAY, RIVAL_AWAY = 0x2F, 0x373, 0x3C1, 0x2D1, 0x379
 local BADGE03, HAS_POKENAV, HOENN_CHAMPION = 0x951, 0x94A, 0xA4A
 local LAPRAS, LATIAS, LATIOS, RIOLU, TORCHIC, MEWTWO = 131, 380, 381, 447, 255, 150
 local MOON_STONE, TMS, TM01 = 217, { 607, 594, 632 }, 582
@@ -309,7 +309,9 @@ end)
 
 scenario("birch", function(tag)
   local function pokedex(t, shots)
-    setFlag(BIRCH_AWAY, false)
+    -- From outside, as in the game: in the lab, the scene would start where the player stands.
+    if F.mapn() == LAB[2] and F.grp() == LAB[1] then F.w16(varAt(LAB_STATE), 5); warp(HOUSE, 8, 7) end
+    setFlag(BIRCH_AWAY, false); setFlag(RIVAL_AWAY, false)
     F.w16(varAt(LAB_STATE), 4)
     warp(LAB, 6, 12, true)
     local free, seen = talk(shots and t or nil)

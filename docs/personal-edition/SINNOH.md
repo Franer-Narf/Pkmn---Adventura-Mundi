@@ -38,6 +38,7 @@ Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «P
 - **Regiones y viajes:** `include/regions.h`, `src/region_switch.c`, `src/regional_travel.c`, `src/regional_centers.c`.
 - **Combates:** `src/battle_setup.c`, `src/battle_tower.c`, `include/constants/battle_partner.h`.
 - **Pokéathlon:** `src/pokeathlon.c` y sus guiones.
+- **Mapas de Sinnoh:** `tools/sinnoh/`, `include/constants/sinnoh_ids.h` y `sinnoh_pending.h`, y los bloques marcados con `tools/sinnoh` en otros archivos. Los escribe el programa.
 
 **Otros trabajos en marcha para la 2.5.** Cada uno va en su rama. Codex tampoco toca estos archivos, para no chocar:
 
@@ -56,11 +57,11 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 
 | Bloque | Qué hace | Depende de |
 | --- | --- | --- |
-| CL-0 | Propuesta de guion: comienzo, escenas del apartado 3.2 y final. La aprueba Franer | Nada |
+| CL-0 | Propuesta de guion: comienzo, escenas del apartado 3.2, final y lo que ocurre en la Zona de Batalla al llegar y después de la Liga. La aprueba Franer | Nada |
 | CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
 | CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
-| CL-3 | Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn | CL-1 |
-| CL-4 | Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan | CL-2 y CL-3 |
+| CL-3 | Hecho. Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn ([cómo se usa](sinnoh/importador.md)) | CL-1 |
+| CL-4 | En marcha. Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan. Los 37 mapas ya se recorren a pie en el emulador. Franer aprobó subirlos con créditos el 28 de diciembre de 2026. Faltan los Pokémon salvajes, que llegan con CX-11, y los árboles y obstáculos, que esta zona no tiene | CL-2 y CL-3 |
 | CL-5 | Cuarta región en el código: viajes, centros, equipo, medallas, Vuelo y Liga (5.5) | CL-4 |
 | CL-6 | Entrada: Torre Batalla, Israel, barcos y misión de la isla (6.3) | CL-5 |
 | CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5) | Guion aprobado y mapas |
@@ -95,7 +96,7 @@ Preparan la ola 2 sin tocar mapas ni guiones del juego. Los resultados de CX-20 
 
 | Bloque | Qué hace | Termina cuando |
 | --- | --- | --- |
-| CX-18 | Comprueba en mGBA la experiencia nueva (10, 20 y 30 %) y repite la tabla de niveles al ganar cada Liga de `EXPERIENCIA.md`, con y sin amuleto | `AdventuraExperience.lua` pasa en las dos ROM y la tabla está recalculada con las fórmulas del juego. No se cambia ningún porcentaje |
+| CX-18 | La ROM en inglés ya pasa `AdventuraExperience.lua`, 20 de 20. Falta la ROM en español. Además, repite la tabla de niveles al ganar cada Liga de `EXPERIENCIA.md`, con y sin amuleto | `AdventuraExperience.lua` pasa en las dos ROM y la tabla está recalculada con las fórmulas del juego. No se cambia ningún porcentaje |
 | CX-19 | Crea en el código la Pokédex de Sinnoh a partir de `pokedex.tsv`: orden, conversión con la nacional y recuento de vistos y atrapados. No se enseña al jugador hasta CL-5 | Una prueba en C recorre las 204 entradas en los dos sentidos y comprueba que Manaphy no cuenta como obligatoria. La Pokédex de las otras regiones no cambia |
 | CX-20 | Ficha de cada una de las 14 casetas que se quitan (6.2). Va a `casetas.tsv` | Cada ficha tiene los dos mapas, las casillas que se abren, si coinciden desnivel y gráficos, quién hay dentro, qué pide para pasar y dónde se recoloca cada persona |
 | CX-21 | Lista de los 526 entrenadores de la base. Va a `entrenadores.tsv` | Cada fila tiene el nombre interno, el mapa, la clase, el dibujo, la música y el equipo, y propone la clase del Team Rocket para los del Equipo Galaxia. Se señalan las especies posteriores a la cuarta generación o excluidas, con sustituto, y los dibujos que faltan |
@@ -172,7 +173,9 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-7 | `ff50a568` | 175 entradas con fuente y sin duplicados nuevos en ambos idiomas, rutas 201–230, check.py, make modern -j8 y exclusión EN/ES | Sin diálogos ni cambios en la ROM española. Se reutilizó la de CX-6 | repasado | ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B, IWRAM 28.228 B. Diferencias de topónimos en Peticiones |
 | CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
 | A01, A03, A05, A10 y A12 | `7c7dc5a6` a `bcaa6714` | [Informe](AJUSTES_2_5.md). Al unir: ROM EN y ES, 61 pruebas C con las del ejecutor, textos, anchos, exclusión, guiones, eventos e isla | `AdventuraExperience.lua` con los porcentajes nuevos (CX-18) | repasado | A10 queda en el 10, 20 y 30 % que fijó Franer, sin multiplicador final. ROM EN/ES 23.053.360/23.146.800 B y EWRAM 240.032 B, con la Bici Negra |
-| B01 a B04 | `f6ded074`, en `sinnoh-2.5-regalos` | [Informe](REGALOS_Y_EQUIPOS.md). ROM EN y ES, `RivalGifts.lua` 151/151 en las dos, pruebas C, textos, anchos y exclusión | Partida seguida desde el camión y partida real | Trabajo de Claude | Sin cambio de guardado. `RivalVariant_AddSignatureMons()` sirve para Sinnoh |
+| B01 a B04 | `f6ded074` y siguientes | [Informe](REGALOS_Y_EQUIPOS.md). ROM EN y ES, `RivalGifts.lua` 151/151 y `RivalGiftsPlayed.lua` 28/28 en las dos, pruebas C, textos, anchos y exclusión | Partida seguida de la Pokédex al museo y partida real | Trabajo de Claude | Sin cambio de guardado. `RivalVariant_AddSignatureMons()` sirve para Sinnoh |
+
+| CL-3 | `4a23a879` | `check_ids.py` y su prueba negativa, `make modern`, 24 pruebas C de guardado y las del ejecutor, eventos, guiones, textos y centros. Con la zona de prueba: ROM EN y ES, 37 mapas y 858 pasos a pie y un combate en el emulador, 41 de 41 en cada idioma | Las demás zonas. En ellas hay 13 guiones que revisar a mano | No hace falta | ROM EN sin mapas 23.056.840 B y con la zona 23.282.452 B. EWRAM 240.288 B, IWRAM 28.220 B. Sin cambio de guardado. Las dos pruebas de `trainer_scaling` que fallaban ya pasan. El fallo era de las pruebas: suponían siempre un Pokémon añadido, que falta en uno de cada diez combates, y Petra no figuraba en la tabla de entrenadores de prueba |
 
 ## 7. Peticiones a Claude
 
@@ -182,7 +185,7 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 
 **Repaso de CX-1 a CX-8.** Comprobado de nuevo: 98 huecos contra `wild_encounters.json`, los 130 mapas contra la base, las tablas de tierra de los 128 mapas con datos de Platino, las 204 entradas de la Pokédex y los 109 nombres de lugar de PKHeX. Sin diferencias. La isla no se ha recorrido a mano.
 
-**Pendiente para Codex.** La ola 1B. La ola 2 espera a CL-3 y CL-4.
+**Pendiente para Codex.** La ola 1B. La ola 2 espera a que Claude la abra aquí tras repasar la 1B.
 
 ---
 
@@ -207,7 +210,7 @@ Sinnoh sale en la versión 2.5, con todos los cambios juntos. Llega hasta la Lig
 - El Equipo Galaxia.
 - Arceus, Dialga, Palkia, Giratina, Azelf, Uxie y Mesprit.
 - Cualquier texto que presente otra versión de la creación, también en libros, estatuas y descripciones.
-- Un Frente Batalla nuevo. Se usa el de Hoenn.
+- Un Frente Batalla en Sinnoh. El de Hoenn sigue donde está y no forma parte de la Zona de Batalla (S-11).
 - Los túneles multijugador del Subsuelo.
 
 **Cómo leer los datos.** «Medido» sale de compilar, contar o probar. «Estimado» es un cálculo. «Propuesto» es una recomendación que Franer todavía no ha confirmado con palabras.
@@ -228,7 +231,7 @@ Las decisiones aprobadas mandan sobre el resto del documento. Las propuestas se 
 | S-08 | Israel es el rival. León y Maya aparecen los dos, como ayudantes de Serbal | Aprobada |
 | S-09 | La primera versión incluye la Liga y la Zona de Batalla | Aprobada |
 | S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en Regio | Aprobada |
-| S-11 | La Zona de Batalla se une al Frente Batalla de Hoenn | Aprobada |
+| S-11 | La Zona de Batalla no se une al Frente Batalla de Hoenn: son zonas distintas. Hace de pueblo, tiene otro Pokéathlon con otras pruebas y la historia de Sinnoh continúa allí. Entre las dos solo hay un barco, el de S-07 | Aprobada. Corregida por Franer el 28 de diciembre |
 | S-12 | Se parte del Sinnoh de LiderMorti, citándolo y revisando el origen de gráficos y música | Aprobada |
 | S-13 | Se quitan 14 de las 16 casetas. | Aprobada |
 | S-14 | Sinnoh tiene su copa en los torneos al ganar su Liga | Aprobada |
@@ -318,7 +321,7 @@ Al terminar, los iniciales siguen saliendo en los lagos (apartado 7.3).
 
 - Si el Team Rocket no ha caído en ninguna de las dos regiones, el jefe actúa con normalidad y habla de sus planes.
 - Si ha caído en las dos, a veces arenga a sus esbirros para recuperar su antigua «gloria» y traer de vuelta a Giovanni.
-- Si solo ha caído en una, el anexo propone una mención breve a esa derrota. Falta que Franer lo confirme.
+- Si solo ha caído en una, menciona brevemente esa derrota. Lo de Giovanni queda para cuando hayan caído las dos. Confirmado por Franer el 28 de diciembre.
 - Solo cambian las frases. Giovanni no aparece. Se consulta la derrota real del Team Rocket en cada región, no las medallas ni la Liga.
 
 ### 3.6 El cónyuge ayuda contra el Team Rocket
@@ -428,7 +431,7 @@ Este es el punto más delicado. De los 526 entrenadores de Sinnoh, 517 usan nomb
 | Árboles y rocas que se quitan | Tabla propia | 320 | 294 |
 | Mapas, diseños, objetos y canciones | Al final de cada lista | Sin límite fijo | 403 mapas |
 
-Las tres primeras filas y los entrenadores ya están en el código. Al añadir un entrenador se sube `SINNOH_TRAINERS_COUNT`. Los árboles de bayas y los obstáculos llegan con CL-4. No se renumera nada de lo que ya existe, porque las partidas guardan esos números.
+Las tres primeras filas y los entrenadores ya están en el código. `SINNOH_TRAINERS_COUNT` lo escribe `tools/sinnoh/ids.py`, no se cambia a mano. Los árboles de bayas y los obstáculos llegan con CL-4. No se renumera nada de lo que ya existe, porque las partidas guardan esos números.
 
 ### 5.4 Partida guardada
 
@@ -496,7 +499,7 @@ En 14 de las 16 casetas los mapas de los dos lados ya están conectados, alinead
 | `Route225_Access` | Zona de Combate y Ruta 225 |
 | `Route226_Access` | Ruta 226 y Ruta 228 |
 
-Se conservan `PastoriaCity_GreatMarshGate` (Gran Pantano) y `FightArea_FrontierGate` (Frente Batalla). Antes de quitar cada una se comprueba si pide algo para pasar, como la bici del Camino de Bicis en la Ruta 206.
+Se conservan `PastoriaCity_GreatMarshGate` (Gran Pantano) y `FightArea_FrontierGate`, que pasa a ser la entrada del Pokéathlon. Antes de quitar cada una se comprueba si pide algo para pasar, como la bici del Camino de Bicis en la Ruta 206.
 
 ### 6.3 Entrada a Sinnoh
 
@@ -632,7 +635,7 @@ En esas dos carreras cuenta sobre todo la Velocidad. Las pruebas de Sinnoh deber
 
 **Propuesta:** Rompelosas y Descenso Nevado. Juntas cubren Fortaleza, Precisión y Salto, son las más sencillas y la nieve es propia de Sinnoh. Se hace una, se prueba y después la otra.
 
-- **Lugar:** el edificio al norte de la Zona de Combate, donde en los juegos originales está el Frente Batalla. Su puerta lleva en la base al Frente de Hoenn. Ese viaje pasaría al barco.
+- **Lugar:** el edificio al norte de la Zona de Combate, donde en los juegos originales está el Frente Batalla. Su puerta lleva en la base al Frente de Hoenn. Ahora lleva al Pokéathlon, y a Hoenn se vuelve en barco.
 - **Límite diario:** uno para las dos regiones, con `FLAG_DAILY_POKEATHLON_COMPETED`. Así no se duplica el premio, que llega a 30.000 al día.
 - **Código:** se aprovechan las estrellas, los rivales, los premios y las apuestas. Cada prueba nueva pide sus reglas, sus dibujos y ajustar las cuotas con carreras simuladas.
 
@@ -667,7 +670,7 @@ Las fases dicen cuándo está terminada cada parte. El orden del trabajo y quié
 - [ ] Dejar fuera los 16 mapas del apartado 6.1 y cerrar sus entradas.
 - [ ] Quitar las otras 13 casetas.
 - [ ] Usar las tablas principales de Pokémon salvajes, completarlas según Platino y descartar las posteriores a la Liga.
-- [ ] Unir el Frente Batalla, la Zona de Batalla y Pueblo Arena por barco.
+- [ ] Barcos del Frente Batalla de Hoenn a la Zona de Batalla y de esta a Pueblo Arena.
 - [ ] Añadir la música revisada.
 
 **Termina cuando** se puede recorrer toda la región sin quedarse atrapado y ninguna prueba encuentra especies fuera de límite.

@@ -368,6 +368,16 @@ Credits per that branch's README:
 - **SBird1337** — **dynamic multichoice** (`dynmulti`).
 - **DizzyEggg** — **nature colors** on the summary screen (`nature_color`).
 
+### Sinnoh region — LiderMorti00/Sinnoh-pokeemerald-expansion
+
+The maps, scripts, tilesets, overworld sprites and trainer parties of Sinnoh come from
+**[LiderMorti00/Sinnoh-pokeemerald-expansion](https://github.com/LiderMorti00/Sinnoh-pokeemerald-expansion)**
+(`762efac5`), by **Lider Morti**, who [allows its use with credit](https://www.pokecommunity.com/threads/sinnoh-pokeemerald-expansion.535472/).
+`tools/sinnoh` imports them and removes the Team Galactic story.
+
+- Its outdoor tiles use **[Hoenn FR Style](https://github.com/Jaizu/Hoenn_FR_Style)**, by **Jaizu**,
+  **Citrus Bolt**, **TheDeadHeroAlistair** and **Poffin_Case**, with special thanks to **Syreldar**.
+
 ### Bundled build tools
 
 - **YamaArashi** and the **pret** tool authors — the bundled build toolchain

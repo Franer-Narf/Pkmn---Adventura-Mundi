@@ -118,6 +118,18 @@ extern const struct Tileset gTileset_NationalPark;
 extern const struct Tileset gTileset_Route38_Farmland;
 extern const struct Tileset gTileset_ViridianForest;
 
+// BEGIN tools/sinnoh tilesets
+extern const struct Tileset gTileset_SinnohGeneral;
+extern const struct Tileset gTileset_SinnohBuilding;
+extern const struct Tileset gTileset_SinnohPetalburg;
+extern const struct Tileset gTileset_SinnohRustboro;
+extern const struct Tileset gTileset_SinnohBrendansMaysHouse;
+extern const struct Tileset gTileset_SinnohGenericBuilding;
+extern const struct Tileset gTileset_SinnohPokemonCenter;
+extern const struct Tileset gTileset_SinnohShop;
+extern const struct Tileset gTileset_SinnohPokemonSchool;
+extern const struct Tileset gTileset_SinnohFacility;
+// END tools/sinnoh tilesets
 #endif //GUARD_tilesets_H
 extern const struct Tileset gTileset_JohtoDayCare;
 extern const struct Tileset gTileset_MahoganyTownGym;

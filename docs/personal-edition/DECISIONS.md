@@ -24,7 +24,7 @@ Los apartados citados en la tabla corresponden a la parte 2 de [la guía de Sinn
 | S-08 | Israel es el rival. León y Maya aparecen los dos, como ayudantes de Serbal | Aprobada |
 | S-09 | La primera versión incluye la Liga y la Zona de Batalla | Aprobada |
 | S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en Regio | Aprobada |
-| S-11 | La Zona de Batalla se une al Frente Batalla de Hoenn | Aprobada |
+| S-11 | La Zona de Batalla no se une al Frente Batalla de Hoenn: son zonas distintas. Hace de pueblo, tiene otro Pokéathlon con otras pruebas y la historia de Sinnoh continúa allí. Entre las dos solo hay un barco, el de S-07 | Aprobada. Corregida por Franer el 28 de diciembre |
 | S-12 | Se parte del Sinnoh de LiderMorti, citándolo y revisando el origen de gráficos y música | Aprobada |
 | S-13 | Se quitan 14 de las 16 casetas. | Aprobada |
 | S-14 | Sinnoh tiene su copa en los torneos al ganar su Liga | Aprobada |

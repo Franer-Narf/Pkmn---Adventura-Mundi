@@ -5284,6 +5284,12 @@ saving in both slots. The starter, not Lapras, fights the rescue battle. It read
 battles with each rival: two fixed Pokemon with 31 IVs and 85 EVs from the second one on. Other names get
 nothing. Measured **151/151** on both ROMs. `PW_GIFTS_ONLY=<text>` picks scenarios.
 
+### `RivalGiftsPlayed.lua`
+
+The same first gifts as they are played by the girl with the personal name, with real input from the title
+screen and no setup: the truck, the TV scene, the rescue, the battle on Route 103, the walk back and Birch's
+lab, where the rival stands beside him. Measured **28/28** on both ROMs.
+
 ### `HikerColours.lua`
 
 The Hiker of Hoenn and Johto uses his own palette, with its colours, in eight maps, among them the
