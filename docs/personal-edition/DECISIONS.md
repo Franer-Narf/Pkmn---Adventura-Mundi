@@ -1,6 +1,10 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+En A10, Franer fija la EXP en el 10 % de la original para los salvajes, el 20 % para los entrenadores y el 30 % para los líderes, Ligas, rivales y jefes. Son porcentajes totales. Sustituyen al 30, 45 y 65 % y a los factores ×0,8 y ×0,3 de las entregas anteriores ([detalle](EXPERIENCIA.md)). A12 sustituye el rango de ±20 por ±30 y los límites de las etapas finales y especies sin evolución por 1–100. Conserva los intervalos 1–15 y 12–35 de las etapas no finales y la protección inicial. A05 reserva la espera de 480 fotogramas a Regio. La Ruta Helada conserva su temporizador. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Sinnoh en la versión 2.5 · 27 de diciembre de 2026
 
-O-12 queda **sustituida para la 2.5** en el alcance de RF-19. Se permite añadir Sinnoh, su infraestructura y el plantel de S-03. RF-02 se amplía con S-02. Se conservan las tres campañas y las partidas de Adventura Mundi. S-10, S-17 y S-21 sustituyen la distribución de iniciales de la Isla Privada del 25 de diciembre. CX-6 conserva allí los de Sinnoh hasta que CX-13 garantice su captura en los lagos.
+O-12 queda **sustituida para la 2.5** en el alcance de RF-19. Se permite añadir Sinnoh, su infraestructura y el plantel de S-03. RF-02 se amplía con S-02. Se conservan las tres campañas y las partidas de Adventura Mundi. S-10, S-17 y S-21 sustituyen la distribución de iniciales de Regio del 25 de diciembre. CX-6 conserva allí los de Sinnoh hasta que CX-13 garantice su captura en los lagos.
 
 Los apartados citados en la tabla corresponden a la parte 2 de [la guía de Sinnoh](SINNOH.md). Las propuestas de su apartado 10.1 siguen pendientes.
 
@@ -15,18 +19,18 @@ Los apartados citados en la tabla corresponden a la parte 2 de [la guía de Sinn
 | S-07 | Se entra por la Zona de Batalla, invitado por Israel desde el Frente Batalla. Una misión en la isla abre el resto | Aprobada |
 | S-08 | Israel es el rival. León y Maya aparecen los dos, como ayudantes de Serbal | Aprobada |
 | S-09 | La primera versión incluye la Liga y la Zona de Batalla | Aprobada |
-| S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en la Isla Privada | Aprobada |
+| S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en Regio | Aprobada |
 | S-11 | La Zona de Batalla se une al Frente Batalla de Hoenn | Aprobada |
 | S-12 | Se parte del Sinnoh de LiderMorti, citándolo y revisando el origen de gráficos y música | Aprobada |
 | S-13 | Se quitan 14 de las 16 casetas. | Aprobada |
 | S-14 | Sinnoh tiene su copa en los torneos al ganar su Liga | Aprobada |
 | S-15 | Se puede picar en la Mina de Ciudad Pirita y en Isla Hierro, con límite diario y sin tablas | Aprobada |
 | S-16 | Un jefe nuevo dirige al Team Rocket en Sinnoh | Aprobada |
-| S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de la Isla Privada los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
+| S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de Regio los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
 | S-18 | Al hacerlo, los Pokémon de la cuarta generación dejan de salir en Hoenn, Kanto y Johto | Aprobada |
 | S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con pruebas nuevas. Falta elegir cuáles (apartado 7.9) | Pendiente |
 | S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
-| S-21 | En la Isla Privada, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
+| S-21 | En Regio, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
 | S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
 
 ## Boda con cualquier ayudante

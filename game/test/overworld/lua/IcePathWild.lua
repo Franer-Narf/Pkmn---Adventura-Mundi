@@ -17,7 +17,7 @@ local FOE = S.gBattleMons + S.BattlePokemon.size
 
 local ZUBAT, GOLBAT, JYNX, SNEASEL, SWINUB, DELIBIRD, SNORUNT, SNOVER = 41, 42, 124, 215, 220, 225, 361, 459
 -- Lowest and highest level by stage, from src/wild_scaling.c.
-local BASIC, MIDDLE, LAST, SINGLE = { 1, 15 }, { 12, 35 }, { 12, 75 }, { 1, 75 }
+local BASIC, MIDDLE, LAST, SINGLE = { 1, 15 }, { 12, 35 }, { 30, 90 }, { 30, 90 }
 local DEEP = { [GOLBAT] = MIDDLE, [JYNX] = LAST, [SNEASEL] = BASIC, [SWINUB] = BASIC, [DELIBIRD] = SINGLE,
   [SNORUNT] = BASIC, [SNOVER] = BASIC }
 local TOP = { [ZUBAT] = BASIC, [GOLBAT] = MIDDLE, [SNEASEL] = BASIC, [SWINUB] = BASIC, [DELIBIRD] = SINGLE,

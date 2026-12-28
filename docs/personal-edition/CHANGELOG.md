@@ -5,6 +5,10 @@
 - **Guardado:** no cambia el formato. `FLAG_BLACK_BIKE` (0x37, antes sin usar) recuerda si la última bici usada fue la negra. Los nueve gráficos nuevos van al final de su lista.
 - **Pruebas:** `BikeRegister` da 21 de 24 antes del arreglo y 32 de 32 después. `BlackBike` pasa con las nueve apariencias en la ROM inglesa y con una en la española. También pasan `BikeShopsAcrossRegions`, `CyclingRoadAnyBike` y `SelectWheelStaleSlot`. Falta la prueba de Franer en su partida.
 
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+Se corrige la presentación de Ari para Franer y se adopta el nombre Regio en ambos idiomas. En Regio transcurren al menos ocho segundos de campo entre apariciones visibles. Los salvajes dan el 10 % de la EXP original, los entrenadores el 20 % y los líderes, Ligas, rivales y jefes el 30 % (antes 30, 45 y 65 %). Los encuentros escalables admiten hasta ±30 niveles con los límites de las etapas no finales intactos. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
 Sinnoh tiene sus propias marcas, variables y entrenadores, separados de los de Hoenn, Kanto y Johto. Todavía no hay nada nuevo que ver en el juego. Está en la rama `sinnoh-2.5`. [Guía](SINNOH.md)

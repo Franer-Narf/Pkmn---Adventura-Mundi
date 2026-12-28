@@ -1,5 +1,25 @@
 # Ritmo de la experiencia
 
+## Versión 2.5 · A10
+
+El 28 de diciembre de 2026 Franer fija los porcentajes sobre la experiencia original del combate, sin acumular rebajas. Sustituyen al 30, 45 y 65 % de la 2.4 y a los multiplicadores finales ×0,8 y ×0,3 de las entregas anteriores de A10, que se retiran del código.
+
+| Origen | 2.4 | 2.5 |
+| --- | ---: | ---: |
+| Líderes, Ligas, rivales y jefes de la historia, también en las revanchas | 65 % | **30 %** |
+| Los demás entrenadores | 45 % | **20 %** |
+| Pokémon salvajes derrotados o atrapados | 30 % | **10 %** |
+
+No cambian el reparto, el Huevo Suerte y las demás bonificaciones, la opción de ×0,5 a ×2, el ajuste por nivel, el mínimo de un punto, los puntos de esfuerzo ni la partida guardada. Los valores siguen en `include/config/battle.h`.
+
+**Qué se nota.** Cada combate da entre un tercio y algo menos de la mitad que en la 2.4. La tabla de niveles al ganar cada Liga, más abajo, es de la 2.4 y no se ha recalculado. Como los rivales suben con el equipo, una estimación por proporción deja a un equipo fijo de seis, con juego normal y sin amuleto, cerca de 43, 61 y 75 en lugar de 65, 93 y 100. Hay que comprobarlo jugando.
+
+**Pruebas.** `test/battle/exp.c` pasa entero. Con el equipo a nivel 50, un Shuckle a 20 da 22 puntos a quien combate y 17 a quien mira, y uno a 80 da 460 y 345. Se comprueba también que una recompensa mayor que lo que falta completa el nivel 100. `AdventuraExperience.lua` espera ya los porcentajes nuevos. No se ha vuelto a ejecutar, porque hace falta un mGBA con Lua.
+
+## Base de cálculo anterior
+
+Las proyecciones, los porcentajes y las pruebas que siguen corresponden a la 2.4.
+
 Franer quiere que un equipo llegue al nivel 100 cerca de la tercera Liga, que con solo lo obligatorio se acabe Johto cerca del 70 y que poner al día a un Pokémon nuevo no se haga eterno. El 22 de diciembre de 2026 eligió dar el 65 % de la experiencia en los combates clave, el 45 % con los demás entrenadores y el 30 % con los salvajes. Ese mismo día había elegido antes el 40 % y el 35 % para todo, y el 70 % y 25 %.
 
 ## Qué cambia

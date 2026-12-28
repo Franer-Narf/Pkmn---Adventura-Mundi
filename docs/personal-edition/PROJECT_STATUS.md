@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+A01, A03, A05, A10 y A12 están en `sinnoh-2.5`, revisadas y unidas desde `sinnoh-2.5-codex`. A10 queda con los [porcentajes definitivos](EXPERIENCIA.md) que fijó Franer el 28 de diciembre. [Informe y pruebas de la entrega](AJUSTES_2_5.md).
+
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
 Franer pide el 27 de diciembre de 2026 empezar la versión 2.5, repartir el trabajo entre Codex y Claude y hacerlo en ramas para poder repasarlo antes de llevarlo a `main`. Hecha la preparación de la partida guardada en `sinnoh-2.5`. [Guía](SINNOH.md)

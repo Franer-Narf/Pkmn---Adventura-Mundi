@@ -7,9 +7,9 @@ F.starterEgg = true
 local priorSave = os.getenv("PW_EXP_PRIOR_SAVE") == "1"
 local playerLevel, opponentLevel = 10, 9
 local alakazam, caterpie, psychic = 65, 10, 94
-local wildExpPercent = 30 -- B_WILD_EXP_PERCENT
-local trainerExpPercent = 45 -- B_TRAINER_EXP_PERCENT
-local keyExpPercent = 65 -- B_KEY_TRAINER_EXP_PERCENT
+local wildExpPercent = 10 -- B_WILD_EXP_PERCENT
+local trainerExpPercent = 20 -- B_TRAINER_EXP_PERCENT
+local keyExpPercent = 30 -- B_KEY_TRAINER_EXP_PERCENT
 local calvin, roxanne = 318, 265
 local experienceMask = (1 << 21) - 1
 local legacyFlag = 0x21
@@ -174,9 +174,9 @@ local function verifyBattle(tag, lead, bench, multiplier, egg)
     return award * scale(opponentLevel * 2 + 10) // scale(opponentLevel + playerLevel + 10) + 1
   end
   local leadDelta, benchDelta = experience(lead) - leadBefore, experience(bench) - benchBefore
-  F.check(tag .. ": participant earns 30% of the complete share", leadDelta == expected(base),
+  F.check(tag .. ": participant earns 10% of the complete share", leadDelta == expected(base),
     string.format("actual=%d expected=%d", leadDelta, expected(base)))
-  F.check(tag .. ": observer earns 30% of the rounded three-quarter share", benchDelta == expected(base * 3 // 4),
+  F.check(tag .. ": observer earns 10% of the rounded three-quarter share", benchDelta == expected(base * 3 // 4),
     string.format("actual=%d expected=%d", benchDelta, expected(base * 3 // 4)))
   if egg then F.check(tag .. ": egg stays unchanged", snapshot(egg, 80) == eggBefore) end
   local boxAfter = F.r32(S.gPokemonStoragePtr) + 4

@@ -1,4 +1,4 @@
-# Isla Privada — Revisión de la isla y la casa
+# Regio — Revisión de la isla y la casa
 
 La isla tiene corregidos los cinco fallos encontrados en su auditoría, se puede pescar en ella y los muebles de la casa responden. La casa está ampliada según el plano aprobado. La isla conserva su tamaño y gana una ruta de buceo, cavernas y cima. La parcela es más amplia y tiene un muro de piedra.
 
@@ -190,6 +190,10 @@ Abre un menú con cinco opciones: «Ajustar un Pokémon», «¿Qué son los IV?�
 Los hashes incluyen la boda y el menú del banco (`5b89269e`), pero no el cambio de surf y buceo (`c35edf63`), que llegó después. Con todo unido se repitieron las compilaciones, `PrivateIslandHome.lua`, `PrivateIslandRoute.lua` y `PrivateChaletStats.lua`.
 
 ## Pokémon salvajes
+
+Desde la 2.5 rigen [la rotación y el buceo de Regio](sinnoh/isla.md). Hay un solo Pokémon visible y se esperan 480 fotogramas de campo, unos ocho segundos, entre apariciones. Cambiar de mapa no borra el tiempo pendiente. La pesca y los eventos singulares siguen sus propias reglas. Los niveles se rigen por [el escalado de la 2.5](AJUSTES_2_5.md), con un margen de hasta ±30.
+
+### Registro de la v2.2
 
 Pedido por Franer el 25 de diciembre de 2026 para la v2.2: «vamos a añadir que aparezcan pokemons en la isla privada, estos pokemons van a ser beldum y pokemon dragon (según «censurada» que sean dragones XD) y me gustaría también los iniciales de todos los continentes». Después añade: «Se puede bajar el ratio de encuentros en la isla para no sobrecargar la isla».
 

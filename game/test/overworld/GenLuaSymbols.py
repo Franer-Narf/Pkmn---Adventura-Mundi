@@ -344,7 +344,7 @@ WANT = [
     "sActivity",
     # DailyMatchCalls.lua: the task that a random phone call creates.
     "ExecuteMatchCall",
-    "sLockFieldControls", "sOWESpawnCountdown", "sWildEncountersDisabled", "DebugAction_Give_Pokemon_SelectId",
+    "sLockFieldControls", "sOWESpawnCountdown", "sRegioSpawnCooldown", "sWildEncountersDisabled", "DebugAction_Give_Pokemon_SelectId",
     # lib.lua's warpTo types its spinner keys only once the debug menu's input task is live.
     "DebugTask_HandleMenuInput_General",
     # RegisteredItemDecline.lua: the `lock` wait that a frozen, mid-animation follower never ends.

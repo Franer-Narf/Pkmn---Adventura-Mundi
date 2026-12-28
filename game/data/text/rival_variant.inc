@@ -1305,6 +1305,12 @@ Rival_Text_Ari_Call_15::
 	.string "with you, {PLAYER}{KUN}, they're all\l"
 	.string "surprised!$"
 
+Rival_Text_Ari_CheckPage1::
+	.string "She uses complex tactics$"
+
+Rival_Text_Ari_CheckPage2::
+	.string "to secure victory.$"
+
 Rival_Text_Ari_Name::
 	.string "ARI$"
 
@@ -1932,6 +1938,8 @@ gRivalAriTexts::
 	.4byte MatchCall_Text_May13, Rival_Text_Ari_Call_13
 	.4byte MatchCall_Text_May14, Rival_Text_Ari_Call_14
 	.4byte MatchCall_Text_May15, Rival_Text_Ari_Call_15
+	.4byte gText_MatchCallMay_Intro1, Rival_Text_Ari_CheckPage1
+	.4byte gText_MatchCallMay_Intro2, Rival_Text_Ari_CheckPage2
 	.4byte Companion_Text_May_Name, Rival_Text_Ari_Name
 	.4byte Companion_Text_May_GreetRoute104, Rival_Text_Ari_GreetRoute104
 	.4byte Companion_Text_May_GreetVerdanturf, Rival_Text_Ari_GreetVerdanturf

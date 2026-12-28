@@ -1,7 +1,5 @@
--- Wild Pokemon of the private island: the starters of the four regions in the grass, Beldum and
--- Dragon types in the caverns, and Dragon types on the water. Never more than one is in view, and
--- a new one takes a while. Instrumented: ownership, the party, the arrivals, a shorter wait while the
--- species are counted and the tile of the Pokemon that is touched. The battles come from field input.
+-- Regio on the fourth rotation day. The census accelerates retries, the timer test
+-- uses the real cooldown, and field input starts the battles.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -9,17 +7,16 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PrivateIslandWild"
 local B = require("bank_pc_lib")(F, S)
 
 local ISLAND, OUTSIDE, CAVERNS = 101, 0, 5
-local OWNED, HOENN_CHAMPION = 0xDD8, 0xA48
+local OWNED, HOENN_CHAMPION = 0xDD8, 0xA4A
 local OE = S.ObjectEvent
 local OWE_FIRST, OWE_LAST = 249, 252
-local SAMPLES = tonumber(os.getenv("PW_WILD_SAMPLES") or "30")
+local SAMPLES = tonumber(os.getenv("PW_WILD_SAMPLES") or "64")
 
 -- Lowest and highest level by stage, from src/wild_scaling.c.
-local BASIC, MIDDLE, LAST = { 1, 15 }, { 12, 35 }, { 25, 75 }
-local STARTERS = {}
-for _, first in ipairs({ 1, 4, 7, 152, 155, 158, 252, 255, 258, 387, 390, 393 }) do STARTERS[first] = BASIC end
-local CAVE = { [374] = BASIC, [371] = BASIC, [443] = BASIC, [329] = MIDDLE, [334] = { 12, 75 }, [375] = MIDDLE,
-  [372] = MIDDLE, [444] = MIDDLE, [330] = LAST, [373] = LAST, [445] = LAST }
+local BASIC, MIDDLE, LAST = { 1, 15 }, { 12, 35 }, { 30, 90 }
+local GRASS = { [387] = BASIC, [390] = BASIC, [393] = BASIC, [329] = MIDDLE, [330] = LAST, [334] = LAST }
+local CAVE = { [374] = BASIC, [371] = BASIC, [443] = BASIC, [375] = MIDDLE,
+  [372] = MIDDLE, [444] = MIDDLE, [373] = LAST, [445] = LAST }
 local WATER = { [147] = BASIC, [148] = MIDDLE, [230] = LAST, [149] = LAST }
 
 local function wild()
@@ -62,6 +59,7 @@ local function census(tag, map, x, y, expected)
   local seen, kinds, wrong, missed = {}, 0, {}, 0
   for _ = 1, SAMPLES do
     if not B.warp(ISLAND, map, x, y) then missed = missed + 1 end
+    F.w16(S.sRegioSpawnCooldown, 0)
     local o = waitWild(2400)
     if o then
       local s, l = species(o), level(o)
@@ -92,6 +90,7 @@ local function alone(tag, map, x, y)
   for _ = 1, 1500 do
     if not B.unlocked() then battled = true; break end -- it walked into the player
     F.w8(S.sOWESpawnCountdown, 0)
+    F.w16(S.sRegioSpawnCooldown, 0)
     F.idle(1)
     local _, n = wild()
     most = math.max(most, n)
@@ -104,7 +103,19 @@ local function pause()
   B.warp(ISLAND, CAVERNS, 21, 8)
   if not F.check("caverns: one appears for the timer", waitWild(2400) ~= nil) then return end
   F.idle(2)
-  F.check("caverns: the timer then waits four seconds", F.r8(S.sOWESpawnCountdown) > 200, "countdown=" .. F.r8(S.sOWESpawnCountdown))
+  local remaining = F.r16(S.sRegioSpawnCooldown)
+  F.check("Regio: eight seconds after spawning", remaining > 470 and remaining <= 480, "countdown=" .. remaining)
+  if not F.check("Regio: return to the meadow", B.warp(ISLAND, OUTSIDE, 43, 36)) then return end
+  local pending = F.r16(S.sRegioSpawnCooldown)
+  F.check("Regio: changing maps preserves the remaining delay",
+    pending > 0 and pending <= remaining and wild() == nil, "countdown=" .. pending)
+  local early = false
+  for _ = 1, pending do
+    F.idle(1)
+    if wild() then early = true; break end
+  end
+  F.check("Regio: no early replacement after the warp", not early)
+  F.check("Regio: spawning resumes after the delay", waitWild(2400) ~= nil)
 end
 
 local function battle(tag, map, x, y, dir, dx, dy, expected)
@@ -155,13 +166,13 @@ F.run(function()
   F.setFlag(HOENN_CHAMPION); F.setFlag(OWNED)
   F.setLocalTime(11, 30, 5)
 
-  census("grass", OUTSIDE, 43, 36, STARTERS)
+  census("grass", OUTSIDE, 43, 36, GRASS)
   census("caverns", CAVERNS, 21, 8, CAVE)
   census("water", OUTSIDE, 66, 69, WATER)
   alone("caverns", CAVERNS, 21, 8)
   alone("water", OUTSIDE, 66, 69)
   pause()
-  battle("grass", OUTSIDE, 43, 36, "Left", -1, 0, STARTERS)
+  battle("grass", OUTSIDE, 43, 36, "Left", -1, 0, GRASS)
   battle("caverns", CAVERNS, 21, 8, "Down", 0, 1, CAVE)
   battle("water", OUTSIDE, 66, 69, "Down", 0, 1, WATER)
   F.finish()

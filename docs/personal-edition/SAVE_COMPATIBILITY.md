@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+Se mantiene la versión 17 y la carga de v16. La propiedad, el chalet, el viaje, la opción y la experiencia acumulada sobreviven a la recarga. La espera de Regio solo vive en EWRAM. Con una copia de la partida v16, guardar y continuar dejó 14 de 14 sectores válidos en cada ranura y la suma regional correcta. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
 El guardado pasa a la versión 17. `SaveBlock1` crece 372 B al final, hasta 15.124 B, y nada anterior se mueve. Las partidas v16/AMND cargan sin conversión: en cuatro partidas de prueba solo cambia el número de versión, y Sinnoh empieza a cero. La versión anterior del juego rechaza una partida v17 con el aviso de que es más nueva y no la modifica. Falta probar la partida real de Franer. [Guía](SINNOH.md)

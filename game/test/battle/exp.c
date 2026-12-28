@@ -252,11 +252,11 @@ WILD_BATTLE_TEST("Party EXP applies each Exp Rate after rounding the base share 
         PLAYER(SPECIES_WOBBUFFET) { Level(20); }
         PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(ITEM_LUCKY_EGG); }
         PLAYER(SPECIES_WOBBUFFET) { Level(20); OTName("Trade"); }
-        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+        OPPONENT(SPECIES_CATERPIE) { Level(19); HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } THEN {
-        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield / 7;
+        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 19 / 7;
         const u32 sharedExp = baseExp * 3 / 4;
         const u32 startExp = WobbuffetExpAtLevel(20);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedExp(baseExp * numerator / 2));
@@ -318,8 +318,8 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches a move only on the fi
     u32 startLevel = 0;
     u32 foeLevel = 0;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 24; } // 13→15
-    PARAMETRIZE { startLevel = 12; foeLevel = 28; } // 12→15
+    PARAMETRIZE { startLevel = 13; foeLevel = 56; } // 13→15
+    PARAMETRIZE { startLevel = 12; foeLevel = 65; } // 12→15
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -348,9 +348,9 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches both moves learned at
     u32 expectedLevel = 0;
     enum Item item = ITEM_NONE;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 18; expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
-    PARAMETRIZE { startLevel = 12; foeLevel = 20; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
-    PARAMETRIZE { startLevel = 14; foeLevel = 20; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
+    PARAMETRIZE { startLevel = 13; foeLevel = 38; expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
+    PARAMETRIZE { startLevel = 12; foeLevel = 43; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
+    PARAMETRIZE { startLevel = 14; foeLevel = 43; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -505,4 +505,38 @@ TEST("Experience percentage depends on who owns the fainted Pokemon")
     TRAINER_BATTLE_PARAM.opponentA = opponentA;
     TRAINER_BATTLE_PARAM.opponentB = opponentB;
     gBattleTypeFlags = flags;
+}
+
+WILD_BATTLE_TEST("Party EXP keeps the wild percentage at both wild level extremes")
+{
+    u32 level = 0, full = 0, shared = 0;
+    // Mean 50. Shuckle yields 177. Take 10%, then the level factor and +1.
+    PARAMETRIZE { level = 20; full = 22; shared = 17; }
+    PARAMETRIZE { level = 80; full = 460; shared = 345; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        OPPONENT(SPECIES_SHUCKLE) { Level(level); HP(1); Ability(ABILITY_GLUTTONY); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(50) + full);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), WobbuffetExpAtLevel(50) + shared);
+    }
+}
+
+WILD_BATTLE_TEST("An award larger than the missing points completes level 100")
+{
+    const u32 exp = WobbuffetExpAtLevel(100) - 100;
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(99); SetMonData(gBattleTestRunnerState->data.currentMon, MON_DATA_EXP, &exp); }
+        OPPONENT(SPECIES_BLISSEY) { Level(100); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(100));
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_LEVEL), 100);
+    }
 }

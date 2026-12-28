@@ -4,8 +4,8 @@
 #include "random.h"
 #include "wild_scaling.h"
 
-#define MAX_WILD_LEVEL_OFFSET 20
-#define NEAR_WILD_LEVEL_OFFSET 9
+#define MAX_WILD_LEVEL_OFFSET 30
+#define NEAR_WILD_LEVEL_OFFSET 19
 #define NEW_TEAM_LEVEL 12     // Below this mean level, wild Pokemon stay close to the team
 #define MIN_NEW_TEAM_LEAD 2   // Levels above a new team that wild Pokemon may always reach
 
@@ -83,21 +83,17 @@ WILD_TESTABLE void GetWildLevelBounds(enum Species species, u32 *minimum, u32 *m
         }
     }
 
-    *minimum = 1;
-    *maximum = 75;
-    if (previous == SPECIES_NONE)
+    *minimum = MIN_LEVEL;
+    *maximum = MAX_LEVEL;
+    if (canEvolve)
     {
-        if (canEvolve)
+        if (previous == SPECIES_NONE)
             *maximum = 15;
-    }
-    else if (canEvolve)
-    {
-        *minimum = 12;
-        *maximum = 35;
-    }
-    else
-    {
-        *minimum = GetPermanentPreEvolution(previous) != SPECIES_NONE ? 25 : 12;
+        else
+        {
+            *minimum = 12;
+            *maximum = 35;
+        }
     }
 }
 
@@ -116,14 +112,15 @@ static u32 DrawUniformWildRank(u32 count)
 
 static u32 WildOffsetWeight(u32 levels)
 {
-    return 2 * levels + min(levels, NEAR_WILD_LEVEL_OFFSET);
+    // One slot per distance, plus a second slot for each of the nearest 19.
+    return levels + min(levels, NEAR_WILD_LEVEL_OFFSET);
 }
 
-static u32 WildOffsetForRank(u32 rank)
+WILD_TESTABLE u32 WildOffsetForRank(u32 rank)
 {
-    if (rank < NEAR_WILD_LEVEL_OFFSET * 3)
-        return 1 + rank / 3;
-    return 10 + (rank - NEAR_WILD_LEVEL_OFFSET * 3) / 2;
+    if (rank < NEAR_WILD_LEVEL_OFFSET * 2)
+        return 1 + rank / 2;
+    return 1 + rank - NEAR_WILD_LEVEL_OFFSET;
 }
 
 WILD_TESTABLE u32 RollWildLevelInRange(u32 reference, u32 minimum, u32 maximum)

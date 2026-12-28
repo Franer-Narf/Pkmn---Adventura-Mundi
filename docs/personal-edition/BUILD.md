@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+Compiladas ambas ROM sobre los cambios de A01, A03, A05, A10 y A12. Los comandos de construcción siguen vigentes. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## El juego termina en la 4.ª generación
 
 Los comandos de compilación no cambian. Después de compilar, `python3 test/overworld/AuditGenerationCap.py` comprueba el límite sobre la ROM y las fuentes. [Informe](CUARTA_GENERACION.md)
