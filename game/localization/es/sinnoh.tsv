@@ -890,6 +890,26 @@ data/maps/PastoriaCity_Mart/scripts.inc::PastoriaCity_Mart_Text_PtNpc2_0	Put Sea
 data/maps/PastoriaCity_Mart/scripts.inc::PastoriaCity_Mart_Text_PtSign1	It’s a wood carving of the POKéMON\nCROAGUNK.\pEven though it’s made of wood, it looks\nlike it’s seeping poison…$	Es una talla de madera\nde un Croagunk.\pAunque sea de madera,\nparece que rezuma veneno…$
 data/maps/PastoriaCity_PokemonCenter_1F/scripts.inc::PastoriaCity_PokemonCenter_1F_Text_PtNpc1_0	The Great Marsh is vast! How vast is it,\nyou ask?\pTake a look from the Observatory and\nyou can see for yourself!$	¡El Gran Pantano es\nenorme! ¿Cuánto?\p¡Mira desde el\nobservatorio y lo verás!$
 data/maps/PastoriaCity_PokemonCenter_1F/scripts.inc::PastoriaCity_PokemonCenter_1F_Text_PtNpc2_0	Pastoria’s Great Marsh was once a part\nof the sea.\pThe seawater drained slowly away over\ntime, leaving the huge marshland.\pThat’s why they say there are rare\nPOKéMON that you can only see here.$	El Gran Pantano\nformaba parte del mar.\pEl agua se retiró lentamente\ny dejó este enorme pantano.\pDicen que por eso hay\nPokémon que solo se ven aquí.$
+data/maps/PokemonLeague_AaronRoom/scripts.inc::PokemonLeague_AaronRoom_Text_Defeat	I lost with the most beautiful and\ntoughest of the bug POKéMON…\pWe lost because I wasn’t good enough…\pThat’s it! Back to training camp! Let’s\nhear it for me!\pNo… That was wrong… Anyway… Go on to\nthe next room!\pThree Trainers are waiting for you.\nThey’re all tougher than me.$	¡He perdido con los Pokémon de\ntipo Bicho más fuertes y bellos!\pLa culpa es mía. Me falta mucho…\p¡Ya está! ¡Vuelta al campo de\nentrenamiento! ¡Un aplauso para mí!\pNo… Eso no era… En fin…\n¡Pasa a la siguiente sala!\pTe esperan tres rivales.\n¡Todos son más fuertes que yo!$
+data/maps/PokemonLeague_AaronRoom/scripts.inc::PokemonLeague_AaronRoom_Text_IntroSpeech	Hello! Welcome to the POKéMON League!\pI’m Aaron of the Elite Four. It’s good\nto meet you.\pOh, I should explain, I’m a huge fan of\nbug POKéMON.\pBug POKéMON are nasty-mean, and yet\nthey’re beautiful, too…\pWould you like to know why I take on\nchallengers here?\pIt’s because I want to become perfect,\njust like my bug POKéMON!\pOK! Let me take you on!$	¡Hola! ¡Esta es la Liga Pokémon!\pSoy Alecrán, del Alto\nMando. ¡Un placer!\pAh, se me olvidaba. ¡Me encantan\nlos Pokémon de tipo Bicho!\pTienen mucho genio, pero\ntambién son preciosos…\p¿Sabes por qué\nacepto retos aquí?\p¡Quiero ser tan perfecto como\nmis Pokémon de tipo Bicho!\p¡Venga, a combatir!$
+data/maps/PokemonLeague_AaronRoom/scripts.inc::PokemonLeague_AaronRoom_Text_PostBattleSpeech	Go on, go to the next room.\pI’m going to become a top-level Trainer\nwho can’t be outclassed with\pmy beautiful and tough bug POKéMON!$	Vamos, pasa a la siguiente sala.\p¡Llegaré a ser un Entrenador\ninvencible gracias a\pmis fieles Pokémon de tipo Bicho!$
+data/maps/PokemonLeague_BerthaRoom/scripts.inc::PokemonLeague_BerthaRoom_Text_Defeat	You’re quite something, youngster.\pI like how you and your POKéMON earned\nthe win by working as one.\pThat’s what makes you so strong.\pAhahaha! I think that you can go as\nfar as you want.$	¡Qué talento, joven!\pMe ha gustado ver cómo tú y tus\nPokémon os habéis unido para ganar.\pAhí reside vuestra fuerza.\p¡Ja, ja, ja! Creo que llegarás\ntan lejos como quieras.$
+data/maps/PokemonLeague_BerthaRoom/scripts.inc::PokemonLeague_BerthaRoom_Text_IntroSpeech	Well, well.\pYou’re quite the adorable Trainer, but\nyou’ve also got a spine.\pAhaha! I’m Bertha.\pI have a preference for Ground-type\nPOKéMON.\pWell, would you show this old lady how\nmuch you’ve learned?$	Vaya, vaya.\p¡Qué encanto de rival! Y qué\nmirada tan decidida…\p¡Ja, ja! Soy Gaia.\pSiento debilidad por los\nPokémon de tipo Tierra.\pA ver, ¿le enseñas a esta\nanciana cuánto has aprendido?$
+data/maps/PokemonLeague_BerthaRoom/scripts.inc::PokemonLeague_BerthaRoom_Text_PostBattleSpeech	The Trainer in the next room is a much\nmore formidable opponent.\pYou really must have your wits about\nyou.\pHowever, I think you can go as far as\nyou desire. Ahahaha!$	En la siguiente sala te espera\nun rival mucho más temible.\pTendrás que aguzar\nel ingenio.\pAun así, creo que llegarás tan\nlejos como quieras. ¡Ja, ja, ja!$
+data/maps/PokemonLeague_FlintRoom/scripts.inc::PokemonLeague_FlintRoom_Text_Defeat	… …\p… …\p… …\p…Whew… …Burnt right down to\ncinders…$	… …\p… …\p… …\p…Uf… …He quedado\nhecho cenizas…$
+data/maps/PokemonLeague_FlintRoom/scripts.inc::PokemonLeague_FlintRoom_Text_IntroSpeech	…$	…$
+data/maps/PokemonLeague_FlintRoom/scripts.inc::PokemonLeague_FlintRoom_Text_PostBattleSpeech	… …\p… …\p… …\p…Keep going…$	… …\p… …\p… …\p…Sigue adelante…$
+data/maps/PokemonLeague_LucianRoom/scripts.inc::PokemonLeague_LucianRoom_Text_Defeat	Congratulations. You’ve now beaten\nthe Elite Four.\pHowever, that doesn’t mean you’re done\nwith the POKéMON League.\pThere remains the Champion.\pI should warn you--the Champion is far\nstronger than the Elite Four.\pNow, go on. Step through the doorway\nto your final battle.$	Enhorabuena. Has\nvencido al Alto Mando.\pPero aún no has terminado tu\npaso por la Liga Pokémon.\pTe queda la Campeona.\pTe advierto que la Campeona\nsupera con creces al Alto Mando.\pAdelante. Cruza esa puerta\ny afronta el combate final.$
+data/maps/PokemonLeague_LucianRoom/scripts.inc::PokemonLeague_LucianRoom_Text_IntroSpeech	Ah, you timed your arrival well.\pI’ve just finished reading a book, you\nsee.\pAllow me to introduce myself.\pI am Lucian. I am a user of the Psychic\ntype.\pI must say, you’ve already proven\nyourself to be outstanding by coming\pthis far.\pThey say I am the toughest of the\nElite Four.\pI’m afraid I will have to go all out\nagainst you to live up to that\preputation.$	Ah, llegas justo a tiempo.\pAcabo de terminar\nun libro.\pPermíteme que me presente.\pSoy Delos. Me especializo\nen el tipo Psíquico.\pHas demostrado una habilidad\nexcepcional al llegar\phasta aquí.\pDicen que soy el más\nduro del Alto Mando.\pMe temo que tendré que darlo\ntodo para estar a la altura de mi\preputación.$
+data/maps/PokemonLeague_LucianRoom/scripts.inc::PokemonLeague_LucianRoom_Text_PostBattleSpeech	I’ll be reading books until the next\nchallenger arrives.\pThat will calm my nerves, so that I may\ndeal with all situations without\ppanicking.$	Seguiré leyendo hasta que\nllegue el próximo aspirante.\pAsí calmaré los nervios y podré\nafrontar cualquier situación\psin perder la calma.$
+data/maps/PokemonLeague_NorthPokemonCenter_1F/scripts.inc::PokemonLeague_NorthPokemonCenter_1F_EventScript_SNPtLEAGUENORTHACETRAINERF_Text	It doesn’t matter if the going is slow.\pNor does it matter how many challenges\nit takes.\pI’m never giving up! Not until I beat\nthe Elite Four!$	Me da igual ir despacio.\pMe da igual cuántas\nveces lo intente.\p¡No pienso rendirme hasta\nvencer al Alto Mando!$
+data/maps/PokemonLeague_NorthPokemonCenter_1F/scripts.inc::PokemonLeague_NorthPokemonCenter_1F_EventScript_SNPtLEAGUENORTHGUITARIST_Text	What is the POKéMON League? Don’t\ntake my word for it.\pTake the challenge and experience it\nfor yourself!$	¿Qué es la Liga Pokémon?\n¿Para qué contártelo?\p¡Acepta el reto y\ndescúbrelo por tu cuenta!$
+data/maps/PokemonLeague_NorthPokemonCenter_1F/scripts.inc::PokemonLeague_NorthPokemonCenter_1F_Text_GoForth	TRAINER! Believe in yourself and your\nPOKéMON, and go forth!$	¡Confía en ti y en tus\nPokémon y sigue adelante!$
+data/maps/PokemonLeague_NorthPokemonCenter_1F/scripts.inc::PokemonLeague_NorthPokemonCenter_1F_Text_HaventObtainedAllBadges	You haven't obtained all the BADGES.\pIf you're bound for the POKéMON\nLEAGUE, you must return with them.$	Aún te faltan Medallas.\pPara entrar en la Liga Pokémon,\nvuelve con todas las Medallas.$
+data/maps/PokemonLeague_NorthPokemonCenter_1F/scripts.inc::PokemonLeague_NorthPokemonCenter_1F_Text_MustHaveAllGymBadges	Beyond this point, only those TRAINERS\nwho have collected all the GYM BADGES\lare permitted to enter.\pTRAINER, let us confirm that you have\nall the GYM BADGES.$	Solo pueden pasar quienes\ntengan todas las\lMedallas de Gimnasio.\pVeamos si las\ntienes todas.$
+data/maps/PokemonLeague_NorthPokemonCenter_1F/scripts.inc::PokemonLeague_NorthPokemonCenter_1F_Text_PtNpc1	You will be facing the Elite Four of the\nPOKéMON League.\pIf you can’t beat all four of them in a\nrow, you have to start from\pthe first one again.$	Te enfrentarás al Alto\nMando de la Liga Pokémon.\pSi no vences a sus cuatro miembros\nseguidos, volverás a enfrentarte\pal primero.$
+data/maps/PokemonLeague_SouthPokemonCenter_1F/scripts.inc::PokemonLeague_SouthPokemonCenter_1F_Text_PtNpc1_0	The objective is to reach the POKéMON\nLeague.\pStay focused and never lose sight of\nthat goal.\pIt will sustain you as you fight\nthrough the long and arduous Victory\lRoad.$	El objetivo es llegar\na la Liga Pokémon.\pConcéntrate y tenlo\nsiempre presente.\pTe dará fuerzas en\nla larga y dura\lCalle Victoria.$
+data/maps/PokemonLeague_SouthPokemonCenter_1F/scripts.inc::PokemonLeague_SouthPokemonCenter_1F_Text_PtNpc2_0	Victory Road confuses me. I should\ndraw up a map.$	Me pierdo en la Calle Victoria.\nDebería dibujar un mapa.$
 data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_PtNpc1	Mr. Backlot is the master of this\nmansion. This is his office.$	El señor Fortuny es\nel dueño de la mansión.$
 data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_PtNpc2	This is the way out to the trophy\ngarden.\pThe garden is open for all visitors to\nenjoy.\pHowever, please beware--wild POKéMON\nmay appear in the garden.$	Por aquí se sale\nal Jardín Trofeo.\pEstá abierto a todos\nlos visitantes.\pCuidado, hay\nPokémon salvajes.$
 data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_PtNpc4	I’m so sorry. Everything beyond this\npoint is strictly off-limits.\pPlease, you really mustn’t. Mr. Backlot\nwill be so cross with me!$	Lo siento. De aquí en\nadelante es privado.\pPor favor, no pases. Son\nórdenes del señor Fortuny.$
@@ -946,6 +966,8 @@ data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNRightA
 data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNThereAreCute	Backlot: …It’s true, I tell you! No lies\never leave these lips!\pThere really are cute {STR_VAR_1}\nin my trophy garden! Honest truth!$	Fortuny: ¡Es verdad!\n¡Jamás miento!\p¡En mi Jardín Trofeo hay {STR_VAR_1}\nadorables! ¡De veras!$
 data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWhatAreYouSaying	Backlot: Wha…\pErm…\pWh-what are you saying? I’m no\nblowhard!\pListen… Mutter, mutter… Whisper,\nwhisper…$	Fortuny: ¿Qué…?\pEjem…\p¿Qué dices?\n¡Yo no miento!\pEscucha… Pss,\npss… Al oído…$
 data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWonderful	Butler: Master is a truly wonderful and\ngenerous person!\pIt’s on his orders that the garden, his\npride and joy, is open to all,\peven Trainers.$	Mayordomo: El señor es\nuna persona maravillosa.\pHa ordenado que el jardín\nesté abierto a todos,\pincluso a los Entrenadores.$
+data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_PtSign1	Victory Road Ahead$	Entrada a la Calle Victoria$
+data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_PtSign2	POKéMON LEAGUE Ahead$	Hacia la Liga Pokémon$
 data/maps/Route201/scripts.inc::Route201_Text_PtFindMarts	You can find a POKéMON Mart in cities\nand most major towns.$	Hay una Tienda Pokémon en las ciudades\ny en casi todos los pueblos grandes.$
 data/maps/Route201/scripts.inc::Route201_Text_PtNpc1	Wild POKéMON lurk in tall grass. They\ncan come bursting out at any time.\pSo, if you're wanting to battle wild\nPOKéMON, just walk in tall grass.\pIf you want to avoid wild POKéMON,\nthen stay out of the tall grass.$	Los Pokémon salvajes se ocultan en la\nhierba alta. ¡Pueden salir de repente!\pSi quieres combatir con ellos,\npasea por la hierba alta.\pY si prefieres\nevitarlos, rodéala.$
 data/maps/Route201/scripts.inc::Route201_Text_PtNpc2	That ledge is one way. Jump down for a\nshortcut to TWINLEAF TOWN!$	Solo puedes saltar ese desnivel de\nbajada. ¡Es un atajo a Pueblo Hojaverde!$
@@ -1695,6 +1717,75 @@ data/maps/Route222_House2/scripts.inc::Route222_House2_Text_PtNpc3_0	PIKACHU: Pi
 data/maps/Route222_House2/scripts.inc::Route222_House2_Text_PtNpc4_0	PIKACHU: Pikachuu!$	Pikachu: ¡Pikachuu!$
 data/maps/Route222_House2/scripts.inc::Route222_House2_Text_PtNpc5_0	PIKACHU: Pikachuu!$	Pikachu: ¡Pikachuu!$
 data/maps/Route222_House2/scripts.inc::Route222_House2_Text_PtNpc6_0	Eehehe! I’m going for the POKéMON\nChampionship with only PIKACHU!$	¡Je, je! ¡Ganaré la Liga\ncon un equipo de Pikachu!$
+data/maps/Route223/scripts.inc::Route223_Text_AubreeDefeat	Was I multitasking too much, battling\nand swimming at the same time?$	¿Será demasiado nadar\ny combatir a la vez?$
+data/maps/Route223/scripts.inc::Route223_Text_AubreeIntro	Excuse me for wearing my bikini!$	¡Perdona que vaya en bikini!$
+data/maps/Route223/scripts.inc::Route223_Text_AubreePost	When I'm in my bikini, I'm at a loss\nabout where to carry my POKé BALLS!$	¡En bikini nunca sé dónde\nllevar las Poké Balls!$
+data/maps/Route223/scripts.inc::Route223_Text_CassandraDefeat	I'm speechless! I never lose when I'm\nin my swimsuit!$	¡Me dejas sin palabras!\n¡En bañador nunca pierdo!$
+data/maps/Route223/scripts.inc::Route223_Text_CassandraIntro	Did you know, I was crowned the\nchampion of a swimsuit contest!\pSo now, I'm trying to win a title at a\nPOKéMON Contest!$	¿Sabías que gané un concurso\nde trajes de baño?\p¡Ahora quiero ganar\nun Concurso Pokémon!$
+data/maps/Route223/scripts.inc::Route223_Text_CassandraPost	I shouldn't be worried about what\nbikini to wear.\pThe first thing to do is consider what\nPOKéMON I should be using!$	Debería dejar de pensar\nen qué bikini ponerme.\pAntes tengo que decidir\nqué Pokémon voy a usar.$
+data/maps/Route223/scripts.inc::Route223_Text_ColtonDefeat	Boo! I'm not done with my dream!$	¡Jo! ¡Mi sueño aún sigue en pie!$
+data/maps/Route223/scripts.inc::Route223_Text_ColtonIntro	To swim every sea there is… That's my\ndream!$	¡Mi sueño es nadar\nen todos los mares!$
+data/maps/Route223/scripts.inc::Route223_Text_ColtonPost	What is the sea like in places like the\nKanto and Hoenn regions?$	¿Cómo será el mar en regiones\ncomo Kanto y Hoenn?$
+data/maps/Route223/scripts.inc::Route223_Text_CrystalDefeat	I can't take any more… I'm all tired\nout!$	No puedo más…\n¡Qué cansancio!$
+data/maps/Route223/scripts.inc::Route223_Text_CrystalIntro	Your POKéMON doesn't seem to be\ntiring at all from carrying you on its\lback.\pLet me see how strong it is!$	Tu Pokémon te\nlleva a cuestas\ly ni se cansa.\p¡A ver qué fuerza tiene!$
+data/maps/Route223/scripts.inc::Route223_Text_CrystalPost	While floating here, I think about\neverything and nothing.\pLike how I should battle next, and\nwhat's for dinner tomorrow, and…$	Aquí, flotando, pienso\nen todo y en nada.\pEn mi próximo combate,\nen qué cenaré mañana…$
+data/maps/Route223/scripts.inc::Route223_Text_FranciscoDefeat	The world is so harsh…$	Qué dura es la vida…$
+data/maps/Route223/scripts.inc::Route223_Text_FranciscoIntro	The sea around these parts is harsh.\nAs am I!$	¡El mar es bravo\npor aquí! ¡Como yo!$
+data/maps/Route223/scripts.inc::Route223_Text_FranciscoPost	What? You've got that many Gym\nBadges? No wonder you're so tough…$	¿Cómo? ¿Tantas Medallas? ¡Con\nrazón tienes tanta fuerza!$
+data/maps/Route223/scripts.inc::Route223_Text_GabrielleDefeat	The tide is going out…$	Está bajando la marea…$
+data/maps/Route223/scripts.inc::Route223_Text_GabrielleIntro	My favorite kind of guy is someone\nthat looks good out on the open sea!$	Me gustan los chicos a los\nque les sienta bien el mar.$
+data/maps/Route223/scripts.inc::Route223_Text_GabriellePost	Don't get me wrong, it's not as if I\ndon't like mountain men.\pBut, you know, my most favorite kind\nof guy looks great with POKéMON!$	Que conste que también me\ngustan los montañeros.\pPero me gustan más los chicos que\nhacen buena pareja con sus Pokémon.$
+data/maps/Route223/scripts.inc::Route223_Text_MirandaDefeat	Th-this is so hard…$	Es… es muy difícil…$
+data/maps/Route223/scripts.inc::Route223_Text_MirandaIntro	I'm determined to go to the POKéMON\nLEAGUE, no matter how hard it is.$	¡Llegaré a la Liga Pokémon\npor mucho que me cueste!$
+data/maps/Route223/scripts.inc::Route223_Text_MirandaPost	Losing won't make me quit. I mean, this\nis my dream!\pThe POKéMON LEAGUE isn't going\nanywhere, either.$	No voy a dejarlo por\nperder. ¡Es mi sueño!\pAdemás, la Liga Pokémon\nno se va a mover de ahí.$
+data/maps/Route223/scripts.inc::Route223_Text_OscarDefeat	Master Wake… I mean, CRASHER WAKE,\nsorry!$	Maestro Mananti… ¡Digo,\ngran Mananti! ¡Perdón!$
+data/maps/Route223/scripts.inc::Route223_Text_OscarIntro	I train at a POKéMON Gym, too.\pDon't think you're going to win easily!$	También entreno en un Gimnasio.\p¡No creas que vas a ganar fácilmente!$
+data/maps/Route223/scripts.inc::Route223_Text_OscarPost	What to do… Train at the Gym again, or\ntrain by myself…$	Qué hago… ¿Vuelvo al Gimnasio\no entreno por mi cuenta?$
+data/maps/Route223/scripts.inc::Route223_Text_PaigeDefeat	Breathe in…and out. Breathe in…and\nout!$	Inspira… y espira.\n¡Inspira… y espira!$
+data/maps/Route223/scripts.inc::Route223_Text_PaigeIntro	Deep breathing before battle!\nBreathe in…and out!$	¡Respira hondo antes de\ncombatir! Inspira… ¡y espira!$
+data/maps/Route223/scripts.inc::Route223_Text_PaigePost	Deep breathing after battle, too!\nBreathe in…and out!$	¡Después del combate\ntambién! Inspira… ¡y espira!$
+data/maps/Route223/scripts.inc::Route223_Text_RicardoDefeat	You've got the upper hand on me.$	Me has tomado la delantera.$
+data/maps/Route223/scripts.inc::Route223_Text_RicardoIntro	It might not look like it, but I'm\ntraveling now.$	Aunque no lo parezca,\nestoy de viaje.$
+data/maps/Route223/scripts.inc::Route223_Text_RicardoPost	But you can be sure that there will be\nbigger challenges in front of you.\pGo! Go as far as you can! You alone can\nbroaden your horizons.$	Te aseguro que te esperan\nretos aún mayores.\p¡Vamos! ¡Llega tan lejos como puedas!\nAmpliar tus horizontes depende de ti.$
+data/maps/Route223/scripts.inc::Route223_Text_TroyDefeat	Kaploosh!$	¡Chof!$
+data/maps/Route223/scripts.inc::Route223_Text_TroyIntro	Yes, I know I can surf, but I'd rather\nswim instead.\pIt does seem weird, I agree.$	Ya sé que puedo usar Surf,\npero prefiero nadar.\pSí, reconozco que es raro.$
+data/maps/Route223/scripts.inc::Route223_Text_TroyPost	If you don't know how, I'm willing to\nshow you how to swim.$	Si no sabes nadar,\nte puedo enseñar.$
+data/maps/Route223/scripts.inc::Route223_Text_WesleyDefeat	Blblblblugh…$	Blublublú…$
+data/maps/Route223/scripts.inc::Route223_Text_WesleyIntro	I've decided! I'm off to the POKéMON\nLEAGUE if I win!$	¡Decidido! ¡Si gano, me\nvoy a la Liga Pokémon!$
+data/maps/Route223/scripts.inc::Route223_Text_WesleyPost	It's OK. Just let me float away like\ndriftwood…$	No pasa nada. Deja que flote\ncomo un tronco a la deriva…$
+data/maps/Route223/scripts.inc::Route223_Text_ZachariahDefeat	I'm shocked… No, really, I am.$	Qué impresión… En serio.$
+data/maps/Route223/scripts.inc::Route223_Text_ZachariahIntro	I came out here because I wanted to\nsee the POKéMON LEAGUE for myself.$	He venido para ver la\nLiga Pokémon de cerca.$
+data/maps/Route223/scripts.inc::Route223_Text_ZachariahPost	The way I battle now, well, I can only\nlook at the POKéMON LEAGUE!\pYou, go on! You go to the POKéMON\nLEAGUE for me, too!$	Tal y como combato, solo puedo\nmirar la Liga Pokémon de lejos.\p¡Sigue adelante! ¡Ve a la\nLiga Pokémon por los dos!$
+data/maps/Route224/scripts.inc::Route224_Text_ArmandoDefeat	I see… Simply outstanding.$	Ya veo… Excepcional.$
+data/maps/Route224/scripts.inc::Route224_Text_ArmandoIntro	I've seen countless Trainers and even\nmore POKéMON!\pSo, what kind of a Trainer are you?$	¡He visto a muchos Entrenadores\ny a más Pokémon aún!\pY tú, ¿qué clase de rival eres?$
+data/maps/Route224/scripts.inc::Route224_Text_ArmandoPost	I've seen countless Trainers and even\nmore POKéMON.\pYou're a strong Trainer. Moreover,\nyour heart is strong.$	He visto a muchos Entrenadores\ny a más Pokémon aún.\pTienes mucha fuerza y un\ncorazón aún más fuerte.$
+data/maps/Route224/scripts.inc::Route224_Text_BrittneyDefeat	The power that slumbers within you…\nIt is rather marvelous indeed…$	El poder que duerme en tu\ninterior… Es maravilloso.$
+data/maps/Route224/scripts.inc::Route224_Text_BrittneyIntro	There is nothing here… And yet there\nis a power lurking…\pWere you drawn by it, as well?$	Aquí no hay nada… Y, sin\nembargo, hay un poder oculto…\p¿También te ha atraído a ti?$
+data/maps/Route224/scripts.inc::Route224_Text_BrittneyPost	A place where nothing else exists…\pA place such as that is better suited\nto awaken the power within.$	Un lugar donde no haya nada más…\pEs el sitio ideal para\ndespertar el poder interior.$
+data/maps/Route224/scripts.inc::Route224_Text_CarlDefeat	The squad failed to hit its stride…$	El escuadrón no acaba de arrancar…$
+data/maps/Route224/scripts.inc::Route224_Text_CarlIntro	All right, my POKéMON squad! Get out\nthere and kick up a storm!$	¡Vamos, escuadrón\nPokémon! ¡Salid y arrasad!$
+data/maps/Route224/scripts.inc::Route224_Text_CarlPost	Hmm…\pGazing out over the sea doesn't do a\nthing for toughening up my POKéMON!$	Mmm…\pMirar el mar no sirve de nada\npara fortalecer a mis Pokémon.$
+data/maps/Route224/scripts.inc::Route224_Text_HaydenDefeat	Your battle style… So savage…$	Tu estilo de combate… Qué fiereza…$
+data/maps/Route224/scripts.inc::Route224_Text_HaydenIntro	My dragon POKéMON chose to become\npowerful here. They sure like it!$	Mis dragones eligieron este lugar\npara entrenar. ¡Les encanta!$
+data/maps/Route224/scripts.inc::Route224_Text_HaydenPost	It's been several years since I left\nthe Dragon's Den.\pI've got to say, your POKéMON are in\nthe top class for toughness.$	Hace años que dejé\nla Guarida Dragón.\pTus Pokémon son de los\nmás fuertes que he visto.$
+data/maps/Route224/scripts.inc::Route224_Text_JamieDefeat	…Things don't always work out\naccording to my calculations…$	…Las cosas no siempre\nsalen según mis cálculos…$
+data/maps/Route224/scripts.inc::Route224_Text_JamieIntro	I constantly analyze POKéMON and\nvarious battles on my laptop.$	Siempre analizo Pokémon\ny combates en mi portátil.$
+data/maps/Route224/scripts.inc::Route224_Text_JamiePost	I had a lot of fun battling with you,\nthough.\pI wonder if I can analyze the battle\ndata properly?\pI could use a rematch to get some\nadditional data.$	Pero me he divertido\nmucho en el combate.\p¿Sabré analizar\nbien los datos?\pMe vendría bien una revancha\npara reunir más datos.$
+data/maps/Route224/scripts.inc::Route224_Text_LarryDefeat	My POKéMON! My treasures!$	¡Mis Pokémon! ¡Mis tesoros!$
+data/maps/Route224/scripts.inc::Route224_Text_LarryIntro	I don't care who you are--no one\ninterferes with my treasure hunting!$	¡Me da igual quién seas! ¡Nadie\nse mete en mi busca de tesoros!$
+data/maps/Route224/scripts.inc::Route224_Text_LarryPost	I heard there's an intriguing stone\nmonument around, so I came running.$	Oí que había una piedra muy\ncuriosa por aquí y vine corriendo.$
+data/maps/Route224/scripts.inc::Route224_Text_MaxwellDefeat	I see…\pSo that's what it means…$	Ya veo…\pAsí que era eso…$
+data/maps/Route224/scripts.inc::Route224_Text_MaxwellIntro	For some reason I was drawn here, and\nit is here that I met you…\pI want to know what all this means!$	Algo me atrajo hasta aquí,\ny aquí te he encontrado.\p¡Quiero saber qué significa todo esto!$
+data/maps/Route224/scripts.inc::Route224_Text_MaxwellPost	I feel… I feel some sort of a mystic\npresence emanating from here…$	Noto… una extraña presencia\nque emana de aquí…$
+data/maps/Route224/scripts.inc::Route224_Text_RubenDefeat	You're at a different level of\nexpertise for sure!$	¡Está claro que\njuegas en otra liga!$
+data/maps/Route224/scripts.inc::Route224_Text_RubenIntro	There's something about you… You're\nnot just anybody.\pI challenge you!$	Hay algo en ti… No eres\nuna persona cualquiera.\p¡Te desafío!$
+data/maps/Route224/scripts.inc::Route224_Text_RubenPost	You've won countless times… That has\nmade you very powerful.$	Has ganado tantas veces… Eso\nte ha dado una fuerza tremenda.$
+data/maps/Route224/scripts.inc::Route224_Text_SNMarley1	Marley: I… I don’t like to talk…\pI choose my words carefully, but they\nmay still hurt someone accidentally…\pWhen I think of that, I clam up…\pThat’s why I think this certain\nPOKéMON is so wonderful.\pIt’s a POKéMON that conveys the\nfeelings of gratitude in a nice way…$	Sémola: Yo… Prefiero callar…\pPor mucho que mida mis palabras,\npuedo hacer daño sin querer…\pSolo de pensarlo, me quedo muda…\pPor eso hay un Pokémon\nque me parece maravilloso.\pSabe expresar la gratitud\nde una forma preciosa…$
+data/maps/Route224/scripts.inc::Route224_Text_SNMarley2	Marley: That stone tablet… It has a\nstrange feel to it…$	Sémola: Esa losa… Me da\nuna sensación extraña…$
+data/maps/Route224/scripts.inc::Route224_Text_SNOak1	Oak: Ah, {PLAYER}! It’s good to see you!\pWithout any further ado, I’d like you\nto examine this stone tablet.\pSomething just like it was also\ndiscovered in the Kanto region.\pI want to ask for your help in solving\nthe mystery behind this.$	Oak: ¡Ah, {PLAYER}! ¡Qué alegría verte!\pIré al grano. Quiero que\nexamines esta losa de piedra.\pEn Kanto también se ha\ndescubierto una muy parecida.\pQuiero que me ayudes\na resolver este misterio.$
+data/maps/Route224/scripts.inc::Route224_Text_SNOak2	Oak: I tried deciphering the\nengravings on the stone tablet.\pApparently, it is for a Trainer to\nengrave his or her thoughts after\pgrowing as a person on an adventure.\pA Trainer fitting that description\nwould be you.\pThat’s why I’m asking you for your help.\pYou’ve met many people and POKéMON;\nyou’ve experienced many things that\pshaped you into the person you are.\pI want you to sincerely tell me who\naffected you the most.\pTell me, to whom do you most want to\nsay your thanks?$	Oak: He intentado descifrar\nlas inscripciones de la losa.\pAl parecer, aquí graban sus\npensamientos los Entrenadores\pque han madurado en sus viajes.\pTú encajas en esa\ndescripción.\pPor eso te he pedido ayuda.\pHas conocido a muchas personas\ny Pokémon. Todo lo vivido\pte ha convertido en quien eres.\pDime de corazón quién te\nha dejado mayor huella.\p¿A quién te gustaría dar\nlas gracias en especial?$
+data/maps/Route224/scripts.inc::Route224_Text_SNOak3	{PLAYER} engraved a message of thanks\nto everyone met on the journey…$	{PLAYER} grabó su agradecimiento\na todos los que conoció en el viaje…$
+data/maps/Route224/scripts.inc::Route224_Text_SNOak4	Oak: ?! What was that POKéMON?\pIs it somehow connected to the stone\ntablet?\pHmm… Where did that POKéMON go? Its\ndestination is intriguing…$	Oak: ¡¿Qué Pokémon era ese?!\p¿Tendrá algo que\nver con la losa?\pMmm… ¿Adónde habrá\nido? Me intriga saberlo…$
 data/maps/SandgemTown/scripts.inc::SandgemTown_Text_PtNpc1	Oh, wow! POKéMON are so cool!\pYou can make yours battle and make\nthem stronger!\pI wish I had some! It's so cool!$	¡Cómo molan los Pokémon!\p¡Los tuyos se hacen más fuertes\ncada vez que combaten!\p¡Yo también quiero uno! ¡Qué pasada!$
 data/maps/SandgemTown/scripts.inc::SandgemTown_Text_PtNpc2	That thing you have!\pIt's a Pokédex, isn't it?!\pYou're off to see all kinds of POKéMON\nnow! Lucky you!$	¡Eso que llevas ahí!\p¿Es una Pokédex?\p¡Qué suerte! ¡Vas a ver un\nmontón de Pokémon distintos!$
 data/maps/SandgemTown/scripts.inc::SandgemTown_Text_PtNpc3	So I don't forget what's happened, till\nnow, I'd better save this…\pThere! Now I can take a break.$	Para no olvidar lo que he\nhecho, será mejor que guarde…\p¡Ya está! Ahora puedo descansar.$
@@ -1712,6 +1803,99 @@ data/maps/SandgemTown_PokemonCenter_1F/scripts.inc::SandgemTown_PokemonCenter_1F
 data/maps/SandgemTown_PokemonCenter_1F/scripts.inc::SandgemTown_PokemonCenter_1F_Text_PtNpc3	Trainers from all over gather\nat the Pokémon Center.\pThere's always someone\nhere to talk to!$	En el Centro Pokémon coinciden\nEntrenadores de todas partes.\p¡Aquí siempre encuentras\na alguien con quien charlar!$
 data/maps/SandgemTown_RivalHouse_F1/scripts.inc::SandgemTown_RivalHouse_F1_Text_PtNpc2	I'm going to be a POKéMON\nresearcher when I grow up, just\llike my big sibling!$	¡De mayor quiero investigar\na los Pokémon, como\lhacen en mi familia!$
 data/maps/SandgemTown_RivalHouse_F1/scripts.inc::SandgemTown_RivalHouse_F1_Text_SNSwarm1	Oh, hi, {PLAYER}!\pThere was news on TV saying there is a\nmassive outbreak of POKéMON!\pThat’d be great for filling up your\nPOKéDEX!$	¡Hola, {PLAYER}!\p¡Acaban de anunciar una aparición\nmasiva de Pokémon en la tele!\p¡Te vendría de perlas para\ncompletar la Pokédex!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_BryceDefeat	So be it! I will now divulge what I know\nof your future… Hmm!$	¡Sea! Te revelaré lo que\nsé de tu futuro… ¡Mmm!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_BryceIntro	I am a Psychic! I can see your future!$	¡Soy Médium! ¡Puedo ver tu futuro!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_BrycePost	I see it now!\pYou will battle the Elite Four of the\nPOKéMON League!$	¡Ya lo veo!\p¡Te enfrentarás al Alto\nMando de la Liga Pokémon!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_ClintonDefeat	That’s why I like it here; I get to\nbattle tough characters like you.$	Por eso me gusta este sitio. ¡Me\nenfrento a rivales de tu talla!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_ClintonIntro	This is a place where tough Trainers\nnaturally congregate.\pIt’s ideal for training!$	Aquí se reúnen los\nEntrenadores más fuertes.\p¡Es ideal para entrenar!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_ClintonPost	When two roads diverge, you must\nchoose the path less traveled…$	Si hay dos caminos, toma\nel menos transitado…$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_EdgarDefeat	Ah, I understand it now!$	¡Ahora lo entiendo!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_EdgarIntro	I can sense that your POKéMON have a\nlot of trust in you.\pYou and your POKéMON… You seem to be\naglow.$	Noto la confianza que tus\nPokémon han puesto en ti.\pTus Pokémon y tú…\nParecéis brillar.$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_EdgarPost	Neither POKéMON nor people live\nforever.\pBut it is the very frailty of life that\nallows us to shine!$	Ni los Pokémon ni las personas\nvivimos para siempre.\p¡Es la fragilidad de la vida\nlo que nos permite brillar!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_HanaDefeat	It seems I’ve been grounded…$	Parece que me he quedado en tierra…$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_HanaIntro	I keep battling so I can soar ever\nhigher into the skies!$	¡Sigo combatiendo para\nvolar cada vez más alto!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_HanaPost	The wings of freedom…\pI know I’ll find them if I can win my way\nthrough the POKéMON League…$	Las alas de la libertad…\pSé que las encontraré\nsi gano la Liga Pokémon…$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MariahDefeat	So, that’s how you battled…?$	¿Así has combatido…?$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MariahIntro	Show me how you’ve battled to get\nhere! Let’s do this!$	¡Enséñame cómo has llegado\nhasta aquí! ¡Vamos!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MariahPost	Once you emerge from Victory Road, the\nPOKéMON League lies directly\pahead…\pBut many Trainers fail to ever find\ntheir way on Victory Road…$	Al salir de la Calle Victoria,\nverás la Liga Pokémon\pjusto enfrente…\pPero hay muchos Entrenadores\nque se pierden por el camino…$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MilesDefeat	I’ve met my match in strength!$	¡He dado con la horma de mi zapato!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MilesIntro	My POKéMON knows karate! I’m warning\nyou, it’s a tough one!$	¡Mi Pokémon sabe kárate!\n¡Te advierto que es duro!$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MilesPost	I’ve made it this far in life using the\nkarate I learned on the Internet!$	He llegado hasta aquí con el\nkárate que aprendí en internet.$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_PtNpc1	Let me size you up…\pYou’ll meet many, many POKéMON. That’s\nwhat you should be thinking.\pEventually, the world will appear\nbigger to you!$	Deja que te vea…\pVas a conocer a muchísimos\nPokémon. Piensa en eso.\p¡Con el tiempo, el mundo\nte parecerá más grande!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T1	…I’m Marley. …You are?\pOh… {PLAYER}, will you help me, please?\pI want to get through this tunnel. Will\nyou let me go with you?$	…Soy Sémola: ¿Y tú?\pAh… {PLAYER}, ¿me ayudas, por favor?\pQuiero cruzar el túnel.\n¿Me dejas ir contigo?$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T2	Marley: …You took so long… Please,\ndon’t make me wait…\pI felt a little forlorn waiting…$	Sémola: …Has tardado mucho…\nNo me hagas esperar…\pMe he sentido algo sola…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T3	{PLAYER} decided to go with Marley!$	¡{PLAYER} ha decidido ir con Sémola!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T4	Marley: …POKéMON shouldn’t be hurt…\nI’ll heal them…$	Sémola: …Los Pokémon no\ndeben sufrir… Los curaré…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T5	Marley: …You’re going back… Too bad…\nBye-bye…$	Sémola: …¿Vuelves\natrás? Qué pena… Adiós…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T6	Marley: …Oh! This is it. There’s a stone\ntablet ahead…\pI wanted to see the POKéMON that\nvisits it, that’s all…\p…I appreciate your escorting me…\p…Just a little…$	Sémola: …¡Ah! Es aquí. Más\nadelante hay una losa…\pSolo quería ver al\nPokémon que la visita…\p…Gracias por acompañarme…\p…Un poquito…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ArthurDefeat	This defeat has the tang of my bitter\ntears…$	Esta derrota sabe\na lágrimas amargas…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ArthurIntro	I want my POKéMON to get a taste of\nthe sweetness that is victory.\pI can’t afford to lose this one!$	Quiero que mis Pokémon saboreen\nlas mieles del triunfo.\p¡No puedo permitirme perder!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ArthurPost	I’m sorry, my POKéMON team…\pI promise, I’ll get better at this so\nyou can get a taste of victory!$	Lo siento, equipo…\p¡Os prometo que mejoraré para\nque saboreéis la victoria!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_AutumnDefeat	Don’t you have an Achilles’ heel?$	¿Es que no tienes talón de Aquiles?$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_AutumnIntro	The sharp vision of my bird POKéMON\nwill see through your weaknesses!$	¡A la vista de mis aves no se\nle escapa ningún punto débil!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_AutumnPost	I want to become stronger, but only\nwith my favorite POKéMON.$	Quiero mejorar, pero solo\ncon mis Pokémon favoritos.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_BrandiDefeat	But… This isn’t possible!$	Pero… ¡Es imposible!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_BrandiIntro	I will win. I am sure of it. Therefore,\nyou will lose!$	Ganaré, de eso no hay\nduda. ¡Así que tú perderás!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_BrandiPost	It’s not that you’ve won. It’s just\nthat I lost!\p…It’s all the same. Go, me.$	¡Tú no has ganado!\n¡He perdido yo!\p…Viene a ser lo mismo. Qué bien.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_BrendenDefeat	All I can manage now is to wheeze out a\nfew meek sighs…$	Ya solo me queda\naliento para suspirar…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_BrendenIntro	I’ll wheel out some wicked POKéMON and\neven wickeder moves!$	¡Voy a sacar Pokémon temibles\ncon movimientos aún peores!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_BrendenPost	I don’t see what my age has to do with\nplaying with POKéMON, frankly.$	¿Qué tendrá que ver mi edad\ncon jugar con Pokémon?$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ClariceDefeat	You got way too much!$	¡Me superas con creces!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ClariceIntro	Let me see what you got there, kid. I\ncould give you some advice.$	A ver cómo te las arreglas. Quizá\npueda darte algún consejo.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ClaricePost	Well, I don’t have any advice for\nsomeone as tough as you!$	¡No tengo consejos que\ndarle a alguien tan fuerte!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_DeandreDefeat	But… I thought I could win!$	¡Pero si creía que podía ganar!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_DeandreIntro	A battle is a clash of willpower!\pThe one who wants the win the most will\nemerge the victor!$	¡Un combate es un duelo de voluntades!\p¡Gana quien más\ndesea la victoria!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_DeandrePost	Psychic power…\pI know it isn’t easy to believe in\nsomething that you can’t see.\pBut love, friendship… You can’t see\nthose, either.$	El poder psíquico…\pSé que cuesta creer\nen algo que no se ve.\pPero el amor, la amistad…\nTampoco se ven.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_DesireeDefeat	Did I get to show you anything…?\nAnything at all?$	¿He conseguido enseñarte\nalgo…? ¿Lo que sea?$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_DesireeIntro	Allow me to demonstrate how a true\nPsychic conducts a battle!$	¡Te enseñaré cómo combate\nun auténtico Médium!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_DesireePost	What can psychic power be used for?\pWell, one mustn’t use it for committing\ncrimes.\pBut, I don’t use it for doing good,\neither.\pUsing psychic power leaves me too worn\nout!$	¿Para qué sirve el poder mental?\pEn fin, no se deben\nusar para delinquir.\pAunque tampoco los uso\npara hacer el bien.\p¡Me dejan\nsin fuerzas!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_EddieDefeat	D n i o e n…$	M e… r i n d o…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_EddieIntro	I trained all of my gnarly POKéMON at\nthe Fighting Dojo in Kanto!$	¡Entrené a mis fieras en\nel Dojo Karate de Kanto!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_EddiePost	We’re gonna go ahead and leave… You\nknow, go train elsewhere.$	Nos vamos a ir… Ya sabes,\na entrenar en otro sitio.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_JoeDefeat	I lost? But how is that possible?!$	¿He perdido? ¡¿Cómo es posible?!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_JoeIntro	Learning how to manage tough POKéMON\nis the shortcut to getting tough.$	Saber dominar a Pokémon fuertes\nes el atajo para ganar fuerza.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_JoePost	Getting the best out of any POKéMON…\nThat’s what makes a good Trainer…$	Sacar lo mejor de cada Pokémon…\nEso hace un buen Entrenador.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_KendraDefeat	The future…is different! Why?!$	¡Ha cambiado el futuro! ¿Por qué?$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_KendraIntro	I see it! I see a victory for me!$	¡Lo veo! ¡Veo mi victoria!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_KendraPost	Your efforts have altered the very\npath of the future!$	¡Tu esfuerzo ha cambiado\nel rumbo del futuro!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_LandonDefeat	…!$	¡…!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_LandonIntro	Now we shall battle, and from it will\nemerge one loser…$	Vamos a combatir y uno\nde los dos perderá…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_LandonPost	I can use psychic powers, but battling\nisn’t so simple…\pIt takes much more to win!$	Tengo poderes psíquicos, pero\ncombatir no es tan fácil…\p¡Hace falta mucho más para ganar!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_MicahDefeat	Your POKéMON have a real peppy feel to\nthem!$	¡Tus Pokémon\nrebosan energía!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_MicahIntro	When Trainers lock eyes…\pThat’s right! It’s time to let their\nPOKéMON go wild!$	Si dos Entrenadores cruzan la mirada…\p¡Eso es! ¡Es hora de dar\nrienda suelta a sus Pokémon!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_MicahPost	Whether you’re talking to people or\nPOKéMON, it’s important to always look\pthem square in the eyes.$	Cuando hables con una persona\no un Pokémon, mira siempre\pa los ojos.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_TerrellDefeat	My sorrow deepens…$	Mi pena se agudiza…$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_TerrellIntro	What it means to battle… Its joys, its\nsorrows…\pI’ve experienced it all!$	Lo que supone combatir…\nLas alegrías, las penas…\p¡Lo he vivido todo!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_TerrellPost	You may be a child, but you’ve taught\nme a whole lot. I thank you humbly.$	Pese a tu corta edad, me has\nenseñado mucho. Gracias de corazón.$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_WillieDefeat	Wrroar! Judo chop defeated!$	¡Grrr! ¡Mi golpe de judo ha fallado!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_WillieIntro	Judo chop! POKéMON battle!$	¡Golpe de judo! ¡Combate Pokémon!$
+data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_WilliePost	I’ll forget that we lost!\p…Wait, if I did that, we’d never learn\nfrom our mistakes…$	¡Olvidaré que hemos perdido!\p…Un momento. Así nunca\naprenderemos de nuestros errores…$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_AlKayDefeat	I lost!$	¡He perdido!$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_AlKayIntro	Let’s battle!$	¡A combatir!$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_AlKayNotEnough	You need two POKéMON to battle us!$	¡Necesitas dos Pokémon!$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_AlKayPost	That was a good battle.$	Ha sido un buen combate.$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_ClaytonDefeat	Brilliant!$	¡Brillante!$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_ClaytonIntro	Let me see how well your POKéMON can\nbattle!$	¡A ver cómo combaten\ntus Pokémon!$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_ClaytonPost	Rather than navigating Victory Road, I\nhave a much better time putting\pyoung Trainers like you to the test.$	En la Calle Victoria, lo que\nmás me divierte es poner\pa prueba a jóvenes como tú.$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_OmarDefeat	You’re as tough as you look.$	Tienes tanta fuerza como aparentas.$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_OmarIntro	You… One look at you tells me you’re a\nreal contender!$	Tú… ¡Se ve a la legua\nque eres un gran rival!$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_OmarPost	One day, people will run to the other\nside of the road when I walk by ’em.\pIt’s a goal of mine I’m working on.$	Algún día la gente cruzará\nla calle al verme pasar.\pEstoy trabajando para conseguirlo.$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_SydneyDefeat	That battle just now must make you\ntougher than everyone in the world.$	Tras ese combate, debes de ser\nla persona más fuerte del mundo.$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_SydneyIntro	This total stranger’ll be a good way to\nsee if I have what it takes to own\pthe POKéMON League’s Elite Four!$	¡Medirme con un desconocido\nme dirá si puedo vencer\pal Alto Mando de la Liga Pokémon!$
+data/maps/SinnohVictoryRoad_2F/scripts.inc::SinnohVictoryRoad_2F_Text_SydneyPost	It doesn’t appear as if anyone could\neven try to stand against your might.\pThe Elite Four should just surrender.$	Dudo que nadie se atreva\na hacer frente a tu poder.\pEl Alto Mando ya puede ir rindiéndose.$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_HenryDefeat	That wasn’t how I planned the final\nchapter to go in my writing class…$	No era el final que había\nplaneado en clase de escritura.$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_HenryIntro	Victory Road… Somehow, it feels as if\nmy journey is now coming to an end.\pBut, before the final chapter is\nwritten, I must pen your defeat!$	La Calle Victoria… Siento\nque mi viaje toca a su fin…\p¡Antes del capítulo final\nescribiré tu derrota!$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_HenryPost	If you don’t give up, you can reach\nyour goal.\pThat perseverance is what’s important\nto Trainers. That’s in my book, too.$	Si no te rindes,\nalcanzarás tu meta.\pLa constancia es vital para todo\nEntrenador. Lo digo en mi libro.$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_JoPatDefeat	I lost!$	¡He perdido!$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_JoPatIntro	Let’s battle!$	¡A combatir!$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_JoPatNotEnough	You need two POKéMON to battle us!$	¡Necesitas dos Pokémon!$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_JoPatPost	That was a good battle.$	Ha sido un buen combate.$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_OndrejDefeat	There’s no way I could have won!$	¡No tenía forma de ganar!$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_OndrejIntro	I take POKéMON that are tough to begin\nwith and toughen them up even more.\pYou can help me!$	Elijo Pokémon fuertes y los\nhago aún más fuertes.\p¡Tú puedes ayudarme!$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_OndrejPost	How should I teach the most powerful\nof the Dragon-type moves…?$	¿Cómo enseño el movimiento\nde tipo Dragón más potente?$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_ValenciaDefeat	Your past… You’ve been through a lot…$	Tu pasado… Has vivido muchas cosas…$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_ValenciaIntro	I am a Psychic! I can see your past!$	¡Soy Médium! ¡Puedo ver tu pasado!$
+data/maps/SinnohVictoryRoad_B1F/scripts.inc::SinnohVictoryRoad_B1F_Text_ValenciaPost	Let me guess. Have you met any\nlegendary POKéMON?$	A ver si lo adivino. ¿Has visto\nalgún Pokémon legendario?$
 data/maps/SnowpointCity/scripts.inc::SnowpointCity_EventScript_SNPtSNOWPOINTNPCM_Text	You can see the temple from\nall over Snowpoint City.\pIts stone walls stand\nout against the snow.\pI'd love to take a look inside\nthe Snowpoint Temple.\pBut only very strong\nTrainers are allowed in.$	El templo se ve desde\ntodo Ciudad Puntaneva.\pSus muros de piedra\ndestacan contra la nieve.\pMe gustaría visitar\nel Templo Puntaneva.\pPero solo dejan entrar a\nEntrenadores muy fuertes.$
 data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_GreatTrainer	A great Trainer recognized by the\nPOKéMON League…\pI look forward to carrying someone like\nthat on this ship!$	Un gran Entrenador reconocido\npor la Liga Pokémon…\p¡Qué ganas de llevar\na alguien así en mi barco!$
 data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_LetsSetSail	Aye, aye, then! Let’s set sail!$	¡A la orden! ¡Zarpamos!$
@@ -2235,6 +2419,7 @@ src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_5	BRENNA	BRENNA
 src/data/trainers.party::TRAINER_SINNOH_ANTHONY	SCOTT	SCOTT
 src/data/trainers.party::TRAINER_SINNOH_ARCHIE	JUSTIN	JUSTIN
 src/data/trainers.party::TRAINER_SINNOH_ATSUSHI	JASON	JASON
+src/data/trainers.party::TRAINER_SINNOH_AURON	CARL	CARL
 src/data/trainers.party::TRAINER_SINNOH_AUSTINA	KELSEY	KELSEY
 src/data/trainers.party::TRAINER_SINNOH_AUTUMN	DIANA	DIANA
 src/data/trainers.party::TRAINER_SINNOH_BARNY	MITCHELL	MITCHELL
@@ -2271,9 +2456,11 @@ src/data/trainers.party::TRAINER_SINNOH_CAMERON_4	CATHERINE	CATHERINE
 src/data/trainers.party::TRAINER_SINNOH_CAMERON_5	MAYLENE	BREGA
 src/data/trainers.party::TRAINER_SINNOH_CAMRON	BELINDA	BELINDA
 src/data/trainers.party::TRAINER_SINNOH_CARLEE	THOMAS	THOMAS
+src/data/trainers.party::TRAINER_SINNOH_CAROL	WESLEY	WESLEY
 src/data/trainers.party::TRAINER_SINNOH_CAROLINA	SOPHIE	SOPHIE
 src/data/trainers.party::TRAINER_SINNOH_CAROLINE	RACHAEL	RACHAEL
 src/data/trainers.party::TRAINER_SINNOH_CARTER	DEREK	DEREK
+src/data/trainers.party::TRAINER_SINNOH_CEDRIC	COLTON	COLTON
 src/data/trainers.party::TRAINER_SINNOH_CELIA	ELENA	ELENA
 src/data/trainers.party::TRAINER_SINNOH_CHAD	NICK	NICK
 src/data/trainers.party::TRAINER_SINNOH_CHARLIE	GRUNT	RECLUTA
@@ -2281,11 +2468,14 @@ src/data/trainers.party::TRAINER_SINNOH_CHASE	CRAIG	CRAIG
 src/data/trainers.party::TRAINER_SINNOH_CHESTER	BJORN	BJORN
 src/data/trainers.party::TRAINER_SINNOH_CHIP	SIENA	SIENA
 src/data/trainers.party::TRAINER_SINNOH_CINDY_1	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_CINDY_5	BRYCE	BRYCE
+src/data/trainers.party::TRAINER_SINNOH_CINDY_6	MILES	MILES
 src/data/trainers.party::TRAINER_SINNOH_CLARENCE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_CLARISSA	LUC	LUC
 src/data/trainers.party::TRAINER_SINNOH_CLAUDE	BRYAN	BRYAN
 src/data/trainers.party::TRAINER_SINNOH_COLIN	SHAWN	SHAWN
 src/data/trainers.party::TRAINER_SINNOH_COLTON	JARED	JARED
+src/data/trainers.party::TRAINER_SINNOH_CONOR	HAYDEN	HAYDEN
 src/data/trainers.party::TRAINER_SINNOH_CORA	SKYLER	SKYLER
 src/data/trainers.party::TRAINER_SINNOH_DAISUKE	ZACH	ZACH
 src/data/trainers.party::TRAINER_SINNOH_DAISY	HARRISON	HARRISON
@@ -2307,16 +2497,20 @@ src/data/trainers.party::TRAINER_SINNOH_DOMINIK	TY & SUE	TY & SUE
 src/data/trainers.party::TRAINER_SINNOH_DONALD	JOSH	JOSH
 src/data/trainers.party::TRAINER_SINNOH_DONNY	LAURA	LAURA
 src/data/trainers.party::TRAINER_SINNOH_DOUGLAS	ERNEST	ERNEST
+src/data/trainers.party::TRAINER_SINNOH_DRAKE	LUCIAN	DELOS
 src/data/trainers.party::TRAINER_SINNOH_DREW	REINA	REINA
 src/data/trainers.party::TRAINER_SINNOH_DUDLEY	KATHERINE	KATHERINE
+src/data/trainers.party::TRAINER_SINNOH_DUNCAN	GABRIELLE	GABRIELLE
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_1	MAURICE	MAURICE
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_2	KENDAL	KENDAL
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_3	TYLER	TYLER
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_4	BRENDON	BRENDON
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_5	QUENTIN	QUENTIN
+src/data/trainers.party::TRAINER_SINNOH_DWAYNE	CRYSTAL	CRYSTAL
 src/data/trainers.party::TRAINER_SINNOH_ED	TYLER	TYLER
 src/data/trainers.party::TRAINER_SINNOH_EDDIE	SEBASTIAN	SEBASTIAN
 src/data/trainers.party::TRAINER_SINNOH_EDGAR	ROBERT	ROBERT
+src/data/trainers.party::TRAINER_SINNOH_EDMOND	PAIGE	PAIGE
 src/data/trainers.party::TRAINER_SINNOH_EDWARD	ALLISON	ALLISON
 src/data/trainers.party::TRAINER_SINNOH_ELIJAH	EMILY	EMILY
 src/data/trainers.party::TRAINER_SINNOH_ELLIOT_1	GRUNT	RECLUTA
@@ -2331,6 +2525,8 @@ src/data/trainers.party::TRAINER_SINNOH_GARRET	RICHARD	RICHARD
 src/data/trainers.party::TRAINER_SINNOH_GEORGE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GEORGIA	EVAN	EVAN
 src/data/trainers.party::TRAINER_SINNOH_GILBERT	KAHLIL	KAHLIL
+src/data/trainers.party::TRAINER_SINNOH_GINA_AND_MIA_1	OSCAR	OSCAR
+src/data/trainers.party::TRAINER_SINNOH_GLACIA	FLINT	FAUSTO
 src/data/trainers.party::TRAINER_SINNOH_GRACE	DILLON	DILLON
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_1	AXEL	AXEL
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_2	FERNANDO	FERNANDO
@@ -2364,8 +2560,11 @@ src/data/trainers.party::TRAINER_SINNOH_HELENE	KAYLEE	KAYLEE
 src/data/trainers.party::TRAINER_SINNOH_HERMAN	BRUCE	BRUCE
 src/data/trainers.party::TRAINER_SINNOH_HITOSHI	SEAN	SEAN
 src/data/trainers.party::TRAINER_SINNOH_HOPE	PHILLIP	PHILLIP
+src/data/trainers.party::TRAINER_SINNOH_HUDSON	LARRY	LARRY
+src/data/trainers.party::TRAINER_SINNOH_HUEY	AUBREE	AUBREE
 src/data/trainers.party::TRAINER_SINNOH_HUGH	KAITLYN	KAITLYN
 src/data/trainers.party::TRAINER_SINNOH_IMANI	ERIK	ERIK
+src/data/trainers.party::TRAINER_SINNOH_IRENE	TROY	TROY
 src/data/trainers.party::TRAINER_SINNOH_ISABELLA	JAMES	JAMES
 src/data/trainers.party::TRAINER_SINNOH_ISABEL_1	MEGHAN	MEGHAN
 src/data/trainers.party::TRAINER_SINNOH_ISABEL_2	DESTINY	DESTINY
@@ -2387,6 +2586,7 @@ src/data/trainers.party::TRAINER_SINNOH_JACOB	NATHANIEL	NATHANIEL
 src/data/trainers.party::TRAINER_SINNOH_JANI	OLIVIA	OLIVIA
 src/data/trainers.party::TRAINER_SINNOH_JASMINE	CALVIN	CALVIN
 src/data/trainers.party::TRAINER_SINNOH_JAYLEN	DALLAS	DALLAS
+src/data/trainers.party::TRAINER_SINNOH_JAZMYN	ZACHARIAH	ZACHARIAH
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_2	GRANT	GRANT
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_3	FANTINA	FANTINA
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_4	DONNY	DONNY
@@ -2398,10 +2598,16 @@ src/data/trainers.party::TRAINER_SINNOH_JERRY_2	BYRON	ACERÓN
 src/data/trainers.party::TRAINER_SINNOH_JERRY_3	DAVID	DAVID
 src/data/trainers.party::TRAINER_SINNOH_JERRY_4	JACKSON	JACKSON
 src/data/trainers.party::TRAINER_SINNOH_JERRY_5	GARY	GARY
+src/data/trainers.party::TRAINER_SINNOH_JESSICA_1	HANA	HANA
+src/data/trainers.party::TRAINER_SINNOH_JESSICA_2	MARIAH	MARIAH
+src/data/trainers.party::TRAINER_SINNOH_JESSICA_3	EDGAR	EDGAR
+src/data/trainers.party::TRAINER_SINNOH_JESSICA_4	CLINTON	CLINTON
+src/data/trainers.party::TRAINER_SINNOH_JESSICA_5	OMAR	OMAR
 src/data/trainers.party::TRAINER_SINNOH_JODY	JACK	JACK
 src/data/trainers.party::TRAINER_SINNOH_JOEY	NATALIE	NATALIE
 src/data/trainers.party::TRAINER_SINNOH_JOHANNA	CHRISTINE	CHRISTINE
 src/data/trainers.party::TRAINER_SINNOH_JOHNSON	KENDRICK	KENDRICK
+src/data/trainers.party::TRAINER_SINNOH_JONAS	RUBEN	RUBEN
 src/data/trainers.party::TRAINER_SINNOH_JONATHAN	NICOLE	NICOLE
 src/data/trainers.party::TRAINER_SINNOH_JOSH	JONATHON	JONATHON
 src/data/trainers.party::TRAINER_SINNOH_JOSHUA	DANNY	DANNY
@@ -2423,7 +2629,9 @@ src/data/trainers.party::TRAINER_SINNOH_KATE_AND_JOY	MARY	MARY
 src/data/trainers.party::TRAINER_SINNOH_KATIE	SHANNON	SHANNON
 src/data/trainers.party::TRAINER_SINNOH_KAYLA	DEAN	DEAN
 src/data/trainers.party::TRAINER_SINNOH_KAYLEE	TREY	TREY
+src/data/trainers.party::TRAINER_SINNOH_KAYLEY	MAXWELL	MAXWELL
 src/data/trainers.party::TRAINER_SINNOH_KEIRA	LINDSEY	LINDSEY
+src/data/trainers.party::TRAINER_SINNOH_KELVIN	ARMANDO	ARMANDO
 src/data/trainers.party::TRAINER_SINNOH_KEVIN	AVA & MATT	AVA & MATT
 src/data/trainers.party::TRAINER_SINNOH_KINDRA	JONATHAN	JONATHAN
 src/data/trainers.party::TRAINER_SINNOH_KIYO	HARRY	HARRY
@@ -2432,6 +2640,7 @@ src/data/trainers.party::TRAINER_SINNOH_KYLA	VINCENT	VINCENT
 src/data/trainers.party::TRAINER_SINNOH_LARRY	ALEX	ALEX
 src/data/trainers.party::TRAINER_SINNOH_LAUREL	LUTHER	LUTHER
 src/data/trainers.party::TRAINER_SINNOH_LEAH	DANIEL	DANIEL
+src/data/trainers.party::TRAINER_SINNOH_LEONARD	CASSANDRA	CASSANDRA
 src/data/trainers.party::TRAINER_SINNOH_LEONEL	ROMAN	ROMAN
 src/data/trainers.party::TRAINER_SINNOH_LEROY	HELEN	HELEN
 src/data/trainers.party::TRAINER_SINNOH_LILITH	LILITH	LILITH
@@ -2447,6 +2656,8 @@ src/data/trainers.party::TRAINER_SINNOH_MAKAYLA	EMANUEL	EMANUEL
 src/data/trainers.party::TRAINER_SINNOH_MARCEL	SARAH	SARAH
 src/data/trainers.party::TRAINER_SINNOH_MARK	RAUL	RAUL
 src/data/trainers.party::TRAINER_SINNOH_MARLENE	EMILIO	EMILIO
+src/data/trainers.party::TRAINER_SINNOH_MARLEY	BRITTNEY	BRITTNEY
+src/data/trainers.party::TRAINER_SINNOH_MARTHA	FRANCISCO	FRANCISCO
 src/data/trainers.party::TRAINER_SINNOH_MARY	MASON	MASON
 src/data/trainers.party::TRAINER_SINNOH_MATT	ANTHONY	ANTHONY
 src/data/trainers.party::TRAINER_SINNOH_MATTHEW	NATHAN	NATHAN
@@ -2462,12 +2673,23 @@ src/data/trainers.party::TRAINER_SINNOH_MIGUEL_3	TIERA	TIERA
 src/data/trainers.party::TRAINER_SINNOH_MIGUEL_4	FORREST	FORREST
 src/data/trainers.party::TRAINER_SINNOH_MIGUEL_5	JERRY	JERRY
 src/data/trainers.party::TRAINER_SINNOH_MISSY	KATELYN	KATELYN
+src/data/trainers.party::TRAINER_SINNOH_MIU_AND_YUKI	MIRANDA	MIRANDA
 src/data/trainers.party::TRAINER_SINNOH_MOLLIE	SHELLEY	SHELLEY
 src/data/trainers.party::TRAINER_SINNOH_MYLES	REBECCA	REBECCA
+src/data/trainers.party::TRAINER_SINNOH_NANCY	RICARDO	RICARDO
 src/data/trainers.party::TRAINER_SINNOH_NAOMI	HANNAH	HANNAH
 src/data/trainers.party::TRAINER_SINNOH_NED	RONALD	RONALD
 src/data/trainers.party::TRAINER_SINNOH_NICOLAS_1	VOLKNER	LECTRO
+src/data/trainers.party::TRAINER_SINNOH_NICOLAS_2	AARON	ALECRÁN
+src/data/trainers.party::TRAINER_SINNOH_NICOLAS_3	BERTHA	GAIA
+src/data/trainers.party::TRAINER_SINNOH_NICOLAS_4	FLINT	FAUSTO
+src/data/trainers.party::TRAINER_SINNOH_NICOLAS_5	LUCIAN	DELOS
 src/data/trainers.party::TRAINER_SINNOH_NIKKI	IVAN	IVAN
+src/data/trainers.party::TRAINER_SINNOH_NOB_1	KENDRA	KENDRA
+src/data/trainers.party::TRAINER_SINNOH_NOB_2	AUTUMN	AUTUMN
+src/data/trainers.party::TRAINER_SINNOH_NOB_3	JOE	JOE
+src/data/trainers.party::TRAINER_SINNOH_NOB_4	WILLIE	WILLIE
+src/data/trainers.party::TRAINER_SINNOH_NOB_5	BRENDEN	BRENDEN
 src/data/trainers.party::TRAINER_SINNOH_NOLAN	DEVON	DEVON
 src/data/trainers.party::TRAINER_SINNOH_NOLEN	ZAC & JEN	ZAC & JEN
 src/data/trainers.party::TRAINER_SINNOH_OWEN	JENNA	JENNA
@@ -2477,9 +2699,11 @@ src/data/trainers.party::TRAINER_SINNOH_PAUL	SHELTIN	SHELTIN
 src/data/trainers.party::TRAINER_SINNOH_PAULA	MIGUEL	MIGUEL
 src/data/trainers.party::TRAINER_SINNOH_PERRY	MARIA	MARIA
 src/data/trainers.party::TRAINER_SINNOH_PHIL	EDWARD	EDWARD
+src/data/trainers.party::TRAINER_SINNOH_PHOEBE	BERTHA	GAIA
 src/data/trainers.party::TRAINER_SINNOH_PRESLEY	ANDREA	ANDREA
 src/data/trainers.party::TRAINER_SINNOH_QUINCY	PAUL	PAUL
 src/data/trainers.party::TRAINER_SINNOH_RACHEL	HARLEY	HARLEY
+src/data/trainers.party::TRAINER_SINNOH_REYNA	JAMIE	JAMIE
 src/data/trainers.party::TRAINER_SINNOH_RICHARD	TERI & TIA	TERI & TIA
 src/data/trainers.party::TRAINER_SINNOH_RICKY_1	HOLDEN	HOLDEN
 src/data/trainers.party::TRAINER_SINNOH_RICKY_2	CONRAD	CONRAD
@@ -2508,10 +2732,16 @@ src/data/trainers.party::TRAINER_SINNOH_SHELBY_2	LIV AND LI	LIV Y LIZ
 src/data/trainers.party::TRAINER_SINNOH_SHELLY_SEAFLOOR_CAVERN	AUSTIN	AUSTIN
 src/data/trainers.party::TRAINER_SINNOH_SHELLY_WEATHER_INSTITUTE	LAUREN	LAUREN
 src/data/trainers.party::TRAINER_SINNOH_SHIRLEY	JENNIFER	JENNIFER
+src/data/trainers.party::TRAINER_SINNOH_SIDNEY	AARON	ALECRÁN
 src/data/trainers.party::TRAINER_SINNOH_SIENNA	COLE	COLE
 src/data/trainers.party::TRAINER_SINNOH_SIMON	ZACKARY	ZACKARY
 src/data/trainers.party::TRAINER_SINNOH_SPENCER	PATRICK	PATRICK
 src/data/trainers.party::TRAINER_SINNOH_STAN	BRIAN	BRIAN
+src/data/trainers.party::TRAINER_SINNOH_STEVE_1	VALENCIA	VALENCIA
+src/data/trainers.party::TRAINER_SINNOH_STEVE_2	MICAH	MICAH
+src/data/trainers.party::TRAINER_SINNOH_STEVE_3	BRANDI	BRANDI
+src/data/trainers.party::TRAINER_SINNOH_STEVE_4	DESIREE	DESIREE
+src/data/trainers.party::TRAINER_SINNOH_STEVE_5	LANDON	LANDON
 src/data/trainers.party::TRAINER_SINNOH_SUSIE	BRETT	BRETT
 src/data/trainers.party::TRAINER_SINNOH_TAKASHI	LUKE	LUKE
 src/data/trainers.party::TRAINER_SINNOH_TALIA	PHILIP	PHILIP
@@ -2522,6 +2752,7 @@ src/data/trainers.party::TRAINER_SINNOH_TASHA	CODY	CODY
 src/data/trainers.party::TRAINER_SINNOH_TAYLOR	TRAVIS	TRAVIS
 src/data/trainers.party::TRAINER_SINNOH_TED	CURTIS	CURTIS
 src/data/trainers.party::TRAINER_SINNOH_TERRY	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_THALIA_1	HENRY	HENRY
 src/data/trainers.party::TRAINER_SINNOH_THOMAS	SABRINA	SABRINA
 src/data/trainers.party::TRAINER_SINNOH_TIMMY	LOGAN	LOGAN
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_1	OLIVER	OLIVER
@@ -2530,6 +2761,11 @@ src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_3	KIRBY	KIRBY
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_4	REBEKAH	REBEKAH
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_5	MIKE AND N	MIKE AND N
 src/data/trainers.party::TRAINER_SINNOH_TOMMY	DARIUS	DARIUS
+src/data/trainers.party::TRAINER_SINNOH_TONY_1	EDDIE	EDDIE
+src/data/trainers.party::TRAINER_SINNOH_TONY_2	TERRELL	TERRELL
+src/data/trainers.party::TRAINER_SINNOH_TONY_3	ARTHUR	ARTHUR
+src/data/trainers.party::TRAINER_SINNOH_TONY_4	CLARICE	CLARICE
+src/data/trainers.party::TRAINER_SINNOH_TONY_5	DEANDRE	DEANDRE
 src/data/trainers.party::TRAINER_SINNOH_TRAVIS	MADELINE	MADELINE
 src/data/trainers.party::TRAINER_SINNOH_VALERIE_1	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_VALERIE_2	GRUNT	RECLUTA
@@ -2557,6 +2793,11 @@ src/data/trainers.party::TRAINER_SINNOH_WILTON_2	REGINALD	REGINALD
 src/data/trainers.party::TRAINER_SINNOH_WILTON_3	TERRY	TERRY
 src/data/trainers.party::TRAINER_SINNOH_WILTON_4	ANA	ANA
 src/data/trainers.party::TRAINER_SINNOH_WILTON_5	PARKER	PARKER
+src/data/trainers.party::TRAINER_SINNOH_WINSTON_1	SYDNEY	SYDNEY
+src/data/trainers.party::TRAINER_SINNOH_WINSTON_2	CLAYTON	CLAYTON
+src/data/trainers.party::TRAINER_SINNOH_WINSTON_3	AL AND KAY	AL AND KAY
+src/data/trainers.party::TRAINER_SINNOH_WINSTON_4	JO AND PAT	JO AND PAT
+src/data/trainers.party::TRAINER_SINNOH_WINSTON_5	ONDREJ	ONDREJ
 src/data/trainers.party::TRAINER_SINNOH_YASU	ETHAN	ETHAN
 src/data/trainers.party::TRAINER_SINNOH_YUJI	LOUIS	LOUIS
 src/data/trainers.party::TRAINER_SINNOH_ZANDER	LIV & LIZ	LIV Y LIZ

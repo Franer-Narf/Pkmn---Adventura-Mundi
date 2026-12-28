@@ -559,4 +559,11 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCE6C14BF, // MtCoronet_4F_Room1:30,25, bit 191
     0xCE8A02A0, // SnowpointTemple_B2F:5,10, bit 160
     0xCE8A04A1, // SnowpointTemple_B2F:10,13, bit 161
+    0xCE9C1EC0, // SinnohVictoryRoad_2F:9,36, bit 192
+    0xCE9C36C1, // SinnohVictoryRoad_2F:15,16, bit 193
+    0xCE9C38C2, // SinnohVictoryRoad_2F:16,19, bit 194
+    0xCE9C3AC3, // SinnohVictoryRoad_2F:17,19, bit 195
+    0xCE9C3CC4, // SinnohVictoryRoad_2F:5,34, bit 196
+    0xCE9C3EC5, // SinnohVictoryRoad_2F:41,31, bit 197
+    0xCE9C40C6, // SinnohVictoryRoad_2F:9,10, bit 198
 };

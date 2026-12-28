@@ -62,10 +62,10 @@
 {&gTileset_SinnohCelestic, 0x287, 0x3FF}, // stubble on the ground beside it
 {&gTileset_SinnohCelestic, 0x28E, 0x3FE}, // stubble on the ground beside it
 {&gTileset_SinnohCelestic, 0x28F, 0x3FD}, // stubble on the ground beside it
-{&gTileset_SinnohGeneral, 0x00D, 0x1FB}, // stubble on pokefirered
+{&gTileset_SinnohGeneral, 0x00D, 0x1F8}, // stubble on pokefirered
 {&gTileset_SinnohGeneral, 0x015, 0x1F9}, // stubble on the ground beside it
-{&gTileset_SinnohGeneral, 0x1C6, 0x1FA}, // stubble on the ground plain grass grows on
-{&gTileset_SinnohGeneral, 0x1C7, 0x1F8}, // stubble on the ground plain grass grows on
+{&gTileset_SinnohGeneral, 0x1C6, 0x1F5}, // stubble on the ground plain grass grows on
+{&gTileset_SinnohGeneral, 0x1C7, 0x1F4}, // stubble on the ground plain grass grows on
 {&gTileset_SinnohJubilife, 0x35D, 0x3FF}, // stubble on the field under it
 {&gTileset_SinnohMauville, 0x3A7, 0x3FF}, // stubble on the field under it
 {&gTileset_SinnohRustboro, 0x2C0, 0x368}, // stubble on the ground plain grass grows on

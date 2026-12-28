@@ -512,6 +512,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohSkier
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohIceRock;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonRegigigas;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCandice;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonShaymin;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMarley;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohAaron;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBertha;
 // END tools/sinnoh personajes-extern
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
 // BEGIN tools/sinnoh personajes
@@ -589,6 +593,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_ICE_ROCK] = &gObjectEventGraphicsInfo_SinnohIceRock,
     [OBJ_EVENT_GFX_SINNOH_MON_REGIGIGAS] = &gObjectEventGraphicsInfo_SinnohMonRegigigas,
     [OBJ_EVENT_GFX_SINNOH_CANDICE] = &gObjectEventGraphicsInfo_SinnohCandice,
+    [OBJ_EVENT_GFX_SINNOH_MON_SHAYMIN] = &gObjectEventGraphicsInfo_SinnohMonShaymin,
+    [OBJ_EVENT_GFX_SINNOH_MARLEY] = &gObjectEventGraphicsInfo_SinnohMarley,
+    [OBJ_EVENT_GFX_SINNOH_AARON] = &gObjectEventGraphicsInfo_SinnohAaron,
+    [OBJ_EVENT_GFX_SINNOH_BERTHA] = &gObjectEventGraphicsInfo_SinnohBertha,
 // END tools/sinnoh personajes
 #include "../player_outfits/object_graphics_pointers.h"
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,

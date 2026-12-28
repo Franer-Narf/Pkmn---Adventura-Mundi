@@ -308,7 +308,27 @@
     "SnowpointCity_PokemonCenter_1F",
     "SnowpointCity_Mart",
     "SnowpointCity_Gym_1F",
-    "SnowpointCity_Gym_B1F"
+    "SnowpointCity_Gym_B1F",
+    "PokmonLeague",
+    "Route223",
+    "Route224",
+    "FlowerParadise",
+    "SeabreakPath_North",
+    "SeabreakPath_South",
+    "SinnohVictoryRoad_1F",
+    "SinnohVictoryRoad_2F",
+    "SinnohVictoryRoad_B1F",
+    "SinnohVictoryRoad_1F_Room1",
+    "SinnohVictoryRoad_1F_Room2",
+    "SinnohVictoryRoad_1F_Room3",
+    "PokemonLeague_SouthPokemonCenter_1F",
+    "PokemonLeague_AaronRoom",
+    "PokemonLeague_BerthaRoom",
+    "PokemonLeague_FlintRoom",
+    "PokemonLeague_LucianRoom",
+    "PokemonLeague_ChampionRoom",
+    "PokemonLeague_HallOfFameRoom",
+    "PokemonLeague_NorthPokemonCenter_1F"
   ],
   "pending": {
     "SandgemTown": [
@@ -320,9 +340,6 @@
     ],
     "HearthomeCity": [
       "puerta 4: MAP_LILYCOVE_CITY_CONTEST_LOBBY"
-    ],
-    "SunyshoreCity": [
-      "borde up: MAP_ROUTE223"
     ]
   },
   "specials": {
@@ -568,7 +585,40 @@
     "TRAINER_SINNOH_ANNA_AND_MEG_4: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
     "TRAINER_SINNOH_ANNA_AND_MEG_5: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F -> Cooltrainer F",
     "TRAINER_SINNOH_MIGUEL_1: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
-    "TRAINER_SINNOH_KATELYN_5: TRAINER_PIC_SINNOH_LEADER_CANDICE -> Leader Roxanne"
+    "TRAINER_SINNOH_KATELYN_5: TRAINER_PIC_SINNOH_LEADER_CANDICE -> Leader Roxanne",
+    "TRAINER_SINNOH_JONAS: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_KAYLEY: TRAINER_PIC_SINNOH_PSYCHIC_M -> Psychic M",
+    "TRAINER_SINNOH_MARLEY: TRAINER_PIC_SINNOH_PSYCHIC_F -> Psychic F",
+    "TRAINER_SINNOH_REYNA: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_HUDSON: TRAINER_PIC_SINNOH_RUIN_MANIAC -> Ruin Maniac",
+    "TRAINER_SINNOH_CONOR: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_CINDY_5: TRAINER_PIC_SINNOH_PSYCHIC_M -> Psychic M",
+    "TRAINER_SINNOH_JESSICA_1: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_JESSICA_2: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_JESSICA_4: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_JESSICA_5: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_WINSTON_1: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_WINSTON_5: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_STEVE_1: TRAINER_PIC_SINNOH_PSYCHIC_F -> Psychic F",
+    "TRAINER_SINNOH_THALIA_1: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_STEVE_2: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_STEVE_3: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_STEVE_4: TRAINER_PIC_SINNOH_PSYCHIC_F -> Psychic F",
+    "TRAINER_SINNOH_STEVE_5: TRAINER_PIC_SINNOH_PSYCHIC_M -> Psychic M",
+    "TRAINER_SINNOH_TONY_3: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_TONY_4: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_TONY_5: TRAINER_PIC_SINNOH_PSYCHIC_M -> Psychic M",
+    "TRAINER_SINNOH_NOB_1: TRAINER_PIC_SINNOH_PSYCHIC_F -> Psychic F",
+    "TRAINER_SINNOH_NOB_2: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_NOB_3: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_SIDNEY: TRAINER_PIC_SINNOH_ELITE_FOUR_AARON -> Elite Four Sidney",
+    "TRAINER_SINNOH_NICOLAS_2: TRAINER_PIC_SINNOH_ELITE_FOUR_AARON -> Elite Four Sidney",
+    "TRAINER_SINNOH_PHOEBE: TRAINER_PIC_SINNOH_ELITE_FOUR_BERTHA -> Elite Four Phoebe",
+    "TRAINER_SINNOH_NICOLAS_3: TRAINER_PIC_SINNOH_ELITE_FOUR_BERTHA -> Elite Four Phoebe",
+    "TRAINER_SINNOH_GLACIA: TRAINER_PIC_SINNOH_ELITE_FOUR_FLINT -> Elite Four Sidney",
+    "TRAINER_SINNOH_NICOLAS_4: TRAINER_PIC_SINNOH_ELITE_FOUR_FLINT -> Elite Four Sidney",
+    "TRAINER_SINNOH_DRAKE: TRAINER_PIC_SINNOH_ELITE_FOUR_LUCIAN -> Elite Four Sidney",
+    "TRAINER_SINNOH_NICOLAS_5: TRAINER_PIC_SINNOH_ELITE_FOUR_LUCIAN -> Elite Four Sidney"
   ],
   "texts": {
     "TwinleafTown": [

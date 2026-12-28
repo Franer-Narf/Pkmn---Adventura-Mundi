@@ -2656,4 +2656,34 @@ const struct Tileset gTileset_SinnohSootopolisGym =
     TILESET_METATILES(gMetatiles_SootopolisGym, gMetatileAttributes_SootopolisGym),
     .callback = InitTilesetAnim_SootopolisGym,
 };
+
+const struct Tileset gTileset_SinnohEverGrande =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohEverGrande,
+    .palettes = gTilesetPalettes_SinnohEverGrande,
+    TILESET_METATILES(gMetatiles_SinnohEverGrande, gMetatileAttributes_SinnohEverGrande),
+    .callback = InitTilesetAnim_EverGrande,
+};
+
+const struct Tileset gTileset_SinnohEliteFour =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EliteFour,
+    .palettes = gTilesetPalettes_EliteFour,
+    TILESET_METATILES(gMetatiles_EliteFour, gMetatileAttributes_EliteFour),
+    .callback = InitTilesetAnim_EliteFour,
+};
+
+const struct Tileset gTileset_SinnohCableClub =
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CableClub,
+    .palettes = gTilesetPalettes_CableClub,
+    TILESET_METATILES(gMetatiles_CableClub, gMetatileAttributes_CableClub),
+    .callback = NULL,
+};
 // END tools/sinnoh tilesets

@@ -591,6 +591,22 @@
       "y": 46,
       "respawn_map": "MAP_SNOWPOINT_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SNOWPOINT_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_POKEMON_LEAGUE_SOUTH_POKEMON_CENTER_1F",
+      "map": "MAP_POKMON_LEAGUE",
+      "x": 11,
+      "y": 59,
+      "respawn_map": "MAP_POKEMON_LEAGUE_SOUTH_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_POKEMON_LEAGUE_SOUTH_POKEMON_CENTER_1F_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_POKEMON_LEAGUE_NORTH",
+      "map": "MAP_POKMON_LEAGUE",
+      "x": 16,
+      "y": 14,
+      "respawn_map": "MAP_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F_LEAGUE_NURSE"
     }
   ]
 }

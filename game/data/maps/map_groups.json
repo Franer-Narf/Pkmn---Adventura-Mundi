@@ -107,7 +107,8 @@
     "gMapGroup_SinnohIndoorWest",
     "gMapGroup_SinnohIndoorCentre",
     "gMapGroup_SinnohIndoorEast",
-    "gMapGroup_SinnohIndoorNorth"
+    "gMapGroup_SinnohIndoorNorth",
+    "gMapGroup_SinnohIndoorLeague"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1521,7 +1522,10 @@
     "SnowpointCity",
     "Route216",
     "Route217",
-    "AcuityLakefront"
+    "AcuityLakefront",
+    "PokmonLeague",
+    "Route223",
+    "Route224"
   ],
   "gMapGroup_SinnohSpecialAreas": [
     "LakeVerity",
@@ -1597,7 +1601,16 @@
     "SnowpointTemple_B3F",
     "SnowpointTemple_B4F",
     "SnowpointTemple_B5F",
-    "IcebergRuins"
+    "IcebergRuins",
+    "FlowerParadise",
+    "SeabreakPath_North",
+    "SeabreakPath_South",
+    "SinnohVictoryRoad_1F",
+    "SinnohVictoryRoad_2F",
+    "SinnohVictoryRoad_B1F",
+    "SinnohVictoryRoad_1F_Room1",
+    "SinnohVictoryRoad_1F_Room2",
+    "SinnohVictoryRoad_1F_Room3"
   ],
   "gMapGroup_SinnohIndoorWest": [
     "TwinleafTown_MainHouse_1F",
@@ -1799,5 +1812,15 @@
     "SnowpointCity_Mart",
     "SnowpointCity_Gym_1F",
     "SnowpointCity_Gym_B1F"
+  ],
+  "gMapGroup_SinnohIndoorLeague": [
+    "PokemonLeague_SouthPokemonCenter_1F",
+    "PokemonLeague_AaronRoom",
+    "PokemonLeague_BerthaRoom",
+    "PokemonLeague_FlintRoom",
+    "PokemonLeague_LucianRoom",
+    "PokemonLeague_ChampionRoom",
+    "PokemonLeague_HallOfFameRoom",
+    "PokemonLeague_NorthPokemonCenter_1F"
   ]
 }

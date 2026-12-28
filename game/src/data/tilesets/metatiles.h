@@ -748,4 +748,8 @@ const u16 gMetatileAttributes_SinnohVeilstoneDepartmentStore[] = INCBIN_U16("dat
 const u16 gMetatiles_SinnohPastoriaCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/metatiles.bin");
 
 const u16 gMetatileAttributes_SinnohPastoriaCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohEverGrande[] = INCBIN_U16("data/tilesets/secondary/sinnoh_ever_grande/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohEverGrande[] = INCBIN_U16("data/tilesets/secondary/sinnoh_ever_grande/metatile_attributes.bin");
 // END tools/sinnoh tilesets
