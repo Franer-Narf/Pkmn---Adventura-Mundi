@@ -152,7 +152,7 @@ La experiencia elegida por Franer está en el juego. La revisión intensa de la 
 
 ## 2.5 · Más encuentros y diálogos con los ayudantes
 
-Hechos en la rama `romance-2.5`, que ya incluye `regio-2.5`, para los seis ayudantes y los dos nombres propios, con los seis sitios nuevos de Regio y de la casa. Los textos de Maya y León también están, sin activar. Faltan sus dibujos, trajes y equipos, los lugares de Sinnoh, que dependen de sus mapas, y la prueba de Franer en partida. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+Hechos en la rama `romance-2.5`, que ya incluye `regio-2.5`, para los seis ayudantes y los dos nombres propios, con los seis sitios nuevos de Regio y de la casa. Los textos de Maya y León también están, sin activar. Faltan sus dibujos, trajes y equipos, los otros cuatro lugares de Sinnoh, que dependen de sus mapas, y la prueba de Franer en partida. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## Encuentros con los ayudantes de los profesores
 

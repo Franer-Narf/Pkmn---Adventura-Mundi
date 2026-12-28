@@ -22,7 +22,7 @@ Son personajes muy jóvenes. El guion se queda en el cariño, los nervios y las 
 
 ## Cómo se juega
 
-1. **Tras la Liga de Hoenn** empiezan los encuentros. Cuando toca uno, la persona espera en el siguiente de los 21 lugares que se visite: Ruta 104, Pueblo Verdegal, Pueblo Azuliza, Ciudad Algaria, Ruta 1, Ruta 25, Isla Canela, Playa Tesoro, Ruta 30, Parque Nacional, Pueblo Azalea, Ruta 39 y los nueve de la [2.5](#más-encuentros-y-diálogos-en-la-25). Nunca repite el último lugar.
+1. **Tras la Liga de Hoenn** empiezan los encuentros. Cuando toca uno, la persona espera en el siguiente de los 23 lugares que se visite: Ruta 104, Pueblo Verdegal, Pueblo Azuliza, Ciudad Algaria, Ruta 1, Ruta 25, Isla Canela, Playa Tesoro, Ruta 30, Parque Nacional, Pueblo Azalea, Ruta 39 y los once de la [2.5](#más-encuentros-y-diálogos-en-la-25). Nunca repite el último lugar.
 2. **En cada encuentro** saluda, habla de algo suyo y hace una de tres cosas al azar: charlar, dar un regalo o proponer un combate, que se puede rechazar. Si se pierde el combate, el equipo se cura y no se vuelve al Centro Pokémon.
 3. **En la primera visita a Pueblo Paleta**, el ayudante de Hoenn presenta al de Kanto. Regalan una Lujo Ball.
 4. **En Pueblo Primavera, tras la Liga de Kanto**, aparece el ayudante de Johto. Da un Cascabel Alivio y un paquete de mamá con la **Pulsera Gemela**.
@@ -59,7 +59,9 @@ Puntos A06, A07, A08, A09 y A17 de la 2.5. Franer aprobó la propuesta entera el
 - **Doce sitios en Regio, en vez de seis.** Con la [casa nueva](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco) se añaden la playa y el comedor, para cualquier pareja, y la cima, el huerto, el sofá y el dormitorio principal, solo para casados. La propuesta reservaba a los casados solo el dormitorio. Los otros tres se suman porque sus saludos hablan de la petición o de vivir juntos.
 - **Sin marinero en Regio.** Los textos que lo nombraban dicen ahora que la persona ha venido en barco desde Ciudad Calagua, o hablan del barco propio del jugador.
 
-Quedan para cuando estén sus mapas seis lugares de Sinnoh. Sus saludos ya están escritos. Maya y León tienen los textos escritos, pero aún no aparecen.
+- **Sinnoh.** Los dos primeros lugares son Pueblo Aromaflor, junto a las flores, y Lago Veraz, en la orilla.
+
+Quedan para cuando estén sus mapas Ciudad Corazón, Pueblo Sosiego, Ciudad Puntaneva y Ciudad Marina. Sus saludos ya están escritos. Maya y León tienen los textos escritos, pero aún no aparecen.
 
 **Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena, sus dibujos, sus equipos y sus trajes de boda, que Franer verá antes de que entren. Mientras tanto, sus columnas en `sGraphics`, `sWeddingGraphics` y `sBattles` solo guardan el sitio.
 
@@ -72,7 +74,7 @@ Cómo está hecho:
 
 | Comprobación | ROM inglesa | ROM española |
 |---|---|---|
-| `places`: los 21 lugares, su paleta, la charla y el siguiente encuentro | 189/189 con chico y con chica | 189/189 con chico y con chica |
+| `places`: los 23 lugares, su paleta, la charla y el siguiente encuentro | 207/207 con chico y con chica | 207/207 con chico y con chica |
 | `rounds`: cantidades, orden, ninguna repetición, noche, lluvia y vuelta | 22/22 con chico y con chica | 22/22 con chico y con chica |
 | `bracelet`: de la pulsera a la pareja en la isla | 108/108 con chico y con chica | 108/108 con chico |
 | `wedding`: las bodas | 175/175 con chico y con chica | 175/175 con chico y con chica |
@@ -84,13 +86,14 @@ Cómo está hecho:
 | `validate-host.py`, `VerifyPrivateIsland.py` y exclusión de Arceus | 45/45, PASS y PASS | PASS la última |
 | Con la casa nueva de Regio: `wedding`, que ahora pasa por los doce sitios, y `bracelet`, que comprueba que los cuatro de casados no salen antes | 300/300 y 138/138 con chico y con chica | 300/300 con chico y con chica, y 138/138 con chica |
 | También con Regio: los demás escenarios | `places`, `rounds`, `variant`, `gate`, `actions`, `nobody`, `egg`, `pallet`, `newbark` y `oldsave`, pasan | `places`, `rounds` y `variant`, pasan |
+| `Companions.lua` completa sobre `sinnoh-2.5` ya unida (`a1eee550`), escenario por escenario | 1.536/1.536 entre chico y chica | No repetida |
 | Prueba suelta: la pareja en el huerto con seis Pokémon paseando | Sin choques ni fallos de color | No repetida |
 | Casa, huerto y barco: `PrivateIslandHome`, con una partida guardada en el huerto antes de este cambio, y los otros diez recorridos | 151/151, y pasan todos | No repetidos |
 | `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `check.py`, `widths.py`, `ValidateTextWidth.py` y exclusión de Arceus | PASS | PASS |
 
 Sin comprobar: una partida real de una versión anterior, y la opinión de una persona sobre los textos dentro del juego.
 
-Con Regio y los primeros mapas de Sinnoh unidos, la ROM inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM.
+Con Regio y los primeros mapas de Sinnoh unidos, la ROM inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM. Con los mapas del oeste de Sinnoh y los dos lugares nuevos, 24.020.716 B y 24.116.676 B, con 241.216 B de EWRAM.
 
 ## Versión con nombre propio
 
