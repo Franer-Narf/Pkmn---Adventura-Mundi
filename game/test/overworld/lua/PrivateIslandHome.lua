@@ -279,6 +279,14 @@ local function continue()
     x, y = F.pos()
     F.check(name .. ": a save on the floor stays in place", B.saveContinue() and at(floor, x, y))
   end
+
+  -- The garden had no characters before the partner could wait there.
+  local TEMPLATE = 3988 -- SaveBlock1.objectEventTemplates
+  F.check("stands in the garden", place(GARDEN, 4, 5) and F.r8(F.sb1() + TEMPLATE) == 1)
+  for i = 0, 23 do F.w8(F.sb1() + TEMPLATE + i, 0) end
+  F.check("a garden save without the partner's template continues", B.saveContinue() and at(GARDEN, 4, 5))
+  F.check("and gets it back", F.r8(F.sb1() + TEMPLATE) == 1)
+  F.shot("garden-old-save")
 end
 
 local function views()

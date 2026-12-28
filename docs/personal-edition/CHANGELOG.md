@@ -1,3 +1,11 @@
+## 2.5 · Obediencia desde la primera medalla
+
+Todos los Pokémon obedecen siempre hasta ganar la primera medalla, sea de la región que sea. Desde entonces obedecen según su amistad, igual que en la v2.4. [Informe y pruebas](OBEDIENCIA.md)
+
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+Los ayudantes aparecen cada 1 a 3 días del juego y en nueve lugares más de Hoenn, Kanto y Johto. En Regio, la pareja pasa de seis sitios a doce, con la playa, la cima, el huerto, el comedor, el sofá y el dormitorio. Cada uno tiene el triple de conversaciones de amistad, de pareja y de casados, que no se repiten hasta haberlas oído todas, y frases para la noche, la lluvia y la vuelta de un viaje. Lo que hace falta para la pulsera, el atardecer y la boda no cambia. «censurada» habla ya con su propia voz. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
 La isla queda en alto y solo se entra al mar por la playa del sur. La casa tiene siete estancias: planta baja, pasillo, dormitorio principal con baño, habitaciones de niños, niñas e invitados y baño común, con muro y árboles alrededor. En el embarcadero hay un barco blanco propio que lleva gratis a los puertos visitados. Al salir surfeando entre las boyas se pregunta adónde ir. Regio aparece en el mapa de Vuelo tras la primera visita. No cambia el formato de guardado. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)

@@ -83,3 +83,107 @@ static const struct SpriteFrameImage sPicTable_SinnohMonPikachu[] = {
 static const struct SpriteFrameImage sPicTable_SinnohBugCatcher[] = {
     overworld_ascending_frames(gObjectEventPic_SinnohBugCatcher, 2, 4),
 };
+
+static const struct SpriteFrameImage sPicTable_SinnohWorker[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohWorker, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonMachop[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonMachop, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohBreederF[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohBreederF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonPsyduck[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonPsyduck, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohAromaLady[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohAromaLady, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohCyclistM[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohCyclistM, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohCollector[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohCollector, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonDrifloon[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonDrifloon, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohCheryl[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohCheryl, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohPsychicF[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohPsychicF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohPsychicM[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohPsychicM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohGardenia[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohGardenia, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMossRock[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMossRock, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohRiley[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohRiley, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonCresselia[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonCresselia, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonDarkrai[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonDarkrai, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohRoark[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohRoark, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohRuinManiac[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohRuinManiac, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMira[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMira, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohPoliceman[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohPoliceman, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohByron[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohByron, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohGentleman[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohGentleman, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonBuneary[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonBuneary, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohLucian[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohLucian, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohScientistF[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohScientistF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohLady[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohLady, 2, 4),
+};

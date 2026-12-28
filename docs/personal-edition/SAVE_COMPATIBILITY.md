@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+El guardado v17 no cambia. Se leen las medallas que la partida ya guarda. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
 El guardado v17 no cambia de tamaño ni de posiciones. Se usa la marca `0xDEC`, que estaba libre. Los cinco mapas nuevos van al final de su grupo y de la lista de diseños. Con 17 partidas creadas en la versión anterior dentro de la isla, la casa, la parcela y el mar, todas continúan en una casilla válida. Sin comprobar con una partida real. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
@@ -65,6 +69,10 @@ El guardado v16/AMND no cambia y no se usan variables ni marcas. Una partida ant
 ## Nivel de los entrenadores
 
 El guardado v16/AMND no cambia. El nivel se calcula al empezar cada combate y no se guarda. [Informe](NIVEL_ENTRENADORES.md)
+
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+El guardado v16/AMND no cambia. Se usa una variable más, `0x40B8`, que estaba libre y vale cero en las partidas anteriores: la pareja, la etapa y las conversaciones ya oídas se conservan, y las nuevas empiezan desde el principio. El encuentro que ya tenía fecha la mantiene. Los nueve mapas y el huerto de la casa, con un personaje más, reciben su plantilla al continuar. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## Encuentros con los ayudantes de los profesores
 

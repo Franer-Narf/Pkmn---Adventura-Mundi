@@ -455,6 +455,21 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_CHAMPION_JOHTO] =       { _("CHAMPION"), 25, BALL_ULTRA },
     [TRAINER_CLASS_ELITE_FOUR_JOHTO] =     { _("ELITE FOUR"), 25, BALL_ULTRA },
     [TRAINER_CLASS_RIVAL_JOHTO] =          { _("{PKMN} TRAINER"), 15 },
+    [TRAINER_CLASS_CYCLIST] =              { _("CYCLIST"), 8, BALL_FAST },
+    [TRAINER_CLASS_ARTIST] =               { _("ARTIST"), 10 },
+    [TRAINER_CLASS_COWGIRL] =              { _("COWGIRL"), 6 },
+    [TRAINER_CLASS_JOGGER] =               { _("JOGGER"), 4, BALL_FAST },
+    [TRAINER_CLASS_POKE_KID] =             { _("POKé KID"), 2 },
+    [TRAINER_CLASS_DOUBLE_TEAM] =          { _("DOUBLE TEAM"), 15, BALL_ULTRA },
+    [TRAINER_CLASS_VETERAN] =              { _("VETERAN"), 20, BALL_ULTRA },
+    [TRAINER_CLASS_BELLE_AND_PA] =         { _("BELLE & PA"), 10 },
+    [TRAINER_CLASS_RANCHER] =              { _("RANCHER"), 10 },
+    [TRAINER_CLASS_SOCIALITE] =            { _("SOCIALITE"), 50, BALL_LUXURY },
+    [TRAINER_CLASS_POLICEMAN] =            { _("POLICEMAN"), 10 },
+    [TRAINER_CLASS_PI] =                   { _("P.I."), 10 },
+    [TRAINER_CLASS_SKIER] =                { _("SKIER"), 8 },
+    [TRAINER_CLASS_WORKER] =               { _("WORKER"), 10, BALL_HEAVY },
+    [TRAINER_CLASS_MAID] =                 { _("MAID"), 10 },
 };
 
 static const u8 sTrainerClassNameFemale[] = _("{PKMN} TRAINER");

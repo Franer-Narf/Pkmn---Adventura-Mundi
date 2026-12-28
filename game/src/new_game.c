@@ -229,6 +229,7 @@ void NewGameInitData(void)
     ResetGabbyAndTy();
     ClearSecretBases();
     ClearBerryTrees();
+    PlantSinnohBerryTrees();
     PrivateGarden_InitCrops();
     SetMoney(&gSaveBlock1Ptr->money, 3000);
     Bank_StartNewGame();

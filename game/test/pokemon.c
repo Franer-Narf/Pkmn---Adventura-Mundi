@@ -198,6 +198,20 @@ TEST("Disobedience falls 1% per friendship point and stops at the obedience thre
     EXPECT_EQ(GetDisobedienceChance(MAX_FRIENDSHIP), 0);
 }
 
+TEST("Obedience starts with the first badge of any region")
+{
+    const u16 badges[] = {FLAG_KANTO_BADGE(0), FLAG_JOHTO_BADGE(7), FLAG_BADGE01_GET, FLAG_SINNOH_BADGE(3)};
+
+    EXPECT(!HasAnyBadge());
+    for (u32 i = 0; i < ARRAY_COUNT(badges); i++)
+    {
+        FlagSet(badges[i]);
+        EXPECT(HasAnyBadge());
+        FlagClear(badges[i]);
+        EXPECT(!HasAnyBadge());
+    }
+}
+
 static void SetTestBoxMon(struct BoxPokemon *boxMon, u32 friendship, bool32 isEgg)
 {
     struct Pokemon mon;

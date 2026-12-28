@@ -17,6 +17,21 @@
       "map": "MAP_ROUTE202",
       "offset": 38,
       "direction": "down"
+    },
+    {
+      "map": "MAP_ROUTE218",
+      "offset": -4,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE203",
+      "offset": 0,
+      "direction": "right"
+    },
+    {
+      "map": "MAP_ROUTE204",
+      "offset": 36,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -238,7 +253,7 @@
       "x": 4,
       "y": 20,
       "elevation": 0,
-      "dest_map": "MAP_JUBILIFE_CITY",
+      "dest_map": "MAP_ROUTE218_EAST",
       "dest_warp_id": "0"
     },
     {

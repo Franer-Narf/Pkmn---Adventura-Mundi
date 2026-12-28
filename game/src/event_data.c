@@ -339,8 +339,9 @@ bool8 FlagGet(u16 id)
 // Kanto and Johto store their 8 badges at the head of their per-region flag bank (see
 // region_flags.h). badgeIndex is 0..7 in that region's gym order. Every badge consumer
 // (level/EV caps, HM field-move gate, badge counters) reads the CURRENT region's badges
-// through these so completing one region never lights up another's badges. Obedience and the
-// catch malus are the exception: the team is shared, so they always read Hoenn's badges.
+// through these so completing one region never lights up another's badges. The team is shared,
+// so two rules are the exception: the catch malus always reads Hoenn's badges, and obedience starts
+// with the first badge of any region (HasAnyBadge).
 u16 GetBadgeFlag(enum Region region, u8 badgeIndex)
 {
     badgeIndex &= (NUM_BADGES - 1); // 0..7 — keeps the flag id provably inside the region's
@@ -358,6 +359,19 @@ u16 GetBadgeFlag(enum Region region, u8 badgeIndex)
 bool8 HasBadge(enum Region region, u8 badgeIndex)
 {
     return FlagGet(GetBadgeFlag(region, badgeIndex));
+}
+
+bool32 HasAnyBadge(void)
+{
+    for (enum Region region = REGION_KANTO; region <= REGION_SINNOH; region++)
+    {
+        for (u32 i = 0; i < NUM_BADGES; i++)
+        {
+            if (HasBadge(region, i))
+                return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 bool8 HasCurrentRegionBadge(u8 badgeIndex)

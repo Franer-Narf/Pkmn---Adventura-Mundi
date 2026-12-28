@@ -503,6 +503,38 @@
       "y": 34,
       "respawn_map": "MAP_LILYCOVE_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_LILYCOVE_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_OREBURGH_CITY",
+      "map": "MAP_OREBURGH_CITY",
+      "x": 51,
+      "y": 23,
+      "respawn_map": "MAP_OREBURGH_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OREBURGH_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_FLOAROMA_TOWN",
+      "map": "MAP_FLOAROMA_TOWN",
+      "x": 18,
+      "y": 29,
+      "respawn_map": "MAP_FLOAROMA_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_FLOAROMA_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_ETERNA_CITY",
+      "map": "MAP_ETERNA_CITY",
+      "x": 16,
+      "y": 18,
+      "respawn_map": "MAP_ETERNA_CITY_POKEMON_CENTER_F1",
+      "respawn_npc": "LOCALID_ETERNA_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_CANALAVE_CITY",
+      "map": "MAP_CANALAVE_CITY",
+      "x": 28,
+      "y": 23,
+      "respawn_map": "MAP_CANALAVE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_CANALAVE_CITY_NURSE"
     }
   ]
 }

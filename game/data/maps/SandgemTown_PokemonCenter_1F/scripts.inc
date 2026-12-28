@@ -39,7 +39,7 @@ SandgemTown_PokemonCenter_1F_EventScript_PtNpc3::
 	end
 
 SandgemTown_PokemonCenter_1F_Text_PtNpc3:
-	.string "The top floor of any POKéMON CENTER\n"
-	.string "is the POKéMON Communication Club.\p"
-	.string "There, you can have all sorts of fun\n"
-	.string "with your friends.$"
+	.string "Trainers from all over gather\n"
+	.string "at the Pokémon Center.\p"
+	.string "There's always someone\n"
+	.string "here to talk to!$"

@@ -107,17 +107,26 @@ void StampRegionSaveChecksum(void)
     gSaveBlock2Ptr->regionChecksum = RegionSaveChecksum();
 }
 
-// A build older than v17 adds up only the part of the block it knows. With this struct adding
-// up to zero, its checksum still matches, so it reaches the version check and says that the
+// A build older than v17 adds up only the part of the block it knows. With both Sinnoh structs
+// adding up to zero, its checksum still matches, so it reaches the version check and says that the
 // save is newer instead of calling it damaged.
-void StampSinnohBalance(void)
+static u32 BalanceOf(const void *block, u32 size)
 {
-    const u32 *words = (const u32 *)&gSaveBlock1Ptr->sinnoh;
+    const u32 *words = block;
     u32 sum = 0;
 
-    for (u32 i = 1; i < sizeof(struct SinnohSave) / sizeof(u32); i++)
+    for (u32 i = 1; i < size / sizeof(u32); i++)
         sum += words[i];
-    gSaveBlock1Ptr->sinnoh.balance = -sum;
+    return -sum;
+}
+
+void StampSinnohBalance(void)
+{
+    struct SinnohSave *sinnoh = &gSaveBlock1Ptr->sinnoh;
+    struct SinnohBerrySave *berries = &gPokemonStoragePtr->sinnohBerries;
+
+    sinnoh->balance = BalanceOf(sinnoh, sizeof(*sinnoh));
+    berries->balance = BalanceOf(berries, sizeof(*berries));
 }
 
 // TRUE if SaveBlock3's region banks are intact. Deliberately NOT auto-repairing: the banks hold
@@ -161,6 +170,7 @@ STATIC_ASSERT(sizeof(struct RegionSave) == 1400, RegionSaveSizeChanged_BumpSaveF
 // Every obstacle in the map data must have a bit. GenObstacleTable.py refuses to emit a table
 // larger than the slot count, but pin it here too so a hand-edited header cannot slip past.
 STATIC_ASSERT(CLEARED_OBSTACLE_COUNT <= CLEARED_OBSTACLE_SLOTS, ClearedObstacleTableExceedsReservedBits);
+STATIC_ASSERT(SINNOH_OBSTACLE_COUNT <= SINNOH_OBSTACLE_SLOTS, SinnohObstacleTableExceedsReservedBits);
 STATIC_ASSERT(offsetof(struct SaveBlock2, currentRegion) == 0x90, SaveBlock2RegionStateMoved_BumpSaveFormatVersion);
 STATIC_ASSERT(offsetof(struct SaveBlock2, saveVersion) == 0x91, SaveVersionOffsetMustSurviveLayoutChanges);
 STATIC_ASSERT(offsetof(struct SaveBlock2, adventuraMagic) == 0xF2C, AdventuraMagicOffset);
@@ -204,8 +214,11 @@ STATIC_ASSERT(offsetof(struct SinnohSave, balance) == 0, SinnohBalanceMoved_Bump
 STATIC_ASSERT(offsetof(struct SinnohSave, vars) == 4, SinnohVarsMoved_BumpSaveFormatVersion);
 STATIC_ASSERT(offsetof(struct SinnohSave, flags) == 132, SinnohFlagsMoved_BumpSaveFormatVersion);
 STATIC_ASSERT(offsetof(struct SinnohSave, trainerFlags) == 292, SinnohTrainerFlagsMoved_BumpSaveFormatVersion);
-STATIC_ASSERT(sizeof(struct SinnohSave) == 372, SinnohSaveSize);
-STATIC_ASSERT(sizeof(struct SaveBlock1) == 15124, SaveBlock1Size);
+STATIC_ASSERT(offsetof(struct SinnohSave, clearedObstacleBits) == 372, SinnohObstacleBitsMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(sizeof(struct SinnohSave) == 412, SinnohSaveSize);
+STATIC_ASSERT(sizeof(struct SaveBlock1) == 15164, SaveBlock1Size);
+STATIC_ASSERT(offsetof(struct PokemonStorage, sinnohBerries) == 34144, SinnohBerriesMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(sizeof(struct SinnohBerrySave) == 888, SinnohBerrySaveSize);
 STATIC_ASSERT(offsetof(struct SaveBlock1, privateGardenTrees) == 0x38A0, PrivateGardenTreeOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock1, privateGardenMarker) == 0x3968, PrivateGardenMarkerOffset);
 STATIC_ASSERT(offsetof(struct SaveBlock1, reservedAfterPrivateGarden) == 0x396C, PrivateGardenReserveOffset);

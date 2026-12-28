@@ -19,4 +19,9 @@
 // every obstacle regrows exactly ONCE after a map edit instead of drifting invisibly.
 #define CLEARED_OBSTACLE_TABLE_HASH 0xAD273201
 
+// Sinnoh's own table and bits, in SaveBlock1.sinnoh.
+#define SINNOH_OBSTACLE_COUNT       67
+#define SINNOH_OBSTACLE_SLOTS       320
+#define SINNOH_OBSTACLE_BYTES       (SINNOH_OBSTACLE_SLOTS / 8)
+
 #endif // GUARD_CONSTANTS_CLEARED_OBSTACLES_H

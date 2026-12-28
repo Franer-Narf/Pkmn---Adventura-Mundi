@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+`GlobalObedience.lua` comprueba ahora que sin medallas se obedece siempre, también con 0 de amistad, que la primera medalla de cualquiera de las cuatro regiones activa la desobediencia y que desde entonces se cumplen los porcentajes. `test/pokemon.c` cubre `HasAnyBadge`. La lista de recorridos no cambia. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
 `PrivateIslandBoat.lua` es nuevo y obligatorio, y la lista queda en 435 recorridos obligatorios. `PrivateIslandHome.lua` recorre las siete estancias. `VerifyPrivateIsland.py` falla si se puede entrar al mar fuera de la playa, si dos alturas se tocan sin escalera, si una puerta no vuelve a su sitio o si un mueble no se puede usar. `VerifyFlyDestinations.py` cuenta 51 destinos. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)

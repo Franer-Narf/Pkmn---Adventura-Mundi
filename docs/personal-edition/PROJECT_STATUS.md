@@ -1,6 +1,10 @@
+## 2.5 · Obediencia desde la primera medalla
+
+Hecha y probada en las dos ROM, y unida a `sinnoh-2.5`. Falta que Franer la pruebe. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
-A04, A13, A14 y A15 están hechas en la rama `regio-2.5`, con las láminas aprobadas por Franer, y probadas en las dos ROM junto con los mapas de Sinnoh. Faltan la unión a `sinnoh-2.5` y la prueba de Franer en su partida. El puerto de Sinnoh se añade cuando exista su mapa. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+A04, A13, A14 y A15 están hechas, con las láminas aprobadas por Franer, probadas en las dos ROM y unidas a `sinnoh-2.5`. Falta la prueba de Franer en su partida. El puerto de Sinnoh se añade cuando exista su mapa. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
 
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
@@ -145,6 +149,10 @@ La regla aprobada por Franer el 22 de diciembre de 2026, con los intervalos ajus
 ## Experiencia por tipo de combate y textos españoles corregidos
 
 La experiencia elegida por Franer está en el juego. La revisión intensa de la ROM española está terminada: los textos están leídos y corregidos, las tres regiones se completan en español y los 415 recorridos obligatorios pasan. Falta la prueba en partida. [Revisión del español](REVISION_ESPANOL.md)
+
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+Hechos en la rama `romance-2.5`, que ya incluye `regio-2.5`, para los seis ayudantes y los dos nombres propios, con los seis sitios nuevos de Regio y de la casa. Los textos de Maya y León también están, sin activar. Faltan sus dibujos, trajes y equipos, los lugares de Sinnoh, que dependen de sus mapas, y la prueba de Franer en partida. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## Encuentros con los ayudantes de los profesores
 

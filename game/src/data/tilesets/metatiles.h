@@ -652,4 +652,60 @@ const u16 gMetatileAttributes_SinnohShop[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_SinnohFacility[] = INCBIN_U16("data/tilesets/secondary/sinnoh_facility/metatiles.bin");
 
 const u16 gMetatileAttributes_SinnohFacility[] = INCBIN_U16("data/tilesets/secondary/sinnoh_facility/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohJubilife[] = INCBIN_U16("data/tilesets/secondary/sinnoh_jubilife/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohJubilife[] = INCBIN_U16("data/tilesets/secondary/sinnoh_jubilife/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohMauville[] = INCBIN_U16("data/tilesets/secondary/sinnoh_mauville/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohMauville[] = INCBIN_U16("data/tilesets/secondary/sinnoh_mauville/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohCanalave[] = INCBIN_U16("data/tilesets/secondary/sinnoh_canalave/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohCanalave[] = INCBIN_U16("data/tilesets/secondary/sinnoh_canalave/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohSunnyshore[] = INCBIN_U16("data/tilesets/secondary/sinnoh_sunnyshore/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohSunnyshore[] = INCBIN_U16("data/tilesets/secondary/sinnoh_sunnyshore/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohValor[] = INCBIN_U16("data/tilesets/secondary/sinnoh_valor/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohValor[] = INCBIN_U16("data/tilesets/secondary/sinnoh_valor/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohCave[] = INCBIN_U16("data/tilesets/secondary/sinnoh_cave/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohCave[] = INCBIN_U16("data/tilesets/secondary/sinnoh_cave/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohLilycoveMuseum[] = INCBIN_U16("data/tilesets/secondary/sinnoh_lilycove_museum/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohLilycoveMuseum[] = INCBIN_U16("data/tilesets/secondary/sinnoh_lilycove_museum/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohPasos[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pasos/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohPasos[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pasos/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohOreburghGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_oreburgh_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohOreburghGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_oreburgh_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohOreburghMuseum[] = INCBIN_U16("data/tilesets/secondary/sinnoh_oreburgh_museum/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohOreburghMuseum[] = INCBIN_U16("data/tilesets/secondary/sinnoh_oreburgh_museum/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohPrettyPetalFlowerShop[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pretty_petal_flower_shop/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohPrettyPetalFlowerShop[] = INCBIN_U16("data/tilesets/secondary/sinnoh_pretty_petal_flower_shop/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohBikeShop[] = INCBIN_U16("data/tilesets/secondary/sinnoh_bike_shop/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohBikeShop[] = INCBIN_U16("data/tilesets/secondary/sinnoh_bike_shop/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohEternaGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_eterna_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohEternaGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_eterna_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohCanalaveCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_canalave_city_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohCanalaveCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_canalave_city_gym/metatile_attributes.bin");
 // END tools/sinnoh tilesets

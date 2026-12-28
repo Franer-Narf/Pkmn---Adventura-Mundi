@@ -11,7 +11,7 @@ Errores:
   * Algo de fuera de Sinnoh usa una marca, variable, entrenador o árbol de Sinnoh.
   * Dos nombres de Sinnoh tienen el mismo número, o un número se sale de su sitio.
   * Una puerta o un borde une Sinnoh con otra región.
-  * sinnoh_ids.h no corresponde a ids.json.
+  * sinnoh_ids.h o sinnoh_berries.h no corresponden a ids.json.
 
 Con --release también falla si queda algo provisional: puertas cerradas, guiones con PENDIENTE y
 sustitutos de sinnoh_pending.h en uso. Sin esa opción solo se cuenta.
@@ -55,15 +55,14 @@ def main():
     sinnoh = {name for name, data in maps.items() if data.get("region") == "REGION_SINNOH"}
     region_of = {data["id"]: name in sinnoh for name, data in maps.items()}
     path = GAME / "tools/sinnoh/importado.json"
-    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"maps": [], "pending": {}, "pics": []}
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"maps": [], "pending": {}, "pics": [], "texts": {}}
     imported = set(state["maps"])
     for name in sorted(imported - sinnoh):
         errors.append(f"{name}: está en importado.json y no es de REGION_SINNOH")
 
     known = json.loads((GAME / "tools/sinnoh/ids.json").read_text(encoding="utf-8"))
     header = (GAME / HEADERS[0]).read_text(encoding="utf-8")
-    if header != sinnoh_ids.render(known):
-        errors.append("sinnoh_ids.h no corresponde a ids.json: hay que volver a pasar ids.py")
+    errors += [f"{name} no corresponde a ids.json: hay que volver a pasar ids.py" for name in sinnoh_ids.stale(known)]
     defined = {n for path in HEADERS for n in re.findall(r"#define (\w+)", (GAME / path).read_text(encoding="utf-8"))}
 
     for name, data in sorted(maps.items()):
@@ -101,6 +100,7 @@ def main():
     # Lo provisional.
     for name, links in state["pending"].items():
         pending += [f"{name}: {link}" for link in links]
+    pending += [f"{name}: {label} espera su texto nuevo" for name, labels in state["texts"].items() for label in labels]
     pending += [f"dibujo provisional de {pic}" for pic in state["pics"]]
     stubs = set(re.findall(r"^#define ((?:MUS|ITEM|PARTNER)_\w+)", (GAME / "include/constants/sinnoh_pending.h")
                            .read_text(encoding="utf-8"), re.M))

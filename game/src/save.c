@@ -1,5 +1,6 @@
 #include "global.h"
 #include "agb_flash.h"
+#include "berry.h"
 #include "gba/flash_internal.h"
 #include "fieldmap.h"
 #include "save.h"
@@ -936,6 +937,7 @@ u8 LoadGameSave(u8 saveType)
                 gRegionSaveCorrupt = !VerifyRegionSaveChecksum();
                 PrivateGarden_InitCrops();
                 ResyncClearedObstacleTable();
+                PlantSinnohBerryTrees();
                 CopyPartyAndObjectsFromSave();
                 MigrateAdventuraStarterEgg();
                 MigrateStarterDragonBreath();

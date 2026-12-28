@@ -1250,6 +1250,15 @@ struct SinnohSave
     u16 vars[NUM_SINNOH_VARS];
     u8 flags[NUM_SINNOH_FLAG_BYTES];
     u8 trainerFlags[NUM_SINNOH_TRAINER_FLAG_BYTES];
+    u8 clearedObstacleBits[SINNOH_OBSTACLE_BYTES]; // one bit for each number in sSinnohObstacles
+};
+
+// SaveBlock1 has no room for these, so they are the end of PokemonStorage.
+struct SinnohBerrySave
+{
+    u32 balance; // see StampSinnohBalance
+    bool32 planted; // FALSE in saves older than Sinnoh, whose trees still have to be planted
+    struct BerryTree trees[SINNOH_BERRY_TREES_COUNT];
 };
 
 struct SaveBlock1

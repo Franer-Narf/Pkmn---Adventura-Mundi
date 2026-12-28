@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+El 28 de diciembre de 2026 Franer pide: «Ajuste: la obediencia entra en juego después del primer gimnasio.» Decisión técnica: vale la primera medalla de cualquier región, porque el equipo es el mismo en todas, y el combate contra ese primer líder se juega aún sin desobediencia. La penalización de captura, que mira las medallas de Hoenn, no cambia. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regio: desniveles, casa y barco
 
 Franer aprueba las láminas el 28 de diciembre de 2026, tras pedir que no haya acceso al mar desde las zonas altas, paredes en la cocina con la puerta abierta, habitaciones sin carteles y un barco blanco y moderno. Decisiones técnicas: viajar es gratis, los puertos siguen las reglas de viaje que ya tenía cada región, la isla usa su propio tileset en lugar del de Rustboro y el marinero y el transbordador conservan su número en la lista de personajes, ocultos, para no mover a los demás. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
@@ -180,6 +184,10 @@ Franer aprueba que el nivel de los entrenadores parta de la media de los tres Po
 ## Experiencia por tipo de combate y textos españoles corregidos
 
 Franer quiere llegar al nivel 100 cerca de la tercera Liga, acabar Johto cerca del 70 con solo lo obligatorio y poder cambiar de Pokémon durante la partida. Elige el 65 % de la experiencia en líderes, Ligas, rivales y jefes, el 45 % con los demás entrenadores y el 30 % con salvajes, contando con el Amuleto Experiencia. Sustituye al 40 %, al 35 % y al 70 % y 25 % elegidos antes el mismo día. Decisión técnica: los combates con los ayudantes, Battle Net y las bases secretas cuentan como entrenadores normales, porque se repiten sin límite. [Informe](EXPERIENCIA.md)
+
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+El 28 de diciembre de 2026 Franer aprueba entera la propuesta de A06, A07, A08, A09 y A17: todos los textos, los nueve lugares de Hoenn, Kanto y Johto, la variable `0x40B8` y encuentros cada 1 a 3 días. Los mínimos para la pulsera y la petición no suben, Israel no entra en el romance y quien ya tenga pareja la conserva. Las frases que escribió para «censurado» y «censurada» entran como las aprobó. Los besos y las frases de deseo quedan para después de la boda. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## Encuentros con los ayudantes de los profesores
 

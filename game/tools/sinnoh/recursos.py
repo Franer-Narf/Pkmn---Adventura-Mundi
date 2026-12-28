@@ -4,6 +4,7 @@ Cada función escribe archivos o bloques enteros a partir de la lista de lo ya i
 pueden repetir sin duplicar nada. Los tilesets de la base llevan el nombre de los de Hoenn con otro
 contenido. Aquí llevan nombre propio, y solo se reutiliza la parte que es idéntica byte a byte.
 """
+import csv
 import re
 import shutil
 import subprocess
@@ -326,8 +327,20 @@ def sections(base):
 
 # --- Entrenadores -------------------------------------------------------------------------------
 
-# Clases de la base que aquí tienen otro nombre. Las demás que falten salen de entrenadores.tsv.
-CLASSES = {"TRAINER_CLASS_ACE_TRAINER": "TRAINER_CLASS_COOLTRAINER", "TRAINER_CLASS_TEAM_GALACTIC": "TRAINER_CLASS_TEAM_ROCKET"}
+# Clases de la base que aquí tienen otro nombre. Las del Equipo Galaxia salen de entrenadores.tsv.
+CLASSES = {"TRAINER_CLASS_ACE_TRAINER": "TRAINER_CLASS_COOLTRAINER", "TRAINER_CLASS_SCIENTIST": "TRAINER_CLASS_SCIENTIST_FRLG"}
+# Dibujo de las clases que no tienen ningún entrenador en las otras regiones.
+PICS = {
+    ("TRAINER_CLASS_CYCLIST", "Male"): "Cycling Triathlete M",
+    ("TRAINER_CLASS_ARTIST", "Male"): "Gentleman",
+    ("TRAINER_CLASS_POKE_KID", "Female"): "School Kid F",
+    ("TRAINER_CLASS_SOCIALITE", "Female"): "Beauty",
+    ("TRAINER_CLASS_POLICEMAN", "Male"): "Officer",
+    ("TRAINER_CLASS_SKIER", "Male"): "Cooltrainer M",
+    ("TRAINER_CLASS_SKIER", "Female"): "Cooltrainer F",
+    ("TRAINER_CLASS_WORKER", "Male"): "Engineer Frlg",
+    ("TRAINER_CLASS_MAID", "Female"): "Lady",
+}
 
 
 def constant(prefix, value):
@@ -339,6 +352,7 @@ def trainers(base, ids):
     """Equipos de los entrenadores que ya tienen número. Los dibujos que faltan se cambian por el de
     su clase y sexo en Adventura Mundi."""
     source = base.read("src/data/trainers.party")
+    opponents = base.read("include/constants/opponents.h")
     path = "src/data/trainers.party"
     ours = (GAME / path).read_text(encoding="utf-8")
     known = set(re.findall(r"\bTRAINER_(?:PIC|CLASS)_\w+", "".join(
@@ -349,25 +363,33 @@ def trainers(base, ids):
         if len(field) == 3:
             pics = usual.setdefault((constant("TRAINER_CLASS_", field["Class"]), field["Gender"]), {})
             pics[field["Pic"]] = pics.get(field["Pic"], 0) + 1
+    with (GAME.parent / "docs/personal-edition/sinnoh/entrenadores.tsv").open(encoding="utf-8", newline="") as file:
+        table = {row["entrenador"]: row for row in csv.DictReader(file, delimiter="\t")}
+    rocket = {k: row["clase_rocket_propuesta"] for k, row in table.items() if row["clase_rocket_propuesta"] != "—"}
     rows, changed = [], []
     for old, entry in sorted(((k, v) for k, v in ids["trainers"].items() if v["id"] is not None), key=lambda x: x[1]["id"]):
-        found = re.search(rf"^=== {old} ===\n(.*?)(?=^=== |\Z)", source, re.M | re.S)
+        # La base da a algunos el nombre de otro: «#define TRAINER_ROARK_1 TRAINER_ROXANNE_1».
+        party = re.search(rf"^#define {old}\s+(TRAINER_\w+)$", opponents, re.M)
+        found = re.search(rf"^=== {party[1] if party else old} ===\n(.*?)(?=^=== |\Z)", source, re.M | re.S)
         if not found:
             raise SystemExit(f"{old} no tiene equipo en trainers.party de la base")
         body = re.sub(r"\n{3,}", "\n\n", found[1].strip("\n"))
         field = dict(re.findall(r"^(Class|Pic|Gender): (.+?)\s*$", body, re.M))
         kind = constant("TRAINER_CLASS_", field["Class"])
-        kind = CLASSES.get(kind, kind)
+        kind = rocket.get(old, CLASSES.get(kind, kind))
         if kind not in known:
             raise SystemExit(f"{old}: falta aquí la clase {kind}")
         body = re.sub(r"^Class: .*$", f"Class: {kind}", body, flags=re.M)
         if constant("TRAINER_PIC_", field["Pic"]) not in known:
             pics = usual.get((kind, field["Gender"]))
-            if not pics:
+            pic = max(pics, key=pics.get) if pics else PICS.get((kind, field["Gender"]))
+            if pic is None:
                 raise SystemExit(f"{old}: no hay dibujo para {kind}, {field['Gender']}")
-            pic = max(pics, key=pics.get)
             body = re.sub(r"^Pic: .*$", f"Pic: {pic}", body, flags=re.M)
             changed.append(f"{entry['name']}: {field['Pic']} -> {pic}")
+        # Especies posteriores a la cuarta generación: «2. SPECIES_A (posterior a IV) → SPECIES_B».
+        swaps = dict(re.findall(r"(SPECIES_\w+) \([^)]*\) → (SPECIES_\w+)", table[old]["sustituciones_propuestas"])) if old in table else {}
+        body = re.sub(r"^SPECIES_\w+", lambda m: swaps.get(m[0], m[0]), body, flags=re.M)
         rows.append(f"=== {entry['name']} ===\n{body}\n")
     start, end = f"/* BEGIN {MARK} entrenadores */", f"/* END {MARK} entrenadores */"
     block_text = "\n".join([start, "", *rows, end]) + "\n"

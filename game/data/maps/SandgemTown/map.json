@@ -19,6 +19,11 @@
       "direction": "left"
     },
     {
+      "map": "MAP_ROUTE219",
+      "offset": -2,
+      "direction": "down"
+    },
+    {
       "map": "MAP_ROUTE202",
       "offset": 2,
       "direction": "up"

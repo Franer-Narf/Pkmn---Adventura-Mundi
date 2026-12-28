@@ -3675,6 +3675,34 @@
     "FLAG_SN_HIDE_VILLA_PTNPC12": {
       "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC12",
       "id": 929
+    },
+    "FLAG_KEY_COUPON_1": {
+      "name": "FLAG_SINNOH_KEY_COUPON_1",
+      "id": 930
+    },
+    "FLAG_KEY_COUPON_2": {
+      "name": "FLAG_SINNOH_KEY_COUPON_2",
+      "id": 931
+    },
+    "FLAG_KEY_COUPON_3": {
+      "name": "FLAG_SINNOH_KEY_COUPON_3",
+      "id": 932
+    },
+    "FLAG_KEY_LUNAR_WING": {
+      "name": "FLAG_SINNOH_KEY_LUNAR_WING",
+      "id": 933
+    },
+    "FLAG_KEY_OLD_CHARM": {
+      "name": "FLAG_SINNOH_KEY_OLD_CHARM",
+      "id": 934
+    },
+    "FLAG_KEY_SUITE_KEY": {
+      "name": "FLAG_SINNOH_KEY_SUITE_KEY",
+      "id": 935
+    },
+    "FLAG_KEY_GALACTIC_KEY": {
+      "name": "FLAG_SINNOH_KEY_GALACTIC_KEY",
+      "id": 936
     }
   },
   "vars": {
@@ -3713,6 +3741,10 @@
     "VAR_ELITE_4_STATE": {
       "name": "VAR_SINNOH_ELITE_4_STATE",
       "id": 8
+    },
+    "VAR_SN_HONEY_DAY": {
+      "name": "VAR_SINNOH_HONEY_DAY",
+      "id": 9
     }
   },
   "trainers": {
@@ -3806,155 +3838,155 @@
     },
     "TRAINER_EDDIE": {
       "name": "TRAINER_SINNOH_EDDIE",
-      "id": null
+      "id": 5
     },
     "TRAINER_ALLEN": {
       "name": "TRAINER_SINNOH_ALLEN",
-      "id": null
+      "id": 6
     },
     "TRAINER_DILLON": {
       "name": "TRAINER_SINNOH_DILLON",
-      "id": null
+      "id": 7
     },
     "TRAINER_JAYLEN": {
       "name": "TRAINER_SINNOH_JAYLEN",
-      "id": null
+      "id": 8
     },
     "TRAINER_TRAVIS": {
       "name": "TRAINER_SINNOH_TRAVIS",
-      "id": null
+      "id": 9
     },
     "TRAINER_MARCEL": {
       "name": "TRAINER_SINNOH_MARCEL",
-      "id": null
+      "id": 10
     },
     "TRAINER_ALBERTO": {
       "name": "TRAINER_SINNOH_ALBERTO",
-      "id": null
+      "id": 11
     },
     "TRAINER_ED": {
       "name": "TRAINER_SINNOH_ED",
-      "id": null
+      "id": 12
     },
     "TRAINER_DECLAN": {
       "name": "TRAINER_SINNOH_DECLAN",
-      "id": null
+      "id": 13
     },
     "TRAINER_FREDRICK": {
       "name": "TRAINER_SINNOH_FREDRICK",
-      "id": null
+      "id": 14
     },
     "TRAINER_ZANDER": {
       "name": "TRAINER_SINNOH_ZANDER",
-      "id": null
+      "id": 15
     },
     "TRAINER_SHELBY_2": {
       "name": "TRAINER_SINNOH_SHELBY_2",
-      "id": null
+      "id": 16
     },
     "TRAINER_JULIE": {
       "name": "TRAINER_SINNOH_JULIE",
-      "id": null
+      "id": 17
     },
     "TRAINER_PATRICIA": {
       "name": "TRAINER_SINNOH_PATRICIA",
-      "id": null
+      "id": 18
     },
     "TRAINER_SAMUEL": {
       "name": "TRAINER_SINNOH_SAMUEL",
-      "id": null
+      "id": 19
     },
     "TRAINER_LEAH": {
       "name": "TRAINER_SINNOH_LEAH",
-      "id": null
+      "id": 20
     },
     "TRAINER_FELIX": {
       "name": "TRAINER_SINNOH_FELIX",
-      "id": null
+      "id": 21
     },
     "TRAINER_VIOLET": {
       "name": "TRAINER_SINNOH_VIOLET",
-      "id": null
+      "id": 22
     },
     "TRAINER_CHIP": {
       "name": "TRAINER_SINNOH_CHIP",
-      "id": null
+      "id": 23
     },
     "TRAINER_FOSTER": {
       "name": "TRAINER_SINNOH_FOSTER",
-      "id": null
+      "id": 24
     },
     "TRAINER_AUSTINA": {
       "name": "TRAINER_SINNOH_AUSTINA",
-      "id": null
+      "id": 25
     },
     "TRAINER_GWEN": {
       "name": "TRAINER_SINNOH_GWEN",
-      "id": null
+      "id": 26
     },
     "TRAINER_SIMON": {
       "name": "TRAINER_SINNOH_SIMON",
-      "id": null
+      "id": 27
     },
     "TRAINER_GRUNT_AQUA_HIDEOUT_1": {
       "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_1",
-      "id": null
+      "id": 28
     },
     "TRAINER_GRUNT_SEAFLOOR_CAVERN_1": {
       "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_1",
-      "id": null
+      "id": 29
     },
     "TRAINER_ISABELLA": {
       "name": "TRAINER_SINNOH_ISABELLA",
-      "id": null
+      "id": 30
     },
     "TRAINER_JONATHAN": {
       "name": "TRAINER_SINNOH_JONATHAN",
-      "id": null
+      "id": 31
     },
     "TRAINER_GRUNT_WEATHER_INST_1": {
       "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_1",
-      "id": null
+      "id": 32
     },
     "TRAINER_GRUNT_MUSEUM_1": {
       "name": "TRAINER_SINNOH_GRUNT_MUSEUM_1",
-      "id": null
+      "id": 33
     },
     "TRAINER_GRUNT_SPACE_CENTER_1": {
       "name": "TRAINER_SINNOH_GRUNT_SPACE_CENTER_1",
-      "id": null
+      "id": 34
     },
     "TRAINER_GRUNT_MT_PYRE_1": {
       "name": "TRAINER_SINNOH_GRUNT_MT_PYRE_1",
-      "id": null
+      "id": 35
     },
     "TRAINER_GRUNT_AQUA_HIDEOUT_6": {
       "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_6",
-      "id": null
+      "id": 36
     },
     "TRAINER_MATT": {
       "name": "TRAINER_SINNOH_MATT",
-      "id": null
+      "id": 37
     },
     "TRAINER_SHELLY_WEATHER_INSTITUTE": {
       "name": "TRAINER_SINNOH_SHELLY_WEATHER_INSTITUTE",
-      "id": null
+      "id": 38
     },
     "TRAINER_SHELLY_SEAFLOOR_CAVERN": {
       "name": "TRAINER_SINNOH_SHELLY_SEAFLOOR_CAVERN",
-      "id": null
+      "id": 39
     },
     "TRAINER_ARCHIE": {
       "name": "TRAINER_SINNOH_ARCHIE",
-      "id": null
+      "id": 40
     },
     "TRAINER_VINCENT": {
       "name": "TRAINER_SINNOH_VINCENT",
-      "id": null
+      "id": 41
     },
     "TRAINER_LEROY": {
       "name": "TRAINER_SINNOH_LEROY",
-      "id": null
+      "id": 42
     },
     "TRAINER_EDGAR": {
       "name": "TRAINER_SINNOH_EDGAR",
@@ -4398,79 +4430,79 @@
     },
     "TRAINER_LUNG": {
       "name": "TRAINER_SINNOH_LUNG",
-      "id": null
+      "id": 43
     },
     "TRAINER_CORA": {
       "name": "TRAINER_SINNOH_CORA",
-      "id": null
+      "id": 44
     },
     "TRAINER_PAULA": {
       "name": "TRAINER_SINNOH_PAULA",
-      "id": null
+      "id": 45
     },
     "TRAINER_CLARISSA": {
       "name": "TRAINER_SINNOH_CLARISSA",
-      "id": null
+      "id": 46
     },
     "TRAINER_ANGELICA": {
       "name": "TRAINER_SINNOH_ANGELICA",
-      "id": null
+      "id": 47
     },
     "TRAINER_BEVERLY": {
       "name": "TRAINER_SINNOH_BEVERLY",
-      "id": null
+      "id": 48
     },
     "TRAINER_IMANI": {
       "name": "TRAINER_SINNOH_IMANI",
-      "id": null
+      "id": 49
     },
     "TRAINER_KYLA": {
       "name": "TRAINER_SINNOH_KYLA",
-      "id": null
+      "id": 50
     },
     "TRAINER_DENISE": {
       "name": "TRAINER_SINNOH_DENISE",
-      "id": null
+      "id": 51
     },
     "TRAINER_BETH": {
       "name": "TRAINER_SINNOH_BETH",
-      "id": null
+      "id": 52
     },
     "TRAINER_TARA": {
       "name": "TRAINER_SINNOH_TARA",
-      "id": null
+      "id": 53
     },
     "TRAINER_MISSY": {
       "name": "TRAINER_SINNOH_MISSY",
-      "id": null
+      "id": 54
     },
     "TRAINER_ALICE": {
       "name": "TRAINER_SINNOH_ALICE",
-      "id": null
+      "id": 55
     },
     "TRAINER_GRACE": {
       "name": "TRAINER_SINNOH_GRACE",
-      "id": null
+      "id": 56
     },
     "TRAINER_TANYA": {
       "name": "TRAINER_SINNOH_TANYA",
-      "id": null
+      "id": 57
     },
     "TRAINER_SHARON": {
       "name": "TRAINER_SINNOH_SHARON",
-      "id": null
+      "id": 58
     },
     "TRAINER_NIKKI": {
       "name": "TRAINER_SINNOH_NIKKI",
-      "id": null
+      "id": 59
     },
     "TRAINER_BRENDA": {
       "name": "TRAINER_SINNOH_BRENDA",
-      "id": null
+      "id": 60
     },
     "TRAINER_KATIE": {
       "name": "TRAINER_SINNOH_KATIE",
-      "id": null
+      "id": 61
     },
     "TRAINER_SUSIE": {
       "name": "TRAINER_SINNOH_SUSIE",
@@ -4782,39 +4814,39 @@
     },
     "TRAINER_CHARLIE": {
       "name": "TRAINER_SINNOH_CHARLIE",
-      "id": null
+      "id": 62
     },
     "TRAINER_JODY": {
       "name": "TRAINER_SINNOH_JODY",
-      "id": null
+      "id": 63
     },
     "TRAINER_WENDY": {
       "name": "TRAINER_SINNOH_WENDY",
-      "id": null
+      "id": 64
     },
     "TRAINER_KEIRA": {
       "name": "TRAINER_SINNOH_KEIRA",
-      "id": null
+      "id": 65
     },
     "TRAINER_JENNIFER": {
       "name": "TRAINER_SINNOH_JENNIFER",
-      "id": null
+      "id": 66
     },
     "TRAINER_HOPE": {
       "name": "TRAINER_SINNOH_HOPE",
-      "id": null
+      "id": 67
     },
     "TRAINER_SHANNON": {
       "name": "TRAINER_SINNOH_SHANNON",
-      "id": null
+      "id": 68
     },
     "TRAINER_MICHELLE": {
       "name": "TRAINER_SINNOH_MICHELLE",
-      "id": null
+      "id": 69
     },
     "TRAINER_CAROLINE": {
       "name": "TRAINER_SINNOH_CAROLINE",
-      "id": null
+      "id": 70
     },
     "TRAINER_RANDALL": {
       "name": "TRAINER_SINNOH_RANDALL",
@@ -4830,23 +4862,23 @@
     },
     "TRAINER_AUTUMN": {
       "name": "TRAINER_SINNOH_AUTUMN",
-      "id": null
+      "id": 71
     },
     "TRAINER_TED": {
       "name": "TRAINER_SINNOH_TED",
-      "id": null
+      "id": 72
     },
     "TRAINER_JEFFREY_2": {
       "name": "TRAINER_SINNOH_JEFFREY_2",
-      "id": null
+      "id": 73
     },
     "TRAINER_MARY": {
       "name": "TRAINER_SINNOH_MARY",
-      "id": null
+      "id": 74
     },
     "TRAINER_ALIX": {
       "name": "TRAINER_SINNOH_ALIX",
-      "id": null
+      "id": 75
     },
     "TRAINER_GRUNT_SEAFLOOR_CAVERN_2": {
       "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_2",
@@ -4854,43 +4886,43 @@
     },
     "TRAINER_ROSE_3": {
       "name": "TRAINER_SINNOH_ROSE_3",
-      "id": null
+      "id": 76
     },
     "TRAINER_ROSE_4": {
       "name": "TRAINER_SINNOH_ROSE_4",
-      "id": null
+      "id": 77
     },
     "TRAINER_ROSE_5": {
       "name": "TRAINER_SINNOH_ROSE_5",
-      "id": null
+      "id": 78
     },
     "TRAINER_DUSTY_1": {
       "name": "TRAINER_SINNOH_DUSTY_1",
-      "id": null
+      "id": 79
     },
     "TRAINER_DUSTY_2": {
       "name": "TRAINER_SINNOH_DUSTY_2",
-      "id": null
+      "id": 80
     },
     "TRAINER_DUSTY_3": {
       "name": "TRAINER_SINNOH_DUSTY_3",
-      "id": null
+      "id": 81
     },
     "TRAINER_DUSTY_4": {
       "name": "TRAINER_SINNOH_DUSTY_4",
-      "id": null
+      "id": 82
     },
     "TRAINER_DUSTY_5": {
       "name": "TRAINER_SINNOH_DUSTY_5",
-      "id": null
+      "id": 83
     },
     "TRAINER_LOLA_1": {
       "name": "TRAINER_SINNOH_LOLA_1",
-      "id": null
+      "id": 84
     },
     "TRAINER_LOLA_2": {
       "name": "TRAINER_SINNOH_LOLA_2",
-      "id": null
+      "id": 85
     },
     "TRAINER_ELLIOT_3": {
       "name": "TRAINER_SINNOH_ELLIOT_3",
@@ -4902,51 +4934,51 @@
     },
     "TRAINER_LOLA_3": {
       "name": "TRAINER_SINNOH_LOLA_3",
-      "id": null
+      "id": 86
     },
     "TRAINER_LOLA_4": {
       "name": "TRAINER_SINNOH_LOLA_4",
-      "id": null
+      "id": 87
     },
     "TRAINER_RICKY_3": {
       "name": "TRAINER_SINNOH_RICKY_3",
-      "id": null
+      "id": 88
     },
     "TRAINER_RICKY_4": {
       "name": "TRAINER_SINNOH_RICKY_4",
-      "id": null
+      "id": 89
     },
     "TRAINER_RICKY_5": {
       "name": "TRAINER_SINNOH_RICKY_5",
-      "id": null
+      "id": 90
     },
     "TRAINER_WILTON_1": {
       "name": "TRAINER_SINNOH_WILTON_1",
-      "id": null
+      "id": 91
     },
     "TRAINER_WILTON_2": {
       "name": "TRAINER_SINNOH_WILTON_2",
-      "id": null
+      "id": 92
     },
     "TRAINER_WILTON_3": {
       "name": "TRAINER_SINNOH_WILTON_3",
-      "id": null
+      "id": 93
     },
     "TRAINER_WILTON_4": {
       "name": "TRAINER_SINNOH_WILTON_4",
-      "id": null
+      "id": 94
     },
     "TRAINER_WILTON_5": {
       "name": "TRAINER_SINNOH_WILTON_5",
-      "id": null
+      "id": 95
     },
     "TRAINER_BROOKE_1": {
       "name": "TRAINER_SINNOH_BROOKE_1",
-      "id": null
+      "id": 96
     },
     "TRAINER_BROOKE_2": {
       "name": "TRAINER_SINNOH_BROOKE_2",
-      "id": null
+      "id": 97
     },
     "TRAINER_BROOKE_3": {
       "name": "TRAINER_SINNOH_BROOKE_3",
@@ -5210,11 +5242,11 @@
     },
     "TRAINER_GEORGE": {
       "name": "TRAINER_SINNOH_GEORGE",
-      "id": null
+      "id": 125
     },
     "TRAINER_BERKE": {
       "name": "TRAINER_SINNOH_BERKE",
-      "id": null
+      "id": 126
     },
     "TRAINER_BRAXTON": {
       "name": "TRAINER_SINNOH_BRAXTON",
@@ -5338,15 +5370,15 @@
     },
     "TRAINER_LOLA_5": {
       "name": "TRAINER_SINNOH_LOLA_5",
-      "id": null
+      "id": 98
     },
     "TRAINER_RICKY_1": {
       "name": "TRAINER_SINNOH_RICKY_1",
-      "id": null
+      "id": 99
     },
     "TRAINER_RICKY_2": {
       "name": "TRAINER_SINNOH_RICKY_2",
-      "id": null
+      "id": 100
     },
     "TRAINER_DAISY": {
       "name": "TRAINER_SINNOH_DAISY",
@@ -5358,63 +5390,63 @@
     },
     "TRAINER_ROARK_1": {
       "name": "TRAINER_SINNOH_ROARK_1",
-      "id": null
+      "id": 101
     },
     "TRAINER_JOSH": {
       "name": "TRAINER_SINNOH_JOSH",
-      "id": null
+      "id": 102
     },
     "TRAINER_TOMMY": {
       "name": "TRAINER_SINNOH_TOMMY",
-      "id": null
+      "id": 103
     },
     "TRAINER_ISAIAH_4": {
       "name": "TRAINER_SINNOH_ISAIAH_4",
-      "id": null
+      "id": 104
     },
     "TRAINER_ALEXIA": {
       "name": "TRAINER_SINNOH_ALEXIA",
-      "id": null
+      "id": 105
     },
     "TRAINER_VITO": {
       "name": "TRAINER_SINNOH_VITO",
-      "id": null
+      "id": 106
     },
     "TRAINER_OWEN": {
       "name": "TRAINER_SINNOH_OWEN",
-      "id": null
+      "id": 107
     },
     "TRAINER_WARREN": {
       "name": "TRAINER_SINNOH_WARREN",
-      "id": null
+      "id": 108
     },
     "TRAINER_ISAIAH_5": {
       "name": "TRAINER_SINNOH_ISAIAH_5",
-      "id": null
+      "id": 109
     },
     "TRAINER_CLARENCE": {
       "name": "TRAINER_SINNOH_CLARENCE",
-      "id": null
+      "id": 110
     },
     "TRAINER_TERRY": {
       "name": "TRAINER_SINNOH_TERRY",
-      "id": null
+      "id": 111
     },
     "TRAINER_GRUNT_SPACE_CENTER_6": {
       "name": "TRAINER_SINNOH_GRUNT_SPACE_CENTER_6",
-      "id": null
+      "id": 112
     },
     "TRAINER_GRUNT_SPACE_CENTER_7": {
       "name": "TRAINER_SINNOH_GRUNT_SPACE_CENTER_7",
-      "id": null
+      "id": 113
     },
     "TRAINER_BRENDAN_RUSTBORO_TREECKO": {
       "name": "TRAINER_SINNOH_BRENDAN_RUSTBORO_TREECKO",
-      "id": null
+      "id": 114
     },
     "TRAINER_BRENDAN_RUSTBORO_MUDKIP": {
       "name": "TRAINER_SINNOH_BRENDAN_RUSTBORO_MUDKIP",
-      "id": null
+      "id": 115
     },
     "TRAINER_PAXTON": {
       "name": "TRAINER_SINNOH_PAXTON",
@@ -5574,39 +5606,39 @@
     },
     "TRAINER_JERRY_3": {
       "name": "TRAINER_SINNOH_JERRY_3",
-      "id": null
+      "id": 116
     },
     "TRAINER_JERRY_4": {
       "name": "TRAINER_SINNOH_JERRY_4",
-      "id": null
+      "id": 117
     },
     "TRAINER_JERRY_5": {
       "name": "TRAINER_SINNOH_JERRY_5",
-      "id": null
+      "id": 118
     },
     "TRAINER_KAREN_1": {
       "name": "TRAINER_SINNOH_KAREN_1",
-      "id": null
+      "id": 119
     },
     "TRAINER_KAREN_2": {
       "name": "TRAINER_SINNOH_KAREN_2",
-      "id": null
+      "id": 120
     },
     "TRAINER_KAREN_3": {
       "name": "TRAINER_SINNOH_KAREN_3",
-      "id": null
+      "id": 121
     },
     "TRAINER_KAREN_4": {
       "name": "TRAINER_SINNOH_KAREN_4",
-      "id": null
+      "id": 122
     },
     "TRAINER_JERRY_2": {
       "name": "TRAINER_SINNOH_JERRY_2",
-      "id": null
+      "id": 123
     },
     "TRAINER_KATELYN_4": {
       "name": "TRAINER_SINNOH_KATELYN_4",
-      "id": null
+      "id": 124
     },
     "TRAINER_KAREN_5": {
       "name": "TRAINER_SINNOH_KAREN_5",
@@ -5788,443 +5820,1167 @@
   "berry_trees": {
     "BERRY_TREE_FLOAROMATOWN_1": {
       "name": "BERRY_TREE_SINNOH_FLOAROMATOWN_1",
-      "id": 0
+      "id": 0,
+      "berry": "BERRY_ID_ORAN"
     },
     "BERRY_TREE_FLOAROMATOWN_2": {
       "name": "BERRY_TREE_SINNOH_FLOAROMATOWN_2",
-      "id": 1
+      "id": 1,
+      "berry": "BERRY_ID_CHERI"
     },
     "BERRY_TREE_SOLACEONTOWN_1": {
       "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_1",
-      "id": 2
+      "id": 2,
+      "berry": "BERRY_ID_PERSIM"
     },
     "BERRY_TREE_SOLACEONTOWN_2": {
       "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_2",
-      "id": 3
+      "id": 3,
+      "berry": "BERRY_ID_NANAB"
     },
     "BERRY_TREE_SOLACEONTOWN_3": {
       "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_3",
-      "id": 4
+      "id": 4,
+      "berry": "BERRY_ID_NANAB"
     },
     "BERRY_TREE_SOLACEONTOWN_4": {
       "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_4",
-      "id": 5
+      "id": 5,
+      "berry": "BERRY_ID_FIGY"
     },
     "BERRY_TREE_PASTORIACITY_1": {
       "name": "BERRY_TREE_SINNOH_PASTORIACITY_1",
-      "id": 6
+      "id": 6,
+      "berry": "BERRY_ID_PERSIM"
     },
     "BERRY_TREE_PASTORIACITY_2": {
       "name": "BERRY_TREE_SINNOH_PASTORIACITY_2",
-      "id": 7
+      "id": 7,
+      "berry": "BERRY_ID_PERSIM"
     },
     "BERRY_TREE_PASTORIACITY_3": {
       "name": "BERRY_TREE_SINNOH_PASTORIACITY_3",
-      "id": 8
+      "id": 8,
+      "berry": "BERRY_ID_NANAB"
     },
     "BERRY_TREE_PASTORIACITY_4": {
       "name": "BERRY_TREE_SINNOH_PASTORIACITY_4",
-      "id": 9
+      "id": 9,
+      "berry": "BERRY_ID_NANAB"
     },
     "BERRY_TREE_ROUTE205_NORTH_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_1",
-      "id": 10
+      "id": 10,
+      "berry": "BERRY_ID_CHERI"
     },
     "BERRY_TREE_ROUTE205_NORTH_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_2",
-      "id": 11
+      "id": 11,
+      "berry": "BERRY_ID_PECHA"
     },
     "BERRY_TREE_ROUTE205_NORTH_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_3",
-      "id": 12
+      "id": 12,
+      "berry": "BERRY_ID_ORAN"
     },
     "BERRY_TREE_ROUTE205_NORTH_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_4",
-      "id": 13
+      "id": 13,
+      "berry": "BERRY_ID_ORAN"
     },
     "BERRY_TREE_ROUTE205_SOUTH_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_1",
-      "id": 14
+      "id": 14,
+      "berry": "BERRY_ID_CHESTO"
     },
     "BERRY_TREE_ROUTE205_SOUTH_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_2",
-      "id": 15
+      "id": 15,
+      "berry": "BERRY_ID_PECHA"
     },
     "BERRY_TREE_ROUTE205_SOUTH_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_3",
-      "id": 16
+      "id": 16,
+      "berry": "BERRY_ID_ORAN"
     },
     "BERRY_TREE_ROUTE205_SOUTH_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_4",
-      "id": 17
+      "id": 17,
+      "berry": "BERRY_ID_PECHA"
     },
     "BERRY_TREE_ROUTE206_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE206_1",
-      "id": 18
+      "id": 18,
+      "berry": "BERRY_ID_RAWST"
     },
     "BERRY_TREE_ROUTE206_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE206_2",
-      "id": 19
+      "id": 19,
+      "berry": "BERRY_ID_RAWST"
     },
     "BERRY_TREE_ROUTE206_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE206_3",
-      "id": 20
+      "id": 20,
+      "berry": "BERRY_ID_RAZZ"
     },
     "BERRY_TREE_ROUTE206_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE206_4",
-      "id": 21
+      "id": 21,
+      "berry": "BERRY_ID_RAZZ"
     },
     "BERRY_TREE_ROUTE207_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE207_1",
-      "id": 22
+      "id": 22,
+      "berry": "BERRY_ID_ORAN"
     },
     "BERRY_TREE_ROUTE207_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE207_2",
-      "id": 23
+      "id": 23,
+      "berry": "BERRY_ID_CHERI"
     },
     "BERRY_TREE_ROUTE207_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE207_3",
-      "id": 24
+      "id": 24,
+      "berry": "BERRY_ID_BLUK"
     },
     "BERRY_TREE_ROUTE207_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE207_4",
-      "id": 25
+      "id": 25,
+      "berry": "BERRY_ID_ORAN"
     },
     "BERRY_TREE_ROUTE208_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE208_1",
-      "id": 26
+      "id": 26,
+      "berry": "BERRY_ID_NANAB"
     },
     "BERRY_TREE_ROUTE208_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE208_2",
-      "id": 27
+      "id": 27,
+      "berry": "BERRY_ID_RAZZ"
     },
     "BERRY_TREE_ROUTE208_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE208_3",
-      "id": 28
+      "id": 28,
+      "berry": "BERRY_ID_BLUK"
     },
     "BERRY_TREE_ROUTE208_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE208_4",
-      "id": 29
+      "id": 29,
+      "berry": "BERRY_ID_PINAP"
     },
     "BERRY_TREE_ROUTE209_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE209_1",
-      "id": 30
+      "id": 30,
+      "berry": "BERRY_ID_LEPPA"
     },
     "BERRY_TREE_ROUTE209_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE209_2",
-      "id": 31
+      "id": 31,
+      "berry": "BERRY_ID_CHESTO"
     },
     "BERRY_TREE_ROUTE209_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE209_3",
-      "id": 32
+      "id": 32,
+      "berry": "BERRY_ID_RAZZ"
     },
     "BERRY_TREE_ROUTE209_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE209_4",
-      "id": 33
+      "id": 33,
+      "berry": "BERRY_ID_RAZZ"
     },
     "BERRY_TREE_ROUTE210_NORTH_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_1",
-      "id": 34
+      "id": 34,
+      "berry": "BERRY_ID_SITRUS"
     },
     "BERRY_TREE_ROUTE210_NORTH_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_2",
-      "id": 35
+      "id": 35,
+      "berry": "BERRY_ID_CHESTO"
     },
     "BERRY_TREE_ROUTE210_NORTH_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_3",
-      "id": 36
+      "id": 36,
+      "berry": "BERRY_ID_WIKI"
     },
     "BERRY_TREE_ROUTE210_NORTH_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_4",
-      "id": 37
+      "id": 37,
+      "berry": "BERRY_ID_AGUAV"
     },
     "BERRY_TREE_ROUTE210_SOUTH_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_1",
-      "id": 38
+      "id": 38,
+      "berry": "BERRY_ID_ASPEAR"
     },
     "BERRY_TREE_ROUTE210_SOUTH_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_2",
-      "id": 39
+      "id": 39,
+      "berry": "BERRY_ID_ASPEAR"
     },
     "BERRY_TREE_ROUTE210_SOUTH_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_3",
-      "id": 40
+      "id": 40,
+      "berry": "BERRY_ID_RAZZ"
     },
     "BERRY_TREE_ROUTE210_SOUTH_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_4",
-      "id": 41
+      "id": 41,
+      "berry": "BERRY_ID_PINAP"
     },
     "BERRY_TREE_ROUTE211_EAST_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_1",
-      "id": 42
+      "id": 42,
+      "berry": "BERRY_ID_PECHA"
     },
     "BERRY_TREE_ROUTE211_EAST_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_2",
-      "id": 43
+      "id": 43,
+      "berry": "BERRY_ID_ASPEAR"
     },
     "BERRY_TREE_ROUTE211_EAST_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_3",
-      "id": 44
+      "id": 44,
+      "berry": "BERRY_ID_IAPAPA"
     },
     "BERRY_TREE_ROUTE211_EAST_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_4",
-      "id": 45
+      "id": 45,
+      "berry": "BERRY_ID_GREPA"
     },
     "BERRY_TREE_ROUTE212_NORTH_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_1",
-      "id": 46
+      "id": 46,
+      "berry": "BERRY_ID_ASPEAR"
     },
     "BERRY_TREE_ROUTE212_NORTH_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_2",
-      "id": 47
+      "id": 47,
+      "berry": "BERRY_ID_SITRUS"
     },
     "BERRY_TREE_ROUTE212_NORTH_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_3",
-      "id": 48
+      "id": 48,
+      "berry": "BERRY_ID_LUM"
     },
     "BERRY_TREE_ROUTE212_NORTH_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_4",
-      "id": 49
+      "id": 49,
+      "berry": "BERRY_ID_TAMATO"
     },
     "BERRY_TREE_ROUTE212_SOUTH_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_1",
-      "id": 50
+      "id": 50,
+      "berry": "BERRY_ID_PECHA"
     },
     "BERRY_TREE_ROUTE212_SOUTH_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_2",
-      "id": 51
+      "id": 51,
+      "berry": "BERRY_ID_PINAP"
     },
     "BERRY_TREE_ROUTE212_SOUTH_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_3",
-      "id": 52
+      "id": 52,
+      "berry": "BERRY_ID_PINAP"
     },
     "BERRY_TREE_ROUTE212_SOUTH_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_4",
-      "id": 53
+      "id": 53,
+      "berry": "BERRY_ID_PINAP"
     },
     "BERRY_TREE_ROUTE213_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE213_1",
-      "id": 54
+      "id": 54,
+      "berry": "BERRY_ID_AGUAV"
     },
     "BERRY_TREE_ROUTE213_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE213_2",
-      "id": 55
+      "id": 55,
+      "berry": "BERRY_ID_RAWST"
     },
     "BERRY_TREE_ROUTE213_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE213_3",
-      "id": 56
+      "id": 56,
+      "berry": "BERRY_ID_RAWST"
     },
     "BERRY_TREE_ROUTE213_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE213_4",
-      "id": 57
+      "id": 57,
+      "berry": "BERRY_ID_IAPAPA"
     },
     "BERRY_TREE_ROUTE214_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE214_1",
-      "id": 58
+      "id": 58,
+      "berry": "BERRY_ID_CHERI"
     },
     "BERRY_TREE_ROUTE214_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE214_2",
-      "id": 59
+      "id": 59,
+      "berry": "BERRY_ID_SITRUS"
     },
     "BERRY_TREE_ROUTE214_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE214_3",
-      "id": 60
+      "id": 60,
+      "berry": "BERRY_ID_CHESTO"
     },
     "BERRY_TREE_ROUTE214_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE214_4",
-      "id": 61
+      "id": 61,
+      "berry": "BERRY_ID_POMEG"
     },
     "BERRY_TREE_ROUTE215_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE215_1",
-      "id": 62
+      "id": 62,
+      "berry": "BERRY_ID_PECHA"
     },
     "BERRY_TREE_ROUTE215_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE215_2",
-      "id": 63
+      "id": 63,
+      "berry": "BERRY_ID_BLUK"
     },
     "BERRY_TREE_ROUTE215_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE215_3",
-      "id": 64
+      "id": 64,
+      "berry": "BERRY_ID_WIKI"
     },
     "BERRY_TREE_ROUTE215_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE215_4",
-      "id": 65
+      "id": 65,
+      "berry": "BERRY_ID_MAGO"
     },
     "BERRY_TREE_ROUTE218_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE218_1",
-      "id": 66
+      "id": 66,
+      "berry": "BERRY_ID_RAWST"
     },
     "BERRY_TREE_ROUTE218_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE218_2",
-      "id": 67
+      "id": 67,
+      "berry": "BERRY_ID_PERSIM"
     },
     "BERRY_TREE_ROUTE218_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE218_3",
-      "id": 68
+      "id": 68,
+      "berry": "BERRY_ID_FIGY"
     },
     "BERRY_TREE_ROUTE218_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE218_4",
-      "id": 69
+      "id": 69,
+      "berry": "BERRY_ID_PINAP"
     },
     "BERRY_TREE_ROUTE221_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE221_1",
-      "id": 70
+      "id": 70,
+      "berry": "BERRY_ID_LEPPA"
     },
     "BERRY_TREE_ROUTE221_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE221_2",
-      "id": 71
+      "id": 71,
+      "berry": "BERRY_ID_PECHA"
     },
     "BERRY_TREE_ROUTE221_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE221_3",
-      "id": 72
+      "id": 72,
+      "berry": "BERRY_ID_MAGO"
     },
     "BERRY_TREE_ROUTE221_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE221_4",
-      "id": 73
+      "id": 73,
+      "berry": "BERRY_ID_HONDEW"
     },
     "BERRY_TREE_ROUTE222_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE222_1",
-      "id": 74
+      "id": 74,
+      "berry": "BERRY_ID_WIKI"
     },
     "BERRY_TREE_ROUTE222_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE222_2",
-      "id": 75
+      "id": 75,
+      "berry": "BERRY_ID_MAGO"
     },
     "BERRY_TREE_ROUTE222_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE222_3",
-      "id": 76
+      "id": 76,
+      "berry": "BERRY_ID_AGUAV"
     },
     "BERRY_TREE_ROUTE222_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE222_4",
-      "id": 77
+      "id": 77,
+      "berry": "BERRY_ID_QUALOT"
     },
     "BERRY_TREE_ROUTE224_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE224_1",
-      "id": 78
+      "id": 78,
+      "berry": "BERRY_ID_SITRUS"
     },
     "BERRY_TREE_ROUTE224_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE224_2",
-      "id": 79
+      "id": 79,
+      "berry": "BERRY_ID_BLUK"
     },
     "BERRY_TREE_ROUTE224_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE224_3",
-      "id": 80
+      "id": 80,
+      "berry": "BERRY_ID_NANAB"
     },
     "BERRY_TREE_ROUTE224_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE224_4",
-      "id": 81
+      "id": 81,
+      "berry": "BERRY_ID_WEPEAR"
     },
     "BERRY_TREE_ROUTE225_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE225_1",
-      "id": 82
+      "id": 82,
+      "berry": "BERRY_ID_TAMATO"
     },
     "BERRY_TREE_ROUTE225_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE225_2",
-      "id": 83
+      "id": 83,
+      "berry": "BERRY_ID_TAMATO"
     },
     "BERRY_TREE_ROUTE225_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE225_3",
-      "id": 84
+      "id": 84,
+      "berry": "BERRY_ID_KELPSY"
     },
     "BERRY_TREE_ROUTE225_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE225_4",
-      "id": 85
+      "id": 85,
+      "berry": "BERRY_ID_KELPSY"
     },
     "BERRY_TREE_ROUTE226_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE226_1",
-      "id": 86
+      "id": 86,
+      "berry": "BERRY_ID_QUALOT"
     },
     "BERRY_TREE_ROUTE226_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE226_2",
-      "id": 87
+      "id": 87,
+      "berry": "BERRY_ID_QUALOT"
     },
     "BERRY_TREE_ROUTE226_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE226_3",
-      "id": 88
+      "id": 88,
+      "berry": "BERRY_ID_POMEG"
     },
     "BERRY_TREE_ROUTE226_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE226_4",
-      "id": 89
+      "id": 89,
+      "berry": "BERRY_ID_POMEG"
     },
     "BERRY_TREE_ROUTE228_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE228_1",
-      "id": 90
+      "id": 90,
+      "berry": "BERRY_ID_HONDEW"
     },
     "BERRY_TREE_ROUTE228_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE228_2",
-      "id": 91
+      "id": 91,
+      "berry": "BERRY_ID_HONDEW"
     },
     "BERRY_TREE_ROUTE228_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE228_3",
-      "id": 92
+      "id": 92,
+      "berry": "BERRY_ID_TAMATO"
     },
     "BERRY_TREE_ROUTE228_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE228_4",
-      "id": 93
+      "id": 93,
+      "berry": "BERRY_ID_TAMATO"
     },
     "BERRY_TREE_ROUTE229_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE229_1",
-      "id": 94
+      "id": 94,
+      "berry": "BERRY_ID_GREPA"
     },
     "BERRY_TREE_ROUTE229_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE229_2",
-      "id": 95
+      "id": 95,
+      "berry": "BERRY_ID_GREPA"
     },
     "BERRY_TREE_ROUTE229_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE229_3",
-      "id": 96
+      "id": 96,
+      "berry": "BERRY_ID_QUALOT"
     },
     "BERRY_TREE_ROUTE229_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE229_4",
-      "id": 97
+      "id": 97,
+      "berry": "BERRY_ID_QUALOT"
     },
     "BERRY_TREE_ROUTE230_1": {
       "name": "BERRY_TREE_SINNOH_ROUTE230_1",
-      "id": 98
+      "id": 98,
+      "berry": "BERRY_ID_KELPSY"
     },
     "BERRY_TREE_ROUTE230_2": {
       "name": "BERRY_TREE_SINNOH_ROUTE230_2",
-      "id": 99
+      "id": 99,
+      "berry": "BERRY_ID_KELPSY"
     },
     "BERRY_TREE_ROUTE230_3": {
       "name": "BERRY_TREE_SINNOH_ROUTE230_3",
-      "id": 100
+      "id": 100,
+      "berry": "BERRY_ID_GREPA"
     },
     "BERRY_TREE_ROUTE230_4": {
       "name": "BERRY_TREE_SINNOH_ROUTE230_4",
-      "id": 101
+      "id": 101,
+      "berry": "BERRY_ID_GREPA"
     },
     "BERRY_TREE_FIGHTAREA_1": {
       "name": "BERRY_TREE_SINNOH_FIGHTAREA_1",
-      "id": 102
+      "id": 102,
+      "berry": "BERRY_ID_POMEG"
     },
     "BERRY_TREE_FIGHTAREA_2": {
       "name": "BERRY_TREE_SINNOH_FIGHTAREA_2",
-      "id": 103
+      "id": 103,
+      "berry": "BERRY_ID_POMEG"
     },
     "BERRY_TREE_FIGHTAREA_3": {
       "name": "BERRY_TREE_SINNOH_FIGHTAREA_3",
-      "id": 104
+      "id": 104,
+      "berry": "BERRY_ID_HONDEW"
     },
     "BERRY_TREE_FIGHTAREA_4": {
       "name": "BERRY_TREE_SINNOH_FIGHTAREA_4",
-      "id": 105
+      "id": 105,
+      "berry": "BERRY_ID_HONDEW"
     },
     "BERRY_TREE_RESORTAREA_1": {
       "name": "BERRY_TREE_SINNOH_RESORTAREA_1",
-      "id": 106
+      "id": 106,
+      "berry": "BERRY_ID_LUM"
     },
     "BERRY_TREE_RESORTAREA_2": {
       "name": "BERRY_TREE_SINNOH_RESORTAREA_2",
-      "id": 107
+      "id": 107,
+      "berry": "BERRY_ID_LEPPA"
     },
     "BERRY_TREE_RESORTAREA_3": {
       "name": "BERRY_TREE_SINNOH_RESORTAREA_3",
-      "id": 108
+      "id": 108,
+      "berry": "BERRY_ID_QUALOT"
     },
     "BERRY_TREE_RESORTAREA_4": {
       "name": "BERRY_TREE_SINNOH_RESORTAREA_4",
+      "id": 109,
+      "berry": "BERRY_ID_GREPA"
+    }
+  },
+  "obstacles": {
+    "EternaCity:15,8": {
+      "id": 0
+    },
+    "EternaCity:16,8": {
+      "id": 1
+    },
+    "EternaCity:17,8": {
+      "id": 2
+    },
+    "EternaCity:24,3": {
+      "id": 3
+    },
+    "Route206:18,103": {
+      "id": 4
+    },
+    "Route206:19,103": {
+      "id": 5
+    },
+    "Route206:22,95": {
+      "id": 6
+    },
+    "Route208:35,11": {
+      "id": 7
+    },
+    "Route208:36,12": {
+      "id": 8
+    },
+    "Route208:36,13": {
+      "id": 9
+    },
+    "Route208:14,15": {
+      "id": 10
+    },
+    "Route208:9,20": {
+      "id": 11
+    },
+    "Route209:65,24": {
+      "id": 12
+    },
+    "Route210_North:16,23": {
+      "id": 13
+    },
+    "Route210_North:78,15": {
+      "id": 14
+    },
+    "Route210_North:17,24": {
+      "id": 15
+    },
+    "Route211_East:8,19": {
+      "id": 16
+    },
+    "Route211_East:23,9": {
+      "id": 17
+    },
+    "Route211_East:16,6": {
+      "id": 18
+    },
+    "Route211_East:14,6": {
+      "id": 19
+    },
+    "Route211_East:20,9": {
+      "id": 20
+    },
+    "Route211_East:15,7": {
+      "id": 21
+    },
+    "Route211_East:23,7": {
+      "id": 22
+    },
+    "Route211_West:29,12": {
+      "id": 23
+    },
+    "Route212_North:8,74": {
+      "id": 24
+    },
+    "Route212_South:17,15": {
+      "id": 25
+    },
+    "Route212_South:50,7": {
+      "id": 26
+    },
+    "Route212_South:50,8": {
+      "id": 27
+    },
+    "Route212_South:79,3": {
+      "id": 28
+    },
+    "Route212_South:87,4": {
+      "id": 29
+    },
+    "Route212_South:90,4": {
+      "id": 30
+    },
+    "Route212_South:103,6": {
+      "id": 31
+    },
+    "Route212_South:114,27": {
+      "id": 32
+    },
+    "Route212_South:115,27": {
+      "id": 33
+    },
+    "Route213:17,25": {
+      "id": 34
+    },
+    "Route213:39,24": {
+      "id": 35
+    },
+    "Route213:27,36": {
+      "id": 36
+    },
+    "Route213:31,39": {
+      "id": 37
+    },
+    "Route213:24,40": {
+      "id": 38
+    },
+    "Route213:25,41": {
+      "id": 39
+    },
+    "Route214:10,41": {
+      "id": 40
+    },
+    "Route214:9,41": {
+      "id": 41
+    },
+    "Route215:35,6": {
+      "id": 42
+    },
+    "Route215:45,22": {
+      "id": 43
+    },
+    "Route215:58,6": {
+      "id": 44
+    },
+    "Route215:81,16": {
+      "id": 45
+    },
+    "Route215:81,17": {
+      "id": 46
+    },
+    "Route222:53,19": {
+      "id": 47
+    },
+    "Route222:68,23": {
+      "id": 48
+    },
+    "Route222:78,9": {
+      "id": 49
+    },
+    "Route225:24,71": {
+      "id": 50
+    },
+    "Route225:24,72": {
+      "id": 51
+    },
+    "Route225:5,46": {
+      "id": 52
+    },
+    "Route225:5,47": {
+      "id": 53
+    },
+    "Route225:6,18": {
+      "id": 54
+    },
+    "Route225:6,19": {
+      "id": 55
+    },
+    "Route225:26,39": {
+      "id": 56
+    },
+    "Route225:27,39": {
+      "id": 57
+    },
+    "Route228:25,52": {
+      "id": 58
+    },
+    "Route228:13,33": {
+      "id": 59
+    },
+    "Route228:14,33": {
+      "id": 60
+    },
+    "Route228:15,33": {
+      "id": 61
+    },
+    "Route229:52,22": {
+      "id": 62
+    },
+    "Route229:52,21": {
+      "id": 63
+    },
+    "Route229:40,10": {
+      "id": 64
+    },
+    "Route229:53,20": {
+      "id": 65
+    },
+    "Route229:58,20": {
+      "id": 66
+    },
+    "Route230:36,8": {
+      "id": 67
+    },
+    "Route230:42,4": {
+      "id": 68
+    },
+    "Route230:51,10": {
+      "id": 69
+    },
+    "Route230:55,13": {
+      "id": 70
+    },
+    "EternaForest:58,23": {
+      "id": 71
+    },
+    "EternaForest:59,23": {
+      "id": 72
+    },
+    "EternaForest:61,23": {
+      "id": 73
+    },
+    "EternaForest:24,56": {
+      "id": 74
+    },
+    "EternaForest:24,57": {
+      "id": 75
+    },
+    "MtCoronet_Outside_North:30,11": {
+      "id": 76
+    },
+    "MtCoronet_Outside_North:50,9": {
+      "id": 77
+    },
+    "MtCoronet_Outside_North:56,6": {
+      "id": 78
+    },
+    "MtCoronet_Outside_North:56,37": {
+      "id": 79
+    },
+    "MtCoronet_Outside_North:55,32": {
+      "id": 80
+    },
+    "MtCoronet_Outside_North:28,11": {
+      "id": 81
+    },
+    "MtCoronet_Outside_South:13,32": {
+      "id": 82
+    },
+    "MtCoronet_Outside_South:60,15": {
+      "id": 83
+    },
+    "MtCoronet_Outside_South:55,7": {
+      "id": 84
+    },
+    "MtCoronet_Outside_South:55,15": {
+      "id": 85
+    },
+    "MtCoronet_Outside_South:62,7": {
+      "id": 86
+    },
+    "MtCoronet_Outside_South:59,11": {
+      "id": 87
+    },
+    "MtCoronet_Outside_South:58,1": {
+      "id": 88
+    },
+    "OreburghGate_1F:15,4": {
+      "id": 89
+    },
+    "OreburghGate_1F:10,4": {
+      "id": 90
+    },
+    "OreburghGate_1F:8,8": {
+      "id": 91
+    },
+    "OreburghGate_1F:7,7": {
+      "id": 92
+    },
+    "OreburghGate_1F:7,21": {
+      "id": 93
+    },
+    "OreburghGate_1F:9,22": {
+      "id": 94
+    },
+    "OreburghGate_1F:11,22": {
+      "id": 95
+    },
+    "OreburghGate_1F:21,22": {
+      "id": 96
+    },
+    "OreburghGate_B1F:6,12": {
+      "id": 97
+    },
+    "OreburghGate_B1F:35,19": {
+      "id": 98
+    },
+    "OreburghGate_B1F:25,18": {
+      "id": 99
+    },
+    "OreburghGate_B1F:36,13": {
+      "id": 100
+    },
+    "OreburghGate_B1F:40,13": {
+      "id": 101
+    },
+    "OreburghGate_B1F:44,13": {
+      "id": 102
+    },
+    "OreburghGate_B1F:50,10": {
+      "id": 103
+    },
+    "OreburghGate_B1F:52,8": {
+      "id": 104
+    },
+    "OreburghMine_B2F:19,25": {
+      "id": 105
+    },
+    "OreburghMine_B2F:17,25": {
+      "id": 106
+    },
+    "RavagedPath:23,35": {
+      "id": 107
+    },
+    "RavagedPath:22,34": {
+      "id": 108
+    },
+    "RavagedPath:17,32": {
       "id": 109
+    },
+    "RavagedPath:12,33": {
+      "id": 110
+    },
+    "RavagedPath:13,31": {
+      "id": 111
+    },
+    "RavagedPath:9,32": {
+      "id": 112
+    },
+    "RavagedPath:7,32": {
+      "id": 113
+    },
+    "RavagedPath:22,33": {
+      "id": 114
+    },
+    "RavagedPath:10,30": {
+      "id": 115
+    },
+    "RavagedPath:8,30": {
+      "id": 116
+    },
+    "RavagedPath:7,30": {
+      "id": 117
+    },
+    "RavagedPath:12,29": {
+      "id": 118
+    },
+    "RavagedPath:11,29": {
+      "id": 119
+    },
+    "RavagedPath:5,18": {
+      "id": 120
+    },
+    "RavagedPath:3,16": {
+      "id": 121
+    },
+    "RavagedPath:2,14": {
+      "id": 122
+    },
+    "RavagedPath:3,11": {
+      "id": 123
+    },
+    "RavagedPath:4,8": {
+      "id": 124
+    },
+    "RavagedPath:3,7": {
+      "id": 125
+    },
+    "RavagedPath:5,3": {
+      "id": 126
+    },
+    "RavagedPath:11,7": {
+      "id": 127
+    },
+    "RavagedPath:12,7": {
+      "id": 128
+    },
+    "RavagedPath:13,7": {
+      "id": 129
+    },
+    "RavagedPath:11,8": {
+      "id": 130
+    },
+    "RavagedPath:12,8": {
+      "id": 131
+    },
+    "RavagedPath:13,8": {
+      "id": 132
+    },
+    "MtCoronet_B1F:2,4": {
+      "id": 133
+    },
+    "MtCoronet_B1F:4,14": {
+      "id": 134
+    },
+    "MtCoronet_B1F:13,16": {
+      "id": 135
+    },
+    "MtCoronet_B1F:25,12": {
+      "id": 136
+    },
+    "MtCoronet_B1F:28,13": {
+      "id": 137
+    },
+    "MtCoronet_B1F:29,14": {
+      "id": 138
+    },
+    "MtCoronet_B1F:6,22": {
+      "id": 139
+    },
+    "MtCoronet_B1F:7,24": {
+      "id": 140
+    },
+    "MtCoronet_B1F:7,26": {
+      "id": 141
+    },
+    "MtCoronet_B1F:5,29": {
+      "id": 142
+    },
+    "MtCoronet_B1F:7,33": {
+      "id": 143
+    },
+    "MtCoronet_B1F:29,29": {
+      "id": 144
+    },
+    "MtCoronet_B1F:4,42": {
+      "id": 145
+    },
+    "MtCoronet_B1F:7,44": {
+      "id": 146
+    },
+    "MtCoronet_B1F:4,58": {
+      "id": 147
+    },
+    "MtCoronet_B1F:3,61": {
+      "id": 148
+    },
+    "MtCoronet_1F_South:20,23": {
+      "id": 149
+    },
+    "MtCoronet_1F_South:24,23": {
+      "id": 150
+    },
+    "MtCoronet_1F_South:28,23": {
+      "id": 151
+    },
+    "MtCoronet_1F_South:29,22": {
+      "id": 152
+    },
+    "MtCoronet_1F_North_Room1:28,3": {
+      "id": 153
+    },
+    "MtCoronet_1F_North_Room1:26,20": {
+      "id": 154
+    },
+    "MtCoronet_1F_North_Room1:29,20": {
+      "id": 155
+    },
+    "MtCoronet_1F_North_Room1:30,21": {
+      "id": 156
+    },
+    "MtCoronet_1F_North_Room1:25,32": {
+      "id": 157
+    },
+    "MtCoronet_1F_North_Room1:14,28": {
+      "id": 158
+    },
+    "MtCoronet_1F_North_Room1:17,47": {
+      "id": 159
+    },
+    "SnowpointTemple_B2F:5,10": {
+      "id": 160
+    },
+    "SnowpointTemple_B2F:10,13": {
+      "id": 161
+    },
+    "WaywardCave_1F:39,43": {
+      "id": 162
+    },
+    "WaywardCave_1F:36,30": {
+      "id": 163
+    },
+    "WaywardCave_1F:17,30": {
+      "id": 164
+    },
+    "WaywardCave_1F:5,45": {
+      "id": 165
+    },
+    "WaywardCave_1F:27,17": {
+      "id": 166
+    },
+    "WaywardCave_1F:10,4": {
+      "id": 167
+    },
+    "WaywardCave_1F:32,4": {
+      "id": 168
+    },
+    "WaywardCave_1F:55,30": {
+      "id": 169
+    },
+    "WaywardCave_1F:58,41": {
+      "id": 170
+    },
+    "WaywardCave_1F:67,53": {
+      "id": 171
+    },
+    "WaywardCave_1F:89,28": {
+      "id": 172
+    },
+    "MtCoronet_1F_TunnelRoom:11,10": {
+      "id": 173
+    },
+    "MtCoronet_1F_TunnelRoom:10,9": {
+      "id": 174
+    },
+    "MtCoronet_1F_TunnelRoom:26,3": {
+      "id": 175
+    },
+    "MtCoronet_1F_TunnelRoom:19,26": {
+      "id": 176
+    },
+    "MtCoronet_1F_TunnelRoom:18,27": {
+      "id": 177
+    },
+    "MtCoronet_1F_TunnelRoom:12,29": {
+      "id": 178
+    },
+    "MtCoronet_1F_TunnelRoom:16,32": {
+      "id": 179
+    },
+    "MtCoronet_1F_TunnelRoom:18,36": {
+      "id": 180
+    },
+    "MtCoronet_1F_TunnelRoom:16,38": {
+      "id": 181
+    },
+    "MtCoronet_1F_TunnelRoom:15,40": {
+      "id": 182
+    },
+    "MtCoronet_1F_TunnelRoom:27,51": {
+      "id": 183
+    },
+    "MtCoronet_1F_TunnelRoom:6,52": {
+      "id": 184
+    },
+    "MtCoronet_1F_TunnelRoom:6,51": {
+      "id": 185
+    },
+    "MtCoronet_4F_Room1:6,7": {
+      "id": 186
+    },
+    "MtCoronet_4F_Room1:8,9": {
+      "id": 187
+    },
+    "MtCoronet_4F_Room1:5,10": {
+      "id": 188
+    },
+    "MtCoronet_4F_Room1:26,20": {
+      "id": 189
+    },
+    "MtCoronet_4F_Room1:29,24": {
+      "id": 190
+    },
+    "MtCoronet_4F_Room1:30,25": {
+      "id": 191
+    },
+    "SinnohVictoryRoad_2F:9,36": {
+      "id": 192
+    },
+    "SinnohVictoryRoad_2F:15,16": {
+      "id": 193
+    },
+    "SinnohVictoryRoad_2F:16,19": {
+      "id": 194
+    },
+    "SinnohVictoryRoad_2F:17,19": {
+      "id": 195
+    },
+    "SinnohVictoryRoad_2F:5,34": {
+      "id": 196
+    },
+    "SinnohVictoryRoad_2F:41,31": {
+      "id": 197
+    },
+    "SinnohVictoryRoad_2F:9,10": {
+      "id": 198
+    },
+    "StarkMountain_Room1:8,12": {
+      "id": 199
+    },
+    "StarkMountain_Room3:9,11": {
+      "id": 200
+    },
+    "StarkMountain_Room2_West:43,31": {
+      "id": 201
+    },
+    "StarkMountain_Room2_West:41,16": {
+      "id": 202
+    },
+    "StarkMountain_Room2_East:12,54": {
+      "id": 203
     }
   }
 }

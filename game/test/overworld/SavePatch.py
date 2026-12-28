@@ -37,10 +37,10 @@ SUPPORTED_VERSIONS = range(SAVE_FORMAT_LAYOUT_MIN, SAVE_FORMAT_VERSION + 1)
 # this table is both the source of truth used below AND the probe's own script. Do not add a
 # value here without its expression; an unprobeable entry is an unverifiable one.
 PROBED = {
-    'SB1_SIZE':            ('sizeof(struct SaveBlock1)', 15124),
+    'SB1_SIZE':            ('sizeof(struct SaveBlock1)', 15164),
     'SB2_SIZE':            ('sizeof(struct SaveBlock2)', 3924),
     'SB3_SIZE':            ('sizeof(struct SaveBlock3)', 1408),
-    'PK_SIZE':             ('sizeof(struct PokemonStorage)', 34144),
+    'PK_SIZE':             ('sizeof(struct PokemonStorage)', 35032),
     'BoxPokemon.size':     ('sizeof(struct BoxPokemon)', 80),
     'BoxPokemon.secure':   ('offsetof(struct BoxPokemon, secure)', 32),
 

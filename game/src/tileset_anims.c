@@ -1461,6 +1461,21 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
+// Gimnasio de Ciudad Vetusta (LiderMorti): las flores de Ciudad Azulona en otro sitio del tileset.
+static void TilesetAnim_EternaGym(u16 timer)
+{
+    if (timer % 16 == 0)
+        AppendTilesetAnimToBuffer(sTilesetAnims_CeladonGym_Flowers[timer / 16 % ARRAY_COUNT(sTilesetAnims_CeladonGym_Flowers)],
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(512)), 4 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_EternaGym(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_EternaGym;
+}
+
 
 // === Johto anims (ported from upstream PokemonHnS-Development/pokemonHnS, src/tileset_anims.c) ===
 //

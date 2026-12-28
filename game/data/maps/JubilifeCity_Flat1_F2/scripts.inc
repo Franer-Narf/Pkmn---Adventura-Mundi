@@ -24,16 +24,16 @@ JubilifeCity_Flat1_F2_EventScript_PtNpc3::
 	end
 
 JubilifeCity_Flat1_F2_Text_PtNpc3:
-	.string "You can trade POKéMON with people\n"
-	.string "around the world on Nintendo WFC…\p"
-	.string "Just hearing that gets my heart\n"
-	.string "racing. Such exciting times!$"
+	.string "Imagine trading Pokémon with\n"
+	.string "people all over the world…\p"
+	.string "Just thinking about it\n"
+	.string "makes my heart race!$"
 
 JubilifeCity_Flat1_F2_EventScript_PtNpc4::
 	msgbox JubilifeCity_Flat1_F2_Text_PtNpc4, MSGBOX_NPC
 	end
 
 JubilifeCity_Flat1_F2_Text_PtNpc4:
-	.string "When you connect with people on\n"
-	.string "Nintendo WFC, it's hard to tell if the\l"
-	.string "world's big or small.$"
+	.string "When you meet people from\n"
+	.string "far away, it's hard to tell\l"
+	.string "if the world is big or small.$"
