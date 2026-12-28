@@ -1,0 +1,6230 @@
+{
+  "flags": {
+    "FLAG_SN_HIDE_TWINLEAF_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_TWINLEAF_BARRY",
+      "id": 32
+    },
+    "FLAG_HIDDEN_ITEM_LAVARIDGE_TOWN_ICE_HEAL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_TWINLEAF_TOWN_1",
+      "id": 33
+    },
+    "FLAG_SN_TWINLEAF_THUD": {
+      "name": "FLAG_SINNOH_TWINLEAF_THUD",
+      "id": 34
+    },
+    "FLAG_HIDE_SANDGEM_DAWN": {
+      "name": "FLAG_SINNOH_HIDE_SANDGEM_DAWN",
+      "id": 35
+    },
+    "FLAG_HIDE_SANDGEM_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_SANDGEM_BARRY",
+      "id": 36
+    },
+    "FLAG_HIDE_SANDGEM_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_SANDGEM_ROWAN",
+      "id": 37
+    },
+    "FLAG_HIDE_JUBILIFE_DAWN": {
+      "name": "FLAG_SINNOH_HIDE_JUBILIFE_DAWN",
+      "id": 38
+    },
+    "FLAG_HIDE_JUBILIFE_GRUNTS": {
+      "name": "FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS",
+      "id": 39
+    },
+    "FLAG_HIDE_JUBILIFE_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_JUBILIFE_LOOKER",
+      "id": 40
+    },
+    "FLAG_ITEM_ROUTE_123_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_JUBILIFE_CITY_1",
+      "id": 41
+    },
+    "FLAG_HIDDEN_ITEM_TRICK_HOUSE_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_JUBILIFE_CITY_1",
+      "id": 42
+    },
+    "FLAG_HIDE_SCHOOL_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_SCHOOL_BARRY",
+      "id": 43
+    },
+    "FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MASTER_BALL": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_CITY_1",
+      "id": 44
+    },
+    "FLAG_ITEM_OLD_MAGMA_HIDEOUT_B1F_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_CITY_2",
+      "id": 45
+    },
+    "FLAG_SN_HIDE_ORE_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_ORE_BARRY",
+      "id": 46
+    },
+    "FLAG_SN_HIDE_ORE_BARRY_POST": {
+      "name": "FLAG_SINNOH_HIDE_ORE_BARRY_POST",
+      "id": 47
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_111_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_OREBURGH_CITY_1",
+      "id": 48
+    },
+    "FLAG_SN_ORE_BARRY_MET": {
+      "name": "FLAG_SINNOH_ORE_BARRY_MET",
+      "id": 49
+    },
+    "FLAG_SN_ORE_YOUNGSTER_DONE": {
+      "name": "FLAG_SINNOH_ORE_YOUNGSTER_DONE",
+      "id": 50
+    },
+    "FLAG_RECEIVED_OREBURGHCITY_SUPER_POTION": {
+      "name": "FLAG_SINNOH_RECEIVED_OREBURGHCITY_SUPER_POTION",
+      "id": 51
+    },
+    "FLAG_SN_ORE_BARRY_POST": {
+      "name": "FLAG_SINNOH_ORE_BARRY_POST",
+      "id": 52
+    },
+    "FLAG_HIDE_FLOAROMA_GRUNTS": {
+      "name": "FLAG_SINNOH_HIDE_FLOAROMA_GRUNTS",
+      "id": 53
+    },
+    "FLAG_SN_RECEIVED_GRACIDEA": {
+      "name": "FLAG_SINNOH_RECEIVED_GRACIDEA",
+      "id": 54
+    },
+    "FLAG_HIDE_ETERNA_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_ETERNA_BARRY",
+      "id": 55
+    },
+    "FLAG_HIDE_ETERNA_STATUE": {
+      "name": "FLAG_SINNOH_HIDE_ETERNA_STATUE",
+      "id": 56
+    },
+    "FLAG_ITEM_OLD_MAGMA_HIDEOUT_B2F_NEST_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_1",
+      "id": 57
+    },
+    "FLAG_ITEM_MOSSDEEP_STEVENS_HOUSE_HM08": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_2",
+      "id": 58
+    },
+    "FLAG_HIDE_ETERNA_GALACTIC": {
+      "name": "FLAG_SINNOH_HIDE_ETERNA_GALACTIC",
+      "id": 59
+    },
+    "FLAG_SN_HIDE_ETERNA_CYNTHIA_EGG": {
+      "name": "FLAG_SINNOH_HIDE_ETERNA_CYNTHIA_EGG",
+      "id": 60
+    },
+    "FLAG_ITEM_SN_ETERNACITY_TM46": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_3",
+      "id": 61
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_113_ETHER": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ETERNA_CITY_1",
+      "id": 62
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_114_CARBOS": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ETERNA_CITY_2",
+      "id": 63
+    },
+    "FLAG_SN_RECEIVED_TOGEPI_EGG": {
+      "name": "FLAG_SINNOH_RECEIVED_TOGEPI_EGG",
+      "id": 64
+    },
+    "FLAG_SN_HIDE_KEIRA": {
+      "name": "FLAG_SINNOH_HIDE_KEIRA",
+      "id": 65
+    },
+    "FLAG_SN_HIDE_GYM_BLOCK": {
+      "name": "FLAG_SINNOH_HIDE_GYM_BLOCK",
+      "id": 66
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_127_HP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_HEARTHOME_CITY_1",
+      "id": 67
+    },
+    "FLAG_SN_MRGOODS_GIFT": {
+      "name": "FLAG_SINNOH_MRGOODS_GIFT",
+      "id": 68
+    },
+    "FLAG_SN_MET_KEIRA": {
+      "name": "FLAG_SINNOH_MET_KEIRA",
+      "id": 69
+    },
+    "FLAG_SN_MET_FANTINA": {
+      "name": "FLAG_SINNOH_MET_FANTINA",
+      "id": 70
+    },
+    "FLAG_ITEM_PETALBURG_CITY_ETHER": {
+      "name": "FLAG_SINNOH_ITEM_SOLACEON_TOWN_1",
+      "id": 71
+    },
+    "FLAG_ITEM_RUSTBORO_CITY_X_DEFEND": {
+      "name": "FLAG_SINNOH_ITEM_SOLACEON_TOWN_2",
+      "id": 72
+    },
+    "FLAG_SN_HIDE_SOL_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_SOL_BARRY",
+      "id": 73
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_127_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SOLACEON_TOWN_1",
+      "id": 74
+    },
+    "FLAG_RECEIVED_SECRET_POWER": {
+      "name": "FLAG_SINNOH_RECEIVED_SECRET_POWER",
+      "id": 75
+    },
+    "FLAG_SN_SOLACEON_BARRY": {
+      "name": "FLAG_SINNOH_SOLACEON_BARRY",
+      "id": 76
+    },
+    "FLAG_ITEM_LILYCOVE_CITY_MAX_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_CELESTIC_TOWN_1",
+      "id": 77
+    },
+    "FLAG_SN_HIDE_CEL_GRUNT": {
+      "name": "FLAG_SINNOH_HIDE_CEL_GRUNT",
+      "id": 78
+    },
+    "FLAG_SN_HIDE_CEL_CYNTHIA": {
+      "name": "FLAG_SINNOH_HIDE_CEL_CYNTHIA",
+      "id": 79
+    },
+    "FLAG_SN_HIDE_CEL_ELDER_OUT": {
+      "name": "FLAG_SINNOH_HIDE_CEL_ELDER_OUT",
+      "id": 80
+    },
+    "FLAG_ITEM_MOSSDEEP_CITY_NET_BALL": {
+      "name": "FLAG_SINNOH_ITEM_VEILSTONE_CITY_1",
+      "id": 81
+    },
+    "FLAG_ITEM_METEOR_FALLS_1F_1R_TM_IRON_TAIL": {
+      "name": "FLAG_SINNOH_ITEM_VEILSTONE_CITY_2",
+      "id": 82
+    },
+    "FLAG_ITEM_METEOR_FALLS_1F_1R_FULL_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_VEILSTONE_CITY_3",
+      "id": 83
+    },
+    "FLAG_SN_HIDE_GYM_CP": {
+      "name": "FLAG_SINNOH_HIDE_GYM_CP",
+      "id": 84
+    },
+    "FLAG_SN_HIDE_GYM_WAKE": {
+      "name": "FLAG_SINNOH_HIDE_GYM_WAKE",
+      "id": 85
+    },
+    "FLAG_SN_HIDE_WH_GRUNTS": {
+      "name": "FLAG_SINNOH_HIDE_WH_GRUNTS",
+      "id": 86
+    },
+    "FLAG_SN_HIDE_WH_CP": {
+      "name": "FLAG_SINNOH_HIDE_WH_CP",
+      "id": 87
+    },
+    "FLAG_SN_HIDE_WH_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_WH_LOOKER",
+      "id": 88
+    },
+    "FLAG_SN_HIDE_KEY_GRUNT": {
+      "name": "FLAG_SINNOH_HIDE_KEY_GRUNT",
+      "id": 89
+    },
+    "FLAG_SN_HIDE_KEY_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_KEY_LOOKER",
+      "id": 90
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_127_RED_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_VEILSTONE_CITY_1",
+      "id": 91
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_128_PROTEIN": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_VEILSTONE_CITY_2",
+      "id": 92
+    },
+    "FLAG_RECEIVED_SN_VEILSTONE_CITY_TM63": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_VEILSTONE_CITY_TM63",
+      "id": 93
+    },
+    "FLAG_SN_VEIL_GYM_SCENE_DONE": {
+      "name": "FLAG_SINNOH_VEIL_GYM_SCENE_DONE",
+      "id": 94
+    },
+    "FLAG_SN_VEIL_WAREHOUSE_DONE": {
+      "name": "FLAG_SINNOH_VEIL_WAREHOUSE_DONE",
+      "id": 95
+    },
+    "FLAG_SN_RECEIVED_GALACTIC_KEY": {
+      "name": "FLAG_SINNOH_RECEIVED_GALACTIC_KEY",
+      "id": 96
+    },
+    "FLAG_SN_VEIL_STORAGE_OPEN": {
+      "name": "FLAG_SINNOH_VEIL_STORAGE_OPEN",
+      "id": 97
+    },
+    "FLAG_SN_KEY_GRUNT_FLED": {
+      "name": "FLAG_SINNOH_KEY_GRUNT_FLED",
+      "id": 98
+    },
+    "FLAG_ITEM_METEOR_FALLS_1F_1R_MOON_STONE": {
+      "name": "FLAG_SINNOH_ITEM_PASTORIA_CITY_1",
+      "id": 99
+    },
+    "FLAG_SN_HIDE_PAST_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_PAST_BARRY",
+      "id": 100
+    },
+    "FLAG_SN_HIDE_PAST_GRUNT": {
+      "name": "FLAG_SINNOH_HIDE_PAST_GRUNT",
+      "id": 101
+    },
+    "FLAG_SN_HIDE_PAST_WAKE_A": {
+      "name": "FLAG_SINNOH_HIDE_PAST_WAKE_A",
+      "id": 102
+    },
+    "FLAG_SN_HIDE_PAST_BOMB": {
+      "name": "FLAG_SINNOH_HIDE_PAST_BOMB",
+      "id": 103
+    },
+    "FLAG_SN_HIDE_PAST_BARRY_GUARD": {
+      "name": "FLAG_SINNOH_HIDE_PAST_BARRY_GUARD",
+      "id": 104
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_128_PEARL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_PASTORIA_CITY_1",
+      "id": 105
+    },
+    "FLAG_SN_PAST_BOMB_DONE": {
+      "name": "FLAG_SINNOH_PAST_BOMB_DONE",
+      "id": 106
+    },
+    "FLAG_SN_PAST_WAKE_A": {
+      "name": "FLAG_SINNOH_PAST_WAKE_A",
+      "id": 107
+    },
+    "FLAG_ITEM_CANALAVECITY_TM_U_TURN": {
+      "name": "FLAG_SINNOH_ITEM_CANALAVE_CITY_1",
+      "id": 108
+    },
+    "FLAG_SN_HIDE_CANAL_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_CANAL_BARRY",
+      "id": 109
+    },
+    "FLAG_ITEM_SN_CANALAVECITY_TM89": {
+      "name": "FLAG_SINNOH_ITEM_CANALAVE_CITY_2",
+      "id": 110
+    },
+    "FLAG_SN_HIDE_CANAL_GYM_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_CANAL_GYM_BARRY",
+      "id": 111
+    },
+    "FLAG_SN_HIDE_CANAL_EXPLOSION": {
+      "name": "FLAG_SINNOH_HIDE_CANAL_EXPLOSION",
+      "id": 112
+    },
+    "FLAG_SN_HIDE_CANAL_SAILOR": {
+      "name": "FLAG_SINNOH_HIDE_CANAL_SAILOR",
+      "id": 113
+    },
+    "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_CANALAVE_CITY_1",
+      "id": 114
+    },
+    "FLAG_SN_LAKE_VALOR_EXPLODED_4": {
+      "name": "FLAG_SINNOH_LAKE_VALOR_EXPLODED_4",
+      "id": 115
+    },
+    "FLAG_SN_ELDRITCH_SON_WOKE": {
+      "name": "FLAG_SINNOH_ELDRITCH_SON_WOKE",
+      "id": 116
+    },
+    "FLAG_SN_ELDRITCH_ASKED": {
+      "name": "FLAG_SINNOH_ELDRITCH_ASKED",
+      "id": 117
+    },
+    "FLAG_SN_ELDRITCH_THANKED": {
+      "name": "FLAG_SINNOH_ELDRITCH_THANKED",
+      "id": 118
+    },
+    "FLAG_SN_CANAL_BARRY_GYM_DONE": {
+      "name": "FLAG_SINNOH_CANAL_BARRY_GYM_DONE",
+      "id": 119
+    },
+    "FLAG_SN_CANAL_EXPLOSION_DONE": {
+      "name": "FLAG_SINNOH_CANAL_EXPLOSION_DONE",
+      "id": 120
+    },
+    "FLAG_ITEM_METEOR_FALLS_1F_1R_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_SNOWPOINT_CITY_1",
+      "id": 121
+    },
+    "FLAG_SN_HIDE_SNOW_CYNTHIA": {
+      "name": "FLAG_SINNOH_HIDE_SNOW_CYNTHIA",
+      "id": 122
+    },
+    "FLAG_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SNOWPOINT_CITY_1",
+      "id": 123
+    },
+    "FLAG_SN_SNOWPOINT_CYNTHIA": {
+      "name": "FLAG_SINNOH_SNOWPOINT_CYNTHIA",
+      "id": 124
+    },
+    "FLAG_SN_TEMPLE_OPEN": {
+      "name": "FLAG_SINNOH_TEMPLE_OPEN",
+      "id": 125
+    },
+    "FLAG_ITEM_SUNYSHORECITY_THUNDER_STONE": {
+      "name": "FLAG_SINNOH_ITEM_SUNYSHORE_CITY_1",
+      "id": 126
+    },
+    "FLAG_SN_HIDE_JASMINE": {
+      "name": "FLAG_SINNOH_HIDE_JASMINE",
+      "id": 127
+    },
+    "FLAG_SN_HIDE_FLINT": {
+      "name": "FLAG_SINNOH_HIDE_FLINT",
+      "id": 128
+    },
+    "FLAG_SN_HIDE_SUNY_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_SUNY_BARRY",
+      "id": 129
+    },
+    "FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SUNYSHORE_CITY_1",
+      "id": 130
+    },
+    "FLAG_HIDDEN_ITEM_SUNYSHORECITY_ZAP_PLATE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SUNYSHORE_CITY_2",
+      "id": 131
+    },
+    "FLAG_SN_SUNYSHORE_BARRY": {
+      "name": "FLAG_SINNOH_SUNYSHORE_BARRY",
+      "id": 132
+    },
+    "FLAG_SN_RECEIVED_HM_WATERFALL": {
+      "name": "FLAG_SINNOH_RECEIVED_HM_WATERFALL",
+      "id": 133
+    },
+    "FLAG_SN_MET_VOLKNER": {
+      "name": "FLAG_SINNOH_MET_VOLKNER",
+      "id": 134
+    },
+    "FLAG_SN_MET_FLINT": {
+      "name": "FLAG_SINNOH_MET_FLINT",
+      "id": 135
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_113_TM_DOUBLE_TEAM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_POKMON_LEAGUE_1",
+      "id": 136
+    },
+    "FLAG_HIDE_ROUTE201_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_ROUTE201_BARRY",
+      "id": 137
+    },
+    "FLAG_HIDE_ROUTE201_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_ROUTE201_ROWAN",
+      "id": 138
+    },
+    "FLAG_RECEIVED_ROUTE201_POTION": {
+      "name": "FLAG_SINNOH_RECEIVED_ROUTE201_POTION",
+      "id": 139
+    },
+    "FLAG_HIDE_ROUTE202_DAWN": {
+      "name": "FLAG_SINNOH_HIDE_ROUTE202_DAWN",
+      "id": 140
+    },
+    "FLAG_ITEM_ROUTE_102_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE202_1",
+      "id": 141
+    },
+    "FLAG_SN_HIDE_R202_RADAR": {
+      "name": "FLAG_SINNOH_HIDE_R202_RADAR",
+      "id": 142
+    },
+    "FLAG_SN_R202_RADAR_DONE": {
+      "name": "FLAG_SINNOH_R202_RADAR_DONE",
+      "id": 143
+    },
+    "FLAG_HIDE_ROUTE203_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_ROUTE203_BARRY",
+      "id": 144
+    },
+    "FLAG_ITEM_ROUTE_116_X_SPECIAL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE203_1",
+      "id": 145
+    },
+    "FLAG_ITEM_ROUTE_104_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE203_2",
+      "id": 146
+    },
+    "FLAG_ITEM_ROUTE_105_IRON": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE203_3",
+      "id": 147
+    },
+    "FLAG_ITEM_ROUTE_106_PROTEIN": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE204_1",
+      "id": 148
+    },
+    "FLAG_ITEM_ROUTE_109_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE204_2",
+      "id": 149
+    },
+    "FLAG_ITEM_ROUTE_110_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE204_3",
+      "id": 150
+    },
+    "FLAG_ITEM_ROUTE_110_DIRE_HIT": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE204_4",
+      "id": 151
+    },
+    "FLAG_ITEM_ROUTE_111_TM_SANDSTORM": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE204_5",
+      "id": 152
+    },
+    "FLAG_ITEM_SN_ROUTE204_TM09": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE204_6",
+      "id": 153
+    },
+    "FLAG_ITEM_ROUTE_111_STARDUST": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE205_NORTH_1",
+      "id": 154
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_119_CALCIUM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE205_NORTH_1",
+      "id": 155
+    },
+    "FLAG_HIDE_ROUTE205_GRUNTS": {
+      "name": "FLAG_SINNOH_HIDE_ROUTE205_GRUNTS",
+      "id": 156
+    },
+    "FLAG_ITEM_ROUTE_111_HP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE205_SOUTH_1",
+      "id": 157
+    },
+    "FLAG_ITEM_ROUTE_112_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE205_SOUTH_2",
+      "id": 158
+    },
+    "FLAG_ITEM_ROUTE_113_MAX_ETHER": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE205_SOUTH_3",
+      "id": 159
+    },
+    "FLAG_ITEM_ROUTE_113_SUPER_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE205_SOUTH_4",
+      "id": 160
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_119_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE205_SOUTH_1",
+      "id": 161
+    },
+    "FLAG_HIDE_MEADOW_GRUNTS": {
+      "name": "FLAG_SINNOH_HIDE_MEADOW_GRUNTS",
+      "id": 162
+    },
+    "FLAG_ITEM_RUSTURF_TUNNEL_POKE_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE206_1",
+      "id": 163
+    },
+    "FLAG_ITEM_RUSTURF_TUNNEL_MAX_ETHER": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE206_2",
+      "id": 164
+    },
+    "FLAG_ITEM_GRANITE_CAVE_1F_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE206_3",
+      "id": 165
+    },
+    "FLAG_ITEM_GRANITE_CAVE_B1F_POKE_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE206_4",
+      "id": 166
+    },
+    "FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_1_KEY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE206_1",
+      "id": 167
+    },
+    "FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_2_KEY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE206_2",
+      "id": 168
+    },
+    "FLAG_ITEM_MT_PYRE_5F_LAX_INCENSE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE207_1",
+      "id": 169
+    },
+    "FLAG_ITEM_GRANITE_CAVE_B2F_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE207_2",
+      "id": 170
+    },
+    "FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE207_3",
+      "id": 171
+    },
+    "FLAG_ITEM_PETALBURG_WOODS_X_ATTACK": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE207_4",
+      "id": 172
+    },
+    "FLAG_ITEM_PETALBURG_WOODS_GREAT_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE207_5",
+      "id": 173
+    },
+    "FLAG_SN_HIDE_R207_COUNTERPART": {
+      "name": "FLAG_SINNOH_HIDE_R207_COUNTERPART",
+      "id": 174
+    },
+    "FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_4_KEY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE207_1",
+      "id": 175
+    },
+    "FLAG_HIDDEN_ITEM_ABANDONED_SHIP_RM_6_KEY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE207_2",
+      "id": 176
+    },
+    "FLAG_HIDDEN_ITEM_SS_TIDAL_LOWER_DECK_LEFTOVERS": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE207_3",
+      "id": 177
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_124_CALCIUM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE207_4",
+      "id": 178
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE207_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE207_5",
+      "id": 179
+    },
+    "FLAG_SN_RECEIVED_VS_SEEKER": {
+      "name": "FLAG_SINNOH_RECEIVED_VS_SEEKER",
+      "id": 180
+    },
+    "FLAG_ITEM_ROUTE_104_POKE_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE208_1",
+      "id": 181
+    },
+    "FLAG_ITEM_PETALBURG_WOODS_ETHER": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE208_2",
+      "id": 182
+    },
+    "FLAG_ITEM_MAGMA_HIDEOUT_3F_3R_ECAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE208_3",
+      "id": 183
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_104_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE208_1",
+      "id": 184
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE208_2",
+      "id": 185
+    },
+    "FLAG_RECEIVED_ROUTE208_ODD_KEYSTONE": {
+      "name": "FLAG_SINNOH_RECEIVED_ROUTE208_ODD_KEYSTONE",
+      "id": 186
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_1_ORANGE_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_1",
+      "id": 187
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_HARBOR_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_2",
+      "id": 188
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_2_WAVE_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_3",
+      "id": 189
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_SHADOW_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_4",
+      "id": 190
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_3_WOOD_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_5",
+      "id": 191
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_4_MECH_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_6",
+      "id": 192
+    },
+    "FLAG_ITEM_SN_ROUTE209_TM47": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_7",
+      "id": 193
+    },
+    "FLAG_ITEM_SN_ROUTE209_TM19": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE209_8",
+      "id": 194
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_121_HP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE209_1",
+      "id": 195
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_121_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE209_2",
+      "id": 196
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_123_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE209_3",
+      "id": 197
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_114_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE209_4",
+      "id": 198
+    },
+    "FLAG_SN_DONE_SPIRITOMB": {
+      "name": "FLAG_SINNOH_DONE_SPIRITOMB",
+      "id": 199
+    },
+    "FLAG_SN_RECEIVED_GOOD_ROD": {
+      "name": "FLAG_SINNOH_RECEIVED_GOOD_ROD",
+      "id": 200
+    },
+    "FLAG_ITEM_ROUTE_124_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_NORTH_1",
+      "id": 201
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_6_GLITTER_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_NORTH_2",
+      "id": 202
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_7_TROPIC_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_NORTH_3",
+      "id": 203
+    },
+    "FLAG_ITEM_TRICK_HOUSE_PUZZLE_8_BEAD_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_NORTH_4",
+      "id": 204
+    },
+    "FLAG_ITEM_JAGGED_PASS_BURN_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_NORTH_5",
+      "id": 205
+    },
+    "FLAG_ITEM_SN_ROUTE210_NORTH_TM30": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_NORTH_6",
+      "id": 206
+    },
+    "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_PP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE210_NORTH_1",
+      "id": 207
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_104_SUPER_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE210_NORTH_2",
+      "id": 208
+    },
+    "FLAG_ITEM_AQUA_HIDEOUT_B1F_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_SOUTH_1",
+      "id": 209
+    },
+    "FLAG_ITEM_AQUA_HIDEOUT_B2F_NEST_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_SOUTH_2",
+      "id": 210
+    },
+    "FLAG_ITEM_MT_PYRE_EXTERIOR_MAX_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_SOUTH_3",
+      "id": 211
+    },
+    "FLAG_ITEM_MT_PYRE_EXTERIOR_TM_SKILL_SWAP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE210_SOUTH_4",
+      "id": 212
+    },
+    "FLAG_SN_HIDE_PSYDUCK": {
+      "name": "FLAG_SINNOH_HIDE_PSYDUCK",
+      "id": 213
+    },
+    "FLAG_SN_HIDE_R210_CYNTHIA": {
+      "name": "FLAG_SINNOH_HIDE_R210_CYNTHIA",
+      "id": 214
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_116_SUPER_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE210_SOUTH_1",
+      "id": 215
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_106_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE210_SOUTH_2",
+      "id": 216
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_106_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE210_SOUTH_3",
+      "id": 217
+    },
+    "FLAG_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_1": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE210_SOUTH_4",
+      "id": 218
+    },
+    "FLAG_HIDDEN_ITEM_GRANITE_CAVE_B2F_EVERSTONE_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE210_SOUTH_5",
+      "id": 219
+    },
+    "FLAG_SN_PSYDUCK_GONE": {
+      "name": "FLAG_SINNOH_PSYDUCK_GONE",
+      "id": 220
+    },
+    "FLAG_SN_USED_SECRETPOTION": {
+      "name": "FLAG_SINNOH_USED_SECRETPOTION",
+      "id": 221
+    },
+    "FLAG_SN_RECEIVED_OLD_CHARM": {
+      "name": "FLAG_SINNOH_RECEIVED_OLD_CHARM",
+      "id": 222
+    },
+    "FLAG_ITEM_NEW_MAUVILLE_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE211_EAST_1",
+      "id": 223
+    },
+    "FLAG_ITEM_NEW_MAUVILLE_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE211_EAST_2",
+      "id": 224
+    },
+    "FLAG_ITEM_SN_ROUTE211_EAST_TM29": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE211_EAST_3",
+      "id": 225
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_109_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE211_EAST_1",
+      "id": 226
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_6_LUXURY_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE211_WEST_1",
+      "id": 227
+    },
+    "FLAG_ITEM_SN_ROUTE211_WEST_TM12": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE211_WEST_2",
+      "id": 228
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_109_GREAT_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE211_WEST_1",
+      "id": 229
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_2_SCANNER": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_NORTH_1",
+      "id": 230
+    },
+    "FLAG_ITEM_SCORCHED_SLAB_TM_SUNNY_DAY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_NORTH_2",
+      "id": 231
+    },
+    "FLAG_ITEM_METEOR_FALLS_B1F_2R_TM_DRAGON_CLAW": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_NORTH_3",
+      "id": 232
+    },
+    "FLAG_ITEM_SHOAL_CAVE_ENTRANCE_BIG_PEARL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_NORTH_4",
+      "id": 233
+    },
+    "FLAG_ITEM_SHOAL_CAVE_INNER_ROOM_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_NORTH_5",
+      "id": 234
+    },
+    "FLAG_ITEM_SN_ROUTE212_NORTH_TM11": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_NORTH_6",
+      "id": 235
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_1": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_NORTH_1",
+      "id": 236
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_110_GREAT_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_NORTH_2",
+      "id": 237
+    },
+    "FLAG_ITEM_SHOAL_CAVE_STAIRS_ROOM_ICE_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_1",
+      "id": 238
+    },
+    "FLAG_ITEM_VICTORY_ROAD_1F_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_2",
+      "id": 239
+    },
+    "FLAG_ITEM_VICTORY_ROAD_1F_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_3",
+      "id": 240
+    },
+    "FLAG_ITEM_VICTORY_ROAD_B1F_TM_PSYCHIC": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_4",
+      "id": 241
+    },
+    "FLAG_ITEM_VICTORY_ROAD_B1F_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_5",
+      "id": 242
+    },
+    "FLAG_ITEM_VICTORY_ROAD_B2F_FULL_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_6",
+      "id": 243
+    },
+    "FLAG_ITEM_MT_PYRE_6F_TM_SHADOW_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_7",
+      "id": 244
+    },
+    "FLAG_ITEM_ROUTE212_SOUTH_TM_POISON_JAB": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_8",
+      "id": 245
+    },
+    "FLAG_ITEM_ROUTE212_SOUTH_TM_SILVER_WIND": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_9",
+      "id": 246
+    },
+    "FLAG_ITEM_SN_ROUTE212_SOUTH_TM84": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_10",
+      "id": 247
+    },
+    "FLAG_ITEM_SN_ROUTE212_SOUTH_TM62": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_11",
+      "id": 248
+    },
+    "FLAG_ITEM_SN_ROUTE212_SOUTH_TM06": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE212_SOUTH_12",
+      "id": 249
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_110_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_1",
+      "id": 250
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_110_FULL_HEAL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_2",
+      "id": 251
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_111_PROTEIN": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_3",
+      "id": 252
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_111_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_4",
+      "id": 253
+    },
+    "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_5",
+      "id": 254
+    },
+    "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_1": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_6",
+      "id": 255
+    },
+    "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_TINY_MUSHROOM_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_7",
+      "id": 256
+    },
+    "FLAG_HIDDEN_ITEM_PETALBURG_WOODS_POKE_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE212_SOUTH_8",
+      "id": 257
+    },
+    "FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_1",
+      "id": 258
+    },
+    "FLAG_ITEM_FIERY_PATH_TM_TOXIC": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_2",
+      "id": 259
+    },
+    "FLAG_ITEM_ROUTE_124_RED_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_3",
+      "id": 260
+    },
+    "FLAG_ITEM_ROUTE_124_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_4",
+      "id": 261
+    },
+    "FLAG_ITEM_SAFARI_ZONE_NORTH_WEST_TM_SOLAR_BEAM": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_5",
+      "id": 262
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_ROOMS_1F_HARBOR_MAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_6",
+      "id": 263
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_7",
+      "id": 264
+    },
+    "FLAG_SN_HIDE_BOMB": {
+      "name": "FLAG_SINNOH_HIDE_BOMB",
+      "id": 265
+    },
+    "FLAG_ITEM_SN_ROUTE213_TM40": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_8",
+      "id": 266
+    },
+    "FLAG_ITEM_SN_ROUTE213_TM05": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE213_9",
+      "id": 267
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_104_POKE_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_1",
+      "id": 268
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_106_POKE_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_2",
+      "id": 269
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_109_ETHER": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_3",
+      "id": 270
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_110_POKE_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_4",
+      "id": 271
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_118_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_5",
+      "id": 272
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_118_IRON": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_6",
+      "id": 273
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_119_FULL_HEAL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_7",
+      "id": 274
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_8",
+      "id": 275
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_120_ZINC": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_9",
+      "id": 276
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE213_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_10",
+      "id": 277
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_B1F_DIVE_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE214_1",
+      "id": 278
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_ROOMS_B1F_TM_ICE_BEAM": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE214_2",
+      "id": 279
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_ROOMS_2_1F_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE214_3",
+      "id": 280
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_CAPTAINS_OFFICE_STORAGE_KEY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE214_4",
+      "id": 281
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_3_WATER_STONE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE214_5",
+      "id": 282
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_120_RARE_CANDY_1": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE214_1",
+      "id": 283
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_117_REPEL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE214_2",
+      "id": 284
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_121_FULL_HEAL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE214_3",
+      "id": 285
+    },
+    "FLAG_ITEM_ABANDONED_SHIP_HIDDEN_FLOOR_ROOM_1_TM_RAIN_DANCE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE215_1",
+      "id": 286
+    },
+    "FLAG_ITEM_ROUTE_121_CARBOS": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE215_2",
+      "id": 287
+    },
+    "FLAG_ITEM_ROUTE_123_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE215_3",
+      "id": 288
+    },
+    "FLAG_ITEM_ROUTE_126_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE215_4",
+      "id": 289
+    },
+    "FLAG_ITEM_ROUTE_119_HYPER_POTION_2": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE215_5",
+      "id": 290
+    },
+    "FLAG_ITEM_ROUTE_120_HYPER_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE215_6",
+      "id": 291
+    },
+    "FLAG_ITEM_SN_ROUTE215_TM34": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE215_7",
+      "id": 292
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_123_HYPER_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE215_1",
+      "id": 293
+    },
+    "FLAG_HIDDEN_ITEM_LILYCOVE_CITY_POKE_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE215_2",
+      "id": 294
+    },
+    "FLAG_HIDDEN_ITEM_JAGGED_PASS_GREAT_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE215_3",
+      "id": 295
+    },
+    "FLAG_ITEM_ROUTE_120_NEST_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE216_1",
+      "id": 296
+    },
+    "FLAG_ITEM_ROUTE_123_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE216_2",
+      "id": 297
+    },
+    "FLAG_ITEM_NEW_MAUVILLE_THUNDER_STONE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE216_3",
+      "id": 298
+    },
+    "FLAG_ITEM_FIERY_PATH_FIRE_STONE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE216_4",
+      "id": 299
+    },
+    "FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_TM_HAIL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE216_5",
+      "id": 300
+    },
+    "FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE216_6",
+      "id": 301
+    },
+    "FLAG_ITEM_SN_ROUTE216_TM13": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE216_7",
+      "id": 302
+    },
+    "FLAG_HIDDEN_ITEM_JAGGED_PASS_FULL_HEAL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE216_1",
+      "id": 303
+    },
+    "FLAG_ITEM_ROUTE_103_GUARD_SPEC": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE217_1",
+      "id": 304
+    },
+    "FLAG_ITEM_ROUTE_104_X_ACCURACY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE217_2",
+      "id": 305
+    },
+    "FLAG_ITEM_MAUVILLE_CITY_X_SPEED": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE217_3",
+      "id": 306
+    },
+    "FLAG_ITEM_PETALBURG_WOODS_PARALYZE_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE217_4",
+      "id": 307
+    },
+    "FLAG_ITEM_ROUTE_115_GREAT_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE217_5",
+      "id": 308
+    },
+    "FLAG_ITEM_ROUTE217_HM08": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE217_6",
+      "id": 309
+    },
+    "FLAG_SN_HIDE_MAYLENE": {
+      "name": "FLAG_SINNOH_HIDE_MAYLENE",
+      "id": 310
+    },
+    "FLAG_ITEM_SN_ROUTE217_TM07": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE217_7",
+      "id": 311
+    },
+    "FLAG_HIDDEN_ITEM_MT_PYRE_EXTERIOR_MAX_ETHER": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_1",
+      "id": 312
+    },
+    "FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_ZINC": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_2",
+      "id": 313
+    },
+    "FLAG_HIDDEN_ITEM_MT_PYRE_SUMMIT_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_3",
+      "id": 314
+    },
+    "FLAG_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_4",
+      "id": 315
+    },
+    "FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_ELIXIR": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_5",
+      "id": 316
+    },
+    "FLAG_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_6",
+      "id": 317
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_120_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_7",
+      "id": 318
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_104_ANTIDOTE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_8",
+      "id": 319
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_108_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_9",
+      "id": 320
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_119_MAX_ETHER": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE217_10",
+      "id": 321
+    },
+    "FLAG_SN_MET_MAYLENE_217": {
+      "name": "FLAG_SINNOH_MET_MAYLENE_217",
+      "id": 322
+    },
+    "FLAG_ITEM_ROUTE218_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE218_1",
+      "id": 323
+    },
+    "FLAG_ITEM_ROUTE218_X_ACCURACY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE218_2",
+      "id": 324
+    },
+    "FLAG_ITEM_ROUTE218_HYPER_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE218_3",
+      "id": 325
+    },
+    "FLAG_ITEM_SAFARI_ZONE_NORTH_CALCIUM": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE219_1",
+      "id": 326
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_104_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE219_1",
+      "id": 327
+    },
+    "FLAG_ITEM_MT_PYRE_3F_SUPER_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE220_1",
+      "id": 328
+    },
+    "FLAG_ITEM_ROUTE_118_HYPER_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE220_2",
+      "id": 329
+    },
+    "FLAG_ITEM_NEW_MAUVILLE_FULL_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE220_3",
+      "id": 330
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_105_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE220_1",
+      "id": 331
+    },
+    "FLAG_ITEM_NEW_MAUVILLE_PARALYZE_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE221_1",
+      "id": 332
+    },
+    "FLAG_ITEM_AQUA_HIDEOUT_B1F_MASTER_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE221_2",
+      "id": 333
+    },
+    "FLAG_ITEM_MT_PYRE_2F_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE221_3",
+      "id": 334
+    },
+    "FLAG_ITEM_ROUTE221_TM_X_SCISSOR": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE221_4",
+      "id": 335
+    },
+    "FLAG_ITEM_SN_ROUTE221_TM81": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE221_5",
+      "id": 336
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE221_1",
+      "id": 337
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_109_HEART_SCALE_3": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE221_2",
+      "id": 338
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_1": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE221_3",
+      "id": 339
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE221_4",
+      "id": 340
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_3": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE221_5",
+      "id": 341
+    },
+    "FLAG_ITEM_MT_PYRE_4F_SEA_INCENSE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE222_1",
+      "id": 342
+    },
+    "FLAG_ITEM_SAFARI_ZONE_SOUTH_WEST_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE222_2",
+      "id": 343
+    },
+    "FLAG_ITEM_AQUA_HIDEOUT_B1F_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE222_3",
+      "id": 344
+    },
+    "FLAG_ITEM_ROUTE_119_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE222_4",
+      "id": 345
+    },
+    "FLAG_HIDDEN_ITEM_PETALBURG_CITY_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE222_1",
+      "id": 346
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_116_BLACK_GLASSES": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE222_2",
+      "id": 347
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_115_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE222_3",
+      "id": 348
+    },
+    "FLAG_ITEM_ROUTE_104_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE223_1",
+      "id": 349
+    },
+    "FLAG_ITEM_ROUTE_103_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE223_2",
+      "id": 350
+    },
+    "FLAG_ITEM_ROUTE_108_STAR_PIECE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE223_3",
+      "id": 351
+    },
+    "FLAG_ITEM_ROUTE_109_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE223_4",
+      "id": 352
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_113_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE223_1",
+      "id": 353
+    },
+    "FLAG_ITEM_ROUTE_110_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_1",
+      "id": 354
+    },
+    "FLAG_ITEM_ROUTE_111_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_2",
+      "id": 355
+    },
+    "FLAG_ITEM_ROUTE_113_HYPER_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_3",
+      "id": 356
+    },
+    "FLAG_ITEM_ROUTE_115_HEAL_POWDER": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_4",
+      "id": 357
+    },
+    "FLAG_ITEM_ROUTE_116_POTION": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_5",
+      "id": 358
+    },
+    "FLAG_ITEM_ROUTE_119_ELIXIR_2": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_6",
+      "id": 359
+    },
+    "FLAG_ITEM_ROUTE_120_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_7",
+      "id": 360
+    },
+    "FLAG_ITEM_ROUTE224_UPGRADE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE224_8",
+      "id": 361
+    },
+    "FLAG_SN_HIDE_SHAYMIN": {
+      "name": "FLAG_SINNOH_HIDE_SHAYMIN",
+      "id": 362
+    },
+    "FLAG_SN_HIDE_R224_OAK": {
+      "name": "FLAG_SINNOH_HIDE_R224_OAK",
+      "id": 363
+    },
+    "FLAG_SN_HIDE_R224_MARLEY": {
+      "name": "FLAG_SINNOH_HIDE_R224_MARLEY",
+      "id": 364
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_123_PP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE224_1",
+      "id": 365
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_121_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE224_2",
+      "id": 366
+    },
+    "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE224_3",
+      "id": 367
+    },
+    "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE224_4",
+      "id": 368
+    },
+    "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE224_5",
+      "id": 369
+    },
+    "FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE224_6",
+      "id": 370
+    },
+    "FLAG_HIDDEN_ITEM_SAFARI_ZONE_SOUTH_EAST_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE224_7",
+      "id": 371
+    },
+    "FLAG_SN_ROUTE224_TABLET": {
+      "name": "FLAG_SINNOH_ROUTE224_TABLET",
+      "id": 372
+    },
+    "FLAG_SN_DONE_SHAYMIN": {
+      "name": "FLAG_SINNOH_DONE_SHAYMIN",
+      "id": 373
+    },
+    "FLAG_ITEM_ROUTE_121_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE225_1",
+      "id": 374
+    },
+    "FLAG_ITEM_ROUTE_121_ZINC": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE225_2",
+      "id": 375
+    },
+    "FLAG_ITEM_MAGMA_HIDEOUT_1F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE225_3",
+      "id": 376
+    },
+    "FLAG_ITEM_ROUTE_123_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE225_4",
+      "id": 377
+    },
+    "FLAG_ITEM_ROUTE_123_REVIVAL_HERB": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE225_5",
+      "id": 378
+    },
+    "FLAG_ITEM_ROUTE_125_BIG_PEARL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE225_6",
+      "id": 379
+    },
+    "FLAG_ITEM_ROUTE_127_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE225_7",
+      "id": 380
+    },
+    "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE225_1",
+      "id": 381
+    },
+    "FLAG_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE225_2",
+      "id": 382
+    },
+    "FLAG_HIDDEN_ITEM_SAFARI_ZONE_SOUTH_EAST_PP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE225_3",
+      "id": 383
+    },
+    "FLAG_HIDDEN_ITEM_NAVEL_ROCK_TOP_SACRED_ASH": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE225_4",
+      "id": 384
+    },
+    "FLAG_ITEM_ROUTE_132_PROTEIN": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE226_1",
+      "id": 385
+    },
+    "FLAG_ITEM_ROUTE_133_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE226_2",
+      "id": 386
+    },
+    "FLAG_ITEM_ROUTE226_TM_ENERGY_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE226_3",
+      "id": 387
+    },
+    "FLAG_ITEM_SN_ROUTE226_TM53": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE226_4",
+      "id": 388
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_123_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE226_1",
+      "id": 389
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_105_BIG_PEARL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE226_2",
+      "id": 390
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE226_BIG_MUSHROOM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE226_3",
+      "id": 391
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE226_PP_MAX": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE226_4",
+      "id": 392
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE226_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE226_5",
+      "id": 393
+    },
+    "FLAG_ITEM_ROUTE_134_CARBOS": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE227_1",
+      "id": 394
+    },
+    "FLAG_ITEM_ROUTE_134_STAR_PIECE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE227_2",
+      "id": 395
+    },
+    "FLAG_ITEM_ROUTE_114_ENERGY_POWDER": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE227_3",
+      "id": 396
+    },
+    "FLAG_SN_HIDE_R227_BUCK": {
+      "name": "FLAG_SINNOH_HIDE_R227_BUCK",
+      "id": 397
+    },
+    "FLAG_SN_HIDE_R227_WAKE": {
+      "name": "FLAG_SINNOH_HIDE_R227_WAKE",
+      "id": 398
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE227_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE227_1",
+      "id": 399
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE227_MAX_REPEL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE227_2",
+      "id": 400
+    },
+    "FLAG_SN_R227_BUCK_DONE": {
+      "name": "FLAG_SINNOH_R227_BUCK_DONE",
+      "id": 401
+    },
+    "FLAG_SN_STARK_BUCK_MET": {
+      "name": "FLAG_SINNOH_STARK_BUCK_MET",
+      "id": 402
+    },
+    "FLAG_SN_R227_WAKE_DONE": {
+      "name": "FLAG_SINNOH_R227_WAKE_DONE",
+      "id": 403
+    },
+    "FLAG_ITEM_ROUTE_115_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE228_1",
+      "id": 404
+    },
+    "FLAG_ITEM_ARTISAN_CAVE_B1F_HP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE228_2",
+      "id": 405
+    },
+    "FLAG_ITEM_ARTISAN_CAVE_1F_CARBOS": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE228_3",
+      "id": 406
+    },
+    "FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE228_4",
+      "id": 407
+    },
+    "FLAG_ITEM_MAGMA_HIDEOUT_2F_2R_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE228_5",
+      "id": 408
+    },
+    "FLAG_ITEM_SN_ROUTE228_TM37": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE228_6",
+      "id": 409
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE228_CALCIUM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE228_1",
+      "id": 410
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE228_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE228_2",
+      "id": 411
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE228_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE228_3",
+      "id": 412
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE228_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE228_4",
+      "id": 413
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE228_MAX_REPEL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE228_5",
+      "id": 414
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE228_PP_MAX": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE228_6",
+      "id": 415
+    },
+    "FLAG_ITEM_MAGMA_HIDEOUT_3F_1R_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE229_1",
+      "id": 416
+    },
+    "FLAG_ITEM_MAGMA_HIDEOUT_3F_2R_PP_MAX": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE229_2",
+      "id": 417
+    },
+    "FLAG_ITEM_MAGMA_HIDEOUT_4F_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE229_3",
+      "id": 418
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE229_THUNDER_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE229_1",
+      "id": 419
+    },
+    "FLAG_RECEIVED_ROUTE229_NUGGET": {
+      "name": "FLAG_SINNOH_RECEIVED_ROUTE229_NUGGET",
+      "id": 420
+    },
+    "FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE230_1",
+      "id": 421
+    },
+    "FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL": {
+      "name": "FLAG_SINNOH_ITEM_ROUTE230_2",
+      "id": 422
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE230_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE230_1",
+      "id": 423
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE230_WATER_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE230_2",
+      "id": 424
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE_123_SUPER_REPEL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_VERITY_LAKEFRONT_1",
+      "id": 425
+    },
+    "FLAG_ITEM_VALORLAKEFRONT_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_VALOR_LAKEFRONT_1",
+      "id": 426
+    },
+    "FLAG_ITEM_VALORLAKEFRONT_IRON": {
+      "name": "FLAG_SINNOH_ITEM_VALOR_LAKEFRONT_2",
+      "id": 427
+    },
+    "FLAG_ITEM_VALORLAKEFRONT_TM_DREAM_EATER": {
+      "name": "FLAG_SINNOH_ITEM_VALOR_LAKEFRONT_3",
+      "id": 428
+    },
+    "FLAG_SN_HIDE_VALOR_CYNTHIA": {
+      "name": "FLAG_SINNOH_HIDE_VALOR_CYNTHIA",
+      "id": 429
+    },
+    "FLAG_SN_HIDE_VL_GRUNT": {
+      "name": "FLAG_SINNOH_HIDE_VL_GRUNT",
+      "id": 430
+    },
+    "FLAG_SN_HIDE_VALOR_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_VALOR_BARRY",
+      "id": 431
+    },
+    "FLAG_ITEM_SN_VALORLAKEFRONT_TM85": {
+      "name": "FLAG_SINNOH_ITEM_VALOR_LAKEFRONT_4",
+      "id": 432
+    },
+    "FLAG_SN_HIDE_VALOR_COLLECTOR": {
+      "name": "FLAG_SINNOH_HIDE_VALOR_COLLECTOR",
+      "id": 433
+    },
+    "FLAG_HIDDEN_ITEM_VALORLAKEFRONT_SUN_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_VALOR_LAKEFRONT_1",
+      "id": 434
+    },
+    "FLAG_HIDDEN_ITEM_VALORLAKEFRONT_PP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_VALOR_LAKEFRONT_2",
+      "id": 435
+    },
+    "FLAG_HIDDEN_ITEM_VALORLAKEFRONT_BIG_MUSHROOM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_VALOR_LAKEFRONT_3",
+      "id": 436
+    },
+    "FLAG_SN_RECEIVED_SECRET_POTION": {
+      "name": "FLAG_SINNOH_RECEIVED_SECRET_POTION",
+      "id": 437
+    },
+    "FLAG_SN_RETURNED_SUITE_KEY": {
+      "name": "FLAG_SINNOH_RETURNED_SUITE_KEY",
+      "id": 438
+    },
+    "FLAG_SN_SUITE_KEY_FOUND": {
+      "name": "FLAG_SINNOH_SUITE_KEY_FOUND",
+      "id": 439
+    },
+    "FLAG_ITEM_ACUITYLAKEFRONT_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ACUITY_LAKEFRONT_1",
+      "id": 440
+    },
+    "FLAG_ITEM_ACUITYLAKEFRONT_REAPER_CLOTH": {
+      "name": "FLAG_SINNOH_ITEM_ACUITY_LAKEFRONT_2",
+      "id": 441
+    },
+    "FLAG_SN_HIDE_ACUITYFRONT_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_ACUITYFRONT_BARRY",
+      "id": 442
+    },
+    "FLAG_SN_ACUITYFRONT_BARRY_DONE": {
+      "name": "FLAG_SINNOH_ACUITYFRONT_BARRY_DONE",
+      "id": 443
+    },
+    "FLAG_SN_HIDE_FA_MULTI": {
+      "name": "FLAG_SINNOH_HIDE_FA_MULTI",
+      "id": 444
+    },
+    "FLAG_SN_HIDE_FA_PALMER": {
+      "name": "FLAG_SINNOH_HIDE_FA_PALMER",
+      "id": 445
+    },
+    "FLAG_SN_HIDE_FA_BUCK": {
+      "name": "FLAG_SINNOH_HIDE_FA_BUCK",
+      "id": 446
+    },
+    "FLAG_SN_RECEIVED_SUPER_ROD": {
+      "name": "FLAG_SINNOH_RECEIVED_SUPER_ROD",
+      "id": 447
+    },
+    "FLAG_SN_FIGHT_MULTI_DONE": {
+      "name": "FLAG_SINNOH_FIGHT_MULTI_DONE",
+      "id": 448
+    },
+    "FLAG_SN_FA_MET_BUCK": {
+      "name": "FLAG_SINNOH_FA_MET_BUCK",
+      "id": 449
+    },
+    "FLAG_ITEM_SURVIVALAREA_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_SURVIVAL_AREA_1",
+      "id": 450
+    },
+    "FLAG_ITEM_SURVIVALAREA_RED_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_SURVIVAL_AREA_2",
+      "id": 451
+    },
+    "FLAG_SN_HIDE_SURV_BUCK": {
+      "name": "FLAG_SINNOH_HIDE_SURV_BUCK",
+      "id": 452
+    },
+    "FLAG_HIDDEN_ITEM_SURVIVALAREA_PP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SURVIVAL_AREA_1",
+      "id": 453
+    },
+    "FLAG_DAILY_SN_BARRY": {
+      "name": "FLAG_SINNOH_DAILY_BARRY",
+      "id": 0
+    },
+    "FLAG_SN_SURVIVAL_BUCK": {
+      "name": "FLAG_SINNOH_SURVIVAL_BUCK",
+      "id": 454
+    },
+    "FLAG_SN_HIDE_SYND_GUARD": {
+      "name": "FLAG_SINNOH_HIDE_SYND_GUARD",
+      "id": 455
+    },
+    "FLAG_ITEM_RESORTAREA_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_RESORT_AREA_1",
+      "id": 456
+    },
+    "FLAG_SN_HIDE_VILLA_OWNER": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_OWNER",
+      "id": 457
+    },
+    "FLAG_HIDDEN_ITEM_RESORTAREA_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_RESORT_AREA_1",
+      "id": 458
+    },
+    "FLAG_HIDDEN_ITEM_RESORTAREA_THUNDER_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_RESORT_AREA_2",
+      "id": 459
+    },
+    "FLAG_SN_RIBBON_MEMBER": {
+      "name": "FLAG_SINNOH_RIBBON_MEMBER",
+      "id": 460
+    },
+    "FLAG_SN_OWN_VILLA": {
+      "name": "FLAG_SINNOH_OWN_VILLA",
+      "id": 461
+    },
+    "FLAG_HIDE_LAKE_VERITY_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_LAKE_VERITY_ROWAN",
+      "id": 462
+    },
+    "FLAG_ITEM_ROUTE_114_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_VERITY_1",
+      "id": 463
+    },
+    "FLAG_SN_HIDE_VERITY_MARS": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_MARS",
+      "id": 464
+    },
+    "FLAG_SN_HIDE_VERITY_GRUNT1": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_GRUNT1",
+      "id": 465
+    },
+    "FLAG_SN_HIDE_VERITY_GRUNT2": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_GRUNT2",
+      "id": 466
+    },
+    "FLAG_SN_HIDE_VERITY_GRUNT3": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_GRUNT3",
+      "id": 467
+    },
+    "FLAG_SN_HIDE_VERITY_GRUNT4": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_GRUNT4",
+      "id": 468
+    },
+    "FLAG_SN_HIDE_VERITY_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_ROWAN",
+      "id": 469
+    },
+    "FLAG_ITEM_SN_LAKEVERITY_TM38": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_VERITY_2",
+      "id": 470
+    },
+    "FLAG_SN_DONE_VERITY_HELP": {
+      "name": "FLAG_SINNOH_DONE_VERITY_HELP",
+      "id": 471
+    },
+    "FLAG_ITEM_LAKEVALOR_TM_THUNDER": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_VALOR_1",
+      "id": 472
+    },
+    "FLAG_ITEM_SN_LAKEVALOR_TM25": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_VALOR_2",
+      "id": 473
+    },
+    "FLAG_ITEM_LAKEACUITY_TM_BLIZZARD": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_ACUITY_1",
+      "id": 474
+    },
+    "FLAG_SN_HIDE_ACUITY_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_ACUITY_BARRY",
+      "id": 475
+    },
+    "FLAG_SN_HIDE_ACUITY_JUPITER": {
+      "name": "FLAG_SINNOH_HIDE_ACUITY_JUPITER",
+      "id": 476
+    },
+    "FLAG_ITEM_SN_LAKEACUITY_TM14": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_ACUITY_2",
+      "id": 477
+    },
+    "FLAG_HIDE_WINDWORKS_DOOR_GRUNT": {
+      "name": "FLAG_SINNOH_HIDE_WINDWORKS_DOOR_GRUNT",
+      "id": 478
+    },
+    "FLAG_HIDE_WINDWORKS_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_WINDWORKS_LOOKER",
+      "id": 479
+    },
+    "FLAG_ITEM_ROUTE_114_PROTEIN": {
+      "name": "FLAG_SINNOH_ITEM_VALLEY_WINDWORKS_1",
+      "id": 480
+    },
+    "FLAG_ITEM_ROUTE_115_SUPER_POTION": {
+      "name": "FLAG_SINNOH_ITEM_VALLEY_WINDWORKS_2",
+      "id": 481
+    },
+    "FLAG_ITEM_ROUTE_115_TM_FOCUS_PUNCH": {
+      "name": "FLAG_SINNOH_ITEM_VALLEY_WINDWORKS_3",
+      "id": 482
+    },
+    "FLAG_SN_HIDE_DRIFLOON": {
+      "name": "FLAG_SINNOH_HIDE_DRIFLOON",
+      "id": 483
+    },
+    "FLAG_ITEM_SN_VALLEYWINDWORKS_TM24": {
+      "name": "FLAG_SINNOH_ITEM_VALLEY_WINDWORKS_4",
+      "id": 484
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_124_CARBOS": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_VALLEY_WINDWORKS_1",
+      "id": 485
+    },
+    "FLAG_SN_DONE_DRIFLOON": {
+      "name": "FLAG_SINNOH_DONE_DRIFLOON",
+      "id": 486
+    },
+    "FLAG_HIDE_FOREST_CHERYL": {
+      "name": "FLAG_SINNOH_HIDE_FOREST_CHERYL",
+      "id": 487
+    },
+    "FLAG_ITEM_ROUTE_115_IRON": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_FOREST_1",
+      "id": 488
+    },
+    "FLAG_ITEM_ROUTE_116_ETHER": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_FOREST_2",
+      "id": 489
+    },
+    "FLAG_ITEM_ROUTE_116_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_FOREST_3",
+      "id": 490
+    },
+    "FLAG_ITEM_ROUTE_116_HP_UP": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_FOREST_4",
+      "id": 491
+    },
+    "FLAG_ITEM_ROUTE_117_GREAT_BALL": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_FOREST_5",
+      "id": 492
+    },
+    "FLAG_ITEM_ROUTE_117_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_FOREST_6",
+      "id": 493
+    },
+    "FLAG_SN_HIDE_CHATEAU_GARDENIA": {
+      "name": "FLAG_SINNOH_HIDE_CHATEAU_GARDENIA",
+      "id": 494
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_124_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ETERNA_FOREST_1",
+      "id": 495
+    },
+    "FLAG_SN_CHERYL_MET": {
+      "name": "FLAG_SINNOH_CHERYL_MET",
+      "id": 496
+    },
+    "FLAG_ITEM_ROUTE_119_SUPER_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_FLOAROMA_MEADOW_1",
+      "id": 497
+    },
+    "FLAG_ITEM_ROUTE_119_ZINC": {
+      "name": "FLAG_SINNOH_ITEM_FLOAROMA_MEADOW_2",
+      "id": 498
+    },
+    "FLAG_ITEM_ROUTE_119_ELIXIR_1": {
+      "name": "FLAG_SINNOH_ITEM_FLOAROMA_MEADOW_3",
+      "id": 499
+    },
+    "FLAG_ITEM_ROUTE_119_LEAF_STONE": {
+      "name": "FLAG_SINNOH_ITEM_FLOAROMA_MEADOW_4",
+      "id": 500
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_124_PEARL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_1",
+      "id": 501
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_124_BIG_PEARL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_2",
+      "id": 502
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_3",
+      "id": 503
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_124_HEART_SCALE_1": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_4",
+      "id": 504
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_5",
+      "id": 505
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_6",
+      "id": 506
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_7",
+      "id": 507
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_PEARL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_8",
+      "id": 508
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_9",
+      "id": 509
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_IRON": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_10",
+      "id": 510
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_126_BIG_PEARL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FLOAROMA_MEADOW_11",
+      "id": 511
+    },
+    "FLAG_ITEM_AMITYSQUARE_TM45": {
+      "name": "FLAG_SINNOH_ITEM_AMITY_SQUARE_1",
+      "id": 512
+    },
+    "FLAG_ITEM_AMITYSQUARE_TM43": {
+      "name": "FLAG_SINNOH_ITEM_AMITY_SQUARE_2",
+      "id": 513
+    },
+    "FLAG_ITEM_AMITYSQUARE_SPOOKY_PLATE": {
+      "name": "FLAG_SINNOH_ITEM_AMITY_SQUARE_3",
+      "id": 514
+    },
+    "FLAG_ITEM_AMITYSQUARE_AMULET_COIN": {
+      "name": "FLAG_SINNOH_ITEM_AMITY_SQUARE_4",
+      "id": 515
+    },
+    "FLAG_DAILY_SN_AMITY": {
+      "name": "FLAG_SINNOH_DAILY_AMITY",
+      "id": 1
+    },
+    "FLAG_ITEM_GREATMARSH_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_1",
+      "id": 516
+    },
+    "FLAG_ITEM_GREATMARSH_POKE_BALL": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_2",
+      "id": 517
+    },
+    "FLAG_ITEM_GREATMARSH_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_3",
+      "id": 518
+    },
+    "FLAG_ITEM_GREATMARSH_GREAT_BALL": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_4",
+      "id": 519
+    },
+    "FLAG_ITEM_GREATMARSH_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_5",
+      "id": 520
+    },
+    "FLAG_ITEM_GREATMARSH_POKE_BALL_2": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_6",
+      "id": 521
+    },
+    "FLAG_ITEM_GREATMARSH_GREAT_BALL_2": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_7",
+      "id": 522
+    },
+    "FLAG_ITEM_GREATMARSH_RED_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_GREAT_MARSH_8",
+      "id": 523
+    },
+    "FLAG_HIDDEN_ITEM_GREATMARSH_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GREAT_MARSH_1",
+      "id": 524
+    },
+    "FLAG_HIDDEN_ITEM_GREATMARSH_TOXIC_PLATE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GREAT_MARSH_2",
+      "id": 525
+    },
+    "FLAG_HIDDEN_ITEM_GREATMARSH_LEAF_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GREAT_MARSH_3",
+      "id": 526
+    },
+    "FLAG_HIDDEN_ITEM_GREATMARSH_HYPER_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GREAT_MARSH_4",
+      "id": 527
+    },
+    "FLAG_HIDDEN_ITEM_GREATMARSH_BIG_MUSHROOM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GREAT_MARSH_5",
+      "id": 528
+    },
+    "FLAG_HIDDEN_ITEM_GREATMARSH_MAX_REPEL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GREAT_MARSH_6",
+      "id": 529
+    },
+    "FLAG_SN_HIDE_IRON_RILEY": {
+      "name": "FLAG_SINNOH_HIDE_IRON_RILEY",
+      "id": 530
+    },
+    "FLAG_HIDDEN_ITEM_IRONISLAND_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_IRON_ISLAND_1",
+      "id": 531
+    },
+    "FLAG_SN_RECEIVED_HM_STRENGTH": {
+      "name": "FLAG_SINNOH_RECEIVED_HM_STRENGTH",
+      "id": 532
+    },
+    "FLAG_HIDDEN_ITEM_FUEGOIRONWORKS_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FUEGO_IRONWORKS_1",
+      "id": 533
+    },
+    "FLAG_HIDDEN_ITEM_FUEGOIRONWORKS_BIG_MUSHROOM": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FUEGO_IRONWORKS_2",
+      "id": 534
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_NORTH_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_NORTH_1",
+      "id": 535
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_NORTH_STAR_PIECE_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_NORTH_2",
+      "id": 536
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_NORTH_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_NORTH_3",
+      "id": 537
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_NORTH_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_NORTH_4",
+      "id": 538
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_NORTH_MOON_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_NORTH_5",
+      "id": 539
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_SOUTH_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_SOUTH_1",
+      "id": 540
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_SOUTH_STAR_PIECE_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_SOUTH_2",
+      "id": 541
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_SOUTH_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_SOUTH_3",
+      "id": 542
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_OUTSIDE_SOUTH_MAX_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_OUTSIDE_SOUTH_4",
+      "id": 543
+    },
+    "FLAG_ITEM_LAKEVERITY_LOWWATER_TM38": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_VERITY_LOW_WATER_1",
+      "id": 544
+    },
+    "FLAG_ITEM_LAKEACUITY_LOWWATER_TM14": {
+      "name": "FLAG_SINNOH_ITEM_LAKE_ACUITY_LOW_WATER_1",
+      "id": 545
+    },
+    "FLAG_SN_HIDE_CRESSELIA": {
+      "name": "FLAG_SINNOH_HIDE_CRESSELIA",
+      "id": 546
+    },
+    "FLAG_SN_DONE_CRESSELIA": {
+      "name": "FLAG_SINNOH_DONE_CRESSELIA",
+      "id": 547
+    },
+    "FLAG_SN_HIDE_DARKRAI": {
+      "name": "FLAG_SINNOH_HIDE_DARKRAI",
+      "id": 548
+    },
+    "FLAG_SN_DONE_DARKRAI": {
+      "name": "FLAG_SINNOH_DONE_DARKRAI",
+      "id": 549
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_LIFE_ORB": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_1",
+      "id": 550
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_2",
+      "id": 551
+    },
+    "FLAG_SN_HIDE_STARK_OUT_GRUNTS": {
+      "name": "FLAG_SINNOH_HIDE_STARK_OUT_GRUNTS",
+      "id": 552
+    },
+    "FLAG_SN_HIDE_STARK_FAREWELL": {
+      "name": "FLAG_SINNOH_HIDE_STARK_FAREWELL",
+      "id": 553
+    },
+    "FLAG_SN_STARK_OUT_DONE": {
+      "name": "FLAG_SINNOH_STARK_OUT_DONE",
+      "id": 554
+    },
+    "FLAG_SN_STARK_R3_DONE": {
+      "name": "FLAG_SINNOH_STARK_R3_DONE",
+      "id": 555
+    },
+    "FLAG_SN_STARK_FAREWELL": {
+      "name": "FLAG_SINNOH_STARK_FAREWELL",
+      "id": 556
+    },
+    "FLAG_RECEIVED_OREBURGH_GATE_HM": {
+      "name": "FLAG_SINNOH_RECEIVED_OREBURGH_GATE_HM",
+      "id": 557
+    },
+    "FLAG_ITEM_OREBURGHGATE_B1F_TM01": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_GATE_B1F_1",
+      "id": 558
+    },
+    "FLAG_ITEM_OREBURGHGATE_B1F_EARTH_PLATE": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_GATE_B1F_2",
+      "id": 559
+    },
+    "FLAG_ITEM_OREBURGHGATE_B1F_TM31": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_GATE_B1F_3",
+      "id": 560
+    },
+    "FLAG_ITEM_OREBURGHGATE_B1F_TM70": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_GATE_B1F_4",
+      "id": 561
+    },
+    "FLAG_ITEM_OREBURGHGATE_B1F_BIG_PEARL": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_GATE_B1F_5",
+      "id": 562
+    },
+    "FLAG_ITEM_ROUTE_119_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_MINE_B1F_1",
+      "id": 563
+    },
+    "FLAG_HIDE_MINE_ROARK": {
+      "name": "FLAG_SINNOH_HIDE_MINE_ROARK",
+      "id": 564
+    },
+    "FLAG_ITEM_ROUTE_119_HYPER_POTION_1": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_MINE_B2F_1",
+      "id": 565
+    },
+    "FLAG_ITEM_ROUTE_120_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_OREBURGH_MINE_B2F_2",
+      "id": 566
+    },
+    "FLAG_HIDE_GYM_ROARK": {
+      "name": "FLAG_SINNOH_HIDE_GYM_ROARK",
+      "id": 567
+    },
+    "FLAG_ITEM_ROUTE_120_FULL_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_RAVAGED_PATH_1",
+      "id": 568
+    },
+    "FLAG_ITEM_ROUTE_123_CALCIUM": {
+      "name": "FLAG_SINNOH_ITEM_RAVAGED_PATH_2",
+      "id": 569
+    },
+    "FLAG_ITEM_ROUTE_127_ZINC": {
+      "name": "FLAG_SINNOH_ITEM_RAVAGED_PATH_3",
+      "id": 570
+    },
+    "FLAG_ITEM_ROUTE_127_CARBOS": {
+      "name": "FLAG_SINNOH_ITEM_RAVAGED_PATH_4",
+      "id": 571
+    },
+    "FLAG_ITEM_SN_RAVAGEDPATH_TM39": {
+      "name": "FLAG_SINNOH_ITEM_RAVAGED_PATH_5",
+      "id": 572
+    },
+    "FLAG_ITEM_SN_RAVAGEDPATH_TM03": {
+      "name": "FLAG_SINNOH_ITEM_RAVAGED_PATH_6",
+      "id": 573
+    },
+    "FLAG_ITEM_MTCORONET_B1F_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_B1F_1",
+      "id": 574
+    },
+    "FLAG_ITEM_MTCORONET_B1F_SOFT_SAND": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_B1F_2",
+      "id": 575
+    },
+    "FLAG_ITEM_MTCORONET_B1F_LIGHT_CLAY": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_B1F_3",
+      "id": 576
+    },
+    "FLAG_ITEM_MTCORONET_B1F_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_B1F_4",
+      "id": 577
+    },
+    "FLAG_ITEM_MTCORONET_B1F_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_B1F_5",
+      "id": 578
+    },
+    "FLAG_ITEM_MTCORONET_B1F_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_B1F_6",
+      "id": 579
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_B1F_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_B1F_1",
+      "id": 580
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_B1F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_B1F_2",
+      "id": 581
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_B1F_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_B1F_3",
+      "id": 582
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_B1F_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_B1F_4",
+      "id": 583
+    },
+    "FLAG_ITEM_MTCORONET_1F_SOUTH_PROTEIN": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_SOUTH_1",
+      "id": 584
+    },
+    "FLAG_ITEM_MTCORONET_1F_SOUTH_DAWN_STONE": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_SOUTH_2",
+      "id": 585
+    },
+    "FLAG_SN_HIDE_CORONET_CYRUS": {
+      "name": "FLAG_SINNOH_HIDE_CORONET_CYRUS",
+      "id": 586
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_SOUTH_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_SOUTH_1",
+      "id": 587
+    },
+    "FLAG_SN_MET_CYRUS_CORONET": {
+      "name": "FLAG_SINNOH_MET_CYRUS_CORONET",
+      "id": 588
+    },
+    "FLAG_ITEM_MTCORONET_1F_NORTH_ROOM1_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_NORTH_ROOM1_1",
+      "id": 589
+    },
+    "FLAG_ITEM_MTCORONET_1F_NORTH_ROOM1_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_NORTH_ROOM1_2",
+      "id": 590
+    },
+    "FLAG_ITEM_MTCORONET_1F_NORTH_ROOM1_TM_DRAGON_CLAW": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_NORTH_ROOM1_3",
+      "id": 591
+    },
+    "FLAG_ITEM_MTCORONET_1F_NORTH_ROOM1_ICE_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_NORTH_ROOM1_4",
+      "id": 592
+    },
+    "FLAG_ITEM_MTCORONET_1F_NORTH_ROOM1_TM_ROCK_POLISH": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_NORTH_ROOM1_5",
+      "id": 593
+    },
+    "FLAG_SN_HIDE_FOG_GRUNTS": {
+      "name": "FLAG_SINNOH_HIDE_FOG_GRUNTS",
+      "id": 594
+    },
+    "FLAG_ITEM_SN_MTCORONET_1F_NORTH_ROOM1_TM69": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_NORTH_ROOM1_6",
+      "id": 595
+    },
+    "FLAG_ITEM_SN_MTCORONET_1F_NORTH_ROOM1_TM02": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_1F_NORTH_ROOM1_7",
+      "id": 596
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_NORTH_ROOM1_RED_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_NORTH_ROOM1_1",
+      "id": 597
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_NORTH_ROOM1_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_NORTH_ROOM1_2",
+      "id": 598
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_NORTH_ROOM1_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_NORTH_ROOM1_3",
+      "id": 599
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_NORTH_ROOM1_ENERGY_POWDER": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_NORTH_ROOM1_4",
+      "id": 600
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_NORTH_ROOM1_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_NORTH_ROOM1_5",
+      "id": 601
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_NORTH_ROOM2_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_NORTH_ROOM2_1",
+      "id": 602
+    },
+    "FLAG_ITEM_ROUTE_132_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_OLD_CHATEAU_SIDE_ROOM_1_1",
+      "id": 603
+    },
+    "FLAG_ITEM_OLDCHATEAU_SIDEROOM_2_OLD_GATEAU": {
+      "name": "FLAG_SINNOH_ITEM_OLD_CHATEAU_SIDE_ROOM_2_1",
+      "id": 604
+    },
+    "FLAG_ITEM_ROUTE_133_BIG_PEARL": {
+      "name": "FLAG_SINNOH_ITEM_OLD_CHATEAU_DINING_ROOM_1",
+      "id": 605
+    },
+    "FLAG_ITEM_ROUTE_133_STAR_PIECE": {
+      "name": "FLAG_SINNOH_ITEM_OLD_CHATEAU_DINING_ROOM_2",
+      "id": 606
+    },
+    "FLAG_HIDDEN_ITEM_UNDERWATER_127_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_OLD_CHATEAU_DINING_ROOM_1",
+      "id": 607
+    },
+    "FLAG_ITEM_OLDCHATEAU_2F_DREAD_PLATE": {
+      "name": "FLAG_SINNOH_ITEM_OLD_CHATEAU_2F_1",
+      "id": 608
+    },
+    "FLAG_ITEM_OLDCHATEAU_2F_TM_SUBSTITUTE": {
+      "name": "FLAG_SINNOH_ITEM_OLD_CHATEAU_2F_2",
+      "id": 609
+    },
+    "FLAG_SN_DONE_ROTOM": {
+      "name": "FLAG_SINNOH_DONE_ROTOM",
+      "id": 610
+    },
+    "FLAG_ITEM_SOLACEONRUINS_ROOM7_MIND_PLATE": {
+      "name": "FLAG_SINNOH_ITEM_SOLACEON_RUINS_ROOM7_1",
+      "id": 611
+    },
+    "FLAG_ITEM_SOLACEONRUINS_ROOM7_ODD_INCENSE": {
+      "name": "FLAG_SINNOH_ITEM_SOLACEON_RUINS_ROOM7_2",
+      "id": 612
+    },
+    "FLAG_ITEM_SOLACEONRUINS_ROOM7_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_SOLACEON_RUINS_ROOM7_3",
+      "id": 613
+    },
+    "FLAG_ITEM_SOLACEONRUINS_ROOM7_HM05": {
+      "name": "FLAG_SINNOH_ITEM_SOLACEON_RUINS_ROOM7_4",
+      "id": 614
+    },
+    "FLAG_HIDDEN_ITEM_SOLACEONRUINS_ROOM1_NORTHWEST_FIRE_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SOLACEON_RUINS_ROOM1_NORTHWEST_1",
+      "id": 615
+    },
+    "FLAG_HIDDEN_ITEM_SOLACEONRUINS_ROOM3_SOUTHWEST_WATER_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SOLACEON_RUINS_ROOM3_SOUTHWEST_1",
+      "id": 616
+    },
+    "FLAG_HIDDEN_ITEM_SOLACEONRUINS_ROOM5_SOUTHEAST_THUNDER_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SOLACEON_RUINS_ROOM5_SOUTHEAST_1",
+      "id": 617
+    },
+    "FLAG_ITEM_IRONISLAND_B1F_LEFT_PROTECTOR": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B1F_LEFT_1",
+      "id": 618
+    },
+    "FLAG_ITEM_IRONISLAND_B1F_LEFT_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B1F_LEFT_2",
+      "id": 619
+    },
+    "FLAG_ITEM_IRONISLAND_B1F_RIGHT_MAX_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B1F_RIGHT_1",
+      "id": 620
+    },
+    "FLAG_ITEM_IRONISLAND_B1F_RIGHT_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B1F_RIGHT_2",
+      "id": 621
+    },
+    "FLAG_ITEM_IRONISLAND_B1F_RIGHT_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B1F_RIGHT_3",
+      "id": 622
+    },
+    "FLAG_HIDDEN_ITEM_IRONISLAND_B1F_RIGHT_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_IRON_ISLAND_B1F_RIGHT_1",
+      "id": 623
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_LEFT_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_LEFT_1",
+      "id": 624
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_LEFT_DUSK_BALL": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_LEFT_2",
+      "id": 625
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_LEFT_MAX_POTION": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_LEFT_3",
+      "id": 626
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_LEFT_HP_UP": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_LEFT_4",
+      "id": 627
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_LEFT_RED_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_LEFT_5",
+      "id": 628
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_LEFT_MAGNET": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_LEFT_6",
+      "id": 629
+    },
+    "FLAG_SN_HIDE_IRON_GRUNT1": {
+      "name": "FLAG_SINNOH_HIDE_IRON_GRUNT1",
+      "id": 630
+    },
+    "FLAG_SN_HIDE_IRON_GRUNT2": {
+      "name": "FLAG_SINNOH_HIDE_IRON_GRUNT2",
+      "id": 631
+    },
+    "FLAG_SN_HIDE_IRON_RILEY_B2F": {
+      "name": "FLAG_SINNOH_HIDE_IRON_RILEY_B2F",
+      "id": 632
+    },
+    "FLAG_HIDDEN_ITEM_IRONISLAND_B2F_LEFT_IRON_PLATE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_IRON_ISLAND_B2F_LEFT_1",
+      "id": 633
+    },
+    "FLAG_HIDDEN_ITEM_IRONISLAND_B2F_LEFT_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_IRON_ISLAND_B2F_LEFT_2",
+      "id": 634
+    },
+    "FLAG_HIDDEN_ITEM_IRONISLAND_B2F_LEFT_STAR_PIECE_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_IRON_ISLAND_B2F_LEFT_3",
+      "id": 635
+    },
+    "FLAG_SN_RECEIVED_RIOLU_EGG": {
+      "name": "FLAG_SINNOH_RECEIVED_RIOLU_EGG",
+      "id": 636
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_RIGHT_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_RIGHT_1",
+      "id": 637
+    },
+    "FLAG_ITEM_IRONISLAND_B2F_RIGHT_TM23": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B2F_RIGHT_2",
+      "id": 638
+    },
+    "FLAG_HIDDEN_ITEM_IRONISLAND_B2F_RIGHT_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_IRON_ISLAND_B2F_RIGHT_1",
+      "id": 639
+    },
+    "FLAG_ITEM_IRONISLAND_B3F_SHINY_STONE": {
+      "name": "FLAG_SINNOH_ITEM_IRON_ISLAND_B3F_1",
+      "id": 640
+    },
+    "FLAG_ITEM_SNOWPOINTTEMPLE_B1F_CALCIUM": {
+      "name": "FLAG_SINNOH_ITEM_SNOWPOINT_TEMPLE_B1F_1",
+      "id": 641
+    },
+    "FLAG_HIDDEN_ITEM_SNOWPOINTTEMPLE_B3F_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SNOWPOINT_TEMPLE_B3F_1",
+      "id": 642
+    },
+    "FLAG_ITEM_SNOWPOINTTEMPLE_B4F_FULL_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_SNOWPOINT_TEMPLE_B4F_1",
+      "id": 643
+    },
+    "FLAG_SN_HIDE_REGIGIGAS": {
+      "name": "FLAG_SINNOH_HIDE_REGIGIGAS",
+      "id": 644
+    },
+    "FLAG_SN_DONE_REGIGIGAS": {
+      "name": "FLAG_SINNOH_DONE_REGIGIGAS",
+      "id": 645
+    },
+    "FLAG_ITEM_WAYWARDCAVE_1F_TM26": {
+      "name": "FLAG_SINNOH_ITEM_WAYWARD_CAVE_1F_1",
+      "id": 646
+    },
+    "FLAG_ITEM_WAYWARDCAVE_1F_TM32": {
+      "name": "FLAG_SINNOH_ITEM_WAYWARD_CAVE_1F_2",
+      "id": 647
+    },
+    "FLAG_ITEM_WAYWARDCAVE_1F_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_WAYWARD_CAVE_1F_3",
+      "id": 648
+    },
+    "FLAG_ITEM_WAYWARDCAVE_1F_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_WAYWARD_CAVE_1F_4",
+      "id": 649
+    },
+    "FLAG_SN_HIDE_WAYWARD_MIRA": {
+      "name": "FLAG_SINNOH_HIDE_WAYWARD_MIRA",
+      "id": 650
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_1F_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_1F_1",
+      "id": 651
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_1F_GREAT_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_1F_2",
+      "id": 652
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_1F_RED_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_1F_3",
+      "id": 653
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_1F_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_1F_4",
+      "id": 654
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_1F_SUPER_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_1F_5",
+      "id": 655
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_1F_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_1F_6",
+      "id": 656
+    },
+    "FLAG_SN_MIRA_ESCORTED": {
+      "name": "FLAG_SINNOH_MIRA_ESCORTED",
+      "id": 657
+    },
+    "FLAG_SN_MIRA_MET": {
+      "name": "FLAG_SINNOH_MIRA_MET",
+      "id": 658
+    },
+    "FLAG_ITEM_WAYWARDCAVE_B1F_GRIP_CLAW": {
+      "name": "FLAG_SINNOH_ITEM_WAYWARD_CAVE_B1F_1",
+      "id": 659
+    },
+    "FLAG_ITEM_WAYWARDCAVE_B1F_MAX_ETHER": {
+      "name": "FLAG_SINNOH_ITEM_WAYWARD_CAVE_B1F_2",
+      "id": 660
+    },
+    "FLAG_ITEM_WAYWARDCAVE_B1F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_WAYWARD_CAVE_B1F_3",
+      "id": 661
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_B1F_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_B1F_1",
+      "id": 662
+    },
+    "FLAG_HIDDEN_ITEM_WAYWARDCAVE_B1F_DUSK_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_WAYWARD_CAVE_B1F_2",
+      "id": 663
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_TUNNELROOM_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_TUNNEL_ROOM_1",
+      "id": 664
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_TUNNELROOM_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_TUNNEL_ROOM_2",
+      "id": 665
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_TUNNELROOM_HEAL_POWDER": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_TUNNEL_ROOM_3",
+      "id": 666
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_TUNNELROOM_MAX_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_TUNNEL_ROOM_4",
+      "id": 667
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_TUNNELROOM_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_TUNNEL_ROOM_5",
+      "id": 668
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_1F_TUNNELROOM_GREEN_SHARD_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_1F_TUNNEL_ROOM_6",
+      "id": 669
+    },
+    "FLAG_ITEM_MTCORONET_2F_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_2F_1",
+      "id": 670
+    },
+    "FLAG_ITEM_MTCORONET_2F_MAX_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_2F_2",
+      "id": 671
+    },
+    "FLAG_ITEM_MTCORONET_2F_TM80": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_2F_3",
+      "id": 672
+    },
+    "FLAG_ITEM_MTCORONET_2F_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_2F_4",
+      "id": 673
+    },
+    "FLAG_SN_HIDE_CORONET_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_CORONET_LOOKER",
+      "id": 674
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_2F_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_2F_1",
+      "id": 675
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_2F_RED_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_2F_2",
+      "id": 676
+    },
+    "FLAG_RECEIVED_SN_MT_CORONET_2F_BLACK_FLUTE": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_MT_CORONET_2F_BLACK_FLUTE",
+      "id": 677
+    },
+    "FLAG_SN_CORONET_LOOKER": {
+      "name": "FLAG_SINNOH_CORONET_LOOKER",
+      "id": 678
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_3F_MAX_REPEL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_3F_1",
+      "id": 679
+    },
+    "FLAG_ITEM_MTCORONET_4F_ROOM1_ADAMANT_ORB": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_4F_ROOM1_1",
+      "id": 680
+    },
+    "FLAG_ITEM_MTCORONET_4F_ROOM1_LUSTROUS_ORB": {
+      "name": "FLAG_SINNOH_ITEM_MT_CORONET_4F_ROOM1_2",
+      "id": 681
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_SUN_STONE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM1_1",
+      "id": 682
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_FULL_HEAL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM1_2",
+      "id": 683
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM1_3",
+      "id": 684
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_HEAL_POWDER": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM1_4",
+      "id": 685
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM1_5",
+      "id": 686
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM1_6",
+      "id": 687
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM1_STONE_PLATE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM1_7",
+      "id": 688
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_4F_ROOM3_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_4F_ROOM3_1",
+      "id": 689
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_5F_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_5F_1",
+      "id": 690
+    },
+    "FLAG_HIDDEN_ITEM_MTCORONET_5F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_MT_CORONET_5F_2",
+      "id": 691
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_1",
+      "id": 692
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_MAX_REPEL": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_2",
+      "id": 693
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_TM41": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_3",
+      "id": 694
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_RAZOR_CLAW": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_4",
+      "id": 695
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_ZINC": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_5",
+      "id": 696
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_1",
+      "id": 697
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_2",
+      "id": 698
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_3",
+      "id": 699
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_2F_TM79": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_2F_1",
+      "id": 700
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_2F_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_2F_2",
+      "id": 701
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_2F_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_2F_3",
+      "id": 702
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_2F_TM71": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_2F_4",
+      "id": 703
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_2F_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_2F_1",
+      "id": 704
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_2F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_2F_2",
+      "id": 705
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_B1F_TM59": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_B1F_1",
+      "id": 706
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_B1F_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_B1F_2",
+      "id": 707
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_B1F_CALCIUM": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_B1F_3",
+      "id": 708
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_B1F_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_B1F_1",
+      "id": 709
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_B1F_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_B1F_2",
+      "id": 710
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_ROOM2_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_1",
+      "id": 711
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_ROOM2_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_2",
+      "id": 712
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_ROOM2_DUSK_STONE": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_3",
+      "id": 713
+    },
+    "FLAG_ITEM_SINNOHVICTORYROAD_1F_ROOM2_LEFTOVERS": {
+      "name": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_4",
+      "id": 714
+    },
+    "FLAG_SN_HIDE_VR_MARLEY": {
+      "name": "FLAG_SINNOH_HIDE_VR_MARLEY",
+      "id": 715
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_ROOM2_HEART_SCALE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_1",
+      "id": 716
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_ROOM2_HP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_2",
+      "id": 717
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_ROOM2_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_3",
+      "id": 718
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_ROOM2_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_4",
+      "id": 719
+    },
+    "FLAG_HIDDEN_ITEM_SINNOHVICTORYROAD_1F_ROOM2_ULTRA_BALL_2": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_SINNOH_VICTORY_ROAD_1F_ROOM2_5",
+      "id": 720
+    },
+    "FLAG_SN_MARLEY_ESCORTED": {
+      "name": "FLAG_SINNOH_MARLEY_ESCORTED",
+      "id": 721
+    },
+    "FLAG_SN_MARLEY_MET": {
+      "name": "FLAG_SINNOH_MARLEY_MET",
+      "id": 722
+    },
+    "FLAG_SN_HIDE_REGISTEEL": {
+      "name": "FLAG_SINNOH_HIDE_REGISTEEL",
+      "id": 723
+    },
+    "FLAG_SN_DONE_REGISTEEL": {
+      "name": "FLAG_SINNOH_DONE_REGISTEEL",
+      "id": 724
+    },
+    "FLAG_SN_HIDE_REGICE": {
+      "name": "FLAG_SINNOH_HIDE_REGICE",
+      "id": 725
+    },
+    "FLAG_SN_DONE_REGICE": {
+      "name": "FLAG_SINNOH_DONE_REGICE",
+      "id": 726
+    },
+    "FLAG_SN_HIDE_REGIROCK": {
+      "name": "FLAG_SINNOH_HIDE_REGIROCK",
+      "id": 727
+    },
+    "FLAG_SN_DONE_REGIROCK": {
+      "name": "FLAG_SINNOH_DONE_REGIROCK",
+      "id": 728
+    },
+    "FLAG_ITEM_MANIACTUNNEL_TM28": {
+      "name": "FLAG_SINNOH_ITEM_MANIAC_TUNNEL_1",
+      "id": 729
+    },
+    "FLAG_SN_HIDE_MT_DONE": {
+      "name": "FLAG_SINNOH_HIDE_MT_DONE",
+      "id": 730
+    },
+    "FLAG_SN_HIDE_MT_WALL": {
+      "name": "FLAG_SINNOH_HIDE_MT_WALL",
+      "id": 731
+    },
+    "FLAG_SN_HIDE_MT_DIGGER": {
+      "name": "FLAG_SINNOH_HIDE_MT_DIGGER",
+      "id": 732
+    },
+    "FLAG_ITEM_LOSTTOWER_2F_OVAL_STONE": {
+      "name": "FLAG_SINNOH_ITEM_LOST_TOWER_2F_1",
+      "id": 733
+    },
+    "FLAG_HIDDEN_ITEM_LOSTTOWER_2F_HONEY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_LOST_TOWER_2F_1",
+      "id": 734
+    },
+    "FLAG_ITEM_LOSTTOWER_3F_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_LOST_TOWER_3F_1",
+      "id": 735
+    },
+    "FLAG_ITEM_LOSTTOWER_4F_TM27": {
+      "name": "FLAG_SINNOH_ITEM_LOST_TOWER_4F_1",
+      "id": 736
+    },
+    "FLAG_HIDDEN_ITEM_LOSTTOWER_4F_GREAT_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_LOST_TOWER_4F_1",
+      "id": 737
+    },
+    "FLAG_SN_USED_DEFOG_IN_ROUTE_209_LOST_TOWER_5F": {
+      "name": "FLAG_SINNOH_USED_DEFOG_IN_ROUTE_209_LOST_TOWER_5F",
+      "id": 738
+    },
+    "FLAG_RECEIVED_SN_ROUTE_209_LOST_TOWER_5F_SPELL_TAG": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_ROUTE_209_LOST_TOWER_5F_SPELL_TAG",
+      "id": 739
+    },
+    "FLAG_RECEIVED_SN_ROUTE_209_LOST_TOWER_5F_CLEANSE_TAG": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_ROUTE_209_LOST_TOWER_5F_CLEANSE_TAG",
+      "id": 740
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM1_FULL_HEAL": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM1_1",
+      "id": 741
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM1_ESCAPE_ROPE": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM1_2",
+      "id": 742
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM1_PP_UP": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM1_3",
+      "id": 743
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM1_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM1_4",
+      "id": 744
+    },
+    "FLAG_SN_HIDE_STARK_R1": {
+      "name": "FLAG_SINNOH_HIDE_STARK_R1",
+      "id": 745
+    },
+    "FLAG_HIDDEN_ITEM_STARKMOUNTAIN_ROOM1_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_STARK_MOUNTAIN_ROOM1_1",
+      "id": 746
+    },
+    "FLAG_SN_STARK_R1_DONE": {
+      "name": "FLAG_SINNOH_STARK_R1_DONE",
+      "id": 747
+    },
+    "FLAG_SN_HIDE_HEATRAN": {
+      "name": "FLAG_SINNOH_HIDE_HEATRAN",
+      "id": 748
+    },
+    "FLAG_SN_HIDE_STARK_R3": {
+      "name": "FLAG_SINNOH_HIDE_STARK_R3",
+      "id": 749
+    },
+    "FLAG_SN_HIDE_STARK_R3_HIDDEN": {
+      "name": "FLAG_SINNOH_HIDE_STARK_R3_HIDDEN",
+      "id": 750
+    },
+    "FLAG_SN_DONE_HEATRAN": {
+      "name": "FLAG_SINNOH_DONE_HEATRAN",
+      "id": 751
+    },
+    "FLAG_SN_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN": {
+      "name": "FLAG_SINNOH_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN",
+      "id": 752
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_TM50": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_WEST_1",
+      "id": 753
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_RARE_CANDY": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_WEST_2",
+      "id": 754
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_WEST_3",
+      "id": 755
+    },
+    "FLAG_SN_HIDE_STARK_BUCK": {
+      "name": "FLAG_SINNOH_HIDE_STARK_BUCK",
+      "id": 756
+    },
+    "FLAG_HIDDEN_ITEM_STARKMOUNTAIN_ROOM2_FLAME_PLATE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_STARK_MOUNTAIN_ROOM2_WEST_1",
+      "id": 757
+    },
+    "FLAG_HIDDEN_ITEM_STARKMOUNTAIN_ROOM2_ULTRA_BALL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_STARK_MOUNTAIN_ROOM2_WEST_2",
+      "id": 758
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_CALCIUM": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_EAST_1",
+      "id": 759
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_EAST_2",
+      "id": 760
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_IRON_BALL": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_EAST_3",
+      "id": 761
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_EAST_4",
+      "id": 762
+    },
+    "FLAG_ITEM_STARKMOUNTAIN_ROOM2_NUGGET": {
+      "name": "FLAG_SINNOH_ITEM_STARK_MOUNTAIN_ROOM2_EAST_5",
+      "id": 763
+    },
+    "FLAG_HIDDEN_ITEM_STARKMOUNTAIN_ROOM2_STARDUST": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_STARK_MOUNTAIN_ROOM2_EAST_1",
+      "id": 764
+    },
+    "FLAG_HIDDEN_ITEM_STARKMOUNTAIN_ROOM2_IRON": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_STARK_MOUNTAIN_ROOM2_EAST_2",
+      "id": 765
+    },
+    "FLAG_HIDDEN_ITEM_STARKMOUNTAIN_ROOM2_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_STARK_MOUNTAIN_ROOM2_EAST_3",
+      "id": 766
+    },
+    "FLAG_HIDDEN_ITEM_STARKMOUNTAIN_ROOM2_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_STARK_MOUNTAIN_ROOM2_EAST_4",
+      "id": 767
+    },
+    "FLAG_SN_RECEIVED_EXP_SHARE": {
+      "name": "FLAG_SINNOH_RECEIVED_EXP_SHARE",
+      "id": 768
+    },
+    "FLAG_SN_HIDE_R209_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_R209_BARRY",
+      "id": 769
+    },
+    "FLAG_SN_RECEIVED_OLD_ROD": {
+      "name": "FLAG_SINNOH_RECEIVED_OLD_ROD",
+      "id": 770
+    },
+    "FLAG_SN_R218_SCIENTIST_DONE": {
+      "name": "FLAG_SINNOH_R218_SCIENTIST_DONE",
+      "id": 771
+    },
+    "FLAG_HIDE_WINDWORKS_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_WINDWORKS_TEAM",
+      "id": 772
+    },
+    "FLAG_SN_HIDE_WW_GIRL": {
+      "name": "FLAG_SINNOH_HIDE_WW_GIRL",
+      "id": 773
+    },
+    "FLAG_SN_HIDE_WW_DOOR_GRUNT": {
+      "name": "FLAG_SINNOH_HIDE_WW_DOOR_GRUNT",
+      "id": 774
+    },
+    "FLAG_SN_WW_DOOR_GRUNT_DONE": {
+      "name": "FLAG_SINNOH_WW_DOOR_GRUNT_DONE",
+      "id": 775
+    },
+    "FLAG_RECEIVED_SN_ROUTE_217_WEST_HOUSE_ICICLE_PLATE": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_ROUTE_217_WEST_HOUSE_ICICLE_PLATE",
+      "id": 776
+    },
+    "FLAG_RECEIVED_SN_ROUTE_225_HOUSE_FRESH_WATER": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_ROUTE_225_HOUSE_FRESH_WATER",
+      "id": 777
+    },
+    "FLAG_HIDDEN_ITEM_ROUTE213_HOUSE2_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE213_HOUSE2_1",
+      "id": 778
+    },
+    "FLAG_RECEIVED_SN_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92",
+      "id": 779
+    },
+    "FLAG_RECEIVED_SN_GRAND_LAKE_VALOR_LAKEFRONT_EAST_HOUSE_WHITE_FLUTE": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_GRAND_LAKE_VALOR_LAKEFRONT_EAST_HOUSE_WHITE_FLUTE",
+      "id": 780
+    },
+    "FLAG_DAILY_SN_RESTAURANT": {
+      "name": "FLAG_SINNOH_DAILY_RESTAURANT",
+      "id": 2
+    },
+    "FLAG_SN_HIDE_MAID_KNOCKOUT": {
+      "name": "FLAG_SINNOH_HIDE_MAID_KNOCKOUT",
+      "id": 781
+    },
+    "FLAG_SN_HIDE_MAID_BOSS": {
+      "name": "FLAG_SINNOH_HIDE_MAID_BOSS",
+      "id": 782
+    },
+    "FLAG_DAILY_SN_MAID_DONE": {
+      "name": "FLAG_SINNOH_DAILY_MAID_DONE",
+      "id": 3
+    },
+    "FLAG_SN_MAID_EXPLAINED": {
+      "name": "FLAG_SINNOH_MAID_EXPLAINED",
+      "id": 783
+    },
+    "FLAG_ITEM_POKEMONMANSION_MAIDSROOM_LUXURY_BALL": {
+      "name": "FLAG_SINNOH_ITEM_POKEMON_MANSION_MAIDS_ROOM_1",
+      "id": 784
+    },
+    "FLAG_HIDDEN_ITEM_POKEMONMANSION_MAIDSROOM_PROTEIN": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_POKEMON_MANSION_MAIDS_ROOM_1",
+      "id": 785
+    },
+    "FLAG_RECEIVED_SN_POKEMON_MANSION_MAIDS_ROOM_SOOTHE_BELL": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_POKEMON_MANSION_MAIDS_ROOM_SOOTHE_BELL",
+      "id": 786
+    },
+    "FLAG_ITEM_POKEMONMANSION_OFFICE_TM87": {
+      "name": "FLAG_SINNOH_ITEM_POKEMON_MANSION_OFFICE_1",
+      "id": 787
+    },
+    "FLAG_DAILY_SN_TROPHY": {
+      "name": "FLAG_SINNOH_DAILY_TROPHY",
+      "id": 4
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_TM35": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_1",
+      "id": 788
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_CALCIUM": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_2",
+      "id": 789
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_ROCK_INCENSE": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_3",
+      "id": 790
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_FIRE_STONE": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_4",
+      "id": 791
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_5",
+      "id": 792
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_RED_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_6",
+      "id": 793
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_7",
+      "id": 794
+    },
+    "FLAG_ITEM_FUEGOIRONWORKS_INSIDE_YELLOW_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_FUEGO_IRONWORKS_INSIDE_8",
+      "id": 795
+    },
+    "FLAG_HIDDEN_ITEM_FUEGOIRONWORKS_INSIDE_STAR_PIECE": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FUEGO_IRONWORKS_INSIDE_1",
+      "id": 796
+    },
+    "FLAG_HIDDEN_ITEM_FUEGOIRONWORKS_INSIDE_PROTEIN": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_FUEGO_IRONWORKS_INSIDE_2",
+      "id": 797
+    },
+    "FLAG_HIDE_HOME_BARRYS_MOM": {
+      "name": "FLAG_SINNOH_HIDE_HOME_BARRYS_MOM",
+      "id": 798
+    },
+    "FLAG_SN_MOM_POSTGAME": {
+      "name": "FLAG_SINNOH_MOM_POSTGAME",
+      "id": 799
+    },
+    "FLAG_HIDE_PLAYER_ROOM_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_PLAYER_ROOM_BARRY",
+      "id": 800
+    },
+    "FLAG_HIDE_RIVAL_ROOM_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_RIVAL_ROOM_BARRY",
+      "id": 801
+    },
+    "FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_JUBILIFE_CITY_POKEMON_SCHOOL_1",
+      "id": 802
+    },
+    "FLAG_RECEIVED_OREBURGHCITY_FLAT1_F2_DUSK_BALL": {
+      "name": "FLAG_SINNOH_RECEIVED_OREBURGHCITY_FLAT1_F2_DUSK_BALL",
+      "id": 803
+    },
+    "FLAG_SN_TRADE_KAZZA": {
+      "name": "FLAG_SINNOH_TRADE_KAZZA",
+      "id": 804
+    },
+    "FLAG_RECEIVED_OREBURGHCITY_FLAT3_F2_GREAT_BALL": {
+      "name": "FLAG_SINNOH_RECEIVED_OREBURGHCITY_FLAT3_F2_GREAT_BALL",
+      "id": 805
+    },
+    "FLAG_RECEIVED_TM_ROCK_TOMB": {
+      "name": "FLAG_SINNOH_RECEIVED_TM_ROCK_TOMB",
+      "id": 806
+    },
+    "FLAG_DEFEATED_RUSTBORO_GYM": {
+      "name": "FLAG_SINNOH_DEFEATED_RUSTBORO_GYM",
+      "id": 807
+    },
+    "FLAG_RECEIVED_FLOAROMA_TM": {
+      "name": "FLAG_SINNOH_RECEIVED_FLOAROMA_TM",
+      "id": 808
+    },
+    "FLAG_RECEIVED_FLOAROMA_BERRY": {
+      "name": "FLAG_SINNOH_RECEIVED_FLOAROMA_BERRY",
+      "id": 809
+    },
+    "FLAG_SN_RECEIVED_SPRAYDUCK": {
+      "name": "FLAG_SINNOH_RECEIVED_SPRAYDUCK",
+      "id": 810
+    },
+    "FLAG_SN_TRADE_CHARAP": {
+      "name": "FLAG_SINNOH_TRADE_CHARAP",
+      "id": 811
+    },
+    "FLAG_DAILY_SN_FOSSIL": {
+      "name": "FLAG_SINNOH_DAILY_FOSSIL",
+      "id": 5
+    },
+    "FLAG_HIDE_CYCLE_SHOP_OWNER": {
+      "name": "FLAG_SINNOH_HIDE_CYCLE_SHOP_OWNER",
+      "id": 812
+    },
+    "FLAG_RECEIVED_BICYCLE": {
+      "name": "FLAG_SINNOH_RECEIVED_BICYCLE",
+      "id": 813
+    },
+    "FLAG_RECEIVED_TM_GIGA_DRAIN": {
+      "name": "FLAG_SINNOH_RECEIVED_TM_GIGA_DRAIN",
+      "id": 814
+    },
+    "FLAG_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN": {
+      "name": "FLAG_SINNOH_HIDE_POKEMON_CENTER_2F_MYSTERY_GIFT_MAN",
+      "id": 815
+    },
+    "FLAG_SN_HIDE_ETERNA_GRUNT_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_ETERNA_GRUNT_LOOKER",
+      "id": 816
+    },
+    "FLAG_SN_HIDE_ETERNA_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_ETERNA_LOOKER",
+      "id": 817
+    },
+    "FLAG_SN_ETERNA_LOOKER_MET": {
+      "name": "FLAG_SINNOH_ETERNA_LOOKER_MET",
+      "id": 818
+    },
+    "FLAG_ITEM_ETERNA_GALACTIC_2F_X_SPEED": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_GALACTIC_BUILDING_2F_1",
+      "id": 819
+    },
+    "FLAG_ITEM_ETERNA_GALACTIC_3F_X_SPECIAL": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_GALACTIC_BUILDING_3F_1",
+      "id": 820
+    },
+    "FLAG_HIDE_GALACTIC_BUILDING_HOSTAGES": {
+      "name": "FLAG_SINNOH_HIDE_GALACTIC_BUILDING_HOSTAGES",
+      "id": 821
+    },
+    "FLAG_ITEM_ETERNA_GALACTIC_4F_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_GALACTIC_BUILDING_4F_1",
+      "id": 822
+    },
+    "FLAG_ITEM_ETERNA_GALACTIC_4F_BLUE_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_GALACTIC_BUILDING_4F_2",
+      "id": 823
+    },
+    "FLAG_ITEM_ETERNA_GALACTIC_4F_UPGRADE": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_GALACTIC_BUILDING_4F_3",
+      "id": 824
+    },
+    "FLAG_ITEM_ETERNACITY_GALACTICBUILDING_4F_UPGRADE": {
+      "name": "FLAG_SINNOH_ITEM_ETERNA_CITY_GALACTIC_BUILDING_4F_4",
+      "id": 825
+    },
+    "FLAG_SN_HIDE_ROTOM_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_ROTOM_ROWAN",
+      "id": 826
+    },
+    "FLAG_SN_ROTOM_ROWAN_DONE": {
+      "name": "FLAG_SINNOH_ROTOM_ROWAN_DONE",
+      "id": 827
+    },
+    "FLAG_RECEIVED_POKEBLOCK_CASE": {
+      "name": "FLAG_SINNOH_RECEIVED_POKEBLOCK_CASE",
+      "id": 828
+    },
+    "FLAG_RECEIVED_SN_HEARTHOME_CITY_SOUTHEAST_HOUSE_2F_SHELL_BELL": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_HEARTHOME_CITY_SOUTHEAST_HOUSE_2F_SHELL_BELL",
+      "id": 829
+    },
+    "FLAG_SN_RECEIVED_EEVEE": {
+      "name": "FLAG_SINNOH_RECEIVED_EEVEE",
+      "id": 830
+    },
+    "FLAG_SN_HEARTHOME_GUIDE_MET": {
+      "name": "FLAG_SINNOH_HEARTHOME_GUIDE_MET",
+      "id": 831
+    },
+    "FLAG_RECEIVED_ITEM_TM65_FROM_FANTINA": {
+      "name": "FLAG_SINNOH_RECEIVED_ITEM_TM65_FROM_FANTINA",
+      "id": 832
+    },
+    "FLAG_DAILY_SN_NEWSPRESS": {
+      "name": "FLAG_SINNOH_DAILY_NEWSPRESS",
+      "id": 6
+    },
+    "FLAG_LANDMARK_POKEMON_DAYCARE": {
+      "name": "FLAG_SINNOH_LANDMARK_POKEMON_DAYCARE",
+      "id": 833
+    },
+    "FLAG_ITEM_VEILSTONECITY_GALACTICWAREHOUSE_DUSK_STONE": {
+      "name": "FLAG_SINNOH_ITEM_VEILSTONE_CITY_GALACTIC_WAREHOUSE_1",
+      "id": 834
+    },
+    "FLAG_SN_HIDE_WH_IN_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_WH_IN_LOOKER",
+      "id": 835
+    },
+    "FLAG_SN_RECEIVED_HM_FLY": {
+      "name": "FLAG_SINNOH_RECEIVED_HM_FLY",
+      "id": 836
+    },
+    "FLAG_SN_RECEIVED_PORYGON": {
+      "name": "FLAG_SINNOH_RECEIVED_PORYGON",
+      "id": 837
+    },
+    "FLAG_SN_RECEIVED_COIN_CASE": {
+      "name": "FLAG_SINNOH_RECEIVED_COIN_CASE",
+      "id": 838
+    },
+    "FLAG_RECEIVED_ITEM_TM60_FROM_MAYLENE": {
+      "name": "FLAG_SINNOH_RECEIVED_ITEM_TM60_FROM_MAYLENE",
+      "id": 839
+    },
+    "FLAG_DEFEATED_DEWFORD_GYM": {
+      "name": "FLAG_SINNOH_DEFEATED_DEWFORD_GYM",
+      "id": 840
+    },
+    "FLAG_SN_HIDE_GC_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_GC_LOOKER",
+      "id": 841
+    },
+    "FLAG_RECEIVED_STARTER_DOLL": {
+      "name": "FLAG_SINNOH_RECEIVED_STARTER_DOLL",
+      "id": 842
+    },
+    "FLAG_RECEIVED_20_COINS": {
+      "name": "FLAG_SINNOH_RECEIVED_20_COINS",
+      "id": 843
+    },
+    "FLAG_ITEM_GALACTICHQ_1F_TM49": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_1F_1",
+      "id": 844
+    },
+    "FLAG_ITEM_GALACTICHQ_1F_DUBIOUS_DISC": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_1F_2",
+      "id": 845
+    },
+    "FLAG_SN_HIDE_HQ_SATURN": {
+      "name": "FLAG_SINNOH_HIDE_HQ_SATURN",
+      "id": 846
+    },
+    "FLAG_HIDDEN_ITEM_GALACTICHQ_1F_PP_UP": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GALACTIC_HQ_1F_1",
+      "id": 847
+    },
+    "FLAG_SN_GALACTIC_LEFT_LAKE_VALOR": {
+      "name": "FLAG_SINNOH_GALACTIC_LEFT_LAKE_VALOR",
+      "id": 848
+    },
+    "FLAG_ITEM_GALACTICHQ_2F_MAX_REVIVE": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_2F_1",
+      "id": 849
+    },
+    "FLAG_ITEM_GALACTICHQ_2F_GREEN_SHARD": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_2F_2",
+      "id": 850
+    },
+    "FLAG_HIDDEN_ITEM_GALACTICHQ_2F_POKE_DOLL": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GALACTIC_HQ_2F_1",
+      "id": 851
+    },
+    "FLAG_HIDDEN_ITEM_GALACTICHQ_2F_MAX_POTION": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GALACTIC_HQ_2F_2",
+      "id": 852
+    },
+    "FLAG_ITEM_GALACTICHQ_3F_TM21": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_3F_1",
+      "id": 853
+    },
+    "FLAG_ITEM_GALACTICHQ_3F_MAX_ELIXIR": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_3F_2",
+      "id": 854
+    },
+    "FLAG_ITEM_GALACTICHQ_3F_PROTEIN": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_3F_3",
+      "id": 855
+    },
+    "FLAG_HIDDEN_ITEM_GALACTICHQ_3F_ELIXIR": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GALACTIC_HQ_3F_1",
+      "id": 856
+    },
+    "FLAG_HIDDEN_ITEM_GALACTICHQ_3F_RARE_CANDY": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GALACTIC_HQ_3F_2",
+      "id": 857
+    },
+    "FLAG_HIDDEN_ITEM_GALACTICHQ_3F_NUGGET": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GALACTIC_HQ_3F_3",
+      "id": 858
+    },
+    "FLAG_SN_HIDE_HQ_CYRUS": {
+      "name": "FLAG_SINNOH_HIDE_HQ_CYRUS",
+      "id": 859
+    },
+    "FLAG_HIDDEN_ITEM_GALACTICHQ_4F_RAZOR_CLAW": {
+      "name": "FLAG_SINNOH_HIDDEN_ITEM_GALACTIC_HQ_4F_1",
+      "id": 860
+    },
+    "FLAG_ITEM_GALACTICHQ_B2F_TM36": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_B2F_1",
+      "id": 861
+    },
+    "FLAG_ITEM_GALACTICHQ_B2F_ZINC": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_B2F_2",
+      "id": 862
+    },
+    "FLAG_ITEM_GALACTICHQ_LABORATORY_FULL_RESTORE": {
+      "name": "FLAG_SINNOH_ITEM_GALACTIC_HQ_LABORATORY_1",
+      "id": 863
+    },
+    "FLAG_SN_HIDE_HALL_SPEECH": {
+      "name": "FLAG_SINNOH_HIDE_HALL_SPEECH",
+      "id": 864
+    },
+    "FLAG_SN_HEARD_CYRUS_SPEECH": {
+      "name": "FLAG_SINNOH_HEARD_CYRUS_SPEECH",
+      "id": 865
+    },
+    "FLAG_SN_MARSH_FIVE_PRIZE": {
+      "name": "FLAG_SINNOH_MARSH_FIVE_PRIZE",
+      "id": 866
+    },
+    "FLAG_SN_MARSH_FIVE": {
+      "name": "FLAG_SINNOH_MARSH_FIVE",
+      "id": 867
+    },
+    "FLAG_RECEIVED_ITEM_TM55_FROM_WAKE": {
+      "name": "FLAG_SINNOH_RECEIVED_ITEM_TM55_FROM_WAKE",
+      "id": 868
+    },
+    "FLAG_SN_HIDE_CEL_CYRUS": {
+      "name": "FLAG_SINNOH_HIDE_CEL_CYRUS",
+      "id": 869
+    },
+    "FLAG_SN_HIDE_CEL_PAINT_CYN": {
+      "name": "FLAG_SINNOH_HIDE_CEL_PAINT_CYN",
+      "id": 870
+    },
+    "FLAG_SN_RECEIVED_HM_SURF": {
+      "name": "FLAG_SINNOH_RECEIVED_HM_SURF",
+      "id": 871
+    },
+    "FLAG_SN_CELESTIC_PAINTING": {
+      "name": "FLAG_SINNOH_CELESTIC_PAINTING",
+      "id": 872
+    },
+    "FLAG_SN_HIDE_LIB_LUCIAN": {
+      "name": "FLAG_SINNOH_HIDE_LIB_LUCIAN",
+      "id": 873
+    },
+    "FLAG_SN_LAKE_VALOR_EXPLODED": {
+      "name": "FLAG_SINNOH_LAKE_VALOR_EXPLODED",
+      "id": 874
+    },
+    "FLAG_SN_LAKE_VALOR_EXPLODED_2": {
+      "name": "FLAG_SINNOH_LAKE_VALOR_EXPLODED_2",
+      "id": 875
+    },
+    "FLAG_SN_HIDE_LIB_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_LIB_ROWAN",
+      "id": 876
+    },
+    "FLAG_SN_LAKE_VALOR_EXPLODED_3": {
+      "name": "FLAG_SINNOH_LAKE_VALOR_EXPLODED_3",
+      "id": 877
+    },
+    "FLAG_RECEIVED_SN_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48",
+      "id": 878
+    },
+    "FLAG_HIDE_VIRIDIAN_GIOVANNI": {
+      "name": "FLAG_SINNOH_HIDE_VIRIDIAN_GIOVANNI",
+      "id": 879
+    },
+    "FLAG_RECEIVED_ITEM_TM91_FROM_BYRON": {
+      "name": "FLAG_SINNOH_RECEIVED_ITEM_TM91_FROM_BYRON",
+      "id": 880
+    },
+    "FLAG_SN_TRADE_GASPAR": {
+      "name": "FLAG_SINNOH_TRADE_GASPAR",
+      "id": 881
+    },
+    "FLAG_RECEIVED_ITEM_TM72_FROM_CANDICE": {
+      "name": "FLAG_SINNOH_RECEIVED_ITEM_TM72_FROM_CANDICE",
+      "id": 882
+    },
+    "FLAG_DEFEATED_SOOTOPOLIS_GYM": {
+      "name": "FLAG_SINNOH_DEFEATED_SOOTOPOLIS_GYM",
+      "id": 883
+    },
+    "FLAG_SN_HIDE_LH_VOLKNER": {
+      "name": "FLAG_SINNOH_HIDE_LH_VOLKNER",
+      "id": 884
+    },
+    "FLAG_SN_HIDE_GYM_VOLKNER": {
+      "name": "FLAG_SINNOH_HIDE_GYM_VOLKNER",
+      "id": 885
+    },
+    "FLAG_DEFEATED_MAUVILLE_GYM": {
+      "name": "FLAG_SINNOH_DEFEATED_MAUVILLE_GYM",
+      "id": 886
+    },
+    "FLAG_MAUVILLE_GYM_BARRIERS_STATE": {
+      "name": "FLAG_SINNOH_MAUVILLE_GYM_BARRIERS_STATE",
+      "id": 887
+    },
+    "FLAG_RECEIVED_ITEM_TM57_FROM_VOLKNER": {
+      "name": "FLAG_SINNOH_RECEIVED_ITEM_TM57_FROM_VOLKNER",
+      "id": 888
+    },
+    "FLAG_MET_SCOTT_IN_EVERGRANDE": {
+      "name": "FLAG_SINNOH_MET_SCOTT_IN_EVERGRANDE",
+      "id": 889
+    },
+    "FLAG_HIDE_EVER_GRANDE_POKEMON_CENTER_1F_SCOTT": {
+      "name": "FLAG_SINNOH_HIDE_EVER_GRANDE_POKEMON_CENTER_1F_SCOTT",
+      "id": 890
+    },
+    "FLAG_DEFEATED_ELITE_4_SIDNEY": {
+      "name": "FLAG_SINNOH_DEFEATED_ELITE_4_SIDNEY",
+      "id": 891
+    },
+    "FLAG_DEFEATED_ELITE_4_PHOEBE": {
+      "name": "FLAG_SINNOH_DEFEATED_ELITE_4_PHOEBE",
+      "id": 892
+    },
+    "FLAG_DEFEATED_ELITE_4_GLACIA": {
+      "name": "FLAG_SINNOH_DEFEATED_ELITE_4_GLACIA",
+      "id": 893
+    },
+    "FLAG_DEFEATED_ELITE_4_DRAKE": {
+      "name": "FLAG_SINNOH_DEFEATED_ELITE_4_DRAKE",
+      "id": 894
+    },
+    "FLAG_SN_HIDE_HOF_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_HOF_ROWAN",
+      "id": 895
+    },
+    "FLAG_SN_HIDE_LEAGUE_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_LEAGUE_BARRY",
+      "id": 896
+    },
+    "FLAG_LANDMARK_POKEMON_LEAGUE": {
+      "name": "FLAG_SINNOH_LANDMARK_POKEMON_LEAGUE",
+      "id": 897
+    },
+    "FLAG_ENTERED_ELITE_FOUR": {
+      "name": "FLAG_SINNOH_ENTERED_ELITE_FOUR",
+      "id": 898
+    },
+    "FLAG_RECEIVED_SN_FIGHT_AREA_MART_SCOPE_LENS": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_FIGHT_AREA_MART_SCOPE_LENS",
+      "id": 899
+    },
+    "FLAG_RECEIVED_SN_SURVIVAL_AREA_SOUTH_HOUSE_TM42": {
+      "name": "FLAG_SINNOH_RECEIVED_SN_SURVIVAL_AREA_SOUTH_HOUSE_TM42",
+      "id": 900
+    },
+    "FLAG_SN_VISITED_BATTLEGROUND": {
+      "name": "FLAG_SINNOH_VISITED_BATTLEGROUND",
+      "id": 901
+    },
+    "FLAG_SN_HIDE_BG_ROARK": {
+      "name": "FLAG_SINNOH_HIDE_BG_ROARK",
+      "id": 902
+    },
+    "FLAG_SN_HIDE_BG_GARDENIA": {
+      "name": "FLAG_SINNOH_HIDE_BG_GARDENIA",
+      "id": 903
+    },
+    "FLAG_SN_HIDE_BG_FANTINA": {
+      "name": "FLAG_SINNOH_HIDE_BG_FANTINA",
+      "id": 904
+    },
+    "FLAG_SN_HIDE_BG_MAYLENE": {
+      "name": "FLAG_SINNOH_HIDE_BG_MAYLENE",
+      "id": 905
+    },
+    "FLAG_SN_HIDE_BG_WAKE": {
+      "name": "FLAG_SINNOH_HIDE_BG_WAKE",
+      "id": 906
+    },
+    "FLAG_SN_HIDE_BG_BYRON": {
+      "name": "FLAG_SINNOH_HIDE_BG_BYRON",
+      "id": 907
+    },
+    "FLAG_SN_HIDE_BG_CANDICE": {
+      "name": "FLAG_SINNOH_HIDE_BG_CANDICE",
+      "id": 908
+    },
+    "FLAG_SN_HIDE_BG_VOLKNER": {
+      "name": "FLAG_SINNOH_HIDE_BG_VOLKNER",
+      "id": 909
+    },
+    "FLAG_SN_HIDE_BG_BUCK": {
+      "name": "FLAG_SINNOH_HIDE_BG_BUCK",
+      "id": 910
+    },
+    "FLAG_SN_HIDE_BG_CHERYL": {
+      "name": "FLAG_SINNOH_HIDE_BG_CHERYL",
+      "id": 911
+    },
+    "FLAG_SN_HIDE_BG_RILEY": {
+      "name": "FLAG_SINNOH_HIDE_BG_RILEY",
+      "id": 912
+    },
+    "FLAG_SN_HIDE_BG_MARLEY": {
+      "name": "FLAG_SINNOH_HIDE_BG_MARLEY",
+      "id": 913
+    },
+    "FLAG_SN_HIDE_BG_MIRA": {
+      "name": "FLAG_SINNOH_HIDE_BG_MIRA",
+      "id": 914
+    },
+    "FLAG_SN_HIDE_BG_BUCK_INTRO": {
+      "name": "FLAG_SINNOH_HIDE_BG_BUCK_INTRO",
+      "id": 915
+    },
+    "FLAG_SN_BG_WELCOMED": {
+      "name": "FLAG_SINNOH_BG_WELCOMED",
+      "id": 916
+    },
+    "FLAG_SN_BG_BUCK_LEFT": {
+      "name": "FLAG_SINNOH_BG_BUCK_LEFT",
+      "id": 917
+    },
+    "FLAG_DAILY_SN_BG_ROARK": {
+      "name": "FLAG_SINNOH_DAILY_BG_ROARK",
+      "id": 7
+    },
+    "FLAG_DAILY_SN_BG_GARDENIA": {
+      "name": "FLAG_SINNOH_DAILY_BG_GARDENIA",
+      "id": 8
+    },
+    "FLAG_DAILY_SN_BG_FANTINA": {
+      "name": "FLAG_SINNOH_DAILY_BG_FANTINA",
+      "id": 9
+    },
+    "FLAG_DAILY_SN_BG_MAYLENE": {
+      "name": "FLAG_SINNOH_DAILY_BG_MAYLENE",
+      "id": 10
+    },
+    "FLAG_DAILY_SN_BG_WAKE": {
+      "name": "FLAG_SINNOH_DAILY_BG_WAKE",
+      "id": 11
+    },
+    "FLAG_DAILY_SN_BG_BYRON": {
+      "name": "FLAG_SINNOH_DAILY_BG_BYRON",
+      "id": 12
+    },
+    "FLAG_DAILY_SN_BG_CANDICE": {
+      "name": "FLAG_SINNOH_DAILY_BG_CANDICE",
+      "id": 13
+    },
+    "FLAG_DAILY_SN_BG_VOLKNER": {
+      "name": "FLAG_SINNOH_DAILY_BG_VOLKNER",
+      "id": 14
+    },
+    "FLAG_DAILY_SN_BG_BUCK": {
+      "name": "FLAG_SINNOH_DAILY_BG_BUCK",
+      "id": 15
+    },
+    "FLAG_DAILY_SN_BG_CHERYL": {
+      "name": "FLAG_SINNOH_DAILY_BG_CHERYL",
+      "id": 16
+    },
+    "FLAG_DAILY_SN_BG_RILEY": {
+      "name": "FLAG_SINNOH_DAILY_BG_RILEY",
+      "id": 17
+    },
+    "FLAG_DAILY_SN_BG_MARLEY": {
+      "name": "FLAG_SINNOH_DAILY_BG_MARLEY",
+      "id": 18
+    },
+    "FLAG_DAILY_SN_BG_MIRA": {
+      "name": "FLAG_SINNOH_DAILY_BG_MIRA",
+      "id": 19
+    },
+    "FLAG_DAILY_SN_SPA": {
+      "name": "FLAG_SINNOH_DAILY_SPA",
+      "id": 20
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC1": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC1",
+      "id": 918
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC2": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC2",
+      "id": 919
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC3": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC3",
+      "id": 920
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC4": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC4",
+      "id": 921
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC5": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC5",
+      "id": 922
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC6": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC6",
+      "id": 923
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC7": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC7",
+      "id": 924
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC8": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC8",
+      "id": 925
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC9": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC9",
+      "id": 926
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC10": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC10",
+      "id": 927
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC11": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC11",
+      "id": 928
+    },
+    "FLAG_SN_HIDE_VILLA_PTNPC12": {
+      "name": "FLAG_SINNOH_HIDE_VILLA_PTNPC12",
+      "id": 929
+    }
+  },
+  "vars": {
+    "VAR_SINNOH_STORY": {
+      "name": "VAR_SINNOH_STORY",
+      "id": 0
+    },
+    "VAR_SINNOH_HAS_POKEMON": {
+      "name": "VAR_SINNOH_HAS_POKEMON",
+      "id": 1
+    },
+    "VAR_SINNOH_LOOKER": {
+      "name": "VAR_SINNOH_LOOKER",
+      "id": 2
+    },
+    "VAR_STARTER_MON": {
+      "name": "VAR_SINNOH_STARTER_MON",
+      "id": 3
+    },
+    "VAR_SN_HONEY_TREE": {
+      "name": "VAR_SINNOH_HONEY_TREE",
+      "id": 4
+    },
+    "VAR_SLATEPORT_FAN_CLUB_STATE": {
+      "name": "VAR_SINNOH_SLATEPORT_FAN_CLUB_STATE",
+      "id": 5
+    },
+    "VAR_SN_SAFARI_START": {
+      "name": "VAR_SINNOH_SAFARI_START",
+      "id": 6
+    },
+    "VAR_MAUVILLE_GYM_STATE": {
+      "name": "VAR_SINNOH_MAUVILLE_GYM_STATE",
+      "id": 7
+    },
+    "VAR_ELITE_4_STATE": {
+      "name": "VAR_SINNOH_ELITE_4_STATE",
+      "id": 8
+    }
+  },
+  "trainers": {
+    "TRAINER_GALACTIC_JUBILIFE_1": {
+      "name": "TRAINER_SINNOH_GALACTIC_JUBILIFE_1",
+      "id": null
+    },
+    "TRAINER_GALACTIC_JUBILIFE_2": {
+      "name": "TRAINER_SINNOH_GALACTIC_JUBILIFE_2",
+      "id": null
+    },
+    "TRAINER_ELLIOT_1": {
+      "name": "TRAINER_SINNOH_ELLIOT_1",
+      "id": null
+    },
+    "TRAINER_ELLIOT_2": {
+      "name": "TRAINER_SINNOH_ELLIOT_2",
+      "id": null
+    },
+    "TRAINER_LAWRENCE": {
+      "name": "TRAINER_SINNOH_LAWRENCE",
+      "id": null
+    },
+    "TRAINER_WYATT": {
+      "name": "TRAINER_SINNOH_WYATT",
+      "id": null
+    },
+    "TRAINER_ROBERT_2": {
+      "name": "TRAINER_SINNOH_ROBERT_2",
+      "id": null
+    },
+    "TRAINER_CALVIN_3": {
+      "name": "TRAINER_SINNOH_CALVIN_3",
+      "id": null
+    },
+    "TRAINER_CALVIN_4": {
+      "name": "TRAINER_SINNOH_CALVIN_4",
+      "id": null
+    },
+    "TRAINER_CALVIN_5": {
+      "name": "TRAINER_SINNOH_CALVIN_5",
+      "id": null
+    },
+    "TRAINER_ELLIOT_5": {
+      "name": "TRAINER_SINNOH_ELLIOT_5",
+      "id": null
+    },
+    "TRAINER_BENJAMIN_1": {
+      "name": "TRAINER_SINNOH_BENJAMIN_1",
+      "id": null
+    },
+    "TRAINER_BENJAMIN_2": {
+      "name": "TRAINER_SINNOH_BENJAMIN_2",
+      "id": null
+    },
+    "TRAINER_BARRY_LAKE_CHIMCHAR": {
+      "name": "TRAINER_SINNOH_BARRY_LAKE_CHIMCHAR",
+      "id": null
+    },
+    "TRAINER_BARRY_LAKE_PIPLUP": {
+      "name": "TRAINER_SINNOH_BARRY_LAKE_PIPLUP",
+      "id": null
+    },
+    "TRAINER_BARRY_LAKE_TURTWIG": {
+      "name": "TRAINER_SINNOH_BARRY_LAKE_TURTWIG",
+      "id": null
+    },
+    "TRAINER_BILLY": {
+      "name": "TRAINER_SINNOH_BILLY",
+      "id": null
+    },
+    "TRAINER_JOEY": {
+      "name": "TRAINER_SINNOH_JOEY",
+      "id": null
+    },
+    "TRAINER_TIMMY": {
+      "name": "TRAINER_SINNOH_TIMMY",
+      "id": null
+    },
+    "TRAINER_BARRY_ROUTE203_CHIMCHAR": {
+      "name": "TRAINER_SINNOH_BARRY_ROUTE203_CHIMCHAR",
+      "id": null
+    },
+    "TRAINER_BARRY_ROUTE203_PIPLUP": {
+      "name": "TRAINER_SINNOH_BARRY_ROUTE203_PIPLUP",
+      "id": null
+    },
+    "TRAINER_BARRY_ROUTE203_TURTWIG": {
+      "name": "TRAINER_SINNOH_BARRY_ROUTE203_TURTWIG",
+      "id": null
+    },
+    "TRAINER_EDDIE": {
+      "name": "TRAINER_SINNOH_EDDIE",
+      "id": null
+    },
+    "TRAINER_ALLEN": {
+      "name": "TRAINER_SINNOH_ALLEN",
+      "id": null
+    },
+    "TRAINER_DILLON": {
+      "name": "TRAINER_SINNOH_DILLON",
+      "id": null
+    },
+    "TRAINER_JAYLEN": {
+      "name": "TRAINER_SINNOH_JAYLEN",
+      "id": null
+    },
+    "TRAINER_TRAVIS": {
+      "name": "TRAINER_SINNOH_TRAVIS",
+      "id": null
+    },
+    "TRAINER_MARCEL": {
+      "name": "TRAINER_SINNOH_MARCEL",
+      "id": null
+    },
+    "TRAINER_ALBERTO": {
+      "name": "TRAINER_SINNOH_ALBERTO",
+      "id": null
+    },
+    "TRAINER_ED": {
+      "name": "TRAINER_SINNOH_ED",
+      "id": null
+    },
+    "TRAINER_DECLAN": {
+      "name": "TRAINER_SINNOH_DECLAN",
+      "id": null
+    },
+    "TRAINER_FREDRICK": {
+      "name": "TRAINER_SINNOH_FREDRICK",
+      "id": null
+    },
+    "TRAINER_ZANDER": {
+      "name": "TRAINER_SINNOH_ZANDER",
+      "id": null
+    },
+    "TRAINER_SHELBY_2": {
+      "name": "TRAINER_SINNOH_SHELBY_2",
+      "id": null
+    },
+    "TRAINER_JULIE": {
+      "name": "TRAINER_SINNOH_JULIE",
+      "id": null
+    },
+    "TRAINER_PATRICIA": {
+      "name": "TRAINER_SINNOH_PATRICIA",
+      "id": null
+    },
+    "TRAINER_SAMUEL": {
+      "name": "TRAINER_SINNOH_SAMUEL",
+      "id": null
+    },
+    "TRAINER_LEAH": {
+      "name": "TRAINER_SINNOH_LEAH",
+      "id": null
+    },
+    "TRAINER_FELIX": {
+      "name": "TRAINER_SINNOH_FELIX",
+      "id": null
+    },
+    "TRAINER_VIOLET": {
+      "name": "TRAINER_SINNOH_VIOLET",
+      "id": null
+    },
+    "TRAINER_CHIP": {
+      "name": "TRAINER_SINNOH_CHIP",
+      "id": null
+    },
+    "TRAINER_FOSTER": {
+      "name": "TRAINER_SINNOH_FOSTER",
+      "id": null
+    },
+    "TRAINER_AUSTINA": {
+      "name": "TRAINER_SINNOH_AUSTINA",
+      "id": null
+    },
+    "TRAINER_GWEN": {
+      "name": "TRAINER_SINNOH_GWEN",
+      "id": null
+    },
+    "TRAINER_SIMON": {
+      "name": "TRAINER_SINNOH_SIMON",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_1": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_1": {
+      "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_1",
+      "id": null
+    },
+    "TRAINER_ISABELLA": {
+      "name": "TRAINER_SINNOH_ISABELLA",
+      "id": null
+    },
+    "TRAINER_JONATHAN": {
+      "name": "TRAINER_SINNOH_JONATHAN",
+      "id": null
+    },
+    "TRAINER_GRUNT_WEATHER_INST_1": {
+      "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_MUSEUM_1": {
+      "name": "TRAINER_SINNOH_GRUNT_MUSEUM_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_SPACE_CENTER_1": {
+      "name": "TRAINER_SINNOH_GRUNT_SPACE_CENTER_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_MT_PYRE_1": {
+      "name": "TRAINER_SINNOH_GRUNT_MT_PYRE_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_6": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_6",
+      "id": null
+    },
+    "TRAINER_MATT": {
+      "name": "TRAINER_SINNOH_MATT",
+      "id": null
+    },
+    "TRAINER_SHELLY_WEATHER_INSTITUTE": {
+      "name": "TRAINER_SINNOH_SHELLY_WEATHER_INSTITUTE",
+      "id": null
+    },
+    "TRAINER_SHELLY_SEAFLOOR_CAVERN": {
+      "name": "TRAINER_SINNOH_SHELLY_SEAFLOOR_CAVERN",
+      "id": null
+    },
+    "TRAINER_ARCHIE": {
+      "name": "TRAINER_SINNOH_ARCHIE",
+      "id": null
+    },
+    "TRAINER_VINCENT": {
+      "name": "TRAINER_SINNOH_VINCENT",
+      "id": null
+    },
+    "TRAINER_LEROY": {
+      "name": "TRAINER_SINNOH_LEROY",
+      "id": null
+    },
+    "TRAINER_EDGAR": {
+      "name": "TRAINER_SINNOH_EDGAR",
+      "id": null
+    },
+    "TRAINER_ALBERT": {
+      "name": "TRAINER_SINNOH_ALBERT",
+      "id": null
+    },
+    "TRAINER_KINDRA": {
+      "name": "TRAINER_SINNOH_KINDRA",
+      "id": null
+    },
+    "TRAINER_TAMMY": {
+      "name": "TRAINER_SINNOH_TAMMY",
+      "id": null
+    },
+    "TRAINER_TASHA": {
+      "name": "TRAINER_SINNOH_TASHA",
+      "id": null
+    },
+    "TRAINER_NAOMI": {
+      "name": "TRAINER_SINNOH_NAOMI",
+      "id": null
+    },
+    "TRAINER_MELISSA": {
+      "name": "TRAINER_SINNOH_MELISSA",
+      "id": null
+    },
+    "TRAINER_SHEILA": {
+      "name": "TRAINER_SINNOH_SHEILA",
+      "id": null
+    },
+    "TRAINER_SHIRLEY": {
+      "name": "TRAINER_SINNOH_SHIRLEY",
+      "id": null
+    },
+    "TRAINER_MOLLIE": {
+      "name": "TRAINER_SINNOH_MOLLIE",
+      "id": null
+    },
+    "TRAINER_GARRET": {
+      "name": "TRAINER_SINNOH_GARRET",
+      "id": null
+    },
+    "TRAINER_MARK": {
+      "name": "TRAINER_SINNOH_MARK",
+      "id": null
+    },
+    "TRAINER_GRUNT_MT_CHIMNEY_1": {
+      "name": "TRAINER_SINNOH_GRUNT_MT_CHIMNEY_1",
+      "id": null
+    },
+    "TRAINER_LUIS": {
+      "name": "TRAINER_SINNOH_LUIS",
+      "id": null
+    },
+    "TRAINER_DOMINIK": {
+      "name": "TRAINER_SINNOH_DOMINIK",
+      "id": null
+    },
+    "TRAINER_SHELBY_3": {
+      "name": "TRAINER_SINNOH_SHELBY_3",
+      "id": null
+    },
+    "TRAINER_SHELBY_4": {
+      "name": "TRAINER_SINNOH_SHELBY_4",
+      "id": null
+    },
+    "TRAINER_DOUGLAS": {
+      "name": "TRAINER_SINNOH_DOUGLAS",
+      "id": null
+    },
+    "TRAINER_DARRIN": {
+      "name": "TRAINER_SINNOH_DARRIN",
+      "id": null
+    },
+    "TRAINER_JEROME": {
+      "name": "TRAINER_SINNOH_JEROME",
+      "id": null
+    },
+    "TRAINER_MATTHEW": {
+      "name": "TRAINER_SINNOH_MATTHEW",
+      "id": null
+    },
+    "TRAINER_DAVID": {
+      "name": "TRAINER_SINNOH_DAVID",
+      "id": null
+    },
+    "TRAINER_SPENCER": {
+      "name": "TRAINER_SINNOH_SPENCER",
+      "id": null
+    },
+    "TRAINER_ROLAND": {
+      "name": "TRAINER_SINNOH_ROLAND",
+      "id": null
+    },
+    "TRAINER_NOLEN": {
+      "name": "TRAINER_SINNOH_NOLEN",
+      "id": null
+    },
+    "TRAINER_STAN": {
+      "name": "TRAINER_SINNOH_STAN",
+      "id": null
+    },
+    "TRAINER_BARRY": {
+      "name": "TRAINER_SINNOH_BARRY",
+      "id": null
+    },
+    "TRAINER_SHELBY_5": {
+      "name": "TRAINER_SINNOH_SHELBY_5",
+      "id": null
+    },
+    "TRAINER_DEAN": {
+      "name": "TRAINER_SINNOH_DEAN",
+      "id": null
+    },
+    "TRAINER_RODNEY": {
+      "name": "TRAINER_SINNOH_RODNEY",
+      "id": null
+    },
+    "TRAINER_RICHARD": {
+      "name": "TRAINER_SINNOH_RICHARD",
+      "id": null
+    },
+    "TRAINER_HERMAN": {
+      "name": "TRAINER_SINNOH_HERMAN",
+      "id": null
+    },
+    "TRAINER_SANTIAGO": {
+      "name": "TRAINER_SINNOH_SANTIAGO",
+      "id": null
+    },
+    "TRAINER_GILBERT": {
+      "name": "TRAINER_SINNOH_GILBERT",
+      "id": null
+    },
+    "TRAINER_FRANKLIN": {
+      "name": "TRAINER_SINNOH_FRANKLIN",
+      "id": null
+    },
+    "TRAINER_KEVIN": {
+      "name": "TRAINER_SINNOH_KEVIN",
+      "id": null
+    },
+    "TRAINER_JACK": {
+      "name": "TRAINER_SINNOH_JACK",
+      "id": null
+    },
+    "TRAINER_CALVIN_1": {
+      "name": "TRAINER_SINNOH_CALVIN_1",
+      "id": null
+    },
+    "TRAINER_CALVIN_2": {
+      "name": "TRAINER_SINNOH_CALVIN_2",
+      "id": null
+    },
+    "TRAINER_DUDLEY": {
+      "name": "TRAINER_SINNOH_DUDLEY",
+      "id": null
+    },
+    "TRAINER_CHAD": {
+      "name": "TRAINER_SINNOH_CHAD",
+      "id": null
+    },
+    "TRAINER_HITOSHI": {
+      "name": "TRAINER_SINNOH_HITOSHI",
+      "id": null
+    },
+    "TRAINER_KIYO": {
+      "name": "TRAINER_SINNOH_KIYO",
+      "id": null
+    },
+    "TRAINER_KOICHI": {
+      "name": "TRAINER_SINNOH_KOICHI",
+      "id": null
+    },
+    "TRAINER_YUJI": {
+      "name": "TRAINER_SINNOH_YUJI",
+      "id": null
+    },
+    "TRAINER_DAISUKE": {
+      "name": "TRAINER_SINNOH_DAISUKE",
+      "id": null
+    },
+    "TRAINER_ATSUSHI": {
+      "name": "TRAINER_SINNOH_ATSUSHI",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_7": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_7",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_8": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_8",
+      "id": null
+    },
+    "TRAINER_DREW": {
+      "name": "TRAINER_SINNOH_DREW",
+      "id": null
+    },
+    "TRAINER_BEAU": {
+      "name": "TRAINER_SINNOH_BEAU",
+      "id": null
+    },
+    "TRAINER_LARRY": {
+      "name": "TRAINER_SINNOH_LARRY",
+      "id": null
+    },
+    "TRAINER_SHANE": {
+      "name": "TRAINER_SINNOH_SHANE",
+      "id": null
+    },
+    "TRAINER_JUSTIN": {
+      "name": "TRAINER_SINNOH_JUSTIN",
+      "id": null
+    },
+    "TRAINER_BRENT": {
+      "name": "TRAINER_SINNOH_BRENT",
+      "id": null
+    },
+    "TRAINER_DONALD": {
+      "name": "TRAINER_SINNOH_DONALD",
+      "id": null
+    },
+    "TRAINER_TAYLOR": {
+      "name": "TRAINER_SINNOH_TAYLOR",
+      "id": null
+    },
+    "TRAINER_DEREK": {
+      "name": "TRAINER_SINNOH_DEREK",
+      "id": null
+    },
+    "TRAINER_EDWARD": {
+      "name": "TRAINER_SINNOH_EDWARD",
+      "id": null
+    },
+    "TRAINER_WILLIAM": {
+      "name": "TRAINER_SINNOH_WILLIAM",
+      "id": null
+    },
+    "TRAINER_JOSHUA": {
+      "name": "TRAINER_SINNOH_JOSHUA",
+      "id": null
+    },
+    "TRAINER_JACLYN": {
+      "name": "TRAINER_SINNOH_JACLYN",
+      "id": null
+    },
+    "TRAINER_KAYLA": {
+      "name": "TRAINER_SINNOH_KAYLA",
+      "id": null
+    },
+    "TRAINER_ALEXIS": {
+      "name": "TRAINER_SINNOH_ALEXIS",
+      "id": null
+    },
+    "TRAINER_MICAH": {
+      "name": "TRAINER_SINNOH_MICAH",
+      "id": null
+    },
+    "TRAINER_THOMAS": {
+      "name": "TRAINER_SINNOH_THOMAS",
+      "id": null
+    },
+    "TRAINER_PAUL": {
+      "name": "TRAINER_SINNOH_PAUL",
+      "id": null
+    },
+    "TRAINER_GEORGIA": {
+      "name": "TRAINER_SINNOH_GEORGIA",
+      "id": null
+    },
+    "TRAINER_KATE_AND_JOY": {
+      "name": "TRAINER_SINNOH_KATE_AND_JOY",
+      "id": null
+    },
+    "TRAINER_VICTOR": {
+      "name": "TRAINER_SINNOH_VICTOR",
+      "id": null
+    },
+    "TRAINER_COLTON": {
+      "name": "TRAINER_SINNOH_COLTON",
+      "id": null
+    },
+    "TRAINER_VICTORIA": {
+      "name": "TRAINER_SINNOH_VICTORIA",
+      "id": null
+    },
+    "TRAINER_VANESSA": {
+      "name": "TRAINER_SINNOH_VANESSA",
+      "id": null
+    },
+    "TRAINER_VICKY": {
+      "name": "TRAINER_SINNOH_VICKY",
+      "id": null
+    },
+    "TRAINER_QUINCY": {
+      "name": "TRAINER_SINNOH_QUINCY",
+      "id": null
+    },
+    "TRAINER_KATELYNN": {
+      "name": "TRAINER_SINNOH_KATELYNN",
+      "id": null
+    },
+    "TRAINER_ANDREW": {
+      "name": "TRAINER_SINNOH_ANDREW",
+      "id": null
+    },
+    "TRAINER_IVAN": {
+      "name": "TRAINER_SINNOH_IVAN",
+      "id": null
+    },
+    "TRAINER_CLAUDE": {
+      "name": "TRAINER_SINNOH_CLAUDE",
+      "id": null
+    },
+    "TRAINER_NED": {
+      "name": "TRAINER_SINNOH_NED",
+      "id": null
+    },
+    "TRAINER_DALE": {
+      "name": "TRAINER_SINNOH_DALE",
+      "id": null
+    },
+    "TRAINER_NOLAN": {
+      "name": "TRAINER_SINNOH_NOLAN",
+      "id": null
+    },
+    "TRAINER_BARNY": {
+      "name": "TRAINER_SINNOH_BARNY",
+      "id": null
+    },
+    "TRAINER_WADE": {
+      "name": "TRAINER_SINNOH_WADE",
+      "id": null
+    },
+    "TRAINER_CARTER": {
+      "name": "TRAINER_SINNOH_CARTER",
+      "id": null
+    },
+    "TRAINER_RONALD": {
+      "name": "TRAINER_SINNOH_RONALD",
+      "id": null
+    },
+    "TRAINER_JACOB": {
+      "name": "TRAINER_SINNOH_JACOB",
+      "id": null
+    },
+    "TRAINER_ANTHONY": {
+      "name": "TRAINER_SINNOH_ANTHONY",
+      "id": null
+    },
+    "TRAINER_JASMINE": {
+      "name": "TRAINER_SINNOH_JASMINE",
+      "id": null
+    },
+    "TRAINER_CAMDEN": {
+      "name": "TRAINER_SINNOH_CAMDEN",
+      "id": null
+    },
+    "TRAINER_DEMETRIUS": {
+      "name": "TRAINER_SINNOH_DEMETRIUS",
+      "id": null
+    },
+    "TRAINER_CHASE": {
+      "name": "TRAINER_SINNOH_CHASE",
+      "id": null
+    },
+    "TRAINER_ISOBEL": {
+      "name": "TRAINER_SINNOH_ISOBEL",
+      "id": null
+    },
+    "TRAINER_DONNY": {
+      "name": "TRAINER_SINNOH_DONNY",
+      "id": null
+    },
+    "TRAINER_TALIA": {
+      "name": "TRAINER_SINNOH_TALIA",
+      "id": null
+    },
+    "TRAINER_ALLISON": {
+      "name": "TRAINER_SINNOH_ALLISON",
+      "id": null
+    },
+    "TRAINER_AARON": {
+      "name": "TRAINER_SINNOH_AARON",
+      "id": null
+    },
+    "TRAINER_PERRY": {
+      "name": "TRAINER_SINNOH_PERRY",
+      "id": null
+    },
+    "TRAINER_HUGH": {
+      "name": "TRAINER_SINNOH_HUGH",
+      "id": null
+    },
+    "TRAINER_PHIL": {
+      "name": "TRAINER_SINNOH_PHIL",
+      "id": null
+    },
+    "TRAINER_PRESLEY": {
+      "name": "TRAINER_SINNOH_PRESLEY",
+      "id": null
+    },
+    "TRAINER_COLIN": {
+      "name": "TRAINER_SINNOH_COLIN",
+      "id": null
+    },
+    "TRAINER_BENNY": {
+      "name": "TRAINER_SINNOH_BENNY",
+      "id": null
+    },
+    "TRAINER_CHESTER": {
+      "name": "TRAINER_SINNOH_CHESTER",
+      "id": null
+    },
+    "TRAINER_ALEX": {
+      "name": "TRAINER_SINNOH_ALEX",
+      "id": null
+    },
+    "TRAINER_BECK": {
+      "name": "TRAINER_SINNOH_BECK",
+      "id": null
+    },
+    "TRAINER_YASU": {
+      "name": "TRAINER_SINNOH_YASU",
+      "id": null
+    },
+    "TRAINER_TAKASHI": {
+      "name": "TRAINER_SINNOH_TAKASHI",
+      "id": null
+    },
+    "TRAINER_DIANNE": {
+      "name": "TRAINER_SINNOH_DIANNE",
+      "id": null
+    },
+    "TRAINER_JANI": {
+      "name": "TRAINER_SINNOH_JANI",
+      "id": null
+    },
+    "TRAINER_LUNG": {
+      "name": "TRAINER_SINNOH_LUNG",
+      "id": null
+    },
+    "TRAINER_CORA": {
+      "name": "TRAINER_SINNOH_CORA",
+      "id": null
+    },
+    "TRAINER_PAULA": {
+      "name": "TRAINER_SINNOH_PAULA",
+      "id": null
+    },
+    "TRAINER_CLARISSA": {
+      "name": "TRAINER_SINNOH_CLARISSA",
+      "id": null
+    },
+    "TRAINER_ANGELICA": {
+      "name": "TRAINER_SINNOH_ANGELICA",
+      "id": null
+    },
+    "TRAINER_BEVERLY": {
+      "name": "TRAINER_SINNOH_BEVERLY",
+      "id": null
+    },
+    "TRAINER_IMANI": {
+      "name": "TRAINER_SINNOH_IMANI",
+      "id": null
+    },
+    "TRAINER_KYLA": {
+      "name": "TRAINER_SINNOH_KYLA",
+      "id": null
+    },
+    "TRAINER_DENISE": {
+      "name": "TRAINER_SINNOH_DENISE",
+      "id": null
+    },
+    "TRAINER_BETH": {
+      "name": "TRAINER_SINNOH_BETH",
+      "id": null
+    },
+    "TRAINER_TARA": {
+      "name": "TRAINER_SINNOH_TARA",
+      "id": null
+    },
+    "TRAINER_MISSY": {
+      "name": "TRAINER_SINNOH_MISSY",
+      "id": null
+    },
+    "TRAINER_ALICE": {
+      "name": "TRAINER_SINNOH_ALICE",
+      "id": null
+    },
+    "TRAINER_GRACE": {
+      "name": "TRAINER_SINNOH_GRACE",
+      "id": null
+    },
+    "TRAINER_TANYA": {
+      "name": "TRAINER_SINNOH_TANYA",
+      "id": null
+    },
+    "TRAINER_SHARON": {
+      "name": "TRAINER_SINNOH_SHARON",
+      "id": null
+    },
+    "TRAINER_NIKKI": {
+      "name": "TRAINER_SINNOH_NIKKI",
+      "id": null
+    },
+    "TRAINER_BRENDA": {
+      "name": "TRAINER_SINNOH_BRENDA",
+      "id": null
+    },
+    "TRAINER_KATIE": {
+      "name": "TRAINER_SINNOH_KATIE",
+      "id": null
+    },
+    "TRAINER_SUSIE": {
+      "name": "TRAINER_SINNOH_SUSIE",
+      "id": null
+    },
+    "TRAINER_KARA": {
+      "name": "TRAINER_SINNOH_KARA",
+      "id": null
+    },
+    "TRAINER_DANA": {
+      "name": "TRAINER_SINNOH_DANA",
+      "id": null
+    },
+    "TRAINER_SIENNA": {
+      "name": "TRAINER_SINNOH_SIENNA",
+      "id": null
+    },
+    "TRAINER_DEBRA": {
+      "name": "TRAINER_SINNOH_DEBRA",
+      "id": null
+    },
+    "TRAINER_LINDA": {
+      "name": "TRAINER_SINNOH_LINDA",
+      "id": null
+    },
+    "TRAINER_KAYLEE": {
+      "name": "TRAINER_SINNOH_KAYLEE",
+      "id": null
+    },
+    "TRAINER_LAUREL": {
+      "name": "TRAINER_SINNOH_LAUREL",
+      "id": null
+    },
+    "TRAINER_CARLEE": {
+      "name": "TRAINER_SINNOH_CARLEE",
+      "id": null
+    },
+    "TRAINER_HEIDI": {
+      "name": "TRAINER_SINNOH_HEIDI",
+      "id": null
+    },
+    "TRAINER_BECKY": {
+      "name": "TRAINER_SINNOH_BECKY",
+      "id": null
+    },
+    "TRAINER_CAROL": {
+      "name": "TRAINER_SINNOH_CAROL",
+      "id": null
+    },
+    "TRAINER_NANCY": {
+      "name": "TRAINER_SINNOH_NANCY",
+      "id": null
+    },
+    "TRAINER_MARTHA": {
+      "name": "TRAINER_SINNOH_MARTHA",
+      "id": null
+    },
+    "TRAINER_CEDRIC": {
+      "name": "TRAINER_SINNOH_CEDRIC",
+      "id": null
+    },
+    "TRAINER_IRENE": {
+      "name": "TRAINER_SINNOH_IRENE",
+      "id": null
+    },
+    "TRAINER_GINA_AND_MIA_1": {
+      "name": "TRAINER_SINNOH_GINA_AND_MIA_1",
+      "id": null
+    },
+    "TRAINER_MIU_AND_YUKI": {
+      "name": "TRAINER_SINNOH_MIU_AND_YUKI",
+      "id": null
+    },
+    "TRAINER_HUEY": {
+      "name": "TRAINER_SINNOH_HUEY",
+      "id": null
+    },
+    "TRAINER_EDMOND": {
+      "name": "TRAINER_SINNOH_EDMOND",
+      "id": null
+    },
+    "TRAINER_DWAYNE": {
+      "name": "TRAINER_SINNOH_DWAYNE",
+      "id": null
+    },
+    "TRAINER_LEONARD": {
+      "name": "TRAINER_SINNOH_LEONARD",
+      "id": null
+    },
+    "TRAINER_DUNCAN": {
+      "name": "TRAINER_SINNOH_DUNCAN",
+      "id": null
+    },
+    "TRAINER_JAZMYN": {
+      "name": "TRAINER_SINNOH_JAZMYN",
+      "id": null
+    },
+    "TRAINER_JONAS": {
+      "name": "TRAINER_SINNOH_JONAS",
+      "id": null
+    },
+    "TRAINER_KAYLEY": {
+      "name": "TRAINER_SINNOH_KAYLEY",
+      "id": null
+    },
+    "TRAINER_AURON": {
+      "name": "TRAINER_SINNOH_AURON",
+      "id": null
+    },
+    "TRAINER_KELVIN": {
+      "name": "TRAINER_SINNOH_KELVIN",
+      "id": null
+    },
+    "TRAINER_MARLEY": {
+      "name": "TRAINER_SINNOH_MARLEY",
+      "id": null
+    },
+    "TRAINER_REYNA": {
+      "name": "TRAINER_SINNOH_REYNA",
+      "id": null
+    },
+    "TRAINER_HUDSON": {
+      "name": "TRAINER_SINNOH_HUDSON",
+      "id": null
+    },
+    "TRAINER_CONOR": {
+      "name": "TRAINER_SINNOH_CONOR",
+      "id": null
+    },
+    "TRAINER_HECTOR": {
+      "name": "TRAINER_SINNOH_HECTOR",
+      "id": null
+    },
+    "TRAINER_TABITHA_MOSSDEEP": {
+      "name": "TRAINER_SINNOH_TABITHA_MOSSDEEP",
+      "id": null
+    },
+    "TRAINER_WALLY_VR_1": {
+      "name": "TRAINER_SINNOH_WALLY_VR_1",
+      "id": null
+    },
+    "TRAINER_TIANA": {
+      "name": "TRAINER_SINNOH_TIANA",
+      "id": null
+    },
+    "TRAINER_JANICE": {
+      "name": "TRAINER_SINNOH_JANICE",
+      "id": null
+    },
+    "TRAINER_BRENDAN_ROUTE_119_MUDKIP": {
+      "name": "TRAINER_SINNOH_BRENDAN_ROUTE_119_MUDKIP",
+      "id": null
+    },
+    "TRAINER_VIVI": {
+      "name": "TRAINER_SINNOH_VIVI",
+      "id": null
+    },
+    "TRAINER_SALLY": {
+      "name": "TRAINER_SINNOH_SALLY",
+      "id": null
+    },
+    "TRAINER_BRENDAN_ROUTE_119_TREECKO": {
+      "name": "TRAINER_SINNOH_BRENDAN_ROUTE_119_TREECKO",
+      "id": null
+    },
+    "TRAINER_ROBIN": {
+      "name": "TRAINER_SINNOH_ROBIN",
+      "id": null
+    },
+    "TRAINER_RICK": {
+      "name": "TRAINER_SINNOH_RICK",
+      "id": null
+    },
+    "TRAINER_BRENDAN_ROUTE_119_TORCHIC": {
+      "name": "TRAINER_SINNOH_BRENDAN_ROUTE_119_TORCHIC",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_103_MUDKIP": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_103_MUDKIP",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_110_MUDKIP": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_110_MUDKIP",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_119_MUDKIP": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_119_MUDKIP",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_103_TREECKO": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_103_TREECKO",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_110_TREECKO": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_110_TREECKO",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_119_TREECKO": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_119_TREECKO",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_103_TORCHIC": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_103_TORCHIC",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_110_TORCHIC": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_110_TORCHIC",
+      "id": null
+    },
+    "TRAINER_MAY_ROUTE_119_TORCHIC": {
+      "name": "TRAINER_SINNOH_MAY_ROUTE_119_TORCHIC",
+      "id": null
+    },
+    "TRAINER_DAVIS": {
+      "name": "TRAINER_SINNOH_DAVIS",
+      "id": null
+    },
+    "TRAINER_MITCHELL": {
+      "name": "TRAINER_SINNOH_MITCHELL",
+      "id": null
+    },
+    "TRAINER_HALLE": {
+      "name": "TRAINER_SINNOH_HALLE",
+      "id": null
+    },
+    "TRAINER_GARRISON": {
+      "name": "TRAINER_SINNOH_GARRISON",
+      "id": null
+    },
+    "TRAINER_LORENZO": {
+      "name": "TRAINER_SINNOH_LORENZO",
+      "id": null
+    },
+    "TRAINER_SEBASTIAN": {
+      "name": "TRAINER_SINNOH_SEBASTIAN",
+      "id": null
+    },
+    "TRAINER_JENNA": {
+      "name": "TRAINER_SINNOH_JENNA",
+      "id": null
+    },
+    "TRAINER_SOPHIA": {
+      "name": "TRAINER_SINNOH_SOPHIA",
+      "id": null
+    },
+    "TRAINER_JULIO": {
+      "name": "TRAINER_SINNOH_JULIO",
+      "id": null
+    },
+    "TRAINER_GRUNT_UNUSED": {
+      "name": "TRAINER_SINNOH_GRUNT_UNUSED",
+      "id": null
+    },
+    "TRAINER_GRUNT_JAGGED_PASS": {
+      "name": "TRAINER_SINNOH_GRUNT_JAGGED_PASS",
+      "id": null
+    },
+    "TRAINER_LEONARDO": {
+      "name": "TRAINER_SINNOH_LEONARDO",
+      "id": null
+    },
+    "TRAINER_ATHENA": {
+      "name": "TRAINER_SINNOH_ATHENA",
+      "id": null
+    },
+    "TRAINER_HARRISON": {
+      "name": "TRAINER_SINNOH_HARRISON",
+      "id": null
+    },
+    "TRAINER_ANGELINA": {
+      "name": "TRAINER_SINNOH_ANGELINA",
+      "id": null
+    },
+    "TRAINER_KAI": {
+      "name": "TRAINER_SINNOH_KAI",
+      "id": null
+    },
+    "TRAINER_PABLO_1": {
+      "name": "TRAINER_SINNOH_PABLO_1",
+      "id": null
+    },
+    "TRAINER_ISAIAH_2": {
+      "name": "TRAINER_SINNOH_ISAIAH_2",
+      "id": null
+    },
+    "TRAINER_ISAIAH_3": {
+      "name": "TRAINER_SINNOH_ISAIAH_3",
+      "id": null
+    },
+    "TRAINER_BENJAMIN_4": {
+      "name": "TRAINER_SINNOH_BENJAMIN_4",
+      "id": null
+    },
+    "TRAINER_BENJAMIN_5": {
+      "name": "TRAINER_SINNOH_BENJAMIN_5",
+      "id": null
+    },
+    "TRAINER_ABIGAIL_1": {
+      "name": "TRAINER_SINNOH_ABIGAIL_1",
+      "id": null
+    },
+    "TRAINER_ABIGAIL_2": {
+      "name": "TRAINER_SINNOH_ABIGAIL_2",
+      "id": null
+    },
+    "TRAINER_ABIGAIL_3": {
+      "name": "TRAINER_SINNOH_ABIGAIL_3",
+      "id": null
+    },
+    "TRAINER_CHARLIE": {
+      "name": "TRAINER_SINNOH_CHARLIE",
+      "id": null
+    },
+    "TRAINER_JODY": {
+      "name": "TRAINER_SINNOH_JODY",
+      "id": null
+    },
+    "TRAINER_WENDY": {
+      "name": "TRAINER_SINNOH_WENDY",
+      "id": null
+    },
+    "TRAINER_KEIRA": {
+      "name": "TRAINER_SINNOH_KEIRA",
+      "id": null
+    },
+    "TRAINER_JENNIFER": {
+      "name": "TRAINER_SINNOH_JENNIFER",
+      "id": null
+    },
+    "TRAINER_HOPE": {
+      "name": "TRAINER_SINNOH_HOPE",
+      "id": null
+    },
+    "TRAINER_SHANNON": {
+      "name": "TRAINER_SINNOH_SHANNON",
+      "id": null
+    },
+    "TRAINER_MICHELLE": {
+      "name": "TRAINER_SINNOH_MICHELLE",
+      "id": null
+    },
+    "TRAINER_CAROLINE": {
+      "name": "TRAINER_SINNOH_CAROLINE",
+      "id": null
+    },
+    "TRAINER_RANDALL": {
+      "name": "TRAINER_SINNOH_RANDALL",
+      "id": null
+    },
+    "TRAINER_PARKER": {
+      "name": "TRAINER_SINNOH_PARKER",
+      "id": null
+    },
+    "TRAINER_FERNANDO_1": {
+      "name": "TRAINER_SINNOH_FERNANDO_1",
+      "id": null
+    },
+    "TRAINER_AUTUMN": {
+      "name": "TRAINER_SINNOH_AUTUMN",
+      "id": null
+    },
+    "TRAINER_TED": {
+      "name": "TRAINER_SINNOH_TED",
+      "id": null
+    },
+    "TRAINER_JEFFREY_2": {
+      "name": "TRAINER_SINNOH_JEFFREY_2",
+      "id": null
+    },
+    "TRAINER_MARY": {
+      "name": "TRAINER_SINNOH_MARY",
+      "id": null
+    },
+    "TRAINER_ALIX": {
+      "name": "TRAINER_SINNOH_ALIX",
+      "id": null
+    },
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_2": {
+      "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_2",
+      "id": null
+    },
+    "TRAINER_ROSE_3": {
+      "name": "TRAINER_SINNOH_ROSE_3",
+      "id": null
+    },
+    "TRAINER_ROSE_4": {
+      "name": "TRAINER_SINNOH_ROSE_4",
+      "id": null
+    },
+    "TRAINER_ROSE_5": {
+      "name": "TRAINER_SINNOH_ROSE_5",
+      "id": null
+    },
+    "TRAINER_DUSTY_1": {
+      "name": "TRAINER_SINNOH_DUSTY_1",
+      "id": null
+    },
+    "TRAINER_DUSTY_2": {
+      "name": "TRAINER_SINNOH_DUSTY_2",
+      "id": null
+    },
+    "TRAINER_DUSTY_3": {
+      "name": "TRAINER_SINNOH_DUSTY_3",
+      "id": null
+    },
+    "TRAINER_DUSTY_4": {
+      "name": "TRAINER_SINNOH_DUSTY_4",
+      "id": null
+    },
+    "TRAINER_DUSTY_5": {
+      "name": "TRAINER_SINNOH_DUSTY_5",
+      "id": null
+    },
+    "TRAINER_LOLA_1": {
+      "name": "TRAINER_SINNOH_LOLA_1",
+      "id": null
+    },
+    "TRAINER_LOLA_2": {
+      "name": "TRAINER_SINNOH_LOLA_2",
+      "id": null
+    },
+    "TRAINER_ELLIOT_3": {
+      "name": "TRAINER_SINNOH_ELLIOT_3",
+      "id": null
+    },
+    "TRAINER_ELLIOT_4": {
+      "name": "TRAINER_SINNOH_ELLIOT_4",
+      "id": null
+    },
+    "TRAINER_LOLA_3": {
+      "name": "TRAINER_SINNOH_LOLA_3",
+      "id": null
+    },
+    "TRAINER_LOLA_4": {
+      "name": "TRAINER_SINNOH_LOLA_4",
+      "id": null
+    },
+    "TRAINER_RICKY_3": {
+      "name": "TRAINER_SINNOH_RICKY_3",
+      "id": null
+    },
+    "TRAINER_RICKY_4": {
+      "name": "TRAINER_SINNOH_RICKY_4",
+      "id": null
+    },
+    "TRAINER_RICKY_5": {
+      "name": "TRAINER_SINNOH_RICKY_5",
+      "id": null
+    },
+    "TRAINER_WILTON_1": {
+      "name": "TRAINER_SINNOH_WILTON_1",
+      "id": null
+    },
+    "TRAINER_WILTON_2": {
+      "name": "TRAINER_SINNOH_WILTON_2",
+      "id": null
+    },
+    "TRAINER_WILTON_3": {
+      "name": "TRAINER_SINNOH_WILTON_3",
+      "id": null
+    },
+    "TRAINER_WILTON_4": {
+      "name": "TRAINER_SINNOH_WILTON_4",
+      "id": null
+    },
+    "TRAINER_WILTON_5": {
+      "name": "TRAINER_SINNOH_WILTON_5",
+      "id": null
+    },
+    "TRAINER_BROOKE_1": {
+      "name": "TRAINER_SINNOH_BROOKE_1",
+      "id": null
+    },
+    "TRAINER_BROOKE_2": {
+      "name": "TRAINER_SINNOH_BROOKE_2",
+      "id": null
+    },
+    "TRAINER_BROOKE_3": {
+      "name": "TRAINER_SINNOH_BROOKE_3",
+      "id": null
+    },
+    "TRAINER_BROOKE_4": {
+      "name": "TRAINER_SINNOH_BROOKE_4",
+      "id": null
+    },
+    "TRAINER_BROOKE_5": {
+      "name": "TRAINER_SINNOH_BROOKE_5",
+      "id": null
+    },
+    "TRAINER_VALERIE_1": {
+      "name": "TRAINER_SINNOH_VALERIE_1",
+      "id": null
+    },
+    "TRAINER_VALERIE_2": {
+      "name": "TRAINER_SINNOH_VALERIE_2",
+      "id": null
+    },
+    "TRAINER_VALERIE_3": {
+      "name": "TRAINER_SINNOH_VALERIE_3",
+      "id": null
+    },
+    "TRAINER_VALERIE_4": {
+      "name": "TRAINER_SINNOH_VALERIE_4",
+      "id": null
+    },
+    "TRAINER_VALERIE_5": {
+      "name": "TRAINER_SINNOH_VALERIE_5",
+      "id": null
+    },
+    "TRAINER_CINDY_1": {
+      "name": "TRAINER_SINNOH_CINDY_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_SPACE_CENTER_2": {
+      "name": "TRAINER_SINNOH_GRUNT_SPACE_CENTER_2",
+      "id": null
+    },
+    "TRAINER_CINDY_5": {
+      "name": "TRAINER_SINNOH_CINDY_5",
+      "id": null
+    },
+    "TRAINER_CINDY_6": {
+      "name": "TRAINER_SINNOH_CINDY_6",
+      "id": null
+    },
+    "TRAINER_JESSICA_1": {
+      "name": "TRAINER_SINNOH_JESSICA_1",
+      "id": null
+    },
+    "TRAINER_JESSICA_2": {
+      "name": "TRAINER_SINNOH_JESSICA_2",
+      "id": null
+    },
+    "TRAINER_JESSICA_3": {
+      "name": "TRAINER_SINNOH_JESSICA_3",
+      "id": null
+    },
+    "TRAINER_JESSICA_4": {
+      "name": "TRAINER_SINNOH_JESSICA_4",
+      "id": null
+    },
+    "TRAINER_JESSICA_5": {
+      "name": "TRAINER_SINNOH_JESSICA_5",
+      "id": null
+    },
+    "TRAINER_WINSTON_1": {
+      "name": "TRAINER_SINNOH_WINSTON_1",
+      "id": null
+    },
+    "TRAINER_WINSTON_2": {
+      "name": "TRAINER_SINNOH_WINSTON_2",
+      "id": null
+    },
+    "TRAINER_WINSTON_3": {
+      "name": "TRAINER_SINNOH_WINSTON_3",
+      "id": null
+    },
+    "TRAINER_WINSTON_4": {
+      "name": "TRAINER_SINNOH_WINSTON_4",
+      "id": null
+    },
+    "TRAINER_WINSTON_5": {
+      "name": "TRAINER_SINNOH_WINSTON_5",
+      "id": null
+    },
+    "TRAINER_STEVE_1": {
+      "name": "TRAINER_SINNOH_STEVE_1",
+      "id": null
+    },
+    "TRAINER_THALIA_1": {
+      "name": "TRAINER_SINNOH_THALIA_1",
+      "id": null
+    },
+    "TRAINER_STEVE_2": {
+      "name": "TRAINER_SINNOH_STEVE_2",
+      "id": null
+    },
+    "TRAINER_STEVE_3": {
+      "name": "TRAINER_SINNOH_STEVE_3",
+      "id": null
+    },
+    "TRAINER_STEVE_4": {
+      "name": "TRAINER_SINNOH_STEVE_4",
+      "id": null
+    },
+    "TRAINER_STEVE_5": {
+      "name": "TRAINER_SINNOH_STEVE_5",
+      "id": null
+    },
+    "TRAINER_TONY_1": {
+      "name": "TRAINER_SINNOH_TONY_1",
+      "id": null
+    },
+    "TRAINER_TONY_2": {
+      "name": "TRAINER_SINNOH_TONY_2",
+      "id": null
+    },
+    "TRAINER_TONY_3": {
+      "name": "TRAINER_SINNOH_TONY_3",
+      "id": null
+    },
+    "TRAINER_TONY_4": {
+      "name": "TRAINER_SINNOH_TONY_4",
+      "id": null
+    },
+    "TRAINER_TONY_5": {
+      "name": "TRAINER_SINNOH_TONY_5",
+      "id": null
+    },
+    "TRAINER_NOB_1": {
+      "name": "TRAINER_SINNOH_NOB_1",
+      "id": null
+    },
+    "TRAINER_NOB_2": {
+      "name": "TRAINER_SINNOH_NOB_2",
+      "id": null
+    },
+    "TRAINER_NOB_3": {
+      "name": "TRAINER_SINNOH_NOB_3",
+      "id": null
+    },
+    "TRAINER_NOB_4": {
+      "name": "TRAINER_SINNOH_NOB_4",
+      "id": null
+    },
+    "TRAINER_NOB_5": {
+      "name": "TRAINER_SINNOH_NOB_5",
+      "id": null
+    },
+    "TRAINER_TIMOTHY_1": {
+      "name": "TRAINER_SINNOH_TIMOTHY_1",
+      "id": null
+    },
+    "TRAINER_TIMOTHY_2": {
+      "name": "TRAINER_SINNOH_TIMOTHY_2",
+      "id": null
+    },
+    "TRAINER_TIMOTHY_3": {
+      "name": "TRAINER_SINNOH_TIMOTHY_3",
+      "id": null
+    },
+    "TRAINER_TIMOTHY_4": {
+      "name": "TRAINER_SINNOH_TIMOTHY_4",
+      "id": null
+    },
+    "TRAINER_TIMOTHY_5": {
+      "name": "TRAINER_SINNOH_TIMOTHY_5",
+      "id": null
+    },
+    "TRAINER_SHELBY_1": {
+      "name": "TRAINER_SINNOH_SHELBY_1",
+      "id": null
+    },
+    "TRAINER_SOPHIE": {
+      "name": "TRAINER_SINNOH_SOPHIE",
+      "id": null
+    },
+    "TRAINER_COBY": {
+      "name": "TRAINER_SINNOH_COBY",
+      "id": null
+    },
+    "TRAINER_DALTON_1": {
+      "name": "TRAINER_SINNOH_DALTON_1",
+      "id": null
+    },
+    "TRAINER_DALTON_2": {
+      "name": "TRAINER_SINNOH_DALTON_2",
+      "id": null
+    },
+    "TRAINER_DALTON_3": {
+      "name": "TRAINER_SINNOH_DALTON_3",
+      "id": null
+    },
+    "TRAINER_DALTON_4": {
+      "name": "TRAINER_SINNOH_DALTON_4",
+      "id": null
+    },
+    "TRAINER_DALTON_5": {
+      "name": "TRAINER_SINNOH_DALTON_5",
+      "id": null
+    },
+    "TRAINER_BERNIE_1": {
+      "name": "TRAINER_SINNOH_BERNIE_1",
+      "id": null
+    },
+    "TRAINER_BERNIE_2": {
+      "name": "TRAINER_SINNOH_BERNIE_2",
+      "id": null
+    },
+    "TRAINER_BERNIE_3": {
+      "name": "TRAINER_SINNOH_BERNIE_3",
+      "id": null
+    },
+    "TRAINER_BERNIE_4": {
+      "name": "TRAINER_SINNOH_BERNIE_4",
+      "id": null
+    },
+    "TRAINER_BERNIE_5": {
+      "name": "TRAINER_SINNOH_BERNIE_5",
+      "id": null
+    },
+    "TRAINER_ETHAN_1": {
+      "name": "TRAINER_SINNOH_ETHAN_1",
+      "id": null
+    },
+    "TRAINER_ETHAN_2": {
+      "name": "TRAINER_SINNOH_ETHAN_2",
+      "id": null
+    },
+    "TRAINER_ETHAN_3": {
+      "name": "TRAINER_SINNOH_ETHAN_3",
+      "id": null
+    },
+    "TRAINER_ETHAN_4": {
+      "name": "TRAINER_SINNOH_ETHAN_4",
+      "id": null
+    },
+    "TRAINER_ETHAN_5": {
+      "name": "TRAINER_SINNOH_ETHAN_5",
+      "id": null
+    },
+    "TRAINER_JEFFREY_1": {
+      "name": "TRAINER_SINNOH_JEFFREY_1",
+      "id": null
+    },
+    "TRAINER_CELINA": {
+      "name": "TRAINER_SINNOH_CELINA",
+      "id": null
+    },
+    "TRAINER_BIANCA": {
+      "name": "TRAINER_SINNOH_BIANCA",
+      "id": null
+    },
+    "TRAINER_HAYDEN": {
+      "name": "TRAINER_SINNOH_HAYDEN",
+      "id": null
+    },
+    "TRAINER_GEORGE": {
+      "name": "TRAINER_SINNOH_GEORGE",
+      "id": null
+    },
+    "TRAINER_BERKE": {
+      "name": "TRAINER_SINNOH_BERKE",
+      "id": null
+    },
+    "TRAINER_BRAXTON": {
+      "name": "TRAINER_SINNOH_BRAXTON",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_2": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_2",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_3": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_3",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_4": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_4",
+      "id": null
+    },
+    "TRAINER_SAWYER_1": {
+      "name": "TRAINER_SINNOH_SAWYER_1",
+      "id": null
+    },
+    "TRAINER_DAYTON": {
+      "name": "TRAINER_SINNOH_DAYTON",
+      "id": null
+    },
+    "TRAINER_RACHEL": {
+      "name": "TRAINER_SINNOH_RACHEL",
+      "id": null
+    },
+    "TRAINER_LEONEL": {
+      "name": "TRAINER_SINNOH_LEONEL",
+      "id": null
+    },
+    "TRAINER_CALLIE": {
+      "name": "TRAINER_SINNOH_CALLIE",
+      "id": null
+    },
+    "TRAINER_CALE": {
+      "name": "TRAINER_SINNOH_CALE",
+      "id": null
+    },
+    "TRAINER_MYLES": {
+      "name": "TRAINER_SINNOH_MYLES",
+      "id": null
+    },
+    "TRAINER_PAT": {
+      "name": "TRAINER_SINNOH_PAT",
+      "id": null
+    },
+    "TRAINER_MAY_RUSTBORO_TREECKO": {
+      "name": "TRAINER_SINNOH_MAY_RUSTBORO_TREECKO",
+      "id": null
+    },
+    "TRAINER_MAY_RUSTBORO_TORCHIC": {
+      "name": "TRAINER_SINNOH_MAY_RUSTBORO_TORCHIC",
+      "id": null
+    },
+    "TRAINER_FABIAN": {
+      "name": "TRAINER_SINNOH_FABIAN",
+      "id": null
+    },
+    "TRAINER_MAKAYLA": {
+      "name": "TRAINER_SINNOH_MAKAYLA",
+      "id": null
+    },
+    "TRAINER_AISHA": {
+      "name": "TRAINER_SINNOH_AISHA",
+      "id": null
+    },
+    "TRAINER_BRANDI": {
+      "name": "TRAINER_SINNOH_BRANDI",
+      "id": null
+    },
+    "TRAINER_MELINA": {
+      "name": "TRAINER_SINNOH_MELINA",
+      "id": null
+    },
+    "TRAINER_JOHNSON": {
+      "name": "TRAINER_SINNOH_JOHNSON",
+      "id": null
+    },
+    "TRAINER_DEVAN": {
+      "name": "TRAINER_SINNOH_DEVAN",
+      "id": null
+    },
+    "TRAINER_MARLENE": {
+      "name": "TRAINER_SINNOH_MARLENE",
+      "id": null
+    },
+    "TRAINER_HELENE": {
+      "name": "TRAINER_SINNOH_HELENE",
+      "id": null
+    },
+    "TRAINER_CAMRON": {
+      "name": "TRAINER_SINNOH_CAMRON",
+      "id": null
+    },
+    "TRAINER_CAROLINA": {
+      "name": "TRAINER_SINNOH_CAROLINA",
+      "id": null
+    },
+    "TRAINER_ELIJAH": {
+      "name": "TRAINER_SINNOH_ELIJAH",
+      "id": null
+    },
+    "TRAINER_CELIA": {
+      "name": "TRAINER_SINNOH_CELIA",
+      "id": null
+    },
+    "TRAINER_BRYAN": {
+      "name": "TRAINER_SINNOH_BRYAN",
+      "id": null
+    },
+    "TRAINER_BRANDEN": {
+      "name": "TRAINER_SINNOH_BRANDEN",
+      "id": null
+    },
+    "TRAINER_BRYANT": {
+      "name": "TRAINER_SINNOH_BRYANT",
+      "id": null
+    },
+    "TRAINER_LOLA_5": {
+      "name": "TRAINER_SINNOH_LOLA_5",
+      "id": null
+    },
+    "TRAINER_RICKY_1": {
+      "name": "TRAINER_SINNOH_RICKY_1",
+      "id": null
+    },
+    "TRAINER_RICKY_2": {
+      "name": "TRAINER_SINNOH_RICKY_2",
+      "id": null
+    },
+    "TRAINER_DAISY": {
+      "name": "TRAINER_SINNOH_DAISY",
+      "id": null
+    },
+    "TRAINER_JOHANNA": {
+      "name": "TRAINER_SINNOH_JOHANNA",
+      "id": null
+    },
+    "TRAINER_ROARK_1": {
+      "name": "TRAINER_SINNOH_ROARK_1",
+      "id": null
+    },
+    "TRAINER_JOSH": {
+      "name": "TRAINER_SINNOH_JOSH",
+      "id": null
+    },
+    "TRAINER_TOMMY": {
+      "name": "TRAINER_SINNOH_TOMMY",
+      "id": null
+    },
+    "TRAINER_ISAIAH_4": {
+      "name": "TRAINER_SINNOH_ISAIAH_4",
+      "id": null
+    },
+    "TRAINER_ALEXIA": {
+      "name": "TRAINER_SINNOH_ALEXIA",
+      "id": null
+    },
+    "TRAINER_VITO": {
+      "name": "TRAINER_SINNOH_VITO",
+      "id": null
+    },
+    "TRAINER_OWEN": {
+      "name": "TRAINER_SINNOH_OWEN",
+      "id": null
+    },
+    "TRAINER_WARREN": {
+      "name": "TRAINER_SINNOH_WARREN",
+      "id": null
+    },
+    "TRAINER_ISAIAH_5": {
+      "name": "TRAINER_SINNOH_ISAIAH_5",
+      "id": null
+    },
+    "TRAINER_CLARENCE": {
+      "name": "TRAINER_SINNOH_CLARENCE",
+      "id": null
+    },
+    "TRAINER_TERRY": {
+      "name": "TRAINER_SINNOH_TERRY",
+      "id": null
+    },
+    "TRAINER_GRUNT_SPACE_CENTER_6": {
+      "name": "TRAINER_SINNOH_GRUNT_SPACE_CENTER_6",
+      "id": null
+    },
+    "TRAINER_GRUNT_SPACE_CENTER_7": {
+      "name": "TRAINER_SINNOH_GRUNT_SPACE_CENTER_7",
+      "id": null
+    },
+    "TRAINER_BRENDAN_RUSTBORO_TREECKO": {
+      "name": "TRAINER_SINNOH_BRENDAN_RUSTBORO_TREECKO",
+      "id": null
+    },
+    "TRAINER_BRENDAN_RUSTBORO_MUDKIP": {
+      "name": "TRAINER_SINNOH_BRENDAN_RUSTBORO_MUDKIP",
+      "id": null
+    },
+    "TRAINER_PAXTON": {
+      "name": "TRAINER_SINNOH_PAXTON",
+      "id": null
+    },
+    "TRAINER_JEFFREY_4": {
+      "name": "TRAINER_SINNOH_JEFFREY_4",
+      "id": null
+    },
+    "TRAINER_JEFFREY_5": {
+      "name": "TRAINER_SINNOH_JEFFREY_5",
+      "id": null
+    },
+    "TRAINER_CAMERON_1": {
+      "name": "TRAINER_SINNOH_CAMERON_1",
+      "id": null
+    },
+    "TRAINER_CAMERON_2": {
+      "name": "TRAINER_SINNOH_CAMERON_2",
+      "id": null
+    },
+    "TRAINER_CAMERON_3": {
+      "name": "TRAINER_SINNOH_CAMERON_3",
+      "id": null
+    },
+    "TRAINER_CAMERON_4": {
+      "name": "TRAINER_SINNOH_CAMERON_4",
+      "id": null
+    },
+    "TRAINER_JEFFREY_3": {
+      "name": "TRAINER_SINNOH_JEFFREY_3",
+      "id": null
+    },
+    "TRAINER_KATELYN_1": {
+      "name": "TRAINER_SINNOH_KATELYN_1",
+      "id": null
+    },
+    "TRAINER_CAMERON_5": {
+      "name": "TRAINER_SINNOH_CAMERON_5",
+      "id": null
+    },
+    "TRAINER_JACKI_1": {
+      "name": "TRAINER_SINNOH_JACKI_1",
+      "id": null
+    },
+    "TRAINER_JACKI_2": {
+      "name": "TRAINER_SINNOH_JACKI_2",
+      "id": null
+    },
+    "TRAINER_JACKI_3": {
+      "name": "TRAINER_SINNOH_JACKI_3",
+      "id": null
+    },
+    "TRAINER_BRENDEN": {
+      "name": "TRAINER_SINNOH_BRENDEN",
+      "id": null
+    },
+    "TRAINER_JACKI_4": {
+      "name": "TRAINER_SINNOH_JACKI_4",
+      "id": null
+    },
+    "TRAINER_LILITH": {
+      "name": "TRAINER_SINNOH_LILITH",
+      "id": null
+    },
+    "TRAINER_KATELYN_2": {
+      "name": "TRAINER_SINNOH_KATELYN_2",
+      "id": null
+    },
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_3": {
+      "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_3",
+      "id": null
+    },
+    "TRAINER_GABRIELLE_1": {
+      "name": "TRAINER_SINNOH_GABRIELLE_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_SEAFLOOR_CAVERN_4": {
+      "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_4",
+      "id": null
+    },
+    "TRAINER_GRUNT_WEATHER_INST_2": {
+      "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_2",
+      "id": null
+    },
+    "TRAINER_GRUNT_WEATHER_INST_3": {
+      "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_3",
+      "id": null
+    },
+    "TRAINER_GRUNT_MUSEUM_2": {
+      "name": "TRAINER_SINNOH_GRUNT_MUSEUM_2",
+      "id": null
+    },
+    "TRAINER_GRUNT_MT_PYRE_2": {
+      "name": "TRAINER_SINNOH_GRUNT_MT_PYRE_2",
+      "id": null
+    },
+    "TRAINER_GRUNT_MT_PYRE_3": {
+      "name": "TRAINER_SINNOH_GRUNT_MT_PYRE_3",
+      "id": null
+    },
+    "TRAINER_GRUNT_WEATHER_INST_4": {
+      "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_4",
+      "id": null
+    },
+    "TRAINER_GRUNT_AQUA_HIDEOUT_5": {
+      "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_5",
+      "id": null
+    },
+    "TRAINER_ABIGAIL_5": {
+      "name": "TRAINER_SINNOH_ABIGAIL_5",
+      "id": null
+    },
+    "TRAINER_ROSE_1": {
+      "name": "TRAINER_SINNOH_ROSE_1",
+      "id": null
+    },
+    "TRAINER_ROSE_2": {
+      "name": "TRAINER_SINNOH_ROSE_2",
+      "id": null
+    },
+    "TRAINER_ABIGAIL_4": {
+      "name": "TRAINER_SINNOH_ABIGAIL_4",
+      "id": null
+    },
+    "TRAINER_WALTER_1": {
+      "name": "TRAINER_SINNOH_WALTER_1",
+      "id": null
+    },
+    "TRAINER_WALTER_2": {
+      "name": "TRAINER_SINNOH_WALTER_2",
+      "id": null
+    },
+    "TRAINER_WALTER_3": {
+      "name": "TRAINER_SINNOH_WALTER_3",
+      "id": null
+    },
+    "TRAINER_WALTER_4": {
+      "name": "TRAINER_SINNOH_WALTER_4",
+      "id": null
+    },
+    "TRAINER_WALTER_5": {
+      "name": "TRAINER_SINNOH_WALTER_5",
+      "id": null
+    },
+    "TRAINER_JERRY_1": {
+      "name": "TRAINER_SINNOH_JERRY_1",
+      "id": null
+    },
+    "TRAINER_JACKI_5": {
+      "name": "TRAINER_SINNOH_JACKI_5",
+      "id": null
+    },
+    "TRAINER_KATELYN_3": {
+      "name": "TRAINER_SINNOH_KATELYN_3",
+      "id": null
+    },
+    "TRAINER_JERRY_3": {
+      "name": "TRAINER_SINNOH_JERRY_3",
+      "id": null
+    },
+    "TRAINER_JERRY_4": {
+      "name": "TRAINER_SINNOH_JERRY_4",
+      "id": null
+    },
+    "TRAINER_JERRY_5": {
+      "name": "TRAINER_SINNOH_JERRY_5",
+      "id": null
+    },
+    "TRAINER_KAREN_1": {
+      "name": "TRAINER_SINNOH_KAREN_1",
+      "id": null
+    },
+    "TRAINER_KAREN_2": {
+      "name": "TRAINER_SINNOH_KAREN_2",
+      "id": null
+    },
+    "TRAINER_KAREN_3": {
+      "name": "TRAINER_SINNOH_KAREN_3",
+      "id": null
+    },
+    "TRAINER_KAREN_4": {
+      "name": "TRAINER_SINNOH_KAREN_4",
+      "id": null
+    },
+    "TRAINER_JERRY_2": {
+      "name": "TRAINER_SINNOH_JERRY_2",
+      "id": null
+    },
+    "TRAINER_KATELYN_4": {
+      "name": "TRAINER_SINNOH_KATELYN_4",
+      "id": null
+    },
+    "TRAINER_KAREN_5": {
+      "name": "TRAINER_SINNOH_KAREN_5",
+      "id": null
+    },
+    "TRAINER_ANNA_AND_MEG_1": {
+      "name": "TRAINER_SINNOH_ANNA_AND_MEG_1",
+      "id": null
+    },
+    "TRAINER_ANNA_AND_MEG_2": {
+      "name": "TRAINER_SINNOH_ANNA_AND_MEG_2",
+      "id": null
+    },
+    "TRAINER_ANNA_AND_MEG_3": {
+      "name": "TRAINER_SINNOH_ANNA_AND_MEG_3",
+      "id": null
+    },
+    "TRAINER_ANNA_AND_MEG_4": {
+      "name": "TRAINER_SINNOH_ANNA_AND_MEG_4",
+      "id": null
+    },
+    "TRAINER_ANNA_AND_MEG_5": {
+      "name": "TRAINER_SINNOH_ANNA_AND_MEG_5",
+      "id": null
+    },
+    "TRAINER_MIGUEL_1": {
+      "name": "TRAINER_SINNOH_MIGUEL_1",
+      "id": null
+    },
+    "TRAINER_KATELYN_5": {
+      "name": "TRAINER_SINNOH_KATELYN_5",
+      "id": null
+    },
+    "TRAINER_MIGUEL_3": {
+      "name": "TRAINER_SINNOH_MIGUEL_3",
+      "id": null
+    },
+    "TRAINER_MIGUEL_4": {
+      "name": "TRAINER_SINNOH_MIGUEL_4",
+      "id": null
+    },
+    "TRAINER_MIGUEL_5": {
+      "name": "TRAINER_SINNOH_MIGUEL_5",
+      "id": null
+    },
+    "TRAINER_ISABEL_1": {
+      "name": "TRAINER_SINNOH_ISABEL_1",
+      "id": null
+    },
+    "TRAINER_ISABEL_2": {
+      "name": "TRAINER_SINNOH_ISABEL_2",
+      "id": null
+    },
+    "TRAINER_ISABEL_3": {
+      "name": "TRAINER_SINNOH_ISABEL_3",
+      "id": null
+    },
+    "TRAINER_ISABEL_4": {
+      "name": "TRAINER_SINNOH_ISABEL_4",
+      "id": null
+    },
+    "TRAINER_ISABEL_5": {
+      "name": "TRAINER_SINNOH_ISABEL_5",
+      "id": null
+    },
+    "TRAINER_MIGUEL_2": {
+      "name": "TRAINER_SINNOH_MIGUEL_2",
+      "id": null
+    },
+    "TRAINER_NICOLAS_1": {
+      "name": "TRAINER_SINNOH_NICOLAS_1",
+      "id": null
+    },
+    "TRAINER_SIDNEY": {
+      "name": "TRAINER_SINNOH_SIDNEY",
+      "id": null
+    },
+    "TRAINER_NICOLAS_2": {
+      "name": "TRAINER_SINNOH_NICOLAS_2",
+      "id": null
+    },
+    "TRAINER_PHOEBE": {
+      "name": "TRAINER_SINNOH_PHOEBE",
+      "id": null
+    },
+    "TRAINER_NICOLAS_3": {
+      "name": "TRAINER_SINNOH_NICOLAS_3",
+      "id": null
+    },
+    "TRAINER_GLACIA": {
+      "name": "TRAINER_SINNOH_GLACIA",
+      "id": null
+    },
+    "TRAINER_NICOLAS_4": {
+      "name": "TRAINER_SINNOH_NICOLAS_4",
+      "id": null
+    },
+    "TRAINER_DRAKE": {
+      "name": "TRAINER_SINNOH_DRAKE",
+      "id": null
+    },
+    "TRAINER_NICOLAS_5": {
+      "name": "TRAINER_SINNOH_NICOLAS_5",
+      "id": null
+    },
+    "TRAINER_WALLACE": {
+      "name": "TRAINER_SINNOH_WALLACE",
+      "id": null
+    },
+    "TRAINER_ROBERT_1": {
+      "name": "TRAINER_SINNOH_ROBERT_1",
+      "id": null
+    },
+    "TRAINER_MARIA_1": {
+      "name": "TRAINER_SINNOH_MARIA_1",
+      "id": null
+    },
+    "TRAINER_MARIA_2": {
+      "name": "TRAINER_SINNOH_MARIA_2",
+      "id": null
+    },
+    "TRAINER_MARIA_3": {
+      "name": "TRAINER_SINNOH_MARIA_3",
+      "id": null
+    },
+    "TRAINER_CHARLOTTE": {
+      "name": "TRAINER_SINNOH_CHARLOTTE",
+      "id": null
+    },
+    "TRAINER_DEANDRE": {
+      "name": "TRAINER_SINNOH_DEANDRE",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_1": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_1",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_2": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_2",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_3": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_3",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_4": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_4",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_5": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_5",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_6": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_6",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_7": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_7",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_8": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_8",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_9": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_9",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_10": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_10",
+      "id": null
+    },
+    "TRAINER_GRUNT_MAGMA_HIDEOUT_11": {
+      "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_11",
+      "id": null
+    }
+  },
+  "berry_trees": {
+    "BERRY_TREE_FLOAROMATOWN_1": {
+      "name": "BERRY_TREE_SINNOH_FLOAROMATOWN_1",
+      "id": 0
+    },
+    "BERRY_TREE_FLOAROMATOWN_2": {
+      "name": "BERRY_TREE_SINNOH_FLOAROMATOWN_2",
+      "id": 1
+    },
+    "BERRY_TREE_SOLACEONTOWN_1": {
+      "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_1",
+      "id": 2
+    },
+    "BERRY_TREE_SOLACEONTOWN_2": {
+      "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_2",
+      "id": 3
+    },
+    "BERRY_TREE_SOLACEONTOWN_3": {
+      "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_3",
+      "id": 4
+    },
+    "BERRY_TREE_SOLACEONTOWN_4": {
+      "name": "BERRY_TREE_SINNOH_SOLACEONTOWN_4",
+      "id": 5
+    },
+    "BERRY_TREE_PASTORIACITY_1": {
+      "name": "BERRY_TREE_SINNOH_PASTORIACITY_1",
+      "id": 6
+    },
+    "BERRY_TREE_PASTORIACITY_2": {
+      "name": "BERRY_TREE_SINNOH_PASTORIACITY_2",
+      "id": 7
+    },
+    "BERRY_TREE_PASTORIACITY_3": {
+      "name": "BERRY_TREE_SINNOH_PASTORIACITY_3",
+      "id": 8
+    },
+    "BERRY_TREE_PASTORIACITY_4": {
+      "name": "BERRY_TREE_SINNOH_PASTORIACITY_4",
+      "id": 9
+    },
+    "BERRY_TREE_ROUTE205_NORTH_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_1",
+      "id": 10
+    },
+    "BERRY_TREE_ROUTE205_NORTH_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_2",
+      "id": 11
+    },
+    "BERRY_TREE_ROUTE205_NORTH_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_3",
+      "id": 12
+    },
+    "BERRY_TREE_ROUTE205_NORTH_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_NORTH_4",
+      "id": 13
+    },
+    "BERRY_TREE_ROUTE205_SOUTH_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_1",
+      "id": 14
+    },
+    "BERRY_TREE_ROUTE205_SOUTH_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_2",
+      "id": 15
+    },
+    "BERRY_TREE_ROUTE205_SOUTH_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_3",
+      "id": 16
+    },
+    "BERRY_TREE_ROUTE205_SOUTH_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE205_SOUTH_4",
+      "id": 17
+    },
+    "BERRY_TREE_ROUTE206_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE206_1",
+      "id": 18
+    },
+    "BERRY_TREE_ROUTE206_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE206_2",
+      "id": 19
+    },
+    "BERRY_TREE_ROUTE206_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE206_3",
+      "id": 20
+    },
+    "BERRY_TREE_ROUTE206_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE206_4",
+      "id": 21
+    },
+    "BERRY_TREE_ROUTE207_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE207_1",
+      "id": 22
+    },
+    "BERRY_TREE_ROUTE207_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE207_2",
+      "id": 23
+    },
+    "BERRY_TREE_ROUTE207_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE207_3",
+      "id": 24
+    },
+    "BERRY_TREE_ROUTE207_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE207_4",
+      "id": 25
+    },
+    "BERRY_TREE_ROUTE208_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE208_1",
+      "id": 26
+    },
+    "BERRY_TREE_ROUTE208_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE208_2",
+      "id": 27
+    },
+    "BERRY_TREE_ROUTE208_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE208_3",
+      "id": 28
+    },
+    "BERRY_TREE_ROUTE208_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE208_4",
+      "id": 29
+    },
+    "BERRY_TREE_ROUTE209_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE209_1",
+      "id": 30
+    },
+    "BERRY_TREE_ROUTE209_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE209_2",
+      "id": 31
+    },
+    "BERRY_TREE_ROUTE209_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE209_3",
+      "id": 32
+    },
+    "BERRY_TREE_ROUTE209_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE209_4",
+      "id": 33
+    },
+    "BERRY_TREE_ROUTE210_NORTH_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_1",
+      "id": 34
+    },
+    "BERRY_TREE_ROUTE210_NORTH_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_2",
+      "id": 35
+    },
+    "BERRY_TREE_ROUTE210_NORTH_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_3",
+      "id": 36
+    },
+    "BERRY_TREE_ROUTE210_NORTH_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_NORTH_4",
+      "id": 37
+    },
+    "BERRY_TREE_ROUTE210_SOUTH_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_1",
+      "id": 38
+    },
+    "BERRY_TREE_ROUTE210_SOUTH_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_2",
+      "id": 39
+    },
+    "BERRY_TREE_ROUTE210_SOUTH_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_3",
+      "id": 40
+    },
+    "BERRY_TREE_ROUTE210_SOUTH_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE210_SOUTH_4",
+      "id": 41
+    },
+    "BERRY_TREE_ROUTE211_EAST_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_1",
+      "id": 42
+    },
+    "BERRY_TREE_ROUTE211_EAST_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_2",
+      "id": 43
+    },
+    "BERRY_TREE_ROUTE211_EAST_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_3",
+      "id": 44
+    },
+    "BERRY_TREE_ROUTE211_EAST_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE211_EAST_4",
+      "id": 45
+    },
+    "BERRY_TREE_ROUTE212_NORTH_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_1",
+      "id": 46
+    },
+    "BERRY_TREE_ROUTE212_NORTH_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_2",
+      "id": 47
+    },
+    "BERRY_TREE_ROUTE212_NORTH_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_3",
+      "id": 48
+    },
+    "BERRY_TREE_ROUTE212_NORTH_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_NORTH_4",
+      "id": 49
+    },
+    "BERRY_TREE_ROUTE212_SOUTH_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_1",
+      "id": 50
+    },
+    "BERRY_TREE_ROUTE212_SOUTH_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_2",
+      "id": 51
+    },
+    "BERRY_TREE_ROUTE212_SOUTH_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_3",
+      "id": 52
+    },
+    "BERRY_TREE_ROUTE212_SOUTH_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE212_SOUTH_4",
+      "id": 53
+    },
+    "BERRY_TREE_ROUTE213_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE213_1",
+      "id": 54
+    },
+    "BERRY_TREE_ROUTE213_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE213_2",
+      "id": 55
+    },
+    "BERRY_TREE_ROUTE213_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE213_3",
+      "id": 56
+    },
+    "BERRY_TREE_ROUTE213_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE213_4",
+      "id": 57
+    },
+    "BERRY_TREE_ROUTE214_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE214_1",
+      "id": 58
+    },
+    "BERRY_TREE_ROUTE214_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE214_2",
+      "id": 59
+    },
+    "BERRY_TREE_ROUTE214_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE214_3",
+      "id": 60
+    },
+    "BERRY_TREE_ROUTE214_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE214_4",
+      "id": 61
+    },
+    "BERRY_TREE_ROUTE215_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE215_1",
+      "id": 62
+    },
+    "BERRY_TREE_ROUTE215_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE215_2",
+      "id": 63
+    },
+    "BERRY_TREE_ROUTE215_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE215_3",
+      "id": 64
+    },
+    "BERRY_TREE_ROUTE215_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE215_4",
+      "id": 65
+    },
+    "BERRY_TREE_ROUTE218_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE218_1",
+      "id": 66
+    },
+    "BERRY_TREE_ROUTE218_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE218_2",
+      "id": 67
+    },
+    "BERRY_TREE_ROUTE218_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE218_3",
+      "id": 68
+    },
+    "BERRY_TREE_ROUTE218_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE218_4",
+      "id": 69
+    },
+    "BERRY_TREE_ROUTE221_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE221_1",
+      "id": 70
+    },
+    "BERRY_TREE_ROUTE221_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE221_2",
+      "id": 71
+    },
+    "BERRY_TREE_ROUTE221_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE221_3",
+      "id": 72
+    },
+    "BERRY_TREE_ROUTE221_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE221_4",
+      "id": 73
+    },
+    "BERRY_TREE_ROUTE222_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE222_1",
+      "id": 74
+    },
+    "BERRY_TREE_ROUTE222_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE222_2",
+      "id": 75
+    },
+    "BERRY_TREE_ROUTE222_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE222_3",
+      "id": 76
+    },
+    "BERRY_TREE_ROUTE222_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE222_4",
+      "id": 77
+    },
+    "BERRY_TREE_ROUTE224_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE224_1",
+      "id": 78
+    },
+    "BERRY_TREE_ROUTE224_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE224_2",
+      "id": 79
+    },
+    "BERRY_TREE_ROUTE224_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE224_3",
+      "id": 80
+    },
+    "BERRY_TREE_ROUTE224_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE224_4",
+      "id": 81
+    },
+    "BERRY_TREE_ROUTE225_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE225_1",
+      "id": 82
+    },
+    "BERRY_TREE_ROUTE225_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE225_2",
+      "id": 83
+    },
+    "BERRY_TREE_ROUTE225_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE225_3",
+      "id": 84
+    },
+    "BERRY_TREE_ROUTE225_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE225_4",
+      "id": 85
+    },
+    "BERRY_TREE_ROUTE226_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE226_1",
+      "id": 86
+    },
+    "BERRY_TREE_ROUTE226_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE226_2",
+      "id": 87
+    },
+    "BERRY_TREE_ROUTE226_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE226_3",
+      "id": 88
+    },
+    "BERRY_TREE_ROUTE226_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE226_4",
+      "id": 89
+    },
+    "BERRY_TREE_ROUTE228_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE228_1",
+      "id": 90
+    },
+    "BERRY_TREE_ROUTE228_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE228_2",
+      "id": 91
+    },
+    "BERRY_TREE_ROUTE228_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE228_3",
+      "id": 92
+    },
+    "BERRY_TREE_ROUTE228_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE228_4",
+      "id": 93
+    },
+    "BERRY_TREE_ROUTE229_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE229_1",
+      "id": 94
+    },
+    "BERRY_TREE_ROUTE229_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE229_2",
+      "id": 95
+    },
+    "BERRY_TREE_ROUTE229_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE229_3",
+      "id": 96
+    },
+    "BERRY_TREE_ROUTE229_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE229_4",
+      "id": 97
+    },
+    "BERRY_TREE_ROUTE230_1": {
+      "name": "BERRY_TREE_SINNOH_ROUTE230_1",
+      "id": 98
+    },
+    "BERRY_TREE_ROUTE230_2": {
+      "name": "BERRY_TREE_SINNOH_ROUTE230_2",
+      "id": 99
+    },
+    "BERRY_TREE_ROUTE230_3": {
+      "name": "BERRY_TREE_SINNOH_ROUTE230_3",
+      "id": 100
+    },
+    "BERRY_TREE_ROUTE230_4": {
+      "name": "BERRY_TREE_SINNOH_ROUTE230_4",
+      "id": 101
+    },
+    "BERRY_TREE_FIGHTAREA_1": {
+      "name": "BERRY_TREE_SINNOH_FIGHTAREA_1",
+      "id": 102
+    },
+    "BERRY_TREE_FIGHTAREA_2": {
+      "name": "BERRY_TREE_SINNOH_FIGHTAREA_2",
+      "id": 103
+    },
+    "BERRY_TREE_FIGHTAREA_3": {
+      "name": "BERRY_TREE_SINNOH_FIGHTAREA_3",
+      "id": 104
+    },
+    "BERRY_TREE_FIGHTAREA_4": {
+      "name": "BERRY_TREE_SINNOH_FIGHTAREA_4",
+      "id": 105
+    },
+    "BERRY_TREE_RESORTAREA_1": {
+      "name": "BERRY_TREE_SINNOH_RESORTAREA_1",
+      "id": 106
+    },
+    "BERRY_TREE_RESORTAREA_2": {
+      "name": "BERRY_TREE_SINNOH_RESORTAREA_2",
+      "id": 107
+    },
+    "BERRY_TREE_RESORTAREA_3": {
+      "name": "BERRY_TREE_SINNOH_RESORTAREA_3",
+      "id": 108
+    },
+    "BERRY_TREE_RESORTAREA_4": {
+      "name": "BERRY_TREE_SINNOH_RESORTAREA_4",
+      "id": 109
+    }
+  }
+}
