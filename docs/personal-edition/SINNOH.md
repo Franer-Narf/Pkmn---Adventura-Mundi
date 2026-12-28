@@ -1,6 +1,6 @@
 # Adventura Mundi 2.5: Sinnoh. Encargo para Codex
 
-Fecha: 28 de diciembre de 2026. Ola 1 terminada y repasada. Toca la **ola 1B**. Rama de Codex: `sinnoh-2.5-codex`.
+Fecha: 28 de diciembre de 2026. Olas 1 y 1B terminadas y repasadas. La **ola 2** espera a CL-4. Rama de Codex: `sinnoh-2.5-codex`.
 
 Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los bloques **CX** y Claude, los bloques **CL**, que son los más delicados. La parte 1 dice cómo trabajar y qué hacer. La parte 2 es la guía técnica completa.
 
@@ -173,10 +173,21 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-7 | `ff50a568` | 175 entradas con fuente y sin duplicados nuevos en ambos idiomas, rutas 201–230, check.py, make modern -j8 y exclusión EN/ES | Sin diálogos ni cambios en la ROM española. Se reutilizó la de CX-6 | repasado | ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B, IWRAM 28.228 B. Diferencias de topónimos en Peticiones |
 | CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
 | A01, A03, A05, A10 y A12 | `7c7dc5a6` a `bcaa6714` | [Informe](AJUSTES_2_5.md). Al unir: ROM EN y ES, 61 pruebas C con las del ejecutor, textos, anchos, exclusión, guiones, eventos e isla | `AdventuraExperience.lua` con los porcentajes nuevos (CX-18) | repasado | A10 queda en el 10, 20 y 30 % que fijó Franer, sin multiplicador final. ROM EN/ES 23.053.360/23.146.800 B y EWRAM 240.032 B, con la Bici Negra |
-
+| CX-18 | `85586319` | Compilación y exclusión EN/ES. mGBA 20/20 y 21/21 con v16 por ROM. [24 escenarios × 32 simulaciones](EXPERIENCIA.md) | Sin campañas completas ni partida personal | repasado | ROM EN/ES 23.055.880/23.149.432 B, EWRAM 240.028 B, IWRAM 28.228 B con GCC 14.2.1. Solo pruebas y documentación, sin cambio de guardado |
+| CX-19 | `78d1edc8`, integrado con `536c7526` | mGBA C 3/3, 204 entradas cotejadas con TSV en ambas ROM, órdenes anteriores idénticos, exclusión EN/ES, límite IV, 475/475 y guardado 92/92 | Sin interfaz hasta CL-5. Comprobación antigua de Hoenn fallida también en la base (§7) | repasado | CX-19 +1.024 B por ROM. Tras A11/A02, EN/ES 23.057.072/23.150.640 B. EWRAM 240.028 B, IWRAM 28.228 B y guardado sin cambios |
+| CX-20 | `d6cab80c` | 14 fichas, 28 conexiones recíprocas, 113 colisiones y 29 reubicaciones cotejadas con la base (§6.2) | Recorrido y guiones tras importar | repasado | Solo documentación (§4). Sin variación de ROM, RAM ni guardado |
+| CX-21 | `207d6551` | 526 identificadores en 403 mapas, 1.206 Pokémon reconstruidos, 26 sustituciones verificadas en la ROM, 59 propuestas Rocket y exclusión EN/ES | Combates en Sinnoh, autoría individual de los 56 retratos ausentes y 88 enlaces de campo indirectos o sin combate | repasado | Solo documentación (§4). Sin variación de ROM, RAM ni guardado. Dos identificadores solo consultan derrotas. Revisar 517 nombres ya ocupados al importar |
 | CL-3 | `4a23a879` | `check_ids.py` y su prueba negativa, `make modern`, 24 pruebas C de guardado y las del ejecutor, eventos, guiones, textos y centros. Con la zona de prueba: ROM EN y ES, 37 mapas y 858 pasos a pie y un combate en el emulador, 41 de 41 en cada idioma | Las demás zonas. En ellas hay 13 guiones que revisar a mano | No hace falta | ROM EN sin mapas 23.056.840 B y con la zona 23.282.452 B. EWRAM 240.288 B, IWRAM 28.220 B. Sin cambio de guardado. Las dos pruebas de `trainer_scaling` que fallaban ya pasan. El fallo era de las pruebas: suponían siempre un Pokémon añadido, que falta en uno de cada diez combates, y Petra no figuraba en la tabla de entrenadores de prueba |
+| CX-22 | `7699013a` | 1.537 filas de 403 mapas, 348 objetos de suelo, 233 ocultos, 112 árboles, 713 posiciones de tienda por surtido, 3 intercambios, 16 tablas y 4 orbes con alternativa, ninguna megapiedra. Exclusión EN/ES previa a CL-3 y check_ids tras incorporarlo | Acceso real, funcionamiento de fichas de MT provisionales y entregas en Sinnoh | repasado | Solo documentación (§4). Sin variación de ROM, RAM ni guardado. Existencia según ficha, no disponibilidad. 72 árboles con alias de Hoenn en la base. Riolu, Spiritomb y los dos fósiles tienen propuesta sin minijuego |
+| CX-23 | `e68d4818`, `96898f1b`, `04059703`, `9c18d158`, `d21b1b1a`, `e2001783`, `dbfa4a34` | 4.130 etiquetas cotejadas, 3.125 bilingües, 825 de guion y 180 para retirar. check.py y widths.py por zona, 10.412 páginas. Cierre con CL-3, compilación y exclusión EN/ES, órdenes regionales, límite IV, 475/475 y check_ids | Ventanas reales y menús tras importar. S-19 pendiente | repasado | Solo documentación. Sin coste de ROM, RAM ni guardado. Cifras y SHA-256 de cierre en §7.6 |
 
 ## 7. Peticiones a Claude
+
+CX-23 · Para CL-4, [inicio.tsv](sinnoh/textos/inicio.tsv) conserva las claves de la base. Revisar el salto con desplazamiento de Ciudad Vetusta al importar el oeste (§7.6). Para CL-6, comprobar el retorno desde Ciudad Puntaneva y el destino del barco de Zona de Combate al montar los viajes. La propuesta no elige las pruebas del Pokéathlon.
+
+CX-22 · Al retirar los alias `ITEM_NONE` de CL-3, revisar los tres cupones, el diario y las dos entregas del mismo `ITEM_VS_RECORDER` de Jubileo. Las marcas de progreso que propone [objetos.tsv](sinnoh/objetos.tsv) corresponden a Claude. La base comprueba el Pokéradar en Ruta 202 sin entregarlo en los 403 mapas.
+
+CX-19 · `test/hoenn_dex_reachability.py` falla en `P_REGIONAL_FORMS` también sobre `9b6ab790`. Presupone formas regionales activas y 214 entradas. La ROM ya tenía 211 y el umbral efectivo es 106, frente a los 107 de la documentación histórica. Se conserva el comportamiento. Conviene tenerlo en cuenta en CL-5.
 
 CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres españoles. [Bahía Gresca](https://www.wikidex.net/wiki/Bah%C3%ADa_Gresca) corresponde a Battle Zone y [Zona de Combate](https://www.wikidex.net/wiki/Fight_Area) a Fight Area en cuarta generación. La guía usaba «Zona de Batalla» y «Área de la Lucha». No se ha modificado el guion. El glosario identifica los lugares por el índice de [PKHeX 39374235](https://github.com/kwsch/PKHeX/blob/393742353e7f679f5be8838b30acfd362e05bf98/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es.txt) y los objetos por el identificador de [PokéAPI acf7a9d3](https://github.com/PokeAPI/pokeapi/blob/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/item_names.csv) en español (7) e inglés (9).
 
@@ -184,7 +195,12 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 
 **Repaso de CX-1 a CX-8.** Comprobado de nuevo: 98 huecos contra `wild_encounters.json`, los 130 mapas contra la base, las tablas de tierra de los 128 mapas con datos de Platino, las 204 entradas de la Pokédex y los 109 nombres de lugar de PKHeX. Sin diferencias. La isla no se ha recorrido a mano.
 
-**Pendiente para Codex.** La ola 1B. La ola 2 espera a que Claude la abra aquí tras repasar la 1B.
+**Repaso de CX-18 a CX-23.** Comprobado de nuevo: la Pokédex y sus pruebas, la proyección de niveles, las 14 casetas y las 4.130 etiquetas contra la base, con los mismos códigos en los dos idiomas. En los textos se han leído enteros los que cambian el inglés, los que se retiran y una muestra de 110. Cambios al unir:
+
+- Los guías de los Gimnasios, el Montañero de la Puerta Pirita y un entrenador de Ciudad Canal trataban al jugador de novato o de «futuro Campeón» (3.3).
+- Lectro hablaba de su equipo donde el original habla del equipo del jugador.
+
+**Pendiente para Codex.** Nada por ahora. La ola 2 se abre aquí cuando CL-4 traiga una zona con árboles de bayas y obstáculos y el programa ponga solo los textos de `textos/`.
 
 ---
 
@@ -480,7 +496,9 @@ Los mapas entran por zonas, siempre al final de las listas y con sus propios gr�
 
 ### 6.2 Casetas
 
-En 14 de las 16 casetas los mapas de los dos lados ya están conectados, alineados y con los mismos gráficos principales. Basta con abrir de 2 a 6 casillas por lado, quitar el edificio y mover a la gente que había dentro.
+[CX-20 · Fichas de las 14 casetas](sinnoh/casetas.tsv). Fuente de los mapas, diseños y guiones, LiderMorti, `762efac5`. Coordenadas locales x,y desde cero. El desfase de la conexión se suma al eje transversal de B para obtener el de A. Las listas `abrir_a` y `abrir_b` enumeran las 113 casillas con colisión entre las puertas y el borde. Retirar también los dos transportes de cada caseta y repintar el corredor completo con suelo de altura 3. En Route214 (16,3) y FightArea (22,3) ya se puede pisar la casilla siguiente. Las puertas de Route206 y Route212_North tienen altura 0, aunque ambos accesos están al 3.
+
+Las 14 parejas comparten `gTileset_General`. Solo FightArea y Route225 comparten también el secundario. Para cada objeto se conserva su posición en la lista desde 1, dibujo, casilla y guion. Las 29 posiciones propuestas están libres de colisión y de eventos fijos. Al importar hay que comprobar los recorridos de los personajes, retirar la fachada, adaptar las escenas y probar el paso en ambos sentidos con y sin los requisitos indicados.
 
 | Caseta de la base | Une |
 | --- | --- |
@@ -540,7 +558,9 @@ Hoy salen 33 especies de la cuarta generación en estado salvaje. Seis están en
 
 ### 7.2 Pokédex de Sinnoh
 
-La base no la trae. Se crea a partir de la de Platino, que tiene 210 entradas, sin los siete excluidos. Se define en `include/constants/pokedex.h`, igual que las de Hoenn y Kanto, y se usa para la misión de la isla.
+El orden en `include/constants/pokedex.h` sigue las 204 filas de [la tabla de CX-4](sinnoh/pokedex.tsv). Los índices válidos son 1–204. `SinnohToNationalOrder` y `NationalToSinnohOrder` devuelven cero para una entrada ausente. La comprobación de ida y vuelta usa una lista independiente de números nacionales en `test/sinnoh_dex.c`.
+
+`GetSinnohPokedexCount` lee las marcas nacionales de vistos o capturados, incluidas las anteriores al viaje. `GetRequiredSinnohPokedexCount` descuenta a Manaphy si consta en la partida. `HasAllSinnohMons` exige las 203 capturas obligatorias. No se activa la especie, no se registra un modo de pantalla y no se fija el umbral de la misión de la isla.
 
 ### 7.3 Iniciales
 
@@ -600,10 +620,34 @@ Todos son opcionales y no cuentan para completar la Pokédex (propuesto). Sus te
 
 ### 7.6 Textos
 
+**CX-23.** Los [siete TSV](sinnoh/textos/) conservan los identificadores y las 14.404 cadenas de los guiones de LiderMorti00, `762efac5eda195c59af3962cb39043c899720dc3`. Se cotejaron los 403 mapas. Hay etiquetas en 331 de ellos. El campo `ingles_base` reproduce la fuente, incluso en las filas que se descartan. Importar únicamente los campos `ingles` y `espanol` de las filas `listo`.
+
+| Archivo | Listo | Guion | Quitar |
+| --- | ---: | ---: | ---: |
+| [Inicio](sinnoh/textos/inicio.tsv) | 172 | 219 | 4 |
+| [Oeste](sinnoh/textos/oeste.tsv) | 787 | 222 | 42 |
+| [Centro](sinnoh/textos/centro.tsv) | 598 | 74 | 55 |
+| [Este](sinnoh/textos/este.tsv) | 719 | 190 | 74 |
+| [Norte](sinnoh/textos/norte.tsv) | 187 | 14 | 1 |
+| [Liga](sinnoh/textos/liga.tsv) | 184 | 22 | 0 |
+| [Bahía Gresca](sinnoh/textos/batalla.tsv) | 478 | 84 | 4 |
+| **Total** | **3.125** | **825** | **180** |
+
+En cada zona se ejecutaron `check.py` y `widths.py` sobre el juego. Como los TSV aún no se cargan, se aplicaron además `Checker.problems` y `Layout.fits` a sus textos, con la ventana de mensaje de dos líneas y 208 píxeles, reservando 8 para la flecha. Pasaron 10.412 páginas entre los dos idiomas. Se cotejaron los códigos con la base. En `EternaCity_UndergroundManHouse_Text_Man` el último salto de la segunda página es `\l` en ambos idiomas porque el `\n` original escribiría fuera de la ventana. Las variables, las páginas y el resto de saltos coinciden.
+
+En Bahía Gresca, el barco de Zona de Combate va a Pueblo Arena y la puerta del norte da al Pokéathlon. Las pruebas de S-19 siguen pendientes. Bomba Germen es un movimiento del tutor y conserva sus cuatro Partes Rojas y cuatro Verdes. Las escenas de la historia se dejan para CL-7. En CX-12 quedará comprobar los menús, las sustituciones de variables y las ventanas reales tras importar cada zona.
+
 - La base tiene unos 425.000 caracteres de diálogo en inglés, antes de reescribir la historia.
 - El castellano va en un archivo nuevo, `localization/es/sinnoh.tsv`.
 - Después de cada zona se ejecutan `check.py` y `widths.py`, de `tools/localization/`.
 - Los nombres de personajes, ciudades y objetos siguen los oficiales en español. Se añaden a `glossary.tsv`.
+
+**Compilación de cierre de la ola 1B con CL-3.** GCC 14.2.1, sin mapas importados. Los TSV no se incorporan a las ROM. EWRAM 240.284 B e IWRAM 28.228 B en ambas. Frente a la compilación de CX-19 con A11 y A02, la integración de CL-3 añade 3.560 B en inglés, 3.528 B en español y 256 B de EWRAM. Los bloques CX no cambian el formato de guardado.
+
+| ROM | Ocupación | SHA-256 |
+| --- | ---: | --- |
+| Inglés, `make modern -j8` | 23.060.632 B | `6d1c9fea3aefa21231f89b7ebedf8513e2f0e73eb3ad6d38a655bb2d4fbdcef1` |
+| Español, `build_es.py --play` | 23.154.168 B | `fa7c6ade255d6dec5cc6c4c96a8e1217c5eca41b5dc10141c86096a3cdb7b9b7` |
 
 ### 7.7 Música
 
