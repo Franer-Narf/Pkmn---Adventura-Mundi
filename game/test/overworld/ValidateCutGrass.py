@@ -290,8 +290,8 @@ def derive_ground(places, key, L):
     limit = L.split if grass < L.split else L.split + 1024
     # The stubble itself looks more like the grass than any ground: taking it would change the recipe on every run.
     stubble = {(t, c) for t, _, c in cut_rules()}
-    plain_ground = lambda c: L.entry(c) and L.entry(c)[0] == "MB_NORMAL" and None not in L.layers(c)[0]
-    cut = pick(cands) or pick([c for c in range(limit) if plain_ground(c) and (L.tileset_of(c), c) not in stubble])
+    fresh = lambda pool: [c for c in pool if (L.tileset_of(c), c) not in stubble]
+    cut = pick(fresh(cands)) or pick(fresh(c for c in range(limit) if L.entry(c) and L.entry(c)[0] == "MB_NORMAL" and None not in L.layers(c)[0]))
     return L.entry(cut)[3][:4], "the ground beside it"
 
 
