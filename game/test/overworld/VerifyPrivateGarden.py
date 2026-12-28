@@ -177,7 +177,7 @@ def main():
     ground = world.maps["MAP_PRIVATE_ISLAND_CHALET1F"]
     assert room["name"] == GARDEN and room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_ROUTE"
     assert room["region_map_section"] == ground["region_map_section"] == "MAPSEC_PRIVATE_ISLAND"
-    assert not any(room[key] for key in ("connections", "object_events", "coord_events"))
+    assert not any(room[key] for key in ("connections", "coord_events"))
     assert {(sign["x"], sign["y"]) for sign in room["bg_events"]} == WELL and len(room["bg_events"]) == len(WELL)
     assert all(sign["script"] == "PrivateIsland_Garden_EventScript_Well" for sign in room["bg_events"])
     assert room["warp_events"] == [{"x": DOOR[0], "y": DOOR[1], "elevation": 3, "dest_map": ground["id"], "dest_warp_id": "2"}]
@@ -234,6 +234,13 @@ def main():
     table = re.search(r"sStartingPositions\[PARTY_SIZE\] =\n\{\n(.*?)\n\};", residents, re.S)[1]
     starts = {tuple(map(int, cell)) for cell in re.findall(r"\{(\d+), (\d+)\}", table)}
     assert len(starts) == 6 and starts <= meadow and meadow.isdisjoint(perimeter)
+    # The partner waits by a bed, out of the residents' way.
+    companion, = room["object_events"]
+    spot = companion["x"], companion["y"]
+    assert (companion["graphics_id"], companion["script"], companion["flag"], companion["elevation"]) == (
+        "OBJ_EVENT_GFX_VAR_B", "Companion_EventScript_Talk", "FLAG_HIDE_COMPANION", 3)
+    assert f"{{{GARDEN_MAP}, {companion['local_id']}, {spot[0]}, {spot[1]}, 3, " in (ROOT / "src/companions.c").read_text()
+    assert spot in perimeter - meadow and reachable(path, walk - {DOOR, spot}) == walk - {DOOR, spot}
     print(f"PASS: {len(walk) - 1} connected land cells inside the wall, {len(fields)} reachable occupied plots, "
           f"{len(meadow)} meadow cells, accessible well")
     check_graphics(world)

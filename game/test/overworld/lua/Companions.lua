@@ -356,13 +356,15 @@ end)
 
 -- sIslandSpots in src/companions.c: map number in group 101, local id of its companion, position; and where
 -- to talk to them from, when it is not the south.
-local SPOTS = { { 0, 5, 47, 63 }, { 0, 5, 55, 47 }, { 0, 5, 46, 35 }, { 1, 1, 4, 2, 5, 2, "Left" }, { 1, 1, 16, 4 }, { 2, 1, 16, 4 } }
+local SPOTS = { { 0, 5, 47, 63 }, { 0, 5, 55, 47 }, { 0, 5, 46, 35 }, { 1, 1, 4, 2, 5, 2, "Left" }, { 1, 1, 16, 4 }, { 2, 1, 16, 4 },
+  { 0, 5, 56, 64 }, { 0, 5, 47, 8 }, { 3, 1, 21, 11 }, { 1, 1, 6, 8 }, { 1, 1, 13, 7 }, { 2, 1, 8, 3 } }
+local MARRIED_SPOTS = { 8, 9, 11, 12 } -- the summit, the garden, the couch and the bedroom
 local function approach(spot) -- from the south, or from where the furniture lets
   warp({ "Spot", 101, spot[1] }, spot[5] or spot[3], spot[6] or spot[4] + 1)
   F.face(spot[7] or "Up")
 end
-local ISLAND_ROOMS = { ISLAND, { "Chalet1F", 101, 1, 10, 9 }, { "Chalet2F", 101, 2, 8, 8 } }
--- The spots where the partner is today, from the companion's flag and template in each of the three maps.
+local ISLAND_ROOMS = { ISLAND, { "Chalet1F", 101, 1, 10, 9 }, { "Chalet2F", 101, 2, 8, 8 }, { "Garden", 101, 3, 14, 5 } }
+-- The spots where the partner is today, from the companion's flag and template in each of the maps.
 local function islandSpots()
   local found = {}
   for _, room in ipairs(ISLAND_ROOMS) do
@@ -459,13 +461,14 @@ scenario("bracelet", function(tag, gender)
       for d = 1, 15 do islandDay(d) end
       F.L(string.format("  %s: on the island %d of 15 days", t, visits))
       F.check(t .. ": on the island on most days, not all", visits >= 7 and visits <= 14, visits)
-      F.check(t .. ": in the three spots outdoors", places[1] and places[2] and places[3])
-      F.check(t .. ": not in the house before it is bought", not (places[4] or places[5] or places[6]))
+      F.check(t .. ": in the four spots outdoors", places[1] and places[2] and places[3] and places[7])
+      F.check(t .. ": not in the house before it is bought", not (places[4] or places[5] or places[6] or places[10]))
       setFlag(ISLAND_CHALET)
       local days = 0
-      while days < 60 and not (places[4] and places[5] and places[6]) do days = days + 1; islandDay(15 + days) end
+      while days < 60 and not (places[4] and places[5] and places[6] and places[10]) do days = days + 1; islandDay(15 + days) end
       F.L(string.format("  %s: seen in every room of the house after %d days", t, days))
-      F.check(t .. ": in the three spots of the house", places[4] and places[5] and places[6], days)
+      F.check(t .. ": in the four spots of the house", places[4] and places[5] and places[6] and places[10], days)
+      for _, s in ipairs(MARRIED_SPOTS) do F.check(t .. ": not at spot " .. s .. " before the wedding", not places[s]) end
       F.check(t .. ": never in two spots on the same day", single)
       setFlag(ISLAND_OWNED, false); setFlag(ISLAND_CHALET, false)
     end
@@ -654,7 +657,7 @@ local function wedding(tag, gender, name, who, look)
   F.check(t .. ": where they wait", atSummit())
   F.shot(t .. "_summit")
   local at = {}
-  for _, s in ipairs(islandSpots()) do at[#at + 1] = s end
+  for _, s in ipairs(islandSpots()) do if s ~= 8 then at[#at + 1] = s end end
   F.check(t .. ": and nowhere else", #at == 0, #at)
 
   atSummit()
@@ -730,12 +733,31 @@ local function wedding(tag, gender, name, who, look)
     local spot = SPOTS[found[1] or 0]
     if #found == 1 then
       days = days + 1
-      if spot[1] == 0 then outside = outside or linesAt(spot, 8) else inside = inside or linesAt(spot, 12) end
+      if spot[1] == 0 or spot[1] == 3 then outside = outside or linesAt(spot, 8) else inside = inside or linesAt(spot, 12) end
     end
   end
   F.check(t .. ": on the island every day", days == 12, days)
   F.check(t .. ": twelve lines for talking again in the house", inside == 12, inside)
   F.check(t .. ": eight outside", outside == 8, outside)
+  local places, count, day = {}, 0, 0
+  local before = {}
+  for _, v in ipairs({ VAR_STATE, VAR_TALKS, VAR_EXTRA }) do before[v] = var(v) end
+  while count < #SPOTS and day < 87 do
+    day = day + 1; setDay(112 + day)
+    local s = islandSpots()[1]
+    if s and not places[s] then
+      places[s] = true; count = count + 1
+      setVar(VAR_ISLAND_DAY, today() - 1) -- no welcome back
+      approach(SPOTS[s])
+      F.check(t .. ": stands at spot " .. s, isCompanion(objectAt(SPOTS[s][3], SPOTS[s][4]), who))
+      F.press("A", 2); F.idle(100); F.shot(t .. "_spot" .. s)
+      free(200)
+      F.check(t .. ": spot " .. s .. " counts as a talk", var(VAR_ISLAND_DAY) == today())
+    end
+  end
+  F.L(string.format("  %s: seen at every spot after %d days", t, day))
+  F.check(t .. ": in all twelve spots once married", count == #SPOTS, count)
+  for v, value in pairs(before) do setVar(v, value) end
 
   setDay(200)
   for k = 1, 12 do
@@ -913,7 +935,7 @@ scenario("rounds", function(tag, gender)
     local s = islandSpots()[1]
     if not s then return {} end
     local q = SPOTS[s]
-    warp({ "Spot", 101, q[1] }, q[3], q[4] + 1); F.face("Up")
+    approach(q)
     local out = listen(tag .. day, gender)
     if out.rain then rained = rained or day end
     return out

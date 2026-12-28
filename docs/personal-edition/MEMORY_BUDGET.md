@@ -72,7 +72,7 @@ La ROM inglesa ocupa 23.103.176 B y la española 23.216.072 B. EWRAM 239.564 B e
 
 ## 2.5 · Más encuentros y diálogos con los ayudantes
 
-La ROM inglesa ocupa 23.186.344 B (+132.788 B respecto a su base, 44.868 de ellos de Maya y León) y la española 23.294.704 B. EWRAM 240.032 B e IWRAM 28.220 B, sin cambios. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+La ROM inglesa ocupa 23.186.344 B (+132.788 B respecto a su base, 44.868 de ellos de Maya y León) y la española 23.294.704 B. EWRAM 240.032 B e IWRAM 28.220 B, sin cambios. Con Regio y los primeros mapas de Sinnoh unidos, la inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## Encuentros con los ayudantes de los profesores
 

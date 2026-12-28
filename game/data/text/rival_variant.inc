@@ -269,9 +269,10 @@ Rival_Text_Franer_GoodbyeTogether3::
 	.string "love. I love you so much.$"
 
 Rival_Text_Franer_SunsetIsland::
-	.string "FRANER: {PLAYER}! The sailor brought\n"
-	.string "me here. A whole island… I love it! But\l"
-	.string "what I like most is that you're here.$"
+	.string "FRANER: {PLAYER}! I came by boat from\n"
+	.string "LILYCOVE. A whole island…\l"
+	.string "I love it! But what I like most is\l"
+	.string "that you're here.$"
 
 Rival_Text_Franer_SunsetTown::
 	.string "FRANER: {PLAYER}! You came. You look\n"
@@ -1569,8 +1570,8 @@ Rival_Text_Ari_GoodbyeTogether3::
 	.string "I love you.$"
 
 Rival_Text_Ari_SunsetIsland::
-	.string "ARI: {PLAYER}! The sailor brought me\n"
-	.string "here. Is this whole island really\l"
+	.string "ARI: {PLAYER}! I came by boat from\n"
+	.string "LILYCOVE. Is this whole island really\l"
 	.string "yours?$"
 
 Rival_Text_Ari_SunsetTown::

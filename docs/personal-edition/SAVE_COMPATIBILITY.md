@@ -68,7 +68,7 @@ El guardado v16/AMND no cambia. El nivel se calcula al empezar cada combate y no
 
 ## 2.5 · Más encuentros y diálogos con los ayudantes
 
-El guardado v16/AMND no cambia. Se usa una variable más, `0x40B8`, que estaba libre y vale cero en las partidas anteriores: la pareja, la etapa y las conversaciones ya oídas se conservan, y las nuevas empiezan desde el principio. El encuentro que ya tenía fecha la mantiene. Los nueve mapas con un personaje más reciben su plantilla al continuar. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+El guardado v16/AMND no cambia. Se usa una variable más, `0x40B8`, que estaba libre y vale cero en las partidas anteriores: la pareja, la etapa y las conversaciones ya oídas se conservan, y las nuevas empiezan desde el principio. El encuentro que ya tenía fecha la mantiene. Los nueve mapas y el huerto de la casa, con un personaje más, reciben su plantilla al continuar. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## Encuentros con los ayudantes de los profesores
 

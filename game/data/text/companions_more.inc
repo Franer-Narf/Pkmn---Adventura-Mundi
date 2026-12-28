@@ -75,7 +75,7 @@ CompanionMore_Text_May_GreetSunyshore::
 	.string "Three times!$"
 
 CompanionMore_Text_May_GreetBeach::
-	.string "MAY: Husband! The tide left us a gift!\n"
+	.string "MAY: {PLAYER}! The tide left us a gift!\n"
 	.string "It's seaweed. But it's lovely seaweed!$"
 
 CompanionMore_Text_May_GreetSummit::
@@ -599,7 +599,7 @@ CompanionMore_Text_Leaf_GreetBeach::
 	.string "LEAF: I put out two chairs facing the\n"
 	.string "sea. I've been in mine for a while.\p"
 	.string "I wasn't waiting. I was saving your\n"
-	.string "seat. It's different, husband.$"
+	.string "seat. It's different.$"
 
 CompanionMore_Text_Leaf_GreetSummit::
 	.string "LEAF: I came up without my camera again.\n"
@@ -1107,7 +1107,7 @@ CompanionMore_Text_Lyra_GreetCianwood::
 	.string "shouted directions!$"
 
 CompanionMore_Text_Lyra_GreetBeach::
-	.string "LYRA: Husband! MARILL dug a hole!\n"
+	.string "LYRA: {PLAYER}! MARILL dug a hole!\n"
 	.string "And I dug a bigger one! And now I can't\l"
 	.string "get out!$"
 
@@ -2412,10 +2412,11 @@ CompanionMore_Text_Red_Together15::
 	.string "two chairs.$"
 
 CompanionMore_Text_Red_Married9::
-	.string "RED: The neighbor said good morning to\n"
-	.string "me. I said, “Good morning. I'm married.”\p"
+	.string "RED: Someone said good morning to me in\n"
+	.string "LILYCOVE. I said, “Good morning. I'm\l"
+	.string "married.”\p"
 	.string "…\p"
-	.string "He congratulated me.$"
+	.string "They congratulated me.$"
 
 CompanionMore_Text_Red_Married10::
 	.string "RED: I made a list. Like other people do.\p"

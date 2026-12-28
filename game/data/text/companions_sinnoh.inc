@@ -1859,9 +1859,9 @@ Companion_Text_Lucas_Married13::
 	.string "making the same wish.$"
 
 Companion_Text_Lucas_Married14::
-	.string "LUCAS: A sailor asked me if I\n"
-	.string "missed traveling.\p"
-	.string "I told him that I travel every day.\p"
+	.string "LUCAS: They asked me if I missed\n"
+	.string "traveling.\p"
+	.string "I said that I travel every day.\p"
 	.string "From the kitchen to you. It's a very\n"
 	.string "short trip. I do it a lot.$"
 

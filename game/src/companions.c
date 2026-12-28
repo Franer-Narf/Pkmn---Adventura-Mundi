@@ -156,8 +156,29 @@ static const struct
     {ITEM_PP_UP, 1}, {ITEM_RARE_CANDY, 1}, {ITEM_STAR_PIECE, 1},
 };
 
-#define SPOTS_OUTSIDE 3 // The rest are in the chalet
-#define SPOT_FIREPLACE 4
+enum IslandSpotId
+{
+    SPOT_PIER, // The sunset on the island
+    SPOT_LAKE,
+    SPOT_FACADE,
+    SPOT_KITCHEN,
+    SPOT_FIREPLACE,
+    SPOT_STUDY,
+    SPOT_BEACH,
+    SPOT_SUMMIT, // The proposal
+    SPOT_GARDEN,
+    SPOT_DINING_ROOM,
+    SPOT_SOFA,
+    SPOT_BEDROOM,
+    SPOTS_COUNT,
+};
+
+enum SpotOpens
+{
+    OPENS_ALWAYS,
+    OPENS_WITH_CHALET,
+    OPENS_WHEN_MARRIED, // The greeting speaks of the proposal or of living together.
+};
 
 struct IslandSpot
 {
@@ -166,23 +187,25 @@ struct IslandSpot
     u8 x;
     u8 y;
     u8 elevation;
+    u8 opens; // enum SpotOpens
+    u16 greeting;
 };
 
-// In the order of COMPANION_TEXT_GREET_ISLAND1 and COMPANION_TEXT_GREET_HOME1.
-static const struct IslandSpot sIslandSpots[] =
+static const struct IslandSpot sIslandSpots[SPOTS_COUNT] =
 {
-    {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 47, 63, 3}, // By the pier. The sunset is always here.
-    {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 55, 47, 3}, // By the lake.
-    {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 46, 35, 4}, // In front of the house.
-    {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 4, 2, 3}, // Kitchen.
-    {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 16, 4, 3}, // Fireplace.
-    {MAP_PRIVATE_ISLAND_CHALET2F, LOCALID_PRIVATE_CHALET2F_COMPANION, 16, 4, 3}, // Study.
+    [SPOT_PIER] = {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 47, 63, 3, OPENS_ALWAYS, COMPANION_TEXT_GREET_ISLAND1},
+    [SPOT_LAKE] = {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 55, 47, 3, OPENS_ALWAYS, COMPANION_TEXT_GREET_ISLAND2},
+    [SPOT_FACADE] = {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 46, 35, 4, OPENS_ALWAYS, COMPANION_TEXT_GREET_ISLAND3},
+    [SPOT_KITCHEN] = {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 4, 2, 3, OPENS_WITH_CHALET, COMPANION_TEXT_GREET_HOME1},
+    [SPOT_FIREPLACE] = {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 16, 4, 3, OPENS_WITH_CHALET, COMPANION_TEXT_GREET_HOME2},
+    [SPOT_STUDY] = {MAP_PRIVATE_ISLAND_CHALET2F, LOCALID_PRIVATE_CHALET2F_COMPANION, 16, 4, 3, OPENS_WITH_CHALET, COMPANION_TEXT_GREET_HOME3},
+    [SPOT_BEACH] = {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 56, 64, 3, OPENS_ALWAYS, COMPANION_TEXT_GREET_BEACH},
+    [SPOT_SUMMIT] = {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 47, 8, 4, OPENS_WHEN_MARRIED, COMPANION_TEXT_GREET_SUMMIT},
+    [SPOT_GARDEN] = {MAP_PRIVATE_ISLAND_GARDEN, LOCALID_PRIVATE_GARDEN_COMPANION, 21, 11, 3, OPENS_WHEN_MARRIED, COMPANION_TEXT_GREET_GARDEN},
+    [SPOT_DINING_ROOM] = {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 6, 8, 3, OPENS_WITH_CHALET, COMPANION_TEXT_GREET_DINING_ROOM},
+    [SPOT_SOFA] = {MAP_PRIVATE_ISLAND_CHALET1F, LOCALID_PRIVATE_CHALET1F_COMPANION, 13, 7, 3, OPENS_WHEN_MARRIED, COMPANION_TEXT_GREET_SOFA},
+    [SPOT_BEDROOM] = {MAP_PRIVATE_ISLAND_CHALET2F, LOCALID_PRIVATE_CHALET2F_COMPANION, 8, 3, 3, OPENS_WHEN_MARRIED, COMPANION_TEXT_GREET_BEDROOM},
 };
-STATIC_ASSERT(COMPANION_TEXT_GREET_HOME1 == COMPANION_TEXT_GREET_ISLAND1 + SPOTS_OUTSIDE
-           && COMPANION_TEXT_FRIEND1 == COMPANION_TEXT_GREET_ISLAND1 + ARRAY_COUNT(sIslandSpots), OneGreetingPerIslandSpot);
-
-// Where the proposal takes place.
-static const struct IslandSpot sSummit = {MAP_PRIVATE_ISLAND_EXTERIOR, LOCALID_PRIVATE_ISLAND_COMPANION, 47, 8, 4};
 
 static EWRAM_DATA bool8 sSunset = FALSE;
 static EWRAM_DATA bool8 sJustMarried = FALSE; // On the way home from the church
@@ -356,12 +379,21 @@ static struct Encounter RollIslandVisit(bool32 *visits)
 {
     struct Encounter encounter = {0};
     rng_value_t rng = LocalRandomSeed((GetTrainerSeed() ^ SEED_ISLAND) + GetToday());
+    u8 spots[SPOTS_COUNT];
+    u32 count = 0;
 
     *visits = LocalRandom(&rng) % ISLAND_VISIT_SHARE != 0 || IsMarried(); // They live there then.
     encounter.companion = GetPartner();
     encounter.activity = LocalRandom(&rng) % COMPANION_ACTIVITY_COUNT;
     encounter.gift = LocalRandom(&rng) % ARRAY_COUNT(sGifts);
-    encounter.spot = LocalRandom(&rng) % (PrivateIsland_HasChalet() ? ARRAY_COUNT(sIslandSpots) : SPOTS_OUTSIDE);
+    for (enum IslandSpotId i = 0; i < SPOTS_COUNT; i++)
+    {
+        if (IsMarried()
+         || sIslandSpots[i].opens == OPENS_ALWAYS
+         || (sIslandSpots[i].opens == OPENS_WITH_CHALET && PrivateIsland_HasChalet()))
+            spots[count++] = i;
+    }
+    encounter.spot = spots[LocalRandom(&rng) % count];
     return encounter;
 }
 
@@ -378,7 +410,7 @@ static void Show(enum CompanionId companion)
 
 static bool32 IsIslandMap(u32 map)
 {
-    for (u32 i = 0; i < ARRAY_COUNT(sIslandSpots); i++)
+    for (u32 i = 0; i < SPOTS_COUNT; i++)
     {
         if (sIslandSpots[i].map == map)
             return TRUE;
@@ -407,14 +439,14 @@ static void OnIslandLoad(void)
 
     if (IsSunsetReady())
     {
-        ShowOnIsland(partner, &sIslandSpots[0]);
+        ShowOnIsland(partner, &sIslandSpots[SPOT_PIER]);
         return;
     }
     if (!GetState()->together)
         return;
     if (IsProposalReady())
     {
-        ShowOnIsland(partner, &sSummit);
+        ShowOnIsland(partner, &sIslandSpots[SPOT_SUMMIT]);
         return;
     }
     if (sJustMarried)
@@ -509,6 +541,7 @@ void Companions_OnMapLoad(void)
     case MAP_PRIVATE_ISLAND_EXTERIOR:
     case MAP_PRIVATE_ISLAND_CHALET1F:
     case MAP_PRIVATE_ISLAND_CHALET2F:
+    case MAP_PRIVATE_ISLAND_GARDEN:
         OnIslandLoad();
         return;
     case MAP_PRIVATE_ISLAND_WEDDING:
@@ -543,9 +576,10 @@ static void BeginEncounter(const struct Encounter *encounter)
 
 static bool32 IsAtSummit(void)
 {
-    const struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[sSummit.localId - 1];
+    const struct IslandSpot *summit = &sIslandSpots[SPOT_SUMMIT];
+    const struct ObjectEventTemplate *template = &gSaveBlock1Ptr->objectEventTemplates[summit->localId - 1];
 
-    return GetCurrentMap() == sSummit.map && template->x == sSummit.x && template->y == sSummit.y;
+    return GetCurrentMap() == summit->map && template->x == summit->x && template->y == summit->y;
 }
 
 void Companion_ScrStart(struct ScriptContext *ctx)
@@ -610,7 +644,7 @@ static u32 PickGreeting(void)
         return PickFrom(COMPANION_TEXT_GREET_ROUTE104, FIRST_PLACES, COMPANION_TEXT_GREET_FALLARBOR, GetLastPlace() - 1);
     if (IsMarried() && sLongAway)
         return COMPANION_TEXT_RETURN1 + GetToday() % 2;
-    return COMPANION_TEXT_GREET_ISLAND1 + sIslandSpot;
+    return sIslandSpots[sIslandSpot].greeting;
 }
 
 static u32 PickFriendTalk(enum CompanionId companion)
@@ -910,7 +944,7 @@ void Companion_ScrLeaveForSummit(struct ScriptContext *ctx)
 // After their object is gone. They appear up there when the player arrives.
 void Companion_ScrWaitOnSummit(struct ScriptContext *ctx)
 {
-    ShowOnIsland(GetPartner(), &sSummit);
+    ShowOnIsland(GetPartner(), &sIslandSpots[SPOT_SUMMIT]);
 }
 
 void Companion_ScrGetMarried(struct ScriptContext *ctx)
