@@ -3828,7 +3828,9 @@ static void SetBerryTreeGraphicsById(struct ObjectEvent *objectEvent, u8 berryId
     const u16 graphicsId = gBerryTreeObjectEventGraphicsIdTable[berryStage];
     const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     struct Sprite *sprite = &gSprites[objectEvent->spriteId];
-    UpdateSpritePalette(&sObjectEventSpritePalettes[gBerries[berryId].berryTreePaletteSlotTable[berryStage] - 2], sprite);
+    // The tables hold the sprite palette slots of the original games: 2 to 5 are the four NPC palettes.
+    u32 paletteTag = OBJ_EVENT_PAL_TAG_NPC_1 + gBerries[berryId].berryTreePaletteSlotTable[berryStage] - PALSLOT_NPC_1;
+    UpdateSpritePalette(&sObjectEventSpritePalettes[FindObjectEventPaletteIndexByTag(paletteTag)], sprite);
     sprite->oam.shape = graphicsInfo->oam->shape;
     sprite->oam.size = graphicsInfo->oam->size;
     sprite->images = gBerries[berryId].berryTreePicTable;

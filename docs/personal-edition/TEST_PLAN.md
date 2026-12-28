@@ -1,3 +1,7 @@
+## 2.5 · Colores de los árboles de bayas
+
+`KantoBerrySites.lua` comprueba también con qué paleta se dibuja cada árbol: 78/78, y 66/78 con la versión que tenía el fallo. Además se han comparado una vez los 334 personajes y árboles que hay junto a las bayas en las tres regiones con los de antes de Sinnoh: 0 diferencias. `PrivateGardenCrops.lua` solo sirve para la ROM inglesa, porque busca un texto en inglés.
+
 ## 2.5 · Obediencia desde la primera medalla
 
 `GlobalObedience.lua` comprueba ahora que sin medallas se obedece siempre, también con 0 de amistad, que la primera medalla de cualquiera de las cuatro regiones activa la desobediencia y que desde entonces se cumplen los porcentajes. `test/pokemon.c` cubre `HasAnyBadge`. La lista de recorridos no cambia. [Informe y pruebas](OBEDIENCIA.md)
