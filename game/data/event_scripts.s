@@ -2283,6 +2283,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/secret_base.inc"
 	.include "data/scripts/companions.inc"
 	.include "data/text/companions.inc"
+	.include "data/scripts/rival_variant.inc"
 	.include "data/text/rival_variant.inc"
 	.include "data/text/wedding.inc"
 	.include "data/scripts/cable_club.inc"

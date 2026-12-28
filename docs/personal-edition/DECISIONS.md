@@ -1,3 +1,7 @@
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+B01 a B04, pedidos por Franer. El 28 de diciembre de 2026 confirma que los Pokémon obligatorios van desde el segundo combate, que «hieja» es un mote a propósito y que no hace falta dar los regalos iniciales en partidas empezadas. Decisiones técnicas: la MT de Pulso Umbrío ocupa un hueco de objeto vacío, los entrenadores no la usan, los textos dicen «Medalla Dinamo» en lugar de «tercera medalla», el inicial pelea el primer combate aunque ya haya un Lapras y, en un equipo lleno, los fijos sustituyen a los primeros. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 En A10, Franer fija la EXP en el 10 % de la original para los salvajes, el 20 % para los entrenadores y el 30 % para los líderes, Ligas, rivales y jefes. Son porcentajes totales. Sustituyen al 30, 45 y 65 % y a los factores ×0,8 y ×0,3 de las entregas anteriores ([detalle](EXPERIENCIA.md)). A12 sustituye el rango de ±20 por ±30 y los límites de las etapas finales y especies sin evolución por 1–100. Conserva los intervalos 1–15 y 12–35 de las etapas no finales y la protección inicial. A05 reserva la espera de 480 fotogramas a Regio. La Ruta Helada conserva su temporizador. [Informe y pruebas](AJUSTES_2_5.md).

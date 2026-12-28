@@ -1,3 +1,7 @@
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+B01 a B04 están terminados, con las escenas aprobadas por Franer, y unidos a `sinnoh-2.5`. Falta que Franer los pruebe en su partida. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Tipo en los combates y pista del Pokéathlon
 
 A02 y A11 están terminadas, aprobadas por Franer y unidas a `sinnoh-2.5`. [Informe y pruebas](TIPO_Y_PISTA.md)

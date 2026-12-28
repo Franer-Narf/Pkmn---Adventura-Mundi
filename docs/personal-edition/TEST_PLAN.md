@@ -1,3 +1,7 @@
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+`RivalGifts.lua` y `RivalGiftsPlayed.lua` son nuevos y obligatorios, y la lista queda en 434 recorridos obligatorios. El segundo juega sin preparación desde el camión hasta la Pokédex. El primero prueba cada regalo por separado. Comprueba los regalos, una sola vez y sin sitio, la cita del museo y los equipos de los 18 combates de cada rival. `test/battle/rival_signature_mons.c` cubre los equipos sin la ROM. `PW_GIFTS_ONLY=<texto>` elige escenarios. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 La regresión dirigida cubre la tarjeta de Ari, el acceso y la espera de Regio, la experiencia por destinatario, la distribución de niveles y la carga de v16. Al integrar mapas de Sinnoh, repetir los casos de encuentros ordinarios, exclusiones y recompensas sobre sus rutas reales. [Informe y pruebas](AJUSTES_2_5.md).

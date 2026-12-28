@@ -3357,6 +3357,7 @@ Shops list every place that stocks the item. Key items and HMs already in your B
 | TM48 Skill Swap | Item ball: Kanto: Route 12, Hoenn: Mt. Pyre. Gift or event: Johto: Goldenrod City |
 | TM49 Snatch | Item ball: Kanto: Rocket Hideout. Gift or event: Johto: Route 39, Hoenn: S.S. Tidal |
 | TM50 Overheat | Item ball: Kanto: Victory Road. Gift or event: Hoenn: Lavaridge Town |
+| TM51 Dark Pulse | Gift or event: Hoenn: Littleroot Town, for one player name only |
 | HM01 Cut | Gift or event: Kanto: S.S. Anne, Johto: Ilex Forest, Hoenn: Rustboro City |
 | HM02 Fly | Gift or event: Kanto: Route 16, Johto: Cianwood City, Hoenn: Route 119 |
 | HM03 Surf | Gift or event: Kanto: Safari Zone, Johto: Ecruteak City, Hoenn: Petalburg City |

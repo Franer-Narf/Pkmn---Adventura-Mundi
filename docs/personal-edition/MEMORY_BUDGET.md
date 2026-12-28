@@ -1,3 +1,7 @@
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+Respecto a `298d232a`, la ROM inglesa ocupa 23.057.796 B (+4.436) y la española para jugar 23.151.064 B (+4.264). EWRAM 240.032 B e IWRAM 28.220 B, sin cambios. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 Respecto a `c7b8337b`, la ROM enlazada ocupa 22.930.600 B en inglés (sin cambio) y 23.024.152 B en español (+8 B). Ambas usan 240.028 B de EWRAM (+4 B por la espera de Regio y la alineación) y 28.228 B de IWRAM (sin cambio). El guardado no crece. [Informe y pruebas](AJUSTES_2_5.md).

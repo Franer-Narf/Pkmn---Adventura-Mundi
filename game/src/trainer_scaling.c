@@ -5,6 +5,7 @@
 #include "party_menu.h"
 #include "pokemon.h"
 #include "random.h"
+#include "rival_variant.h"
 #include "trainer_scaling.h"
 #include "constants/opponents.h"
 
@@ -249,6 +250,12 @@ bool32 IsFirstRivalBattle(u16 trainerId)
     }
 }
 
+// TM51 is a gift that only the player receives.
+static bool32 IsTeachableByTrainers(enum Move move)
+{
+    return move != MOVE_DARK_PULSE;
+}
+
 static bool32 NeedsTrainerMoveReplacement(enum Species species, enum Move move, u32 level)
 {
     bool32 learnedAboveLevel = FALSE;
@@ -258,7 +265,7 @@ static bool32 NeedsTrainerMoveReplacement(enum Species species, enum Move move, 
 
     for (enum Species form = species; form != SPECIES_NONE; form = GetSpeciesPreEvolution(form))
     {
-        if (CanLearnTeachableMove(form, move))
+        if (IsTeachableByTrainers(move) && CanLearnTeachableMove(form, move))
             return FALSE;
         const u16 *eggMoves = GetSpeciesEggMoves(form);
         for (u32 i = 0; eggMoves[i] != MOVE_UNAVAILABLE; i++)
@@ -674,7 +681,7 @@ static void FindBestTrainerMove(struct TrainerMoveSearch *search, u32 level, boo
     const u16 *teachable = GetSpeciesTeachableLearnset(search->species);
     for (u32 i = 0; teachable[i] != MOVE_UNAVAILABLE; i++)
     {
-        if (IsMoveNaturalAtLevel(teachable[i], level))
+        if (IsTeachableByTrainers(teachable[i]) && IsMoveNaturalAtLevel(teachable[i], level))
             ConsiderTrainerMove(search, teachable[i], min(maxPower, limit->taught));
     }
 }
@@ -857,7 +864,7 @@ u32 AddExtraTrainerMons(struct Pokemon *party, u16 trainerId)
     return count;
 }
 
-void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
+static void ScaleTrainerTeam(struct Pokemon *party, u16 trainerId)
 {
     bool32 isBoss = IsBossTrainer(trainerId);
     bool32 isFirstRival = IsFirstRivalBattle(trainerId);
@@ -898,4 +905,11 @@ void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
             continue;
         GrowTrainerMon(&party[slot], authoredLevels[slot], hasInitialMoveset[slot], isLeader);
     }
+}
+
+void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
+{
+    ScaleTrainerTeam(party, trainerId);
+    if (!IsFacilityBattle())
+        RivalVariant_TrainSignatureMons(party, trainerId);
 }

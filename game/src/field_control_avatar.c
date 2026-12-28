@@ -32,6 +32,7 @@
 #include "regions.h"
 #include "regional_travel.h"
 #include "renewable_hidden_items.h"
+#include "rival_variant.h"
 #include "safari_zone.h"
 #include "bug_contest.h"
 #include "script.h"
@@ -867,6 +868,11 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         if (ShouldDoRivalRayquazaCall() == TRUE)
         {
             ScriptContext_SetupScript(MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall);
+            return TRUE;
+        }
+        if (RivalVariant_ShouldCallToMuseum())
+        {
+            ScriptContext_SetupScript(RivalVariant_EventScript_MuseumCall);
             return TRUE;
         }
     }
