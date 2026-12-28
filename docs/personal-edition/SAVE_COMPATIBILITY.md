@@ -62,6 +62,10 @@ El guardado v16/AMND no cambia y no se usan variables ni marcas. Una partida ant
 
 El guardado v16/AMND no cambia. El nivel se calcula al empezar cada combate y no se guarda. [Informe](NIVEL_ENTRENADORES.md)
 
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+El guardado v16/AMND no cambia. Se usa una variable más, `0x40B8`, que estaba libre y vale cero en las partidas anteriores: la pareja, la etapa y las conversaciones ya oídas se conservan, y las nuevas empiezan desde el principio. El encuentro que ya tenía fecha la mantiene. Los nueve mapas con un personaje más reciben su plantilla al continuar. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
 ## Encuentros con los ayudantes de los profesores
 
 El guardado v16/AMND no cambia. Se usan cuatro variables y ocho marcas que estaban libres y valen cero en las partidas anteriores. Una partida guardada en un mapa que ahora tiene un personaje más recibe su plantilla al continuar. Una partida que ya ganó la Liga de Hoenn tiene su primer encuentro a los dos días del juego, y encuentra las escenas de Pueblo Paleta y Pueblo Primavera en su próxima visita. Las dos plantas del chalet ganan un objeto cada una, con la misma protección. [Informe](AYUDANTES.md)

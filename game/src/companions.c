@@ -1,6 +1,7 @@
 #include "global.h"
 #include "companions.h"
 #include "event_data.h"
+#include "field_weather.h"
 #include "item.h"
 #include "overworld.h"
 #include "play_time.h"
@@ -8,6 +9,7 @@
 #include "pokemon.h"
 #include "private_island.h"
 #include "random.h"
+#include "rtc.h"
 #include "rival_variant.h"
 #include "script.h"
 #include "string_util.h"
@@ -17,12 +19,15 @@
 #include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/vars.h"
+#include "constants/weather.h"
 
-// The young assistants of Birch, Oak and Elm. Each save meets the three of the other gender: they
+// The young assistants of Birch, Oak, Elm and Rowan. Each save meets the ones of the other gender: they
 // turn up now and then in quiet places, and the player can give one of them the Twin Bracelet.
 
-#define ENCOUNTER_MIN_DAYS 2
-#define ENCOUNTER_MAX_DAYS 4
+#define FIRST_ENCOUNTER_DAYS 2
+#define ENCOUNTER_MIN_DAYS 1
+#define ENCOUNTER_RANGE_DAYS 3
+#define COURTSHIP_EXTRA_DAYS 1  // From the bracelet to the wedding, where every talk counts.
 #define PARTNER_SHARE 3         // The partner takes PARTNER_SHARE - 1 of every PARTNER_SHARE encounters,
 #define ISLAND_VISIT_SHARE 3    // and spends ISLAND_VISIT_SHARE - 1 of every ISLAND_VISIT_SHARE days on the island.
 #define SPECIAL_TALKS 5
@@ -31,13 +36,18 @@
 #define FRIEND_TALKS 4
 #define TOGETHER_GOODBYES 3
 #define MARRIED_TALKS 8
-#define MARRIED_GOODBYES 4
-#define MARRIED_AGAIN 3
-#define MARRIED_AT_HOME 6
-#define MARRIED_AWAY 4
+#define MARRIED_AWAY (COMPANION_TEXT_VOWS - COMPANION_TEXT_AWAY1 + COMPANION_TEXT_NIGHT1 - COMPANION_TEXT_AWAY5)
+#define MARRIED_AGAIN (COMPANION_TEXT_AT_HOME1 - COMPANION_TEXT_AGAIN_MARRIED1 + COMPANION_TEXT_AT_HOME7 - COMPANION_TEXT_AGAIN_MARRIED4)
+#define MARRIED_AT_HOME (COMPANION_TEXT_AWAY1 - COMPANION_TEXT_AT_HOME1 + COMPANION_TEXT_AWAY5 - COMPANION_TEXT_AT_HOME7)
+#define TALK_ROUNDS 3           // Every talk above has two more versions, and none comes back before the rest.
+#define RETURN_DAYS 4           // Days without seeing each other at home for a warmer welcome.
+#define NIGHT_TALK_SHARE 2
 
 #define SEED_ENCOUNTER 0x436F6D70
 #define SEED_ISLAND    0x49736C61
+#define SEED_SPECIAL   0x53706563
+#define SEED_TOGETHER  0x546F6765
+#define SEED_NIGHT     0x4E696768
 
 enum CompanionId
 {
@@ -45,6 +55,7 @@ enum CompanionId
     COMPANION_HOENN,
     COMPANION_KANTO,
     COMPANION_JOHTO,
+    COMPANION_SINNOH,
     COMPANIONS_COUNT,
 };
 
@@ -53,24 +64,37 @@ struct CompanionState // VAR_COMPANION_STATE
     u16 partner:2;       // enum CompanionId, whoever has the bracelet
     u16 companion:2;     // enum CompanionId of the last encounter
     u16 place:4;         // 1 + index in sPlaces of the last encounter
-    u16 specialTalks:3;
-    u16 togetherTalk:3;
+    u16 specialTalks:3;  // Once married, the low bits of the next talk away from home
+    u16 togetherTalk:3;  // Before the sunset, the next one of the special talks left over
     u16 together:1;
-    u16 unused:1;
+    u16 goodbyeHigh:1;
 } __attribute__((packed, aligned(2)));
 
 struct CompanionTalks // VAR_COMPANION_TALKS
 {
-    u16 friendTalks:6;   // 2 bits for each companion
-    u16 congratulated:3; // 1 bit for each companion
+    u16 friendTalks:6;   // 2 bits for each companion before Sinnoh
+    u16 congratulated:3; // 1 bit for each companion before Sinnoh
     u16 goodbye:2;
     u16 gift:3;          // Index in sGifts of the last gift
-    u16 proposalReady:1; // They have had all their talks as a couple
+    u16 proposalReady:1; // They have had all their talks as a couple. Once married, the high bit of the next talk away
     u16 married:1;
+} __attribute__((packed, aligned(2)));
+
+// What did not fit in the other two. In a save from before it, 0 leaves their meaning as it was.
+struct CompanionExtra // VAR_COMPANION_EXTRA
+{
+    u16 partnerHigh:1;
+    u16 companionHigh:1;
+    u16 placeHigh:1;
+    u16 friendTalksSinnoh:2;
+    u16 congratulatedSinnoh:1;
+    u16 coupleRound:2;   // Of togetherTalk
+    u16 friendRounds:8;  // 2 bits for each companion
 } __attribute__((packed, aligned(2)));
 
 STATIC_ASSERT(sizeof(struct CompanionState) == sizeof(u16), CompanionStateFitsInOneVar);
 STATIC_ASSERT(sizeof(struct CompanionTalks) == sizeof(u16), CompanionTalksFitInOneVar);
+STATIC_ASSERT(sizeof(struct CompanionExtra) == sizeof(u16), CompanionExtraFitsInOneVar);
 
 struct Encounter
 {
@@ -84,34 +108,42 @@ struct Encounter
 extern const u8 *const gCompanionTexts[2 * (COMPANIONS_COUNT - 1)][COMPANION_TEXTS_COUNT];
 extern const u8 *const gCompanionWeddingTexts[2 * (COMPANIONS_COUNT - 1)][COMPANION_WEDDING_TEXTS_COUNT];
 extern const u8 *const gCompanionPersonalWeddingTexts[2][COMPANION_WEDDING_TEXTS_COUNT]; // Spoken by Franer and by Ari
+extern const u8 *const gCompanionMoreTexts[2 * (COMPANIONS_COUNT - 1) + 2][COMPANION_MORE_TEXTS_COUNT]; // The last two are Franer's and Ari's
 extern const u8 *const gCompanionNames[2 * (COMPANIONS_COUNT - 1)];
 
-// In the order of COMPANION_TEXT_GREET_*.
+// In the order of COMPANION_TEXT_GREET_*. The save keeps the index of the last one, so new places go at the end.
 static const u16 sPlaces[] =
 {
     MAP_ROUTE104, MAP_VERDANTURF_TOWN, MAP_DEWFORD_TOWN, MAP_MOSSDEEP_CITY,
     MAP_ROUTE1, MAP_ROUTE25, MAP_CINNABAR_ISLAND, MAP_ONE_ISLAND_TREASURE_BEACH,
     MAP_ROUTE30, MAP_NATIONAL_PARK_NORMAL, MAP_AZALEA_TOWN, MAP_ROUTE39,
+    MAP_FALLARBOR_TOWN, MAP_PACIFIDLOG_TOWN, MAP_FORTREE_CITY,
+    MAP_LAVENDER_TOWN, MAP_CERULEAN_CITY, MAP_ROUTE12,
+    MAP_ECRUTEAK_CITY, MAP_OLIVINE_CITY, MAP_CIANWOOD_CITY,
 };
-STATIC_ASSERT(COMPANION_TEXT_GREET_ROUTE104 == 0 && COMPANION_TEXT_GREET_ISLAND1 == ARRAY_COUNT(sPlaces), OneGreetingPerPlace);
+#define FIRST_PLACES (COMPANION_TEXT_GREET_ISLAND1 - COMPANION_TEXT_GREET_ROUTE104)
+STATIC_ASSERT(ARRAY_COUNT(sPlaces) - FIRST_PLACES == COMPANION_TEXT_GREET_FLOAROMA - COMPANION_TEXT_GREET_FALLARBOR, OneGreetingPerPlace);
+STATIC_ASSERT(ARRAY_COUNT(sPlaces) < 32, PlaceFitsInItsBits);
 
 // In the order of gCompanionTexts: companions of a male player and then of a female player.
+// HasMet keeps Dawn and Lucas away until Sinnoh brings their sprites, outfits and rosters. The last
+// column of these three tables only holds their place.
 static const u16 sGraphics[] =
 {
-    OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL,
-    OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL, OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL,
+    OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL,
+    OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL, OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL, OBJ_EVENT_GFX_JOHTO_BRENDAN_NORMAL,
 };
 
 static const u16 sWeddingGraphics[] =
 {
-    OBJ_EVENT_GFX_WEDDING_MAY, OBJ_EVENT_GFX_WEDDING_LEAF, OBJ_EVENT_GFX_WEDDING_LYRA,
-    OBJ_EVENT_GFX_WEDDING_BRENDAN, OBJ_EVENT_GFX_WEDDING_RED, OBJ_EVENT_GFX_WEDDING_ETHAN,
+    OBJ_EVENT_GFX_WEDDING_MAY, OBJ_EVENT_GFX_WEDDING_LEAF, OBJ_EVENT_GFX_WEDDING_LYRA, OBJ_EVENT_GFX_WEDDING_LYRA,
+    OBJ_EVENT_GFX_WEDDING_BRENDAN, OBJ_EVENT_GFX_WEDDING_RED, OBJ_EVENT_GFX_WEDDING_ETHAN, OBJ_EVENT_GFX_WEDDING_ETHAN,
 };
 
 static const u8 sBattles[] =
 {
-    COMPANION_BATTLE_MAY, COMPANION_BATTLE_LEAF, COMPANION_BATTLE_LYRA,
-    COMPANION_BATTLE_BRENDAN, COMPANION_BATTLE_RED, COMPANION_BATTLE_ETHAN,
+    COMPANION_BATTLE_MAY, COMPANION_BATTLE_LEAF, COMPANION_BATTLE_LYRA, COMPANION_BATTLE_LYRA,
+    COMPANION_BATTLE_BRENDAN, COMPANION_BATTLE_RED, COMPANION_BATTLE_ETHAN, COMPANION_BATTLE_ETHAN,
 };
 
 static const struct
@@ -157,6 +189,7 @@ static EWRAM_DATA bool8 sJustMarried = FALSE; // On the way home from the church
 static EWRAM_DATA u8 sActivity = 0;
 static EWRAM_DATA u8 sIslandSpot = 0;
 static EWRAM_DATA u8 sMarriedAgain = 0; // Goes through the lines for talking again on the same day
+static EWRAM_DATA bool8 sLongAway = FALSE; // The player is back home after RETURN_DAYS
 
 static struct CompanionState *GetState(void)
 {
@@ -166,6 +199,38 @@ static struct CompanionState *GetState(void)
 static struct CompanionTalks *GetTalks(void)
 {
     return (struct CompanionTalks *)GetVarPointer(VAR_COMPANION_TALKS);
+}
+
+static struct CompanionExtra *GetExtra(void)
+{
+    return (struct CompanionExtra *)GetVarPointer(VAR_COMPANION_EXTRA);
+}
+
+static enum CompanionId GetPartner(void)
+{
+    return GetState()->partner | (GetExtra()->partnerHigh << 2);
+}
+
+static enum CompanionId GetCompanion(void)
+{
+    return GetState()->companion | (GetExtra()->companionHigh << 2);
+}
+
+static void SetCompanion(enum CompanionId companion)
+{
+    GetState()->companion = companion;
+    GetExtra()->companionHigh = companion >> 2;
+}
+
+static u32 GetLastPlace(void)
+{
+    return GetState()->place | (GetExtra()->placeHigh << 4);
+}
+
+static void SetLastPlace(u32 place)
+{
+    GetState()->place = place;
+    GetExtra()->placeHigh = place >> 4;
 }
 
 static u16 GetToday(void)
@@ -187,7 +252,7 @@ static bool32 HasMet(enum CompanionId companion)
     case COMPANION_HOENN: return TRUE;
     case COMPANION_KANTO: return FlagGet(FLAG_COMPANION_MET_KANTO);
     case COMPANION_JOHTO: return FlagGet(FLAG_COMPANION_MET_JOHTO);
-    default:              return FALSE;
+    default:              return FALSE; // COMPANION_SINNOH, until the meeting in Sandgem Town has a flag
     }
 }
 
@@ -195,26 +260,24 @@ static bool32 IsSunsetReady(void)
 {
     const struct CompanionState *state = GetState();
 
-    return state->partner != COMPANION_NONE && !state->together
+    return GetPartner() != COMPANION_NONE && !state->together
         && state->specialTalks >= SPECIAL_TALKS_FOR_SUNSET && FlagGet(FLAG_JOHTO_CHAMPION);
 }
 
 static bool32 IsMarried(void)
 {
-    return GetTalks()->married && GetState()->partner != COMPANION_NONE;
+    return GetTalks()->married && GetPartner() != COMPANION_NONE;
 }
 
 static bool32 CanGetMarried(void)
 {
-    const struct CompanionState *state = GetState();
-
-    return state->together && state->partner != COMPANION_NONE && !GetTalks()->married;
+    return GetState()->together && GetPartner() != COMPANION_NONE && !GetTalks()->married;
 }
 
 // Franer and Ari have a wedding of their own.
 static bool32 IsPersonalWedding(void)
 {
-    return RivalVariant_Get() != RIVAL_VARIANT_NONE && GetState()->partner == COMPANION_HOENN;
+    return RivalVariant_Get() != RIVAL_VARIANT_NONE && GetPartner() == COMPANION_HOENN;
 }
 
 // The wedding ends in the house of the island.
@@ -246,11 +309,25 @@ static u32 GetTrainerSeed(void)
     return id[0] | (id[1] << 8) | (id[2] << 16) | (id[3] << 24);
 }
 
+static u32 RollForSave(u32 seed, u32 sides)
+{
+    rng_value_t rng = LocalRandomSeed(GetTrainerSeed() ^ seed);
+
+    return LocalRandom(&rng) % sides;
+}
+
+static u32 RollForToday(u32 seed, u32 sides)
+{
+    rng_value_t rng = LocalRandomSeed((GetTrainerSeed() ^ seed) + GetToday());
+
+    return LocalRandom(&rng) % sides;
+}
+
 // The save and the day decide everything, so loading again cannot change an encounter.
 static struct Encounter RollEncounter(void)
 {
     struct Encounter encounter = {0};
-    const struct CompanionState *state = GetState();
+    enum CompanionId partner = GetPartner();
     rng_value_t rng = LocalRandomSeed((GetTrainerSeed() ^ SEED_ENCOUNTER) + VarGet(VAR_COMPANION_NEXT_DAY));
     enum CompanionId others[COMPANIONS_COUNT];
     u32 count = 0;
@@ -259,15 +336,17 @@ static struct Encounter RollEncounter(void)
 
     encounter.activity = LocalRandom(&rng) % COMPANION_ACTIVITY_COUNT;
     encounter.gift = LocalRandom(&rng) % ARRAY_COUNT(sGifts);
-    encounter.nextInDays = ENCOUNTER_MIN_DAYS + LocalRandom(&rng) % (ENCOUNTER_MAX_DAYS - ENCOUNTER_MIN_DAYS + 1);
+    encounter.nextInDays = ENCOUNTER_MIN_DAYS + LocalRandom(&rng) % ENCOUNTER_RANGE_DAYS;
+    if (partner != COMPANION_NONE && !IsMarried())
+        encounter.nextInDays += COURTSHIP_EXTRA_DAYS;
 
     for (enum CompanionId i = COMPANION_HOENN; i < COMPANIONS_COUNT; i++)
     {
-        if (i != state->partner && HasMet(i))
+        if (i != partner && HasMet(i))
             others[count++] = i;
     }
-    if (state->partner != COMPANION_NONE && (partnerTurn || count == 0 || IsSunsetReady() || IsProposalReady()))
-        encounter.companion = state->partner;
+    if (partner != COMPANION_NONE && (partnerTurn || count == 0 || IsSunsetReady() || IsProposalReady()))
+        encounter.companion = partner;
     else
         encounter.companion = others[pick % count]; // The Hoenn companion or the partner is always there.
     return encounter;
@@ -279,7 +358,7 @@ static struct Encounter RollIslandVisit(bool32 *visits)
     rng_value_t rng = LocalRandomSeed((GetTrainerSeed() ^ SEED_ISLAND) + GetToday());
 
     *visits = LocalRandom(&rng) % ISLAND_VISIT_SHARE != 0 || IsMarried(); // They live there then.
-    encounter.companion = GetState()->partner;
+    encounter.companion = GetPartner();
     encounter.activity = LocalRandom(&rng) % COMPANION_ACTIVITY_COUNT;
     encounter.gift = LocalRandom(&rng) % ARRAY_COUNT(sGifts);
     encounter.spot = LocalRandom(&rng) % (PrivateIsland_HasChalet() ? ARRAY_COUNT(sIslandSpots) : SPOTS_OUTSIDE);
@@ -322,25 +401,25 @@ static void ShowOnIsland(enum CompanionId companion, const struct IslandSpot *sp
 
 static void OnIslandLoad(void)
 {
-    const struct CompanionState *state = GetState();
+    enum CompanionId partner = GetPartner();
     struct Encounter visit;
     bool32 visits;
 
     if (IsSunsetReady())
     {
-        ShowOnIsland(state->partner, &sIslandSpots[0]);
+        ShowOnIsland(partner, &sIslandSpots[0]);
         return;
     }
-    if (!state->together)
+    if (!GetState()->together)
         return;
     if (IsProposalReady())
     {
-        ShowOnIsland(state->partner, &sSummit);
+        ShowOnIsland(partner, &sSummit);
         return;
     }
     if (sJustMarried)
     {
-        ShowOnIsland(state->partner, &sIslandSpots[SPOT_FIREPLACE]);
+        ShowOnIsland(partner, &sIslandSpots[SPOT_FIREPLACE]);
         return;
     }
 
@@ -371,7 +450,7 @@ static u32 GetPartnerWeddingGraphics(void)
 {
     if (IsPersonalWedding())
         return gSaveBlock2Ptr->playerGender == MALE ? OBJ_EVENT_GFX_WEDDING_ARI : OBJ_EVENT_GFX_WEDDING_FRANER;
-    return sWeddingGraphics[GetCharacter(GetState()->partner)];
+    return sWeddingGraphics[GetCharacter(GetPartner())];
 }
 
 // The bride is VAR_OBJ_GFX_ID_B and the groom VAR_OBJ_GFX_ID_C.
@@ -386,7 +465,7 @@ static void DressNewlyweds(void)
 // Runs in every map load, before the map's own transition script and the first objects.
 void Companions_OnMapLoad(void)
 {
-    const struct CompanionState *state = GetState();
+    enum CompanionId partner = GetPartner();
     u32 place = GetCurrentPlace();
 
     sSunset = FALSE;
@@ -401,11 +480,11 @@ void Companions_OnMapLoad(void)
     if (!FlagGet(FLAG_HOENN_CHAMPION))
         return;
     if (VarGet(VAR_COMPANION_NEXT_DAY) == 0)
-        ScheduleNextEncounter(ENCOUNTER_MIN_DAYS);
+        ScheduleNextEncounter(FIRST_ENCOUNTER_DAYS);
 
-    if (FlagGet(FLAG_COMPANION_GIFT_WAITING) && place != 0 && place == state->place)
+    if (FlagGet(FLAG_COMPANION_GIFT_WAITING) && place != 0 && place == GetLastPlace())
     {
-        Show(state->companion);
+        Show(GetCompanion());
         return;
     }
 
@@ -425,7 +504,7 @@ void Companions_OnMapLoad(void)
         return;
     case MAP_LITTLEROOT_TOWN:
         if (IsSunsetReady())
-            Show(state->partner);
+            Show(partner);
         return;
     case MAP_PRIVATE_ISLAND_EXTERIOR:
     case MAP_PRIVATE_ISLAND_CHALET1F:
@@ -433,12 +512,12 @@ void Companions_OnMapLoad(void)
         OnIslandLoad();
         return;
     case MAP_PRIVATE_ISLAND_WEDDING:
-        if (state->partner != COMPANION_NONE)
+        if (partner != COMPANION_NONE)
             DressNewlyweds();
         return;
     }
 
-    if (place != 0 && place != state->place && GetToday() >= VarGet(VAR_COMPANION_NEXT_DAY))
+    if (place != 0 && place != GetLastPlace() && GetToday() >= VarGet(VAR_COMPANION_NEXT_DAY))
         Show(RollEncounter().companion);
 }
 
@@ -455,7 +534,7 @@ static void BufferPartnerName(enum CompanionId companion)
 
 static void BeginEncounter(const struct Encounter *encounter)
 {
-    GetState()->companion = encounter->companion;
+    SetCompanion(encounter->companion);
     GetTalks()->gift = encounter->gift;
     FlagClear(FLAG_COMPANION_GIFT_WAITING);
     sActivity = encounter->activity;
@@ -471,14 +550,13 @@ static bool32 IsAtSummit(void)
 
 void Companion_ScrStart(struct ScriptContext *ctx)
 {
-    struct CompanionState *state = GetState();
     u32 map = GetCurrentMap();
     struct Encounter encounter;
 
     gSpecialVar_Result = COMPANION_TALK_AGAIN;
     if (map == MAP_LITTLEROOT_TOWN || IsIslandMap(map))
     {
-        state->companion = state->partner;
+        SetCompanion(GetPartner());
         if (IsSunsetReady())
         {
             gSpecialVar_Result = COMPANION_TALK_SUNSET;
@@ -498,10 +576,12 @@ void Companion_ScrStart(struct ScriptContext *ctx)
 
     if (IsIslandMap(map))
     {
+        u32 lastDay = VarGet(VAR_COMPANION_ISLAND_DAY);
         bool32 visits;
 
-        if (!state->together || VarGet(VAR_COMPANION_ISLAND_DAY) == GetToday())
+        if (!GetState()->together || lastDay == GetToday())
             return;
+        sLongAway = lastDay != 0 && GetToday() >= lastDay + RETURN_DAYS;
         encounter = RollIslandVisit(&visits);
         BeginEncounter(&encounter);
         VarSet(VAR_COMPANION_ISLAND_DAY, GetToday());
@@ -513,65 +593,166 @@ void Companion_ScrStart(struct ScriptContext *ctx)
         return;
     encounter = RollEncounter();
     BeginEncounter(&encounter);
-    state->place = GetCurrentPlace();
+    SetLastPlace(GetCurrentPlace());
     ScheduleNextEncounter(encounter.nextInDays);
     gSpecialVar_Result = COMPANION_TALK_MEETING;
 }
 
+// Lines of one kind, which start in one table and go on in gCompanionMoreTexts.
+static u32 PickFrom(u32 first, u32 firstCount, u32 more, u32 line)
+{
+    return line < firstCount ? first + line : more + line - firstCount;
+}
+
 static u32 PickGreeting(void)
 {
-    if (IsIslandMap(GetCurrentMap()))
-        return COMPANION_TEXT_GREET_ISLAND1 + sIslandSpot;
-    return COMPANION_TEXT_GREET_ROUTE104 + GetState()->place - 1;
+    if (!IsIslandMap(GetCurrentMap()))
+        return PickFrom(COMPANION_TEXT_GREET_ROUTE104, FIRST_PLACES, COMPANION_TEXT_GREET_FALLARBOR, GetLastPlace() - 1);
+    if (IsMarried() && sLongAway)
+        return COMPANION_TEXT_RETURN1 + GetToday() % 2;
+    return COMPANION_TEXT_GREET_ISLAND1 + sIslandSpot;
+}
+
+static u32 PickFriendTalk(enum CompanionId companion)
+{
+    struct CompanionTalks *talks = GetTalks();
+    struct CompanionExtra *extra = GetExtra();
+    u32 shift = 2 * (companion - COMPANION_HOENN);
+    u32 talk = ((talks->friendTalks | (extra->friendTalksSinnoh << 6)) >> shift) % FRIEND_TALKS;
+    u32 round = ((extra->friendRounds >> shift) & 3) % TALK_ROUNDS;
+    u32 next = (round * FRIEND_TALKS + talk + 1) % (TALK_ROUNDS * FRIEND_TALKS);
+    u32 friendTalks = ((talks->friendTalks | (extra->friendTalksSinnoh << 6)) & ~(3 << shift)) | ((next % FRIEND_TALKS) << shift);
+
+    talks->friendTalks = friendTalks;
+    extra->friendTalksSinnoh = friendTalks >> 6;
+    extra->friendRounds = (extra->friendRounds & ~(3 << shift)) | ((next / FRIEND_TALKS) << shift);
+    return PickFrom(COMPANION_TEXT_FRIEND1, FRIEND_TALKS, COMPANION_TEXT_FRIEND5, round * FRIEND_TALKS + talk);
+}
+
+// Counts the talks of the partner, `perRound` in each round. Returns FALSE when there are none left before `rounds`.
+static bool32 NextCoupleTalk(u32 perRound, u32 rounds, u32 *talk, u32 *round)
+{
+    struct CompanionState *state = GetState();
+    struct CompanionExtra *extra = GetExtra();
+
+    *talk = state->togetherTalk % perRound;
+    *round = extra->coupleRound;
+    if (*round >= rounds)
+        return FALSE;
+    state->togetherTalk = (*talk + 1) % perRound;
+    if (state->togetherTalk == 0)
+        extra->coupleRound++;
+    return TRUE;
+}
+
+static void RestartCoupleTalks(void)
+{
+    GetState()->togetherTalk = 0;
+    GetExtra()->coupleRound = 0;
+}
+
+// The save decides which version of a talk comes first, and `round` goes through the others.
+static u32 PickVersion(u32 seed, u32 talk, u32 round)
+{
+    return (RollForSave(seed + talk, TALK_ROUNDS) + round) % TALK_ROUNDS;
+}
+
+// In order. After the last one, the versions that were left out until the sunset.
+static bool32 PickSpecialTalk(u32 *text)
+{
+    struct CompanionState *state = GetState();
+    u32 talk, round = 0;
+
+    if (state->specialTalks < SPECIAL_TALKS)
+        talk = state->specialTalks++;
+    else if (NextCoupleTalk(SPECIAL_TALKS, TALK_ROUNDS - 1, &talk, &round))
+        round++;
+    else
+        return FALSE;
+    *text = PickFrom(COMPANION_TEXT_SPECIAL1, SPECIAL_TALKS, COMPANION_TEXT_SPECIAL6,
+                     PickVersion(SEED_SPECIAL, talk, round) * SPECIAL_TALKS + talk);
+    return TRUE;
+}
+
+static u32 PickTogetherTalk(void)
+{
+    u32 talk, round;
+
+    if (GetExtra()->coupleRound >= TALK_ROUNDS)
+        GetExtra()->coupleRound = 0;
+    NextCoupleTalk(TOGETHER_TALKS, TALK_ROUNDS, &talk, &round);
+    if (talk == TOGETHER_TALKS - 1)
+        GetTalks()->proposalReady = TRUE;
+    return PickFrom(COMPANION_TEXT_TOGETHER1, TOGETHER_TALKS, COMPANION_TEXT_TOGETHER6,
+                    PickVersion(SEED_TOGETHER, talk, round) * TOGETHER_TALKS + talk);
+}
+
+static u32 PickMarriedTalk(void)
+{
+    struct CompanionState *state = GetState();
+    struct CompanionTalks *talks = GetTalks();
+    u32 talk, round;
+
+    if (!IsIslandMap(GetCurrentMap()))
+    {
+        talk = (state->specialTalks | (talks->proposalReady << 3)) % MARRIED_AWAY;
+        state->specialTalks = (talk + 1) % MARRIED_AWAY;
+        talks->proposalReady = ((talk + 1) % MARRIED_AWAY) >> 3;
+        return PickFrom(COMPANION_TEXT_AWAY1, COMPANION_TEXT_VOWS - COMPANION_TEXT_AWAY1, COMPANION_TEXT_AWAY5, talk);
+    }
+    if (GetWeatherOfTheDay() == WEATHER_RAIN)
+        return COMPANION_TEXT_RAIN1 + GetToday() % 2;
+    if (GetTimeOfDay() == TIME_NIGHT && RollForToday(SEED_NIGHT, NIGHT_TALK_SHARE) == 0)
+        return COMPANION_TEXT_NIGHT1 + GetToday() % 2;
+
+    if (GetExtra()->coupleRound >= TALK_ROUNDS)
+        GetExtra()->coupleRound = 0;
+    NextCoupleTalk(MARRIED_TALKS, TALK_ROUNDS, &talk, &round);
+    return PickFrom(COMPANION_TEXT_MARRIED1, MARRIED_TALKS, COMPANION_TEXT_MARRIED9, round * MARRIED_TALKS + talk);
+}
+
+static bool32 TryCongratulate(enum CompanionId companion)
+{
+    struct CompanionTalks *talks = GetTalks();
+    struct CompanionExtra *extra = GetExtra();
+    u32 congratulated = talks->congratulated | (extra->congratulatedSinnoh << 3);
+    u32 bit = 1 << (companion - COMPANION_HOENN);
+
+    if (GetPartner() == COMPANION_NONE || congratulated & bit)
+        return FALSE;
+    talks->congratulated = congratulated | bit;
+    extra->congratulatedSinnoh = (congratulated | bit) >> 3;
+    return TRUE;
 }
 
 static u32 PickChat(void)
 {
-    struct CompanionState *state = GetState();
-    struct CompanionTalks *talks = GetTalks();
-    u32 index = state->companion - COMPANION_HOENN;
-    u32 talk;
+    enum CompanionId companion = GetCompanion();
+    u32 text;
 
-    if (state->companion == state->partner)
+    if (companion == GetPartner())
     {
         if (IsMarried())
-        {
-            talk = state->togetherTalk;
-            state->togetherTalk = (talk + 1) % MARRIED_TALKS;
-            if (!IsIslandMap(GetCurrentMap()))
-                return COMPANION_TEXT_AWAY1 + talk % MARRIED_AWAY;
-            return COMPANION_TEXT_MARRIED1 + talk;
-        }
-        if (state->together)
-        {
-            talk = state->togetherTalk;
-            state->togetherTalk = (talk + 1) % TOGETHER_TALKS;
-            if (talk == TOGETHER_TALKS - 1 && CanGetMarried())
-                talks->proposalReady = TRUE;
-            return COMPANION_TEXT_TOGETHER1 + talk;
-        }
-        // In order. After the last one, everyday talk until the sunset.
-        if (state->specialTalks < SPECIAL_TALKS)
-            return COMPANION_TEXT_SPECIAL1 + state->specialTalks++;
+            return PickMarriedTalk();
+        if (GetState()->together)
+            return PickTogetherTalk();
+        if (PickSpecialTalk(&text))
+            return text;
     }
-    else if (state->partner != COMPANION_NONE && !(talks->congratulated & (1 << index)))
+    else if (TryCongratulate(companion))
     {
-        talks->congratulated |= 1 << index;
         return COMPANION_TEXT_CONGRATULATIONS;
     }
-
-    talk = (talks->friendTalks >> (2 * index)) % FRIEND_TALKS;
-    talks->friendTalks = (talks->friendTalks & ~(3 << (2 * index))) | (((talk + 1) % FRIEND_TALKS) << (2 * index));
-    return COMPANION_TEXT_FRIEND1 + talk;
+    return PickFriendTalk(companion);
 }
 
 static u32 PickGoodbye(void)
 {
-    const struct CompanionState *state = GetState();
+    struct CompanionState *state = GetState();
     struct CompanionTalks *talks = GetTalks();
     u32 goodbye;
 
-    if (state->companion != state->partner)
+    if (GetCompanion() != GetPartner())
         return COMPANION_TEXT_GOODBYE_FRIEND;
     if (IsSunsetReady())
         return COMPANION_TEXT_GOODBYE_INVITE;
@@ -579,9 +760,11 @@ static u32 PickGoodbye(void)
         return COMPANION_TEXT_GOODBYE_SPECIAL;
     if (IsMarried())
     {
-        goodbye = talks->goodbye;
-        talks->goodbye = (goodbye + 1) % MARRIED_GOODBYES;
-        return COMPANION_TEXT_GOODBYE_MARRIED1 + goodbye;
+        goodbye = talks->goodbye | (state->goodbyeHigh << 2);
+        talks->goodbye = goodbye + 1;
+        state->goodbyeHigh = (goodbye + 1) >> 2;
+        return PickFrom(COMPANION_TEXT_GOODBYE_MARRIED1, COMPANION_TEXT_AGAIN_MARRIED1 - COMPANION_TEXT_GOODBYE_MARRIED1,
+                        COMPANION_TEXT_GOODBYE_MARRIED5, goodbye);
     }
     if (CanGetMarried() && talks->proposalReady)
         return IsProposalReady() ? COMPANION_TEXT_INVITE : COMPANION_TEXT_HINT;
@@ -597,15 +780,34 @@ static u32 PickMarriedAgain(void)
     u32 line = GetToday() + sMarriedAgain++;
 
     if (map == MAP_PRIVATE_ISLAND_CHALET1F || map == MAP_PRIVATE_ISLAND_CHALET2F)
-        return COMPANION_TEXT_AT_HOME1 + line % MARRIED_AT_HOME;
-    return COMPANION_TEXT_AGAIN_MARRIED1 + line % MARRIED_AGAIN;
+        return PickFrom(COMPANION_TEXT_AT_HOME1, COMPANION_TEXT_AWAY1 - COMPANION_TEXT_AT_HOME1, COMPANION_TEXT_AT_HOME7, line % MARRIED_AT_HOME);
+    return PickFrom(COMPANION_TEXT_AGAIN_MARRIED1, COMPANION_TEXT_AT_HOME1 - COMPANION_TEXT_AGAIN_MARRIED1, COMPANION_TEXT_AGAIN_MARRIED4, line % MARRIED_AGAIN);
+}
+
+static const u8 *GetText(u32 id)
+{
+    enum CompanionId companion = GetCompanion();
+    u32 variant = RivalVariant_Get();
+
+    if (id < COMPANION_TEXTS_COUNT)
+        return gCompanionTexts[GetCharacter(companion)][id];
+    id -= COMPANION_TEXTS_COUNT;
+    if (id < COMPANION_WEDDING_TEXTS_COUNT)
+    {
+        if (IsPersonalWedding())
+            return gCompanionPersonalWeddingTexts[variant == RIVAL_VARIANT_ARI][id];
+        return gCompanionWeddingTexts[GetCharacter(GetPartner())][id];
+    }
+    id -= COMPANION_WEDDING_TEXTS_COUNT;
+    if (variant != RIVAL_VARIANT_NONE && companion == COMPANION_HOENN)
+        return gCompanionMoreTexts[2 * (COMPANIONS_COUNT - 1) + (variant == RIVAL_VARIANT_ARI)][id];
+    return gCompanionMoreTexts[GetCharacter(companion)][id];
 }
 
 // VAR_0x8004 = COMPANION_LINE_* or COMPANION_LINES_COUNT + COMPANION_TEXT_*. Leaves the line ready for
 // callstd and VAR_RESULT = whether this companion has it.
 void Companion_ScrGetText(struct ScriptContext *ctx)
 {
-    const struct CompanionState *state = GetState();
     const u8 *text;
     u32 id;
 
@@ -625,18 +827,13 @@ void Companion_ScrGetText(struct ScriptContext *ctx)
         break;
     default:
         id = gSpecialVar_0x8004 - COMPANION_LINES_COUNT;
-        if (id == COMPANION_TEXT_AGAIN && state->companion == state->partner && IsMarried())
+        if (id == COMPANION_TEXT_AGAIN && GetCompanion() == GetPartner() && IsMarried())
             id = PickMarriedAgain();
         break;
     }
 
-    if (id < COMPANION_TEXTS_COUNT)
-        text = gCompanionTexts[GetCharacter(state->companion)][id];
-    else if (IsPersonalWedding())
-        text = gCompanionPersonalWeddingTexts[RivalVariant_Get() == RIVAL_VARIANT_ARI][id - COMPANION_TEXTS_COUNT];
-    else
-        text = gCompanionWeddingTexts[GetCharacter(state->partner)][id - COMPANION_TEXTS_COUNT];
-    BufferPartnerName(state->partner);
+    text = GetText(id);
+    BufferPartnerName(GetPartner());
     ctx->data[0] = (u32)text;
     gSpecialVar_Result = text != NULL;
 }
@@ -644,19 +841,18 @@ void Companion_ScrGetText(struct ScriptContext *ctx)
 // VAR_RESULT = whether the bracelet can be offered now. STR_VAR_1 = the name of who is here.
 void Companion_ScrCanGiveBracelet(struct ScriptContext *ctx)
 {
-    const struct CompanionState *state = GetState();
-
-    gSpecialVar_Result = state->partner == COMPANION_NONE && CheckBagHasItem(ITEM_TWIN_BRACELET, 1);
+    gSpecialVar_Result = GetPartner() == COMPANION_NONE && CheckBagHasItem(ITEM_TWIN_BRACELET, 1);
     if (gSpecialVar_Result)
-        BufferPartnerName(state->companion);
+        BufferPartnerName(GetCompanion());
 }
 
 void Companion_ScrGiveBracelet(struct ScriptContext *ctx)
 {
-    struct CompanionState *state = GetState();
-
     if (RemoveBagItem(ITEM_TWIN_BRACELET, 1))
-        state->partner = state->companion;
+    {
+        GetState()->partner = GetState()->companion;
+        GetExtra()->partnerHigh = GetExtra()->companionHigh;
+    }
 }
 
 void Companion_ScrGetActivity(struct ScriptContext *ctx)
@@ -675,7 +871,7 @@ void Companion_ScrGetGift(struct ScriptContext *ctx)
 
 void Companion_ScrGetBattle(struct ScriptContext *ctx)
 {
-    u32 battle = sBattles[GetCharacter(GetState()->companion)];
+    u32 battle = sBattles[GetCharacter(GetCompanion())];
 
     if (battle == COMPANION_BATTLE_MAY || battle == COMPANION_BATTLE_BRENDAN)
         battle += VarGet(VAR_STARTER_MON) % 3;
@@ -701,26 +897,29 @@ void Companion_ScrEndSunset(struct ScriptContext *ctx)
 void Companion_ScrBecomeCouple(struct ScriptContext *ctx)
 {
     GetState()->together = TRUE;
+    RestartCoupleTalks();
     VarSet(VAR_COMPANION_ISLAND_DAY, GetToday()); // They have already spent today together.
 }
 
 // VAR_RESULT = whether whoever was here has just asked to meet on the summit and leaves for it.
 void Companion_ScrLeaveForSummit(struct ScriptContext *ctx)
 {
-    gSpecialVar_Result = IsIslandMap(GetCurrentMap()) && GetState()->companion == GetState()->partner && IsProposalReady();
+    gSpecialVar_Result = IsIslandMap(GetCurrentMap()) && GetCompanion() == GetPartner() && IsProposalReady();
 }
 
 // After their object is gone. They appear up there when the player arrives.
 void Companion_ScrWaitOnSummit(struct ScriptContext *ctx)
 {
-    ShowOnIsland(GetState()->partner, &sSummit);
+    ShowOnIsland(GetPartner(), &sSummit);
 }
 
 void Companion_ScrGetMarried(struct ScriptContext *ctx)
 {
     GetTalks()->married = TRUE;
     GetTalks()->goodbye = 0;
-    GetState()->togetherTalk = 0;
+    GetTalks()->proposalReady = FALSE;
+    GetState()->specialTalks = 0;
+    RestartCoupleTalks();
     VarSet(VAR_COMPANION_ISLAND_DAY, GetToday()); // They have already spent today together.
 }
 

@@ -2,8 +2,8 @@
 -- male and a female player:
 --
 --   gate      nobody shows up before the Hoenn League
---   places    each of the 12 places: the companion stands there with its own palette, talks, the next
---             meeting is booked 2 to 4 game days ahead, a second talk changes nothing, and leaving
+--   places    each of the 21 places: the companion stands there with its own palette, talks, the next
+--             meeting is booked 1 to 3 game days ahead, a second talk changes nothing, and leaving
 --             and coming back finds nobody
 --   actions   meetings on many days give all three actions: chat, gift and battle. A gift that does
 --             not fit waits; a lost battle heals the party and leaves the player where they were
@@ -16,6 +16,10 @@
 --             another: after their last talk as a couple they meet on the summit, a no can be thought
 --             over, a yes leads to the church, where both wear their own wedding clothes, the save
 --             and the house, and the talks of the married couple start
+--   rounds    twelve talks as friends, fifteen with the bracelet, fifteen as a couple, twenty-four at home and
+--             twelve away: none repeats before the rest, and the five steps before the sunset and before the
+--             proposal keep their order and number. Also the days between meetings in each stage, and the lines
+--             for rain, night and coming back
 --   oldsave   a save made on a map before it had its companion gets it repaired on Continue
 --
 -- Setup writes story flags, vars and play time and warps; every trigger is real input.
@@ -32,6 +36,7 @@ if emu.framelimit then emu.framelimit(1100000) end -- the longer Spanish dialogu
 local HUB = 100
 local CONTEXT_RUNNING, CONTEXT_SHUTDOWN = 0, 2
 local VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY = 0x4091, 0x409B, 0x409D, 0x40A1
+local VAR_EXTRA = 0x40B8 -- struct CompanionExtra
 local VAR_STARTER_MON, ACTIVITY_BATTLE = 0x4023, 2
 local MET_KANTO, KANTO_DONE, MET_JOHTO, JOHTO_GIFT, JOHTO_DONE, GIFT_WAITING = 0x31, 0x32, 0x33, 0x34, 0x35, 0x36
 local KANTO_CHAMPION, JOHTO_CHAMPION, HOENN_CHAMPION = 0xA48, 0xA49, 0xA4A
@@ -42,6 +47,7 @@ local HIDE_COMPANION, ISLAND_OWNED, ISLAND_CHALET = 0x2F, 0xDD8, 0xDD9
 local ITEM_LUXURY_BALL, ITEM_SOOTHE_BELL, ITEM_TWIN_BRACELET = 14, 463, 894
 local GIFTS = { 3, 10, 152, 71, 102, 144 } -- sGifts in src/companions.c
 local TEMPLATES, TEMPLATE_SIZE = 3988, 24  -- SaveBlock1.objectEventTemplates
+local CURR_WEATHER, WEATHER_RAIN = 0x210, 3 -- struct Weather
 local USM_ICO_SAVE, SENTINEL = 7, 0xFFFF
 -- OBJ_EVENT_GFX_* of Hoenn, Kanto and Johto, for a male and a female player.
 local GFX_FRANER, GFX_ARI_COAT = 495, 513
@@ -51,6 +57,9 @@ local PLACES = {
   { "Mossdeep", 0, 6, 22, 27 }, { "Route1", 37, 19, 16, 22 }, { "Route25", 37, 44, 58, 8, "Right" },
   { "Cinnabar", 37, 8, 14, 13 }, { "TreasureBeach", 37, 46, 11, 23 }, { "Route30", 75, 3, 26, 42 },
   { "NationalPark", 83, 4, 27, 20 }, { "Azalea", 80, 0, 30, 21 }, { "Route39", 85, 2, 18, 22 },
+  { "Fallarbor", 0, 13, 4, 13 }, { "Pacifidlog", 0, 15, 4, 23, "Right" }, { "Fortree", 0, 4, 9, 8 },
+  { "Lavender", 37, 4, 4, 9 }, { "Cerulean", 37, 3, 22, 9 }, { "Route12", 37, 30, 19, 49 },
+  { "Ecruteak", 85, 0, 44, 30 }, { "Olivine", 87, 0, 18, 52 }, { "Cianwood", 89, 0, 18, 32 },
 }
 local PALLET, NEW_BARK = { "Pallet", 37, 0, 12, 8 }, { "NewBark", 75, 0, 10, 11 }
 local LITTLEROOT, ISLAND = { "Littleroot", 0, 9, 10, 11 }, { "Island", 101, 0, 47, 63 }
@@ -70,8 +79,8 @@ end
 local function today() return (F.r16(F.sb2() + 14) * 2 + F.r8(F.sb2() + 16) // 30) + 1 end
 local function setDay(day) F.setLocalTime(12, 0, day) end
 local function state()
-  local v = var(VAR_STATE)
-  return { partner = v & 3, companion = (v >> 2) & 3, place = (v >> 4) & 15, special = (v >> 8) & 7, together = (v >> 14) & 1 }
+  local v, high = var(VAR_STATE), var(VAR_EXTRA)
+  return { partner = v & 3 | (high & 1) << 2, companion = (v >> 2) & 3 | (high >> 1 & 1) << 2, place = (v >> 4) & 15 | (high >> 2 & 1) << 4, special = (v >> 8) & 7, together = (v >> 14) & 1 }
 end
 
 local SCRIPT_BUF = S.gStringVar4 + 960
@@ -201,7 +210,7 @@ local function reset(gender)
   free()
   F.w8(F.sb2() + 8, gender)
   if NAME then setName(NAME) end
-  for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY }) do setVar(v, 0) end
+  for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY, VAR_EXTRA }) do setVar(v, 0) end
   for id = 0x31, 0x36 do setFlag(id, false) end
   for _, id in ipairs({ HOENN_CHAMPION, KANTO_CHAMPION }) do setFlag(id) end
   setFlag(JOHTO_CHAMPION, false)
@@ -231,7 +240,7 @@ scenario("places", function(tag, gender)
   setFlag(MET_KANTO); setFlag(MET_JOHTO)
   for i, p in ipairs(PLACES) do
     local t = tag .. "_" .. p[1]
-    setVar(VAR_NEXT_DAY, 30 + i)
+    setVar(VAR_NEXT_DAY, 20 + i)
     if F.check(t .. ": arrive", visit(p), where()) then
       local o = objectAt(p[4], p[5])
       local who = o and ((isCompanion(o, 1) and 1) or (isCompanion(o, 2) and 2) or (isCompanion(o, 3) and 3))
@@ -243,7 +252,7 @@ scenario("places", function(tag, gender)
         F.check(t .. ": the talk ends", play(t, "B").back, where())
         local s, days = state(), var(VAR_NEXT_DAY) - today()
         F.check(t .. ": the meeting is recorded", s.companion == who and s.place == i, string.format("%d at %d", s.companion, s.place))
-        F.check(t .. ": the next one is 2 to 4 days away", days >= 2 and days <= 4, days)
+        F.check(t .. ": the next one is 1 to 3 days away", days >= 1 and days <= 3, days)
         local talks, st, nextDay = var(VAR_TALKS), var(VAR_STATE), var(VAR_NEXT_DAY)
         F.check(t .. ": the second talk ends", play(t, "B").back, where())
         F.check(t .. ": the second talk changes nothing", talks == var(VAR_TALKS) and st == var(VAR_STATE) and nextDay == var(VAR_NEXT_DAY))
@@ -281,7 +290,7 @@ scenario("actions", function(tag, gender)
     if seen.gift and seen.won and seen.lost and seen.chat and i >= 12 then break end
   end
   F.check(tag .. ": chat, gift and battle all happen", seen.chat and seen.gift and seen.won and seen.lost)
-  local n = 0; for d in pairs(days) do n = n + 1; F.check(tag .. ": booked within 2 to 4 days", d >= 2 and d <= 4, d) end
+  local n = 0; for d in pairs(days) do n = n + 1; F.check(tag .. ": booked within 1 to 3 days", d >= 1 and d <= 3, d) end
   F.check(tag .. ": the wait changes", n >= 3, n)
 
   -- A gift that did not fit: whoever has it stays there until it is taken.
@@ -365,7 +374,7 @@ scenario("bracelet", function(tag, gender)
   for _, id in ipairs({ MET_KANTO, MET_JOHTO, KANTO_DONE, JOHTO_DONE }) do setFlag(id) end
   for who = 1, 3 do
     local t = tag .. who
-    for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY }) do setVar(v, 0) end
+    for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY, VAR_EXTRA }) do setVar(v, 0) end
     setFlag(JOHTO_CHAMPION, false); setFlag(GIFT_WAITING, false)
     if quantity(ITEM_TWIN_BRACELET) == 0 then
       runScript({ 0x44, ITEM_TWIN_BRACELET & 0xFF, ITEM_TWIN_BRACELET >> 8, 1, 0, 0x02 }); F.idle(10)
@@ -584,8 +593,9 @@ scenario("variant", function(tag, gender)
 end)
 
 -- struct CompanionTalks: proposalReady and married, and the state's togetherTalk.
-local function vows() local v = var(VAR_TALKS); return { ready = (v >> 14) & 1, married = (v >> 15) & 1, goodbye = (v >> 9) & 3 } end
-local function talkNumber() return (var(VAR_STATE) >> 11) & 7 end
+local function vows() local v = var(VAR_TALKS); return { ready = (v >> 14) & 1, married = (v >> 15) & 1, goodbye = (v >> 9) & 3 | (var(VAR_STATE) >> 15) << 2 } end
+-- Once married, specialTalks and proposalReady count the talks away from home.
+local function awayNumber() return ((var(VAR_STATE) >> 8) & 7 | vows().ready << 3) % 12 end
 local SCRIPT_DATA = 100 -- ScriptContext.data, whose first word is the line on screen
 local SUMMIT, CHURCH, HOME = { 47, 8 }, 6, { 12, 4 }
 local OBJECT_INVISIBLE = 1 << 5 -- second byte of the object's flags
@@ -605,7 +615,7 @@ local function wedding(tag, gender, name, who, look)
   local function couple(name, chalet)
     setName(name); setFlag(ISLAND_CHALET, chalet); setFlag(GIFT_WAITING, false)
     setVar(VAR_PLAYER_PALETTE, look)
-    setVar(VAR_STATE, who | who << 2 | 5 << 8 | 4 << 11 | 1 << 14); setVar(VAR_TALKS, 0); setVar(VAR_ISLAND_DAY, 0)
+    setVar(VAR_STATE, who | who << 2 | 5 << 8 | 4 << 11 | 1 << 14); setVar(VAR_TALKS, 0); setVar(VAR_EXTRA, 0); setVar(VAR_ISLAND_DAY, 0)
     setDay(50)
   end
   -- Meets them somewhere in the world, with or without the last talk.
@@ -716,16 +726,16 @@ local function wedding(tag, gender, name, who, look)
     local spot = SPOTS[found[1] or 0]
     if #found == 1 then
       days = days + 1
-      if spot[1] == 0 then outside = outside or linesAt(spot, 3) else inside = inside or linesAt(spot, 6) end
+      if spot[1] == 0 then outside = outside or linesAt(spot, 8) else inside = inside or linesAt(spot, 12) end
     end
   end
   F.check(t .. ": on the island every day", days == 12, days)
-  F.check(t .. ": six lines for talking again in the house", inside == 6, inside)
-  F.check(t .. ": three outside", outside == 3, outside)
+  F.check(t .. ": twelve lines for talking again in the house", inside == 12, inside)
+  F.check(t .. ": eight outside", outside == 8, outside)
 
   setDay(200)
-  for k = 1, 8 do
-    F.check(t .. ": married talk " .. k, talkNumber() == k - 1 and vows().goodbye == (k - 1) % 4, talkNumber())
+  for k = 1, 12 do
+    F.check(t .. ": married talk " .. k, awayNumber() == k - 1 and vows().goodbye == (k - 1) % 8, awayNumber())
     local n, p, o = 0, nil, nil
     repeat
       n = n + 1; p = PLACES[1 + (n + k) % 2]
@@ -734,8 +744,8 @@ local function wedding(tag, gender, name, who, look)
     F.press("A", 2); F.idle(100); F.press("A", 2); F.idle(100); F.shot(t .. "_married" .. k)
     free(200)
   end
-  F.check(t .. ": the talks start over", talkNumber() == 0 and vows().goodbye == 0 and vows().married == 1, talkNumber())
-  setVar(VAR_STATE, 0); setVar(VAR_TALKS, 0); setFlag(ISLAND_CHALET, false); setFlag(ISLAND_OWNED, false)
+  F.check(t .. ": the talks start over", awayNumber() == 0 and vows().goodbye == 4 and vows().married == 1, awayNumber())
+  setVar(VAR_STATE, 0); setVar(VAR_TALKS, 0); setVar(VAR_EXTRA, 0); setFlag(ISLAND_CHALET, false); setFlag(ISLAND_OWNED, false)
   setVar(VAR_PLAYER_PALETTE, usualLook)
   for i = 0, 7 do F.w8(F.sb2() + S.SaveBlock2.playerName + i, usual[i]) end
 end
@@ -812,6 +822,122 @@ scenario("egg", function(tag, gender)
       F.check(t .. ": the Eevee keeps them", mon.iv == egg.iv and mon.ev == egg.ev and mon.nature == egg.nature, mon.iv .. " / " .. mon.ev)
     end
   end
+end)
+
+-- COMPANION_TEXT_* of a kind: its first columns and the rest, in gCompanionMoreTexts.
+local MORE = 54 + 35
+local KINDS = {
+  friend = { 18, 4, MORE + 21, 8 }, special = { 22, 5, MORE + 29, 10 }, together = { 27, 5, MORE + 39, 10 },
+  married = { 54 + 8, 8, MORE + 49, 16 }, goodbye = { 54 + 16, 4, MORE + 65, 4 }, away = { 54 + 29, 4, MORE + 80, 8 },
+  night = { MORE + 88, 2, 0, 0 }, rain = { MORE + 90, 2, 0, 0 }, back = { MORE + 92, 2, 0, 0 },
+}
+-- Every line of a talk with the Hoenn companion, as { kind = position }.
+local function columnsOf(texts, who, count, first, seen, line)
+  for i = 0, count - 1 do if F.r32(texts + (who * count + i) * 4) == line then seen[first + i] = true end end
+end
+local function listen(tag, gender)
+  local who, seen, last, back = gender * 4, {}, nil, false
+  F.press("A", 2)
+  for _ = 1, 1500 do
+    F.idle(2)
+    local line = F.r32(S.sGlobalScriptContext + SCRIPT_DATA)
+    if line ~= last then
+      last = line
+      columnsOf(S.gCompanionTexts, who, 54, 0, seen, line)
+      columnsOf(S.gCompanionWeddingTexts, who, 35, 54, seen, line)
+      columnsOf(S.gCompanionMoreTexts, who, 94, MORE, seen, line)
+    end
+    if hasControl() then back = true; break end
+    F.press("B", 1)
+  end
+  if not back then F.check(tag .. ": the talk ends", false, where()) end
+  local out = {}
+  for name, k in pairs(KINDS) do
+    for c in pairs(seen) do
+      if c >= k[1] and c < k[1] + k[2] then out[name] = c - k[1] elseif c >= k[3] and c < k[3] + k[4] then out[name] = k[2] + c - k[3] end
+    end
+  end
+  return out
+end
+-- Collects `kind` in the talks of `total` meetings around the regions, and checks that none comes back early.
+local function collect(t, gender, kind, total, minDays, maxDays)
+  local list, had, repeated, days = {}, {}, nil, {}
+  for k = 1, total do
+    local p = PLACES[1 + k % 2]
+    setVar(VAR_NEXT_DAY, 20 + k); visit(p)
+    local c = listen(t .. k, gender)[kind]
+    if c and had[c] and not repeated then repeated = k end
+    if c then had[c] = true; list[#list + 1] = c end
+    local d = var(VAR_NEXT_DAY) - today(); days[d] = true
+    if d < minDays or d > maxDays then F.check(t .. ": booked in time", false, d) end
+  end
+  F.check(t .. ": " .. total .. " talks and none repeated", #list == total and not repeated, #list .. ": " .. table.concat(list, ","))
+  local n = 0; for _ in pairs(days) do n = n + 1 end
+  F.check(t .. ": the wait goes from " .. minDays .. " to " .. maxDays .. " days", n == maxDays - minDays + 1, n)
+  return list
+end
+local function inOrder(list, n, steps) for k = 1, n do if list[k] % steps ~= (k - 1) % steps then return false end end; return true end
+scenario("rounds", function(tag, gender)
+  local list = collect(tag .. "_friend", gender, "friend", 12, 1, 3)
+  F.check(tag .. ": the first ones are the usual ones", inOrder(list, 12, 12))
+  setVar(VAR_NEXT_DAY, 40); visit(PLACES[2])
+  F.check(tag .. ": then they start over", listen(tag, gender).friend == 0)
+
+  setVar(VAR_STATE, 1 | 1 << 2); setVar(VAR_TALKS, 0); setVar(VAR_EXTRA, 0)
+  list = collect(tag .. "_special", gender, "special", 15, 2, 4)
+  F.check(tag .. ": the steps to the sunset keep their order", inOrder(list, 15, 5) and state().special == 5)
+  setVar(VAR_NEXT_DAY, 40); visit(PLACES[1])
+  F.check(tag .. ": then everyday talk", listen(tag, gender).friend == 0)
+
+  setVar(VAR_STATE, 1 | 1 << 2 | 3 << 8 | 1 << 14); setVar(VAR_TALKS, 0); setVar(VAR_EXTRA, 0)
+  for k = 1, 4 do setVar(VAR_NEXT_DAY, k); visit(PLACES[1 + k % 2]); listen(tag, gender) end
+  F.check(tag .. ": four talks as a couple are not enough", vows().ready == 0)
+  setVar(VAR_NEXT_DAY, 5); visit(PLACES[2]); listen(tag, gender)
+  F.check(tag .. ": the fifth one is", vows().ready == 1)
+  setVar(VAR_STATE, 1 | 1 << 2 | 3 << 8 | 1 << 14); setVar(VAR_TALKS, 0); setVar(VAR_EXTRA, 0)
+  list = collect(tag .. "_together", gender, "together", 15, 2, 4)
+  F.check(tag .. ": the steps to the proposal keep their order", inOrder(list, 15, 5))
+
+  setFlag(ISLAND_OWNED); setFlag(ISLAND_CHALET)
+  setVar(VAR_STATE, 1 | 1 << 2 | 1 << 14); setVar(VAR_TALKS, 1 << 15); setVar(VAR_EXTRA, 0)
+  collect(tag .. "_away", gender, "away", 12, 1, 3)
+
+  -- At home. `hour` 12 or 23; a day without seeing each other every `gap` days.
+  local rained
+  local function home(day, hour)
+    F.setLocalTime(hour, 0, day); setVar(VAR_NEXT_DAY, 60000)
+    local s = islandSpots()[1]
+    if not s then return {} end
+    local q = SPOTS[s]
+    warp({ "Spot", 101, q[1] }, q[3], q[4] + 1); F.face("Up")
+    local out = listen(tag .. day, gender)
+    if out.rain then rained = rained or day end
+    return out
+  end
+  setVar(VAR_STATE, 1 | 1 << 2 | 1 << 14); setVar(VAR_TALKS, 1 << 15); setVar(VAR_EXTRA, 0)
+  local had, n, early, day, byes, byeSeen = {}, 0, nil, 60, 0, {}
+  while n < 24 and day < 110 do
+    day = day + 1
+    local out = home(day, 12)
+    if out.night or out.back then F.check(tag .. ": no other moment by day", false, day) end
+    if out.goodbye and byes < 8 then byes = byes + 1; byeSeen[out.goodbye] = true end
+    if out.married then n = n + 1; if had[out.married] then early = early or n end; had[out.married] = true
+    elseif not out.rain then F.check(tag .. ": something to say at home", false, day) end
+  end
+  F.check(tag .. ": twenty-four talks at home and none repeated", n == 24 and not early, n .. " " .. tostring(early))
+  local kinds = 0; for _ in pairs(byeSeen) do kinds = kinds + 1 end
+  F.check(tag .. ": eight goodbyes", kinds == 8, kinds)
+  F.check(tag .. ": some day they talk about the rain", rained, rained)
+  if rained then
+    setDay(rained); warp(ISLAND, 47, 64); F.idle(120); F.shot(tag .. "_rain")
+    F.check(tag .. ": and it rains outside", F.r8(S.gWeather + CURR_WEATHER) == WEATHER_RAIN, F.r8(S.gWeather + CURR_WEATHER))
+  end
+  local nights = 0
+  for d = 1, 8 do if home(day + d, 23).night then nights = nights + 1 end end
+  F.check(tag .. ": some nights they say good night", nights >= 1 and nights < 8, nights)
+  F.check(tag .. ": three days away are not many", not home(day + 11, 12).back)
+  F.check(tag .. ": four are", home(day + 15, 12).back)
+  setFlag(ISLAND_OWNED, false); setFlag(ISLAND_CHALET, false)
 end)
 
 scenario("oldsave", function(tag, gender)

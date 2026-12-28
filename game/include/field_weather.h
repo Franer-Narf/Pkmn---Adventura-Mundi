@@ -230,6 +230,7 @@ bool8 Bubbles_Finish(void);
 u8 GetSavedWeather(void);
 void SetSavedWeather(u32 weather);
 void SetSavedWeatherFromCurrMapHeader(void);
+u32 GetWeatherOfTheDay(void);
 void SetWeather(u32 weather);
 bool32 ReclaimWeatherSprite(void);
 void DoCurrentWeather(void);

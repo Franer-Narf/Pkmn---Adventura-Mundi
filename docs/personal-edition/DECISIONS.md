@@ -177,6 +177,10 @@ Franer aprueba que el nivel de los entrenadores parta de la media de los tres Po
 
 Franer quiere llegar al nivel 100 cerca de la tercera Liga, acabar Johto cerca del 70 con solo lo obligatorio y poder cambiar de Pokémon durante la partida. Elige el 65 % de la experiencia en líderes, Ligas, rivales y jefes, el 45 % con los demás entrenadores y el 30 % con salvajes, contando con el Amuleto Experiencia. Sustituye al 40 %, al 35 % y al 70 % y 25 % elegidos antes el mismo día. Decisión técnica: los combates con los ayudantes, Battle Net y las bases secretas cuentan como entrenadores normales, porque se repiten sin límite. [Informe](EXPERIENCIA.md)
 
+## 2.5 · Más encuentros y diálogos con los ayudantes
+
+El 28 de diciembre de 2026 Franer aprueba entera la propuesta de A06, A07, A08, A09 y A17: todos los textos, los nueve lugares de Hoenn, Kanto y Johto, la variable `0x40B8` y encuentros cada 1 a 3 días. Los mínimos para la pulsera y la petición no suben, Israel no entra en el romance y quien ya tenga pareja la conserva. Las frases que escribió para «censurado» y «censurada» entran como las aprobó. Los besos y las frases de deseo quedan para después de la boda. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
 ## Encuentros con los ayudantes de los profesores
 
 Franer aprueba el guion y las reglas: encuentros cada 2 a 7 días del juego con los tres ayudantes, romance solo con quien reciba la Pulsera Gemela, sin atardecer si no se entrega, y presencia al azar pero frecuente en la isla cuando son pareja. Decisiones técnicas: dos de cada tres días en la isla, dos de cada tres encuentros con la pareja, combates amistosos que curan al equipo si se pierden, y una invitación al despedirse que dice dónde es el atardecer. Después Franer pide que la pareja pueda estar también dentro de la casa. Se eligen la cocina, la chimenea y el estudio. [Informe](AYUDANTES.md)

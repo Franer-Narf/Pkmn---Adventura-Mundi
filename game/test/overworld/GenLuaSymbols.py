@@ -51,7 +51,8 @@ WANT = [
     "gSprites", "sSpritePaletteTags", "sOamDummyIndex",
     # Companions.lua: whether the sunset light is on.
     # BagKeepsLight.lua: the animation table the bag used to write past.
-    "gComfyAnims", "sSunset", "gRivalFranerTexts", "gRivalAriTexts", "EggHatch", "RivalVariant_ScrGiveEgg",
+    "gComfyAnims", "sSunset", "gRivalFranerTexts", "gRivalAriTexts", "EggHatch",
+    "gCompanionTexts", "gCompanionWeddingTexts", "gCompanionMoreTexts", "RivalVariant_ScrGiveEgg",
     # The heap. Alloc/AllocZeroed FATAL on exhaustion (src/malloc.c:209/226) and InitWindows
     # fatals at window.c:51 when its buffer alloc fails, so "is the heap draining as you play"
     # is the measurable form of the most plausible overworld red screen.

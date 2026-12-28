@@ -1315,174 +1315,189 @@ Rival_Text_Ari_Name::
 	.string "ARI$"
 
 Rival_Text_Ari_GreetRoute104::
-	.string "ARI: {PLAYER}! I come to this beach to\n"
-	.string "count WINGULL. I always lose count.$"
+	.string "ARI: {PLAYER}! I'm drawing the beach.\n"
+	.string "The WINGULL won't sit still!\l"
+	.string "That one's got six wings already.$"
 
 Rival_Text_Ari_GreetVerdanturf::
-	.string "ARI: {PLAYER}! Isn't the air nice here?\n"
-	.string "It's thanks to the wind.$"
+	.string "ARI: {PLAYER}! Breathe in! It smells of\n"
+	.string "flowers. I'm going to write a chapter\l"
+	.string "just about this air.$"
 
 Rival_Text_Ari_GreetDewford::
-	.string "ARI: {PLAYER}! I've got sand even in my\n"
-	.string "BAG, but it was worth it.$"
+	.string "ARI: {PLAYER}! There's sand in my\n"
+	.string "notebook! Now it crunches when I turn\l"
+	.string "the page. I love it!$"
 
 Rival_Text_Ari_GreetMossdeep::
-	.string "ARI: {PLAYER}! They say this is the\n"
-	.string "best city for seeing shooting stars.$"
+	.string "ARI: {PLAYER}! You can see shooting\n"
+	.string "stars from here! I've already got\l"
+	.string "three wishes ready. Two are cookies.$"
 
 Rival_Text_Ari_GreetRoute1::
-	.string "ARI: {PLAYER}! This route reminds me of\n"
-	.string "the one next to home.$"
+	.string "ARI: {PLAYER}! This is where so many\n"
+	.string "stories begin! I came to see if I could\l"
+	.string "catch one.$"
 
 Rival_Text_Ari_GreetRoute25::
-	.string "ARI: {PLAYER}! The view from this cape\n"
-	.string "is beautiful, isn't it?$"
+	.string "ARI: {PLAYER}! What a view!\n"
+	.string "I've been here an hour, and I've only\l"
+	.string "written “wow.”$"
 
 Rival_Text_Ari_GreetCinnabar::
-	.string "ARI: {PLAYER}! I came to see the\n"
-	.string "volcano. From a distance, of course.$"
+	.string "ARI: {PLAYER}! I'm drawing the volcano.\n"
+	.string "I gave it a smile, just in case it\l"
+	.string "gets angry.$"
 
 Rival_Text_Ari_GreetTreasureBeach::
-	.string "ARI: {PLAYER}! Help me look for shells.\n"
-	.string "The prettiest one is for you.$"
+	.string "ARI: {PLAYER}! They say there's treasure\n"
+	.string "here! I've found a shell and half a\l"
+	.string "sock. It's a start!$"
 
 Rival_Text_Ari_GreetRoute30::
-	.string "ARI: {PLAYER}! I stopped for a snack.\n"
-	.string "Do you want half?$"
+	.string "ARI: {PLAYER}! I stopped to write, and I\n"
+	.string "ate my snack. Then I ate tomorrow's.\l"
+	.string "Got any left?$"
 
 Rival_Text_Ari_GreetNationalPark::
-	.string "ARI: {PLAYER}! I love this park. I could\n"
-	.string "stay here all day.$"
+	.string "ARI: {PLAYER}! I've picked the best\n"
+	.string "bench! You can see the fountain, the\l"
+	.string "flowers and you coming.$"
 
 Rival_Text_Ari_GreetAzalea::
-	.string "ARI: {PLAYER}! They make POKé BALLS by\n"
-	.string "hand in this town. By hand!$"
+	.string "ARI: {PLAYER}! There's a SLOWPOKE posing\n"
+	.string "for me. It hasn't moved in an hour.\l"
+	.string "It's my best model!$"
 
 Rival_Text_Ari_GreetRoute39::
-	.string "ARI: {PLAYER}! There are MILTANK at\n"
-	.string "the farm. They let me pet one!$"
+	.string "ARI: {PLAYER}! A MILTANK licked\n"
+	.string "my notebook! I'm not erasing it.\l"
+	.string "It's a guest signature!$"
 
 Rival_Text_Ari_GreetIsland1::
-	.string "ARI: {PLAYER}! I came to draw the sea.\n"
-	.string "It turns out better when you're here.$"
+	.string "ARI: {PLAYER}! What an island! I want\n"
+	.string "to draw it all! I'll start with you.\l"
+	.string "Stay right there.$"
 
 Rival_Text_Ari_GreetIsland2::
-	.string "ARI: You're back! I was saving you a\n"
-	.string "spot in the shade.$"
+	.string "ARI: You're back! I've saved you some\n"
+	.string "shade, a cookie and a blank page.$"
 
 Rival_Text_Ari_GreetIsland3::
-	.string "ARI: It's so nice here. All you can hear\n"
-	.string "are the waves… and me.$"
+	.string "ARI: Listen… Only the waves. … And me. I\n"
+	.string "can't keep quiet for this long! Hee-hee!$"
 
 Rival_Text_Ari_GreetHome1::
-	.string "ARI: I baked cookies! Yours are the\n"
-	.string "ones that aren't burnt.$"
+	.string "ARI: I baked cookies in the shape\n"
+	.string "of POKéMON! That one's a DITTO.\l"
+	.string "Well, they're all DITTO now.$"
 
 Rival_Text_Ari_GreetHome2::
-	.string "ARI: Come sit by the fireplace! I\n"
-	.string "saved you the best spot.$"
+	.string "ARI: Come by the fire! I've got a\n"
+	.string "blanket, a pencil and lots of things to\l"
+	.string "tell you!$"
 
 Rival_Text_Ari_GreetHome3::
-	.string "ARI: I was looking at your books. You\n"
-	.string "have one of Dad's! Have you read it?$"
+	.string "ARI: I put my first story on your\n"
+	.string "bookshelf. It's between two very\l"
+	.string "serious books. It looks great!$"
 
 Rival_Text_Ari_Friend1::
-	.string "ARI: Ever since you became CHAMPION,\n"
-	.string "our phone hasn't stopped ringing.\p"
-	.string "Everyone asks the same thing: “How\n"
-	.string "does he train?”\p"
-	.string "I tell them, “He's good to his POKéMON.\n"
-	.string "That's the trick.”$"
+	.string "ARI: I filled a whole page about you\n"
+	.string "winning the LEAGUE!\p"
+	.string "The phone wouldn't stop ringing\n"
+	.string "at home, so I had to write it in\l"
+	.string "the kitchen.\p"
+	.string "It has a stain. It's tomato.\n"
+	.string "It looks very dramatic!$"
 
 Rival_Text_Ari_Friend2::
-	.string "ARI: I'm writing down where each\n"
-	.string "POKéMON sleeps.\p"
-	.string "Yesterday I found a ZIGZAGOON curled\n"
-	.string "up in a ball. I watched it for a while\l"
-	.string "without a sound.\p"
-	.string "You would have loved it.$"
+	.string "ARI: {PLAYER}! I was writing this\n"
+	.string "chapter, and something was missing.\p"
+	.string "… Done! I put you right there, next to\n"
+	.string "the tree.\p"
+	.string "You came out a bit bald.$"
 
 Rival_Text_Ari_Friend3::
-	.string "ARI: You know, during our journey,\n"
-	.string "people told me about you in every\l"
-	.string "city.\p"
-	.string "I always got there a day late and\n"
-	.string "heard all about your GYM battle.\p"
-	.string "It was like reading your adventure.$"
+	.string "ARI: {PLAYER}! I wrote a character who's\n"
+	.string "a lot like you.\p"
+	.string "He's brave, he's smart, and he makes my\n"
+	.string "heart flutter.$"
 
 Rival_Text_Ari_Friend4::
-	.string "ARI: I've seen so many POKéMON that\n"
-	.string "we don't have back home.\p"
-	.string "I draw them in a notebook to show you.\p"
-	.string "Don't laugh, okay? My PSYDUCK came\n"
-	.string "out a bit funny.$"
+	.string "ARI: Shall I read you what I have\n"
+	.string "so far?\p"
+	.string "“Chapter one.”\p"
+	.string "… That's it! You showed up right then.$"
 
 Rival_Text_Ari_Special1::
-	.string "ARI: PROF. OAK asked why I smile so\n"
-	.string "much when I look at the map.\p"
-	.string "I told him I really like maps.\p"
-	.string "… … …\p"
-	.string "He didn't believe me.$"
+	.string "ARI: I've been trying to write with the\n"
+	.string "bracelet on.\p"
+	.string "It taps on the table. Tap, tap, tap.\p"
+	.string "And every time it taps, I think of you!\n"
+	.string "I haven't finished a single sentence!$"
 
 Rival_Text_Ari_Special2::
-	.string "ARI: Sometimes I miss LITTLEROOT. The\n"
-	.string "smell of the grass, my room…\p"
-	.string "I can see your window from mine. When\n"
-	.string "you're away, it's always dark.\p"
-	.string "I like it better when the light's on.$"
+	.string "ARI: When I'm far from home, I write\n"
+	.string "letters to my window.\p"
+	.string "Yes, to the window. It's the one that\n"
+	.string "can see yours.\p"
+	.string "I ask it if your light's on.$"
 
 Rival_Text_Ari_Special3::
-	.string "ARI: Seven… eight… Oh, hi! I was\n"
-	.string "counting the days since I last saw\l"
-	.string "you.\p"
-	.string "I mean… POKéMON! I was counting\n"
-	.string "POKéMON!$"
+	.string "ARI: I'm not blushing! It's the sun!\p"
+	.string "… Okay, there's no sun.\p"
+	.string "I was just reading a page with your\n"
+	.string "name on it, and you showed up!$"
 
 Rival_Text_Ari_Special4::
-	.string "ARI: The other day I found a lovely\n"
-	.string "place and thought of showing it to\l"
-	.string "you.\p"
-	.string "Now I've got twelve of them on my list.\p"
-	.string "We're going to need a lot of days!$"
+	.string "ARI: I have a list of places for you and\n"
+	.string "me to see.\p"
+	.string "I had to buy another notebook, just for\n"
+	.string "the list!\p"
+	.string "Is it all right if we start with number\n"
+	.string "one? And then the rest?$"
 
 Rival_Text_Ari_Special5::
-	.string "ARI: Dad says a good researcher knows\n"
-	.string "how to wait.\p"
-	.string "I'm good at waiting for POKéMON.\p"
-	.string "I'm not as good at waiting for you.$"
+	.string "ARI: There's a page I haven't let\n"
+	.string "anyone read.\p"
+	.string "… Not you, either! Not yet!\p"
+	.string "But soon, okay? I have to be a little\n"
+	.string "braver first.$"
 
 Rival_Text_Ari_Together1::
-	.string "ARI: Finally! I've been saving\n"
-	.string "something to tell you all day.\p"
-	.string "… … …\p"
-	.string "I saw you and forgot it! Oh, well. You\n"
-	.string "go first.$"
+	.string "ARI: Sweetheart! I've got so much to\n"
+	.string "tell you!\p"
+	.string "One thing's funny, another's pretty,\n"
+	.string "and the other's a secret.\p"
+	.string "Which one do you want first?\n"
+	.string "The secret? It's that I missed you!$"
 
 Rival_Text_Ari_Together2::
-	.string "ARI: Dad knows about us. He says he\n"
-	.string "knew from the day you moved in.\p"
-	.string "And he never told me!\p"
-	.string "That's not research. That's just being\n"
-	.string "nosy.$"
+	.string "ARI: Dad has read the last chapter.\n"
+	.string "The one about the sunset.\p"
+	.string "He cried! And then he corrected\n"
+	.string "a comma!\p"
+	.string "Both things on the same page!$"
 
 Rival_Text_Ari_Together3::
-	.string "ARI: I showed Dad my notebook. There\n"
-	.string "are more drawings of you than of\l"
-	.string "POKéMON.\p"
-	.string "He says it's very thorough work.$"
+	.string "ARI: I wrote three pages today.\n"
+	.string "I meant to write about the sea and\l"
+	.string "ended up writing about you.\p"
+	.string "The sea didn't mind!$"
 
 Rival_Text_Ari_Together4::
-	.string "ARI: Do you know the best part of you\n"
-	.string "traveling so much?\p"
-	.string "There's always a day when you come\n"
-	.string "back.$"
+	.string "ARI: I've discovered something.\n"
+	.string "When I'm on my way to see you, the road\l"
+	.string "feels so short.\p"
+	.string "And when I have to go back, it's so long!\n"
+	.string "And it's the same road!\p"
+	.string "I need to look into it. Will you come\n"
+	.string "with me?$"
 
 Rival_Text_Ari_Together5::
-	.string "ARI: I finished my sketchbook. The\n"
-	.string "last page is the two of us, looking at\l"
-	.string "the sea.\p"
-	.string "I'm starting a new one tomorrow. Will\n"
-	.string "you help me fill it?$"
+	.string "ARI: I love you, my Love. The wedding's\n"
+	.string "getting closer!$"
 
 Rival_Text_Ari_Congratulations::
 	.string "ARI: {STR_VAR_1} has a bracelet just\n"
