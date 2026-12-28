@@ -12,9 +12,34 @@ El 28 de diciembre de 2026 Franer fija los porcentajes sobre la experiencia orig
 
 No cambian el reparto, el Huevo Suerte y las demás bonificaciones, la opción de ×0,5 a ×2, el ajuste por nivel, el mínimo de un punto, los puntos de esfuerzo ni la partida guardada. Los valores siguen en `include/config/battle.h`.
 
-**Qué se nota.** Cada combate da entre un tercio y algo menos de la mitad que en la 2.4. La tabla de niveles al ganar cada Liga, más abajo, es de la 2.4 y no se ha recalculado. Como los rivales suben con el equipo, una estimación por proporción deja a un equipo fijo de seis, con juego normal y sin amuleto, cerca de 43, 61 y 75 en lugar de 65, 93 y 100. Hay que comprobarlo jugando.
+### CX-18 · Nivel medio al ganar cada Liga
 
-**Pruebas.** `test/battle/exp.c` pasa entero. Con el equipo a nivel 50, un Shuckle a 20 da 22 puntos a quien combate y 17 a quien mira, y uno a 80 da 460 y 345. Se comprueba también que una recompensa mayor que lo que falta completa el nivel 100. `AdventuraExperience.lua` espera ya los porcentajes nuevos. No se ha vuelto a ejecutar, porque hace falta un mGBA con Lua.
+Cada celda da las medias redondeadas tras Hoenn, Kanto y Johto, en ese orden. La proyección usa las reglas de la 2.5 a ×1. Cada combinación promedia 32 simulaciones. El amuleto empieza a contar en la Liga de Hoenn, después de la octava medalla.
+
+| Pokémon usados | Amuleto | Solo lo obligatorio | Combatiendo poco | Normal | Combatiendo todo |
+| --- | --- | --- | --- | --- | --- |
+| 6 | Sí | 33, 54, 68 | 51, 85, 100 | 70, 100, 100 | 85, 100, 100 |
+| 9 | Sí | 29, 46, 57 | 47, 73, 88 | 65, 98, 100 | 80, 100, 100 |
+| 12 | Sí | 26, 40, 50 | 43, 65, 78 | 60, 88, 100 | 74, 100, 100 |
+| 6 | No | 31, 46, 58 | 50, 74, 89 | 69, 99, 100 | 84, 100, 100 |
+| 9 | No | 28, 39, 48 | 46, 65, 76 | 64, 88, 100 | 79, 100, 100 |
+| 12 | No | 25, 35, 42 | 42, 58, 68 | 60, 80, 91 | 74, 97, 100 |
+
+**Cómo reproducirlo.** Después de `make modern -j8`, ejecutar `python3 test/overworld/ProjectLeagueExp.py` en `game/`. El programa lee las especies, las evoluciones, la curva de crecimiento medio rápido y los factores de nivel de la ROM inglesa. Usa los tres porcentajes del código, los equipos de dificultad normal, sus refuerzos y las clases de los guiones. Comprueba los dos repartos de Shuckle de `test/battle/exp.c` antes de calcular la tabla.
+
+**Supuestos de la proyección**
+
+- Se reconstruyeron 1.147 encuentros distintos a partir de los guiones. Hay 500 en Hoenn, 359 en Kanto y 291 en Johto, con parejas Rocket que se repiten entre regiones. Una pareja cuenta como un encuentro y aporta los dos equipos. La lista exacta de la simulación anterior no figura en el repositorio.
+- Se usa una variante por rival, el orden aproximado por nivel original y la Liga al final. Los combates clave y la mitad de los reclutas suman 56, 44 y 40 encuentros. En los cuatro escenarios se añade el 0, 30, 65 o 100 % del resto. Las capturas o victorias salvajes se intercalan al azar, con 107/170/250/360 en Hoenn y 0/75/160/260 en cada región siguiente. Se muestrean las tablas terrestres con los pesos de sus casillas y el escalado de ±30.
+- Se empieza con seis al nivel 5. Las incorporaciones llegan a la media del grupo durante los primeros dos tercios. Se sortean seis por combate y uno recibe la parte completa. Los demás reciben tres cuartos. Se aplican el amuleto si corresponde, el porcentaje, la diferencia de nivel y el punto adicional, con las divisiones enteras del juego. No se suponen bajas, intercambios, Huevo Suerte ni caramelos.
+- Son estimaciones. El orden, las rotaciones, la curva de crecimiento y el número de combates influyen en el resultado. Una proporción directa sobre los niveles de la 2.4 no reproduce el efecto de los refuerzos, sus evoluciones y la adaptación de los rivales al equipo.
+
+**Pruebas en mGBA.** `AdventuraExperience.lua` pasó en inglés y en español con partida nueva (20/20 en cada ROM) y copia v16 con `PW_EXP_PRIOR_SAVE=1` (21/21 en cada una). Incluye salvaje, entrenador ordinario, líder, evolución en reserva, huevo, caja y persistencia de ×2. Frente al mismo Caterpie, el participante y el compañero recibieron 7 y 5 a ×1, 13 y 10 a ×2 y 20 y 14 a ×2 con Amuleto Experiencia. Las pruebas usan copias desechables y combates preparados. No se jugó una campaña completa.
+
+| ROM de CX-18 | SHA-256 |
+| --- | --- |
+| Inglesa | `32d7ca892a3a16c7d2b31fa188aa727af54162c648fc80dd49bab0ea61e37b42` |
+| Española | `5ca557412f9c6df3e7d9ca235c61afd5ae0609c83edcc235a11b3459e3160d1b` |
 
 ## Base de cálculo anterior
 
