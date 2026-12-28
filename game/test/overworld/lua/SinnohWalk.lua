@@ -7,7 +7,9 @@ local S = require("symbols")
 local F = require("lib").new(S, "SinnohWalk")
 local T = require("sinnoh_recorrido")
 local KEYS = { U = "Up", D = "Down", L = "Left", R = "Right" }
-local TRAINER_BASE, SINNOH_TRAINERS = 1806, 640
+local TRAINER_BASE = 1806
+-- struct SinnohSave (include/global.h; los STATIC_ASSERT de src/load_save.c fijan su sitio)
+local SINNOH, TRAINER_FLAGS, OBSTACLE_BITS, END = 14752, 292, 372, 412
 
 local function at(m) return F.grp() == m.grp and F.mapn() == m.num end
 local function settle(test, frames)
@@ -78,9 +80,8 @@ F.run(function()
   local f = S.ScrCmd_createmon | 1
   F.runBytes({ 0x23, f & 255, f >> 8 & 255, f >> 16 & 255, f >> 24, 0, 6, 399 & 255, 399 >> 8, 20, 0, 0, 0, 0, 0, 0x02 })
   F.idle(10)
-  for id = TRAINER_BASE, TRAINER_BASE + SINNOH_TRAINERS - 1 do
-    if id < TRAINER_BASE + 32 then F.runBytes({ 0x61, id & 255, id >> 8, 0x02 }); F.idle(3) end
-  end
+  -- Todos los entrenadores vencidos, y los árboles de Corte y las rocas quitados: así se puede pasar.
+  for at = TRAINER_FLAGS, END - 1 do F.w8(F.sb1() + SINNOH + at, 255) end
   local first = T.maps[T.start[1]]
   F.check("se llega al primer mapa", warpTo(first, 255, T.start[2], T.start[3]))
   F.shot(first.name)
@@ -109,7 +110,10 @@ F.run(function()
         ok = settle(function() return isAt(p) end, 30)
         if ok then break end
         if not F.ow() or not at(T.maps[T.steps[math.max(i - 1, 1)][2]]) then ok = settle(function() return isAt(p) end, 300); break end
-        F.idle(30) -- Alguien está en medio
+        -- Alguien está en medio, o ha empezado una escena
+        local f = 0
+        repeat F.press("A", 2); F.idle(20); f = f + 1 until F.r8(S.sLockFieldControls) == 0 or f > 200
+        F.idle(20)
       end
     end
     if not ok then

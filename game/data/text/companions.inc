@@ -247,8 +247,8 @@ Companion_Text_May_GoodbyeTogether3::
 	.string "I love you.$"
 
 Companion_Text_May_SunsetIsland::
-	.string "MAY: {PLAYER}! The sailor brought me\n"
-	.string "here. Is this whole island really\l"
+	.string "MAY: {PLAYER}! I came by boat from\n"
+	.string "LILYCOVE. Is this whole island really\l"
 	.string "yours?$"
 
 Companion_Text_May_SunsetTown::
@@ -857,9 +857,9 @@ Companion_Text_Brendan_GreetIsland1::
 	.string "for an hour.$"
 
 Companion_Text_Brendan_GreetIsland2::
-	.string "BRENDAN: The sailor doesn't ask where\n"
-	.string "I'm going anymore. He sees me and sets\l"
-	.string "sail.$"
+	.string "BRENDAN: I took the wheel of your boat.\n"
+	.string "Well, I touched it. It's a very good\l"
+	.string "wheel.$"
 
 Companion_Text_Brendan_GreetIsland3::
 	.string "BRENDAN: There's nobody to beat here.\n"
@@ -1046,9 +1046,9 @@ Companion_Text_Brendan_GoodbyeTogether3::
 	.string "back anytime.$"
 
 Companion_Text_Brendan_SunsetIsland::
-	.string "BRENDAN: {PLAYER}! The sailor brought\n"
-	.string "me here. A whole island… And I used to\l"
-	.string "brag about my bike.$"
+	.string "BRENDAN: {PLAYER}! I came by boat from\n"
+	.string "LILYCOVE. A whole island…\l"
+	.string "And I used to brag about my bike.$"
 
 Companion_Text_Brendan_SunsetTown::
 	.string "BRENDAN: {PLAYER}! There you are. This\n"

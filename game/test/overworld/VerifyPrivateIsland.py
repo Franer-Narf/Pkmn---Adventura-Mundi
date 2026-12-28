@@ -256,9 +256,9 @@ def check_cut_tree():
 
 
 def companion_spots():
-    table = re.search(r"sIslandSpots\[\] =\n\{(.*?)\n\};", (ROOT / "src/companions.c").read_text(), re.S)[1]
+    table = re.search(r"sIslandSpots\[SPOTS_COUNT\] =\n\{(.*?)\n\};", (ROOT / "src/companions.c").read_text(), re.S)[1]
     return [(spot_map, local_id, int(x), int(y), int(elevation))
-            for spot_map, local_id, x, y, elevation in re.findall(r"\{(\w+), (\w+), (\d+), (\d+), (\d+)\}", table)]
+            for spot_map, local_id, x, y, elevation in re.findall(r"\{(\w+), (\w+), (\d+), (\d+), (\d+), OPENS_\w+, \w+\}", table)]
 
 
 def check_house(world):
@@ -327,7 +327,7 @@ def check_house(world):
                 "OBJ_EVENT_GFX_VAR_B", "Companion_EventScript_Talk", "FLAG_HIDE_COMPANION", "TRAINER_TYPE_NONE")
             spots = [(x, y) for spot_map, local_id, x, y, elevation in companion_spots()
                      if spot_map == map_id and local_id == companion["local_id"] and elevation == 3]
-            assert len(spots) == (2 if room == "ground" else 1) and spots[0] == (companion["x"], companion["y"])
+            assert len(spots) == (4 if room == "ground" else 2) and spots[0] == (companion["x"], companion["y"])
             for spot in spots:
                 assert spot in walk and set(neighbors(spot)) & walk
                 assert reachable(start, walk - {spot}) == walk - {spot}, (room, spot)
@@ -434,9 +434,9 @@ def main():
     assert location == (49, 9) and jirachi["elevation"] == land[location][0]
     assert reachable((45, 9), SUMMIT - {location}) == SUMMIT - {location}
     assert (companion["graphics_id"], companion["flag"]) == ("OBJ_EVENT_GFX_VAR_B", "FLAG_HIDE_COMPANION")
-    assert len(companion_spots()) == 6
+    assert len(companion_spots()) == 12
     spots = [spot[2:] for spot in companion_spots() if spot[:2] == (MAP, companion["local_id"])]
-    assert spots[0] == (companion["x"], companion["y"], companion["elevation"]) and len(spots) == 3
+    assert spots[0] == (companion["x"], companion["y"], companion["elevation"]) and len(spots) == 5
     assert all(land[x, y][0] == elevation and (x, y + 1) in land for x, y, elevation in spots)
     check_house(world)
     check_cut_tree()

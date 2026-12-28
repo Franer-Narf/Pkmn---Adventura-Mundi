@@ -28,7 +28,7 @@ Son personajes muy jóvenes. El guion se queda en el cariño, los nervios y las 
 4. **En Pueblo Primavera, tras la Liga de Kanto**, aparece el ayudante de Johto. Da un Cascabel Alivio y un paquete de mamá con la **Pulsera Gemela**.
 5. **La Pulsera Gemela** se ofrece durante un encuentro. El juego pregunta dos veces, porque no se puede cambiar de idea. Desde entonces, dos de cada tres encuentros son con esa persona, con cinco conversaciones propias en orden. Los otros dos ayudantes dan la enhorabuena.
 6. **El atardecer** queda disponible tras la Liga de Johto y tres de esas conversaciones. La persona invita al despedirse y espera en Villa Raíz y en el muelle de la isla. Se puede dejar para otro momento.
-7. **Desde entonces son pareja.** Pasa en la isla dos de cada tres días del juego, junto al muelle, al lago o delante de la casa. Si el chalet está comprado, también puede estar dentro: en la cocina, junto a la chimenea o en el estudio de la planta alta. Cada día está en un solo sitio, con un saludo propio de ese sitio, y los encuentros por las regiones continúan.
+7. **Desde entonces son pareja.** Pasa en la isla dos de cada tres días del juego, junto al muelle, en la playa, junto al lago o delante de la casa. Si el chalet está comprado, también puede estar dentro: en la cocina, junto a la chimenea, en el comedor o en el estudio. Cada día está en un solo sitio, con un saludo propio de ese sitio, y los encuentros por las regiones continúan.
 
 Si un regalo no cabe en la mochila, quien lo trae se queda en ese lugar hasta que se recoja.
 
@@ -56,7 +56,10 @@ Puntos A06, A07, A08, A09 y A17 de la 2.5. Franer aprobó la propuesta entera el
 - **Voces.** Cada ayudante conserva la suya. «censurada» deja de usar las frases de Aura: escribe y dibuja, es más alegre y tiene sus propios saludos.
 - **Tono.** Todo es cariño. Los besos y las frases de deseo solo aparecen después de la boda, que sucede «años después, ya mayores».
 
-Quedan para cuando estén sus mapas: seis lugares de Sinnoh y seis sitios de Regio y del chalet (playa, cima, huerto, comedor, sofá y dormitorio). Sus saludos ya están escritos. Maya y León tienen los textos escritos, pero aún no aparecen.
+- **Doce sitios en Regio, en vez de seis.** Con la [casa nueva](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco) se añaden la playa y el comedor, para cualquier pareja, y la cima, el huerto, el sofá y el dormitorio principal, solo para casados. La propuesta reservaba a los casados solo el dormitorio. Los otros tres se suman porque sus saludos hablan de la petición o de vivir juntos.
+- **Sin marinero en Regio.** Los textos que lo nombraban dicen ahora que la persona ha venido en barco desde Ciudad Calagua, o hablan del barco propio del jugador.
+
+Quedan para cuando estén sus mapas seis lugares de Sinnoh. Sus saludos ya están escritos. Maya y León tienen los textos escritos, pero aún no aparecen.
 
 **Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena, sus dibujos, sus equipos y sus trajes de boda, que Franer verá antes de que entren. Mientras tanto, sus columnas en `sGraphics`, `sWeddingGraphics` y `sBattles` solo guardan el sitio.
 
@@ -79,10 +82,15 @@ Cómo está hecho:
 | Prueba suelta con Maya o León como pareja, forzada desde fuera: cinco charlas de pareja, veinticuatro de casados, noche, lluvia, vuelta y ocho despedidas | 8/8 con cada uno | No repetida |
 | `check.py` y `widths.py` | | PASS, 704 textos nuevos, 32 reescritos y 320 de Maya y León |
 | `validate-host.py`, `VerifyPrivateIsland.py` y exclusión de Arceus | 45/45, PASS y PASS | PASS la última |
+| Con la casa nueva de Regio: `wedding`, que ahora pasa por los doce sitios, y `bracelet`, que comprueba que los cuatro de casados no salen antes | 300/300 y 138/138 con chico y con chica | 300/300 con chico y con chica, y 138/138 con chica |
+| También con Regio: los demás escenarios | `places`, `rounds`, `variant`, `gate`, `actions`, `nobody`, `egg`, `pallet`, `newbark` y `oldsave`, pasan | `places`, `rounds` y `variant`, pasan |
+| Prueba suelta: la pareja en el huerto con seis Pokémon paseando | Sin choques ni fallos de color | No repetida |
+| Casa, huerto y barco: `PrivateIslandHome`, con una partida guardada en el huerto antes de este cambio, y los otros diez recorridos | 151/151, y pasan todos | No repetidos |
+| `VerifyPrivateIsland.py`, `VerifyPrivateGarden.py`, `check.py`, `widths.py`, `ValidateTextWidth.py` y exclusión de Arceus | PASS | PASS |
 
 Sin comprobar: una partida real de una versión anterior, y la opinión de una persona sobre los textos dentro del juego.
 
-La ROM inglesa ocupa 23.186.344 B y la española 23.294.704 B. EWRAM 240.032 B e IWRAM 28.220 B, sin cambios.
+Con Regio y los primeros mapas de Sinnoh unidos, la ROM inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM.
 
 ## Versión con nombre propio
 
@@ -155,7 +163,7 @@ Es la de las dos versiones con nombre propio: una chica llamada «censurada» o 
 2. **En la cima** la pareja espera siempre, sin sorteo ni otros sitios en la isla. Los encuentros por las regiones continúan. «censurado» es quien pide matrimonio, lo lleve el jugador o no. El texto cuenta cómo se arrodilla y abre la cajita del anillo. Un no se puede pensar mejor las veces que haga falta.
 3. **La boda** es un paseo de la cámara por la iglesia, de la vidriera al último banco. Oficia un sacerdote, «censurada» y «censurado» van vestidos de boda y los bancos están llenos de gente. No hay ningún Pokémon.
 4. **Al terminar** se guarda la partida y se aparece en la planta baja de la casa, con la pareja al lado.
-5. **Casados**, la pareja vive en la isla: está allí todos los días, dentro de la casa, en el patio de delante, junto al lago o en el muelle. La primera charla del día sale de veinticuatro conversaciones, con ocho despedidas, que no se repiten hasta haberlas oído todas. Si se vuelve a hablar ese día, hay doce frases más en la casa y ocho fuera, y nunca sale la misma dos veces seguidas. También valen justo después de la boda.
+5. **Casados**, la pareja vive en la isla: está allí todos los días, en uno de los doce sitios de la casa, el huerto y la isla. La primera charla del día sale de veinticuatro conversaciones, con ocho despedidas, que no se repiten hasta haberlas oído todas. Si se vuelve a hablar ese día, hay doce frases más en la casa y ocho fuera, y nunca sale la misma dos veces seguidas. También valen justo después de la boda.
 6. **De viaje**, los encuentros por las regiones siguen llegando, como los demás, con doce conversaciones propias de casados.
 
 Cómo está hecho:
@@ -176,7 +184,7 @@ Cómo está hecho:
 
 - `src/companions.c` decide quién aparece. `Companions_OnMapLoad()` se ejecuta en cada carga de mapa, antes del guion del mapa y de crear los objetos. Los diálogos y las escenas están en `data/scripts/companions.inc` y `data/text/companions.inc`.
 - El encuentro se calcula con el número de identificación de la partida y el día, así que cargar otra vez no lo cambia.
-- Los seis sitios de la isla están en `sIslandSpots`, con su mapa. Los tres de la casa solo entran en el sorteo con el chalet comprado, y el atardecer sigue siendo siempre en el muelle.
+- Los doce sitios de la isla están en `sIslandSpots`, cada uno con su mapa, su saludo y desde cuándo se abre: siempre, con el chalet comprado o ya casados. El atardecer sigue siendo siempre en el muelle y la petición, en la cima. En el huerto, la persona espera junto a un bancal, fuera de la zona por donde pasean los Pokémon del equipo.
 - Un solo objeto por mapa, con el gráfico variable B. Pueblo Paleta usa también el C.
 - Diez entrenadores nuevos, del 1796 al 1805. El equipo de Aura y Bruno depende del inicial. Los niveles siguen el [escalado común](NIVEL_ENTRENADORES.md): un sorteo por entrenador, entre el 85 % y el 110 % de un nivel de referencia que sale de los dos Pokémon más fuertes del jugador.
 - El atardecer usa el tono de tarde que ya tenía el motor (`TIME_EVENING`), solo durante la escena.

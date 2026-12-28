@@ -15,7 +15,7 @@ from base import GAME, HERE
 
 sys.path.insert(0, str(GAME / "test/overworld"))
 from ValidateBorderTerrain import behaviour_values  # noqa: E402
-from ValidateReachability import DIRS, FOOT, Reach  # noqa: E402
+from ValidateReachability import DIRS, FOOT, Reach, elevation_after  # noqa: E402
 
 OUT = GAME / "test/overworld/lua/sinnoh_recorrido.lua"
 KEY = {"N": "U", "S": "D", "W": "L", "E": "R"}
@@ -33,7 +33,12 @@ def main():
     reach.locked = frozenset({"surf", "waterfall", "dive"})
     reach.maps_in = set(ident)
     # Nadie se aparta en el cálculo: las casillas con alguien se rodean.
-    reach.walls = {(d["id"], o["x"], o["y"]) for d in data.values() for o in d["object_events"]}
+    # Los árboles de Corte y las rocas de Golpe Roca no cuentan: la prueba los marca como ya quitados.
+    reach.walls = {(d["id"], o["x"], o["y"]) for d in data.values() for o in d["object_events"]
+                   if o["script"] not in ("EventScript_CutTree", "EventScript_RockSmash")}
+    # Al Camino de Bicis no se pasa a pie.
+    reach.walls |= {(d["id"], c["x"], c["y"]) for d in data.values() for c in d["coord_events"]
+                    if c.get("script", "").endswith("_SNBikeOnly")}
 
     ground = behaviour_values(str(GAME))
     arrow = {ground[f"MB_{n}_ARROW_WARP"]: KEY[n[0]] for n in ("NORTH", "SOUTH", "EAST", "WEST")}
@@ -44,10 +49,46 @@ def main():
             return "U"
         return arrow.get(reach.cells.base(mid, x, y)[2], "D")
 
+    # Escaleras de lado: al cruzarlas de este a oeste se anda en diagonal (GetSidewaysStairsCollision).
+    stair = {ground[f"MB_SIDEWAYS_STAIRS_{side}_SIDE{part}"]: (side, part)
+             for side in ("LEFT", "RIGHT") for part in ("", "_TOP", "_BOTTOM")}
+
+    def on_stairs(mid, x, y, d):
+        """None si no hay escalera de lado, () si no deja pasar y, si no, la casilla a la que se llega."""
+        there = reach.neighbour(mid, x, y, d)
+        if not there:
+            return None
+        before, after = reach.cells.base(mid, x, y)[2], reach.cells.base(*there)[2]
+        side, part = stair.get(before, (None, None))
+        to_side, to_part = stair.get(after, (None, None))
+        if side is None and to_side is None:
+            return None
+        if ((to_part == "_TOP" and d == {"LEFT": "E", "RIGHT": "W"}[to_side])
+                or (to_part == "_BOTTOM" and d in ({"LEFT": "W", "RIGHT": "E"}[to_side], "S"))
+                or (part == "_TOP" and d == "N") or (part != "_TOP" and to_part == "_TOP" and d == "S")
+                or (part != "_BOTTOM" and to_part == "_BOTTOM" and d == "N")):
+            return ()
+        if d in "NS":
+            return None
+        if to_part in ("", "_BOTTOM"):
+            kind = None if d == {"LEFT": "W", "RIGHT": "E"}[to_side] and before != after else to_side
+        else:
+            kind = side if side and d == {"LEFT": "W", "RIGHT": "E"}[side] and before != after else None
+        if kind is None:
+            return None
+        return reach.neighbour(*there, {("LEFT", "E"): "N", ("LEFT", "W"): "S", ("RIGHT", "W"): "N", ("RIGHT", "E"): "S"}[kind, d]) or ()
+
     def steps(state):
-        mid, x, y = state[:3]
+        mid, x, y, elev, mode = state
         warps = reach.warps.get(mid, {})
+        slopes = {d: on_stairs(mid, x, y, d) for d in DIRS}
+        changed = {reach.neighbour(mid, x, y, d) for d, to in slopes.items() if to is not None}
+        for d, to in slopes.items():
+            if to and to not in reach.walls:
+                yield to + (elevation_after(reach.cells.base(mid, x, y)[1], reach.cells.base(*to)[1], elev), mode), KEY[d]
         for nxt in reach.moves(state):
+            if nxt[:3] in changed:
+                continue
             key = next((KEY[d] for d in DIRS
                         if any(p and p == nxt[:3] for p in (reach.neighbour(mid, x, y, d),
                                                             two(reach, mid, x, y, d)))), None)
