@@ -200,10 +200,9 @@ PokemonMansion_Text_SNMExplain:
 	.string "switching a POKéMON.\p"
 	.string "And now…$"
 PokemonMansion_Text_SNMTarget:
-	.string "The 5-Maid Knockout Exact-Turn\n"
-	.string "Attack Challenge!\p"
-	.string "Today’s targeted number of turns is\n"
-	.string "{STR_VAR_1}! Would you like to try?$"
+	.string "The Five-Maid Challenge!\p"
+	.string "Can you defeat all five of us in\n"
+	.string "exactly {STR_VAR_1} turns today?$"
 PokemonMansion_Text_SNMNo:
 	.string "Oh, how disappointing… Please take\n"
 	.string "the challenge sometime.$"

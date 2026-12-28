@@ -6,8 +6,9 @@ Route218_West_EventScript_PtNpc1::
 	end
 
 Route218_West_Text_PtNpc1:
-	.string "Route 218 up ahead is a great fishing\n"
-	.string "hole that's almost unknown to people.$"
+	.string "There’s a great fishing spot here\n"
+	.string "on Route 218. Hardly anyone knows\l"
+	.string "about it!$"
 
 Route218_West_EventScript_SNScientist::
 	lockall

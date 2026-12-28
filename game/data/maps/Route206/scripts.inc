@@ -184,9 +184,9 @@ Route206_EventScript_PtNpc1::
 	end
 
 Route206_Text_PtNpc1:
-	.string "This is odd… I heard there were two\n"
-	.string "caves on Route 206.\p"
-	.string "But I can only find one entrance.$"
+	.string "That’s odd… I heard the cave on\n"
+	.string "Route 206 has two entrances.\p"
+	.string "But I can only find one.$"
 
 Route206_EventScript_PtSign1::
 	msgbox Route206_Text_PtSign1, MSGBOX_SIGN

@@ -101,8 +101,9 @@ Route206_North_EventScript_SNBikeOnly_End:
 	end
 
 Route206_North_EventScript_SNBikeOnly_Text:
-	.string "Cycling Road is only for Bicycles!\p"
-	.string "Please get on your Bicycle!$"
+	.string "You need a Bicycle to ride south\n"
+	.string "on Cycling Road.\p"
+	.string "Please hop on your Bicycle first!$"
 
 Route206_North_EventScript_SNGateGuard::
 	msgbox Route206_North_Text_SNGateGuard, MSGBOX_NPC

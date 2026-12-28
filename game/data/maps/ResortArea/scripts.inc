@@ -138,17 +138,15 @@ ResortArea_EventScript_SNSyndicate_Member:
 	end
 
 ResortArea_Text_SNSyndNo:
-	.string "This is the Ribbon Syndicate. Only\n"
-	.string "Trainers whose POKéMON have earned\l"
-	.string "at least ten Ribbons may join.\p"
-	.string "Oh, how I long to become a member of\n"
-	.string "the Ribbon Syndicate…$"
+	.string "Welcome to the Ribbon Syndicate!\p"
+	.string "To join, you need a POKéMON with\n"
+	.string "at least ten Ribbons in your party.$"
 
 ResortArea_Text_SNSyndYes:
-	.string "A member of the Ribbon Syndicate? You\n"
-	.string "are? Really?\p"
-	.string "How did you manage to collect so many\n"
-	.string "POKéMON Ribbons?$"
+	.string "Look at all those Ribbons on your\n"
+	.string "POKéMON!\p"
+	.string "Welcome to the Ribbon Syndicate!\n"
+	.string "Please come in!$"
 
 ResortArea_EventScript_SNPtACETRAINERF::
 	msgbox ResortArea_EventScript_SNPtACETRAINERF_Text, MSGBOX_NPC
