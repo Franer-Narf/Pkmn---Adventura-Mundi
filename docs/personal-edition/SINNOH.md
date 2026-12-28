@@ -172,6 +172,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-7 | `ff50a568` | 175 entradas con fuente y sin duplicados nuevos en ambos idiomas, rutas 201–230, check.py, make modern -j8 y exclusión EN/ES | Sin diálogos ni cambios en la ROM española. Se reutilizó la de CX-6 | repasado | ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B, IWRAM 28.228 B. Diferencias de topónimos en Peticiones |
 | CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
 | A01, A03, A05, A10 y A12 | `7c7dc5a6` a `bcaa6714` | [Informe](AJUSTES_2_5.md). Al unir: ROM EN y ES, 61 pruebas C con las del ejecutor, textos, anchos, exclusión, guiones, eventos e isla | `AdventuraExperience.lua` con los porcentajes nuevos (CX-18) | repasado | A10 queda en el 10, 20 y 30 % que fijó Franer, sin multiplicador final. ROM EN/ES 23.053.360/23.146.800 B y EWRAM 240.032 B, con la Bici Negra |
+| B01 a B04 | `f6ded074`, en `sinnoh-2.5-regalos` | [Informe](REGALOS_Y_EQUIPOS.md). ROM EN y ES, `RivalGifts.lua` 151/151 en las dos, pruebas C, textos, anchos y exclusión | Partida seguida desde el camión y partida real | Trabajo de Claude | Sin cambio de guardado. `RivalVariant_AddSignatureMons()` sirve para Sinnoh |
 
 ## 7. Peticiones a Claude
 

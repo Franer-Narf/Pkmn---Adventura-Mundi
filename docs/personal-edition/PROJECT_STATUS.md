@@ -1,3 +1,7 @@
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+B01 a B04 están hechos y probados en las dos ROM, en la rama `sinnoh-2.5-regalos`. Falta unirlos a `sinnoh-2.5` y que Franer los pruebe. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 A01, A03, A05, A10 y A12 están en `sinnoh-2.5`, revisadas y unidas desde `sinnoh-2.5-codex`. A10 queda con los [porcentajes definitivos](EXPERIENCIA.md) que fijó Franer el 28 de diciembre. [Informe y pruebas de la entrega](AJUSTES_2_5.md).

@@ -1,3 +1,7 @@
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+El guardado v17 no cambia de tamaño ni de posiciones. Se usan ocho marcas que estaban libres, de `0x38` a `0x3F`. En una partida anterior valen cero: no hay regalos iniciales, y la llamada del museo llega si ya se tiene la Medalla Dinamo. Sin comprobar con una partida real de la v16. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 Se mantiene la versión 17 y la carga de v16. La propiedad, el chalet, el viaje, la opción y la experiencia acumulada sobreviven a la recarga. La espera de Regio solo vive en EWRAM. Con una copia de la partida v16, guardar y continuar dejó 14 de 14 sectores válidos en cada ranura y la suma regional correcta. [Informe y pruebas](AJUSTES_2_5.md).

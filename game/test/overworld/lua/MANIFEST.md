@@ -5275,6 +5275,15 @@ save made before the map had its companion. The wedding runs with each of the th
 personal names, from the last talk as a couple to the talks once married. It reads flags, vars, objects and
 items, so it runs on both ROMs. `PW_COMP_ONLY=<text>` picks scenarios and `PW_COMP_WEDDING=1..5` a wedding.
 
+### `RivalGifts.lua`
+
+What the two personal names change besides the rival's look. The girl gets Lapras and three TMs at home and
+the Moon Stone from Birch, once, and what does not fit waits. The rival calls after the third Hoenn Leader,
+waits in the Oceanic Museum, gives a shiny Riolu to her or Latias to the boy, and leaves for good, also after
+saving in both slots. The starter, not Lapras, fights the rescue battle. It reads the real teams of the 18
+battles with each rival: two fixed Pokemon with 31 IVs and 85 EVs from the second one on. Other names get
+nothing. Measured **151/151** on both ROMs. `PW_GIFTS_ONLY=<text>` picks scenarios.
+
 ### `HikerColours.lua`
 
 The Hiker of Hoenn and Johto uses his own palette, with its colours, in eight maps, among them the
