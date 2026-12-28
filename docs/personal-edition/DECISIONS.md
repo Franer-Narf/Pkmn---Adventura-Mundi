@@ -32,6 +32,8 @@ Los apartados citados en la tabla corresponden a la parte 2 de [la guía de Sinn
 | S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
 | S-21 | En Regio, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
 | S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
+| S-23 | Las frases del jefe del Team Rocket dependen de lo que el jugador haya hecho en Kanto y Johto (apartado 3.5) | Aprobada |
+| S-24 | El cónyuge acude a veces a las instalaciones del Team Rocket y combate en dobles junto al jugador (apartado 3.6) | Aprobada |
 
 ## Boda con cualquier ayudante
 

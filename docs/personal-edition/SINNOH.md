@@ -1,6 +1,6 @@
 # Adventura Mundi 2.5: Sinnoh. Encargo para Codex
 
-Fecha: 27 de diciembre de 2026. Commit de partida: `ecb5a409`. Rama de Codex: `sinnoh-2.5-codex`.
+Fecha: 28 de diciembre de 2026. Ola 1 terminada y repasada. Toca la **ola 1B**. Rama de Codex: `sinnoh-2.5-codex`.
 
 Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los bloques **CX** y Claude, los bloques **CL**, que son los más delicados. La parte 1 dice cómo trabajar y qué hacer. La parte 2 es la guía técnica completa.
 
@@ -8,7 +8,7 @@ Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los b
 
 Franer puede pegar esto en Codex junto con este archivo:
 
-> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Haz solo los bloques CX de la ola 1, en orden, empezando por CX-1. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a la rama `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados a Claude ni empieces la ola 2 hasta que CL-3 y CL-4 consten como terminados en `docs/personal-edition/SINNOH.md`. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
+> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 1B, en orden, de CX-18 a CX-23. Un bloque cada vez: compila si toca, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2 ni empieces la ola 2 hasta que CL-3 y CL-4 consten como terminados en `docs/personal-edition/SINNOH.md`. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
 
 ---
 
@@ -16,7 +16,7 @@ Franer puede pegar esto en Codex junto con este archivo:
 
 ## 1. Normas
 
-1. Manda `AGENTS.md`. Las decisiones S-01 a S-22 de la parte 2 son posteriores y sustituyen a lo que las contradiga, también a la norma de «tres regiones».
+1. Manda `AGENTS.md`. Las decisiones S-01 a S-24 de la parte 2 son posteriores y sustituyen a lo que las contradiga, también a la norma de «tres regiones».
 2. Franer autoriza dos ramas para la versión 2.5, en lugar de la norma de usar solo `main`:
    - `sinnoh-2.5-codex` es la de Codex. Se crea desde `sinnoh-2.5`.
    - `sinnoh-2.5` es la de Claude. Ahí une cada bloque de Codex después de repasarlo.
@@ -39,6 +39,15 @@ Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «P
 - **Combates:** `src/battle_setup.c`, `src/battle_tower.c`, `include/constants/battle_partner.h`.
 - **Pokéathlon:** `src/pokeathlon.c` y sus guiones.
 
+**Otros trabajos en marcha para la 2.5.** Cada uno va en su rama. Codex tampoco toca estos archivos, para no chocar:
+
+- **Ari y Franer** (regalos y equipos): `data/text/rival_variant.inc`, `src/rival_variant.c`, `src/data/trainers.party` y los guiones de los rivales de Hoenn.
+- **Regio y el chalet:** los mapas `PrivateIsland_*`, `src/private_island.c` y `LilycoveCity_Harbor`.
+- **Romance y ayudantes:** los guiones y textos `Companion*` y `src/companions.c`.
+- **Pantalla de combate y Pokéathlon:** `src/battle_interface.c`, `graphics/battle_interface/` y el exterior del Pokéathlon.
+
+En `localization/es/*.tsv` solo se añaden las filas propias de cada bloque.
+
 Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_groups.json` y `data/layouts/layouts.json` también son de Claude. En la ola 2 pasan a Codex.
 
 ## 3. Reparto
@@ -54,8 +63,8 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 | CL-4 | Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan | CL-2 y CL-3 |
 | CL-5 | Cuarta región en el código: viajes, centros, equipo, medallas, Vuelo y Liga (5.5) | CL-4 |
 | CL-6 | Entrada: Torre Batalla, Israel, barcos y misión de la isla (6.3) | CL-5 |
-| CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4) | Guion aprobado y mapas |
-| CL-8 | Batallas por las instalaciones (4) | CL-7 |
+| CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5) | Guion aprobado y mapas |
+| CL-8 | Batallas por las instalaciones (4) y ayuda del cónyuge (3.6) | CL-7 |
 | CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
 | CL-10 | Campaña automática de Sinnoh y revisión final | Todo lo anterior |
 
@@ -80,14 +89,45 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 - La pareja se calcula contando los días del juego que no son domingo. Cada uno de esos días entra una familia y sale otra. No se guarda nada nuevo.
 - Casos que probar: los siete días de la semana, el paso del sábado al lunes, que cada familia salga en algún momento en la pradera y un solo Pokémon a la vista, también bajo el agua.
 
+### Codex, ola 1B. Se puede empezar ya
+
+Preparan la ola 2 sin tocar mapas ni guiones del juego. Los resultados de CX-20 a CX-23 son tablas en `docs/personal-edition/sinnoh/`, y el programa de CL-3 las leerá al traer cada zona. Por eso las claves son siempre los nombres de la base, sin traducir ni cambiar.
+
+| Bloque | Qué hace | Termina cuando |
+| --- | --- | --- |
+| CX-18 | Comprueba en mGBA la experiencia nueva (10, 20 y 30 %) y repite la tabla de niveles al ganar cada Liga de `EXPERIENCIA.md`, con y sin amuleto | `AdventuraExperience.lua` pasa en las dos ROM y la tabla está recalculada con las fórmulas del juego. No se cambia ningún porcentaje |
+| CX-19 | Crea en el código la Pokédex de Sinnoh a partir de `pokedex.tsv`: orden, conversión con la nacional y recuento de vistos y atrapados. No se enseña al jugador hasta CL-5 | Una prueba en C recorre las 204 entradas en los dos sentidos y comprueba que Manaphy no cuenta como obligatoria. La Pokédex de las otras regiones no cambia |
+| CX-20 | Ficha de cada una de las 14 casetas que se quitan (6.2). Va a `casetas.tsv` | Cada ficha tiene los dos mapas, las casillas que se abren, si coinciden desnivel y gráficos, quién hay dentro, qué pide para pasar y dónde se recoloca cada persona |
+| CX-21 | Lista de los 526 entrenadores de la base. Va a `entrenadores.tsv` | Cada fila tiene el nombre interno, el mapa, la clase, el dibujo, la música y el equipo, y propone la clase del Team Rocket para los del Equipo Galaxia. Se señalan las especies posteriores a la cuarta generación o excluidas, con sustituto, y los dibujos que faltan |
+| CX-22 | Lista de lo que se entrega en la base: objetos del suelo y ocultos, regalos, tiendas, bayas y Pokémon regalados o cambiados. Va a `objetos.tsv` | Cada fila dice si el objeto existe en el juego y propone un sustituto para tablas, orbes, megapiedras y todo lo posterior a la cuarta generación o ligado a los siete excluidos. Incluye una propuesta de obtención para Riolu, Spiritomb, Cranidos y Shieldon |
+| CX-23 | Prepara los textos de Sinnoh en los dos idiomas, una zona por commit. Van a `textos/<zona>.tsv` | Cada zona cumple las normas de abajo |
+
+**Detalles de CX-19**
+
+- Cambia `include/constants/pokedex.h`, `src/pokedex.c`, las conversiones de `src/pokemon.c` y los archivos de datos de la Pokédex. No hacen falta marcas ni espacio en la partida, porque vistos y atrapados son los de la nacional.
+- Si algo pide un archivo reservado, se anota en «Peticiones a Claude».
+
+**Detalles de CX-21 y CX-22**
+
+- Son inventarios con propuestas. No se añade ningún entrenador, dibujo ni objeto al juego.
+- Cada dibujo que falte lleva la autoría que ya consta en `autoria_graficos.tsv`, o «sin comprobar».
+
+**Detalles de CX-23**
+
+- Orden de las zonas: de Pueblo Hojaverde a Ciudad Jubileo, oeste, centro, este, norte, Liga y Zona de Batalla. La primera es la que antes hace falta, porque la usa CL-4.
+- Columnas: `mapa`, `etiqueta`, `ingles_base`, `ingles`, `espanol`, `estado` y `nota`. En `estado`, `listo`, `guion` o `quitar`.
+- `guion` es para las escenas del Equipo Galaxia, los lagos, Cintia, Helio, Israel, Serbal, León y Maya y todo lo que lea o cambie `VAR_SINNOH_STORY`. No se traducen: su guion lo escribe Claude y lo aprueba Franer.
+- `quitar` es para mitos, la creación, los siete excluidos y la bomba. Si la persona o el libro sigue haciendo falta, se propone otro texto en `ingles` y `espanol` y se deja `listo`.
+- Se conservan los códigos de control, los saltos y las variables. Valen las normas de `tools/localization/check.py`, el glosario y el tono de los textos en castellano que ya tiene el juego. El ancho se mide con las funciones de `widths.py`.
+
 ### Codex, ola 2. Cuando CL-3 y CL-4 estén terminados
 
 | Bloque | Qué hace |
 | --- | --- |
 | CX-9 | Trae el resto de los mapas con el programa de CL-3, una zona por commit: oeste, centro, este, norte, Liga y Zona de Batalla (6.1). Quedan fuera los 16 mapas del apartado 6.1 |
-| CX-10 | Quita las casetas de cada zona al traerla y recoloca a la gente que había dentro (6.2) |
+| CX-10 | Quita las casetas de cada zona al traerla con las fichas de CX-20 y recoloca a la gente que había dentro (6.2) |
 | CX-11 | Pone las tablas de Pokémon salvajes aprobadas de CX-3 y la música revisada |
-| CX-12 | Traduce los diálogos por zonas, cambia los esbirros del Equipo Galaxia por los del Team Rocket y quita los mitos y la bomba. No cambia `VAR_SINNOH_STORY` ni las marcas de la historia, que son de CL-7 |
+| CX-12 | Pone los textos preparados en CX-23 en las zonas ya traídas, cambia los esbirros del Equipo Galaxia por los del Team Rocket y quita los mitos y la bomba. No cambia `VAR_SINNOH_STORY` ni las marcas de la historia, que son de CL-7 |
 
 ### Codex, ola 3. Cuando CL-5 esté terminado
 
@@ -131,6 +171,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-6 | `1c7e884d` | make modern -j8 y ES --play, exclusión EN/ES, AuditGenerationCap, AuditPokedex 475/475, VerifyPrivateIsland, 7/7 pruebas C en mGBA (36 días y límite visible), Surf y pesca idénticos | Sin recorrido manual ni partida real | repasado | [Rotación](sinnoh/isla.md). ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B (+76), IWRAM 28.228 B. Sin cambios de guardado |
 | CX-7 | `ff50a568` | 175 entradas con fuente y sin duplicados nuevos en ambos idiomas, rutas 201–230, check.py, make modern -j8 y exclusión EN/ES | Sin diálogos ni cambios en la ROM española. Se reutilizó la de CX-6 | repasado | ROM EN/ES 22.930.600/23.024.144 B, EWRAM 240.024 B, IWRAM 28.228 B. Diferencias de topónimos en Peticiones |
 | CX-8 | `e8f87d4a` | 47 pistas por metadatos, 43 conjuntos de 403 mapas, 580 gráficos, 151 archivos de código y datos. Enlaces locales y dos borradores verificados | Permisos y atribuciones individuales indicados como sin comprobar · solo documentación (§4) | repasado | Sin cambios en ROM, RAM ni guardado |
+| A01, A03, A05, A10 y A12 | `7c7dc5a6` a `bcaa6714` | [Informe](AJUSTES_2_5.md). Al unir: ROM EN y ES, 61 pruebas C con las del ejecutor, textos, anchos, exclusión, guiones, eventos e isla | `AdventuraExperience.lua` con los porcentajes nuevos (CX-18) | repasado | A10 queda en el 10, 20 y 30 % que fijó Franer, sin multiplicador final. ROM EN/ES 23.053.360/23.146.800 B y EWRAM 240.032 B, con la Bici Negra |
 
 ## 7. Peticiones a Claude
 
@@ -140,7 +181,7 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 
 **Repaso de CX-1 a CX-8.** Comprobado de nuevo: 98 huecos contra `wild_encounters.json`, los 130 mapas contra la base, las tablas de tierra de los 128 mapas con datos de Platino, las 204 entradas de la Pokédex y los 109 nombres de lugar de PKHeX. Sin diferencias. La isla no se ha recorrido a mano.
 
-**Pendiente para Codex.** La ola 2 espera a CL-3 y CL-4.
+**Pendiente para Codex.** La ola 1B. La ola 2 espera a CL-3 y CL-4.
 
 ---
 
@@ -198,6 +239,8 @@ Las decisiones aprobadas mandan sobre el resto del documento. Las propuestas se 
 | S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
 | S-21 | En Regio, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
 | S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
+| S-23 | Las frases del jefe del Team Rocket dependen de lo que el jugador haya hecho en Kanto y Johto (apartado 3.5) | Aprobada |
+| S-24 | El cónyuge acude a veces a las instalaciones del Team Rocket y combate en dobles junto al jugador (apartado 3.6) | Aprobada |
 
 La norma actual del proyecto limita el juego a tres regiones. La cambia el bloque CX-1.
 
@@ -269,6 +312,29 @@ El Team Rocket ocupa los lagos para llevarse sus Pokémon raros, los iniciales d
 - Los libros de mitos de la biblioteca. En su lugar, libros sobre la fauna y las rutas de Sinnoh.
 
 Al terminar, los iniciales siguen saliendo en los lagos (apartado 7.3).
+
+### 3.5 El jefe recuerda Kanto y Johto
+
+- Si el Team Rocket no ha caído en ninguna de las dos regiones, el jefe actúa con normalidad y habla de sus planes.
+- Si ha caído en las dos, a veces arenga a sus esbirros para recuperar su antigua «gloria» y traer de vuelta a Giovanni.
+- Si solo ha caído en una, el anexo propone una mención breve a esa derrota. Falta que Franer lo confirme.
+- Solo cambian las frases. Giovanni no aparece. Se consulta la derrota real del Team Rocket en cada región, no las medallas ni la Liga.
+
+### 3.6 El cónyuge ayuda contra el Team Rocket
+
+- Solo si el jugador está casado, y no siempre. Se puede rechazar la ayuda sin perder nada.
+- Se combate en dobles con un equipo prestado de dos Pokémon:
+
+| Cónyuge | Primer Pokémon | Segundo Pokémon |
+| --- | --- | --- |
+| Ari | Latias | Lapras |
+| Franer | Latios | Latias |
+| Los demás | Latios si es hombre, Latias si es mujer | Eevee o una de sus siete evoluciones, al azar |
+
+- El Eevee se sortea una vez por instalación y no cambia al guardar y cargar.
+- Mientras dura la misión cura tres veces al equipo entero. Al hablar ofrece la cura y dice cuántas quedan. Cuando se acaban, pide que se vaya con cuidado.
+- La ayuda no da premios nuevos ni cambia los del lugar. Los Pokémon del cónyuge no se pueden atrapar, recibir ni retirar.
+- No coincide con las escenas en las que ya ayudan Aqua, Magma, León o Maya.
 
 ## 4. Batallas por las instalaciones
 
