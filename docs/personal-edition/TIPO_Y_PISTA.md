@@ -1,6 +1,6 @@
 # Tipo en los combates y pista del Pokéathlon (A11 y A02)
 
-Versión 2.5, 28 de diciembre de 2026. Pendiente de que Franer apruebe el aspecto.
+Versión 2.5. Franer aprueba el aspecto de los dos el 28 de diciembre de 2026: «Ambas aprobadas, perfecto.»
 
 ## A11. Tipo junto al nivel
 

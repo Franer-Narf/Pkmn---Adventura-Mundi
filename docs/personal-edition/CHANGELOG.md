@@ -1,6 +1,6 @@
 ## 2.5 · Tipo en los combates y pista del Pokéathlon
 
-Pendiente de que Franer apruebe el aspecto. Al elegir un ataque, los iconos de tipo ya no quedan detrás de la barra del Pokémon: van en la línea del nombre, pegados al nivel. Además se ven enteros. Frente a la Carpa Pokéathlon, las tres calles de la entrada quedan centradas con la puerta. No cambia el guardado. [Informe y pruebas](TIPO_Y_PISTA.md)
+Aspecto aprobado por Franer. Al elegir un ataque, los iconos de tipo ya no quedan detrás de la barra del Pokémon: van en la línea del nombre, pegados al nivel. Además se ven enteros. Frente a la Carpa Pokéathlon, las tres calles de la entrada quedan centradas con la puerta. No cambia el guardado. [Informe y pruebas](TIPO_Y_PISTA.md)
 
 ## 2.5 — Bicicletas
 
