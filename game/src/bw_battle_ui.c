@@ -1454,13 +1454,11 @@ static void BattleUI_DisplayZMoveBox(enum BattlerId battler, struct ChooseMoveSt
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 
-static void BattleUI_UpdateHealthboxLvlText(u32 spriteId, struct Pokemon *mon)
-{
-    struct Sprite *sprite = &gSprites[spriteId];
-    u32 spriteId2 = sprite->oam.affineParam;
-    struct Sprite *sprite2 = &gSprites[spriteId2];
-    u32 battler = sprite->hMain_Battler;
+#define BUI_LVL_FONT FONT_OUTLINED_NARROW
 
+// Gender and level, as shown at the right of the name. The nickname also goes through dst.
+static void BattleUI_BufferLvlText(u8 *dst, enum BattlerId battler, struct Pokemon *mon)
+{
     // Illusion disguises the name and gender, but never the actual level.
     u32 lvl = GetMonData(mon, MON_DATA_LEVEL);
     struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
@@ -1469,9 +1467,9 @@ static void BattleUI_UpdateHealthboxLvlText(u32 spriteId, struct Pokemon *mon)
     u32 species = GetMonData(mon, MON_DATA_SPECIES);
     u32 gender = GetMonGender(mon);
 
-    GetMonData(mon, MON_DATA_NICKNAME, gDisplayedStringBattle);
-    StringGet_Nickname(gDisplayedStringBattle);
-    if (((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && !StringCompare(gDisplayedStringBattle, GetSpeciesName(species)))
+    GetMonData(mon, MON_DATA_NICKNAME, dst);
+    StringGet_Nickname(dst);
+    if (((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && !StringCompare(dst, GetSpeciesName(species)))
      || (GetBattlerSide(battler) == B_SIDE_OPPONENT && IsGhostBattleWithoutScope()))
     {
         gender = 100;
@@ -1481,18 +1479,48 @@ static void BattleUI_UpdateHealthboxLvlText(u32 spriteId, struct Pokemon *mon)
     switch (gender)
     {
     case MON_MALE:
-        StringCopy(gDisplayedStringBattle, COMPOUND_STRING("{COLOR 11}♂"));
+        StringCopy(dst, COMPOUND_STRING("{COLOR 11}♂"));
         break;
     case MON_FEMALE:
-        StringCopy(gDisplayedStringBattle, COMPOUND_STRING("{COLOR 10}♀"));
+        StringCopy(dst, COMPOUND_STRING("{COLOR 10}♀"));
         break;
     default:
-        StringCopy(gDisplayedStringBattle, gText_EmptyString3);
+        StringCopy(dst, gText_EmptyString3);
         break;
     }
 
-    u8 *strbuf = StringAppend(gDisplayedStringBattle, COMPOUND_STRING("{COLOR 8}{LV_2}{COLOR 1}"));
+    u8 *strbuf = StringAppend(dst, COMPOUND_STRING("{COLOR 8}{LV_2}{COLOR 1}"));
     ConvertIntToDecimalStringN(strbuf, lvl, STR_CONV_MODE_LEFT_ALIGN, MAX_DIGITS(MAX_LEVEL));
+}
+
+// The level is aligned to the right, so its left edge depends on the text.
+static u32 BattleUI_GetLvlTextX(const u8 *text, enum BattlerId battler)
+{
+    u32 x = GetStringRightAlignXOffset(BUI_LVL_FONT, text, TILE_TO_PIXELS(4) - 1);
+
+    if (IsOnPlayerSide(battler))
+        x += TILE_TO_PIXELS(2) - 2;
+
+    return x;
+}
+
+// Left edge of the gender and level, from the left edge of the healthbox.
+u32 BattleUI_GetHealthboxLvlTextX(enum BattlerId battler)
+{
+    u8 text[32];
+
+    BattleUI_BufferLvlText(text, battler, GetBattlerMon(battler));
+    return TILE_TO_PIXELS(8) + BattleUI_GetLvlTextX(text, battler);
+}
+
+static void BattleUI_UpdateHealthboxLvlText(u32 spriteId, struct Pokemon *mon)
+{
+    struct Sprite *sprite = &gSprites[spriteId];
+    u32 spriteId2 = sprite->oam.affineParam;
+    struct Sprite *sprite2 = &gSprites[spriteId2];
+    u32 battler = sprite->hMain_Battler;
+
+    BattleUI_BufferLvlText(gDisplayedStringBattle, battler, mon);
 
     u32 data1 = sprite->data[1];
     u32 data2 = sprite2->data[1];
@@ -1500,15 +1528,14 @@ static void BattleUI_UpdateHealthboxLvlText(u32 spriteId, struct Pokemon *mon)
     sprite->data[1] = spriteId2;
     sprite2->data[1] = SPRITE_NONE;
 
-    u32 fontId = FONT_OUTLINED_NARROW;
     u32 x = 0;
     if (IsOnPlayerSide(battler))
         x += TILE_TO_PIXELS(2) - 2;
 
     FillSpriteRectColor(spriteId2, x, 0, TILE_TO_PIXELS(4), TILE_TO_PIXELS(2) - 2, 0);
 
-    x += GetStringRightAlignXOffset(fontId, gDisplayedStringBattle, TILE_TO_PIXELS(4) - 1);
-    BattleUI_AddSpriteTextPrinter(spriteId2, fontId, x, 0, BUI_TXTCLR_HBOX_NAME, gDisplayedStringBattle);
+    x = BattleUI_GetLvlTextX(gDisplayedStringBattle, battler);
+    BattleUI_AddSpriteTextPrinter(spriteId2, BUI_LVL_FONT, x, 0, BUI_TXTCLR_HBOX_NAME, gDisplayedStringBattle);
 
     sprite->data[1] = data1;
     sprite2->data[1] = data2;
@@ -1520,6 +1547,7 @@ static void BattleUI_UpdateHealthboxNickText(u32 spriteId, struct Pokemon *mon)
     u32 spriteId2 = sprite->oam.affineParam;
     struct Sprite *sprite2 = &gSprites[spriteId2];
     enum BattlerId battler = sprite->hMain_Battler;
+    u32 lvl = GetMonData(mon, MON_DATA_LEVEL);
 
     struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
     if (illusionMon != NULL)
@@ -1535,15 +1563,22 @@ static void BattleUI_UpdateHealthboxNickText(u32 spriteId, struct Pokemon *mon)
     sprite->data[1] = spriteId2;
     sprite2->data[1] = SPRITE_NONE;
 
-    u32 x;
+    u32 x, maxWidth;
     if (IsOnPlayerSide(battler))
+    {
+        // Leaves room for two type icons between the name and the level.
         x = TILE_TO_PIXELS(2);
+        maxWidth = (lvl >= 100) ? 45 : 50;
+    }
     else
+    {
         x = TILE_TO_PIXELS(1);
+        maxWidth = TILE_TO_PIXELS(7);
+    }
 
     FillSpriteRectColor(spriteId, x, 0, TILE_TO_PIXELS(7), TILE_TO_PIXELS(2) - 2, 0);
 
-    u32 fontId = GetFontIdToFit(gDisplayedStringBattle, FONT_OUTLINED, 0, TILE_TO_PIXELS(7));
+    u32 fontId = GetFontIdToFit(gDisplayedStringBattle, FONT_OUTLINED, 0, maxWidth);
     BattleUI_AddSpriteTextPrinter(spriteId, fontId, x, 0, BUI_TXTCLR_HBOX_NAME, gDisplayedStringBattle);
 
     sprite->data[1] = data1;
