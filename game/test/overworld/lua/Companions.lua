@@ -60,6 +60,7 @@ local PLACES = {
   { "Fallarbor", 0, 13, 4, 13 }, { "Pacifidlog", 0, 15, 4, 23, "Right" }, { "Fortree", 0, 4, 9, 8 },
   { "Lavender", 37, 4, 4, 9 }, { "Cerulean", 37, 3, 22, 9 }, { "Route12", 37, 30, 19, 49 },
   { "Ecruteak", 85, 0, 44, 30 }, { "Olivine", 87, 0, 18, 52 }, { "Cianwood", 89, 0, 18, 32 },
+  { "Floaroma", 102, 6, 10, 19 }, { "LakeVerity", 103, 0, 34, 37 },
 }
 local PALLET, NEW_BARK = { "Pallet", 37, 0, 12, 8 }, { "NewBark", 75, 0, 10, 11 }
 local LITTLEROOT, ISLAND = { "Littleroot", 0, 9, 10, 11 }, { "Island", 101, 0, 47, 63 }
