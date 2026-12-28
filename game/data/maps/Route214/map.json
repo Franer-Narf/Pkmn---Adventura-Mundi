@@ -350,7 +350,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 32,
+      "x": 31,
       "y": 40,
       "elevation": 3,
       "item": "ITEM_BIG_MUSHROOM",

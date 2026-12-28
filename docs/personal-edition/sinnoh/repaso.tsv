@@ -28,3 +28,24 @@ oeste	Route220	SIN CAMINO	Tramo marítimo entre las rutas 219 y 221	Conservar	Su
 oeste	Route221	SALTO	Se llega por la Ruta 220	Conservar	Surf
 oeste	EternaCity_GalacticBuilding_RotomsRoom	SALTO	Sala oculta tras la puerta secreta del edificio	Conservar	Acceso por evento
 oeste	ValleyWindoworks_Indoor	SALTO	Recluta en (21,80) delante de la puerta del Valle Eólico	Conservar	DoorGrunt
+este	PastoriaCity_GreatMarshGate	UNREACH	La persona del regalo está detrás de la pared izquierda	Mover a (3,4) a altura 3	obj 1 (1,4) PastoriaCity_GreatMarshGate_EventScript_PtNpc1
+este	Route213	SKY-ONLY	Claro cerrado por setos y barranco	Mover a (74,12) a altura 3	obj 25 (79,12) ITEM_PROTEIN
+este	Route214	UNREACH	Fondo de una roca de varias casillas	Mover a (31,40) a altura 3	bg (32,40) ITEM_BIG_MUSHROOM
+este	Route222	SKY-ONLY	La senda de altura 4 tras el árbol de Corte no enlaza con la de altura 3	Altura 0 en los escalones (62–63,6), antes del árbol	obj 17 (80,16) ITEM_CARBOS
+este	Route222	SKY-ONLY	Misma franja de hierba aislada sobre la valla	Enlace de (62,6) sin cambiar la hierba	bg (47,8) ITEM_ULTRA_BALL
+este	SunyshoreCity	SKY-ONLY	El borde del agua se busca desde el suelo de altura 3	Ajustar el objeto oculto a altura 3 en el mismo sitio	bg (33,20) ITEM_CARBOS
+este	SunyshoreCity	UNREACH	Roca al sur del faro tras dos filas sin paso	Mover a (62,49) a altura 4	bg (63,50) ITEM_MAGNET
+este	ValorLakefront	SKY-ONLY	Seto continuo entre el hotel y el claro	Abrir el seto en (36,48) con el suelo contiguo	obj 2 (35,47) ITEM_IRON
+este	ValorLakefront	SKY-ONLY	Segundo objeto del mismo claro	Mismo hueco, se conserva la marca independiente	obj 3 (35,50) ITEM_TM_PSYCHIC
+este	ValorLakefront	SKY-ONLY	Tercer objeto del mismo claro	Mismo hueco, se conserva la marca independiente	obj 7 (35,49) ITEM_TM85
+este	ValorLakefront	SKY-ONLY	Repisa al otro lado de una pared sin paso	Mover a (50,43) a altura 4	bg (52,43) ITEM_PP_UP
+este	GalacticHQ_3F	SALTO	Las escaleras entre los pisos 2, 3 y 4 apuntaban al suelo	Alinear las puertas con las escaleras y retirar su colisión	Se conservan los índices y destinos
+este	GreatMarsh	SALTO	El mostrador detiene al jugador hasta pagar	Conservar	SNCounter, entrada de pago en CX-24
+este	LakeValor	SALTO	El destino de la puerta se elige por guion	Conservar	setdynamicwarp en ValorLakefront. Escena de CL-7
+este	Route213_House2	SALTO	Bancal de la casa aislado de la calle del hotel	Escalones como los de la calle en (71–72,5)	Sin mover la puerta
+este	SunyshoreCity_House4	SALTO	Cuesta de barro en (63,32–34)	Conservar	Bici
+este	VeilstoneCity_GalacticWarehouse	SALTO	Se pisaba suelo normal en vez de la puerta del almacén	Entrada en (25,16) y retorno al almacén en el sótano	Se conserva SNBackDoor
+este	GalacticHQ_1F	SIN SALIDA	El ala de las escaleras no tiene vuelta por el segundo piso ni por el almacén	Corregir los regresos y liberar la escalera (21,13)	Se conserva SNHQLocked en la ciudad
+este	GalacticHQ_2F	SIN SALIDA	Los retornos a la primera planta estaban en suelo ordinario	Situarlos en (9,2), (24,2) y liberar (10,10)	Sin tocar las plataformas de teletransporte
+este	GalacticHQ_B1F	SIN SALIDA	La escalera de vuelta tenía choque	Quitar el choque de (13,2)	Mismo dibujo
+este	GalacticHQ_B2F	SIN SALIDA	El retorno al almacén en (4,16) cae fuera de la escalera	Colocarlo en (4,15)	Mismo destino
