@@ -14,6 +14,7 @@ sys.path.insert(0, str(GAME / "tools/localization"))
 import texts  # noqa: E402
 
 TABLES = GAME.parent / "docs/personal-edition/sinnoh/textos"
+SILENT = "…$"
 BLOCK = "sinnoh"  # localization/es/sinnoh.tsv
 # Los entrenadores conservan su nombre, como en las otras regiones, salvo estos.
 NAMES = {
@@ -50,16 +51,18 @@ def apply(maps, tidy):
             row = rows.get((name, text.key))
             if row is None:
                 continue
-            if row["estado"] != "listo":
+            if row["estado"] == "guion":
                 if text.text == tidy(row["ingles_base"]):
                     waiting.setdefault(name, []).append(text.key)
                 continue
-            english = tidy(row["ingles"])
+            # Lo que hay que quitar (mitos, la explosión) no llega al juego: se queda callado hasta CL-7.
+            silent = row["estado"] == "quitar"
+            english = SILENT if silent else tidy(row["ingles"])
             if text.text not in (tidy(row["ingles_base"]), english):
                 continue  # Cambiado a mano
             if text.text != english:
                 edits.append((*text.span, texts.asm_lines(english, "string")))
-            spanish.setdefault(text.id, (english, row["espanol"]))
+            spanish.setdefault(text.id, (english, SILENT if silent else row["espanol"]))
         for start, end, new in sorted(edits, reverse=True):
             body = body[:start] + new + body[end:]
         if edits:

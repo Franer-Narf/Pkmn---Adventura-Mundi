@@ -10,8 +10,7 @@ CanalaveCity_Library_F3_Text_PtNpc1_0:
 	.string "times are gathered together.$"
 
 CanalaveCity_Library_F3_Text_PtNpc1_1:
-	.string "W-was that an earthquake? I didn’t\n"
-	.string "imagine it?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_PtNpc1::
 	lock
@@ -31,9 +30,7 @@ CanalaveCity_Library_F3_Text_PtNpc2_0:
 	.string "I want to read…$"
 
 CanalaveCity_Library_F3_Text_PtNpc2_1:
-	.string "I’m feeling wobbly…\p"
-	.string "Even though the tremor has ended, my\n"
-	.string "knees still feel like jelly…$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_PtNpc2::
 	lock
@@ -109,9 +106,7 @@ CanalaveCity_Library_F3_EventScript_PtSign15::
 	end
 
 CanalaveCity_Library_F3_Text_PtSign15:
-	.string "On this floor, you will find many books\n"
-	.string "on the myths and legends of\p"
-	.string "the Sinnoh region.$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_PtSign16::
 	goto CanalaveCity_Library_F3_EventScript_SNBookTheOriginalStory
@@ -155,25 +150,13 @@ CanalaveCity_Library_F3_EventScript_SNBookHorrificMyth_Back:
 	end
 
 CanalaveCity_Library_F3_Text_SNAskReadHorrificMyth:
-	.string "This book is titled “A Horrific Myth.”\n"
-	.string "Want to read it?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNPutHorrificMythBack:
 	.string "{PLAYER} put the book back.$"
 
 CanalaveCity_Library_F3_Text_SNHorrificMyth:
-	.string "Look not into the POKéMON’s eyes.\p"
-	.string "In but an instant, you’ll have no\n"
-	.string "recollection of who you are.\p"
-	.string "Return home, but how? When there is\n"
-	.string "nothing to remember?\p"
-	.string "Dare not touch the POKéMON’s body.\p"
-	.string "In but three short days, all emotions\n"
-	.string "will drain away.\p"
-	.string "Above all, above all, harm not the\n"
-	.string "POKéMON.\p"
-	.string "In a scant five days, the offender will\n"
-	.string "grow immobile in entirety.$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_SNBookSinnohFolkStories::
 	lockall
@@ -265,24 +248,13 @@ CanalaveCity_Library_F3_EventScript_SNBookSinnohMyth_Back:
 	end
 
 CanalaveCity_Library_F3_Text_SNAskReadSinnohMyth:
-	.string "This book is titled “Sinnoh Myth.” Want\n"
-	.string "to read it?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNPutSinnohMythBack:
 	.string "{PLAYER} put the book back.$"
 
 CanalaveCity_Library_F3_Text_SNSinnohMyth:
-	.string "“Sinnoh Myth”\p"
-	.string "Betray not your anger, lest ??? will\n"
-	.string "come.\p"
-	.string "Weep not with sorrow, or ??? will draw\n"
-	.string "near.\p"
-	.string "When joy and enjoyment come natural\n"
-	.string "as the very air, that is happiness.\p"
-	.string "Let such be blessed by the hand of\n"
-	.string "Master ???.\p"
-	.string "Those words were spoken often as\n"
-	.string "customary.$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_SNBookSinnohRegionsMythology::
 	lockall
@@ -297,27 +269,13 @@ CanalaveCity_Library_F3_EventScript_SNBookSinnohRegionsMythology_Back:
 	end
 
 CanalaveCity_Library_F3_Text_SNAskReadSinnohRegionsMythology:
-	.string "This book is titled “Sinnoh Region’s\n"
-	.string "Mythology.” Want to read it?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNPutSinnohRegionsMythologyBack:
 	.string "{PLAYER} put the book back.$"
 
 CanalaveCity_Library_F3_Text_SNSinnohRegionsMythology:
-	.string "“Sinnoh Region’s Mythology”\p"
-	.string "Long ago, when Sinnoh had just been\n"
-	.string "made, POKéMON and humans led\p"
-	.string "separate lives.\p"
-	.string "That is not to say they did not help\n"
-	.string "each other. No, indeed they did.\p"
-	.string "They supplied each other with goods,\n"
-	.string "and supported each other.\p"
-	.string "A POKéMON proposed to the others to\n"
-	.string "always be ready to help humans.\p"
-	.string "It asked that POKéMON be ready to\n"
-	.string "appear before humans always.\p"
-	.string "Thus, to this day, POKéMON appear to us\n"
-	.string "if we venture into tall grass.$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_SNBookSinnohsMyth::
 	lockall
@@ -332,23 +290,13 @@ CanalaveCity_Library_F3_EventScript_SNBookSinnohsMyth_Back:
 	end
 
 CanalaveCity_Library_F3_Text_SNAskReadSinnohsMyth:
-	.string "This book is titled “Sinnoh’s Myth.”\n"
-	.string "Want to read it?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNPutSinnohsMythBack:
 	.string "{PLAYER} put the book back.$"
 
 CanalaveCity_Library_F3_Text_SNSinnohsMyth:
-	.string "“Sinnoh’s Myth”\p"
-	.string "Three POKéMON there were.\p"
-	.string "Into the lakes they dove. Deep, deep,\n"
-	.string "drawing no breath.\p"
-	.string "Deeper, deeper they dove. Into\n"
-	.string "suffocating depths they dove.\p"
-	.string "Deeper, then deepest they alight. From\n"
-	.string "the lake floor they rise.\p"
-	.string "Bearing with them the power to make\n"
-	.string "vast lands, they rise again.$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_SNBookTheOriginalStory::
 	lockall
@@ -367,37 +315,19 @@ CanalaveCity_Library_F3_EventScript_SNBookTheOriginalStory_Back:
 	end
 
 CanalaveCity_Library_F3_Text_SNAskReadTheOriginalStory:
-	.string "This ancient book is titled “The\n"
-	.string "Original Story.” Want to read it?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNPutTheOriginalStoryBack:
 	.string "{PLAYER} put the book back.$"
 
 CanalaveCity_Library_F3_Text_SNTheOriginalStory1:
-	.string "In the beginning, there was only a\n"
-	.string "churning turmoil of chaos.\p"
-	.string "At the heart of chaos, where all things\n"
-	.string "became one, appeared an Egg.\p"
-	.string "Having tumbled from the vortex, the\n"
-	.string "Egg gave rise to the Original One.\p"
-	.string "…Would you like to keep reading?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNTheOriginalStory2:
-	.string "From itself, two beings the Original\n"
-	.string "One did make.\p"
-	.string "Time started to spin. Space began to\n"
-	.string "expand.\p"
-	.string "From itself again, three living things\n"
-	.string "the Original One did make.\p"
-	.string "…Would you like to keep reading?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNTheOriginalStory3:
-	.string "The two beings wished, and from them,\n"
-	.string "matter came to be.\p"
-	.string "The three living things wished, and\n"
-	.string "from them, spirit came to be.\p"
-	.string "The world created, the Original One\n"
-	.string "took to unyielding sleep…$"
+	.string "…$"
 
 CanalaveCity_Library_F3_EventScript_SNBookVeilstonesMyth::
 	lockall
@@ -416,52 +346,16 @@ CanalaveCity_Library_F3_EventScript_SNBookVeilstonesMyth_Back:
 	end
 
 CanalaveCity_Library_F3_Text_SNAskReadVeilstonesMyth:
-	.string "This book is titled “Veilstone’s Myth.”\n"
-	.string "Want to read it?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNPutVeilstonesMythBack:
 	.string "{PLAYER} put the book back.$"
 
 CanalaveCity_Library_F3_Text_SNVeilstonesMyth1:
-	.string "“Veilstone’s Myth”\p"
-	.string "A young man, callow and foolish in\n"
-	.string "innocence, came to own a sword.\p"
-	.string "With it, he smote POKéMON, which gave\n"
-	.string "sustenance, with carefree abandon.\p"
-	.string "Those not taken as food, he discarded,\n"
-	.string "with no afterthought.\p"
-	.string "The following year, no POKéMON\n"
-	.string "appeared. Larders grew bare.\p"
-	.string "…Would you like to keep reading?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNVeilstonesMyth2:
-	.string "The young man, seeking the missing\n"
-	.string "POKéMON, journeyed afar.\p"
-	.string "Long did he search. And far and wide,\n"
-	.string "too, until one he did find.\p"
-	.string "Asked he, “Why do you hide?” To which\n"
-	.string "the POKéMON replied…\p"
-	.string "“If you bear your sword to bring harm\n"
-	.string "upon us, with claws and\p"
-	.string "fangs, we will exact a toll.\p"
-	.string "“From your kind we will take our toll,\n"
-	.string "for it must be done.\p"
-	.string "“Done it must be to guard ourselves\n"
-	.string "and for it, I apologize.”\p"
-	.string "…Would you like to keep reading?$"
+	.string "…$"
 
 CanalaveCity_Library_F3_Text_SNVeilstonesMyth3:
-	.string "To the skies, the young man shouted\n"
-	.string "his dismay.\p"
-	.string "“In having found the sword, I have\n"
-	.string "lost so much.\p"
-	.string "“Gorged with power, I grew blind to\n"
-	.string "POKéMON being alive.\p"
-	.string "“I will never fall savage again. This\n"
-	.string "sword I denounce and forsake.\p"
-	.string "“I plead for forgiveness, for I was but\n"
-	.string "a fool.”\p"
-	.string "So saying, the young man hurled the\n"
-	.string "sword to the ground, snapping it.\p"
-	.string "Seeing this, the POKéMON disappeared\n"
-	.string "to a place beyond seeing…$"
+	.string "…$"

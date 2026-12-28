@@ -11,6 +11,10 @@ data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc6_0	I come here with my
 data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc7_0	Ooh, I just can’t believe it! I’m so\noverjoyed with my PIKACHU!\pWherever I go, my PIKACHU follows me\nwithout hesitation!\pAhaha! It’s just the two of us! Woohoo!$	¡No me lo puedo\ncreer! ¡Qué emoción!\pMi Pikachu me sigue\na todas partes.\p¡Ja, ja! ¡Los dos solos! ¡Yuju!$
 data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc8_0	PIKACHU: Pikka pika!$	Pikachu: ¡Pika pika!$
 data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc9_0	You should talk to your POKéMON. It\ncan occasionally find things.$	Habla con tu Pokémon.\nA veces encuentra cosas.$
+data/maps/CanalaveCity/scripts.inc::CanalaveCity_EventScript_PtNpc1_Text_SNVar0	…$	…$
+data/maps/CanalaveCity/scripts.inc::CanalaveCity_EventScript_PtNpc2_Text_SNVar0	…$	…$
+data/maps/CanalaveCity/scripts.inc::CanalaveCity_EventScript_PtNpc4_Text_SNVar0	…$	…$
+data/maps/CanalaveCity/scripts.inc::CanalaveCity_EventScript_PtNpc5_Text_SNVar0	…$	…$
 data/maps/CanalaveCity/scripts.inc::CanalaveCity_Text_DestCancel	CANCEL$	Salir$
 data/maps/CanalaveCity/scripts.inc::CanalaveCity_Text_DestFullmoon	FULLMOON ISLAND$	Isla Plenilunio$
 data/maps/CanalaveCity/scripts.inc::CanalaveCity_Text_DestIronIsland	IRON ISLAND$	Isla Hierro$
@@ -115,11 +119,20 @@ data/maps/CanalaveCity_Library_F1/scripts.inc::CanalaveCity_Library_F1_Text_SNBo
 data/maps/CanalaveCity_Library_F1/scripts.inc::CanalaveCity_Library_F1_Text_SNBook4	I was just reading a book of\nphilosophy from an ancient, far-off\lland.\pTheir “universe” was a word that\ndescribed both space and time.\pThat people even back then understood\nthe basic tenets of the universe…\pIt fills me with a serene sense of\ninspiration.$	Leía filosofía\nde un país remoto\lde la antigüedad.\pAllí llamaban universo tanto\nal espacio como al tiempo.\pPensar que ya entonces entendían\nlas bases del universo…\pEs una idea que me\ninspira mucha paz.$
 data/maps/CanalaveCity_Library_F1/scripts.inc::CanalaveCity_Library_F1_Text_SNSeeAtLeague	I imagine we’ll see each other again at\nthe POKéMON League. Take care.$	Nos veremos en la Liga\nPokémon. ¡Cuídate!$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtNpc1_0	The books on the third floor are easy\nto read.\pThe ones down here are all too tough\nfor me to understand…$	Los libros de la tercera\nplanta son fáciles de leer.\pLos de aquí son demasiado\ndifíciles para mí…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtNpc1_1	…$	…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign1	…$	…$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign10	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign11	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign12	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign13	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign14	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign15	…$	…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign16	…$	…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign17	…$	…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign18	…$	…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign19	…$	…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign2	…$	…$
+data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign20	…$	…$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign21	Please refrain from bringing food or\nbeverages into the library.$	No se permite comer ni\nbeber en la biblioteca.$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign22	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign23	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
@@ -143,8 +156,18 @@ data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSi
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign8	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
 data/maps/CanalaveCity_Library_F2/scripts.inc::CanalaveCity_Library_F2_Text_PtSign9	The shelves are lined with books worn\nfrom being read by many people.$	Los libros de los estantes están\ngastados de tanto leerlos.$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_PtNpc1_0	Every book contains someone’s\nmemories of various places and times.\pLibraries aren’t just buildings where\nbooks are kept, you know.\pThey’re where different places and\ntimes are gathered together.$	Cada libro guarda recuerdos\nde otros lugares y épocas.\pUna biblioteca es algo más\nque un almacén de libros.\pAquí se reúnen lugares\ny épocas diferentes.$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_PtNpc1_1	…$	…$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_PtNpc2_0	Someone’s always checked out the book\nI want to read…$	Siempre se llevan prestado\nel libro que quiero leer…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_PtNpc2_1	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_PtSign15	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNAskReadHorrificMyth	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNAskReadSinnohMyth	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNAskReadSinnohRegionsMythology	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNAskReadSinnohsMyth	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNAskReadTheOriginalStory	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNAskReadVeilstonesMyth	…$	…$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNExit	EXIT$	Salir$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNHorrificMyth	…$	…$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNPart1	PART 1$	Parte 1$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNPart2	PART 2$	Parte 2$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNPart3	PART 3$	Parte 3$
@@ -160,6 +183,15 @@ data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNSi
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNSinnohFolkStory1	“A Sinnoh tale, part 1”\pA fisher once found a\nPokémon tangled in a net.\pShe cut the knots one\nby one and set it free.\pFrom that day on, she always\ncarried a small knife on the boat\pin case it happened again.\pBy spring, the other fishers\nhad all started doing the same.$	“Cuentos de Sinnoh, parte 1”\pUna pescadora encontró un\nPokémon enredado en una red.\pCortó los nudos uno\na uno hasta liberarlo.\pDesde entonces siempre llevaba\nuna navaja en el barco\ppor si volvía a ocurrir.\pEn primavera los demás\npescadores ya hacían lo mismo.$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNSinnohFolkStory2	“A Sinnoh tale, part 2”\pA Pokémon lived deep in the forest.\pIt lined its nest with leaves\nand sheltered a lost traveller.\pIn spring, the traveller left\na warm scarf for its friend.$	“Cuentos de Sinnoh, parte 2”\pUn Pokémon vivía en el bosque.\pCada otoño cubría su nido de hojas. Un\ninvierno acogió a un viajero perdido.\pEn primavera, el viajero le\ndejó una bufanda calentita.$
 data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNSinnohFolkStory3	“A Sinnoh tale, part 3”\pA traveller and a Pokémon\nonce shared a meal.\pNeither had enough to eat alone, but\ntogether they made a fine soup.\pThe friends still meet\nfor supper every winter.$	“Cuentos de Sinnoh, parte 3”\pUn viajero y un Pokémon\ncompartieron su comida.\pPor separado pasarían hambre.\nJuntos hicieron una sopa exquisita.\pLos dos amigos aún cenan\njuntos cada invierno.$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNSinnohMyth	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNSinnohRegionsMythology	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNSinnohsMyth	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNTheOriginalStory1	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNTheOriginalStory2	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNTheOriginalStory3	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNVeilstonesMyth1	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNVeilstonesMyth2	…$	…$
+data/maps/CanalaveCity_Library_F3/scripts.inc::CanalaveCity_Library_F3_Text_SNVeilstonesMyth3	…$	…$
 data/maps/CanalaveCity_Mart/scripts.inc::CanalaveCity_Mart_Text_PtNpc1_0	A POKé BALL that makes it easy to\ncatch the same kinds of POKéMON…\pWell, that’s the Repeat Ball!$	¿Una Poké Ball para atrapar\nespecies que ya tienes?\p¡La Acopio Ball!$
 data/maps/CanalaveCity_Mart/scripts.inc::CanalaveCity_Mart_Text_PtNpc2_0	I should take a Revive out to everyone\ntraining on Iron Island.\pI’m sure they’d appreciate it.\pIt can be rough out there, especially\nsince there’s no POKéMON Center.$	Debería llevar un Revivir a\nquienes entrenan en Isla Hierro.\pSeguro que lo agradecen.\pEs duro entrenar allí.\nNo hay Centro Pokémon.$
 data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_1F_Text_PtNpc1_0	I was lucky enough to get a Strength\nHM from Iron Island.\pBut I can’t use it for moving boulders\nuntil I beat Byron, the Gym Leader.\pI should make a note of that on the\nPOKéNAV app Memo Pad.$	Tuve suerte y conseguí la\nMO Fuerza en Isla Hierro.\pPero para mover rocas tengo\nque vencer a Acerón.\pLo apuntaré en el bloc\nde notas del PokéNav.$
@@ -167,9 +199,16 @@ data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_
 data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_1F_Text_PtNpc3_0	I heard an interesting rumor.\pTrainers used to gather here from\nall over the world to meet in a\pspecial plaza.\pAsk around at the Pokémon\nCenter. Someone\lmight remember it.$	He oído un rumor curioso.\pAntes venían Entrenadores de\ntodo el mundo a reunirse en una\pplaza muy especial.\pPregunta en el Centro\nPokémon. Quizá\lalguien la recuerde.$
 data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_1F_Text_PtNpc4_0	It’s possible for one kind of POKéMON\nto have different abilities.\pThat’s news to me!$	¡Dos Pokémon de la misma especie\npueden tener habilidades distintas!\p¡No lo sabía!$
 data/maps/CelesticTown/scripts.inc::CelesticTown_Text_PtNpc1	Howdy! Studying up on local history?$	¡Hola! ¿Estudias la historia del pueblo?$
+data/maps/CelesticTown/scripts.inc::CelesticTown_Text_PtNpc2	…$	…$
 data/maps/CelesticTown/scripts.inc::CelesticTown_Text_PtNpc3	There's no POKéMON Mart in this town…\pInstead, you can buy and sell items in\nthis house here.$	En este pueblo no hay Tienda Pokémon…\pPero puedes comprar y vender\nobjetos en esta casa.$
 data/maps/CelesticTown/scripts.inc::CelesticTown_Text_PtSign1	CELESTIC TOWN The Past Lives$	Pueblo Caelestis. El pasado sigue vivo.$
+data/maps/CelesticTown/scripts.inc::CelesticTown_Text_SNOddSpaceman	…$	…$
 data/maps/CelesticTown_House1/scripts.inc::CelesticTown_House1_Text_PtNpc3	Putting on a pair of glasses changes\nhow the world looks.\pTaking off a pair of glasses changes\nhow the world looks, too. Deep, man.$	Al ponerte gafas, ves\nel mundo de otra forma.\pY al quitártelas también.\nQué profundo, ¿eh?$
+data/maps/CelesticTown_House2/scripts.inc::CelesticTown_House2_Text_PtNpc1_0	…$	…$
+data/maps/CelesticTown_House2/scripts.inc::CelesticTown_House2_Text_PtNpc1_1	…$	…$
+data/maps/CelesticTown_House2/scripts.inc::CelesticTown_House2_Text_PtNpc1_2	…$	…$
+data/maps/CelesticTown_House2/scripts.inc::CelesticTown_House2_Text_PtNpc2	…$	…$
+data/maps/CelesticTown_House2/scripts.inc::CelesticTown_House2_Text_PtNpc3_0	…$	…$
 data/maps/CelesticTown_House3/scripts.inc::CelesticTown_House3_Text_PtNpc1_0	Mt. Coronet towers at the center of\nSinnoh.\pIn a way, it’s the closest place to the\nsky, and to space, in this region.$	El Monte Corona se alza\nen el centro de Sinnoh.\pEs el lugar de la región más\ncercano al cielo y al espacio.$
 data/maps/CelesticTown_House3/scripts.inc::CelesticTown_House3_Text_PtNpc2_0	If I climb on top of Mt. Coronet, will I\nbe able to see all of Sinnoh?$	¿Se verá todo Sinnoh desde\nla cima del Monte Corona?$
 data/maps/CelesticTown_House4/scripts.inc::CelesticTown_House4_Text_PtNpc1_0	HAPPINY: Pinny haaa!$	Happiny: ¡Pini jaaa!$
@@ -177,6 +216,9 @@ data/maps/CelesticTown_House4/scripts.inc::CelesticTown_House4_Text_PtNpc2	Analo
 data/maps/CelesticTown_PokemonCenter_1F/scripts.inc::CelesticTown_PokemonCenter_1F_Text_PtNpc1_0	What would compel a young person like\nyou to come somewhere so rustic?\pBe sure to visit the\nruins while you're here.$	¿Qué te trae por\naquí a tu edad?\pYa que estás aquí,\nvisita las ruinas.$
 data/maps/CelesticTown_PokemonCenter_1F/scripts.inc::CelesticTown_PokemonCenter_1F_Text_PtNpc2_0	They say this is one of\nthe oldest towns in Sinnoh.$	Dicen que este es uno de los\npueblos más antiguos de Sinnoh.$
 data/maps/CelesticTown_PokemonCenter_1F/scripts.inc::CelesticTown_PokemonCenter_1F_Text_PtNpc3	It’s about trust between the Trainer\nand the POKéMON.\pDeveloping trust in each other is the\nkey to victory.$	La clave es la confianza\nentre Entrenador y Pokémon.\pConfiar el uno en el otro\nos llevará a la victoria.$
+data/maps/CelesticTown_Ruins/scripts.inc::CelesticTown_Ruins_Text_PtSign1	…$	…$
+data/maps/CelesticTown_Ruins/scripts.inc::CelesticTown_Ruins_Text_PtSign2	…$	…$
+data/maps/CelesticTown_Ruins/scripts.inc::CelesticTown_Ruins_Text_SNCharm3	…$	…$
 data/maps/EternaCity/scripts.inc::EternaCity_Text_PtNpc1	If you're visiting ETERNA, you need to\nget yourself a Bicycle and take a ride\ldown the Cycling Road.$	Si visitas Vetusta, hazte\ncon una Bici y recorre\lel Camino de Bicis.$
 data/maps/EternaCity/scripts.inc::EternaCity_Text_PtNpc2	ETERNA CITY's not anything like it was\nbefore, way back in the day.$	Ciudad Vetusta ha cambiado\nmucho con los años.$
 data/maps/EternaCity/scripts.inc::EternaCity_Text_PtNpc5	They say this is an old city.\pIt doesn't look it, though. Not with all\nthese tall buildings.$	Dicen que esta ciudad es antigua.\p¡Con tantos edificios\nnuevos, nadie lo diría!$
@@ -228,6 +270,7 @@ data/maps/EternaCity_HerbShop/scripts.inc::EternaCity_HerbShop_Text_PtNpc1	Herba
 data/maps/EternaCity_HerbShop/scripts.inc::EternaCity_HerbShop_Text_PtNpc2	Someone ought to invent herbal\nmedicine that isn't bitter.\pThat would be a medical breakthrough!$	Ojalá inventaran hierbas\nmedicinales más sabrosas.\p¡Sería todo un avance médico!$
 data/maps/EternaCity_House1/scripts.inc::EternaCity_House1_Text_PtNpc1	Eterna grew around\nan old forest path.\pThough many things have\nchanged, what matters has not.\pI hope it stays\nthat way…$	Vetusta creció junto\na un sendero del bosque.\pHan cambiado muchas cosas,\npero lo importante sigue igual.\pOjalá siga así\npara siempre…$
 data/maps/EternaCity_House1/scripts.inc::EternaCity_House1_Text_PtNpc3_No	Well, if you're not interested, don't\nfeel obligated or anything.$	Si no te interesa,\nno pasa nada.$
+data/maps/EternaCity_House1/scripts.inc::EternaCity_House1_Text_PtNpc3_Yes	…$	…$
 data/maps/EternaCity_Mart/scripts.inc::EternaCity_Mart_Text_PtNpc1	The more Gym Badges you have, the\nbetter they treat you at Poké Marts.\pYou get to buy a better selection of\nmerchandise, you see.\pBut I don't have a single Gym Badge.\nIt's because GARDENIA's too much!\pArgh! I don't want to see another\ngrass POKéMON ever again!\pIf only I had Flying-type POKéMON…\nThen my losing streak would end!$	Cuantas más Medallas\ntengas, mejor.\pPodrás comprar más cosas\nen la Tienda Pokémon.\pYo todavía no tengo\nninguna. ¡Qué rabia!\p¡No quiero ver más\nPokémon de tipo Planta!\pSi tuviera uno\nde tipo Volador…$
 data/maps/EternaCity_Mart/scripts.inc::EternaCity_Mart_Text_PtNpc2	An Escape Rope is indispensable!\pI wish I'd had one when I got into a\ntough spot in the ETERNA FOREST.\pI would've been able to warp to the\nentrance instantly!$	¡La Cuerda Huida es imprescindible!\pOjalá hubiera llevado una\ncuando me metí en aquel lío.\pHabría vuelto a la\nentrada en un momento.$
 data/maps/EternaCity_PokemonCenter_F1/scripts.inc::EternaCity_PokemonCenter_F1_Text_PtNpc2	When a POKéMON faints, it just means\nit doesn't have the power to battle.\pBut it can still use hidden moves\noutside of battle!$	Un Pokémon debilitado\nno puede combatir.\pPero aún puede usar movimientos\nocultos fuera de combate.$
@@ -364,6 +407,10 @@ data/maps/FullmoonIsland/scripts.inc::FullmoonIsland_Text_AllRightThen	All right
 data/maps/FullmoonIsland/scripts.inc::FullmoonIsland_Text_SailBack	Should we sail back to Canalave?$	¿Volvemos a Ciudad Canal?$
 data/maps/FullmoonIsland_Forest/scripts.inc::FullmoonIsland_Forest_EventScript_SNCRESSELIA_TFled	CRESSELIA fled!\pIt seems to be wandering all over\nSinnoh!$	¡Cresselia ha huido!\pParece que está\nrecorriendo Sinnoh.$
 data/maps/FullmoonIsland_Forest/scripts.inc::FullmoonIsland_Forest_Text_SNLunarWing	Something is glittering where\nCRESSELIA was standing…$	Algo brilla donde\nestaba Cresselia…$
+data/maps/GalacticHQ_2F/scripts.inc::GalacticHQ_2F_Text_DarriusPost	…$	…$
+data/maps/GalacticHQ_ControlRoom/scripts.inc::GalacticHQ_ControlRoom_Text_PtSign1	…$	…$
+data/maps/GalacticHQ_ControlRoom/scripts.inc::GalacticHQ_ControlRoom_Text_PtSign2	…$	…$
+data/maps/GalacticHQ_ControlRoom/scripts.inc::GalacticHQ_ControlRoom_Text_PtSign3	…$	…$
 data/maps/GreatMarsh/scripts.inc::GreatMarsh_Text_PtNpc1_0	Go upstairs in the Observatory before\nyou start your Safari Game.\pCheck the marsh with the binoculars to\nsee where the POKéMON you want\phappen to be. That’s how you win!$	Antes del Safari, sube\nal observatorio.\pCon los prismáticos localiza la\nzona en la que están los Pokémon\pque buscas. ¡Así se gana!$
 data/maps/GreatMarsh/scripts.inc::GreatMarsh_Text_PtNpc2_0	The POKéMON you see here are\ndifferent from day to day. Don’t you\lthink so?$	Los Pokémon que se\nven aquí cambian\lcada día, ¿verdad?$
 data/maps/GreatMarsh/scripts.inc::GreatMarsh_Text_PtNpc3_0	Throwing food at POKéMON makes them\nmore likely to bolt.\pBut when they’re eating, it makes them\neasier to catch.\pIf you throw mud at them, they get\nharder to catch…\pBut they also get less likely to bolt\nout of anger.\pUrgh, what to do…?$	Si les lanzas comida a los\nPokémon, es más fácil que huyan.\pPero mientras comen son\nmás fáciles de atrapar.\pSi les lanzas barro,\ncuesta más atraparlos…\pPero se enfadan y es menos\nprobable que huyan.\p¡Uf! ¿Qué hago?$
@@ -862,6 +909,9 @@ data/maps/PastoriaCity/scripts.inc::PastoriaCity_Text_PtSign1	PASTORIA CITY The 
 data/maps/PastoriaCity/scripts.inc::PastoriaCity_Text_PtSign2	PASTORIA CITY POKéMON Gym Leader:\nCRASHER WAKE The Torrential Masked\lMaster!$	Gimnasio de Ciudad\nPradera. Líder, Mananti.\l¡El torrente enmascarado!$
 data/maps/PastoriaCity/scripts.inc::PastoriaCity_Text_PtSign3	PASTORIA Great Marsh Observatory\nGate$	Entrada al observatorio\ndel Gran Pantano$
 data/maps/PastoriaCity/scripts.inc::PastoriaCity_Text_PtSign4	Try the Safari Game in PASTORIA's\nGreat Marsh!$	¡Prueba el Safari\ndel Gran Pantano!$
+data/maps/PastoriaCity/scripts.inc::PastoriaCity_Text_SNDoNotFollow	…$	…$
+data/maps/PastoriaCity/scripts.inc::PastoriaCity_Text_SNGrunt2	…$	…$
+data/maps/PastoriaCity/scripts.inc::PastoriaCity_Text_SNWA3	…$	…$
 data/maps/PastoriaCity_GreatMarshGate/scripts.inc::PastoriaCity_GreatMarshGate_EventScript_SNAskT	Would you like to play the Safari Game?\nIt costs ¥500.$	¿Quieres jugar al\nSafari? Cuesta 500¥.$
 data/maps/PastoriaCity_GreatMarshGate/scripts.inc::PastoriaCity_GreatMarshGate_EventScript_SNBallsT	{PLAYER} received 30 SAFARI BALLS.$	¡{PLAYER} ha recibido 30 Safari Balls!$
 data/maps/PastoriaCity_GreatMarshGate/scripts.inc::PastoriaCity_GreatMarshGate_EventScript_SNBinoculars_T1	Use a pair of binoculars to look out\nover the Great Marsh.\pYou can see what kinds of POKéMON can\nbe caught, and where they are.$	Usa los prismáticos para\nobservar el Gran Pantano.\pVerás qué Pokémon\npuedes atrapar y dónde.$
@@ -2522,6 +2572,7 @@ data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Event
 data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_Defeat2	Wake: For all the training I do, there\nare still plenty tougher than me.\pThe stronger I get, the farther away\nthe goal seems to be.\pThe road is harsh and long. There’s no\nend to it.\pBut beside me always are my POKéMON.\nEvery inch of the way!$	Mananti: Por mucho que entrene,\nmuchos aún me superan.\pCuanto más fuerte me hago,\nmás se aleja la meta.\pEl camino es largo\ny duro. No tiene fin.\pPero mis Pokémon están\nsiempre a mi lado. ¡A cada paso!$
 data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_Intro	Wake: My POKéMON have new Water-type\nmoves under their belts!\pLet’s see how you bear up under them!$	Mananti: Mis Pokémon tienen\nnuevos movimientos de tipo Agua.\p¡Veamos si los aguantas!$
 data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_Intro2	Wake: That’s the spirit! Bring it on!$	Mananti: ¡Así se habla! ¡Vamos!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Text_PtNpc1_0	…$	…$
 data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Text_PtNpc1_1	Welcome to the Battleground! Make\nyourself at home like always.$	¡Te damos la bienvenida al Café\nRevancha! ¡Estás en tu casa!$
 data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Text_SNBuckIntro	Buck: My place is open only to the\ntoughest Trainers. I'm serious.\pYou need a Gym Leader to introduce\nyou, but you're special.\pWell, I'm taking the boat to Hoenn.\pI want to see how far I can\ngo up the Battle Tower.$	Bulgur: En mi local solo entran\nlos mejores. Lo digo en serio.\pTiene que presentarte un Líder,\npero contigo hago una excepción.\pBueno, me voy en barco a Hoenn.\pQuiero ver hasta dónde\nllego en la Torre Batalla.$
 data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Text_SNWelcome	Oh? So, you are?! You’re Buck’s friend,\nyes!\pI’ve heard about you from both Buck\nand Wake.\pWell, my young friend, you’re always\nwelcome here from now on!\pThis is a private club for only Sinnoh’s\nGym Leaders, or those vouched for by\pthose selfsame Gym Leaders.\pIt’s a place where the best seek to\nbetter themselves.\pWelcome to the Battleground!$	¿Ah, sí? ¡Tú\nconoces a Bulgur!\pBulgur y Mananti me\nhan hablado de ti.\p¡Desde ahora siempre tendrás\nlas puertas abiertas!\pEste club privado es para Líderes\nde Gimnasio de Sinnoh y personas\pavaladas por esos Líderes.\pAquí los mejores\nbuscan superarse.\p¡Adelante! ¡Café Revancha!$
@@ -2574,6 +2625,7 @@ data/maps/SurvivalArea_Mart/scripts.inc::SurvivalArea_Mart_Text_PtNpc2_0	A word 
 data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc::SurvivalArea_PokemonCenter_1F_Text_PtNpc1_0	The building next door?\pI see Gym Leaders go in and out every\nso often.$	¿El edificio de al lado?\pVeo a Líderes de Gimnasio\nentrar y salir de vez en cuando.$
 data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc::SurvivalArea_PokemonCenter_1F_Text_PtNpc1_1	At Hoenn's Battle Factory you can\ncompete without your own POKéMON.\pMaybe I should try…$	En la Fábrica Batalla de Hoenn\npuedes competir sin tus Pokémon.\pQuizá deba probar…$
 data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc::SurvivalArea_PokemonCenter_1F_Text_PtNpc2_0	In a Multi Battle, coordination with\nyour partner is vital.\pBy working together, one plus one\ncould become not just two, but even\pthree or four.\pBut one times one is always one. Do you\nunderstand that?$	En un Combate Múltiple es vital\ncoordinarte con tu compañero.\pSi colaboráis, uno más uno\npueden ser dos o incluso\ptres o cuatro.\pPero uno por uno siempre\nes uno. ¿Lo entiendes?$
+data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc::SurvivalArea_PokemonCenter_1F_Text_PtNpc3_0	…$	…$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_PtNpc1	It's true that wild POKéMON do attack\npeople sometimes…\pBut, POKéMON also open their hearts\nto you, so you can become friends.$	A veces, los Pokémon\nsalvajes atacan a la gente…\pPero si te abren su corazón,\n¡podéis llegar a ser amigos!$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_PtNpc2	Technology just blows me away!\pI mean, now you can play with people\naround the world…wirelessly!$	¡La tecnología me deja de piedra!\p¡Ahora puedes jugar con gente\nde todo el mundo sin cables!$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_SNMailboxPlayer	{PLAYER}’s House$	Casa de {PLAYER}$
@@ -2714,6 +2766,7 @@ data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_PtNpc9_Yes	Moi aussi! C'
 data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_PtSign1	VEILSTONE CITY Hewn from Rock$	Ciudad Rocavelo. Tallada en roca.$
 data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_PtSign4	VEILSTONE Department Store A Shop\nFull of Dreams!$	Grandes almacenes de\nRocavelo. ¡Todo lo que buscas!$
 data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_PtSign5	VEILSTONE CITY POKéMON Gym Leader:\nMAYLENE The Barefoot, Fighting\lGenius!$	Gimnasio de Ciudad Rocavelo.\nLíder, Brega. ¡La genia\ldescalza de la lucha!$
+data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_PtSign6	…$	…$
 data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_PtSign7	Prize Exchange Coins Exchanged for\nPrizes!$	Casa de Cambio. Cambia\nfichas por premios.$
 data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_PtSign8	Visit Beautiful LAKE VALOR! Right off\nRt. 214!$	¡Visita el hermoso Lago Valor!\nA un paso de la Ruta 214.$
 data/maps/VeilstoneCity/scripts.inc::VeilstoneCity_Text_SNHQLocked	The door is locked tight. It seems to\nneed some sort of key.$	La puerta está cerrada a cal y canto.\nParece que hace falta una llave.$
@@ -2799,6 +2852,7 @@ data/maps/VeilstoneCity_Gym/scripts.inc::VeilstoneCity_Gym_Text_RafaelIntro	We�
 data/maps/VeilstoneCity_Gym/scripts.inc::VeilstoneCity_Gym_Text_RafaelPost	I’ll have to redo my training, though.\nMaylene’s gonna trample me again…$	Tendré que empezar de\nnuevo mi entrenamiento.$
 data/maps/VeilstoneCity_Gym/scripts.inc::VeilstoneCity_Gym_Text_ReceivedBadge	{PLAYER} received the Cobble Badge\nfrom Maylene.$	¡{PLAYER} ha recibido la\nMedalla Adoquín de Brega!$
 data/maps/VeilstoneCity_Gym/scripts.inc::VeilstoneCity_Gym_Text_SNGuideInfo	Let me tell you about this Gym!\pThe Gym Leader is MAYLENE, a young\ngenius of Fighting-type battles who\ltrains barefoot.\pShe uses POKéMON like MEDITITE,\nMACHOKE and her partner LUCARIO.\pFighting types are weak to Flying,\nPsychic and Fairy moves!\pThis Gym is a pitch-dark maze. Every\nTrainer you defeat makes the room a\llittle brighter.\pBattle them all to light up the way to\nMAYLENE!$	¡Te hablaré del Gimnasio!\pBrega es una joven\nprodigio del tipo Lucha\lque entrena descalza.\pUsa a Meditite, Machoke\ny su compañero Lucario.\p¡El tipo Lucha es débil ante\nVolador, Psíquico y Hada!\pEl Gimnasio es un laberinto\noscuro. Cada victoria\lilumina un poco la sala.\p¡Gana a todos para iluminar\nel camino hasta Brega!$
+data/maps/VeilstoneCity_House1/scripts.inc::VeilstoneCity_House1_Text_PtNpc1_0	…$	…$
 data/maps/VeilstoneCity_House1/scripts.inc::VeilstoneCity_House1_Text_PtNpc2_0	If there are people who desire to see\nthem, POKéMON will appear in\pmany different guises.$	Cuando alguien desea verlos,\nlos Pokémon aparecen bajo\pmuchas formas distintas.$
 data/maps/VeilstoneCity_House1/scripts.inc::VeilstoneCity_House1_Text_PtNpc3_0	BUNEARY: Nii nii!$	Buneary: ¡Nii nii!$
 data/maps/VeilstoneCity_House2/scripts.inc::VeilstoneCity_House2_Text_SNPory1	You’re a Trainer, aren’t you?\pYou see, there’s this POKéMON I’d like\nsomeone to look after.\pIt’s a POKéMON called PORYGON. Can you\ntake it off my hands?$	¿Eres Entrenador?\pVerás, busco a alguien\nque cuide de un Pokémon.\pSe llama Porygon.\n¿Puedes quedártelo?$

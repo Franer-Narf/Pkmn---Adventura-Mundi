@@ -29,8 +29,8 @@ import guion
 import ids as ids_tool
 import recursos
 import textos
-from base import (BORDER_FIXES, GAME, HERE, KEY_ITEMS, ONE_COPY, OPEN_FIXES, PENDING_SPECIES, STRING_OR_COMMENT, TOKEN, ZONES, Base,
-                  dump_json, is_excluded, load_json)
+from base import (BORDER_FIXES, GAME, HEAL_FIXES, HERE, KEY_ITEMS, LEVEL_FIXES, ONE_COPY, OPEN_FIXES, PENDING_SPECIES,
+                  SCRIPT_FIXES, STRING_OR_COMMENT, TOKEN, ZONES, Base, dump_json, is_excluded, load_json)
 
 STATE = HERE / "importado.json"
 CONST = re.compile(r"\b(?:FLAG|VAR|TRAINER|BERRY_TREE|ITEM|MUS|SE|OBJ_EVENT_GFX|MOVEMENT_TYPE|WEATHER|"
@@ -89,6 +89,15 @@ def key_items(text, ids):
         order = {"giveitem": "sn_givekey", "finditem": "sn_givekey", "checkitem": "sn_checkkey", "removeitem": "sn_takekey"}
         return f"{match[1]}{order[match[2]]} {flag}{name}"
     return re.sub(rf"^(\s*)(\w+) ({'|'.join(KEY_ITEMS)})\b", one, text, flags=re.M)
+
+
+def fix_blocks(path, layout):
+    data, width = bytearray(path.read_bytes()), layout["width"]
+    for x, y in OPEN_FIXES.get(layout["id"], []):
+        data[2 * (y * width + x) + 1] &= 0xF3  # los dos bits de choque
+    for x, y, level in LEVEL_FIXES.get(layout["id"], []):
+        data[2 * (y * width + x) + 1] = data[2 * (y * width + x) + 1] & 0x0F | level << 4
+    path.write_bytes(data)
 
 
 def without_pending(text):
@@ -189,6 +198,8 @@ class Importer:
         write_game_json(f"data/maps/{name}/map.json", self.link(name, data))
         text = key_items(rename_scripts(self.swap_items(without_shared(self.base.scripts(name))), self.ids), self.ids)
         text = without_pending(re.sub(rf"^\tgiveitem ({ONE_COPY.pattern})$", r"\tgivekeyitem \1", text, flags=re.M))
+        for old, new in SCRIPT_FIXES.get(name, []):
+            text = text.replace(old, new)
         (target / "scripts.inc").write_text(tidy_scripts(self.without_missing(name, text)), encoding="utf-8")
 
     def swap_items(self, text):
@@ -201,6 +212,10 @@ class Importer:
         lost = []
         # Aquí no hay acompañantes que sigan al jugador: en las escenas nuevas se usa otro sistema.
         text = re.sub(r"^\t((?:set|destroy)followernpc\b.*)$", r"\t@ PENDIENTE \1", text, flags=re.M)
+        # El Lago Valor sin agua es una escena del Equipo Galaxia: no se trae.
+        text = re.sub(r"^\t(setdynamicwarp MAP_LAKE_VALOR_DRAINED\b.*)$", r"\t@ PENDIENTE CL-7: \1", text, flags=re.M)
+        # Aquí estas dos órdenes llevan la posición de la ventana, como al abrirla.
+        text = re.sub(r"^\t(hide|update)coinsbox$", r"\t\1coinsbox 0, 5", text, flags=re.M)
 
         def one(match):
             if match[2] in have:
@@ -225,10 +240,7 @@ class Importer:
                 source = self.base.layouts[BORDER_FIXES.get(old["id"], old["id"])] if key == "border_filepath" else old
                 shutil.copyfile(self.base.root / source[key], GAME / old[key])
             blocks = GAME / old["blockdata_filepath"]
-            for x, y in OPEN_FIXES.get(old["id"], []):
-                data = bytearray(blocks.read_bytes())
-                data[2 * (y * old["width"] + x) + 1] &= 0xF3  # los dos bits de choque
-                blocks.write_bytes(data)
+            fix_blocks(blocks, old)
             new = {"id": old["id"], "name": old["name"], "width": old["width"], "height": old["height"],
                    "border_width": 0, "border_height": 0,
                    "primary_tileset": recursos.tileset_name(old["primary_tileset"]),
@@ -280,6 +292,8 @@ class Importer:
             if "NURSE" not in place.get("respawn_npc", ""):
                 continue  # La casa de Pueblo Hojaverde: aquí el jugador no vive en Sinnoh
             if place["map"] in imported and place.get("respawn_map", place["map"]) in imported and place["id"] not in have:
+                if place["id"] in HEAL_FIXES:
+                    place["x"], place["y"] = HEAL_FIXES[place["id"]]
                 ours["heal_locations"].append(place)
         write_game_json("src/data/heal_locations.json", ours)
 

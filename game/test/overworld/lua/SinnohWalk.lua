@@ -88,6 +88,7 @@ F.run(function()
   F.idle(10)
   -- Todos los entrenadores vencidos, y los árboles de Corte y las rocas quitados: así se puede pasar.
   for at = TRAINER_FLAGS, END - 1 do F.w8(F.sb1() + SINNOH + at, 255) end
+  for _, flag in ipairs(T.gone) do F.runBytes({ 0x29, flag & 255, flag >> 8, 0x02 }); F.idle(5) end
   local first = T.maps[T.start[1]]
   F.check("se llega al primer mapa", warpTo(first, 255, T.start[2], T.start[3]))
   F.shot(first.name)
@@ -98,13 +99,16 @@ F.run(function()
     seen[p[2]] = true
     F.idle(20)
     F.shot(T.maps[p[2]].name)
-    F.check("a pie hasta " .. T.maps[p[2]].name, true)
+    F.check((p[1] == "J" and "de un salto a " or "a pie hasta ") .. T.maps[p[2]].name, true)
   end
   for i, p in ipairs(T.steps) do
     local ok
     if skip or isAt(p) then
       ok = true -- La puerta ya nos ha dejado en la casilla siguiente
       skip = false
+    elseif p[1] == "J" then
+      -- Hasta aquí no se llega andando: hace falta Surf, la bici, un barco o una escena.
+      ok = warpTo(T.maps[p[2]], 255, p[3], p[4]) and settle(function() return isAt(p) end, 60)
     elseif p[1]:sub(1, 1) == "W" then
       ok = door(p)
       F.idle(20)

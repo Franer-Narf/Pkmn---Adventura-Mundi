@@ -54,9 +54,7 @@ SurvivalArea_PokemonCenter_1F_EventScript_PtNpc2::
 	end
 
 SurvivalArea_PokemonCenter_1F_Text_PtNpc3_0:
-	.string "Some say the universe was shaped by\n"
-	.string "something born from an Egg…\p"
-	.string "A man I met long ago told me that.$"
+	.string "…$"
 
 SurvivalArea_PokemonCenter_1F_EventScript_PtNpc3::
 	lock

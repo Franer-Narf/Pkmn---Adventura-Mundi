@@ -67,9 +67,7 @@ GalacticHQ_2F_Text_DarriusDefeat:
 	.string "I got whipped… I look pathetic…$"
 
 GalacticHQ_2F_Text_DarriusPost:
-	.string "Our boss is a scientific genius!\p"
-	.string "He will make the power of mythical\n"
-	.string "POKéMON his own!$"
+	.string "…$"
 
 GalacticHQ_2F_EventScript_PtSign1::
 	msgbox GalacticHQ_2F_Text_PtSign1, MSGBOX_SIGN

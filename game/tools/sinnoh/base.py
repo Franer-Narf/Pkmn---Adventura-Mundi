@@ -45,7 +45,7 @@ KEY_ITEMS = {
 # Objetos que también se consiguen en las otras regiones y de los que solo hay uno en la mochila.
 ONE_COPY = re.compile(r"ITEM_(?:HM\w+|(?:OLD|GOOD|SUPER)_ROD|WAILMER_PAIL|BICYCLE)")
 # Especies que el juego aún no tiene activas y el bloque que las trae. Su escena queda comentada.
-PENDING_SPECIES = {"SPECIES_DARKRAI": "CX-14", "SPECIES_CRESSELIA": "CX-14"}
+PENDING_SPECIES = {f"SPECIES_{s}": "CX-14" for s in ("DARKRAI", "CRESSELIA", "REGIGIGAS", "HEATRAN")}
 # Lo que solo usa el código y por eso no aparece en ningún mapa.
 CODE_TOKENS = ["VAR_SN_HONEY_DAY"]
 
@@ -56,13 +56,32 @@ PLACE_FIXES = {
     ("Route207", 46, 21): (43, 21, 3), ("Route207", 49, 13): (50, 13, 4),
     # Esta niña cierra el único paso desde la escalera del museo a la salida.
     ("OreburghCity_MiningMuseum", 7, 7): (6, 6, 3),
+    # Y esta guardia está justo donde se aparece al salir del Templo Puntaneva con una Cuerda Huida.
+    ("SnowpointCity", 17, 8): (18, 8, 3),
 }
 # Bordes de diseño que en la base salen mal, y de qué diseño se toma el bueno: el del cuarto 2 del Viejo
-# Caserón usa casillas que no existen, y el de la Ruta 218 pone árboles en medio del mar.
-BORDER_FIXES = {"LAYOUT_OLD_CHATEAU_SIDE_ROOM_2": "LAYOUT_OLD_CHATEAU_SIDE_ROOM_1", "LAYOUT_ROUTE218": "LAYOUT_ROUTE220"}
+# Caserón usa casillas que no existen, y los otros ponen árboles en medio del mar.
+BORDER_FIXES = {
+    "LAYOUT_OLD_CHATEAU_SIDE_ROOM_2": "LAYOUT_OLD_CHATEAU_SIDE_ROOM_1", "LAYOUT_ROUTE218": "LAYOUT_ROUTE220",
+    "LAYOUT_FIGHT_AREA": "LAYOUT_ROUTE220", "LAYOUT_ROUTE212_SOUTH": "LAYOUT_ROUTE220", "LAYOUT_ROUTE226": "LAYOUT_ROUTE220",
+}
+# Trozos de guion que en la base esperan a algo que aquí no existe.
+SCRIPT_FIXES = {
+    # El bloqueo del gimnasio se quitaba al hablar con Fantina en la sala de concursos, que no se trae.
+    "HearthomeCity": [("\tgoto_if_set FLAG_SINNOH_MET_FANTINA, HearthomeCity_EventScript_SNVis_GYM_BLOCK_End\n",
+                       "\tgoto HearthomeCity_EventScript_SNVis_GYM_BLOCK_End\n")],
+}
+# Dónde se despierta quien pierde, si en la base es la puerta de otra casa.
+HEAL_FIXES = {"HEAL_LOCATION_RESORT_AREA": (4, 18)}
 
 # Casillas que en la base no dejan pasar y son la boca de una cueva: diseño -> x, y.
 OPEN_FIXES = {"LAYOUT_ROUTE204": [(19, 24)]}
+
+# Casillas que en la base tienen otra altura que la de al lado y cortan el paso en suelo llano:
+# diseño -> x, y, altura (0 une las dos).
+LEVEL_FIXES = {
+    "LAYOUT_ROUTE207": [(x, 10, 0) for x in range(48, 54)],  # la entrada al Monte Corona
+}
 
 TOKEN = re.compile(r"\b(?:FLAG|VAR|TRAINER|BERRY_TREE)_\w+")
 STRING_OR_COMMENT = re.compile(r'"(?:\\.|[^"\\])*"|@[^\n]*')

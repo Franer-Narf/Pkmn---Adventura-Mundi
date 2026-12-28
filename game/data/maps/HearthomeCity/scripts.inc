@@ -326,7 +326,7 @@ HearthomeCity_EventScript_SNVis_KEIRA_End:
 
 HearthomeCity_EventScript_SNVis_GYM_BLOCK:
 	setflag FLAG_SINNOH_HIDE_GYM_BLOCK
-	goto_if_set FLAG_SINNOH_MET_FANTINA, HearthomeCity_EventScript_SNVis_GYM_BLOCK_End
+	goto HearthomeCity_EventScript_SNVis_GYM_BLOCK_End
 	goto_if_set FLAG_SINNOH_BADGE_3, HearthomeCity_EventScript_SNVis_GYM_BLOCK_End
 	clearflag FLAG_SINNOH_HIDE_GYM_BLOCK
 HearthomeCity_EventScript_SNVis_GYM_BLOCK_End:

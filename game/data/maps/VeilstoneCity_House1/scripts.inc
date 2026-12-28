@@ -2,10 +2,7 @@ VeilstoneCity_House1_MapScripts::
 	.byte 0
 
 VeilstoneCity_House1_Text_PtNpc1_0:
-	.string "A myth says that Mt. Coronet parted\n"
-	.string "Sinnoh into halves.\p"
-	.string "Seeing the POKéMON SHELLOS makes me\n"
-	.string "think maybe the myth is real.$"
+	.string "…$"
 
 VeilstoneCity_House1_EventScript_PtNpc1::
 	lock

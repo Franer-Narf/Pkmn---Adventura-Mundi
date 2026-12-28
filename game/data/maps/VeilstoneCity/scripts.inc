@@ -148,8 +148,7 @@ VeilstoneCity_EventScript_PtSign6::
 	end
 
 VeilstoneCity_Text_PtSign6:
-	.string "VEILSTONE Game Corner Aim for an\n"
-	.string "Explosion of Luck!$"
+	.string "…$"
 
 VeilstoneCity_EventScript_PtSign7::
 	msgbox VeilstoneCity_Text_PtSign7, MSGBOX_SIGN

@@ -45,16 +45,7 @@ EternaCity_House1_Text_PtNpc3:
 	.string "Actually, want to know what it said?$"
 
 EternaCity_House1_Text_PtNpc3_Yes:
-	.string "The first inscription went like this,\n"
-	.string "sort of.\p"
-	.string "“…creation of DIA… …giver of time…\p"
-	.string "“In laughter, there is tears… And,\n"
-	.string "likewise…\p"
-	.string "“The same time flows… …the blessing\n"
-	.string "of DIA…” Yikes… I've forgotten big\l"
-	.string "chunks of it.\p"
-	.string "Want to hear about the other\n"
-	.string "inscription?$"
+	.string "…$"
 
 EternaCity_House1_Text_PtNpc3_No:
 	.string "Well, if you're not interested, don't\n"

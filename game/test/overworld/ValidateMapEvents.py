@@ -358,7 +358,8 @@ REVIEW_BASELINE = {
     # made Slowpoke Well's Kurt a soft-lock was not the staging, it was that he outlived the
     # scene, and no static check can tell those apart. A new entry means someone put an actor on
     # a doorway and should say which of the two it is.
-    "CUTSCENE-SEALS-MAP": 9,
+    # The tenth is Sinnoh's Buck in Stark Mountain, whose scene CL-7 rewrites.
+    "CUTSCENE-SEALS-MAP": 10,
 }
 
 

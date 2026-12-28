@@ -116,17 +116,7 @@ PastoriaCity_OnTransitionSN:
 	end
 
 PastoriaCity_Text_SNGrunt2:
-	.string "Grunt: What’ve I done, you’re asking?\n"
-	.string "Well, technically speaking, it wasn’t\l"
-	.string "me.\p"
-	.string "The package that arrived, see, that\n"
-	.string "was a bomb, named the Galactic Bomb.\p"
-	.string "Me, I was told to push the button. So I\n"
-	.string "did. Like, “Poink!”\p"
-	.string "Oh, that’s right! Mustn’t forget! The\n"
-	.string "test results need reporting!\p"
-	.string "Cheerio, then! You daft codger, your\n"
-	.string "mask’s absurd!$"
+	.string "…$"
 
 PastoriaCity_Text_SNGrunt3:
 	.string "The Galactic grunt ran off toward\n"
@@ -237,13 +227,7 @@ PastoriaCity_Text_SNWA2:
 	.string "without being my apprentice.$"
 
 PastoriaCity_Text_SNWA3:
-	.string "{RIVAL}: It doesn’t matter. I made\n"
-	.string "you my master! I decided!\p"
-	.string "But forget that! There’s trouble\n"
-	.string "brewing!\p"
-	.string "There’s a Team Galactic goon in front\n"
-	.string "of the Observatory Gate.\p"
-	.string "He said something about using a bomb!$"
+	.string "…$"
 
 PastoriaCity_Text_SNWA4:
 	.string "Wake: WHAAAAT?!\p"
@@ -299,10 +283,7 @@ PastoriaCity_Text_SNGreatMarsh:
 	.string "Wake: The Great Marsh is invaluable…$"
 
 PastoriaCity_Text_SNDoNotFollow:
-	.string "You two! Do NOT follow me! Don’t let\n"
-	.string "anyone else in, either!\p"
-	.string "There’d be big trouble if there’s any of\n"
-	.string "that bomb left!$"
+	.string "…$"
 
 PastoriaCity_Text_PtNpc2_SNVar0:
 	.string "Wasn’t the Pastoria Gym Leader kind of\n"

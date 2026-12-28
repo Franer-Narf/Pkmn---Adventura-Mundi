@@ -292,24 +292,16 @@ CanalaveCity_EventScript_SNExplodedEnd:
 	return
 
 CanalaveCity_EventScript_PtNpc1_Text_SNVar0:
-	.string "The tremor earlier was no quake. It\n"
-	.string "seems it was a mysterious explosion!$"
+	.string "…$"
 
 CanalaveCity_EventScript_PtNpc2_Text_SNVar0:
-	.string "E-even PS-PSYDUCK’s Future Sight\n"
-	.string "couldn’t foretell that tremor!$"
+	.string "…$"
 
 CanalaveCity_EventScript_PtNpc4_Text_SNVar0:
-	.string "Hey, hey! Old dude and kids! Did you\n"
-	.string "hear?!\p"
-	.string "They’re saying there was a huge\n"
-	.string "explosion at Lake Valor!\p"
-	.string "But, I hear everything’s fine now. I\n"
-	.string "guess it was just a lot of noise.$"
+	.string "…$"
 
 CanalaveCity_EventScript_PtNpc5_Text_SNVar0:
-	.string "I’m flabbergasted! What could explode\n"
-	.string "at Lake Valor?$"
+	.string "…$"
 
 CanalaveCity_EventScript_PtNpc3_Text_SNVar0:
 	.string "What was that tremor? I thought Mt.\n"

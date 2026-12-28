@@ -7,6 +7,7 @@ escribe en test/overworld/lua/sinnoh_recorrido.lua, y test/overworld/lua/SinnohW
 emulador casilla a casilla. Hay que repetirlo al traer una zona.
 """
 import collections
+import functools
 import json
 import sys
 from pathlib import Path
@@ -22,10 +23,17 @@ KEY = {"N": "U", "S": "D", "W": "L", "E": "R"}
 START = "MAP_TWINLEAF_TOWN"
 
 
+# Quien corta el paso hasta que una escena lo quita: su marca de escondido y la de la escena, que la
+# prueba pone antes de salir.
+GONE = {"FLAG_SINNOH_HIDE_PSYDUCK": "FLAG_SINNOH_PSYDUCK_GONE"}
+FLAG_BASE = 0x6780  # FLAG_SINNOH_BASE
+
+
 def main():
     maps = json.loads((HERE / "importado.json").read_text(encoding="utf-8"))["maps"]
     data = {m: json.loads((GAME / "data/maps" / m / "map.json").read_text(encoding="utf-8")) for m in maps}
     ident = {d["id"]: m for m, d in data.items()}
+    flags = {f["name"]: f["id"] for f in json.loads((HERE / "ids.json").read_text(encoding="utf-8"))["flags"].values()}
     groups = json.loads((GAME / "data/maps/map_groups.json").read_text(encoding="utf-8"))
     number = {m: (g, i) for g, name in enumerate(groups["group_order"]) for i, m in enumerate(groups[name])}
 
@@ -35,7 +43,7 @@ def main():
     # Nadie se aparta en el cálculo: las casillas con alguien se rodean.
     # Los árboles de Corte y las rocas de Golpe Roca no cuentan: la prueba los marca como ya quitados.
     reach.walls = {(d["id"], o["x"], o["y"]) for d in data.values() for o in d["object_events"]
-                   if o["script"] not in ("EventScript_CutTree", "EventScript_RockSmash")}
+                   if o["script"] not in ("EventScript_CutTree", "EventScript_RockSmash") and o["flag"] not in GONE}
     # Al Camino de Bicis no se pasa a pie.
     reach.walls |= {(d["id"], c["x"], c["y"]) for d in data.values() for c in d["coord_events"]
                     if c.get("script", "").endswith("_SNBikeOnly")}
@@ -129,6 +137,33 @@ def main():
     here = reach.arrival(START, warp["x"], warp["y"] + 1)
     here = here[:3] + (3, FOOT) if here[3] == 0 else here
     first, tour, left = here, [], set(ident) - {START}
+
+    @functools.cache
+    def reached(begin):
+        """Los mapas que se andan desde ahí."""
+        seen, queue = {begin}, collections.deque([begin])
+        while queue:
+            for nxt, _ in steps(queue.popleft()):
+                if nxt not in seen and nxt[4] == FOOT:
+                    seen.add(nxt)
+                    queue.append(nxt)
+        return frozenset(s[0] for s in seen)
+
+    def jump():
+        """El salto que más mapas nuevos abre: (casilla, cuántos)."""
+        best, covered = (None, 0), set()
+        for mid in sorted(left):
+            if mid in covered or not data[ident[mid]]["warp_events"]:
+                continue
+            begin = max((leave(*reach.arrival(mid, w["x"], w["y"])) for w in data[ident[mid]]["warp_events"]),
+                        key=lambda s: len(list(steps(s))))
+            new = reached(begin) & left
+            covered |= new
+            if len(new) > best[1]:
+                best = (begin, len(new))
+        return best
+
+    jumps, homes = [], [first]
     while left:
         parent, queue, goal = {here: None}, collections.deque([here]), None
         while queue and goal is None:
@@ -142,7 +177,15 @@ def main():
                     break
                 queue.append(nxt)
         if goal is None:
-            break
+            # Aquí se acaba lo que se anda: hace falta Surf, la bici, un barco o una escena.
+            here, count = jump()
+            if here is None:
+                break
+            tour.append(("J", here[:3]))
+            homes.append(here)
+            jumps.append(f"SALTO a {ident[here[0]]} {here[1]},{here[2]}: {count} mapas")
+            left.discard(here[0])
+            continue
         path, state = [], goal
         while parent[state]:
             state, key = parent[state]
@@ -163,16 +206,18 @@ def main():
         warps = data[m]["warp_events"]
         lines.append(f'    {{ name = "{m}", grp = {g}, num = {n}, warps = {len(warps)} }},')
     lines += ["  },", f"  start = {{ {index[first[0]]}, {first[1]}, {first[2]} }},",
-              "  -- Tecla (W es una puerta, y detrás hacia dónde se empuja, si hay que empujar) y dónde hay que estar después: mapa, x, y", "  steps = {"]
+              "  gone = { " + ", ".join(str(FLAG_BASE + flags[f]) for f in GONE.values()) + " }, -- " + ", ".join(GONE.values()),
+              "  -- J es un salto. Tecla (W es una puerta, y detrás hacia dónde se empuja, si hay que empujar) y dónde hay que estar después: mapa, x, y", "  steps = {"]
     lines += [f'    {{ "{key}", {index[p[0]]}, {p[1]}, {p[2]} }},' for key, p in tour]
     lines += ["  },", "}", ""]
     OUT.write_text("\n".join(lines), encoding="utf-8")
-    print(f"{len(maps) - len(left)} de {len(maps)} mapas a pie, {len(tour)} pasos")
+    print(f"{len(maps) - len(left)} de {len(maps)} mapas andados, {len(tour)} pasos, {len(jumps)} saltos")
+    print("\n".join(jumps))
     for mid in sorted(left):
         print(f"SIN CAMINO {ident[mid]}")
 
     # Sitios a los que se llega y de los que ya no se puede volver al principio.
-    back, queue = {first: []}, [first]
+    back, queue = {h: [] for h in homes}, list(homes)
     while queue:
         state = queue.pop()
         for nxt, _ in steps(state):
@@ -181,7 +226,7 @@ def main():
                     back[nxt] = []
                     queue.append(nxt)
                 back[nxt].append(state)
-    home, queue = {first}, [first]
+    home, queue = set(homes), list(homes)
     while queue:
         for state in back[queue.pop()]:
             if state not in home:

@@ -39,18 +39,7 @@ SurvivalArea_Battleground_EventScript_SNBuckIntro::
 	end
 
 SurvivalArea_Battleground_Text_PtNpc1_0:
-	.string "What should we talk about today? …Ah,\n"
-	.string "I know.\p"
-	.string "Let me tell you about the volcano\n"
-	.string "named Stark Mountain.\p"
-	.string "That volcano dates to when Sinnoh was\n"
-	.string "made by the melding of time and space.\p"
-	.string "Fiery lava spilled out and pooled, and\n"
-	.string "then it became a POKéMON.\p"
-	.string "It’s said the Magma Stone was used to\n"
-	.string "keep the POKéMON pinned down.\p"
-	.string "It kept the POKéMON from rampaging\n"
-	.string "and the volcano from erupting.$"
+	.string "…$"
 
 SurvivalArea_Battleground_Text_PtNpc1_1:
 	.string "Welcome to the Battleground! Make\n"

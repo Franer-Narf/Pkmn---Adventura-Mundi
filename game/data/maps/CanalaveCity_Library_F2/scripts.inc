@@ -8,9 +8,7 @@ CanalaveCity_Library_F2_Text_PtNpc1_0:
 	.string "for me to understand…$"
 
 CanalaveCity_Library_F2_Text_PtNpc1_1:
-	.string "That tremor… It was wicked!\p"
-	.string "I scrambled to find the book “Disaster\n"
-	.string "Strikes Survival Guide!”$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtNpc1::
 	lock
@@ -30,54 +28,14 @@ CanalaveCity_Library_F2_EventScript_PtSign1::
 	end
 
 CanalaveCity_Library_F2_Text_PtSign1:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign2::
 	msgbox CanalaveCity_Library_F2_Text_PtSign2, MSGBOX_SIGN
 	end
 
 CanalaveCity_Library_F2_Text_PtSign2:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign3::
 	msgbox CanalaveCity_Library_F2_Text_PtSign3, MSGBOX_SIGN
@@ -180,162 +138,42 @@ CanalaveCity_Library_F2_EventScript_PtSign15::
 	end
 
 CanalaveCity_Library_F2_Text_PtSign15:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign16::
 	msgbox CanalaveCity_Library_F2_Text_PtSign16, MSGBOX_SIGN
 	end
 
 CanalaveCity_Library_F2_Text_PtSign16:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign17::
 	msgbox CanalaveCity_Library_F2_Text_PtSign17, MSGBOX_SIGN
 	end
 
 CanalaveCity_Library_F2_Text_PtSign17:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign18::
 	msgbox CanalaveCity_Library_F2_Text_PtSign18, MSGBOX_SIGN
 	end
 
 CanalaveCity_Library_F2_Text_PtSign18:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign19::
 	msgbox CanalaveCity_Library_F2_Text_PtSign19, MSGBOX_SIGN
 	end
 
 CanalaveCity_Library_F2_Text_PtSign19:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign20::
 	msgbox CanalaveCity_Library_F2_Text_PtSign20, MSGBOX_SIGN
 	end
 
 CanalaveCity_Library_F2_Text_PtSign20:
-	.string "”Sinnoh’s Beginning as Told on Plates.”\p"
-	.string "This is a collection of engravings from\n"
-	.string "ancient Plates found in Sinnoh.\p"
-	.string "“The Original One breathed alone\n"
-	.string "before the universe came.”\p"
-	.string "“When the universe was created, its\n"
-	.string "shards became this Plate.”\p"
-	.string "“The power of defeated giants infuses\n"
-	.string "this Plate.”\p"
-	.string "“Two beings of time and space set free\n"
-	.string "from the Original One.”\p"
-	.string "“Three beings were born to bind time\n"
-	.string "and space.”\p"
-	.string "“Two make matter, and three make\n"
-	.string "spirit, shaping the world.”\p"
-	.string "“The powers of Plates are shared\n"
-	.string "among POKéMON.”\p"
-	.string "“The rightful bearer of a Plate draws\n"
-	.string "from the Plate it holds.”\p"
-	.string "{PLAYER} returned the book to its\n"
-	.string "place.$"
+	.string "…$"
 
 CanalaveCity_Library_F2_EventScript_PtSign21::
 	msgbox CanalaveCity_Library_F2_Text_PtSign21, MSGBOX_SIGN

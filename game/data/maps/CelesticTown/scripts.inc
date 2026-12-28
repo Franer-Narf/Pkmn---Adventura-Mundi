@@ -14,9 +14,7 @@ CelesticTown_EventScript_PtNpc2::
 	end
 
 CelesticTown_Text_PtNpc2:
-	.string "Hey, do you know what they say?\p"
-	.string "They say a POKéMON created the\n"
-	.string "SINNOH region.$"
+	.string "…$"
 
 CelesticTown_EventScript_PtNpc3::
 	msgbox CelesticTown_Text_PtNpc3, MSGBOX_NPC
@@ -73,12 +71,4 @@ CelesticTown_EventScript_SNElderOut::
 	end
 
 CelesticTown_Text_SNOddSpaceman:
-	.string "There’s an odd spaceman in front of\n"
-	.string "the ruins.\p"
-	.string "There isn’t anything there, but that\n"
-	.string "only seemed to make him get angry.\p"
-	.string "He’s saying he will blow the town up\n"
-	.string "with a bomb…\p"
-	.string "The nerve of it all…\p"
-	.string "If only I were younger, I’d punish that\n"
-	.string "spaceman with my POKéMON…$"
+	.string "…$"

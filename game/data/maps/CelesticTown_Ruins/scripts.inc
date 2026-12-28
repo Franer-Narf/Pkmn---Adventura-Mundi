@@ -17,30 +17,14 @@ CelesticTown_Ruins_EventScript_PtSign1::
 	end
 
 CelesticTown_Ruins_Text_PtSign1:
-	.string "{PLAYER} examined the ancient cave\n"
-	.string "painting.\p"
-	.string "Mysterious designs cover a whole\n"
-	.string "section of the wall.\p"
-	.string "There are three strange things forming\n"
-	.string "a triangle.\p"
-	.string "In the middle of them, a shining\n"
-	.string "sphere?\p"
-	.string "What is this all about?$"
+	.string "…$"
 
 CelesticTown_Ruins_EventScript_PtSign2::
 	msgbox CelesticTown_Ruins_Text_PtSign2, MSGBOX_SIGN
 	end
 
 CelesticTown_Ruins_Text_PtSign2:
-	.string "{PLAYER} examined the ancient cave\n"
-	.string "painting.\p"
-	.string "Mysterious designs cover a whole\n"
-	.string "section of the wall.\p"
-	.string "There are three strange things forming\n"
-	.string "a triangle.\p"
-	.string "In the middle of them, a shining\n"
-	.string "sphere?\p"
-	.string "What is this all about?$"
+	.string "…$"
 
 CelesticTown_Ruins_OnTransitionSN:
 	call CelesticTown_Ruins_EventScript_SNVis_CEL_CYRUS
@@ -127,11 +111,4 @@ CelesticTown_Ruins_Text_SNCharm2:
 	.string "the elder.$"
 
 CelesticTown_Ruins_Text_SNCharm3:
-	.string "This Old Charm is something made in\n"
-	.string "Celestic Town long, long ago.\p"
-	.string "It was made in honor of a mythical\n"
-	.string "deity said to have created Sinnoh.\p"
-	.string "These Old Charms are still discovered\n"
-	.string "now and again.\p"
-	.string "Since you’re in Celestic Town, why not\n"
-	.string "look around inside the ruins?$"
+	.string "…$"
