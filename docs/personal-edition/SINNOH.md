@@ -175,6 +175,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-18 | `85586319` | Compilación y exclusión EN/ES. mGBA 20/20 y 21/21 con v16 por ROM. [24 escenarios × 32 simulaciones](EXPERIENCIA.md) | Sin campañas completas ni partida personal | por repasar | ROM EN/ES 23.055.880/23.149.432 B, EWRAM 240.028 B, IWRAM 28.228 B con GCC 14.2.1. Solo pruebas y documentación, sin cambio de guardado |
 | CX-19 | `78d1edc8`, integrado con `536c7526` | mGBA C 3/3, 204 entradas cotejadas con TSV en ambas ROM, órdenes anteriores idénticos, exclusión EN/ES, límite IV, 475/475 y guardado 92/92 | Sin interfaz hasta CL-5. Comprobación antigua de Hoenn fallida también en la base (§7) | por repasar | CX-19 +1.024 B por ROM. Tras A11/A02, EN/ES 23.057.072/23.150.640 B. EWRAM 240.028 B, IWRAM 28.228 B y guardado sin cambios |
 | CX-20 | `d6cab80c` | 14 fichas, 28 conexiones recíprocas, 113 colisiones y 29 reubicaciones cotejadas con la base (§6.2) | Recorrido y guiones tras importar | por repasar | Solo documentación (§4). Sin variación de ROM, RAM ni guardado |
+| CX-21 | `207d6551` | 526 identificadores en 403 mapas, 1.206 Pokémon reconstruidos, 26 sustituciones verificadas en la ROM, 59 propuestas Rocket y exclusión EN/ES | Combates en Sinnoh, autoría individual de los 56 retratos ausentes y 88 enlaces de campo indirectos o sin combate | por repasar | Solo documentación (§4). Sin variación de ROM, RAM ni guardado. Dos identificadores solo consultan derrotas. Revisar 517 nombres ya ocupados al importar |
 
 ## 7. Peticiones a Claude
 
