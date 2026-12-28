@@ -19,10 +19,14 @@ def main():
         ('MAPSEC_EVER_GRANDE_CITY', 'HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE'),
         ('MAPSEC_BATTLE_FRONTIER', 'HEAL_LOCATION_BATTLE_FRONTIER_OUTSIDE_EAST'),
     ])
-    assert len(sections) == len(set(sections)) == 50
+    assert len(sections) == len(set(sections)) == 51
     map_sections = set()
     for path in (ROOT / 'src/data/region_map').glob('region_map_layout*.h'):
         map_sections.update(re.findall(r'MAPSEC_\w+', path.read_text()))
+    # Regio is not in the tables: region_map.c adds its cell after the first visit.
+    assert 'MAPSEC_PRIVATE_ISLAND' not in map_sections
+    assert 'PrivateIsland_CanFlyTo()' in source
+    map_sections.add('MAPSEC_PRIVATE_ISLAND')
     heals = {entry['id']: entry for entry in json.loads(
         (ROOT / 'src/data/heal_locations.json').read_text())['heal_locations']}
     maps = {}

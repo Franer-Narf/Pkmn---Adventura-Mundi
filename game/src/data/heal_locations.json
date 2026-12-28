@@ -479,6 +479,14 @@
       "respawn_x": 19,
       "respawn_y": 12,
       "respawn_npc": "LOCALID_JOHTO_INDIGO_PLATEAU_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_PRIVATE_ISLAND",
+      "map": "MAP_PRIVATE_ISLAND_EXTERIOR",
+      "x": 48,
+      "y": 34,
+      "respawn_map": "MAP_LILYCOVE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_LILYCOVE_NURSE"
     }
   ]
 }

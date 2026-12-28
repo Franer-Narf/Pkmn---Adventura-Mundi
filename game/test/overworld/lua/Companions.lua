@@ -344,9 +344,14 @@ scenario("nobody", function(tag, gender)
   end
 end)
 
--- sIslandSpots in src/companions.c: map number in group 101, local id of its companion, position.
-local SPOTS = { { 0, 5, 47, 63 }, { 0, 5, 55, 47 }, { 0, 5, 46, 35 }, { 1, 1, 3, 3 }, { 1, 1, 13, 4 }, { 2, 1, 17, 3 } }
-local ISLAND_ROOMS = { ISLAND, { "Chalet1F", 101, 1, 8, 9 }, { "Chalet2F", 101, 2, 19, 3 } }
+-- sIslandSpots in src/companions.c: map number in group 101, local id of its companion, position; and where
+-- to talk to them from, when it is not the south.
+local SPOTS = { { 0, 5, 47, 63 }, { 0, 5, 55, 47 }, { 0, 5, 46, 35 }, { 1, 1, 4, 2, 5, 2, "Left" }, { 1, 1, 16, 4 }, { 2, 1, 16, 4 } }
+local function approach(spot) -- from the south, or from where the furniture lets
+  warp({ "Spot", 101, spot[1] }, spot[5] or spot[3], spot[6] or spot[4] + 1)
+  F.face(spot[7] or "Up")
+end
+local ISLAND_ROOMS = { ISLAND, { "Chalet1F", 101, 1, 10, 9 }, { "Chalet2F", 101, 2, 8, 8 } }
 -- The spots where the partner is today, from the companion's flag and template in each of the three maps.
 local function islandSpots()
   local found = {}
@@ -432,10 +437,9 @@ scenario("bracelet", function(tag, gender)
         if places[s] then return end
         places[s] = true
         local q = SPOTS[s]
-        warp({ "Spot", 101, q[1] }, q[3], q[4] + 1)
+        approach(q)
         F.check(t .. ": stands at spot " .. s, isCompanion(objectAt(q[3], q[4]), who))
         F.shot(t .. "_island" .. s)
-        F.face("Up")
         -- They leave for the summit after their fifth talk; the wedding scenario covers that.
         setVar(VAR_STATE, var(VAR_STATE) & ~(7 << 11))
         F.check(t .. ": a talk at spot " .. s .. " ends", play(t .. "_isla" .. s, "B").back and var(VAR_ISLAND_DAY) == today(), where())
@@ -584,7 +588,7 @@ end)
 local function vows() local v = var(VAR_TALKS); return { ready = (v >> 14) & 1, married = (v >> 15) & 1, goodbye = (v >> 9) & 3 } end
 local function talkNumber() return (var(VAR_STATE) >> 11) & 7 end
 local SCRIPT_DATA = 100 -- ScriptContext.data, whose first word is the line on screen
-local SUMMIT, CHURCH, HOME = { 47, 8 }, 6, { 12, 4 }
+local SUMMIT, CHURCH, HOME = { 47, 8 }, 6, { 15, 4 }
 local OBJECT_INVISIBLE = 1 << 5 -- second byte of the object's flags
 local VAR_PLAYER_PALETTE = 0x40FC
 -- OBJ_EVENT_GFX_WEDDING_* of the personal couple, and of the companions as in GFX.
@@ -680,7 +684,7 @@ local function wedding(tag, gender, name, who, look)
   local x, y = F.pos()
   F.check(t .. ": and home again", ended and F.grp() == 101 and x == HOME[1] and y == HOME[2], where())
   F.check(t .. ": the game is saved", saved)
-  F.check(t .. ": the partner is there", isCompanion(objectAt(13, 4), who))
+  F.check(t .. ": the partner is there", isCompanion(objectAt(16, 4), who))
   F.check(t .. ": in the light of the day", F.r8(S.sSunset) == 0)
   F.shot(t .. "_home")
 
@@ -696,7 +700,7 @@ local function wedding(tag, gender, name, who, look)
   local function linesAt(spot, tries)
     local seen, count = {}, 0
     setVar(VAR_ISLAND_DAY, today())
-    warp({ "Spot", 101, spot[1] }, spot[3], spot[4] + 1); F.face("Up")
+    approach(spot)
     for i = 1, tries do
       F.press("A", 2); F.idle(60)
       local line = F.r32(S.sGlobalScriptContext + SCRIPT_DATA)
@@ -792,11 +796,11 @@ scenario("egg", function(tag, gender)
       -- Franer's girl walks the whole way; the boy's Egg has the counter of one from before the change.
       local at, limit = S.gParties + S.Pokemon.size, RIVAL_EGG_STEPS
       if gender == 0 then setCount(at, OLD_EGG_CYCLES); limit = OLD_EGG_CYCLES * 4 end
-      warp({ "Inn", 101, 1 }, 6, 8)
+      warp({ "Inn", 101, 1 }, 9, 6)
       local steps, left = 0, false
       while steps < limit + 8 and hasControl() do
         local x = F.pos()
-        if not F.step(x == 6 and "Right" or "Left") then break end
+        if not F.step(x == 9 and "Right" or "Left") then break end
         steps = steps + 1
       end
       F.check(t .. ": it hatches after " .. limit .. " steps", steps >= limit - 4 and steps <= limit + 4, steps)

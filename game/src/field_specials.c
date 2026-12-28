@@ -1152,6 +1152,9 @@ static void PCTurnOnEffect(struct Task *task)
             dx = 0;
             dy = -1;
             break;
+        case DIR_SOUTH: // The desk of the chalet's living room
+            dy = 1;
+            break;
         case DIR_WEST:
             dx = -1;
             dy = -1;
@@ -1265,6 +1268,9 @@ static void PCTurnOffEffect(void)
     case DIR_NORTH:
         dx = 0;
         dy = -1;
+        break;
+    case DIR_SOUTH: // The desk of the chalet's living room
+        dy = 1;
         break;
     case DIR_WEST:
         dx = -1;

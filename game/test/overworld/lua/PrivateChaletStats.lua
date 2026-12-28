@@ -6,7 +6,7 @@ local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "PrivateChaletStats
 local B = require("bank_pc_lib")(F, S)
 local follower = require("follower_interaction_lib")(F, S, B.unlocked)
 local mode = os.getenv("PW_CHALET_STATS_CASE") or "fresh"
-local X, Y = 15, 5 -- in front of the console
+local X, Y = 17, 3 -- in front of the console
 local changer = 892
 local order = {0, 1, 2, 4, 5, 3} -- Menu order against the stored HP/Atk/Def/Spe/SpA/SpD order.
 
@@ -183,7 +183,7 @@ local function phase7Edit()
   if not F.check("the editor commits both numbers and keeps the individual's other data",
     closeEditor("A") and stat(p,true,1)==iv and stat(p,false,1)==ev and protected(p)==initial and home()) then return end
   F.check("both edits persist on the continued file beside the garden and daycare",
-    B.warp(101,1,2,8) and B.saveContinue() and stat(p,true,1)==iv and stat(p,false,1)==ev
+    B.warp(101,1,9,6) and B.saveContinue() and stat(p,true,1)==iv and stat(p,false,1)==ev
       and protected(p)==initial and select(2,crops())==28 and F.r32(F.sb1()+S.SaveBlock1.daycare+280)~=0)
 end
 
@@ -335,10 +335,12 @@ local function runPC()
   if not F.check("loads the edited mon from the newer bedroom generation",
     at(2,X,Y) and matches(mon(0),false,{0,188,40,20,7,3}) and matches(mon(0),true,{31,0,10,20,5,30})) then return end
   if not F.check("walk downstairs and open the conventional home PC",
-    F.route({{6,5},{6,3},{9,3},{9,2},{10,2}},"to-PC")
-    and (function() F.press("Up",18); return B.await(function()return at(1,10,2)end)end)()
-    and F.route({{6,8},{2,8}},"downstairs-PC")
-    and (function() F.face("Up");return B.await(B.main,"A")end)()) then return end
+    F.route({{17,5},{12,5},{12,6},{8,6},{8,9}},"to-corridor")
+    and (function() F.press("Down",30); return B.await(function()return at(7,2,2) and B.unlocked()end)end)()
+    and F.route({{2,4},{18,4},{18,3}},"to-stairs")
+    and (function() F.press("Up",18); return B.await(function()return at(1,18,2) and B.unlocked()end)end)()
+    and F.route({{18,3},{9,3},{9,10},{3,10}},"downstairs-PC")
+    and (function() F.face("Down");return B.await(B.main,"A")end)()) then return end
   if not F.check("enter the PC deposit action through its ordinary menu",
     B.choose(0) and B.await(storage,"A") and B.choose(1)
     and B.await(function()return not F.ow()end)) then return end

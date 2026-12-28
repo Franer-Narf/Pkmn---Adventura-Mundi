@@ -61,10 +61,10 @@ local function residents()
 end
 
 local function layout()
-  F.check("the back door leads to the path", B.warp(ISLAND, HOUSE, 8, 2) and through("Up", GARDEN, 14, 4))
+  F.check("the back door leads to the path", B.warp(ISLAND, HOUSE, 10, 2) and through("Up", GARDEN, 14, 4))
   F.shot("facade")
-  F.check("and back into the house", through("Up", HOUSE, 8, 2) and through("Up", GARDEN, 14, 4))
-  F.check("the wall meets both sides of the house", place(10, 4) and blocked("Up") and place(18, 4) and blocked("Up"))
+  F.check("and back into the house", through("Up", HOUSE, 10, 2) and through("Up", GARDEN, 14, 4))
+  F.check("the wall meets both sides of the house", place(8, 4) and blocked("Up") and place(20, 4) and blocked("Up"))
   F.check("north-west corner", place(3, 4) and blocked("Up", "Left")); F.shot("north-west")
   F.check("west side", F.leg(3, 17) and blocked("Left", "Down")); F.shot("south-west")
   F.check("south side", F.leg(9, 17) and blocked("Down") and F.leg(26, 17)); F.shot("south-east")

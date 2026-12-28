@@ -1466,6 +1466,11 @@
     "PrivateIsland_Garden",
     "PrivateIsland_Underwater",
     "PrivateIsland_Caverns",
-    "PrivateIsland_Wedding"
+    "PrivateIsland_Wedding",
+    "PrivateIsland_Corridor",
+    "PrivateIsland_BoysRoom",
+    "PrivateIsland_GirlsRoom",
+    "PrivateIsland_GuestRoom",
+    "PrivateIsland_Bathroom"
   ]
 }

@@ -13581,7 +13581,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_GeneralNight",
-      "secondary_tileset": "gTileset_Rustboro",
+      "secondary_tileset": "gTileset_PrivateIsland",
       "border_filepath": "data/layouts/PrivateIsland_Exterior/border.bin",
       "blockdata_filepath": "data/layouts/PrivateIsland_Exterior/map.bin",
       "layout_version": "emerald"
@@ -13589,8 +13589,8 @@
     {
       "id": "LAYOUT_PRIVATE_ISLAND_CHALET1F",
       "name": "PrivateIsland_Chalet1F_Layout",
-      "width": 17,
-      "height": 11,
+      "width": 21,
+      "height": 13,
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_Building",
@@ -13607,7 +13607,7 @@
       "border_width": 2,
       "border_height": 2,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_PrivateChalet",
+      "secondary_tileset": "gTileset_PrivateBedroom",
       "border_filepath": "data/layouts/PrivateIsland_Chalet2F/border.bin",
       "blockdata_filepath": "data/layouts/PrivateIsland_Chalet2F/map.bin",
       "layout_version": "emerald"
@@ -13701,6 +13701,71 @@
       "secondary_tileset": "gTileset_PokeathlonInterior",
       "border_filepath": "data/layouts/PokeathlonDome_Stands/border.bin",
       "blockdata_filepath": "data/layouts/PokeathlonDome_Stands/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_CORRIDOR",
+      "name": "PrivateIsland_Corridor_Layout",
+      "width": 21,
+      "height": 8,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrivateRooms",
+      "border_filepath": "data/layouts/PrivateIsland_Corridor/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Corridor/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_BOYS_ROOM",
+      "name": "PrivateIsland_BoysRoom_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrivateBoys",
+      "border_filepath": "data/layouts/PrivateIsland_BoysRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_BoysRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_GIRLS_ROOM",
+      "name": "PrivateIsland_GirlsRoom_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrivateGirls",
+      "border_filepath": "data/layouts/PrivateIsland_GirlsRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_GirlsRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_GUEST_ROOM",
+      "name": "PrivateIsland_GuestRoom_Layout",
+      "width": 13,
+      "height": 10,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrivateRooms",
+      "border_filepath": "data/layouts/PrivateIsland_GuestRoom/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_GuestRoom/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PRIVATE_ISLAND_BATHROOM",
+      "name": "PrivateIsland_Bathroom_Layout",
+      "width": 11,
+      "height": 9,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrivateRooms",
+      "border_filepath": "data/layouts/PrivateIsland_Bathroom/border.bin",
+      "blockdata_filepath": "data/layouts/PrivateIsland_Bathroom/map.bin",
       "layout_version": "emerald"
     }
   ]

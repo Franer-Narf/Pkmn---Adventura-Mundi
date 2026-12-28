@@ -2182,6 +2182,59 @@ const struct Tileset gTileset_PrivateChalet =
     .callback = InitTilesetAnim_PrivateChalet,
 };
 
+// The other rooms of the house: corridor, guests and bathroom share one.
+const struct Tileset gTileset_PrivateRooms =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateRooms,
+    .palettes = gTilesetPalettes_PrivateRooms,
+    TILESET_METATILES(gMetatiles_PrivateRooms, gMetatileAttributes_PrivateRooms),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PrivateBedroom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateBedroom,
+    .palettes = gTilesetPalettes_PrivateBedroom,
+    TILESET_METATILES(gMetatiles_PrivateBedroom, gMetatileAttributes_PrivateBedroom),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PrivateBoys =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateBoys,
+    .palettes = gTilesetPalettes_PrivateBoys,
+    TILESET_METATILES(gMetatiles_PrivateBoys, gMetatileAttributes_PrivateBoys),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PrivateGirls =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PrivateGirls,
+    .palettes = gTilesetPalettes_PrivateGirls,
+    TILESET_METATILES(gMetatiles_PrivateGirls, gMetatileAttributes_PrivateGirls),
+    .callback = NULL,
+};
+
+// Regio's coast, estate wall, house front, jetty and boat. Bank 6 holds the lit windows.
+const struct Tileset gTileset_PrivateIsland =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .swapPalettes = (1 << 0),
+    .tiles = gTilesetTiles_PrivateIsland,
+    .palettes = gTilesetPalettes_PrivateIsland,
+    TILESET_METATILES(gMetatiles_PrivateIsland, gMetatileAttributes_PrivateIsland),
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PrivateGarden =
 {
     .isCompressed = TRUE,

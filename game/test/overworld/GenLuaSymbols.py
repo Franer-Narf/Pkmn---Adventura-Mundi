@@ -38,6 +38,8 @@ WANT = [
     "CB2_MoveRelearnerMain",
     # UsmDarkPopupIcons.lua opens the Start menu while the map-name pop-up task is still running.
     "Task_MapNamePopUpWindow",
+    # PrivateIslandBoat.lua: the list of ports is open, and Surf's music ends with the trip.
+    "Task_HandleScrollingMultichoiceInput", "sCurrentMapMusic",
     "gMain", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gSaveblock3",
     "gObjectEvents", "gPlayerAvatar", "gSelectedObjectEvent", "SpriteCB_TrainerIcons", "sRngLoopUnlocked",
     # RedGyarados.lua points the wandering Gyarados sprite at this callback.

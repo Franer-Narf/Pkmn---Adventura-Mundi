@@ -18,8 +18,8 @@
     {
       "local_id": "LOCALID_PRIVATE_CHALET1F_COMPANION",
       "graphics_id": "OBJ_EVENT_GFX_VAR_B",
-      "x": 3,
-      "y": 3,
+      "x": 4,
+      "y": 2,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -32,31 +32,31 @@
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 10,
+      "x": 10,
+      "y": 12,
       "elevation": 0,
       "dest_map": "MAP_PRIVATE_ISLAND_EXTERIOR",
       "dest_warp_id": "0"
     },
     {
-      "x": 14,
+      "x": 18,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_PRIVATE_ISLAND_CHALET2F",
+      "dest_map": "MAP_PRIVATE_ISLAND_CORRIDOR",
       "dest_warp_id": "0"
     },
     {
-      "x": 8,
+      "x": 10,
       "y": 1,
       "elevation": 0,
       "dest_map": "MAP_PRIVATE_ISLAND_GARDEN",
       "dest_warp_id": "0"
     },
     {
-      "x": 15,
+      "x": 19,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_PRIVATE_ISLAND_CHALET2F",
+      "dest_map": "MAP_PRIVATE_ISLAND_CORRIDOR",
       "dest_warp_id": "1"
     }
   ],
@@ -104,7 +104,63 @@
     },
     {
       "type": "sign",
-      "x": 11,
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "PrivateIsland_Chalet1F_EventScript_Cupboard"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet1F_EventScript_Island"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet1F_EventScript_Island"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet1F_EventScript_Island"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet1F_EventScript_Island"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet1F_EventScript_Island"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet1F_EventScript_Island"
+    },
+    {
+      "type": "sign",
+      "x": 14,
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -112,7 +168,7 @@
     },
     {
       "type": "sign",
-      "x": 12,
+      "x": 15,
       "y": 2,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -120,7 +176,7 @@
     },
     {
       "type": "sign",
-      "x": 13,
+      "x": 16,
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
@@ -128,16 +184,8 @@
     },
     {
       "type": "sign",
-      "x": 4,
-      "y": 5,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PrivateIsland_Chalet1F_EventScript_Table"
-    },
-    {
-      "type": "sign",
-      "x": 5,
-      "y": 5,
+      "x": 3,
+      "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "PrivateIsland_Chalet1F_EventScript_Table"
@@ -145,30 +193,30 @@
     {
       "type": "sign",
       "x": 4,
-      "y": 6,
+      "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "PrivateIsland_Chalet1F_EventScript_Table"
     },
     {
       "type": "sign",
-      "x": 5,
-      "y": 6,
+      "x": 3,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "PrivateIsland_Chalet1F_EventScript_Table"
     },
     {
       "type": "sign",
-      "x": 10,
-      "y": 6,
+      "x": 4,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PrivateIsland_Chalet1F_EventScript_Sofa"
+      "script": "PrivateIsland_Chalet1F_EventScript_Table"
     },
     {
       "type": "sign",
-      "x": 10,
+      "x": 12,
       "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -176,40 +224,40 @@
     },
     {
       "type": "sign",
-      "x": 14,
-      "y": 6,
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "PrivateIsland_Chalet1F_EventScript_Sofa"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "EventScript_TV"
     },
     {
       "type": "sign",
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "EventScript_BookShelf"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "EventScript_BookShelf"
+    },
+    {
+      "type": "sign",
       "x": 2,
-      "y": 8,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EventScript_BookShelf"
-    },
-    {
-      "type": "sign",
-      "x": 6,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "EventScript_BookShelf"
-    },
-    {
-      "type": "sign",
-      "x": 7,
-      "y": 1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "EventScript_BookShelf"
-    },
-    {
-      "type": "sign",
-      "x": 1,
-      "y": 8,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "EventScript_BookShelf"

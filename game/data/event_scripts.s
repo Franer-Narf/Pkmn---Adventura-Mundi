@@ -1270,6 +1270,11 @@ gStdScripts_End::
 	.include "data/maps/PrivateIsland_Underwater/scripts.inc"
 	.include "data/maps/PrivateIsland_Caverns/scripts.inc"
 	.include "data/maps/PrivateIsland_Wedding/scripts.inc"
+	.include "data/maps/PrivateIsland_Corridor/scripts.inc"
+	.include "data/maps/PrivateIsland_BoysRoom/scripts.inc"
+	.include "data/maps/PrivateIsland_GirlsRoom/scripts.inc"
+	.include "data/maps/PrivateIsland_GuestRoom/scripts.inc"
+	.include "data/maps/PrivateIsland_Bathroom/scripts.inc"
 	.include "data/maps/RegionHub_2F/scripts.inc"
 
 	.include "data/scripts/trainer_tower.inc"
