@@ -32,7 +32,7 @@ CeruleanCity_BikeShop_EventScript_ClerkGoodbye::
 
 CeruleanCity_BikeShop_EventScript_ExchangeBikeVoucher::
 	msgbox CeruleanCity_BikeShop_Text_OhBikeVoucherHereYouGo
-	giveitem ITEM_BICYCLE
+	givekeyitem ITEM_BICYCLE
 	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_BikeShop_EventScript_NoRoomForBicycle
 	setflag FLAG_GOT_BICYCLE
 	removeitem ITEM_BIKE_VOUCHER

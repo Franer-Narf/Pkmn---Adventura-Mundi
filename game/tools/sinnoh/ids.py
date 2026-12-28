@@ -7,18 +7,24 @@
 En la base, Sinnoh usa los identificadores de Hoenn. Aquí cada uno recibe otro que no existía. Un
 número repartido no cambia nunca, porque las partidas guardadas lo usan: lo nuevo va al final. Los
 entrenadores tienen aquí su nombre, y su número cuando import_zone.py trae la zona donde salen.
+
+Los árboles y rocas que se quitan se reconocen por su mapa y su casilla. Con esos números,
+tools/mapjson/GenObstacleTable.py escribe la tabla del juego.
 """
 import argparse
 import re
 import sys
 
-from base import GAME, IDS, Base, dump_json, is_shared, load_json
+from base import CODE_TOKENS, GAME, IDS, KEY_ITEMS, Base, dump_json, is_shared, load_json
 
 HEADER = GAME / "include/constants/sinnoh_ids.h"
+BERRIES = GAME / "src/data/sinnoh_berries.h"
 FIRST_FLAG = 32        # Las 32 primeras marcas de la región son las diarias
 LAST_FLAG = 0x4F6      # A partir de 0x4F7 están el título y las medallas
 MAX_VARS = 64
 MAX_TREES = 110
+MAX_OBSTACLES = 320
+OBSTACLE_SCRIPTS = {"EventScript_CutTree", "EventScript_RockSmash"}
 FIXED = {"FLAG_SYS_GAME_CLEAR": "FLAG_SINNOH_CHAMPION",
          **{f"FLAG_BADGE0{i}_GET": f"FLAG_SINNOH_BADGE_{i}" for i in range(1, 9)}}
 
@@ -37,6 +43,20 @@ def flag_name(old, owners, count):
     return "FLAG_SINNOH_" + re.sub(r"^FLAG_(?:DAILY_SN_|SN_)?", lambda m: "DAILY_" if "DAILY" in m[0] else "", old)
 
 
+def key_flag(item):
+    return "FLAG_KEY_" + item.removeprefix("ITEM_")
+
+
+def obstacle_key(name, event):
+    return f"{name}:{event['x']},{event['y']}"
+
+
+def starting_berries(base):
+    """Baya que tiene cada árbol al empezar la partida, según el nombre del árbol en la base."""
+    text = base.read("data/scripts/new_game.inc")
+    return dict(re.findall(r"setberrytree (BERRY_TREE_\w+), (BERRY_ID_\w+), BERRY_STAGE_BERRIES", text))
+
+
 def allocate(base, ids):
     owners, order = {}, []
     for name in base.maps:
@@ -45,6 +65,8 @@ def allocate(base, ids):
             if token not in owners:
                 order.append(token)
             owners.setdefault(token, []).append(map_id)
+
+    order += [key_flag(item) for item in KEY_ITEMS] + CODE_TOKENS
 
     count = {}
     for entry in ids["flags"].values():
@@ -67,7 +89,7 @@ def allocate(base, ids):
                 number, next_daily = next_daily, next_daily + 1
             else:
                 number, next_flag = next_flag, next_flag + 1
-            ids["flags"][token] = {"name": flag_name(token, owners[token], count), "id": number}
+            ids["flags"][token] = {"name": flag_name(token, owners.get(token, []), count), "id": number}
         elif token.startswith("VAR_") and token not in ids["vars"]:
             name = "VAR_SINNOH_" + re.sub(r"^VAR_(?:SINNOH_|SN_)?", "", token)
             ids["vars"][token] = {"name": name, "id": next_var}
@@ -77,6 +99,14 @@ def allocate(base, ids):
         elif token.startswith("BERRY_TREE_") and token not in ids["berry_trees"]:
             ids["berry_trees"][token] = {"name": "BERRY_TREE_SINNOH_" + token.removeprefix("BERRY_TREE_"),
                                          "id": len(ids["berry_trees"])}
+    berries = starting_berries(base)
+    for token, entry in ids["berry_trees"].items():
+        entry["berry"] = berries.get(token, "BERRY_ID_NONE")
+    obstacles = ids.setdefault("obstacles", {})
+    for name in base.maps:
+        for event in base.map_json(name).get("object_events") or []:
+            if event.get("script") in OBSTACLE_SCRIPTS:
+                obstacles.setdefault(obstacle_key(name, event), {"id": len(obstacles)})
 
     problems = []
     if next_daily > FIRST_FLAG:
@@ -87,8 +117,10 @@ def allocate(base, ids):
         problems.append(f"{next_var} variables y solo caben {MAX_VARS}")
     if len(ids["berry_trees"]) > MAX_TREES:
         problems.append(f"{len(ids['berry_trees'])} árboles y solo caben {MAX_TREES}")
+    if len(obstacles) > MAX_OBSTACLES:
+        problems.append(f"{len(obstacles)} obstáculos y solo caben {MAX_OBSTACLES}")
     for kind, table in ids.items():
-        names = [e["name"] for e in table.values()]
+        names = [e["name"] for e in table.values() if "name" in e]
         numbers = [e["id"] for e in table.values() if e["id"] is not None]
         for what, values in (("nombre", names), ("número", numbers)):
             for value in sorted({v for v in values if values.count(v) > 1}):
@@ -119,20 +151,37 @@ def render(ids):
     lines.append("")
     trainers = {k: v for k, v in ids["trainers"].items() if v["id"] is not None}
     block(trainers, "SINNOH_TRAINER_ID_OFFSET")
-    lines += [f"#define SINNOH_TRAINERS_COUNT {len(trainers)}", "",
+    lines += [f"#define SINNOH_TRAINERS_COUNT {len(trainers)}", ""]
+    block(ids["berry_trees"], "SINNOH_BERRY_TREE_ID_OFFSET")
+    lines += ["",
               "#endif // GUARD_CONSTANTS_SINNOH_IDS_H", ""]
     return "\n".join(lines)
+
+
+def render_berries(ids):
+    lines = ["//", "// NO EDITAR A MANO. Lo escribe tools/sinnoh/ids.py a partir de tools/sinnoh/ids.json", "//", "",
+             "// Baya de cada árbol de Sinnoh al empezar la partida, o al llegar de una versión sin Sinnoh.",
+             "static const u8 sSinnohStartingBerries[SINNOH_BERRY_TREES_COUNT] =", "{"]
+    lines += [f"    [{e['name']} - SINNOH_BERRY_TREE_ID_OFFSET] = {e['berry']}," for e in ids["berry_trees"].values()]
+    return "\n".join(lines + ["};", ""])
 
 
 def load():
     if IDS.exists():
         return load_json(IDS)
-    return {"flags": {}, "vars": {}, "trainers": {}, "berry_trees": {}}
+    return {"flags": {}, "vars": {}, "trainers": {}, "berry_trees": {}, "obstacles": {}}
 
 
 def save(ids):
     dump_json(IDS, ids)
     HEADER.write_text(render(ids), encoding="utf-8")
+    BERRIES.write_text(render_berries(ids), encoding="utf-8")
+
+
+def stale(ids):
+    """Cabeceras que no corresponden a ids.json."""
+    return [path.name for path, text in ((HEADER, render(ids)), (BERRIES, render_berries(ids)))
+            if not path.exists() or path.read_text(encoding="utf-8") != text]
 
 
 def new_name(ids, token):
@@ -155,8 +204,8 @@ def main():
     before = load()
     ids = allocate(Base(args.base), load())
     if args.check:
-        if ids != before or not HEADER.exists() or HEADER.read_text(encoding="utf-8") != render(ids):
-            sys.exit("FALLO: ids.json o sinnoh_ids.h no están al día")
+        if ids != before or stale(ids):
+            sys.exit("FALLO: ids.json o las cabeceras no están al día")
         print("PASS")
         return
     save(ids)

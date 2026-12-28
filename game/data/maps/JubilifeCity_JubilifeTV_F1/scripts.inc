@@ -174,7 +174,7 @@ JubilifeCity_JubilifeTV_F1_Text_SNLotLookUp:
 	.string "…$"
 
 JubilifeCity_JubilifeTV_F1_Text_SNLotNumber:
-	.string "Your Loto Ticket is {STR_VAR_1}.\p"
+	.string "Your ticket is {STR_VAR_1}.\p"
 	.string "Now, let’s see if it matches the ID No.\n"
 	.string "of any of your POKéMON.$"
 

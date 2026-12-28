@@ -26,6 +26,10 @@ enum InGameTradeID
     INGAME_TRADE_VOLTORB,
     INGAME_TRADE_ONIX,
     INGAME_TRADE_MR_MIME_EMY,
+    // Sinnoh (Platinum)
+    INGAME_TRADE_KAZZA,
+    INGAME_TRADE_CHARAP,
+    INGAME_TRADE_GASPAR,
 };
 
 // Return values for CanTradeSelectedMon and CanSpinTradeMon

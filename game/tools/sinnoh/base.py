@@ -32,6 +32,29 @@ WARP_FIXES = {
     ("TwinleafTown", 3): ("MAP_TWINLEAF_TOWN_HOUSE2", "0"),
 }
 
+# Objetos clave de la base que aquí son una marca, con el texto que los nombra (data/scripts/sinnoh.inc).
+KEY_ITEMS = {
+    "ITEM_COUPON_1": "Coupon", "ITEM_COUPON_2": "Coupon", "ITEM_COUPON_3": "Coupon",
+    "ITEM_LUNAR_WING": "LunarWing", "ITEM_OLD_CHARM": "OldCharm", "ITEM_SUITE_KEY": "SuiteKey",
+    "ITEM_GALACTIC_KEY": "GalacticKey",
+}
+# Objetos que también se consiguen en las otras regiones y de los que solo hay uno en la mochila.
+ONE_COPY = re.compile(r"ITEM_(?:HM\w+|(?:OLD|GOOD|SUPER)_ROD|WAILMER_PAIL|BICYCLE)")
+# Especies que el juego aún no tiene activas y el bloque que las trae. Su escena queda comentada.
+PENDING_SPECIES = {"SPECIES_DARKRAI": "CX-14", "SPECIES_CRESSELIA": "CX-14"}
+# Lo que solo usa el código y por eso no aparece en ningún mapa.
+CODE_TOKENS = ["VAR_SN_HONEY_DAY"]
+
+# Objetos del suelo que en la base están donde no se puede llegar, y la casilla más cercana a la que sí,
+# con su altura.
+PLACE_FIXES = {
+    ("EternaForest", 70, 1): (64, 8, 3), ("OldChateau_DiningRoom", 2, 0): (2, 1, 3), ("Route220", 20, 24): (21, 23, 1),
+    ("Route207", 46, 21): (43, 21, 3), ("Route207", 49, 13): (50, 13, 4),
+}
+# Bordes de diseño que en la base salen mal, y de qué diseño se toma el bueno: el del cuarto 2 del Viejo
+# Caserón usa casillas que no existen, y el de la Ruta 218 pone árboles en medio del mar.
+BORDER_FIXES = {"LAYOUT_OLD_CHATEAU_SIDE_ROOM_2": "LAYOUT_OLD_CHATEAU_SIDE_ROOM_1", "LAYOUT_ROUTE218": "LAYOUT_ROUTE220"}
+
 TOKEN = re.compile(r"\b(?:FLAG|VAR|TRAINER|BERRY_TREE)_\w+")
 STRING_OR_COMMENT = re.compile(r'"(?:\\.|[^"\\])*"|@[^\n]*')
 
@@ -97,6 +120,9 @@ class Base:
         for (owner, number), (target, warp) in WARP_FIXES.items():
             if owner == name:
                 data["warp_events"][number].update(dest_map=target, dest_warp_id=warp)
+        for event in (data.get("object_events") or []) + (data.get("bg_events") or []):
+            if (name, event["x"], event["y"]) in PLACE_FIXES:
+                event["x"], event["y"], event["elevation"] = PLACE_FIXES[name, event["x"], event["y"]]
         return data
 
     def scripts(self, name):

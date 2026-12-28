@@ -155,16 +155,16 @@ JubilifeCity_EventScript_President::
 	lock
 	faceplayer
 	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_PresidentAfter
-	checkitem ITEM_COUPON_1
+	sn_checkkey FLAG_SINNOH_KEY_COUPON_1
 	goto_if_eq VAR_RESULT, FALSE, JubilifeCity_EventScript_PresidentNoCoupons
-	checkitem ITEM_COUPON_2
+	sn_checkkey FLAG_SINNOH_KEY_COUPON_2
 	goto_if_eq VAR_RESULT, FALSE, JubilifeCity_EventScript_PresidentNoCoupons
-	checkitem ITEM_COUPON_3
+	sn_checkkey FLAG_SINNOH_KEY_COUPON_3
 	goto_if_eq VAR_RESULT, FALSE, JubilifeCity_EventScript_PresidentNoCoupons
 	msgbox JubilifeCity_Text_PresidentCoupons, MSGBOX_DEFAULT
-	removeitem ITEM_COUPON_1
-	removeitem ITEM_COUPON_2
-	removeitem ITEM_COUPON_3
+	sn_takekey FLAG_SINNOH_KEY_COUPON_1
+	sn_takekey FLAG_SINNOH_KEY_COUPON_2
+	sn_takekey FLAG_SINNOH_KEY_COUPON_3
 	playfanfare MUS_OBTAIN_ITEM
 	message JubilifeCity_Text_ReceivedPokenav
 	waitfanfare
@@ -193,37 +193,37 @@ JubilifeCity_EventScript_PresidentAfter::
 JubilifeCity_EventScript_Clown1::
 	lock
 	faceplayer
-	checkitem ITEM_COUPON_1
+	sn_checkkey FLAG_SINNOH_KEY_COUPON_1
 	goto_if_eq VAR_RESULT, TRUE, JubilifeCity_EventScript_ClownDone
 	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_ClownDone
 	msgbox JubilifeCity_Text_ClownQuiz1, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, JubilifeCity_EventScript_ClownWrong
 	msgbox JubilifeCity_Text_ClownRight, MSGBOX_DEFAULT
-	giveitem ITEM_COUPON_1
+	sn_givekey FLAG_SINNOH_KEY_COUPON_1, Sinnoh_Text_KeyCoupon
 	goto JubilifeCity_EventScript_ClownRight
 
 JubilifeCity_EventScript_Clown2::
 	lock
 	faceplayer
-	checkitem ITEM_COUPON_2
+	sn_checkkey FLAG_SINNOH_KEY_COUPON_2
 	goto_if_eq VAR_RESULT, TRUE, JubilifeCity_EventScript_ClownDone
 	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_ClownDone
 	msgbox JubilifeCity_Text_ClownQuiz2, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, JubilifeCity_EventScript_ClownWrong
 	msgbox JubilifeCity_Text_ClownRight, MSGBOX_DEFAULT
-	giveitem ITEM_COUPON_2
+	sn_givekey FLAG_SINNOH_KEY_COUPON_2, Sinnoh_Text_KeyCoupon
 	goto JubilifeCity_EventScript_ClownRight
 
 JubilifeCity_EventScript_Clown3::
 	lock
 	faceplayer
-	checkitem ITEM_COUPON_3
+	sn_checkkey FLAG_SINNOH_KEY_COUPON_3
 	goto_if_eq VAR_RESULT, TRUE, JubilifeCity_EventScript_ClownDone
 	goto_if_set FLAG_SYS_POKENAV_GET, JubilifeCity_EventScript_ClownDone
 	msgbox JubilifeCity_Text_ClownQuiz3, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, JubilifeCity_EventScript_ClownWrong
 	msgbox JubilifeCity_Text_ClownRight, MSGBOX_DEFAULT
-	giveitem ITEM_COUPON_3
+	sn_givekey FLAG_SINNOH_KEY_COUPON_3, Sinnoh_Text_KeyCoupon
 	goto JubilifeCity_EventScript_ClownRight
 
 JubilifeCity_EventScript_ClownRight::

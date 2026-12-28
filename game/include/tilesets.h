@@ -129,6 +129,20 @@ extern const struct Tileset gTileset_SinnohPokemonCenter;
 extern const struct Tileset gTileset_SinnohShop;
 extern const struct Tileset gTileset_SinnohPokemonSchool;
 extern const struct Tileset gTileset_SinnohFacility;
+extern const struct Tileset gTileset_SinnohJubilife;
+extern const struct Tileset gTileset_SinnohMauville;
+extern const struct Tileset gTileset_SinnohCanalave;
+extern const struct Tileset gTileset_SinnohSunnyshore;
+extern const struct Tileset gTileset_SinnohValor;
+extern const struct Tileset gTileset_SinnohCave;
+extern const struct Tileset gTileset_SinnohLilycoveMuseum;
+extern const struct Tileset gTileset_SinnohPasos;
+extern const struct Tileset gTileset_SinnohOreburghGym;
+extern const struct Tileset gTileset_SinnohOreburghMuseum;
+extern const struct Tileset gTileset_SinnohPrettyPetalFlowerShop;
+extern const struct Tileset gTileset_SinnohBikeShop;
+extern const struct Tileset gTileset_SinnohEternaGym;
+extern const struct Tileset gTileset_SinnohCanalaveCityGym;
 // END tools/sinnoh tilesets
 #endif //GUARD_tilesets_H
 extern const struct Tileset gTileset_JohtoDayCare;

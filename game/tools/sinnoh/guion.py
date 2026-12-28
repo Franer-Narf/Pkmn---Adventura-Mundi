@@ -27,8 +27,8 @@ COUNTERPART = re.compile(r"setvar (VAR_OBJ_GFX_ID_\w), OBJ_EVENT_GFX_SINNOH_(?:D
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 # Abre el menú POKéMON con el inicial de Sinnoh. Aquí el jugador llega con su equipo.
 OPENS_MENU = "Sinnoh_EventScript_SetPokemonMenu"
-# Escenas que no mueven a nadie y también son de aquella historia.
-SCENES = {"TwinleafTown_MainHouse_2F_EventScript_TV"}
+# Escenas que hay que nombrar: la primera no mueve a nadie, y en la otra Serbal entra a mitad de un guion que se queda.
+SCENES = {"TwinleafTown_MainHouse_2F_EventScript_TV", "EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNRowan"}
 # Tras una de estas órdenes no se sigue leyendo.
 STOPS = {"end", "return", "goto", "gotostd", "step_end", "pokemartlistend", "killscript", "endram"}
 # Órdenes que no cambian nada por sí solas.
@@ -136,6 +136,7 @@ def strip_map(data, script):
             script.blocks[label] = [
                 l for l in lines
                 if not COUNTERPART.search(code(l)) and OPENS_MENU not in code(l)
+                and not (code(l).startswith(("goto_if", "call_if")) and code(l).split()[-1] in SCENES)
                 and not (code(l).split()[:1] in (["setflag"], ["clearflag"]) and code(l).split()[-1] in flags)]
 
     links = script.links()

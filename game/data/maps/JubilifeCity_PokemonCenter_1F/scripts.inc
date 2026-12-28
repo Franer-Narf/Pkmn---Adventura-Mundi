@@ -33,10 +33,10 @@ JubilifeCity_PokemonCenter_1F_EventScript_PtNpc2::
 	end
 
 JubilifeCity_PokemonCenter_1F_Text_PtNpc2:
-	.string "In the Union Room upstairs, you can\n"
-	.string "chat and trade with other people.\p"
-	.string "And that's not all you can do. Check it\n"
-	.string "out!$"
+	.string "Trainers gather here to chat\n"
+	.string "and compare their teams.\p"
+	.string "Go say hello! You might\n"
+	.string "learn a thing or two.$"
 
 JubilifeCity_PokemonCenter_1F_EventScript_PtNpc3::
 	msgbox JubilifeCity_PokemonCenter_1F_Text_PtNpc3, MSGBOX_NPC

@@ -70,6 +70,10 @@ VALUE_SLOTS = {
     ("addmoney", 1),
     ("removemoney", 1),
     ("checkmoney", 1),
+    # Número del búfer donde se arma el movimiento (asm/macros/event.inc), no un puntero.
+    ("sn_playerface", 2),
+    ("sn_walkto", 7),
+    ("sn_walktoplayer", 4),
 }
 
 # A VALUE_SLOTS entry must look like a value slot in the tree. Below MIN_SAMPLE call sites there

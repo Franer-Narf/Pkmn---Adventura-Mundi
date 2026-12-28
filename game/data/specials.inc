@@ -740,3 +740,10 @@ gSpecials::
 	def_special SinnohPathTo
 	def_special SinnohPlayerFaceObject
 	def_special SinnohGetObjectPos
+	def_special SinnohPartyHasSpecies
+	def_special SinnohPartyHasRotom
+	def_special SinnohRotomAppliance
+	def_special SinnohRandomFossil
+	def_special SinnohHoneySlather
+	def_special SinnohHoneyReady
+	def_special SinnohHoneyTreeMon

@@ -36,29 +36,433 @@
     "JubilifeCity_Flat3_F3",
     "JubilifeCity_PokemonCenter_1F",
     "JubilifeCity_Mart",
-    "VerityLakefront"
+    "VerityLakefront",
+    "OreburghCity",
+    "FloaromaTown",
+    "EternaCity",
+    "CanalaveCity",
+    "Route203",
+    "Route204",
+    "Route205_North",
+    "Route205_South",
+    "Route206",
+    "Route207",
+    "Route218",
+    "Route219",
+    "Route220",
+    "Route221",
+    "ValleyWindworks",
+    "EternaForest",
+    "IronIsland",
+    "FuegoIronworks",
+    "FullmoonIsland",
+    "FullmoonIsland_Forest",
+    "NewmoonIsland",
+    "NewmoonIsland_Forest",
+    "FloaromaMeadow",
+    "OreburghGate_1F",
+    "OreburghGate_B1F",
+    "OreburghMine_B1F",
+    "OreburghMine_B2F",
+    "RavagedPath",
+    "IronIsland_1F",
+    "IronIsland_B1F_Left",
+    "IronIsland_B1F_Right",
+    "IronIsland_B2F_Left",
+    "IronIsland_B2F_Right",
+    "IronIsland_B3F",
+    "WaywardCave_1F",
+    "WaywardCave_B1F",
+    "OldChateau_Entrance",
+    "OldChateau_SideRoom_1",
+    "OldChateau_SideRoom_2",
+    "OldChateau_DiningRoom",
+    "OldChateau_2F",
+    "Route206_North",
+    "Route206_South",
+    "Route218_East",
+    "Route218_West",
+    "Route221_House",
+    "IronIsland_House",
+    "FuegoIronworks_Inside",
+    "OreburghCity_Flat1_F1",
+    "OreburghCity_Flat1_F2",
+    "OreburghCity_Flat2_F1",
+    "OreburghCity_Flat2_F2",
+    "OreburghCity_Flat3_F1",
+    "OreburghCity_Flat3_F2",
+    "OreburghCity_House1",
+    "OreburghCity_House2",
+    "OreburghCity_House3",
+    "OreburghCity_Gym",
+    "OreburghCity_PokemonCenter_1F",
+    "OreburghCity_Mart",
+    "OreburghCity_MiningMuseum",
+    "OreburghCity_MiningMuseum_2F",
+    "FloaromaTown_FlowerShop",
+    "FloaromaTown_PokemonCenter_1F",
+    "FloaromaTown_Mart",
+    "EternaCity_Flat1_F1",
+    "EternaCity_Flat1_F2",
+    "EternaCity_HerbShop",
+    "EternaCity_UndergroundManHouse",
+    "EternaCity_CycleShop",
+    "EternaCity_House1",
+    "EternaCity_House2",
+    "EternaCity_Gym",
+    "EternaCity_PokemonCenter_F1",
+    "EternaCity_Mart",
+    "EternaCity_GalacticBuilding_1F",
+    "EternaCity_GalacticBuilding_2F",
+    "EternaCity_GalacticBuilding_3F",
+    "EternaCity_GalacticBuilding_4F",
+    "EternaCity_GalacticBuilding_B1F",
+    "EternaCity_GalacticBuilding_RotomsRoom",
+    "CanalaveCity_Library_F1",
+    "CanalaveCity_Library_F2",
+    "CanalaveCity_Library_F3",
+    "CanalaveCity_House1",
+    "CanalaveCity_House2",
+    "CanalaveCity_House3",
+    "CanalaveCity_House4",
+    "CanalaveCity_HarborInn",
+    "CanalaveCity_PokemonCenter_1F",
+    "CanalaveCity_Mart",
+    "CanalaveCity_Gym",
+    "ValleyWindoworks_Indoor",
+    "Route205_House",
+    "FloaromaTown_House1",
+    "FloaromaTown_House2",
+    "FloaromaMeadow_House",
+    "EternaCity_Flat1_F3"
   ],
   "pending": {
-    "TwinleafTown": [
-      "borde down: MAP_ROUTE220"
-    ],
     "SandgemTown": [
-      "puerta 0: MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
-      "borde down: MAP_ROUTE219"
+      "puerta 0: MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"
     ],
-    "JubilifeCity": [
-      "puerta 0: MAP_ROUTE218_EAST",
-      "borde left: MAP_ROUTE218",
-      "borde right: MAP_ROUTE203",
-      "borde up: MAP_ROUTE204"
+    "EternaCity": [
+      "borde right: MAP_ROUTE211_WEST"
+    ],
+    "Route207": [
+      "puerta 0: MAP_MT_CORONET_1F_SOUTH",
+      "puerta 1: MAP_MT_CORONET_2F"
+    ],
+    "IronIsland_B3F": [
+      "puerta 2: MAP_IRON_RUINS",
+      "puerta 3: MAP_IRON_RUINS"
     ]
   },
   "specials": {
     "SandgemTown_RivalHouse_F1": [
       "SinnohDailyOutbreak"
+    ],
+    "FullmoonIsland_Forest": [
+      "SinnohAddRoamer"
     ]
   },
   "pics": [
-    "TRAINER_SINNOH_JOHANNA: Sinnoh School Kid F -> School Kid F"
-  ]
+    "TRAINER_SINNOH_JOHANNA: Sinnoh School Kid F -> School Kid F",
+    "TRAINER_SINNOH_DECLAN: Sinnoh Bug Catcher -> Bug Catcher",
+    "TRAINER_SINNOH_FREDRICK: Sinnoh Aroma Lady -> Aroma Lady",
+    "TRAINER_SINNOH_LEAH: Sinnoh Hiker -> Hiker",
+    "TRAINER_SINNOH_FELIX: Sinnoh Aroma Lady -> Aroma Lady",
+    "TRAINER_SINNOH_FOSTER: Sinnoh Hiker -> Hiker",
+    "TRAINER_SINNOH_AUSTINA: Sinnoh Battle Girl -> Battle Girl",
+    "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_1: TRAINER_PIC_SINNOH_CYCLIST_M -> Cycling Triathlete M",
+    "TRAINER_SINNOH_ISABELLA: TRAINER_PIC_SINNOH_CYCLIST_M -> Cycling Triathlete M",
+    "TRAINER_SINNOH_GRUNT_WEATHER_INST_1: TRAINER_PIC_SINNOH_CYCLIST_M -> Cycling Triathlete M",
+    "TRAINER_SINNOH_GRUNT_SPACE_CENTER_1: TRAINER_PIC_SINNOH_CYCLIST_M -> Cycling Triathlete M",
+    "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_6: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_ARCHIE: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_VINCENT: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_LEROY: TRAINER_PIC_SINNOH_BATTLE_GIRL -> Battle Girl",
+    "TRAINER_SINNOH_LUNG: TRAINER_PIC_SINNOH_GUITARIST -> Guitarist",
+    "TRAINER_SINNOH_NIKKI: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_BRENDA: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_KATIE: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_CHARLIE: Sinnoh Galactic Grunt M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_JODY: Sinnoh Bug Catcher -> Bug Catcher",
+    "TRAINER_SINNOH_KEIRA: Sinnoh Psychic F -> Psychic F",
+    "TRAINER_SINNOH_JENNIFER: Sinnoh Psychic M -> Psychic M",
+    "TRAINER_SINNOH_HOPE: Sinnoh Bug Catcher -> Bug Catcher",
+    "TRAINER_SINNOH_SHANNON: Sinnoh Bug Catcher -> Bug Catcher",
+    "TRAINER_SINNOH_MICHELLE: Sinnoh Psychic M -> Psychic M",
+    "TRAINER_SINNOH_CAROLINE: Sinnoh Psychic F -> Psychic F",
+    "TRAINER_SINNOH_MARY: Sinnoh Worker -> Engineer Frlg",
+    "TRAINER_SINNOH_ALIX: Sinnoh Worker -> Engineer Frlg",
+    "TRAINER_SINNOH_ROSE_5: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_DUSTY_1: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_DUSTY_3: TRAINER_PIC_SINNOH_BATTLE_GIRL -> Battle Girl",
+    "TRAINER_SINNOH_DUSTY_4: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_DUSTY_5: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_LOLA_1: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_LOLA_2: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_LOLA_3: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_LOLA_4: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_WILTON_2: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_WILTON_3: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_BROOKE_1: TRAINER_PIC_SINNOH_RUIN_MANIAC -> Ruin Maniac",
+    "TRAINER_SINNOH_BROOKE_2: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_LOLA_5: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_RICKY_1: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_RICKY_2: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_ROARK_1: Sinnoh Leader Roark -> Leader Brawly",
+    "TRAINER_SINNOH_ISAIAH_4: TRAINER_PIC_SINNOH_LEADER_ROARK -> Leader Brawly",
+    "TRAINER_SINNOH_ALEXIA: Sinnoh Leader Gardenia -> Leader Roxanne",
+    "TRAINER_SINNOH_OWEN: Sinnoh Aroma Lady -> Aroma Lady",
+    "TRAINER_SINNOH_WARREN: Sinnoh Aroma Lady -> Aroma Lady",
+    "TRAINER_SINNOH_ISAIAH_5: TRAINER_PIC_SINNOH_LEADER_GARDENIA -> Leader Brawly",
+    "TRAINER_SINNOH_CLARENCE: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_TERRY: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_GRUNT_SPACE_CENTER_6: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_GRUNT_SPACE_CENTER_7: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_BRENDAN_RUSTBORO_TREECKO: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_BRENDAN_RUSTBORO_MUDKIP: TRAINER_PIC_SINNOH_SCIENTIST -> TRAINER_PIC_SCIENTIST_FRLG",
+    "TRAINER_SINNOH_JERRY_4: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_JERRY_5: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_KAREN_2: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_KAREN_3: TRAINER_PIC_SINNOH_WORKER -> Engineer Frlg",
+    "TRAINER_SINNOH_KAREN_4: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_JERRY_2: TRAINER_PIC_SINNOH_LEADER_BYRON -> Leader Brawly",
+    "TRAINER_SINNOH_KATELYN_4: TRAINER_PIC_SINNOH_LEADER_BYRON -> Leader Brawly",
+    "TRAINER_SINNOH_GEORGE: Sinnoh Galactic Grunt M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_BERKE: Sinnoh Galactic Grunt M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG"
+  ],
+  "texts": {
+    "TwinleafTown": [
+      "TwinleafTown_Text_PtNpc3",
+      "TwinleafTown_Text_SNMailboxRival"
+    ],
+    "SandgemTown": [
+      "SandgemTown_Text_Sign1"
+    ],
+    "JubilifeCity": [
+      "JubilifeCity_Text_PresidentNoCoupons",
+      "JubilifeCity_Text_PresidentCoupons",
+      "JubilifeCity_Text_ReceivedPokenav",
+      "JubilifeCity_Text_PresidentPokenav",
+      "JubilifeCity_Text_PresidentAfter"
+    ],
+    "TwinleafTown_MainHouse_1F": [
+      "TwinleafTown_MainHouse_1F_Text_BarrysMom2",
+      "TwinleafTown_MainHouse_1F_Text_MomTalk",
+      "TwinleafTown_MainHouse_1F_Text_SNMomPost",
+      "TwinleafTown_MainHouse_1F_Text_SNMomRest",
+      "TwinleafTown_MainHouse_1F_Text_SNMomA",
+      "TwinleafTown_MainHouse_1F_Text_SNMomB",
+      "TwinleafTown_MainHouse_1F_Text_SNMomC",
+      "TwinleafTown_MainHouse_1F_Text_SNMomImpatient",
+      "TwinleafTown_MainHouse_1F_Text_SNMomIsntRivalWaiting",
+      "TwinleafTown_MainHouse_1F_Text_SNMomInstructions",
+      "TwinleafTown_MainHouse_1F_Text_SNMomRestMorning",
+      "TwinleafTown_MainHouse_1F_Text_SNMomRestNight",
+      "TwinleafTown_MainHouse_1F_Text_SNMomRestLate",
+      "TwinleafTown_MainHouse_1F_Text_SNMomWorried"
+    ],
+    "Twinleaf_Town_RivalsHouse_F1": [
+      "Twinleaf_Town_RivalsHouse_F1_Text_SNLooking",
+      "Twinleaf_Town_RivalsHouse_F1_Text_SNRocketed",
+      "Twinleaf_Town_RivalsHouse_F1_Text_SNFriends",
+      "Twinleaf_Town_RivalsHouse_F1_Text_SNTookOff"
+    ],
+    "TwinleafTown_Haouse1": [
+      "TwinleafTown_Haouse1_Text_PtNpc1"
+    ],
+    "SandgemTown_RivalHouse_F1": [
+      "SandgemTown_RivalHouse_F1_Text_PtNpc1",
+      "SandgemTown_RivalHouse_F1_Text_SNNational",
+      "SandgemTown_RivalHouse_F1_Text_SNSwarm2"
+    ],
+    "JubilifeCity_Flat2_F2": [
+      "JubilifeCity_Flat2_F2_Text_PtNpc2",
+      "JubilifeCity_Flat2_F2_Text_PtNpc3"
+    ],
+    "VerityLakefront": [
+      "VerityLakefront_Text_Sign1"
+    ],
+    "OreburghCity": [
+      "OreburghCity_Text_PtNpc4"
+    ],
+    "FloaromaTown": [
+      "FloaromaTown_Text_PtNpc3"
+    ],
+    "EternaCity": [
+      "EternaCity_Text_PtNpc3",
+      "EternaCity_Text_PtNpc4",
+      "EternaCity_Text_PtNpc6"
+    ],
+    "CanalaveCity": [
+      "CanalaveCity_Text_PtNpc3",
+      "CanalaveCity_EventScript_PtNpc1_Text_SNVar0",
+      "CanalaveCity_EventScript_PtNpc2_Text_SNVar0",
+      "CanalaveCity_EventScript_PtNpc4_Text_SNVar0",
+      "CanalaveCity_EventScript_PtNpc5_Text_SNVar0",
+      "CanalaveCity_EventScript_PtNpc3_Text_SNVar0",
+      "CanalaveCity_EventScript_PtNpc3_Text_SNVar1"
+    ],
+    "Route205_South": [
+      "Route205_South_Text_Girl"
+    ],
+    "Route219": [
+      "Route219_Text_TrentonPost",
+      "Route219_Text_MarielPost"
+    ],
+    "ValleyWindworks": [
+      "ValleyWindworks_Text_DoorIntro",
+      "ValleyWindworks_Text_DoorDefeat",
+      "ValleyWindworks_Text_DoorFlee",
+      "ValleyWindworks_Text_Locked"
+    ],
+    "EternaForest": [
+      "EternaForest_Text_CherylAsk",
+      "EternaForest_Text_CherylHeal",
+      "EternaForest_Text_SNCherylAgain"
+    ],
+    "FloaromaMeadow": [
+      "FloaromaMeadow_Text_HoneyInfo",
+      "FloaromaMeadow_Text_HoneyHelp"
+    ],
+    "OreburghMine_B2F": [
+      "OreburghMine_B2F_Text_Roark",
+      "OreburghMine_B2F_Text_SNRoark2"
+    ],
+    "IronIsland_B2F_Left": [
+      "IronIsland_B2F_Left_EventScript_SNRiley_Restless",
+      "IronIsland_B2F_Left_EventScript_SNRiley_Egg",
+      "IronIsland_B2F_Left_EventScript_SNRiley_GotEgg",
+      "IronIsland_B2F_Left_EventScript_SNRiley_Places",
+      "IronIsland_B2F_Left_EventScript_SNRiley_NoRoomT",
+      "IronIsland_B2F_Left_EventScript_SNRiley_Bye"
+    ],
+    "Route206_North": [
+      "Route206_North_EventScript_SNDawnFather_T1",
+      "Route206_North_EventScript_SNDawnFather_NotYetT",
+      "Route206_North_EventScript_SNDawnFather_T2",
+      "Route206_North_EventScript_SNDawnFather_T3",
+      "Route206_North_EventScript_SNDawnFather_T1L"
+    ],
+    "Route218_West": [
+      "Route218_West_Text_SNUpgradeM",
+      "Route218_West_Text_SNUpgradeF",
+      "Route218_West_Text_SNUpgrade"
+    ],
+    "OreburghCity_Gym": [
+      "OreburghCity_Gym_Text_ReceivedCoalBadge",
+      "OreburghCity_Gym_Text_BadgeInfo",
+      "OreburghCity_Gym_Text_ExplainTM",
+      "OreburghCity_Gym_Text_GymStatue"
+    ],
+    "OreburghCity_PokemonCenter_1F": [
+      "OreburghCity_PokemonCenter_1F_Text_PtNpc4",
+      "OreburghCity_PokemonCenter_1F_Text_PtNpc4_SNVar0"
+    ],
+    "FloaromaTown_PokemonCenter_1F": [
+      "FloaromaTown_PokemonCenter_1F_Text_PtNpc1"
+    ],
+    "EternaCity_CycleShop": [
+      "EternaCity_CycleShop_Text_ClerkAfter",
+      "EternaCity_CycleShop_Text_Clerk",
+      "EternaCity_CycleShop_Text_PtNpc1",
+      "EternaCity_CycleShop_Text_OwnerThanks"
+    ],
+    "EternaCity_House1": [
+      "EternaCity_House1_Text_PtNpc2",
+      "EternaCity_House1_Text_PtNpc3",
+      "EternaCity_House1_Text_PtNpc3_Yes"
+    ],
+    "EternaCity_Gym": [
+      "EternaCity_Gym_Text_ReceivedBadge",
+      "EternaCity_Gym_Text_GiveTM",
+      "EternaCity_Gym_Text_TMInfo",
+      "EternaCity_Gym_Text_GymStatue"
+    ],
+    "EternaCity_PokemonCenter_F1": [
+      "EternaCity_PokemonCenter_F1_Text_PtNpc1"
+    ],
+    "EternaCity_GalacticBuilding_1F": [
+      "EternaCity_GalacticBuilding_1F_Text_GruntIntro",
+      "EternaCity_GalacticBuilding_1F_Text_GruntDefeat",
+      "EternaCity_GalacticBuilding_1F_Text_GruntPost",
+      "EternaCity_GalacticBuilding_1F_Text_Grunt2Intro",
+      "EternaCity_GalacticBuilding_1F_Text_Grunt2Defeat",
+      "EternaCity_GalacticBuilding_1F_Text_Grunt2Post"
+    ],
+    "EternaCity_GalacticBuilding_2F": [
+      "EternaCity_GalacticBuilding_2F_Text_GruntIntro",
+      "EternaCity_GalacticBuilding_2F_Text_GruntDefeat",
+      "EternaCity_GalacticBuilding_2F_Text_GruntPost",
+      "EternaCity_GalacticBuilding_2F_Text_Grunt2Intro",
+      "EternaCity_GalacticBuilding_2F_Text_Grunt2Defeat",
+      "EternaCity_GalacticBuilding_2F_Text_Grunt2Post"
+    ],
+    "EternaCity_GalacticBuilding_3F": [
+      "EternaCity_GalacticBuilding_3F_Text_GruntIntro",
+      "EternaCity_GalacticBuilding_3F_Text_GruntDefeat",
+      "EternaCity_GalacticBuilding_3F_Text_GruntPost",
+      "EternaCity_GalacticBuilding_3F_Text_TravonIntro",
+      "EternaCity_GalacticBuilding_3F_Text_TravonDefeat",
+      "EternaCity_GalacticBuilding_3F_Text_TravonPost"
+    ],
+    "EternaCity_GalacticBuilding_4F": [
+      "EternaCity_GalacticBuilding_4F_Text_OwnerWorried",
+      "EternaCity_GalacticBuilding_4F_Text_ClefairyCry",
+      "EternaCity_GalacticBuilding_4F_Text_BunearyCry"
+    ],
+    "EternaCity_GalacticBuilding_RotomsRoom": [
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl1",
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl2",
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl3",
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl4",
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl5",
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNAsk",
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNChanged",
+      "EternaCity_GalacticBuilding_RotomsRoom_Text_SNSame"
+    ],
+    "CanalaveCity_Library_F2": [
+      "CanalaveCity_Library_F2_Text_PtNpc1_1",
+      "CanalaveCity_Library_F2_Text_PtSign1",
+      "CanalaveCity_Library_F2_Text_PtSign2",
+      "CanalaveCity_Library_F2_Text_PtSign15",
+      "CanalaveCity_Library_F2_Text_PtSign16",
+      "CanalaveCity_Library_F2_Text_PtSign17",
+      "CanalaveCity_Library_F2_Text_PtSign18",
+      "CanalaveCity_Library_F2_Text_PtSign19",
+      "CanalaveCity_Library_F2_Text_PtSign20"
+    ],
+    "CanalaveCity_Library_F3": [
+      "CanalaveCity_Library_F3_Text_PtNpc1_1",
+      "CanalaveCity_Library_F3_Text_PtNpc2_1",
+      "CanalaveCity_Library_F3_Text_PtSign15",
+      "CanalaveCity_Library_F3_Text_SNAskReadHorrificMyth",
+      "CanalaveCity_Library_F3_Text_SNHorrificMyth",
+      "CanalaveCity_Library_F3_Text_SNAskReadSinnohMyth",
+      "CanalaveCity_Library_F3_Text_SNSinnohMyth",
+      "CanalaveCity_Library_F3_Text_SNAskReadSinnohRegionsMythology",
+      "CanalaveCity_Library_F3_Text_SNSinnohRegionsMythology",
+      "CanalaveCity_Library_F3_Text_SNAskReadSinnohsMyth",
+      "CanalaveCity_Library_F3_Text_SNSinnohsMyth",
+      "CanalaveCity_Library_F3_Text_SNAskReadTheOriginalStory",
+      "CanalaveCity_Library_F3_Text_SNTheOriginalStory1",
+      "CanalaveCity_Library_F3_Text_SNTheOriginalStory2",
+      "CanalaveCity_Library_F3_Text_SNTheOriginalStory3",
+      "CanalaveCity_Library_F3_Text_SNAskReadVeilstonesMyth",
+      "CanalaveCity_Library_F3_Text_SNVeilstonesMyth1",
+      "CanalaveCity_Library_F3_Text_SNVeilstonesMyth2",
+      "CanalaveCity_Library_F3_Text_SNVeilstonesMyth3"
+    ],
+    "CanalaveCity_Gym": [
+      "CanalaveCity_Gym_Text_PtGymStatue"
+    ],
+    "ValleyWindoworks_Indoor": [
+      "ValleyWindoworks_Indoor_Text_G1Intro",
+      "ValleyWindoworks_Indoor_Text_G1Defeat",
+      "ValleyWindoworks_Indoor_Text_G1Post",
+      "ValleyWindoworks_Indoor_Text_G2Intro",
+      "ValleyWindoworks_Indoor_Text_G2Defeat",
+      "ValleyWindoworks_Indoor_Text_G2Post",
+      "ValleyWindoworks_Indoor_Text_WorkerHelp",
+      "ValleyWindoworks_Indoor_Text_WorkerAfter",
+      "ValleyWindoworks_Indoor_Text_SNGirl2"
+    ]
+  }
 }

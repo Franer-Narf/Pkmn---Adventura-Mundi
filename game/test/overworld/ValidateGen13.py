@@ -188,7 +188,7 @@ for path in glob.glob(os.path.join(ROOT, "data/**/*.inc"), recursive=True) + [os
     except OSError:
         continue
     for ln, line in enumerate(text.splitlines(), 1):
-        for m in GIVE.finditer(line):
+        for m in GIVE.finditer(line.split("@")[0]):
             check(m.group(2), f"{rel}:{ln}")
 
 # 7. Invariant B: every Gen 4+ family must be world-stripped, save the approved ones.

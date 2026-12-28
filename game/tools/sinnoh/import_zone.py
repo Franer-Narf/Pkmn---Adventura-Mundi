@@ -13,17 +13,24 @@ Qué hace con cada mapa:
     ha llegado queda apuntado en importado.json y se enlaza solo cuando se trae su zona. Mientras,
     esa puerta devuelve al mismo sitio y ese borde está cerrado.
   - Quita las puertas hacia los mapas que no entran.
+  - Pone los textos preparados, en inglés y en español (textos.py).
 
 Un mapa ya traído no se vuelve a escribir, porque después se edita a mano. Con --force sí.
 """
 import argparse
+import csv
 import json
 import re
 import shutil
+import subprocess
+import sys
 
+import guion
 import ids as ids_tool
 import recursos
-from base import GAME, HERE, STRING_OR_COMMENT, TOKEN, ZONES, Base, dump_json, is_excluded, load_json
+import textos
+from base import (BORDER_FIXES, GAME, HERE, KEY_ITEMS, ONE_COPY, PENDING_SPECIES, STRING_OR_COMMENT, TOKEN, ZONES, Base,
+                  dump_json, is_excluded, load_json)
 
 STATE = HERE / "importado.json"
 CONST = re.compile(r"\b(?:FLAG|VAR|TRAINER|BERRY_TREE|ITEM|MUS|SE|OBJ_EVENT_GFX|MOVEMENT_TYPE|WEATHER|"
@@ -32,16 +39,20 @@ CONST = re.compile(r"\b(?:FLAG|VAR|TRAINER|BERRY_TREE|ITEM|MUS|SE|OBJ_EVENT_GFX|
 
 # Líneas de la base que no caben en la ventana.
 TEXT_FIXES = {
-    '"Your Loto Ticket number is {STR_VAR_1}.': '"Your Loto Ticket is {STR_VAR_1}.',
-    '"{STR_VAR_2}! They said there’s a whole': '"{STR_VAR_2}! There’s a whole',
+    'Your Loto Ticket number is {STR_VAR_1}.': 'Your Loto Ticket is {STR_VAR_1}.',
+    '{STR_VAR_2}! They said there’s a whole': '{STR_VAR_2}! There’s a whole',
 }
 
 
 def tidy(text):
-    """Puntos suspensivos y anchos como los del resto del juego."""
+    """Puntos suspensivos y anchos de un texto como los del resto del juego."""
     for old, new in TEXT_FIXES.items():
         text = text.replace(old, new)
-    return re.sub(r'^\s*\.string ".*$', lambda m: re.sub(r"\.{3,}", lambda d: "…" * max(1, len(d[0]) // 3), m[0]), text, flags=re.M)
+    return re.sub(r"\.{3,}", lambda d: "…" * max(1, len(d[0]) // 3), text)
+
+
+def tidy_scripts(text):
+    return re.sub(r'^\s*\.string ".*$', lambda m: tidy(m[0]), text, flags=re.M)
 
 
 def game_json(path):
@@ -70,6 +81,33 @@ def rename_scripts(text, ids):
     return "".join(out + [rename(text[last:], ids)])
 
 
+def key_items(text, ids):
+    """Los objetos clave que son una marca: dar, mirar y quitar pasan a las macros sn_*key."""
+    def one(match):
+        flag = ids_tool.new_name(ids, ids_tool.key_flag(match[3]))
+        name = f", Sinnoh_Text_Key{KEY_ITEMS[match[3]]}" if match[2] in ("giveitem", "finditem") else ""
+        order = {"giveitem": "sn_givekey", "finditem": "sn_givekey", "checkitem": "sn_checkkey", "removeitem": "sn_takekey"}
+        return f"{match[1]}{order[match[2]]} {flag}{name}"
+    return re.sub(rf"^(\s*)(\w+) ({'|'.join(KEY_ITEMS)})\b", one, text, flags=re.M)
+
+
+def without_pending(text):
+    """Comenta entera la escena de una especie que aún no está activa: hasta entonces no hace nada."""
+    def one(match):
+        task = next((task for name, task in PENDING_SPECIES.items() if re.search(rf"\b{name}\b", match[2])), None)
+        if task is None:
+            return match[0]
+        return f"{match[1]}\t@ PENDIENTE {task}: activar la especie\n\tend\n" + re.sub(r"^\t", "\t@ ", match[2], flags=re.M)
+    return re.sub(r"^(\w+::?\n)((?:\t.*\n)+)", one, text, flags=re.M)
+
+
+def item_swaps():
+    """Objetos de la base que aquí no existen y el que va en su lugar (objetos.tsv)."""
+    with (GAME.parent / "docs/personal-edition/sinnoh/objetos.tsv").open(encoding="utf-8", newline="") as file:
+        return {row["entrega"]: row["propuesta"] for row in csv.DictReader(file, delimiter="\t")
+                if row["propuesta"].startswith("ITEM_")}
+
+
 def rename_json(value, ids):
     if isinstance(value, dict):
         return {k: rename_json(v, ids) for k, v in value.items()}
@@ -78,11 +116,20 @@ def rename_json(value, ids):
     return rename(value, ids) if isinstance(value, str) else value
 
 
+def without_shared(text):
+    """Quita lo que la base deja en un mapa cualquiera y aquí está en data/scripts/sinnoh.inc."""
+    script = guion.Script(text)
+    shared = guion.Script((GAME / "data/scripts/sinnoh.inc").read_text(encoding="utf-8")).blocks
+    return script.text([label for label in script.order if label not in shared]) if shared.keys() & script.blocks.keys() else text
+
+
 class Importer:
     def __init__(self, base, state):
         self.base, self.state, self.ids = base, state, ids_tool.load()
         self.zones = load_json(ZONES)
         self.known = None
+        self.swaps = item_swaps()
+        self.swap = re.compile(rf"\b(?:{'|'.join(self.swaps)})\b")
 
     # --- Puertas y bordes ---
 
@@ -131,15 +178,21 @@ class Importer:
     def write_map(self, name):
         source = self.base.map_json(name)
         kept = self.kept_warps(name)
-        data = rename_json(source, self.ids)
+        data = rename_json(json.loads(self.swap_items(json.dumps(source))), self.ids)
         data["warp_events"] = [dict(data["warp_events"][i], dest_map=None) for i in kept]
         data["region"] = "REGION_SINNOH"
+        if "_Gym" in name:
+            data["battle_scene"] = "MAP_BATTLE_SCENE_GYM"
         data["region_map_section"] = recursos.section(self.base, name, source)
         target = GAME / "data/maps" / name
         target.mkdir(parents=True, exist_ok=True)
         write_game_json(f"data/maps/{name}/map.json", self.link(name, data))
-        text = rename_scripts(self.base.scripts(name), self.ids)
-        (target / "scripts.inc").write_text(tidy(self.without_missing(name, text)), encoding="utf-8")
+        text = key_items(rename_scripts(self.swap_items(without_shared(self.base.scripts(name))), self.ids), self.ids)
+        text = without_pending(re.sub(rf"^\tgiveitem ({ONE_COPY.pattern})$", r"\tgivekeyitem \1", text, flags=re.M))
+        (target / "scripts.inc").write_text(tidy_scripts(self.without_missing(name, text)), encoding="utf-8")
+
+    def swap_items(self, text):
+        return self.swap.sub(lambda m: self.swaps[m[0]], text)
 
     def without_missing(self, name, text):
         """Quita lo de la segunda planta de los Centros Pokémon y marca los «special» que faltan."""
@@ -169,7 +222,8 @@ class Importer:
                 continue
             for key in ("border_filepath", "blockdata_filepath"):
                 (GAME / old[key]).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(self.base.root / old[key], GAME / old[key])
+                source = self.base.layouts[BORDER_FIXES.get(old["id"], old["id"])] if key == "border_filepath" else old
+                shutil.copyfile(self.base.root / source[key], GAME / old[key])
             new = {"id": old["id"], "name": old["name"], "width": old["width"], "height": old["height"],
                    "border_width": 0, "border_height": 0,
                    "primary_tileset": recursos.tileset_name(old["primary_tileset"]),
@@ -252,11 +306,20 @@ class Importer:
             text = json.dumps(self.base.map_json(name))
             text += STRING_OR_COMMENT.sub("", self.base.scripts(name))
             for token in CONST.findall(text):
-                if (TOKEN.match(token) or token in self.known or token in local
+                if (TOKEN.match(token) or token in self.known or token in local or token in KEY_ITEMS or token in self.swaps
                         or token.startswith("OBJ_EVENT_GFX_SINNOH_")):
                     continue
                 out.setdefault(token, set()).add(name)
-        places = {h["id"] for h in load_json(self.base.root / "src/data/heal_locations.json")["heal_locations"]}
+        # Una etiqueta de un mapa que llega ahora o que ya está no es una constante que falte.
+        labels = {l for m in {*maps, *self.state["maps"]} for l in re.findall(r"^(\w+)::?", self.base.scripts(m), re.M)}
+        # Y una etiqueta de un mapa que no viene sí falta: hay que pasarla a data/scripts/sinnoh.inc.
+        common = set(guion.Script((GAME / "data/scripts/sinnoh.inc").read_text(encoding="utf-8")).blocks)
+        others = {l for m in self.base.maps for l in re.findall(r"^(\w+)::?", self.base.scripts(m), re.M)} - labels - common
+        for name in maps:
+            text = json.dumps(self.base.map_json(name)) + STRING_OR_COMMENT.sub("", self.base.scripts(name))
+            for label in others & set(re.findall(r"\b[A-Za-z_]\w+", text)):
+                out.setdefault(label, set()).add(name)
+        places = labels | {h["id"] for h in load_json(self.base.root / "src/data/heal_locations.json")["heal_locations"]}
         return {k: sorted(v) for k, v in sorted(out.items()) if k not in places}
 
     def run(self, maps, force):
@@ -273,6 +336,8 @@ class Importer:
         self.write_groups()
         self.write_resources()
         self.write_heal_locations()
+        self.state["texts"] = textos.apply(self.state["maps"], tidy)
+        subprocess.run([sys.executable, str(GAME / "tools/mapjson/GenObstacleTable.py")], check=True)
         dump_json(STATE, self.state)
         for name in maps:
             for label in self.base.review.get(name, []):
@@ -289,7 +354,7 @@ def main():
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--refresh", action="store_true")
     args = parser.parse_args()
-    state = load_json(STATE) if STATE.exists() else {"maps": [], "pending": {}, "specials": {}, "pics": []}
+    state = load_json(STATE) if STATE.exists() else {"maps": [], "pending": {}, "specials": {}, "pics": [], "texts": {}}
     importer = Importer(Base(args.base, clean=True), state)
     if args.refresh:
         importer.run([], False)

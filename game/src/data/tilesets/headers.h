@@ -2313,4 +2313,144 @@ const struct Tileset gTileset_SinnohFacility =
     TILESET_METATILES(gMetatiles_SinnohFacility, gMetatileAttributes_SinnohFacility),
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SinnohJubilife =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohJubilife,
+    .palettes = gTilesetPalettes_SinnohJubilife,
+    TILESET_METATILES(gMetatiles_SinnohJubilife, gMetatileAttributes_SinnohJubilife),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohMauville =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohMauville,
+    .palettes = gTilesetPalettes_SinnohMauville,
+    TILESET_METATILES(gMetatiles_SinnohMauville, gMetatileAttributes_SinnohMauville),
+    .callback = InitTilesetAnim_Mauville,
+};
+
+const struct Tileset gTileset_SinnohCanalave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohCanalave,
+    .palettes = gTilesetPalettes_SinnohCanalave,
+    TILESET_METATILES(gMetatiles_SinnohCanalave, gMetatileAttributes_SinnohCanalave),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohSunnyshore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohSunnyshore,
+    .palettes = gTilesetPalettes_SinnohSunnyshore,
+    TILESET_METATILES(gMetatiles_SinnohSunnyshore, gMetatileAttributes_SinnohSunnyshore),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohValor =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohValor,
+    .palettes = gTilesetPalettes_SinnohValor,
+    TILESET_METATILES(gMetatiles_SinnohValor, gMetatileAttributes_SinnohValor),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohCave,
+    .palettes = gTilesetPalettes_Cave,
+    TILESET_METATILES(gMetatiles_SinnohCave, gMetatileAttributes_SinnohCave),
+    .callback = InitTilesetAnim_Cave,
+};
+
+const struct Tileset gTileset_SinnohLilycoveMuseum =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohLilycoveMuseum,
+    .palettes = gTilesetPalettes_LilycoveMuseum,
+    TILESET_METATILES(gMetatiles_SinnohLilycoveMuseum, gMetatileAttributes_SinnohLilycoveMuseum),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohPasos =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohPasos,
+    .palettes = gTilesetPalettes_SinnohPasos,
+    TILESET_METATILES(gMetatiles_SinnohPasos, gMetatileAttributes_SinnohPasos),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohOreburghGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohOreburghGym,
+    .palettes = gTilesetPalettes_SinnohOreburghGym,
+    TILESET_METATILES(gMetatiles_SinnohOreburghGym, gMetatileAttributes_SinnohOreburghGym),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohOreburghMuseum =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohOreburghMuseum,
+    .palettes = gTilesetPalettes_SinnohOreburghMuseum,
+    TILESET_METATILES(gMetatiles_SinnohOreburghMuseum, gMetatileAttributes_SinnohOreburghMuseum),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohPrettyPetalFlowerShop =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohPrettyPetalFlowerShop,
+    .palettes = gTilesetPalettes_PrettyPetalFlowerShop,
+    TILESET_METATILES(gMetatiles_SinnohPrettyPetalFlowerShop, gMetatileAttributes_SinnohPrettyPetalFlowerShop),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohBikeShop =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohBikeShop,
+    .palettes = gTilesetPalettes_BikeShop,
+    TILESET_METATILES(gMetatiles_SinnohBikeShop, gMetatileAttributes_SinnohBikeShop),
+    .callback = InitTilesetAnim_BikeShop,
+};
+
+const struct Tileset gTileset_SinnohEternaGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohEternaGym,
+    .palettes = gTilesetPalettes_SinnohEternaGym,
+    TILESET_METATILES(gMetatiles_SinnohEternaGym, gMetatileAttributes_SinnohEternaGym),
+    .callback = InitTilesetAnim_EternaGym,
+};
+
+const struct Tileset gTileset_SinnohCanalaveCityGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohCanalaveCityGym,
+    .palettes = gTilesetPalettes_SinnohCanalaveCityGym,
+    TILESET_METATILES(gMetatiles_SinnohCanalaveCityGym, gMetatileAttributes_SinnohCanalaveCityGym),
+    .callback = NULL,
+};
 // END tools/sinnoh tilesets

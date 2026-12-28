@@ -3010,6 +3010,25 @@
 #endif
 	.endm
 
+	@ Objetos clave de Sinnoh. No ocupan sitio en la bolsa: son una marca, que se da con su aviso,
+	@ se mira como con checkitem (VAR_RESULT) y se quita al usarla.
+	.macro sn_givekey flag:req, name:req
+	setflag \flag
+	bufferstring STR_VAR_1, \name
+	call Sinnoh_EventScript_ObtainedKey
+	.endm
+
+	.macro sn_checkkey flag:req
+	setvar VAR_RESULT, FALSE
+	goto_if_unset \flag, .Lsn_checkkey\@
+	setvar VAR_RESULT, TRUE
+.Lsn_checkkey\@:
+	.endm
+
+	.macro sn_takekey flag:req
+	clearflag \flag
+	.endm
+
 	@ Movimientos de escena calculados al vuelo (ver src/sinnoh_scene.c).
 	@ El NPC anda hasta quedar junto al jugador y lo mira.
 	.macro sn_walktoplayer localid:req, speed=SN_SPEED_NORMAL, flags=0, buf=0
