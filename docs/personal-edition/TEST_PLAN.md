@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+`GlobalObedience.lua` comprueba ahora que sin medallas se obedece siempre, también con 0 de amistad, que la primera medalla de cualquiera de las cuatro regiones activa la desobediencia y que desde entonces se cumplen los porcentajes. `test/pokemon.c` cubre `HasAnyBadge`. La lista de recorridos no cambia. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 `RivalGifts.lua` y `RivalGiftsPlayed.lua` son nuevos y obligatorios, y la lista queda en 434 recorridos obligatorios. El segundo juega sin preparación desde el camión hasta la Pokédex. El primero prueba cada regalo por separado. Comprueba los regalos, una sola vez y sin sitio, la cita del museo y los equipos de los 18 combates de cada rival. `test/battle/rival_signature_mons.c` cubre los equipos sin la ROM. `PW_GIFTS_ONLY=<texto>` elige escenarios. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

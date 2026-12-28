@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+Hecha y probada en las dos ROM, en la rama `obediencia-2.5`. Falta unirla a `sinnoh-2.5` y que Franer la pruebe. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 B01 a B04 están terminados, con las escenas aprobadas por Franer, y unidos a `sinnoh-2.5`. Falta que Franer los pruebe en su partida. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

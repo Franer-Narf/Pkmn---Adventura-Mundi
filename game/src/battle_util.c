@@ -5663,6 +5663,10 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         return OBEYS;
 
+    // Everyone obeys until the player beats a first Gym, in any region.
+    if (!HasAnyBadge())
+        return OBEYS;
+
     // The party keeps the friendship gained during the battle; gBattleMons does not.
     chance = GetDisobedienceChance(GetMonData(GetBattlerMon(gBattlerAttacker), MON_DATA_FRIENDSHIP));
     if (!RandomPercentage(RNG_NONE, chance))

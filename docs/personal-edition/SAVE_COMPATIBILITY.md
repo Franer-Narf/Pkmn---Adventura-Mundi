@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+El guardado v17 no cambia. Se leen las medallas que la partida ya guarda. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 El guardado v17 no cambia de tamaño ni de posiciones. Se usan ocho marcas que estaban libres, de `0x38` a `0x3F`. En una partida anterior valen cero: no hay regalos iniciales, y la llamada del museo llega si ya se tiene la Medalla Dinamo. Sin comprobar con una partida real de la v16. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+Todos los Pokémon obedecen siempre hasta ganar la primera medalla, sea de la región que sea. Desde entonces obedecen según su amistad, igual que en la v2.4. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 La chica llamada «censurada» recibe al principio un Lapras, la Piedra Lunar y las MT de Terremoto, Rayo Hielo y Pulso Umbrío. Tras la Medalla Dinamo, el rival llama para verse en el Museo Oceánico y regala un Riolu variocolor, o un Latias si el jugador es el chico llamado «censurado». Desde el segundo combate, el rival lleva dos Pokémon fijos: Latias y Lapras, o Latios y Latias. La MT51, Pulso Umbrío, es nueva. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).

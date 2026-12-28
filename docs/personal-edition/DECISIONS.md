@@ -1,3 +1,7 @@
+## 2.5 · Obediencia desde la primera medalla
+
+El 28 de diciembre de 2026 Franer pide: «Ajuste: la obediencia entra en juego después del primer gimnasio.» Decisión técnica: vale la primera medalla de cualquier región, porque el equipo es el mismo en todas, y el combate contra ese primer líder se juega aún sin desobediencia. La penalización de captura, que mira las medallas de Hoenn, no cambia. [Informe y pruebas](OBEDIENCIA.md)
+
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
 B01 a B04, pedidos por Franer. El 28 de diciembre de 2026 confirma que los Pokémon obligatorios van desde el segundo combate, que «hieja» es un mote a propósito y que no hace falta dar los regalos iniciales en partidas empezadas. Decisiones técnicas: la MT de Pulso Umbrío ocupa un hueco de objeto vacío, los entrenadores no la usan, los textos dicen «Medalla Dinamo» en lugar de «tercera medalla», el inicial pelea el primer combate aunque ya haya un Lapras y, en un equipo lleno, los fijos sustituyen a los primeros. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
