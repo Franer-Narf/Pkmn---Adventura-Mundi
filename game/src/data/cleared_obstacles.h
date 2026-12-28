@@ -395,6 +395,33 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCC1A1604, // Route206:18,103, bit 4
     0xCC1A1805, // Route206:19,103, bit 5
     0xCC1A1A06, // Route206:22,95, bit 6
+    0xCC2C1207, // Route208:35,11, bit 7
+    0xCC2C1408, // Route208:36,12, bit 8
+    0xCC2C1609, // Route208:36,13, bit 9
+    0xCC2C180A, // Route208:14,15, bit 10
+    0xCC2C1A0B, // Route208:9,20, bit 11
+    0xCC2E180C, // Route209:65,24, bit 12
+    0xCC301A0D, // Route210_North:16,23, bit 13
+    0xCC301C0E, // Route210_North:78,15, bit 14
+    0xCC301E0F, // Route210_North:17,24, bit 15
+    0xCC340A10, // Route211_East:8,19, bit 16
+    0xCC340C11, // Route211_East:23,9, bit 17
+    0xCC340E12, // Route211_East:16,6, bit 18
+    0xCC341013, // Route211_East:14,6, bit 19
+    0xCC341214, // Route211_East:20,9, bit 20
+    0xCC341415, // Route211_East:15,7, bit 21
+    0xCC341816, // Route211_East:23,7, bit 22
+    0xCC360817, // Route211_West:29,12, bit 23
+    0xCC381618, // Route212_North:8,74, bit 24
+    0xCC3A2019, // Route212_South:17,15, bit 25
+    0xCC3A221A, // Route212_South:50,7, bit 26
+    0xCC3A241B, // Route212_South:50,8, bit 27
+    0xCC3A261C, // Route212_South:79,3, bit 28
+    0xCC3A281D, // Route212_South:87,4, bit 29
+    0xCC3A2A1E, // Route212_South:90,4, bit 30
+    0xCC3A2C1F, // Route212_South:103,6, bit 31
+    0xCC3A2E20, // Route212_South:114,27, bit 32
+    0xCC3A3021, // Route212_South:115,27, bit 33
     0xCE061647, // EternaForest:58,23, bit 71
     0xCE061848, // EternaForest:59,23, bit 72
     0xCE061A49, // EternaForest:61,23, bit 73
@@ -455,4 +482,63 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCE2C30AA, // WaywardCave_1F:58,41, bit 170
     0xCE2C32AB, // WaywardCave_1F:67,53, bit 171
     0xCE2C34AC, // WaywardCave_1F:89,28, bit 172
+    0xCE34024C, // MtCoronet_Outside_North:30,11, bit 76
+    0xCE34044D, // MtCoronet_Outside_North:50,9, bit 77
+    0xCE34064E, // MtCoronet_Outside_North:56,6, bit 78
+    0xCE34084F, // MtCoronet_Outside_North:56,37, bit 79
+    0xCE340A50, // MtCoronet_Outside_North:55,32, bit 80
+    0xCE340C51, // MtCoronet_Outside_North:28,11, bit 81
+    0xCE360252, // MtCoronet_Outside_South:13,32, bit 82
+    0xCE360453, // MtCoronet_Outside_South:60,15, bit 83
+    0xCE360654, // MtCoronet_Outside_South:55,7, bit 84
+    0xCE360855, // MtCoronet_Outside_South:55,15, bit 85
+    0xCE360A56, // MtCoronet_Outside_South:62,7, bit 86
+    0xCE360C57, // MtCoronet_Outside_South:59,11, bit 87
+    0xCE360E58, // MtCoronet_Outside_South:58,1, bit 88
+    0xCE380285, // MtCoronet_B1F:2,4, bit 133
+    0xCE380486, // MtCoronet_B1F:4,14, bit 134
+    0xCE380687, // MtCoronet_B1F:13,16, bit 135
+    0xCE380888, // MtCoronet_B1F:25,12, bit 136
+    0xCE380A89, // MtCoronet_B1F:28,13, bit 137
+    0xCE380C8A, // MtCoronet_B1F:29,14, bit 138
+    0xCE380E8B, // MtCoronet_B1F:6,22, bit 139
+    0xCE38108C, // MtCoronet_B1F:7,24, bit 140
+    0xCE38128D, // MtCoronet_B1F:7,26, bit 141
+    0xCE38148E, // MtCoronet_B1F:5,29, bit 142
+    0xCE38168F, // MtCoronet_B1F:7,33, bit 143
+    0xCE381890, // MtCoronet_B1F:29,29, bit 144
+    0xCE381A91, // MtCoronet_B1F:4,42, bit 145
+    0xCE381C92, // MtCoronet_B1F:7,44, bit 146
+    0xCE381E93, // MtCoronet_B1F:4,58, bit 147
+    0xCE382094, // MtCoronet_B1F:3,61, bit 148
+    0xCE3A0295, // MtCoronet_1F_South:20,23, bit 149
+    0xCE3A0496, // MtCoronet_1F_South:24,23, bit 150
+    0xCE3A0697, // MtCoronet_1F_South:28,23, bit 151
+    0xCE3A0898, // MtCoronet_1F_South:29,22, bit 152
+    0xCE3C0299, // MtCoronet_1F_North_Room1:28,3, bit 153
+    0xCE3C049A, // MtCoronet_1F_North_Room1:26,20, bit 154
+    0xCE3C069B, // MtCoronet_1F_North_Room1:29,20, bit 155
+    0xCE3C089C, // MtCoronet_1F_North_Room1:30,21, bit 156
+    0xCE3C0A9D, // MtCoronet_1F_North_Room1:25,32, bit 157
+    0xCE3C0C9E, // MtCoronet_1F_North_Room1:14,28, bit 158
+    0xCE3C0E9F, // MtCoronet_1F_North_Room1:17,47, bit 159
+    0xCE660AAD, // MtCoronet_1F_TunnelRoom:11,10, bit 173
+    0xCE660CAE, // MtCoronet_1F_TunnelRoom:10,9, bit 174
+    0xCE660EAF, // MtCoronet_1F_TunnelRoom:26,3, bit 175
+    0xCE6610B0, // MtCoronet_1F_TunnelRoom:19,26, bit 176
+    0xCE6612B1, // MtCoronet_1F_TunnelRoom:18,27, bit 177
+    0xCE6614B2, // MtCoronet_1F_TunnelRoom:12,29, bit 178
+    0xCE6616B3, // MtCoronet_1F_TunnelRoom:16,32, bit 179
+    0xCE6618B4, // MtCoronet_1F_TunnelRoom:18,36, bit 180
+    0xCE661AB5, // MtCoronet_1F_TunnelRoom:16,38, bit 181
+    0xCE661CB6, // MtCoronet_1F_TunnelRoom:15,40, bit 182
+    0xCE661EB7, // MtCoronet_1F_TunnelRoom:27,51, bit 183
+    0xCE6620B8, // MtCoronet_1F_TunnelRoom:6,52, bit 184
+    0xCE6622B9, // MtCoronet_1F_TunnelRoom:6,51, bit 185
+    0xCE6C0ABA, // MtCoronet_4F_Room1:6,7, bit 186
+    0xCE6C0CBB, // MtCoronet_4F_Room1:8,9, bit 187
+    0xCE6C0EBC, // MtCoronet_4F_Room1:5,10, bit 188
+    0xCE6C10BD, // MtCoronet_4F_Room1:26,20, bit 189
+    0xCE6C12BE, // MtCoronet_4F_Room1:29,24, bit 190
+    0xCE6C14BF, // MtCoronet_4F_Room1:30,25, bit 191
 };

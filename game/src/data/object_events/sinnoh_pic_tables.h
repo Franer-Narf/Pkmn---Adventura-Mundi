@@ -187,3 +187,63 @@ static const struct SpriteFrameImage sPicTable_SinnohScientistF[] = {
 static const struct SpriteFrameImage sPicTable_SinnohLady[] = {
     overworld_ascending_frames(gObjectEventPic_SinnohLady, 2, 4),
 };
+
+static const struct SpriteFrameImage sPicTable_SinnohArtist[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohArtist, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohPokeKid[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohPokeKid, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohDragonTamer[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohDragonTamer, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohBirdKeeper[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohBirdKeeper, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohRichBoy[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohRichBoy, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohSocialite[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohSocialite, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohRangerM[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohRangerM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohRangerF[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohRangerF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohParasolLady[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohParasolLady, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonHappiny[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonHappiny, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohBruja[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohBruja, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohWaitress[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohWaitress, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMaid[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMaid, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonShroomish[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonShroomish, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohFantina[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohFantina, 2, 4),
+};

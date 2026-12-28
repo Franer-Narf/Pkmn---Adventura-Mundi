@@ -485,6 +485,21 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonBu
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLucian;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohScientistF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLady;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohArtist;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohPokeKid;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDragonTamer;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBirdKeeper;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRichBoy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohSocialite;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRangerM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRangerF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohParasolLady;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonHappiny;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohBruja;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohWaitress;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMaid;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonShroomish;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFantina;
 // END tools/sinnoh personajes-extern
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
 // BEGIN tools/sinnoh personajes
@@ -535,6 +550,21 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_LUCIAN] = &gObjectEventGraphicsInfo_SinnohLucian,
     [OBJ_EVENT_GFX_SINNOH_SCIENTIST_F] = &gObjectEventGraphicsInfo_SinnohScientistF,
     [OBJ_EVENT_GFX_SINNOH_LADY] = &gObjectEventGraphicsInfo_SinnohLady,
+    [OBJ_EVENT_GFX_SINNOH_ARTIST] = &gObjectEventGraphicsInfo_SinnohArtist,
+    [OBJ_EVENT_GFX_SINNOH_POKE_KID] = &gObjectEventGraphicsInfo_SinnohPokeKid,
+    [OBJ_EVENT_GFX_SINNOH_DRAGON_TAMER] = &gObjectEventGraphicsInfo_SinnohDragonTamer,
+    [OBJ_EVENT_GFX_SINNOH_BIRD_KEEPER] = &gObjectEventGraphicsInfo_SinnohBirdKeeper,
+    [OBJ_EVENT_GFX_SINNOH_RICH_BOY] = &gObjectEventGraphicsInfo_SinnohRichBoy,
+    [OBJ_EVENT_GFX_SINNOH_SOCIALITE] = &gObjectEventGraphicsInfo_SinnohSocialite,
+    [OBJ_EVENT_GFX_SINNOH_RANGER_M] = &gObjectEventGraphicsInfo_SinnohRangerM,
+    [OBJ_EVENT_GFX_SINNOH_RANGER_F] = &gObjectEventGraphicsInfo_SinnohRangerF,
+    [OBJ_EVENT_GFX_SINNOH_PARASOL_LADY] = &gObjectEventGraphicsInfo_SinnohParasolLady,
+    [OBJ_EVENT_GFX_SINNOH_MON_HAPPINY] = &gObjectEventGraphicsInfo_SinnohMonHappiny,
+    [OBJ_EVENT_GFX_SINNOH_BRUJA] = &gObjectEventGraphicsInfo_SinnohBruja,
+    [OBJ_EVENT_GFX_SINNOH_WAITRESS] = &gObjectEventGraphicsInfo_SinnohWaitress,
+    [OBJ_EVENT_GFX_SINNOH_MAID] = &gObjectEventGraphicsInfo_SinnohMaid,
+    [OBJ_EVENT_GFX_SINNOH_MON_SHROOMISH] = &gObjectEventGraphicsInfo_SinnohMonShroomish,
+    [OBJ_EVENT_GFX_SINNOH_FANTINA] = &gObjectEventGraphicsInfo_SinnohFantina,
 // END tools/sinnoh personajes
 #include "../player_outfits/object_graphics_pointers.h"
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,

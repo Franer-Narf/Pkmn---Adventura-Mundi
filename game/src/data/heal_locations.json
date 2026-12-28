@@ -535,6 +535,30 @@
       "y": 23,
       "respawn_map": "MAP_CANALAVE_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_CANALAVE_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_HEARTHOME_CITY",
+      "map": "MAP_HEARTHOME_CITY",
+      "x": 14,
+      "y": 20,
+      "respawn_map": "MAP_HEARTHOME_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_HEARTHOME_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SOLACEON_TOWN",
+      "map": "MAP_SOLACEON_TOWN",
+      "x": 24,
+      "y": 25,
+      "respawn_map": "MAP_SOLACEON_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SOLACEON_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_CELESTIC_TOWN",
+      "map": "MAP_CELESTIC_TOWN",
+      "x": 27,
+      "y": 28,
+      "respawn_map": "MAP_CELESTIC_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_CELESTIC_TOWN_NURSE"
     }
   ]
 }

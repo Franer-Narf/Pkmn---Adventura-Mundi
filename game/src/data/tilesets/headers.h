@@ -2506,4 +2506,84 @@ const struct Tileset gTileset_SinnohCanalaveCityGym =
     TILESET_METATILES(gMetatiles_SinnohCanalaveCityGym, gMetatileAttributes_SinnohCanalaveCityGym),
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SinnohHearthome =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohHearthome,
+    .palettes = gTilesetPalettes_SinnohHearthome,
+    TILESET_METATILES(gMetatiles_SinnohHearthome, gMetatileAttributes_SinnohHearthome),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohCelestic =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohCelestic,
+    .palettes = gTilesetPalettes_SinnohCelestic,
+    TILESET_METATILES(gMetatiles_SinnohCelestic, gMetatileAttributes_SinnohCelestic),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohLilycove =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohLilycove,
+    .palettes = gTilesetPalettes_SinnohLilycove,
+    TILESET_METATILES(gMetatiles_SinnohLilycove, gMetatileAttributes_SinnohLilycove),
+    .callback = InitTilesetAnim_Lilycove,
+};
+
+const struct Tileset gTileset_SinnohSnowpoint =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohSnowpoint,
+    .palettes = gTilesetPalettes_SinnohSnowpoint,
+    TILESET_METATILES(gMetatiles_SinnohSnowpoint, gMetatileAttributes_SinnohSnowpoint),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohChurch =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohChurch,
+    .palettes = gTilesetPalettes_SinnohChurch,
+    TILESET_METATILES(gMetatiles_SinnohChurch, gMetatileAttributes_SinnohChurch),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohHearthomeCityGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohHearthomeCityGym,
+    .palettes = gTilesetPalettes_SinnohHearthomeCityGym,
+    TILESET_METATILES(gMetatiles_SinnohHearthomeCityGym, gMetatileAttributes_SinnohHearthomeCityGym),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohPokemonFanClub =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonFanClub,
+    .palettes = gTilesetPalettes_PokemonFanClub,
+    TILESET_METATILES(gMetatiles_PokemonFanClub, gMetatileAttributes_PokemonFanClub),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohPokemonDayCare =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PokemonDayCare,
+    .palettes = gTilesetPalettes_PokemonDayCare,
+    TILESET_METATILES(gMetatiles_PokemonDayCare, gMetatileAttributes_PokemonDayCare),
+    .callback = NULL,
+};
 // END tools/sinnoh tilesets

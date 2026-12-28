@@ -1,4 +1,16 @@
 id	inglés	español
+data/maps/AmitySquare/scripts.inc::AmitySquare_EventScript_SNDailyGift_DoneT	Come back tomorrow! My POKéMON might\nfind something else!$	¡Vuelve mañana! Igual mi\nPokémon encuentra algo más.$
+data/maps/AmitySquare/scripts.inc::AmitySquare_EventScript_SNDailyGift_Hello	My POKéMON keeps finding things on our\nwalks! Here, you can have today’s find!$	Mi Pokémon encuentra cosas\ncuando paseamos. ¡Toma!$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc1	Your POKéMON looks quite pleased\nfollowing you around.\pIt really is adorable!$	Tu Pokémon parece\nencantado de seguirte.\p¡Es adorable!$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc10_0	There is something shiny in CLEFAIRY’s\nhands…$	Clefairy tiene algo\nbrillante en la mano.$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc2	Your POKéMON looks quite pleased\nfollowing you around.\pIt really is adorable!$	Tu Pokémon parece\nencantado de seguirte.\p¡Es adorable!$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc3_0	These ruins are from a long, long time\nago.$	Estas ruinas son\nantiquísimas.$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc4_0	DRIFLOON: Foon!$	Drifloon: ¡Fuun!$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc5_0	HAPPINY appears to be drowsy.$	Parece que Happiny tiene sueño.$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc6_0	I come here with my HAPPINY every\nsingle day!\pI can let it run free without any\nworries at all.$	Vengo a diario\ncon mi Happiny.\pAquí puedo dejarlo\ncorrer sin preocuparme.$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc7_0	Ooh, I just can’t believe it! I’m so\noverjoyed with my PIKACHU!\pWherever I go, my PIKACHU follows me\nwithout hesitation!\pAhaha! It’s just the two of us! Woohoo!$	¡No me lo puedo\ncreer! ¡Qué emoción!\pMi Pikachu me sigue\na todas partes.\p¡Ja, ja! ¡Los dos solos! ¡Yuju!$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc8_0	PIKACHU: Pikka pika!$	Pikachu: ¡Pika pika!$
+data/maps/AmitySquare/scripts.inc::AmitySquare_Text_PtNpc9_0	You should talk to your POKéMON. It\ncan occasionally find things.$	Habla con tu Pokémon.\nA veces encuentra cosas.$
 data/maps/CanalaveCity/scripts.inc::CanalaveCity_Text_DestCancel	CANCEL$	Salir$
 data/maps/CanalaveCity/scripts.inc::CanalaveCity_Text_DestFullmoon	FULLMOON ISLAND$	Isla Plenilunio$
 data/maps/CanalaveCity/scripts.inc::CanalaveCity_Text_DestIronIsland	IRON ISLAND$	Isla Hierro$
@@ -154,6 +166,17 @@ data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_
 data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_1F_Text_PtNpc2_0	It’s easy to get to Iron Island. It’s\none boat trip from here.$	A Isla Hierro se llega en\nbarco desde aquí mismo.$
 data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_1F_Text_PtNpc3_0	I heard an interesting rumor.\pTrainers used to gather here from\nall over the world to meet in a\pspecial plaza.\pAsk around at the Pokémon\nCenter. Someone\lmight remember it.$	He oído un rumor curioso.\pAntes venían Entrenadores de\ntodo el mundo a reunirse en una\pplaza muy especial.\pPregunta en el Centro\nPokémon. Quizá\lalguien la recuerde.$
 data/maps/CanalaveCity_PokemonCenter_1F/scripts.inc::CanalaveCity_PokemonCenter_1F_Text_PtNpc4_0	It’s possible for one kind of POKéMON\nto have different abilities.\pThat’s news to me!$	¡Dos Pokémon de la misma especie\npueden tener habilidades distintas!\p¡No lo sabía!$
+data/maps/CelesticTown/scripts.inc::CelesticTown_Text_PtNpc1	Howdy! Studying up on local history?$	¡Hola! ¿Estudias la historia del pueblo?$
+data/maps/CelesticTown/scripts.inc::CelesticTown_Text_PtNpc3	There's no POKéMON Mart in this town…\pInstead, you can buy and sell items in\nthis house here.$	En este pueblo no hay Tienda Pokémon…\pPero puedes comprar y vender\nobjetos en esta casa.$
+data/maps/CelesticTown/scripts.inc::CelesticTown_Text_PtSign1	CELESTIC TOWN The Past Lives$	Pueblo Caelestis. El pasado sigue vivo.$
+data/maps/CelesticTown_House1/scripts.inc::CelesticTown_House1_Text_PtNpc3	Putting on a pair of glasses changes\nhow the world looks.\pTaking off a pair of glasses changes\nhow the world looks, too. Deep, man.$	Al ponerte gafas, ves\nel mundo de otra forma.\pY al quitártelas también.\nQué profundo, ¿eh?$
+data/maps/CelesticTown_House3/scripts.inc::CelesticTown_House3_Text_PtNpc1_0	Mt. Coronet towers at the center of\nSinnoh.\pIn a way, it’s the closest place to the\nsky, and to space, in this region.$	El Monte Corona se alza\nen el centro de Sinnoh.\pEs el lugar de la región más\ncercano al cielo y al espacio.$
+data/maps/CelesticTown_House3/scripts.inc::CelesticTown_House3_Text_PtNpc2_0	If I climb on top of Mt. Coronet, will I\nbe able to see all of Sinnoh?$	¿Se verá todo Sinnoh desde\nla cima del Monte Corona?$
+data/maps/CelesticTown_House4/scripts.inc::CelesticTown_House4_Text_PtNpc1_0	HAPPINY: Pinny haaa!$	Happiny: ¡Pini jaaa!$
+data/maps/CelesticTown_House4/scripts.inc::CelesticTown_House4_Text_PtNpc2	Analog or digital: which kind of watch\ndo you prefer?\pPersonally, I like using an hourglass\nmyself.$	¿Qué reloj prefieres,\nanalógico o digital?\pYo prefiero\nel de arena.$
+data/maps/CelesticTown_PokemonCenter_1F/scripts.inc::CelesticTown_PokemonCenter_1F_Text_PtNpc1_0	What would compel a young person like\nyou to come somewhere so rustic?\pBe sure to visit the\nruins while you're here.$	¿Qué te trae por\naquí a tu edad?\pYa que estás aquí,\nvisita las ruinas.$
+data/maps/CelesticTown_PokemonCenter_1F/scripts.inc::CelesticTown_PokemonCenter_1F_Text_PtNpc2_0	They say this is one of\nthe oldest towns in Sinnoh.$	Dicen que este es uno de los\npueblos más antiguos de Sinnoh.$
+data/maps/CelesticTown_PokemonCenter_1F/scripts.inc::CelesticTown_PokemonCenter_1F_Text_PtNpc3	It’s about trust between the Trainer\nand the POKéMON.\pDeveloping trust in each other is the\nkey to victory.$	La clave es la confianza\nentre Entrenador y Pokémon.\pConfiar el uno en el otro\nos llevará a la victoria.$
 data/maps/EternaCity/scripts.inc::EternaCity_Text_PtNpc1	If you're visiting ETERNA, you need to\nget yourself a Bicycle and take a ride\ldown the Cycling Road.$	Si visitas Vetusta, hazte\ncon una Bici y recorre\lel Camino de Bicis.$
 data/maps/EternaCity/scripts.inc::EternaCity_Text_PtNpc2	ETERNA CITY's not anything like it was\nbefore, way back in the day.$	Ciudad Vetusta ha cambiado\nmucho con los años.$
 data/maps/EternaCity/scripts.inc::EternaCity_Text_PtNpc5	They say this is an old city.\pIt doesn't look it, though. Not with all\nthese tall buildings.$	Dicen que esta ciudad es antigua.\p¡Con tantos edificios\nnuevos, nadie lo diría!$
@@ -308,6 +331,134 @@ data/maps/FullmoonIsland/scripts.inc::FullmoonIsland_Text_AllRightThen	All right
 data/maps/FullmoonIsland/scripts.inc::FullmoonIsland_Text_SailBack	Should we sail back to Canalave?$	¿Volvemos a Ciudad Canal?$
 data/maps/FullmoonIsland_Forest/scripts.inc::FullmoonIsland_Forest_EventScript_SNCRESSELIA_TFled	CRESSELIA fled!\pIt seems to be wandering all over\nSinnoh!$	¡Cresselia ha huido!\pParece que está\nrecorriendo Sinnoh.$
 data/maps/FullmoonIsland_Forest/scripts.inc::FullmoonIsland_Forest_Text_SNLunarWing	Something is glittering where\nCRESSELIA was standing…$	Algo brilla donde\nestaba Cresselia…$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNGymBlock_T	Hey, there! How’s it going, Trainer?\pYou being here tells me you’re going to\nchallenge the Gym Leader.\pWell… I hate to break it to you, but\nthat’s impossible.\pYou’re questioning why, and the answer\nis: she’s not here.\pNot to worry, though. We know she’s at\nthe Contest Hall.\pCome back another time, OK? I’ll be\nwaiting right here.$	¡Hola! ¿Qué tal, Entrenador?\pSi estás aquí será porque\nquieres retar a la Líder.\pSiento decirte que\nahora es imposible.\p¿Por qué? Pues\nporque no está.\pPero tranquilo, sabemos que está\nen el Auditorio de Concursos.\pVuelve más tarde,\n¿vale? Te espero aquí.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNKeira_T1	Oh, thank goodness that you happened\nto be there!\pIf it weren’t for you, who knows how\nfar away my BUNEARY could have run…$	¡Menos mal que\nestabas ahí!\pSi no fuera por ti, quién sabe hasta\ndónde habría corrido mi Buneary…$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNKeira_T2	Baby BUNEARY, back into the Poké Ball\nyou go!$	¡Buneary, cariño,\nvuelve a tu Poké Ball!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNKeira_T3	I’m Keira! I’m a POKéMON Contest Judge.\pBe sure to drop by the Contest Hall so\nI can thank you properly!$	Soy jueza de Concursos Pokémon.\p¡Pásate por el Auditorio para que\nte dé las gracias como es debido!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNMrGoods_DoneT	I’m still seeking rarities. One day I’ll\nfind something even better.$	Sigo buscando rarezas. Algún\ndía encontraré algo aún mejor.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNMrGoods_FullT	Your decoration space is full! Make\nsome room and come back.$	No te caben más adornos.\nHaz sitio y vuelve.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNMrGoods_Hello	They call me Mr. Goods. No one knows my\nreal name. No, not even I do…\pI dedicate myself to seeking rarities.$	Me llaman el señor Regalos. Nadie\nsabe mi verdadero nombre. Ni yo…\pMe dedico a buscar cosas raras.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNMrGoods_LaterT	Show me a Badge from the Hearthome\nGym, and I may have something rare for\lyou.$	Enséñame la Medalla de\nCiudad Corazón y tal vez\ltenga algo raro para ti.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_EventScript_SNMrGoods_Sent	A fine Trainer like you deserves\na fine decoration! Decorate\lyour Secret Base with it!$	¡Te mereces un adorno\nestupendo! ¡Decora\ltu Base Secreta con él!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc1	I'm visiting here all the way from the\nHoenn region.\pI had been hoping to find the Contest\nHall, but being new, I lost my way.\pFortunately, the local people very\nkindly led me to my destination.\pI was impressed by their kindness and\ngenerosity to a complete stranger.\pNow, may I offer you the courtesy of\nshowing you to the Contest Hall?$	He venido desde\nla región de Hoenn.\pBuscaba el Auditorio de\nConcursos y me perdí.\pPor suerte, unos vecinos\nme llevaron hasta allí.\p¡Qué amables con alguien a\nquien ni siquiera conocían!\p¿Me permites que te acompañe\nal Auditorio de Concursos?$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc10	I'd like to live in HEARTHOME when I\nget married.\pBut my boyfriend wants to live in\nVEILSTONE 'cause of its Game Corner…$	Cuando me case, quiero\nvivir en Ciudad Corazón.\pPero mi novio prefiere\nCiudad Rocavelo.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc11	I lived in total seclusion up in the\nmountains for thirty years!\pI'm going to clean up some Contests\nwith a dance move I came up with!$	¡Viví treinta años en\nsoledad en las montañas!\p¡Voy a arrasar en los Concursos\ncon un paso de baile que inventé!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc12	I can feel the baby stroller getting\nheavier each and every day.\pI wonder what kind of POKéMON my child\nwill become friends with first?$	Cada día pesa más\nel cochecito.\p¿Qué Pokémon le\ngustarán a mi bebé?$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc13	This place is beautiful. Perhaps even\ntoo much so.\pPOKéMON, people, and nature are in\nperfect harmony here.$	Qué sitio tan bonito.\nCasi demasiado…\pPokémon, personas y naturaleza\nviven en plena armonía.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc14	I put my Vs. Seeker through its paces\na lot.\pI battled this one intriguing Trainer\nover and over using it.\pShe asked me, “Do you like me?” Like,\noops! Hahahahah!$	El otro día no paré\nde usar el Buscapelea.\pReté una y otra vez a una\nEntrenadora muy interesante.\pMe preguntó si me\ngustaba. ¡Qué corte!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc15_0	Apapapu!$	¡Apapapú!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc16_0	PACHIRISU: Kyukyuuh!$	Pachirisu: ¡Kiukiu!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc17_0	Papa! Mama!$	¡Papá! ¡Mamá!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc1_No	Oh, I do apologize. I should mind my\nown business.$	Ah, perdona. No\nquería entrometerme.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc1_Yes	Ah. Please follow me.$	Muy bien. Sígueme, por favor.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc2	You're a Trainer, are you?\pYou've got two choices of challenges,\neither the Gym or a Contest, right?$	¿Eres Entrenador?\pPuedes retar al Líder o\nparticipar en un Concurso.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc3	When I take my baby out in his\nstroller, I see the town in a different\lway.\pI notice things like stairs and bumps\nin the sidewalk.$	Cuando saco\nal bebé en su\lcochecito,\pme fijo mucho más en los\nescalones y los baches.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc4	At the Lost Tower, people unburden\nthemselves of unbearable sorrow…\pYou'll understand what I mean if you\nvisit the Lost Tower on Route 209.$	En la Torre Perdida\nla gente se desahoga.\pCuando vayas entenderás\na qué me refiero.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc5	I get to see POKéMON all day long, but\nthere sure are many kinds.\pHow many are there now?$	Veo Pokémon todo el día\ny aún me sorprenden.\p¿Cuántos habrá ya?$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc7	I can't decide what Accessories I\nshould dress up POKéMON with.\pThere are just so many kinds.$	No sé qué\nAccesorios elegir.\p¡Hay tantos!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc8	I used a Fire Stone on my POKéMON, and\nit evolved!$	Usé una Piedra Fuego en\nmi Pokémon y evolucionó.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtNpc9	I went for a stroll in AMITY SQUARE\nwith my PACHIRISU today.\pWe came across a POKéMON feather\nwhile we walked.\pDo you think it'd make my PACHIRISU\nlook any cuter?$	Salí a pasear por la Plaza\nAmistad con mi Pachirisu.\pEncontramos una\npluma de Pokémon.\p¿Le quedará bien\na mi Pachirisu?$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign1	Rt. 208 Rt. 212$	Rutas 208 y 212$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign2	Rt. 209 SOLACEON TOWN$	Ruta 209. Pueblo Sosiego$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign3	AMITY SQUARE West Gate Stroll with\nYour POKéMON!$	Plaza Amistad. Entrada\noeste. Pasea con tu Pokémon.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign4	POKéMON Contest Hall Calling All\nEnthusiasts!$	Auditorio de Concursos Pokémon.\n¡Buscamos participantes!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign5	AMITY SQUARE East Gate Stroll with\nYour POKéMON!$	Plaza Amistad. Entrada\neste. Pasea con tu Pokémon.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign6	POKéMON Fan Club All Trainers Welcome$	Club de Fans de Pokémon. ¡Pasa!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign7	HEARTHOME CITY POKéMON Gym Leader:\nFANTINA The Alluring, Soulful Dancer!$	Gimnasio de Ciudad Corazón.\nLíder, Fantina. ¡Baila con el alma!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign8	HEARTHOME CITY Warm & Kind$	Ciudad Corazón. Amable y acogedora.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_PtSign9	The POKéBLOCK House Delicious\nPOKéBLOCKS--Smiles for All$	Casa de Pokécubos. ¡Sabores\nque arrancan sonrisas!$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_SNContestHall	This is the Contest Hall. Please, do go\ninside.$	Este es el Auditorio\nde Concursos. Adelante.$
+data/maps/HearthomeCity/scripts.inc::HearthomeCity_Text_SNHappy	It makes me happy knowing I’ve helped\nanother person.$	Me alegra haber\nayudado a alguien.$
+data/maps/HearthomeCity_EastGate/scripts.inc::HearthomeCity_EastGate_EventScript_SNAmityCheck_No	Excuse me! Only cute POKéMON\nsuch as PIKACHU, CLEFAIRY,\lPSYDUCK, PACHIRISU, DRIFLOON,\lBUNEARY, HAPPINY or your first\lpartner may enter Amity Square.\pPlease put one of them at the head of\nyour party.$	¡Perdona! Solo entran Pokémon\nadorables como Pikachu,\lClefairy, Psyduck, Pachirisu,\lDrifloon, Buneary, Happiny\lo tu primer compañero.\pPon a uno de ellos en\ncabeza del equipo.$
+data/maps/HearthomeCity_EastGate/scripts.inc::HearthomeCity_EastGate_Text_PtNpc1_0	You can take a cute POKéMON out for a\nstroll in Amity Square.$	En la Plaza Amistad puedes\npasear con un Pokémon adorable.$
+data/maps/HearthomeCity_EastGate/scripts.inc::HearthomeCity_EastGate_Text_PtNpc2_0	I’m appalled! They refused entry to my\nPOKéMON!\pOh, my poor GYARADOS and STEELIX! This\nis discrimination!$	¡Es indignante! ¡No dejan\nentrar a mis Pokémon!\p¡Pobres Gyarados y Steelix!\n¡Esto es discriminación!$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc1_0	Well, now, you’re a Trainer?\pThat makes you both papa and mama to\nyour POKéMON.\pYou know how having POKéMON around\nleads to new discoveries?\pIt’s the same for parents and kids. I’m\nalways learning from my kids.$	¿Así que eres Entrenador?\pPara tus Pokémon eres\ncomo papá y mamá a la vez.\p¿Verdad que con ellos siempre\ndescubres cosas nuevas?\pPasa igual con los hijos. Yo\nsiempre aprendo de los míos.$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc2_0	Kuufu fuu!$	¡Cuufu fuu!$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc3_0	PIKACHU: Pikapii?$	Pikachu: ¿Pikapii?$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc4_0	Babies and POKéMON get along\nperfectly together.\pWhen babies take naps, POKéMON go to\nsleep right next to them.$	Los bebés y los Pokémon\nse llevan de maravilla.\pCuando los bebés duermen la siesta,\nlos Pokémon se tumban a su lado.$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc5_0	When I get bigger, I’m going to be a\nTrainer, too!$	¡De mayor también\nseré Entrenador!$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc6_0	When I grow up, I want to become a\nPOKéMON coordinator.$	De mayor quiero ser\nCoordinadora Pokémon.$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc7_0	Oh, wow, you’re a POKéMON Trainer.\pHaving lots of POKéMON around is a lot\nof responsibility.\pBut that also comes with a lot of fun!$	¡Anda, eres Entrenador Pokémon!\pTener tantos Pokémon es\nuna gran responsabilidad.\p¡Pero también es muy divertido!$
+data/maps/HearthomeCity_Flat1_F1/scripts.inc::HearthomeCity_Flat1_F1_Text_PtNpc8_0	…My sisters make so much noise, no one\neven notices me.$	Mis hermanas arman tanto\njaleo que nadie se fija en mí…$
+data/maps/HearthomeCity_Flat1_F2/scripts.inc::HearthomeCity_Flat1_F2_Text_PtNpc1_0	Some act kindly in hopes of being\ntreated kindly in turn.\pBut, how could that be a bad thing?$	Hay quien es amable para\nque los demás lo sean con él.\p¿Y qué tiene eso de malo?$
+data/maps/HearthomeCity_Flat1_F2/scripts.inc::HearthomeCity_Flat1_F2_Text_PtNpc2_0	Hearthome is a kid-friendly city, they\nsay, but I disagree.\pHearthome is friendly to kids,\ngrown-ups, and POKéMON too.$	Dicen que Ciudad Corazón\nes ideal para los niños.\p¡Y también para los\nmayores y los Pokémon!$
+data/maps/HearthomeCity_Flat1_F2/scripts.inc::HearthomeCity_Flat1_F2_Text_PtNpc3_0	All my grandchildren are clamoring for\nPOKéMON of their own.\pIt may be tricky to manage it, but it\nwill brighten up the mood more.$	Todos mis nietos quieren\nsu propio Pokémon.\pSerá difícil organizarse, pero\nla casa se llenará de alegría.$
+data/maps/HearthomeCity_Flat1_F2/scripts.inc::HearthomeCity_Flat1_F2_Text_PtNpc4_0	Oh, no, there are no stairs in this\nhouse. It’s easier that way.\pThe lack of stairs makes it easy for\nthe little POKéMON to get about.$	Aquí no hay escaleras.\nAsí es más fácil.\pHasta los Pokémon pequeños\npueden moverse sin problemas.$
+data/maps/HearthomeCity_Flat2_F1/scripts.inc::HearthomeCity_Flat2_F1_Text_PtNpc1_0	There are the Contests! Then, we have\nAmity Square!\pHearthome gets visitors from all over,\nso things have to be nice and clean!$	¡Tenemos Concursos\ny la Plaza Amistad!\pViene gente de todas partes. ¡Hay\nque mantener limpia la ciudad!$
+data/maps/HearthomeCity_Flat2_F1/scripts.inc::HearthomeCity_Flat2_F1_Text_PtNpc2_0	People all over the world follow\nPOKéMON Contests.\pWhat should I do? I could captivate\nthe whole world!$	En todo el mundo siguen\nlos Concursos Pokémon.\p¿Qué hago? ¡Podría\ncautivar al mundo entero!$
+data/maps/HearthomeCity_Flat2_F1/scripts.inc::HearthomeCity_Flat2_F1_Text_PtNpc3_0	SHROOMISH: Pofwaaah!$	Shroomish: ¡Pofuaaa!$
+data/maps/HearthomeCity_Flat2_F1/scripts.inc::HearthomeCity_Flat2_F1_Text_PtNpc4_0	My SHROOMISH finds Berries and things\nwhen we go to Amity Square.$	Mi Shroomish encuentra Bayas\ny otras cosas al pasear.$
+data/maps/HearthomeCity_Flat2_F2/scripts.inc::HearthomeCity_Flat2_F2_Text_PtNpc1_0	I have something for your POKéMON to\nhold. Take this item.$	Tengo algo que puede\nllevar tu Pokémon. Toma.$
+data/maps/HearthomeCity_Flat2_F2/scripts.inc::HearthomeCity_Flat2_F2_Text_PtNpc1_1	The item should be held by a POKéMON in\nbattles.\pThe holder regains HP a little every\ntime it inflicts damage.\pThat was given to me when I was on\nvacation, but I already had one.$	Dale este objeto a un\nPokémon antes de combatir.\pCada vez que cause daño\nrecuperará unos PS.\pMe lo dieron en vacaciones,\npero ya tenía uno.$
+data/maps/HearthomeCity_Flat2_F2/scripts.inc::HearthomeCity_Flat2_F2_Text_PtNpc2_0	CLEFAIRY: Pippi!$	Clefairy: ¡Pipi!$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc1_0	And there do I see my father. My son.\nMy life.\pAnd there do I see nature. POKéMON.\nThe world.$	Ahí veo a mi padre.\nA mi hijo. Mi vida.\pY ahí veo la naturaleza.\nLos Pokémon. El mundo.$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc2_0	The art of crafting things fatigues\none’s spirit.\pWhen the spirit is healed, the desire to\nmake something returns.\pIt is such a wondrous cycle.$	Crear cosas cansa\nel espíritu.\pAl descansar, vuelven\nlas ganas de crear.\pQué ciclo tan maravilloso.$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc3_0	When people and POKéMON join hands,\neveryone’s happy.\pIt makes everyone come together. It\ncould even make the world one!$	Cuando personas y Pokémon\ncolaboran, todos son felices.\pEso nos une. Hasta podría\nunir al mundo entero.$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc4_0	That people are lonely is only natural.\nIt gives me compassion for others.\pIt’s what makes me look forward to a\nbetter tomorrow.\pBut there are still moments of\nfondness for the past.\pThough, time can heal some sadness…$	Sentirse solo es natural. Me\nayuda a comprender a los demás.\pPor eso espero\nun mañana mejor.\pAunque a veces echo\nde menos el pasado.\pEl tiempo alivia algunas penas…$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc5_0	There are still words that not\neveryone can describe…\pThe words are “love” and “joy.”$	Hay palabras que no\ntodos entienden aún.\pSon “amor” y “alegría”.$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc6_0	POKéMON… People… It’s only natural\nthat we are all so very different.\pMake sure that you never judge a\nPOKéMON on if it’s weak or strong.\pYou must always look for the good\ninside of them. That’s what counts!$	Pokémon, personas… Es natural\nque seamos distintos.\pNunca juzgues a un\nPokémon por su aspecto.\pBusca siempre lo bueno\nque lleva dentro.$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc7_0	Mind and matter.\pIt’s no good if one is stronger than\nthe other.\pBalance is what’s needed. That’s the\nkey.$	Mente y materia.\pDe nada sirve que una\ndomine a la otra.\pLa clave está\nen el equilibrio.$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc8_0	We cannot read the minds of others,\nwhich causes us to feel fear and\ldoubt.\pBut to control the aspects of the\nworld beyond our senses is an\limpossibility.$	No podemos leer la\nmente ajena. Por eso\lsentimos miedo y dudas.\pEs imposible controlar\nlo que escapa a\lnuestros sentidos.$
+data/maps/HearthomeCity_ForeignBuilding/scripts.inc::HearthomeCity_ForeignBuilding_Text_PtNpc9_0	If the strong do too much, they\nleave no room for others.\pThe strong must show restraint.\pThis enables everyone to live together\nand share responsibility.$	Si los más capaces lo hacen todo,\nno dejan sitio a los demás.\pLos fuertes deben saber contenerse.\pAsí podemos convivir\ny ayudarnos.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_EventScript_SNRematch_After	That was a great battle! Come back\nanytime for another match!$	¡Qué gran combate!\n¡Vuelve cuando quieras!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_EventScript_SNRematch_Ask	Fantina: You became the Champion!\nWelcome back!\pI’ve been training even harder since\nour last battle.\pWill you battle me again?$	Fantina: ¡Has ganado la\nLiga! ¡Qué alegría verte!\pDesde nuestro combate me\nhe entrenado aún más.\p¿Volvemos a combatir?$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_EventScript_SNRematch_Defeat	Amazing… You really are the Champion!$	Increíble… ¡Con razón ganaste la Liga!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_EventScript_SNRematch_Go	Then I won’t hold back this time!$	¡Esta vez iré a por todas!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_EventScript_SNRematch_NoT	Come back whenever you’re ready!$	¡Vuelve cuando quieras combatir!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_AllenDefeat	I kinda deserved that, didn’t I? I\ngotta stop mouthing off like that…$	Me lo merecía, ¿verdad?\nTengo que entrenar más.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_AllenIntro	What, were you just dawdling around\nhoping I’d notice you for a battle?\pYou know you’re going to get whupped\nhere, don’t you?$	¿Andabas dando vueltas\npara evitarme?\p¡Sabías que te iba\na dar una paliza!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_AllenPost	I’ll remember you and your shifty\nPOKéMON, too. I’m watching you…$	Me acordaré de ti y de tus\nescurridizos Pokémon.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_CatherineDefeat	You’re the kind of person who can keep\ngoing forward even into the unknown.$	Tú sigues adelante\npase lo que pase.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_CatherineIntro	What does it feel like, stepping on one\nwarp panel after another without\lknowing where it leads?$	¿Qué se siente al pisar\npaneles sin saber\ladónde te llevarán?$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_CatherinePost	I think, sometimes, one has to make\nmistakes to learn what is right.$	A veces hay que\nequivocarse para aprender.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_ChanceDefeat	Let me guess. You are enjoying\nyourself.$	A ver si lo adivino.\nTe estás divirtiendo.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_ChanceIntro	Are you lost? Are you enjoying\nyourself?$	¿Te has perdido?\n¿Te diviertes?$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_ChancePost	Whatever happens in life, it’s better\nto try to enjoy it the best one can.\pGetting lost between these rooms\nagain and again, I came to realize that.$	Pase lo que pase, es\nmejor divertirse.\pHasta perderse una y otra vez\nen estas salas tiene su gracia.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_DonnyDefeat	Argh! I should’ve sent you back to the\nentrance with a warp panel!$	¡Argh! ¡Debí mandarte\nde vuelta a la entrada!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_DonnyIntro	Hey, now! You’re not even close to\nFANTINA’s room yet.\pYou have to beat me before you can go,\nyou know?$	¡Eh! ¡Aún estás\nlejos de Fantina!\p¡Antes tienes\nque vencerme!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_DonnyPost	Just walk around and look for the blue\nmarks on the tiles.$	Da una vuelta y\nbusca la marca azul.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_ExplainBadge	That Badge will let you use the hidden\nmove Defog outside of battle.\pAlso, you can make use of this\nTechnical Machine.\pThat is what I think.$	Con esa Medalla podrás usar\nDespejar fuera de combate.\pY también podrás\naprovechar esta MT.\pEso creo yo.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_ExplainTM	That TM65… It contains SHADOW CLAW.\pA very startling move it is. Its hits\nturn critical often!$	La MT65 contiene Garra Umbría.\pEs sorprendente. Suele\nasestar golpes críticos.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_LeaderDefeat	I am dumbfounded!\pSo very, very strong! You, your\nPOKéMON, so strong!\pYour power is admirable! I shall honor\nit with this Gym Badge!$	¡Me dejas sin palabras!\p¡Qué fuerza! ¡Tus Pokémon\ny tú sois formidables!\p¡Admiro vuestro poder! Te\nentrego esta Medalla.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_LeaderIntro	Ohohoho!!\pFinally, you have arrived!\pSince I came to this country, always I\ntry to learn new things.\pThey hold Contests in this city? I say\nto myself, enfin, I will excel.\pThat is why I dress this way. C’est une\nperformance!\pAlso, I study POKéMON very much. I have\ncome to be Gym Leader.\pAnd, uh, so it shall be that you\nchallenge me.\pBut I shall win. That is what a Gym\nLeader does, non?$	¡Jo, jo, jo!\p¡Por fin has llegado!\pDesde que llegué aquí intento\naprender cosas nuevas.\p¿Concursos en esta ciudad? ¡Por\nfin podré destacar, me dije!\pPor eso visto así.\n¡Todo un espectáculo!\pTambién estudié tanto a los\nPokémon que llegué a ser Líder.\pY ahora vienes\na retarme.\pPero ganaré yo. Eso\nhacen las Líderes, ¿no?$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_LeaderPostBattle	Three Gym Badges…\pBut you must not forget this. There\nare many other Trainers.\pStrong Trainers, too. There are many\nmore in Sinnoh.\pHave patience! You must become\nstronger, one at a time.$	Tres Medallas…\pPero recuerda que aún\nquedan muchos Líderes.\pY muchos Entrenadores\nfuertes.\p¡Ten paciencia! Debes\nseguir mejorando.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_MackenzieDefeat	Your strength is dazzling! I have to\nshield my eyes!$	¡Tu fuerza me deslumbra!\n¡Tengo que taparme los ojos!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_MackenzieIntro	Eek! That’s so bright!\pSurprise attack!$	¡Ay! ¡Cuánta luz!\p¡Ataque sorpresa!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_MackenziePost	I’m going over the reasons why I lost.\nThat way, I’ll win next time.$	Estoy repasando los\nmotivos de mi derrota.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_MollyDefeat	Uh, whoopsie! That didn’t end well!$	¡Uy! ¡Esto ha acabado mal!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_MollyIntro	Boo! Did I scare you? This battle will!$	¡Bu! ¿Te asusta combatir?$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_MollyPost	Since you’re here, you might as well\ntake on every Trainer.$	Ya que estás aquí, reta\na todos los Entrenadores.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_PtGymGuide	Hey, there! How’s it going,\nChamp?\pI’m the Gym guide! I help out Trainers\nwho come to challenge the Gym Leader.$	¡Hola! ¿Qué tal?\n¡Vaya visita!\pSoy el guía del Gimnasio.\nAyudo a los aspirantes.$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_PtGymGuideAfter	Oh! {PLAYER}! You’ve beaten the Gym\nLeader!\pThere seems to be no end to how tough\nyou are getting!\pAt least that’s how I see it!\p…You do realize I say that to\neveryone, right?$	¡{PLAYER}! ¡Has\nvencido a la Líder!\p¡Tus Pokémon no\ndejan de mejorar!\p¡O eso me parece a mí!\pSabes que se lo digo\na todo el mundo, ¿verdad?$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_PtGymStatueWon	Hearthome City POKéMON Gym\nLeader: Fantina\pCertified Trainers:\n{PLAYER}$	Gimnasio Pokémon de Ciudad Corazón\nLíder: Fantina\pEntrenadores certificados:\n{PLAYER}$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_ReceivedBadge	{PLAYER} received the Relic Badge from\nFantina!$	¡{PLAYER} ha recibido la\nMedalla Reliquia de Fantina!$
+data/maps/HearthomeCity_Gym/scripts.inc::HearthomeCity_Gym_Text_SNGuideInfo	Let me tell you about this Gym!\pThe Gym Leader is FANTINA, the\nAlluring, Soulful Dancer. She is also a\lfamous Contest star.\pShe uses Ghost-type POKéMON like\nDUSKULL, HAUNTER and MISMAGIUS.\pGhost types are weak to Ghost and\nDark moves, and Normal and Fighting\lmoves can’t touch them!\pThe Gym is split into nine rooms linked\nby warp panels. Step on a panel to be\lsent to another room.\pSome panels take you back where you\nstarted, so remember the ones you\lused! FANTINA waits in the middle room.$	¡Te hablaré del Gimnasio!\pLa Líder es Fantina, una\nbailarina fascinante y una\lestrella de los Concursos.\pUsa Pokémon de tipo Fantasma como\nDuskull, Haunter y Mismagius.\pSon débiles ante Fantasma\ny Siniestro. ¡Normal\ly Lucha ni los tocan!\pHay nueve salas conectadas por\npaneles de teletransporte.\lPisa uno y cambiarás de sala.\pAlgunos te devuelven al inicio.\n¡Recuerda cuáles has pisado!\lFantina está en el centro.$
+data/maps/HearthomeCity_House1/scripts.inc::HearthomeCity_House1_EventScript_SNBebe_AfterT	Bebe: How is that EEVEE doing? I hope\nit’s happy with you!$	Tecla: ¿Cómo está Eevee?\n¡Seguro que muy bien!$
+data/maps/HearthomeCity_House1/scripts.inc::HearthomeCity_House1_EventScript_SNBebe_FullT	Bebe: Your party is full! You can use my\nPOKéMON Storage System at any\lPOKéMON Center.$	Tecla: ¡Tu equipo\nestá lleno! Vuelve\lcuando tengas sitio.$
+data/maps/HearthomeCity_House1/scripts.inc::HearthomeCity_House1_EventScript_SNBebe_Got	{PLAYER} received an EEVEE!$	¡{PLAYER} ha recibido un Eevee!$
+data/maps/HearthomeCity_House1/scripts.inc::HearthomeCity_House1_EventScript_SNBebe_NoT	Bebe: Oh… If you change your mind,\ncome back anytime.$	Tecla: Vaya… Si cambias\nde opinión, vuelve.$
+data/maps/HearthomeCity_House1/scripts.inc::HearthomeCity_House1_EventScript_SNBebe_T1	Bebe: Hi! I’m Bebe. I’m the one who made\nthe POKéMON Storage System!\pThere’s a POKéMON here I’d like you to\nraise. It’s an EEVEE. Would you like it?$	Tecla: ¡Hola! Soy Tecla. ¡Creé el\nsistema de almacenamiento Pokémon!\pMe gustaría que cuidaras\nde un Eevee. ¿Lo quieres?$
+data/maps/HearthomeCity_House1/scripts.inc::HearthomeCity_House1_EventScript_SNBebe_T2	Bebe: EEVEE can evolve in many\ndifferent ways. Which one will it\lbecome, I wonder?$	Tecla: Eevee puede\nevolucionar de muchas\lformas. ¡Cuídalo!$
+data/maps/HearthomeCity_Mart/scripts.inc::HearthomeCity_Mart_Text_PtNpc1_0	The item Revive is something I could\nuse now.\pBut I’ve only got two Gym Badges, so I\ncan’t buy any yet…$	Ahora me vendría\nbien un Revivir.\pPero solo tengo dos Medallas\ny aún no puedo comprarlo…$
+data/maps/HearthomeCity_Mart/scripts.inc::HearthomeCity_Mart_Text_PtNpc2_0	Do you know Amity Square? It’s a happy\nand cheerful place.\pYou can find Accessories there you\ncan’t buy in POKé MARTs.$	¿Conoces la Plaza Amistad?\nEs ideal para pasear.\pPuedes encontrar Accesorios\npara los Concursos.$
+data/maps/HearthomeCity_PoffinHouse/scripts.inc::HearthomeCity_PoffinHouse_Text_PtNpc1_0	Hi! Let’s get cooking!\pHere’s my advice on cooking tasty\nPOKéBLOCKS for your POKéMON crew!\pIn the beginning, while it’s still a\nbatter, swirl it gently and avoid\pspillage.\pWhen it starts to harden, churn it fast\nin big circles!\pAt the end, make a wish for it to turn\nscrumptious and whirl it!$	¡Hola! ¡A cocinar!\pTe daré un consejo para\npreparar Pokécubos deliciosos.\pAl principio, remueve la masa\ncon suavidad para evitar\pque se derrame.\pAl espesarse, ¡haz círculos\ngrandes y rápidos!\pAl final, pide que quede\nriquísimo y dale otra vuelta.$
+data/maps/HearthomeCity_PoffinHouse/scripts.inc::HearthomeCity_PoffinHouse_Text_PtNpc2_0	Eating good food makes people and\nPOKéMON more energetic and happy.\pIn that sense, we’re exactly alike.$	La buena comida nos\nalegra a todos.\pEn eso somos iguales que los Pokémon.$
+data/maps/HearthomeCity_PoffinHouse/scripts.inc::HearthomeCity_PoffinHouse_Text_PtNpc3_0	Have you got some Berries?\pTo make delicious POKéBLOCKS, the key\ningredient is a rare Berry.\pAnd, the more cooks you have, the more\ndelicious the POKéBLOCK!$	¿Tienes Bayas?\pSon el secreto de unos\nPokécubos deliciosos.\p¡Cuantos más\ncocineros, mejor!$
+data/maps/HearthomeCity_PoffinHouse/scripts.inc::HearthomeCity_PoffinHouse_Text_PtNpc4_0	My friends and I love making\nPokéblocks with Berries!$	¡A mis amigos y a mí nos encanta\nhacer Pokécubos con Bayas!$
+data/maps/HearthomeCity_PoffinHouse/scripts.inc::HearthomeCity_PoffinHouse_Text_SNCase	Welcome to the POKéBLOCK HOUSE!\pIf you want to make POKéBLOCKS, you’ll\nneed something to keep them in.\pHere, take this!$	¡Esta es la Casa de Pokécubos!\pPara hacer Pokécubos\nnecesitarás un tubo.\p¡Toma!$
+data/maps/HearthomeCity_PoffinHouse/scripts.inc::HearthomeCity_PoffinHouse_Text_SNCase2	Put BERRIES in a BERRY BLENDER to\nmake POKéBLOCKS for your POKéMON.\pYou’ll find BERRY BLENDERS at the\nCONTEST HALL here in HEARTHOME!$	Pon Bayas en una Licuabayas\npara hacer Pokécubos.\pLas encontrarás en los\nAuditorios de Concursos.$
+data/maps/HearthomeCity_PokemonCenter_1F/scripts.inc::HearthomeCity_PokemonCenter_1F_Text_PtNpc1_0	Have you visited the TV\nstation in Jubilife City?\pSeeing the studios\nin person is amazing!$	¿Has visitado\nJubileo TV?\p¡Ver los estudios en\npersona es una pasada!$
+data/maps/HearthomeCity_PokemonCenter_1F/scripts.inc::HearthomeCity_PokemonCenter_1F_Text_PtNpc2_0	Hello, do you have a POKéBLOCK CASE?\pIf you haven’t got one, you really must\nvisit the POKéMON Fan Club.$	Hola, ¿tienes un Tubo Pokécubos?\pSi te falta, visita el Club\nde Fans de Pokémon.$
+data/maps/HearthomeCity_PokemonCenter_1F/scripts.inc::HearthomeCity_PokemonCenter_1F_Text_PtNpc3_0	Fantina, the Gym Leader, likes\nContests, too.\pThat lady has a huge appetite for\nexperiencing everything in life!$	A Fantina, la Líder, le\nencantan los Concursos.\p¡Qué afán tiene\npor aprender!$
+data/maps/HearthomeCity_PokemonFanClub/scripts.inc::HearthomeCity_PokemonFanClub_Text_PtNpc1	Nationwide, there are other fan clubs,\nbut we are number one!\pAnd why are we number one? Because I\nbrag more than anyone!\pBut now I can’t brag as much…\pPeople started complaining, so I’ve had\nto curtail my bragging…$	Hay otros clubes de fans,\n¡pero somos los mejores!\p¿Por qué? ¡Porque yo\npresumo más que nadie!\pAunque ya no puedo presumir tanto…\pLa gente se quejó y tuve\nque cortarme un poco.$
+data/maps/HearthomeCity_PokemonFanClub/scripts.inc::HearthomeCity_PokemonFanClub_Text_PtNpc2	Welcome to the POKéMON Fan Club! Oh,\nyour POKéMON…$	¡Te damos la bienvenida al\nClub de Fans de Pokémon!$
+data/maps/HearthomeCity_PokemonFanClub/scripts.inc::HearthomeCity_PokemonFanClub_Text_PtNpc3_0	PSYDUCK: Gua gwah?!$	Psyduck: ¿Gua gua?$
+data/maps/HearthomeCity_PokemonFanClub/scripts.inc::HearthomeCity_PokemonFanClub_Text_PtNpc4_0	BUNEARY: Kukuuh.$	Buneary: Cucú.$
+data/maps/HearthomeCity_PokemonFanClub/scripts.inc::HearthomeCity_PokemonFanClub_Text_PtNpc5_0	CLEFAIRY: Pip piiih!$	Clefairy: ¡Pip piii!$
+data/maps/HearthomeCity_WestGate/scripts.inc::HearthomeCity_WestGate_EventScript_SNAmityCheck_No	Excuse me! Only cute POKéMON\nsuch as PIKACHU, CLEFAIRY,\lPSYDUCK, PACHIRISU, DRIFLOON,\lBUNEARY, HAPPINY or your first\lpartner may enter Amity Square.\pPlease put one of them at the head of\nyour party.$	¡Perdona! Solo entran Pokémon\nadorables como Pikachu,\lClefairy, Psyduck, Pachirisu,\lDrifloon, Buneary, Happiny\lo tu primer compañero.\pPon a uno de ellos en\ncabeza del equipo.$
+data/maps/HearthomeCity_WestGate/scripts.inc::HearthomeCity_WestGate_Text_PtNpc1_0	In Amity Square, you may go for a stroll\nwith a cute POKéMON.$	En la Plaza Amistad puedes\npasear con un Pokémon adorable.$
+data/maps/HearthomeCity_WestGate/scripts.inc::HearthomeCity_WestGate_Text_PtNpc2_0	My PIKACHU seems delighted to be out\nof its POKé BALL for a walk outside.\pSee? You can tell because its cheeks\nare twitching away!$	Mi Pikachu está encantado\nde salir a pasear.\p¿Ves cómo le brillan\nlas mejillas?$
+data/maps/HearthomeCity_WestGate/scripts.inc::HearthomeCity_WestGate_Text_PtNpc3_0	PIKACHU: Pikappi!$	Pikachu: ¡Pikapi!$
 data/maps/IronIsland/scripts.inc::IronIsland_EventScript_SNRiley_T1	…You are?\pOK, you’re {PLAYER}. I’m Riley.\pI’m a Trainer, and yes, it is a bit odd\nthat I would be training here.\pAnyway, it’s always nice to meet\nanother Trainer. Here’s a gift.$	¿Tú eres…?\pAh, {PLAYER}. Yo soy Quinoa.\pSoy Entrenador, aunque\nparezca raro verme aquí.\pSiempre es un placer\nconocer a otro Entrenador.$
 data/maps/IronIsland/scripts.inc::IronIsland_EventScript_SNRiley_T2	Riley: That Hidden Machine contains\nthe move Strength.\pTo use it out of battle, you need the\nMine Badge from Canalave Gym.\pI’ll be training inside. You can join me\nif you’d like.$	Quinoa: Esa MO\ncontiene Fuerza.\pPara usarla fuera de combate\nnecesitas la Medalla Mina.\pVoy a entrenarme\ndentro. Ven si quieres.$
 data/maps/IronIsland/scripts.inc::IronIsland_EventScript_SNRiley_T3	Riley: That Hidden Machine contains\nthe move Strength.\pTo use it out of battle, you need the\nBadge from Canalave Gym…\pOh, never mind, you’ve already got the\nMine Badge. My bad.\pI’ll be training inside. You can join me\nif you’d like.$	Quinoa: Esa MO\ncontiene Fuerza.\pPara usarla fuera de combate\nnecesitas la Medalla de Canal.\pAh, ¡ya tienes\nla Medalla Mina!\pEntrenaré dentro.\nVen si quieres.$
@@ -482,6 +633,33 @@ data/maps/JubilifeCity_PoketchCompany_F2/scripts.inc::JubilifeCity_PoketchCompan
 data/maps/JubilifeCity_PoketchCompany_F3/scripts.inc::JubilifeCity_PoketchCompany_F3_Text_PtNpc1	Do you have a POKéNAV?\pThere's a girl's model and a boy's\nmodel, each in different colors.$	¿Tienes un PokéNav?\pHay un modelo para chicas y otro\npara chicos, en distintos colores.$
 data/maps/JubilifeCity_PoketchCompany_F3/scripts.inc::JubilifeCity_PoketchCompany_F3_Text_PtNpc2	My husband's the president.\pWe started out in a small workshop\nwhere he made what he liked.\pNow we're making something that makes\nthe world happy. Imagine that!$	Mi marido es el presidente.\pEmpezamos en un pequeño taller.\nAllí fabricaba lo que le apetecía.\p¡Y ahora hacemos algo que alegra\na todo el mundo! ¿Quién lo diría?$
 data/maps/JubilifeCity_PoketchCompany_F3/scripts.inc::JubilifeCity_PoketchCompany_F3_Text_PtNpc3	People everywhere make POKéNAV apps.\pYou'll be able to get new apps from\nsurprising sources.\pThe PCs here have guides on the\nvarious POKéNAV apps.$	Hay quien crea sus propias apps.\pPuedes conseguirlas donde\nmenos te lo esperes.\pEn estos PC hay guías de varias\naplicaciones del PokéNav.$
+data/maps/LostTower_1F/scripts.inc::LostTower_1F_Text_PtNpc1_0	This is where spirits rest. Please be\nquiet and respectful.$	Aquí descansan los\nespíritus. Guarda silencio.$
+data/maps/LostTower_1F/scripts.inc::LostTower_1F_Text_PtNpc2_0	This is the Lost Tower.\pThere is a persistent fog that\nthickens the higher you climb.\pIf you can’t use the hidden move Defog\nand you have no business here, there\pis no need to go up.$	Esta es la Torre Perdida.\pEn las plantas de arriba\nhay una niebla muy espesa.\pSi no puedes\nusar Despejar,\pno hace falta que subas.$
+data/maps/LostTower_2F/scripts.inc::LostTower_2F_Text_OliverDefeat	Hey… You’re no ghost…$	Eh… Tú no eres un fantasma…$
+data/maps/LostTower_2F/scripts.inc::LostTower_2F_Text_OliverIntro	Waah! Ghost! Get away! Eek! Help me,\nteam!$	¡Aaah! ¡Un fantasma!\n¡Fuera! ¡Socorro!$
+data/maps/LostTower_2F/scripts.inc::LostTower_2F_Text_OliverPost	I had to come to the Lost Tower on a\ndare…\pI have to go to the top and use Defog\nthere…$	Me retaron a venir\na la Torre Perdida…\pTengo que llegar arriba\ny usar Despejar…$
+data/maps/LostTower_3F/scripts.inc::LostTower_3F_Text_KirbyDefeat	Gwaaaaaah!$	¡Guaaaa!$
+data/maps/LostTower_3F/scripts.inc::LostTower_3F_Text_KirbyPost	I’m not doing my POKéMON any favors by\nruining its memory like this…\pI can’t be wallowing around forever. I\ngotta move on and turn the page.$	No honro la memoria de mi\nPokémon comportándome así…\pNo puedo lamentarme\nsiempre. Debo pasar página.$
+data/maps/LostTower_3F/scripts.inc::LostTower_3F_Text_LeonardDefeat	Hunh?! What was I just doing?!$	¿Eh? ¿Qué estaba haciendo?$
+data/maps/LostTower_3F/scripts.inc::LostTower_3F_Text_LeonardIntro	I can’t explain it… Being here compels\nme to battle!$	No sé explicarlo… Estar aquí\nme da ganas de combatir.$
+data/maps/LostTower_3F/scripts.inc::LostTower_3F_Text_LeonardPost	The desire to do battle lingers on…\pDo such spirits of POKéMON still roam\nwithin these walls?$	Las ganas de combatir perduran…\p¿Seguirán aquí esos\nespíritus de Pokémon?$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_BethBobDefeat	I lost!$	¡He perdido!$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_BethBobIntro	Let’s battle!$	¡A combatir!$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_BethBobNotEnough	You need two POKéMON to battle us!$	¡Necesitas dos Pokémon!$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_BethBobPost	That was a good battle.$	Ha sido un buen combate.$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_MikeNatDefeat	I lost!$	¡He perdido!$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_MikeNatIntro	Let’s battle!$	¡A combatir!$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_MikeNatNotEnough	You need two POKéMON to battle us!$	¡Necesitas dos Pokémon!$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_MikeNatPost	That was a good battle.$	Ha sido un buen combate.$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_RebekahDefeat	My sorrow has deepened…$	Ahora me siento aún peor…$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_RebekahIntro	I need to shake off my sorrow… Please,\nbattle with me!$	Tengo que sacudirme\nesta pena…$
+data/maps/LostTower_4F/scripts.inc::LostTower_4F_Text_RebekahPost	I won’t ever forget the POKéMON that\nI’ve spent time with, however fleeting.$	Nunca olvidaré\na mi Pokémon.$
+data/maps/LostTower_5F/scripts.inc::LostTower_5F_Text_PtNpc1_0	Oh! The fog is gone and, with it, all\ndoubt in my heart!\pThis is my thanks. Don’t be shy! Take\nit!$	¡Se ha ido la niebla\ny con ella mis dudas!\pQuiero darte las\ngracias. ¡Toma!$
+data/maps/LostTower_5F/scripts.inc::LostTower_5F_Text_PtNpc1_1	I can’t see! This fog obscures\neverything!\pI wish this fog could be blown away like\nthe doubt in my heart!$	¡No veo nada! ¡La\nniebla lo tapa todo!\pOjalá el viento se llevara\nla niebla y mis dudas.$
+data/maps/LostTower_5F/scripts.inc::LostTower_5F_Text_PtNpc1_2	That Fantina… It’s hard to tell what\nshe’s thinking.\pBut she has a compassionate heart. You\nknow, she’s a regular visitor.$	Nunca sé qué\npiensa Fantina.\pPero tiene buen\ncorazón. Viene a menudo.$
+data/maps/LostTower_5F/scripts.inc::LostTower_5F_Text_PtNpc2_0	Let me make your journey out of this\nplace less frightening. Take this.$	Toma esto. Así te dará\nmenos miedo salir de aquí.$
+data/maps/LostTower_5F/scripts.inc::LostTower_5F_Text_PtNpc2_1	I can’t see! This fog obscures\neverything!\pI wish this fog could be blown away like\nthe doubt in my heart!$	¡No veo nada! ¡La\nniebla lo tapa todo!\pOjalá el viento se llevara\nla niebla y mis dudas.$
+data/maps/LostTower_5F/scripts.inc::LostTower_5F_Text_PtNpc2_2	The Lost Tower is where the spirits of\ndeparted POKéMON are put to rest.\pThose that enjoyed long lives… Those\nwhose times were short…\pAll the departed POKéMON shall find\nsolace here…$	En la Torre Perdida descansan\nlos Pokémon que nos dejaron.\pLos que vivieron muchos años y los\nque se fueron antes de tiempo…\pTodos encuentran\naquí la paz.$
 data/maps/NewmoonIsland/scripts.inc::NewmoonIsland_Text_AllRightThen	All right, then. Tell me if you’d like to\nreturn to Canalave.$	De acuerdo. Avísame\ncuando quieras volver.$
 data/maps/NewmoonIsland/scripts.inc::NewmoonIsland_Text_SailBack	Should we sail back to Canalave?$	¿Volvemos a Ciudad Canal?$
 data/maps/OldChateau_2F/scripts.inc::OldChateau_2F_Text_GhostGirl	…$	…$
@@ -618,6 +796,62 @@ data/maps/OreburghMine_B2F/scripts.inc::OreburghMine_B2F_Text_MasonIntro	I'm gon
 data/maps/OreburghMine_B2F/scripts.inc::OreburghMine_B2F_Text_MasonPost	OK, OK, time for work! I'll work up a\nthirst with my POKéMON!$	¡Hora de trabajar! ¡Voy\na sudar de lo lindo!$
 data/maps/OreburghMine_B2F/scripts.inc::OreburghMine_B2F_Text_PtNpc1	MACHOP: Maaacho!$	Machop: ¡Maaacho!$
 data/maps/OreburghMine_B2F/scripts.inc::OreburghMine_B2F_Text_Worker	ROARK is always the first to start\ndigging and the last to leave.\lHe's a great boss!$	Roco es el primero\nen ponerse\la trabajar.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_PtNpc1	Mr. Backlot is the master of this\nmansion. This is his office.$	El señor Fortuny es\nel dueño de la mansión.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_PtNpc2	This is the way out to the trophy\ngarden.\pThe garden is open for all visitors to\nenjoy.\pHowever, please beware--wild POKéMON\nmay appear in the garden.$	Por aquí se sale\nal Jardín Trofeo.\pEstá abierto a todos\nlos visitantes.\pCuidado, hay\nPokémon salvajes.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_PtNpc4	I’m so sorry. Everything beyond this\npoint is strictly off-limits.\pPlease, you really mustn’t. Mr. Backlot\nwill be so cross with me!$	Lo siento. De aquí en\nadelante es privado.\pPor favor, no pases. Son\nórdenes del señor Fortuny.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_PtNpc5_0	The expensive-looking book Mr. Backlot\nhas… It tugs at my attention.$	Ese libro tan caro del señor\nFortuny me tiene en ascuas.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMCelesteDefeat	Oh, my! My, my, my! Your technique was\nmost enchanting.\pI will take my leave now. Giggle…$	¡Madre mía!\n¡Qué técnica!\pMe retiro. Je, je…$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMCelesteHit	How splendid of you! You hit the\ntarget!\pFor making the sweep in the targeted\nnumber of turns, a special gift!\pThe chance to battle our very own\nprodigy, Lady Celeste!$	¡Espléndido! ¡Has\ndado en el clavo!\pPor acabar en los turnos\nexactos, ¡un regalo especial!\p¡Un combate contra nuestro\nprodigio, la señorita Celeste!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMCelesteIntro	Oh, my… You must show me how good you\nare for the ladies to call me out.$	¡Vaya! ¡Enséñame lo\nbien que combates!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMCelesteWon	Your splendor is authentic!\pSweeping the floor with the five maids\nwasn’t enough for you, oh no!\pWhy, to think you would triumph over\neven our Lady Celeste!$	¡Tu talento es auténtico!\p¡No te bastaba con barrer\na las cinco doncellas!\p¡También has vencido\na la señorita Celeste!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMExplain	Welcome.\pHere, you may challenge the mansion’s\npride--the five Trainer maids.\pThe challenge is to beat all five of us\nin a row without a break.\pIn addition to beating us, if you can\nbeat us in a specific number of turns,\pthere will be a special gift.\pIncidentally, a turn refers to the time\nit takes for a Trainer and the\lopponent\pto each make an action.\pIn this case, action refers to making a\nPOKéMON use a move, using an item, or\pswitching a POKéMON.\pAnd now…$	Te damos la bienvenida.\pAquí puedes retar a las\ndoncellas de la mansión.\pDebes vencer a las\ncinco seguidas.\pAdemás, si lo logras en el\nnúmero exacto de turnos,\precibirás un regalo especial.\pUn turno es el tiempo\nque necesitan\lambos rivales\ppara realizar una acción cada uno.\pUna acción puede ser usar\nun movimiento, un objeto o\pcambiar de Pokémon.\pY ahora…$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMFirst	Very well! Our first maid, please!$	¡Muy bien! ¡Que pase la primera doncella!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMFour	Congratulations! You have defeated\nfour maids so far.\pTurns so far, {STR_VAR_2}.\nTarget, {STR_VAR_1}.$	¡Enhorabuena! Ya has\nvencido a cuatro doncellas.\pLlevas {STR_VAR_2} turnos\ny el objetivo es {STR_VAR_1}.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMLiamDefeat	Wonderful! You’re a marvel of a Trainer!\pOh, I’ll ask you not to pry into what I’m\ndoing in the back of the mansion.\pThis knowing wink is all you’ll get out\nof me.$	¡Maravilloso! ¡Qué gran Entrenador!\pNo indagues en mis\nasuntos, por favor.\pTendrás que conformarte\ncon un guiño.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMLiamHit	How splendid of you! You hit the\ntarget!\pFor making the sweep in the targeted\nnumber of turns, a special gift!\pThe chance to battle our very own\nprodigy, Master Liam!$	¡Espléndido! ¡Has\ndado en el clavo!\pPor acabar en los turnos\nexactos, ¡un regalo especial!\p¡Un combate contra nuestro\nprodigio, el señorito Liam!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMLiamIntro	A Trainer would come here and pull me\ninto a battle…?\pI never expected this, but I may as\nwell enjoy it, don’t you think?$	¿Un Entrenador viene a\nretarme a mi propia casa?\pNo me lo esperaba, pero\nhabrá que disfrutarlo, ¿no?$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMLiamWon	Your splendor is authentic!\pSweeping the floor with the five maids\nwasn’t enough for you, oh no!\pWhy, to think you would triumph over\neven our Master Liam!$	¡Tu talento es auténtico!\p¡No te bastaba con barrer\na las cinco doncellas!\p¡También has vencido\nal señorito Liam!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM1Defeat	The next person up is quite strong,\nreally.$	¡La siguiente es\nbastante fuerte!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM1Intro	First up! My favorite color is blue! I\nwill open the proceedings!$	¡Voy primera! Mi color\nfavorito es el azul.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM2Defeat	I was no. 2, and a little bit tough! The\nnext maid is even tougher!$	Era la segunda y un\npoquito más fuerte…$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM2Intro	I’m pleased to meet you in battle. My\nbest color is green!$	Es un placer\nconocerte en combate.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM3Defeat	The next maid is a wee bit stronger\nthan I am.$	La siguiente doncella\nes algo más fuerte.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM3Intro	My lucky color is yellow! The sunshine\ngirl! That’s me!$	¡Mi color de la suerte es\nel amarillo! ¡Como el sol!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM4Defeat	Th-the next maid up is really strong!$	¡La… la siguiente es fortísima!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM4Intro	Pink is the color I can’t do without!\nI’m the fourth in line!$	¡No podría vivir\nsin el rosa!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM5Defeat	You knocked out the five of us! You\nhave to be splendid!$	¡Nos has vencido a las\ncinco! ¡Qué talento!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMM5Intro	My symbolic color is red! Prepare for\nno. 5!$	¡Mi color es el\nrojo! ¡Prepárate!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMNo	Oh, how disappointing… Please take\nthe challenge sometime.$	Vaya, qué pena…\nVuelve cuando quieras.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMProud	Ooh… How disappointing for you.\pThat said, you swept the five maids.\nThat’s plenty to be proud of!$	Qué lástima…\pAun así, has ganado a las\ncinco. ¡Es todo un logro!$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMResult	Congratulations for your sweep. The\ntargeted number of turns was\l{STR_VAR_1}.\pThe number of turns you needed to\ndefeat the maids was {STR_VAR_2}.$	¡Has vencido a todas!\nEl objetivo era de\l{STR_VAR_1} turnos.\pHas necesitado\n{STR_VAR_2} turnos para derrotarlas.$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMTarget	The 5-Maid Knockout Exact-Turn\nAttack Challenge!\pToday’s targeted number of turns is\n{STR_VAR_1}! Would you like to try?$	¡El reto de las cinco\ndoncellas por turnos!\p¡Hoy tienes que hacerlo en\n{STR_VAR_1} turnos! ¿Te animas?$
+data/maps/PokemonMansion/scripts.inc::PokemonMansion_Text_SNMTomorrow	Please visit again tomorrow.$	Vuelve mañana, por favor.$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtNpc1_0	You know how you can catch POKéMON in\nthe trophy garden?\pIf you put this on a caught POKéMON, it\nwarms up to you faster.\pI’ll share one with you, so give it a try.$	¿Sabes que puedes atrapar\nPokémon en el Jardín Trofeo?\pSi le das esto a uno, te\ncogerá cariño antes.\pToma uno y pruébalo.$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtNpc1_1	I hope you become a Trainer that\nPOKéMON can love and trust.$	Espero que llegues a ser\nun gran Entrenador.$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtNpc2_0	I’m not loafing. I’m just taking a\npersonal break.\pIt’s my official policy to sleep in a\nbed when I’m officially loafing.$	No estoy holgazaneando.\nDescanso un poco.\pTengo por norma dormir\nsiempre que puedo.$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtSign1	It’s a bed… Want to take a rest?$	Una cama… ¿Quieres descansar?$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtSign2	It’s a bed… Want to take a rest?$	Una cama… ¿Quieres descansar?$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtSign3	It’s a bed… Want to take a rest?$	Una cama… ¿Quieres descansar?$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtSign4	It’s a bed… Want to take a rest?$	Una cama… ¿Quieres descansar?$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtSign5	It’s a bed… Want to take a rest?$	Una cama… ¿Quieres descansar?$
+data/maps/PokemonMansion_MaidsRoom/scripts.inc::PokemonMansion_MaidsRoom_Text_PtSign6	It’s a bed… Want to take a rest?$	Una cama… ¿Quieres descansar?$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_EventScript_SNBacklot_T1	Backlot: Hello, hello! Welcome to my\nopulent mansion!\pThere’s a lot for me to be proud of\ninside, and outside, of this home…\pBut what makes me the most proud is my\ntrophy garden in the back!\pWhy bother traveling afar when\nPOKéMON are attracted by my garden?\pThey come to me in hopes of seeing the\ngarden!\pYou’re welcome to join them and marvel\nat my garden!$	Fortuny: ¡Hola, hola!\n¡Pasa a mi mansión!\pTengo mucho de lo\nque presumir.\pMi mayor orgullo es\nel Jardín Trofeo.\p¿Para qué viajar si vienen\na mí los Pokémon?\pVienen con la\nilusión de verme.\pPuedes unirte a ellos\ny admirar mi jardín.$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_EventScript_SNBacklot_T2	Backlot: Muhohoho… I bet you are! I\nknew you would be!\pBut I don’t mind! I enjoy sharing my\nstories with you!\pSo! This is what happened this morning\nwhen I went into my trophy garden.\pI noticed a cute-eyed {STR_VAR_1},\nwhich joyously ran over to me.\pThe {STR_VAR_1} ran up and gave me a\nsmooch on my cheek…$	Fortuny: ¡Jo, jo! ¡Ya\nsabía yo que sí!\p¡Me encanta compartir\nmis historias contigo!\pEsta mañana salí a\nmi Jardín Trofeo.\pVi un {STR_VAR_1} de ojos\npreciosos que corrió hacia mí.\pEl {STR_VAR_1} me dio\nun beso en la mejilla…$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_PtNpc2	Butler: Did you see them? There were\nsome POKéMON, weren’t there?\pBut that’s only to be expected. It’s\nMaster’s trophy garden.$	Mayordomo: ¿Los has visto?\n¡Qué Pokémon tan adorables!\pEs natural. Este es\nel jardín del señor.$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_PtNpc3	You may look, but please refrain from\ntouching this POKéMON statue.$	Puedes mirar, pero\nno toques, por favor.$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_PtSign1	It’s a very expensive-looking POKéMON\nstatue…\p…! You got fingerprints on it…$	Una estatua de Pokémon\nque parece muy cara.\p¡Uy! Has dejado huellas…$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_PtSign2	It’s a very expensive-looking book on\nPOKéMON.\pWould you like to read it?$	Un libro de Pokémon\nque parece muy caro.\p¿Quieres leerlo?$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNDoesntExist	Butler: M-Master! Th-that POKéMON you\nmentioned…\pIt doesn’t exist in the garden…$	Mayordomo: ¡Señor!\nE… Ese Pokémon…\pNo está en el jardín…$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNDontTouch	I’m very sorry. But please refrain from\ntouching this statue.$	Lo siento mucho, pero\nno toques la estatua.$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNEnjoys	Butler: Master actually quite enjoys\nshowing his prized garden to strong\pTrainers.$	Mayordomo: Al señor le encanta\nenseñar su jardín a los mejores\pEntrenadores.$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNEnvious	Backlot: Er-hem!\pThere’s a lot for me to be proud of\ninside, and outside, of this home…\pBut what makes me the most proud is my\ntrophy garden in the back!\pWhy bother traveling afar when\nPOKéMON are attracted by my garden?\pThey come to me in hopes of seeing the\ngarden!\pWell, doesn’t that make you envious?\nYou are envious, yes?$	Fortuny: ¡Ejem!\pTengo mucho de lo\nque presumir.\pMi mayor orgullo es\nel Jardín Trofeo.\p¿Para qué viajar si vienen\na mí los Pokémon?\pVienen con la\nilusión de verme.\p¿A que te\ndoy envidia?$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNEnvious2	Backlot: Muhohoho… I bet you are! I\nknew you would be!\pBut I don’t mind! I enjoy sharing my\nstories with you!\pSo! When I go out into my prized trophy\ngarden, POKéMON come running to me.\pThey sidle up, as happy as they can be\nto see me!\pWell? Doesn’t that make you envious?\nYou are envious, yes?$	Fortuny: ¡Jo, jo!\n¡Seguro que sí!\p¡Me encanta contar\nmis historias!\pCuando salgo a mi querido\nJardín Trofeo…\pLos Pokémon se me acercan\nde lo más contentos.\p¿A que te\ndoy envidia?$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNHowGarden	Butler: How do you find it? Master’s\nupgraded trophy garden, I mean.\pYou did notice the influx of quite rare\nPOKéMON, yes?\pBut that’s only to be expected. It’s\nMaster’s trophy garden.$	Mayordomo: ¿Qué te parece\nel jardín del señor?\p¿Has visto cuántos Pokémon\nraros han llegado?\pEs natural en un\njardín tan hermoso.$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNIKnow	I know you’re really envious… You’re\nnot fooling anyone…$	Sé que en el fondo\nte doy envidia…$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNRightAway	Butler: Yes, Master! Right away, sir!$	Mayordomo: ¡Sí, señor! ¡Ahora mismo!$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNThereAreCute	Backlot: …It’s true, I tell you! No lies\never leave these lips!\pThere really are cute {STR_VAR_1}\nin my trophy garden! Honest truth!$	Fortuny: ¡Es verdad!\n¡Jamás miento!\p¡En mi Jardín Trofeo hay {STR_VAR_1}\nadorables! ¡De veras!$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWhatAreYouSaying	Backlot: Wha…\pErm…\pWh-what are you saying? I’m no\nblowhard!\pListen… Mutter, mutter… Whisper,\nwhisper…$	Fortuny: ¿Qué…?\pEjem…\p¿Qué dices?\n¡Yo no miento!\pEscucha… Pss,\npss… Al oído…$
+data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWonderful	Butler: Master is a truly wonderful and\ngenerous person!\pIt’s on his orders that the garden, his\npride and joy, is open to all,\peven Trainers.$	Mayordomo: El señor es\nuna persona maravillosa.\pHa ordenado que el jardín\nesté abierto a todos,\pincluso a los Entrenadores.$
 data/maps/Route201/scripts.inc::Route201_Text_PtFindMarts	You can find a POKéMON Mart in cities\nand most major towns.$	Hay una Tienda Pokémon en las ciudades\ny en casi todos los pueblos grandes.$
 data/maps/Route201/scripts.inc::Route201_Text_PtNpc1	Wild POKéMON lurk in tall grass. They\ncan come bursting out at any time.\pSo, if you're wanting to battle wild\nPOKéMON, just walk in tall grass.\pIf you want to avoid wild POKéMON,\nthen stay out of the tall grass.$	Los Pokémon salvajes se ocultan en la\nhierba alta. ¡Pueden salir de repente!\pSi quieres combatir con ellos,\npasea por la hierba alta.\pY si prefieres\nevitarlos, rodéala.$
 data/maps/Route201/scripts.inc::Route201_Text_PtNpc2	That ledge is one way. Jump down for a\nshortcut to TWINLEAF TOWN!$	Solo puedes saltar ese desnivel de\nbajada. ¡Es un atajo a Pueblo Hojaverde!$
@@ -792,6 +1026,296 @@ data/maps/Route207/scripts.inc::Route207_Text_PtNpc1	That slope's too slippery. 
 data/maps/Route207/scripts.inc::Route207_Text_PtSign1	Rt. 207 OREBURGH CITY$	Ruta 207. Ciudad Pirita$
 data/maps/Route207/scripts.inc::Route207_Text_PtSign2	Rt. 207 MT. CORONET$	Ruta 207. Monte Corona$
 data/maps/Route207/scripts.inc::Route207_Text_PtSign3	Trainer Tips POKéMON may become\nimmobilized if they are asleep or\lparalyzed.\pIf it happens to your POKéMON, it\ncould be disastrous.\pIf your opponent's POKéMON can't\nmove, it's a big opportunity!$	Consejos para Entrenadores.\nEl sueño y la parálisis pueden\linmovilizar a un Pokémon.\pSi le pasa al tuyo,\npuede ser un desastre.\p¡Si le pasa al rival,\naprovecha la ocasión!$
+data/maps/Route208/scripts.inc::Route208_Text_AlexanderDefeat	Ohh… Yo… Yodelay…$	Oh… Yo… Yodole…$
+data/maps/Route208/scripts.inc::Route208_Text_AlexanderIntro	They call me the Echo Man! Battle with\nme! Yahoo!$	¡Me llaman el Hombre Eco!\n¡Combate conmigoooo!$
+data/maps/Route208/scripts.inc::Route208_Text_AlexanderPost	Here's good advice from the Echo Man!\pIf you're at a loss as to where you\nshould be going, check the Town Map!$	Un consejo del Hombre Eco.\pSi pierdes el rumbo,\n¡grita a pleno pulmón!$
+data/maps/Route208/scripts.inc::Route208_Text_CodyDefeat	Restraint is my favorite word.\nLike…from crushing my opponents.$	Mi palabra favorita es\nmoderación. La he olvidado…$
+data/maps/Route208/scripts.inc::Route208_Text_CodyIntro	Muhihi… I'll haul you up and out!$	Je, je… ¡Te voy a lanzar por los aires!$
+data/maps/Route208/scripts.inc::Route208_Text_CodyPost	You need a Good Rod if you want to\ncatch good POKéMON.$	Para pescar buenos Pokémon\nnecesitas una Caña Buena.$
+data/maps/Route208/scripts.inc::Route208_Text_HannahDefeat	Oh, you have us beaten.$	Nos has ganado.$
+data/maps/Route208/scripts.inc::Route208_Text_HannahIntro	Oh, you want to have a battle?\pI was meaning to enter a Contest, but\nbeating you won't take long…$	¿Quieres combatir?\pIba a presentarme a un\nConcurso, pero vale.$
+data/maps/Route208/scripts.inc::Route208_Text_HannahPost	You and your POKéMON have so much\nenergy.\pI think you would do well in Contests,\ntoo.$	¡Qué estilo tenéis\ntus Pokémon y tú!\pCreo que triunfaríais\nen los Concursos.$
+data/maps/Route208/scripts.inc::Route208_Text_JonathanDefeat	We were starved for food, and now\nwe're starved for a win…$	Teníamos hambre y ahora\ntambién estamos agotados…$
+data/maps/Route208/scripts.inc::Route208_Text_JonathanIntro	If I beat you, will you share some food\nwith me?$	Si te gano, ¿compartirás\ntu comida conmigo?$
+data/maps/Route208/scripts.inc::Route208_Text_JonathanPost	Sigh… I feel even hungrier… Maybe\nI'll chow down some Berries…\pBut that's kind of gross. What am I, a\nPOKéMON?$	Ay… Ahora tengo más hambre.\nIgual me como unas Bayas…\pPero qué asco. ¿Qué\nsoy yo, un Pokémon?$
+data/maps/Route208/scripts.inc::Route208_Text_KyleDefeat	We got pulverized…$	Nos han pulverizado…$
+data/maps/Route208/scripts.inc::Route208_Text_KyleIntro	This karate man's going to pulverize\nyou!$	¡Este Karateka te\nva a pulverizar!$
+data/maps/Route208/scripts.inc::Route208_Text_KylePost	It's obvious I need to train myself\nand my POKéMON harder.\pHey, if you've got a Vs. Seeker, you'd\nbetter put it to good use.\pNothing beats some repeated battling\nfor toughening up your POKéMON.$	Tengo que\nentrenar más.\pSi tienes un Buscapelea,\nvuelve a retarme.\p¡Nada como combatir\nuna y otra vez!$
+data/maps/Route208/scripts.inc::Route208_Text_PtNpc1	…Don't say a word. Just take it.$	Ni una palabra… Toma esto.$
+data/maps/Route208/scripts.inc::Route208_Text_PtNpc1_Received	Go to Route 209 after the League!\pListen at the stone tower.\nBring the Odd Keystone!$	¡Ve a la Ruta 209 tras la Liga!\p¡Escucha junto a la torre!\n¡Lleva la Piedra Espíritu!$
+data/maps/Route208/scripts.inc::Route208_Text_PtSign1	Rt. 208 HEARTHOME CITY$	Ruta 208. Ciudad Corazón$
+data/maps/Route208/scripts.inc::Route208_Text_PtSign2	Berry Master's House Free Berries\nAvailable$	Casa del Bayólogo.\nBayas gratis.$
+data/maps/Route208/scripts.inc::Route208_Text_PtSign3	Rt. 208 MT. CORONET$	Ruta 208. Monte Corona$
+data/maps/Route208/scripts.inc::Route208_Text_PtSign4	Trainer Tips After a Berry is planted,\nwatch the color of the soil.\pIf the soil is dark, it means it has\nplenty of moisture.\pIf the soil is lighter in color, water it\nwith your Sprayduck.$	Consejos para Entrenadores. Tras\nplantar una Baya, mira la tierra.\pSi está oscura,\ntiene agua.\pSi está clara,\nriégala.$
+data/maps/Route208/scripts.inc::Route208_Text_RobertDefeat	Oh my, a big man like me got schooled\nby a little kid like you!$	¡Vaya lección me has dado,\ncon lo grande que soy!$
+data/maps/Route208/scripts.inc::Route208_Text_RobertIntro	Gahahaha! You're just a little kid!\pHow're you supposed to beat a big man\nlike me?$	¡Ja, ja! ¡Si eres una criatura!\p¿Cómo vas a ganar a un\ngrandullón como yo?$
+data/maps/Route208/scripts.inc::Route208_Text_RobertPost	Wow, you're sure impressive!\pI guess it makes no difference if\nyou're young or old in battles.$	¡Qué impresionante!\pParece que el\ntamaño no importa.$
+data/maps/Route208/scripts.inc::Route208_Text_WilliamDefeat	Magnificent! I am aglow with\ninspiration!$	¡Magnífico! ¡Me\nhas inspirado!$
+data/maps/Route208/scripts.inc::Route208_Text_WilliamIntro	You and I!\pLet us create a scene! A fantastic\ntableau of battle!$	¡Tú y yo!\p¡Creemos una\nescena fantástica!$
+data/maps/Route208/scripts.inc::Route208_Text_WilliamPost	That battle will surely become a\nstupendous masterpiece painting!\pI shall title it…\p“My POKéMON Is Fight”!$	Este combate será\nuna obra maestra.\pLa titularé…\p“Mi Pokémon es lucha”.$
+data/maps/Route208_Access/scripts.inc::Route208_Access_Text_PtNpc1	HEARTHOME CITY is a great place.\pEvery year, it gets voted the most\ndesirable place to live in SINNOH.$	Ciudad Corazón es una maravilla.\pCada año la eligen como\nla ciudad más agradable.$
+data/maps/Route208_Access/scripts.inc::Route208_Access_Text_PtNpc2	If you say HEARTHOME CITY, I only say\nthis: POKéMON Contests!\pI'm going to enter my darling POKéMON\nin them!$	Ciudad Corazón me hace\npensar en los Concursos.\p¡Voy a presentar\na mi querido Pokémon!$
+data/maps/Route208_Access/scripts.inc::Route208_Access_Text_PtNpc3_0	CLEFAIRY: Pippii?!$	Clefairy: ¿Pipii?$
+data/maps/Route208_House/scripts.inc::Route208_House_Text_PtNpc2	Look for the bushes\nwith ripe Berries\pthat are ready to be picked.$	Busca las plantas\ncon Bayas maduras\plistas para recoger.$
+data/maps/Route208_House/scripts.inc::Route208_House_Text_SNMulch	Um… Would you like some Mulch?\nIf you're going to grow Berries,\lMulch is a good fertilizer.$	Eh…\n¿Quieres\labono?$
+data/maps/Route208_House/scripts.inc::Route208_House_Text_SNMulchBye	Grow lots of Berries!$	¡Cultiva muchas Bayas!$
+data/maps/Route209/scripts.inc::Route209_EventScript_SNFisher_After	First, you face any body of water, then\nyou use your fishing rod.\pNext, you must focus! If a POKéMON\nbites, “!” appears.\pThat’s your cue to reel it in!$	Ponte de cara al\nagua y usa la caña.\p¡Concéntrate! Si pica un\nPokémon, aparecerá una señal.\p¡Tira de la caña en ese momento!$
+data/maps/Route209/scripts.inc::Route209_EventScript_SNFisher_Ask	Hmm! GOOD ROD is really good!\pWouldn’t you agree?$	¡La Caña Buena es buenísima!\p¿A que sí?$
+data/maps/Route209/scripts.inc::Route209_Text_AlbertDefeat	Good stuff! Your POKéMON are in\nimpeccable condition.$	¡Muy bien! ¡Tus Pokémon\nestán en plena forma!$
+data/maps/Route209/scripts.inc::Route209_Text_AlbertIntro	Let me see how much you've raised your\nPOKéMON.$	A ver cómo has criado\na tus Pokémon.$
+data/maps/Route209/scripts.inc::Route209_Text_AlbertPost	It's obvious you raise your POKéMON\nwith a lot of love.$	Se nota el cariño con\nque crías a tus Pokémon.$
+data/maps/Route209/scripts.inc::Route209_Text_DanielleDefeat	So sad… So bitter…$	Qué pena… Qué amargura…$
+data/maps/Route209/scripts.inc::Route209_Text_DanielleIntro	Hi, hi! I'm a POKéMON!$	¡Hola, hola! ¡Soy un Pokémon!$
+data/maps/Route209/scripts.inc::Route209_Text_DaniellePost	I don't want to be a Trainer. I want to\nbe a POKéMON!$	No quiero ser Entrenador.\n¡Quiero ser un Pokémon!$
+data/maps/Route209/scripts.inc::Route209_Text_EmmaLilDefeat	Emma: Waaah!$	Emma: ¡Buaaa!$
+data/maps/Route209/scripts.inc::Route209_Text_EmmaLilIntro	Emma: We're tough because we battle\ntogether!$	Emma: ¡Somos fuertes\nporque luchamos juntas!$
+data/maps/Route209/scripts.inc::Route209_Text_EmmaLilNotEnough	We won't talk to people who have only\none POKéMON!$	¡No hablamos con quien\nlleva un solo Pokémon!$
+data/maps/Route209/scripts.inc::Route209_Text_EmmaLilPost	Emma: That was awesome! Are you maybe\na POKéMON genius?\pYou're well deserving of respect!$	Emma: ¡Qué pasada!\n¿Siempre luchas así?\p¡Te has ganado mi respeto!$
+data/maps/Route209/scripts.inc::Route209_Text_JenniferDefeat	Giggle… They're raised with a lot of\ncare!$	Je, je… Los has criado\ncon mucho cariño.$
+data/maps/Route209/scripts.inc::Route209_Text_JenniferIntro	Please, let me battle the POKéMON\nyou've raised!$	Por favor, déjame combatir\ncontra tus Pokémon.$
+data/maps/Route209/scripts.inc::Route209_Text_JenniferPost	Raise your POKéMON with lots of love,\nand they'll bond closely with you.$	¡Cría a tus Pokémon\ncon mucho cariño!$
+data/maps/Route209/scripts.inc::Route209_Text_PtNpc1	Where departed POKéMON sleep… This\nis the Lost Tower.$	Torre Perdida. Aquí descansan\nlos Pokémon que nos dejaron.$
+data/maps/Route209/scripts.inc::Route209_Text_PtSign1	Rt. 209 HEARTHOME CITY$	Ruta 209. Ciudad Corazón$
+data/maps/Route209/scripts.inc::Route209_Text_PtSign2	Rt. 209 SOLACEON TOWN$	Ruta 209. Pueblo Sosiego$
+data/maps/Route209/scripts.inc::Route209_Text_PtSign3	Trainer Tips Register\na Key Item in your\lBag for quick access.\pPress SELECT to use\nthe registered item.$	Consejos para Entrenadores.\nRegistra un Objeto Clave de la\lMochila para usarlo al instante.\pPulsa SELECT para usar\nel objeto registrado.$
+data/maps/Route209/scripts.inc::Route209_Text_RaulDefeat	It's a goal of sorts, I'd say!$	¡Es una meta, por así decirlo!$
+data/maps/Route209/scripts.inc::Route209_Text_RaulIntro	Jogging is about rhythm. Battling is\nabout rhythm, too!$	Correr es cuestión de\nritmo. Combatir también.$
+data/maps/Route209/scripts.inc::Route209_Text_RaulPost	If I get out of rhythm, I can't get my\nact together.$	Si pierdo el ritmo,\nno puedo seguir.$
+data/maps/Route209/scripts.inc::Route209_Text_RichardDefeat	Oops! You threw off my running rhythm.$	¡Uy! Me has roto el ritmo.$
+data/maps/Route209/scripts.inc::Route209_Text_RichardIntro	I jog every morning to keep my\nPOKéMON fit.$	Salgo a correr cada mañana para\nmantener en forma a mis Pokémon.$
+data/maps/Route209/scripts.inc::Route209_Text_RichardPost	Nothing beats being fit and healthy!\pCome on, won't you run with me? To a\nbetter tomorrow!$	¡Nada como estar en forma!\pVenga, ¿corres\nconmigo?$
+data/maps/Route209/scripts.inc::Route209_Text_SNPutKeystone	It’s the Hallowed Tower.\pThe ODD KEYSTONE seems to fit in the\ngap.\pWould you like to put it in?$	Es la Torre Sagrada.\pLa Piedra Espíritu parece\nencajar en el hueco.\p¿Quieres colocarla?$
+data/maps/Route209/scripts.inc::Route209_Text_SNTower	It’s the Hallowed Tower.\p…Is that crying coming from inside the\ntower?$	Es la Torre Sagrada.\p¿Son sollozos lo\nque se oye dentro?$
+data/maps/Route209/scripts.inc::Route209_Text_ShelleyDefeat	Fancy folks like you have fancy\nPOKéMON too, it looks like.$	¡Qué Pokémon tan\nelegantes, como tú!$
+data/maps/Route209/scripts.inc::Route209_Text_ShelleyIntro	Say, honey, where'd you come from?\nWhat kinds of POKéMON are you with?$	Dime, cielo, ¿de dónde\nvienes? ¿Qué Pokémon llevas?$
+data/maps/Route209/scripts.inc::Route209_Text_ShelleyPost	While working the ranch, I get to raise\nmy POKéMON, too.\pI'd say it's the best of both worlds!$	En el rancho trabajo\njunto a mis Pokémon.\p¡Tengo lo mejor de los dos mundos!$
+data/maps/Route209/scripts.inc::Route209_Text_TySueDefeat	Ty: I only have eyes for Sue. Maybe\nthat's why we lost?$	Teo: Solo tengo ojos para\nSue. Quizá por eso perdí.$
+data/maps/Route209/scripts.inc::Route209_Text_TySueIntro	Ty: You're not supposed to intrude on\nmy time with Sue!$	Teo: ¡No interrumpas\nnuestra cita!$
+data/maps/Route209/scripts.inc::Route209_Text_TySueNotEnough	Ty: I don't want to do anything\nwithout Sue…\pBring two POKéMON at least, OK?$	Teo: No quiero hacer\nnada sin Sue.\pTrae al menos dos Pokémon, ¿vale?$
+data/maps/Route209/scripts.inc::Route209_Text_TySuePost	Ty: Sue, even in defeat, you're so\nbeautiful…!$	Teo: Sue, hasta en la\nderrota estás preciosa.$
+data/maps/Route209_Access/scripts.inc::Route209_Access_Text_PtNpc1	There's a wrecked stone pillar up\nahead.\pI wonder what it is? It's got me very\ncurious.$	Más adelante hay un pilar\nde piedra en ruinas.\p¿Qué será? Me\nintriga mucho.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_EdwinDefeat	What’ve you done to my POKéMON?!\pIt took me forever to catch it using\nHoney!$	¡¿Qué le has hecho a mi Pokémon?!\p¡Tardé una eternidad\nen atraparlo con Miel!$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_EdwinIntro	I’m a Collector, and I love Honey!$	Soy Coleccionista y me encanta la Miel.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_EdwinPost	I went through a lot of bother to\ncatch my POKéMON.\pBut since I’ve not raised it, it’s as\nweak as when I caught it.$	Me costó mucho\natraparlo.\pPero de poco sirve\nsi no lo entreno.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_FernandoDefeat	Knowledge alone isn’t everything, you\nknow…$	Saber mucho\nno lo es todo…$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_FernandoIntro	We were having a heated discussion\nover POKéMON the way Collectors do.$	Estábamos debatiendo\nacaloradamente.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_FernandoPost	I’m more knowledgeable than anyone\nelse!\pI have a rare POKéMON!\pBut, I’m weak at battling… That’s a\nPOKéMON Collector for you…$	¡Sé más\nque nadie!\p¡Tengo un Pokémon raro!\pPero no se me da\nbien combatir…$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_KatiDefeat	I take losses with an unusually big\nsmile! Do you find that odd at all?$	Me tomo las derrotas\ncon mucha calma.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_KatiIntro	Welcome! This place is my pride and joy!$	¡Hola! Este local es mi orgullo.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_KatiPost	After a match, you should have some\nMoomoo Milk to quench your thirst!\pJust chug it right down! Glug glug!$	Tras un combate, bebe\nun poco de leche.\p¡De un trago! ¡Glu, glu!$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_PtNpc1_0	Howdy, traveler!\pSome of our customers are rowdy types\nthat want to battle.\pDo what you will with them. I don’t mind.$	¡Hola, caminante!\pAlgunos clientes son\nun poco alborotadores.\pHaz lo que quieras con ellos.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_PtNpc2	How are you? What'll it be?\pWe only serve Moomoo Milk, of course.\pMoomoo Milk, ¥500 a bottle.\pWant to take some\nalong for the road?$	¿Qué tal? ¿Qué te pongo?\pSolo tenemos Leche Moomoo, claro.\pLeche Moomoo a 500¥ la botella.\p¿Quieres llevarte\nun poco para el viaje?$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_PtNpc3_0	Youngster, you’ve seen the PSYDUCK\nhuddled outside?\pPSYDUCK are POKéMON that suffer from\nchronic headaches…\pI’m afraid we’ll have to wait for them\nto get better.$	¿Has visto a los\nPsyduck del camino?\pA los Psyduck les duele\nla cabeza a menudo.\pMe temo que habrá que\nesperar a que se les pase.$
+data/maps/Route210_Cafe/scripts.inc::Route210_Cafe_Text_PtNpc3_1	Well, well! So I hear you’ve relieved the\nPSYDUCK of their headaches.\pThe person who gave you the\nSecretPotion must be quite the\lTrainer!$	¡Me han dicho que has\naliviado a los Psyduck!\pQuien te dio la\nPoción Secreta\lsabía lo que hacía.$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_ByeT	Come back anytime.$	Vuelve cuando quieras.$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_Cancel	CANCEL$	Salir$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_Done	Splendid! Use that move well.$	¡Espléndido! Haz buen uso de él.$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_Friend	Hmm… The POKéMON at the head of your\nparty doesn’t trust you completely\lyet. Come back when your bond is\lperfect.$	Mmm… El primer Pokémon de tu\nequipo aún no confía del\ltodo en ti. Vuelve cuando\los una una gran amistad.$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_Hello	Ah, it is you… Would you like me to\nteach the best Dragon-type move I\lknow to one of your POKéMON? It must\lbe a Dragon type that trusts you\lcompletely.$	Ah, eres tú… ¿Enseño mi mejor\nmovimiento de tipo Dragón\la uno de tus Pokémon?\lDebe ser de tipo Dragón\ly confiar plenamente en ti.$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_N0	DRACO METEOR$	Cometa Draco$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_Which	Which move shall I teach?$	¿Qué movimiento le enseño?$
+data/maps/Route210_House/scripts.inc::Route210_House_EventScript_SNDracoMeteor_WhichMon	Which POKéMON should learn it?$	¿Qué Pokémon lo aprenderá?$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_AdamDefeat	B-but! My buff physique!$	¡Pe… pero mis músculos!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_AdamIntro	This buff physique isn't just for\nshow!$	¡Estos músculos\nno son de adorno!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_AdamPost	Why? Is it because my training isn't\nenough?!$	¿Por qué? ¿Me faltará\nentrenamiento?$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_AlyssaDefeat	Aiyeeeeh! We lost!$	¡Aaay! ¡Hemos perdido!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_AlyssaIntro	As an Ace Trainer, I have to take\nbattles in stride.\pI need to stay cool and calm whether I\nwin or lose.$	Como Entrenador Guay\ndebo tomármelo en serio.\pTengo que mantener\nla calma al combatir.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_AlyssaPost	How dare you beat us! Go away! Go!$	¡Cómo te atreves a ganarnos! ¡Vete!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_BrianDefeat	I've lost, but… What is this rush I\nfeel?!$	He perdido, pero… ¿Qué\nes esta sensación?$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_BrianIntro	Very well. I've decided.\pI'll battle one last time, with you,\nthen I'm retiring as a Trainer.$	Muy bien. Ya lo he decidido.\pCombatiré una\núltima vez, contigo.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_BrianPost	Yes! This is fun! POKéMON are fun!\pRetire? Perish that thought!\pI'll become a lot tougher. Next time,\nvictory is mine!$	¡Sí! ¡Qué divertidos son los Pokémon!\p¿Retirarme? ¡Ni hablar!\pMe haré mucho más fuerte.\n¡La próxima vez ganaré!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_BriannaDefeat	Well, that was surprising!$	¡Vaya sorpresa!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_BriannaIntro	I'll teach you about the charms of\nbird POKéMON!$	¡Te enseñaré el encanto de\nlos Pokémon de tipo Dragón!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_BriannaPost	The sight of you battling… It was\nsimply a wonder to watch!$	Verte combatir me recuerda\nmis años de juventud.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_DavidoDefeat	Hmm… My ninja techniques failed to\nwork…$	Mmm… Mis técnicas\nninja han fallado…$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_DavidoIntro	A ninja can use all kinds of skills.\nLike this and like that!$	Un ninja domina\nmuchas técnicas.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_DavidoPost	There's a ninja Gym Leader somewhere\nfar away.\pI should become a devotee of theirs.$	Dicen que hay un Líder\nde Gimnasio ninja.\p¡Debería hacerme discípulo suyo!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_ErnestDefeat	Haha! A total loss for me!$	¡Ja, ja! ¡Qué derrota!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_ErnestIntro	You seem to have a lot of confidence.\nLet's see if it's justified!$	Se te ve con\nmucha confianza.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_ErnestPost	You seem to have an abundance of\ntalent. It's pretty amazing.$	Tienes talento de\nsobra para combatir.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_JoelDefeat	Oh, what's that? You're supposed to be\nfumbling more.$	¿Eh? Se suponía\nque te asustarías…$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_JoelIntro	I just startled you!\pWhile you're still struggling to\nrecover, I'll already be the winner!$	¡Te he asustado!\p¡Aprovecharé tu\ndesconcierto para atacar!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_JoelPost	I wanted a better reaction from you.\nNow I feel silly for hiding!$	Esperaba una reacción\nmás espectacular.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_NathanDefeat	I didn't expect to lose…$	No esperaba perder…$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_NathanIntro	We ninjas appear where you least\nexpect us!$	Los ninjas aparecemos\ndonde menos te lo esperas.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_NathanPost	While hiding, I think about what\nPOKéMON must be thinking inside their\lPOKé BALLS.$	Mientras me\nescondo, pienso en\lmi próximo ataque.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_PatrickDefeat	Oh, my… Good golly 'n' gosh…$	Oh… ¡Madre mía!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_PatrickIntro	Try not to be shocked when you lay\nyour eyes on my POKéMON!$	¡No te asustes\ncuando pierdas!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_PatrickPost	A dragon POKéMON's real power is\nnothing like mine!$	El poder de los dragones\ntarda en despertar.$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_PtNpc1	If I could use the hidden move Defog,\nI'd clear up the fog so I can see.\pHow does Defog work?\pDon't bird and bug POKéMON flap their\nwings to blow the fog away?$	Si pudiera usar Despejar,\nse iría la niebla.\p¿Cómo funciona Despejar?\p¿No bastaría con que los\nPokémon aletearan?$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_PtSign1	Rt. 210 CELESTIC TOWN$	Ruta 210. Pueblo Caelestis$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_PtSign2	Grandma Wilma's House$	Casa de la abuela Dracón$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_ZacJenDefeat	Zac: Wow. Someone that's even better\nthan Jen…$	Zac: Vaya… Alguien\nmejor que yo…$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_ZacJenIntro	Zac: Jen, watch this! I'm going to use\neverything you've taught me!$	Zac: ¡Mira, Jen! ¡Te\nenseñaré cómo se gana!$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_ZacJenNotEnough	Zac: Would you be interested in\nbattling the two of us at the same\ltime?\pWhat I mean is, do you have two or more\nPOKéMON with you?$	Zac: ¿Quieres\ncombatir\lcontra los dos?\p¿Llevas dos\nPokémon?$
+data/maps/Route210_North/scripts.inc::Route210_North_Text_ZacJenPost	Zac: I don't care if I get to meet the\ngreatest Trainer in the region…\pI'd still rather learn from Jen.$	Zac: Aunque conociera al mejor\nEntrenador de la región…\pPreferiría aprender de Jen.$
+data/maps/Route210_South/scripts.inc::Route210_South_EventScript_SNPtACETRAINERF_Text	If they had to keep flying forever,\nbird POKéMON would eventually crash.$	Si las aves volaran sin\ndescansar, acabarían cayendo.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_AmberDefeat	It's all right! I'm still a rookie!$	No pasa nada. Aún estoy aprendiendo.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_AmberIntro	I'm a rookie breeder, but I'll do my\nvery best!$	Acabo de empezar a criar\nPokémon, ¡pero me esforzaré!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_AmberPost	The best way to raise POKéMON?\p…Hmm, when it comes right down to it,\nisn't it all about love?$	¿La mejor forma de criar Pokémon?\pMmm… Al final lo\nimportante es el cariño.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_AvaMattDefeat	Matt: Parent-and-child power couldn't\nget the job done.$	Matt: Ni el poder de padre\ne hijo ha bastado…$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_AvaMattIntro	Matt: Uhohoho! I'll show y'all how\ntightly I've bonded with my daughter!$	Matt: ¡Jo, jo! ¡Vas a ver la\nfuerza de nuestra familia!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_AvaMattNotEnough	Matt: Oh, there's no way you could\nbeat us both with one POKéMON.$	Matt: Con un solo Pokémon\nno podrás con los dos.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_AvaMattPost	Matt: I reckon the bonds between you\nand your POKéMON are like the bonds\lparents share with their kids.$	Matt: El vínculo\nfamiliar es\lmuy fuerte.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_BrennanDefeat	I concede defeat…$	Admito mi derrota…$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_BrennanIntro	I am one of the Ninja Trio! Being\ndiscovered means I must battle!$	¡Soy del Trío Ninja! ¡Si me\ndescubren, debo combatir!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_BrennanPost	While I hid in the tall grass, I sensed\nPOKéMON all around me!\pFurtive sounds of movement… Stifled\ncries… I heard them!$	Escondido en la hierba\nalta oigo muchas cosas.\pPasos sigilosos…\nRuidos extraños…$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_BruceDefeat	I concede defeat…$	Admito mi derrota…$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_BruceIntro	I am one of the Ninja Trio! Being\ndiscovered means I must battle!\pBut how did you discover me? Don't\ntell me you're a ninja, too!$	¡Soy del Trío Ninja!\n¡Me has descubierto!\pPero ¿cómo lo has\nhecho? ¡No lo digas!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_BrucePost	A POKéMON Trainer's good at finding\nstuff, I guess.$	A los Entrenadores se les\nda bien encontrar ninjas.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_FabianDefeat	I concede defeat…$	Admito mi derrota…$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_FabianIntro	I am one of the Ninja Trio! Being\ndiscovered means I must battle!$	¡Soy del Trío Ninja! ¡Si me\ndescubren, debo combatir!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_FabianPost	My cover is blown, so what should I do?\pMaybe I'll go catch some Contests in\nHEARTHOME CITY. Maybe I'll do that.$	Ya me han visto. ¿Y ahora qué?\pIgual voy a buscar Pokémon\npara los Concursos.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_KahlilDefeat	Hey, hey, did you take a good look?$	¿Te has fijado bien en su pelaje?$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_KahlilIntro	Hey, check this out! Look at the\nluster of my POKéMON's fur!$	¡Eh, mira cómo brilla\nel pelo de mi Pokémon!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_KahlilPost	The VEILSTONE Department Store is\npretty impressive!\pThey even sell Pokéblocks!$	¡Los grandes almacenes de\nRocavelo son impresionantes!\p¿Sabías que hasta venden Pokécubos?$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_MarcoDefeat	Hahahah! Your POKéMON sure can be\ncounted on!$	¡Ja, ja! ¡Tus Pokémon\nsí que saben luchar!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_MarcoIntro	My POKéMON toughened up while working\non the ranch.\pI'm right proud of them!$	Mis Pokémon se han fortalecido\ntrabajando en el rancho.\p¡Qué orgullo!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_MarcoPost	When I cuddle with my POKéMON, I can\nfeel not just their bodies' warmth,\lbut their compassion.$	Cuando abrazo\na mis Pokémon,\lme siento feliz.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_PtSign1	Rt. 210 SOLACEON TOWN$	Ruta 210. Pueblo Sosiego$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_PtSign2	Café Cabin Freshly Squeezed Milk$	Café Rodeo. Leche recién ordeñada.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_TeriTiaDefeat	Teri: We tried really hard together,\nbut we lost anyway.$	Teri: Nos hemos\nesforzado mucho las dos…$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_TeriTiaIntro	Teri: Yay! We're gonna battle with lots\nof POKéMON!$	Teri: ¡Bien! ¡Vamos\na combatir juntas!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_TeriTiaNotEnough	Teri: We want to battle with lots of\nPOKéMON.$	Teri: ¡Queremos combatir\ncon muchos Pokémon!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_TeriTiaPost	Teri: Our mommy is a twin, too.$	Teri: Mamá también tiene una gemela.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_WyattDefeat	…Oh, serious woe. I wasn't prepared\nemotionally for this.$	Vaya desastre… No me\nhabía preparado para esto.$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_WyattIntro	I'm warmed up and limber. I'm OK to\nbattle!$	Ya he calentado.\n¡Todo listo!$
+data/maps/Route210_South/scripts.inc::Route210_South_Text_WyattPost	I wish I could just run from all this…\nJust joking.$	Ojalá pudiera escapar\ncorriendo de los problemas.$
+data/maps/Route211_East/scripts.inc::Route211_East_EventScript_SNPtACETRAINERM_Text	Let me explain how that move works\nwithout getting too technical.\pLet’s say your opponent raises its\nDefense using Harden.\pYour POKéMON can use Psych Up to get\nthe same Defense boost as its foe.\pBasically, your POKéMON gets the same\nstatus boosts as its target.$	Te lo explicaré\nde forma sencilla.\pImagina que tu rival sube\nsu Defensa con Fortaleza.\pCon Más Psique puedes copiar\nese aumento de Defensa.\pCopia los cambios en las\ncaracterísticas del rival.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_HarryDefeat	My investigation has revealed the\nTrainer to be tough! Ouch…$	Mi investigación revela\nque eres muy fuerte.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_HarryIntro	Whilst exploring the ruins, I spotted\na Trainer! I must investigate!$	Mientras exploraba las\nruinas, vi a un Entrenador.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_HarryPost	CELESTIC TOWN is an old town. I'm sure\nto find something cool.$	Pueblo Caelestis es muy\nantiguo. Quiero estudiarlo.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_KatherineDefeat	We did our best. That's what matters.\nRight?$	Lo hemos dado todo.\nEso es lo que cuenta.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_KatherineIntro	I go everywhere with my NOCTOWL. We're\ngonna show you owl best! Ha!$	Mi Noctowl me acompaña\na todas partes.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_KatherinePost	Even on cold days, just being with my\nNOCTOWL keeps me warm!$	Incluso en los días fríos,\nmi Pokémon me da calor.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_NickDefeat	I did a lot to conceal myself, too…$	Con lo bien que me había escondido…$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_NickIntro	Speed is a ninja's best weapon! Can\nyou keep up?$	¡La velocidad es la\nmejor arma de un ninja!$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_NickPost	I'll wait here for a weaker-looking\nTrainer and then ambush them!$	Esperaré aquí a alguien\nque parezca más débil.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_PtSign1	Trainer Tips Even Veterans can get\nlost inside of MT. CORONET.\pTrainers should check their supply of\nmedicine and items before trying to\lventure through.$	Consejos para Entrenadores. Hasta\nlos Veteranos pueden perderse.\pRevisa tus provisiones\nantes de entrar\len una cueva.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_PtSign2	Rt. 211 MT. CORONET$	Ruta 211. Monte Corona$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_PtSign3	Rt. 211 CELESTIC TOWN$	Ruta 211. Pueblo Caelestis$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_SeanDefeat	I don't get why we can't win.$	No entiendo por qué no ganamos.$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_SeanIntro	Hah! Hah! I'm psyched for this! Here\ngoes!$	¡Ja! ¡Ja! ¡Estoy\na tope! ¡Vamos!$
+data/maps/Route211_East/scripts.inc::Route211_East_Text_SeanPost	I don't reminisce over yesterday. I\ndon't think about tomorrow.\pI only live today to the fullest.\pThat's my policy!$	No me entretengo\npensando en ayer.\pVivo cada día al máximo.\p¡Esa es mi filosofía!$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_AlexandraDefeat	Oh, you! I'm going to peck you for\nthat!$	¡Tú! ¡Te voy a dar\nun picotazo!$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_AlexandraIntro	Look at these beautiful wings!$	¡Mira qué alas tan bonitas!$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_AlexandraPost	There's a bird POKéMON that can learn\nhuman speech! Did you know that?$	¿Sabías que hay un Pokémon\npájaro que aprende a hablar?$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_LouisDefeat	You loom before me as a giant\npresence!$	Te alzas ante mí\ncomo un gigante…$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_LouisIntro	See how MT. CORONET towers above us. I\nwant to be big like that one day!$	¡Mira cómo se alza\nel Monte Corona!$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_LouisPost	MT. CORONET has long been known as an\nancient and mysterious mountain.$	El Monte Corona siempre ha\nsido una montaña misteriosa.$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_PtSign1	Rt. 211 MT. CORONET$	Ruta 211. Monte Corona$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_PtSign2	Rt. 211 ETERNA CITY$	Ruta 211. Ciudad Vetusta$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_ZachDefeat	Oh! My ZUBAT tristars…$	Ay… Mis tres estrellas Zubat…$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_ZachIntro	ZUBAT! Doesn't that sound like a ninja\nbursting from cover?$	¡Zubat! ¿A que suena\na técnica ninja?$
+data/maps/Route211_West/scripts.inc::Route211_West_Text_ZachPost	A ninja sows\nconfusion in battle.\pSwitching out clears\na Pokémon's confusion.$	Los ninjas sembramos\nla confusión.\pAl cambiar de Pokémon\nse acaba la confusión.$
+data/maps/Route212_Access/scripts.inc::Route212_Access_Text_PtNpc1	I traveled a long way to take part in\nthese Contests.$	He viajado mucho para\nparticipar en los Concursos.$
+data/maps/Route212_Access/scripts.inc::Route212_Access_Text_PtNpc2_0	I’ve given my POKéMON lots of\nPOKéBLOCKS.\pI’m confident that we’ll win our share\nof Contests.$	Les he dado muchos\nPokécubos a mis Pokémon.\p¡Seguro que ganamos\nel próximo Concurso!$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_ByeT	Come back whenever you have Shards to\nshare!$	Vuelve cuando\ntengas más Partes.$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C0	DIVE costs 2 Red, 4 Blue, 2 Yellow\nShards. Is that all right?$	Buceo. Partes, 2 rojas, 4\nazules, 2 amarillas. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C1	FURY CUTTER costs 8 Blue Shards. Is\nthat all right?$	Corte Furia. Partes,\n8 azules. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C10	TRICK costs 4 Blue, 4 Yellow Shards. Is\nthat all right?$	Truco. Partes, 4 azules,\n4 amarillas. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C11	KNOCK OFF costs 4 Red, 4 Blue Shards.\nIs that all right?$	Desarme. Partes, 4 rojas,\n4 azules. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C12	SUCKER PUNCH costs 6 Blue, 2 Yellow\nShards. Is that all right?$	Golpe Bajo. Partes, 6 azules,\n2 amarillas. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C2	ICY WIND costs 6 Blue, 2 Green Shards.\nIs that all right?$	Viento Hielo. Partes, 6\nazules, 2 verdes. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C3	THUNDER PUNCH costs 2 Red, 6 Blue\nShards. Is that all right?$	Puño Trueno. Partes, 2\nrojas, 6 azules. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C4	FIRE PUNCH costs 2 Red, 6 Blue Shards.\nIs that all right?$	Puño Fuego. Partes, 2\nrojas, 6 azules. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C5	ICE PUNCH costs 2 Red, 6 Blue Shards.\nIs that all right?$	Puño Hielo. Partes, 2\nrojas, 6 azules. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C6	OMINOUS WIND costs 6 Blue, 2 Green\nShards. Is that all right?$	Viento Aciago. Partes, 6\nazules, 2 verdes. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C7	AIR CUTTER costs 2 Red, 4 Blue, 2 Green\nShards. Is that all right?$	Aire Afilado. Partes, 2 rojas,\n4 azules, 2 verdes. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C8	ZEN HEADBUTT costs 4 Blue, 4 Yellow\nShards. Is that all right?$	Cabezazo Zen. Partes, 4\nazules, 4 amarillas. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_C9	VACUUM WAVE costs 2 Red, 4 Blue, 2\nGreen Shards. Is that all right?$	Onda Vacío. Partes, 2 rojas,\n4 azules, 2 verdes. ¿Aceptas?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_Cancel	CANCEL$	Salir$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_Done	There! Your POKéMON learned the move.\nThank you for the Shards!$	¡Listo! ¡Tu Pokémon ha\naprendido el movimiento!$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_Hello	If you'd share your colored\nShards with me, I can teach\lyour POKéMON some moves. Would\lyou like me to teach a move?$	Si me das Partes de\ncolores, puedo enseñar\lmovimientos a tus\lPokémon. ¿Les enseño uno?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N0	DIVE$	Buceo$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N1	FURY CUTTER$	Corte Furia$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N10	TRICK$	Truco$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N11	KNOCK OFF$	Desarme$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N12	SUCKER PUNCH$	Golpe Bajo$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N2	ICY WIND$	Viento Hielo$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N3	THUNDER PUNCH$	Puño Trueno$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N4	FIRE PUNCH$	Puño Fuego$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N5	ICE PUNCH$	Puño Hielo$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N6	OMINOUS WIND$	Viento Aciago$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N7	AIR CUTTER$	Aire Afilado$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N8	ZEN HEADBUTT$	Cabezazo Zen$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_N9	VACUUM WAVE$	Onda Vacío$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_PoorT	You don’t have enough Shards for that\nmove.$	No tienes suficientes\nPartes para ese movimiento.$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_Which	Which move should I teach?$	¿Qué movimiento enseño?$
+data/maps/Route212_House/scripts.inc::Route212_House_EventScript_SNShardTutor_WhichMon	Which POKéMON should learn it?$	¿Qué Pokémon lo aprenderá?$
+data/maps/Route212_House/scripts.inc::Route212_House_Text_PtNpc1_0	My daddy likes Blue Shards.\pThere are other people who like shards\nin Sinnoh.\pOne person likes Red Shards. Another\ncollects Yellow Shards.$	A papá le gustan las Partes Azules.\pHay más gente en Sinnoh\nque colecciona Partes.\pA unos les gustan las rojas\ny a otros, las amarillas.$
+data/maps/Route212_House/scripts.inc::Route212_House_Text_PtNpc3_0	My daddy collects shards.\pIf you find any, like in the\nUnderground, please bring them to us.$	Mi padre colecciona Partes.\pSi encuentras alguna\nbajo tierra, tráesela.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_AlexDefeat	Now, just hold on. I didn't say that\nyou were shady looking!$	Un momento. ¡No dije\nque fueras culpable!$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_AlexIntro	I'm keeping my eyes open for crime.\nAnyone arousing suspicion here?$	Estoy alerta por si\naparecen delincuentes.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_AlexPost	Don't go hanging out with any\nshady-looking characters! You hear?$	No te juntes con\ngente sospechosa.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_BobbyDefeat	You've got tough partners with you.\nCarry on, citizen. Carry on.$	Llevas compañeros\nmuy fuertes.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_BobbyIntro	Hold it right there, citizen! Walking\naround at night is unsafe!$	¡Alto, ciudadano! ¿Qué\nhaces a estas horas?$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_BobbyPost	Out so late? Does your mother know\nyou're out so late?$	¿Tan tarde por ahí?\n¿Lo sabe tu madre?$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_CalebDefeat	Big trouble! Officer in need of\nassistance!$	¡Problemas! ¡Agente\nsolicita refuerzos!$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_CalebIntro	Whether there are problems or not, or\nif crimes have been committed or not,\lI still go out on patrol.$	Haya problemas\no no, siempre\lestamos de guardia.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_CalebPost	Your toughness is too much! I'm in\nserious trouble!$	¡Qué fuerza!\n¡Estoy en apuros!$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_DylanDefeat	I need to explain, all right? It was\ntoo dark and hard to see.$	A ver, tiene una explicación.\nHa sido por la lluvia…$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_DylanIntro	Let's enjoy a fierce battle in the\nchilly night winds! Brrrr! Refreshing!$	¡Disfrutemos de un combate\nintenso bajo la lluvia!$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_DylanPost	Oops, I'd better get back to my beat\nbefore the boss radios me…$	¡Uy! Será mejor que vuelva a patrullar\nantes de que me vea el jefe.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_JasonDefeat	What? Over already? Well, that's fine.\pRich people like me don't fight.$	¿Cómo? ¿Ya está? Bueno, da igual.\pLos ricos como yo no peleamos.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_JasonIntro	My POKéMON sleeps in a bed I got from\noverseas.\pI'm very well off, if you haven't\nnoticed!$	Mi Pokémon duerme en\nuna cama de lujo.\pPor si no lo habías\nnotado, me sobra el dinero.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_JasonPost	Oh, no. My POKéMON is worn out.\pI'd better let it sleep it off in the\nbed I had sent from overseas.$	Ay, mi Pokémon está agotado.\pLo dejaré dormir\nen su cama.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_JeremyDefeat	Bravo! Your technique is impeccable\nfor someone so young.$	¡Bravo! Tu técnica\nes impecable.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_JeremyIntro	If it pleases you, may I challenge you\nto a battle?$	Si no es molestia, ¿puedo\nretarte a un combate?$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_JeremyPost	Hahaha! I was invited by the master of\nthe POKéMON Mansion.\pHe's promised to show me through his\nprized garden of POKéMON.$	¡Ja, ja! Me ha invitado\nel dueño de la mansión.\pHa prometido\nenseñarme su jardín.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_MelissaDefeat	Oh! How terrible of you…$	¡Oh! Qué crueldad…$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_MelissaIntro	I'd like to begin now. Are you quite\nprepared?$	Quisiera empezar\nya. ¿Todo listo?$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_MelissaPost	You… You must have one fantastic\nteacher to be so good.$	Tú… Debes de tener un\ntalento extraordinario.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_PtNpc1	Mr. Backlot in the POKéMON Mansion\nlooks forward to seeing visitors.\pHe must be able to wait around\nbecause he wants to brag about\lsomething.$	Al señor Fortuny le encantan las\nvisitas en la Mansión Pokémon.\pSeguro que\nespera poder\lpresumir de algo.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_PtNpc2	There are good trees that you can\nsmear with Honey, and some you can't.\pIf you want to lure rare POKéMON, you\nhave to find an attractive tree.$	Hay árboles en los\nque puedes untar Miel.\pSi quieres atraer\nPokémon raros, ¡pruébalo!$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_PtSign1	Rt. 212 HEARTHOME CITY$	Ruta 212. Ciudad Corazón$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_PtSign2	POKéMON Mansion Please Visit for\nPOKéMON Viewings$	Mansión Pokémon. ¡Visita\nel Jardín Trofeo!$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_PtSign3	Trainer Tips The items in the Bag can\nbe reorganized by pressing SELECT.$	Consejos para Entrenadores. Pulsa\nSELECT para ordenar la Mochila.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_ReinaDefeat	Oh, dear… That wasn't anything like\nbattling with my friends.$	Vaya… No era lo\nque esperaba.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_ReinaIntro	I've never battled a young Trainer\nlike yourself. It's quite nerve\lwracking.$	Nunca había\nluchado contra\lalguien tan joven.$
+data/maps/Route212_North/scripts.inc::Route212_North_Text_ReinaPost	Usually, I'll have matches with\nmembers of my social club.$	Suelo combatir\ncon mis amigos.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_AlexaDefeat	Like rain, my tears flow from losing…\nThey call me the Rain Woman…$	Mis lágrimas por la derrota\ncaen como la lluvia…$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_AlexaIntro	There are POKéMON that grow stronger\nwhen it's raining.$	Hay Pokémon que se vuelven\nmás fuertes bajo la lluvia.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_AlexaPost	I want to show off my pretty parasol,\nbut it will get dirty in the rain.\pOh, such a big dilemma!$	Quiero lucir mi sombrilla, pero\ntambién quiero combatir…\p¡Qué dilema!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_AllisonDefeat	We've got to get tougher than this…$	Tenemos que hacernos más fuertes.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_AllisonIntro	Protect the natural environment.\nThat's what we Rangers do!$	¡Protejamos\nla naturaleza!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_AllisonPost	I love how natural it is here. I wish I\ncould live out here.$	Me encanta la naturaleza de\neste lugar. Quiero protegerla.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_DannyDefeat	Defeated by sneakiness…$	Me han ganado con astucia…$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_DannyIntro	Your whole atmosphere is shady.\nCooperate in this investigation!$	Hay algo sospechoso\nen ti. ¡A combatir!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_DannyPost	I mistook your toughness as\nshadiness! It's an honest mistake!$	Confundí tu fuerza\ncon algo sospechoso.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_DeanDefeat	Youch! You sure showed me how tough\nyou were.$	¡Ay! ¡Ya veo lo\nfuerte que eres!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_DeanIntro	I'm proud of my POKéMON! Here, I'll\nshow you why!$	¡Estoy orgulloso\nde mis Pokémon! ¡Mira!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_DeanPost	Oh, what have we here? That's a\nPokédex!\pIt records Pokémon data on sight?\nI've never seen one before!\pI heard you can look\nup the habitats of\lPokémon you've seen.$	¿Qué tienes ahí?\n¡Una Pokédex!\p¿Registra datos con solo ver a un\nPokémon? ¡Nunca había visto una!\pDicen que puedes consultar\nel hábitat de los\lPokémon que has visto.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JeffreyDefeat	Good. You seem to be a kindhearted\nTrainer.$	Bien. Se ve que\ntienes buen corazón.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JeffreyIntro	Heya, Trainer! Are you being good to\nMother Nature?$	¡Hola, Entrenador! ¿Tratas\nbien a tus Pokémon?$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JeffreyPost	Listen, people and POKéMON, we're all a\npart of Mother Nature.$	Personas y Pokémon\ncompartimos este mundo.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JoshDefeat	Sure, so I lost. But I'll keep on\nfishing.$	Sí, he perdido. Pero\nseguiré pescando.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JoshIntro	I wish some fishing-loving lady'd come\nalong. But no, it's all just Trainers.$	Ojalá conociera a una chica\na la que le guste pescar…$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JoshPost	If you know of any ladies that like\nfishing, help me reel 'em in!$	Si conoces a alguna aficionada\na la pesca, avísame.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JuanDefeat	How do you like that? Both my catch\nand the win got away!$	¿Qué te parece? Se me han\nescapado la presa y la victoria.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JuanIntro	Can't you see I'm fishing? Don't talk!\nYou'll spook the fish!$	¿No ves que pesco? ¡No\nme espantes a los peces!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_JuanPost	Fishing and battling are delicate\nthings--as am I. Is that wrong?$	Pescar y combatir\nrequieren mucho tacto.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_PtNpc1	You can zip across fallen logs like\nbridges on your Bike.$	Con la Bici puedes cruzar troncos\ncaídos como si fueran puentes.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_PtNpc2	…Am I stuck in the bog?\pOf course not. How silly! This is a\nfull-body mud pack.\pIf it weren't, I would be squirming and\nstruggling to get out!$	¿Que si estoy en un apuro?\p¡Qué va! ¡Es un tratamiento\nde barro para todo el cuerpo!\p¡Si no, estaría\nretorciéndome para salir!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_PtNpc3	You've been to the Great Marsh? How\nabout the POKéMON Mansion?\pWherever I go, I get to meet new and\ndifferent POKéMON.\pI feel so privileged and happy about\nthat.$	¿Has ido al Gran Pantano?\n¿Y a la Mansión Pokémon?\pVaya adonde vaya, conozco\nPokémon distintos.\p¡Qué suerte tengo!\nMe hace muy feliz.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_PtSign1	Rt. 212 PASTORIA CITY$	Ruta 212. Ciudad Pradera$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_PtSign2	Shards Wanted POKéMON Moves Taught$	Partes por movimientos.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_PtSign3	Trainer Tips If you get stuck in the\nbog, you can count on being there a\lwhile.\pThere's no need to panic. Just\nstruggle and squirm for a bit.\pBicycles cannot be ridden on marshy\nground, incidentally.$	Consejos para Entrenadores.\nSi te hundes en el barro,\ltardarás un poco en salir.\pCon calma. Muévete de un\nlado a otro para soltarte.\pPor cierto, no puedes\nir en bici por el barro.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_SabrinaDefeat	It's not very easy trying to battle\nwhile holding an umbrella.$	No es fácil combatir\ncon una sombrilla.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_SabrinaIntro	When it rains, I get more tense!$	¡La lluvia me pone en tensión!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_SabrinaPost	If it rained every day, I could have my\numbrella open all the time.$	Si lloviera a diario, podría\nlucir mi sombrilla siempre.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_ShaunDefeat	Our research has arrived at this one\nconclusion: you're a tough one!$	Nuestra investigación\nconfirma que eres muy fuerte.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_ShaunIntro	Oh? Here comes a nice-looking Trainer.\nThis is worth evaluation.$	¡Anda! Se acerca un\nEntrenador interesante.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_ShaunPost	A huge variety of POKéMON live in the\nGreat Marsh.\pYou see, countless years ago, this\nwhole area was under the sea.$	En el Gran Pantano vive una\ngran variedad de Pokémon.\pHace muchísimos años toda\nesta zona estaba bajo el mar.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_StefanoDefeat	Ufufufufu… You had to beat me…$	Je, je… Tenías que ganarme…$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_StefanoIntro	I find it reassuring to be on this damp\nsoil…$	Me tranquiliza pisar\nesta tierra húmeda…$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_StefanoPost	It feels good to mope here after a\nloss… Ufufufufu…$	Qué bien sienta venir aquí\na lamentarse tras perder…$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_TaylorDefeat	You've got energy to burn!$	¡Te sobra energía!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_TaylorIntro	Hi, Trainer! Can you keep up with me?$	¡Hola! ¿Puedes seguir mi ritmo?$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_TaylorPost	Even if a battle gets heated, don't\nbreak branches off trees or anything.$	Por intenso que sea el\ncombate, mantén la calma.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_TravisDefeat	Oof. Just got trampled right under\nyour feet that time!$	Uf… Me han pasado\npor encima.$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_TravisIntro	Water POKéMON sure get happy when it\nrains. So do I!$	¡Cómo se alegran los Pokémon\nde tipo Agua cuando llueve!$
+data/maps/Route212_South/scripts.inc::Route212_South_Text_TravisPost	Yup, a kid like you should be running\naround outside, rain or shine.$	A tu edad hay que\ncorrer bajo la lluvia.$
 data/maps/Route218/scripts.inc::Route218_Text_LucDefeat	Can't catch a fish! Can't catch a\nbreak!$	¡Ni pesco un pez ni\nconsigo una victoria!$
 data/maps/Route218/scripts.inc::Route218_Text_LucIntro	Yeah, yeah… Nothing's biting!$	Sí, sí… ¡Aquí no pica nada!$
 data/maps/Route218/scripts.inc::Route218_Text_LucPost	I was counting on strength in\nnumbers, but…\pPacking it in and going home sounds\ngood at a time like this…$	Confiaba en la\nfuerza del número.\pSerá mejor recoger\ny volver a casa.$
@@ -873,6 +1397,48 @@ data/maps/SandgemTown_PokemonCenter_1F/scripts.inc::SandgemTown_PokemonCenter_1F
 data/maps/SandgemTown_PokemonCenter_1F/scripts.inc::SandgemTown_PokemonCenter_1F_Text_PtNpc3	Trainers from all over gather\nat the Pokémon Center.\pThere's always someone\nhere to talk to!$	En el Centro Pokémon coinciden\nEntrenadores de todas partes.\p¡Aquí siempre encuentras\na alguien con quien charlar!$
 data/maps/SandgemTown_RivalHouse_F1/scripts.inc::SandgemTown_RivalHouse_F1_Text_PtNpc2	I'm going to be a POKéMON\nresearcher when I grow up, just\llike my big sibling!$	¡De mayor quiero investigar\na los Pokémon, como\lhacen en mi familia!$
 data/maps/SandgemTown_RivalHouse_F1/scripts.inc::SandgemTown_RivalHouse_F1_Text_SNSwarm1	Oh, hi, {PLAYER}!\pThere was news on TV saying there is a\nmassive outbreak of POKéMON!\pThat’d be great for filling up your\nPOKéDEX!$	¡Hola, {PLAYER}!\p¡Acaban de anunciar una aparición\nmasiva de Pokémon en la tele!\p¡Te vendría de perlas para\ncompletar la Pokédex!$
+data/maps/SolaceonRuins_ManiacTunnelRoom/scripts.inc::SolaceonRuins_ManiacTunnelRoom_Text_PtSign1	?!$	¡¿?!$
+data/maps/SolaceonRuins_ManiacTunnelRoom/scripts.inc::SolaceonRuins_ManiacTunnelRoom_Text_PtSign2	?!$	¡¿?!$
+data/maps/SolaceonRuins_ManiacTunnelRoom/scripts.inc::SolaceonRuins_ManiacTunnelRoom_Text_PtSign3	?!$	¡¿?!$
+data/maps/SolaceonRuins_Room1/scripts.inc::SolaceonRuins_Room1_Text_PtSign1	TOP RIGHT\pLOWER LEFT\pTOP RIGHT\pTOP LEFT\pTOP LEFT\pLOWER LEFT$	ARRIBA DERECHA\pABAJO IZQUIERDA\pARRIBA DERECHA\pARRIBA IZQUIERDA\pARRIBA IZQUIERDA\pABAJO IZQUIERDA$
+data/maps/SolaceonRuins_Room1/scripts.inc::SolaceonRuins_Room1_Text_PtSign2	TOP RIGHT\pLOWER LEFT\pTOP RIGHT\pTOP LEFT\pTOP LEFT\pLOWER LEFT$	ARRIBA DERECHA\pABAJO IZQUIERDA\pARRIBA DERECHA\pARRIBA IZQUIERDA\pARRIBA IZQUIERDA\pABAJO IZQUIERDA$
+data/maps/SolaceonRuins_Room1/scripts.inc::SolaceonRuins_Room1_Text_PtSign3	TOP RIGHT\pLOWER LEFT\pTOP RIGHT\pTOP LEFT\pTOP LEFT\pLOWER LEFT$	ARRIBA DERECHA\pABAJO IZQUIERDA\pARRIBA DERECHA\pARRIBA IZQUIERDA\pARRIBA IZQUIERDA\pABAJO IZQUIERDA$
+data/maps/SolaceonRuins_Room2/scripts.inc::SolaceonRuins_Room2_Text_PtNpc1	I’ve finally got Defog, and it’s all\nthanks to you.\pI’ll get to climbing the Lost Tower now\nthat I’ve got it.$	¡Por fin he conseguido\nDespejar!\pAhora subiré a\nla Torre Perdida.$
+data/maps/SolaceonRuins_Room3/scripts.inc::SolaceonRuins_Room3_Text_KarlDefeat	The search must continue!$	¡La búsqueda debe continuar!$
+data/maps/SolaceonRuins_Room3/scripts.inc::SolaceonRuins_Room3_Text_KarlIntro	Ancient ruins rife with the UNOWN…\nThere has to be a meaning!\pBut its significance eludes me, and\nthat’s gotten me cranky!$	Ruinas antiguas\nllenas de Unown…\pPero aún no entiendo\nsu significado.$
+data/maps/SolaceonRuins_Room3/scripts.inc::SolaceonRuins_Room3_Text_KarlPost	The significance of the ancient\nruins…\pOnly POKéMON that look like the\nletters of some strange language…\pCan they be trying to convey a message\nto us?$	El significado\nde estas ruinas…\pSolo hay Pokémon con\nforma de letras.\p¿Querrán transmitirnos\nun mensaje?$
+data/maps/SolaceonRuins_Room7/scripts.inc::SolaceonRuins_Room7_Text_PtSign1	FRIENDSHIP\pALL LIVES TOUCH OTHER\pLIVES TO CREATE SOMETHING\pANEW AND ALIVE$	AMISTAD\pLAS VIDAS SE CRUZAN\pY JUNTAS DAN VIDA\pA ALGO NUEVO$
+data/maps/SolaceonRuins_Room7/scripts.inc::SolaceonRuins_Room7_Text_PtSign2	FRIENDSHIP\pALL LIVES TOUCH OTHER\pLIVES TO CREATE SOMETHING\pANEW AND ALIVE$	AMISTAD\pLAS VIDAS SE CRUZAN\pY JUNTAS DAN VIDA\pA ALGO NUEVO$
+data/maps/SolaceonRuins_Room7/scripts.inc::SolaceonRuins_Room7_Text_PtSign3	FRIENDSHIP\pALL LIVES TOUCH OTHER\pLIVES TO CREATE SOMETHING\pANEW AND ALIVE$	AMISTAD\pLAS VIDAS SE CRUZAN\pY JUNTAS DAN VIDA\pA ALGO NUEVO$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_EventScript_SNMon1Buneary_Text	BUNEARY: Bun! Buneary!$	Buneary: ¡Bun! ¡Buneary!$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_EventScript_SNMon2Buneary_Text	BUNEARY: Bun! Buneary!$	Buneary: ¡Bun! ¡Buneary!$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_EventScript_SNMonPachirisu_Text	PACHIRISU: Pachi! Pachiri!$	Pachirisu: ¡Pachi! ¡Pachiri!$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtNpc1	Howdy, traveling Trainer. Take it easy,\nslow, and casual.$	Hola, caminante. Tómate\nlas cosas con calma.$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtNpc1_SNVar0	Howdy, traveling Trainer. There’s\nnothing here.\pWell, nothing but plenty of time to\nthink, anyway.\pOh, right. We have the ruins here. Why\nnot take a tour through that?$	Hola, caminante. Aquí no\nhay mucho que hacer.\pBueno, sobra tiempo\npara descansar.\pAh, y tenemos unas ruinas\nque puedes visitar.$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtNpc2	I'm too little, so I don't know how to\nbattle very good.\pThe nice Day-Care Lady is raising my\nPOKéMON for me.$	Aún no sé criar\nPokémon.\pLa señora de la Guardería\ncuida de los míos.$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtNpc3	Breathing in this refreshing air… It\nperks up POKéMON, don't you think?$	Respirar este aire\nfresco… ¡Qué maravilla!$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtNpc4	Every Sunday, I visit the Lost Tower…$	Cada domingo visito la Torre Perdida.$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtNpc5	Your encounters with Pokémon\nare your shared history.\pI keep a journal\nof my catches.\pIt helps me remember all\nthe Pokémon I've caught.$	Cada encuentro con un Pokémon\nforma parte de vuestra historia.\pYo llevo un diario\nde mis capturas.\pAsí recuerdo los\nPokémon que he atrapado.$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtNpc6	There used to be nothing here but a\nroad that went straight through.\pOver time, POKéMON and people just\ngathered, and the town came to be.$	Antes aquí solo\nhabía pastos.\pCon el tiempo fueron\nllegando personas y Pokémon.$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtSign1	SOLACEON TOWN Free of Worry!$	Pueblo Sosiego. ¡Sin preocupaciones!$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtSign2	POKéMON Day Care Let Us Raise Your\nPOKéMON$	Guardería Pokémon.\nCuidamos de tus Pokémon.$
+data/maps/SolaceonTown/scripts.inc::SolaceonTown_Text_PtSign3	POKéMON News Press Wanted: Pro\nPOKéMON Catcher!$	Diario Pokémon. Se buscan\nEntrenadores expertos.$
+data/maps/SolaceonTown_House1/scripts.inc::SolaceonTown_House1_Text_PtNpc1	I wanted to give you some Seals, but\nyou don’t have a Seal Case!\pYou should talk to my mom!$	Quería darte unos Sellos,\npero se me han acabado.\p¡Habla con mi madre!$
+data/maps/SolaceonTown_House1/scripts.inc::SolaceonTown_House1_Text_PtNpc2	Let me tell you how I used to\ndecorate Poké Balls with Seals.\pFirst I chose colours\nto match each of the\pPokémon on my team.\pThen I stuck the\nSeals on a Capsule.\pFinally, I put it\non a Poké Ball.\pYou should have seen\nthe results in battle!$	Te contaré cómo adornaba\nmis Poké Balls con Sellos.\pPrimero elegía los colores\nque mejor le iban a cada\pPokémon de mi equipo.\pDespués pegaba los\nSellos en una Cápsula.\pPor último, la ponía\nsobre la Poké Ball.\p¡Había que ver el\nresultado en combate!$
+data/maps/SolaceonTown_House2/scripts.inc::SolaceonTown_House2_Text_PtNpc1	Your POKéMON has a that nature?\pDid you know that a POKéMON’s nature\ndetermines how it will grow?$	¿Así es la naturaleza de tu Pokémon?\p¿Sabías que influye en\nsus características?$
+data/maps/SolaceonTown_House2/scripts.inc::SolaceonTown_House2_Text_PtNpc2_0	This area had many POKéMON from the\nolden days.\pThey say there were big POKéMON\nranches ’round these parts.$	Aquí vivían muchos Pokémon\ndesde tiempos remotos.\pDicen que en la zona había\ngrandes ranchos Pokémon.$
+data/maps/SolaceonTown_House3/scripts.inc::SolaceonTown_House3_Text_PtNpc1_0	Every so often, an Egg will be found at\nthe POKéMON Day Care.\pAnd they’re found without anyone\nknowing how they got there.\pIt’s an enduring mystery. Is someone\nleaving them there?$	De vez en cuando aparece\nun Huevo en la Guardería.\pY nadie sabe cómo ha\nllegado hasta allí.\p¡Qué misterio! ¿Lo\ndejará alguien?$
+data/maps/SolaceonTown_House3/scripts.inc::SolaceonTown_House3_Text_PtNpc2_0	They say no one has ever seen a\nPOKéMON actually lay an Egg.\pSo, it hasn’t been proven that POKéMON\nactually lay Eggs.$	Nadie ha visto a un\nPokémon poner un Huevo.\pAsí que ni siquiera se ha\ndemostrado que los pongan.$
+data/maps/SolaceonTown_Mart/scripts.inc::SolaceonTown_Mart_Text_PtNpc1_0	Someone gave me a Seal Case.\nI'm off to a Pokémon Center.\pI want to show\nit to my friends.$	Me regalaron una Caja Sellos.\nVoy al Centro Pokémon.\pQuiero enseñársela\na mis amigos.$
+data/maps/SolaceonTown_Mart/scripts.inc::SolaceonTown_Mart_Text_PtNpc2_0	If you’re not totally happy with Repel,\nconsider moving up to a Super Repel.$	Si el Repelente se te queda\ncorto, prueba el Superrepelente.$
+data/maps/SolaceonTown_NewsPress/scripts.inc::SolaceonTown_NewsPress_EventScript_SNEditor_Ask	I’m the editor of the Sinnoh Now\nnewspaper! For today’s edition, I need\la photo of a {STR_VAR_1}.\pIf you have one with you, show it to me!$	¡Dirijo el diario Sinnoh al Día!\nPara la edición de hoy necesito\luna foto de {STR_VAR_1}.\pSi llevas uno, ¡enséñamelo!$
+data/maps/SolaceonTown_NewsPress/scripts.inc::SolaceonTown_NewsPress_EventScript_SNEditor_DoneT	Today’s edition is already printed!\nCome back tomorrow!$	Ya hemos impreso la edición\nde hoy. ¡Vuelve mañana!$
+data/maps/SolaceonTown_NewsPress/scripts.inc::SolaceonTown_NewsPress_EventScript_SNEditor_Great	Oh! That's a fine {STR_VAR_1}!\nThis will make a great front\lpage! Here, a little reward!$	¡Qué buen ejemplar de {STR_VAR_1}!\n¡Gracias!\lToma esto.$
+data/maps/SolaceonTown_NewsPress/scripts.inc::SolaceonTown_NewsPress_EventScript_SNEditor_WaitT	Bring me a {STR_VAR_1} today, please!\nI’ll make it worth your while!$	Tráeme un {STR_VAR_1}\nhoy, por favor.$
+data/maps/SolaceonTown_NewsPress/scripts.inc::SolaceonTown_NewsPress_Text_PtNpc2_0	The Sinnoh region’s newspaper is tiny,\nbut it has many fans.\pThat newspaper is printed right here!$	En Sinnoh tenemos nuestro\npropio periódico.\p¡Se imprime aquí mismo!$
+data/maps/SolaceonTown_PokemonCenter_1F/scripts.inc::SolaceonTown_PokemonCenter_1F_Text_PtNpc1_0	The Day-Care Man was saying POKéMON\ngrow at different rates.$	El señor de la Guardería dice\nque cada Pokémon crece a su ritmo.$
+data/maps/SolaceonTown_PokemonCenter_1F/scripts.inc::SolaceonTown_PokemonCenter_1F_Text_PtNpc2_0	It’s quite far from Solaceon Town to\nVeilstone City.\pThere’s a café along the way where you\ncan get some rest, though.$	De Pueblo Sosiego a Ciudad\nRocavelo hay un buen trecho.\pPor el camino hay un\ncafé donde descansar.$
+data/maps/SolaceonTown_PokemonCenter_1F/scripts.inc::SolaceonTown_PokemonCenter_1F_Text_PtNpc3_0	The Hidden Machine Defog can be found\nin the Solaceon Ruins.\pBut my POKéMON can’t learn the hidden\nmove.\pI’m going to give the ruins a miss, this\ntime.$	En las Ruinas Sosiego\nestá la MO Despejar.\pPero mi Pokémon no\npuede aprenderla.\pEsta vez no\nvisitaré las ruinas.$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_PtNpc1	It's true that wild POKéMON do attack\npeople sometimes…\pBut, POKéMON also open their hearts\nto you, so you can become friends.$	A veces, los Pokémon\nsalvajes atacan a la gente…\pPero si te abren su corazón,\n¡podéis llegar a ser amigos!$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_PtNpc2	Technology just blows me away!\pI mean, now you can play with people\naround the world…wirelessly!$	¡La tecnología me deja de piedra!\p¡Ahora puedes jugar con gente\nde todo el mundo sin cables!$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_SNMailboxPlayer	{PLAYER}’s House$	Casa de {PLAYER}$
@@ -930,34 +1496,65 @@ src/data/trade.h::sIngameTrades[INGAME_TRADE_GASPAR].nickname	GASPAR	GASPAR
 src/data/trade.h::sIngameTrades[INGAME_TRADE_GASPAR].otName	MINDY	MINDY
 src/data/trade.h::sIngameTrades[INGAME_TRADE_KAZZA].nickname	KAZZA	KAZZA
 src/data/trade.h::sIngameTrades[INGAME_TRADE_KAZZA].otName	HILARY	HILARIA
+src/data/trainers.party::TRAINER_SINNOH_ALBERT	ALEXANDER	ALEXANDER
 src/data/trainers.party::TRAINER_SINNOH_ALBERTO	SAMANTHA	SAMANTHA
 src/data/trainers.party::TRAINER_SINNOH_ALEXIA	GARDENIA	GARDENIA
+src/data/trainers.party::TRAINER_SINNOH_ALEXIS	SHAUN	SHAUN
 src/data/trainers.party::TRAINER_SINNOH_ALICE	CLAIRE	CLAIRE
 src/data/trainers.party::TRAINER_SINNOH_ALIX	COLIN	COLIN
 src/data/trainers.party::TRAINER_SINNOH_ALLEN	MICHAEL	MICHAEL
 src/data/trainers.party::TRAINER_SINNOH_ANGELICA	TRENTON	TRENTON
 src/data/trainers.party::TRAINER_SINNOH_ARCHIE	JUSTIN	JUSTIN
+src/data/trainers.party::TRAINER_SINNOH_ATSUSHI	JASON	JASON
 src/data/trainers.party::TRAINER_SINNOH_AUSTINA	KELSEY	KELSEY
 src/data/trainers.party::TRAINER_SINNOH_AUTUMN	DIANA	DIANA
+src/data/trainers.party::TRAINER_SINNOH_BARRY	ADAM	ADAM
+src/data/trainers.party::TRAINER_SINNOH_BEAU	BOBBY	BOBBY
 src/data/trainers.party::TRAINER_SINNOH_BERKE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_BETH	ERICA	ERICA
 src/data/trainers.party::TRAINER_SINNOH_BEVERLY	MARIEL	MARIEL
 src/data/trainers.party::TRAINER_SINNOH_BILLY	TRISTAN	TRISTAN
+src/data/trainers.party::TRAINER_SINNOH_BRANDEN	LIAM	LIAM
 src/data/trainers.party::TRAINER_SINNOH_BRENDA	JAKE	JAKE
 src/data/trainers.party::TRAINER_SINNOH_BRENDAN_RUSTBORO_MUDKIP	TRAVON	TRAVON
 src/data/trainers.party::TRAINER_SINNOH_BRENDAN_RUSTBORO_TREECKO	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_BRENT	JUAN	JUAN
 src/data/trainers.party::TRAINER_SINNOH_BROOKE_1	GERALD	GERALD
 src/data/trainers.party::TRAINER_SINNOH_BROOKE_2	LORENZO	LORENZO
+src/data/trainers.party::TRAINER_SINNOH_BROOKE_3	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_BROOKE_4	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_BROOKE_5	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_BRYAN	CLARE	CLARE
+src/data/trainers.party::TRAINER_SINNOH_BRYANT	CELESTE	CELESTE
+src/data/trainers.party::TRAINER_SINNOH_CAMERON_1	MACKENZIE	MACKENZIE
+src/data/trainers.party::TRAINER_SINNOH_CAMERON_2	ALLEN	ALLEN
+src/data/trainers.party::TRAINER_SINNOH_CAMERON_3	CHANCE	CHANCE
+src/data/trainers.party::TRAINER_SINNOH_CAMERON_4	CATHERINE	CATHERINE
+src/data/trainers.party::TRAINER_SINNOH_CAMRON	BELINDA	BELINDA
+src/data/trainers.party::TRAINER_SINNOH_CAROLINA	SOPHIE	SOPHIE
 src/data/trainers.party::TRAINER_SINNOH_CAROLINE	RACHAEL	RACHAEL
+src/data/trainers.party::TRAINER_SINNOH_CELIA	ELENA	ELENA
+src/data/trainers.party::TRAINER_SINNOH_CHAD	NICK	NICK
 src/data/trainers.party::TRAINER_SINNOH_CHARLIE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_CHIP	SIENA	SIENA
+src/data/trainers.party::TRAINER_SINNOH_CINDY_1	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_CLARENCE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_CLARISSA	LUC	LUC
 src/data/trainers.party::TRAINER_SINNOH_CORA	SKYLER	SKYLER
+src/data/trainers.party::TRAINER_SINNOH_DAISUKE	ZACH	ZACH
 src/data/trainers.party::TRAINER_SINNOH_DAISY	HARRISON	HARRISON
+src/data/trainers.party::TRAINER_SINNOH_DARRIN	ALYSSA	ALYSSA
+src/data/trainers.party::TRAINER_SINNOH_DAVID	DAVIDO	DAVIDO
+src/data/trainers.party::TRAINER_SINNOH_DEAN	FABIAN	FABIAN
 src/data/trainers.party::TRAINER_SINNOH_DECLAN	BRANDON	BRANDON
 src/data/trainers.party::TRAINER_SINNOH_DENISE	JESSICA	JESSICA
+src/data/trainers.party::TRAINER_SINNOH_DEREK	TAYLOR	TAYLOR
 src/data/trainers.party::TRAINER_SINNOH_DILLON	KAITLIN	KAITLIN
+src/data/trainers.party::TRAINER_SINNOH_DOMINIK	TY & SUE	TY & SUE
+src/data/trainers.party::TRAINER_SINNOH_DONALD	JOSH	JOSH
+src/data/trainers.party::TRAINER_SINNOH_DOUGLAS	ERNEST	ERNEST
+src/data/trainers.party::TRAINER_SINNOH_DREW	REINA	REINA
+src/data/trainers.party::TRAINER_SINNOH_DUDLEY	KATHERINE	KATHERINE
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_1	MAURICE	MAURICE
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_2	KENDAL	KENDAL
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_3	TYLER	TYLER
@@ -965,29 +1562,53 @@ src/data/trainers.party::TRAINER_SINNOH_DUSTY_4	BRENDON	BRENDON
 src/data/trainers.party::TRAINER_SINNOH_DUSTY_5	QUENTIN	QUENTIN
 src/data/trainers.party::TRAINER_SINNOH_ED	TYLER	TYLER
 src/data/trainers.party::TRAINER_SINNOH_EDDIE	SEBASTIAN	SEBASTIAN
+src/data/trainers.party::TRAINER_SINNOH_EDGAR	ROBERT	ROBERT
+src/data/trainers.party::TRAINER_SINNOH_EDWARD	ALLISON	ALLISON
+src/data/trainers.party::TRAINER_SINNOH_ELIJAH	EMILY	EMILY
+src/data/trainers.party::TRAINER_SINNOH_ELLIOT_1	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_ELLIOT_2	CYRUS	CYRUS
 src/data/trainers.party::TRAINER_SINNOH_FELIX	ELIZABETH	ELIZABETH
 src/data/trainers.party::TRAINER_SINNOH_FOSTER	NICHOLAS	NICHOLAS
+src/data/trainers.party::TRAINER_SINNOH_FRANKLIN	AMBER	AMBER
 src/data/trainers.party::TRAINER_SINNOH_FREDRICK	TAYLOR	TAYLOR
+src/data/trainers.party::TRAINER_SINNOH_GARRET	RICHARD	RICHARD
 src/data/trainers.party::TRAINER_SINNOH_GEORGE	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_GILBERT	KAHLIL	KAHLIL
 src/data/trainers.party::TRAINER_SINNOH_GRACE	DILLON	DILLON
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_1	AXEL	AXEL
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_2	FERNANDO	FERNANDO
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_3	EDWIN	EDWIN
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_4	KATI	KATI
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_6	THEODORE	THEODORE
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_7	MELISSA	MELISSA
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_8	JEREMY	JEREMY
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MT_CHIMNEY_1	DANIELLE	DANIELLE
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_MT_PYRE_1	RACHEL	RACHEL
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_MUSEUM_1	KAYLA	KAYLA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_1	MEGAN	MEGAN
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_2	KARL	KARL
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_1	RYAN	RYAN
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_2	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_6	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_7	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_WEATHER_INST_1	JOHN	JOHN
 src/data/trainers.party::TRAINER_SINNOH_GWEN	KARINA	KARINA
+src/data/trainers.party::TRAINER_SINNOH_HERMAN	BRUCE	BRUCE
+src/data/trainers.party::TRAINER_SINNOH_HITOSHI	SEAN	SEAN
 src/data/trainers.party::TRAINER_SINNOH_HOPE	PHILLIP	PHILLIP
 src/data/trainers.party::TRAINER_SINNOH_IMANI	ERIK	ERIK
 src/data/trainers.party::TRAINER_SINNOH_ISABELLA	JAMES	JAMES
 src/data/trainers.party::TRAINER_SINNOH_ISAIAH_4	ROARK	ROCO
 src/data/trainers.party::TRAINER_SINNOH_ISAIAH_5	GARDENIA	GARDENIA
+src/data/trainers.party::TRAINER_SINNOH_JACK	MARCO	MARCO
+src/data/trainers.party::TRAINER_SINNOH_JACLYN	STEFANO	STEFANO
 src/data/trainers.party::TRAINER_SINNOH_JAYLEN	DALLAS	DALLAS
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_2	GRANT	GRANT
+src/data/trainers.party::TRAINER_SINNOH_JEFFREY_3	FANTINA	FANTINA
+src/data/trainers.party::TRAINER_SINNOH_JEFFREY_4	DONNY	DONNY
+src/data/trainers.party::TRAINER_SINNOH_JEFFREY_5	MOLLY	MOLLY
 src/data/trainers.party::TRAINER_SINNOH_JENNIFER	ELIJAH	ELIJAH
+src/data/trainers.party::TRAINER_SINNOH_JEROME	JOEL	JOEL
 src/data/trainers.party::TRAINER_SINNOH_JERRY_2	BYRON	ACERÓN
 src/data/trainers.party::TRAINER_SINNOH_JERRY_3	DAVID	DAVID
 src/data/trainers.party::TRAINER_SINNOH_JERRY_4	JACKSON	JACKSON
@@ -997,15 +1618,24 @@ src/data/trainers.party::TRAINER_SINNOH_JOEY	NATALIE	NATALIE
 src/data/trainers.party::TRAINER_SINNOH_JOHANNA	CHRISTINE	CHRISTINE
 src/data/trainers.party::TRAINER_SINNOH_JONATHAN	NICOLE	NICOLE
 src/data/trainers.party::TRAINER_SINNOH_JOSH	JONATHON	JONATHON
+src/data/trainers.party::TRAINER_SINNOH_JOSHUA	DANNY	DANNY
 src/data/trainers.party::TRAINER_SINNOH_JULIE	ANDREW	ANDREW
+src/data/trainers.party::TRAINER_SINNOH_JUSTIN	CALEB	CALEB
 src/data/trainers.party::TRAINER_SINNOH_KAREN_1	RICKY	RICKY
 src/data/trainers.party::TRAINER_SINNOH_KAREN_2	CESAR	CESAR
 src/data/trainers.party::TRAINER_SINNOH_KAREN_3	GERARDO	GERARDO
 src/data/trainers.party::TRAINER_SINNOH_KAREN_4	BREANNA	BREANNA
+src/data/trainers.party::TRAINER_SINNOH_KATELYN_1	FANTINA	FANTINA
 src/data/trainers.party::TRAINER_SINNOH_KATELYN_4	BYRON	ACERÓN
 src/data/trainers.party::TRAINER_SINNOH_KATIE	SHANNON	SHANNON
+src/data/trainers.party::TRAINER_SINNOH_KAYLA	DEAN	DEAN
 src/data/trainers.party::TRAINER_SINNOH_KEIRA	LINDSEY	LINDSEY
+src/data/trainers.party::TRAINER_SINNOH_KEVIN	AVA & MATT	AVA & MATT
+src/data/trainers.party::TRAINER_SINNOH_KINDRA	JONATHAN	JONATHAN
+src/data/trainers.party::TRAINER_SINNOH_KIYO	HARRY	HARRY
+src/data/trainers.party::TRAINER_SINNOH_KOICHI	ALEXANDRA	ALEXANDRA
 src/data/trainers.party::TRAINER_SINNOH_KYLA	VINCENT	VINCENT
+src/data/trainers.party::TRAINER_SINNOH_LARRY	ALEX	ALEX
 src/data/trainers.party::TRAINER_SINNOH_LEAH	DANIEL	DANIEL
 src/data/trainers.party::TRAINER_SINNOH_LEROY	HELEN	HELEN
 src/data/trainers.party::TRAINER_SINNOH_LOLA_1	JONAH	JONAH
@@ -1013,47 +1643,81 @@ src/data/trainers.party::TRAINER_SINNOH_LOLA_2	BRENDA	BRENDA
 src/data/trainers.party::TRAINER_SINNOH_LOLA_3	NOEL	NOEL
 src/data/trainers.party::TRAINER_SINNOH_LOLA_4	BRADEN	BRADEN
 src/data/trainers.party::TRAINER_SINNOH_LOLA_5	DILLAN	DILLAN
+src/data/trainers.party::TRAINER_SINNOH_LUIS	EMMA & LIL	EMMA & LIL
 src/data/trainers.party::TRAINER_SINNOH_LUNG	TONY	TONY
 src/data/trainers.party::TRAINER_SINNOH_MARCEL	SARAH	SARAH
+src/data/trainers.party::TRAINER_SINNOH_MARK	RAUL	RAUL
 src/data/trainers.party::TRAINER_SINNOH_MARY	MASON	MASON
 src/data/trainers.party::TRAINER_SINNOH_MATT	ANTHONY	ANTHONY
+src/data/trainers.party::TRAINER_SINNOH_MATTHEW	NATHAN	NATHAN
+src/data/trainers.party::TRAINER_SINNOH_MELISSA	WILLIAM	WILLIAM
+src/data/trainers.party::TRAINER_SINNOH_MICAH	ALEXA	ALEXA
 src/data/trainers.party::TRAINER_SINNOH_MICHELLE	KODY	KODY
 src/data/trainers.party::TRAINER_SINNOH_MISSY	KATELYN	KATELYN
+src/data/trainers.party::TRAINER_SINNOH_MOLLIE	SHELLEY	SHELLEY
+src/data/trainers.party::TRAINER_SINNOH_NAOMI	HANNAH	HANNAH
 src/data/trainers.party::TRAINER_SINNOH_NIKKI	IVAN	IVAN
+src/data/trainers.party::TRAINER_SINNOH_NOLEN	ZAC & JEN	ZAC & JEN
 src/data/trainers.party::TRAINER_SINNOH_OWEN	JENNA	JENNA
 src/data/trainers.party::TRAINER_SINNOH_PATRICIA	JOSEPH	JOSEPH
 src/data/trainers.party::TRAINER_SINNOH_PAULA	MIGUEL	MIGUEL
+src/data/trainers.party::TRAINER_SINNOH_RICHARD	TERI & TIA	TERI & TIA
 src/data/trainers.party::TRAINER_SINNOH_RICKY_1	HOLDEN	HOLDEN
 src/data/trainers.party::TRAINER_SINNOH_RICKY_2	CONRAD	CONRAD
 src/data/trainers.party::TRAINER_SINNOH_RICKY_3	DIEGO	DIEGO
 src/data/trainers.party::TRAINER_SINNOH_RICKY_4	TORI	TORI
 src/data/trainers.party::TRAINER_SINNOH_RICKY_5	CASSIDY	CASSIDY
 src/data/trainers.party::TRAINER_SINNOH_ROARK_1	ROARK	ROCO
+src/data/trainers.party::TRAINER_SINNOH_RODNEY	BRENNAN	BRENNAN
+src/data/trainers.party::TRAINER_SINNOH_ROLAND	BRIANNA	BRIANNA
 src/data/trainers.party::TRAINER_SINNOH_ROSE_3	LAWRENCE	LAWRENCE
 src/data/trainers.party::TRAINER_SINNOH_ROSE_4	SUMMER	SUMMER
 src/data/trainers.party::TRAINER_SINNOH_ROSE_5	DAMON	DAMON
 src/data/trainers.party::TRAINER_SINNOH_SAMUEL	ZACHARY	ZACHARY
+src/data/trainers.party::TRAINER_SINNOH_SANTIAGO	WYATT	WYATT
+src/data/trainers.party::TRAINER_SINNOH_SHANE	DYLAN	DYLAN
 src/data/trainers.party::TRAINER_SINNOH_SHANNON	DONALD	DONALD
 src/data/trainers.party::TRAINER_SINNOH_SHARON	CORY	CORY
+src/data/trainers.party::TRAINER_SINNOH_SHEILA	ALBERT	ALBERT
+src/data/trainers.party::TRAINER_SINNOH_SHELBY_1	BETH AND B	BETH AND B
 src/data/trainers.party::TRAINER_SINNOH_SHELBY_2	LIV AND LI	LIV Y LIZ
 src/data/trainers.party::TRAINER_SINNOH_SHELLY_SEAFLOOR_CAVERN	AUSTIN	AUSTIN
 src/data/trainers.party::TRAINER_SINNOH_SHELLY_WEATHER_INSTITUTE	LAUREN	LAUREN
+src/data/trainers.party::TRAINER_SINNOH_SHIRLEY	JENNIFER	JENNIFER
 src/data/trainers.party::TRAINER_SINNOH_SIMON	ZACKARY	ZACKARY
+src/data/trainers.party::TRAINER_SINNOH_SPENCER	PATRICK	PATRICK
+src/data/trainers.party::TRAINER_SINNOH_STAN	BRIAN	BRIAN
+src/data/trainers.party::TRAINER_SINNOH_TAMMY	KYLE	KYLE
 src/data/trainers.party::TRAINER_SINNOH_TANYA	VANESSA	VANESSA
 src/data/trainers.party::TRAINER_SINNOH_TARA	ADRIAN	ADRIAN
+src/data/trainers.party::TRAINER_SINNOH_TASHA	CODY	CODY
+src/data/trainers.party::TRAINER_SINNOH_TAYLOR	TRAVIS	TRAVIS
 src/data/trainers.party::TRAINER_SINNOH_TED	CURTIS	CURTIS
 src/data/trainers.party::TRAINER_SINNOH_TERRY	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_THOMAS	SABRINA	SABRINA
 src/data/trainers.party::TRAINER_SINNOH_TIMMY	LOGAN	LOGAN
+src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_1	OLIVER	OLIVER
+src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_2	LEONARD	LEONARD
+src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_3	KIRBY	KIRBY
+src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_4	REBEKAH	REBEKAH
+src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_5	MIKE AND N	MIKE AND N
 src/data/trainers.party::TRAINER_SINNOH_TOMMY	DARIUS	DARIUS
 src/data/trainers.party::TRAINER_SINNOH_TRAVIS	MADELINE	MADELINE
+src/data/trainers.party::TRAINER_SINNOH_VALERIE_1	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_VALERIE_2	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_VALERIE_3	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_VALERIE_4	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_VALERIE_5	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_VINCENT	KEVIN	KEVIN
 src/data/trainers.party::TRAINER_SINNOH_VIOLET	JACOB	JACOB
 src/data/trainers.party::TRAINER_SINNOH_VITO	CAROLINE	CAROLINE
 src/data/trainers.party::TRAINER_SINNOH_WARREN	ANGELA	ANGELA
 src/data/trainers.party::TRAINER_SINNOH_WENDY	BRIANA	BRIANA
+src/data/trainers.party::TRAINER_SINNOH_WILLIAM	JEFFREY	JEFFREY
 src/data/trainers.party::TRAINER_SINNOH_WILTON_1	WAYNE	WAYNE
 src/data/trainers.party::TRAINER_SINNOH_WILTON_2	REGINALD	REGINALD
 src/data/trainers.party::TRAINER_SINNOH_WILTON_3	TERRY	TERRY
 src/data/trainers.party::TRAINER_SINNOH_WILTON_4	ANA	ANA
 src/data/trainers.party::TRAINER_SINNOH_WILTON_5	PARKER	PARKER
+src/data/trainers.party::TRAINER_SINNOH_YUJI	LOUIS	LOUIS
 src/data/trainers.party::TRAINER_SINNOH_ZANDER	LIV & LIZ	LIV Y LIZ

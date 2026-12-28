@@ -708,4 +708,28 @@ const u16 gMetatileAttributes_SinnohEternaGym[] = INCBIN_U16("data/tilesets/seco
 const u16 gMetatiles_SinnohCanalaveCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_canalave_city_gym/metatiles.bin");
 
 const u16 gMetatileAttributes_SinnohCanalaveCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_canalave_city_gym/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohHearthome[] = INCBIN_U16("data/tilesets/secondary/sinnoh_hearthome/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohHearthome[] = INCBIN_U16("data/tilesets/secondary/sinnoh_hearthome/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohCelestic[] = INCBIN_U16("data/tilesets/secondary/sinnoh_celestic/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohCelestic[] = INCBIN_U16("data/tilesets/secondary/sinnoh_celestic/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohLilycove[] = INCBIN_U16("data/tilesets/secondary/sinnoh_lilycove/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohLilycove[] = INCBIN_U16("data/tilesets/secondary/sinnoh_lilycove/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohSnowpoint[] = INCBIN_U16("data/tilesets/secondary/sinnoh_snowpoint/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohSnowpoint[] = INCBIN_U16("data/tilesets/secondary/sinnoh_snowpoint/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohChurch[] = INCBIN_U16("data/tilesets/secondary/sinnoh_church/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohChurch[] = INCBIN_U16("data/tilesets/secondary/sinnoh_church/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohHearthomeCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_hearthome_city_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohHearthomeCityGym[] = INCBIN_U16("data/tilesets/secondary/sinnoh_hearthome_city_gym/metatile_attributes.bin");
 // END tools/sinnoh tilesets

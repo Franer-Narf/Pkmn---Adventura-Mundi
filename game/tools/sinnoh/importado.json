@@ -134,22 +134,116 @@
     "FloaromaTown_House1",
     "FloaromaTown_House2",
     "FloaromaMeadow_House",
-    "EternaCity_Flat1_F3"
+    "EternaCity_Flat1_F3",
+    "HearthomeCity",
+    "SolaceonTown",
+    "CelesticTown",
+    "Route208",
+    "Route209",
+    "Route210_North",
+    "Route210_South",
+    "Route211_East",
+    "Route211_West",
+    "Route212_North",
+    "Route212_South",
+    "AmitySquare",
+    "TrophyGarden",
+    "MtCoronet_Outside_North",
+    "MtCoronet_Outside_South",
+    "MtCoronet_B1F",
+    "MtCoronet_1F_South",
+    "MtCoronet_1F_North_Room1",
+    "MtCoronet_1F_North_Room2",
+    "SolaceonRuins_ManiacTunnelRoom",
+    "SolaceonRuins_Room1",
+    "SolaceonRuins_Room2",
+    "SolaceonRuins_Room3",
+    "SolaceonRuins_Room4",
+    "SolaceonRuins_Room5",
+    "SolaceonRuins_Room6",
+    "SolaceonRuins_Room7",
+    "SolaceonRuins_Room1_Northwest",
+    "SolaceonRuins_Room1_Southeast",
+    "SolaceonRuins_Room2_Northeast",
+    "SolaceonRuins_Room2_Southeast",
+    "SolaceonRuins_Room3_Northwest",
+    "SolaceonRuins_Room3_Southwest",
+    "SolaceonRuins_Room4_Southeast",
+    "SolaceonRuins_Room5_Southeast",
+    "SolaceonRuins_Room5_Southwest",
+    "SolaceonRuins_Room6_Northwest",
+    "SolaceonRuins_Room6_Southeast",
+    "MtCoronet_1F_TunnelRoom",
+    "MtCoronet_2F",
+    "MtCoronet_3F",
+    "MtCoronet_4F_Room1",
+    "MtCoronet_4F_Room3",
+    "MtCoronet_5F",
+    "MtCoronet_6F",
+    "LostTower_1F",
+    "LostTower_2F",
+    "LostTower_3F",
+    "LostTower_4F",
+    "LostTower_5F",
+    "Route208_Access",
+    "Route209_Access",
+    "Route212_Access",
+    "Route208_House",
+    "Route210_Cafe",
+    "Route210_House",
+    "Route212_House",
+    "PokemonMansion",
+    "PokemonMansion_MaidsRoom",
+    "PokemonMansion_Office",
+    "HearthomeCity_PoffinHouse",
+    "HearthomeCity_Flat1_F1",
+    "HearthomeCity_Flat1_F2",
+    "HearthomeCity_Flat2_F1",
+    "HearthomeCity_Flat2_F2",
+    "HearthomeCity_House1",
+    "HearthomeCity_PokemonCenter_1F",
+    "HearthomeCity_ForeignBuilding",
+    "HearthomeCity_WestGate",
+    "HearthomeCity_EastGate",
+    "HearthomeCity_Mart",
+    "HearthomeCity_Gym",
+    "HearthomeCity_PokemonFanClub",
+    "SolaceonTown_House1",
+    "SolaceonTown_House2",
+    "SolaceonTown_House3",
+    "SolaceonTown_NewsPress",
+    "SolaceonTown_PokemonCenter_1F",
+    "SolaceonTown_Mart",
+    "SolaceonTown_DayCare",
+    "CelesticTown_House1",
+    "CelesticTown_House2",
+    "CelesticTown_House3",
+    "CelesticTown_House4",
+    "CelesticTown_PokemonCenter_1F",
+    "CelesticTown_Ruins"
   ],
   "pending": {
     "SandgemTown": [
       "puerta 0: MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"
     ],
-    "EternaCity": [
-      "borde right: MAP_ROUTE211_WEST"
-    ],
-    "Route207": [
-      "puerta 0: MAP_MT_CORONET_1F_SOUTH",
-      "puerta 1: MAP_MT_CORONET_2F"
-    ],
     "IronIsland_B3F": [
       "puerta 2: MAP_IRON_RUINS",
       "puerta 3: MAP_IRON_RUINS"
+    ],
+    "HearthomeCity": [
+      "puerta 4: MAP_LILYCOVE_CITY_CONTEST_LOBBY"
+    ],
+    "Route210_South": [
+      "borde right: MAP_ROUTE215"
+    ],
+    "Route212_South": [
+      "borde right: MAP_PASTORIA_CITY"
+    ],
+    "MtCoronet_1F_North_Room2": [
+      "puerta 1: MAP_ROUTE216"
+    ],
+    "SolaceonRuins_ManiacTunnelRoom": [
+      "puerta 1: MAP_MANIAC_TUNNEL"
     ]
   },
   "specials": {
@@ -158,6 +252,22 @@
     ],
     "FullmoonIsland_Forest": [
       "SinnohAddRoamer"
+    ],
+    "PokemonMansion": [
+      "SinnohAddBattleTurns",
+      "SinnohMaidTarget"
+    ],
+    "PokemonMansion_Office": [
+      "SinnohTrophyGardenPick"
+    ],
+    "HearthomeCity_WestGate": [
+      "SinnohLeadMonIsCute"
+    ],
+    "HearthomeCity_EastGate": [
+      "SinnohLeadMonIsCute"
+    ],
+    "SolaceonTown_NewsPress": [
+      "SinnohNewsPressPick"
     ]
   },
   "pics": [
@@ -226,7 +336,71 @@
     "TRAINER_SINNOH_JERRY_2: TRAINER_PIC_SINNOH_LEADER_BYRON -> Leader Brawly",
     "TRAINER_SINNOH_KATELYN_4: TRAINER_PIC_SINNOH_LEADER_BYRON -> Leader Brawly",
     "TRAINER_SINNOH_GEORGE: Sinnoh Galactic Grunt M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
-    "TRAINER_SINNOH_BERKE: Sinnoh Galactic Grunt M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG"
+    "TRAINER_SINNOH_BERKE: Sinnoh Galactic Grunt M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_ELLIOT_1: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_ELLIOT_2: TRAINER_PIC_SINNOH_GALACTIC_BOSS_CYRUS -> TRAINER_PIC_LEADER_GIOVANNI_FRLG",
+    "TRAINER_SINNOH_EDGAR: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_ALBERT: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_KINDRA: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_NAOMI: TRAINER_PIC_SINNOH_AROMA_LADY -> Aroma Lady",
+    "TRAINER_SINNOH_MELISSA: TRAINER_PIC_SINNOH_ARTIST -> Gentleman",
+    "TRAINER_SINNOH_SHEILA: TRAINER_PIC_SINNOH_BREEDER_M -> Pokemon Breeder M",
+    "TRAINER_SINNOH_SHIRLEY: TRAINER_PIC_SINNOH_BREEDER_F -> Pokemon Breeder F",
+    "TRAINER_SINNOH_GRUNT_MT_CHIMNEY_1: TRAINER_PIC_SINNOH_POKE_KID -> School Kid F",
+    "TRAINER_SINNOH_DOUGLAS: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_DARRIN: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_SPENCER: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_ROLAND: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_GILBERT: TRAINER_PIC_SINNOH_BREEDER_M -> Pokemon Breeder M",
+    "TRAINER_SINNOH_FRANKLIN: TRAINER_PIC_SINNOH_BREEDER_F -> Pokemon Breeder F",
+    "TRAINER_SINNOH_DUDLEY: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_KIYO: TRAINER_PIC_SINNOH_RUIN_MANIAC -> Ruin Maniac",
+    "TRAINER_SINNOH_KOICHI: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_YUJI: TRAINER_PIC_SINNOH_HIKER -> Hiker",
+    "TRAINER_SINNOH_ATSUSHI: TRAINER_PIC_SINNOH_RICH_BOY -> Rich Boy",
+    "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_7: TRAINER_PIC_SINNOH_LADY -> Lady",
+    "TRAINER_SINNOH_DREW: TRAINER_PIC_SINNOH_SOCIALITE -> Beauty",
+    "TRAINER_SINNOH_BEAU: TRAINER_PIC_SINNOH_POLICEMAN -> Officer",
+    "TRAINER_SINNOH_LARRY: TRAINER_PIC_SINNOH_POLICEMAN -> Officer",
+    "TRAINER_SINNOH_SHANE: TRAINER_PIC_SINNOH_POLICEMAN -> Officer",
+    "TRAINER_SINNOH_JUSTIN: TRAINER_PIC_SINNOH_POLICEMAN -> Officer",
+    "TRAINER_SINNOH_DEREK: TRAINER_PIC_SINNOH_RANGER_M -> Pokemon Ranger M",
+    "TRAINER_SINNOH_EDWARD: TRAINER_PIC_SINNOH_RANGER_F -> Pokemon Ranger F",
+    "TRAINER_SINNOH_WILLIAM: TRAINER_PIC_SINNOH_RANGER_M -> Pokemon Ranger M",
+    "TRAINER_SINNOH_JOSHUA: TRAINER_PIC_SINNOH_POLICEMAN -> Officer",
+    "TRAINER_SINNOH_JACLYN: TRAINER_PIC_SINNOH_SCIENTIST -> TRAINER_PIC_SCIENTIST_FRLG",
+    "TRAINER_SINNOH_KAYLA: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_ALEXIS: TRAINER_PIC_SINNOH_SCIENTIST -> TRAINER_PIC_SCIENTIST_FRLG",
+    "TRAINER_SINNOH_MICAH: TRAINER_PIC_SINNOH_PARASOL_LADY -> Parasol Lady",
+    "TRAINER_SINNOH_THOMAS: TRAINER_PIC_SINNOH_PARASOL_LADY -> Parasol Lady",
+    "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_2: TRAINER_PIC_SINNOH_RUIN_MANIAC -> Ruin Maniac",
+    "TRAINER_SINNOH_BROOKE_3: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_BROOKE_4: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_BROOKE_5: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_VALERIE_1: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_VALERIE_2: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_VALERIE_3: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_VALERIE_4: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_VALERIE_5: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_CINDY_1: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_GRUNT_SPACE_CENTER_2: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_TIMOTHY_2: TRAINER_PIC_SINNOH_POKEFAN_M -> Pokefan M",
+    "TRAINER_SINNOH_TIMOTHY_4: TRAINER_PIC_SINNOH_POKEFAN_F -> Pokefan F",
+    "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_2: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_3: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_4: TRAINER_PIC_SINNOH_WAITRESS -> Lady",
+    "TRAINER_SINNOH_CAMRON: TRAINER_PIC_SINNOH_WAITRESS -> Lady",
+    "TRAINER_SINNOH_CAROLINA: TRAINER_PIC_SINNOH_WAITRESS -> Lady",
+    "TRAINER_SINNOH_ELIJAH: TRAINER_PIC_SINNOH_WAITRESS -> Lady",
+    "TRAINER_SINNOH_CELIA: TRAINER_PIC_SINNOH_WAITRESS -> Lady",
+    "TRAINER_SINNOH_BRYAN: TRAINER_PIC_SINNOH_WAITRESS -> Lady",
+    "TRAINER_SINNOH_BRANDEN: TRAINER_PIC_SINNOH_RICH_BOY -> Rich Boy",
+    "TRAINER_SINNOH_BRYANT: TRAINER_PIC_SINNOH_LADY -> Lady",
+    "TRAINER_SINNOH_CAMERON_1: TRAINER_PIC_SINNOH_SCHOOL_KID_F -> School Kid F",
+    "TRAINER_SINNOH_CAMERON_2: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_CAMERON_4: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_JEFFREY_3: TRAINER_PIC_SINNOH_LEADER_FANTINA -> Leader Roxanne",
+    "TRAINER_SINNOH_KATELYN_1: TRAINER_PIC_SINNOH_LEADER_FANTINA -> Leader Roxanne"
   ],
   "texts": {
     "TwinleafTown": [
@@ -463,6 +637,81 @@
       "ValleyWindoworks_Indoor_Text_WorkerHelp",
       "ValleyWindoworks_Indoor_Text_WorkerAfter",
       "ValleyWindoworks_Indoor_Text_SNGirl2"
+    ],
+    "CelesticTown": [
+      "CelesticTown_Text_PtNpc2",
+      "CelesticTown_Text_SNOddSpaceman"
+    ],
+    "Route210_South": [
+      "Route210_South_EventScript_SNPsyduck_FirmT",
+      "Route210_South_EventScript_SNPsyduck_Ask",
+      "Route210_South_EventScript_SNPsyduck_Used",
+      "Route210_South_EventScript_SNCynthiaCharm_T1",
+      "Route210_South_EventScript_SNCynthiaCharm_T2"
+    ],
+    "MtCoronet_1F_TunnelRoom": [
+      "MtCoronet_1F_TunnelRoom_Text_GruntIntro",
+      "MtCoronet_1F_TunnelRoom_Text_GruntDefeat",
+      "MtCoronet_1F_TunnelRoom_Text_GruntPost",
+      "MtCoronet_1F_TunnelRoom_Text_Grunt2Intro",
+      "MtCoronet_1F_TunnelRoom_Text_Grunt2Defeat",
+      "MtCoronet_1F_TunnelRoom_Text_Grunt2Post",
+      "MtCoronet_1F_TunnelRoom_Text_Grunt3Intro",
+      "MtCoronet_1F_TunnelRoom_Text_Grunt3Defeat",
+      "MtCoronet_1F_TunnelRoom_Text_Grunt3Post",
+      "MtCoronet_1F_TunnelRoom_Text_PtNpc1"
+    ],
+    "MtCoronet_3F": [
+      "MtCoronet_3F_Text_GruntIntro",
+      "MtCoronet_3F_Text_GruntDefeat",
+      "MtCoronet_3F_Text_GruntPost",
+      "MtCoronet_3F_Text_Grunt2Intro",
+      "MtCoronet_3F_Text_Grunt2Defeat",
+      "MtCoronet_3F_Text_Grunt2Post"
+    ],
+    "MtCoronet_4F_Room1": [
+      "MtCoronet_4F_Room1_Text_GruntIntro",
+      "MtCoronet_4F_Room1_Text_GruntDefeat",
+      "MtCoronet_4F_Room1_Text_GruntPost",
+      "MtCoronet_4F_Room1_Text_Grunt2Intro",
+      "MtCoronet_4F_Room1_Text_Grunt2Defeat",
+      "MtCoronet_4F_Room1_Text_Grunt2Post"
+    ],
+    "MtCoronet_5F": [
+      "MtCoronet_5F_Text_GruntIntro",
+      "MtCoronet_5F_Text_GruntDefeat",
+      "MtCoronet_5F_Text_GruntPost",
+      "MtCoronet_5F_Text_Grunt2Intro",
+      "MtCoronet_5F_Text_Grunt2Defeat",
+      "MtCoronet_5F_Text_Grunt2Post"
+    ],
+    "MtCoronet_6F": [
+      "MtCoronet_6F_Text_GruntIntro",
+      "MtCoronet_6F_Text_GruntDefeat",
+      "MtCoronet_6F_Text_GruntPost"
+    ],
+    "LostTower_3F": [
+      "LostTower_3F_Text_KirbyIntro"
+    ],
+    "HearthomeCity_Gym": [
+      "HearthomeCity_Gym_Text_PtGymStatue"
+    ],
+    "CelesticTown_House2": [
+      "CelesticTown_House2_Text_PtNpc1_0",
+      "CelesticTown_House2_Text_PtNpc1_1",
+      "CelesticTown_House2_Text_PtNpc1_2",
+      "CelesticTown_House2_Text_PtNpc2",
+      "CelesticTown_House2_Text_PtNpc3_0"
+    ],
+    "CelesticTown_Ruins": [
+      "CelesticTown_Ruins_Text_PtNpc1_0",
+      "CelesticTown_Ruins_Text_PtSign1",
+      "CelesticTown_Ruins_Text_PtSign2",
+      "CelesticTown_Ruins_Text_SNElder1",
+      "CelesticTown_Ruins_Text_SNElder2",
+      "CelesticTown_Ruins_Text_SNCharm",
+      "CelesticTown_Ruins_Text_SNCharm2",
+      "CelesticTown_Ruins_Text_SNCharm3"
     ]
   }
 }
