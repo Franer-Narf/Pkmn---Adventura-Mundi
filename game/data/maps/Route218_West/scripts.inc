@@ -10,8 +10,8 @@ Route218_West_Text_PtNpc1:
 	.string "hole that's almost unknown to people.$"
 
 Route218_West_EventScript_SNScientist::
-	goto_if_set FLAG_SINNOH_R218_SCIENTIST_DONE, Route218_West_EventScript_SNScientist_End
 	lockall
+	goto_if_set FLAG_SINNOH_R218_SCIENTIST_DONE, Route218_West_EventScript_SNScientist_End
 	setflag FLAG_SINNOH_R218_SCIENTIST_DONE
 	applymovement LOCALID_SN_GATE_SCIENTIST, Common_Movement_ExclamationMark
 	waitmovement 0
@@ -28,12 +28,12 @@ Route218_West_EventScript_SNScientistF:
 Route218_West_EventScript_SNScientistN:
 	msgbox Route218_West_Text_SNUpgrade, MSGBOX_DEFAULT
 	closemessage
-	sn_walkto LOCALID_SN_GATE_SCIENTIST, 11, 5, SN_SPEED_NORMAL, 0, 0, 0
+	sn_walkto LOCALID_SN_GATE_SCIENTIST, 9, 20, SN_SPEED_NORMAL, 0, 0, 0
 	waitmovement LOCALID_SN_GATE_SCIENTIST
 	playse SE_EXIT
 	removeobject LOCALID_SN_GATE_SCIENTIST
-	releaseall
 Route218_West_EventScript_SNScientist_End:
+	releaseall
 	end
 
 Route218_West_Text_SNUpgradeM:

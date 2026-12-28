@@ -198,6 +198,19 @@
       "trainer_sight_or_berry_tree_id": "ITEM_TM53",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SINNOH_ITEM_ROUTE226_4"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_SCHOOL_KID_F",
+      "x": 93,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route226_Access_EventScript_PtNpc1",
+      "flag": "0"
     }
   ],
   "warp_events": [
@@ -206,13 +219,6 @@
       "y": 21,
       "elevation": 0,
       "dest_map": "MAP_ROUTE226_HOUSE",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 95,
-      "y": 16,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE226_ACCESS",
       "dest_warp_id": "0"
     }
   ],

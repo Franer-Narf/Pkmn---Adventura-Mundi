@@ -138,21 +138,21 @@
       "y": 22,
       "elevation": 3,
       "dest_map": "MAP_CANALAVE_CITY",
-      "dest_warp_id": "1"
+      "dest_warp_id": "0"
     },
     {
       "x": 17,
       "y": 22,
       "elevation": 3,
       "dest_map": "MAP_CANALAVE_CITY",
-      "dest_warp_id": "1"
+      "dest_warp_id": "0"
     },
     {
       "x": 18,
       "y": 22,
       "elevation": 3,
       "dest_map": "MAP_CANALAVE_CITY",
-      "dest_warp_id": "1"
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

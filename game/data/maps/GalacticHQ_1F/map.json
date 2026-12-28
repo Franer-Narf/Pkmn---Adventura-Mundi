@@ -125,21 +125,21 @@
       "y": 22,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "12"
+      "dest_warp_id": "9"
     },
     {
       "x": 30,
       "y": 22,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "13"
+      "dest_warp_id": "10"
     },
     {
       "x": 43,
       "y": 22,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "14"
+      "dest_warp_id": "11"
     },
     {
       "x": 6,
@@ -230,21 +230,21 @@
       "y": 22,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "12"
+      "dest_warp_id": "9"
     },
     {
       "x": 31,
       "y": 22,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "13"
+      "dest_warp_id": "10"
     },
     {
       "x": 44,
       "y": 22,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "14"
+      "dest_warp_id": "11"
     }
   ],
   "coord_events": [],

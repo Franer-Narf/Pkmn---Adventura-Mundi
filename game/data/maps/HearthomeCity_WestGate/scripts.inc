@@ -37,9 +37,11 @@ HearthomeCity_WestGate_EventScript_PtNpc3::
 	end
 
 HearthomeCity_WestGate_EventScript_SNAmityCheck::
+	lockall
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_ne VAR_RESULT, DIR_NORTH, HearthomeCity_WestGate_EventScript_SNAmityCheck_End
 	@ PENDIENTE special SinnohLeadMonIsCute
 	goto_if_eq VAR_RESULT, TRUE, HearthomeCity_WestGate_EventScript_SNAmityCheck_Ok
-	lockall
 	msgbox HearthomeCity_WestGate_EventScript_SNAmityCheck_No, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
@@ -48,6 +50,8 @@ HearthomeCity_WestGate_EventScript_SNAmityCheck::
 	end
 HearthomeCity_WestGate_EventScript_SNAmityCheck_Ok:
 	setvar VAR_TEMP_F, 1
+HearthomeCity_WestGate_EventScript_SNAmityCheck_End:
+	releaseall
 	end
 
 HearthomeCity_WestGate_EventScript_SNAmityCheck_No:
