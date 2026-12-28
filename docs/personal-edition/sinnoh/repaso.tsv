@@ -75,3 +75,42 @@ liga	SeabreakPath_South	SIN CAMINO	En el borde norte de Ruta 224 frente a (13–
 liga	PokemonLeague_AaronRoom	SIN SALIDA	La puerta se cierra al entrar en el desafío	Conservar	La victoria abre el paso siguiente. No hay vuelta a pie
 liga	PokemonLeague_ChampionRoom	SIN SALIDA	La sala de Campeón espera el desenlace de la Liga	Conservar	El guion importado solo gira al jugador. Pendiente CL-5 y CL-7
 liga	PokemonLeague_HallOfFameRoom	SIN SALIDA	El final de la Liga requiere una salida por guion	Conservar	El guion importado solo gira al jugador. Pendiente CL-5 y CL-7
+batalla	ResortArea	UNREACH	La piedra queda tras dos filas sin paso	Mover a (33,16) a altura 3	bg (34,16) ITEM_THUNDER_STONE
+batalla	Route225	SKY-ONLY	Fondo del bancal sin bajada entre la roca y los árboles	Mover a (5,80) a altura 4	obj 17 (3,85) ITEM_RAZOR_FANG
+batalla	Route225	SKY-ONLY	El extremo del camino a la escalera lateral tiene choque en suelo llano	Unir (22,25) a la senda de altura 4, sin cambiar el dibujo	obj 21 (2,29) ITEM_DUBIOUS_DISC
+batalla	Route226	UNREACH	En mitad de la pared sur bajo las escaleras	Mover a (18,22) a altura 3	obj 6 (18,25) ITEM_CARBOS
+batalla	Route230	UNREACH	La piedra está en una roca con suelo de altura 4 al sur	Ajustar la altura del objeto a 4, detrás de la roca de Golpe Roca	bg (51,9) ITEM_WATER_STONE
+batalla	StarkMountain_Room2_East	UNREACH	La última casilla del pasillo subía de 3 a 4 sin escalera	Poner suelo y objeto a altura 3	obj 11 (1,50) ITEM_CALCIUM
+batalla	StarkMountain_Room2_East	UNREACH	Fondo de una grieta sin entrada	Mover a (21,65) a altura 3	obj 14 (21,56) ITEM_MAX_ELIXIR
+batalla	StarkMountain_Room2_West	UNREACH	Grieta vertical cerrada por ambos extremos. Se elige el ensanche para no bloquear el corredor de una casilla	Mover a (38,32) a altura 3	obj 9 (38,45) ITEM_ULTRA_BALL
+batalla	StarkMountain_Room2_West	UNREACH	Roca tras dos filas de pared	Mover a (18,75) a altura 3	bg (18,74) ITEM_ULTRA_BALL
+batalla	ResortArea_RibbonSyndicate_F1	SALTO	La costa oriental se alcanza desde el Área Combate por el mar de Ruta 230	Conservar	Surf, también acceso por Ruta 226
+batalla	FightArea_House1	SALTO	El Área Combate espera el barco y la puerta estaba en la hierba	Corregir la entrada a (46,23)	Viaje a cargo de CL-6
+batalla	SurvivalArea	SALTO	Una entrenadora fija ocupa la única casilla del paso de Ruta 225 en (11,19)	Moverla al ensanche (15,19) de la misma senda	Se conserva su orientación y su campo de visión
+batalla	StarkMountain_Room2_West	SALTO	Las rocas de Fuerza cierran el paso en la primera sala	Conservar el rompecabezas	Las rocas móviles son obstáculos fijos en el recorrido
+batalla	FightArea_House2	SALTO	La entrada de la casa caía en hierba	Ajustar a la puerta (37,23)	Mismo destino
+batalla	ResortArea_Villa	SALTO	El control de propiedad impide entrar	Conservar	SNVillaDoor
+batalla	Route226_House	SALTO	Casa en isla rodeada de agua	Conservar	Surf en la Ruta 226
+batalla	RockPeakRuins	SIN CAMINO	La base no tiene entrada ni retorno	Propuesta sin ejecutar. Conectar con la cueva del desierto en Ruta 228 como en Platino	Regirock, Regice y Registeel ya se encuentran en Hoenn. No duplicar encuentros ni marcas. Pendiente de decisión
+batalla	FightArea	SALTO	El acceso al Área Combate desde la región principal es por barco	Conservar	CL-6. Ahora el recorrido llega a las dos casas y hasta la Zona Sobrevivir
+batalla	FightArea	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	FightArea_FrontierGate	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	FightArea_Mart	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	FightArea_PokemonCenter_1F	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	ResortArea	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	ResortArea_House	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	ResortArea_PokemonCenter_1F	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route225	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	Route225_Access	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	Route225_House	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	Route226	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route226_Access	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route227	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route227_House	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route228	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route228_House1	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route228_House2	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route229	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	Route230	SIN SALIDA	No se podía volver al origen de la prueba dentro de FightArea_House1	Corregida la entrada en (46,23) del Área Combate	Ya no figura en SIN SALIDA. Viaje por barco pendiente de CL-6
+batalla	StarkMountain	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí
+batalla	StarkMountain_Room1	SIN SALIDA	Sector oriental aislado por Surf. La vigilante ocupa (28,6) de ResortArea, única vuelta al punto de partida del recorrido	Conservar el requisito de diez cintas	FLAG_SINNOH_HIDE_SYND_GUARD. El recorrido supone que sigue allí

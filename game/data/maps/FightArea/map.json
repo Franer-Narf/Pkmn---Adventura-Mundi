@@ -333,7 +333,7 @@
     },
     {
       "x": 46,
-      "y": 24,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_FIGHT_AREA_HOUSE1",
       "dest_warp_id": "0"
@@ -354,7 +354,7 @@
     },
     {
       "x": 37,
-      "y": 24,
+      "y": 23,
       "elevation": 0,
       "dest_map": "MAP_FIGHT_AREA_HOUSE2",
       "dest_warp_id": "0"

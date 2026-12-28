@@ -218,7 +218,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 34,
+      "x": 33,
       "y": 16,
       "elevation": 3,
       "item": "ITEM_THUNDER_STONE",
