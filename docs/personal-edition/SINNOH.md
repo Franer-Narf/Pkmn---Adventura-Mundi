@@ -174,6 +174,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | A01, A03, A05, A10 y A12 | `7c7dc5a6` a `bcaa6714` | [Informe](AJUSTES_2_5.md). Al unir: ROM EN y ES, 61 pruebas C con las del ejecutor, textos, anchos, exclusión, guiones, eventos e isla | `AdventuraExperience.lua` con los porcentajes nuevos (CX-18) | repasado | A10 queda en el 10, 20 y 30 % que fijó Franer, sin multiplicador final. ROM EN/ES 23.053.360/23.146.800 B y EWRAM 240.032 B, con la Bici Negra |
 | CX-18 | `85586319` | Compilación y exclusión EN/ES. mGBA 20/20 y 21/21 con v16 por ROM. [24 escenarios × 32 simulaciones](EXPERIENCIA.md) | Sin campañas completas ni partida personal | por repasar | ROM EN/ES 23.055.880/23.149.432 B, EWRAM 240.028 B, IWRAM 28.228 B con GCC 14.2.1. Solo pruebas y documentación, sin cambio de guardado |
 | CX-19 | `78d1edc8`, integrado con `536c7526` | mGBA C 3/3, 204 entradas cotejadas con TSV en ambas ROM, órdenes anteriores idénticos, exclusión EN/ES, límite IV, 475/475 y guardado 92/92 | Sin interfaz hasta CL-5. Comprobación antigua de Hoenn fallida también en la base (§7) | por repasar | CX-19 +1.024 B por ROM. Tras A11/A02, EN/ES 23.057.072/23.150.640 B. EWRAM 240.028 B, IWRAM 28.228 B y guardado sin cambios |
+| CX-20 | `d6cab80c` | 14 fichas, 28 conexiones recíprocas, 113 colisiones y 29 reubicaciones cotejadas con la base (§6.2) | Recorrido y guiones tras importar | por repasar | Solo documentación (§4). Sin variación de ROM, RAM ni guardado |
 
 ## 7. Peticiones a Claude
 
@@ -481,7 +482,9 @@ Los mapas entran por zonas, siempre al final de las listas y con sus propios gr�
 
 ### 6.2 Casetas
 
-En 14 de las 16 casetas los mapas de los dos lados ya están conectados, alineados y con los mismos gráficos principales. Basta con abrir de 2 a 6 casillas por lado, quitar el edificio y mover a la gente que había dentro.
+[CX-20 · Fichas de las 14 casetas](sinnoh/casetas.tsv). Fuente de los mapas, diseños y guiones, LiderMorti, `762efac5`. Coordenadas locales x,y desde cero. El desfase de la conexión se suma al eje transversal de B para obtener el de A. Las listas `abrir_a` y `abrir_b` enumeran las 113 casillas con colisión entre las puertas y el borde. Retirar también los dos transportes de cada caseta y repintar el corredor completo con suelo de altura 3. En Route214 (16,3) y FightArea (22,3) ya se puede pisar la casilla siguiente. Las puertas de Route206 y Route212_North tienen altura 0, aunque ambos accesos están al 3.
+
+Las 14 parejas comparten `gTileset_General`. Solo FightArea y Route225 comparten también el secundario. Para cada objeto se conserva su posición en la lista desde 1, dibujo, casilla y guion. Las 29 posiciones propuestas están libres de colisión y de eventos fijos. Al importar hay que comprobar los recorridos de los personajes, retirar la fachada, adaptar las escenas y probar el paso en ambos sentidos con y sin los requisitos indicados.
 
 | Caseta de la base | Une |
 | --- | --- |
