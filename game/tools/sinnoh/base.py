@@ -30,6 +30,10 @@ EXCLUDED_SUFFIXES = ("PokemonCenter_2F", "PokemonCenter_F2")
 WARP_FIXES = {
     ("TwinleafTown", 2): ("MAP_TWINLEAF_TOWN_HAOUSE1", "0"),
     ("TwinleafTown", 3): ("MAP_TWINLEAF_TOWN_HOUSE2", "0"),
+    # A estos gimnasios se entraba al lado del felpudo.
+    ("OreburghCity", 6): ("MAP_OREBURGH_CITY_GYM", "1"),
+    ("EternaCity", 2): ("MAP_ETERNA_CITY_GYM", "1"),
+    ("CanalaveCity", 1): ("MAP_CANALAVE_CITY_GYM", "1"),
 }
 
 # Objetos clave de la base que aquí son una marca, con el texto que los nombra (data/scripts/sinnoh.inc).
@@ -50,10 +54,15 @@ CODE_TOKENS = ["VAR_SN_HONEY_DAY"]
 PLACE_FIXES = {
     ("EternaForest", 70, 1): (64, 8, 3), ("OldChateau_DiningRoom", 2, 0): (2, 1, 3), ("Route220", 20, 24): (21, 23, 1),
     ("Route207", 46, 21): (43, 21, 3), ("Route207", 49, 13): (50, 13, 4),
+    # Esta niña cierra el único paso desde la escalera del museo a la salida.
+    ("OreburghCity_MiningMuseum", 7, 7): (6, 6, 3),
 }
 # Bordes de diseño que en la base salen mal, y de qué diseño se toma el bueno: el del cuarto 2 del Viejo
 # Caserón usa casillas que no existen, y el de la Ruta 218 pone árboles en medio del mar.
 BORDER_FIXES = {"LAYOUT_OLD_CHATEAU_SIDE_ROOM_2": "LAYOUT_OLD_CHATEAU_SIDE_ROOM_1", "LAYOUT_ROUTE218": "LAYOUT_ROUTE220"}
+
+# Casillas que en la base no dejan pasar y son la boca de una cueva: diseño -> x, y.
+OPEN_FIXES = {"LAYOUT_ROUTE204": [(19, 24)]}
 
 TOKEN = re.compile(r"\b(?:FLAG|VAR|TRAINER|BERRY_TREE)_\w+")
 STRING_OR_COMMENT = re.compile(r'"(?:\\.|[^"\\])*"|@[^\n]*')

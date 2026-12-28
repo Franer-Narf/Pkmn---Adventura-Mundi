@@ -7062,7 +7062,7 @@ u8 GetCollisionInDirection(struct ObjectEvent *objectEvent, enum Direction direc
     return GetCollisionAtCoords(objectEvent, x, y, direction);
 }
 
-enum Collision GetSidewaysStairsCollision(struct ObjectEvent *objectEvent, enum Direction dir, u8 currentBehavior, u8 nextBehavior, enum Collision collision)
+static enum Collision FindSidewaysStairs(enum Direction dir, u8 currentBehavior, u8 nextBehavior, enum Collision collision)
 {
     if ((dir == DIR_SOUTH || dir == DIR_NORTH) && collision != COLLISION_NONE)
         return collision;
@@ -7105,6 +7105,31 @@ enum Collision GetSidewaysStairsCollision(struct ObjectEvent *objectEvent, enum 
     }
 
     return collision;
+}
+
+// The first check in FindSidewaysStairs looks at the tile beside the stairs, but the step is diagonal.
+// Without this one the player walks off a staircase onto a pond next to it and cannot get out.
+static bool32 IsSidewaysStairsLandingOpen(struct ObjectEvent *objectEvent, enum Direction dir, enum Collision stairs)
+{
+    s16 x = objectEvent->currentCoords.x;
+    s16 y = objectEvent->currentCoords.y;
+
+    if (dir != DIR_EAST && dir != DIR_WEST)
+        return TRUE;
+
+    MoveCoords(stairs == COLLISION_SIDEWAYS_STAIRS_TO_LEFT ? GetLeftSideStairsDirection(dir) : GetRightSideStairsDirection(dir), &x, &y);
+    return !MapGridGetCollisionAt(x, y) && !MetatileBehavior_IsSurfableFishableWater(MapGridGetMetatileBehaviorAt(x, y));
+}
+
+enum Collision GetSidewaysStairsCollision(struct ObjectEvent *objectEvent, enum Direction dir, u8 currentBehavior, u8 nextBehavior, enum Collision collision)
+{
+    enum Collision stairs = FindSidewaysStairs(dir, currentBehavior, nextBehavior, collision);
+
+    if ((stairs == COLLISION_SIDEWAYS_STAIRS_TO_LEFT || stairs == COLLISION_SIDEWAYS_STAIRS_TO_RIGHT)
+     && !IsSidewaysStairsLandingOpen(objectEvent, dir, stairs))
+        return collision;
+
+    return stairs;
 }
 
 static enum Collision GetVanillaCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, enum Direction direction)

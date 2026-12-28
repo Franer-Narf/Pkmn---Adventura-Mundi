@@ -34,12 +34,18 @@ end
 -- Una puerta puede saltar al pisarla o al empujar hacia ella.
 local function door(p)
   local m = T.maps[p[2]]
+  if p[1] == "W" and settle(function() return at(m) end, 300) then F.idle(60); return true end
   if settle(function() return isAt(p) end, 40) then return true end
-  for _, key in ipairs({ KEYS[p[1]:sub(2)], "Down", "Up", "Left", "Right" }) do
+  for _, key in ipairs({ KEYS[p[1]:sub(2)] or "Down", "Down", "Up", "Left", "Right" }) do
     local x0, y0 = F.pos()
     local g, n = F.grp(), F.mapn()
     for _ = 1, 24 do joypad.set({ [key] = true }); emu.frameadvance() end
-    F.idle(8)
+    -- El cambio de mapa tarda en empezar: si se empuja ya hacia otro lado, se vuelve a salir.
+    for _ = 1, 60 do
+      local x, y = F.pos()
+      if x ~= x0 or y ~= y0 or not F.ow() or F.grp() ~= g or F.mapn() ~= n then break end
+      F.idle(1)
+    end
     local x, y = F.pos()
     -- El jugador pisa la puerta y, tras la animación, cambia el mapa.
     if x ~= x0 or y ~= y0 or not F.ow() or F.grp() ~= g or F.mapn() ~= n then

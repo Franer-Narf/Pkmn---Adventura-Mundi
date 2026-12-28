@@ -29,7 +29,7 @@ import guion
 import ids as ids_tool
 import recursos
 import textos
-from base import (BORDER_FIXES, GAME, HERE, KEY_ITEMS, ONE_COPY, PENDING_SPECIES, STRING_OR_COMMENT, TOKEN, ZONES, Base,
+from base import (BORDER_FIXES, GAME, HERE, KEY_ITEMS, ONE_COPY, OPEN_FIXES, PENDING_SPECIES, STRING_OR_COMMENT, TOKEN, ZONES, Base,
                   dump_json, is_excluded, load_json)
 
 STATE = HERE / "importado.json"
@@ -224,6 +224,11 @@ class Importer:
                 (GAME / old[key]).parent.mkdir(parents=True, exist_ok=True)
                 source = self.base.layouts[BORDER_FIXES.get(old["id"], old["id"])] if key == "border_filepath" else old
                 shutil.copyfile(self.base.root / source[key], GAME / old[key])
+            blocks = GAME / old["blockdata_filepath"]
+            for x, y in OPEN_FIXES.get(old["id"], []):
+                data = bytearray(blocks.read_bytes())
+                data[2 * (y * old["width"] + x) + 1] &= 0xF3  # los dos bits de choque
+                blocks.write_bytes(data)
             new = {"id": old["id"], "name": old["name"], "width": old["width"], "height": old["height"],
                    "border_width": 0, "border_height": 0,
                    "primary_tileset": recursos.tileset_name(old["primary_tileset"]),
