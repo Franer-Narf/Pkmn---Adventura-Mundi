@@ -1,6 +1,6 @@
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
-En A10, el factor final de EXP pasa de ×0,8 a ×0,3. Se aplica una sola vez por destinatario, con truncado y mínimo de uno para recompensas positivas. A12 sustituye el rango de ±20 por ±30 y los límites de las etapas finales y especies sin evolución por 1–100. Conserva los intervalos 1–15 y 12–35 de las etapas no finales y la protección inicial. A05 reserva la espera de 480 fotogramas a Regio. La Ruta Helada conserva su temporizador. [Informe y pruebas](AJUSTES_2_5.md).
+En A10, Franer fija la EXP en el 10 % de la original para los salvajes, el 20 % para los entrenadores y el 30 % para los líderes, Ligas, rivales y jefes. Son porcentajes totales. Sustituyen al 30, 45 y 65 % y a los factores ×0,8 y ×0,3 de las entregas anteriores ([detalle](EXPERIENCIA.md)). A12 sustituye el rango de ±20 por ±30 y los límites de las etapas finales y especies sin evolución por 1–100. Conserva los intervalos 1–15 y 12–35 de las etapas no finales y la protección inicial. A05 reserva la espera de 480 fotogramas a Regio. La Ruta Helada conserva su temporizador. [Informe y pruebas](AJUSTES_2_5.md).
 
 ## Sinnoh en la versión 2.5 · 27 de diciembre de 2026
 

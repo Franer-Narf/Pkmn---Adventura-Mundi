@@ -308,8 +308,8 @@ Radio Tower and Route 118. Each is a one-time battle against both of them at onc
 | Encounter Rate | 0.5x, 1x, 1.5x, 2x | 1x |
 | Money Loss | 0.5x, 1x, 1.5x, 2x | 1x |
 
-Exp Rate multiplies a base of 30% of the calculated experience from wild Pokémon, 45% from ordinary trainers
-and 65% from gym leaders, Leagues, rivals and story bosses.
+Exp Rate multiplies a base of 10% of the calculated experience from wild Pokémon, 20% from ordinary trainers
+and 30% from gym leaders, Leagues, rivals and story bosses.
 Encounter Rate covers ordinary walking and surfing encounters. Money Loss scales what you pay
 after a defeat.
 

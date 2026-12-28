@@ -1,6 +1,6 @@
 # Correcciones, dificultad y escalado de la 2.5
 
-> **Actualización de A10.** El factor final vigente es ×0,3. Los resultados y hashes de este informe corresponden a la entrega inicial con ×0,8 en `68ea9bcd`. Véase la [validación del nuevo factor](EXPERIENCIA.md).
+> **Actualización de A10.** Los porcentajes vigentes son 10, 20 y 30 % de la EXP original, sin multiplicador final. `ReduceBattleExp` ya no existe. Los resultados y hashes de este informe corresponden a la entrega inicial con ×0,8 en `68ea9bcd`. Véase [la experiencia de la 2.5](EXPERIENCIA.md).
 
 ## Resultado por subtarea
 

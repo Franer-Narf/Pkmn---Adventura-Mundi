@@ -1,6 +1,6 @@
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
-A01, A03, A05, A10 y A12 están implementadas y validadas en `sinnoh-2.5-codex`, sobre `c7b8337b`. La [revisión posterior de A10](EXPERIENCIA.md) sustituye el factor final ×0,8 por ×0,3. Queda pendiente su revisión e integración. Esta entrega no inicia la ola 2 ni modifica las ramas de integración. [Informe y pruebas](AJUSTES_2_5.md).
+A01, A03, A05, A10 y A12 están en `sinnoh-2.5`, revisadas y unidas desde `sinnoh-2.5-codex`. A10 queda con los [porcentajes definitivos](EXPERIENCIA.md) que fijó Franer el 28 de diciembre. [Informe y pruebas de la entrega](AJUSTES_2_5.md).
 
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
