@@ -353,9 +353,9 @@
     },
     {
       "type": "hidden_item",
-      "x": 5,
-      "y": 15,
-      "elevation": 3,
+      "x": 7,
+      "y": 20,
+      "elevation": 4,
       "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE208_1"
     },

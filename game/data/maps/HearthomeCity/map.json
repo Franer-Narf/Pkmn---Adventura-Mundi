@@ -504,7 +504,7 @@
     {
       "type": "hidden_item",
       "x": 20,
-      "y": 3,
+      "y": 4,
       "elevation": 3,
       "item": "ITEM_BIG_MUSHROOM",
       "flag": "FLAG_SINNOH_HIDDEN_ITEM_HEARTHOME_CITY_1"

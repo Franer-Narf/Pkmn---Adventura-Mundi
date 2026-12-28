@@ -1,0 +1,30 @@
+zona	mapa	aviso	motivo	arreglo	nota
+centro	HearthomeCity	UNREACH	Dos filas de árboles impiden inspeccionarlo desde el sur	Mover a (20,4) a altura 3	bg (20,3) ITEM_BIG_MUSHROOM
+centro	MtCoronet_1F_North_Room1	UNREACH	Roca sin suelo contiguo en la esquina	Mover a (8,33) a altura 3	bg (8,35) ITEM_ENERGY_POWDER
+centro	MtCoronet_1F_North_Room1	UNREACH	Pared sur y objeto visible en (16,48)	Mover a (15,49) a altura 3	bg (16,50) ITEM_NUGGET
+centro	Route208	UNREACH	Dentro del monte al noroeste de la salida de la cueva	Mover a (7,20) a altura 4	bg (5,15) ITEM_STAR_PIECE
+centro	Route209	SKY-ONLY	La explanada de altura 2 al pie de la cuesta de barro no enlaza con la ruta	Altura 0 en (45,18), entre 2 y 3. Se mantiene la subida en bici	obj 16 (42,8) ITEM_CALCIUM
+centro	Route210_North	SKY-ONLY	Plataforma suroeste aislada de la meseta	Mover a (9,19) a altura 4	obj 18 (12,23) ITEM_TM_SHADOW_BALL
+centro	Route210_North	SKY-ONLY	Repisa con salida de un solo sentido hacia el sur	Mover a (78,9) a altura 3	obj 19 (81,9) ITEM_ZINC
+centro	Route210_North	SKY-ONLY	Segunda MT de la plataforma aislada, se conserva su marca independiente	Mover a (8,19) a altura 4	obj 25 (12,24) ITEM_TM30
+centro	Route210_North	UNREACH	Dos filas de roca al norte del puente	Mover a (44,4) a altura 5	bg (45,3) ITEM_MIRACLE_SEED
+centro	Route210_South	SKY-ONLY	Hierba aislada por árboles y borde de salto al este, pareja de combate doble	Mover a (26,64) a altura 3	obj 3 (22,64) Route210_South_EventScript_TeriTia
+centro	Route210_South	SKY-ONLY	Hierba aislada por árboles y borde de salto al este, pareja de combate doble	Mover a (25,64) a altura 3	obj 4 (21,64) Route210_South_EventScript_TeriTia
+centro	Route210_South	SKY-ONLY	Al oeste del borde que solo se salta hacia el este, mirando al oeste	Mover a (23,58) a altura 3	obj 7 (18,58) Route210_South_EventScript_Kahlil
+centro	Route210_South	SKY-ONLY	Claro cerrado al norte de la misma hierba	Mover a (24,53) a altura 3	obj 13 (18,53) ITEM_SUPER_REPEL
+centro	Route212_South	SKY-ONLY	Parque al norte del camino cerrado por dos filas de árboles	Mover a (95,11) a altura 3	obj 10 (95,5) Route212_South_EventScript_Shaun
+centro	Route212_South	SKY-ONLY	Claro sin acceso detrás del mismo arbolado	Mover a (99,11) a altura 3	obj 27 (99,2) ITEM_HYPER_POTION
+centro	Route210_House	SALTO	La meseta de la casa no tiene subida desde el camino sur	Escalera de la propia ruta en (67–68,15) de Route210_North	Revisar ambos sentidos desde (67,16)
+centro	MtCoronet_2F	SALTO	La subida de la Ruta 207 exige la bici en la cuesta de barro	Conservar	El recorrido a pie excluye la cuesta
+centro	MtCoronet_1F_TunnelRoom	SALTO	Los dos objetos en (16,47) y (16,48) de MtCoronet_1F_North_Room1 cierran el corredor en la simulación	Conservar	Se pueden recoger en la partida
+centro	HearthomeCity_Gym	SALTO	Personaje delante de la puerta en (49,20)	Conservar	FLAG_SINNOH_HIDE_GYM_BLOCK
+centro	AmitySquare	SALTO	Los dos accesos comprueban el equipo antes de dejar pasar	Conservar el control	SNAmityCheck, revisar en CX-10 y CX-24
+centro	SolaceonRuins_ManiacTunnelRoom	SALTO	El túnel aún no se ha terminado en el estado inicial	Conservar	El tramo se abre al capturar 26 formas de Unown
+oeste	IronIsland	SALTO	Barco desde Ciudad Canal	Conservar	Viaje por guion
+oeste	FullmoonIsland	SALTO	Barco desde Ciudad Canal	Conservar	Depende del evento
+oeste	NewmoonIsland	SALTO	Viaje de evento desde Ciudad Canal	Conservar	Pendiente de la integración de encuentros
+oeste	FuegoIronworks	SALTO	Surf por la Ruta 205	Conservar	El recorrido no navega
+oeste	Route220	SIN CAMINO	Tramo marítimo entre las rutas 219 y 221	Conservar	Surf
+oeste	Route221	SALTO	Se llega por la Ruta 220	Conservar	Surf
+oeste	EternaCity_GalacticBuilding_RotomsRoom	SALTO	Sala oculta tras la puerta secreta del edificio	Conservar	Acceso por evento
+oeste	ValleyWindoworks_Indoor	SALTO	Recluta en (21,80) delante de la puerta del Valle Eólico	Conservar	DoorGrunt
