@@ -40,7 +40,7 @@ HearthomeCity_WestGate_EventScript_SNAmityCheck::
 	lockall
 	specialvar VAR_RESULT, GetPlayerFacingDirection
 	goto_if_ne VAR_RESULT, DIR_NORTH, HearthomeCity_WestGate_EventScript_SNAmityCheck_End
-	@ PENDIENTE special SinnohLeadMonIsCute
+	special SinnohLeadMonIsCute
 	goto_if_eq VAR_RESULT, TRUE, HearthomeCity_WestGate_EventScript_SNAmityCheck_Ok
 	msgbox HearthomeCity_WestGate_EventScript_SNAmityCheck_No, MSGBOX_DEFAULT
 	closemessage

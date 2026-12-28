@@ -45,7 +45,7 @@ ResortArea_RibbonSyndicate_F2_EventScript_SNSpa::
 	fadescreen FADE_TO_BLACK
 	playfanfare MUS_HEAL
 	waitfanfare
-	@ PENDIENTE special SinnohSpaTreatment
+	special SinnohSpaTreatment
 	fadescreen FADE_FROM_BLACK
 	msgbox ResortArea_RibbonSyndicate_F2_Text_SNSpa2, MSGBOX_DEFAULT
 	setflag FLAG_SINNOH_DAILY_SPA

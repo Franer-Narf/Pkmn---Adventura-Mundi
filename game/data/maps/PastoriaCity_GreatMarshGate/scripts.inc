@@ -50,7 +50,7 @@ PastoriaCity_GreatMarshGate_EventScript_SNReturn:
 	goto_if_unset FLAG_SYS_SAFARI_MODE, PastoriaCity_GreatMarshGate_EventScript_SNReturnEnd
 	special ExitSafariMode
 	setvar VAR_TEMP_F, 1
-	@ PENDIENTE specialvar VAR_RESULT, SinnohCountAllMons
+	specialvar VAR_RESULT, SinnohCountAllMons
 	subvar VAR_RESULT, VAR_SINNOH_SAFARI_START
 	goto_if_lt VAR_RESULT, 5, PastoriaCity_GreatMarshGate_EventScript_SNReturnEnd
 	setflag FLAG_SINNOH_MARSH_FIVE
@@ -97,7 +97,7 @@ PastoriaCity_GreatMarshGate_EventScript_SNRoom:
 	msgbox PastoriaCity_GreatMarshGate_EventScript_SNEnjoyT, MSGBOX_DEFAULT
 	closemessage
 	hidemoneybox
-	@ PENDIENTE specialvar VAR_RESULT, SinnohCountAllMons
+	specialvar VAR_RESULT, SinnohCountAllMons
 	copyvar VAR_SINNOH_SAFARI_START, VAR_RESULT
 	special EnterSafariMode
 	warp MAP_GREAT_MARSH, 37, 86
@@ -141,7 +141,7 @@ PastoriaCity_GreatMarshGate_EventScript_SNNoMoneyT:
 PastoriaCity_GreatMarshGate_EventScript_SNBinoculars::
 	lockall
 	msgbox PastoriaCity_GreatMarshGate_EventScript_SNBinoculars_T1, MSGBOX_DEFAULT
-	@ PENDIENTE special SinnohMarshBinoculars
+	special SinnohMarshBinoculars
 	msgbox PastoriaCity_GreatMarshGate_EventScript_SNBinoculars_T2, MSGBOX_DEFAULT
 	releaseall
 	end

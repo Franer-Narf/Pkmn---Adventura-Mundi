@@ -135,20 +135,20 @@ ResortArea_Villa_OnTransitionSN:
 	end
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC1:
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 1, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC1_End
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC1_End:
 	return
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC2:
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 2, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC2_End
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC2_End:
 	return
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC3:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC3
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 0, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC3_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC3
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC3_End:
@@ -156,7 +156,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC3_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC4:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC4
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 3, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC4_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC4
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC4_End:
@@ -164,7 +164,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC4_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC5:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC5
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 4, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC5_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC5
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC5_End:
@@ -172,7 +172,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC5_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC6:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC6
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 5, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC6_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC6
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC6_End:
@@ -180,7 +180,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC6_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC7:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC7
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 6, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC7_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC7
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC7_End:
@@ -188,7 +188,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC7_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC8:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC8
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 1, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC8_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC8
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC8_End:
@@ -196,7 +196,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC8_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC9:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC9
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 2, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC9_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC9
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC9_End:
@@ -204,7 +204,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC9_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC10:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC10
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 3, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC10_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC10
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC10_End:
@@ -212,7 +212,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC10_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC11:
 	setflag FLAG_SINNOH_HIDE_VILLA_PTNPC11
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 4, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC11_End
 	clearflag FLAG_SINNOH_HIDE_VILLA_PTNPC11
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC11_End:
@@ -220,7 +220,7 @@ ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC11_End:
 
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12:
 	goto_if_unset FLAG_SINNOH_CHAMPION, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12_End
-	@ PENDIENTE special SinnohDayOfWeek
+	special SinnohDayOfWeek
 	goto_if_ne VAR_RESULT, 0, ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12_End
 ResortArea_Villa_EventScript_SNVis_VILLA_PTNPC12_End:
 	return

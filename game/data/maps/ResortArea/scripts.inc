@@ -121,7 +121,7 @@ ResortArea_Text_SNVillaLocked:
 ResortArea_EventScript_SNSyndicate::
 	lock
 	faceplayer
-	@ PENDIENTE special SinnohPartyMaxRibbons
+	special SinnohPartyMaxRibbons
 	goto_if_ge VAR_RESULT, 10, ResortArea_EventScript_SNSyndicate_Member
 	msgbox ResortArea_Text_SNSyndNo, MSGBOX_DEFAULT
 	release

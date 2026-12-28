@@ -10,7 +10,7 @@ ManiacTunnel_OnTransitionSN:
 
 ManiacTunnel_EventScript_SNVis_MT_WALL:
 	setflag FLAG_SINNOH_HIDE_MT_WALL
-	@ PENDIENTE specialvar VAR_RESULT, SinnohUnownFormsCount
+	specialvar VAR_RESULT, SinnohUnownFormsCount
 	goto_if_ge VAR_RESULT, 26, ManiacTunnel_EventScript_SNVis_MT_WALL_End
 	clearflag FLAG_SINNOH_HIDE_MT_WALL
 ManiacTunnel_EventScript_SNVis_MT_WALL_End:
@@ -18,7 +18,7 @@ ManiacTunnel_EventScript_SNVis_MT_WALL_End:
 
 ManiacTunnel_EventScript_SNVis_MT_DIGGER:
 	setflag FLAG_SINNOH_HIDE_MT_DIGGER
-	@ PENDIENTE specialvar VAR_RESULT, SinnohUnownFormsCount
+	specialvar VAR_RESULT, SinnohUnownFormsCount
 	goto_if_ge VAR_RESULT, 26, ManiacTunnel_EventScript_SNVis_MT_DIGGER_End
 	clearflag FLAG_SINNOH_HIDE_MT_DIGGER
 ManiacTunnel_EventScript_SNVis_MT_DIGGER_End:
@@ -26,7 +26,7 @@ ManiacTunnel_EventScript_SNVis_MT_DIGGER_End:
 
 ManiacTunnel_EventScript_SNVis_MT_DONE:
 	setflag FLAG_SINNOH_HIDE_MT_DONE
-	@ PENDIENTE specialvar VAR_RESULT, SinnohUnownFormsCount
+	specialvar VAR_RESULT, SinnohUnownFormsCount
 	goto_if_lt VAR_RESULT, 26, ManiacTunnel_EventScript_SNVis_MT_DONE_End
 	clearflag FLAG_SINNOH_HIDE_MT_DONE
 ManiacTunnel_EventScript_SNVis_MT_DONE_End:
@@ -35,7 +35,7 @@ ManiacTunnel_EventScript_SNVis_MT_DONE_End:
 ManiacTunnel_EventScript_SNManiac::
 	lock
 	faceplayer
-	@ PENDIENTE specialvar VAR_RESULT, SinnohUnownFormsCount
+	specialvar VAR_RESULT, SinnohUnownFormsCount
 	goto_if_ge VAR_RESULT, 26, ManiacTunnel_EventScript_SNManiacDone
 	goto_if_ge VAR_RESULT, 10, ManiacTunnel_EventScript_SNManiacRare
 	msgbox ManiacTunnel_Text_SNGoCatch, MSGBOX_DEFAULT

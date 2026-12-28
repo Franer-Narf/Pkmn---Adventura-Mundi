@@ -25,7 +25,7 @@ ValorLakefront_Restaurant_OnTransitionSN:
 	cleartrainerflag TRAINER_SINNOH_MARLENE
 	cleartrainerflag TRAINER_SINNOH_HELENE
 ValorLakefront_Restaurant_OnTransitionSN_Set:
-	@ PENDIENTE special SinnohRestaurantSetup
+	special SinnohRestaurantSetup
 	setvar VAR_TEMP_3, 0
 	gettime
 	goto_if_lt VAR_0x8000, 9, ValorLakefront_Restaurant_OnTransitionSN_Closed
@@ -69,7 +69,7 @@ ValorLakefront_Restaurant_EventScript_SNPtWAITER::
 @ Cada mesa: VAR_0x8004 = mesa; el special pone en VAR_RESULT la pareja de hoy (0-8)
 ValorLakefront_Restaurant_EventScript_SNTable::
 	lockall
-	@ PENDIENTE special SinnohRestaurantCouple
+	special SinnohRestaurantCouple
 	switch VAR_RESULT
 	case 0, ValorLakefront_Restaurant_EventScript_SNC0
 	case 1, ValorLakefront_Restaurant_EventScript_SNC1
@@ -87,7 +87,7 @@ ValorLakefront_Restaurant_EventScript_SNC0:
 	goto_if_defeated TRAINER_SINNOH_DAYTON, ValorLakefront_Restaurant_EventScript_SNC0_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC0_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC0_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC0_V2
@@ -108,7 +108,7 @@ ValorLakefront_Restaurant_EventScript_SNC0_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_DAYTON, ValorLakefront_Restaurant_Text_SNRIsmaelLose, TRAINER_SINNOH_RACHEL, ValorLakefront_Restaurant_Text_SNRHarleyLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC0_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC0_D2
@@ -133,7 +133,7 @@ ValorLakefront_Restaurant_EventScript_SNC1:
 	goto_if_defeated TRAINER_SINNOH_LEONEL, ValorLakefront_Restaurant_EventScript_SNC1_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC1_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC1_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC1_V2
@@ -154,7 +154,7 @@ ValorLakefront_Restaurant_EventScript_SNC1_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_LEONEL, ValorLakefront_Restaurant_Text_SNRRomanLose, TRAINER_SINNOH_CALLIE, ValorLakefront_Restaurant_Text_SNRKylieLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC1_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC1_D2
@@ -179,7 +179,7 @@ ValorLakefront_Restaurant_EventScript_SNC2:
 	goto_if_defeated TRAINER_SINNOH_CALE, ValorLakefront_Restaurant_EventScript_SNC2_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC2_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC2_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC2_V2
@@ -200,7 +200,7 @@ ValorLakefront_Restaurant_EventScript_SNC2_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_CALE, ValorLakefront_Restaurant_Text_SNRLeonardoLose, TRAINER_SINNOH_MYLES, ValorLakefront_Restaurant_Text_SNRRebeccaLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC2_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC2_D2
@@ -225,7 +225,7 @@ ValorLakefront_Restaurant_EventScript_SNC3:
 	goto_if_defeated TRAINER_SINNOH_PAT, ValorLakefront_Restaurant_EventScript_SNC3_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC3_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC3_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC3_V2
@@ -246,7 +246,7 @@ ValorLakefront_Restaurant_EventScript_SNC3_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_PAT, ValorLakefront_Restaurant_Text_SNREugeneLose, TRAINER_SINNOH_MAY_RUSTBORO_TREECKO, ValorLakefront_Restaurant_Text_SNRAlisonLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC3_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC3_D2
@@ -271,7 +271,7 @@ ValorLakefront_Restaurant_EventScript_SNC4:
 	goto_if_defeated TRAINER_SINNOH_MAY_RUSTBORO_TORCHIC, ValorLakefront_Restaurant_EventScript_SNC4_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC4_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC4_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC4_V2
@@ -292,7 +292,7 @@ ValorLakefront_Restaurant_EventScript_SNC4_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_MAY_RUSTBORO_TORCHIC, ValorLakefront_Restaurant_Text_SNREstebanLose, TRAINER_SINNOH_FABIAN, ValorLakefront_Restaurant_Text_SNRMeredithLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC4_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC4_D2
@@ -317,7 +317,7 @@ ValorLakefront_Restaurant_EventScript_SNC5:
 	goto_if_defeated TRAINER_SINNOH_MAKAYLA, ValorLakefront_Restaurant_EventScript_SNC5_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC5_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC5_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC5_V2
@@ -338,7 +338,7 @@ ValorLakefront_Restaurant_EventScript_SNC5_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_MAKAYLA, ValorLakefront_Restaurant_Text_SNREmanuelLose, TRAINER_SINNOH_AISHA, ValorLakefront_Restaurant_Text_SNRBlytheLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC5_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC5_D2
@@ -363,7 +363,7 @@ ValorLakefront_Restaurant_EventScript_SNC6:
 	goto_if_defeated TRAINER_SINNOH_BRANDI, ValorLakefront_Restaurant_EventScript_SNC6_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC6_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC6_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC6_V2
@@ -384,7 +384,7 @@ ValorLakefront_Restaurant_EventScript_SNC6_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_BRANDI, ValorLakefront_Restaurant_Text_SNRDarrylLose, TRAINER_SINNOH_MELINA, ValorLakefront_Restaurant_Text_SNRValerieLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC6_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC6_D2
@@ -409,7 +409,7 @@ ValorLakefront_Restaurant_EventScript_SNC7:
 	goto_if_defeated TRAINER_SINNOH_JOHNSON, ValorLakefront_Restaurant_EventScript_SNC7_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC7_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC7_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC7_V2
@@ -430,7 +430,7 @@ ValorLakefront_Restaurant_EventScript_SNC7_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_JOHNSON, ValorLakefront_Restaurant_Text_SNRKendrickLose, TRAINER_SINNOH_DEVAN, ValorLakefront_Restaurant_Text_SNRGabriellaLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC7_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC7_D2
@@ -455,7 +455,7 @@ ValorLakefront_Restaurant_EventScript_SNC8:
 	goto_if_defeated TRAINER_SINNOH_MARLENE, ValorLakefront_Restaurant_EventScript_SNC8_Done
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
 	goto_if_lt VAR_RESULT, 2, ValorLakefront_Restaurant_EventScript_SNC8_Need
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC8_V1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC8_V2
@@ -476,7 +476,7 @@ ValorLakefront_Restaurant_EventScript_SNC8_Ans:
 	goto_if_eq VAR_RESULT, NO, ValorLakefront_Restaurant_EventScript_SNC_End
 	closemessage
 	trainerbattle_two_trainers TRAINER_SINNOH_MARLENE, ValorLakefront_Restaurant_Text_SNREmilioLose, TRAINER_SINNOH_HELENE, ValorLakefront_Restaurant_Text_SNRKayleeLose
-	@ PENDIENTE special SinnohRestaurantVariant
+	special SinnohRestaurantVariant
 	switch VAR_RESULT
 	case 1, ValorLakefront_Restaurant_EventScript_SNC8_D1
 	case 2, ValorLakefront_Restaurant_EventScript_SNC8_D2

@@ -747,3 +747,20 @@ gSpecials::
 	def_special SinnohHoneySlather
 	def_special SinnohHoneyReady
 	def_special SinnohHoneyTreeMon
+	def_special SinnohAddBattleTurns
+	def_special SinnohBattlegroundMsgSet
+	def_special SinnohBattlegroundSelect
+	def_special SinnohCountAllMons
+	def_special SinnohDailyOutbreak
+	def_special SinnohDayOfWeek
+	def_special SinnohLeadMonIsCute
+	def_special SinnohMaidTarget
+	def_special SinnohMarshBinoculars
+	def_special SinnohNewsPressPick
+	def_special SinnohPartyMaxRibbons
+	def_special SinnohRestaurantCouple
+	def_special SinnohRestaurantSetup
+	def_special SinnohRestaurantVariant
+	def_special SinnohSpaTreatment
+	def_special SinnohTrophyGardenPick
+	def_special SinnohUnownFormsCount

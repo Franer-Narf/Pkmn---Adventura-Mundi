@@ -35,7 +35,7 @@ PokemonMansion_EventScript_PtNpc3::
 	waitmovement OBJ_EVENT_ID_PLAYER
 	applymovement LOCALID_MAID_FAR_WEST, Common_Movement_FaceRight
 	waitmovement 0
-	@ PENDIENTE special SinnohMaidTarget
+	special SinnohMaidTarget
 	copyvar VAR_0x8006, VAR_RESULT
 	goto_if_set FLAG_SINNOH_MAID_EXPLAINED, PokemonMansion_EventScript_SNMAsk
 	setflag FLAG_SINNOH_MAID_EXPLAINED
@@ -58,7 +58,7 @@ PokemonMansion_EventScript_SNMAsk:
 	closemessage
 	cleartrainerflag TRAINER_SINNOH_CAMRON
 	trainerbattle_no_intro TRAINER_SINNOH_CAMRON, PokemonMansion_Text_SNMM1Defeat
-	@ PENDIENTE special SinnohAddBattleTurns
+	special SinnohAddBattleTurns
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMLeave
 	waitmovement 0
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMEnter
@@ -67,7 +67,7 @@ PokemonMansion_EventScript_SNMAsk:
 	closemessage
 	cleartrainerflag TRAINER_SINNOH_CAROLINA
 	trainerbattle_no_intro TRAINER_SINNOH_CAROLINA, PokemonMansion_Text_SNMM2Defeat
-	@ PENDIENTE special SinnohAddBattleTurns
+	special SinnohAddBattleTurns
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMLeave
 	waitmovement 0
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMEnter
@@ -76,7 +76,7 @@ PokemonMansion_EventScript_SNMAsk:
 	closemessage
 	cleartrainerflag TRAINER_SINNOH_ELIJAH
 	trainerbattle_no_intro TRAINER_SINNOH_ELIJAH, PokemonMansion_Text_SNMM3Defeat
-	@ PENDIENTE special SinnohAddBattleTurns
+	special SinnohAddBattleTurns
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMLeave
 	waitmovement 0
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMEnter
@@ -85,7 +85,7 @@ PokemonMansion_EventScript_SNMAsk:
 	closemessage
 	cleartrainerflag TRAINER_SINNOH_CELIA
 	trainerbattle_no_intro TRAINER_SINNOH_CELIA, PokemonMansion_Text_SNMM4Defeat
-	@ PENDIENTE special SinnohAddBattleTurns
+	special SinnohAddBattleTurns
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMLeave
 	waitmovement 0
 	applymovement LOCALID_MAID_FAR_WEST, PokemonMansion_Movement_SNMBack
@@ -100,7 +100,7 @@ PokemonMansion_EventScript_SNMAsk:
 	closemessage
 	cleartrainerflag TRAINER_SINNOH_BRYAN
 	trainerbattle_no_intro TRAINER_SINNOH_BRYAN, PokemonMansion_Text_SNMM5Defeat
-	@ PENDIENTE special SinnohAddBattleTurns
+	special SinnohAddBattleTurns
 	applymovement LOCALID_SN_MAID_KNOCKOUT, PokemonMansion_Movement_SNMLeave
 	waitmovement 0
 	removeobject LOCALID_SN_MAID_KNOCKOUT
