@@ -1,6 +1,6 @@
 # Adventura Mundi 2.5: Sinnoh. Encargo para Codex
 
-Fecha: 28 de diciembre de 2026. Olas 1 y 1B terminadas y repasadas. La **ola 2** espera a CL-4. Rama de Codex: `sinnoh-2.5-codex`.
+Fecha: 28 de diciembre de 2026. Olas 1 y 1B terminadas y repasadas. Los 367 mapas de Sinnoh ya están en la rama. La **ola 2** está abierta. Rama de Codex: `sinnoh-2.5-codex`.
 
 Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los bloques **CX** y Claude, los bloques **CL**, que son los más delicados. La parte 1 dice cómo trabajar y qué hacer. La parte 2 es la guía técnica completa.
 
@@ -8,7 +8,7 @@ Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los b
 
 Franer puede pegar esto en Codex junto con este archivo:
 
-> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 1B, en orden, de CX-18 a CX-23. Un bloque cada vez: compila si toca, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2 ni empieces la ola 2 hasta que CL-3 y CL-4 consten como terminados en `docs/personal-edition/SINNOH.md`. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
+> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 2, en este orden: CX-9, CX-10, CX-11, CX-24 y CX-12. Los mapas de Sinnoh ya están traídos: no ejecutes `import_zone.py`. Un bloque cada vez, y en CX-9 una zona cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
 
 ---
 
@@ -38,7 +38,7 @@ Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «P
 - **Regiones y viajes:** `include/regions.h`, `src/region_switch.c`, `src/regional_travel.c`, `src/regional_centers.c`.
 - **Combates:** `src/battle_setup.c`, `src/battle_tower.c`, `include/constants/battle_partner.h`.
 - **Pokéathlon:** `src/pokeathlon.c` y sus guiones.
-- **Mapas de Sinnoh:** `tools/sinnoh/`, `include/constants/sinnoh_ids.h` y `sinnoh_pending.h`, y los bloques marcados con `tools/sinnoh` en otros archivos. Los escribe el programa.
+- **Programa de Sinnoh:** `tools/sinnoh/`, `include/constants/sinnoh_ids.h` y `sinnoh_pending.h`, y los bloques marcados con `tools/sinnoh` en otros archivos, también el de `src/data/trainers.party`. Los escribe el programa.
 
 **Otros trabajos en marcha para la 2.5.** Cada uno va en su rama. Codex tampoco toca estos archivos, para no chocar:
 
@@ -49,7 +49,7 @@ Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «P
 
 En `localization/es/*.tsv` solo se añaden las filas propias de cada bloque.
 
-Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_groups.json` y `data/layouts/layouts.json` también son de Claude. En la ola 2 pasan a Codex.
+**Durante la ola 2 los mapas de Sinnoh son de Codex:** sus `map.json`, `scripts.inc`, `map.bin` y `border.bin`. Claude no los toca hasta que la ola esté unida. `data/maps/map_groups.json` y `data/layouts/layouts.json` siguen siendo de Claude, porque nadie añade ni quita mapas en esta ola.
 
 ## 3. Reparto
 
@@ -61,7 +61,7 @@ Solo una persona añade mapas a la vez. Hasta que termine CL-4, `data/maps/map_g
 | CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
 | CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
 | CL-3 | Hecho. Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn ([cómo se usa](sinnoh/importador.md)) | CL-1 |
-| CL-4 | En marcha. Zona de prueba, de Pueblo Hojaverde a Ciudad Jubileo, con los árboles de bayas y los obstáculos que se quitan. Los 37 mapas ya se recorren a pie en el emulador. Franer aprobó subirlos con créditos el 28 de diciembre de 2026. Faltan los Pokémon salvajes, que llegan con CX-11, y los árboles y obstáculos, que esta zona no tiene | CL-2 y CL-3 |
+| CL-4 | Hecho. Las siete zonas de Sinnoh, 367 mapas, con sus árboles de bayas, los obstáculos que se quitan y los textos en los dos idiomas. Se recorren en el emulador con `SinnohWalk.lua`. Faltan los Pokémon salvajes, que llegan con CX-11 | CL-2 y CL-3 |
 | CL-5 | Cuarta región en el código: viajes, centros, equipo, medallas, Vuelo y Liga (5.5) | CL-4 |
 | CL-6 | Entrada: Torre Batalla, Israel, barcos y misión de la isla (6.3) | CL-5 |
 | CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5) | Guion aprobado y mapas |
@@ -122,14 +122,56 @@ Preparan la ola 2 sin tocar mapas ni guiones del juego. Los resultados de CX-20 
 - `quitar` es para mitos, la creación, los siete excluidos y la bomba. Si la persona o el libro sigue haciendo falta, se propone otro texto en `ingles` y `espanol` y se deja `listo`.
 - Se conservan los códigos de control, los saltos y las variables. Valen las normas de `tools/localization/check.py`, el glosario y el tono de los textos en castellano que ya tiene el juego. El ancho se mide con las funciones de `widths.py`.
 
-### Codex, ola 2. Cuando CL-3 y CL-4 estén terminados
+### Codex, ola 2. Se puede empezar ya
 
-| Bloque | Qué hace |
-| --- | --- |
-| CX-9 | Trae el resto de los mapas con el programa de CL-3, una zona por commit: oeste, centro, este, norte, Liga y Zona de Batalla (6.1). Quedan fuera los 16 mapas del apartado 6.1 |
-| CX-10 | Quita las casetas de cada zona al traerla con las fichas de CX-20 y recoloca a la gente que había dentro (6.2) |
-| CX-11 | Pone las tablas de Pokémon salvajes aprobadas de CX-3 y la música revisada |
-| CX-12 | Pone los textos preparados en CX-23 en las zonas ya traídas, cambia los esbirros del Equipo Galaxia por los del Team Rocket y quita los mitos y la bomba. No cambia `VAR_SINNOH_STORY` ni las marcas de la historia, que son de CL-7 |
+Los mapas ya están traídos y compilan. Esta ola los repasa y los llena. Se trabaja sobre los archivos de cada mapa, y no se vuelve a pasar el importador, porque no hace falta.
+
+| Bloque | Qué hace | Termina cuando |
+| --- | --- | --- |
+| CX-9 | Repasa las cinco zonas nuevas, una por commit: centro, este, norte, Liga y Zona de Batalla. Corrige lo que la base tiene mal colocado y explica cada sitio al que no se llega andando | `ValidateReachability.py` pasa, y cada «SALTO» y cada «SIN SALIDA» de `recorrido.py` tiene su fila en `repaso.tsv` |
+| CX-10 | Quita las 14 casetas con las fichas de CX-20 y recoloca a la gente que había dentro (6.2) | Se cruza cada paso en los dos sentidos y se conserva lo que pedía cada uno |
+| CX-11 | Pone en `wild_encounters.json` las tablas de Pokémon salvajes aprobadas de CX-3 | Los 130 mapas tienen tabla, no hay nada posterior a la cuarta generación ni excluido, y las tablas de las otras regiones no cambian |
+| CX-24 | Trae las funciones pequeñas de la base que los guiones marcan con `@ PENDIENTE special` | No queda ninguna sin hacer o explicada |
+| CX-12 | Lee en el juego los textos ya puestos y corrige lo que no suene bien o no case con quien habla | Todas las líneas en estado `listo` están leídas en su mapa |
+
+**Detalles de CX-9**
+
+- Se empieza por `python3 test/overworld/ValidateReachability.py`. Señala 44 sitios de Sinnoh: 15 a los que no se llega de ninguna forma y 29 a los que solo se llega volando. En la base también están así. Son objetos, objetos ocultos y entrenadores metidos en una pared o rodeados de casillas de otra altura.
+- Cada uno se arregla con el cambio más pequeño: mover el objeto a la casilla libre más cercana o corregir la altura de la casilla que corta el paso. Un caso ya resuelto sirve de ejemplo: a la entrada del Monte Corona, en la Ruta 207, el suelo pasaba de altura 3 a 4 sin escalera. La altura 0 une las dos.
+- En `map.bin` cada casilla son dos bytes: diez bits de dibujo, dos de choque y cuatro de altura. No se cambia el dibujo sin mirarlo antes en el emulador.
+- Después, `python3 tools/sinnoh/recorrido.py`. Tarda unos cuatro minutos y da tres listas:
+  - `SALTO a X`: hasta ahí no se llega andando desde lo anterior. Hay que decir por qué: Surf, Cascada, bici, barco, una escena o un error de la base. Si es un error, se arregla.
+  - `SIN CAMINO X`: al mapa no se entra ni saltando. Son seis, casi todos de agua.
+  - `SIN SALIDA X`: se entra y no se puede volver andando. Casi todo es la Zona de Batalla, porque su barco llega con CL-6, y la Liga. Comprobar que no haya nada más.
+- El resultado va a `docs/personal-edition/sinnoh/repaso.tsv`, con las columnas `zona`, `mapa`, `aviso`, `motivo`, `arreglo` y `nota`.
+- A las Ruinas Iceberg y a las Ruinas Pico Roca no se puede entrar desde ningún sitio de la base, y de las primeras se sale al Monte Corona. Se propone dónde ponerla según Platino, sin hacerla. En el mismo apunte, qué pasa con los Regis que ya salen en Hoenn.
+- Los guiones que nombran a alguien que ya no está (`@ PENDIENTE CL-7`) no se tocan.
+- En Pueblo Aromaflor y Lago Veraz, el último personaje de `map.json` es el de los encuentros de romance. No se quita ni se mueve.
+
+**Detalles de CX-10**
+
+- La carpeta de la caseta y su sitio en `map_groups.json` se quedan. Solo se le quitan las puertas. Claude la retira al unir, porque eso cambia los números de los mapas.
+- El paso entre los dos mapas ya tiene que ser continuo: suelo de altura 3, sin puertas ni choque.
+- El Camino de Bicis sigue pidiendo la bici hacia el sur.
+
+**Detalles de CX-11**
+
+- La clave de cada tabla lleva el nombre del mapa de Sinnoh. Los niveles se ajustan con `src/wild_scaling.c`, como en las otras regiones.
+- Las tablas que dependen de la hora, del enjambre o del Jardín Trofeo se dejan preparadas para CX-24.
+- Turtwig, Chimchar, Piplup y los legendarios no entran. Son de CX-13 y CX-14.
+- La música sigue siendo la del juego. La de la base espera permiso.
+
+**Detalles de CX-24**
+
+- `importado.json`, en `specials`, dice qué mapa pide cada función. Son 18: enjambre diario, Jardín Trofeo, prismáticos y puerta del Gran Pantano, periódico de Pueblo Sosiego, Plaza Amistad, túnel de los Unown, cintas, masajes y villa de la Zona de Recreo, restaurante, zona de entrenadores y Mansión Pokémon.
+- Van juntas en un archivo nuevo, `src/sinnoh_specials.c`, con el autor y el commit de la base en la cabecera, y se registran al final de `data/specials.inc`. Al añadir cada una se quita el `@ PENDIENTE` de su guion.
+- `SinnohAddRoamer`, de Cresselia, no entra. Es de CX-14.
+- No se guarda nada nuevo. Si una función necesita recordar algo, usa la marca o la variable de Sinnoh que ya le dio número `sinnoh_ids.h`. Si no la tiene, se anota en «Peticiones a Claude».
+
+**Detalles de CX-12**
+
+- El programa ya ha puesto los textos `listo` en inglés y en español. Los 180 `quitar` se ven como «…», para que no aparezca en el juego nada de los mitos. Los `guion` siguen en inglés hasta CL-7. Ninguno de los dos se toca.
+- Las correcciones se hacen en `scripts.inc` y en `localization/es/sinnoh.tsv`, y también en `textos/<zona>.tsv`.
 
 ### Codex, ola 3. Cuando CL-5 esté terminado
 
@@ -182,7 +224,8 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CL-3 | `4a23a879` | `check_ids.py` y su prueba negativa, `make modern`, 24 pruebas C de guardado y las del ejecutor, eventos, guiones, textos y centros. Con la zona de prueba: ROM EN y ES, 37 mapas y 858 pasos a pie y un combate en el emulador, 41 de 41 en cada idioma | Las demás zonas. En ellas hay 13 guiones que revisar a mano | No hace falta | ROM EN sin mapas 23.056.840 B y con la zona 23.282.452 B. EWRAM 240.288 B, IWRAM 28.220 B. Sin cambio de guardado. Las dos pruebas de `trainer_scaling` que fallaban ya pasan. El fallo era de las pruebas: suponían siempre un Pokémon añadido, que falta en uno de cada diez combates, y Petra no figuraba en la tabla de entrenadores de prueba |
 | CX-22 | `7699013a` | 1.537 filas de 403 mapas, 348 objetos de suelo, 233 ocultos, 112 árboles, 713 posiciones de tienda por surtido, 3 intercambios, 16 tablas y 4 orbes con alternativa, ninguna megapiedra. Exclusión EN/ES previa a CL-3 y check_ids tras incorporarlo | Acceso real, funcionamiento de fichas de MT provisionales y entregas en Sinnoh | repasado | Solo documentación (§4). Sin variación de ROM, RAM ni guardado. Existencia según ficha, no disponibilidad. 72 árboles con alias de Hoenn en la base. Riolu, Spiritomb y los dos fósiles tienen propuesta sin minijuego |
 | CX-23 | `e68d4818`, `96898f1b`, `04059703`, `9c18d158`, `d21b1b1a`, `e2001783`, `dbfa4a34` | 4.130 etiquetas cotejadas, 3.125 bilingües, 825 de guion y 180 para retirar. check.py y widths.py por zona, 10.412 páginas. Cierre con CL-3, compilación y exclusión EN/ES, órdenes regionales, límite IV, 475/475 y check_ids | Ventanas reales y menús tras importar. S-19 pendiente | repasado | Solo documentación. Sin coste de ROM, RAM ni guardado. Cifras y SHA-256 de cierre en §7.6 |
-| A04, A13, A14 y A15 | Rama `regio-2.5` | [Informe](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco). Con los mapas de Sinnoh de `014bc463`: ROM EN y ES, `PrivateIslandBoat.lua` 67/67 y `PrivateIslandHome.lua` 148/148 en las dos, 17 partidas de la versión anterior, `SinnohWalk.lua` 41/41 y `validate-host.py` 45/45 | Partida real de Franer. Puerto de Sinnoh en el barco, cuando exista su mapa | Trabajo de Claude. Falta unirla | ROM EN/ES 23.341.604/23.453.260 B, EWRAM 240.288 B, IWRAM 28.220 B. Cinco mapas y cinco diseños al final de sus listas y marca `0xDEC`. Sin cambio de guardado |
+| A04, A13, A14 y A15 | Rama `regio-2.5` | [Informe](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco). Con los mapas de Sinnoh de `014bc463`: ROM EN y ES, `PrivateIslandBoat.lua` 67/67 y `PrivateIslandHome.lua` 148/148 en las dos, 17 partidas de la versión anterior, `SinnohWalk.lua` 41/41 y `validate-host.py` 45/45 | Partida real de Franer. Puerto de Sinnoh en el barco, cuando exista su mapa | Trabajo de Claude. Unida | ROM EN/ES 23.341.604/23.453.260 B, EWRAM 240.288 B, IWRAM 28.220 B. Cinco mapas y cinco diseños al final de sus listas y marca `0xDEC`. Sin cambio de guardado |
+| CL-4 | De `507cba0c` en adelante | ROM EN y ES, `check_ids.py` con 367 mapas, `validate-host.py`, y `SinnohWalk.lua` con el oeste entero. El paseo por las cinco zonas nuevas está en marcha | Surf, bici, barcos y escenas. Los Pokémon salvajes, que son de CX-11 | No hace falta | ROM EN 25.064.952 B, EWRAM 241.216 B, IWRAM 28.220 B. Queda en rojo `ValidateReachability.py`, con los 44 sitios de CX-9 |
 
 ## 7. Peticiones a Claude
 
@@ -203,7 +246,7 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 - Los guías de los Gimnasios, el Montañero de la Puerta Pirita y un entrenador de Ciudad Canal trataban al jugador de novato o de «futuro Campeón» (3.3).
 - Lectro hablaba de su equipo donde el original habla del equipo del jugador.
 
-**Pendiente para Codex.** Nada por ahora. La ola 2 se abre aquí cuando CL-4 traiga una zona con árboles de bayas y obstáculos y el programa ponga solo los textos de `textos/`.
+**Pendiente para Codex.** La ola 2 del apartado 3, de CX-9 a CX-12.
 
 ---
 
@@ -457,8 +500,8 @@ Los datos nuevos van al final de dos bloques que tienen hueco. Ese hueco se guar
 
 | Bloque | Libre | Sinnoh | Contenido |
 | --- | --- | --- | --- |
-| `SaveBlock1`, estructura `SinnohSave` | 1.120 bytes | 372 bytes ahora, unos 490 al final | Marcas y variables. Después, equipo y centro de la región, batallas y minas |
-| `PokemonStorage` | 1.568 bytes | 880 bytes | 110 árboles de bayas |
+| `SaveBlock1`, estructura `SinnohSave` | 1.120 bytes | 412 bytes ahora, unos 490 al final | Marcas y variables. Después, equipo y centro de la región, batallas y minas |
+| `PokemonStorage` | 1.568 bytes | 888 bytes | 110 árboles de bayas |
 
 - **Probado:** cuatro partidas de prueba cargan igual en una ROM ampliada. Se escribieron datos, se guardaron desde el menú y se volvieron a leer. Cajas, bolsa, dinero y progreso no cambiaron.
 - **Sin probar:** la partida real de Franer y una ROM con los mapas de Sinnoh.

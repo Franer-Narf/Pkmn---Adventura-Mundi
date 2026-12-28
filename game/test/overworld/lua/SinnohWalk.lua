@@ -79,6 +79,28 @@ local function follow(p, nxt)
   return false, false
 end
 
+-- Quien pasea y quiere venir hacia aquí no puede, ni con el acompañante detrás: se desanda un trozo, se
+-- le deja sitio un momento y se vuelve.
+local BACK = { U = "Down", D = "Up", L = "Right", R = "Left" }
+local function giveWay(i, far)
+  local from = i - 1
+  while from > 1 and i - from < far and BACK[T.steps[from][1]] and T.steps[from - 1][2] == T.steps[i][2] do from = from - 1 end
+  for j = i - 1, from + 1, -1 do
+    for _ = 1, 10 do
+      F.step(BACK[T.steps[j][1]])
+      if settle(function() return isAt(T.steps[j - 1]) end, 30) then break end
+    end
+  end
+  F.idle(100 + 17 * far) -- Cada vez distinto, para no volver siempre en el mismo punto de su paseo
+  for j = from + 1, i - 1 do
+    for _ = 1, 10 do
+      F.step(KEYS[T.steps[j][1]])
+      if settle(function() return isAt(T.steps[j]) end, 30) then break end
+      F.idle(30)
+    end
+  end
+end
+
 F.run(function()
   if not F.boot(100) then return F.finish() end
   F.noWildPokemon()
@@ -115,7 +137,7 @@ F.run(function()
       arrive(p)
       if ok then ok, skip = follow(p, T.steps[i + 1]) end
     else
-      for _ = 1, 25 do
+      for try = 1, 25 do
         F.step(KEYS[p[1]])
         ok = settle(function() return isAt(p) end, 30)
         if ok then break end
@@ -124,6 +146,7 @@ F.run(function()
         local f = 0
         repeat F.press("A", 2); F.idle(20); f = f + 1 until F.r8(S.sLockFieldControls) == 0 or f > 200
         F.idle(20)
+        if try % 5 == 0 then giveWay(i, 2 + try) end
       end
     end
     if not ok then

@@ -26,6 +26,10 @@ START = "MAP_TWINLEAF_TOWN"
 # Quien corta el paso hasta que una escena lo quita: su marca de escondido y la de la escena, que la
 # prueba pone antes de salir.
 GONE = {"FLAG_SINNOH_HIDE_PSYDUCK": "FLAG_SINNOH_PSYDUCK_GONE"}
+# Puertas que guarda alguien hasta tener permiso o llave: también se abren antes de salir.
+OPEN = ("FLAG_SINNOH_TEMPLE_OPEN", "FLAG_SINNOH_KEY_GALACTIC_KEY", "FLAG_SINNOH_HIDE_VALOR_COLLECTOR")
+# Casillas que devuelven atrás a quien va a pie, sin la villa, sin pagar o sin el Pokémon que piden.
+PUSH_BACK = ("_SNBikeOnly", "_SNAmityCheck", "_SNCounter", "_SNVillaDoor")
 FLAG_BASE = 0x6780  # FLAG_SINNOH_BASE
 
 
@@ -44,9 +48,8 @@ def main():
     # Los árboles de Corte y las rocas de Golpe Roca no cuentan: la prueba los marca como ya quitados.
     reach.walls = {(d["id"], o["x"], o["y"]) for d in data.values() for o in d["object_events"]
                    if o["script"] not in ("EventScript_CutTree", "EventScript_RockSmash") and o["flag"] not in GONE}
-    # Al Camino de Bicis no se pasa a pie.
     reach.walls |= {(d["id"], c["x"], c["y"]) for d in data.values() for c in d["coord_events"]
-                    if c.get("script", "").endswith("_SNBikeOnly")}
+                    if c.get("script", "").endswith(PUSH_BACK)}
 
     ground = behaviour_values(str(GAME))
     # Las cuestas de barro son para la bici.
@@ -206,7 +209,7 @@ def main():
         warps = data[m]["warp_events"]
         lines.append(f'    {{ name = "{m}", grp = {g}, num = {n}, warps = {len(warps)} }},')
     lines += ["  },", f"  start = {{ {index[first[0]]}, {first[1]}, {first[2]} }},",
-              "  gone = { " + ", ".join(str(FLAG_BASE + flags[f]) for f in GONE.values()) + " }, -- " + ", ".join(GONE.values()),
+              "  gone = { " + ", ".join(str(FLAG_BASE + flags[f]) for f in (*GONE.values(), *OPEN)) + " }, -- " + ", ".join((*GONE.values(), *OPEN)),
               "  -- J es un salto. Tecla (W es una puerta, y detrás hacia dónde se empuja, si hay que empujar) y dónde hay que estar después: mapa, x, y", "  steps = {"]
     lines += [f'    {{ "{key}", {index[p[0]]}, {p[1]}, {p[2]} }},' for key, p in tour]
     lines += ["  },", "}", ""]

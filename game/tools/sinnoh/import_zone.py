@@ -27,6 +27,7 @@ import sys
 
 import guion
 import ids as ids_tool
+import paseantes
 import recursos
 import textos
 from base import (BORDER_FIXES, GAME, HEAL_FIXES, HERE, KEY_ITEMS, LEVEL_FIXES, ONE_COPY, OPEN_FIXES, PENDING_SPECIES,
@@ -355,6 +356,7 @@ class Importer:
         self.write_groups()
         self.write_resources()
         self.write_heal_locations()
+        paseantes.limit(new)
         self.state["texts"] = textos.apply(self.state["maps"], tidy)
         subprocess.run([sys.executable, str(GAME / "tools/mapjson/GenObstacleTable.py")], check=True)
         dump_json(STATE, self.state)

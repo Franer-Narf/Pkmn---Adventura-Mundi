@@ -2,7 +2,7 @@
 
 ## Versión 2.5 · A10
 
-El 28 de diciembre de 2026 Franer fija los porcentajes sobre la experiencia original del combate, sin acumular rebajas. Sustituyen al 30, 45 y 65 % de la 2.4 y a los multiplicadores finales ×0,8 y ×0,3 de las entregas anteriores de A10, que se retiran del código.
+El 28 de diciembre de 2026 Franer fija los porcentajes sobre la experiencia original del combate, sin acumular rebajas. Sustituyen al 30, 45 y 65 % de la 2.4 y a los multiplicadores finales ×0,8 y ×0,3 de las entregas anteriores de A10, que se retiran del código. El mismo día, con los niveles de esta tabla delante, confirma que se queda así.
 
 | Origen | 2.4 | 2.5 |
 | --- | ---: | ---: |
