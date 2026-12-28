@@ -4,6 +4,7 @@
 #include "money.h"
 #include "private_island.h"
 #include "wild_encounter.h"
+#include "wild_encounter_ow.h"
 #include "constants/layouts.h"
 #include "constants/flags.h"
 #include "constants/region_flags.h"
@@ -220,5 +221,39 @@ TEST("Private Island limits visible wild Pokemon to one on land and underwater")
     const struct WildEncounterTypes *types = &gWildMonHeaders[header].encounterTypes[TIME_OF_DAY_DEFAULT];
     EXPECT(types->landMonsInfo == NULL);
     EXPECT(types->waterMonsInfo != NULL);
+    gMapHeader.mapLayoutId = saved;
+}
+
+extern void Test_StartWildOWESpawnCooldown(void);
+extern bool32 Test_IsWaitingForOWESpawn(void);
+
+TEST("Regio waits 480 field frames across warps even if the ordinary timer resets")
+{
+    u16 saved = gMapHeader.mapLayoutId;
+    gMapHeader.mapLayoutId = LAYOUT_PRIVATE_ISLAND_EXTERIOR;
+    SetInstantOWESpawnTimer();
+    EXPECT(!Test_IsWaitingForOWESpawn());
+    Test_StartWildOWESpawnCooldown();
+    for (u32 frame = 0; frame < 480; frame++)
+    {
+        if (frame == 120)
+        {
+            gMapHeader.mapLayoutId = LAYOUT_PRIVATE_ISLAND_CAVERNS;
+            SetMinimumOWESpawnTimer();
+        }
+        if (frame == 240)
+        {
+            gMapHeader.mapLayoutId = LAYOUT_ROUTE101;
+            SetInstantOWESpawnTimer();
+            EXPECT(!Test_IsWaitingForOWESpawn());
+            Test_StartWildOWESpawnCooldown();
+            gMapHeader.mapLayoutId = LAYOUT_PRIVATE_ISLAND_UNDERWATER;
+            SetMinimumOWESpawnTimer();
+        }
+        if (frame == 479)
+            SetInstantOWESpawnTimer();
+        EXPECT(Test_IsWaitingForOWESpawn());
+    }
+    EXPECT(!Test_IsWaitingForOWESpawn());
     gMapHeader.mapLayoutId = saved;
 }

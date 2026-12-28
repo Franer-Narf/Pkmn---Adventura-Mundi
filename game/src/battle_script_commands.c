@@ -3875,6 +3875,15 @@ static enum BattlerId GetBattlerFromPlayerPartyId(u32 partyId)
     return MAX_BATTLERS_COUNT;
 }
 
+// The award is already bounded by the experience remaining to level 100.
+#if !TESTING
+static
+#endif
+u32 ReduceBattleExp(u32 award)
+{
+    return award == 0 ? 0 : max(1u, award * 3 / 10);
+}
+
 static void Cmd_getexp(void)
 {
     CMD_ARGS(u8 battler);
@@ -4000,6 +4009,9 @@ static void Cmd_getexp(void)
 
                     if (maxExp < currentExp + gBattleStruct->battlerExpReward)
                         gBattleStruct->battlerExpReward = maxExp - currentExp;
+
+                    // Once per recipient, before the controller splits a multi-level award.
+                    gBattleStruct->battlerExpReward = ReduceBattleExp(gBattleStruct->battlerExpReward);
                 }
 
                 // EXP messages stay suppressed. The controller still updates the EXP bar

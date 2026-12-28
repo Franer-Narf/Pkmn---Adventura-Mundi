@@ -3,8 +3,10 @@
 #include "battle_setup.h"
 #include "event_data.h"
 #include "load_save.h"
+#include "main.h"
 #include "malloc.h"
 #include "pokemon_storage_system.h"
+#include "private_island.h"
 #include "save.h"
 #include "gba/flash_internal.h"
 #include "constants/flags.h"
@@ -85,6 +87,24 @@ TEST("PokemonStorage is backwards compatible")
 #undef T_SAVEBLOCK3_SIZE
 #undef T_POKEMONSTORAGE_SIZE
 
+// The runner owns timer 2. Sharing it with flash programming can trip the
+// watchdog during a write, especially after other tests in the same worker.
+static void BeginFlashTest(void)
+{
+    if (!gFlashMemoryPresent)
+        CheckForFlashMemory();
+    ASSUME(gFlashMemoryPresent);
+    SetFlashTimerIntr(3, &gIntrTable[2]); // Serial link is idle in these tests.
+    ClearSaveData();
+}
+
+static void EndFlashTest(void)
+{
+    IntrFunc unused;
+    SetFlashTimerIntr(2, &unused); // Restore the flash driver without replacing the watchdog.
+    RestoreSerialTimer3IntrHandlers();
+}
+
 // A sector with SECTOR_SIGNATURE and id 0xFFFF used to index locations[] and
 // 1 << id past gRamSaveSectorLocations (NUM_SECTORS_PER_SLOT == 14).
 TEST("LoadGameSave ignores flash sectors with out-of-range ids")
@@ -94,11 +114,7 @@ TEST("LoadGameSave ignores flash sectors with out-of-range ids")
     PARAMETRIZE { slot = 0; } // GetSaveValidStatus + CopySaveSlotData on slot 1
     PARAMETRIZE { slot = 1; } // GetSaveValidStatus + CopySaveSlotData on slot 2
 
-    if (!gFlashMemoryPresent)
-        CheckForFlashMemory();
-    ASSUME(gFlashMemoryPresent == TRUE);
-
-    ClearSaveData();
+    BeginFlashTest();
     if (slot == 1)
         WriteValidSlot1WithOddCounter();
     WriteCraftedOutOfRangeIdSector(slot * NUM_SECTORS_PER_SLOT);
@@ -114,6 +130,7 @@ TEST("LoadGameSave ignores flash sectors with out-of-range ids")
     EXPECT_EQ(IndexOfByteNotEqual(gSaveBlock1Ptr, 0xA5, sizeof(struct SaveBlock1)), sizeof(struct SaveBlock1));
     EXPECT_EQ(IndexOfByteNotEqual(gSaveBlock2Ptr, 0x5A, sizeof(struct SaveBlock2)), sizeof(struct SaveBlock2));
     EXPECT_EQ(IndexOfByteNotEqual(gPokemonStoragePtr, 0x3C, sizeof(struct PokemonStorage)), sizeof(struct PokemonStorage));
+    EndFlashTest();
 }
 
 // Recreate the historical long SaveBlock1 tail using a nonzero word beyond
@@ -135,10 +152,7 @@ TEST("Save version refusal distinguishes intact older layouts from damaged slots
     PARAMETRIZE { fault = DAMAGED; expected = SAVE_STATUS_CORRUPT; reason = SAVE_VERSION_REFUSAL_NONE; }
     PARAMETRIZE { version = SAVE_FORMAT_VERSION; fault = DAMAGED; expected = SAVE_STATUS_CORRUPT; reason = SAVE_VERSION_REFUSAL_NONE; }
 
-    if (!gFlashMemoryPresent)
-        CheckForFlashMemory();
-    ASSUME(gFlashMemoryPresent);
-    ClearSaveData();
+    BeginFlashTest();
     for (u32 i = 0; i < NUM_SECTORS_PER_SLOT; i++)
     {
         memset(&gSaveDataBuffer, 0, sizeof(gSaveDataBuffer));
@@ -182,6 +196,7 @@ TEST("Save version refusal distinguishes intact older layouts from damaged slots
     if (reason != SAVE_VERSION_REFUSAL_NONE || expected == SAVE_STATUS_OK)
         EXPECT_EQ(gSaveBlock1Ptr->flags[FLAG_QOL_SHARED_EXP / 8] & flagMask,
                   expected == SAVE_STATUS_OK ? flagMask : 0);
+    EndFlashTest();
 }
 
 TEST("Original v14 saves are refused without migration")
@@ -195,10 +210,7 @@ TEST("Original v14 saves are refused without migration")
         &gSaveBlock3Ptr->region.route5DayCareMon.mon,
     };
 
-    if (!gFlashMemoryPresent)
-        CheckForFlashMemory();
-    ASSUME(gFlashMemoryPresent);
-    ClearSaveData();
+    BeginFlashTest();
     CreateMon(&mon, SPECIES_CHANSEY, 100, 12345, OTID_STRUCT_PRESET(54321));
     SetMonData(&mon, MON_DATA_NICKNAME, COMPOUND_STRING("ABCDEFGHIJKL"));
     SetMonData(&mon, MON_DATA_WORLD_RIBBON, &(u8){TRUE});
@@ -217,14 +229,12 @@ TEST("Original v14 saves are refused without migration")
     ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
     EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_EMPTY);
     EXPECT_EQ(gSaveVersionRefusal, SAVE_VERSION_REFUSAL_TOO_OLD);
+    EndFlashTest();
 }
 
 static void StartOwnSave(u32 version)
 {
-    if (!gFlashMemoryPresent)
-        CheckForFlashMemory();
-    ASSUME(gFlashMemoryPresent);
-    ClearSaveData();
+    BeginFlashTest();
     ClearSav1();
     gSaveBlock2Ptr->saveVersion = version;
     memcpy(gSaveBlock2Ptr->adventuraMagic, ADVENTURA_SAVE_MAGIC, ADVENTURA_SAVE_MAGIC_SIZE);
@@ -245,6 +255,7 @@ TEST("A v16 save loads with an empty Sinnoh and becomes v17")
     EXPECT(FlagGet(FLAG_BADGE01_GET));
     EXPECT_EQ(VarGet(VAR_HOENN_BASE), 1234);
     EXPECT_EQ(IndexOfByteNotEqual(&gSaveBlock1Ptr->sinnoh, 0, sizeof(gSaveBlock1Ptr->sinnoh)), sizeof(gSaveBlock1Ptr->sinnoh));
+    EndFlashTest();
 }
 
 // v2.4 checks the last SaveBlock1 sector over 14752 - 3 * 3968 bytes. The checksum must
@@ -286,6 +297,7 @@ TEST("Sinnoh progress survives a reload and older builds still read the sector")
     EXPECT(!FlagGet(FLAG_SINNOH_TRAINER_BASE + 1));
     EXPECT_EQ(VarGet(VAR_SINNOH_BASE), 0xFFFF);
     EXPECT_EQ(VarGet(VAR_SINNOH_END), 31);
+    EndFlashTest();
 }
 
 // Writing every Sinnoh id must leave the rest of the save alone, and the other way round.
@@ -311,10 +323,7 @@ TEST("Ribbon titles set and clear on a boxed Pokemon across a flash reload")
     struct Pokemon mon;
     PARAMETRIZE { selected = 12; }
     PARAMETRIZE { selected = 0; }
-    if (!gFlashMemoryPresent)
-        CheckForFlashMemory();
-    ASSUME(gFlashMemoryPresent);
-    ClearSaveData();
+    BeginFlashTest();
     gSaveBlock2Ptr->saveVersion = SAVE_FORMAT_VERSION;
     memcpy(gSaveBlock2Ptr->adventuraMagic, ADVENTURA_SAVE_MAGIC, ADVENTURA_SAVE_MAGIC_SIZE);
     CreateMon(&mon, SPECIES_CHANSEY, 20, 12345, OTID_STRUCT_PRESET(54321));
@@ -331,4 +340,37 @@ TEST("Ribbon titles set and clear on a boxed Pokemon across a flash reload")
     EXPECT_EQ(GetBoxMonData(pc, MON_DATA_ASSIGNED_TITLE), selected);
     SetBoxMonData(pc, MON_DATA_ASSIGNED_TITLE, &(u8){0});
     EXPECT_EQ(memcmp(pc, &mon.box, sizeof(mon.box)), 0);
+    EndFlashTest();
+}
+
+TEST("Regio access, option and existing EXP survive v16 migration and v17 reload")
+{
+    struct Pokemon *lead = &gParties[B_TRAINER_PLAYER][0];
+    const u32 exp = 125123;
+
+    StartOwnSave(16);
+    FlagSet(FLAG_HOENN_CHAMPION);
+    FlagSet(FLAG_ADVENTURA_PRIVATE_ISLAND_OWNED);
+    FlagSet(FLAG_ADVENTURA_PRIVATE_ISLAND_CHALET);
+    gSaveBlock2Ptr->optionsExpMultiplier = OPTIONS_EXP_MULT_1_5X;
+    CreateMon(lead, SPECIES_SHUCKLE, 50, 0, OTID_STRUCT_PRESET(0));
+    SetMonData(lead, MON_DATA_EXP, &exp);
+    gPartiesCount[B_TRAINER_PLAYER] = 1;
+
+    for (u32 pass = 0; pass < 2; pass++)
+    {
+        ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
+        ClearSav1();
+        gSaveBlock2Ptr->optionsExpMultiplier = OPTIONS_EXP_MULT_1X;
+        ZeroPartyMons(gParties[B_TRAINER_PLAYER]);
+        EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
+        LoadPlayerParty();
+        EXPECT_EQ(gSaveBlock2Ptr->saveVersion, SAVE_FORMAT_VERSION);
+        EXPECT(PrivateIsland_CanTravel());
+        EXPECT(PrivateIsland_HasChalet());
+        EXPECT_EQ((u32)gSaveBlock2Ptr->optionsExpMultiplier, OPTIONS_EXP_MULT_1_5X);
+        EXPECT_EQ(GetMonData(lead, MON_DATA_EXP), exp);
+        EXPECT_EQ(GetMonData(lead, MON_DATA_LEVEL), 50);
+    }
+    EndFlashTest();
 }

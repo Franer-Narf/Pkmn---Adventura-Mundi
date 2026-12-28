@@ -46,7 +46,7 @@ El inglés es la fuente única del juego. `localization/es` guarda cada traducci
 
 ## 9.2 — Encuentros únicos y hábitats de Pokédex
 
-El evento de Jirachi usa una plantilla ordinaria de objeto de mapa y el resultado del combate. El mapa exterior de Isla Privada actualiza la visibilidad con el reloj de la Fase 2. El último día de intento y la captura se conservan en variables y banderas existentes de SaveBlock1. El Hall de la Fama recupera los errantes derrotados mediante el gestor de ranuras existente. El visor de hábitats consulta datos ordinarios y DexNav del horario vigente y conserva un filtro exacto para fichas de formas. [Detalles](PHASE9_2.md)
+El evento de Jirachi usa una plantilla ordinaria de objeto de mapa y el resultado del combate. El mapa exterior de Regio actualiza la visibilidad con el reloj de la Fase 2. El último día de intento y la captura se conservan en variables y banderas existentes de SaveBlock1. El Hall de la Fama recupera los errantes derrotados mediante el gestor de ranuras existente. El visor de hábitats consulta datos ordinarios y DexNav del horario vigente y conserva un filtro exacto para fichas de formas. [Detalles](PHASE9_2.md)
 
 ## 8.5 — Convivencia de los sistemas de competición
 
@@ -76,7 +76,7 @@ La parcela refleja el equipo activo con objetos temporales identificados por ran
 
 El comando de recompensa de entrenadores liquida los intereses, reparte el importe final y devuelve los abonos mostrados. `bank.c` conserva la preferencia al escribir el saldo y expone el servicio de premios íntegros. El derecho de cobro y su entrega pertenecen al consumidor de campeonatos de la Fase 8. [Cierre y evidencias](PHASE7_7.md)
 
-## Parcela de Isla Privada
+## Parcela de Regio
 
 `PrivateIsland_Garden` es un mapa exterior de Hoenn. Su conexión bidireccional usa los warps animados de puerta. El metatile de entrada de la planta baja se habilita al cargar el mapa mediante el predicado compartido de propiedad del chalet. Los bancales y el pozo son metatiles sólidos. [Mapa y presupuesto](PHASE7_1.md).
 

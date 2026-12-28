@@ -2,7 +2,7 @@
 
 Partida en `ecb5a409`. [Plan, dependencias, pruebas y estado](SINNOH.md). RF-19 se amplía a cuatro regiones y RF-02 cubre las siete familias de S-02. La versión se entrega completa tras la aprobación final.
 
-- Ola 1 de Codex, CX-1 a CX-8, en orden. Documentación, exclusiones, propuestas de encuentros, Pokédex y sustituciones, Isla Privada, glosario y permisos.
+- Ola 1 de Codex, CX-1 a CX-8, en orden. Documentación, exclusiones, propuestas de encuentros, Pokédex y sustituciones, Regio, glosario y permisos.
 - Claude prepara el guion, los identificadores, el guardado, el importador y la zona de prueba. La ola 2 requiere CL-3 y CL-4 terminados. La ola 3 depende de CL-5.
 - Cada bloque se prueba y se publica en `sinnoh-2.5-codex` para que Claude lo revise e integre en `sinnoh-2.5`. Las decisiones abiertas y los permisos pendientes quedan fuera de la ejecución hasta su resolución.
 

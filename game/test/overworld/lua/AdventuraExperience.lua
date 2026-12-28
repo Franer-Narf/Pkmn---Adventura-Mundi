@@ -11,6 +11,10 @@ local wildExpPercent = 30 -- B_WILD_EXP_PERCENT
 local trainerExpPercent = 45 -- B_TRAINER_EXP_PERCENT
 local keyExpPercent = 65 -- B_KEY_TRAINER_EXP_PERCENT
 local calvin, roxanne = 318, 265
+local function reduced(previous)
+  return previous == 0 and 0 or math.max(1, previous * 30 // 100)
+end
+
 local experienceMask = (1 << 21) - 1
 local legacyFlag = 0x21
 local badgeFlags = 0x948 + 7 -- FLAG_BADGE01_GET
@@ -118,7 +122,7 @@ local function verifyTrainer(tag, trainerId, percent, lead, bench)
             local foeLevel = F.r8(foe + S.Pokemon.level)
             local base = F.r16(S.gSpeciesInfo + species * S.SpeciesInfo.stride + S.SpeciesInfo.expYield) * foeLevel // 5
             local function expected(share)
-              return math.max(1, share * percent // 100) * scale(foeLevel * 2 + 10) // scale(foeLevel + level + 10) + 1
+              return reduced(math.max(1, share * percent // 100) * scale(foeLevel * 2 + 10) // scale(foeLevel + level + 10) + 1)
             end
             foes = foes + 1
             leadExpected = leadExpected + expected(base)
@@ -143,7 +147,7 @@ local function verifyTrainer(tag, trainerId, percent, lead, bench)
   if not F.check(tag .. ": real trainer battle won", fought and returned and F.outcome() == 1,
     string.format("fought=%s returned=%s outcome=%d", fought, returned, F.outcome())) then return end
   local leadDelta, benchDelta = experience(lead) - leadBefore, experience(bench) - benchBefore
-  F.check(tag .. ": participant and observer earn " .. percent .. "%",
+  F.check(tag .. ": participant and observer get 30% after scaling at " .. percent .. "%",
     foes > 0 and leadDelta == leadExpected and benchDelta == benchExpected,
     string.format("foes=%d actual=%d/%d expected=%d/%d", foes, leadDelta, benchDelta, leadExpected, benchExpected))
 end
@@ -167,16 +171,16 @@ local function verifyBattle(tag, lead, bench, multiplier, egg)
   end
   if not F.check(tag .. ": real wild battle won", fought and returned and F.outcome() == 1) then return end
 
-  -- Shipping Caterpie yield is 39. Match the engine's integer steps, including the final +1.
+  -- Shipping Caterpie yield is 39. Match the engine's integer steps, including +1 before the final reduction.
   local base = 39 * opponentLevel // 5
   local function expected(share)
     local award = math.max(1, share * multiplier * wildExpPercent // 100)
-    return award * scale(opponentLevel * 2 + 10) // scale(opponentLevel + playerLevel + 10) + 1
+    return reduced(award * scale(opponentLevel * 2 + 10) // scale(opponentLevel + playerLevel + 10) + 1)
   end
   local leadDelta, benchDelta = experience(lead) - leadBefore, experience(bench) - benchBefore
-  F.check(tag .. ": participant earns 30% of the complete share", leadDelta == expected(base),
+  F.check(tag .. ": participant earns the reduced full share", leadDelta == expected(base),
     string.format("actual=%d expected=%d", leadDelta, expected(base)))
-  F.check(tag .. ": observer earns 30% of the rounded three-quarter share", benchDelta == expected(base * 3 // 4),
+  F.check(tag .. ": observer earns the reduced three-quarter share", benchDelta == expected(base * 3 // 4),
     string.format("actual=%d expected=%d", benchDelta, expected(base * 3 // 4)))
   if egg then F.check(tag .. ": egg stays unchanged", snapshot(egg, 80) == eggBefore) end
   local boxAfter = F.r32(S.gPokemonStoragePtr) + 4

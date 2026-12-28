@@ -31,7 +31,7 @@ término	HP	PS	Base Hispana
 término	TM	MT	Base Hispana
 término	HM	MO	Base Hispana
 término	BANK	Banco	Adventura Mundi
-término	PRIVATE ISLAND	Isla Privada	Adventura Mundi
+lugar	Regio	Regio	Adventura Mundi
 término	CHALET	Chalé	Adventura Mundi
 término	GARDEN	Huerto	Adventura Mundi
 término	WARDROBE	Armario	Adventura Mundi
@@ -280,7 +280,6 @@ lugar	ROUTE 28	Ruta 28	Base Hispana
 lugar	ROUTE 26	Ruta 26	Base Hispana
 lugar	ROUTE 27	Ruta 27	Base Hispana
 lugar	TOHJO FALLS	Cataratas Tohjo	WikiDex
-lugar	ISLA PRIVADA	Isla Privada	Adventura Mundi
 lugar	GOLDENROD UNDERGROUND	Subterráneo de Ciudad Trigal	WikiDex
 lugar	RADIO TOWER	Torre Radio	WikiDex
 lugar	DANCE THEATER	Teatro de Danza	WikiDex

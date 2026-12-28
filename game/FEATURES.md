@@ -38,7 +38,7 @@ are in [INSTALL.md](INSTALL.md), and every Pokémon and item is in [POKEDEX.md](
 | Badges | 24, eight per region |
 | Leagues | Three Elite Fours and Champions, each with a Hall of Fame |
 | Pokémon | 479 obtainable (the 386 from Generations 1 to 3 and the 93 of Generation 4 that are not legendary or mythical) |
-| Maps | 1,161 (Hoenn 501, Kanto and Sevii 399, Johto 252, private island 7, hub 2) |
+| Maps | 1,161 (Hoenn 501, Kanto and Sevii 399, Johto 252, Regio 7, hub 2) |
 | Save format | 16 |
 
 ## The three campaigns
@@ -142,8 +142,8 @@ Press A to show the destination on the map. Details are in
 - **The rest of Generation 4.** 26 more families, such as Shinx, Riolu and Snover, live in the wild of Hoenn, Johto and
   Kanto, in places that suit their type. The [Generation 4 report](../docs/personal-edition/CUARTA_GENERACION.md#los-que-faltaban-v23)
   lists them. They count for the National Pokédex only.
-- **Private island.** The starters of the four regions live in its grass, Beldum and Dragon types in its caverns, and
-  Dragon types on its water. Turtwig, Chimchar, Piplup and Gible are found nowhere else.
+- **Regio.** Beldum and Dragon types rotate between the meadow and the caverns. The meadow is empty on
+  Sundays. There are also encounters underwater.
   Touching the kitchen of its chalet has a one in ten chance of waking a wild Rotom.
 - **Ice Path.** Its five floors have wild Pokémon again, with Snover, Snorunt, Delibird and Sneasel among them. Only one
   is in sight at a time.

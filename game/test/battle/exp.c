@@ -5,6 +5,21 @@
 #include "test/battle.h"
 #include "constants/opponents.h"
 
+extern u32 ReduceBattleExp(u32 award);
+
+TEST("Final battle EXP is 30% of each pre-reduction award, rounded down")
+{
+    EXPECT_EQ(ReduceBattleExp(0), 0);
+    EXPECT_EQ(ReduceBattleExp(1), 1);
+    EXPECT_EQ(ReduceBattleExp(2), 1);
+    EXPECT_EQ(ReduceBattleExp(6), 1);
+    EXPECT_EQ(ReduceBattleExp(7), 2);
+    EXPECT_EQ(ReduceBattleExp(499), 149);
+    EXPECT_EQ(ReduceBattleExp(500), 150);
+    EXPECT_EQ(ReduceBattleExp(750), 225);
+    EXPECT_EQ(ReduceBattleExp(1000), 300);
+}
+
 WILD_BATTLE_TEST("Pokemon gain experience after catching a Pokemon (Gen6+)")
 {
     u8 level = 0;
@@ -127,13 +142,13 @@ WILD_BATTLE_TEST("Large exp gains are supported", s32 exp) // #1455
 // EXP received at Exp Rate 1x from wild Pokemon.
 static u32 AwardedExp(u32 exp)
 {
-    return max(1, exp * B_WILD_EXP_PERCENT / 100);
+    return max(1, exp * B_WILD_EXP_PERCENT / 100 * 30 / 100);
 }
 
 // EXP received at Exp Rate 1x from the test Trainers LEAF and RED, both of the Rival class.
 static u32 AwardedRivalExp(u32 exp)
 {
-    return max(1, exp * B_KEY_TRAINER_EXP_PERCENT / 100);
+    return max(1, exp * B_KEY_TRAINER_EXP_PERCENT / 100 * 30 / 100);
 }
 
 WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied species in Gen 3 and 4")
@@ -252,11 +267,11 @@ WILD_BATTLE_TEST("Party EXP applies each Exp Rate after rounding the base share 
         PLAYER(SPECIES_WOBBUFFET) { Level(20); }
         PLAYER(SPECIES_WOBBUFFET) { Level(20); Item(ITEM_LUCKY_EGG); }
         PLAYER(SPECIES_WOBBUFFET) { Level(20); OTName("Trade"); }
-        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+        OPPONENT(SPECIES_CATERPIE) { Level(19); HP(1); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } THEN {
-        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield / 7;
+        const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 19 / 7;
         const u32 sharedExp = baseExp * 3 / 4;
         const u32 startExp = WobbuffetExpAtLevel(20);
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + AwardedExp(baseExp * numerator / 2));
@@ -318,8 +333,8 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches a move only on the fi
     u32 startLevel = 0;
     u32 foeLevel = 0;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 24; } // 13→15
-    PARAMETRIZE { startLevel = 12; foeLevel = 28; } // 12→15
+    PARAMETRIZE { startLevel = 13; foeLevel = 56; } // 13→15
+    PARAMETRIZE { startLevel = 12; foeLevel = 65; } // 12→15
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -348,9 +363,9 @@ WILD_BATTLE_TEST("Leveling multiple levels at once teaches both moves learned at
     u32 expectedLevel = 0;
     enum Item item = ITEM_NONE;
 
-    PARAMETRIZE { startLevel = 13; foeLevel = 18; expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
-    PARAMETRIZE { startLevel = 12; foeLevel = 20; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
-    PARAMETRIZE { startLevel = 14; foeLevel = 20; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
+    PARAMETRIZE { startLevel = 13; foeLevel = 38; expectedLevel = 15; item = ITEM_NONE; }      // 2-level, dual at landing
+    PARAMETRIZE { startLevel = 12; foeLevel = 43; expectedLevel = 15; item = ITEM_NONE; }      // 3-level, dual at landing
+    PARAMETRIZE { startLevel = 14; foeLevel = 43; expectedLevel = 16; item = ITEM_EVERSTONE; } // 2-level, dual in the middle
 
     GIVEN {
         ASSUME(B_LEVEL_UP_NOTIFICATION >= GEN_9);
@@ -455,8 +470,8 @@ AI_SINGLE_BATTLE_TEST("Rivals give more experience than ordinary Trainers")
     } THEN {
         const u32 baseExp = gSpeciesInfo[SPECIES_CATERPIE].expYield * 20 / 7;
         const u32 startExp = WobbuffetExpAtLevel(20);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp * percent / 100);
-        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + baseExp * 3 / 4 * percent / 100);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), startExp + baseExp * percent / 100 * 30 / 100);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), startExp + baseExp * 3 / 4 * percent / 100 * 30 / 100);
     }
 }
 
@@ -505,4 +520,23 @@ TEST("Experience percentage depends on who owns the fainted Pokemon")
     TRAINER_BATTLE_PARAM.opponentA = opponentA;
     TRAINER_BATTLE_PARAM.opponentB = opponentB;
     gBattleTypeFlags = flags;
+}
+
+WILD_BATTLE_TEST("Party EXP applies the final reduction after scaling at both wild level extremes")
+{
+    u32 level = 0, full = 0, shared = 0;
+    // Mean 50. Shuckle yields 177. Apply the level factors and +1 before taking 30%.
+    PARAMETRIZE { level = 20; full = 19; shared = 15; }
+    PARAMETRIZE { level = 80; full = 414; shared = 310; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        PLAYER(SPECIES_WOBBUFFET) { Level(50); }
+        OPPONENT(SPECIES_SHUCKLE) { Level(level); HP(1); Ability(ABILITY_GLUTTONY); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_EXP), WobbuffetExpAtLevel(50) + full);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_EXP), WobbuffetExpAtLevel(50) + shared);
+    }
 }

@@ -1,5 +1,45 @@
 # Ritmo de la experiencia
 
+## Versión 2.5 · A10
+
+El multiplicador final de combate pasa de ×0,8 a ×0,3. Cada Pokémon recibe el 30 % de la cantidad calculada antes de A10, con redondeo hacia abajo y un mínimo de un punto si la recompensa era positiva.
+
+| EXP antes de A10 | Con ×0,8 | Con ×0,3 |
+| ---: | ---: | ---: |
+| 1.000 | 800 | 300 |
+| 750 | 600 | 225 |
+| 500 | 400 | 150 |
+| 1 | 1 | 1 |
+| 0 | 0 | 0 |
+
+Se mantienen el 30 % de los combates salvajes, el 45 % de los entrenadores ordinarios y el 65 % de los entrenadores importantes en el paso de cálculo por origen. El multiplicador final se aplica después, por igual a los tres casos.
+
+En `Cmd_getexp`, `ReduceBattleExp` actúa una vez después del reparto, las bonificaciones, la opción, los porcentajes de origen, el ajuste por nivel y el límite de experiencia restante. Los remanentes tras subir de nivel no vuelven a reducirse. Cero sigue siendo cero. El guardado conserva la experiencia acumulada.
+
+### Validación de ×0,3
+
+- `make check` con `test/battle/exp.c` y los tres archivos del ejecutor pasó las 20 pruebas de experiencia, sin fallos imprevistos. Con media 50 frente a Shuckle a 20 y 80, el participante y el compañero en reserva ganaron 19/15 y 414/310 puntos respectivamente. Se subió el nivel de Blissey solo en las pruebas de aprendizaje para mantener los saltos de varios niveles.
+- `AdventuraExperience.lua` pasó 20/20 en inglés y 20/20 en español con partidas nuevas. Las recompensas coincidieron con el cálculo por rival en combate salvaje, contra un entrenador ordinario y contra una líder. Se verificaron también la evolución en reserva y la exclusión del huevo y la caja.
+- En mGBA, `AdventuraExperience.lua` con una copia v16 en inglés y `PW_EXP_PRIOR_SAVE=1` pasó 16/16. Tras guardar y continuar con ×2, el participante recibió 11 puntos y el compañero en reserva, 8. `SavePatch.py` confirmó la versión 17, ambas ranuras con 14/14 sectores válidos y la suma regional correcta.
+- `make modern -j8` y `python3 tools/localization/build_es.py --play -j8` compilaron las dos ROM. Respecto a `68ea9bcd`, variación de 0 B en ROM, EWRAM, IWRAM y guardado. La verificación de exclusión de Arceus pasó en ambos idiomas.
+
+SHA-256 de los artefactos locales de esta revisión, con rutas relativas a `game/`.
+
+```text
+ce2eb8218a53af2c390dbe1137b6a6075c1d1163cd116928bd256f27986c0a01  adventuramundi.gba
+e93d7f3a60e8f69e5817bb358be5f6fb2a024da0062d7f83eff286ee4a5d08d5  adventuramundi.elf
+777f7cb5299884dc545131457b32c38dc0b2b4528902e530ad11183c194cd4a4  adventuramundi.map
+6bc33f5c43b9dbbe5f6f8f31e9593774223f0aa74491743363ab750f67ca9e1e  adventuramundi-es-play.gba
+0a822cd235d9e9ef29bbff897b15f1cd91d9f3e89ab8a746c6d1a08d01513948  build/es/adventuramundi-es-play.elf
+4e579e072b466053709e4f860da957be14e0c1e593d27e7116bdf9cebbc0ec20  build/es/adventuramundi-es-play.map
+5de18f443baaa60d51fdae4d6deb3e41ca3cd440f4f918a9669d6b833da6baf6  adventuramundi-test.elf
+22990926ce85a373ec5922c171477f13546e6ae72f6fc55c4f4c4d2526b0823d  adventuramundi-test-headless.elf
+```
+
+## Base de cálculo anterior
+
+Las proyecciones y pruebas de este apartado corresponden al ritmo anterior.
+
 Franer quiere que un equipo llegue al nivel 100 cerca de la tercera Liga, que con solo lo obligatorio se acabe Johto cerca del 70 y que poner al día a un Pokémon nuevo no se haga eterno. El 22 de diciembre de 2026 eligió dar el 65 % de la experiencia en los combates clave, el 45 % con los demás entrenadores y el 30 % con los salvajes. Ese mismo día había elegido antes el 40 % y el 35 % para todo, y el 70 % y 25 %.
 
 ## Qué cambia

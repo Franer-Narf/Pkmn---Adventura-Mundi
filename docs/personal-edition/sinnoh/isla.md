@@ -1,4 +1,4 @@
-# Isla Privada en la ola 1
+# Regio en la ola 1
 
 S-17 y S-21 sustituyen la distribución del 25 de diciembre. La pradera cierra los domingos, incluidos los encuentros con iniciales. Los restantes días, cada inicial de Sinnoh conserva una de las doce posiciones equiprobables. Las otras nueve se rellenan por orden con las posiciones de las dos familias de turno, repitiendo el ciclo hasta completar la tabla. En CX-13 habrá que liberar las tres posiciones al añadir los lagos. Los nueve iniciales de las otras regiones ya se pueden capturar en ellas.
 

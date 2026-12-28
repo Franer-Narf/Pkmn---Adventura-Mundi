@@ -1,3 +1,7 @@
+## 2.5 · Ari, Regio, experiencia y niveles salvajes
+
+Respecto a `c7b8337b`, la ROM enlazada ocupa 22.930.600 B en inglés (sin cambio) y 23.024.152 B en español (+8 B). Ambas usan 240.028 B de EWRAM (+4 B por la espera de Regio y la alineación) y 28.228 B de IWRAM (sin cambio). El guardado no crece. [Informe y pruebas](AJUSTES_2_5.md).
+
 ## Sinnoh: espacio propio en la partida (versión 2.5)
 
 La ROM inglesa ocupa 22.927.604 B, 272 B más. EWRAM 239.952 B, 372 B más, e IWRAM 28.220 B, sin cambios. No se ha compilado la española. [Guía](SINNOH.md)

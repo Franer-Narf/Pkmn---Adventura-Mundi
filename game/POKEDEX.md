@@ -2,8 +2,8 @@
 
 This guide describes Pokémon and items using the linked game data, wild tables, map events and scripts.
 The game stops at Generation 4: 479 Pokédex entries, which are the 386 of Generations 1 to 3 and the 93 of Generation 4
-that are not legendary or mythical. The Turtwig, Chimchar, Piplup and Gible lines and Rotom are found only on the
-[private island](../docs/personal-edition/ISLA_PRIVADA.md#pokémon-salvajes). All of them are obtainable in solo play, including Mew, Celebi, Jirachi and Deoxys, which
+that are not legendary or mythical. The Turtwig, Chimchar, Piplup and Gible lines and Rotom are found only on
+[Regio](../docs/personal-edition/ISLA_PRIVADA.md#pokémon-salvajes). All of them are obtainable in solo play, including Mew, Celebi, Jirachi and Deoxys, which
 completion does not require. The [Generation 4 report](../docs/personal-edition/CUARTA_GENERACION.md) explains the cut.
 
 - The individual listings below come from an earlier guide snapshot. The later additions (Meditite, Jirachi and the
@@ -12,7 +12,7 @@ completion does not require. The [Generation 4 report](../docs/personal-edition/
   added in v2.3 are found. The listings do not show them or the few slots they took from species that keep another one.
 - The changes of v2.4 in Ice Path are in the listings of Sneasel, Delibird and Snorunt. Snover, which has no listing, is
   there too at Lv. 22-36.
-- The private island also has every starter, Beldum and several Dragon types, which the listings do not show.
+- Regio has a rotating selection of wild Pokémon, which the listings do not show.
 - **386 items** are listed with at least one source.
 
 ## Contents
