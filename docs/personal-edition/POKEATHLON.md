@@ -4,7 +4,7 @@ Pedido por Franer entre el 25 y el 26 de diciembre de 2026, probado por él en d
 
 ## Dónde está
 
-La Carpa Pokéathlon queda al oeste de la Ruta 35 de Johto, por un camino de arena. Fuera tiene una pista con Pokémon corriendo y un podio. En la planta baja están los mostradores de las dos carreras, una batidora de Pokécubos y un anciano que regala el Tubo Pokécubos a quien no lo tenga. Por la escalera se sube a las gradas.
+La Carpa Pokéathlon queda al oeste de la Ruta 35 de Johto, por un camino de arena. Fuera tiene una pista con Pokémon corriendo y un podio. Tres calles de una casilla cada una llevan hasta la puerta, y la del medio queda justo delante. En la planta baja están los mostradores de las dos carreras, una batidora de Pokécubos y un anciano que regala el Tubo Pokécubos a quien no lo tenga. Por la escalera se sube a las gradas.
 
 ## Carreras
 
