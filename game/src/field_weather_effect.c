@@ -2735,6 +2735,12 @@ static u8 GetDynamicWeather(void)
     return WEATHER_SNOW;
 }
 
+// What the cycle brings to this region now, also seen from inside a house.
+u32 GetWeatherOfTheDay(void)
+{
+    return GetDynamicWeather();
+}
+
 // Called from the field loop. A pending period change stays pending until the
 // player is safely back in control; scripts can explicitly override the map.
 void TryUpdateAdventuraWeather(void)
