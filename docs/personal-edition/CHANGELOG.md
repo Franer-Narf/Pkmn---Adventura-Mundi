@@ -2,6 +2,10 @@
 
 La chica llamada «censurada» recibe al principio un Lapras, la Piedra Lunar y las MT de Terremoto, Rayo Hielo y Pulso Umbrío. Tras la Medalla Dinamo, el rival llama para verse en el Museo Oceánico y regala un Riolu variocolor, o un Latias si el jugador es el chico llamado «censurado». Desde el segundo combate, el rival lleva dos Pokémon fijos: Latias y Lapras, o Latios y Latias. La MT51, Pulso Umbrío, es nueva. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
 
+## 2.5 · Tipo en los combates y pista del Pokéathlon
+
+Aspecto aprobado por Franer. Al elegir un ataque, los iconos de tipo ya no quedan detrás de la barra del Pokémon: van en la línea del nombre, pegados al nivel. Además se ven enteros. Frente a la Carpa Pokéathlon, las tres calles de la entrada quedan centradas con la puerta. No cambia el guardado. [Informe y pruebas](TIPO_Y_PISTA.md)
+
 ## 2.5 — Bicicletas
 
 - **Desasignar:** «Desasignar» quita la bici de todas las direcciones de SELECT. Antes solo quitaba la primera, y la bici seguía asignada si ocupaba dos. Eso pasaba al cambiar de bici en Malvalona con las dos asignadas, y el cambio ya no deja repetida la nueva. La opción se llamaba «Anular».
