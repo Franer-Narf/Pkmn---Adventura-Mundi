@@ -287,7 +287,28 @@
     "SunyshoreCity_VistaLighthouse",
     "SunyshoreCity_Market",
     "SunyshoreCity_Mart",
-    "SunyshoreCity_Gym"
+    "SunyshoreCity_Gym",
+    "SnowpointCity",
+    "Route216",
+    "Route217",
+    "AcuityLakefront",
+    "LakeAcuity",
+    "SnowpointTemple_1F",
+    "SnowpointTemple_B1F",
+    "SnowpointTemple_B2F",
+    "SnowpointTemple_B3F",
+    "SnowpointTemple_B4F",
+    "SnowpointTemple_B5F",
+    "IcebergRuins",
+    "Route216_House",
+    "Route217_House1",
+    "Route217_House2",
+    "SnowpointCity_House1",
+    "SnowpointCity_House2",
+    "SnowpointCity_PokemonCenter_1F",
+    "SnowpointCity_Mart",
+    "SnowpointCity_Gym_1F",
+    "SnowpointCity_Gym_B1F"
   ],
   "pending": {
     "SandgemTown": [
@@ -299,9 +320,6 @@
     ],
     "HearthomeCity": [
       "puerta 4: MAP_LILYCOVE_CITY_CONTEST_LOBBY"
-    ],
-    "MtCoronet_1F_North_Room2": [
-      "puerta 1: MAP_ROUTE216"
     ],
     "SunyshoreCity": [
       "borde up: MAP_ROUTE223"
@@ -528,7 +546,29 @@
     "TRAINER_SINNOH_ISABEL_4: TRAINER_PIC_SINNOH_GUITARIST -> Guitarist",
     "TRAINER_SINNOH_ISABEL_5: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
     "TRAINER_SINNOH_MIGUEL_2: TRAINER_PIC_SINNOH_LEADER_VOLKNER -> Leader Brawly",
-    "TRAINER_SINNOH_NICOLAS_1: TRAINER_PIC_SINNOH_LEADER_VOLKNER -> Leader Brawly"
+    "TRAINER_SINNOH_NICOLAS_1: TRAINER_PIC_SINNOH_LEADER_VOLKNER -> Leader Brawly",
+    "TRAINER_SINNOH_ISOBEL: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
+    "TRAINER_SINNOH_DONNY: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F -> Cooltrainer F",
+    "TRAINER_SINNOH_ALLISON: TRAINER_PIC_SINNOH_SKIER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_AARON: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
+    "TRAINER_SINNOH_PERRY: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F -> Cooltrainer F",
+    "TRAINER_SINNOH_HUGH: TRAINER_PIC_SINNOH_SKIER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_PHIL: TRAINER_PIC_SINNOH_SKIER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_PRESLEY: TRAINER_PIC_SINNOH_SKIER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_COLIN: TRAINER_PIC_SINNOH_SKIER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_BENNY: TRAINER_PIC_SINNOH_SKIER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_CHESTER: TRAINER_PIC_SINNOH_SKIER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_ALEX: TRAINER_PIC_SINNOH_SKIER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_DIANNE: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
+    "TRAINER_SINNOH_JANI: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F -> Cooltrainer F",
+    "TRAINER_SINNOH_KAREN_5: TRAINER_PIC_SINNOH_LEADER_CANDICE -> Leader Roxanne",
+    "TRAINER_SINNOH_ANNA_AND_MEG_1: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
+    "TRAINER_SINNOH_ANNA_AND_MEG_2: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F -> Cooltrainer F",
+    "TRAINER_SINNOH_ANNA_AND_MEG_3: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F -> Cooltrainer F",
+    "TRAINER_SINNOH_ANNA_AND_MEG_4: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
+    "TRAINER_SINNOH_ANNA_AND_MEG_5: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_F -> Cooltrainer F",
+    "TRAINER_SINNOH_MIGUEL_1: TRAINER_PIC_SINNOH_ACE_TRAINER_SNOW_M -> Cooltrainer M",
+    "TRAINER_SINNOH_KATELYN_5: TRAINER_PIC_SINNOH_LEADER_CANDICE -> Leader Roxanne"
   ],
   "texts": {
     "TwinleafTown": [
@@ -987,6 +1027,15 @@
     "SunyshoreCity_House1": [
       "SunyshoreCity_House1_Text_PtNpc1_0",
       "SunyshoreCity_House1_Text_PtNpc2_0"
+    ],
+    "SnowpointCity": [
+      "SnowpointCity_Text_SNCandice"
+    ],
+    "AcuityLakefront": [
+      "AcuityLakefront_Text_PtSign1"
+    ],
+    "SnowpointCity_Gym_1F": [
+      "SnowpointCity_Gym_1F_Text_PtGymStatue"
     ]
   }
 }

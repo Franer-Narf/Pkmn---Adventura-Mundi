@@ -557,4 +557,6 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCE6C10BD, // MtCoronet_4F_Room1:26,20, bit 189
     0xCE6C12BE, // MtCoronet_4F_Room1:29,24, bit 190
     0xCE6C14BF, // MtCoronet_4F_Room1:30,25, bit 191
+    0xCE8A02A0, // SnowpointTemple_B2F:5,10, bit 160
+    0xCE8A04A1, // SnowpointTemple_B2F:10,13, bit 161
 };

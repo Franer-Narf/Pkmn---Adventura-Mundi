@@ -574,6 +574,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SinnohWaiter, OBJ_EVENT_PAL_TAG_SINNOH_WAITER},
     {gObjectEventPal_SinnohMaylene, OBJ_EVENT_PAL_TAG_SINNOH_MAYLENE},
     {gObjectEventPal_SinnohVolkner, OBJ_EVENT_PAL_TAG_SINNOH_VOLKNER},
+    {gObjectEventPal_SinnohSkierM, OBJ_EVENT_PAL_TAG_SINNOH_SKIER_M},
+    {gObjectEventPal_SinnohAceTrainerSnowM, OBJ_EVENT_PAL_TAG_SINNOH_ACE_TRAINER_SNOW_M},
+    {gObjectEventPal_SinnohSkierF, OBJ_EVENT_PAL_TAG_SINNOH_SKIER_F},
+    {gObjectEventPal_SinnohIceRock, OBJ_EVENT_PAL_TAG_SINNOH_ICE_ROCK},
+    {gObjectEventPal_SinnohMonRegigigas, OBJ_EVENT_PAL_TAG_SINNOH_MON_REGIGIGAS},
+    {gObjectEventPal_SinnohCandice, OBJ_EVENT_PAL_TAG_SINNOH_CANDICE},
 // END tools/sinnoh paletas
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},

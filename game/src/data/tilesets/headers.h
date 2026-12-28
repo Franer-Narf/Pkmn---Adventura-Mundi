@@ -2646,4 +2646,14 @@ const struct Tileset gTileset_SinnohMauvilleGym =
     TILESET_METATILES(gMetatiles_MauvilleGym, gMetatileAttributes_MauvilleGym),
     .callback = InitTilesetAnim_MauvilleGym,
 };
+
+const struct Tileset gTileset_SinnohSootopolisGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SootopolisGym,
+    .palettes = gTilesetPalettes_SootopolisGym,
+    TILESET_METATILES(gMetatiles_SootopolisGym, gMetatileAttributes_SootopolisGym),
+    .callback = InitTilesetAnim_SootopolisGym,
+};
 // END tools/sinnoh tilesets

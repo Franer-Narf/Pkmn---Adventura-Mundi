@@ -271,3 +271,27 @@ static const struct SpriteFrameImage sPicTable_SinnohMaylene[] = {
 static const struct SpriteFrameImage sPicTable_SinnohVolkner[] = {
     overworld_ascending_frames(gObjectEventPic_SinnohVolkner, 2, 4),
 };
+
+static const struct SpriteFrameImage sPicTable_SinnohSkierM[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohSkierM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohAceTrainerSnowM[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohAceTrainerSnowM, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohSkierF[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohSkierF, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohIceRock[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohIceRock, 4, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohMonRegigigas[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohMonRegigigas, 8, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_SinnohCandice[] = {
+    overworld_ascending_frames(gObjectEventPic_SinnohCandice, 2, 4),
+};

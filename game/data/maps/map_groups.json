@@ -106,7 +106,8 @@
     "gMapGroup_SinnohSpecialAreas",
     "gMapGroup_SinnohIndoorWest",
     "gMapGroup_SinnohIndoorCentre",
-    "gMapGroup_SinnohIndoorEast"
+    "gMapGroup_SinnohIndoorEast",
+    "gMapGroup_SinnohIndoorNorth"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1516,7 +1517,11 @@
     "Route214",
     "Route215",
     "Route222",
-    "ValorLakefront"
+    "ValorLakefront",
+    "SnowpointCity",
+    "Route216",
+    "Route217",
+    "AcuityLakefront"
   ],
   "gMapGroup_SinnohSpecialAreas": [
     "LakeVerity",
@@ -1584,7 +1589,15 @@
     "LostTower_5F",
     "LakeValor",
     "GreatMarsh",
-    "ManiacTunnel"
+    "ManiacTunnel",
+    "LakeAcuity",
+    "SnowpointTemple_1F",
+    "SnowpointTemple_B1F",
+    "SnowpointTemple_B2F",
+    "SnowpointTemple_B3F",
+    "SnowpointTemple_B4F",
+    "SnowpointTemple_B5F",
+    "IcebergRuins"
   ],
   "gMapGroup_SinnohIndoorWest": [
     "TwinleafTown_MainHouse_1F",
@@ -1775,5 +1788,16 @@
     "SunyshoreCity_Market",
     "SunyshoreCity_Mart",
     "SunyshoreCity_Gym"
+  ],
+  "gMapGroup_SinnohIndoorNorth": [
+    "Route216_House",
+    "Route217_House1",
+    "Route217_House2",
+    "SnowpointCity_House1",
+    "SnowpointCity_House2",
+    "SnowpointCity_PokemonCenter_1F",
+    "SnowpointCity_Mart",
+    "SnowpointCity_Gym_1F",
+    "SnowpointCity_Gym_B1F"
   ]
 }

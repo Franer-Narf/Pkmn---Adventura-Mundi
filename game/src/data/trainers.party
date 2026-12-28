@@ -31611,4 +31611,573 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_BRICK_BREAK
 - MOVE_GIGA_IMPACT
 
+=== TRAINER_SINNOH_ISOBEL ===
+Name: BLAKE
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_AMBIPOM
+Level: 39
+- MOVE_DOUBLE_HIT
+- MOVE_U_TURN
+- MOVE_SAND_ATTACK
+- MOVE_SCREECH
+
+SPECIES_PORYGON2
+Level: 40
+- MOVE_PSYBEAM
+- MOVE_SIGNAL_BEAM
+- MOVE_CONVERSION_2
+- MOVE_RECOVER
+
+=== TRAINER_SINNOH_DONNY ===
+Name: LAURA
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_TROPIUS
+Level: 42
+- MOVE_AIR_SLASH
+- MOVE_BODY_SLAM
+- MOVE_MAGICAL_LEAF
+- MOVE_SWEET_SCENT
+
+=== TRAINER_SINNOH_TALIA ===
+Name: PHILIP
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MACHOKE
+Level: 40
+
+=== TRAINER_SINNOH_ALLISON ===
+Name: BRADLEY
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNORUNT
+Level: 36
+
+SPECIES_SWINUB
+Level: 36
+
+SPECIES_SNOVER
+Level: 36
+
+=== TRAINER_SINNOH_AARON ===
+Name: GARRETT
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MR_MIME
+Level: 37
+- MOVE_PSYBEAM
+- MOVE_MIMIC
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+
+SPECIES_DUSCLOPS
+Level: 39
+- MOVE_WILL_O_WISP
+- MOVE_SHADOW_PUNCH
+- MOVE_PURSUIT
+- MOVE_CONFUSE_RAY
+
+SPECIES_SCYTHER
+Level: 39
+- MOVE_SLASH
+- MOVE_X_SCISSOR
+- MOVE_QUICK_ATTACK
+- MOVE_FURY_CUTTER
+
+=== TRAINER_SINNOH_PERRY ===
+Name: MARIA
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLDUCK
+Level: 38
+- MOVE_WATER_PULSE
+- MOVE_CONFUSION
+- MOVE_DISABLE
+- MOVE_SCREECH
+
+SPECIES_RAPIDASH
+Level: 39
+- MOVE_FIRE_BLAST
+- MOVE_TAKE_DOWN
+- MOVE_FURY_ATTACK
+- MOVE_WILL_O_WISP
+
+SPECIES_SUDOWOODO
+Level: 38
+- MOVE_ROCK_SLIDE
+- MOVE_LOW_KICK
+- MOVE_FLAIL
+- MOVE_ENDURE
+
+=== TRAINER_SINNOH_HUGH ===
+Name: KAITLYN
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SWINUB
+Level: 36
+
+SPECIES_SNOVER
+Level: 38
+
+=== TRAINER_SINNOH_PHIL ===
+Name: EDWARD
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNEASEL
+Level: 39
+
+=== TRAINER_SINNOH_PRESLEY ===
+Name: ANDREA
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNOVER
+Level: 39
+
+=== TRAINER_SINNOH_COLIN ===
+Name: SHAWN
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNOVER
+Level: 35
+
+SPECIES_SNOVER
+Level: 36
+
+SPECIES_SNOVER
+Level: 37
+
+=== TRAINER_SINNOH_BENNY ===
+Name: LEXIE
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PILOSWINE
+Level: 37
+
+SPECIES_GLACEON
+Level: 37
+
+=== TRAINER_SINNOH_CHESTER ===
+Name: BJORN
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SWINUB
+Level: 36
+
+SPECIES_SNEASEL
+Level: 38
+
+=== TRAINER_SINNOH_ALEX ===
+Name: MADISON
+Class: TRAINER_CLASS_SKIER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNORUNT
+Level: 39
+
+=== TRAINER_SINNOH_BECK ===
+Name: MATTHEW
+Class: TRAINER_CLASS_NINJA_BOY
+Pic: TRAINER_PIC_NINJA_BOY
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLBAT
+Level: 39
+
+=== TRAINER_SINNOH_YASU ===
+Name: ETHAN
+Class: TRAINER_CLASS_NINJA_BOY
+Pic: TRAINER_PIC_NINJA_BOY
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SKORUPI
+Level: 37
+
+SPECIES_GOLBAT
+Level: 37
+
+=== TRAINER_SINNOH_TAKASHI ===
+Name: LUKE
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CROAGUNK
+Level: 37
+
+SPECIES_RIOLU
+Level: 37
+
+SPECIES_MACHOKE
+Level: 37
+
+=== TRAINER_SINNOH_DIANNE ===
+Name: DALTON
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ELECTABUZZ
+Level: 40
+- MOVE_THUNDERBOLT
+- MOVE_SWIFT
+- MOVE_QUICK_ATTACK
+- MOVE_THUNDER_WAVE
+
+SPECIES_MAGMAR
+Level: 40
+- MOVE_FLAMETHROWER
+- MOVE_FAINT_ATTACK
+- MOVE_SMOG
+- MOVE_WILL_O_WISP
+
+=== TRAINER_SINNOH_JANI ===
+Name: OLIVIA
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KIRLIA
+Level: 38
+- MOVE_FUTURE_SIGHT
+- MOVE_PSYCHIC
+- MOVE_MAGICAL_LEAF
+- MOVE_LUCKY_CHANT
+
+SPECIES_SEAKING
+Level: 39
+- MOVE_WATERFALL
+- MOVE_POISON_JAB
+- MOVE_SUPERSONIC
+- MOVE_AQUA_RING
+
+SPECIES_BUNEARY
+Level: 38
+- MOVE_DIZZY_PUNCH
+- MOVE_QUICK_ATTACK
+- MOVE_JUMP_KICK
+- MOVE_SHADOW_BALL
+
+=== TRAINER_SINNOH_KAREN_5 ===
+Name: CANDICE
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Items: ITEM_HYPER_POTION / ITEM_FULL_RESTORE
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_SNEASEL
+Level: 40
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_SLASH
+- MOVE_AERIAL_ACE
+- MOVE_FEINT_ATTACK
+- MOVE_ICE_SHARD
+
+SPECIES_PILOSWINE
+Level: 40
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_AVALANCHE
+- MOVE_STONE_EDGE
+- MOVE_EARTHQUAKE
+- MOVE_HAIL
+
+SPECIES_ABOMASNOW
+Level: 42
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_AVALANCHE
+- MOVE_WOOD_HAMMER
+- MOVE_WATER_PULSE
+- MOVE_FOCUS_BLAST
+
+SPECIES_FROSLASS @ ITEM_SITRUS_BERRY
+Level: 44
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_BLIZZARD
+- MOVE_DOUBLE_TEAM
+- MOVE_SHADOW_BALL
+- MOVE_PSYCHIC
+
+=== TRAINER_SINNOH_ANNA_AND_MEG_1 ===
+Name: ANTON
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GLALIE
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_ICE_BEAM
+- MOVE_CRUNCH
+
+=== TRAINER_SINNOH_ANNA_AND_MEG_2 ===
+Name: SAVANNAH
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNORUNT
+Level: 39
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_ICE_FANG
+- MOVE_CRUNCH
+- MOVE_HAIL
+- MOVE_PROTECT
+
+SPECIES_SNORUNT
+Level: 40
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_ICE_FANG
+- MOVE_CRUNCH
+- MOVE_HAIL
+- MOVE_PROTECT
+
+SPECIES_GLALIE
+Level: 42
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_ICE_FANG
+- MOVE_CRUNCH
+- MOVE_HAIL
+- MOVE_PROTECT
+
+=== TRAINER_SINNOH_ANNA_AND_MEG_3 ===
+Name: ALICIA
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNEASEL
+Level: 40
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_ICY_WIND
+- MOVE_SLASH
+- MOVE_SCREECH
+- MOVE_FEINT_ATTACK
+
+SPECIES_SNEASEL
+Level: 43
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_ICY_WIND
+- MOVE_SLASH
+- MOVE_SCREECH
+- MOVE_FEINT_ATTACK
+
+=== TRAINER_SINNOH_ANNA_AND_MEG_4 ===
+Name: ISAIAH
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PILOSWINE
+Level: 44
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_EARTHQUAKE
+- MOVE_FURY_ATTACK
+- MOVE_ICE_FANG
+- MOVE_ANCIENT_POWER
+
+=== TRAINER_SINNOH_ANNA_AND_MEG_5 ===
+Name: BRENNA
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNEASEL
+Level: 40
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_ICE_SHARD
+- MOVE_SLASH
+- MOVE_FEINT_ATTACK
+- MOVE_QUICK_ATTACK
+
+SPECIES_SNORUNT
+Level: 40
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_ICE_FANG
+- MOVE_CRUNCH
+- MOVE_HAIL
+
+SPECIES_SNOVER
+Level: 41
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_ICE_SHARD
+- MOVE_WOOD_HAMMER
+- MOVE_INGRAIN
+- MOVE_GRASS_WHISTLE
+
+=== TRAINER_SINNOH_MIGUEL_1 ===
+Name: SERGIO
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SNOVER
+Level: 41
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_ICE_SHARD
+- MOVE_SWAGGER
+- MOVE_ICY_WIND
+- MOVE_WOOD_HAMMER
+
+SPECIES_SNEASEL
+Level: 42
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_ICY_WIND
+- MOVE_SLASH
+- MOVE_FEINT_ATTACK
+- MOVE_QUICK_ATTACK
+
+=== TRAINER_SINNOH_KATELYN_5 ===
+Name: CANDICE
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_WALREIN
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+SPECIES_WEAVILE
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_AVALANCHE
+- MOVE_SLASH
+- MOVE_FEINT_ATTACK
+- MOVE_TAUNT
+
+SPECIES_MAMOSWINE
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_AVALANCHE
+- MOVE_ANCIENT_POWER
+- MOVE_EARTHQUAKE
+- MOVE_HAIL
+
+SPECIES_ABOMASNOW
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_AVALANCHE
+- MOVE_WOOD_HAMMER
+- MOVE_GRASS_WHISTLE
+- MOVE_INGRAIN
+
+SPECIES_FROSLASS
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_BLIZZARD
+- MOVE_CONFUSE_RAY
+- MOVE_OMINOUS_WIND
+- MOVE_HAIL
+
+SPECIES_GLACEON @ ITEM_SITRUS_BERRY
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_BLIZZARD
+- MOVE_MIRROR_COAT
+- MOVE_SHADOW_BALL
+- MOVE_WATER_PULSE
+
 /* END tools/sinnoh entrenadores */

@@ -583,6 +583,14 @@
       "y": 43,
       "respawn_map": "MAP_SUNYSHORE_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SUNYSHORE_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SNOWPOINT_CITY",
+      "map": "MAP_SNOWPOINT_CITY",
+      "x": 29,
+      "y": 46,
+      "respawn_map": "MAP_SNOWPOINT_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SNOWPOINT_CITY_NURSE"
     }
   ]
 }

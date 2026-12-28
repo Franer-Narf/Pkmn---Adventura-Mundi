@@ -468,6 +468,9 @@ data/maps/HearthomeCity_WestGate/scripts.inc::HearthomeCity_WestGate_Text_PtNpc3
 data/maps/HotelGrandLake/scripts.inc::HotelGrandLake_Text_PtNpc1_0	This hotel is so romantic…\pI hope a knight on a POKéMON will sweep\nme away for a honeymoon here!$	Qué romántico es este hotel…\pOjalá venga a buscarme un\ncaballero a lomos de un Pokémon.$
 data/maps/HotelGrandLake/scripts.inc::HotelGrandLake_Text_PtNpc2	Ah, hello. You wish to stay a night? Ah,\nbut you’ve no reservations.\pI’m afraid we are totally booked. You\nmay rest a while, if you wish.$	¿Quieres pasar la noche?\nVaya, no tienes reserva.\pEstamos al completo. Si quieres,\npuedes descansar un rato.$
 data/maps/HotelGrandLake/scripts.inc::HotelGrandLake_Text_SNDirector	I’m the game director! I love POKéMON\nand I made a game about them.\pIf you complete the Sinnoh\nPOKéDEX, show it to me! I will\lgive you something special.$	¡Soy el director! Me gustan tanto\nlos Pokémon que hice este juego.\p¡Enséñame tu Pokédex de\nSinnoh cuando la completes!\lTe daré algo especial.$
+data/maps/IcebergRuins/scripts.inc::IcebergRuins_Text_PtSign1	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
+data/maps/IcebergRuins/scripts.inc::IcebergRuins_Text_PtSign2	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
+data/maps/IcebergRuins/scripts.inc::IcebergRuins_Text_PtSign3	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
 data/maps/IronIsland/scripts.inc::IronIsland_EventScript_SNRiley_T1	…You are?\pOK, you’re {PLAYER}. I’m Riley.\pI’m a Trainer, and yes, it is a bit odd\nthat I would be training here.\pAnyway, it’s always nice to meet\nanother Trainer. Here’s a gift.$	¿Tú eres…?\pAh, {PLAYER}. Yo soy Quinoa.\pSoy Entrenador, aunque\nparezca raro verme aquí.\pSiempre es un placer\nconocer a otro Entrenador.$
 data/maps/IronIsland/scripts.inc::IronIsland_EventScript_SNRiley_T2	Riley: That Hidden Machine contains\nthe move Strength.\pTo use it out of battle, you need the\nMine Badge from Canalave Gym.\pI’ll be training inside. You can join me\nif you’d like.$	Quinoa: Esa MO\ncontiene Fuerza.\pPara usarla fuera de combate\nnecesitas la Medalla Mina.\pVoy a entrenarme\ndentro. Ven si quieres.$
 data/maps/IronIsland/scripts.inc::IronIsland_EventScript_SNRiley_T3	Riley: That Hidden Machine contains\nthe move Strength.\pTo use it out of battle, you need the\nBadge from Canalave Gym…\pOh, never mind, you’ve already got the\nMine Badge. My bad.\pI’ll be training inside. You can join me\nif you’d like.$	Quinoa: Esa MO\ncontiene Fuerza.\pPara usarla fuera de combate\nnecesitas la Medalla de Canal.\pAh, ¡ya tienes\nla Medalla Mina!\pEntrenaré dentro.\nVen si quieres.$
@@ -1510,6 +1513,74 @@ data/maps/Route215/scripts.inc::Route215_Text_ScottDefeat	Huff-huff, we-huff los
 data/maps/Route215/scripts.inc::Route215_Text_ScottIntro	Hufff-huff, huff-huff. Want-huff a\nbattle-huff?$	Uf, uf… ¿Quieres…\nuf… combatir?$
 data/maps/Route215/scripts.inc::Route215_Text_ScottPost	Bye-huff now-huff. Huff-huff,\nhuff-huff.$	Adiós… Uf, uf…\nHasta pronto…$
 data/maps/Route215_Access/scripts.inc::Route215_Access_Text_PtNpc1	I wanted to go to CELESTIC TOWN, but\nthere were some POKéMON in the way.\pWho knows why they're there, but\nthey're not budging.$	Iba a Pueblo Caelestis, pero unos\nPokémon bloquean el camino.\pNo sé qué hacen ahí,\npero no se mueven.$
+data/maps/Route216/scripts.inc::Route216_Text_AndreaDefeat	The winds of victory shifted…$	El viento de la victoria ha cambiado…$
+data/maps/Route216/scripts.inc::Route216_Text_AndreaIntro	How do you expect to battle in this\nheavy snow?$	¿Cómo piensas combatir\ncon este frío?$
+data/maps/Route216/scripts.inc::Route216_Text_AndreaPost	It's so cold here, but here you are, so\nfull of energy.\pI guess you kids are made tougher\nthan people my age.$	Con el frío que hace, ¡y\ntú con tanta energía!\pLa juventud de hoy aguanta\nmás que los de mi edad.$
+data/maps/Route216/scripts.inc::Route216_Text_BlakeDefeat	But, how…? Am I weak at battling, too?$	¿Cómo? ¿También se me da mal combatir?$
+data/maps/Route216/scripts.inc::Route216_Text_BlakeIntro	I'm an elite battler, but cold is my\nnemesis!$	Soy de la élite, ¡pero\nmi punto débil es el frío!$
+data/maps/Route216/scripts.inc::Route216_Text_BlakePost	I'd rather be asleep in the lodge's\nbed…\pI can't take this cold…$	Preferiría estar\ndurmiendo en el refugio.\pNo aguanto este frío…$
+data/maps/Route216/scripts.inc::Route216_Text_BradleyDefeat	…I've hit an ice patch!$	¡He pisado una placa de hielo!$
+data/maps/Route216/scripts.inc::Route216_Text_BradleyIntro	I'm skiing right now, but OK. As we\nSkiers say, “Spur thing!”$	Estoy esquiando, pero\nvale. ¡Acepto tu reto!$
+data/maps/Route216/scripts.inc::Route216_Text_BradleyPost	I quite enjoyed that battle! Let us\nmeet again. Slalom!$	¡Qué combate tan divertido!\nRepitámoslo otro día.$
+data/maps/Route216/scripts.inc::Route216_Text_EdwardDefeat	I never expected you to be an\nexpert…$	¡No imaginaba que fueras\nde nivel experto!$
+data/maps/Route216/scripts.inc::Route216_Text_EdwardIntro	Are you a novice? Or around midlevel?$	¿Qué nivel tienes al esquiar?$
+data/maps/Route216/scripts.inc::Route216_Text_EdwardPost	You know how to play your POKéMON\nwith an edge!$	Sabes sacar partido\na tus Pokémon.$
+data/maps/Route216/scripts.inc::Route216_Text_GarrettDefeat	Good job! That was an excellent\nbattle.$	¡Buen trabajo! ¡Qué\ncombate tan bueno!$
+data/maps/Route216/scripts.inc::Route216_Text_GarrettIntro	I always play for keeps! This isn't\npractice!$	¡Siempre voy a por\ntodas! ¡Esto va en serio!$
+data/maps/Route216/scripts.inc::Route216_Text_GarrettPost	If you don't play for keeps, you'll\nlose battles you should be dominating.$	Si no vas a por\ntodas, no ganas.$
+data/maps/Route216/scripts.inc::Route216_Text_KaitlynDefeat	Snivel…$	Snif…$
+data/maps/Route216/scripts.inc::Route216_Text_KaitlynIntro	The fun things about winter! One,\nskiing! Two, POKéMON!$	¡Lo mejor del invierno! ¡Uno,\nel esquí! ¡Dos, los Pokémon!$
+data/maps/Route216/scripts.inc::Route216_Text_KaitlynPost	If it was skiing, I wouldn't lose. I\nshould go ski with my POKéMON…$	Si estuviéramos\nesquiando, no perdería.$
+data/maps/Route216/scripts.inc::Route216_Text_LauraDefeat	Hunh?!$	¡¿Eh?!$
+data/maps/Route216/scripts.inc::Route216_Text_LauraIntro	I'm fully kitted up and equipped!\nAnytime will be fine!$	¡Llevo todo el\nequipo necesario!$
+data/maps/Route216/scripts.inc::Route216_Text_LauraPost	Perhaps I should maybe change into a\nmore comfy outfit…$	Quizá me convenga\nponerme algo más cómodo…$
+data/maps/Route216/scripts.inc::Route216_Text_MariaDefeat	Oh, yeah? Eat snowball, punk!$	¿Ah, sí? ¡Pues toma bolazo de nieve!$
+data/maps/Route216/scripts.inc::Route216_Text_MariaIntro	To be ready to answer any call! To be\nready to accept any challenge!\pThat is the way of a Trainer!$	¡Hay que estar siempre a punto\npara responder a un reto!\p¡Así vive un Entrenador!$
+data/maps/Route216/scripts.inc::Route216_Text_MariaPost	You can make all the preparations in\nthe world, but if it doesn't work, it\ldoesn't work.$	Puedes prepararte\ntodo lo que quieras,\lpero a veces sale mal.$
+data/maps/Route216/scripts.inc::Route216_Text_PhilipDefeat	Huh? It's over, you say?$	¿Cómo? ¿Dices que ya se ha acabado?$
+data/maps/Route216/scripts.inc::Route216_Text_PhilipIntro	I can withstand this cold. That means\nI can take any kind of attack!$	¡Aguanto este frío!\nEso me hace fuerte.$
+data/maps/Route216/scripts.inc::Route216_Text_PhilipPost	Oh, gosh, this is bad! I think I'm\nlosing feeling all over my body!$	¡Ay, qué mal! ¡Se me está\nquedando el cuerpo entumecido!$
+data/maps/Route216/scripts.inc::Route216_Text_PtSign1	Rt. 216 MT. CORONET$	Ruta 216. Monte Corona$
+data/maps/Route216/scripts.inc::Route216_Text_PtSign2	Snowbound Lodge A Warm Bed and Little\nElse$	Refugio Nevado. Una cama\ncalentita te espera.$
+data/maps/Route216_House/scripts.inc::Route216_House_Text_PtNpc1	Yahoo! This lodge’s seen better days,\nbut relax, make yourself at home!$	¡Hola! El refugio ha visto días\nmejores, pero ponte a gusto.$
+data/maps/Route216_House/scripts.inc::Route216_House_Text_PtNpc2_0	I don’t have Thick Fat like some\nPOKéMON.\pThat’s why I’m bundled up in layers of\nthick clothes.\pIncidentally, do you know what the\nability Thick Fat does?\pIt halves the damage taken from Ice-\nand Fire-type moves.$	Yo no tengo Sebo como\nalgunos Pokémon.\pPor eso llevo tantas\ncapas de ropa.\pPor cierto, ¿sabes qué\nhace la habilidad Sebo?\pReduce a la mitad el daño de\nlos ataques de Hielo y Fuego.$
+data/maps/Route216_House/scripts.inc::Route216_House_Text_SNBed	It’s a bed… Want to take a rest?$	Una cama… ¿Quieres descansar?$
+data/maps/Route216_House/scripts.inc::Route216_House_Text_SNRested	You and your POKéMON are fully rested!$	¡Ya habéis descansado todos!$
+data/maps/Route217/scripts.inc::Route217_EventScript_SNIceRock_Text	The boulder is encrusted with ice. It is\nbone chilling to touch.$	La roca está cubierta de hielo.\nEl frío cala hasta los huesos.$
+data/maps/Route217/scripts.inc::Route217_EventScript_SNMaylene_T1	Maylene: Oh, {PLAYER}!$	Brega: ¡Oh, {PLAYER}!$
+data/maps/Route217/scripts.inc::Route217_EventScript_SNMaylene_T2	Um, are you maybe on your way to\nSnowpoint City?\pThat’s where I’m going, too.\pIf I use Fly, I can get there instantly,\nbut I’m walking for my training.\pI have no problem with this.\pI’m used to the cold because I go\nbarefoot and lightly dressed.\p…Achoo!\pOh, that was nothing. Really, I’m not\ncold at all.\pI’ll be going now. Please take care!$	Oye, ¿vas a Ciudad\nPuntaneva?\pYo también voy allí.\pCon Vuelo llegaría enseguida,\npero voy a pie para entrenarme.\pNo me cuesta nada.\pComo voy descalza y con poca ropa,\nestoy acostumbrada al frío.\p¡Achís!\pEso no ha sido nada. De\nverdad, no tengo frío.\pMe voy ya. ¡Cuídate!$
+data/maps/Route217/scripts.inc::Route217_Text_BjornDefeat	I got a good taste of your power!$	¡Ya he probado tu fuerza!$
+data/maps/Route217/scripts.inc::Route217_Text_BjornIntro	We Skiers feel Mother Nature through\nthe soles of our feet!$	Los esquiadores sentimos la\nnaturaleza a través de los esquís.$
+data/maps/Route217/scripts.inc::Route217_Text_BjornPost	Trainers get an appreciation of life\nthrough POKéMON. At least I think so.$	Gracias a los Pokémon apreciamos\nmás la vida. O eso creo.$
+data/maps/Route217/scripts.inc::Route217_Text_DaltonDefeat	Your heart burns as hot as mine!$	¡Tu corazón arde tanto como el mío!$
+data/maps/Route217/scripts.inc::Route217_Text_DaltonIntro	This cold is but nothing compared to\nthe fire that burns in my heart!$	¡Este frío no es nada comparado\ncon el fuego de mi corazón!$
+data/maps/Route217/scripts.inc::Route217_Text_DaltonPost	The weather clears up sometimes. The\nview is breathtaking then.$	A veces despeja. Entonces\nlas vistas son increíbles.$
+data/maps/Route217/scripts.inc::Route217_Text_EthanDefeat	I'm not much of a ninja either way…$	Tampoco soy gran cosa como ninja…$
+data/maps/Route217/scripts.inc::Route217_Text_EthanIntro	There are several clans of ninjas. Are\nyou from the Iga clan? Or Kouga?$	Hay varios clanes ninja.\n¿Eres del clan Iga o del Koga?$
+data/maps/Route217/scripts.inc::Route217_Text_EthanPost	I wonder why everyone stops being a\nninja when they grow up?$	¿Por qué todo el mundo deja\nde ser ninja al crecer?$
+data/maps/Route217/scripts.inc::Route217_Text_LexieDefeat	Hunh, what…? I repeat, hunh, what…?$	¿Eh? ¿Qué? Repito, ¿eh? ¿Qué?$
+data/maps/Route217/scripts.inc::Route217_Text_LexieIntro	I've been skiing with POKéMON since I\nwas just five years old.$	Esquío con Pokémon\ndesde que era peque.$
+data/maps/Route217/scripts.inc::Route217_Text_LexiePost	The scenery doesn't change very much\naround here. Don't go getting lost!$	Aquí el paisaje apenas\ncambia. ¡No te pierdas!$
+data/maps/Route217/scripts.inc::Route217_Text_LukeDefeat	Achoo!$	¡Achís!$
+data/maps/Route217/scripts.inc::Route217_Text_LukeIntro	I dress light wherever I go. Hiyah!$	¡Siempre voy sin abrigo!$
+data/maps/Route217/scripts.inc::Route217_Text_LukePost	Maybe I'll dress warm and come back.\nHiyah!$	Igual me abrigo\ny vuelvo…$
+data/maps/Route217/scripts.inc::Route217_Text_MadisonDefeat	The conditions weren't very good.$	Las condiciones no eran muy buenas.$
+data/maps/Route217/scripts.inc::Route217_Text_MadisonIntro	Rainy days make me feel blue…\pBut the instant it starts to snow, I'm\nas happy as can be!$	Los días de lluvia me entristecen…\p¡Pero en cuanto empieza\na nevar me animo!$
+data/maps/Route217/scripts.inc::Route217_Text_MadisonPost	Can any of your POKéMON use that\nhidden move to climb cliffs?$	¿Alguno de tus Pokémon sabe\ntrepar por acantilados?$
+data/maps/Route217/scripts.inc::Route217_Text_MatthewDefeat	You also saw through my weak spots…$	Has visto mis puntos débiles…$
+data/maps/Route217/scripts.inc::Route217_Text_MatthewIntro	Poof!\pYou've got a good eye spotting me!$	¡Puf!\p¡Qué vista tienes para descubrirme!$
+data/maps/Route217/scripts.inc::Route217_Text_MatthewPost	I'll play with my POKéMON--even in a\nblizzard!$	¡Jugaré con mis Pokémon\nhasta en plena ventisca!$
+data/maps/Route217/scripts.inc::Route217_Text_OliviaDefeat	Whew… You are alive, aren't you?$	Uf… Estás con vida, ¿verdad?$
+data/maps/Route217/scripts.inc::Route217_Text_OliviaIntro	Wh-what is it? P-POKéMON battle?!$	¿Q… qué pasa? ¿Un c… combate Pokémon?$
+data/maps/Route217/scripts.inc::Route217_Text_OliviaPost	Snow muffles every sound up\nhere. It can get a little\leerie when you walk home alone.$	La nieve amortigua los sonidos.\nA veces da un poco de miedo\lvolver a casa en soledad.$
+data/maps/Route217/scripts.inc::Route217_Text_PtNpc1_0	I’m using the Dowsing Machine on my\nPOKéNAV.\pI’m looking for things buried under the\nsnow.$	Estoy usando el\nZahorí del PokéNav.\pBusco cosas\nenterradas en la nieve.$
+data/maps/Route217/scripts.inc::Route217_Text_PtSign1	Rt. 217 LAKE ACUITY$	Ruta 217. Lago Agudeza$
+data/maps/Route217/scripts.inc::Route217_Text_ShawnDefeat	I don't believe it… My techniques\nwere rebuffed…$	No me lo creo…\nMis técnicas…$
+data/maps/Route217/scripts.inc::Route217_Text_ShawnIntro	I'll show you the techniques I had\ndrummed into me at ski school!$	¡Te enseñaré las técnicas que\naprendí en la escuela de esquí!$
+data/maps/Route217/scripts.inc::Route217_Text_ShawnPost	Maybe I should've studied at the\nTrainers' school instead…$	Quizá debí ir a la Escuela\nde Entrenadores…$
+data/maps/Route217_House1/scripts.inc::Route217_House1_Text_PtNpc1	…The Spell Tag… It intensifies\nGhost-type moves…\pMay it serve you well…$	El Hechizo… Potencia los\nmovimientos de tipo Fantasma…\pEspero que te sea útil…$
+data/maps/Route217_House2/scripts.inc::Route217_House2_Text_PtNpc1_1	I found that Never-Melt\nIce under the snow, too.\pI'm no expert, but it looks like\nit's been there a long time.\pIt stays frozen even\ninside my warm cabin.$	También encontré ese\nAntiderretir bajo la nieve.\pNo soy experto, pero parece\nque llevaba mucho tiempo ahí.\pSigue helado hasta\nal calor de mi cabaña.$
+data/maps/Route217_House2/scripts.inc::Route217_House2_Text_PtNpc1_2	While I was fighting my way through the\nblizzard, I found this under the snow.\pI have no use for it, though.\nYou can have it, my friend.$	Encontré esto bajo la\nnieve en plena ventisca.\pA mí no me sirve.\nQuédatelo.$
 data/maps/Route218/scripts.inc::Route218_Text_LucDefeat	Can't catch a fish! Can't catch a\nbreak!$	¡Ni pesco un pez ni\nconsigo una victoria!$
 data/maps/Route218/scripts.inc::Route218_Text_LucIntro	Yeah, yeah… Nothing's biting!$	Sí, sí… ¡Aquí no pica nada!$
 data/maps/Route218/scripts.inc::Route218_Text_LucPost	I was counting on strength in\nnumbers, but…\pPacking it in and going home sounds\ngood at a time like this…$	Confiaba en la\nfuerza del número.\pSerá mejor recoger\ny volver a casa.$
@@ -1641,6 +1712,90 @@ data/maps/SandgemTown_PokemonCenter_1F/scripts.inc::SandgemTown_PokemonCenter_1F
 data/maps/SandgemTown_PokemonCenter_1F/scripts.inc::SandgemTown_PokemonCenter_1F_Text_PtNpc3	Trainers from all over gather\nat the Pokémon Center.\pThere's always someone\nhere to talk to!$	En el Centro Pokémon coinciden\nEntrenadores de todas partes.\p¡Aquí siempre encuentras\na alguien con quien charlar!$
 data/maps/SandgemTown_RivalHouse_F1/scripts.inc::SandgemTown_RivalHouse_F1_Text_PtNpc2	I'm going to be a POKéMON\nresearcher when I grow up, just\llike my big sibling!$	¡De mayor quiero investigar\na los Pokémon, como\lhacen en mi familia!$
 data/maps/SandgemTown_RivalHouse_F1/scripts.inc::SandgemTown_RivalHouse_F1_Text_SNSwarm1	Oh, hi, {PLAYER}!\pThere was news on TV saying there is a\nmassive outbreak of POKéMON!\pThat’d be great for filling up your\nPOKéDEX!$	¡Hola, {PLAYER}!\p¡Acaban de anunciar una aparición\nmasiva de Pokémon en la tele!\p¡Te vendría de perlas para\ncompletar la Pokédex!$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_EventScript_SNPtSNOWPOINTNPCM_Text	You can see the temple from\nall over Snowpoint City.\pIts stone walls stand\nout against the snow.\pI'd love to take a look inside\nthe Snowpoint Temple.\pBut only very strong\nTrainers are allowed in.$	El templo se ve desde\ntodo Ciudad Puntaneva.\pSus muros de piedra\ndestacan contra la nieve.\pMe gustaría visitar\nel Templo Puntaneva.\pPero solo dejan entrar a\nEntrenadores muy fuertes.$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_GreatTrainer	A great Trainer recognized by the\nPOKéMON League…\pI look forward to carrying someone like\nthat on this ship!$	Un gran Entrenador reconocido\npor la Liga Pokémon…\p¡Qué ganas de llevar\na alguien así en mi barco!$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_LetsSetSail	Aye, aye, then! Let’s set sail!$	¡A la orden! ¡Zarpamos!$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_PtNpc1	There is nothing exceptional here.\nThat makes SNOWPOINT unique.\pThere's nothing exceptional about me.\nThat's what makes me stand out!$	Aquí no hay nada especial. Eso\nhace única a Ciudad Puntaneva.\pYo tampoco tengo nada\nespecial. ¡Por eso destaco!$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_PtNpc2_0	Brrr… This snowbound town is always\nfreezing cold.\pBut the spirits of the Trainers and\ntheir POKéMON burn hot and bright.\pEspecially the Gym Leader.$	Brrr… En esta ciudad nevada\nsiempre hace un frío terrible.\pPero los Entrenadores y sus Pokémon\ntienen un espíritu ardiente.\pSobre todo la Líder.$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_PtNpc3_0	Your scarf looks nice and warm. I wish I\nhad one like it.$	Tu bufanda parece muy\ncalentita. Qué envidia…$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_PtNpc4	Only the chosen may enter the\nSnowpoint Temple.\pI’m sorry, but you will have to leave.$	Solo los elegidos pueden entrar\nen el Templo Puntaneva.\pLo siento, tendrás que marcharte.$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_PtNpc5_0	Candice is teaching me about POKéMON.\pShe says I have to start by making\nfriends with POKéMON.$	Inverna me enseña sobre Pokémon.\pDice que primero tengo\nque hacerme su amigo.$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_PtSign1	SNOWPOINT CITY City of Snow$	Ciudad Puntaneva. Ciudad de nieve.$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_PtSign2	SNOWPOINT CITY POKéMON Gym Leader:\nCANDICE The Diamond Dust Girl!$	Gimnasio de Ciudad Puntaneva.\nLíder, Inverna. ¡Brilla como la nieve!$
+data/maps/SnowpointCity/scripts.inc::SnowpointCity_Text_SailToBattleZone	What is it? Do you want to sail to the\nFight Area?$	¿Qué pasa? ¿Quieres navegar\nhasta la Zona de Combate?$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_EventScript_SNRematch_After	That was a great battle! Come back\nanytime for another match!$	¡Qué gran combate!\n¡Vuelve cuando quieras!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_EventScript_SNRematch_Ask	Candice: You became the Champion!\nWelcome back!\pI’ve been training even harder since\nour last battle.\pWill you battle me again?$	Inverna: ¡Has ganado la\nLiga! ¡Qué alegría verte!\pDesde nuestro combate me\nhe entrenado aún más.\p¿Volvemos a combatir?$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_EventScript_SNRematch_Defeat	Amazing… You really are the Champion!$	Increíble… ¡Con razón ganaste la Liga!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_EventScript_SNRematch_Go	Then I won’t hold back this time!$	¡Esta vez iré a por todas!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_EventScript_SNRematch_NoT	Come back whenever you’re ready!$	¡Vuelve cuando quieras combatir!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_ExplainBadge	That Icicle Badge I just gave you?\pBecause you have it, you can use the\nhidden move Rock Climb anytime, even\pwhen you’re not in a battle.\pOh, and take this, too.$	¿Ves la Medalla Carámbano?\pCon ella puedes usar Treparrocas\nen cualquier momento, incluso\pfuera de combate.\p¡Toma esto también!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_ExplainTM	TM72 contains the move AVALANCHE.\pIf the user takes damage, the move’s\npower is doubled!\pCan you imagine what sort of focus\nyou’d need to pull it off?$	La MT72 contiene Alud.\pSi el usuario recibe daño,\nla potencia se duplica.\p¡Imagínate cuánta\nconcentración hace falta!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_LeaderDefeat	Wow! You’re great! You’ve earned my\nrespect!\pI think your focus and will bowled us\nover totally.\pOh, that’s right! I’m supposed to give\nyou this!$	¡Guau! ¡Te has\nganado mi respeto!\pTu concentración y tu\nvoluntad nos han arrollado.\p¡Ah, sí! Tengo que\ndarte tu Medalla.$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_LeaderIntro	You want to challenge Candice?\pSure thing! I was waiting for someone\ntough!\pBut I should tell you, I’m tough\nbecause I know how to focus.\pPOKéMON, fashion, romance… It’s all\nabout focus!\pI’ll show you just what I mean. Get\nready to lose!$	¿Quieres retar a Inverna?\p¡Sí! ¡Esperaba\na alguien fuerte!\pTe advierto que soy fuerte\nporque sé concentrarme.\pPokémon, moda, amor…\n¡Todo es concentración!\pTe enseñaré a qué me refiero.\n¡Prepárate para perder!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_LeaderPostBattle	Do you think I should try to act more\nlike an Ice-type Gym Leader?\pLike, do you think I should be more cool\nand distant?\pThat sort of thing I have trouble with.$	¿Crees que debería comportarme\nmás como una Líder de tipo Hielo?\p¿Ser más fría\ny distante?\pEso me cuesta mucho.$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_PtGymGuide	Hey, there! How’s it going,\nChamp?\pI’m the Gym guide! I help out Trainers\nwho come to challenge the Gym Leader.$	¡Hola! ¿Qué tal?\n¡Vaya visita!\pSoy el guía del Gimnasio.\nAyudo a los aspirantes.$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_PtGymGuideAfter	Oh! {PLAYER}! You’ve beaten the Gym\nLeader!\pYou were more focused than her, and\nyour POKéMON picked up on it!$	¡{PLAYER}! ¡Has\nvencido a la Líder!\p¡Has ganado gracias\na tu concentración!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_PtGymStatueWon	Snowpoint City POKéMON Gym\nLeader: Candice\pCertified Trainers:\n{PLAYER}$	Gimnasio Pokémon de Ciudad Puntaneva\nLíder: Inverna\pEntrenadores certificados:\n{PLAYER}$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_ReceivedBadge	{PLAYER} received the Icicle Badge\nfrom Candice.$	¡{PLAYER} ha recibido la\nMedalla Carámbano de Inverna!$
+data/maps/SnowpointCity_Gym_1F/scripts.inc::SnowpointCity_Gym_1F_Text_SNGuideInfo	Let me tell you about this Gym!\pThe Gym Leader is CANDICE, the Diamond\nDust Girl, who is all about focus!\pShe uses Ice-type POKéMON like\nSNEASEL, PILOSWINE, ABOMASNOW and\lFROSLASS.\pIce types are weak to Fire, Fighting,\nRock and Steel moves!\pThe floor is thin ice. It cracks when\nyou walk on it, and if you step on a\lcracked tile you fall through!\pStep on every ice tile of a room once\nto open the stairs up. If you fall, you\lland in the basement with her Trainers.$	¡Te hablaré del Gimnasio!\pLa Líder es Inverna, la reina\nde la concentración.\pUsa Pokémon de tipo Hielo\ncomo Sneasel, Piloswine,\lAbomasnow y Froslass.\p¡Son débiles ante Fuego,\nLucha, Roca y Acero!\pEl hielo del suelo se\nagrieta al pisarlo. ¡Si\lpisas una grieta, te caes!\pPisa cada baldosa una sola\nvez para abrir la escalera.\lSi caes, acabarás en el sótano.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_AliciaDefeat	That’s right. A good Trainer will win, no\nmatter what the situation may be.$	Es verdad. Un buen Entrenador\nsiempre encuentra cómo ganar.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_AliciaIntro	Are you feeling all run-down?\pBut a good Trainer is one who wins no\nmatter the situation!$	¿Te fallan las fuerzas?\pUn buen Entrenador gana en\ncualquier circunstancia.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_AliciaPost	The Trainer’s feelings… The POKéMON’s\nfeelings…\pIf they are one and the same, you will\nnever lose.$	Los sentimientos del Entrenador\ny los de sus Pokémon…\pSi coinciden,\nganarás.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_AntonDefeat	What’s with your toughness?!$	¿De dónde sacas tanta fuerza?$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_AntonIntro	We spend all our time battling in the\nblizzards of Snowpoint City.\pWe’ll show you how it’s toughened us\nup!$	Nos pasamos el día\ncombatiendo en el frío.\p¡Verás cómo\nnos ha curtido!$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_AntonPost	You’ve battled all over, you say? That\nmakes you tough, perhaps.$	¿Has combatido por toda\nla región? Eso lo explica.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_BrennaDefeat	I can’t believe how tough you are!$	¡No me creo que seas tan fuerte!$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_BrennaIntro	I’ve only been involved with POKéMON\nfor a short time.\pI managed to get this far because\nskilled friends toughened me up!$	Llevo poco tiempo\nentrenando Pokémon.\p¡He llegado aquí gracias a mis\namigos, que me han entrenado!$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_BrennaPost	If you have wonderful friends, there is\nno limit to how far you can go.$	Con buenos amigos no\nhay nada imposible.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_IsaiahDefeat	You weren’t even fazed…$	Ni te has inmutado…$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_IsaiahIntro	My willpower was shaped and tempered\nby howling blizzards.\pI’ll bring it to bear on you!$	He templado mi\nvoluntad en el frío.\p¡Ahora la pondré a prueba contra ti!$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_IsaiahPost	I’ve battled countless Trainers and\nmany more POKéMON still.\pMy spirit has been hardened from all\nthe battles I have fought.$	He combatido contra\nincontables Entrenadores.\pEso ha fortalecido\nmi espíritu.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_SavannahDefeat	You were surprisingly cool… At least I\nhave my warm boots.$	Has mantenido la calma…\nAl menos en combate.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_SavannahIntro	Is the Gym’s trick floor making you a\nlittle hot under the collar?\pIf you can’t maintain your cool in\nbattle, you’ll freeze up.$	¿Te saca de quicio\nel suelo del Gimnasio?\pSi no mantienes la cabeza\nfría, te bloquearás.$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_SavannahPost	Your POKéMON look so hot in battle. So\nhot, they’re cool! Hahah!$	¡Tus Pokémon están\nque arden en combate!$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_SergioDefeat	This result… …It’s cold. Bitter cold.$	Este resultado… Es frío. Gélido…$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_SergioIntro	…It’s t-too cold. I can’t even feel my\nt-tongue.$	Hace t… tanto frío\nque ni siento los dedos…$
+data/maps/SnowpointCity_Gym_B1F/scripts.inc::SnowpointCity_Gym_B1F_Text_SergioPost	Up there, the ice cracks with every\nstep.\pCross each tile only once, or you’ll end\nup down here with us again!$	Arriba, el hielo se\nagrieta a cada paso.\p¡Pisa cada baldosa solo una\nvez o volverás a caer aquí!$
+data/maps/SnowpointCity_House1/scripts.inc::SnowpointCity_House1_EventScript_SNTradeGaspar_Ask	Do you have a {STR_VAR_1}? Would you\ntrade it for my {STR_VAR_2}?$	¿Tienes un {STR_VAR_1}? ¿Me\nlo cambias por mi {STR_VAR_2}?$
+data/maps/SnowpointCity_House1/scripts.inc::SnowpointCity_House1_EventScript_SNTradeGaspar_DoneT	Our POKéMON are getting along great\nwith their new Trainers, don’t you\lthink?$	Nuestros Pokémon se llevan\nbien con sus nuevos\lEntrenadores, ¿verdad?$
+data/maps/SnowpointCity_House1/scripts.inc::SnowpointCity_House1_EventScript_SNTradeGaspar_NoT	Oh… That’s too bad.$	Vaya… Qué pena.$
+data/maps/SnowpointCity_House1/scripts.inc::SnowpointCity_House1_EventScript_SNTradeGaspar_Thanks	Thank you! Please take good care of my\nPOKéMON!$	¡Gracias! ¡Cuida\nbien de mi Pokémon!$
+data/maps/SnowpointCity_House1/scripts.inc::SnowpointCity_House1_EventScript_SNTradeGaspar_WrongT	That’s not a {STR_VAR_1}…$	Eso no es un {STR_VAR_1}…$
+data/maps/SnowpointCity_House1/scripts.inc::SnowpointCity_House1_Text_PtNpc2	Thanks to POKéMON, we got to be\nfriends, didn’t we?$	Nos hicimos amigos gracias\na los Pokémon, ¿verdad?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_ByeT	Come back whenever you have Shards to\nshare!$	Vuelve cuando\ntengas más Partes.$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C0	SNORE costs 2 Red, 4 Yellow, 2 Green\nShards. Is that all right?$	Ronquido. Partes, 2 rojas, 4\namarillas, 2 verdes. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C1	SPITE costs 8 Yellow Shards. Is that\nall right?$	Rencor. Partes, 8\namarillas. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C2	HELPING HAND costs 2 Red, 4 Yellow, 2\nGreen Shards. Is that all right?$	Refuerzo. Partes, 2 rojas, 4\namarillas, 2 verdes. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C3	SYNTHESIS costs 2 Yellow, 6 Green\nShards. Is that all right?$	Síntesis. Partes, 2 amarillas,\n6 verdes. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C4	MAGNET RISE costs 2 Blue, 4 Yellow, 2\nGreen Shards. Is that all right?$	Levitón. Partes, 2 azules, 4\namarillas, 2 verdes. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C5	LAST RESORT costs 8 Green Shards. Is\nthat all right?$	Última Baza. Partes,\n8 verdes. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C6	SWIFT costs 2 Blue, 2 Yellow, 4 Green\nShards. Is that all right?$	Rapidez. Partes, 2 azules, 2\namarillas, 4 verdes. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_C7	UPROAR costs 6 Yellow, 2 Green Shards.\nIs that all right?$	Alboroto. Partes, 6 amarillas,\n2 verdes. ¿Aceptas?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_Cancel	CANCEL$	Salir$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_Done	There! Your POKéMON learned the move.\nThank you for the Shards!$	¡Listo! ¡Tu Pokémon ha\naprendido el movimiento!$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_Hello	If you'd share your colored\nShards with me, I can teach\lyour POKéMON some moves. Would\lyou like me to teach a move?$	Si me das Partes de\ncolores, puedo enseñar\lmovimientos a tus\lPokémon. ¿Les enseño uno?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N0	SNORE$	Ronquido$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N1	SPITE$	Rencor$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N2	HELPING HAND$	Refuerzo$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N3	SYNTHESIS$	Síntesis$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N4	MAGNET RISE$	Levitón$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N5	LAST RESORT$	Última Baza$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N6	SWIFT$	Rapidez$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_N7	UPROAR$	Alboroto$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_PoorT	You don’t have enough Shards for that\nmove.$	No tienes suficientes\nPartes para ese movimiento.$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_Which	Which move should I teach?$	¿Qué movimiento enseño?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_EventScript_SNShardTutor_WhichMon	Which POKéMON should learn it?$	¿Qué Pokémon lo aprenderá?$
+data/maps/SnowpointCity_House2/scripts.inc::SnowpointCity_House2_Text_PtNpc1	I hope you’ll use trendy sayings in a\ntrendy way.$	Espero que uses esas\nfrases con mucho estilo.$
+data/maps/SnowpointCity_Mart/scripts.inc::SnowpointCity_Mart_Text_PtNpc1_0	I’m using Technical Machines to teach\nmoves to my POKéMON.\pI’m trying for different mixes of moves\nin different types.\pIt’s for when I go up against the Elite\nFour of the POKéMON League.\pThey say the Elite Four are tougher\nthan any Gym Leader by far.$	Uso las MT para enseñar\nmovimientos a mis Pokémon.\pPruebo distintas\ncombinaciones.\pEs para cuando me\nenfrente al Alto Mando.\pDicen que son más\nfuertes que los Líderes.$
+data/maps/SnowpointCity_Mart/scripts.inc::SnowpointCity_Mart_Text_PtNpc2_0	If your POKéMON gets frozen, it will\nthaw out after a while.\pBut if I were you, I’d keep some Ice\nHeals around.$	Si tu Pokémon se congela,\nal rato se descongelará.\pPero yo llevaría algún\nAntihielo por si acaso.$
+data/maps/SnowpointCity_PokemonCenter_1F/scripts.inc::SnowpointCity_PokemonCenter_1F_Text_PtNpc1_0	You know how there are many Ice-type\nPOKéMON around Snowpoint City?\pI wonder if they also live in the\ntemple?$	Aquí hay muchos\nPokémon de tipo Hielo.\p¿Vivirán también\nen el templo?$
+data/maps/SnowpointCity_PokemonCenter_1F/scripts.inc::SnowpointCity_PokemonCenter_1F_Text_PtNpc2_0	Sound gets swallowed up by the snow.\nThat’s why it’s very quiet here.$	La nieve absorbe los\nsonidos. Qué silencio…$
+data/maps/SnowpointCity_PokemonCenter_1F/scripts.inc::SnowpointCity_PokemonCenter_1F_Text_PtNpc3_0	PSYDUCK: Gaga guwawa!$	Psyduck: ¡Gaga guauá!$
+data/maps/SnowpointCity_PokemonCenter_1F/scripts.inc::SnowpointCity_PokemonCenter_1F_Text_PtNpc4	Maylene: Oh! That’s the Icicle Badge!\nYou must have beaten Candice.\pWith that Badge, aren’t you allowed to\nuse the hidden move Rock Climb?\pRock Climb can be learned by Rock-type\nor Fighting-type POKéMON, I think.$	Brega: ¡La Medalla Carámbano!\nHas vencido a Inverna.\p¿Ya puedes usar Treparrocas\ncon esa Medalla?\pCreo que lo aprenden Pokémon\nde tipo Roca o Lucha.$
+data/maps/SnowpointCity_PokemonCenter_1F/scripts.inc::SnowpointCity_PokemonCenter_1F_Text_SNMayleneBefore	Maylene: Brrr…\pOh, hi, {PLAYER}! Are you taking the Gym\nchallenge now?\pI'll see Candice soon, but\nI need to warm up first.\pOh, you should know that Candice is a\nuser of Ice-type POKéMON.\pI really admire Candice. She’s so\nstudious.\pShe wanted to practice against me to\nlearn about the Fighting type.\pIt’s because the Ice type matches up\nbadly against the Fighting type.$	Brega: Brrr…\p¡Hola, {PLAYER}! ¿Vas\na retar a la Líder?\pQuiero ver a Inverna, pero antes\ntengo que entrar en calor.\pInverna usa Pokémon\nde tipo Hielo.\pLa admiro mucho. Siempre\nestá estudiando.\pQuería practicar conmigo para\naprender sobre el tipo Lucha.\pEs que el tipo Hielo es\ndébil ante el tipo Lucha.$
+data/maps/SnowpointTemple_1F/scripts.inc::SnowpointTemple_1F_Text_PtSign1	It’s a statue of a POKéMON. One can\nsense its power.$	Una estatua de un Pokémon.\nPercibes su poder.$
+data/maps/SnowpointTemple_1F/scripts.inc::SnowpointTemple_1F_Text_PtSign2	It’s a statue of a POKéMON. One can\nsense its power.$	Una estatua de un Pokémon.\nPercibes su poder.$
+data/maps/SnowpointTemple_1F/scripts.inc::SnowpointTemple_1F_Text_PtSign3	It’s a statue of a POKéMON. One can\nsense its power.$	Una estatua de un Pokémon.\nPercibes su poder.$
 data/maps/SolaceonRuins_ManiacTunnelRoom/scripts.inc::SolaceonRuins_ManiacTunnelRoom_Text_PtSign1	?!$	¡¿?!$
 data/maps/SolaceonRuins_ManiacTunnelRoom/scripts.inc::SolaceonRuins_ManiacTunnelRoom_Text_PtSign2	?!$	¡¿?!$
 data/maps/SolaceonRuins_ManiacTunnelRoom/scripts.inc::SolaceonRuins_ManiacTunnelRoom_Text_PtSign3	?!$	¡¿?!$
@@ -2059,16 +2214,24 @@ src/data/trade.h::sIngameTrades[INGAME_TRADE_GASPAR].nickname	GASPAR	GASPAR
 src/data/trade.h::sIngameTrades[INGAME_TRADE_GASPAR].otName	MINDY	MINDY
 src/data/trade.h::sIngameTrades[INGAME_TRADE_KAZZA].nickname	KAZZA	KAZZA
 src/data/trade.h::sIngameTrades[INGAME_TRADE_KAZZA].otName	HILARY	HILARIA
+src/data/trainers.party::TRAINER_SINNOH_AARON	GARRETT	GARRETT
 src/data/trainers.party::TRAINER_SINNOH_AISHA	BLYTHE	BLYTHE
 src/data/trainers.party::TRAINER_SINNOH_ALBERT	ALEXANDER	ALEXANDER
 src/data/trainers.party::TRAINER_SINNOH_ALBERTO	SAMANTHA	SAMANTHA
+src/data/trainers.party::TRAINER_SINNOH_ALEX	MADISON	MADISON
 src/data/trainers.party::TRAINER_SINNOH_ALEXIA	GARDENIA	GARDENIA
 src/data/trainers.party::TRAINER_SINNOH_ALEXIS	SHAUN	SHAUN
 src/data/trainers.party::TRAINER_SINNOH_ALICE	CLAIRE	CLAIRE
 src/data/trainers.party::TRAINER_SINNOH_ALIX	COLIN	COLIN
 src/data/trainers.party::TRAINER_SINNOH_ALLEN	MICHAEL	MICHAEL
+src/data/trainers.party::TRAINER_SINNOH_ALLISON	BRADLEY	BRADLEY
 src/data/trainers.party::TRAINER_SINNOH_ANDREW	DOUGLAS	DOUGLAS
 src/data/trainers.party::TRAINER_SINNOH_ANGELICA	TRENTON	TRENTON
+src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_1	ANTON	ANTON
+src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_2	SAVANNAH	SAVANNAH
+src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_3	ALICIA	ALICIA
+src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_4	ISAIAH	ISAIAH
+src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_5	BRENNA	BRENNA
 src/data/trainers.party::TRAINER_SINNOH_ANTHONY	SCOTT	SCOTT
 src/data/trainers.party::TRAINER_SINNOH_ARCHIE	JUSTIN	JUSTIN
 src/data/trainers.party::TRAINER_SINNOH_ATSUSHI	JASON	JASON
@@ -2077,7 +2240,9 @@ src/data/trainers.party::TRAINER_SINNOH_AUTUMN	DIANA	DIANA
 src/data/trainers.party::TRAINER_SINNOH_BARNY	MITCHELL	MITCHELL
 src/data/trainers.party::TRAINER_SINNOH_BARRY	ADAM	ADAM
 src/data/trainers.party::TRAINER_SINNOH_BEAU	BOBBY	BOBBY
+src/data/trainers.party::TRAINER_SINNOH_BECK	MATTHEW	MATTHEW
 src/data/trainers.party::TRAINER_SINNOH_BECKY	MARC	MARC
+src/data/trainers.party::TRAINER_SINNOH_BENNY	LEXIE	LEXIE
 src/data/trainers.party::TRAINER_SINNOH_BERKE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_BETH	ERICA	ERICA
 src/data/trainers.party::TRAINER_SINNOH_BEVERLY	MARIEL	MARIEL
@@ -2113,11 +2278,13 @@ src/data/trainers.party::TRAINER_SINNOH_CELIA	ELENA	ELENA
 src/data/trainers.party::TRAINER_SINNOH_CHAD	NICK	NICK
 src/data/trainers.party::TRAINER_SINNOH_CHARLIE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_CHASE	CRAIG	CRAIG
+src/data/trainers.party::TRAINER_SINNOH_CHESTER	BJORN	BJORN
 src/data/trainers.party::TRAINER_SINNOH_CHIP	SIENA	SIENA
 src/data/trainers.party::TRAINER_SINNOH_CINDY_1	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_CLARENCE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_CLARISSA	LUC	LUC
 src/data/trainers.party::TRAINER_SINNOH_CLAUDE	BRYAN	BRYAN
+src/data/trainers.party::TRAINER_SINNOH_COLIN	SHAWN	SHAWN
 src/data/trainers.party::TRAINER_SINNOH_COLTON	JARED	JARED
 src/data/trainers.party::TRAINER_SINNOH_CORA	SKYLER	SKYLER
 src/data/trainers.party::TRAINER_SINNOH_DAISUKE	ZACH	ZACH
@@ -2134,9 +2301,11 @@ src/data/trainers.party::TRAINER_SINNOH_DEMETRIUS	MAYA	MAYA
 src/data/trainers.party::TRAINER_SINNOH_DENISE	JESSICA	JESSICA
 src/data/trainers.party::TRAINER_SINNOH_DEREK	TAYLOR	TAYLOR
 src/data/trainers.party::TRAINER_SINNOH_DEVAN	GABRIELLA	GABRIELLA
+src/data/trainers.party::TRAINER_SINNOH_DIANNE	DALTON	DALTON
 src/data/trainers.party::TRAINER_SINNOH_DILLON	KAITLIN	KAITLIN
 src/data/trainers.party::TRAINER_SINNOH_DOMINIK	TY & SUE	TY & SUE
 src/data/trainers.party::TRAINER_SINNOH_DONALD	JOSH	JOSH
+src/data/trainers.party::TRAINER_SINNOH_DONNY	LAURA	LAURA
 src/data/trainers.party::TRAINER_SINNOH_DOUGLAS	ERNEST	ERNEST
 src/data/trainers.party::TRAINER_SINNOH_DREW	REINA	REINA
 src/data/trainers.party::TRAINER_SINNOH_DUDLEY	KATHERINE	KATHERINE
@@ -2195,6 +2364,7 @@ src/data/trainers.party::TRAINER_SINNOH_HELENE	KAYLEE	KAYLEE
 src/data/trainers.party::TRAINER_SINNOH_HERMAN	BRUCE	BRUCE
 src/data/trainers.party::TRAINER_SINNOH_HITOSHI	SEAN	SEAN
 src/data/trainers.party::TRAINER_SINNOH_HOPE	PHILLIP	PHILLIP
+src/data/trainers.party::TRAINER_SINNOH_HUGH	KAITLYN	KAITLYN
 src/data/trainers.party::TRAINER_SINNOH_IMANI	ERIK	ERIK
 src/data/trainers.party::TRAINER_SINNOH_ISABELLA	JAMES	JAMES
 src/data/trainers.party::TRAINER_SINNOH_ISABEL_1	MEGHAN	MEGHAN
@@ -2204,6 +2374,7 @@ src/data/trainers.party::TRAINER_SINNOH_ISABEL_4	LONNIE	LONNIE
 src/data/trainers.party::TRAINER_SINNOH_ISABEL_5	ZACHERY	ZACHERY
 src/data/trainers.party::TRAINER_SINNOH_ISAIAH_4	ROARK	ROCO
 src/data/trainers.party::TRAINER_SINNOH_ISAIAH_5	GARDENIA	GARDENIA
+src/data/trainers.party::TRAINER_SINNOH_ISOBEL	BLAKE	BLAKE
 src/data/trainers.party::TRAINER_SINNOH_IVAN	BRADY	BRADY
 src/data/trainers.party::TRAINER_SINNOH_JACK	MARCO	MARCO
 src/data/trainers.party::TRAINER_SINNOH_JACKI_1	COLBY	COLBY
@@ -2213,6 +2384,7 @@ src/data/trainers.party::TRAINER_SINNOH_JACKI_4	RAFAEL	RAFAEL
 src/data/trainers.party::TRAINER_SINNOH_JACKI_5	WAKE	MANANTI
 src/data/trainers.party::TRAINER_SINNOH_JACLYN	STEFANO	STEFANO
 src/data/trainers.party::TRAINER_SINNOH_JACOB	NATHANIEL	NATHANIEL
+src/data/trainers.party::TRAINER_SINNOH_JANI	OLIVIA	OLIVIA
 src/data/trainers.party::TRAINER_SINNOH_JASMINE	CALVIN	CALVIN
 src/data/trainers.party::TRAINER_SINNOH_JAYLEN	DALLAS	DALLAS
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_2	GRANT	GRANT
@@ -2240,11 +2412,13 @@ src/data/trainers.party::TRAINER_SINNOH_KAREN_1	RICKY	RICKY
 src/data/trainers.party::TRAINER_SINNOH_KAREN_2	CESAR	CESAR
 src/data/trainers.party::TRAINER_SINNOH_KAREN_3	GERARDO	GERARDO
 src/data/trainers.party::TRAINER_SINNOH_KAREN_4	BREANNA	BREANNA
+src/data/trainers.party::TRAINER_SINNOH_KAREN_5	CANDICE	INVERNA
 src/data/trainers.party::TRAINER_SINNOH_KATELYNN	CARLOS	CARLOS
 src/data/trainers.party::TRAINER_SINNOH_KATELYN_1	FANTINA	FANTINA
 src/data/trainers.party::TRAINER_SINNOH_KATELYN_2	MAYLENE	BREGA
 src/data/trainers.party::TRAINER_SINNOH_KATELYN_3	WAKE	MANANTI
 src/data/trainers.party::TRAINER_SINNOH_KATELYN_4	BYRON	ACERÓN
+src/data/trainers.party::TRAINER_SINNOH_KATELYN_5	CANDICE	INVERNA
 src/data/trainers.party::TRAINER_SINNOH_KATE_AND_JOY	MARY	MARY
 src/data/trainers.party::TRAINER_SINNOH_KATIE	SHANNON	SHANNON
 src/data/trainers.party::TRAINER_SINNOH_KAYLA	DEAN	DEAN
@@ -2282,6 +2456,7 @@ src/data/trainers.party::TRAINER_SINNOH_MELINA	VALERIE	VALERIE
 src/data/trainers.party::TRAINER_SINNOH_MELISSA	WILLIAM	WILLIAM
 src/data/trainers.party::TRAINER_SINNOH_MICAH	ALEXA	ALEXA
 src/data/trainers.party::TRAINER_SINNOH_MICHELLE	KODY	KODY
+src/data/trainers.party::TRAINER_SINNOH_MIGUEL_1	SERGIO	SERGIO
 src/data/trainers.party::TRAINER_SINNOH_MIGUEL_2	VOLKNER	LECTRO
 src/data/trainers.party::TRAINER_SINNOH_MIGUEL_3	TIERA	TIERA
 src/data/trainers.party::TRAINER_SINNOH_MIGUEL_4	FORREST	FORREST
@@ -2300,6 +2475,9 @@ src/data/trainers.party::TRAINER_SINNOH_PAT	EUGENE	EUGENE
 src/data/trainers.party::TRAINER_SINNOH_PATRICIA	JOSEPH	JOSEPH
 src/data/trainers.party::TRAINER_SINNOH_PAUL	SHELTIN	SHELTIN
 src/data/trainers.party::TRAINER_SINNOH_PAULA	MIGUEL	MIGUEL
+src/data/trainers.party::TRAINER_SINNOH_PERRY	MARIA	MARIA
+src/data/trainers.party::TRAINER_SINNOH_PHIL	EDWARD	EDWARD
+src/data/trainers.party::TRAINER_SINNOH_PRESLEY	ANDREA	ANDREA
 src/data/trainers.party::TRAINER_SINNOH_QUINCY	PAUL	PAUL
 src/data/trainers.party::TRAINER_SINNOH_RACHEL	HARLEY	HARLEY
 src/data/trainers.party::TRAINER_SINNOH_RICHARD	TERI & TIA	TERI & TIA
@@ -2335,6 +2513,8 @@ src/data/trainers.party::TRAINER_SINNOH_SIMON	ZACKARY	ZACKARY
 src/data/trainers.party::TRAINER_SINNOH_SPENCER	PATRICK	PATRICK
 src/data/trainers.party::TRAINER_SINNOH_STAN	BRIAN	BRIAN
 src/data/trainers.party::TRAINER_SINNOH_SUSIE	BRETT	BRETT
+src/data/trainers.party::TRAINER_SINNOH_TAKASHI	LUKE	LUKE
+src/data/trainers.party::TRAINER_SINNOH_TALIA	PHILIP	PHILIP
 src/data/trainers.party::TRAINER_SINNOH_TAMMY	KYLE	KYLE
 src/data/trainers.party::TRAINER_SINNOH_TANYA	VANESSA	VANESSA
 src/data/trainers.party::TRAINER_SINNOH_TARA	ADRIAN	ADRIAN
@@ -2377,5 +2557,6 @@ src/data/trainers.party::TRAINER_SINNOH_WILTON_2	REGINALD	REGINALD
 src/data/trainers.party::TRAINER_SINNOH_WILTON_3	TERRY	TERRY
 src/data/trainers.party::TRAINER_SINNOH_WILTON_4	ANA	ANA
 src/data/trainers.party::TRAINER_SINNOH_WILTON_5	PARKER	PARKER
+src/data/trainers.party::TRAINER_SINNOH_YASU	ETHAN	ETHAN
 src/data/trainers.party::TRAINER_SINNOH_YUJI	LOUIS	LOUIS
 src/data/trainers.party::TRAINER_SINNOH_ZANDER	LIV & LIZ	LIV Y LIZ

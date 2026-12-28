@@ -506,6 +506,12 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFlint
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohWaiter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMaylene;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohVolkner;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohSkierM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohAceTrainerSnowM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohSkierF;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohIceRock;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonRegigigas;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCandice;
 // END tools/sinnoh personajes-extern
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
 // BEGIN tools/sinnoh personajes
@@ -577,6 +583,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_WAITER] = &gObjectEventGraphicsInfo_SinnohWaiter,
     [OBJ_EVENT_GFX_SINNOH_MAYLENE] = &gObjectEventGraphicsInfo_SinnohMaylene,
     [OBJ_EVENT_GFX_SINNOH_VOLKNER] = &gObjectEventGraphicsInfo_SinnohVolkner,
+    [OBJ_EVENT_GFX_SINNOH_SKIER_M] = &gObjectEventGraphicsInfo_SinnohSkierM,
+    [OBJ_EVENT_GFX_SINNOH_ACE_TRAINER_SNOW_M] = &gObjectEventGraphicsInfo_SinnohAceTrainerSnowM,
+    [OBJ_EVENT_GFX_SINNOH_SKIER_F] = &gObjectEventGraphicsInfo_SinnohSkierF,
+    [OBJ_EVENT_GFX_SINNOH_ICE_ROCK] = &gObjectEventGraphicsInfo_SinnohIceRock,
+    [OBJ_EVENT_GFX_SINNOH_MON_REGIGIGAS] = &gObjectEventGraphicsInfo_SinnohMonRegigigas,
+    [OBJ_EVENT_GFX_SINNOH_CANDICE] = &gObjectEventGraphicsInfo_SinnohCandice,
 // END tools/sinnoh personajes
 #include "../player_outfits/object_graphics_pointers.h"
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
