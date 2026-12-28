@@ -234,8 +234,11 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-10 | `25d6e887` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN 31/31, los 28 sentidos, científico, bici al sur, rechazo a pie y controles de Plaza Amistad con admisión simulada. 328 retornos comprobados. Accesibilidad 3.374 sin avisos, bordes y guiones correctos. Recorrido 346/367, 28 saltos y 15 sin salida. A los seis sin camino se suman los 14 interiores vacíos y Plaza Amistad, cuyo control el recorrido considera pared. | Probar admisión con el equipo real en CX-24. Regalos y mochila llena sin comprobar en mGBA. | por repasar | ROM EN/ES 25053844/25105068 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-11 | `920d2aed` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 130 fichas cotejadas, 124 mapas, 204 tablas, 2.034 posiciones verificadas en ambas ROM y 150 especies incluidos los relevos. 370 tablas previas idénticas. AuditGenerationCap correcto. mGBA EN 10/10 en cinco mapas. | Seis mapas ausentes. Relevos y visitantes en CX-24. | por repasar | ROM EN/ES 25076012/25127236 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-24 | `a0733688` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 17 funciones de LiderMorti00 762efac5, 55 llamadas, ningún marcador de special pendiente. El nombre 18 es SinnohAddRoamer, reservado a CX-14. mGBA EN 22/22 comprobaciones directas, 29/29 con Pikachu y 31/31 con Bidoof, 10/10 encuentros y 5/5 horarios, enjambre, jardín y pantano. AuditGenerationCap, guiones y accesibilidad sin errores. | Sin partida completa de la Mansión, el restaurante ni el Campo de Batalla. EWRAM +56 B para la tabla temporal. | por repasar | ROM EN/ES 25079548/25130764 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-12 | `7fa74d34` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN y ES, 3.133 mensajes listo por idioma en 264 mapas de destino. 2.859 desde la ROM y 274 en vista previa temporal. Repetidos los 27 corregidos en ambos idiomas. Fichas y traducciones cotejadas, check.py y anchos correctos. Sin cambios en guion ni quitar. | Prueba automatizada con revisión visual de una muestra. Sin comprobar todas las conversaciones naturales ni tres plantas ausentes. | por repasar | ROM EN/ES 25079468/25131532 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 
 ## 7. Peticiones a Claude
+
+**CX-12.** Revisar con CL-7 las 274 filas listo sin etiqueta activa. Se mostraron 271 desde las fichas en sus mapas de destino y tres en las plantas bajas de los Centros de PastoriaCity, EternaCity y SandgemTown al faltar sus plantas superiores. Los diálogos trasladados de las casetas se probaron en el exterior. La prueba temporal no añade textos ni mapas al juego.
 
 **CX-24.** No hay identificadores de Sinnoh para la especie del jardín ni el enjambre. Se calculan con el día de juego sin guardar nada. El visitante ocupa el 25 % tras la conversación diaria y el enjambre el 50 % con la Pokédex Nacional, sin sobrescribir los brotes de otras regiones. Los tres visitantes de los prismáticos ocupan los huecos 5 a 7 del Gran Pantano. Revisar la rotación si se desea reproducir el sorteo persistente de la base. El guardia de las cintas permanece ante la entrada hasta que se cumpla el requisito de diez.
 
@@ -264,7 +267,7 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 - Los guías de los Gimnasios, el Montañero de la Puerta Pirita y un entrenador de Ciudad Canal trataban al jugador de novato o de «futuro Campeón» (3.3).
 - Lectro hablaba de su equipo donde el original habla del equipo del jugador.
 
-**Pendiente para Codex.** La ola 2 del apartado 3, de CX-9 a CX-12.
+**Ola 2 de Codex.** Los cinco bloques quedan por repasar. Véanse las excepciones de mapas, personajes y textos de los apartados 6 y 7.
 
 ---
 
