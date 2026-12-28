@@ -422,6 +422,22 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCC3A2C1F, // Route212_South:103,6, bit 31
     0xCC3A2E20, // Route212_South:114,27, bit 32
     0xCC3A3021, // Route212_South:115,27, bit 33
+    0xCC421A22, // Route213:17,25, bit 34
+    0xCC421C23, // Route213:39,24, bit 35
+    0xCC421E24, // Route213:27,36, bit 36
+    0xCC422025, // Route213:31,39, bit 37
+    0xCC422226, // Route213:24,40, bit 38
+    0xCC422427, // Route213:25,41, bit 39
+    0xCC441428, // Route214:10,41, bit 40
+    0xCC441629, // Route214:9,41, bit 41
+    0xCC46122A, // Route215:35,6, bit 42
+    0xCC46142B, // Route215:45,22, bit 43
+    0xCC46162C, // Route215:58,6, bit 44
+    0xCC46182D, // Route215:81,16, bit 45
+    0xCC461A2E, // Route215:81,17, bit 46
+    0xCC481A2F, // Route222:53,19, bit 47
+    0xCC481C30, // Route222:68,23, bit 48
+    0xCC481E31, // Route222:78,9, bit 49
     0xCE061647, // EternaForest:58,23, bit 71
     0xCE061848, // EternaForest:59,23, bit 72
     0xCE061A49, // EternaForest:61,23, bit 73

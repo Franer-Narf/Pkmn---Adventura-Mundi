@@ -382,6 +382,10 @@ static const u8 sDoorAnimTiles_SinnohCelestic651[] = INCGFX_U8("graphics/door_an
 static const u8 sDoorAnimPalettes_SinnohCelestic651[] = {9, 9, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0};
 static const u8 sDoorAnimTiles_SinnohCelestic659[] = INCGFX_U8("graphics/door_anims/sinnoh/celestic_659.png", ".4bpp");
 static const u8 sDoorAnimPalettes_SinnohCelestic659[] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+static const u8 sDoorAnimTiles_SinnohVeilstone604[] = INCGFX_U8("graphics/door_anims/sinnoh/veilstone_604.png", ".4bpp");
+static const u8 sDoorAnimPalettes_SinnohVeilstone604[] = {5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5};
+static const u8 sDoorAnimTiles_SinnohVeilstone641[] = INCGFX_U8("graphics/door_anims/sinnoh/veilstone_641.png", ".4bpp");
+static const u8 sDoorAnimPalettes_SinnohVeilstone641[] = {7, 7, 7, 7, 9, 9, 9, 9, 9, 9, 9, 9};
 // END tools/sinnoh datos de puertas
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
@@ -394,6 +398,8 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
     {0x252, &gTileset_SinnohPetalburg, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_SinnohPetalburg594, sDoorAnimPalettes_SinnohPetalburg594},
     {0x28B, &gTileset_SinnohCelestic, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_SinnohCelestic651, sDoorAnimPalettes_SinnohCelestic651},
     {0x293, &gTileset_SinnohCelestic, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_SinnohCelestic659, sDoorAnimPalettes_SinnohCelestic659},
+    {0x25C, &gTileset_SinnohVeilstone, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_SinnohVeilstone604, sDoorAnimPalettes_SinnohVeilstone604},
+    {0x281, &gTileset_SinnohVeilstone, DOOR_SOUND_NORMAL, 1, sDoorAnimTiles_SinnohVeilstone641, sDoorAnimPalettes_SinnohVeilstone641},
     {METATILE_General_Door, &gTileset_SinnohGeneral, DOOR_SOUND_NORMAL,  1, sDoorAnimTiles_General, sDoorAnimPalettes_General},
     {METATILE_General_Door_PokeCenter, &gTileset_SinnohGeneral, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_PokeCenter, sDoorAnimPalettes_PokeCenter},
     {METATILE_General_Door_Gym, &gTileset_SinnohGeneral, DOOR_SOUND_SLIDING, 1, sDoorAnimTiles_Gym, sDoorAnimPalettes_Gym},

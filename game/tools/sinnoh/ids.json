@@ -3774,7 +3774,7 @@
     },
     "TRAINER_ROBERT_2": {
       "name": "TRAINER_SINNOH_ROBERT_2",
-      "id": null
+      "id": 262
     },
     "TRAINER_CALVIN_3": {
       "name": "TRAINER_SINNOH_CALVIN_3",
@@ -4254,107 +4254,107 @@
     },
     "TRAINER_PAUL": {
       "name": "TRAINER_SINNOH_PAUL",
-      "id": null
+      "id": 225
     },
     "TRAINER_GEORGIA": {
       "name": "TRAINER_SINNOH_GEORGIA",
-      "id": null
+      "id": 226
     },
     "TRAINER_KATE_AND_JOY": {
       "name": "TRAINER_SINNOH_KATE_AND_JOY",
-      "id": null
+      "id": 227
     },
     "TRAINER_VICTOR": {
       "name": "TRAINER_SINNOH_VICTOR",
-      "id": null
+      "id": 228
     },
     "TRAINER_COLTON": {
       "name": "TRAINER_SINNOH_COLTON",
-      "id": null
+      "id": 229
     },
     "TRAINER_VICTORIA": {
       "name": "TRAINER_SINNOH_VICTORIA",
-      "id": null
+      "id": 230
     },
     "TRAINER_VANESSA": {
       "name": "TRAINER_SINNOH_VANESSA",
-      "id": null
+      "id": 231
     },
     "TRAINER_VICKY": {
       "name": "TRAINER_SINNOH_VICKY",
-      "id": null
+      "id": 232
     },
     "TRAINER_QUINCY": {
       "name": "TRAINER_SINNOH_QUINCY",
-      "id": null
+      "id": 233
     },
     "TRAINER_KATELYNN": {
       "name": "TRAINER_SINNOH_KATELYNN",
-      "id": null
+      "id": 234
     },
     "TRAINER_ANDREW": {
       "name": "TRAINER_SINNOH_ANDREW",
-      "id": null
+      "id": 235
     },
     "TRAINER_IVAN": {
       "name": "TRAINER_SINNOH_IVAN",
-      "id": null
+      "id": 236
     },
     "TRAINER_CLAUDE": {
       "name": "TRAINER_SINNOH_CLAUDE",
-      "id": null
+      "id": 237
     },
     "TRAINER_NED": {
       "name": "TRAINER_SINNOH_NED",
-      "id": null
+      "id": 238
     },
     "TRAINER_DALE": {
       "name": "TRAINER_SINNOH_DALE",
-      "id": null
+      "id": 239
     },
     "TRAINER_NOLAN": {
       "name": "TRAINER_SINNOH_NOLAN",
-      "id": null
+      "id": 240
     },
     "TRAINER_BARNY": {
       "name": "TRAINER_SINNOH_BARNY",
-      "id": null
+      "id": 241
     },
     "TRAINER_WADE": {
       "name": "TRAINER_SINNOH_WADE",
-      "id": null
+      "id": 242
     },
     "TRAINER_CARTER": {
       "name": "TRAINER_SINNOH_CARTER",
-      "id": null
+      "id": 243
     },
     "TRAINER_RONALD": {
       "name": "TRAINER_SINNOH_RONALD",
-      "id": null
+      "id": 244
     },
     "TRAINER_JACOB": {
       "name": "TRAINER_SINNOH_JACOB",
-      "id": null
+      "id": 245
     },
     "TRAINER_ANTHONY": {
       "name": "TRAINER_SINNOH_ANTHONY",
-      "id": null
+      "id": 246
     },
     "TRAINER_JASMINE": {
       "name": "TRAINER_SINNOH_JASMINE",
-      "id": null
+      "id": 247
     },
     "TRAINER_CAMDEN": {
       "name": "TRAINER_SINNOH_CAMDEN",
-      "id": null
+      "id": 248
     },
     "TRAINER_DEMETRIUS": {
       "name": "TRAINER_SINNOH_DEMETRIUS",
-      "id": null
+      "id": 249
     },
     "TRAINER_CHASE": {
       "name": "TRAINER_SINNOH_CHASE",
-      "id": null
+      "id": 250
     },
     "TRAINER_ISOBEL": {
       "name": "TRAINER_SINNOH_ISOBEL",
@@ -4506,47 +4506,47 @@
     },
     "TRAINER_SUSIE": {
       "name": "TRAINER_SINNOH_SUSIE",
-      "id": null
+      "id": 251
     },
     "TRAINER_KARA": {
       "name": "TRAINER_SINNOH_KARA",
-      "id": null
+      "id": 252
     },
     "TRAINER_DANA": {
       "name": "TRAINER_SINNOH_DANA",
-      "id": null
+      "id": 253
     },
     "TRAINER_SIENNA": {
       "name": "TRAINER_SINNOH_SIENNA",
-      "id": null
+      "id": 254
     },
     "TRAINER_DEBRA": {
       "name": "TRAINER_SINNOH_DEBRA",
-      "id": null
+      "id": 255
     },
     "TRAINER_LINDA": {
       "name": "TRAINER_SINNOH_LINDA",
-      "id": null
+      "id": 256
     },
     "TRAINER_KAYLEE": {
       "name": "TRAINER_SINNOH_KAYLEE",
-      "id": null
+      "id": 257
     },
     "TRAINER_LAUREL": {
       "name": "TRAINER_SINNOH_LAUREL",
-      "id": null
+      "id": 258
     },
     "TRAINER_CARLEE": {
       "name": "TRAINER_SINNOH_CARLEE",
-      "id": null
+      "id": 259
     },
     "TRAINER_HEIDI": {
       "name": "TRAINER_SINNOH_HEIDI",
-      "id": null
+      "id": 260
     },
     "TRAINER_BECKY": {
       "name": "TRAINER_SINNOH_BECKY",
-      "id": null
+      "id": 261
     },
     "TRAINER_CAROL": {
       "name": "TRAINER_SINNOH_CAROL",
@@ -5266,79 +5266,79 @@
     },
     "TRAINER_SAWYER_1": {
       "name": "TRAINER_SINNOH_SAWYER_1",
-      "id": null
+      "id": 263
     },
     "TRAINER_DAYTON": {
       "name": "TRAINER_SINNOH_DAYTON",
-      "id": null
+      "id": 264
     },
     "TRAINER_RACHEL": {
       "name": "TRAINER_SINNOH_RACHEL",
-      "id": null
+      "id": 265
     },
     "TRAINER_LEONEL": {
       "name": "TRAINER_SINNOH_LEONEL",
-      "id": null
+      "id": 266
     },
     "TRAINER_CALLIE": {
       "name": "TRAINER_SINNOH_CALLIE",
-      "id": null
+      "id": 267
     },
     "TRAINER_CALE": {
       "name": "TRAINER_SINNOH_CALE",
-      "id": null
+      "id": 268
     },
     "TRAINER_MYLES": {
       "name": "TRAINER_SINNOH_MYLES",
-      "id": null
+      "id": 269
     },
     "TRAINER_PAT": {
       "name": "TRAINER_SINNOH_PAT",
-      "id": null
+      "id": 270
     },
     "TRAINER_MAY_RUSTBORO_TREECKO": {
       "name": "TRAINER_SINNOH_MAY_RUSTBORO_TREECKO",
-      "id": null
+      "id": 271
     },
     "TRAINER_MAY_RUSTBORO_TORCHIC": {
       "name": "TRAINER_SINNOH_MAY_RUSTBORO_TORCHIC",
-      "id": null
+      "id": 272
     },
     "TRAINER_FABIAN": {
       "name": "TRAINER_SINNOH_FABIAN",
-      "id": null
+      "id": 273
     },
     "TRAINER_MAKAYLA": {
       "name": "TRAINER_SINNOH_MAKAYLA",
-      "id": null
+      "id": 274
     },
     "TRAINER_AISHA": {
       "name": "TRAINER_SINNOH_AISHA",
-      "id": null
+      "id": 275
     },
     "TRAINER_BRANDI": {
       "name": "TRAINER_SINNOH_BRANDI",
-      "id": null
+      "id": 276
     },
     "TRAINER_MELINA": {
       "name": "TRAINER_SINNOH_MELINA",
-      "id": null
+      "id": 277
     },
     "TRAINER_JOHNSON": {
       "name": "TRAINER_SINNOH_JOHNSON",
-      "id": null
+      "id": 278
     },
     "TRAINER_DEVAN": {
       "name": "TRAINER_SINNOH_DEVAN",
-      "id": null
+      "id": 279
     },
     "TRAINER_MARLENE": {
       "name": "TRAINER_SINNOH_MARLENE",
-      "id": null
+      "id": 280
     },
     "TRAINER_HELENE": {
       "name": "TRAINER_SINNOH_HELENE",
-      "id": null
+      "id": 281
     },
     "TRAINER_CAMRON": {
       "name": "TRAINER_SINNOH_CAMRON",
@@ -5486,75 +5486,75 @@
     },
     "TRAINER_CAMERON_5": {
       "name": "TRAINER_SINNOH_CAMERON_5",
-      "id": null
+      "id": 282
     },
     "TRAINER_JACKI_1": {
       "name": "TRAINER_SINNOH_JACKI_1",
-      "id": null
+      "id": 283
     },
     "TRAINER_JACKI_2": {
       "name": "TRAINER_SINNOH_JACKI_2",
-      "id": null
+      "id": 284
     },
     "TRAINER_JACKI_3": {
       "name": "TRAINER_SINNOH_JACKI_3",
-      "id": null
+      "id": 285
     },
     "TRAINER_BRENDEN": {
       "name": "TRAINER_SINNOH_BRENDEN",
-      "id": null
+      "id": 286
     },
     "TRAINER_JACKI_4": {
       "name": "TRAINER_SINNOH_JACKI_4",
-      "id": null
+      "id": 287
     },
     "TRAINER_LILITH": {
       "name": "TRAINER_SINNOH_LILITH",
-      "id": null
+      "id": 288
     },
     "TRAINER_KATELYN_2": {
       "name": "TRAINER_SINNOH_KATELYN_2",
-      "id": null
+      "id": 289
     },
     "TRAINER_GRUNT_SEAFLOOR_CAVERN_3": {
       "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_3",
-      "id": null
+      "id": 290
     },
     "TRAINER_GABRIELLE_1": {
       "name": "TRAINER_SINNOH_GABRIELLE_1",
-      "id": null
+      "id": 291
     },
     "TRAINER_GRUNT_SEAFLOOR_CAVERN_4": {
       "name": "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_4",
-      "id": null
+      "id": 292
     },
     "TRAINER_GRUNT_WEATHER_INST_2": {
       "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_2",
-      "id": null
+      "id": 293
     },
     "TRAINER_GRUNT_WEATHER_INST_3": {
       "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_3",
-      "id": null
+      "id": 294
     },
     "TRAINER_GRUNT_MUSEUM_2": {
       "name": "TRAINER_SINNOH_GRUNT_MUSEUM_2",
-      "id": null
+      "id": 295
     },
     "TRAINER_GRUNT_MT_PYRE_2": {
       "name": "TRAINER_SINNOH_GRUNT_MT_PYRE_2",
-      "id": null
+      "id": 296
     },
     "TRAINER_GRUNT_MT_PYRE_3": {
       "name": "TRAINER_SINNOH_GRUNT_MT_PYRE_3",
-      "id": null
+      "id": 297
     },
     "TRAINER_GRUNT_WEATHER_INST_4": {
       "name": "TRAINER_SINNOH_GRUNT_WEATHER_INST_4",
-      "id": null
+      "id": 298
     },
     "TRAINER_GRUNT_AQUA_HIDEOUT_5": {
       "name": "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_5",
-      "id": null
+      "id": 299
     },
     "TRAINER_ABIGAIL_5": {
       "name": "TRAINER_SINNOH_ABIGAIL_5",
@@ -5562,11 +5562,11 @@
     },
     "TRAINER_ROSE_1": {
       "name": "TRAINER_SINNOH_ROSE_1",
-      "id": null
+      "id": 300
     },
     "TRAINER_ROSE_2": {
       "name": "TRAINER_SINNOH_ROSE_2",
-      "id": null
+      "id": 301
     },
     "TRAINER_ABIGAIL_4": {
       "name": "TRAINER_SINNOH_ABIGAIL_4",
@@ -5574,35 +5574,35 @@
     },
     "TRAINER_WALTER_1": {
       "name": "TRAINER_SINNOH_WALTER_1",
-      "id": null
+      "id": 302
     },
     "TRAINER_WALTER_2": {
       "name": "TRAINER_SINNOH_WALTER_2",
-      "id": null
+      "id": 303
     },
     "TRAINER_WALTER_3": {
       "name": "TRAINER_SINNOH_WALTER_3",
-      "id": null
+      "id": 304
     },
     "TRAINER_WALTER_4": {
       "name": "TRAINER_SINNOH_WALTER_4",
-      "id": null
+      "id": 305
     },
     "TRAINER_WALTER_5": {
       "name": "TRAINER_SINNOH_WALTER_5",
-      "id": null
+      "id": 306
     },
     "TRAINER_JERRY_1": {
       "name": "TRAINER_SINNOH_JERRY_1",
-      "id": null
+      "id": 307
     },
     "TRAINER_JACKI_5": {
       "name": "TRAINER_SINNOH_JACKI_5",
-      "id": null
+      "id": 308
     },
     "TRAINER_KATELYN_3": {
       "name": "TRAINER_SINNOH_KATELYN_3",
-      "id": null
+      "id": 309
     },
     "TRAINER_JERRY_3": {
       "name": "TRAINER_SINNOH_JERRY_3",
@@ -5674,43 +5674,43 @@
     },
     "TRAINER_MIGUEL_3": {
       "name": "TRAINER_SINNOH_MIGUEL_3",
-      "id": null
+      "id": 310
     },
     "TRAINER_MIGUEL_4": {
       "name": "TRAINER_SINNOH_MIGUEL_4",
-      "id": null
+      "id": 311
     },
     "TRAINER_MIGUEL_5": {
       "name": "TRAINER_SINNOH_MIGUEL_5",
-      "id": null
+      "id": 312
     },
     "TRAINER_ISABEL_1": {
       "name": "TRAINER_SINNOH_ISABEL_1",
-      "id": null
+      "id": 313
     },
     "TRAINER_ISABEL_2": {
       "name": "TRAINER_SINNOH_ISABEL_2",
-      "id": null
+      "id": 314
     },
     "TRAINER_ISABEL_3": {
       "name": "TRAINER_SINNOH_ISABEL_3",
-      "id": null
+      "id": 315
     },
     "TRAINER_ISABEL_4": {
       "name": "TRAINER_SINNOH_ISABEL_4",
-      "id": null
+      "id": 316
     },
     "TRAINER_ISABEL_5": {
       "name": "TRAINER_SINNOH_ISABEL_5",
-      "id": null
+      "id": 317
     },
     "TRAINER_MIGUEL_2": {
       "name": "TRAINER_SINNOH_MIGUEL_2",
-      "id": null
+      "id": 318
     },
     "TRAINER_NICOLAS_1": {
       "name": "TRAINER_SINNOH_NICOLAS_1",
-      "id": null
+      "id": 319
     },
     "TRAINER_SIDNEY": {
       "name": "TRAINER_SINNOH_SIDNEY",

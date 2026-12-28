@@ -22,6 +22,11 @@
       "map": "MAP_ROUTE210_NORTH",
       "offset": -57,
       "direction": "up"
+    },
+    {
+      "map": "MAP_ROUTE215",
+      "offset": 26,
+      "direction": "right"
     }
   ],
   "object_events": [

@@ -2586,4 +2586,64 @@ const struct Tileset gTileset_SinnohPokemonDayCare =
     TILESET_METATILES(gMetatiles_PokemonDayCare, gMetatileAttributes_PokemonDayCare),
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SinnohVeilstone =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohVeilstone,
+    .palettes = gTilesetPalettes_SinnohVeilstone,
+    TILESET_METATILES(gMetatiles_SinnohVeilstone, gMetatileAttributes_SinnohVeilstone),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohDewfordGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DewfordGym,
+    .palettes = gTilesetPalettes_DewfordGym,
+    TILESET_METATILES(gMetatiles_DewfordGym, gMetatileAttributes_DewfordGym),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohMauvilleGameCorner =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohMauvilleGameCorner,
+    .palettes = gTilesetPalettes_MauvilleGameCorner,
+    TILESET_METATILES(gMetatiles_SinnohMauvilleGameCorner, gMetatileAttributes_SinnohMauvilleGameCorner),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohVeilstoneDepartmentStore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohVeilstoneDepartmentStore,
+    .palettes = gTilesetPalettes_SinnohVeilstoneDepartmentStore,
+    TILESET_METATILES(gMetatiles_SinnohVeilstoneDepartmentStore, gMetatileAttributes_SinnohVeilstoneDepartmentStore),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohPastoriaCityGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohPastoriaCityGym,
+    .palettes = gTilesetPalettes_SinnohPastoriaCityGym,
+    TILESET_METATILES(gMetatiles_SinnohPastoriaCityGym, gMetatileAttributes_SinnohPastoriaCityGym),
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SinnohMauvilleGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MauvilleGym,
+    .palettes = gTilesetPalettes_MauvilleGym,
+    TILESET_METATILES(gMetatiles_MauvilleGym, gMetatileAttributes_MauvilleGym),
+    .callback = InitTilesetAnim_MauvilleGym,
+};
 // END tools/sinnoh tilesets

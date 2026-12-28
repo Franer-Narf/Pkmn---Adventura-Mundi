@@ -559,6 +559,30 @@
       "y": 28,
       "respawn_map": "MAP_CELESTIC_TOWN_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_CELESTIC_TOWN_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_VEILSTONE_CITY",
+      "map": "MAP_VEILSTONE_CITY",
+      "x": 41,
+      "y": 37,
+      "respawn_map": "MAP_VEILSTONE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_VEILSTONE_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_PASTORIA_CITY",
+      "map": "MAP_PASTORIA_CITY",
+      "x": 26,
+      "y": 15,
+      "respawn_map": "MAP_PASTORIA_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_PASTORIA_CITY_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_SUNYSHORE_CITY",
+      "map": "MAP_SUNYSHORE_CITY",
+      "x": 32,
+      "y": 43,
+      "respawn_map": "MAP_SUNYSHORE_CITY_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SUNYSHORE_CITY_NURSE"
     }
   ]
 }

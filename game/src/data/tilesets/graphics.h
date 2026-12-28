@@ -5028,4 +5028,63 @@ const u16 gTilesetPalettes_SinnohHearthomeCityGym[][16] =
     INCGFX_U16("data/tilesets/secondary/sinnoh_hearthome_city_gym/palettes/11.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/sinnoh_hearthome_city_gym/palettes/12.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_SinnohVeilstone[] = INCGFX_U32("data/tilesets/secondary/sinnoh_veilstone/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SinnohVeilstone[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SinnohMauvilleGameCorner[] = INCGFX_U32("data/tilesets/secondary/sinnoh_mauville_game_corner/tiles.png", ".4bpp.fastSmol", "-num_tiles 469 -Wnum_tiles");
+
+const u32 gTilesetTiles_SinnohVeilstoneDepartmentStore[] = INCGFX_U32("data/tilesets/secondary/sinnoh_veilstone_department_store/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SinnohVeilstoneDepartmentStore[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_veilstone_department_store/palettes/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SinnohPastoriaCityGym[] = INCGFX_U32("data/tilesets/secondary/sinnoh_pastoria_city_gym/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_SinnohPastoriaCityGym[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sinnoh_pastoria_city_gym/palettes/12.pal", ".gbapal"),
+};
 // END tools/sinnoh tilesets

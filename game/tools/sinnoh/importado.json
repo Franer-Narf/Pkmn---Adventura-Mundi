@@ -220,7 +220,74 @@
     "CelesticTown_House3",
     "CelesticTown_House4",
     "CelesticTown_PokemonCenter_1F",
-    "CelesticTown_Ruins"
+    "CelesticTown_Ruins",
+    "VeilstoneCity",
+    "PastoriaCity",
+    "SunyshoreCity",
+    "Route213",
+    "Route214",
+    "Route215",
+    "Route222",
+    "ValorLakefront",
+    "LakeValor",
+    "GreatMarsh",
+    "ManiacTunnel",
+    "Route213_Access",
+    "Route214_Access",
+    "Route215_Access",
+    "Route222_Access",
+    "HotelGrandLake",
+    "Route222_House1",
+    "Route222_House2",
+    "Route213_FootstepHouse",
+    "Route213_House1",
+    "Route213_House2",
+    "Route213_House3",
+    "ValorLakefront_House1",
+    "ValorLakefront_House2",
+    "ValorLakefront_Restaurant",
+    "VeilstoneCity_GalacticWarehouse",
+    "VeilstoneCity_House1",
+    "VeilstoneCity_House2",
+    "VeilstoneCity_House3",
+    "VeilstoneCity_House4",
+    "VeilstoneCity_PrizeExchange",
+    "VeilstoneCity_PokemonCenter_1F",
+    "VeilstoneCity_Gym",
+    "VeilstoneCity_GameCorner",
+    "VeilstoneCity_DepartmentStore_1F",
+    "VeilstoneCity_DepartmentStore_2F",
+    "VeilstoneCity_DepartmentStore_3F",
+    "VeilstoneCity_DepartmentStore_4F",
+    "VeilstoneCity_DepartmentStore_5F",
+    "VeilstoneCity_DepartmentStore_Roof",
+    "GalacticHQ_1F",
+    "GalacticHQ_2F",
+    "GalacticHQ_3F",
+    "GalacticHQ_4F",
+    "GalacticHQ_B1F",
+    "GalacticHQ_B2F",
+    "GalacticHQ_Laboratory",
+    "GalacticHQ_ControlRoom",
+    "GalacticHQ_Hall",
+    "PastoriaCity_House1",
+    "PastoriaCity_House2",
+    "PastoriaCity_House3",
+    "PastoriaCity_House4",
+    "PastoriaCity_House5",
+    "PastoriaCity_PokemonCenter_1F",
+    "PastoriaCity_GreatMarshGate",
+    "PastoriaCity_Mart",
+    "PastoriaCity_Gym",
+    "SunyshoreCity_House1",
+    "SunyshoreCity_House2",
+    "SunyshoreCity_House3",
+    "SunyshoreCity_House4",
+    "SunyshoreCity_PokemonCenter_1F",
+    "SunyshoreCity_VistaLighthouse",
+    "SunyshoreCity_Market",
+    "SunyshoreCity_Mart",
+    "SunyshoreCity_Gym"
   ],
   "pending": {
     "SandgemTown": [
@@ -233,17 +300,11 @@
     "HearthomeCity": [
       "puerta 4: MAP_LILYCOVE_CITY_CONTEST_LOBBY"
     ],
-    "Route210_South": [
-      "borde right: MAP_ROUTE215"
-    ],
-    "Route212_South": [
-      "borde right: MAP_PASTORIA_CITY"
-    ],
     "MtCoronet_1F_North_Room2": [
       "puerta 1: MAP_ROUTE216"
     ],
-    "SolaceonRuins_ManiacTunnelRoom": [
-      "puerta 1: MAP_MANIAC_TUNNEL"
+    "SunyshoreCity": [
+      "borde up: MAP_ROUTE223"
     ]
   },
   "specials": {
@@ -268,6 +329,18 @@
     ],
     "SolaceonTown_NewsPress": [
       "SinnohNewsPressPick"
+    ],
+    "ManiacTunnel": [
+      "SinnohUnownFormsCount"
+    ],
+    "ValorLakefront_Restaurant": [
+      "SinnohRestaurantCouple",
+      "SinnohRestaurantSetup",
+      "SinnohRestaurantVariant"
+    ],
+    "PastoriaCity_GreatMarshGate": [
+      "SinnohCountAllMons",
+      "SinnohMarshBinoculars"
     ]
   },
   "pics": [
@@ -400,7 +473,62 @@
     "TRAINER_SINNOH_CAMERON_2: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
     "TRAINER_SINNOH_CAMERON_4: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
     "TRAINER_SINNOH_JEFFREY_3: TRAINER_PIC_SINNOH_LEADER_FANTINA -> Leader Roxanne",
-    "TRAINER_SINNOH_KATELYN_1: TRAINER_PIC_SINNOH_LEADER_FANTINA -> Leader Roxanne"
+    "TRAINER_SINNOH_KATELYN_1: TRAINER_PIC_SINNOH_LEADER_FANTINA -> Leader Roxanne",
+    "TRAINER_SINNOH_VANESSA: TRAINER_PIC_SINNOH_BEAUTY -> Beauty",
+    "TRAINER_SINNOH_ANDREW: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_IVAN: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_CLAUDE: TRAINER_PIC_SINNOH_RUIN_MANIAC -> Ruin Maniac",
+    "TRAINER_SINNOH_NED: TRAINER_PIC_SINNOH_RUIN_MANIAC -> Ruin Maniac",
+    "TRAINER_SINNOH_DALE: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_NOLAN: TRAINER_PIC_SINNOH_BEAUTY -> Beauty",
+    "TRAINER_SINNOH_BARNY: TRAINER_PIC_SINNOH_PSYCHIC_M -> Psychic M",
+    "TRAINER_SINNOH_WADE: TRAINER_PIC_SINNOH_PSYCHIC_F -> Psychic F",
+    "TRAINER_SINNOH_JASMINE: TRAINER_PIC_SINNOH_RUIN_MANIAC -> Ruin Maniac",
+    "TRAINER_SINNOH_CAMDEN: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_DEMETRIUS: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_DEBRA: TRAINER_PIC_SINNOH_BEAUTY -> Beauty",
+    "TRAINER_SINNOH_KAYLEE: TRAINER_PIC_SINNOH_RICH_BOY -> Rich Boy",
+    "TRAINER_SINNOH_CARLEE: TRAINER_PIC_SINNOH_POLICEMAN -> Officer",
+    "TRAINER_SINNOH_ROBERT_2: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_SAWYER_1: TRAINER_PIC_SINNOH_POKE_KID -> School Kid F",
+    "TRAINER_SINNOH_DAYTON: TRAINER_PIC_SINNOH_ARTIST -> Gentleman",
+    "TRAINER_SINNOH_RACHEL: TRAINER_PIC_SINNOH_BEAUTY -> Beauty",
+    "TRAINER_SINNOH_LEONEL: TRAINER_PIC_SINNOH_RICH_BOY -> Rich Boy",
+    "TRAINER_SINNOH_CALLIE: TRAINER_PIC_SINNOH_LADY -> Lady",
+    "TRAINER_SINNOH_MYLES: TRAINER_PIC_SINNOH_SOCIALITE -> Beauty",
+    "TRAINER_SINNOH_PAT: TRAINER_PIC_SINNOH_COLLECTOR -> Collector",
+    "TRAINER_SINNOH_MAY_RUSTBORO_TREECKO: TRAINER_PIC_SINNOH_AROMA_LADY -> Aroma Lady",
+    "TRAINER_SINNOH_FABIAN: TRAINER_PIC_SINNOH_POKEFAN_F -> Pokefan F",
+    "TRAINER_SINNOH_BRANDI: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_MELINA: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_DEVAN: TRAINER_PIC_SINNOH_BEAUTY -> Beauty",
+    "TRAINER_SINNOH_MARLENE: TRAINER_PIC_SINNOH_SCIENTIST -> TRAINER_PIC_SCIENTIST_FRLG",
+    "TRAINER_SINNOH_HELENE: TRAINER_PIC_SINNOH_BREEDER_F -> Pokemon Breeder F",
+    "TRAINER_SINNOH_CAMERON_5: TRAINER_PIC_SINNOH_LEADER_MAYLENE -> Leader Roxanne",
+    "TRAINER_SINNOH_KATELYN_2: TRAINER_PIC_SINNOH_LEADER_MAYLENE -> Leader Roxanne",
+    "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_3: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_GABRIELLE_1: TRAINER_PIC_SINNOH_SCIENTIST -> TRAINER_PIC_SCIENTIST_FRLG",
+    "TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_4: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_GRUNT_WEATHER_INST_2: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_GRUNT_WEATHER_INST_3: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_GRUNT_MUSEUM_2: TRAINER_PIC_SINNOH_SCIENTIST -> TRAINER_PIC_SCIENTIST_FRLG",
+    "TRAINER_SINNOH_GRUNT_MT_PYRE_2: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_GRUNT_MT_PYRE_3: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_GRUNT_WEATHER_INST_4: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_F -> TRAINER_PIC_ROCKET_GRUNT_F_FRLG",
+    "TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_5: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_ROSE_1: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_ROSE_2: TRAINER_PIC_SINNOH_GALACTIC_GRUNT_M -> TRAINER_PIC_ROCKET_GRUNT_M_FRLG",
+    "TRAINER_SINNOH_JACKI_5: TRAINER_PIC_SINNOH_LEADER_WAKE -> Leader Brawly",
+    "TRAINER_SINNOH_KATELYN_3: TRAINER_PIC_SINNOH_LEADER_WAKE -> Leader Brawly",
+    "TRAINER_SINNOH_MIGUEL_3: TRAINER_PIC_SINNOH_SCHOOL_KID_F -> School Kid F",
+    "TRAINER_SINNOH_MIGUEL_5: TRAINER_PIC_SINNOH_GUITARIST -> Guitarist",
+    "TRAINER_SINNOH_ISABEL_1: TRAINER_PIC_SINNOH_POKE_KID -> School Kid F",
+    "TRAINER_SINNOH_ISABEL_2: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_ISABEL_3: TRAINER_PIC_SINNOH_GUITARIST -> Guitarist",
+    "TRAINER_SINNOH_ISABEL_4: TRAINER_PIC_SINNOH_GUITARIST -> Guitarist",
+    "TRAINER_SINNOH_ISABEL_5: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_MIGUEL_2: TRAINER_PIC_SINNOH_LEADER_VOLKNER -> Leader Brawly",
+    "TRAINER_SINNOH_NICOLAS_1: TRAINER_PIC_SINNOH_LEADER_VOLKNER -> Leader Brawly"
   ],
   "texts": {
     "TwinleafTown": [
@@ -712,6 +840,153 @@
       "CelesticTown_Ruins_Text_SNCharm",
       "CelesticTown_Ruins_Text_SNCharm2",
       "CelesticTown_Ruins_Text_SNCharm3"
+    ],
+    "VeilstoneCity": [
+      "VeilstoneCity_Text_PtNpc1",
+      "VeilstoneCity_Text_PtSign2",
+      "VeilstoneCity_Text_PtSign3",
+      "VeilstoneCity_Text_PtSign6",
+      "VeilstoneCity_EventScript_SNGymWake_T1",
+      "VeilstoneCity_EventScript_SNGymWake_T2",
+      "VeilstoneCity_EventScript_SNGymWake_T3"
+    ],
+    "PastoriaCity": [
+      "PastoriaCity_Text_SNGrunt2",
+      "PastoriaCity_Text_SNGrunt3",
+      "PastoriaCity_Text_SNWA1",
+      "PastoriaCity_Text_SNWA2",
+      "PastoriaCity_Text_SNWA3",
+      "PastoriaCity_Text_SNWA4",
+      "PastoriaCity_Text_SNWA5",
+      "PastoriaCity_Text_SNWB1",
+      "PastoriaCity_Text_SNWB2",
+      "PastoriaCity_Text_SNWB3",
+      "PastoriaCity_Text_SNWB4",
+      "PastoriaCity_Text_SNGreatMarsh",
+      "PastoriaCity_Text_SNDoNotFollow"
+    ],
+    "SunyshoreCity": [
+      "SunyshoreCity_EventScript_SNJasmine_T2"
+    ],
+    "ValorLakefront": [
+      "ValorLakefront_EventScript_SNGrunt_Intro",
+      "ValorLakefront_EventScript_SNGrunt_Defeat",
+      "ValorLakefront_EventScript_SNGrunt_Post"
+    ],
+    "VeilstoneCity_GalacticWarehouse": [
+      "VeilstoneCity_GalacticWarehouse_EventScript_SNLooker_Locked"
+    ],
+    "VeilstoneCity_House1": [
+      "VeilstoneCity_House1_Text_PtNpc1_0"
+    ],
+    "VeilstoneCity_House2": [
+      "VeilstoneCity_House2_Text_PtNpc1",
+      "VeilstoneCity_House2_Text_PtNpc2_0",
+      "VeilstoneCity_House2_Text_SNPory3"
+    ],
+    "VeilstoneCity_Gym": [
+      "VeilstoneCity_Gym_Text_PtGymStatue"
+    ],
+    "GalacticHQ_1F": [
+      "GalacticHQ_1F_Text_GruntIntro",
+      "GalacticHQ_1F_Text_GruntDefeat",
+      "GalacticHQ_1F_Text_GruntPost",
+      "GalacticHQ_1F_Text_FredrickIntro",
+      "GalacticHQ_1F_Text_FredrickDefeat",
+      "GalacticHQ_1F_Text_FredrickPost",
+      "GalacticHQ_1F_Text_PtNpc1_0",
+      "GalacticHQ_1F_Text_PtNpc1_1",
+      "GalacticHQ_1F_Text_PtNpc2_0",
+      "GalacticHQ_1F_Text_PtNpc2_1",
+      "GalacticHQ_1F_Text_PtNpc3_0",
+      "GalacticHQ_1F_Text_PtNpc3_1",
+      "GalacticHQ_1F_Text_PtNpc4_0",
+      "GalacticHQ_1F_Text_PtNpc4_1",
+      "GalacticHQ_1F_Text_PtSign1"
+    ],
+    "GalacticHQ_2F": [
+      "GalacticHQ_2F_Text_GruntIntro",
+      "GalacticHQ_2F_Text_GruntDefeat",
+      "GalacticHQ_2F_Text_GruntPost",
+      "GalacticHQ_2F_Text_Grunt2Intro",
+      "GalacticHQ_2F_Text_Grunt2Defeat",
+      "GalacticHQ_2F_Text_Grunt2Post",
+      "GalacticHQ_2F_Text_Grunt3Intro",
+      "GalacticHQ_2F_Text_Grunt3Defeat",
+      "GalacticHQ_2F_Text_Grunt3Post",
+      "GalacticHQ_2F_Text_DarriusIntro",
+      "GalacticHQ_2F_Text_DarriusDefeat",
+      "GalacticHQ_2F_Text_DarriusPost",
+      "GalacticHQ_2F_Text_PtSign1",
+      "GalacticHQ_2F_Text_PtSign2",
+      "GalacticHQ_2F_Text_PtSign3",
+      "GalacticHQ_2F_Text_PtSign4",
+      "GalacticHQ_2F_Text_PtSign5",
+      "GalacticHQ_2F_Text_PtSign6",
+      "GalacticHQ_2F_Text_PtSign7",
+      "GalacticHQ_2F_Text_PtSign8",
+      "GalacticHQ_2F_Text_PtSign9",
+      "GalacticHQ_2F_Text_PtSign10"
+    ],
+    "GalacticHQ_3F": [
+      "GalacticHQ_3F_Text_GruntIntro",
+      "GalacticHQ_3F_Text_GruntDefeat",
+      "GalacticHQ_3F_Text_GruntPost",
+      "GalacticHQ_3F_Text_Grunt2Intro",
+      "GalacticHQ_3F_Text_Grunt2Defeat",
+      "GalacticHQ_3F_Text_Grunt2Post",
+      "GalacticHQ_3F_Text_Grunt3Intro",
+      "GalacticHQ_3F_Text_Grunt3Defeat",
+      "GalacticHQ_3F_Text_Grunt3Post",
+      "GalacticHQ_3F_Text_Grunt4Intro",
+      "GalacticHQ_3F_Text_Grunt4Defeat",
+      "GalacticHQ_3F_Text_Grunt4Post",
+      "GalacticHQ_3F_Text_PtNpc1_0",
+      "GalacticHQ_3F_Text_PtSign1"
+    ],
+    "GalacticHQ_4F": [
+      "GalacticHQ_4F_Text_PtSign1",
+      "GalacticHQ_4F_Text_PtSign2"
+    ],
+    "GalacticHQ_B1F": [
+      "GalacticHQ_B1F_Text_PtNpc1_0"
+    ],
+    "GalacticHQ_B2F": [
+      "GalacticHQ_B2F_Text_GruntIntro",
+      "GalacticHQ_B2F_Text_GruntDefeat",
+      "GalacticHQ_B2F_Text_GruntPost",
+      "GalacticHQ_B2F_Text_Grunt2Intro",
+      "GalacticHQ_B2F_Text_Grunt2Defeat",
+      "GalacticHQ_B2F_Text_Grunt2Post",
+      "GalacticHQ_B2F_Text_PtNpc1_0",
+      "GalacticHQ_B2F_Text_PtNpc2_0"
+    ],
+    "GalacticHQ_Laboratory": [
+      "GalacticHQ_Laboratory_Text_PtNpc1_0",
+      "GalacticHQ_Laboratory_Text_PtNpc2_0",
+      "GalacticHQ_Laboratory_Text_PtSign1",
+      "GalacticHQ_Laboratory_Text_PtSign2",
+      "GalacticHQ_Laboratory_Text_PtSign3",
+      "GalacticHQ_Laboratory_Text_PtSign4",
+      "GalacticHQ_Laboratory_Text_PtSign5",
+      "GalacticHQ_Laboratory_Text_PtSign6",
+      "GalacticHQ_Laboratory_Text_PtSign7",
+      "GalacticHQ_Laboratory_Text_PtSign8",
+      "GalacticHQ_Laboratory_Text_PtSign9",
+      "GalacticHQ_Laboratory_Text_PtSign10"
+    ],
+    "GalacticHQ_ControlRoom": [
+      "GalacticHQ_ControlRoom_Text_PtSign1",
+      "GalacticHQ_ControlRoom_Text_PtSign2",
+      "GalacticHQ_ControlRoom_Text_PtSign3",
+      "GalacticHQ_ControlRoom_Text_PtSign4"
+    ],
+    "PastoriaCity_Gym": [
+      "PastoriaCity_Gym_Text_PtGymStatue"
+    ],
+    "SunyshoreCity_House1": [
+      "SunyshoreCity_House1_Text_PtNpc1_0",
+      "SunyshoreCity_House1_Text_PtNpc2_0"
     ]
   }
 }

@@ -29816,4 +29816,1799 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_FOCUS_BLAST
 - MOVE_THUNDER
 
+=== TRAINER_SINNOH_PAUL ===
+Name: SHELTIN
+Class: TRAINER_CLASS_SWIMMER_M
+Pic: TRAINER_PIC_SWIMMER_M_FRLG
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GYARADOS
+Level: 32
+
+SPECIES_GYARADOS
+Level: 32
+
+SPECIES_GYARADOS
+Level: 32
+
+=== TRAINER_SINNOH_GEORGIA ===
+Name: EVAN
+Class: TRAINER_CLASS_SWIMMER_M
+Pic: TRAINER_PIC_SWIMMER_M_FRLG
+Gender: Male
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLDUCK
+Level: 32
+
+SPECIES_GOLDUCK
+Level: 34
+
+=== TRAINER_SINNOH_KATE_AND_JOY ===
+Name: MARY
+Class: TRAINER_CLASS_SWIMMER_F
+Pic: TRAINER_PIC_SWIMMER_F_FRLG
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_FINNEON
+Level: 33
+
+SPECIES_PELIPPER
+Level: 33
+
+=== TRAINER_SINNOH_VICTOR ===
+Name: HALEY
+Class: TRAINER_CLASS_SWIMMER_F
+Pic: TRAINER_PIC_SWIMMER_F_FRLG
+Gender: Female
+Music: Swimmer
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PSYDUCK
+Level: 31
+
+SPECIES_AZUMARILL
+Level: 35
+
+=== TRAINER_SINNOH_COLTON ===
+Name: JARED
+Class: TRAINER_CLASS_TUBER_M
+Pic: TRAINER_PIC_TUBER_M
+Gender: Male
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SHELLOS
+Level: 25
+
+SPECIES_SHELLOS
+Level: 25
+
+SPECIES_SHELLOS
+Level: 26
+
+=== TRAINER_SINNOH_VICTORIA ===
+Name: CHELSEA
+Class: TRAINER_CLASS_TUBER_F
+Pic: TRAINER_PIC_TUBER_F_FRLG
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MARILL
+Level: 28
+
+=== TRAINER_SINNOH_VANESSA ===
+Name: CYNDY
+Class: TRAINER_CLASS_BEAUTY
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GLAMEOW
+Level: 29
+
+=== TRAINER_SINNOH_VICKY ===
+Name: KENNETH
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN_FRLG
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_REMORAID
+Level: 25
+
+SPECIES_REMORAID
+Level: 25
+
+SPECIES_GYARADOS
+Level: 28
+
+=== TRAINER_SINNOH_QUINCY ===
+Name: PAUL
+Class: TRAINER_CLASS_SAILOR
+Pic: TRAINER_PIC_SAILOR_FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_TENTACOOL
+Level: 31
+
+SPECIES_PELIPPER
+Level: 31
+
+SPECIES_MACHOKE
+Level: 34
+
+=== TRAINER_SINNOH_KATELYNN ===
+Name: CARLOS
+Class: TRAINER_CLASS_PI
+Pic: TRAINER_PIC_GENTLEMAN_FRLG
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLDEEN
+Level: 30
+- MOVE_HORN_DRILL
+- MOVE_FLAIL
+
+=== TRAINER_SINNOH_ANDREW ===
+Name: DOUGLAS
+Class: TRAINER_CLASS_COLLECTOR
+Pic: Collector
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_JOLTEON
+Level: 24
+
+SPECIES_VAPOREON
+Level: 24
+
+SPECIES_FLAREON
+Level: 24
+
+=== TRAINER_SINNOH_IVAN ===
+Name: BRADY
+Class: TRAINER_CLASS_COLLECTOR
+Pic: Collector
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SKORUPI
+Level: 21
+
+SPECIES_TANGELA
+Level: 21
+
+SPECIES_YANMA
+Level: 21
+
+SPECIES_CARNIVINE
+Level: 21
+
+SPECIES_CROAGUNK
+Level: 21
+
+SPECIES_TROPIUS
+Level: 21
+
+=== TRAINER_SINNOH_CLAUDE ===
+Name: BRYAN
+Class: TRAINER_CLASS_RUIN_MANIAC
+Pic: Ruin Maniac
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BRONZOR
+Level: 24
+
+SPECIES_CRANIDOS
+Level: 26
+
+=== TRAINER_SINNOH_NED ===
+Name: RONALD
+Class: TRAINER_CLASS_RUIN_MANIAC
+Pic: Ruin Maniac
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_SHIELDON
+Level: 27
+
+=== TRAINER_SINNOH_DALE ===
+Name: JAMAL
+Class: TRAINER_CLASS_COLLECTOR
+Pic: Collector
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PORYGON
+Level: 27
+
+=== TRAINER_SINNOH_NOLAN ===
+Name: DEVON
+Class: TRAINER_CLASS_BEAUTY
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_WORMADAM
+Level: 24
+
+SPECIES_WORMADAM
+Level: 24
+
+SPECIES_WORMADAM
+Level: 24
+
+=== TRAINER_SINNOH_BARNY ===
+Name: MITCHELL
+Class: TRAINER_CLASS_PSYCHIC
+Pic: Psychic M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_DUSKULL
+Level: 26
+
+SPECIES_KADABRA
+Level: 26
+
+=== TRAINER_SINNOH_WADE ===
+Name: ABIGAIL
+Class: TRAINER_CLASS_PSYCHIC
+Pic: Psychic F
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CHINGLING
+Level: 23
+
+SPECIES_DRIFLOON
+Level: 25
+
+SPECIES_KIRLIA
+Level: 27
+
+=== TRAINER_SINNOH_CARTER ===
+Name: DEREK
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CROAGUNK
+Level: 26
+
+=== TRAINER_SINNOH_RONALD ===
+Name: GREGORY
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MACHOP
+Level: 23
+
+SPECIES_MACHOP
+Level: 23
+
+SPECIES_MACHOP
+Level: 23
+
+=== TRAINER_SINNOH_JACOB ===
+Name: NATHANIEL
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CROAGUNK
+Level: 21
+
+SPECIES_MEDITITE
+Level: 24
+
+SPECIES_MACHOP
+Level: 24
+
+=== TRAINER_SINNOH_ANTHONY ===
+Name: SCOTT
+Class: TRAINER_CLASS_JOGGER
+Pic: TRAINER_PIC_RUNNING_TRIATHLETE_M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_STARAVIA
+Level: 25
+
+=== TRAINER_SINNOH_JASMINE ===
+Name: CALVIN
+Class: TRAINER_CLASS_RUIN_MANIAC
+Pic: Ruin Maniac
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BRONZOR
+Level: 23
+
+SPECIES_SHIELDON
+Level: 23
+
+=== TRAINER_SINNOH_CAMDEN ===
+Name: DENNIS
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GLIGAR
+Level: 24
+- MOVE_SCREECH
+- MOVE_FAINT_ATTACK
+- MOVE_QUICK_ATTACK
+- MOVE_POISON_STING
+
+SPECIES_BUIZEL
+Level: 24
+- MOVE_AQUA_JET
+- MOVE_SWIFT
+- MOVE_PURSUIT
+- MOVE_QUICK_ATTACK
+
+SPECIES_DRIFBLIM
+Level: 25
+- MOVE_SWALLOW
+- MOVE_GUST
+- MOVE_STOCKPILE
+- MOVE_OMINOUS_WIND
+
+=== TRAINER_SINNOH_DEMETRIUS ===
+Name: MAYA
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ROSELIA
+Level: 24
+- MOVE_TOXIC_SPIKES
+- MOVE_GIGA_DRAIN
+- MOVE_LEECH_SEED
+
+SPECIES_RALTS
+Level: 24
+- MOVE_PSYCHIC
+- MOVE_MAGICAL_LEAF
+- MOVE_CALM_MIND
+- MOVE_DOUBLE_TEAM
+
+SPECIES_LICKITUNG
+Level: 25
+- MOVE_SUPERSONIC
+- MOVE_STOMP
+- MOVE_ROLLOUT
+- MOVE_DEFENSE_CURL
+
+=== TRAINER_SINNOH_CHASE ===
+Name: CRAIG
+Class: TRAINER_CLASS_JOGGER
+Pic: TRAINER_PIC_RUNNING_TRIATHLETE_M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_LUXIO
+Level: 22
+
+SPECIES_LUXIO
+Level: 24
+
+=== TRAINER_SINNOH_SUSIE ===
+Name: BRETT
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN_FRLG
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGIKARP
+Level: 43
+
+SPECIES_FINNEON
+Level: 42
+
+SPECIES_FEEBAS
+Level: 42
+
+=== TRAINER_SINNOH_KARA ===
+Name: ALEC
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN_FRLG
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGIKARP
+Level: 42
+
+SPECIES_GYARADOS
+Level: 45
+
+=== TRAINER_SINNOH_DANA ===
+Name: GEORGE
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN_FRLG
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGIKARP
+Level: 41
+
+SPECIES_FINNEON
+Level: 41
+
+SPECIES_REMORAID
+Level: 41
+
+SPECIES_GYARADOS
+Level: 42
+
+=== TRAINER_SINNOH_SIENNA ===
+Name: COLE
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN_FRLG
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GYARADOS
+Level: 43
+
+SPECIES_REMORAID
+Level: 40
+
+SPECIES_GYARADOS
+Level: 43
+
+=== TRAINER_SINNOH_DEBRA ===
+Name: NICOLA
+Class: TRAINER_CLASS_BEAUTY
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_LOPUNNY
+Level: 45
+
+=== TRAINER_SINNOH_LINDA ===
+Name: CONNER
+Class: TRAINER_CLASS_TUBER_M
+Pic: TRAINER_PIC_TUBER_M
+Gender: Male
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_REMORAID
+Level: 44
+
+=== TRAINER_SINNOH_KAYLEE ===
+Name: TREY
+Class: TRAINER_CLASS_RICH_BOY
+Pic: Rich Boy
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_LUXRAY
+Level: 45
+
+=== TRAINER_SINNOH_LAUREL ===
+Name: LUTHER
+Class: TRAINER_CLASS_SAILOR
+Pic: TRAINER_PIC_SAILOR_FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_WINGULL
+Level: 41
+
+SPECIES_MACHOKE
+Level: 42
+
+SPECIES_GASTRODON
+Level: 43
+
+=== TRAINER_SINNOH_CARLEE ===
+Name: THOMAS
+Class: TRAINER_CLASS_POLICEMAN
+Pic: Officer
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_NOCTOWL
+Level: 43
+
+SPECIES_MACHOKE
+Level: 43
+
+=== TRAINER_SINNOH_HEIDI ===
+Name: HOLLY
+Class: TRAINER_CLASS_TUBER_F
+Pic: TRAINER_PIC_TUBER_F_FRLG
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_REMORAID
+Level: 44
+
+=== TRAINER_SINNOH_BECKY ===
+Name: MARC
+Class: TRAINER_CLASS_SAILOR
+Pic: TRAINER_PIC_SAILOR_FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MANTYKE
+Level: 45
+
+=== TRAINER_SINNOH_ROBERT_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CROAGUNK
+Level: 31
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_SAWYER_1 ===
+Name: JANET
+Class: TRAINER_CLASS_POKE_KID
+Pic: School Kid F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PIKACHU
+Level: 42
+
+SPECIES_PIKACHU
+Level: 42
+
+=== TRAINER_SINNOH_DAYTON ===
+Name: ISMAEL
+Class: TRAINER_CLASS_ARTIST
+Pic: Gentleman
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KRICKETUNE
+Level: 28
+
+=== TRAINER_SINNOH_RACHEL ===
+Name: HARLEY
+Class: TRAINER_CLASS_BEAUTY
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PSYDUCK
+Level: 26
+
+=== TRAINER_SINNOH_LEONEL ===
+Name: ROMAN
+Class: TRAINER_CLASS_RICH_BOY
+Pic: Rich Boy
+Gender: Male
+Music: Rich
+Items: ITEM_FULL_RESTORE
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_LICKITUNG
+Level: 26
+
+=== TRAINER_SINNOH_CALLIE ===
+Name: KYLIE
+Class: TRAINER_CLASS_LADY
+Pic: Lady
+Gender: Female
+Music: Rich
+Items: ITEM_FULL_RESTORE
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CLEFFA
+Level: 24
+
+SPECIES_CLEFAIRY
+Level: 26
+
+=== TRAINER_SINNOH_CALE ===
+Name: LEONARDO
+Class: TRAINER_CLASS_GENTLEMAN
+Pic: TRAINER_PIC_GENTLEMAN_FRLG
+Gender: Male
+Music: Rich
+Items: ITEM_FULL_RESTORE
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CHATOT
+Level: 27
+- MOVE_MIMIC
+- MOVE_SING
+- MOVE_FURY_ATTACK
+- MOVE_ROOST
+
+=== TRAINER_SINNOH_MYLES ===
+Name: REBECCA
+Class: TRAINER_CLASS_SOCIALITE
+Pic: Beauty
+Gender: Female
+Music: Rich
+Items: ITEM_FULL_RESTORE
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PURUGLY
+Level: 27
+
+=== TRAINER_SINNOH_PAT ===
+Name: EUGENE
+Class: TRAINER_CLASS_COLLECTOR
+Pic: Collector
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_FEEBAS
+Level: 28
+
+=== TRAINER_SINNOH_MAY_RUSTBORO_TREECKO ===
+Name: ALISON
+Class: TRAINER_CLASS_AROMA_LADY
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ROSELIA
+Level: 28
+
+=== TRAINER_SINNOH_MAY_RUSTBORO_TORCHIC ===
+Name: ESTEBAN
+Class: TRAINER_CLASS_SCHOOL_KID
+Pic: TRAINER_PIC_SCHOOL_KID_M
+Gender: Male
+Music: Male
+Items: ITEM_X_SP_DEF
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_QUAGSIRE
+Level: 26
+- MOVE_MUD_BOMB
+- MOVE_SLAM
+- MOVE_WATER_GUN
+- MOVE_AMNESIA
+
+=== TRAINER_SINNOH_FABIAN ===
+Name: MEREDITH
+Class: TRAINER_CLASS_POKEFAN
+Pic: Pokefan F
+Gender: Female
+Music: Twins
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PICHU @ ITEM_SITRUS_BERRY
+Level: 26
+
+SPECIES_PACHIRISU @ ITEM_SITRUS_BERRY
+Level: 26
+
+=== TRAINER_SINNOH_MAKAYLA ===
+Name: EMANUEL
+Class: TRAINER_CLASS_VETERAN
+Pic: TRAINER_PIC_EXPERT_M
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MACHOKE
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_SEISMIC_TOSS
+- MOVE_LOW_KICK
+- MOVE_FORESIGHT
+
+SPECIES_BRONZOR
+Level: 28
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_EXTRASENSORY
+- MOVE_TACKLE
+- MOVE_CONFUSE_RAY
+
+=== TRAINER_SINNOH_AISHA ===
+Name: BLYTHE
+Class: TRAINER_CLASS_LASS
+Pic: TRAINER_PIC_LASS_FRLG
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CHINGLING
+Level: 25
+
+SPECIES_BUNEARY
+Level: 25
+
+=== TRAINER_SINNOH_BRANDI ===
+Name: DARRYL
+Class: TRAINER_CLASS_PKMN_TRAINER_1
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGNEMITE
+Level: 26
+
+SPECIES_MR_MIME
+Level: 26
+
+=== TRAINER_SINNOH_MELINA ===
+Name: VALERIE
+Class: TRAINER_CLASS_PKMN_TRAINER_1
+Pic: Hiker
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KIRLIA
+Level: 26
+
+=== TRAINER_SINNOH_JOHNSON ===
+Name: KENDRICK
+Class: TRAINER_CLASS_PI
+Pic: TRAINER_PIC_GENTLEMAN_FRLG
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_RHYHORN
+Level: 31
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_HORN_DRILL
+- MOVE_REVERSAL
+
+=== TRAINER_SINNOH_DEVAN ===
+Name: GABRIELLA
+Class: TRAINER_CLASS_BEAUTY
+Pic: Beauty
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_FINNEON
+Level: 26
+
+=== TRAINER_SINNOH_MARLENE ===
+Name: EMILIO
+Class: TRAINER_CLASS_SCIENTIST_FRLG
+Pic: TRAINER_PIC_SCIENTIST_FRLG
+Gender: Male
+Music: Suspicious
+Items: ITEM_X_SP_ATK
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KADABRA
+Level: 27
+
+=== TRAINER_SINNOH_HELENE ===
+Name: KAYLEE
+Class: TRAINER_CLASS_PKMN_BREEDER
+Pic: Pokemon Breeder F
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_AIPOM
+Level: 26
+
+SPECIES_MARILL
+Level: 26
+
+SPECIES_SWABLU
+Level: 26
+
+=== TRAINER_SINNOH_CAMERON_5 ===
+Name: MAYLENE
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_MEDITITE
+Level: 28
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_DRAIN_PUNCH
+- MOVE_CONFUSION
+- MOVE_ROCK_TOMB
+- MOVE_FAKE_OUT
+
+SPECIES_MACHOKE
+Level: 29
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_KARATE_CHOP
+- MOVE_ROCK_TOMB
+- MOVE_STRENGTH
+- MOVE_FOCUS_ENERGY
+
+SPECIES_LUCARIO
+Level: 32
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_DRAIN_PUNCH
+- MOVE_FORCE_PALM
+- MOVE_METAL_CLAW
+- MOVE_BONE_RUSH
+
+=== TRAINER_SINNOH_JACKI_1 ===
+Name: COLBY
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MACHOKE
+Level: 23
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_KARATE_CHOP
+- MOVE_LEER
+- MOVE_FORESIGHT
+
+SPECIES_MACHOKE
+Level: 25
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_LOW_KICK
+- MOVE_FORESIGHT
+
+SPECIES_MACHOKE
+Level: 27
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_SUBMISSION
+- MOVE_LEER
+- MOVE_FORESIGHT
+
+=== TRAINER_SINNOH_JACKI_2 ===
+Name: DARREN
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MACHOP
+Level: 25
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_KARATE_CHOP
+- MOVE_FORESIGHT
+
+SPECIES_MEDITITE
+Level: 25
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_CONFUSION
+- MOVE_FORCE_PALM
+
+SPECIES_MACHOKE
+Level: 25
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_KARATE_CHOP
+- MOVE_FORESIGHT
+
+=== TRAINER_SINNOH_JACKI_3 ===
+Name: JEFFERY
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HERACROSS
+Level: 28
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_BRICK_BREAK
+- MOVE_AERIAL_ACE
+- MOVE_LEER
+
+=== TRAINER_SINNOH_BRENDEN ===
+Name: BRENDEN
+Class: TRAINER_CLASS_SAILOR
+Pic: Sailor
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move
+
+Machop
+Level: 13
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SINNOH_JACKI_4 ===
+Name: RAFAEL
+Class: TRAINER_CLASS_BLACK_BELT
+Pic: TRAINER_PIC_BLACK_BELT_FRLG
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CROAGUNK
+Level: 26
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_SWAGGER
+- MOVE_REVENGE
+- MOVE_FEINT_ATTACK
+
+SPECIES_MACHOKE
+Level: 26
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- MOVE_KARATE_CHOP
+- MOVE_FORESIGHT
+
+=== TRAINER_SINNOH_LILITH ===
+Name: LILITH
+Class: TRAINER_CLASS_BATTLE_GIRL
+Pic: Battle Girl
+Gender: Female
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Meditite
+Level: 13
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+=== TRAINER_SINNOH_KATELYN_2 ===
+Name: MAYLENE
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Roxanne
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_HARIYAMA
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+SPECIES_HITMONTOP
+Level: 62
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_TRIPLE_KICK
+- MOVE_AERIAL_ACE
+- MOVE_QUICK_ATTACK
+- MOVE_FAKE_OUT
+
+SPECIES_HERACROSS
+Level: 63
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+
+SPECIES_BRELOOM
+Level: 62
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_STONE_EDGE
+- MOVE_SPORE
+- MOVE_MACH_PUNCH
+- MOVE_SEED_BOMB
+
+SPECIES_MACHAMP
+Level: 64
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_CROSS_CHOP
+- MOVE_ROCK_CLIMB
+- MOVE_EARTHQUAKE
+- MOVE_STONE_EDGE
+
+SPECIES_LUCARIO
+Level: 66
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_DRAIN_PUNCH
+- MOVE_CLOSE_COMBAT
+- MOVE_EXTREME_SPEED
+- MOVE_BONE_RUSH
+
+=== TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GLAMEOW
+Level: 41
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_GABRIELLE_1 ===
+Name: FREDRICK
+Class: TRAINER_CLASS_SCIENTIST_FRLG
+Pic: TRAINER_PIC_SCIENTIST_FRLG
+Gender: Male
+Music: Suspicious
+Items: ITEM_X_DEFENSE
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_KIRLIA
+Level: 40
+- MOVE_PSYCHIC
+- MOVE_MAGICAL_LEAF
+- MOVE_HYPNOSIS
+- MOVE_FUTURE_SIGHT
+
+SPECIES_KADABRA
+Level: 40
+- MOVE_PSYCHIC
+- MOVE_PSYCHO_CUT
+- MOVE_THUNDER_WAVE
+- MOVE_RECOVER
+
+=== TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_4 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GLAMEOW
+Level: 37
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MURKROW
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_CROAGUNK
+Level: 39
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_GRUNT_WEATHER_INST_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLBAT
+Level: 40
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_GOLBAT
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_GRUNT_WEATHER_INST_3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLBAT
+Level: 39
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_HOUNDOUR
+Level: 39
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_GRUNT_MUSEUM_2 ===
+Name: DARRIUS
+Class: TRAINER_CLASS_SCIENTIST_FRLG
+Pic: TRAINER_PIC_SCIENTIST_FRLG
+Gender: Male
+Music: Suspicious
+Items: ITEM_X_SP_ATK
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PORYGON2
+Level: 42
+- MOVE_PSYCHIC
+- MOVE_SIGNAL_BEAM
+- MOVE_ICE_BEAM
+- MOVE_TRI_ATTACK
+
+=== TRAINER_SINNOH_GRUNT_MT_PYRE_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MURKROW
+Level: 39
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_STUNKY
+Level: 39
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_GRUNT_MT_PYRE_3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_STUNKY
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_CROAGUNK
+Level: 40
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_GRUNT_WEATHER_INST_4 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_CROAGUNK
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_STUNKY
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_GLAMEOW
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_5 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_STUNKY
+Level: 41
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_ROSE_1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLBAT
+Level: 41
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_ROSE_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_HOUNDOUR
+Level: 38
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MURKROW
+Level: 40
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== TRAINER_SINNOH_WALTER_1 ===
+Name: JACKY
+Class: TRAINER_CLASS_TUBER_M
+Pic: TRAINER_PIC_TUBER_M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_BIBAREL
+Level: 32
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_GUN
+- MOVE_ROLLOUT
+- MOVE_HYPER_FANG
+- MOVE_YAWN
+
+=== TRAINER_SINNOH_WALTER_2 ===
+Name: DAMIAN
+Class: TRAINER_CLASS_SAILOR
+Pic: TRAINER_PIC_SAILOR_FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_WINGULL
+Level: 31
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_PULSE
+- MOVE_WING_ATTACK
+- MOVE_QUICK_ATTACK
+
+SPECIES_PELIPPER
+Level: 31
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_PULSE
+- MOVE_WING_ATTACK
+- MOVE_QUICK_ATTACK
+
+=== TRAINER_SINNOH_WALTER_3 ===
+Name: CAITLYN
+Class: TRAINER_CLASS_TUBER_F
+Pic: TRAINER_PIC_TUBER_F_FRLG
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_AZURILL
+Level: 27
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_GUN
+- MOVE_SLAM
+- MOVE_CHARM
+
+SPECIES_MARILL
+Level: 29
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_BUBBLE_BEAM
+- MOVE_ROLLOUT
+- MOVE_DEFENSE_CURL
+- MOVE_AQUA_RING
+
+SPECIES_AZUMARILL
+Level: 31
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_BUBBLE_BEAM
+- MOVE_DOUBLE_EDGE
+- MOVE_ROLLOUT
+- MOVE_AQUA_RING
+
+=== TRAINER_SINNOH_WALTER_4 ===
+Name: SAMSON
+Class: TRAINER_CLASS_SAILOR
+Pic: TRAINER_PIC_SAILOR_FRLG
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_WINGULL
+Level: 29
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_PULSE
+- MOVE_WING_ATTACK
+- MOVE_SUPERSONIC
+
+SPECIES_SHELLOS
+Level: 30
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_PULSE
+- MOVE_MUD_BOMB
+- MOVE_RAIN_DANCE
+
+SPECIES_GOLDUCK
+Level: 31
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_FURY_SWIPES
+- MOVE_CONFUSION
+- MOVE_WATER_PULSE
+
+=== TRAINER_SINNOH_WALTER_5 ===
+Name: ERICK
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN_FRLG
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_GOLDEEN
+Level: 28
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_PULSE
+- MOVE_PECK
+- MOVE_FLAIL
+- MOVE_SUPERSONIC
+
+SPECIES_SEAKING
+Level: 31
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_PULSE
+- MOVE_FURY_ATTACK
+- MOVE_FLAIL
+- MOVE_SUPERSONIC
+
+SPECIES_GYARADOS
+Level: 31
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_THRASH
+- MOVE_BITE
+
+=== TRAINER_SINNOH_JERRY_1 ===
+Name: WALTER
+Class: TRAINER_CLASS_FISHERMAN
+Pic: TRAINER_PIC_FISHERMAN_FRLG
+Gender: Male
+Music: Hiker
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_WHISCASH
+Level: 33
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_WATER_PULSE
+- MOVE_MAGNITUDE
+
+=== TRAINER_SINNOH_JACKI_5 ===
+Name: WAKE
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: ITEM_HYPER_POTION / ITEM_HYPER_POTION
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_GYARADOS
+Level: 33
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- MOVE_WATERFALL
+- MOVE_BRINE
+- MOVE_BITE
+- MOVE_TWISTER
+
+SPECIES_QUAGSIRE
+Level: 34
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- MOVE_MUD_SHOT
+- MOVE_ROCK_TOMB
+- MOVE_WATER_PULSE
+- MOVE_YAWN
+
+SPECIES_FLOATZEL @ ITEM_SITRUS_BERRY
+Level: 37
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- MOVE_BRINE
+- MOVE_ICE_FANG
+- MOVE_CRUNCH
+- MOVE_AQUA_JET
+
+=== TRAINER_SINNOH_KATELYN_3 ===
+Name: WAKE
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_OMASTAR
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+SPECIES_SHARPEDO
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_AQUA_JET
+- MOVE_NIGHT_SLASH
+- MOVE_SLASH
+- MOVE_ENDURE
+
+SPECIES_QUAGSIRE
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_EARTHQUAKE
+- MOVE_STONE_EDGE
+- MOVE_YAWN
+- MOVE_SURF
+
+SPECIES_GYARADOS
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_AQUA_TAIL
+- MOVE_AVALANCHE
+- MOVE_BITE
+- MOVE_GIGA_IMPACT
+
+SPECIES_FLOATZEL
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_BRINE
+- MOVE_ICE_FANG
+- MOVE_CRUNCH
+- MOVE_AQUA_JET
+
+SPECIES_LUDICOLO @ ITEM_SITRUS_BERRY
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_SURF
+- MOVE_ICE_BEAM
+- MOVE_ENERGY_BALL
+- MOVE_FOCUS_BLAST
+
+=== TRAINER_SINNOH_MIGUEL_3 ===
+Name: TIERA
+Class: TRAINER_CLASS_SCHOOL_KID
+Pic: School Kid F
+Gender: Female
+Music: Girl
+Items: ITEM_HYPER_POTION
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PACHIRISU
+Level: 47
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_LAST_RESORT
+- MOVE_SUPER_FANG
+- MOVE_DISCHARGE
+- MOVE_SWEET_KISS
+
+=== TRAINER_SINNOH_MIGUEL_4 ===
+Name: FORREST
+Class: TRAINER_CLASS_SCHOOL_KID
+Pic: TRAINER_PIC_SCHOOL_KID_M
+Gender: Male
+Music: Male
+Items: ITEM_X_SPEED
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGNETON
+Level: 47
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_THUNDERBOLT
+- MOVE_TRI_ATTACK
+- MOVE_MIRROR_SHOT
+
+=== TRAINER_SINNOH_MIGUEL_5 ===
+Name: JERRY
+Class: TRAINER_CLASS_GUITARIST
+Pic: Guitarist
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_MAGNEMITE
+Level: 44
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_LUXIO
+Level: 44
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_LUXIO
+Level: 44
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_SINNOH_ISABEL_1 ===
+Name: MEGHAN
+Class: TRAINER_CLASS_POKE_KID
+Pic: School Kid F
+Gender: Female
+Music: Girl
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_PIKACHU
+Level: 42
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_PIKACHU
+Level: 42
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_PIKACHU
+Level: 42
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_PIKACHU
+Level: 42
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_SINNOH_ISABEL_2 ===
+Name: DESTINY
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ELECTABUZZ
+Level: 47
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_THUNDERBOLT
+- MOVE_SHOCK_WAVE
+- MOVE_QUICK_ATTACK
+- MOVE_IRON_TAIL
+
+SPECIES_RAICHU
+Level: 48
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_THUNDERBOLT
+- MOVE_DIG
+- MOVE_THUNDER_WAVE
+- MOVE_LIGHT_SCREEN
+
+=== TRAINER_SINNOH_ISABEL_3 ===
+Name: PRESTON
+Class: TRAINER_CLASS_GUITARIST
+Pic: Guitarist
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_LUXIO
+Level: 45
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+SPECIES_LUXIO
+Level: 45
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+=== TRAINER_SINNOH_ISABEL_4 ===
+Name: LONNIE
+Class: TRAINER_CLASS_GUITARIST
+Pic: Guitarist
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_RAICHU
+Level: 47
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+- MOVE_THUNDERBOLT
+- MOVE_SLAM
+- MOVE_THUNDER_WAVE
+- MOVE_QUICK_ATTACK
+
+=== TRAINER_SINNOH_ISABEL_5 ===
+Name: ZACHERY
+Class: TRAINER_CLASS_COOLTRAINER
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer
+
+SPECIES_ELECTABUZZ
+Level: 47
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_THUNDERBOLT
+- MOVE_SHOCK_WAVE
+- MOVE_QUICK_ATTACK
+- MOVE_IRON_TAIL
+
+SPECIES_MAGNETON
+Level: 48
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_THUNDERBOLT
+- MOVE_TRI_ATTACK
+- MOVE_MIRROR_SHOT
+
+=== TRAINER_SINNOH_MIGUEL_2 ===
+Name: VOLKNER
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: ITEM_HYPER_POTION / ITEM_FULL_RESTORE
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_JOLTEON
+Level: 46
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_THUNDER_WAVE
+- MOVE_CHARGE_BEAM
+- MOVE_IRON_TAIL
+- MOVE_QUICK_ATTACK
+
+SPECIES_RAICHU
+Level: 46
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_CHARGE_BEAM
+- MOVE_FOCUS_BLAST
+- MOVE_SIGNAL_BEAM
+- MOVE_QUICK_ATTACK
+
+SPECIES_LUXRAY
+Level: 48
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_ICE_FANG
+- MOVE_THUNDER_FANG
+- MOVE_CRUNCH
+- MOVE_FIRE_FANG
+
+SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_THUNDER_PUNCH
+- MOVE_FIRE_PUNCH
+- MOVE_QUICK_ATTACK
+- MOVE_GIGA_IMPACT
+
+=== TRAINER_SINNOH_NICOLAS_1 ===
+Name: VOLKNER
+Class: TRAINER_CLASS_LEADER
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
+Double Battle: No
+AI: Smart Trainer
+
+SPECIES_AMPHAROS
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+SPECIES_JOLTEON
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_PIN_MISSILE
+- MOVE_CHARGE_BEAM
+- MOVE_DOUBLE_KICK
+- MOVE_QUICK_ATTACK
+
+SPECIES_RAICHU
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+SPECIES_LUXRAY
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_ICE_FANG
+- MOVE_THUNDER_FANG
+- MOVE_CRUNCH
+- MOVE_FIRE_FANG
+
+SPECIES_LANTURN
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_DISCHARGE
+- MOVE_SIGNAL_BEAM
+- MOVE_SURF
+- MOVE_ICE_BEAM
+
+SPECIES_ELECTIVIRE @ ITEM_SITRUS_BERRY
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- MOVE_THUNDER_PUNCH
+- MOVE_FIRE_PUNCH
+- MOVE_BRICK_BREAK
+- MOVE_GIGA_IMPACT
+
 /* END tools/sinnoh entrenadores */

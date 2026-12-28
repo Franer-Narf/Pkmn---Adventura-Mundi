@@ -26,7 +26,7 @@
       "x": 9,
       "y": 4,
       "elevation": 0,
-      "dest_map": "MAP_SOLACEON_RUINS_MANIAC_TUNNEL_ROOM",
+      "dest_map": "MAP_MANIAC_TUNNEL",
       "dest_warp_id": "1"
     }
   ],

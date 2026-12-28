@@ -500,6 +500,12 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohWaitr
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMaid;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMonShroomish;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFantina;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohWake;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohJasmine;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohFlint;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohWaiter;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohMaylene;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohVolkner;
 // END tools/sinnoh personajes-extern
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
 // BEGIN tools/sinnoh personajes
@@ -565,6 +571,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_MAID] = &gObjectEventGraphicsInfo_SinnohMaid,
     [OBJ_EVENT_GFX_SINNOH_MON_SHROOMISH] = &gObjectEventGraphicsInfo_SinnohMonShroomish,
     [OBJ_EVENT_GFX_SINNOH_FANTINA] = &gObjectEventGraphicsInfo_SinnohFantina,
+    [OBJ_EVENT_GFX_SINNOH_WAKE] = &gObjectEventGraphicsInfo_SinnohWake,
+    [OBJ_EVENT_GFX_SINNOH_JASMINE] = &gObjectEventGraphicsInfo_SinnohJasmine,
+    [OBJ_EVENT_GFX_SINNOH_FLINT] = &gObjectEventGraphicsInfo_SinnohFlint,
+    [OBJ_EVENT_GFX_SINNOH_WAITER] = &gObjectEventGraphicsInfo_SinnohWaiter,
+    [OBJ_EVENT_GFX_SINNOH_MAYLENE] = &gObjectEventGraphicsInfo_SinnohMaylene,
+    [OBJ_EVENT_GFX_SINNOH_VOLKNER] = &gObjectEventGraphicsInfo_SinnohVolkner,
 // END tools/sinnoh personajes
 #include "../player_outfits/object_graphics_pointers.h"
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
