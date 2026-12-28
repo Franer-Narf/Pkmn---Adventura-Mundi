@@ -145,6 +145,14 @@ static const enum NationalDexOrder sHoennToNationalOrder[HOENN_DEX_COUNT - 1] =
     FOREACH_SPECIES_IN_HOENN_DEX_ORDER(HOENN_TO_NATIONAL)
 };
 
+static const enum NationalDexOrder sSinnohToNationalOrder[] =
+{
+    [SINNOH_DEX_NONE] = NATIONAL_DEX_NONE,
+    #define SINNOH_TO_NATIONAL(name) [SINNOH_DEX_##name] = NATIONAL_DEX_##name,
+    FOREACH_SPECIES_IN_SINNOH_DEX_ORDER(SINNOH_TO_NATIONAL)
+    #undef SINNOH_TO_NATIONAL
+};
+
 // In Battle Palace, moves are chosen based on the Pokémon's nature rather than by the player
 // Moves are grouped into "Attack", "Defense", or "Support" (see PALACE_MOVE_GROUP_*)
 // Each nature has a certain percent chance of selecting a move from a particular group
@@ -4763,6 +4771,21 @@ enum KantoDexOrder NationalToKantoOrder(enum NationalDexOrder nationalNum)
         return 0;
 
     return kantoNum + 1;
+}
+
+enum SinnohDexOrder NationalToSinnohOrder(enum NationalDexOrder nationalNum)
+{
+    for (u32 i = 1; i < ARRAY_COUNT(sSinnohToNationalOrder); i++)
+        if (sSinnohToNationalOrder[i] == nationalNum)
+            return i;
+    return SINNOH_DEX_NONE;
+}
+
+enum NationalDexOrder SinnohToNationalOrder(enum SinnohDexOrder sinnohNum)
+{
+    if ((u32)sinnohNum >= ARRAY_COUNT(sSinnohToNationalOrder))
+        return NATIONAL_DEX_NONE;
+    return sSinnohToNationalOrder[sinnohNum];
 }
 
 enum HoennDexOrder NationalToHoennOrder(enum NationalDexOrder nationalNum)

@@ -4609,6 +4609,39 @@ u32 GetRegionalPokedexCount(u8 caseID)
     return GetHoennPokedexCount(caseID);
 }
 
+// Read existing national flags, including captures made before visiting Sinnoh.
+// The regional display and travel requirements stay independent of these counters.
+static u16 CountSinnohEntries(u8 caseID, bool32 requiredOnly)
+{
+    if (caseID != FLAG_GET_SEEN && caseID != FLAG_GET_CAUGHT)
+        return 0;
+
+    u16 count = 0;
+    for (u32 i = 1; i <= SINNOH_DEX_COUNT; i++)
+    {
+        if (requiredOnly && i == SINNOH_DEX_MANAPHY)
+            continue;
+        if (GetSetPokedexFlag(SinnohToNationalOrder(i), caseID))
+            count++;
+    }
+    return count;
+}
+
+u16 GetSinnohPokedexCount(u8 caseID)
+{
+    return CountSinnohEntries(caseID, FALSE);
+}
+
+u16 GetRequiredSinnohPokedexCount(u8 caseID)
+{
+    return CountSinnohEntries(caseID, TRUE);
+}
+
+bool16 HasAllSinnohMons(void)
+{
+    return GetRequiredSinnohPokedexCount(FLAG_GET_CAUGHT) == SINNOH_DEX_REQUIRED_COUNT;
+}
+
 u16 GetHoennPokedexCount(u8 caseID)
 {
     u16 count = 0;
