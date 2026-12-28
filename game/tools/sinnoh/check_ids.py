@@ -31,7 +31,10 @@ OWN = re.compile(r"(?:FLAG|VAR|TRAINER|BERRY_TREE)_SINNOH_\w+$")
 # Archivos en los que el motor nombra lo de Sinnoh a propósito.
 ENGINE = {"include/constants/sinnoh_ids.h", "include/constants/region_flags.h", "include/constants/region_vars.h",
           "include/constants/opponents.h", "include/constants/flags.h", "include/constants/vars.h",
-          "include/global.h", "src/event_data.c", "src/battle_setup.c", "src/save.c", "src/load_save.c"}
+          "include/global.h", "src/event_data.c", "src/battle_setup.c", "src/save.c", "src/load_save.c",
+          "include/test/overworld_script.h",
+          # Lo escribe la compilación a partir de trainers.party.
+          "src/data/trainers.h"}
 
 
 def used(text):

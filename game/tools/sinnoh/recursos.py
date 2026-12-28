@@ -91,6 +91,9 @@ def tilesets(base, names):
         if symbol in done:
             return done[symbol]
         source = definition(files[kind], symbol, f"{kind}.h de la base")
+        # Algunos citan el archivo ya convertido, que solo existe al compilar.
+        source = re.sub(r'INCBIN_U16\("([^"]+)\.gbapal"\)', r'INCGFX_U16("\1.pal", ".gbapal")', source)
+        source = re.sub(r'INCBIN_U32\("([^"]+)\.4bpp\.\w+"\)', r'INCGFX_U32("\1.png", ".4bpp.fastSmol")', source)
         mine = re.search(rf"^const \w+ (?:ALIGNED\(4\) )?{symbol}(?:\[\w*\])+ ?=.*?;$", ours[kind], re.M | re.S)
         if mine and same_assets(base, source, mine[0]):
             done[symbol] = symbol
