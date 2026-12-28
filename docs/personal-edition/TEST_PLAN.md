@@ -1,10 +1,14 @@
+<<<<<<< HEAD
 ## 2.5 · Colores de los árboles de bayas
 
 `KantoBerrySites.lua` comprueba también con qué paleta se dibuja cada árbol: 78/78, y 66/78 con la versión que tenía el fallo. Además se han comparado una vez los 334 personajes y árboles que hay junto a las bayas en las tres regiones con los de antes de Sinnoh: 0 diferencias. `PrivateGardenCrops.lua` solo sirve para la ROM inglesa, porque busca un texto en inglés.
 
 ## 2.5 · Obediencia desde la primera medalla
+=======
+## 2.5 · Obediencia desde la primera charla con el padre
+>>>>>>> dafb084d90c0be5bc674b3511fbb87ebc13b7f08
 
-`GlobalObedience.lua` comprueba ahora que sin medallas se obedece siempre, también con 0 de amistad, que la primera medalla de cualquiera de las cuatro regiones activa la desobediencia y que desde entonces se cumplen los porcentajes. `test/pokemon.c` cubre `HasAnyBadge`. La lista de recorridos no cambia. [Informe y pruebas](OBEDIENCIA.md)
+`GlobalObedience.lua` comprueba ahora que antes de la charla se obedece siempre, también con 0 de amistad, juega la charla y la lección de Blasco, y comprueba que desde entonces se cumplen los porcentajes en las cuatro regiones. `test/pokemon.c` cubre `HasObedienceStarted`. La lista de recorridos no cambia. [Informe y pruebas](OBEDIENCIA.md)
 
 ## 2.5 · Regio: desniveles, casa y barco
 

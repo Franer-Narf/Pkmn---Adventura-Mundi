@@ -376,7 +376,7 @@ function M.new(S, name, opts)
     end
   end
 
-  -- Most species start at 50 friendship and would disobey half the time once the player has a badge, so when a battle starts every
+  -- Most species start at 50 friendship and would disobey half the time after the talk with Norman, so when a battle starts every
   -- party Pokemon rises to B_OBEDIENCE_FRIENDSHIP. Suites about friendship set self.ownFriendship.
   -- Battle Frontier battles always obey and hand the party back untouched, so they are left alone.
   local OBEDIENCE_FRIENDSHIP, BATTLE_TYPE_FRONTIER = 100, 0x3F0100

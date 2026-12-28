@@ -5636,8 +5636,15 @@ u32 GetBattleMoveTarget(enum Move move, enum MoveTarget moveTarget)
     return targetBattler;
 }
 
-// Applies from the first badge on. More badges and levels play no part: only a Pokémon that is not yet
-// used to its Trainer disobeys, and it does so less often as its friendship grows.
+// Everyone obeys until the player first talks to their father in the Petalburg Gym. State 2 is set when
+// that talk ends, after Wally's catching lesson, and the story never goes back below it.
+bool32 HasObedienceStarted(void)
+{
+    return VarGet(VAR_PETALBURG_GYM_STATE) >= 2;
+}
+
+// Badges and levels play no part: only a Pokémon that is not yet used to its Trainer disobeys, and
+// it does so less often as its friendship grows.
 u32 GetDisobedienceChance(u32 friendship)
 {
     if (friendship >= B_OBEDIENCE_FRIENDSHIP)
@@ -5663,8 +5670,7 @@ enum Obedience GetAttackerObedienceForAction(void)
     if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
         return OBEYS;
 
-    // Everyone obeys until the player beats a first Gym, in any region.
-    if (!HasAnyBadge())
+    if (!HasObedienceStarted())
         return OBEYS;
 
     // The party keeps the friendship gained during the battle; gBattleMons does not.

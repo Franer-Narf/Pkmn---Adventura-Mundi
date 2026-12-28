@@ -53,6 +53,14 @@ def paths(source):
     return re.findall(r'"((?:data|graphics)/[^"]+)"', source)
 
 
+def known_behaviors(path):
+    """La base deja alguna casilla con un comportamiento que no existe (0xFF en Snowpoint): pasa a normal."""
+    count = len(re.findall(r"^\s*MB_\w+", (GAME / "include/constants/metatile_behaviors.h").read_text(encoding="utf-8"), re.M))
+    data = bytearray(path.read_bytes())
+    data[::2] = bytes(b if b < count else 0 for b in data[::2])
+    path.write_bytes(data)
+
+
 def copy_assets(base, source, rename):
     """Copia los archivos que cita una definición y devuelve la definición con las rutas nuevas."""
     for old in dict.fromkeys(paths(source)):
@@ -60,6 +68,8 @@ def copy_assets(base, source, rename):
         if new != old:
             (GAME / new).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(base.root / old, GAME / new)
+            if new.endswith("metatile_attributes.bin"):
+                known_behaviors(GAME / new)
             source = source.replace(f'"{old}"', f'"{new}"')
     return source
 
@@ -343,6 +353,8 @@ PICS = {
     ("TRAINER_CLASS_SKIER", "Female"): "Cooltrainer F",
     ("TRAINER_CLASS_WORKER", "Male"): "Engineer Frlg",
     ("TRAINER_CLASS_MAID", "Female"): "Lady",
+    ("TRAINER_CLASS_BIRD_KEEPER", "Female"): "Pokemon Ranger F",
+    ("TRAINER_CLASS_CHAMPION", "Female"): "Cooltrainer F",  # Cintia, hasta tener retrato con permiso.
 }
 
 

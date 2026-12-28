@@ -1,13 +1,14 @@
--- Every Pokemon obeys until the first badge of any region; then obedience follows friendship (v2.5).
+-- Every Pokemon obeys until the player first talks to their father in the Petalburg Gym; then
+-- obedience follows friendship (v2.5).
 --
--- From that badge on, a Pokemon with B_OBEDIENCE_FRIENDSHIP (100) or more always obeys; below it, it
+-- From that talk on, a Pokemon with B_OBEDIENCE_FRIENDSHIP (100) or more always obeys; below it, it
 -- disobeys 1% of the time for every point missing. Each case fights a harmless Lv. 5 Magikarp with a
 -- Lv. 60 lead met at Lv. 60 that only knows Splash: a turn that spends no PP is a turn it refused.
---   * no badges, friendship 0: it always obeys, in Hoenn, Johto, Kanto and Sinnoh;
---   * only the first badge of one region, friendship 0: it refuses every turn, whichever the region;
---   * one badge, friendship 50: it refuses about half the turns;
---   * one badge, friendship 100: it always obeys, in the four regions;
---   * many badges, friendship 0: it still refuses every turn.
+--   * before the talk, friendship 0: it always obeys, in Hoenn, Johto, Kanto and Sinnoh;
+--   * the talk is played with real input, catching lesson included, and ends in gym state 2;
+--   * after it, friendship 0: it refuses every turn, in the four regions and with no badge;
+--   * friendship 50: it refuses about half the turns; friendship 100: it always obeys;
+--   * with badges, friendship 0: it still refuses every turn.
 --
 -- Run via test/overworld/mgba-run.sh test/overworld/lua/GlobalObedience.lua
 
@@ -17,8 +18,7 @@ local S = require("symbols")
 local F = require("lib").new(S, "GlobalObedience")
 
 local HUB = 100
--- { name, enum Region, flag of the first badge (include/constants/flags.h and region_flags.h) }
-local REGIONS = { { "hoenn", 3, 0x94F }, { "johto", 2, 0x63F8 }, { "kanto", 1, 0xA4B }, { "sinnoh", 4, 0x6C78 } }
+local REGIONS = { { "hoenn", 3 }, { "johto", 2 }, { "kanto", 1 }, { "sinnoh", 4 } } -- enum Region
 local HOENN = 3
 local SPECIES_SNORLAX, SPECIES_MAGIKARP, MOVE_SPLASH = 143, 129, 150
 local TURNS, FEW_TURNS = 30, 10 -- always or never shows in a few turns; a half needs more
@@ -34,11 +34,6 @@ local function runScript(bytes)
   F.w32(S.sGlobalScriptContext + S.ScriptCtx.scriptPtr, SCRIPT_BUF)
   F.w8(S.sGlobalScriptContextStatus, 0)
   F.idle(20)
-end
--- The script commands reach every flag bank, Sinnoh's included.
-local function setBadge(flag, on)
-  local b = { on and 0x29 or 0x2A }; le16(b, flag); b[#b + 1] = 0x02
-  runScript(b)
 end
 local function giveLead()
   F.dbg(); F.sel(2); F.sel(8); F.bOut(4)   -- Party > Clear Party
@@ -100,6 +95,31 @@ local function refusals(tag, region, turns)
 end
 
 F.ownFriendship = true
+local VAR_PETALBURG_GYM_STATE = 0x4085
+local function gymState() return F.r16(F.sb1() + S.SaveBlock1.vars + (VAR_PETALBURG_GYM_STATE - 0x4000) * 2) end
+
+-- Walks up to Norman and talks. He sends the player to Wally's catching lesson and back.
+local function talkToFather()
+  F.w8(F.sb2() + S.SaveBlock2.currentRegion, HOENN)
+  F.w32(S.gCurrentRegion, HOENN)
+  if not F.check("Petalburg Gym reached", F.warpTo(0, 0, 8, 0, 0, 1, 0, 0, 0, 8, 1, "petalburg_gym")) then return end
+  F.idle(60)
+  for _ = 1, 8 do F.step("Up") end
+  F.check("no talk yet: the Gym state is 0", gymState() == 0, "state " .. gymState())
+  F.shot("norman_before")
+  local lesson = false
+  for i = 1, 24000 do
+    if i % 12 == 0 then F.press("A", 2) end
+    F.idle(1)
+    if inBattle() then lesson = true end
+    if gymState() >= 2 then break end
+  end
+  F.check("Wally's lesson was played", lesson)
+  F.check("the talk ends in Gym state 2", gymState() == 2, "state " .. gymState())
+  F.idle(120)
+  F.shot("norman_after")
+end
+
 F.run(function()
   if not F.boot(HUB) then F.check("boot", false); F.finish(); return end
   F.check("a Lv. 60 lead met at Lv. 60", giveLead())
@@ -111,19 +131,17 @@ F.run(function()
   local function never(n) return n == 0 end
   local function always(n, turns) return n == turns end
   for _, c in ipairs(REGIONS) do
-    case(c[1] .. "_no_badges", c[2], 0, FEW_TURNS, c[1] .. ": without badges even friendship 0 obeys", never)
+    case(c[1] .. "_before", c[2], 0, FEW_TURNS, c[1] .. ": before the talk even friendship 0 obeys", never)
   end
+  talkToFather()
   for _, c in ipairs(REGIONS) do
-    setBadge(c[3], true)
-    case(c[1] .. "_first_badge", HOENN, 0, FEW_TURNS, c[1] .. ": its first badge starts obedience", always)
-    setBadge(c[3], false)
+    case(c[1] .. "_after", c[2], 0, FEW_TURNS, c[1] .. ": after the talk friendship 0 refuses every order", always)
   end
-  setBadge(REGIONS[1][3], true)
   case("half", HOENN, 50, TURNS, "friendship 50 refuses about half the orders", function(n) return n >= 5 and n <= 25 end)
   for _, c in ipairs(REGIONS) do
     case(c[1] .. "_friendly", c[2], 100, FEW_TURNS, c[1] .. ": friendship 100 always obeys", never)
   end
   F.grantBadges()
-  case("many_badges", HOENN, 0, FEW_TURNS, "more badges do not make it obey", always)
+  case("badges", HOENN, 0, FEW_TURNS, "badges do not make it obey", always)
   F.finish()
 end)

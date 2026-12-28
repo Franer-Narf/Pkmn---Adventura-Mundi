@@ -1,4 +1,4 @@
-## 2.5 · Obediencia desde la primera medalla
+## 2.5 · Obediencia desde la primera charla con el padre
 
 Hecha y probada en las dos ROM, y unida a `sinnoh-2.5`. Falta que Franer la pruebe. [Informe y pruebas](OBEDIENCIA.md)
 

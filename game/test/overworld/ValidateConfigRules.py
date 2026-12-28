@@ -549,7 +549,7 @@ RULES = [
              rf"{STAT} of {MON}",
          ], scope=r"BADGE|stat of all your")),
     Rule("badge obedience", "GetAttackerObedienceForAction in src/battle_util.c", lambda c: True,
-         "after the first badge only friendship decides obedience (B_OBEDIENCE_FRIENDSHIP)", "badges raised the level that obeys",
+         "after the first talk with Norman only friendship decides obedience (B_OBEDIENCE_FRIENDSHIP)", "badges raised the level that obeys",
          check_badge_obedience),
     Rule("field poison", "OW_POISON_DAMAGE", lambda c: c.value("OW_POISON_DAMAGE") <= GENS["GEN_3"],
          "poison drains HP while walking until the POKéMON faints", "poison only hurts in battle, or stops at 1 HP",
