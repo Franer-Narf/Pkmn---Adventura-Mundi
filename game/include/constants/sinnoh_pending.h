@@ -48,5 +48,11 @@
 #define PARTNER_CHERYL           PARTNER_NONE
 #define PARTNER_MIRA             PARTNER_NONE
 #define PARTNER_RILEY            PARTNER_NONE
+#define PARTNER_MARLEY           PARTNER_NONE
+#define PARTNER_BUCK             PARTNER_NONE
+
+// Tiempo: la ventisca y la nevada fuerte de la base son otro sistema de nieve.
+#define WEATHER_SNOW_HEAVY WEATHER_SNOW
+#define WEATHER_BLIZZARD   WEATHER_SNOW
 
 #endif // GUARD_CONSTANTS_SINNOH_PENDING_H

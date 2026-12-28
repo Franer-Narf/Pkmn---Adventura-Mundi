@@ -177,9 +177,14 @@ def strip(maps):
     keep = reach(links, start)
     out, review = {}, {}
     for name, (data, _) in maps.items():
-        out[name] = data, scripts[name].text(keep)
-        # Alguien que se queda todavía mueve a uno de los que se van: hay que mirarlo a mano.
+        # Alguien que se queda todavía mueve a uno de los que se van. Esas órdenes quedan comentadas y
+        # la escena, sin él: la rehace CL-7.
         broken = sorted(l for l in scripts[name].order if l in keep and names[name] & links[l])
+        for label in broken:
+            scripts[name].blocks[label] = [
+                f"\t@ PENDIENTE CL-7: {l.strip()}" if names[name] & set(WORD.findall(code(l))) else l
+                for l in scripts[name].blocks[label]]
         if broken:
             review[name] = broken
+        out[name] = data, scripts[name].text(keep)
     return out, review
