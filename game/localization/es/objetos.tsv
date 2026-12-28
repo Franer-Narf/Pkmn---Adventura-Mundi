@@ -2183,7 +2183,8 @@ src/data/items.h::gItemsInfo[ITEM_TM_SNATCH].name	TM49	MT49
 src/data/items.h::gItemsInfo[ITEM_TM_SNATCH].description	Steals the effects\nof the move the foe\nis trying to use.	Roba el efecto del\nmovimiento que va a\nusar el rival.
 src/data/items.h::gItemsInfo[ITEM_TM_OVERHEAT].name	TM50	MT50
 src/data/items.h::gItemsInfo[ITEM_TM_OVERHEAT].description	Enables full-power\nattack, but sharply\nlowers Sp. Atk.	Ataque total que\nbaja mucho el At.\nEsp. propio.
-src/data/items.h::gItemsInfo[ITEM_TM51].name	TM51	MT51
+src/data/items.h::gItemsInfo[ITEM_TM_DARK_PULSE].name	TM51	MT51
+src/data/items.h::gItemsInfo[ITEM_TM_DARK_PULSE].description	Attacks with a dark\naura that may make\nthe foe flinch.	Aura siniestra que\npuede hacer\nretroceder.
 src/data/items.h::gItemsInfo[ITEM_TM52].name	TM52	MT52
 src/data/items.h::gItemsInfo[ITEM_TM53].name	TM53	MT53
 src/data/items.h::gItemsInfo[ITEM_TM54].name	TM54	MT54

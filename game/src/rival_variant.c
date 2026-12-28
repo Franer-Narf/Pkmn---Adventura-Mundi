@@ -3,11 +3,16 @@
 #include "egg_hatch.h"
 #include "event_data.h"
 #include "new_game.h"
+#include "overworld.h"
 #include "pokemon.h"
+#include "regions.h"
 #include "rival_variant.h"
 #include "strings.h"
 #include "constants/characters.h"
 #include "constants/event_objects.h"
+#include "constants/flags.h"
+#include "constants/map_types.h"
+#include "constants/maps.h"
 #include "constants/opponents.h"
 
 // The Hoenn rival changes with two player names. A girl named Ari has Franer, with his own look and lines.
@@ -86,28 +91,162 @@ const u8 *RivalVariant_GetText(const u8 *text)
     return text;
 }
 
-// Franer brings a Latios to the meetings after the League. Returns NULL for any other trainer.
-const struct Trainer *RivalVariant_GetTrainerWithLatios(u16 trainerId, struct Trainer *copy, struct TrainerMon *party)
-{
-    static const struct TrainerMon sLatios =
-    {
-        .species = SPECIES_LATIOS,
-        .lvl = 52,
-        .iv = TRAINER_PARTY_IVS(24, 24, 24, 24, 24, 24),
-        .moves = {MOVE_DRAGON_PULSE, MOVE_PSYCHIC, MOVE_THUNDERBOLT, MOVE_RECOVER},
-    };
-    const struct Trainer *trainer = GetTrainerStructFromId(trainerId);
+// Franer and Ari have two Pokémon each in every team, whatever the rest of it is.
+#define SIGNATURE_MONS 2
+#define SIGNATURE_IV 31
+#define SIGNATURE_EV (MAX_TOTAL_EVS / NUM_STATS)
 
-    if (trainerId < TRAINER_COMPANION_BRENDAN_TREECKO || trainerId > TRAINER_COMPANION_BRENDAN_MUDKIP
-     || trainer->partySize >= PARTY_SIZE || RivalVariant_Get() != RIVAL_VARIANT_FRANER)
-        return NULL;
+static const u16 sSignatureMons[][SIGNATURE_MONS] =
+{
+    [RIVAL_VARIANT_FRANER] = {SPECIES_LATIOS, SPECIES_LATIAS},
+    [RIVAL_VARIANT_ARI] = {SPECIES_LATIAS, SPECIES_LAPRAS},
+};
+
+// The Hoenn rival, except on Route 103, where the player has a single Pokémon.
+static bool32 HasSignatureMons(u16 trainerId)
+{
+    switch (trainerId)
+    {
+    case TRAINER_BRENDAN_RUSTBORO_TREECKO:
+    case TRAINER_BRENDAN_RUSTBORO_TORCHIC:
+    case TRAINER_BRENDAN_RUSTBORO_MUDKIP:
+    case TRAINER_BRENDAN_ROUTE_110_TREECKO:
+    case TRAINER_BRENDAN_ROUTE_110_TORCHIC:
+    case TRAINER_BRENDAN_ROUTE_110_MUDKIP:
+    case TRAINER_BRENDAN_ROUTE_119_TREECKO:
+    case TRAINER_BRENDAN_ROUTE_119_TORCHIC:
+    case TRAINER_BRENDAN_ROUTE_119_MUDKIP:
+    case TRAINER_BRENDAN_LILYCOVE_TREECKO:
+    case TRAINER_BRENDAN_LILYCOVE_TORCHIC:
+    case TRAINER_BRENDAN_LILYCOVE_MUDKIP:
+    case TRAINER_COMPANION_BRENDAN_TREECKO:
+    case TRAINER_COMPANION_BRENDAN_TORCHIC:
+    case TRAINER_COMPANION_BRENDAN_MUDKIP:
+        return RivalVariant_Get() == RIVAL_VARIANT_FRANER;
+    case TRAINER_MAY_RUSTBORO_TREECKO:
+    case TRAINER_MAY_RUSTBORO_TORCHIC:
+    case TRAINER_MAY_RUSTBORO_MUDKIP:
+    case TRAINER_MAY_ROUTE_110_TREECKO:
+    case TRAINER_MAY_ROUTE_110_TORCHIC:
+    case TRAINER_MAY_ROUTE_110_MUDKIP:
+    case TRAINER_MAY_ROUTE_119_TREECKO:
+    case TRAINER_MAY_ROUTE_119_TORCHIC:
+    case TRAINER_MAY_ROUTE_119_MUDKIP:
+    case TRAINER_MAY_LILYCOVE_TREECKO:
+    case TRAINER_MAY_LILYCOVE_TORCHIC:
+    case TRAINER_MAY_LILYCOVE_MUDKIP:
+    case TRAINER_COMPANION_MAY_TREECKO:
+    case TRAINER_COMPANION_MAY_TORCHIC:
+    case TRAINER_COMPANION_MAY_MUDKIP:
+        return RivalVariant_Get() == RIVAL_VARIANT_ARI;
+    default:
+        return FALSE;
+    }
+}
+
+static bool32 IsSignatureMon(u32 variant, enum Species species)
+{
+    for (u32 i = 0; i < SIGNATURE_MONS; i++)
+    {
+        if (sSignatureMons[variant][i] == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Copies a team with the two Pokémon of a variant just before its last member, the starter. In a full team
+// they take the place of the first members.
+const struct Trainer *RivalVariant_AddSignatureMons(u32 variant, const struct Trainer *trainer, struct Trainer *copy, struct TrainerMon *party, u32 maxSize)
+{
+    u32 others = trainer->partySize - 1;
+    u32 room = maxSize - SIGNATURE_MONS - 1;
+    u32 size = 0;
+
+    for (u32 i = others > room ? others - room : 0; i < others; i++)
+    {
+        if (!IsSignatureMon(variant, trainer->party[i].species))
+            party[size++] = trainer->party[i];
+    }
+    for (u32 i = 0; i < SIGNATURE_MONS; i++)
+    {
+        party[size++] = (struct TrainerMon)
+        {
+            .species = sSignatureMons[variant][i],
+            .lvl = trainer->party[others].lvl,
+            .iv = TRAINER_PARTY_IVS(SIGNATURE_IV, SIGNATURE_IV, SIGNATURE_IV, SIGNATURE_IV, SIGNATURE_IV, SIGNATURE_IV),
+            .ev = TRAINER_PARTY_EVS(SIGNATURE_EV, SIGNATURE_EV, SIGNATURE_EV, SIGNATURE_EV, SIGNATURE_EV, SIGNATURE_EV),
+            .gender = TRAINER_MON_RANDOM_GENDER,
+            .nature = trainer->party[others].nature,
+            .ball = trainer->party[others].ball,
+            .dynamaxLevel = trainer->party[others].dynamaxLevel,
+        };
+    }
+    party[size++] = trainer->party[others];
 
     memcpy(copy, trainer, sizeof(*copy));
-    memcpy(party, trainer->party, trainer->partySize * sizeof(*party));
-    memcpy(&party[trainer->partySize], &sLatios, sizeof(sLatios));
     copy->party = party;
-    copy->partySize++;
+    copy->partySize = size;
     return copy;
+}
+
+// Returns NULL for a Trainer whose team does not change.
+const struct Trainer *RivalVariant_GetTrainer(u16 trainerId, struct Trainer *copy, struct TrainerMon *party, u32 maxSize)
+{
+    if (!HasSignatureMons(trainerId))
+        return NULL;
+    return RivalVariant_AddSignatureMons(RivalVariant_Get(), GetTrainerStructFromId(trainerId), copy, party, maxSize);
+}
+
+// Scaling gives every member the IVs and EVs of its Trainer, so these two get theirs back.
+void RivalVariant_TrainSignatureMons(struct Pokemon *party, u16 trainerId)
+{
+    u32 iv = SIGNATURE_IV, ev = SIGNATURE_EV;
+
+    if (!HasSignatureMons(trainerId))
+        return;
+
+    for (u32 slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        struct Pokemon *mon = &party[slot];
+
+        if (!IsSignatureMon(RivalVariant_Get(), GetMonData(mon, MON_DATA_SPECIES)))
+            continue;
+        for (u32 stat = 0; stat < NUM_STATS; stat++)
+        {
+            SetMonData(mon, MON_DATA_HP_IV + stat, &iv);
+            SetMonData(mon, MON_DATA_HP_EV + stat, &ev);
+        }
+        CalculateMonStats(mon);
+        if (mon->hp != 0)
+            SetMonData(mon, MON_DATA_HP, &mon->maxHP);
+    }
+}
+
+// After the DYNAMO BADGE, the rival calls once to meet in the Oceanic Museum. In an older save, with the badge
+// already won, the call comes on the first steps outdoors.
+bool32 RivalVariant_ShouldCallToMuseum(void)
+{
+    if (FlagGet(FLAG_RIVAL_MUSEUM_CALL) || !FlagGet(FLAG_BADGE03_GET) || !FlagGet(FLAG_SYS_POKENAV_GET)
+     || !FlagGet(FLAG_HIDE_SLATEPORT_CITY_OCEANIC_MUSEUM_AQUA_GRUNTS)
+     || RivalVariant_Get() == RIVAL_VARIANT_NONE || GetCurrentRegion() != REGION_HOENN)
+        return FALSE;
+
+    switch (gMapHeader.mapType)
+    {
+    case MAP_TYPE_TOWN:
+    case MAP_TYPE_CITY:
+    case MAP_TYPE_ROUTE:
+    case MAP_TYPE_OCEAN_ROUTE:
+        return TRUE;
+    default:
+        return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM)
+            && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM);
+    }
+}
+
+bool32 RivalVariant_IsWaitingInMuseum(void)
+{
+    return FlagGet(FLAG_RIVAL_MUSEUM_CALL) && !FlagGet(FLAG_RIVAL_MUSEUM_DONE) && RivalVariant_Get() != RIVAL_VARIANT_NONE;
 }
 
 const u8 *RivalVariant_GetTrainerName(enum TrainerPicID pic, const u8 *name)

@@ -392,6 +392,12 @@ void Companions_OnMapLoad(void)
     sSunset = FALSE;
     FlagSet(FLAG_HIDE_COMPANION);
     FlagSet(FLAG_HIDE_COMPANION_FRIEND);
+    if (GetCurrentMap() == MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F)
+    {
+        if (RivalVariant_IsWaitingInMuseum())
+            Show(COMPANION_HOENN);
+        return;
+    }
     if (!FlagGet(FLAG_HOENN_CHAMPION))
         return;
     if (VarGet(VAR_COMPANION_NEXT_DAY) == 0)

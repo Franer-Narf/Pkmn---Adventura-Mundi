@@ -1161,6 +1161,29 @@ void GetStarterGiveResult(void)
     gSpecialVar_Result = sStarterGiveResult;
 }
 
+// Ari already has a Lapras by then, but the first battle is for the starter. The second call, after the
+// battle, leaves the party in order.
+static void SwapStarterAndLead(void)
+{
+    if (sStarterGiveResult != MON_GIVEN_TO_PARTY || !FlagGet(FLAG_ARI_GOT_LAPRAS))
+        return;
+
+    struct Pokemon *party = gParties[B_TRAINER_PLAYER];
+    u32 starter = CalculatePlayerPartyCount() - 1;
+
+    for (u32 slot = 0; slot < starter; slot++)
+    {
+        if (!GetMonData(&party[slot], MON_DATA_IS_EGG))
+        {
+            struct Pokemon first = party[slot];
+
+            party[slot] = party[starter];
+            party[starter] = first;
+            return;
+        }
+    }
+}
+
 static void CB2_GiveStarter(void)
 {
     u16 starterMon;
@@ -1168,6 +1191,7 @@ static void CB2_GiveStarter(void)
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
     sStarterGiveResult = ScriptGiveMon(starterMon, 5, ITEM_NONE);
+    SwapStarterAndLead();
     ResetTasks();
     PlayBattleBGM();
     SetMainCallback2(CB2_StartFirstBattle);
@@ -1195,6 +1219,7 @@ static void CB2_StartFirstBattle(void)
 
 static void CB2_EndFirstBattle(void)
 {
+    SwapStarterAndLead();
     Overworld_ClearSavedMusic();
     DowngradeBadPoison();
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
