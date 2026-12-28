@@ -1,3 +1,7 @@
+## 2.5 · Tipo en los combates y pista del Pokéathlon
+
+A02 y A11 están terminadas, aprobadas por Franer y unidas a `sinnoh-2.5`. [Informe y pruebas](TIPO_Y_PISTA.md)
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 A01, A03, A05, A10 y A12 están en `sinnoh-2.5`, revisadas y unidas desde `sinnoh-2.5-codex`. A10 queda con los [porcentajes definitivos](EXPERIENCIA.md) que fijó Franer el 28 de diciembre. [Informe y pruebas de la entrega](AJUSTES_2_5.md).
