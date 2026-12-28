@@ -3,6 +3,8 @@
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_gimmick.h"
+#include "battle_interface.h"
+#include "bw_battle_ui.h"
 #include "decompress.h"
 #include "graphics.h"
 #include "pokedex.h"
@@ -12,50 +14,30 @@
 static void LoadTypeSpritesAndPalettes(void);
 static void LoadTypeIconsPerBattler(enum BattlerId, u32);
 
-static bool32 UseDoubleBattleCoords(u32);
-
 static enum Type GetMonPublicType(enum BattlerId, u32);
 static bool32 ShouldHideUncaughtType(enum Species species);
 static bool32 ShouldHideUnseenType(enum Species species);
 static enum Type GetMonDefensiveTeraType(struct Pokemon *, struct Pokemon *, enum BattlerId, u32, enum Species, enum Species);
 static bool32 IsIllusionActiveAndTypeUnchanged(struct Pokemon *, enum Species, enum BattlerId);
 
-static void CreateSpriteFromType(u32, bool32, enum Type[], u32, enum BattlerId);
+static void CreateSpriteFromType(u32, enum Type[], u32, enum BattlerId);
 static bool32 ShouldSkipSecondType(enum Type[], u32);
-static void SetTypeIconXY(s32*, s32*, u32, bool32, u32);
+static u32 CountTypeIcons(enum Type[]);
 
-static void CreateSpriteAndSetTypeSpriteAttributes(enum Type, u32 x, u32 y, u32, enum BattlerId, bool32);
-static bool32 ShouldFlipTypeIcon(bool32, u32, enum Type);
+static void CreateSpriteAndSetTypeSpriteAttributes(enum Type, u32, u32, u32, enum BattlerId);
+static void SetTypeIconPosition(struct Sprite *);
 
 static void SpriteCB_TypeIcon(struct Sprite*);
 static void DestroyTypeIcon(struct Sprite*);
 static void FreeAllTypeIconResources(void);
 static bool32 ShouldHideTypeIcon(enum BattlerId);
-static s32 GetTypeIconHideMovement(bool32, u32);
-static s32 GetTypeIconSlideMovement(bool32, u32, s32);
-static s32 GetTypeIconBounceMovement(s32, u32);
 
-const struct Coords16 sTypeIconPositions[][2] =
-{
-    [B_POSITION_PLAYER_LEFT] =
-    {
-        [FALSE] = {221, 86},
-        [TRUE] = {144, 71},
-    },
-    [B_POSITION_OPPONENT_LEFT] =
-    {
-        [FALSE] = {20, 26},
-        [TRUE] = {97, 14},
-    },
-    [B_POSITION_PLAYER_RIGHT] =
-    {
-        [TRUE] = {156, 96},
-    },
-    [B_POSITION_OPPONENT_RIGHT] =
-    {
-        [TRUE] = {85, 39},
-    },
-};
+// The icons sit outside the healthbox bar, in the row of the level: right after it for the
+// opponent and right before it for the player, whose level already touches the screen edge.
+#define TYPE_ICON_SPACING    10 // Icons are 11px wide; two of them share a border.
+#define TYPE_ICON_OPPONENT_X 98 // From the left edge of the healthbox.
+#define TYPE_ICON_OPPONENT_Y 1  // From the top edge of the healthbox. Clears the tip of the bar.
+#define TYPE_ICON_PLAYER_Y   3
 
 const union AnimCmd sSpriteAnim_TypeIcon_Normal[] =
 {
@@ -195,22 +177,22 @@ const struct OamData sOamData_TypeIcons =
 {
     .affineMode = ST_OAM_AFFINE_OFF,
     .objMode = ST_OAM_OBJ_NORMAL,
-    .shape = SPRITE_SHAPE(8x16),
-    .size = SPRITE_SIZE(8x16),
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
     .priority = 1,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons2 =
 {
     .data = gBattleIcons_Gfx2,
-    .size = (8*16) * 9,
+    .size = TYPE_ICON_TILES * TILE_SIZE_4BPP * 9,
     .tag = TYPE_ICON_TAG_2,
 };
 
 const struct CompressedSpriteSheet sSpriteSheet_TypeIcons1 =
 {
     .data = gBattleIcons_Gfx1,
-    .size = (8*16) * 10,
+    .size = TYPE_ICON_TILES * TILE_SIZE_4BPP * 10,
     .tag = TYPE_ICON_TAG,
 };
 
@@ -265,7 +247,6 @@ static void LoadTypeIconsPerBattler(enum BattlerId battler, u32 position)
     u32 typeNum;
     enum Type types[2];
     enum BattlerId battlerId = GetBattlerAtPosition(position);
-    bool32 useDoubleBattleCoords = UseDoubleBattleCoords(battlerId);
 
     if (!IsBattlerAlive(battlerId))
         return;
@@ -274,21 +255,7 @@ static void LoadTypeIconsPerBattler(enum BattlerId battler, u32 position)
         types[typeNum] = GetMonPublicType(battlerId, typeNum);
 
     for (typeNum = 0; typeNum < 2; ++typeNum)
-        CreateSpriteFromType(position, useDoubleBattleCoords, types, typeNum, battler);
-}
-
-static bool32 UseDoubleBattleCoords(u32 position)
-{
-    if (!IsDoubleBattle())
-        return FALSE;
-
-    if ((position == B_POSITION_PLAYER_LEFT) && (gBattleMons[B_POSITION_PLAYER_RIGHT].species == SPECIES_NONE))
-        return FALSE;
-
-    if ((position == B_POSITION_OPPONENT_LEFT) && (gBattleMons[B_POSITION_OPPONENT_RIGHT].species == SPECIES_NONE))
-        return FALSE;
-
-    return TRUE;
+        CreateSpriteFromType(position, types, typeNum, battler);
 }
 
 static enum Type GetMonPublicType(enum BattlerId battlerId, u32 typeNum)
@@ -362,16 +329,17 @@ static bool32 IsIllusionActiveAndTypeUnchanged(struct Pokemon *monIllusion, enum
     return TRUE;
 }
 
-static void CreateSpriteFromType(u32 position, bool32 useDoubleBattleCoords, enum Type types[], u32 typeNum, enum BattlerId battler)
+static void CreateSpriteFromType(u32 position, enum Type types[], u32 typeNum, enum BattlerId battler)
 {
-    s32 x = 0, y = 0;
-
     if (ShouldSkipSecondType(types, typeNum))
         return;
 
-    SetTypeIconXY(&x, &y, position, useDoubleBattleCoords, typeNum);
+    CreateSpriteAndSetTypeSpriteAttributes(types[typeNum], typeNum, CountTypeIcons(types), position, battler);
+}
 
-    CreateSpriteAndSetTypeSpriteAttributes(types[typeNum], x, y, position, battler, useDoubleBattleCoords);
+static u32 CountTypeIcons(enum Type types[])
+{
+    return ShouldSkipSecondType(types, 1) ? 1 : 2;
 }
 
 static bool32 ShouldSkipSecondType(enum Type types[], u32 typeNum)
@@ -385,17 +353,11 @@ static bool32 ShouldSkipSecondType(enum Type types[], u32 typeNum)
     return TRUE;
 }
 
-static void SetTypeIconXY(s32* x, s32* y, u32 position, bool32 useDoubleBattleCoords, u32 typeNum)
-{
-    *x = sTypeIconPositions[position][useDoubleBattleCoords].x;
-    *y = sTypeIconPositions[position][useDoubleBattleCoords].y + (11 * typeNum);
-}
-
-static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y, u32 position, enum BattlerId battler, bool32 useDoubleBattleCoords)
+static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 typeNum, u32 numIcons, u32 position, enum BattlerId battler)
 {
     struct Sprite* sprite;
     const struct SpriteTemplate* spriteTemplate = gTypesInfo[type].useSecondTypeIconPalette ? &sSpriteTemplate_TypeIcons2 : &sSpriteTemplate_TypeIcons1;
-    u32 spriteId = CreateSpriteAtEnd(spriteTemplate, x, y, UCHAR_MAX);
+    u32 spriteId = CreateSpriteAtEnd(spriteTemplate, 0, 0, UCHAR_MAX);
 
     if (spriteId == MAX_SPRITES)
         return;
@@ -403,44 +365,37 @@ static void CreateSpriteAndSetTypeSpriteAttributes(enum Type type, u32 x, u32 y,
     sprite = &gSprites[spriteId];
     sprite->tMonPosition = position;
     sprite->tBattlerId = battler;
-    sprite->tVerticalPosition = y;
 
-    sprite->hFlip = ShouldFlipTypeIcon(useDoubleBattleCoords, position, type);
+    if (IsOnPlayerSide(GetBattlerAtPosition(position)))
+        sprite->tOffsetX = BattleUI_GetHealthboxLvlTextX(GetBattlerAtPosition(position)) - (numIcons - typeNum) * TYPE_ICON_SPACING - 1;
+    else
+        sprite->tOffsetX = TYPE_ICON_OPPONENT_X + typeNum * TYPE_ICON_SPACING;
 
+    SetTypeIconPosition(sprite);
     StartSpriteAnim(sprite, type);
 }
 
-static bool32 ShouldFlipTypeIcon(bool32 useDoubleBattleCoords, u32 position, enum Type typeId)
+// Follows the healthbox, which bobs while its battler chooses a move.
+static void SetTypeIconPosition(struct Sprite *sprite)
 {
-    enum BattleSide side = (useDoubleBattleCoords) ? B_SIDE_OPPONENT : B_SIDE_PLAYER;
+    enum BattlerId battler = GetBattlerAtPosition(sprite->tMonPosition);
+    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[battler]];
+    s32 offsetY = IsOnPlayerSide(battler) ? TYPE_ICON_PLAYER_Y : TYPE_ICON_OPPONENT_Y;
 
-    if (GetBattlerSide(GetBattlerAtPosition(position)) != side)
-        return FALSE;
-
-    return !gTypesInfo[typeId].isSpecialCaseType;
+    // Both sprites are placed by their center: 64x32 for the healthbox and 16x16 for the icon.
+    sprite->x = healthbox->x + healthbox->x2 - 32 + sprite->tOffsetX + 8;
+    sprite->y = healthbox->y + healthbox->y2 - 16 + offsetY + 8;
 }
 
 static void SpriteCB_TypeIcon(struct Sprite *sprite)
 {
-    u32 position = sprite->tMonPosition;
-    enum BattlerId battlerId = sprite->tBattlerId;
-    bool32 useDoubleBattleCoords = UseDoubleBattleCoords(GetBattlerAtPosition(position));
-
-    if (sprite->tHideIconTimer == NUM_FRAMES_HIDE_TYPE_ICON)
+    if (ShouldHideTypeIcon(sprite->tBattlerId))
     {
         DestroyTypeIcon(sprite);
         return;
     }
 
-    if (ShouldHideTypeIcon(battlerId))
-    {
-        sprite->x += GetTypeIconHideMovement(useDoubleBattleCoords, position);
-        ++sprite->tHideIconTimer;
-        return;
-    }
-
-    sprite->x += GetTypeIconSlideMovement(useDoubleBattleCoords,position, sprite->x);
-    sprite->y = GetTypeIconBounceMovement(sprite->tVerticalPosition,position);
+    SetTypeIconPosition(sprite);
 }
 
 static const u32 typeIconTags[] =
@@ -506,60 +461,4 @@ static bool32 ShouldHideTypeIcon(enum BattlerId battlerId)
             return FALSE;
 
     return TRUE;
-}
-
-static s32 GetTypeIconHideMovement(bool32 useDoubleBattleCoords, u32 position)
-{
-    if (useDoubleBattleCoords)
-    {
-        if (position == B_POSITION_PLAYER_LEFT || position == B_POSITION_PLAYER_RIGHT)
-            return 1;
-        else
-            return -1;
-    }
-
-    if (position == B_POSITION_PLAYER_LEFT)
-        return -1;
-    else
-        return 1;
-}
-
-static s32 GetTypeIconSlideMovement(bool32 useDoubleBattleCoords, u32 position, s32 xPos)
-{
-    if (useDoubleBattleCoords)
-    {
-        switch (position)
-        {
-        case B_POSITION_PLAYER_LEFT:
-        case B_POSITION_PLAYER_RIGHT:
-            if (xPos > sTypeIconPositions[position][useDoubleBattleCoords].x - 10)
-                return -1;
-            break;
-        default:
-        case B_POSITION_OPPONENT_LEFT:
-        case B_POSITION_OPPONENT_RIGHT:
-            if (xPos < sTypeIconPositions[position][useDoubleBattleCoords].x + 10)
-                return 1;
-            break;
-        }
-        return 0;
-    }
-
-    if (position == B_POSITION_PLAYER_LEFT)
-    {
-        if (xPos < sTypeIconPositions[position][useDoubleBattleCoords].x + 10)
-            return 1;
-    }
-    else
-    {
-        if (xPos > sTypeIconPositions[position][useDoubleBattleCoords].x - 10)
-            return -1;
-    }
-    return 0;
-}
-
-static s32 GetTypeIconBounceMovement(s32 originalY, u32 position)
-{
-    struct Sprite *healthbox = &gSprites[gHealthboxSpriteIds[GetBattlerAtPosition(position)]];
-    return originalY + healthbox->y2;
 }
