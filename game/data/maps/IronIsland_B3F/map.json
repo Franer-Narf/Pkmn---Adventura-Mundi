@@ -47,15 +47,15 @@
       "x": 15,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_IRON_ISLAND_B3F",
-      "dest_warp_id": "2"
+      "dest_map": "MAP_IRON_RUINS",
+      "dest_warp_id": "0"
     },
     {
       "x": 15,
       "y": 2,
       "elevation": 0,
-      "dest_map": "MAP_IRON_ISLAND_B3F",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_IRON_RUINS",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

@@ -108,7 +108,8 @@
     "gMapGroup_SinnohIndoorCentre",
     "gMapGroup_SinnohIndoorEast",
     "gMapGroup_SinnohIndoorNorth",
-    "gMapGroup_SinnohIndoorLeague"
+    "gMapGroup_SinnohIndoorLeague",
+    "gMapGroup_SinnohIndoorBattleZone"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1525,7 +1526,16 @@
     "AcuityLakefront",
     "PokmonLeague",
     "Route223",
-    "Route224"
+    "Route224",
+    "Route225",
+    "Route226",
+    "Route227",
+    "Route228",
+    "Route229",
+    "Route230",
+    "FightArea",
+    "SurvivalArea",
+    "ResortArea"
   ],
   "gMapGroup_SinnohSpecialAreas": [
     "LakeVerity",
@@ -1610,7 +1620,14 @@
     "SinnohVictoryRoad_B1F",
     "SinnohVictoryRoad_1F_Room1",
     "SinnohVictoryRoad_1F_Room2",
-    "SinnohVictoryRoad_1F_Room3"
+    "SinnohVictoryRoad_1F_Room3",
+    "StarkMountain",
+    "IronRuins",
+    "RockPeakRuins",
+    "StarkMountain_Room1",
+    "StarkMountain_Room3",
+    "StarkMountain_Room2_West",
+    "StarkMountain_Room2_East"
   ],
   "gMapGroup_SinnohIndoorWest": [
     "TwinleafTown_MainHouse_1F",
@@ -1822,5 +1839,29 @@
     "PokemonLeague_ChampionRoom",
     "PokemonLeague_HallOfFameRoom",
     "PokemonLeague_NorthPokemonCenter_1F"
+  ],
+  "gMapGroup_SinnohIndoorBattleZone": [
+    "Route225_Access",
+    "Route226_Access",
+    "Route225_House",
+    "Route226_House",
+    "Route227_House",
+    "Route228_House1",
+    "Route228_House2",
+    "FightArea_House1",
+    "FightArea_House2",
+    "FightArea_PokemonCenter_1F",
+    "FightArea_Mart",
+    "FightArea_FrontierGate",
+    "SurvivalArea_House1",
+    "SurvivalArea_House2",
+    "SurvivalArea_PokemonCenter_1F",
+    "SurvivalArea_Mart",
+    "SurvivalArea_Battleground",
+    "ResortArea_House",
+    "ResortArea_PokemonCenter_1F",
+    "ResortArea_RibbonSyndicate_F1",
+    "ResortArea_RibbonSyndicate_F2",
+    "ResortArea_Villa"
   ]
 }

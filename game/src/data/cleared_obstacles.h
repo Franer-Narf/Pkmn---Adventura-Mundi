@@ -438,6 +438,27 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCC481A2F, // Route222:53,19, bit 47
     0xCC481C30, // Route222:68,23, bit 48
     0xCC481E31, // Route222:78,9, bit 49
+    0xCC5A1232, // Route225:24,71, bit 50
+    0xCC5A1433, // Route225:24,72, bit 51
+    0xCC5A1634, // Route225:5,46, bit 52
+    0xCC5A1835, // Route225:5,47, bit 53
+    0xCC5A1A36, // Route225:6,18, bit 54
+    0xCC5A1C37, // Route225:6,19, bit 55
+    0xCC5A1E38, // Route225:26,39, bit 56
+    0xCC5A2039, // Route225:27,39, bit 57
+    0xCC60123A, // Route228:25,52, bit 58
+    0xCC60143B, // Route228:13,33, bit 59
+    0xCC60163C, // Route228:14,33, bit 60
+    0xCC60183D, // Route228:15,33, bit 61
+    0xCC620C3E, // Route229:52,22, bit 62
+    0xCC620E3F, // Route229:52,21, bit 63
+    0xCC621040, // Route229:40,10, bit 64
+    0xCC621241, // Route229:53,20, bit 65
+    0xCC621442, // Route229:58,20, bit 66
+    0xCC640E43, // Route230:36,8, bit 67
+    0xCC641044, // Route230:42,4, bit 68
+    0xCC641245, // Route230:51,10, bit 69
+    0xCC641446, // Route230:55,13, bit 70
     0xCE061647, // EternaForest:58,23, bit 71
     0xCE061848, // EternaForest:59,23, bit 72
     0xCE061A49, // EternaForest:61,23, bit 73
@@ -566,4 +587,9 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCE9C3CC4, // SinnohVictoryRoad_2F:5,34, bit 196
     0xCE9C3EC5, // SinnohVictoryRoad_2F:41,31, bit 197
     0xCE9C40C6, // SinnohVictoryRoad_2F:9,10, bit 198
+    0xCEAC0AC7, // StarkMountain_Room1:8,12, bit 199
+    0xCEAE04C8, // StarkMountain_Room3:9,11, bit 200
+    0xCEB014C9, // StarkMountain_Room2_West:43,31, bit 201
+    0xCEB01ACA, // StarkMountain_Room2_West:41,16, bit 202
+    0xCEB222CB, // StarkMountain_Room2_East:12,54, bit 203
 };

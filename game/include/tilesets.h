@@ -166,6 +166,7 @@ extern const struct Tileset gTileset_SinnohSootopolisGym;
 extern const struct Tileset gTileset_SinnohEverGrande;
 extern const struct Tileset gTileset_SinnohEliteFour;
 extern const struct Tileset gTileset_SinnohCableClub;
+extern const struct Tileset gTileset_SinnohLavaridge;
 // END tools/sinnoh tilesets
 #endif //GUARD_tilesets_H
 extern const struct Tileset gTileset_JohtoDayCare;

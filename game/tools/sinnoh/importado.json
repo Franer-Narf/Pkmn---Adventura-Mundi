@@ -328,18 +328,55 @@
     "PokemonLeague_LucianRoom",
     "PokemonLeague_ChampionRoom",
     "PokemonLeague_HallOfFameRoom",
-    "PokemonLeague_NorthPokemonCenter_1F"
+    "PokemonLeague_NorthPokemonCenter_1F",
+    "Route225",
+    "Route226",
+    "Route227",
+    "Route228",
+    "Route229",
+    "Route230",
+    "FightArea",
+    "SurvivalArea",
+    "ResortArea",
+    "StarkMountain",
+    "IronRuins",
+    "RockPeakRuins",
+    "StarkMountain_Room1",
+    "StarkMountain_Room3",
+    "StarkMountain_Room2_West",
+    "StarkMountain_Room2_East",
+    "Route225_Access",
+    "Route226_Access",
+    "Route225_House",
+    "Route226_House",
+    "Route227_House",
+    "Route228_House1",
+    "Route228_House2",
+    "FightArea_House1",
+    "FightArea_House2",
+    "FightArea_PokemonCenter_1F",
+    "FightArea_Mart",
+    "FightArea_FrontierGate",
+    "SurvivalArea_House1",
+    "SurvivalArea_House2",
+    "SurvivalArea_PokemonCenter_1F",
+    "SurvivalArea_Mart",
+    "SurvivalArea_Battleground",
+    "ResortArea_House",
+    "ResortArea_PokemonCenter_1F",
+    "ResortArea_RibbonSyndicate_F1",
+    "ResortArea_RibbonSyndicate_F2",
+    "ResortArea_Villa"
   ],
   "pending": {
     "SandgemTown": [
       "puerta 0: MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"
     ],
-    "IronIsland_B3F": [
-      "puerta 2: MAP_IRON_RUINS",
-      "puerta 3: MAP_IRON_RUINS"
-    ],
     "HearthomeCity": [
       "puerta 4: MAP_LILYCOVE_CITY_CONTEST_LOBBY"
+    ],
+    "FightArea_FrontierGate": [
+      "puerta 1: MAP_BATTLE_FRONTIER_OUTSIDE_WEST"
     ]
   },
   "specials": {
@@ -376,6 +413,19 @@
     "PastoriaCity_GreatMarshGate": [
       "SinnohCountAllMons",
       "SinnohMarshBinoculars"
+    ],
+    "ResortArea": [
+      "SinnohPartyMaxRibbons"
+    ],
+    "SurvivalArea_Battleground": [
+      "SinnohBattlegroundMsgSet",
+      "SinnohBattlegroundSelect"
+    ],
+    "ResortArea_RibbonSyndicate_F2": [
+      "SinnohSpaTreatment"
+    ],
+    "ResortArea_Villa": [
+      "SinnohDayOfWeek"
     ]
   },
   "pics": [
@@ -618,7 +668,61 @@
     "TRAINER_SINNOH_GLACIA: TRAINER_PIC_SINNOH_ELITE_FOUR_FLINT -> Elite Four Sidney",
     "TRAINER_SINNOH_NICOLAS_4: TRAINER_PIC_SINNOH_ELITE_FOUR_FLINT -> Elite Four Sidney",
     "TRAINER_SINNOH_DRAKE: TRAINER_PIC_SINNOH_ELITE_FOUR_LUCIAN -> Elite Four Sidney",
-    "TRAINER_SINNOH_NICOLAS_5: TRAINER_PIC_SINNOH_ELITE_FOUR_LUCIAN -> Elite Four Sidney"
+    "TRAINER_SINNOH_NICOLAS_5: TRAINER_PIC_SINNOH_ELITE_FOUR_LUCIAN -> Elite Four Sidney",
+    "TRAINER_SINNOH_HECTOR: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_TABITHA_MOSSDEEP: TRAINER_PIC_SINNOH_RANGER_F -> Pokemon Ranger F",
+    "TRAINER_SINNOH_WALLY_VR_1: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_TIANA: TRAINER_PIC_SINNOH_PSYCHIC_F -> Psychic F",
+    "TRAINER_SINNOH_JANICE: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_BRENDAN_ROUTE_119_MUDKIP: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_VIVI: TRAINER_PIC_SINNOH_RANGER_M -> Pokemon Ranger M",
+    "TRAINER_SINNOH_SALLY: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_ROBIN: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_RICK: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_BRENDAN_ROUTE_119_TORCHIC: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_MAY_ROUTE_110_MUDKIP: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_MAY_ROUTE_119_MUDKIP: TRAINER_PIC_SINNOH_RANGER_F -> Pokemon Ranger F",
+    "TRAINER_SINNOH_MAY_ROUTE_110_TREECKO: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_MAY_ROUTE_119_TREECKO: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_MAY_ROUTE_103_TORCHIC: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_MAY_ROUTE_110_TORCHIC: TRAINER_PIC_SINNOH_RANGER_M -> Pokemon Ranger M",
+    "TRAINER_SINNOH_MAY_ROUTE_119_TORCHIC: TRAINER_PIC_SINNOH_RANGER_F -> Pokemon Ranger F",
+    "TRAINER_SINNOH_DAVIS: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_MITCHELL: TRAINER_PIC_SINNOH_PSYCHIC_M -> Psychic M",
+    "TRAINER_SINNOH_HALLE: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_LORENZO: TRAINER_PIC_SINNOH_RANGER_M -> Pokemon Ranger M",
+    "TRAINER_SINNOH_SEBASTIAN: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_JENNA: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_SOPHIA: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_ANGELINA: TRAINER_PIC_SINNOH_ELITE_FOUR_FLINT -> Elite Four Sidney",
+    "TRAINER_SINNOH_KAI: TRAINER_PIC_SINNOH_LEADER_VOLKNER -> Leader Brawly",
+    "TRAINER_SINNOH_FERNANDO_1: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_DALTON_1: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_DALTON_2: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_DALTON_3: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_DALTON_4: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_DALTON_5: TRAINER_PIC_SINNOH_PSYCHIC_F -> Psychic F",
+    "TRAINER_SINNOH_BERNIE_1: TRAINER_PIC_SINNOH_PSYCHIC_M -> Psychic M",
+    "TRAINER_SINNOH_BERNIE_2: TRAINER_PIC_SINNOH_BIRD_KEEPER -> Pokemon Ranger F",
+    "TRAINER_SINNOH_BERNIE_4: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_BERNIE_5: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_ETHAN_1: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_ETHAN_3: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Cooltrainer M",
+    "TRAINER_SINNOH_ETHAN_4: TRAINER_PIC_SINNOH_ACE_TRAINER_F -> Cooltrainer F",
+    "TRAINER_SINNOH_JEFFREY_1: TRAINER_PIC_SINNOH_DRAGON_TAMER -> Dragon Tamer",
+    "TRAINER_SINNOH_CHARLOTTE: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_DEANDRE: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_1: TRAINER_PIC_SINNOH_LEADER_FANTINA -> Leader Roxanne",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_2: TRAINER_PIC_SINNOH_LEADER_MAYLENE -> Leader Roxanne",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_3: TRAINER_PIC_SINNOH_LEADER_WAKE -> Leader Brawly",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_4: TRAINER_PIC_SINNOH_LEADER_BYRON -> Leader Brawly",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_5: TRAINER_PIC_SINNOH_LEADER_CANDICE -> Leader Roxanne",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_6: TRAINER_PIC_SINNOH_LEADER_VOLKNER -> Leader Brawly",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_7: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_8: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_9: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_10: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker",
+    "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_11: TRAINER_PIC_SINNOH_ACE_TRAINER_M -> Hiker"
   ],
   "texts": {
     "TwinleafTown": [
@@ -1086,6 +1190,86 @@
     ],
     "SnowpointCity_Gym_1F": [
       "SnowpointCity_Gym_1F_Text_PtGymStatue"
+    ],
+    "Route227": [
+      "Route227_EventScript_SNBuck_T1",
+      "Route227_EventScript_SNBuck_T2",
+      "Route227_EventScript_SNBuck_T3",
+      "Route227_EventScript_SNBuck_T4",
+      "Route227_EventScript_SNBuck_T5",
+      "Route227_EventScript_SNWake_T1",
+      "Route227_EventScript_SNWake_T2",
+      "Route227_EventScript_SNWake_T3",
+      "Route227_EventScript_SNWake_T4",
+      "Route227_EventScript_SNWake_T5",
+      "Route227_EventScript_SNWake_T6",
+      "Route227_EventScript_SNWake_T7"
+    ],
+    "FightArea": [
+      "FightArea_EventScript_SNMulti_B1",
+      "FightArea_EventScript_SNMulti_B2",
+      "FightArea_EventScript_SNMulti_F1",
+      "FightArea_EventScript_SNMulti_V1",
+      "FightArea_EventScript_SNMulti_B3",
+      "FightArea_EventScript_SNMulti_F2",
+      "FightArea_EventScript_SNMulti_V2",
+      "FightArea_EventScript_SNMulti_B4",
+      "FightArea_EventScript_SNMulti_DF",
+      "FightArea_EventScript_SNMulti_DV",
+      "FightArea_EventScript_SNMulti_F3",
+      "FightArea_EventScript_SNMulti_V3",
+      "FightArea_EventScript_SNMulti_V4",
+      "FightArea_EventScript_SNMulti_B5",
+      "FightArea_EventScript_SNMulti_Thud",
+      "FightArea_EventScript_SNMulti_P0",
+      "FightArea_EventScript_SNMulti_B6",
+      "FightArea_EventScript_SNMulti_P1T",
+      "FightArea_EventScript_SNMulti_P2T",
+      "FightArea_EventScript_SNMulti_B7",
+      "FightArea_EventScript_SNMulti_K1"
+    ],
+    "StarkMountain": [
+      "StarkMountain_EventScript_SNFarewell_T1",
+      "StarkMountain_EventScript_SNFarewell_T2",
+      "StarkMountain_EventScript_SNFarewell_T3",
+      "StarkMountain_EventScript_SNFarewell_T4",
+      "StarkMountain_EventScript_SNFarewell_T5",
+      "StarkMountain_EventScript_SNFarewell_T6"
+    ],
+    "StarkMountain_Room3": [
+      "StarkMountain_Room3_EventScript_SNCharon_T1",
+      "StarkMountain_Room3_EventScript_SNCharon_T2",
+      "StarkMountain_Room3_EventScript_SNCharon_T3",
+      "StarkMountain_Room3_EventScript_SNCharon_T4",
+      "StarkMountain_Room3_EventScript_SNCharon_T5",
+      "StarkMountain_Room3_EventScript_SNCharon_T6",
+      "StarkMountain_Room3_EventScript_SNCharon_T7",
+      "StarkMountain_Room3_EventScript_SNCharon_T8",
+      "StarkMountain_Room3_EventScript_SNCharon_T9",
+      "StarkMountain_Room3_EventScript_SNCharon_T10",
+      "StarkMountain_Room3_EventScript_SNCharon_T11",
+      "StarkMountain_Room3_EventScript_SNCharon_T12",
+      "StarkMountain_Room3_EventScript_SNCharon_T13",
+      "StarkMountain_Room3_EventScript_SNCharon_T14",
+      "StarkMountain_Room3_EventScript_SNCharon_T15"
+    ],
+    "StarkMountain_Room2_West": [
+      "StarkMountain_Room2_EventScript_SNBuck_TeamUp",
+      "StarkMountain_Room2_EventScript_SNBuck_Together",
+      "StarkMountain_Room2_EventScript_SNBuck_Decided",
+      "StarkMountain_Room2_EventScript_SNBuck_Healthy",
+      "StarkMountain_Room2_EventScript_SNBuck_Stick"
+    ],
+    "Route228_House2": [
+      "Route228_House2_Text_PtNpc1_0",
+      "Route228_House2_Text_PtNpc1_1",
+      "Route228_House2_Text_PtNpc1_2"
+    ],
+    "SurvivalArea_PokemonCenter_1F": [
+      "SurvivalArea_PokemonCenter_1F_Text_PtNpc3_0"
+    ],
+    "SurvivalArea_Battleground": [
+      "SurvivalArea_Battleground_Text_PtNpc1_0"
     ]
   }
 }

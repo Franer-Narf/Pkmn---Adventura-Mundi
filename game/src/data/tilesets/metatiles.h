@@ -752,4 +752,8 @@ const u16 gMetatileAttributes_SinnohPastoriaCityGym[] = INCBIN_U16("data/tileset
 const u16 gMetatiles_SinnohEverGrande[] = INCBIN_U16("data/tilesets/secondary/sinnoh_ever_grande/metatiles.bin");
 
 const u16 gMetatileAttributes_SinnohEverGrande[] = INCBIN_U16("data/tilesets/secondary/sinnoh_ever_grande/metatile_attributes.bin");
+
+const u16 gMetatiles_SinnohLavaridge[] = INCBIN_U16("data/tilesets/secondary/sinnoh_lavaridge/metatiles.bin");
+
+const u16 gMetatileAttributes_SinnohLavaridge[] = INCBIN_U16("data/tilesets/secondary/sinnoh_lavaridge/metatile_attributes.bin");
 // END tools/sinnoh tilesets

@@ -2686,4 +2686,14 @@ const struct Tileset gTileset_SinnohCableClub =
     TILESET_METATILES(gMetatiles_CableClub, gMetatileAttributes_CableClub),
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SinnohLavaridge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SinnohLavaridge,
+    .palettes = gTilesetPalettes_SinnohLavaridge,
+    TILESET_METATILES(gMetatiles_SinnohLavaridge, gMetatileAttributes_SinnohLavaridge),
+    .callback = InitTilesetAnim_Lavaridge,
+};
 // END tools/sinnoh tilesets

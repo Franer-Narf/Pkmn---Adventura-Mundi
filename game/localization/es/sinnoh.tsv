@@ -272,6 +272,39 @@ data/maps/EternaForest/scripts.inc::EternaForest_Text_SNGardenia1	Gardenia: Hiya
 data/maps/EternaForest/scripts.inc::EternaForest_Text_SNGardenia2	Gardenia: I should check it out myself,\nbut going in there is…\p…Well, you know, being that I’m a Gym\nLeader, I’m always busy.\pSo, since I’m so busy, I can’t go in. It’s\nnot because I’m s-scared!\pS-so, good luck with your\ninvestigation!$	Gardenia: Debería\ninvestigar yo misma, pero…\pComo soy Líder de Gimnasio,\ntengo mucho trabajo.\pPor eso no puedo entrar.\n¡No es que tenga miedo!\pB… ¡Buena suerte con\nla investigación!$
 data/maps/EternaForest/scripts.inc::EternaForest_Text_Sign1	ETERNA FOREST$	Bosque Vetusto$
 data/maps/EternaForest/scripts.inc::EternaForest_Text_Sign2	ETERNA FOREST$	Bosque Vetusto$
+data/maps/FightArea/scripts.inc::FightArea_EventScript_SNFisher_After	What’s that? Any advice for fishing?\pWell, I’ll tell you. It’s all about the\nrod and technique!$	¿Qué dices? ¿Un consejo para pescar?\p¡Todo está en la caña\ny en la técnica!$
+data/maps/FightArea/scripts.inc::FightArea_EventScript_SNFisher_Ask	Hmm! A Super Rod is really good!\pWouldn’t you agree?$	¡La Supercaña es estupenda!\p¿A que sí?$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc1	Whenever I go to a new place, I get\nexcited over what I might discover.\pBut places I've visited before…\pEven those places thrill me with new\ndiscoveries!$	Cada vez que visito un lugar nuevo\nme ilusiona lo que descubriré.\pPero los lugares que ya conozco…\p¡Hasta en esos sitios descubro\ncosas que me emocionan!$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc2	Because of the volcano, the land\naround here is craggy.\pThe rough terrain and all the ups and\ndowns make it hard to hike.$	El terreno es escarpado\npor culpa del volcán.\pEntre las rocas y las cuestas,\ncuesta mucho caminar.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc3	The Battle Tower over in Hoenn…\pIt's a wall every Trainer\ndreams of climbing.$	La Torre Batalla de Hoenn…\pEs un muro que todo\nEntrenador sueña con escalar.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc4	I've battled many Trainers over the\nyears.\pI've gained some confidence in my\nskill levels, too.\pBut the world is still a huge place.\nIt's not easy to win in life!$	Llevo años combatiendo con\ntodo tipo de Entrenadores.\pHe ganado confianza\nen mis habilidades.\pPero el mundo es inmenso. ¡No\nes fácil triunfar en la vida!$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc5	The POKéMON LEAGUE's Elite Four come\nhere sometimes!$	¡A veces viene el Alto\nMando de la Liga Pokémon!$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc6	Your POKéMON are from SINNOH, aren't\nthey?\pThey're not what we're used to seeing\naround here.$	Tus Pokémon son\nde Sinnoh, ¿verdad?\pSon distintos a los que\nsolemos ver por aquí.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc7	Ahoy! Want to set\nsail for Sandgem Town?$	¡Ah del puerto! ¿Zarpamos\nhacia Pueblo Arena?$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc7_No	Oh, right. You'd rather just fly\neverywhere in some big hurry.$	Ah, claro. Con tanta prisa prefieres\nir volando a todas partes.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc7_Yes	Aye, right! It's anchors aweigh, then!$	¡A la orden! ¡Levad anclas!$
+data/maps/FightArea/scripts.inc::FightArea_Text_PtNpc8	There's no end to becoming tough!\pI just made that up, but it sounds\nkind of cool, huh?$	¡Siempre se puede ser más fuerte!\pMe lo acabo de inventar.\nSuena bien, ¿eh?$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc1_0	I love the Pokéathlon!\pI always try to beat\nmy own record.$	¡Me encanta el Pokéathlon!\pSiempre intento\nbatir mi récord.$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc2_0	Five things I need to remember\nbefore competing…\pRest.\pEat.\pDrink.\pStretch.\pAnd smile.\pThat spells REDSS. What\nkind of word is that?\pMaybe if I mix\nthem up… DRESS!\pRight! I still need\nto get changed!$	Antes de competir tengo que\nacordarme de cinco cosas…\pComer.\pEstirar.\pNadar.\pAndar.\pY reír.\pSi junto las iniciales,\nsale CENAR.\pVaya, ¿no había\ncomido ya?\p¡Será mejor que\nempiece de nuevo!$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc3_0	The Pokéathlon is up ahead!\pWho will I compete with?\nHow will my POKéMON do?\pIt’s a whole new adventure for me!$	¡Ahí está el Pokéathlon!\p¿Con quién competiré? ¿Qué\ntal lo harán mis Pokémon?\p¡Es toda una aventura para mí!$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc4_0	Welcome to the Pokéathlon!\pWould you like to know\nmore about this place?$	¡Te damos la bienvenida al Pokéathlon!\p¿Quieres saber más\nsobre este lugar?$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc4_1	This is the entrance to the\nPokéathlon in the Fight Area.\pYou'll meet Trainers and\nPOKéMON who love sports.\pHere in the Battle Zone we have\ndifferent events from Johto.\pIf you want to visit the Battle\nFrontier in Hoenn, take the boat.$	Esta es la entrada al Pokéathlon\nde la Zona de Combate.\pAquí conocerás a Entrenadores\ny Pokémon amantes del deporte.\pEn Bahía Gresca tenemos pruebas\ndistintas a las de Johto.\pPara ir al Frente de Batalla\nde Hoenn, toma el barco.$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc4_2	We hope you enjoy your visit!$	¡Que disfrutes de la visita!$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc5	Which topic should I explain?$	¿Qué quieres que te explique?$
+data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc6_0	I dream of battling Palmer at\nthe Battle Tower in Hoenn.\pI'd love to tell my grandkids\nabout that match someday!\pFirst I have to get good enough\nto face him… That's the hard part!$	Sueño con retar a Jericor en\nla Torre Batalla de Hoenn.\p¡Me encantaría contarles\nese combate a mis nietos!\pPrimero tengo que estar a su\naltura… ¡Eso es lo difícil!$
+data/maps/FightArea_House1/scripts.inc::FightArea_House1_Text_PtNpc1_0	Even from here, we can see\nthe peak of Mt. Coronet.\pOn a clear day you can see\nsnow all the way up there.\pSometimes I wonder what\nthe view is like from the top.$	Hasta desde aquí se ve\nla cima del Monte Corona.\pEn días despejados se distingue\nla nieve de allá arriba.\pA veces me pregunto cómo\nserán las vistas desde la cima.$
+data/maps/FightArea_House1/scripts.inc::FightArea_House1_Text_PtNpc2_0	Everyone’s fanatical about battling\nhere.$	Aquí todo el mundo\nenloquece por los combates.$
+data/maps/FightArea_House1/scripts.inc::FightArea_House1_Text_PtNpc3_0	People are people, and I’m me. I don’t\nlike to be compared.\pBut comparing with other people\nreveals things about yourself\lsometimes, too.\pThat’s why battling lots of different\nTrainers is so much fun.$	Yo soy yo y los demás son los demás.\nNo me gusta que me comparen.\pAunque a veces, al\ncompararte con otros,\laprendes cosas sobre ti.\pPor eso me divierte tanto\ncombatir con rivales distintos.$
+data/maps/FightArea_House2/scripts.inc::FightArea_House2_Text_PtNpc1_0	The Battle Zone used to attract only\nthe hardiest of the Trainers.\pThey were considered eccentric for\ngathering at a place like this.\pIt’s hard to believe how much it’s\nchanged since then.\pPlaces like the Fight Area and the\nSurvival Area just seemed to spring\pup overnight.$	Antes solo venían a Bahía Gresca\nlos Entrenadores más duros.\pLa gente los veía como bichos\nraros por reunirse aquí.\pCuesta creer lo mucho\nque ha cambiado.\pLugares como la Zona de Combate\ny la Zona Sobrevivir surgieron\pde la noche a la mañana.$
+data/maps/FightArea_House2/scripts.inc::FightArea_House2_Text_PtNpc2_0	TORCHIC: Chiic chic!$	Torchic: ¡Chiiic, chic!$
+data/maps/FightArea_House2/scripts.inc::FightArea_House2_Text_PtNpc3_0	He was one of those early eccentrics\nwho were around during the early days\pof the Battle Zone. Well, I was too.$	Él era uno de esos bichos\nraros de los primeros tiempos\pde Bahía Gresca. Bueno, yo también.$
+data/maps/FightArea_House2/scripts.inc::FightArea_House2_Text_PtNpc4	I am the Item Expert! I have mastery in\nthe way of items!\pYour POKéMON… Do they hold items?\pThe better the item they hold, the\nstronger they become.\pThere are items that are worthy of my\nrecommendation. Care to know?$	¡Soy el experto en objetos!\n¡Lo sé todo sobre ellos!\pTus Pokémon… ¿Llevan objetos?\pCuanto mejor sea el objeto,\nmás fuertes serán.\pTengo varios que\nrecomendarte. ¿Te interesa?$
+data/maps/FightArea_Mart/scripts.inc::FightArea_Mart_Text_PtNpc1_0	An item that guarantees you won’t ever\nlose a battle…\pThey don’t sell anything like that.$	Un objeto que te garantice\nganar todos los combates…\pAquí no venden nada de eso.$
+data/maps/FightArea_Mart/scripts.inc::FightArea_Mart_Text_PtNpc2_0	What items should POKéMON hold? It’s\nan important question.\pHere’s something else to think about.$	¿Qué objeto debería llevar cada\nPokémon? Es una cuestión clave.\pAhí va otra cosa en la que pensar.$
+data/maps/FightArea_Mart/scripts.inc::FightArea_Mart_Text_PtNpc2_1	Should one enhance a POKéMON’s strong\npoint?\pOr cover for a weakness instead?\pIt’s a dilemma that comes up every time\nI let a POKéMON hold an item.$	¿Conviene reforzar\nun punto fuerte?\p¿O compensar una debilidad?\pSiempre me asalta esa duda cuando\ndoy un objeto a un Pokémon.$
+data/maps/FightArea_PokemonCenter_1F/scripts.inc::FightArea_PokemonCenter_1F_Text_PtNpc1_0	Hoenn's Battle\nFrontier is tough…\pI took the boat\nback here to train.$	El Frente de Batalla\nde Hoenn es duro…\pHe vuelto en barco\npara entrenar.$
+data/maps/FightArea_PokemonCenter_1F/scripts.inc::FightArea_PokemonCenter_1F_Text_PtNpc2_0	The best Trainers from around the\ncountry…\pNo, the best Trainers from around the\nworld gather at the Battle Zone.$	Los mejores\nEntrenadores del país…\p¡Qué digo! Los mejores del mundo\nse reúnen en Bahía Gresca.$
+data/maps/FightArea_PokemonCenter_1F/scripts.inc::FightArea_PokemonCenter_1F_Text_PtNpc3_0	To toughen myself! To toughen my\nPOKéMON!\pFor that alone, I have come!$	¡Para hacerme más fuerte! ¡Para\nfortalecer a mis Pokémon!\p¡Solo he venido para eso!$
 data/maps/FloaromaMeadow/scripts.inc::SN_HoneyTree_Text_Ask	Slather the bark with Honey?$	¿Quieres untar la corteza con Miel?$
 data/maps/FloaromaMeadow/scripts.inc::SN_HoneyTree_Text_Done	The bark was slathered with Honey.$	Has untado la corteza con Miel.$
 data/maps/FloaromaMeadow/scripts.inc::SN_HoneyTree_Text_Mon	A wild {STR_VAR_1} appeared from the\ntree you slathered with Honey!$	¡Ha salido un {STR_VAR_1}\nsalvaje del árbol!$
@@ -520,6 +553,9 @@ data/maps/IronIsland_B2F_Right/scripts.inc::IronIsland_B2F_Right_Text_NoelDefeat
 data/maps/IronIsland_B2F_Right/scripts.inc::IronIsland_B2F_Right_Text_NoelIntro	The working-class hero says hi!$	¡El héroe de los obreros te saluda!$
 data/maps/IronIsland_B2F_Right/scripts.inc::IronIsland_B2F_Right_Text_NoelPost	I used to work here a long time ago,\nbefore it shut down.\pI worked at the ironworks near\nFloaroma Town, too.\pYou might say I’m drawn by iron as if by\nmagnet!$	Trabajé aquí hace tiempo,\nantes de que cerraran.\pTambién trabajé en\nla forja de Aromaflor.\pEl hierro me atrae\ncomo un imán.$
 data/maps/IronIsland_House/scripts.inc::IronIsland_House_Text_PtNpc1	Byron: Hm? You’re in training, then?\pYou know, my son trains as hard as you\ndo.\pBut I still treat him as if he were a\nchild.\pIt’s ridiculous, really. He is a proper\nGym Leader and all.\pIt’s always tricky between a father\nand son, it seems.\pHumph, I’ve wasted your time. Take this\nas my apology!$	Acerón: ¿Estás entrenando?\pMi hijo se esfuerza\ntanto como tú.\pY aún lo trato\ncomo a un niño.\pQué tontería, si ya\nes todo un Líder.\pSer padre nunca\nes fácil.\pVaya, te he hecho perder\nel tiempo. ¡Toma esto!$
+data/maps/IronRuins/scripts.inc::IronRuins_Text_PtSign1	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
+data/maps/IronRuins/scripts.inc::IronRuins_Text_PtSign2	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
+data/maps/IronRuins/scripts.inc::IronRuins_Text_PtSign3	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
 data/maps/JubilifeCity/scripts.inc::JubilifeCity_Text_ClownDone	You already have my COUPON! Go\nfind the others!$	¡Ya tienes mi Cupón! ¡Ve\na buscar los demás!$
 data/maps/JubilifeCity/scripts.inc::JubilifeCity_Text_ClownQuiz1	POKéNAV campaign quiz! Answer\ncorrectly to win a COUPON!\pDoes a POKéMON grow by defeating\nothers and gaining EXP. Points?$	¡Concurso PokéNav! Si\naciertas, ¡te llevas un Cupón!\p¿Crecen los Pokémon al vencer a otros\ny ganar Puntos de Experiencia?$
 data/maps/JubilifeCity/scripts.inc::JubilifeCity_Text_ClownQuiz2	POKéNAV campaign quiz time!\pJust like POKéMON have types, do\nmoves have types too?$	¡Otra pregunta del concurso PokéNav!\p¿Los movimientos también\ntienen tipos, como los Pokémon?$
@@ -968,6 +1004,49 @@ data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWhatAr
 data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWonderful	Butler: Master is a truly wonderful and\ngenerous person!\pIt’s on his orders that the garden, his\npride and joy, is open to all,\peven Trainers.$	Mayordomo: El señor es\nuna persona maravillosa.\pHa ordenado que el jardín\nesté abierto a todos,\pincluso a los Entrenadores.$
 data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_PtSign1	Victory Road Ahead$	Entrada a la Calle Victoria$
 data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_PtSign2	POKéMON LEAGUE Ahead$	Hacia la Liga Pokémon$
+data/maps/ResortArea/scripts.inc::ResortArea_EventScript_SNPtACETRAINERF_Text	Oh, how I long to become a member of\nthe Ribbon Syndicate.\pMy dearest POKéMON will be treated to\ndreamy experiences!$	Qué ganas tengo de entrar en\nel Sindicato de las Cintas.\p¡Mi querido Pokémon disfrutará\nde un trato de ensueño!$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_PtNpc2	Nothing is too good for my POKéMON.\nThere's no mountain too high to climb.\pThat's how I look at it.$	Para mi Pokémon, todo es poco.\n¡Escalaría cualquier montaña!\pAsí lo veo yo.$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_PtNpc3	You know how you can dig up cool stuff\nin the UNDERGROUND?\pPeople are saying they're digging up\nnew, different stuff.$	¿Sabes que en el Subsuelo se\ndesentierran cosas increíbles?\pDicen que ahora\nencuentran cosas nuevas.$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_PtNpc4	Nobody believes me, but something\nlurks in the Resort Area.\pIt's the hidden ruler of the area! You\nhave to believe me!\pIf you believe me, whip out your Super\nRod and go fishing.\pWho knows, you may just catch the\nmind-blowing ruler!$	Nadie me cree, pero algo acecha\nen la Zona de Descanso.\p¡Es el rey oculto\nde la zona! ¡Créeme!\pSi me crees, saca la Supercaña\ny ponte a pescar.\pQuién sabe, ¡quizá captures\na ese rey tan asombroso!$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_SNSyndNo	This is the Ribbon Syndicate. Only\nTrainers whose POKéMON have earned\lat least ten Ribbons may join.\pOh, how I long to become a member of\nthe Ribbon Syndicate…$	Esto es el Sindicato de las Cintas.\nSolo admiten a Entrenadores cuyos\lPokémon tengan diez Cintas o más.\pAy, cómo me gustaría entrar\nen el Sindicato de las Cintas…$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_SNSyndYes	A member of the Ribbon Syndicate? You\nare? Really?\pHow did you manage to collect so many\nPOKéMON Ribbons?$	¿Perteneces al Sindicato\nde las Cintas? ¿De verdad?\p¿Cómo has conseguido tantas\nCintas para tus Pokémon?$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_SNVilla1	Psst, hey, traveler! Yes, you! I want\nyou to have this Villa!\pOh, wait, no, no, no! It’s not what\nyou’re thinking!\pThis is no scam, see. In fact, you’ll be\ndoing me a favor!\pSee, I was given this Villa. But, to be\nhonest, I don’t need it, either.\pSo don’t say a word. Just nod and this\nVilla is yours!$	¡Psst! ¡Eh, tú! ¡Quiero\nregalarte esta Mansión!\p¡Eh, espera! ¡No\nes lo que parece!\pNo es un timo. ¡De hecho,\nme harías un favor!\pMe la regalaron, pero la verdad\nes que tampoco la necesito.\pNo digas nada. Asiente\ny la Mansión será tuya.$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_SNVilla2	Whew, that’s a load off my mind.\pThe original owner was from Hoenn, see?\pThe owner collected up all the rare\nstones of Sinnoh and went back home.\pI somehow got saddled with this place\nas if it were some gift.\pThere’s no figuring what rich folks will\nthink of next.\pStill, I thank you for helping me out.\nCome with me, will you?\pNone too shabby, you have to agree.\nStep inside for a look-see.$	Uf, qué peso me quito de encima.\pEl primer dueño era de Hoenn, ¿sabes?\pReunió todas las piedras raras\nde Sinnoh y volvió a su tierra.\pY a mí me encasquetó esta\ncasa como si fuera un regalo.\pQuién sabe qué se les pasará\npor la cabeza a los ricos.\pEn fin, gracias por echarme\nuna mano. ¿Me acompañas?\pNo está nada mal, ¿verdad?\nEntra y echa un vistazo.$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_SNVillaLocked	It’s a private villa.\nThe door is locked.$	Es una mansión privada. La\npuerta está cerrada con llave.$
+data/maps/ResortArea/scripts.inc::ResortArea_Text_SNVillaNo	What, I still strike you as shady? I\ndaresay I can’t blame you, though.\pAn offer to get a Villa for free… That\ndoes throw up red flags, I agree.$	¿Aún te parezco de poco fiar?\nLa verdad es que te entiendo.\pQue te regalen una Mansión…\nSí, es para sospechar.$
+data/maps/ResortArea_House/scripts.inc::ResortArea_House_Text_PtNpc1	All I need to be happy is my TV. That’s\nall I need.\pI learn so much just sitting here. I\nabsorb knowledge!\pI saw a show on traveling\nPOKéMON the other day.\pSome of them cover huge\ndistances every day.\pI've never met one, but I\nknow just what to look for.$	Para ser feliz me basta\ncon la tele. No pido más.\pAprendo mucho sin moverme\nde aquí. ¡Soy una esponja!\pEl otro día vi un programa\nsobre Pokémon viajeros.\pAlgunos recorren enormes\ndistancias a diario.\pNunca he visto uno,\npero sé en qué fijarme.$
+data/maps/ResortArea_House/scripts.inc::ResortArea_House_Text_PtNpc2_0	The best Trainers from all over\nmeet at Hoenn's Battle Frontier.\pYou can get there by boat.\pImagine how great it would feel\nto win there with your favorite\pPOKéMON you caught yourself.$	Los mejores Entrenadores se reúnen\nen el Frente de Batalla de Hoenn.\pPuedes ir en barco.\pImagina lo que debe de ser ganar\nallí con tu Pokémon favorito,\pese que tú capturaste.$
+data/maps/ResortArea_House/scripts.inc::ResortArea_House_Text_PtNpc3	You’ve seen every POKéMON in Sinnoh!\nThat is so cool!\pI’m going to travel with POKéMON when I\nget bigger!$	¡Has visto a todos los Pokémon\nde Sinnoh! ¡Qué pasada!\p¡De mayor viajaré\ncon mis Pokémon!$
+data/maps/ResortArea_PokemonCenter_1F/scripts.inc::ResortArea_PokemonCenter_1F_Text_PtNpc1_0	Do you know there’s a sure way to\nchange the world?\pDo a headstand, and the world turns\nupside down!$	¿Sabes cómo cambiar\nel mundo sin falta?\p¡Haz el pino y lo\npondrás patas arriba!$
+data/maps/ResortArea_PokemonCenter_1F/scripts.inc::ResortArea_PokemonCenter_1F_Text_PtNpc2_0	Wherever you are in the world!\pWhoever it is in the world!\pEveryone knows POKéMON! That’s\nfabulously fantastic!$	¡Vayas donde vayas!\p¡Seas quien seas!\p¡Todo el mundo conoce a los\nPokémon! ¡Es fantástico!$
+data/maps/ResortArea_RibbonSyndicate_F1/scripts.inc::ResortArea_RibbonSyndicate_F1_Text_PtNpc1_0	Welcome! We’ve looked forward to\nseeing you, {PLAYER}.\pI do hope you will enjoy the luxurious\natmosphere and services that only\pwe can provide.$	¡Te esperábamos,\n{PLAYER}!\pEspero que disfrutes del ambiente\ny de los lujos que solo aquí\ppodemos ofrecerte.$
+data/maps/ResortArea_RibbonSyndicate_F1/scripts.inc::ResortArea_RibbonSyndicate_F1_Text_PtNpc2_0	Just being in here is a sign of status,\njust so you know.$	Que sepas que estar aquí\nya es señal de distinción.$
+data/maps/ResortArea_RibbonSyndicate_F1/scripts.inc::ResortArea_RibbonSyndicate_F1_Text_PtNpc3	I wish men would pay more attention to\nthe way they dress themselves…$	Ojalá los hombres prestaran\nmás atención a cómo se visten…$
+data/maps/ResortArea_RibbonSyndicate_F1/scripts.inc::ResortArea_RibbonSyndicate_F1_Text_PtNpc4_0	SKITTY: Skiii!$	Skitty: ¡Squiii!$
+data/maps/ResortArea_RibbonSyndicate_F1/scripts.inc::ResortArea_RibbonSyndicate_F1_Text_PtNpc5_0	PSYDUCK: Gyaugyau!$	Psyduck: ¡Guauguau!$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_PtNpc2_0	Our service is very exclusive. We only\naccept five members a day.$	Nuestro servicio es muy exclusivo.\nSolo atendemos a cinco socios al día.$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_PtNpc3	Oh, I do apologize.\pWe can only provide one spa session a\nday to our members.$	Lo siento mucho.\pSolo podemos ofrecer una\nsesión de spa al día por socio.$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_PtNpc4_0	We’ve developed a reputation for\nbringing our members closer to\ptheir POKéMON.$	Tenemos fama de estrechar los\nlazos entre nuestros socios\py sus Pokémon.$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_SNSpa1	Ah, yes. Right this way, please…\pWe’re ready to begin. Please, relax all\nyour muscles.\pThis oil contains dissolved diamonds\nfor enhanced effectiveness.\pThis foam contains an extract taken\nfrom pearls.$	Muy bien. Por aquí, por favor…\pYa podemos empezar. Relaja\ntodos los músculos.\pEste aceite lleva diamantes\ndisueltos para potenciar su efecto.\pEsta espuma contiene\nextracto de perlas.$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_SNSpa2	There. All done.\pOur treatment has made your pampered\nbaby much more friendly to you.$	Ya está. Hemos terminado.\pDespués de tantos mimos, tu\nPokémon te quiere mucho más.$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_SNSpaAsk	How may we serve you today? Perhaps a\nspa treatment?\pOur spa treatment will make your\n{STR_VAR_1} grow more friendly.\pWould you care to have a spa\ntreatment, {PLAYER}?$	¿Qué deseas hoy? ¿Quizá\nun tratamiento de spa?\pCon el tratamiento, tu\n{STR_VAR_1} te cogerá más cariño.\p¿Te apetece una sesión\nde spa, {PLAYER}?$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_SNSpaDone	Oh, I do apologize.\pWe can only provide one spa session a\nday to our members.$	Lo siento mucho.\pSolo podemos ofrecer una\nsesión de spa al día por socio.$
+data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc::ResortArea_RibbonSyndicate_F2_Text_SNSpaNo	We hope to see you again.$	Esperamos volver a verte.$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc10	Maylene: What makes a Gym Leader a\ngood one?\pCandice: Gee, I wouldn’t know. That’s a\ntough question.\p…Maybe we should ask Gardenia\nsometime.$	Brega: ¿Qué hace que alguien\nsea un buen Líder de Gimnasio?\pInverna: Uf, ni idea. Vaya\npregunta más difícil.\p…Podríamos preguntárselo\na Gardenia algún día.$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc11	Volkner: My relationship to Flint?\nThere’s no love lost, that’s for sure.$	Lectro: ¿Que cómo me llevo con\nFausto? Mucho cariño no nos tenemos.$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc3	Mom: Oh, {PLAYER}! I’d heard from\n{PLAYER}, but…\pThis is quite grand for a Villa. This\nmakes me happy, dear!\pI’ll have a fun place to visit!$	Mamá: ¡Ah, {PLAYER}! Ya me\nlo dijo {PLAYER}, pero…\p¡Menuda Mansión!\n¡Qué alegría, cielo!\p¡Qué ganas de volver!$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc4	Roark: The Underground extends even\nunderneath the Resort Area.\pI wonder… If I really tried, would I be\nable to extend it to even places\plike Kanto and Johto?$	Roco: El Subsuelo llega hasta\ndebajo de la Zona de Descanso.\pMe pregunto… Si me esforzara de\nveras, ¿podría extenderlo hasta\pKanto y Johto?$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc5	Gardenia: Sigh… This is so dreamy… The\nResort Area’s a nice place.\pOf course, Eterna is a good place, too.\nWe have the huge forest, first of all.$	Gardenia: Ay… Qué maravilla… Me\nencanta la Zona de Descanso.\pAunque Vetusta también está muy\nbien. ¡Tenemos ese bosque enorme!$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc6	Fantina: Oh, c’est fantastique! This is\nwhere you practice dancing, non?$	Fantina: ¡Oh, c'est fantastique!\nAquí ensayas tus bailes, ¿no?$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc7	Maylene: What makes a Gym Leader a\ngood one?\pCandice: Gee, I wouldn’t know. That’s a\ntough question.\p…Maybe we should ask Gardenia\nsometime.$	Brega: ¿Qué hace que alguien\nsea un buen Líder de Gimnasio?\pInverna: Uf, ni idea. Vaya\npregunta más difícil.\p…Podríamos preguntárselo\na Gardenia algún día.$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc8	Byron: Gwahahahaha!\pI spent a long time living on Iron\nIsland.\pA place this fancy, I feel a little out\nof place.\pDon’t get me wrong, it’s a great place.\nIt’s nothing like my son’s!$	Acerón: ¡Ja, ja, ja, ja!\pViví mucho tiempo\nen Isla Hierro.\pEn un sitio tan elegante me\nsiento algo fuera de lugar.\p¡Ojo, que me encanta! ¡No se\nparece en nada a la casa de mi hijo!$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtNpc9	Wake: Hey! {PLAYER} told me to come.\pThis is some spread you’ve got here!\nIt’s spectacular, yeah!\pHow would I put it now…?\pIt’s, uh, spectacular! It is what it is!$	Mananti: ¡Me invitó {PLAYER}!\p¡Menuda casa tienes!\n¡Es espectacular!\p¿Cómo lo diría yo…?\pPues… ¡espectacular, eso!$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtSign1	{PLAYER} opened the order form.$	{PLAYER} abrió la hoja de pedido.$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtSign2	{PLAYER} opened the order form.$	{PLAYER} abrió la hoja de pedido.$
+data/maps/ResortArea_Villa/scripts.inc::ResortArea_Villa_Text_PtSign3	{PLAYER} opened the order form.$	{PLAYER} abrió la hoja de pedido.$
+data/maps/RockPeakRuins/scripts.inc::RockPeakRuins_Text_PtSign1	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
+data/maps/RockPeakRuins/scripts.inc::RockPeakRuins_Text_PtSign2	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
+data/maps/RockPeakRuins/scripts.inc::RockPeakRuins_Text_PtSign3	The POKéMON statue has stopped\nemanating power.$	La estatua del Pokémon ha\ndejado de emitir energía.$
 data/maps/Route201/scripts.inc::Route201_Text_PtFindMarts	You can find a POKéMON Mart in cities\nand most major towns.$	Hay una Tienda Pokémon en las ciudades\ny en casi todos los pueblos grandes.$
 data/maps/Route201/scripts.inc::Route201_Text_PtNpc1	Wild POKéMON lurk in tall grass. They\ncan come bursting out at any time.\pSo, if you're wanting to battle wild\nPOKéMON, just walk in tall grass.\pIf you want to avoid wild POKéMON,\nthen stay out of the tall grass.$	Los Pokémon salvajes se ocultan en la\nhierba alta. ¡Pueden salir de repente!\pSi quieres combatir con ellos,\npasea por la hierba alta.\pY si prefieres\nevitarlos, rodéala.$
 data/maps/Route201/scripts.inc::Route201_Text_PtNpc2	That ledge is one way. Jump down for a\nshortcut to TWINLEAF TOWN!$	Solo puedes saltar ese desnivel de\nbajada. ¡Es un atajo a Pueblo Hojaverde!$
@@ -1786,6 +1865,146 @@ data/maps/Route224/scripts.inc::Route224_Text_SNOak1	Oak: Ah, {PLAYER}! It’s g
 data/maps/Route224/scripts.inc::Route224_Text_SNOak2	Oak: I tried deciphering the\nengravings on the stone tablet.\pApparently, it is for a Trainer to\nengrave his or her thoughts after\pgrowing as a person on an adventure.\pA Trainer fitting that description\nwould be you.\pThat’s why I’m asking you for your help.\pYou’ve met many people and POKéMON;\nyou’ve experienced many things that\pshaped you into the person you are.\pI want you to sincerely tell me who\naffected you the most.\pTell me, to whom do you most want to\nsay your thanks?$	Oak: He intentado descifrar\nlas inscripciones de la losa.\pAl parecer, aquí graban sus\npensamientos los Entrenadores\pque han madurado en sus viajes.\pTú encajas en esa\ndescripción.\pPor eso te he pedido ayuda.\pHas conocido a muchas personas\ny Pokémon. Todo lo vivido\pte ha convertido en quien eres.\pDime de corazón quién te\nha dejado mayor huella.\p¿A quién te gustaría dar\nlas gracias en especial?$
 data/maps/Route224/scripts.inc::Route224_Text_SNOak3	{PLAYER} engraved a message of thanks\nto everyone met on the journey…$	{PLAYER} grabó su agradecimiento\na todos los que conoció en el viaje…$
 data/maps/Route224/scripts.inc::Route224_Text_SNOak4	Oak: ?! What was that POKéMON?\pIs it somehow connected to the stone\ntablet?\pHmm… Where did that POKéMON go? Its\ndestination is intriguing…$	Oak: ¡¿Qué Pokémon era ese?!\p¿Tendrá algo que\nver con la losa?\pMmm… ¿Adónde habrá\nido? Me intriga saberlo…$
+data/maps/Route225/scripts.inc::Route225_Text_AshleeDefeat	Your POKéMON are so muscular. It\nmakes me sigh seeing them…$	Tus Pokémon son tan musculosos\nque suspiro al verlos…$
+data/maps/Route225/scripts.inc::Route225_Text_AshleeIntro	In the embrace of Mother Nature,\npeople and POKéMON grow strong!$	¡En plena naturaleza, personas\ny Pokémon ganan fuerza!$
+data/maps/Route225/scripts.inc::Route225_Text_AshleePost	It doesn't matter where they grow.\pPOKéMON can be made tougher anywhere\nif you set your mind to it.$	Da igual dónde crezcan.\pSi te lo propones, puedes entrenar\na tus Pokémon en cualquier lugar.$
+data/maps/Route225/scripts.inc::Route225_Text_AudreyDefeat	Sheesh… I arrive in a new place, and it\nturns out to be the Battle Zone…$	Vaya… Llego a un sitio nuevo\ny resulta que es Bahía Gresca…$
+data/maps/Route225/scripts.inc::Route225_Text_AudreyIntro	I let my bird POKéMON carry me to\nwherever. And so, here I am!$	Dejé que mis aves me llevaran\nadonde quisieran. ¡Y aquí estoy!$
+data/maps/Route225/scripts.inc::Route225_Text_AudreyPost	I was born in the Hoenn region. I've\nonly just recently flown here.$	Nací en Hoenn. Hace poco\nque llegué aquí volando.$
+data/maps/Route225/scripts.inc::Route225_Text_DaisyDefeat	After this, I will reluctantly hand\nover the prize money to you…$	Y ahora te entregaré\nel premio muy a mi pesar…$
+data/maps/Route225/scripts.inc::Route225_Text_DaisyIntro	Right after this, you will send out\nyour POKéMON to do battle!$	¡Ahora sacarás a tus\nPokémon para combatir!$
+data/maps/Route225/scripts.inc::Route225_Text_DaisyPost	What will you do after this?\pWhy don't you decide for yourself? It\nwould be much more fun that way!$	¿Qué harás después?\p¿Por qué no lo decides tú?\n¡Así es mucho más divertido!$
+data/maps/Route225/scripts.inc::Route225_Text_DeannaDefeat	I've certainly found a tough\nadversary in you…$	Desde luego, he hallado\nen ti un rival formidable…$
+data/maps/Route225/scripts.inc::Route225_Text_DeannaIntro	Worthy opponents… The search for\nthem drives me to travel far.$	Rivales dignos… Su\nbúsqueda me lleva muy lejos.$
+data/maps/Route225/scripts.inc::Route225_Text_DeannaPost	How much you believe in your POKéMON…\pThat's a critical factor in how a\nbattle will turn out.$	Confiar en tus Pokémon…\pEs un factor decisivo en\nel desenlace del combate.$
+data/maps/Route225/scripts.inc::Route225_Text_DwayneDefeat	Thanks much!$	¡Muchas gracias!$
+data/maps/Route225/scripts.inc::Route225_Text_DwayneIntro	We go on patrol to make sure there's\nnothing strange going on.\pAnd occasionally, we battle!$	Patrullamos para asegurarnos\nde que no pase nada raro.\p¡Y de vez en cuando combatimos!$
+data/maps/Route225/scripts.inc::Route225_Text_DwaynePost	Using the POKéMON ability Pickup for\ngathering dropped items is a good\lthing.\pI think it's ecological, even. I am\ncleaning up the environment!$	La habilidad Recogida\nviene muy bien para\lrecoger objetos perdidos.\pHasta diría que es ecológico.\n¡Estoy limpiando el entorno!$
+data/maps/Route225/scripts.inc::Route225_Text_GeoffreyDefeat	Potential doesn't mean I can win…$	El potencial no basta…$
+data/maps/Route225/scripts.inc::Route225_Text_GeoffreyIntro	See the potential of dragon POKéMON!\nThe Championship is within my sights!$	¡Mira el potencial de mis dragones!\n¡Ya veo el título de Campeón!$
+data/maps/Route225/scripts.inc::Route225_Text_GeoffreyPost	A Dragon Tamer Champion…\pI'll need to train so much more to even\ncome close to coming close…$	Un Domadragón Campeón…\pMe queda muchísimo por entrenar\npara acercarme siquiera…$
+data/maps/Route225/scripts.inc::Route225_Text_PtSign1	Rt. 225 Fight Area$	Ruta 225. Zona de Combate$
+data/maps/Route225/scripts.inc::Route225_Text_PtSign2	Rt. 225 Survival Area$	Ruta 225. Zona Sobrevivir$
+data/maps/Route225/scripts.inc::Route225_Text_QuinnDefeat	My bunch got schooled, and how!$	¡Menuda lección se ha llevado mi banda!$
+data/maps/Route225/scripts.inc::Route225_Text_QuinnIntro	I've pumped up my gang till they can't\nget pumped no more.\pThey're going to school your POKéMON!$	He entrenado a mi banda\nhasta el límite.\p¡Les darán una lección!$
+data/maps/Route225/scripts.inc::Route225_Text_QuinnPost	I fed my gang Protein, Carbos… You\nname it, I pumped 'em full of it.$	A mi banda le he dado Proteína,\nCarburante… ¡De todo!$
+data/maps/Route225/scripts.inc::Route225_Text_RodolfoDefeat	I see it now… I know what I lack.$	Ya lo veo… Ya sé qué me falta.$
+data/maps/Route225/scripts.inc::Route225_Text_RodolfoIntro	There is something missing in the way\nI battle…\pI've come here to find it.$	A mi forma de combatir\nle falta algo…\pHe venido a buscarlo.$
+data/maps/Route225/scripts.inc::Route225_Text_RodolfoPost	Battling you was an eye-opener.\pI learned something very important in\nthat short time.$	Combatir contigo me ha abierto los ojos.\pEn tan poco tiempo he\naprendido algo muy importante.$
+data/maps/Route225_Access/scripts.inc::Route225_Access_Text_PtNpc1_0	To the north is the Survival Area and\nthen Stark Mountain.\pThe road there is too tough for me to\ntravel, though.$	Al norte están la Zona\nSobrevivir y la Montaña Dura.\pEl camino es demasiado\ndifícil para mí.$
+data/maps/Route225_Access/scripts.inc::Route225_Access_Text_PtNpc2_0	Are you stocked up on POKé BALLS?\pIn the tall grass past here, you’ll find\ninteresting POKéMON.\pLike, POKéMON you never see anywhere\nelse in Sinnoh!$	¿Llevas bastantes Poké Balls?\pEn la hierba alta de ahí encontrarás\nPokémon interesantes.\p¡Hay algunos que no verás en\nningún otro lugar de Sinnoh!$
+data/maps/Route225_House/scripts.inc::Route225_House_Text_PtNpc1_0	Isn’t it hot in the Battle Zone? Why\nnot let your POKéMON drink this?$	¡Qué calor hace en Bahía Gresca!\n¿Y si les das esto a tus Pokémon?$
+data/maps/Route225_House/scripts.inc::Route225_House_Text_PtNpc1_1	Water is the wellspring of life.\pAlways pack enough for\nyou and your POKéMON.$	El agua es fuente de vida.\pLleva siempre bastante\npara ti y tus Pokémon.$
+data/maps/Route226/scripts.inc::Route226_Text_GenevaDefeat	How could you be tougher than Mother\nNature?$	¿Cómo puedes superar\na la propia naturaleza?$
+data/maps/Route226/scripts.inc::Route226_Text_GenevaIntro	My POKéMON grew up in the arms of\nMother Nature. They're tough!$	Mis Pokémon se han criado en\nplena naturaleza. ¡Son muy duros!$
+data/maps/Route226/scripts.inc::Route226_Text_GenevaPost	Most of the time, my POKéMON return to\ntheir POKé BALLS right away.\pBut sometimes, they just fall asleep\non top of my head. That gets messy.$	Mis Pokémon suelen volver\nenseguida a sus Poké Balls.\pPero a veces se duermen\nencima de mi cabeza. ¡Qué lío!$
+data/maps/Route226/scripts.inc::Route226_Text_GrahamDefeat	It needs to be leveled more?!$	¿Tiene que subir más de nivel?$
+data/maps/Route226/scripts.inc::Route226_Text_GrahamIntro	I took great pains raising my\npartners. I'll show you how strong I\lmade them!$	Me he esmerado en criar\na mis compañeros.\l¡Mira qué fuertes son!$
+data/maps/Route226/scripts.inc::Route226_Text_GrahamPost	My POKéMON…\pThey're the first friends I ever\ncaught. They mean everything to me!$	Mis Pokémon…\p¡Son los primeros amigos que\ncapturé! ¡Lo son todo para mí!$
+data/maps/Route226/scripts.inc::Route226_Text_LydiaDefeat	Glub glub… I'm sinking…$	Glub, glub… Me hundo…$
+data/maps/Route226/scripts.inc::Route226_Text_LydiaIntro	I want to be with my water POKéMON!\nThat's why I swim!$	¡Nado porque quiero estar\ncon mis Pokémon de tipo Agua!$
+data/maps/Route226/scripts.inc::Route226_Text_LydiaPost	I thought that everyone would be all\ndedicated to training out here.\pBut most people are really laid back.\nIt's not like what I imagined.\pI guess being with POKéMON, people\nget all mellowed out.$	Creía que aquí todos se\ndedicarían a entrenar en serio.\pPero casi todos se lo toman con\ncalma. No me lo imaginaba así.\pSupongo que estar con\nPokémon ayuda a relajarse.$
+data/maps/Route226/scripts.inc::Route226_Text_PtSign1	Rt. 226 Survival Area$	Ruta 226. Zona Sobrevivir$
+data/maps/Route226/scripts.inc::Route226_Text_PtSign2	Rt. 227 Rt. 228$	Ruta 227. Ruta 228$
+data/maps/Route226/scripts.inc::Route226_Text_StanleyDefeat	Victory! That is, victory for you…$	¡Victoria! Tuya, quiero decir…$
+data/maps/Route226/scripts.inc::Route226_Text_StanleyIntro	How do you do? I'm Stanley, and I'm a\nDragon Tamer.\pWhat do you say we let our POKéMON\nhave it out? Sound OK to you?$	¿Qué tal? Soy\nStanley, Domadragón.\p¿Dejamos que nuestros Pokémon\nmidan sus fuerzas? ¿Te parece bien?$
+data/maps/Route226/scripts.inc::Route226_Text_StanleyPost	It seems to me, there's this certain\nimage that goes with a Dragon Tamer.\pBut me, I'd much sooner take it easy,\ntake it slow, and take it my own way.\pI figure there's more than my style\nthat I need to work on first.$	La gente tiene cierta idea de\ncómo debe ser un Domadragón.\pYo prefiero ir con calma,\ndespacito y a mi aire.\pCreo que tengo más cosas\nque pulir antes que mi estilo.$
+data/maps/Route226/scripts.inc::Route226_Text_WadeDefeat	Our muscles are deflating…$	Se nos desinflan los músculos…$
+data/maps/Route226/scripts.inc::Route226_Text_WadeIntro	Me and my POKéMON are pumped up and\nready to go all out!$	¡Mis Pokémon y yo estamos\na tope y vamos a darlo todo!$
+data/maps/Route226/scripts.inc::Route226_Text_WadePost	Overwhelm with our dazzling\nphysiques! That was our game plan…$	Deslumbrarte con nuestros cuerpos\nesculturales… Ese era el plan.$
+data/maps/Route226_Access/scripts.inc::Route226_Access_Text_PtNpc1_0	I’ve been wondering about this, but no\none can tell me.\pWhy doesn’t anyone study the molting\nof POKéMON?\pI think there would be a lot you could\ntell from their molts.$	Hay una duda que nadie\nsabe resolverme.\p¿Por qué nadie estudia las\nmudas de los Pokémon?\pSeguro que se podría\naprender mucho de ellas.$
+data/maps/Route226_Access/scripts.inc::Route226_Access_Text_PtNpc2_0	A strong, but a solitary presence… Or\nthe weak that mass together…\pWho can say which is better?$	La fuerza en solitario… O\nla unión de los débiles…\p¿Quién puede decir qué es mejor?$
+data/maps/Route226_House/scripts.inc::Route226_House_Text_PtNpc1	Because there are POKéMON, I can make\nfriends anywhere in the world.\pIt so inspires me knowing that. It’s so\nwonderful in a wonderful way!$	Gracias a los Pokémon puedo\nhacer amigos en todo el mundo.\pSolo de pensarlo me\nemociono. ¡Es una maravilla!$
+data/maps/Route226_House/scripts.inc::Route226_House_Text_PtSign1	There is something scribbled on this\nnotice.\p“The world-traveling Meister has\nvisited over 150 countries!\p“But the world remains as big as ever!”$	Hay algo garabateado\nen el cartel.\p“¡El trotamundos Meister ha\nvisitado más de 150 países!\p¡Y el mundo sigue igual de grande!”$
+data/maps/Route227/scripts.inc::Route227_Text_FeliciaDefeat	You're really tough, aren't you?!$	¡¿Cómo puedes tener tanta fuerza?!$
+data/maps/Route227/scripts.inc::Route227_Text_FeliciaIntro	We've grown strong together in nature\nand in the concrete jungle.\pWe make everywhere we go our\nplayground!$	Nos hemos curtido en la naturaleza\ny en la jungla de asfalto.\p¡Dondequiera que vayamos,\nnos ponemos a jugar!$
+data/maps/Route227/scripts.inc::Route227_Text_FeliciaPost	Look around you at this wildly\ncontorted terrain.\pIt's no wonder that POKéMON would\ngrow tough in a place like this.$	Mira a tu alrededor. ¿Ves lo\nabrupto que es el terreno?\pEs normal que los Pokémon se\nhagan fuertes en un lugar así.$
+data/maps/Route227/scripts.inc::Route227_Text_GriffinDefeat	Ha-choo! Sniffle…$	¡Achís! Snif…$
+data/maps/Route227/scripts.inc::Route227_Text_GriffinIntro	I have meditated under a waterfall to\ntemper my spirit.\pAllow me to demonstrate its strength!$	He meditado bajo una cascada\npara templar mi espíritu.\p¡Deja que te demuestre su fuerza!$
+data/maps/Route227/scripts.inc::Route227_Text_GriffinPost	All that time under the waterfall…\nSeems I've caught a cold.$	Tanto tiempo bajo la cascada…\nCreo que me he resfriado.$
+data/maps/Route227/scripts.inc::Route227_Text_MikaylaDefeat	Wow, there are POKéMON that\nwonderful!$	¡Vaya! ¡Qué Pokémon\ntan maravillosos!$
+data/maps/Route227/scripts.inc::Route227_Text_MikaylaIntro	The world is huge, and there are so\nmany different POKéMON!\pWhat kinds of POKéMON are with you?\nPlease, I want to have a look!$	¡El mundo es enorme y hay\ntantos Pokémon distintos!\p¿Qué Pokémon llevas?\n¡Por favor, déjame verlos!$
+data/maps/Route227/scripts.inc::Route227_Text_MikaylaPost	There is always something to like\nabout any POKéMON.\pIt's so hard to decide which ones I\nshould raise.$	Todos los Pokémon\ntienen algo especial.\pMe cuesta mucho\ndecidir cuáles criar.$
+data/maps/Route227/scripts.inc::Route227_Text_PtSign1	Rt. 227 Stark Mountain$	Ruta 227. Montaña Dura$
+data/maps/Route227/scripts.inc::Route227_Text_SaulDefeat	I shouldn't have paid attention to my\nurge…$	No debí dejarme\nllevar por el impulso…$
+data/maps/Route227/scripts.inc::Route227_Text_SaulIntro	I've got the urge to battle with you.\nHope you're willing to oblige!$	Me han entrado ganas de combatir\ncontigo. ¿Me das el gusto?$
+data/maps/Route227/scripts.inc::Route227_Text_SaulPost	So long as my partner's alongside me,\nI'm willing to take on the world!$	¡Con mi compañero al lado me\nenfrento al mundo entero!$
+data/maps/Route227_House/scripts.inc::Route227_House_Text_PtNpc1	Oh, dear, are your POKéMON feeling\ntired?\pYou should rest up. Yes, good idea!\nRest up here!$	Ay, ¿están cansados\ntus Pokémon?\pDeberías descansar. ¡Sí,\nbuena idea! ¡Descansa aquí!$
+data/maps/Route228/scripts.inc::Route228_Text_CorbinDefeat	What I saw in the future turned out to\nbe true…$	Se ha cumplido lo\nque vi en el futuro…$
+data/maps/Route228/scripts.inc::Route228_Text_CorbinIntro	You're going to win! That's the future\nI saw!$	¡Vas a ganar! ¡Ese es\nel futuro que he visto!$
+data/maps/Route228/scripts.inc::Route228_Text_CorbinPost	I lost, but my vision of the future\ncame true…$	Perdí, pero mi visión del\nfuturo se hizo realidad…$
+data/maps/Route228/scripts.inc::Route228_Text_DavonDefeat	My spirit is broken…$	Tengo el ánimo por los suelos…$
+data/maps/Route228/scripts.inc::Route228_Text_DavonIntro	My quest for power brought me here.\pIt was beneath the desert sand that I\ntoughened my body and soul.\pAccept my challenge! Uraah!$	Mi búsqueda de la fuerza me trajo aquí.\pBajo la arena del desierto\ncurtí cuerpo y alma.\p¡Acepta mi desafío! ¡Hiaaa!$
+data/maps/Route228/scripts.inc::Route228_Text_DavonPost	I thought I couldn't win before it\nbecame a fact…\pI've let down my POKéMON…\pThey go to battle with faith in their\nTrainer…$	Antes de perder ya pensaba\nque no podía ganar…\pHe fallado a mis Pokémon…\pSalen a combatir confiando\nen su Entrenador…$
+data/maps/Route228/scripts.inc::Route228_Text_JoseDefeat	Hmm. I like how you attack.$	Mmm. Me gusta cómo atacas.$
+data/maps/Route228/scripts.inc::Route228_Text_JoseIntro	Have you any knowledge of levels or\nthe stats of POKéMON? Well, I do!$	¿Sabes de niveles y características\nde los Pokémon? ¡Yo sí!$
+data/maps/Route228/scripts.inc::Route228_Text_JosePost	POKéMON and numbers… Who cares\nabout that stuff?\pWinning is what's important. Numbers\naren't everything.$	Pokémon y números… ¿A\nquién le importa eso?\pLo importante es ganar.\nLos números no lo son todo.$
+data/maps/Route228/scripts.inc::Route228_Text_KeeganDefeat	Not good enough! We're still not\nstrong enough!$	¡No basta! ¡Aún\nnos falta fuerza!$
+data/maps/Route228/scripts.inc::Route228_Text_KeeganIntro	Dragon POKéMON are formidable…\nThat's what my master taught me.\pAnd now I'll prove it to you!$	Los dragones son formidables…\nEso me enseñó mi maestro.\p¡Y ahora te lo demostraré!$
+data/maps/Route228/scripts.inc::Route228_Text_KeeganPost	It's not good enough for a POKéMON to\njust be tough.\pIt's not good enough for a Trainer to\njust work hard.\pBoth have to grow together!$	A un Pokémon no le\nbasta con ser fuerte.\pA un Entrenador no le\nbasta con esforzarse.\p¡Los dos tienen que crecer juntos!$
+data/maps/Route228/scripts.inc::Route228_Text_KristaDefeat	You're not tired at all?!$	¡¿No te cansas ni un poco?!$
+data/maps/Route228/scripts.inc::Route228_Text_KristaIntro	Are you getting worn out from all the\nrunning you've done?$	¿Ya te cansas\nde tanto correr?$
+data/maps/Route228/scripts.inc::Route228_Text_KristaPost	The world is full of POKéMON and all\nsorts of Trainers.$	El mundo está lleno de Pokémon\ny Entrenadores de todo tipo.$
+data/maps/Route228/scripts.inc::Route228_Text_KylerDefeat	You're A-OK!$	¡Eres de primera!$
+data/maps/Route228/scripts.inc::Route228_Text_KylerIntro	People! Nature! POKéMON! Harmony is\nessential!$	¡Personas! ¡Naturaleza! ¡Pokémon!\n¡La armonía es esencial!$
+data/maps/Route228/scripts.inc::Route228_Text_KylerPost	Protecting POKéMON and nature. Think\nof what that means.$	Proteger a los Pokémon y la\nnaturaleza. Piensa qué significa.$
+data/maps/Route228/scripts.inc::Route228_Text_MeaganDefeat	Yowch!$	¡Ay!$
+data/maps/Route228/scripts.inc::Route228_Text_MeaganIntro	What sort of moves have you taught?\nThat tells me how good you are!$	¿Qué movimientos has enseñado?\n¡Eso dice mucho de ti!$
+data/maps/Route228/scripts.inc::Route228_Text_MeaganPost	I heard that somewhere there's\nsomeone who teaches POKéMON moves.$	Dicen que por aquí hay alguien que\nenseña movimientos a los Pokémon.$
+data/maps/Route228/scripts.inc::Route228_Text_MoiraDefeat	Hmm…$	Mmm…$
+data/maps/Route228/scripts.inc::Route228_Text_MoiraIntro	Please don't hold anything back.$	Por favor, no te reserves nada.$
+data/maps/Route228/scripts.inc::Route228_Text_MoiraPost	I feel invigorated from that battle,\neven though we lost.\pAfter all, we gave it everything we\nhad.$	Aunque hayamos perdido, el\ncombate me ha dado energía.\pAl fin y al cabo, lo\nhemos dado todo.$
+data/maps/Route228/scripts.inc::Route228_Text_PtSign1	Rt. 228 Rt. 226$	Ruta 228. Ruta 226$
+data/maps/Route228/scripts.inc::Route228_Text_PtSign2	Rt. 228 Rt. 229$	Ruta 228. Ruta 229$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_ByeT	Come back anytime.$	Vuelve cuando quieras.$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_Cancel	CANCEL$	Salir$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_Done	Splendid! Use that move well.$	¡Espléndido! Haz buen uso de él.$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_Friend	Hmm… The POKéMON at the head of your\nparty doesn’t trust you completely\lyet. Come back when your bond is\lperfect.$	Mmm… El primer Pokémon de tu\nequipo aún no confía del\ltodo en ti. Vuelve cuando\los una una gran amistad.$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_Hello	The ultimate moves! Shall I teach them\nto your POKéMON? Only a fully evolved\lstarter POKéMON that trusts you\lcompletely can learn them.$	¿Enseño a tus Pokémon los movimientos\ndefinitivos? Solo los aprende\lun Pokémon inicial en su última\levolución que confíe plenamente en ti.$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_N0	FRENZY PLANT$	Planta Feroz$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_N1	BLAST BURN$	Anillo Ígneo$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_N2	HYDRO CANNON$	Hidrocañón$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_Which	Which move shall I teach?$	¿Qué movimiento le enseño?$
+data/maps/Route228_House1/scripts.inc::Route228_House1_EventScript_SNUltimate_WhichMon	Which POKéMON should learn it?$	¿Qué Pokémon lo aprenderá?$
+data/maps/Route228_House1/scripts.inc::Route228_House1_Text_PtSign1	To the POKéMON listed here, the\nultimate moves may be taught!\pThe blazing fire POKéMON CHARIZARD\nTYPHLOSION\pBLAZIKEN INFERNAPE\pThe restless water POKéMON BLASTOISE\nFERALIGATR\pSWAMPERT EMPOLEON\pThe quiet grass POKéMON VENUSAUR\nMEGANIUM\pSCEPTILE TORTERRA$	¡Estos Pokémon pueden aprender\nlos movimientos definitivos!\pFuego ardiente.\nCharizard, Typhlosion,\pBlaziken e Infernape.\pAgua inquieta.\nBlastoise, Feraligatr,\pSwampert y Empoleon.\pPlanta serena.\nVenusaur, Meganium,\pSceptile y Torterra.$
+data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign1	There are many old and\ndifficult-looking books here.\p“Mind and Matter” “The Presence of\nSpirit”…$	Hay libros antiguos que\nparecen difíciles de leer.\p“Mente y materia”, “La\npresencia del espíritu”…$
+data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign2	There are many old and\ndifficult-looking books here.\p“Machines and Their Construction”\n“The Mechanism of Perfection”…$	Hay libros antiguos que\nparecen difíciles de leer.\p“Construcción de máquinas”, “El\nmecanismo de la perfección”…$
+data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign3	There are many old and\ndifficult-looking books here.\p“Seas and Tides” “How\nto Read a Star Chart”…$	Hay libros antiguos que\nparecen difíciles de leer.\p“Mares y mareas”, “Cómo\nleer una carta estelar”…$
+data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign4	There are many old and\ndifficult-looking books here.\p“Clouds and Winds”\n“A Guide to Storms”…$	Hay libros antiguos que\nparecen difíciles de leer.\p“Nubes y vientos”,\n“Guía de tormentas”…$
+data/maps/Route229/scripts.inc::Route229_Text_DanaDefeat	Your love of POKéMON really shows!$	¡Se nota que adoras a los Pokémon!$
+data/maps/Route229/scripts.inc::Route229_Text_DanaIntro	You're willing to battle? Let me see\nwhat you have?$	¿Quieres combatir? ¿Me\nenseñas qué llevas?$
+data/maps/Route229/scripts.inc::Route229_Text_DanaPost	I grew up together with Felix and my\nteam, right from my childhood.\pAll our memories, we've always shared\nthem.$	Desde pequeña crecí\ncon Félix y mi equipo.\pCompartimos todos\nnuestros recuerdos.$
+data/maps/Route229/scripts.inc::Route229_Text_DeshawnDefeat	Oh, my gosh! My poor POKéMON!$	¡Ay, madre! ¡Mis pobres Pokémon!$
+data/maps/Route229/scripts.inc::Route229_Text_DeshawnIntro	I work to protect beautiful, natural\nenvironments.\pMy POKéMON are my constant\ncompanions while I work.$	Me dedico a proteger parajes\nnaturales de gran belleza.\pMis Pokémon siempre me\nacompañan en el trabajo.$
+data/maps/Route229/scripts.inc::Route229_Text_DeshawnPost	Everyone can do their part to keep\nnature clean. It doesn't take much.$	Todos podemos ayudar a mantener\nlimpia la naturaleza. Cuesta poco.$
+data/maps/Route229/scripts.inc::Route229_Text_FelixDefeat	Did you enjoy the show? Super\nfabulous, wasn't it?$	¿Te ha gustado el espectáculo?\n¡Fabuloso, verdad!$
+data/maps/Route229/scripts.inc::Route229_Text_FelixIntro	Welcome to my POKéMON show!$	¡Empieza mi espectáculo Pokémon!$
+data/maps/Route229/scripts.inc::Route229_Text_FelixPost	I'll be happy to battle you again!\nLet's battle again sometime, yeah?$	¡Me encantará volver a\ncombatir contigo! ¡Hasta otra!$
+data/maps/Route229/scripts.inc::Route229_Text_PtNpc1	Were you looking for me? Did you miss\nme?\pI wish I had a new nugget of wisdom to\nshare with you, but alas, I don't!\pSo, I'll have to make it up to you with\nthis!$	¿Me buscabas? ¿Me\nechabas de menos?\pOjalá pudiera ofrecerte otra pepita\nde sabiduría, pero no me quedan.\p¡Tendré que\ncompensarte con esto!$
+data/maps/Route229/scripts.inc::Route229_Text_PtNpc1_Received	Those are my Nuggets! Try to spend\nthem wisely!\pNuggets of gold have to be worth more\nthan nuggets of my wisdom!$	¡Son mis Pepitas!\n¡Gástalas con cabeza!\p¡Las de oro seguro que valen más\nque mis pepitas de sabiduría!$
+data/maps/Route229/scripts.inc::Route229_Text_PtSign1	Rt. 229 Resort Area$	Ruta 229. Zona de Descanso$
+data/maps/Route229/scripts.inc::Route229_Text_SandraDefeat	You won't let me win?$	¿No me dejas ganar?$
+data/maps/Route229/scripts.inc::Route229_Text_SandraIntro	When eyes meet… That's when a battle\nstarts!$	Cuando se cruzan dos\nmiradas… ¡Empieza el combate!$
+data/maps/Route229/scripts.inc::Route229_Text_SandraPost	I suddenly remembered what it was like\nwhen I had my first battle.\pI wonder why that would be?$	De repente he recordado lo que\nsentí en mi primer combate.\p¿Por qué será?$
+data/maps/Route230/scripts.inc::Route230_Text_GlennDefeat	Awesome! You're a real wild child!$	¡Increíble! ¡Eres una fiera!$
+data/maps/Route230/scripts.inc::Route230_Text_GlennIntro	A Trainer riding a POKéMON! I like\nthat! Let's battle it out!$	¡A lomos de un Pokémon!\n¡Eso me gusta! ¡A combatir!$
+data/maps/Route230/scripts.inc::Route230_Text_GlennPost	You ride atop the waves while riding\non a POKéMON!\pAnd you rode right over me!$	¡Cabalgas sobre las olas\na lomos de un Pokémon!\p¡Y me has pasado por encima!$
+data/maps/Route230/scripts.inc::Route230_Text_JoannaDefeat	OK, we lost.$	Vale, hemos perdido.$
+data/maps/Route230/scripts.inc::Route230_Text_JoannaIntro	People keep coming to us for battles.\nI really don't know why! Teehee!$	Siempre viene gente a retarnos.\n¡No sé por qué! Je, je.$
+data/maps/Route230/scripts.inc::Route230_Text_JoannaPost	I wanted to be alone, but swatting\naway immature boys on the prowl…\pWell, my POKéMON grew tough without me\nreally even trying.$	Quería estar sola, pero de tanto\nespantar a chicos pesados…\pMis Pokémon se han hecho\nfuertes casi sin proponérmelo.$
+data/maps/Route230/scripts.inc::Route230_Text_KurtDefeat	I've got a muscular physique, but\nthere's no strength behind it…$	Tengo músculos, pero detrás\nde ellos no hay fuerza…$
+data/maps/Route230/scripts.inc::Route230_Text_KurtIntro	Check out my physique! The rough seas\nsculpted this awesome body!$	¡Mira qué físico! ¡El oleaje\nha esculpido este cuerpazo!$
+data/maps/Route230/scripts.inc::Route230_Text_KurtPost	Seeing a POKéMON use Surf to carry\nyou out on the sea…\pIt strikes an emotional chord with me\nsomewhere deep down.$	Ver cómo un Pokémon te\nlleva por el mar con Surf…\pMe toca la fibra\nen lo más hondo.$
+data/maps/Route230/scripts.inc::Route230_Text_MalloryDefeat	Losing… Makes my tears well up.$	Perder… Se me saltan las lágrimas.$
+data/maps/Route230/scripts.inc::Route230_Text_MalloryIntro	I'm a mermaid drifting among the\nwaves…\pAnd a high-spirited gal who battles\nwith POKéMON!$	Soy una sirena que\nflota entre las olas…\p¡Y una chica con mucha marcha\nque combate con Pokémon!$
+data/maps/Route230/scripts.inc::Route230_Text_MalloryPost	A mermaid's tears are so salty…$	Las lágrimas de sirena son tan saladas…$
+data/maps/Route230/scripts.inc::Route230_Text_PtSign1	Rt. 230 Fight Area$	Ruta 230. Zona de Combate$
+data/maps/Route230/scripts.inc::Route230_Text_SamDefeat	Oh. That's how it is.$	Ah. Así están las cosas.$
+data/maps/Route230/scripts.inc::Route230_Text_SamIntro	Check out my dynamic form! Victory is\nassured!$	¡Mira qué estilo tan dinámico!\n¡La victoria es segura!$
+data/maps/Route230/scripts.inc::Route230_Text_SamPost	Being a good swimmer doesn't make me\nany better as a Trainer…$	Nadar bien no hace\nque entrene mejor…$
+data/maps/Route230/scripts.inc::Route230_Text_SophiaDefeat	Maybe too grown up!$	¡Puede que demasiado!$
+data/maps/Route230/scripts.inc::Route230_Text_SophiaIntro	Are your POKéMON growing properly?$	¿Crecen bien tus Pokémon?$
+data/maps/Route230/scripts.inc::Route230_Text_SophiaPost	I've grown with my POKéMON, too. My\nswimsuit's getting a little tight…$	Yo también he crecido con mis\nPokémon. El bañador me aprieta…$
 data/maps/SandgemTown/scripts.inc::SandgemTown_Text_PtNpc1	Oh, wow! POKéMON are so cool!\pYou can make yours battle and make\nthem stronger!\pI wish I had some! It's so cool!$	¡Cómo molan los Pokémon!\p¡Los tuyos se hacen más fuertes\ncada vez que combaten!\p¡Yo también quiero uno! ¡Qué pasada!$
 data/maps/SandgemTown/scripts.inc::SandgemTown_Text_PtNpc2	That thing you have!\pIt's a Pokédex, isn't it?!\pYou're off to see all kinds of POKéMON\nnow! Lucky you!$	¡Eso que llevas ahí!\p¿Es una Pokédex?\p¡Qué suerte! ¡Vas a ver un\nmontón de Pokémon distintos!$
 data/maps/SandgemTown/scripts.inc::SandgemTown_Text_PtNpc3	So I don't forget what's happened, till\nnow, I'd better save this…\pThere! Now I can take a break.$	Para no olvidar lo que he\nhecho, será mejor que guarde…\p¡Ya está! Ahora puedo descansar.$
@@ -2022,6 +2241,57 @@ data/maps/SolaceonTown_NewsPress/scripts.inc::SolaceonTown_NewsPress_Text_PtNpc2
 data/maps/SolaceonTown_PokemonCenter_1F/scripts.inc::SolaceonTown_PokemonCenter_1F_Text_PtNpc1_0	The Day-Care Man was saying POKéMON\ngrow at different rates.$	El señor de la Guardería dice\nque cada Pokémon crece a su ritmo.$
 data/maps/SolaceonTown_PokemonCenter_1F/scripts.inc::SolaceonTown_PokemonCenter_1F_Text_PtNpc2_0	It’s quite far from Solaceon Town to\nVeilstone City.\pThere’s a café along the way where you\ncan get some rest, though.$	De Pueblo Sosiego a Ciudad\nRocavelo hay un buen trecho.\pPor el camino hay un\ncafé donde descansar.$
 data/maps/SolaceonTown_PokemonCenter_1F/scripts.inc::SolaceonTown_PokemonCenter_1F_Text_PtNpc3_0	The Hidden Machine Defog can be found\nin the Solaceon Ruins.\pBut my POKéMON can’t learn the hidden\nmove.\pI’m going to give the ruins a miss, this\ntime.$	En las Ruinas Sosiego\nestá la MO Despejar.\pPero mi Pokémon no\npuede aprenderla.\pEsta vez no\nvisitaré las ruinas.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_DarienDefeat	Arrrgh! My POKéMON…$	¡Aaargh! Mis Pokémon…$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_DarienIntro	My POKéMON and I seek only victory!$	¡Mis Pokémon y yo solo buscamos ganar!$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_DarienPost	I failed my POKéMON! I wasn’t prepared\nenough to lead it!\pI don’t ever want my precious POKéMON\nto be humiliated again!$	¡He fallado a mi Pokémon!\n¡No sabía dirigirlo bien!\p¡No quiero que mi querido Pokémon\nvuelva a pasar esa vergüenza!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_AbelDefeat	You’re not a Trainer that can be taken\nlightly!$	¡Contigo no hay\nque confiarse!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_AbelIntro	The Trainers and POKéMON that gather\nhere aren’t pushovers.\pThey all have tricks up their sleeves!$	Los Entrenadores y Pokémon\nde aquí no son rivales fáciles.\p¡Todos tienen un as en la manga!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_AbelPost	The POKéMON you’ll meet here won’t\nmake it easy for you to move onward.$	Los Pokémon que verás aquí no\nte lo pondrán fácil para avanzar.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_ChelseyDefeat	That’s what I get for making idle\nclaims…$	Esto me pasa por\nfanfarronear…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_ChelseyIntro	I’ll use my mystifying psychic power to\npulverize you!$	¡Te pulverizaré con mi\nmisterioso poder psíquico!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_ChelseyPost	Psychic power is a mystery that defies\nexplanation.\pBut if everything could be explained,\nit would be a boring world.$	El poder psíquico es un\nmisterio sin explicación.\pSi todo tuviera explicación,\nel mundo sería aburrido.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_DrakeDefeat	Losing isn’t a happy occasion…$	Perder no es motivo de alegría…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_DrakeIntro	Dragons and a fiery mountain… It’s a\ntotally classic setup!$	Dragones y una montaña en\nllamas… ¡Todo un clásico!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_DrakePost	My POKéMON seem to like it here a lot.$	Mis Pokémon están a gusto aquí.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_HarlanDefeat	You’ve earned the right to be here.\nBoth you and your POKéMON.$	Te has ganado el derecho a\nestar aquí. Tú y tus Pokémon.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_HarlanIntro	What do you expect to achieve here?\nI’ll be the one to make that call!$	¿Qué esperas conseguir\naquí? ¡Eso lo decidiré yo!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_HarlanPost	You may find it odd, but the stink of\nsulfur from the volcanic gas\pis what draws me here.$	Te parecerá raro, pero el hedor\na azufre de los gases volcánicos\pes lo que me atrae aquí.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_JarrettDefeat	Losing made it clear to me. You’re crazy\nabout POKéMON!$	Al perder lo he visto claro.\n¡Te apasionan los Pokémon!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_JarrettIntro	Hear the howl of my iron fists! Howdy!\nI’m crazy for karate!$	¡Oye rugir mis puños de hierro!\n¡Hola! ¡Me chifla el kárate!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_JarrettPost	I love seeing people who love POKéMON\nmore than anything!$	¡Me encanta ver a gente que adora\na los Pokémon más que a nada!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_JasminDefeat	And another… A new memory was born.$	Y otro más… Ha nacido un recuerdo.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_JasminIntro	Can you answer this for me? What is\nspace?$	¿Puedes responderme?\n¿Qué es el espacio?$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_JasminPost	For me, space is where memories are\nmade…$	Para mí, el espacio es donde\nse crean los recuerdos…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KassandraDefeat	Your dedication won out.$	Tu dedicación se ha impuesto.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KassandraIntro	You’ve come all this way for POKéMON?\nYou must be dedicated.$	¿Has venido tan lejos por\nlos Pokémon? Qué dedicación.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KassandraPost	The POKéMON here must battle each\nother all the time.\pThat must be why they are so strong in\nthis area.$	Los Pokémon de aquí deben de\ncombatir sin parar entre ellos.\pPor eso serán tan\nfuertes los de esta zona.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KeenanDefeat	I grow less certain still…$	Cada vez lo tengo menos claro…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KeenanIntro	What it means to win battles… That is\nwhat I seek.\pTeach me if you will!$	Busco el significado\nde ganar un combate…\p¡Enséñamelo, si quieres!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KeenanPost	Perhaps there is no meaning to victory,\nbut still I will battle!\pThat is what makes me a Trainer!$	Quizá ganar no tenga sentido,\npero seguiré combatiendo.\p¡Eso es lo que me hace Entrenador!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KennyDefeat	There’s nothing left…$	No queda nada…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KennyIntro	Looking for strong POKéMON\nhere, too? Let's battle, then!$	¿También buscas Pokémon\nfuertes? ¡Pues a combatir!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KennyPost	It gets so hot deep\ninside this volcano…\pCould a dragon stand the heat?$	Con el calor que hace en\nel interior del volcán…\p¿Lo aguantaría un dragón?$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KrystalDefeat	We failed to get off the ground…$	No hemos logrado despegar…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KrystalIntro	With one mighty flap, my birds blow\naway the embers of aggression!$	¡De un aleteo, mis aves\napagan las brasas de la ira!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_KrystalPost	The HM Fly isn’t useful inside caves.\nIt’s such a shame.$	La MO Vuelo no sirve en\nlas cuevas. Qué pena.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_MoniqueDefeat	Aww… I’m out of useful items!$	¡Me he quedado sin objetos!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_MoniqueIntro	We’re all good to go! We just have to\nbattle now!$	¡Ya está todo listo!\n¡Solo queda combatir!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_MoniquePost	We came completely unprepared for this\nlittle adventure…$	Vinimos a esta aventura sin\nprepararnos en absoluto…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_NatashaDefeat	But… I had a win streak going…$	Pero… Llevaba una racha de victorias…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_NatashaIntro	I came here after winning my way\nthrough the Battle Tower!$	¡He venido tras abrirme\npaso en la Torre Batalla!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_NatashaPost	Train more at the Battle Tower… That’s\nwhat I’ll do.$	Entrenaré más en la\nTorre Batalla… Eso haré.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_RayDefeat	We weren’t up to the task!$	¡No hemos dado la talla!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_RayIntro	My POKéMON can destroy anything. And\nyou think you can win?!$	Mi Pokémon lo destruye todo.\n¡¿Y crees que puedes ganar?!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_RayPost	Even though my team could break bricks\nand shatter boulders, they\pfailed to dent your spirits!$	Mi equipo rompe ladrillos y\nhace añicos las rocas, pero\p¡no ha hecho mella en tu ánimo!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SkylarDefeat	We went down… We couldn’t stick it\nout…$	Hemos caído… No\nhemos aguantado…$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SkylarIntro	I was born in Floaroma Town. I’m sure\nthrilled to be here.\pIt took a long time to get here. We’re\nnot going to lose again!$	Nací en Pueblo Aromaflor.\n¡Me emociona estar aquí!\pNos ha costado mucho llegar.\n¡No vamos a perder contigo!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SkylarPost	You can level all you want, but that\nwon’t guarantee you any wins.\pBut we keep trying to get better.\nThat’s what makes us Trainers.$	Por mucho que subas de nivel,\nnadie te garantiza la victoria.\pPero seguimos mejorando.\n¡Así somos los Entrenadores!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_StefanDefeat	Another memory… In a chain of\nmemories.$	Otro recuerdo… En una\ncadena de recuerdos.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_StefanIntro	Let me ask to see if you know. What is\ntime?$	A ver si lo sabes.\n¿Qué es el tiempo?$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_StefanPost	For me, time is the fabric woven by\nmemories, one after another…$	Para mí, el tiempo es un tejido\nhecho de recuerdos, uno tras otro.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SterlingDefeat	There’s nothing wonderful about this!$	¡Esto no tiene nada de maravilloso!$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SterlingIntro	I had a revelation this morning.\pI knew that I would have a wonderful\nencounter here today.$	Esta mañana tuve una revelación.\pSupe que hoy tendría un\nencuentro maravilloso aquí.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SterlingPost	Is my sense of premonition nothing to\nwrite home about?$	¿Será que mis presentimientos\nno son gran cosa?$
 data/maps/SunyshoreCity/scripts.inc::SunyshoreCity_EventScript_SNFlint_T1	Yo! Fellow Trainer!\pYour POKéMON are secure inside their\nPOKé BALLS, but there’s no masking\pthat aura of serious toughness!\pOops, sorry, I should introduce myself.\pThe name’s Flint! I’m one of the\nPOKéMON League’s Elite Four!$	¡Eh, colega!\pTus Pokémon están dentro de\nsus Poké Balls, pero aun así\p¡se nota lo fuertes que son!\pPerdona, debería presentarme.\p¡Soy Fausto, del Alto\nMando de la Liga Pokémon!$
 data/maps/SunyshoreCity/scripts.inc::SunyshoreCity_EventScript_SNFlint_T2	I just had this idea. Maybe you can pull\nit off.\pIt’s about this town’s Gym Leader.\pHe’s really lost his enthusiasm lately\nbecause there’ve been so few good\pchallengers worth his time.\pHe’s been so bored, he spends all his\ntime renovating the Gym.\pAnd then the blackout happened… That\nsure didn’t help lift his mood.\pYou know where I’m going with this,\ndon’t you?\pI need you to give him a battle that’s\nso hot, it will reignite his\ppassion for battling.\pI’m counting on you, hotshot!$	Se me acaba de ocurrir algo.\nQuizá tú puedas ayudar.\pEs por el Líder de esta ciudad.\pHa perdido la ilusión porque\napenas recibe visitas de\privales a su altura.\pSe aburre tanto que pasa el\ndía reformando el Gimnasio.\pY luego llegó el apagón… Eso\nno le levantó los ánimos.\pYa ves por dónde\nvoy, ¿verdad?\pNecesito que le ofrezcas un combate\ntan intenso que reavive su\ppasión por combatir.\p¡Cuento contigo, fenómeno!$
 data/maps/SunyshoreCity/scripts.inc::SunyshoreCity_EventScript_SNFlint_T3	Flint: Yo! Hiya! He hasn’t come back\nyet.\pWhen he does, you know what you’ve\ngotta do.\pGive him a battle that’s so hot, it will\nreignite his passion for battling!\pI’m counting on you, hotshot!$	Fausto: ¡Hola! Todavía\nno ha vuelto.\pCuando vuelva, ya\nsabes lo que toca.\p¡Dale un combate que reavive\nsu pasión por luchar!\p¡Cuento contigo, fenómeno!$
@@ -2101,6 +2371,209 @@ data/maps/SunyshoreCity_VistaLighthouse/scripts.inc::SunyshoreCity_VistaLighthou
 data/maps/SunyshoreCity_VistaLighthouse/scripts.inc::SunyshoreCity_VistaLighthouse_Text_PtNpc1_0	The Vista Lighthouse represents\nsafety and protection to us Sailors.$	El Faro Visión representa\nla esperanza de los marineros.$
 data/maps/SunyshoreCity_VistaLighthouse/scripts.inc::SunyshoreCity_VistaLighthouse_Text_PtNpc2_0	I love how far away you can see with\nthe binoculars.\pI’m going to go that far away with my\nPOKéMON one day!$	Me encanta lo lejos\nque se ve desde aquí.\pAlgún día viajaré\nhasta allí.$
 data/maps/SunyshoreCity_VistaLighthouse/scripts.inc::SunyshoreCity_VistaLighthouse_Text_PtSign1	{PLAYER} took a look through the\nbinoculars.\pFar across the sea, the POKéMON LEAGUE\ncan be seen!$	{PLAYER} miró por\nlos prismáticos.\pAl otro lado del mar\nse ve la Liga Pokémon.$
+data/maps/SurvivalArea/scripts.inc::SurvivalArea_Text_PtNpc1	I take the boat to Hoenn to try\nmy luck at the Battle Frontier.$	Voy en barco a Hoenn a probar\nsuerte en el Frente de Batalla.$
+data/maps/SurvivalArea/scripts.inc::SurvivalArea_Text_PtNpc2	Trainers who lose at Hoenn's\nBattle Frontier come here to train.$	Los que pierden en el Frente de\nBatalla de Hoenn vienen a entrenar.$
+data/maps/SurvivalArea/scripts.inc::SurvivalArea_Text_PtNpc3	Hey, traveling Trainer. Is your big Bag\nfull of items?\pOr is it full of dreams?$	Eh, ¿llevas esa gran\nMochila llena de objetos?\p¿O está llena de sueños?$
+data/maps/SurvivalArea/scripts.inc::SurvivalArea_Text_PtNpc4	I'm a Cameraman, obviously.\pHave you seen that TV program,\n“Search for the Red GYARADOS!”?\pYeah, that outstanding documentary!\nI filmed that!$	Soy cámara, como ves.\p¿Has visto el programa “En\nbusca del Gyarados rojo”?\p¡Sí, ese documental tan\nbueno! ¡Lo grabé yo!$
+data/maps/SurvivalArea/scripts.inc::SurvivalArea_Text_PtSign1	Survival Area Staging Point$	Zona Sobrevivir. Punto de reunión$
+data/maps/SurvivalArea/scripts.inc::SurvivalArea_Text_SNBuck	Buck: Yo, if it isn’t {PLAYER}!\pThis! It’s my place! Drop in, hey?$	Bulgur: ¡Hombre, {PLAYER}!\p¡Este es mi local! ¡Pásate por aquí!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Lose	Buck: Well done! That was a great\nbattle!$	Bulgur: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattle	Buck: Ehehehe! You’re here at last!\nLet’s not waste time! Let’s do this!$	Bulgur: ¡Je, je! ¡Por fin! ¡No\nperdamos tiempo! ¡A combatir!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattle2	Buck: One, there’s no shortcuts in the\nway of POKéMON!\pTwo… Never mind that, let’s do this!$	Bulgur: Primero, no hay atajos\nen el camino de los Pokémon.\pSegundo… ¡Bah, al lío!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattleAgain	Buck: What? What?! So we are going to\nbattle?$	Bulgur: ¿Cómo? ¡¿Qué?!\n¿Vamos a combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattleAgain2	Buck: So? Do you feel like battling\nnow?$	Bulgur: ¿Qué? ¿Ya tienes\nganas de combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_DeclinedBattle	Buck: Huh, what? That takes the wind\nout of my sails.\pWell, since you’re here, kick back, make\nyourself at home, and all that.$	Bulgur: ¿Eh? Vaya, se me\nha quitado la ilusión.\pBueno, ya que estás aquí,\nrelájate. Estás en tu casa.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_DeclinedBattle2	Buck: Hey! This place! It’s named the\nBattleground for a reason!$	Bulgur: ¡Eh! ¡Por algo\nse llama Café Revancha!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_Defeat	Buck: Fweh! Too much!\pI guess I’ll better my team at the\nBattle Tower.$	Bulgur: ¡Uf! ¡Me superas!\pSerá mejor que entrene al\nequipo en la Torre Batalla.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_Defeat2	Buck: Fweh! Too much!\pI guess I’ll better my team on Stark\nMountain!$	Bulgur: ¡Uf! ¡Me superas!\p¡Será mejor que entrene al\nequipo en la Montaña Dura!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_Intro	Buck: …I’m telling you right now. I’m\nseriously tough. Act surprised!$	Bulgur: …Te aviso.\nSoy fuerte de verdad.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNBuck_Text_Intro2	Buck: I can feel my POKéMON shivering\ninside their POKé BALLS!\pIt’s out of anticipation, not fear!$	Bulgur: Noto temblar a mis\nPokémon en sus Poké Balls.\p¡Es de emoción, no de miedo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Lose	Byron: Well done! That was a great\nbattle!$	Acerón: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_AskBattle	Byron: I’ve faced many a challenger at\nmy Gym.\pI trained on Iron Island while\ncontemplating my worth for days…\pI have the confidence now to batter\ndown your defenses.\pCould I ask you for a rematch?$	Acerón: Muchos me han\nretado en mi Gimnasio.\pEntrené en Isla Hierro durante\ndías, pensando en mi valía…\pAhora confío en poder\nderribar tus defensas.\p¿Me concedes la revancha?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_AskBattle2	Byron: Since we last lost to you, we’ve\nbeen in training.\pI think we’ve addressed our\nshortcomings.\pCould I ask you for another rematch?$	Acerón: Desde que nos venciste,\nno hemos parado de entrenar.\pCreo que hemos corregido\nnuestros fallos.\p¿Me concedes otra revancha?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_AskBattleAgain	Byron: I have the confidence now to\nbatter down your defenses.\pCould I ask you for a rematch?$	Acerón: Ahora confío en poder\nderribar tus defensas.\p¿Me concedes la revancha?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_AskBattleAgain2	Byron: Could I ask you for another\nrematch?$	Acerón: ¿Me concedes\notra revancha?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_DeclinedBattle	Byron: When you came to the Gym, you\nhad a glint that’s dulled now.$	Acerón: Al llegar al Gimnasio\ntenías un brillo que se ha apagado.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_DeclinedBattle2	Byron: Gwahahaha! That’s\ndisappointing, but all right!\pThere’s a lot to be learned by battling\nyou. We had our hopes up.$	Acerón: ¡Ja, ja, ja! Qué\npena, pero ¡está bien!\pSe aprende mucho combatiendo\ncontigo. Nos hacía ilusión.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_Defeat	Byron: I trained by pummeling steel\ncontinuously on Iron Island alongside\pPOKéMON…\pGwahahahaha! I could still use more\ntoughening up!$	Acerón: En Isla Hierro me entrené\ngolpeando acero sin parar\pjunto a mis Pokémon…\p¡Ja, ja, ja! ¡Aún tengo\nque endurecerme más!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_Defeat2	Byron: Argh… Came up short again…\pDo I talk to my son Roark to train\ntogether…?\pNo, that’s too embarrassing… Hmm…\nThis is a dilemma…$	Acerón: Argh… Otra vez…\p¿Le digo a mi hijo Roco\nque entrenemos juntos…?\pNo, qué vergüenza…\nMmm… Vaya dilema…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_DefeatRoarkPresent	Byron: …That Roark thinks he can show\nup his old man?\pMy act needs polishing still, I fear…\pAh, it’s you! Don’t mind me. Make\nyourself at home.$	Acerón: …¿Cree Roco que puede\ndejar en evidencia a su padre?\pMe temo que aún tengo mucho que pulir…\p¡Ah, eres tú! No me hagas\ncaso. Estás en tu casa.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_Intro	Byron: We are tempered and honed by\nbattling the strong.\pHere’s to our showdown!$	Acerón: Los rivales fuertes\nnos templan y nos pulen.\p¡Por nuestro duelo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNByron_Text_Intro2	Byron: Thank you!\pLike me, my POKéMON were longing for\nanother chance to battle with you!$	Acerón: ¡Gracias!\p¡Mis Pokémon tenían tantas ganas\ncomo yo de volver a medirse contigo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Lose	Candice: Well done! That was a great\nbattle!$	Inverna: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_AskBattle	Candice: Hiya! What’s up?\pI bet you can’t tell what I’m thinking!\pI’ll give the answer away. I want to\nbattle with you!$	Inverna: ¡Hola! ¿Qué hay?\p¡A que no adivinas en qué pienso!\pTe lo digo. ¡Quiero\ncombatir contigo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_AskBattle2	Candice: Candice is on fire!\pI’m blazing hot!\pHot enough to melt Ice-type POKéMON!\pI need a battle to cool me down!$	Inverna: ¡Inverna está que arde!\p¡Estoy en llamas!\p¡Derrito a los de tipo Hielo!\p¡Necesito un combate para refrescarme!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_AskBattleAgain	Candice: Listen, listen. You’ll battle\nCandice, won’t you?$	Inverna: Oye, oye. ¿Vas\na combatir conmigo?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_AskBattleAgain2	Candice: You really want to battle with\nme, don’t you?$	Inverna: En el fondo quieres\ncombatir conmigo, ¿verdad?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_DeclinedBattle	Candice: Oh… Did my willpower\nintimidate you?$	Inverna: Ah… ¿Te ha intimidado\nmi fuerza de voluntad?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_DeclinedBattle2	Candice: Awww!$	Inverna: ¡Jo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_Defeat	Candice: Oh, wow, your scarf is totally\nin fashion.\pI wish I had one like that.$	Inverna: ¡Hala, tu bufanda\nestá a la última!\pMe gustaría tener una igual.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_Defeat2	Candice: Awww! That’s it!\pI’m going to train so I can throw a\nFocus Punch myself!$	Inverna: ¡Jo! ¡Se acabó!\p¡Voy a entrenar hasta poder\nlanzar yo misma un Puño Certero!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_Intro	Candice: This time, Candice is going to\npush through on willpower!$	Inverna: ¡Esta vez venceré\na fuerza de voluntad!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCandice_Text_Intro2	Candice: OK! I’ll show you how good\nCandice…\pI mean, how good my POKéMON can be!$	Inverna: ¡Vale! Te mostraré\nlo buena que es Inverna…\p¡Digo, lo buenos que son mis Pokémon!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Lose	Cheryl: Well done! That was a great\nbattle!$	Malta: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattle	Cheryl: Oh, hello, {PLAYER}. You’re my\nopponent of the day?$	Malta: Ah, hola, {PLAYER}.\n¿Eres mi rival de hoy?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattle2	Cheryl: It’s been a long time… Hasn’t\nit?\pWould you care to have a battle with\nme?$	Malta: Cuánto\ntiempo… ¿Verdad?\p¿Te gustaría\ncombatir conmigo?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattleAgain	Cheryl: {PLAYER}, may I ask you for a\nbattle?$	Malta: {PLAYER}, ¿puedo\npedirte un combate?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattleAgain2	Cheryl: …Yes? Would you like to battle\nafter all?$	Malta: …¿Sí? ¿Al final\nquieres combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_DeclinedBattle	Cheryl: Oh, but my POKéMON were itching\nfor a battle…$	Malta: Ay, con las ganas que\ntenían mis Pokémon de combatir…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_DeclinedBattle2	Cheryl: Giggle…\pPOKéMON would get worn out if we\nbattled all the time, wouldn’t they?$	Malta: Je, je…\pLos Pokémon se agotarían\nsi combatiéramos sin parar.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_Defeat	Cheryl: Thank you, {PLAYER}!\pThanks to you, my adorable POKéMON\nbecame a little tougher.$	Malta: ¡Gracias, {PLAYER}!\pGracias a ti, mis adorables\nPokémon son algo más fuertes.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_Defeat2	Cheryl: Being a Trainer isn’t easy.\pThe more you battle, the more you\ndiscover.\pBut, you know? I love POKéMON for that,\ntoo!$	Malta: Ser Entrenadora no es fácil.\pCuanto más combates,\nmás descubres.\pPero ¿sabes? ¡También por\neso adoro a los Pokémon!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_Intro	Cheryl: My POKéMON have been itching\nfor a battle.$	Malta: Mis Pokémon se\nmueren por combatir.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNCheryl_Text_Intro2	Cheryl: I should warn you, my POKéMON\ncan be quite rambunctious.$	Malta: Te advierto que mis\nPokémon pueden ser muy traviesos.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Lose	Fantina: Well done! That was a great\nbattle!$	Fantina: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_AskBattle	Fantina: Finally, you have arrived!\pSo, you shall challenge me. And I shall\nwin.\pYou will be startled by how much\nstronger I have become!$	Fantina: ¡Por fin has llegado!\pVas a retarme\ny yo ganaré.\p¡Te sorprenderá lo\nmucho que he mejorado!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_AskBattle2	Fantina: Oh? It is you? Are you not\ntaking part in Contests?\pSince you are involving yourself in\nContests, you should challenge me.$	Fantina: ¿Ah? ¿Eres tú? ¿No\nparticipas en Concursos?\pSi te interesan los\nConcursos, deberías retarme.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_AskBattleAgain	Fantina: This time, you shall challenge\nme, yes?\pBut I shall win.\pYou will be startled by how much\nstronger I have become!$	Fantina: Esta vez sí vas\na retarme, ¿verdad?\pPero ganaré yo.\p¡Te sorprenderá lo\nmucho que he mejorado!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_AskBattleAgain2	Fantina: Yes, what is it? I accept your\nchallenge if you give it!$	Fantina: ¿Sí? ¿Qué pasa? Acepto\ntu reto si quieres combatir.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_DeclinedBattle	Fantina: You… You disappoint me. It is\nvery sad.\pBut, realize, you have not beaten me if\nyou refuse.$	Fantina: Me… me\ndecepcionas. Qué pena.\pPero si te niegas,\ntampoco me has vencido.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_DeclinedBattle2	Fantina: No? Well, that is OK, also.\pJust seeing your face, it has made me\nhappy.$	Fantina: ¿No? Bueno, también está bien.\pCon solo verte ya me\nhas alegrado el día.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_Defeat	Fantina: You are an amazing person!\nTrès fantastique!\pI am delighted--for now I have a\npurpose!\pMy purpose, it is to defeat you! It is a\ngift from you to me!$	Fantina: ¡Eres increíble!\nTrès fantastique!\p¡Estoy encantada!\n¡Ahora tengo una meta!\p¡Mi meta es vencerte!\n¡Es tu regalo para mí!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_Defeat2	Fantina: I wish to battle as if I were\ndancing.$	Fantina: Quiero combatir\ncomo si bailara.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_Intro	Ohohoho!!$	¡Jo, jo, jo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNFantina_Text_Intro2	Fantina: POKéMON battles, they are\nfun, always without fail.\pWhy, you ask? Because, in those\nmoments, we are at our most serious.$	Fantina: Los combates Pokémon\nsiempre son divertidos.\p¿Por qué? ¡Porque en esos\nmomentos damos lo mejor!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Lose	Gardenia: Well done! That was a great\nbattle!$	Gardenia: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_AskBattle	Gardenia: Hi, have you been keeping\nwell?\pLet’s cut to the good stuff! Let’s get\ndown to battle!$	Gardenia: ¡Hola!\n¿Te ha ido bien?\p¡Vamos a lo bueno!\n¡A combatir!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_AskBattle2	Gardenia: My Grass-type POKéMON are\ngrowing good and strong.\pI’m kind of interested in what POKéMON\nyou have, too.\pWant to battle? A real quick one?$	Gardenia: Mis Pokémon de tipo\nPlanta crecen fuertes y sanos.\pTambién tengo curiosidad\npor ver a tus Pokémon.\p¿Combatimos? ¿Una rapidita?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_AskBattleAgain	Gardenia: Oh? You do want a battle?$	Gardenia: ¿Entonces combatimos?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_AskBattleAgain2	Gardenia: My Grass-type POKéMON are\ngrowing good and strong.\pCome on, let’s battle! A real quick one,\nOK?$	Gardenia: Mis Pokémon de tipo\nPlanta crecen fuertes y sanos.\p¡Vamos, a combatir! Será\nun momento, ¿vale?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_DeclinedBattle	Gardenia: You won’t battle? You’re not\nin the mood, huh?\pWell, why not polish your Badges, then?\nThat might put a shine on your day,\ltoo.$	Gardenia: ¿No quieres combatir?\n¿No estás de humor?\pPues ¿por qué no sacas\nbrillo a tus Medallas?\lQuizá te animes.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_DeclinedBattle2	Gardenia: Aww, really?\pMy grass POKéMON are growing good and\nstrong, too…$	Gardenia: Jo, ¿en serio?\pCon lo fuertes y sanos que crecen\nmis Pokémon de tipo Planta…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_Defeat	Gardenia: Out of the Gym, a Gym Leader\nis just another Trainer.\pBut wherever I go, I still try to be as\ntough as I can.\pIt’s not fair to my POKéMON if we were\nto lose because of me.$	Gardenia: Fuera del Gimnasio\nsoy una Entrenadora más.\pPero vaya donde vaya, siempre\nintento dar lo mejor de mí.\pSería injusto para mis\nPokémon perder por mi culpa.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_Defeat2	Gardenia: By the way… Have you been to\nthe Old Chateau?\pMe? Uh, well, you know, I have my Gym\nLeader job and all, so…\pWell, actually, I’m here training… …I’m\nhere just for fun…\pAhahaha! Don’t mind me!$	Gardenia: Por cierto… ¿Has\nestado en la Vieja Mansión?\p¿Yo? Eh, bueno, ya sabes, tengo\ntrabajo como Líder y eso…\pEn realidad estoy aquí entrenando…\nBueno, por diversión…\p¡Ja, ja, ja! ¡No me hagas caso!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_Intro	Gardenia: Yes, that’s right!\pA battle will tell you if someone you\nhaven’t seen’s been keeping well!$	Gardenia: ¡Eso es!\pUn combate te dice cómo le ha ido\na quien hace tiempo que no ves.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNGardenia_Text_Intro2	Gardenia: I can’t deny that Grass-type\nPOKéMON have many weak points.\pBut I’ll show you that’s not the only\nfactor in deciding who wins!$	Gardenia: Los Pokémon de tipo Planta\ntienen muchos puntos débiles.\p¡Pero te enseñaré que eso no es\nlo único que decide la victoria!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Lose	Marley: Well done! That was a great\nbattle!$	Sémola: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattle	Marley: I… Is it OK to battle?$	Sémola: Yo… ¿Podemos combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattle2	Marley: …Oh? A battle? With me?$	Sémola: …¿Ah? ¿Un combate? ¿Conmigo?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattleAgain	Marley: …So? Are we battling?$	Sémola: …¿Y bien? ¿Combatimos?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattleAgain2	Marley: …If you won’t battle, I might\nnot come back…$	Sémola: …Si no combates,\nquizá no vuelva…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_DeclinedBattle	Marley: …Oh? …You can be that mean?$	Sémola: …¿Ah? Qué cruel…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_DeclinedBattle2	Marley: …Oh, you. I’m getting to dislike\nyou a little.$	Sémola: …Vaya contigo.\nEmpiezas a caerme un poco mal…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_Defeat	Marley: …You’re so strong. It makes me\nfeel happy.\p…I don’t know why. This is a strange\nfeeling…$	Sémola: …Qué fuerza\ntienes. Me alegra.\p…No sé por qué. Es\nuna sensación rara…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_Defeat2	Marley: …I might like battling with you.\p…Just a little. Only a little tiny bit.$	Sémola: …Me gusta combatir contigo.\p…Un poco. Solo un poquito.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_Intro	Marley: …OK. I’ll do my best.$	Sémola: …Vale. Me esforzaré.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMarley_Text_Intro2	Marley: …OK. I…won’t lose…!$	Sémola: …Vale. ¡Yo… no perderé…!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Lose	Maylene: Well done! That was a great\nbattle!$	Brega: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_AskBattle	Maylene: I think it’s OK if I were to\nkeep losing to the same Trainer.\pBattling that person tells me how much\nmy POKéMON and I have changed.\pThat’s why I would like to challenge\nyou for a rematch now, {PLAYER}.$	Brega: No me importa perder\nsiempre con la misma persona.\pAsí compruebo cuánto hemos\ncambiado mis Pokémon y yo.\pPor eso quiero pedirte\nla revancha, {PLAYER}.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_AskBattle2	Maylene: Being together with POKéMON\ngave me the strength to keep going.\pPlease, {PLAYER}, accept my challenge!$	Brega: Estar con mis Pokémon\nme dio fuerzas para seguir.\p¡Por favor, {PLAYER}, acepta mi desafío!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_AskBattleAgain	Maylene: Yes, what is it, {PLAYER}?\nWould you maybe like a battle?$	Brega: Dime, {PLAYER}.\n¿Te apetece combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_AskBattleAgain2	Maylene: {PLAYER}! I know I’m being a\npest, but please,\paccept our challenge!$	Brega: ¡{PLAYER}! Sé que soy\npesada, pero por favor,\p¡acepta nuestro desafío!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_DeclinedBattle	Maylene: Sigh…\pI braced myself for a battle. This is a\nlittle deflating…$	Brega: Ay…\pYa me había preparado\npara combatir. Qué bajón…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_DeclinedBattle2	Maylene: OK! Got it!\pWe’ll train much harder so we can\nbattle with you, {PLAYER}.$	Brega: ¡Vale! ¡Entendido!\pEntrenaremos mucho más para\ncombatir contigo, {PLAYER}.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_Defeat	Maylene: I love visiting here.\pBuck’s grandpa cooks for us, and it’s\nall delicious.\pThat’s not all! We can eat all we want.\nIsn’t that amazing, {PLAYER}?$	Brega: Me encanta venir aquí.\pEl abuelo de Bulgur nos cocina\ny todo está riquísimo.\p¡Y podemos repetir! ¿A\nque es genial, {PLAYER}?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_Defeat2	Maylene: Hello, {PLAYER}!\pI’ve heard that it’s more healthy to go\nbarefoot.\pCome to think of it, the POKéMON are all\nbarefooted.$	Brega: ¡Hola, {PLAYER}!\pDicen que es más\nsano ir sin zapatos.\pAhora que lo pienso, todos\nlos Pokémon van descalzos.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_Intro	Maylene: OK! Rei! Oh, that’s my bow\nbefore a match.\p{PLAYER}, I’m throwing everything I\nhave at you!$	Brega: ¡Bien! ¡Rei! Ah, es\nmi saludo antes de combatir.\p¡{PLAYER}, voy\na por todas!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMaylene_Text_Intro2	Maylene: OK, here we come, {PLAYER}!$	Brega: ¡Allá vamos, {PLAYER}!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Lose	Mira: Well done! That was a great\nbattle!$	Maiza: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattle	Mira: {PLAYER}! Please teach Mira about\nPOKéMON!$	Maiza: ¡{PLAYER}! ¡Enséñale\na Maiza cosas de Pokémon!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattle2	Mira: {PLAYER}! Mira is stronger now!\pPlease! Battle with Mira!$	Maiza: ¡{PLAYER}! ¡Maiza es más fuerte!\p¡Por favor! ¡Combate con Maiza!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattleAgain	Mira: {PLAYER}, please? Please teach\nMira about POKéMON!$	Maiza: ¿Por favor, {PLAYER}?\n¡Enséñale a Maiza cosas de Pokémon!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattleAgain2	Mira: You will battle Mira?$	Maiza: ¿Vas a combatir con Maiza?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_DeclinedBattle	Mira: Mira is a little sad… Mira’s\nPOKéMON are stronger now.$	Maiza: Maiza está un poco triste…\nSus Pokémon son más fuertes.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_DeclinedBattle2	Mira: Mira really did get stronger. Mira\nwanted {PLAYER} to see.$	Maiza: Maiza sí ha mejorado.\nQuería que {PLAYER} lo viera.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_Defeat	Mira: {PLAYER}, please teach Mira about\nPOKéMON again!\pMira wants to get a lot, lot stronger,\nlike {PLAYER}!$	Maiza: ¡{PLAYER}, enséñale más\ncosas de Pokémon a Maiza!\p¡Maiza quiere ser muy\nfuerte, como {PLAYER}!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_Defeat2	Mira: {PLAYER}, you are always with your\nPOKéMON.\pThat’s how you got to be so strong.\nMira is beginning to understand!$	Maiza: {PLAYER}, siempre\nestás con tus Pokémon.\pAsí has logrado tanta fuerza.\nMaiza empieza a entenderlo.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_Intro	Mira: {PLAYER}!\pMira will show you that Mira doesn’t get\nlost anymore, {PLAYER}!$	Maiza: ¡{PLAYER}!\p¡Maiza te enseñará que ya\nno se pierde, {PLAYER}!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNMira_Text_Intro2	Mira: {PLAYER} will be shocked by Mira!$	Maiza: ¡Ya verás, {PLAYER}!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Lose	Riley: Well done! That was a great\nbattle!$	Quinoa: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattle	Riley: You and I, we’re both Trainers.\pLet’s forego the small talk and\nproceed right to battle.\pThat’s my style!$	Quinoa: Los dos somos Entrenadores.\pDejémonos de charla\ny pasemos al combate.\p¡Ese es mi estilo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattle2	Riley: Hi. Long time, no see.\pIf it’s all right with you, I’d like to\nchallenge you to a battle right now.$	Quinoa: Hola. Cuánto tiempo.\pSi te parece bien, me\ngustaría retarte.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattleAgain	Riley: See? It just doesn’t feel right\nif we don’t battle, does it?$	Quinoa: ¿Ves? Si no\ncombatimos, me falta algo.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattleAgain2	Riley: That look you have… I take it\nyou’re ready for our battle?$	Quinoa: Por esa mirada…\n¿Ya podemos combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_DeclinedBattle	Riley: All right, then. So, what’ve you\ngot to tell me?$	Quinoa: De acuerdo. ¿Qué\nme querías contar?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_DeclinedBattle2	Riley: Oh, all right. Then we’ll wait till\nyou’re ready.$	Quinoa: Bien. Esperaremos\na que te prepares.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_Defeat	Riley: Know your enemy.\pIf you know your opponent’s POKéMON\nand what moves they use…\pIf you have intelligence like that,\nyour chances of winning are much\limproved.$	Quinoa: Conoce a tu enemigo.\pSi conoces a los Pokémon del\nrival y sus movimientos…\pCon esa información,\ntus posibilidades de\lganar aumentan mucho.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_Defeat2	Riley: If I weren’t on Iron Island\nthen…\pIf you hadn’t arrived on Iron Island\nthen…\pPerhaps we would have never met. Or,\nwould we have met elsewhere?$	Quinoa: Si yo no hubiera\nestado en Isla Hierro…\pSi tú no hubieras llegado\nentonces a Isla Hierro…\pQuizá nunca nos habríamos\nconocido. ¿O sí?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_Intro	Riley: Battling is our way of greeting!$	Quinoa: ¡Así nos saludamos!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRiley_Text_Intro2	Riley: We’re pulling out all the stops to\nput your POKéMON down.$	Quinoa: ¡Lo daremos todo para\nponer a prueba a tus Pokémon!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Lose	Roark: Well done! That was a great\nbattle!$	Roco: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_AskBattle	Roark: I went down to the Underground\nevery day.\pI toughened up my POKéMON by digging\nup Fossils nonstop.\pCould I show you how tough I made them\nin a battle?$	Roco: Bajaba al Subsuelo\ntodos los días.\pFortalecí a mis Pokémon\ndesenterrando Fósiles sin parar.\p¿Te enseño lo fuertes\nque son en un combate?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_AskBattle2	Roark: Would you like to battle?\pYou’ll get to see a different me than\nyou saw at my Gym.$	Roco: ¿Te apetece combatir?\pVerás una faceta mía que\nno viste en el Gimnasio.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_AskBattleAgain	Roark: Look, can I have some time?\pI feel lucky to have run into you here,\nso can I challenge you to a battle?$	Roco: Oye, ¿tienes un momento?\pQué suerte encontrarte\naquí. ¿Puedo retarte?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_AskBattleAgain2	Roark: Oh, you do want to battle?$	Roco: Ah, ¿sí quieres combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_DeclinedBattle	Roark: This is another topic, but you\nknow those Spheres you can dig up?\pYes, those Spheres. The ones in the\nUnderground.\pWhy do you suppose Spheres grow if you\nleave them buried?\pIt’s not a huge issue or anything, but\ndoesn’t it strike you as odd?$	Roco: Cambiando de tema, ¿conoces\nlas Esferas que se desentierran?\pSí, esas. Las\ndel Subsuelo.\p¿Por qué crecerán si las\ndejas enterradas?\pNo es que me quite el sueño,\npero ¿no te parece raro?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_DeclinedBattle2	Roark: Hmm… That’s a heartbreaking\nanswer.$	Roco: Mmm… Esa respuesta\nme parte el corazón.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_Defeat	Roark: …We lost control there.\pNext time, I’d like to challenge you to\na Fossil-digging race underground.$	Roco: …Se nos ha ido de las manos.\pLa próxima vez te reto a ver\nquién desentierra más Fósiles.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_Defeat2	Roark: POKéMON from ancient times…\pFossils that are yet to be\ndiscovered…\pI wonder if I can find new Fossils if I\ndig all over Sinnoh?$	Roco: Pokémon de tiempos remotos…\pFósiles aún por\ndescubrir…\pSi excavo por todo Sinnoh,\n¿encontraré nuevos Fósiles?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_DefeatByronPresent	Roark: When I became a Gym Leader, I\nfinally realized how great my dad is.\pNot that I’d ever admit that to him, of\ncourse.$	Roco: Al ser Líder entendí por\nfin lo genial que es mi padre.\pAunque a él no se lo\ndiría jamás, claro.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_Intro	Roark: Here goes! These are my rocking\nPOKéMON, my pride and joy!$	Roco: ¡Allá vamos! ¡Mis Pokémon\nrocosos son mi orgullo!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNRoark_Text_Intro2	Roark: I’ve got a TYRANITAR I’m going\nto send out.\pIt’s tougher than even my dad’s\nAGGRON!$	Roco: Voy a sacar\na mi Tyranitar.\p¡Es aún más duro que\nel Aggron de mi padre!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Lose	Volkner: Well done! That was a great\nbattle!$	Lectro: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_AskBattle	Volkner: Your POKéMON… I can feel\ntheir power!\pOf course, you can sense the power of\nmy POKéMON, can’t you?\pLet us battle with you!$	Lectro: Tus Pokémon…\n¡Siento su poder!\pTú también notas el de\nlos míos, ¿verdad?\p¡Combate con nosotros!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_AskBattle2	Volkner: My ELECTIVIRE demands tough\nopponents.\pI’m willing to beg. Let’s battle!$	Lectro: Mi Electivire\nexige rivales duros.\p¡Por favor, combatamos!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_AskBattleAgain	Volkner: Hm? What’s up? You do want to\nbattle?$	Lectro: ¿Mmm? ¿Qué pasa?\n¿Sí quieres combatir?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_AskBattleAgain2	Volkner: Hm? What’s up? You’re willing\nto face my ELECTIVIRE?\pAnd help toughen up my POKéMON?$	Lectro: ¿Qué pasa? ¿Quieres\nmedirte con mi Electivire?\p¿Y entrenar a mis Pokémon?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_DeclinedBattle	Volkner: Aww, come on now. Don’t\ndisappoint me…$	Lectro: Venga, no\nme decepciones…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_DeclinedBattle2	Volkner: Well, yeah, an ELECTIVIRE is\nintimidating. I hear you…$	Lectro: Sí, un Electivire\nimpone. Lo entiendo.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_Defeat	Volkner: Winning makes me happy, and\nlosing leaves me angry…\pThat’s no great revelation, but it’s\nwhat makes me stronger.$	Lectro: Ganar me alegra\ny perder me enfada…\pNo es ningún secreto, pero\neso me hace más fuerte.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_Defeat2	Volkner: Some Trainers have POKéMON\nthey just have to have in their party.\pFor me, ELECTIVIRE is that POKéMON…$	Lectro: Hay Entrenadores que siempre\nllevan a un Pokémon concreto.\pEn mi caso, ese Pokémon es Electivire…$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_Intro	Volkner: Yeah! It’s electric, this\nfeeling of anticipation!\pLet’s do it! We’re going to make some\nsparks fly!$	Lectro: ¡Sí! ¡Esta espera\nes electrizante!\p¡Vamos allá! ¡Van\na saltar chispas!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNVolkner_Text_Intro2	Volkner: You! And me! Let’s make some\nsparks fly!$	Lectro: ¡Tú y yo!\n¡Que salten chispas!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Lose	Wake: Well done! That was a great\nbattle!$	Mananti: ¡Bien hecho! ¡Ha\nsido un gran combate!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_AskBattle	Wake: What’s there to do for Trainers\nhere?\pSeems to me there’s nothing to do but\nbattle!$	Mananti: ¿Qué podemos hacer\naquí los Entrenadores?\p¡A mí solo se me\nocurre combatir!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_AskBattle2	Wake: All right! How’s it going?\pMy POKéMON were toughened up by\nstormy white waters!\pThey’ll take everything you can throw\nat them and then pull you under!\pVictory will be ours! Come on, let’s get\nit done!$	Mananti: ¡Muy bien! ¿Qué tal?\p¡Mis Pokémon se han\ncurtido en aguas bravas!\p¡Aguantarán todo lo que les\neches y luego te hundirán!\p¡La victoria será\nnuestra! ¡Vamos allá!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_AskBattleAgain	Wake: Words aren’t needed.\pWe understand each other through\nbattle!\pThat’s what makes us Trainers!$	Mananti: Sobran las palabras.\p¡Nos entendemos\ncombatiendo!\p¡Eso nos hace Entrenadores!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_AskBattleAgain2	Wake: So, what’s the story? Are we\ngonna battle?$	Mananti: ¿Qué me\ndices? ¿Combatimos?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_DeclinedBattle	Wake: Then, you get my song instead!\nEr-hem!\pThe ring is my roiling sea. ? The\ntowering waves shaped me.\pCrash! Crash! Crasher Wake! Crash!\nCrash! Crasher Wake!\pI’m the tidal wave of power to wash you\naway!\pPut out the fire, Crasher Wake! Run\nfrom electricity, Crasher Wake!\pAh, ah, aaaah! The ring is my sea. ?$	Mananti: ¡Pues te cantaré\nmi canción! ¡Ejem!\p¡El ring es mi mar bravío\ny las olas me han curtido!\p¡Zas, zas, Mananti!\n¡Zas, zas, Mananti!\p¡Soy la ola de fuerza\nque te va a arrastrar!\p¡Apaga el fuego, Mananti!\n¡Huye del rayo, Mananti!\p¡Ah, ah, aaaah! ¡El ring es mi mar!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_DeclinedBattle2	Wake: Whoops!\pYou’re giving me the slip? You’re a\nslick one, {PLAYER}!$	Mananti: ¡Huy!\p¿Te me escapas? ¡Qué\nhabilidad, {PLAYER}!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_Defeat	Wake: Battles that end with both sides\nenjoying the experience without\lcaring\pabout the winner or loser…\pThat’s what I strive for.\pOne of these days, I hope to battle\neveryone in the world…\pIsn’t that right, {PLAYER}?!$	Mananti: Un combate\nen el que ambos\ldisfrutemos sin pensar\pen quién gana o pierde…\pA eso aspiro.\pAlgún día espero combatir\ncon todo el mundo…\p¿A que sí, {PLAYER}?$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_Defeat2	Wake: For all the training I do, there\nare still plenty tougher than me.\pThe stronger I get, the farther away\nthe goal seems to be.\pThe road is harsh and long. There’s no\nend to it.\pBut beside me always are my POKéMON.\nEvery inch of the way!$	Mananti: Por mucho que entrene,\nmuchos aún me superan.\pCuanto más fuerte me hago,\nmás se aleja la meta.\pEl camino es largo\ny duro. No tiene fin.\pPero mis Pokémon están\nsiempre a mi lado. ¡A cada paso!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_Intro	Wake: My POKéMON have new Water-type\nmoves under their belts!\pLet’s see how you bear up under them!$	Mananti: Mis Pokémon tienen\nnuevos movimientos de tipo Agua.\p¡Veamos si los aguantas!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_EventScript_SNWake_Text_Intro2	Wake: That’s the spirit! Bring it on!$	Mananti: ¡Así se habla! ¡Vamos!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Text_PtNpc1_1	Welcome to the Battleground! Make\nyourself at home like always.$	¡Te damos la bienvenida al Café\nRevancha! ¡Estás en tu casa!$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Text_SNBuckIntro	Buck: My place is open only to the\ntoughest Trainers. I'm serious.\pYou need a Gym Leader to introduce\nyou, but you're special.\pWell, I'm taking the boat to Hoenn.\pI want to see how far I can\ngo up the Battle Tower.$	Bulgur: En mi local solo entran\nlos mejores. Lo digo en serio.\pTiene que presentarte un Líder,\npero contigo hago una excepción.\pBueno, me voy en barco a Hoenn.\pQuiero ver hasta dónde\nllego en la Torre Batalla.$
+data/maps/SurvivalArea_Battleground/scripts.inc::SurvivalArea_Battleground_Text_SNWelcome	Oh? So, you are?! You’re Buck’s friend,\nyes!\pI’ve heard about you from both Buck\nand Wake.\pWell, my young friend, you’re always\nwelcome here from now on!\pThis is a private club for only Sinnoh’s\nGym Leaders, or those vouched for by\pthose selfsame Gym Leaders.\pIt’s a place where the best seek to\nbetter themselves.\pWelcome to the Battleground!$	¿Ah, sí? ¡Tú\nconoces a Bulgur!\pBulgur y Mananti me\nhan hablado de ti.\p¡Desde ahora siempre tendrás\nlas puertas abiertas!\pEste club privado es para Líderes\nde Gimnasio de Sinnoh y personas\pavaladas por esos Líderes.\pAquí los mejores\nbuscan superarse.\p¡Adelante! ¡Café Revancha!$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_ByeT	Come back whenever you have Shards to\nshare!$	Vuelve cuando\ntengas más Partes.$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C0	MUD SLAP costs 4 Red, 4 Blue Shards. Is\nthat all right?$	Bofetón Lodo. Partes, 4\nrojas y 4 azules. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C1	ROLLOUT costs 4 Red, 2 Blue, 2 Green\nShards. Is that all right?$	Rodar. Partes, 4 rojas, 2\nazules, 2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C10	EARTH POWER costs 6 Red, 2 Green\nShards. Is that all right?$	Tierra Viva. Partes, 6\nrojas, 2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C11	GUNK SHOT costs 4 Red, 2 Blue, 2 Green\nShards. Is that all right?$	Lanzamugre. Partes, 4 rojas,\n2 azules, 2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C12	TWISTER costs 6 Red, 2 Green Shards.\nIs that all right?$	Ciclón. Partes, 6 rojas,\n2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C13	SEED BOMB costs 4 Red, 4 Green Shards.\nIs that all right?$	Bomba Germen. Partes, 4\nrojas y 4 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C14	IRON DEFENSE costs 4 Red, 2 Blue, 2\nYellow Shards. Is that all right?$	Defensa Férrea. Partes, 4 rojas,\n2 azules, 2 amarillas. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C15	BOUNCE costs 4 Red, 2 Yellow, 2 Green\nShards. Is that all right?$	Bote. Partes, 4 rojas, 2\namarillas, 2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C16	HEAT WAVE costs 4 Red, 2 Blue, 2 Green\nShards. Is that all right?$	Onda Ígnea. Partes, 4 rojas,\n2 azules, 2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C2	SUPERPOWER costs 8 Red Shards. Is\nthat all right?$	Fuerza Bruta. Partes,\n8 rojas. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C3	IRON HEAD costs 6 Red, 2 Yellow Shards.\nIs that all right?$	Cabezahierro. Partes, 6\nrojas, 2 amarillas. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C4	AQUA TAIL costs 6 Red, 2 Green Shards.\nIs that all right?$	Acua Cola. Partes, 6 rojas,\n2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C5	GASTRO ACID costs 4 Red, 2 Yellow, 2\nGreen Shards. Is that all right?$	Bilis. Partes, 4 rojas, 2\namarillas, 2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C6	ENDEAVOR costs 4 Red, 4 Yellow Shards.\nIs that all right?$	Esfuerzo. Partes, 4 rojas,\n4 amarillas. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C7	OUTRAGE costs 6 Red, 2 Yellow Shards.\nIs that all right?$	Enfado. Partes, 6 rojas,\n2 amarillas. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C8	ANCIENT POWER costs 6 Red, 2 Green\nShards. Is that all right?$	Poder Pasado. Partes, 6\nrojas, 2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_C9	SIGNAL BEAM costs 2 Red, 2 Blue, 2\nYellow, 2 Green Shards. Is that all\lright?$	Doble Rayo. Partes, 2 rojas,\n2 azules, 2 amarillas,\l2 verdes. ¿Aceptas?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_Cancel	CANCEL$	Salir$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_Done	There! Your POKéMON learned the move.\nThank you for the Shards!$	¡Listo! ¡Tu Pokémon ha\naprendido el movimiento!$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_Hello	If you'd share your colored\nShards with me, I can teach\lyour POKéMON some moves. Would\lyou like me to teach a move?$	Si me das Partes de\ncolores, puedo enseñar\lmovimientos a tus\lPokémon. ¿Les enseño uno?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N0	MUD SLAP$	Bofetón Lodo$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N1	ROLLOUT$	Rodar$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N10	EARTH POWER$	Tierra Viva$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N11	GUNK SHOT$	Lanzamugre$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N12	TWISTER$	Ciclón$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N13	SEED BOMB$	Bomba Germen$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N14	IRON DEFENSE$	Defensa Férrea$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N15	BOUNCE$	Bote$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N16	HEAT WAVE$	Onda Ígnea$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N2	SUPERPOWER$	Fuerza Bruta$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N3	IRON HEAD$	Cabezahierro$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N4	AQUA TAIL$	Acua Cola$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N5	GASTRO ACID$	Bilis$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N6	ENDEAVOR$	Esfuerzo$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N7	OUTRAGE$	Enfado$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N8	ANCIENT POWER$	Poder Pasado$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_N9	SIGNAL BEAM$	Doble Rayo$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_PoorT	You don’t have enough Shards for that\nmove.$	No tienes suficientes\nPartes para ese movimiento.$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_Which	Which move should I teach?$	¿Qué movimiento enseño?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_EventScript_SNShardTutor_WhichMon	Which POKéMON should learn it?$	¿Qué Pokémon lo aprenderá?$
+data/maps/SurvivalArea_House1/scripts.inc::SurvivalArea_House1_Text_PtNpc2_0	I started living here where no one\ncould reach me without using Rock\lClimb.\pI came because I got sick and tired of\nseeing people.\pBut when I stopped seeing people, I\nbegan looking forward to visitors.\pWhere one lives can change people and\nPOKéMON, that’s what I’m saying.$	Me instalé aquí\nporque solo se llega\lcon Treparrocas.\pEstaba harto\nde ver gente.\pPero en cuanto dejé de ver\ngente, empecé a desear visitas.\pEl lugar donde vivimos nos cambia\na las personas y a los Pokémon.$
+data/maps/SurvivalArea_House2/scripts.inc::SurvivalArea_House2_Text_PtNpc1_0	There’s a move that doubles in power if\nthe POKéMON using it is poisoned,\pparalyzed, or burned.\pI’ve got the Technical Machine for it\nright here. You want it?$	Hay un movimiento que duplica\nsu potencia si el usuario sufre\pveneno, parálisis o quemaduras.\pAquí tengo la MT.\n¿La quieres?$
+data/maps/SurvivalArea_House2/scripts.inc::SurvivalArea_House2_Text_PtNpc1_1	Facade’s a good move for your POKéMON\nto have.\pYour opponent will think twice about\npoisoning or paralyzing your POKéMON.$	Imagen es un buen movimiento\npara tus Pokémon.\pEl rival se lo pensará dos veces\nantes de envenenarlos o paralizarlos.$
+data/maps/SurvivalArea_Mart/scripts.inc::SurvivalArea_Mart_Text_PtNpc1_0	I was on a 54-win streak… If only I\nused that move when…$	Llevaba 54 victorias seguidas…\nSi hubiera usado ese movimiento…$
+data/maps/SurvivalArea_Mart/scripts.inc::SurvivalArea_Mart_Text_PtNpc2_0	A word of advice from a grizzled\nmountain man!\pStark Mountain is a harsh, harsh place\nthat’s rife with Fire-type POKéMON.\pWater-type POKéMON and moves should\ntake the edge off.\pThat’s my advice. You’d best heed it, no\njoke!$	¡Un consejo de un\nviejo montañero!\pLa Montaña Dura es un lugar hostil\nlleno de Pokémon de tipo Fuego.\pLos Pokémon y movimientos de tipo\nAgua te facilitarán las cosas.\pEse es mi consejo. ¡Hazme\ncaso, que va en serio!$
+data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc::SurvivalArea_PokemonCenter_1F_Text_PtNpc1_0	The building next door?\pI see Gym Leaders go in and out every\nso often.$	¿El edificio de al lado?\pVeo a Líderes de Gimnasio\nentrar y salir de vez en cuando.$
+data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc::SurvivalArea_PokemonCenter_1F_Text_PtNpc1_1	At Hoenn's Battle Factory you can\ncompete without your own POKéMON.\pMaybe I should try…$	En la Fábrica Batalla de Hoenn\npuedes competir sin tus Pokémon.\pQuizá deba probar…$
+data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc::SurvivalArea_PokemonCenter_1F_Text_PtNpc2_0	In a Multi Battle, coordination with\nyour partner is vital.\pBy working together, one plus one\ncould become not just two, but even\pthree or four.\pBut one times one is always one. Do you\nunderstand that?$	En un Combate Múltiple es vital\ncoordinarte con tu compañero.\pSi colaboráis, uno más uno\npueden ser dos o incluso\ptres o cuatro.\pPero uno por uno siempre\nes uno. ¿Lo entiendes?$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_PtNpc1	It's true that wild POKéMON do attack\npeople sometimes…\pBut, POKéMON also open their hearts\nto you, so you can become friends.$	A veces, los Pokémon\nsalvajes atacan a la gente…\pPero si te abren su corazón,\n¡podéis llegar a ser amigos!$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_PtNpc2	Technology just blows me away!\pI mean, now you can play with people\naround the world…wirelessly!$	¡La tecnología me deja de piedra!\p¡Ahora puedes jugar con gente\nde todo el mundo sin cables!$
 data/maps/TwinleafTown/scripts.inc::TwinleafTown_Text_SNMailboxPlayer	{PLAYER}’s House$	Casa de {PLAYER}$
@@ -2411,6 +2884,7 @@ src/data/trainers.party::TRAINER_SINNOH_ALLEN	MICHAEL	MICHAEL
 src/data/trainers.party::TRAINER_SINNOH_ALLISON	BRADLEY	BRADLEY
 src/data/trainers.party::TRAINER_SINNOH_ANDREW	DOUGLAS	DOUGLAS
 src/data/trainers.party::TRAINER_SINNOH_ANGELICA	TRENTON	TRENTON
+src/data/trainers.party::TRAINER_SINNOH_ANGELINA	FLINT	FAUSTO
 src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_1	ANTON	ANTON
 src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_2	SAVANNAH	SAVANNAH
 src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_3	ALICIA	ALICIA
@@ -2418,6 +2892,7 @@ src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_4	ISAIAH	ISAIAH
 src/data/trainers.party::TRAINER_SINNOH_ANNA_AND_MEG_5	BRENNA	BRENNA
 src/data/trainers.party::TRAINER_SINNOH_ANTHONY	SCOTT	SCOTT
 src/data/trainers.party::TRAINER_SINNOH_ARCHIE	JUSTIN	JUSTIN
+src/data/trainers.party::TRAINER_SINNOH_ATHENA	SAM	SAM
 src/data/trainers.party::TRAINER_SINNOH_ATSUSHI	JASON	JASON
 src/data/trainers.party::TRAINER_SINNOH_AURON	CARL	CARL
 src/data/trainers.party::TRAINER_SINNOH_AUSTINA	KELSEY	KELSEY
@@ -2429,12 +2904,20 @@ src/data/trainers.party::TRAINER_SINNOH_BECK	MATTHEW	MATTHEW
 src/data/trainers.party::TRAINER_SINNOH_BECKY	MARC	MARC
 src/data/trainers.party::TRAINER_SINNOH_BENNY	LEXIE	LEXIE
 src/data/trainers.party::TRAINER_SINNOH_BERKE	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_BERNIE_1	STERLING	STERLING
+src/data/trainers.party::TRAINER_SINNOH_BERNIE_2	KRYSTAL	KRYSTAL
+src/data/trainers.party::TRAINER_SINNOH_BERNIE_3	RAY	RAY
+src/data/trainers.party::TRAINER_SINNOH_BERNIE_4	STEFAN	STEFAN
+src/data/trainers.party::TRAINER_SINNOH_BERNIE_5	JASMIN	JASMIN
 src/data/trainers.party::TRAINER_SINNOH_BETH	ERICA	ERICA
 src/data/trainers.party::TRAINER_SINNOH_BEVERLY	MARIEL	MARIEL
 src/data/trainers.party::TRAINER_SINNOH_BILLY	TRISTAN	TRISTAN
 src/data/trainers.party::TRAINER_SINNOH_BRANDEN	LIAM	LIAM
 src/data/trainers.party::TRAINER_SINNOH_BRANDI	DARRYL	DARRYL
 src/data/trainers.party::TRAINER_SINNOH_BRENDA	JAKE	JAKE
+src/data/trainers.party::TRAINER_SINNOH_BRENDAN_ROUTE_119_MUDKIP	DEANNA	DEANNA
+src/data/trainers.party::TRAINER_SINNOH_BRENDAN_ROUTE_119_TORCHIC	STANLEY	STANLEY
+src/data/trainers.party::TRAINER_SINNOH_BRENDAN_ROUTE_119_TREECKO	LYDIA	LYDIA
 src/data/trainers.party::TRAINER_SINNOH_BRENDAN_RUSTBORO_MUDKIP	TRAVON	TRAVON
 src/data/trainers.party::TRAINER_SINNOH_BRENDAN_RUSTBORO_TREECKO	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_BRENDEN	BRENDEN	BRENDEN
@@ -2464,6 +2947,7 @@ src/data/trainers.party::TRAINER_SINNOH_CEDRIC	COLTON	COLTON
 src/data/trainers.party::TRAINER_SINNOH_CELIA	ELENA	ELENA
 src/data/trainers.party::TRAINER_SINNOH_CHAD	NICK	NICK
 src/data/trainers.party::TRAINER_SINNOH_CHARLIE	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_CHARLOTTE	ROARK	ROCO
 src/data/trainers.party::TRAINER_SINNOH_CHASE	CRAIG	CRAIG
 src/data/trainers.party::TRAINER_SINNOH_CHESTER	BJORN	BJORN
 src/data/trainers.party::TRAINER_SINNOH_CHIP	SIENA	SIENA
@@ -2480,11 +2964,18 @@ src/data/trainers.party::TRAINER_SINNOH_CORA	SKYLER	SKYLER
 src/data/trainers.party::TRAINER_SINNOH_DAISUKE	ZACH	ZACH
 src/data/trainers.party::TRAINER_SINNOH_DAISY	HARRISON	HARRISON
 src/data/trainers.party::TRAINER_SINNOH_DALE	JAMAL	JAMAL
+src/data/trainers.party::TRAINER_SINNOH_DALTON_1	KEENAN	KEENAN
+src/data/trainers.party::TRAINER_SINNOH_DALTON_2	KASSANDRA	KASSANDRA
+src/data/trainers.party::TRAINER_SINNOH_DALTON_3	SKYLAR	SKYLAR
+src/data/trainers.party::TRAINER_SINNOH_DALTON_4	NATASHA	NATASHA
+src/data/trainers.party::TRAINER_SINNOH_DALTON_5	CHELSEY	CHELSEY
 src/data/trainers.party::TRAINER_SINNOH_DANA	GEORGE	GEORGE
 src/data/trainers.party::TRAINER_SINNOH_DARRIN	ALYSSA	ALYSSA
 src/data/trainers.party::TRAINER_SINNOH_DAVID	DAVIDO	DAVIDO
+src/data/trainers.party::TRAINER_SINNOH_DAVIS	KEEGAN	KEEGAN
 src/data/trainers.party::TRAINER_SINNOH_DAYTON	ISMAEL	ISMAEL
 src/data/trainers.party::TRAINER_SINNOH_DEAN	FABIAN	FABIAN
+src/data/trainers.party::TRAINER_SINNOH_DEANDRE	GARDENIA	GARDENIA
 src/data/trainers.party::TRAINER_SINNOH_DEBRA	NICOLA	NICOLA
 src/data/trainers.party::TRAINER_SINNOH_DECLAN	BRANDON	BRANDON
 src/data/trainers.party::TRAINER_SINNOH_DEMETRIUS	MAYA	MAYA
@@ -2515,13 +3006,20 @@ src/data/trainers.party::TRAINER_SINNOH_EDWARD	ALLISON	ALLISON
 src/data/trainers.party::TRAINER_SINNOH_ELIJAH	EMILY	EMILY
 src/data/trainers.party::TRAINER_SINNOH_ELLIOT_1	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_ELLIOT_2	CYRUS	CYRUS
+src/data/trainers.party::TRAINER_SINNOH_ETHAN_1	DRAKE	DRAKE
+src/data/trainers.party::TRAINER_SINNOH_ETHAN_2	JARRETT	JARRETT
+src/data/trainers.party::TRAINER_SINNOH_ETHAN_3	ABEL	ABEL
+src/data/trainers.party::TRAINER_SINNOH_ETHAN_4	MONIQUE	MONIQUE
+src/data/trainers.party::TRAINER_SINNOH_ETHAN_5	HARLAN	HARLAN
 src/data/trainers.party::TRAINER_SINNOH_FABIAN	MEREDITH	MEREDITH
 src/data/trainers.party::TRAINER_SINNOH_FELIX	ELIZABETH	ELIZABETH
+src/data/trainers.party::TRAINER_SINNOH_FERNANDO_1	DARIEN	DARIEN
 src/data/trainers.party::TRAINER_SINNOH_FOSTER	NICHOLAS	NICHOLAS
 src/data/trainers.party::TRAINER_SINNOH_FRANKLIN	AMBER	AMBER
 src/data/trainers.party::TRAINER_SINNOH_FREDRICK	TAYLOR	TAYLOR
 src/data/trainers.party::TRAINER_SINNOH_GABRIELLE_1	FREDRICK	FREDRICK
 src/data/trainers.party::TRAINER_SINNOH_GARRET	RICHARD	RICHARD
+src/data/trainers.party::TRAINER_SINNOH_GARRISON	DAVON	DAVON
 src/data/trainers.party::TRAINER_SINNOH_GEORGE	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GEORGIA	EVAN	EVAN
 src/data/trainers.party::TRAINER_SINNOH_GILBERT	KAHLIL	KAHLIL
@@ -2536,6 +3034,18 @@ src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_5	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_6	THEODORE	THEODORE
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_7	MELISSA	MELISSA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_8	JEREMY	JEREMY
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_JAGGED_PASS	KURT	KURT
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_1	FANTINA	FANTINA
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_10	MARLEY	MARLEY
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_11	MIRA	MIRA
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_2	MAYLENE	BREGA
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_3	WAKE	MANANTI
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_4	BYRON	ACERÓN
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_5	CANDICE	INVERNA
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_6	VOLKNER	LECTRO
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_7	BUCK	BUCK
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_8	CHERYL	CHERYL
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_9	RILEY	RILEY
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_MT_CHIMNEY_1	DANIELLE	DANIELLE
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_MT_PYRE_1	RACHEL	RACHEL
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_MT_PYRE_2	GRUNT	RECLUTA
@@ -2550,11 +3060,15 @@ src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_1	RYAN	RYAN
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_2	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_6	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_SPACE_CENTER_7	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_GRUNT_UNUSED	JOANNA	JOANNA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_WEATHER_INST_1	JOHN	JOHN
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_WEATHER_INST_2	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_WEATHER_INST_3	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GRUNT_WEATHER_INST_4	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_GWEN	KARINA	KARINA
+src/data/trainers.party::TRAINER_SINNOH_HALLE	MEAGAN	MEAGAN
+src/data/trainers.party::TRAINER_SINNOH_HARRISON	MALLORY	MALLORY
+src/data/trainers.party::TRAINER_SINNOH_HECTOR	RODOLFO	RODOLFO
 src/data/trainers.party::TRAINER_SINNOH_HEIDI	HOLLY	HOLLY
 src/data/trainers.party::TRAINER_SINNOH_HELENE	KAYLEE	KAYLEE
 src/data/trainers.party::TRAINER_SINNOH_HERMAN	BRUCE	BRUCE
@@ -2584,13 +3098,16 @@ src/data/trainers.party::TRAINER_SINNOH_JACKI_5	WAKE	MANANTI
 src/data/trainers.party::TRAINER_SINNOH_JACLYN	STEFANO	STEFANO
 src/data/trainers.party::TRAINER_SINNOH_JACOB	NATHANIEL	NATHANIEL
 src/data/trainers.party::TRAINER_SINNOH_JANI	OLIVIA	OLIVIA
+src/data/trainers.party::TRAINER_SINNOH_JANICE	GEOFFREY	GEOFFREY
 src/data/trainers.party::TRAINER_SINNOH_JASMINE	CALVIN	CALVIN
 src/data/trainers.party::TRAINER_SINNOH_JAYLEN	DALLAS	DALLAS
 src/data/trainers.party::TRAINER_SINNOH_JAZMYN	ZACHARIAH	ZACHARIAH
+src/data/trainers.party::TRAINER_SINNOH_JEFFREY_1	KENNY	KENNY
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_2	GRANT	GRANT
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_3	FANTINA	FANTINA
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_4	DONNY	DONNY
 src/data/trainers.party::TRAINER_SINNOH_JEFFREY_5	MOLLY	MOLLY
+src/data/trainers.party::TRAINER_SINNOH_JENNA	DANA	DANA
 src/data/trainers.party::TRAINER_SINNOH_JENNIFER	ELIJAH	ELIJAH
 src/data/trainers.party::TRAINER_SINNOH_JEROME	JOEL	JOEL
 src/data/trainers.party::TRAINER_SINNOH_JERRY_1	WALTER	WALTER
@@ -2612,7 +3129,9 @@ src/data/trainers.party::TRAINER_SINNOH_JONATHAN	NICOLE	NICOLE
 src/data/trainers.party::TRAINER_SINNOH_JOSH	JONATHON	JONATHON
 src/data/trainers.party::TRAINER_SINNOH_JOSHUA	DANNY	DANNY
 src/data/trainers.party::TRAINER_SINNOH_JULIE	ANDREW	ANDREW
+src/data/trainers.party::TRAINER_SINNOH_JULIO	GLENN	GLENN
 src/data/trainers.party::TRAINER_SINNOH_JUSTIN	CALEB	CALEB
+src/data/trainers.party::TRAINER_SINNOH_KAI	VOLKNER	LECTRO
 src/data/trainers.party::TRAINER_SINNOH_KARA	ALEC	ALEC
 src/data/trainers.party::TRAINER_SINNOH_KAREN_1	RICKY	RICKY
 src/data/trainers.party::TRAINER_SINNOH_KAREN_2	CESAR	CESAR
@@ -2641,6 +3160,7 @@ src/data/trainers.party::TRAINER_SINNOH_LARRY	ALEX	ALEX
 src/data/trainers.party::TRAINER_SINNOH_LAUREL	LUTHER	LUTHER
 src/data/trainers.party::TRAINER_SINNOH_LEAH	DANIEL	DANIEL
 src/data/trainers.party::TRAINER_SINNOH_LEONARD	CASSANDRA	CASSANDRA
+src/data/trainers.party::TRAINER_SINNOH_LEONARDO	SOPHIA	SOPHIA
 src/data/trainers.party::TRAINER_SINNOH_LEONEL	ROMAN	ROMAN
 src/data/trainers.party::TRAINER_SINNOH_LEROY	HELEN	HELEN
 src/data/trainers.party::TRAINER_SINNOH_LILITH	LILITH	LILITH
@@ -2650,6 +3170,7 @@ src/data/trainers.party::TRAINER_SINNOH_LOLA_2	BRENDA	BRENDA
 src/data/trainers.party::TRAINER_SINNOH_LOLA_3	NOEL	NOEL
 src/data/trainers.party::TRAINER_SINNOH_LOLA_4	BRADEN	BRADEN
 src/data/trainers.party::TRAINER_SINNOH_LOLA_5	DILLAN	DILLAN
+src/data/trainers.party::TRAINER_SINNOH_LORENZO	DESHAWN	DESHAWN
 src/data/trainers.party::TRAINER_SINNOH_LUIS	EMMA & LIL	EMMA & LIL
 src/data/trainers.party::TRAINER_SINNOH_LUNG	TONY	TONY
 src/data/trainers.party::TRAINER_SINNOH_MAKAYLA	EMANUEL	EMANUEL
@@ -2661,6 +3182,15 @@ src/data/trainers.party::TRAINER_SINNOH_MARTHA	FRANCISCO	FRANCISCO
 src/data/trainers.party::TRAINER_SINNOH_MARY	MASON	MASON
 src/data/trainers.party::TRAINER_SINNOH_MATT	ANTHONY	ANTHONY
 src/data/trainers.party::TRAINER_SINNOH_MATTHEW	NATHAN	NATHAN
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_103_MUDKIP	WADE	WADE
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_103_TORCHIC	MOIRA	MOIRA
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_103_TREECKO	GRIFFIN	GRIFFIN
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_110_MUDKIP	SAUL	SAUL
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_110_TORCHIC	KYLER	KYLER
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_110_TREECKO	MIKAYLA	MIKAYLA
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_119_MUDKIP	FELICIA	FELICIA
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_119_TORCHIC	KRISTA	KRISTA
+src/data/trainers.party::TRAINER_SINNOH_MAY_ROUTE_119_TREECKO	JOSE	JOSE
 src/data/trainers.party::TRAINER_SINNOH_MAY_RUSTBORO_TORCHIC	ESTEBAN	ESTEBAN
 src/data/trainers.party::TRAINER_SINNOH_MAY_RUSTBORO_TREECKO	ALISON	ALISON
 src/data/trainers.party::TRAINER_SINNOH_MELINA	VALERIE	VALERIE
@@ -2673,6 +3203,7 @@ src/data/trainers.party::TRAINER_SINNOH_MIGUEL_3	TIERA	TIERA
 src/data/trainers.party::TRAINER_SINNOH_MIGUEL_4	FORREST	FORREST
 src/data/trainers.party::TRAINER_SINNOH_MIGUEL_5	JERRY	JERRY
 src/data/trainers.party::TRAINER_SINNOH_MISSY	KATELYN	KATELYN
+src/data/trainers.party::TRAINER_SINNOH_MITCHELL	CORBIN	CORBIN
 src/data/trainers.party::TRAINER_SINNOH_MIU_AND_YUKI	MIRANDA	MIRANDA
 src/data/trainers.party::TRAINER_SINNOH_MOLLIE	SHELLEY	SHELLEY
 src/data/trainers.party::TRAINER_SINNOH_MYLES	REBECCA	REBECCA
@@ -2705,6 +3236,7 @@ src/data/trainers.party::TRAINER_SINNOH_QUINCY	PAUL	PAUL
 src/data/trainers.party::TRAINER_SINNOH_RACHEL	HARLEY	HARLEY
 src/data/trainers.party::TRAINER_SINNOH_REYNA	JAMIE	JAMIE
 src/data/trainers.party::TRAINER_SINNOH_RICHARD	TERI & TIA	TERI & TIA
+src/data/trainers.party::TRAINER_SINNOH_RICK	GENEVA	GENEVA
 src/data/trainers.party::TRAINER_SINNOH_RICKY_1	HOLDEN	HOLDEN
 src/data/trainers.party::TRAINER_SINNOH_RICKY_2	CONRAD	CONRAD
 src/data/trainers.party::TRAINER_SINNOH_RICKY_3	DIEGO	DIEGO
@@ -2712,6 +3244,7 @@ src/data/trainers.party::TRAINER_SINNOH_RICKY_4	TORI	TORI
 src/data/trainers.party::TRAINER_SINNOH_RICKY_5	CASSIDY	CASSIDY
 src/data/trainers.party::TRAINER_SINNOH_ROARK_1	ROARK	ROCO
 src/data/trainers.party::TRAINER_SINNOH_ROBERT_2	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_ROBIN	GRAHAM	GRAHAM
 src/data/trainers.party::TRAINER_SINNOH_RODNEY	BRENNAN	BRENNAN
 src/data/trainers.party::TRAINER_SINNOH_ROLAND	BRIANNA	BRIANNA
 src/data/trainers.party::TRAINER_SINNOH_RONALD	GREGORY	GREGORY
@@ -2720,9 +3253,11 @@ src/data/trainers.party::TRAINER_SINNOH_ROSE_2	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_ROSE_3	LAWRENCE	LAWRENCE
 src/data/trainers.party::TRAINER_SINNOH_ROSE_4	SUMMER	SUMMER
 src/data/trainers.party::TRAINER_SINNOH_ROSE_5	DAMON	DAMON
+src/data/trainers.party::TRAINER_SINNOH_SALLY	QUINN	QUINN
 src/data/trainers.party::TRAINER_SINNOH_SAMUEL	ZACHARY	ZACHARY
 src/data/trainers.party::TRAINER_SINNOH_SANTIAGO	WYATT	WYATT
 src/data/trainers.party::TRAINER_SINNOH_SAWYER_1	JANET	JANET
+src/data/trainers.party::TRAINER_SINNOH_SEBASTIAN	FELIX	FELIX
 src/data/trainers.party::TRAINER_SINNOH_SHANE	DYLAN	DYLAN
 src/data/trainers.party::TRAINER_SINNOH_SHANNON	DONALD	DONALD
 src/data/trainers.party::TRAINER_SINNOH_SHARON	CORY	CORY
@@ -2735,6 +3270,7 @@ src/data/trainers.party::TRAINER_SINNOH_SHIRLEY	JENNIFER	JENNIFER
 src/data/trainers.party::TRAINER_SINNOH_SIDNEY	AARON	ALECRÁN
 src/data/trainers.party::TRAINER_SINNOH_SIENNA	COLE	COLE
 src/data/trainers.party::TRAINER_SINNOH_SIMON	ZACKARY	ZACKARY
+src/data/trainers.party::TRAINER_SINNOH_SOPHIA	SANDRA	SANDRA
 src/data/trainers.party::TRAINER_SINNOH_SPENCER	PATRICK	PATRICK
 src/data/trainers.party::TRAINER_SINNOH_STAN	BRIAN	BRIAN
 src/data/trainers.party::TRAINER_SINNOH_STEVE_1	VALENCIA	VALENCIA
@@ -2743,6 +3279,7 @@ src/data/trainers.party::TRAINER_SINNOH_STEVE_3	BRANDI	BRANDI
 src/data/trainers.party::TRAINER_SINNOH_STEVE_4	DESIREE	DESIREE
 src/data/trainers.party::TRAINER_SINNOH_STEVE_5	LANDON	LANDON
 src/data/trainers.party::TRAINER_SINNOH_SUSIE	BRETT	BRETT
+src/data/trainers.party::TRAINER_SINNOH_TABITHA_MOSSDEEP	ASHLEE	ASHLEE
 src/data/trainers.party::TRAINER_SINNOH_TAKASHI	LUKE	LUKE
 src/data/trainers.party::TRAINER_SINNOH_TALIA	PHILIP	PHILIP
 src/data/trainers.party::TRAINER_SINNOH_TAMMY	KYLE	KYLE
@@ -2754,6 +3291,7 @@ src/data/trainers.party::TRAINER_SINNOH_TED	CURTIS	CURTIS
 src/data/trainers.party::TRAINER_SINNOH_TERRY	GRUNT	RECLUTA
 src/data/trainers.party::TRAINER_SINNOH_THALIA_1	HENRY	HENRY
 src/data/trainers.party::TRAINER_SINNOH_THOMAS	SABRINA	SABRINA
+src/data/trainers.party::TRAINER_SINNOH_TIANA	DAISY	DAISY
 src/data/trainers.party::TRAINER_SINNOH_TIMMY	LOGAN	LOGAN
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_1	OLIVER	OLIVER
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_2	LEONARD	LEONARD
@@ -2779,7 +3317,9 @@ src/data/trainers.party::TRAINER_SINNOH_VICTORIA	CHELSEA	CHELSEA
 src/data/trainers.party::TRAINER_SINNOH_VINCENT	KEVIN	KEVIN
 src/data/trainers.party::TRAINER_SINNOH_VIOLET	JACOB	JACOB
 src/data/trainers.party::TRAINER_SINNOH_VITO	CAROLINE	CAROLINE
+src/data/trainers.party::TRAINER_SINNOH_VIVI	DWAYNE	DWAYNE
 src/data/trainers.party::TRAINER_SINNOH_WADE	ABIGAIL	ABIGAIL
+src/data/trainers.party::TRAINER_SINNOH_WALLY_VR_1	AUDREY	AUDREY
 src/data/trainers.party::TRAINER_SINNOH_WALTER_1	JACKY	JACKY
 src/data/trainers.party::TRAINER_SINNOH_WALTER_2	DAMIAN	DAMIAN
 src/data/trainers.party::TRAINER_SINNOH_WALTER_3	CAITLYN	CAITLYN
