@@ -148,7 +148,7 @@ local function verifyTrainer(tag, trainerId, percent, lead, bench)
     string.format("foes=%d actual=%d/%d expected=%d/%d", foes, leadDelta, benchDelta, leadExpected, benchExpected))
 end
 
-local function verifyBattle(tag, lead, bench, multiplier, egg)
+local function verifyBattle(tag, lead, bench, multiplier, egg, charm)
   local leadBefore, benchBefore = experience(lead), experience(bench)
   local eggBefore = egg and snapshot(egg, 80)
   local box = F.r32(S.gPokemonStoragePtr) + 4
@@ -170,6 +170,7 @@ local function verifyBattle(tag, lead, bench, multiplier, egg)
   -- Shipping Caterpie yield is 39. Match the engine's integer steps, including the final +1.
   local base = 39 * opponentLevel // 5
   local function expected(share)
+    if charm then share = share * 3 // 2 end
     local award = math.max(1, share * multiplier * wildExpPercent // 100)
     return award * scale(opponentLevel * 2 + 10) // scale(opponentLevel + playerLevel + 10) + 1
   end
@@ -282,6 +283,13 @@ F.run(function()
       if F.check("Save action and Continue complete", saveContinue()) then
         F.check("2x survives flash save and Continue", rate() == 3)
         verifyBattle("continued 2x", party(0), party(1), 2)
+        -- Only after reloading the disposable save, to keep the control battle unchanged.
+        local expCharm = 693
+        script({0x44, expCharm & 255, expCharm >> 8, 1, 0, 0x02})
+        F.idle(30)
+        if F.check("Exp. Charm in bag", F.itemCount(expCharm) == 1) then
+          verifyBattle("continued 2x with Exp. Charm", party(0), party(1), 2, nil, true)
+        end
       end
     end
   end

@@ -7890,3 +7890,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagnetTrain = {
 };
 
 #include "../player_outfits/object_graphics_info.h"
+
+// BEGIN tools/sinnoh personajes
+#include "sinnoh_graphics_info.h"
+// END tools/sinnoh personajes

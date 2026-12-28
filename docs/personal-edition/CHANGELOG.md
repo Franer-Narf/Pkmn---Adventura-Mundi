@@ -1,3 +1,11 @@
+## 2.5 · Regio: desniveles, casa y barco
+
+La isla queda en alto y solo se entra al mar por la playa del sur. La casa tiene siete estancias: planta baja, pasillo, dormitorio principal con baño, habitaciones de niños, niñas e invitados y baño común, con muro y árboles alrededor. En el embarcadero hay un barco blanco propio que lleva gratis a los puertos visitados. Al salir surfeando entre las boyas se pregunta adónde ir. Regio aparece en el mapa de Vuelo tras la primera visita. No cambia el formato de guardado. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+La chica llamada «censurada» recibe al principio un Lapras, la Piedra Lunar y las MT de Terremoto, Rayo Hielo y Pulso Umbrío. Tras la Medalla Dinamo, el rival llama para verse en el Museo Oceánico y regala un Riolu variocolor, o un Latias si el jugador es el chico llamado «censurado». Desde el segundo combate, el rival lleva dos Pokémon fijos: Latias y Lapras, o Latios y Latias. La MT51, Pulso Umbrío, es nueva. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Tipo en los combates y pista del Pokéathlon
 
 Aspecto aprobado por Franer. Al elegir un ataque, los iconos de tipo ya no quedan detrás de la barra del Pokémon: van en la línea del nombre, pegados al nivel. Además se ven enteros. Frente a la Carpa Pokéathlon, las tres calles de la entrada quedan centradas con la puerta. No cambia el guardado. [Informe y pruebas](TIPO_Y_PISTA.md)

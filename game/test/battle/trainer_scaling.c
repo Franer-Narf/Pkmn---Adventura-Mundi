@@ -523,13 +523,19 @@ TEST("Extra Pokemon of a Leader grow and stay below the ace, and the written one
     struct Pokemon *party = gParties[B_TRAINER_OPPONENT_A];
     u32 size = 0;
 
-    SeedRng(0x333);
     ZeroPartyMons(player);
-    ZeroPartyMons(party);
     CreateMon(&player[0], SPECIES_WOBBUFFET, 60, 0, OTID_STRUCT_PRESET(0));
-    CreateMon(&party[0], SPECIES_GEODUDE, 12, 0, OTID_STRUCT_PRESET(0));
-    CreateMon(&party[1], SPECIES_NOSEPASS, 15, 0, OTID_STRUCT_PRESET(0));
-    ScaleOpponentParty(party, TRAINER_ROXANNE_1);
+    // One battle in ten adds nobody: take the first roll that adds someone.
+    for (u32 seed = 0x333; seed < 0x333 + 50; seed++)
+    {
+        SeedRng(seed);
+        ZeroPartyMons(party);
+        CreateMon(&party[0], SPECIES_GEODUDE, 12, 0, OTID_STRUCT_PRESET(0));
+        CreateMon(&party[1], SPECIES_NOSEPASS, 15, 0, OTID_STRUCT_PRESET(0));
+        ScaleOpponentParty(party, TRAINER_ROXANNE_1);
+        if (GetMonData(&party[2], MON_DATA_SPECIES) != SPECIES_NONE)
+            break;
+    }
 
     while (size < PARTY_SIZE && GetMonData(&party[size], MON_DATA_SPECIES) != SPECIES_NONE)
         size++;

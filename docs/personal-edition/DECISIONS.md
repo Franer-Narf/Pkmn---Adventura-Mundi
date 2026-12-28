@@ -1,3 +1,11 @@
+## 2.5 · Regio: desniveles, casa y barco
+
+Franer aprueba las láminas el 28 de diciembre de 2026, tras pedir que no haya acceso al mar desde las zonas altas, paredes en la cocina con la puerta abierta, habitaciones sin carteles y un barco blanco y moderno. Decisiones técnicas: viajar es gratis, los puertos siguen las reglas de viaje que ya tenía cada región, la isla usa su propio tileset en lugar del de Rustboro y el marinero y el transbordador conservan su número en la lista de personajes, ocultos, para no mover a los demás. [Informe y pruebas](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco)
+
+## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
+
+B01 a B04, pedidos por Franer. El 28 de diciembre de 2026 confirma que los Pokémon obligatorios van desde el segundo combate, que «hieja» es un mote a propósito y que no hace falta dar los regalos iniciales en partidas empezadas. Decisiones técnicas: la MT de Pulso Umbrío ocupa un hueco de objeto vacío, los entrenadores no la usan, los textos dicen «Medalla Dinamo» en lugar de «tercera medalla», el inicial pelea el primer combate aunque ya haya un Lapras y, en un equipo lleno, los fijos sustituyen a los primeros. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 En A10, Franer fija la EXP en el 10 % de la original para los salvajes, el 20 % para los entrenadores y el 30 % para los líderes, Ligas, rivales y jefes. Son porcentajes totales. Sustituyen al 30, 45 y 65 % y a los factores ×0,8 y ×0,3 de las entregas anteriores ([detalle](EXPERIENCIA.md)). A12 sustituye el rango de ±20 por ±30 y los límites de las etapas finales y especies sin evolución por 1–100. Conserva los intervalos 1–15 y 12–35 de las etapas no finales y la protección inicial. A05 reserva la espera de 480 fotogramas a Regio. La Ruta Helada conserva su temporizador. [Informe y pruebas](AJUSTES_2_5.md).
@@ -20,7 +28,7 @@ Los apartados citados en la tabla corresponden a la parte 2 de [la guía de Sinn
 | S-08 | Israel es el rival. León y Maya aparecen los dos, como ayudantes de Serbal | Aprobada |
 | S-09 | La primera versión incluye la Liga y la Zona de Batalla | Aprobada |
 | S-10 | Serbal da a elegir un inicial de Sinnoh. Los tres dejan de salir en Regio | Aprobada |
-| S-11 | La Zona de Batalla se une al Frente Batalla de Hoenn | Aprobada |
+| S-11 | La Zona de Batalla no se une al Frente Batalla de Hoenn: son zonas distintas. Hace de pueblo, tiene otro Pokéathlon con otras pruebas y la historia de Sinnoh continúa allí. Entre las dos solo hay un barco, el de S-07 | Aprobada. Corregida por Franer el 28 de diciembre |
 | S-12 | Se parte del Sinnoh de LiderMorti, citándolo y revisando el origen de gráficos y música | Aprobada |
 | S-13 | Se quitan 14 de las 16 casetas. | Aprobada |
 | S-14 | Sinnoh tiene su copa en los torneos al ganar su Liga | Aprobada |

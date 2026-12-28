@@ -35,7 +35,8 @@ local VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY = 0x4091, 0x409B, 0x409
 local VAR_STARTER_MON, ACTIVITY_BATTLE = 0x4023, 2
 local MET_KANTO, KANTO_DONE, MET_JOHTO, JOHTO_GIFT, JOHTO_DONE, GIFT_WAITING = 0x31, 0x32, 0x33, 0x34, 0x35, 0x36
 local KANTO_CHAMPION, JOHTO_CHAMPION, HOENN_CHAMPION = 0xA48, 0xA49, 0xA4A
-local HIDE_ROUTE103_RIVAL, SPECIES_EEVEE, SPECIES_LATIOS = 0x2D3, 133, 381
+local HIDE_ROUTE103_RIVAL, SPECIES_EEVEE = 0x2D3, 133
+local SPECIES_LAPRAS, SPECIES_LATIAS, SPECIES_LATIOS = 131, 380, 381
 local RIVAL_EGG_STEPS, OLD_EGG_CYCLES = 1000, 35
 local HIDE_COMPANION, ISLAND_OWNED, ISLAND_CHALET = 0x2F, 0xDD8, 0xDD9
 local ITEM_LUXURY_BALL, ITEM_SOOTHE_BELL, ITEM_TWIN_BRACELET = 14, 463, 894
@@ -563,11 +564,13 @@ scenario("variant", function(tag, gender)
           if battleStarted() then
             if not fought and who == 1 then
               local first = S.gParties + 6 * S.Pokemon.size -- the first opponent's party
-              local size, last = F.r8(S.gPartiesCount + 1), nil
-              last = decodeMon(first + (size - 1) * S.Pokemon.size)
-              local latios = active and gender == 1
-              F.check(t .. ": Latios only comes with Franer", size == (latios and 6 or 5) and (last.species == SPECIES_LATIOS) == latios,
-                string.format("%d, last %d (%s)", size, last.species, table.concat(last.moves, ",")))
+              -- Franer brings Latios and Latias, and Ari brings Latias and Lapras, before the starter.
+              local size, team = F.r8(S.gPartiesCount + 1), {}
+              for k = 1, size do team[k] = decodeMon(first + (k - 1) * S.Pokemon.size).species end
+              local pair = gender == 1 and { SPECIES_LATIOS, SPECIES_LATIAS } or { SPECIES_LATIAS, SPECIES_LAPRAS }
+              local own = team[size - 2] == pair[1] and team[size - 1] == pair[2]
+              F.check(t .. ": the signature Pokemon only come with the personal rival", size == (active and 6 or 5) and own == active,
+                table.concat(team, ","))
             end
             fought = true; F.w8(S.gBattleOutcome, 1)
           end

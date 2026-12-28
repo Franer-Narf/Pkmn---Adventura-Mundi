@@ -25,6 +25,8 @@ def validate():
         "MAP_REGION_HUB": "Neutral transit. The regional recovery point remains authoritative.",
         "MAP_BATTLE_FRONTIER_POKEMON_CENTER_1F": "Neutral battle facility, not a campaign checkpoint.",
     }
+    # Los de Sinnoh entran con la cuarta región (CL-5 de docs/personal-edition/SINNOH.md).
+    exclusions |= {key: "Sinnoh: CL-5" for key, data in maps.items() if data.get("region") == "REGION_SINNOH"}
     expected = {data["respawn_map"] for data in heals.values()
                 if "NURSE" in data.get("respawn_npc", "")
                 and data["respawn_map"] not in exclusions}

@@ -383,7 +383,8 @@ def check_ports():
 
 def main():
     old, new = registries("data/maps/map_groups.json")
-    assert new["group_order"] == old["group_order"] + ["gMapGroup_PrivateIsland"]
+    count = len(old["group_order"])
+    assert new["group_order"][:count + 1] == old["group_order"] + ["gMapGroup_PrivateIsland"]  # Sinnoh comes after it.
     for group in old["group_order"]:
         # Maps may only be appended: saves hold the number of the map inside its group.
         assert old[group] == new[group][:len(old[group])], group
@@ -400,9 +401,10 @@ def main():
     ids = [row["id"] for row in new["layouts"] if row]
     assert len(set(ids)) == len(ids)
     old, new = registries("src/data/region_map/region_map_sections.json")
-    assert new["map_sections"][:-2] == old["map_sections"]
-    assert [row["id"] for row in new["map_sections"][-2:]] == ["MAPSEC_NONE", SECTION]
-    place = new["map_sections"][-1]
+    count = len(old["map_sections"])
+    assert new["map_sections"][:count] == old["map_sections"]
+    assert [row["id"] for row in new["map_sections"][count:count + 2]] == ["MAPSEC_NONE", SECTION]
+    place = new["map_sections"][count + 1]
     assert (place["x"], place["y"], place["width"], place["height"]) == (22, 1, 1, 1)
     # Its cell is open sea in the u8 table; region_map.c shows it after the first visit.
     table = (ROOT / "src/data/region_map/region_map_layout.h").read_text()

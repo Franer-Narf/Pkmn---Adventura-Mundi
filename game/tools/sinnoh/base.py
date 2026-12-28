@@ -1,0 +1,111 @@
+"""Lectura de la base de Sinnoh y reglas comunes de los programas de esta carpeta.
+
+La base es sinnoh-pokeemerald-expansion, de LiderMorti, en el commit BASE_COMMIT. Solo se lee.
+"""
+import copy
+import json
+import re
+import subprocess
+from pathlib import Path
+
+BASE_COMMIT = "762efac5"
+GAME = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+IDS = HERE / "ids.json"
+ZONES = HERE / "zonas.json"
+
+SINNOH_GROUPS = 22  # Los primeros grupos de la base. Los demás son de Hoenn y Kanto.
+
+# Mapas que no entran: los de los excluidos y los que solo sirven para la explosión (guía, 6.1).
+EXCLUDED_MAPS = {
+    "HallOfOrigin", "SpearPillar", "SendoffSpring", "SpringPath", "LakeValor_Drained",
+    "LakeVerity_Cavern", "LakeValor_Cavern", "LakeAcuity_Cavern",
+}
+EXCLUDED_PREFIXES = ("TurnbackCave",)
+# El juego no tiene segunda planta en ningún Centro Pokémon.
+EXCLUDED_SUFFIXES = ("PokemonCenter_2F", "PokemonCenter_F2")
+
+# Puertas que en la base llevan a donde no deben. Las dos de Pueblo Hojaverde son atajos de pruebas:
+# desde las casas se sale a ellas, pero al entrar mandan a otra ciudad.
+WARP_FIXES = {
+    ("TwinleafTown", 2): ("MAP_TWINLEAF_TOWN_HAOUSE1", "0"),
+    ("TwinleafTown", 3): ("MAP_TWINLEAF_TOWN_HOUSE2", "0"),
+}
+
+TOKEN = re.compile(r"\b(?:FLAG|VAR|TRAINER|BERRY_TREE)_\w+")
+STRING_OR_COMMENT = re.compile(r'"(?:\\.|[^"\\])*"|@[^\n]*')
+
+# Marcas y variables que Sinnoh comparte a propósito: las temporales, las del motor y las que ya
+# están puestas en cualquier partida que llega a Sinnoh.
+SHARED_FLAGS = {
+    "FLAG_SYS_CTRL_OBJ_DELETE", "FLAG_SYS_SAFARI_MODE", "FLAG_SYS_POKEMON_GET",
+    "FLAG_SYS_POKENAV_GET", "FLAG_SYS_NATIONAL_DEX", "FLAG_SYS_B_DASH", "FLAG_SYS_PC_LANETTE",
+    "FLAG_RECEIVED_POKENAV", "FLAG_DAILY_PICKED_LOTO_TICKET",
+}
+SHARED_VARS = {
+    "VAR_RESULT", "VAR_LAST_TALKED", "VAR_FACING", "VAR_ICE_STEP_COUNT",
+    "VAR_POKELOT_PRIZE_ITEM", "VAR_POKELOT_PRIZE_PLACE",
+}
+SHARED_PATTERNS = re.compile(
+    r"(?:FLAG_TEMP_\w+|VAR_TEMP_\w|VAR_0x80\w\w|VAR_OBJ_GFX_ID_\w|TRAINER_TYPE_\w+|TRAINER_NONE)$")
+
+
+def is_shared(name):
+    return name in SHARED_FLAGS or name in SHARED_VARS or bool(SHARED_PATTERNS.match(name))
+
+
+def is_excluded(name):
+    return (name in EXCLUDED_MAPS or name.startswith(EXCLUDED_PREFIXES)
+            or name.endswith(EXCLUDED_SUFFIXES))
+
+
+def load_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def dump_json(path, data):
+    Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+class Base:
+    """La base, tal cual o, con `clean`, sin su historia (guion.py)."""
+
+    def __init__(self, root, clean=False):
+        self.clean, self.review = None, {}
+        self.root = Path(root)
+        head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout
+        if not head.startswith(BASE_COMMIT):
+            raise SystemExit(f"La base debe estar en {BASE_COMMIT} y está en {head[:8]}")
+        groups = load_json(self.root / "data/maps/map_groups.json")
+        self.all_maps = [m for g in groups["group_order"][:SINNOH_GROUPS] for m in groups[g]]
+        self.maps = [m for m in self.all_maps if not is_excluded(m)]
+        self.layouts = {l["id"]: l for l in
+                        load_json(self.root / "data/layouts/layouts.json")["layouts"] if l}
+        self.map_by_id = {self.map_json(m)["id"]: m for m in self.all_maps}
+        if clean:
+            import guion
+            self.clean, self.review = guion.strip({m: (self.map_json(m), self.scripts(m)) for m in self.maps})
+
+    def read(self, path):
+        return (self.root / path).read_text(encoding="utf-8")
+
+    def map_json(self, name):
+        if self.clean and name in self.clean:
+            return copy.deepcopy(self.clean[name][0])
+        data = load_json(self.root / "data/maps" / name / "map.json")
+        for (owner, number), (target, warp) in WARP_FIXES.items():
+            if owner == name:
+                data["warp_events"][number].update(dest_map=target, dest_warp_id=warp)
+        return data
+
+    def scripts(self, name):
+        if self.clean and name in self.clean:
+            return self.clean[name][1]
+        return self.read(f"data/maps/{name}/scripts.inc")
+
+    def tokens(self, name):
+        """Marcas, variables, entrenadores y árboles de un mapa, en orden de aparición."""
+        text = json.dumps(self.map_json(name))
+        text += STRING_OR_COMMENT.sub("", self.scripts(name))
+        return list(dict.fromkeys(TOKEN.findall(text)))

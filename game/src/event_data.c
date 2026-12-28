@@ -75,6 +75,8 @@ STATIC_ASSERT(FLAG_KANTO_BADGE_8 < DAILY_FLAGS_START || FLAG_KANTO_BADGE_1 > DAI
 // The inline flag bank is exactly full: the top defined flag is 0x102F with FLAGS_COUNT 0x1030.
 // Adding a flag past it without growing FLAGS_COUNT would (before GetFlagPointer's bound) have
 // written into SaveBlock1.vars[]. Grow FLAGS_COUNT (and NUM_FLAG_BYTES with it) first.
+// ClearDailyFlags() borra los primeros bytes del banco de Sinnoh, que son los diarios.
+STATIC_ASSERT(SINNOH_DAILY_FLAGS_START == FLAG_SINNOH_BASE, SinnohDailyFlagsMustOpenTheirBank);
 STATIC_ASSERT(FLAG_SINNOH_BASE > FLAG_JOHTO_TRAINER_END, SinnohFlagBankOverlapsJohtoTrainerBank);
 STATIC_ASSERT(FLAG_SINNOH_TRAINER_BASE > FLAG_SINNOH_END, SinnohTrainerBankOverlapsSinnohFlagBank);
 STATIC_ASSERT(VAR_SINNOH_BASE > REGION_VARS_END, SinnohVarBankOverlapsRegionVars);
@@ -83,6 +85,7 @@ STATIC_ASSERT(FLAG_BNET_HIDDEN_SHARD_6 < FLAGS_COUNT, InlineFlagBankFull_GrowFla
 void ClearDailyFlags(void)
 {
     memset(&gSaveBlock1Ptr->flags[DAILY_FLAGS_START / 8], 0, DAILY_FLAGS_SIZE);
+    memset(gSaveBlock1Ptr->sinnoh.flags, 0, SINNOH_DAILY_FLAGS_SIZE);
     // Johto-bank dailies live outside the window above - without these the haircut
     // brothers, the bug contest and Silver's Indigo Plateau rematch lock permanently after one use.
     FlagClear(FLAG_DAILY_HAIRCUT1_RECEIVED);

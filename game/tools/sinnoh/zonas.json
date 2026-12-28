@@ -1,0 +1,47 @@
+{
+  "inicio": {
+    "gMapGroup_SinnohTownsAndRoutes": [
+      "TwinleafTown",
+      "SandgemTown",
+      "JubilifeCity",
+      "Route201",
+      "Route202"
+    ],
+    "gMapGroup_SinnohSpecialAreas": [
+      "LakeVerity",
+      "VerityLakefront"
+    ],
+    "gMapGroup_SinnohIndoorWest": [
+      "TwinleafTown_MainHouse_1F",
+      "TwinleafTown_MainHouse_2F",
+      "Twinleaf_Town_RivalsHouse_F1",
+      "Twinleaf_Town_RivalsHouse_F2",
+      "TwinleafTown_Haouse1",
+      "TwinleafTown_House2",
+      "SandgemTown_RivalHouse_F1",
+      "SandgemTown_RivalHouse_F2",
+      "SandgemTown_House1",
+      "SandgemTown_PokemonCenter_1F",
+      "SandgemTown_Mart",
+      "JubilifeCity_PokemonSchool",
+      "JubilifeCity_JubilifeTV_F1",
+      "JubilifeCity_JubilifeTV_F2",
+      "JubilifeCity_JubilifeTV_F3",
+      "JubilifeCity_JubilifeTV_F4",
+      "JubilifeCity_PoketchCompany_F1",
+      "JubilifeCity_PoketchCompany_F2",
+      "JubilifeCity_PoketchCompany_F3",
+      "JubilifeCity_Flat1_F1",
+      "JubilifeCity_Flat1_F2",
+      "JubilifeCity_Flat1_F3",
+      "JubilifeCity_Flat2_F1",
+      "JubilifeCity_Flat2_F2",
+      "JubilifeCity_Flat2_F3",
+      "JubilifeCity_Flat3_F1",
+      "JubilifeCity_Flat3_F2",
+      "JubilifeCity_Flat3_F3",
+      "JubilifeCity_PokemonCenter_1F",
+      "JubilifeCity_Mart"
+    ]
+  }
+}

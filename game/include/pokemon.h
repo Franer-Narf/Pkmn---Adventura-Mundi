@@ -861,6 +861,8 @@ bool8 IsMonPastEvolutionLevel(struct Pokemon *mon);
 enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum);
 u32 NationalToRegionalOrder(enum NationalDexOrder nationalNum);
 enum KantoDexOrder NationalToKantoOrder(enum NationalDexOrder nationalNum);
+enum SinnohDexOrder NationalToSinnohOrder(enum NationalDexOrder nationalNum);
+enum NationalDexOrder SinnohToNationalOrder(enum SinnohDexOrder sinnohNum);
 enum HoennDexOrder NationalToHoennOrder(enum NationalDexOrder nationalNum);
 enum NationalDexOrder SpeciesToNationalPokedexNum(enum Species species);
 u32 SpeciesToRegionalPokedexNum(enum Species species);
