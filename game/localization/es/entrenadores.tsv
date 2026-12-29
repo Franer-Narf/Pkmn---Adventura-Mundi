@@ -1172,3 +1172,5 @@ src/data/trainers.party::TRAINER_COMPANION_LEAF	LEAF	HOJA
 src/data/trainers.party::TRAINER_COMPANION_LYRA	LYRA	LIRA
 src/data/trainers.party::TRAINER_COMPANION_RED	RED	ROJO
 src/data/trainers.party::TRAINER_COMPANION_ETHAN	ETHAN	ECO
+src/data/trainers.party::TRAINER_SINNOH_COMPANION_DAWN	DAWN	MAYA
+src/data/trainers.party::TRAINER_SINNOH_COMPANION_LUCAS	LUCAS	LEÓN

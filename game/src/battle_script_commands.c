@@ -11171,6 +11171,8 @@ static bool32 IsKeyTrainer(u16 trainerId)
     {
     // Friendly battles that can be repeated for the whole game, although they use the Rival class.
     case TRAINER_COMPANION_MAY_TREECKO ... TRAINER_COMPANION_ETHAN:
+    case TRAINER_SINNOH_COMPANION_DAWN:
+    case TRAINER_SINNOH_COMPANION_LUCAS:
         return FALSE;
     // Johto bosses that share their class with grunts or other Trainers.
     case TRAINER_PROTON_1:

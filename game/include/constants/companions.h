@@ -21,6 +21,8 @@
 #define COMPANION_BATTLE_LYRA    7
 #define COMPANION_BATTLE_RED     8
 #define COMPANION_BATTLE_ETHAN   9
+#define COMPANION_BATTLE_DAWN    10
+#define COMPANION_BATTLE_LUCAS   11
 
 // Lines chosen by the state of the friendship, for Companion_ScrGetText.
 #define COMPANION_LINE_GREETING 0

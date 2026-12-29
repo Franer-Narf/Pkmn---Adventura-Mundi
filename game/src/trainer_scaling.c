@@ -199,7 +199,8 @@ bool32 IsBossTrainerClass(enum TrainerClassID trainerClass)
 // The friends found on the road, who use the Rival class.
 bool32 IsCompanionTrainer(u16 trainerId)
 {
-    return trainerId >= TRAINER_COMPANION_MAY_TREECKO && trainerId <= TRAINER_COMPANION_ETHAN;
+    return (trainerId >= TRAINER_COMPANION_MAY_TREECKO && trainerId <= TRAINER_COMPANION_ETHAN)
+        || trainerId == TRAINER_SINNOH_COMPANION_DAWN || trainerId == TRAINER_SINNOH_COMPANION_LUCAS;
 }
 
 // Facility opponents use their own numbering, so their IDs say nothing about who they are.

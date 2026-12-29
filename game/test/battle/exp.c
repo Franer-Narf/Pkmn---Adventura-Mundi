@@ -473,6 +473,8 @@ TEST("Experience percentage depends on who owns the fainted Pokemon")
         {TRAINER_COMPANION_MAY_TREECKO, B_TRAINER_EXP_PERCENT},
         {TRAINER_COMPANION_LEAF,        B_TRAINER_EXP_PERCENT},
         {TRAINER_COMPANION_ETHAN,       B_TRAINER_EXP_PERCENT},
+        {TRAINER_SINNOH_COMPANION_DAWN, B_TRAINER_EXP_PERCENT},
+        {TRAINER_SINNOH_COMPANION_LUCAS, B_TRAINER_EXP_PERCENT},
     };
     const u32 flags = gBattleTypeFlags;
     const u16 opponentA = TRAINER_BATTLE_PARAM.opponentA;
