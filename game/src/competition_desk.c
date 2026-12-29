@@ -46,14 +46,7 @@ static const u16 sKantoTrainers[] =
     TRAINER_LEADER_ERIKA, TRAINER_LEADER_KOGA, TRAINER_LEADER_SABRINA, TRAINER_LEADER_BLAINE,
 };
 
-// The generated identifiers refer to the first teams used at the League and Gyms.
-static const u16 sSinnohTrainers[] =
-{
-    TRAINER_SINNOH_SIDNEY, TRAINER_SINNOH_PHOEBE, TRAINER_SINNOH_GLACIA, TRAINER_SINNOH_DRAKE,
-    TRAINER_SINNOH_CYNTHIA, TRAINER_SINNOH_ROARK_1, TRAINER_SINNOH_ALEXIA, TRAINER_SINNOH_JEFFREY_3,
-    TRAINER_SINNOH_CAMERON_5, TRAINER_SINNOH_JACKI_5, TRAINER_SINNOH_JERRY_2,
-    TRAINER_SINNOH_KAREN_5, TRAINER_SINNOH_MIGUEL_2,
-};
+#include "data/sinnoh_cup.h"
 
 // Koga, Bruno and Lance appear in two regional lists under distinct IDs.
 // Their variants share one world slot and the edition seed chooses its team.
