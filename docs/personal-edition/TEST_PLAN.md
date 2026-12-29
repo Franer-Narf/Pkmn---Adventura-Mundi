@@ -1,3 +1,7 @@
+## 2.5 · Oratorio en la parcela
+
+La lista de recorridos no cambia. `PrivateGardenPlot.lua` comprueba también que el oratorio es sólido, que responde desde sus tres casillas y que una partida guardada en su sitio continúa junto a la puerta. `VerifyPrivateGarden.py` comprueba su dibujo, su paleta y sus textos. [Informe](ISLA_PRIVADA.md#oratorio)
+
 ## 2.5 · Colores de los árboles de bayas
 
 `KantoBerrySites.lua` comprueba también con qué paleta se dibuja cada árbol: 78/78, y 66/78 con la versión que tenía el fallo. Además se han comparado una vez los 334 personajes y árboles que hay junto a las bayas en las tres regiones con los de antes de Sinnoh: 0 diferencias. `PrivateGardenCrops.lua` solo sirve para la ROM inglesa, porque busca un texto en inglés.

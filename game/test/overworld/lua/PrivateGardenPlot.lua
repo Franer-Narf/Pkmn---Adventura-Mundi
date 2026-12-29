@@ -79,6 +79,20 @@ local function layout()
   end
 end
 
+-- The image of Our Lady of Mount Carmel, across the garden from the well.
+local function oratory()
+  F.check("the oratory is solid from every side", place(4, 6) and blocked("Right") and F.leg(4, 4) and blocked("Right")
+    and F.leg(4, 7) and F.leg(8, 7) and F.leg(8, 4) and blocked("Left") and F.leg(8, 6) and blocked("Left"))
+  F.press("A", 2)
+  F.check("it does not answer from the side", not B.await(function() return not B.unlocked() end, nil, 60))
+  for x = 5, 7 do
+    place(x, 7); F.face("Up"); F.press("A", 2)
+    F.check("the image answers from tile " .. x, B.await(function() return not B.unlocked() end, nil, 60)
+      and (F.idle(150) or true) and (x ~= 6 or F.shot("oratory-text") or true) and B.await(B.unlocked, "A", 900) and at(GARDEN, x, 7))
+  end
+  F.shot("oratory")
+end
+
 -- Plants keep their place inside each bed: {first crop, width, x, y}.
 local function beds()
   F.check("the save has the garden's crops", F.r32(F.sb1() + S.SaveBlock1.privateGardenMarker) == MARKER)
@@ -111,9 +125,9 @@ local function party(join)
   F.check("Save/Continue in the meadow", F.leg(14, 11) and B.saveContinue() and at(GARDEN, 14, 11) and residents() == 6)
 end
 
--- Places of the smaller garden that are now a tree, a bed or the well.
+-- Places of the smaller garden that are now a tree, a bed or the oratory.
 local function olderSaves()
-  for _, v in ipairs({ { 9, 6, "a tree" }, { 5, 8, "a bed" } }) do
+  for _, v in ipairs({ { 9, 6, "a tree" }, { 5, 8, "a bed" }, { 6, 5, "the oratory" } }) do
     F.check("a save where there is now " .. v[3] .. " restarts at the door",
       place(v[1], v[2]) and B.saveContinue() and at(GARDEN, 14, 4) and F.step("Down"))
   end
@@ -136,7 +150,8 @@ F.run(function()
   F.check("a Lapras leads the party", join(131) and F.r8(S.gPartiesCount) == 1)
   for _, flag in ipairs({ 0xA4A, 0xDD8, 0xDD9 }) do F.setFlag(flag) end
   F.setLocalTime(11, 30, 5)
-  layout(); beds(); party(join); olderSaves()
+  layout(); oratory(); beds(); party(join); olderSaves()
   F.setLocalTime(23, 30, 5); place(16, 5); F.idle(120); F.shot("night")
+  place(6, 7); F.idle(60); F.shot("oratory-night")
   F.finish()
 end)

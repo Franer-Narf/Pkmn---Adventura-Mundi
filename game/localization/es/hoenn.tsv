@@ -3123,6 +3123,7 @@ data/maps/PrivateIsland_Exterior/scripts.inc::PrivateIsland_Exterior_Text_Lilyco
 data/maps/PrivateIsland_Exterior/scripts.inc::PrivateIsland_Exterior_Text_Slateport	SLATEPORT CITY$	CIUDAD PORTUAL$
 data/maps/PrivateIsland_Exterior/scripts.inc::PrivateIsland_Exterior_Text_Vermilion	VERMILION CITY$	CIUDAD CARMÍN$
 data/maps/PrivateIsland_Exterior/scripts.inc::PrivateIsland_Exterior_Text_Olivine	OLIVINE CITY$	CIUDAD OLIVO$
+data/maps/PrivateIsland_Garden/scripts.inc::PrivateIsland_Garden_Text_Oratory	Our Lady of Mount Carmel, with the\nChild in her arms.\pThe candles are lit. You stay here\nquietly for a moment.$	La Virgen del Carmelo, con el Niño\nen brazos.\pLas velas están encendidas. Te quedas\nun momento en silencio.$
 data/maps/PrivateIsland_Garden/scripts.inc::PrivateIsland_Garden_Text_WellBerry	Something is floating in the well…\nIt's a rare BERRY!$	Hay algo flotando en el pozo…\n¡Es una baya rara!$
 data/maps/PrivateIsland_Garden/scripts.inc::PrivateIsland_Garden_Text_WellEmpty	There is only clear water in the well.\nA BERRY may fall in another day.$	En el pozo solo hay agua clara.\nOtro día puede caer alguna baya.$
 data/maps/PrivateIsland_GirlsRoom/scripts.inc::PrivateIsland_GirlsRoom_Text_Painting	It is a painting of a garden in bloom.$	Es un cuadro de un jardín en flor.$

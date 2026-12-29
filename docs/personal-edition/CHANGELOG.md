@@ -1,6 +1,14 @@
+## 2.5 · Sinnoh: primer acto de la historia
+
+Montadas las escenas del comienzo, según el guion aprobado: el combate con Israel en la Torre Batalla, la bienvenida de Jericor y su encargo en Puerto Gresca, el laboratorio de Serbal en Pueblo Arena con la elección del inicial, el combate doble con León o Maya en Ciudad Jubileo y la despedida de Israel. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
+
 ## 2.5 · Diálogos de romance más maduros
 
 Se han reescrito 643 diálogos de amistad, noviazgo y matrimonio, en español y en inglés, para que los personajes hablen con más inteligencia y menos gritos, sin perder el humor. Cambian sobre todo Maya, León, Aura y Lira. No cambian las condiciones, los encuentros ni el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
+## 2.5 · Oratorio en la parcela de Regio
+
+A la izquierda de la parcela, al lado contrario del pozo, hay un pequeño oratorio con la imagen de la Virgen del Carmelo con el Niño en brazos. Tiene velas, que de noche se ven encendidas, y un texto al mirarlo. No cambia el guardado. [Informe y pruebas](ISLA_PRIVADA.md#oratorio)
 
 ## 2.5 · Colores de los árboles de bayas
 

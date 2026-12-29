@@ -2239,9 +2239,9 @@ const struct Tileset gTileset_PrivateGarden =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .swapPalettes = (1 << 0) | (1 << 6), // Same banks as gTileset_Rustboro
+    .swapPalettes = (1 << 0) | (1 << 6), // Rustboro's palettes, with the oratory's image in bank 7
     .tiles = gTilesetTiles_PrivateGarden,
-    .palettes = gTilesetPalettes_Rustboro,
+    .palettes = gTilesetPalettes_PrivateGarden,
     TILESET_METATILES(gMetatiles_PrivateGarden, gMetatileAttributes_PrivateGarden),
     .callback = NULL,
 };

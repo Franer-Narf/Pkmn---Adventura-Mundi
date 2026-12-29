@@ -29,6 +29,30 @@ La fachada, el muro de piedra y los árboles que la rodean se dibujan al comprar
 - La casa vista desde la parcela mide 13 casillas de ancho, como la fachada. El muro y los bancales no cambian.
 - Los sitios de los ayudantes se han movido a casillas libres de la casa nueva.
 
+### Oratorio
+
+Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, al lado contrario del pozo, a la izquierda», con la imagen de la Virgen del Carmelo con el Niño en brazos. Está en el juego y falta que Franer lo revise.
+
+- **Sitio:** casillas (5..7, 3..6) de `PrivateIsland_Garden`, encima del primer bancal y delante del muro. Es sólido por todos lados. Una mata de flores cambia de sitio.
+- **Imagen:** hábito marrón, escapulario, manto claro y corona, con el Niño en brazos, en una hornacina con dos velas y dos macetas. De noche, la imagen y las velas siguen iluminadas.
+- **Texto:** responde al mirarlo desde cualquiera de las tres casillas de delante, en español y en inglés.
+- **Gráficos:** 12 metatiles nuevos al final de `private_garden`, que pasa a 103. El tileset tiene ahora sus propias paletas: son las de Rustboro, salvo la 7, que es la de la imagen.
+- **Guardado:** no cambia el formato. Una partida guardada donde ahora está el oratorio continúa delante de la puerta de la casa.
+
+| Comprobación | Resultado |
+|---|---|
+| `PrivateGardenPlot.lua`, con el oratorio, de día y de noche, en la inglesa y en la española de juego | 41/41 en cada una |
+| `PrivateGardenWell.lua` | 29/29 en la inglesa y 36/36 en la española de juego |
+| `PrivateIslandHome.lua` | 151/151 en la española de juego. En la inglesa, solo el caso de continuar: 24/24 |
+| `PrivateIslandBoat.lua`, en la española de juego, y `PrivateGardenCrops.lua`, en la inglesa | 67/67 y 49/49 |
+| Cuatro partidas creadas con una versión anterior, tres donde ahora está el oratorio y una delante | Las tres pasan a la puerta y la otra sigue en su sitio |
+| `validate-host.py`, `inventory.py --verify-rom` en las dos ROM y `verify_arceus_exclusion.py` | PASS, 46/46 en el primero |
+
+| ROM con el oratorio, sobre `0e243dee` | SHA-256 |
+|---|---|
+| Inglesa | `eee5aedad0299a406f1380a08fe0465bede80bc1d6618ca75c9f39fb36a17955` |
+| Española | `3fb3e35bee39aa27ec9ea04cf28abcda677f2e2b4b3671759aee064d95c8a98e` |
+
 ### Barco, mar y Vuelo (A15)
 
 - **Barco:** es blanco y está en el embarcadero. Al hablarle desde la rampa abre directamente la lista de puertos. El marinero y el transbordador ya no están. En Ciudad Calagua se sigue embarcando como antes.

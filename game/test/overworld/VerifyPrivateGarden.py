@@ -26,6 +26,10 @@ SIZE = (30, 24)
 DOOR = (14, 3)
 WELL = {(x, y) for x in (22, 23) for y in (5, 6)}
 BEDS = [(5, 8, 3), (22, 9, 3), (4, 14, 4), (22, 14, 4)]
+# The oratory of Our Lady of Mount Carmel: its cross stands before the wall and its three lowest rows on the grass.
+ORATORY = {(x, y) for x in (5, 6, 7) for y in (4, 5, 6)}
+ORATORY_TOP = {(x, 3) for x in (5, 6, 7)}
+IMAGE_PALETTE = 7
 TREES = [(9, 6), (25, 4), (10, 15), (19, 13)]
 HOUSE_X, HOUSE_WIDTH = 8, 13
 # The wall stands on these cells. The posts of the south side also show in the two cells above them.
@@ -95,7 +99,7 @@ def check_art(layout, cells, fields):
         assert not new(tile)[1], tile  # crops are drawn on the empty top layer
 
     # The wall only adds palette 6 pixels, none of them lit at night, over grass.
-    for cell in WALL | POST_TOPS:
+    for cell in WALL - ORATORY_TOP | POST_TOPS:
         below, wall = new(cells[cell] & 1023)
         assert below == grass[0] and wall, cell
         assert all(palette == 6 and colour not in WINDOW_COLOURS for palette, colour in wall.values()), cell
@@ -109,6 +113,7 @@ def check_art(layout, cells, fields):
     # The house only uses its own palette and the one of the grass and the trees behind it.
     assert all(cells[cell] & 1023 >= 512 for cell in front)
     assert {palette for cell in front for palette, _ in new(cells[cell] & 1023)[1].values()} <= {2, 6}
+    check_oratory(new, cells)
     in_map = {block & 1023 for block in (*cells.values(), *roof) if block & 1023 >= 512}
     # The pieces of the previous, narrower house are still in the tileset.
     assert in_map <= set(range(512, 512 + count))
@@ -128,6 +133,24 @@ def check_art(layout, cells, fields):
         assert animation.crop((0, 0, 16, 32)).tobytes() == still.tobytes()
         assert len({animation.crop((0, y, 16, y + 32)).tobytes() for y in (0, 32, 64)}) == 3
     print(f"PASS: well and soil keep their approved graphics; {len(WALL)} wall cells; {len(in_map)} of {count} metatiles in use")
+
+
+def check_oratory(new, cells):
+    """The image has its own palette, a copy of Rustboro's otherwise, and its candles stay lit at night."""
+    for cell in ORATORY | ORATORY_TOP:
+        assert cells[cell] & 0xC00 == 0xC00, cell
+        below, above = new(cells[cell] & 1023)
+        palettes = {palette for palette, _ in (*below.values(), *above.values())}
+        assert palettes <= ({2, 6} if cell in ORATORY_TOP else {2, 6, IMAGE_PALETTE}), (cell, palettes)
+    users = {cell for cell, block in cells.items()
+             if IMAGE_PALETTE in {palette for layer in new(block & 1023) for palette, _ in layer.values()}}
+    assert users and users <= ORATORY
+    own, shared = ROOT / PRIVATE_GARDEN / "palettes", ROOT / RUSTBORO / "palettes"
+    for file in shared.iterdir():
+        if file.stem != f"{IMAGE_PALETTE:02}":
+            assert (own / file.name).read_text().split() == file.read_text().split(), file.name
+    assert (own / f"{IMAGE_PALETTE:02}.pla").read_text().split() == ["7", "9", "10"]
+    assert len(list(own.glob("*.pal"))) == 16
 
 
 def check_graphics(world):
@@ -178,8 +201,10 @@ def main():
     assert room["name"] == GARDEN and room["region"] == "REGION_HOENN" and room["map_type"] == "MAP_TYPE_ROUTE"
     assert room["region_map_section"] == ground["region_map_section"] == "MAPSEC_PRIVATE_ISLAND"
     assert not any(room[key] for key in ("connections", "coord_events"))
-    assert {(sign["x"], sign["y"]) for sign in room["bg_events"]} == WELL and len(room["bg_events"]) == len(WELL)
-    assert all(sign["script"] == "PrivateIsland_Garden_EventScript_Well" for sign in room["bg_events"])
+    signs = {(sign["x"], sign["y"]): (sign["script"].rsplit("_", 1)[1], sign["player_facing_dir"]) for sign in room["bg_events"]}
+    assert len(signs) == len(room["bg_events"])
+    assert signs == {cell: ("Well", "BG_EVENT_PLAYER_FACING_ANY") for cell in WELL} | {
+        (x, 6): ("Oratory", "BG_EVENT_PLAYER_FACING_NORTH") for x in (5, 6, 7)}
     assert room["warp_events"] == [{"x": DOOR[0], "y": DOOR[1], "elevation": 3, "dest_map": ground["id"], "dest_warp_id": "2"}]
     assert ground["warp_events"][2] == {"x": 10, "y": 1, "elevation": 0, "dest_map": GARDEN_MAP, "dest_warp_id": "0"}
     for map_id, area in world.maps.items():
@@ -211,8 +236,9 @@ def main():
     fields = {(x + dx, y + dy) for x, y, size in BEDS for dx in range(size) for dy in (0, 1)}
     trees = {(x + dx, y + dy) for x, y in TREES for dx in (0, 1) for dy in (0, 1)}
     inside = {(x, y) for x in range(3, 27) for y in range(4, 18)}
-    # Everything inside the wall is open except the beds, the trees and the well.
-    assert walk - {DOOR} == inside - fields - trees - WELL
+    # Everything inside the wall is open except the beds, the trees, the well and the oratory.
+    assert walk - {DOOR} == inside - fields - trees - WELL - ORATORY
+    assert {(x, 7) for x in (5, 6, 7)} <= walk
     assert len(fields) == 28 and len(trees) == 16
     for x, y in TREES:
         assert [cells[x + dx, y + dy] & 1023 for dy in (0, 1) for dx in (0, 1)] == [0x1D4, 0x1D5, 0x1E4, 0x1E5]
