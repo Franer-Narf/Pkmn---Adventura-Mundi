@@ -2,6 +2,7 @@
 -- male and a female player:
 --
 --   gate      nobody shows up before the Hoenn League
+--   met       Dawn or Lucas come only after the meeting in Rowan's lab, and then all four do
 --   places    each of the 27 places: the companion stands there with its own palette, talks, the next
 --             meeting is booked 1 to 3 game days ahead, a second talk changes nothing, and leaving
 --             and coming back finds nobody
@@ -224,11 +225,16 @@ local function reset(gender)
   for id = 0x31, 0x36 do setFlag(id, false) end
   for _, id in ipairs({ HOENN_CHAMPION, KANTO_CHAMPION }) do setFlag(id) end
   setFlag(JOHTO_CHAMPION, false)
+  runScript({ 0x2A, 0x37, 0x6B, 0x02 }); F.idle(10) -- clearflag FLAG_SINNOH_MET_ASSISTANTS
   setDay(50)
   if quantity(ITEM_TWIN_BRACELET) > 0 then
     runScript({ 0x45, ITEM_TWIN_BRACELET & 0xFF, ITEM_TWIN_BRACELET >> 8, 1, 0, 0x02 }); F.idle(10) -- removeitem
   end
 end
+
+-- The flags of Sinnoh live outside SaveBlock1.flags, so the game itself writes this one.
+local MET_SINNOH = 0x6780 + 0x3B7
+local function meetSinnoh(on) runScript({ on == false and 0x2A or 0x29, MET_SINNOH & 0xFF, MET_SINNOH >> 8, 0x02 }); F.idle(10) end
 
 local SCENARIOS = {}
 local function scenario(tag, fn) SCENARIOS[#SCENARIOS + 1] = { tag = tag, fn = fn } end
@@ -246,14 +252,41 @@ scenario("gate", function(tag, gender)
   F.check(tag .. ": nobody until then", not objectAt(p[4], p[5]))
 end)
 
-scenario("places", function(tag, gender)
+-- Dawn and Lucas join the meetings once the player has been to Rowan's lab, and not before.
+scenario("met", function(tag, gender)
   setFlag(MET_KANTO); setFlag(MET_JOHTO)
+  local function sweep()
+    local seen = {}
+    for d = 1, 24 do
+      local p = PLACES[1 + d % 2]
+      setVar(VAR_NEXT_DAY, d); visit(p)
+      local o = objectAt(p[4], p[5])
+      for who = 1, 4 do if isCompanion(o, who) then seen[who] = seen[who] or { d, p } end end
+    end
+    return seen
+  end
+  local before = sweep()
+  F.check(tag .. ": the other three come before the meeting", before[1] and before[2] and before[3])
+  F.check(tag .. ": the one from Sinnoh does not", not before[4])
+  meetSinnoh()
+  local after = sweep()
+  F.check(tag .. ": all four come after it", after[1] and after[2] and after[3] and after[4])
+  if after[4] then
+    setVar(VAR_NEXT_DAY, after[4][1]); visit(after[4][2])
+    F.shot(tag)
+    F.check(tag .. ": their first talk ends", play(tag, "B").back, where())
+    F.check(tag .. ": and is recorded", state().companion == 4 and state().partner == 0, state().companion)
+  end
+end)
+
+scenario("places", function(tag, gender)
+  setFlag(MET_KANTO); setFlag(MET_JOHTO); meetSinnoh()
   for i, p in ipairs(PLACES) do
     local t = tag .. "_" .. p[1]
     setVar(VAR_NEXT_DAY, 20 + i)
     if F.check(t .. ": arrive", visit(p), where()) then
       local o = objectAt(p[4], p[5])
-      local who = o and ((isCompanion(o, 1) and 1) or (isCompanion(o, 2) and 2) or (isCompanion(o, 3) and 3))
+      local who = o and ((isCompanion(o, 1) and 1) or (isCompanion(o, 2) and 2) or (isCompanion(o, 3) and 3) or (isCompanion(o, 4) and 4))
       F.shot(t)
       if F.check(t .. ": a companion is there", who, o and F.r16(o + S.ObjectEvent.graphicsId)) then
         local slot, ptag, used = paletteUse(o)
@@ -389,8 +422,9 @@ local function islandSpots()
 end
 scenario("bracelet", function(tag, gender)
   for _, id in ipairs({ MET_KANTO, MET_JOHTO, KANTO_DONE, JOHTO_DONE }) do setFlag(id) end
-  for who = 1, 3 do
+  for who = 1, 4 do
     local t = tag .. who
+    if who == 4 then meetSinnoh() end
     for _, v in ipairs({ VAR_NEXT_DAY, VAR_STATE, VAR_TALKS, VAR_ISLAND_DAY, VAR_EXTRA }) do setVar(v, 0) end
     setFlag(JOHTO_CHAMPION, false); setFlag(GIFT_WAITING, false)
     if quantity(ITEM_TWIN_BRACELET) == 0 then
@@ -609,7 +643,7 @@ scenario("variant", function(tag, gender)
   for i = 0, 7 do F.w8(F.sb2() + S.SaveBlock2.playerName + i, usual[i]) end
 end)
 
--- Dawn and Lucas are not met yet, so the state says that they are the partner. Their battle and roster.
+-- The state says that Dawn or Lucas is the partner. Their battle and roster.
 scenario("sinnoh", function(tag, gender)
   local gfx = gender == 0 and GFX_DAWN or GFX_LUCAS
   local roster = gender == 0 and { 428, 417, 407, 426, 395 } or { 398, 405, 419, 437, 389 }

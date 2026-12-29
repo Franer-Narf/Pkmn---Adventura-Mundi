@@ -1,3 +1,7 @@
+## 2.5 · Maya y León, en los encuentros
+
+Al conocerlos en el laboratorio de Pueblo Arena, Maya (con jugador chico) o León (con jugadora chica) se suma a los encuentros con los ayudantes, y se le puede dar la Pulsera Gemela. No cambia el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+
 ## 2.5 · Sinnoh: primer acto de la historia
 
 Montadas las escenas del comienzo, según el guion aprobado: el combate con Israel en la Torre Batalla, la bienvenida de Jericor y su encargo en Puerto Gresca, el laboratorio de Serbal en Pueblo Arena con la elección del inicial, el combate doble con León o Maya en Ciudad Jubileo y la despedida de Israel. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
