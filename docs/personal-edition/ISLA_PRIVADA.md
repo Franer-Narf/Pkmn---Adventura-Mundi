@@ -31,7 +31,7 @@ La fachada, el muro de piedra y los árboles que la rodean se dibujan al comprar
 
 ### Oratorio
 
-Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, al lado contrario del pozo, a la izquierda», con la imagen de la Virgen del Carmelo con el Niño en brazos. Está en el juego. A Franer le gustó y pidió cambiar las ropas. Falta que revise ese cambio.
+Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, al lado contrario del pozo, a la izquierda», con la imagen de la Virgen del Carmelo con el Niño en brazos. Está en el juego. Franer pidió cambiar las ropas y lo aprobó el mismo día.
 
 - **Sitio:** casillas (5..7, 3..6) de `PrivateIsland_Garden`, encima del primer bancal y delante del muro. Es sólido por todos lados. Una mata de flores cambia de sitio.
 - **Imagen:** manto azul con estrellas y ribete de oro, túnica celeste, velo blanco y corona, con el Niño en brazos y el escapulario marrón en la mano, en una hornacina granate con dos velas y dos macetas. La primera versión llevaba hábito marrón, y Franer pidió «sus ropas gloriosas azules». De noche, las velas, los rostros, el velo y los adornos de oro se ven iluminados, y las ropas siguen siendo azules.
