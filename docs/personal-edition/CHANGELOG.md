@@ -1,6 +1,6 @@
 ## 2.5 · Personajes rediseñados
 
-- **Team Rocket:** Celia, Juan, Óscar y Sara dejan de ser los de Johto con otros colores. Tienen diseño nuevo en el combate y en el mapa, con el estilo de los juegos oficiales. Celia lleva melena larga, vestido de noche y guantes. Juan va de frac con capa y ofrece una rosa. Óscar es bajo, algo gordo, con sombrero, chaleco y bastón. Sara lleva coleta teñida, minifalda de leopardo y botas, y masca chicle.
+- **Team Rocket:** Celia, Juan, Óscar y Sara dejan de ser los de Johto con otros colores. Tienen diseño nuevo en el combate y en el mapa, con el estilo de los juegos oficiales. Celia lleva melena larga, vestido de noche y guantes. Juan va de frac abrochado, con capa y pajarita. Óscar es bajo, algo gordo, con sombrero, chaleco y bastón. Sara lleva coleta teñida, minifalda de leopardo y botas, y masca chicle.
 - **Aliados de espaldas:** León, Maya, Bulgur y Quinoa usan su dibujo de Pokémon Platino, y Lance el de HeartGold y SoulSilver, adaptados al tamaño de este juego. Aquiles y Magno tienen nuevos la cara, el pelo y el cuello del abrigo.
 
 No cambia el guardado. [Procedencia](sinnoh/autoria.md#personajes-de-combate)
