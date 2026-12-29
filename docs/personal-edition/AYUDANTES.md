@@ -63,7 +63,7 @@ Puntos A06, A07, A08, A09 y A17 de la 2.5. Franer aprobó la propuesta entera el
 
 Maya y León tienen los textos escritos, pero aún no aparecen.
 
-**Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena, sus dibujos, sus equipos y sus trajes de boda, que Franer verá antes de que entren. Mientras tanto, sus columnas en `sGraphics`, `sWeddingGraphics` y `sBattles` solo guardan el sitio.
+**Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena, sus equipos y sus trajes de boda, que Franer elige antes de que entren. En los encuentros ya usan sus propios dibujos de mapa. Mientras tanto, sus columnas en `sWeddingGraphics` y `sBattles` solo guardan el sitio.
 
 Cómo está hecho:
 
