@@ -1967,6 +1967,13 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
         u32 monIndices[monsCount];
         DoTrainerPartyPool(trainer, monIndices, monsCount, battleTypeFlags);
 
+        // Half a team is its last members, the ace included.
+        if (monsCount < trainer->partySize && trainer->poolSize == 0 && !(trainer->aiFlags & AI_FLAG_RANDOMIZE_PARTY_INDICES))
+        {
+            for (u32 i = 0; i < monsCount; i++)
+                monIndices[i] = trainer->partySize - monsCount + i;
+        }
+
         for (s32 i = 0; i < monsCount; i++)
         {
             u32 monIndex = monIndices[i];
@@ -3597,9 +3604,10 @@ static void DoBattleIntro(void)
         {
             struct HpAndStatus hpStatus[MAX_BATTLE_TRAINERS][PARTY_SIZE];
 
-            u32 lastId = MULTI_PARTY_SIZE;
             for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
             {
+                u32 lastId = MULTI_PARTY_SIZE;
+
                 if (AreMultiPartiesFullTeams() || !BattleSideHasTwoTrainers(trainer & BIT_SIDE))
                     lastId = PARTY_SIZE;
 

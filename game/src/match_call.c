@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "bg.h"
 #include "birch_pc.h"
+#include "bug_contest.h"
 #include "data.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -20,6 +21,7 @@
 #include "random.h"
 #include "region_map.h"
 #include "rtc.h"
+#include "safari_zone.h"
 #include "script.h"
 #include "script_movement.h"
 #include "sound.h"
@@ -1100,6 +1102,37 @@ static bool32 MapAllowsMatchCall(void)
     return TRUE;
 }
 
+// ARCHIE and MAXIE call in every region, also in caves and buildings. They wait while the player is in a
+// challenge or a contest, or with other players.
+static bool32 MapAllowsSinnohSiteCall(void)
+{
+    if (GetSafariZoneFlag() || GetBugContestFlag() || IsOverworldLinkActive())
+        return FALSE;
+    if (MapAllowsMatchCall())
+        return TRUE;
+
+    switch (gMapHeader.mapType)
+    {
+    case MAP_TYPE_UNDERGROUND:
+    case MAP_TYPE_UNDERWATER:
+        return TRUE;
+    case MAP_TYPE_INDOOR:
+        switch (gMapHeader.regionMapSectionId)
+        {
+        case MAPSEC_BATTLE_FRONTIER:
+        case MAPSEC_TRAINER_HILL:
+        case MAPSEC_TRAINER_TOWER_2:
+        case MAPSEC_DYNAMIC:
+        case MAPSEC_SPECIAL_AREA:
+            return FALSE;
+        default:
+            return TRUE;
+        }
+    default:
+        return FALSE;
+    }
+}
+
 static bool32 UpdateMatchCallStepCounter(void)
 {
     if (++sMatchCallState.stepCounter >= 10)
@@ -1176,7 +1209,7 @@ bool32 TryStartMatchCall(void)
     if (!FlagGet(FLAG_HAS_MATCH_CALL) || !UpdateMatchCallStepCounter())
         return FALSE;
 
-    if (SinnohSites_IsCallDue() && MapAllowsMatchCall())
+    if (MapAllowsSinnohSiteCall() && SinnohSites_IsCallDue())
     {
         sMatchCallState.triggeredFromScript = FALSE;
         sMatchCallState.isSinnohSite = TRUE;

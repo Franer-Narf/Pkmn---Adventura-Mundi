@@ -757,7 +757,7 @@ SinnohSites_Text_MaxieWins:
 
 SinnohSites_Text_Reward:
 	.string "Between them all, they've put\n"
-	.string "together ¥8,000 for {PLAYER}.$"
+	.string "together ¥13,000 for {PLAYER}.$"
 
 SinnohSites_Text_ArchieAfter:
 	.string "Archie: Go and get some rest. I'll do\n"

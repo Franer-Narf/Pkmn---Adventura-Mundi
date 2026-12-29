@@ -655,14 +655,15 @@ Un día del juego son 30 minutos jugados. El tiempo no avanza con la consola apa
 - **Si el jugador pierde:** cuenta como no haber participado. Puede volver a intentarlo ese mismo día.
 - **Si pasan varios días:** el juego resuelve en orden las batallas pendientes.
 - **Al empezar:** el Team Rocket conserva la sede de Ciudad Rocavelo y los otros tres lugares son de los aliados.
-- **Aviso:** Aquiles o Magno llaman por el PokéNav una vez por cada incursión, con el lugar, y otra al día siguiente si se perdió o se aguantó sin el jugador. Solo llaman en Sinnoh y al aire libre. Pedido por Franer el 29 de diciembre. Además, una persona en cada Centro Pokémon de Sinnoh dice dónde se lucha y quién ocupa cada lugar.
-- **Premio de cada victoria:** 8.000 ₽, un Huevo y una caja con tres Pokécubos raros (dorado, blanco o gris). El Huevo es siempre variocolor, sale de cualquier Pokémon de la ROM en su primera etapa, legendarios incluidos, y se abre a los 1.000 pasos. Los siete excluidos no existen en la ROM y no pueden salir. Pedido por Franer el 29 de diciembre.
+- **Aviso:** Aquiles o Magno llaman por el PokéNav una vez por cada incursión, con el lugar, y otra al día siguiente si se perdió o se aguantó sin el jugador. Llaman en las cuatro regiones, también en cuevas y edificios. Esperan si el jugador está en un desafío, en un concurso, en una zona safari, con otros jugadores o dentro de uno de los cuatro lugares. Pedido por Franer el 29 de diciembre. Además, una persona en cada Centro Pokémon de Sinnoh dice dónde se lucha y quién ocupa cada lugar.
+- **Premio de cada victoria:** 13.000 ₽, un Huevo y una caja con tres Pokécubos raros (dorado, blanco o gris). El Huevo es siempre variocolor, sale de cualquier Pokémon de la ROM en su primera etapa, legendarios incluidos, y se abre a los 1.000 pasos. Los siete excluidos no existen en la ROM y no pueden salir. Pedido por Franer el 29 de diciembre.
 
 ### 4.3 Implementación
 
 - Usar `AdventuraTime_GetDay()` como único reloj.
 - Calcular el sorteo con el número de la partida, el lugar y el día, como las llamadas de `src/match_call.c`. Así no cambia al guardar y volver a cargar.
 - Todo está en `src/sinnoh_sites.c` y `data/scripts/sinnoh_sites.inc`. `SinnohSites_OnMapLoad` resuelve los días pendientes al entrar en cualquier mapa, nunca en mitad de una escena, y coloca a los personajes. Al continuar no hace falta, porque el tiempo no pasa con la consola apagada.
+- En los combates con dos entrenadores en un bando, cada uno lleva tres Pokémon como mucho (`B_MULTI_HALF_TEAMS`), los tres últimos de su lista en `trainers.party`: el Pokémon principal de cada jefe va entre ellos.
 - Los combates dobles usan `PARTNER_SINNOH_SITE`, que se convierte en Aquiles, Magno o el cónyuge al preparar el combate.
 - Los reclutas de la sede vuelven a luchar cada vez que se disputa. Si es de los aliados, no están.
 - No cambia el tamaño del guardado. Usa diez de las 64 variables de Sinnoh, `VAR_SINNOH_SITE_*` y `VAR_SINNOH_BARRY_WEEK`: día, dueños, lugar, quién lucha, fase, escena, compañero, curas, última llamada y semana de Israel.

@@ -538,11 +538,21 @@ const u8 gTrainerBackPic_Wally[] = INCGFX_U8("graphics/trainers/back_pics/wally.
 const u8 gTrainerBackPic_Steven[] = INCGFX_U8("graphics/trainers/back_pics/steven.png", ".4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCGFX_U8("graphics/trainers/back_pics/pokedude.png", ".4bpp");
 const u8 gTrainerBackPic_OldMan[] = INCGFX_U8("graphics/trainers/back_pics/old_man.png", ".4bpp");
+static const u8 gTrainerBackPic_AquaLeaderArchie[] = INCGFX_U8("graphics/trainers/back_pics/aqua_leader_archie.png", ".4bpp");
+static const u8 gTrainerBackPic_MagmaLeaderMaxie[] = INCGFX_U8("graphics/trainers/back_pics/magma_leader_maxie.png", ".4bpp");
+static const u8 gTrainerBackPic_ChampionLance[] = INCGFX_U8("graphics/trainers/back_pics/champion_lance.png", ".4bpp");
+static const u8 gTrainerBackPic_CoolTrainerM[] = INCGFX_U8("graphics/trainers/back_pics/cooltrainer_m.png", ".4bpp");
+static const u8 gTrainerBackPic_CoolTrainerF[] = INCGFX_U8("graphics/trainers/back_pics/cooltrainer_f.png", ".4bpp");
 
 const u16 gTrainerBackPicPalette_Red[] = INCGFX_U16("graphics/trainers/back_pics/red.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Leaf[] = INCGFX_U16("graphics/trainers/back_pics/leaf.png", ".gbapal");
 const u16 gTrainerBackPicPalette_Pokedude[] = INCGFX_U16("graphics/trainers/back_pics/pokedude.png", ".gbapal");
 const u16 gTrainerBackPicPalette_OldMan[] = INCGFX_U16("graphics/trainers/back_pics/old_man.png", ".gbapal");
+static const u16 gTrainerBackPicPalette_AquaLeaderArchie[] = INCGFX_U16("graphics/trainers/back_pics/aqua_leader_archie.png", ".gbapal");
+static const u16 gTrainerBackPicPalette_MagmaLeaderMaxie[] = INCGFX_U16("graphics/trainers/back_pics/magma_leader_maxie.png", ".gbapal");
+static const u16 gTrainerBackPicPalette_ChampionLance[] = INCGFX_U16("graphics/trainers/back_pics/champion_lance.png", ".gbapal");
+static const u16 gTrainerBackPicPalette_CoolTrainerM[] = INCGFX_U16("graphics/trainers/back_pics/cooltrainer_m.png", ".gbapal");
+static const u16 gTrainerBackPicPalette_CoolTrainerF[] = INCGFX_U16("graphics/trainers/back_pics/cooltrainer_f.png", ".gbapal");
 
 
 static const union AnimCmd sAnimCmd_Hoenn[] =
@@ -714,6 +724,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_COOLTRAINER_M] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerM, gTrainerPalette_CoolTrainerM),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_CoolTrainerM, gTrainerBackPicPalette_CoolTrainerM, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_BIRD_KEEPER] =
     {
@@ -754,6 +765,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_AQUA_LEADER_ARCHIE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AquaLeaderArchie, gTrainerPalette_AquaLeaderArchie),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_AquaLeaderArchie, gTrainerBackPicPalette_AquaLeaderArchie, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_HEX_MANIAC] =
     {
@@ -782,6 +794,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_COOLTRAINER_F] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerF, gTrainerPalette_CoolTrainerF),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_CoolTrainerF, gTrainerBackPicPalette_CoolTrainerF, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_LADY] =
     {
@@ -994,6 +1007,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_MAGMA_LEADER_MAXIE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_MagmaLeaderMaxie, gTrainerPalette_MagmaLeaderMaxie),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_MagmaLeaderMaxie, gTrainerBackPicPalette_MagmaLeaderMaxie, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_LASS] =
     {
@@ -1338,6 +1352,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_CHAMPION_LANCE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ChampionLance, gTrainerPalette_ChampionLance),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_ChampionLance, gTrainerBackPicPalette_ChampionLance, sBackAnims_Hoenn),
     },
     [TRAINER_PIC_EUSINE] =
     {

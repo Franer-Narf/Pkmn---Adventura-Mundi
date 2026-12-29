@@ -11,7 +11,6 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "random.h"
-#include "regions.h"
 #include "rival_variant.h"
 #include "script.h"
 #include "sinnoh_sites.h"
@@ -415,10 +414,23 @@ void SinnohSites_ScrGivePokeblocks(struct ScriptContext *ctx)
     gSpecialVar_Result = given;
 }
 
-// ARCHIE or MAXIE calls once about each raid and once about how it ended, while the player is in Sinnoh.
+static bool32 IsInSite(void)
+{
+    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    for (u32 site = 0; site < SINNOH_SITES_COUNT; site++)
+    {
+        if (sSites[site].map == map)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// ARCHIE or MAXIE calls once about each raid and once about how it ended. Not inside the four places: the day does
+// not change there until the player leaves.
 bool32 SinnohSites_IsCallDue(void)
 {
-    if (VarGet(VAR_SINNOH_STORY) < SINNOH_SITES_STORY || GetCurrentRegion() != REGION_SINNOH)
+    if (VarGet(VAR_SINNOH_STORY) < SINNOH_SITES_STORY || IsInSite())
         return FALSE;
     Update();
     return GetPhase() != SINNOH_SITE_DECIDED

@@ -301,3 +301,16 @@ TEST("CreateNPCTrainerPartyForTrainer generates default moves if no moves are sp
     EXPECT(GetMonData(&testParty[0], MON_DATA_MOVE1) != MOVE_NONE);
     Free(testParty);
 }
+
+TEST("CreateNPCTrainerPartyForTrainer gives half a team its last three Pokémon")
+{
+    struct Pokemon *testParty = Alloc(6 * sizeof(struct Pokemon));
+    struct Trainer trainer = *GetTrainerStructFromId(14);
+    trainer.poolSize = 0; // A fixed list, as most Trainers have
+    CreateNPCTrainerPartyFromTrainer(testParty, &trainer, TRUE, BATTLE_TYPE_TRAINER);
+    EXPECT_EQ(GetMonData(&testParty[0], MON_DATA_SPECIES), SPECIES_MEW);
+    EXPECT_EQ(GetMonData(&testParty[1], MON_DATA_SPECIES), SPECIES_ODDISH);
+    EXPECT_EQ(GetMonData(&testParty[2], MON_DATA_SPECIES), SPECIES_ARON);
+    EXPECT_EQ(GetMonData(&testParty[3], MON_DATA_SPECIES), SPECIES_NONE);
+    Free(testParty);
+}

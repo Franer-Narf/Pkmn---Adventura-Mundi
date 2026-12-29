@@ -56,7 +56,16 @@ return function(F, S, B)
     local started = L.read(tag, L.battle, "A", 5000)
     F.check(tag .. ": empieza el combate", started)
     F.idle(500); L.shot(tag .. "-combate")
-    if count then F.idle(500); F.check(tag .. ": son cuatro", F.r8(S.gBattlersCount) == count) end
+    if count then
+      F.idle(500); F.check(tag .. ": son cuatro", F.r8(S.gBattlersCount) == count)
+      local size, ok = {}, true -- player, rival A, partner and rival B
+      for t = 0, 3 do
+        size[t + 1] = 0
+        for i = 0, 5 do if F.r8(S.gParties + 100 * (6 * t + i) + 0x54) > 0 then size[t + 1] = size[t + 1] + 1 end end
+        ok = ok and size[t + 1] >= 1 and size[t + 1] <= 3
+      end
+      F.check(tag .. ": tres Pokémon por entrenador (" .. table.concat(size, " ") .. ")", ok)
+    end
     F.w8(S.gBattleOutcome, win == false and 2 or 1)
     B.await(function() return not L.battle() end, "A", 3000)
     return started

@@ -36533,14 +36533,6 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Earthquake
 - Dragon Dance
 
-Persian @ Sitrus Berry
-Level: 72
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Slash
-- Night Slash
-- Power Gem
-- Hypnosis
-
 Weavile
 Level: 70
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
@@ -36548,6 +36540,14 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Ice Punch
 - Brick Break
 - Fake Out
+
+Persian @ Sitrus Berry
+Level: 72
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Slash
+- Night Slash
+- Power Gem
+- Hypnosis
 
 Houndoom
 Level: 70

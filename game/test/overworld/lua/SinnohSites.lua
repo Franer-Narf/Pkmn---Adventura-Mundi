@@ -7,7 +7,7 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "SinnohSites")
 local B = require("bank_pc_lib")(F, S)
 local L = require("sinnoh_story_lib")(F, S, B)
-local PART = os.getenv("PW_PART") or "123456"
+local PART = os.getenv("PW_PART") or "1234567"
 if emu.framelimit then emu.framelimit(1100000) end
 
 local DAY, OWNERS, ACTIVE, SIDES, PHASE, SCENE, PARTNER, HEALS, WEEK, CALL = 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15
@@ -99,7 +99,7 @@ local function mission(tag, site, who, win, dx)
     return
   end
   F.check(tag .. ": el lugar queda para los aliados", free(tag .. "-fin") and L.var(OWNERS) >> site & 1 == 0 and L.var(PHASE) ~= BATTLE)
-  F.check(tag .. ": hay premio", money() >= before + 8000)
+  F.check(tag .. ": hay premio", money() >= before + 13000)
   F.L(string.format("  equipo %d y %d, pokécubos %d y %d", party, L.party(), food, blocks()))
   F.check(tag .. ": un huevo y su comida", (party == 6 or L.party() == party + 1) and blocks() == food + 3); idle(tag .. "-despues")
 end
@@ -192,17 +192,19 @@ local function weekly()
 end
 
 -- Aquiles y Magno llaman una vez por incursión y otra si se pierde o se aguanta sin el jugador.
+-- Da vueltas hasta que suena el PokéNav, o no.
+local function ring(tag, due)
+  local rang = false
+  for i = 1, 26 do
+    F.step(i % 4 < 2 and "Left" or "Right")
+    if not B.unlocked() then rang = true; break end
+  end
+  F.check(tag .. (due and ": llaman" or ": no llaman"), rang == due)
+  if rang then F.check(tag .. ": y cuelgan", free(tag) and L.var(CALL) == L.var(DAY) + 1) end
+end
+
 local function calls()
   marry(0); L.setStory(40); F.setFlag(MATCH_CALL); L.go("JubilifeCity", 37, 26); F.idle(20)
-  local function ring(tag, due)
-    local key, rang = "Left", false
-    for i = 1, 26 do
-      F.step(i % 4 < 2 and "Left" or "Right")
-      if not B.unlocked() then rang = true; break end
-    end
-    F.check(tag .. (due and ": llaman" or ": no llaman"), rang == due)
-    if rang then F.check(tag .. ": y cuelgan", free(tag) and L.var(CALL) == L.var(DAY) + 1) end
-  end
   for i, c in ipairs({ { 0, AQUA, BATTLE, 0 }, { 1, MAGMA, BATTLE, 0 }, { 2, AQUA, BATTLE, 15 }, { 3, MAGMA, BATTLE, 15 },
                        { 0, AQUA, OCCUPIED, 0 }, { 1, MAGMA, OCCUPIED, 0 }, { 2, AQUA, OCCUPIED, 15 }, { 3, MAGMA, OCCUPIED, 15 } }) do
     prepare(table.unpack(c)); setv(CALL, 0); ring("llamada" .. i, true)
@@ -211,10 +213,27 @@ local function calls()
   prepare(0, AQUA, DECIDED, 0); setv(CALL, 0); ring("con el lugar ganado", false)
 end
 
+-- Llaman en las cuatro regiones, también en edificios y cuevas, y no donde molestarían.
+local function everywhere()
+  marry(0); L.setStory(40); F.setFlag(MATCH_CALL)
+  for i, c in ipairs({ { "villa-raiz", 0, 9, 10, 12, true }, { "centro-verde", 39, 4, 6, 6, true }, { "cueva-union", 82, 2, 30, 6, true },
+                       { "cueva-granito", 24, 8, 27, 14, true }, { "cueva-extravio", 103, 22, 74, 15, true },
+                       { "torre-batalla", 26, 5, 12, 8, false } }) do
+    B.warp(c[2], c[3], c[4], c[5]); prepare(0, i % 2 == 0 and MAGMA or AQUA); setv(CALL, 0)
+    F.check(c[1] .. ": se llega", F.grp() == c[2] and F.mapn() == c[3]); ring(c[1], c[6]); idle(c[1] .. "-fin")
+  end
+  -- Dentro del lugar disputado ni llaman ni pasa el día
+  prepare(0, AQUA); arrive(0); setv(CALL, 0)
+  F.check("se entra", L.read("dentro", function() return B.unlocked() and L.var(PARTNER) > 0 end))
+  local day = L.var(DAY); setv(SCENE, 0); addDays(1); ring("dentro", false)
+  F.check("y la batalla sigue abierta", L.var(DAY) == day and L.var(PHASE) == BATTLE)
+  L.go("ValleyWindworks", 20, 30); F.check("al salir ya es otro día", L.var(DAY) == day + 1 and L.var(PHASE) == OCCUPIED)
+end
+
 F.run(function()
   if not L.start() then return F.finish() end
   L.setMark(WAREHOUSE)
-  local parts = { report, alone, together, spouse, weekly, calls }
+  local parts = { report, alone, together, spouse, weekly, calls, everywhere }
   for n in PART:gmatch("%d") do parts[tonumber(n)]() end
   return F.finish()
 end)

@@ -1,10 +1,14 @@
+## 2.5 · Combates dobles: tres Pokémon por entrenador y aliados de espaldas
+
+En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales, con dibujos propios hechos a partir de los que ya tenía el juego. No cambia el guardado.
+
 ## 2.5 · La hierba alta deja ver al personaje
 
 En la hierba alta de Hoenn y de Sinnoh solo asomaba la gorra. Ahora se ve al personaje, y al Pokémon que lo sigue, hasta el pecho. No cambia el guardado.
 
 ## 2.5 · Sinnoh: batallas por las instalaciones
 
-Terminada la historia de Sinnoh, el Team Rocket disputa con Aqua y Magma el Valle Eólico, el edificio de Ciudad Vetusta y el almacén y la sede de Ciudad Rocavelo. Hay una batalla cada dos días de juego. Aquiles y Magno avisan por el PokéNav, y una persona en cada Centro Pokémon cuenta quién manda en cada sitio. Se puede luchar en solitario, junto a uno de ellos o junto al cónyuge, que además cura tres veces por misión. Cada victoria da 8.000 ₽, un Huevo variocolor de cualquier Pokémon del juego, que se abre a los 1.000 pasos, y tres Pokécubos raros. Israel espera cada semana una revancha en Puerto Gresca. El resumen de los Huevos de 1.000 pasos muestra ahora los que faltan de verdad. También se pueden terminar ya dos encuentros que se quedaban a medias: Maiza sale de la Cueva Extravío y Quinoa lucha junto al jugador en Isla Hierro contra dos reclutas del Team Rocket antes de darle su Huevo. Los cinco compañeros hablan con más madurez en el Café Revancha. No cambia el guardado. [Reglas](SINNOH.md)
+Terminada la historia de Sinnoh, el Team Rocket disputa con Aqua y Magma el Valle Eólico, el edificio de Ciudad Vetusta y el almacén y la sede de Ciudad Rocavelo. Hay una batalla cada dos días de juego. Aquiles y Magno avisan por el PokéNav en cualquier región, y una persona en cada Centro Pokémon cuenta quién manda en cada sitio. Se puede luchar en solitario, junto a uno de ellos o junto al cónyuge, que además cura tres veces por misión. Cada victoria da 13.000 ₽, un Huevo variocolor de cualquier Pokémon del juego, que se abre a los 1.000 pasos, y tres Pokécubos raros. Israel espera cada semana una revancha en Puerto Gresca. El resumen de los Huevos de 1.000 pasos muestra ahora los que faltan de verdad. También se pueden terminar ya dos encuentros que se quedaban a medias: Maiza sale de la Cueva Extravío y Quinoa lucha junto al jugador en Isla Hierro contra dos reclutas del Team Rocket antes de darle su Huevo. Los cinco compañeros hablan con más madurez en el Café Revancha. No cambia el guardado. [Reglas](SINNOH.md)
 
 ## 2.5 · Sinnoh: la Liga, la Montaña Dura y el Diario
 
