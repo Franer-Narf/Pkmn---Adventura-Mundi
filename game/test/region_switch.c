@@ -10,6 +10,7 @@ TEST("World Transit later arrivals unlock on the target region's first badge onl
         REGION_KANTO,
         REGION_JOHTO,
         REGION_HOENN,
+        REGION_SINNOH,
     };
     u32 i;
 

@@ -2573,6 +2573,7 @@ src/pokedex_plus_hgss.c::sText_DexTotal	TOTAL	TOTAL
 src/pokedex_plus_hgss.c::sText_DexRegionKanto	KANTO	KANTO
 src/pokedex_plus_hgss.c::sText_DexRegionJohto	JOHTO	JOHTO
 src/pokedex_plus_hgss.c::sText_DexRegionHoenn	HOENN	HOENN
+src/pokedex_plus_hgss.c::sText_DexRegionSinnoh	SINNOH	SINNOH
 src/pokedex_plus_hgss.c::sText_Stats_Buttons	{A_BUTTON}TOGGLE   {DPAD_UPDOWN}MOVES	{A_BUTTON}ALTERNAR {DPAD_UPDOWN}MOVS
 src/pokedex_plus_hgss.c::sText_Stats_Buttons_Decapped	{A_BUTTON}Toggle   {DPAD_UPDOWN}Moves	{A_BUTTON}Alternar {DPAD_UPDOWN}Movs
 src/pokedex_plus_hgss.c::sText_Stats_HP	HP	PS
@@ -2911,6 +2912,7 @@ src/pokenav_menu_handler_gfx.c::sPageDescriptions[POKENAV_MENUITEM_CONDITION_SEA
 src/pokenav_menu_handler_gfx.c::sRegionMapDescriptions[REGION_KANTO]	Check the map of the KANTO region	Mira el mapa de la región de Kanto
 src/pokenav_menu_handler_gfx.c::sRegionMapDescriptions[REGION_JOHTO]	Check the map of the JOHTO region	Mira el mapa de la región de Johto
 src/pokenav_menu_handler_gfx.c::sRegionMapDescriptions[REGION_HOENN]	Check the map of the HOENN region	Mira el mapa de la región de Hoenn
+src/pokenav_menu_handler_gfx.c::sRegionMapDescriptions[REGION_SINNOH]	Check the map of the SINNOH region	Mira el mapa de la región de Sinnoh
 src/pokenav_ribbons_summary.c::gText_RibbonsF700	RIBBONS {DYNAMIC 0}	CINTAS {DYNAMIC 0}
 src/regional_centers.c::sCenters	PETALBURG CITY	Ciudad Petalia
 src/regional_centers.c::sCenters#2	SLATEPORT CITY	Ciudad Portual
@@ -2960,6 +2962,24 @@ src/regional_centers.c::sCenters#45	BLACKTHORN CITY	Ciudad Endrino
 src/regional_centers.c::sCenters#46	SAFARI ZONE GATE	Entrada Safari
 src/regional_centers.c::sCenters#47	MT SILVER	Monte Plateado
 src/regional_centers.c::sCenters#48	JOHTO LEAGUE	Liga de Johto
+src/regional_centers.c::sCenters#49	SANDGEM TOWN	Pueblo Arena
+src/regional_centers.c::sCenters#50	JUBILIFE CITY	Ciudad Jubileo
+src/regional_centers.c::sCenters#51	OREBURGH CITY	Ciudad Pirita
+src/regional_centers.c::sCenters#52	FLOAROMA TOWN	Pueblo Aromaflor
+src/regional_centers.c::sCenters#53	ETERNA CITY	Ciudad Vetusta
+src/regional_centers.c::sCenters#54	HEARTHOME CITY	Ciudad Corazón
+src/regional_centers.c::sCenters#55	SOLACEON TOWN	Pueblo Sosiego
+src/regional_centers.c::sCenters#56	VEILSTONE CITY	Ciudad Rocavelo
+src/regional_centers.c::sCenters#57	PASTORIA CITY	Ciudad Pradera
+src/regional_centers.c::sCenters#58	CELESTIC TOWN	Pueblo Caelestis
+src/regional_centers.c::sCenters#59	CANALAVE CITY	Ciudad Canal
+src/regional_centers.c::sCenters#60	SNOWPOINT CITY	Ciudad Puntaneva
+src/regional_centers.c::sCenters#61	SUNYSHORE CITY	Ciudad Marina
+src/regional_centers.c::sCenters#62	VICTORY ROAD	Calle Victoria
+src/regional_centers.c::sCenters#63	SINNOH LEAGUE	Liga de Sinnoh
+src/regional_centers.c::sCenters#64	FIGHT AREA	Zona de Combate
+src/regional_centers.c::sCenters#65	SURVIVAL AREA	Zona Sobrevivir
+src/regional_centers.c::sCenters#66	RESORT AREA	Zona de Descanso
 src/regional_travel.c::RegionalTravel_ScrPrepare	Your current party will travel with you.	Tu equipo actual viajará contigo.
 src/regional_travel.c::BufferPreview	Keep current party.	Mantener el equipo actual.
 src/regional_travel.c::BufferPreview#2	Remembered regional team	Equipo regional guardado
@@ -3241,6 +3261,7 @@ src/strings.c::gText_ConfirmTossItems	Is it okay to\nthrow away {STR_VAR_2}\n{ST
 src/strings.c::gText_PressAnyDpadKey	Press any {DPAD_NONE} key\nto register item\nin that slot.	Pulsa una tecla {DPAD_NONE}\npara asignarle\nel objeto.
 src/strings.c::gText_DadsAdvice	DAD's advice…\n{PLAYER}, there's a time and place for\leverything!{PAUSE_UNTIL_PRESS}	Consejo de Papá:\n¡{PLAYER}, cada cosa en su\lmomento!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_ElmsAdvice	ELM's advice…\n{PLAYER}, there's a time and place for\leverything!{PAUSE_UNTIL_PRESS}	Consejo de ELM…\n¡{PLAYER}, cada cosa tiene su\lmomento y su lugar!{PAUSE_UNTIL_PRESS}
+src/strings.c::gText_RowansAdvice	ROWAN's advice…\n{PLAYER}, there's a time and place for\leverything!{PAUSE_UNTIL_PRESS}	Consejo de SERBAL…\n¡{PLAYER}, cada cosa tiene su\lmomento y su lugar!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_OakForbidsUseOfItemHere	OAK: {PLAYER}!\nThis isn't the time to use that!{PAUSE_UNTIL_PRESS}	OAK: ¡{PLAYER}!\n¡No es momento de usar eso!{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_PlayerUsedVar2	{PLAYER} used the\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}	{PLAYER} ha usado\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}
 src/strings.c::gText_RepelEffectsLingered	But the effects of a REPEL\nlingered from earlier.{PAUSE_UNTIL_PRESS}	Pero el Repelente que usaste \nantes sigue haciendo efecto.{PAUSE_UNTIL_PRESS}
@@ -3925,6 +3946,7 @@ src/strings.c::gText_PokedexDiploma	PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_R
 src/strings.c::gText_Hoenn	HOENN	Hoenn
 src/strings.c::gText_Kanto	KANTO	KANTO
 src/strings.c::gText_Johto	JOHTO	JOHTO
+src/strings.c::gText_Sinnoh	SINNOH	SINNOH
 src/strings.c::gText_XWillBeSentToY	{STR_VAR_2} will be\nsent to {STR_VAR_1}.	{STR_VAR_2} se enviará a {STR_VAR_1}.
 src/strings.c::gText_ByeByeVar1	Bye-bye, {STR_VAR_2}!	¡Adiós, {STR_VAR_2}!
 src/strings.c::gText_XSentOverY	{STR_VAR_1} sent over {STR_VAR_3}.	{STR_VAR_1} ha enviado a {STR_VAR_3}.
@@ -4300,6 +4322,7 @@ src/trader.c::sDefaultTraderNames#4	ROBERTO	ROBER
 src/trainer_card.c::sText_TrainerCardHoenn	HOENN	HOENN
 src/trainer_card.c::sText_TrainerCardKanto	KANTO	KANTO
 src/trainer_card.c::sText_TrainerCardJohto	JOHTO	JOHTO
+src/trainer_card.c::sText_TrainerCardSinnoh	SINNOH	SINNOH
 src/trainer_card.c::sText_TrainerCardChampionMale	CHAMPION	CAMPEÓN
 src/trainer_card.c::sText_TrainerCardChampionFemale	CHAMPION	CAMPEONA
 src/trainer_card.c::sText_CardPokemonEvolved	POKéMON EVOLVED	POKéMON EVOLUCIONADOS

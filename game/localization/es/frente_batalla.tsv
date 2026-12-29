@@ -503,6 +503,7 @@ src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRO
 src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_WILL].trainerName	WILL	MENTO
 src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_CLAIR].trainerName	CLAIR	DÉBORA
 src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_WC_ROCKET].trainerName	JESSIE	JESSIE
+src/data/battle_frontier/battle_frontier_trainers.h::gBattleFrontierTrainers[FRONTIER_TRAINER_SINNOH_BARRY].trainerName	BARRY	ISRAEL
 src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_JOLIE].trainerName	JOLIE	AZALEA
 src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_MALACHI].trainerName	MALACHI	MALCHU
 src/data/battle_frontier/battle_tent.h::gSlateportBattleTentTrainers[SLATEPORT_TENT_TRAINER_KELSIE].trainerName	KELSIE	CHUSA

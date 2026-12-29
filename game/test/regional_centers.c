@@ -11,7 +11,7 @@ static void SetAllRegionalBadges(void)
 {
     u32 region, badge;
 
-    for (region = REGION_KANTO; region <= REGION_HOENN; region++)
+    for (region = REGION_KANTO; region <= REGION_SINNOH; region++)
         for (badge = 0; badge < NUM_BADGES; badge++)
             FlagSet(GetBadgeFlag(region, badge));
 }
@@ -42,7 +42,7 @@ TEST("Regional Centers cover all campaign nurse locations with distinct stable i
     VarSet(VAR_LEAGUE_STATE, 1);
     FlagSet(FLAG_INDIGOJUNCTION_HIDE_SILVER_GUARD);
 
-    EXPECT_EQ(RegionalCenter_Count(), 48);
+    EXPECT_EQ(RegionalCenter_Count(), 66);
     for (id = 1; id <= RegionalCenter_Count(); id++)
     {
         const struct RegionalCenterInfo *center = RegionalCenter_GetInfo(id);
@@ -61,6 +61,7 @@ TEST("Regional Centers cover all campaign nurse locations with distinct stable i
     EXPECT_EQ(regionCounts[REGION_HOENN], 16);
     EXPECT_EQ(regionCounts[REGION_KANTO], 19);
     EXPECT_EQ(regionCounts[REGION_JOHTO], 13);
+    EXPECT_EQ(regionCounts[REGION_SINNOH], 18);
     EXPECT_EQ(RegionalCenter_ForMap(MAP_GROUP(MAP_CIANWOOD_POKECENTER), MAP_NUM(MAP_CIANWOOD_POKECENTER)), 43);
     EXPECT_EQ(RegionalCenter_ForMap(MAP_GROUP(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F), MAP_NUM(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F)), 16);
     EXPECT_EQ(RegionalCenter_ForMap(MAP_GROUP(MAP_REGION_HUB), MAP_NUM(MAP_REGION_HUB)), 0);

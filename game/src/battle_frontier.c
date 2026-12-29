@@ -259,7 +259,7 @@ static void FillTrainerParty(u16 trainerId, enum BattleTrainer trainer, u8 monCo
 
         // "High tier" Pokémon are only allowed on open level mode
         // 20 is not a possible value for level here
-        if ((level == FRONTIER_MAX_LEVEL_50 || level == 20) && monId > FRONTIER_MONS_HIGH_TIER)
+        if ((level == FRONTIER_MAX_LEVEL_50 || level == 20) && IsHighTierFrontierMon(monId))
             continue;
 
         // Ensure this Pokémon species isn't a duplicate.

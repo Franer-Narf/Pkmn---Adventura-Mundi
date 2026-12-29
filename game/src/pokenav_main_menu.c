@@ -174,6 +174,7 @@ static const u32 *const sRegionMapLeftHeaderGfx[] =
     [REGION_KANTO] = gPokenavLeftHeaderKantoMap_Gfx,
     [REGION_JOHTO] = gPokenavLeftHeaderJohtoMap_Gfx,
     [REGION_HOENN] = gPokenavLeftHeaderHoennMap_Gfx,
+    [REGION_SINNOH] = gPokenavLeftHeaderSinnohMap_Gfx,
 };
 
 static const struct CompressedSpriteSheetNoSize sPokenavSubMenuLeftHeaderSpriteSheets[] =

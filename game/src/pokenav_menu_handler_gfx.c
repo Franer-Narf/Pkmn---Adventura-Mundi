@@ -157,7 +157,7 @@ static const struct CompressedSpriteSheet sPokenavOptionsSpriteSheets[] =
 {
     {
         .data = gPokenavOptions_Gfx,
-        .size = 0x3C00,
+        .size = 0x4000,
         .tag = GFXTAG_OPTIONS
     },
     {
@@ -193,12 +193,13 @@ static const u16 sOptionsLabelGfx_Smart[]     = {0x140, PALTAG_OPTIONS_DEFAULT -
 static const u16 sOptionsLabelGfx_Tough[]     = {0x160, PALTAG_OPTIONS_DEFAULT - PALTAG_OPTIONS_START};
 static const u16 sOptionsLabelGfx_Cancel[]    = {0x180, PALTAG_OPTIONS_BEIGE - PALTAG_OPTIONS_START};
 
-// The map option names the region the map shows; Johto and Kanto follow Cancel in the options sheet.
+// The map option names the region the map shows; Johto, Kanto and Sinnoh follow Cancel in the options sheet.
 static const u16 sRegionMapLabelTiles[] =
 {
     [REGION_KANTO] = 0x1C0,
     [REGION_JOHTO] = 0x1A0,
     [REGION_HOENN] = 0x000,
+    [REGION_SINNOH] = 0x1E0,
 };
 
 struct
@@ -299,6 +300,7 @@ static const u8 *const sRegionMapDescriptions[] =
     [REGION_KANTO] = COMPOUND_STRING("Check the map of the KANTO region"),
     [REGION_JOHTO] = COMPOUND_STRING("Check the map of the JOHTO region"),
     [REGION_HOENN] = COMPOUND_STRING("Check the map of the HOENN region"),
+    [REGION_SINNOH] = COMPOUND_STRING("Check the map of the SINNOH region"),
 };
 
 static const u8 sOptionDescTextColors[]  = {TEXT_COLOR_GREEN, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_GREEN};

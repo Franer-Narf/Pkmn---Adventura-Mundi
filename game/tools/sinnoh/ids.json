@@ -3711,6 +3711,34 @@
     "FLAG_SN_DONE_MANAPHY": {
       "name": "FLAG_SINNOH_DONE_MANAPHY",
       "id": 938
+    },
+    "FLAG_SN_HIDE_FRONTIER_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_FRONTIER_BARRY",
+      "id": 939
+    },
+    "FLAG_SN_TOWER_BARRY_BEATEN": {
+      "name": "FLAG_SINNOH_TOWER_BARRY_BEATEN",
+      "id": 940
+    },
+    "FLAG_SN_HIDE_ISLAND_HOST": {
+      "name": "FLAG_SINNOH_HIDE_ISLAND_HOST",
+      "id": 941
+    },
+    "FLAG_SN_HIDE_ISLAND_VISITORS": {
+      "name": "FLAG_SINNOH_HIDE_ISLAND_VISITORS",
+      "id": 942
+    },
+    "FLAG_SN_ISLAND_HOST_MET": {
+      "name": "FLAG_SINNOH_ISLAND_HOST_MET",
+      "id": 943
+    },
+    "FLAG_SN_PORT_CANALAVE": {
+      "name": "FLAG_SINNOH_PORT_CANALAVE",
+      "id": 944
+    },
+    "FLAG_SN_PORT_SNOWPOINT": {
+      "name": "FLAG_SINNOH_PORT_SNOWPOINT",
+      "id": 945
     }
   },
   "vars": {
@@ -3753,6 +3781,14 @@
     "VAR_SN_HONEY_DAY": {
       "name": "VAR_SINNOH_HONEY_DAY",
       "id": 9
+    },
+    "VAR_SN_ACCESS": {
+      "name": "VAR_SINNOH_ACCESS",
+      "id": 10
+    },
+    "VAR_SN_CENTER": {
+      "name": "VAR_SINNOH_CENTER",
+      "id": 11
     }
   },
   "trainers": {

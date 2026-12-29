@@ -894,6 +894,11 @@
 #define FRONTIER_MON_SUICUNE_5      880
 #define FRONTIER_MON_SUICUNE_6      881
 
-#define NUM_FRONTIER_MONS           882
+// Only for Barry (FRONTIER_TRAINER_SINNOH_BARRY), at any level. The Factory never rents them.
+#define FRONTIER_MON_STARAPTOR      882
+#define FRONTIER_MON_FLOATZEL       883
+#define FRONTIER_MON_ROSERADE       884
+
+#define NUM_FRONTIER_MONS           885
 
 #endif //GUARD_CONSTANTS_BATTLE_FRONTIER_MONS_H

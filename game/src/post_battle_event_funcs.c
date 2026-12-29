@@ -45,9 +45,11 @@ int GameClear(void)
     SetContinueGameWarpStatus();
 
     // Champions resume outside their own house: New Bark Town for Johto (Lance / Red), Brendan's
-    // or May's front door in Littleroot for Hoenn. Kanto's EnterHallOfFame uses Pallet Town.
+    // or May's front door in Littleroot for Hoenn, and Rowan's town for Sinnoh. Kanto's EnterHallOfFame uses Pallet Town.
     if (GetCurrentRegion() == REGION_JOHTO)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_NEW_BARK_TOWN);
+    else if (GetCurrentRegion() == REGION_SINNOH)
+        SetContinueGameWarpToHealLocation(HEAL_LOCATION_SANDGEM_TOWN);
     else if (gSaveBlock2Ptr->playerGender == MALE)
         SetContinueGameWarpToHealLocation(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE);
     else

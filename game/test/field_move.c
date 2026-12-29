@@ -7,6 +7,7 @@
 #include "pokemon.h"
 #include "regions.h"
 #include "constants/flags.h"
+#include "constants/region_flags.h"
 
 TEST("Field moves use their native learnsets and form-specific compatibility")
 {
@@ -100,15 +101,17 @@ TEST("The seven traditional local field moves require the exact regional badge")
                            FLAG_JOHTO_BADGE_4, FLAG_JOHTO_BADGE_5, FLAG_JOHTO_BADGE_7, FLAG_JOHTO_BADGE_8 },
         [REGION_HOENN] = { FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET, FLAG_BADGE04_GET,
                            FLAG_BADGE05_GET, FLAG_BADGE06_GET, FLAG_BADGE07_GET, FLAG_BADGE08_GET },
+        [REGION_SINNOH] = { FLAG_SINNOH_BADGE(1), FLAG_SINNOH_BADGE(0), FLAG_SINNOH_BADGE(0), FLAG_SINNOH_BADGE(5),
+                            FLAG_SINNOH_BADGE(4), FLAG_SINNOH_BADGE(2), FLAG_SINNOH_BADGE(6), FLAG_SINNOH_BADGE(7) },
     };
 
-    for (enum Region region = REGION_KANTO; region <= REGION_HOENN; region++)
+    for (enum Region region = REGION_KANTO; region <= REGION_SINNOH; region++)
     {
         for (u32 move = 0; move <= FIELD_MOVE_WATERFALL; move++)
         {
             if (move == FIELD_MOVE_FLY)
                 continue;
-            for (enum Region other = REGION_KANTO; other <= REGION_HOENN; other++)
+            for (enum Region other = REGION_KANTO; other <= REGION_SINNOH; other++)
                 SetCampaignBadges(other, TRUE);
             FlagClear(badgeFlags[region][move]);
             EXPECT(!IsFieldMoveUnlockedInRegion(region, move));
@@ -119,16 +122,16 @@ TEST("The seven traditional local field moves require the exact regional badge")
     }
 }
 
-TEST("Each of the three Fly badges unlocks Fly in all three regions independently")
+TEST("Each of the four Fly badges unlocks Fly in all four regions independently")
 {
-    static const u16 flyFlags[] = { FLAG_BADGE06_GET, FLAG_JOHTO_BADGE_5, FLAG_KANTO_BADGE_3 };
+    static const u16 flyFlags[] = { FLAG_BADGE06_GET, FLAG_JOHTO_BADGE_5, FLAG_KANTO_BADGE_3, FLAG_SINNOH_BADGE(2) };
 
     // All unrelated badges are insufficient, including Johto's sixth and Kanto's fifth.
-    for (enum Region region = REGION_KANTO; region <= REGION_HOENN; region++)
+    for (enum Region region = REGION_KANTO; region <= REGION_SINNOH; region++)
         SetCampaignBadges(region, TRUE);
     for (u32 source = 0; source < ARRAY_COUNT(flyFlags); source++)
         FlagClear(flyFlags[source]);
-    for (enum Region region = REGION_KANTO; region <= REGION_HOENN; region++)
+    for (enum Region region = REGION_KANTO; region <= REGION_SINNOH; region++)
     {
         EXPECT(!IsFieldMoveUnlockedInRegion(region, FIELD_MOVE_FLY));
         SetCampaignBadges(region, FALSE);
@@ -136,7 +139,7 @@ TEST("Each of the three Fly badges unlocks Fly in all three regions independentl
     for (u32 source = 0; source < ARRAY_COUNT(flyFlags); source++)
     {
         FlagSet(flyFlags[source]);
-        for (enum Region region = REGION_KANTO; region <= REGION_HOENN; region++)
+        for (enum Region region = REGION_KANTO; region <= REGION_SINNOH; region++)
             EXPECT(IsFieldMoveUnlockedInRegion(region, FIELD_MOVE_FLY));
         for (u32 other = 0; other < ARRAY_COUNT(flyFlags); other++)
             EXPECT_EQ(FlagGet(flyFlags[other]), source == other);
@@ -146,7 +149,7 @@ TEST("Each of the three Fly badges unlocks Fly in all three regions independentl
 
 TEST("Whirlpool keeps its Johto badge and Headbutt and the other field moves need none")
 {
-    for (enum Region region = REGION_KANTO; region <= REGION_HOENN; region++)
+    for (enum Region region = REGION_KANTO; region <= REGION_SINNOH; region++)
     {
         SetCampaignBadges(region, FALSE);
         for (u32 move = FIELD_MOVE_TELEPORT; move <= FIELD_MOVE_DEFOG; move++)
@@ -163,7 +166,7 @@ TEST("Whirlpool keeps its Johto badge and Headbutt and the other field moves nee
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_HOENN, FIELD_MOVE_WHIRLPOOL));
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_KANTO, FIELD_MOVE_WHIRLPOOL));
     EXPECT(!IsFieldMoveUnlockedInRegion(REGION_NONE, FIELD_MOVE_SURF));
-    EXPECT(!IsFieldMoveUnlockedInRegion(REGION_SINNOH, FIELD_MOVE_FLY));
+    EXPECT(!IsFieldMoveUnlockedInRegion(REGION_NONE, FIELD_MOVE_FLY));
 }
 
 TEST("Field badges follow the map through mixed campaign contexts")

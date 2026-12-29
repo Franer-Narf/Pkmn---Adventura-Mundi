@@ -11,6 +11,7 @@
 #include "mail.h"
 #include "script.h"
 #include "event_scripts.h"
+#include "field_move.h"
 #include "story_progress.h"
 #include "string_util.h"
 #include "constants/battle.h"
@@ -50,12 +51,20 @@ static EWRAM_DATA struct RegionalTravelPreview sPreview = {0};
 
 static bool32 IsCampaign(enum Region region)
 {
-    return region >= REGION_KANTO && region <= REGION_HOENN;
+    return region >= REGION_KANTO && region <= REGION_SINNOH;
 }
 
 static struct RegionalTravelSave *TravelSave(void)
 {
     return &gSaveBlock3Ptr->region.regionalTravel;
+}
+
+// The record of the last Center holds three regions. Sinnoh keeps its own in a var.
+static u16 *CenterRecord(enum Region region)
+{
+    if (region == REGION_SINNOH)
+        return GetVarPointer(VAR_SINNOH_CENTER);
+    return &TravelSave()->center[region - REGION_KANTO];
 }
 
 // The ordinary getters mark checksum failures as Bad Eggs. Preflight must inspect
@@ -254,6 +263,8 @@ bool32 RegionalTravel_IsOpeningComplete(enum Region region)
         return FlagGet(FLAG_JOHTO_STARTER_CHOSEN) && VarGet(VAR_NEWBARKTOWN_LABSTATE) >= 2;
     case REGION_HOENN:
         return VarGet(VAR_BIRCH_LAB_STATE) >= 3;
+    case REGION_SINNOH:
+        return Adventura_GetSinnohAccess() == SINNOH_ACCESS_OPEN;
     default:
         return FALSE;
     }
@@ -268,7 +279,8 @@ void RegionalTravel_RestoreOpeningTeam(enum Region region)
     const struct RegionalTeamMemory *memory;
     u32 i, count = CalculatePlayerPartyCount();
 
-    if (!IsCampaign(region) || RegionalTravel_IsOpeningComplete(region))
+    // Sinnoh is reached with a full team and remembers none.
+    if (!IsCampaign(region) || region == REGION_SINNOH || RegionalTravel_IsOpeningComplete(region))
         return;
     memory = &TravelSave()->teams[region - REGION_KANTO];
     for (i = 0; i < memory->count && i < PARTY_SIZE && count < PARTY_SIZE; i++)
@@ -287,7 +299,7 @@ void RegionalTravel_RecordCenterEntry(void)
     u16 id = RegionalCenter_ForMap(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     enum Region region = RegionalCenter_GetRegion(id);
     if (IsCampaign(region))
-        TravelSave()->center[region - REGION_KANTO] = id;
+        *CenterRecord(region) = id;
 }
 
 static bool32 PartyIsUsable(struct Pokemon *party, u32 count)
@@ -379,6 +391,22 @@ static void StandardDestination(enum Region region, struct RegionalTravelPlan *p
             plan->healLocation = gSaveBlock2Ptr->playerGender == FEMALE ? HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE : HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE;
         }
         break;
+    case REGION_SINNOH:
+        // Canalave's harbor is past Route 218's water, so it waits for Surf.
+        warp.mapGroup = MAP_GROUP(MAP_SANDGEM_TOWN);
+        warp.mapNum = MAP_NUM(MAP_SANDGEM_TOWN);
+        warp.x = 17;
+        warp.y = 9;
+        plan->healLocation = HEAL_LOCATION_SANDGEM_TOWN;
+        if (IsFieldMoveUnlockedInRegion(REGION_SINNOH, FIELD_MOVE_SURF))
+        {
+            warp.mapGroup = MAP_GROUP(MAP_CANALAVE_CITY);
+            warp.mapNum = MAP_NUM(MAP_CANALAVE_CITY);
+            warp.x = 28;
+            warp.y = 23;
+            plan->healLocation = HEAL_LOCATION_CANALAVE_CITY;
+        }
+        break;
     default:
         break;
     }
@@ -413,12 +441,15 @@ static enum RegionalTravelResult ValidateMail(void)
 
 static enum RegionalTravelResult PlanExchange(const struct RegionalTravelRequest *request, struct RegionalTravelPreview *preview)
 {
-    const struct RegionalTeamMemory *memory = &TravelSave()->teams[request->destination - REGION_KANTO];
+    const struct RegionalTeamMemory *memory;
     bool8 retained[PARTY_SIZE] = {0};
     u16 freeSlots[PARTY_SIZE];
     u32 i, j, freeCount = 0;
     enum RegionalTravelResult result;
 
+    if (request->destination == REGION_SINNOH) // Sinnoh is reached with a full team and remembers none.
+        return REGIONAL_TRAVEL_NO_MEMORY;
+    memory = &TravelSave()->teams[request->destination - REGION_KANTO];
     if (!memory->count || memory->count > PARTY_SIZE)
         return REGIONAL_TRAVEL_NO_MEMORY;
     preview->memberCount = memory->count;
@@ -531,7 +562,7 @@ enum RegionalTravelResult RegionalTravel_Preview(const struct RegionalTravelRequ
     else
         result = REGIONAL_TRAVEL_NO_MEMORY;
     StandardDestination(request->destination, &sPlan);
-    center = TravelSave()->center[request->destination - REGION_KANTO];
+    center = *CenterRecord(request->destination);
     if (center && RegionalCenter_IsSafe(center, request->destination, sPlan.party, sPlan.partyCount))
     {
         if (request->resume && RegionalCenter_GetDestination(center, &sPlan.warp, &sPlan.healLocation))

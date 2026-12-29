@@ -327,6 +327,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route225_Access_EventScript_PtNpc1",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FIGHT_AREA_HOST",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_PALMER",
+      "x": 23,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "FightArea_EventScript_IslandHost",
+      "flag": "FLAG_SINNOH_HIDE_ISLAND_HOST"
+    },
+    {
+      "local_id": "LOCALID_FIGHT_AREA_ROWAN",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_ROWAN",
+      "x": 28,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_ISLAND_VISITORS"
+    },
+    {
+      "local_id": "LOCALID_FIGHT_AREA_BARRY",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_BARRY",
+      "x": 28,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_ISLAND_VISITORS"
     }
   ],
   "warp_events": [

@@ -38,17 +38,23 @@ static const u8 sFieldMoveBadges[][FIELD_MOVE_WATERFALL + 1] =
         [FIELD_MOVE_CUT] = 0, [FIELD_MOVE_FLASH] = 1, [FIELD_MOVE_ROCK_SMASH] = 2, [FIELD_MOVE_STRENGTH] = 3,
         [FIELD_MOVE_SURF] = 4, [FIELD_MOVE_FLY] = 5, [FIELD_MOVE_DIVE] = 6, [FIELD_MOVE_WATERFALL] = 7,
     },
+    // Platinum's order, as in LiderMorti's Sinnoh. Its first badge also lights the caves.
+    [REGION_SINNOH] = {
+        [FIELD_MOVE_CUT] = 1, [FIELD_MOVE_FLASH] = 0, [FIELD_MOVE_ROCK_SMASH] = 0, [FIELD_MOVE_STRENGTH] = 5,
+        [FIELD_MOVE_SURF] = 4, [FIELD_MOVE_FLY] = 2, [FIELD_MOVE_DIVE] = 6, [FIELD_MOVE_WATERFALL] = 7,
+    },
 };
 
 bool32 IsFieldMoveUnlockedInRegion(enum Region region, enum FieldMove fieldMove)
 {
-    if (region != REGION_HOENN && region != REGION_JOHTO && region != REGION_KANTO)
+    if (region != REGION_HOENN && region != REGION_JOHTO && region != REGION_KANTO && region != REGION_SINNOH)
         return FALSE;
 
     if (fieldMove == FIELD_MOVE_FLY)
         return HasBadge(REGION_HOENN, sFieldMoveBadges[REGION_HOENN][FIELD_MOVE_FLY])
             || HasBadge(REGION_JOHTO, sFieldMoveBadges[REGION_JOHTO][FIELD_MOVE_FLY])
-            || HasBadge(REGION_KANTO, sFieldMoveBadges[REGION_KANTO][FIELD_MOVE_FLY]);
+            || HasBadge(REGION_KANTO, sFieldMoveBadges[REGION_KANTO][FIELD_MOVE_FLY])
+            || HasBadge(REGION_SINNOH, sFieldMoveBadges[REGION_SINNOH][FIELD_MOVE_FLY]);
     if ((u32)fieldMove <= FIELD_MOVE_WATERFALL)
         return HasBadge(region, sFieldMoveBadges[region][fieldMove]);
     if (fieldMove == FIELD_MOVE_WHIRLPOOL)

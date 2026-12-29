@@ -157,10 +157,10 @@ PrivateIsland_Exterior_Text_LeaveBySea:
 	.string "The open sea starts here.\n"
 	.string "Would you like to leave Regio?$"
 
-PrivateIsland_Exterior_Text_Lilycove:
+PrivateIsland_Exterior_Text_Lilycove::
 	.string "LILYCOVE CITY$"
 
-PrivateIsland_Exterior_Text_Slateport:
+PrivateIsland_Exterior_Text_Slateport::
 	.string "SLATEPORT CITY$"
 
 PrivateIsland_Exterior_Text_Vermilion:

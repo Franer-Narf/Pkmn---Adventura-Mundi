@@ -1,6 +1,7 @@
 BattleFrontier_OutsideEast_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_OutsideEast_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_OutsideEast_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_OutsideEast_OnFrame
 	.byte 0
 
 BattleFrontier_OutsideEast_OnResume:
@@ -17,7 +18,72 @@ BattleFrontier_OutsideEast_OnTransition:
 	setvar VAR_BRAVO_TRAINER_BATTLE_TOWER_ON, 0
 	setflag FLAG_HIDE_BATTLE_TOWER_REPORTER
 	call_if_unset FLAG_DEFEATED_SUDOWOODO, BattleFrontier_OutsideEast_EventScript_ShowSudowoodo
+	call BattleFrontier_OutsideEast_EventScript_PlaceBarry
 	end
+
+BattleFrontier_OutsideEast_OnFrame:
+	map_script_2 VAR_TEMP_D, 1, BattleFrontier_OutsideEast_EventScript_BarryOnArrival
+	.2byte 0
+
+@ BARRY waits by the BATTLE TOWER with his invitation to SINNOH, after losing in there or to a player who
+@ has won the three LEAGUES.
+BattleFrontier_OutsideEast_EventScript_PlaceBarry::
+	setflag FLAG_SINNOH_HIDE_FRONTIER_BARRY
+	callnative Adventura_ScrSinnohAccess
+	goto_if_ne VAR_RESULT, SINNOH_ACCESS_LOCKED, Common_EventScript_NopReturn
+	goto_if_set FLAG_SINNOH_TOWER_BARRY_BEATEN, BattleFrontier_OutsideEast_EventScript_ShowBarry
+	goto_if_unset FLAG_HOENN_CHAMPION, Common_EventScript_NopReturn
+	goto_if_unset FLAG_JOHTO_CHAMPION, Common_EventScript_NopReturn
+	goto_if_unset FLAG_KANTO_CHAMPION, Common_EventScript_NopReturn
+BattleFrontier_OutsideEast_EventScript_ShowBarry::
+	clearflag FLAG_SINNOH_HIDE_FRONTIER_BARRY
+	setvar VAR_TEMP_D, 1
+	return
+
+@ He only comes over to whoever steps out of the BATTLE TOWER.
+BattleFrontier_OutsideEast_EventScript_BarryOnArrival::
+	setvar VAR_TEMP_D, 2
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 16, BattleFrontier_OutsideEast_EventScript_BarryNotHere
+	goto_if_gt VAR_0x8005, 16, BattleFrontier_OutsideEast_EventScript_BarryNotHere
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_FRONTIER_BARRY, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_FRONTIER_BARRY, Common_Movement_Delay48
+	waitmovement 0
+	sn_walktoplayer LOCALID_FRONTIER_BARRY, SN_SPEED_FASTER
+	waitmovement 0
+	sn_playerface LOCALID_FRONTIER_BARRY
+	waitmovement 0
+	goto BattleFrontier_OutsideEast_EventScript_BarryInvites
+
+BattleFrontier_OutsideEast_EventScript_BarryNotHere::
+	end
+
+BattleFrontier_OutsideEast_EventScript_Barry::
+	lockall
+	applymovement LOCALID_FRONTIER_BARRY, Common_Movement_FacePlayer
+	waitmovement 0
+BattleFrontier_OutsideEast_EventScript_BarryInvites::
+	call_if_set FLAG_SINNOH_TOWER_BARRY_BEATEN, BattleFrontier_OutsideEast_EventScript_BarryKnowsPlayer
+	call_if_unset FLAG_SINNOH_TOWER_BARRY_BEATEN, BattleFrontier_OutsideEast_EventScript_BarryHeardOfPlayer
+	msgbox BattleFrontier_OutsideEast_Text_BarryInvites, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SINNOH_ACCESS, SINNOH_ACCESS_ISLAND
+	sn_walkto LOCALID_FRONTIER_BARRY, 9, 15, SN_SPEED_FASTER, DIR_WEST
+	waitmovement 0
+	removeobject LOCALID_FRONTIER_BARRY
+	releaseall
+	end
+
+BattleFrontier_OutsideEast_EventScript_BarryKnowsPlayer::
+	msgbox BattleFrontier_OutsideEast_Text_BarryKnowsPlayer, MSGBOX_DEFAULT
+	return
+
+BattleFrontier_OutsideEast_EventScript_BarryHeardOfPlayer::
+	msgbox BattleFrontier_OutsideEast_Text_BarryHeardOfPlayer, MSGBOX_DEFAULT
+	return
 
 BattleFrontier_OutsideEast_EventScript_ShowSudowoodo::
 	clearflag FLAG_HIDE_BATTLE_FRONTIER_SUDOWOODO
@@ -434,3 +500,29 @@ BattleFrontier_OutsideEast_Text_StickyMonWithLongTail:
 	.string "with a long tail up ahead!\p"
 	.string "It was hiding under a boulder, and\n"
 	.string "it kept staring at me!$"
+
+BattleFrontier_OutsideEast_Text_BarryKnowsPlayer:
+	.string "BARRY: Eight, nine, ten… Phew!\n"
+	.string "You made it. No fine this time!\p"
+	.string "I'm BARRY! I came all the way from\n"
+	.string "SINNOH to take on the BATTLE TOWER.$"
+
+BattleFrontier_OutsideEast_Text_BarryHeardOfPlayer:
+	.string "BARRY: Hey, you! You're {PLAYER}!\n"
+	.string "You've won three LEAGUES, right?\p"
+	.string "I'm BARRY, from SINNOH! I've been\n"
+	.string "waiting ages for you. I should fine\l"
+	.string "you for that!$"
+
+BattleFrontier_OutsideEast_Text_BarryInvites:
+	.string "They've just finished a port on our\n"
+	.string "BATTLE ZONE, and ships sail there from\l"
+	.string "this very FRONTIER!\p"
+	.string "My dad's there, too. PALMER, the\n"
+	.string "strongest TRAINER I know!\p"
+	.string "He told me to look for somebody tough,\n"
+	.string "and that's you. So don't say no!\p"
+	.string "Talk to the ferry attendant at the\n"
+	.string "pier, west in the FRONTIER.\p"
+	.string "I'm off first! Whoever gets there last\n"
+	.string "pays a fine of a million!$"

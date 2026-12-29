@@ -302,13 +302,31 @@ RegionHub_EventScript_AttendantFrontier::
 	faceplayer
 	callnative RegionHub_ScrIsAnyRegionChampion
 	goto_if_eq VAR_RESULT, FALSE, RegionHub_EventScript_FrontierLocked
+	callnative Adventura_ScrSinnohAccess
+	goto_if_eq VAR_RESULT, SINNOH_ACCESS_OPEN, RegionHub_EventScript_FrontierOrSinnoh
 	msgbox RegionHub_Text_TravelFrontier, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RegionHub_EventScript_TravelDeclined
+RegionHub_EventScript_GoToFrontier::
 	closemessage
 	warp MAP_BATTLE_FRONTIER_RECEPTION_GATE, 0
 	waitstate
 	release
 	end
+
+@ Once PROF. ROWAN has invited the player, the same gate leads to SINNOH. The hub has no sprite to spare for
+@ another attendant.
+RegionHub_EventScript_FrontierOrSinnoh::
+	message RegionHub_Text_FrontierOrSinnoh
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, SinnohPorts_Text_Frontier, gText_Sinnoh, gText_Exit
+	goto_if_eq VAR_RESULT, 0, RegionHub_EventScript_GoToFrontier
+	goto_if_ne VAR_RESULT, 1, RegionHub_EventScript_TravelDeclined
+	setvar VAR_0x8008, 3 @ 3 = REGION_SINNOH
+	goto RegionHub_EventScript_RegionalTravel
+
+RegionHub_Text_FrontierOrSinnoh:
+	.string "This gate leads to the BATTLE FRONTIER\n"
+	.string "and to SINNOH. Where to?$"
 
 RegionHub_EventScript_FrontierLocked::
 	msgbox RegionHub_Text_FrontierLocked, MSGBOX_DEFAULT
@@ -494,6 +512,11 @@ RegionHub_EventScript_WorldTourBoard::
 	buffernumberstring 1, VAR_0x8002
 	buffernumberstring 2, VAR_0x8003
 	msgbox RegionHub_Text_WorldTourBreakdown, MSGBOX_DEFAULT
+	callnative Adventura_ScrSinnohAccess
+	goto_if_eq VAR_RESULT, 0, RegionHub_EventScript_WorldTourBoardEnd
+	buffernumberstring 0, VAR_0x8004
+	msgbox RegionHub_Text_WorldTourSinnoh, MSGBOX_DEFAULT
+RegionHub_EventScript_WorldTourBoardEnd::
 	releaseall
 	end
 
@@ -508,6 +531,10 @@ RegionHub_Text_WorldTourBreakdown:
 	.string "JOHTO: {STR_VAR_3}/8\p"
 	.string "Earn all 24 to prove yourself the\n"
 	.string "ultimate TRAINER!$"
+
+RegionHub_Text_WorldTourSinnoh:
+	.string "A new journey has begun.\n"
+	.string "SINNOH: {STR_VAR_1}/8$"
 
 @ Hub front-desk GENERAL MART (2026-07-16 consolidation): all balls + top-tier heals + the
 @ TOWN MAP (key item, price 0 -> rings up free; the shop lists it SOLD OUT once owned, so it

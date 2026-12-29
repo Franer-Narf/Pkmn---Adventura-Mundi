@@ -71,37 +71,10 @@ SnowpointCity_EventScript_PtNpc5::
 SnowpointCity_EventScript_FerrySailor::
 	lock
 	faceplayer
-	goto_if_unset FLAG_SINNOH_CHAMPION, SnowpointCity_EventScript_FerryNotYet
-	msgbox SnowpointCity_Text_SailToBattleZone, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, SnowpointCity_EventScript_FerryNo
-	msgbox SnowpointCity_Text_LetsSetSail, MSGBOX_DEFAULT
-	closemessage
-	warp MAP_FIGHT_AREA, 19, 18
-	waitstate
-	release
-	end
-
-SnowpointCity_EventScript_FerryNotYet:
-	msgbox SnowpointCity_Text_GreatTrainer, MSGBOX_DEFAULT
-	release
-	end
-
-SnowpointCity_EventScript_FerryNo:
+	setflag FLAG_SINNOH_PORT_SNOWPOINT
 	msgbox SnowpointCity_Text_PtNpc1, MSGBOX_DEFAULT
-	release
-	end
-SnowpointCity_Text_SailToBattleZone:
-	.string "What is it? Do you want to sail to the\n"
-	.string "Fight Area?$"
-
-SnowpointCity_Text_LetsSetSail:
-	.string "Aye, aye, then! Let’s set sail!$"
-
-SnowpointCity_Text_GreatTrainer:
-	.string "A great Trainer recognized by the\n"
-	.string "POKéMON League…\p"
-	.string "I look forward to carrying someone like\n"
-	.string "that on this ship!$"
+	setvar VAR_0x800B, SINNOH_PORT_SNOWPOINT
+	goto SinnohPorts_EventScript_Choose
 
 SnowpointCity_EventScript_SNTemple::
 	goto_if_set FLAG_SINNOH_TEMPLE_OPEN, SnowpointCity_EventScript_SNTemple_End

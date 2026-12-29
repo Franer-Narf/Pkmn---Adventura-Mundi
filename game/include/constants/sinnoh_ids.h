@@ -938,6 +938,13 @@
 #define FLAG_SINNOH_KEY_GALACTIC_KEY                                              (FLAG_SINNOH_BASE + 0x3a8)
 #define FLAG_SINNOH_HIDE_MANAPHY                                                  (FLAG_SINNOH_BASE + 0x3a9)
 #define FLAG_SINNOH_DONE_MANAPHY                                                  (FLAG_SINNOH_BASE + 0x3aa)
+#define FLAG_SINNOH_HIDE_FRONTIER_BARRY                                           (FLAG_SINNOH_BASE + 0x3ab)
+#define FLAG_SINNOH_TOWER_BARRY_BEATEN                                            (FLAG_SINNOH_BASE + 0x3ac)
+#define FLAG_SINNOH_HIDE_ISLAND_HOST                                              (FLAG_SINNOH_BASE + 0x3ad)
+#define FLAG_SINNOH_HIDE_ISLAND_VISITORS                                          (FLAG_SINNOH_BASE + 0x3ae)
+#define FLAG_SINNOH_ISLAND_HOST_MET                                               (FLAG_SINNOH_BASE + 0x3af)
+#define FLAG_SINNOH_PORT_CANALAVE                                                 (FLAG_SINNOH_BASE + 0x3b0)
+#define FLAG_SINNOH_PORT_SNOWPOINT                                                (FLAG_SINNOH_BASE + 0x3b1)
 
 #define VAR_SINNOH_STORY                    (VAR_SINNOH_BASE + 0x0)
 #define VAR_SINNOH_HAS_POKEMON              (VAR_SINNOH_BASE + 0x1)
@@ -949,6 +956,8 @@
 #define VAR_SINNOH_MAUVILLE_GYM_STATE       (VAR_SINNOH_BASE + 0x7)
 #define VAR_SINNOH_ELITE_4_STATE            (VAR_SINNOH_BASE + 0x8)
 #define VAR_SINNOH_HONEY_DAY                (VAR_SINNOH_BASE + 0x9)
+#define VAR_SINNOH_ACCESS                   (VAR_SINNOH_BASE + 0xa)
+#define VAR_SINNOH_CENTER                   (VAR_SINNOH_BASE + 0xb)
 
 #define TRAINER_SINNOH_BILLY                     (SINNOH_TRAINER_ID_OFFSET + 0x0)
 #define TRAINER_SINNOH_JOEY                      (SINNOH_TRAINER_ID_OFFSET + 0x1)

@@ -2599,3 +2599,4 @@ Common_Text_RegionalDepartureRefused:
 
 	.include "data/scripts/vs_seeker_trainers.inc"
 	.include "data/scripts/sinnoh.inc"
+	.include "data/scripts/sinnoh_ports.inc"

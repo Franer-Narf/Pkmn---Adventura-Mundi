@@ -35,9 +35,12 @@ BattleFrontier_BattleTowerBattleRoom_EventScript_OpponentEnter::
 	addobject LOCALID_TOWER_BATTLE_OPPONENT
 	applymovement LOCALID_TOWER_BATTLE_OPPONENT, BattleFrontier_BattleTowerBattleRoom_Movement_OpponentEnter
 	waitmovement 0
+	callnative BattleTower_ScrIsBarry
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleTowerBattleRoom_EventScript_BarryIntro
 	tower_getopponentintro 0
 	msgbox gStringVar4, MSGBOX_DEFAULT
 	waitmessage
+BattleFrontier_BattleTowerBattleRoom_EventScript_StartBattle::
 	call BattleFrontier_BattleTowerBattleRoom_EventScript_DoTowerBattle
 	switch VAR_RESULT
 	case B_OUTCOME_WON, BattleFrontier_BattleTowerBattleRoom_EventScript_DefeatedOpponent
@@ -48,7 +51,22 @@ BattleFrontier_BattleTower_EventScript_WarpToLobbyLost::
 	special Script_TryGainNewFanFromCounter
 	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobby
 
+BattleFrontier_BattleTowerBattleRoom_EventScript_BarryIntro::
+	playse SE_PIN
+	applymovement LOCALID_TOWER_BATTLE_OPPONENT, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_BarryIntro, MSGBOX_DEFAULT
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_StartBattle
+
+@ He waits outside the BATTLE TOWER from now on (BattleFrontier_OutsideEast).
+BattleFrontier_BattleTowerBattleRoom_EventScript_BarryDefeated::
+	setflag FLAG_SINNOH_TOWER_BARRY_BEATEN
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_BarryDefeated, MSGBOX_DEFAULT
+	return
+
 BattleFrontier_BattleTowerBattleRoom_EventScript_DefeatedOpponent::
+	callnative BattleTower_ScrIsBarry
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleTowerBattleRoom_EventScript_BarryDefeated
 	call BattleFrontier_EventScript_IncrementWinStreak
 	tower_setbattlewon
 	switch VAR_RESULT
@@ -559,3 +577,15 @@ BattleFrontier_BattleTowerBattleRoom_Text_WishICouldBattleYouAgain:
 	.string "so enjoyable before…\p"
 	.string "I wish I could battle with you again…$"
 
+BattleFrontier_BattleTowerBattleRoom_Text_BarryIntro:
+	.string "BARRY: Finally! You took so long I was\n"
+	.string "about to fine you a million!\p"
+	.string "I'm in a hurry, so no introductions.\n"
+	.string "Win or lose, make it quick!$"
+
+BattleFrontier_BattleTowerBattleRoom_Text_BarryDefeated:
+	.string "BARRY: What?! It's over already?\p"
+	.string "You're really tough! There's something\n"
+	.string "I have to tell you, but not here.\p"
+	.string "I'll be right outside the BATTLE TOWER.\n"
+	.string "Ten seconds, and then the fine!$"

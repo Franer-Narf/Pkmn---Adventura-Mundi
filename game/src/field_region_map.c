@@ -257,6 +257,9 @@ static void PrintTitleWindowText(void)
     case REGION_JOHTO:
         region = gText_Johto;
         break;
+    case REGION_SINNOH:
+        region = gText_Sinnoh;
+        break;
     default:
         region = gText_Hoenn;
         break;

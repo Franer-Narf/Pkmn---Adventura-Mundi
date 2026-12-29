@@ -137,6 +137,7 @@ static const u8 sText_DexTotal[] = _("TOTAL");
 static const u8 sText_DexRegionKanto[] = _("KANTO");
 static const u8 sText_DexRegionJohto[] = _("JOHTO");
 static const u8 sText_DexRegionHoenn[] = _("HOENN");
+static const u8 sText_DexRegionSinnoh[] = _("SINNOH");
 static const u8 sCaughtBall_Gfx[] = INCGFX_U8("graphics/pokedex/caught_ball.png", ".4bpp");
 static const u8 sText_TenDashes[] = _("----------");
 ALIGNED(4) static const u8 sExpandedPlaceholder_PokedexDescription[] = _("");
@@ -3229,6 +3230,8 @@ static u16 GetRegionDexCount(enum Region region, u8 caseID)
                 count++;
         }
         return count;
+    case REGION_SINNOH:
+        return GetSinnohPokedexCount(caseID);
     default:
         return GetHoennPokedexCount(caseID);
     }
@@ -3300,6 +3303,7 @@ static void CreateInterfaceSprites(u8 page)
         {
         case REGION_KANTO: regionName = sText_DexRegionKanto; break;
         case REGION_JOHTO: regionName = sText_DexRegionJohto; break;
+        case REGION_SINNOH: regionName = sText_DexRegionSinnoh; break;
         default:           regionName = sText_DexRegionHoenn; break;
         }
 

@@ -241,7 +241,7 @@ static void DisplayCannotUseItemMessage(u8 taskId, bool8 isUsingRegisteredKeyIte
     }
 }
 
-// Each region keeps its source game's line: FireRed's Oak, pokemonHnS's Elm, Emerald's Dad.
+// Each region keeps its source game's line: FireRed's Oak, pokemonHnS's Elm, Emerald's Dad, Platinum's Rowan.
 void DisplayDadsAdviceCannotUseItemMessage(u8 taskId, bool8 isUsingRegisteredKeyItemOnField)
 {
     const u8 *str;
@@ -253,6 +253,9 @@ void DisplayDadsAdviceCannotUseItemMessage(u8 taskId, bool8 isUsingRegisteredKey
         break;
     case REGION_JOHTO:
         str = gText_ElmsAdvice;
+        break;
+    case REGION_SINNOH:
+        str = gText_RowansAdvice;
         break;
     default:
         str = gText_DadsAdvice;

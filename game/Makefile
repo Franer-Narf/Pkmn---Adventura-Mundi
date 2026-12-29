@@ -350,6 +350,14 @@ C_OBJS := $(patsubst $(C_SUBDIR)/%.c,$(C_BUILDDIR)/%.o,$(C_SRCS))
 
 TEST_SRCS_IN := $(filter-out $(TEST_SUBDIR)/overworld/%,$(wildcard $(TEST_SUBDIR)/*.c $(TEST_SUBDIR)/*/*.c $(TEST_SUBDIR)/*/*/*.c))
 TEST_SRCS := $(foreach src,$(TEST_SRCS_IN),$(if $(findstring .inc.c,$(src)),,$(src)))
+# Every test together no longer fits in the 32 MiB of the test ROM: Sinnoh takes the room. TEST_PART=1 has the
+# move effects, TEST_PART=2 everything else, and between them they are the whole suite.
+TEST_PART ?= 2
+ifeq ($(TEST_PART),1)
+TEST_SRCS := $(filter $(TEST_SUBDIR)/battle/move_effect% $(TEST_SUBDIR)/test_%,$(TEST_SRCS))
+else
+TEST_SRCS := $(filter-out $(TEST_SUBDIR)/battle/move_effect%,$(TEST_SRCS))
+endif
 TEST_OBJS := $(patsubst $(TEST_SUBDIR)/%.c,$(TEST_BUILDDIR)/%.o,$(TEST_SRCS))
 TEST_OBJS_REL := $(patsubst $(OBJ_DIR)/%,%,$(TEST_OBJS))
 

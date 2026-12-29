@@ -8,7 +8,7 @@ Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los b
 
 Franer puede pegar esto en Codex junto con este archivo:
 
-> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 3A, en este orden: CX-13, CX-14, CX-25, CX-26, CX-17A, CX-28 y CX-27. No ejecutes `import_zone.py`. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
+> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz los bloques de las olas 3A y 3B, en este orden: CX-13, CX-14, CX-25, CX-26, CX-17A, CX-28, CX-27, CX-15, CX-16 y CX-17B. Si alguno ya está terminado en el apartado 6, pasa al siguiente. Antes de CX-15 une otra vez `origin/sinnoh-2.5` a tu rama. No ejecutes `import_zone.py`. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
 
 ---
 
@@ -51,7 +51,7 @@ En `localization/es/*.tsv` solo se añaden las filas propias de cada bloque.
 
 **Durante las olas 2 y 3A los mapas de Sinnoh son de Codex:** sus `map.json`, `scripts.inc`, `map.bin` y `border.bin`. Claude no los toca hasta que la ola esté unida. En `data/maps/map_groups.json` y `data/layouts/layouts.json` Codex solo añade lo que pide CX-28, al final de su lista. No se quita ningún mapa.
 
-Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de arriba, la Torre Batalla y los barcos. También escribe la propuesta de guion, CL-0.
+Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de arriba, la Torre Batalla y los barcos. Los dos están terminados. En la ola 3B siguen reservados los mismos archivos.
 
 ## 3. Reparto
 
@@ -59,13 +59,13 @@ Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de ar
 
 | Bloque | Qué hace | Depende de |
 | --- | --- | --- |
-| CL-0 | Propuesta de guion: comienzo, escenas del apartado 3.2, final y lo que ocurre en la Zona de Batalla al llegar y después de la Liga. La aprueba Franer | Nada |
+| CL-0 | Guion. La propuesta de Claude no se aprobó y no se usa. Franer entrega uno nuevo, que Claude revisa y adapta | Guion de Franer |
 | CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
 | CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
 | CL-3 | Hecho. Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn ([cómo se usa](sinnoh/importador.md)) | CL-1 |
 | CL-4 | Hecho. Las siete zonas de Sinnoh, 367 mapas, con sus árboles de bayas, los obstáculos que se quitan y los textos en los dos idiomas. Se recorren en el emulador con `SinnohWalk.lua`. Faltan los Pokémon salvajes, que llegan con CX-11 | CL-2 y CL-3 |
-| CL-5 | Cuarta región en el código: viajes, centros, equipo, medallas, Vuelo y Liga (5.5) | CL-4 |
-| CL-6 | Entrada: Torre Batalla, Israel, barcos y misión de la isla (6.3) | CL-5 |
+| CL-5 | Hecho. Cuarta región en el código: viajes, 18 centros, medallas, tarjeta de entrenador, Tránsito Mundial y PokéNav (5.5). El mapa de la región y Vuelo son de CX-15, la copa es de CX-16 y el Diario llega con CL-7 | CL-4 |
+| CL-6 | Hecho, con diálogos provisionales hasta que llegue el guion. Entrada: Torre Batalla, Israel, barcos y misión de la isla de 30 especies (6.3) | CL-5 |
 | CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5) | Guion aprobado y mapas |
 | CL-8 | Batallas por las instalaciones (4) y ayuda del cónyuge (3.6) | CL-7 |
 | CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
@@ -242,13 +242,36 @@ No depende de CL-5. Son bloques sueltos: si uno se para por una duda, se anota y
 - Capturas de día y de noche. Las capturas no se suben al repositorio. La lista va a `docs/personal-edition/sinnoh/dibujos.tsv`.
 - Los fallos del código se anotan en «Peticiones a Claude». La revisión final de todo el juego sigue siendo CL-11.
 
-### Codex, ola 3B. Cuando CL-5 esté terminado
+### Codex, ola 3B. Al terminar la 3A
 
-| Bloque | Qué hace |
-| --- | --- |
-| CX-15 | Mapa de la región y revanchas |
-| CX-16 | Copa de Sinnoh |
-| CX-17B | El resto de las pruebas del apartado 9 y los documentos vivos |
+CL-5 ya está hecho, así que se puede empezar en cuanto se cierre la 3A. Antes de CX-15, unir otra vez `origin/sinnoh-2.5` a `sinnoh-2.5-codex`.
+
+| Bloque | Qué hace | Termina cuando |
+| --- | --- | --- |
+| CX-15 | Mapa de la región, destinos de Vuelo y revanchas | El mapa se abre desde el PokéNav y los carteles en las dos ROM, Vuelo aterriza en cada ciudad visitada y `ValidateRegionMap.py` incluye Sinnoh |
+| CX-16 | Copa de Sinnoh | Se juega entera en mGBA, el premio se cobra una vez y las otras copas no cambian |
+| CX-17B | El resto de las pruebas del apartado 9 y los documentos vivos | Cada fila del apartado 9 dice si existe, y lo que falta tiene motivo |
+
+**Detalles de CX-15**
+
+- La base trae el dibujo y la tabla del mapa: `graphics/pokenav/region_map/map.*` y `src/data/region_map/region_map_layout.h`. Se añaden con nombre propio, `map_sinnoh.*` y `region_map_layout_sinnoh.h`. Los de Hoenn no se pisan.
+- En `src/region_map.c` hace falta un tipo `REGION_MAP_SINNOH`, su dibujo, `GetRegionMapType` y la búsqueda de secciones. La Zona de Batalla entra en el mismo mapa.
+- Las casillas de cada lugar van en `region_map_sections.json`. Ahora todas las de Sinnoh miden cero. Los títulos usan los nombres que ya están puestos.
+- **Vuelo:** cada ciudad necesita una marca de visitada, y el banco de Sinnoh no las trae. Se anota en «Peticiones a Claude» la lista exacta y se sigue con lo demás. Claude las crea, porque ese archivo está reservado. Solo se vuela dentro de la región donde está el jugador, como en las otras tres, y hace falta la medalla que ya pide `src/field_move.c`.
+- **Revanchas:** se siguen las reglas de `src/vs_seeker.c` para Kanto, con las medallas de Sinnoh. Si una revancha necesita guardar algo nuevo, se anota y no se inventa sitio.
+
+**Detalles de CX-16**
+
+- Se parte de la copa de Kanto en `src/competition.c` y `src/competition_desk.c`. Para inscribirse hay que ser Campeón de Sinnoh. Los participantes, solo de la primera a la cuarta generación y sin los siete excluidos.
+- `COMPETITION_SINNOH` va al final de la lista, después de `COMPETITION_WORLD`, porque el número se guarda en la partida. Hay que revisar cada sitio que use la copa mundial como si fuera la última.
+- `struct CompetitionSave` no crece ni cambia. Las dos máscaras son de ocho bits y tienen sitio.
+- La Copa Mundial sigue pidiendo las mismas tres Ligas. Si conviene pedir la cuarta, se anota para Franer.
+- La mesa de inscripción se pone donde estén las otras. Los textos nuevos van en los dos idiomas, sin historia: solo reglas, premio y resultado.
+
+**Detalles de CX-17B**
+
+- Entran el mapa de la región, los centros, los viajes, el paso del guardado y todo lo que en CX-17A quedó esperando a CL-5.
+- La campaña completa y el Pokéathlon quedan fuera: esperan al guion y a Franer.
 
 ## 4. Al cerrar cada bloque
 
@@ -293,15 +316,16 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-23 | `e68d4818`, `96898f1b`, `04059703`, `9c18d158`, `d21b1b1a`, `e2001783`, `dbfa4a34` | 4.130 etiquetas cotejadas, 3.125 bilingües, 825 de guion y 180 para retirar. check.py y widths.py por zona, 10.412 páginas. Cierre con CL-3, compilación y exclusión EN/ES, órdenes regionales, límite IV, 475/475 y check_ids | Ventanas reales y menús tras importar. S-19 pendiente | repasado | Solo documentación. Sin coste de ROM, RAM ni guardado. Cifras y SHA-256 de cierre en §7.6 |
 | A04, A13, A14 y A15 | Rama `regio-2.5` | [Informe](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco). Con los mapas de Sinnoh de `014bc463`: ROM EN y ES, `PrivateIslandBoat.lua` 67/67 y `PrivateIslandHome.lua` 148/148 en las dos, 17 partidas de la versión anterior, `SinnohWalk.lua` 41/41 y `validate-host.py` 45/45 | Partida real de Franer. Puerto de Sinnoh en el barco, cuando exista su mapa | Trabajo de Claude. Unida | ROM EN/ES 23.341.604/23.453.260 B, EWRAM 240.288 B, IWRAM 28.220 B. Cinco mapas y cinco diseños al final de sus listas y marca `0xDEC`. Sin cambio de guardado |
 | CL-4 | De `507cba0c` en adelante | ROM EN y ES, `check_ids.py` con 367 mapas, `validate-host.py`, y `SinnohWalk.lua` con el oeste entero. El paseo por las cinco zonas nuevas está en marcha | Surf, bici, barcos y escenas. Los Pokémon salvajes, que son de CX-11 | No hace falta | ROM EN 25.064.952 B, EWRAM 241.216 B, IWRAM 28.220 B. Queda en rojo `ValidateReachability.py`, con los 44 sitios de CX-9 |
-| CX-9 centro | `8b4998f6` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Paletas, guiones, marcas, generación IV. Accesibilidad 44 → 29 avisos, 0 del centro. Recorrido 35 → 34 saltos. mGBA 10/10 y 220 pasos por la Ruta 210, casa incluida, 4/4. | Paseo completo detenido en el hielo del Templo Puntaneva B1F en el paso 2854. Quedan las otras cuatro zonas. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-9 este | `5d828734` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 29 → 18, 0 del este. Recorrido 34 → 31 saltos y cuatro encierros menos. mGBA 11/11 de campo y 44/44 de puertas y escaleras con llaves. | Trama y cambios de estado de los lagos. Quedan norte, Liga y Zona de Batalla. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-9 norte | `6bd1a04e` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 18 → 9, 0 del norte. Recorrido sin nuevos avisos. mGBA 11/11 con rodeo del árbol y 8/8 en el hielo hasta B2F. | Ruta automática sobre hielo y entrada a Ruinas Iceberg pendientes. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-9 Liga | `e1e1f198` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 15 avisos explicados. Sin errores de accesibilidad en la Liga, quedan 9 en Zona de Batalla. mGBA 13/13 de campo, 12/12 de puertas y 6/6 de conexiones del sendero en ambos sentidos. | Final de Liga y vuelta del Hall (CL-5 y CL-7), enlace con Ruta 224 (CX-14). | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-9 Zona de Batalla | `df4239b7` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 3.374 casos, 44 → 0 avisos. Recorrido 361/367, 29 saltos, 6 sin camino, 16 sin salida. Repaso cotejado con todos los avisos. Al retirar de la simulación a la vigilante tras admitir al jugador se puede volver desde los 3.997 estados del sector oriental. mGBA 19/19. | Paseo automático completo pendiente del hielo. Barco CL-6, controles CX-24 y guion de Liga pendientes. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-10 | `25d6e887` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN 31/31, los 28 sentidos, científico, bici al sur, rechazo a pie y controles de Plaza Amistad con admisión simulada. 328 retornos comprobados. Accesibilidad 3.374 sin avisos, bordes y guiones correctos. Recorrido 346/367, 28 saltos y 15 sin salida. A los seis sin camino se suman los 14 interiores vacíos y Plaza Amistad, cuyo control el recorrido considera pared. | Probar admisión con el equipo real en CX-24. Regalos y mochila llena sin comprobar en mGBA. | por repasar | ROM EN/ES 25053844/25105068 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-11 | `920d2aed` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 130 fichas cotejadas, 124 mapas, 204 tablas, 2.034 posiciones verificadas en ambas ROM y 150 especies incluidos los relevos. 370 tablas previas idénticas. AuditGenerationCap correcto. mGBA EN 10/10 en cinco mapas. | Seis mapas ausentes. Relevos y visitantes en CX-24. | por repasar | ROM EN/ES 25076012/25127236 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-24 | `a0733688` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 17 funciones de LiderMorti00 762efac5, 55 llamadas, ningún marcador de special pendiente. El nombre 18 es SinnohAddRoamer, reservado a CX-14. mGBA EN 22/22 comprobaciones directas, 29/29 con Pikachu y 31/31 con Bidoof, 10/10 encuentros y 5/5 horarios, enjambre, jardín y pantano. AuditGenerationCap, guiones y accesibilidad sin errores. | Sin partida completa de la Mansión, el restaurante ni el Campo de Batalla. EWRAM +56 B para la tabla temporal. | por repasar | ROM EN/ES 25079548/25130764 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-12 | `7fa74d34` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN y ES, 3.133 mensajes listo por idioma en 264 mapas de destino. 2.859 desde la ROM y 274 en vista previa temporal. Repetidos los 27 corregidos en ambos idiomas. Fichas y traducciones cotejadas, check.py y anchos correctos. Sin cambios en guion ni quitar. | Prueba automatizada con revisión visual de una muestra. Sin comprobar todas las conversaciones naturales ni tres plantas ausentes. | por repasar | ROM EN/ES 25079468/25131532 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 centro | `8b4998f6` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Paletas, guiones, marcas, generación IV. Accesibilidad 44 → 29 avisos, 0 del centro. Recorrido 35 → 34 saltos. mGBA 10/10 y 220 pasos por la Ruta 210, casa incluida, 4/4. | Paseo completo detenido en el hielo del Templo Puntaneva B1F en el paso 2854. Quedan las otras cuatro zonas. | repasado | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 este | `5d828734` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 29 → 18, 0 del este. Recorrido 34 → 31 saltos y cuatro encierros menos. mGBA 11/11 de campo y 44/44 de puertas y escaleras con llaves. | Trama y cambios de estado de los lagos. Quedan norte, Liga y Zona de Batalla. | repasado | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 norte | `6bd1a04e` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 18 → 9, 0 del norte. Recorrido sin nuevos avisos. mGBA 11/11 con rodeo del árbol y 8/8 en el hielo hasta B2F. | Ruta automática sobre hielo y entrada a Ruinas Iceberg pendientes. | repasado | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 Liga | `e1e1f198` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 15 avisos explicados. Sin errores de accesibilidad en la Liga, quedan 9 en Zona de Batalla. mGBA 13/13 de campo, 12/12 de puertas y 6/6 de conexiones del sendero en ambos sentidos. | Final de Liga y vuelta del Hall (CL-5 y CL-7), enlace con Ruta 224 (CX-14). | repasado | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 Zona de Batalla | `df4239b7` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 3.374 casos, 44 → 0 avisos. Recorrido 361/367, 29 saltos, 6 sin camino, 16 sin salida. Repaso cotejado con todos los avisos. Al retirar de la simulación a la vigilante tras admitir al jugador se puede volver desde los 3.997 estados del sector oriental. mGBA 19/19. | Paseo automático completo pendiente del hielo. Barco CL-6, controles CX-24 y guion de Liga pendientes. | repasado | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-10 | `25d6e887` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN 31/31, los 28 sentidos, científico, bici al sur, rechazo a pie y controles de Plaza Amistad con admisión simulada. 328 retornos comprobados. Accesibilidad 3.374 sin avisos, bordes y guiones correctos. Recorrido 346/367, 28 saltos y 15 sin salida. A los seis sin camino se suman los 14 interiores vacíos y Plaza Amistad, cuyo control el recorrido considera pared. | Probar admisión con el equipo real en CX-24. Regalos y mochila llena sin comprobar en mGBA. | repasado | ROM EN/ES 25053844/25105068 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-11 | `920d2aed` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 130 fichas cotejadas, 124 mapas, 204 tablas, 2.034 posiciones verificadas en ambas ROM y 150 especies incluidos los relevos. 370 tablas previas idénticas. AuditGenerationCap correcto. mGBA EN 10/10 en cinco mapas. | Seis mapas ausentes. Relevos y visitantes en CX-24. | repasado | ROM EN/ES 25076012/25127236 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-24 | `a0733688` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 17 funciones de LiderMorti00 762efac5, 55 llamadas, ningún marcador de special pendiente. El nombre 18 es SinnohAddRoamer, reservado a CX-14. mGBA EN 22/22 comprobaciones directas, 29/29 con Pikachu y 31/31 con Bidoof, 10/10 encuentros y 5/5 horarios, enjambre, jardín y pantano. AuditGenerationCap, guiones y accesibilidad sin errores. | Sin partida completa de la Mansión, el restaurante ni el Campo de Batalla. EWRAM +56 B para la tabla temporal. | repasado | ROM EN/ES 25079548/25130764 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-12 | `7fa74d34` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN y ES, 3.133 mensajes listo por idioma en 264 mapas de destino. 2.859 desde la ROM y 274 en vista previa temporal. Repetidos los 27 corregidos en ambos idiomas. Fichas y traducciones cotejadas, check.py y anchos correctos. Sin cambios en guion ni quitar. | Prueba automatizada con revisión visual de una muestra. Sin comprobar todas las conversaciones naturales ni tres plantas ausentes. | repasado | ROM EN/ES 25079468/25131532 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
+| CL-5 y CL-6 | «CL-5 y CL-6» en `sinnoh-2.5` | ROM EN y ES, `validate-host.py`, 71 pruebas C de regiones, centros, viajes, movimientos de campo y guardado. `SinnohEntry.lua` 25 de 25 en las dos ROM. `SinnohWalk.lua` repetido con los puentes estrechos corregidos | Mapa de la región y Vuelo (CX-15), Diario (CL-7) y sitio definitivo de los diálogos | No hace falta | Se pasa por debajo de los puentes estrechos para bici de las rutas 212, 227 y 228, que en la base cortaban el paso a pie. `make check` se divide en dos partes con `TEST_PART` |
 
 ## 7. Peticiones a Claude
 
@@ -336,7 +360,14 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 
 **Respuesta de Claude a la ola 2.** Buen trabajo. El código de CX-24 está leído y vale como está. El hielo ya lo calcula `recorrido.py`. Las 14 carpetas de las casetas las retira Claude al final, porque cambia los números de los mapas. Las Ruinas Iceberg y Pico Roca quedan cerradas hasta que Franer decida. El repaso de los mapas sigue en marcha y no impide empezar la ola 3A.
 
-**Pendiente para Codex.** La ola 3A del apartado 3.
+**Aviso de Claude con CL-5 y CL-6.**
+
+- El guion está en manos de Franer. Ningún bloque de Codex toma textos ni ideas de propuestas anteriores. Los `guion` siguen sin tocarse.
+- Han cambiado cuatro mapas de Sinnoh para los barcos: `FightArea`, `Route219`, `CanalaveCity` y `SnowpointCity`. El menú común está en `data/scripts/sinnoh_ports.inc`. No se quitan esos marineros ni sus casillas.
+- Las pruebas en C ya no caben todas en una ROM. `make check` compila todo menos los efectos de movimientos, y `make check TEST_PART=1` compila esos efectos. Con las dos se pasa la colección entera.
+- Para mover al jugador a Sinnoh en una prueba, `VAR_SINNOH_ACCESS` vale 0 cerrado, 1 solo la isla y 2 todo abierto. Hay un ejemplo en `test/overworld/lua/SinnohEntry.lua`. `F.setFlag` no sirve para las marcas de Sinnoh: se usan órdenes de guion.
+
+**Pendiente para Codex.** Las olas 3A y 3B del apartado 3, en ese orden.
 
 ---
 

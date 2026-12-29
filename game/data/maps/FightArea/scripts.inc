@@ -1,5 +1,6 @@
 FightArea_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FightArea_OnTransitionSN
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FightArea_OnFrame
 	.byte 0
 
 FightArea_EventScript_PtNpc1::
@@ -65,30 +66,8 @@ FightArea_Text_PtNpc6:
 FightArea_EventScript_PtNpc7::
 	lock
 	faceplayer
-	msgbox FightArea_Text_PtNpc7, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, FightArea_EventScript_PtNpc7_No
-	msgbox FightArea_Text_PtNpc7_Yes, MSGBOX_DEFAULT
-	closemessage
-	warp MAP_SNOWPOINT_CITY, 5, 57
-	waitstate
-	release
-	end
-
-FightArea_EventScript_PtNpc7_No:
-	msgbox FightArea_Text_PtNpc7_No, MSGBOX_DEFAULT
-	release
-	end
-
-FightArea_Text_PtNpc7:
-	.string "Ahoy! Want to set\n"
-	.string "sail for Sandgem Town?$"
-
-FightArea_Text_PtNpc7_Yes:
-	.string "Aye, right! It's anchors aweigh, then!$"
-
-FightArea_Text_PtNpc7_No:
-	.string "Oh, right. You'd rather just fly\n"
-	.string "everywhere in some big hurry.$"
+	setvar VAR_0x800B, SINNOH_PORT_FIGHT_AREA
+	goto SinnohPorts_EventScript_Choose
 
 FightArea_EventScript_PtNpc8::
 	msgbox FightArea_Text_PtNpc8, MSGBOX_NPC
@@ -103,6 +82,88 @@ FightArea_OnTransitionSN:
 	call FightArea_EventScript_SNVis_FA_MULTI
 	call FightArea_EventScript_SNVis_FA_PALMER
 	call FightArea_EventScript_SNVis_FA_BUCK
+	call FightArea_EventScript_PlaceIslandHost
+	end
+
+FightArea_OnFrame:
+	map_script_2 VAR_TEMP_D, 1, FightArea_EventScript_IslandWelcome
+	.2byte 0
+
+@ PALMER stays by the pier until the player has caught SINNOH_ISLAND_SPECIES of the SINNOH POKéDEX. The
+@ ones from before the trip count, too. Then PROF. ROWAN opens the way to SANDGEM TOWN.
+FightArea_EventScript_PlaceIslandHost:
+	setflag FLAG_SINNOH_HIDE_ISLAND_HOST
+	setflag FLAG_SINNOH_HIDE_ISLAND_VISITORS
+	callnative Adventura_ScrSinnohAccess
+	goto_if_ne VAR_RESULT, SINNOH_ACCESS_ISLAND, Common_EventScript_NopReturn
+	clearflag FLAG_SINNOH_HIDE_ISLAND_HOST
+	goto_if_set FLAG_SINNOH_ISLAND_HOST_MET, Common_EventScript_NopReturn
+	setvar VAR_TEMP_D, 1
+	return
+
+FightArea_EventScript_IslandWelcome::
+	lockall
+	setvar VAR_TEMP_D, 2
+	playse SE_PIN
+	applymovement LOCALID_FIGHT_AREA_HOST, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_FIGHT_AREA_HOST, Common_Movement_Delay48
+	waitmovement 0
+	sn_walktoplayer LOCALID_FIGHT_AREA_HOST
+	waitmovement 0
+	sn_playerface LOCALID_FIGHT_AREA_HOST
+	waitmovement 0
+	buffernumberstring STR_VAR_1, SINNOH_ISLAND_SPECIES
+	msgbox FightArea_Text_IslandWelcome, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SINNOH_ISLAND_HOST_MET
+	sn_walkto LOCALID_FIGHT_AREA_HOST, 23, 18, SN_SPEED_NORMAL, DIR_WEST
+	waitmovement 0
+	releaseall
+	end
+
+FightArea_EventScript_IslandHost::
+	lockall
+	applymovement LOCALID_FIGHT_AREA_HOST, Common_Movement_FacePlayer
+	waitmovement 0
+	callnative Adventura_ScrSinnohSpeciesCaught
+	goto_if_ge VAR_RESULT, SINNOH_ISLAND_SPECIES, FightArea_EventScript_IslandDone
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	buffernumberstring STR_VAR_2, SINNOH_ISLAND_SPECIES
+	msgbox FightArea_Text_IslandProgress, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+FightArea_EventScript_IslandDone:
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	msgbox FightArea_Text_IslandDone, MSGBOX_DEFAULT
+	closemessage
+	addobject LOCALID_FIGHT_AREA_BARRY
+	addobject LOCALID_FIGHT_AREA_ROWAN
+	sn_walktoplayer LOCALID_FIGHT_AREA_BARRY, SN_SPEED_FASTER, 0, 0
+	waitmovement 0
+	sn_playerface LOCALID_FIGHT_AREA_BARRY
+	waitmovement 0
+	msgbox FightArea_Text_IslandBarryArrives, MSGBOX_DEFAULT
+	closemessage
+	sn_walktoplayer LOCALID_FIGHT_AREA_ROWAN, SN_SPEED_NORMAL, 0, 1
+	waitmovement 0
+	sn_playerface LOCALID_FIGHT_AREA_ROWAN
+	waitmovement 0
+	msgbox FightArea_Text_IslandRowan, MSGBOX_DEFAULT
+	sn_playerface LOCALID_FIGHT_AREA_BARRY
+	waitmovement 0
+	msgbox FightArea_Text_IslandBarryLeaves, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SINNOH_ACCESS, SINNOH_ACCESS_OPEN
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_FIGHT_AREA_BARRY
+	removeobject LOCALID_FIGHT_AREA_ROWAN
+	removeobject LOCALID_FIGHT_AREA_HOST
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	releaseall
 	end
 
 FightArea_EventScript_SNFisher::
@@ -375,3 +436,59 @@ FightArea_EventScript_SNMulti_K1:
 	.string "Area or Stark Mountain.\p"
 	.string "You should come up there. You’ll get\n"
 	.string "toughened up for sure!$"
+
+FightArea_Text_IslandWelcome:
+	.string "Palmer: Welcome to the Battle Zone!\n"
+	.string "So you're the Trainer who amazed my\l"
+	.string "boy Barry.\p"
+	.string "I'm Palmer. On this island you'll find\n"
+	.string "some of the toughest Trainers\l"
+	.string "in all of Sinnoh.\p"
+	.string "The mainland is another matter. Before\n"
+	.string "going there, you should meet a friend\l"
+	.string "of mine, Professor Rowan.\p"
+	.string "He likes people who really get to know\n"
+	.string "POKéMON. So explore the island, and\l"
+	.string "when you've caught {STR_VAR_1} species\l"
+	.string "in the Sinnoh Pokédex, I'll call him.\p"
+	.string "The ones you caught before coming here\n"
+	.string "count, too!$"
+
+FightArea_Text_IslandProgress:
+	.string "Palmer: You've caught {STR_VAR_1} species\n"
+	.string "in the Sinnoh Pokédex.\p"
+	.string "When you get to {STR_VAR_2}, I'll call\n"
+	.string "Professor Rowan. Enjoy the island!$"
+
+FightArea_Text_IslandDone:
+	.string "Palmer: {STR_VAR_1} species already?\n"
+	.string "Splendid! I've just the person\l"
+	.string "for you to meet.\p"
+	.string "And I think I hear him coming.\n"
+	.string "Somebody can't stand waiting…$"
+
+FightArea_Text_IslandBarryArrives:
+	.string "Barry: Dad! {PLAYER}! I've brought\n"
+	.string "the professor as fast as I could!\p"
+	.string "Well, he's a bit behind. Hurry up,\n"
+	.string "Professor, or I'll have to fine you!$"
+
+FightArea_Text_IslandRowan:
+	.string "Rowan: … … …\n"
+	.string "So you're {PLAYER}. I'm Rowan.\l"
+	.string "I study how POKéMON evolve.\p"
+	.string "Birch speaks highly of you, but I'd\n"
+	.string "rather see things for myself.\p"
+	.string "Hm. So many species caught…\n"
+	.string "That says more about you than\l"
+	.string "any Badge.\p"
+	.string "Sinnoh is a big place, and I could use\n"
+	.string "some help with its Pokédex. Come and\l"
+	.string "see me in Sandgem Town.$"
+
+FightArea_Text_IslandBarryLeaves:
+	.string "Barry: The sailor on the pier can take\n"
+	.string "you to Sandgem Town!\p"
+	.string "I'm going, too, and I'm getting there\n"
+	.string "first! If you're late, the fine will\l"
+	.string "be ten million!$"

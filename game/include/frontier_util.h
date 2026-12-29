@@ -44,6 +44,7 @@ u8 GetFrontierBrainMonEvs(u8 monId, u8 evStatId);
 s32 GetFronterBrainSymbol(void);
 void ClearEnemyPartyAfterChallenge(void);
 bool8 IsFrontierTrainerFemale(u16 trainerId);
+bool32 IsHighTierFrontierMon(u32 monId);
 u8 GetFrontierTrainerFixedIvs(u16 trainerId);
 u16 GetRandomScaledFrontierTrainerId(u8 challengeNum, u8 battleNum);
 void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 tempVarId);

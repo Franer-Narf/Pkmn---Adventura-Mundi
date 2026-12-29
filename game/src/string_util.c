@@ -538,6 +538,7 @@ static const u8 *ExpandPlaceholder_Region(void)
     {
     case REGION_KANTO: return gText_Kanto;
     case REGION_JOHTO: return gText_Johto;
+    case REGION_SINNOH: return gText_Sinnoh;
     default:           return gText_Hoenn;
     }
 }

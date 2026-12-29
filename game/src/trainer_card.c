@@ -202,7 +202,8 @@ static const u16 sTrainerCardSticker4_Pal[]      = INCGFX_U16("graphics/trainer_
 static const u32 sHoennTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/badges.png", ".4bpp.smol");
 static const u32 sKantoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/frlg/badges.png", ".4bpp.smol");
 static const u32 sJohtoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/johto/badges.png", ".4bpp.smol");
-// No sJohtoTrainerCardBadges_Pal: all three badge sheets ship the same 16-entry PLTE (the badges are
+static const u32 sSinnohTrainerCardBadges_Gfx[]  = INCGFX_U32("graphics/trainer_card/sinnoh/badges.png", ".4bpp.smol");
+// No sJohtoTrainerCardBadges_Pal: all four badge sheets ship the same 16-entry PLTE (the badges are
 // drawn in a shared greyscale ramp), so BG palette 3 is region-independent and is still loaded once
 // from the cardType-selected sheet in SetCardBgsAndPals. Only the tiles differ per page.
 
@@ -302,15 +303,17 @@ static const u16 *const sKantoTrainerCardPals[] =
 
 static const u8 sTrainerCardTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 
-// Region merge (RG2): the 3 badge pages, in L/R-flip order. Hoenn reads the native
+// Region merge (RG2): the 4 badge pages, in L/R-flip order. Hoenn reads the native
 // FLAG_BADGE0x_GET system flags; Kanto/Johto read the first 8 localIds of their per-region
 // flag bank (see include/constants/region_flags.h).
-static const u8 sCardRegions[] = { REGION_HOENN, REGION_KANTO, REGION_JOHTO };
+// Sinnoh's page comes last, so a player who has not been invited there does not see it.
+static const u8 sCardRegions[] = { REGION_HOENN, REGION_KANTO, REGION_JOHTO, REGION_SINNOH };
 #define NUM_CARD_REGIONS  ARRAY_COUNT(sCardRegions)
 
 static const u8 sText_TrainerCardHoenn[] = _("HOENN");
 static const u8 sText_TrainerCardKanto[] = _("KANTO");
 static const u8 sText_TrainerCardJohto[] = _("JOHTO");
+static const u8 sText_TrainerCardSinnoh[] = _("SINNOH");
 // The same word in English; gendered languages need both.
 static const u8 sText_TrainerCardChampionMale[] = _("CHAMPION");
 static const u8 sText_TrainerCardChampionFemale[] = _("CHAMPION");
@@ -319,6 +322,7 @@ static const u8 *const sRegionPageNames[NUM_CARD_REGIONS] =
     sText_TrainerCardHoenn,
     sText_TrainerCardKanto,
     sText_TrainerCardJohto,
+    sText_TrainerCardSinnoh,
 };
 static const u8 sTrainerCardStatColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED};
 static const u8 sTimeColonInvisibleTextColors[6] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT};
@@ -482,13 +486,15 @@ static void Task_TrainerCard(u8 taskId)
             DrawTrainerCardWindow(WIN_CARD_TEXT);
             sData->timeColonNeedDraw = FALSE;
         }
-        // Region merge (RG2): UP/DOWN (or L/R) flips the front badge page across Hoenn/Kanto/Johto.
+        // Region merge (RG2): UP/DOWN (or L/R) flips the front badge page across Hoenn/Kanto/Johto, and Sinnoh once invited.
         if (!sData->isLink && (JOY_NEW(DPAD_UP) || JOY_NEW(DPAD_DOWN) || JOY_NEW(L_BUTTON) || JOY_NEW(R_BUTTON)))
         {
+            u32 pages = Adventura_GetSinnohAccess() == SINNOH_ACCESS_LOCKED ? NUM_CARD_REGIONS - 1 : NUM_CARD_REGIONS;
+
             if (JOY_NEW(DPAD_DOWN) || JOY_NEW(R_BUTTON))
-                sData->badgePage = (sData->badgePage + 1) % NUM_CARD_REGIONS;
+                sData->badgePage = (sData->badgePage + 1) % pages;
             else
-                sData->badgePage = (sData->badgePage + NUM_CARD_REGIONS - 1) % NUM_CARD_REGIONS;
+                sData->badgePage = (sData->badgePage + pages - 1) % pages;
             ReadBadgesForPage(sData->badgePage);
             ReloadBadgeGfxForPage(); // must precede RedrawBadgesForPage - see comment there
             RedrawBadgesForPage();
@@ -945,6 +951,8 @@ static const u32 *GetBadgeGfxForPage(void)
         return sKantoTrainerCardBadges_Gfx;
     case REGION_JOHTO:
         return sJohtoTrainerCardBadges_Gfx;
+    case REGION_SINNOH:
+        return sSinnohTrainerCardBadges_Gfx;
     default:
         return sHoennTrainerCardBadges_Gfx;
     }

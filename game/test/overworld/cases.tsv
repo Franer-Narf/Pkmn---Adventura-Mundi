@@ -475,3 +475,4 @@ HeadbuttHoennKanto	lua/HeadbuttHoennKanto.lua	fresh	0	required
 HikerColours	lua/HikerColours.lua	fresh	0	required
 NamingScreenLook	lua/NamingScreenLook.lua	fresh	0	required
 SinnohWalk	lua/SinnohWalk.lua	fresh	0	required
+SinnohEntry	lua/SinnohEntry.lua	fresh	0	required

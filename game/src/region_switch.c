@@ -51,6 +51,7 @@ bool8 IsRegionChampion(enum Region region)
     case REGION_KANTO: return FlagGet(FLAG_KANTO_CHAMPION);
     case REGION_JOHTO: return FlagGet(FLAG_JOHTO_CHAMPION);
     case REGION_HOENN: return FlagGet(FLAG_HOENN_CHAMPION);
+    case REGION_SINNOH: return FlagGet(FLAG_SINNOH_CHAMPION);
     default:           return FALSE;
     }
 }
@@ -107,6 +108,25 @@ u32 Adventura_GetJohtoAccess(void)
 void Adventura_ScrJohtoAccess(struct ScriptContext *ctx)
 {
     gSpecialVar_Result = Adventura_GetJohtoAccess();
+}
+
+// Sinnoh needs only the Hoenn League (decisions S-07 and S-08): Barry waits at the Battle Tower, and
+// catching part of the Sinnoh dex in the Battle Zone brings Rowan's invitation to the mainland.
+u32 Adventura_GetSinnohAccess(void)
+{
+    u32 access = VarGet(VAR_SINNOH_ACCESS);
+
+    return access < SINNOH_ACCESS_OPEN ? access : SINNOH_ACCESS_OPEN;
+}
+
+void Adventura_ScrSinnohAccess(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = Adventura_GetSinnohAccess();
+}
+
+void Adventura_ScrSinnohSpeciesCaught(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = GetSinnohPokedexCount(FLAG_GET_CAUGHT);
 }
 
 void SetCurrentRegion(enum Region region)
@@ -252,13 +272,13 @@ void RegionHub_ScrTargetIsCurrent(struct ScriptContext *ctx)
 // For in-world cross-region arrivals only — e.g. the Battle Frontier dock ferry into
 // mainland Hoenn, which is normal travel, not a hub gate. Hub gates must use
 // RegionHub_ScrEnterRegion instead (it boxes the party per the file-head INVARIANT).
-// VAR_RESULT: 0 = Kanto, 1 = Johto, 2 = Hoenn; anything else (e.g. MULTI_B_PRESSED = 127)
+// VAR_RESULT: 0 = Kanto, 1 = Johto, 2 = Hoenn, 3 = Sinnoh; anything else (e.g. MULTI_B_PRESSED = 127)
 // is refused — an out-of-range value would persist into SaveBlock2.currentRegion.
 void RegionHub_ScrSetCurrentRegion(struct ScriptContext *ctx)
 {
     u32 choice = VarGet(VAR_RESULT);
 
-    if (REGION_KANTO + choice > REGION_HOENN)
+    if (REGION_KANTO + choice > REGION_SINNOH)
         return;
     SetCurrentRegion((enum Region)(REGION_KANTO + choice));
     // Also re-arm the whiteout respawn: the point of setting the region here is that the
@@ -283,6 +303,10 @@ static void SetRegionArrivalRespawn(enum Region region)
         break;
     case REGION_JOHTO:
         healLocationId = HEAL_LOCATION_NEW_BARK_TOWN;
+        break;
+    case REGION_SINNOH:
+        healLocationId = Adventura_GetSinnohAccess() == SINNOH_ACCESS_OPEN
+                       ? HEAL_LOCATION_SANDGEM_TOWN : HEAL_LOCATION_FIGHT_AREA;
         break;
     case REGION_HOENN:
     default:
@@ -381,6 +405,7 @@ void RegionHub_ScrTargetHasFirstBadge(struct ScriptContext *ctx)
     case REGION_KANTO:
     case REGION_JOHTO:
     case REGION_HOENN:
+    case REGION_SINNOH:
         gSpecialVar_Result = HasBadge(gCurrentRegion, 0);
         break;
     default:
@@ -392,10 +417,11 @@ void RegionHub_ScrTargetHasFirstBadge(struct ScriptContext *ctx)
 // World-tour board (R8). Counts the player's gym badges across all three regions' badge
 // banks (8 each, set per-region by K9) and exposes them to the hub board script:
 //   VAR_0x8000 = total /24, VAR_0x8001 = Hoenn, VAR_0x8002 = Kanto, VAR_0x8003 = Johto.
+// Sinnoh is a later journey: VAR_0x8004 has its badges and the /24 total leaves them out.
 // The grand 24-badge tournament is a future item; this is a read-only progress report.
 void RegionHub_ScrCountWorldTourBadges(struct ScriptContext *ctx)
 {
-    u8 i, hoenn = 0, kanto = 0, johto = 0;
+    u8 i, hoenn = 0, kanto = 0, johto = 0, sinnoh = 0;
 
     for (i = 0; i < NUM_BADGES; i++)
     {
@@ -405,12 +431,15 @@ void RegionHub_ScrCountWorldTourBadges(struct ScriptContext *ctx)
             kanto++;
         if (HasBadge(REGION_JOHTO, i))
             johto++;
+        if (HasBadge(REGION_SINNOH, i))
+            sinnoh++;
     }
 
     gSpecialVar_0x8000 = hoenn + kanto + johto;
     gSpecialVar_0x8001 = hoenn;
     gSpecialVar_0x8002 = kanto;
     gSpecialVar_0x8003 = johto;
+    gSpecialVar_0x8004 = sinnoh;
 }
 
 // Region-switch: box the player's entire party into the global PC. The party is fully

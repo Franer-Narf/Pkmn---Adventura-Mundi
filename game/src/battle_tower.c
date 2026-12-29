@@ -25,6 +25,8 @@
 #include "field_message_box.h"
 #include "tv.h"
 #include "battle_factory.h"
+#include "regions.h"
+#include "script.h"
 #include "constants/abilities.h"
 #include "constants/apprentice.h"
 #include "constants/battle_ai.h"
@@ -852,6 +854,22 @@ static bool8 ChooseSpecialBattleTowerTrainer(void)
     }
 }
 
+// Barry is the last opponent of a single battle challenge until he is beaten. He comes from Sinnoh and
+// asks the player to visit it, so he waits for the Hoenn League (docs/personal-edition/SINNOH.md, 6.3).
+static bool32 IsBarryNextInTower(u32 battleMode)
+{
+    return battleMode == FRONTIER_MODE_SINGLES
+        && gSaveBlock2Ptr->frontier.curChallengeBattleNum == FRONTIER_STAGES_PER_CHALLENGE - 1
+        && FlagGet(FLAG_HOENN_CHAMPION) && !FlagGet(FLAG_SINNOH_TOWER_BARRY_BEATEN)
+        && Adventura_GetSinnohAccess() == SINNOH_ACCESS_LOCKED;
+}
+
+// VAR_RESULT = TRUE if the opponent of this battle is Barry.
+void BattleTower_ScrIsBarry(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = TRAINER_BATTLE_PARAM.opponentA == FRONTIER_TRAINER_SINNOH_BARRY;
+}
+
 static void SetNextTowerOpponent(void)
 {
     enum FrontierLevelMode lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
@@ -874,6 +892,11 @@ static void SetNextTowerOpponent(void)
             TRAINER_BATTLE_PARAM.opponentB = gSaveBlock2Ptr->frontier.trainerIds[id * 2 + 1];
             SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 0);
             SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentB, 1);
+        }
+        else if (IsBarryNextInTower(battleMode))
+        {
+            TRAINER_BATTLE_PARAM.opponentA = FRONTIER_TRAINER_SINNOH_BARRY;
+            SetBattleFacilityTrainerGfxId(TRAINER_BATTLE_PARAM.opponentA, 0);
         }
         else if (ChooseSpecialBattleTowerTrainer())
         {

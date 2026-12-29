@@ -2835,9 +2835,18 @@ bool8 IsFrontierTrainerFemale(u16 trainerId)
 
 // Frontier Trainer parties are roughly scaled in difficulty with higher trainer IDs, so scale IVs as well
 // Duplicated in Battle Dome as GetDomeTrainerMonIvs
+// Barry's own Pokemon come after the high tier and battle at any level.
+bool32 IsHighTierFrontierMon(u32 monId)
+{
+    return monId > FRONTIER_MONS_HIGH_TIER && monId < FRONTIER_MON_STARAPTOR;
+}
+
 u8 GetFrontierTrainerFixedIvs(u16 trainerId)
 {
     u8 fixedIv;
+
+    if (trainerId == FRONTIER_TRAINER_SINNOH_BARRY) // Everyone meets him in a seventh battle.
+        return 12;
 
     if (trainerId <= FRONTIER_TRAINER_JILL)         // 0 - 99
         fixedIv = 3;
@@ -2922,6 +2931,12 @@ void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 tempVarId)
     u32 i;
     u8 facilityClass;
     u8 trainerObjectGfxId;
+
+    if (trainerId == FRONTIER_TRAINER_SINNOH_BARRY)
+    {
+        VarSet(VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SINNOH_BARRY);
+        return;
+    }
 
     SetFacilityPtrsGetLevel();
 #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -3287,7 +3302,7 @@ u16 GetRandomFrontierMonFromSet(u16 trainerId)
         // "High tier" Pokémon are only allowed on open level mode
         // 20 is not a possible value for level here
         monId = monSet[Random() % numMons];
-    } while ((level == FRONTIER_MAX_LEVEL_50 || level == 20) && monId > FRONTIER_MONS_HIGH_TIER);
+    } while ((level == FRONTIER_MAX_LEVEL_50 || level == 20) && IsHighTierFrontierMon(monId));
 
     return monId;
 }

@@ -19,6 +19,8 @@ static inline enum Region GetRegionForSectionId(u32 sectionId)
     // Region merge (Johto port): Johto MAPSEC block sits at the enum tail.
     if (sectionId >= JOHTO_MAPSEC_START && sectionId <= JOHTO_MAPSEC_END)
         return REGION_JOHTO;
+    if (sectionId >= SINNOH_MAPSEC_START && sectionId <= SINNOH_MAPSEC_END)
+        return REGION_SINNOH;
     return REGION_HOENN;
 }
 
@@ -48,6 +50,9 @@ void Adventura_ScrInternationalTravelUnlocked(struct ScriptContext *ctx);
 void Adventura_ScrBufferHoennResearch(struct ScriptContext *ctx);
 u32 Adventura_GetJohtoAccess(void);
 void Adventura_ScrJohtoAccess(struct ScriptContext *ctx);
+u32 Adventura_GetSinnohAccess(void);
+void Adventura_ScrSinnohAccess(struct ScriptContext *ctx);
+void Adventura_ScrSinnohSpeciesCaught(struct ScriptContext *ctx);
 // Re-seed the volatile EWRAM gCurrentRegion from the current map on field load (skips the hub).
 void ResyncCurrentRegionFromMap(void);
 // Hub attendant destination gate: the target region's first badge alone unlocks its later

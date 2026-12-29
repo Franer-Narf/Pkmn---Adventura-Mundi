@@ -173,6 +173,7 @@ CanalaveCity_EventScript_PtNpc6_NPCEnd:
 CanalaveCity_EventScript_SailorEldritch::
 	lock
 	faceplayer
+	setflag FLAG_SINNOH_PORT_CANALAVE
 	goto_if_unset FLAG_SINNOH_CHAMPION, CanalaveCity_EventScript_SNEldritchMenu
 	goto_if_set FLAG_SINNOH_ELDRITCH_SON_WOKE, CanalaveCity_EventScript_SNEldritchWoke
 	sn_checkkey FLAG_SINNOH_KEY_LUNAR_WING
@@ -197,15 +198,21 @@ CanalaveCity_EventScript_SNEldritchMenu:
 	dynmultipush CanalaveCity_Text_DestFullmoon, 1
 	dynmultipush CanalaveCity_Text_DestNewmoon, 2
 CanalaveCity_EventScript_SailorMenu:
+	dynmultipush CanalaveCity_Text_DestAnotherPort, 4
 	dynmultipush CanalaveCity_Text_DestCancel, 3
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, CanalaveCity_EventScript_SailIronIsland
 	case 1, CanalaveCity_EventScript_SailFullmoon
 	case 2, CanalaveCity_EventScript_SailNewmoon
+	case 4, CanalaveCity_EventScript_SailAnotherPort
 	msgbox CanalaveCity_Text_TellWheneverSetSail, MSGBOX_DEFAULT
 	release
 	end
+
+CanalaveCity_EventScript_SailAnotherPort:
+	setvar VAR_0x800B, SINNOH_PORT_CANALAVE
+	goto SinnohPorts_EventScript_Choose
 
 CanalaveCity_EventScript_SailIronIsland:
 	msgbox CanalaveCity_Text_SailorAllAboard, MSGBOX_DEFAULT
@@ -239,6 +246,9 @@ CanalaveCity_Text_DestFullmoon:
 
 CanalaveCity_Text_DestNewmoon:
 	.string "NEWMOON ISLAND$"
+
+CanalaveCity_Text_DestAnotherPort:
+	.string "ANOTHER PORT$"
 
 CanalaveCity_Text_DestCancel:
 	.string "CANCEL$"

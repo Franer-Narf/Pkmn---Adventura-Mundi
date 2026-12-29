@@ -320,7 +320,10 @@
 #define FRONTIER_TRAINER_WC_CLAIR       314
 #define FRONTIER_TRAINER_WC_ROCKET      315
 
-#define FRONTIER_TRAINERS_COUNT         316
+// Barry, once in the seventh single battle, until he is beaten (src/battle_tower.c)
+#define FRONTIER_TRAINER_SINNOH_BARRY   316
+
+#define FRONTIER_TRAINERS_COUNT         317
 
 // special trainer IDs begin at 300, see constants/trainers.h
 

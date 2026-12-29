@@ -49,6 +49,9 @@ BattleFrontier_OutsideWest_EventScript_FerryAttendant::
 	@ FLAG_HOENN_CHAMPION on top of the S.S. TICKET. FLAG_SYS_GAME_CLEAR is the
 	@ any-region first-HOF bit; the S.S. Tidal is Hoenn postgame.
 	goto_if_unset FLAG_HOENN_CHAMPION, BattleFrontier_OutsideWest_EventScript_FerryNotRunning
+	@ BARRY's invitation is also a ticket.
+	callnative Adventura_ScrSinnohAccess
+	goto_if_ne VAR_RESULT, SINNOH_ACCESS_LOCKED, BattleFrontier_OutsideWest_EventScript_ChooseWithSinnoh
 	msgbox BattleFrontier_OutsideWest_Text_MayISeeYourTicket, MSGBOX_DEFAULT
 	checkitem ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_OutsideWest_EventScript_NoSSTicket
@@ -65,6 +68,25 @@ BattleFrontier_OutsideWest_EventScript_ChooseFerryDestination::
 	case 2, BattleFrontier_OutsideWest_EventScript_CancelFerrySelect
 	case MULTI_B_PRESSED, BattleFrontier_OutsideWest_EventScript_CancelFerrySelect
 	end
+
+BattleFrontier_OutsideWest_EventScript_ChooseWithSinnoh::
+	message BattleFrontier_OutsideWest_Text_ThenWhereWouldYouLikeToGo
+	waitmessage
+	dynmultipush PrivateIsland_Exterior_Text_Slateport, 0
+	dynmultipush PrivateIsland_Exterior_Text_Lilycove, 1
+	dynmultipush SinnohPorts_Text_FightArea, 2
+	dynmultipush gText_Exit, 3
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, BattleFrontier_OutsideWest_EventScript_FerryToSlateport
+	case 1, BattleFrontier_OutsideWest_EventScript_FerryToLilycove
+	case 2, BattleFrontier_OutsideWest_EventScript_FerryToFightArea
+	goto BattleFrontier_OutsideWest_EventScript_CancelFerrySelect
+
+BattleFrontier_OutsideWest_EventScript_FerryToFightArea::
+	msgbox BattleFrontier_OutsideWest_Text_PleaseBoardFerry, MSGBOX_DEFAULT
+	call BattleFrontier_OutsideWest_EventScript_BoardFerry
+	goto SinnohPorts_EventScript_ToFightArea
 
 BattleFrontier_OutsideWest_EventScript_NoSSTicket::
 	msgbox BattleFrontier_OutsideWest_Text_MustHaveTicketToBoard, MSGBOX_DEFAULT
@@ -105,6 +127,8 @@ BattleFrontier_OutsideWest_EventScript_FerryToLilycove::
 	end
 
 BattleFrontier_OutsideWest_EventScript_ChooseNewFerryDestination::
+	callnative Adventura_ScrSinnohAccess
+	goto_if_ne VAR_RESULT, SINNOH_ACCESS_LOCKED, BattleFrontier_OutsideWest_EventScript_ChooseWithSinnoh
 	message BattleFrontier_OutsideWest_Text_ThenWhereWouldYouLikeToGo
 	waitmessage
 	goto BattleFrontier_OutsideWest_EventScript_ChooseFerryDestination

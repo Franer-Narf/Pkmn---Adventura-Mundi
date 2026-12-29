@@ -30,7 +30,7 @@ import ids as ids_tool
 import paseantes
 import recursos
 import textos
-from base import (BORDER_FIXES, GAME, HEAL_FIXES, HERE, KEY_ITEMS, LEVEL_FIXES, ONE_COPY, OPEN_FIXES, PENDING_SPECIES,
+from base import (BORDER_FIXES, CODE_PEOPLE, GAME, HEAL_FIXES, HERE, KEY_ITEMS, LEVEL_FIXES, ONE_COPY, OPEN_FIXES, PENDING_SPECIES,
                   SCRIPT_FIXES, STRING_OR_COMMENT, TOKEN, ZONES, Base, dump_json, is_excluded, load_json)
 
 STATE = HERE / "importado.json"
@@ -279,7 +279,8 @@ class Importer:
         for name in self.state["maps"]:
             text = json.dumps(self.base.map_json(name))
             people += re.findall(r"OBJ_EVENT_GFX_SINNOH_\w+", text + self.base.scripts(name))
-        recursos.sprites(self.base, sorted(dict.fromkeys(people), key=people.index))
+        people = [p for p in dict.fromkeys(people) if p not in CODE_PEOPLE] + CODE_PEOPLE
+        recursos.sprites(self.base, people)
         self.state["pics"] = recursos.trainers(self.base, self.ids)
         recursos.block("data/event_scripts.s", "mapas",
                        [f'\t.include "data/maps/{m}/scripts.inc"' for m in self.state["maps"]], comment="@",

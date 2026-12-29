@@ -21,6 +21,7 @@ extern const u8 gText_DexNational[];
 extern const u8 gText_DexHoenn[];
 extern const u8 gText_Kanto[];
 extern const u8 gText_Johto[];
+extern const u8 gText_Sinnoh[];
 extern const u8 gText_PokedexDiploma[];
 
 static void MainCB2(void);
@@ -146,6 +147,9 @@ static void DisplayDiplomaText(void)
             break;
         case REGION_JOHTO:
             StringCopy(gStringVar1, gText_Johto);
+            break;
+        case REGION_SINNOH:
+            StringCopy(gStringVar1, gText_Sinnoh);
             break;
         default:
             StringCopy(gStringVar1, gText_DexHoenn);
