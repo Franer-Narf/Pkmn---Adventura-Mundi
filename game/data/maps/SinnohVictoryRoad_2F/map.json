@@ -88,7 +88,7 @@
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "ITEM_TM79",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM51",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SINNOH_ITEM_SINNOH_VICTORY_ROAD_2F_1"
     },
