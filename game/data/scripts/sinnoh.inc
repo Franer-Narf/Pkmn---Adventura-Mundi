@@ -25,7 +25,7 @@ Sinnoh_Text_KeySuiteKey::
 	.string "the Suite Key$"
 
 Sinnoh_Text_KeyGalacticKey::
-	.string "the Galactic Key$"
+	.string "the Rocket Key$"
 
 @ Tienda de las ciudades que no tienen una propia. Cambia con las medallas de Sinnoh.
 Sinnoh_EventScript_GenericMart::
@@ -137,8 +137,42 @@ Sinnoh_EventScript_WhiteOut::
 	waitstate
 	end
 
+@ With the three lakes free, everyone is told where the trucks are going.
+Sinnoh_EventScript_AfterLake::
+	goto_if_unset FLAG_SINNOH_LAKE_VALOR_DONE, Sinnoh_EventScript_AfterLakeEnd
+	goto_if_unset FLAG_SINNOH_LAKE_VERITY_DONE, Sinnoh_EventScript_AfterLakeEnd
+	goto_if_unset FLAG_SINNOH_LAKE_ACUITY_DONE, Sinnoh_EventScript_AfterLakeEnd
+	closemessage
+	playse SE_POKENAV_CALL
+	waitse
+	msgbox Sinnoh_Text_TrucksToVeilstone, MSGBOX_DEFAULT
+Sinnoh_EventScript_AfterLakeEnd:
+	return
+
+@ VAR_RESULT: where TEAM ROCKET has fallen. 0 nowhere, 1 only in Kanto, 2 only in Johto, 3 in both.
+Sinnoh_EventScript_RocketDefeats::
+	setvar VAR_RESULT, 0
+	call_if_set FLAG_DEFEATED_LEADER_GIOVANNI, Sinnoh_EventScript_RocketFellInKanto
+	call_if_ge VAR_GOLDENROD_CITY_STATE, 10, Sinnoh_EventScript_RocketFellInJohto
+	return
+
+Sinnoh_EventScript_RocketFellInKanto:
+	addvar VAR_RESULT, 1
+	return
+
+Sinnoh_EventScript_RocketFellInJohto:
+	addvar VAR_RESULT, 2
+	return
+
 Sinnoh_Text_ChooseMons:
 	.string "Choose the POKéMON for this battle.$"
 
 Sinnoh_Text_KeyWorksKey:
 	.string "the Works Key$"
+
+Sinnoh_Text_TrucksToVeilstone:
+	.string "Rowan: The three lakes are free,\n"
+	.string "but some of the trucks\l"
+	.string "left before you arrived.\p"
+	.string "They all took the same road, to the\n"
+	.string "large building in Veilstone City.$"

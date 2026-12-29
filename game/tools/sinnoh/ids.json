@@ -3819,6 +3819,86 @@
     "FLAG_SN_CANAL_BARRY_DONE": {
       "name": "FLAG_SINNOH_CANAL_BARRY_DONE",
       "id": 965
+    },
+    "FLAG_SN_HIDE_LIBRARY_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_LIBRARY_TEAM",
+      "id": 966
+    },
+    "FLAG_SN_HIDE_LIBRARY_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_LIBRARY_BARRY",
+      "id": 967
+    },
+    "FLAG_SN_HIDE_VALOR_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_VALOR_TEAM",
+      "id": 968
+    },
+    "FLAG_SN_LAKE_VALOR_DONE": {
+      "name": "FLAG_SINNOH_LAKE_VALOR_DONE",
+      "id": 969
+    },
+    "FLAG_SN_HIDE_VERITY_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_TEAM",
+      "id": 970
+    },
+    "FLAG_SN_LAKE_VERITY_DONE": {
+      "name": "FLAG_SINNOH_LAKE_VERITY_DONE",
+      "id": 971
+    },
+    "FLAG_SN_HIDE_ACUITY_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_ACUITY_TEAM",
+      "id": 972
+    },
+    "FLAG_SN_HIDE_ACUITY_MAXIE": {
+      "name": "FLAG_SINNOH_HIDE_ACUITY_MAXIE",
+      "id": 973
+    },
+    "FLAG_SN_LAKE_ACUITY_DONE": {
+      "name": "FLAG_SINNOH_LAKE_ACUITY_DONE",
+      "id": 974
+    },
+    "FLAG_SN_HIDE_HQ_KEY_PAIR": {
+      "name": "FLAG_SINNOH_HIDE_HQ_KEY_PAIR",
+      "id": 975
+    },
+    "FLAG_SN_HIDE_HQ_ALLIES": {
+      "name": "FLAG_SINNOH_HIDE_HQ_ALLIES",
+      "id": 976
+    },
+    "FLAG_SN_HIDE_HQ_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_HQ_LOOKER",
+      "id": 977
+    },
+    "FLAG_SN_HIDE_HQ_SPEECH": {
+      "name": "FLAG_SINNOH_HIDE_HQ_SPEECH",
+      "id": 978
+    },
+    "FLAG_SN_HQ_SPEECH_DONE": {
+      "name": "FLAG_SINNOH_HQ_SPEECH_DONE",
+      "id": 979
+    },
+    "FLAG_SN_HIDE_HQ_JUAN": {
+      "name": "FLAG_SINNOH_HIDE_HQ_JUAN",
+      "id": 980
+    },
+    "FLAG_SN_HIDE_HQ_CELIA": {
+      "name": "FLAG_SINNOH_HIDE_HQ_CELIA",
+      "id": 981
+    },
+    "FLAG_SN_HIDE_HQ_OSCAR": {
+      "name": "FLAG_SINNOH_HIDE_HQ_OSCAR",
+      "id": 982
+    },
+    "FLAG_SN_HIDE_ANTENNA_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_ANTENNA_TEAM",
+      "id": 983
+    },
+    "FLAG_SN_HIDE_ANTENNA_ALLIES": {
+      "name": "FLAG_SINNOH_HIDE_ANTENNA_ALLIES",
+      "id": 984
+    },
+    "FLAG_SN_HQ_MASTER_BALL": {
+      "name": "FLAG_SINNOH_HQ_MASTER_BALL",
+      "id": 985
     }
   },
   "vars": {
@@ -5991,6 +6071,54 @@
     "TRAINER_ROCKET_JUAN": {
       "name": "TRAINER_SINNOH_ROCKET_JUAN",
       "id": 487
+    },
+    "TRAINER_ROCKET_VALOR_1": {
+      "name": "TRAINER_SINNOH_ROCKET_VALOR_1",
+      "id": 490
+    },
+    "TRAINER_ROCKET_VALOR_2": {
+      "name": "TRAINER_SINNOH_ROCKET_VALOR_2",
+      "id": 491
+    },
+    "TRAINER_ROCKET_VALOR_3": {
+      "name": "TRAINER_SINNOH_ROCKET_VALOR_3",
+      "id": 492
+    },
+    "TRAINER_ROCKET_JUAN_LAKE": {
+      "name": "TRAINER_SINNOH_ROCKET_JUAN_LAKE",
+      "id": 493
+    },
+    "TRAINER_ROCKET_VERITY_1": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_1",
+      "id": 494
+    },
+    "TRAINER_ROCKET_VERITY_2": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_2",
+      "id": 495
+    },
+    "TRAINER_ROCKET_VERITY_3": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_3",
+      "id": 496
+    },
+    "TRAINER_ROCKET_VERITY_4": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_4",
+      "id": 497
+    },
+    "TRAINER_ROCKET_SARA_LAKE": {
+      "name": "TRAINER_SINNOH_ROCKET_SARA_LAKE",
+      "id": 498
+    },
+    "TRAINER_ROCKET_JUAN_HQ": {
+      "name": "TRAINER_SINNOH_ROCKET_JUAN_HQ",
+      "id": 499
+    },
+    "TRAINER_ROCKET_CELIA_HQ": {
+      "name": "TRAINER_SINNOH_ROCKET_CELIA_HQ",
+      "id": 500
+    },
+    "TRAINER_ROCKET_OSCAR": {
+      "name": "TRAINER_SINNOH_ROCKET_OSCAR",
+      "id": 501
     }
   },
   "berry_trees": {

@@ -1,5 +1,30 @@
 GalacticHQ_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GalacticHQ_1F_OnTransition
 	.byte 0
+
+GalacticHQ_1F_OnTransition:
+	setflag FLAG_SINNOH_HIDE_HQ_LOOKER
+	goto_if_ge VAR_SINNOH_STORY, 33, GalacticHQ_1F_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_HQ_LOOKER
+	goto_if_set FLAG_SINNOH_HQ_SPEECH_DONE, GalacticHQ_1F_OnTransitionEnd
+	setvar VAR_TEMP_1, 1
+GalacticHQ_1F_OnTransitionEnd:
+	end
+
+@ LOOKER is a plant.
+GalacticHQ_1F_EventScript_Plant::
+	lockall
+	setvar VAR_TEMP_1, 2
+	playse SE_BERRY_BLENDER
+	delay 20
+	sn_playerface LOCALID_HQ_PLANT
+	waitmovement 0
+	msgbox GalacticHQ_1F_Text_PlantActNormal, MSGBOX_DEFAULT
+	goto_if_set FLAG_SINNOH_HQ_SPEECH_DONE, GalacticHQ_1F_EventScript_PlantEnd
+	msgbox GalacticHQ_1F_Text_PlantSpeech, MSGBOX_DEFAULT
+GalacticHQ_1F_EventScript_PlantEnd:
+	releaseall
+	end
 
 GalacticHQ_1F_EventScript_Grunt::
 	trainerbattle_single TRAINER_SINNOH_GRUNT_SEAFLOOR_CAVERN_3, GalacticHQ_1F_Text_GruntIntro, GalacticHQ_1F_Text_GruntDefeat
@@ -7,17 +32,18 @@ GalacticHQ_1F_EventScript_Grunt::
 	end
 
 GalacticHQ_1F_Text_GruntIntro:
-	.string "Who do you think you are? Desecrating\n"
-	.string "the halls of our HQ?!$"
+	.string "You don't have a pass,\n"
+	.string "and I don't have a good\l"
+	.string "excuse for having let you in.$"
 
 GalacticHQ_1F_Text_GruntDefeat:
-	.string "A tough little Trainer is what you are…$"
+	.string "I'll say that I was on my break.$"
 
 GalacticHQ_1F_Text_GruntPost:
-	.string "In our HQ, we get around by taking warp\n"
-	.string "panels.\p"
-	.string "I’d like to see you figure out how they\n"
-	.string "connect.$"
+	.string "The panels on the floor connect the\n"
+	.string "rooms. Nobody has ever drawn a map.\l"
+	.string "I suggested it once,\l"
+	.string "and they gave me the night shift.$"
 
 GalacticHQ_1F_EventScript_Fredrick::
 	trainerbattle_single TRAINER_SINNOH_GABRIELLE_1, GalacticHQ_1F_Text_FredrickIntro, GalacticHQ_1F_Text_FredrickDefeat
@@ -25,34 +51,27 @@ GalacticHQ_1F_EventScript_Fredrick::
 	end
 
 GalacticHQ_1F_Text_FredrickIntro:
-	.string "Hey, now! Our HQ is a state-of-the- art\n"
-	.string "facility!\p"
-	.string "A snot-nosed kid like you ought to\n"
-	.string "keep your dirty hands to yourself!$"
+	.string "I only do the maintenance. That's\n"
+	.string "what I tell my mother, at least.$"
 
 GalacticHQ_1F_Text_FredrickDefeat:
-	.string "You and your POKéMON weren’t part of\n"
-	.string "my calculations…$"
+	.string "I'll have to call her.$"
 
 GalacticHQ_1F_Text_FredrickPost:
-	.string "Our boss is trying to create an\n"
-	.string "entirely new world.\p"
-	.string "A world only for us! For Team Galactic!$"
+	.string "The antenna uses more electricity\n"
+	.string "than a whole city. I did the\l"
+	.string "calculation. I didn't ask which city.$"
 
 GalacticHQ_1F_Text_PtNpc1_0:
-	.string "Welcome. This is Team Galactic Headqu…\p"
-	.string "I’m sorry, this is the Galactic\n"
-	.string "Veilstone Building.\p"
-	.string "Cosmic energy for the win!\p"
-	.string "Wouldn’t it be wonderful if we could\n"
-	.string "harness that boundless energy?$"
+	.string "Welcome. Do you have an appointment?\n"
+	.string "No? Then I haven't seen you.\p"
+	.string "I'm very good at that.\n"
+	.string "It's in my contract.$"
 
 GalacticHQ_1F_Text_PtNpc1_1:
-	.string "Welcome. This is Team Galactic Headqu…\p"
-	.string "I’m sorry, this is the Galactic\n"
-	.string "Veilstone Building.\p"
-	.string "I’m not certain if it’s a good thing or\n"
-	.string "not, but we have no plans now.$"
+	.string "The telephone hasn't rung\n"
+	.string "for two days. I didn't know\l"
+	.string "that this hall had an echo.$"
 
 GalacticHQ_1F_EventScript_PtNpc1::
 	lock
@@ -68,18 +87,15 @@ GalacticHQ_1F_EventScript_PtNpc1_WeHaveNoPlansNow:
 	end
 
 GalacticHQ_1F_Text_PtNpc2_0:
-	.string "Team Galactic conducts R&D around the\n"
-	.string "clock here.\p"
-	.string "We focus on the development of new\n"
-	.string "energy resources.$"
+	.string "We measure how long a Pokémon\n"
+	.string "takes to answer a call.\l"
+	.string "The ones that take longest are\l"
+	.string "the ones that have someone.$"
 
 GalacticHQ_1F_Text_PtNpc2_1:
-	.string "This is where we, Team Galactic, work.\n"
-	.string "What are we supposed to do?\p"
-	.string "I’m not sure how, but we’re supposed to\n"
-	.string "chase our dream.\p"
-	.string "Our dream of making a wonderful new\n"
-	.string "world!$"
+	.string "I'm sorting the files to hand them\n"
+	.string "over to the police. It's the first\l"
+	.string "useful report I've written here.$"
 
 GalacticHQ_1F_EventScript_PtNpc2::
 	lock
@@ -95,11 +111,14 @@ GalacticHQ_1F_EventScript_PtNpc2_ThisIsWhereWeWork:
 	end
 
 GalacticHQ_1F_Text_PtNpc3_0:
-	.string "You’re too young for us… You can join\n"
-	.string "us when you’re older.$"
+	.string "If you've come about the job,\n"
+	.string "think it over. If you haven't,\l"
+	.string "think it over too.$"
 
 GalacticHQ_1F_Text_PtNpc3_1:
-	.string "I wonder where our boss went…$"
+	.string "They all left by the roof,\n"
+	.string "and nobody told us. I've been asking\l"
+	.string "myself why that surprises me.$"
 
 GalacticHQ_1F_EventScript_PtNpc3::
 	lock
@@ -115,20 +134,14 @@ GalacticHQ_1F_EventScript_PtNpc3_IWonderWhereBossWent:
 	end
 
 GalacticHQ_1F_Text_PtNpc4_0:
-	.string "We, Team Galactic, will take everything\n"
-	.string "that can be taken!\p"
-	.string "We will eliminate everything that is\n"
-	.string "not needed!\p"
-	.string "That is Team Galactic’s policy!$"
+	.string "Here everything is written down:\n"
+	.string "what comes in,\l"
+	.string "what goes out and who carried it.\l"
+	.string "I sleep better if I don't read it.$"
 
 GalacticHQ_1F_Text_PtNpc4_1:
-	.string "We, Team Galactic, will take everything\n"
-	.string "that can be taken!\p"
-	.string "We will eliminate everything that is\n"
-	.string "not needed!\p"
-	.string "That is Team Galactic’s policy!\p"
-	.string "At least it used to be. There’s nothing\n"
-	.string "left now…$"
+	.string "I've read it all. Now I\n"
+	.string "understand why I didn't want to.$"
 
 GalacticHQ_1F_EventScript_PtNpc4::
 	lock
@@ -148,7 +161,16 @@ GalacticHQ_1F_EventScript_PtSign1::
 	end
 
 GalacticHQ_1F_Text_PtSign1:
-	.string "The Team Galactic credo! Everything\n"
-	.string "belongs to Team Galactic!\p"
-	.string "Look beyond the world--space will\n"
-	.string "become Team Galactic’s!$"
+	.string "House rules.\p"
+	.string "1. Nothing is lost. 2. Nothing is given\n"
+	.string "away. 3. Everything is written down.$"
+
+GalacticHQ_1F_Text_PlantActNormal:
+	.string "Looker: Act normal. I'm a plant.\n"
+	.string "…A plant from the police.$"
+
+GalacticHQ_1F_Text_PlantSpeech:
+	.string "Looker: Óscar is speaking in the large\n"
+	.string "hall in a minute. Listen to all of it.\l"
+	.string "He isn't a madman, and it's as well\l"
+	.string "to know that before you go up.$"

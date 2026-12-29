@@ -2,11 +2,11 @@ GalacticHQ_B1F_MapScripts::
 	.byte 0
 
 GalacticHQ_B1F_Text_PtNpc1_0:
-	.string "I’m a Team Galactic member. But I don’t\n"
-	.string "even have a POKéMON!\p"
-	.string "I’m the gruntiest of the grunts!\p"
-	.string "It’s my fault, though. I still don’t\n"
-	.string "know how the warp panels connect.$"
+	.string "I don't have a Pokémon.\n"
+	.string "I asked for one, and they told\l"
+	.string "me to choose from the cages.\p"
+	.string "I went down to look,\n"
+	.string "and I came back up without one.$"
 
 GalacticHQ_B1F_EventScript_PtNpc1::
 	lock

@@ -196,7 +196,7 @@ SnowpointCity_Gym_1F_Text_PtGymStatue:
 	.string "Snowpoint City POKéMON Gym\n"
 	.string "Leader: Candice\p"
 	.string "Certified Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Barry$"
 
 SnowpointCity_Gym_1F_Text_PtGymStatueWon:
 	.string "Snowpoint City POKéMON Gym\n"

@@ -346,18 +346,11 @@ SunyshoreCity_Gym_EventScript_PtGymStatueWon::
 	end
 
 SunyshoreCity_Gym_Text_LeaderIntro:
-	.string "…All right, challenger.\p"
-	.string "It’s not often, but some Trainers\n"
-	.string "manage to come and challenge me.\p"
-	.string "But they’ve all been boring battles. I\n"
-	.string "didn’t break a sweat beating them.\p"
-	.string "…Sigh… I’m Volkner, the Gym Leader.\p"
-	.string "They say I’m the top Gym Leader in\n"
-	.string "Sinnoh, but…\p"
-	.string "Anyway, I guess we’d better get this\n"
-	.string "done.\p"
-	.string "I hope you’re the Trainer who’ll make me\n"
-	.string "remember how fun it is to battle!$"
+	.string "With the city in the dark,\n"
+	.string "nobody could challenge me.\l"
+	.string "I noticed that it was a relief,\l"
+	.string "and in a Leader that's a bad sign.\p"
+	.string "I'm Volkner. Remind me why I started.$"
 
 SunyshoreCity_Gym_Text_LeaderDefeat:
 	.string "…Hehehe.\p"

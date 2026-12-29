@@ -52,6 +52,146 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Companion_EventScript_Talk",
       "flag": "FLAG_HIDE_COMPANION"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_GRUNT_1",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 39,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "LakeVerity_EventScript_Grunt1",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_GRUNT_2",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 42,
+      "y": 37,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "LakeVerity_EventScript_Grunt2",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_GRUNT_3",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 44,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "LakeVerity_EventScript_Grunt3",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_GRUNT_4",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 43,
+      "y": 31,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "LakeVerity_EventScript_Grunt4",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_SARA",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_SARA",
+      "x": 44,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeVerity_EventScript_Sara",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_LEON",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_LUCAS",
+      "x": 43,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeVerity_EventScript_Sara",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_MAYA",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_DAWN",
+      "x": 45,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeVerity_EventScript_Sara",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_MON_1",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TURTWIG)",
+      "x": 43,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeVerity_EventScript_Caged",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_MON_2",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TURTWIG)",
+      "x": 44,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeVerity_EventScript_Caged",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
+    },
+    {
+      "local_id": "LOCALID_LAKE_VERITY_MON_3",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(TURTWIG)",
+      "x": 45,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeVerity_EventScript_Caged",
+      "flag": "FLAG_SINNOH_HIDE_VERITY_TEAM"
     }
   ],
   "warp_events": [
@@ -70,7 +210,53 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "LakeVerity_EventScript_Sara"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "LakeVerity_EventScript_Sara"
+    },
+    {
+      "type": "trigger",
+      "x": 45,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "LakeVerity_EventScript_Sara"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "LakeVerity_EventScript_Sara"
+    },
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "LakeVerity_EventScript_Sara"
+    }
+  ],
   "bg_events": [],
   "region": "REGION_SINNOH"
 }

@@ -1,5 +1,29 @@
 GalacticHQ_3F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, GalacticHQ_3F_OnTransition
 	.byte 0
+
+GalacticHQ_3F_OnTransition:
+	setflag FLAG_SINNOH_HIDE_HQ_CELIA
+	goto_if_defeated TRAINER_SINNOH_ROCKET_CELIA_HQ, GalacticHQ_3F_OnTransitionEnd
+	goto_if_ge VAR_SINNOH_STORY, 32, GalacticHQ_3F_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_HQ_CELIA
+GalacticHQ_3F_OnTransitionEnd:
+	end
+
+GalacticHQ_3F_EventScript_Celia::
+	lockall
+	applymovement LOCALID_HQ_CELIA, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox GalacticHQ_3F_Text_CeliaIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_SINNOH_ROCKET_CELIA_HQ, GalacticHQ_3F_Text_CeliaDefeat
+	msgbox GalacticHQ_3F_Text_CeliaAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_HQ_CELIA
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
 
 GalacticHQ_3F_EventScript_Grunt::
 	trainerbattle_single TRAINER_SINNOH_GRUNT_MT_PYRE_2, GalacticHQ_3F_Text_GruntIntro, GalacticHQ_3F_Text_GruntDefeat
@@ -7,15 +31,16 @@ GalacticHQ_3F_EventScript_Grunt::
 	end
 
 GalacticHQ_3F_Text_GruntIntro:
-	.string "Intruder alert! There’s something\n"
-	.string "smelly about you!$"
+	.string "Halt! I've been waiting\n"
+	.string "all year to say that.$"
 
 GalacticHQ_3F_Text_GruntDefeat:
-	.string "Oh, it was my own POKéMON’s smell…$"
+	.string "It was worth it.$"
 
 GalacticHQ_3F_Text_GruntPost:
-	.string "How could we arouse suspicion? We’re\n"
-	.string "Team Galactic, and this is our HQ!$"
+	.string "Nothing ever happens in this\n"
+	.string "corridor. I count the tiles. There\l"
+	.string "are two hundred and eighty-nine.$"
 
 GalacticHQ_3F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_SINNOH_GRUNT_MT_PYRE_3, GalacticHQ_3F_Text_Grunt2Intro, GalacticHQ_3F_Text_Grunt2Defeat
@@ -23,18 +48,16 @@ GalacticHQ_3F_EventScript_Grunt2::
 	end
 
 GalacticHQ_3F_Text_Grunt2Intro:
-	.string "Are you enjoying your unescorted,\n"
-	.string "unauthorized, and unsettling tour\p"
-	.string "of Team Galactic HQ?$"
+	.string "Did you enjoy the visit?\n"
+	.string "This is the end of it.$"
 
 GalacticHQ_3F_Text_Grunt2Defeat:
-	.string "Let me do what I want!$"
+	.string "All right, there's a little left.$"
 
 GalacticHQ_3F_Text_Grunt2Post:
-	.string "It doesn’t matter what happens to the\n"
-	.string "Team Galactic HQ building.\p"
-	.string "Soon, all will belong to Team Galactic,\n"
-	.string "anyway!$"
+	.string "You can keep the building.\n"
+	.string "What I'd like to keep is the salary,\l"
+	.string "but I suppose they go together.$"
 
 GalacticHQ_3F_EventScript_Grunt3::
 	trainerbattle_single TRAINER_SINNOH_GRUNT_WEATHER_INST_4, GalacticHQ_3F_Text_Grunt3Intro, GalacticHQ_3F_Text_Grunt3Defeat
@@ -42,18 +65,17 @@ GalacticHQ_3F_EventScript_Grunt3::
 	end
 
 GalacticHQ_3F_Text_Grunt3Intro:
-	.string "Hey there, little Trainer! You’re\n"
-	.string "famous among Team Galactic.\p"
-	.string "The order has been issued--we get a\n"
-	.string "promotion if we put you down!$"
+	.string "Your photograph is on\n"
+	.string "the board downstairs.\l"
+	.string "They've caught your bad side.$"
 
 GalacticHQ_3F_Text_Grunt3Defeat:
-	.string "I just blew my promotion…$"
+	.string "I don't think you have a bad one.$"
 
 GalacticHQ_3F_Text_Grunt3Post:
-	.string "What’s so special about you anyway?\p"
-	.string "You’re just like any other little kid\n"
-	.string "Trainer you can find anywhere!$"
+	.string "What have you got that we haven't?\n"
+	.string "And don't tell me friends.\l"
+	.string "I had some too.$"
 
 GalacticHQ_3F_EventScript_Grunt4::
 	trainerbattle_single TRAINER_SINNOH_GRUNT_AQUA_HIDEOUT_5, GalacticHQ_3F_Text_Grunt4Intro, GalacticHQ_3F_Text_Grunt4Defeat
@@ -61,27 +83,19 @@ GalacticHQ_3F_EventScript_Grunt4::
 	end
 
 GalacticHQ_3F_Text_Grunt4Intro:
-	.string "You’re too young to understand the\n"
-	.string "changing times!\p"
-	.string "Stand aside and let Team Galactic\n"
-	.string "shape the future!$"
+	.string "I believe in all this. Somebody has to.$"
 
 GalacticHQ_3F_Text_Grunt4Defeat:
-	.string "I failed to read the flow of battle, and\n"
-	.string "your power was unfathomable…$"
+	.string "And if I'm the only one?$"
 
 GalacticHQ_3F_Text_Grunt4Post:
-	.string "Come on, I said something cool before\n"
-	.string "the battle.\p"
-	.string "You need to read the dramatic\n"
-	.string "situation better here!$"
+	.string "I'm not going to change my mind over\n"
+	.string "one battle. Ask me again tomorrow.$"
 
 GalacticHQ_3F_Text_PtNpc1_0:
-	.string "The locked doors only open with a\n"
-	.string "special key.\p"
-	.string "Now, if I was a comedy relief sort of\n"
-	.string "bad guy, I’d tell you…\p"
-	.string "But I really don’t know!$"
+	.string "I've been looking for the way out for\n"
+	.string "a while. I don't want to go anywhere.\l"
+	.string "I only want to know that there is one.$"
 
 GalacticHQ_3F_EventScript_PtNpc1::
 	lock
@@ -95,7 +109,20 @@ GalacticHQ_3F_EventScript_PtSign1::
 	end
 
 GalacticHQ_3F_Text_PtSign1:
-	.string "The Team Galactic credo! Everything\n"
-	.string "belongs to Team Galactic!\p"
-	.string "Look beyond the world--space will\n"
-	.string "become Team Galactic’s!$"
+	.string "House rules.\p"
+	.string "1. Nothing is lost. 2. Nothing is given\n"
+	.string "away. 3. Everything is written down.$"
+
+GalacticHQ_3F_Text_CeliaIntro:
+	.string "Celia: In Eterna City I asked\n"
+	.string "you why you came. I've thought\l"
+	.string "about it more than I'd like.\p"
+	.string "Now answer me.$"
+
+GalacticHQ_3F_Text_CeliaDefeat:
+	.string "They follow you because\n"
+	.string "they could leave.$"
+
+GalacticHQ_3F_Text_CeliaAfter:
+	.string "Celia: Such a simple thing,\n"
+	.string "and such an expensive one.$"

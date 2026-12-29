@@ -1,3 +1,7 @@
+## 2.5 · Sinnoh: tercer acto de la historia
+
+Montadas las escenas de la biblioteca de Ciudad Canal a la sede del Team Rocket en Ciudad Rocavelo, según el guion aprobado: la reunión con Serbal, los tres lagos en cualquier orden, la llave que pierde María, el discurso de Óscar, los combates con Juan, Celia y Óscar, y la antena que apagan Manu y María. El Lago Valor ya no se seca ni hay explosión. Las frases de Óscar dependen de si el Team Rocket ha caído en Kanto y en Johto. Vencido Óscar se abre el paso a Ciudad Marina. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
+
 ## 2.5 · Sinnoh: segundo acto de la historia
 
 Montadas las escenas de la Ruta 203 a Ciudad Canal, según el guion aprobado: los tres combates con Israel, la central del Valle Eólico con Aquiles, el Bosque Vetusto con Malta, el edificio de Ciudad Vetusta con Magno, el encuentro con Óscar en el Monte Corona, la maleta de Maya en Ciudad Rocavelo, el Gran Pantano, la poción de Cintia y la antena de Pueblo Caelestis. Los discos de Gigaimpacto y Danza Espada se reciben en la historia y ya no se canjean en el casino. La Poción Secreta de Johto y la de Sinnoh no se estorban. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)

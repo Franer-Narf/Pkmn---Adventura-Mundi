@@ -13,26 +13,10 @@ CanalaveCity_Library_F1_Text_PtNpc1_0:
 	.string "Please keep quiet while you’re on the\n"
 	.string "premises.$"
 
-CanalaveCity_Library_F1_Text_PtNpc1_1:
-	.string "H-hello! This is the Canalave Library.\p"
-	.string "Please keep quiet while you’re on the\n"
-	.string "premises.\p"
-	.string "It certainly wasn’t me who screamed,\p"
-	.string "“Gyaaah!!”\p"
-	.string "or shouted,\p"
-	.string "“Help meee!!”\p"
-	.string "No, really, that wasn’t me screaming!$"
-
 CanalaveCity_Library_F1_EventScript_PtNpc1::
 	lock
 	faceplayer
-	goto_if_set FLAG_SINNOH_LAKE_VALOR_EXPLODED, CanalaveCity_Library_F1_EventScript_PtNpc1_ThatWasntMeScreaming
 	msgbox CanalaveCity_Library_F1_Text_PtNpc1_0, MSGBOX_DEFAULT
-	release
-	end
-
-CanalaveCity_Library_F1_EventScript_PtNpc1_ThatWasntMeScreaming:
-	msgbox CanalaveCity_Library_F1_Text_PtNpc1_1, MSGBOX_DEFAULT
 	release
 	end
 

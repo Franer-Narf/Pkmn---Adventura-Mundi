@@ -35738,3 +35738,210 @@ Level: 24
 
 Croagunk
 Level: 26
+
+=== TRAINER_SINNOH_ROCKET_VALOR_1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Golbat
+Level: 36
+
+Houndour
+Level: 36
+
+=== TRAINER_SINNOH_ROCKET_VALOR_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Glameow
+Level: 36
+
+Croagunk
+Level: 37
+
+=== TRAINER_SINNOH_ROCKET_VALOR_3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Stunky
+Level: 38
+
+=== TRAINER_SINNOH_ROCKET_VERITY_1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Croagunk
+Level: 37
+
+=== TRAINER_SINNOH_ROCKET_VERITY_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Golbat
+Level: 36
+
+Glameow
+Level: 37
+
+=== TRAINER_SINNOH_ROCKET_VERITY_3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Houndour
+Level: 37
+
+Raticate
+Level: 37
+
+=== TRAINER_SINNOH_ROCKET_VERITY_4 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Murkrow
+Level: 38
+
+Stunky
+Level: 38
+
+=== TRAINER_SINNOH_ROCKET_JUAN_LAKE ===
+Name: JUAN
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_JUAN
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Crobat
+Level: 38
+
+Alakazam
+Level: 38
+
+Magneton
+Level: 38
+
+Toxicroak
+Level: 40
+
+=== TRAINER_SINNOH_ROCKET_SARA_LAKE ===
+Name: SARA
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_SARA
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Crobat
+Level: 38
+
+Houndoom
+Level: 38
+
+Gyarados
+Level: 38
+
+Purugly
+Level: 40
+
+=== TRAINER_SINNOH_ROCKET_JUAN_HQ ===
+Name: JUAN
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_JUAN
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Crobat
+Level: 41
+
+Alakazam
+Level: 41
+
+Magnezone
+Level: 41
+
+Toxicroak
+Level: 43
+
+=== TRAINER_SINNOH_ROCKET_CELIA_HQ ===
+Name: CELIA
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_CELIA
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Crobat
+Level: 41
+
+Drapion
+Level: 42
+
+Tangrowth
+Level: 41
+
+Skuntank
+Level: 43
+
+=== TRAINER_SINNOH_ROCKET_OSCAR ===
+Name: ÓSCAR
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_OSCAR
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Honchkrow
+Level: 44
+
+Weavile
+Level: 44
+
+Gyarados
+Level: 44
+
+Houndoom
+Level: 45
+
+Persian
+Level: 46

@@ -480,4 +480,5 @@ SinnohPersistence	lua/SinnohPersistence.lua	fresh	0	required
 SinnohEntry	lua/SinnohEntry.lua	fresh	0	required
 SinnohStory	lua/SinnohStory.lua	fresh	0	required
 SinnohStory2	lua/SinnohStory2.lua	fresh	0	required
+SinnohStory3	lua/SinnohStory3.lua	fresh	0	required
 SinnohMachines	lua/SinnohMachines.lua	fresh	0	required

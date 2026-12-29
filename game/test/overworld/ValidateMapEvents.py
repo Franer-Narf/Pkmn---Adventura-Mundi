@@ -230,6 +230,7 @@ SHARED_STATE_OK = {
     "FLAG_SYS_USE_STRENGTH": "field-move state, cleared on every map load",
     "FLAG_SYS_CTRL_OBJ_DELETE": "script control flag, cleared after use",
     "FLAG_SINNOH_ISLAND_HOST_MET": "the Hoenn Battle Frontier sailor stops mentioning Barry once the player has met him in Sinnoh",
+    "FLAG_DEFEATED_LEADER_GIOVANNI": "Óscar's speech in Veilstone mentions whether Team Rocket has fallen in Kanto; Sinnoh only reads it",
     "FLAG_IS_CHAMPION": "engine link-compatibility bit; story gates use the per-region champion flags",
     "FLAG_KANTO_CHAMPION": "read by the hub and the other regions on purpose",
     "FLAG_JOHTO_CHAMPION": "read by the hub and the other regions on purpose",
