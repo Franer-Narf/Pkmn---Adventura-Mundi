@@ -18551,6 +18551,19 @@
       "border_filepath": "data/layouts/SandgemTown_Lab/border.bin",
       "blockdata_filepath": "data/layouts/SandgemTown_Lab/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FIGHT_AREA_POKEATHLON_LOBBY",
+      "name": "FightArea_Pokeathlon_Lobby_Layout",
+      "width": 23,
+      "height": 15,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokeathlonInterior",
+      "border_filepath": "data/layouts/FightArea_Pokeathlon_Lobby/border.bin",
+      "blockdata_filepath": "data/layouts/FightArea_Pokeathlon_Lobby/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

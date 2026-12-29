@@ -92,7 +92,13 @@ FightArea_FrontierGate_EventScript_PtNpc4_AttendantBattleCastleEnd:
 	end
 
 FightArea_FrontierGate_Text_PtNpc5:
-	.string "Which topic should I explain?$"
+	.string "There are two events here.\p"
+	.string "Block Smash asks for Power, Skill and\n"
+	.string "Stamina.\p"
+	.string "The Snow Descent, for Speed, Skill\n"
+	.string "and Jump.\p"
+	.string "Choose the one that suits your\n"
+	.string "POKéMON, not the one that suits you.$"
 
 FightArea_FrontierGate_EventScript_PtNpc5::
 	msgbox FightArea_FrontierGate_Text_PtNpc5, MSGBOX_NPC

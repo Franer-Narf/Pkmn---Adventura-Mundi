@@ -2,6 +2,68 @@ IronIsland_B2F_Left_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, IronIsland_B2F_Left_OnTransitionSN
 	.byte 0
 
+IronIsland_B2F_Left_OnTransitionSN:
+	setflag FLAG_SINNOH_HIDE_IRON_GRUNT1
+	call_if_not_defeated TRAINER_SINNOH_ROCKET_IRON_1, IronIsland_B2F_Left_EventScript_SNVis_IRON_GRUNTS
+	call IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F
+	end
+
+IronIsland_B2F_Left_EventScript_SNVis_IRON_GRUNTS:
+	goto_if_unset FLAG_SINNOH_RECEIVED_HM_STRENGTH, IronIsland_B2F_Left_EventScript_SNVis_IRON_GRUNTS_End
+	clearflag FLAG_SINNOH_HIDE_IRON_GRUNT1
+IronIsland_B2F_Left_EventScript_SNVis_IRON_GRUNTS_End:
+	return
+
+IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F:
+	setflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
+	goto_if_unset FLAG_SINNOH_RECEIVED_HM_STRENGTH, IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F_End
+	goto_if_set FLAG_SINNOH_RECEIVED_RIOLU_EGG, IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F_End
+	clearflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
+IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F_End:
+	return
+
+@ Riley waits by the stairs and comes running when the player finds the grunts.
+IronIsland_B2F_Left_EventScript_SNIronGrunts::
+	goto_if_set FLAG_SINNOH_HIDE_IRON_GRUNT1, IronIsland_B2F_Left_EventScript_SNIronGrunts_End
+	lockall
+	setvar VAR_TEMP_E, 1
+	setflag FLAG_SINNOH_IRON_RILEY_TEAM
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_SN_IRON_GRUNT1, Common_Movement_ExclamationMark
+	applymovement LOCALID_SN_IRON_GRUNT2, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox IronIsland_B2F_Left_Text_SNG1, MSGBOX_DEFAULT
+	msgbox IronIsland_B2F_Left_Text_SNG2, MSGBOX_DEFAULT
+	closemessage
+	removeobject LOCALID_SN_IRON_RILEY_B2F
+	clearflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
+	setobjectxyperm LOCALID_SN_IRON_RILEY_B2F, 25, 35
+	addobject LOCALID_SN_IRON_RILEY_B2F
+	sn_walktoplayer LOCALID_SN_IRON_RILEY_B2F, SN_SPEED_FAST
+	waitmovement LOCALID_SN_IRON_RILEY_B2F
+	sn_playerface LOCALID_SN_IRON_RILEY_B2F
+	waitmovement 0
+	msgbox IronIsland_B2F_Left_EventScript_SNRiley_Ethics, MSGBOX_DEFAULT
+	call Sinnoh_EventScript_ChooseTeam
+	multi_2_vs_2 TRAINER_SINNOH_ROCKET_IRON_1, IronIsland_B2F_Left_EventScript_SNIronGrunts_DA, TRAINER_SINNOH_ROCKET_IRON_2, IronIsland_B2F_Left_EventScript_SNIronGrunts_DB, PARTNER_RILEY
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Sinnoh_EventScript_WhiteOut
+	settrainerflag TRAINER_SINNOH_ROCKET_IRON_1
+	settrainerflag TRAINER_SINNOH_ROCKET_IRON_2
+	msgbox IronIsland_B2F_Left_EventScript_SNIronGrunts_Post1, MSGBOX_DEFAULT
+	msgbox IronIsland_B2F_Left_EventScript_SNIronGrunts_After, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_SINNOH_HIDE_IRON_GRUNT1
+	removeobject LOCALID_SN_IRON_GRUNT1
+	removeobject LOCALID_SN_IRON_GRUNT2
+	fadescreen FADE_FROM_BLACK
+	sn_playerface LOCALID_SN_IRON_RILEY_B2F
+	waitmovement 0
+	call IronIsland_B2F_Left_EventScript_SNRiley_GiveEgg
+	releaseall
+IronIsland_B2F_Left_EventScript_SNIronGrunts_End:
+	end
+
 IronIsland_B2F_Left_EventScript_Damon::
 	trainerbattle_single TRAINER_SINNOH_ROSE_5, IronIsland_B2F_Left_Text_DamonIntro, IronIsland_B2F_Left_Text_DamonDefeat
 	msgbox IronIsland_B2F_Left_Text_DamonPost, MSGBOX_AUTOCLOSE
@@ -153,42 +215,22 @@ IronIsland_B2F_Left_Text_BrendaPost:
 	.string "And that’s something that can be\p"
 	.string "made stronger anywhere.$"
 
-IronIsland_B2F_Left_OnTransitionSN:
-	call IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F
-	end
-
-IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F:
-	setflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, TRUE, IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F_End
-	goto_if_unset FLAG_SINNOH_RECEIVED_HM_STRENGTH, IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F_End
-	goto_if_set FLAG_SINNOH_RECEIVED_RIOLU_EGG, IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F_End
-	clearflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
-IronIsland_B2F_Left_EventScript_SNVis_IRON_RILEY_B2F_End:
-	return
-
-@ Riley quieto (antes de unirse o esperando para dar el Huevo)
 IronIsland_B2F_Left_EventScript_SNRiley::
 	lock
 	faceplayer
 IronIsland_B2F_Left_EventScript_SNRiley_Main:
 	goto_if_set FLAG_SINNOH_HIDE_IRON_GRUNT1, IronIsland_B2F_Left_EventScript_SNRiley_EggTalk
+	goto_if_set FLAG_SINNOH_IRON_RILEY_TEAM, IronIsland_B2F_Left_EventScript_SNRiley_Heal
+	setflag FLAG_SINNOH_IRON_RILEY_TEAM
 	msgbox IronIsland_B2F_Left_EventScript_SNRiley_Team, MSGBOX_DEFAULT
-	msgbox IronIsland_B2F_Left_EventScript_SNRiley_Decided, MSGBOX_DEFAULT
-	closemessage
-	special HealPlayerParty
-	@ PENDIENTE setfollowernpc LOCALID_SN_IRON_RILEY_B2F, FNPC_ALL_LAND, IronIsland_B2F_Left_EventScript_SNRiley_Heal, PARTNER_RILEY
-	msgbox IronIsland_B2F_Left_EventScript_SNRiley_HealInfo, MSGBOX_DEFAULT
-	release
-	end
+	goto IronIsland_B2F_Left_EventScript_SNRileyHealNow
 IronIsland_B2F_Left_EventScript_SNRiley_EggTalk:
 	call IronIsland_B2F_Left_EventScript_SNRiley_GiveEgg
 	release
 	end
 
-@ Riley como acompañante
-IronIsland_B2F_Left_EventScript_SNRiley_Heal::
-	lock
+@ Riley waits by the stairs.
+IronIsland_B2F_Left_EventScript_SNRiley_Heal:
 	random 5
 	switch VAR_RESULT
 	case 0, IronIsland_B2F_Left_EventScript_SNRileyChat0
@@ -218,73 +260,60 @@ IronIsland_B2F_Left_EventScript_SNRiley_GiveEgg:
 	msgbox IronIsland_B2F_Left_EventScript_SNRiley_Bye, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
-	@ PENDIENTE destroyfollowernpc
 	removeobject LOCALID_SN_IRON_RILEY_B2F
 	setflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
 	fadescreen FADE_FROM_BLACK
 	return
 IronIsland_B2F_Left_EventScript_SNRiley_NoRoom:
 	msgbox IronIsland_B2F_Left_EventScript_SNRiley_NoRoomT, MSGBOX_DEFAULT
-	closemessage
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, FALSE, IronIsland_B2F_Left_EventScript_SNRiley_NoRoomEnd
-	@ deja de seguirnos y espera aquí
-	getplayerxy VAR_0x8004, VAR_0x8005
-	fadescreen FADE_TO_BLACK
-	@ PENDIENTE destroyfollowernpc
-	addvar VAR_0x8004, 1
-	setobjectxyperm LOCALID_SN_IRON_RILEY_B2F, VAR_0x8004, VAR_0x8005
-	clearflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
-	addobject LOCALID_SN_IRON_RILEY_B2F
-	fadescreen FADE_FROM_BLACK
-IronIsland_B2F_Left_EventScript_SNRiley_NoRoomEnd:
 	return
 
 IronIsland_B2F_Left_EventScript_SNRiley_Team:
-	.string "Riley: {PLAYER}, I’m glad to see you\n"
-	.string "here.\p"
-	.string "If you don’t mind, let’s team up. The\n"
-	.string "POKéMON seem to be restless.$"
-
-IronIsland_B2F_Left_EventScript_SNRiley_Decided:
-	.string "{PLAYER} decided to go with Riley!$"
+	.string "Riley: {PLAYER}, I'm glad to see you.\n"
+	.string "The Pokémon are restless today.\p"
+	.string "Let's share the work. You look\n"
+	.string "further in and I'll watch the stairs.\l"
+	.string "If I hear anything odd,\l"
+	.string "I'll come running.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_HealInfo:
-	.string "Riley: If your POKéMON get hurt, I’ll\n"
-	.string "heal them up.$"
+	.string "Riley: Your Pokémon are fine.\n"
+	.string "Come back whenever they need it.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Restless:
-	.string "Riley: What’s going on here, though?\n"
-	.string "The native POKéMON are restless…\p"
-	.string "I don’t like this… Let’s hurry.$"
+	.string "Riley: The Pokémon on this\n"
+	.string "island aren't usually like this.\p"
+	.string "They only hide when somebody\n"
+	.string "has frightened them.\l"
+	.string "Let's not take too long.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Egg:
-	.string "Riley: Thanks. You really helped me out.\p"
-	.string "Listen, I have a POKéMON Egg here.\p"
-	.string "Would you take it with you?$"
+	.string "Riley: Thank you. I couldn't have done\n"
+	.string "it alone, and I don't mind saying so.\p"
+	.string "I've been looking after an Egg.\n"
+	.string "I'd like you to have it.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_GotEgg:
 	.string "{PLAYER} received an Egg from Riley!$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Places:
-	.string "Riley: Thanks!\p"
-	.string "I’d like you to show the POKéMON that’s\n"
-	.string "inside the Egg all sorts\p"
-	.string "of new places.$"
+	.string "Riley: I've only been able to\n"
+	.string "show it a mine and an island.\p"
+	.string "You travel a lot. Let it see the world.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_NoRoomT:
-	.string "Riley: Thank you…\p"
-	.string "But you don’t have room to take\n"
-	.string "another POKéMON.\p"
-	.string "All right, then. I’ll wait here for you.$"
+	.string "Riley: Your team is full,\n"
+	.string "and I'm not going to make you\l"
+	.string "leave anyone behind in a hurry.\p"
+	.string "Take your time.\n"
+	.string "You'll find me by the stairs.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Bye:
-	.string "Riley: Spending time with you was very\n"
-	.string "enjoyable.\p"
-	.string "I intend to test my skills in other\n"
-	.string "places from now on.\p"
-	.string "Let’s meet again! Take care on the way\n"
-	.string "out.$"
+	.string "Riley: I've trained alone for years.\n"
+	.string "Today I've learned more\l"
+	.string "than in all that time.\p"
+	.string "Take care on the way out.\n"
+	.string "I hope that we meet again.$"
 
 IronIsland_B2F_Left_EventScript_SNRileyMeetLow::
 	call IronIsland_B2F_Left_EventScript_SNRileyMeet_Check
@@ -305,20 +334,8 @@ IronIsland_B2F_Left_EventScript_SNRileyMeet_Go:
 IronIsland_B2F_Left_EventScript_SNRileyMeet_Check:
 	goto_if_set FLAG_SINNOH_HIDE_IRON_RILEY_B2F, IronIsland_B2F_Left_EventScript_SNRileyMeet_Stop
 	goto_if_set FLAG_SINNOH_HIDE_IRON_GRUNT1, IronIsland_B2F_Left_EventScript_SNRileyMeet_Stop
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, TRUE, IronIsland_B2F_Left_EventScript_SNRileyGoingBack
+	goto_if_set FLAG_SINNOH_IRON_RILEY_TEAM, IronIsland_B2F_Left_EventScript_SNRileyMeet_Stop
 	return
-IronIsland_B2F_Left_EventScript_SNRileyGoingBack:
-	lockall
-	setvar VAR_TEMP_F, 1
-	msgbox IronIsland_B2F_Left_Text_SNRileyGoingBack, MSGBOX_DEFAULT
-	closemessage
-	@ PENDIENTE destroyfollowernpc
-	setobjectxyperm LOCALID_SN_IRON_RILEY_B2F, 36, 4
-	clearflag FLAG_SINNOH_HIDE_IRON_RILEY_B2F
-	addobject LOCALID_SN_IRON_RILEY_B2F
-	releaseall
-	end
 IronIsland_B2F_Left_EventScript_SNRileyMeet_Stop:
 	setvar VAR_TEMP_F, 1
 	end
@@ -349,33 +366,61 @@ IronIsland_B2F_Left_EventScript_SNRileyChat3:
 	goto IronIsland_B2F_Left_EventScript_SNRileyHealNow
 
 IronIsland_B2F_Left_Text_SNRileyChat0:
-	.string "Riley: Haha, I’d have to agree.\p"
-	.string "People training here would be those\n"
-	.string "with too much time on their hands.$"
+	.string "Riley: Ha, you're right. To train\n"
+	.string "here you need a lot of free time,\l"
+	.string "or a lot to think about.$"
 
 IronIsland_B2F_Left_Text_SNRileyChat1:
-	.string "Riley: This used to be a fairly thriving\n"
-	.string "ore mine once upon a time.\p"
-	.string "I guess the steel ore’s played out.\n"
-	.string "There’s only POKéMON here now.$"
+	.string "Riley: This mine fed half of Canalave.\n"
+	.string "When the iron ran out, people left\l"
+	.string "their tools hanging on the wall.\p"
+	.string "I like to think they\n"
+	.string "meant to come back.$"
 
 IronIsland_B2F_Left_Text_SNRileyChat2:
-	.string "Riley: Have you met Byron? The Leader\n"
-	.string "of Canalave Gym?\p"
-	.string "He’s asked me to become a Gym Leader,\n"
-	.string "but there’s his son Roark\p"
-	.string "to consider as well.$"
+	.string "Riley: Byron, the Canalave Gym Leader,\n"
+	.string "offered me his post.\p"
+	.string "I told him to talk to his son Roark\n"
+	.string "first. There are doors that shouldn't\l"
+	.string "be crossed ahead of others.$"
 
 IronIsland_B2F_Left_Text_SNRileyChat3:
-	.string "Riley: Imagine what it would be like for\n"
-	.string "a Steel-type POKéMON user to\p"
-	.string "battle a Steel type.\p"
-	.string "Would that be like battling yourself, I\n"
-	.string "wonder?\p"
-	.string "I mean, it’s a lot harder to defeat\n"
-	.string "one’s self than anyone else.$"
+	.string "Riley: Steel against Steel.\n"
+	.string "Neither one gives way,\l"
+	.string "and the battle drags on.\p"
+	.string "I've argued with myself like that.\n"
+	.string "The one who finally listens wins.$"
 
-IronIsland_B2F_Left_Text_SNRileyGoingBack:
-	.string "Riley: …Are you going back?\p"
-	.string "I’ll be hanging around here. It would be\n"
-	.string "good if you came back.$"
+IronIsland_B2F_Left_Text_SNG1:
+	.string "Grunt: It says here “loading area”.\n"
+	.string "Nobody said the load would bite.$"
+
+IronIsland_B2F_Left_Text_SNG2:
+	.string "Grunt: The mine is closed,\n"
+	.string "the island is empty and nobody\l"
+	.string "asks questions. It was perfect.\p"
+	.string "Until you came down.$"
+
+IronIsland_B2F_Left_EventScript_SNRiley_Ethics:
+	.string "Riley: I heard the\n"
+	.string "cages from upstairs.\p"
+	.string "I came here for years to be alone.\n"
+	.string "I never thought about who\l"
+	.string "else was hiding down here.\p"
+	.string "Let's do this together, {PLAYER}.$"
+
+IronIsland_B2F_Left_EventScript_SNIronGrunts_DA:
+	.string "And I'd asked for a quiet post.$"
+
+IronIsland_B2F_Left_EventScript_SNIronGrunts_DB:
+	.string "Closed for inventory.$"
+
+IronIsland_B2F_Left_EventScript_SNIronGrunts_Post1:
+	.string "Grunt: We'll open the cages ourselves.\n"
+	.string "They already look at us badly enough.$"
+
+IronIsland_B2F_Left_EventScript_SNIronGrunts_After:
+	.string "Grunt: How do I put\n"
+	.string "this in the report?\p"
+	.string "Grunt: Write “the load has left”.\n"
+	.string "It's true.$"

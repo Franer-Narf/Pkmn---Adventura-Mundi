@@ -25,7 +25,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
       "script": "GalacticHQ_1F_EventScript_Grunt",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_SCIENTIST_M",
@@ -77,7 +77,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GalacticHQ_1F_EventScript_PtNpc1",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SINNOH_SCIENTIST_M",
@@ -103,7 +103,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GalacticHQ_1F_EventScript_PtNpc3",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
@@ -116,7 +116,105 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GalacticHQ_1F_EventScript_PtNpc4",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
+    },
+    {
+      "local_id": "LOCALID_HQ_PLANT",
+      "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
+      "x": 23,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GalacticHQ_1F_EventScript_Plant",
+      "flag": "FLAG_SINNOH_HIDE_HQ_LOOKER"
+    },
+    {
+      "local_id": "LOCALID_SITE_HQ_MEMBER_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 26,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SinnohSites_EventScript_Member1",
+      "flag": "FLAG_SINNOH_HIDE_SITE_MEMBERS"
+    },
+    {
+      "local_id": "LOCALID_SITE_HQ_MEMBER_2",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
+      "x": 28,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SinnohSites_EventScript_Member2",
+      "flag": "FLAG_SINNOH_HIDE_SITE_MEMBERS"
+    },
+    {
+      "local_id": "LOCALID_SITE_HQ_BOSS",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
+      "x": 27,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SinnohSites_EventScript_Boss",
+      "flag": "FLAG_SINNOH_HIDE_SITE_BOSS"
+    },
+    {
+      "local_id": "LOCALID_SITE_HQ_LEADER_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_3",
+      "x": 28,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SinnohSites_EventScript_Leader",
+      "flag": "FLAG_SINNOH_HIDE_SITE_LEADER_1"
+    },
+    {
+      "local_id": "LOCALID_SITE_HQ_LEADER_2",
+      "graphics_id": "OBJ_EVENT_GFX_MAXIE",
+      "x": 33,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SinnohSites_EventScript_Leader",
+      "flag": "FLAG_SINNOH_HIDE_SITE_LEADER_2"
+    },
+    {
+      "local_id": "LOCALID_SITE_HQ_SPOUSE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_B",
+      "x": 33,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SinnohSites_EventScript_Spouse",
+      "flag": "FLAG_SINNOH_HIDE_SITE_SPOUSE"
     }
   ],
   "warp_events": [
@@ -247,7 +345,62 @@
       "dest_warp_id": "11"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "GalacticHQ_1F_EventScript_Plant"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "GalacticHQ_1F_EventScript_Plant"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "GalacticHQ_1F_EventScript_Plant"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "GalacticHQ_1F_EventScript_Plant"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "GalacticHQ_1F_EventScript_Plant"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "GalacticHQ_1F_EventScript_Plant"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

@@ -347,10 +347,16 @@ static bool32 IsLegacyAdventuraStarterEgg(const struct BoxPokemon *stored, enum 
     return GetBoxMonData(&egg, MON_DATA_IS_EGG) && GetBoxMonData(&egg, MON_DATA_MET_LEVEL) == 0;
 }
 
-// The Eevee Egg from Route 103. No other Egg has EVs.
-bool32 IsRivalEgg(const struct BoxPokemon *stored)
+// Eggs that hatch after the same steps whatever is inside: the Eevee Egg from Route 103, the only one with EVs, and
+// the ones from the battles for the four places of Sinnoh, the only ones that count as a fateful encounter.
+bool32 IsFixedStepsEgg(const struct BoxPokemon *stored)
 {
-    return stored->isEgg && HasStarterStats(stored, SPECIES_EEVEE);
+    struct BoxPokemon egg;
+
+    if (!stored->isEgg)
+        return FALSE;
+    egg = *stored;
+    return (GetBoxMonData(&egg, MON_DATA_MODERN_FATEFUL_ENCOUNTER) && !egg.isBadEgg) || HasStarterStats(stored, SPECIES_EEVEE);
 }
 
 void MigrateAdventuraStarterEgg(void)

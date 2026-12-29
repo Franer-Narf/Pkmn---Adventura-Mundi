@@ -2,32 +2,27 @@ Route228_House2_MapScripts::
 	.byte 0
 
 Route228_House2_Text_PtNpc1_0:
-	.string "That Badge… It’s from Sunyshore’s\n"
-	.string "Gym?\p"
-	.string "You’ve been to that port town, then…\p"
-	.string "Would… Would you lend an ear to this\n"
-	.string "old man’s tale?$"
+	.string "That Badge… It's from the\n"
+	.string "Sunyshore Gym, isn't it?\p"
+	.string "Would you listen to an\n"
+	.string "old man for a moment?$"
 
 Route228_House2_Text_PtNpc1_1:
-	.string "No… I shouldn’t burden you with this.\p"
-	.string "My grandson grew up in that city by the\n"
-	.string "sea.\p"
-	.string "Worn down by trying to live up to his\n"
-	.string "parents’ expectations, he found\l"
-	.string "refuge\p"
-	.string "in tinkering with machines.\p"
-	.string "I wonder even now if I should have\n"
-	.string "taken him in and raised him myself.\p"
-	.string "Though I’m not certain if that would\n"
-	.string "have been a good choice or not…\p"
-	.string "I don’t think anyone could say.\p"
-	.string "I’m sorry, I shouldn’t have said any of\n"
-	.string "this to you…$"
+	.string "My grandson grew up in that city,\n"
+	.string "by the sea.\p"
+	.string "His parents expected so\n"
+	.string "much of him that he ended up\l"
+	.string "talking only to his machines.\p"
+	.string "I saw it, and I thought that it\n"
+	.string "wasn't my place to say anything.\p"
+	.string "I still wonder what would have\n"
+	.string "happened if I'd knocked on his door.\p"
+	.string "If you know someone like that,\n"
+	.string "don't wait until you're sure. Knock.$"
 
 Route228_House2_Text_PtNpc1_2:
-	.string "Ah… Pay me no heed, then.\p"
-	.string "I only hoped to unburden myself of\n"
-	.string "some guilt…$"
+	.string "That's all right. It has waited many\n"
+	.string "years. It can wait a little longer.$"
 
 Route228_House2_EventScript_PtNpc1::
 	lock

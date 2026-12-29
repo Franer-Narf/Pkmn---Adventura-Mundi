@@ -7,19 +7,10 @@ CanalaveCity_Library_F2_Text_PtNpc1_0:
 	.string "The ones down here are all too tough\n"
 	.string "for me to understand…$"
 
-CanalaveCity_Library_F2_Text_PtNpc1_1:
-	.string "…$"
-
 CanalaveCity_Library_F2_EventScript_PtNpc1::
 	lock
 	faceplayer
-	goto_if_set FLAG_SINNOH_LAKE_VALOR_EXPLODED_2, CanalaveCity_Library_F2_EventScript_PtNpc1_TremorWasWicked
 	msgbox CanalaveCity_Library_F2_Text_PtNpc1_0, MSGBOX_DEFAULT
-	release
-	end
-
-CanalaveCity_Library_F2_EventScript_PtNpc1_TremorWasWicked:
-	msgbox CanalaveCity_Library_F2_Text_PtNpc1_1, MSGBOX_DEFAULT
 	release
 	end
 

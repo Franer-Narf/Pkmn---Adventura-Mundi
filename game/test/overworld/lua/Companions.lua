@@ -3,6 +3,7 @@
 --
 --   gate      nobody shows up before the Hoenn League
 --   met       Dawn or Lucas come only after the meeting in Rowan's lab, and then all four do
+--   lake      nobody waits at Lake Verity while Team Rocket is there
 --   places    each of the 27 places: the companion stands there with its own palette, talks, the next
 --             meeting is booked 1 to 3 game days ahead, a second talk changes nothing, and leaving
 --             and coming back finds nobody
@@ -277,6 +278,28 @@ scenario("met", function(tag, gender)
     F.check(tag .. ": their first talk ends", play(tag, "B").back, where())
     F.check(tag .. ": and is recorded", state().companion == 4 and state().partner == 0, state().companion)
   end
+end)
+
+-- The Sinnoh story takes the lake for itself while Team Rocket is there: nobody, not even with a gift waiting.
+scenario("lake", function(tag, gender)
+  local p, index
+  for i, q in ipairs(PLACES) do if q[1] == "LakeVerity" then p, index = q, i end end
+  local function story(value, done)
+    runScript({ 0x16, 0x80, 0xA1, value, 0, done and 0x29 or 0x2A, 0x4B, 0x6B, 0x02 }); F.idle(10) -- VAR_SINNOH_STORY, FLAG_SINNOH_LAKE_VERITY_DONE
+  end
+  local function there() setVar(VAR_NEXT_DAY, 20); visit(p); return objectAt(p[4], p[5]) ~= nil end
+  story(30)
+  F.check(tag .. ": someone comes before the occupation", there())
+  story(31)
+  F.check(tag .. ": nobody during it", not there())
+  F.shot(tag)
+  setVar(VAR_STATE, (index & 15) << 4 | 1 << 2); setVar(VAR_EXTRA, (index >> 4) << 2); setFlag(GIFT_WAITING)
+  F.check(tag .. ": not even with a gift", not there())
+  story(31, true)
+  F.check(tag .. ": the gift is there afterward", there())
+  setFlag(GIFT_WAITING, false); setVar(VAR_STATE, 0); setVar(VAR_EXTRA, 0)
+  F.check(tag .. ": and so are the meetings", there())
+  story(0)
 end)
 
 scenario("places", function(tag, gender)

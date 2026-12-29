@@ -4,6 +4,7 @@ PokeathlonDome_Stands_MapScripts::
 
 @ Other Pokémon every time, on the track and among the public.
 PokeathlonDome_Stands_OnTransition:
+	setvar VAR_0x8006, POKEATHLON_HURDLE_DASH
 	callnative Pokeathlon_ScrPickStandsMons
 	end
 

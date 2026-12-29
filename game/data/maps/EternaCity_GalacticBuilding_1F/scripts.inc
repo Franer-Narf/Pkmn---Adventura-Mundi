@@ -1,6 +1,11 @@
 EternaCity_GalacticBuilding_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EternaCity_GalacticBuilding_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, EternaCity_GalacticBuilding_1F_OnFrame
 	.byte 0
+
+EternaCity_GalacticBuilding_1F_OnFrame:
+	map_script_2 VAR_TEMP_E, 1, SinnohSites_EventScript_Arrive
+	.2byte 0
 
 EternaCity_GalacticBuilding_1F_OnTransition:
 	goto_if_lt VAR_SINNOH_STORY, 28, EternaCity_GalacticBuilding_1F_OnTransitionEnd

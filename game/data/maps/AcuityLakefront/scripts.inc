@@ -6,4 +6,4 @@ AcuityLakefront_EventScript_PtSign1::
 	end
 
 AcuityLakefront_Text_PtSign1:
-	.string "LAKE ACUITY ahead$"
+	.string "Lake Acuity ahead$"

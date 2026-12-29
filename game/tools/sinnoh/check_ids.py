@@ -34,7 +34,7 @@ ENGINE = {"include/constants/sinnoh_ids.h", "include/constants/region_flags.h", 
           "include/global.h", "src/event_data.c", "src/battle_setup.c", "src/save.c", "src/load_save.c",
           "include/test/overworld_script.h",
           # La cuarta región y su entrada, CL-5 y CL-6.
-          "include/constants/regions.h", "src/region_switch.c", "src/regional_travel.c", "src/battle_tower.c",
+          "include/constants/regions.h", "src/region_switch.c", "src/regional_travel.c", "src/battle_tower.c", "src/story_progress.c",
           # Los combates de práctica de Maya y León, y los combates a su lado.
           "src/companions.c", "src/battle_partner.c", "data/scripts/companions.inc", "src/trainer_scaling.c", "src/battle_script_commands.c",
           # Lo escribe la compilación a partir de trainers.party.

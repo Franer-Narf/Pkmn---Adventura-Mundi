@@ -3,6 +3,93 @@ FightArea_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, FightArea_OnFrame
 	.byte 0
 
+@ PALMER opens his town when the player comes back from the League. Wherever they arrive, the party takes them
+@ to the gate, and the neighbors make room.
+FightArea_EventScript_PlaceParty:
+	setflag FLAG_SINNOH_HIDE_FA_PARTY
+	setflag FLAG_SINNOH_HIDE_FA_BUCK
+	clearflag FLAG_SINNOH_HIDE_FA_NEIGHBORS
+	goto_if_ne VAR_SINNOH_STORY, 34, Common_EventScript_NopReturn
+	clearflag FLAG_SINNOH_HIDE_FA_PARTY
+	setflag FLAG_SINNOH_HIDE_FA_NEIGHBORS
+	return
+
+FightArea_EventScript_Party::
+	lockall
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_ne VAR_0x8004, 51, FightArea_EventScript_ToParty
+	goto_if_ne VAR_0x8005, 12, FightArea_EventScript_ToParty
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	delay 30
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, FightArea_EventScript_PartyPalmerM
+	call_if_eq VAR_RESULT, FEMALE, FightArea_EventScript_PartyPalmerF
+	msgbox FightArea_Text_PartyBarryLost, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyPalmerFinal, MSGBOX_DEFAULT
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox FightArea_Text_PartyLucas, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyDawn, MSGBOX_DEFAULT
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox FightArea_Text_PartyMaria, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyManu, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyToast, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyArchie, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyMaxie, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	clearflag FLAG_SINNOH_HIDE_FA_BUCK
+	addobject LOCALID_PARTY_BUCK
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	sn_walktoplayer LOCALID_PARTY_BUCK, SN_SPEED_FASTER
+	waitmovement 0
+	sn_playerface LOCALID_PARTY_BUCK
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_PARTY_MAXIE, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox FightArea_Text_PartyBuck, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyMaxieGoes, MSGBOX_DEFAULT
+	msgbox FightArea_Text_PartyPalmerWaits, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SINNOH_STORY, 35
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_PARTY_PALMER
+	removeobject LOCALID_PARTY_BARRY
+	removeobject LOCALID_PARTY_ROWAN
+	removeobject LOCALID_PARTY_LUCAS
+	removeobject LOCALID_PARTY_DAWN
+	removeobject LOCALID_PARTY_MARIA
+	removeobject LOCALID_PARTY_MANU
+	removeobject LOCALID_PARTY_ARCHIE
+	removeobject LOCALID_PARTY_MAXIE
+	removeobject LOCALID_PARTY_BUCK
+	clearflag FLAG_SINNOH_HIDE_FA_NEIGHBORS
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
+
+FightArea_EventScript_ToParty:
+	delay 30
+	msgbox FightArea_Text_PartyMusic, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_FIGHT_AREA, WARP_ID_NONE, 51, 12
+	waitstate
+	releaseall
+	end
+
+FightArea_EventScript_PartyPalmerM:
+	msgbox FightArea_Text_PartyPalmerM, MSGBOX_DEFAULT
+	setvar VAR_RESULT, 2
+	return
+
+FightArea_EventScript_PartyPalmerF:
+	msgbox FightArea_Text_PartyPalmerF, MSGBOX_DEFAULT
+	return
+
 FightArea_EventScript_PtNpc1::
 	msgbox FightArea_Text_PtNpc1, MSGBOX_NPC
 	end
@@ -79,14 +166,13 @@ FightArea_Text_PtNpc8:
 	.string "kind of cool, huh?$"
 
 FightArea_OnTransitionSN:
-	call FightArea_EventScript_SNVis_FA_MULTI
-	call FightArea_EventScript_SNVis_FA_PALMER
-	call FightArea_EventScript_SNVis_FA_BUCK
 	call FightArea_EventScript_PlaceIslandHost
+	call FightArea_EventScript_PlaceParty
 	end
 
 FightArea_OnFrame:
 	map_script_2 VAR_TEMP_D, 1, FightArea_EventScript_IslandWelcome
+	map_script_2 VAR_SINNOH_STORY, 34, FightArea_EventScript_Party
 	.2byte 0
 
 @ PALMER stays by the pier until the player has caught SINNOH_ISLAND_SPECIES of the SINNOH POKéDEX. The
@@ -269,256 +355,6 @@ FightArea_EventScript_SNFisher_After:
 	.string "Well, I’ll tell you. It’s all about the\n"
 	.string "rod and technique!$"
 
-FightArea_EventScript_SNVis_FA_MULTI:
-	setflag FLAG_SINNOH_HIDE_FA_MULTI
-	goto_if_set FLAG_SINNOH_FIGHT_MULTI_DONE, FightArea_EventScript_SNVis_FA_MULTI_End
-	clearflag FLAG_SINNOH_HIDE_FA_MULTI
-FightArea_EventScript_SNVis_FA_MULTI_End:
-	return
-
-FightArea_EventScript_SNVis_FA_PALMER:
-	setflag FLAG_SINNOH_HIDE_FA_PALMER
-	goto FightArea_EventScript_SNVis_FA_PALMER_End
-	clearflag FLAG_SINNOH_HIDE_FA_PALMER
-FightArea_EventScript_SNVis_FA_PALMER_End:
-	return
-
-FightArea_EventScript_SNVis_FA_BUCK:
-	setflag FLAG_SINNOH_HIDE_FA_BUCK
-	goto_if_unset FLAG_SINNOH_FIGHT_MULTI_DONE, FightArea_EventScript_SNVis_FA_BUCK_End
-	goto_if_set FLAG_SINNOH_FA_MET_BUCK, FightArea_EventScript_SNVis_FA_BUCK_End
-	clearflag FLAG_SINNOH_HIDE_FA_BUCK
-FightArea_EventScript_SNVis_FA_BUCK_End:
-	return
-
-FightArea_EventScript_SNMulti::
-	lock
-	faceplayer
-	msgbox FightArea_EventScript_SNMulti_B1, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_B2, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_F1, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_V1, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_B3, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_F2, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_V2, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_B4, MSGBOX_DEFAULT
-	closemessage
-	switch VAR_SINNOH_STARTER_MON
-	case 1, FightArea_EventScript_SNMulti_P1
-	case 2, FightArea_EventScript_SNMulti_P2
-	@ PENDIENTE CL-7: setfollowernpc LOCALID_SN_FIGHTAREA_BARRY, FNPC_ALL_LAND, 0, PARTNER_BARRY_CHIMCHAR
-	goto FightArea_EventScript_SNMulti_Battle
-FightArea_EventScript_SNMulti_P1:
-	@ PENDIENTE CL-7: setfollowernpc LOCALID_SN_FIGHTAREA_BARRY, FNPC_ALL_LAND, 0, PARTNER_BARRY_PIPLUP
-	goto FightArea_EventScript_SNMulti_Battle
-FightArea_EventScript_SNMulti_P2:
-	@ PENDIENTE CL-7: setfollowernpc LOCALID_SN_FIGHTAREA_BARRY, FNPC_ALL_LAND, 0, PARTNER_BARRY_TURTWIG
-FightArea_EventScript_SNMulti_Battle:
-	trainerbattle_two_trainers_sn TRAINER_SINNOH_ANGELINA, FightArea_EventScript_SNMulti_DF, TRAINER_SINNOH_KAI, FightArea_EventScript_SNMulti_DV
-	@ PENDIENTE destroyfollowernpc
-	@ PENDIENTE CL-7: setobjectxyperm LOCALID_SN_FIGHTAREA_BARRY, 49, 10
-	clearflag FLAG_SINNOH_HIDE_FA_MULTI
-	@ PENDIENTE CL-7: addobject LOCALID_SN_FIGHTAREA_BARRY
-	msgbox FightArea_EventScript_SNMulti_F3, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_V3, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_V4, MSGBOX_DEFAULT
-	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject LOCALID_SN_FA_FLINT
-	removeobject LOCALID_SN_FA_VOLKNER
-	fadescreen FADE_FROM_BLACK
-	msgbox FightArea_EventScript_SNMulti_B5, MSGBOX_DEFAULT
-	closemessage
-	playse SE_BANG
-	clearflag FLAG_SINNOH_HIDE_FA_PALMER
-	addobject LOCALID_SN_FA_PALMER
-	msgbox FightArea_EventScript_SNMulti_Thud, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_P0, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_B6, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_P1T, MSGBOX_DEFAULT
-	msgbox FightArea_EventScript_SNMulti_P2T, MSGBOX_DEFAULT
-	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject LOCALID_SN_FA_PALMER
-	setflag FLAG_SINNOH_HIDE_FA_PALMER
-	fadescreen FADE_FROM_BLACK
-	msgbox FightArea_EventScript_SNMulti_B7, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_SINNOH_FIGHT_MULTI_DONE
-	fadescreen FADE_TO_BLACK
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_FIGHTAREA_BARRY
-	setflag FLAG_SINNOH_HIDE_FA_MULTI
-	clearflag FLAG_SINNOH_HIDE_FA_BUCK
-	addobject LOCALID_SN_FA_BUCK
-	fadescreen FADE_FROM_BLACK
-	release
-	end
-
-FightArea_EventScript_SNMulti_Palmer::
-	msgbox FightArea_EventScript_SNMulti_P2T, MSGBOX_NPC
-	end
-
-FightArea_EventScript_SNMulti_Buck::
-	lock
-	faceplayer
-	msgbox FightArea_EventScript_SNMulti_K1, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_SINNOH_FA_MET_BUCK
-	fadescreen FADE_TO_BLACK
-	removeobject LOCALID_SN_FA_BUCK
-	setflag FLAG_SINNOH_HIDE_FA_BUCK
-	fadescreen FADE_FROM_BLACK
-	release
-	end
-
-FightArea_EventScript_SNMulti_B1:
-	.string "BARRY: Oh, hey, {PLAYER}! What took you\n"
-	.string "so long?\p"
-	.string "I’m fining you $100 million!\p"
-	.string "Actually, never mind the fine. Come\n"
-	.string "with me, will ya?$"
-
-FightArea_EventScript_SNMulti_B2:
-	.string "BARRY: {PLAYER}, I tried to get into the\n"
-	.string "Battle Frontier,\p"
-	.string "which happens to be right here.\p"
-	.string "Then these guys came along and got in\n"
-	.string "my face about it.\p"
-	.string "Like, they’re saying they want to test\n"
-	.string "me if I’m good enough and all that.\p"
-	.string "Like, as if I need to prove anything.\n"
-	.string "So, let’s team up.\p"
-	.string "Like we did at the Spear Pillar. Let’s\n"
-	.string "show those guys how good we are!$"
-
-FightArea_EventScript_SNMulti_F1:
-	.string "Flint: Yo, Trainer! It’s been too long,\n"
-	.string "amigo!\p"
-	.string "Now I don’t know what your pal speedy\n"
-	.string "there’s been spouting…\p"
-	.string "But we’re not doing this out of spite\n"
-	.string "or anything bad natured like that.\p"
-	.string "The Battle Frontier behind us is where\n"
-	.string "the best Trainers gather.\p"
-	.string "We’re being kind enough to let you see\n"
-	.string "if you’re up to the challenge!\p"
-	.string "You really ought to be grateful!$"
-
-FightArea_EventScript_SNMulti_V1:
-	.string "Volkner: You only want to go into the\n"
-	.string "Frontier, don’t you?\p"
-	.string "I’m sorry about my friend. He’s off on\n"
-	.string "his own thing…$"
-
-FightArea_EventScript_SNMulti_B3:
-	.string "BARRY: Yeah, that’s what I’m talking\n"
-	.string "about!\p"
-	.string "So there’s an Elite Four and a Gym\n"
-	.string "Leader. We can whoop ’em!$"
-
-FightArea_EventScript_SNMulti_F2:
-	.string "Flint: This situation just cooks! The\n"
-	.string "drama and tension sizzles!\p"
-	.string "Flint, the fiery master of fire\n"
-	.string "POKéMON, is going to put you to the\l"
-	.string "test!\p"
-	.string "Let Flint see how hot your spirit\n"
-	.string "burns!$"
-
-FightArea_EventScript_SNMulti_V2:
-	.string "Volkner: I don’t know how I managed to\n"
-	.string "get myself into this, but…\p"
-	.string "Show me the skills that got you\n"
-	.string "through the POKéMON League!$"
-
-FightArea_EventScript_SNMulti_B4:
-	.string "BARRY: Come on, let’s show them how\n"
-	.string "tough we really are!$"
-
-FightArea_EventScript_SNMulti_DF:
-	.string "Flint: Burned out…$"
-
-FightArea_EventScript_SNMulti_DV:
-	.string "Volkner: Now that was electrifying!$"
-
-FightArea_EventScript_SNMulti_F3:
-	.string "Flint: … …\p"
-	.string "… …\p"
-	.string "… …$"
-
-FightArea_EventScript_SNMulti_V3:
-	.string "Volkner: Hey! Don’t burn out on us! Now\n"
-	.string "you’re just getting in the way.$"
-
-FightArea_EventScript_SNMulti_V4:
-	.string "Volkner: Hahaha! That was a blast!\p"
-	.string "Our combination came up short, but\n"
-	.string "you’re also a lot tougher as well.\p"
-	.string "Promise me we’ll do this again. I’ll see\n"
-	.string "to taking this husk home.$"
-
-FightArea_EventScript_SNMulti_B5:
-	.string "BARRY: See? I got a lot tougher, yeah?\p"
-	.string "OK, I’m off to the Fronti…$"
-
-FightArea_EventScript_SNMulti_Thud:
-	.string "Thud!!$"
-
-FightArea_EventScript_SNMulti_P0:
-	.string "What’s this all about?!$"
-
-FightArea_EventScript_SNMulti_B6:
-	.string "BARRY: What the…\p"
-	.string "…Daddy?!$"
-
-FightArea_EventScript_SNMulti_P1T:
-	.string "Palmer: Huh? Ah!\p"
-	.string "If it isn’t BARRY! You’ve grown all\n"
-	.string "sturdy!\p"
-	.string "And {PLAYER}, too! I haven’t seen you in\n"
-	.string "a long time, either!$"
-
-FightArea_EventScript_SNMulti_P2T:
-	.string "BARRY, your mother told me you’d gone\n"
-	.string "off to the Battle Zone.\p"
-	.string "So I had to come running looking for\n"
-	.string "you.\p"
-	.string "So, are you two going to take the\n"
-	.string "Battle Frontier challenge?\p"
-	.string "The Frontier has five facilities that\n"
-	.string "are all dedicated to battling.\p"
-	.string "Each one has a unique set of rules, so\n"
-	.string "they’re all different.\p"
-	.string "Of course, you have to be good to win\n"
-	.string "at any of them.\p"
-	.string "Anyway, I’m satisfied to see that\n"
-	.string "you’re both doing well.\p"
-	.string "I’ll go back to my usual place in the\n"
-	.string "Battle Tower.\p"
-	.string "I’ll be looking forward to your\n"
-	.string "challenge.$"
-
-FightArea_EventScript_SNMulti_B7:
-	.string "BARRY: My dad is cool, huh? I mean, when\n"
-	.string "it gets right down to it.\p"
-	.string "You think so too, right?\p"
-	.string "He’s a Frontier Brain, after all. He’s\n"
-	.string "the Tower Tycoon!\p"
-	.string "I want to be cool like my dad!\p"
-	.string "{PLAYER}, that’s the one reason I\n"
-	.string "decided to become a Trainer!$"
-
-FightArea_EventScript_SNMulti_K1:
-	.string "Hey, hey. I just watched you two\n"
-	.string "battle.\p"
-	.string "You’re something special, aren’t you?\n"
-	.string "Beating an Elite Four like that.\p"
-	.string "Oh, right, howdy. The name’s Buck.\p"
-	.string "I’m usually training at the Survival\n"
-	.string "Area or Stark Mountain.\p"
-	.string "You should come up there. You’ll get\n"
-	.string "toughened up for sure!$"
-
 FightArea_Text_IslandDone:
 	.string "Palmer: {STR_VAR_1} species.\n"
 	.string "Now you can say you know the island.\p"
@@ -630,3 +466,76 @@ FightArea_Text_IslandPalmerFerry:
 	.string "Palmer: The sailor on the pier can\n"
 	.string "take you to Sandgem Town. From here\l"
 	.string "on, the sea is no longer an excuse.$"
+
+FightArea_Text_PartyMusic:
+	.string "There's music by the gate\n"
+	.string "of the town. Everyone seems\l"
+	.string "to be waiting for somebody.$"
+
+FightArea_Text_PartyPalmerM:
+	.string "Palmer: I went to Hoenn to look for\n"
+	.string "rivals, and I came back with a friend\l"
+	.string "for my son. What a happy surprise!$"
+
+FightArea_Text_PartyPalmerF:
+	.string "Palmer: I went to Hoenn to look for\n"
+	.string "rivals, and I came back with a friend\l"
+	.string "for my son. What a happy surprise!$"
+
+FightArea_Text_PartyBarryLost:
+	.string "Barry: I challenged him. And I lost.$"
+
+FightArea_Text_PartyPalmerFinal:
+	.string "Palmer: He lost looking at me\n"
+	.string "and not at the score. I'd been\l"
+	.string "waiting for that battle for years.$"
+
+FightArea_Text_PartyLucas:
+	.string "Lucas: The professor let\n"
+	.string "me choose the next route.\l"
+	.string "It took me three days.$"
+
+FightArea_Text_PartyDawn:
+	.string "Dawn: And I didn't say a word in all\n"
+	.string "three. It was harder than any battle.$"
+
+FightArea_Text_PartyMaria:
+	.string "María: We told Looker everything we\n"
+	.string "knew, and Palmer offered us a job.\p"
+	.string "I keep the accounts of the\n"
+	.string "Pokéathlon. These ones add up.$"
+
+FightArea_Text_PartyManu:
+	.string "Manu: A Trainer from Eterna\n"
+	.string "City recognized me yesterday.\l"
+	.string "She asked me to look after\l"
+	.string "her Buneary for a while.\p"
+	.string "I didn't know what to say.$"
+
+FightArea_Text_PartyToast:
+	.string "Archie raises his glass.$"
+
+FightArea_Text_PartyArchie:
+	.string "Archie: To the one who stopped us.$"
+
+FightArea_Text_PartyMaxie:
+	.string "Maxie: And to having lived long\n"
+	.string "enough to be thankful for it.$"
+
+FightArea_Text_PartyBuck:
+	.string "Buck: Stark Mountain… is shaking.\p"
+	.string "There are Team Rocket\n"
+	.string "uniforms at the entrance.\l"
+	.string "I counted five and stopped counting.$"
+
+FightArea_Text_PartyMaxieGoes:
+	.string "Maxie: A volcano.\n"
+	.string "It had to be a volcano.\p"
+	.string "Archie and I are going on ahead.\n"
+	.string "We'll wait for you at the\l"
+	.string "door of the mountain.$"
+
+FightArea_Text_PartyPalmerWaits:
+	.string "Palmer: It's to the north.\n"
+	.string "Take Route 225 and don't stop.\l"
+	.string "The party can wait.$"

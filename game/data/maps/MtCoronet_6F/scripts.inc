@@ -7,16 +7,16 @@ MtCoronet_6F_EventScript_Grunt::
 	end
 
 MtCoronet_6F_Text_GruntIntro:
-	.string "You’ve worked so hard to get here. You\n"
-	.string "should be proud of yourself!\p"
-	.string "And now, I’ll send you packing home\n"
-	.string "with only that happy thought!$"
+	.string "You've come all the way up here,\n"
+	.string "and I respect that.\p"
+	.string "I still have to stop you.$"
 
 MtCoronet_6F_Text_GruntDefeat:
-	.string "Wh-- How dare you! That’s how you\n"
-	.string "respond to my generosity?$"
+	.string "I've done my duty.\n"
+	.string "Nobody can say that I haven't.$"
 
 MtCoronet_6F_Text_GruntPost:
-	.string "We couldn’t stop you… We’ll be\n"
-	.string "discarded as useless…\p"
-	.string "Our boss is ruthless that way…$"
+	.string "There's nothing behind me.\n"
+	.string "Go on, look.\p"
+	.string "I've spent months\n"
+	.string "guarding an empty room.$"

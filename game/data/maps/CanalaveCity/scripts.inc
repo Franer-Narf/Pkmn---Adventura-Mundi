@@ -46,7 +46,7 @@ CanalaveCity_EventScript_BarryLeaves:
 CanalaveCity_EventScript_PtNpc1::
 	lock
 	faceplayer
-	call CanalaveCity_EventScript_SNExploded
+	call CanalaveCity_EventScript_LakesTaken
 	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_PtNpc1_SNVar0
 	msgbox CanalaveCity_Text_PtNpc1, MSGBOX_DEFAULT
 	release
@@ -64,7 +64,7 @@ CanalaveCity_Text_PtNpc1:
 CanalaveCity_EventScript_PtNpc2::
 	lock
 	faceplayer
-	call CanalaveCity_EventScript_SNExploded
+	call CanalaveCity_EventScript_LakesTaken
 	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_PtNpc2_SNVar0
 	msgbox CanalaveCity_Text_PtNpc2, MSGBOX_DEFAULT
 	release
@@ -81,7 +81,7 @@ CanalaveCity_Text_PtNpc2:
 CanalaveCity_EventScript_PtNpc3::
 	lock
 	faceplayer
-	call CanalaveCity_EventScript_SNExploded
+	call CanalaveCity_EventScript_LakesTaken
 	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_PtNpc3_SNVar0
 	goto_if_unset FLAG_SINNOH_CANAL_BARRY_DONE, CanalaveCity_EventScript_PtNpc3_SNVar1
 CanalaveCity_EventScript_PtNpc3_Base:
@@ -107,7 +107,7 @@ CanalaveCity_Text_PtNpc3:
 CanalaveCity_EventScript_PtNpc4::
 	lock
 	faceplayer
-	call CanalaveCity_EventScript_SNExploded
+	call CanalaveCity_EventScript_LakesTaken
 	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_PtNpc4_SNVar0
 	msgbox CanalaveCity_Text_PtNpc4, MSGBOX_DEFAULT
 	release
@@ -118,14 +118,14 @@ CanalaveCity_EventScript_PtNpc4_SNVar0:
 	end
 
 CanalaveCity_Text_PtNpc4:
-	.string "I'm going to study at the library.\p"
-	.string "I've taken an interest in the subject\n"
-	.string "of time and space.$"
+	.string "I'm going to study at the library.\n"
+	.string "They have a whole shelf on how\l"
+	.string "Pokémon choose where to live.$"
 
 CanalaveCity_EventScript_PtNpc5::
 	lock
 	faceplayer
-	call CanalaveCity_EventScript_SNExploded
+	call CanalaveCity_EventScript_LakesTaken
 	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_PtNpc5_SNVar0
 	msgbox CanalaveCity_Text_PtNpc5, MSGBOX_DEFAULT
 	release
@@ -192,19 +192,10 @@ CanalaveCity_Text_SailorAllAboard:
 CanalaveCity_Text_PtNpc6_0:
 	.string "PSYDUCK: Gua?$"
 
-CanalaveCity_Text_PtNpc6_1:
-	.string "PSYDUCK: Gua! Gua! Gwa? Guaa!\n"
-	.string "Guuagwa?!$"
-
 CanalaveCity_EventScript_PtNpc6::
 	lock
 	faceplayer
-	goto_if_set FLAG_SINNOH_LAKE_VALOR_EXPLODED_4, CanalaveCity_EventScript_PtNpc6_PsyduckCryGuaagwa
 	msgbox CanalaveCity_Text_PtNpc6_0, MSGBOX_DEFAULT
-	goto CanalaveCity_EventScript_PtNpc6_NPCEnd
-
-CanalaveCity_EventScript_PtNpc6_PsyduckCryGuaagwa:
-	msgbox CanalaveCity_Text_PtNpc6_1, MSGBOX_DEFAULT
 	goto CanalaveCity_EventScript_PtNpc6_NPCEnd
 
 CanalaveCity_EventScript_PtNpc6_NPCEnd:
@@ -335,30 +326,40 @@ CanalaveCity_Text_SNComeSailWithMe:
 	.string "I’ve regained my spirit as a Sailor!\n"
 	.string "Come sail with me later!$"
 
-CanalaveCity_EventScript_SNExploded::
+CanalaveCity_EventScript_LakesTaken::
 	setvar VAR_RESULT, FALSE
-	goto_if_ne VAR_SINNOH_STORY, 31, CanalaveCity_EventScript_SNExplodedEnd
-	goto_if_set FLAG_SINNOH_RECEIVED_GALACTIC_KEY, CanalaveCity_EventScript_SNExplodedEnd
+	goto_if_ne VAR_SINNOH_STORY, 31, CanalaveCity_EventScript_LakesTakenEnd
+	goto_if_set FLAG_SINNOH_KEY_GALACTIC_KEY, CanalaveCity_EventScript_LakesTakenEnd
 	setvar VAR_RESULT, TRUE
-CanalaveCity_EventScript_SNExplodedEnd:
+CanalaveCity_EventScript_LakesTakenEnd:
 	return
 
 CanalaveCity_EventScript_PtNpc1_Text_SNVar0:
-	.string "…$"
+	.string "Three trucks crossed the bridge\n"
+	.string "without plates. The last one\l"
+	.string "was moving from the inside.$"
 
 CanalaveCity_EventScript_PtNpc2_Text_SNVar0:
-	.string "…$"
+	.string "My Psyduck hasn't let go of my leg\n"
+	.string "since this morning. It must have\l"
+	.string "heard something that I can't.$"
 
 CanalaveCity_EventScript_PtNpc4_Text_SNVar0:
-	.string "…$"
+	.string "A boy came out of the library without\n"
+	.string "touching the steps. He didn't even\l"
+	.string "say sorry, and he always does.$"
 
 CanalaveCity_EventScript_PtNpc5_Text_SNVar0:
-	.string "…$"
+	.string "Byron has closed the mine and\n"
+	.string "sent everybody to watch the port.\l"
+	.string "He doesn't raise his voice\l"
+	.string "when he's truly worried.$"
 
 CanalaveCity_EventScript_PtNpc3_Text_SNVar0:
-	.string "Did you feel that tremor?\n"
-	.string "The water in the canal\l"
-	.string "went out and came back in.$"
+	.string "They asked me to raise the\n"
+	.string "bridge for some trucks.\l"
+	.string "I took a long time to do it. It's\l"
+	.string "the only thing that occurred to me.$"
 
 CanalaveCity_EventScript_PtNpc3_Text_SNVar1:
 	.string "There's a boy on the bridge who has\n"

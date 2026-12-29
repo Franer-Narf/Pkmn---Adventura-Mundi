@@ -66,11 +66,11 @@ Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de ar
 | CL-4 | Hecho. Las siete zonas de Sinnoh, 367 mapas, con sus árboles de bayas, los obstáculos que se quitan y los textos en los dos idiomas. Se recorren en el emulador con `SinnohWalk.lua`. Faltan los Pokémon salvajes, que llegan con CX-11 | CL-2 y CL-3 |
 | CL-5 | Hecho. Cuarta región en el código: viajes, 18 centros, medallas, tarjeta de entrenador, Tránsito Mundial y PokéNav (5.5). El mapa de la región y Vuelo son de CX-15, la copa es de CX-16 y el Diario llega con CL-7 | CL-4 |
 | CL-6 | Hecho, con diálogos provisionales hasta que llegue el guion. Entrada: Torre Batalla, Israel, barcos y misión de la isla de 30 especies (6.3) | CL-5 |
-| CL-7 | En curso. Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5). Hechos el primer acto, de la Torre Batalla a la salida de Ciudad Jubileo, y el segundo, de la Ruta 203 a Ciudad Canal | Guion aprobado y mapas |
-| CL-8 | Batallas por las instalaciones (4) y ayuda del cónyuge (3.6) | CL-7 |
-| CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
+| CL-7 | Hecho. Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5). Hechos el primer acto, de la Torre Batalla a la salida de Ciudad Jubileo, el segundo, de la Ruta 203 a Ciudad Canal, el tercero, de la biblioteca a la sede de Ciudad Rocavelo, y el cuarto, de la Liga a la Montaña Dura. El Diario de Historia ya incluye Sinnoh | Guion aprobado y mapas |
+| CL-8 | Hecho. Batallas por las instalaciones (4), llamadas de Aqua y Magma, ayuda del cónyuge (3.6) y revancha semanal con Israel en Puerto Gresca | CL-7 |
+| CL-9 | Hecho. Pokéathlon de la Zona de Combate, con Rompelosas y Descenso Nevado (7.9) | Franer eligió las pruebas el 29 de diciembre de 2026 |
 | CL-10 | Campaña automática de Sinnoh y revisión final | Todo lo anterior |
-| CL-11 | Pedido por Franer el 28 de diciembre de 2026. Revisión de los sprites de todo el juego con la 2.5 completa, antes de publicarla: personajes, Pokémon, árboles de bayas, objetos y menús, en las cuatro regiones y en Regio. **Edificios (Franer, 29 de diciembre de 2026):** cambiar todo el rosa de los edificios por colores más naturales, en todo el juego: Hoenn, Kanto, Johto y Sinnoh. Se compara con la v2.4, porque el fallo de las bayas venía de una paleta elegida por posición (`6584d05d`) | Todo lo anterior, también lo de Codex |
+| CL-11 | Pedido por Franer el 28 de diciembre de 2026. Revisión de los sprites de todo el juego con la 2.5 completa, antes de publicarla: personajes, Pokémon, árboles de bayas, objetos y menús, en las cuatro regiones y en Regio. **Diseños de personajes (Franer, 29 de diciembre de 2026):** se rehacen con estilo Pokémon en la rama `disenos-2.5`, Juan y Celia incluidos. Mientras tanto, los aliados salen de espaldas con un dibujo provisional. **Edificios (Franer, 29 de diciembre de 2026):** cambiar todo el rosa de los edificios por colores más naturales, en todo el juego: Hoenn, Kanto, Johto y Sinnoh. Se compara con la v2.4, porque el fallo de las bayas venía de una paleta elegida por posición (`6584d05d`) | Todo lo anterior, también lo de Codex |
 
 ### Codex, ola 1. Se puede empezar ya
 
@@ -257,7 +257,8 @@ CL-5 ya está hecho, así que se puede empezar en cuanto se cierre la 3A. Antes 
 - La base trae el dibujo y la tabla del mapa: `graphics/pokenav/region_map/map.*` y `src/data/region_map/region_map_layout.h`. Se añaden con nombre propio, `map_sinnoh.*` y `region_map_layout_sinnoh.h`. Los de Hoenn no se pisan.
 - En `src/region_map.c` hace falta un tipo `REGION_MAP_SINNOH`, su dibujo, `GetRegionMapType` y la búsqueda de secciones. La Zona de Batalla entra en el mismo mapa.
 - Las casillas de cada lugar van en `region_map_sections.json`. Ahora todas las de Sinnoh miden cero. Los títulos usan los nombres que ya están puestos.
-- **Vuelo:** cada ciudad necesita una marca de visitada, y el banco de Sinnoh no las trae. Se anota en «Peticiones a Claude» la lista exacta y se sigue con lo demás. Claude las crea, porque ese archivo está reservado. Solo se vuela dentro de la región donde está el jugador, como en las otras tres, y hace falta la medalla que ya pide `src/field_move.c`.
+- **Diario:** `RegionMap_SetDestination` ya admite las secciones de Sinnoh. En cuanto exista `region_map_layout_sinnoh.h`, con la tabla `sRegionMapSections_Sinnoh`, `test/overworld/story-progress/run.py` exige que cada destino del Diario esté una vez en el mapa. En `src/story_destination_map.c` falta el título de `REGION_MAP_SINNOH`.
+- **Vuelo:** las marcas de visitado ya están hechas. `src/sinnoh_fly.c` tiene los 18 destinos con su sección, su marca y la casilla donde se aterriza, y marca cada uno al llegar al aire libre. En `src/region_map.c` se usan `SinnohFly_IsDestination`, `SinnohFly_IsVisited` y `SinnohFly_GetHealLocation`, sin tabla propia. En la Liga se aterriza en la entrada sur, ante el primer Centro Pokémon. «Toggle Fly Flags», en el menú de depuración, las pone todas. `test/sinnoh_fly.c` y `SinnohFly.lua` lo vigilan. Solo se vuela dentro de la región donde está el jugador, como en las otras tres, y hace falta la medalla que ya pide `src/field_move.c`.
 - **Revanchas:** se siguen las reglas de `src/vs_seeker.c` para Kanto, con las medallas de Sinnoh. Si una revancha necesita guardar algo nuevo, se anota y no se inventa sitio.
 
 **Detalles de CX-16**
@@ -328,17 +329,20 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CL-5 y CL-6 | «CL-5 y CL-6» en `sinnoh-2.5` | ROM EN y ES, `validate-host.py`, 71 pruebas C de regiones, centros, viajes, movimientos de campo y guardado. `SinnohEntry.lua` 25 de 25 en las dos ROM. `SinnohWalk.lua` completo, con la Liga y todas las puertas, en cuatro partes (`PW_WALK_PART=1/4`) | Mapa de la región y Vuelo (CX-15), Diario (CL-7) y sitio definitivo de los diálogos | No hace falta | Se pasa por debajo de los puentes estrechos para bici de las rutas 212, 227 y 228, que en la base cortaban el paso a pie. `make check` se divide en dos partes con `TEST_PART` |
 | CL-7, primer acto | «Primer acto de Sinnoh» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohEntry.lua` 27 de 27 y `SinnohStory.lua` 26 de 26 en las dos ROM, ganando y perdiendo, con León y con Maya. `SinnohWalk.lua` 393 de 393 | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar | No hace falta | Los búferes de `sn_walkto` ya se pueden reutilizar dentro de una escena: los recorridos terminados se apartan antes de escribir |
 | CL-7, segundo acto | «Segundo acto de Sinnoh» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohStory2.lua` completo en las dos ROM, con los tres iniciales, ganando y perdiendo, y con León y con Maya. `SinnohEntry.lua`, `SinnohStory.lua` y `SinnohWalk.lua` siguen pasando | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar. Israel, León, Maya, Aquiles y Magno usan un retrato provisional en combate (CL-11) | No hace falta | Johto y Sinnoh dan cada una su Poción Secreta: ya no se estorban. `MSGBOX` y combates dobles comparten `Sinnoh_EventScript_ChooseTeam` |
+| CL-7, tercer acto | «Tercer acto de Sinnoh» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohStory3.lua` completo en las dos ROM: los lagos en dos órdenes, las cuatro versiones del discurso, las dos respuestas a Óscar, ganando y perdiendo. Las pruebas de los actos anteriores y `SinnohWalk.lua` siguen pasando | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar | No hace falta | Corregidas tres baldosas que tapaban a los personajes en la sede, el Monte Corona nevado y las Rutas 214 y 229. Quien cambie `LakeVerity` tiene que contar con el Team Rocket mientras el valor sea 31 y falte `FLAG_SINNOH_LAKE_VERITY_DONE` |
+| CL-7, cuarto acto y Diario | «Cuarto acto de Sinnoh y Diario» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohStory4.lua` completo en las dos ROM: los tres equipos de Israel, Sémola, Cintia ganando, perdiendo y en la revancha, la fiesta, y la Montaña Dura sin cónyuge, con cónyuge y con Maya. `SinnohJournal.lua` abre el Diario en cinco momentos y `story-progress/run.py` comprueba sus 45 pasos. Las pruebas de los actos anteriores y `SinnohWalk.lua` siguen pasando | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar. Cintia y Bulgur usan un retrato provisional en combate (CL-11). El Diario marcará el destino en el mapa cuando llegue el de CX-15 | No hace falta | El Pokémon que sigue al jugador ya no corta el camino a los personajes de una escena. No queda ningún texto de Sinnoh sin traducir |
+| CL-8 | «Batallas por las instalaciones de Sinnoh» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohSites.lua` completo en las dos ROM: los cuatro lugares en solitario, con aliado y con cónyuge, ganando y perdiendo, las tres curas, las ocho llamadas, el paso de los días y tres semanas con Israel. `SinnohFriends.lua`: Maiza y Quinoa, también al perder y con el equipo completo. `test/sinnoh_sites.c`: 700 días seguidos con los porcentajes pedidos, 150 Huevos y los 1.000 pasos exactos | Los combates de la prueba se dan por acabados. Dificultad sin comprobar en partida | No hace falta | El paso de los días se resuelve al cargar cualquier mapa: las pruebas que avancen el tiempo con el valor de la historia en 40 verán cambiar `VAR_SINNOH_SITE_*` |
 | CX-13 | `91e97c74` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 98 cambios y 3.542 posiciones cotejadas por ROM. AuditPokedex 475/475 y límite IV EN/ES. VerifyPrivateIsland, mGBA 8/8 en C (36 días) y 14/14 en campo EN, incluidos iniciales, Stunky, Glameow y Cherubi. Recompilado con 004fcf0b. | Campaña sin comprobar. El enlace de todos los tests supera 32 MiB. Para la prueba dirigida se enlazaron test/private_island.c y los tres test_runner*.c. | repasado | ROM EN/ES 25079680/25131744 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-14 | `a0acec5b` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN y ES 105/105 cada una (antes y después de la Liga, nivel, huida, derrota, captura y reentrada). Cría Manaphy + Ditto → Phione 2/2 EN. Ala Lunar una vez tras el primer encuentro. Pokédex 475/475 obligatorios y 11 opcionales, tope de generación y descripción en ambas ROM. Guiones, accesibilidad, visibilidad y anchos sin fallos nuevos | Partidas de prueba con acceso preparado. Campaña completa sin comprobar. Heatran conserva la despedida de Montaña Dura | repasado | ROM EN/ES 25245980/25298044 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-25 | `210afd05` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 1.537 filas en objetos.tsv, 1.482 cotejadas con vía presente. 26 sustituciones ya en los mapas, 713 posiciones de tienda por ROM y 112 fichas de árboles. mGBA 28/28 EN y 58/58 ES con avance simulado de la marca diaria hasta obtener ambos fósiles y restaurarlos, huevo de Quinoa con equipo lleno y con hueco, Piedra de Ruta 208 y captura de Spiritomb tras la Liga | 23 MT sin movimiento, 5 filas de mapas omitidos, 21 entregas ausentes y 6 de CL-7. Cotejo de datos salvo las cuatro vías jugadas con requisitos preparados | repasado | ROM EN/ES 25245980/25298044 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-26 | `0bb639ca` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. [combates.tsv](sinnoh/combates.tsv). 1.416 combates por guion EN, 472 a cada nivel (10, 50, 100). Nombre, clase, dibujo y equipo en memoria, crecimiento y límites sin discrepancias. 1.043 miembros de partida válidos, 472 capturas locales con 59 retratos. ES 472 nombres y clases, 58 combates representativos | Prueba de integración acelerada. A nivel 50 se redujeron PS rivales y se reforzó al jugador para terminar con ataques. A 10 y 100 y en ES se indicó victoria al llegar al menú y se comprobó el retorno al mapa. No mide la dificultad de un combate normal | repasado | ROM EN/ES 25245980/25298044 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-17A | `3ff696bb` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 125 tablas, 61 rotaciones, Pokédex 475/475 por ROM y seis opcionales en AuditLegends. mGBA EN y ES 20/20 por idioma (467 pasos de Surf, 90 de bici y dos subidas por Cascada) y 23/23 por idioma (corte, roca, baya, entrenador, guardar, reiniciar y continuar). Bancos de obstáculos, bayas y entrenadores de Hoenn idénticos. Fallaron las cinco pruebas al alterar por separado Manaphy en las dos auditorías, un nivel, el destino de Cascada y el bit del entrenador | Los niveles de las fichas se comparan por especie y método, no por probabilidad individual. Mapa regional, centros y campaña completa fuera de este bloque | repasado | ROM EN/ES 25245980/25298044 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-28 | `a1b8eb8d` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Verificación de la implementación de Claude en 43f6d604 (CL-7). mGBA EN y ES 20/20 por idioma a partir de SinnohStory, entrada, escena, elección de Chimchar, diálogo de los dos ayudantes y ambas salidas a Pueblo Arena (9,9). En ES se repitió la interacción con el ayudante que camina. Se conservan los índices previos. Guiones, puertas, paletas, accesibilidad y anchos correctos | Mapa y guiones propios. Reutiliza los tilesets de interior y laboratorio disponibles. No se modificó el laboratorio de Hoenn | por repasar | ROM EN/ES 25325296/25374280 B, EWRAM 242060 B, IWRAM 28228 B. Guardado sin cambios |
-| CX-27 | `e36eacf1` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. [dibujos.tsv](sinnoh/dibujos.tsv) recoge 368 mapas de Sinnoh y 9 controles de 2.4. Cotejo de 178 recursos de personajes y paletas y 10 imágenes de puertas con 762efac5. En mGBA EN, 1.183 tomas por horario, 4.670 etiquetas de paleta de Sinnoh coincidentes con la ROM, incluidos los 112 árboles de bayas. En la revisión final de los cambios, 26/26 de día, 26/26 de noche y 12/12 de recogida y regreso por idioma. Accesibilidad 3.391/3.391, puertas, paletas, guiones y aterrizajes sin hallazgos nuevos | Primera pasada con entradas preparadas. Las referencias pNNNN son sufijos de capturas locales. Se conservan colisiones, alturas y marcas. Nueve casillas ocupadas de las rutas 210 y 214 pasan de hierba larga a hierba normal. Queda la revisión general de CL-11 | por repasar | ROM EN/ES 25325296/25374280 B, EWRAM 242060 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-28 | `a1b8eb8d` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Verificación de la implementación de Claude en 43f6d604 (CL-7). mGBA EN y ES 20/20 por idioma a partir de SinnohStory, entrada, escena, elección de Chimchar, diálogo de los dos ayudantes y ambas salidas a Pueblo Arena (9,9). En ES se repitió la interacción con el ayudante que camina. Se conservan los índices previos. Guiones, puertas, paletas, accesibilidad y anchos correctos | Mapa y guiones propios. Reutiliza los tilesets de interior y laboratorio disponibles. No se modificó el laboratorio de Hoenn | repasado | ROM EN/ES 25325296/25374280 B, EWRAM 242060 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-27 | `e36eacf1` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. [dibujos.tsv](sinnoh/dibujos.tsv) recoge 368 mapas de Sinnoh y 9 controles de 2.4. Cotejo de 178 recursos de personajes y paletas y 10 imágenes de puertas con 762efac5. En mGBA EN, 1.183 tomas por horario, 4.670 etiquetas de paleta de Sinnoh coincidentes con la ROM, incluidos los 112 árboles de bayas. En la revisión final de los cambios, 26/26 de día, 26/26 de noche y 12/12 de recogida y regreso por idioma. Accesibilidad 3.391/3.391, puertas, paletas, guiones y aterrizajes sin hallazgos nuevos | Primera pasada con entradas preparadas. Las referencias pNNNN son sufijos de capturas locales. Se conservan colisiones, alturas y marcas. Nueve casillas ocupadas de las rutas 210 y 214 pasan de hierba larga a hierba normal. Queda la revisión general de CL-11 | repasado | ROM EN/ES 25325296/25374280 B, EWRAM 242060 B, IWRAM 28228 B. Guardado sin cambios |
 
 ## 7. Peticiones a Claude
 
-**CX-27 para CL-11.** Al andar por la hierba larga (0x015) apenas asoma la gorra del jugador. Se reproduce en las rutas 210 sur, 214 y 229 y en la Ruta 119 de Hoenn. En mGBA, capturas locales Walk27 de cada ruta antes y después de un paso, 14/14 comprobaciones de entrada y marcha. Revisar la superposición de la hierba y las prioridades de los sprites en `SetObjectEventSpriteOamTableForLongGrass`. Las correcciones locales dejan visibles los objetos y entrenadores fijos. El tratamiento común del jugador sigue sin cambios.
+**CX-27 para CL-11.** Al andar por la hierba larga (0x015) apenas asoma la gorra del jugador. Se reproduce en las rutas 210 sur, 214 y 229 y en la Ruta 119 de Hoenn. En mGBA, capturas locales Walk27 de cada ruta antes y después de un paso, 14/14 comprobaciones de entrada y marcha. Revisar la superposición de la hierba y las prioridades de los sprites en `SetObjectEventSpriteOamTableForLongGrass`. Las correcciones locales dejan visibles los objetos y entrenadores fijos. Resuelto por Claude: `sOamTable_16x32_3`, `_4` y sus equivalentes de 32x32 tapan solo los 8 píxeles de abajo, para el jugador, los personajes y los Pokémon acompañantes, en todas las regiones.
 
 **CX-17A.** Resuelta. El control general de estado cruzado ya trata a Sinnoh como región propia. Doce de las trece referencias son compartidas a propósito y figuran con su motivo en `SHARED_STATE_OK` (pañuelos, lotería, Bayólogo, PC y contador de hielo). La del PokéNav era un fallo: Jubileo ponía `FLAG_RECEIVED_POKENAV`, que en Hoenn da por hecha la escena de Devon. Ahora hace lo mismo que Pueblo Primavera.
 
@@ -440,7 +444,7 @@ Las decisiones aprobadas mandan sobre el resto del documento. Las propuestas se 
 | S-16 | Un jefe nuevo dirige al Team Rocket en Sinnoh | Aprobada |
 | S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de Regio los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
 | S-18 | Al hacerlo, los Pokémon de la cuarta generación dejan de salir en Hoenn, Kanto y Johto | Aprobada |
-| S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con pruebas nuevas. Falta elegir cuáles (apartado 7.9) | Pendiente |
+| S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con dos pruebas nuevas: Rompelosas y Descenso Nevado (apartado 7.9) | Aprobada por Franer el 29 de diciembre de 2026 |
 | S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
 | S-21 | En Regio, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
 | S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
@@ -487,6 +491,16 @@ Valores del comienzo nuevo, ya montado:
 | 26 | Fuera del bosque |
 | 27 | Vencida Gardenia. Magno espera en la puerta de servicio del edificio de Ciudad Vetusta |
 | 28 | Vencida Celia. Abre la tienda de bicis y sigue así hasta la biblioteca de Ciudad Canal |
+| 31 | Reunión en la biblioteca. El Team Rocket ocupa los tres lagos |
+| 32 | Vencido Óscar en su despacho. Falta apagar la antena |
+| 33 | Antena apagada. Se abren la puerta del este de la sede, la Ruta 222 y Ciudad Marina |
+| 34 | Ganada la Liga. La fiesta espera en Puerto Gresca |
+| 35 | Acabada la fiesta. Magno, Aquiles y Bulgur esperan en la entrada de la Montaña Dura |
+| 36 | Dentro de la montaña, con los dos guardias de la primera sala |
+| 37 | Vencidos los guardias. Aquiles se queda y cura al equipo. Faltan los calentadores de la segunda sala |
+| 38 | Calentadores apagados. Juan espera en la última sala |
+| 39 | Juan se entrega. Todos salen a ver el mar |
+| 40 | Terminada la historia principal |
 
 De Vetusta a Ciudad Canal cada escena lleva su propia marca, porque el jugador puede cambiar el orden de las ciudades:
 
@@ -502,6 +516,33 @@ De Vetusta a Ciudad Canal cada escena lleva su propia marca, porque el jugador p
 | Cintia junto al hotel | Después del esbirro | `FLAG_SINNOH_RECEIVED_SECRET_POTION` |
 | La antena de Pueblo Caelestis | Siempre, hasta combatir | `TRAINER_SINNOH_ELLIOT_1` |
 | Israel en el puente de Ciudad Canal | Siempre, hasta combatir | `FLAG_SINNOH_CANAL_BARRY_DONE` |
+
+La reunión de la biblioteca pide el valor 28, la 6.ª medalla y las marcas de Israel en Ciudad Canal, del almacén y del pantano. Si falta alguna, Israel espera allí y dice adónde ir. Con el valor 31:
+
+| Escena | Aparece | Marca al acabar |
+| --- | --- | --- |
+| Juan en el Lago Valor, con Aquiles | Valor 31 | `FLAG_SINNOH_LAKE_VALOR_DONE` |
+| Sara en el Lago Veraz, con León y Maya | Valor 31 | `FLAG_SINNOH_LAKE_VERITY_DONE` |
+| Celia e Israel en el Lago Agudeza, sin combate | Valor 31 | `FLAG_SINNOH_LAKE_ACUITY_DONE` |
+| Manu y María pierden la llave en Ciudad Rocavelo | Libres los tres lagos | `FLAG_SINNOH_KEY_GALACTIC_KEY` |
+| El discurso de Óscar en la sala grande | Valor 31 | `FLAG_SINNOH_HQ_SPEECH_DONE` |
+| Juan y Celia ante las escaleras de la sede | Hasta el valor 32 | `TRAINER_SINNOH_ROCKET_JUAN_HQ` y `TRAINER_SINNOH_ROCKET_CELIA_HQ` |
+| Óscar en su despacho | Valor 31 | Valor 32 y `FLAG_SINNOH_HQ_MASTER_BALL` |
+| Manu y María en la antena | Valor 32 | Valor 33 y `FLAG_SINNOH_GALACTIC_LEFT_LAKE_VALOR` |
+
+Y con el valor 33:
+
+| Escena | Aparece | Marca al acabar |
+| --- | --- | --- |
+| Israel ante la Calle Victoria | Con la 8.ª medalla | `FLAG_SINNOH_LEAGUE_BARRY_DONE` |
+| Sémola a la entrada de la Calle Victoria | Después de Israel | `FLAG_SINNOH_MARLEY_MET` |
+| Sémola al final del pasillo, donde cura al equipo | Después de la entrada | `FLAG_SINNOH_MARLEY_HEALED` |
+| Sémola junto a la salida | Después de curar | `FLAG_SINNOH_MARLEY_ESCORTED` |
+| Cintia y Serbal en la Liga | Vencido el Alto Mando | `FLAG_SINNOH_CHAMPION` y el valor 34 |
+
+El cónyuge aparece en la Montaña Dura si la persona que juega está casada. `Companion_ScrGetSpouse` dice si lo hay y si es Maya o León, que ya estaban en la fiesta. En combate es `PARTNER_SPOUSE`, con los tres últimos Pokémon del equipo que usa en sus encuentros. Sin cónyuge combate Bulgur. Perder en la Liga de Sinnoh la reinicia con `Sinnoh_EventScript_ResetEliteFour`.
+
+Los tres lagos se hacen en cualquier orden. `Sinnoh_EventScript_RocketDefeats` dice dónde ha caído el Team Rocket: 0 en ninguna región, 1 en Kanto, 2 en Johto y 3 en las dos. Si la Master Ball no cabe en la mochila, espera en el escritorio de Óscar.
 
 
 | Mapa de la base | Valor | Qué abre hoy | Escena nueva propuesta |
@@ -521,7 +562,7 @@ De Vetusta a Ciudad Canal cada escena lleva su propia marca, porque el jugador p
 ### 3.3 Reglas para el guion
 
 - Aqua y Magma siempre conocen al jugador. Para entrar en el Frente Batalla hay que haber ganado la Liga de Hoenn, posterior a su historia.
-- El Team Rocket puede no haber caído todavía en Kanto y Johto. Sus frases consultan `IsRegionChampion(REGION_KANTO)` e `IsRegionChampion(REGION_JOHTO)`.
+- El Team Rocket puede no haber caído todavía en Kanto y Johto. Sus frases consultan `Sinnoh_EventScript_RocketDefeats`, que mira a Giovanni en Ciudad Verde y la Torre Radio de Ciudad Trigal.
 - Cintia habla de su viaje y de sus Pokémon, nunca de mitos.
 - Los tres lagos y el Monte Corona no tienen leyendas. En cada lago sale un inicial de Sinnoh.
 - Regigigas aparece sin la leyenda de los continentes.
@@ -568,7 +609,7 @@ Al terminar, los iniciales siguen saliendo en los lagos (apartado 7.3).
 
 ### 3.6 El cónyuge ayuda contra el Team Rocket
 
-- Solo si el jugador está casado, y no siempre. Se puede rechazar la ayuda sin perder nada.
+- Siempre que el jugador esté casado. Se puede rechazar la ayuda sin perder nada: se queda cerca y cura igual.
 - Se combate en dobles con un equipo prestado de dos Pokémon:
 
 | Cónyuge | Primer Pokémon | Segundo Pokémon |
@@ -580,7 +621,7 @@ Al terminar, los iniciales siguen saliendo en los lagos (apartado 7.3).
 - El Eevee se sortea una vez por instalación y no cambia al guardar y cargar.
 - Mientras dura la misión cura tres veces al equipo entero. Al hablar ofrece la cura y dice cuántas quedan. Cuando se acaban, pide que se vaya con cuidado.
 - La ayuda no da premios nuevos ni cambia los del lugar. Los Pokémon del cónyuge no se pueden atrapar, recibir ni retirar.
-- No coincide con las escenas en las que ya ayudan Aqua, Magma, León o Maya, salvo en la Montaña Dura (3.3).
+- No coincide con las escenas de la historia en las que ya ayudan Aqua, Magma, León o Maya, salvo en la Montaña Dura (3.3), donde trae a los tres últimos de su equipo de siempre. En las batallas por las instalaciones ocupa el lado de Aquiles o de Magno.
 
 ## 4. Batallas por las instalaciones
 
@@ -613,25 +654,21 @@ Un día del juego son 30 minutos jugados. El tiempo no avanza con la consola apa
 - **Quién lucha:** Aqua, Magma o los dos, con la misma probabilidad. Sin ayuda, el Team Rocket gana 6 de cada 10 batallas.
 - **Si el jugador pierde:** cuenta como no haber participado. Puede volver a intentarlo ese mismo día.
 - **Si pasan varios días:** el juego resuelve en orden las batallas pendientes.
-- **Aviso:** una persona en cada Centro Pokémon de Sinnoh dice dónde se lucha y quién ocupa cada lugar.
+- **Al empezar:** el Team Rocket conserva la sede de Ciudad Rocavelo y los otros tres lugares son de los aliados.
+- **Aviso:** Aquiles o Magno llaman por el PokéNav una vez por cada incursión, con el lugar, y otra al día siguiente si se perdió o se aguantó sin el jugador. Llaman en las cuatro regiones, también en cuevas y edificios. Esperan si el jugador está en un desafío, en un concurso, en una zona safari, con otros jugadores o dentro de uno de los cuatro lugares. Pedido por Franer el 29 de diciembre. Además, una persona en cada Centro Pokémon de Sinnoh dice dónde se lucha y quién ocupa cada lugar.
+- **Premio de cada victoria:** 13.000 ₽, un Huevo y una caja con tres Pokécubos raros (dorado, blanco o gris). El Huevo es siempre variocolor, sale de cualquier Pokémon de la ROM en su primera etapa, legendarios incluidos, y se abre a los 1.000 pasos. Los siete excluidos no existen en la ROM y no pueden salir. Pedido por Franer el 29 de diciembre.
 
 ### 4.3 Implementación
 
 - Usar `AdventuraTime_GetDay()` como único reloj.
 - Calcular el sorteo con el número de la partida, el lugar y el día, como las llamadas de `src/match_call.c`. Así no cambia al guardar y volver a cargar.
-- Resolver al entrar en un mapa y al continuar la partida, nunca en mitad de una escena.
-- Reutilizar los combates con aliado `multi_2_vs_2`, que ya se usan con Máximo y con Lance. Hay que añadir compañeros a `battle_partner.h`, que hoy solo tiene esos dos.
-- Borrar las marcas de derrota de los entrenadores del lugar al empezar cada batalla.
-- Guardar 12 bytes:
-
-| Campo | Tamaño | Contenido |
-| --- | --- | --- |
-| `cycleDay` | 2 bytes | Día en que empezó el ciclo |
-| `owner[4]` | 4 bytes | Dueño de cada lugar: nadie, Rocket, Aqua, Magma o Aqua y Magma |
-| `activeSite` | 1 byte | Lugar en disputa |
-| `challengers` | 1 byte | Quién lucha contra el Team Rocket |
-| `state` | 1 byte | Ciclo activo, batalla resuelta y ayuda del jugador |
-| `reserved` | 3 bytes | Reserva a cero |
+- Todo está en `src/sinnoh_sites.c` y `data/scripts/sinnoh_sites.inc`. `SinnohSites_OnMapLoad` resuelve los días pendientes al entrar en cualquier mapa, nunca en mitad de una escena, y coloca a los personajes. Al continuar no hace falta, porque el tiempo no pasa con la consola apagada.
+- En los combates con dos entrenadores en un bando, cada uno lleva tres Pokémon como mucho (`B_MULTI_HALF_TEAMS`), los tres últimos de su lista en `trainers.party`: el Pokémon principal de cada jefe va entre ellos.
+- Los combates dobles usan `PARTNER_SINNOH_SITE`, que se convierte en Aquiles, Magno o el cónyuge al preparar el combate.
+- Los reclutas de la sede vuelven a luchar cada vez que se disputa. Si es de los aliados, no están.
+- No cambia el tamaño del guardado. Usa diez de las 64 variables de Sinnoh, `VAR_SINNOH_SITE_*` y `VAR_SINNOH_BARRY_WEEK`: día, dueños, lugar, quién lucha, fase, escena, compañero, curas, última llamada y semana de Israel.
+- El Huevo de 1.000 pasos se reconoce por la marca de encuentro especial (`IsFixedStepsEgg`). Ningún otro Huevo la lleva. Quien añada Huevos nuevos no debe ponérsela.
+- El sorteo del Huevo y de los Pokécubos sale también del día y del número de la partida, así que recargar no lo cambia.
 
 ## 5. Base técnica
 
@@ -862,7 +899,7 @@ Todos son opcionales y no cuentan para completar la Pokédex (propuesto). Sus te
 
 En cada zona se ejecutaron `check.py` y `widths.py` sobre el juego. Como los TSV aún no se cargan, se aplicaron además `Checker.problems` y `Layout.fits` a sus textos, con la ventana de mensaje de dos líneas y 208 píxeles, reservando 8 para la flecha. Pasaron 10.412 páginas entre los dos idiomas. Se cotejaron los códigos con la base. En `EternaCity_UndergroundManHouse_Text_Man` el último salto de la segunda página es `\l` en ambos idiomas porque el `\n` original escribiría fuera de la ventana. Las variables, las páginas y el resto de saltos coinciden.
 
-En Bahía Gresca, el barco de Puerto Gresca va a Pueblo Arena y la puerta del norte da al Pokéathlon. Las pruebas de S-19 siguen pendientes. Bomba Germen es un movimiento del tutor y conserva sus cuatro Partes Rojas y cuatro Verdes. Las escenas de la historia se dejan para CL-7. En CX-12 quedará comprobar los menús, las sustituciones de variables y las ventanas reales tras importar cada zona.
+En Bahía Gresca, el barco de Puerto Gresca va a Pueblo Arena y la puerta del norte da al Pokéathlon. Bomba Germen es un movimiento del tutor y conserva sus cuatro Partes Rojas y cuatro Verdes. Las escenas de la historia se dejan para CL-7. En CX-12 quedará comprobar los menús, las sustituciones de variables y las ventanas reales tras importar cada zona.
 
 - La base tiene unos 425.000 caracteres de diálogo en inglés, antes de reescribir la historia.
 - El castellano va en un archivo nuevo, `localization/es/sinnoh.tsv`.
@@ -903,11 +940,11 @@ En esas dos carreras cuenta sobre todo la Velocidad. Las pruebas de Sinnoh deber
 | Atrapadiscos, de HeartGold y SoulSilver | Moverse por un muelle y saltar a por los discos | Velocidad, Salto y Fortaleza | Media. Movimiento libre |
 | Fuera del ring, Nieve cruzada, Pisacírculos, Atrapabanderas y Metegoles | Varios Pokémon moviéndose y chocando a la vez | Varias | Alta. No se recomiendan |
 
-**Propuesta:** Rompelosas y Descenso Nevado. Juntas cubren Fortaleza, Precisión y Salto, son las más sencillas y la nieve es propia de Sinnoh. Se hace una, se prueba y después la otra.
+**Elegidas por Franer el 29 de diciembre de 2026 y hechas:** Rompelosas y Descenso Nevado. Juntas dan valor a la Fortaleza, la Precisión y el Salto. Cómo se juegan y con qué números está en [POKEATHLON.md](POKEATHLON.md#el-pokéathlon-de-sinnoh).
 
-- **Lugar:** el edificio al norte de la Zona de Combate, donde en los juegos originales está el Frente Batalla. Su puerta lleva en la base al Frente de Hoenn. Ahora lleva al Pokéathlon, y a Hoenn se vuelve en barco.
+- **Lugar:** el edificio al norte de la Zona de Combate, donde en los juegos originales está el Frente Batalla. Al fondo de la entrada está el vestíbulo, con los dos mostradores y la batidora, y por la escalera se sube a las gradas. A Hoenn se vuelve en barco.
 - **Límite diario:** uno para las dos regiones, con `FLAG_DAILY_POKEATHLON_COMPETED`. Así no se duplica el premio, que llega a 30.000 al día.
-- **Código:** se aprovechan las estrellas, los rivales, los premios y las apuestas. Cada prueba nueva pide sus reglas, sus dibujos y ajustar las cuotas con carreras simuladas.
+- **Código:** `src/pokeathlon.c`, con las estrellas, los rivales, los premios y las apuestas de Johto.
 
 ## 8. Fases de desarrollo
 
@@ -963,7 +1000,7 @@ Las fases dicen cuándo está terminada cada parte. El orden del trabajo y quié
 - [ ] Batallas por las instalaciones.
 - [ ] Copa de Sinnoh.
 - [ ] Iniciales en los lagos, rotación en Regio y huecos de la cuarta generación rellenados en las otras regiones.
-- [ ] Pokéathlon de la Zona de Batalla.
+- [x] Pokéathlon de la Zona de Batalla.
 
 **Termina cuando** cada sistema de la lista funciona en las cuatro regiones y se conserva al guardar.
 
@@ -1006,7 +1043,7 @@ Cada cambio compila y pasa las pruebas de su zona antes de seguir. Al cerrar una
 | Paso del guardado 16 al 17 | Prueba nueva, sobre `SavePatch.py` | Crear |
 | Ciclo de batallas | Simulación nueva | Crear |
 | Campaña de Sinnoh completa | Casos nuevos de `NativeRunner.py` en mGBA | Crear |
-| Pokéathlon de Sinnoh: premios, límite diario y apuestas | Casos nuevos de `NativeRunner.py` | Crear |
+| Pokéathlon de Sinnoh: premios, límite diario y apuestas | `SinnohPokeathlon.lua` y `test/pokeathlon.c` | Existe |
 
 Las pruebas sin ruta están en `test/overworld/`.
 
@@ -1036,7 +1073,7 @@ Ninguna impide empezar la fase 0. La primera debe cerrarse antes de escribir el 
 | Victorias en la Torre Batalla antes de Israel | Seis seguidas, e Israel es la séptima |
 | Especies que pide la misión de la isla | Empezar las pruebas con unas 30, contando las ya atrapadas |
 | Si Sinnoh pide las 107 capturas de Hoenn del viaje internacional | No. Basta con ser Campeón de Hoenn |
-| Premio por ayudar en las batallas | Dinero y un objeto al día por lugar |
+| Premio por ayudar en las batallas | Dinero, un Huevo variocolor al azar y tres Pokécubos raros por victoria |
 | Cada cuánto ayudan Aqua, Magma o los dos | Lo indicado en el apartado 4 |
 | Quitar también las cuatro casetas fáciles del juego actual (Trigal con 35, Caoba con 43, Malva con 31 y Ruta 22 con 23) | Decidirlo después de la fase 1 |
 | Qué pruebas tiene el Pokéathlon de Sinnoh | Rompelosas y Descenso Nevado. Johto conserva las dos suyas |

@@ -36,10 +36,10 @@ SunyshoreCity_EventScript_PtNpc4::
 	end
 
 SunyshoreCity_Text_PtNpc4:
-	.string "The Gym Leader uses too much\n"
-	.string "electricity!\p"
-	.string "He needs to think about the city's\n"
-	.string "power needs, too!$"
+	.string "Four nights without light.\n"
+	.string "We complained at first.\l"
+	.string "Then we went out into the street, and\l"
+	.string "it turned out that we had neighbors.$"
 
 SunyshoreCity_EventScript_PtNpc5::
 	msgbox SunyshoreCity_Text_PtNpc5, MSGBOX_NPC
@@ -76,11 +76,6 @@ SunyshoreCity_Text_PtSign3:
 SunyshoreCity_OnTransitionSN:
 	call SunyshoreCity_EventScript_SNVis_FLINT
 	call SunyshoreCity_EventScript_SNVis_JASMINE
-	setvar VAR_TEMP_3, 0
-	goto_if_unset FLAG_SINNOH_BADGE_8, SunyshoreCity_OnTransitionSN_End
-	goto_if_set FLAG_SINNOH_SUNYSHORE_BARRY, SunyshoreCity_OnTransitionSN_End
-	setvar VAR_TEMP_3, 1
-SunyshoreCity_OnTransitionSN_End:
 	end
 
 SunyshoreCity_EventScript_SNVis_JASMINE:
@@ -116,12 +111,13 @@ SunyshoreCity_EventScript_SNJasmine_T1:
 	.string "the Johto region…$"
 
 SunyshoreCity_EventScript_SNJasmine_T2:
-	.string "…That Hidden Machine… It contains\n"
-	.string "Waterfall.\p"
-	.string "If you use it, you can get to the\n"
-	.string "POKéMON League.\p"
-	.string "…Um… I… I don’t know how I should say\n"
-	.string "this, but good luck.$"
+	.string "Jasmine: This Hidden Machine\n"
+	.string "contains Waterfall. You'll need\l"
+	.string "it to reach the Pokémon League.\p"
+	.string "I came to see the lighthouse.\n"
+	.string "Mine has someone waiting inside.\l"
+	.string "This one had nobody,\l"
+	.string "and I thought that was a little sad.$"
 
 SunyshoreCity_EventScript_SNVis_FLINT:
 	setflag FLAG_SINNOH_HIDE_FLINT

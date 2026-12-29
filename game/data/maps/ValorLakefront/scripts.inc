@@ -81,13 +81,8 @@ ValorLakefront_OnTransitionSN_End:
 	end
 
 ValorLakefront_EventScript_SNLakeWarp:
-	goto_if_eq VAR_SINNOH_STORY, 31, ValorLakefront_EventScript_SNLakeDrained
 	setdynamicwarp MAP_LAKE_VALOR, 0
 	return
-ValorLakefront_EventScript_SNLakeDrained:
-	@ PENDIENTE CL-7: setdynamicwarp MAP_LAKE_VALOR_DRAINED, 2
-	return
-
 ValorLakefront_EventScript_SNVis_VL_GRUNT:
 	setflag FLAG_SINNOH_HIDE_VL_GRUNT
 	goto_if_unset FLAG_SINNOH_PAST_BOMB_DONE, ValorLakefront_EventScript_SNVis_VL_GRUNT_End

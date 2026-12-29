@@ -24,10 +24,8 @@ LostTower_3F_EventScript_Kirby::
 	end
 
 LostTower_3F_Text_KirbyIntro:
-	.string "My POKéMON were taken from me… Team\n"
-	.string "Galactic did it…\p"
-	.string "Ever since, I’ve never forgiven their\n"
-	.string "faces…$"
+	.string "Team Rocket took my Pokémon from me.\n"
+	.string "I've learned all their faces by heart.$"
 
 LostTower_3F_Text_KirbyDefeat:
 	.string "Gwaaaaaah!$"

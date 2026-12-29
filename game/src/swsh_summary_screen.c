@@ -3971,6 +3971,8 @@ static void PrintEggStepsRemaining(void)
     // 2. Add 1 for the last cycle (GF Jank?)
     u32 cyclesNeeded = ((eggCycles + cyclesToSubtract - 1) / cyclesToSubtract) + 1;
     stepsRemaining = ((cyclesNeeded) * stepsPerCycle) - stepsInCurrentCycle;
+    if (IsFixedStepsEgg(&sMonSummaryScreen->currentMon.box))
+        stepsRemaining = eggCycles * FIXED_EGG_STEPS_PER_COUNT - stepsInCurrentCycle % FIXED_EGG_STEPS_PER_COUNT;
 
     ConvertIntToDecimalStringN(gStringVar1, stepsRemaining, STR_CONV_MODE_LEFT_ALIGN, 5);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gStringVar1);

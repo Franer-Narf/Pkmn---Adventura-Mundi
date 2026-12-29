@@ -3,6 +3,9 @@ EternaCity_MapScripts::
 	.byte 0
 
 EternaCity_EventScript_PtNpc7::
+	setvar VAR_0x8004, SINNOH_SITE_ETERNA
+	callnative SinnohSites_ScrIsRocketOwner
+	goto_if_eq VAR_RESULT, TRUE, SinnohSites_EventScript_Neighbor
 	lock
 	faceplayer
 	goto_if_ge VAR_SINNOH_STORY, 28, EternaCity_EventScript_PtNpc7After

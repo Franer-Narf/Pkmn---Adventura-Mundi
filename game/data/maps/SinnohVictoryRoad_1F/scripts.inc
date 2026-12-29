@@ -1,5 +1,92 @@
 SinnohVictoryRoad_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SinnohVictoryRoad_1F_OnTransition
 	.byte 0
+
+@ MARLEY goes ahead: she waits at the entrance, at the end of the long corridor and by the way out.
+@ VAR_TEMP_1 is the place where she is: 1, 2 or 3.
+SinnohVictoryRoad_1F_OnTransition:
+	setflag FLAG_SINNOH_HIDE_VR_MARLEY
+	goto_if_unset FLAG_SINNOH_LEAGUE_BARRY_DONE, SinnohVictoryRoad_1F_OnTransitionEnd
+	call SinnohVictoryRoad_1F_EventScript_PlaceMarley
+SinnohVictoryRoad_1F_OnTransitionEnd:
+	end
+
+SinnohVictoryRoad_1F_EventScript_PlaceMarley:
+	goto_if_set FLAG_SINNOH_MARLEY_ESCORTED, Common_EventScript_NopReturn
+	clearflag FLAG_SINNOH_HIDE_VR_MARLEY
+	setvar VAR_TEMP_1, 1
+	goto_if_unset FLAG_SINNOH_MARLEY_MET, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 2
+	setobjectxyperm LOCALID_VICTORY_ROAD_MARLEY, 42, 47
+	goto_if_unset FLAG_SINNOH_MARLEY_HEALED, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 3
+	setobjectxyperm LOCALID_VICTORY_ROAD_MARLEY, 32, 5
+	return
+
+SinnohVictoryRoad_1F_EventScript_Marley::
+	lockall
+	setvar VAR_TEMP_1, 0
+	sn_walktoplayer LOCALID_VICTORY_ROAD_MARLEY, SN_SPEED_NORMAL
+	waitmovement 0
+	sn_playerface LOCALID_VICTORY_ROAD_MARLEY
+	waitmovement 0
+	msgbox SinnohVictoryRoad_1F_Text_MarleyMeets, MSGBOX_DEFAULT
+	msgbox SinnohVictoryRoad_1F_Text_MarleyOffers, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SINNOH_MARLEY_MET
+	sn_walkto LOCALID_VICTORY_ROAD_MARLEY, 14, 70, SN_SPEED_NORMAL
+	waitmovement 0
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VICTORY_ROAD_MARLEY
+	call SinnohVictoryRoad_1F_EventScript_PlaceMarley
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+SinnohVictoryRoad_1F_EventScript_MarleyHeal::
+	lockall
+	setvar VAR_TEMP_1, 0
+	sn_walktoplayer LOCALID_VICTORY_ROAD_MARLEY, SN_SPEED_NORMAL
+	waitmovement 0
+	sn_playerface LOCALID_VICTORY_ROAD_MARLEY
+	waitmovement 0
+	msgbox SinnohVictoryRoad_1F_Text_MarleyTired, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox SinnohVictoryRoad_1F_Text_MarleySlow, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SINNOH_MARLEY_HEALED
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VICTORY_ROAD_MARLEY
+	call SinnohVictoryRoad_1F_EventScript_PlaceMarley
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+SinnohVictoryRoad_1F_EventScript_MarleyBye::
+	lockall
+	setvar VAR_TEMP_1, 0
+	sn_walktoplayer LOCALID_VICTORY_ROAD_MARLEY, SN_SPEED_NORMAL
+	waitmovement 0
+	sn_playerface LOCALID_VICTORY_ROAD_MARLEY
+	waitmovement 0
+	msgbox SinnohVictoryRoad_1F_Text_MarleyLeague, MSGBOX_DEFAULT
+	msgbox SinnohVictoryRoad_1F_Text_MarleyThanks, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SINNOH_MARLEY_ESCORTED
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VICTORY_ROAD_MARLEY
+	setflag FLAG_SINNOH_HIDE_VR_MARLEY
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+SinnohVictoryRoad_1F_EventScript_MarleyAgain::
+	lock
+	faceplayer
+	msgbox SinnohVictoryRoad_1F_Text_MarleyThanks, MSGBOX_DEFAULT
+	release
+	end
 
 SinnohVictoryRoad_1F_EventScript_Bryce::
 	trainerbattle_single TRAINER_SINNOH_CINDY_5, SinnohVictoryRoad_1F_Text_BryceIntro, SinnohVictoryRoad_1F_Text_BryceDefeat
@@ -118,3 +205,36 @@ SinnohVictoryRoad_1F_Text_PtNpc1:
 SinnohVictoryRoad_1F_EventScript_PtNpc1::
 	msgbox SinnohVictoryRoad_1F_Text_PtNpc1, MSGBOX_NPC
 	end
+
+SinnohVictoryRoad_1F_Text_MarleyMeets:
+	.string "…Hello. I'm Marley.\p"
+	.string "I heard the battle outside. Your\n"
+	.string "friend lost, and he was smiling. I've\l"
+	.string "been thinking about it ever since.$"
+
+SinnohVictoryRoad_1F_Text_MarleyOffers:
+	.string "I'm good with caves.\n"
+	.string "Not so much with conversations.\p"
+	.string "I'll go ahead. If you need a rest, look\n"
+	.string "for me where the long corridor ends.$"
+
+SinnohVictoryRoad_1F_Text_MarleyTired:
+	.string "Marley: Your Pokémon are tired,\n"
+	.string "and they haven't complained.\p"
+	.string "They won't tell you. You have to look.$"
+
+SinnohVictoryRoad_1F_Text_MarleySlow:
+	.string "I don't say much.\n"
+	.string "It isn't that I have nothing to say.\p"
+	.string "It takes me a while to be sure.$"
+
+SinnohVictoryRoad_1F_Text_MarleyLeague:
+	.string "Marley: The League is right outside.\p"
+	.string "People ask me if I'm going to enter.\n"
+	.string "I don't need to beat anyone up there.\l"
+	.string "I only wanted to know\l"
+	.string "if I could get this far.$"
+
+SinnohVictoryRoad_1F_Text_MarleyThanks:
+	.string "Thank you for not filling the silence.\p"
+	.string "…I enjoyed it. A little.$"

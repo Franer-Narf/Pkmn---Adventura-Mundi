@@ -38,19 +38,6 @@
 #define MUS_DPP_GALACTIC_HQ    MUS_AQUA_MAGMA_HIDEOUT
 #define MUS_DPP_LEAGUE_INSIDE  MUS_EVER_GRANDE
 
-// Compañeros de combate: llegan con el guion (CL-7).
-#define PARTNER_DAWN_J_TURTWIG   PARTNER_NONE
-#define PARTNER_DAWN_J_CHIMCHAR  PARTNER_NONE
-#define PARTNER_DAWN_J_PIPLUP    PARTNER_NONE
-#define PARTNER_LUCAS_J_TURTWIG  PARTNER_NONE
-#define PARTNER_LUCAS_J_CHIMCHAR PARTNER_NONE
-#define PARTNER_LUCAS_J_PIPLUP   PARTNER_NONE
-#define PARTNER_CHERYL           PARTNER_NONE
-#define PARTNER_MIRA             PARTNER_NONE
-#define PARTNER_RILEY            PARTNER_NONE
-#define PARTNER_MARLEY           PARTNER_NONE
-#define PARTNER_BUCK             PARTNER_NONE
-
 // Tiempo: la ventisca y la nevada fuerte de la base son otro sistema de nieve.
 #define WEATHER_SNOW_HEAVY WEATHER_SNOW
 #define WEATHER_BLIZZARD   WEATHER_SNOW

@@ -1,12 +1,26 @@
-@ Pokéathlon attendants, one for each race. A race returns the final place in VAR_RESULT, or
+@ Pokéathlon attendants, one for each race: two in Johto and two in Sinnoh. A race returns the final place in VAR_RESULT, or
 @ POKEATHLON_CANCELLED, and the chosen party slot in VAR_0x8005. VAR_0x8006 holds the race,
 @ VAR_0x8007 the rivals, and VAR_0x8009 whether it's the day's competition or just training.
-@ There is one competition a day for both races, with fee and prize. Training is free.
+@ There is one competition a day for all of them, with fee and prize. Training is free.
 Pokeathlon_EventScript_HurdleAttendant::
 	lock
 	faceplayer
 	setvar VAR_0x8006, POKEATHLON_HURDLE_DASH
 	msgbox Pokeathlon_Text_WelcomeHurdles, MSGBOX_DEFAULT
+	goto Pokeathlon_EventScript_AskMode
+
+Pokeathlon_EventScript_BlockAttendant::
+	lock
+	faceplayer
+	setvar VAR_0x8006, POKEATHLON_BLOCK_SMASH
+	msgbox Pokeathlon_Text_WelcomeBlocks, MSGBOX_DEFAULT
+	goto Pokeathlon_EventScript_AskMode
+
+Pokeathlon_EventScript_SnowAttendant::
+	lock
+	faceplayer
+	setvar VAR_0x8006, POKEATHLON_SNOW_DESCENT
+	msgbox Pokeathlon_Text_WelcomeSnow, MSGBOX_DEFAULT
 	goto Pokeathlon_EventScript_AskMode
 
 Pokeathlon_EventScript_RelayAttendant::
@@ -22,7 +36,7 @@ Pokeathlon_EventScript_AskMode:
 	goto_if_eq VAR_RESULT, 2, Pokeathlon_EventScript_Rules
 	goto_if_gt VAR_RESULT, 2, Pokeathlon_EventScript_Bye
 	copyvar VAR_0x8009, VAR_RESULT
-	goto_if_eq VAR_0x8006, POKEATHLON_HURDLE_DASH, Pokeathlon_EventScript_CheckDay
+	goto_if_ne VAR_0x8006, POKEATHLON_RELAY_RUN, Pokeathlon_EventScript_CheckDay
 	callnative Pokeathlon_ScrCountRunners
 	goto_if_lt VAR_RESULT, 3, Pokeathlon_EventScript_NeedThree
 Pokeathlon_EventScript_CheckDay:
@@ -89,6 +103,8 @@ Pokeathlon_EventScript_Bye:
 Pokeathlon_EventScript_Rules:
 	call_if_eq VAR_0x8006, POKEATHLON_HURDLE_DASH, Pokeathlon_EventScript_RulesHurdles
 	call_if_eq VAR_0x8006, POKEATHLON_RELAY_RUN, Pokeathlon_EventScript_RulesRelay
+	call_if_eq VAR_0x8006, POKEATHLON_BLOCK_SMASH, Pokeathlon_EventScript_RulesBlocks
+	call_if_eq VAR_0x8006, POKEATHLON_SNOW_DESCENT, Pokeathlon_EventScript_RulesSnow
 	msgbox Pokeathlon_Text_RulesFee, MSGBOX_DEFAULT
 	msgbox Pokeathlon_Text_RulesStars, MSGBOX_DEFAULT
 	msgbox Pokeathlon_Text_RulesFriendship, MSGBOX_DEFAULT
@@ -100,6 +116,14 @@ Pokeathlon_EventScript_RulesHurdles:
 
 Pokeathlon_EventScript_RulesRelay:
 	msgbox Pokeathlon_Text_RulesRelay, MSGBOX_DEFAULT
+	return
+
+Pokeathlon_EventScript_RulesBlocks:
+	msgbox Pokeathlon_Text_RulesBlocks, MSGBOX_DEFAULT
+	return
+
+Pokeathlon_EventScript_RulesSnow:
+	msgbox Pokeathlon_Text_RulesSnow, MSGBOX_DEFAULT
 	return
 
 Pokeathlon_EventScript_NeedThree:
@@ -182,12 +206,60 @@ Pokeathlon_EventScript_TrainedSecond:
 
 Pokeathlon_EventScript_Last:
 	goto_if_eq VAR_0x8006, POKEATHLON_RELAY_RUN, Pokeathlon_EventScript_LastRelay
+	goto_if_eq VAR_0x8006, POKEATHLON_BLOCK_SMASH, Pokeathlon_EventScript_LastBlocks
+	goto_if_eq VAR_0x8006, POKEATHLON_SNOW_DESCENT, Pokeathlon_EventScript_LastSnow
 	msgbox Pokeathlon_Text_LastHurdles, MSGBOX_DEFAULT
 	return
 
 Pokeathlon_EventScript_LastRelay:
 	msgbox Pokeathlon_Text_LastRelay, MSGBOX_DEFAULT
 	return
+
+Pokeathlon_EventScript_LastBlocks:
+	msgbox Pokeathlon_Text_LastBlocks, MSGBOX_DEFAULT
+	return
+
+Pokeathlon_EventScript_LastSnow:
+	msgbox Pokeathlon_Text_LastSnow, MSGBOX_DEFAULT
+	return
+
+Pokeathlon_Text_WelcomeBlocks:
+	.string "Welcome to the POKéATHLON!\n"
+	.string "This is the Block Smash counter.$"
+
+Pokeathlon_Text_WelcomeSnow:
+	.string "Welcome to the POKéATHLON!\n"
+	.string "This is the Snow Descent counter.$"
+
+Pokeathlon_Text_RulesBlocks:
+	.string "Block Smash: one POKéMON against two\n"
+	.string "rivals, for thirty seconds.\p"
+	.string "A needle goes back and forth. Press A\n"
+	.string "when it is in the green to strike.\p"
+	.string "The closer to the middle, the more\n"
+	.string "slabs it breaks.\p"
+	.string "Several perfect strikes in a row\n"
+	.string "break even more.\p"
+	.string "A strike in the red hurts and tires\n"
+	.string "it out. Better to wait than to rush.$"
+
+Pokeathlon_Text_RulesSnow:
+	.string "Snow Descent: one POKéMON against two\n"
+	.string "rivals, down a snowy slope.\p"
+	.string "Go between the flags with up and\n"
+	.string "down. Every gate makes it faster.\p"
+	.string "Miss one, and it loses all the speed\n"
+	.string "it had gained.\p"
+	.string "Press A to jump over the mounds. Jump\n"
+	.string "right before one to land with a boost.$"
+
+Pokeathlon_Text_LastBlocks:
+	.string "Third this time… Watch its energy.\n"
+	.string "A tired blow breaks very little.$"
+
+Pokeathlon_Text_LastSnow:
+	.string "Third this time… Look at the next\n"
+	.string "gate, not at the one you just passed.$"
 
 Pokeathlon_Text_WelcomeHurdles:
 	.string "Welcome to the POKéATHLON!\n"
@@ -254,12 +326,12 @@ Pokeathlon_Text_RulesFriendship:
 	.string "to you.\p"
 	.string "The harder the rivals and the better\n"
 	.string "your place, the more so.\p"
-	.string "And without hitting any hurdle or\n"
-	.string "rock, much more!$"
+	.string "And without a single mistake,\n"
+	.string "much more!$"
 
 Pokeathlon_Text_RulesFee:
-	.string "You can compete once a day, in either\n"
-	.string "race. You pay a fee to enter.\p"
+	.string "You can compete once a day, in Johto\n"
+	.string "or in Sinnoh. You pay a fee to enter.\p"
 	.string "The first gets the prize and the fee\n"
 	.string "back. The second, just the fee.\p"
 	.string "The third loses it.\p"
@@ -268,13 +340,13 @@ Pokeathlon_Text_RulesFee:
 
 Pokeathlon_Text_AskFee:
 	.string "The fee is ¥{STR_VAR_1}, and the prize,\n"
-	.string "¥{STR_VAR_2}. Will you run?$"
+	.string "¥{STR_VAR_2}. Will you enter?$"
 
 Pokeathlon_Text_NoMoney:
 	.string "You don't have enough money…$"
 
 Pokeathlon_Text_Cancelled:
-	.string "Not running? Here is your fee back.$"
+	.string "Not entering? Here is your fee back.$"
 
 Pokeathlon_Text_Prize:
 	.string "Here is your prize of ¥{STR_VAR_2},\n"
@@ -291,7 +363,7 @@ Pokeathlon_Text_AskRivals:
 	.string "Which rivals do you want?$"
 
 Pokeathlon_Text_First:
-	.string "First place! What a race!$"
+	.string "First place! Well done!$"
 
 Pokeathlon_Text_Second:
 	.string "Second! You were very close.$"

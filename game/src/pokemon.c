@@ -4998,6 +4998,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
                 || opponentTrainerClass == TRAINER_CLASS_CHAMPION
                 || opponentTrainerClass == TRAINER_CLASS_LEADER_JOHTO
                 || opponentTrainerClass == TRAINER_CLASS_CHAMPION_JOHTO
+                || opponentTrainerClass == TRAINER_CLASS_CHAMPION_SINNOH
                 || opponentTrainerClass == TRAINER_CLASS_ELITE_FOUR_JOHTO
                 || opponentTrainerClass == TRAINER_CLASS_LEADER_FRLG
                 || opponentTrainerClass == TRAINER_CLASS_ELITE_FOUR_FRLG
@@ -5370,6 +5371,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_ELITE_FOUR_JOHTO:
             return MUS_HG_VS_GYM_LEADER;
         case TRAINER_CLASS_CHAMPION_JOHTO:
+        case TRAINER_CLASS_CHAMPION_SINNOH:
             return MUS_HG_VS_CHAMPION;
         case TRAINER_CLASS_RIVAL_JOHTO:
             return MUS_HG_VS_RIVAL;

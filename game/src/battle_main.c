@@ -470,6 +470,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_SKIER] =                { _("SKIER"), 8 },
     [TRAINER_CLASS_WORKER] =               { _("WORKER"), 10, BALL_HEAVY },
     [TRAINER_CLASS_MAID] =                 { _("MAID"), 10 },
+    [TRAINER_CLASS_CHAMPION_SINNOH] =      { _("CHAMPION"), 50, BALL_ULTRA }, // A woman: Spanish needs its own word.
 };
 
 static const u8 sTrainerClassNameFemale[] = _("{PKMN} TRAINER");
@@ -1965,6 +1966,13 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
 
         u32 monIndices[monsCount];
         DoTrainerPartyPool(trainer, monIndices, monsCount, battleTypeFlags);
+
+        // Half a team is its last members, the ace included.
+        if (monsCount < trainer->partySize && trainer->poolSize == 0 && !(trainer->aiFlags & AI_FLAG_RANDOMIZE_PARTY_INDICES))
+        {
+            for (u32 i = 0; i < monsCount; i++)
+                monIndices[i] = trainer->partySize - monsCount + i;
+        }
 
         for (s32 i = 0; i < monsCount; i++)
         {
@@ -3596,9 +3604,10 @@ static void DoBattleIntro(void)
         {
             struct HpAndStatus hpStatus[MAX_BATTLE_TRAINERS][PARTY_SIZE];
 
-            u32 lastId = MULTI_PARTY_SIZE;
             for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
             {
+                u32 lastId = MULTI_PARTY_SIZE;
+
                 if (AreMultiPartiesFullTeams() || !BattleSideHasTwoTrainers(trainer & BIT_SIDE))
                     lastId = PARTY_SIZE;
 
@@ -5476,6 +5485,7 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_ELITE_FOUR:
         case TRAINER_CLASS_CHAMPION:
         case TRAINER_CLASS_CHAMPION_JOHTO:
+        case TRAINER_CLASS_CHAMPION_SINNOH:
         case TRAINER_CLASS_ELITE_FOUR_JOHTO:
         case TRAINER_CLASS_ELITE_FOUR_FRLG:
         case TRAINER_CLASS_CHAMPION_FRLG:

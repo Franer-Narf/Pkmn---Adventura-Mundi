@@ -214,7 +214,7 @@ static enum TrainerPicID PlayerPartnerGetTrainerBackPicId(enum DifficultyLevel d
     enum TrainerPicID trainerPicId;
 
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
-        trainerPicId = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
+        trainerPicId = RivalVariant_GetTrainerPic(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
     else
         trainerPicId = GetEquippedOutfitTrainerPic();
 
@@ -339,7 +339,7 @@ static void PlayerPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)
 
     if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
-        enum TrainerPicID pic = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
+        enum TrainerPicID pic = RivalVariant_GetTrainerPic(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
         trainerPal = HasTrainerBackPic(pic) ? GetTrainerBackPicPalette(pic) : GetTrainerFrontPicPalette(pic);
     }
     else if (IsAiVsAiBattle())

@@ -3819,6 +3819,226 @@
     "FLAG_SN_CANAL_BARRY_DONE": {
       "name": "FLAG_SINNOH_CANAL_BARRY_DONE",
       "id": 965
+    },
+    "FLAG_SN_HIDE_LIBRARY_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_LIBRARY_TEAM",
+      "id": 966
+    },
+    "FLAG_SN_HIDE_LIBRARY_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_LIBRARY_BARRY",
+      "id": 967
+    },
+    "FLAG_SN_HIDE_VALOR_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_VALOR_TEAM",
+      "id": 968
+    },
+    "FLAG_SN_LAKE_VALOR_DONE": {
+      "name": "FLAG_SINNOH_LAKE_VALOR_DONE",
+      "id": 969
+    },
+    "FLAG_SN_HIDE_VERITY_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_VERITY_TEAM",
+      "id": 970
+    },
+    "FLAG_SN_LAKE_VERITY_DONE": {
+      "name": "FLAG_SINNOH_LAKE_VERITY_DONE",
+      "id": 971
+    },
+    "FLAG_SN_HIDE_ACUITY_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_ACUITY_TEAM",
+      "id": 972
+    },
+    "FLAG_SN_HIDE_ACUITY_MAXIE": {
+      "name": "FLAG_SINNOH_HIDE_ACUITY_MAXIE",
+      "id": 973
+    },
+    "FLAG_SN_LAKE_ACUITY_DONE": {
+      "name": "FLAG_SINNOH_LAKE_ACUITY_DONE",
+      "id": 974
+    },
+    "FLAG_SN_HIDE_HQ_KEY_PAIR": {
+      "name": "FLAG_SINNOH_HIDE_HQ_KEY_PAIR",
+      "id": 975
+    },
+    "FLAG_SN_HIDE_HQ_ALLIES": {
+      "name": "FLAG_SINNOH_HIDE_HQ_ALLIES",
+      "id": 976
+    },
+    "FLAG_SN_HIDE_HQ_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_HQ_LOOKER",
+      "id": 977
+    },
+    "FLAG_SN_HIDE_HQ_SPEECH": {
+      "name": "FLAG_SINNOH_HIDE_HQ_SPEECH",
+      "id": 978
+    },
+    "FLAG_SN_HQ_SPEECH_DONE": {
+      "name": "FLAG_SINNOH_HQ_SPEECH_DONE",
+      "id": 979
+    },
+    "FLAG_SN_HIDE_HQ_JUAN": {
+      "name": "FLAG_SINNOH_HIDE_HQ_JUAN",
+      "id": 980
+    },
+    "FLAG_SN_HIDE_HQ_CELIA": {
+      "name": "FLAG_SINNOH_HIDE_HQ_CELIA",
+      "id": 981
+    },
+    "FLAG_SN_HIDE_HQ_OSCAR": {
+      "name": "FLAG_SINNOH_HIDE_HQ_OSCAR",
+      "id": 982
+    },
+    "FLAG_SN_HIDE_ANTENNA_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_ANTENNA_TEAM",
+      "id": 983
+    },
+    "FLAG_SN_HIDE_ANTENNA_ALLIES": {
+      "name": "FLAG_SINNOH_HIDE_ANTENNA_ALLIES",
+      "id": 984
+    },
+    "FLAG_SN_HQ_MASTER_BALL": {
+      "name": "FLAG_SINNOH_HQ_MASTER_BALL",
+      "id": 985
+    },
+    "FLAG_SN_LEAGUE_BARRY_DONE": {
+      "name": "FLAG_SINNOH_LEAGUE_BARRY_DONE",
+      "id": 986
+    },
+    "FLAG_SN_MARLEY_HEALED": {
+      "name": "FLAG_SINNOH_MARLEY_HEALED",
+      "id": 987
+    },
+    "FLAG_SN_HIDE_FA_PARTY": {
+      "name": "FLAG_SINNOH_HIDE_FA_PARTY",
+      "id": 988
+    },
+    "FLAG_SN_HIDE_FA_NEIGHBORS": {
+      "name": "FLAG_SINNOH_HIDE_FA_NEIGHBORS",
+      "id": 989
+    },
+    "FLAG_SN_HIDE_STARK_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_STARK_TEAM",
+      "id": 990
+    },
+    "FLAG_SN_HIDE_STARK_SPOUSE": {
+      "name": "FLAG_SINNOH_HIDE_STARK_SPOUSE",
+      "id": 991
+    },
+    "FLAG_SN_HIDE_STARK_ROCKETS": {
+      "name": "FLAG_SINNOH_HIDE_STARK_ROCKETS",
+      "id": 992
+    },
+    "FLAG_SN_HIDE_STARK_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_STARK_LOOKER",
+      "id": 993
+    },
+    "FLAG_SN_HIDE_SITE_BOSS": {
+      "name": "FLAG_SINNOH_HIDE_SITE_BOSS",
+      "id": 994
+    },
+    "FLAG_SN_HIDE_SITE_MEMBERS": {
+      "name": "FLAG_SINNOH_HIDE_SITE_MEMBERS",
+      "id": 995
+    },
+    "FLAG_SN_HIDE_SITE_LEADER_1": {
+      "name": "FLAG_SINNOH_HIDE_SITE_LEADER_1",
+      "id": 996
+    },
+    "FLAG_SN_HIDE_SITE_LEADER_2": {
+      "name": "FLAG_SINNOH_HIDE_SITE_LEADER_2",
+      "id": 997
+    },
+    "FLAG_SN_HIDE_SITE_SPOUSE": {
+      "name": "FLAG_SINNOH_HIDE_SITE_SPOUSE",
+      "id": 998
+    },
+    "FLAG_SN_HIDE_SITE_INFORMANT": {
+      "name": "FLAG_SINNOH_HIDE_SITE_INFORMANT",
+      "id": 999
+    },
+    "FLAG_SN_HIDE_HQ_ROCKETS": {
+      "name": "FLAG_SINNOH_HIDE_HQ_ROCKETS",
+      "id": 1000
+    },
+    "FLAG_SN_HIDE_WEEKLY_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_WEEKLY_BARRY",
+      "id": 1001
+    },
+    "FLAG_SN_IRON_RILEY_TEAM": {
+      "name": "FLAG_SINNOH_IRON_RILEY_TEAM",
+      "id": 1002
+    },
+    "FLAG_SN_VISITED_TWINLEAF_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_TWINLEAF_TOWN",
+      "id": 1003
+    },
+    "FLAG_SN_VISITED_SANDGEM_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_SANDGEM_TOWN",
+      "id": 1004
+    },
+    "FLAG_SN_VISITED_JUBILIFE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_JUBILIFE_CITY",
+      "id": 1005
+    },
+    "FLAG_SN_VISITED_OREBURGH_CITY": {
+      "name": "FLAG_SINNOH_VISITED_OREBURGH_CITY",
+      "id": 1006
+    },
+    "FLAG_SN_VISITED_FLOAROMA_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_FLOAROMA_TOWN",
+      "id": 1007
+    },
+    "FLAG_SN_VISITED_ETERNA_CITY": {
+      "name": "FLAG_SINNOH_VISITED_ETERNA_CITY",
+      "id": 1008
+    },
+    "FLAG_SN_VISITED_HEARTHOME_CITY": {
+      "name": "FLAG_SINNOH_VISITED_HEARTHOME_CITY",
+      "id": 1009
+    },
+    "FLAG_SN_VISITED_SOLACEON_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_SOLACEON_TOWN",
+      "id": 1010
+    },
+    "FLAG_SN_VISITED_VEILSTONE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_VEILSTONE_CITY",
+      "id": 1011
+    },
+    "FLAG_SN_VISITED_PASTORIA_CITY": {
+      "name": "FLAG_SINNOH_VISITED_PASTORIA_CITY",
+      "id": 1012
+    },
+    "FLAG_SN_VISITED_CELESTIC_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_CELESTIC_TOWN",
+      "id": 1013
+    },
+    "FLAG_SN_VISITED_CANALAVE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_CANALAVE_CITY",
+      "id": 1014
+    },
+    "FLAG_SN_VISITED_SNOWPOINT_CITY": {
+      "name": "FLAG_SINNOH_VISITED_SNOWPOINT_CITY",
+      "id": 1015
+    },
+    "FLAG_SN_VISITED_SUNYSHORE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_SUNYSHORE_CITY",
+      "id": 1016
+    },
+    "FLAG_SN_VISITED_POKEMON_LEAGUE": {
+      "name": "FLAG_SINNOH_VISITED_POKEMON_LEAGUE",
+      "id": 1017
+    },
+    "FLAG_SN_VISITED_FIGHT_AREA": {
+      "name": "FLAG_SINNOH_VISITED_FIGHT_AREA",
+      "id": 1018
+    },
+    "FLAG_SN_VISITED_SURVIVAL_AREA": {
+      "name": "FLAG_SINNOH_VISITED_SURVIVAL_AREA",
+      "id": 1019
+    },
+    "FLAG_SN_VISITED_RESORT_AREA": {
+      "name": "FLAG_SINNOH_VISITED_RESORT_AREA",
+      "id": 1020
     }
   },
   "vars": {
@@ -3869,6 +4089,46 @@
     "VAR_SN_CENTER": {
       "name": "VAR_SINNOH_CENTER",
       "id": 11
+    },
+    "VAR_SN_SITE_DAY": {
+      "name": "VAR_SINNOH_SITE_DAY",
+      "id": 12
+    },
+    "VAR_SN_SITE_OWNERS": {
+      "name": "VAR_SINNOH_SITE_OWNERS",
+      "id": 13
+    },
+    "VAR_SN_SITE_ACTIVE": {
+      "name": "VAR_SINNOH_SITE_ACTIVE",
+      "id": 14
+    },
+    "VAR_SN_SITE_SIDES": {
+      "name": "VAR_SINNOH_SITE_SIDES",
+      "id": 15
+    },
+    "VAR_SN_SITE_PHASE": {
+      "name": "VAR_SINNOH_SITE_PHASE",
+      "id": 16
+    },
+    "VAR_SN_SITE_SCENE": {
+      "name": "VAR_SINNOH_SITE_SCENE",
+      "id": 17
+    },
+    "VAR_SN_SITE_PARTNER": {
+      "name": "VAR_SINNOH_SITE_PARTNER",
+      "id": 18
+    },
+    "VAR_SN_SITE_HEALS": {
+      "name": "VAR_SINNOH_SITE_HEALS",
+      "id": 19
+    },
+    "VAR_SN_BARRY_WEEK": {
+      "name": "VAR_SINNOH_BARRY_WEEK",
+      "id": 20
+    },
+    "VAR_SN_SITE_CALL": {
+      "name": "VAR_SINNOH_SITE_CALL",
+      "id": 21
     }
   },
   "trainers": {
@@ -5991,6 +6251,130 @@
     "TRAINER_ROCKET_JUAN": {
       "name": "TRAINER_SINNOH_ROCKET_JUAN",
       "id": 487
+    },
+    "TRAINER_ROCKET_VALOR_1": {
+      "name": "TRAINER_SINNOH_ROCKET_VALOR_1",
+      "id": 490
+    },
+    "TRAINER_ROCKET_VALOR_2": {
+      "name": "TRAINER_SINNOH_ROCKET_VALOR_2",
+      "id": 491
+    },
+    "TRAINER_ROCKET_VALOR_3": {
+      "name": "TRAINER_SINNOH_ROCKET_VALOR_3",
+      "id": 492
+    },
+    "TRAINER_ROCKET_JUAN_LAKE": {
+      "name": "TRAINER_SINNOH_ROCKET_JUAN_LAKE",
+      "id": 493
+    },
+    "TRAINER_ROCKET_VERITY_1": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_1",
+      "id": 494
+    },
+    "TRAINER_ROCKET_VERITY_2": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_2",
+      "id": 495
+    },
+    "TRAINER_ROCKET_VERITY_3": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_3",
+      "id": 496
+    },
+    "TRAINER_ROCKET_VERITY_4": {
+      "name": "TRAINER_SINNOH_ROCKET_VERITY_4",
+      "id": 497
+    },
+    "TRAINER_ROCKET_SARA_LAKE": {
+      "name": "TRAINER_SINNOH_ROCKET_SARA_LAKE",
+      "id": 498
+    },
+    "TRAINER_ROCKET_JUAN_HQ": {
+      "name": "TRAINER_SINNOH_ROCKET_JUAN_HQ",
+      "id": 499
+    },
+    "TRAINER_ROCKET_CELIA_HQ": {
+      "name": "TRAINER_SINNOH_ROCKET_CELIA_HQ",
+      "id": 500
+    },
+    "TRAINER_ROCKET_OSCAR": {
+      "name": "TRAINER_SINNOH_ROCKET_OSCAR",
+      "id": 501
+    },
+    "TRAINER_BARRY_LEAGUE_CHIMCHAR": {
+      "name": "TRAINER_SINNOH_BARRY_LEAGUE_CHIMCHAR",
+      "id": 503
+    },
+    "TRAINER_BARRY_LEAGUE_PIPLUP": {
+      "name": "TRAINER_SINNOH_BARRY_LEAGUE_PIPLUP",
+      "id": 504
+    },
+    "TRAINER_BARRY_LEAGUE_TURTWIG": {
+      "name": "TRAINER_SINNOH_BARRY_LEAGUE_TURTWIG",
+      "id": 502
+    },
+    "TRAINER_CYNTHIA": {
+      "name": "TRAINER_SINNOH_CYNTHIA",
+      "id": 505
+    },
+    "TRAINER_CYNTHIA_REMATCH": {
+      "name": "TRAINER_SINNOH_CYNTHIA_REMATCH",
+      "id": 506
+    },
+    "TRAINER_ROCKET_STARK_1": {
+      "name": "TRAINER_SINNOH_ROCKET_STARK_1",
+      "id": 507
+    },
+    "TRAINER_ROCKET_STARK_2": {
+      "name": "TRAINER_SINNOH_ROCKET_STARK_2",
+      "id": 508
+    },
+    "TRAINER_ROCKET_SCIENTIST_1": {
+      "name": "TRAINER_SINNOH_ROCKET_SCIENTIST_1",
+      "id": 509
+    },
+    "TRAINER_ROCKET_SCIENTIST_2": {
+      "name": "TRAINER_SINNOH_ROCKET_SCIENTIST_2",
+      "id": 510
+    },
+    "TRAINER_ROCKET_JUAN_STARK": {
+      "name": "TRAINER_SINNOH_ROCKET_JUAN_STARK",
+      "id": 511
+    },
+    "TRAINER_ROCKET_STARK_3": {
+      "name": "TRAINER_SINNOH_ROCKET_STARK_3",
+      "id": 512
+    },
+    "TRAINER_ROCKET_SITE_1": {
+      "name": "TRAINER_SINNOH_ROCKET_SITE_1",
+      "id": 513
+    },
+    "TRAINER_ROCKET_SITE_2": {
+      "name": "TRAINER_SINNOH_ROCKET_SITE_2",
+      "id": 514
+    },
+    "TRAINER_ROCKET_SITE_3": {
+      "name": "TRAINER_SINNOH_ROCKET_SITE_3",
+      "id": 515
+    },
+    "TRAINER_ROCKET_SARA_SITE": {
+      "name": "TRAINER_SINNOH_ROCKET_SARA_SITE",
+      "id": 516
+    },
+    "TRAINER_ROCKET_CELIA_SITE": {
+      "name": "TRAINER_SINNOH_ROCKET_CELIA_SITE",
+      "id": 517
+    },
+    "TRAINER_ROCKET_OSCAR_SITE": {
+      "name": "TRAINER_SINNOH_ROCKET_OSCAR_SITE",
+      "id": 518
+    },
+    "TRAINER_ROCKET_IRON_1": {
+      "name": "TRAINER_SINNOH_ROCKET_IRON_1",
+      "id": 519
+    },
+    "TRAINER_ROCKET_IRON_2": {
+      "name": "TRAINER_SINNOH_ROCKET_IRON_2",
+      "id": 520
     }
   },
   "berry_trees": {

@@ -186,6 +186,7 @@ enum TrainerTier GetTrainerClassTier(enum TrainerClassID trainerClass)
     case TRAINER_CLASS_CHAMPION:
     case TRAINER_CLASS_CHAMPION_FRLG:
     case TRAINER_CLASS_CHAMPION_JOHTO:
+    case TRAINER_CLASS_CHAMPION_SINNOH:
         return TRAINER_TIER_CHAMPION;
     default:
         return TRAINER_TIER_ORDINARY;
@@ -220,6 +221,7 @@ enum TrainerTier GetTrainerTier(u16 trainerId)
     {
     case TRAINER_RED_2:
     case TRAINER_STEVEN:
+    case TRAINER_SINNOH_CYNTHIA_REMATCH:
     case TRAINER_CHAMPION_REMATCH_SQUIRTLE:
     case TRAINER_CHAMPION_REMATCH_BULBASAUR:
     case TRAINER_CHAMPION_REMATCH_CHARMANDER:
@@ -938,4 +940,5 @@ void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
 void ScalePartnerParty(struct Pokemon *party, u16 trainerId)
 {
     ScaleTrainerTeam(party, trainerId);
+    RivalVariant_TrainSignatureMons(party, trainerId);
 }

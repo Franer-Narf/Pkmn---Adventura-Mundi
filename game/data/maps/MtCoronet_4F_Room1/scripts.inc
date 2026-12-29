@@ -7,19 +7,17 @@ MtCoronet_4F_Room1_EventScript_Grunt::
 	end
 
 MtCoronet_4F_Room1_Text_GruntIntro:
-	.string "Team Galactic is all powerful!\p"
-	.string "Only a fool would show defiance to the\n"
-	.string "mighty might of Team Galactic!$"
+	.string "Strength is the only thing that\n"
+	.string "counts. That's what they teach us.$"
 
 MtCoronet_4F_Room1_Text_GruntDefeat:
-	.string "Not standing up to the mighty is\n"
-	.string "foolish, you say…$"
+	.string "Then, by my own rule,\n"
+	.string "you're the one who's right.$"
 
 MtCoronet_4F_Room1_Text_GruntPost:
-	.string "It doesn’t matter if you’re an adult or\n"
-	.string "a kid if you have POKéMON…\p"
-	.string "POKéMON are the equalizers. I should\n"
-	.string "have realized sooner…$"
+	.string "If being strong makes you right, you\n"
+	.string "stop being right the day you lose.\p"
+	.string "I need a better rule.$"
 
 MtCoronet_4F_Room1_EventScript_Grunt2::
 	trainerbattle_single TRAINER_SINNOH_VALERIE_4, MtCoronet_4F_Room1_Text_Grunt2Intro, MtCoronet_4F_Room1_Text_Grunt2Defeat
@@ -27,15 +25,14 @@ MtCoronet_4F_Room1_EventScript_Grunt2::
 	end
 
 MtCoronet_4F_Room1_Text_Grunt2Intro:
-	.string "Our time is coming! A time for us alone!\p"
-	.string "We’ll send you back in time. A time\n"
-	.string "before you started training!$"
+	.string "Somebody else out for a walk in the\n"
+	.string "mountains. And I'm the one working.$"
 
 MtCoronet_4F_Room1_Text_Grunt2Defeat:
-	.string "Gyah!$"
+	.string "I can't even do that well.$"
 
 MtCoronet_4F_Room1_Text_Grunt2Post:
-	.string "You can struggle all you want, but you\n"
-	.string "can’t stop Team Galactic alone!\p"
-	.string "It doesn’t matter how many POKéMON\n"
-	.string "you try to use as your tools!$"
+	.string "My Pokémon battle for me, even\n"
+	.string "though they don't like what we do.\p"
+	.string "I've seen it in their eyes.\n"
+	.string "And I've looked the other way.$"

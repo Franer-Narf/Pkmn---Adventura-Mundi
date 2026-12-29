@@ -199,7 +199,7 @@ static enum TrainerPicID RecordedPartnerGetTrainerBackPicId(enum DifficultyLevel
     enum TrainerPicID trainerPicId;
 
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
-        trainerPicId = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
+        trainerPicId = RivalVariant_GetTrainerPic(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
     else
         trainerPicId = GetPlayerTrainerPic(gSaveBlock2Ptr->playerGender, GAME_VERSION);
 
@@ -219,7 +219,7 @@ static void RecordedPartnerHandleDrawTrainerPic(enum BattlerId battler)
 
     if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
-        trainerPicId = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
+        trainerPicId = RivalVariant_GetTrainerPic(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
         xPos = 90;
         yPos = HasTrainerBackPic(trainerPicId) ? (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80 : 80;
     }
@@ -287,7 +287,7 @@ static void RecordedPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)
 
     if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
-        enum TrainerPicID pic = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
+        enum TrainerPicID pic = RivalVariant_GetTrainerPic(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
         trainerPal = HasTrainerBackPic(pic) ? GetTrainerBackPicPalette(pic) : GetTrainerFrontPicPalette(pic);
     }
     else if (IsAiVsAiBattle())

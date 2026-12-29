@@ -68,7 +68,7 @@ void RivalVariant_ScrGet(struct ScriptContext *ctx)
 void RivalVariant_ScrGiveEgg(struct ScriptContext *ctx)
 {
     struct Pokemon egg;
-    u8 count = RIVAL_EGG_STEPS / RIVAL_EGG_STEPS_PER_COUNT;
+    u8 count = FIXED_EGG_STEPS / FIXED_EGG_STEPS_PER_COUNT;
 
     CreateEggWithStarterStats(&egg, SPECIES_EEVEE, TRUE);
     SetMonData(&egg, MON_DATA_FRIENDSHIP, &count);

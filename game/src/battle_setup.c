@@ -1,4 +1,5 @@
 #include "global.h"
+#include "companions.h"
 #include "competition_desk.h"
 #include "battle.h"
 #include "load_save.h"
@@ -29,6 +30,7 @@
 #include "strings.h"
 #include "trainer_hill.h"
 #include "secret_base.h"
+#include "sinnoh_sites.h"
 #include "string_util.h"
 #include "overworld.h"
 #include "field_weather.h"
@@ -49,6 +51,7 @@
 #include "field_name_box.h"
 #include "wild_encounter_ow.h"
 #include "constants/battle_frontier.h"
+#include "constants/battle_partner.h"
 #include "constants/battle_setup.h"
 #include "constants/event_objects.h"
 #include "constants/game_stat.h"
@@ -2255,11 +2258,18 @@ u16 CountBattledRematchTeams(u16 trainerId)
 
 void SetMultiTrainerBattle(struct ScriptContext *ctx)
 {
+    u32 partnerId;
+
     InitTrainerBattleParameter();
 
     TRAINER_BATTLE_PARAM.opponentA = ScriptReadHalfword(ctx);
     TRAINER_BATTLE_PARAM.defeatTextA = (u8*)ScriptReadWord(ctx);
     TRAINER_BATTLE_PARAM.opponentB = ScriptReadHalfword(ctx);
     TRAINER_BATTLE_PARAM.defeatTextB = (u8*)ScriptReadWord(ctx);
-    gPartnerTrainerId = TRAINER_PARTNER(ScriptReadHalfword(ctx));
+    partnerId = ScriptReadHalfword(ctx);
+    if (partnerId == PARTNER_SINNOH_SITE)
+        partnerId = SinnohSites_GetPartner();
+    if (partnerId == PARTNER_SPOUSE)
+        partnerId = Companions_GetSpousePartner();
+    gPartnerTrainerId = TRAINER_PARTNER(partnerId);
 };

@@ -631,6 +631,14 @@
       "y": 18,
       "respawn_map": "MAP_RESORT_AREA_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_RESORT_AREA_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_TWINLEAF_TOWN",
+      "map": "MAP_TWINLEAF_TOWN",
+      "x": 16,
+      "y": 19,
+      "respawn_map": "MAP_SANDGEM_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_SANDGEM_NURSE"
     }
   ]
 }

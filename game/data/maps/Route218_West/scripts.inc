@@ -20,13 +20,6 @@ Route218_West_EventScript_SNScientist::
 	waitmovement LOCALID_SN_GATE_SCIENTIST
 	sn_playerface LOCALID_SN_GATE_SCIENTIST, 1
 	waitmovement OBJ_EVENT_ID_PLAYER
-	checkplayergender
-	goto_if_eq VAR_RESULT, FEMALE, Route218_West_EventScript_SNScientistF
-	msgbox Route218_West_Text_SNUpgradeM, MSGBOX_DEFAULT
-	goto Route218_West_EventScript_SNScientistN
-Route218_West_EventScript_SNScientistF:
-	msgbox Route218_West_Text_SNUpgradeF, MSGBOX_DEFAULT
-Route218_West_EventScript_SNScientistN:
 	msgbox Route218_West_Text_SNUpgrade, MSGBOX_DEFAULT
 	closemessage
 	sn_walkto LOCALID_SN_GATE_SCIENTIST, 9, 20, SN_SPEED_NORMAL, 0, 0, 0
@@ -37,46 +30,19 @@ Route218_West_EventScript_SNScientist_End:
 	releaseall
 	end
 
-Route218_West_Text_SNUpgradeM:
-	.string "{PLAYER}, long time, no see!\p"
-	.string "Oh? You look puzzled. You’re wondering\n"
-	.string "who I am.\p"
-	.string "I’m Professor Rowan’s assistant and\n"
-	.string "Dawn’s father.\p"
-	.string "The professor asked that I upgrade\n"
-	.string "your POKéDEX, you see.\p"
-	.string "So I’d chosen this spot on a hunch\n"
-	.string "that you’d pass through.\p"
-	.string "{PLAYER}, may I have your POKéDEX for a\n"
-	.string "moment?$"
-
-Route218_West_Text_SNUpgradeF:
-	.string "{PLAYER}, long time, no see!\p"
-	.string "Oh? You look puzzled. You’re wondering\n"
-	.string "who I am.\p"
-	.string "I’m Professor Rowan’s assistant and\n"
-	.string "Lucas’s father.\p"
-	.string "The professor asked that I upgrade\n"
-	.string "your POKéDEX, you see.\p"
-	.string "So I’d chosen this spot on a hunch\n"
-	.string "that you’d pass through.\p"
-	.string "{PLAYER}, may I have your POKéDEX for a\n"
-	.string "moment?$"
-
 Route218_West_Text_SNUpgrade:
-	.string "Let’s see… Was I supposed to put in\n"
-	.string "the software here…?\p"
-	.string "Ka-chunk. Ka-chunk!\p"
-	.string "All done! I’ve upgraded your POKéDEX!\p"
-	.string "I should explain how it’s been\n"
-	.string "upgraded, shouldn’t I?\p"
-	.string "It can now display images of male and\n"
-	.string "female POKéMON.\p"
-	.string "OK, I’ll leave you to carry on with your\n"
-	.string "project for the professor…\p"
-	.string "…May I also ask you to keep an eye on\n"
-	.string "Team Galactic?\p"
-	.string "The professor is concerned about what\n"
-	.string "happened in Jubilife City…\p"
-	.string "It’s probably nothing to worry over!\n"
-	.string "I’ll be on my way now.$"
+	.string "You're {PLAYER}, aren't you?\n"
+	.string "I'm Lucas's father,\l"
+	.string "and I work with Professor Rowan.\p"
+	.string "He told me that you'd come this\n"
+	.string "way sooner or later. I've been\l"
+	.string "here for three days. “Sooner\l"
+	.string "or later” wasn't very precise.\p"
+	.string "May I have your\n"
+	.string "POKéDEX for a moment?\p"
+	.string "There. Now it shows how males and\n"
+	.string "females of the same species differ.\l"
+	.string "It took me two years to draw them all.\p"
+	.string "My son writes to me about you.\n"
+	.string "He says that you listen before you\l"
+	.string "speak. That can't be learned from me.$"

@@ -4,6 +4,7 @@
 #include "battle_setup.h"
 #include "bg.h"
 #include "birch_pc.h"
+#include "bug_contest.h"
 #include "data.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -20,9 +21,11 @@
 #include "random.h"
 #include "region_map.h"
 #include "rtc.h"
+#include "safari_zone.h"
 #include "script.h"
 #include "script_movement.h"
 #include "sound.h"
+#include "sinnoh_sites.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
@@ -98,7 +101,8 @@ struct MatchCallState
     u64 lastCheck; // Elapsed play seconds; calls scheduled up to here are over.
     u16 trainerId;
     u8 stepCounter;
-    bool8 triggeredFromScript;
+    bool8 triggeredFromScript:1;
+    bool8 isSinnohSite:1; // ARCHIE or MAXIE, with news of the battles for the four places.
 };
 
 struct MatchCallTrainerTextInfo
@@ -1098,6 +1102,37 @@ static bool32 MapAllowsMatchCall(void)
     return TRUE;
 }
 
+// ARCHIE and MAXIE call in every region, also in caves and buildings. They wait while the player is in a
+// challenge or a contest, or with other players.
+static bool32 MapAllowsSinnohSiteCall(void)
+{
+    if (GetSafariZoneFlag() || GetBugContestFlag() || IsOverworldLinkActive())
+        return FALSE;
+    if (MapAllowsMatchCall())
+        return TRUE;
+
+    switch (gMapHeader.mapType)
+    {
+    case MAP_TYPE_UNDERGROUND:
+    case MAP_TYPE_UNDERWATER:
+        return TRUE;
+    case MAP_TYPE_INDOOR:
+        switch (gMapHeader.regionMapSectionId)
+        {
+        case MAPSEC_BATTLE_FRONTIER:
+        case MAPSEC_TRAINER_HILL:
+        case MAPSEC_TRAINER_TOWER_2:
+        case MAPSEC_DYNAMIC:
+        case MAPSEC_SPECIAL_AREA:
+            return FALSE;
+        default:
+            return TRUE;
+        }
+    default:
+        return FALSE;
+    }
+}
+
 static bool32 UpdateMatchCallStepCounter(void)
 {
     if (++sMatchCallState.stepCounter >= 10)
@@ -1120,6 +1155,7 @@ static bool32 SelectMatchCallTrainer(void)
 
     sMatchCallState.trainerId = GetActiveMatchCallTrainerId(Random() % numRegistered);
     sMatchCallState.triggeredFromScript = FALSE;
+    sMatchCallState.isSinnohSite = FALSE;
     if (sMatchCallState.trainerId == REMATCH_TABLE_ENTRIES)
         return FALSE;
 
@@ -1170,9 +1206,18 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
 */
 bool32 TryStartMatchCall(void)
 {
-    if (FlagGet(FLAG_HAS_MATCH_CALL)
-        && UpdateMatchCallStepCounter()
-        && IsMatchCallDue()
+    if (!FlagGet(FLAG_HAS_MATCH_CALL) || !UpdateMatchCallStepCounter())
+        return FALSE;
+
+    if (MapAllowsSinnohSiteCall() && SinnohSites_IsCallDue())
+    {
+        sMatchCallState.triggeredFromScript = FALSE;
+        sMatchCallState.isSinnohSite = TRUE;
+        StartMatchCall();
+        return TRUE;
+    }
+
+    if (IsMatchCallDue()
         && MapAllowsMatchCall()
         && SelectMatchCallTrainer())
     {
@@ -1336,7 +1381,9 @@ static bool32 MatchCall_PrintIntro(u8 taskId)
         FillWindowPixelBuffer(tWindowId, PIXEL_FILL(8));
 
         // Ready the message (and the speaker's name if possible)
-        if (!sMatchCallState.triggeredFromScript)
+        if (!sMatchCallState.triggeredFromScript && sMatchCallState.isSinnohSite)
+            SinnohSites_BufferCall(gStringVar4);
+        else if (!sMatchCallState.triggeredFromScript)
             SelectMatchCallMessage(sMatchCallState.trainerId, gStringVar4);
 
         if (IsSpeakerBuffered(gStringVar4))

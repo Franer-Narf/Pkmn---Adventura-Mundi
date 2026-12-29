@@ -374,9 +374,6 @@
     ],
     "HearthomeCity": [
       "puerta 4: MAP_LILYCOVE_CITY_CONTEST_LOBBY"
-    ],
-    "FightArea_FrontierGate": [
-      "puerta 1: MAP_BATTLE_FRONTIER_OUTSIDE_WEST"
     ]
   },
   "specials": {

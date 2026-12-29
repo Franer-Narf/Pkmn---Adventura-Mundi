@@ -25,6 +25,7 @@
 #include "fldeff.h"
 #include "regions.h"
 #include "region_map.h"
+#include "sinnoh_fly.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
@@ -473,23 +474,6 @@ static const u8 sFlyHealLocations[] =
     [MAPSEC_BLACKTHORN_CITY] = HEAL_LOCATION_BLACKTHORN_CITY,
     [MAPSEC_JOHTO_INDIGO_PLATEAU] = HEAL_LOCATION_JOHTO_INDIGO_PLATEAU,
     [MAPSEC_PRIVATE_ISLAND] = HEAL_LOCATION_PRIVATE_ISLAND,
-    [MAPSEC_SANDGEM_TOWN] = HEAL_LOCATION_SANDGEM_TOWN,
-    [MAPSEC_JUBILIFE_CITY] = HEAL_LOCATION_JUBILIFE_CITY,
-    [MAPSEC_OREBURGH_CITY] = HEAL_LOCATION_OREBURGH_CITY,
-    [MAPSEC_FLOAROMA_TOWN] = HEAL_LOCATION_FLOAROMA_TOWN,
-    [MAPSEC_ETERNA_CITY] = HEAL_LOCATION_ETERNA_CITY,
-    [MAPSEC_HEARTHOME_CITY] = HEAL_LOCATION_HEARTHOME_CITY,
-    [MAPSEC_SOLACEON_TOWN] = HEAL_LOCATION_SOLACEON_TOWN,
-    [MAPSEC_CELESTIC_TOWN] = HEAL_LOCATION_CELESTIC_TOWN,
-    [MAPSEC_VEILSTONE_CITY] = HEAL_LOCATION_VEILSTONE_CITY,
-    [MAPSEC_PASTORIA_CITY] = HEAL_LOCATION_PASTORIA_CITY,
-    [MAPSEC_CANALAVE_CITY] = HEAL_LOCATION_CANALAVE_CITY,
-    [MAPSEC_SNOWPOINT_CITY] = HEAL_LOCATION_SNOWPOINT_CITY,
-    [MAPSEC_SUNYSHORE_CITY] = HEAL_LOCATION_SUNYSHORE_CITY,
-    [MAPSEC_FIGHT_AREA] = HEAL_LOCATION_FIGHT_AREA,
-    [MAPSEC_SURVIVAL_AREA] = HEAL_LOCATION_SURVIVAL_AREA,
-    [MAPSEC_RESORT_AREA] = HEAL_LOCATION_RESORT_AREA,
-    [MAPSEC_SINNOH_POKEMON_LEAGUE] = HEAL_LOCATION_POKEMON_LEAGUE_NORTH,
 };
 
 static const u8 *const sEverGrandeCityNames[] =
@@ -1184,7 +1168,7 @@ mapsec_u16_t GetRegionMapSecIdAtForType(enum RegionMapType type, u16 x, u16 y)
 bool8 RegionMap_SetDestination(mapsec_u16_t section)
 {
     u16 x, y;
-    if (section >= MAPSEC_COUNT || section == MAPSEC_NONE || section == MAPSEC_PRIVATE_ISLAND || section == MAPSEC_DYNAMIC)
+    if (section >= MAPSEC_COUNT || section == MAPSEC_NONE || section == MAPSEC_DYNAMIC)
         return FALSE;
     for (y = MAPCURSOR_Y_MIN; y <= MAPCURSOR_Y_MAX; y++)
         for (x = MAPCURSOR_X_MIN; x <= MAPCURSOR_X_MAX; x++)
@@ -1417,47 +1401,10 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
 }
 
-// Keep the map usable while the visit flags are pending in the regional bank.
-// Never treat the story's invitation or a healed party as proof of a visit.
-static bool32 SinnohCityVisited(mapsec_u16_t section)
-{
-#ifdef FLAG_SINNOH_VISITED_TWINLEAF_TOWN
-    static const u16 visits[SINNOH_MAPSEC_COUNT] =
-    {
-        [MAPSEC_TWINLEAF_TOWN - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_TWINLEAF_TOWN,
-        [MAPSEC_SANDGEM_TOWN - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_SANDGEM_TOWN,
-        [MAPSEC_JUBILIFE_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_JUBILIFE_CITY,
-        [MAPSEC_OREBURGH_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_OREBURGH_CITY,
-        [MAPSEC_FLOAROMA_TOWN - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_FLOAROMA_TOWN,
-        [MAPSEC_ETERNA_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_ETERNA_CITY,
-        [MAPSEC_HEARTHOME_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_HEARTHOME_CITY,
-        [MAPSEC_SOLACEON_TOWN - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_SOLACEON_TOWN,
-        [MAPSEC_CELESTIC_TOWN - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_CELESTIC_TOWN,
-        [MAPSEC_VEILSTONE_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_VEILSTONE_CITY,
-        [MAPSEC_PASTORIA_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_PASTORIA_CITY,
-        [MAPSEC_CANALAVE_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_CANALAVE_CITY,
-        [MAPSEC_SNOWPOINT_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_SNOWPOINT_CITY,
-        [MAPSEC_SUNYSHORE_CITY - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_SUNYSHORE_CITY,
-        [MAPSEC_FIGHT_AREA - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_FIGHT_AREA,
-        [MAPSEC_SURVIVAL_AREA - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_SURVIVAL_AREA,
-        [MAPSEC_RESORT_AREA - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_RESORT_AREA,
-        [MAPSEC_SINNOH_POKEMON_LEAGUE - SINNOH_MAPSEC_START] = FLAG_SINNOH_VISITED_POKEMON_LEAGUE,
-    };
-    u32 access = Adventura_GetSinnohAccess();
-    u16 flag = visits[section - SINNOH_MAPSEC_START];
-    bool32 island = section == MAPSEC_FIGHT_AREA || section == MAPSEC_SURVIVAL_AREA || section == MAPSEC_RESORT_AREA;
-
-    return flag != 0 && access >= (island ? SINNOH_ACCESS_ISLAND : SINNOH_ACCESS_OPEN) && FlagGet(flag);
-#else
-    return FALSE;
-#endif
-}
-
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
 {
-    if (mapSecId >= SINNOH_MAPSEC_START && mapSecId <= SINNOH_MAPSEC_END
-        && (mapSecId == MAPSEC_TWINLEAF_TOWN || (mapSecId < ARRAY_COUNT(sFlyHealLocations) && sFlyHealLocations[mapSecId] != HEAL_LOCATION_NONE)))
-        return SinnohCityVisited(mapSecId) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
+    if (SinnohFly_IsDestination(mapSecId))
+        return SinnohFly_IsVisited(mapSecId) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
 
     switch (mapSecId)
     {
@@ -2225,9 +2172,12 @@ static void CreateFlyDestIcons(void)
     u16 shape;
     u8 spriteId;
 
-    for (i = 0; i < ARRAY_COUNT(sFlyHealLocations); i++)
+    for (i = 0; i < MAPSEC_COUNT; i++)
     {
-        if ((sFlyHealLocations[i] == HEAL_LOCATION_NONE && i != MAPSEC_TWINLEAF_TOWN) || GetRegionMapType(i) != regionMapType)
+        if (GetRegionMapType(i) != regionMapType)
+            continue;
+        if (regionMapType == REGION_MAP_SINNOH ? !SinnohFly_IsDestination(i)
+            : i >= ARRAY_COUNT(sFlyHealLocations) || sFlyHealLocations[i] == HEAL_LOCATION_NONE)
             continue;
         if (GetMapsecType(i) == MAPSECTYPE_NONE) // Not on the map yet
             continue;
@@ -2423,15 +2373,16 @@ static const struct HealLocation *FilterFlyDestination(const struct RegionMap *r
                         ? HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE : HEAL_LOCATION_EVER_GRANDE_CITY;
         break;
     default:
-        if (section >= ARRAY_COUNT(sFlyHealLocations))
+        if (mapType == REGION_MAP_SINNOH)
+            healLocationId = SinnohFly_GetHealLocation(section);
+        else if (section < ARRAY_COUNT(sFlyHealLocations))
+            healLocationId = sFlyHealLocations[section];
+        else
             return NULL;
-        healLocationId = sFlyHealLocations[section];
         break;
     }
 
-    // Twinleaf has no Pokemon Center. Its front door is a Fly target only.
-    static const struct HealLocation twinleaf = { MAP_GROUP(MAP_TWINLEAF_TOWN), MAP_NUM(MAP_TWINLEAF_TOWN), 16, 19 };
-    landing = section == MAPSEC_TWINLEAF_TOWN ? &twinleaf : GetHealLocation(healLocationId);
+    landing = GetHealLocation(healLocationId);
     if (landing == NULL)
         return NULL;
     header = Overworld_GetMapHeaderByGroupAndId(landing->mapGroup, landing->mapNum);

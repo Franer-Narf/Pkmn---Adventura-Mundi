@@ -1,10 +1,34 @@
+## 2.5 · Pokéathlon de Sinnoh: Rompelosas y Descenso Nevado
+
+El edificio al norte de la Zona de Combate abre su Pokéathlon, con las dos pruebas que eligió Franer. En Rompelosas hay que golpear cuando la aguja pasa por el centro, y en Descenso Nevado, pasar entre las banderas y saltar los montículos. Hay mostradores, gradas con apuestas, batidora y gente nueva. Se compite una vez al día entre Johto y Sinnoh. No cambia el guardado. [Informe](POKEATHLON.md#el-pokéathlon-de-sinnoh).
+
+## 2.5 · Combates dobles: tres Pokémon por entrenador y aliados de espaldas
+
+En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales, cada uno con su propio dibujo, hecho a partir de los que ya tenía el juego. Estos dibujos son provisionales. No cambia el guardado.
+
+## 2.5 · La hierba alta deja ver al personaje
+
+En la hierba alta de Hoenn y de Sinnoh solo asomaba la gorra. Ahora se ve al personaje, y al Pokémon que lo sigue, hasta el pecho. No cambia el guardado.
+
+## 2.5 · Sinnoh: batallas por las instalaciones
+
+Terminada la historia de Sinnoh, el Team Rocket disputa con Aqua y Magma el Valle Eólico, el edificio de Ciudad Vetusta y el almacén y la sede de Ciudad Rocavelo. Hay una batalla cada dos días de juego. Aquiles y Magno avisan por el PokéNav en cualquier región, y una persona en cada Centro Pokémon cuenta quién manda en cada sitio. Se puede luchar en solitario, junto a uno de ellos o junto al cónyuge, que además cura tres veces por misión. Cada victoria da 13.000 ₽, un Huevo variocolor de cualquier Pokémon del juego, que se abre a los 1.000 pasos, y tres Pokécubos raros. Israel espera cada semana una revancha en Puerto Gresca. El resumen de los Huevos de 1.000 pasos muestra ahora los que faltan de verdad. También se pueden terminar ya dos encuentros que se quedaban a medias: Maiza sale de la Cueva Extravío y Quinoa lucha junto al jugador en Isla Hierro contra dos reclutas del Team Rocket antes de darle su Huevo. Los cinco compañeros hablan con más madurez en el Café Revancha. No cambia el guardado. [Reglas](SINNOH.md)
+
+## 2.5 · Sinnoh: la Liga, la Montaña Dura y el Diario
+
+Montado el final de la historia, según el guion aprobado: Israel ante la Calle Victoria, Sémola dentro de ella, el combate con Cintia, el Hall de la Fama con Serbal, la fiesta de Jericor en Puerto Gresca y la Montaña Dura, con tres combates dobles junto a Aquiles, Magno y el cónyuge, o Bulgur si no lo hay. Perder en la Liga de Sinnoh obliga a empezarla de nuevo, como en las demás. El Diario de Historia muestra la cuarta región con 45 pasos. Los esbirros del Monte Corona, Quinoa y el abuelo de la Ruta 228 tienen frases nuevas, y ya no queda ningún texto de Sinnoh en inglés en la ROM española. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
+
+## 2.5 · Sinnoh: tercer acto de la historia
+
+Montadas las escenas de la biblioteca de Ciudad Canal a la sede del Team Rocket en Ciudad Rocavelo, según el guion aprobado: la reunión con Serbal, los tres lagos en cualquier orden, la llave que pierde María, el discurso de Óscar, los combates con Juan, Celia y Óscar, y la antena que apagan Manu y María. El Lago Valor ya no se seca ni hay explosión. Las frases de Óscar dependen de si el Team Rocket ha caído en Kanto y en Johto. Vencido Óscar se abre el paso a Ciudad Marina. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
+
 ## 2.5 · Sinnoh: segundo acto de la historia
 
 Montadas las escenas de la Ruta 203 a Ciudad Canal, según el guion aprobado: los tres combates con Israel, la central del Valle Eólico con Aquiles, el Bosque Vetusto con Malta, el edificio de Ciudad Vetusta con Magno, el encuentro con Óscar en el Monte Corona, la maleta de Maya en Ciudad Rocavelo, el Gran Pantano, la poción de Cintia y la antena de Pueblo Caelestis. Los discos de Gigaimpacto y Danza Espada se reciben en la historia y ya no se canjean en el casino. La Poción Secreta de Johto y la de Sinnoh no se estorban. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
 
 ## 2.5 · Maya y León, en los encuentros
 
-Al conocerlos en el laboratorio de Pueblo Arena, Maya (con jugador chico) o León (con jugadora chica) se suma a los encuentros con los ayudantes, y se le puede dar la Pulsera Gemela. No cambia el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
+Al conocerlos en el laboratorio de Pueblo Arena, Maya (con jugador chico) o León (con jugadora chica) se suma a los encuentros con los ayudantes, y se le puede dar la Pulsera Gemela. En el Lago Veraz no hay encuentros mientras lo ocupa el Team Rocket. No cambia el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)
 
 ## 2.5 · Sinnoh: primer acto de la historia
 

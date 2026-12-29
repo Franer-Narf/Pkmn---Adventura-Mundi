@@ -193,6 +193,9 @@ DUPLICATE_TRAINER_OK = {
     # final party, and gabby_and_ty.inc does `cleartrainerflag TRAINER_GABBY_AND_TY_6` outright
     # "to allow infinite rematches" -- the shared defeat flag is the feature. Vanilla.
     "TRAINER_GABBY_AND_TY_6": "roaming interview duo, flag cleared on purpose for rematches",
+    # Barry's weekly rematch in the Fight Area brings the team he had at the League. Both scenes use
+    # trainerbattle_no_intro, and VAR_SINNOH_BARRY_WEEK keeps it to one a week.
+    "TRAINER_SINNOH_BARRY_LEAGUE_TURTWIG": "League scene / weekly rematch, neither reads the flag",
     # Jessie & James turn up at five sites (Mt. Moon, Rocket Hideout, Slowpoke Well, Radio Tower,
     # Route 118) with one id pair for the early appearances and one for the late ones. Every site
     # uses trainerbattle_two_trainers, which reads no defeat flag, and each has its own
@@ -230,6 +233,7 @@ SHARED_STATE_OK = {
     "FLAG_SYS_USE_STRENGTH": "field-move state, cleared on every map load",
     "FLAG_SYS_CTRL_OBJ_DELETE": "script control flag, cleared after use",
     "FLAG_SINNOH_ISLAND_HOST_MET": "the Hoenn Battle Frontier sailor stops mentioning Barry once the player has met him in Sinnoh",
+    "FLAG_DEFEATED_LEADER_GIOVANNI": "Óscar's speech in Veilstone mentions whether Team Rocket has fallen in Kanto; Sinnoh only reads it",
     "FLAG_IS_CHAMPION": "engine link-compatibility bit; story gates use the per-region champion flags",
     "FLAG_KANTO_CHAMPION": "read by the hub and the other regions on purpose",
     "FLAG_JOHTO_CHAMPION": "read by the hub and the other regions on purpose",
@@ -319,6 +323,7 @@ SHARED_STATE_OK = {
     "FLAG_RECEIVED_YELLOW_SCARF": "Pastoria's scarf man runs Slateport's script: one set of scarves per save",
     "VAR_SLATEPORT_FAN_CLUB_STATE": "state 2 only says that the shared set of scarves is complete",
     "FLAG_SYS_PC_LANETTE": "one storage system; the PC shows its maker's name once either house is visited",
+    "FLAG_DAILY_POKEATHLON_COMPETED": "one Pokéathlon competition a day, in Johto or in Sinnoh",
     "FLAG_DAILY_PICKED_LOTO_TICKET": "one lottery: Lilycove and Jubilife draw a single ticket a day",
     "VAR_POKELOT_PRIZE_ITEM": "one lottery: the pending prize can be collected at either counter",
     "VAR_POKELOT_PRIZE_PLACE": "one lottery: the pending prize can be collected at either counter",

@@ -13,6 +13,7 @@ VeilstoneCity_GalacticWarehouse_OnTransitionEnd:
 	end
 
 VeilstoneCity_GalacticWarehouse_OnFrame:
+	map_script_2 VAR_TEMP_E, 1, SinnohSites_EventScript_Arrive
 	map_script_2 VAR_TEMP_1, 1, VeilstoneCity_GalacticWarehouse_EventScript_Juan
 	.2byte 0
 
@@ -66,7 +67,7 @@ VeilstoneCity_GalacticWarehouse_Movement_JumpOut:
 	step_end
 
 VeilstoneCity_GalacticWarehouse_EventScript_SNBackDoor::
-	goto_if_set FLAG_SINNOH_VEIL_STORAGE_OPEN, VeilstoneCity_GalacticWarehouse_EventScript_SNBackDoor_End
+	goto_if_set FLAG_SINNOH_KEY_GALACTIC_KEY, VeilstoneCity_GalacticWarehouse_EventScript_SNBackDoor_End
 	lockall
 	msgbox VeilstoneCity_GalacticWarehouse_Text_BackDoorLocked, MSGBOX_DEFAULT
 	closemessage

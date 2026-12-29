@@ -1175,54 +1175,56 @@ SurvivalArea_Battleground_EventScript_SNBuck_Done2:
 	end
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattle:
-	.string "Buck: Ehehehe! You’re here at last!\n"
-	.string "Let’s not waste time! Let’s do this!$"
+	.string "Buck: I've been polishing\n"
+	.string "the same table for an hour.\l"
+	.string "Do me a favor and battle me.$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_Intro:
-	.string "Buck: …I’m telling you right now. I’m\n"
-	.string "seriously tough. Act surprised!$"
+	.string "Buck: I warn you that I'm good. I also\n"
+	.string "warn you that I say that to everyone.$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_DeclinedBattle:
-	.string "Buck: Huh, what? That takes the wind\n"
-	.string "out of my sails.\p"
-	.string "Well, since you’re here, kick back, make\n"
-	.string "yourself at home, and all that.$"
+	.string "Buck: As you like.\n"
+	.string "Staying seated is also a decision,\l"
+	.string "and here it comes with sugar.$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattleAgain:
-	.string "Buck: What? What?! So we are going to\n"
-	.string "battle?$"
+	.string "Buck: Did you think it over with\n"
+	.string "your coffee? Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_Defeat:
-	.string "Buck: Fweh! Too much!\p"
-	.string "I guess I’ll better my team at the\n"
-	.string "Battle Tower.$"
+	.string "Buck: I talk a lot so that nobody\n"
+	.string "notices when I'm nervous.\l"
+	.string "You did notice, right?$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattle2:
-	.string "Buck: One, there’s no shortcuts in the\n"
-	.string "way of POKéMON!\p"
-	.string "Two… Never mind that, let’s do this!$"
+	.string "Buck: I had a speech ready\n"
+	.string "about the path of the Trainer.\l"
+	.string "I'll spare you. Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_Intro2:
-	.string "Buck: I can feel my POKéMON shivering\n"
-	.string "inside their POKé BALLS!\p"
-	.string "It’s out of anticipation, not fear!$"
+	.string "Buck: My Poké Balls are shaking.\n"
+	.string "I'd like to think it's\l"
+	.string "them and not my hand.$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_DeclinedBattle2:
-	.string "Buck: Hey! This place! It’s named the\n"
-	.string "Battleground for a reason!$"
+	.string "Buck: No battle? Then I'll have\n"
+	.string "to charge you for the coffee.$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_AskBattleAgain2:
-	.string "Buck: So? Do you feel like battling\n"
-	.string "now?$"
+	.string "Buck: You keep looking\n"
+	.string "at me sideways.\l"
+	.string "That's either a battle or a complaint.$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Text_Defeat2:
-	.string "Buck: Fweh! Too much!\p"
-	.string "I guess I’ll better my team on Stark\n"
-	.string "Mountain!$"
+	.string "Buck: My brother is in the\n"
+	.string "Elite Four and I run a café.\p"
+	.string "For years it bothered me when\n"
+	.string "people compared us. Now I ask\l"
+	.string "them what they want to drink.$"
 
 SurvivalArea_Battleground_EventScript_SNBuck_Lose:
-	.string "Buck: Well done! That was a great\n"
-	.string "battle!$"
+	.string "Buck: Fine. I'll wipe the tables, then.$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl::
 	lock
@@ -1279,55 +1281,56 @@ SurvivalArea_Battleground_EventScript_SNCheryl_Done2:
 	end
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattle:
-	.string "Cheryl: Oh, hello, {PLAYER}. You’re my\n"
-	.string "opponent of the day?$"
+	.string "Cheryl: {PLAYER}, how good to see you.\n"
+	.string "Will you give me a battle\l"
+	.string "before the tea gets cold?$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_Intro:
-	.string "Cheryl: My POKéMON have been itching\n"
-	.string "for a battle.$"
+	.string "Cheryl: Don't let my voice fool you. My\n"
+	.string "Pokémon have never heard me give up.$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_DeclinedBattle:
-	.string "Cheryl: Oh, but my POKéMON were itching\n"
-	.string "for a battle…$"
+	.string "Cheryl: Then let's talk. My Pokémon\n"
+	.string "will thank you for the rest,\l"
+	.string "even if they pretend otherwise.$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattleAgain:
-	.string "Cheryl: {PLAYER}, may I ask you for a\n"
-	.string "battle?$"
+	.string "Cheryl: The tea did get cold. Shall\n"
+	.string "we make the most of it and battle?$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_Defeat:
-	.string "Cheryl: Thank you, {PLAYER}!\p"
-	.string "Thanks to you, my adorable POKéMON\n"
-	.string "became a little tougher.$"
+	.string "Cheryl: I used to apologize to my\n"
+	.string "Pokémon after losing. They looked\l"
+	.string "at me without understanding.\p"
+	.string "I think they were right.$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattle2:
-	.string "Cheryl: It’s been a long time… Hasn’t\n"
-	.string "it?\p"
-	.string "Would you care to have a battle with\n"
-	.string "me?$"
+	.string "Cheryl: I crossed the whole\n"
+	.string "forest again, on my own this time.\l"
+	.string "Shall I show you what I learned?$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_Intro2:
-	.string "Cheryl: I should warn you, my POKéMON\n"
-	.string "can be quite rambunctious.$"
+	.string "Cheryl: I'm still scared\n"
+	.string "before every battle.\l"
+	.string "I've stopped waiting for it to pass.$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_DeclinedBattle2:
-	.string "Cheryl: Giggle…\p"
-	.string "POKéMON would get worn out if we\n"
-	.string "battled all the time, wouldn’t they?$"
+	.string "Cheryl: That's fine. Knowing when to\n"
+	.string "stop is part of taking care of them.$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_AskBattleAgain2:
-	.string "Cheryl: …Yes? Would you like to battle\n"
-	.string "after all?$"
+	.string "Cheryl: Did you change your mind?\n"
+	.string "I do it all the time. Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Text_Defeat2:
-	.string "Cheryl: Being a Trainer isn’t easy.\p"
-	.string "The more you battle, the more you\n"
-	.string "discover.\p"
-	.string "But, you know? I love POKéMON for that,\n"
-	.string "too!$"
+	.string "Cheryl: People think that being\n"
+	.string "gentle means not being strong.\p"
+	.string "I let them think so.\n"
+	.string "It gives me the first turn.$"
 
 SurvivalArea_Battleground_EventScript_SNCheryl_Lose:
-	.string "Cheryl: Well done! That was a great\n"
-	.string "battle!$"
+	.string "Cheryl: I lost,\n"
+	.string "and I'm smiling. How odd.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley::
 	lock
@@ -1384,58 +1387,54 @@ SurvivalArea_Battleground_EventScript_SNRiley_Done2:
 	end
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattle:
-	.string "Riley: You and I, we’re both Trainers.\p"
-	.string "Let’s forego the small talk and\n"
-	.string "proceed right to battle.\p"
-	.string "That’s my style!$"
+	.string "Riley: Two Trainers in a\n"
+	.string "café end up talking about\l"
+	.string "the weather or battling.\l"
+	.string "The weather is fine. Shall we?$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_Intro:
-	.string "Riley: Battling is our way of greeting!$"
+	.string "Riley: Let's greet each\n"
+	.string "other properly, then.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_DeclinedBattle:
-	.string "Riley: All right, then. So, what’ve you\n"
-	.string "got to tell me?$"
+	.string "Riley: All right. Tell me about your\n"
+	.string "trip instead. I also learn from that.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattleAgain:
-	.string "Riley: See? It just doesn’t feel right\n"
-	.string "if we don’t battle, does it?$"
+	.string "Riley: I'm still here. Patience is what\n"
+	.string "I train the most. Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_Defeat:
-	.string "Riley: Know your enemy.\p"
-	.string "If you know your opponent’s POKéMON\n"
-	.string "and what moves they use…\p"
-	.string "If you have intelligence like that,\n"
-	.string "your chances of winning are much\l"
-	.string "improved.$"
+	.string "Riley: I studied your Pokémon and\n"
+	.string "their moves. I had it all written down.\p"
+	.string "You did something else.\n"
+	.string "That can't be written down.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattle2:
-	.string "Riley: Hi. Long time, no see.\p"
-	.string "If it’s all right with you, I’d like to\n"
-	.string "challenge you to a battle right now.$"
+	.string "Riley: Hello. It's been a while. If you\n"
+	.string "feel like it, I'd like to challenge you.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_Intro2:
-	.string "Riley: We’re pulling out all the stops to\n"
-	.string "put your POKéMON down.$"
+	.string "Riley: I won't make it easy for you.\n"
+	.string "It would be a lack of respect.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_DeclinedBattle2:
-	.string "Riley: Oh, all right. Then we’ll wait till\n"
-	.string "you’re ready.$"
+	.string "Riley: Good. A battle you don't\n"
+	.string "feel like having teaches nothing.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_AskBattleAgain2:
-	.string "Riley: That look you have… I take it\n"
-	.string "you’re ready for our battle?$"
+	.string "Riley: That look is different\n"
+	.string "from before. Is it time?$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Text_Defeat2:
-	.string "Riley: If I weren’t on Iron Island\n"
-	.string "then…\p"
-	.string "If you hadn’t arrived on Iron Island\n"
-	.string "then…\p"
-	.string "Perhaps we would have never met. Or,\n"
-	.string "would we have met elsewhere?$"
+	.string "Riley: If I hadn't been on Iron Island\n"
+	.string "that day, or if you'd come an hour\l"
+	.string "later, we wouldn't know each other.\p"
+	.string "I think about it often. And I pay\n"
+	.string "more attention to who I run into.$"
 
 SurvivalArea_Battleground_EventScript_SNRiley_Lose:
-	.string "Riley: Well done! That was a great\n"
-	.string "battle!$"
+	.string "Riley: Well done. No excuses from me.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley::
 	lock
@@ -1492,44 +1491,46 @@ SurvivalArea_Battleground_EventScript_SNMarley_Done2:
 	end
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattle:
-	.string "Marley: I… Is it OK to battle?$"
+	.string "Marley: …Shall we battle?\n"
+	.string "It's easier for me than talking.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_Intro:
-	.string "Marley: …OK. I’ll do my best.$"
+	.string "Marley: …I'm quiet. My Pokémon aren't.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_DeclinedBattle:
-	.string "Marley: …Oh? …You can be that mean?$"
+	.string "Marley: …All right. Sitting in\n"
+	.string "silence with someone is good too.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattleAgain:
-	.string "Marley: …So? Are we battling?$"
+	.string "Marley: …You came back.\n"
+	.string "Is that a yes?$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_Defeat:
-	.string "Marley: …You’re so strong. It makes me\n"
-	.string "feel happy.\p"
-	.string "…I don’t know why. This is a strange\n"
-	.string "feeling…$"
+	.string "Marley: …People fill silences because\n"
+	.string "they're afraid of them. You don't.\p"
+	.string "That's why I like battling with you.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattle2:
-	.string "Marley: …Oh? A battle? With me?$"
+	.string "Marley: …I saved you a seat.\n"
+	.string "And a battle, if you want it.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_Intro2:
-	.string "Marley: …OK. I…won’t lose…!$"
+	.string "Marley: …Don't hold back. I'd notice.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_DeclinedBattle2:
-	.string "Marley: …Oh, you. I’m getting to dislike\n"
-	.string "you a little.$"
+	.string "Marley: …Thank you for saying\n"
+	.string "it plainly. Almost nobody does.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_AskBattleAgain2:
-	.string "Marley: …If you won’t battle, I might\n"
-	.string "not come back…$"
+	.string "Marley: …I don't mind asking twice.\n"
+	.string "Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Text_Defeat2:
-	.string "Marley: …I might like battling with you.\p"
-	.string "…Just a little. Only a little tiny bit.$"
+	.string "Marley: …Today I said eleven\n"
+	.string "sentences. Don't tell anyone.$"
 
 SurvivalArea_Battleground_EventScript_SNMarley_Lose:
-	.string "Marley: Well done! That was a great\n"
-	.string "battle!$"
+	.string "Marley: …That was good. I mean it.$"
 
 SurvivalArea_Battleground_EventScript_SNMira::
 	lock
@@ -1586,51 +1587,54 @@ SurvivalArea_Battleground_EventScript_SNMira_Done2:
 	end
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattle:
-	.string "Mira: {PLAYER}! Please teach Mira about\n"
-	.string "POKéMON!$"
+	.string "Mira: {PLAYER}! I no longer get lost,\n"
+	.string "except on purpose. Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_Intro:
-	.string "Mira: {PLAYER}!\p"
-	.string "Mira will show you that Mira doesn’t get\n"
-	.string "lost anymore, {PLAYER}!$"
+	.string "Mira: You taught me the way out.\n"
+	.string "Now you'll see where I got to.$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_DeclinedBattle:
-	.string "Mira: Mira is a little sad… Mira’s\n"
-	.string "POKéMON are stronger now.$"
+	.string "Mira: What a pity.\n"
+	.string "I'd saved my best idea for you.\l"
+	.string "It'll keep until tomorrow.$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattleAgain:
-	.string "Mira: {PLAYER}, please? Please teach\n"
-	.string "Mira about POKéMON!$"
+	.string "Mira: I'll ask again,\n"
+	.string "just in case the first time I\l"
+	.string "asked badly. Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_Defeat:
-	.string "Mira: {PLAYER}, please teach Mira about\n"
-	.string "POKéMON again!\p"
-	.string "Mira wants to get a lot, lot stronger,\n"
-	.string "like {PLAYER}!$"
+	.string "Mira: I write down every battle I lose.\n"
+	.string "The notebook is almost full,\l"
+	.string "and I like it more and more.$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattle2:
-	.string "Mira: {PLAYER}! Mira is stronger now!\p"
-	.string "Please! Battle with Mira!$"
+	.string "Mira: I drew a map of the whole cave.\n"
+	.string "I came out the wrong way three\l"
+	.string "times doing it. Shall we battle?$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_Intro2:
-	.string "Mira: {PLAYER} will be shocked by Mira!$"
+	.string "Mira: Don't go easy on me because\n"
+	.string "I'm small. My Pokémon don't.$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_DeclinedBattle2:
-	.string "Mira: Mira really did get stronger. Mira\n"
-	.string "wanted {PLAYER} to see.$"
+	.string "Mira: All right. I used to get angry\n"
+	.string "over this. Now I train while I wait.$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_AskBattleAgain2:
-	.string "Mira: You will battle Mira?$"
+	.string "Mira: Now? I've had my Poké\n"
+	.string "Ball in my hand for a while.$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Text_Defeat2:
-	.string "Mira: {PLAYER}, you are always with your\n"
-	.string "POKéMON.\p"
-	.string "That’s how you got to be so strong.\n"
-	.string "Mira is beginning to understand!$"
+	.string "Mira: In the cave you didn't\n"
+	.string "tell me not to be afraid.\l"
+	.string "You just walked slower.\p"
+	.string "I do that now with the little ones.$"
 
 SurvivalArea_Battleground_EventScript_SNMira_Lose:
-	.string "Mira: Well done! That was a great\n"
-	.string "battle!$"
+	.string "Mira: Again! Well,\n"
+	.string "first let me think why.$"
 
 SurvivalArea_Battleground_Text_SNWelcome:
 	.string "Oh? So, you are?! You’re Buck’s friend,\n"
@@ -1647,10 +1651,12 @@ SurvivalArea_Battleground_Text_SNWelcome:
 	.string "Welcome to the Battleground!$"
 
 SurvivalArea_Battleground_Text_SNBuckIntro:
-	.string "Buck: My place is open only to the\n"
-	.string "toughest Trainers. I'm serious.\p"
-	.string "You need a Gym Leader to introduce\n"
-	.string "you, but you're special.\p"
-	.string "Well, I'm taking the boat to Hoenn.\p"
-	.string "I want to see how far I can\n"
-	.string "go up the Battle Tower.$"
+	.string "Buck: This is my place.\n"
+	.string "Only those who come vouched\l"
+	.string "for by a Gym Leader get in.\p"
+	.string "I'd vouch for you myself,\n"
+	.string "and I'm the owner, so sit down.\p"
+	.string "I'm taking the boat to Hoenn.\n"
+	.string "I want to know how far I can\l"
+	.string "climb in the Battle Tower before\l"
+	.string "I start missing the coffee.$"

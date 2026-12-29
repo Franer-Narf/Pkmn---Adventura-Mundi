@@ -45,8 +45,26 @@ En las gradas se elige una carrera, después por quién apostar y después cuán
 
 Los Pokémon que corren en la pista de las gradas y el que anima cambian en cada visita.
 
+## El Pokéathlon de Sinnoh
+
+Está en el edificio al norte de la Zona de Combate y tiene dos pruebas propias, elegidas por Franer el 29 de diciembre de 2026. En las dos compite un Pokémon contra dos rivales. La cuota, los premios, la amistad, las estrellas y las apuestas son los de Johto, y la competición del día es una sola para las dos regiones.
+
+- **Rompelosas:** treinta segundos para romper más losas que los demás. Una aguja va y viene por una barra, y A golpea. En el verde rompe unas tres losas, en el amarillo menos de dos y en el rojo casi ninguna, y además le duele. Varios golpes perfectos seguidos rompen más. Cada golpe cansa, y con menos de media energía pega más flojo. La Fortaleza da fuerza, la Precisión ensancha el centro y la Resistencia hace que se canse menos. La aguja va más deprisa en cada nivel.
+- **Descenso Nevado:** una pista de nieve. Arriba y abajo para pasar entre las banderas y A para saltar los montículos. Cada puerta da velocidad, hasta cuatro veces, y saltarse una la quita toda y frena. Saltar justo antes de un montículo da impulso, y no saltarlo tira al suelo. La Velocidad manda, la Precisión ayuda a recuperarse y el Salto alarga el impulso. En cada nivel hay más obstáculos y más seguidos.
+
+Rivales, que siguen las mismas reglas:
+
+| Nivel | Rompelosas, losas de media | Descenso Nevado, segundos de media |
+|---|---|---|
+| Fácil | 62 | 44 |
+| Normal | 87 | 41 |
+| Difícil | 118 | 37 |
+
+Las cuotas salen de 20.000 carreras simuladas por prueba y nivel con las reglas del juego. Apostar siempre a cualquiera devuelve entre el 87 y el 90 %.
+
 ## Datos técnicos
 
+- El Pokéathlon de Sinnoh usa los mapas `FightArea_Pokeathlon_Lobby` y `FightArea_Pokeathlon_Stands`, y `Pokeathlon_ScrStart` recibe en `VAR_0x8006` cuál de las cuatro pruebas se juega. Lo vigilan `SinnohPokeathlon.lua` y `test/pokeathlon.c`.
 - Código en `game/src/pokeathlon.c`, guiones en `game/data/scripts/pokeathlon.inc` y en los mapas `PokeathlonDome`, `PokeathlonDome_Lobby` y `PokeathlonDome_Stands`.
 - El formato de la partida guardada no cambia. La competición del día usa `FLAG_DAILY_POKEATHLON_COMPETED`, que antes estaba libre.
 - Las cuotas se ajustaron con miles de carreras simuladas. En el emulador, 392 carreras apostadas dieron las victorias esperadas con un margen normal, y el dinero cuadró en todas.

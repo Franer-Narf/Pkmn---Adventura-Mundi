@@ -190,18 +190,46 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_SN_STARK_R2_BUCK",
-      "graphics_id": "OBJ_EVENT_GFX_SINNOH_BUCK",
-      "x": 42,
-      "y": 80,
+      "local_id": "LOCALID_STARK2_MAXIE",
+      "graphics_id": "OBJ_EVENT_GFX_MAXIE",
+      "x": 43,
+      "y": 70,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "StarkMountain_Room2_EventScript_SNBuckTalk",
-      "flag": "FLAG_SINNOH_HIDE_STARK_BUCK"
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_STARK_TEAM"
+    },
+    {
+      "local_id": "LOCALID_STARK2_SCIENTIST_1",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 42,
+      "y": 68,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_STARK_ROCKETS"
+    },
+    {
+      "local_id": "LOCALID_STARK2_SCIENTIST_2",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 43,
+      "y": 68,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_STARK_ROCKETS"
     }
   ],
   "warp_events": [
@@ -224,20 +252,11 @@
     {
       "type": "trigger",
       "x": 42,
-      "y": 74,
+      "y": 71,
       "elevation": 3,
-      "var": "VAR_TEMP_E",
-      "var_value": "0",
-      "script": "StarkMountain_Room2_EventScript_SNBuck"
-    },
-    {
-      "type": "trigger",
-      "x": 42,
-      "y": 85,
-      "elevation": 3,
-      "var": "VAR_TEMP_D",
-      "var_value": "0",
-      "script": "StarkMountain_Room2_EventScript_SNBuckStay"
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "StarkMountain_Room2_West_EventScript_Scientists"
     }
   ],
   "bg_events": [

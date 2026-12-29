@@ -7,16 +7,17 @@ GalacticHQ_B2F_EventScript_Grunt::
 	end
 
 GalacticHQ_B2F_Text_GruntIntro:
-	.string "Well, what have we here? A Trainer who’s\n"
-	.string "lost their way?$"
+	.string "You're lost, aren't you?\n"
+	.string "So am I, but I'm paid for it.$"
 
 GalacticHQ_B2F_Text_GruntDefeat:
-	.string "You’re lost but you won! That burns me\n"
-	.string "up to eleven!$"
+	.string "Not enough,\n"
+	.string "now that I think about it.$"
 
 GalacticHQ_B2F_Text_GruntPost:
-	.string "You barged right into our HQ? You must\n"
-	.string "not know what fear is, kid!$"
+	.string "Down here you lose track of\n"
+	.string "whether it's day or night.\l"
+	.string "I suppose they do too.$"
 
 GalacticHQ_B2F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_SINNOH_ROSE_2, GalacticHQ_B2F_Text_Grunt2Intro, GalacticHQ_B2F_Text_Grunt2Defeat
@@ -24,31 +25,24 @@ GalacticHQ_B2F_EventScript_Grunt2::
 	end
 
 GalacticHQ_B2F_Text_Grunt2Intro:
-	.string "What with that creepy Charon and a kid\n"
-	.string "like you around, the HQ’s not the\p"
-	.string "same anymore.\p"
-	.string "Like, you characters changed the, well,\n"
-	.string "character of the place!$"
+	.string "Every crate that comes through\n"
+	.string "here weighs what it should.\l"
+	.string "Except for the ones that breathe.$"
 
 GalacticHQ_B2F_Text_Grunt2Defeat:
-	.string "Oh, sure. Why don’t you just get all\n"
-	.string "cocky about it!$"
+	.string "Put that one down as damaged.$"
 
 GalacticHQ_B2F_Text_Grunt2Post:
-	.string "Without our special card key, you’re\n"
-	.string "not going to get very far.\p"
-	.string "Well, non-Team Galactic member? What’s\n"
-	.string "your next move?$"
+	.string "Beyond that door there's the\n"
+	.string "warehouse. Two years of my life\l"
+	.string "have gone through it, on wheels.$"
 
 GalacticHQ_B2F_Text_PtNpc1_0:
-	.string "OK, to get into Master Cyrus’s speech…\n"
-	.string "Uh, where was it now?\p"
-	.string "At the Galactic Veilstone Building,\n"
-	.string "that much I’m sure about.\p"
-	.string "Go in through the door beside the\n"
-	.string "reception counter, I think it was?\p"
-	.string "Uh? What’d I do with that key anyway?\n"
-	.string "Where’s it gone?$"
+	.string "The speech is in the large hall. You go\n"
+	.string "in by the panel on the second floor.\p"
+	.string "I'm not going. I already know how\n"
+	.string "it makes me feel, and afterward\l"
+	.string "it takes me a week to get over it.$"
 
 GalacticHQ_B2F_EventScript_PtNpc1::
 	lock
@@ -58,10 +52,11 @@ GalacticHQ_B2F_EventScript_PtNpc1::
 	end
 
 GalacticHQ_B2F_Text_PtNpc2_0:
-	.string "Team Galactic will set free all POKéMON,\n"
-	.string "all of nature!\p"
-	.string "Uwahahaha! Team Galactic will then own\n"
-	.string "it all!$"
+	.string "I check that the water in the\n"
+	.string "tanks is at the right temperature.\l"
+	.string "If I don't do it, nobody does.\p"
+	.string "That's why I don't leave.\n"
+	.string "Or that's what I tell myself.$"
 
 GalacticHQ_B2F_EventScript_PtNpc2::
 	lock

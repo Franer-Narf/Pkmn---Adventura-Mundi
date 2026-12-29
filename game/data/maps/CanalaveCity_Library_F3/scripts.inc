@@ -1,5 +1,93 @@
 CanalaveCity_Library_F3_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, CanalaveCity_Library_F3_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, CanalaveCity_Library_F3_OnFrame
 	.byte 0
+
+@ ROWAN calls everyone together once the three clues are known: the meadow, the marsh and the warehouse.
+CanalaveCity_Library_F3_OnTransition:
+	setflag FLAG_SINNOH_HIDE_LIBRARY_TEAM
+	setflag FLAG_SINNOH_HIDE_LIBRARY_BARRY
+	goto_if_ge VAR_SINNOH_STORY, 31, CanalaveCity_Library_F3_OnTransitionEnd
+	goto_if_unset FLAG_SINNOH_CANAL_BARRY_DONE, CanalaveCity_Library_F3_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_LIBRARY_BARRY
+	goto_if_lt VAR_SINNOH_STORY, 28, CanalaveCity_Library_F3_OnTransitionEnd
+	goto_if_unset FLAG_SINNOH_VEIL_WAREHOUSE_DONE, CanalaveCity_Library_F3_OnTransitionEnd
+	goto_if_unset FLAG_SINNOH_PAST_BOMB_DONE, CanalaveCity_Library_F3_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_LIBRARY_TEAM
+	goto_if_unset FLAG_SINNOH_BADGE_6, CanalaveCity_Library_F3_OnTransitionEnd
+	setvar VAR_TEMP_1, 1
+CanalaveCity_Library_F3_OnTransitionEnd:
+	end
+
+CanalaveCity_Library_F3_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, CanalaveCity_Library_F3_EventScript_Meeting
+	.2byte 0
+
+CanalaveCity_Library_F3_EventScript_Barry::
+	lock
+	faceplayer
+	goto_if_lt VAR_SINNOH_STORY, 28, CanalaveCity_Library_F3_EventScript_BarryEterna
+	goto_if_unset FLAG_SINNOH_VEIL_WAREHOUSE_DONE, CanalaveCity_Library_F3_EventScript_BarryWarehouse
+	goto_if_unset FLAG_SINNOH_PAST_BOMB_DONE, CanalaveCity_Library_F3_EventScript_BarryMarsh
+	msgbox CanalaveCity_Library_F3_Text_RowanWaits, MSGBOX_DEFAULT
+	release
+	end
+
+CanalaveCity_Library_F3_EventScript_BarryEterna:
+	msgbox CanalaveCity_Library_F3_Text_BarryEterna, MSGBOX_DEFAULT
+	release
+	end
+
+CanalaveCity_Library_F3_EventScript_BarryWarehouse:
+	msgbox CanalaveCity_Library_F3_Text_BarryWarehouse, MSGBOX_DEFAULT
+	release
+	end
+
+CanalaveCity_Library_F3_EventScript_BarryMarsh:
+	msgbox CanalaveCity_Library_F3_Text_BarryMarsh, MSGBOX_DEFAULT
+	release
+	end
+
+CanalaveCity_Library_F3_EventScript_Rowan::
+	lock
+	faceplayer
+	msgbox CanalaveCity_Library_F3_Text_RowanWaits, MSGBOX_DEFAULT
+	release
+	end
+
+CanalaveCity_Library_F3_EventScript_Meeting:
+	lockall
+	setvar VAR_TEMP_1, 2
+	sn_walkto OBJ_EVENT_ID_PLAYER, 7, 3, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement 0
+	msgbox CanalaveCity_Library_F3_Text_RowanMachine, MSGBOX_DEFAULT
+	msgbox CanalaveCity_Library_F3_Text_LeonNotes, MSGBOX_DEFAULT
+	msgbox CanalaveCity_Library_F3_Text_RowanLiveWithIt, MSGBOX_DEFAULT
+	closemessage
+	playse SE_POKENAV_CALL
+	waitse
+	delay 20
+	msgbox CanalaveCity_Library_F3_Text_MaxieCalls, MSGBOX_DEFAULT
+	msgbox CanalaveCity_Library_F3_Text_MayaVerity, MSGBOX_DEFAULT
+	msgbox CanalaveCity_Library_F3_Text_BarryAcuity, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_LIBRARY_BARRY, 1, 2, SN_SPEED_FASTER, DIR_NORTH
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_LIBRARY_BARRY
+	msgbox CanalaveCity_Library_F3_Text_RowanNobodyAlone, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LIBRARY_ROWAN, Common_Movement_FaceLeft
+	waitmovement 0
+	delay 90
+	setvar VAR_SINNOH_STORY, 31
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_LIBRARY_ROWAN
+	removeobject LOCALID_LIBRARY_LEON
+	removeobject LOCALID_LIBRARY_MAYA
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
 
 CanalaveCity_Library_F3_Text_PtNpc1_0:
 	.string "Every book contains someone’s\n"
@@ -9,19 +97,10 @@ CanalaveCity_Library_F3_Text_PtNpc1_0:
 	.string "They’re where different places and\n"
 	.string "times are gathered together.$"
 
-CanalaveCity_Library_F3_Text_PtNpc1_1:
-	.string "…$"
-
 CanalaveCity_Library_F3_EventScript_PtNpc1::
 	lock
 	faceplayer
-	goto_if_set FLAG_SINNOH_LAKE_VALOR_EXPLODED_3, CanalaveCity_Library_F3_EventScript_PtNpc1_WasThatAnEarthquake
 	msgbox CanalaveCity_Library_F3_Text_PtNpc1_0, MSGBOX_DEFAULT
-	release
-	end
-
-CanalaveCity_Library_F3_EventScript_PtNpc1_WasThatAnEarthquake:
-	msgbox CanalaveCity_Library_F3_Text_PtNpc1_1, MSGBOX_DEFAULT
 	release
 	end
 
@@ -29,19 +108,10 @@ CanalaveCity_Library_F3_Text_PtNpc2_0:
 	.string "Someone’s always checked out the book\n"
 	.string "I want to read…$"
 
-CanalaveCity_Library_F3_Text_PtNpc2_1:
-	.string "…$"
-
 CanalaveCity_Library_F3_EventScript_PtNpc2::
 	lock
 	faceplayer
-	goto_if_set FLAG_SINNOH_LAKE_VALOR_EXPLODED_3, CanalaveCity_Library_F3_EventScript_PtNpc2_ImFeelingWobbly
 	msgbox CanalaveCity_Library_F3_Text_PtNpc2_0, MSGBOX_DEFAULT
-	release
-	end
-
-CanalaveCity_Library_F3_EventScript_PtNpc2_ImFeelingWobbly:
-	msgbox CanalaveCity_Library_F3_Text_PtNpc2_1, MSGBOX_DEFAULT
 	release
 	end
 
@@ -359,3 +429,71 @@ CanalaveCity_Library_F3_Text_SNVeilstonesMyth2:
 
 CanalaveCity_Library_F3_Text_SNVeilstonesMyth3:
 	.string "…$"
+
+CanalaveCity_Library_F3_Text_BarryEterna:
+	.string "Barry: The professor can't begin yet.\n"
+	.string "Maxie is still waiting in Eterna City,\l"
+	.string "in front of a door.\p"
+	.string "He says he's in no hurry. I couldn't\n"
+	.string "tell you whether he means it.$"
+
+CanalaveCity_Library_F3_Text_BarryWarehouse:
+	.string "Barry: We're missing Dawn and Lucas.\n"
+	.string "They're still in Veilstone City,\l"
+	.string "in front of a warehouse.\p"
+	.string "If you're passing by,\n"
+	.string "I'd go with them. He counts the exits,\l"
+	.string "but he doesn't like using them.$"
+
+CanalaveCity_Library_F3_Text_BarryMarsh:
+	.string "Barry: The professor wants to\n"
+	.string "hear about the Great Marsh first.\l"
+	.string "Something is happening\l"
+	.string "in Pastoria City.$"
+
+CanalaveCity_Library_F3_Text_RowanWaits:
+	.string "Rowan: I still have a notebook\n"
+	.string "to compare. Byron is expecting\l"
+	.string "you at the Gym. Go and see him,\l"
+	.string "and come back afterward.\p"
+	.string "I'd like to be sure\n"
+	.string "before I worry you all.$"
+
+CanalaveCity_Library_F3_Text_RowanMachine:
+	.string "Rowan: I've compared my notebooks\n"
+	.string "with what you have all seen.\l"
+	.string "The meadow, the marsh,\l"
+	.string "the warehouse. It's a single machine.\p"
+	.string "It imitates the sound of their home,\n"
+	.string "and they come because they trust it.$"
+
+CanalaveCity_Library_F3_Text_LeonNotes:
+	.string "Lucas: Then the trap is made\n"
+	.string "out of your notes, Professor.$"
+
+CanalaveCity_Library_F3_Text_RowanLiveWithIt:
+	.string "Rowan: Yes. I'll have to live with\n"
+	.string "that. You see to stopping it.$"
+
+CanalaveCity_Library_F3_Text_MaxieCalls:
+	.string "Maxie: They've occupied the three\n"
+	.string "lakes. There are cages on all three\l"
+	.string "shores and trucks on the road.\p"
+	.string "If we wait until we're all together,\n"
+	.string "we'll arrive at three empty lakes.$"
+
+CanalaveCity_Library_F3_Text_MayaVerity:
+	.string "Dawn: Lucas and I will take\n"
+	.string "Lake Verity. Together.$"
+
+CanalaveCity_Library_F3_Text_BarryAcuity:
+	.string "Barry: Lake Acuity is the farthest,\n"
+	.string "and I'm the fastest.\l"
+	.string "There's nothing to discuss.$"
+
+CanalaveCity_Library_F3_Text_RowanNobodyAlone:
+	.string "Rowan: I'm not asking you to win.\n"
+	.string "I'm asking that nobody be alone\l"
+	.string "for longer than necessary.\p"
+	.string "{PLAYER}, Lake Valor is yours.\n"
+	.string "Archie is already on his way.$"

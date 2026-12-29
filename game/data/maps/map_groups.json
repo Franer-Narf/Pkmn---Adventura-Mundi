@@ -1863,6 +1863,8 @@
     "ResortArea_PokemonCenter_1F",
     "ResortArea_RibbonSyndicate_F1",
     "ResortArea_RibbonSyndicate_F2",
-    "ResortArea_Villa"
+    "ResortArea_Villa",
+    "FightArea_Pokeathlon_Lobby",
+    "FightArea_Pokeathlon_Stands"
   ]
 }

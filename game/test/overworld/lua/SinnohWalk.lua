@@ -68,7 +68,8 @@ local function follow(p, nxt)
   if isAt(nxt) then return true, true end
   if not at(T.maps[p[2]]) then return false, false end
   -- Si lo siguiente es un salto, basta con haber entrado. En la Liga una escena mete al jugador en la sala.
-  if nxt[1] == "J" then return settle(function() return F.r8(S.sLockFieldControls) == 0 end, 600), false end
+  -- La de Cintia acaba en combate: es de SinnohStory4, y aquí se sale de ella.
+  if nxt[1] == "J" then settle(function() return F.r8(S.sLockFieldControls) == 0 end, 600); return true, false end
   if #nxt[1] == 1 and nxt[2] == p[2] then return F.leg(nxt[3], nxt[4]), true end
   -- Es entrar y salir: se vuelve a pisar la puerta.
   local g, n = F.grp(), F.mapn()
@@ -113,10 +114,13 @@ F.run(function()
   F.idle(10)
   -- Todos los entrenadores vencidos, y los árboles de Corte y las rocas quitados: así se puede pasar.
   for at = TRAINER_FLAGS, END - 1 do F.w8(F.sb1() + SINNOH + at, 255) end
-  -- VAR_SINNOH_STORY 28: pasadas las escenas de los dos primeros actos, que cierran el paso hasta entonces. Las que
-  -- no dependen de ese valor llevan su marca: Israel, Óscar, el almacén, el pantano y Cintia.
-  F.runBytes({ 0x16, 0x80, 0xA1, 28, 0, 0x02 }); F.idle(5)
-  for _, i in ipairs({ 0x3BC, 0x24C, 0x3C2, 0x5E, 0x3C4, 0x5F, 0x6A, 0x1B5, 0x3C5 }) do
+  -- VAR_SINNOH_STORY 40: pasadas todas las escenas de la historia, que cierran el paso hasta entonces. Las que
+  -- no dependen de ese valor llevan su marca: Israel, Óscar, el almacén, el pantano, Cintia,
+  -- los tres lagos, la llave, el discurso, la antena, y otra vez Israel y Sémola en la Liga.
+  F.runBytes({ 0x16, 0x80, 0xA1, 40, 0, 0x02 }); F.idle(5)
+  -- La batalla de hoy por las instalaciones, ganada y en el Valle Eólico: la de la sede levanta a sus reclutas.
+  F.runBytes({ 0x16, 0x90, 0xA1, 2, 0, 0x02 }); F.idle(5)
+  for _, i in ipairs({ 0x3BC, 0x24C, 0x3C2, 0x5E, 0x3C4, 0x5F, 0x6A, 0x1B5, 0x3C5, 0x3C9, 0x3CB, 0x3CE, 0x3A8, 0x3D3, 0x350, 0x3DA, 0x2D2, 0x3DB, 0x2D1 }) do
     F.runBytes({ 0x29, 0x6780 + i & 255, 0x6780 + i >> 8, 0x02 }); F.idle(5)
   end
   for _, flag in ipairs(T.gone) do F.runBytes({ 0x29, flag & 255, flag >> 8, 0x02 }); F.idle(5) end

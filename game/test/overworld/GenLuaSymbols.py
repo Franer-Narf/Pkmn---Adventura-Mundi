@@ -41,7 +41,7 @@ WANT = [
     # PrivateIslandBoat.lua: the list of ports is open, and Surf's music ends with the trip.
     "Task_HandleScrollingMultichoiceInput", "sCurrentMapMusic",
     "gMain", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gSaveblock3",
-    "gObjectEvents", "gPlayerAvatar", "gSelectedObjectEvent", "SpriteCB_TrainerIcons", "sRngLoopUnlocked",
+    "gObjectEvents", "gPlayerAvatar", "gSelectedObjectEvent", "SpriteCB_TrainerIcons", "sRngLoopUnlocked", "sRace",
     # RedGyarados.lua points the wandering Gyarados sprite at this callback.
     # movement_type_def emits it as a global. The walk-sequence callback is
     # chosen once at spawn, so writing ObjectEvent.movementType alone does not

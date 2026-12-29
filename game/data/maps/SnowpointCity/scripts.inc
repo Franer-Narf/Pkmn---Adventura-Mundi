@@ -94,14 +94,12 @@ SnowpointCity_EventScript_SNTemple_End:
 	end
 
 SnowpointCity_Text_SNCandice:
-	.string "Candice: It’s OK! You can let that\n"
-	.string "person in.\p"
-	.string "Candice: I heard from Cynthia.\p"
-	.string "You’re working on a POKéDEX, aren’t\n"
-	.string "you?\p"
-	.string "There should be many rare POKéMON in\n"
-	.string "the temple.\p"
-	.string "Enjoy your exploring!$"
+	.string "Candice: It's all right,\n"
+	.string "you can let them through!\l"
+	.string "Cynthia has told me who you are.\p"
+	.string "It's cold inside, even for me.\n"
+	.string "Take it slowly, and don't touch\l"
+	.string "the ice with your bare hands.$"
 
 SnowpointCity_EventScript_SNPtSNOWPOINTNPCM::
 	msgbox SnowpointCity_EventScript_SNPtSNOWPOINTNPCM_Text, MSGBOX_NPC

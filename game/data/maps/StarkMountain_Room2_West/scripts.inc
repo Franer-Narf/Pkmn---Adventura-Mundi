@@ -1,6 +1,50 @@
 StarkMountain_Room2_West_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, StarkMountain_Room2_West_OnTransitionSN
+	map_script MAP_SCRIPT_ON_TRANSITION, StarkMountain_Room2_West_OnTransition
 	.byte 0
+
+StarkMountain_Room2_West_OnTransition:
+	setflag FLAG_SINNOH_HIDE_STARK_TEAM
+	setflag FLAG_SINNOH_HIDE_STARK_ROCKETS
+	goto_if_ne VAR_SINNOH_STORY, 37, StarkMountain_Room2_West_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_STARK_TEAM
+	clearflag FLAG_SINNOH_HIDE_STARK_ROCKETS
+	setvar VAR_TEMP_1, 1
+StarkMountain_Room2_West_OnTransitionEnd:
+	end
+
+@ The heaters that warm the mountain. MAXIE knows that work well.
+StarkMountain_Room2_West_EventScript_Scientists::
+	lockall
+	setvar VAR_TEMP_1, 2
+	sn_walkto LOCALID_PLAYER, 42, 70, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement 0
+	msgbox StarkMountain_Room2_West_Text_ScientistDegrees, MSGBOX_DEFAULT
+	msgbox StarkMountain_Room2_West_Text_MaxieKnows, MSGBOX_DEFAULT
+	call Sinnoh_EventScript_ChooseTeam
+	multi_2_vs_2 TRAINER_SINNOH_ROCKET_SCIENTIST_1, StarkMountain_Room2_West_Text_Scientist1Defeat, TRAINER_SINNOH_ROCKET_SCIENTIST_2, StarkMountain_Room2_West_Text_Scientist2Defeat, PARTNER_MAXIE
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Sinnoh_EventScript_WhiteOut
+	setvar VAR_SINNOH_STORY, 38
+	msgbox StarkMountain_Room2_West_Text_ScientistAfter, MSGBOX_DEFAULT
+	msgbox StarkMountain_Room2_West_Text_MaxieAfter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_STARK2_SCIENTIST_1
+	removeobject LOCALID_STARK2_SCIENTIST_2
+	setflag FLAG_SINNOH_HIDE_STARK_ROCKETS
+	playse SE_PC_OFF
+	waitse
+	fadescreen FADE_FROM_BLACK
+	msgbox StarkMountain_Room2_West_Text_MachineOff, MSGBOX_DEFAULT
+	applymovement LOCALID_STARK2_MAXIE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox StarkMountain_Room2_West_Text_MaxieAhead, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_STARK2_MAXIE, 42, 65, SN_SPEED_FAST
+	waitmovement 0
+	removeobject LOCALID_STARK2_MAXIE
+	setflag FLAG_SINNOH_HIDE_STARK_TEAM
+	releaseall
+	end
 
 StarkMountain_Room2_EventScript_Keenan::
 	trainerbattle_single TRAINER_SINNOH_DALTON_1, StarkMountain_Room2_Text_KeenanIntro, StarkMountain_Room2_Text_KeenanDefeat
@@ -278,112 +322,39 @@ StarkMountain_Room2_Text_KennyPost:
 	.string "inside this volcano…\p"
 	.string "Could a dragon stand the heat?$"
 
-StarkMountain_Room2_West_OnTransitionSN:
-	call StarkMountain_Room2_West_EventScript_SNVis_STARK_BUCK
-	end
+StarkMountain_Room2_West_Text_ScientistDegrees:
+	.string "Scientist: Three degrees more\n"
+	.string "every hour. It's beautiful.\l"
+	.string "Nobody had ever measured it.$"
 
-StarkMountain_Room2_West_EventScript_SNVis_STARK_BUCK:
-	setflag FLAG_SINNOH_HIDE_STARK_BUCK
-	goto StarkMountain_Room2_West_EventScript_SNVis_STARK_BUCK_End
-	clearflag FLAG_SINNOH_HIDE_STARK_BUCK
-StarkMountain_Room2_West_EventScript_SNVis_STARK_BUCK_End:
-	return
+StarkMountain_Room2_West_Text_MaxieKnows:
+	.string "Maxie: I had.\n"
+	.string "And I know what comes next.$"
 
-StarkMountain_Room2_EventScript_SNBuck::
-	goto_if_unset FLAG_SINNOH_STARK_R1_DONE, StarkMountain_Room2_EventScript_SNBuck_End
-	goto_if_set FLAG_SINNOH_STARK_R3_DONE, StarkMountain_Room2_EventScript_SNBuck_End
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, TRUE, StarkMountain_Room2_EventScript_SNBuck_End
-	lockall
-	clearflag FLAG_SINNOH_HIDE_STARK_BUCK
-	addobject LOCALID_SN_STARK_R2_BUCK
-	goto_if_set FLAG_SINNOH_STARK_BUCK_MET, StarkMountain_Room2_EventScript_SNBuck_Again
-	playse SE_PIN
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_SN_STARK_R2_BUCK, StarkMountain_Room2_EventScript_SNBuck_Run
-	waitmovement 0
-	msgbox StarkMountain_Room2_EventScript_SNBuck_TeamUp, MSGBOX_DEFAULT
-	goto StarkMountain_Room2_EventScript_SNBuck_Join
-StarkMountain_Room2_EventScript_SNBuck_Again:
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	applymovement LOCALID_SN_STARK_R2_BUCK, StarkMountain_Room2_EventScript_SNBuck_Run
-	waitmovement 0
-	msgbox StarkMountain_Room2_EventScript_SNBuck_Together, MSGBOX_DEFAULT
-StarkMountain_Room2_EventScript_SNBuck_Join:
-	closemessage
-	setflag FLAG_SINNOH_STARK_BUCK_MET
-	@ PENDIENTE setfollowernpc LOCALID_SN_STARK_R2_BUCK, FNPC_ALL_LAND, StarkMountain_Room2_EventScript_SNBuckHeal, PARTNER_BUCK
-	playfanfare MUS_OBTAIN_ITEM
-	message StarkMountain_Room2_EventScript_SNBuck_Decided
-	waitfanfare
-	waitmessage
-	msgbox StarkMountain_Room2_EventScript_SNBuck_Healthy, MSGBOX_DEFAULT
-	special HealPlayerParty
-	releaseall
-StarkMountain_Room2_EventScript_SNBuck_End:
-	end
+StarkMountain_Room2_West_Text_Scientist1Defeat:
+	.string "I hadn't measured that.$"
 
-StarkMountain_Room2_EventScript_SNBuckStay::
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, FALSE, StarkMountain_Room2_EventScript_SNBuckStay_End
-	lockall
-	facefollowernpc
-	msgbox StarkMountain_Room2_EventScript_SNBuck_Stick, MSGBOX_DEFAULT
-	closemessage
-	fadescreen FADE_TO_BLACK
-	@ PENDIENTE destroyfollowernpc
-	setflag FLAG_SINNOH_HIDE_STARK_BUCK
-	fadescreen FADE_FROM_BLACK
-	releaseall
-StarkMountain_Room2_EventScript_SNBuckStay_End:
-	end
+StarkMountain_Room2_West_Text_Scientist2Defeat:
+	.string "The data was good.\n"
+	.string "I don't understand.$"
 
-StarkMountain_Room2_EventScript_SNBuckHeal::
-	lock
-	msgbox StarkMountain_Room2_EventScript_SNBuck_Healthy, MSGBOX_DEFAULT
-	special HealPlayerParty
-	playfanfare MUS_HEAL
-	waitfanfare
-	release
-	end
+StarkMountain_Room2_West_Text_ScientistAfter:
+	.string "Scientist: We only took the\n"
+	.string "measurements. What others did\l"
+	.string "with them wasn't our business.$"
 
-StarkMountain_Room2_EventScript_SNBuckTalk::
-	lock
-	faceplayer
-	msgbox StarkMountain_Room2_EventScript_SNBuck_Together, MSGBOX_DEFAULT
-	release
-	end
+StarkMountain_Room2_West_Text_MaxieAfter:
+	.string "Maxie: That's what my people\n"
+	.string "used to say. And I was the one\l"
+	.string "who had taught them to say it.$"
 
-StarkMountain_Room2_EventScript_SNBuck_Run:
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	walk_fast_up
-	step_end
+StarkMountain_Room2_West_Text_MachineOff:
+	.string "Maxie turned off the machines,\n"
+	.string "one by one.$"
 
-StarkMountain_Room2_EventScript_SNBuck_TeamUp:
-	.string "Buck: Hey, {PLAYER}, wait up! So, what’s\n"
-	.string "going on?\p"
-	.string "…What?! Team Galactic’s here?\p"
-	.string "Gotcha! Let’s team up and go together.$"
-
-StarkMountain_Room2_EventScript_SNBuck_Together:
-	.string "Buck: Team Galactic’s here, right?\n"
-	.string "Let’s go together!$"
-
-StarkMountain_Room2_EventScript_SNBuck_Decided:
-	.string "{PLAYER} decided to go with Buck!$"
-
-StarkMountain_Room2_EventScript_SNBuck_Healthy:
-	.string "Buck: You won’t regret teaming up! I’ll\n"
-	.string "keep your POKéMON healthy!$"
-
-StarkMountain_Room2_EventScript_SNBuck_Stick:
-	.string "Buck: Whoa! Hold up!\p"
-	.string "If you go back, you’ll leave me all by my\n"
-	.string "lonesome here!\p"
-	.string "Well, if you gotta go, you gotta go. I’ll\n"
-	.string "stick around here for you.$"
+StarkMountain_Room2_West_Text_MaxieAhead:
+	.string "Maxie: The noise has stopped here,\n"
+	.string "but it's still going down below.\l"
+	.string "That's where Juan is.\p"
+	.string "I'll go on and make sure that\n"
+	.string "no more machines are running.$"

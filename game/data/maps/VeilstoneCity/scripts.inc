@@ -3,8 +3,95 @@ VeilstoneCity_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, VeilstoneCity_OnFrame
 	.byte 0
 
+@ Once the three lakes are free, the key falls right in front of the player.
+VeilstoneCity_EventScript_PlaceHQ:
+	setflag FLAG_SINNOH_HIDE_HQ_KEY_PAIR
+	setflag FLAG_SINNOH_HIDE_HQ_ALLIES
+	goto_if_ne VAR_SINNOH_STORY, 31, VeilstoneCity_EventScript_PlaceHQEnd
+	goto_if_set FLAG_SINNOH_KEY_GALACTIC_KEY, VeilstoneCity_EventScript_PlaceHQAllies
+	goto_if_unset FLAG_SINNOH_LAKE_VALOR_DONE, VeilstoneCity_EventScript_PlaceHQEnd
+	goto_if_unset FLAG_SINNOH_LAKE_VERITY_DONE, VeilstoneCity_EventScript_PlaceHQEnd
+	goto_if_unset FLAG_SINNOH_LAKE_ACUITY_DONE, VeilstoneCity_EventScript_PlaceHQEnd
+	clearflag FLAG_SINNOH_HIDE_HQ_KEY_PAIR
+	setvar VAR_TEMP_5, 1
+VeilstoneCity_EventScript_PlaceHQEnd:
+	return
+
+VeilstoneCity_EventScript_PlaceHQAllies:
+	clearflag FLAG_SINNOH_HIDE_HQ_ALLIES
+	return
+
+VeilstoneCity_EventScript_Key::
+	lockall
+	setvar VAR_TEMP_5, 2
+	sn_walkto OBJ_EVENT_ID_PLAYER, 43, 19, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement 0
+	playse SE_PIN
+	delay 40
+	msgbox VeilstoneCity_Text_MariaKeyFell, MSGBOX_DEFAULT
+	msgbox VeilstoneCity_Text_ManuIKnow, MSGBOX_DEFAULT
+	msgbox VeilstoneCity_Text_MariaIfCaught, MSGBOX_DEFAULT
+	msgbox VeilstoneCity_Text_ManuLookAway, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_HQ_MARIA, 49, 11, SN_SPEED_FAST, 0, 0, 0
+	sn_walkto LOCALID_HQ_MANU, 48, 11, SN_SPEED_FAST, 0, 0, 1
+	waitmovement LOCALID_HQ_MARIA
+	waitmovement LOCALID_HQ_MANU
+	removeobject LOCALID_HQ_MARIA
+	removeobject LOCALID_HQ_MANU
+	setflag FLAG_SINNOH_HIDE_HQ_KEY_PAIR
+	sn_givekey FLAG_SINNOH_KEY_GALACTIC_KEY, Sinnoh_Text_KeyGalacticKey
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	clearflag FLAG_SINNOH_HIDE_HQ_ALLIES
+	addobject LOCALID_HQ_MAXIE
+	addobject LOCALID_HQ_ARCHIE
+	addobject LOCALID_HQ_GUARD_1
+	addobject LOCALID_HQ_GUARD_2
+	fadescreenswapbuffers FADE_FROM_BLACK
+	applymovement LOCALID_HQ_MAXIE, Common_Movement_FaceDown
+	applymovement LOCALID_HQ_ARCHIE, Common_Movement_FaceDown
+	waitmovement 0
+	call_if_set FLAG_SINNOH_LAKE_ACUITY_DONE, VeilstoneCity_EventScript_MaxieNews
+	msgbox VeilstoneCity_Text_ArchieSameSide, MSGBOX_DEFAULT
+	msgbox VeilstoneCity_Text_MaxieDoorFell, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_HQ_MAXIE, Common_Movement_FaceLeft
+	applymovement LOCALID_HQ_ARCHIE, Common_Movement_FaceLeft
+	waitmovement 0
+	releaseall
+	end
+
+VeilstoneCity_EventScript_MaxieNews:
+	msgbox VeilstoneCity_Text_MaxieBarryWalks, MSGBOX_DEFAULT
+	return
+
+VeilstoneCity_EventScript_MaxieDoor::
+	msgbox VeilstoneCity_Text_MaxieDoorFell, MSGBOX_SIGN
+	end
+
+VeilstoneCity_EventScript_ArchieDoor::
+	msgbox VeilstoneCity_Text_ArchieDoor, MSGBOX_SIGN
+	end
+
+VeilstoneCity_EventScript_DoorBusy::
+	msgbox VeilstoneCity_Text_DoorBusy, MSGBOX_SIGN
+	end
+
+@ This door leads straight to the top floor, so it only opens from the inside until the end.
+VeilstoneCity_EventScript_HQExitOnly::
+	goto_if_ge VAR_SINNOH_STORY, 33, VeilstoneCity_EventScript_SNHQOpen
+	lockall
+	msgbox VeilstoneCity_Text_HQExitOnly, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, VeilstoneCity_Movement_SNPushBack
+	waitmovement 0
+	releaseall
+	end
+
 @ The suitcase is stolen once the player has the COBBLE BADGE.
 VeilstoneCity_OnTransition:
+	call VeilstoneCity_EventScript_PlaceHQ
 	setflag FLAG_SINNOH_HIDE_WH_GRUNTS
 	setflag FLAG_SINNOH_HIDE_WH_CP
 	setflag FLAG_SINNOH_HIDE_GYM_CP
@@ -130,6 +217,9 @@ VeilstoneCity_Text_PtNpc3:
 	.string "I used it on my POKéMON right away!$"
 
 VeilstoneCity_EventScript_PtNpc4::
+	setvar VAR_0x8004, SINNOH_SITE_HQ
+	callnative SinnohSites_ScrIsRocketOwner
+	goto_if_eq VAR_RESULT, TRUE, SinnohSites_EventScript_Neighbor
 	msgbox VeilstoneCity_Text_PtNpc4, MSGBOX_NPC
 	end
 
@@ -140,6 +230,9 @@ VeilstoneCity_Text_PtNpc4:
 	.string "this place feels kind of cold.$"
 
 VeilstoneCity_EventScript_PtNpc5::
+	setvar VAR_0x8004, SINNOH_SITE_WAREHOUSE
+	callnative SinnohSites_ScrIsRocketOwner
+	goto_if_eq VAR_RESULT, TRUE, SinnohSites_EventScript_Neighbor
 	msgbox VeilstoneCity_Text_PtNpc5, MSGBOX_NPC
 	end
 
@@ -309,8 +402,7 @@ VeilstoneCity_Movement_SNPushBack:
 	walk_down
 	step_end
 VeilstoneCity_Text_SNHQLocked:
-	.string "The door is locked tight. It seems to\n"
-	.string "need some sort of key.$"
+	.string "The door is locked. It needs a key.$"
 
 VeilstoneCity_Text_GuardsNoEntry:
 	.string "Private property. Nobody comes\n"
@@ -356,3 +448,43 @@ VeilstoneCity_Text_Guard2Defeat:
 VeilstoneCity_Text_GuardsMoveAside:
 	.string "Go on in. Juan is inside.\n"
 	.string "He gets paid to argue. We don't.$"
+
+VeilstoneCity_Text_MariaKeyFell:
+	.string "María: You've dropped the key.$"
+
+VeilstoneCity_Text_ManuIKnow:
+	.string "Manu: I know.$"
+
+VeilstoneCity_Text_MariaIfCaught:
+	.string "María: If they find us out, Manu…$"
+
+VeilstoneCity_Text_ManuLookAway:
+	.string "Manu: I've spent months\n"
+	.string "pretending not to see. Today\l"
+	.string "I'm doing it in somebody's favor.$"
+
+VeilstoneCity_Text_MaxieBarryWalks:
+	.string "Maxie: Barry is walking again.\n"
+	.string "He asked about the Piplup first,\l"
+	.string "and about you second. A good sign.$"
+
+VeilstoneCity_Text_ArchieSameSide:
+	.string "Archie: You and I on the same\n"
+	.string "side of a door. If they'd told me\l"
+	.string "a few years ago, I'd have laughed.$"
+
+VeilstoneCity_Text_MaxieDoorFell:
+	.string "Maxie: A few years ago,\n"
+	.string "each of us would have knocked\l"
+	.string "it down from his own side,\l"
+	.string "and it would have fallen on top of us.$"
+
+VeilstoneCity_Text_ArchieDoor:
+	.string "Archie: Go in. These two aren't\n"
+	.string "going anywhere, and neither are we.$"
+
+VeilstoneCity_Text_DoorBusy:
+	.string "Can't you see that I'm busy?$"
+
+VeilstoneCity_Text_HQExitOnly:
+	.string "This door only opens from the inside.$"

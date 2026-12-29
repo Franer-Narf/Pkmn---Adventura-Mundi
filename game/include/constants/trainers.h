@@ -213,6 +213,11 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_ROCKET_CELIA,
     TRAINER_PIC_ROCKET_JUAN,
     TRAINER_PIC_ROCKET_OSCAR,
+    // Only as partners: their front picture is still a stand-in.
+    TRAINER_PIC_SINNOH_LEON,
+    TRAINER_PIC_SINNOH_MAYA,
+    TRAINER_PIC_SINNOH_BUCK,
+    TRAINER_PIC_SINNOH_RILEY,
     TRAINER_PIC_COUNT,
 };
 
@@ -587,6 +592,7 @@ enum TrainerClassID
     TRAINER_CLASS_SKIER,
     TRAINER_CLASS_WORKER,
     TRAINER_CLASS_MAID,
+    TRAINER_CLASS_CHAMPION_SINNOH,
 
     TRAINER_CLASS_COUNT,
 };

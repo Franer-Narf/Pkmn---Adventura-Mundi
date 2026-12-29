@@ -74,6 +74,7 @@
 #include "constants/secret_bases.h"
 #include "constants/siirtc.h"
 #include "constants/sinnoh_scene.h"
+#include "constants/sinnoh_sites.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 #include "constants/species.h"
@@ -1634,6 +1635,8 @@ gStdScripts_End::
 	.include "data/maps/FightArea_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/FightArea_Mart/scripts.inc"
 	.include "data/maps/FightArea_FrontierGate/scripts.inc"
+	.include "data/maps/FightArea_Pokeathlon_Lobby/scripts.inc"
+	.include "data/maps/FightArea_Pokeathlon_Stands/scripts.inc"
 	.include "data/maps/SurvivalArea_House1/scripts.inc"
 	.include "data/maps/SurvivalArea_House2/scripts.inc"
 	.include "data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc"
@@ -1688,6 +1691,7 @@ gStdScripts_End::
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
 	call EventScript_ResetEliteFour
+	call Sinnoh_EventScript_ResetEliteFour
 	goto EventScript_ResetMrBriney
 	end
 
@@ -2601,3 +2605,4 @@ Common_Text_RegionalDepartureRefused:
 	.include "data/scripts/vs_seeker_trainers.inc"
 	.include "data/scripts/sinnoh.inc"
 	.include "data/scripts/sinnoh_ports.inc"
+	.include "data/scripts/sinnoh_sites.inc"
