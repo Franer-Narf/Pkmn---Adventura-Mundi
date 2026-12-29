@@ -58,6 +58,7 @@ static const u8 *const sTitles[] = {
     [REGION_MAP_SEVII45] = COMPOUND_STRING("Orange Is. 4-5"),
     [REGION_MAP_SEVII67] = COMPOUND_STRING("Orange Is. 6-7"),
     [REGION_MAP_JOHTO] = COMPOUND_STRING("Johto"),
+    [REGION_MAP_SINNOH] = COMPOUND_STRING("Sinnoh"),
 };
 
 static void Print(u8 window, u8 y, const u8 *text)

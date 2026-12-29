@@ -44,8 +44,14 @@ def main():
     errors = []
     seen = set()
     layouts = sorted(DATA.glob('region_map_layout*.h'))
-    if len(layouts) != 6:
-        raise ValueError('expected six region layouts')
+    if len(layouts) != 7:
+        raise ValueError('expected seven region layouts')
+    # MAPSEC_NONE is an old sentinel, not the end of the ID space.
+    ids = list(entries)
+    expected_sinnoh = set(ids[ids.index('MAPSEC_TWINLEAF_TOWN'):ids.index('MAPSEC_SINNOH_POKEMON_MANSION') + 1])
+    sinnoh = set(footprints(DATA / 'region_map_layout_sinnoh.h'))
+    if expected_sinnoh != sinnoh:
+        errors.append(f'Sinnoh cursor sections differ: {sorted(expected_sinnoh ^ sinnoh)}')
     for path in layouts:
         count = 0
         for section, expected in footprints(path).items():
