@@ -196,8 +196,15 @@ this block rather than starting a new one.
 `sinnoh_leon`, `sinnoh_maya`, `sinnoh_buck` and `sinnoh_riley` in `graphics/trainers/back_pics/`
 are the back pictures of Lucas, Dawn, Buck and Riley from *Pokémon Platinum*, by GAME FREAK,
 Nintendo and Creatures, taken from [pret/pokeplatinum](https://github.com/pret/pokeplatinum)
-and refitted from 80x80 to 64x64. The four Rocket leaders of Sinnoh, `sinnoh_celia`,
-`sinnoh_juan`, `sinnoh_oscar` and `sinnoh_sara`, were drawn for Adventura Mundi.
+and refitted from 80x80 to 64x64.
+
+### Sinnoh Rocket leaders
+
+`sinnoh_celia`, `sinnoh_juan`, `sinnoh_oscar` and `sinnoh_sara`, front pictures and map sprites, are
+edits made for Adventura Mundi over official figures by GAME FREAK, Nintendo and Creatures: the
+FireRed Beauty, Eusine and Norman, the Emerald Hiker and the FireRed Cool Trainer for the front
+pictures, and Karen, Norman, the Gentleman, the Fat Man and the Cool Trainer for the map sprites.
+Eusine and Karen come from HnS.
 
 ### Pokéathlon — idea and species data from HeartGold/SoulSilver
 
