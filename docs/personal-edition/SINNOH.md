@@ -59,7 +59,7 @@ Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de ar
 
 | Bloque | Qué hace | Depende de |
 | --- | --- | --- |
-| CL-0 | Guion. La propuesta de Claude no se aprobó y no se usa. Franer entrega uno nuevo, que Claude revisa y adapta | Guion de Franer |
+| CL-0 | Guion. Franer entregó el suyo el 29 de diciembre de 2026 y Claude lo ha desarrollado escena por escena. Falta que Franer apruebe el desarrollo | Aprobación de Franer |
 | CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
 | CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
 | CL-3 | Hecho. Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn ([cómo se usa](sinnoh/importador.md)) | CL-1 |
@@ -375,7 +375,7 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 
 **Aviso de Claude con CL-5 y CL-6.**
 
-- El guion está en manos de Franer. Ningún bloque de Codex toma textos ni ideas de propuestas anteriores. Los `guion` siguen sin tocarse.
+- El guion desarrollado espera la aprobación de Franer. Ningún bloque de Codex toma textos ni ideas de propuestas anteriores. Los `guion` siguen sin tocarse.
 - Han cambiado cuatro mapas de Sinnoh para los barcos: `FightArea`, `Route219`, `CanalaveCity` y `SnowpointCity`. El menú común está en `data/scripts/sinnoh_ports.inc`. No se quitan esos marineros ni sus casillas.
 - Las pruebas en C ya no caben todas en una ROM. `make check` compila todo menos los efectos de movimientos, y `make check TEST_PART=1` compila esos efectos. Con las dos se pasa la colección entera.
 - Para mover al jugador a Sinnoh en una prueba, `VAR_SINNOH_ACCESS` vale 0 cerrado, 1 solo la isla y 2 todo abierto. Hay un ejemplo en `test/overworld/lua/SinnohEntry.lua`. `F.setFlag` no sirve para las marcas de Sinnoh: se usan órdenes de guion.
@@ -487,6 +487,13 @@ En la base, la variable `VAR_SINNOH_STORY` marca el avance y 40 mapas la leen o 
 - Regigigas aparece sin la leyenda de los continentes.
 - La persona que juega ya es Campeona o Campeón. Nadie la trata como novata.
 
+**Decidido por Franer el 29 de diciembre de 2026**
+
+- El jefe es Óscar y los altos mandos, Sara, Juan y Celia. Óscar huye al perder en la sede.
+- El último capítulo es en la Montaña Dura, antes de que empiecen las batallas por las instalaciones. Ayudan los jefes de Aqua y Magma y, si lo hay, el cónyuge. Es la única escena de la historia en la que coinciden.
+- Israel combate por última vez antes de la Calle Victoria y, después, una vez por semana.
+- El almacén de Ciudad Rocavelo y la anciana de Pueblo Caelestis dan una MT de Sinnoh en lugar de las MO de Vuelo y Surf, que el jugador ya trae.
+
 ### 3.4 Los tres lagos sin explosión
 
 El Team Rocket ocupa los lagos para llevarse sus Pokémon raros, los iniciales de Sinnoh. No hay bomba, el Lago Valor no se vacía y nadie busca a Azelf, Uxie ni Mesprit. Franer ha aprobado este cambio de escenas.
@@ -533,7 +540,7 @@ Al terminar, los iniciales siguen saliendo en los lagos (apartado 7.3).
 - El Eevee se sortea una vez por instalación y no cambia al guardar y cargar.
 - Mientras dura la misión cura tres veces al equipo entero. Al hablar ofrece la cura y dice cuántas quedan. Cuando se acaban, pide que se vaya con cuidado.
 - La ayuda no da premios nuevos ni cambia los del lugar. Los Pokémon del cónyuge no se pueden atrapar, recibir ni retirar.
-- No coincide con las escenas en las que ya ayudan Aqua, Magma, León o Maya.
+- No coincide con las escenas en las que ya ayudan Aqua, Magma, León o Maya, salvo en la Montaña Dura (3.3).
 
 ## 4. Batallas por las instalaciones
 
