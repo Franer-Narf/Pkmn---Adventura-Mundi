@@ -22,7 +22,7 @@ Son personajes muy jóvenes. El guion se queda en el cariño, los nervios y las 
 
 ## Cómo se juega
 
-1. **Tras la Liga de Hoenn** empiezan los encuentros. Cuando toca uno, la persona espera en el siguiente de los 23 lugares que se visite: Ruta 104, Pueblo Verdegal, Pueblo Azuliza, Ciudad Algaria, Ruta 1, Ruta 25, Isla Canela, Playa Tesoro, Ruta 30, Parque Nacional, Pueblo Azalea, Ruta 39 y los once de la [2.5](#más-encuentros-y-diálogos-en-la-25). Nunca repite el último lugar.
+1. **Tras la Liga de Hoenn** empiezan los encuentros. Cuando toca uno, la persona espera en el siguiente de los 27 lugares que se visite: Ruta 104, Pueblo Verdegal, Pueblo Azuliza, Ciudad Algaria, Ruta 1, Ruta 25, Isla Canela, Playa Tesoro, Ruta 30, Parque Nacional, Pueblo Azalea, Ruta 39 y los quince de la [2.5](#más-encuentros-y-diálogos-en-la-25). Nunca repite el último lugar.
 2. **En cada encuentro** saluda, habla de algo suyo y hace una de tres cosas al azar: charlar, dar un regalo o proponer un combate, que se puede rechazar. Si se pierde el combate, el equipo se cura y no se vuelve al Centro Pokémon.
 3. **En la primera visita a Pueblo Paleta**, el ayudante de Hoenn presenta al de Kanto. Regalan una Lujo Ball.
 4. **En Pueblo Primavera, tras la Liga de Kanto**, aparece el ayudante de Johto. Da un Cascabel Alivio y un paquete de mamá con la **Pulsera Gemela**.
@@ -59,9 +59,9 @@ Puntos A06, A07, A08, A09 y A17 de la 2.5. Franer aprobó la propuesta entera el
 - **Doce sitios en Regio, en vez de seis.** Con la [casa nueva](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco) se añaden la playa y el comedor, para cualquier pareja, y la cima, el huerto, el sofá y el dormitorio principal, solo para casados. La propuesta reservaba a los casados solo el dormitorio. Los otros tres se suman porque sus saludos hablan de la petición o de vivir juntos.
 - **Sin marinero en Regio.** Los textos que lo nombraban dicen ahora que la persona ha venido en barco desde Ciudad Calagua, o hablan del barco propio del jugador.
 
-- **Sinnoh.** Los dos primeros lugares son Pueblo Aromaflor, junto a las flores, y Lago Veraz, en la orilla.
+- **Sinnoh.** Seis lugares: Pueblo Aromaflor, junto a las flores; Lago Veraz, en la orilla; Ciudad Corazón, delante de la sala de concursos; Pueblo Sosiego, junto al prado de la guardería; Ciudad Puntaneva, en la plaza del Gimnasio, y Ciudad Marina, cerca del faro.
 
-Quedan para cuando estén sus mapas Ciudad Corazón, Pueblo Sosiego, Ciudad Puntaneva y Ciudad Marina. Sus saludos ya están escritos. Maya y León tienen los textos escritos, pero aún no aparecen.
+Maya y León tienen los textos escritos, pero aún no aparecen.
 
 **Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena, sus dibujos, sus equipos y sus trajes de boda, que Franer verá antes de que entren. Mientras tanto, sus columnas en `sGraphics`, `sWeddingGraphics` y `sBattles` solo guardan el sitio.
 
@@ -74,7 +74,7 @@ Cómo está hecho:
 
 | Comprobación | ROM inglesa | ROM española |
 |---|---|---|
-| `places`: los 23 lugares, su paleta, la charla y el siguiente encuentro | 207/207 con chico y con chica | 207/207 con chico y con chica |
+| `places`: los 27 lugares, su paleta, la charla y el siguiente encuentro | 243/243 con chico y con chica | 243/243 con chico y con chica |
 | `rounds`: cantidades, orden, ninguna repetición, noche, lluvia y vuelta | 22/22 con chico y con chica | 22/22 con chico y con chica |
 | `bracelet`: de la pulsera a la pareja en la isla | 108/108 con chico y con chica | 108/108 con chico |
 | `wedding`: las bodas | 175/175 con chico y con chica | 175/175 con chico y con chica |
@@ -93,7 +93,7 @@ Cómo está hecho:
 
 Sin comprobar: una partida real de una versión anterior, y la opinión de una persona sobre los textos dentro del juego.
 
-Con Regio y los primeros mapas de Sinnoh unidos, la ROM inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM. Con los mapas del oeste de Sinnoh y los dos lugares nuevos, 24.020.716 B y 24.116.676 B, con 241.216 B de EWRAM.
+Con Regio y los primeros mapas de Sinnoh unidos, la ROM inglesa ocupa 23.474.648 B y la española 23.582.888 B, con 240.288 B de EWRAM y 28.216 B de IWRAM. Con todos los mapas de Sinnoh y sus seis lugares, 25.076.932 B y 25.147.280 B, con 241.216 B de EWRAM.
 
 ## Versión con nombre propio
 
