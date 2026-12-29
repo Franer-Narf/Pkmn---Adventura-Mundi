@@ -230,10 +230,49 @@ local function everywhere()
   L.go("ValleyWindworks", 20, 30); F.check("al salir ya es otro día", L.var(DAY) == day + 1 and L.var(PHASE) == OCCUPIED)
 end
 
+-- Replay the very same unattended battle from flash. Only the virtual clock
+-- changes between visits. Ownership, rewards and the next site come from the game.
+local function replay()
+  L.setStory(40)
+  F.w8(F.sb2() + S.SaveBlock2.currentRegion, 4)
+  F.w32(S.gCurrentRegion, 4)
+  local function state()
+    local t = {}
+    for i = DAY, HEALS do t[#t+1] = L.var(i) end
+    return table.concat(t, ",")
+  end
+  local function rewards()
+    return table.concat({money(), L.party(), blocks()}, ",")
+  end
+  if not F.check("llegada al Centro", L.go("SandgemTown_PokemonCenter_1F", 7, 7)) then return end
+  prepare(0, BOTH)
+  local start, prizes, day = state(), rewards(), L.var(DAY)
+  if not F.check("guardar la batalla abierta", B.saveContinue() and state() == start) then return end
+  local function advance(n, map)
+    addDays(n)
+    return L.go(map, 7, 7) and L.at(map)
+  end
+  local function result()
+    return advance(1, "JubilifeCity_PokemonCenter_1F") and L.var(PHASE) == OCCUPIED
+      and L.var(DAY) == day + 1 and state()
+  end
+  local first = result()
+  F.check("ocupación sin premio", first and rewards() == prizes)
+  client.reboot_core()
+  F.idle(245)
+  if not F.check("se recupera la batalla anterior", F.boot(nil, true) and state() == start) then return end
+  F.check("misma ocupación al repetir el día", first and result() == first)
+  F.check("700 días sin premios ni bloqueo", advance(699, "SandgemTown_PokemonCenter_1F")
+    and L.var(DAY) == day + 700 and L.var(PHASE) == BATTLE and rewards() == prizes)
+  local last = state()
+  F.check("el cambio de mapa no repite el día", advance(0, "JubilifeCity_PokemonCenter_1F")
+    and state() == last and rewards() == prizes)
+end
+
 F.run(function()
   if not L.start() then return F.finish() end
   L.setMark(WAREHOUSE)
-  local parts = { report, alone, together, spouse, weekly, calls, everywhere }
+  local parts = { report, alone, together, spouse, weekly, calls, everywhere, replay }
   for n in PART:gmatch("%d") do parts[tonumber(n)]() end
   return F.finish()
 end)
