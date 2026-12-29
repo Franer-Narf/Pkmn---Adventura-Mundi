@@ -1,6 +1,6 @@
 # Adventura Mundi 2.5: Sinnoh. Encargo para Codex
 
-Fecha: 28 de diciembre de 2026. Olas 1 y 1B terminadas y repasadas. Los 367 mapas de Sinnoh ya están en la rama. La **ola 2** está abierta. Rama de Codex: `sinnoh-2.5-codex`.
+Fecha: 29 de diciembre de 2026. Olas 1, 1B y 2 terminadas. Los 367 mapas de Sinnoh ya están en la rama. La **ola 3A** está abierta. Rama de Codex: `sinnoh-2.5-codex`.
 
 Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los bloques **CX** y Claude, los bloques **CL**, que son los más delicados. La parte 1 dice cómo trabajar y qué hacer. La parte 2 es la guía técnica completa.
 
@@ -8,7 +8,7 @@ Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los b
 
 Franer puede pegar esto en Codex junto con este archivo:
 
-> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 2, en este orden: CX-9, CX-10, CX-11, CX-24 y CX-12. Los mapas de Sinnoh ya están traídos: no ejecutes `import_zone.py`. Un bloque cada vez, y en CX-9 una zona cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
+> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 3A, en este orden: CX-13, CX-14, CX-25, CX-26, CX-17A, CX-28 y CX-27. No ejecutes `import_zone.py`. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
 
 ---
 
@@ -49,7 +49,9 @@ Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «P
 
 En `localization/es/*.tsv` solo se añaden las filas propias de cada bloque.
 
-**Durante la ola 2 los mapas de Sinnoh son de Codex:** sus `map.json`, `scripts.inc`, `map.bin` y `border.bin`. Claude no los toca hasta que la ola esté unida. `data/maps/map_groups.json` y `data/layouts/layouts.json` siguen siendo de Claude, porque nadie añade ni quita mapas en esta ola.
+**Durante las olas 2 y 3A los mapas de Sinnoh son de Codex:** sus `map.json`, `scripts.inc`, `map.bin` y `border.bin`. Claude no los toca hasta que la ola esté unida. En `data/maps/map_groups.json` y `data/layouts/layouts.json` Codex solo añade lo que pide CX-28, al final de su lista. No se quita ningún mapa.
+
+Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de arriba, la Torre Batalla y los barcos. También escribe la propuesta de guion, CL-0.
 
 ## 3. Reparto
 
@@ -173,15 +175,80 @@ Los mapas ya están traídos y compilan. Esta ola los repasa y los llena. Se tra
 - El programa ya ha puesto los textos `listo` en inglés y en español. Los 180 `quitar` se ven como «…», para que no aparezca en el juego nada de los mitos. Los `guion` siguen en inglés hasta CL-7. Ninguno de los dos se toca.
 - Las correcciones se hacen en `scripts.inc` y en `localization/es/sinnoh.tsv`, y también en `textos/<zona>.tsv`.
 
-### Codex, ola 3. Cuando CL-5 esté terminado
+### Codex, ola 3A. Se puede empezar ya
+
+No depende de CL-5. Son bloques sueltos: si uno se para por una duda, se anota y se sigue con el siguiente.
+
+| Bloque | Qué hace | Termina cuando |
+| --- | --- | --- |
+| CX-13 | En un mismo commit: pone los iniciales en los lagos, los quita de la isla y aplica los huecos de CX-5 (7.1 y 7.3) | `AuditPokedex.py`, contando Sinnoh, sigue completando la Pokédex. `VerifyPrivateIsland.py` y `AuditGenerationCap.py` pasan |
+| CX-14 | Pone los legendarios opcionales (7.4) | Los seis encuentros funcionan una sola vez en mGBA, y la exclusión de los siete sigue pasando en las dos ROM |
+| CX-25 | Comprueba en el juego todo lo que se entrega: objetos, tiendas, bayas, regalos, intercambios y fósiles | Las 1.537 filas de `objetos.tsv` tienen su resultado y no queda nada posterior a la cuarta generación ni ligado a los excluidos |
+| CX-26 | Combate en mGBA contra todos los entrenadores de Sinnoh | Todos empiezan y terminan sin fallos, con dibujo, clase, nombre y equipo correctos |
+| CX-17A | Amplía las pruebas del apartado 9 que ya se pueden hacer | Cada una falla si se rompe a propósito lo que vigila |
+| CX-28 | Da mapa propio al laboratorio de Pueblo Arena | Se entra y se sale por su puerta, y no comparte nada con el laboratorio de Hoenn |
+| CX-27 | Primera pasada de la revisión de dibujos que pidió Franer (CL-11), solo en Sinnoh | Hay una lista de fallos con captura, y los que son solo de datos están corregidos |
+
+**Detalles de CX-13**
+
+- Turtwig sale en el Lago Veraz, Chimchar en el Valor y Piplup en el Agudeza, al 10 %. Es la propuesta en vigor. Franer puede cambiarla, así que el reparto queda en un solo sitio fácil de editar.
+- El Lago Agudeza no tenía tabla de hierba. Si CX-11 ya la puso, se usa esa.
+- La Orilla Agudeza tiene hierba y no figura en las fichas. Lleva la misma tabla que la Ruta 217, sin inicial.
+- Los huecos de Hoenn, Kanto y Johto se llenan con `huecos.tsv`. Los Pokémon que el jugador ya tenga no cambian.
+- En la isla se quitan solo Turtwig, Chimchar y Piplup de la pradera. Su sitio lo ocupa la rotación. Surf y pesca, igual.
+- Quedan aceptadas las decisiones de CX-11 y CX-24: las tablas de los mapas que no existen se omiten, y el enjambre y el Jardín Trofeo se calculan con el día.
+
+**Detalles de CX-14**
+
+- Se activan en `include/config/species_enabled.h` solo las familias de Regigigas, Heatran, Cresselia, Darkrai, Shaymin y Manaphy, que incluye a Phione. Los siete excluidos siguen apagados.
+- Regigigas, Heatran y Darkrai recuperan la escena que está comentada con `@ PENDIENTE CX-14`. Todos se encuentran tras la Liga de Sinnoh, con `FLAG_SINNOH_CHAMPION`.
+- Cresselia no vaga por la región, porque eso pide sitio en la partida. Se combate en el bosque de Isla Plenilunio, como Darkrai en el suyo. `SinnohAddRoamer` no se trae y su marcador se quita.
+- Shaymin espera en la Ruta 224 sin Oak, sin losa y sin mitos. Un texto corto habla de las flores. Se usan `FLAG_SINNOH_HIDE_SHAYMIN` y `FLAG_SINNOH_DONE_SHAYMIN`.
+- Manaphy está en el mar de la Ruta 223, a la vista y a nivel 50. Phione se consigue criando a Manaphy, como en los juegos originales. Sus marcas ya existen: `FLAG_SINNOH_HIDE_MANAPHY` y `FLAG_SINNOH_DONE_MANAPHY`.
+- Si el jugador huye o lo debilita, el Pokémon vuelve al entrar otra vez en el mapa, hasta capturarlo. Es la regla de los legendarios de las otras regiones. Si allí es distinta, vale la de allí.
+- Son opcionales: no cuentan para completar la Pokédex. No se toca `src/roamer.c`.
+
+**Detalles de CX-25**
+
+- Se compara cada fila con lo que hay ahora en los mapas, no con la base. Donde falte aplicar la propuesta, se aplica.
+- Riolu, Spiritomb, Cranidos y Shieldon se prueban de principio a fin con la vía propuesta.
+- El Pokéradar se comprueba en la Ruta 202 y nadie lo entrega. No se añade: se anota.
+- Los objetos clave usan `sn_givekey`, `sn_checkkey` y `sn_takekey`. No se cambian a `giveitem`.
+
+**Detalles de CX-26**
+
+- Son los entrenadores que ya tienen número en `sinnoh_ids.h`. Los que no lo tienen eran de escenas quitadas.
+- La prueba empieza cada combate por guion, guarda una captura y lee de la memoria el nombre, la clase, el dibujo y el equipo. Se hace entera en inglés y, en español, los nombres y las clases.
+- Ningún equipo lleva especies apagadas, excluidas o posteriores a la cuarta generación. Se prueba con el jugador a niveles 10, 50 y 100 para ver que `trainer_scaling.c` no da equipos absurdos.
+- Lo que haya que cambiar en `src/data/trainers.party` se pide en «Peticiones a Claude», porque ese bloque lo escribe el programa.
+- El resultado va a `docs/personal-edition/sinnoh/combates.tsv`.
+
+**Detalles de CX-17A**
+
+- `AuditPokedex.py` y `AuditLegends.py` tienen en cuenta Sinnoh y los opcionales. Una prueba nueva compara `wild_encounters.json` con `encuentros.tsv`.
+- Una prueba nueva recorre en mGBA lo que el paseo a pie no puede: las rutas de agua 220, 223, 226 y 230, el Camino de Bicis y las cuevas con Cascada.
+- Otra prueba guarda, apaga y carga después de cortar un árbol, romper una roca, coger una baya y vencer a un entrenador de Sinnoh. Comprueba que se conserva y que nada de Hoenn cambia.
+- Lo que dependa del mapa de la región, de los centros o de la campaña completa espera a CL-5.
+
+**Detalles de CX-28**
+
+- La base usa para Pueblo Arena el laboratorio de Abedul. Se hace un mapa y un diseño nuevos, `SandgemTown_Lab`, con tilesets que ya estén en el juego. Van al final de su grupo y de la lista de diseños.
+- La puerta de Pueblo Arena se conecta con él. Dentro hay una mesa con sitio para tres Poké Balls, una máquina, estanterías y dos ayudantes con una frase cada uno. No se ponen todavía Serbal ni la elección del inicial: eso es de CL-7.
+
+**Detalles de CX-27**
+
+- Se comparan con la base los dibujos de personajes, árboles de bayas, objetos y puertas de los mapas de Sinnoh. Como control, una muestra de Hoenn, Kanto y Johto se compara con la v2.4.
+- Se busca lo que ya ha fallado alguna vez: paletas elegidas por posición, colores cambiados al haber muchos personajes en pantalla, casillas en negro y personajes tapados por el suelo.
+- Capturas de día y de noche. Las capturas no se suben al repositorio. La lista va a `docs/personal-edition/sinnoh/dibujos.tsv`.
+- Los fallos del código se anotan en «Peticiones a Claude». La revisión final de todo el juego sigue siendo CL-11.
+
+### Codex, ola 3B. Cuando CL-5 esté terminado
 
 | Bloque | Qué hace |
 | --- | --- |
-| CX-13 | En un mismo commit: pone los iniciales en los lagos, los quita de la isla y aplica los huecos de CX-5. `AuditPokedex.py` debe seguir completando la Pokédex |
-| CX-14 | Pone los legendarios opcionales, con el encuentro nuevo de Manaphy y Phione (7.4) |
-| CX-15 | Mapa de la región, árboles de bayas, objetos del suelo y revanchas |
+| CX-15 | Mapa de la región y revanchas |
 | CX-16 | Copa de Sinnoh |
-| CX-17 | Amplía las pruebas del apartado 9 marcadas como «Añadir» y pone al día los documentos vivos |
+| CX-17B | El resto de las pruebas del apartado 9 y los documentos vivos |
 
 ## 4. Al cerrar cada bloque
 
@@ -267,7 +334,9 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 - Los guías de los Gimnasios, el Montañero de la Puerta Pirita y un entrenador de Ciudad Canal trataban al jugador de novato o de «futuro Campeón» (3.3).
 - Lectro hablaba de su equipo donde el original habla del equipo del jugador.
 
-**Ola 2 de Codex.** Los cinco bloques quedan por repasar. Véanse las excepciones de mapas, personajes y textos de los apartados 6 y 7.
+**Respuesta de Claude a la ola 2.** Buen trabajo. El código de CX-24 está leído y vale como está. El hielo ya lo calcula `recorrido.py`. Las 14 carpetas de las casetas las retira Claude al final, porque cambia los números de los mapas. Las Ruinas Iceberg y Pico Roca quedan cerradas hasta que Franer decida. El repaso de los mapas sigue en marcha y no impide empezar la ola 3A.
+
+**Pendiente para Codex.** La ola 3A del apartado 3.
 
 ---
 

@@ -3703,6 +3703,14 @@
     "FLAG_KEY_GALACTIC_KEY": {
       "name": "FLAG_SINNOH_KEY_GALACTIC_KEY",
       "id": 936
+    },
+    "FLAG_SN_HIDE_MANAPHY": {
+      "name": "FLAG_SINNOH_HIDE_MANAPHY",
+      "id": 937
+    },
+    "FLAG_SN_DONE_MANAPHY": {
+      "name": "FLAG_SINNOH_DONE_MANAPHY",
+      "id": 938
     }
   },
   "vars": {
