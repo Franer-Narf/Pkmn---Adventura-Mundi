@@ -912,6 +912,11 @@ src/data/script_menu.h::MultichoiceList_GameCornerTMs#2	TM29{CLEAR_TO 72}3,500 C
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#3	TM35{CLEAR_TO 72}4,000 COINS	MT35{CLEAR_TO 72}4000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#4	TM24{CLEAR_TO 72}4,000 COINS	MT24{CLEAR_TO 72}4000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerTMs#5	TM13{CLEAR_TO 72}4,000 COINS	MT13{CLEAR_TO 72}4000 fichas
+src/data/script_menu.h::MultichoiceList_SinnohPrizeTMs	TM58{CLEAR_TO 72}2,000 COINS	MT58{CLEAR_TO 72}2000 fichas
+src/data/script_menu.h::MultichoiceList_SinnohPrizeTMs#2	TM75{CLEAR_TO 72}4,000 COINS	MT75{CLEAR_TO 72}4000 fichas
+src/data/script_menu.h::MultichoiceList_SinnohPrizeTMs#3	TM64{CLEAR_TO 72}5,000 COINS	MT64{CLEAR_TO 72}5000 fichas
+src/data/script_menu.h::MultichoiceList_SinnohPrizeTMs#4	TM74{CLEAR_TO 72}6,000 COINS	MT74{CLEAR_TO 72}6000 fichas
+src/data/script_menu.h::MultichoiceList_SinnohPrizeTMs#5	TM68{CLEAR_TO 72}9,000 COINS	MT68{CLEAR_TO 72}9000 fichas
 src/data/script_menu.h::MultichoiceList_GameCornerCoins	  50 COINS    ¥1,000	  50 fichas     ¥1000
 src/data/script_menu.h::MultichoiceList_GameCornerCoins#2	500 COINS  ¥10,000	500 fichas   ¥10.000
 src/data/script_menu.h::MultichoiceList_GameCornerCoins#3	5,000 COINS ¥100,000	5000 fichas ¥100.000

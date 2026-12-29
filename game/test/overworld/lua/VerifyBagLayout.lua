@@ -15,7 +15,7 @@ local S = require("symbols")
 local F = require("lib").new(require("symbols"), "VerifyBagLayout")
 
 -- include/constants/global.h
-local CAP = { [0] = 60, [1] = 16, [2] = 64, [3] = 46, [4] = 99 }  -- Items, Balls, TMHM, Berries, Key
+local CAP = { [0] = 60, [1] = 16, [2] = 99, [3] = 46, [4] = 99 }  -- Items, Balls, TMHM, Berries, Key
 local NAME = { [0] = "Items", [1] = "PokeBalls", [2] = "TMHM", [3] = "Berries", [4] = "KeyItems" }
 local PC_ITEMS_COUNT = 150
 local OLD_CAP = 30              -- the pre-#24 Items / Key Items cap
@@ -60,8 +60,11 @@ F.run(function()
   local sb1 = F.sb1()
   local ptr = {}
   for p = 0, 4 do ptr[p] = pocketPtr(p) end
-  -- field order in `struct Bag`: items, keyItems, pokeBalls, TMsHMs, berries
-  local ORDER = { 0, 4, 1, 2, 3 }
+  -- field order in `struct Bag`: items, keyItems, pokeBalls. Then come 64 slots with a copy of the
+  -- first machines for v16 builds, and the berries. The TM pocket itself ends struct SinnohSave.
+  local ORDER = { 0, 4, 1 }
+  F.check("TM copy and berries after the balls", ptr[3] - ptr[1] == CAP[1] * 4 + 64 * 4)
+  F.check("TMHM pocket in SinnohSave", ptr[2] - sb1 == 14752 + 412)
   for i = 1, #ORDER - 1 do
     local a, b = ORDER[i], ORDER[i + 1]
     local want = CAP[a] * 4

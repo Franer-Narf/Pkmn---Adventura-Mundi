@@ -2185,47 +2185,87 @@ src/data/items.h::gItemsInfo[ITEM_TM_OVERHEAT].name	TM50	MT50
 src/data/items.h::gItemsInfo[ITEM_TM_OVERHEAT].description	Enables full-power\nattack, but sharply\nlowers Sp. Atk.	Ataque total que\nbaja mucho el At.\nEsp. propio.
 src/data/items.h::gItemsInfo[ITEM_TM_DARK_PULSE].name	TM51	MT51
 src/data/items.h::gItemsInfo[ITEM_TM_DARK_PULSE].description	Attacks with a dark\naura that may make\nthe foe flinch.	Aura siniestra que\npuede hacer\nretroceder.
-src/data/items.h::gItemsInfo[ITEM_TM52].name	TM52	MT52
-src/data/items.h::gItemsInfo[ITEM_TM53].name	TM53	MT53
-src/data/items.h::gItemsInfo[ITEM_TM54].name	TM54	MT54
-src/data/items.h::gItemsInfo[ITEM_TM55].name	TM55	MT55
-src/data/items.h::gItemsInfo[ITEM_TM56].name	TM56	MT56
-src/data/items.h::gItemsInfo[ITEM_TM57].name	TM57	MT57
-src/data/items.h::gItemsInfo[ITEM_TM58].name	TM58	MT58
-src/data/items.h::gItemsInfo[ITEM_TM59].name	TM59	MT59
-src/data/items.h::gItemsInfo[ITEM_TM60].name	TM60	MT60
-src/data/items.h::gItemsInfo[ITEM_TM61].name	TM61	MT61
-src/data/items.h::gItemsInfo[ITEM_TM62].name	TM62	MT62
-src/data/items.h::gItemsInfo[ITEM_TM63].name	TM63	MT63
-src/data/items.h::gItemsInfo[ITEM_TM64].name	TM64	MT64
-src/data/items.h::gItemsInfo[ITEM_TM65].name	TM65	MT65
-src/data/items.h::gItemsInfo[ITEM_TM66].name	TM66	MT66
-src/data/items.h::gItemsInfo[ITEM_TM67].name	TM67	MT67
-src/data/items.h::gItemsInfo[ITEM_TM68].name	TM68	MT68
-src/data/items.h::gItemsInfo[ITEM_TM69].name	TM69	MT69
+src/data/items.h::gItemsInfo[ITEM_TM_FOCUS_BLAST].name	TM52	MT52
+src/data/items.h::gItemsInfo[ITEM_TM_FOCUS_BLAST].description	Attacks at full\npower. May lower\nSp. Def.	Ataca con toda su\nfuerza. Puede bajar\nla Def. Esp.
+src/data/items.h::gItemsInfo[ITEM_TM_ENERGY_BALL].name	TM53	MT53
+src/data/items.h::gItemsInfo[ITEM_TM_ENERGY_BALL].description	Fires a ball drawn\nfrom nature. May\nlower Sp. Def.	Fuerza natural que\npuede bajar la Def.\nEsp. del rival.
+src/data/items.h::gItemsInfo[ITEM_TM_FALSE_SWIPE].name	TM54	MT54
+src/data/items.h::gItemsInfo[ITEM_TM_FALSE_SWIPE].description	An attack that\nleaves the foe with\nat least 1 HP.	Ataque que siempre\ndeja al rival con\n1 PS o más.
+src/data/items.h::gItemsInfo[ITEM_TM_BRINE].name	TM55	MT55
+src/data/items.h::gItemsInfo[ITEM_TM_BRINE].description	Hits twice as hard\nif the foe is at\nhalf HP or less.	Hace el doble de\ndaño a quien tenga\nmedia vida o menos.
+src/data/items.h::gItemsInfo[ITEM_TM_FLING].name	TM56	MT56
+src/data/items.h::gItemsInfo[ITEM_TM_FLING].description	Flings its held item\nat the foe. Power\ndepends on it.	Lanza el objeto que\nlleva. La fuerza\ndepende de él.
+src/data/items.h::gItemsInfo[ITEM_TM_CHARGE_BEAM].name	TM57	MT57
+src/data/items.h::gItemsInfo[ITEM_TM_CHARGE_BEAM].description	Fires a beam of\nelectricity. May\nraise Sp. Atk.	Rayo eléctrico que\npuede subir el At.\nEsp. propio.
+src/data/items.h::gItemsInfo[ITEM_TM_ENDURE].name	TM58	MT58
+src/data/items.h::gItemsInfo[ITEM_TM_ENDURE].description	Endures any attack\nfor 1 turn, leaving\nat least 1 HP.	Resiste un turno\ncualquier ataque\ncon 1 PS o más.
+src/data/items.h::gItemsInfo[ITEM_TM_DRAGON_PULSE].name	TM59	MT59
+src/data/items.h::gItemsInfo[ITEM_TM_DRAGON_PULSE].description	Attacks with a\nshock wave from\na gaping mouth.	Ataca con una gran\nonda que sale de la\nboca.
+src/data/items.h::gItemsInfo[ITEM_TM_DRAIN_PUNCH].name	TM60	MT60
+src/data/items.h::gItemsInfo[ITEM_TM_DRAIN_PUNCH].description	A punch that heals\nthe user by half\nthe damage dealt.	Puñetazo que cura\nla mitad del daño\ncausado.
+src/data/items.h::gItemsInfo[ITEM_TM_WILL_O_WISP].name	TM61	MT61
+src/data/items.h::gItemsInfo[ITEM_TM_WILL_O_WISP].description	Inflicts a burn on\nthe foe with a\nsinister fire.	Un fuego siniestro\nque quema al rival.
+src/data/items.h::gItemsInfo[ITEM_TM_SILVER_WIND].name	TM62	MT62
+src/data/items.h::gItemsInfo[ITEM_TM_SILVER_WIND].description	Attacks with dust.\nMay raise all of\nthe user's stats.	Polvo de escamas\nque puede subir\ntodo lo propio.
+src/data/items.h::gItemsInfo[ITEM_TM_EMBARGO].name	TM63	MT63
+src/data/items.h::gItemsInfo[ITEM_TM_EMBARGO].description	Prevents the foe\nfrom using its held\nitem for 5 turns.	El rival no puede\nusar objetos\ndurante 5 turnos.
+src/data/items.h::gItemsInfo[ITEM_TM_EXPLOSION].name	TM64	MT64
+src/data/items.h::gItemsInfo[ITEM_TM_EXPLOSION].description	Inflicts severe\ndamage, but makes\nthe user faint.	Causa un gran daño,\npero quien lo usa\nse debilita.
+src/data/items.h::gItemsInfo[ITEM_TM_SHADOW_CLAW].name	TM65	MT65
+src/data/items.h::gItemsInfo[ITEM_TM_SHADOW_CLAW].description	Slashes with a claw\nof shadow. Lands\nmany critical hits.	Garra de sombras\nque suele dar un\ngolpe crítico.
+src/data/items.h::gItemsInfo[ITEM_TM_PAYBACK].name	TM66	MT66
+src/data/items.h::gItemsInfo[ITEM_TM_PAYBACK].description	Hits twice as hard\nif the user moves\nafter the foe.	Hace el doble de\ndaño si ataca\ndespués del rival.
+src/data/items.h::gItemsInfo[ITEM_TM_RECYCLE].name	TM67	MT67
+src/data/items.h::gItemsInfo[ITEM_TM_RECYCLE].description	Recovers an item\nthat was used in\nthis battle.	Recupera el objeto\nque ya ha gastado\nen el combate.
+src/data/items.h::gItemsInfo[ITEM_TM_GIGA_IMPACT].name	TM68	MT68
+src/data/items.h::gItemsInfo[ITEM_TM_GIGA_IMPACT].description	Very strong, but\nthe user must rest\nthe next turn.	Muy potente, pero\nobliga a descansar\nel turno siguiente.
+src/data/items.h::gItemsInfo[ITEM_TM_ROCK_POLISH].name	TM69	MT69
+src/data/items.h::gItemsInfo[ITEM_TM_ROCK_POLISH].description	Polishes the body\nto sharply raise\nSpeed.	Pule el cuerpo y\nsube mucho la\nVelocidad.
 src/data/items.h::gItemsInfo[ITEM_TM70].name	TM70	MT70
-src/data/items.h::gItemsInfo[ITEM_TM71].name	TM71	MT71
-src/data/items.h::gItemsInfo[ITEM_TM72].name	TM72	MT72
-src/data/items.h::gItemsInfo[ITEM_TM73].name	TM73	MT73
-src/data/items.h::gItemsInfo[ITEM_TM74].name	TM74	MT74
-src/data/items.h::gItemsInfo[ITEM_TM75].name	TM75	MT75
-src/data/items.h::gItemsInfo[ITEM_TM76].name	TM76	MT76
-src/data/items.h::gItemsInfo[ITEM_TM77].name	TM77	MT77
-src/data/items.h::gItemsInfo[ITEM_TM78].name	TM78	MT78
-src/data/items.h::gItemsInfo[ITEM_TM79].name	TM79	MT79
-src/data/items.h::gItemsInfo[ITEM_TM80].name	TM80	MT80
-src/data/items.h::gItemsInfo[ITEM_TM81].name	TM81	MT81
-src/data/items.h::gItemsInfo[ITEM_TM82].name	TM82	MT82
-src/data/items.h::gItemsInfo[ITEM_TM83].name	TM83	MT83
-src/data/items.h::gItemsInfo[ITEM_TM84].name	TM84	MT84
-src/data/items.h::gItemsInfo[ITEM_TM85].name	TM85	MT85
-src/data/items.h::gItemsInfo[ITEM_TM86].name	TM86	MT86
-src/data/items.h::gItemsInfo[ITEM_TM87].name	TM87	MT87
-src/data/items.h::gItemsInfo[ITEM_TM88].name	TM88	MT88
-src/data/items.h::gItemsInfo[ITEM_TM89].name	TM89	MT89
-src/data/items.h::gItemsInfo[ITEM_TM90].name	TM90	MT90
-src/data/items.h::gItemsInfo[ITEM_TM91].name	TM91	MT91
-src/data/items.h::gItemsInfo[ITEM_TM92].name	TM92	MT92
+src/data/items.h::gItemsInfo[ITEM_TM_STONE_EDGE].name	TM71	MT71
+src/data/items.h::gItemsInfo[ITEM_TM_STONE_EDGE].description	Stabs with sharp\nstones. Lands many\ncritical hits.	Piedras afiladas\nque suelen dar un\ngolpe crítico.
+src/data/items.h::gItemsInfo[ITEM_TM_AVALANCHE].name	TM72	MT72
+src/data/items.h::gItemsInfo[ITEM_TM_AVALANCHE].description	Hits twice as hard\nif the user was hit\nfirst.	Hace el doble de\ndaño si recibe un\ngolpe antes.
+src/data/items.h::gItemsInfo[ITEM_TM_THUNDER_WAVE].name	TM73	MT73
+src/data/items.h::gItemsInfo[ITEM_TM_THUNDER_WAVE].description	A weak jolt of\nelectricity that\nparalyzes the foe.	Descarga débil que\nparaliza al rival.
+src/data/items.h::gItemsInfo[ITEM_TM_GYRO_BALL].name	TM74	MT74
+src/data/items.h::gItemsInfo[ITEM_TM_GYRO_BALL].description	A high-speed spin.\nHurts more if the\nuser is slow.	Giro veloz. Daña\nmás si quien lo usa\nes lento.
+src/data/items.h::gItemsInfo[ITEM_TM_SWORDS_DANCE].name	TM75	MT75
+src/data/items.h::gItemsInfo[ITEM_TM_SWORDS_DANCE].description	A fighting dance\nthat sharply raises\nAttack.	Danza de combate\nque sube mucho el\nAtaque.
+src/data/items.h::gItemsInfo[ITEM_TM_STEALTH_ROCK].name	TM76	MT76
+src/data/items.h::gItemsInfo[ITEM_TM_STEALTH_ROCK].description	Lays sharp rocks\nthat hurt any foe\nswitching in.	Rocas flotantes\nque dañan al rival\nque entra.
+src/data/items.h::gItemsInfo[ITEM_TM_PSYCH_UP].name	TM77	MT77
+src/data/items.h::gItemsInfo[ITEM_TM_PSYCH_UP].description	Copies the foe's\nstat changes.	Copia los cambios\nen los atributos\ndel rival.
+src/data/items.h::gItemsInfo[ITEM_TM_CAPTIVATE].name	TM78	MT78
+src/data/items.h::gItemsInfo[ITEM_TM_CAPTIVATE].description	Sharply lowers Sp.\nAtk of a foe of the\nopposite gender.	Baja mucho el At.\nEsp. a un rival del\nsexo opuesto.
+src/data/items.h::gItemsInfo[ITEM_TM_ROOST].name	TM79	MT79
+src/data/items.h::gItemsInfo[ITEM_TM_ROOST].description	Lands to restore\nhalf of the user's\nmax HP.	Aterriza y recupera\nla mitad de sus PS\nmáximos.
+src/data/items.h::gItemsInfo[ITEM_TM_ROCK_SLIDE].name	TM80	MT80
+src/data/items.h::gItemsInfo[ITEM_TM_ROCK_SLIDE].description	Hurls big boulders\nthat may make the\nfoe flinch.	Lanza unas rocas\nque pueden hacer\nretroceder.
+src/data/items.h::gItemsInfo[ITEM_TM_X_SCISSOR].name	TM81	MT81
+src/data/items.h::gItemsInfo[ITEM_TM_X_SCISSOR].description	Slashes the foe by\ncrossing claws or\nscythes.	Cruza las garras o\nguadañas y corta al\nrival.
+src/data/items.h::gItemsInfo[ITEM_TM_SLEEP_TALK].name	TM82	MT82
+src/data/items.h::gItemsInfo[ITEM_TM_SLEEP_TALK].description	Uses a known move\nat random while\nasleep.	Usa al azar uno de\nsus movimientos\nmientras duerme.
+src/data/items.h::gItemsInfo[ITEM_TM_NATURAL_GIFT].name	TM83	MT83
+src/data/items.h::gItemsInfo[ITEM_TM_NATURAL_GIFT].description	Draws power from\nthe held Berry to\nattack.	Ataca con la fuerza\nde la Baya que\nlleva.
+src/data/items.h::gItemsInfo[ITEM_TM_POISON_JAB].name	TM84	MT84
+src/data/items.h::gItemsInfo[ITEM_TM_POISON_JAB].description	Stabs with a\npoisoned arm. May\npoison the foe.	Pincha con algo\nvenenoso y puede\nenvenenar.
+src/data/items.h::gItemsInfo[ITEM_TM_DREAM_EATER].name	TM85	MT85
+src/data/items.h::gItemsInfo[ITEM_TM_DREAM_EATER].description	Eats the dreams of\na sleeping foe and\nrestores HP.	Come los sueños de\nquien duerme y\nrecupera PS.
+src/data/items.h::gItemsInfo[ITEM_TM_GRASS_KNOT].name	TM86	MT86
+src/data/items.h::gItemsInfo[ITEM_TM_GRASS_KNOT].description	Trips the foe with\ngrass. Hurts heavy\nfoes more.	Enreda con hierba.\nDaña más a quien\npesa mucho.
+src/data/items.h::gItemsInfo[ITEM_TM_SWAGGER].name	TM87	MT87
+src/data/items.h::gItemsInfo[ITEM_TM_SWAGGER].description	Confuses the foe,\nbut sharply raises\nits Attack.	Confunde al rival,\npero sube mucho su\nAtaque.
+src/data/items.h::gItemsInfo[ITEM_TM_PLUCK].name	TM88	MT88
+src/data/items.h::gItemsInfo[ITEM_TM_PLUCK].description	Pecks the foe. Also\neats the Berry it\nis holding.	Picotea al rival y\nse come la Baya que\nlleve.
+src/data/items.h::gItemsInfo[ITEM_TM_U_TURN].name	TM89	MT89
+src/data/items.h::gItemsInfo[ITEM_TM_U_TURN].description	Attacks and trades\nplaces with a team\nPokémon.	Ataca y cambia el\nsitio con otro\nPokémon.
+src/data/items.h::gItemsInfo[ITEM_TM_SUBSTITUTE].name	TM90	MT90
+src/data/items.h::gItemsInfo[ITEM_TM_SUBSTITUTE].description	Makes a decoy with\npart of the user's\nHP.	Usa parte de sus PS\npara crear un\nmuñeco.
+src/data/items.h::gItemsInfo[ITEM_TM_FLASH_CANNON].name	TM91	MT91
+src/data/items.h::gItemsInfo[ITEM_TM_FLASH_CANNON].description	Fires a flash of\nlight. May lower\nSp. Def.	Foco de luz que\npuede bajar la Def.\nEsp. del rival.
+src/data/items.h::gItemsInfo[ITEM_TM_TRICK_ROOM].name	TM92	MT92
+src/data/items.h::gItemsInfo[ITEM_TM_TRICK_ROOM].description	Slower Pokémon go\nfirst for five\nturns.	Los más lentos\natacan antes\ndurante 5 turnos.
 src/data/items.h::gItemsInfo[ITEM_TM93].name	TM93	MT93
 src/data/items.h::gItemsInfo[ITEM_TM94].name	TM94	MT94
 src/data/items.h::gItemsInfo[ITEM_TM95].name	TM95	MT95

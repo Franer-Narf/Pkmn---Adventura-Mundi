@@ -144,7 +144,8 @@ enum Language
 #define BAG_ITEMS_COUNT 60
 #define BAG_KEYITEMS_COUNT 99
 #define BAG_POKEBALLS_COUNT 16
-#define BAG_TMHM_COUNT 64
+#define BAG_TMHM_COUNT 99
+#define BAG_TMHM_COUNT_V16 64 // the pocket that a v16 build reads
 #define BAG_BERRIES_COUNT 46
 
 // Number of facilities for Ranking Hall.

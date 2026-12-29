@@ -50,6 +50,22 @@ TEST("TMs and HMs are sorted correctly in the bag")
     EXPECT_EQ(pocket->itemSlots[8].itemId, ITEM_NONE);
 }
 
+TEST("The TMs of Sinnoh teach a move and keep their Diamond and Pearl numbers")
+{
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM76), MOVE_STEALTH_ROCK); // what Roark says
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM86), MOVE_GRASS_KNOT);
+    EXPECT_EQ(GetItemTMHMMoveId(ITEM_TM79), MOVE_ROOST);
+    for (u32 item = ITEM_TM52; item <= ITEM_TM92; item++)
+    {
+        enum Move move = GetItemTMHMMoveId(item);
+
+        if (item == ITEM_TM70) // Flash is HM05
+            continue;
+        EXPECT_NE(move, MOVE_NONE);
+        EXPECT_EQ(GetTMHMItemIdFromMoveId(move), item);
+    }
+}
+
 TEST("Berries are sorted correctly in the bag")
 {
     struct BagPocket *pocket = &gBagPockets[POCKET_BERRIES];
@@ -226,7 +242,7 @@ static void ClearAllItemOwnership(void)
 {
     memset(gBagPockets[POCKET_ITEMS].itemSlots, 0, sizeof(gSaveBlock1Ptr->bag.items));
     memset(gBagPockets[POCKET_KEY_ITEMS].itemSlots, 0, sizeof(gSaveBlock1Ptr->bag.keyItems));
-    memset(gBagPockets[POCKET_TM_HM].itemSlots, 0, sizeof(gSaveBlock1Ptr->bag.TMsHMs));
+    memset(gBagPockets[POCKET_TM_HM].itemSlots, 0, sizeof(gSaveBlock1Ptr->sinnoh.TMsHMs));
     memset(gSaveBlock1Ptr->pcItems, 0, sizeof(gSaveBlock1Ptr->pcItems));
 
     for (u32 i = 0; i < PARTY_SIZE; i++)

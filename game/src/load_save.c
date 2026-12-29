@@ -33,8 +33,9 @@ static void ApplyNewEncryptionKeyToAllEncryptedData(u32 encryptionKey);
 
 struct LoadedSaveData
 {
- /*0x0000*/ struct Bag bag;
- /*0x02E8*/ struct Mail mail[MAIL_COUNT];
+ struct Bag bag;
+ struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
+ struct Mail mail[MAIL_COUNT];
 };
 
 // EWRAM DATA
@@ -125,6 +126,7 @@ void StampSinnohBalance(void)
     struct SinnohSave *sinnoh = &gSaveBlock1Ptr->sinnoh;
     struct SinnohBerrySave *berries = &gPokemonStoragePtr->sinnohBerries;
 
+    CpuCopy32(sinnoh->TMsHMs, gSaveBlock1Ptr->bag.firstTMsHMs, sizeof(gSaveBlock1Ptr->bag.firstTMsHMs));
     sinnoh->balance = BalanceOf(sinnoh, sizeof(*sinnoh));
     berries->balance = BalanceOf(berries, sizeof(*berries));
 }
@@ -215,8 +217,9 @@ STATIC_ASSERT(offsetof(struct SinnohSave, vars) == 4, SinnohVarsMoved_BumpSaveFo
 STATIC_ASSERT(offsetof(struct SinnohSave, flags) == 132, SinnohFlagsMoved_BumpSaveFormatVersion);
 STATIC_ASSERT(offsetof(struct SinnohSave, trainerFlags) == 292, SinnohTrainerFlagsMoved_BumpSaveFormatVersion);
 STATIC_ASSERT(offsetof(struct SinnohSave, clearedObstacleBits) == 372, SinnohObstacleBitsMoved_BumpSaveFormatVersion);
-STATIC_ASSERT(sizeof(struct SinnohSave) == 412, SinnohSaveSize);
-STATIC_ASSERT(sizeof(struct SaveBlock1) == 15164, SaveBlock1Size);
+STATIC_ASSERT(offsetof(struct SinnohSave, TMsHMs) == 412, SinnohMachinesMoved_BumpSaveFormatVersion);
+STATIC_ASSERT(sizeof(struct SinnohSave) == 808, SinnohSaveSize);
+STATIC_ASSERT(sizeof(struct SaveBlock1) == 15560, SaveBlock1Size);
 STATIC_ASSERT(offsetof(struct PokemonStorage, sinnohBerries) == 34144, SinnohBerriesMoved_BumpSaveFormatVersion);
 STATIC_ASSERT(sizeof(struct SinnohBerrySave) == 888, SinnohBerrySaveSize);
 STATIC_ASSERT(offsetof(struct SaveBlock1, privateGardenTrees) == 0x38A0, PrivateGardenTreeOffset);
@@ -501,7 +504,10 @@ void CopyPartyAndObjectsFromSave(void)
 {
     if (gSaveBlock2Ptr->saveVersion == 14)
         MigrateV14RibbonTitles();
-    // v16 needs no conversion: the Sinnoh bank already reads as zeros.
+    // The rest of the Sinnoh bank needs no conversion: in a v16 save it already reads as zeros.
+    // Its TM pocket is still in struct Bag. In a v17 save both hold the same machines.
+    if (gSaveBlock1Ptr->sinnoh.TMsHMs[0].itemId == ITEM_NONE)
+        CpuCopy32(gSaveBlock1Ptr->bag.firstTMsHMs, gSaveBlock1Ptr->sinnoh.TMsHMs, sizeof(gSaveBlock1Ptr->bag.firstTMsHMs));
     gSaveBlock2Ptr->saveVersion = SAVE_FORMAT_VERSION;
     LoadPlayerParty();
     SetFollowerSlot(gSaveBlock2Ptr->followerSlot);
@@ -514,6 +520,7 @@ void LoadPlayerBag(void)
 
     // load player bag.
     memcpy(&gLoadedSaveData.bag, &gSaveBlock1Ptr->bag, sizeof(struct Bag));
+    memcpy(gLoadedSaveData.TMsHMs, gSaveBlock1Ptr->sinnoh.TMsHMs, sizeof(gLoadedSaveData.TMsHMs));
 
     // load mail.
     for (i = 0; i < MAIL_COUNT; i++)
@@ -529,6 +536,7 @@ void SavePlayerBag(void)
 
     // save player bag.
     memcpy(&gSaveBlock1Ptr->bag, &gLoadedSaveData.bag, sizeof(struct Bag));
+    memcpy(gSaveBlock1Ptr->sinnoh.TMsHMs, gLoadedSaveData.TMsHMs, sizeof(gLoadedSaveData.TMsHMs));
 
     // save mail.
     for (i = 0; i < MAIL_COUNT; i++)

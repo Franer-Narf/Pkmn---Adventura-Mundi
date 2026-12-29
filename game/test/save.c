@@ -3,6 +3,7 @@
 #include "battle_setup.h"
 #include "berry.h"
 #include "event_data.h"
+#include "item.h"
 #include "load_save.h"
 #include "main.h"
 #include "malloc.h"
@@ -58,7 +59,7 @@ static void WriteValidSlot1WithOddCounter(void)
 }
 
 // Pin the save ABI. SavePatch also reads these constants for its sector checks.
-#define T_SAVEBLOCK1_SIZE 15164
+#define T_SAVEBLOCK1_SIZE 15560
 #define T_SAVEBLOCK2_SIZE 3924
 #define T_SAVEBLOCK3_SIZE 1408
 #define T_POKEMONSTORAGE_SIZE 35032
@@ -291,6 +292,50 @@ static bool32 OldBuildReadsSector(u32 sectorId, u32 oldChunkSize)
         return (u16)((checksum >> 16) + checksum) == gSaveDataBuffer.checksum;
     }
     return FALSE;
+}
+
+TEST("The TM pocket of a v16 save moves to its new place")
+{
+    StartOwnSave(16);
+    gSaveBlock2Ptr->encryptionKey = 0x12345678;
+    SetBagItemsPointers();
+    struct ItemSlot old[BAG_TMHM_COUNT_V16] = {{ITEM_TM_FOCUS_PUNCH, 1 ^ 0x5678}, {ITEM_HM_DIVE, 1 ^ 0x5678}};
+    old[BAG_TMHM_COUNT_V16 - 1] = (struct ItemSlot){ITEM_TM_DARK_PULSE, 1 ^ 0x5678};
+    memcpy(gSaveBlock1Ptr->bag.firstTMsHMs, old, sizeof(old));
+    memset(gSaveBlock1Ptr->sinnoh.TMsHMs, 0, sizeof(gSaveBlock1Ptr->sinnoh.TMsHMs));
+
+    CopyPartyAndObjectsFromSave();
+    EXPECT_EQ(gSaveBlock2Ptr->saveVersion, SAVE_FORMAT_VERSION);
+    EXPECT(CheckBagHasItem(ITEM_TM_FOCUS_PUNCH, 1));
+    EXPECT(CheckBagHasItem(ITEM_HM_DIVE, 1));
+    EXPECT(CheckBagHasItem(ITEM_TM_DARK_PULSE, 1));
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_TM_FOCUS_PUNCH), 1);
+    EndFlashTest();
+}
+
+TEST("Every machine fits in the pocket and survives a reload")
+{
+    StartOwnSave(SAVE_FORMAT_VERSION);
+    SetBagItemsPointers();
+    ClearBag();
+    for (u32 i = 1; i <= NUM_ALL_MACHINES; i++)
+        EXPECT(AddBagItem(GetTMHMItemId(i), 1));
+    ASSUME(TrySavingData(SAVE_NORMAL) == SAVE_STATUS_OK);
+    // An older build finds the first ones where it looks for them.
+    EXPECT_EQ(memcmp(gSaveBlock1Ptr->bag.firstTMsHMs, gSaveBlock1Ptr->sinnoh.TMsHMs, sizeof(gSaveBlock1Ptr->bag.firstTMsHMs)), 0);
+    EXPECT(OldBuildReadsSector(SECTOR_ID_SAVEBLOCK1_END, 14752 - 3 * SECTOR_DATA_SIZE));
+    ClearSav1();
+    EXPECT_EQ(LoadGameSave(SAVE_NORMAL), SAVE_STATUS_OK);
+    for (u32 i = 1; i <= NUM_ALL_MACHINES; i++)
+        EXPECT_EQ(CountTotalItemQuantityInBag(GetTMHMItemId(i)), 1);
+
+    // The copy of the bag that link rooms keep has them too, under another key.
+    LoadPlayerBag();
+    ClearBag();
+    SavePlayerBag();
+    EXPECT(CheckBagHasItem(GetTMHMItemId(NUM_ALL_MACHINES), 1));
+    ClearBag();
+    EndFlashTest();
 }
 
 TEST("Sinnoh progress survives a reload and older builds still read the sector")

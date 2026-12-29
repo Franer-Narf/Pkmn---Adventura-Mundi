@@ -337,6 +337,16 @@ static const struct MenuAction MultichoiceList_GameCornerTMs[] =
     {gText_Exit},
 };
 
+static const struct MenuAction MultichoiceList_SinnohPrizeTMs[] =
+{
+    {COMPOUND_STRING("TM58{CLEAR_TO 72}2,000 COINS")},
+    {COMPOUND_STRING("TM75{CLEAR_TO 72}4,000 COINS")},
+    {COMPOUND_STRING("TM64{CLEAR_TO 72}5,000 COINS")},
+    {COMPOUND_STRING("TM74{CLEAR_TO 72}6,000 COINS")},
+    {COMPOUND_STRING("TM68{CLEAR_TO 72}9,000 COINS")},
+    {gText_Exit},
+};
+
 static const struct MenuAction MultichoiceList_GameCornerCoins[] =
 {
     {COMPOUND_STRING("  50 COINS    ¥1,000")},
@@ -1645,6 +1655,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_WORLD_TOURNAMENT_ROUNDS] = MULTICHOICE(sMultichoiceList_WorldTournamentRounds),
     [MULTI_WORLD_TOURNAMENT_PRIZES] = MULTICHOICE(sMultichoiceList_WorldTournamentPrizes),
     [MULTI_CHALET_STAT_CONSOLE] = MULTICHOICE(sMultichoiceList_ChaletStatConsole),
+    [MULTI_SINNOH_PRIZE_TMS] = MULTICHOICE(MultichoiceList_SinnohPrizeTMs),
 };
 
 const u8 *const gStdStrings[] =

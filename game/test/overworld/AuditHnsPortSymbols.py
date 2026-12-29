@@ -223,14 +223,14 @@ class Tree:
         return out
 
     def tmhm_moves(self):
-        """TM / HM -> moves in number order: the expansion's FOREACH_TM list, else pokefirered's
+        """TM / HM -> moves in number order: this game's FOREACH_NUMBERED_TM list, else pokefirered's
         sTMHMMoves table (TMs, then the eight HMs)."""
         path = self.path("include/constants/tms_hms.h")
         if os.path.exists(path):
             text = read(path)
-            return {kind: re.findall(r"F\((\w+)\)", re.search(r"#define FOREACH_%s\(F\)(.*?)\n\n" % kind,
+            return {kind: re.findall(r"F\((\w+)\)", re.search(r"#define FOREACH_%s\(F\)(.*?)\n\n" % macro,
                                                               text, re.S).group(1))
-                    for kind in ("TM", "HM")}
+                    for kind, macro in (("TM", "NUMBERED_TM"), ("HM", "HM"))}
         path = self.path("src/data/party_menu.h")
         m = re.search(r"sTMHMMoves\[\]\s*=\s*\{(.*?)\};", read(path), re.S) if os.path.exists(path) else None
         if not m:

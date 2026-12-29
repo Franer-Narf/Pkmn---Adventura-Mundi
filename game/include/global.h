@@ -1239,7 +1239,7 @@ struct Bag
     struct ItemSlot items[BAG_ITEMS_COUNT];
     struct ItemSlot keyItems[BAG_KEYITEMS_COUNT];
     struct ItemSlot pokeBalls[BAG_POKEBALLS_COUNT];
-    struct ItemSlot TMsHMs[BAG_TMHM_COUNT];
+    struct ItemSlot firstTMsHMs[BAG_TMHM_COUNT_V16]; // copy of the start of SinnohSave.TMsHMs, for v16 builds
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
@@ -1251,6 +1251,7 @@ struct SinnohSave
     u8 flags[NUM_SINNOH_FLAG_BYTES];
     u8 trainerFlags[NUM_SINNOH_TRAINER_FLAG_BYTES];
     u8 clearedObstacleBits[SINNOH_OBSTACLE_BYTES]; // one bit for each number in sSinnohObstacles
+    struct ItemSlot TMsHMs[BAG_TMHM_COUNT]; // the whole TM pocket, which no longer fits in struct Bag
 };
 
 // SaveBlock1 has no room for these, so they are the end of PokemonStorage.

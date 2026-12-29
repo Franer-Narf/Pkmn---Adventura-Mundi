@@ -478,3 +478,4 @@ SinnohWalk	lua/SinnohWalk.lua	fresh	0	required
 SinnohTraversal	lua/SinnohTraversal.lua	fresh	0	required
 SinnohPersistence	lua/SinnohPersistence.lua	fresh	0	required
 SinnohEntry	lua/SinnohEntry.lua	fresh	0	required
+SinnohMachines	lua/SinnohMachines.lua	fresh	0	required

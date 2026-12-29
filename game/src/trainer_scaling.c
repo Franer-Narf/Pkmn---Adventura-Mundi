@@ -1,7 +1,9 @@
 #include "global.h"
 #include "battle.h"
 #include "data.h"
+#include "item.h"
 #include "move.h"
+#include "move_relearner.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "random.h"
@@ -252,9 +254,26 @@ bool32 IsFirstRivalBattle(u16 trainerId)
 }
 
 // TM51 is a gift that only the player receives.
+// The moves that Ari's TM and the TMs of Sinnoh added stay out, so that no team changes because of
+// them. Some of them were tutor moves before, and trainers go on using those.
 static bool32 IsTeachableByTrainers(enum Move move)
 {
-    return move != MOVE_DARK_PULSE;
+#define CASE_MOVE(_move) case CAT(MOVE_, _move):
+    switch (move)
+    {
+    case MOVE_DARK_PULSE:
+        return FALSE;
+    FOREACH_SINNOH_TM(CASE_MOVE)
+        for (u32 i = 0; gTutorMoves[i] != MOVE_UNAVAILABLE; i++)
+        {
+            if (gTutorMoves[i] == move)
+                return TRUE;
+        }
+        return FALSE;
+    default:
+        return TRUE;
+    }
+#undef CASE_MOVE
 }
 
 static bool32 NeedsTrainerMoveReplacement(enum Species species, enum Move move, u32 level)

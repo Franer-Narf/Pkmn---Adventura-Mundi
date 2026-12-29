@@ -37,11 +37,13 @@ MIN_SPECIES_MAPPED = 800
 
 # Families the owner asked for: the Sinnoh starters and Gible on the private island (v2.2), and the
 # rest of Generation 4 without its legendary and mythical Pokemon (v2.3), in the wild of the three
-# regions (docs/personal-edition/CUARTA_GENERACION.md). Not a place to park a family that failed A or B.
+# regions (docs/personal-edition/CUARTA_GENERACION.md). The last line is v2.5: the six optional
+# encounters after Sinnoh's League (docs/personal-edition/SINNOH.md). Not a place to park a family that failed A or B.
 APPROVED_FAMILIES = {"P_FAMILY_" + family for family in """
     TURTWIG CHIMCHAR PIPLUP GIBLE STARLY BIDOOF KRICKETOT SHINX CRANIDOS SHIELDON BURMY COMBEE
     PACHIRISU BUIZEL CHERUBI SHELLOS DRIFLOON BUNEARY GLAMEOW STUNKY BRONZOR CHATOT SPIRITOMB
     RIOLU HIPPOPOTAS SKORUPI CROAGUNK CARNIVINE FINNEON SNOVER ROTOM
+    HEATRAN REGIGIGAS CRESSELIA MANAPHY DARKRAI SHAYMIN
 """.split()}
 
 def read(path):

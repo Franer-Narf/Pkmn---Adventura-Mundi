@@ -334,11 +334,13 @@ class Values:
         items = read("src/data/items.h")
         self.names["item"] = keyed_names(items, "ITEM", "name")
         tmhm = read("include/constants/tms_hms.h")
-        for kind in ("TM", "HM"):
-            block = tmhm[tmhm.index(f"#define FOREACH_{kind}(F)"):]
+        for kind, macro in (("TM", "NUMBERED_TM"), ("HM", "HM")):
+            block = tmhm[tmhm.index(f"#define FOREACH_{macro}(F)"):]
             for n, move in enumerate(re.findall(r"F\((\w+)\)", block[:block.index("\n\n")]), 1):
                 if f"ITEM_{kind}_{move}" in self.names["item"]:
                     self.names["item"][f"ITEM_{kind}{n:02d}"] = self.names["item"][f"ITEM_{kind}_{move}"]
+        for move, number in re.findall(r"(ITEM_TM_\w+) = (ITEM_TM\d+),", read("include/constants/items.h")):
+            self.names["item"][number] = self.names["item"][move]
         plurals = keyed_names(items, "ITEM", "pluralName")
         self.names["item_plural"] = {k: plurals.get(k, v + "s") for k, v in self.names["item"].items()}
         self.names["move"] = {k: v for k, v in keyed_names(read("src/data/moves_info.h"), "MOVE", "name").items()
