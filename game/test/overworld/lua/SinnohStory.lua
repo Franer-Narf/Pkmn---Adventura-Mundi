@@ -96,6 +96,8 @@ local function square(win)
   if PARTNER == 1 then B.tap("Down", 10) end
   F.press("A", 2)
   F.check("se elige equipo", read(tag .. "-llega", function() return not F.ow() and not battle() end, "A", 3000))
+  local x, y = F.pos()
+  F.check("el jugador sigue en su sitio cuando llega Israel", x == 50 and y == 53, x .. "," .. y)
   F.idle(60); pick()
   F.check("empieza el combate a dobles", B.await(battle, "A", 1500))
   F.idle(900); F.shot(tag .. "-combate-1"); B.await(function() return false end, "A", 500); F.shot(tag .. "-combate-2")
