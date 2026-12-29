@@ -178,13 +178,13 @@ Route224_Text_HaydenPost:
 
 Route224_OnTransitionSN:
 	setflag FLAG_SINNOH_HIDE_R224_MARLEY
-	call Route224_EventScript_SNVis_R224_OAK
+	setflag FLAG_SINNOH_HIDE_R224_OAK
 	call Route224_EventScript_SNVis_SHAYMIN
 	end
 
 Route224_EventScript_SNVis_SHAYMIN:
 	setflag FLAG_SINNOH_HIDE_SHAYMIN
-	goto_if_unset FLAG_SINNOH_ROUTE224_TABLET, Route224_EventScript_SNVis_SHAYMIN_End
+	goto_if_unset FLAG_SINNOH_CHAMPION, Route224_EventScript_SNVis_SHAYMIN_End
 	goto_if_set FLAG_SINNOH_DONE_SHAYMIN, Route224_EventScript_SNVis_SHAYMIN_End
 	clearflag FLAG_SINNOH_HIDE_SHAYMIN
 Route224_EventScript_SNVis_SHAYMIN_End:
@@ -193,6 +193,8 @@ Route224_EventScript_SNVis_SHAYMIN_End:
 Route224_EventScript_SNShaymin::
 	lock
 	faceplayer
+	msgbox Route224_Text_Flowers, MSGBOX_DEFAULT
+	closemessage
 	waitse
 	playmoncry SPECIES_SHAYMIN, CRY_MODE_ENCOUNTER
 	delay 40
@@ -202,62 +204,20 @@ Route224_EventScript_SNShaymin::
 	special BattleSetup_StartLegendaryBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
 	specialvar VAR_RESULT, GetBattleOutcome
-	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, Route224_EventScript_SNShaymin_Ran
-	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Route224_EventScript_SNShaymin_Ran
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Route224_EventScript_SNShaymin_Retry
 	setflag FLAG_SINNOH_DONE_SHAYMIN
 	setflag FLAG_SINNOH_HIDE_SHAYMIN
 	goto Common_EventScript_RemoveStaticPokemon
-	end
-Route224_EventScript_SNShaymin_Ran:
+
+Route224_EventScript_SNShaymin_Retry:
 	setvar VAR_0x8004, SPECIES_SHAYMIN
 	goto Common_EventScript_LegendaryFlewAway
-	end
 
-Route224_EventScript_SNVis_R224_OAK:
-	setflag FLAG_SINNOH_HIDE_R224_OAK
-	goto_if_unset FLAG_SYS_NATIONAL_DEX, Route224_EventScript_SNVis_R224_OAK_End
-	goto_if_set FLAG_SINNOH_ROUTE224_TABLET, Route224_EventScript_SNVis_R224_OAK_End
-	clearflag FLAG_SINNOH_HIDE_R224_OAK
-Route224_EventScript_SNVis_R224_OAK_End:
-	return
+Route224_Text_Flowers:
+	.string "The flowers sway in the breeze.\n"
+	.string "A sweet scent fills the air.$"
 
 Route224_EventScript_SNOak::
-	lock
-	faceplayer
-	msgbox Route224_Text_SNOak1, MSGBOX_DEFAULT
-	msgbox Route224_Text_SNOak2, MSGBOX_DEFAULT
-	closemessage
-	clearflag FLAG_SINNOH_HIDE_R224_MARLEY
-	addobject LOCALID_SN_R224_MARLEY
-	sn_walktoplayer LOCALID_SN_R224_MARLEY, SN_SPEED_NORMAL, 0, 0
-	waitmovement LOCALID_SN_R224_MARLEY
-	sn_playerface LOCALID_SN_R224_MARLEY, 1
-	waitmovement OBJ_EVENT_ID_PLAYER
-	msgbox Route224_Text_SNMarley1, MSGBOX_DEFAULT
-	msgbox Route224_Text_SNMarley2, MSGBOX_DEFAULT
-	closemessage
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
-	waitmovement 0
-	msgbox Route224_Text_SNOak3, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_SINNOH_ROUTE224_TABLET
-	playse SE_M_HEAL_BELL
-	waitse
-	clearflag FLAG_SINNOH_HIDE_SHAYMIN
-	addobject LOCALID_SN_SHAYMIN
-	playmoncry SPECIES_SHAYMIN, CRY_MODE_NORMAL
-	waitmoncry
-	msgbox Route224_Text_SNOak4, MSGBOX_DEFAULT
-	closemessage
-	sn_walkto LOCALID_SN_R224_MARLEY, 39, 18, SN_SPEED_NORMAL, 0, 0, 0
-	waitmovement LOCALID_SN_R224_MARLEY
-	removeobject LOCALID_SN_R224_MARLEY
-	setflag FLAG_SINNOH_HIDE_R224_MARLEY
-	sn_walkto LOCALID_SN_R224_OAK, 57, 36, SN_SPEED_NORMAL, 0, 0, 0
-	waitmovement LOCALID_SN_R224_OAK
-	removeobject LOCALID_SN_R224_OAK
-	setflag FLAG_SINNOH_HIDE_R224_OAK
-	release
 	end
 
 Route224_Text_SNOak1:

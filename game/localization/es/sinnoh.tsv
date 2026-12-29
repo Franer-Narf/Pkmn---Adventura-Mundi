@@ -3403,3 +3403,4 @@ data/scripts/sinnoh_ports.inc::SinnohPorts_Text_FightArea	Fight Area$	Zona de Co
 data/scripts/sinnoh_ports.inc::SinnohPorts_Text_Sandgem	Sandgem Town$	Pueblo Arena$
 data/scripts/sinnoh_ports.inc::SinnohPorts_Text_Canalave	Canalave City$	Ciudad Canal$
 data/scripts/sinnoh_ports.inc::SinnohPorts_Text_Snowpoint	Snowpoint City$	Ciudad Puntaneva$
+data/maps/Route224/scripts.inc::Route224_Text_Flowers	The flowers sway in the breeze.\nA sweet scent fills the air.$	La brisa mece las flores.\nEl aire huele a miel.$

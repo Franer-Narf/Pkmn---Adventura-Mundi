@@ -1,4 +1,5 @@
 Route223_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route223_OnTransitionSN
 	.byte 0
 
 Route223_EventScript_Wesley::
@@ -264,3 +265,32 @@ Route223_Text_ZachariahPost:
 	.string "look at the POKéMON LEAGUE!\p"
 	.string "You, go on! You go to the POKéMON\n"
 	.string "LEAGUE for me, too!$"
+
+Route223_OnTransitionSN:
+	setflag FLAG_SINNOH_HIDE_MANAPHY
+	goto_if_unset FLAG_SINNOH_CHAMPION, Route223_ManaphyHidden
+	goto_if_set FLAG_SINNOH_DONE_MANAPHY, Route223_ManaphyHidden
+	clearflag FLAG_SINNOH_HIDE_MANAPHY
+Route223_ManaphyHidden:
+	end
+
+Route223_EventScript_SNMANAPHY::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_MANAPHY, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_MANAPHY, 50
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Route223_EventScript_SNMANAPHY_Retry
+	setflag FLAG_SINNOH_DONE_MANAPHY
+	setflag FLAG_SINNOH_HIDE_MANAPHY
+	goto Common_EventScript_RemoveStaticPokemon
+
+Route223_EventScript_SNMANAPHY_Retry:
+	setvar VAR_0x8004, SPECIES_MANAPHY
+	goto Common_EventScript_LegendaryFlewAway

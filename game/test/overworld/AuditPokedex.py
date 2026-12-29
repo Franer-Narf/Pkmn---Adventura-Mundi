@@ -307,7 +307,10 @@ def solve(cart, enabled, encounters, grants, trades, evolutions, sources, item_n
             for sp in list(available):
                 at = enabled[sp]
                 groups = set(cart.rom[at+22:at+24])
-                if not groups.intersection({13, 15}) and not flags[sp] & 7:
+                # DetermineEggSpeciesAndParentSlots substitutes Phione for Manaphy.
+                if sp == 490 and 489 in enabled and not groups.intersection({13, 15}):
+                    available[489].add("breeding <- 490 + Ditto")
+                elif not groups.intersection({13, 15}) and not flags[sp] & 7:
                     egg = egg_species(sp)
                     if egg in enabled:
                         if flags[egg] & REGIONAL and not item_available(everstone):
@@ -538,7 +541,9 @@ def main():
     # Known representative ABI values deliberately fail if a new build shifts the layout.
     assert nat[1] == 1 and nat[species_ids["SPECIES_LATIOS"]] == 381
     assert flags[species_ids["SPECIES_MEW"]] & MYTHICAL
+    # HasAllMons also skips the three non-mythical optional Sinnoh legends.
     required = {nat[sp] for sp in enabled if not flags[sp] & MYTHICAL or flags[sp] & FORCE_REQUIRED}
+    required.difference_update({485, 486, 488})
     hoenn = {cart.word(at) for at in cart.records("sHoennToNationalOrder", 4)}
     assert len(hoenn) == len(cart.records("sHoennToNationalOrder", 4)) and 0 not in hoenn
     group_data = json.loads(Path("data/maps/map_groups.json").read_text())
@@ -589,8 +594,8 @@ def main():
     for arceus in [493, *range(1073, 1090)]:
         assert not nat[arceus] and arceus not in enabled
     if args.require_complete:
-        assert len(required) == 475 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 479
-        assert set(result["optional"]) == {151, 251, 385, 386}
+        assert len(required) == 475 and len(owned_nat) == len({nat[sp] for sp in enabled}) == 486
+        assert set(result["optional"]) == {151, 251, 385, 386, 485, 486, 488, 489, 490, 491, 492}
         assert not result["cyclic_missing_dependencies"] and not result["hoenn_missing"]
         assert len(hoenn) == 211
 

@@ -4765,6 +4765,9 @@ bool16 HasAllMons(void)
         // not gate completion (diploma and hub tier-3 reward).
         if (dn == 0 || dn > NATIONAL_DEX_COUNT || !IsSpeciesEnabled(s))
             continue;
+        // The three non-mythical Sinnoh legends are optional too.
+        if (dn == NATIONAL_DEX_HEATRAN || dn == NATIONAL_DEX_REGIGIGAS || dn == NATIONAL_DEX_CRESSELIA)
+            continue;
         if (gSpeciesInfo[s].isMythical && !gSpeciesInfo[s].dexForceRequired)
             continue;
         required[dn >> 3] |= 1 << (dn & 7);

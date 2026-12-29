@@ -169,9 +169,6 @@ INTENDED = {
         "HnS shows him after the first Hall of Fame to turn challengers away until Kanto's 16 badges. "
         "This tree's Kanto keeps its own League, so Route 27's first steps hide him for good; he stood "
         "on the only tile in front of the Elite Four door (2026-10-24 fix).",
-    ("UNSET-FLAG", "FLAG_SINNOH_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN"): "Provisional: su escena espera a que se active la especie (CX-14).",
-    ("UNSET-FLAG", "FLAG_SINNOH_DONE_HEATRAN"): "Provisional: su escena espera a que se active la especie (CX-14).",
-    ("UNSET-FLAG", "FLAG_SINNOH_DONE_REGIGIGAS"): "Provisional: su escena espera a que se active la especie (CX-14).",
     ("DEAD-CLEARER", "FLAG_SINNOH_HIDE_REGICE"): "Provisional: en la base no hay puerta que lleve a estas ruinas; se decide en CX-9.",
     ("DEAD-CLEARER", "FLAG_SINNOH_HIDE_REGIROCK"): "Provisional: en la base no hay puerta que lleve a estas ruinas; se decide en CX-9.",
     ("UNSET-FLAG", "FLAG_SINNOH_GALACTIC_LEFT_LAKE_VALOR"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",
@@ -179,8 +176,6 @@ INTENDED = {
     ("UNSET-FLAG", "FLAG_SINNOH_RECEIVED_SECRET_POTION"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",
     ("UNSET-FLAG", "FLAG_SINNOH_SUNYSHORE_BARRY"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",
     ("UNSET-FLAG", "FLAG_SINNOH_VEIL_STORAGE_OPEN"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",
-    ("UNSET-FLAG", "FLAG_SINNOH_DONE_CRESSELIA"): "Provisional: su escena espera a que se active la especie (CX-14).",
-    ("UNSET-FLAG", "FLAG_SINNOH_DONE_DARKRAI"): "Provisional: su escena espera a que se active la especie (CX-14).",
     ("UNSET-FLAG", "FLAG_SINNOH_ETERNA_LOOKER_MET"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",
     ("UNSET-FLAG", "FLAG_SINNOH_HIDE_IRON_GRUNT1"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",
     ("UNSET-FLAG", "FLAG_SINNOH_HIDE_MEADOW_GRUNTS"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",
@@ -522,11 +517,11 @@ def audit(root):
     for lab, body in tree.bodies.items():
         rel, mapname = tree.owner[lab]
         for line in body:
-            m = re.match(r"^(setflag|clearflag)\s+(\w+)", line)
+            m = re.match(r"^(setflag|clearflag|sn_givekey|sn_takekey)\s+(\w+)", line)
             if m:
                 fid = flag_id(m.group(2))
                 if fid is not None:
-                    writes[fid].append(("set" if m.group(1) == "setflag" else "clear", lab, lab, mapname))
+                    writes[fid].append(("set" if m.group(1) in ("setflag", "sn_givekey") else "clear", lab, lab, mapname))
                 continue
             # A flag id handed to a special through a var (Silph Co.'s card-key doors) can go
             # either way.

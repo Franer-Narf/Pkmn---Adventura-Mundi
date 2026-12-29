@@ -17,33 +17,26 @@ StarkMountain_Room3_EventScript_SNVis_HEATRAN_End:
 	return
 
 StarkMountain_Room3_EventScript_SNHEATRAN::
-	@ PENDIENTE CX-14: activar la especie
-	end
-	@ lock
-	@ faceplayer
-	@ waitse
-	@ playmoncry SPECIES_HEATRAN, CRY_MODE_ENCOUNTER
-	@ delay 40
-	@ waitmoncry
-	@ setwildbattle SPECIES_HEATRAN, 50
-	@ setflag FLAG_SYS_CTRL_OBJ_DELETE
-	@ special BattleSetup_StartLegendaryBattle
-	@ clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	@ specialvar VAR_RESULT, GetBattleOutcome
-	@ goto_if_eq VAR_RESULT, B_OUTCOME_RAN, StarkMountain_Room3_EventScript_SNHEATRAN_Ran
-	@ goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, StarkMountain_Room3_EventScript_SNHEATRAN_Ran
-	@ setflag FLAG_SINNOH_DONE_HEATRAN
-	@ setflag FLAG_SINNOH_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN
-	@ setflag FLAG_SINNOH_HIDE_HEATRAN
-	@ goto Common_EventScript_RemoveStaticPokemon
-	@ end
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_HEATRAN, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_HEATRAN, 50
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	setflag FLAG_SINNOH_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, StarkMountain_Room3_EventScript_SNHEATRAN_Retry
+	setflag FLAG_SINNOH_DONE_HEATRAN
+	setflag FLAG_SINNOH_HIDE_HEATRAN
+	goto Common_EventScript_RemoveStaticPokemon
 
-StarkMountain_Room3_EventScript_SNHEATRAN_Ran:
-	@ PENDIENTE CX-14: activar la especie
-	end
-	@ setvar VAR_0x8004, SPECIES_HEATRAN
-	@ goto Common_EventScript_LegendaryFlewAway
-	@ end
+StarkMountain_Room3_EventScript_SNHEATRAN_Retry:
+	setvar VAR_0x8004, SPECIES_HEATRAN
+	goto Common_EventScript_LegendaryFlewAway
 
 StarkMountain_Room3_EventScript_SNVis_STARK_R3_HIDDEN:
 	setflag FLAG_SINNOH_HIDE_STARK_R3_HIDDEN

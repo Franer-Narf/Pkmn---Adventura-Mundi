@@ -7057,10 +7057,9 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 37,
         .weight = 4200,
         .description = COMPOUND_STRING(
-            "There is an enduring legend that\n"
-            "states this Pokémon shaped Regirock,\n"
-            "Regice, and Registeel out of clay, ice,\n"
-            "and magma."),
+            "After a long rest, it takes a while\n"
+            "to get moving. Once at full speed,\n"
+            "it can drag huge boulders with ease."),
         .pokemonScale = 256,
         .pokemonOffset = 2,
         .trainerScale = 610,
@@ -7292,10 +7291,9 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 15,
         .weight = 856,
         .description = COMPOUND_STRING(
-            "Those who sleep holding one of\n"
-            "Cresselia's feathers are assured of\n"
-            "joyful dreams. It is said to represent\n"
-            "the crescent moon."),
+            "On nights when the moon is a crescent,\n"
+            "the shimmering veil on its tail\n"
+            "ripples like an aurora."),
         .pokemonScale = 268,
         .pokemonOffset = 2,
         .trainerScale = 271,

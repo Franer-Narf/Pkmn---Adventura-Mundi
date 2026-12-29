@@ -15,30 +15,34 @@ FullmoonIsland_Forest_EventScript_SNVis_CRESSELIA_End:
 	return
 
 FullmoonIsland_Forest_EventScript_SNCRESSELIA::
-	@ PENDIENTE CX-14: activar la especie
-	end
-	@ lock
-	@ faceplayer
-	@ waitse
-	@ playmoncry SPECIES_CRESSELIA, CRY_MODE_ENCOUNTER
-	@ delay 40
-	@ waitmoncry
-	@ msgbox FullmoonIsland_Forest_EventScript_SNCRESSELIA_TFled, MSGBOX_DEFAULT
-	@ closemessage
-	@ playse SE_M_TELEPORT
-	@ fadescreen FADE_TO_WHITE
-	@ removeobject VAR_LAST_TALKED
-	@ setflag FLAG_SINNOH_DONE_CRESSELIA
-	@ setflag FLAG_SINNOH_HIDE_CRESSELIA
-	@ fadescreen FADE_FROM_WHITE
-	@ waitse
-	@ setvar VAR_0x8004, SPECIES_CRESSELIA
-	@ setvar VAR_0x8005, 50
-	@ special SinnohAddRoamer
-	@ msgbox FullmoonIsland_Forest_Text_SNLunarWing, MSGBOX_DEFAULT
-	@ sn_givekey FLAG_SINNOH_KEY_LUNAR_WING, Sinnoh_Text_KeyLunarWing
-	@ release
-	@ end
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_CRESSELIA, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_CRESSELIA, 50
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special BattleSetup_StartLegendaryBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, FullmoonIsland_Forest_EventScript_SNCRESSELIA_Retry
+	setflag FLAG_SINNOH_DONE_CRESSELIA
+	setflag FLAG_SINNOH_HIDE_CRESSELIA
+	call FullmoonIsland_Forest_EventScript_SNCRESSELIA_Wing
+	goto Common_EventScript_RemoveStaticPokemon
+
+FullmoonIsland_Forest_EventScript_SNCRESSELIA_Retry:
+	call FullmoonIsland_Forest_EventScript_SNCRESSELIA_Wing
+	setvar VAR_0x8004, SPECIES_CRESSELIA
+	goto Common_EventScript_LegendaryFlewAway
+
+FullmoonIsland_Forest_EventScript_SNCRESSELIA_Wing:
+	goto_if_set FLAG_SINNOH_KEY_LUNAR_WING, FullmoonIsland_Forest_EventScript_SNCRESSELIA_End
+	msgbox FullmoonIsland_Forest_Text_SNLunarWing, MSGBOX_DEFAULT
+	sn_givekey FLAG_SINNOH_KEY_LUNAR_WING, Sinnoh_Text_KeyLunarWing
+FullmoonIsland_Forest_EventScript_SNCRESSELIA_End:
+	return
 
 FullmoonIsland_Forest_EventScript_SNCRESSELIA_TFled:
 	.string "CRESSELIA fled!\p"
