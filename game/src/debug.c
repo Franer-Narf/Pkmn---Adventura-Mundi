@@ -45,6 +45,7 @@
 #include "rtc.h"
 #include "script.h"
 #include "script_pokemon_util.h"
+#include "sinnoh_fly.h"
 #include "sound.h"
 #include "strings.h"
 #include "string_util.h"
@@ -1243,6 +1244,7 @@ static u32 Debug_CheckToggleFlags(u8 id)
                 break;
             }
         }
+        result = result && SinnohFly_AreAllVisited();
         break;
     case DEBUG_FLAGVAR_MENU_ITEM_TOGGLE_BADGES_ALL:
         result = TRUE;
@@ -2531,12 +2533,14 @@ static void DebugAction_FlagsVars_ToggleFlyFlags(u8 taskId)
         PlaySE(SE_PC_OFF);
         for (u32 i = 0; i < ARRAY_COUNT(sLocationFlags); i++)
             FlagClear(sLocationFlags[i]);
+        SinnohFly_SetAllVisited(FALSE);
     }
     else
     {
         PlaySE(SE_PC_LOGIN);
         for (u32 i = 0; i < ARRAY_COUNT(sLocationFlags); i++)
             FlagSet(sLocationFlags[i]);
+        SinnohFly_SetAllVisited(TRUE);
     }
 }
 

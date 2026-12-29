@@ -3967,6 +3967,78 @@
     "FLAG_SN_IRON_RILEY_TEAM": {
       "name": "FLAG_SINNOH_IRON_RILEY_TEAM",
       "id": 1002
+    },
+    "FLAG_SN_VISITED_TWINLEAF_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_TWINLEAF_TOWN",
+      "id": 1003
+    },
+    "FLAG_SN_VISITED_SANDGEM_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_SANDGEM_TOWN",
+      "id": 1004
+    },
+    "FLAG_SN_VISITED_JUBILIFE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_JUBILIFE_CITY",
+      "id": 1005
+    },
+    "FLAG_SN_VISITED_OREBURGH_CITY": {
+      "name": "FLAG_SINNOH_VISITED_OREBURGH_CITY",
+      "id": 1006
+    },
+    "FLAG_SN_VISITED_FLOAROMA_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_FLOAROMA_TOWN",
+      "id": 1007
+    },
+    "FLAG_SN_VISITED_ETERNA_CITY": {
+      "name": "FLAG_SINNOH_VISITED_ETERNA_CITY",
+      "id": 1008
+    },
+    "FLAG_SN_VISITED_HEARTHOME_CITY": {
+      "name": "FLAG_SINNOH_VISITED_HEARTHOME_CITY",
+      "id": 1009
+    },
+    "FLAG_SN_VISITED_SOLACEON_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_SOLACEON_TOWN",
+      "id": 1010
+    },
+    "FLAG_SN_VISITED_VEILSTONE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_VEILSTONE_CITY",
+      "id": 1011
+    },
+    "FLAG_SN_VISITED_PASTORIA_CITY": {
+      "name": "FLAG_SINNOH_VISITED_PASTORIA_CITY",
+      "id": 1012
+    },
+    "FLAG_SN_VISITED_CELESTIC_TOWN": {
+      "name": "FLAG_SINNOH_VISITED_CELESTIC_TOWN",
+      "id": 1013
+    },
+    "FLAG_SN_VISITED_CANALAVE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_CANALAVE_CITY",
+      "id": 1014
+    },
+    "FLAG_SN_VISITED_SNOWPOINT_CITY": {
+      "name": "FLAG_SINNOH_VISITED_SNOWPOINT_CITY",
+      "id": 1015
+    },
+    "FLAG_SN_VISITED_SUNYSHORE_CITY": {
+      "name": "FLAG_SINNOH_VISITED_SUNYSHORE_CITY",
+      "id": 1016
+    },
+    "FLAG_SN_VISITED_POKEMON_LEAGUE": {
+      "name": "FLAG_SINNOH_VISITED_POKEMON_LEAGUE",
+      "id": 1017
+    },
+    "FLAG_SN_VISITED_FIGHT_AREA": {
+      "name": "FLAG_SINNOH_VISITED_FIGHT_AREA",
+      "id": 1018
+    },
+    "FLAG_SN_VISITED_SURVIVAL_AREA": {
+      "name": "FLAG_SINNOH_VISITED_SURVIVAL_AREA",
+      "id": 1019
+    },
+    "FLAG_SN_VISITED_RESORT_AREA": {
+      "name": "FLAG_SINNOH_VISITED_RESORT_AREA",
+      "id": 1020
     }
   },
   "vars": {

@@ -71,6 +71,7 @@
 #include "secret_base.h"
 #include "sound.h"
 #include "start_menu.h"
+#include "sinnoh_fly.h"
 #include "sinnoh_sites.h"
 #include "string_util.h"
 #include "strings.h"
@@ -962,6 +963,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ClearJohtoDayNightRefresh(); // this load rebuilds the objects against the fresh flags
     Companions_OnMapLoad();
     SinnohSites_OnMapLoad();
+    SinnohFly_OnMapLoad();
     RunOnTransitionMapScript();
     TryRegenerateRenewableHiddenItems();
     InitMap();
@@ -1035,6 +1037,7 @@ static void LoadMapFromWarp(bool32 a1)
     ClearJohtoDayNightRefresh(); // this load rebuilds the objects against the fresh flags
     Companions_OnMapLoad();
     SinnohSites_OnMapLoad();
+    SinnohFly_OnMapLoad();
     RunOnTransitionMapScript();
     TryRegenerateRenewableHiddenItems();
     RegionalTravel_RecordCenterEntry();
