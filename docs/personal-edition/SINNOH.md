@@ -70,7 +70,7 @@ Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de ar
 | CL-8 | Batallas por las instalaciones (4) y ayuda del cónyuge (3.6) | CL-7 |
 | CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
 | CL-10 | Campaña automática de Sinnoh y revisión final | Todo lo anterior |
-| CL-11 | Pedido por Franer el 28 de diciembre de 2026. Revisión de los sprites de todo el juego con la 2.5 completa, antes de publicarla: personajes, Pokémon, árboles de bayas, objetos y menús, en las cuatro regiones y en Regio. Se compara con la v2.4, porque el fallo de las bayas venía de una paleta elegida por posición (`6584d05d`) | Todo lo anterior, también lo de Codex |
+| CL-11 | Pedido por Franer el 28 de diciembre de 2026. Revisión de los sprites de todo el juego con la 2.5 completa, antes de publicarla: personajes, Pokémon, árboles de bayas, objetos y menús, en las cuatro regiones y en Regio. **Edificios (Franer, 29 de diciembre de 2026):** cambiar todo el rosa de los edificios por colores más naturales, en todo el juego: Hoenn, Kanto, Johto y Sinnoh. Se compara con la v2.4, porque el fallo de las bayas venía de una paleta elegida por posición (`6584d05d`) | Todo lo anterior, también lo de Codex |
 
 ### Codex, ola 1. Se puede empezar ya
 
