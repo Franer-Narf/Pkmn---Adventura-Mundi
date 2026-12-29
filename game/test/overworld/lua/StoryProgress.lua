@@ -52,7 +52,7 @@ F.run(function()
   F.check('boots to hub',F.boot(100));if not F.ow() then F.finish();return end
   enter()
   F.check('fresh hub has deliberate Kanto default',F.r8(S.sStoryRegion)==0)
-  F.check('fresh campaigns stay undiscovered',id(0)=='kanto.not_started' and id(1)=='johto.not_started' and id(2)=='hoenn.not_started')
+  F.check('fresh campaigns stay undiscovered',id(0)=='kanto.not_started' and id(1)=='johto.not_started' and id(2)=='hoenn.not_started' and id(3)=='sinnoh.not_started')
   F.shot('fresh_overview');close()
   -- Supported mid-story RAM fixture; no real save is used.
   F.w8(F.sb2()+S.SaveBlock2.introDoneBits,F.r8(F.sb2()+S.SaveBlock2.introDoneBits)|7)
@@ -64,11 +64,11 @@ F.run(function()
     local before=snapshot()
     enter()
     F.check('active campaign default in '..map[1],F.r8(S.sStoryRegion)==map[3]-1)
-    local current={id(0),id(1),id(2)}
+    local current={id(0),id(1),id(2),id(3)}
     if #expected==0 then expected=current end
     F.check('regional objectives survive travel '..map[1],table.concat(current)==table.concat(expected))
     tap('A');tap('R');F.check('detail paging works',F.r8(S.sStoryPage)==1)
-    tap('L');tap('Down');tap('Down');tap('Down')
+    tap('L');for _=1,4 do tap('Down') end
     F.check('all regions review without travel',F.r8(S.sStoryRegion)==map[3]-1)
     tap('B');close()
     F.check('browsing preserves campaign/party/flags '..map[1],snapshot()==before)
@@ -80,7 +80,7 @@ F.run(function()
   tap('Start');assert(F.selectStartIcon(7),'Save missing');tap('A');tap('A');tap('A');F.idle(600)
   client.reboot_core();F.idle(240)
   F.check('Continue returns to saved region',F.boot(39))
-  enter();F.check('Continue derives same objectives',table.concat({id(0),id(1),id(2)})==table.concat(expected))
+  enter();F.check('Continue derives same objectives',table.concat({id(0),id(1),id(2),id(3)})==table.concat(expected))
   close()
   F.finish()
 end)

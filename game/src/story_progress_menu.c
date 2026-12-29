@@ -18,6 +18,7 @@
 #include "constants/songs.h"
 
 enum { WIN_HEADER, WIN_BODY, WIN_FOOTER };
+#define REGION_ROW_TILES 3
 static const struct BgTemplate sStoryBgs[] = {
     {.bg = 0, .charBaseIndex = 2, .mapBaseIndex = 31, .priority = 0},
 };
@@ -32,7 +33,8 @@ static const u8 sAccent[] = {1, 4, 3};
 static const u8 sKanto[] = _("Kanto");
 static const u8 sJohto[] = _("Johto");
 static const u8 sHoenn[] = _("Hoenn");
-static const u8 *const sRegions[] = {sKanto, sJohto, sHoenn};
+static const u8 sSinnoh[] = _("Sinnoh");
+static const u8 *const sRegions[] = {sKanto, sJohto, sHoenn, sSinnoh};
 static const u8 sNotStarted[] = _("Not started");
 static const u8 sInProgress[] = _("In progress");
 static const u8 sComplete[] = _("Main story complete");
@@ -56,7 +58,7 @@ static const u8 sSpace[] = _("  ");
 static const u8 sPage[] = _(" - page ");
 static const u8 sSlash[] = _("/");
 
-static EWRAM_DATA struct StoryProgress sStoryProgress[3] = {0};
+static EWRAM_DATA struct StoryProgress sStoryProgress[ARRAY_COUNT(sRegions)] = {0};
 static EWRAM_DATA void (*sStoryReturnCallback)(void) = NULL;
 static EWRAM_DATA u8 sStoryRegion = 0;
 static EWRAM_DATA u8 sStoryPage = 0;
@@ -92,18 +94,18 @@ static void Draw(void)
     if (!sStoryDetail)
     {
         WorldMenu_DrawHeader(WIN_HEADER, sOverview);
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < ARRAY_COUNT(sRegions); i++)
         {
             StringCopy(sStoryBuffer, sRegions[i]);
             StringAppend(sStoryBuffer, sSpace);
             ConvertIntToDecimalStringN(sStoryBuffer + StringLength(sStoryBuffer), sStoryProgress[i].badges, STR_CONV_MODE_LEFT_ALIGN, 1);
             StringAppend(sStoryBuffer, sEight);
-            Print(WIN_BODY, 8, i * 32 + 1, sStoryBuffer, FALSE);
-            Print(WIN_BODY, 88, i * 32 + 1, sStatus[sStoryProgress[i].status], FALSE);
+            Print(WIN_BODY, 8, i * REGION_ROW_TILES * 8, sStoryBuffer, FALSE);
+            Print(WIN_BODY, 88, i * REGION_ROW_TILES * 8, sStatus[sStoryProgress[i].status], FALSE);
             FirstLine(sStoryProgress[i].objective->action);
-            Print(WIN_BODY, 8, i * 32 + 16, sStoryBuffer, FALSE);
+            Print(WIN_BODY, 8, i * REGION_ROW_TILES * 8 + 11, sStoryBuffer, FALSE);
         }
-        PutWindowRectTilemapOverridePalette(WIN_BODY, 0, sStoryRegion * 4, 28, 4, 2);
+        PutWindowRectTilemapOverridePalette(WIN_BODY, 0, sStoryRegion * REGION_ROW_TILES, 28, REGION_ROW_TILES, 2);
         Print(WIN_FOOTER, 2, 2, sOverviewControls, FALSE);
     }
     else
@@ -197,8 +199,8 @@ static void Task_StoryInput(u8 taskId)
             return;
         }
     }
-    else if (JOY_NEW(DPAD_UP)) { sStoryRegion = (sStoryRegion + 2) % 3; sStoryPage = 0; }
-    else if (JOY_NEW(DPAD_DOWN)) { sStoryRegion = (sStoryRegion + 1) % 3; sStoryPage = 0; }
+    else if (JOY_NEW(DPAD_UP)) { sStoryRegion = (sStoryRegion + ARRAY_COUNT(sRegions) - 1) % ARRAY_COUNT(sRegions); sStoryPage = 0; }
+    else if (JOY_NEW(DPAD_DOWN)) { sStoryRegion = (sStoryRegion + 1) % ARRAY_COUNT(sRegions); sStoryPage = 0; }
     else if (JOY_NEW(A_BUTTON) && !sStoryDetail) { sStoryDetail = TRUE; sStoryPage = 0; }
     else if (sStoryDetail && JOY_NEW(A_BUTTON))
     {
@@ -241,7 +243,7 @@ static void CB2_InitStory(void)
     WorldMenu_LoadTextPalette(1); WorldMenu_LoadSelectedPalette(2);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
     WorldMenu_InitBackground(0);
-    for (i = 0; i < 3; i++) StoryProgress_Resolve(REGION_KANTO + i, &sStoryProgress[i]);
+    for (i = 0; i < ARRAY_COUNT(sRegions); i++) StoryProgress_Resolve(REGION_KANTO + i, &sStoryProgress[i]);
     if (sStoryPage >= PageCount()) sStoryPage = 0;
     Draw();
     ShowBg(0);

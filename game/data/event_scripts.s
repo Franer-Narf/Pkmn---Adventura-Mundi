@@ -1688,6 +1688,7 @@ gStdScripts_End::
 EventScript_WhiteOut::
 	call EverGrandeCity_HallOfFame_EventScript_ResetEliteFour
 	call EventScript_ResetEliteFour
+	call Sinnoh_EventScript_ResetEliteFour
 	goto EventScript_ResetMrBriney
 	end
 

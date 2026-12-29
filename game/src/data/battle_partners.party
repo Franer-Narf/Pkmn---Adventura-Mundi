@@ -119,3 +119,203 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Mightyena
 Level: 50
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_MAXIE ===
+Name: MAXIE
+Class: Magma Leader
+Pic: Magma Leader Maxie
+Gender: Male
+Music: Magma
+AI: Basic Trainer
+
+Mightyena
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Crobat
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Camerupt
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_BUCK ===
+Name: BUCK
+Class: Pkmn Trainer 1
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Claydol
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Torkoal
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Umbreon
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_MAY ===
+Name: MAY
+Class: Pkmn Trainer 1
+Pic: May
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Tropius
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Ludicolo
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Pelipper
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_LEAF ===
+Name: LEAF
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_LEAF
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Clefable
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Lapras
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Venusaur
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_LYRA ===
+Name: LYRA
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_JOHTO_MAY
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Ampharos
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Marill
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Meganium
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_DAWN ===
+Name: DAWN
+Class: Pkmn Trainer 1
+Pic: Cooltrainer F
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Roserade
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Drifblim
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Empoleon
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_BRENDAN ===
+Name: BRENDAN
+Class: Pkmn Trainer 1
+Pic: Brendan
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Tropius
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Ludicolo
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Pelipper
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_RED ===
+Name: RED
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_RED
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Lapras
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Charizard
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Pikachu
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_ETHAN ===
+Name: ETHAN
+Class: Pkmn Trainer 1
+Pic: TRAINER_PIC_JOHTO_BRENDAN
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Sudowoodo
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Politoed
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Typhlosion
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+=== PARTNER_SPOUSE_LUCAS ===
+Name: LUCAS
+Class: Pkmn Trainer 1
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Staraptor
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Luxray
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+
+Torterra
+Level: 50
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe

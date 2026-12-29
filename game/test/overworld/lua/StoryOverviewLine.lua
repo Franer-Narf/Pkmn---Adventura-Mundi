@@ -2,7 +2,7 @@
 -- must read as a whole instruction rather than the start of a sentence.
 --
 -- A fresh game is taken into each region's opening on foot (Pallet, New Bark, Littleroot), the
--- Story screen is opened through the Start menu with real input, and the action each of the three
+-- Story screen is opened through the Start menu with real input, and the action each of the four
 -- overview rows prints is read from the live resolver results the screen draws from. Its first
 -- line must end in '.', '!' or '?'. Before the fix the Kanto opening printed
 -- "Meet Prof. Oak and choose". python3 test/overworld/story-progress/run.py checks the same rule
@@ -68,7 +68,7 @@ local function visit(tag, g, n, x, y, row, expectId)
   F.press("A", 2); F.idle(120)
   if not F.check(tag .. ": Story opens", inStory()) then return end
   F.check(tag .. ": opening objective", ascii(F.r32(objective(row))) == expectId, ascii(F.r32(objective(row))))
-  for r = 0, 2 do
+  for r = 0, 3 do
     local text, last = overviewLine(r)
     F.check(string.format("%s: row %d reads as a whole instruction", tag, r), TERMINAL[last] ~= nil,
       ascii(F.r32(objective(r))) .. ' "' .. text .. '"')

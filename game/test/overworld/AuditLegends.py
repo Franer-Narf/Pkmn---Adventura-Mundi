@@ -281,8 +281,8 @@ def check_sinnoh(records, selected):
         hide = "FLAG_SINNOH_HIDE_" + species
         done = "FLAG_SINNOH_DONE_" + species
         guards = {"FLAG_SINNOH_CHAMPION", done}
-        if species == "HEATRAN":
-            guards.add("FLAG_SINNOH_STARK_FAREWELL")
+        if species == "HEATRAN":  # JUAN is in the way until the story reaches it, long after the League.
+            guards = {"VAR_SINNOH_STORY", done}
         if (r["region"] != "SINNOH" or r["mapdir"] != place or r["level"] != level
                 or not any(k == "obj" and e.get("flag") == hide for k, e in r["events"])
                 or not guards <= r["entry_reads"] or hide not in r["restored"]

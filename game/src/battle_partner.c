@@ -1,7 +1,9 @@
 #include "global.h"
 #include "main.h"
+#include "rival_variant.h"
 #include "battle.h"
 #include "battle_partner.h"
+#include "companions.h"
 #include "battle_frontier.h"
 #include "data.h"
 #include "frontier_util.h"
@@ -12,6 +14,7 @@
 
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
+#include "constants/opponents.h"
 
 #if !TESTING
 const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT] =
@@ -21,6 +24,24 @@ const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT] =
 #endif
 
 #define STEVEN_OTID 61226
+
+// The spouse brings the last three members of the team that they use against the player.
+static const struct Trainer *GetPartnerTeam(enum DifficultyLevel difficulty, u32 partnerId, struct Trainer *copy, struct TrainerMon *copyParty)
+{
+    u32 trainerId = Companions_GetSpouseTrainer(partnerId);
+    const struct Trainer *trainer;
+
+    if (trainerId == TRAINER_NONE)
+        return &gBattlePartners[difficulty][partnerId];
+    trainer = RivalVariant_GetTrainer(trainerId, copy, copyParty, PARTY_SIZE);
+    if (trainer == NULL)
+        trainer = GetTrainerStructFromId(trainerId);
+    memmove(copyParty, &trainer->party[trainer->partySize - MULTI_PARTY_SIZE], MULTI_PARTY_SIZE * sizeof(*copyParty));
+    *copy = gBattlePartners[difficulty][partnerId];
+    copy->party = copyParty;
+    copy->partySize = MULTI_PARTY_SIZE;
+    return copy;
+}
 
 void FillPartnerParty(u16 trainerId)
 {
@@ -37,11 +58,15 @@ void FillPartnerParty(u16 trainerId)
     if (trainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
         s32 lastIndex = AreMultiPartiesFullTeams() ? PARTY_SIZE : MULTI_PARTY_SIZE;
+        u32 spouse = Companions_GetSpouseTrainer(trainerId - TRAINER_PARTNER(PARTNER_NONE));
+        struct Trainer copy;
+        struct TrainerMon copyParty[PARTY_SIZE];
+        const struct Trainer *partner = GetPartnerTeam(difficulty, trainerId - TRAINER_PARTNER(PARTNER_NONE), &copy, copyParty);
 
-        for (i = 0; i < lastIndex && i < gBattlePartners[difficulty][trainerId - TRAINER_PARTNER(PARTNER_NONE)].partySize; i++)
+        for (i = 0; i < lastIndex && i < partner->partySize; i++)
         {
-            const struct TrainerMon *partyData = gBattlePartners[difficulty][trainerId - TRAINER_PARTNER(PARTNER_NONE)].party;
-            const u8 *partnerName = gBattlePartners[difficulty][trainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerName;
+            const struct TrainerMon *partyData = partner->party;
+            const u8 *partnerName = partner->trainerName;
 
             for (k = 0; partnerName[k] != EOS && k < 3; k++)
             {
@@ -113,14 +138,16 @@ void FillPartnerParty(u16 trainerId)
             CalculateMonStats(&gParties[B_TRAINER_PARTNER][i]);
 
             u16 partnerId = GetPartnerIdFromTrainerId(trainerId);
-            StringCopy(trainerName, gBattlePartners[difficulty][partnerId].trainerName);
+            StringCopy(trainerName, RivalVariant_GetTrainerName(partner->trainerPic, partner->trainerName));
             SetMonData(&gParties[B_TRAINER_PARTNER][i], MON_DATA_OT_NAME, trainerName);
             j = gBattlePartners[difficulty][partnerId].gender;
             SetMonData(&gParties[B_TRAINER_PARTNER][i], MON_DATA_OT_GENDER, &j);
         }
         if (trainerId == TRAINER_PARTNER(PARTNER_LEON))
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_LUCAS);
-        else if (trainerId == TRAINER_PARTNER(PARTNER_ARCHIE))
+        else if (spouse != TRAINER_NONE)
+            ScalePartnerParty(gParties[B_TRAINER_PARTNER], spouse);
+        else if (trainerId == TRAINER_PARTNER(PARTNER_ARCHIE) || trainerId == TRAINER_PARTNER(PARTNER_MAXIE) || trainerId == TRAINER_PARTNER(PARTNER_BUCK))
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_LUCAS);
         else if (trainerId == TRAINER_PARTNER(PARTNER_MAYA))
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_DAWN);

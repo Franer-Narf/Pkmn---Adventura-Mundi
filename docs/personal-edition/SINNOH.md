@@ -66,7 +66,7 @@ Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de ar
 | CL-4 | Hecho. Las siete zonas de Sinnoh, 367 mapas, con sus árboles de bayas, los obstáculos que se quitan y los textos en los dos idiomas. Se recorren en el emulador con `SinnohWalk.lua`. Faltan los Pokémon salvajes, que llegan con CX-11 | CL-2 y CL-3 |
 | CL-5 | Hecho. Cuarta región en el código: viajes, 18 centros, medallas, tarjeta de entrenador, Tránsito Mundial y PokéNav (5.5). El mapa de la región y Vuelo son de CX-15, la copa es de CX-16 y el Diario llega con CL-7 | CL-4 |
 | CL-6 | Hecho, con diálogos provisionales hasta que llegue el guion. Entrada: Torre Batalla, Israel, barcos y misión de la isla de 30 especies (6.3) | CL-5 |
-| CL-7 | En curso. Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5). Hechos el primer acto, de la Torre Batalla a la salida de Ciudad Jubileo, el segundo, de la Ruta 203 a Ciudad Canal, y el tercero, de la biblioteca a la sede de Ciudad Rocavelo | Guion aprobado y mapas |
+| CL-7 | En curso. Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5). Hechos el primer acto, de la Torre Batalla a la salida de Ciudad Jubileo, el segundo, de la Ruta 203 a Ciudad Canal, el tercero, de la biblioteca a la sede de Ciudad Rocavelo, y el cuarto, de la Liga a la Montaña Dura. El Diario de Historia ya incluye Sinnoh | Guion aprobado y mapas |
 | CL-8 | Batallas por las instalaciones (4) y ayuda del cónyuge (3.6) | CL-7 |
 | CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
 | CL-10 | Campaña automática de Sinnoh y revisión final | Todo lo anterior |
@@ -257,6 +257,7 @@ CL-5 ya está hecho, así que se puede empezar en cuanto se cierre la 3A. Antes 
 - La base trae el dibujo y la tabla del mapa: `graphics/pokenav/region_map/map.*` y `src/data/region_map/region_map_layout.h`. Se añaden con nombre propio, `map_sinnoh.*` y `region_map_layout_sinnoh.h`. Los de Hoenn no se pisan.
 - En `src/region_map.c` hace falta un tipo `REGION_MAP_SINNOH`, su dibujo, `GetRegionMapType` y la búsqueda de secciones. La Zona de Batalla entra en el mismo mapa.
 - Las casillas de cada lugar van en `region_map_sections.json`. Ahora todas las de Sinnoh miden cero. Los títulos usan los nombres que ya están puestos.
+- **Diario:** `RegionMap_SetDestination` ya admite las secciones de Sinnoh. En cuanto exista `region_map_layout_sinnoh.h`, con la tabla `sRegionMapSections_Sinnoh`, `test/overworld/story-progress/run.py` exige que cada destino del Diario esté una vez en el mapa. En `src/story_destination_map.c` falta el título de `REGION_MAP_SINNOH`.
 - **Vuelo:** cada ciudad necesita una marca de visitada, y el banco de Sinnoh no las trae. Se anota en «Peticiones a Claude» la lista exacta y se sigue con lo demás. Claude las crea, porque ese archivo está reservado. Solo se vuela dentro de la región donde está el jugador, como en las otras tres, y hace falta la medalla que ya pide `src/field_move.c`.
 - **Revanchas:** se siguen las reglas de `src/vs_seeker.c` para Kanto, con las medallas de Sinnoh. Si una revancha necesita guardar algo nuevo, se anota y no se inventa sitio.
 
@@ -329,6 +330,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CL-7, primer acto | «Primer acto de Sinnoh» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohEntry.lua` 27 de 27 y `SinnohStory.lua` 26 de 26 en las dos ROM, ganando y perdiendo, con León y con Maya. `SinnohWalk.lua` 393 de 393 | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar | No hace falta | Los búferes de `sn_walkto` ya se pueden reutilizar dentro de una escena: los recorridos terminados se apartan antes de escribir |
 | CL-7, segundo acto | «Segundo acto de Sinnoh» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohStory2.lua` completo en las dos ROM, con los tres iniciales, ganando y perdiendo, y con León y con Maya. `SinnohEntry.lua`, `SinnohStory.lua` y `SinnohWalk.lua` siguen pasando | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar. Israel, León, Maya, Aquiles y Magno usan un retrato provisional en combate (CL-11) | No hace falta | Johto y Sinnoh dan cada una su Poción Secreta: ya no se estorban. `MSGBOX` y combates dobles comparten `Sinnoh_EventScript_ChooseTeam` |
 | CL-7, tercer acto | «Tercer acto de Sinnoh» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohStory3.lua` completo en las dos ROM: los lagos en dos órdenes, las cuatro versiones del discurso, las dos respuestas a Óscar, ganando y perdiendo. Las pruebas de los actos anteriores y `SinnohWalk.lua` siguen pasando | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar | No hace falta | Corregidas tres baldosas que tapaban a los personajes en la sede, el Monte Corona nevado y las Rutas 214 y 229. Quien cambie `LakeVerity` tiene que contar con el Team Rocket mientras el valor sea 31 y falte `FLAG_SINNOH_LAKE_VERITY_DONE` |
+| CL-7, cuarto acto y Diario | «Cuarto acto de Sinnoh y Diario» en `sinnoh-2.5` | ROM y exclusión EN/ES, `validate-host.py`, check_ids, anchos y traducción. `SinnohStory4.lua` completo en las dos ROM: los tres equipos de Israel, Sémola, Cintia ganando, perdiendo y en la revancha, la fiesta, y la Montaña Dura sin cónyuge, con cónyuge y con Maya. `SinnohJournal.lua` abre el Diario en cinco momentos y `story-progress/run.py` comprueba sus 45 pasos. Las pruebas de los actos anteriores y `SinnohWalk.lua` siguen pasando | Los combates de la prueba se dan por acabados al empezar. Partida completa sin comprobar. Cintia y Bulgur usan un retrato provisional en combate (CL-11). El Diario marcará el destino en el mapa cuando llegue el de CX-15 | No hace falta | El Pokémon que sigue al jugador ya no corta el camino a los personajes de una escena. No queda ningún texto de Sinnoh sin traducir |
 | CX-13 | `91e97c74` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 98 cambios y 3.542 posiciones cotejadas por ROM. AuditPokedex 475/475 y límite IV EN/ES. VerifyPrivateIsland, mGBA 8/8 en C (36 días) y 14/14 en campo EN, incluidos iniciales, Stunky, Glameow y Cherubi. Recompilado con 004fcf0b. | Campaña sin comprobar. El enlace de todos los tests supera 32 MiB. Para la prueba dirigida se enlazaron test/private_island.c y los tres test_runner*.c. | repasado | ROM EN/ES 25079680/25131744 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-14 | `a0acec5b` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN y ES 105/105 cada una (antes y después de la Liga, nivel, huida, derrota, captura y reentrada). Cría Manaphy + Ditto → Phione 2/2 EN. Ala Lunar una vez tras el primer encuentro. Pokédex 475/475 obligatorios y 11 opcionales, tope de generación y descripción en ambas ROM. Guiones, accesibilidad, visibilidad y anchos sin fallos nuevos | Partidas de prueba con acceso preparado. Campaña completa sin comprobar. Heatran conserva la despedida de Montaña Dura | repasado | ROM EN/ES 25245980/25298044 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-25 | `210afd05` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 1.537 filas en objetos.tsv, 1.482 cotejadas con vía presente. 26 sustituciones ya en los mapas, 713 posiciones de tienda por ROM y 112 fichas de árboles. mGBA 28/28 EN y 58/58 ES con avance simulado de la marca diaria hasta obtener ambos fósiles y restaurarlos, huevo de Quinoa con equipo lleno y con hueco, Piedra de Ruta 208 y captura de Spiritomb tras la Liga | 23 MT sin movimiento, 5 filas de mapas omitidos, 21 entregas ausentes y 6 de CL-7. Cotejo de datos salvo las cuatro vías jugadas con requisitos preparados | repasado | ROM EN/ES 25245980/25298044 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
@@ -491,6 +493,13 @@ Valores del comienzo nuevo, ya montado:
 | 31 | Reunión en la biblioteca. El Team Rocket ocupa los tres lagos |
 | 32 | Vencido Óscar en su despacho. Falta apagar la antena |
 | 33 | Antena apagada. Se abren la puerta del este de la sede, la Ruta 222 y Ciudad Marina |
+| 34 | Ganada la Liga. La fiesta espera en Puerto Gresca |
+| 35 | Acabada la fiesta. Magno, Aquiles y Bulgur esperan en la entrada de la Montaña Dura |
+| 36 | Dentro de la montaña, con los dos guardias de la primera sala |
+| 37 | Vencidos los guardias. Aquiles se queda y cura al equipo. Faltan los calentadores de la segunda sala |
+| 38 | Calentadores apagados. Juan espera en la última sala |
+| 39 | Juan se entrega. Todos salen a ver el mar |
+| 40 | Terminada la historia principal |
 
 De Vetusta a Ciudad Canal cada escena lleva su propia marca, porque el jugador puede cambiar el orden de las ciudades:
 
@@ -519,6 +528,18 @@ La reunión de la biblioteca pide el valor 28, la 6.ª medalla y las marcas de I
 | Juan y Celia ante las escaleras de la sede | Hasta el valor 32 | `TRAINER_SINNOH_ROCKET_JUAN_HQ` y `TRAINER_SINNOH_ROCKET_CELIA_HQ` |
 | Óscar en su despacho | Valor 31 | Valor 32 y `FLAG_SINNOH_HQ_MASTER_BALL` |
 | Manu y María en la antena | Valor 32 | Valor 33 y `FLAG_SINNOH_GALACTIC_LEFT_LAKE_VALOR` |
+
+Y con el valor 33:
+
+| Escena | Aparece | Marca al acabar |
+| --- | --- | --- |
+| Israel ante la Calle Victoria | Con la 8.ª medalla | `FLAG_SINNOH_LEAGUE_BARRY_DONE` |
+| Sémola a la entrada de la Calle Victoria | Después de Israel | `FLAG_SINNOH_MARLEY_MET` |
+| Sémola al final del pasillo, donde cura al equipo | Después de la entrada | `FLAG_SINNOH_MARLEY_HEALED` |
+| Sémola junto a la salida | Después de curar | `FLAG_SINNOH_MARLEY_ESCORTED` |
+| Cintia y Serbal en la Liga | Vencido el Alto Mando | `FLAG_SINNOH_CHAMPION` y el valor 34 |
+
+El cónyuge aparece en la Montaña Dura si la persona que juega está casada. `Companion_ScrGetSpouse` dice si lo hay y si es Maya o León, que ya estaban en la fiesta. En combate es `PARTNER_SPOUSE`, con los tres últimos Pokémon del equipo que usa en sus encuentros. Sin cónyuge combate Bulgur. Perder en la Liga de Sinnoh la reinicia con `Sinnoh_EventScript_ResetEliteFour`.
 
 Los tres lagos se hacen en cualquier orden. `Sinnoh_EventScript_RocketDefeats` dice dónde ha caído el Team Rocket: 0 en ninguna región, 1 en Kanto, 2 en Johto y 3 en las dos. Si la Master Ball no cabe en la mochila, espera en el escritorio de Óscar.
 

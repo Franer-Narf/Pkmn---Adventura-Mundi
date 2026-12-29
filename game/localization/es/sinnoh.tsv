@@ -427,6 +427,21 @@ data/maps/FightArea/scripts.inc::FightArea_Text_IslandRowanBirch	Rowan: Birch wr
 data/maps/FightArea/scripts.inc::FightArea_Text_IslandRowanMayor	Rowan: The mayor of the forest wrote\nto me about you. He said you look\lafter your POKéMON before your fame.\pThat interests me\nmore than your Badges.$	Serbal: El alcalde del bosque me\nescribió sobre ti. Dijo que cuidas\la tus Pokémon antes que a tu fama.\pEso me interesa más que tus Medallas.$
 data/maps/FightArea/scripts.inc::FightArea_Text_IslandRowanInvites	Rowan: I've spent years studying why\nPOKéMON evolve. I still don't know\lwhy some of them would rather not.\pIf that question interests you,\nmy laboratory is in Sandgem Town.$	Serbal: Llevo años estudiando\npor qué evolucionan los Pokémon.\lSigo sin saber por qué\lalgunos prefieren no hacerlo.\pSi esa pregunta te interesa,\nmi laboratorio está en Pueblo Arena.$
 data/maps/FightArea/scripts.inc::FightArea_Text_IslandPalmerFerry	Palmer: The sailor on the pier can\ntake you to Sandgem Town. From here\lon, the sea is no longer an excuse.$	Jericor: El marinero del muelle ya\npuede llevarte a Pueblo Arena.\lA partir de aquí,\lel mar deja de ser una excusa.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyMusic	There's music by the gate\nof the town. Everyone seems\lto be waiting for somebody.$	Hay música junto a\nla puerta del pueblo.\lParece que todos esperan a alguien.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyPalmerM	Palmer: I went to Hoenn to look for\nrivals, and I came back with a friend\lfor my son. What a happy surprise!$	Jericor: Fui a Hoenn a buscar rivales\ny me traje un amigo de mi hijo.\l¡Una alegría inesperada!$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyPalmerF	Palmer: I went to Hoenn to look for\nrivals, and I came back with a friend\lfor my son. What a happy surprise!$	Jericor: Fui a Hoenn a buscar rivales\ny me traje una amiga de mi hijo.\l¡Una alegría inesperada!$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyBarryLost	Barry: I challenged him. And I lost.$	Israel: Lo reté. Y perdí.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyPalmerFinal	Palmer: He lost looking at me\nand not at the score. I'd been\lwaiting for that battle for years.$	Jericor: Perdió mirándome\na mí y no al marcador.\lLlevaba años esperando ese combate.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyLucas	Lucas: The professor let\nme choose the next route.\lIt took me three days.$	León: El profesor me ha dejado elegir\nla próxima ruta. He tardado tres días.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyDawn	Dawn: And I didn't say a word in all\nthree. It was harder than any battle.$	Maya: Y yo no le he dicho nada\nen los tres. Me ha costado\lmás que cualquier combate.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyMaria	María: We told Looker everything we\nknew, and Palmer offered us a job.\pI keep the accounts of the\nPokéathlon. These ones add up.$	María: Contamos a Diego\ntodo lo que sabíamos,\ly Jericor nos ofreció trabajo.\pLlevo las cuentas del Pokéathlon.\nEstas salen.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyManu	Manu: A Trainer from Eterna\nCity recognized me yesterday.\lShe asked me to look after\lher Buneary for a while.\pI didn't know what to say.$	Manu: Ayer me reconoció una\nentrenadora de Ciudad Vetusta.\lMe pidió que le cuidara\la su Buneary un rato.\pNo supe qué decir.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyToast	Archie raises his glass.$	Aquiles levanta el vaso.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyArchie	Archie: To the one who stopped us.$	Aquiles: Por quien nos paró los pies.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyMaxie	Maxie: And to having lived long\nenough to be thankful for it.$	Magno: Y por haber vivido lo\nsuficiente para agradecerlo.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyBuck	Buck: Stark Mountain… is shaking.\pThere are Team Rocket\nuniforms at the entrance.\lI counted five and stopped counting.$	Bulgur: La Montaña Dura…\nestá temblando.\pHay uniformes del Team Rocket\nen la entrada. He contado\lcinco y he dejado de contar.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyMaxieGoes	Maxie: A volcano.\nIt had to be a volcano.\pArchie and I are going on ahead.\nWe'll wait for you at the\ldoor of the mountain.$	Magno: Un volcán.\nTenía que ser un volcán.\pAquiles y yo nos adelantamos. Te\nesperamos en la puerta de la montaña.$
+data/maps/FightArea/scripts.inc::FightArea_Text_PartyPalmerWaits	Palmer: It's to the north.\nTake Route 225 and don't stop.\lThe party can wait.$	Jericor: Está al norte.\nSube por la Ruta 225 y no te pares.\lLa fiesta puede esperar.$
 data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc1_0	I love the Pokéathlon!\pI always try to beat\nmy own record.$	¡Me encanta el Pokéathlon!\pSiempre intento\nbatir mi récord.$
 data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc2_0	Five things I need to remember\nbefore competing…\pRest.\pEat.\pDrink.\pStretch.\pAnd smile.\pThat spells REDSS. What\nkind of word is that?\pMaybe if I mix\nthem up… DRESS!\pRight! I still need\nto get changed!$	Antes de competir tengo que\nacordarme de cinco cosas…\pComer.\pEstirar.\pNadar.\pAndar.\pY reír.\pSi junto las iniciales,\nsale CENAR.\pVaya, ¿no había\ncomido ya?\p¡Será mejor que\nempiece de nuevo!$
 data/maps/FightArea_FrontierGate/scripts.inc::FightArea_FrontierGate_Text_PtNpc3_0	The Pokéathlon is up ahead!\pWho will I compete with?\nHow will my POKéMON do?\pIt’s a whole new adventure for me!$	¡Ahí está el Pokéathlon!\p¿Con quién competiré? ¿Qué\ntal lo harán mis Pokémon?\p¡Es toda una aventura para mí!$
@@ -822,6 +837,12 @@ data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_Text_SNRileyGoing
 data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_Text_TylerDefeat	How could I lose now?! This is beyond\naggravating!$	¿Cómo he podido perder\nahora? ¡Qué rabia!$
 data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_Text_TylerIntro	Beating you would be my 100th straight\nwin! Here’s to a fun battle!$	¡Si te gano, llevaré cien victorias\nseguidas! ¡Vamos a divertirnos!$
 data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_Text_TylerPost	I wish I could beat Maylene in\nVeilstone City one day…$	Ojalá algún día venza a\nBrega en Ciudad Rocavelo…$
+data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_EventScript_SNRiley_Restless	Riley: The Pokémon on this\nisland aren't usually like this.\pThey only hide when somebody\nhas frightened them.\lLet's not take too long.$	Quinoa: Los Pokémon de esta\nisla no suelen estar así.\pSolo se esconden cuando\nalguien los asusta. No tardemos.$
+data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_EventScript_SNRiley_Egg	Riley: Thank you. I couldn't have done\nit alone, and I don't mind saying so.\pI've been looking after an Egg.\nI'd like you to have it.$	Quinoa: Gracias. A solas no habría\npodido, y no me cuesta decirlo.\pLlevo un tiempo cuidando un Huevo.\nMe gustaría que te lo quedaras.$
+data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_EventScript_SNRiley_GotEgg	{PLAYER} received an Egg from Riley!$	¡{PLAYER} ha recibido\nun Huevo de Quinoa!$
+data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_EventScript_SNRiley_Places	Riley: I've only been able to\nshow it a mine and an island.\pYou travel a lot. Let it see the world.$	Quinoa: Yo solo he podido\nenseñarle una mina y una isla.\pTú viajas mucho. Que vea el mundo.$
+data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_EventScript_SNRiley_NoRoomT	Riley: Your team is full,\nand I'm not going to make you\lleave anyone behind in a hurry.\pTake your time. I'll be here.$	Quinoa: Tu equipo está completo,\ny no voy a hacer que\ldejes a nadie con prisas.\pTómate tu tiempo. Estaré aquí.$
+data/maps/IronIsland_B2F_Left/scripts.inc::IronIsland_B2F_Left_EventScript_SNRiley_Bye	Riley: I've trained alone for years.\nToday I've learned more\lthan in all that time.\pTake care on the way out.\nI hope that we meet again.$	Quinoa: Llevo años entrenando\na solas. Hoy he aprendido\lmás que en todo ese tiempo.\pTen cuidado a la salida.\nEspero que volvamos a vernos.$
 data/maps/IronIsland_B2F_Right/scripts.inc::IronIsland_B2F_Right_Text_BradenDefeat	A-OK! Looks safe to me! Not a problem\nin sight!$	¡Todo en orden!\n¡Ni un problema!$
 data/maps/IronIsland_B2F_Right/scripts.inc::IronIsland_B2F_Right_Text_BradenIntro	While I’m making sure the lifts are\nsafe, I’ll focus on a battle with you!$	Mientras compruebo los\nascensores, ¡te pondré a prueba!$
 data/maps/IronIsland_B2F_Right/scripts.inc::IronIsland_B2F_Right_Text_BradenPost	I routinely check the lifts here. You\ncan be sure of their safety!$	Reviso los ascensores\na diario. ¡Son seguros!$
@@ -1070,6 +1091,37 @@ data/maps/MtCoronet_1F_South/scripts.inc::MtCoronet_1F_South_Text_AnswerSilence	
 data/maps/MtCoronet_1F_South/scripts.inc::MtCoronet_1F_South_Text_OscarHowMuch	That's what they all say.\nNobody tells me how much it's worth.$	Eso me responden todos.\nNadie me dice cuánta pena.$
 data/maps/MtCoronet_1F_South/scripts.inc::MtCoronet_1F_South_Text_OscarPrudent	A prudent answer.\nHardly anyone dares to give it.$	Una respuesta prudente.\nCasi nadie se atreve a darla.$
 data/maps/MtCoronet_1F_South/scripts.inc::MtCoronet_1F_South_Text_OscarSnow	Keep warm. The snow doesn't\ntell one of us from another.$	Abrígate. La nieve no\ndistingue a unos de otros.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_GruntIntro	I was told to guard this passage.\nI didn't ask what from.$	Me mandaron vigilar este paso.\nNo pregunté de qué.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_GruntDefeat	From you, I suppose.$	De ti, supongo.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_GruntPost	Nobody has relieved\nme in three weeks.\pEither they trust me a lot,\nor they've forgotten me.$	Llevo tres semanas sin relevo.\pO confían mucho en mí,\no se han olvidado.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_Grunt2Intro	An order is an order,\neven when it makes no sense.$	Una orden es una orden,\naunque no tenga sentido.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_Grunt2Defeat	And now I can't even\nuse that as an excuse.$	Y ahora ni esa excusa me queda.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_Grunt2Post	Obeying is comfortable.\nYou sleep well.\pUntil somebody asks you\nwhat you did all day.$	Obedecer es cómodo. Se duerme bien.\pHasta que alguien te pregunta\nqué has hecho durante el día.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_Grunt3Intro	My mother thinks that\nI work in a flower shop.\pDon't you dare tell her.$	Mi madre cree que trabajo\nen una floristería.\pNi se te ocurra contárselo.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_Grunt3Defeat	A flower shop doesn't\nsound so bad right now.$	Una floristería no suena\nnada mal ahora mismo.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_Grunt3Post	I've lied to her for so long that I've\nlearned the names of the flowers.\pIt's the only useful thing that\nthis uniform has taught me.$	Llevo tanto tiempo mintiéndole que\nme sé los nombres de las flores.\pEs lo único útil que he\naprendido con este uniforme.$
+data/maps/MtCoronet_1F_TunnelRoom/scripts.inc::MtCoronet_1F_TunnelRoom_Text_PtNpc1	I'm not lost. I'm thinking about\nwhich way not to go back.$	No me he perdido. Estoy pensando\npor qué camino no volver.$
+data/maps/MtCoronet_3F/scripts.inc::MtCoronet_3F_Text_GruntIntro	Nobody gets through here.\pDon't ask me why.\nNobody has told me either.$	Por aquí no pasa nadie.\pNo me preguntes por qué.\nA mí tampoco me lo han dicho.$
+data/maps/MtCoronet_3F/scripts.inc::MtCoronet_3F_Text_GruntDefeat	Go through, then. It was cold anyway.$	Pasa, anda. Total, hacía frío.$
+data/maps/MtCoronet_3F/scripts.inc::MtCoronet_3F_Text_GruntPost	They promised us the whole world.\nSo far, I've been given a cave.$	Nos prometieron el mundo entero.\nDe momento, me ha tocado una cueva.$
+data/maps/MtCoronet_3F/scripts.inc::MtCoronet_3F_Text_Grunt2Intro	You look as if you knew\nwhere you're going.\pI haven't felt like that for a while.$	Tienes cara de saber adónde vas.\pA mí hace tiempo que no me pasa.$
+data/maps/MtCoronet_3F/scripts.inc::MtCoronet_3F_Text_Grunt2Defeat	So that's the difference.$	Conque esa es la diferencia.$
+data/maps/MtCoronet_3F/scripts.inc::MtCoronet_3F_Text_Grunt2Post	I joined because a friend of mine did.\pHe left after a month.\nI was too ashamed to do the same.$	Entré porque entró un amigo.\pÉl lo dejó al mes.\nA mí me dio vergüenza hacer lo mismo.$
+data/maps/MtCoronet_4F_Room1/scripts.inc::MtCoronet_4F_Room1_Text_GruntIntro	Strength is the only thing that\ncounts. That's what they teach us.$	Solo cuenta la fuerza.\nEso nos enseñan.$
+data/maps/MtCoronet_4F_Room1/scripts.inc::MtCoronet_4F_Room1_Text_GruntDefeat	Then, by my own rule,\nyou're the one who's right.$	Entonces, según mi propia regla,\nla razón la tienes tú.$
+data/maps/MtCoronet_4F_Room1/scripts.inc::MtCoronet_4F_Room1_Text_GruntPost	If being strong makes you right, you\nstop being right the day you lose.\pI need a better rule.$	Si la razón la da la fuerza,\nse acaba el día que pierdes.\pNecesito una regla mejor.$
+data/maps/MtCoronet_4F_Room1/scripts.inc::MtCoronet_4F_Room1_Text_Grunt2Intro	Somebody else out for a walk in the\nmountains. And I'm the one working.$	Otra persona de paseo por la montaña.\nY el que trabaja soy yo.$
+data/maps/MtCoronet_4F_Room1/scripts.inc::MtCoronet_4F_Room1_Text_Grunt2Defeat	I can't even do that well.$	Ni eso se me da bien.$
+data/maps/MtCoronet_4F_Room1/scripts.inc::MtCoronet_4F_Room1_Text_Grunt2Post	My Pokémon battle for me, even\nthough they don't like what we do.\pI've seen it in their eyes.\nAnd I've looked the other way.$	Mis Pokémon combaten por mí,\naunque no les guste lo que hacemos.\pSe lo he visto en la mirada.\nY he mirado hacia otro lado.$
+data/maps/MtCoronet_5F/scripts.inc::MtCoronet_5F_Text_GruntIntro	Listen.\pYou can't hear a thing.\nIt was perfect until you got here.$	Escucha.\pNo se oye nada.\nEra perfecto hasta que has llegado.$
+data/maps/MtCoronet_5F/scripts.inc::MtCoronet_5F_Text_GruntDefeat	You don't make much noise.\nI'll give you that.$	Haces poco ruido.\nEso te lo reconozco.$
+data/maps/MtCoronet_5F/scripts.inc::MtCoronet_5F_Text_GruntPost	Down there,\neverybody gives me orders.\pUp here I've found out\nthat I had ideas of my own.$	Abajo todos me dan órdenes.\pAquí he descubierto que\ntenía ideas propias.$
+data/maps/MtCoronet_5F/scripts.inc::MtCoronet_5F_Text_Grunt2Intro	Turn around. I won't say it twice.$	Da media vuelta. No lo diré dos veces.$
+data/maps/MtCoronet_5F/scripts.inc::MtCoronet_5F_Text_Grunt2Defeat	There was no need to say it twice.\nYou didn't listen the first time.$	No ha hecho falta repetirlo.\nNo me has hecho caso ni la primera.$
+data/maps/MtCoronet_5F/scripts.inc::MtCoronet_5F_Text_Grunt2Post	Do you know the hardest\npart of leaving?\pDeciding who you'll be the day after.$	¿Sabes qué es lo\ndifícil de marcharse?\pDecidir quién vas a\nser al día siguiente.$
+data/maps/MtCoronet_6F/scripts.inc::MtCoronet_6F_Text_GruntIntro	You've come all the way up here,\nand I respect that.\pI still have to stop you.$	Has subido hasta aquí,\ny eso lo respeto.\pTengo que pararte igualmente.$
+data/maps/MtCoronet_6F/scripts.inc::MtCoronet_6F_Text_GruntDefeat	I've done my duty.\nNobody can say that I haven't.$	He cumplido. Nadie podrá decir que no.$
+data/maps/MtCoronet_6F/scripts.inc::MtCoronet_6F_Text_GruntPost	There's nothing behind me.\nGo on, look.\pI've spent months\nguarding an empty room.$	Detrás de mí no hay nada.\nMíralo, anda.\pLlevo meses guardando\nuna sala vacía.$
 data/maps/NewmoonIsland/scripts.inc::NewmoonIsland_Text_AllRightThen	All right, then. Tell me if you’d like to\nreturn to Canalave.$	De acuerdo. Avísame\ncuando quieras volver.$
 data/maps/NewmoonIsland/scripts.inc::NewmoonIsland_Text_SailBack	Should we sail back to Canalave?$	¿Volvemos a Ciudad Canal?$
 data/maps/OldChateau_2F/scripts.inc::OldChateau_2F_Text_GhostGirl	…$	…$
@@ -1307,9 +1359,21 @@ data/maps/PokemonLeague_AaronRoom/scripts.inc::PokemonLeague_AaronRoom_Text_Post
 data/maps/PokemonLeague_BerthaRoom/scripts.inc::PokemonLeague_BerthaRoom_Text_Defeat	You’re quite something, youngster.\pI like how you and your POKéMON earned\nthe win by working as one.\pThat’s what makes you so strong.\pAhahaha! I think that you can go as\nfar as you want.$	¡Qué talento, joven!\pMe ha gustado ver cómo tú y tus\nPokémon os habéis unido para ganar.\pAhí reside vuestra fuerza.\p¡Ja, ja, ja! Creo que llegarás\ntan lejos como quieras.$
 data/maps/PokemonLeague_BerthaRoom/scripts.inc::PokemonLeague_BerthaRoom_Text_IntroSpeech	Well, well.\pYou’re quite the adorable Trainer, but\nyou’ve also got a spine.\pAhaha! I’m Bertha.\pI have a preference for Ground-type\nPOKéMON.\pWell, would you show this old lady how\nmuch you’ve learned?$	Vaya, vaya.\p¡Qué encanto de rival! Y qué\nmirada tan decidida…\p¡Ja, ja! Soy Gaia.\pSiento debilidad por los\nPokémon de tipo Tierra.\pA ver, ¿le enseñas a esta\nanciana cuánto has aprendido?$
 data/maps/PokemonLeague_BerthaRoom/scripts.inc::PokemonLeague_BerthaRoom_Text_PostBattleSpeech	The Trainer in the next room is a much\nmore formidable opponent.\pYou really must have your wits about\nyou.\pHowever, I think you can go as far as\nyou desire. Ahahaha!$	En la siguiente sala te espera\nun rival mucho más temible.\pTendrás que aguzar\nel ingenio.\pAun así, creo que llegarás tan\nlejos como quieras. ¡Ja, ja, ja!$
+data/maps/PokemonLeague_ChampionRoom/scripts.inc::PokemonLeague_ChampionRoom_Text_CynthiaGlad	Cynthia: When I first saw you and\nwatched your team, I was very glad,\land I hoped that you'd go far.\pIt's a sure kind of joy\nto have you here now.$	Cintia: Cuando vi y observé a\ntu equipo, me alegró mucho y\lesperaba que llegases alto.\pAhora es una alegría\ncertera que estés aquí.$
+data/maps/PokemonLeague_ChampionRoom/scripts.inc::PokemonLeague_ChampionRoom_Text_CynthiaTruth	The higher you climb,\nthe fewer people tell you the truth.\lThat's why I like battles.\pA battle doesn't know how to flatter.$	Cuanto más alto llegas,\nmenos gente te dice la verdad.\lPor eso me gustan los combates.\pUn combate no sabe adular.$
+data/maps/PokemonLeague_ChampionRoom/scripts.inc::PokemonLeague_ChampionRoom_Text_CynthiaDefeat	It's been a long time since I had\nto think through every turn.$	Hacía tiempo que no tenía\nque pensar cada turno.$
+data/maps/PokemonLeague_ChampionRoom/scripts.inc::PokemonLeague_ChampionRoom_Text_CynthiaTitle	Cynthia: A title weighs less\nwhen you know that you\lcan leave it in good hands.$	Cintia: Un título pesa menos\ncuando sabes que puedes\ldejarlo en buenas manos.$
+data/maps/PokemonLeague_ChampionRoom/scripts.inc::PokemonLeague_ChampionRoom_Text_CynthiaRematch	Cynthia: You came back. Good.\nLast time you made me think, and I've\lhad plenty of time to go on thinking.\pDon't be polite.$	Cintia: Has vuelto. Bien.\nLa última vez me hiciste pensar, y he\ltenido tiempo de seguir pensando.\pNo seas amable.$
+data/maps/PokemonLeague_ChampionRoom/scripts.inc::PokemonLeague_ChampionRoom_Text_CynthiaRematchDefeat	I had an answer for everything you\ndid last time. You did something else.$	Tenía respuesta para todo\nlo que hiciste la otra vez.\lHas hecho otra cosa.$
+data/maps/PokemonLeague_ChampionRoom/scripts.inc::PokemonLeague_ChampionRoom_Text_CynthiaCome	Come with me. There's a room\nthat very few people know.$	Ven conmigo. Hay una sala\nque muy poca gente conoce.$
 data/maps/PokemonLeague_FlintRoom/scripts.inc::PokemonLeague_FlintRoom_Text_Defeat	… …\p… …\p… …\p…Whew… …Burnt right down to\ncinders…$	… …\p… …\p… …\p…Uf… …He quedado\nhecho cenizas…$
 data/maps/PokemonLeague_FlintRoom/scripts.inc::PokemonLeague_FlintRoom_Text_IntroSpeech	…$	…$
 data/maps/PokemonLeague_FlintRoom/scripts.inc::PokemonLeague_FlintRoom_Text_PostBattleSpeech	… …\p… …\p… …\p…Keep going…$	… …\p… …\p… …\p…Sigue adelante…$
+data/maps/PokemonLeague_HallOfFameRoom/scripts.inc::PokemonLeague_HallOfFameRoom_Text_RowanBirch	Rowan: Birch fell short in his letter.$	Serbal: Abedul se quedó\ncorto en su carta.$
+data/maps/PokemonLeague_HallOfFameRoom/scripts.inc::PokemonLeague_HallOfFameRoom_Text_RowanMayor	Rowan: The mayor of the forest\nfell short in his letter.$	Serbal: El alcalde del bosque\nse quedó corto en su carta.$
+data/maps/PokemonLeague_HallOfFameRoom/scripts.inc::PokemonLeague_HallOfFameRoom_Text_RowanQuestion	I asked you why some Pokémon\nwould rather not evolve.\pLooking at yours,\nI think that they're already\lwhere they want to be.$	Te pregunté por qué algunos\nPokémon prefieren no evolucionar.\pViendo a los tuyos, creo que\nya están donde quieren estar.$
+data/maps/PokemonLeague_HallOfFameRoom/scripts.inc::PokemonLeague_HallOfFameRoom_Text_RowanInvitation	One more thing. Palmer is opening\nhis town at last, in the Fight Area,\land he won't start without you.\pWe'll all be there.$	Una cosa más. Jericor inaugura\npor fin su pueblo en Puerto\lGresca y no quiere empezar sin ti.\pEstaremos todos.$
+data/maps/PokemonLeague_HallOfFameRoom/scripts.inc::PokemonLeague_HallOfFameRoom_Text_CynthiaRecord	Cynthia: This is where we write down\nyour name and theirs, side by side.\pOne without the other\nwouldn't mean a thing.$	Cintia: Aquí se escribe tu\nnombre junto a los suyos.\pUno sin los otros no\nsignificaría nada.$
 data/maps/PokemonLeague_LucianRoom/scripts.inc::PokemonLeague_LucianRoom_Text_Defeat	Congratulations. You’ve now beaten\nthe Elite Four.\pHowever, that doesn’t mean you’re done\nwith the POKéMON League.\pThere remains the Champion.\pI should warn you--the Champion is far\nstronger than the Elite Four.\pNow, go on. Step through the doorway\nto your final battle.$	Enhorabuena. Has\nvencido al Alto Mando.\pPero aún no has terminado tu\npaso por la Liga Pokémon.\pTe queda la Campeona.\pTe advierto que la Campeona\nsupera con creces al Alto Mando.\pAdelante. Cruza esa puerta\ny afronta el combate final.$
 data/maps/PokemonLeague_LucianRoom/scripts.inc::PokemonLeague_LucianRoom_Text_IntroSpeech	Ah, you timed your arrival well.\pI’ve just finished reading a book, you\nsee.\pAllow me to introduce myself.\pI am Lucian. I am a user of the Psychic\ntype.\pI must say, you’ve already proven\nyourself to be outstanding by coming\pthis far.\pThey say I am the toughest of the\nElite Four.\pI’m afraid I will have to go all out\nagainst you to live up to that\preputation.$	Ah, llegas justo a tiempo.\pAcabo de terminar\nun libro.\pPermíteme que me presente.\pSoy Delos. Me especializo\nen el tipo Psíquico.\pHas demostrado una habilidad\nexcepcional al llegar\phasta aquí.\pDicen que soy el más\nduro del Alto Mando.\pMe temo que tendré que darlo\ntodo para estar a la altura de mi\preputación.$
 data/maps/PokemonLeague_LucianRoom/scripts.inc::PokemonLeague_LucianRoom_Text_PostBattleSpeech	I’ll be reading books until the next\nchallenger arrives.\pThat will calm my nerves, so that I may\ndeal with all situations without\ppanicking.$	Seguiré leyendo hasta que\nllegue el próximo aspirante.\pAsí calmaré los nervios y podré\nafrontar cualquier situación\psin perder la calma.$
@@ -1379,6 +1443,11 @@ data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWhatAr
 data/maps/PokemonMansion_Office/scripts.inc::PokemonMansion_Office_Text_SNWonderful	Butler: Master is a truly wonderful and\ngenerous person!\pIt’s on his orders that the garden, his\npride and joy, is open to all,\peven Trainers.$	Mayordomo: El señor es\nuna persona maravillosa.\pHa ordenado que el jardín\nesté abierto a todos,\pincluso a los Entrenadores.$
 data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_PtSign1	Victory Road Ahead$	Entrada a la Calle Victoria$
 data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_PtSign2	POKéMON LEAGUE Ahead$	Hacia la Liga Pokémon$
+data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_BarryWalked	Barry: I came on foot.\nIt took me two days. I saw places\lI'd been through twenty times.$	Israel: He venido andando.\nDos días. He visto sitios por los\lque había pasado veinte veces.$
+data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_BarryFather	I told my father about the lake. He\nsaid he lost his first final because\lhe wouldn't listen to anybody.\pHe'd never told me.\nAnd I'd never asked him.$	Le conté a mi padre lo del lago.\nMe dijo que él perdió su primera\lfinal por no escuchar a nadie.\pNunca me lo había contado,\ny yo nunca se lo había preguntado.$
+data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_BarryReady	You're the last thing between\nme and that cave. And I'm the\llast thing between it and you.\pLet's take our time.$	Eres lo último que me\nsepara de esa cueva. Y yo,\llo último que te separa a ti.\pVamos a hacerlo sin prisa.$
+data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_BarryDefeat	It hurts just as much as it should.$	Duele lo justo.$
+data/maps/PokmonLeague/scripts.inc::PokmonLeague_Text_BarryAfter	Barry: Go and find Cynthia.\pAnd if you see my father, tell him\nthat this time I wasn't in a hurry.$	Israel: Ve a por Cintia.\pY si ves a mi padre,\ndile que esta vez no tenía prisa.$
 data/maps/ResortArea/scripts.inc::ResortArea_EventScript_SNPtACETRAINERF_Text	Oh, how I long to become a member of\nthe Ribbon Syndicate.\pMy dearest POKéMON will be treated to\ndreamy experiences!$	Qué ganas tengo de entrar en\nel Sindicato de las Cintas.\p¡Mi querido Pokémon disfrutará\nde un trato de ensueño!$
 data/maps/ResortArea/scripts.inc::ResortArea_Text_PtNpc2	Nothing is too good for my POKéMON.\nThere's no mountain too high to climb.\pThat's how I look at it.$	Para mi Pokémon, todo es poco.\n¡Escalaría cualquier montaña!\pAsí lo veo yo.$
 data/maps/ResortArea/scripts.inc::ResortArea_Text_PtNpc3	You know how you can dig up cool stuff\nin the UNDERGROUND?\pPeople are saying they're digging up\nnew, different stuff.$	¿Sabes que en el Subsuelo se\ndesentierran cosas increíbles?\pDicen que ahora\nencuentran cosas nuevas.$
@@ -2361,6 +2430,9 @@ data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign1	There are ma
 data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign2	There are many old and\ndifficult-looking books here.\p“Machines and Their Construction”\n“The Mechanism of Perfection”…$	Hay libros antiguos que\nparecen difíciles de leer.\p“Construcción de máquinas”, “El\nmecanismo de la perfección”…$
 data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign3	There are many old and\ndifficult-looking books here.\p“Seas and Tides” “How\nto Read a Star Chart”…$	Hay libros antiguos que\nparecen difíciles de leer.\p“Mares y mareas”, “Cómo\nleer una carta estelar”…$
 data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtSign4	There are many old and\ndifficult-looking books here.\p“Clouds and Winds”\n“A Guide to Storms”…$	Hay libros antiguos que\nparecen difíciles de leer.\p“Nubes y vientos”,\n“Guía de tormentas”…$
+data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtNpc1_0	That Badge… It's from the\nSunyshore Gym, isn't it?\pWould you listen to an\nold man for a moment?$	Esa Medalla es del Gimnasio\nde Ciudad Marina, ¿verdad?\p¿Me escucharías un momento?$
+data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtNpc1_1	My grandson grew up in that city,\nby the sea.\pHis parents expected so\nmuch of him that he ended up\ltalking only to his machines.\pI saw it, and I thought that it\nwasn't my place to say anything.\pI still wonder what would have\nhappened if I'd knocked on his door.\pIf you know someone like that,\ndon't wait until you're sure. Knock.$	Mi nieto creció en esa ciudad,\njunto al mar.\pSus padres esperaban tanto\nde él que acabó hablando\lsolo con sus máquinas.\pYo lo vi, y pensé que no me\ntocaba a mí decir nada.\pTodavía me pregunto qué\nhabría pasado si hubiera\lllamado a su puerta.\pSi conoces a alguien así,\nno esperes a tenerlo claro. Llama.$
+data/maps/Route228_House2/scripts.inc::Route228_House2_Text_PtNpc1_2	That's all right. It has waited many\nyears. It can wait a little longer.$	No pasa nada.\nLleva muchos años esperando.\lPuede esperar un poco más.$
 data/maps/Route229/scripts.inc::Route229_Text_DanaDefeat	Your love of POKéMON really shows!$	¡Se nota que adoras a los Pokémon!$
 data/maps/Route229/scripts.inc::Route229_Text_DanaIntro	You're willing to battle? Let me see\nwhat you have?$	¿Quieres combatir? ¿Me\nenseñas qué llevas?$
 data/maps/Route229/scripts.inc::Route229_Text_DanaPost	I grew up together with Felix and my\nteam, right from my childhood.\pAll our memories, we've always shared\nthem.$	Desde pequeña crecí\ncon Félix y mi equipo.\pCompartimos todos\nnuestros recuerdos.$
@@ -2453,12 +2525,12 @@ data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MilesDefea
 data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MilesIntro	My POKéMON knows karate! I’m warning\nyou, it’s a tough one!$	¡Mi Pokémon sabe kárate!\n¡Te advierto que es duro!$
 data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MilesPost	I’ve made it this far in life using the\nkarate I learned on the Internet!$	He llegado hasta aquí con el\nkárate que aprendí en internet.$
 data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_PtNpc1	Let me size you up…\pYou’ll meet many, many POKéMON. That’s\nwhat you should be thinking.\pEventually, the world will appear\nbigger to you!$	Deja que te vea…\pVas a conocer a muchísimos\nPokémon. Piensa en eso.\p¡Con el tiempo, el mundo\nte parecerá más grande!$
-data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T1	…I’m Marley. …You are?\pOh… {PLAYER}, will you help me, please?\pI want to get through this tunnel. Will\nyou let me go with you?$	…Soy Sémola: ¿Y tú?\pAh… {PLAYER}, ¿me ayudas, por favor?\pQuiero cruzar el túnel.\n¿Me dejas ir contigo?$
-data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T2	Marley: …You took so long… Please,\ndon’t make me wait…\pI felt a little forlorn waiting…$	Sémola: …Has tardado mucho…\nNo me hagas esperar…\pMe he sentido algo sola…$
-data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T3	{PLAYER} decided to go with Marley!$	¡{PLAYER} ha decidido ir con Sémola!$
-data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T4	Marley: …POKéMON shouldn’t be hurt…\nI’ll heal them…$	Sémola: …Los Pokémon no\ndeben sufrir… Los curaré…$
-data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T5	Marley: …You’re going back… Too bad…\nBye-bye…$	Sémola: …¿Vuelves\natrás? Qué pena… Adiós…$
-data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_EventScript_SNMarley_T6	Marley: …Oh! This is it. There’s a stone\ntablet ahead…\pI wanted to see the POKéMON that\nvisits it, that’s all…\p…I appreciate your escorting me…\p…Just a little…$	Sémola: …¡Ah! Es aquí. Más\nadelante hay una losa…\pSolo quería ver al\nPokémon que la visita…\p…Gracias por acompañarme…\p…Un poquito…$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MarleyMeets	…Hello. I'm Marley.\pI heard the battle outside. Your\nfriend lost, and he was smiling. I've\lbeen thinking about it ever since.$	…Hola. Soy Sémola.\pHe oído el combate de ahí fuera.\nTu amigo ha perdido y sonreía.\lLlevo un rato dándole vueltas.$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MarleyOffers	I'm good with caves.\nNot so much with conversations.\pI'll go ahead. If you need a rest, look\nfor me where the long corridor ends.$	Las cuevas se me dan bien.\nLas conversaciones, menos.\pIré por delante.\nSi necesitas un descanso, búscame\ldonde termina el pasillo largo.$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MarleyTired	Marley: Your Pokémon are tired,\nand they haven't complained.\pThey won't tell you. You have to look.$	Sémola: Tus Pokémon están\ncansados y no se han quejado.\pEllos no lo dirán. Hay que fijarse.$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MarleySlow	I don't say much.\nIt isn't that I have nothing to say.\pIt takes me a while to be sure.$	Hablo poco.\nNo es que no tenga nada que decir.\pEs que tardo en estar segura.$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MarleyLeague	Marley: The League is right outside.\pPeople ask me if I'm going to enter.\nI don't need to beat anyone up there.\lI only wanted to know\lif I could get this far.$	Sémola: Ahí fuera está la Liga.\pMe preguntan si voy a presentarme.\nNo necesito ganar a nadie ahí arriba.\lSolo quería saber si podía llegar.$
+data/maps/SinnohVictoryRoad_1F/scripts.inc::SinnohVictoryRoad_1F_Text_MarleyThanks	Thank you for not filling the silence.\p…I enjoyed it. A little.$	Gracias por no llenar el silencio.\p…Me ha gustado. Un poco.$
 data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ArthurDefeat	This defeat has the tang of my bitter\ntears…$	Esta derrota sabe\na lágrimas amargas…$
 data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ArthurIntro	I want my POKéMON to get a taste of\nthe sweetness that is victory.\pI can’t afford to lose this one!$	Quiero que mis Pokémon saboreen\nlas mieles del triunfo.\p¡No puedo permitirme perder!$
 data/maps/SinnohVictoryRoad_1F_Room2/scripts.inc::SinnohVictoryRoad_1F_Room2_Text_ArthurPost	I’m sorry, my POKéMON team…\pI promise, I’ll get better at this so\nyou can get a taste of victory!$	Lo siento, equipo…\p¡Os prometo que mejoraré para\nque saboreéis la victoria!$
@@ -2655,6 +2727,23 @@ data/maps/SolaceonTown_PokemonCenter_1F/scripts.inc::SolaceonTown_PokemonCenter_
 data/maps/StarkMountain/scripts.inc::StarkMountain_Text_DarienDefeat	Arrrgh! My POKéMON…$	¡Aaargh! Mis Pokémon…$
 data/maps/StarkMountain/scripts.inc::StarkMountain_Text_DarienIntro	My POKéMON and I seek only victory!$	¡Mis Pokémon y yo solo buscamos ganar!$
 data/maps/StarkMountain/scripts.inc::StarkMountain_Text_DarienPost	I failed my POKéMON! I wasn’t prepared\nenough to lead it!\pI don’t ever want my precious POKéMON\nto be humiliated again!$	¡He fallado a mi Pokémon!\n¡No sabía dirigirlo bien!\p¡No quiero que mi querido Pokémon\nvuelva a pasar esa vergüenza!$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_MaxieSmoke	Maxie watches the\nsmoke for a long while.$	Magno mira el humo un rato largo.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_MaxieAsleep	Maxie: I wanted to wake a volcano\nonce. Let me be the one who asks\lfor this one to stay asleep.$	Magno: Una vez quise despertar\nun volcán. Déjame ser yo quien\lpida que este siga dormido.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_ArchieComes	Archie: I'm coming with you.\nNobody should have to go back alone\lto the place where he was wrong.$	Aquiles: Voy contigo.\nNadie debería volver solo\lal sitio donde se equivocó.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_Spouse	{STR_VAR_1}: Everyone in the port\nknew where you were going except me.\lI've come to help you.\pI'm with you, eternally.$	{STR_VAR_1}: En el puerto todos\nsabían adónde ibas menos yo.\lVengo a ayudarte.\pEstoy contigo, eternamente.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_SpouseSinnoh	{STR_VAR_1}: You left the port\nbefore I could say a word.\lI've come to help you.\pI'm with you, eternally.$	{STR_VAR_1}: Te fuiste del puerto\nantes de que pudiera decirte nada.\lVengo a ayudarte.\pEstoy contigo, eternamente.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_BuckInside	Buck: I know the way down.\nI'll look for a path to the bottom.\pThere are two rooms before the heart\nof the mountain. Be careful in both.$	Bulgur: Conozco la bajada.\nBuscaré un paso hasta el fondo.\pHay dos salas antes del corazón de\nla montaña. Ten cuidado en las dos.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_ViewArchie	Archie: The volcano asleep and the\nsea calm. Who would have thought it.$	Aquiles: El volcán dormido y el mar\nen calma. Quién nos lo iba a decir.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_ViewMaxie	Maxie: They were always like that. We\nwere the ones who couldn't keep still.$	Magno: Siempre estuvieron así.\nLos que no sabíamos estarnos\lquietos éramos nosotros.$
+data/maps/StarkMountain/scripts.inc::StarkMountain_Text_ViewSpouse	{STR_VAR_1}: What a beautiful view,\nwith you beside me.\pLet's stay like this for a while,\nand then go home.$	{STR_VAR_1}: Qué\npreciosa vista a tu lado.\pQuedémonos un rato así,\ny luego a casa.$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_GuardClosed	Grunt: Stop right there.\nThe mountain is closed.\pWe don't know why.\nWe only know that it's closed.$	Recluta: Alto ahí.\nLa montaña está cerrada.\pNo sabemos por qué.\nSolo sabemos que está cerrada.$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_GuardUniform	Grunt: Wait, that's the leader of\nTeam Aqua. And without his uniform.$	Recluta: Espera, ese es el jefe\ndel Equipo Aqua. Y va sin uniforme.$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_ArchieUniform	Archie: I used to think that\nI needed one, too. It saved\lme from asking myself things.$	Aquiles: Yo también creía\nque me hacía falta uno.\lMe ahorraba hacerme preguntas.$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_Guard1Defeat	And now it's open?$	¿Y ahora está abierta?$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_Guard2Defeat	Nobody told us what to do if we lost.$	Nadie nos dijo qué\nhacer si perdíamos.$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_GuardAfter	Grunt: We get paid to watch a door.\nWe never asked what was behind it.$	Recluta: Nos pagan\npor vigilar una puerta.\lNunca preguntamos qué había detrás.$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_ArchieStays	Archie: I'll stay and watch the\nway out. If anyone runs down,\lthey'll run into me.\pCome back here if you need a rest.$	Aquiles: Me quedo guardando la salida.\nSi alguien baja corriendo,\lse encontrará conmigo.\pVuelve aquí si necesitas descansar.$
+data/maps/StarkMountain_Room1/scripts.inc::StarkMountain_Room1_Text_ArchieHeals	Archie: Sit down for a moment.\nThe mountain has been here\llonger than us, and it will wait.$	Aquiles: Siéntate un momento.\nLa montaña lleva aquí más\lque nosotros y sabrá esperar.$
 data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_AbelDefeat	You’re not a Trainer that can be taken\nlightly!$	¡Contigo no hay\nque confiarse!$
 data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_AbelIntro	The Trainers and POKéMON that gather\nhere aren’t pushovers.\pThey all have tricks up their sleeves!$	Los Entrenadores y Pokémon\nde aquí no son rivales fáciles.\p¡Todos tienen un as en la manga!$
 data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_AbelPost	The POKéMON you’ll meet here won’t\nmake it easy for you to move onward.$	Los Pokémon que verás aquí no\nte lo pondrán fácil para avanzar.$
@@ -2703,6 +2792,28 @@ data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_StefanP
 data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SterlingDefeat	There’s nothing wonderful about this!$	¡Esto no tiene nada de maravilloso!$
 data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SterlingIntro	I had a revelation this morning.\pI knew that I would have a wonderful\nencounter here today.$	Esta mañana tuve una revelación.\pSupe que hoy tendría un\nencuentro maravilloso aquí.$
 data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_Text_SterlingPost	Is my sense of premonition nothing to\nwrite home about?$	¿Será que mis presentimientos\nno son gran cosa?$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_ScientistDegrees	Scientist: Three degrees more\nevery hour. It's beautiful.\lNobody had ever measured it.$	Científico: Tres grados\nmás cada hora. Es precioso.\lNadie lo había medido nunca.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_MaxieKnows	Maxie: I had.\nAnd I know what comes next.$	Magno: Yo sí.\nY sé lo que viene después.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_Scientist1Defeat	I hadn't measured that.$	Eso no lo había medido.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_Scientist2Defeat	The data was good.\nI don't understand.$	Los datos eran buenos.\nNo lo entiendo.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_ScientistAfter	Scientist: We only took the\nmeasurements. What others did\lwith them wasn't our business.$	Científico: Nosotros solo medíamos.\nLo que hicieran otros con\lello no era cosa nuestra.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_MaxieAfter	Maxie: That's what my people\nused to say. And I was the one\lwho had taught them to say it.$	Magno: Eso decían los míos.\nY se lo había enseñado yo.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_MachineOff	Maxie turned off the machines,\none by one.$	Magno apagó las máquinas,\nuna por una.$
+data/maps/StarkMountain_Room2_West/scripts.inc::StarkMountain_Room2_West_Text_MaxieAhead	Maxie: The noise has stopped here,\nbut it's still going down below.\lThat's where Juan is.\pI'll go on and make sure that\nno more machines are running.$	Magno: Aquí ha parado el ruido,\npero abajo sigue. Allí está Juan.\pVoy por delante, a ver que no\nquede ninguna máquina encendida.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_BuckHeals	Buck: You made it. First,\nyour team. It's no use hurrying\lif they can't stand up.$	Bulgur: Has llegado. Primero,\ntu equipo. De nada sirve\lcorrer si no se tienen en pie.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_SpouseHeals	{STR_VAR_1}: Give me your team.\nAnd breathe for a moment,\lbecause you count too.$	{STR_VAR_1}: Dame a tu equipo.\nY respira un momento,\lque tú también cuentas.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_JuanBelieves	Juan: Óscar has doubts. Sara makes\njokes. Celia is thinking it over.\pSomebody has to believe to the end,\nor none of this will\lhave made any sense.$	Juan: Óscar duda. Sara se burla.\nCelia se lo está pensando.\pAlguien tiene que\ncreer hasta el final,\lo nada de esto habrá tenido sentido.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_BuckAsleep	Buck: Somebody is asleep in there.\nWaking him up won't prove you right.$	Bulgur: Ahí dentro duerme alguien.\nDespertarlo no te dará la razón.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_JuanDefeat	I did all the sums right.$	Hice bien todas las cuentas.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_GruntDefeat	It's too hot in here to go on.$	Hace demasiado calor para seguir.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_JuanCounting	Juan: I never asked myself\nwhat I was counting.$	Juan: Nunca me pregunté\nqué estaba contando.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_MaxieStopped	Maxie: I also thought that,\nif I stopped, everything before\lwould have been for nothing.\pIt already was, Juan. Stopping was\nthe first thing that was worth it.$	Magno: Yo también creí que, si paraba,\ntodo lo anterior habría sido en vano.\pYa lo era, Juan.\nParar fue lo primero que valió la pena.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_LookerArrest	Looker: Here at last. Stop!\nYOU'RE UNDER ARREST!$	Diego: Por fin llego.\n¡Alto! ¡QUEDAS DETENIDO!$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_JuanHands	Juan holds out his hands.\nHe doesn't resist.$	Juan tiende las manos sin resistirse.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_LookerOnTime	Looker: I've arrived on time.\nGive me a moment, I'm not used to it.$	Diego: He llegado a tiempo.\nConcededme un momento,\lno tengo costumbre.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_JuanWinters	Juan: What I said about\nthe winters was true.$	Juan: Lo de los inviernos era verdad.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_MaxieHelpThem	Maxie: Then, when you get out,\nhelp them get through them.$	Magno: Entonces, cuando salgas,\nayúdalos a pasarlos.$
+data/maps/StarkMountain_Room3/scripts.inc::StarkMountain_Room3_Text_HeatranSleeps	The mountain stops shaking.\nHeatran goes back to sleep.$	La montaña deja de temblar.\nHeatran vuelve a dormirse.$
 data/maps/SunyshoreCity/scripts.inc::SunyshoreCity_EventScript_SNFlint_T1	Yo! Fellow Trainer!\pYour POKéMON are secure inside their\nPOKé BALLS, but there’s no masking\pthat aura of serious toughness!\pOops, sorry, I should introduce myself.\pThe name’s Flint! I’m one of the\nPOKéMON League’s Elite Four!$	¡Eh, colega!\pTus Pokémon están dentro de\nsus Poké Balls, pero aun así\p¡se nota lo fuertes que son!\pPerdona, debería presentarme.\p¡Soy Fausto, del Alto\nMando de la Liga Pokémon!$
 data/maps/SunyshoreCity/scripts.inc::SunyshoreCity_EventScript_SNFlint_T2	I just had this idea. Maybe you can pull\nit off.\pIt’s about this town’s Gym Leader.\pHe’s really lost his enthusiasm lately\nbecause there’ve been so few good\pchallengers worth his time.\pHe’s been so bored, he spends all his\ntime renovating the Gym.\pAnd then the blackout happened… That\nsure didn’t help lift his mood.\pYou know where I’m going with this,\ndon’t you?\pI need you to give him a battle that’s\nso hot, it will reignite his\ppassion for battling.\pI’m counting on you, hotshot!$	Se me acaba de ocurrir algo.\nQuizá tú puedas ayudar.\pEs por el Líder de esta ciudad.\pHa perdido la ilusión porque\napenas recibe visitas de\privales a su altura.\pSe aburre tanto que pasa el\ndía reformando el Gimnasio.\pY luego llegó el apagón… Eso\nno le levantó los ánimos.\pYa ves por dónde\nvoy, ¿verdad?\pNecesito que le ofrezcas un combate\ntan intenso que reavive su\ppasión por combatir.\p¡Cuento contigo, fenómeno!$
 data/maps/SunyshoreCity/scripts.inc::SunyshoreCity_EventScript_SNFlint_T3	Flint: Yo! Hiya! He hasn’t come back\nyet.\pWhen he does, you know what you’ve\ngotta do.\pGive him a battle that’s so hot, it will\nreignite his passion for battling!\pI’m counting on you, hotshot!$	Fausto: ¡Hola! Todavía\nno ha vuelto.\pCuando vuelva, ya\nsabes lo que toca.\p¡Dale un combate que reavive\nsu pasión por luchar!\p¡Cuento contigo, fenómeno!$
@@ -3855,3 +3966,229 @@ data/scripts/sinnoh_ports.inc::SinnohPorts_Text_Sandgem	Sandgem Town$	Pueblo Are
 data/scripts/sinnoh_ports.inc::SinnohPorts_Text_Canalave	Canalave City$	Ciudad Canal$
 data/scripts/sinnoh_ports.inc::SinnohPorts_Text_Snowpoint	Snowpoint City$	Ciudad Puntaneva$
 data/maps/Route224/scripts.inc::Route224_Text_Flowers	The flowers sway in the breeze.\nA sweet scent fills the air.$	La brisa mece las flores.\nEl aire huele a miel.$
+src/data/story_progress/sinnoh.inc::sSinnohIsland.0	The Battle Zone	La Bahía Gresca
+src/data/story_progress/sinnoh.inc::sSinnohIsland.1	Barry told you about the island.	Israel te habló de la isla.
+src/data/story_progress/sinnoh.inc::sSinnohIsland.2	Get to know the island.\nCatch 30 species from Sinnoh.	Conoce la isla.\nAtrapa 30 especies de Sinnoh.
+src/data/story_progress/sinnoh.inc::sSinnohIsland.3	Fight Area\nTell Palmer at the pier	Puerto Gresca\nCuéntaselo a Jericor en el muelle
+src/data/story_progress/sinnoh.inc::sSinnohIsland.4	The ones you already have\ncount too.	Las que ya tienes también\ncuentan.
+src/data/story_progress/sinnoh.inc::sSinnohSandgem.0	An invitation	Una invitación
+src/data/story_progress/sinnoh.inc::sSinnohSandgem.1	Prof. Rowan has invited you.	El Prof. Serbal te ha invitado.
+src/data/story_progress/sinnoh.inc::sSinnohSandgem.2	Sail to Sandgem Town.	Navega hasta Pueblo Arena.
+src/data/story_progress/sinnoh.inc::sSinnohSandgem.3	Sandgem Town\nProf. Rowan's Lab	Pueblo Arena\nLaboratorio de Serbal
+src/data/story_progress/sinnoh.inc::sSinnohSandgem.4	The ferry leaves from\nthe Fight Area.	El barco sale de Puerto Gresca.
+src/data/story_progress/sinnoh.inc::sSinnohStarter.0	The three from Sinnoh	Los tres de Sinnoh
+src/data/story_progress/sinnoh.inc::sSinnohStarter.1	You met Lucas and Dawn.	Conociste a León y a Maya.
+src/data/story_progress/sinnoh.inc::sSinnohStarter.2	Choose a partner Pokémon.	Elige a tu compañero.
+src/data/story_progress/sinnoh.inc::sSinnohStarter.3	Sandgem Town\nProf. Rowan's Lab	Pueblo Arena\nLaboratorio de Serbal
+src/data/story_progress/sinnoh.inc::sSinnohStarter.4	Rowan is waiting\nfor your answer.	Serbal espera tu respuesta.
+src/data/story_progress/sinnoh.inc::sSinnohJubilife.0	Rowan's notebooks	Los cuadernos de Serbal
+src/data/story_progress/sinnoh.inc::sSinnohJubilife.1	You have a partner from Sinnoh.	Ya tienes un compañero de Sinnoh.
+src/data/story_progress/sinnoh.inc::sSinnohJubilife.2	Follow Rowan to Jubilife City.	Sigue a Serbal a Ciudad Jubileo.
+src/data/story_progress/sinnoh.inc::sSinnohJubilife.3	Jubilife City	Ciudad Jubileo
+src/data/story_progress/sinnoh.inc::sSinnohJubilife.4	He's taking his notebooks there.	Lleva allí sus cuadernos.
+src/data/story_progress/sinnoh.inc::sSinnohOreburgh.0	The road to the Gyms	El camino de los Gimnasios
+src/data/story_progress/sinnoh.inc::sSinnohOreburgh.1	You defended the notebooks.	Defendiste los cuadernos.
+src/data/story_progress/sinnoh.inc::sSinnohOreburgh.2	Leave Jubilife by the east.	Sal de Jubileo por el este.
+src/data/story_progress/sinnoh.inc::sSinnohOreburgh.3	Jubilife City, east exit\nBarry	Ciudad Jubileo, salida del este\nIsrael
+src/data/story_progress/sinnoh.inc::sSinnohOreburgh.4	Oreburgh City is that way.	Por ahí se va a Ciudad Pirita.
+src/data/story_progress/sinnoh.inc::sSinnohMine.0	Oreburgh City	Ciudad Pirita
+src/data/story_progress/sinnoh.inc::sSinnohMine.1	Barry has gone on ahead.	Israel se ha adelantado.
+src/data/story_progress/sinnoh.inc::sSinnohMine.2	Look for Roark in the mine.	Busca a Roco en la mina.
+src/data/story_progress/sinnoh.inc::sSinnohMine.3	Oreburgh Mine\nLower level	Mina Pirita\nPlanta inferior
+src/data/story_progress/sinnoh.inc::sSinnohMine.4	The Gym is closed without him.	Sin él, el Gimnasio está cerrado.
+src/data/story_progress/sinnoh.inc::sSinnohRoark.0	Oreburgh City	Ciudad Pirita
+src/data/story_progress/sinnoh.inc::sSinnohRoark.1	Roark is back from the mine.	Roco ha vuelto de la mina.
+src/data/story_progress/sinnoh.inc::sSinnohRoark.2	Challenge Roark.	Desafía a Roco.
+src/data/story_progress/sinnoh.inc::sSinnohRoark.3	Oreburgh City Gym	Gimnasio de Ciudad Pirita
+src/data/story_progress/sinnoh.inc::sSinnohRoark.4	Earn your first Badge here.	Gana tu primera Medalla.
+src/data/story_progress/sinnoh.inc::sSinnohFloaroma.0	The Valley Windworks	La central del valle
+src/data/story_progress/sinnoh.inc::sSinnohFloaroma.1	You defeated Roark.	Venciste a Roco.
+src/data/story_progress/sinnoh.inc::sSinnohFloaroma.2	Visit Floaroma Town.	Ve a Pueblo Aromaflor.
+src/data/story_progress/sinnoh.inc::sSinnohFloaroma.3	Floaroma Town\nNorth of Route 204	Pueblo Aromaflor\nAl norte de la Ruta 204
+src/data/story_progress/sinnoh.inc::sSinnohFloaroma.4	Someone needs your help there.	Alguien necesita ayuda allí.
+src/data/story_progress/sinnoh.inc::sSinnohKey.0	The Valley Windworks	La central del valle
+src/data/story_progress/sinnoh.inc::sSinnohKey.1	Team Rocket has locked itself in.	El Team Rocket se ha encerrado.
+src/data/story_progress/sinnoh.inc::sSinnohKey.2	Find the Windworks key.	Encuentra la llave de la central.
+src/data/story_progress/sinnoh.inc::sSinnohKey.3	Floaroma Meadow	Prado Aromaflor
+src/data/story_progress/sinnoh.inc::sSinnohKey.4	Archie is waiting at the door.	Aquiles espera en la puerta.
+src/data/story_progress/sinnoh.inc::sSinnohWindworks.0	The Valley Windworks	La central del valle
+src/data/story_progress/sinnoh.inc::sSinnohWindworks.1	You have the Windworks key.	Tienes la llave de la central.
+src/data/story_progress/sinnoh.inc::sSinnohWindworks.2	Enter the Windworks.	Entra en la central.
+src/data/story_progress/sinnoh.inc::sSinnohWindworks.3	Valley Windworks\nArchie	Valle Eólico\nAquiles
+src/data/story_progress/sinnoh.inc::sSinnohWindworks.4	Sara gives the orders inside.	Dentro manda Sara.
+src/data/story_progress/sinnoh.inc::sSinnohForest.0	Eterna Forest	El Bosque Vetusto
+src/data/story_progress/sinnoh.inc::sSinnohForest.1	The Windworks are free.	La central es libre.
+src/data/story_progress/sinnoh.inc::sSinnohForest.2	Cross Eterna Forest.	Cruza el Bosque Vetusto.
+src/data/story_progress/sinnoh.inc::sSinnohForest.3	Eterna Forest\nCheryl	Bosque Vetusto\nMalta
+src/data/story_progress/sinnoh.inc::sSinnohForest.4	Route 205 leads north.	La Ruta 205 lleva al norte.
+src/data/story_progress/sinnoh.inc::sSinnohGardenia.0	Eterna City	Ciudad Vetusta
+src/data/story_progress/sinnoh.inc::sSinnohGardenia.1	You left Eterna Forest.	Saliste del Bosque Vetusto.
+src/data/story_progress/sinnoh.inc::sSinnohGardenia.2	Challenge Gardenia.	Desafía a Gardenia.
+src/data/story_progress/sinnoh.inc::sSinnohGardenia.3	Eterna City Gym	Gimnasio de Ciudad Vetusta
+src/data/story_progress/sinnoh.inc::sSinnohGardenia.4	Earn the second Badge.	Gana la segunda Medalla.
+src/data/story_progress/sinnoh.inc::sSinnohBuilding.0	The building in Eterna	El edificio de Vetusta
+src/data/story_progress/sinnoh.inc::sSinnohBuilding.1	You defeated Gardenia.	Venciste a Gardenia.
+src/data/story_progress/sinnoh.inc::sSinnohBuilding.2	Meet Maxie at the back door.	Busca a Magno en la puerta.
+src/data/story_progress/sinnoh.inc::sSinnohBuilding.3	Eterna City\nTeam Rocket's building	Ciudad Vetusta\nEdificio del Team Rocket
+src/data/story_progress/sinnoh.inc::sSinnohBuilding.4	There are stolen Pokémon inside.	Dentro hay Pokémon robados.
+src/data/story_progress/sinnoh.inc::sSinnohCoronet.0	Across the mountain	Al otro lado del monte
+src/data/story_progress/sinnoh.inc::sSinnohCoronet.1	Celia fled from Eterna.	Celia huyó de Vetusta.
+src/data/story_progress/sinnoh.inc::sSinnohCoronet.2	Cross Mt. Coronet.	Cruza el Monte Corona.
+src/data/story_progress/sinnoh.inc::sSinnohCoronet.3	Mt. Coronet, from Route 207	Monte Corona, desde la Ruta 207
+src/data/story_progress/sinnoh.inc::sSinnohCoronet.4	Hearthome City is\non the other side.	Ciudad Corazón está\nal otro lado.
+src/data/story_progress/sinnoh.inc::sSinnohFantina.0	Hearthome City	Ciudad Corazón
+src/data/story_progress/sinnoh.inc::sSinnohFantina.1	You crossed Mt. Coronet.	Cruzaste el Monte Corona.
+src/data/story_progress/sinnoh.inc::sSinnohFantina.2	Challenge Fantina.	Desafía a Fantina.
+src/data/story_progress/sinnoh.inc::sSinnohFantina.3	Hearthome City Gym	Gimnasio de Ciudad Corazón
+src/data/story_progress/sinnoh.inc::sSinnohFantina.4	Earn the third Badge.	Gana la tercera Medalla.
+src/data/story_progress/sinnoh.inc::sSinnohMaylene.0	Veilstone City	Ciudad Rocavelo
+src/data/story_progress/sinnoh.inc::sSinnohMaylene.1	You have Fantina's Badge.	Tienes la Medalla de Fantina.
+src/data/story_progress/sinnoh.inc::sSinnohMaylene.2	Challenge Maylene.	Desafía a Brega.
+src/data/story_progress/sinnoh.inc::sSinnohMaylene.3	Veilstone City Gym	Gimnasio de Ciudad Rocavelo
+src/data/story_progress/sinnoh.inc::sSinnohMaylene.4	Earn the fourth Badge.	Gana la cuarta Medalla.
+src/data/story_progress/sinnoh.inc::sSinnohWarehouse.0	The warehouse	El almacén
+src/data/story_progress/sinnoh.inc::sSinnohWarehouse.1	You defeated Maylene.	Venciste a Brega.
+src/data/story_progress/sinnoh.inc::sSinnohWarehouse.2	Look into the warehouse.	Investiga el almacén.
+src/data/story_progress/sinnoh.inc::sSinnohWarehouse.3	Veilstone City\nTwo grunts by the door	Ciudad Rocavelo\nDos esbirros en la puerta
+src/data/story_progress/sinnoh.inc::sSinnohWarehouse.4	Lucas saw something odd there.	León vio algo raro allí.
+src/data/story_progress/sinnoh.inc::sSinnohWake.0	Pastoria City	Ciudad Pradera
+src/data/story_progress/sinnoh.inc::sSinnohWake.1	The warehouse is empty.	El almacén está vacío.
+src/data/story_progress/sinnoh.inc::sSinnohWake.2	Challenge Crasher Wake.	Desafía a Mananti.
+src/data/story_progress/sinnoh.inc::sSinnohWake.3	Pastoria City Gym	Gimnasio de Ciudad Pradera
+src/data/story_progress/sinnoh.inc::sSinnohWake.4	Earn the fifth Badge.	Gana la quinta Medalla.
+src/data/story_progress/sinnoh.inc::sSinnohMarsh.0	The Great Marsh	El Gran Pantano
+src/data/story_progress/sinnoh.inc::sSinnohMarsh.1	You defeated Crasher Wake.	Venciste a Mananti.
+src/data/story_progress/sinnoh.inc::sSinnohMarsh.2	Go to the Great Marsh gate.	Ve a la entrada del Pantano.
+src/data/story_progress/sinnoh.inc::sSinnohMarsh.3	Pastoria City\nBarry	Ciudad Pradera\nIsrael
+src/data/story_progress/sinnoh.inc::sSinnohMarsh.4	There's a grunt by the gate.	Hay un esbirro en la entrada.
+src/data/story_progress/sinnoh.inc::sSinnohChase.0	The grunt's trail	El rastro del esbirro
+src/data/story_progress/sinnoh.inc::sSinnohChase.1	The grunt got away from the marsh.	El esbirro huyó del pantano.
+src/data/story_progress/sinnoh.inc::sSinnohChase.2	Follow him to the lakefront.	Síguelo hasta la orilla.
+src/data/story_progress/sinnoh.inc::sSinnohChase.3	Valor Lakefront\nThen look for Cynthia	Orilla Valor\nDespués, busca a Cintia
+src/data/story_progress/sinnoh.inc::sSinnohChase.4	He ran along Route 213.	Huyó por la Ruta 213.
+src/data/story_progress/sinnoh.inc::sSinnohCelestic.0	Celestic Town	Pueblo Caelestis
+src/data/story_progress/sinnoh.inc::sSinnohCelestic.1	Cynthia gave you the medicine.	Cintia te dio la medicina.
+src/data/story_progress/sinnoh.inc::sSinnohCelestic.2	Clear the way on Route 210.	Abre el paso de la Ruta 210.
+src/data/story_progress/sinnoh.inc::sSinnohCelestic.3	Celestic Town\nAcross Route 210	Pueblo Caelestis\nAl otro lado de la Ruta 210
+src/data/story_progress/sinnoh.inc::sSinnohCelestic.4	Some Psyduck block the road.	Unos Psyduck cortan el camino.
+src/data/story_progress/sinnoh.inc::sSinnohCanalave.0	Canalave City	Ciudad Canal
+src/data/story_progress/sinnoh.inc::sSinnohCanalave.1	You know Team Rocket's trail.	Conoces el rastro del Team Rocket.
+src/data/story_progress/sinnoh.inc::sSinnohCanalave.2	Go to Canalave City.	Ve a Ciudad Canal.
+src/data/story_progress/sinnoh.inc::sSinnohCanalave.3	Canalave City bridge\nBarry	Puente de Ciudad Canal\nIsrael
+src/data/story_progress/sinnoh.inc::sSinnohCanalave.4	Go west from Jubilife City.	Al oeste de Ciudad Jubileo.
+src/data/story_progress/sinnoh.inc::sSinnohByron.0	Canalave City	Ciudad Canal
+src/data/story_progress/sinnoh.inc::sSinnohByron.1	You battled Barry on the bridge.	Combatiste con Israel.
+src/data/story_progress/sinnoh.inc::sSinnohByron.2	Challenge Byron.	Desafía a Acerón.
+src/data/story_progress/sinnoh.inc::sSinnohByron.3	Canalave City Gym	Gimnasio de Ciudad Canal
+src/data/story_progress/sinnoh.inc::sSinnohByron.4	Earn the sixth Badge.	Gana la sexta Medalla.
+src/data/story_progress/sinnoh.inc::sSinnohLibrary.0	The library	La biblioteca
+src/data/story_progress/sinnoh.inc::sSinnohLibrary.1	You have all the clues.	Tienes todas las pistas.
+src/data/story_progress/sinnoh.inc::sSinnohLibrary.2	Go to the Canalave library.	Ve a la biblioteca de Canal.
+src/data/story_progress/sinnoh.inc::sSinnohLibrary.3	Canalave City\nLibrary, third floor	Ciudad Canal\nBiblioteca, tercera planta
+src/data/story_progress/sinnoh.inc::sSinnohLibrary.4	Rowan wants everyone together.	Serbal quiere reuniros a todos.
+src/data/story_progress/sinnoh.inc::sSinnohValor.0	The three lakes	Los tres lagos
+src/data/story_progress/sinnoh.inc::sSinnohValor.1	Team Rocket holds the lakes.	El Team Rocket ocupa los lagos.
+src/data/story_progress/sinnoh.inc::sSinnohValor.2	Free Lake Valor.	Libera el Lago Valor.
+src/data/story_progress/sinnoh.inc::sSinnohValor.3	Lake Valor\nArchie	Lago Valor\nAquiles
+src/data/story_progress/sinnoh.inc::sSinnohValor.4	You can choose the order.	El orden lo eliges tú.
+src/data/story_progress/sinnoh.inc::sSinnohVerity.0	The three lakes	Los tres lagos
+src/data/story_progress/sinnoh.inc::sSinnohVerity.1	Lake Valor is free.	El Lago Valor es libre.
+src/data/story_progress/sinnoh.inc::sSinnohVerity.2	Free Lake Verity.	Libera el Lago Veraz.
+src/data/story_progress/sinnoh.inc::sSinnohVerity.3	Lake Verity\nLucas and Dawn	Lago Veraz\nLeón y Maya
+src/data/story_progress/sinnoh.inc::sSinnohVerity.4	You can choose the order.	El orden lo eliges tú.
+src/data/story_progress/sinnoh.inc::sSinnohAcuity.0	The three lakes	Los tres lagos
+src/data/story_progress/sinnoh.inc::sSinnohAcuity.1	Two lakes are free.	Hay dos lagos libres.
+src/data/story_progress/sinnoh.inc::sSinnohAcuity.2	Reach Lake Acuity.	Llega al Lago Agudeza.
+src/data/story_progress/sinnoh.inc::sSinnohAcuity.3	Lake Acuity\nBarry	Lago Agudeza\nIsrael
+src/data/story_progress/sinnoh.inc::sSinnohAcuity.4	He went there on his own.	Se fue allí solo.
+src/data/story_progress/sinnoh.inc::sSinnohHQKey.0	Team Rocket's HQ	La sede del Team Rocket
+src/data/story_progress/sinnoh.inc::sSinnohHQKey.1	The three lakes are free.	Los tres lagos son libres.
+src/data/story_progress/sinnoh.inc::sSinnohHQKey.2	Go to the HQ in Veilstone.	Ve a la sede de Rocavelo.
+src/data/story_progress/sinnoh.inc::sSinnohHQKey.3	Veilstone City\nIn front of the HQ	Ciudad Rocavelo\nDelante de la sede
+src/data/story_progress/sinnoh.inc::sSinnohHQKey.4	You need a way in.	Hace falta una forma de entrar.
+src/data/story_progress/sinnoh.inc::sSinnohOscar.0	Team Rocket's HQ	La sede del Team Rocket
+src/data/story_progress/sinnoh.inc::sSinnohOscar.1	You have the key to the HQ.	Tienes la llave de la sede.
+src/data/story_progress/sinnoh.inc::sSinnohOscar.2	Climb to Óscar's office.	Sube al despacho de Óscar.
+src/data/story_progress/sinnoh.inc::sSinnohOscar.3	Team Rocket's HQ\nTop floor	Sede del Team Rocket\nÚltima planta
+src/data/story_progress/sinnoh.inc::sSinnohOscar.4	Juan and Celia guard the stairs.	Juan y Celia vigilan la escalera.
+src/data/story_progress/sinnoh.inc::sSinnohAntenna.0	Team Rocket's HQ	La sede del Team Rocket
+src/data/story_progress/sinnoh.inc::sSinnohAntenna.1	Óscar has fled.	Óscar ha huido.
+src/data/story_progress/sinnoh.inc::sSinnohAntenna.2	Switch off the antenna.	Apaga la antena.
+src/data/story_progress/sinnoh.inc::sSinnohAntenna.3	Team Rocket's HQ\nControl room	Sede del Team Rocket\nSala de control
+src/data/story_progress/sinnoh.inc::sSinnohAntenna.4	The Pokémon are still locked up.	Los Pokémon siguen encerrados.
+src/data/story_progress/sinnoh.inc::sSinnohCandice.0	Snowpoint City	Ciudad Puntaneva
+src/data/story_progress/sinnoh.inc::sSinnohCandice.1	You still need Candice's Badge.	Te falta la Medalla de Inverna.
+src/data/story_progress/sinnoh.inc::sSinnohCandice.2	Challenge Candice.	Desafía a Inverna.
+src/data/story_progress/sinnoh.inc::sSinnohCandice.3	Snowpoint City Gym	Gimnasio de Ciudad Puntaneva
+src/data/story_progress/sinnoh.inc::sSinnohCandice.4	The League asks for eight Badges.	La Liga pide ocho Medallas.
+src/data/story_progress/sinnoh.inc::sSinnohLighthouse.0	Sunyshore City	Ciudad Marina
+src/data/story_progress/sinnoh.inc::sSinnohLighthouse.1	The antenna is off.	La antena está apagada.
+src/data/story_progress/sinnoh.inc::sSinnohLighthouse.2	Look for the Leader, Volkner.	Busca al Líder, Lectro.
+src/data/story_progress/sinnoh.inc::sSinnohLighthouse.3	Sunyshore City\nVista Lighthouse	Ciudad Marina\nFaro Visión
+src/data/story_progress/sinnoh.inc::sSinnohLighthouse.4	The Gym is closed without him.	Sin él, el Gimnasio está cerrado.
+src/data/story_progress/sinnoh.inc::sSinnohVolkner.0	Sunyshore City	Ciudad Marina
+src/data/story_progress/sinnoh.inc::sSinnohVolkner.1	Volkner is back in his Gym.	Lectro ha vuelto al Gimnasio.
+src/data/story_progress/sinnoh.inc::sSinnohVolkner.2	Challenge Volkner.	Desafía a Lectro.
+src/data/story_progress/sinnoh.inc::sSinnohVolkner.3	Sunyshore City Gym	Gimnasio de Ciudad Marina
+src/data/story_progress/sinnoh.inc::sSinnohVolkner.4	Earn the eighth Badge.	Gana la octava Medalla.
+src/data/story_progress/sinnoh.inc::sSinnohLeagueBarry.0	The road to the League	El camino a la Liga
+src/data/story_progress/sinnoh.inc::sSinnohLeagueBarry.1	You have the eight Badges.	Tienes las ocho Medallas.
+src/data/story_progress/sinnoh.inc::sSinnohLeagueBarry.2	Go to the Pokémon League.	Ve a la Liga Pokémon.
+src/data/story_progress/sinnoh.inc::sSinnohLeagueBarry.3	Victory Road entrance\nBarry	Entrada de la Calle Victoria\nIsrael
+src/data/story_progress/sinnoh.inc::sSinnohLeagueBarry.4	Cross the sea on Route 223.	Cruza el mar por la Ruta 223.
+src/data/story_progress/sinnoh.inc::sSinnohRoad.0	Victory Road	La Calle Victoria
+src/data/story_progress/sinnoh.inc::sSinnohRoad.1	Barry stepped aside.	Israel te cedió el paso.
+src/data/story_progress/sinnoh.inc::sSinnohRoad.2	Cross Victory Road.	Cruza la Calle Victoria.
+src/data/story_progress/sinnoh.inc::sSinnohRoad.3	Victory Road\nMarley	Calle Victoria\nSémola
+src/data/story_progress/sinnoh.inc::sSinnohRoad.4	The League is at the way out.	La Liga está a la salida.
+src/data/story_progress/sinnoh.inc::sSinnohElite.0	The Pokémon League	La Liga Pokémon
+src/data/story_progress/sinnoh.inc::sSinnohElite.1	You crossed Victory Road.	Cruzaste la Calle Victoria.
+src/data/story_progress/sinnoh.inc::sSinnohElite.2	Defeat the Elite Four.	Vence al Alto Mando.
+src/data/story_progress/sinnoh.inc::sSinnohElite.3	Pokémon League	Liga Pokémon
+src/data/story_progress/sinnoh.inc::sSinnohElite.4	Cynthia is waiting at the end.	Cintia espera al final.
+src/data/story_progress/sinnoh.inc::sSinnohCynthia.0	The Pokémon League	La Liga Pokémon
+src/data/story_progress/sinnoh.inc::sSinnohCynthia.1	You defeated the Elite Four.	Venciste al Alto Mando.
+src/data/story_progress/sinnoh.inc::sSinnohCynthia.2	Challenge Cynthia.	Desafía a Cintia.
+src/data/story_progress/sinnoh.inc::sSinnohCynthia.3	Pokémon League\nThe Champion's room	Liga Pokémon\nSala de la Campeona
+src/data/story_progress/sinnoh.inc::sSinnohCynthia.4	If you lose, you start over.	Si pierdes, se empieza de nuevo.
+src/data/story_progress/sinnoh.inc::sSinnohParty.0	Palmer's party	La fiesta de Jericor
+src/data/story_progress/sinnoh.inc::sSinnohParty.1	You are Sinnoh's Champion.	Has ganado la Liga de Sinnoh.
+src/data/story_progress/sinnoh.inc::sSinnohParty.2	Go to the Fight Area.	Ve a Puerto Gresca.
+src/data/story_progress/sinnoh.inc::sSinnohParty.3	Fight Area\nEverybody is there	Puerto Gresca\nEstán todos allí
+src/data/story_progress/sinnoh.inc::sSinnohParty.4	Palmer won't open without you.	Jericor no abre sin ti.
+src/data/story_progress/sinnoh.inc::sSinnohStark.0	Stark Mountain	La Montaña Dura
+src/data/story_progress/sinnoh.inc::sSinnohStark.1	Buck brought news of smoke.	Bulgur trajo noticias del humo.
+src/data/story_progress/sinnoh.inc::sSinnohStark.2	Climb Stark Mountain.	Sube a la Montaña Dura.
+src/data/story_progress/sinnoh.inc::sSinnohStark.3	Stark Mountain entrance\nMaxie, Archie and Buck	Entrada de la Montaña Dura\nMagno, Aquiles y Bulgur
+src/data/story_progress/sinnoh.inc::sSinnohStark.4	Go up Route 227.	Sube por la Ruta 227.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom1.0	Stark Mountain	La Montaña Dura
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom1.1	You all agreed on a plan.	Ya tenéis un plan.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom1.2	Enter Stark Mountain.	Entra en la Montaña Dura.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom1.3	Stark Mountain, first room\nArchie	Montaña Dura, primera sala\nAquiles
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom1.4	Two guards block the way.	Dos guardias cierran el paso.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom2.0	Stark Mountain	La Montaña Dura
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom2.1	Archie holds the entrance.	Aquiles guarda la entrada.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom2.2	Find the heaters.	Encuentra los calentadores.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom2.3	Stark Mountain, second room\nMaxie	Montaña Dura, segunda sala\nMagno
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom2.4	They are waking the volcano.	Están despertando el volcán.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom3.0	Stark Mountain	La Montaña Dura
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom3.1	The heaters are off.	Los calentadores están apagados.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom3.2	Go down to the last room.	Baja a la última sala.
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom3.3	Stark Mountain, last room\nJuan	Montaña Dura, última sala\nJuan
+src/data/story_progress/sinnoh.inc::sSinnohStarkRoom3.4	He wants another antenna.	Quiere otra antena.
+src/data/story_progress/sinnoh.inc::sSinnohComplete.0	Sinnoh is calm	Sinnoh en calma
+src/data/story_progress/sinnoh.inc::sSinnohComplete.1	The mountain sleeps again.	La montaña vuelve a dormir.
+src/data/story_progress/sinnoh.inc::sSinnohComplete.2	Explore Sinnoh freely.	Recorre Sinnoh con libertad.
+src/data/story_progress/sinnoh.inc::sSinnohComplete.3	Anywhere in Sinnoh	Cualquier lugar de Sinnoh
+src/data/story_progress/sinnoh.inc::sSinnohComplete.4	The main story here is over.	La historia principal terminó.
+src/story_progress.c::sSinnohNotStarted.0	Not started	Sin empezar
+src/story_progress.c::sSinnohNotStarted.1	Sinnoh comes after Hoenn.	Sinnoh viene después de Hoenn.
+src/story_progress.c::sSinnohNotStarted.2	Win the Hoenn League.	Gana la Liga de Hoenn.
+src/story_progress.c::sSinnohNotStarted.3	Then visit the Battle Frontier.	Después, ve al Frente de Batalla.
+src/story_progress.c::sSinnohNotStarted.4	Its Battle Tower is well known\nin Sinnoh.	En Sinnoh conocen bien\nsu Torre Batalla.
+src/story_progress.c::sSinnohReady.0	Not started	Sin empezar
+src/story_progress.c::sSinnohReady.1	Somebody from Sinnoh is about.	Ha llegado alguien de Sinnoh.
+src/story_progress.c::sSinnohReady.2	Visit the Battle Tower.	Ve a la Torre Batalla.
+src/story_progress.c::sSinnohReady.3	Battle Frontier\nBarry	Frente de Batalla\nIsrael
+src/story_progress.c::sSinnohReady.4	Win there, or talk to him\noutside.	Gana combates allí, o habla\ncon él fuera.
+src/story_progress_menu.c::sSinnoh	Sinnoh	Sinnoh

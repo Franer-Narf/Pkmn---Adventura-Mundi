@@ -35945,3 +35945,413 @@ Level: 45
 
 Persian
 Level: 46
+
+=== TRAINER_SINNOH_BARRY_LEAGUE_TURTWIG ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Staraptor
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Heracross
+Level: 55
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
+
+Snorlax
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Floatzel
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Ice Fang
+- Crunch
+- Aqua Jet
+
+Rapidash
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flare Blitz
+- Megahorn
+- Bounce
+- Will-O-Wisp
+
+Torterra @ Sitrus Berry
+Level: 57
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Wood Hammer
+- Earthquake
+- Stone Edge
+- Crunch
+
+=== TRAINER_SINNOH_BARRY_LEAGUE_CHIMCHAR ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Staraptor
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Heracross
+Level: 55
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
+
+Snorlax
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Floatzel
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Ice Fang
+- Crunch
+- Aqua Jet
+
+Roserade
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Stun Spore
+
+Infernape @ Sitrus Berry
+Level: 57
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flare Blitz
+- Close Combat
+- Thunder Punch
+- Mach Punch
+
+=== TRAINER_SINNOH_BARRY_LEAGUE_PIPLUP ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Staraptor
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Heracross
+Level: 55
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Megahorn
+- Close Combat
+- Stone Edge
+- Night Slash
+
+Snorlax
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Body Slam
+- Crunch
+- Earthquake
+- Rest
+
+Rapidash
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flare Blitz
+- Megahorn
+- Bounce
+- Will-O-Wisp
+
+Roserade
+Level: 54
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Energy Ball
+- Sludge Bomb
+- Shadow Ball
+- Stun Spore
+
+Empoleon @ Sitrus Berry
+Level: 57
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Aqua Jet
+
+=== TRAINER_SINNOH_CYNTHIA ===
+Name: CYNTHIA
+Class: TRAINER_CLASS_CHAMPION_SINNOH
+Pic: TRAINER_PIC_COOLTRAINER_F_FRLG
+Gender: Female
+Music: Elite Four
+Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
+Double Battle: No
+AI: Smart Trainer
+
+Spiritomb
+Level: 58
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dark Pulse
+- Psychic
+- Silver Wind
+- Shadow Ball
+
+Roserade
+Level: 58
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Energy Ball
+- Sludge Bomb
+- Toxic
+- Extrasensory
+
+Togekiss
+Level: 60
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Air Slash
+- Aura Sphere
+- Water Pulse
+- Shock Wave
+
+Lucario
+Level: 60
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Aura Sphere
+- Extreme Speed
+- Shadow Ball
+- Stone Edge
+
+Milotic
+Level: 58
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Surf
+- Ice Beam
+- Mirror Coat
+- Dragon Pulse
+
+Garchomp @ Sitrus Berry
+Level: 62
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dragon Rush
+- Earthquake
+- Flamethrower
+- Giga Impact
+
+=== TRAINER_SINNOH_CYNTHIA_REMATCH ===
+Name: CYNTHIA
+Class: TRAINER_CLASS_CHAMPION_SINNOH
+Pic: TRAINER_PIC_COOLTRAINER_F_FRLG
+Gender: Female
+Music: Elite Four
+Items: ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE / ITEM_FULL_RESTORE
+Double Battle: No
+AI: Smart Trainer
+
+Spiritomb
+Level: 74
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dark Pulse
+- Psychic
+- Silver Wind
+- Shadow Ball
+
+Roserade
+Level: 74
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Energy Ball
+- Sludge Bomb
+- Toxic
+- Extrasensory
+
+Togekiss
+Level: 76
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Air Slash
+- Aura Sphere
+- Water Pulse
+- Shock Wave
+
+Lucario
+Level: 76
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Aura Sphere
+- Extreme Speed
+- Shadow Ball
+- Stone Edge
+
+Milotic
+Level: 74
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Surf
+- Ice Beam
+- Mirror Coat
+- Dragon Pulse
+
+Garchomp @ Sitrus Berry
+Level: 78
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Dragon Rush
+- Earthquake
+- Flamethrower
+- Giga Impact
+
+=== TRAINER_SINNOH_ROCKET_STARK_1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Houndoom
+Level: 55
+
+Golbat
+Level: 55
+
+Muk
+Level: 56
+
+=== TRAINER_SINNOH_ROCKET_STARK_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Toxicroak
+Level: 55
+
+Skuntank
+Level: 56
+
+Purugly
+Level: 55
+
+=== TRAINER_SINNOH_ROCKET_SCIENTIST_1 ===
+Name: WALTER
+Class: TRAINER_CLASS_SCIENTIST_FRLG
+Pic: TRAINER_PIC_SCIENTIST_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Magnezone
+Level: 57
+
+Electrode
+Level: 56
+
+Porygon2
+Level: 57
+
+=== TRAINER_SINNOH_ROCKET_SCIENTIST_2 ===
+Name: OTTO
+Class: TRAINER_CLASS_SCIENTIST_FRLG
+Pic: TRAINER_PIC_SCIENTIST_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Weezing
+Level: 56
+
+Bronzong
+Level: 57
+
+Rhydon
+Level: 57
+
+=== TRAINER_SINNOH_ROCKET_JUAN_STARK ===
+Name: JUAN
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_JUAN
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Alakazam
+Level: 60
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Psychic
+- Shadow Ball
+- Focus Blast
+- Recover
+
+Magnezone
+Level: 60
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Thunderbolt
+- Flash Cannon
+- Mirror Coat
+- Thunder Wave
+
+Toxicroak @ Sitrus Berry
+Level: 62
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Poison Jab
+- Drain Punch
+- Sucker Punch
+- Ice Punch
+
+=== TRAINER_SINNOH_ROCKET_STARK_3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Crobat
+Level: 58
+
+Houndoom
+Level: 58
+
+Honchkrow
+Level: 59

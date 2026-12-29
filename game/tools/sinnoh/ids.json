@@ -3899,6 +3899,38 @@
     "FLAG_SN_HQ_MASTER_BALL": {
       "name": "FLAG_SINNOH_HQ_MASTER_BALL",
       "id": 985
+    },
+    "FLAG_SN_LEAGUE_BARRY_DONE": {
+      "name": "FLAG_SINNOH_LEAGUE_BARRY_DONE",
+      "id": 986
+    },
+    "FLAG_SN_MARLEY_HEALED": {
+      "name": "FLAG_SINNOH_MARLEY_HEALED",
+      "id": 987
+    },
+    "FLAG_SN_HIDE_FA_PARTY": {
+      "name": "FLAG_SINNOH_HIDE_FA_PARTY",
+      "id": 988
+    },
+    "FLAG_SN_HIDE_FA_NEIGHBORS": {
+      "name": "FLAG_SINNOH_HIDE_FA_NEIGHBORS",
+      "id": 989
+    },
+    "FLAG_SN_HIDE_STARK_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_STARK_TEAM",
+      "id": 990
+    },
+    "FLAG_SN_HIDE_STARK_SPOUSE": {
+      "name": "FLAG_SINNOH_HIDE_STARK_SPOUSE",
+      "id": 991
+    },
+    "FLAG_SN_HIDE_STARK_ROCKETS": {
+      "name": "FLAG_SINNOH_HIDE_STARK_ROCKETS",
+      "id": 992
+    },
+    "FLAG_SN_HIDE_STARK_LOOKER": {
+      "name": "FLAG_SINNOH_HIDE_STARK_LOOKER",
+      "id": 993
     }
   },
   "vars": {
@@ -6119,6 +6151,50 @@
     "TRAINER_ROCKET_OSCAR": {
       "name": "TRAINER_SINNOH_ROCKET_OSCAR",
       "id": 501
+    },
+    "TRAINER_BARRY_LEAGUE_CHIMCHAR": {
+      "name": "TRAINER_SINNOH_BARRY_LEAGUE_CHIMCHAR",
+      "id": 503
+    },
+    "TRAINER_BARRY_LEAGUE_PIPLUP": {
+      "name": "TRAINER_SINNOH_BARRY_LEAGUE_PIPLUP",
+      "id": 504
+    },
+    "TRAINER_BARRY_LEAGUE_TURTWIG": {
+      "name": "TRAINER_SINNOH_BARRY_LEAGUE_TURTWIG",
+      "id": 502
+    },
+    "TRAINER_CYNTHIA": {
+      "name": "TRAINER_SINNOH_CYNTHIA",
+      "id": 505
+    },
+    "TRAINER_CYNTHIA_REMATCH": {
+      "name": "TRAINER_SINNOH_CYNTHIA_REMATCH",
+      "id": 506
+    },
+    "TRAINER_ROCKET_STARK_1": {
+      "name": "TRAINER_SINNOH_ROCKET_STARK_1",
+      "id": 507
+    },
+    "TRAINER_ROCKET_STARK_2": {
+      "name": "TRAINER_SINNOH_ROCKET_STARK_2",
+      "id": 508
+    },
+    "TRAINER_ROCKET_SCIENTIST_1": {
+      "name": "TRAINER_SINNOH_ROCKET_SCIENTIST_1",
+      "id": 509
+    },
+    "TRAINER_ROCKET_SCIENTIST_2": {
+      "name": "TRAINER_SINNOH_ROCKET_SCIENTIST_2",
+      "id": 510
+    },
+    "TRAINER_ROCKET_JUAN_STARK": {
+      "name": "TRAINER_SINNOH_ROCKET_JUAN_STARK",
+      "id": 511
+    },
+    "TRAINER_ROCKET_STARK_3": {
+      "name": "TRAINER_SINNOH_ROCKET_STARK_3",
+      "id": 512
     }
   },
   "berry_trees": {

@@ -82,7 +82,8 @@ static bool32 IsBlocked(struct ObjectEvent *mover, s16 x, s16 y)
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
     {
         struct ObjectEvent *o = &gObjectEvents[i];
-        if (!o->active || o == mover || o->invisible)
+        // El Pokémon que sigue al jugador vuelve a su Poké Ball en cuanto alguien se mueve en una escena.
+        if (!o->active || o == mover || o->invisible || o->localId == OBJ_EVENT_ID_FOLLOWER)
             continue;
         if ((o->currentCoords.x == x && o->currentCoords.y == y)
          || (o->previousCoords.x == x && o->previousCoords.y == y && o->singleMovementActive))

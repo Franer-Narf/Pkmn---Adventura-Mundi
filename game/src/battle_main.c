@@ -470,6 +470,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_SKIER] =                { _("SKIER"), 8 },
     [TRAINER_CLASS_WORKER] =               { _("WORKER"), 10, BALL_HEAVY },
     [TRAINER_CLASS_MAID] =                 { _("MAID"), 10 },
+    [TRAINER_CLASS_CHAMPION_SINNOH] =      { _("CHAMPION"), 50, BALL_ULTRA }, // A woman: Spanish needs its own word.
 };
 
 static const u8 sTrainerClassNameFemale[] = _("{PKMN} TRAINER");
@@ -5476,6 +5477,7 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_ELITE_FOUR:
         case TRAINER_CLASS_CHAMPION:
         case TRAINER_CLASS_CHAMPION_JOHTO:
+        case TRAINER_CLASS_CHAMPION_SINNOH:
         case TRAINER_CLASS_ELITE_FOUR_JOHTO:
         case TRAINER_CLASS_ELITE_FOUR_FRLG:
         case TRAINER_CLASS_CHAMPION_FRLG:

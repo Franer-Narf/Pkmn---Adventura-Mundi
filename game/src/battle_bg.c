@@ -1092,7 +1092,7 @@ static u8 GetBattleEnvironmentOverride(void)
         u32 trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
         if (trainerClass == TRAINER_CLASS_LEADER || trainerClass == TRAINER_CLASS_LEADER_JOHTO || trainerClass == TRAINER_CLASS_LEADER_FRLG)
             return BATTLE_ENVIRONMENT_LEADER;
-        else if (trainerClass == TRAINER_CLASS_CHAMPION || trainerClass == TRAINER_CLASS_CHAMPION_JOHTO || trainerClass == TRAINER_CLASS_CHAMPION_FRLG)
+        else if (trainerClass == TRAINER_CLASS_CHAMPION || trainerClass == TRAINER_CLASS_CHAMPION_JOHTO || trainerClass == TRAINER_CLASS_CHAMPION_SINNOH || trainerClass == TRAINER_CLASS_CHAMPION_FRLG)
             return BATTLE_ENVIRONMENT_CHAMPION;
     }
 

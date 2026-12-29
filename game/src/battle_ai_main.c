@@ -266,6 +266,7 @@ u32 GetTrainerClassBestMoveChance(enum TrainerClassID trainerClass, u64 aiFlags)
     case TRAINER_CLASS_CHAMPION:
     case TRAINER_CLASS_CHAMPION_FRLG:
     case TRAINER_CLASS_CHAMPION_JOHTO:
+    case TRAINER_CLASS_CHAMPION_SINNOH:
         return 100;
     case TRAINER_CLASS_LEADER:
     case TRAINER_CLASS_LEADER_FRLG:

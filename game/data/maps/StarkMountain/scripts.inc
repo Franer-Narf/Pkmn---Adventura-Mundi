@@ -1,6 +1,120 @@
 StarkMountain_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, StarkMountain_OnTransitionSN
+	map_script MAP_SCRIPT_ON_TRANSITION, StarkMountain_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, StarkMountain_OnFrame
 	.byte 0
+
+StarkMountain_OnTransition:
+	setflag FLAG_SINNOH_HIDE_STARK_TEAM
+	setflag FLAG_SINNOH_HIDE_STARK_SPOUSE
+	call_if_eq VAR_SINNOH_STORY, 35, StarkMountain_EventScript_PlaceEntrance
+	call_if_eq VAR_SINNOH_STORY, 39, StarkMountain_EventScript_PlaceView
+	end
+
+StarkMountain_EventScript_PlaceEntrance:
+	clearflag FLAG_SINNOH_HIDE_STARK_TEAM
+	setvar VAR_TEMP_1, 1
+	return
+
+@ Everyone comes out of the mountain and looks at the sea.
+StarkMountain_EventScript_PlaceView:
+	clearflag FLAG_SINNOH_HIDE_STARK_TEAM
+	setobjectmovementtype LOCALID_STARK_MAXIE, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_STARK_ARCHIE, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_STARK_BUCK, MOVEMENT_TYPE_FACE_DOWN
+	callnative Companion_ScrGetSpouse
+	goto_if_eq VAR_RESULT, 0, Common_EventScript_NopReturn
+	setobjectxyperm LOCALID_STARK_SPOUSE, 16, 8
+	setobjectmovementtype LOCALID_STARK_SPOUSE, MOVEMENT_TYPE_FACE_DOWN
+	clearflag FLAG_SINNOH_HIDE_STARK_SPOUSE
+	return
+
+StarkMountain_OnFrame:
+	map_script_2 VAR_SINNOH_STORY, 39, StarkMountain_EventScript_View
+	.2byte 0
+
+@ MAXIE has seen a mountain smoke like this one before. The spouse, if any, catches up from behind.
+StarkMountain_EventScript_Entrance::
+	lockall
+	setvar VAR_TEMP_1, 2
+	msgbox StarkMountain_Text_MaxieSmoke, MSGBOX_DEFAULT
+	applymovement LOCALID_STARK_MAXIE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox StarkMountain_Text_MaxieAsleep, MSGBOX_DEFAULT
+	msgbox StarkMountain_Text_ArchieComes, MSGBOX_DEFAULT
+	closemessage
+	callnative Companion_ScrGetSpouse
+	call_if_ne VAR_RESULT, 0, StarkMountain_EventScript_SpouseArrives
+	msgbox StarkMountain_Text_BuckInside, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SINNOH_STORY, 36
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_STARK_MAXIE
+	removeobject LOCALID_STARK_ARCHIE
+	removeobject LOCALID_STARK_BUCK
+	removeobject LOCALID_STARK_SPOUSE
+	playse SE_EXIT
+	waitse
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
+
+StarkMountain_EventScript_SpouseArrives:
+	copyvar VAR_0x8009, VAR_RESULT
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_lt VAR_0x8004, 12, StarkMountain_EventScript_SpouseFromTheLeft
+	clearflag FLAG_SINNOH_HIDE_STARK_SPOUSE
+	addobject LOCALID_STARK_SPOUSE
+	sn_walktoplayer LOCALID_STARK_SPOUSE, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_STARK_SPOUSE
+	waitmovement 0
+	call_if_eq VAR_0x8009, 1, StarkMountain_EventScript_SpouseLine
+	call_if_eq VAR_0x8009, 2, StarkMountain_EventScript_SpouseLineSinnoh
+	closemessage
+	return
+
+StarkMountain_EventScript_SpouseFromTheLeft:
+	setobjectxyperm LOCALID_STARK_SPOUSE, 6, 13
+	return
+
+StarkMountain_EventScript_SpouseLine:
+	msgbox StarkMountain_Text_Spouse, MSGBOX_DEFAULT
+	return
+
+@ PROF. ROWAN's assistants were at the party.
+StarkMountain_EventScript_SpouseLineSinnoh:
+	msgbox StarkMountain_Text_SpouseSinnoh, MSGBOX_DEFAULT
+	return
+
+StarkMountain_EventScript_View::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	delay 60
+	msgbox StarkMountain_Text_ViewArchie, MSGBOX_DEFAULT
+	msgbox StarkMountain_Text_ViewMaxie, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_STARK_MAXIE
+	removeobject LOCALID_STARK_ARCHIE
+	removeobject LOCALID_STARK_BUCK
+	fadescreenswapbuffers FADE_FROM_BLACK
+	callnative Companion_ScrGetSpouse
+	call_if_ne VAR_RESULT, 0, StarkMountain_EventScript_ViewTogether
+	setvar VAR_SINNOH_STORY, 40
+	releaseall
+	end
+
+StarkMountain_EventScript_ViewTogether:
+	msgbox StarkMountain_Text_ViewSpouse, MSGBOX_DEFAULT
+	closemessage
+	delay 90
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_STARK_SPOUSE
+	delay 30
+	fadescreenswapbuffers FADE_FROM_BLACK
+	return
 
 StarkMountain_EventScript_Darien::
 	trainerbattle_single TRAINER_SINNOH_FERNANDO_1, StarkMountain_Text_DarienIntro, StarkMountain_Text_DarienDefeat
@@ -19,135 +133,48 @@ StarkMountain_Text_DarienPost:
 	.string "I don’t ever want my precious POKéMON\n"
 	.string "to be humiliated again!$"
 
-StarkMountain_OnTransitionSN:
-	call StarkMountain_EventScript_SNVis_STARK_FAREWELL
-	end
+StarkMountain_Text_MaxieSmoke:
+	.string "Maxie watches the\n"
+	.string "smoke for a long while.$"
 
-StarkMountain_EventScript_SNVis_STARK_FAREWELL:
-	setflag FLAG_SINNOH_HIDE_STARK_FAREWELL
-	goto_if_unset FLAG_SINNOH_STARK_R3_DONE, StarkMountain_EventScript_SNVis_STARK_FAREWELL_End
-	goto_if_set FLAG_SINNOH_STARK_FAREWELL, StarkMountain_EventScript_SNVis_STARK_FAREWELL_End
-	clearflag FLAG_SINNOH_HIDE_STARK_FAREWELL
-StarkMountain_EventScript_SNVis_STARK_FAREWELL_End:
-	return
+StarkMountain_Text_MaxieAsleep:
+	.string "Maxie: I wanted to wake a volcano\n"
+	.string "once. Let me be the one who asks\l"
+	.string "for this one to stay asleep.$"
 
-StarkMountain_EventScript_SNFarewell::
-	setvar VAR_TEMP_E, 1
-	goto_if_set FLAG_SINNOH_HIDE_STARK_FAREWELL, StarkMountain_EventScript_SNFarewell_End
-	lockall
-	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	msgbox StarkMountain_EventScript_SNFarewell_T1, MSGBOX_DEFAULT
-	closemessage
-	delay 15
-	msgbox StarkMountain_EventScript_SNFarewell_T2, MSGBOX_DEFAULT
-	applymovement LOCALID_SN_STARK_BUCK, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox StarkMountain_EventScript_SNFarewell_T3, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SN_STARK_BUCK, StarkMountain_EventScript_SNFarewell_BuckIn
-	waitmovement 0
-	playse SE_EXIT
-	removeobject LOCALID_SN_STARK_BUCK
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_LOOKER, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox StarkMountain_EventScript_SNFarewell_T4, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	addobject LOCALID_SN_STARK_BUCK
-	applymovement LOCALID_SN_STARK_BUCK, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox StarkMountain_EventScript_SNFarewell_T5, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SN_STARK_BUCK, StarkMountain_EventScript_SNFarewell_BuckOut
-	waitmovement 0
-	removeobject LOCALID_SN_STARK_BUCK
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_LOOKER, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox StarkMountain_EventScript_SNFarewell_T6, MSGBOX_DEFAULT
-	closemessage
-	fadescreen FADE_TO_BLACK
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_STARK_LOOKER
-	setflag FLAG_SINNOH_HIDE_STARK_FAREWELL
-	setflag FLAG_SINNOH_STARK_FAREWELL
-	fadescreen FADE_FROM_BLACK
-	releaseall
-StarkMountain_EventScript_SNFarewell_End:
-	end
+StarkMountain_Text_ArchieComes:
+	.string "Archie: I'm coming with you.\n"
+	.string "Nobody should have to go back alone\l"
+	.string "to the place where he was wrong.$"
 
-StarkMountain_EventScript_SNFarewell_BuckIn:
-	walk_right
-	walk_up
-	step_end
+StarkMountain_Text_Spouse:
+	.string "{STR_VAR_1}: Everyone in the port\n"
+	.string "knew where you were going except me.\l"
+	.string "I've come to help you.\p"
+	.string "I'm with you, eternally.$"
 
-StarkMountain_EventScript_SNFarewell_BuckOut:
-	walk_fast_right
-	walk_fast_right
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
+StarkMountain_Text_SpouseSinnoh:
+	.string "{STR_VAR_1}: You left the port\n"
+	.string "before I could say a word.\l"
+	.string "I've come to help you.\p"
+	.string "I'm with you, eternally.$"
 
-StarkMountain_EventScript_SNFarewell_T1:
-	.string "Looker: Whew! The air outside, it is\n"
-	.string "delicious, yes!\p"
-	.string "…Gweh! Gah! Geff! Bleah!\p"
-	.string "I have inhaled the volcanic ash by the\n"
-	.string "lungful!$"
+StarkMountain_Text_BuckInside:
+	.string "Buck: I know the way down.\n"
+	.string "I'll look for a path to the bottom.\p"
+	.string "There are two rooms before the heart\n"
+	.string "of the mountain. Be careful in both.$"
 
-StarkMountain_EventScript_SNFarewell_T2:
-	.string "Now, you two. This is what they were\n"
-	.string "after.\p"
-	.string "The Magma Stone.\p"
-	.string "Moving this is said to awaken the\n"
-	.string "POKéMON HEATRAN.\p"
-	.string "The old tales say that its awakening,\n"
-	.string "it will make Stark Mountain erupt.\p"
-	.string "…But I have moved it. It is here. Will\n"
-	.string "this cause the eruption?!$"
+StarkMountain_Text_ViewArchie:
+	.string "Archie: The volcano asleep and the\n"
+	.string "sea calm. Who would have thought it.$"
 
-StarkMountain_EventScript_SNFarewell_T3:
-	.string "Buck: Hey, don’t sweat it, stranger.\p"
-	.string "Give me that Magma Stone. I’ll go put it\n"
-	.string "back for you.$"
+StarkMountain_Text_ViewMaxie:
+	.string "Maxie: They were always like that. We\n"
+	.string "were the ones who couldn't keep still.$"
 
-StarkMountain_EventScript_SNFarewell_T4:
-	.string "Looker: That boy, he has quite the\n"
-	.string "energy, yes?\p"
-	.string "{PLAYER}, I should tell you why I have\n"
-	.string "arrived here.\p"
-	.string "After we parted at the Mt. Coronet, I\n"
-	.string "investigated their hideout.\p"
-	.string "I uncovered Charon’s plot, which led me\n"
-	.string "to a stakeout of this place.\p"
-	.string "That Charon is now securely within our\n"
-	.string "custody.\p"
-	.string "It is safe to say the Team Galactic is\n"
-	.string "a threat no longer.\p"
-	.string "That being said, it looks like my work\n"
-	.string "here is finally finished.$"
-
-StarkMountain_EventScript_SNFarewell_T5:
-	.string "Buck: Hey, stranger! I put the Magma\n"
-	.string "Stone where it belongs.\p"
-	.string "It’ll be OK now. HEATRAN won’t wake up.\n"
-	.string "Probably.\p"
-	.string "But, hey, {PLAYER}! You’re an amazing\n"
-	.string "Trainer!\p"
-	.string "Swing by my place later. It’s in the\n"
-	.string "Survival Area.\p"
-	.string "Be seeing you, stranger, {PLAYER}!\n"
-	.string "Bye-bye!$"
-
-StarkMountain_EventScript_SNFarewell_T6:
-	.string "Looker: I, also, will take my leave.\p"
-	.string "“The more wonderful the meeting, the\n"
-	.string "sadder the parting.”\p"
-	.string "That is a quote I have heard many\n"
-	.string "years ago in a foreign land.\p"
-	.string "Its meaning… I understand it better\n"
-	.string "now.\p"
-	.string "Farewell, {PLAYER}, my friend! Long may\n"
-	.string "you cherish POKéMON!$"
+StarkMountain_Text_ViewSpouse:
+	.string "{STR_VAR_1}: What a beautiful view,\n"
+	.string "with you beside me.\p"
+	.string "Let's stay like this for a while,\n"
+	.string "and then go home.$"

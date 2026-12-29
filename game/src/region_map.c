@@ -1148,7 +1148,7 @@ mapsec_u16_t GetRegionMapSecIdAtForType(enum RegionMapType type, u16 x, u16 y)
 bool8 RegionMap_SetDestination(mapsec_u16_t section)
 {
     u16 x, y;
-    if (section >= MAPSEC_NONE || section == MAPSEC_DYNAMIC)
+    if (section == MAPSEC_NONE || section == MAPSEC_DYNAMIC)
         return FALSE;
     for (y = MAPCURSOR_Y_MIN; y <= MAPCURSOR_Y_MAX; y++)
         for (x = MAPCURSOR_X_MIN; x <= MAPCURSOR_X_MAX; x++)

@@ -7,20 +7,16 @@ MtCoronet_3F_EventScript_Grunt::
 	end
 
 MtCoronet_3F_Text_GruntIntro:
-	.string "We Grunts have two jobs.\p"
-	.string "One, ensure the success of our\n"
-	.string "operation at the summit.\p"
-	.string "Two, utterly destroy any intruders to\n"
-	.string "stop their meddling!$"
+	.string "Nobody gets through here.\p"
+	.string "Don't ask me why.\n"
+	.string "Nobody has told me either.$"
 
 MtCoronet_3F_Text_GruntDefeat:
-	.string "I don’t accept this! I will not accept\n"
-	.string "this!$"
+	.string "Go through, then. It was cold anyway.$"
 
 MtCoronet_3F_Text_GruntPost:
-	.string "Join Team Galactic and then abide by\n"
-	.string "our rules.\p"
-	.string "That would solve all our problems!$"
+	.string "They promised us the whole world.\n"
+	.string "So far, I've been given a cave.$"
 
 MtCoronet_3F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_SINNOH_VALERIE_2, MtCoronet_3F_Text_Grunt2Intro, MtCoronet_3F_Text_Grunt2Defeat
@@ -28,13 +24,14 @@ MtCoronet_3F_EventScript_Grunt2::
 	end
 
 MtCoronet_3F_Text_Grunt2Intro:
-	.string "Our time has come! It’s Team Galactic’s\n"
-	.string "time now!$"
+	.string "You look as if you knew\n"
+	.string "where you're going.\p"
+	.string "I haven't felt like that for a while.$"
 
 MtCoronet_3F_Text_Grunt2Defeat:
-	.string "When’s it gonna be my turn…$"
+	.string "So that's the difference.$"
 
 MtCoronet_3F_Text_Grunt2Post:
-	.string "It’s too late!\p"
-	.string "No amount of desperation from a kid\n"
-	.string "like you will make a difference!$"
+	.string "I joined because a friend of mine did.\p"
+	.string "He left after a month.\n"
+	.string "I was too ashamed to do the same.$"

@@ -7,16 +7,17 @@ MtCoronet_1F_TunnelRoom_EventScript_Grunt::
 	end
 
 MtCoronet_1F_TunnelRoom_Text_GruntIntro:
-	.string "I can’t believe you chased me here…\n"
-	.string "OK, let’s see how tough you are.$"
+	.string "I was told to guard this passage.\n"
+	.string "I didn't ask what from.$"
 
 MtCoronet_1F_TunnelRoom_Text_GruntDefeat:
-	.string "Where do you get that power?!$"
+	.string "From you, I suppose.$"
 
 MtCoronet_1F_TunnelRoom_Text_GruntPost:
-	.string "Mt. Coronet…\p"
-	.string "I might be just a grunt, but even I can\n"
-	.string "tell it has a weird energy!$"
+	.string "Nobody has relieved\n"
+	.string "me in three weeks.\p"
+	.string "Either they trust me a lot,\n"
+	.string "or they've forgotten me.$"
 
 MtCoronet_1F_TunnelRoom_EventScript_Grunt2::
 	trainerbattle_single TRAINER_SINNOH_BROOKE_4, MtCoronet_1F_TunnelRoom_Text_Grunt2Intro, MtCoronet_1F_TunnelRoom_Text_Grunt2Defeat
@@ -24,18 +25,18 @@ MtCoronet_1F_TunnelRoom_EventScript_Grunt2::
 	end
 
 MtCoronet_1F_TunnelRoom_Text_Grunt2Intro:
-	.string "This is our final operation. No one will\n"
-	.string "interfere!$"
+	.string "An order is an order,\n"
+	.string "even when it makes no sense.$"
 
 MtCoronet_1F_TunnelRoom_Text_Grunt2Defeat:
-	.string "You turned the tables on me… I call\n"
-	.string "interference…$"
+	.string "And now I can't even\n"
+	.string "use that as an excuse.$"
 
 MtCoronet_1F_TunnelRoom_Text_Grunt2Post:
-	.string "The closer you are to the peak, the\n"
-	.string "closer you are to space!\p"
-	.string "Soon, Team Galactic will… Uh… Team\n"
-	.string "Galactic will achieve greatness!$"
+	.string "Obeying is comfortable.\n"
+	.string "You sleep well.\p"
+	.string "Until somebody asks you\n"
+	.string "what you did all day.$"
 
 MtCoronet_1F_TunnelRoom_EventScript_Grunt3::
 	trainerbattle_single TRAINER_SINNOH_BROOKE_5, MtCoronet_1F_TunnelRoom_Text_Grunt3Intro, MtCoronet_1F_TunnelRoom_Text_Grunt3Defeat
@@ -43,28 +44,23 @@ MtCoronet_1F_TunnelRoom_EventScript_Grunt3::
 	end
 
 MtCoronet_1F_TunnelRoom_Text_Grunt3Intro:
-	.string "Say, listen, do you realize you’re\n"
-	.string "breaking hearts by being successful?\p"
-	.string "It’s your fault that Team Galactic\n"
-	.string "members are in so much pain…$"
+	.string "My mother thinks that\n"
+	.string "I work in a flower shop.\p"
+	.string "Don't you dare tell her.$"
 
 MtCoronet_1F_TunnelRoom_Text_Grunt3Defeat:
-	.string "See? You’ve left me brokenhearted,\n"
-	.string "too…$"
+	.string "A flower shop doesn't\n"
+	.string "sound so bad right now.$"
 
 MtCoronet_1F_TunnelRoom_Text_Grunt3Post:
-	.string "Someone’s joy is another person’s\n"
-	.string "sorrow…\p"
-	.string "Everyone be happy and laughing? How\n"
-	.string "ridiculous!\p"
-	.string "Team Galactic should be doing all the\n"
-	.string "laughing!$"
+	.string "I've lied to her for so long that I've\n"
+	.string "learned the names of the flowers.\p"
+	.string "It's the only useful thing that\n"
+	.string "this uniform has taught me.$"
 
 MtCoronet_1F_TunnelRoom_Text_PtNpc1:
-	.string "Yeah, right! You’re absolutely right!\n"
-	.string "I’m hopelessly lost!\p"
-	.string "Please don’t pay attention to a lowly\n"
-	.string "grunt like me without any POKéMON!$"
+	.string "I'm not lost. I'm thinking about\n"
+	.string "which way not to go back.$"
 
 MtCoronet_1F_TunnelRoom_EventScript_PtNpc1::
 	msgbox MtCoronet_1F_TunnelRoom_Text_PtNpc1, MSGBOX_NPC

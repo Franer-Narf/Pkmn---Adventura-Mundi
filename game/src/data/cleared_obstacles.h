@@ -588,7 +588,6 @@ static const u32 sSinnohObstacles[SINNOH_OBSTACLE_COUNT] =
     0xCE9C3EC5, // SinnohVictoryRoad_2F:41,31, bit 197
     0xCE9C40C6, // SinnohVictoryRoad_2F:9,10, bit 198
     0xCEAC0AC7, // StarkMountain_Room1:8,12, bit 199
-    0xCEAE04C8, // StarkMountain_Room3:9,11, bit 200
     0xCEB014C9, // StarkMountain_Room2_West:43,31, bit 201
     0xCEB01ACA, // StarkMountain_Room2_West:41,16, bit 202
     0xCEB222CB, // StarkMountain_Room2_East:12,54, bit 203

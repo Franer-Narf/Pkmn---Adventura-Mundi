@@ -1,16 +1,121 @@
 StarkMountain_Room3_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, StarkMountain_Room3_OnTransitionSN
+	map_script MAP_SCRIPT_ON_TRANSITION, StarkMountain_Room3_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, StarkMountain_Room3_OnFrame
 	.byte 0
 
-StarkMountain_Room3_OnTransitionSN:
-	call StarkMountain_Room3_EventScript_SNVis_STARK_R3_HIDDEN
+StarkMountain_Room3_OnTransition:
+	setflag FLAG_SINNOH_HIDE_STARK_TEAM
+	setflag FLAG_SINNOH_HIDE_STARK_SPOUSE
+	setflag FLAG_SINNOH_HIDE_STARK_ROCKETS
+	setflag FLAG_SINNOH_HIDE_STARK_LOOKER
 	call StarkMountain_Room3_EventScript_SNVis_HEATRAN
+	goto_if_ne VAR_SINNOH_STORY, 38, StarkMountain_Room3_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_STARK_TEAM
+	clearflag FLAG_SINNOH_HIDE_STARK_ROCKETS
+	callnative Companion_ScrGetSpouse
+	goto_if_eq VAR_RESULT, 0, StarkMountain_Room3_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_STARK_SPOUSE
+StarkMountain_Room3_OnTransitionEnd:
 	end
+
+StarkMountain_Room3_OnFrame:
+	map_script_2 VAR_SINNOH_STORY, 38, StarkMountain_Room3_EventScript_Juan
+	.2byte 0
+
+@ JUAN wants the heat of the volcano for another antenna. VAR_TEMP_1 is 0 for a single player, who fights
+@ beside BUCK. The spouse, or BUCK, heals the team first.
+StarkMountain_Room3_EventScript_Juan::
+	lockall
+	call StarkMountain_Room3_EventScript_Shake
+	sn_walkto LOCALID_PLAYER, 6, 9, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement 0
+	callnative Companion_ScrGetSpouse
+	copyvar VAR_TEMP_1, VAR_RESULT
+	call_if_eq VAR_TEMP_1, 0, StarkMountain_Room3_EventScript_BuckHeals
+	call_if_ne VAR_TEMP_1, 0, StarkMountain_Room3_EventScript_SpouseHeals
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	sn_walkto LOCALID_PLAYER, 6, 7, SN_SPEED_NORMAL, DIR_NORTH, 0, 0
+	waitmovement LOCALID_PLAYER
+	sn_walkto LOCALID_STARK3_BUCK, 5, 7, SN_SPEED_NORMAL, DIR_NORTH, 0, 1
+	waitmovement LOCALID_STARK3_BUCK
+	call_if_ne VAR_TEMP_1, 0, StarkMountain_Room3_EventScript_SpouseSteps
+	applymovement LOCALID_STARK3_JUAN, Common_Movement_FaceDown
+	applymovement LOCALID_STARK3_GRUNT, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox StarkMountain_Room3_Text_JuanBelieves, MSGBOX_DEFAULT
+	msgbox StarkMountain_Room3_Text_BuckAsleep, MSGBOX_DEFAULT
+	call Sinnoh_EventScript_ChooseTeam
+	goto_if_eq VAR_TEMP_1, 0, StarkMountain_Room3_EventScript_BattleWithBuck
+	multi_2_vs_2 TRAINER_SINNOH_ROCKET_JUAN_STARK, StarkMountain_Room3_Text_JuanDefeat, TRAINER_SINNOH_ROCKET_STARK_3, StarkMountain_Room3_Text_GruntDefeat, PARTNER_SPOUSE
+	goto StarkMountain_Room3_EventScript_AfterBattle
+
+StarkMountain_Room3_EventScript_BattleWithBuck:
+	multi_2_vs_2 TRAINER_SINNOH_ROCKET_JUAN_STARK, StarkMountain_Room3_Text_JuanDefeat, TRAINER_SINNOH_ROCKET_STARK_3, StarkMountain_Room3_Text_GruntDefeat, PARTNER_BUCK
+StarkMountain_Room3_EventScript_AfterBattle:
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Sinnoh_EventScript_WhiteOut
+	msgbox StarkMountain_Room3_Text_JuanCounting, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_SINNOH_HIDE_STARK_LOOKER
+	addobject LOCALID_STARK3_MAXIE
+	sn_walkto LOCALID_STARK3_MAXIE, 5, 8, SN_SPEED_NORMAL, DIR_NORTH, 0, 0
+	waitmovement LOCALID_STARK3_MAXIE
+	msgbox StarkMountain_Room3_Text_MaxieStopped, MSGBOX_DEFAULT
+	closemessage
+	addobject LOCALID_STARK3_LOOKER
+	sn_walkto LOCALID_STARK3_LOOKER, 7, 8, SN_SPEED_FASTER, DIR_NORTH, 0, 0
+	waitmovement LOCALID_STARK3_LOOKER
+	msgbox StarkMountain_Room3_Text_LookerArrest, MSGBOX_DEFAULT
+	msgbox StarkMountain_Room3_Text_JuanHands, MSGBOX_DEFAULT
+	msgbox StarkMountain_Room3_Text_LookerOnTime, MSGBOX_DEFAULT
+	msgbox StarkMountain_Room3_Text_JuanWinters, MSGBOX_DEFAULT
+	msgbox StarkMountain_Room3_Text_MaxieHelpThem, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_STARK3_JUAN
+	removeobject LOCALID_STARK3_GRUNT
+	removeobject LOCALID_STARK3_LOOKER
+	setflag FLAG_SINNOH_HIDE_STARK_ROCKETS
+	playse SE_PC_OFF
+	waitse
+	fadescreen FADE_FROM_BLACK
+	delay 30
+	playmoncry SPECIES_HEATRAN, CRY_MODE_WEAK
+	msgbox StarkMountain_Room3_Text_HeatranSleeps, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	setvar VAR_SINNOH_STORY, 39
+	warp MAP_STARK_MOUNTAIN, WARP_ID_NONE, 15, 8
+	waitstate
+	releaseall
+	end
+
+StarkMountain_Room3_EventScript_Shake:
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 5
+	playse SE_M_EARTHQUAKE
+	special ShakeCamera
+	waitstate
+	return
+
+StarkMountain_Room3_EventScript_BuckHeals:
+	msgbox StarkMountain_Room3_Text_BuckHeals, MSGBOX_DEFAULT
+	return
+
+StarkMountain_Room3_EventScript_SpouseHeals:
+	msgbox StarkMountain_Room3_Text_SpouseHeals, MSGBOX_DEFAULT
+	return
+
+StarkMountain_Room3_EventScript_SpouseSteps:
+	sn_walkto LOCALID_STARK3_SPOUSE, 7, 7, SN_SPEED_NORMAL, DIR_NORTH, 0, 2
+	waitmovement LOCALID_STARK3_SPOUSE
+	return
 
 StarkMountain_Room3_EventScript_SNVis_HEATRAN:
 	setflag FLAG_SINNOH_HIDE_HEATRAN
-	goto_if_unset FLAG_SINNOH_CHAMPION, StarkMountain_Room3_EventScript_SNVis_HEATRAN_End
-	goto_if_unset FLAG_SINNOH_STARK_FAREWELL, StarkMountain_Room3_EventScript_SNVis_HEATRAN_End
+	goto_if_lt VAR_SINNOH_STORY, 38, StarkMountain_Room3_EventScript_SNVis_HEATRAN_End
 	goto_if_set FLAG_SINNOH_DONE_HEATRAN, StarkMountain_Room3_EventScript_SNVis_HEATRAN_End
 	clearflag FLAG_SINNOH_HIDE_HEATRAN
 StarkMountain_Room3_EventScript_SNVis_HEATRAN_End:
@@ -38,223 +143,64 @@ StarkMountain_Room3_EventScript_SNHEATRAN_Retry:
 	setvar VAR_0x8004, SPECIES_HEATRAN
 	goto Common_EventScript_LegendaryFlewAway
 
-StarkMountain_Room3_EventScript_SNVis_STARK_R3_HIDDEN:
-	setflag FLAG_SINNOH_HIDE_STARK_R3_HIDDEN
-	goto StarkMountain_Room3_EventScript_SNVis_STARK_R3_HIDDEN_End
-	clearflag FLAG_SINNOH_HIDE_STARK_R3_HIDDEN
-StarkMountain_Room3_EventScript_SNVis_STARK_R3_HIDDEN_End:
-	return
+StarkMountain_Room3_Text_BuckHeals:
+	.string "Buck: You made it. First,\n"
+	.string "your team. It's no use hurrying\l"
+	.string "if they can't stand up.$"
 
-StarkMountain_Room3_EventScript_SNCharon::
-	setvar VAR_TEMP_E, 1
-	goto_if_set FLAG_SINNOH_HIDE_STARK_R3, StarkMountain_Room3_EventScript_SNCharon_End
-	lockall
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T1, MSGBOX_DEFAULT
-	closemessage
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, FALSE, StarkMountain_Room3_EventScript_SNCharon_NoBuck
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T2, MSGBOX_DEFAULT
-	closemessage
-StarkMountain_Room3_EventScript_SNCharon_NoBuck:
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_CHARON, Common_Movement_FaceDown
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_GRUNT1, Common_Movement_FaceDown
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_GRUNT2, Common_Movement_FaceDown
-	waitmovement 0
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T3, MSGBOX_DEFAULT
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T4, MSGBOX_DEFAULT
-	playmoncry SPECIES_CROAGUNK, CRY_MODE_NORMAL
-	waitmoncry
-	closemessage
-	clearflag FLAG_SINNOH_HIDE_STARK_R3_HIDDEN
-	addobject LOCALID_SN_STARK_CROAGUNK
-	applymovement LOCALID_SN_STARK_CROAGUNK, StarkMountain_Room3_EventScript_SNCharon_CroagunkGrab
-	waitmovement 0
-	playse SE_M_STRENGTH
-	removeobject LOCALID_SN_STARK_MAGMA_STONE
-	waitse
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_CHARON, Common_Movement_FaceUp
-	waitmovement 0
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T5, MSGBOX_DEFAULT
-	closemessage
-	delay 15
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T6, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SN_STARK_CROAGUNK, StarkMountain_Room3_EventScript_SNCharon_CroagunkBack
-	waitmovement 0
-	removeobject LOCALID_SN_STARK_CROAGUNK
-	playse SE_M_ROCK_THROW
-	removeobject LOCALID_SN_STARK_ROCK_LOOKER
-	@ PENDIENTE CL-7: addobject LOCALID_SN_STARK_R3_LOOKER
-	waitse
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_CHARON, Common_Movement_FaceRight
-	waitmovement 0
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T7, MSGBOX_DEFAULT
-	closemessage
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T8, MSGBOX_DEFAULT
-	closemessage
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_GRUNT1, Common_Movement_ExclamationMark
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_GRUNT2, Common_Movement_ExclamationMark
-	waitmovement 0
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T9, MSGBOX_DEFAULT
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T10, MSGBOX_DEFAULT
-	closemessage
-	delay 15
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T11, MSGBOX_DEFAULT
-	closemessage
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_GRUNT1, StarkMountain_Room3_EventScript_SNCharon_GruntRun1
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_GRUNT2, StarkMountain_Room3_EventScript_SNCharon_GruntRun2
-	waitmovement 0
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_STARK_R3_GRUNT1
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_STARK_R3_GRUNT2
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T12, MSGBOX_DEFAULT
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T13, MSGBOX_DEFAULT
-	closemessage
-	addobject LOCALID_SN_STARK_POLICE1
-	addobject LOCALID_SN_STARK_POLICE2
-	applymovement LOCALID_SN_STARK_POLICE1, StarkMountain_Room3_EventScript_SNCharon_PoliceUp
-	applymovement LOCALID_SN_STARK_POLICE2, StarkMountain_Room3_EventScript_SNCharon_PoliceUp
-	waitmovement 0
-	fadescreen FADE_TO_BLACK
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_STARK_R3_CHARON
-	removeobject LOCALID_SN_STARK_POLICE1
-	removeobject LOCALID_SN_STARK_POLICE2
-	fadescreen FADE_FROM_BLACK
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T14, MSGBOX_DEFAULT
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_STARK_R3_LOOKER, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox StarkMountain_Room3_EventScript_SNCharon_T15, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_SINNOH_HIDE_STARK_R3_HIDDEN
-	setflag FLAG_SINNOH_STARK_R3_DONE
-	@ PENDIENTE destroyfollowernpc
-	warp MAP_STARK_MOUNTAIN, WARP_ID_NONE, 12, 8
-	waitstate
-StarkMountain_Room3_EventScript_SNCharon_End:
-	end
+StarkMountain_Room3_Text_SpouseHeals:
+	.string "{STR_VAR_1}: Give me your team.\n"
+	.string "And breathe for a moment,\l"
+	.string "because you count too.$"
 
-StarkMountain_Room3_EventScript_SNCharon_CroagunkGrab:
-	walk_fast_up
-	step_end
+StarkMountain_Room3_Text_JuanBelieves:
+	.string "Juan: Óscar has doubts. Sara makes\n"
+	.string "jokes. Celia is thinking it over.\p"
+	.string "Somebody has to believe to the end,\n"
+	.string "or none of this will\l"
+	.string "have made any sense.$"
 
-StarkMountain_Room3_EventScript_SNCharon_CroagunkBack:
-	walk_fast_down
-	step_end
+StarkMountain_Room3_Text_BuckAsleep:
+	.string "Buck: Somebody is asleep in there.\n"
+	.string "Waking him up won't prove you right.$"
 
-StarkMountain_Room3_EventScript_SNCharon_GruntRun1:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
+StarkMountain_Room3_Text_JuanDefeat:
+	.string "I did all the sums right.$"
 
-StarkMountain_Room3_EventScript_SNCharon_GruntRun2:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	step_end
+StarkMountain_Room3_Text_GruntDefeat:
+	.string "It's too hot in here to go on.$"
 
-StarkMountain_Room3_EventScript_SNCharon_PoliceUp:
-	walk_up
-	walk_up
-	step_end
+StarkMountain_Room3_Text_JuanCounting:
+	.string "Juan: I never asked myself\n"
+	.string "what I was counting.$"
 
-StarkMountain_Room3_EventScript_SNCharon_T1:
-	.string "Charon: …Cyrus disappeared. Mars and\n"
-	.string "Jupiter quit.\p"
-	.string "Saturn said he would look after what\n"
-	.string "remains of Team Galactic.\p"
-	.string "But he won’t join me. So foolish of him!\p"
-	.string "So very foolish of the rest of them!\n"
-	.string "Throwing away Team Galactic!\p"
-	.string "After all the effort we took as a team\n"
-	.string "to make it grow…\p"
-	.string "That power could have made us rich\n"
-	.string "beyond imagination.\p"
-	.string "But, enough of that. The Magma Stone\n"
-	.string "will be mine.$"
+StarkMountain_Room3_Text_MaxieStopped:
+	.string "Maxie: I also thought that,\n"
+	.string "if I stopped, everything before\l"
+	.string "would have been for nothing.\p"
+	.string "It already was, Juan. Stopping was\n"
+	.string "the first thing that was worth it.$"
 
-StarkMountain_Room3_EventScript_SNCharon_T2:
-	.string "Buck: Hey, you! Team Galactic! What’s\n"
-	.string "going on here?!$"
+StarkMountain_Room3_Text_LookerArrest:
+	.string "Looker: Here at last. Stop!\n"
+	.string "YOU'RE UNDER ARREST!$"
 
-StarkMountain_Room3_EventScript_SNCharon_T3:
-	.string "Charon: Eh? What’s this, then? Chased\n"
-	.string "me here, have you?\p"
-	.string "I like seeing children try their best,\n"
-	.string "but too bad for you--you’re too late.\p"
-	.string "With this Magma Stone I will let awaken\n"
-	.string "the legendary HEATRAN!\p"
-	.string "I will control the volcano’s eruptions\n"
-	.string "to extort money by the millions!\p"
-	.string "Fear me! For I am Charon! The boss of\n"
-	.string "the reborn Team Galactic!$"
+StarkMountain_Room3_Text_JuanHands:
+	.string "Juan holds out his hands.\n"
+	.string "He doesn't resist.$"
 
-StarkMountain_Room3_EventScript_SNCharon_T4:
-	.string "???: Go, go, go!$"
+StarkMountain_Room3_Text_LookerOnTime:
+	.string "Looker: I've arrived on time.\n"
+	.string "Give me a moment, I'm not used to it.$"
 
-StarkMountain_Room3_EventScript_SNCharon_T5:
-	.string "Charon: No! The Magma Stone!\p"
-	.string "What?! What is going on?!$"
+StarkMountain_Room3_Text_JuanWinters:
+	.string "Juan: What I said about\n"
+	.string "the winters was true.$"
 
-StarkMountain_Room3_EventScript_SNCharon_T6:
-	.string "???: Excellent work, CROAGUNK!$"
+StarkMountain_Room3_Text_MaxieHelpThem:
+	.string "Maxie: Then, when you get out,\n"
+	.string "help them get through them.$"
 
-StarkMountain_Room3_EventScript_SNCharon_T7:
-	.string "Looker: Pah!\p"
-	.string "Disguising myself as a boulder for\n"
-	.string "stakeout was not easy!$"
-
-StarkMountain_Room3_EventScript_SNCharon_T8:
-	.string "Now, old-timer, the International\n"
-	.string "Police cordially requests your\l"
-	.string "cooperation.\p"
-	.string "I am sure you have much to tell us\n"
-	.string "about the new Team Galactic.\p"
-	.string "With Cyrus, Mars, and Jupiter gone, you\n"
-	.string "are all that is left.$"
-
-StarkMountain_Room3_EventScript_SNCharon_T9:
-	.string "Grunt 1: Hey! It’s the International\n"
-	.string "Police!$"
-
-StarkMountain_Room3_EventScript_SNCharon_T10:
-	.string "Grunt 2: Yeah! It’s the International\n"
-	.string "Police all right!\p"
-	.string "There’s only one thing to be done!$"
-
-StarkMountain_Room3_EventScript_SNCharon_T11:
-	.string "Grunt 1: Run away! Grunt 2: Run away!$"
-
-StarkMountain_Room3_EventScript_SNCharon_T12:
-	.string "Charon: Gah… What a mess…\p"
-	.string "…Uh, International Police? What are\n"
-	.string "you saying? I know nothing!\p"
-	.string "A new Team Galactic? Extorting with\n"
-	.string "HEATRAN?\p"
-	.string "Merely the blathering of this harmless\n"
-	.string "old man! All said in jest!\p"
-	.string "Besides, among Team Galactic’s\n"
-	.string "Commanders, I was the most junior…$"
-
-StarkMountain_Room3_EventScript_SNCharon_T13:
-	.string "Looker: You can tell us all about it. We\n"
-	.string "have plenty of time.\p"
-	.string "Oh, no, no. No resisting arrest. You\n"
-	.string "can’t win three-on-one, no?\p"
-	.string "OK, Officers, over here, if you will.$"
-
-StarkMountain_Room3_EventScript_SNCharon_T14:
-	.string "Looker: He is an old man. This heat\n"
-	.string "cannot be good for him.\p"
-	.string "Quickly, take him somewhere cool. Yes,\n"
-	.string "the cooler will do!$"
-
-StarkMountain_Room3_EventScript_SNCharon_T15:
-	.string "Looker: {PLAYER}!\p"
-	.string "And you, unfamiliar boy! I wish to say\n"
-	.string "something.\p"
-	.string "First, it is too hot! Let us exit this\n"
-	.string "environment!$"
+StarkMountain_Room3_Text_HeatranSleeps:
+	.string "The mountain stops shaking.\n"
+	.string "Heatran goes back to sleep.$"

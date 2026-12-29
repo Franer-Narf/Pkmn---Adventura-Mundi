@@ -2,6 +2,10 @@
 
 En la hierba alta de Hoenn y de Sinnoh solo asomaba la gorra. Ahora se ve al personaje, y al Pokémon que lo sigue, hasta el pecho. No cambia el guardado.
 
+## 2.5 · Sinnoh: la Liga, la Montaña Dura y el Diario
+
+Montado el final de la historia, según el guion aprobado: Israel ante la Calle Victoria, Sémola dentro de ella, el combate con Cintia, el Hall de la Fama con Serbal, la fiesta de Jericor en Puerto Gresca y la Montaña Dura, con tres combates dobles junto a Aquiles, Magno y el cónyuge, o Bulgur si no lo hay. Perder en la Liga de Sinnoh obliga a empezarla de nuevo, como en las demás. El Diario de Historia muestra la cuarta región con 45 pasos. Los esbirros del Monte Corona, Quinoa y el abuelo de la Ruta 228 tienen frases nuevas, y ya no queda ningún texto de Sinnoh en inglés en la ROM española. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
+
 ## 2.5 · Sinnoh: tercer acto de la historia
 
 Montadas las escenas de la biblioteca de Ciudad Canal a la sede del Team Rocket en Ciudad Rocavelo, según el guion aprobado: la reunión con Serbal, los tres lagos en cualquier orden, la llave que pierde María, el discurso de Óscar, los combates con Juan, Celia y Óscar, y la antena que apagan Manu y María. El Lago Valor ya no se seca ni hay explosión. Las frases de Óscar dependen de si el Team Rocket ha caído en Kanto y en Johto. Vencido Óscar se abre el paso a Ciudad Marina. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)

@@ -254,37 +254,38 @@ IronIsland_B2F_Left_EventScript_SNRiley_HealInfo:
 	.string "heal them up.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Restless:
-	.string "Riley: What’s going on here, though?\n"
-	.string "The native POKéMON are restless…\p"
-	.string "I don’t like this… Let’s hurry.$"
+	.string "Riley: The Pokémon on this\n"
+	.string "island aren't usually like this.\p"
+	.string "They only hide when somebody\n"
+	.string "has frightened them.\l"
+	.string "Let's not take too long.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Egg:
-	.string "Riley: Thanks. You really helped me out.\p"
-	.string "Listen, I have a POKéMON Egg here.\p"
-	.string "Would you take it with you?$"
+	.string "Riley: Thank you. I couldn't have done\n"
+	.string "it alone, and I don't mind saying so.\p"
+	.string "I've been looking after an Egg.\n"
+	.string "I'd like you to have it.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_GotEgg:
 	.string "{PLAYER} received an Egg from Riley!$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Places:
-	.string "Riley: Thanks!\p"
-	.string "I’d like you to show the POKéMON that’s\n"
-	.string "inside the Egg all sorts\p"
-	.string "of new places.$"
+	.string "Riley: I've only been able to\n"
+	.string "show it a mine and an island.\p"
+	.string "You travel a lot. Let it see the world.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_NoRoomT:
-	.string "Riley: Thank you…\p"
-	.string "But you don’t have room to take\n"
-	.string "another POKéMON.\p"
-	.string "All right, then. I’ll wait here for you.$"
+	.string "Riley: Your team is full,\n"
+	.string "and I'm not going to make you\l"
+	.string "leave anyone behind in a hurry.\p"
+	.string "Take your time. I'll be here.$"
 
 IronIsland_B2F_Left_EventScript_SNRiley_Bye:
-	.string "Riley: Spending time with you was very\n"
-	.string "enjoyable.\p"
-	.string "I intend to test my skills in other\n"
-	.string "places from now on.\p"
-	.string "Let’s meet again! Take care on the way\n"
-	.string "out.$"
+	.string "Riley: I've trained alone for years.\n"
+	.string "Today I've learned more\l"
+	.string "than in all that time.\p"
+	.string "Take care on the way out.\n"
+	.string "I hope that we meet again.$"
 
 IronIsland_B2F_Left_EventScript_SNRileyMeetLow::
 	call IronIsland_B2F_Left_EventScript_SNRileyMeet_Check

@@ -22,13 +22,15 @@ bool8 CheckBagHasItem(u16 id, u16 count) { return items[id] >= count; }
 bool8 HasBadge(enum Region region, u8 i)
 {
     return flags[region == REGION_KANTO ? FLAG_KANTO_BADGE(i)
-                 : region == REGION_JOHTO ? FLAG_JOHTO_BADGE(i) : FLAG_BADGE01_GET + i];
+                 : region == REGION_JOHTO ? FLAG_JOHTO_BADGE(i)
+                 : region == REGION_SINNOH ? FLAG_SINNOH_BADGE(i) : FLAG_BADGE01_GET + i];
 }
 enum Region GetActiveRegion(void) { return active; }
 bool8 IsRegionChampion(enum Region region)
 {
     return flags[region == REGION_KANTO ? FLAG_KANTO_CHAMPION
-                 : region == REGION_JOHTO ? FLAG_JOHTO_CHAMPION : FLAG_HOENN_CHAMPION];
+                 : region == REGION_JOHTO ? FLAG_JOHTO_CHAMPION
+                 : region == REGION_SINNOH ? FLAG_SINNOH_CHAMPION : FLAG_HOENN_CHAMPION];
 }
 static bool32 researchDone;
 bool8 Adventura_InternationalRequirementsMet(void) { return flags[FLAG_HOENN_CHAMPION] && researchDone; }
@@ -53,6 +55,10 @@ typedef u16 mapsec_u8_t;
 #include "../../../src/data/region_map/region_map_layout_sevii123.h"
 #include "../../../src/data/region_map/region_map_layout_sevii45.h"
 #include "../../../src/data/region_map/region_map_layout_sevii67.h"
+#define HAS_SINNOH_MAP __has_include("../../../src/data/region_map/region_map_layout_sinnoh.h")
+#if HAS_SINNOH_MAP
+#include "../../../src/data/region_map/region_map_layout_sinnoh.h"
+#endif
 
 static void Reset(void)
 {
@@ -68,6 +74,7 @@ static void SetStarted(enum Region r)
     if (r == REGION_KANTO) save.kantoIntroDone = TRUE;
     if (r == REGION_JOHTO) save.johtoIntroDone = TRUE;
     if (r == REGION_HOENN) save.hoennIntroDone = TRUE;
+    if (r == REGION_SINNOH) vars[VAR_SINNOH_ACCESS] = SINNOH_ACCESS_OPEN;
 }
 static void SetFlag(u16 id) { flags[id] = TRUE; }
 static void ClearFlag(u16 id) { flags[id] = FALSE; }
@@ -77,7 +84,8 @@ static void ClearItem(u16 id) { items[id] = FALSE; }
 static void SetBadge(enum Region r, u8 i)
 {
     SetFlag(r == REGION_KANTO ? FLAG_KANTO_BADGE(i)
-            : r == REGION_JOHTO ? FLAG_JOHTO_BADGE(i) : FLAG_BADGE01_GET + i);
+            : r == REGION_JOHTO ? FLAG_JOHTO_BADGE(i)
+            : r == REGION_SINNOH ? FLAG_SINNOH_BADGE(i) : FLAG_BADGE01_GET + i);
 }
 static void Assert(bool32 ok, const char *message)
 {
@@ -90,6 +98,9 @@ static void ValidateDestination(const struct StoryObjective *objective)
     const u16 (*layouts[])[MAP_WIDTH] = {
         sRegionMap_MapSectionLayout, sRegionMapSections_Kanto, sRegionMapSections_Johto,
         sRegionMapSections_Sevii123, sRegionMapSections_Sevii45, sRegionMapSections_Sevii67,
+#if HAS_SINNOH_MAP
+        sRegionMapSections_Sinnoh,
+#endif
     };
     unsigned found = 0;
     Assert(destination->kind <= STORY_DESTINATION_DYNAMIC, "authored destination has a valid kind");
@@ -98,7 +109,7 @@ static void ValidateDestination(const struct StoryObjective *objective)
         Assert(destination->mapSecId == MAPSEC_NONE, "exemption never invents a map section");
         return;
     }
-    Assert(destination->mapSecId < MAPSEC_NONE && destination->mapSecId != MAPSEC_DYNAMIC,
+    Assert(destination->mapSecId != MAPSEC_NONE && destination->mapSecId != MAPSEC_DYNAMIC,
         "pin has a concrete map section");
     for (unsigned layout = 0; layout < ARRAY_COUNT(layouts); layout++)
     {
@@ -108,6 +119,11 @@ static void ValidateDestination(const struct StoryObjective *objective)
                 if (layouts[layout][y][x] == destination->mapSecId) present = TRUE;
         found += present;
     }
+#if !HAS_SINNOH_MAP
+    // The map of Sinnoh is not in the game yet, so its places cannot be on a layout.
+    if (destination->mapSecId >= MAPSEC_TWINLEAF_TOWN && destination->mapSecId <= MAPSEC_SINNOH_POKEMON_MANSION)
+        found++;
+#endif
     if (found != 1) fprintf(stderr, "Invalid destination for %s: %u\n", objective->id, destination->mapSecId);
     Assert(found == 1, "pin belongs to exactly one actual map layout");
 }
@@ -158,6 +174,7 @@ static void ExpectOptional(enum Region r, const char *id)
 #include "kanto_cases.inc"
 #include "johto_cases.inc"
 #include "hoenn_cases.inc"
+#include "sinnoh_cases.inc"
 
 static void ExpectPin(enum Region region, bool8 optional, u16 section)
 {
@@ -204,6 +221,7 @@ int main(void)
     Expect(REGION_KANTO, "kanto.not_started");
     Expect(REGION_JOHTO, "johto.not_started");
     Expect(REGION_HOENN, "hoenn.not_started");
+    Expect(REGION_SINNOH, "sinnoh.not_started");
     Assert(StoryProgress_DefaultRegion() == REGION_KANTO, "fresh hub starts with Kanto selection");
     active = REGION_JOHTO;
     Assert(StoryProgress_DefaultRegion() == REGION_JOHTO, "hub follows active campaign");
@@ -212,15 +230,15 @@ int main(void)
     SetItem(ITEM_HM03);
     Expect(REGION_KANTO, "kanto.not_started");
     Expect(REGION_HOENN, "hoenn.not_started");
-    for (enum Region r = REGION_KANTO; r <= REGION_HOENN; r++)
+    for (enum Region r = REGION_KANTO; r <= REGION_SINNOH; r++)
     {
         Reset();
         SetFlag(r == REGION_KANTO ? FLAG_KANTO_CHAMPION : r == REGION_JOHTO
-                ? FLAG_JOHTO_CHAMPION : FLAG_HOENN_CHAMPION);
+                ? FLAG_JOHTO_CHAMPION : r == REGION_SINNOH ? FLAG_SINNOH_CHAMPION : FLAG_HOENN_CHAMPION);
         StoryProgress_Resolve(r, &p);
         Assert(p.status == STORY_COMPLETE, "regional Champion overrides incomplete scenes");
         Assert(p.badges == 0, "badge count is actual regional bits");
-        for (enum Region other = REGION_KANTO; other <= REGION_HOENN; other++)
+        for (enum Region other = REGION_KANTO; other <= REGION_SINNOH; other++)
             if (other != r) { StoryProgress_Resolve(other, &p); Assert(p.status == STORY_NOT_STARTED, "Champion isolation"); }
     }
     Reset();
@@ -232,6 +250,7 @@ int main(void)
     TestKanto();
     TestJohto();
     TestHoenn();
+    TestSinnoh();
     TestDestinationTransitions();
     for (unsigned i = 0; i < coveredCount; i++) printf("COVERED %s\n", covered[i]);
     printf("Story Progress: %u assertions passed\n", assertions);

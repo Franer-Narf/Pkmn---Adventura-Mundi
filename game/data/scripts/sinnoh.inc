@@ -131,6 +131,15 @@ Sinnoh_EventScript_ChooseTeam::
 Sinnoh_EventScript_TeamChosen:
 	return
 
+@ After losing or entering the Hall of Fame, the Elite Four start again.
+Sinnoh_EventScript_ResetEliteFour::
+	clearflag FLAG_SINNOH_DEFEATED_ELITE_4_SIDNEY
+	clearflag FLAG_SINNOH_DEFEATED_ELITE_4_PHOEBE
+	clearflag FLAG_SINNOH_DEFEATED_ELITE_4_GLACIA
+	clearflag FLAG_SINNOH_DEFEATED_ELITE_4_DRAKE
+	setvar VAR_SINNOH_ELITE_4_STATE, 0
+	return
+
 Sinnoh_EventScript_WhiteOut::
 	fadescreen FADE_TO_BLACK
 	special SetCB2WhiteOut

@@ -13,11 +13,13 @@
 #include "rival_variant.h"
 #include "script.h"
 #include "string_util.h"
+#include "constants/battle_partner.h"
 #include "constants/companions.h"
 #include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/items.h"
 #include "constants/maps.h"
+#include "constants/opponents.h"
 #include "constants/sinnoh_ids.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
@@ -911,13 +913,61 @@ void Companion_ScrGetGift(struct ScriptContext *ctx)
     gSpecialVar_0x8006 = sGifts[gift].quantity;
 }
 
-void Companion_ScrGetBattle(struct ScriptContext *ctx)
+static u32 GetBattle(u32 character)
 {
-    u32 battle = sBattles[GetCharacter(GetCompanion())];
+    u32 battle = sBattles[character];
 
     if (battle == COMPANION_BATTLE_MAY || battle == COMPANION_BATTLE_BRENDAN)
         battle += VarGet(VAR_STARTER_MON) % 3;
-    gSpecialVar_Result = battle;
+    return battle;
+}
+
+void Companion_ScrGetBattle(struct ScriptContext *ctx)
+{
+    gSpecialVar_Result = GetBattle(GetCharacter(GetCompanion()));
+}
+
+// The spouse also fights beside the player, with the last three POKéMON of the team they use against them.
+u32 Companions_GetSpousePartner(void)
+{
+    return IsMarried() ? PARTNER_SPOUSE_MAY + GetCharacter(GetPartner()) : PARTNER_NONE;
+}
+
+u32 Companions_GetSpouseTrainer(u32 partnerId)
+{
+    static const u16 sTrainers[] =
+    {
+        [COMPANION_BATTLE_MAY]         = TRAINER_COMPANION_MAY_TREECKO,
+        [COMPANION_BATTLE_MAY + 1]     = TRAINER_COMPANION_MAY_TORCHIC,
+        [COMPANION_BATTLE_MAY + 2]     = TRAINER_COMPANION_MAY_MUDKIP,
+        [COMPANION_BATTLE_BRENDAN]     = TRAINER_COMPANION_BRENDAN_TREECKO,
+        [COMPANION_BATTLE_BRENDAN + 1] = TRAINER_COMPANION_BRENDAN_TORCHIC,
+        [COMPANION_BATTLE_BRENDAN + 2] = TRAINER_COMPANION_BRENDAN_MUDKIP,
+        [COMPANION_BATTLE_LEAF]        = TRAINER_COMPANION_LEAF,
+        [COMPANION_BATTLE_LYRA]        = TRAINER_COMPANION_LYRA,
+        [COMPANION_BATTLE_RED]         = TRAINER_COMPANION_RED,
+        [COMPANION_BATTLE_ETHAN]       = TRAINER_COMPANION_ETHAN,
+        [COMPANION_BATTLE_DAWN]        = TRAINER_SINNOH_COMPANION_DAWN,
+        [COMPANION_BATTLE_LUCAS]       = TRAINER_SINNOH_COMPANION_LUCAS,
+    };
+
+    if (partnerId < PARTNER_SPOUSE_MAY || partnerId > PARTNER_SPOUSE_LUCAS)
+        return TRAINER_NONE;
+    return sTrainers[GetBattle(partnerId - PARTNER_SPOUSE_MAY)];
+}
+
+// VAR_RESULT: 0 single, 1 married, 2 married to PROF. ROWAN's assistant, whom everyone knows in Sinnoh.
+// The spouse is VAR_OBJ_GFX_ID_B and their name goes to STR_VAR_1.
+void Companion_ScrGetSpouse(struct ScriptContext *ctx)
+{
+    enum CompanionId partner = GetPartner();
+
+    gSpecialVar_Result = 0;
+    if (!IsMarried())
+        return;
+    gSpecialVar_Result = partner == COMPANION_SINNOH ? 2 : 1;
+    VarSet(VAR_OBJ_GFX_ID_B, sGraphics[GetCharacter(partner)]);
+    BufferPartnerName(partner);
 }
 
 static void SetSunset(bool32 sunset)
