@@ -171,6 +171,28 @@ TEST("Regional Centers reject pending Sevii arrival scenes without advancing the
     EXPECT_EQ(VarGet(VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F), 6);
 }
 
+TEST("Both Sinnoh League centers require all local badges and a route back")
+{
+    struct Pokemon party[PARTY_SIZE] = {0};
+
+    SetAllRegionalBadges();
+    MakeTravelParty(party);
+    for (u32 id = 62; id <= 63; id++)
+    {
+        EXPECT_EQ(RegionalCenter_GetRegion(id), REGION_SINNOH);
+        EXPECT(!RegionalCenter_IsSafe(id, REGION_HOENN, party, 2));
+        EXPECT(!RegionalCenter_IsSafe(id, REGION_SINNOH, party, 0));
+        EXPECT(RegionalCenter_IsSafe(id, REGION_SINNOH, party, 1));
+        EXPECT(RegionalCenter_IsSafe(id, REGION_SINNOH, &party[1], 1));
+        for (u32 badge = 0; badge < NUM_BADGES; badge++)
+        {
+            FlagClear(GetBadgeFlag(REGION_SINNOH, badge));
+            EXPECT(!RegionalCenter_IsSafe(id, REGION_SINNOH, party, 2));
+            FlagSet(GetBadgeFlag(REGION_SINNOH, badge));
+        }
+    }
+}
+
 TEST("Regional Centers preserve League and mountain admission gates")
 {
     struct Pokemon party[PARTY_SIZE] = {0};

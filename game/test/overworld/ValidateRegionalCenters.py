@@ -63,10 +63,25 @@ def validate():
         expected_region = {"emerald": "REGION_HOENN", "frlg": "REGION_KANTO", "johto": "REGION_JOHTO"}[version]
         if data.get("region") == "REGION_SINNOH":  # its layouts use Emerald's format
             expected_region = "REGION_SINNOH"
+            assert all(event["dest_map"] == heals[heal_id]["map"] for event in exits), \
+                f"{map_id}: return door and outdoor recovery are in different places"
         assert region == expected_region, f"{map_id}: wrong campaign ownership"
         assert len(label) <= 24, f"{map_id}: name does not fit preview"
         counts[region] = counts.get(region, 0) + 1
         rules.add(rule)
+    # IDs are persistent. Fly uses the same outdoor destinations except for
+    # Twinleaf (no Center) and the northern entrance to the League.
+    sinnoh = {int(r[0]): r[5] for r in rows if r[2] == "REGION_SINNOH"}
+    assert set(sinnoh) == set(range(49, 67)), "Sinnoh checkpoint range changed"
+    assert sinnoh[62] == "HEAL_LOCATION_POKEMON_LEAGUE_SOUTH_POKEMON_CENTER_1F"
+    assert sinnoh[63] == "HEAL_LOCATION_POKEMON_LEAGUE_NORTH"
+    fly = re.findall(r"\{(MAPSEC_\w+),\s*(FLAG_SINNOH_VISITED_\w+),\s*(HEAL_LOCATION_\w+)\}",
+                     (ROOT / "src/sinnoh_fly.c").read_text())
+    assert len(fly) == 18 and all(len(set(column)) == 18 for column in zip(*fly)), "duplicate or missing destination"
+    assert {h for _, _, h in fly} == (set(sinnoh.values()) - {sinnoh[63]}) | {"HEAL_LOCATION_TWINLEAF_TOWN"}
+    for section, _, heal_id in fly:
+        outdoor = maps[heals[heal_id]["map"]]
+        assert outdoor["region"] == "REGION_SINNOH" and outdoor["region_map_section"] == section, heal_id
     print(f"Regional Centers: {len(rows)} arrival/exit/recovery entries passed; {counts}; {len(rules)} access rules")
     for map_id, reason in exclusions.items():
         print(f"Excluded {map_id}: {reason}")
