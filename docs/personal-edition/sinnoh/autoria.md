@@ -38,7 +38,7 @@ La zona de Pueblo Hojaverde a Ciudad Jubileo trae 37 mapas, sus guiones y equipo
 | Sara | Ropa, botas y chicle dibujados para Adventura Mundi sobre la Entrenadora Guay de Rojo Fuego y Verde Hoja. En el mapa, sobre la de Esmeralda |
 | León, Maya, Bulgur y Quinoa, de espaldas | Pokémon Platino, de GAME FREAK, Nintendo y Creatures, tomados de [pret, pokeplatinum](https://github.com/pret/pokeplatinum). Son de 80 × 80 y aquí caben 64 × 64, así que se han acortado brazos y bufanda |
 | Lance, de espaldas | HeartGold y SoulSilver, en la versión de [Heart & Soul](https://github.com/PokemonHnS-Development/pokehns-expansion), con el pelo del color de su retrato |
-| Aquiles, de espaldas | Pelo, pañuelo, barba y ropa dibujados para Adventura Mundi según su dibujo oficial de frente, sobre la cara y el cuerpo de Máximo, de Esmeralda |
+| Aquiles, de espaldas | Cabeza, pañuelo, barba y cuello dibujados para Adventura Mundi según su dibujo oficial de frente, sobre la postura del Magno de Franer, más ancha. El brazo de los fotogramas de lanzamiento es el de Máximo, de Esmeralda |
 | Magno, de espaldas | Dibujo de Franer, adaptado a los 16 colores del juego. En los tres fotogramas de lanzamiento, el brazo derecho es el de Máximo, de Esmeralda, con la manga de Magno |
 
 No se ha usado ningún retrato de la base de Lider Morti. Como los demás dibujos oficiales del juego, las figuras de Rojo Fuego, Esmeralda, Platino y HeartGold pertenecen a sus autores y no tienen un permiso concreto.
