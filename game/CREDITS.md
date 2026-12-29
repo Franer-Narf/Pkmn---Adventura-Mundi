@@ -394,6 +394,7 @@ The maps, scripts, tilesets, overworld sprites and trainer parties of Sinnoh com
 
 - Its outdoor tiles use **[Hoenn FR Style](https://github.com/Jaizu/Hoenn_FR_Style)**, by **Jaizu**,
   **Citrus Bolt**, **TheDeadHeroAlistair** and **Poffin_Case**, with special thanks to **Syreldar**.
+- Its author also names an earlier base of theirs, *Pokemon FR with Sinnoh region*, as a source of graphics.
 
 ### Bundled build tools
 

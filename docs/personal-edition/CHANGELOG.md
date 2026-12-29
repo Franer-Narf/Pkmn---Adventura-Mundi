@@ -1,3 +1,9 @@
+## 2.5 · Edificios con colores más naturales
+
+Los edificios rosas pasan a tonos teja y los morados a gris pizarra en Hoenn, Kanto, Johto y Sinnoh, de día y de noche. Son 35 mapas, entre ellos Ciudad Malvalona, Plateada, Azafrán, Malva, Trigal, Pirita, Jubileo y Rocavelo. Los cerezos y las flores siguen rosas, y los Centros Pokémon no cambian.
+
+El PokéNav dice ya en español «Mapa de Sinnoh», «Vista completa» y «Vista parcial».
+
 ## 2.5 · Sinnoh: la historia, jugada de principio a fin
 
 Una partida automática recorre Sinnoh entera andando, de la invitación en la Torre Batalla a la Montaña Dura, y guarda y continúa entre capítulos. Con ella se han corregido estos sitios:
