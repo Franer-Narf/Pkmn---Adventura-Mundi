@@ -1,0 +1,378 @@
+región	mapa	referencia	eventos gráficos base	eventos gráficos 2.5	árboles de bayas	Poké Balls	gráficos retirados	gráficos añadidos	reubicados del mismo gráfico	salidas base	salidas 2.5	salidas en igual posición	tomas día	tomas noche	paletas coincidentes/comparadas	máximo de sprites en cuadro	capturas locales de muestra día y noche	hallazgo previo	resultado y arreglo	capturas de control EN y ES
+Sinnoh	TwinleafTown	762efac5	4	3	0	0	SINNOH_BARRY	—	0	4	4	4	3	3	6/6	2	DrawDay0_01_p0 / DrawNight0_01_p0	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SandgemTown	762efac5	7	3	0	0	SINNOH_BARRY, SINNOH_ROWAN, 2×VAR_0	—	0	5	5	5	5	5	8/8	3	DrawDay0_02_p1 / DrawNight0_02_p1	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity	762efac5	21	29	0	1	2×SINNOH_GALAXY_GRUNT_M, VAR_0	ARCHIE, FISHER, MAXIE, 2×ROCKET_F, 2×ROCKET_M, SINNOH_BARRY, SINNOH_DAWN, SINNOH_LUCAS, SINNOH_POLICEMAN	2	10	9	9	13	13	44/44	5	DrawDay377_03_p379 / DrawNight377_03_p379	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route201	762efac5	7	4	0	0	SINNOH_BARRY, SINNOH_ROWAN, VAR_0	—	0	0	0	0	3	3	8/8	3	DrawDay0_04_p3 / DrawNight0_04_p3	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route202	762efac5	7	5	0	1	2×VAR_0	—	0	0	0	0	3	3	10/10	4	DrawDay0_05_p4 / DrawNight0_05_p4	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LakeVerity	762efac5	11	3	0	2	SINNOH_BARRY, SINNOH_CYRUS, 2×SINNOH_GALAXY_GRUNT_F, 2×SINNOH_GALAXY_GRUNT_M, SINNOH_MARS, SINNOH_ROWAN, VAR_1	VAR_B	0	3	2	2	2	2	4/4	3	DrawDay377_06_p382 / DrawNight377_06_p382	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VerityLakefront	762efac5	0	0	0	0	—	—	0	2	2	2	1	1	—	1	DrawDay0_07_p6 / DrawNight0_07_p6	—	Sin fallo identificado en la muestra.	—
+Sinnoh	TwinleafTown_MainHouse_1F	762efac5	2	1	0	0	SINNOH_POKEFAN_F	—	0	3	3	3	1	1	2/2	2	DrawDay0_08_p7 / DrawNight0_08_p7	—	Sin fallo identificado en la muestra.	—
+Sinnoh	TwinleafTown_MainHouse_2F	762efac5	1	0	0	0	SINNOH_BARRY	—	0	1	1	1	1	1	—	1	DrawDay0_09_p8 / DrawNight0_09_p8	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Twinleaf_Town_RivalsHouse_F1	762efac5	1	1	0	0	—	—	0	3	3	3	1	1	2/2	2	DrawDay0_10_p9 / DrawNight0_10_p9	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Twinleaf_Town_RivalsHouse_F2	762efac5	1	0	0	0	SINNOH_BARRY	—	0	1	1	1	1	1	—	1	DrawDay0_11_p10 / DrawNight0_11_p10	—	Sin fallo identificado en la muestra.	—
+Sinnoh	TwinleafTown_Haouse1	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay0_12_p11 / DrawNight0_12_p11	—	Sin fallo identificado en la muestra.	—
+Sinnoh	TwinleafTown_House2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay0_13_p12 / DrawNight0_13_p12	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SandgemTown_RivalHouse_F1	762efac5	2	2	0	0	—	—	0	3	3	3	1	1	4/4	3	DrawDay0_14_p13 / DrawNight0_14_p13	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SandgemTown_RivalHouse_F2	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay0_15_p14 / DrawNight0_15_p14	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SandgemTown_House1	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay0_16_p15 / DrawNight0_16_p15	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SandgemTown_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay0_17_p16 / DrawNight0_17_p16	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SandgemTown_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay0_18_p17 / DrawNight0_18_p17	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_PokemonSchool	762efac5	10	9	0	1	SINNOH_BARRY	—	0	2	2	2	1	1	18/18	10	DrawDay0_19_p18 / DrawNight0_19_p18	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_JubilifeTV_F1	762efac5	7	7	0	0	—	—	0	3	3	3	4	4	44/44	7	DrawDay0_20_p19 / DrawNight0_20_p19	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_JubilifeTV_F2	762efac5	6	6	0	0	—	—	0	2	2	2	1	1	12/12	7	DrawDay0_21_p20 / DrawNight0_21_p20	p20	Banda negra transitable en y=5, x=2–15. Se prolonga el suelo verde 0x201 de la fila anterior.	p1428
+Sinnoh	JubilifeCity_JubilifeTV_F3	762efac5	10	10	0	0	—	—	0	2	2	2	1	1	20/20	11	DrawDay0_22_p21 / DrawNight0_22_p21	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_JubilifeTV_F4	762efac5	4	4	0	0	—	—	0	1	1	1	1	1	8/8	5	DrawDay0_23_p22 / DrawNight0_23_p22	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_PoketchCompany_F1	762efac5	4	4	0	0	—	—	0	5	5	5	2	2	12/12	4	DrawDay0_24_p23 / DrawNight0_24_p23	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_PoketchCompany_F2	762efac5	4	4	0	0	—	—	0	2	2	2	2	2	16/16	5	DrawDay0_25_p24 / DrawNight0_25_p24	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_PoketchCompany_F3	762efac5	3	3	0	0	—	—	0	1	1	1	1	1	6/6	4	DrawDay0_26_p25 / DrawNight0_26_p25	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat1_F1	762efac5	3	3	0	0	—	—	0	3	3	3	1	1	6/6	4	DrawDay0_27_p26 / DrawNight0_27_p26	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat1_F2	762efac5	4	4	0	0	—	—	0	2	2	2	1	1	8/8	5	DrawDay0_28_p27 / DrawNight0_28_p27	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat1_F3	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay0_29_p28 / DrawNight0_29_p28	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat2_F1	762efac5	3	3	0	0	—	—	0	3	3	3	1	1	6/6	4	DrawDay0_30_p29 / DrawNight0_30_p29	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat2_F2	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay0_31_p30 / DrawNight0_31_p30	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat2_F3	762efac5	1	1	0	0	—	—	0	1	1	1	1	1	2/2	2	DrawDay0_32_p31 / DrawNight0_32_p31	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat3_F1	762efac5	4	4	0	0	—	—	0	3	3	3	1	1	8/8	5	DrawDay0_33_p32 / DrawNight0_33_p32	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat3_F2	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay0_34_p33 / DrawNight0_34_p33	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Flat3_F3	762efac5	2	2	0	0	—	—	0	1	1	1	1	1	4/4	3	DrawDay0_35_p34 / DrawNight0_35_p34	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay0_36_p35 / DrawNight0_36_p35	—	Sin fallo identificado en la muestra.	—
+Sinnoh	JubilifeCity_Mart	762efac5	4	4	0	0	—	—	0	2	2	2	1	1	8/8	5	DrawDay0_37_p36 / DrawNight0_37_p36	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity	762efac5	19	18	0	2	SINNOH_BARRY	—	0	16	16	16	12	12	42/42	5	DrawDay377_10_p386 / DrawNight377_10_p386	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaTown	762efac5	12	14	4	0	2×SINNOH_GALAXY_GRUNT_M	LITTLE_GIRL_FRLG, ROCKET_F, ROCKET_M, VAR_B	0	7	7	7	6	6	40/40	7	DrawDay0_39_p38 / DrawNight0_39_p38	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity	762efac5	24	20	0	3	2×SINNOH_BARRY, 2×SINNOH_CYNTHIA, SINNOH_CYRUS, 3×SINNOH_GALAXY_GRUNT_M	2×CLERK, MAXIE, SINNOH_SCIENTIST_M	0	12	11	11	11	11	41/41	6	DrawDay0_40_p39 / DrawNight0_40_p39	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity	762efac5	16	12	0	2	2×SINNOH_BARRY, SINNOH_ROWAN, VAR_0	—	0	10	9	9	11	11	32/32	4	DrawDay927_67_p993 / DrawNight927_67_p993	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route203	762efac5	10	10	0	3	—	—	0	1	1	1	6	6	20/20	4	DrawDay0_42_p41 / DrawNight0_42_p41	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route204	762efac5	20	20	0	6	—	—	0	2	2	2	10	10	52/52	6	DrawDay0_43_p42 / DrawNight0_43_p42	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route205_North	762efac5	10	10	4	1	—	—	0	2	2	2	5	5	20/20	5	DrawDay0_44_p43 / DrawNight0_44_p43	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route205_South	762efac5	21	21	4	4	LITTLE_GIRL_FRLG, 2×SINNOH_GALAXY_GRUNT_M	ROCKET_F, 2×ROCKET_M	0	3	3	3	9	9	43/43	5	DrawDay377_17_p393 / DrawNight377_17_p393	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route206	762efac5	22	22	4	4	—	—	0	7	6	6	14	14	48/48	4	DrawDay0_46_p45 / DrawNight0_46_p45	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route207	762efac5	17	16	4	5	VAR_0	—	1	2	2	2	8	8	38/38	6	DrawDay0_47_p46 / DrawNight0_47_p46	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route218	762efac5	11	13	4	3	—	SINNOH_POLICEMAN, SINNOH_SCIENTIST_M	0	2	0	0	4	4	30/30	11	DrawDay0_48_p47 / DrawNight0_48_p47	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route219	762efac5	3	5	0	1	—	MR_BRINEYS_BOAT, SAILOR_FRLG	0	0	0	0	2	2	10/10	4	DrawDay0_49_p48 / DrawNight0_49_p48	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route220	762efac5	10	10	0	3	—	—	0	0	0	0	6	6	24/24	4	DrawDay487_92_p578 / DrawNight487_92_p578	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route221	762efac5	16	16	4	5	—	—	0	1	1	1	8	8	40/40	6	DrawDay0_51_p50 / DrawNight0_51_p50	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ValleyWindworks	762efac5	8	8	0	4	SINNOH_GALAXY_GRUNT_M, SINNOH_LOOKER	ARCHIE, ROCKET_M	2	1	1	1	2	2	16/16	6	DrawDay0_52_p51 / DrawNight0_52_p51	p51, p1244–1245	El tejado ocultaba dos MT en (19,73) y (20,73). Se mueven una casilla al norte, en la misma zona de Surf.	p1438, p1446
+Sinnoh	EternaForest	762efac5	24	26	0	6	—	2×SINNOH_CHERYL	0	5	5	5	15	15	48/48	5	DrawDay377_25_p401 / DrawNight377_25_p401	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland	762efac5	3	3	0	0	—	—	0	3	3	3	4	4	6/6	4	DrawDay0_54_p53 / DrawNight0_54_p53	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FuegoIronworks	762efac5	1	1	0	0	—	—	0	5	5	5	3	3	4/4	2	DrawDay0_55_p54 / DrawNight0_55_p54	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FullmoonIsland	762efac5	2	2	0	0	—	—	0	2	2	2	2	2	4/4	3	DrawDay0_56_p55 / DrawNight0_56_p55	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FullmoonIsland_Forest	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	—	1	DrawDay0_57_p56 / DrawNight0_57_p56	—	Sin fallo identificado en la muestra.	—
+Sinnoh	NewmoonIsland	762efac5	2	2	0	0	—	—	0	2	2	2	2	2	4/4	3	DrawDay0_58_p57 / DrawNight0_58_p57	—	Sin fallo identificado en la muestra.	—
+Sinnoh	NewmoonIsland_Forest	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	—	1	DrawDay0_59_p58 / DrawNight0_59_p58	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaMeadow	762efac5	8	8	0	4	2×SINNOH_GALAXY_GRUNT_M	ROCKET_F, ROCKET_M	0	5	5	5	6	6	14/14	3	DrawDay0_60_p59 / DrawNight0_60_p59	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghGate_1F	762efac5	12	12	0	0	—	—	0	3	3	3	3	3	26/26	7	DrawDay0_61_p60 / DrawNight0_61_p60	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghGate_B1F	762efac5	17	17	0	5	—	—	0	1	1	1	8	8	54/54	6	DrawDay0_62_p61 / DrawNight0_62_p61	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghMine_B1F	762efac5	3	3	0	1	—	—	0	6	6	6	3	3	12/12	4	DrawDay0_63_p62 / DrawNight0_63_p62	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghMine_B2F	762efac5	12	12	0	2	—	—	0	1	1	1	5	5	36/36	6	DrawDay0_64_p63 / DrawNight0_64_p63	—	Sin fallo identificado en la muestra.	—
+Sinnoh	RavagedPath	762efac5	32	32	0	6	—	—	0	2	2	2	7	7	90/90	13	DrawDay0_65_p64 / DrawNight0_65_p64	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland_1F	762efac5	0	0	0	0	—	—	0	3	3	3	1	1	—	1	DrawDay0_66_p65 / DrawNight0_66_p65	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland_B1F_Left	762efac5	3	3	0	2	—	—	0	1	1	1	2	2	10/10	4	DrawDay0_67_p66 / DrawNight0_67_p66	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland_B1F_Right	762efac5	4	4	0	3	—	—	0	3	3	3	5	5	12/12	3	DrawDay0_68_p67 / DrawNight0_68_p67	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland_B2F_Left	762efac5	17	15	0	6	2×SINNOH_GALAXY_GRUNT_M	—	0	2	2	2	9	9	38/38	5	DrawDay0_69_p68 / DrawNight0_69_p68	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland_B2F_Right	762efac5	4	4	0	2	—	—	0	1	1	1	3	3	10/10	3	DrawDay0_70_p69 / DrawNight0_70_p69	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland_B3F	762efac5	1	1	0	1	—	—	0	4	4	4	2	2	4/4	2	DrawDay0_71_p70 / DrawNight0_71_p70	—	Sin fallo identificado en la muestra.	—
+Sinnoh	WaywardCave_1F	762efac5	26	26	0	4	—	—	0	4	4	4	20	20	52/52	5	DrawDay0_72_p71 / DrawNight0_72_p71	—	El campo visual está limitado por la oscuridad de la cueva sin Destello.	—
+Sinnoh	WaywardCave_B1F	762efac5	3	3	0	3	—	—	0	2	2	2	4	4	8/8	3	DrawDay0_73_p72 / DrawNight0_73_p72	—	El campo visual está limitado por la oscuridad de la cueva sin Destello.	—
+Sinnoh	OldChateau_Entrance	762efac5	0	0	0	0	—	—	0	7	7	7	3	3	—	1	DrawDay0_74_p73 / DrawNight0_74_p73	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OldChateau_SideRoom_1	762efac5	1	1	0	1	—	—	0	2	2	2	1	1	2/2	2	DrawDay0_75_p74 / DrawNight0_75_p74	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OldChateau_SideRoom_2	762efac5	1	1	0	1	—	—	0	2	2	2	1	1	2/2	2	DrawDay0_76_p75 / DrawNight0_76_p75	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OldChateau_DiningRoom	762efac5	2	2	0	2	—	—	0	2	2	2	3	3	4/4	2	DrawDay377_44_p420 / DrawNight377_44_p420	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OldChateau_2F	762efac5	3	3	0	2	—	—	0	17	17	17	3	3	6/6	3	DrawDay0_78_p77 / DrawNight0_78_p77	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route206_North	762efac5	3	0	0	0	2×CLERK, SINNOH_SCIENTIST_M	—	0	2	0	0	1	1	—	1	DrawDay0_79_p78 / DrawNight0_79_p78	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route206_South	762efac5	3	3	0	0	—	—	0	2	2	2	2	2	12/12	4	DrawDay0_80_p79 / DrawNight0_80_p79	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route218_East	762efac5	2	0	0	0	FISHER, SINNOH_POLICEMAN	—	0	2	0	0	1	1	—	1	DrawDay0_81_p80 / DrawNight0_81_p80	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route218_West	762efac5	2	0	0	0	SINNOH_POLICEMAN, SINNOH_SCIENTIST_M	—	0	2	0	0	1	1	—	1	DrawDay0_82_p81 / DrawNight0_82_p81	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route221_House	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay0_83_p82 / DrawNight0_83_p82	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronIsland_House	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay0_84_p83 / DrawNight0_84_p83	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FuegoIronworks_Inside	762efac5	12	12	0	8	—	—	1	2	2	2	7	7	26/26	4	DrawDay377_47_p423 / DrawNight377_47_p423	p1247	Las cajas ocultaban la Parte Roja en (28,16). Se mueve a (28,15).	p1439
+Sinnoh	OreburghCity_Flat1_F1	762efac5	3	3	0	0	—	—	0	3	3	3	1	1	6/6	4	DrawDay0_86_p85 / DrawNight0_86_p85	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_Flat1_F2	762efac5	4	4	0	0	—	—	0	1	1	1	1	1	8/8	5	DrawDay0_87_p86 / DrawNight0_87_p86	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_Flat2_F1	762efac5	3	3	0	0	—	—	0	3	3	3	1	1	6/6	4	DrawDay0_88_p87 / DrawNight0_88_p87	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_Flat2_F2	762efac5	3	3	0	0	—	—	0	1	1	1	1	1	6/6	4	DrawDay0_89_p88 / DrawNight0_89_p88	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_Flat3_F1	762efac5	3	3	0	0	—	—	0	3	3	3	1	1	6/6	4	DrawDay0_90_p89 / DrawNight0_90_p89	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_Flat3_F2	762efac5	3	3	0	0	—	—	0	1	1	1	2	2	12/12	4	DrawDay0_91_p90 / DrawNight0_91_p90	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_House1	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay0_92_p91 / DrawNight0_92_p91	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_House2	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay0_93_p92 / DrawNight0_93_p92	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_House3	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay0_94_p93 / DrawNight0_94_p93	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_Gym	762efac5	4	4	0	0	—	—	0	3	3	3	2	2	14/14	5	DrawDay377_49_p425 / DrawNight377_49_p425	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_PokemonCenter_1F	762efac5	7	7	0	0	—	—	0	3	2	2	1	1	14/14	8	DrawDay95_01_p95 / DrawNight95_01_p95	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_02_p96 / DrawNight95_02_p96	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_MiningMuseum	762efac5	7	7	0	0	—	—	1	6	6	6	2	2	14/14	5	DrawDay95_03_p97 / DrawNight95_03_p97	—	Sin fallo identificado en la muestra.	—
+Sinnoh	OreburghCity_MiningMuseum_2F	762efac5	1	1	0	0	—	—	0	1	1	1	1	1	2/2	2	DrawDay95_04_p98 / DrawNight95_04_p98	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaTown_FlowerShop	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay95_05_p99 / DrawNight95_05_p99	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaTown_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay95_06_p100 / DrawNight95_06_p100	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaTown_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_07_p101 / DrawNight95_07_p101	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_Flat1_F1	762efac5	3	3	0	0	—	—	0	3	3	3	1	1	6/6	4	DrawDay95_08_p102 / DrawNight95_08_p102	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_Flat1_F2	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_09_p103 / DrawNight95_09_p103	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_HerbShop	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_10_p104 / DrawNight95_10_p104	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_UndergroundManHouse	762efac5	5	5	0	0	—	—	0	2	2	2	1	1	10/10	6	DrawDay95_11_p105 / DrawNight95_11_p105	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_CycleShop	762efac5	4	4	0	0	—	—	0	2	2	2	1	1	8/8	5	DrawDay95_12_p106 / DrawNight95_12_p106	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_House1	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_13_p107 / DrawNight95_13_p107	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_House2	762efac5	0	0	0	0	—	—	0	2	2	2	1	1	—	1	DrawDay95_14_p108 / DrawNight95_14_p108	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_Gym	762efac5	5	5	0	0	—	—	0	3	3	3	2	2	12/12	5	DrawDay95_15_p109 / DrawNight95_15_p109	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_PokemonCenter_F1	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay95_16_p110 / DrawNight95_16_p110	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_17_p111 / DrawNight95_17_p111	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_GalacticBuilding_1F	762efac5	6	2	0	0	SINNOH_GALAXY_GRUNT_F, 4×SINNOH_GALAXY_GRUNT_M, SINNOH_LOOKER	ROCKET_F, ROCKET_M	0	4	4	4	2	2	—	1	DrawDay377_52_p428 / DrawNight377_52_p428	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_GalacticBuilding_2F	762efac5	5	3	0	1	2×SINNOH_GALAXY_GRUNT_F, 2×SINNOH_GALAXY_GRUNT_M	ROCKET_F, ROCKET_M	0	2	2	2	2	2	2/2	2	DrawDay95_19_p113 / DrawNight95_19_p113	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_GalacticBuilding_3F	762efac5	4	3	0	1	SINNOH_GALAXY_GRUNT_F, SINNOH_GALAXY_GRUNT_M	ROCKET_F	0	2	2	2	2	2	2/2	2	DrawDay95_20_p114 / DrawNight95_20_p114	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_GalacticBuilding_4F	762efac5	8	9	0	4	SINNOH_JUPITER	MAXIE, ROCKET_CELIA	0	1	1	1	3	3	30/30	7	DrawDay377_55_p431 / DrawNight377_55_p431	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_GalacticBuilding_B1F	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_22_p116 / DrawNight95_22_p116	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_GalacticBuilding_RotomsRoom	762efac5	1	0	0	0	SINNOH_ROWAN	—	0	1	1	1	1	1	—	1	DrawDay95_23_p117 / DrawNight95_23_p117	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_Library_F1	762efac5	3	3	0	0	—	—	0	3	3	3	3	3	12/12	4	DrawDay95_24_p118 / DrawNight95_24_p118	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_Library_F2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay95_25_p119 / DrawNight95_25_p119	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_Library_F3	762efac5	5	2	0	0	SINNOH_BARRY, SINNOH_ROWAN, VAR_0	—	0	1	1	1	1	1	4/4	3	DrawDay95_26_p120 / DrawNight95_26_p120	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_House1	762efac5	0	0	0	0	—	—	0	2	2	2	1	1	—	1	DrawDay95_27_p121 / DrawNight95_27_p121	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_House2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay95_28_p122 / DrawNight95_28_p122	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_House3	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay95_29_p123 / DrawNight95_29_p123	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_House4	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay95_30_p124 / DrawNight95_30_p124	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_HarborInn	762efac5	0	0	0	0	—	—	0	2	2	2	1	1	—	1	DrawDay95_31_p125 / DrawNight95_31_p125	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_PokemonCenter_1F	762efac5	5	5	0	0	—	—	0	3	2	2	1	1	10/10	6	DrawDay95_32_p126 / DrawNight95_32_p126	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_33_p127 / DrawNight95_33_p127	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CanalaveCity_Gym	762efac5	9	9	0	0	—	—	0	3	3	3	4	4	22/22	6	DrawDay95_34_p128 / DrawNight95_34_p128	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ValleyWindoworks_Indoor	762efac5	7	6	0	0	SINNOH_CHARON, 3×SINNOH_GALAXY_GRUNT_M, SINNOH_MARS	ARCHIE, ROCKET_F, ROCKET_M, ROCKET_SARA	0	2	2	2	2	2	4/4	3	DrawDay377_58_p434 / DrawNight377_58_p434	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route205_House	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay95_36_p130 / DrawNight95_36_p130	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaTown_House1	762efac5	4	4	0	0	—	—	0	2	2	2	1	1	8/8	5	DrawDay95_37_p131 / DrawNight95_37_p131	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaTown_House2	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay95_38_p132 / DrawNight95_38_p132	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FloaromaMeadow_House	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay95_39_p133 / DrawNight95_39_p133	—	Sin fallo identificado en la muestra.	—
+Sinnoh	EternaCity_Flat1_F3	762efac5	4	4	0	0	—	—	0	1	1	1	1	1	8/8	5	DrawDay95_40_p134 / DrawNight95_40_p134	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity	762efac5	20	27	0	0	—	PICNICKER_FRLG, SINNOH_BARRY, SINNOH_BATTLE_GIRL, SINNOH_BRUJA, 2×SINNOH_RECEPTIONIST, VAR_B	0	18	10	10	13	13	56/56	5	DrawDay377_59_p435 / DrawNight377_59_p435	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown	762efac5	17	17	4	2	SINNOH_BARRY	VAR_B	0	9	9	9	9	9	45/45	7	DrawDay377_60_p436 / DrawNight377_60_p436	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CelesticTown	762efac5	7	6	0	1	SINNOH_CYNTHIA, SINNOH_GALAXY_GRUNT_M	ROCKET_M	1	6	6	6	5	5	10/10	2	DrawDay377_61_p437 / DrawNight377_61_p437	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route208	762efac5	21	23	4	3	—	SINNOH_BREEDER_M, SINNOH_MON_CLEFAIRY	0	3	2	2	8	8	50/50	6	DrawDay95_44_p138 / DrawNight95_44_p138	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route209	762efac5	26	26	4	8	—	—	0	2	1	1	11	11	72/72	6	DrawDay707_98_p804 / DrawNight707_98_p804	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route210_North	762efac5	25	25	4	6	—	—	3	1	1	1	8	8	50/50	7	DrawDay95_46_p140 / DrawNight95_46_p140	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route210_South	762efac5	25	24	4	4	SINNOH_CYNTHIA	—	4	1	1	1	9	9	50/50	6	DrawDay377_65_p441 / DrawNight377_65_p441	p441, p1264, p1373–1374, p1392, p1405	La hierba larga ocultaba a entrenadores y un objeto. Hierba 0x00D solo bajo los siete entrenadores y el objeto, sin moverlos. El jugador queda casi oculto al caminar por la hierba larga. Pendiente de CL-11.	p1431–1436, p1443
+Sinnoh	Route211_East	762efac5	20	20	4	3	—	—	0	1	1	1	6	6	60/60	15	DrawDay95_48_p142 / DrawNight95_48_p142	—	Prueba de concentración de sprites. Sin cambios de etiqueta de paleta.	p1441
+Sinnoh	Route211_West	762efac5	6	6	0	2	—	—	0	1	1	1	3	3	14/14	4	DrawDay95_49_p143 / DrawNight95_49_p143	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route212_North	762efac5	22	23	4	6	—	SINNOH_FAT_MAN	0	3	1	1	10	10	48/48	7	DrawDay95_50_p144 / DrawNight95_50_p144	p808, p1196	El seto ocultaba al jugador durante 24 pasos. Se prolonga el dibujo del paso sur 0x016 en x=17, y=10–33. Se mantienen los setos cerrados.	p1429, p1448
+Sinnoh	Route212_South	762efac5	40	40	4	12	—	—	2	1	1	1	15	15	94/94	8	DrawDay95_51_p145 / DrawNight95_51_p145	—	Sin fallo identificado en la muestra.	—
+Sinnoh	AmitySquare	762efac5	15	18	0	4	—	BLACK_BELT_FRLG, SINNOH_BEAUTY, SINNOH_MON_PIKACHU	0	4	0	0	8	8	40/40	5	DrawDay95_52_p146 / DrawNight95_52_p146	—	Sin fallo identificado en la muestra.	—
+Sinnoh	TrophyGarden	762efac5	0	0	0	0	—	—	0	2	2	2	1	1	—	1	DrawDay95_53_p147 / DrawNight95_53_p147	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_Outside_North	762efac5	7	7	0	0	—	—	0	3	3	3	5	5	14/14	4	DrawDay95_54_p148 / DrawNight95_54_p148	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_Outside_South	762efac5	8	8	0	0	—	—	0	3	3	3	6	6	18/18	4	DrawDay377_72_p448 / DrawNight377_72_p448	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_B1F	762efac5	24	24	0	6	—	—	0	2	2	2	8	8	48/48	7	DrawDay95_56_p150 / DrawNight95_56_p150	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_1F_South	762efac5	7	7	0	2	SINNOH_CYRUS	ROCKET_OSCAR	0	3	3	3	5	5	24/24	6	DrawDay597_20_p616 / DrawNight597_20_p616	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_1F_North_Room1	762efac5	20	18	0	7	2×SINNOH_GALAXY_GRUNT_M	—	0	4	4	4	9	9	48/48	7	DrawDay95_58_p152 / DrawNight95_58_p152	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_1F_North_Room2	762efac5	0	0	0	0	—	—	0	2	2	2	2	2	—	1	DrawDay377_76_p452 / DrawNight377_76_p452	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_ManiacTunnelRoom	762efac5	0	0	0	0	—	—	0	2	2	2	2	2	—	1	DrawDay377_77_p453 / DrawNight377_77_p453	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room1	762efac5	0	0	0	0	—	—	0	4	4	4	2	2	—	1	DrawDay377_78_p454 / DrawNight377_78_p454	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room2	762efac5	1	1	0	0	—	—	0	4	4	4	1	1	2/2	2	DrawDay95_62_p156 / DrawNight95_62_p156	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room3	762efac5	1	1	0	0	—	—	0	4	4	4	1	1	2/2	2	DrawDay95_63_p157 / DrawNight95_63_p157	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room4	762efac5	0	0	0	0	—	—	0	3	3	3	1	1	—	1	DrawDay95_64_p158 / DrawNight95_64_p158	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room5	762efac5	0	0	0	0	—	—	0	4	4	4	1	1	—	1	DrawDay95_65_p159 / DrawNight95_65_p159	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room6	762efac5	0	0	0	0	—	—	0	4	4	4	1	1	—	1	DrawDay95_66_p160 / DrawNight95_66_p160	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room7	762efac5	4	4	0	4	—	—	0	1	1	1	1	1	8/8	5	DrawDay95_67_p161 / DrawNight95_67_p161	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room1_Northwest	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_68_p162 / DrawNight95_68_p162	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room1_Southeast	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_69_p163 / DrawNight95_69_p163	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room2_Northeast	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_70_p164 / DrawNight95_70_p164	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room2_Southeast	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_71_p165 / DrawNight95_71_p165	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room3_Northwest	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_72_p166 / DrawNight95_72_p166	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room3_Southwest	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_73_p167 / DrawNight95_73_p167	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room4_Southeast	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_74_p168 / DrawNight95_74_p168	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room5_Southeast	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_75_p169 / DrawNight95_75_p169	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room5_Southwest	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_76_p170 / DrawNight95_76_p170	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room6_Northwest	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_77_p171 / DrawNight95_77_p171	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonRuins_Room6_Southeast	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay95_78_p172 / DrawNight95_78_p172	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_1F_TunnelRoom	762efac5	17	17	0	0	SINNOH_GALAXY_GRUNT_F, 3×SINNOH_GALAXY_GRUNT_M	ROCKET_F, 3×ROCKET_M	0	2	2	2	8	8	44/44	5	DrawDay377_79_p455 / DrawNight377_79_p455	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_2F	762efac5	7	5	0	4	2×SINNOH_LOOKER	—	0	6	6	6	9	9	10/10	3	DrawDay95_80_p174 / DrawNight95_80_p174	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_3F	762efac5	2	2	0	0	SINNOH_GALAXY_GRUNT_F, SINNOH_GALAXY_GRUNT_M	ROCKET_F, ROCKET_M	0	3	3	3	4	4	4/4	2	DrawDay377_81_p457 / DrawNight377_81_p457	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_4F_Room1	762efac5	10	10	0	2	2×SINNOH_GALAXY_GRUNT_M	2×ROCKET_M	0	5	5	5	6	6	20/20	5	DrawDay95_82_p176 / DrawNight95_82_p176	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_4F_Room3	762efac5	0	0	0	0	—	—	0	2	2	2	2	2	—	1	DrawDay377_83_p459 / DrawNight377_83_p459	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_5F	762efac5	2	2	0	0	SINNOH_GALAXY_GRUNT_F, SINNOH_GALAXY_GRUNT_M	ROCKET_F, ROCKET_M	0	2	2	2	3	3	6/6	3	DrawDay95_84_p178 / DrawNight95_84_p178	—	Sin fallo identificado en la muestra.	—
+Sinnoh	MtCoronet_6F	762efac5	1	1	0	0	SINNOH_GALAXY_GRUNT_F	ROCKET_F	0	2	1	1	2	2	2/2	2	DrawDay95_85_p179 / DrawNight95_85_p179	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LostTower_1F	762efac5	2	2	0	0	—	—	0	4	4	4	2	2	8/8	3	DrawDay377_86_p462 / DrawNight377_86_p462	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LostTower_2F	762efac5	2	2	0	1	—	—	0	5	5	5	2	2	8/8	3	DrawDay377_87_p463 / DrawNight377_87_p463	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LostTower_3F	762efac5	3	3	0	1	—	—	0	6	6	6	3	3	12/12	4	DrawDay95_88_p182 / DrawNight95_88_p182	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LostTower_4F	762efac5	6	6	0	1	—	—	0	6	6	6	2	2	18/18	7	DrawDay95_89_p183 / DrawNight95_89_p183	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LostTower_5F	762efac5	2	2	0	0	—	—	0	3	3	3	2	2	4/4	3	DrawDay95_90_p184 / DrawNight95_90_p184	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route208_Access	762efac5	3	0	0	0	SINNOH_BREEDER_M, SINNOH_BRUJA, SINNOH_MON_CLEFAIRY	—	0	2	0	0	1	1	—	1	DrawDay95_91_p185 / DrawNight95_91_p185	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route209_Access	762efac5	2	0	0	0	SINNOH_BARRY, SINNOH_BATTLE_GIRL	—	0	2	0	0	1	1	—	1	DrawDay95_92_p186 / DrawNight95_92_p186	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route212_Access	762efac5	2	0	0	0	PICNICKER_FRLG, SINNOH_FAT_MAN	—	0	2	0	0	1	1	—	1	DrawDay95_93_p187 / DrawNight95_93_p187	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route208_House	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay95_94_p188 / DrawNight95_94_p188	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route210_Cafe	762efac5	6	6	0	0	—	—	0	2	2	2	1	1	12/12	7	DrawDay95_95_p189 / DrawNight95_95_p189	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route210_House	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_01_p190 / DrawNight190_01_p190	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route212_House	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_02_p191 / DrawNight190_02_p191	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonMansion	762efac5	7	7	0	0	—	—	0	8	8	8	5	5	12/12	3	DrawDay377_91_p467 / DrawNight377_91_p467	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonMansion_MaidsRoom	762efac5	3	3	0	1	—	—	0	6	6	6	2	2	8/8	3	DrawDay190_04_p193 / DrawNight190_04_p193	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonMansion_Office	762efac5	4	4	0	1	—	—	0	2	2	2	1	1	8/8	5	DrawDay190_05_p194 / DrawNight190_05_p194	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_PoffinHouse	762efac5	4	4	0	0	—	—	0	2	2	2	1	1	8/8	5	DrawDay190_06_p195 / DrawNight190_06_p195	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_Flat1_F1	762efac5	8	8	0	0	—	—	0	3	3	3	1	1	16/16	9	DrawDay190_07_p196 / DrawNight190_07_p196	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_Flat1_F2	762efac5	4	4	0	0	—	—	0	1	1	1	1	1	8/8	5	DrawDay190_08_p197 / DrawNight190_08_p197	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_Flat2_F1	762efac5	4	4	0	0	—	—	0	3	3	3	1	1	8/8	5	DrawDay190_09_p198 / DrawNight190_09_p198	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_Flat2_F2	762efac5	2	2	0	0	—	—	0	1	1	1	1	1	4/4	3	DrawDay190_10_p199 / DrawNight190_10_p199	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_House1	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_11_p200 / DrawNight190_11_p200	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay190_12_p201 / DrawNight190_12_p201	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_ForeignBuilding	762efac5	9	9	0	0	—	—	0	1	1	1	4	4	22/22	5	DrawDay190_13_p202 / DrawNight190_13_p202	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_WestGate	762efac5	3	0	0	0	SINNOH_BEAUTY, SINNOH_MON_PIKACHU, SINNOH_RECEPTIONIST	—	0	2	0	0	1	1	—	1	DrawDay190_14_p203 / DrawNight190_14_p203	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_EastGate	762efac5	2	0	0	0	BLACK_BELT_FRLG, SINNOH_RECEPTIONIST	—	0	2	0	0	1	1	—	1	DrawDay190_15_p204 / DrawNight190_15_p204	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_16_p205 / DrawNight190_16_p205	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_Gym	762efac5	8	8	0	0	—	—	0	33	33	33	9	9	22/22	3	DrawDay1037_25_p1061 / DrawNight1037_25_p1061	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HearthomeCity_PokemonFanClub	762efac5	5	5	0	0	—	—	0	2	2	2	2	2	16/16	6	DrawDay190_18_p207 / DrawNight190_18_p207	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown_House1	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_19_p208 / DrawNight190_19_p208	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown_House2	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_20_p209 / DrawNight190_20_p209	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown_House3	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_21_p210 / DrawNight190_21_p210	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown_NewsPress	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_22_p211 / DrawNight190_22_p211	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay190_23_p212 / DrawNight190_23_p212	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_24_p213 / DrawNight190_24_p213	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SolaceonTown_DayCare	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_25_p214 / DrawNight190_25_p214	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CelesticTown_House1	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_26_p215 / DrawNight190_26_p215	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CelesticTown_House2	762efac5	3	3	0	0	—	—	0	2	2	2	2	2	12/12	4	DrawDay190_27_p216 / DrawNight190_27_p216	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CelesticTown_House3	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_28_p217 / DrawNight190_28_p217	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CelesticTown_House4	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_29_p218 / DrawNight190_29_p218	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CelesticTown_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay190_30_p219 / DrawNight190_30_p219	—	Sin fallo identificado en la muestra.	—
+Sinnoh	CelesticTown_Ruins	762efac5	3	1	0	0	SINNOH_CYNTHIA, SINNOH_CYRUS	—	0	1	1	1	2	2	2/2	2	DrawDay190_31_p220 / DrawNight190_31_p220	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity	762efac5	21	20	0	3	3×SINNOH_GALAXY_GRUNT_M, 2×SINNOH_LOOKER, SINNOH_WAKE, 2×VAR_0	MAN, ROCKET_F, ROCKET_M, SINNOH_DAWN, 2×SINNOH_LUCAS, SINNOH_RUIN_MANIAC	0	16	13	12	14	14	36/36	4	DrawDay597_31_p627 / DrawNight597_31_p627	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity	762efac5	21	22	4	1	3×SINNOH_BARRY, SINNOH_GALAXY_GRUNT_M, SINNOH_WAKE	ROCKET_M, SINNOH_SCHOOL_KID_F, SPECIES(CROAGUNK), SPECIES(PSYDUCK), 2×SPECIES(WOOPER)	2	10	9	9	10	10	33/33	7	DrawDay190_33_p222 / DrawNight190_33_p222	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity	762efac5	9	10	0	1	SINNOH_BARRY	SINNOH_POKEFAN_M, VAR_B	0	10	9	9	8	8	15/15	3	DrawDay190_34_p223 / DrawNight190_34_p223	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route213	762efac5	34	33	4	9	SINNOH_GALAXY_GRUNT_M, SINNOH_LOOKER	SINNOH_POKEFAN_M	2	7	6	6	17	17	68/68	6	DrawDay597_34_p630 / DrawNight597_34_p630	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route214	762efac5	21	21	4	5	—	—	0	3	1	1	11	11	54/54	6	DrawDay190_36_p225 / DrawNight190_36_p225	Walk27 Route214after	Apenas se veía la cabeza del coleccionista. Hierba 0x00D bajo el entrenador en (17,60). El jugador queda casi oculto al caminar por la hierba larga. Pendiente de CL-11.	p1442
+Sinnoh	Route215	762efac5	25	25	4	7	—	—	0	1	0	0	9	9	52/52	8	DrawDay190_37_p226 / DrawNight190_37_p226	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route222	762efac5	24	25	4	4	—	SINNOH_WORKER	0	3	2	2	9	9	62/62	6	DrawDay190_38_p227 / DrawNight190_38_p227	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ValorLakefront	762efac5	10	10	0	4	SINNOH_GALAXY_GRUNT_M	ROCKET_M	2	5	5	5	7	7	24/24	6	DrawDay597_38_p634 / DrawNight597_38_p634	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LakeValor	762efac5	2	2	0	2	—	—	0	3	2	2	2	2	4/4	3	DrawDay190_40_p229 / DrawNight190_40_p229	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GreatMarsh	762efac5	14	14	0	8	—	—	1	2	2	2	9	9	30/30	3	DrawDay190_41_p230 / DrawNight190_41_p230	p483, p1250	La Parte Verde estaba dentro del árbol en (49,47). Se mueve a (50,47).	p1437, p1445
+Sinnoh	ManiacTunnel	762efac5	6	6	0	1	—	—	0	2	2	2	3	3	10/10	5	DrawDay190_42_p231 / DrawNight190_42_p231	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route213_Access	762efac5	2	0	0	0	SINNOH_POKEFAN_M, SINNOH_SCHOOL_KID_F	—	0	2	0	0	1	1	—	1	DrawDay190_43_p232 / DrawNight190_43_p232	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route214_Access	762efac5	1	0	0	0	MAN	—	0	2	0	0	1	1	—	1	DrawDay190_44_p233 / DrawNight190_44_p233	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route215_Access	762efac5	1	0	0	0	SINNOH_RUIN_MANIAC	—	0	2	0	0	1	1	—	1	DrawDay190_45_p234 / DrawNight190_45_p234	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route222_Access	762efac5	2	0	0	0	SINNOH_POKEFAN_M, SINNOH_WORKER	—	0	2	0	0	1	1	—	1	DrawDay190_46_p235 / DrawNight190_46_p235	—	Sin fallo identificado en la muestra.	—
+Sinnoh	HotelGrandLake	762efac5	3	3	0	0	—	—	0	2	2	2	2	2	12/12	4	DrawDay190_47_p236 / DrawNight190_47_p236	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route222_House1	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_48_p237 / DrawNight190_48_p237	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route222_House2	762efac5	7	7	0	0	—	—	0	2	2	2	1	1	14/14	8	DrawDay190_49_p238 / DrawNight190_49_p238	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route213_FootstepHouse	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_50_p239 / DrawNight190_50_p239	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route213_House1	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_51_p240 / DrawNight190_51_p240	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route213_House2	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_52_p241 / DrawNight190_52_p241	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route213_House3	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_53_p242 / DrawNight190_53_p242	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ValorLakefront_House1	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_54_p243 / DrawNight190_54_p243	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ValorLakefront_House2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_55_p244 / DrawNight190_55_p244	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ValorLakefront_Restaurant	762efac5	11	11	0	0	—	—	0	2	2	2	2	2	24/24	12	DrawDay190_56_p245 / DrawNight190_56_p245	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_GalacticWarehouse	762efac5	2	5	0	1	—	ROCKET_JUAN, SINNOH_DAWN, SINNOH_LUCAS	1	3	3	3	2	2	16/16	5	DrawDay190_57_p246 / DrawNight190_57_p246	—	El guion de entrada desplaza al jugador. Se revisó también p1189.	—
+Sinnoh	VeilstoneCity_House1	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_58_p247 / DrawNight190_58_p247	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_House2	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_59_p248 / DrawNight190_59_p248	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_House3	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_60_p249 / DrawNight190_60_p249	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_House4	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_61_p250 / DrawNight190_61_p250	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_PrizeExchange	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_62_p251 / DrawNight190_62_p251	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_PokemonCenter_1F	762efac5	3	3	0	0	—	—	0	3	2	2	1	1	6/6	4	DrawDay190_63_p252 / DrawNight190_63_p252	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_Gym	762efac5	6	6	0	0	—	—	0	2	2	2	3	3	12/12	4	DrawDay487_02_p488 / DrawNight487_02_p488	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_GameCorner	762efac5	13	12	0	0	SINNOH_LOOKER	—	0	2	2	2	3	3	46/46	10	DrawDay190_65_p254 / DrawNight190_65_p254	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_DepartmentStore_1F	762efac5	6	6	0	0	—	—	0	4	4	4	2	2	14/14	5	DrawDay190_66_p255 / DrawNight190_66_p255	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_DepartmentStore_2F	762efac5	7	7	0	0	—	—	0	2	2	2	2	2	20/20	7	DrawDay190_67_p256 / DrawNight190_67_p256	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_DepartmentStore_3F	762efac5	6	6	0	0	—	—	0	2	2	2	3	3	24/24	6	DrawDay190_68_p257 / DrawNight190_68_p257	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_DepartmentStore_4F	762efac5	7	7	0	0	—	—	0	2	2	2	2	2	18/18	6	DrawDay190_69_p258 / DrawNight190_69_p258	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_DepartmentStore_5F	762efac5	4	4	0	0	—	—	0	2	2	2	3	3	14/14	4	DrawDay190_70_p259 / DrawNight190_70_p259	—	Sin fallo identificado en la muestra.	—
+Sinnoh	VeilstoneCity_DepartmentStore_Roof	762efac5	0	0	0	0	—	—	0	1	1	1	1	1	—	1	DrawDay190_71_p260 / DrawNight190_71_p260	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_1F	762efac5	9	8	0	2	3×SINNOH_GALAXY_GRUNT_F, SINNOH_GALAXY_GRUNT_M, SINNOH_SATURN	3×ROCKET_F, ROCKET_M	0	18	18	18	10	10	20/20	3	DrawDay190_72_p261 / DrawNight190_72_p261	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_2F	762efac5	6	6	0	2	SINNOH_GALAXY_GRUNT_F, 2×SINNOH_GALAXY_GRUNT_M	ROCKET_F, 2×ROCKET_M	0	15	15	11	9	9	14/14	3	DrawDay190_73_p262 / DrawNight190_73_p262	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_3F	762efac5	8	8	0	3	SINNOH_GALAXY_GRUNT_F, 4×SINNOH_GALAXY_GRUNT_M	ROCKET_F, 4×ROCKET_M	0	9	9	6	9	9	22/22	3	DrawDay190_74_p263 / DrawNight190_74_p263	p263, p1251–1254	El suelo tapaba al jugador, a los reclutas y una Poké Ball. Se cambian 468 casillas de 0x29D a 0x228, con el mismo dibujo en la capa inferior.	p1423–1426
+Sinnoh	GalacticHQ_4F	762efac5	1	0	0	0	SINNOH_CYRUS	—	0	4	4	3	4	4	—	1	DrawDay190_75_p264 / DrawNight190_75_p264	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_B1F	762efac5	1	1	0	0	SINNOH_GALAXY_GRUNT_M	ROCKET_M	0	2	2	2	1	1	2/2	2	DrawDay190_76_p265 / DrawNight190_76_p265	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_B2F	762efac5	6	6	0	2	3×SINNOH_GALAXY_GRUNT_M	3×ROCKET_M	0	3	3	2	6	6	16/16	3	DrawDay190_77_p266 / DrawNight190_77_p266	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_Laboratory	762efac5	3	3	0	1	—	—	0	2	2	2	3	3	6/6	3	DrawDay190_78_p267 / DrawNight190_78_p267	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_ControlRoom	762efac5	2	0	0	0	SINNOH_CHARON, SINNOH_SATURN	—	0	2	2	2	1	1	—	1	DrawDay190_79_p268 / DrawNight190_79_p268	—	Sin fallo identificado en la muestra.	—
+Sinnoh	GalacticHQ_Hall	762efac5	6	0	0	0	SINNOH_CYRUS, SINNOH_GALAXY_GRUNT_F, 3×SINNOH_GALAXY_GRUNT_M, SINNOH_LOOKER	—	0	3	3	3	2	2	—	1	DrawDay190_80_p269 / DrawNight190_80_p269	p1192	El mismo suelo ocultaba al jugador. Se corrigen las 98 casillas con 0x228.	p1427
+Sinnoh	PastoriaCity_House1	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_81_p270 / DrawNight190_81_p270	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_House2	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_82_p271 / DrawNight190_82_p271	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_House3	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_83_p272 / DrawNight190_83_p272	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_House4	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_84_p273 / DrawNight190_84_p273	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_House5	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_85_p274 / DrawNight190_85_p274	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_PokemonCenter_1F	762efac5	3	3	0	0	—	—	0	3	2	2	1	1	6/6	4	DrawDay190_86_p275 / DrawNight190_86_p275	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_GreatMarshGate	762efac5	2	2	0	0	—	—	1	2	2	2	2	2	8/8	3	DrawDay190_87_p276 / DrawNight190_87_p276	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay190_88_p277 / DrawNight190_88_p277	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PastoriaCity_Gym	762efac5	8	8	0	0	—	—	0	3	3	3	2	2	16/16	6	DrawDay190_89_p278 / DrawNight190_89_p278	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_House1	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay190_90_p279 / DrawNight190_90_p279	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_House2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_91_p280 / DrawNight190_91_p280	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_House3	762efac5	7	7	0	0	—	—	0	2	2	2	1	1	14/14	8	DrawDay190_92_p281 / DrawNight190_92_p281	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_House4	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay190_93_p282 / DrawNight190_93_p282	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay190_94_p283 / DrawNight190_94_p283	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_VistaLighthouse	762efac5	3	3	0	0	—	—	0	1	1	1	1	1	6/6	4	DrawDay190_95_p284 / DrawNight190_95_p284	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_Market	762efac5	6	6	0	0	—	—	0	2	2	2	3	3	26/26	6	DrawDay285_01_p285 / DrawNight285_01_p285	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay285_02_p286 / DrawNight285_02_p286	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SunyshoreCity_Gym	762efac5	10	10	0	0	—	—	0	2	2	2	2	2	18/18	6	DrawDay285_03_p287 / DrawNight285_03_p287	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointCity	762efac5	9	9	0	1	SINNOH_CYNTHIA	VAR_B	1	7	7	7	8	8	18/18	4	DrawDay285_04_p288 / DrawNight285_04_p288	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route216	762efac5	16	16	0	7	—	—	0	2	2	2	8	8	22/22	3	DrawDay285_05_p289 / DrawNight285_05_p289	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route217	762efac5	19	19	0	7	—	—	0	2	2	2	13	13	40/40	4	DrawDay285_06_p290 / DrawNight285_06_p290	—	Sin fallo identificado en la muestra.	—
+Sinnoh	AcuityLakefront	762efac5	3	2	0	2	SINNOH_BARRY	—	0	2	2	2	3	3	4/4	2	DrawDay285_07_p291 / DrawNight285_07_p291	—	Sin fallo identificado en la muestra.	—
+Sinnoh	LakeAcuity	762efac5	4	2	0	2	SINNOH_BARRY, SINNOH_JUPITER	—	0	3	2	2	2	2	4/4	3	DrawDay285_08_p292 / DrawNight285_08_p292	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointTemple_1F	762efac5	0	0	0	0	—	—	0	2	2	2	2	2	—	1	DrawDay285_09_p293 / DrawNight285_09_p293	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointTemple_B1F	762efac5	1	1	0	1	—	—	0	2	2	2	3	3	2/2	2	DrawDay285_10_p294 / DrawNight285_10_p294	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointTemple_B2F	762efac5	2	2	0	0	—	—	0	2	2	2	3	3	6/6	3	DrawDay285_11_p295 / DrawNight285_11_p295	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointTemple_B3F	762efac5	0	0	0	0	—	—	0	2	2	2	2	2	—	1	DrawDay285_12_p296 / DrawNight285_12_p296	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointTemple_B4F	762efac5	2	2	0	1	—	—	0	2	2	2	3	3	4/4	3	DrawDay285_13_p297 / DrawNight285_13_p297	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointTemple_B5F	762efac5	1	1	0	0	—	—	0	1	1	1	2	2	—	1	DrawDay285_14_p298 / DrawNight285_14_p298	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IcebergRuins	762efac5	1	1	0	0	—	—	0	1	1	1	2	2	2/2	2	DrawDay285_15_p299 / DrawNight285_15_p299	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route216_House	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay285_16_p300 / DrawNight285_16_p300	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route217_House1	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_17_p301 / DrawNight285_17_p301	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route217_House2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_18_p302 / DrawNight285_18_p302	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointCity_House1	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay285_19_p303 / DrawNight285_19_p303	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointCity_House2	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay285_20_p304 / DrawNight285_20_p304	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointCity_PokemonCenter_1F	762efac5	5	5	0	0	—	—	0	3	2	2	1	1	10/10	6	DrawDay285_21_p305 / DrawNight285_21_p305	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointCity_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay285_22_p306 / DrawNight285_22_p306	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointCity_Gym_1F	762efac5	2	2	0	0	—	—	0	3	3	3	2	2	4/4	2	DrawDay285_23_p307 / DrawNight285_23_p307	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SnowpointCity_Gym_B1F	762efac5	6	6	0	0	—	—	0	1	1	1	2	2	12/12	5	DrawDay285_24_p308 / DrawNight285_24_p308	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokmonLeague	762efac5	0	0	0	0	—	—	0	4	4	4	3	3	—	1	DrawDay285_25_p309 / DrawNight285_25_p309	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route223	762efac5	17	18	0	4	—	SPECIES(MANAPHY)	0	0	0	0	11	11	36/36	4	DrawDay285_26_p310 / DrawNight285_26_p310	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route224	762efac5	23	23	4	8	—	—	0	1	1	1	10	10	40/40	8	DrawDay285_27_p311 / DrawNight285_27_p311	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FlowerParadise	762efac5	0	0	0	0	—	—	0	0	0	0	1	1	—	1	DrawDay285_28_p312 / DrawNight285_28_p312	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SeabreakPath_North	762efac5	0	0	0	0	—	—	0	0	0	0	1	1	—	1	DrawDay285_29_p313 / DrawNight285_29_p313	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SeabreakPath_South	762efac5	0	0	0	0	—	—	0	0	0	0	1	1	—	1	DrawDay285_30_p314 / DrawNight285_30_p314	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SinnohVictoryRoad_1F	762efac5	12	12	0	5	—	—	0	13	13	13	14	14	30/30	4	DrawDay285_31_p315 / DrawNight285_31_p315	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SinnohVictoryRoad_2F	762efac5	32	32	0	4	—	—	0	3	3	3	12	12	80/80	7	DrawDay487_38_p524 / DrawNight487_38_p524	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SinnohVictoryRoad_B1F	762efac5	8	8	0	3	—	—	0	3	3	3	7	7	16/16	4	DrawDay285_33_p317 / DrawNight285_33_p317	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SinnohVictoryRoad_1F_Room1	762efac5	0	0	0	0	—	—	0	2	2	2	2	2	—	1	DrawDay285_34_p318 / DrawNight285_34_p318	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SinnohVictoryRoad_1F_Room2	762efac5	29	29	0	4	—	—	0	2	2	2	10	10	64/64	7	DrawDay285_35_p319 / DrawNight285_35_p319	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SinnohVictoryRoad_1F_Room3	762efac5	0	0	0	0	—	—	0	2	2	2	2	2	—	1	DrawDay285_36_p320 / DrawNight285_36_p320	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonLeague_SouthPokemonCenter_1F	762efac5	3	3	0	0	—	—	0	3	2	2	1	1	6/6	4	DrawDay285_37_p321 / DrawNight285_37_p321	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonLeague_AaronRoom	762efac5	1	1	0	0	—	—	0	2	2	2	2	2	2/2	2	DrawDay487_43_p529 / DrawNight487_43_p529	—	Se repite la entrada tras la escena automática.	p1444
+Sinnoh	PokemonLeague_BerthaRoom	762efac5	1	1	0	0	—	—	0	2	2	2	2	2	2/2	2	DrawDay285_39_p323 / DrawNight285_39_p323	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonLeague_FlintRoom	762efac5	1	1	0	0	—	—	0	2	2	2	2	2	2/2	2	DrawDay285_40_p324 / DrawNight285_40_p324	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonLeague_LucianRoom	762efac5	1	1	0	0	—	—	0	2	2	2	2	2	2/2	2	DrawDay285_41_p325 / DrawNight285_41_p325	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonLeague_ChampionRoom	762efac5	1	0	0	0	SINNOH_CYNTHIA	—	0	2	2	2	2	2	—	1	DrawDay285_42_p326 / DrawNight285_42_p326	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonLeague_HallOfFameRoom	762efac5	2	0	0	0	SINNOH_CYNTHIA, SINNOH_ROWAN	—	0	1	1	1	1	1	—	1	DrawDay285_43_p327 / DrawNight285_43_p327	—	Sin fallo identificado en la muestra.	—
+Sinnoh	PokemonLeague_NorthPokemonCenter_1F	762efac5	8	7	0	0	SINNOH_BARRY	—	0	5	4	4	3	3	30/30	8	DrawDay285_44_p328 / DrawNight285_44_p328	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route225	762efac5	27	28	4	7	—	SINNOH_RICH_BOY	2	3	1	1	11	11	64/64	8	DrawDay285_45_p329 / DrawNight285_45_p329	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route226	762efac5	13	14	4	4	—	SINNOH_SCHOOL_KID_F	1	2	1	1	7	7	28/28	7	DrawDay285_46_p330 / DrawNight285_46_p330	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route227	762efac5	10	9	0	3	SINNOH_BARRY	—	0	1	1	1	6	6	14/14	3	DrawDay285_47_p331 / DrawNight285_47_p331	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route228	762efac5	22	23	4	6	—	SINNOH_ACE_TRAINER_F	0	3	2	2	10	10	50/50	5	DrawDay285_48_p332 / DrawNight285_48_p332	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route229	762efac5	17	17	4	3	—	—	0	0	0	0	5	5	38/38	7	DrawDay285_49_p333 / DrawNight285_49_p333	p539, p1262	La capa superior de 0x227 tapaba el árbol de Corte en (53,20). Se usa el suelo vecino 0x001 debajo del árbol. El jugador queda casi oculto al caminar por la hierba larga. Pendiente de CL-11.	p1430
+Sinnoh	Route230	762efac5	16	16	4	2	—	—	0	0	0	0	7	7	36/36	5	DrawDay285_50_p334 / DrawNight285_50_p334	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FightArea	762efac5	23	26	4	0	—	SINNOH_ACE_TRAINER_M, SINNOH_PALMER, SINNOH_ROWAN	1	8	6	4	10	10	69/69	8	DrawDay927_58_p984 / DrawNight927_58_p984	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SurvivalArea	762efac5	8	7	0	2	SINNOH_BARRY	—	0	5	5	5	4	4	14/14	3	DrawDay285_52_p336 / DrawNight285_52_p336	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ResortArea	762efac5	11	11	4	1	—	—	0	4	4	4	4	4	26/26	7	DrawDay285_53_p337 / DrawNight285_53_p337	—	Sin fallo identificado en la muestra.	—
+Sinnoh	StarkMountain	762efac5	7	4	0	2	2×SINNOH_GALAXY_GRUNT_M, SINNOH_LOOKER	—	0	1	1	1	3	3	6/6	3	DrawDay285_54_p338 / DrawNight285_54_p338	—	Sin fallo identificado en la muestra.	—
+Sinnoh	IronRuins	762efac5	1	1	0	0	—	—	0	1	1	1	2	2	2/2	2	DrawDay285_55_p339 / DrawNight285_55_p339	—	Sin fallo identificado en la muestra.	—
+Sinnoh	RockPeakRuins	762efac5	1	1	0	0	—	—	0	0	0	0	1	1	2/2	2	DrawDay285_56_p340 / DrawNight285_56_p340	—	Sin fallo identificado en la muestra.	—
+Sinnoh	StarkMountain_Room1	762efac5	17	12	0	4	SINNOH_CHARON, 2×SINNOH_GALAXY_GRUNT_M, SINNOH_JUPITER, SINNOH_MARS	—	0	2	2	2	5	5	32/32	7	DrawDay285_57_p341 / DrawNight285_57_p341	—	Sin fallo identificado en la muestra.	—
+Sinnoh	StarkMountain_Room3	762efac5	10	6	0	0	SINNOH_CHARON, 2×SINNOH_GALAXY_GRUNT_M, SINNOH_LOOKER	—	0	1	1	1	2	2	6/6	3	DrawDay487_61_p547 / DrawNight487_61_p547	—	Sin fallo identificado en la muestra.	—
+Sinnoh	StarkMountain_Room2_West	762efac5	14	14	0	3	—	—	1	2	2	2	10	10	26/26	3	DrawDay285_59_p343 / DrawNight285_59_p343	—	Sin fallo identificado en la muestra.	—
+Sinnoh	StarkMountain_Room2_East	762efac5	17	17	0	5	—	—	1	0	0	0	10	10	44/44	5	DrawDay487_63_p549 / DrawNight487_63_p549	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route225_Access	762efac5	2	0	0	0	SINNOH_ACE_TRAINER_M, SINNOH_RICH_BOY	—	0	2	0	0	1	1	—	1	DrawDay285_61_p345 / DrawNight285_61_p345	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route226_Access	762efac5	2	0	0	0	SINNOH_ACE_TRAINER_F, SINNOH_SCHOOL_KID_F	—	0	2	0	0	1	1	—	1	DrawDay285_62_p346 / DrawNight285_62_p346	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route225_House	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_63_p347 / DrawNight285_63_p347	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route226_House	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_64_p348 / DrawNight285_64_p348	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route227_House	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_65_p349 / DrawNight285_65_p349	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route228_House1	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_66_p350 / DrawNight285_66_p350	—	Sin fallo identificado en la muestra.	—
+Sinnoh	Route228_House2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_67_p351 / DrawNight285_67_p351	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FightArea_House1	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay285_68_p352 / DrawNight285_68_p352	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FightArea_House2	762efac5	4	4	0	0	—	—	0	2	2	2	1	1	8/8	5	DrawDay285_69_p353 / DrawNight285_69_p353	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FightArea_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay285_70_p354 / DrawNight285_70_p354	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FightArea_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay285_71_p355 / DrawNight285_71_p355	—	Sin fallo identificado en la muestra.	—
+Sinnoh	FightArea_FrontierGate	762efac5	6	6	0	0	—	—	0	2	2	2	2	2	24/24	7	DrawDay285_72_p356 / DrawNight285_72_p356	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SurvivalArea_House1	762efac5	2	2	0	0	—	—	0	2	2	2	1	1	4/4	3	DrawDay285_73_p357 / DrawNight285_73_p357	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SurvivalArea_House2	762efac5	1	1	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_74_p358 / DrawNight285_74_p358	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SurvivalArea_PokemonCenter_1F	762efac5	4	4	0	0	—	—	0	3	2	2	1	1	8/8	5	DrawDay285_75_p359 / DrawNight285_75_p359	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SurvivalArea_Mart	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay285_76_p360 / DrawNight285_76_p360	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SurvivalArea_Battleground	762efac5	15	15	0	0	—	—	0	2	2	2	1	1	2/2	2	DrawDay285_77_p361 / DrawNight285_77_p361	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ResortArea_House	762efac5	3	3	0	0	—	—	0	2	2	2	1	1	6/6	4	DrawDay285_78_p362 / DrawNight285_78_p362	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ResortArea_PokemonCenter_1F	762efac5	3	3	0	0	—	—	0	3	2	2	1	1	6/6	4	DrawDay285_79_p363 / DrawNight285_79_p363	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ResortArea_RibbonSyndicate_F1	762efac5	5	5	0	0	—	—	0	3	3	3	1	1	10/10	6	DrawDay285_80_p364 / DrawNight285_80_p364	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ResortArea_RibbonSyndicate_F2	762efac5	4	4	0	0	—	—	0	1	1	1	1	1	8/8	5	DrawDay285_81_p365 / DrawNight285_81_p365	—	Sin fallo identificado en la muestra.	—
+Sinnoh	ResortArea_Villa	762efac5	12	9	0	0	SINNOH_BARRY, SINNOH_CYNTHIA, SINNOH_ROWAN	—	0	2	2	2	1	1	2/2	2	DrawDay285_82_p366 / DrawNight285_82_p366	—	Sin fallo identificado en la muestra.	—
+Sinnoh	SandgemTown_Lab	Nuevo en CL-7	—	8	0	3	—	3×ITEM_BALL, SINNOH_DAWN, SINNOH_LUCAS, SINNOH_ROWAN, SINNOH_SCIENTIST_F, SINNOH_SCIENTIST_M	0	—	2	0	2	2	10/10	4	DrawDay285_83_p367 / DrawNight285_83_p367	—	Mapa propio, sin equivalente en la base. Entrada y salidas comprobadas en CX-28.	—
+Hoenn	LittlerootTown	adventura-2.4-stable	8	9	0	0	—	VAR_B	0	3	3	3	3	3	8/8	3	DrawDay597_80_p676 / DrawNight597_80_p676	—	Mapa binario y posiciones de salidas idénticos a 2.4. Se añaden eventos variables.	—
+Hoenn	PetalburgCity	adventura-2.4-stable	9	9	0	2	—	—	0	6	6	6	6	6	14/14	3	DrawDay487_67_p553 / DrawNight487_67_p553	—	Mapa binario y posiciones de salidas idénticos a 2.4.	—
+Hoenn	Route104	adventura-2.4-stable	34	35	10	4	—	VAR_B	0	8	8	8	16	16	48/48	5	DrawDay487_68_p554 / DrawNight487_68_p554	—	Mapa binario y posiciones de salidas idénticos a 2.4. Se añaden eventos variables.	—
+Kanto	PalletTown_Frlg	adventura-2.4-stable	4	6	0	0	—	VAR_B, VAR_C	0	3	3	3	2	2	4/4	3	DrawDay487_69_p555 / DrawNight487_69_p555	—	Mapa binario y posiciones de salidas idénticos a 2.4. Se añaden eventos variables.	—
+Kanto	ViridianCity_Frlg	adventura-2.4-stable	9	9	0	1	—	—	0	5	5	5	5	5	18/18	5	DrawDay285_88_p372 / DrawNight285_88_p372	—	Mapa binario y posiciones de salidas idénticos a 2.4.	—
+Kanto	PewterCity_Frlg	adventura-2.4-stable	7	7	0	0	—	—	0	7	7	7	7	7	18/18	3	DrawDay487_71_p557 / DrawNight487_71_p557	—	Mapa binario y posiciones de salidas idénticos a 2.4.	—
+Johto	NewBarkTown	adventura-2.4-stable	4	5	0	0	—	VAR_B	0	8	8	8	4	4	10/10	3	DrawDay285_90_p374 / DrawNight285_90_p374	—	Mapa binario y posiciones de salidas idénticos a 2.4. Se añaden eventos variables.	—
+Johto	GoldenrodCity	adventura-2.4-stable	41	41	0	0	—	—	0	16	16	16	14	14	36/36	5	DrawDay1147_14_p1160 / DrawNight1147_14_p1160	—	Mapa binario y posiciones de salidas idénticos a 2.4.	—
+Johto	Route37	adventura-2.4-stable	18	18	1	0	—	—	0	2	2	2	6	6	12/12	6	DrawDay487_74_p560 / DrawNight487_74_p560	—	Mapa binario y posiciones de salidas idénticos a 2.4.	—
