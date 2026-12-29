@@ -160,6 +160,8 @@ def main():
             cell = reach.cells.base(*nxt[:3])
             if cell[2] in rails and not (cell[1] == 15 and elev <= 3):
                 continue  # el puente estrecho es para la bici acrobática; a pie se pasa por debajo
+            if arrow.get(reach.cells.base(mid, x, y)[2]) == beside.get(nxt[:3], 0) and (x, y) in reach.warps.get(mid, {}):
+                continue  # hacia donde señala la flecha se cambia de mapa
             if nxt[:3] in beside and nxt[:3] not in changed:
                 key = beside[nxt[:3]]
                 yield walk(slide(nxt, next(d for d in DIRS if KEY[d] == key)), key)

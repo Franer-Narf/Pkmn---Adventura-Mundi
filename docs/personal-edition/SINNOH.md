@@ -8,7 +8,7 @@ Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los b
 
 Franer puede pegar esto en Codex junto con este archivo:
 
-> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz los bloques de las olas 3A y 3B, en este orden: CX-13, CX-14, CX-25, CX-26, CX-17A, CX-28, CX-27, CX-15, CX-16 y CX-17B. Si alguno ya está terminado en el apartado 6, pasa al siguiente. Antes de CX-15 une otra vez `origin/sinnoh-2.5` a tu rama. No ejecutes `import_zone.py`. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
+> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge origin/sinnoh-2.5` desde `sinnoh-2.5-codex`, sin rebase. Haz los bloques de las olas 3A y 3B, en este orden: CX-13, CX-14, CX-25, CX-26, CX-17A, CX-28, CX-27, CX-15, CX-16 y CX-17B. Si alguno ya está terminado en el apartado 6, pasa al siguiente. Antes de CX-15 une otra vez `origin/sinnoh-2.5` a tu rama. No ejecutes `import_zone.py`. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
 
 ---
 
