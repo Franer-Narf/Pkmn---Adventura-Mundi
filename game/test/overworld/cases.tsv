@@ -489,3 +489,4 @@ SinnohPokeathlon	lua/SinnohPokeathlon.lua	fresh	0	required
 SinnohSites	lua/SinnohSites.lua	fresh	0	required
 SinnohFriends	lua/SinnohFriends.lua	fresh	0	required
 SinnohMachines	lua/SinnohMachines.lua	fresh	0	required
+SinnohCampaign	lua/SinnohCampaign.lua	fresh	0	manual

@@ -216,7 +216,7 @@ def read_inventory():
                'bank_pc_lib.lua', 'follower_interaction_lib.lua', 'phase6_residential.lua', 'resource_peaks.lua',
                'english_view.lua',
                'secret_base_test_lib.lua', 'sinnoh_recorrido.lua', 'sinnoh_field.lua',
-               'sinnoh_story_lib.lua'}
+               'sinnoh_story_lib.lua', 'sinnoh_viaje.lua'}
     discovered = {'lua/' + p.name for p in (HERE / 'lua').glob('*.lua') if p.name not in helpers}
     if set(suites) != discovered:
         raise ValueError(f'canonical inventory mismatch: unclassified={sorted(discovered - set(suites))}; missing={sorted(set(suites) - discovered)}')

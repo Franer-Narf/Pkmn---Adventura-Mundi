@@ -187,8 +187,19 @@ VeilstoneCity_EventScript_MayaClimbs:
 	return
 
 VeilstoneCity_EventScript_PtNpc1::
+	goto_if_ge VAR_SINNOH_STORY, 33, VeilstoneCity_EventScript_PtNpc1After
 	msgbox VeilstoneCity_Text_PtNpc1, MSGBOX_NPC
 	end
+
+VeilstoneCity_EventScript_PtNpc1After:
+	msgbox VeilstoneCity_Text_PtNpc1After, MSGBOX_NPC
+	end
+
+VeilstoneCity_Text_PtNpc1After:
+	.string "The warehouse is dark at last.\n"
+	.string "I sleep worse without its lights.\p"
+	.string "For months I knew something was\n"
+	.string "wrong, and all I did was watch.$"
 
 VeilstoneCity_Text_PtNpc1:
 	.string "There are lights on in that\n"

@@ -45,8 +45,10 @@ local function addDays(n)
   F.w16(F.sb2() + 0x0E, F.r16(F.sb2() + 0x0E) + minutes // 60)
   F.w8(F.sb2() + 0x10, minutes % 60)
 end
--- Deja preparado un combate en un lugar, con el día de hoy.
+-- Deja preparado un combate en un lugar, con el día de hoy. El día dura media hora de juego: se vuelve a su
+-- principio para que no acabe a mitad de un combate, que entonces lo deciden los aliados solos.
 local function prepare(site, sides, phase, owners)
+  F.w8(F.sb2() + 0x10, F.r8(F.sb2() + 0x10) // 30 * 30)
   setv(ACTIVE, site); setv(SIDES, sides); setv(PHASE, phase or BATTLE); setv(OWNERS, owners or 8)
   setv(SCENE, 0); setv(PARTNER, 0); setv(HEALS, 0)
 end
@@ -95,7 +97,8 @@ local function mission(tag, site, who, win, dx)
   if who == 1 then L.fight(tag .. "-jefe", win) else double(tag .. "-jefe", win) end
   if win == false then
     F.check(tag .. ": al perder se despierta fuera", L.read(tag, function() return B.unlocked() and not L.at(s.map) end, "A", 6000))
-    F.check(tag .. ": y se puede volver a intentar", L.var(SCENE) == 2 + LOST and L.var(PHASE) == BATTLE)
+    F.check(tag .. ": y se puede volver a intentar", L.var(SCENE) == 2 + LOST and L.var(PHASE) == BATTLE,
+      string.format("escena %d, fase %d, minuto %d", L.var(SCENE), L.var(PHASE), F.r8(F.sb2() + 0x10)))
     return
   end
   F.check(tag .. ": el lugar queda para los aliados", free(tag .. "-fin") and L.var(OWNERS) >> site & 1 == 0 and L.var(PHASE) ~= BATTLE)

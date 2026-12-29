@@ -1,3 +1,15 @@
+## 2.5 · Sinnoh: la historia, jugada de principio a fin
+
+Una partida automática recorre Sinnoh entera andando, de la invitación en la Torre Batalla a la Montaña Dura, y guarda y continúa entre capítulos. Con ella se han corregido estos sitios:
+
+- **Liga Pokémon:** ya se puede subir a la entrada.
+- **Lago Valor:** Aquiles y los reclutas ya no cierran el paso.
+- **Gimnasio de Ciudad Pradera:** un entrenador ya no ocupa la pasarela que lleva a Mananti.
+- **Isla Hierro y Torre Perdida:** se puede llegar a todos los objetos y entrenadores, también a la MT27.
+- **Ciudad Rocavelo:** la vecina que vigilaba el almacén dice otra cosa cuando el Team Rocket se va.
+
+No cambia el guardado.
+
 ## 2.5 · Sinnoh: mapa de la región, Vuelo, Copa y revanchas
 
 - **Mapa:** Sinnoh tiene su mapa en el PokéNav, en los carteles de las ciudades y en la Pokédex.
