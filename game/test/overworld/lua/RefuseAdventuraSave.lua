@@ -1,7 +1,7 @@
 -- Boot an intact but incompatible disposable flash fixture. No save command is issued.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
-local S = require("symbols")
+local S = dofile(os.getenv("PW_SYMBOLS") or here .. "symbols.lua")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "RefuseAdventuraSave")
 local expected = tonumber(os.getenv("PW_EXPECT_REASON") or "1")
 
@@ -46,7 +46,7 @@ F.run(function()
   F.check("correct refusal reason", F.r8(S.gSaveVersionRefusal) == expected,
     "reason=" .. F.r8(S.gSaveVersionRefusal))
   local sb2 = F.sb2()
-  F.check("new game stamps version 16", F.r8(sb2 + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION)
+  F.check("new game stamps the running version", F.r8(sb2 + S.SaveBlock2.saveVersion) == S.SAVE_FORMAT_VERSION)
   local marker = ""
   for i = 0, 3 do marker = marker .. string.char(F.r8(sb2 + 0xF2C + i)) end
   F.check("new game stamps AMND", marker == "AMND", marker)
