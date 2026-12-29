@@ -1,3 +1,42 @@
+## Ola 3B de Sinnoh
+
+Compilación de la 2.5 a partir de `d35d8167` con las pruebas de CX-17B en `36df4a87`. Estas huellas SHA-256 identifican las ROM locales de prueba.
+
+| ROM | SHA-256 |
+| --- | --- |
+| `adventuramundi.gba` | `cac513fce17fd452779055845fa8aa402dbe061a0b90d2722c8972bf2d331f77` |
+| `adventuramundi-es-play.gba` | `f5f2121c7c0b7dec81f604d4dc7b6e9f2e34840c153dd9a177119b58e8facf61` |
+| Control inglés v16 de `ecb5a409` | `a5cf5a59e9e831d9b3f3832392e29633355552649221329906fc5b9592a4628a` |
+
+Desde `game/`, con el compilador ARM en el PATH y `MGBA_HEADLESS` apuntando al emulador del proyecto. Para la prueba cruzada, `V16_GAME` designa el directorio `game/` de una copia independiente de `ecb5a409` ya compilada con `make modern`. Se necesitan su ELF y sus herramientas de prueba junto con la ROM.
+
+```bash
+make modern -j8
+python3 tools/localization/build_es.py --play
+python3 tools/verify_arceus_exclusion.py
+python3 tools/verify_arceus_exclusion.py --es
+python3 test/overworld/SavePatch.py --probe
+python3 tools/sinnoh/check_ids.py
+python3 test/validate-host.py
+for rom in adventuramundi.gba build/es/adventuramundi-es-play.gba
+do
+    python3 test/overworld/VerifyRegionalCatalogs.py --rom "$rom" --elf "${rom%.gba}.elf"
+    python3 test/overworld/VerifySinnohMigration.py --previous "$V16_GAME" --rom "$rom"
+done
+```
+
+Para repetir los recorridos con `python3 test/overworld/NativeRunner.py run`, se elige el guion en `test/overworld/lua/`, después la ROM y, si hace falta, la partida de prueba. Cada ejecución usa su propia copia.
+
+| Guion | Partida | Opción |
+| --- | --- | --- |
+| `SinnohRegionMap.lua`, `SinnohFly.lua`, `SinnohEntry.lua`, `SinnohPersistence.lua` | Nueva | Sin parámetros extra |
+| `AdventuraFlyDestinations.lua` | Nueva | `--env PW_FLY_CASE=sinnoh` |
+| `VsSeekerRematch.lua` | Nueva | `--env PW_SEEKER_CASE=sinnohTeam`. Repetir con `sinnoh` y `kanto` |
+| `RegionalTournaments.lua` | `../docs/personal-edition/phase1-1-fixtures/own-v16-story.raw.sav` | `--env PW_CUP=sinnoh` |
+| `SinnohSites.lua` | Nueva | `--env PW_PART=8` para la recarga y el salto de 700 días |
+
+[Resultados y alcance de cada prueba](SINNOH.md#9-pruebas).
+
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
 Compiladas ambas ROM sobre los cambios de A01, A03, A05, A10 y A12. Los comandos de construcción siguen vigentes. [Informe y pruebas](AJUSTES_2_5.md).

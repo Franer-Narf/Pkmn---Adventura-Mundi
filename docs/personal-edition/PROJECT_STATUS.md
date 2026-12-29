@@ -1,3 +1,7 @@
+## 2.5 · Ola 3B de Sinnoh
+
+Claude integró el mapa, Vuelo, la Copa y las primeras comprobaciones de CX-17B en `d7932697`. Las revanchas quedaron resueltas en `d35d8167`. Quedan para su repaso en `sinnoh-2.5-codex` la prueba de migración, el inventario de pruebas y los documentos. El recorrido continuo de la campaña corresponde a CL-10 y la revisión visual general a CL-11. Véanse [estado y pruebas](SINNOH.md#9-pruebas).
+
 ## 2.5 · Obediencia desde la primera charla con el padre
 
 Hecha y probada en las dos ROM, y unida a `sinnoh-2.5`. Falta que Franer la pruebe. [Informe y pruebas](OBEDIENCIA.md)

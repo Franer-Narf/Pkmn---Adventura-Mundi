@@ -342,6 +342,7 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-15 | `535f714a` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Mapa propio con coordenadas de la base, 0 discrepancias en Sinnoh. Diario 2033/2033. mGBA por idioma, carteles y PokéNav 17/17, Vuelo 95/95 en los 18 destinos, revanchas Ruta 202 17/17 y Kanto 18/18. Umbrales de medallas con familias simuladas 433/433. | Los equipos de revancha los añadió Claude al unir el bloque. Véase Peticiones a Claude. | repasado | ROM EN/ES 25452384/25500664 B, EWRAM 242076 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-16 | `944b8b74` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. C en mGBA 8/8. Copa de Sinnoh 14/14 por idioma con partida propia v16, tres rondas, recarga y cobro único de 10 millones tras liberar espacio en el banco. 13 rivales y 52 Pokémon comprobados. EN Hoenn 18/18, Johto 16/16, Kanto 14/14, Mundial 17/17 sin el título de Sinnoh. | Victorias aceleradas tras verificar los equipos. En la partida temprana se preparan el Pase y los requisitos de viaje para la regresión de Hoenn. | repasado | ROM EN/ES 25452396/25500700 B, EWRAM 242076 B, IWRAM 28228 B. Guardado sin cambios |
 | CX-17B | `38a5ca26` | Accesos a los 18 Centros con las instalaciones ocupadas, destinos de Vuelo, cinco catálogos de copas, censo de zonas y 700 días de batallas sin premios. Repasado con la unión: ROM y exclusión EN/ES, `validate-host.py` 46/46, anchos, mapa 17/17, Vuelo 95/95, Copa 14/14 y revanchas 17/17 y 18/18 por idioma, batallas 7/7 | Claude añadió `SinnohRegionMap.lua` a `cases.tsv`, donde faltaba | repasado | Guardado sin cambios |
+| CX-17B, guardado y documentos | `36df4a87` | Sobre `d35d8167`, ROM y exclusión EN/ES, 46/46 controles generales, 99/99 valores de SavePatch, 70/70 pruebas C en nueve suites durante el bloque. En cada idioma, migración v16 a v17 en ambas ranuras y rechazo desde v16 sin borrar, mapa 17/17, Vuelo 95/95, Copa 14/14 y revanchas 17/17 y 18/18 en Sinnoh y 18/18 en Kanto. [Detalle](#9-pruebas) | Partida propia desechable y ROM v16 de `ecb5a409`. Campaña continua y repaso visual en CL-10 y CL-11. Pokéathlon fuera de CX-17B | por repasar | ROM EN/ES 25480548/25528860 B, EWRAM 242076 B, IWRAM 28228 B. Guardado v17 sin cambios |
 
 ## 7. Peticiones a Claude
 
@@ -1003,7 +1004,7 @@ Las fases dicen cuándo está terminada cada parte. El orden del trabajo y quié
 - [ ] Pokédex de Sinnoh, iniciales y legendarios opcionales.
 - [ ] Dificultad, revanchas, bayas, árboles y rocas.
 - [ ] Batallas por las instalaciones.
-- [ ] Copa de Sinnoh.
+- [x] Copa de Sinnoh.
 - [ ] Iniciales en los lagos, rotación en Regio y huecos de la cuarta generación rellenados en las otras regiones.
 - [x] Pokéathlon de la Zona de Batalla.
 
@@ -1032,25 +1033,29 @@ Cada cambio compila y pasa las pruebas de su zona antes de seguir. Al cerrar una
 
 | Qué se comprueba | Herramienta | Estado |
 | --- | --- | --- |
-| Compilación normal | `make modern -j8`, desde `game/` | Existe |
-| ROM en español para jugar | `tools/localization/build_es.py --play` | Existe |
-| Arceus excluido | `tools/verify_arceus_exclusion.py`, también con `--es` | Ampliar a los siete |
-| Límite de cuarta generación | `AuditGenerationCap.py` | Existe |
-| Pokémon salvajes de Sinnoh comparados con Platino | Prueba nueva | Crear |
-| Pokédex completable | `AuditPokedex.py` | Añadir Sinnoh |
-| Legendarios | `AuditLegends.py` | Añadir los opcionales |
-| Eventos, guiones y marcas de ocultar | `ValidateMapEvents.py`, `ValidateScripts.py`, `AuditHideFlags.py` | Existe |
-| Zonas accesibles y sin encierros | `ValidateReachability.py`, `ValidateZoneStructure.py` | Añadir Sinnoh |
-| Gráficos de los mapas | `ValidateTilesetPalettes.py`, `ValidateMetatileBounds.py` | Existe |
-| Mapa de la región y centros | `ValidateRegionMap.py`, `ValidateRegionalCenters.py` | Añadir la cuarta región |
-| Ancho de los textos | `ValidateTextWidth.py`, `widths.py` | Existe |
-| Identificadores compartidos con Hoenn | Prueba nueva | Crear |
-| Paso del guardado 16 al 17 | Prueba nueva, sobre `SavePatch.py` | Crear |
-| Ciclo de batallas | Simulación nueva | Crear |
-| Campaña de Sinnoh completa | Casos nuevos de `NativeRunner.py` en mGBA | Crear |
-| Pokéathlon de Sinnoh: premios, límite diario y apuestas | `SinnohPokeathlon.lua` y `test/pokeathlon.c` | Existe |
+| Compilación normal | `make modern -j8` desde `game/` | Existe. ROM inglesa compilada |
+| ROM en español para jugar | `tools/localization/build_es.py --play` | Existe. ROM española compilada |
+| Exclusión de las siete familias | `tools/verify_arceus_exclusion.py`, también con `--es` | Ampliada. 27 registros vacíos, sin referencias en los datos y textos comprobados |
+| Límite de cuarta generación | `AuditGenerationCap.py` | Existe. 558 identificadores y 486 números nacionales en ambas ROM |
+| Salvajes de Sinnoh frente a Platino | `VerifySinnohEncounters.py` | Existe. 125 tablas y 61 rotaciones. Seis mapas de referencia no están en esta versión. Compara especies e intervalos por método, sin deducir probabilidades |
+| Pokédex completable | `AuditPokedex.py --require-complete` | Incluye Sinnoh. 475/475 obligatorios en ambas ROM |
+| Legendarios | `AuditLegends.py --check` | Incluye los seis opcionales. 79 guiones de encuentros, sin pistas pendientes |
+| Eventos, guiones y marcas de ocultar | `ValidateMapEvents.py`, `ValidateScripts.py`, `AuditHideFlags.py` | Existen. Sin referencias cruzadas injustificadas ni hallazgos nuevos de ocultación |
+| Zonas accesibles y sin encierros | `ValidateReachability.py`, `ValidateZoneStructure.py`, `SinnohWalk.lua` | El censo separa los 370 mapas de Sinnoh. En todo el juego, 3299 objetivos accesibles y 107 en mapas que cambian durante el juego. Ninguno clasificado como inaccesible. Recorrido de puertas en CL-5 y CL-6 |
+| Gráficos de mapas | `ValidateTilesetPalettes.py`, `ValidateMetatileBounds.py` | Existen. Se mantienen 309 referencias conocidas a metatiles vacíos en 28 diseños. Revisión visual general en CL-11 |
+| Mapa y Diario | `ValidateRegionMap.py`, `story-progress/run.py`, `SinnohRegionMap.lua` | 83 secciones de Sinnoh sin discrepancias. Diario 2033 comprobaciones y 216 objetivos. Carteles y PokéNav 17/17 por idioma |
+| Centros y Vuelo | `ValidateRegionalCenters.py`, `test/regional_centers.c`, `SinnohFly.lua`, `AdventuraFlyDestinations.lua` | 66 centros, 18 en Sinnoh. Se comprueba el camino al mostrador incluso con el informante. Visitas 40/40 y Vuelo 95/95 por idioma, incluido el acceso sur de la Liga |
+| Viajes y vuelta a Hoenn | `SinnohEntry.lua`, `test/sinnoh_entry.c`, `test/regional_travel.c`, `test/region_switch.c` | Existen. Entrada, desbloqueo, barcos y regreso 27/27 por idioma. Tránsito Mundial y último centro regional comprobados en C |
+| Ancho de textos | `ValidateTextWidth.py`, `tools/localization/widths.py` | Existen. Sin desbordamientos nuevos |
+| Identificadores compartidos con Hoenn | `tools/sinnoh/check_ids.py`, `ValidateMapEvents.py`, `SinnohPersistence.lua` | Existen. 370 mapas sin errores. Tras ganar y recargar se conservan los bancos de entrenadores, obstáculos y bayas de Hoenn |
+| Paso de guardado de 16 a 17 | `VerifySinnohMigration.py`, `SavePatch.py`, `SinnohMigration.lua`, `RefuseAdventuraSave.lua`, `test/save.c` | Existe. Dos guardados con reinicio, comparación de ambas ranuras y rechazo desde v16 sin escribir. Progreso de Sinnoh tras guardar y recargar en `SinnohPersistence.lua`, 23/23 por idioma |
+| Ciclo de batallas | `test/sinnoh_sites.c`, `SinnohSites.lua`, `ValidateRegionalCenters.py` | Existen. Simulación de 700 días para las frecuencias y las recompensas. La parte 8 repite el resultado desde el guardado y avanza 700 días sin premios, 7/7 por idioma. Los combatientes se limitan a cuatro edificios opcionales |
+| Revanchas | `test/rematch_badges.c`, `VsSeekerRematch.lua` | Existen. Los casos `sinnoh`, `sinnohTeam` y `kanto` distinguen el equipo original, el de revancha y la regresión de Kanto |
+| Copa de Sinnoh | `test/competition.c`, `VerifyRegionalCatalogs.py`, `RegionalTournaments.lua` | Existen. Cuadro de ocho, tres rondas, reanudación, banco lleno y premio único. Regresión de las otras cuatro copas en CX-16 |
+| Campaña completa | `NativeRunner.py`, `SinnohStory.lua` y partes 2 a 4 | Existen pruebas por acto. Falta el recorrido continuo sin ayudas, previsto para CL-10 y fuera de la ola 3B |
+| Pokéathlon de Sinnoh | `SinnohPokeathlon.lua`, `test/pokeathlon.c` | Existen en CL-9. Premios, límite diario y apuestas quedan fuera del encargo de CX-17B |
 
-Las pruebas sin ruta están en `test/overworld/`.
+Las pruebas sin ruta están en `game/test/overworld/` y las de Lua en su subdirectorio `lua/`. [Comandos, versiones y huellas de las ROM](BUILD.md#ola-3b-de-sinnoh).
 
 **Casos obligatorios de la partida guardada**
 

@@ -1,3 +1,9 @@
+## 2.5 · Mapa, Vuelo y torneos de Sinnoh
+
+El PokéNav, los carteles, el Diario y la vista de áreas de la Pokédex comparten la cuadrícula de 83 secciones. `MAPSEC_NONE` es un valor especial dentro del intervalo de identificadores. El límite superior es `MAPSEC_COUNT`. El selector de Vuelo comprueba la región actual y consulta en `sinnoh_fly.c` la visita y la llegada. La Liga ofrece un único destino al sur, aunque hay dos centros de recuperación.
+
+El terminal derecho del Centro norte de la Liga conserva el acceso a Battle Net y ofrece la Copa de Sinnoh tras el título regional. El cuadro elige siete de los trece equipos del catálogo `0x105`. Un premio de 10.000.000 ₽ que no cabe en el banco queda pendiente hasta que quepa entero. La Copa Mundial mantiene el catálogo `0x104` y exige los títulos de Hoenn, Johto y Kanto. Se aplican RF-06, RF-17, RF-20, RF-31, RF-32 y RF-36 con las decisiones de la 2.5.
+
 ## El juego termina en la 4.ª generación
 
 El límite se decide en `include/config/species_enabled.h`, `pokemon.h` y `battle.h`. `include/config/test.h` devuelve los valores modernos a la ROM de pruebas del motor, que cubre todas las generaciones. En `src/battle_net.c`, las «piedras» de los identificadores son ahora objetos equipables, con las mismas marcas y el mismo orden. [Informe](CUARTA_GENERACION.md)
