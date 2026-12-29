@@ -63,7 +63,7 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 === PARTNER_LEON ===
 Name: LUCAS
 Class: Pkmn Trainer 1
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_LEON
 Gender: Male
 Music: Male
 AI: Basic Trainer
@@ -83,7 +83,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === PARTNER_MAYA ===
 Name: DAWN
 Class: Pkmn Trainer 1
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_MAYA
 Gender: Female
 Music: Female
 AI: Basic Trainer
@@ -143,7 +143,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === PARTNER_BUCK ===
 Name: BUCK
 Class: Pkmn Trainer 1
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_BUCK
 Gender: Male
 Music: Male
 AI: Basic Trainer
@@ -223,7 +223,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === PARTNER_SPOUSE_DAWN ===
 Name: DAWN
 Class: Pkmn Trainer 1
-Pic: Cooltrainer F
+Pic: TRAINER_PIC_SINNOH_MAYA
 Gender: Female
 Music: Female
 AI: Basic Trainer
@@ -303,7 +303,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === PARTNER_SPOUSE_LUCAS ===
 Name: LUCAS
 Class: Pkmn Trainer 1
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_LEON
 Gender: Male
 Music: Male
 AI: Basic Trainer
@@ -323,7 +323,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === PARTNER_RILEY ===
 Name: RILEY
 Class: Pkmn Trainer 1
-Pic: Cooltrainer M
+Pic: TRAINER_PIC_SINNOH_RILEY
 Gender: Male
 Music: Male
 AI: Basic Trainer

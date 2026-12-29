@@ -1,6 +1,6 @@
 ## 2.5 · Combates dobles: tres Pokémon por entrenador y aliados de espaldas
 
-En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales, con dibujos propios hechos a partir de los que ya tenía el juego. No cambia el guardado.
+En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales, cada uno con su propio dibujo, hecho a partir de los que ya tenía el juego. Celia estrena diseño, con melena larga, falda con vuelo y botas altas, en el combate y en el mapa. No cambia el guardado.
 
 ## 2.5 · La hierba alta deja ver al personaje
 
