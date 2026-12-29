@@ -5859,6 +5859,14 @@
     "TRAINER_GRUNT_MAGMA_HIDEOUT_11": {
       "name": "TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_11",
       "id": 469
+    },
+    "TRAINER_COMPANION_DAWN": {
+      "name": "TRAINER_SINNOH_COMPANION_DAWN",
+      "id": 470
+    },
+    "TRAINER_COMPANION_LUCAS": {
+      "name": "TRAINER_SINNOH_COMPANION_LUCAS",
+      "id": 471
     }
   },
   "berry_trees": {

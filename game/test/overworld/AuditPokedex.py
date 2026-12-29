@@ -154,7 +154,34 @@ def encounter_sites(cart, maps, playable):
                              if method == "dexnav" else method)
                     if species:
                         encounters[species].add((group, map_name, label))
+    sinnoh_sites(cart, maps, playable, encounters)
     return encounters
+
+
+def sinnoh_sites(cart, maps, playable, encounters):
+    """Include the daily and time-based tables actually linked into the ROM."""
+    land = {(g, place) for sites in encounters.values() for g, place, kind in sites if kind == "land"}
+
+    def add(group, place, species, method):
+        assert place in playable and (group, place) in land, (place, method)
+        encounters[species].add((group, place, method))
+
+    for name, place in (("sMarshMons", "GreatMarsh"), ("sTrophyGardenMons", "TrophyGarden")):
+        group, = (g for (g, n), m in maps.items() if m == place)
+        for at in cart.records(name, 2):
+            add(group, place, cart.half(at), "daily")
+
+    # ARM pads the two time pairs and map ID to a twelve-byte record.
+    for name, stride, kinds in (("sSinnohLandTimes", 12, ("day", "day", "night", "night")),
+                                ("sSinnohSwarms", 4, ("swarm",))):
+        for at in cart.records(name, stride):
+            number, group = cart.rom[at:at+2]
+            place = maps[group, number]
+            for i, method in enumerate(kinds, 1):
+                species = cart.half(at + 2*i)
+                add(group, place, species, method)
+                if place == "Route217" and method != "swarm":
+                    add(group, "AcuityLakefront", species, method)
 
 
 def script_grants(cart, playable, species_ids, items):
@@ -169,6 +196,10 @@ def script_grants(cart, playable, species_ids, items):
                 label = line.split(":")[0]
             if label not in cart.symbols:
                 continue
+            if line.strip() == "special SinnohHoneyTreeMon":
+                honey, = (name for name in cart.symbols if name.split(".")[0] == "sHoneyMons")
+                for at in cart.records(honey, 2):
+                    grants[cart.half(at)].add(f"{path.parent.name} [honey tree]")
             found = SCRIPT_GRANTS.match(line)
             if found:
                 command, species = found.groups()

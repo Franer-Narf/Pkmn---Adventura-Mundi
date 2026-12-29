@@ -33,8 +33,15 @@ ENGINE = {"include/constants/sinnoh_ids.h", "include/constants/region_flags.h", 
           "include/constants/opponents.h", "include/constants/flags.h", "include/constants/vars.h",
           "include/global.h", "src/event_data.c", "src/battle_setup.c", "src/save.c", "src/load_save.c",
           "include/test/overworld_script.h",
+          # La cuarta región y su entrada, CL-5 y CL-6.
+          "include/constants/regions.h", "src/region_switch.c", "src/regional_travel.c", "src/battle_tower.c",
+          # Los combates de práctica de Maya y León.
+          "src/companions.c", "data/scripts/companions.inc",
           # Lo escribe la compilación a partir de trainers.party.
           "src/data/trainers.h"}
+
+# Mapas de fuera desde los que se entra en Sinnoh.
+ENTRANCE = {"BattleFrontier_BattleTowerBattleRoom", "BattleFrontier_OutsideEast"}
 
 
 def used(text):
@@ -77,7 +84,7 @@ def main():
                         errors.append(f"{name}: {token} no está en sinnoh_ids.h")
                 elif not is_shared(token):
                     errors.append(f"{name}: {token} es de otra región")
-        else:
+        elif name not in ENTRANCE:
             errors += [f"{name}: usa {t}, que es de Sinnoh" for t in sorted(names) if OWN.match(t)]
         targets = [("la puerta", w["dest_map"]) for w in data.get("warp_events") or []]
         targets += [("el borde", c["map"]) for c in data.get("connections") or []]

@@ -18,3 +18,11 @@ Se cruzaron las 130 filas con los identificadores importados. Tienen mapa 124. S
 - Al pasar las cañas de 5/5/5 a 2/3/5 se agrupan huecos repetidos de una misma especie desde el final y se conservan sus niveles mínimo y máximo. Las probabilidades por hueco son las del motor GBA.
 - En `src/data/sinnoh_land.h` quedan los 60 pares de relevos de día y noche para CX-24. Los visitantes del Jardín Trofeo, los enjambres y la selección del Gran Pantano se aplican sobre las tablas ordinarias. No se activó el cambio horario global.
 - Las excepciones que la ficha pide proponer (Glameow, Stunky, Feebas y Drifloon) no se han añadido a ninguna tabla ordinaria. Tampoco se han repartido iniciales ni se han sustituido especies en otras regiones.
+
+## Traslado en CX-13
+
+Los 98 cambios de [huecos.tsv](huecos.tsv) mantienen el método, el nivel y el peso de cada posición. La [rotación y los lagos](isla.md) cubren la pradera y los tres iniciales. La Orilla Agudeza usa la tabla de la Ruta 217 con sus relevos horarios. El enjambre sigue limitado a la ruta.
+
+Para conservar las vías de captura del apartado 7.1 se aplican las fichas de las rutas 206 y 218. Stunky y Glameow ocupan respectivamente la séptima posición de hierba (5 %), antes repetida de Machop y Floatzel. Cherubi ocupa una de las tres posiciones de Combee en los árboles de miel. Se mantiene la tirada independiente de Munchlax. Drifloon ya tiene un encuentro en el Valle Eólico.
+
+La auditoría de la Pokédex consulta las tablas de horarios, el Gran Pantano, los enjambres, el Jardín Trofeo y los árboles de miel de la ROM. Su recuento demuestra que existen vías de obtención en los datos. El acceso desde la campaña depende aún de los viajes y de las escenas de historia.

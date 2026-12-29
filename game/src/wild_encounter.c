@@ -243,13 +243,9 @@ const struct WildPokemonInfo *GetLocalLandMons(u32 headerId, enum TimeOfDay time
             slots[count++] = *mon;
     }
 
-    // Repeat eligible slots, preserving both Beldum slots. Remove the
-    // starter reservation in CX-13 when the lakes become available.
-    u32 rotating = meadow ? ARRAY_COUNT(slots) - 3 : ARRAY_COUNT(slots);
-    for (u32 i = count; i < rotating; i++)
+    // Both maps draw all twelve slots from their daily families.
+    for (u32 i = count; i < ARRAY_COUNT(slots); i++)
         slots[i] = slots[i - count];
-    for (u32 i = rotating; i < ARRAY_COUNT(slots); i++)
-        slots[i] = gPrivateIsland_Exterior_LandMons[i];
     return &daily;
 }
 
@@ -260,7 +256,7 @@ u32 ChooseWildMonIndex_Land(void)
     bool8 swap = FALSE;
     u8 rand;
 
-    // Each of the three remaining starters keeps one of the twelve slots.
+    // Keep all twelve meadow slots equally likely during the rotation.
     if (gMapHeader.mapLayoutId == LAYOUT_PRIVATE_ISLAND_EXTERIOR)
         return Random() % NUM_LAND_MONS_ENCOUNTER_SLOTS;
 
