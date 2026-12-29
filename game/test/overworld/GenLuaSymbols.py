@@ -295,6 +295,9 @@ WANT = [
     "gPlayerOutfitPicker", "Task_OutfitPicker",
     # PlayerAppearance.lua (9.4) maps the player's graphics id to its regional sprite set.
     "gObjectEventGraphicsInfoPointers", "gObjectEventGraphicsInfo_BrendanNormal",
+    # Companions.lua finds the graphics ids of Dawn and Lucas by their info.
+    "gObjectEventGraphicsInfo_SinnohDawn", "gObjectEventGraphicsInfo_SinnohLucas",
+    "gObjectEventGraphicsInfo_WeddingDawn", "gObjectEventGraphicsInfo_WeddingLucas",
     "gObjectEventGraphicsInfo_MayNormal", "gObjectEventGraphicsInfo_KantoBrendanNormal",
     "gObjectEventGraphicsInfo_KantoMayNormal", "gObjectEventGraphicsInfo_JohtoBrendanNormal",
     "gObjectEventGraphicsInfo_JohtoMayNormal", "gObjectEventGraphicsInfo_FranerNormal",

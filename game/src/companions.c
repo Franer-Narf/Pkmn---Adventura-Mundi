@@ -128,8 +128,7 @@ STATIC_ASSERT(ARRAY_COUNT(sPlaces) - FIRST_PLACES == COMPANION_TEXT_GREET_BEACH 
 STATIC_ASSERT(ARRAY_COUNT(sPlaces) < 32, PlaceFitsInItsBits);
 
 // In the order of gCompanionTexts: companions of a male player and then of a female player.
-// HasMet keeps Dawn and Lucas away until the player can meet them. The last column of the wedding
-// table only holds the place of their outfits.
+// HasMet keeps Dawn and Lucas away until the player can meet them.
 static const u16 sGraphics[] =
 {
     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL, OBJ_EVENT_GFX_SINNOH_DAWN,
@@ -138,8 +137,8 @@ static const u16 sGraphics[] =
 
 static const u16 sWeddingGraphics[] =
 {
-    OBJ_EVENT_GFX_WEDDING_MAY, OBJ_EVENT_GFX_WEDDING_LEAF, OBJ_EVENT_GFX_WEDDING_LYRA, OBJ_EVENT_GFX_WEDDING_LYRA,
-    OBJ_EVENT_GFX_WEDDING_BRENDAN, OBJ_EVENT_GFX_WEDDING_RED, OBJ_EVENT_GFX_WEDDING_ETHAN, OBJ_EVENT_GFX_WEDDING_ETHAN,
+    OBJ_EVENT_GFX_WEDDING_MAY, OBJ_EVENT_GFX_WEDDING_LEAF, OBJ_EVENT_GFX_WEDDING_LYRA, OBJ_EVENT_GFX_WEDDING_DAWN,
+    OBJ_EVENT_GFX_WEDDING_BRENDAN, OBJ_EVENT_GFX_WEDDING_RED, OBJ_EVENT_GFX_WEDDING_ETHAN, OBJ_EVENT_GFX_WEDDING_LUCAS,
 };
 
 static const u8 sBattles[] =

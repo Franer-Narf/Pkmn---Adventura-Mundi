@@ -20,3 +20,5 @@
     {gObjectEventPal_WeddingBrendan, OBJ_EVENT_PAL_TAG_WEDDING_BRENDAN},
     {gObjectEventPal_WeddingRed, OBJ_EVENT_PAL_TAG_WEDDING_RED},
     {gObjectEventPal_WeddingEthan, OBJ_EVENT_PAL_TAG_WEDDING_ETHAN},
+    {gObjectEventPal_WeddingDawn, OBJ_EVENT_PAL_TAG_WEDDING_DAWN},
+    {gObjectEventPal_WeddingLucas, OBJ_EVENT_PAL_TAG_WEDDING_LUCAS},

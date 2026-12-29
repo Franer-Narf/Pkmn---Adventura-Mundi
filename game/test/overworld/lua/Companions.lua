@@ -13,7 +13,7 @@
 --   nobody    without the bracelet given, three won Leagues bring no sunset
 --   bracelet  the bracelet, the sunset in Littleroot or on the island, and the days on the island:
 --             outdoors only without the chalet, and also inside it once it is bought
---   wedding   each of the three partners, and the personal names with the Hoenn partner and with
+--   wedding   each of the four partners, and the personal names with the Hoenn partner and with
 --             another: after their last talk as a couple they meet on the summit, a no can be thought
 --             over, a yes leads to the church, where both wear their own wedding clothes, the save
 --             and the house, and the talks of the married couple start
@@ -25,7 +25,7 @@
 --
 -- Setup writes story flags, vars and play time and warps; every trigger is real input.
 -- `PW_COMP_ONLY=<text>` runs matching scenarios, `PW_COMP_GENDER=0|1` one player,
--- `PW_COMP_NAME=Ari` a player with that name, `PW_COMP_WEDDING=1..5` one of the weddings.
+-- `PW_COMP_NAME=Ari` a player with that name, `PW_COMP_WEDDING=1..6` one of the weddings.
 local here = (debug.getinfo(1, "S").source:sub(2)):match("^(.*[/\\])") or ""
 package.path = here .. "?.lua;" .. package.path
 local S = require("symbols")
@@ -52,8 +52,10 @@ local CURR_WEATHER, WEATHER_RAIN = 0x210, 3 -- struct Weather
 local USM_ICO_SAVE, SENTINEL = 7, 0xFFFF
 -- OBJ_EVENT_GFX_* of Hoenn, Kanto and Johto, for a male and a female player.
 local GFX_FRANER, GFX_ARI_COAT = 495, 513
-local GFX_LUCAS, GFX_DAWN = 626, 627
-local GFX = { [0] = { 105, 251, 456 }, { 100, 243, 447 } }
+-- Those of Dawn and Lucas come after a list that still grows, so they are found by their info.
+local function gfxOf(info) for id = 0, 2000 do if F.r32(S.gObjectEventGraphicsInfoPointers + id * 4) == info then return id end end end
+local GFX_DAWN, GFX_LUCAS = gfxOf(S.gObjectEventGraphicsInfo_SinnohDawn), gfxOf(S.gObjectEventGraphicsInfo_SinnohLucas)
+local GFX = { [0] = { 105, 251, 456, GFX_DAWN }, { 100, 243, 447, GFX_LUCAS } }
 local PLACES = {
   { "Route104", 0, 19, 18, 61 }, { "Verdanturf", 0, 14, 14, 10 }, { "Dewford", 0, 11, 15, 12 },
   { "Mossdeep", 0, 6, 22, 27 }, { "Route1", 37, 19, 16, 22 }, { "Route25", 37, 44, 58, 8, "Right" },
@@ -647,7 +649,7 @@ local SUMMIT, CHURCH, HOME = { 47, 8 }, 6, { 15, 4 }
 local OBJECT_INVISIBLE = 1 << 5 -- second byte of the object's flags
 local VAR_PLAYER_PALETTE = 0x40FC
 -- OBJ_EVENT_GFX_WEDDING_* of the personal couple, and of the companions as in GFX.
-local WEDDING_ARI, WEDDING_FRANER, WEDDING_GFX = 522, 523, { [0] = { 526, 527, 528 }, { 529, 530, 531 } }
+local WEDDING_ARI, WEDDING_FRANER, WEDDING_GFX = 522, 523, { [0] = { 526, 527, 528, gfxOf(S.gObjectEventGraphicsInfo_WeddingDawn) }, { 529, 530, 531, gfxOf(S.gObjectEventGraphicsInfo_WeddingLucas) } }
 local LOOKS = { 18, 6, 12 } -- PLAYER_APPEARANCE_HOENN, KANTO and JOHTO
 local LOOK_PERSONAL = 24
 local function graphicsOf(o) return F.r16(o + S.ObjectEvent.graphicsId) end
@@ -661,7 +663,7 @@ local function wedding(tag, gender, name, who, look)
   local function couple(name, chalet)
     setName(name); setFlag(ISLAND_CHALET, chalet); setFlag(GIFT_WAITING, false)
     setVar(VAR_PLAYER_PALETTE, look)
-    setVar(VAR_STATE, who | who << 2 | 5 << 8 | 4 << 11 | 1 << 14); setVar(VAR_TALKS, 0); setVar(VAR_EXTRA, 0); setVar(VAR_ISLAND_DAY, 0)
+    setVar(VAR_STATE, who & 3 | (who & 3) << 2 | 5 << 8 | 4 << 11 | 1 << 14); setVar(VAR_TALKS, 0); setVar(VAR_EXTRA, who == 4 and 3 or 0); setVar(VAR_ISLAND_DAY, 0)
     setDay(50)
   end
   -- Meets them somewhere in the world, with or without the last talk.
@@ -817,7 +819,7 @@ end
 scenario("wedding", function(tag, gender)
   local own = gender == 1 and "Ari" or "Franer"
   -- A usual name with each partner and look, and the personal name with the Hoenn partner and with another.
-  local cases = { { "Lea", 1, LOOKS[3] }, { "Lea", 2, LOOKS[1] }, { "Lea", 3, LOOKS[2] }, { own, 1, LOOK_PERSONAL }, { own, 3, LOOK_PERSONAL } }
+  local cases = { { "Lea", 1, LOOKS[3] }, { "Lea", 2, LOOKS[1] }, { "Lea", 3, LOOKS[2] }, { own, 1, LOOK_PERSONAL }, { own, 3, LOOK_PERSONAL }, { "Lea", 4, LOOKS[3] } }
   for i, case in ipairs(cases) do
     if not WEDDING or WEDDING == i then
       reset(gender)

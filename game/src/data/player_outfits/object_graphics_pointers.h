@@ -90,6 +90,8 @@
     [OBJ_EVENT_GFX_WEDDING_BRENDAN] = &gObjectEventGraphicsInfo_WeddingBrendan,
     [OBJ_EVENT_GFX_WEDDING_RED] = &gObjectEventGraphicsInfo_WeddingRed,
     [OBJ_EVENT_GFX_WEDDING_ETHAN] = &gObjectEventGraphicsInfo_WeddingEthan,
+    [OBJ_EVENT_GFX_WEDDING_DAWN] = &gObjectEventGraphicsInfo_WeddingDawn,
+    [OBJ_EVENT_GFX_WEDDING_LUCAS] = &gObjectEventGraphicsInfo_WeddingLucas,
     [OBJ_EVENT_GFX_BRENDAN_BLACK_BIKE] = &gObjectEventGraphicsInfo_BrendanBlackBike,
     [OBJ_EVENT_GFX_MAY_BLACK_BIKE] = &gObjectEventGraphicsInfo_MayBlackBike,
     [OBJ_EVENT_GFX_KANTO_BRENDAN_BLACK_BIKE] = &gObjectEventGraphicsInfo_KantoBrendanBlackBike,
