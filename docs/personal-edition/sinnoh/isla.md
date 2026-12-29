@@ -1,6 +1,8 @@
-# Regio en la ola 1
+# Regio y los lagos de Sinnoh
 
-S-17 y S-21 sustituyen la distribución del 25 de diciembre. La pradera cierra los domingos, incluidos los encuentros con iniciales. Los restantes días, cada inicial de Sinnoh conserva una de las doce posiciones equiprobables. Las otras nueve se rellenan por orden con las posiciones de las dos familias de turno, repitiendo el ciclo hasta completar la tabla. En CX-13 habrá que liberar las tres posiciones al añadir los lagos. Los nueve iniciales de las otras regiones ya se pueden capturar en ellas.
+Desde CX-13 las doce posiciones equiprobables de la pradera se llenan con las dos familias de turno. El domingo la pradera queda vacía. Se conservan las cavernas, el buceo, el Surf y la pesca.
+
+La asignación provisional de S-17 está en la quinta posición de hierba de cada lago en `src/data/wild_encounters.json`. Esa posición tiene un 10 % de peso ordinario y no entra en los cambios horarios. En Veraz sale Turtwig, en Valor Chimchar y en Agudeza Piplup. La Orilla Agudeza usa la hierba y los cambios horarios de la Ruta 217, sin inicial. Los 98 huecos de las tres regiones anteriores se cubren según [huecos.tsv](huecos.tsv). Las capturas previas se conservan.
 
 | Turno | Pradera | Cavernas |
 | --- | --- | --- |

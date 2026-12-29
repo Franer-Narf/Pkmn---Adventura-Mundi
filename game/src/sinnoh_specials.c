@@ -145,7 +145,7 @@ void SinnohHoneyTreeMon(void)
     static const u16 sHoneyMons[] =
     {
         SPECIES_WURMPLE, SPECIES_WURMPLE, SPECIES_SILCOON, SPECIES_CASCOON,
-        SPECIES_BURMY, SPECIES_BURMY, SPECIES_COMBEE, SPECIES_COMBEE, SPECIES_COMBEE,
+        SPECIES_BURMY, SPECIES_BURMY, SPECIES_COMBEE, SPECIES_COMBEE, SPECIES_CHERUBI,
         SPECIES_AIPOM, SPECIES_AIPOM, SPECIES_HERACROSS,
     };
     enum Species species = sHoneyMons[RandomUniform(RNG_NONE, 0, ARRAY_COUNT(sHoneyMons) - 1)];
@@ -285,6 +285,8 @@ const struct WildPokemonInfo *SinnohLandMons(u16 map, const struct WildPokemonIn
     static EWRAM_DATA struct WildPokemonInfo local;
     enum TimeOfDay time = GetTimeOfDay();
 
+    // The lakefront shares Route 217's ordinary grass and time changes.
+    u16 timeMap = map == MAP_ACUITY_LAKEFRONT ? MAP_ROUTE217 : map;
     local.encounterRate = info->encounterRate;
     local.wildPokemon = slots;
     memcpy(slots, info->wildPokemon, sizeof(slots));
@@ -292,7 +294,7 @@ const struct WildPokemonInfo *SinnohLandMons(u16 map, const struct WildPokemonIn
     {
         for (u32 i = 0; i < ARRAY_COUNT(sSinnohLandTimes); i++)
         {
-            if (sSinnohLandTimes[i].map == map)
+            if (sSinnohLandTimes[i].map == timeMap)
             {
                 const u16 *pair = time == TIME_NIGHT ? sSinnohLandTimes[i].night : sSinnohLandTimes[i].day;
                 slots[2].species = pair[0];
