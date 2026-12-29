@@ -257,7 +257,7 @@
       "type": "hidden_item",
       "x": 51,
       "y": 9,
-      "elevation": 3,
+      "elevation": 4,
       "item": "ITEM_WATER_STONE",
       "flag": "FLAG_SINNOH_HIDDEN_ITEM_ROUTE230_2"
     }

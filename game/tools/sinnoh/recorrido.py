@@ -110,6 +110,18 @@ def main():
             return reach.arrival(*to)
         return None
 
+    def slide(state, d):
+        """En el hielo se sigue hasta que algo para o hasta pisar suelo firme."""
+        for _ in range(200):
+            if reach.cells.base(*state[:3])[2] != ground["MB_ICE"]:
+                break
+            there = reach.neighbour(*state[:3], d)
+            after = next((n for n in reach.moves(state) if n[:3] == there), None) if there else None
+            if after is None:
+                break
+            state = after
+        return state
+
     def walk(nxt, key):
         to = through(*nxt[:3])
         return (leave(*to), "W" + key) if to else (nxt, key)
@@ -128,7 +140,8 @@ def main():
                     beside[place] = KEY[d]
         for nxt in reach.moves(state):
             if nxt[:3] in beside and nxt[:3] not in changed:
-                yield walk(nxt, beside[nxt[:3]])
+                key = beside[nxt[:3]]
+                yield walk(slide(nxt, next(d for d in DIRS if KEY[d] == key)), key)
         warps = reach.warps.get(mid, {})
         kind = reach.cells.base(mid, x, y)[2]
         if (x, y) in warps and kind in arrow:

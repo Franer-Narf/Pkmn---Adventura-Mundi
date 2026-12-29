@@ -83,11 +83,11 @@ Route206_North_EventScript_SNDawnFather_T1L:
 	.string "POKéMON have you met?$"
 
 Route206_North_EventScript_SNBikeOnly::
+	lockall
 	specialvar VAR_RESULT, GetPlayerFacingDirection
 	goto_if_ne VAR_RESULT, DIR_SOUTH, Route206_North_EventScript_SNBikeOnly_End
 	specialvar VAR_RESULT, GetPlayerAvatarBike
 	goto_if_ne VAR_RESULT, 0, Route206_North_EventScript_SNBikeOnly_End
-	lockall
 	playse SE_PIN
 	applymovement LOCALID_SN_GATE_W_NORTH, Common_Movement_ExclamationMark
 	applymovement LOCALID_SN_GATE_E_NORTH, Common_Movement_ExclamationMark
@@ -96,13 +96,14 @@ Route206_North_EventScript_SNBikeOnly::
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkUp
 	waitmovement 0
-	releaseall
 Route206_North_EventScript_SNBikeOnly_End:
+	releaseall
 	end
 
 Route206_North_EventScript_SNBikeOnly_Text:
-	.string "Cycling Road is only for Bicycles!\p"
-	.string "Please get on your Bicycle!$"
+	.string "You need a Bicycle to ride south\n"
+	.string "on Cycling Road.\p"
+	.string "Please hop on your Bicycle first!$"
 
 Route206_North_EventScript_SNGateGuard::
 	msgbox Route206_North_Text_SNGateGuard, MSGBOX_NPC

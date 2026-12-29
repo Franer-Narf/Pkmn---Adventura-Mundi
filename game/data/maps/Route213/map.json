@@ -339,7 +339,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 79,
+      "x": 74,
       "y": 12,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -440,16 +440,22 @@
       "trainer_sight_or_berry_tree_id": "ITEM_TM05",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SINNOH_ITEM_ROUTE213_9"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_POKEFAN_M",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route213_Access_EventScript_PtNpc1",
+      "flag": "0"
     }
   ],
   "warp_events": [
-    {
-      "x": 4,
-      "y": 9,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE213_ACCESS",
-      "dest_warp_id": "0"
-    },
     {
       "x": 68,
       "y": 16,

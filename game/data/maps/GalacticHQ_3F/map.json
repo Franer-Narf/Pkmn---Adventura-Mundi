@@ -121,22 +121,22 @@
   ],
   "warp_events": [
     {
-      "x": 16,
-      "y": 3,
+      "x": 17,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_GALACTIC_HQ_2F",
       "dest_warp_id": "3"
     },
     {
       "x": 48,
-      "y": 3,
+      "y": 2,
       "elevation": 0,
       "dest_map": "MAP_GALACTIC_HQ_2F",
       "dest_warp_id": "4"
     },
     {
       "x": 11,
-      "y": 11,
+      "y": 10,
       "elevation": 0,
       "dest_map": "MAP_GALACTIC_HQ_4F",
       "dest_warp_id": "0"

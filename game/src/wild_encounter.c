@@ -23,6 +23,7 @@
 #include "tv.h"
 #include "wild_encounter.h"
 #include "wild_scaling.h"
+#include "sinnoh_specials.h"
 #include "option_rates.h"
 #include "play_time.h"
 #include "battle_debug.h"
@@ -200,6 +201,10 @@ const struct WildPokemonInfo *GetLocalLandMons(u32 headerId, enum TimeOfDay time
     static EWRAM_DATA struct WildPokemonInfo daily;
     static EWRAM_DATA const struct WildPokemonInfo *source;
     static EWRAM_DATA u64 cachedDay;
+
+    u8 group = gWildMonHeaders[headerId].mapGroup;
+    if (info != NULL && (group == MAP_GROUP(MAP_ROUTE201) || group == MAP_GROUP(MAP_ETERNA_FOREST)))
+        return SinnohLandMons((group << 8) | gWildMonHeaders[headerId].mapNum, info);
 
     if (!meadow && info != &gPrivateIsland_Caverns_LandMonsInfo)
         return info;

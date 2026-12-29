@@ -17,7 +17,7 @@ SolaceonTown_NewsPress_EventScript_SNEditor::
 	lock
 	faceplayer
 	goto_if_set FLAG_SINNOH_DAILY_NEWSPRESS, SolaceonTown_NewsPress_EventScript_SNEditor_Done
-	@ PENDIENTE special SinnohNewsPressPick
+	special SinnohNewsPressPick
 	bufferspeciesname STR_VAR_1, VAR_0x8004
 	msgbox SolaceonTown_NewsPress_EventScript_SNEditor_Ask, MSGBOX_DEFAULT
 	special SinnohPartyHasSpecies

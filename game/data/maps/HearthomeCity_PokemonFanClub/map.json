@@ -86,14 +86,14 @@
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_HEARTHOME_CITY",
-      "dest_warp_id": "15"
+      "dest_warp_id": "7"
     },
     {
       "x": 7,
       "y": 10,
       "elevation": 0,
       "dest_map": "MAP_HEARTHOME_CITY",
-      "dest_warp_id": "15"
+      "dest_warp_id": "7"
     }
   ],
   "coord_events": [],

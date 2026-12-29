@@ -301,20 +301,6 @@
   ],
   "warp_events": [
     {
-      "x": 16,
-      "y": 4,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE214_ACCESS",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 17,
-      "y": 4,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE214_ACCESS",
-      "dest_warp_id": "1"
-    },
-    {
       "x": 9,
       "y": 35,
       "elevation": 0,
@@ -350,7 +336,7 @@
     },
     {
       "type": "hidden_item",
-      "x": 32,
+      "x": 31,
       "y": 40,
       "elevation": 3,
       "item": "ITEM_BIG_MUSHROOM",

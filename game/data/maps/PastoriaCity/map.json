@@ -234,16 +234,22 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PastoriaCity_EventScript_SNPtPARASOLLADY",
       "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_SCHOOL_KID_F",
+      "x": 61,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route213_Access_EventScript_PtNpc2",
+      "flag": "0"
     }
   ],
   "warp_events": [
-    {
-      "x": 63,
-      "y": 11,
-      "elevation": 0,
-      "dest_map": "MAP_ROUTE213_ACCESS",
-      "dest_warp_id": "1"
-    },
     {
       "x": 15,
       "y": 26,

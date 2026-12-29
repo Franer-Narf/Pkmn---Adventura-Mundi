@@ -936,6 +936,8 @@
 #define FLAG_SINNOH_KEY_OLD_CHARM                                                 (FLAG_SINNOH_BASE + 0x3a6)
 #define FLAG_SINNOH_KEY_SUITE_KEY                                                 (FLAG_SINNOH_BASE + 0x3a7)
 #define FLAG_SINNOH_KEY_GALACTIC_KEY                                              (FLAG_SINNOH_BASE + 0x3a8)
+#define FLAG_SINNOH_HIDE_MANAPHY                                                  (FLAG_SINNOH_BASE + 0x3a9)
+#define FLAG_SINNOH_DONE_MANAPHY                                                  (FLAG_SINNOH_BASE + 0x3aa)
 
 #define VAR_SINNOH_STORY                    (VAR_SINNOH_BASE + 0x0)
 #define VAR_SINNOH_HAS_POKEMON              (VAR_SINNOH_BASE + 0x1)

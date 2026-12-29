@@ -1,6 +1,6 @@
 # Adventura Mundi 2.5: Sinnoh. Encargo para Codex
 
-Fecha: 28 de diciembre de 2026. Olas 1 y 1B terminadas y repasadas. Los 367 mapas de Sinnoh ya están en la rama. La **ola 2** está abierta. Rama de Codex: `sinnoh-2.5-codex`.
+Fecha: 29 de diciembre de 2026. Olas 1, 1B y 2 terminadas. Los 367 mapas de Sinnoh ya están en la rama. La **ola 3A** está abierta. Rama de Codex: `sinnoh-2.5-codex`.
 
 Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los bloques **CX** y Claude, los bloques **CL**, que son los más delicados. La parte 1 dice cómo trabajar y qué hacer. La parte 2 es la guía técnica completa.
 
@@ -8,7 +8,7 @@ Franer ha pedido empezar la versión 2.5 y repartir el trabajo. Codex hace los b
 
 Franer puede pegar esto en Codex junto con este archivo:
 
-> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 2, en este orden: CX-9, CX-10, CX-11, CX-24 y CX-12. Los mapas de Sinnoh ya están traídos: no ejecutes `import_zone.py`. Un bloque cada vez, y en CX-9 una zona cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
+> Trabaja en Pokémon Adventura Mundi, versión 2.5. Lee `AGENTS.md` y después este archivo entero. Primero actualiza tu rama: `git fetch origin` y `git merge --ff-only origin/sinnoh-2.5` desde `sinnoh-2.5-codex`. Haz solo los bloques de la ola 3A, en este orden: CX-13, CX-14, CX-25, CX-26, CX-17A, CX-28 y CX-27. No ejecutes `import_zone.py`. Un bloque cada vez: compila, prueba, anota el resultado y súbelo a `sinnoh-2.5-codex` antes de seguir. No subas nada a `main` ni a `sinnoh-2.5`: Claude repasa tu rama y la une. No toques los archivos reservados del apartado 2. Si una tarea depende de una decisión pendiente, no la decidas: anótala y pasa a la siguiente.
 
 ---
 
@@ -49,7 +49,9 @@ Codex no los modifica. Si un bloque lo necesita, lo anota en `SINNOH.md`, en «P
 
 En `localization/es/*.tsv` solo se añaden las filas propias de cada bloque.
 
-**Durante la ola 2 los mapas de Sinnoh son de Codex:** sus `map.json`, `scripts.inc`, `map.bin` y `border.bin`. Claude no los toca hasta que la ola esté unida. `data/maps/map_groups.json` y `data/layouts/layouts.json` siguen siendo de Claude, porque nadie añade ni quita mapas en esta ola.
+**Durante las olas 2 y 3A los mapas de Sinnoh son de Codex:** sus `map.json`, `scripts.inc`, `map.bin` y `border.bin`. Claude no los toca hasta que la ola esté unida. En `data/maps/map_groups.json` y `data/layouts/layouts.json` Codex solo añade lo que pide CX-28, al final de su lista. No se quita ningún mapa.
+
+Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de arriba, la Torre Batalla y los barcos. También escribe la propuesta de guion, CL-0.
 
 ## 3. Reparto
 
@@ -173,15 +175,80 @@ Los mapas ya están traídos y compilan. Esta ola los repasa y los llena. Se tra
 - El programa ya ha puesto los textos `listo` en inglés y en español. Los 180 `quitar` se ven como «…», para que no aparezca en el juego nada de los mitos. Los `guion` siguen en inglés hasta CL-7. Ninguno de los dos se toca.
 - Las correcciones se hacen en `scripts.inc` y en `localization/es/sinnoh.tsv`, y también en `textos/<zona>.tsv`.
 
-### Codex, ola 3. Cuando CL-5 esté terminado
+### Codex, ola 3A. Se puede empezar ya
+
+No depende de CL-5. Son bloques sueltos: si uno se para por una duda, se anota y se sigue con el siguiente.
+
+| Bloque | Qué hace | Termina cuando |
+| --- | --- | --- |
+| CX-13 | En un mismo commit: pone los iniciales en los lagos, los quita de la isla y aplica los huecos de CX-5 (7.1 y 7.3) | `AuditPokedex.py`, contando Sinnoh, sigue completando la Pokédex. `VerifyPrivateIsland.py` y `AuditGenerationCap.py` pasan |
+| CX-14 | Pone los legendarios opcionales (7.4) | Los seis encuentros funcionan una sola vez en mGBA, y la exclusión de los siete sigue pasando en las dos ROM |
+| CX-25 | Comprueba en el juego todo lo que se entrega: objetos, tiendas, bayas, regalos, intercambios y fósiles | Las 1.537 filas de `objetos.tsv` tienen su resultado y no queda nada posterior a la cuarta generación ni ligado a los excluidos |
+| CX-26 | Combate en mGBA contra todos los entrenadores de Sinnoh | Todos empiezan y terminan sin fallos, con dibujo, clase, nombre y equipo correctos |
+| CX-17A | Amplía las pruebas del apartado 9 que ya se pueden hacer | Cada una falla si se rompe a propósito lo que vigila |
+| CX-28 | Da mapa propio al laboratorio de Pueblo Arena | Se entra y se sale por su puerta, y no comparte nada con el laboratorio de Hoenn |
+| CX-27 | Primera pasada de la revisión de dibujos que pidió Franer (CL-11), solo en Sinnoh | Hay una lista de fallos con captura, y los que son solo de datos están corregidos |
+
+**Detalles de CX-13**
+
+- Turtwig sale en el Lago Veraz, Chimchar en el Valor y Piplup en el Agudeza, al 10 %. Es la propuesta en vigor. Franer puede cambiarla, así que el reparto queda en un solo sitio fácil de editar.
+- El Lago Agudeza no tenía tabla de hierba. Si CX-11 ya la puso, se usa esa.
+- La Orilla Agudeza tiene hierba y no figura en las fichas. Lleva la misma tabla que la Ruta 217, sin inicial.
+- Los huecos de Hoenn, Kanto y Johto se llenan con `huecos.tsv`. Los Pokémon que el jugador ya tenga no cambian.
+- En la isla se quitan solo Turtwig, Chimchar y Piplup de la pradera. Su sitio lo ocupa la rotación. Surf y pesca, igual.
+- Quedan aceptadas las decisiones de CX-11 y CX-24: las tablas de los mapas que no existen se omiten, y el enjambre y el Jardín Trofeo se calculan con el día.
+
+**Detalles de CX-14**
+
+- Se activan en `include/config/species_enabled.h` solo las familias de Regigigas, Heatran, Cresselia, Darkrai, Shaymin y Manaphy, que incluye a Phione. Los siete excluidos siguen apagados.
+- Regigigas, Heatran y Darkrai recuperan la escena que está comentada con `@ PENDIENTE CX-14`. Todos se encuentran tras la Liga de Sinnoh, con `FLAG_SINNOH_CHAMPION`.
+- Cresselia no vaga por la región, porque eso pide sitio en la partida. Se combate en el bosque de Isla Plenilunio, como Darkrai en el suyo. `SinnohAddRoamer` no se trae y su marcador se quita.
+- Shaymin espera en la Ruta 224 sin Oak, sin losa y sin mitos. Un texto corto habla de las flores. Se usan `FLAG_SINNOH_HIDE_SHAYMIN` y `FLAG_SINNOH_DONE_SHAYMIN`.
+- Manaphy está en el mar de la Ruta 223, a la vista y a nivel 50. Phione se consigue criando a Manaphy, como en los juegos originales. Sus marcas ya existen: `FLAG_SINNOH_HIDE_MANAPHY` y `FLAG_SINNOH_DONE_MANAPHY`.
+- Si el jugador huye o lo debilita, el Pokémon vuelve al entrar otra vez en el mapa, hasta capturarlo. Es la regla de los legendarios de las otras regiones. Si allí es distinta, vale la de allí.
+- Son opcionales: no cuentan para completar la Pokédex. No se toca `src/roamer.c`.
+
+**Detalles de CX-25**
+
+- Se compara cada fila con lo que hay ahora en los mapas, no con la base. Donde falte aplicar la propuesta, se aplica.
+- Riolu, Spiritomb, Cranidos y Shieldon se prueban de principio a fin con la vía propuesta.
+- El Pokéradar se comprueba en la Ruta 202 y nadie lo entrega. No se añade: se anota.
+- Los objetos clave usan `sn_givekey`, `sn_checkkey` y `sn_takekey`. No se cambian a `giveitem`.
+
+**Detalles de CX-26**
+
+- Son los entrenadores que ya tienen número en `sinnoh_ids.h`. Los que no lo tienen eran de escenas quitadas.
+- La prueba empieza cada combate por guion, guarda una captura y lee de la memoria el nombre, la clase, el dibujo y el equipo. Se hace entera en inglés y, en español, los nombres y las clases.
+- Ningún equipo lleva especies apagadas, excluidas o posteriores a la cuarta generación. Se prueba con el jugador a niveles 10, 50 y 100 para ver que `trainer_scaling.c` no da equipos absurdos.
+- Lo que haya que cambiar en `src/data/trainers.party` se pide en «Peticiones a Claude», porque ese bloque lo escribe el programa.
+- El resultado va a `docs/personal-edition/sinnoh/combates.tsv`.
+
+**Detalles de CX-17A**
+
+- `AuditPokedex.py` y `AuditLegends.py` tienen en cuenta Sinnoh y los opcionales. Una prueba nueva compara `wild_encounters.json` con `encuentros.tsv`.
+- Una prueba nueva recorre en mGBA lo que el paseo a pie no puede: las rutas de agua 220, 223, 226 y 230, el Camino de Bicis y las cuevas con Cascada.
+- Otra prueba guarda, apaga y carga después de cortar un árbol, romper una roca, coger una baya y vencer a un entrenador de Sinnoh. Comprueba que se conserva y que nada de Hoenn cambia.
+- Lo que dependa del mapa de la región, de los centros o de la campaña completa espera a CL-5.
+
+**Detalles de CX-28**
+
+- La base usa para Pueblo Arena el laboratorio de Abedul. Se hace un mapa y un diseño nuevos, `SandgemTown_Lab`, con tilesets que ya estén en el juego. Van al final de su grupo y de la lista de diseños.
+- La puerta de Pueblo Arena se conecta con él. Dentro hay una mesa con sitio para tres Poké Balls, una máquina, estanterías y dos ayudantes con una frase cada uno. No se ponen todavía Serbal ni la elección del inicial: eso es de CL-7.
+
+**Detalles de CX-27**
+
+- Se comparan con la base los dibujos de personajes, árboles de bayas, objetos y puertas de los mapas de Sinnoh. Como control, una muestra de Hoenn, Kanto y Johto se compara con la v2.4.
+- Se busca lo que ya ha fallado alguna vez: paletas elegidas por posición, colores cambiados al haber muchos personajes en pantalla, casillas en negro y personajes tapados por el suelo.
+- Capturas de día y de noche. Las capturas no se suben al repositorio. La lista va a `docs/personal-edition/sinnoh/dibujos.tsv`.
+- Los fallos del código se anotan en «Peticiones a Claude». La revisión final de todo el juego sigue siendo CL-11.
+
+### Codex, ola 3B. Cuando CL-5 esté terminado
 
 | Bloque | Qué hace |
 | --- | --- |
-| CX-13 | En un mismo commit: pone los iniciales en los lagos, los quita de la isla y aplica los huecos de CX-5. `AuditPokedex.py` debe seguir completando la Pokédex |
-| CX-14 | Pone los legendarios opcionales, con el encuentro nuevo de Manaphy y Phione (7.4) |
-| CX-15 | Mapa de la región, árboles de bayas, objetos del suelo y revanchas |
+| CX-15 | Mapa de la región y revanchas |
 | CX-16 | Copa de Sinnoh |
-| CX-17 | Amplía las pruebas del apartado 9 marcadas como «Añadir» y pone al día los documentos vivos |
+| CX-17B | El resto de las pruebas del apartado 9 y los documentos vivos |
 
 ## 4. Al cerrar cada bloque
 
@@ -226,8 +293,29 @@ Las pruebas en C se pasan con `make check TESTS=test/archivo.c`. Si el emulador 
 | CX-23 | `e68d4818`, `96898f1b`, `04059703`, `9c18d158`, `d21b1b1a`, `e2001783`, `dbfa4a34` | 4.130 etiquetas cotejadas, 3.125 bilingües, 825 de guion y 180 para retirar. check.py y widths.py por zona, 10.412 páginas. Cierre con CL-3, compilación y exclusión EN/ES, órdenes regionales, límite IV, 475/475 y check_ids | Ventanas reales y menús tras importar. S-19 pendiente | repasado | Solo documentación. Sin coste de ROM, RAM ni guardado. Cifras y SHA-256 de cierre en §7.6 |
 | A04, A13, A14 y A15 | Rama `regio-2.5` | [Informe](ISLA_PRIVADA.md#versión-25-desniveles-casa-de-siete-estancias-y-barco). Con los mapas de Sinnoh de `014bc463`: ROM EN y ES, `PrivateIslandBoat.lua` 67/67 y `PrivateIslandHome.lua` 148/148 en las dos, 17 partidas de la versión anterior, `SinnohWalk.lua` 41/41 y `validate-host.py` 45/45 | Partida real de Franer. Puerto de Sinnoh en el barco, cuando exista su mapa | Trabajo de Claude. Unida | ROM EN/ES 23.341.604/23.453.260 B, EWRAM 240.288 B, IWRAM 28.220 B. Cinco mapas y cinco diseños al final de sus listas y marca `0xDEC`. Sin cambio de guardado |
 | CL-4 | De `507cba0c` en adelante | ROM EN y ES, `check_ids.py` con 367 mapas, `validate-host.py`, y `SinnohWalk.lua` con el oeste entero. El paseo por las cinco zonas nuevas está en marcha | Surf, bici, barcos y escenas. Los Pokémon salvajes, que son de CX-11 | No hace falta | ROM EN 25.064.952 B, EWRAM 241.216 B, IWRAM 28.220 B. Queda en rojo `ValidateReachability.py`, con los 44 sitios de CX-9 |
+| CX-9 centro | `8b4998f6` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Paletas, guiones, marcas, generación IV. Accesibilidad 44 → 29 avisos, 0 del centro. Recorrido 35 → 34 saltos. mGBA 10/10 y 220 pasos por la Ruta 210, casa incluida, 4/4. | Paseo completo detenido en el hielo del Templo Puntaneva B1F en el paso 2854. Quedan las otras cuatro zonas. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 este | `5d828734` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 29 → 18, 0 del este. Recorrido 34 → 31 saltos y cuatro encierros menos. mGBA 11/11 de campo y 44/44 de puertas y escaleras con llaves. | Trama y cambios de estado de los lagos. Quedan norte, Liga y Zona de Batalla. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 norte | `6bd1a04e` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 18 → 9, 0 del norte. Recorrido sin nuevos avisos. mGBA 11/11 con rodeo del árbol y 8/8 en el hielo hasta B2F. | Ruta automática sobre hielo y entrada a Ruinas Iceberg pendientes. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 Liga | `e1e1f198` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 15 avisos explicados. Sin errores de accesibilidad en la Liga, quedan 9 en Zona de Batalla. mGBA 13/13 de campo, 12/12 de puertas y 6/6 de conexiones del sendero en ambos sentidos. | Final de Liga y vuelta del Hall (CL-5 y CL-7), enlace con Ruta 224 (CX-14). | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-9 Zona de Batalla | `df4239b7` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. Accesibilidad 3.374 casos, 44 → 0 avisos. Recorrido 361/367, 29 saltos, 6 sin camino, 16 sin salida. Repaso cotejado con todos los avisos. Al retirar de la simulación a la vigilante tras admitir al jugador se puede volver desde los 3.997 estados del sector oriental. mGBA 19/19. | Paseo automático completo pendiente del hielo. Barco CL-6, controles CX-24 y guion de Liga pendientes. | por repasar | ROM EN/ES 25054404/25105628 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-10 | `25d6e887` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN 31/31, los 28 sentidos, científico, bici al sur, rechazo a pie y controles de Plaza Amistad con admisión simulada. 328 retornos comprobados. Accesibilidad 3.374 sin avisos, bordes y guiones correctos. Recorrido 346/367, 28 saltos y 15 sin salida. A los seis sin camino se suman los 14 interiores vacíos y Plaza Amistad, cuyo control el recorrido considera pared. | Probar admisión con el equipo real en CX-24. Regalos y mochila llena sin comprobar en mGBA. | por repasar | ROM EN/ES 25053844/25105068 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-11 | `920d2aed` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 130 fichas cotejadas, 124 mapas, 204 tablas, 2.034 posiciones verificadas en ambas ROM y 150 especies incluidos los relevos. 370 tablas previas idénticas. AuditGenerationCap correcto. mGBA EN 10/10 en cinco mapas. | Seis mapas ausentes. Relevos y visitantes en CX-24. | por repasar | ROM EN/ES 25076012/25127236 B, EWRAM 241212 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-24 | `a0733688` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. 17 funciones de LiderMorti00 762efac5, 55 llamadas, ningún marcador de special pendiente. El nombre 18 es SinnohAddRoamer, reservado a CX-14. mGBA EN 22/22 comprobaciones directas, 29/29 con Pikachu y 31/31 con Bidoof, 10/10 encuentros y 5/5 horarios, enjambre, jardín y pantano. AuditGenerationCap, guiones y accesibilidad sin errores. | Sin partida completa de la Mansión, el restaurante ni el Campo de Batalla. EWRAM +56 B para la tabla temporal. | por repasar | ROM EN/ES 25079548/25130764 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
+| CX-12 | `7fa74d34` | ROM y exclusión EN/ES, check_ids, eventos, metatiles, zonas. mGBA EN y ES, 3.133 mensajes listo por idioma en 264 mapas de destino. 2.859 desde la ROM y 274 en vista previa temporal. Repetidos los 27 corregidos en ambos idiomas. Fichas y traducciones cotejadas, check.py y anchos correctos. Sin cambios en guion ni quitar. | Prueba automatizada con revisión visual de una muestra. Sin comprobar todas las conversaciones naturales ni tres plantas ausentes. | por repasar | ROM EN/ES 25079468/25131532 B, EWRAM 241268 B, IWRAM 28228 B. Guardado sin cambios |
 
 ## 7. Peticiones a Claude
+
+**CX-12.** Revisar con CL-7 las 274 filas listo sin etiqueta activa. Se mostraron 271 desde las fichas en sus mapas de destino y tres en las plantas bajas de los Centros de PastoriaCity, EternaCity y SandgemTown al faltar sus plantas superiores. Los diálogos trasladados de las casetas se probaron en el exterior. La prueba temporal no añade textos ni mapas al juego.
+
+**CX-24.** No hay identificadores de Sinnoh para la especie del jardín ni el enjambre. Se calculan con el día de juego sin guardar nada. El visitante ocupa el 25 % tras la conversación diaria y el enjambre el 50 % con la Pokédex Nacional, sin sobrescribir los brotes de otras regiones. Los tres visitantes de los prismáticos ocupan los huecos 5 a 7 del Gran Pantano. Revisar la rotación si se desea reproducir el sorteo persistente de la base. El guardia de las cintas permanece ante la entrada hasta que se cumpla el requisito de diez.
+
+**CX-11.** El objetivo de 130 mapas no coincide con los importados. Cinco fichas piden omitir el mapa y tampoco existe MAP_LAKE_VERITY_LOW_WATER. La Orilla Agudeza tiene terreno apto pero no figura en las 130 fichas. Revisar esas dos variantes y las excepciones propuestas de Glameow, Stunky, Feebas y Drifloon antes de ampliar las tablas.
+
+**CX-10.** Se trasladaron los 28 personajes presentes de los 29 de las fichas de LiderMorti, 762efac5. El segundo de Route209_Access no venía en la importación. Revisar la escena del rival en CL-7. Al retirar las 14 carpetas, conservar los guiones y sus claves de traducción, todavía referenciados desde los exteriores.
+
+**CX-9, ruinas.** Valorar con Franer el enlace de Ruinas Pico Roca con la Ruta 228 junto con la propuesta de Ruinas Iceberg. Ambos figuran en `repaso.tsv` sin habilitar puertas ni repetir los Regis de Hoenn.
+
+**CX-9, norte.** El paso 2854 del paseo ignora la inercia del hielo de SnowpointTemple_B1F. El rompecabezas funciona en mGBA. Adaptar el cálculo del recorrido reservado según la ruta comprobada en `repaso.tsv`. Confirmar también el acceso propuesto a las Ruinas Iceberg sin duplicar los Regis de Hoenn.
 
 CX-23 · Para CL-4, [inicio.tsv](sinnoh/textos/inicio.tsv) conserva las claves de la base. Revisar el salto con desplazamiento de Ciudad Vetusta al importar el oeste (§7.6). Para CL-6, comprobar el retorno desde Ciudad Puntaneva y el destino del barco de Zona de Combate al montar los viajes. La propuesta no elige las pruebas del Pokéathlon.
 
@@ -246,7 +334,9 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 - Los guías de los Gimnasios, el Montañero de la Puerta Pirita y un entrenador de Ciudad Canal trataban al jugador de novato o de «futuro Campeón» (3.3).
 - Lectro hablaba de su equipo donde el original habla del equipo del jugador.
 
-**Pendiente para Codex.** La ola 2 del apartado 3, de CX-9 a CX-12.
+**Respuesta de Claude a la ola 2.** Buen trabajo. El código de CX-24 está leído y vale como está. El hielo ya lo calcula `recorrido.py`. Las 14 carpetas de las casetas las retira Claude al final, porque cambia los números de los mapas. Las Ruinas Iceberg y Pico Roca quedan cerradas hasta que Franer decida. El repaso de los mapas sigue en marcha y no impide empezar la ola 3A.
+
+**Pendiente para Codex.** La ola 3A del apartado 3.
 
 ---
 

@@ -99,14 +99,14 @@
       "y": 27,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "11"
+      "dest_warp_id": "8"
     },
     {
       "x": 6,
       "y": 27,
       "elevation": 0,
       "dest_map": "MAP_VEILSTONE_CITY",
-      "dest_warp_id": "11"
+      "dest_warp_id": "8"
     }
   ],
   "coord_events": [],
