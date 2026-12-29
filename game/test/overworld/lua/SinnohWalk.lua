@@ -134,6 +134,19 @@ F.run(function()
       ok = warpTo(T.maps[p[2]], 255, p[3], p[4]) and settle(function() return isAt(p) end, 60)
     elseif p[1]:sub(1, 1) == "W" then
       ok = door(p)
+      -- Al entrar en algunos sitios alguien se acerca a hablar: se le escucha y se vuelve a la puerta.
+      for _ = 1, 3 do
+        if ok or F.r8(S.sLockFieldControls) == 0 then break end
+        F.shot("escena")
+        for _ = 1, 200 do
+          if F.r8(S.sLockFieldControls) == 0 then break end
+          F.press("A", 2); F.idle(20)
+        end
+        F.idle(40)
+        local x, y = F.pos()
+        local before = T.steps[i - 1]
+        ok = isAt(p) or ((x == before[3] and y == before[4] or F.leg(before[3], before[4])) and door(p))
+      end
       F.idle(20)
       arrive(p)
       if ok then ok, skip = follow(p, T.steps[i + 1]) end
