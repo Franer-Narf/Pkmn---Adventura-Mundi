@@ -9,8 +9,8 @@ EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance1::
 	end
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl1:
-	.string "There is a microwave oven here. It has\n"
-	.string "an oddly shaped motor.$"
+	.string "There is a microwave oven here.\n"
+	.string "It has an oddly shaped motor.$"
 
 EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance2::
 	lockall
@@ -20,8 +20,8 @@ EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance2::
 	end
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl2:
-	.string "There is a washing machine here. It has\n"
-	.string "an oddly shaped motor.$"
+	.string "There is a washing machine here.\n"
+	.string "It has an oddly shaped motor.$"
 
 EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance3::
 	lockall
@@ -31,8 +31,8 @@ EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance3::
 	end
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl3:
-	.string "There is a refrigerator here. It has an\n"
-	.string "oddly shaped motor.$"
+	.string "There is a refrigerator here.\n"
+	.string "It has an oddly shaped motor.$"
 
 EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance4::
 	lockall
@@ -42,8 +42,8 @@ EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance4::
 	end
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl4:
-	.string "There is a electric fan here. It has an\n"
-	.string "oddly shaped motor.$"
+	.string "There is an electric fan here.\n"
+	.string "It has an oddly shaped motor.$"
 
 EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance5::
 	lockall
@@ -53,8 +53,8 @@ EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNAppliance5::
 	end
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNAppl5:
-	.string "There is a lawn mower here. It has an\n"
-	.string "oddly shaped motor.$"
+	.string "There is a lawn mower here.\n"
+	.string "It has an oddly shaped motor.$"
 
 EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNTryRotom::
 	special SinnohPartyHasRotom
@@ -91,12 +91,12 @@ EternaCity_GalacticBuilding_RotomsRoom_EventScript_SNNormal::
 	end
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNAsk:
-	.string "Do you want your ROTOM to enter the\n"
-	.string "motor?$"
+	.string "Do you want your ROTOM\n"
+	.string "to enter the motor?$"
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNChanged:
-	.string "ROTOM entered the motor and changed\n"
-	.string "its form!$"
+	.string "ROTOM entered the motor\n"
+	.string "and changed its form!$"
 
 EternaCity_GalacticBuilding_RotomsRoom_Text_SNSame:
 	.string "ROTOM is already in this form.$"

@@ -1,5 +1,17 @@
 Route205_South_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route205_South_OnTransition
 	.byte 0
+
+Route205_South_OnTransition:
+	setflag FLAG_SINNOH_HIDE_ROUTE205_GRUNTS
+	goto_if_ge VAR_SINNOH_STORY, 22, Route205_South_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_ROUTE205_GRUNTS
+Route205_South_OnTransitionEnd:
+	end
+
+Route205_South_EventScript_BridgeGrunts::
+	msgbox Route205_South_Text_BridgeGrunts, MSGBOX_NPC
+	end
 
 Route205_South_EventScript_Daniel::
 	trainerbattle_single TRAINER_SINNOH_LEAH, Route205_South_Text_DanielIntro, Route205_South_Text_DanielDefeat
@@ -159,21 +171,6 @@ Route205_South_Text_ZackaryPost:
 	.string "Camping with POKéMON! Do you have any\n"
 	.string "idea how fun that is?$"
 
-Route205_South_EventScript_Girl::
-	msgbox Route205_South_Text_Girl, MSGBOX_NPC
-	end
-
-Route205_South_Text_Girl:
-	.string "Help, help, Trainer! Please, I want to\n"
-	.string "see my papa.\p"
-	.string "My papa and I lived at the Valley\n"
-	.string "Windworks.\p"
-	.string "But then a whole bunch of people\n"
-	.string "dressed like spacemen came…\p"
-	.string "They kicked me out, and they’re making\n"
-	.string "my papa do something.\p"
-	.string "Please, Trainer! I miss my papa!$"
-
 Route205_South_EventScript_PtNpc1::
 	msgbox Route205_South_Text_PtNpc1, MSGBOX_NPC
 	end
@@ -240,3 +237,10 @@ Route205_South_EventScript_SNHoneyTree_Fresh:
 Route205_South_EventScript_SNHoneyTree_End:
 	release
 	end
+
+Route205_South_Text_BridgeGrunts:
+	.string "Grunt: The bridge is closed until\n"
+	.string "they finish at the Windworks. Don't\l"
+	.string "ask me what they're doing there.\p"
+	.string "I did ask, and here I am,\n"
+	.string "guarding a bridge.$"

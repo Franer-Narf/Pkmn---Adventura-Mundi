@@ -63,25 +63,21 @@ EternaCity_Gym_Text_GardeniaDefeat:
 	.string "you this!$"
 
 EternaCity_Gym_Text_ReceivedBadge:
-	.string "{PLAYER} received the Forest Badge\n"
-	.string "from Gardenia!$"
+	.string "{PLAYER} received the\n"
+	.string "Forest Badge from Gardenia!$"
 
 EternaCity_Gym_Text_GiveTM:
 	.string "With the Forest Badge, your POKéMON\n"
-	.string "can use the hidden move Cut outside\p"
-	.string "of battle.\p"
-	.string "Now that you have two Gym Badges, all\n"
-	.string "POKéMON you received in trades\p"
-	.string "will obey you up to Lv. 30.\p"
-	.string "I’ve also got something else. It’s a\n"
-	.string "gift from me!$"
+	.string "can use Cut outside of battle in\l"
+	.string "Sinnoh. Cut only what's in your way.\l"
+	.string "The rest was here first.\p"
+	.string "And this is a present from me.$"
 
 EternaCity_Gym_Text_TMInfo:
-	.string "That TM86 contains the move GRASS\n"
-	.string "KNOT.\p"
-	.string "It’s one of my favorite moves.\p"
-	.string "The heavier the foe, the more damage\n"
-	.string "this move will cause.$"
+	.string "TM86 contains Grass Knot.\n"
+	.string "The heavier the foe, the harder\l"
+	.string "it falls. It's one of my favorites,\l"
+	.string "and I'm sure you can guess why.$"
 
 EternaCity_Gym_Text_GardeniaPost:
 	.string "Yup! If there’s one thing I can tell\n"
@@ -156,10 +152,9 @@ EternaCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 EternaCity_Gym_Text_GymStatue:
-	.string "Eterna City POKéMON Gym\n"
-	.string "Leader: Gardenia\p"
-	.string "Certified Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Eterna City POKéMON\n"
+	.string "Gym Leader: Gardenia\p"
+	.string "Certified Trainers: Barry$"
 
 EternaCity_Gym_Text_GymStatuePlayerWon:
 	.string "Eterna City POKéMON Gym\n"

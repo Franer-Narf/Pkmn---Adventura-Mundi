@@ -1,5 +1,31 @@
 OreburghCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, OreburghCity_OnTransition
 	.byte 0
+
+@ BARRY stands at the GYM door while ROARK is down in the mine.
+OreburghCity_OnTransition:
+	setflag FLAG_SINNOH_HIDE_ORE_BARRY
+	goto_if_gt VAR_SINNOH_STORY, 17, OreburghCity_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_ORE_BARRY
+OreburghCity_OnTransitionEnd:
+	end
+
+OreburghCity_EventScript_Barry::
+	msgbox OreburghCity_Text_BarryRoarkInMine, MSGBOX_NPC
+	end
+
+OreburghCity_EventScript_PtNpc4::
+	lock
+	faceplayer
+	goto_if_gt VAR_SINNOH_STORY, 17, OreburghCity_EventScript_PtNpc4After
+	msgbox OreburghCity_Text_PtNpc4, MSGBOX_DEFAULT
+	release
+	end
+
+OreburghCity_EventScript_PtNpc4After:
+	msgbox OreburghCity_Text_PtNpc4After, MSGBOX_DEFAULT
+	release
+	end
 
 OreburghCity_EventScript_Sign4::
 	msgbox OreburghCity_Text_Sign4, MSGBOX_SIGN
@@ -54,14 +80,12 @@ OreburghCity_Text_PtNpc3:
 	.string "as we speak…\p"
 	.string "It's amazing how they do it!$"
 
-OreburghCity_EventScript_PtNpc4::
-	msgbox OreburghCity_Text_PtNpc4, MSGBOX_NPC
-	end
-
 OreburghCity_Text_PtNpc4:
-	.string "Is that guy in front of the Gym your\n"
-	.string "friend?\p"
-	.string "He's sort of twitchy and impatient.$"
+	.string "Is that boy at the Gym\n"
+	.string "door a friend of yours?\p"
+	.string "He has asked me the time four times.\n"
+	.string "I don't think it's the\l"
+	.string "time he wants to know.$"
 
 OreburghCity_EventScript_PtNpc5::
 	msgbox OreburghCity_Text_PtNpc5, MSGBOX_NPC
@@ -229,3 +253,16 @@ OreburghCity_Text_PtNpc6_Received:
 OreburghCity_Text_PtNpc6_After:
 	.string "Feeling hale and hearty puts a smile\n"
 	.string "on my face. And that makes me happy.$"
+
+OreburghCity_Text_BarryRoarkInMine:
+	.string "Barry: Roark is down in the mine,\n"
+	.string "checking a tunnel.\p"
+	.string "He says somebody who doesn't\n"
+	.string "know the ground under their feet\l"
+	.string "shouldn't be teaching anyone.\p"
+	.string "I didn't know what to say to that,\n"
+	.string "and that doesn't happen to me often.$"
+
+OreburghCity_Text_PtNpc4After:
+	.string "The boy at the Gym door has gone.\n"
+	.string "He thanked me for the time.$"

@@ -500,6 +500,18 @@ const u32 gTrainerFrontPic_Archer[] = INCGFX_U32("graphics/trainers/front_pics/a
 const u16 gTrainerPalette_Archer[] = INCGFX_U16("graphics/trainers/front_pics/archer.png", ".gbapal");
 const u32 gTrainerFrontPic_Ariana[] = INCGFX_U32("graphics/trainers/front_pics/ariana.png", ".4bpp.smol");
 const u16 gTrainerPalette_Ariana[] = INCGFX_U16("graphics/trainers/front_pics/ariana.png", ".gbapal");
+
+const u32 gTrainerFrontPic_RocketSara[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh_sara.png", ".4bpp.smol");
+const u16 gTrainerPalette_RocketSara[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh_sara.png", ".gbapal");
+
+const u32 gTrainerFrontPic_RocketCelia[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh_celia.png", ".4bpp.smol");
+const u16 gTrainerPalette_RocketCelia[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh_celia.png", ".gbapal");
+
+const u32 gTrainerFrontPic_RocketJuan[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh_juan.png", ".4bpp.smol");
+const u16 gTrainerPalette_RocketJuan[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh_juan.png", ".gbapal");
+
+const u32 gTrainerFrontPic_RocketOscar[] = INCGFX_U32("graphics/trainers/front_pics/sinnoh_oscar.png", ".4bpp.smol");
+const u16 gTrainerPalette_RocketOscar[] = INCGFX_U16("graphics/trainers/front_pics/sinnoh_oscar.png", ".gbapal");
 const u32 gTrainerFrontPic_Petrel[] = INCGFX_U32("graphics/trainers/front_pics/petrel.png", ".4bpp.smol");
 const u16 gTrainerPalette_Petrel[] = INCGFX_U16("graphics/trainers/front_pics/petrel.png", ".gbapal");
 const u32 gTrainerFrontPic_Proton[] = INCGFX_U32("graphics/trainers/front_pics/proton.png", ".4bpp.smol");
@@ -1342,6 +1354,22 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PETREL] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Petrel, gTrainerPalette_Petrel),
+    },
+    [TRAINER_PIC_ROCKET_SARA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketSara, gTrainerPalette_RocketSara),
+    },
+    [TRAINER_PIC_ROCKET_CELIA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketCelia, gTrainerPalette_RocketCelia),
+    },
+    [TRAINER_PIC_ROCKET_JUAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketJuan, gTrainerPalette_RocketJuan),
+    },
+    [TRAINER_PIC_ROCKET_OSCAR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_RocketOscar, gTrainerPalette_RocketOscar),
     },
     [TRAINER_PIC_PROTON] =
     {

@@ -528,6 +528,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDawn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCynthia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLooker;
 // END tools/sinnoh personajes-extern
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketSara;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketCelia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketJuan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RocketOscar;
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
 // BEGIN tools/sinnoh personajes
     [OBJ_EVENT_GFX_SINNOH_MIDDLE_AGED_WOMAN] = &gObjectEventGraphicsInfo_SinnohMiddleAgedWoman,
@@ -620,6 +624,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_CYNTHIA] = &gObjectEventGraphicsInfo_SinnohCynthia,
     [OBJ_EVENT_GFX_SINNOH_LOOKER] = &gObjectEventGraphicsInfo_SinnohLooker,
 // END tools/sinnoh personajes
+    [OBJ_EVENT_GFX_ROCKET_SARA] = &gObjectEventGraphicsInfo_RocketSara,
+    [OBJ_EVENT_GFX_ROCKET_CELIA] = &gObjectEventGraphicsInfo_RocketCelia,
+    [OBJ_EVENT_GFX_ROCKET_JUAN] = &gObjectEventGraphicsInfo_RocketJuan,
+    [OBJ_EVENT_GFX_ROCKET_OSCAR] = &gObjectEventGraphicsInfo_RocketOscar,
 #include "../player_outfits/object_graphics_pointers.h"
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,

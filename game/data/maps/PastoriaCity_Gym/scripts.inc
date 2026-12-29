@@ -234,7 +234,7 @@ PastoriaCity_Gym_Text_PtGymStatue:
 	.string "Pastoria City POKéMON Gym\n"
 	.string "Leader: Crasher Wake\p"
 	.string "Certified Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Barry$"
 
 PastoriaCity_Gym_Text_PtGymStatueWon:
 	.string "Pastoria City POKéMON Gym\n"

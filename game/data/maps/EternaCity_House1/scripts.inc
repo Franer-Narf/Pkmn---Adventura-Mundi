@@ -18,9 +18,11 @@ EternaCity_House1_EventScript_PtNpc2::
 	end
 
 EternaCity_House1_Text_PtNpc2:
-	.string "Have you seen the POKéMON statue?\p"
-	.string "When I was a wee child, it used to be\n"
-	.string "the centerpiece of many festivals…$"
+	.string "Have you seen the statue? When I was\n"
+	.string "a girl, every festival ended there.\p"
+	.string "Nobody knew whose statue it was,\n"
+	.string "and nobody minded.\l"
+	.string "We went for the company.$"
 
 EternaCity_House1_EventScript_PtNpc3::
 	lock
@@ -37,15 +39,18 @@ EternaCity_House1_EventScript_PtNpc3_No:
 	end
 
 EternaCity_House1_Text_PtNpc3:
-	.string "Sheesh! What's the world coming to?!\p"
-	.string "Someone ripped off the descriptive\n"
-	.string "plate from the POKéMON statue!\p"
-	.string "Now no one can read the inscription!\n"
-	.string "Why would someone do that?\p"
-	.string "Actually, want to know what it said?$"
+	.string "Somebody has torn the\n"
+	.string "plate off the statue.\l"
+	.string "Now nobody can read what it said.\p"
+	.string "I read it so many times that I know\n"
+	.string "it by heart. Do you want to hear it?$"
 
 EternaCity_House1_Text_PtNpc3_Yes:
-	.string "…$"
+	.string "“To those who looked after\n"
+	.string "this forest before us.”\p"
+	.string "That was all it said.\n"
+	.string "Whoever took it must have needed\l"
+	.string "the metal more than the words.$"
 
 EternaCity_House1_Text_PtNpc3_No:
 	.string "Well, if you're not interested, don't\n"

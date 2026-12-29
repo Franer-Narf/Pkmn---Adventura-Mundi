@@ -8,6 +8,7 @@
 // Their teams grow with the player's (ScalePartnerParty).
 #define PARTNER_LEON 3
 #define PARTNER_MAYA 4
-#define PARTNER_COUNT 5
+#define PARTNER_ARCHIE 5
+#define PARTNER_COUNT 6
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

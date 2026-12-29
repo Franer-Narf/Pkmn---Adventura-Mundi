@@ -195,20 +195,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_SN_GYM_WAKE",
-      "graphics_id": "OBJ_EVENT_GFX_SINNOH_WAKE",
-      "x": 8,
-      "y": 36,
-      "elevation": 4,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "VeilstoneCity_EventScript_SNGymWake",
-      "flag": "FLAG_SINNOH_HIDE_GYM_WAKE"
-    },
-    {
       "graphics_id": "OBJ_EVENT_GFX_MAN",
       "x": 41,
       "y": 60,
@@ -233,6 +219,76 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route215_Access_EventScript_PtNpc1",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_VEILSTONE_GUARD_1",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 25,
+      "y": 18,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VeilstoneCity_EventScript_Guards",
+      "flag": "FLAG_SINNOH_HIDE_WH_GRUNTS"
+    },
+    {
+      "local_id": "LOCALID_VEILSTONE_GUARD_2",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 26,
+      "y": 18,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VeilstoneCity_EventScript_Guards",
+      "flag": "FLAG_SINNOH_HIDE_WH_GRUNTS"
+    },
+    {
+      "local_id": "LOCALID_VEILSTONE_MAYA",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_DAWN",
+      "x": 24,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VeilstoneCity_EventScript_Suitcase",
+      "flag": "FLAG_SINNOH_HIDE_WH_CP"
+    },
+    {
+      "local_id": "LOCALID_VEILSTONE_LEON",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_LUCAS",
+      "x": 26,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VeilstoneCity_EventScript_Suitcase",
+      "flag": "FLAG_SINNOH_HIDE_WH_CP"
+    },
+    {
+      "local_id": "LOCALID_VEILSTONE_LEON_GYM",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_LUCAS",
+      "x": 12,
+      "y": 38,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "VeilstoneCity_EventScript_Suitcase",
+      "flag": "FLAG_SINNOH_HIDE_GYM_CP"
     }
   ],
   "warp_events": [

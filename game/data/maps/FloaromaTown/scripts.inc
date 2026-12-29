@@ -1,5 +1,67 @@
 FloaromaTown_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, FloaromaTown_OnTransition
 	.byte 0
+
+@ VAR_SINNOH_STORY here: 20, the girl looks for help; 21, the player looks for the WORKS KEY in the meadow;
+@ 22, her father is back.
+FloaromaTown_OnTransition:
+	setflag FLAG_SINNOH_HIDE_FLOAROMA_GIRL
+	setflag FLAG_SINNOH_HIDE_FLOAROMA_GRUNTS
+	call_if_lt VAR_SINNOH_STORY, 21, FloaromaTown_EventScript_PlaceGrunts
+	call_if_lt VAR_SINNOH_STORY, 22, FloaromaTown_EventScript_PlaceGirl
+	end
+
+FloaromaTown_EventScript_PlaceGrunts:
+	clearflag FLAG_SINNOH_HIDE_FLOAROMA_GRUNTS
+	return
+
+FloaromaTown_EventScript_PlaceGirl:
+	clearflag FLAG_SINNOH_HIDE_FLOAROMA_GIRL
+	return
+
+FloaromaTown_EventScript_Grunts::
+	msgbox FloaromaTown_Text_Grunts, MSGBOX_NPC
+	end
+
+FloaromaTown_EventScript_Girl::
+	lockall
+	goto_if_ne VAR_SINNOH_STORY, 20, FloaromaTown_EventScript_GirlAgain
+	applymovement LOCALID_FLOAROMA_GIRL, Common_Movement_ExclamationMark
+	waitmovement 0
+	sn_walktoplayer LOCALID_FLOAROMA_GIRL, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_FLOAROMA_GIRL
+	waitmovement 0
+	msgbox FloaromaTown_Text_GirlPlate, MSGBOX_DEFAULT
+	msgbox FloaromaTown_Text_GirlWindworks, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SINNOH_STORY, 21
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_FLOAROMA_GRUNT_1
+	removeobject LOCALID_FLOAROMA_GRUNT_2
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
+
+FloaromaTown_EventScript_GirlAgain:
+	applymovement LOCALID_FLOAROMA_GIRL, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox FloaromaTown_Text_GirlWindworks, MSGBOX_DEFAULT
+	releaseall
+	end
+
+FloaromaTown_EventScript_PtNpc3::
+	lock
+	faceplayer
+	goto_if_ge VAR_SINNOH_STORY, 22, FloaromaTown_EventScript_PtNpc3After
+	msgbox FloaromaTown_Text_PtNpc3, MSGBOX_DEFAULT
+	release
+	end
+
+FloaromaTown_EventScript_PtNpc3After:
+	msgbox FloaromaTown_Text_PtNpc3After, MSGBOX_DEFAULT
+	release
+	end
 
 FloaromaTown_EventScript_PtNpc1::
 	msgbox FloaromaTown_Text_PtNpc1, MSGBOX_NPC
@@ -21,17 +83,12 @@ FloaromaTown_Text_PtNpc2:
 	.string "You came to get emotionally healed\n"
 	.string "too, didn't you?$"
 
-FloaromaTown_EventScript_PtNpc3::
-	msgbox FloaromaTown_Text_PtNpc3, MSGBOX_NPC
-	end
-
 FloaromaTown_Text_PtNpc3:
-	.string "I wanted to get some flowers from the\n"
-	.string "FLOAROMA MEADOW…\p"
-	.string "But some TEAM GALACTIC guys in\n"
-	.string "snazzy outfits came along…\p"
-	.string "Those GALACTIC guys went to the\n"
-	.string "meadow past these flowers here…$"
+	.string "I wanted to pick some flowers\n"
+	.string "in Floaroma Meadow, but some\l"
+	.string "people in black went in first.\p"
+	.string "They didn't even look at the flowers.\n"
+	.string "That's what bothered me.$"
 
 FloaromaTown_EventScript_PtNpc4::
 	lock
@@ -131,3 +188,26 @@ FloaromaTown_Text_SNGracideaAskT:
 	.string "feelings of gratitude.\p"
 	.string "It’s an enduring tradition around\n"
 	.string "these parts.$"
+
+FloaromaTown_Text_GirlPlate:
+	.string "Girl: Papa always gets home in time\n"
+	.string "for dinner. I set his plate last night,\l"
+	.string "and tonight, too.$"
+
+FloaromaTown_Text_GirlWindworks:
+	.string "He works at the Valley Windworks.\n"
+	.string "Some people in black came and\l"
+	.string "locked the door from inside.\p"
+	.string "There's another key.\n"
+	.string "The two who had it went off to\l"
+	.string "the meadow, behind the flowers.$"
+
+FloaromaTown_Text_Grunts:
+	.string "Grunt: The meadow is closed. We're\n"
+	.string "doing an inventory of the flowers.\p"
+	.string "…It's a long one.$"
+
+FloaromaTown_Text_PtNpc3After:
+	.string "The meadow is quiet again.\n"
+	.string "I picked three flowers and\l"
+	.string "left the rest for tomorrow.$"

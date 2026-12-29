@@ -261,10 +261,13 @@ static bool32 IsReusableTM(enum Item itemId)
 }
 
 // The three regions share ownership of Key Items, HMs and reusable TMs.
-// Meteorite deliveries and the ordinary held Exp. Share keep their original rules.
+// Meteorite and SecretPotion deliveries and the ordinary held Exp. Share keep their original rules.
 bool32 IsDuplicateKeyClassItem(enum Item itemId)
 {
     if (itemId == ITEM_METEORITE)
+        return FALSE;
+    // Johto's pharmacist and Sinnoh's Cynthia each give their own copy.
+    if (itemId == ITEM_SECRET_POTION)
         return FALSE;
     if (GetItemPocket(itemId) != POCKET_KEY_ITEMS && !(itemId >= ITEM_HM01 && itemId <= ITEM_HM08) && !IsReusableTM(itemId))
         return FALSE;

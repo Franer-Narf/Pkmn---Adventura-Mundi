@@ -116,6 +116,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_TM73",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_SINNOH_ITEM_VALLEY_WINDWORKS_4"
+    },
+    {
+      "local_id": "LOCALID_WINDWORKS_ARCHIE",
+      "graphics_id": "OBJ_EVENT_GFX_ARCHIE",
+      "x": 22,
+      "y": 81,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ValleyWindworks_EventScript_Archie",
+      "flag": "FLAG_SINNOH_HIDE_WINDWORKS_ARCHIE"
     }
   ],
   "warp_events": [
@@ -127,7 +141,26 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 80,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "20",
+      "script": "ValleyWindworks_EventScript_Door"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 80,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "21",
+      "script": "ValleyWindworks_EventScript_Door"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

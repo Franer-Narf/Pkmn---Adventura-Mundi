@@ -120,6 +120,8 @@ void FillPartnerParty(u16 trainerId)
         }
         if (trainerId == TRAINER_PARTNER(PARTNER_LEON))
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_LUCAS);
+        else if (trainerId == TRAINER_PARTNER(PARTNER_ARCHIE))
+            ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_LUCAS);
         else if (trainerId == TRAINER_PARTNER(PARTNER_MAYA))
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_DAWN);
     }

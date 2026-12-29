@@ -251,7 +251,7 @@ CanalaveCity_Gym_Text_PtGymStatue:
 	.string "Canalave City POKéMON Gym\n"
 	.string "Leader: Byron\p"
 	.string "Certified Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Barry$"
 
 CanalaveCity_Gym_Text_PtGymStatueWon:
 	.string "Canalave City POKéMON Gym\n"

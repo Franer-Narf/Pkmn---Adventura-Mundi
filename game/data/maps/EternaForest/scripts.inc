@@ -2,50 +2,80 @@ EternaForest_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EternaForest_OnTransitionSN
 	.byte 0
 
+@ VAR_SINNOH_STORY here: 22, CHERYL waits at the way in; 23, she goes ahead and waits twice more; 26, the
+@ player has reached ETERNA CITY.
+EternaForest_EventScript_PlaceCherylAhead:
+	clearflag FLAG_SINNOH_HIDE_FOREST_CHERYL_AHEAD
+	return
+
 EternaForest_EventScript_Cheryl::
 	lockall
-	goto_if_ne VAR_SINNOH_STORY, 22, EternaForest_EventScript_CherylEnd
 	applymovement LOCALID_FOREST_CHERYL, Common_Movement_FacePlayer
 	waitmovement 0
-	goto_if_set FLAG_SINNOH_CHERYL_MET, EternaForest_EventScript_SNCherylAgain
-	setflag FLAG_SINNOH_CHERYL_MET
+	sn_playerface LOCALID_FOREST_CHERYL
+	waitmovement 0
 	msgbox EternaForest_Text_CherylAsk, MSGBOX_DEFAULT
-	goto EternaForest_EventScript_SNCherylGo
-EternaForest_EventScript_SNCherylAgain:
-	msgbox EternaForest_Text_SNCherylAgain, MSGBOX_DEFAULT
-EternaForest_EventScript_SNCherylGo:
 	closemessage
-	special HealPlayerParty
-	@ PENDIENTE setfollowernpc LOCALID_FOREST_CHERYL, FNPC_ALL_LAND, EternaForest_EventScript_CherylHeal, PARTNER_CHERYL
+	setflag FLAG_SINNOH_CHERYL_MET
 	setvar VAR_SINNOH_STORY, 23
-EternaForest_EventScript_CherylEnd::
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	sn_walkto LOCALID_FOREST_CHERYL, 20, 70, SN_SPEED_NORMAL
+	waitmovement 0
+	removeobject LOCALID_FOREST_CHERYL
+	call EternaForest_EventScript_PlaceCherylAhead
 	releaseall
 	end
 
 EternaForest_EventScript_CherylHeal::
 	lock
+	faceplayer
 	msgbox EternaForest_Text_CherylHeal, MSGBOX_DEFAULT
+	closemessage
 	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
 	release
 	end
 
+EternaForest_EventScript_CherylBye::
+	lockall
+	applymovement LOCALID_FOREST_CHERYL_EXIT, Common_Movement_ExclamationMark
+	waitmovement 0
+	sn_walktoplayer LOCALID_FOREST_CHERYL_EXIT, SN_SPEED_NORMAL
+	waitmovement 0
+	sn_playerface LOCALID_FOREST_CHERYL_EXIT
+	waitmovement 0
+	msgbox EternaForest_Text_CherylBye, MSGBOX_DEFAULT
+	giveitem ITEM_SOOTHE_BELL
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	msgbox EternaForest_Text_CherylBye2, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SINNOH_STORY, 26
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_FOREST_CHERYL_EXIT
+	removeobject LOCALID_FOREST_CHERYL_MIDDLE
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
+
 EternaForest_Text_CherylAsk:
-	.string "Hello, my name’s Cheryl. And you are…?\p"
-	.string "OK, so your name is {PLAYER}. I’m\n"
-	.string "sincerely glad to meet you.\p"
-	.string "{PLAYER}, may I ask a big favor of you?\p"
-	.string "I want to get through this forest, but\n"
-	.string "I’m afraid of doing it alone.\p"
-	.string "I’ve heard that there is a sinister\n"
-	.string "group of people called Team Galactic\p"
-	.string "about.\p"
-	.string "I think there’d be safety in numbers.\n"
-	.string "Please, may I go through with you?\p"
-	.string "{PLAYER} decided to go with Cheryl!$"
+	.string "Cheryl: Hello, I'm Cheryl. I've been\n"
+	.string "looking at this forest for a while,\l"
+	.string "and it's been looking at me.\p"
+	.string "They say Team Rocket has been seen\n"
+	.string "among the trees. Would you mind\l"
+	.string "if we crossed it at the same time?\p"
+	.string "I'll go ahead and look after\n"
+	.string "your POKéMON whenever we meet.\l"
+	.string "You'll be looking after me,\l"
+	.string "even if you don't notice.$"
 
 EternaForest_Text_CherylHeal:
-	.string "Cheryl: I’ll keep your POKéMON in\n"
-	.string "perfect health.$"
+	.string "Cheryl: I heard you coming,\n"
+	.string "and I can't tell you how glad I was.\l"
+	.string "Let me see your POKéMON.$"
 
 EternaForest_EventScript_Jack::
 	trainerbattle_single TRAINER_SINNOH_JODY, EternaForest_Text_JackIntro, EternaForest_Text_JackDefeat
@@ -235,6 +265,8 @@ EternaForest_EventScript_SNHoneyTree_End:
 
 EternaForest_OnTransitionSN:
 	call EternaForest_EventScript_SNVis_CHATEAU_GARDENIA
+	setflag FLAG_SINNOH_HIDE_FOREST_CHERYL_AHEAD
+	call_if_eq VAR_SINNOH_STORY, 23, EternaForest_EventScript_PlaceCherylAhead
 	end
 
 EternaForest_EventScript_SNVis_CHATEAU_GARDENIA:
@@ -279,8 +311,16 @@ EternaForest_EventScript_SNMossRock_Text:
 	.string "The rock is covered in moss. It feels\n"
 	.string "pleasantly cool.$"
 
-EternaForest_Text_SNCherylAgain:
-	.string "Cheryl: Oh, hi, {PLAYER}! I’ve been\n"
-	.string "waiting like I said.\p"
-	.string "Let’s get through this forest\n"
-	.string "together.$"
+EternaForest_Text_CherylBye:
+	.string "Cheryl: We're through.\n"
+	.string "I was afraid the whole way,\l"
+	.string "and I crossed it anyway. I didn't\l"
+	.string "know the two could be done at once.\p"
+	.string "This is for your POKéMON.\n"
+	.string "It rings very softly.$"
+
+EternaForest_Text_CherylBye2:
+	.string "Cheryl: A POKéMON that hears it\n"
+	.string "grows fond of its Trainer sooner.\l"
+	.string "Although I think that with\l"
+	.string "you it wouldn't need it.$"

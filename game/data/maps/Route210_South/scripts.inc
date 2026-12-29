@@ -211,8 +211,8 @@ Route210_South_EventScript_SNPsyduck::
 	faceplayer
 	playmoncry SPECIES_PSYDUCK, CRY_MODE_NORMAL
 	waitmoncry
-	checkitem ITEM_SECRET_POTION
-	goto_if_eq VAR_RESULT, FALSE, Route210_South_EventScript_SNPsyduck_Firm
+	@ Johto has a SecretPotion too, so what counts is having met CYNTHIA, not what is in the BAG.
+	goto_if_unset FLAG_SINNOH_RECEIVED_SECRET_POTION, Route210_South_EventScript_SNPsyduck_Firm
 	msgbox Route210_South_EventScript_SNPsyduck_Ask, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route210_South_EventScript_SNPsyduck_End
 	msgbox Route210_South_EventScript_SNPsyduck_Used, MSGBOX_DEFAULT
@@ -233,8 +233,7 @@ Route210_South_EventScript_SNPsyduck::
 	removeobject LOCALID_SN_PSYDUCK_2
 	removeobject LOCALID_SN_PSYDUCK_3
 	removeobject LOCALID_SN_PSYDUCK_4
-	@ PENDIENTE CL-7: addobject LOCALID_SN_R210_CYNTHIA
-	goto Route210_South_EventScript_SNCynthiaCharm
+	release
 	end
 
 Route210_South_EventScript_SNPsyduck_Firm:
@@ -243,52 +242,21 @@ Route210_South_EventScript_SNPsyduck_End:
 	release
 	end
 Route210_South_EventScript_SNPsyduck_FirmT:
-	.string "The PSYDUCK are standing firm. They\n"
-	.string "aren’t inclined to move at all.$"
+	.string "The Psyduck are holding\n"
+	.string "their heads with both hands.\l"
+	.string "They don't seem to notice you.$"
 
 Route210_South_EventScript_SNPsyduck_Ask:
-	.string "The PSYDUCK are standing firm. They\n"
-	.string "aren’t inclined to move.\p"
-	.string "Would you like to use the\n"
-	.string "SecretPotion?$"
+	.string "The Psyduck are holding\n"
+	.string "their heads with both hands.\p"
+	.string "Give them the SecretPotion?$"
 
 Route210_South_EventScript_SNPsyduck_Used:
-	.string "{PLAYER} used the SecretPotion!\p"
-	.string "The PSYDUCK appear to be cured of\n"
-	.string "their chronic headache!$"
-
-Route210_South_EventScript_SNCynthiaCharm::
-	lock
-	faceplayer
-	msgbox Route210_South_EventScript_SNCynthiaCharm_T1, MSGBOX_DEFAULT
-	sn_givekey FLAG_SINNOH_KEY_OLD_CHARM, Sinnoh_Text_KeyOldCharm
-	setflag FLAG_SINNOH_RECEIVED_OLD_CHARM
-	msgbox Route210_South_EventScript_SNCynthiaCharm_T2, MSGBOX_DEFAULT
-	closemessage
-	@ PENDIENTE CL-7: sn_walkto LOCALID_SN_R210_CYNTHIA, 30, 47, SN_SPEED_NORMAL, 0, 0, 0
-	@ PENDIENTE CL-7: waitmovement LOCALID_SN_R210_CYNTHIA
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_R210_CYNTHIA
-	release
-	end
-
-Route210_South_EventScript_SNCynthiaCharm_T1:
-	.string "Cynthia: Oh, good. You used the\n"
-	.string "SecretPotion I gave you.\p"
-	.string "PSYDUCK are known to suffer from\n"
-	.string "chronic headaches.\p"
-	.string "But no one’s been able to figure out\n"
-	.string "what triggers the headaches.\p"
-	.string "Oh, yes! Can I ask you a big favor?\p"
-	.string "I want you to deliver this Old Charm to\n"
-	.string "my grandma in Celestic Town.\p"
-	.string "I know there are some rare POKéMON\n"
-	.string "between here and Celestic Town, so\p"
-	.string "it will be worth your while to go.$"
-
-Route210_South_EventScript_SNCynthiaCharm_T2:
-	.string "I know I’m asking a big favor of you.\p"
-	.string "But I really want you to do it. Will you\n"
-	.string "go to Celestic Town for me?$"
+	.string "{PLAYER} shared out\n"
+	.string "the SecretPotion.\p"
+	.string "The Psyduck lower their hands one\n"
+	.string "after another and look around,\l"
+	.string "as if they had just arrived.$"
 
 Route210_South_EventScript_SNPtACETRAINERF::
 	msgbox Route210_South_EventScript_SNPtACETRAINERF_Text, MSGBOX_NPC

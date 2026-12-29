@@ -361,6 +361,13 @@ TEST("Key-class dedup covers HMs, key items and reusable TMs while ordinary item
     );
     EXPECT_EQ(IsDuplicateKeyClassItem(ITEM_METEORITE), FALSE);
 
+    // So does the SecretPotion's: one is for Amphy and the other for the Psyduck on Route 210.
+    RUN_OVERWORLD_SCRIPT(
+        additem ITEM_SECRET_POTION;
+        additem ITEM_SECRET_POTION;
+    );
+    EXPECT_EQ(CountTotalItemQuantityInBag(ITEM_SECRET_POTION), 2);
+
     ClearAllItemOwnership();
 }
 

@@ -327,6 +327,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "EternaForest_EventScript_SNMossRock",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FOREST_CHERYL_MIDDLE",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_CHERYL",
+      "x": 61,
+      "y": 50,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EternaForest_EventScript_CherylHeal",
+      "flag": "FLAG_SINNOH_HIDE_FOREST_CHERYL_AHEAD"
+    },
+    {
+      "local_id": "LOCALID_FOREST_CHERYL_EXIT",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_CHERYL",
+      "x": 68,
+      "y": 25,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EternaForest_EventScript_CherylBye",
+      "flag": "FLAG_SINNOH_HIDE_FOREST_CHERYL_AHEAD"
     }
   ],
   "warp_events": [
@@ -366,7 +394,62 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 79,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "22",
+      "script": "EternaForest_EventScript_Cheryl"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 79,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "22",
+      "script": "EternaForest_EventScript_Cheryl"
+    },
+    {
+      "type": "trigger",
+      "x": 69,
+      "y": 26,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "23",
+      "script": "EternaForest_EventScript_CherylBye"
+    },
+    {
+      "type": "trigger",
+      "x": 69,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "23",
+      "script": "EternaForest_EventScript_CherylBye"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "23",
+      "script": "EternaForest_EventScript_CherylBye"
+    },
+    {
+      "type": "trigger",
+      "x": 70,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_SINNOH_STORY",
+      "var_value": "23",
+      "script": "EternaForest_EventScript_CherylBye"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

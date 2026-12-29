@@ -2,6 +2,47 @@ HearthomeCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, HearthomeCity_OnTransitionSN
 	.byte 0
 
+HearthomeCity_EventScript_PlaceBarry:
+	setflag FLAG_SINNOH_HIDE_HEARTHOME_BARRY
+	goto_if_set FLAG_SINNOH_HEARTHOME_BARRY_DONE, HearthomeCity_EventScript_PlaceBarryEnd
+	clearflag FLAG_SINNOH_HIDE_HEARTHOME_BARRY
+	setvar VAR_TEMP_1, 1
+HearthomeCity_EventScript_PlaceBarryEnd:
+	return
+
+HearthomeCity_EventScript_Barry::
+	lockall
+	setvar VAR_TEMP_1, 2
+	applymovement LOCALID_HEARTHOME_BARRY, Common_Movement_ExclamationMark
+	waitmovement 0
+	sn_walktoplayer LOCALID_HEARTHOME_BARRY, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_HEARTHOME_BARRY
+	waitmovement 0
+	msgbox HearthomeCity_Text_BarryIntro, MSGBOX_DEFAULT
+	closemessage
+	switch VAR_SINNOH_STARTER_MON
+	case 0, HearthomeCity_EventScript_BarryChimchar
+	case 1, HearthomeCity_EventScript_BarryPiplup
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_HEARTHOME_TURTWIG, HearthomeCity_Text_BarryDefeat
+	goto HearthomeCity_EventScript_BarryLeaves
+
+HearthomeCity_EventScript_BarryChimchar:
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_HEARTHOME_CHIMCHAR, HearthomeCity_Text_BarryDefeat
+	goto HearthomeCity_EventScript_BarryLeaves
+
+HearthomeCity_EventScript_BarryPiplup:
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_HEARTHOME_PIPLUP, HearthomeCity_Text_BarryDefeat
+HearthomeCity_EventScript_BarryLeaves:
+	setflag FLAG_SINNOH_HEARTHOME_BARRY_DONE
+	msgbox HearthomeCity_Text_BarryAfter, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_HEARTHOME_BARRY, 56, 44, SN_SPEED_FASTER
+	waitmovement 0
+	removeobject LOCALID_HEARTHOME_BARRY
+	releaseall
+	end
+
 HearthomeCity_EventScript_PtNpc1::
 	lock
 	faceplayer
@@ -313,6 +354,7 @@ HearthomeCity_EventScript_SNMrGoods_DoneT:
 	.string "find something even better.$"
 
 HearthomeCity_OnTransitionSN:
+	call HearthomeCity_EventScript_PlaceBarry
 	call HearthomeCity_EventScript_SNVis_KEIRA
 	call HearthomeCity_EventScript_SNVis_GYM_BLOCK
 	end
@@ -390,3 +432,21 @@ HearthomeCity_Text_SNContestHall:
 HearthomeCity_Text_SNHappy:
 	.string "It makes me happy knowing I’ve helped\n"
 	.string "another person.$"
+
+HearthomeCity_Text_BarryIntro:
+	.string "Barry: I've changed half my\n"
+	.string "team since Oreburgh City.\l"
+	.string "Insisting on a mistake isn't\l"
+	.string "constancy, it's stubbornness.$"
+
+HearthomeCity_Text_BarryDefeat:
+	.string "I changed the ones that\n"
+	.string "failed instead of asking\l"
+	.string "myself why they failed.$"
+
+HearthomeCity_Text_BarryAfter:
+	.string "Barry: I see it now.\n"
+	.string "A little late for them.\p"
+	.string "I'm going to stop at a PC before\n"
+	.string "Route 209. I owe somebody an apology,\l"
+	.string "and a few hours of training.$"

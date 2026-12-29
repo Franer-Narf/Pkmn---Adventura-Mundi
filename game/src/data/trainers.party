@@ -35412,3 +35412,329 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - MOVE_HYPER_BEAM
 
 /* END tools/sinnoh entrenadores */
+
+/* Segundo acto de Sinnoh. El inicial de Israel puede con el del jugador. */
+
+=== TRAINER_SINNOH_BARRY_ROUTE203_TURTWIG ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staravia
+Level: 18
+
+Buizel
+Level: 17
+
+Ponyta
+Level: 17
+
+Grotle
+Level: 19
+
+=== TRAINER_SINNOH_BARRY_ROUTE203_CHIMCHAR ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staravia
+Level: 18
+
+Buizel
+Level: 17
+
+Roselia
+Level: 17
+
+Monferno
+Level: 19
+
+=== TRAINER_SINNOH_BARRY_ROUTE203_PIPLUP ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staravia
+Level: 18
+
+Ponyta
+Level: 17
+
+Roselia
+Level: 17
+
+Prinplup
+Level: 19
+
+=== TRAINER_SINNOH_BARRY_HEARTHOME_TURTWIG ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staravia
+Level: 26
+
+Heracross
+Level: 26
+
+Munchlax
+Level: 26
+
+Grotle
+Level: 28
+
+=== TRAINER_SINNOH_BARRY_HEARTHOME_CHIMCHAR ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staravia
+Level: 26
+
+Heracross
+Level: 26
+
+Munchlax
+Level: 26
+
+Monferno
+Level: 28
+
+=== TRAINER_SINNOH_BARRY_HEARTHOME_PIPLUP ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staravia
+Level: 26
+
+Heracross
+Level: 26
+
+Munchlax
+Level: 26
+
+Prinplup
+Level: 28
+
+=== TRAINER_SINNOH_BARRY_CANALAVE_TURTWIG ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staraptor
+Level: 36
+
+Heracross
+Level: 37
+
+Snorlax
+Level: 36
+
+Floatzel
+Level: 36
+
+Rapidash
+Level: 36
+
+Torterra
+Level: 38
+
+=== TRAINER_SINNOH_BARRY_CANALAVE_CHIMCHAR ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staraptor
+Level: 36
+
+Heracross
+Level: 37
+
+Snorlax
+Level: 36
+
+Floatzel
+Level: 36
+
+Roserade
+Level: 36
+
+Infernape
+Level: 38
+
+=== TRAINER_SINNOH_BARRY_CANALAVE_PIPLUP ===
+Name: BARRY
+Class: TRAINER_CLASS_RIVAL
+Pic: Cooltrainer M
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+
+Staraptor
+Level: 36
+
+Heracross
+Level: 37
+
+Snorlax
+Level: 36
+
+Rapidash
+Level: 36
+
+Roserade
+Level: 36
+
+Empoleon
+Level: 38
+
+=== TRAINER_SINNOH_ROCKET_MANU ===
+Name: MANU
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Stunky
+Level: 13
+
+Croagunk
+Level: 13
+
+=== TRAINER_SINNOH_ROCKET_MARIA ===
+Name: MARIA
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Glameow
+Level: 13
+
+Zubat
+Level: 13
+
+=== TRAINER_SINNOH_ROCKET_SARA ===
+Name: SARA
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_SARA
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Golbat
+Level: 16
+
+Houndour
+Level: 16
+
+Purugly
+Level: 18
+
+=== TRAINER_SINNOH_ROCKET_CELIA ===
+Name: CELIA
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_CELIA
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Golbat
+Level: 22
+
+Drapion
+Level: 22
+
+Skuntank
+Level: 24
+
+=== TRAINER_SINNOH_ROCKET_JUAN ===
+Name: JUAN
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_JUAN
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Golbat
+Level: 30
+
+Kadabra
+Level: 30
+
+Magneton
+Level: 30
+
+Toxicroak
+Level: 32
+
+=== TRAINER_SINNOH_LAWRENCE ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Zubat
+Level: 24
+
+Stunky
+Level: 26
+
+=== TRAINER_SINNOH_WYATT ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Zubat
+Level: 24
+
+Croagunk
+Level: 26

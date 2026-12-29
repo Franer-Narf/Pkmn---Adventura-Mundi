@@ -20,17 +20,20 @@ OreburghMine_B2F_EventScript_Roark::
 	end
 
 OreburghMine_B2F_Text_Roark:
-	.string "ROARK: OK, stand back and watch this.\p"
-	.string "Using the hidden move Rock Smash, a\n"
-	.string "boulder blocking your way…$"
+	.string "Roark: Stand back a little, please.\n"
+	.string "This rock has been leaning for a week,\l"
+	.string "and today it's my turn to\l"
+	.string "decide which way it falls.$"
 OreburghMine_B2F_Text_SNRoark2:
-	.string "ROARK: Fallen boulders need to be\n"
-	.string "smashed so they’re out of the way.\p"
-	.string "If you could get the Badge from the\n"
-	.string "Gym in town, you’d be able\p"
-	.string "to do this too.\p"
-	.string "Of course, you’d have to beat the Gym\n"
-	.string "Leader first. That’d be me!$"
+	.string "Roark: There. My father taught me to\n"
+	.string "listen to a rock before hitting it.\p"
+	.string "You came all the way down\n"
+	.string "here to look for me, so I won't\l"
+	.string "keep you waiting at the Gym.\p"
+	.string "If you win the Badge,\n"
+	.string "your POKéMON will be able to use Rock\l"
+	.string "Smash outside of battle in Sinnoh.\l"
+	.string "Think about where you hit.$"
 
 OreburghMine_B2F_EventScript_Mason::
 	trainerbattle_single TRAINER_SINNOH_MARY, OreburghMine_B2F_Text_MasonIntro, OreburghMine_B2F_Text_MasonDefeat

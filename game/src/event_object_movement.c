@@ -596,6 +596,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SinnohCynthia, OBJ_EVENT_PAL_TAG_SINNOH_CYNTHIA},
     {gObjectEventPal_SinnohLooker, OBJ_EVENT_PAL_TAG_SINNOH_LOOKER},
 // END tools/sinnoh paletas
+    {gObjectEventPal_RocketSara,                        OBJ_EVENT_PAL_TAG_ROCKET_SARA},
+    {gObjectEventPal_RocketCelia,                       OBJ_EVENT_PAL_TAG_ROCKET_CELIA},
+    {gObjectEventPal_RocketJuan,                        OBJ_EVENT_PAL_TAG_ROCKET_JUAN},
+    {gObjectEventPal_RocketOscar,                       OBJ_EVENT_PAL_TAG_ROCKET_OSCAR},
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},

@@ -15,32 +15,75 @@ ValleyWindworks_EventScript_DoorGruntFlees::
 	playse SE_DOOR
 	removeobject LOCALID_WINDWORKS_DOOR_GRUNT
 	setflag FLAG_SINNOH_HIDE_WINDWORKS_DOOR_GRUNT
-	playse SE_PIN
-	msgbox ValleyWindworks_Text_Locked, MSGBOX_DEFAULT
+	call_if_set FLAG_SINNOH_KEY_WORKS_KEY, ValleyWindworks_EventScript_ArchieArrives
 	release
 	end
 
+ValleyWindworks_EventScript_ArchieArrives:
+	setobjectxyperm LOCALID_WINDWORKS_ARCHIE, 13, 81
+	clearflag FLAG_SINNOH_HIDE_WINDWORKS_ARCHIE
+	addobject LOCALID_WINDWORKS_ARCHIE
+	sn_walkto LOCALID_WINDWORKS_ARCHIE, 22, 81, SN_SPEED_FAST, DIR_WEST
+	waitmovement 0
+	return
+
+ValleyWindworks_EventScript_PlaceArchie:
+	goto_if_unset FLAG_SINNOH_KEY_WORKS_KEY, ValleyWindworks_EventScript_PlaceArchieEnd
+	goto_if_set FLAG_SINNOH_WW_DOOR_GRUNT_DONE, ValleyWindworks_EventScript_PlaceArchieEnd
+	goto_if_unset FLAG_SINNOH_HIDE_WINDWORKS_DOOR_GRUNT, ValleyWindworks_EventScript_PlaceArchieEnd
+	clearflag FLAG_SINNOH_HIDE_WINDWORKS_ARCHIE
+ValleyWindworks_EventScript_PlaceArchieEnd:
+	return
+
+ValleyWindworks_EventScript_Archie::
+	msgbox ValleyWindworks_Text_ArchieWaits, MSGBOX_NPC
+	end
+
+@ The other WORKS KEY is in FLOAROMA MEADOW.
+ValleyWindworks_EventScript_Door::
+	lockall
+	goto_if_unset FLAG_SINNOH_HIDE_WINDWORKS_DOOR_GRUNT, ValleyWindworks_EventScript_DoorEnd
+	goto_if_set FLAG_SINNOH_KEY_WORKS_KEY, ValleyWindworks_EventScript_OpenDoor
+	msgbox ValleyWindworks_Text_Locked, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+ValleyWindworks_EventScript_DoorEnd:
+	releaseall
+	end
+
+ValleyWindworks_EventScript_OpenDoor:
+	goto_if_set FLAG_SINNOH_WW_DOOR_GRUNT_DONE, ValleyWindworks_EventScript_DoorEnd
+	applymovement LOCALID_WINDWORKS_ARCHIE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox ValleyWindworks_Text_ArchieSeaLevel, MSGBOX_DEFAULT
+	msgbox ValleyWindworks_Text_Unlock, MSGBOX_DEFAULT
+	closemessage
+	opendoor 21, 79
+	waitdooranim
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+	waitmovement 0
+	warp MAP_VALLEY_WINDOWORKS_INDOOR, 10, 14
+	waitstate
+	releaseall
+	end
+
 ValleyWindworks_Text_DoorIntro:
-	.string "GRUNT: The WINDWORKS belongs to\n"
-	.string "TEAM GALACTIC now! Get lost!$"
+	.string "Grunt: The Windworks is under\n"
+	.string "new management. Visits are over.$"
 
 ValleyWindworks_Text_DoorDefeat:
-	.string "Tch! Lucky kid!$"
+	.string "They told me nobody would come.$"
 
 ValleyWindworks_Text_DoorFlee:
-	.string "Isn’t that just great. Getting owned\n"
-	.string "by some kid.\p"
-	.string "But you can’t do a thing if I lock\n"
-	.string "myself in with my Works Key!\p"
-	.string "That’s right, the other Works Key’s not\n"
-	.string "here!\p"
-	.string "My cohorts in the flower patch have\n"
-	.string "the only other one!\p"
-	.string "Hahaha! In that sense, I’m no longer\n"
-	.string "the loser!$"
+	.string "Grunt: Fine, you win. But I have the\n"
+	.string "key, and the door locks from inside.\p"
+	.string "The other one is with my two\n"
+	.string "companions in the meadow. I probably\l"
+	.string "shouldn't have told you that.$"
 
 ValleyWindworks_Text_Locked:
-	.string "It’s locked from inside!$"
+	.string "It's locked from inside.$"
 
 ValleyWindworks_EventScript_Sign1::
 	msgbox ValleyWindworks_Text_Sign1, MSGBOX_SIGN
@@ -51,6 +94,8 @@ ValleyWindworks_Text_Sign1:
 
 ValleyWindworks_OnTransitionSN:
 	call ValleyWindworks_EventScript_SNVis_DRIFLOON
+	setflag FLAG_SINNOH_HIDE_WINDWORKS_ARCHIE
+	call_if_eq VAR_SINNOH_STORY, 21, ValleyWindworks_EventScript_PlaceArchie
 	end
 
 ValleyWindworks_EventScript_SNVis_DRIFLOON:
@@ -115,3 +160,19 @@ ValleyWindworks_EventScript_SNHoneyTree_Fresh:
 ValleyWindworks_EventScript_SNHoneyTree_End:
 	release
 	end
+
+ValleyWindworks_Text_ArchieWaits:
+	.string "Archie: Whenever you say.\n"
+	.string "I'll go in with you.$"
+
+ValleyWindworks_Text_ArchieSeaLevel:
+	.string "Archie: I once wanted to raise the\n"
+	.string "level of the sea, and I believed\l"
+	.string "I was doing the world a favor.\p"
+	.string "I'm telling you so you won't\n"
+	.string "expect to find people in\l"
+	.string "there who think they're bad.$"
+
+ValleyWindworks_Text_Unlock:
+	.string "{PLAYER} opened the\n"
+	.string "door with the Works Key.$"

@@ -1,5 +1,51 @@
 Route203_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Route203_OnTransition
 	.byte 0
+
+Route203_OnTransition:
+	setflag FLAG_SINNOH_HIDE_ROUTE203_BARRY
+	call_if_eq VAR_SINNOH_STORY, 17, Route203_EventScript_PlaceBarry
+	end
+
+Route203_EventScript_PlaceBarry:
+	goto_if_set FLAG_SINNOH_ROUTE203_BARRY_DONE, Route203_EventScript_PlaceBarryEnd
+	clearflag FLAG_SINNOH_HIDE_ROUTE203_BARRY
+Route203_EventScript_PlaceBarryEnd:
+	return
+
+Route203_EventScript_Barry::
+	lockall
+	goto_if_set FLAG_SINNOH_ROUTE203_BARRY_DONE, Route203_EventScript_BarryEnd
+	applymovement LOCALID_ROUTE203_BARRY, Common_Movement_ExclamationMark
+	waitmovement 0
+	sn_walktoplayer LOCALID_ROUTE203_BARRY, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_ROUTE203_BARRY
+	waitmovement 0
+	msgbox Route203_Text_BarryIntro, MSGBOX_DEFAULT
+	closemessage
+	switch VAR_SINNOH_STARTER_MON
+	case 0, Route203_EventScript_BarryChimchar
+	case 1, Route203_EventScript_BarryPiplup
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_ROUTE203_TURTWIG, Route203_Text_BarryDefeat
+	goto Route203_EventScript_BarryLeaves
+
+Route203_EventScript_BarryChimchar:
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_ROUTE203_CHIMCHAR, Route203_Text_BarryDefeat
+	goto Route203_EventScript_BarryLeaves
+
+Route203_EventScript_BarryPiplup:
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_ROUTE203_PIPLUP, Route203_Text_BarryDefeat
+Route203_EventScript_BarryLeaves:
+	setflag FLAG_SINNOH_ROUTE203_BARRY_DONE
+	msgbox Route203_Text_BarryAfter, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_ROUTE203_BARRY, 22, 20, SN_SPEED_FASTER
+	waitmovement 0
+	removeobject LOCALID_ROUTE203_BARRY
+Route203_EventScript_BarryEnd:
+	releaseall
+	end
 
 Route203_EventScript_Sebastian::
 	trainerbattle_single TRAINER_SINNOH_EDDIE, Route203_Text_SebastianIntro, Route203_Text_SebastianDefeat
@@ -145,3 +191,18 @@ Route203_Text_PtNpc1:
 	.string "list.\p"
 	.string "That way, it will be the first to go out\n"
 	.string "in a battle.$"
+
+Route203_Text_BarryIntro:
+	.string "Barry: I've gone over our battle\n"
+	.string "at the tower turn by turn,\l"
+	.string "and I found three mistakes.\l"
+	.string "Two of them were mine.$"
+
+Route203_Text_BarryDefeat:
+	.string "Four mistakes. Noted.$"
+
+Route203_Text_BarryAfter:
+	.string "Barry: I'm going on to Oreburgh City.\n"
+	.string "The first Gym is there.\p"
+	.string "If you see me writing on the way,\n"
+	.string "don't worry. It's the fourth one.$"

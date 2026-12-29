@@ -21,21 +21,14 @@ VeilstoneCity_PrizeExchange_EventScript_ChooseTM:
 	multichoice 12, 0, MULTI_SINNOH_PRIZE_TMS, FALSE
 	switch VAR_RESULT
 	case 0, VeilstoneCity_PrizeExchange_EventScript_Endure
-	case 1, VeilstoneCity_PrizeExchange_EventScript_SwordsDance
-	case 2, VeilstoneCity_PrizeExchange_EventScript_Explosion
-	case 3, VeilstoneCity_PrizeExchange_EventScript_GyroBall
-	case 4, VeilstoneCity_PrizeExchange_EventScript_GigaImpact
+	case 1, VeilstoneCity_PrizeExchange_EventScript_Explosion
+	case 2, VeilstoneCity_PrizeExchange_EventScript_GyroBall
 	goto VeilstoneCity_PrizeExchange_EventScript_Leave
 	end
 
 VeilstoneCity_PrizeExchange_EventScript_Endure:
 	setvar VAR_0x8004, ITEM_TM58
 	setvar VAR_TEMP_1, 2000
-	goto VeilstoneCity_PrizeExchange_EventScript_ConfirmTM
-
-VeilstoneCity_PrizeExchange_EventScript_SwordsDance:
-	setvar VAR_0x8004, ITEM_TM75
-	setvar VAR_TEMP_1, 4000
 	goto VeilstoneCity_PrizeExchange_EventScript_ConfirmTM
 
 VeilstoneCity_PrizeExchange_EventScript_Explosion:
@@ -46,11 +39,6 @@ VeilstoneCity_PrizeExchange_EventScript_Explosion:
 VeilstoneCity_PrizeExchange_EventScript_GyroBall:
 	setvar VAR_0x8004, ITEM_TM74
 	setvar VAR_TEMP_1, 6000
-	goto VeilstoneCity_PrizeExchange_EventScript_ConfirmTM
-
-VeilstoneCity_PrizeExchange_EventScript_GigaImpact:
-	setvar VAR_0x8004, ITEM_TM68
-	setvar VAR_TEMP_1, 9000
 	goto VeilstoneCity_PrizeExchange_EventScript_ConfirmTM
 
 VeilstoneCity_PrizeExchange_EventScript_ConfirmTM:

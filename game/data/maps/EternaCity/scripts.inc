@@ -1,8 +1,97 @@
 EternaCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, EternaCity_OnTransition
 	.byte 0
 
+EternaCity_EventScript_PtNpc7::
+	lock
+	faceplayer
+	goto_if_ge VAR_SINNOH_STORY, 28, EternaCity_EventScript_PtNpc7After
+	msgbox EternaCity_Text_PtNpc7, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc7After:
+	msgbox EternaCity_Text_PtNpc7After, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc6::
+	lock
+	faceplayer
+	goto_if_ge VAR_SINNOH_STORY, 28, EternaCity_EventScript_PtNpc6After
+	msgbox EternaCity_Text_PtNpc6, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc6After:
+	msgbox EternaCity_Text_PtNpc6After, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc4::
+	lock
+	faceplayer
+	goto_if_ge VAR_SINNOH_STORY, 28, EternaCity_EventScript_PtNpc4After
+	msgbox EternaCity_Text_PtNpc4, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc4After:
+	msgbox EternaCity_Text_PtNpc4After, MSGBOX_DEFAULT
+	release
+	end
+
+@ VAR_SINNOH_STORY here: 27, MAXIE waits by the service door of the TEAM ROCKET building; 28, it is empty.
+EternaCity_OnTransition:
+	setflag FLAG_SINNOH_HIDE_ETERNA_MAXIE
+	call_if_eq VAR_SINNOH_STORY, 27, EternaCity_EventScript_PlaceMaxie
+	end
+
+EternaCity_EventScript_PlaceMaxie:
+	clearflag FLAG_SINNOH_HIDE_ETERNA_MAXIE
+	return
+
+EternaCity_EventScript_Maxie::
+	lockall
+	applymovement LOCALID_ETERNA_MAXIE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox EternaCity_Text_MaxieServiceDoor, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
 EternaCity_EventScript_PtNpc1::
-	msgbox EternaCity_Text_PtNpc1, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_lt VAR_SINNOH_STORY, 28, EternaCity_EventScript_PtNpc1Bike
+	goto_if_set FLAG_SINNOH_RECEIVED_TOGEPI_EGG, EternaCity_EventScript_PtNpc1Bike
+	msgbox EternaCity_Text_BreederEgg, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EternaCity_EventScript_PtNpc1No
+	getpartysize
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EternaCity_EventScript_PtNpc1Full
+	setflag FLAG_SINNOH_RECEIVED_TOGEPI_EGG
+	giveegg SPECIES_TOGEPI
+	playfanfare MUS_OBTAIN_ITEM
+	message EternaCity_Text_ReceivedEgg
+	waitmessage
+	waitfanfare
+	msgbox EternaCity_Text_BreederEggCare, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc1No:
+	msgbox EternaCity_Text_BreederNo, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc1Full:
+	msgbox EternaCity_Text_BreederFull, MSGBOX_DEFAULT
+	release
+	end
+
+EternaCity_EventScript_PtNpc1Bike:
+	msgbox EternaCity_Text_PtNpc1, MSGBOX_DEFAULT
+	release
 	end
 
 EternaCity_Text_PtNpc1:
@@ -23,19 +112,17 @@ EternaCity_EventScript_PtNpc3::
 	end
 
 EternaCity_Text_PtNpc3:
-	.string "They say this is an awesome POKéMON\n"
-	.string "that people saw long ago.$"
-
-EternaCity_EventScript_PtNpc4::
-	msgbox EternaCity_Text_PtNpc4, MSGBOX_NPC
-	end
+	.string "They say this statue is of a\n"
+	.string "POKéMON somebody saw long ago.\l"
+	.string "Nobody remembers which one,\l"
+	.string "but everybody has an opinion.$"
 
 EternaCity_Text_PtNpc4:
-	.string "Since that TEAM GALACTIC building\n"
-	.string "went up, the city's atmosphere has\l"
-	.string "gotten all creepy and tense.\p"
-	.string "I don't know what those people are\n"
-	.string "doing up in that place…$"
+	.string "Ever since Team Rocket\n"
+	.string "moved into that building,\l"
+	.string "people walk faster past it.\p"
+	.string "Nobody has said anything to us.\n"
+	.string "That's how it starts.$"
 
 EternaCity_EventScript_PtNpc5::
 	msgbox EternaCity_Text_PtNpc5, MSGBOX_NPC
@@ -46,24 +133,17 @@ EternaCity_Text_PtNpc5:
 	.string "It doesn't look it, though. Not with all\n"
 	.string "these tall buildings.$"
 
-EternaCity_EventScript_PtNpc6::
-	msgbox EternaCity_Text_PtNpc6, MSGBOX_NPC
-	end
-
 EternaCity_Text_PtNpc6:
-	.string "My friend said TEAM GALACTIC took his\n"
-	.string "favorite POKéMON away.\p"
-	.string "I don't think he's telling the truth.\n"
-	.string "TEAM GALACTIC looks so cool.\p"
-	.string "They don't look like common thugs.$"
-
-EternaCity_EventScript_PtNpc7::
-	msgbox EternaCity_Text_PtNpc7, MSGBOX_NPC
-	end
+	.string "My friend says Team Rocket\n"
+	.string "took his POKéMON. I told him\l"
+	.string "he must have misunderstood.\p"
+	.string "He hasn't spoken to me since.\n"
+	.string "Maybe I'm the one who misunderstood.$"
 
 EternaCity_Text_PtNpc7:
 	.string "The bike shop is closed. The owner\n"
-	.string "hasn't been seen for days…$"
+	.string "hasn't been seen for days, and he\l"
+	.string "used to open even when it snowed.$"
 
 EternaCity_EventScript_PtNpc8::
 	msgbox EternaCity_Text_PtNpc8, MSGBOX_NPC
@@ -116,3 +196,49 @@ EternaCity_Text_PtNpc9:
 	.string "Explorer Kit?\p"
 	.string "You should have a word with the man\n"
 	.string "next door to the POKéMON CENTER.$"
+
+EternaCity_Text_PtNpc4After:
+	.string "The building is empty.\n"
+	.string "Now people stop in front of\l"
+	.string "it and say they always knew.$"
+
+EternaCity_Text_PtNpc6After:
+	.string "My friend has his POKéMON back.\n"
+	.string "I told him I was sorry\l"
+	.string "for not believing him.\p"
+	.string "He said it was all right.\n"
+	.string "It took him a while to say it.$"
+
+EternaCity_Text_PtNpc7After:
+	.string "The bike shop is open again.\n"
+	.string "I went in just to say good morning.$"
+
+EternaCity_Text_MaxieServiceDoor:
+	.string "Maxie: The front door has two locks.\n"
+	.string "The service door has none. People who\l"
+	.string "think they're important never think\l"
+	.string "about the person who mops the floor.\p"
+	.string "I know that from experience.$"
+
+EternaCity_Text_BreederEgg:
+	.string "Among the POKéMON they had\n"
+	.string "locked up, there was an Egg.\l"
+	.string "Nobody has claimed it.\p"
+	.string "I have too many to look after\n"
+	.string "already. Would you take care of it?$"
+
+EternaCity_Text_ReceivedEgg:
+	.string "{PLAYER} received the Egg!$"
+
+EternaCity_Text_BreederEggCare:
+	.string "Walk with it and talk to it.\n"
+	.string "They say it doesn't matter\l"
+	.string "what you tell it, only how.$"
+
+EternaCity_Text_BreederNo:
+	.string "I understand. It's better to say no\n"
+	.string "than to say yes and forget about it.$"
+
+EternaCity_Text_BreederFull:
+	.string "You have no room for it. Come back\n"
+	.string "when you do. I'll keep it warm.$"

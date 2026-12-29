@@ -7,11 +7,11 @@ EternaCity_PokemonCenter_F1_EventScript_PtNpc1::
 	end
 
 EternaCity_PokemonCenter_F1_Text_PtNpc1:
-	.string "TEAM GALACTIC took my POKéMON away.\n"
-	.string "They took other people's, too.\p"
-	.string "Something should be done, but TEAM\n"
-	.string "GALACTIC creeps everyone out…\p"
-	.string "What are they doing to my POKéMON?$"
+	.string "Team Rocket took my POKéMON,\n"
+	.string "and many other people's.\p"
+	.string "I went to ask for it back,\n"
+	.string "and they gave me a form to fill in.\l"
+	.string "The worst thing is that I filled it in.$"
 
 EternaCity_PokemonCenter_F1_EventScript_PtNpc2::
 	msgbox EternaCity_PokemonCenter_F1_Text_PtNpc2, MSGBOX_NPC

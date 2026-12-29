@@ -345,7 +345,7 @@ VeilstoneCity_Gym_Text_PtGymStatue:
 	.string "Veilstone City POKéMON Gym\n"
 	.string "Leader: Maylene\p"
 	.string "Certified Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Barry$"
 
 VeilstoneCity_Gym_Text_PtGymStatueWon:
 	.string "Veilstone City POKéMON Gym\n"

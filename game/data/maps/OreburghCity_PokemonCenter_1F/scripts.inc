@@ -55,14 +55,11 @@ OreburghCity_PokemonCenter_1F_EventScript_PtNpc4_SNVar0:
 	end
 
 OreburghCity_PokemonCenter_1F_Text_PtNpc4:
-	.string "Hmmm! What, or who, is this TEAM\n"
-	.string "GALACTIC?!\p"
-	.string "They make wonderful claims of a dream\n"
-	.string "energy source on one hand…\p"
-	.string "But rumor has it, they steal POKéMON\n"
-	.string "from others by force.\p"
-	.string "It's a mystery! They're mysterious!\n"
-	.string "Isn't anyone investigating them?$"
+	.string "Team Rocket says it wants to\n"
+	.string "bring cheap power to all of Sinnoh.\p"
+	.string "I've worked down a mine for thirty\n"
+	.string "years. When somebody promises you\l"
+	.string "cheap power, ask who's paying for it.$"
 
 OreburghCity_PokemonCenter_1F_EventScript_PtNpc5::
 	msgbox OreburghCity_PokemonCenter_1F_Text_PtNpc5, MSGBOX_NPC
@@ -84,9 +81,7 @@ OreburghCity_PokemonCenter_1F_Text_PtNpc6:
 	.string "exciting battles? Do you?$"
 
 OreburghCity_PokemonCenter_1F_Text_PtNpc4_SNVar0:
-	.string "Hmmm! What, or who, is this Team\n"
-	.string "Galactic?!\p"
-	.string "Lately, they’ve renounced such acts as\n"
-	.string "stealing POKéMON.\p"
-	.string "They’re still involved in developing\n"
-	.string "dream energies, but ethically now.$"
+	.string "Nobody talks about Team\n"
+	.string "Rocket's cheap power anymore.\p"
+	.string "In the end we found out who was\n"
+	.string "paying for it. The POKéMON were.$"

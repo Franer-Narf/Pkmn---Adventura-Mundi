@@ -2,6 +2,66 @@ ValorLakefront_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, ValorLakefront_OnTransitionSN
 	.byte 0
 
+ValorLakefront_EventScript_SNGrunt_Won:
+	lockall
+	setflag FLAG_SINNOH_HIDE_VL_GRUNT
+	msgbox ValorLakefront_Text_GruntButton, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
+	fadescreenswapbuffers FADE_FROM_BLACK
+	clearflag FLAG_SINNOH_HIDE_VALOR_BARRY
+	addobject LOCALID_VALOR_BARRY
+	sn_walktoplayer LOCALID_VALOR_BARRY, SN_SPEED_FASTER
+	waitmovement 0
+	sn_playerface LOCALID_VALOR_BARRY
+	waitmovement 0
+	msgbox ValorLakefront_Text_BarryWooper, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_VALOR_BARRY, 34, 56, SN_SPEED_NORMAL
+	waitmovement 0
+	removeobject LOCALID_VALOR_BARRY
+	call ValorLakefront_EventScript_PlaceCynthia
+	releaseall
+	end
+
+@ CYNTHIA walks by the hotel after the grunt has been stopped.
+ValorLakefront_EventScript_PlaceCynthia:
+	setflag FLAG_SINNOH_HIDE_VALOR_BARRY
+	setflag FLAG_SINNOH_HIDE_VALOR_CYNTHIA
+	goto_if_not_defeated TRAINER_SINNOH_ROBERT_2, ValorLakefront_EventScript_PlaceCynthiaEnd
+	goto_if_set FLAG_SINNOH_RECEIVED_SECRET_POTION, ValorLakefront_EventScript_PlaceCynthiaEnd
+	clearflag FLAG_SINNOH_HIDE_VALOR_CYNTHIA
+	setvar VAR_TEMP_1, 1
+ValorLakefront_EventScript_PlaceCynthiaEnd:
+	return
+
+ValorLakefront_EventScript_Cynthia::
+	lockall
+	setvar VAR_TEMP_1, 2
+	sn_walktoplayer LOCALID_VALOR_CYNTHIA, SN_SPEED_NORMAL
+	waitmovement 0
+	sn_playerface LOCALID_VALOR_CYNTHIA
+	waitmovement 0
+	msgbox ValorLakefront_Text_CynthiaFear, MSGBOX_DEFAULT
+	msgbox ValorLakefront_Text_CynthiaLeague, MSGBOX_DEFAULT
+	message ValorLakefront_Text_CynthiaNextDay
+	waitmessage
+	dynmultichoice 0, 0, TRUE, 2, 0, DYN_MULTICHOICE_CB_NONE, ValorLakefront_Text_AnswerTraveled, ValorLakefront_Text_AnswerDontKnow
+	msgbox ValorLakefront_Text_CynthiaAYear, MSGBOX_DEFAULT
+	msgbox ValorLakefront_Text_CynthiaPsyduck, MSGBOX_DEFAULT
+	giveitem ITEM_SECRET_POTION
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_SINNOH_RECEIVED_SECRET_POTION
+	closemessage
+	sn_walkto LOCALID_VALOR_CYNTHIA, 41, 47, SN_SPEED_NORMAL
+	waitmovement 0
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_VALOR_CYNTHIA
+	fadescreenswapbuffers FADE_FROM_BLACK
+	releaseall
+	end
+
 ValorLakefront_EventScript_PtSign1::
 	msgbox ValorLakefront_Text_PtSign1, MSGBOX_SIGN
 	end
@@ -11,22 +71,14 @@ ValorLakefront_Text_PtSign1:
 	.string "Than You Can Wish For$"
 
 ValorLakefront_OnTransitionSN:
-	call ValorLakefront_EventScript_SNVis_VALOR_BARRY
 	call ValorLakefront_EventScript_SNLakeWarp
 	call ValorLakefront_EventScript_SNVis_VL_GRUNT
-	call ValorLakefront_EventScript_SNVis_VALOR_CYNTHIA
+	call ValorLakefront_EventScript_PlaceCynthia
 	setflag FLAG_SINNOH_HIDE_VALOR_COLLECTOR
 	goto_if_ge VAR_SINNOH_STORY, 33, ValorLakefront_OnTransitionSN_End
 	clearflag FLAG_SINNOH_HIDE_VALOR_COLLECTOR
 ValorLakefront_OnTransitionSN_End:
 	end
-
-ValorLakefront_EventScript_SNVis_VALOR_CYNTHIA:
-	goto_if_unset FLAG_SINNOH_BADGE_5, ValorLakefront_EventScript_SNVis_VALOR_CYNTHIA_End
-	goto_if_not_defeated TRAINER_SINNOH_ROBERT_2, ValorLakefront_EventScript_SNVis_VALOR_CYNTHIA_End
-	goto_if_set FLAG_SINNOH_RECEIVED_SECRET_POTION, ValorLakefront_EventScript_SNVis_VALOR_CYNTHIA_End
-ValorLakefront_EventScript_SNVis_VALOR_CYNTHIA_End:
-	return
 
 ValorLakefront_EventScript_SNLakeWarp:
 	goto_if_eq VAR_SINNOH_STORY, 31, ValorLakefront_EventScript_SNLakeDrained
@@ -38,7 +90,7 @@ ValorLakefront_EventScript_SNLakeDrained:
 
 ValorLakefront_EventScript_SNVis_VL_GRUNT:
 	setflag FLAG_SINNOH_HIDE_VL_GRUNT
-	goto_if_unset FLAG_SINNOH_BADGE_5, ValorLakefront_EventScript_SNVis_VL_GRUNT_End
+	goto_if_unset FLAG_SINNOH_PAST_BOMB_DONE, ValorLakefront_EventScript_SNVis_VL_GRUNT_End
 	goto_if_defeated TRAINER_SINNOH_ROBERT_2, ValorLakefront_EventScript_SNVis_VL_GRUNT_End
 	clearflag FLAG_SINNOH_HIDE_VL_GRUNT
 ValorLakefront_EventScript_SNVis_VL_GRUNT_End:
@@ -47,34 +99,13 @@ ValorLakefront_EventScript_SNVis_VL_GRUNT_End:
 ValorLakefront_EventScript_SNGrunt::
 	trainerbattle_single TRAINER_SINNOH_ROBERT_2, ValorLakefront_EventScript_SNGrunt_Intro, ValorLakefront_EventScript_SNGrunt_Defeat, ValorLakefront_EventScript_SNGrunt_Won
 	end
-ValorLakefront_EventScript_SNGrunt_Won:
-	lock
-	msgbox ValorLakefront_EventScript_SNGrunt_Post, MSGBOX_DEFAULT
-	closemessage
-	fadescreen FADE_TO_BLACK
-	removeobject VAR_LAST_TALKED
-	setflag FLAG_SINNOH_HIDE_VL_GRUNT
-	goto_if_set FLAG_SINNOH_RECEIVED_SECRET_POTION, ValorLakefront_EventScript_SNNoCyn
-	@ PENDIENTE CL-7: addobject LOCALID_SN_VALOR_CYNTHIA
-ValorLakefront_EventScript_SNNoCyn:
-	fadescreen FADE_FROM_BLACK
-	release
-	end
 ValorLakefront_EventScript_SNGrunt_Intro:
-	.string "Aww, no… You’re still on my tail…?\p"
-	.string "The lake’s within sight…\p"
-	.string "You leave me no choice… My POKéMON\n"
-	.string "will KO you…$"
+	.string "Still behind me? I've been\n"
+	.string "running since Pastoria City,\l"
+	.string "and I don't even know where to.$"
 
 ValorLakefront_EventScript_SNGrunt_Defeat:
-	.string "Gweh! I’m running on fumes…$"
-
-ValorLakefront_EventScript_SNGrunt_Post:
-	.string "I can’t battle anymore… I’m running on\n"
-	.string "fumes…\p"
-	.string "I’ll have to give this to the\n"
-	.string "Commander…\p"
-	.string "I wish… I got to use it at the lake…$"
+	.string "I only press the button.$"
 
 ValorLakefront_EventScript_SNSuiteLady::
 	lock
@@ -152,13 +183,6 @@ ValorLakefront_EventScript_SNHoneyTree_End:
 	release
 	end
 
-ValorLakefront_EventScript_SNVis_VALOR_BARRY:
-	goto_if_unset FLAG_SINNOH_BADGE_5, ValorLakefront_EventScript_SNVis_VALOR_BARRY_End
-	goto_if_not_defeated TRAINER_SINNOH_ROBERT_2, ValorLakefront_EventScript_SNVis_VALOR_BARRY_End
-	goto_if_set FLAG_SINNOH_RECEIVED_SECRET_POTION, ValorLakefront_EventScript_SNVis_VALOR_BARRY_End
-ValorLakefront_EventScript_SNVis_VALOR_BARRY_End:
-	return
-
 ValorLakefront_EventScript_SNCollectorBlock::
 	goto_if_set FLAG_SINNOH_HIDE_VALOR_COLLECTOR, ValorLakefront_EventScript_SNCollectorBlock_End
 	lockall
@@ -194,3 +218,44 @@ ValorLakefront_Text_SNBlackout:
 	.string "road, had a major blackout!\p"
 	.string "Crews are working on restoring power,\n"
 	.string "but the road’s closed now.$"
+
+ValorLakefront_Text_GruntButton:
+	.string "I tell myself that every night,\n"
+	.string "and every night it convinces me less.$"
+
+ValorLakefront_Text_BarryWooper:
+	.string "Barry: I stopped to move a Wooper\n"
+	.string "out of the road, and I lost the trail.\l"
+	.string "I don't know if I did the right thing.$"
+
+ValorLakefront_Text_CynthiaFear:
+	.string "Cynthia: The Pokémon from the marsh\n"
+	.string "have come as far as the beach.\l"
+	.string "Fear travels faster than news.$"
+
+ValorLakefront_Text_CynthiaLeague:
+	.string "Cynthia: You won the Hoenn League.\n"
+	.string "I'm not asking you how.$"
+
+ValorLakefront_Text_CynthiaNextDay:
+	.string "Cynthia: I'm asking what\n"
+	.string "you did the day after.$"
+
+ValorLakefront_Text_AnswerTraveled:
+	.string "I kept traveling$"
+
+ValorLakefront_Text_AnswerDontKnow:
+	.string "I don't know$"
+
+ValorLakefront_Text_CynthiaAYear:
+	.string "Cynthia: Hardly anyone knows\n"
+	.string "how to answer. It took me a year.$"
+
+ValorLakefront_Text_CynthiaPsyduck:
+	.string "Cynthia: If you go up Route 210,\n"
+	.string "you'll find some Psyduck in the way.\l"
+	.string "Take this to them.\p"
+	.string "They aren't angry,\n"
+	.string "they have a headache. Sometimes\l"
+	.string "it's enough to ask yourself\l"
+	.string "why somebody won't step aside.$"

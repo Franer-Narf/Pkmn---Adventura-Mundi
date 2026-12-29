@@ -1,3 +1,7 @@
+## 2.5 · Sinnoh: segundo acto de la historia
+
+Montadas las escenas de la Ruta 203 a Ciudad Canal, según el guion aprobado: los tres combates con Israel, la central del Valle Eólico con Aquiles, el Bosque Vetusto con Malta, el edificio de Ciudad Vetusta con Magno, el encuentro con Óscar en el Monte Corona, la maleta de Maya en Ciudad Rocavelo, el Gran Pantano, la poción de Cintia y la antena de Pueblo Caelestis. Los discos de Gigaimpacto y Danza Espada se reciben en la historia y ya no se canjean en el casino. La Poción Secreta de Johto y la de Sinnoh no se estorban. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
+
 ## 2.5 · Maya y León, en los encuentros
 
 Al conocerlos en el laboratorio de Pueblo Arena, Maya (con jugador chico) o León (con jugadora chica) se suma a los encuentros con los ayudantes, y se le puede dar la Pulsera Gemela. No cambia el guardado. [Informe](AYUDANTES.md#más-encuentros-y-diálogos-en-la-25)

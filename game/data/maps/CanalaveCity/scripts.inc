@@ -2,6 +2,47 @@ CanalaveCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, CanalaveCity_OnTransitionSN
 	.byte 0
 
+CanalaveCity_EventScript_PlaceBarry:
+	setflag FLAG_SINNOH_HIDE_CANAL_BARRY
+	goto_if_set FLAG_SINNOH_CANAL_BARRY_DONE, CanalaveCity_EventScript_PlaceBarryEnd
+	clearflag FLAG_SINNOH_HIDE_CANAL_BARRY
+	setvar VAR_TEMP_1, 1
+CanalaveCity_EventScript_PlaceBarryEnd:
+	return
+
+CanalaveCity_EventScript_Barry::
+	lockall
+	setvar VAR_TEMP_1, 2
+	applymovement LOCALID_CANALAVE_BARRY, Common_Movement_ExclamationMark
+	waitmovement 0
+	sn_walktoplayer LOCALID_CANALAVE_BARRY, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_CANALAVE_BARRY
+	waitmovement 0
+	msgbox CanalaveCity_Text_BarryIntro, MSGBOX_DEFAULT
+	closemessage
+	switch VAR_SINNOH_STARTER_MON
+	case 0, CanalaveCity_EventScript_BarryChimchar
+	case 1, CanalaveCity_EventScript_BarryPiplup
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_CANALAVE_TURTWIG, CanalaveCity_Text_BarryDefeat
+	goto CanalaveCity_EventScript_BarryLeaves
+
+CanalaveCity_EventScript_BarryChimchar:
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_CANALAVE_CHIMCHAR, CanalaveCity_Text_BarryDefeat
+	goto CanalaveCity_EventScript_BarryLeaves
+
+CanalaveCity_EventScript_BarryPiplup:
+	trainerbattle_no_intro TRAINER_SINNOH_BARRY_CANALAVE_PIPLUP, CanalaveCity_Text_BarryDefeat
+CanalaveCity_EventScript_BarryLeaves:
+	setflag FLAG_SINNOH_CANAL_BARRY_DONE
+	msgbox CanalaveCity_Text_BarryAfter, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_CANALAVE_BARRY, 7, 18, SN_SPEED_FASTER
+	waitmovement 0
+	removeobject LOCALID_CANALAVE_BARRY
+	releaseall
+	end
+
 CanalaveCity_EventScript_PtNpc1::
 	lock
 	faceplayer
@@ -42,8 +83,7 @@ CanalaveCity_EventScript_PtNpc3::
 	faceplayer
 	call CanalaveCity_EventScript_SNExploded
 	goto_if_eq VAR_RESULT, TRUE, CanalaveCity_EventScript_PtNpc3_SNVar0
-	goto_if_unset FLAG_SINNOH_BADGE_6, CanalaveCity_EventScript_PtNpc3_Base
-	goto_if_lt VAR_SINNOH_STORY, 31, CanalaveCity_EventScript_PtNpc3_SNVar1
+	goto_if_unset FLAG_SINNOH_CANAL_BARRY_DONE, CanalaveCity_EventScript_PtNpc3_SNVar1
 CanalaveCity_EventScript_PtNpc3_Base:
 	msgbox CanalaveCity_Text_PtNpc3, MSGBOX_DEFAULT
 	release
@@ -58,10 +98,11 @@ CanalaveCity_EventScript_PtNpc3_SNVar1:
 	end
 
 CanalaveCity_Text_PtNpc3:
-	.string "Welcome to CANALAVE CITY, the Canal\n"
-	.string "City!\p"
-	.string "In the old days, this port used to be a\n"
-	.string "hub of cargo transportation.$"
+	.string "Welcome to Canalave City,\n"
+	.string "the city of the canal.\p"
+	.string "The big cargo ships don't stop\n"
+	.string "here anymore, but we still raise\l"
+	.string "the bridge for whoever asks.$"
 
 CanalaveCity_EventScript_PtNpc4::
 	lock
@@ -261,6 +302,7 @@ CanalaveCity_Text_TellWheneverSetSail:
 	.string "set sail!$"
 
 CanalaveCity_OnTransitionSN:
+	call CanalaveCity_EventScript_PlaceBarry
 	call CanalaveCity_EventScript_SNVis_CANAL_SAILOR
 	end
 
@@ -314,11 +356,31 @@ CanalaveCity_EventScript_PtNpc5_Text_SNVar0:
 	.string "…$"
 
 CanalaveCity_EventScript_PtNpc3_Text_SNVar0:
-	.string "What was that tremor? I thought Mt.\n"
-	.string "Coronet erupted!$"
+	.string "Did you feel that tremor?\n"
+	.string "The water in the canal\l"
+	.string "went out and came back in.$"
 
 CanalaveCity_EventScript_PtNpc3_Text_SNVar1:
-	.string "There’s a really impatient-looking boy\n"
-	.string "hanging out in front of the library.\p"
-	.string "He’s so jittery, just seeing him makes\n"
-	.string "me feel twitchy.$"
+	.string "There's a boy on the bridge who has\n"
+	.string "read the same letter four times.\p"
+	.string "I asked him if it was bad news.\n"
+	.string "He said that it was short.$"
+
+CanalaveCity_Text_BarryIntro:
+	.string "Barry: My father wrote to me.\n"
+	.string "He asks how I am and, on the next\l"
+	.string "line, how many Badges I have.\p"
+	.string "Battle me. I need to have\n"
+	.string "something to answer.$"
+
+CanalaveCity_Text_BarryDefeat:
+	.string "I'll tell him the truth.\n"
+	.string "That there's somebody who\l"
+	.string "beats me and makes me think.$"
+
+CanalaveCity_Text_BarryAfter:
+	.string "Barry: Hey, how do you\n"
+	.string "manage not to be in a hurry?\p"
+	.string "You don't have to answer now.\n"
+	.string "I'll be in the library.\l"
+	.string "Look at that, I'm learning.$"

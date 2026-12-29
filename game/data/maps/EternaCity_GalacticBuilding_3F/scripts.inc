@@ -7,18 +7,16 @@ EternaCity_GalacticBuilding_3F_EventScript_Grunt::
 	end
 
 EternaCity_GalacticBuilding_3F_Text_GruntIntro:
-	.string "Why, thank you!\p"
-	.string "We love it when people come to us to\n"
-	.string "donate their POKéMON!$"
+	.string "Grunt: Did you come to\n"
+	.string "donate a POKéMON? No?\l"
+	.string "Everybody says no at first.$"
 
 EternaCity_GalacticBuilding_3F_Text_GruntDefeat:
-	.string "What do you think you're doing?!$"
+	.string "And you say no at the end, too.$"
 
 EternaCity_GalacticBuilding_3F_Text_GruntPost:
-	.string "You can catch POKéMON anywhere.\n"
-	.string "What's so special about them?\p"
-	.string "Trainers that lose theirs should quit\n"
-	.string "whining and catch some more!$"
+	.string "Grunt: We put “donated” on the label.\n"
+	.string "It takes up less room than the truth.$"
 
 EternaCity_GalacticBuilding_3F_EventScript_Travon::
 	trainerbattle_single TRAINER_SINNOH_BRENDAN_RUSTBORO_MUDKIP, EternaCity_GalacticBuilding_3F_Text_TravonIntro, EternaCity_GalacticBuilding_3F_Text_TravonDefeat
@@ -26,18 +24,14 @@ EternaCity_GalacticBuilding_3F_EventScript_Travon::
 	end
 
 EternaCity_GalacticBuilding_3F_Text_TravonIntro:
-	.string "Our mission is to implement our\n"
-	.string "operations without question.\p"
-	.string "It is all for the new world order that\n"
-	.string "our boss will lead!$"
+	.string "Scientist: I measure how long a\n"
+	.string "POKéMON takes to stop calling its\l"
+	.string "Trainer. Please don't ruin my series.$"
 
 EternaCity_GalacticBuilding_3F_Text_TravonDefeat:
-	.string "This won't go unpunished…$"
+	.string "There go three weeks of data.$"
 
 EternaCity_GalacticBuilding_3F_Text_TravonPost:
-	.string "I'm willing to do anything to get ahead\n"
-	.string "in TEAM GALACTIC.\p"
-	.string "One day you'll see what we are all\n"
-	.string "about.\p"
-	.string "It's wonder, compassion, splendor,\n"
-	.string "humor, power, awe, and tragedy!$"
+	.string "Scientist: You want to know the\n"
+	.string "result? None of them has stopped.\l"
+	.string "I wrote “inconclusive”.$"

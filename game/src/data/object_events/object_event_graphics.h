@@ -697,3 +697,12 @@ const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pic
 // BEGIN tools/sinnoh personajes
 #include "sinnoh_graphics.h"
 // END tools/sinnoh personajes
+// Los cuatro del Team Rocket en Sinnoh: los dibujos de Atenea y Atlas con otros colores.
+const u16 gObjectEventPic_RocketSara[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_sara.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_RocketSara[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_sara.png", ".gbapal");
+const u16 gObjectEventPic_RocketCelia[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_celia.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_RocketCelia[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_celia.png", ".gbapal");
+const u16 gObjectEventPic_RocketJuan[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_juan.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_RocketJuan[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_juan.png", ".gbapal");
+const u16 gObjectEventPic_RocketOscar[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_oscar.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_RocketOscar[] = INCGFX_U16("graphics/object_events/pics/people/sinnoh_oscar.png", ".gbapal");

@@ -3,13 +3,9 @@ EternaCity_GalacticBuilding_1F_MapScripts::
 	.byte 0
 
 EternaCity_GalacticBuilding_1F_OnTransition:
-	setvar VAR_TEMP_3, 1
-	goto_if_set FLAG_SINNOH_HIDE_ETERNA_GALACTIC, EternaCity_GalacticBuilding_1F_OnTransition_End
-	goto_if_set FLAG_SINNOH_ETERNA_LOOKER_MET, EternaCity_GalacticBuilding_1F_OnTransition_Met
-	setvar VAR_TEMP_3, 0
-	end
-EternaCity_GalacticBuilding_1F_OnTransition_Met:
-EternaCity_GalacticBuilding_1F_OnTransition_End:
+	goto_if_lt VAR_SINNOH_STORY, 28, EternaCity_GalacticBuilding_1F_OnTransitionEnd
+	setflag FLAG_SINNOH_HIDE_ETERNA_GALACTIC
+EternaCity_GalacticBuilding_1F_OnTransitionEnd:
 	end
 
 EternaCity_GalacticBuilding_1F_EventScript_Grunt::
@@ -18,18 +14,16 @@ EternaCity_GalacticBuilding_1F_EventScript_Grunt::
 	end
 
 EternaCity_GalacticBuilding_1F_Text_GruntIntro:
-	.string "We are acquiring POKéMON for a most\n"
-	.string "astonishing undertaking!\p"
-	.string "Your meddling won't be tolerated!$"
+	.string "Grunt: How did you get in?\n"
+	.string "The front door has two locks!$"
 
 EternaCity_GalacticBuilding_1F_Text_GruntDefeat:
-	.string "I feel like I got meddled with…$"
+	.string "We should have thought\n"
+	.string "about the other one.$"
 
 EternaCity_GalacticBuilding_1F_Text_GruntPost:
-	.string "Our astonishing undertaking is most\n"
-	.string "certainly breathtaking.\p"
-	.string "If you ever hope to see its glorious\n"
-	.string "unveiling, then don't meddle with us!$"
+	.string "Grunt: I'm in charge of the locks.\n"
+	.string "Of two of them, as you can see.$"
 
 EternaCity_GalacticBuilding_1F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_SINNOH_TERRY, EternaCity_GalacticBuilding_1F_Text_Grunt2Intro, EternaCity_GalacticBuilding_1F_Text_Grunt2Defeat
@@ -37,12 +31,16 @@ EternaCity_GalacticBuilding_1F_EventScript_Grunt2::
 	end
 
 EternaCity_GalacticBuilding_1F_Text_Grunt2Intro:
-	.string "So sorry, sweetie. TEAM GALACTIC has\n"
-	.string "no room for kiddies!$"
+	.string "Grunt: If you've come to claim a\n"
+	.string "POKéMON, the forms are upstairs.\l"
+	.string "If you've come without a form,\l"
+	.string "it's worse.$"
 
 EternaCity_GalacticBuilding_1F_Text_Grunt2Defeat:
-	.string "B-but, deary, you're just a kid!$"
+	.string "Now I'm the one who'll\n"
+	.string "have to fill one in.$"
 
 EternaCity_GalacticBuilding_1F_Text_Grunt2Post:
-	.string "You wanted to go up? Well, why didn't\n"
-	.string "you?$"
+	.string "Grunt: Nobody reads the forms,\n"
+	.string "you know. I asked once where they're\l"
+	.string "kept, and they showed me the bin.$"

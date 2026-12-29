@@ -34,53 +34,38 @@ Route206_North_EventScript_SNDawnFather_After:
 	end
 
 Route206_North_EventScript_SNDawnFather_T1:
-	.string "{PLAYER}, long time, no see!\p"
-	.string "Oh? You look puzzled. You’re wondering\n"
-	.string "who I am.\p"
-	.string "I’m Professor Rowan’s assistant and\n"
-	.string "DAWN’s father.\p"
-	.string "I’ve come a long way to help you on\n"
-	.string "your adventure at the professor’s\p"
-	.string "behest.\p"
-	.string "{PLAYER}, let me ask you, how many\n"
-	.string "POKéMON have you met?$"
+	.string "I thought it was you, {PLAYER}!\n"
+	.string "My daughter Dawn writes about you.\l"
+	.string "I work with Professor Rowan, too.\p"
+	.string "He asked me to give you something,\n"
+	.string "on one condition.\l"
+	.string "How many species have you met?$"
 
 Route206_North_EventScript_SNDawnFather_NotYetT:
-	.string "You’ve met only {STR_VAR_1} POKéMON?\p"
-	.string "Hmm… You’ve got to find at least 35.\p"
-	.string "If you can’t, it will be tough to\n"
-	.string "complete the Sinnoh POKéDEX.$"
+	.string "{STR_VAR_1}. The professor said 35.\p"
+	.string "Don't hurry on my account.\n"
+	.string "I like it here, and you'll get\l"
+	.string "there by looking, not by running.$"
 
 Route206_North_EventScript_SNDawnFather_T2:
-	.string "Oh, my! You’ve met {STR_VAR_1} POKéMON!\p"
-	.string "Wonderful! Yes, bravo! Professor Rowan\n"
-	.string "should be delighted!\p"
-	.string "Here is something for you!$"
+	.string "{STR_VAR_1} species!\n"
+	.string "The professor will pretend he\l"
+	.string "expected it. Here, this is yours.$"
 
 Route206_North_EventScript_SNDawnFather_T3:
-	.string "A POKéMON holding an Exp. Share will\n"
-	.string "get some of the Exp. Points from\l"
-	.string "battle.\p"
-	.string "It will get Exp. Points even if it didn’t\n"
-	.string "actually battle.\p"
-	.string "Therefore, it should be held by a\n"
-	.string "POKéMON you want to raise quickly.\p"
-	.string "Also, a POKéMON you get in a trade may\n"
-	.string "disobey you if it is too high in level.\p"
-	.string "Don’t worry, though. It will obey if you\n"
-	.string "have enough Gym Badges.$"
+	.string "With the Exp. Share,\n"
+	.string "the POKéMON that didn't battle\l"
+	.string "learn from the battle, too.\p"
+	.string "It happens to people as well,\n"
+	.string "if they pay attention.$"
 
 Route206_North_EventScript_SNDawnFather_T1L:
-	.string "{PLAYER}, long time, no see!\p"
-	.string "Oh? You look puzzled. You’re wondering\n"
-	.string "who I am.\p"
-	.string "I’m Professor Rowan’s assistant and\n"
-	.string "LUCAS’s father.\p"
-	.string "I’ve come a long way to help you on\n"
-	.string "your adventure at the professor’s\p"
-	.string "behest.\p"
-	.string "{PLAYER}, let me ask you, how many\n"
-	.string "POKéMON have you met?$"
+	.string "I thought it was you, {PLAYER}!\n"
+	.string "My son Lucas writes about you.\l"
+	.string "I work with Professor Rowan, too.\p"
+	.string "He asked me to give you something,\n"
+	.string "on one condition.\l"
+	.string "How many species have you met?$"
 
 Route206_North_EventScript_SNBikeOnly::
 	lockall

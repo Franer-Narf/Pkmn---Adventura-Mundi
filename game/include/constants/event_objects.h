@@ -642,6 +642,10 @@ enum
 // END tools/sinnoh personajes
     OBJ_EVENT_GFX_WEDDING_DAWN,
     OBJ_EVENT_GFX_WEDDING_LUCAS,
+    OBJ_EVENT_GFX_ROCKET_SARA,
+    OBJ_EVENT_GFX_ROCKET_CELIA,
+    OBJ_EVENT_GFX_ROCKET_JUAN,
+    OBJ_EVENT_GFX_ROCKET_OSCAR,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -983,6 +987,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_SINNOH_CYNTHIA              0x120F
 #define OBJ_EVENT_PAL_TAG_SINNOH_LOOKER               0x1226
 // END tools/sinnoh paletas
+#define OBJ_EVENT_PAL_TAG_ROCKET_SARA                        0x12E0
+#define OBJ_EVENT_PAL_TAG_ROCKET_CELIA                       0x12E1
+#define OBJ_EVENT_PAL_TAG_ROCKET_JUAN                        0x12E2
+#define OBJ_EVENT_PAL_TAG_ROCKET_OSCAR                       0x12E3
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 

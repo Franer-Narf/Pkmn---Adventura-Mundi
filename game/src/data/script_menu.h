@@ -340,10 +340,8 @@ static const struct MenuAction MultichoiceList_GameCornerTMs[] =
 static const struct MenuAction MultichoiceList_SinnohPrizeTMs[] =
 {
     {COMPOUND_STRING("TM58{CLEAR_TO 72}2,000 COINS")},
-    {COMPOUND_STRING("TM75{CLEAR_TO 72}4,000 COINS")},
     {COMPOUND_STRING("TM64{CLEAR_TO 72}5,000 COINS")},
     {COMPOUND_STRING("TM74{CLEAR_TO 72}6,000 COINS")},
-    {COMPOUND_STRING("TM68{CLEAR_TO 72}9,000 COINS")},
     {gText_Exit},
 };
 

@@ -1,6 +1,55 @@
 PastoriaCity_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, PastoriaCity_OnTransitionSN
+	map_script MAP_SCRIPT_ON_TRANSITION, PastoriaCity_OnTransition
 	.byte 0
+
+@ TEAM ROCKET tries its signal once the player has the FEN BADGE. WAKE stays with the POKéMON until the grunt
+@ has been stopped at the lakefront.
+PastoriaCity_OnTransition:
+	setflag FLAG_SINNOH_HIDE_PAST_BOMB
+	setflag FLAG_SINNOH_HIDE_PAST_BARRY
+	goto_if_unset FLAG_SINNOH_BADGE_5, PastoriaCity_OnTransitionEnd
+	goto_if_defeated TRAINER_SINNOH_ROBERT_2, PastoriaCity_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_PAST_BOMB
+	goto_if_set FLAG_SINNOH_PAST_BOMB_DONE, PastoriaCity_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_PAST_BARRY
+	setvar VAR_TEMP_1, 1
+PastoriaCity_OnTransitionEnd:
+	end
+
+PastoriaCity_EventScript_Wake::
+	lockall
+	goto_if_set FLAG_SINNOH_PAST_BOMB_DONE, PastoriaCity_EventScript_WakeAgain
+	setvar VAR_TEMP_1, 2
+	sn_walkto OBJ_EVENT_ID_PLAYER, 34, 12, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement 0
+	playmoncry SPECIES_CROAGUNK, CRY_MODE_NORMAL
+	msgbox PastoriaCity_Text_WakeDoNotChase, MSGBOX_DEFAULT
+	waitmoncry
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PastoriaCity_Text_BarryCroagunk, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PASTORIA_GRUNT, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox PastoriaCity_Text_GruntLowPower, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_PASTORIA_GRUNT, 46, 11, SN_SPEED_FASTER, 0, 0, 0
+	applymovement LOCALID_PASTORIA_BARRY, Common_Movement_FaceRight
+	waitmovement LOCALID_PASTORIA_GRUNT
+	removeobject LOCALID_PASTORIA_GRUNT
+	msgbox PastoriaCity_Text_BarryGo, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_SINNOH_PAST_BOMB_DONE
+	sn_walkto LOCALID_PASTORIA_BARRY, 46, 11, SN_SPEED_FASTER, 0, 0, 0
+	waitmovement LOCALID_PASTORIA_BARRY
+	removeobject LOCALID_PASTORIA_BARRY
+	releaseall
+	end
+
+PastoriaCity_EventScript_WakeAgain:
+	msgbox PastoriaCity_Text_WakeLater, MSGBOX_DEFAULT
+	releaseall
+	end
 
 PastoriaCity_EventScript_PtNpc1::
 	msgbox PastoriaCity_Text_PtNpc1, MSGBOX_NPC
@@ -110,155 +159,6 @@ PastoriaCity_Text_PtSign4:
 	.string "Try the Safari Game in PASTORIA's\n"
 	.string "Great Marsh!$"
 
-PastoriaCity_OnTransitionSN:
-	call PastoriaCity_EventScript_SNVis_PAST_WAKE_A
-	call PastoriaCity_EventScript_SNVis_PAST_BOMB
-	end
-
-PastoriaCity_Text_SNGrunt2:
-	.string "…$"
-
-PastoriaCity_Text_SNGrunt3:
-	.string "The Galactic grunt ran off toward\n"
-	.string "ROUTE 213 and VALOR LAKEFRONT!$"
-
-PastoriaCity_EventScript_SNVis_PAST_WAKE_A:
-	setflag FLAG_SINNOH_HIDE_PAST_WAKE_A
-	goto_if_unset FLAG_SINNOH_BADGE_5, PastoriaCity_EventScript_SNVis_PAST_WAKE_A_End
-	goto_if_set FLAG_SINNOH_PAST_WAKE_A, PastoriaCity_EventScript_SNVis_PAST_WAKE_A_End
-	clearflag FLAG_SINNOH_HIDE_PAST_WAKE_A
-PastoriaCity_EventScript_SNVis_PAST_WAKE_A_End:
-	return
-
-PastoriaCity_EventScript_SNVis_PAST_BOMB:
-	setflag FLAG_SINNOH_HIDE_PAST_BOMB
-	goto_if_unset FLAG_SINNOH_PAST_WAKE_A, PastoriaCity_EventScript_SNVis_PAST_BOMB_End
-	goto_if_set FLAG_SINNOH_PAST_BOMB_DONE, PastoriaCity_EventScript_SNVis_PAST_BOMB_End
-	clearflag FLAG_SINNOH_HIDE_PAST_BOMB
-PastoriaCity_EventScript_SNVis_PAST_BOMB_End:
-	return
-
-PastoriaCity_EventScript_SNWakeA::
-	lock
-	faceplayer
-	msgbox PastoriaCity_Text_SNWA1, MSGBOX_DEFAULT
-	msgbox PastoriaCity_Text_SNWA2, MSGBOX_DEFAULT
-	msgbox PastoriaCity_Text_SNWA3, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SN_PAST_WAKE_A, Common_Movement_ExclamationMark
-	waitmovement 0
-	msgbox PastoriaCity_Text_SNWA4, MSGBOX_DEFAULT
-	closemessage
-	sn_walkto LOCALID_SN_PAST_WAKE_A, 15, 26, SN_SPEED_NORMAL, 0, 0, 0
-	@ PENDIENTE CL-7: sn_walkto LOCALID_SN_PAST_BARRY_A, 21, 19, SN_SPEED_FAST, 0, 0, 1
-	waitmovement LOCALID_SN_PAST_WAKE_A
-	@ PENDIENTE CL-7: waitmovement LOCALID_SN_PAST_BARRY_A
-	removeobject LOCALID_SN_PAST_WAKE_A
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_PAST_BARRY_A
-	setflag FLAG_SINNOH_HIDE_PAST_WAKE_A
-	setflag FLAG_SINNOH_PAST_WAKE_A
-	clearflag FLAG_SINNOH_HIDE_PAST_BOMB
-	addobject LOCALID_SN_PAST_WAKE_B
-	@ PENDIENTE CL-7: addobject LOCALID_SN_PAST_BARRY_B
-	msgbox PastoriaCity_Text_SNWA5, MSGBOX_DEFAULT
-	release
-	end
-
-PastoriaCity_EventScript_SNBomb::
-	lock
-	msgbox PastoriaCity_Text_SNWB1, MSGBOX_DEFAULT
-	closemessage
-	playse SE_M_EXPLOSION
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 3
-	setvar VAR_0x8006, 12
-	setvar VAR_0x8007, 3
-	setflag FLAG_SYS_CTRL_OBJ_DELETE
-	special ShakeCamera
-	waitstate
-	clearflag FLAG_SYS_CTRL_OBJ_DELETE
-	msgbox PastoriaCity_Text_SNWB2, MSGBOX_DEFAULT
-	@ PENDIENTE CL-7: addobject LOCALID_SN_PAST_GRUNT
-	applymovement LOCALID_SN_PAST_WAKE_B, Common_Movement_ExclamationMark
-	@ PENDIENTE CL-7: applymovement LOCALID_SN_PAST_BARRY_B, Common_Movement_ExclamationMark
-	waitmovement 0
-	msgbox PastoriaCity_Text_SNWB3, MSGBOX_DEFAULT
-	msgbox PastoriaCity_Text_SNGrunt2, MSGBOX_DEFAULT
-	closemessage
-	@ PENDIENTE CL-7: sn_walkto LOCALID_SN_PAST_GRUNT, 48, 12, SN_SPEED_FAST, 0, 0, 0
-	@ PENDIENTE CL-7: waitmovement LOCALID_SN_PAST_GRUNT
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_PAST_GRUNT
-	msgbox PastoriaCity_Text_SNGrunt3, MSGBOX_DEFAULT
-	msgbox PastoriaCity_Text_SNGreatMarsh, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SN_PAST_WAKE_B, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox PastoriaCity_Text_SNDoNotFollow, MSGBOX_DEFAULT
-	closemessage
-	sn_walkto LOCALID_SN_PAST_WAKE_B, 36, 8, SN_SPEED_FAST, 0, 0, 0
-	waitmovement LOCALID_SN_PAST_WAKE_B
-	playse SE_EXIT
-	removeobject LOCALID_SN_PAST_WAKE_B
-	@ PENDIENTE CL-7: sn_walkto LOCALID_SN_PAST_BARRY_B, 36, 9, SN_SPEED_FAST, DIR_SOUTH, 0, 0
-	@ PENDIENTE CL-7: waitmovement LOCALID_SN_PAST_BARRY_B
-	@ PENDIENTE CL-7: sn_playerface LOCALID_SN_PAST_BARRY_B, 1
-	waitmovement OBJ_EVENT_ID_PLAYER
-	msgbox PastoriaCity_Text_SNWB4, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_SINNOH_PAST_BOMB_DONE
-	@ PENDIENTE CL-7: removeobject LOCALID_SN_PAST_BARRY_B
-	setflag FLAG_SINNOH_HIDE_PAST_BOMB
-	@ PENDIENTE CL-7: addobject LOCALID_SN_PAST_BARRY_GUARD
-	release
-	end
-
-PastoriaCity_Text_SNWA1:
-	.string "Wake: What’s this racket, then? Oh, it’s\n"
-	.string "you two.\p"
-	.string "{RIVAL}: Oh, Master!$"
-
-PastoriaCity_Text_SNWA2:
-	.string "Wake: …Listen, kid. I know your father.\n"
-	.string "I won’t deny that.\p"
-	.string "But I don’t recall ever taking you on\n"
-	.string "as an apprentice. Not in the least.\p"
-	.string "Wake: Besides, you two don’t need me.\p"
-	.string "You can become strong on your own\n"
-	.string "without being my apprentice.$"
-
-PastoriaCity_Text_SNWA3:
-	.string "…$"
-
-PastoriaCity_Text_SNWA4:
-	.string "Wake: WHAAAAT?!\p"
-	.string "No one messes with Pastoria! Not on my\n"
-	.string "watch!\p"
-	.string "{RIVAL}: Hey! Master! Wait!$"
-
-PastoriaCity_Text_SNWA5:
-	.string "They rushed off toward the Great\n"
-	.string "Marsh!$"
-
-PastoriaCity_Text_SNWB1:
-	.string "{RIVAL}: Hey!\p"
-	.string "What am I, chopped liver? Don’t forget\n"
-	.string "I’m here, too!\p"
-	.string "Wake: So, where’s this Galac…$"
-
-PastoriaCity_Text_SNWB2:
-	.string "DDDOOOMMM!!$"
-
-PastoriaCity_Text_SNWB3:
-	.string "Grunt: Fweh! That was rough.\p"
-	.string "Wake: YOU! What’ve you done?!$"
-
-PastoriaCity_Text_SNWB4:
-	.string "{RIVAL}: Hey! {PLAYER}! You go after\n"
-	.string "that Galactic goon!\p"
-	.string "I’m staying here like Master said!\n"
-	.string "Gotta keep others from going in!\p"
-	.string "Don’t let that Galactic guy get away!$"
-
 PastoriaCity_EventScript_SNPtSCIENTISTM::
 	msgbox PastoriaCity_EventScript_SNPtSCIENTISTM_Text, MSGBOX_NPC
 	end
@@ -279,12 +179,6 @@ PastoriaCity_EventScript_SNPtPARASOLLADY_Text:
 	.string "All the work is worth it when I see how\n"
 	.string "happy they make my POKéMON!$"
 
-PastoriaCity_Text_SNGreatMarsh:
-	.string "Wake: The Great Marsh is invaluable…$"
-
-PastoriaCity_Text_SNDoNotFollow:
-	.string "…$"
-
 PastoriaCity_Text_PtNpc2_SNVar0:
 	.string "Wasn’t the Pastoria Gym Leader kind of\n"
 	.string "awesome in all sorts of ways?\p"
@@ -294,3 +188,30 @@ PastoriaCity_Text_PtNpc2_SNVar0:
 	.string "wrestling matches for prize money.\p"
 	.string "That money goes to help people and\n"
 	.string "POKéMON in trouble.$"
+
+PastoriaCity_Text_WakeDoNotChase:
+	.string "Wake: Don't chase them, or they'll\n"
+	.string "run even more! Stand still and let\l"
+	.string "them remember where they live.$"
+
+PastoriaCity_Text_BarryCroagunk:
+	.string "Barry: That Croagunk ran right\n"
+	.string "over me and didn't even see me. I'd\l"
+	.string "never seen a Pokémon so frightened.$"
+
+PastoriaCity_Text_GruntLowPower:
+	.string "It was a test at low power. Nobody\n"
+	.string "told us they would run like that.$"
+
+PastoriaCity_Text_BarryGo:
+	.string "Barry: He's running for Route 213.\n"
+	.string "Wake has enough with\l"
+	.string "the Pokémon. He's ours!$"
+
+PastoriaCity_Text_WakeLater:
+	.string "Wake: They're breathing more slowly\n"
+	.string "now. The one with the machine\l"
+	.string "went east, along Route 213.\p"
+	.string "When you catch up with him,\n"
+	.string "don't shout. Fear has done\l"
+	.string "enough work for one day.$"

@@ -3367,3 +3367,15 @@ static const struct SpriteFrameImage sPicTable_MomFrlg[] = {
 // BEGIN tools/sinnoh personajes
 #include "sinnoh_pic_tables.h"
 // END tools/sinnoh personajes
+static const struct SpriteFrameImage sPicTable_RocketSara[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketSara, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_RocketCelia[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketCelia, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_RocketJuan[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketJuan, 2, 4),
+};
+static const struct SpriteFrameImage sPicTable_RocketOscar[] = {
+    overworld_ascending_frames(gObjectEventPic_RocketOscar, 2, 4),
+};

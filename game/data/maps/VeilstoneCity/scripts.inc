@@ -1,17 +1,115 @@
 VeilstoneCity_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, VeilstoneCity_OnTransitionSN
+	map_script MAP_SCRIPT_ON_TRANSITION, VeilstoneCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, VeilstoneCity_OnFrame
 	.byte 0
+
+@ The suitcase is stolen once the player has the COBBLE BADGE.
+VeilstoneCity_OnTransition:
+	setflag FLAG_SINNOH_HIDE_WH_GRUNTS
+	setflag FLAG_SINNOH_HIDE_WH_CP
+	setflag FLAG_SINNOH_HIDE_GYM_CP
+	goto_if_set FLAG_SINNOH_VEIL_WAREHOUSE_DONE, VeilstoneCity_OnTransitionEnd
+	goto_if_set FLAG_SINNOH_VEIL_GUARDS_DONE, VeilstoneCity_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_WH_GRUNTS
+	goto_if_unset FLAG_SINNOH_BADGE_4, VeilstoneCity_OnTransitionEnd
+	clearflag FLAG_SINNOH_HIDE_WH_CP
+	goto_if_set FLAG_SINNOH_VEIL_GYM_SCENE_DONE, VeilstoneCity_OnTransitionEnd
+	getplayerxy VAR_TEMP_2, VAR_TEMP_3
+	goto_if_ne VAR_TEMP_2, 8, VeilstoneCity_OnTransitionEnd
+	goto_if_ne VAR_TEMP_3, 36, VeilstoneCity_OnTransitionEnd
+	setvar VAR_TEMP_1, 1
+VeilstoneCity_OnTransitionEnd:
+	end
+
+VeilstoneCity_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, VeilstoneCity_EventScript_LeonRunsUp
+	.2byte 0
+
+@ LUCAS is waiting outside the GYM.
+VeilstoneCity_EventScript_LeonRunsUp:
+	lockall
+	setvar VAR_TEMP_1, 2
+	setflag FLAG_SINNOH_VEIL_GYM_SCENE_DONE
+	clearflag FLAG_SINNOH_HIDE_GYM_CP
+	addobject LOCALID_VEILSTONE_LEON_GYM
+	sn_walktoplayer LOCALID_VEILSTONE_LEON_GYM, SN_SPEED_FASTER
+	waitmovement 0
+	sn_playerface LOCALID_VEILSTONE_LEON_GYM
+	waitmovement 0
+	msgbox VeilstoneCity_Text_LeonNeedsHelp, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_VEILSTONE_LEON_GYM, 15, 40, SN_SPEED_FASTER
+	waitmovement 0
+	removeobject LOCALID_VEILSTONE_LEON_GYM
+	releaseall
+	end
+
+VeilstoneCity_EventScript_Guards::
+	msgbox VeilstoneCity_Text_GuardsNoEntry, MSGBOX_NPC
+	end
+
+VeilstoneCity_EventScript_Suitcase::
+	lockall
+	setvar VAR_TEMP_4, 1
+	sn_walkto OBJ_EVENT_ID_PLAYER, 25, 21, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement 0
+	applymovement LOCALID_VEILSTONE_MAYA, Common_Movement_FaceRight
+	applymovement LOCALID_VEILSTONE_LEON, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox VeilstoneCity_Text_MayaRobbed, MSGBOX_DEFAULT
+	msgbox VeilstoneCity_Text_LeonExits, MSGBOX_DEFAULT
+	msgbox VeilstoneCity_Text_LeonFear, MSGBOX_DEFAULT
+	message JubilifeCity_Text_ChoosePartner
+	waitmessage
+	dynmultichoice 0, 0, TRUE, 2, 0, DYN_MULTICHOICE_CB_NONE, JubilifeCity_Text_PartnerLeon, JubilifeCity_Text_PartnerMaya
+	closemessage
+	copyvar VAR_TEMP_4, VAR_RESULT
+	sn_walkto OBJ_EVENT_ID_PLAYER, 25, 19, SN_SPEED_NORMAL, DIR_NORTH, 0, 0
+	call_if_eq VAR_TEMP_4, 0, VeilstoneCity_EventScript_LeonClimbs
+	call_if_eq VAR_TEMP_4, 1, VeilstoneCity_EventScript_MayaClimbs
+	waitmovement OBJ_EVENT_ID_PLAYER
+	applymovement LOCALID_VEILSTONE_GUARD_1, Common_Movement_ExclamationMark
+	applymovement LOCALID_VEILSTONE_GUARD_2, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox VeilstoneCity_Text_GuardsBattle, MSGBOX_DEFAULT
+	call Sinnoh_EventScript_ChooseTeam
+	goto_if_eq VAR_TEMP_4, 1, VeilstoneCity_EventScript_GuardsWithMaya
+	multi_2_vs_2 TRAINER_SINNOH_LAWRENCE, VeilstoneCity_Text_Guard1Defeat, TRAINER_SINNOH_WYATT, VeilstoneCity_Text_Guard2Defeat, PARTNER_LEON
+	goto VeilstoneCity_EventScript_GuardsResult
+
+VeilstoneCity_EventScript_GuardsWithMaya:
+	multi_2_vs_2 TRAINER_SINNOH_LAWRENCE, VeilstoneCity_Text_Guard1Defeat, TRAINER_SINNOH_WYATT, VeilstoneCity_Text_Guard2Defeat, PARTNER_MAYA
+VeilstoneCity_EventScript_GuardsResult:
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, Sinnoh_EventScript_WhiteOut
+	setflag FLAG_SINNOH_VEIL_GUARDS_DONE
+	msgbox VeilstoneCity_Text_GuardsMoveAside, MSGBOX_DEFAULT
+	closemessage
+	warp MAP_VEILSTONE_CITY_GALACTIC_WAREHOUSE, 9, 10
+	waitstate
+	releaseall
+	end
+
+VeilstoneCity_EventScript_LeonClimbs:
+	sn_walkto LOCALID_VEILSTONE_LEON, 26, 19, SN_SPEED_NORMAL, DIR_NORTH, 0, 1
+	waitmovement LOCALID_VEILSTONE_LEON
+	return
+
+VeilstoneCity_EventScript_MayaClimbs:
+	sn_walkto LOCALID_VEILSTONE_MAYA, 24, 19, SN_SPEED_NORMAL, DIR_NORTH, 0, 1
+	waitmovement LOCALID_VEILSTONE_MAYA
+	return
 
 VeilstoneCity_EventScript_PtNpc1::
 	msgbox VeilstoneCity_Text_PtNpc1, MSGBOX_NPC
 	end
 
 VeilstoneCity_Text_PtNpc1:
-	.string "Yeah, TEAM GALACTIC is hiding all\n"
-	.string "sorts of good stuff in their\l"
-	.string "warehouse.\p"
-	.string "I hear they even have a Hidden\n"
-	.string "Machine in there!$"
+	.string "There are lights on in that\n"
+	.string "warehouse all night, and nobody\l"
+	.string "ever sees a delivery go out.\p"
+	.string "When somebody only\n"
+	.string "buys and never sells,\l"
+	.string "I start asking what they're building.$"
 
 VeilstoneCity_EventScript_PtNpc2::
 	msgbox VeilstoneCity_Text_PtNpc2, MSGBOX_NPC
@@ -116,15 +214,16 @@ VeilstoneCity_EventScript_PtSign2::
 	end
 
 VeilstoneCity_Text_PtSign2:
-	.string "GALACTIC Warehouse NO TRESPASSING!$"
+	.string "WAREHOUSE Authorized personnel only.$"
 
 VeilstoneCity_EventScript_PtSign3::
 	msgbox VeilstoneCity_Text_PtSign3, MSGBOX_SIGN
 	end
 
 VeilstoneCity_Text_PtSign3:
-	.string "GALACTIC VEILSTONE Building We Dream\n"
-	.string "of the Universe!$"
+	.string "The company's name has been\n"
+	.string "taken down. You can still\l"
+	.string "see the outline of a large R.$"
 
 VeilstoneCity_EventScript_PtSign4::
 	msgbox VeilstoneCity_Text_PtSign4, MSGBOX_SIGN
@@ -213,47 +312,47 @@ VeilstoneCity_Text_SNHQLocked:
 	.string "The door is locked tight. It seems to\n"
 	.string "need some sort of key.$"
 
-VeilstoneCity_OnTransitionSN:
-	call VeilstoneCity_EventScript_SNVis_GYM_WAKE
-	end
+VeilstoneCity_Text_GuardsNoEntry:
+	.string "Private property. Nobody comes\n"
+	.string "in here without a uniform.$"
 
-VeilstoneCity_EventScript_SNVis_GYM_WAKE:
-	setflag FLAG_SINNOH_HIDE_GYM_WAKE
-VeilstoneCity_EventScript_SNVis_GYM_WAKE_End:
-	return
+VeilstoneCity_Text_LeonNeedsHelp:
+	.string "Lucas: {PLAYER}!\n"
+	.string "They've taken Dawn's suitcase,\l"
+	.string "the one with the Pokédex equipment.\l"
+	.string "I was right beside her.\p"
+	.string "They carried it to the warehouse,\n"
+	.string "up north. Dawn is watching the door.\l"
+	.string "Will you come with us?$"
 
-VeilstoneCity_EventScript_SNGymWake::
-	lock
-	faceplayer
-	msgbox VeilstoneCity_EventScript_SNGymWake_T1, MSGBOX_DEFAULT
-	msgbox VeilstoneCity_EventScript_SNGymWake_T2, MSGBOX_DEFAULT
-	msgbox VeilstoneCity_EventScript_SNGymWake_T3, MSGBOX_DEFAULT
-	release
-	end
+VeilstoneCity_Text_MayaRobbed:
+	.string "Dawn: They took it right out of my\n"
+	.string "hand. I've spent ten minutes thinking\l"
+	.string "about what I should have done,\l"
+	.string "and I still haven't done anything.$"
 
-VeilstoneCity_EventScript_SNGymWake_T1:
-	.string "The ring is my roiling sea.\n"
-	.string "The towering waves shaped me.\p"
-	.string "Crash! Crash! Crasher Wake! Crash!\n"
-	.string "Crash! Crasher Wake!\p"
-	.string "I’m the tidal wave of power to wash you\n"
-	.string "away!\p"
-	.string "Put out the fire, Crasher Wake! Run\n"
-	.string "from electricity, Crasher Wake!\p"
-	.string "Ah, ah, aaaah! The ring is my sea.$"
+VeilstoneCity_Text_LeonExits:
+	.string "Lucas: I've spent ten minutes\n"
+	.string "counting the exits. There are three.\l"
+	.string "Today I'm going in front.$"
 
-VeilstoneCity_EventScript_SNGymWake_T2:
-	.string "Hello, dude and young lady! You’re\n"
-	.string "challenging the Gym Leader,\p"
-	.string "are you?\p"
-	.string "Let me tell you now, she’s young, but\n"
-	.string "she’s a born genius.\p"
-	.string "I tried training with her, and I was\n"
-	.string "stunned by how tough she was!$"
+VeilstoneCity_Text_LeonFear:
+	.string "Dawn: Aren't you afraid?\p"
+	.string "Lucas: Very.\n"
+	.string "That's why I counted them.$"
 
-VeilstoneCity_EventScript_SNGymWake_T3:
-	.string "Whoops! I’d better tell you who I am!\p"
-	.string "I’m the triple-threat Gym Leader in\n"
-	.string "POKéMON, wrestling, and song.\p"
-	.string "I’m Crasher Wake of Pastoria Gym! We’ll\n"
-	.string "meet again!$"
+VeilstoneCity_Text_GuardsBattle:
+	.string "Is this about the suitcase?\n"
+	.string "They told us nobody\l"
+	.string "would come looking for it.$"
+
+VeilstoneCity_Text_Guard1Defeat:
+	.string "They told us it would\n"
+	.string "be a quiet shift.$"
+
+VeilstoneCity_Text_Guard2Defeat:
+	.string "They tell us a lot of things.$"
+
+VeilstoneCity_Text_GuardsMoveAside:
+	.string "Go on in. Juan is inside.\n"
+	.string "He gets paid to argue. We don't.$"

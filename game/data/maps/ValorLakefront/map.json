@@ -134,6 +134,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ValorLakefront_EventScript_SNCollector",
       "flag": "FLAG_SINNOH_HIDE_VALOR_COLLECTOR"
+    },
+    {
+      "local_id": "LOCALID_VALOR_BARRY",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_BARRY",
+      "x": 34,
+      "y": 56,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ValorLakefront_EventScript_Cynthia",
+      "flag": "FLAG_SINNOH_HIDE_VALOR_BARRY"
+    },
+    {
+      "local_id": "LOCALID_VALOR_CYNTHIA",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_CYNTHIA",
+      "x": 41,
+      "y": 49,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ValorLakefront_EventScript_Cynthia",
+      "flag": "FLAG_SINNOH_HIDE_VALOR_CYNTHIA"
     }
   ],
   "warp_events": [
@@ -218,6 +246,96 @@
       "var": "VAR_TEMP_F",
       "var_value": "0",
       "script": "ValorLakefront_EventScript_SNCollectorBlock"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 40,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 42,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 43,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 44,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 45,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
+    },
+    {
+      "type": "trigger",
+      "x": 46,
+      "y": 51,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ValorLakefront_EventScript_Cynthia"
     }
   ],
   "bg_events": [

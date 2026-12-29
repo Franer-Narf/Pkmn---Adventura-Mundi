@@ -7,19 +7,19 @@ EternaCity_GalacticBuilding_2F_EventScript_Grunt::
 	end
 
 EternaCity_GalacticBuilding_2F_Text_GruntIntro:
-	.string "Our objectives are incredible! Too\n"
-	.string "incredible for me to understand!\p"
-	.string "I'll fight blindly to defend them, and\n"
-	.string "your intrusion won't be forgiven!$"
+	.string "Grunt: I don't know what the plan is,\n"
+	.string "but it's a very good plan.\l"
+	.string "Celia says so.$"
 
 EternaCity_GalacticBuilding_2F_Text_GruntDefeat:
-	.string "What was I fighting for, again?$"
+	.string "Come to think of it,\n"
+	.string "she never told us what it was.$"
 
 EternaCity_GalacticBuilding_2F_Text_GruntPost:
-	.string "What do you have against taking\n"
-	.string "POKéMON from others?\p"
-	.string "Look in any field or forest! Those\n"
-	.string "things aren't exactly rare!$"
+	.string "Grunt: You have to\n"
+	.string "admit it's comfortable.\l"
+	.string "When somebody thinks for you,\l"
+	.string "you're never the one who's wrong.$"
 
 EternaCity_GalacticBuilding_2F_EventScript_Grunt2::
 	trainerbattle_single TRAINER_SINNOH_GRUNT_SPACE_CENTER_7, EternaCity_GalacticBuilding_2F_Text_Grunt2Intro, EternaCity_GalacticBuilding_2F_Text_Grunt2Defeat
@@ -27,13 +27,13 @@ EternaCity_GalacticBuilding_2F_EventScript_Grunt2::
 	end
 
 EternaCity_GalacticBuilding_2F_Text_Grunt2Intro:
-	.string "Let's see how good this POKéMON is! I\n"
-	.string "stole it from some weak Trainer.$"
+	.string "Grunt: This POKéMON was\n"
+	.string "somebody else's until Tuesday.\l"
+	.string "Let's see if it obeys me.$"
 
 EternaCity_GalacticBuilding_2F_Text_Grunt2Defeat:
-	.string "What is this?!$"
+	.string "It obeys. It just doesn't look at me.$"
 
 EternaCity_GalacticBuilding_2F_Text_Grunt2Post:
-	.string "Wimpy little POKéMON…\p"
-	.string "When I get promoted, I'll demand\n"
-	.string "better stolen POKéMON.$"
+	.string "Grunt: At night it sits facing\n"
+	.string "the door. I haven't told anyone.$"

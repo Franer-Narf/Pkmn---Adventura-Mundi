@@ -2,18 +2,19 @@ VeilstoneCity_House2_MapScripts::
 	.byte 0
 
 VeilstoneCity_House2_Text_PtNpc1:
-	.string "Team Galactic’s building bugs me so\n"
-	.string "much, I can’t sleep well.\p"
-	.string "It’s so bizarre, like a robot that’s\n"
-	.string "about to start moving.$"
+	.string "That building with no windows\n"
+	.string "on our side keeps me awake.\p"
+	.string "It isn't the noise. It's that I\n"
+	.string "asked what they do there, and\l"
+	.string "three people gave me three answers.$"
 
 VeilstoneCity_House2_Text_PtNpc2_0:
-	.string "Those thorny things on the building…\n"
-	.string "The way it moves meaninglessly…\p"
-	.string "I don’t understand their idea of\n"
-	.string "“awesomely fashionable” at all.\p"
-	.string "Still, Team Galactic does seem to have\n"
-	.string "a huge supply of energy.$"
+	.string "They use more electricity than\n"
+	.string "the rest of the city put together,\l"
+	.string "and they always pay on time.\p"
+	.string "Everybody in the neighborhood\n"
+	.string "says that's a good sign.\l"
+	.string "I used to say it too.$"
 
 VeilstoneCity_House2_EventScript_PtNpc2::
 	lock
@@ -62,10 +63,11 @@ VeilstoneCity_House2_Text_SNPory2:
 	.string "{PLAYER} accepted the PORYGON!$"
 
 VeilstoneCity_House2_Text_SNPory3:
-	.string "Excellent! Thanks! That’ll make the\n"
-	.string "PORYGON happy, too.\p"
-	.string "I suspect it ran away from those Team\n"
-	.string "Galactic goons.$"
+	.string "Thank you! Porygon will be happier\n"
+	.string "with you than hiding under my table.\p"
+	.string "It came in one night, frightened,\n"
+	.string "with a warehouse label stuck on its\l"
+	.string "back. I never took it back there.$"
 
 VeilstoneCity_House2_Text_SNPoryFull:
 	.string "Thanks!\p"

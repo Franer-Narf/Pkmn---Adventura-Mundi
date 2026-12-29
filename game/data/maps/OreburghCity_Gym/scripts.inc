@@ -68,25 +68,21 @@ OreburghCity_Gym_Text_RoarkDefeat:
 	.string "Coal Badge.$"
 
 OreburghCity_Gym_Text_ReceivedCoalBadge:
-	.string "{PLAYER} received the Coal Badge from\n"
-	.string "Roark!$"
+	.string "{PLAYER} received the\n"
+	.string "Coal Badge from Roark!$"
 
 OreburghCity_Gym_Text_BadgeInfo:
-	.string "Having that Coal Badge means your\n"
-	.string "POKéMON can now use the hidden move\p"
-	.string "Rock Smash outside of battle.\p"
-	.string "You should also take this, too.$"
+	.string "With the Coal Badge,\n"
+	.string "your POKéMON can use Rock Smash and\l"
+	.string "Flash outside of battle in Sinnoh.\p"
+	.string "Take this, too.$"
 
 OreburghCity_Gym_Text_ExplainTM:
-	.string "That TM76 contains the move STEALTH\n"
-	.string "ROCK.\p"
-	.string "It’s a move that inflicts damage on\n"
-	.string "foes that switch into battle.\p"
-	.string "Incidentally, a TM will teach its move\n"
-	.string "to a POKéMON instantly.\p"
-	.string "But a TM will break when you use it, so\n"
-	.string "make certain you want a POKéMON\p"
-	.string "to learn that move.$"
+	.string "TM76 contains Stealth Rock. It hurts\n"
+	.string "the foes that switch into the battle.\p"
+	.string "You can use it as many\n"
+	.string "times as you like.\l"
+	.string "A good rock doesn't wear out, either.$"
 
 OreburghCity_Gym_Text_RoarkPost:
 	.string "In this region of Sinnoh, there are\n"
@@ -167,10 +163,9 @@ OreburghCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 OreburghCity_Gym_Text_GymStatue:
-	.string "Oreburgh City POKéMON Gym\n"
-	.string "Leader: Roark\p"
-	.string "Certified Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Oreburgh City POKéMON\n"
+	.string "Gym Leader: Roark\p"
+	.string "Certified Trainers: Barry$"
 
 OreburghCity_Gym_Text_GymStatuePlayerWon:
 	.string "Oreburgh City POKéMON Gym\n"

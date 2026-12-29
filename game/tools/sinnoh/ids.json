@@ -3775,6 +3775,50 @@
     "FLAG_SN_JUBILIFE_SCENE_SEEN": {
       "name": "FLAG_SINNOH_JUBILIFE_SCENE_SEEN",
       "id": 954
+    },
+    "FLAG_KEY_WORKS_KEY": {
+      "name": "FLAG_SINNOH_KEY_WORKS_KEY",
+      "id": 955
+    },
+    "FLAG_SN_ROUTE203_BARRY_DONE": {
+      "name": "FLAG_SINNOH_ROUTE203_BARRY_DONE",
+      "id": 956
+    },
+    "FLAG_SN_HIDE_FLOAROMA_GIRL": {
+      "name": "FLAG_SINNOH_HIDE_FLOAROMA_GIRL",
+      "id": 957
+    },
+    "FLAG_SN_HIDE_WINDWORKS_ARCHIE": {
+      "name": "FLAG_SINNOH_HIDE_WINDWORKS_ARCHIE",
+      "id": 958
+    },
+    "FLAG_SN_HIDE_FOREST_CHERYL_AHEAD": {
+      "name": "FLAG_SINNOH_HIDE_FOREST_CHERYL_AHEAD",
+      "id": 959
+    },
+    "FLAG_SN_HIDE_ETERNA_MAXIE": {
+      "name": "FLAG_SINNOH_HIDE_ETERNA_MAXIE",
+      "id": 960
+    },
+    "FLAG_SN_HIDE_HEARTHOME_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_HEARTHOME_BARRY",
+      "id": 961
+    },
+    "FLAG_SN_HEARTHOME_BARRY_DONE": {
+      "name": "FLAG_SINNOH_HEARTHOME_BARRY_DONE",
+      "id": 962
+    },
+    "FLAG_SN_HIDE_WAREHOUSE_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_WAREHOUSE_TEAM",
+      "id": 963
+    },
+    "FLAG_SN_VEIL_GUARDS_DONE": {
+      "name": "FLAG_SINNOH_VEIL_GUARDS_DONE",
+      "id": 964
+    },
+    "FLAG_SN_CANAL_BARRY_DONE": {
+      "name": "FLAG_SINNOH_CANAL_BARRY_DONE",
+      "id": 965
     }
   },
   "vars": {
@@ -3846,11 +3890,11 @@
     },
     "TRAINER_LAWRENCE": {
       "name": "TRAINER_SINNOH_LAWRENCE",
-      "id": null
+      "id": 488
     },
     "TRAINER_WYATT": {
       "name": "TRAINER_SINNOH_WYATT",
-      "id": null
+      "id": 489
     },
     "TRAINER_ROBERT_2": {
       "name": "TRAINER_SINNOH_ROBERT_2",
@@ -3906,15 +3950,15 @@
     },
     "TRAINER_BARRY_ROUTE203_CHIMCHAR": {
       "name": "TRAINER_SINNOH_BARRY_ROUTE203_CHIMCHAR",
-      "id": null
+      "id": 474
     },
     "TRAINER_BARRY_ROUTE203_PIPLUP": {
       "name": "TRAINER_SINNOH_BARRY_ROUTE203_PIPLUP",
-      "id": null
+      "id": 475
     },
     "TRAINER_BARRY_ROUTE203_TURTWIG": {
       "name": "TRAINER_SINNOH_BARRY_ROUTE203_TURTWIG",
-      "id": null
+      "id": 476
     },
     "TRAINER_EDDIE": {
       "name": "TRAINER_SINNOH_EDDIE",
@@ -5903,6 +5947,50 @@
     "TRAINER_COMPANION_LUCAS": {
       "name": "TRAINER_SINNOH_COMPANION_LUCAS",
       "id": 471
+    },
+    "TRAINER_BARRY_HEARTHOME_CHIMCHAR": {
+      "name": "TRAINER_SINNOH_BARRY_HEARTHOME_CHIMCHAR",
+      "id": 477
+    },
+    "TRAINER_BARRY_HEARTHOME_PIPLUP": {
+      "name": "TRAINER_SINNOH_BARRY_HEARTHOME_PIPLUP",
+      "id": 478
+    },
+    "TRAINER_BARRY_HEARTHOME_TURTWIG": {
+      "name": "TRAINER_SINNOH_BARRY_HEARTHOME_TURTWIG",
+      "id": 479
+    },
+    "TRAINER_BARRY_CANALAVE_CHIMCHAR": {
+      "name": "TRAINER_SINNOH_BARRY_CANALAVE_CHIMCHAR",
+      "id": 480
+    },
+    "TRAINER_BARRY_CANALAVE_PIPLUP": {
+      "name": "TRAINER_SINNOH_BARRY_CANALAVE_PIPLUP",
+      "id": 481
+    },
+    "TRAINER_BARRY_CANALAVE_TURTWIG": {
+      "name": "TRAINER_SINNOH_BARRY_CANALAVE_TURTWIG",
+      "id": 482
+    },
+    "TRAINER_ROCKET_MANU": {
+      "name": "TRAINER_SINNOH_ROCKET_MANU",
+      "id": 483
+    },
+    "TRAINER_ROCKET_MARIA": {
+      "name": "TRAINER_SINNOH_ROCKET_MARIA",
+      "id": 484
+    },
+    "TRAINER_ROCKET_SARA": {
+      "name": "TRAINER_SINNOH_ROCKET_SARA",
+      "id": 485
+    },
+    "TRAINER_ROCKET_CELIA": {
+      "name": "TRAINER_SINNOH_ROCKET_CELIA",
+      "id": 486
+    },
+    "TRAINER_ROCKET_JUAN": {
+      "name": "TRAINER_SINNOH_ROCKET_JUAN",
+      "id": 487
     }
   },
   "berry_trees": {

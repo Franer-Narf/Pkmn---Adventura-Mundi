@@ -19,10 +19,10 @@ FloaromaTown_PokemonCenter_1F_EventScript_PtNpc1::
 	end
 
 FloaromaTown_PokemonCenter_1F_Text_PtNpc1:
-	.string "There've been problems with the\n"
-	.string "electric power lately.\p"
-	.string "Is there some trouble at the VALLEY\n"
-	.string "WINDWORKS?$"
+	.string "The lights have been flickering\n"
+	.string "lately. The power comes\l"
+	.string "from the Valley Windworks,\l"
+	.string "and it's windy, so it isn't the wind.$"
 
 FloaromaTown_PokemonCenter_1F_EventScript_PtNpc2::
 	msgbox FloaromaTown_PokemonCenter_1F_Text_PtNpc2, MSGBOX_NPC

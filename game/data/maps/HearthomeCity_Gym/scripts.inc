@@ -263,7 +263,7 @@ HearthomeCity_Gym_Text_PtGymStatue:
 	.string "Hearthome City POKéMON Gym\n"
 	.string "Leader: Fantina\p"
 	.string "Certified Trainers:\n"
-	.string "{RIVAL}$"
+	.string "Barry$"
 
 HearthomeCity_Gym_Text_PtGymStatueWon:
 	.string "Hearthome City POKéMON Gym\n"

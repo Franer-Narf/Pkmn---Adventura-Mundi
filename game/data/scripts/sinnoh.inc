@@ -116,3 +116,29 @@ Sinnoh_Pokemart_Tier5:
 	.2byte ITEM_SUPER_REPEL
 	.2byte ITEM_MAX_REPEL
 	pokemartlistend
+
+@ Before a battle beside a friend: the player picks three POKéMON and cannot back out.
+Sinnoh_EventScript_ChooseTeam::
+	msgbox Sinnoh_Text_ChooseMons, MSGBOX_DEFAULT
+	closemessage
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, Sinnoh_EventScript_TeamChosen
+	special LoadPlayerParty
+	goto Sinnoh_EventScript_ChooseTeam
+
+Sinnoh_EventScript_TeamChosen:
+	return
+
+Sinnoh_EventScript_WhiteOut::
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+	end
+
+Sinnoh_Text_ChooseMons:
+	.string "Choose the POKéMON for this battle.$"
+
+Sinnoh_Text_KeyWorksKey:
+	.string "the Works Key$"
