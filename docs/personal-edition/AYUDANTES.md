@@ -63,7 +63,7 @@ Puntos A06, A07, A08, A09 y A17 de la 2.5. Franer aprobó la propuesta entera el
 
 Maya y León tienen los textos escritos, pero aún no aparecen.
 
-**Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena, sus equipos y sus trajes de boda, que Franer elige antes de que entren. En los encuentros ya usan sus propios dibujos de mapa. Mientras tanto, sus columnas en `sWeddingGraphics` y `sBattles` solo guardan el sitio.
+**Maya y León.** Los ayudantes del Prof. Serbal tienen 159 textos cada uno, de la amistad a la boda, en español y en inglés (`data/text/companions_sinnoh.inc`). Maya es para el jugador chico y León para la jugadora chica. No hará falta ganar la Liga de Sinnoh, y quien ya tenga pareja la conserva. `HasMet()` los mantiene fuera hasta que existan su encuentro en Pueblo Arena y sus trajes de boda, que Franer elige antes de que entren. Mientras tanto, su columna en `sWeddingGraphics` solo guarda el sitio. En los encuentros ya usan sus propios dibujos de mapa. También tienen su combate amistoso, con el mismo nivel base que los demás (50 y 52): Maya lleva Lopunny, Pachirisu, Roserade, Drifblim y Empoleon, y León lleva Staraptor, Luxray, Floatzel, Bronzong y Torterra. Sus retratos de combate son de momento los de los Entrenadores Guay, porque no hay unos propios con autor conocido.
 
 Cómo está hecho:
 

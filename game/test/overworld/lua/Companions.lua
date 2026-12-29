@@ -2,11 +2,12 @@
 -- male and a female player:
 --
 --   gate      nobody shows up before the Hoenn League
---   places    each of the 21 places: the companion stands there with its own palette, talks, the next
+--   places    each of the 27 places: the companion stands there with its own palette, talks, the next
 --             meeting is booked 1 to 3 game days ahead, a second talk changes nothing, and leaving
 --             and coming back finds nobody
 --   actions   meetings on many days give all three actions: chat, gift and battle. A gift that does
 --             not fit waits; a lost battle heals the party and leaves the player where they were
+--   sinnoh    Dawn or Lucas, written in as the partner: their battle, won and lost, and their roster
 --   pallet    the Kanto arrival scene: one Luxury Ball, both leave
 --   newbark   the Johto arrival scene, only for a Kanto champion: Soothe Bell and Twin Bracelet
 --   nobody    without the bracelet given, three won Leagues bring no sunset
@@ -51,6 +52,7 @@ local CURR_WEATHER, WEATHER_RAIN = 0x210, 3 -- struct Weather
 local USM_ICO_SAVE, SENTINEL = 7, 0xFFFF
 -- OBJ_EVENT_GFX_* of Hoenn, Kanto and Johto, for a male and a female player.
 local GFX_FRANER, GFX_ARI_COAT = 495, 513
+local GFX_LUCAS, GFX_DAWN = 626, 627
 local GFX = { [0] = { 105, 251, 456 }, { 100, 243, 447 } }
 local PLACES = {
   { "Route104", 0, 19, 18, 61 }, { "Verdanturf", 0, 14, 14, 10 }, { "Dewford", 0, 11, 15, 12 },
@@ -181,8 +183,9 @@ local function visit(p)
   if ok then F.face(p[6] or "Up") end
   return ok
 end
--- Answers with `key` (A = yes, B = no) until the field is back. Returns what it saw.
-local function play(tag, key, lose)
+-- Answers with `key` (A = yes, B = no) until the field is back. `onBattle` runs once, when the battle
+-- waits for a move. Returns what it saw.
+local function play(tag, key, lose, onBattle)
   local seen = { battle = false }
   F.press("A", 2)
   F.idle(8)
@@ -192,6 +195,7 @@ local function play(tag, key, lose)
     if not F.ow() then
       -- A win is written in; a loss is played: Splash at 1 HP.
       if not seen.battle and battleStarted() then
+        if onBattle then onBattle() end
         if not lose then F.w8(S.gBattleOutcome, 1) end
         seen.battle = true; F.shot(tag .. "_battle")
       end
@@ -600,6 +604,38 @@ scenario("variant", function(tag, gender)
     end
   end
   for i = 0, 7 do F.w8(F.sb2() + S.SaveBlock2.playerName + i, usual[i]) end
+end)
+
+-- Dawn and Lucas are not met yet, so the state says that they are the partner. Their battle and roster.
+scenario("sinnoh", function(tag, gender)
+  local gfx = gender == 0 and GFX_DAWN or GFX_LUCAS
+  local roster = gender == 0 and { 428, 417, 407, 426, 395 } or { 398, 405, 419, 437, 389 }
+  if F.r8(S.gPartiesCount) == 0 then createMon(150, 60) end
+  for _, lose in ipairs({ false, true }) do
+    local t, p, o, n = tag .. (lose and "_lost" or "_won"), nil, nil, 0
+    repeat
+      n = n + 1; p = PLACES[1 + n % 2]
+      setVar(VAR_NEXT_DAY, n); setVar(VAR_TALKS, 0); setVar(VAR_STATE, 1 << 14); setVar(VAR_EXTRA, 1)
+      visit(p); o = objectAt(p[4], p[5])
+    until o and F.r16(o + S.ObjectEvent.graphicsId) == gfx or n > 30
+    if F.check(t .. ": meets them", n <= 30) then
+      F.w16(S.gParties + 0x56, 1)
+      local x, y = F.pos()
+      F.press("A", 2); F.idle(90)
+      F.w8(S.sActivity, ACTIVITY_BATTLE)
+      local team = {}
+      local r = play(t, "A", lose, function()
+        for k = 1, F.r8(S.gPartiesCount + 1) do team[k] = decodeMon(S.gParties + (5 + k) * S.Pokemon.size).species end
+      end)
+      F.check(t .. ": there is a battle", r.battle)
+      F.check(t .. ": their own roster", table.concat(team, ",") == table.concat(roster, ","), table.concat(team, ","))
+      local nx, ny = F.pos()
+      F.check(t .. ": it ends in place", r.back and nx == x and ny == y, where())
+      if lose then
+        F.check(t .. ": the party is healed after losing", F.outcome() == 2 and F.r16(S.gParties + 0x56) == F.r16(S.gParties + 0x58), F.outcome())
+      end
+    end
+  end
 end)
 
 -- struct CompanionTalks: proposalReady and married, and the state's togetherTalk.

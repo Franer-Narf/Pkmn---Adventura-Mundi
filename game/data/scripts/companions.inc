@@ -107,6 +107,8 @@ Companion_EventScript_Battle:
 	case COMPANION_BATTLE_LYRA, Companion_EventScript_BattleLyra
 	case COMPANION_BATTLE_RED, Companion_EventScript_BattleRed
 	case COMPANION_BATTLE_ETHAN, Companion_EventScript_BattleEthan
+	case COMPANION_BATTLE_DAWN, Companion_EventScript_BattleDawn
+	case COMPANION_BATTLE_LUCAS, Companion_EventScript_BattleLucas
 	return
 
 Companion_EventScript_BattleMayTreecko:
@@ -147,6 +149,14 @@ Companion_EventScript_BattleRed:
 
 Companion_EventScript_BattleEthan:
 	trainerbattle_earlyrival TRAINER_COMPANION_ETHAN, RIVAL_BATTLE_HEAL_AFTER, Companion_Text_Ethan_Defeat, Companion_Text_Ethan_AfterBattle
+	return
+
+Companion_EventScript_BattleDawn:
+	trainerbattle_earlyrival TRAINER_SINNOH_COMPANION_DAWN, RIVAL_BATTLE_HEAL_AFTER, Companion_Text_Dawn_Defeat, Companion_Text_Dawn_AfterBattle
+	return
+
+Companion_EventScript_BattleLucas:
+	trainerbattle_earlyrival TRAINER_SINNOH_COMPANION_LUCAS, RIVAL_BATTLE_HEAL_AFTER, Companion_Text_Lucas_Defeat, Companion_Text_Lucas_AfterBattle
 	return
 
 @ After the last League, with whoever has the bracelet.

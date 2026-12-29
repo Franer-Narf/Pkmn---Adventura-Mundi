@@ -129,7 +129,7 @@ STATIC_ASSERT(ARRAY_COUNT(sPlaces) < 32, PlaceFitsInItsBits);
 
 // In the order of gCompanionTexts: companions of a male player and then of a female player.
 // HasMet keeps Dawn and Lucas away until the player can meet them. The last column of the wedding
-// and battle tables only holds the place of their outfits and rosters.
+// table only holds the place of their outfits.
 static const u16 sGraphics[] =
 {
     OBJ_EVENT_GFX_RIVAL_MAY_NORMAL, OBJ_EVENT_GFX_GREEN_NORMAL, OBJ_EVENT_GFX_JOHTO_MAY_NORMAL, OBJ_EVENT_GFX_SINNOH_DAWN,
@@ -144,8 +144,8 @@ static const u16 sWeddingGraphics[] =
 
 static const u8 sBattles[] =
 {
-    COMPANION_BATTLE_MAY, COMPANION_BATTLE_LEAF, COMPANION_BATTLE_LYRA, COMPANION_BATTLE_LYRA,
-    COMPANION_BATTLE_BRENDAN, COMPANION_BATTLE_RED, COMPANION_BATTLE_ETHAN, COMPANION_BATTLE_ETHAN,
+    COMPANION_BATTLE_MAY, COMPANION_BATTLE_LEAF, COMPANION_BATTLE_LYRA, COMPANION_BATTLE_DAWN,
+    COMPANION_BATTLE_BRENDAN, COMPANION_BATTLE_RED, COMPANION_BATTLE_ETHAN, COMPANION_BATTLE_LUCAS,
 };
 
 static const struct
