@@ -34,7 +34,7 @@ La fachada, el muro de piedra y los árboles que la rodean se dibujan al comprar
 Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, al lado contrario del pozo, a la izquierda», con la imagen de la Virgen del Carmelo con el Niño en brazos. Está en el juego y falta que Franer lo revise.
 
 - **Sitio:** casillas (5..7, 3..6) de `PrivateIsland_Garden`, encima del primer bancal y delante del muro. Es sólido por todos lados. Una mata de flores cambia de sitio.
-- **Imagen:** hábito marrón, escapulario, manto claro y corona, con el Niño en brazos, en una hornacina con dos velas y dos macetas. De noche, la imagen y las velas siguen iluminadas.
+- **Imagen:** hábito marrón, escapulario, manto claro y corona, con el Niño en brazos, en una hornacina con dos velas y dos macetas. De noche, las velas, los rostros y el manto se ven iluminados, y el hábito sigue siendo marrón.
 - **Texto:** responde al mirarlo desde cualquiera de las tres casillas de delante, en español y en inglés.
 - **Gráficos:** 12 metatiles nuevos al final de `private_garden`, que pasa a 103. El tileset tiene ahora sus propias paletas: son las de Rustboro, salvo la 7, que es la de la imagen.
 - **Guardado:** no cambia el formato. Una partida guardada donde ahora está el oratorio continúa delante de la puerta de la casa.
@@ -50,8 +50,8 @@ Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, a
 
 | ROM con el oratorio, sobre `0e243dee` | SHA-256 |
 |---|---|
-| Inglesa | `eee5aedad0299a406f1380a08fe0465bede80bc1d6618ca75c9f39fb36a17955` |
-| Española | `3fb3e35bee39aa27ec9ea04cf28abcda677f2e2b4b3671759aee064d95c8a98e` |
+| Inglesa | `7b5cbf7bda97f9213518611da9b14f7dab0702525163aed3a9c01132f85af08a` |
+| Española | `ff8658d9a25842d1136c1cbcae751f176ad48320cb006c545b2f5fd39bdad391` |
 
 ### Barco, mar y Vuelo (A15)
 
