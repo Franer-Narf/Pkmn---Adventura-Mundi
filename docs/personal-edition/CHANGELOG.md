@@ -2,9 +2,16 @@
 
 El edificio al norte de la Zona de Combate abre su Pokéathlon, con las dos pruebas que eligió Franer. En Rompelosas hay que golpear cuando la aguja pasa por el centro, y en Descenso Nevado, pasar entre las banderas y saltar los montículos. Hay mostradores, gradas con apuestas, batidora y gente nueva. Se compite una vez al día entre Johto y Sinnoh. No cambia el guardado. [Informe](POKEATHLON.md#el-pokéathlon-de-sinnoh).
 
+## 2.5 · Personajes rediseñados
+
+- **Team Rocket:** Celia, Juan, Óscar y Sara dejan de ser los de Johto con otros colores. Tienen diseño nuevo en el combate y en el mapa, con el estilo de los juegos oficiales. Celia lleva melena roja larga, chaqueta gris verdosa, cuello alto y botas malva, según un diseño de Franer. Juan va de frac abrochado, con capa y pajarita. Óscar es bajo, algo gordo, con sombrero, chaleco y bastón. Sara lleva coleta rubia, chaqueta y botas rojas, top negro corto con la R y vaqueros metidos en las botas, y masca chicle.
+- **Aliados de espaldas:** León, Maya, Bulgur y Quinoa usan su dibujo de Pokémon Platino, y Lance el de HeartGold y SoulSilver, adaptados al tamaño de este juego. Aquiles y Magno llevan de espaldas el mismo peinado y la misma ropa que en su dibujo de frente: Aquiles, el pañuelo anudado, la barba y el cuello levantado; Magno, el pelo hacia atrás, el cuello alto y el abrigo de dos colores, según un dibujo de Franer.
+
+No cambia el guardado. [Procedencia](sinnoh/autoria.md#personajes-de-combate)
+
 ## 2.5 · Combates dobles: tres Pokémon por entrenador y aliados de espaldas
 
-En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales, cada uno con su propio dibujo, hecho a partir de los que ya tenía el juego. Estos dibujos son provisionales. No cambia el guardado.
+En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales. No cambia el guardado.
 
 ## 2.5 · La hierba alta deja ver al personaje
 

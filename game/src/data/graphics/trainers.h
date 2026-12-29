@@ -1383,22 +1383,22 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_SINNOH_LEON] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerM, gTrainerPalette_CoolTrainerM),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_SinnohLeon, gTrainerBackPicPalette_SinnohLeon, sBackAnims_Hoenn),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_SinnohLeon, gTrainerBackPicPalette_SinnohLeon, sBackAnims_Kanto),
     },
     [TRAINER_PIC_SINNOH_MAYA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerF, gTrainerPalette_CoolTrainerF),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_SinnohMaya, gTrainerBackPicPalette_SinnohMaya, sBackAnims_Hoenn),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_SinnohMaya, gTrainerBackPicPalette_SinnohMaya, sBackAnims_Kanto),
     },
     [TRAINER_PIC_SINNOH_BUCK] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerM, gTrainerPalette_CoolTrainerM),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_SinnohBuck, gTrainerBackPicPalette_SinnohBuck, sBackAnims_Hoenn),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_SinnohBuck, gTrainerBackPicPalette_SinnohBuck, sBackAnims_Kanto),
     },
     [TRAINER_PIC_SINNOH_RILEY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_CoolTrainerM, gTrainerPalette_CoolTrainerM),
-        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_SinnohRiley, gTrainerBackPicPalette_SinnohRiley, sBackAnims_Hoenn),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_SinnohRiley, gTrainerBackPicPalette_SinnohRiley, sBackAnims_Kanto),
     },
     [TRAINER_PIC_ROCKET_JUAN] =
     {

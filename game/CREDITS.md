@@ -154,6 +154,8 @@ original sources.
   `sage`, `sage_leader`, `kimono_girl` and `officer` in `graphics/trainers/front_pics/` are
   HnS's own front pics, shipped byte-for-byte apart from the same lossless 8-bit-to-4-bit
   re-encode where HnS stored them 8-bit.
+- **Lance's back picture** — `graphics/trainers/back_pics/champion_lance.png` is HnS's
+  `lance_hns.png`, with the hair recoloured to match his front picture here.
 - **Mapping references** — **Crystal Advance** (*Kertra*), **Fire Gold** (*blackfragrant*),
   and **SkidMarc25**, credited by HnS for the maps carried over here.
 - **Sprites** — **Cesare_CBass**, **AveonTrainer**, **PurpleZaffre**, and **BatimaTheBat**,
@@ -188,6 +190,21 @@ the underlying compositions are Nintendo/Creatures/GAME FREAK's.
 
 As further HnS content lands here — NPC sprites, the badge sheet — extend
 this block rather than starting a new one.
+
+### Sinnoh allies — back pictures from Platinum
+
+`sinnoh_leon`, `sinnoh_maya`, `sinnoh_buck` and `sinnoh_riley` in `graphics/trainers/back_pics/`
+are the back pictures of Lucas, Dawn, Buck and Riley from *Pokémon Platinum*, by GAME FREAK,
+Nintendo and Creatures, taken from [pret/pokeplatinum](https://github.com/pret/pokeplatinum)
+and refitted from 80x80 to 64x64.
+
+### Sinnoh Rocket leaders
+
+`sinnoh_celia`, `sinnoh_juan`, `sinnoh_oscar` and `sinnoh_sara`, front pictures and map sprites, are
+edits made for Adventura Mundi over official figures by GAME FREAK, Nintendo and Creatures: the
+FireRed Beauty, Eusine and Norman, the Emerald Hiker and the FireRed Cool Trainer for the front
+pictures, and Karen, Norman, the Gentleman, the Fat Man and the Cool Trainer for the map sprites.
+Eusine and Karen come from HnS.
 
 ### Pokéathlon — idea and species data from HeartGold/SoulSilver
 
