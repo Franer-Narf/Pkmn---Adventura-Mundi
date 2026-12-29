@@ -1,0 +1,2171 @@
+/* NO EDITAR A MANO. Lo escribe tools/sinnoh/revanchas.py a partir de revanchas.tsv y de la base */
+
+=== SINNOH_REMATCH_DIANNE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ELECTIVIRE
+Level: 54
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDERBOLT
+- MOVE_SWIFT
+- MOVE_QUICK_ATTACK
+- MOVE_THUNDER_WAVE
+
+SPECIES_MAGMORTAR
+Level: 54
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_FLAMETHROWER
+- MOVE_FEINT_ATTACK
+- MOVE_SMOG
+- MOVE_WILL_O_WISP
+
+=== SINNOH_REMATCH_BRENDAN_ROUTE_119_MUDKIP_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AMPHAROS
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DISCHARGE
+- MOVE_POWER_GEM
+- MOVE_SIGNAL_BEAM
+- MOVE_FIRE_PUNCH
+
+SPECIES_TROPIUS
+Level: 62
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_LEAF_STORM
+- MOVE_AIR_SLASH
+- MOVE_EARTHQUAKE
+- MOVE_SILVER_WIND
+
+=== SINNOH_REMATCH_CAMDEN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GLIGAR
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SCREECH
+- MOVE_FEINT_ATTACK
+- MOVE_QUICK_ATTACK
+- MOVE_POISON_STING
+
+SPECIES_FLOATZEL
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_AQUA_JET
+- MOVE_SWIFT
+- MOVE_PURSUIT
+- MOVE_QUICK_ATTACK
+
+SPECIES_DRIFBLIM
+Level: 45
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SWALLOW
+- MOVE_GUST
+- MOVE_STOCKPILE
+- MOVE_SHADOW_BALL
+
+=== SINNOH_REMATCH_CAMDEN_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GLISCOR
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_THUNDER_FANG
+- MOVE_X_SCISSOR
+- MOVE_QUICK_ATTACK
+- MOVE_AERIAL_ACE
+
+SPECIES_FLOATZEL
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_AQUA_JET
+- MOVE_SWIFT
+- MOVE_CRUNCH
+- MOVE_QUICK_ATTACK
+
+SPECIES_DRIFBLIM
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SWALLOW
+- MOVE_GUST
+- MOVE_STOCKPILE
+- MOVE_SHADOW_BALL
+
+=== SINNOH_REMATCH_BRENDA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STARAPTOR
+Level: 54
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_BRAVE_BIRD
+- MOVE_TAKE_DOWN
+- MOVE_ENDEAVOR
+- MOVE_QUICK_ATTACK
+
+SPECIES_GIRAFARIG
+Level: 55
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_PSYCHIC
+- MOVE_DOUBLE_HIT
+- MOVE_CRUNCH
+- MOVE_THUNDER_WAVE
+
+=== SINNOH_REMATCH_DEMETRIUS_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_TOXIC_SPIKES
+- MOVE_GIGA_DRAIN
+- MOVE_LEECH_SEED
+- MOVE_TOXIC
+
+SPECIES_KIRLIA
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_PSYCHIC
+- MOVE_MAGICAL_LEAF
+- MOVE_CALM_MIND
+- MOVE_DOUBLE_TEAM
+
+SPECIES_LICKITUNG
+Level: 45
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SUPERSONIC
+- MOVE_STOMP
+- MOVE_ROLLOUT
+- MOVE_DEFENSE_CURL
+
+=== SINNOH_REMATCH_DEMETRIUS_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSERADE
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_TOXIC_SPIKES
+- MOVE_GIGA_DRAIN
+- MOVE_LEECH_SEED
+- MOVE_TOXIC
+
+SPECIES_GARDEVOIR
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_PSYCHIC
+- MOVE_MAGICAL_LEAF
+- MOVE_CALM_MIND
+- MOVE_DOUBLE_TEAM
+
+SPECIES_LICKILICKY
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SUPERSONIC
+- MOVE_STOMP
+- MOVE_SCREECH
+- MOVE_POWER_WHIP
+
+=== SINNOH_REMATCH_MAY_ROUTE_103_TORCHIC_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SANDSLASH
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SLASH
+- MOVE_GYRO_BALL
+- MOVE_DIG
+- MOVE_X_SCISSOR
+
+SPECIES_GASTRODON
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_MUDDY_WATER
+- MOVE_RECOVER
+- MOVE_BODY_SLAM
+- MOVE_PROTECT
+
+SPECIES_CLAYDOL
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_EARTHQUAKE
+- MOVE_PSYCHIC
+- MOVE_ANCIENT_POWER
+- MOVE_COSMIC_POWER
+
+=== SINNOH_REMATCH_JANI_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GARDEVOIR
+Level: 52
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_FUTURE_SIGHT
+- MOVE_PSYCHIC
+- MOVE_MAGICAL_LEAF
+- MOVE_CALM_MIND
+
+SPECIES_SEAKING
+Level: 56
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_MEGAHORN
+- MOVE_HORN_DRILL
+- MOVE_WATER_PULSE
+- MOVE_POISON_JAB
+
+SPECIES_LOPUNNY
+Level: 52
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DIZZY_PUNCH
+- MOVE_QUICK_ATTACK
+- MOVE_DRAIN_PUNCH
+- MOVE_SHADOW_BALL
+
+=== SINNOH_REMATCH_HECTOR_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STARMIE
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_WATER_PULSE
+- MOVE_RECOVER
+- MOVE_PSYCHIC
+- MOVE_SWIFT
+
+SPECIES_FLYGON
+Level: 62
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DRAGON_CLAW
+- MOVE_EARTHQUAKE
+- MOVE_FEINT_ATTACK
+- MOVE_SCREECH
+
+=== SINNOH_REMATCH_MAY_ROUTE_110_MUDKIP_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_TAUROS
+Level: 63
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_GIGA_IMPACT
+- MOVE_ZEN_HEADBUTT
+- MOVE_EARTHQUAKE
+- MOVE_STONE_EDGE
+
+=== SINNOH_REMATCH_KATIE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHERRIM
+Level: 52
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_SOLAR_BEAM
+- MOVE_MAGICAL_LEAF
+- MOVE_PETAL_DANCE
+- MOVE_SUNNY_DAY
+
+SPECIES_AZUMARILL
+Level: 52
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_ICE_BEAM
+- MOVE_DOUBLE_EDGE
+- MOVE_AQUA_TAIL
+- MOVE_AQUA_RING
+
+SPECIES_LOPUNNY
+Level: 56
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_DIZZY_PUNCH
+- MOVE_JUMP_KICK
+- MOVE_QUICK_ATTACK
+- MOVE_BOUNCE
+
+=== SINNOH_REMATCH_FELIX_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 24
+
+=== SINNOH_REMATCH_FELIX_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 35
+
+=== SINNOH_REMATCH_FELIX_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSERADE
+Level: 54
+
+=== SINNOH_REMATCH_MELISSA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MR_MIME
+Level: 33
+
+SPECIES_SUDOWOODO
+Level: 33
+
+=== SINNOH_REMATCH_MELISSA_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MR_MIME
+Level: 43
+
+SPECIES_SUDOWOODO
+Level: 43
+
+=== SINNOH_REMATCH_MELISSA_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SMEARGLE
+Level: 60
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_OMINOUS_WIND
+- MOVE_ANCIENT_POWER
+- MOVE_SILVER_WIND
+- MOVE_BATON_PASS
+
+SPECIES_MR_MIME
+Level: 57
+- MOVE_PSYCHIC
+- MOVE_LIGHT_SCREEN
+- MOVE_REFLECT
+- MOVE_MIMIC
+
+SPECIES_SUDOWOODO
+Level: 57
+- MOVE_ROCK_THROW
+- MOVE_FLAIL
+- MOVE_SUCKER_PUNCH
+- MOVE_MIMIC
+
+=== SINNOH_REMATCH_LEROY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MEDITITE
+Level: 23
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MACHOP
+Level: 23
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== SINNOH_REMATCH_LEROY_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MEDICHAM
+Level: 44
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MACHOKE
+Level: 44
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== SINNOH_REMATCH_LEROY_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MEDICHAM
+Level: 60
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MACHAMP
+Level: 60
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== SINNOH_REMATCH_VANESSA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GLAMEOW
+Level: 45
+
+=== SINNOH_REMATCH_VANESSA_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MEOWTH
+Level: 59
+
+SPECIES_SKITTY
+Level: 59
+
+SPECIES_GLAMEOW
+Level: 59
+
+=== SINNOH_REMATCH_WALLY_VR_1_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_FARFETCHD
+Level: 57
+
+SPECIES_SWELLOW
+Level: 59
+
+SPECIES_PIDGEOT
+Level: 61
+
+=== SINNOH_REMATCH_ROLAND_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_NOCTOWL
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_NOCTOWL
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_ROLAND_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SKARMORY
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_NIGHT_SLASH
+- MOVE_SLASH
+- MOVE_AIR_SLASH
+- MOVE_STEEL_WING
+
+SPECIES_NOCTOWL
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_HYPNOSIS
+- MOVE_PSYCHIC
+- MOVE_ROOST
+- MOVE_AIR_SLASH
+
+SPECIES_NOCTOWL
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- MOVE_HYPNOSIS
+- MOVE_PSYCHIC
+- MOVE_ROOST
+- MOVE_AIR_SLASH
+
+=== SINNOH_REMATCH_GARRISON_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_HITMONTOP
+Level: 59
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_HARIYAMA
+Level: 59
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+SPECIES_MACHAMP
+Level: 59
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== SINNOH_REMATCH_TALIA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MACHAMP
+Level: 55
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+
+=== SINNOH_REMATCH_SHEILA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 32
+
+SPECIES_BONSLY
+Level: 32
+
+SPECIES_PIKACHU
+Level: 32
+
+SPECIES_EEVEE
+Level: 32
+
+=== SINNOH_REMATCH_SHEILA_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 42
+
+SPECIES_SUDOWOODO
+Level: 42
+
+SPECIES_PIKACHU
+Level: 42
+
+SPECIES_UMBREON
+Level: 42
+
+=== SINNOH_REMATCH_SHEILA_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSERADE
+Level: 51
+
+SPECIES_SUDOWOODO
+Level: 51
+
+SPECIES_RAICHU
+Level: 51
+
+SPECIES_UMBREON
+Level: 51
+
+=== SINNOH_REMATCH_SHIRLEY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 32
+
+SPECIES_MIME_JR
+Level: 32
+
+SPECIES_CLEFAIRY
+Level: 32
+
+SPECIES_EEVEE
+Level: 32
+
+=== SINNOH_REMATCH_SHIRLEY_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 41
+
+SPECIES_MR_MIME
+Level: 41
+
+SPECIES_CLEFAIRY
+Level: 41
+
+SPECIES_ESPEON
+Level: 41
+
+=== SINNOH_REMATCH_SHIRLEY_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSERADE
+Level: 50
+
+SPECIES_MR_MIME
+Level: 50
+
+SPECIES_CLEFABLE
+Level: 50
+
+SPECIES_ESPEON
+Level: 50
+
+=== SINNOH_REMATCH_DECLAN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_DUSTOX
+Level: 21
+
+SPECIES_KRICKETUNE
+Level: 23
+
+=== SINNOH_REMATCH_DECLAN_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_DUSTOX
+Level: 30
+
+SPECIES_KRICKETUNE
+Level: 32
+
+SPECIES_SCYTHER
+Level: 34
+
+=== SINNOH_REMATCH_DECLAN_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_DUSTOX
+Level: 49
+
+SPECIES_KRICKETUNE
+Level: 51
+
+SPECIES_SCIZOR
+Level: 53
+
+=== SINNOH_REMATCH_SIMON_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AIPOM
+Level: 24
+
+=== SINNOH_REMATCH_SIMON_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AMBIPOM
+Level: 35
+
+=== SINNOH_REMATCH_SIMON_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AMBIPOM
+Level: 52
+- MOVE_BATON_PASS
+- MOVE_SWIFT
+- MOVE_NASTY_PLOT
+- MOVE_WATER_PULSE
+
+SPECIES_BIBAREL
+Level: 52
+- MOVE_THUNDERBOLT
+- MOVE_ICE_BEAM
+- MOVE_SURF
+- MOVE_SHADOW_BALL
+
+=== SINNOH_REMATCH_NIKKI_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_TOGEKISS
+Level: 54
+
+=== SINNOH_REMATCH_GRUNT_WEATHER_INST_1_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STARAVIA
+Level: 32
+
+SPECIES_STARAPTOR
+Level: 34
+
+=== SINNOH_REMATCH_GRUNT_WEATHER_INST_1_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STARAPTOR
+Level: 43
+
+SPECIES_STARAPTOR
+Level: 43
+
+=== SINNOH_REMATCH_GRUNT_WEATHER_INST_1_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_FARFETCHD
+Level: 57
+
+SPECIES_DODRIO
+Level: 58
+
+SPECIES_STARAPTOR
+Level: 59
+
+=== SINNOH_REMATCH_GRUNT_MUSEUM_1_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PIKACHU
+Level: 35
+
+=== SINNOH_REMATCH_GRUNT_MUSEUM_1_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_RAICHU
+Level: 45
+
+=== SINNOH_REMATCH_GRUNT_MUSEUM_1_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PLUSLE
+Level: 58
+
+SPECIES_MINUN
+Level: 58
+
+SPECIES_RAICHU
+Level: 58
+
+=== SINNOH_REMATCH_JANICE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ALTARIA
+Level: 59
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_GARCHOMP
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_CONOR_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ALTARIA
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_KINGDRA
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_SPENCER_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GABITE
+Level: 46
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_SPENCER_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SHELGON
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_GABITE
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_DRAGONAIR
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_KARA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GYARADOS
+Level: 50
+
+SPECIES_GYARADOS
+Level: 54
+
+=== SINNOH_REMATCH_PATRICIA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SEAKING
+Level: 35
+
+=== SINNOH_REMATCH_PATRICIA_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SEAKING
+Level: 54
+
+=== SINNOH_REMATCH_PAULA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GYARADOS
+Level: 51
+
+SPECIES_GYARADOS
+Level: 51
+
+SPECIES_OCTILLERY
+Level: 51
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_8_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHATOT
+Level: 35
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_8_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHATOT
+Level: 45
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_8_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHATOT
+Level: 61
+
+=== SINNOH_REMATCH_LUNG_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_KRICKETUNE
+Level: 52
+
+SPECIES_MAGNETON
+Level: 52
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_6_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ONIX
+Level: 32
+
+SPECIES_STEELIX
+Level: 34
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_6_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STEELIX
+Level: 42
+
+SPECIES_STEELIX
+Level: 44
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_6_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CAMERUPT
+Level: 56
+
+SPECIES_STEELIX
+Level: 59
+
+SPECIES_DONPHAN
+Level: 59
+
+=== SINNOH_REMATCH_CHASE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUXIO
+Level: 43
+
+SPECIES_LUXIO
+Level: 43
+
+=== SINNOH_REMATCH_CHASE_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUXRAY
+Level: 59
+
+SPECIES_LUXRAY
+Level: 59
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_7_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHERRIM
+Level: 35
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_7_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHERRIM
+Level: 45
+- MOVE_SOLAR_BEAM
+- MOVE_SUNNY_DAY
+- MOVE_LEECH_SEED
+- MOVE_MAGICAL_LEAF
+
+=== SINNOH_REMATCH_GRUNT_AQUA_HIDEOUT_7_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_HOPPIP
+Level: 58
+- MOVE_STUN_SPORE
+- MOVE_SUNNY_DAY
+- MOVE_GIGA_DRAIN
+- MOVE_AERIAL_ACE
+
+SPECIES_CHERRIM
+Level: 58
+- MOVE_SOLAR_BEAM
+- MOVE_SUNNY_DAY
+- MOVE_LEECH_SEED
+- MOVE_MAGICAL_LEAF
+
+SPECIES_BELLOSSOM
+Level: 58
+- MOVE_PETAL_DANCE
+- MOVE_ATTRACT
+- MOVE_STUN_SPORE
+- MOVE_MAGICAL_LEAF
+
+=== SINNOH_REMATCH_TRAVIS_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PSYDUCK
+Level: 22
+
+SPECIES_BUNEARY
+Level: 22
+
+=== SINNOH_REMATCH_TRAVIS_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GOLDUCK
+Level: 33
+
+SPECIES_BUNEARY
+Level: 33
+
+=== SINNOH_REMATCH_TRAVIS_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GOLDUCK
+Level: 43
+
+SPECIES_LOPUNNY
+Level: 43
+
+=== SINNOH_REMATCH_ALBERTO_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_BUDEW
+Level: 24
+
+=== SINNOH_REMATCH_ALBERTO_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_BEAUTIFLY
+Level: 33
+
+SPECIES_ROSELIA
+Level: 33
+
+=== SINNOH_REMATCH_ALBERTO_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_COMBEE
+Level: 51
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+
+SPECIES_ROSELIA
+Level: 51
+
+SPECIES_BEAUTIFLY
+Level: 51
+
+=== SINNOH_REMATCH_DAISUKE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ZUBAT
+Level: 32
+
+SPECIES_GOLBAT
+Level: 32
+
+SPECIES_GOLBAT
+Level: 32
+
+=== SINNOH_REMATCH_DAISUKE_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GOLBAT
+Level: 42
+
+SPECIES_GOLBAT
+Level: 42
+
+SPECIES_GOLBAT
+Level: 42
+
+=== SINNOH_REMATCH_DAISUKE_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GOLBAT
+Level: 51
+
+SPECIES_CROBAT
+Level: 51
+
+SPECIES_CROBAT
+Level: 51
+
+=== SINNOH_REMATCH_MICAH_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GOLDEEN
+Level: 33
+
+SPECIES_BIBAREL
+Level: 33
+
+=== SINNOH_REMATCH_MICAH_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_HIPPOWDON
+Level: 42
+
+SPECIES_BIBAREL
+Level: 42
+
+SPECIES_SEAKING
+Level: 42
+
+=== SINNOH_REMATCH_MICAH_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_HIPPOWDON
+Level: 50
+
+SPECIES_BIBAREL
+Level: 50
+
+SPECIES_MANTINE
+Level: 50
+
+SPECIES_SEAKING
+Level: 50
+
+=== SINNOH_REMATCH_KATELYNN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SEAKING
+Level: 48
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- MOVE_HORN_DRILL
+- MOVE_FLAIL
+
+=== SINNOH_REMATCH_KATELYNN_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SEAKING
+Level: 64
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- MOVE_HORN_DRILL
+- MOVE_FLAIL
+
+=== SINNOH_REMATCH_GWEN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PIPLUP
+Level: 24
+- MOVE_BUBBLE_BEAM
+- MOVE_PECK
+- MOVE_POUND
+- MOVE_GROWL
+
+=== SINNOH_REMATCH_GWEN_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PRINPLUP
+Level: 35
+- MOVE_BUBBLE_BEAM
+- MOVE_METAL_CLAW
+- MOVE_FURY_ATTACK
+- MOVE_GROWL
+
+=== SINNOH_REMATCH_GWEN_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_EMPOLEON
+Level: 54
+- MOVE_HYDRO_PUMP
+- MOVE_DRILL_PECK
+- MOVE_METAL_CLAW
+- MOVE_AQUA_JET
+
+=== SINNOH_REMATCH_GRUNT_MT_CHIMNEY_1_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PIKACHU
+Level: 34
+
+=== SINNOH_REMATCH_GRUNT_MT_CHIMNEY_1_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PIKACHU
+Level: 44
+
+=== SINNOH_REMATCH_GRUNT_MT_CHIMNEY_1_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_RAICHU
+Level: 53
+
+=== SINNOH_REMATCH_JOSHUA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_HOOTHOOT
+Level: 32
+
+SPECIES_MACHOKE
+Level: 34
+
+=== SINNOH_REMATCH_JOSHUA_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_NOCTOWL
+Level: 42
+
+SPECIES_MACHOKE
+Level: 44
+
+=== SINNOH_REMATCH_JOSHUA_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_NOCTOWL
+Level: 51
+
+SPECIES_MACHAMP
+Level: 53
+
+=== SINNOH_REMATCH_WADE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHIMECHO
+Level: 41
+
+SPECIES_DRIFBLIM
+Level: 43
+
+SPECIES_GARDEVOIR
+Level: 45
+
+=== SINNOH_REMATCH_WADE_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CHIMECHO
+Level: 57
+
+SPECIES_DRIFBLIM
+Level: 59
+
+SPECIES_GARDEVOIR
+Level: 61
+
+=== SINNOH_REMATCH_MARLEY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_HYPNO
+Level: 59
+- MOVE_HYPNOSIS
+- MOVE_PSYCHIC
+- MOVE_SHADOW_BALL
+- MOVE_DREAM_EATER
+
+SPECIES_ALAKAZAM
+Level: 61
+- MOVE_RECOVER
+- MOVE_PSYCHIC
+- MOVE_CALM_MIND
+- MOVE_SHADOW_BALL
+
+=== SINNOH_REMATCH_MITCHELL_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_XATU
+Level: 60
+
+SPECIES_GALLADE
+Level: 60
+
+=== SINNOH_REMATCH_TIANA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SLOWBRO
+Level: 58
+
+SPECIES_SLOWKING
+Level: 62
+
+=== SINNOH_REMATCH_KAYLEY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MISDREAVUS
+Level: 58
+
+SPECIES_GENGAR
+Level: 62
+
+=== SINNOH_REMATCH_BARNY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_DUSCLOPS
+Level: 44
+
+SPECIES_KADABRA
+Level: 44
+
+=== SINNOH_REMATCH_BARNY_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GRUMPIG
+Level: 59
+
+SPECIES_ALAKAZAM
+Level: 59
+
+SPECIES_DUSKNOIR
+Level: 59
+
+=== SINNOH_REMATCH_JACK_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PONYTA
+Level: 42
+
+SPECIES_RAPIDASH
+Level: 44
+
+=== SINNOH_REMATCH_JACK_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PONYTA
+Level: 56
+
+SPECIES_MILTANK
+Level: 57
+
+SPECIES_TAUROS
+Level: 57
+
+SPECIES_RAPIDASH
+Level: 58
+
+=== SINNOH_REMATCH_EDWARD_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AZUMARILL
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_LEAFEON
+Level: 35
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_EDWARD_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AZUMARILL
+Level: 45
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_LEAFEON
+Level: 45
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_EDWARD_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AZUMARILL
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_LEAFEON
+Level: 61
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_TABITHA_MOSSDEEP_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LINOONE
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_BUTTERFREE
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_ARBOK
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_MAY_ROUTE_110_TORCHIC_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ZANGOOSE
+Level: 58
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_EXEGGUTOR
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_POLIWRATH
+Level: 62
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_DEREK_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CARNIVINE
+Level: 34
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_LUXRAY
+Level: 36
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_DEREK_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CARNIVINE
+Level: 44
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_LUXRAY
+Level: 46
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_DEREK_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_CARNIVINE
+Level: 60
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_LUXRAY
+Level: 62
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_DEWGONG
+Level: 58
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_KAYLEE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUXRAY
+Level: 54
+
+=== SINNOH_REMATCH_KAYLEE_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUXRAY
+Level: 61
+
+=== SINNOH_REMATCH_KIYO_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_BRONZOR
+Level: 44
+
+SPECIES_SHIELDON
+Level: 41
+
+SPECIES_CRANIDOS
+Level: 41
+
+=== SINNOH_REMATCH_KIYO_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_BASTIODON
+Level: 50
+
+SPECIES_RAMPARDOS
+Level: 50
+
+SPECIES_BRONZONG
+Level: 53
+
+=== SINNOH_REMATCH_BECKY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MANTINE
+Level: 52
+
+SPECIES_MACHOKE
+Level: 52
+
+=== SINNOH_REMATCH_BECKY_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MANTINE
+Level: 58
+
+SPECIES_MACHOKE
+Level: 58
+
+SPECIES_LANTURN
+Level: 58
+
+=== SINNOH_REMATCH_JAZMYN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PELIPPER
+Level: 56
+
+SPECIES_MACHAMP
+Level: 60
+
+SPECIES_GASTRODON
+Level: 58
+
+=== SINNOH_REMATCH_ALEXIS_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MAGNEMITE
+Level: 36
+
+SPECIES_KADABRA
+Level: 32
+
+=== SINNOH_REMATCH_ALEXIS_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MAGNETON
+Level: 46
+
+SPECIES_KADABRA
+Level: 42
+
+=== SINNOH_REMATCH_ALEXIS_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_MAGNETON
+Level: 55
+
+SPECIES_ALAKAZAM
+Level: 51
+
+=== SINNOH_REMATCH_PRESLEY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ABOMASNOW
+Level: 45
+
+=== SINNOH_REMATCH_PRESLEY_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ABOMASNOW
+Level: 54
+
+=== SINNOH_REMATCH_CHESTER_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_PILOSWINE
+Level: 43
+
+SPECIES_SNEASEL
+Level: 43
+
+=== SINNOH_REMATCH_CHESTER_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_DELIBIRD
+Level: 56
+
+SPECIES_WEAVILE
+Level: 58
+
+SPECIES_MAMOSWINE
+Level: 60
+
+=== SINNOH_REMATCH_PHIL_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SNEASEL
+Level: 45
+
+=== SINNOH_REMATCH_PHIL_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SNEASEL
+Level: 54
+
+=== SINNOH_REMATCH_ALEX_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SNORUNT
+Level: 45
+
+=== SINNOH_REMATCH_ALEX_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_FROSLASS
+Level: 54
+
+=== SINNOH_REMATCH_DREW_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 45
+
+=== SINNOH_REMATCH_DREW_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_ROSELIA
+Level: 61
+
+=== SINNOH_REMATCH_DWAYNE_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_WAILMER
+Level: 56
+
+SPECIES_SEAKING
+Level: 59
+
+SPECIES_PELIPPER
+Level: 59
+
+=== SINNOH_REMATCH_MARTHA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GOLDUCK
+Level: 52
+
+SPECIES_RELICANTH
+Level: 58
+
+SPECIES_TENTACRUEL
+Level: 60
+
+=== SINNOH_REMATCH_JULIO_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_OCTILLERY
+Level: 58
+
+SPECIES_POLITOED
+Level: 60
+
+=== SINNOH_REMATCH_GRUNT_UNUSED_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUVDISC
+Level: 57
+
+SPECIES_CORSOLA
+Level: 58
+
+SPECIES_LAPRAS
+Level: 59
+
+=== SINNOH_REMATCH_MIU_AND_YUKI_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SHELLDER
+Level: 59
+
+SPECIES_LUMINEON
+Level: 59
+
+=== SINNOH_REMATCH_CAROL_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_QWILFISH
+Level: 57
+
+SPECIES_FLOATZEL
+Level: 57
+
+SPECIES_TENTACRUEL
+Level: 57
+
+=== SINNOH_REMATCH_VICTORIA_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AZUMARILL
+Level: 44
+
+=== SINNOH_REMATCH_VICTORIA_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_AZUMARILL
+Level: 53
+
+=== SINNOH_REMATCH_COLTON_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_SHELLOS
+Level: 32
+
+SPECIES_SHELLOS
+Level: 32
+
+SPECIES_SHELLOS
+Level: 32
+
+=== SINNOH_REMATCH_COLTON_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_GASTRODON
+Level: 51
+
+SPECIES_GASTRODON
+Level: 51
+
+SPECIES_GASTRODON
+Level: 51
+
+=== SINNOH_REMATCH_RICHARD_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: Yes
+
+SPECIES_PIKACHU
+Level: 44
+
+SPECIES_CLEFAIRY
+Level: 44
+
+=== SINNOH_REMATCH_RICHARD_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: Yes
+
+SPECIES_RAICHU
+Level: 60
+
+SPECIES_CLEFABLE
+Level: 60
+
+=== SINNOH_REMATCH_KELVIN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_NINJASK
+Level: 59
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_BATON_PASS
+- MOVE_X_SCISSOR
+- MOVE_SWORDS_DANCE
+- MOVE_SILVER_WIND
+
+SPECIES_ABSOL
+Level: 59
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_PSYCHO_CUT
+- MOVE_TAUNT
+- MOVE_NIGHT_SLASH
+- MOVE_QUICK_ATTACK
+
+SPECIES_SLAKING
+Level: 62
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_COUNTER
+- MOVE_GIGA_IMPACT
+- MOVE_SHADOW_CLAW
+- MOVE_AERIAL_ACE
+
+=== SINNOH_REMATCH_STAN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_TANGELA
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_INGRAIN
+- MOVE_GIGA_DRAIN
+- MOVE_ANCIENT_POWER
+- MOVE_TOXIC
+
+SPECIES_RAPIDASH
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_FIRE_SPIN
+- MOVE_STOMP
+- MOVE_TAKE_DOWN
+- MOVE_FIRE_BLAST
+
+SPECIES_FLOATZEL
+Level: 44
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_AQUA_JET
+- MOVE_WHIRLPOOL
+- MOVE_PURSUIT
+- MOVE_QUICK_ATTACK
+
+=== SINNOH_REMATCH_STAN_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_FLOATZEL
+Level: 60
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_WATERFALL
+- MOVE_ICE_FANG
+- MOVE_QUICK_ATTACK
+- MOVE_CRUNCH
+
+SPECIES_RAPIDASH
+Level: 60
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_QUICK_ATTACK
+- MOVE_STOMP
+- MOVE_FLARE_BLITZ
+- MOVE_BOUNCE
+
+SPECIES_TANGROWTH
+Level: 60
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- MOVE_INGRAIN
+- MOVE_SLEEP_POWDER
+- MOVE_ANCIENT_POWER
+- MOVE_POWER_WHIP
+
+=== SINNOH_REMATCH_JAYLEN_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUXIO
+Level: 22
+
+SPECIES_BIBAREL
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+=== SINNOH_REMATCH_JAYLEN_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUXIO
+Level: 32
+
+SPECIES_BIBAREL
+Level: 32
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_GRAVELER
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== SINNOH_REMATCH_JAYLEN_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_LUXRAY
+Level: 50
+
+SPECIES_BIBAREL
+Level: 50
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+
+SPECIES_GOLEM
+Level: 50
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+SPECIES_STARAPTOR
+Level: 50
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+
+=== SINNOH_REMATCH_BILLY_1 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STARAVIA
+Level: 24
+
+=== SINNOH_REMATCH_BILLY_2 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STARAPTOR
+Level: 35
+
+=== SINNOH_REMATCH_BILLY_3 ===
+Name:
+Pic: Youngster
+Gender: Male
+Double Battle: No
+
+SPECIES_STARAPTOR
+Level: 45

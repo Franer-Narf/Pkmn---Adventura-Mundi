@@ -1,3 +1,12 @@
+## 2.5 · Sinnoh: mapa de la región, Vuelo, Copa y revanchas
+
+- **Mapa:** Sinnoh tiene su mapa en el PokéNav, en los carteles de las ciudades y en la Pokédex.
+- **Vuelo:** lleva a los 18 pueblos y ciudades de Sinnoh que ya se hayan visitado.
+- **Copa de Sinnoh:** se juega en el Centro Pokémon de la entrada a la Liga, después de ganarla. Son tres rondas, y entre los trece posibles rivales están los líderes, el Alto Mando y Cintia.
+- **Revanchas:** 78 entrenadores de ruta llevan mejores equipos al retarlos de nuevo con el Buscapelea a partir de 3, 5 y 7 medallas de Sinnoh.
+
+No cambia el guardado.
+
 ## 2.5 · Pokéathlon de Sinnoh: Rompelosas y Descenso Nevado
 
 El edificio al norte de la Zona de Combate abre su Pokéathlon, con las dos pruebas que eligió Franer. En Rompelosas hay que golpear cuando la aguja pasa por el centro, y en Descenso Nevado, pasar entre las banderas y saltar los montículos. Hay mostradores, gradas con apuestas, batidora y gente nueva. Se compite una vez al día entre Johto y Sinnoh. No cambia el guardado. [Informe](POKEATHLON.md#el-pokéathlon-de-sinnoh).

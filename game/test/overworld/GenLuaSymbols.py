@@ -173,6 +173,7 @@ WANT = [
     "Route102_Text_CalvinRematchIntro", "Route102_Text_CalvinRematchDefeated",
     "Route3_Text_BenRematchIntro", "Route3_Text_BenDefeat",
     "Route202_Text_TristanIntro", "Route202_Text_TristanDefeat",
+    "Route203_Text_DallasIntro", "Route203_Text_DallasDefeat",
     "VictoryRoad_1F_Text_EdgarIntro", "VictoryRoad_1F_Text_EdgarDefeat",
     "SproutTower_Text_SageLi_Seen", "SproutTower_Text_SageLi_Beaten",
     "RustboroCity_Gym_Text_RoxannePreRematch", "RustboroCity_Gym_Text_RoxanneRematchDefeat",

@@ -7,7 +7,7 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "SinnohSites")
 local B = require("bank_pc_lib")(F, S)
 local L = require("sinnoh_story_lib")(F, S, B)
-local PART = os.getenv("PW_PART") or "1234567"
+local PART = os.getenv("PW_PART") or "12345678"
 if emu.framelimit then emu.framelimit(1100000) end
 
 local DAY, OWNERS, ACTIVE, SIDES, PHASE, SCENE, PARTNER, HEALS, WEEK, CALL = 0xC, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15

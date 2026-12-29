@@ -88,6 +88,7 @@
 #include "constants/trainers.h"
 #include "constants/weather.h"
 #include "cable_club.h"
+#include "sinnoh_rematch.h"
 
 extern const struct BgTemplate gBattleBgTemplates[];
 extern const struct WindowTemplate *const gBattleWindowTemplates[];
@@ -2116,6 +2117,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         struct TrainerMon copyParty[PARTY_SIZE];
         const struct Trainer *trainer = RivalVariant_GetTrainer(trainerNum, &copy, copyParty, halfTeam ? MULTI_PARTY_SIZE : PARTY_SIZE);
 
+        if (trainer == NULL)
+            trainer = SinnohRematch_GetTeam(trainerNum);
         if (trainer == NULL)
             trainer = GetTrainerStructFromId(trainerNum);
         retVal = CreateNPCTrainerPartyFromTrainer(party, trainer, halfTeam, gBattleTypeFlags);

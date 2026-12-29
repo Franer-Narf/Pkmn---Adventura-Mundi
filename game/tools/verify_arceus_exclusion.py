@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {"Arceus": 18, "Dialga": 2, "Palkia": 2, "Giratina": 2,
             "Azelf": 1, "Uxie": 1, "Mesprit": 1}
 PATHS = ("data", "src/data/battle_frontier", "src/data/trainers.party",
-         "src/data/trainers_frlg.party", "src/data/wild_encounters.json")
+         "src/data/trainers_frlg.party", "src/data/sinnoh_rematches.party", "src/data/wild_encounters.json")
 
 
 def check_config(cfg: str) -> None:

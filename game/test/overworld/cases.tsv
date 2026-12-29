@@ -484,6 +484,7 @@ SinnohStory3	lua/SinnohStory3.lua	fresh	0	required
 SinnohStory4	lua/SinnohStory4.lua	fresh	0	required
 SinnohJournal	lua/SinnohJournal.lua	fresh	0	required
 SinnohFly	lua/SinnohFly.lua	fresh	0	required
+SinnohRegionMap	lua/SinnohRegionMap.lua	fresh	0	required
 SinnohPokeathlon	lua/SinnohPokeathlon.lua	fresh	0	required
 SinnohSites	lua/SinnohSites.lua	fresh	0	required
 SinnohFriends	lua/SinnohFriends.lua	fresh	0	required

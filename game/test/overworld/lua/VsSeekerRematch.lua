@@ -232,6 +232,7 @@ local speeches = {
   hoenn = {"Route102_Text_CalvinRematchIntro", "Route102_Text_CalvinRematchDefeated"},
   kanto = {"Route3_Text_BenRematchIntro", "Route3_Text_BenDefeat"},
   sinnoh = {"Route202_Text_TristanIntro", "Route202_Text_TristanDefeat"},
+  sinnohTeam = {"Route203_Text_DallasIntro", "Route203_Text_DallasDefeat"},
   cave = {"VictoryRoad_1F_Text_EdgarIntro", "VictoryRoad_1F_Text_EdgarDefeat"},
   johto = {"SproutTower_Text_SageLi_Seen", "SproutTower_Text_SageLi_Beaten"},
   gym = {"RustboroCity_Gym_Text_RoxannePreRematch", "RustboroCity_Gym_Text_RoxanneRematchDefeat"},
@@ -306,6 +307,18 @@ local function experience(slot)
   return (F.r32(address + growthOffset + 4) ~ F.r32(address) ~ F.r32(address + 4)) & 0x1FFFFF
 end
 
+local function foeSpecies()
+  local found = {}
+  for slot = 6, 11 do
+    local address = mon(slot)
+    local growthOffset = 32 + F.r8(S.sSubstructOffsets + F.r32(address) % 24) * 12
+    if F.r8(address + S.Pokemon.level) ~= 0 then
+      found[(F.r32(address + growthOffset) ~ F.r32(address) ~ F.r32(address + 4)) & 0x7FF] = true
+    end
+  end
+  return found
+end
+
 local function localFlag(flag)
   return F.r8(F.sb1() + S.SaveBlock1.flags + flag // 8) & (1 << (flag % 8)) ~= 0
 end
@@ -332,6 +345,10 @@ local function battle(localId, direction, expected, doubles)
     F.r16(S.gBattleMons + S.BattlePokemon.hp), F.r16(S.gBattleMons + S.BattlePokemon.attack),
     F.r16(S.gBattleMons + S.BattlePokemon.spAttack), F.r16(S.gBattleMons + S.BattlePokemon.moves),
     F.r8(S.gBattleMons + S.BattlePokemon.pp), F.r16(S.gBattleMons + S.BattlePokemon.size)))
+  if mode == "sinnohTeam" then
+    local foes = foeSpecies()
+    F.check("with 8 badges the Shinx trainer brings Luxray, Bibarel, Golem and Staraptor", foes[405] and foes[400] and foes[76] and foes[398])
+  end
   local levels = foeLevels()
   local bounded = #levels > 0
   for _, level in ipairs(levels) do bounded = bounded and level >= 43 and level <= 57 end
@@ -390,6 +407,7 @@ local locations = {
   hoenn = {0, 17, 33, 15, 2, "Up", 318, 328, {615, 0x953}},
   kanto = {37, 21, 17, 5, 9, "Up", 1097, 1109, {1113, 1123, 1124, 1114, 1098, 1115, 1125}},
   sinnoh = {102, 4, 4, 14, 1, "Up", 1806, 1806, {}},
+  sinnohTeam = {102, 9, 28, 19, 4, "Up", 1814, 1814, {}},
   last = {37, 21, 17, 5, 9, "Up", 1097, 1481, {1113, 1123, 1124, 1114, 1098, 1115, 1125,
       1109, 1480, 1481, 0xA4F, 0xA50, 0xA51}},
   cave = {24, 43, 33, 23, 1, "Up", 79, 79, {}},
@@ -410,6 +428,7 @@ local function testBattle()
     else trainers[#trainers + 1] = value end
   end
   if mode == "sinnoh" then flags = {0x6C78, 0x6C79, 0x6C7A} end
+  if mode == "sinnohTeam" then for badge = 0, 7 do flags[#flags + 1] = 0x6C78 + badge end end
   if mode == "gym" then flags[#flags + 1] = 0xA5 end
   if mode == "story" then flags[#flags + 1] = 0x4F8 end
   if mode == "rival" then

@@ -37,7 +37,7 @@ LATE_ITEM_PATTERN = re.compile(r"(?:\w+_MINT|\w+_FEATHER|EXP_CANDY_\w+|DYNAMAX_\
 KEPT_PATTERN_EXCEPTIONS = {"METEORITE"}
 # Every place where a script or data file can hand an item to the player or a trainer.
 ITEM_SOURCES = ("data/maps", "data/scripts", "data/event_scripts.s", "src/data/trainers.party",
-                "src/data/trainers_frlg.party", "src/battle_net.c", "src/competition.c",
+                "src/data/trainers_frlg.party", "src/data/sinnoh_rematches.party", "src/battle_net.c", "src/competition.c",
                 "src/private_garden_crops.c", "src/battle_script_commands.c", "src/data/battle_frontier", "src/data/trade.h")
 
 
@@ -106,7 +106,7 @@ def main():
 
     late_moves = {re.sub(r"\W|_", "", name.removeprefix("MOVE_")): name
                   for number, name in moves.items() if number > LAST_GEN4_MOVE}
-    for party in ("src/data/trainers.party", "src/data/trainers_frlg.party"):
+    for party in ("src/data/trainers.party", "src/data/trainers_frlg.party", "src/data/sinnoh_rematches.party"):
         for line in Path(party).read_text().splitlines():
             if line.startswith("- ") and re.sub(r"\W|_", "", line[2:].removeprefix("MOVE_")).upper() in late_moves:
                 problems["ataques de rivales"].append(f"{party}: {line}")

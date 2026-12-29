@@ -120,7 +120,7 @@ def check(token, where):
 #    Scanned from the .party SOURCE, not the trainerproc-generated trainers.h.
 KEY_LINE = re.compile(r"^\s*(\w[\w .']*?):\s")   # "Level: 5", "Ability: ..." etc.
 for pf in ["src/data/trainers.party", "src/data/trainers_frlg.party",
-           "src/data/battle_partners.party", "src/data/debug_trainers.party"]:
+           "src/data/battle_partners.party", "src/data/sinnoh_rematches.party", "src/data/debug_trainers.party"]:
     if not os.path.exists(os.path.join(ROOT, pf)):
         continue
     for ln, line in enumerate(read(pf).splitlines(), 1):
