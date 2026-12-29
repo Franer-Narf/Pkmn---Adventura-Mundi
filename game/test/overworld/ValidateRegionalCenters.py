@@ -8,6 +8,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def check_site_actors(maps, centers):
+    # Occupation can place combatants inside four optional buildings. The only
+    # actors it may show in Centers are informants, who never guard an exit.
+    sites = {"MAP_VALLEY_WINDOWORKS_INDOOR", "MAP_ETERNA_CITY_GALACTIC_BUILDING_1F",
+             "MAP_VEILSTONE_CITY_GALACTIC_WAREHOUSE", "MAP_GALACTIC_HQ_1F"}
+    informants = set()
+    for name, data in maps.items():
+        for obj in data.get("object_events", []):
+            flag = obj.get("flag", "")
+            if flag == "FLAG_SINNOH_HIDE_SITE_INFORMANT":
+                informants.add(name)
+            elif flag.startswith("FLAG_SINNOH_HIDE_SITE_"):
+                assert name in sites, f"{name}: contested site actor outside a facility"
+    assert informants == centers, f"Informant inventory: {informants ^ centers}"
+
+
+def check_counter(data, tiles, width, height, start, nurse):
+    # These are single-floor interiors. Check the tile in front of the counter
+    # with every object present, including the postgame informant.
+    objects = data["object_events"]
+    blocked = {(e["x"], e["y"]) for e in objects + data["warp_events"]}
+    npc, = (e for e in objects if e.get("local_id") == nurse)
+    seen = {start}
+    todo = [start]
+    while todo:
+        x, y = todo.pop()
+        for a, b in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if not (0 <= a < width and 0 <= b < height) or (a, b) in seen or (a, b) in blocked:
+                continue
+            if (tiles[b * width + a] >> 10) & 3 == 0:
+                seen.add((a, b))
+                todo.append((a, b))
+    assert (npc["x"], npc["y"] + 2) in seen, f"{data['id']}: cannot reach nurse with informant present"
+
+
 def validate():
     source = (ROOT / "src/regional_centers.c").read_text()
     rows = re.findall(
@@ -37,6 +72,7 @@ def validate():
     assert named_centers <= actual, f"Unlisted Center interiors: {named_centers - actual}"
     assert len(rows) == len(actual), "A Center map has multiple checkpoint IDs"
     assert [int(row[0]) for row in rows] == list(range(1, len(rows) + 1)), "IDs have holes or duplicates"
+    check_site_actors(maps, {row[1] for row in rows if row[2] == "REGION_SINNOH"})
     counts = {}
     rules = set()
     for ident, map_id, region, x, y, heal_id, rule, label in rows:
@@ -63,6 +99,7 @@ def validate():
         expected_region = {"emerald": "REGION_HOENN", "frlg": "REGION_KANTO", "johto": "REGION_JOHTO"}[version]
         if data.get("region") == "REGION_SINNOH":  # its layouts use Emerald's format
             expected_region = "REGION_SINNOH"
+            check_counter(data, tiles, width, height, (x, y), heals[heal_id]["respawn_npc"])
             assert all(event["dest_map"] == heals[heal_id]["map"] for event in exits), \
                 f"{map_id}: return door and outdoor recovery are in different places"
         assert region == expected_region, f"{map_id}: wrong campaign ownership"
