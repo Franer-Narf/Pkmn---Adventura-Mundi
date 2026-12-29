@@ -118,6 +118,8 @@ F.run(function()
   -- no dependen de ese valor llevan su marca: Israel, Óscar, el almacén, el pantano, Cintia,
   -- los tres lagos, la llave, el discurso, la antena, y otra vez Israel y Sémola en la Liga.
   F.runBytes({ 0x16, 0x80, 0xA1, 40, 0, 0x02 }); F.idle(5)
+  -- La batalla de hoy por las instalaciones, ganada y en el Valle Eólico: la de la sede levanta a sus reclutas.
+  F.runBytes({ 0x16, 0x90, 0xA1, 2, 0, 0x02 }); F.idle(5)
   for _, i in ipairs({ 0x3BC, 0x24C, 0x3C2, 0x5E, 0x3C4, 0x5F, 0x6A, 0x1B5, 0x3C5, 0x3C9, 0x3CB, 0x3CE, 0x3A8, 0x3D3, 0x350, 0x3DA, 0x2D2, 0x3DB, 0x2D1 }) do
     F.runBytes({ 0x29, 0x6780 + i & 255, 0x6780 + i >> 8, 0x02 }); F.idle(5)
   end

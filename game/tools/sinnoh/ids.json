@@ -3931,6 +3931,42 @@
     "FLAG_SN_HIDE_STARK_LOOKER": {
       "name": "FLAG_SINNOH_HIDE_STARK_LOOKER",
       "id": 993
+    },
+    "FLAG_SN_HIDE_SITE_BOSS": {
+      "name": "FLAG_SINNOH_HIDE_SITE_BOSS",
+      "id": 994
+    },
+    "FLAG_SN_HIDE_SITE_MEMBERS": {
+      "name": "FLAG_SINNOH_HIDE_SITE_MEMBERS",
+      "id": 995
+    },
+    "FLAG_SN_HIDE_SITE_LEADER_1": {
+      "name": "FLAG_SINNOH_HIDE_SITE_LEADER_1",
+      "id": 996
+    },
+    "FLAG_SN_HIDE_SITE_LEADER_2": {
+      "name": "FLAG_SINNOH_HIDE_SITE_LEADER_2",
+      "id": 997
+    },
+    "FLAG_SN_HIDE_SITE_SPOUSE": {
+      "name": "FLAG_SINNOH_HIDE_SITE_SPOUSE",
+      "id": 998
+    },
+    "FLAG_SN_HIDE_SITE_INFORMANT": {
+      "name": "FLAG_SINNOH_HIDE_SITE_INFORMANT",
+      "id": 999
+    },
+    "FLAG_SN_HIDE_HQ_ROCKETS": {
+      "name": "FLAG_SINNOH_HIDE_HQ_ROCKETS",
+      "id": 1000
+    },
+    "FLAG_SN_HIDE_WEEKLY_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_WEEKLY_BARRY",
+      "id": 1001
+    },
+    "FLAG_SN_IRON_RILEY_TEAM": {
+      "name": "FLAG_SINNOH_IRON_RILEY_TEAM",
+      "id": 1002
     }
   },
   "vars": {
@@ -3981,6 +4017,46 @@
     "VAR_SN_CENTER": {
       "name": "VAR_SINNOH_CENTER",
       "id": 11
+    },
+    "VAR_SN_SITE_DAY": {
+      "name": "VAR_SINNOH_SITE_DAY",
+      "id": 12
+    },
+    "VAR_SN_SITE_OWNERS": {
+      "name": "VAR_SINNOH_SITE_OWNERS",
+      "id": 13
+    },
+    "VAR_SN_SITE_ACTIVE": {
+      "name": "VAR_SINNOH_SITE_ACTIVE",
+      "id": 14
+    },
+    "VAR_SN_SITE_SIDES": {
+      "name": "VAR_SINNOH_SITE_SIDES",
+      "id": 15
+    },
+    "VAR_SN_SITE_PHASE": {
+      "name": "VAR_SINNOH_SITE_PHASE",
+      "id": 16
+    },
+    "VAR_SN_SITE_SCENE": {
+      "name": "VAR_SINNOH_SITE_SCENE",
+      "id": 17
+    },
+    "VAR_SN_SITE_PARTNER": {
+      "name": "VAR_SINNOH_SITE_PARTNER",
+      "id": 18
+    },
+    "VAR_SN_SITE_HEALS": {
+      "name": "VAR_SINNOH_SITE_HEALS",
+      "id": 19
+    },
+    "VAR_SN_BARRY_WEEK": {
+      "name": "VAR_SINNOH_BARRY_WEEK",
+      "id": 20
+    },
+    "VAR_SN_SITE_CALL": {
+      "name": "VAR_SINNOH_SITE_CALL",
+      "id": 21
     }
   },
   "trainers": {
@@ -6195,6 +6271,38 @@
     "TRAINER_ROCKET_STARK_3": {
       "name": "TRAINER_SINNOH_ROCKET_STARK_3",
       "id": 512
+    },
+    "TRAINER_ROCKET_SITE_1": {
+      "name": "TRAINER_SINNOH_ROCKET_SITE_1",
+      "id": 513
+    },
+    "TRAINER_ROCKET_SITE_2": {
+      "name": "TRAINER_SINNOH_ROCKET_SITE_2",
+      "id": 514
+    },
+    "TRAINER_ROCKET_SITE_3": {
+      "name": "TRAINER_SINNOH_ROCKET_SITE_3",
+      "id": 515
+    },
+    "TRAINER_ROCKET_SARA_SITE": {
+      "name": "TRAINER_SINNOH_ROCKET_SARA_SITE",
+      "id": 516
+    },
+    "TRAINER_ROCKET_CELIA_SITE": {
+      "name": "TRAINER_SINNOH_ROCKET_CELIA_SITE",
+      "id": 517
+    },
+    "TRAINER_ROCKET_OSCAR_SITE": {
+      "name": "TRAINER_SINNOH_ROCKET_OSCAR_SITE",
+      "id": 518
+    },
+    "TRAINER_ROCKET_IRON_1": {
+      "name": "TRAINER_SINNOH_ROCKET_IRON_1",
+      "id": 519
+    },
+    "TRAINER_ROCKET_IRON_2": {
+      "name": "TRAINER_SINNOH_ROCKET_IRON_2",
+      "id": 520
     }
   },
   "berry_trees": {

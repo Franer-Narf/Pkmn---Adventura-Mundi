@@ -74,6 +74,7 @@
 #include "constants/secret_bases.h"
 #include "constants/siirtc.h"
 #include "constants/sinnoh_scene.h"
+#include "constants/sinnoh_sites.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 #include "constants/species.h"
@@ -2602,3 +2603,4 @@ Common_Text_RegionalDepartureRefused:
 	.include "data/scripts/vs_seeker_trainers.inc"
 	.include "data/scripts/sinnoh.inc"
 	.include "data/scripts/sinnoh_ports.inc"
+	.include "data/scripts/sinnoh_sites.inc"

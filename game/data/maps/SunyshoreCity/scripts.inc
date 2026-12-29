@@ -76,11 +76,6 @@ SunyshoreCity_Text_PtSign3:
 SunyshoreCity_OnTransitionSN:
 	call SunyshoreCity_EventScript_SNVis_FLINT
 	call SunyshoreCity_EventScript_SNVis_JASMINE
-	setvar VAR_TEMP_3, 0
-	goto_if_unset FLAG_SINNOH_BADGE_8, SunyshoreCity_OnTransitionSN_End
-	goto_if_set FLAG_SINNOH_SUNYSHORE_BARRY, SunyshoreCity_OnTransitionSN_End
-	setvar VAR_TEMP_3, 1
-SunyshoreCity_OnTransitionSN_End:
 	end
 
 SunyshoreCity_EventScript_SNVis_JASMINE:

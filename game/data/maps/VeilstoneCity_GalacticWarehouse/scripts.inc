@@ -13,6 +13,7 @@ VeilstoneCity_GalacticWarehouse_OnTransitionEnd:
 	end
 
 VeilstoneCity_GalacticWarehouse_OnFrame:
+	map_script_2 VAR_TEMP_E, 1, SinnohSites_EventScript_Arrive
 	map_script_2 VAR_TEMP_1, 1, VeilstoneCity_GalacticWarehouse_EventScript_Juan
 	.2byte 0
 

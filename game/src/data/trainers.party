@@ -36355,3 +36355,248 @@ Level: 58
 
 Honchkrow
 Level: 59
+
+=== TRAINER_SINNOH_ROCKET_SITE_1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Crobat
+Level: 64
+
+Houndoom
+Level: 64
+
+Toxicroak
+Level: 65
+
+=== TRAINER_SINNOH_ROCKET_SITE_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Skuntank
+Level: 64
+
+Honchkrow
+Level: 64
+
+Ursaring
+Level: 65
+
+=== TRAINER_SINNOH_ROCKET_SITE_3 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Magnezone
+Level: 65
+
+Crobat
+Level: 65
+
+Rhyperior
+Level: 65
+
+=== TRAINER_SINNOH_ROCKET_SARA_SITE ===
+Name: SARA
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_SARA
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Gyarados
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
+
+Houndoom
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Will-O-Wisp
+
+Purugly @ Sitrus Berry
+Level: 70
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Body Slam
+- Shadow Claw
+- Sucker Punch
+- Hypnosis
+
+Weavile
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Night Slash
+- Ice Punch
+- Brick Break
+- Fake Out
+
+Crobat
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Cross Poison
+- Air Slash
+- U-turn
+- Confuse Ray
+
+=== TRAINER_SINNOH_ROCKET_CELIA_SITE ===
+Name: CELIA
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_CELIA
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Drapion
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Cross Poison
+- Night Slash
+- Earthquake
+- Ice Fang
+
+Tangrowth
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Power Whip
+- Sleep Powder
+- Rock Slide
+- Synthesis
+
+Skuntank @ Sitrus Berry
+Level: 70
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flamethrower
+- Night Slash
+- Poison Jab
+- Explosion
+
+Gliscor
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Earthquake
+- X-Scissor
+- Night Slash
+- Roost
+
+Crobat
+Level: 68
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Cross Poison
+- Air Slash
+- U-turn
+- Confuse Ray
+
+=== TRAINER_SINNOH_ROCKET_OSCAR_SITE ===
+Name: ÓSCAR
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_OSCAR
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Honchkrow
+Level: 70
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Drill Peck
+- Night Slash
+- Heat Wave
+- Sucker Punch
+
+Gyarados
+Level: 70
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Waterfall
+- Ice Fang
+- Earthquake
+- Dragon Dance
+
+Persian @ Sitrus Berry
+Level: 72
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Slash
+- Night Slash
+- Power Gem
+- Hypnosis
+
+Weavile
+Level: 70
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Night Slash
+- Ice Punch
+- Brick Break
+- Fake Out
+
+Houndoom
+Level: 70
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Will-O-Wisp
+
+Magnezone
+Level: 71
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Thunderbolt
+- Flash Cannon
+- Mirror Coat
+- Thunder Wave
+
+=== TRAINER_SINNOH_ROCKET_IRON_1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Golbat
+Level: 36
+
+Houndoom
+Level: 36
+
+Raticate
+Level: 37
+
+=== TRAINER_SINNOH_ROCKET_IRON_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Skuntank
+Level: 36
+
+Arbok
+Level: 36
+
+Weezing
+Level: 37

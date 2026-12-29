@@ -30,6 +30,7 @@
 #include "strings.h"
 #include "trainer_hill.h"
 #include "secret_base.h"
+#include "sinnoh_sites.h"
 #include "string_util.h"
 #include "overworld.h"
 #include "field_weather.h"
@@ -2266,6 +2267,8 @@ void SetMultiTrainerBattle(struct ScriptContext *ctx)
     TRAINER_BATTLE_PARAM.opponentB = ScriptReadHalfword(ctx);
     TRAINER_BATTLE_PARAM.defeatTextB = (u8*)ScriptReadWord(ctx);
     partnerId = ScriptReadHalfword(ctx);
+    if (partnerId == PARTNER_SINNOH_SITE)
+        partnerId = SinnohSites_GetPartner();
     if (partnerId == PARTNER_SPOUSE)
         partnerId = Companions_GetSpousePartner();
     gPartnerTrainerId = TRAINER_PARTNER(partnerId);

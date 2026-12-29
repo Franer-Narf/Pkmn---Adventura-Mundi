@@ -217,6 +217,9 @@ VeilstoneCity_Text_PtNpc3:
 	.string "I used it on my POKéMON right away!$"
 
 VeilstoneCity_EventScript_PtNpc4::
+	setvar VAR_0x8004, SINNOH_SITE_HQ
+	callnative SinnohSites_ScrIsRocketOwner
+	goto_if_eq VAR_RESULT, TRUE, SinnohSites_EventScript_Neighbor
 	msgbox VeilstoneCity_Text_PtNpc4, MSGBOX_NPC
 	end
 
@@ -227,6 +230,9 @@ VeilstoneCity_Text_PtNpc4:
 	.string "this place feels kind of cold.$"
 
 VeilstoneCity_EventScript_PtNpc5::
+	setvar VAR_0x8004, SINNOH_SITE_WAREHOUSE
+	callnative SinnohSites_ScrIsRocketOwner
+	goto_if_eq VAR_RESULT, TRUE, SinnohSites_EventScript_Neighbor
 	msgbox VeilstoneCity_Text_PtNpc5, MSGBOX_NPC
 	end
 

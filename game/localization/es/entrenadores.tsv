@@ -5,6 +5,7 @@ src/data/battle_partners.party::PARTNER_MAYA	DAWN	MAYA
 src/data/battle_partners.party::PARTNER_STEVEN	STEVEN	MÁXIMO
 src/data/battle_partners.party::PARTNER_MAXIE	MAXIE	MAGNO
 src/data/battle_partners.party::PARTNER_BUCK	BUCK	BULGUR
+src/data/battle_partners.party::PARTNER_RILEY	RILEY	QUINOA
 src/data/battle_partners.party::PARTNER_SPOUSE_MAY	MAY	AURA
 src/data/battle_partners.party::PARTNER_SPOUSE_LEAF	LEAF	HOJA
 src/data/battle_partners.party::PARTNER_SPOUSE_LYRA	LYRA	LIRA
@@ -1226,3 +1227,11 @@ src/data/trainers.party::TRAINER_SINNOH_ROCKET_SCIENTIST_1	WALTER	GUALTERIO
 src/data/trainers.party::TRAINER_SINNOH_ROCKET_SCIENTIST_2	OTTO	OTÓN
 src/data/trainers.party::TRAINER_SINNOH_ROCKET_JUAN_STARK	JUAN	JUAN
 src/data/trainers.party::TRAINER_SINNOH_ROCKET_STARK_3	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_SITE_1	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_SITE_2	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_SITE_3	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_SARA_SITE	SARA	SARA
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_CELIA_SITE	CELIA	CELIA
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_OSCAR_SITE	ÓSCAR	ÓSCAR
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_IRON_1	GRUNT	RECLUTA
+src/data/trainers.party::TRAINER_SINNOH_ROCKET_IRON_2	GRUNT	RECLUTA

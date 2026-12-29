@@ -177,8 +177,6 @@ Route224_Text_HaydenPost:
 	.string "the top class for toughness.$"
 
 Route224_OnTransitionSN:
-	setflag FLAG_SINNOH_HIDE_R224_MARLEY
-	setflag FLAG_SINNOH_HIDE_R224_OAK
 	call Route224_EventScript_SNVis_SHAYMIN
 	end
 
@@ -216,57 +214,3 @@ Route224_EventScript_SNShaymin_Retry:
 Route224_Text_Flowers:
 	.string "The flowers sway in the breeze.\n"
 	.string "A sweet scent fills the air.$"
-
-Route224_EventScript_SNOak::
-	end
-
-Route224_Text_SNOak1:
-	.string "Oak: Ah, {PLAYER}! It’s good to see you!\p"
-	.string "Without any further ado, I’d like you\n"
-	.string "to examine this stone tablet.\p"
-	.string "Something just like it was also\n"
-	.string "discovered in the Kanto region.\p"
-	.string "I want to ask for your help in solving\n"
-	.string "the mystery behind this.$"
-
-Route224_Text_SNOak2:
-	.string "Oak: I tried deciphering the\n"
-	.string "engravings on the stone tablet.\p"
-	.string "Apparently, it is for a Trainer to\n"
-	.string "engrave his or her thoughts after\p"
-	.string "growing as a person on an adventure.\p"
-	.string "A Trainer fitting that description\n"
-	.string "would be you.\p"
-	.string "That’s why I’m asking you for your help.\p"
-	.string "You’ve met many people and POKéMON;\n"
-	.string "you’ve experienced many things that\p"
-	.string "shaped you into the person you are.\p"
-	.string "I want you to sincerely tell me who\n"
-	.string "affected you the most.\p"
-	.string "Tell me, to whom do you most want to\n"
-	.string "say your thanks?$"
-
-Route224_Text_SNOak3:
-	.string "{PLAYER} engraved a message of thanks\n"
-	.string "to everyone met on the journey…$"
-
-Route224_Text_SNOak4:
-	.string "Oak: ?! What was that POKéMON?\p"
-	.string "Is it somehow connected to the stone\n"
-	.string "tablet?\p"
-	.string "Hmm… Where did that POKéMON go? Its\n"
-	.string "destination is intriguing…$"
-
-Route224_Text_SNMarley1:
-	.string "Marley: I… I don’t like to talk…\p"
-	.string "I choose my words carefully, but they\n"
-	.string "may still hurt someone accidentally…\p"
-	.string "When I think of that, I clam up…\p"
-	.string "That’s why I think this certain\n"
-	.string "POKéMON is so wonderful.\p"
-	.string "It’s a POKéMON that conveys the\n"
-	.string "feelings of gratitude in a nice way…$"
-
-Route224_Text_SNMarley2:
-	.string "Marley: That stone tablet… It has a\n"
-	.string "strange feel to it…$"

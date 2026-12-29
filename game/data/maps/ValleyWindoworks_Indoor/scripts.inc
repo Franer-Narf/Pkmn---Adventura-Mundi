@@ -21,6 +21,7 @@ ValleyWindoworks_Indoor_EventScript_PlaceTeamEnd:
 	return
 
 ValleyWindoworks_Indoor_OnFrame:
+	map_script_2 VAR_TEMP_E, 1, SinnohSites_EventScript_Arrive
 	map_script_2 VAR_TEMP_1, 1, ValleyWindoworks_Indoor_EventScript_DoorBattle
 	.2byte 0
 
@@ -106,6 +107,9 @@ ValleyWindoworks_Indoor_EventScript_Sara::
 	end
 
 ValleyWindoworks_Indoor_EventScript_Worker::
+	setvar VAR_0x8004, SINNOH_SITE_WINDWORKS
+	callnative SinnohSites_ScrIsRocketOwner
+	goto_if_eq VAR_RESULT, TRUE, SinnohSites_EventScript_Neighbor
 	lock
 	faceplayer
 	goto_if_ge VAR_SINNOH_STORY, 22, ValleyWindoworks_Indoor_EventScript_WorkerAfter

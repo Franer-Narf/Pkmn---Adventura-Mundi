@@ -29,30 +29,17 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SINNOH_RICH_BOY",
-      "x": 2,
-      "y": 4,
+      "graphics_id": "OBJ_EVENT_GFX_REPORTER_M",
+      "x": 3,
+      "y": 7,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ResortArea_PokemonCenter_1F_EventScript_PtNpc1",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_MAN",
-      "x": 9,
-      "y": 6,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "ResortArea_PokemonCenter_1F_EventScript_PtNpc2",
-      "flag": "0"
+      "script": "SinnohSites_EventScript_Informant",
+      "flag": "FLAG_SINNOH_HIDE_SITE_INFORMANT"
     }
   ],
   "warp_events": [

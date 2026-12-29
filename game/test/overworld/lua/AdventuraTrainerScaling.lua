@@ -265,7 +265,10 @@ end
 
 local function waitNextTurn()
   local initial = F.r16(S.gBattleTurnCounter)
-  F.press("A", 2); F.idle(25) -- Fight
+  for _ = 1, 20 do -- Fight, once the abilities have had their say
+    F.press("A", 2); F.idle(25)
+    if (F.r32(S.gBattlerControllerFuncs) & ~1) == (S.HandleInputChooseMove & ~1) then break end
+  end
   if (F.r32(S.gBattlerControllerFuncs) & ~1) ~= (S.HandleInputChooseMove & ~1) then return false end
   F.press("A", 2); F.idle(20) -- Psychic
   for i = 1, 3000 do

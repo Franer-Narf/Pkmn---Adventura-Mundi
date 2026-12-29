@@ -20,9 +20,11 @@
 #define PARTNER_SPOUSE_RED 13
 #define PARTNER_SPOUSE_ETHAN 14
 #define PARTNER_SPOUSE_LUCAS 15
-#define PARTNER_COUNT 16
+#define PARTNER_RILEY 16 // Iron Island
+#define PARTNER_COUNT 17
 
 // Only for scripts: becomes one of the PARTNER_SPOUSE_* above when the battle is set up.
 #define PARTNER_SPOUSE 0xFF
+#define PARTNER_SINNOH_SITE 0xFE // Whoever helps in the battles for the four places, see SinnohSites_GetPartner.
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

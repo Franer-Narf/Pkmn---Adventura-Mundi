@@ -2,6 +2,10 @@
 
 En la hierba alta de Hoenn y de Sinnoh solo asomaba la gorra. Ahora se ve al personaje, y al Pokémon que lo sigue, hasta el pecho. No cambia el guardado.
 
+## 2.5 · Sinnoh: batallas por las instalaciones
+
+Terminada la historia de Sinnoh, el Team Rocket disputa con Aqua y Magma el Valle Eólico, el edificio de Ciudad Vetusta y el almacén y la sede de Ciudad Rocavelo. Hay una batalla cada dos días de juego. Aquiles y Magno avisan por el PokéNav, y una persona en cada Centro Pokémon cuenta quién manda en cada sitio. Se puede luchar en solitario, junto a uno de ellos o junto al cónyuge, que además cura tres veces por misión. Cada victoria da 8.000 ₽, un Huevo variocolor de cualquier Pokémon del juego, que se abre a los 1.000 pasos, y tres Pokécubos raros. Israel espera cada semana una revancha en Puerto Gresca. El resumen de los Huevos de 1.000 pasos muestra ahora los que faltan de verdad. También se pueden terminar ya dos encuentros que se quedaban a medias: Maiza sale de la Cueva Extravío y Quinoa lucha junto al jugador en Isla Hierro contra dos reclutas del Team Rocket antes de darle su Huevo. Los cinco compañeros hablan con más madurez en el Café Revancha. No cambia el guardado. [Reglas](SINNOH.md)
+
 ## 2.5 · Sinnoh: la Liga, la Montaña Dura y el Diario
 
 Montado el final de la historia, según el guion aprobado: Israel ante la Calle Victoria, Sémola dentro de ella, el combate con Cintia, el Hall de la Fama con Serbal, la fiesta de Jericor en Puerto Gresca y la Montaña Dura, con tres combates dobles junto a Aquiles, Magno y el cónyuge, o Bulgur si no lo hay. Perder en la Liga de Sinnoh obliga a empezarla de nuevo, como en las demás. El Diario de Historia muestra la cuarta región con 45 pasos. Los esbirros del Monte Corona, Quinoa y el abuelo de la Ruta 228 tienen frases nuevas, y ya no queda ningún texto de Sinnoh en inglés en la ROM española. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)

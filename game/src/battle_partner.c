@@ -8,6 +8,7 @@
 #include "data.h"
 #include "frontier_util.h"
 #include "difficulty.h"
+#include "sinnoh_sites.h"
 #include "string_util.h"
 #include "text.h"
 #include "trainer_scaling.h"
@@ -30,9 +31,27 @@ static const struct Trainer *GetPartnerTeam(enum DifficultyLevel difficulty, u32
 {
     u32 trainerId = Companions_GetSpouseTrainer(partnerId);
     const struct Trainer *trainer;
+    enum Species species[2];
 
     if (trainerId == TRAINER_NONE)
         return &gBattlePartners[difficulty][partnerId];
+    if (SinnohSites_GetSpouseTeam(gBattlePartners[difficulty][partnerId].gender == TRAINER_GENDER_MALE, species))
+    {
+        // Written at the highest level, so that they keep their species whatever the player's team is.
+        memset(copyParty, 0, ARRAY_COUNT(species) * sizeof(*copyParty));
+        for (u32 i = 0; i < ARRAY_COUNT(species); i++)
+        {
+            copyParty[i].species = species[i];
+            copyParty[i].lvl = MAX_LEVEL;
+            copyParty[i].iv = TRAINER_PARTY_IVS(24, 24, 24, 24, 24, 24);
+            copyParty[i].ball = BALL_POKE;
+            copyParty[i].friendship = MAX_FRIENDSHIP;
+        }
+        *copy = gBattlePartners[difficulty][partnerId];
+        copy->party = copyParty;
+        copy->partySize = ARRAY_COUNT(species);
+        return copy;
+    }
     trainer = RivalVariant_GetTrainer(trainerId, copy, copyParty, PARTY_SIZE);
     if (trainer == NULL)
         trainer = GetTrainerStructFromId(trainerId);
@@ -147,7 +166,7 @@ void FillPartnerParty(u16 trainerId)
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_LUCAS);
         else if (spouse != TRAINER_NONE)
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], spouse);
-        else if (trainerId == TRAINER_PARTNER(PARTNER_ARCHIE) || trainerId == TRAINER_PARTNER(PARTNER_MAXIE) || trainerId == TRAINER_PARTNER(PARTNER_BUCK))
+        else if (trainerId == TRAINER_PARTNER(PARTNER_ARCHIE) || trainerId == TRAINER_PARTNER(PARTNER_MAXIE) || trainerId == TRAINER_PARTNER(PARTNER_BUCK) || trainerId == TRAINER_PARTNER(PARTNER_RILEY))
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_LUCAS);
         else if (trainerId == TRAINER_PARTNER(PARTNER_MAYA))
             ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_DAWN);

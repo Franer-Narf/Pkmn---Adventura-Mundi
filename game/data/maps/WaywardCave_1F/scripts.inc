@@ -187,8 +187,6 @@ WaywardCave_1F_OnTransitionSN:
 WaywardCave_1F_EventScript_SNVis_WAYWARD_MIRA:
 	setflag FLAG_SINNOH_HIDE_WAYWARD_MIRA
 	goto_if_set FLAG_SINNOH_MIRA_ESCORTED, WaywardCave_1F_EventScript_SNVis_WAYWARD_MIRA_End
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, TRUE, WaywardCave_1F_EventScript_SNVis_WAYWARD_MIRA_End
 	clearflag FLAG_SINNOH_HIDE_WAYWARD_MIRA
 WaywardCave_1F_EventScript_SNVis_WAYWARD_MIRA_End:
 	return
@@ -205,46 +203,40 @@ WaywardCave_1F_EventScript_SNMira_Again:
 WaywardCave_1F_EventScript_SNMira_Join:
 	closemessage
 	setflag FLAG_SINNOH_MIRA_MET
-	@ PENDIENTE setfollowernpc LOCALID_SN_MIRA, FNPC_ALL_LAND, WaywardCave_1F_EventScript_SNMiraTalk, PARTNER_MIRA
 	playfanfare MUS_OBTAIN_ITEM
 	message WaywardCave_1F_EventScript_SNMira_T3
 	waitfanfare
 	waitmessage
 	msgbox WaywardCave_1F_EventScript_SNMira_T4, MSGBOX_DEFAULT
-	special HealPlayerParty
-	release
-	end
-
-WaywardCave_1F_EventScript_SNMiraTalk::
-	lock
-	random 3
-	switch VAR_RESULT
-	case 0, WaywardCave_1F_EventScript_SNMiraTalk0
-	case 1, WaywardCave_1F_EventScript_SNMiraTalk1
-	msgbox WaywardCave_1F_EventScript_SNMira_T7, MSGBOX_DEFAULT
-	goto WaywardCave_1F_EventScript_SNMiraTalkEnd
-WaywardCave_1F_EventScript_SNMiraTalk0:
 	msgbox WaywardCave_1F_EventScript_SNMira_T5, MSGBOX_DEFAULT
-	goto WaywardCave_1F_EventScript_SNMiraTalkEnd
-WaywardCave_1F_EventScript_SNMiraTalk1:
-	msgbox WaywardCave_1F_EventScript_SNMira_T6, MSGBOX_DEFAULT
-WaywardCave_1F_EventScript_SNMiraTalkEnd:
+	closemessage
+	@ She walks a few steps behind and catches up at the exit. Leaving any other way sends her back here.
+	fadescreen FADE_TO_BLACK
 	special HealPlayerParty
+	removeobject LOCALID_SN_MIRA
+	setvar VAR_TEMP_D, 1
+	fadescreen FADE_FROM_BLACK
 	release
 	end
 
 WaywardCave_1F_EventScript_SNMiraExit::
-	checkfollowernpc
-	goto_if_eq VAR_RESULT, FALSE, WaywardCave_1F_EventScript_SNMiraExit_End
+	goto_if_eq VAR_TEMP_D, 0, WaywardCave_1F_EventScript_SNMiraExit_End
 	goto_if_set FLAG_SINNOH_MIRA_ESCORTED, WaywardCave_1F_EventScript_SNMiraExit_End
 	lockall
 	setvar VAR_TEMP_E, 1
-	facefollowernpc
+	clearflag FLAG_SINNOH_HIDE_WAYWARD_MIRA
+	setobjectxyperm LOCALID_SN_MIRA, 41, 47
+	addobject LOCALID_SN_MIRA
+	sn_walktoplayer LOCALID_SN_MIRA, SN_SPEED_FAST
+	waitmovement LOCALID_SN_MIRA
+	sn_playerface LOCALID_SN_MIRA
+	waitmovement 0
+	msgbox WaywardCave_1F_EventScript_SNMira_T7, MSGBOX_DEFAULT
 	msgbox WaywardCave_1F_EventScript_SNMira_T8, MSGBOX_DEFAULT
 	closemessage
 	playse SE_M_TELEPORT
 	fadescreen FADE_TO_WHITE
-	@ PENDIENTE destroyfollowernpc
+	removeobject LOCALID_SN_MIRA
 	setflag FLAG_SINNOH_MIRA_ESCORTED
 	setflag FLAG_SINNOH_HIDE_WAYWARD_MIRA
 	fadescreen FADE_FROM_WHITE
@@ -261,35 +253,37 @@ WaywardCave_1F_EventScript_SNMira_T1:
 	.string "Please! Please take me to the exit!$"
 
 WaywardCave_1F_EventScript_SNMira_T2:
-	.string "Trainer, your name is {PLAYER}?\p"
-	.string "My name is Mira. I like your name!$"
+	.string "Mira: I lost sight of you and got lost\n"
+	.string "again. I went in circles on purpose,\l"
+	.string "so that you could find me.\p"
+	.string "Shall we try again?$"
 
 WaywardCave_1F_EventScript_SNMira_T3:
 	.string "{PLAYER} decided to go with Mira!$"
 
 WaywardCave_1F_EventScript_SNMira_T4:
-	.string "Mira: I’ll keep your POKéMON healthy all\n"
-	.string "the time!$"
+	.string "Mira: I'll walk a few steps behind.\n"
+	.string "That way I won't be in your\l"
+	.string "way if there's a battle.\p"
+	.string "I've healed your Pokémon.\n"
+	.string "It's what I do best.$"
 
 WaywardCave_1F_EventScript_SNMira_T5:
-	.string "Mira: I like helpful POKéMON moves like\n"
-	.string "Growl and Minimize.\p"
-	.string "Those kinds of moves are my favorites.$"
-
-WaywardCave_1F_EventScript_SNMira_T6:
-	.string "Mira: This cave… It’s so easy to get\n"
-	.string "confused.\p"
-	.string "Do you know where we are?$"
+	.string "Mira: My favorite moves are Growl\n"
+	.string "and Tail Whip. They don't hurt\l"
+	.string "anyone and they change everything.$"
 
 WaywardCave_1F_EventScript_SNMira_T7:
-	.string "Mira: {PLAYER}, did you get to be so\n"
-	.string "good because you’re always with\p"
-	.string "your POKéMON?\p"
-	.string "Yes! That has to be it! Mira will try\n"
-	.string "like you!$"
+	.string "Mira: {PLAYER},\n"
+	.string "are you good at this because\l"
+	.string "you're always with your Pokémon?\p"
+	.string "Then I'm going to spend\n"
+	.string "more time with mine,\l"
+	.string "and not only when I'm scared.$"
 
 WaywardCave_1F_EventScript_SNMira_T8:
-	.string "Mira: Oh! There’s the exit!\p"
-	.string "I want to get tougher so I won’t be\n"
-	.string "such a scaredy-cat.\p"
-	.string "{PLAYER}, bye-bye! Thank you!$"
+	.string "Mira: There's the exit!\p"
+	.string "I want to get stronger.\n"
+	.string "Not so as not to be afraid, but so\l"
+	.string "that it doesn't matter so much.\p"
+	.string "Thank you, {PLAYER}. Bye!$"

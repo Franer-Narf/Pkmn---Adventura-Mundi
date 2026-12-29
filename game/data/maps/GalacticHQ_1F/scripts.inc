@@ -1,6 +1,11 @@
 GalacticHQ_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, GalacticHQ_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, GalacticHQ_1F_OnFrame
 	.byte 0
+
+GalacticHQ_1F_OnFrame:
+	map_script_2 VAR_TEMP_E, 1, SinnohSites_EventScript_Arrive
+	.2byte 0
 
 GalacticHQ_1F_OnTransition:
 	setflag FLAG_SINNOH_HIDE_HQ_LOOKER

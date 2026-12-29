@@ -483,4 +483,6 @@ SinnohStory2	lua/SinnohStory2.lua	fresh	0	required
 SinnohStory3	lua/SinnohStory3.lua	fresh	0	required
 SinnohStory4	lua/SinnohStory4.lua	fresh	0	required
 SinnohJournal	lua/SinnohJournal.lua	fresh	0	required
+SinnohSites	lua/SinnohSites.lua	fresh	0	required
+SinnohFriends	lua/SinnohFriends.lua	fresh	0	required
 SinnohMachines	lua/SinnohMachines.lua	fresh	0	required

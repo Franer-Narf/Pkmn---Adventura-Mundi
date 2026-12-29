@@ -25,7 +25,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
       "script": "GalacticHQ_3F_EventScript_Grunt",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
@@ -38,7 +38,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "GalacticHQ_3F_EventScript_Grunt2",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
@@ -51,7 +51,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "GalacticHQ_3F_EventScript_Grunt3",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
@@ -64,7 +64,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "GalacticHQ_3F_EventScript_Grunt4",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -116,7 +116,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "GalacticHQ_3F_EventScript_PtNpc1",
-      "flag": "0"
+      "flag": "FLAG_SINNOH_HIDE_HQ_ROCKETS"
     },
     {
       "local_id": "LOCALID_HQ_CELIA",

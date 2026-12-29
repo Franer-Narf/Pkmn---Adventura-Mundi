@@ -193,6 +193,9 @@ DUPLICATE_TRAINER_OK = {
     # final party, and gabby_and_ty.inc does `cleartrainerflag TRAINER_GABBY_AND_TY_6` outright
     # "to allow infinite rematches" -- the shared defeat flag is the feature. Vanilla.
     "TRAINER_GABBY_AND_TY_6": "roaming interview duo, flag cleared on purpose for rematches",
+    # Barry's weekly rematch in the Fight Area brings the team he had at the League. Both scenes use
+    # trainerbattle_no_intro, and VAR_SINNOH_BARRY_WEEK keeps it to one a week.
+    "TRAINER_SINNOH_BARRY_LEAGUE_TURTWIG": "League scene / weekly rematch, neither reads the flag",
     # Jessie & James turn up at five sites (Mt. Moon, Rocket Hideout, Slowpoke Well, Radio Tower,
     # Route 118) with one id pair for the early appearances and one for the late ones. Every site
     # uses trainerbattle_two_trainers, which reads no defeat flag, and each has its own
