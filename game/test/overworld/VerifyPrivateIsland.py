@@ -41,7 +41,6 @@ SEA_EXITS = {(x, 76) for x in range(44, 48)} | {(x, y) for x in (4, 87) for y in
 SEA_RETURNS = {(x, 75) for x in range(44, 48)} | {(x, y) for x in (5, 86) for y in range(39, 43)}
 FLY_LANDING = (48, 34)
 PC = (3, 11)
-STARTERS = ("TURTWIG", "CHIMCHAR", "PIPLUP")
 WATER_DRAGONS = {"DRATINI", "DRAGONAIR", "KINGDRA", "DRAGONITE"}
 CAVE_SPECIES = {"BELDUM", "METANG", "BAGON", "SHELGON", "SALAMENCE", "GIBLE", "GABITE", "GARCHOMP",
                 "VIBRAVA", "FLYGON", "ALTARIA"}
@@ -450,11 +449,24 @@ def main():
     assert set(tables[ROUTE_MAPS[0]]) == {"water_mons"}
     assert set(tables[ROUTE_MAPS[0]]["water_mons"]) == {"DRATINI", "DRAGONAIR", "KINGDRA", "BELDUM"}
     assert set(tables[MAP]) == {"land_mons", "water_mons", "fishing_mons"}
-    assert tables[MAP]["land_mons"] == list(STARTERS) * 4  # Last three slots reserved until CX-13.
+    assert tables[MAP]["land_mons"] == tables["MAP_PRIVATE_ISLAND_CAVERNS"]["land_mons"]
     assert set(tables[MAP]["water_mons"]) == WATER_DRAGONS
     assert set(tables["MAP_PRIVATE_ISLAND_CAVERNS"]) == {"land_mons"}
     assert set(tables["MAP_PRIVATE_ISLAND_CAVERNS"]["land_mons"]) == CAVE_SPECIES
-    print("PASS: Sinnoh starters, cavern families, surface dragons and four species in reachable seaweed")
+    grass = encounters["wild_encounter_groups"][0]
+    weights = next(f["encounter_rates"] for f in grass["fields"] if f["type"] == "land_mons")
+    lakes = {"MAP_LAKE_VERITY", "MAP_LAKE_VALOR", "MAP_LAKE_ACUITY"}
+    starters = {"SPECIES_TURTWIG", "SPECIES_CHIMCHAR", "SPECIES_PIPLUP"}
+    sites = {}
+    for row in grass["encounters"]:
+        for i, mon in enumerate(row.get("land_mons", {}).get("mons", [])):
+            if mon["species"] in starters:
+                assert row["map"] in lakes and row["map"] not in sites
+                assert weights[i] == 10 and i not in (2, 3)  # No time-of-day replacements.
+                sites[row["map"]] = mon["species"]
+    assert set(sites) == lakes and set(sites.values()) == starters
+    print("PASS: one distinct Sinnoh starter per lake at 10%, none on Regio")
+    print("PASS: rotating families only in the meadow and caverns, surface dragons and four species in reachable seaweed")
 
 
 if __name__ == "__main__":

@@ -167,9 +167,6 @@ static u32 IslandFamilyMask(const struct WildPokemonInfo *info)
         case SPECIES_GIBLE: case SPECIES_GABITE: case SPECIES_GARCHOMP: mask |= 4; break;
         case SPECIES_VIBRAVA: case SPECIES_FLYGON: mask |= 8; break;
         case SPECIES_ALTARIA: mask |= 16; break;
-        case SPECIES_TURTWIG: mask |= 32; break;
-        case SPECIES_CHIMCHAR: mask |= 64; break;
-        case SPECIES_PIPLUP: mask |= 128; break;
         default: return 256;
         }
     }
@@ -200,7 +197,7 @@ TEST("Private Island rotates one family per non-Sunday, including Saturday to Mo
         else
         {
             pair = (1 << (turn % 5)) | (1 << ((turn + 1) % 5));
-            EXPECT_EQ(IslandFamilyMask(grass), pair | 32 | 64 | 128);
+            EXPECT_EQ(IslandFamilyMask(grass), pair);
             turn++;
         }
         EXPECT_EQ(IslandFamilyMask(GetLocalLandMons(caves, TIME_OF_DAY_DEFAULT)), 31 ^ pair);
