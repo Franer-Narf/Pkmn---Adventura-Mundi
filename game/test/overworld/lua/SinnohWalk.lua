@@ -154,7 +154,8 @@ F.run(function()
       skip = false
     elseif p[1] == "J" then
       -- Hasta aquí no se llega andando: hace falta Surf, la bici, un barco o una escena.
-      ok = warpTo(T.maps[p[2]], 255, p[3], p[4]) and settle(function() return isAt(p) end, 60)
+      ok = warpTo(T.maps[p[2]], 255, p[3], p[4])
+        and (settle(function() return isAt(p) end, 60) or select(1, follow(p, T.steps[i + 1])))
     elseif p[1]:sub(1, 1) == "W" then
       ok = door(p)
       -- Al entrar en algunos sitios alguien se acerca a hablar: se le escucha y se vuelve a la puerta.

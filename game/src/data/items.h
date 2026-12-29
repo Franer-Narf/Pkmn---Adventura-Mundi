@@ -14847,9 +14847,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Twin Bracelet"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "One of two matching\n"
-            "bracelets, to give\n"
-            "to someone special."),
+            "One of a matching\n"
+            "pair. Give it to\n"
+            "someone special."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
