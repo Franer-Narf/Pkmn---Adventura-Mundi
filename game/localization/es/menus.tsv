@@ -2982,7 +2982,7 @@ src/regional_centers.c::sCenters#60	SNOWPOINT CITY	Ciudad Puntaneva
 src/regional_centers.c::sCenters#61	SUNYSHORE CITY	Ciudad Marina
 src/regional_centers.c::sCenters#62	VICTORY ROAD	Calle Victoria
 src/regional_centers.c::sCenters#63	SINNOH LEAGUE	Liga de Sinnoh
-src/regional_centers.c::sCenters#64	FIGHT AREA	Zona de Combate
+src/regional_centers.c::sCenters#64	FIGHT AREA	Puerto Gresca
 src/regional_centers.c::sCenters#65	SURVIVAL AREA	Zona Sobrevivir
 src/regional_centers.c::sCenters#66	RESORT AREA	Zona de Descanso
 src/regional_travel.c::RegionalTravel_ScrPrepare	Your current party will travel with you.	Tu equipo actual viajará contigo.

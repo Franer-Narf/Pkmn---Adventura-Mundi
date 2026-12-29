@@ -7,7 +7,7 @@ local S = require("symbols")
 local F = require("lib").new(S, os.getenv("PW_CASE_NAME") or "SinnohEntry")
 local B = require("bank_pc_lib")(F, S)
 
-local HOENN_CHAMPION, TOWER_BEATEN, HOST_MET = 0xA4A, 0x6780 + 0x3AC, 0x6780 + 0x3AF
+local HOENN_CHAMPION, TOWER_FOUGHT, HOST_MET = 0xA4A, 0x6780 + 0x3AC, 0x6780 + 0x3AF
 local ACCESS = 0xA18A
 local FRONTIER, TOWER_ROOM, EAST, WEST = 26, 8, 14, 4
 local BARRY_GFX = 624
@@ -20,11 +20,12 @@ local function at(group, map, x, y)
   return F.grp() == group and F.mapn() == map and (not x or px == x and py == y)
 end
 local function inSinnoh(name, x, y) return at(MAPS[name].grp, MAPS[name].num, x, y) end
-local hostMet
-local function script(...) F.runBytes({ ... }); F.idle(6) end
-local function setvar(id, value) script(0x16, id & 255, id >> 8, value & 255, value >> 8, 2) end
 -- struct SinnohSave: balance, 64 variables y las marcas
 local SAVE = 14752
+local function mark(id) return F.r8(F.sb1() + SAVE + 132 + (id - 0x6780) // 8) >> id % 8 & 1 == 1 end
+local function hostMet() return mark(HOST_MET) end
+local function script(...) F.runBytes({ ... }); F.idle(6) end
+local function setvar(id, value) script(0x16, id & 255, id >> 8, value & 255, value >> 8, 2) end
 local function access() return F.r16(F.sb1() + SAVE + 4 + 2 * 0xA) end
 local function join(species, level)
   local f = S.ScrCmd_createmon | 1
@@ -59,7 +60,7 @@ end
 
 local function tower()
   -- Séptimo combate individual a nivel 50, con un solo Pokémon elegido tres veces como en FrontierMidSave.
-  script(0x2A, TOWER_BEATEN & 255, TOWER_BEATEN >> 8, 2); setvar(ACCESS, 0)
+  script(0x2A, TOWER_FOUGHT & 255, TOWER_FOUGHT >> 8, 2); setvar(ACCESS, 0)
   F.w8(F.sb2() + 0xCA9, F.r8(F.sb2() + 0xCA9) & 0xF8)
   for i = 0, 2 do F.w16(F.sb2() + 0xCAA + 2 * i, i + 1) end
   F.w16(F.sb2() + 0xCB2, 6)
@@ -71,12 +72,16 @@ local function tower()
   read("torre", function() return not F.ow() end, 900)
   F.check("empieza el combate", B.await(function() return not F.ow() end, "A", 900))
   F.idle(500); F.shot("combate-1"); B.await(function() return false end, "A", 200); F.shot("combate-2")
+  -- Gane o pierda el jugador, la historia sigue.
+  F.w8(S.gBattleOutcome, 2)
+  F.check("también cuenta si gana Israel", read("torre-perdida", function() return F.ow() and mark(TOWER_FOUGHT) end, 6000))
+  F.check("y se vuelve a la recepción", read("recepcion", function() return B.unlocked() and not at(FRONTIER, TOWER_ROOM) end, 6000))
 end
 
 local function invitation()
-  script(0x29, TOWER_BEATEN & 255, TOWER_BEATEN >> 8, 2); setvar(ACCESS, 0)
+  script(0x29, TOWER_FOUGHT & 255, TOWER_FOUGHT >> 8, 2); setvar(ACCESS, 0)
   F.check("se sale de la Torre Batalla", B.warp(FRONTIER, EAST, 16, 15) or at(FRONTIER, EAST, 16, 15))
-  F.check("Israel se acerca y da la invitación", read("israel", function() return B.unlocked() and access() == 1 end))
+  F.check("Israel se acerca y se le cae la tarjeta", read("israel", function() return B.unlocked() and access() == 1 end))
   F.shot("israel-se-va")
   F.check("se queda la zona como estaba", at(FRONTIER, EAST) and (F.step("Left") or F.step("Right")))
 end
@@ -87,7 +92,7 @@ local function ferry()
   F.check("el ferry ofrece la Zona de Combate", choose(2))
   F.check("el barco llega a la Zona de Combate", B.await(function() return inSinnoh("FightArea") end, "A", 1800))
   F.check("la región pasa a ser Sinnoh", region() == SINNOH, region())
-  F.check("Jericor da la bienvenida", read("jericor", function() return B.unlocked() and F.ow() and inSinnoh("FightArea", 19, 18) and hostMet() end))
+  F.check("Jericor e Israel reciben la tarjeta", read("jericor", function() return B.unlocked() and F.ow() and inSinnoh("FightArea", 19, 18) and hostMet() end))
 end
 
 local function mission()
@@ -124,9 +129,6 @@ end
 F.run(function()
   if not F.boot(100) then return F.finish() end
   F.noWildPokemon()
-  hostMet = function()
-    return F.r8(F.sb1() + SAVE + 132 + (HOST_MET - 0x6780) // 8) >> HOST_MET % 8 & 1 == 1
-  end
   F.setFlag(HOENN_CHAMPION); F.grantInternational()
   join(6, 50); join(9, 50); join(3, 50)
   invitation(); ferry(); mission(); ports(); tower()

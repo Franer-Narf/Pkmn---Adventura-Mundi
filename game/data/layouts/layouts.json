@@ -18538,6 +18538,19 @@
       "border_filepath": "data/layouts/ResortArea_Villa/border.bin",
       "blockdata_filepath": "data/layouts/ResortArea_Villa/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SANDGEM_TOWN_LAB",
+      "name": "SandgemTown_Lab_Layout",
+      "width": 13,
+      "height": 13,
+      "border_width": 0,
+      "border_height": 0,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/SandgemTown_Lab/border.bin",
+      "blockdata_filepath": "data/layouts/SandgemTown_Lab/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -113,6 +113,8 @@ F.run(function()
   F.idle(10)
   -- Todos los entrenadores vencidos, y los árboles de Corte y las rocas quitados: así se puede pasar.
   for at = TRAINER_FLAGS, END - 1 do F.w8(F.sb1() + SINNOH + at, 255) end
+  -- VAR_SINNOH_STORY 17: pasados el laboratorio y Ciudad Jubileo, que cierran el paso hasta entonces.
+  F.runBytes({ 0x16, 0x80, 0xA1, 17, 0, 0x02 }); F.idle(5)
   for _, flag in ipairs(T.gone) do F.runBytes({ 0x29, flag & 255, flag >> 8, 0x02 }); F.idle(5) end
   -- Las ocho medallas, para los guardias de la Liga
   for id = 0x6780 + 0x4F8, 0x6780 + 0x4FF do F.runBytes({ 0x29, id & 255, id >> 8, 0x02 }); F.idle(5) end

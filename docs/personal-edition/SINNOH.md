@@ -59,14 +59,14 @@ Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de ar
 
 | Bloque | Qué hace | Depende de |
 | --- | --- | --- |
-| CL-0 | Guion. Franer entregó el suyo el 29 de diciembre de 2026 y Claude lo ha desarrollado escena por escena. Falta que Franer apruebe el desarrollo | Aprobación de Franer |
+| CL-0 | Guion. Franer entregó el suyo el 29 de diciembre de 2026 y Claude lo ha desarrollado escena por escena. Franer aprobó el desarrollo ese mismo día, con sus correcciones | Hecho |
 | CL-1 | Hecho. Bancos propios de marcas, variables y entrenadores (5.3) | Nada |
 | CL-2 | Hecho. `SinnohSave` y paso del guardado de la versión 16 a la 17 (5.4) | CL-1 |
 | CL-3 | Hecho. Programa que trae una zona de la base y cambia sus identificadores por los propios, con una prueba que detecta los compartidos con Hoenn ([cómo se usa](sinnoh/importador.md)) | CL-1 |
 | CL-4 | Hecho. Las siete zonas de Sinnoh, 367 mapas, con sus árboles de bayas, los obstáculos que se quitan y los textos en los dos idiomas. Se recorren en el emulador con `SinnohWalk.lua`. Faltan los Pokémon salvajes, que llegan con CX-11 | CL-2 y CL-3 |
 | CL-5 | Hecho. Cuarta región en el código: viajes, 18 centros, medallas, tarjeta de entrenador, Tránsito Mundial y PokéNav (5.5). El mapa de la región y Vuelo son de CX-15, la copa es de CX-16 y el Diario llega con CL-7 | CL-4 |
 | CL-6 | Hecho, con diálogos provisionales hasta que llegue el guion. Entrada: Torre Batalla, Israel, barcos y misión de la isla de 30 especies (6.3) | CL-5 |
-| CL-7 | Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5) | Guion aprobado y mapas |
+| CL-7 | En curso. Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5). Hecho el primer acto: de la Torre Batalla a la salida de Ciudad Jubileo | Guion aprobado y mapas |
 | CL-8 | Batallas por las instalaciones (4) y ayuda del cónyuge (3.6) | CL-7 |
 | CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
 | CL-10 | Campaña automática de Sinnoh y revisión final | Todo lo anterior |
@@ -186,7 +186,7 @@ No depende de CL-5. Son bloques sueltos: si uno se para por una duda, se anota y
 | CX-25 | Comprueba en el juego todo lo que se entrega: objetos, tiendas, bayas, regalos, intercambios y fósiles | Las 1.537 filas de `objetos.tsv` tienen su resultado y no queda nada posterior a la cuarta generación ni ligado a los excluidos |
 | CX-26 | Combate en mGBA contra todos los entrenadores de Sinnoh | Todos empiezan y terminan sin fallos, con dibujo, clase, nombre y equipo correctos |
 | CX-17A | Amplía las pruebas del apartado 9 que ya se pueden hacer | Cada una falla si se rompe a propósito lo que vigila |
-| CX-28 | Da mapa propio al laboratorio de Pueblo Arena | Se entra y se sale por su puerta, y no comparte nada con el laboratorio de Hoenn |
+| CX-28 | **Hecho por Claude con CL-7, Codex no lo toma.** Da mapa propio al laboratorio de Pueblo Arena | Se entra y se sale por su puerta, y no comparte nada con el laboratorio de Hoenn |
 | CX-27 | Primera pasada de la revisión de dibujos que pidió Franer (CL-11), solo en Sinnoh | Hay una lista de fallos con captura, y los que son solo de datos están corregidos |
 
 **Detalles de CX-13**
@@ -362,7 +362,7 @@ CX-19 · `test/hoenn_dex_reachability.py` falla en `P_REGIONAL_FORMS` también s
 
 CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres españoles. [Bahía Gresca](https://www.wikidex.net/wiki/Bah%C3%ADa_Gresca) corresponde a Battle Zone y [Zona de Combate](https://www.wikidex.net/wiki/Fight_Area) a Fight Area en cuarta generación. La guía usaba «Zona de Batalla» y «Área de la Lucha». No se ha modificado el guion. El glosario identifica los lugares por el índice de [PKHeX 39374235](https://github.com/kwsch/PKHeX/blob/393742353e7f679f5be8838b30acfd362e05bf98/PKHeX.Core/Resources/text/locations/gen4/text_hgss_00000_es.txt) y los objetos por el identificador de [PokéAPI acf7a9d3](https://github.com/PokeAPI/pokeapi/blob/acf7a9d3a061c6865648e8dc6ce970ae664962fc/data/v2/csv/item_names.csv) en español (7) e inglés (9).
 
-**Respuesta de Claude a CX-7.** Comprobado. En los textos del juego, Battle Zone es «Bahía Gresca» y Fight Area es «Zona de Combate». La guía ya usa «Zona de Combate» y conserva «Zona de Batalla» como nombre de trabajo, porque así lo escribe Franer.
+**Respuesta de Claude a CX-7.** Comprobado. En los textos del juego, Battle Zone es «Bahía Gresca» y Fight Area es «Zona de Combate». Con el guion aprobado, el juego llama a Fight Area **Puerto Gresca**, y así va en los textos y en el mapa de la región. La guía conserva «Zona de Batalla» como nombre de trabajo, porque así lo escribe Franer.
 
 **Repaso de CX-1 a CX-8.** Comprobado de nuevo: 98 huecos contra `wild_encounters.json`, los 130 mapas contra la base, las tablas de tierra de los 128 mapas con datos de Platino, las 204 entradas de la Pokédex y los 109 nombres de lugar de PKHeX. Sin diferencias. La isla no se ha recorrido a mano.
 
@@ -375,7 +375,7 @@ CX-7 · Al revisar el guion, distinguir los rótulos de la guía de los nombres 
 
 **Aviso de Claude con CL-5 y CL-6.**
 
-- El guion desarrollado espera la aprobación de Franer. Ningún bloque de Codex toma textos ni ideas de propuestas anteriores. Los `guion` siguen sin tocarse.
+- El guion desarrollado está aprobado y lo monta Claude por actos. Ningún bloque de Codex toma textos ni ideas de propuestas anteriores. Los `guion` siguen sin tocarse.
 - Han cambiado cuatro mapas de Sinnoh para los barcos: `FightArea`, `Route219`, `CanalaveCity` y `SnowpointCity`. El menú común está en `data/scripts/sinnoh_ports.inc`. No se quitan esos marineros ni sus casillas.
 - Las pruebas en C ya no caben todas en una ROM. `make check` compila todo menos los efectos de movimientos, y `make check TEST_PART=1` compila esos efectos. Con las dos se pasa la colección entera.
 - Para mover al jugador a Sinnoh en una prueba, `VAR_SINNOH_ACCESS` vale 0 cerrado, 1 solo la isla y 2 todo abierto. Hay un ejemplo en `test/overworld/lua/SinnohEntry.lua`. `F.setFlag` no sirve para las marcas de Sinnoh: se usan órdenes de guion.
@@ -463,6 +463,18 @@ La idea es de Franer. Los detalles de cada escena son una propuesta que se cierr
 ### 3.2 Escenas que hay que sustituir
 
 En la base, la variable `VAR_SINNOH_STORY` marca el avance y 40 mapas la leen o la cambian. Cada escena del Equipo Galaxia que se quite necesita otra que deje la variable en el mismo valor. Si no, el camino siguiente no se abre.
+
+Valores del comienzo nuevo, ya montado:
+
+| Valor | Cuándo |
+| --- | --- |
+| Menos de 11 | Antes de entrar en el laboratorio de Pueblo Arena. No se sale del pueblo por el norte |
+| 11 | Presentados Serbal, León y Maya. Falta elegir el inicial |
+| 12 | Elegido. Serbal sale hacia Ciudad Jubileo |
+| 16 | Ganado el combate de los cuadernos |
+| 17 | Israel se ha despedido en la salida del este |
+| 20 | Vencido Roco |
+
 
 | Mapa de la base | Valor | Qué abre hoy | Escena nueva propuesta |
 | --- | --- | --- | --- |
@@ -822,7 +834,7 @@ Todos son opcionales y no cuentan para completar la Pokédex (propuesto). Sus te
 
 En cada zona se ejecutaron `check.py` y `widths.py` sobre el juego. Como los TSV aún no se cargan, se aplicaron además `Checker.problems` y `Layout.fits` a sus textos, con la ventana de mensaje de dos líneas y 208 píxeles, reservando 8 para la flecha. Pasaron 10.412 páginas entre los dos idiomas. Se cotejaron los códigos con la base. En `EternaCity_UndergroundManHouse_Text_Man` el último salto de la segunda página es `\l` en ambos idiomas porque el `\n` original escribiría fuera de la ventana. Las variables, las páginas y el resto de saltos coinciden.
 
-En Bahía Gresca, el barco de Zona de Combate va a Pueblo Arena y la puerta del norte da al Pokéathlon. Las pruebas de S-19 siguen pendientes. Bomba Germen es un movimiento del tutor y conserva sus cuatro Partes Rojas y cuatro Verdes. Las escenas de la historia se dejan para CL-7. En CX-12 quedará comprobar los menús, las sustituciones de variables y las ventanas reales tras importar cada zona.
+En Bahía Gresca, el barco de Puerto Gresca va a Pueblo Arena y la puerta del norte da al Pokéathlon. Las pruebas de S-19 siguen pendientes. Bomba Germen es un movimiento del tutor y conserva sus cuatro Partes Rojas y cuatro Verdes. Las escenas de la historia se dejan para CL-7. En CX-12 quedará comprobar los menús, las sustituciones de variables y las ventanas reales tras importar cada zona.
 
 - La base tiene unos 425.000 caracteres de diálogo en inglés, antes de reescribir la historia.
 - El castellano va en un archivo nuevo, `localization/es/sinnoh.tsv`.

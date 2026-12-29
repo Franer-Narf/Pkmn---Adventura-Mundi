@@ -75,7 +75,7 @@
       "x": 9,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_SANDGEM_TOWN",
+      "dest_map": "MAP_SANDGEM_TOWN_LAB",
       "dest_warp_id": "0"
     },
     {
@@ -107,7 +107,62 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "SandgemTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "SandgemTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "SandgemTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "SandgemTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "SandgemTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "SandgemTown_EventScript_LabFirst"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

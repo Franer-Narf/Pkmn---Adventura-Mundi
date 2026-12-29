@@ -1645,6 +1645,7 @@ gStdScripts_End::
 	.include "data/maps/ResortArea_RibbonSyndicate_F2/scripts.inc"
 	.include "data/maps/ResortArea_Villa/scripts.inc"
 @ END tools/sinnoh mapas
+	.include "data/maps/SandgemTown_Lab/scripts.inc"
 	.include "data/maps/RegionHub_2F/scripts.inc"
 
 	.include "data/scripts/trainer_tower.inc"

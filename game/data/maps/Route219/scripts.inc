@@ -14,9 +14,9 @@ Route219_Text_TrentonDefeat:
 	.string "I'm drifting away…$"
 
 Route219_Text_TrentonPost:
-	.string "I wish PROFESSOR ROWAN would give me\n"
-	.string "a Pokédex.\p"
-	.string "But that old guy looks kind of scary.$"
+	.string "I asked Professor Rowan for a\n"
+	.string "Pokédex. He asked me what for,\l"
+	.string "and I'm still thinking about it.$"
 
 Route219_EventScript_Mariel::
 	trainerbattle_single TRAINER_SINNOH_BEVERLY, Route219_Text_MarielIntro, Route219_Text_MarielDefeat
@@ -31,8 +31,9 @@ Route219_Text_MarielDefeat:
 	.string "They weren't tough, my POKéMON…$"
 
 Route219_Text_MarielPost:
-	.string "My mommy said that PROFESSOR ROWAN is\n"
-	.string "really kindhearted.$"
+	.string "Professor Rowan looks severe,\n"
+	.string "but he gets down on one\l"
+	.string "knee to talk to a POKéMON.$"
 
 Route219_EventScript_PtSign1::
 	msgbox Route219_Text_PtSign1, MSGBOX_SIGN

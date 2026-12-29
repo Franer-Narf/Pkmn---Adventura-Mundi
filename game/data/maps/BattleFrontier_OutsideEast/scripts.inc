@@ -25,13 +25,13 @@ BattleFrontier_OutsideEast_OnFrame:
 	map_script_2 VAR_TEMP_D, 1, BattleFrontier_OutsideEast_EventScript_BarryOnArrival
 	.2byte 0
 
-@ BARRY waits by the BATTLE TOWER with his invitation to SINNOH, after losing in there or to a player who
-@ has won the three LEAGUES.
+@ BARRY waits by the BATTLE TOWER after his battle in there, whoever won it, or for a player who has won
+@ the three LEAGUES. The TRAINER CARD he drops is the reason to follow him to SINNOH.
 BattleFrontier_OutsideEast_EventScript_PlaceBarry::
 	setflag FLAG_SINNOH_HIDE_FRONTIER_BARRY
 	callnative Adventura_ScrSinnohAccess
 	goto_if_ne VAR_RESULT, SINNOH_ACCESS_LOCKED, Common_EventScript_NopReturn
-	goto_if_set FLAG_SINNOH_TOWER_BARRY_BEATEN, BattleFrontier_OutsideEast_EventScript_ShowBarry
+	goto_if_set FLAG_SINNOH_TOWER_BARRY_FOUGHT, BattleFrontier_OutsideEast_EventScript_ShowBarry
 	goto_if_unset FLAG_HOENN_CHAMPION, Common_EventScript_NopReturn
 	goto_if_unset FLAG_JOHTO_CHAMPION, Common_EventScript_NopReturn
 	goto_if_unset FLAG_KANTO_CHAMPION, Common_EventScript_NopReturn
@@ -66,14 +66,17 @@ BattleFrontier_OutsideEast_EventScript_Barry::
 	applymovement LOCALID_FRONTIER_BARRY, Common_Movement_FacePlayer
 	waitmovement 0
 BattleFrontier_OutsideEast_EventScript_BarryInvites::
-	call_if_set FLAG_SINNOH_TOWER_BARRY_BEATEN, BattleFrontier_OutsideEast_EventScript_BarryKnowsPlayer
-	call_if_unset FLAG_SINNOH_TOWER_BARRY_BEATEN, BattleFrontier_OutsideEast_EventScript_BarryHeardOfPlayer
+	call_if_set FLAG_SINNOH_TOWER_BARRY_FOUGHT, BattleFrontier_OutsideEast_EventScript_BarryKnowsPlayer
+	call_if_unset FLAG_SINNOH_TOWER_BARRY_FOUGHT, BattleFrontier_OutsideEast_EventScript_BarryHeardOfPlayer
 	msgbox BattleFrontier_OutsideEast_Text_BarryInvites, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_SINNOH_ACCESS, SINNOH_ACCESS_ISLAND
 	sn_walkto LOCALID_FRONTIER_BARRY, 9, 15, SN_SPEED_FASTER, DIR_WEST
 	waitmovement 0
 	removeobject LOCALID_FRONTIER_BARRY
+	playse SE_CLICK
+	msgbox BattleFrontier_OutsideEast_Text_BarryDroppedCard, MSGBOX_DEFAULT
+	closemessage
 	releaseall
 	end
 
@@ -502,27 +505,25 @@ BattleFrontier_OutsideEast_Text_StickyMonWithLongTail:
 	.string "it kept staring at me!$"
 
 BattleFrontier_OutsideEast_Text_BarryKnowsPlayer:
-	.string "BARRY: Eight, nine, ten… Phew!\n"
-	.string "You made it. No fine this time!\p"
-	.string "I'm BARRY! I came all the way from\n"
-	.string "SINNOH to take on the BATTLE TOWER.$"
+	.string "BARRY: At last,\n"
+	.string "a battle worth the name!$"
 
 BattleFrontier_OutsideEast_Text_BarryHeardOfPlayer:
-	.string "BARRY: Hey, you! You're {PLAYER}!\n"
-	.string "You've won three LEAGUES, right?\p"
-	.string "I'm BARRY, from SINNOH! I've been\n"
-	.string "waiting ages for you. I should fine\l"
-	.string "you for that!$"
+	.string "BARRY: Hold on, I know that face.\n"
+	.string "Three LEAGUES, right? I came all\l"
+	.string "this way for a battle like that,\l"
+	.string "and today I can't stay for it.$"
 
 BattleFrontier_OutsideEast_Text_BarryInvites:
-	.string "They've just finished a port on our\n"
-	.string "BATTLE ZONE, and ships sail there from\l"
-	.string "this very FRONTIER!\p"
-	.string "My dad's there, too. PALMER, the\n"
-	.string "strongest TRAINER I know!\p"
-	.string "He told me to look for somebody tough,\n"
-	.string "and that's you. So don't say no!\p"
-	.string "Talk to the ferry attendant at the\n"
-	.string "pier, west in the FRONTIER.\p"
-	.string "I'm off first! Whoever gets there last\n"
-	.string "pays a fine of a million!$"
+	.string "So, what's your name?\n"
+	.string "Never mind, I have to go!\p"
+	.string "They've opened the port on\n"
+	.string "the cape where my dad lives.\l"
+	.string "I'm going to show him how much\l"
+	.string "I've grown and challenge him!$"
+
+BattleFrontier_OutsideEast_Text_BarryDroppedCard:
+	.string "He dropped his TRAINER\n"
+	.string "CARD on the ground.\p"
+	.string "It has two words on it:\n"
+	.string "“BARRY” and “SINNOH”.$"

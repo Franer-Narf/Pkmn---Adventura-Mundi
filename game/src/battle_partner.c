@@ -8,6 +8,7 @@
 #include "difficulty.h"
 #include "string_util.h"
 #include "text.h"
+#include "trainer_scaling.h"
 
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
@@ -117,6 +118,10 @@ void FillPartnerParty(u16 trainerId)
             j = gBattlePartners[difficulty][partnerId].gender;
             SetMonData(&gParties[B_TRAINER_PARTNER][i], MON_DATA_OT_GENDER, &j);
         }
+        if (trainerId == TRAINER_PARTNER(PARTNER_LEON))
+            ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_LUCAS);
+        else if (trainerId == TRAINER_PARTNER(PARTNER_MAYA))
+            ScalePartnerParty(gParties[B_TRAINER_PARTNER], TRAINER_SINNOH_COMPANION_DAWN);
     }
     else if (trainerId == TRAINER_EREADER)
     {

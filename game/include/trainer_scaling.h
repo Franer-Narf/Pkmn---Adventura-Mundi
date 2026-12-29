@@ -49,5 +49,6 @@ enum Species GetGrownSpecies(enum Species species, u32 level, u32 personality);
 u32 AddExtraTrainerMons(struct Pokemon *party, u16 trainerId);
 void GrowTrainerMon(struct Pokemon *mon, u32 authoredLevel, bool32 hasInitialMoveset, bool32 isLeader);
 void ScaleOpponentParty(struct Pokemon *party, u16 trainerId);
+void ScalePartnerParty(struct Pokemon *party, u16 trainerId);
 
 #endif

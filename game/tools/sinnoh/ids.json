@@ -3716,8 +3716,8 @@
       "name": "FLAG_SINNOH_HIDE_FRONTIER_BARRY",
       "id": 939
     },
-    "FLAG_SN_TOWER_BARRY_BEATEN": {
-      "name": "FLAG_SINNOH_TOWER_BARRY_BEATEN",
+    "FLAG_SN_TOWER_BARRY_FOUGHT": {
+      "name": "FLAG_SINNOH_TOWER_BARRY_FOUGHT",
       "id": 940
     },
     "FLAG_SN_HIDE_ISLAND_HOST": {
@@ -3739,6 +3739,42 @@
     "FLAG_SN_PORT_SNOWPOINT": {
       "name": "FLAG_SINNOH_PORT_SNOWPOINT",
       "id": 945
+    },
+    "FLAG_RECEIVED_POKENAV": {
+      "name": "FLAG_SINNOH_RECEIVED_POKENAV",
+      "id": 946
+    },
+    "FLAG_SN_HIDE_ISLAND_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_ISLAND_BARRY",
+      "id": 947
+    },
+    "FLAG_SN_HIDE_LAB_TEAM": {
+      "name": "FLAG_SINNOH_HIDE_LAB_TEAM",
+      "id": 948
+    },
+    "FLAG_SN_HIDE_LAB_ROWAN": {
+      "name": "FLAG_SINNOH_HIDE_LAB_ROWAN",
+      "id": 949
+    },
+    "FLAG_SN_HIDE_LAB_BALLS": {
+      "name": "FLAG_SINNOH_HIDE_LAB_BALLS",
+      "id": 950
+    },
+    "FLAG_SN_MET_ASSISTANTS": {
+      "name": "FLAG_SINNOH_MET_ASSISTANTS",
+      "id": 951
+    },
+    "FLAG_SN_HIDE_JUBILIFE_BARRY": {
+      "name": "FLAG_SINNOH_HIDE_JUBILIFE_BARRY",
+      "id": 952
+    },
+    "FLAG_SN_HIDE_JUBILIFE_ALLIES": {
+      "name": "FLAG_SINNOH_HIDE_JUBILIFE_ALLIES",
+      "id": 953
+    },
+    "FLAG_SN_JUBILIFE_SCENE_SEEN": {
+      "name": "FLAG_SINNOH_JUBILIFE_SCENE_SEEN",
+      "id": 954
     }
   },
   "vars": {
@@ -3794,11 +3830,11 @@
   "trainers": {
     "TRAINER_GALACTIC_JUBILIFE_1": {
       "name": "TRAINER_SINNOH_GALACTIC_JUBILIFE_1",
-      "id": null
+      "id": 472
     },
     "TRAINER_GALACTIC_JUBILIFE_2": {
       "name": "TRAINER_SINNOH_GALACTIC_JUBILIFE_2",
-      "id": null
+      "id": 473
     },
     "TRAINER_ELLIOT_1": {
       "name": "TRAINER_SINNOH_ELLIOT_1",

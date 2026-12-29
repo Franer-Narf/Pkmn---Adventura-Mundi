@@ -933,3 +933,9 @@ void ScaleOpponentParty(struct Pokemon *party, u16 trainerId)
     if (!IsFacilityBattle())
         RivalVariant_TrainSignatureMons(party, trainerId);
 }
+
+// A friend who battles beside the player keeps up with the player's team.
+void ScalePartnerParty(struct Pokemon *party, u16 trainerId)
+{
+    ScaleTrainerTeam(party, trainerId);
+}

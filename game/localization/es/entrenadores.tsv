@@ -1,4 +1,6 @@
 id	inglés	español
+src/data/battle_partners.party::PARTNER_LEON	LUCAS	LEÓN
+src/data/battle_partners.party::PARTNER_MAYA	DAWN	MAYA
 src/data/battle_partners.party::PARTNER_STEVEN	STEVEN	MÁXIMO
 src/data/trainers.party::TRAINER_SAWYER_1	SAWYER	SAWYER
 src/data/trainers.party::TRAINER_GRUNT_AQUA_HIDEOUT_1	GRUNT	RECLUTA

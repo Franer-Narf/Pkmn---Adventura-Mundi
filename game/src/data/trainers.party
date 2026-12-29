@@ -26092,6 +26092,36 @@ Torterra
 Level: 52
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
+=== TRAINER_SINNOH_GALACTIC_JUBILIFE_1 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_M_FRLG
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Stunky
+Level: 11
+
+Houndour
+Level: 11
+
+=== TRAINER_SINNOH_GALACTIC_JUBILIFE_2 ===
+Name: GRUNT
+Class: TRAINER_CLASS_TEAM_ROCKET_FRLG
+Pic: TRAINER_PIC_ROCKET_GRUNT_F_FRLG
+Gender: Female
+Music: Aqua
+Double Battle: No
+AI: Basic Trainer
+
+Glameow
+Level: 11
+
+Croagunk
+Level: 11
+
 /* BEGIN tools/sinnoh entrenadores */
 
 === TRAINER_SINNOH_BILLY ===

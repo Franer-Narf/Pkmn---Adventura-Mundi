@@ -14,6 +14,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "script_movement.h"
 #include "fieldmap.h"
 #include "malloc.h"
 #include "field_player_avatar.h"
@@ -174,6 +175,7 @@ static void DoPath(bool32 toPlayer)
     u8 *buf = sBuffers[gSpecialVar_0x8005 & 3];
     s32 r = -1;
 
+    ScriptMovement_ForgetFinishedScripts(buf, BUF_LEN);
     buf[0] = MOVEMENT_ACTION_STEP_END;
     if (mover != NULL)
     {
@@ -208,6 +210,7 @@ void SinnohPlayerFaceObject(void)
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     u8 *buf = sBuffers[gSpecialVar_0x8005 & 3];
     u32 face;
+    ScriptMovement_ForgetFinishedScripts(buf, BUF_LEN);
     buf[0] = MOVEMENT_ACTION_STEP_END;
     if (o == NULL)
         return;

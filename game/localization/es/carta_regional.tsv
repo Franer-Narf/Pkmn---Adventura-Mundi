@@ -312,7 +312,7 @@ src/data/region_map/region_map_sections.json::MAPSEC_ROUTE_230	ROUTE 230	Ruta 23
 src/data/region_map/region_map_sections.json::MAPSEC_VERITY_LAKEFRONT	VERITY LAKEFRONT	Orilla Veraz
 src/data/region_map/region_map_sections.json::MAPSEC_VALOR_LAKEFRONT	VALOR LAKEFRONT	Orilla Valor
 src/data/region_map/region_map_sections.json::MAPSEC_ACUITY_LAKEFRONT	ACUITY LAKEFRONT	Orilla Agudeza
-src/data/region_map/region_map_sections.json::MAPSEC_FIGHT_AREA	FIGHT AREA	Zona de Combate
+src/data/region_map/region_map_sections.json::MAPSEC_FIGHT_AREA	FIGHT AREA	Puerto Gresca
 src/data/region_map/region_map_sections.json::MAPSEC_SURVIVAL_AREA	SURVIVAL AREA	Zona Sobrevivir
 src/data/region_map/region_map_sections.json::MAPSEC_RESORT_AREA	RESORT AREA	Zona de Descanso
 src/data/region_map/region_map_sections.json::MAPSEC_LAKE_VERITY	LAKE VERITY	Lago Veraz

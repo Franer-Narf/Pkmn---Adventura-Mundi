@@ -18,8 +18,7 @@ OreburghCity_Gym_EventScript_RoarkDefeated::
 	setflag FLAG_SINNOH_DEFEATED_RUSTBORO_GYM
 	setvar VAR_0x8008, 1
 	call Common_EventScript_SetGymTrainers
-	setvar VAR_SINNOH_STORY, 19
-	clearflag FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS
+	setvar VAR_SINNOH_STORY, 20
 	goto OreburghCity_Gym_EventScript_GiveTM
 	end
 

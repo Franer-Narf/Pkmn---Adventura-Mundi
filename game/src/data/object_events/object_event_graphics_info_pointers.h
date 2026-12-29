@@ -526,6 +526,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohRowan
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLucas;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohDawn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohCynthia;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SinnohLooker;
 // END tools/sinnoh personajes-extern
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
 // BEGIN tools/sinnoh personajes
@@ -617,6 +618,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SINNOH_LUCAS] = &gObjectEventGraphicsInfo_SinnohLucas,
     [OBJ_EVENT_GFX_SINNOH_DAWN] = &gObjectEventGraphicsInfo_SinnohDawn,
     [OBJ_EVENT_GFX_SINNOH_CYNTHIA] = &gObjectEventGraphicsInfo_SinnohCynthia,
+    [OBJ_EVENT_GFX_SINNOH_LOOKER] = &gObjectEventGraphicsInfo_SinnohLooker,
 // END tools/sinnoh personajes
 #include "../player_outfits/object_graphics_pointers.h"
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,

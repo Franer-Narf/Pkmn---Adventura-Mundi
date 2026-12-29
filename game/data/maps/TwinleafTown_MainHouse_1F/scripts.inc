@@ -1,6 +1,7 @@
 TwinleafTown_MainHouse_1F_MapScripts::
 	.byte 0
 
+@ In SINNOH the player has no home, so this is a guest house.
 TwinleafTown_MainHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
@@ -11,8 +12,6 @@ TwinleafTown_MainHouse_1F_EventScript_Mom::
 	release
 	end
 TwinleafTown_MainHouse_1F_EventScript_SNMomNormal:
-	goto_if_unset FLAG_SYS_POKEMON_GET, TwinleafTown_MainHouse_1F_EventScript_SNMomEarly
-	goto_if_lt VAR_SINNOH_STORY, 10, TwinleafTown_MainHouse_1F_EventScript_SNMomShoesInfo
 	call TwinleafTown_MainHouse_1F_EventScript_SNMomRestText
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
@@ -28,20 +27,6 @@ TwinleafTown_MainHouse_1F_EventScript_SNMomRandom:
 	case 1, TwinleafTown_MainHouse_1F_EventScript_SNMom1
 	case 2, TwinleafTown_MainHouse_1F_EventScript_SNMom2
 	msgbox TwinleafTown_MainHouse_1F_Text_MomTalk, MSGBOX_DEFAULT
-	release
-	end
-TwinleafTown_MainHouse_1F_EventScript_SNMomEarly:
-	goto_if_ge VAR_SINNOH_STORY, 2, TwinleafTown_MainHouse_1F_EventScript_SNMomWaiting
-	msgbox TwinleafTown_MainHouse_1F_Text_SNMomImpatient, MSGBOX_DEFAULT
-	release
-	end
-TwinleafTown_MainHouse_1F_EventScript_SNMomWaiting:
-	msgbox TwinleafTown_MainHouse_1F_Text_SNMomIsntRivalWaiting, MSGBOX_DEFAULT
-	release
-	end
-TwinleafTown_MainHouse_1F_EventScript_SNMomShoesInfo:
-	goto_if_lt VAR_SINNOH_STORY, 5, TwinleafTown_MainHouse_1F_EventScript_SNMomTalk
-	msgbox TwinleafTown_MainHouse_1F_Text_SNMomInstructions, MSGBOX_DEFAULT
 	release
 	end
 TwinleafTown_MainHouse_1F_EventScript_SNMomRestText:
@@ -72,103 +57,52 @@ TwinleafTown_MainHouse_1F_EventScript_SNMom2:
 	msgbox TwinleafTown_MainHouse_1F_Text_SNMomC, MSGBOX_DEFAULT
 	release
 	end
-TwinleafTown_MainHouse_1F_EventScript_SNMomTalk:
-	msgbox TwinleafTown_MainHouse_1F_Text_MomTalk, MSGBOX_DEFAULT
-	release
-	end
-
-TwinleafTown_MainHouse_1F_EventScript_BarrysMom::
-	msgbox TwinleafTown_MainHouse_1F_Text_BarrysMom2, MSGBOX_NPC
-	end
-
-TwinleafTown_MainHouse_1F_Text_BarrysMom2:
-	.string "{PLAYER}’s mom: Let me think…\p"
-	.string "Knowing my boy, he would probably head\n"
-	.string "straight to Jubilife City…\p"
-	.string "OK, please take that to my {PLAYER}.\p"
-	.string "Mom: Bye-bye, {PLAYER}! Enjoy your\n"
-	.string "adventure!$"
 
 TwinleafTown_MainHouse_1F_Text_MomTalk:
-	.string "Mom: {PLAYER}.\p"
-	.string "Listen. Always treat your POKéMON with\n"
-	.string "kindness.\p"
-	.string "Your POKéMON work hard, not for\n"
-	.string "themselves, but for you!$"
+	.string "Your POKéMON don't ask where you're\n"
+	.string "taking them. That's a lot of trust.\l"
+	.string "Rest now and then and earn it.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomPost:
-	.string "Mom: {PLAYER}!\p"
-	.string "{RIVAL} came looking for you a\n"
-	.string "little while ago.\p"
-	.string "I don’t know what it was about, but he\n"
-	.string "was shouting about you needing\p"
-	.string "to get on a ship at Snowpoint City.\p"
-	.string "You know how impatient he is. He was\n"
-	.string "gone before I could ask.$"
+	.string "So it's true, you won the League.\n"
+	.string "Everybody in town\l"
+	.string "says they knew you.\l"
+	.string "I at least can say you slept here.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomRest:
-	.string "Mom: Welcome home, {PLAYER}. Are you and\n"
-	.string "your POKéMON healthy?\p"
-	.string "Take a quick rest, dear.$"
+	.string "Come in. There's a bed upstairs and\n"
+	.string "room for your POKéMON. Rest a while.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomA:
-	.string "Mom: {PLAYER}!\p"
-	.string "You and your POKéMON are looking good!\n"
-	.string "Nothing can stop you now!$"
+	.string "Most guests tell me what they've won.\n"
+	.string "The interesting ones tell me\l"
+	.string "what they'd do differently.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomB:
-	.string "Mom: {PLAYER}.\p"
-	.string "Seeing you reminds me so much of your\n"
-	.string "father.\p"
-	.string "You two are so alike!$"
+	.string "Barry slept here once, for a bet,\n"
+	.string "to see if he could sit still a whole\l"
+	.string "night. He lost at two in the morning.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomC:
-	.string "Mom: While you’re gone, I go and visit\n"
-	.string "{RIVAL}’s mom.\p"
-	.string "We talk about this and that.\p"
-	.string "Well, actually, all we do is talk about\n"
-	.string "you two.$"
-
-TwinleafTown_MainHouse_1F_Text_SNMomImpatient:
-	.string "Mom: You know how impatient\n"
-	.string "{RIVAL} is.\p"
-	.string "He took off before I could even\n"
-	.string "ask what it was about.$"
-
-TwinleafTown_MainHouse_1F_Text_SNMomIsntRivalWaiting:
-	.string "Mom: What is it, dear?\n"
-	.string "Isn’t {RIVAL} waiting for you?$"
-
-TwinleafTown_MainHouse_1F_Text_SNMomInstructions:
-	.string "Mom: I’ll read you the instructions\n"
-	.string "for the Running Shoes…\p"
-	.string "“Press the B Button and dash\n"
-	.string "about faster than ever before!\p"
-	.string "“Put on the Running Shoes and\n"
-	.string "blaze new trails of adventure!”\p"
-	.string "Well, isn’t that just nifty!$"
+	.string "Don't leave money on the table.\n"
+	.string "Leave me a story.\l"
+	.string "Money I get from other people.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomRestMorning:
-	.string "Mom: Welcome home, {PLAYER}.\n"
-	.string "Are you and your POKéMON healthy?\p"
-	.string "It’s still early in the morning.\n"
-	.string "Take a quick rest, dear.$"
+	.string "Early start? There's hot coffee.\n"
+	.string "Rest a while before you go on.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomRestNight:
-	.string "Mom: Welcome home, {PLAYER}.\n"
-	.string "Are you and your POKéMON healthy?\p"
-	.string "I just made dinner.\n"
-	.string "Take a quick rest, dear.$"
+	.string "I've just set the table, and I always\n"
+	.string "cook too much. Sit down and rest.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomRestLate:
-	.string "Mom: Welcome home, {PLAYER}.\n"
-	.string "Are you and your POKéMON healthy?\p"
-	.string "It’s so late right now…\n"
-	.string "Take a quick rest, dear.$"
+	.string "At this hour nobody is\n"
+	.string "running to anything.\l"
+	.string "They're running from something. Rest,\l"
+	.string "and tomorrow you'll see it smaller.$"
 
 TwinleafTown_MainHouse_1F_Text_SNMomWorried:
-	.string "Mom: {PLAYER}, is everything all\n"
-	.string "right?\p"
-	.string "I get worried seeing the news…\p"
-	.string "But you’re all right, aren’t you?\n"
-	.string "After all, you’re never alone.$"
+	.string "I saw the news about the lakes.\n"
+	.string "I left the light on in case somebody\l"
+	.string "couldn't get home. I'm glad it was you.$"

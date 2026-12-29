@@ -35,13 +35,13 @@ ENGINE = {"include/constants/sinnoh_ids.h", "include/constants/region_flags.h", 
           "include/test/overworld_script.h",
           # La cuarta región y su entrada, CL-5 y CL-6.
           "include/constants/regions.h", "src/region_switch.c", "src/regional_travel.c", "src/battle_tower.c",
-          # Los combates de práctica de Maya y León.
-          "src/companions.c", "data/scripts/companions.inc", "src/trainer_scaling.c", "src/battle_script_commands.c",
+          # Los combates de práctica de Maya y León, y los combates a su lado.
+          "src/companions.c", "src/battle_partner.c", "data/scripts/companions.inc", "src/trainer_scaling.c", "src/battle_script_commands.c",
           # Lo escribe la compilación a partir de trainers.party.
           "src/data/trainers.h"}
 
 # Mapas de fuera desde los que se entra en Sinnoh.
-ENTRANCE = {"BattleFrontier_BattleTowerBattleRoom", "BattleFrontier_OutsideEast"}
+ENTRANCE = {"BattleFrontier_BattleTowerBattleRoom", "BattleFrontier_OutsideEast", "BattleFrontier_OutsideWest"}
 
 
 def used(text):

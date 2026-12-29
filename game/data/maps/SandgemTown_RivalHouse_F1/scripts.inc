@@ -14,12 +14,13 @@ SandgemTown_RivalHouse_F1_EventScript_SNNational:
 	end
 
 SandgemTown_RivalHouse_F1_Text_PtNpc1:
-	.string "Ah, so that ROWAN fellow is back? He's\n"
-	.string "quite the remarkable man.\p"
-	.string "He's been studying POKéMON since way,\n"
-	.string "way back.\p"
-	.string "My son and grandchild help ROWAN with\n"
-	.string "his studies now.$"
+	.string "Professor Rowan has worked\n"
+	.string "across the street all my life.\l"
+	.string "I've heard him raise his voice once,\l"
+	.string "and it was to a storm.\p"
+	.string "My granddaughter Dawn works with\n"
+	.string "him now. She has learned the silence,\l"
+	.string "but not the patience.$"
 
 SandgemTown_RivalHouse_F1_EventScript_PtNpc2::
 	lock
@@ -41,15 +42,12 @@ SandgemTown_RivalHouse_F1_Text_PtNpc2:
 	.string "like my big sibling!$"
 
 SandgemTown_RivalHouse_F1_Text_SNNational:
-	.string "Oh, my! You’ve got a National POKéDEX?\p"
-	.string "How fantastic is that?!\p"
-	.string "Rowan should be delighted. It will\n"
-	.string "greatly help his research.\p"
-	.string "But, young Trainer… You should know\n"
-	.string "this.\p"
-	.string "In this world, there are 300… No, 400…\p"
-	.string "No, no, no! There’re a lot more kinds of\n"
-	.string "POKéMON than that!$"
+	.string "A National Pokédex? When I was\n"
+	.string "young we thought there were three\l"
+	.string "hundred species. Then four hundred.\p"
+	.string "I've stopped counting.\n"
+	.string "I like it better knowing\l"
+	.string "there's always one missing.$"
 
 SandgemTown_RivalHouse_F1_Text_SNSwarm1:
 	.string "Oh, hi, {PLAYER}!\p"
@@ -59,10 +57,8 @@ SandgemTown_RivalHouse_F1_Text_SNSwarm1:
 	.string "POKéDEX!$"
 
 SandgemTown_RivalHouse_F1_Text_SNSwarm2:
-	.string "Let me see… What did that news say\n"
-	.string "now…?\p"
-	.string "{STR_VAR_2}! There’s a whole\n"
-	.string "bunch of {STR_VAR_1} there!\p"
-	.string "{PLAYER}, you have to hurry!\p"
-	.string "I want you to do better than my sister\n"
-	.string "Dawn!$"
+	.string "Let me see, what did the news say?\p"
+	.string "{STR_VAR_2}! It's\nfull of {STR_VAR_1}!\p"
+	.string "Go before my sister Dawn does.\n"
+	.string "She never tells me when she gets\l"
+	.string "there first, she just smiles.$"

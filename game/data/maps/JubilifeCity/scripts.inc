@@ -1,5 +1,208 @@
 JubilifeCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, JubilifeCity_OnTransition
 	.byte 0
+
+@ VAR_SINNOH_STORY here: 12, TEAM ROCKET wants PROF. ROWAN's notebooks; 16, BARRY waits on the way out to
+@ ROUTE 203; 17, he has left for OREBURGH CITY.
+JubilifeCity_OnTransition:
+	setflag FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS
+	setflag FLAG_SINNOH_HIDE_JUBILIFE_DAWN
+	setflag FLAG_SINNOH_HIDE_JUBILIFE_LOOKER
+	setflag FLAG_SINNOH_HIDE_JUBILIFE_BARRY
+	setflag FLAG_SINNOH_HIDE_JUBILIFE_ALLIES
+	call_if_eq VAR_SINNOH_STORY, 12, JubilifeCity_EventScript_PlaceNotebooks
+	call_if_eq VAR_SINNOH_STORY, 16, JubilifeCity_EventScript_PlaceBarry
+	end
+
+JubilifeCity_EventScript_PlaceNotebooks:
+	clearflag FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS
+	clearflag FLAG_SINNOH_HIDE_JUBILIFE_DAWN
+	clearflag FLAG_SINNOH_HIDE_JUBILIFE_LOOKER
+	setvar VAR_TEMP_1, 1
+	return
+
+JubilifeCity_EventScript_PlaceBarry:
+	setobjectxyperm LOCALID_JUBILIFE_BARRY, 67, 20
+	clearflag FLAG_SINNOH_HIDE_JUBILIFE_BARRY
+	setvar VAR_TEMP_2, 1
+	return
+
+@ Everyone enters from ROUTE 202, so the player comes across this first. Whoever loses starts again from
+@ the choice of partner.
+JubilifeCity_EventScript_Notebooks::
+	lockall
+	setvar VAR_TEMP_1, 2
+	sn_walkto OBJ_EVENT_ID_PLAYER, 50, 53, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement 0
+	goto_if_set FLAG_SINNOH_JUBILIFE_SCENE_SEEN, JubilifeCity_EventScript_NotebooksChoose
+	msgbox JubilifeCity_Text_GruntDemands, MSGBOX_DEFAULT
+	msgbox JubilifeCity_Text_RowanRefuses, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_JUBILIFE_MAYA, JubilifeCity_Movement_StepLeft
+	waitmovement 0
+	msgbox JubilifeCity_Text_MayaFour, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_JUBILIFE_MARIA, JubilifeCity_Movement_MariaLooksDown
+	waitmovement 0
+	applymovement LOCALID_JUBILIFE_LEON, JubilifeCity_Movement_StepLeft
+	waitmovement 0
+	msgbox JubilifeCity_Text_LeonToo, MSGBOX_DEFAULT
+	setflag FLAG_SINNOH_JUBILIFE_SCENE_SEEN
+JubilifeCity_EventScript_NotebooksChoose:
+	message JubilifeCity_Text_ChoosePartner
+	waitmessage
+	dynmultichoice 0, 0, TRUE, 2, 0, DYN_MULTICHOICE_CB_NONE, JubilifeCity_Text_PartnerLeon, JubilifeCity_Text_PartnerMaya
+	closemessage
+	copyvar VAR_TEMP_3, VAR_RESULT
+	clearflag FLAG_SINNOH_HIDE_JUBILIFE_BARRY
+	setobjectxyperm LOCALID_JUBILIFE_BARRY, 49, 59
+	addobject LOCALID_JUBILIFE_BARRY
+	call_if_eq VAR_TEMP_3, 0, JubilifeCity_EventScript_MayaWithBarry
+	call_if_eq VAR_TEMP_3, 1, JubilifeCity_EventScript_LeonWithBarry
+	sn_walkto LOCALID_JUBILIFE_BARRY, 48, 51, SN_SPEED_FASTER, DIR_EAST
+	waitmovement 0
+	applymovement LOCALID_JUBILIFE_MARIA, Common_Movement_FaceLeft
+	applymovement LOCALID_JUBILIFE_MANU, Common_Movement_FaceLeft
+	applymovement LOCALID_JUBILIFE_GRUNT_1, Common_Movement_FaceDown
+	applymovement LOCALID_JUBILIFE_GRUNT_2, Common_Movement_FaceDown
+	waitmovement 0
+JubilifeCity_EventScript_NotebooksTeam:
+	msgbox JubilifeCity_Text_ChooseMons, MSGBOX_DEFAULT
+	closemessage
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	special ChooseHalfPartyForBattle
+	goto_if_ne VAR_RESULT, 0, JubilifeCity_EventScript_NotebooksBattle
+	special LoadPlayerParty
+	goto JubilifeCity_EventScript_NotebooksTeam
+
+JubilifeCity_EventScript_NotebooksBattle:
+	goto_if_eq VAR_TEMP_3, 1, JubilifeCity_EventScript_NotebooksWithMaya
+	multi_2_vs_2 TRAINER_SINNOH_GALACTIC_JUBILIFE_1, JubilifeCity_Text_Grunt1Loses, TRAINER_SINNOH_GALACTIC_JUBILIFE_2, JubilifeCity_Text_Grunt2Loses, PARTNER_LEON
+	goto JubilifeCity_EventScript_NotebooksResult
+
+JubilifeCity_EventScript_NotebooksWithMaya:
+	multi_2_vs_2 TRAINER_SINNOH_GALACTIC_JUBILIFE_1, JubilifeCity_Text_Grunt1Loses, TRAINER_SINNOH_GALACTIC_JUBILIFE_2, JubilifeCity_Text_Grunt2Loses, PARTNER_MAYA
+JubilifeCity_EventScript_NotebooksResult:
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, JubilifeCity_EventScript_NotebooksWon
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+	end
+
+JubilifeCity_EventScript_NotebooksWon:
+	setvar VAR_SINNOH_STORY, 16
+	applymovement LOCALID_JUBILIFE_MARIA, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox JubilifeCity_Text_MariaAfter, MSGBOX_DEFAULT
+	msgbox JubilifeCity_Text_ManuAfter, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_JUBILIFE_BARRY, JubilifeCity_Movement_BarryCheers
+	waitmovement 0
+	msgbox JubilifeCity_Text_BarryFinished, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	playse SE_EXIT
+	removeobject LOCALID_JUBILIFE_GRUNT_1
+	removeobject LOCALID_JUBILIFE_GRUNT_2
+	removeobject LOCALID_JUBILIFE_MARIA
+	removeobject LOCALID_JUBILIFE_MANU
+	fadescreenswapbuffers FADE_FROM_BLACK
+	playse SE_PIN
+	sn_walkto LOCALID_JUBILIFE_LOOKER, 50, 51, SN_SPEED_FASTER, DIR_SOUTH, SN_MOVE_EMOTE
+	waitmovement 0
+	msgbox JubilifeCity_Text_LookerLate, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_JUBILIFE_LOOKER, 49, 51, SN_SPEED_NORMAL, DIR_EAST
+	waitmovement 0
+	sn_walkto LOCALID_JUBILIFE_ROWAN, 50, 52, SN_SPEED_NORMAL, DIR_SOUTH
+	waitmovement 0
+	msgbox JubilifeCity_Text_RowanNotebooks, MSGBOX_DEFAULT
+	closemessage
+	fadescreenswapbuffers FADE_TO_BLACK
+	removeobject LOCALID_JUBILIFE_ROWAN
+	removeobject LOCALID_JUBILIFE_LOOKER
+	removeobject LOCALID_JUBILIFE_LEON
+	removeobject LOCALID_JUBILIFE_MAYA
+	removeobject LOCALID_JUBILIFE_BARRY
+	delay 30
+	fadescreenswapbuffers FADE_FROM_BLACK
+	clearflag FLAG_SINNOH_HIDE_JUBILIFE_ALLIES
+	addobject LOCALID_JUBILIFE_ARCHIE
+	addobject LOCALID_JUBILIFE_MAXIE
+	sn_walkto LOCALID_JUBILIFE_ARCHIE, 50, 52, SN_SPEED_FAST, DIR_SOUTH, 0, 0
+	delay 24
+	sn_walkto LOCALID_JUBILIFE_MAXIE, 51, 53, SN_SPEED_NORMAL, DIR_WEST, 0, 1
+	waitmovement LOCALID_JUBILIFE_ARCHIE
+	msgbox JubilifeCity_Text_ArchieGreets, MSGBOX_DEFAULT
+	waitmovement LOCALID_JUBILIFE_MAXIE
+	sn_playerface LOCALID_JUBILIFE_MAXIE
+	waitmovement 0
+	msgbox JubilifeCity_Text_MaxiePlan, MSGBOX_DEFAULT
+	msgbox JubilifeCity_Text_MaxieBoss, MSGBOX_DEFAULT
+	sn_playerface LOCALID_JUBILIFE_ARCHIE
+	waitmovement 0
+	msgbox JubilifeCity_Text_ArchiePromises, MSGBOX_DEFAULT
+	closemessage
+	sn_walkto LOCALID_JUBILIFE_ARCHIE, 50, 45, SN_SPEED_NORMAL, DIR_NORTH, 0, 0
+	delay 24
+	sn_walkto LOCALID_JUBILIFE_MAXIE, 51, 45, SN_SPEED_NORMAL, DIR_NORTH, 0, 1
+	waitmovement LOCALID_JUBILIFE_MAXIE
+	removeobject LOCALID_JUBILIFE_ARCHIE
+	removeobject LOCALID_JUBILIFE_MAXIE
+	call JubilifeCity_EventScript_PlaceBarry
+	releaseall
+	end
+
+JubilifeCity_EventScript_MayaWithBarry:
+	sn_walkto LOCALID_JUBILIFE_MAYA, 48, 50, SN_SPEED_FAST, DIR_EAST, 0, 1
+	waitmovement 0
+	sn_walkto LOCALID_JUBILIFE_LEON, 51, 53, SN_SPEED_FAST, DIR_NORTH, 0, 2
+	waitmovement 0
+	return
+
+JubilifeCity_EventScript_LeonWithBarry:
+	sn_walkto LOCALID_JUBILIFE_LEON, 48, 50, SN_SPEED_FAST, DIR_EAST, 0, 1
+	waitmovement 0
+	sn_walkto LOCALID_JUBILIFE_MAYA, 51, 53, SN_SPEED_FAST, DIR_NORTH, 0, 2
+	waitmovement 0
+	return
+
+JubilifeCity_Movement_StepLeft:
+	walk_left
+	step_end
+
+JubilifeCity_Movement_MariaLooksDown:
+	delay_16
+	face_down
+	delay_16
+	delay_16
+	step_end
+
+JubilifeCity_Movement_BarryCheers:
+	face_right
+	jump_in_place_right
+	step_end
+
+JubilifeCity_EventScript_BarryLeaves::
+	lockall
+	setvar VAR_TEMP_2, 2
+	playse SE_PIN
+	applymovement LOCALID_JUBILIFE_BARRY, Common_Movement_ExclamationMark
+	waitmovement 0
+	sn_walktoplayer LOCALID_JUBILIFE_BARRY, SN_SPEED_FAST
+	waitmovement 0
+	sn_playerface LOCALID_JUBILIFE_BARRY
+	waitmovement 0
+	msgbox JubilifeCity_Text_BarryGyms, MSGBOX_DEFAULT
+	msgbox JubilifeCity_Text_BarrySon, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_SINNOH_STORY, 17
+	sn_walkto LOCALID_JUBILIFE_BARRY, 73, 20, SN_SPEED_FASTER, DIR_EAST
+	waitmovement 0
+	removeobject LOCALID_JUBILIFE_BARRY
+	releaseall
+	end
 
 JubilifeCity_EventScript_Sign10::
 	msgbox JubilifeCity_Text_Sign10, MSGBOX_SIGN
@@ -48,12 +251,11 @@ JubilifeCity_EventScript_PtNpc2::
 	end
 
 JubilifeCity_Text_PtNpc2:
-	.string "Hiya, where'd you come from?\p"
-	.string "…\p"
-	.string "TWINLEAF TOWN, huh… It's a nice place.\n"
-	.string "Quiet and all.\p"
-	.string "JUBILIFE CITY is a big place, so it\n"
-	.string "might be a bit of a shock to you.$"
+	.string "Did you come from Hoenn?\n"
+	.string "You can tell.\l"
+	.string "You still look up at the buildings.\p"
+	.string "Give it a week and you'll\n"
+	.string "be looking at the clock.$"
 
 JubilifeCity_EventScript_PtNpc3::
 	msgbox JubilifeCity_Text_PtNpc3, MSGBOX_NPC
@@ -274,25 +476,27 @@ JubilifeCity_Text_ClownDone:
 	.string "find the others!$"
 
 JubilifeCity_Text_PresidentNoCoupons:
-	.string "Find all three clowns and bring me\n"
-	.string "their COUPONS. They're somewhere\l"
-	.string "in JUBILIFE!$"
+	.string "There are three clowns around\n"
+	.string "the city, and each has a question\l"
+	.string "and a coupon. Bring me all three.\p"
+	.string "People value what costs them a walk.$"
 
 JubilifeCity_Text_PresidentCoupons:
-	.string "Wonderful! You found all three\n"
-	.string "COUPONS! Here's your prize!$"
+	.string "All three coupons, and in good shape.\n"
+	.string "Here is what I promised.$"
 
 JubilifeCity_Text_ReceivedPokenav:
 	.string "{PLAYER} received the POKéNAV!$"
 
 JubilifeCity_Text_PresidentPokenav:
-	.string "The POKéNAV has a map and much\n"
-	.string "more. It will help you on your\l"
-	.string "journey!$"
+	.string "It has a map and a phone. The map\n"
+	.string "tells you where you are. For the rest,\l"
+	.string "you'll have to call somebody.$"
 
 JubilifeCity_Text_PresidentAfter:
-	.string "How do you like your POKéNAV? Use\n"
-	.string "it well!$"
+	.string "If you ever get lost,\n"
+	.string "remember that it was a clown\l"
+	.string "who gave you directions.$"
 
 JubilifeCity_EventScript_Sign1::
 	msgbox JubilifeCity_Text_Sign1, MSGBOX_SIGN
@@ -364,3 +568,108 @@ JubilifeCity_Text_PtNpc7_SNVar0:
 	.string "never hurts to visit again.\p"
 	.string "After all, you can be a star! Or at\n"
 	.string "least dream of being one!$"
+
+JubilifeCity_Text_GruntDemands:
+	.string "Grunt: We only want the notebooks,\n"
+	.string "old man. What's it to you?\l"
+	.string "It's for a greater purpose\l"
+	.string "you don't understand.$"
+
+JubilifeCity_Text_RowanRefuses:
+	.string "Rowan: Wisdom and patience\n"
+	.string "are what you people lack,\l"
+	.string "and you can't get them by stealing.\p"
+	.string "You should know by now that\n"
+	.string "this is no way to ask for things.$"
+
+JubilifeCity_Text_MayaFour:
+	.string "Dawn: Four of you to take some\n"
+	.string "notebooks from one man. At least\l"
+	.string "one of you must be feeling ashamed.$"
+
+JubilifeCity_Text_LeonToo:
+	.string "Lucas: I'm… I'm coming, too.$"
+
+JubilifeCity_Text_ChoosePartner:
+	.string "Who will you battle with?$"
+
+JubilifeCity_Text_PartnerLeon:
+	.string "Lucas$"
+
+JubilifeCity_Text_PartnerMaya:
+	.string "Dawn$"
+
+JubilifeCity_Text_ChooseMons:
+	.string "Choose the POKéMON for this battle.$"
+
+JubilifeCity_Text_Grunt1Loses:
+	.string "This wasn't in the plan.$"
+
+JubilifeCity_Text_Grunt2Loses:
+	.string "And we still don't\n"
+	.string "have the notebooks.$"
+
+JubilifeCity_Text_MariaAfter:
+	.string "María: They told us we\n"
+	.string "were picking up an order.$"
+
+JubilifeCity_Text_ManuAfter:
+	.string "Manu: And we were.\n"
+	.string "They didn't tell us whose.$"
+
+JubilifeCity_Text_BarryFinished:
+	.string "Barry: We finished before you did!\n"
+	.string "…We didn't? Whatever!$"
+
+JubilifeCity_Text_LookerLate:
+	.string "Looker: Stop right there!\n"
+	.string "…Well. They're gone already.\p"
+	.string "My name is Looker. I'm with the police.\n"
+	.string "We are after these criminals.$"
+
+JubilifeCity_Text_RowanNotebooks:
+	.string "Rowan: These notebooks hold the\n"
+	.string "sound that brings each POKéMON\l"
+	.string "back home. I wrote it down to\l"
+	.string "help the ones that get lost.\p"
+	.string "It never occurred to me that it\n"
+	.string "would also work the other way around.$"
+
+JubilifeCity_Text_ArchieGreets:
+	.string "Archie: Look who we have here! Last\n"
+	.string "time you stopped us in our tracks,\l"
+	.string "and we're grateful to you once again.\p"
+	.string "Now we want to make up for it\n"
+	.string "and fight for what is truly just.\l"
+	.string "Thank you for your effort.$"
+
+JubilifeCity_Text_MaxiePlan:
+	.string "Maxie: Whoever was as wrong\n"
+	.string "as we were soon recognizes\l"
+	.string "a bad plan. This is one.\p"
+	.string "We were helped in our stubbornness,\n"
+	.string "and so we will help this\l"
+	.string "Team Rocket to wake up.$"
+
+JubilifeCity_Text_MaxieBoss:
+	.string "Maxie: There's a new boss in Sinnoh.\n"
+	.string "He doesn't shout, he doesn't\l"
+	.string "threaten, and he pays on time.\p"
+	.string "A man like that convinces far\n"
+	.string "more people than we ever did.$"
+
+JubilifeCity_Text_ArchiePromises:
+	.string "Archie: People followed us for what\n"
+	.string "we promised. They follow him because\l"
+	.string "he delivers. That's harder to stop.$"
+
+JubilifeCity_Text_BarryGyms:
+	.string "Barry: Eight Gyms. We're both\n"
+	.string "starting from zero, so for once\l"
+	.string "nobody can say I have a head start.$"
+
+JubilifeCity_Text_BarrySon:
+	.string "Barry: I'm Palmer's son. When I win,\n"
+	.string "they say it's only natural.\l"
+	.string "When I lose, they say what a shame.\p"
+	.string "See you in Oreburgh City.$"

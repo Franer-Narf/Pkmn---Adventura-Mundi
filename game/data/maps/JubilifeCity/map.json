@@ -272,6 +272,160 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route218_East_EventScript_SNFisher",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_GRUNT_1",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 50,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_GRUNT_2",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 51,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_MARIA",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 49,
+      "y": 50,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_MANU",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 49,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_GRUNTS"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_ROWAN",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_ROWAN",
+      "x": 50,
+      "y": 50,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_DAWN"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_MAYA",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_DAWN",
+      "x": 53,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_DAWN"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_LEON",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_LUCAS",
+      "x": 53,
+      "y": 52,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_DAWN"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_LOOKER",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_LOOKER",
+      "x": 44,
+      "y": 51,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_LOOKER"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_BARRY",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_BARRY",
+      "x": 67,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_BARRY"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_ARCHIE",
+      "graphics_id": "OBJ_EVENT_GFX_ARCHIE",
+      "x": 50,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_ALLIES"
+    },
+    {
+      "local_id": "LOCALID_JUBILIFE_MAXIE",
+      "graphics_id": "OBJ_EVENT_GFX_MAXIE",
+      "x": 51,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SINNOH_HIDE_JUBILIFE_ALLIES"
     }
   ],
   "warp_events": [
@@ -339,7 +493,89 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 47,
+      "y": 53,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_Notebooks"
+    },
+    {
+      "type": "trigger",
+      "x": 48,
+      "y": 53,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_Notebooks"
+    },
+    {
+      "type": "trigger",
+      "x": 49,
+      "y": 53,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_Notebooks"
+    },
+    {
+      "type": "trigger",
+      "x": 50,
+      "y": 53,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_Notebooks"
+    },
+    {
+      "type": "trigger",
+      "x": 51,
+      "y": 53,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_Notebooks"
+    },
+    {
+      "type": "trigger",
+      "x": 52,
+      "y": 53,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_Notebooks"
+    },
+    {
+      "type": "trigger",
+      "x": 64,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_BarryLeaves"
+    },
+    {
+      "type": "trigger",
+      "x": 64,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_BarryLeaves"
+    },
+    {
+      "type": "trigger",
+      "x": 64,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "JubilifeCity_EventScript_BarryLeaves"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

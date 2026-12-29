@@ -638,6 +638,7 @@ enum
     OBJ_EVENT_GFX_SINNOH_LUCAS,
     OBJ_EVENT_GFX_SINNOH_DAWN,
     OBJ_EVENT_GFX_SINNOH_CYNTHIA,
+    OBJ_EVENT_GFX_SINNOH_LOOKER,
 // END tools/sinnoh personajes
     OBJ_EVENT_GFX_WEDDING_DAWN,
     OBJ_EVENT_GFX_WEDDING_LUCAS,
@@ -980,6 +981,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SINNOH_LUCAS                0x1227
 #define OBJ_EVENT_PAL_TAG_SINNOH_DAWN                 0x1213
 #define OBJ_EVENT_PAL_TAG_SINNOH_CYNTHIA              0x120F
+#define OBJ_EVENT_PAL_TAG_SINNOH_LOOKER               0x1226
 // END tools/sinnoh paletas
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF

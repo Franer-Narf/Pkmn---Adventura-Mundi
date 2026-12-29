@@ -1,5 +1,22 @@
 SandgemTown_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SandgemTown_OnTransition
 	.byte 0
+
+@ ROUTE 202 waits for the visit to PROF. ROWAN's laboratory.
+SandgemTown_OnTransition:
+	goto_if_ge VAR_SINNOH_STORY, 12, SandgemTown_OnTransition_End
+	setvar VAR_TEMP_1, 1
+SandgemTown_OnTransition_End:
+	end
+
+SandgemTown_EventScript_LabFirst::
+	lockall
+	msgbox SandgemTown_Text_LabFirst, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
 
 SandgemTown_EventScript_Sign6::
 	msgbox SandgemTown_Text_Sign6, MSGBOX_SIGN
@@ -79,3 +96,7 @@ SandgemTown_EventScript_Sign5::
 SandgemTown_Text_Sign5:
 	.string "SANDGEM TOWN\p"
 	.string "Shining, shimmering sands.$"
+
+SandgemTown_Text_LabFirst:
+	.string "Professor Rowan is waiting in his\n"
+	.string "laboratory, at the west end of town.$"

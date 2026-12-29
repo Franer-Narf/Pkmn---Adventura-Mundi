@@ -25,10 +25,12 @@ TwinleafTown_EventScript_PtNpc3::
 	end
 
 TwinleafTown_Text_PtNpc3:
-	.string "Hiya, {PLAYER}. {RIVAL} was looking for\n"
-	.string "you.\p"
-	.string "I think he's home now. Why don't you go\n"
-	.string "check it out?$"
+	.string "Barry was here this morning.\n"
+	.string "He said hello and goodbye\l"
+	.string "in the same sentence.\p"
+	.string "His mother lives in\n"
+	.string "the house down there.\l"
+	.string "She has got used to talking to doors.$"
 
 TwinleafTown_EventScript_Sign1::
 	msgbox TwinleafTown_Text_Sign1, MSGBOX_SIGN
@@ -47,7 +49,7 @@ TwinleafTown_EventScript_SNMailboxRival::
 	end
 
 TwinleafTown_Text_SNMailboxPlayer:
-	.string "{PLAYER}’s House$"
+	.string "Guest house. Travelers welcome.$"
 
 TwinleafTown_Text_SNMailboxRival:
-	.string "{RIVAL}’s House$"
+	.string "Palmer, Barry and family$"

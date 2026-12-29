@@ -31,10 +31,10 @@ static void NextTowerOpponent(u32 mode, u32 battle)
     CallBattleTowerFunc();
 }
 
-TEST("Barry is the seventh single battle of the Battle Tower until he is beaten")
+TEST("Barry is the seventh single battle of the Battle Tower until he has battled the player")
 {
     FlagSet(FLAG_HOENN_CHAMPION);
-    FlagClear(FLAG_SINNOH_TOWER_BARRY_BEATEN);
+    FlagClear(FLAG_SINNOH_TOWER_BARRY_FOUGHT);
     VarSet(VAR_SINNOH_ACCESS, SINNOH_ACCESS_LOCKED);
 
     NextTowerOpponent(FRONTIER_MODE_SINGLES, 6);
@@ -49,7 +49,7 @@ TEST("Barry is the seventh single battle of the Battle Tower until he is beaten"
     NextTowerOpponent(FRONTIER_MODE_SINGLES, 6);
     EXPECT_NE(TRAINER_BATTLE_PARAM.opponentA, FRONTIER_TRAINER_SINNOH_BARRY);
     FlagSet(FLAG_HOENN_CHAMPION);
-    FlagSet(FLAG_SINNOH_TOWER_BARRY_BEATEN);
+    FlagSet(FLAG_SINNOH_TOWER_BARRY_FOUGHT);
     NextTowerOpponent(FRONTIER_MODE_SINGLES, 6);
     EXPECT_NE(TRAINER_BATTLE_PARAM.opponentA, FRONTIER_TRAINER_SINNOH_BARRY);
 }

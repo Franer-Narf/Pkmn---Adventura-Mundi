@@ -939,12 +939,21 @@
 #define FLAG_SINNOH_HIDE_MANAPHY                                                  (FLAG_SINNOH_BASE + 0x3a9)
 #define FLAG_SINNOH_DONE_MANAPHY                                                  (FLAG_SINNOH_BASE + 0x3aa)
 #define FLAG_SINNOH_HIDE_FRONTIER_BARRY                                           (FLAG_SINNOH_BASE + 0x3ab)
-#define FLAG_SINNOH_TOWER_BARRY_BEATEN                                            (FLAG_SINNOH_BASE + 0x3ac)
+#define FLAG_SINNOH_TOWER_BARRY_FOUGHT                                            (FLAG_SINNOH_BASE + 0x3ac)
 #define FLAG_SINNOH_HIDE_ISLAND_HOST                                              (FLAG_SINNOH_BASE + 0x3ad)
 #define FLAG_SINNOH_HIDE_ISLAND_VISITORS                                          (FLAG_SINNOH_BASE + 0x3ae)
 #define FLAG_SINNOH_ISLAND_HOST_MET                                               (FLAG_SINNOH_BASE + 0x3af)
 #define FLAG_SINNOH_PORT_CANALAVE                                                 (FLAG_SINNOH_BASE + 0x3b0)
 #define FLAG_SINNOH_PORT_SNOWPOINT                                                (FLAG_SINNOH_BASE + 0x3b1)
+#define FLAG_SINNOH_RECEIVED_POKENAV                                              (FLAG_SINNOH_BASE + 0x3b2)
+#define FLAG_SINNOH_HIDE_ISLAND_BARRY                                             (FLAG_SINNOH_BASE + 0x3b3)
+#define FLAG_SINNOH_HIDE_LAB_TEAM                                                 (FLAG_SINNOH_BASE + 0x3b4)
+#define FLAG_SINNOH_HIDE_LAB_ROWAN                                                (FLAG_SINNOH_BASE + 0x3b5)
+#define FLAG_SINNOH_HIDE_LAB_BALLS                                                (FLAG_SINNOH_BASE + 0x3b6)
+#define FLAG_SINNOH_MET_ASSISTANTS                                                (FLAG_SINNOH_BASE + 0x3b7)
+#define FLAG_SINNOH_HIDE_JUBILIFE_BARRY                                           (FLAG_SINNOH_BASE + 0x3b8)
+#define FLAG_SINNOH_HIDE_JUBILIFE_ALLIES                                          (FLAG_SINNOH_BASE + 0x3b9)
+#define FLAG_SINNOH_JUBILIFE_SCENE_SEEN                                           (FLAG_SINNOH_BASE + 0x3ba)
 
 #define VAR_SINNOH_STORY                    (VAR_SINNOH_BASE + 0x0)
 #define VAR_SINNOH_HAS_POKEMON              (VAR_SINNOH_BASE + 0x1)
@@ -1431,7 +1440,9 @@
 #define TRAINER_SINNOH_GRUNT_MAGMA_HIDEOUT_11    (SINNOH_TRAINER_ID_OFFSET + 0x1d5)
 #define TRAINER_SINNOH_COMPANION_DAWN            (SINNOH_TRAINER_ID_OFFSET + 0x1d6)
 #define TRAINER_SINNOH_COMPANION_LUCAS           (SINNOH_TRAINER_ID_OFFSET + 0x1d7)
-#define SINNOH_TRAINERS_COUNT 472
+#define TRAINER_SINNOH_GALACTIC_JUBILIFE_1       (SINNOH_TRAINER_ID_OFFSET + 0x1d8)
+#define TRAINER_SINNOH_GALACTIC_JUBILIFE_2       (SINNOH_TRAINER_ID_OFFSET + 0x1d9)
+#define SINNOH_TRAINERS_COUNT 474
 
 #define BERRY_TREE_SINNOH_FLOAROMATOWN_1   (SINNOH_BERRY_TREE_ID_OFFSET + 0x0)
 #define BERRY_TREE_SINNOH_FLOAROMATOWN_2   (SINNOH_BERRY_TREE_ID_OFFSET + 0x1)

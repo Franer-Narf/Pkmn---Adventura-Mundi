@@ -209,6 +209,22 @@ static void ScriptMovement_UnfreezeActiveObjects(u8 taskId)
     }
 }
 
+// A finished script is read again on every frame, so a RAM buffer cannot be written again while one
+// still points at its end: that object would walk the new path too. Leaves those on a fixed step_end.
+void ScriptMovement_ForgetFinishedScripts(const u8 *buffer, u32 size)
+{
+    static const u8 sFinished[] = {MOVEMENT_ACTION_STEP_END};
+    u32 taskId = GetMoveObjectsTaskId();
+
+    if (taskId == TASK_NONE)
+        return;
+    for (u32 i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (sMovementScripts[i] >= buffer && sMovementScripts[i] < buffer + size && IsMovementScriptFinished(taskId, i))
+            SetMovementScript(i, sFinished);
+    }
+}
+
 static void ScriptMovement_MoveObjects(u8 taskId)
 {
     u8 i;

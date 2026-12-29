@@ -17,15 +17,17 @@ JubilifeCity_Flat2_F2_EventScript_PtNpc2::
 	end
 
 JubilifeCity_Flat2_F2_Text_PtNpc2:
-	.string "Evolution makes POKéMON just that\n"
-	.string "much more fascinating.\p"
-	.string "The mysteries of evolution… Can that\n"
-	.string "dandy PROF. ROWAN unravel them?$"
+	.string "I asked Professor Rowan why\n"
+	.string "POKéMON evolve. He told me\l"
+	.string "to come back in thirty years,\l"
+	.string "and he wrote it in his diary.$"
 
 JubilifeCity_Flat2_F2_EventScript_PtNpc3::
 	msgbox JubilifeCity_Flat2_F2_Text_PtNpc3, MSGBOX_NPC
 	end
 
 JubilifeCity_Flat2_F2_Text_PtNpc3:
-	.string "Didn't PROF. ROWAN conduct research\n"
-	.string "with Prof. Oak of the Kanto region?$"
+	.string "Professor Rowan worked\n"
+	.string "with Professor Oak in Kanto.\l"
+	.string "Two people so different\l"
+	.string "only agree on what matters.$"

@@ -860,7 +860,7 @@ static bool32 IsBarryNextInTower(u32 battleMode)
 {
     return battleMode == FRONTIER_MODE_SINGLES
         && gSaveBlock2Ptr->frontier.curChallengeBattleNum == FRONTIER_STAGES_PER_CHALLENGE - 1
-        && FlagGet(FLAG_HOENN_CHAMPION) && !FlagGet(FLAG_SINNOH_TOWER_BARRY_BEATEN)
+        && FlagGet(FLAG_HOENN_CHAMPION) && !FlagGet(FLAG_SINNOH_TOWER_BARRY_FOUGHT)
         && Adventura_GetSinnohAccess() == SINNOH_ACCESS_LOCKED;
 }
 
