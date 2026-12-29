@@ -60,7 +60,7 @@ HearthomeCity_PoffinHouse_EventScript_PtNpc4::
 
 HearthomeCity_PoffinHouse_EventScript_SNCase:
 	msgbox HearthomeCity_PoffinHouse_Text_SNCase, MSGBOX_DEFAULT
-	giveitem ITEM_POKEBLOCK_CASE
+	givekeyitem ITEM_POKEBLOCK_CASE
 	setflag FLAG_SINNOH_RECEIVED_POKEBLOCK_CASE
 	msgbox HearthomeCity_PoffinHouse_Text_SNCase2, MSGBOX_DEFAULT
 	release

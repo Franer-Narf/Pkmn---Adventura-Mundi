@@ -59,6 +59,10 @@ def main():
     arrow = {ground[f"MB_{n}_ARROW_WARP"]: KEY[n[0]] for n in ("NORTH", "SOUTH", "EAST", "WEST")}
 
     doors = {ground["MB_ANIMATED_DOOR"], ground["MB_NON_ANIMATED_DOOR"]}
+    # IsWarpMetatileBehavior, src/field_control_avatar.c, sin las puertas que se abren
+    portals = {ground["MB_" + n] for n in ("NON_ANIMATED_DOOR", "LADDER", "UP_ESCALATOR", "DOWN_ESCALATOR", "LAVARIDGE_GYM_B1F_WARP",
+                                         "LAVARIDGE_GYM_1F_WARP", "AQUA_HIDEOUT_WARP", "MT_PYRE_HOLE", "MOSSDEEP_GYM_WARP",
+                                         "UP_RIGHT_STAIR_WARP", "UP_LEFT_STAIR_WARP", "DOWN_RIGHT_STAIR_WARP", "DOWN_LEFT_STAIR_WARP")}
 
     # Escaleras de lado: al cruzarlas de este a oeste se anda en diagonal (GetSidewaysStairsCollision).
     stair = {ground[f"MB_SIDEWAYS_STAIRS_{side}_SIDE{part}"]: (side, part)
@@ -105,8 +109,8 @@ def main():
         """La salida de una puerta que salta sola al pisarla, o None."""
         to = reach.warps.get(mid, {}).get((x, y))
         block, _, kind = reach.cells.base(mid, x, y)
-        # Sobre suelo normal no se puede usar: está para llenar el ancho del felpudo.
-        if to and block == 0 and kind not in arrow and kind not in (ground["MB_NORMAL"], ground["MB_ANIMATED_DOOR"]):
+        # Sobre otro suelo no salta: llena el ancho del felpudo, o es donde cae quien viene de un agujero.
+        if to and block == 0 and kind in portals:
             return reach.arrival(*to)
         return None
 

@@ -172,7 +172,6 @@ INTENDED = {
     ("UNSET-FLAG", "FLAG_SINNOH_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN"): "Provisional: su escena espera a que se active la especie (CX-14).",
     ("UNSET-FLAG", "FLAG_SINNOH_DONE_HEATRAN"): "Provisional: su escena espera a que se active la especie (CX-14).",
     ("UNSET-FLAG", "FLAG_SINNOH_DONE_REGIGIGAS"): "Provisional: su escena espera a que se active la especie (CX-14).",
-    ("UNSET-FLAG", "FLAG_SINNOH_DAILY_TROPHY"): "Provisional: la pondrá el Jardín Trofeo al elegir su Pokémon del día (CX-11).",
     ("DEAD-CLEARER", "FLAG_SINNOH_HIDE_REGICE"): "Provisional: en la base no hay puerta que lleve a estas ruinas; se decide en CX-9.",
     ("DEAD-CLEARER", "FLAG_SINNOH_HIDE_REGIROCK"): "Provisional: en la base no hay puerta que lleve a estas ruinas; se decide en CX-9.",
     ("UNSET-FLAG", "FLAG_SINNOH_GALACTIC_LEFT_LAKE_VALOR"): "Provisional: la ponía una escena del Equipo Galaxia; decide la historia nueva (CL-7).",

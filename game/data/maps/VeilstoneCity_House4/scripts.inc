@@ -21,7 +21,7 @@ VeilstoneCity_House4_EventScript_PtNpc1::
 	random 2
 	goto_if_ne VAR_RESULT, VAR_0x8004, VeilstoneCity_House4_EventScript_SNClownLose
 	msgbox VeilstoneCity_House4_Text_SNWin, MSGBOX_DEFAULT
-	giveitem ITEM_COIN_CASE
+	givekeyitem ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SINNOH_RECEIVED_COIN_CASE
 	release

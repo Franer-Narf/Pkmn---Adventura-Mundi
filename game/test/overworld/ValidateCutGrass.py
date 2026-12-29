@@ -19,7 +19,7 @@ The ground is, in order:
      metatile with the same top layer whose bottom layer best matches the ground beside every
      placement of that tileset's grass sharing this overlay, among those drawn (90% of pixels or
      more) in that group's grass colours. Votes are pooled over that group, and the colour test drops
-     the path or wall bordering a field.
+     the path or wall bordering a field. A metatile that maps only place as a wall is never ground.
 The stubble is that ground with tufts of the grass's own pixels on it. A blade is a vertical run of
 grass pixels, split where the colour turns lighter going down (the tip of the next blade below); a
 blade of 3 pixels or more has its base at its lowest pixel. Bases are taken longest blade first,
@@ -101,6 +101,11 @@ class Layout:
         self.names, self.cache = names, cache
         unpack = lambda path: [b & 0x3FF for (b,) in struct.iter_unpack("<H", open(os.path.join(ROOT, path), "rb").read())]
         self.blocks = unpack(data["blockdata_filepath"])
+        # Metatiles this layout only places as walls: the foot of a tree is no ground to cut grass to.
+        raw = [b for (b,) in struct.iter_unpack("<H", open(os.path.join(ROOT, data["blockdata_filepath"]), "rb").read())]
+        for b in raw:
+            seen = cache.setdefault(("open", self.tileset_of(b & 0x3FF)), {})
+            seen[b & 0x3FF] = seen.get(b & 0x3FF, False) or not b >> 10 & 3
         self.border = unpack(data["border_filepath"]) if os.path.exists(os.path.join(ROOT, data["border_filepath"])) else []
 
     def _file(self, path, loader):
@@ -291,7 +296,8 @@ def derive_ground(places, key, L):
     limit = L.split if grass < L.split else L.split + 1024
     # The stubble itself looks more like the grass than any ground: taking it would change the recipe on every run.
     stubble = {(t, c) for t, _, c in cut_rules()}
-    fresh = lambda pool: [c for c in pool if (L.tileset_of(c), c) not in stubble]
+    wall = lambda c: L.cache.get(("open", L.tileset_of(c)), {}).get(c) is False
+    fresh = lambda pool: [c for c in pool if (L.tileset_of(c), c) not in stubble and not wall(c)]
     cut = pick(fresh(cands)) or pick(fresh(c for c in range(limit) if L.entry(c) and L.entry(c)[0] == "MB_NORMAL" and None not in L.layers(c)[0]))
     return L.entry(cut)[3][:4], "the ground beside it"
 

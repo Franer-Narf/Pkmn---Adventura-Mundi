@@ -469,7 +469,7 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 
 // Grass drawn from these secondary tilesets is frosty, so the grass effects over it and Cut's
 // clippings are too.
-static const struct Tileset *const sFrostyGrassTilesets[] = { &gTileset_MtSilverSnow };
+static const struct Tileset *const sFrostyGrassTilesets[] = { &gTileset_MtSilverSnow, &gTileset_SinnohSnowpoint };
 
 bool32 IsFrostyGrassAt(s16 x, s16 y)
 {

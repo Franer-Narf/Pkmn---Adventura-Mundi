@@ -58,6 +58,10 @@ def known_behaviors(path):
     count = len(re.findall(r"^\s*MB_\w+", (GAME / "include/constants/metatile_behaviors.h").read_text(encoding="utf-8"), re.M))
     data = bytearray(path.read_bytes())
     data[::2] = bytes(b if b < count else 0 for b in data[::2])
+    if "sinnoh_veilstone" in path.as_posix():
+        data[0xAA * 2] = 96  # MB_NON_ANIMATED_DOOR: el almacén Galaxia no tiene dibujo de puerta que se abre.
+    if "sinnoh_snowpoint" in path.as_posix():
+        data[4 * 2] = 0  # Roca nevada con comportamiento de hierba: Corte la quitaría de en medio.
     path.write_bytes(data)
 
 

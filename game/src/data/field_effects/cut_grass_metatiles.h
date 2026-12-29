@@ -70,7 +70,6 @@
 {&gTileset_SinnohLavaridge, 0x207, 0x2D3}, // stubble on the ground beside it
 {&gTileset_SinnohMauville, 0x3A7, 0x3F8}, // stubble on the field under it
 {&gTileset_SinnohRustboro, 0x2C0, 0x368}, // stubble on the ground plain grass grows on
-{&gTileset_SinnohSnowpoint, 0x204, 0x22F}, // stubble on the field under it
 {&gTileset_SinnohSnowpoint, 0x205, 0x23B}, // stubble on the ground beside it
 {&gTileset_SinnohValor, 0x22C, 0x3FF}, // stubble on the field under it
 {&gTileset_ViridianForest, 0x284, 0x297}, // stubble on the ground plain grass grows on
