@@ -28,6 +28,17 @@ Franer aprobó el 28 de diciembre de 2026 subir los mapas con créditos. Si un a
 
 La zona de Pueblo Hojaverde a Ciudad Jubileo trae 37 mapas, sus guiones y equipos de entrenadores, ocho tilesets, una puerta y 21 personajes y Pokémon de mapa. De los ocho tilesets y los 21 dibujos de mapa no se conoce el autor pieza a pieza. No trae música, retratos, fondos de combate, nieve ni nada de las minas.
 
+## Personajes de combate
+
+| Dibujo | Procedencia |
+| --- | --- |
+| Celia, Juan, Óscar y Sara, de frente y en el mapa | Dibujados para Adventura Mundi |
+| León, Maya, Bulgur y Quinoa, de espaldas | Pokémon Platino, de GAME FREAK, Nintendo y Creatures, tomados de [pret, pokeplatinum](https://github.com/pret/pokeplatinum). Son de 80 × 80 y aquí caben 64 × 64, así que se han acortado brazos y bufanda |
+| Lance, de espaldas | HeartGold y SoulSilver, en la versión de [Heart & Soul](https://github.com/PokemonHnS-Development/pokehns-expansion), con el pelo del color de su retrato |
+| Aquiles y Magno, de espaldas | Cabeza dibujada para Adventura Mundi sobre el cuerpo de Máximo |
+
+No se ha usado ningún retrato de la base de Lider Morti. Como los demás dibujos oficiales del juego, los de Platino y HeartGold pertenecen a sus autores y no tienen un permiso concreto.
+
 ## Contacto
 
 | Autor | Qué hizo | Dónde escribirle |

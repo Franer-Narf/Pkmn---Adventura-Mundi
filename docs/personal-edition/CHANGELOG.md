@@ -1,6 +1,13 @@
+## 2.5 · Personajes rediseñados
+
+- **Team Rocket:** Celia, Juan, Óscar y Sara dejan de ser los de Johto con otros colores. Tienen dibujo propio en el combate y en el mapa. Celia lleva vestido largo y guantes, Juan va de chaqueta con la mano en el pecho, Óscar es bajo, algo gordo y con bastón, y Sara lleva chaqueta de leopardo y masca chicle.
+- **Aliados de espaldas:** León, Maya, Bulgur y Quinoa usan su dibujo de Pokémon Platino, y Lance el de HeartGold y SoulSilver, adaptados al tamaño de este juego. Aquiles y Magno tienen la cabeza dibujada de nuevo.
+
+No cambia el guardado. [Procedencia](sinnoh/autoria.md#personajes-de-combate)
+
 ## 2.5 · Combates dobles: tres Pokémon por entrenador y aliados de espaldas
 
-En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales, cada uno con su propio dibujo, hecho a partir de los que ya tenía el juego. Celia estrena diseño, con melena larga, falda con vuelo y botas altas, en el combate y en el mapa. No cambia el guardado.
+En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales. No cambia el guardado.
 
 ## 2.5 · La hierba alta deja ver al personaje
 
