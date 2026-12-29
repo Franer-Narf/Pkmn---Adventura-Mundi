@@ -310,6 +310,19 @@ SHARED_STATE_OK = {
     "FLAG_HABITAT_SURVEY_VIRIDIAN": "any ranger counts finished forests",
     "FLAG_HABITAT_SURVEY_GREAT_BALL": "any ranger hands over the first-survey reward",
     "FLAG_HABITAT_SURVEY_PRETTY_FLOWERS": "any ranger hands over the three-forest reward",
+    # Sinnoh maps that run a Hoenn script on purpose, or share its daily and one-per-save prizes.
+    "FLAG_RECEIVED_RED_SCARF": "Pastoria's scarf man runs Slateport's script: one set of scarves per save",
+    "FLAG_RECEIVED_BLUE_SCARF": "Pastoria's scarf man runs Slateport's script: one set of scarves per save",
+    "FLAG_RECEIVED_PINK_SCARF": "Pastoria's scarf man runs Slateport's script: one set of scarves per save",
+    "FLAG_RECEIVED_GREEN_SCARF": "Pastoria's scarf man runs Slateport's script: one set of scarves per save",
+    "FLAG_RECEIVED_YELLOW_SCARF": "Pastoria's scarf man runs Slateport's script: one set of scarves per save",
+    "VAR_SLATEPORT_FAN_CLUB_STATE": "state 2 only says that the shared set of scarves is complete",
+    "FLAG_SYS_PC_LANETTE": "one storage system; the PC shows its maker's name once either house is visited",
+    "FLAG_DAILY_PICKED_LOTO_TICKET": "one lottery: Lilycove and Jubilife draw a single ticket a day",
+    "VAR_POKELOT_PRIZE_ITEM": "one lottery: the pending prize can be collected at either counter",
+    "VAR_POKELOT_PRIZE_PLACE": "one lottery: the pending prize can be collected at either counter",
+    "FLAG_DAILY_BERRY_MASTER_RECEIVED_BERRY": "Route 208's Berry Master runs Route 123's script: one gift a day",
+    "VAR_ICE_STEP_COUNT": "every ice floor resets the counter when it is entered",
 }
 # Collisions that a pull request fixes but that may not have landed with this check. They are
 # printed, never failed; delete each entry once its fix is on master.
@@ -757,7 +770,7 @@ def check_duplicate_trainer(maps, bodies, owner, trainers):
     return errs
 
 
-def load_mapsec_regions(*, include_sinnoh=False):
+def load_mapsec_regions():
     """MAPSEC name -> HOENN/KANTO/JOHTO/SINNOH, the same ranges as GetRegionForSectionId.
 
     Read from the JSON the MAPSEC enum is generated from (in the same order), because the
@@ -774,7 +787,6 @@ def load_mapsec_regions(*, include_sinnoh=False):
     k0, k1 = idx["MAPSEC_PALLET_TOWN"], idx["MAPSEC_SPECIAL_AREA"]
     j0, j1 = idx["MAPSEC_NEW_BARK_TOWN"], idx["MAPSEC_JOHTO_INDIGO_PLATEAU"]
 
-    # Cross-region script ownership needs review separately (shared lottery, etc.).
     s0, s1 = idx["MAPSEC_TWINLEAF_TOWN"], idx["MAPSEC_SINNOH_POKEMON_MANSION"]
 
     def region(sec):
@@ -783,7 +795,7 @@ def load_mapsec_regions(*, include_sinnoh=False):
             return "KANTO"
         if j0 <= i <= j1:
             return "JOHTO"
-        if include_sinnoh and s0 <= i <= s1:
+        if s0 <= i <= s1:
             return "SINNOH"
         return "HOENN"
     return region

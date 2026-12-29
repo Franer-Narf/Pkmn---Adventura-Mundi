@@ -3039,7 +3039,7 @@ src/data/trainers.party::TRAINER_SINNOH_DEREK	TAYLOR	TAYLOR
 src/data/trainers.party::TRAINER_SINNOH_DEVAN	GABRIELLA	GABRIELLA
 src/data/trainers.party::TRAINER_SINNOH_DIANNE	DALTON	DALTON
 src/data/trainers.party::TRAINER_SINNOH_DILLON	KAITLIN	KAITLIN
-src/data/trainers.party::TRAINER_SINNOH_DOMINIK	TY & SUE	TY & SUE
+src/data/trainers.party::TRAINER_SINNOH_DOMINIK	TY & SUE	TY Y SUE
 src/data/trainers.party::TRAINER_SINNOH_DONALD	JOSH	JOSH
 src/data/trainers.party::TRAINER_SINNOH_DONNY	LAURA	LAURA
 src/data/trainers.party::TRAINER_SINNOH_DOUGLAS	ERNEST	ERNEST
@@ -3206,7 +3206,7 @@ src/data/trainers.party::TRAINER_SINNOH_KAYLEE	TREY	TREY
 src/data/trainers.party::TRAINER_SINNOH_KAYLEY	MAXWELL	MAXWELL
 src/data/trainers.party::TRAINER_SINNOH_KEIRA	LINDSEY	LINDSEY
 src/data/trainers.party::TRAINER_SINNOH_KELVIN	ARMANDO	ARMANDO
-src/data/trainers.party::TRAINER_SINNOH_KEVIN	AVA & MATT	AVA & MATT
+src/data/trainers.party::TRAINER_SINNOH_KEVIN	AVA & MATT	AVA Y MATT
 src/data/trainers.party::TRAINER_SINNOH_KINDRA	JONATHAN	JONATHAN
 src/data/trainers.party::TRAINER_SINNOH_KIYO	HARRY	HARRY
 src/data/trainers.party::TRAINER_SINNOH_KOICHI	ALEXANDRA	ALEXANDRA
@@ -3226,7 +3226,7 @@ src/data/trainers.party::TRAINER_SINNOH_LOLA_3	NOEL	NOEL
 src/data/trainers.party::TRAINER_SINNOH_LOLA_4	BRADEN	BRADEN
 src/data/trainers.party::TRAINER_SINNOH_LOLA_5	DILLAN	DILLAN
 src/data/trainers.party::TRAINER_SINNOH_LORENZO	DESHAWN	DESHAWN
-src/data/trainers.party::TRAINER_SINNOH_LUIS	EMMA & LIL	EMMA & LIL
+src/data/trainers.party::TRAINER_SINNOH_LUIS	EMMA & LIL	EMMA Y LIL
 src/data/trainers.party::TRAINER_SINNOH_LUNG	TONY	TONY
 src/data/trainers.party::TRAINER_SINNOH_MAKAYLA	EMANUEL	EMANUEL
 src/data/trainers.party::TRAINER_SINNOH_MARCEL	SARAH	SARAH
@@ -3277,7 +3277,7 @@ src/data/trainers.party::TRAINER_SINNOH_NOB_3	JOE	JOE
 src/data/trainers.party::TRAINER_SINNOH_NOB_4	WILLIE	WILLIE
 src/data/trainers.party::TRAINER_SINNOH_NOB_5	BRENDEN	BRENDEN
 src/data/trainers.party::TRAINER_SINNOH_NOLAN	DEVON	DEVON
-src/data/trainers.party::TRAINER_SINNOH_NOLEN	ZAC & JEN	ZAC & JEN
+src/data/trainers.party::TRAINER_SINNOH_NOLEN	ZAC & JEN	ZAC Y JEN
 src/data/trainers.party::TRAINER_SINNOH_OWEN	JENNA	JENNA
 src/data/trainers.party::TRAINER_SINNOH_PAT	EUGENE	EUGENE
 src/data/trainers.party::TRAINER_SINNOH_PATRICIA	JOSEPH	JOSEPH
@@ -3290,7 +3290,7 @@ src/data/trainers.party::TRAINER_SINNOH_PRESLEY	ANDREA	ANDREA
 src/data/trainers.party::TRAINER_SINNOH_QUINCY	PAUL	PAUL
 src/data/trainers.party::TRAINER_SINNOH_RACHEL	HARLEY	HARLEY
 src/data/trainers.party::TRAINER_SINNOH_REYNA	JAMIE	JAMIE
-src/data/trainers.party::TRAINER_SINNOH_RICHARD	TERI & TIA	TERI & TIA
+src/data/trainers.party::TRAINER_SINNOH_RICHARD	TERI & TIA	TERI Y TIA
 src/data/trainers.party::TRAINER_SINNOH_RICK	GENEVA	GENEVA
 src/data/trainers.party::TRAINER_SINNOH_RICKY_1	HOLDEN	HOLDEN
 src/data/trainers.party::TRAINER_SINNOH_RICKY_2	CONRAD	CONRAD
@@ -3317,8 +3317,8 @@ src/data/trainers.party::TRAINER_SINNOH_SHANE	DYLAN	DYLAN
 src/data/trainers.party::TRAINER_SINNOH_SHANNON	DONALD	DONALD
 src/data/trainers.party::TRAINER_SINNOH_SHARON	CORY	CORY
 src/data/trainers.party::TRAINER_SINNOH_SHEILA	ALBERT	ALBERT
-src/data/trainers.party::TRAINER_SINNOH_SHELBY_1	BETH AND B	BETH AND B
-src/data/trainers.party::TRAINER_SINNOH_SHELBY_2	LIV AND LI	LIV Y LIZ
+src/data/trainers.party::TRAINER_SINNOH_SHELBY_1	BETH & BOB	BETH Y BOB
+src/data/trainers.party::TRAINER_SINNOH_SHELBY_2	LIV & LIZ	LIV Y LIZ
 src/data/trainers.party::TRAINER_SINNOH_SHELLY_SEAFLOOR_CAVERN	AUSTIN	AUSTIN
 src/data/trainers.party::TRAINER_SINNOH_SHELLY_WEATHER_INSTITUTE	LAUREN	LAUREN
 src/data/trainers.party::TRAINER_SINNOH_SHIRLEY	JENNIFER	JENNIFER
@@ -3352,7 +3352,7 @@ src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_1	OLIVER	OLIVER
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_2	LEONARD	LEONARD
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_3	KIRBY	KIRBY
 src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_4	REBEKAH	REBEKAH
-src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_5	MIKE AND N	MIKE AND N
+src/data/trainers.party::TRAINER_SINNOH_TIMOTHY_5	MIKE & NAT	MIKE Y NAT
 src/data/trainers.party::TRAINER_SINNOH_TOMMY	DARIUS	DARIUS
 src/data/trainers.party::TRAINER_SINNOH_TONY_1	EDDIE	EDDIE
 src/data/trainers.party::TRAINER_SINNOH_TONY_2	TERRELL	TERRELL
@@ -3390,8 +3390,8 @@ src/data/trainers.party::TRAINER_SINNOH_WILTON_4	ANA	ANA
 src/data/trainers.party::TRAINER_SINNOH_WILTON_5	PARKER	PARKER
 src/data/trainers.party::TRAINER_SINNOH_WINSTON_1	SYDNEY	SYDNEY
 src/data/trainers.party::TRAINER_SINNOH_WINSTON_2	CLAYTON	CLAYTON
-src/data/trainers.party::TRAINER_SINNOH_WINSTON_3	AL AND KAY	AL AND KAY
-src/data/trainers.party::TRAINER_SINNOH_WINSTON_4	JO AND PAT	JO AND PAT
+src/data/trainers.party::TRAINER_SINNOH_WINSTON_3	AL AND KAY	AL Y KAY
+src/data/trainers.party::TRAINER_SINNOH_WINSTON_4	JO AND PAT	JO Y PAT
 src/data/trainers.party::TRAINER_SINNOH_WINSTON_5	ONDREJ	ONDREJ
 src/data/trainers.party::TRAINER_SINNOH_YASU	ETHAN	ETHAN
 src/data/trainers.party::TRAINER_SINNOH_YUJI	LOUIS	LOUIS

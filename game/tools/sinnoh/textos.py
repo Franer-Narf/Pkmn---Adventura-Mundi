@@ -18,7 +18,9 @@ SILENT = "…$"
 BLOCK = "sinnoh"  # localization/es/sinnoh.tsv
 # Los entrenadores conservan su nombre, como en las otras regiones, salvo estos.
 NAMES = {
-    "GRUNT": "RECLUTA", "LIV & LIZ": "LIV Y LIZ", "LIV AND LI": "LIV Y LIZ",
+    "GRUNT": "RECLUTA", "LIV & LIZ": "LIV Y LIZ", "MIKE & NAT": "MIKE Y NAT", "BETH & BOB": "BETH Y BOB",
+    "AL AND KAY": "AL Y KAY", "JO AND PAT": "JO Y PAT", "TY & SUE": "TY Y SUE", "AVA & MATT": "AVA Y MATT",
+    "EMMA & LIL": "EMMA Y LIL", "ZAC & JEN": "ZAC Y JEN", "TERI & TIA": "TERI Y TIA",
     "ROARK": "ROCO", "CRASHER WAKE": "MANANTI", "WAKE": "MANANTI", "MAYLENE": "BREGA", "BYRON": "ACERÓN",
     "CANDICE": "INVERNA", "VOLKNER": "LECTRO", "AARON": "ALECRÁN", "BERTHA": "GAIA", "FLINT": "FAUSTO",
     "LUCIAN": "DELOS", "CYNTHIA": "CINTIA",

@@ -48,7 +48,7 @@ SKIP_FLAGS = re.compile(r"^FLAG_(TEMP_|SYS_CTRL_OBJ_DELETE|SYS_NO_CATCHING|HIDE_
 
 
 def map_dir_regions(maps):
-    region_of_sec = vme.load_mapsec_regions(include_sinnoh=True)
+    region_of_sec = vme.load_mapsec_regions()
     out = {}
     for d in maps.values():
         m = re.match(r"data/maps/([^/]+)/map\.json$", d["_path"])

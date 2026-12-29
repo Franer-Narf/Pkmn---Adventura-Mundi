@@ -169,8 +169,9 @@ JubilifeCity_EventScript_President::
 	message JubilifeCity_Text_ReceivedPokenav
 	waitfanfare
 	waitmessage
+	@ Not FLAG_RECEIVED_POKENAV: that is Hoenn's Devon scene. Same as in New Bark Town.
 	setflag FLAG_SYS_POKENAV_GET
-	setflag FLAG_RECEIVED_POKENAV
+	setflag FLAG_ADDED_MATCH_CALL_TO_POKENAV
 	call_if_eq VAR_SINNOH_STORY, 15, JubilifeCity_EventScript_SetStory16
 	msgbox JubilifeCity_Text_PresidentPokenav, MSGBOX_DEFAULT
 	release
