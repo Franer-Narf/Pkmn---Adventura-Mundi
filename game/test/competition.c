@@ -137,6 +137,29 @@ TEST("Competition consumes attempts independently and resumes across a virtual d
     EXPECT_EQ(Competition_CanEnter(COMPETITION_JOHTO), COMPETITION_ENTRY_USED);
 }
 
+TEST("Sinnoh uses its own league, daily bit and regional prize independently of World")
+{
+    u32 balance;
+    Prepare();
+    EXPECT_EQ(Competition_CanEnter(COMPETITION_SINNOH), COMPETITION_ENTRY_LOCKED);
+    EXPECT_EQ(Competition_CanEnter(COMPETITION_WORLD), COMPETITION_ENTRY_OK);
+    FlagClear(FLAG_KANTO_CHAMPION);
+    FlagSet(FLAG_SINNOH_CHAMPION);
+    EXPECT_EQ(Competition_CanEnter(COMPETITION_WORLD), COMPETITION_ENTRY_LOCKED);
+    EXPECT_EQ(Competition_Start(COMPETITION_SINNOH, 0x105, 13, 17), COMPETITION_ENTRY_OK);
+    WinBracket(3);
+    EXPECT_EQ(gSaveBlock2Ptr->competition.attemptedMask, 16);
+    EXPECT_EQ(gSaveBlock2Ptr->competition.pendingPrizeMask, 16);
+    EXPECT(!FlagGet(FLAG_WORLD_CHAMPION));
+    EXPECT(Bank_OpenAccount());
+    EXPECT_EQ(Competition_ClaimPrize(COMPETITION_SINNOH), BANK_PRIZE_CREDITED);
+    EXPECT_EQ(Competition_ClaimPrize(COMPETITION_SINNOH), BANK_PRIZE_INVALID);
+    EXPECT_EQ(Bank_GetAccount(&balance), BANK_ACCOUNT_OPEN);
+    EXPECT_EQ(balance, 10000000);
+    EXPECT_EQ(Competition_CanEnter(COMPETITION_SINNOH), COMPETITION_ENTRY_USED);
+    EXPECT_EQ(Competition_CanEnter(COMPETITION_HOENN), COMPETITION_ENTRY_OK);
+}
+
 TEST("Competition retains independent prize rights and only pays the full amount once")
 {
     u32 bank;

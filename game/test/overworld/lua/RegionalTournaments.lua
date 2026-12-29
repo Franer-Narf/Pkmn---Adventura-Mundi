@@ -372,6 +372,17 @@ local function run()
   for _,d in pairs(desks) do
     if d.league then flag(d.league,d.id==desk.id) end
   end
+  if name=="hoenn" then
+    -- An early v16 story fixture has neither the research clearance nor the pass
+    -- of the older postgame fixture. Prepare only the prerequisites before travel.
+    F.grantInternational()
+    local intro=F.sb2()+S.SaveBlock2.introDoneBits
+    F.w8(intro,F.r8(intro)|7)
+    if F.keyItemSlot(893)<0 then
+      F.runBytes({0x44,893&255,893>>8,1,0,2})
+      F.idle(10)
+    end
+  end
   if name=="sinnoh" then sinnoh.setMark(0x4F7, true) end
   local count = name=="hoenn" and 6 or 1
   local level = name=="hoenn" and 100 or 70
@@ -421,7 +432,7 @@ local function run()
   if name=="hoenn" then
     if not F.check("real Hub Pass and all three gates preserve the team and active regional draw",
       exit() and travel() and identity()==members and state().wins==1 and state().seed==started.seed
-        and disciplineMoney(startingBalance) and deskMenu(desk) and cupMenu()) then return end
+        and disciplineMoney(startingBalance) and deskMenu(desk) and cupMenu()) then F.shot("gate-failure");return end
     setResultClock()
     F.check("changing virtual day preserves the tournament started yesterday",
       state().wins==1 and state().day==started.day and state().seed==started.seed)
