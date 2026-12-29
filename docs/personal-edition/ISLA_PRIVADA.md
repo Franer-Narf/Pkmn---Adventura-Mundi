@@ -31,10 +31,10 @@ La fachada, el muro de piedra y los árboles que la rodean se dibujan al comprar
 
 ### Oratorio
 
-Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, al lado contrario del pozo, a la izquierda», con la imagen de la Virgen del Carmelo con el Niño en brazos. Está en el juego y falta que Franer lo revise.
+Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, al lado contrario del pozo, a la izquierda», con la imagen de la Virgen del Carmelo con el Niño en brazos. Está en el juego. A Franer le gustó y pidió cambiar las ropas. Falta que revise ese cambio.
 
 - **Sitio:** casillas (5..7, 3..6) de `PrivateIsland_Garden`, encima del primer bancal y delante del muro. Es sólido por todos lados. Una mata de flores cambia de sitio.
-- **Imagen:** hábito marrón, escapulario, manto claro y corona, con el Niño en brazos, en una hornacina con dos velas y dos macetas. De noche, las velas, los rostros y el manto se ven iluminados, y el hábito sigue siendo marrón.
+- **Imagen:** manto azul con estrellas y ribete de oro, túnica celeste, velo blanco y corona, con el Niño en brazos y el escapulario marrón en la mano, en una hornacina granate con dos velas y dos macetas. La primera versión llevaba hábito marrón, y Franer pidió «sus ropas gloriosas azules». De noche, las velas, los rostros, el velo y los adornos de oro se ven iluminados, y las ropas siguen siendo azules.
 - **Texto:** responde al mirarlo desde cualquiera de las tres casillas de delante, en español y en inglés.
 - **Gráficos:** 12 metatiles nuevos al final de `private_garden`, que pasa a 103. El tileset tiene ahora sus propias paletas: son las de Rustboro, salvo la 7, que es la de la imagen.
 - **Guardado:** no cambia el formato. Una partida guardada donde ahora está el oratorio continúa delante de la puerta de la casa.
@@ -45,13 +45,13 @@ Franer pide, el 29 de diciembre de 2026, «un pequeño oratorio en la parcela, a
 | `PrivateGardenWell.lua` | 29/29 en la inglesa y 36/36 en la española de juego |
 | `PrivateIslandHome.lua` | 151/151 en la española de juego. En la inglesa, solo el caso de continuar: 24/24 |
 | `PrivateIslandBoat.lua`, en la española de juego, y `PrivateGardenCrops.lua`, en la inglesa | 67/67 y 49/49 |
-| Cuatro partidas creadas con una versión anterior, tres donde ahora está el oratorio y una delante | Las tres pasan a la puerta y la otra sigue en su sitio |
+| Cuatro partidas creadas con una versión anterior, tres donde ahora está el oratorio y una delante, abiertas antes de cambiar las ropas | Las tres pasan a la puerta y la otra sigue en su sitio |
 | `validate-host.py`, `inventory.py --verify-rom` en las dos ROM y `verify_arceus_exclusion.py` | PASS, 46/46 en el primero |
 
 | ROM con el oratorio, sobre `0e243dee` | SHA-256 |
 |---|---|
-| Inglesa | `7b5cbf7bda97f9213518611da9b14f7dab0702525163aed3a9c01132f85af08a` |
-| Española | `ff8658d9a25842d1136c1cbcae751f176ad48320cb006c545b2f5fd39bdad391` |
+| Inglesa | `d98b42dca0010c6ebcc4764ccf90af8045ccf0b3d47a083c9fbf635583073d53` |
+| Española | `08e026751cc7c2d9b54bafda4abeca1ccb34cf9fa381d996d44e99b646c435ff` |
 
 ### Barco, mar y Vuelo (A15)
 

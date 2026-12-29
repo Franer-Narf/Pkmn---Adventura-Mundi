@@ -1,6 +1,6 @@
 ## 2.5 · Oratorio en la parcela
 
-Con él, la ROM inglesa ocupa 25.254.868 B y la española 25.325.192 B. EWRAM 242.064 B e IWRAM 28.220 B, sin memoria RAM nueva. [Informe](ISLA_PRIVADA.md#oratorio)
+Con él, la ROM inglesa ocupa 25.254.880 B y la española 25.325.204 B. EWRAM 242.064 B e IWRAM 28.220 B, sin memoria RAM nueva. [Informe](ISLA_PRIVADA.md#oratorio)
 
 ## 2.5 · Regio: desniveles, casa y barco
 

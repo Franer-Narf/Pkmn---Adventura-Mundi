@@ -8,7 +8,7 @@ Se han reescrito 643 diálogos de amistad, noviazgo y matrimonio, en español y 
 
 ## 2.5 · Oratorio en la parcela de Regio
 
-A la izquierda de la parcela, al lado contrario del pozo, hay un pequeño oratorio con la imagen de la Virgen del Carmelo con el Niño en brazos. Tiene velas, que de noche se ven encendidas, y un texto al mirarlo. No cambia el guardado. [Informe y pruebas](ISLA_PRIVADA.md#oratorio)
+A la izquierda de la parcela, al lado contrario del pozo, hay un pequeño oratorio con la imagen de la Virgen del Carmelo, vestida de azul y con el Niño en brazos. Tiene velas, que de noche se ven encendidas, y un texto al mirarlo. No cambia el guardado. [Informe y pruebas](ISLA_PRIVADA.md#oratorio)
 
 ## 2.5 · Colores de los árboles de bayas
 
