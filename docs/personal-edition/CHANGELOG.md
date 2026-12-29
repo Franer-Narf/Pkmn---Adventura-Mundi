@@ -1,3 +1,7 @@
+## 2.5 · Las flores rojas de Sinnoh
+
+Las flores rojas del Prado Aromaflor, la Ruta 224 y otros 19 mapas de Sinnoh se convertían en las de Hoenn al entrar. Ahora se quedan como están dibujadas y se mecen con el viento.
+
 ## 2.5 · Edificios con colores más naturales
 
 Los edificios rosas pasan a tonos teja y los morados a gris pizarra en Hoenn, Kanto, Johto y Sinnoh, de día y de noche. Son 35 mapas, entre ellos Ciudad Malvalona, Plateada, Azafrán, Malva, Trigal, Pirita, Jubileo y Rocavelo. Los cerezos y las flores siguen rosas, y los Centros Pokémon no cambian.

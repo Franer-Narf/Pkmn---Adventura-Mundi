@@ -24,6 +24,7 @@ static void (*sSecondaryTilesetAnimCallback)(u16);
 static void _InitPrimaryTilesetAnimation(void);
 static void _InitSecondaryTilesetAnimation(void);
 static void TilesetAnim_General(u16);
+static void TilesetAnim_SinnohGeneral(u16);
 static void TilesetAnim_Building(u16);
 static void TilesetAnim_Rustboro(u16);
 static void TilesetAnim_Dewford(u16);
@@ -45,6 +46,7 @@ static void TilesetAnim_PrivateChalet(u16);
 static void TilesetAnim_BattlePyramid(u16);
 static void TilesetAnim_BattleDome(u16);
 static void QueueAnimTiles_General_Flower(u16);
+static void QueueAnimTiles_SinnohGeneral_Flower(u16);
 static void QueueAnimTiles_General_Water(u16);
 static void QueueAnimTiles_General_SandWaterEdge(u16);
 static void QueueAnimTiles_General_Waterfall(u16);
@@ -86,6 +88,17 @@ const u16 *const gTilesetAnims_General_Flower[] = {
     gTilesetAnims_General_Flower_Frame1,
     gTilesetAnims_General_Flower_Frame0,
     gTilesetAnims_General_Flower_Frame2
+};
+
+static const u16 sTilesetAnims_SinnohGeneral_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/sinnoh_general/anim/flower/0.png", ".4bpp");
+static const u16 sTilesetAnims_SinnohGeneral_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/sinnoh_general/anim/flower/1.png", ".4bpp");
+static const u16 sTilesetAnims_SinnohGeneral_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/sinnoh_general/anim/flower/2.png", ".4bpp");
+
+static const u16 *const sTilesetAnims_SinnohGeneral_Flower[] = {
+    sTilesetAnims_SinnohGeneral_Flower_Frame0,
+    sTilesetAnims_SinnohGeneral_Flower_Frame1,
+    sTilesetAnims_SinnohGeneral_Flower_Frame0,
+    sTilesetAnims_SinnohGeneral_Flower_Frame2
 };
 
 const u16 gTilesetAnims_General_Water_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/water/0.png", ".4bpp");
@@ -632,11 +645,27 @@ void InitTilesetAnim_General(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_General;
 }
 
+// Como el general de Hoenn, pero con la flor propia de los mapas de Sinnoh.
+void InitTilesetAnim_SinnohGeneral(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_SinnohGeneral;
+}
+
 void InitTilesetAnim_Building(void)
 {
     sPrimaryTilesetAnimCounter = 0;
     sPrimaryTilesetAnimCounterMax = 256;
     sPrimaryTilesetAnimCallback = TilesetAnim_Building;
+}
+
+static void TilesetAnim_SinnohGeneral(u16 timer)
+{
+    if (timer % 16 == 0)
+        QueueAnimTiles_SinnohGeneral_Flower(timer / 16);
+    else
+        TilesetAnim_General(timer);
 }
 
 static void TilesetAnim_General(u16 timer)
@@ -663,6 +692,12 @@ static void QueueAnimTiles_General_Flower(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_General_Flower);
     AppendTilesetAnimToBuffer(gTilesetAnims_General_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
+}
+
+static void QueueAnimTiles_SinnohGeneral_Flower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(sTilesetAnims_SinnohGeneral_Flower);
+    AppendTilesetAnimToBuffer(sTilesetAnims_SinnohGeneral_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(508)), 4 * TILE_SIZE_4BPP);
 }
 
 static void QueueAnimTiles_General_Water(u16 timer)

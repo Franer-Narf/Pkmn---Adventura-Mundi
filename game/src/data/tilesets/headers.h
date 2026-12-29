@@ -2274,7 +2274,7 @@ const struct Tileset gTileset_SinnohGeneral =
     .tiles = gTilesetTiles_SinnohGeneral,
     .palettes = gTilesetPalettes_SinnohGeneral,
     TILESET_METATILES(gMetatiles_SinnohGeneral, gMetatileAttributes_SinnohGeneral),
-    .callback = InitTilesetAnim_General,
+    .callback = InitTilesetAnim_SinnohGeneral,
 };
 
 const struct Tileset gTileset_SinnohBuilding =
