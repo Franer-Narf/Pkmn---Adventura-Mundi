@@ -32,13 +32,13 @@ La zona de Pueblo Hojaverde a Ciudad Jubileo trae 37 mapas, sus guiones y equipo
 
 | Dibujo | Procedencia |
 | --- | --- |
-| Celia | Pelo, vestido y guantes dibujados para Adventura Mundi sobre la Bella de Rojo Fuego y Verde Hoja. En el mapa, sobre Karen, de [Heart & Soul](https://github.com/PokemonHnS-Development/pokehns-expansion) |
+| Celia | Diseño de Franer. Pelo y ropa dibujados para Adventura Mundi sobre la Bella de Rojo Fuego y Verde Hoja. En el mapa, sobre Karen, de [Heart & Soul](https://github.com/PokemonHnS-Development/pokehns-expansion) |
 | Juan | Frac y capa dibujados para Adventura Mundi sobre el cuerpo de Eusine, de Heart & Soul, y la cabeza de Norman, de Esmeralda. En el mapa, sobre Norman |
 | Óscar | Traje, chaleco, bigote y bastón dibujados para Adventura Mundi sobre el Montañero de Esmeralda. En el mapa, sobre el Caballero y el hombre gordo de Esmeralda |
 | Sara | Ropa, botas y chicle dibujados para Adventura Mundi sobre la Entrenadora Guay de Rojo Fuego y Verde Hoja. En el mapa, sobre la de Esmeralda |
 | León, Maya, Bulgur y Quinoa, de espaldas | Pokémon Platino, de GAME FREAK, Nintendo y Creatures, tomados de [pret, pokeplatinum](https://github.com/pret/pokeplatinum). Son de 80 × 80 y aquí caben 64 × 64, así que se han acortado brazos y bufanda |
 | Lance, de espaldas | HeartGold y SoulSilver, en la versión de [Heart & Soul](https://github.com/PokemonHnS-Development/pokehns-expansion), con el pelo del color de su retrato |
-| Aquiles y Magno, de espaldas | Pelo, pañuelo, barba y cuello dibujados para Adventura Mundi sobre la cara y el cuerpo de Máximo, de Esmeralda |
+| Aquiles y Magno, de espaldas | Pelo, pañuelo, barba y ropa dibujados para Adventura Mundi según sus dibujos oficiales de frente, sobre la cara y el cuerpo de Máximo, de Esmeralda |
 
 No se ha usado ningún retrato de la base de Lider Morti. Como los demás dibujos oficiales del juego, las figuras de Rojo Fuego, Esmeralda, Platino y HeartGold pertenecen a sus autores y no tienen un permiso concreto.
 
