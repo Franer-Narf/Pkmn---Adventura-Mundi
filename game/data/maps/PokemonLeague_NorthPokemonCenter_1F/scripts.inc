@@ -42,8 +42,7 @@ PokemonLeague_NorthPokemonCenter_1F_Pokemart:
 	.2byte ITEM_MAX_REPEL
 	pokemartlistend
 
-@ The door guards only check for FLAG_BADGE06_GET because Winonas badge is the only one that can be skipped
-@ Its assumed the player has the remaining badges
+@ Several of Sinnoh's GYMS can be left for later, so the guards ask for the eight BADGES.
 PokemonLeague_NorthPokemonCenter_1F_EventScript_DoorGuard::
 	lockall
 	goto_if_set FLAG_SINNOH_ENTERED_ELITE_FOUR, PokemonLeague_NorthPokemonCenter_1F_EventScript_GoForth
@@ -53,7 +52,14 @@ PokemonLeague_NorthPokemonCenter_1F_EventScript_DoorGuard::
 	message PokemonLeague_NorthPokemonCenter_1F_Text_MustHaveAllGymBadges
 	waitmessage
 	delay 120
+	goto_if_unset FLAG_SINNOH_BADGE_1, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_SINNOH_BADGE_2, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_SINNOH_BADGE_3, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_SINNOH_BADGE_4, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_SINNOH_BADGE_5, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
 	goto_if_unset FLAG_SINNOH_BADGE_6, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_SINNOH_BADGE_7, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
+	goto_if_unset FLAG_SINNOH_BADGE_8, PokemonLeague_NorthPokemonCenter_1F_EventScript_NotAllBadges
 	closemessage
 	applymovement LOCALID_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F_LEAGUE_GUARD_1, PokemonLeague_NorthPokemonCenter_1F_Movement_LeftGuardOutOfWay
 	applymovement LOCALID_POKEMON_LEAGUE_NORTH_POKEMON_CENTER_1F_LEAGUE_GUARD_2, PokemonLeague_NorthPokemonCenter_1F_Movement_RightGuardOutOfWay

@@ -10,7 +10,7 @@ WILD_BATTLE_TEST("Family retired Hard Mode permits battle growth past the first 
         gSaveBlock2Ptr->unusedOptionBit = hard;
         gSaveBlock2Ptr->optionsExpMultiplier = OPTIONS_EXP_MULT_1X;
         PLAYER(SPECIES_BULBASAUR) { Level(14); Item(ITEM_EVERSTONE); }
-        OPPONENT(SPECIES_BLISSEY) { Level(10); HP(1); }
+        OPPONENT(SPECIES_BLISSEY) { Level(45); HP(1); } // wild Pokemon give 10% of their EXP. Points
     } WHEN {
         TURN { MOVE(player, MOVE_TACKLE); }
     } SCENE {

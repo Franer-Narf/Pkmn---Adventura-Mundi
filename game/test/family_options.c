@@ -66,7 +66,7 @@ TEST("Family options occupy only the reserved four bits")
     gSaveBlock2Ptr->unusedOptionBit = TRUE;
     EXPECT_EQ(ReadOptionWord(0x16), 0x03D0);
     EXPECT_EQ(offsetof(struct SaveBlock2, pokedex), 0x18);
-    EXPECT_EQ(sizeof(struct SaveBlock1), 14752);
+    EXPECT_EQ(sizeof(struct SaveBlock1), 14752 + sizeof(struct SinnohSave));
     EXPECT_EQ(sizeof(struct SaveBlock2), 3924);
     EXPECT_EQ(sizeof(struct SaveBlock3), 1408);
 }

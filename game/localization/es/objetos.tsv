@@ -2353,7 +2353,7 @@ src/data/items.h::gItemsInfo[ITEM_SKY_CHARM].description	A keepsake from\nWORLD 
 src/data/items.h::gItemsInfo[ITEM_HUB_RETURN].name	Hub Pass	Pase Mundial
 src/data/items.h::gItemsInfo[ITEM_HUB_RETURN].description	A one-way warp\nback to the WORLD\nTRANSIT hub.	Viaje de ida al\ncentro de Tránsito\nMundial.
 src/data/items.h::gItemsInfo[ITEM_TWIN_BRACELET].name	Twin Bracelet	Pulsera Gemela
-src/data/items.h::gItemsInfo[ITEM_TWIN_BRACELET].description	One of two matching\nbracelets. Give it to\nsomeone special.	Una de dos iguales.\nDásela a alguien\nespecial para ti.
+src/data/items.h::gItemsInfo[ITEM_TWIN_BRACELET].description	One of two matching\nbracelets, to give\nto someone special.	Una de dos iguales.\nDásela a alguien\nespecial para ti.
 src/data/items.h::gItemsInfo[ITEM_BLACK_BIKE].name	Black Bike	Bici Negra
 src/data/items.h::gItemsInfo[ITEM_BLACK_BIKE].description	A folding bicycle,\nblack from end to\nend.	Una bicicleta\nplegable, negra de\narriba abajo.
 src/data/items.h::gItemsInfo[ITEM_EV_IV_CHANGER].name	EV/IV Changer	Ajustador EV/IV

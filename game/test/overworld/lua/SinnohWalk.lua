@@ -67,6 +67,8 @@ local function follow(p, nxt)
   if isAt(p) or not nxt then return true, false end
   if isAt(nxt) then return true, true end
   if not at(T.maps[p[2]]) then return false, false end
+  -- Si lo siguiente es un salto, basta con haber entrado. En la Liga una escena mete al jugador en la sala.
+  if nxt[1] == "J" then return settle(function() return F.r8(S.sLockFieldControls) == 0 end, 600), false end
   if #nxt[1] == 1 and nxt[2] == p[2] then return F.leg(nxt[3], nxt[4]), true end
   -- Es entrar y salir: se vuelve a pisar la puerta.
   local g, n = F.grp(), F.mapn()
@@ -112,11 +114,32 @@ F.run(function()
   -- Todos los entrenadores vencidos, y los árboles de Corte y las rocas quitados: así se puede pasar.
   for at = TRAINER_FLAGS, END - 1 do F.w8(F.sb1() + SINNOH + at, 255) end
   for _, flag in ipairs(T.gone) do F.runBytes({ 0x29, flag & 255, flag >> 8, 0x02 }); F.idle(5) end
-  local first = T.maps[T.start[1]]
-  F.check("se llega al primer mapa", warpTo(first, 255, T.start[2], T.start[3]))
+  -- Las ocho medallas, para los guardias de la Liga
+  for id = 0x6780 + 0x4F8, 0x6780 + 0x4FF do F.runBytes({ 0x29, id & 255, id >> 8, 0x02 }); F.idle(5) end
+  -- PW_WALK_PART=2/4 hace el segundo cuarto, para pasar los cuatro a la vez. Sin la variable se hace todo
+  -- seguido.
+  local part, parts = (os.getenv("PW_WALK_PART") or "1/1"):match("(%d+)/(%d+)")
+  part, parts = tonumber(part), tonumber(parts)
+  local function cut(k)
+    if k == 0 then return 1 elseif k == parts then return #T.steps + 1 end
+    -- En mitad de un trozo que se anda sin cambiar de mapa
+    local best = math.floor(#T.steps * k / parts)
+    for i = best, #T.steps - 3 do
+      local plain = true
+      for j = i - 3, i + 3 do plain = plain and #T.steps[j][1] == 1 and T.steps[j][1] ~= "J" and T.steps[j][2] == T.steps[i][2] end
+      if plain then best = i; break end
+    end
+    return best
+  end
+  local from, to = cut(part - 1), cut(part) - 1
+  F.L(string.format("pasos %d a %d de %d", from, to, #T.steps))
+
+  local start = from == 1 and { "J", T.start[1], T.start[2], T.start[3] } or T.steps[from - 1]
+  local first = T.maps[start[2]]
+  F.check("se llega al primer mapa", warpTo(first, 255, start[3], start[4]))
   F.shot(first.name)
 
-  local seen, walked, skip = { [T.start[1]] = true }, 0, false
+  local seen, walked, skip = { [start[2]] = true }, 0, false
   local function arrive(p)
     if seen[p[2]] or not at(T.maps[p[2]]) then return end
     seen[p[2]] = true
@@ -124,8 +147,8 @@ F.run(function()
     F.shot(T.maps[p[2]].name)
     F.check((p[1] == "J" and "de un salto a " or "a pie hasta ") .. T.maps[p[2]].name, true)
   end
-  for i, p in ipairs(T.steps) do
-    local ok
+  for i = from, to do
+    local p, ok = T.steps[i], nil
     if skip or isAt(p) then
       ok = true -- La puerta ya nos ha dejado en la casilla siguiente
       skip = false
@@ -181,11 +204,11 @@ F.run(function()
     walked = walked + 1
     arrive(p)
   end
-  F.check("todo el camino andado", walked == #T.steps, walked .. " pasos")
+  F.check("todo el camino andado", walked == to - from + 1, walked .. " pasos")
 
   local bad = {}
-  for _, m in ipairs(T.maps) do
-    for w = 0, m.warps - 1 do
+  for i, m in ipairs(T.maps) do
+    for w = 0, i % parts == part - 1 and m.warps - 1 or -1 do
       if not warpTo(m, w, 255, 255) then bad[#bad + 1] = m.name .. ":" .. w end
     end
   end
