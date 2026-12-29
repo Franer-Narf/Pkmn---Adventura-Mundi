@@ -323,6 +323,7 @@ SHARED_STATE_OK = {
     "FLAG_RECEIVED_YELLOW_SCARF": "Pastoria's scarf man runs Slateport's script: one set of scarves per save",
     "VAR_SLATEPORT_FAN_CLUB_STATE": "state 2 only says that the shared set of scarves is complete",
     "FLAG_SYS_PC_LANETTE": "one storage system; the PC shows its maker's name once either house is visited",
+    "FLAG_DAILY_POKEATHLON_COMPETED": "one Pokéathlon competition a day, in Johto or in Sinnoh",
     "FLAG_DAILY_PICKED_LOTO_TICKET": "one lottery: Lilycove and Jubilife draw a single ticket a day",
     "VAR_POKELOT_PRIZE_ITEM": "one lottery: the pending prize can be collected at either counter",
     "VAR_POKELOT_PRIZE_PLACE": "one lottery: the pending prize can be collected at either counter",

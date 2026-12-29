@@ -1,3 +1,7 @@
+## 2.5 · Pokéathlon de Sinnoh: Rompelosas y Descenso Nevado
+
+El edificio al norte de la Zona de Combate abre su Pokéathlon, con las dos pruebas que eligió Franer. En Rompelosas hay que golpear cuando la aguja pasa por el centro, y en Descenso Nevado, pasar entre las banderas y saltar los montículos. Hay mostradores, gradas con apuestas, batidora y gente nueva. Se compite una vez al día entre Johto y Sinnoh. No cambia el guardado. [Informe](POKEATHLON.md#el-pokéathlon-de-sinnoh).
+
 ## 2.5 · Combates dobles: tres Pokémon por entrenador y aliados de espaldas
 
 En todos los combates con dos entrenadores en un bando, cada uno lleva como mucho tres Pokémon, los tres últimos de su equipo, y al jugador solo le acompañan los que elige. Antes algunos jefes sacaban cinco o seis, y el jugador podía seguir usando el equipo entero. Aquiles, Magno, Lance, León, Maya, Bulgur y Quinoa salen ahora de espaldas, mirando a los rivales, cada uno con su propio dibujo, hecho a partir de los que ya tenía el juego. Estos dibujos son provisionales. No cambia el guardado.

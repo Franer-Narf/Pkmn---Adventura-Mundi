@@ -1635,6 +1635,8 @@ gStdScripts_End::
 	.include "data/maps/FightArea_PokemonCenter_1F/scripts.inc"
 	.include "data/maps/FightArea_Mart/scripts.inc"
 	.include "data/maps/FightArea_FrontierGate/scripts.inc"
+	.include "data/maps/FightArea_Pokeathlon_Lobby/scripts.inc"
+	.include "data/maps/FightArea_Pokeathlon_Stands/scripts.inc"
 	.include "data/maps/SurvivalArea_House1/scripts.inc"
 	.include "data/maps/SurvivalArea_House2/scripts.inc"
 	.include "data/maps/SurvivalArea_PokemonCenter_1F/scripts.inc"

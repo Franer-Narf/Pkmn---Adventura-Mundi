@@ -3,6 +3,9 @@
 
 #define POKEATHLON_HURDLE_DASH 0
 #define POKEATHLON_RELAY_RUN   1
+#define POKEATHLON_BLOCK_SMASH 2 // this one and the next are held in Sinnoh
+#define POKEATHLON_SNOW_DESCENT 3
+#define POKEATHLON_EVENTS      4
 
 #define POKEATHLON_COMPETE     0
 #define POKEATHLON_TRAIN       1

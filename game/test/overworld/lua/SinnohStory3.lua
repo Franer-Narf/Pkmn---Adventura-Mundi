@@ -65,6 +65,7 @@ end
 
 -- La llave y la puerta de la sede
 local function key()
+  L.setMark(ACUITY, false) -- por si antes han ido los lagos
   L.setStory(31); L.setMark(VALOR); L.setMark(VERITY)
   L.go("VeilstoneCity", 47, 22); F.idle(20); F.step("Up"); F.idle(20)
   F.check("con dos lagos no hay llave", B.unlocked() and not L.mark(KEY))

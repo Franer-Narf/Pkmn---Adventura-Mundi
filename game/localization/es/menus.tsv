@@ -4405,3 +4405,9 @@ src/pokeathlon.c::sText_ChooseStake	How much will you bet?	¿Cuánto apuestas?
 src/pokeathlon.c::sText_IfWins	If it wins: ¥{STR_VAR_1}	Si gana: {STR_VAR_1}¥
 src/pokeathlon.c::sText_ChooseKeys	A: choose  B: exit	A: elegir  B: salir
 src/pokeathlon.c::sText_StakeKeys	A: start  B: back	A: empezar  B: volver
+src/pokeathlon.c::sText_ChooseSmasher	Who will compete?	¿Quién compite?
+src/pokeathlon.c::sText_PerfectStrikes	Perfect strikes: {STR_VAR_1}	Golpes perfectos: {STR_VAR_1}
+src/pokeathlon.c::sText_BadStrikes	Bad strikes: {STR_VAR_1}	Golpes malos: {STR_VAR_1}
+src/pokeathlon.c::sText_GatesPassed	Gates passed: {STR_VAR_1}	Puertas: {STR_VAR_1}
+src/pokeathlon.c::sText_Mistakes	Mistakes: {STR_VAR_1}	Fallos: {STR_VAR_1}
+src/pokeathlon.c::sText_Slabs	{STR_VAR_1} slabs	{STR_VAR_1} losas

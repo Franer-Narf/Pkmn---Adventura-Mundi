@@ -68,7 +68,7 @@ Mientras tanto, Claude hace CL-5 y CL-6: los archivos de regiones y viajes de ar
 | CL-6 | Hecho, con diálogos provisionales hasta que llegue el guion. Entrada: Torre Batalla, Israel, barcos y misión de la isla de 30 especies (6.3) | CL-5 |
 | CL-7 | Hecho. Escenas que mueven la historia, sin perder lo que abre cada una (3.2 y 3.4), y las frases del jefe (3.5). Hechos el primer acto, de la Torre Batalla a la salida de Ciudad Jubileo, el segundo, de la Ruta 203 a Ciudad Canal, el tercero, de la biblioteca a la sede de Ciudad Rocavelo, y el cuarto, de la Liga a la Montaña Dura. El Diario de Historia ya incluye Sinnoh | Guion aprobado y mapas |
 | CL-8 | Hecho. Batallas por las instalaciones (4), llamadas de Aqua y Magma, ayuda del cónyuge (3.6) y revancha semanal con Israel en Puerto Gresca | CL-7 |
-| CL-9 | Pruebas nuevas del Pokéathlon (7.9) | Franer elige las pruebas |
+| CL-9 | Hecho. Pokéathlon de la Zona de Combate, con Rompelosas y Descenso Nevado (7.9) | Franer eligió las pruebas el 29 de diciembre de 2026 |
 | CL-10 | Campaña automática de Sinnoh y revisión final | Todo lo anterior |
 | CL-11 | Pedido por Franer el 28 de diciembre de 2026. Revisión de los sprites de todo el juego con la 2.5 completa, antes de publicarla: personajes, Pokémon, árboles de bayas, objetos y menús, en las cuatro regiones y en Regio. **Diseños de personajes (Franer, 29 de diciembre de 2026):** se rehacen con estilo Pokémon en la rama `disenos-2.5`, Juan y Celia incluidos. Mientras tanto, los aliados salen de espaldas con un dibujo provisional. **Edificios (Franer, 29 de diciembre de 2026):** cambiar todo el rosa de los edificios por colores más naturales, en todo el juego: Hoenn, Kanto, Johto y Sinnoh. Se compara con la v2.4, porque el fallo de las bayas venía de una paleta elegida por posición (`6584d05d`) | Todo lo anterior, también lo de Codex |
 
@@ -444,7 +444,7 @@ Las decisiones aprobadas mandan sobre el resto del documento. Las propuestas se 
 | S-16 | Un jefe nuevo dirige al Team Rocket en Sinnoh | Aprobada |
 | S-17 | Los Pokémon de la cuarta generación vuelven, en líneas generales, a sus lugares originales de Sinnoh. Los iniciales de Sinnoh salen en los tres lagos, una especie en cada uno. Se quitan de Regio los iniciales de todas las regiones. Cada uno queda solo en su región, como ya está hecho en esta ROM (apartado 7.3). | Aprobada |
 | S-18 | Al hacerlo, los Pokémon de la cuarta generación dejan de salir en Hoenn, Kanto y Johto | Aprobada |
-| S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con pruebas nuevas. Falta elegir cuáles (apartado 7.9) | Pendiente |
+| S-19 | La Zona de Batalla de Sinnoh tiene un Pokéathlon con dos pruebas nuevas: Rompelosas y Descenso Nevado (apartado 7.9) | Aprobada por Franer el 29 de diciembre de 2026 |
 | S-20 | Se sustituyen las explosiones de los lagos y todo lo que las une a la creación (apartado 3.4) | Aprobada |
 | S-21 | En Regio, los Pokémon de las cavernas rotan sin parar entre ellas y la pradera, que el domingo queda vacía. También hay Pokémon en la hierba al bucear (apartado 7.3) | Aprobada |
 | S-22 | Todos los cambios de este documento salen juntos en la versión 2.5, para no perder contenido | Aprobada |
@@ -899,7 +899,7 @@ Todos son opcionales y no cuentan para completar la Pokédex (propuesto). Sus te
 
 En cada zona se ejecutaron `check.py` y `widths.py` sobre el juego. Como los TSV aún no se cargan, se aplicaron además `Checker.problems` y `Layout.fits` a sus textos, con la ventana de mensaje de dos líneas y 208 píxeles, reservando 8 para la flecha. Pasaron 10.412 páginas entre los dos idiomas. Se cotejaron los códigos con la base. En `EternaCity_UndergroundManHouse_Text_Man` el último salto de la segunda página es `\l` en ambos idiomas porque el `\n` original escribiría fuera de la ventana. Las variables, las páginas y el resto de saltos coinciden.
 
-En Bahía Gresca, el barco de Puerto Gresca va a Pueblo Arena y la puerta del norte da al Pokéathlon. Las pruebas de S-19 siguen pendientes. Bomba Germen es un movimiento del tutor y conserva sus cuatro Partes Rojas y cuatro Verdes. Las escenas de la historia se dejan para CL-7. En CX-12 quedará comprobar los menús, las sustituciones de variables y las ventanas reales tras importar cada zona.
+En Bahía Gresca, el barco de Puerto Gresca va a Pueblo Arena y la puerta del norte da al Pokéathlon. Bomba Germen es un movimiento del tutor y conserva sus cuatro Partes Rojas y cuatro Verdes. Las escenas de la historia se dejan para CL-7. En CX-12 quedará comprobar los menús, las sustituciones de variables y las ventanas reales tras importar cada zona.
 
 - La base tiene unos 425.000 caracteres de diálogo en inglés, antes de reescribir la historia.
 - El castellano va en un archivo nuevo, `localization/es/sinnoh.tsv`.
@@ -940,11 +940,11 @@ En esas dos carreras cuenta sobre todo la Velocidad. Las pruebas de Sinnoh deber
 | Atrapadiscos, de HeartGold y SoulSilver | Moverse por un muelle y saltar a por los discos | Velocidad, Salto y Fortaleza | Media. Movimiento libre |
 | Fuera del ring, Nieve cruzada, Pisacírculos, Atrapabanderas y Metegoles | Varios Pokémon moviéndose y chocando a la vez | Varias | Alta. No se recomiendan |
 
-**Propuesta:** Rompelosas y Descenso Nevado. Juntas cubren Fortaleza, Precisión y Salto, son las más sencillas y la nieve es propia de Sinnoh. Se hace una, se prueba y después la otra.
+**Elegidas por Franer el 29 de diciembre de 2026 y hechas:** Rompelosas y Descenso Nevado. Juntas dan valor a la Fortaleza, la Precisión y el Salto. Cómo se juegan y con qué números está en [POKEATHLON.md](POKEATHLON.md#el-pokéathlon-de-sinnoh).
 
-- **Lugar:** el edificio al norte de la Zona de Combate, donde en los juegos originales está el Frente Batalla. Su puerta lleva en la base al Frente de Hoenn. Ahora lleva al Pokéathlon, y a Hoenn se vuelve en barco.
+- **Lugar:** el edificio al norte de la Zona de Combate, donde en los juegos originales está el Frente Batalla. Al fondo de la entrada está el vestíbulo, con los dos mostradores y la batidora, y por la escalera se sube a las gradas. A Hoenn se vuelve en barco.
 - **Límite diario:** uno para las dos regiones, con `FLAG_DAILY_POKEATHLON_COMPETED`. Así no se duplica el premio, que llega a 30.000 al día.
-- **Código:** se aprovechan las estrellas, los rivales, los premios y las apuestas. Cada prueba nueva pide sus reglas, sus dibujos y ajustar las cuotas con carreras simuladas.
+- **Código:** `src/pokeathlon.c`, con las estrellas, los rivales, los premios y las apuestas de Johto.
 
 ## 8. Fases de desarrollo
 
@@ -1000,7 +1000,7 @@ Las fases dicen cuándo está terminada cada parte. El orden del trabajo y quié
 - [ ] Batallas por las instalaciones.
 - [ ] Copa de Sinnoh.
 - [ ] Iniciales en los lagos, rotación en Regio y huecos de la cuarta generación rellenados en las otras regiones.
-- [ ] Pokéathlon de la Zona de Batalla.
+- [x] Pokéathlon de la Zona de Batalla.
 
 **Termina cuando** cada sistema de la lista funciona en las cuatro regiones y se conserva al guardar.
 
@@ -1043,7 +1043,7 @@ Cada cambio compila y pasa las pruebas de su zona antes de seguir. Al cerrar una
 | Paso del guardado 16 al 17 | Prueba nueva, sobre `SavePatch.py` | Crear |
 | Ciclo de batallas | Simulación nueva | Crear |
 | Campaña de Sinnoh completa | Casos nuevos de `NativeRunner.py` en mGBA | Crear |
-| Pokéathlon de Sinnoh: premios, límite diario y apuestas | Casos nuevos de `NativeRunner.py` | Crear |
+| Pokéathlon de Sinnoh: premios, límite diario y apuestas | `SinnohPokeathlon.lua` y `test/pokeathlon.c` | Existe |
 
 Las pruebas sin ruta están en `test/overworld/`.
 

@@ -45,6 +45,15 @@
     B to change runner. Running tires, jumping more so, and resting recovers. A change
     on a blue strip gives a boost, and one anywhere else costs a moment.
 
+    Sinnoh has two of its own, with one Pokémon per player:
+
+    Block Smash: whoever breaks the most slabs in half a minute. A needle goes back and forth over
+    a gauge, and A strikes: the closer to the middle, the more slabs. Perfect strikes in a row add
+    up, and every strike tires.
+
+    Snow Descent: up and down to go between the flags, which gives a boost that stacks up to four
+    times, and A to jump over the mounds. Missing a gate slows down, and a mound makes them fall.
+
     Everyone follows the same rules: rivals only decide how well they jump, dodge and change.
 
     From the stands, the player bets on one of the three and watches: then all of them are rivals,
@@ -100,6 +109,27 @@
 #define ROW_FRAMES    4   // to move to the other row
 #define ROW_HEIGHT    16
 
+// Block Smash
+#define SMASH_FRAMES  (30 * 60)
+#define PILE_SLABS    6
+#define PILE_GAP      144 // pixels from one pile to the next: only one is in sight
+#define PILE_RUN      20  // frames to get there
+#define PILE_X        40  // from the runner to the pile
+#define GAUGE_X       168
+#define STRIKE_HIT    13  // frames until it lands on the pile...
+#define STRIKE_FRAMES 22  // ...and until it is back
+#define STRIKE_REACH  26  // pixels
+#define SLAB          100 // strikes are measured in hundredths of a slab
+#define SMASH_BAR     160 // slabs that fill the bar at the top
+#define NEEDLE_MAX    28  // pixels to each side of the middle
+#define NEEDLE_PERFECT 4
+#define NEEDLE_GOOD   13
+
+// Snow Descent, which shares the rows and the obstacles of the relay
+#define SNOW_GOAL     7000
+#define SNOW_BOOST    42
+#define GATE_X        10  // from where an obstacle begins to its middle
+
 #define LANE_TOP      46
 #define LANE_HEIGHT   38
 #define RUNNER_X      72  // screen x of the runner's centre
@@ -113,9 +143,9 @@
 #define BAR_LEFT      62
 #define BAR_WIDTH     168
 
-enum { TAG_HURDLE = 0x5400, TAG_BUTTON, TAG_POINTER, TAG_PLACE, TAG_MARKER, TAG_WIND, TAG_SHADOW, TAG_SPARK, TAG_FINISH, TAG_OBSTACLE, TAG_STRIP, TAG_ENERGY, TAG_COUNTDOWN, TAG_OBJECTS, TAG_OBSTACLE_PAL };
+enum { TAG_HURDLE = 0x5400, TAG_BUTTON, TAG_POINTER, TAG_PLACE, TAG_MARKER, TAG_WIND, TAG_SHADOW, TAG_SPARK, TAG_FINISH, TAG_OBSTACLE, TAG_STRIP, TAG_ENERGY, TAG_COUNTDOWN, TAG_OBJECTS, TAG_OBSTACLE_PAL, TAG_SLABS, TAG_DEBRIS, TAG_GAUGE, TAG_SNOW };
 enum { WIN_CLOCK, WIN_PANEL, WIN_TEAM, WIN_COUNT };
-enum { OBSTACLE_NONE, OBSTACLE_ROCK, OBSTACLE_MUD };
+enum { OBSTACLE_NONE, OBSTACLE_ROCK, OBSTACLE_MUD, OBSTACLE_GATE, OBSTACLE_MOUND };
 enum { PERFORMANCE_SPEED, PERFORMANCE_POWER, PERFORMANCE_SKILL, PERFORMANCE_STAMINA, PERFORMANCE_JUMP, PERFORMANCE_COUNT };
 enum { STATE_FADE_IN, STATE_CHOOSE, STATE_READY, STATE_COUNTDOWN, STATE_RACE, STATE_WAIT_RIVALS, STATE_RESULTS, STATE_FADE_OUT };
 
@@ -158,6 +188,20 @@ struct Team
     u8 aiRelay;      // and pixels into the strip at which they change
 };
 
+struct Smasher
+{
+    s32 broken;      // in hundredths of a slab
+    s16 needle;      // from the middle, in FP
+    s16 aiAim;       // rivals: where they want the needle, in FP
+    u16 energy;
+    bool8 leftwards; // where the needle goes
+    u8 strike;       // frames since the strike began, 0 if there is none
+    u16 power;       // of that strike
+    bool8 perfect;
+    bool8 bad;
+    s8 aiForm;       // rivals: the day they have, over how often they strike in the middle
+};
+
 struct Race
 {
     struct Runner runners[RUNNERS];
@@ -168,6 +212,7 @@ struct Race
     u8 obstacles[MAX_OBSTACLES][2]; // by row
     u8 broken[MAX_OBSTACLES];       // one bit per lane
     struct Team teams[RUNNERS];
+    struct Smasher smashers[RUNNERS];
     u16 goal;
     u8 event;
     u8 jumps;                // or obstacles
@@ -199,6 +244,10 @@ struct Race
     u8 stripSprites[RUNNERS];
     u8 iconSprites[TEAM_SIZE];
     u8 energySprites[TEAM_SIZE + 1];   // the last one goes in the player's lane
+    u8 slabSprites[RUNNERS][2];        // the pile that is left behind and the one that comes
+    u8 debrisSprites[RUNNERS];
+    u8 gaugeSprite;
+    u8 needleSprite;
     u8 markerSprites[RUNNERS];
     u8 buttonSprite;
     u8 pointerSprite;
@@ -219,6 +268,24 @@ static const u16 sTrack_Tilemap[] = INCBIN_U16("graphics/pokeathlon/track.bin");
 static const u32 sRelayTrack_Gfx[] = INCGFX_U32("graphics/pokeathlon/relay_track.png", ".4bpp.smol");
 static const u16 sRelayTrack_Pal[] = INCGFX_U16("graphics/pokeathlon/relay_track.png", ".gbapal");
 static const u16 sRelayTrack_Tilemap[] = INCBIN_U16("graphics/pokeathlon/relay_track.bin");
+static const u32 sSmashTrack_Gfx[] = INCGFX_U32("graphics/pokeathlon/smash_track.png", ".4bpp.smol");
+static const u16 sSmashTrack_Pal[] = INCGFX_U16("graphics/pokeathlon/smash_track.png", ".gbapal");
+static const u16 sSmashTrack_Tilemap[] = INCBIN_U16("graphics/pokeathlon/smash_track.bin");
+static const u32 sSnowTrack_Gfx[] = INCGFX_U32("graphics/pokeathlon/snow_track.png", ".4bpp.smol");
+static const u16 sSnowTrack_Pal[] = INCGFX_U16("graphics/pokeathlon/snow_track.png", ".gbapal");
+static const u16 sSnowTrack_Tilemap[] = INCBIN_U16("graphics/pokeathlon/snow_track.bin");
+static const struct
+{
+    const u32 *gfx;
+    const u16 *tilemap;
+    const u16 *palette;
+} sTracks[] =
+{
+    [POKEATHLON_HURDLE_DASH] = {sTrack_Gfx, sTrack_Tilemap, sTrack_Pal},
+    [POKEATHLON_RELAY_RUN] = {sRelayTrack_Gfx, sRelayTrack_Tilemap, sRelayTrack_Pal},
+    [POKEATHLON_BLOCK_SMASH] = {sSmashTrack_Gfx, sSmashTrack_Tilemap, sSmashTrack_Pal},
+    [POKEATHLON_SNOW_DESCENT] = {sSnowTrack_Gfx, sSnowTrack_Tilemap, sSnowTrack_Pal},
+};
 static const u32 sHurdle_Gfx[] = INCGFX_U32("graphics/pokeathlon/hurdle.png", ".4bpp.smol");
 static const u32 sButton_Gfx[] = INCGFX_U32("graphics/pokeathlon/button.png", ".4bpp.smol");
 static const u32 sPointer_Gfx[] = INCGFX_U32("graphics/pokeathlon/pointer.png", ".4bpp.smol");
@@ -232,6 +299,12 @@ static const u32 sObstacles_Gfx[] = INCGFX_U32("graphics/pokeathlon/obstacles.pn
 static const u16 sObstacles_Pal[] = INCGFX_U16("graphics/pokeathlon/obstacles.png", ".gbapal");
 static const u32 sStrip_Gfx[] = INCGFX_U32("graphics/pokeathlon/strip.png", ".4bpp.smol");
 static const u32 sEnergy_Gfx[] = INCGFX_U32("graphics/pokeathlon/energy.png", ".4bpp.smol");
+static const u32 sSlabs_Gfx[] = INCGFX_U32("graphics/pokeathlon/slabs.png", ".4bpp.smol");
+static const u16 sSlabs_Pal[] = INCGFX_U16("graphics/pokeathlon/slabs.png", ".gbapal");
+static const u32 sDebris_Gfx[] = INCGFX_U32("graphics/pokeathlon/debris.png", ".4bpp.smol");
+static const u32 sGauge_Gfx[] = INCGFX_U32("graphics/pokeathlon/gauge.png", ".4bpp.smol");
+static const u32 sSnow_Gfx[] = INCGFX_U32("graphics/pokeathlon/snow_obstacles.png", ".4bpp.smol");
+static const u16 sSnow_Pal[] = INCGFX_U16("graphics/pokeathlon/snow_obstacles.png", ".gbapal");
 static const u16 sObjects_Pal[] = INCGFX_U16("graphics/pokeathlon/hurdle.png", ".gbapal");
 
 static const u16 sText_Pal[16] = {RGB(6, 7, 11), RGB(6, 7, 11), RGB(31, 31, 31), RGB(2, 2, 5), RGB(31, 26, 9), RGB(12, 15, 20), RGB(12, 28, 14), RGB(31, 11, 11), RGB(13, 19, 31), RGB(13, 26, 13)};
@@ -252,6 +325,7 @@ static const u8 *const sText_Stats[PERFORMANCE_COUNT] =
     [PERFORMANCE_JUMP] = sText_Jump,
 };
 static const u8 sText_Choose[] = _("Who will run?");
+static const u8 sText_ChooseSmasher[] = _("Who will compete?");
 static const u8 sText_ChooseTeam[] = _("Choose runner no. {STR_VAR_1}");
 static const u8 sText_Ready[] = _("Your team is ready!");
 static const u8 sText_Start[] = _("Start the race!");
@@ -267,6 +341,11 @@ static const u8 sText_Crashes[] = _("Hurdles hit: {STR_VAR_1}");
 static const u8 sText_Perfects[] = _("Perfect jumps: {STR_VAR_1}");
 static const u8 sText_RocksHit[] = _("Rocks hit: {STR_VAR_1}");
 static const u8 sText_GoodRelays[] = _("Perfect changes: {STR_VAR_1}");
+static const u8 sText_PerfectStrikes[] = _("Perfect strikes: {STR_VAR_1}");
+static const u8 sText_BadStrikes[] = _("Bad strikes: {STR_VAR_1}");
+static const u8 sText_GatesPassed[] = _("Gates passed: {STR_VAR_1}");
+static const u8 sText_Mistakes[] = _("Mistakes: {STR_VAR_1}");
+static const u8 sText_Slabs[] = _("{STR_VAR_1} slabs");
 static const u8 sText_TeamYou[] = _("Your team");
 static const u8 sText_TeamBlue[] = _("Blue team");
 static const u8 sText_TeamGreen[] = _("Green team");
@@ -321,6 +400,47 @@ static const struct
     {155, 20, 45, 84, 78, 66},
 };
 
+// Block Smash: how fast the needle goes, in FP, and how often a rival strikes right in the middle
+// or far from it, out of 100.
+static const struct
+{
+    u16 needle;
+    u8 perfect;
+    u8 bad;
+    enum Species species[8];
+} sSmashLevels[] =
+{
+    {300, 20, 16, {SPECIES_BIDOOF, SPECIES_MACHOP, SPECIES_CROAGUNK, SPECIES_SHINX, SPECIES_GEODUDE, SPECIES_CHIMCHAR, SPECIES_TURTWIG, SPECIES_SHIELDON}},
+    {360, 36, 9, {SPECIES_BIBAREL, SPECIES_MACHOKE, SPECIES_CRANIDOS, SPECIES_LUXIO, SPECIES_GRAVELER, SPECIES_MONFERNO, SPECIES_GROTLE, SPECIES_GIBLE}},
+    {420, 52, 5, {SPECIES_RAMPARDOS, SPECIES_MACHAMP, SPECIES_TOXICROAK, SPECIES_LUXRAY, SPECIES_LUCARIO, SPECIES_INFERNAPE, SPECIES_TORTERRA, SPECIES_GALLADE}},
+};
+
+// Snow Descent: pixels between obstacles, how many of them are mounds, how often a rival goes to
+// the gate in the other row, and how it jumps, out of 100.
+static const struct
+{
+    u8 gap;
+    u8 mounds;
+    u8 follow;
+    u8 perfect;
+    u8 fall;
+    enum Species species[8];
+} sSnowLevels[] =
+{
+    {200, 25, 62, 30, 28, {SPECIES_SWINUB, SPECIES_SNOVER, SPECIES_PIPLUP, SPECIES_BUIZEL, SPECIES_PACHIRISU, SPECIES_BUNEARY, SPECIES_SHINX, SPECIES_SNORUNT}},
+    {160, 32, 78, 50, 15, {SPECIES_SNEASEL, SPECIES_PRINPLUP, SPECIES_FLOATZEL, SPECIES_PILOSWINE, SPECIES_EEVEE, SPECIES_LUXIO, SPECIES_SEALEO, SPECIES_MONFERNO}},
+    {130, 38, 90, 70, 7, {SPECIES_WEAVILE, SPECIES_GLACEON, SPECIES_FROSLASS, SPECIES_ABOMASNOW, SPECIES_MAMOSWINE, SPECIES_EMPOLEON, SPECIES_LOPUNNY, SPECIES_GARCHOMP}},
+};
+
+// What counts in each one, in the order in which the panel shows it.
+static const u8 sEventStats[][3] =
+{
+    [POKEATHLON_HURDLE_DASH] = {PERFORMANCE_SPEED, PERFORMANCE_JUMP, PERFORMANCE_SKILL},
+    [POKEATHLON_RELAY_RUN] = {PERFORMANCE_SPEED, PERFORMANCE_STAMINA, PERFORMANCE_POWER},
+    [POKEATHLON_BLOCK_SMASH] = {PERFORMANCE_POWER, PERFORMANCE_SKILL, PERFORMANCE_STAMINA},
+    [POKEATHLON_SNOW_DESCENT] = {PERFORMANCE_SPEED, PERFORMANCE_JUMP, PERFORMANCE_SKILL},
+};
+
 static const u16 sStakes[] = {0, 500, 1000, 2000, 5000, 10000};
 
 // How much each star counts towards winning, from thousands of simulated races of rivals. The
@@ -338,6 +458,18 @@ static const u8 sOddsPoints[][ARRAY_COUNT(sLevels)][PERFORMANCE_COUNT] =
         {[PERFORMANCE_SPEED] = 8, [PERFORMANCE_STAMINA] = 8, [PERFORMANCE_POWER] = 2},
         {[PERFORMANCE_SPEED] = 7, [PERFORMANCE_STAMINA] = 8},
         {[PERFORMANCE_SPEED] = 10, [PERFORMANCE_STAMINA] = 6, [PERFORMANCE_POWER] = 1},
+    },
+    [POKEATHLON_BLOCK_SMASH] =
+    {
+        {[PERFORMANCE_POWER] = 17, [PERFORMANCE_SKILL] = 13, [PERFORMANCE_STAMINA] = 12},
+        {[PERFORMANCE_POWER] = 16, [PERFORMANCE_SKILL] = 16, [PERFORMANCE_STAMINA] = 17},
+        {[PERFORMANCE_POWER] = 18, [PERFORMANCE_SKILL] = 15, [PERFORMANCE_STAMINA] = 18},
+    },
+    [POKEATHLON_SNOW_DESCENT] =
+    {
+        {[PERFORMANCE_SPEED] = 12, [PERFORMANCE_SKILL] = 12, [PERFORMANCE_JUMP] = 2},
+        {[PERFORMANCE_SPEED] = 14, [PERFORMANCE_SKILL] = 6, [PERFORMANCE_JUMP] = 7},
+        {[PERFORMANCE_SPEED] = 15, [PERFORMANCE_SKILL] = 5, [PERFORMANCE_JUMP] = 12},
     },
 };
 
@@ -378,8 +510,30 @@ static const struct CompressedSpriteSheet sRelaySheets[] =
     {sStrip_Gfx, 0x400, TAG_STRIP},
     {sEnergy_Gfx, (ENERGY_LEVELS + 1) * 0x80, TAG_ENERGY},
 };
+static const struct CompressedSpriteSheet sSmashSheets[] =
+{
+    {sSlabs_Gfx, (PILE_SLABS + 1) * 0x200, TAG_SLABS},
+    {sDebris_Gfx, 3 * 0x200, TAG_DEBRIS},
+    {sGauge_Gfx, 0x400, TAG_GAUGE},
+    {sEnergy_Gfx, (ENERGY_LEVELS + 1) * 0x80, TAG_ENERGY},
+};
+static const struct CompressedSpriteSheet sSnowSheets[] =
+{
+    {sSnow_Gfx, 5 * 0x200, TAG_SNOW},
+};
+static const struct
+{
+    const struct CompressedSpriteSheet *sheets;
+    u8 count;
+    const u16 *palette;
+} sEventSheets[] =
+{
+    [POKEATHLON_HURDLE_DASH] = {sHurdleSheets, ARRAY_COUNT(sHurdleSheets)},
+    [POKEATHLON_RELAY_RUN] = {sRelaySheets, ARRAY_COUNT(sRelaySheets), sObstacles_Pal},
+    [POKEATHLON_BLOCK_SMASH] = {sSmashSheets, ARRAY_COUNT(sSmashSheets), sSlabs_Pal},
+    [POKEATHLON_SNOW_DESCENT] = {sSnowSheets, ARRAY_COUNT(sSnowSheets), sSnow_Pal},
+};
 static const struct SpritePalette sSpritePalette = {sObjects_Pal, TAG_OBJECTS};
-static const struct SpritePalette sObstaclePalette = {sObstacles_Pal, TAG_OBSTACLE_PAL};
 
 static const struct OamData sOam_32x32 = {.shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32), .priority = 2};
 static const struct OamData sOam_64x32 = {.shape = SPRITE_SHAPE(64x32), .size = SPRITE_SIZE(64x32), .priority = 2};
@@ -407,6 +561,10 @@ FRAME_ANIM(sAnim_Tile36, 36);
 FRAME_ANIM(sAnim_Tile40, 40);
 FRAME_ANIM(sAnim_Tile44, 44);
 FRAME_ANIM(sAnim_Tile48, 48);
+FRAME_ANIM(sAnim_Tile64, 64);
+FRAME_ANIM(sAnim_Tile80, 80);
+FRAME_ANIM(sAnim_Tile96, 96);
+static const union AnimCmd sAnim_Debris[] = {ANIMCMD_FRAME(0, 4), ANIMCMD_FRAME(16, 5), ANIMCMD_FRAME(32, 6), ANIMCMD_END};
 static const union AnimCmd sAnim_KnockDown[] = {ANIMCMD_FRAME(16, 5), ANIMCMD_FRAME(32, 1), ANIMCMD_END};
 static const union AnimCmd sAnim_Spark[] = {ANIMCMD_FRAME(0, 4), ANIMCMD_FRAME(4, 5), ANIMCMD_FRAME(8, 5), ANIMCMD_END};
 static const union AnimCmd *const sAnims_Single[] = {sAnim_Tile0};
@@ -428,6 +586,14 @@ static const union AnimCmd *const sAnims_Energy[ENERGY_LEVELS + 1] =
     sAnim_Tile28, sAnim_Tile32, sAnim_Tile36, sAnim_Tile40, sAnim_Tile44, sAnim_Tile48,
 };
 
+static const union AnimCmd *const sAnims_Slabs[PILE_SLABS + 1] = // by how many are left
+{
+    sAnim_Tile0, sAnim_Tile16, sAnim_Tile32, sAnim_Tile48, sAnim_Tile64, sAnim_Tile80, sAnim_Tile96,
+};
+static const union AnimCmd *const sAnims_Debris[] = {sAnim_Debris};
+enum { SNOW_FLAG_BACK, SNOW_FLAG_FRONT, SNOW_MOUND, SNOW_DOWN_BACK, SNOW_DOWN_FRONT };
+static const union AnimCmd *const sAnims_Snow[] = {sAnim_Tile0, sAnim_Tile16, sAnim_Tile32, sAnim_Tile48, sAnim_Tile64};
+
 #define OBJECT_TEMPLATE(name, tag, oamData, animTable) OBJECT_TEMPLATE_PAL(name, tag, TAG_OBJECTS, oamData, animTable)
 #define OBJECT_TEMPLATE_PAL(name, tag, palette, oamData, animTable) \
     static const struct SpriteTemplate name = {.tileTag = tag, .paletteTag = palette, .oam = &oamData, \
@@ -444,12 +610,30 @@ OBJECT_TEMPLATE(sFinishTemplate, TAG_FINISH, sOam_16x32, sAnims_Single);
 OBJECT_TEMPLATE_PAL(sObstacleTemplate, TAG_OBSTACLE, TAG_OBSTACLE_PAL, sOam_32x32, sAnims_Obstacle);
 OBJECT_TEMPLATE(sStripTemplate, TAG_STRIP, sOam_64x32, sAnims_Single);
 OBJECT_TEMPLATE(sEnergyTemplate, TAG_ENERGY, sOam_Energy, sAnims_Energy);
+OBJECT_TEMPLATE_PAL(sSlabsTemplate, TAG_SLABS, TAG_OBSTACLE_PAL, sOam_32x32, sAnims_Slabs);
+OBJECT_TEMPLATE_PAL(sDebrisTemplate, TAG_DEBRIS, TAG_OBSTACLE_PAL, sOam_32x32, sAnims_Debris);
+OBJECT_TEMPLATE(sGaugeTemplate, TAG_GAUGE, sOam_64x32, sAnims_Single);
+OBJECT_TEMPLATE_PAL(sSnowTemplate, TAG_SNOW, TAG_OBSTACLE_PAL, sOam_32x32, sAnims_Snow);
 
 // Entry
 
 static bool32 IsRival(u32 i)
 {
     return i != PLAYER || sRace->watching;
+}
+
+// Which rivals each race has.
+static enum Species GetRivalSpecies(u32 event, u32 level, u32 i)
+{
+    switch (event)
+    {
+    case POKEATHLON_BLOCK_SMASH:
+        return sSmashLevels[level].species[i];
+    case POKEATHLON_SNOW_DESCENT:
+        return sSnowLevels[level].species[i];
+    default:
+        return sLevels[level].species[i];
+    }
 }
 
 static bool32 CanRun(struct Pokemon *mon)
@@ -470,6 +654,7 @@ void Pokeathlon_ScrCountRunners(struct ScriptContext *ctx)
         gSpecialVar_Result += CanRun(&gParties[B_TRAINER_PLAYER][i]);
 }
 
+// In: VAR_0x8006 = one of the races that are held there.
 // Picks who runs on the track by the stands and who cheers there, all different.
 void Pokeathlon_ScrPickStandsMons(struct ScriptContext *ctx)
 {
@@ -478,7 +663,7 @@ void Pokeathlon_ScrPickStandsMons(struct ScriptContext *ctx)
 
     for (u32 i = 0; i < 4; i++)
     {
-        VarSet(VAR_OBJ_GFX_ID_0 + i, sLevels[pick / ARRAY_COUNT(sLevels[0].species)].species[pick % ARRAY_COUNT(sLevels[0].species)] | OBJ_EVENT_MON);
+        VarSet(VAR_OBJ_GFX_ID_0 + i, GetRivalSpecies(gSpecialVar_0x8006, pick / ARRAY_COUNT(sLevels[0].species), pick % ARRAY_COUNT(sLevels[0].species)) | OBJ_EVENT_MON);
         pick = (pick + stride) % count;
     }
 }
@@ -624,7 +809,7 @@ static void Accelerate(struct Runner *runner, s32 target, s32 accel)
 
 static bool32 CheckFinish(struct Runner *runner)
 {
-    if (runner->pos < sRace->goal * FP && sRace->frame < MAX_FRAMES)
+    if (sRace->event == POKEATHLON_BLOCK_SMASH ? sRace->frame < SMASH_FRAMES : (runner->pos < sRace->goal * FP && sRace->frame < MAX_FRAMES))
         return FALSE;
     runner->finishFrame = sRace->frame;
     return TRUE;
@@ -888,6 +1073,273 @@ static void ThinkRelayRival(u32 i)
     }
 }
 
+// Block Smash
+
+static u32 GetSlabs(u32 i)
+{
+    return sRace->smashers[i].broken / SLAB;
+}
+
+// Where the pile that comes now is. They run there as soon as the one before is gone.
+static s32 GetPileX(u32 i)
+{
+    return GetSlabs(i) / PILE_SLABS * PILE_GAP;
+}
+
+static bool32 IsAtPile(u32 i)
+{
+    return sRace->runners[i].pos >= GetPileX(i) * FP;
+}
+
+// It starts near one end, not always at the same spot, so the rhythm alone is not enough.
+static void ResetNeedle(u32 i)
+{
+    struct Smasher *smasher = &sRace->smashers[i];
+    u32 roll = Random();
+
+    smasher->needle = (NEEDLE_MAX - roll % 10) * FP;
+    smasher->leftwards = (roll >> 8) & 1;
+    if (!smasher->leftwards)
+        smasher->needle = -smasher->needle;
+    if (!IsRival(i))
+        return;
+
+    roll = Random() % 100;
+    if ((s32)roll < sSmashLevels[sRace->level].perfect + smasher->aiForm + sRace->runners[i].stats[PERFORMANCE_SKILL] * 4)
+        smasher->aiAim = Random() % (NEEDLE_PERFECT * FP);
+    else if (roll >= 100u - sSmashLevels[sRace->level].bad)
+        smasher->aiAim = (NEEDLE_GOOD + 1) * FP + Random() % (3 * FP);
+    else
+        smasher->aiAim = (NEEDLE_PERFECT + 1) * FP + Random() % ((NEEDLE_GOOD - NEEDLE_PERFECT - 1) * FP);
+    if (Random() % 2)
+        smasher->aiAim = -smasher->aiAim;
+}
+
+static bool32 TryStrike(u32 i)
+{
+    struct Runner *runner = &sRace->runners[i];
+    struct Smasher *smasher = &sRace->smashers[i];
+    u32 off = abs(smasher->needle), tiring = 340 - runner->stats[PERFORMANCE_STAMINA] * 35;
+    u32 power;
+
+    if (smasher->strike || runner->stun || runner->finishFrame || !IsAtPile(i))
+        return FALSE;
+    // Skill makes the middle up to half again as wide.
+    smasher->perfect = off <= NEEDLE_PERFECT * FP + runner->stats[PERFORMANCE_SKILL] * (NEEDLE_PERFECT * FP / 10);
+    smasher->bad = off > NEEDLE_GOOD * FP;
+    if (smasher->perfect)
+    {
+        power = 290 + runner->boost * 15;
+        runner->boost = min(MAX_BOOST, runner->boost + 1);
+        runner->perfects++;
+    }
+    else if (!smasher->bad)
+    {
+        power = 180;
+        runner->boost = 0;
+    }
+    else
+    {
+        power = 70;
+        tiring *= 2;
+        runner->boost = 0;
+        runner->crashes++;
+    }
+    power = power * (100 + runner->stats[PERFORMANCE_POWER] * 5) / 100;
+    // With less than half of its energy it hits softer and softer, down to six tenths.
+    if (smasher->energy < MAX_ENERGY / 2)
+        power = power * (60 + 40 * smasher->energy / (MAX_ENERGY / 2)) / 100;
+    smasher->energy -= min(smasher->energy, tiring);
+    smasher->power = power;
+    smasher->strike = 1;
+    return TRUE;
+}
+
+static u32 StepSmasher(u32 i)
+{
+    struct Runner *runner = &sRace->runners[i];
+    struct Smasher *smasher = &sRace->smashers[i];
+    s32 speed = sSmashLevels[sRace->level].needle;
+
+    if (runner->stun)
+    {
+        runner->stun--;
+    }
+    else if (smasher->strike)
+    {
+        smasher->strike++;
+        if (smasher->strike == STRIKE_HIT)
+        {
+            smasher->broken += smasher->power;
+            return smasher->bad ? STEP_CRASH : smasher->perfect ? STEP_PERFECT : STEP_CLEAR;
+        }
+        if (smasher->strike >= STRIKE_FRAMES)
+        {
+            if (smasher->bad)
+                runner->stun = STUN_FRAMES / 2;
+            smasher->strike = 0;
+            ResetNeedle(i);
+        }
+    }
+    else if (!IsAtPile(i))
+    {
+        runner->pos = min(GetPileX(i) * FP, runner->pos + PILE_GAP * FP / PILE_RUN);
+    }
+    else
+    {
+        smasher->needle += smasher->leftwards ? -speed : speed;
+        if (abs(smasher->needle) >= NEEDLE_MAX * FP)
+        {
+            smasher->needle = smasher->needle < 0 ? -NEEDLE_MAX * FP : NEEDLE_MAX * FP;
+            smasher->leftwards = smasher->needle > 0;
+        }
+    }
+    return STEP_NOTHING;
+}
+
+// It strikes on the first frame past the spot it wants.
+static void ThinkSmashRival(u32 i)
+{
+    const struct Smasher *smasher = &sRace->smashers[i];
+
+    if (smasher->leftwards ? smasher->needle <= smasher->aiAim : smasher->needle >= smasher->aiAim)
+        TryStrike(i);
+}
+
+// Snow Descent
+
+static u32 StepSkier(u32 i)
+{
+    struct Runner *runner = &sRace->runners[i];
+    struct Team *team = &sRace->teams[i];
+    s32 speed = FP * 245 / 100 + runner->stats[PERFORMANCE_SPEED] * 11 + runner->boost * SNOW_BOOST;
+    u32 result = STEP_NOTHING;
+
+    if (team->boostTimer)
+        speed += RELAY_BOOST;
+    if (runner->stun)
+        speed = FP * 3 / 4;
+    else if (team->handover)
+        speed = speed * 6 / 10;
+    Accelerate(runner, speed, 5 + runner->stats[PERFORMANCE_SKILL] * 2);
+
+    if (runner->jump < sRace->jumps && runner->pos / FP >= sRace->obstacleX[runner->jump])
+    {
+        const u8 *rows = sRace->obstacles[runner->jump];
+
+        if (rows[0] == OBSTACLE_MOUND)
+        {
+            if (!ClearsHurdle(runner))
+            {
+                Crash(runner);
+                team->boostTimer = 0;
+                result = STEP_CRASH;
+            }
+            else if (runner->airAge <= PERFECT_AGE)
+            {
+                team->boostTimer = 24 + runner->stats[PERFORMANCE_JUMP] * 24;
+                result = STEP_PERFECT;
+            }
+        }
+        else if (rows[GetRow(team)] == OBSTACLE_GATE)
+        {
+            runner->boost = min(MAX_BOOST, runner->boost + 1);
+            runner->perfects++;
+            result = STEP_CLEAR;
+        }
+        else
+        {
+            sRace->broken[runner->jump] |= 1 << runner->lane;
+            runner->boost = 0;
+            runner->crashes++;
+            team->handover = 48 - runner->stats[PERFORMANCE_SKILL] * 5;
+            result = STEP_CRASH;
+        }
+        runner->jump++;
+    }
+
+    if (runner->stun)
+        runner->stun--;
+    if (runner->airTotal && ++runner->airAge >= runner->airTotal)
+        runner->airTotal = 0;
+    if (team->rowTimer)
+        team->rowTimer--;
+    if (team->boostTimer)
+        team->boostTimer--;
+    if (team->handover)
+        team->handover--;
+    return result;
+}
+
+// Always as long, so that there is time to reach the next gate.
+static bool32 TrySnowJump(struct Runner *runner)
+{
+    if (!TryJump(runner))
+        return FALSE;
+    runner->airTotal = RELAY_JUMP;
+    return TRUE;
+}
+
+static void PlanSnowRival(u32 i)
+{
+    const struct Runner *runner = &sRace->runners[i];
+    struct Team *team = &sRace->teams[i];
+    const u8 *rows = sRace->obstacles[runner->jump];
+    u32 roll = Random() % 100;
+
+    team->aiRow = team->row;
+    team->aiLead = 30 + Random() % 60;
+    team->aiJump = 0;
+    if (rows[0] == OBSTACLE_MOUND)
+    {
+        // In frames. Whoever falls does not even jump.
+        if (roll < sSnowLevels[sRace->level].perfect)
+            team->aiJump = 4 + Random() % 6;
+        else if (roll < 100u - sSnowLevels[sRace->level].fall)
+            team->aiJump = 13 + Random() % 7;
+    }
+    else if (roll < sSnowLevels[sRace->level].follow)
+    {
+        team->aiRow = rows[0] == OBSTACLE_GATE ? 0 : 1;
+    }
+}
+
+static void ThinkSnowRival(u32 i)
+{
+    struct Runner *runner = &sRace->runners[i];
+    struct Team *team = &sRace->teams[i];
+    s32 x;
+
+    if (runner->jump >= sRace->jumps)
+        return;
+    x = sRace->obstacleX[runner->jump];
+    if (x - runner->pos / FP <= team->aiLead && !runner->airTotal)
+        MoveToRow(team, team->aiRow);
+    if (team->aiJump && runner->pos + runner->speed * team->aiJump >= x * FP && TrySnowJump(runner))
+        team->aiJump = 0;
+}
+
+static void PlaceSnow(void)
+{
+    u32 gap = sSnowLevels[sRace->level].gap, x = FIRST_OBSTACLE;
+    bool32 mound = TRUE; // the first one is always a gate
+
+    sRace->goal = SNOW_GOAL;
+    while (sRace->jumps < MAX_OBSTACLES && x <= SNOW_GOAL - LAST_STRETCH)
+    {
+        u8 *rows = sRace->obstacles[sRace->jumps];
+
+        // Never two mounds in a row.
+        mound = !mound && Random() % 100 < sSnowLevels[sRace->level].mounds;
+        if (mound)
+            rows[0] = rows[1] = OBSTACLE_MOUND;
+        else
+            rows[Random() % 2] = OBSTACLE_GATE;
+        sRace->obstacleX[sRace->jumps++] = x;
+        x += gap + Random() % (gap / 4) + (mound ? 30 : 0);
+    }
+}
+
 static u32 StepRunner(u32 i)
 {
     struct Runner *runner = &sRace->runners[i];
@@ -899,8 +1351,25 @@ static u32 StepRunner(u32 i)
         runner->airTotal = 0;
         return STEP_NOTHING;
     }
-    result = sRace->event == POKEATHLON_RELAY_RUN ? StepRelayRunner(i) : StepHurdler(runner);
-    return CheckFinish(runner) ? STEP_FINISH : result;
+    switch (sRace->event)
+    {
+    case POKEATHLON_RELAY_RUN:
+        result = StepRelayRunner(i);
+        break;
+    case POKEATHLON_BLOCK_SMASH:
+        result = StepSmasher(i);
+        break;
+    case POKEATHLON_SNOW_DESCENT:
+        result = StepSkier(i);
+        break;
+    default:
+        result = StepHurdler(runner);
+        break;
+    }
+    if (!CheckFinish(runner))
+        return result;
+    sRace->smashers[i].strike = 0; // a strike that has not landed does not count
+    return STEP_FINISH;
 }
 
 static void ShowSpark(void)
@@ -918,8 +1387,17 @@ static void PlayStep(u32 result, bool32 justAtMaxBoost)
     switch (result)
     {
     case STEP_PERFECT:
-        PlaySE(justAtMaxBoost ? SE_SUCCESS : SE_PIN);
+        if (sRace->event == POKEATHLON_BLOCK_SMASH)
+            PlaySE(SE_M_BRICK_BREAK);
+        else
+            PlaySE(justAtMaxBoost ? SE_SUCCESS : SE_PIN);
         ShowSpark();
+        break;
+    case STEP_CLEAR:
+        if (sRace->event == POKEATHLON_BLOCK_SMASH)
+            PlaySE(SE_M_ROCK_THROW);
+        else if (sRace->event == POKEATHLON_SNOW_DESCENT)
+            PlaySE(justAtMaxBoost ? SE_SUCCESS : SE_PIN);
         break;
     case STEP_CRASH:
         PlaySE(SE_WALL_HIT);
@@ -949,10 +1427,16 @@ static void StepRivals(void)
         if (!IsRival(i))
             continue;
 
-        if (sRace->event == POKEATHLON_RELAY_RUN)
+        if (sRace->event != POKEATHLON_HURDLE_DASH)
         {
-            if (!runner->finishFrame)
+            if (runner->finishFrame)
+                ; // it just runs on
+            else if (sRace->event == POKEATHLON_RELAY_RUN)
                 ThinkRelayRival(i);
+            else if (sRace->event == POKEATHLON_BLOCK_SMASH)
+                ThinkSmashRival(i);
+            else
+                ThinkSnowRival(i);
         }
         else if (runner->aiLead && jump < sRace->jumps
          && runner->pos + runner->speed * runner->aiLead >= sRace->hurdleX[jump] * FP
@@ -965,8 +1449,10 @@ static void StepRivals(void)
             continue;
         if (sRace->event == POKEATHLON_HURDLE_DASH)
             PlanRivalJump(runner);
-        else if (runner->jump < sRace->jumps)
+        else if (runner->jump < sRace->jumps && sRace->event == POKEATHLON_RELAY_RUN)
             PlanRivalRow(i);
+        else if (runner->jump < sRace->jumps)
+            PlanSnowRival(i);
     }
 }
 
@@ -1019,10 +1505,21 @@ static void SetUpRunners(void)
     u32 lane = Random() % RUNNERS, step = 1 + Random() % 2;
     u32 species = Random() % ARRAY_COUNT(sLevels[0].species), stride = 1 + 2 * (Random() % 4);
 
-    if (sRace->event == POKEATHLON_RELAY_RUN)
+    switch (sRace->event)
+    {
+    case POKEATHLON_RELAY_RUN:
         PlaceObstacles();
-    else
+        break;
+    case POKEATHLON_BLOCK_SMASH:
+        sRace->goal = 0xFFFF; // there is no line to cross
+        break;
+    case POKEATHLON_SNOW_DESCENT:
+        PlaceSnow();
+        break;
+    default:
         PlaceHurdles();
+        break;
+    }
     for (u32 i = 0; i < RUNNERS; i++)
     {
         struct Runner *runner = &sRace->runners[i];
@@ -1037,22 +1534,30 @@ static void SetUpRunners(void)
             // An odd stride goes through the eight, so nobody runs twice, or just one with three teams.
             if (IsRival(i))
             {
-                team->species[member] = sLevels[sRace->level].species[species];
+                team->species[member] = GetRivalSpecies(sRace->event, sRace->level, species);
                 GetStats(team->stats[member], team->species[member], NULL);
             }
             species = (species + stride) % ARRAY_COUNT(sLevels[0].species);
         }
+        sRace->smashers[i].energy = MAX_ENERGY;
+        sRace->smashers[i].aiForm = Random() % 31 - 15;
+        if (IsRival(i))
+            SendOutRunner(i);
+        ResetNeedle(i);
         if (!IsRival(i))
             continue;
-        SendOutRunner(i);
-        if (sRace->event == POKEATHLON_RELAY_RUN)
+        switch (sRace->event)
         {
+        case POKEATHLON_RELAY_RUN:
             PlanRivalRow(i);
             PlanRivalRelay(team);
-        }
-        else
-        {
+            break;
+        case POKEATHLON_SNOW_DESCENT:
+            PlanSnowRival(i);
+            break;
+        case POKEATHLON_HURDLE_DASH:
             PlanRivalJump(runner);
+            break;
         }
     }
 }
@@ -1061,6 +1566,8 @@ static bool32 IsAhead(u32 a, u32 b)
 {
     const struct Runner *first = &sRace->runners[a], *second = &sRace->runners[b];
 
+    if (sRace->event == POKEATHLON_BLOCK_SMASH && sRace->smashers[a].broken != sRace->smashers[b].broken)
+        return sRace->smashers[a].broken > sRace->smashers[b].broken;
     if (first->finishFrame != second->finishFrame)
         return second->finishFrame == 0 || (first->finishFrame != 0 && first->finishFrame < second->finishFrame);
     if (first->finishFrame == 0 && first->pos != second->pos)
@@ -1139,7 +1646,11 @@ static void PrintRight(u32 window, u32 font, u32 right, u32 y, const u8 *color, 
 static void DrawClock(void)
 {
     FillWindowPixelBuffer(WIN_CLOCK, PIXEL_FILL(1));
-    BufferSeconds(gStringVar4, sRace->frame);
+    // Block Smash is against the clock.
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        BufferSeconds(gStringVar4, SMASH_FRAMES - min(SMASH_FRAMES, sRace->frame));
+    else
+        BufferSeconds(gStringVar4, sRace->frame);
     Print(WIN_CLOCK, FONT_SMALL, 6, 1, sColor_White, gStringVar4);
     CopyWindowToVram(WIN_CLOCK, COPYWIN_GFX);
 }
@@ -1193,11 +1704,17 @@ static void DrawStat(u32 x, u32 stat)
 // The three that count for the race.
 static void DrawStats(void)
 {
-    bool32 relay = sRace->event == POKEATHLON_RELAY_RUN;
+    const u8 *stats = sEventStats[sRace->event];
+    u32 widths[3], columns[3];
 
-    DrawStat(4, PERFORMANCE_SPEED);
-    DrawStat(50, relay ? PERFORMANCE_STAMINA : PERFORMANCE_JUMP);
-    DrawStat(105, relay ? PERFORMANCE_POWER : PERFORMANCE_SKILL);
+    for (u32 i = 0; i < ARRAY_COUNT(widths); i++)
+        widths[i] = max(5 * 8, GetStringWidth(FONT_SMALL_NARROW, sText_Stats[stats[i]], 0));
+    // The names are longer in Spanish: the last one ends at the edge, and the second goes halfway.
+    columns[0] = 4;
+    columns[2] = min(105, 150 - widths[2]);
+    columns[1] = (columns[0] + widths[0] + columns[2] - widths[1]) / 2;
+    for (u32 i = 0; i < ARRAY_COUNT(columns); i++)
+        DrawStat(columns[i], stats[i]);
 }
 
 static struct Pokemon *GetChosenMon(void)
@@ -1220,7 +1737,7 @@ static void DrawChoice(void)
     bool32 ready = relay && sRace->picks == TEAM_SIZE;
 
     ConvertIntToDecimalStringN(gStringVar1, sRace->picks + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
-    StringExpandPlaceholders(gStringVar4, !relay ? sText_Choose : ready ? sText_Ready : sText_ChooseTeam);
+    StringExpandPlaceholders(gStringVar4, sRace->event == POKEATHLON_BLOCK_SMASH ? sText_ChooseSmasher : !relay ? sText_Choose : ready ? sText_Ready : sText_ChooseTeam);
     FillWindowPixelBuffer(WIN_PANEL, PIXEL_FILL(1));
     Print(WIN_PANEL, FONT_SMALL, 6, 0, ready ? sColor_Yellow : sColor_White, gStringVar4);
     for (u32 i = 0, y = 13; i < PARTY_SIZE; i++)
@@ -1334,6 +1851,23 @@ static void DrawTeam(void)
     CopyWindowToVram(WIN_TEAM, COPYWIN_FULL);
 }
 
+// The same strip has how many slabs each one has broken, in the order of the lanes.
+static void DrawSlabCounts(void)
+{
+    FillWindowPixelBuffer(WIN_TEAM, PIXEL_FILL(1));
+    FillWindowPixelRect(WIN_TEAM, PIXEL_FILL(0), 0, 30, 96, 2);
+    for (u32 i = 0; i < RUNNERS; i++)
+    {
+        u32 x = 5 + i * 31;
+
+        FillWindowPixelRect(WIN_TEAM, PIXEL_FILL(7 + i), x, 12, 6, 6); // as its marker
+        ConvertIntToDecimalStringN(gStringVar4, GetSlabs(i), STR_CONV_MODE_LEFT_ALIGN, 3);
+        Print(WIN_TEAM, FONT_SMALL, x + 9, 8, i == sRace->focus ? sColor_Yellow : sColor_White, gStringVar4);
+    }
+    PutWindowTilemap(WIN_TEAM);
+    CopyWindowToVram(WIN_TEAM, COPYWIN_FULL);
+}
+
 static void DrawCount(u32 y, const u8 *text, u32 count)
 {
     ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 2);
@@ -1379,8 +1913,17 @@ static u32 SettleBet(void)
 
 static void DrawResults(u32 friendship, u32 won)
 {
+    static const u8 *const sCounts[][2] =
+    {
+        [POKEATHLON_HURDLE_DASH] = {sText_Perfects, sText_Crashes},
+        [POKEATHLON_RELAY_RUN] = {sText_GoodRelays, sText_RocksHit},
+        [POKEATHLON_BLOCK_SMASH] = {sText_PerfectStrikes, sText_BadStrikes},
+        [POKEATHLON_SNOW_DESCENT] = {sText_GatesPassed, sText_Mistakes},
+    };
     bool32 relay = sRace->event == POKEATHLON_RELAY_RUN;
 
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        ClearWindowTilemap(WIN_TEAM);
     if (relay)
     {
         ClearWindowTilemap(WIN_TEAM);
@@ -1425,14 +1968,22 @@ static void DrawResults(u32 friendship, u32 won)
         }
         FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(7 + sRace->order[place]), 25, y + 4, 6, 6); // as its marker
         Print(WIN_PANEL, FONT_SMALL, 35, y, color, gStringVar4);
-        BufferSeconds(gStringVar4, runner->finishFrame);
+        if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        {
+            ConvertIntToDecimalStringN(gStringVar1, GetSlabs(sRace->order[place]), STR_CONV_MODE_LEFT_ALIGN, 3);
+            StringExpandPlaceholders(gStringVar4, sText_Slabs);
+        }
+        else
+        {
+            BufferSeconds(gStringVar4, runner->finishFrame);
+        }
         PrintRight(WIN_PANEL, FONT_SMALL, 146, y, color, gStringVar4);
     }
     FillWindowPixelRect(WIN_PANEL, PIXEL_FILL(5), 6, 68, 140, 1);
     if (!sRace->watching)
     {
-        DrawCount(74, relay ? sText_GoodRelays : sText_Perfects, sRace->runners[PLAYER].perfects);
-        DrawCount(89, relay ? sText_RocksHit : sText_Crashes, sRace->runners[PLAYER].crashes);
+        DrawCount(74, sCounts[sRace->event][0], sRace->runners[PLAYER].perfects);
+        DrawCount(89, sCounts[sRace->event][1], sRace->runners[PLAYER].crashes);
     }
     else if (sRace->stake)
     {
@@ -1556,7 +2107,14 @@ static void SetFocus(u32 i)
     sRace->focus = i;
     gSprites[sRace->pointerSprite].y = ground - 36;
     StartSpriteAnim(&gSprites[sRace->pointerSprite], i);
-    if (sRace->event == POKEATHLON_HURDLE_DASH)
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+    {
+        gSprites[sRace->energySprites[TEAM_SIZE]].y = ground - 1;
+        gSprites[sRace->gaugeSprite].y = ground - 11;
+        gSprites[sRace->needleSprite].y = ground - 25;
+        StartSpriteAnim(&gSprites[sRace->needleSprite], i);
+    }
+    if (sRace->event != POKEATHLON_RELAY_RUN)
         return;
     gSprites[sRace->energySprites[TEAM_SIZE]].y = ground - 1;
     for (u32 member = 0; member < TEAM_SIZE; member++)
@@ -1601,6 +2159,18 @@ static void CreateSprites(void)
                 sRace->obstacleSprites[lane][j / 2][j % 2] = CreateSprite(&sObstacleTemplate, -32, ground - 13 - (j % 2 ? 0 : ROW_HEIGHT), depth);
             sRace->stripSprites[lane] = CreateSprite(&sStripTemplate, -32, ground - 12, depth + 7);
         }
+        else if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        {
+            for (u32 j = 0; j < 2; j++)
+                sRace->slabSprites[lane][j] = CreateSprite(&sSlabsTemplate, -32, ground - 13, depth + 4);
+            sRace->debrisSprites[i] = CreateSprite(&sDebrisTemplate, RUNNER_X + PILE_X, ground - 16, depth);
+            gSprites[sRace->debrisSprites[i]].invisible = TRUE;
+        }
+        else if (sRace->event == POKEATHLON_SNOW_DESCENT)
+        {
+            for (u32 j = 0; j < 6; j++)
+                sRace->obstacleSprites[lane][j / 2][j % 2] = CreateSprite(&sSnowTemplate, -32, ground, depth);
+        }
         else
         {
             for (u32 j = 0; j < 4; j++)
@@ -1616,12 +2186,22 @@ static void CreateSprites(void)
     u32 ground = GetLaneGround(sRace->runners[PLAYER].lane);
     sRace->buttonSprite = CreateSprite(&sButtonTemplate, 12, ground - 15, 0);
     sRace->pointerSprite = CreateSprite(&sPointerTemplate, RUNNER_X, ground - 36, 0);
-    for (u32 i = 0; i <= TEAM_SIZE && sRace->event == POKEATHLON_RELAY_RUN; i++)
+    for (u32 i = 0; i <= TEAM_SIZE; i++)
     {
         bool32 inLane = i == TEAM_SIZE;
+        if (sRace->event != POKEATHLON_RELAY_RUN && !(inLane && sRace->event == POKEATHLON_BLOCK_SMASH))
+            continue;
         sRace->energySprites[i] = CreateSprite(&sEnergyTemplate, inLane ? 20 : TEAM_X + i * 32, inLane ? ground - 1 : 41, 0);
         gSprites[sRace->energySprites[i]].invisible = TRUE;
         StartSpriteAnim(&gSprites[sRace->energySprites[i]], ENERGY_LEVELS);
+    }
+
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+    {
+        sRace->gaugeSprite = CreateSprite(&sGaugeTemplate, GAUGE_X, ground - 11, 2);
+        sRace->needleSprite = CreateSprite(&sPointerTemplate, GAUGE_X, ground - 25, 1);
+        gSprites[sRace->gaugeSprite].oam.priority = 1;
+        gSprites[sRace->gaugeSprite].invisible = gSprites[sRace->needleSprite].invisible = TRUE;
     }
 
     if (sRace->watching)
@@ -1687,6 +2267,96 @@ static void DrawObstacles(const struct Runner *runner)
     }
 }
 
+static void DrawSnow(const struct Runner *runner)
+{
+    u32 lane = runner->lane, depth = (RUNNERS - 1 - lane) * 8, ground = GetLaneGround(lane);
+    s32 origin = RUNNER_X + HIT_X - GetCamera(runner);
+
+    for (u32 i = 0; i < 6; i++)
+        gSprites[sRace->obstacleSprites[lane][i / 2][i % 2]].invisible = TRUE;
+    for (u32 i = 0; i < sRace->jumps; i++)
+    {
+        s32 x = sRace->obstacleX[i] + GATE_X + origin;
+        bool32 mound = sRace->obstacles[i][0] == OBSTACLE_MOUND, down = (sRace->broken[i] >> lane) & 1;
+        u32 up = !mound && sRace->obstacles[i][0] == OBSTACLE_GATE ? ROW_HEIGHT : 0;
+
+        if (x < -16 || x >= DISPLAY_WIDTH + 16)
+            continue;
+        // Whoever goes through a gate passes in front of one flag and behind the other.
+        for (u32 front = 0; front <= !mound; front++)
+        {
+            struct Sprite *sprite = &gSprites[sRace->obstacleSprites[lane][i % 3][front]];
+            u32 anim = mound ? SNOW_MOUND : (down ? SNOW_DOWN_BACK : SNOW_FLAG_BACK) + front;
+
+            sprite->x = x;
+            sprite->y = ground - 13 - up;
+            sprite->subpriority = depth + (front ? 1 : 5);
+            sprite->invisible = FALSE;
+            if (sprite->animNum != anim)
+                StartSpriteAnim(sprite, anim);
+        }
+    }
+}
+
+static void DrawPiles(u32 i)
+{
+    const struct Runner *runner = &sRace->runners[i];
+    struct Sprite *debris = &gSprites[sRace->debrisSprites[i]];
+    u32 slabs = GetSlabs(i), pile = slabs / PILE_SLABS;
+
+    for (u32 j = 0; j < 2; j++)
+        gSprites[sRace->slabSprites[runner->lane][j]].invisible = TRUE;
+    for (u32 j = pile ? pile - 1 : 0; j <= pile; j++)
+    {
+        s32 x = j * PILE_GAP + RUNNER_X + PILE_X - GetCamera(runner);
+        struct Sprite *sprite = &gSprites[sRace->slabSprites[runner->lane][j % 2]];
+        u32 left = j < pile ? 0 : PILE_SLABS - slabs % PILE_SLABS;
+
+        if (x < -16 || x >= DISPLAY_WIDTH + 16)
+            continue;
+        sprite->x = x;
+        sprite->invisible = FALSE;
+        if (sprite->animNum != left)
+            StartSpriteAnim(sprite, left);
+    }
+    if (sRace->smashers[i].strike == STRIKE_HIT && sRace->state == STATE_RACE)
+    {
+        debris->invisible = FALSE;
+        StartSpriteAnim(debris, 0);
+        DrawSlabCounts();
+    }
+    else if (debris->animEnded)
+    {
+        debris->invisible = TRUE;
+    }
+}
+
+// The leap onto the pile and back. Returns how far ahead it is.
+static s32 GetStrikeReach(u32 i, s32 *height)
+{
+    u32 strike = sRace->smashers[i].strike;
+
+    if (strike == 0)
+        return 0;
+    if (strike <= STRIKE_HIT)
+    {
+        *height = 8 * strike / STRIKE_HIT + 4 * JUMP_HEIGHT * strike * (STRIKE_HIT - strike) / (STRIKE_HIT * STRIKE_HIT);
+        return STRIKE_REACH * strike / STRIKE_HIT;
+    }
+    *height = 8 * (STRIKE_FRAMES - strike) / (STRIKE_FRAMES - STRIKE_HIT);
+    return STRIKE_REACH * (STRIKE_FRAMES - strike) / (STRIKE_FRAMES - STRIKE_HIT);
+}
+
+// Only for whoever has the focus. The needle stays where it was struck until the blow is over.
+static void DrawGauge(void)
+{
+    struct Sprite *gauge = &gSprites[sRace->gaugeSprite], *needle = &gSprites[sRace->needleSprite];
+    bool32 shown = sRace->state == STATE_RACE && IsAtPile(sRace->focus) && !sRace->runners[sRace->focus].stun;
+
+    gauge->invisible = needle->invisible = !shown;
+    needle->x2 = sRace->smashers[sRace->focus].needle / FP;
+}
+
 static void DrawHurdles(const struct Runner *runner)
 {
     u32 lane = runner->lane;
@@ -1746,6 +2416,13 @@ static void DrawEnergy(void)
     {
         struct Sprite *sprite = &gSprites[sRace->energySprites[i]];
         u32 energy = team->energy[i == TEAM_SIZE ? team->active : i];
+
+        if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        {
+            if (i != TEAM_SIZE)
+                continue;
+            energy = sRace->smashers[sRace->focus].energy;
+        }
         u32 level = (energy * ENERGY_LEVELS + MAX_ENERGY - 1) / MAX_ENERGY;
 
         if (i == TEAM_SIZE)
@@ -1765,7 +2442,10 @@ static void DrawMarker(u32 i)
     if (marker->animNum != anim)
         StartSpriteAnim(marker, anim);
     marker->subpriority = i == sRace->focus ? 0 : 1 + i;
-    marker->x = BAR_LEFT + min(sRace->runners[i].pos / FP, sRace->goal) * BAR_WIDTH / sRace->goal;
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        marker->x = BAR_LEFT + min(sRace->smashers[i].broken, SMASH_BAR * SLAB) * BAR_WIDTH / (SMASH_BAR * SLAB);
+    else
+        marker->x = BAR_LEFT + min(sRace->runners[i].pos / FP, sRace->goal) * BAR_WIDTH / sRace->goal;
 }
 
 static void DrawRunners(void)
@@ -1791,6 +2471,18 @@ static void DrawRunners(void)
             boost = sRace->teams[i].boostTimer ? MAX_BOOST - 1 : 0;
             DrawObstacles(runner);
         }
+        else if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        {
+            DrawPiles(i);
+            x += GetStrikeReach(i, &height);
+        }
+        else if (sRace->event == POKEATHLON_SNOW_DESCENT)
+        {
+            ground = DrawTeamRunner(i);
+            if (sRace->teams[i].boostTimer)
+                boost = MAX_BOOST;
+            DrawSnow(runner);
+        }
         else
         {
             DrawHurdles(runner);
@@ -1800,6 +2492,8 @@ static void DrawRunners(void)
             height = 4 * JUMP_HEIGHT * runner->airAge * (runner->airTotal - runner->airAge) / (runner->airTotal * runner->airTotal);
         if (IsRacing())
             anim = runner->stun ? ANIM_STD_GO_EAST : ANIM_STD_GO_FAST_EAST;
+        if (sRace->event == POKEATHLON_BLOCK_SMASH && (IsAtPile(i) || runner->finishFrame))
+            anim = ANIM_STD_FACE_EAST;
         if (mon->animNum != anim)
             StartSpriteAnim(mon, anim);
         if (hidden)
@@ -1823,8 +2517,10 @@ static void DrawRunners(void)
             pointer->invisible = hidden;
         }
     }
-    if (sRace->event == POKEATHLON_RELAY_RUN)
+    if (sRace->event == POKEATHLON_RELAY_RUN || sRace->event == POKEATHLON_BLOCK_SMASH)
         DrawEnergy();
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        DrawGauge();
     if (sRace->buttonTimer && --sRace->buttonTimer == 0)
         StartSpriteAnim(&gSprites[sRace->buttonSprite], 0);
     for (u32 place = 0; place < RUNNERS; place++)
@@ -1899,7 +2595,7 @@ static void CB2_InitPokeathlon(void)
         ScanlineEffect_Clear();
         gSpriteCoordOffsetX = gSpriteCoordOffsetY = 0;
         sRace = AllocZeroed(sizeof(*sRace));
-        sRace->event = gSpecialVar_0x8006 == POKEATHLON_RELAY_RUN ? POKEATHLON_RELAY_RUN : POKEATHLON_HURDLE_DASH;
+        sRace->event = gSpecialVar_0x8006 < POKEATHLON_EVENTS ? gSpecialVar_0x8006 : POKEATHLON_HURDLE_DASH;
         sRace->level = min(gSpecialVar_Result, ARRAY_COUNT(sLevels) - 1);
         sRace->watching = gSpecialVar_0x8009 == POKEATHLON_BET;
         if (sRace->watching)
@@ -1926,18 +2622,9 @@ static void CB2_InitPokeathlon(void)
         InitWindows(sWindowTemplates);
         DeactivateAllTextPrinters();
         ResetTempTileDataBuffers();
-        if (sRace->event == POKEATHLON_RELAY_RUN)
-        {
-            DecompressAndCopyTileDataToVram(1, sRelayTrack_Gfx, 0, 0, 0);
-            CopyToBgTilemapBuffer(1, sRelayTrack_Tilemap, BG_SCREEN_SIZE, 0);
-            LoadPalette(sRelayTrack_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
-        }
-        else
-        {
-            DecompressAndCopyTileDataToVram(1, sTrack_Gfx, 0, 0, 0);
-            CopyToBgTilemapBuffer(1, sTrack_Tilemap, BG_SCREEN_SIZE, 0);
-            LoadPalette(sTrack_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
-        }
+        DecompressAndCopyTileDataToVram(1, sTracks[sRace->event].gfx, 0, 0, 0);
+        CopyToBgTilemapBuffer(1, sTracks[sRace->event].tilemap, BG_SCREEN_SIZE, 0);
+        LoadPalette(sTracks[sRace->event].palette, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 32, 32);
         LoadPalette(sText_Pal, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
         gMain.state++;
@@ -1947,18 +2634,14 @@ static void CB2_InitPokeathlon(void)
             break;
         for (u32 i = 0; i < ARRAY_COUNT(sSpriteSheets); i++)
             LoadCompressedSpriteSheet(&sSpriteSheets[i]);
+        for (u32 i = 0; i < sEventSheets[sRace->event].count; i++)
+            LoadCompressedSpriteSheet(&sEventSheets[sRace->event].sheets[i]);
+        if (sEventSheets[sRace->event].palette)
+            LoadSpritePalette(&(struct SpritePalette){sEventSheets[sRace->event].palette, TAG_OBSTACLE_PAL});
         if (sRace->event == POKEATHLON_RELAY_RUN)
-        {
-            for (u32 i = 0; i < ARRAY_COUNT(sRelaySheets); i++)
-                LoadCompressedSpriteSheet(&sRelaySheets[i]);
-            LoadSpritePalette(&sObstaclePalette);
             DrawTeam();
-        }
-        else
-        {
-            for (u32 i = 0; i < ARRAY_COUNT(sHurdleSheets); i++)
-                LoadCompressedSpriteSheet(&sHurdleSheets[i]);
-        }
+        else if (sRace->event == POKEATHLON_BLOCK_SMASH)
+            DrawSlabCounts();
         LoadSpritePalette(&sSpritePalette);
         CreateSprites();
         PutWindowTilemap(WIN_CLOCK);
@@ -2027,6 +2710,12 @@ static void HandleRaceInput(void)
             PlaySE(SE_LEDGE);
         return;
     }
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+    {
+        if (JOY_NEW(A_BUTTON) && TryStrike(PLAYER))
+            PlaySE(SE_LEDGE);
+        return;
+    }
     // L and R do as well. L also counts as A with the L=A option, but here it only changes.
     if (JOY_NEW(B_BUTTON | L_BUTTON | R_BUTTON))
         sRace->relayBuffer = RELAY_BUFFER;
@@ -2036,7 +2725,7 @@ static void HandleRaceInput(void)
         sRace->jumpBuffer = RELAY_BUFFER;
     else if (sRace->jumpBuffer)
         sRace->jumpBuffer--;
-    if (sRace->jumpBuffer && TryRelayJump(PLAYER))
+    if (sRace->jumpBuffer && (sRace->event == POKEATHLON_SNOW_DESCENT ? TrySnowJump(runner) : TryRelayJump(PLAYER)))
     {
         sRace->jumpBuffer = 0;
         PlaySE(SE_LEDGE);
@@ -2050,7 +2739,7 @@ static void HandleRaceInput(void)
         row = 1;
     if (!runner->airTotal && MoveToRow(team, row))
         PlaySE(SE_LEDGE);
-    if (sRace->relayBuffer && CanRelay(PLAYER))
+    if (sRace->event == POKEATHLON_RELAY_RUN && sRace->relayBuffer && CanRelay(PLAYER))
     {
         sRace->relayBuffer = 0;
         if (Relay(PLAYER))
@@ -2067,6 +2756,8 @@ static void HandleRaceInput(void)
 
 static bool32 HaveAllLeft(void)
 {
+    if (sRace->event == POKEATHLON_BLOCK_SMASH)
+        return sRace->frame >= SMASH_FRAMES + 60;
     for (u32 i = 0; i < RUNNERS; i++)
         if (!HasLeft(&sRace->runners[i]))
             return FALSE;
@@ -2109,6 +2800,28 @@ static void SkipRace(void)
     while (!HaveAllFinished())
         StepRace();
 }
+
+#if TESTING
+// A whole race of rivals at once. Returns the place of each one, their marks and their odds.
+void TestPokeathlon_Simulate(u32 event, u32 level, u8 *places, u32 *marks, u8 *odds)
+{
+    sRace = AllocZeroed(sizeof(*sRace));
+    sRace->event = event;
+    sRace->level = level;
+    sRace->watching = TRUE;
+    SetUpRunners();
+    SetOdds();
+    SkipRace();
+    RankRunners();
+    for (u32 i = 0; i < RUNNERS; i++)
+    {
+        places[sRace->order[i]] = i;
+        marks[i] = event == POKEATHLON_BLOCK_SMASH ? GetSlabs(i) : sRace->runners[i].finishFrame;
+        odds[i] = sRace->odds[i];
+    }
+    FREE_AND_SET_NULL(sRace);
+}
+#endif
 
 // First who, and then how much.
 static void HandleBetInput(void)
@@ -2154,7 +2867,7 @@ static void Task_Pokeathlon(u8 taskId)
             HandleBetInput();
         else if (JOY_NEW(A_BUTTON))
         {
-            if (sRace->event == POKEATHLON_HURDLE_DASH)
+            if (sRace->event != POKEATHLON_RELAY_RUN)
             {
                 PlaySE(SE_SELECT);
                 StartCountdown();
@@ -2237,6 +2950,7 @@ static void Task_Pokeathlon(u8 taskId)
             break;
         }
         RankRunners();
+        DrawClock(); // it may have jumped to the end
         if (sRace->watching)
             DrawResults(0, SettleBet());
         else
