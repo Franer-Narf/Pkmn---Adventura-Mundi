@@ -16,7 +16,7 @@ La isla queda en alto y solo se entra al mar por la playa del sur. La casa tiene
 
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
-La chica llamada «censurada» recibe al principio un Lapras, la Piedra Lunar y las MT de Terremoto, Rayo Hielo y Pulso Umbrío. Tras la Medalla Dinamo, el rival llama para verse en el Museo Oceánico y regala un Riolu variocolor, o un Latias si el jugador es el chico llamado «censurado». Desde el segundo combate, el rival lleva dos Pokémon fijos: Latias y Lapras, o Latios y Latias. La MT51, Pulso Umbrío, es nueva. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+La chica llamada «censurada» recibe al principio un Lapras, la Piedra Lunar, 15 Poké Balls en lugar de 5 y las MT de Terremoto, Rayo Hielo y Pulso Umbrío. Tras la Medalla Dinamo, el rival llama para verse en el Museo Oceánico y regala un Riolu, o un Latias si el jugador es el chico llamado «censurado». Desde el segundo combate, el rival lleva dos Pokémon fijos: Latias y Lapras, o Latios y Latias. La MT51, Pulso Umbrío, es nueva. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
 
 ## 2.5 · Tipo en los combates y pista del Pokéathlon
 

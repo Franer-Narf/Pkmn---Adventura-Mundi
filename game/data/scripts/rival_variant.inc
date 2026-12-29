@@ -118,7 +118,7 @@ RivalVariant_EventScript_MuseumFraner:
 	msgbox RivalVariant_Text_FranerGift, MSGBOX_DEFAULT
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_RIOLU
 	bufferspeciesname STR_VAR_1, SPECIES_RIOLU
-	givemon SPECIES_RIOLU, 5, hpEv=85, atkEv=85, defEv=85, speedEv=85, spAtkEv=85, spDefEv=85, hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31, shinyMode=SHINY_MODE_ALWAYS
+	givemon SPECIES_RIOLU, 5, hpEv=85, atkEv=85, defEv=85, speedEv=85, spAtkEv=85, spDefEv=85, hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31, shinyMode=SHINY_MODE_NEVER
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, RivalVariant_EventScript_FranerWaits
 	setflag FLAG_RIVAL_MUSEUM_DONE
 	call Common_EventScript_ReceivedGiftMon

@@ -7,14 +7,15 @@ Encargo B01 a B04 del informe del 28 de diciembre de 2026, para la 2.5. Solo cam
 | Cuándo | Chica «censurada» | Chico «censurado» |
 | --- | --- | --- |
 | En casa, después de la escena de la tele | Lapras de nivel 5 y las MT de Terremoto, Rayo Hielo y Pulso Umbrío | Nada nuevo |
-| Al recibir la Pokédex de Abedul | Piedra Lunar | Nada nuevo |
-| En el Museo Oceánico, tras la Medalla Dinamo | Riolu variocolor de nivel 5, de «censurado» | Latias de nivel 5, de «censurada» |
+| Al recibir la Pokédex de Abedul | Piedra Lunar de Abedul y 15 Poké Balls de «censurado», en lugar de 5 | Nada nuevo |
+| En el Museo Oceánico, tras la Medalla Dinamo | Riolu de nivel 5, de «censurado» | Latias de nivel 5, de «censurada» |
 
 - **Datos.** Los tres Pokémon tienen 31 en los seis IV y 85 en los seis EV, que suman 510. Se les puede poner mote.
 - **Sin sitio.** Lo que no cabe se guarda y se entrega en otra visita, una sola vez. La madre guarda por separado el Lapras y cada MT, Abedul guarda la Piedra Lunar y el rival espera en el museo.
 - **La cita.** El rival llama en cuanto termina el diálogo de Erico, y espera en la planta baja del museo cuando ya no están los reclutas del Equipo Aqua. Después de dar el regalo se va para siempre.
 - **«Medalla Dinamo».** Los textos nombran la medalla y no dicen «la tercera», porque los gimnasios pueden hacerse en otro orden.
-- **«Hieja».** Es un mote a propósito, confirmado por Franer. No se corrige.
+- **«Ieja».** Es un mote a propósito. Franer lo cambia el 29 de diciembre de 2026: antes era «hieja».
+- **Riolu.** Nunca sale variocolor. Hasta ese mismo día lo era siempre, y Franer pide uno normal.
 
 ## Equipo del rival
 
@@ -59,8 +60,8 @@ e61859a332b8130912cce05979292c02ebe2879a575502b2ef54dc4bd08ba694  adventuramundi
 
 | Prueba | Resultado |
 | --- | --- |
-| `RivalGifts.lua`, nuevo | 151/151 en la inglesa y 151/151 en la española |
-| `RivalGiftsPlayed.lua`, nuevo, con la chica desde la pantalla de título hasta la Pokédex, sin preparar nada | 28/28 en la inglesa y 28/28 en la española |
+| `RivalGifts.lua`, nuevo | 156/156 en la inglesa y 156/156 en la española |
+| `RivalGiftsPlayed.lua`, nuevo, con la chica desde la pantalla de título hasta la Pokédex, sin preparar nada | 29/29 en la inglesa y 29/29 en la española |
 | `test/battle/rival_signature_mons.c`, nuevo | Pasa. Cuándo hay Pokémon fijos, equipo completo o de media pareja, sin repetidos, IV y EV tras escalar y niveles por debajo del inicial |
 | `Companions.lua`: nombre propio, puerta y acciones | 132/132, 8/8 y 26/26 en la inglesa |
 | `HoennStarter.lua` sin huevo y con él, `PersonalNameTyped.lua` y `BagTMCancelMessage.lua` | 45/45, 45/45, 65/65 y 7/7 en la inglesa |
@@ -76,6 +77,8 @@ e61859a332b8130912cce05979292c02ebe2879a575502b2ef54dc4bd08ba694  adventuramundi
 58f7e13e90c7b7ee572af63569b859db21898f132a8e39a95deab8f477618d6d  adventuramundi.gba
 8ad2fcd423efbbd3a4619ebacb0bb508bc39ad3d93ef0c4061f75703c3648cc9  adventuramundi-es.gba
 ```
+
+**Cambios del 29 de diciembre.** Con Riolu normal, «ieja» y las 15 Poké Balls, sobre `eb239956`, se repitieron en las dos ROM los dos recorridos, los textos, los guiones y la exclusión. ROM inglesa 25.051.812 B y española con menús de pruebas 25.121.316 B, EWRAM 241.216 B e IWRAM 28.220 B. El guardado no cambia.
 
 **Las primeras capturas del laboratorio** tenían el fondo negro y no salía el rival. Era de la prueba: repetía la escena con la jugadora ya dentro y no quitaba la marca que oculta al rival. En la partida jugada, los dos están en su sitio. La jugadora se para una casilla por debajo de Abedul, como en el juego original, y su cabeza tapa parte de la bata.
 

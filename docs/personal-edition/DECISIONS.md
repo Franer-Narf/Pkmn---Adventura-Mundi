@@ -8,7 +8,7 @@ Franer aprueba las láminas el 28 de diciembre de 2026, tras pedir que no haya a
 
 ## 2.5 · Regalos y Pokémon fijos de la versión con nombre propio
 
-B01 a B04, pedidos por Franer. El 28 de diciembre de 2026 confirma que los Pokémon obligatorios van desde el segundo combate, que «hieja» es un mote a propósito y que no hace falta dar los regalos iniciales en partidas empezadas. Decisiones técnicas: la MT de Pulso Umbrío ocupa un hueco de objeto vacío, los entrenadores no la usan, los textos dicen «Medalla Dinamo» en lugar de «tercera medalla», el inicial pelea el primer combate aunque ya haya un Lapras y, en un equipo lleno, los fijos sustituyen a los primeros. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
+B01 a B04, pedidos por Franer. El 28 de diciembre de 2026 confirma que los Pokémon obligatorios van desde el segundo combate, que «hieja» es un mote a propósito y que no hace falta dar los regalos iniciales en partidas empezadas. El 29 de diciembre lo cambia por «ieja», pide que el Riolu sea normal en lugar de variocolor y que el rival dé 15 Poké Balls. Se entiende que son las del laboratorio, que eran 5. Decisiones técnicas: la MT de Pulso Umbrío ocupa un hueco de objeto vacío, los entrenadores no la usan, los textos dicen «Medalla Dinamo» en lugar de «tercera medalla», el inicial pelea el primer combate aunque ya haya un Lapras y, en un equipo lleno, los fijos sustituyen a los primeros. [Informe y pruebas](REGALOS_Y_EQUIPOS.md).
 
 ## 2.5 · Ari, Regio, experiencia y niveles salvajes
 
