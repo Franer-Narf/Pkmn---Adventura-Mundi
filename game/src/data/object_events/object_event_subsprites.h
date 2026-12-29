@@ -138,6 +138,8 @@ static const struct Subsprite sOamTable_16x32_2[] = {
     }
 };
 
+// Hierba larga: se tapan solo los 8 píxeles de abajo. Con 16, como en el original, al jugador y a los demás
+// personajes apenas se les veía la gorra.
 static const struct Subsprite sOamTable_16x32_3[] = {
     {
         .x = -8,
@@ -150,9 +152,17 @@ static const struct Subsprite sOamTable_16x32_3[] = {
     {
         .x = -8,
         .y =   0,
-        .shape = SPRITE_SHAPE(16x16),
-        .size = SPRITE_SIZE(16x16),
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
         .tileOffset = 4,
+        .priority = 2
+    },
+    {
+        .x = -8,
+        .y =   8,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 6,
         .priority = 3
     }
 };
@@ -169,9 +179,17 @@ static const struct Subsprite sOamTable_16x32_4[] = {
     {
         .x = -8,
         .y =   0,
-        .shape = SPRITE_SHAPE(16x16),
-        .size = SPRITE_SIZE(16x16),
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
         .tileOffset = 4,
+        .priority = 1
+    },
+    {
+        .x = -8,
+        .y =   8,
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 6,
         .priority = 3
     }
 };
@@ -246,9 +264,17 @@ static const struct Subsprite sOamTable_32x32_3[] = {
     {
         .x = -16,
         .y =   0,
-        .shape = SPRITE_SHAPE(32x16),
-        .size = SPRITE_SIZE(32x16),
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
         .tileOffset = 8,
+        .priority = 2
+    },
+    {
+        .x = -16,
+        .y =   8,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 12,
         .priority = 3
     }
 };
@@ -265,9 +291,17 @@ static const struct Subsprite sOamTable_32x32_4[] = {
     {
         .x = -16,
         .y =   0,
-        .shape = SPRITE_SHAPE(32x16),
-        .size = SPRITE_SIZE(32x16),
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
         .tileOffset = 8,
+        .priority = 1
+    },
+    {
+        .x = -16,
+        .y =   8,
+        .shape = SPRITE_SHAPE(32x8),
+        .size = SPRITE_SIZE(32x8),
+        .tileOffset = 12,
         .priority = 3
     }
 };

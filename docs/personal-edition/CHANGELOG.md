@@ -1,3 +1,7 @@
+## 2.5 · La hierba alta deja ver al personaje
+
+En la hierba alta de Hoenn y de Sinnoh solo asomaba la gorra. Ahora se ve al personaje, y al Pokémon que lo sigue, hasta el pecho. No cambia el guardado.
+
 ## 2.5 · Sinnoh: tercer acto de la historia
 
 Montadas las escenas de la biblioteca de Ciudad Canal a la sede del Team Rocket en Ciudad Rocavelo, según el guion aprobado: la reunión con Serbal, los tres lagos en cualquier orden, la llave que pierde María, el discurso de Óscar, los combates con Juan, Celia y Óscar, y la antena que apagan Manu y María. El Lago Valor ya no se seca ni hay explosión. Las frases de Óscar dependen de si el Team Rocket ha caído en Kanto y en Johto. Vencido Óscar se abre el paso a Ciudad Marina. No cambia el guardado. [Guía y valores de la historia](SINNOH.md)
