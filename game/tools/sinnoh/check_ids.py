@@ -36,7 +36,7 @@ ENGINE = {"include/constants/sinnoh_ids.h", "include/constants/region_flags.h", 
           # La cuarta región y su entrada, CL-5 y CL-6.
           "include/constants/regions.h", "src/region_switch.c", "src/regional_travel.c", "src/battle_tower.c",
           # Los combates de práctica de Maya y León.
-          "src/companions.c", "data/scripts/companions.inc",
+          "src/companions.c", "data/scripts/companions.inc", "src/trainer_scaling.c", "src/battle_script_commands.c",
           # Lo escribe la compilación a partir de trainers.party.
           "src/data/trainers.h"}
 
